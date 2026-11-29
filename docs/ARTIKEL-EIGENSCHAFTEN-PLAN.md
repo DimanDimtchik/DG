@@ -156,7 +156,7 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 Der Artikel-Anker `views/settings/tab-calendar-articles.php` ist groß genug, dass AP2 als ein Block zu breit wäre. Daher Aufteilung:
 
 - [x] **AP2a Spec:** Zerlegung in kleine UI-Blöcke beschlossen
-- [ ] **AP2a** Einstellungen / Katalog-Nebenreiter: Gruppen aktivieren/deaktivieren (+ Guard)
+- [x] **AP2a** Einstellungen / Katalog-Nebenreiter: Gruppen aktivieren/deaktivieren (+ Guard) — 2026-11-29
 - [ ] **AP2b** Artikel-Formular: Merkmal-Blöcke nur aktiver Gruppen; Speichern/Lesen der Werte; Katalog-Klassen laut [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md)
 - [ ] **AP2c** Pflicht/Validierung, Endnutzer-Texte, UI-Guard / Selftest
 

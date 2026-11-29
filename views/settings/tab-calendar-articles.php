@@ -2,6 +2,7 @@
 /**
  * @var list<array<string, mixed>> $calendarArticles
  * @var list<array<string, mixed>> $calendarAreas
+ * @var list<array<string, mixed>> $articlePropertyGroups
  * @var bool $dbConnected
  */
 $staffMode = CalendarStaffRepository::hasActiveEmployees();
@@ -28,6 +29,14 @@ $purchaseListOrdered = $purchaseListOrdered ?? [];
 $purchaseListIgnored = $purchaseListIgnored ?? [];
 $purchaseOrderArticleOptions = $purchaseOrderArticleOptions ?? [];
 $openOrderUrl = $openOrderUrl ?? '';
+$articlePropertyGroups = is_array($articlePropertyGroups ?? null) ? $articlePropertyGroups : [];
+if ($articlePropertyGroups === [] && class_exists('ArticlePropertyRepository') && ArticlePropertyRepository::tablesReady()) {
+    $articlePropertyGroups = ArticlePropertyRepository::listGroups();
+    foreach ($articlePropertyGroups as &$propertyGroup) {
+        $propertyGroup['property_count'] = count(ArticlePropertyRepository::listProperties((int) ($propertyGroup['id'] ?? 0), false));
+    }
+    unset($propertyGroup);
+}
 $jsonEmbedFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR;
 $stockStructureJson = json_encode([
     'halls' => StockStructureRepository::allHalls(),
@@ -72,6 +81,69 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
       <?= $catalogView === 'ignored' ? 'aria-current="page"' : '' ?>
     >Ignoriert</a>
   </nav>
+
+  <section class="dg-panel dg-mb-5" id="dg-article-property-groups">
+    <div class="dg-page-header">
+      <div>
+        <h3 class="dg-subsection-title">Eigenschaftsgruppen</h3>
+        <p class="dg-muted">Hier aktivierst du nur die Gruppen, die diese Instanz in der Artikelmaske sehen soll. Inaktive Gruppen bleiben im Kern vorhanden, erscheinen aber in der Oberfläche nicht.</p>
+      </div>
+    </div>
+    <?php if (($articlePropertyGroups ?? []) === []) : ?>
+      <p class="dg-muted">Noch keine Eigenschaftsgruppen vorhanden. Nächster Schritt ist AP3 mit Basisgruppen und optionalen Branchenpaketen.</p>
+    <?php else : ?>
+      <div class="dg-table-wrap">
+        <table class="dg-table dg-table--compact">
+          <thead>
+            <tr>
+              <th>Gruppe</th>
+              <th>Code</th>
+              <th>Eigenschaften</th>
+              <th>Status</th>
+              <th class="dg-table__actions">Aktion</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php foreach ($articlePropertyGroups as $group) : ?>
+              <?php
+                $isActiveGroup = !empty($group['instance_active']);
+                $propertyCount = (int) ($group['property_count'] ?? 0);
+              ?>
+              <tr>
+                <td>
+                  <strong><?= View::escape((string) ($group['label'] ?? '')) ?></strong>
+                  <?php if (!empty($group['description'])) : ?>
+                    <br><small class="dg-muted"><?= View::escape((string) $group['description']) ?></small>
+                  <?php endif; ?>
+                </td>
+                <td><code><?= View::escape((string) ($group['code'] ?? '')) ?></code></td>
+                <td><?= $propertyCount ?></td>
+                <td>
+                  <span class="dg-badge <?= $isActiveGroup ? 'dg-badge--ok' : 'dg-badge--muted' ?>">
+                    <?= $isActiveGroup ? 'Aktiv' : 'Inaktiv' ?>
+                  </span>
+                </td>
+                <td class="dg-table__actions">
+                  <div class="dg-table__actions-group">
+                    <form method="post" action="<?= View::escape($catalogBaseUrl) ?>" class="dg-inline-form">
+                      <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+                      <input type="hidden" name="group_id" value="<?= (int) ($group['id'] ?? 0) ?>">
+                      <input type="hidden" name="list_kind" value="<?= View::escape($catalogFilter) ?>">
+                      <?php if ($isActiveGroup) : ?>
+                        <button type="submit" name="article_property_group_deactivate" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Deaktivieren</button>
+                      <?php else : ?>
+                        <button type="submit" name="article_property_group_activate" value="1" class="dg-button dg-button--small dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Aktivieren</button>
+                      <?php endif; ?>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <?php endforeach; ?>
+          </tbody>
+        </table>
+      </div>
+    <?php endif; ?>
+  </section>
 
 <?php if ($catalogView === 'purchase') : ?>
   <p class="dg-lead">Artikel mit Nachbestellbedarf (Ziel: Mindestmenge + 1, sonst 1 Stück im Lager). „Bestellen“ öffnet den Shop, wenn eine URL hinterlegt ist; sonst erscheint ein Hinweis mit Lieferant und Menge. Nachbestellte Mengen zählen unterwegs, bis „Erledigt“.</p>

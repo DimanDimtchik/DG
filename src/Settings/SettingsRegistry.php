@@ -430,7 +430,13 @@ final class SettingsRegistry
             if (isset($_POST['working_hours_save']) || isset($_POST['working_hours_delete'])) {
                 return 'arbeitszeiten';
             }
-            if (isset($_POST['articles_save']) || isset($_POST['articles_delete']) || isset($_POST['articles_import'])) {
+            if (
+                isset($_POST['articles_save'])
+                || isset($_POST['articles_delete'])
+                || isset($_POST['articles_import'])
+                || isset($_POST['article_property_group_activate'])
+                || isset($_POST['article_property_group_deactivate'])
+            ) {
                 return 'artikel-leistungen';
             }
             if (isset($_POST['calendar_appearance_save'])) {
