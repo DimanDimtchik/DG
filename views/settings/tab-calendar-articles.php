@@ -3,6 +3,7 @@
  * @var list<array<string, mixed>> $calendarArticles
  * @var list<array<string, mixed>> $calendarAreas
  * @var list<array<string, mixed>> $articlePropertyGroups
+ * @var list<array<string, mixed>> $articlePropertyFormGroups
  * @var bool $dbConnected
  */
 $staffMode = CalendarStaffRepository::hasActiveEmployees();
@@ -36,6 +37,10 @@ if ($articlePropertyGroups === [] && class_exists('ArticlePropertyRepository') &
         $propertyGroup['property_count'] = count(ArticlePropertyRepository::listProperties((int) ($propertyGroup['id'] ?? 0), false));
     }
     unset($propertyGroup);
+}
+$articlePropertyFormGroups = is_array($articlePropertyFormGroups ?? null) ? $articlePropertyFormGroups : [];
+if ($articlePropertyFormGroups === [] && class_exists('ArticlePropertyRepository') && ArticlePropertyRepository::tablesReady()) {
+    $articlePropertyFormGroups = ArticlePropertyRepository::activeFormGroups();
 }
 $jsonEmbedFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR;
 $stockStructureJson = json_encode([
@@ -509,6 +514,7 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
                       'stock_regal' => (string) ($article['stock_regal'] ?? ''),
                       'stock_platz' => (string) ($article['stock_platz'] ?? ''),
                       'purchase_sources' => $article['purchase_sources'] ?? [],
+                      'property_values' => $article['property_values'] ?? [],
                       'reorder_url' => (string) ($article['reorder_url'] ?? ''),
                   ], JSON_THROW_ON_ERROR)) ?>"
                 >Bearbeiten</button>
@@ -706,6 +712,129 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
           <button type="button" class="dg-button dg-button--small" id="dg-purchase-source-add"<?= !$dbConnected ? ' disabled' : '' ?>>+ Einkaufsquelle</button>
           <script type="application/json" id="dg-supplier-options"><?= $supplierOptionsJson ?></script>
         </fieldset>
+      </div>
+
+      <div class="dg-field dg-field--wide" id="dg_article_property_fields">
+        <input type="hidden" name="property_values_present" value="1">
+        <?php if ($articlePropertyFormGroups === []) : ?>
+          <p class="dg-muted" id="dg-article-property-empty">Keine aktiven Eigenschaftsgruppen. Aktiviere oben eine Gruppe, damit Merkmale hier erscheinen.</p>
+        <?php else : ?>
+          <?php foreach ($articlePropertyFormGroups as $formGroup) : ?>
+            <fieldset class="dg-fieldset dg-mb-4" data-property-group="<?= (int) ($formGroup['id'] ?? 0) ?>">
+              <legend><?= View::escape((string) ($formGroup['label'] ?? 'Eigenschaften')) ?></legend>
+              <div class="dg-form-grid">
+                <?php foreach (($formGroup['properties'] ?? []) as $prop) : ?>
+                  <?php
+                    $propId = (int) ($prop['id'] ?? 0);
+                    $propType = (string) ($prop['data_type'] ?? 'text');
+                    $propLabel = (string) ($prop['label'] ?? '');
+                    $propUnit = trim((string) ($prop['unit'] ?? ''));
+                    $fieldLabel = $propLabel . ($propUnit !== '' ? ' (' . $propUnit . ')' : '');
+                    $fieldName = 'property_values[' . $propId . ']';
+                    $allowed = is_array($prop['allowed_values'] ?? null) ? $prop['allowed_values'] : [];
+                  ?>
+                  <?php if ($propType === 'boolean') : ?>
+                    <label class="dg-field dg-field--checkbox">
+                      <span>
+                        <input
+                          type="checkbox"
+                          name="<?= View::escape($fieldName) ?>"
+                          value="1"
+                          data-property-id="<?= $propId ?>"
+                          data-property-type="boolean"
+                          <?= !$dbConnected ? ' disabled' : '' ?>
+                        >
+                        <?= View::escape($fieldLabel) ?>
+                      </span>
+                    </label>
+                  <?php elseif ($propType === 'multi_select') : ?>
+                    <fieldset class="dg-field dg-field--wide">
+                      <legend><?= View::escape($fieldLabel) ?></legend>
+                      <div class="dg-form-section">
+                        <?php foreach ($allowed as $option) : ?>
+                          <label class="dg-field dg-field--checkbox">
+                            <span>
+                              <input
+                                type="checkbox"
+                                name="<?= View::escape($fieldName) ?>[]"
+                                value="<?= View::escape((string) $option) ?>"
+                                data-property-id="<?= $propId ?>"
+                                data-property-type="multi_select"
+                                <?= !$dbConnected ? ' disabled' : '' ?>
+                              >
+                              <?= View::escape((string) $option) ?>
+                            </span>
+                          </label>
+                        <?php endforeach; ?>
+                      </div>
+                    </fieldset>
+                  <?php elseif ($propType === 'select') : ?>
+                    <label class="dg-field">
+                      <span><?= View::escape($fieldLabel) ?></span>
+                      <select
+                        name="<?= View::escape($fieldName) ?>"
+                        data-property-id="<?= $propId ?>"
+                        data-property-type="select"
+                        <?= !$dbConnected ? ' disabled' : '' ?>
+                      >
+                        <option value="">— bitte wählen —</option>
+                        <?php foreach ($allowed as $option) : ?>
+                          <option value="<?= View::escape((string) $option) ?>"><?= View::escape((string) $option) ?></option>
+                        <?php endforeach; ?>
+                      </select>
+                    </label>
+                  <?php elseif ($propType === 'date') : ?>
+                    <label class="dg-field">
+                      <span><?= View::escape($fieldLabel) ?></span>
+                      <input
+                        type="date"
+                        name="<?= View::escape($fieldName) ?>"
+                        data-property-id="<?= $propId ?>"
+                        data-property-type="date"
+                        <?= !$dbConnected ? ' disabled' : '' ?>
+                      >
+                    </label>
+                  <?php elseif ($propType === 'integer') : ?>
+                    <label class="dg-field">
+                      <span><?= View::escape($fieldLabel) ?></span>
+                      <input
+                        type="number"
+                        step="1"
+                        name="<?= View::escape($fieldName) ?>"
+                        data-property-id="<?= $propId ?>"
+                        data-property-type="integer"
+                        <?= !$dbConnected ? ' disabled' : '' ?>
+                      >
+                    </label>
+                  <?php elseif ($propType === 'decimal') : ?>
+                    <label class="dg-field">
+                      <span><?= View::escape($fieldLabel) ?></span>
+                      <input
+                        type="text"
+                        inputmode="decimal"
+                        name="<?= View::escape($fieldName) ?>"
+                        data-property-id="<?= $propId ?>"
+                        data-property-type="decimal"
+                        <?= !$dbConnected ? ' disabled' : '' ?>
+                      >
+                    </label>
+                  <?php else : ?>
+                    <label class="dg-field<?= in_array($propType, ['text'], true) ? ' dg-field--wide' : '' ?>">
+                      <span><?= View::escape($fieldLabel) ?></span>
+                      <input
+                        type="text"
+                        name="<?= View::escape($fieldName) ?>"
+                        data-property-id="<?= $propId ?>"
+                        data-property-type="text"
+                        <?= !$dbConnected ? ' disabled' : '' ?>
+                      >
+                    </label>
+                  <?php endif; ?>
+                <?php endforeach; ?>
+              </div>
+            </fieldset>
+          <?php endforeach; ?>
+        <?php endif; ?>
       </div>
     </div>
 

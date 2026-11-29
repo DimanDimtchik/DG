@@ -255,6 +255,7 @@ final class CalendarArticleRepository
             );
             $stmt->execute($fields);
             ArticlePurchaseSourceRepository::replaceFromInput($id, $input);
+            ArticlePropertyRepository::replaceValuesFromInput($id, $input);
 
             return $id;
         }
@@ -273,6 +274,7 @@ final class CalendarArticleRepository
         }
         if ($newId > 0) {
             ArticlePurchaseSourceRepository::replaceFromInput($newId, $input);
+            ArticlePropertyRepository::replaceValuesFromInput($newId, $input);
         }
 
         return $newId;

@@ -362,6 +362,48 @@
     });
   }
 
+  function clearPropertyValues() {
+    form.querySelectorAll('[data-property-id]').forEach(function (el) {
+      const type = el.getAttribute('data-property-type') || 'text';
+      if (type === 'boolean' || type === 'multi_select') {
+        el.checked = false;
+      } else {
+        el.value = '';
+      }
+    });
+  }
+
+  function fillPropertyValues(values) {
+    clearPropertyValues();
+    const map = values && typeof values === 'object' ? values : {};
+    form.querySelectorAll('[data-property-id]').forEach(function (el) {
+      const pid = String(el.getAttribute('data-property-id') || '');
+      if (!pid || (!Object.prototype.hasOwnProperty.call(map, pid) && !Object.prototype.hasOwnProperty.call(map, Number(pid)))) {
+        return;
+      }
+      const raw = Object.prototype.hasOwnProperty.call(map, pid) ? map[pid] : map[Number(pid)];
+      const type = el.getAttribute('data-property-type') || 'text';
+      if (type === 'boolean') {
+        el.checked = raw === true || raw === 1 || raw === '1';
+        return;
+      }
+      if (type === 'multi_select') {
+        const selected = Array.isArray(raw) ? raw.map(String) : [];
+        el.checked = selected.indexOf(String(el.value)) !== -1;
+        return;
+      }
+      if (type === 'decimal' && raw != null && raw !== '') {
+        let dec = String(raw).replace('.', ',');
+        if (dec.indexOf(',') !== -1) {
+          dec = dec.replace(/0+$/, '').replace(/,$/, '');
+        }
+        el.value = dec;
+        return;
+      }
+      el.value = raw == null ? '' : String(raw);
+    });
+  }
+
   function resetForm() {
     form.reset();
     if (idInput) {
@@ -403,6 +445,7 @@
     if (stockPlaceModeSelect) stockPlaceModeSelect.value = 'flexible';
     refreshStockCascade({ hall: false, shelf: false, place: false });
     renderPurchaseSources([{}]);
+    clearPropertyValues();
   }
 
   function setWorkMinutes(minutes) {
@@ -500,6 +543,7 @@
       toggleStockFields();
       updatePositionPreview();
       renderPurchaseSources(data.purchase_sources || [{}]);
+      fillPropertyValues(data.property_values || {});
       if (formTitle) {
         formTitle.textContent = kindLabel(kind) + ' bearbeiten';
       }

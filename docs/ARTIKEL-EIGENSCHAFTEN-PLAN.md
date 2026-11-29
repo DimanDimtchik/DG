@@ -129,7 +129,7 @@ Nicht jeder Artikel braucht alle Bereiche. **Aktivierung der Gruppe** steuert Si
 Token: 🟢 Doc/Seed/Guard · 🟡 Service+UI · 🔴 Gate / Lizenz / großer Querschnitt.
 
 **Chat-Prompt-Vorlage:**  
-`Artikel-Eigenschaften AP1 ✅. Nächster Block AP2: laut docs/ARTIKEL-EIGENSCHAFTEN-PLAN.md (nur diese Mini-ID).`
+`Artikel-Eigenschaften AP2b ✅. Nächster Block AP2c: laut docs/ARTIKEL-EIGENSCHAFTEN-PLAN.md (nur diese Mini-ID).`
 
 ---
 
@@ -157,7 +157,7 @@ Der Artikel-Anker `views/settings/tab-calendar-articles.php` ist groß genug, da
 
 - [x] **AP2a Spec:** Zerlegung in kleine UI-Blöcke beschlossen
 - [x] **AP2a** Einstellungen / Katalog-Nebenreiter: Gruppen aktivieren/deaktivieren (+ Guard) — 2026-11-29
-- [ ] **AP2b** Artikel-Formular: Merkmal-Blöcke nur aktiver Gruppen; Speichern/Lesen der Werte; Katalog-Klassen laut [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md)
+- [x] **AP2b** Artikel-Formular: Merkmal-Blöcke nur aktiver Gruppen; Speichern/Lesen der Werte; Katalog-Klassen laut [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) — 2026-11-29
 - [ ] **AP2c** Pflicht/Validierung, Endnutzer-Texte, UI-Guard / Selftest
 
 **Voraussetzung für sinnvollen Sichttest:** AP3a Basisgruppen oder minimale Testgruppen vorhanden.

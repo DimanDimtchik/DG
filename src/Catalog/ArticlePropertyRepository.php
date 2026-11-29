@@ -531,6 +531,128 @@ final class ArticlePropertyRepository
     }
 
     /**
+     * Aktive Gruppen mit ihren Definitionen für die Artikelmaske.
+     *
+     * @return list<array{id:int,code:string,label:string,properties:list<array<string,mixed>>}>
+     */
+    public static function activeFormGroups(): array
+    {
+        $defs = self::listActiveDefinitions();
+        $groups = [];
+        foreach ($defs as $prop) {
+            $gid = (int) ($prop['group_id'] ?? 0);
+            if ($gid < 1) {
+                continue;
+            }
+            if (!isset($groups[$gid])) {
+                $groups[$gid] = [
+                    'id' => $gid,
+                    'code' => (string) ($prop['group_code'] ?? ''),
+                    'label' => (string) ($prop['group_label'] ?? ''),
+                    'properties' => [],
+                ];
+            }
+            $groups[$gid]['properties'][] = $prop;
+        }
+
+        return array_values($groups);
+    }
+
+    /**
+     * Formularwerte eines Artikels: property_id => kanonischer Wert.
+     *
+     * @return array<int, mixed>
+     */
+    public static function valuesMapForArticle(int $articleId, bool $onlyActiveGroups = true): array
+    {
+        $map = [];
+        foreach (self::valuesForArticle($articleId, $onlyActiveGroups) as $row) {
+            $pid = (int) ($row['property_id'] ?? 0);
+            if ($pid > 0) {
+                $map[$pid] = $row['value'] ?? null;
+            }
+        }
+
+        return $map;
+    }
+
+    /**
+     * @param list<int> $articleIds
+     * @return array<int, array<int, mixed>>
+     */
+    public static function valuesMapsForArticles(array $articleIds, bool $onlyActiveGroups = true): array
+    {
+        $articleIds = array_values(array_unique(array_filter(array_map('intval', $articleIds))));
+        $out = [];
+        foreach ($articleIds as $aid) {
+            $out[$aid] = [];
+        }
+        if ($articleIds === [] || !self::tablesReady()) {
+            return $out;
+        }
+        $placeholders = implode(',', array_fill(0, count($articleIds), '?'));
+        $sql = "SELECT v.*, p.code AS property_code, p.label AS property_label,
+                       p.data_type, p.unit, p.group_id, g.code AS group_code,
+                       COALESCE(i.is_active, 0) AS group_instance_active
+                FROM dg_article_property_values v
+                INNER JOIN dg_article_properties p ON p.id = v.property_id
+                INNER JOIN dg_article_property_groups g ON g.id = p.group_id
+                LEFT JOIN dg_instance_property_groups i ON i.group_id = g.id
+                WHERE v.article_id IN ({$placeholders})";
+        if ($onlyActiveGroups) {
+            $sql .= ' AND COALESCE(i.is_active, 0) = 1';
+        }
+        $stmt = Database::pdo()->prepare($sql);
+        $stmt->execute($articleIds);
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $normalized = self::normalizeValue($row);
+            $aid = (int) ($normalized['article_id'] ?? 0);
+            $pid = (int) ($normalized['property_id'] ?? 0);
+            if ($aid > 0 && $pid > 0) {
+                $out[$aid][$pid] = $normalized['value'] ?? null;
+            }
+        }
+
+        return $out;
+    }
+
+    /**
+     * Speichert Formularwerte nur für aktive Eigenschaften.
+     * Ohne `property_values_present` bleiben bestehende Werte unverändert (Import).
+     *
+     * @param array<string, mixed> $input
+     */
+    public static function replaceValuesFromInput(int $articleId, array $input): void
+    {
+        if ($articleId < 1 || !self::tablesReady()) {
+            return;
+        }
+        if (!isset($input['property_values_present'])) {
+            return;
+        }
+        $raw = $input['property_values'] ?? [];
+        if (!is_array($raw)) {
+            $raw = [];
+        }
+        foreach (self::listActiveDefinitions() as $prop) {
+            $pid = (int) ($prop['id'] ?? 0);
+            if ($pid < 1) {
+                continue;
+            }
+            $type = (string) ($prop['data_type'] ?? self::TYPE_TEXT);
+            $val = $raw[$pid] ?? $raw[(string) $pid] ?? null;
+            if ($type === self::TYPE_BOOLEAN) {
+                self::setValue($articleId, $pid, !empty($val) ? 1 : 0);
+                continue;
+            }
+            if ($type === self::TYPE_MULTI_SELECT && $val === null) {
+                $val = [];
+            }
+            self::setValue($articleId, $pid, $val);
+        }
+    }
+
+    /**
      * Speichert einen typisierten Wert. Leerer Wert löscht den Datensatz.
      *
      * @param mixed $raw
@@ -633,7 +755,9 @@ final class ArticlePropertyRepository
 
         return match ($type) {
             self::TYPE_INTEGER => $row['value_integer'] !== null ? (int) $row['value_integer'] : null,
-            self::TYPE_DECIMAL => $row['value_decimal'] !== null ? (string) $row['value_decimal'] : null,
+            self::TYPE_DECIMAL => $row['value_decimal'] !== null
+                ? self::formatDecimalDisplay((string) $row['value_decimal'])
+                : null,
             self::TYPE_BOOLEAN => $row['value_boolean'] !== null ? ((int) $row['value_boolean'] === 1) : null,
             self::TYPE_DATE => $row['value_date'] !== null ? (string) $row['value_date'] : null,
             self::TYPE_SELECT => $row['value_text'] !== null ? (string) $row['value_text'] : null,
@@ -952,5 +1076,16 @@ final class ArticlePropertyRepository
         }
 
         return number_format((float) $normalized, 6, '.', '');
+    }
+
+    private static function formatDecimalDisplay(string $raw): string
+    {
+        $normalized = str_replace(',', '.', trim($raw));
+        if (!is_numeric($normalized)) {
+            return $raw;
+        }
+        $trimmed = rtrim(rtrim(number_format((float) $normalized, 6, '.', ''), '0'), '.');
+
+        return $trimmed === '' ? '0' : $trimmed;
     }
 }
