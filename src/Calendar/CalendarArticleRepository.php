@@ -187,6 +187,8 @@ final class CalendarArticleRepository
         if ($trackStock === 1) {
             $stockPosition = StockPlaceService::resolveArticlePositionFromInput($input, $id);
         }
+        // Merkmale vor dem Speichern prüfen, damit Kernfelder nicht halb gespeichert werden.
+        ArticlePropertyRepository::validateValuesFromInput($input);
 
         if ($title === '') {
             throw new InvalidArgumentException('Bezeichnung ist erforderlich.');

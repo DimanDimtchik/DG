@@ -129,7 +129,7 @@ Nicht jeder Artikel braucht alle Bereiche. **Aktivierung der Gruppe** steuert Si
 Token: 🟢 Doc/Seed/Guard · 🟡 Service+UI · 🔴 Gate / Lizenz / großer Querschnitt.
 
 **Chat-Prompt-Vorlage:**  
-`Artikel-Eigenschaften AP2b ✅. Nächster Block AP2c: laut docs/ARTIKEL-EIGENSCHAFTEN-PLAN.md (nur diese Mini-ID).`
+`Artikel-Eigenschaften AP2c ✅. Nächster Block AP3: laut docs/ARTIKEL-EIGENSCHAFTEN-PLAN.md (nur diese Mini-ID).`
 
 ---
 
@@ -158,7 +158,7 @@ Der Artikel-Anker `views/settings/tab-calendar-articles.php` ist groß genug, da
 - [x] **AP2a Spec:** Zerlegung in kleine UI-Blöcke beschlossen
 - [x] **AP2a** Einstellungen / Katalog-Nebenreiter: Gruppen aktivieren/deaktivieren (+ Guard) — 2026-11-29
 - [x] **AP2b** Artikel-Formular: Merkmal-Blöcke nur aktiver Gruppen; Speichern/Lesen der Werte; Katalog-Klassen laut [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) — 2026-11-29
-- [ ] **AP2c** Pflicht/Validierung, Endnutzer-Texte, UI-Guard / Selftest
+- [x] **AP2c** Pflicht/Validierung, Endnutzer-Texte, UI-Guard / Selftest — 2026-11-29
 
 **Voraussetzung für sinnvollen Sichttest:** AP3a Basisgruppen oder minimale Testgruppen vorhanden.
 
@@ -222,4 +222,4 @@ Siehe Parent-Tabelle; erst nach stabilem AP1–AP7 und Kapazität (Hetzner/Lohn/
 
 ## Nächster Schritt
 
-**AP1 ✅.** Nächster baubarer Block: **AP2** (UI Gruppen aktivieren + Artikel-Maske) — nur nach Auftrag. Priorität hinter Phase A / Hetzner / Lohn-Gates, sofern nicht vorgezogen.
+**AP0–AP2 ✅.** Nächster baubarer Block: **AP3** (Basis-Seeds) — nur nach Auftrag. Priorität hinter Phase A / Hetzner / Lohn-Gates, sofern nicht vorgezogen.

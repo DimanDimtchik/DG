@@ -620,4 +620,17 @@
       trackStockInput.checked = true;
     }
   }
+
+  const editArticleId = urlParams.get('edit_article');
+  if (editArticleId) {
+    const editBtn = document.querySelector('.dg-cal-edit-article[data-article-id="' + editArticleId + '"]');
+    if (editBtn) {
+      editBtn.click();
+    }
+  } else if (urlParams.get('focus') === 'article_form') {
+    if (formPanel) {
+      formPanel.open = true;
+    }
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 })();

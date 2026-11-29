@@ -4140,6 +4140,14 @@ switch ($path) {
                     }
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
+                    if (isset($_POST['articles_save'])) {
+                        $editArticleId = (int) ($_POST['article_id'] ?? 0);
+                        if ($editArticleId > 0) {
+                            $redirect .= '&edit_article=' . $editArticleId;
+                        } else {
+                            $redirect .= '&focus=article_form';
+                        }
+                    }
                 }
             }
             header('Location: ' . $redirect, true, 302);

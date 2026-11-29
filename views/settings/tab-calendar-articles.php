@@ -91,19 +91,19 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
     <div class="dg-page-header">
       <div>
         <h3 class="dg-subsection-title">Eigenschaftsgruppen</h3>
-        <p class="dg-muted">Hier aktivierst du nur die Gruppen, die diese Instanz in der Artikelmaske sehen soll. Inaktive Gruppen bleiben im Kern vorhanden, erscheinen aber in der Oberfläche nicht.</p>
+        <p class="dg-muted">Hier legst du fest, welche Merkmal-Gruppen in der Artikelmaske sichtbar sind. Deaktivierte Gruppen bleiben gespeichert, erscheinen aber nicht beim Bearbeiten.</p>
       </div>
     </div>
     <?php if (($articlePropertyGroups ?? []) === []) : ?>
-      <p class="dg-muted">Noch keine Eigenschaftsgruppen vorhanden. Nächster Schritt ist AP3 mit Basisgruppen und optionalen Branchenpaketen.</p>
+      <p class="dg-muted">Noch keine Merkmal-Gruppen vorhanden. Sobald Gruppen angelegt sind, kannst du sie hier aktivieren.</p>
     <?php else : ?>
       <div class="dg-table-wrap">
         <table class="dg-table dg-table--compact">
           <thead>
             <tr>
               <th>Gruppe</th>
-              <th>Code</th>
-              <th>Eigenschaften</th>
+              <th>Kurzname</th>
+              <th>Merkmale</th>
               <th>Status</th>
               <th class="dg-table__actions">Aktion</th>
             </tr>
@@ -483,6 +483,7 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
                 <button
                   type="button"
                   class="dg-button dg-button--small dg-cal-edit-article"
+                  data-article-id="<?= (int) $article['id'] ?>"
                   data-article="<?= View::escape(json_encode([
                       'id' => (int) $article['id'],
                       'article_number' => (string) ($article['article_number'] ?? ''),
@@ -717,11 +718,12 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
       <div class="dg-field dg-field--wide" id="dg_article_property_fields">
         <input type="hidden" name="property_values_present" value="1">
         <?php if ($articlePropertyFormGroups === []) : ?>
-          <p class="dg-muted" id="dg-article-property-empty">Keine aktiven Eigenschaftsgruppen. Aktiviere oben eine Gruppe, damit Merkmale hier erscheinen.</p>
+          <p class="dg-muted" id="dg-article-property-empty">Keine aktiven Merkmal-Gruppen. Aktiviere oben eine Gruppe, damit die Felder hier erscheinen.</p>
         <?php else : ?>
+          <p class="dg-field-hint dg-mb-3" id="dg-article-property-hint">Felder mit * müssen ausgefüllt werden.</p>
           <?php foreach ($articlePropertyFormGroups as $formGroup) : ?>
             <fieldset class="dg-fieldset dg-mb-4" data-property-group="<?= (int) ($formGroup['id'] ?? 0) ?>">
-              <legend><?= View::escape((string) ($formGroup['label'] ?? 'Eigenschaften')) ?></legend>
+              <legend><?= View::escape((string) ($formGroup['label'] ?? 'Merkmale')) ?></legend>
               <div class="dg-form-grid">
                 <?php foreach (($formGroup['properties'] ?? []) as $prop) : ?>
                   <?php
@@ -729,9 +731,16 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
                     $propType = (string) ($prop['data_type'] ?? 'text');
                     $propLabel = (string) ($prop['label'] ?? '');
                     $propUnit = trim((string) ($prop['unit'] ?? ''));
+                    $propRequired = !empty($prop['is_required']);
                     $fieldLabel = $propLabel . ($propUnit !== '' ? ' (' . $propUnit . ')' : '');
+                    if ($propRequired) {
+                        $fieldLabel .= ' *';
+                    }
                     $fieldName = 'property_values[' . $propId . ']';
                     $allowed = is_array($prop['allowed_values'] ?? null) ? $prop['allowed_values'] : [];
+                    $requiredAttr = $propRequired && $dbConnected ? ' required' : '';
+                    $minAttr = ($prop['min_value'] ?? null) !== null ? ' min="' . View::escape((string) $prop['min_value']) . '"' : '';
+                    $maxAttr = ($prop['max_value'] ?? null) !== null ? ' max="' . View::escape((string) $prop['max_value']) . '"' : '';
                   ?>
                   <?php if ($propType === 'boolean') : ?>
                     <label class="dg-field dg-field--checkbox">
@@ -742,13 +751,14 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
                           value="1"
                           data-property-id="<?= $propId ?>"
                           data-property-type="boolean"
+                          <?= $propRequired ? ' data-property-required="1"' : '' ?>
                           <?= !$dbConnected ? ' disabled' : '' ?>
                         >
                         <?= View::escape($fieldLabel) ?>
                       </span>
                     </label>
                   <?php elseif ($propType === 'multi_select') : ?>
-                    <fieldset class="dg-field dg-field--wide">
+                    <fieldset class="dg-field dg-field--wide"<?= $propRequired ? ' data-property-required="1"' : '' ?>>
                       <legend><?= View::escape($fieldLabel) ?></legend>
                       <div class="dg-form-section">
                         <?php foreach ($allowed as $option) : ?>
@@ -775,6 +785,7 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
                         name="<?= View::escape($fieldName) ?>"
                         data-property-id="<?= $propId ?>"
                         data-property-type="select"
+                        <?= $requiredAttr ?>
                         <?= !$dbConnected ? ' disabled' : '' ?>
                       >
                         <option value="">— bitte wählen —</option>
@@ -791,6 +802,7 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
                         name="<?= View::escape($fieldName) ?>"
                         data-property-id="<?= $propId ?>"
                         data-property-type="date"
+                        <?= $requiredAttr ?>
                         <?= !$dbConnected ? ' disabled' : '' ?>
                       >
                     </label>
@@ -803,6 +815,9 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
                         name="<?= View::escape($fieldName) ?>"
                         data-property-id="<?= $propId ?>"
                         data-property-type="integer"
+                        <?= $requiredAttr ?>
+                        <?= $minAttr ?>
+                        <?= $maxAttr ?>
                         <?= !$dbConnected ? ' disabled' : '' ?>
                       >
                     </label>
@@ -815,6 +830,7 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
                         name="<?= View::escape($fieldName) ?>"
                         data-property-id="<?= $propId ?>"
                         data-property-type="decimal"
+                        <?= $requiredAttr ?>
                         <?= !$dbConnected ? ' disabled' : '' ?>
                       >
                     </label>
@@ -826,6 +842,7 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
                         name="<?= View::escape($fieldName) ?>"
                         data-property-id="<?= $propId ?>"
                         data-property-type="text"
+                        <?= $requiredAttr ?>
                         <?= !$dbConnected ? ' disabled' : '' ?>
                       >
                     </label>

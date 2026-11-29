@@ -617,6 +617,93 @@ final class ArticlePropertyRepository
     }
 
     /**
+     * Prüft Formularwerte aktiver Eigenschaften (Pflicht, Typ, Min/Max, Auswahlliste).
+     * Ohne `property_values_present` keine Prüfung (Import bleibt unverändert).
+     *
+     * @param array<string, mixed> $input
+     */
+    public static function validateValuesFromInput(array $input): void
+    {
+        if (!isset($input['property_values_present']) || !self::tablesReady()) {
+            return;
+        }
+        $raw = $input['property_values'] ?? [];
+        if (!is_array($raw)) {
+            $raw = [];
+        }
+        foreach (self::listActiveDefinitions() as $prop) {
+            $pid = (int) ($prop['id'] ?? 0);
+            if ($pid < 1) {
+                continue;
+            }
+            $label = trim((string) ($prop['label'] ?? 'Merkmal'));
+            if ($label === '') {
+                $label = 'Merkmal';
+            }
+            $type = (string) ($prop['data_type'] ?? self::TYPE_TEXT);
+            $val = $raw[$pid] ?? $raw[(string) $pid] ?? null;
+            $required = !empty($prop['is_required']);
+
+            if ($type === self::TYPE_BOOLEAN) {
+                if ($required && empty($val)) {
+                    throw new InvalidArgumentException('Bitte „' . $label . '“ ausfüllen.');
+                }
+                continue;
+            }
+
+            if ($type === self::TYPE_MULTI_SELECT && $val === null) {
+                $val = [];
+            }
+
+            $empty = self::isRawValueEmpty($type, $val);
+            if ($required && $empty) {
+                throw new InvalidArgumentException('Bitte „' . $label . '“ ausfüllen.');
+            }
+            if ($empty) {
+                continue;
+            }
+
+            try {
+                $packed = self::packValue($type, $val);
+            } catch (InvalidArgumentException $e) {
+                throw new InvalidArgumentException('„' . $label . '“: ' . $e->getMessage(), 0, $e);
+            }
+
+            $allowed = is_array($prop['allowed_values'] ?? null) ? $prop['allowed_values'] : [];
+            if ($allowed !== [] && ($type === self::TYPE_SELECT || $type === self::TYPE_MULTI_SELECT)) {
+                $selected = $type === self::TYPE_MULTI_SELECT
+                    ? self::decodeJsonList($packed['value_json'] ?? null)
+                    : [trim((string) ($packed['value_text'] ?? ''))];
+                foreach ($selected as $item) {
+                    if (!in_array((string) $item, array_map('strval', $allowed), true)) {
+                        throw new InvalidArgumentException(
+                            '„' . $label . '“: Bitte einen der vorgegebenen Werte wählen.'
+                        );
+                    }
+                }
+            }
+
+            if ($type === self::TYPE_INTEGER || $type === self::TYPE_DECIMAL) {
+                $num = $type === self::TYPE_INTEGER
+                    ? (float) ($packed['value_integer'] ?? 0)
+                    : (float) ($packed['value_decimal'] ?? 0);
+                $min = $prop['min_value'] ?? null;
+                $max = $prop['max_value'] ?? null;
+                if ($min !== null && $num < (float) $min) {
+                    throw new InvalidArgumentException(
+                        '„' . $label . '“: Wert muss mindestens ' . self::formatBoundDisplay($min) . ' sein.'
+                    );
+                }
+                if ($max !== null && $num > (float) $max) {
+                    throw new InvalidArgumentException(
+                        '„' . $label . '“: Wert darf höchstens ' . self::formatBoundDisplay($max) . ' sein.'
+                    );
+                }
+            }
+        }
+    }
+
+    /**
      * Speichert Formularwerte nur für aktive Eigenschaften.
      * Ohne `property_values_present` bleiben bestehende Werte unverändert (Import).
      *
@@ -630,6 +717,7 @@ final class ArticlePropertyRepository
         if (!isset($input['property_values_present'])) {
             return;
         }
+        self::validateValuesFromInput($input);
         $raw = $input['property_values'] ?? [];
         if (!is_array($raw)) {
             $raw = [];
@@ -886,7 +974,7 @@ final class ArticlePropertyRepository
             return $empty;
         }
         if (!is_numeric($raw)) {
-            throw new InvalidArgumentException('Ganzzahl erwartet.');
+            throw new InvalidArgumentException('Bitte eine ganze Zahl eingeben.');
         }
         $empty['empty'] = false;
         $empty['value_integer'] = (int) $raw;
@@ -905,7 +993,7 @@ final class ArticlePropertyRepository
         }
         $normalized = str_replace(',', '.', trim((string) $raw));
         if (!is_numeric($normalized)) {
-            throw new InvalidArgumentException('Dezimalzahl erwartet.');
+            throw new InvalidArgumentException('Bitte eine Zahl eingeben (auch mit Komma).');
         }
         $empty['empty'] = false;
         $empty['value_decimal'] = number_format((float) $normalized, 6, '.', '');
@@ -941,7 +1029,7 @@ final class ArticlePropertyRepository
 
             return $empty;
         }
-        throw new InvalidArgumentException('Ja/Nein-Wert erwartet.');
+        throw new InvalidArgumentException('Bitte Ja oder Nein wählen.');
     }
 
     /**
@@ -955,7 +1043,7 @@ final class ArticlePropertyRepository
             return $empty;
         }
         if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $text)) {
-            throw new InvalidArgumentException('Datum im Format JJJJ-MM-TT erwartet.');
+            throw new InvalidArgumentException('Bitte ein gültiges Datum wählen.');
         }
         $empty['empty'] = false;
         $empty['value_date'] = $text;
@@ -1087,5 +1175,39 @@ final class ArticlePropertyRepository
         $trimmed = rtrim(rtrim(number_format((float) $normalized, 6, '.', ''), '0'), '.');
 
         return $trimmed === '' ? '0' : $trimmed;
+    }
+
+    private static function formatBoundDisplay(mixed $raw): string
+    {
+        return self::formatDecimalDisplay((string) $raw);
+    }
+
+    private static function isRawValueEmpty(string $dataType, mixed $raw): bool
+    {
+        if ($dataType === self::TYPE_MULTI_SELECT) {
+            if ($raw === null || $raw === '') {
+                return true;
+            }
+            if (is_array($raw)) {
+                foreach ($raw as $item) {
+                    if (trim((string) $item) !== '') {
+                        return false;
+                    }
+                }
+
+                return true;
+            }
+        }
+        if ($raw === null) {
+            return true;
+        }
+        if (is_string($raw) && trim($raw) === '') {
+            return true;
+        }
+        if (is_array($raw) && $raw === []) {
+            return true;
+        }
+
+        return false;
     }
 }
