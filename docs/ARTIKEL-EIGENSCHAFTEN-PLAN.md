@@ -115,7 +115,7 @@ Nicht jeder Artikel braucht alle Bereiche. **Aktivierung der Gruppe** steuert Si
 |----|--------|-----------|--------|-------|
 | **AP0** | Dieser Plan + Ist-Inventar + Entscheidungen | — | [x] 2026-11-28 | 🟢 |
 | **AP1** | Datenmodell: Gruppen, Eigenschaften, Werte, Instanz-Aktivierung | 1 | [x] 2026-11-28 | 🟡 |
-| **AP2** | UI: Artikel maske — aktive Gruppen, Validierung | 2 | [ ] | 🟡 |
+| **AP2** | UI: Gruppen + Artikel-Maske (aufgeteilt) | 2 | [~] zerlegt 2026-11-29 | 🟡 |
 | **AP3** | Seed: Basisgruppen (Allgemein, Maße, Lager, Dienstleistung) | 3 | [ ] | 🟢 |
 | **AP4** | Branchenpakete (Gastronomie, KFZ, …) als **optionale** Seeds | 4 | [ ] | 🟢 |
 | **AP5** | Lager-Anbindung: Merkmale → Platz/Scan/Warnungen (read) | 5 | [ ] | 🟡 |
@@ -151,11 +151,16 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 - [x] `ArticlePropertyRepository` + Selftest `bin/article-properties-ap1-selftest.php` (CRUD, Aktivierung filtert Definitionen)
 - [x] Löschschutz: aktive Gruppe / Gruppe mit Werten → Fehler, kein stilles Löschen
 
-### AP2 — UI Artikel & Leistungen (🟡)
+### AP2 — UI Artikel & Leistungen (🟡) — **für tokenarm aufgeteilt 2026-11-29**
 
-- [ ] Einstellungen (oder Katalog-Nebenreiter): Gruppen aktivieren/deaktivieren
-- [ ] Artikel-Formular: Blöcke nur aktiver Gruppen; Katalog-Klassen laut [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md)
-- [ ] Endnutzer-Texte ohne Plan-Codes (`AP1` …)
+Der Artikel-Anker `views/settings/tab-calendar-articles.php` ist groß genug, dass AP2 als ein Block zu breit wäre. Daher Aufteilung:
+
+- [x] **AP2a Spec:** Zerlegung in kleine UI-Blöcke beschlossen
+- [ ] **AP2a** Einstellungen / Katalog-Nebenreiter: Gruppen aktivieren/deaktivieren (+ Guard)
+- [ ] **AP2b** Artikel-Formular: Merkmal-Blöcke nur aktiver Gruppen; Speichern/Lesen der Werte; Katalog-Klassen laut [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md)
+- [ ] **AP2c** Pflicht/Validierung, Endnutzer-Texte, UI-Guard / Selftest
+
+**Voraussetzung für sinnvollen Sichttest:** AP3a Basisgruppen oder minimale Testgruppen vorhanden.
 
 ### AP3 — Basis-Seeds (🟢)
 
