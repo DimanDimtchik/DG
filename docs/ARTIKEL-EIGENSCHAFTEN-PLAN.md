@@ -1,11 +1,11 @@
 # DG CRM — Artikel & Leistungen: dynamische Eigenschaften (Zukunft)
 
-> **Status:** Plan · **AP0–AP3 ✅** · ab AP4 nur nach Auftrag.  
+> **Status:** Plan · **AP0–AP4 ✅** · ab AP5 nur nach Auftrag.  
 > **Issue:** [#1 Artikel Eigenschaften](https://github.com/DimanDimtchik/DG/issues/1)  
 > **Anker heute:** `dg_calendar_articles` · Lager [`LAGER-WIRTSCHAFT.md`](LAGER-WIRTSCHAFT.md) · FiBu-Anlagenbuch später ([`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) § Jahresblock)  
 > **Agent-Regel:** Pro Chat **eine** Mini-ID (AP…). Spec nur dieser Abschnitt + genannte Dateien.
 
-Stand: **2026-11-30** · Branch-Empfehlung: `cursor/artikel-eigenschaften-…`
+Stand: **2026-11-30** · Branch: `cursor/artikel-eigenschaften-plan-83c3`
 
 ---
 
@@ -61,7 +61,7 @@ Ein **universeller Artikel- und Leistungsstamm** mit **maximalem Eigenschaftskat
 |----------|-------|---------|
 | Katalog `dg_calendar_articles` | ✅ | `catalog_kind` Ware/Leistung, Nummer, GTIN, Steuer, Preis, Garantie, Online-Preisliste |
 | Lager Stufe A–C Teil | ✅ | `track_stock`, Bewegungen, Inventur, Plätze, Reservierung, Einkaufsquellen — [`LAGER-WIRTSCHAFT.md`](LAGER-WIRTSCHAFT.md) |
-| Dynamische Eigenschaften / Gruppen | ❌ | Ziel dieses Plans |
+| Dynamische Eigenschaften / Gruppen | ✅ AP1–AP4 | Modell + UI + Basis-/Branchen-Seeds (Default inaktiv) |
 | Chargen / Serien / MHD | ❌ | Lager-„bewusst später“ — hängt an Merkmalgruppen |
 | Anlagenbuch / AfA am Abschluss | ❌ | Roadmap; Anschaffungsrechner leicht vorhanden |
 | Varianten / Verpackungshierarchie | ❌ | spätere AP-Phasen |
@@ -117,7 +117,7 @@ Nicht jeder Artikel braucht alle Bereiche. **Aktivierung der Gruppe** steuert Si
 | **AP1** | Datenmodell: Gruppen, Eigenschaften, Werte, Instanz-Aktivierung | 1 | [x] 2026-11-28 | 🟡 |
 | **AP2** | UI: Gruppen + Artikel-Maske (aufgeteilt) | 2 | [x] AP2a–c ✅ 2026-11-29 | 🟡 |
 | **AP3** | Seed: Basisgruppen (Allgemein, Maße, Lager, Dienstleistung) | 3 | [x] 2026-11-30 | 🟢 |
-| **AP4** | Branchenpakete (Gastronomie, KFZ, …) als **optionale** Seeds | 4 | [ ] | 🟢 |
+| **AP4** | Branchenpakete (Gastronomie, KFZ, …) als **optionale** Seeds | 4 | [x] 2026-11-30 | 🟢 |
 | **AP5** | Lager-Anbindung: Merkmale → Platz/Scan/Warnungen (read) | 5 | [ ] | 🟡 |
 | **AP6** | Rolle Anlagevermögen am Stamm (Flag + FiBu-Felder-Hooks) | 6 | [ ] | 🟡 |
 | **AP7** | Historie / GoBD-Protokoll Merkmaländerungen | 7 | [ ] | 🟡 |
@@ -129,7 +129,7 @@ Nicht jeder Artikel braucht alle Bereiche. **Aktivierung der Gruppe** steuert Si
 Token: 🟢 Doc/Seed/Guard · 🟡 Service+UI · 🔴 Gate / Lizenz / großer Querschnitt.
 
 **Chat-Prompt-Vorlage:**  
-`Artikel-Eigenschaften AP3 ✅. Nächster Block AP4: laut docs/ARTIKEL-EIGENSCHAFTEN-PLAN.md (nur diese Mini-ID).`
+`Artikel-Eigenschaften AP4 ✅. Nächster Block AP5: laut docs/ARTIKEL-EIGENSCHAFTEN-PLAN.md (nur diese Mini-ID).`
 
 ---
 
@@ -169,10 +169,22 @@ Der Artikel-Anker `views/settings/tab-calendar-articles.php` ist groß genug, da
 - [x] **Kein** Merkmal „lagergeführt“ — Kernfeld `track_stock` („Lagerbestand führen“) bleibt führend; Gruppe *Lagerung* nur Hinweise
 - [x] Selftest `bin/article-properties-ap3-selftest.php` + Satisfaction in `MigrationRunner`
 
-### AP4 — Branchenpakete optional (🟢)
+### AP4 — Branchenpakete optional (🟢) — **erledigt 2026-11-30**
 
-- [ ] Seeds z. B. `gastronomie`, `kfz`, `pharma`, `elektronik`, `textil` — **Default: inaktiv**
-- [ ] Dokumentation: welche Gruppe wofür; kein Zwang zur Aktivierung
+- [x] Migration **164** `164_article_property_industry_seeds.sql`: Gruppen `gastronomie`, `kfz`, `pharma`, `elektronik`, `textil` (Codes stabil, Labels DE, `is_system`, **Default inaktiv**)
+- [x] Kern-Merkmale je Paket (Allergene/Kühlung · Kennzeichen/FIN/Kraftstoff · PZN/Wirkstoff · Spannung/IP · Größe/Pflege); Select mit `allowed_values_json` wo sinnvoll
+- [x] Selftest `bin/article-properties-ap4-selftest.php` + Satisfaction in `MigrationRunner`
+- [x] Dokumentation welche Gruppe wofür (unten); **kein Zwang** zur Aktivierung
+
+| Code | Wofür | Typische Merkmale |
+|------|--------|-------------------|
+| `gastronomie` | Speisen/Getränke | Allergene, Kühlpflicht, Haltbarkeit, Alkohol % |
+| `kfz` | Fahrzeuge / KFZ-Teile | Kennzeichen, FIN/VIN, Kraftstoff, Hubraum |
+| `pharma` | Gesundheitsartikel (Stammdaten) | PZN, Wirkstoff, Rezeptpflicht, Darreichungsform |
+| `elektronik` | Geräte / Bauteile | Spannung, Leistung, IP-Schutzart, Energieeffizienz |
+| `textil` | Bekleidung / Stoffe | Größe, Zusammensetzung, Pflegehinweis, Textiltyp |
+
+Hinweis: Branchenrecht (Allergene, Rezeptpflicht, …) speichert strukturierte Hinweise — keine Abgabe-/Gefahrgut-Buchung. Instanz aktiviert nur benötigte Pakete unter Einstellungen → Artikel-Katalog.
 
 ### AP5 — Lager mitnutzen (🟡)
 
@@ -224,4 +236,4 @@ Siehe Parent-Tabelle; erst nach stabilem AP1–AP7 und Kapazität (Hetzner/Lohn/
 
 ## Nächster Schritt
 
-**AP0–AP3 ✅.** Nächster baubarer Block: **AP4** (optionale Branchenpakete, Default inaktiv) — nur nach Auftrag. Priorität hinter Phase A / Hetzner / Lohn-Gates, sofern nicht vorgezogen.
+**AP0–AP4 ✅.** Nächster baubarer Block: **AP5** (Lager-Anbindung Merkmale read) — nur nach Auftrag. Priorität hinter Phase A / Hetzner / Lohn-Gates, sofern nicht vorgezogen.

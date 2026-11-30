@@ -385,6 +385,7 @@ final class MigrationRunner
                 && self::tableExists($pdo, 'dg_article_property_values')
                 && self::tableExists($pdo, 'dg_instance_property_groups'),
             '163_article_property_base_seeds.sql' => self::hasArticlePropertyBaseSeeds($pdo),
+            '164_article_property_industry_seeds.sql' => self::hasArticlePropertyIndustrySeeds($pdo),
             default => false,
         };
     }
@@ -553,6 +554,7 @@ final class MigrationRunner
             '158_cash_tse_deferred.sql' => true,
             '162_article_properties.sql' => true,
             '163_article_property_base_seeds.sql' => true,
+            '164_article_property_industry_seeds.sql' => true,
         ];
     }
 
@@ -588,6 +590,33 @@ final class MigrationRunner
         );
 
         return $prop !== false && (int) $prop->fetchColumn() >= 4;
+    }
+
+    /** AP4: Branchenpakete gastronomie / kfz / pharma / elektronik / textil. */
+    private static function hasArticlePropertyIndustrySeeds(PDO $pdo): bool
+    {
+        if (!self::tableExists($pdo, 'dg_article_property_groups')
+            || !self::tableExists($pdo, 'dg_article_properties')) {
+            return false;
+        }
+        $stmt = $pdo->query(
+            "SELECT COUNT(DISTINCT code) FROM dg_article_property_groups
+             WHERE code IN ('gastronomie','kfz','pharma','elektronik','textil')"
+        );
+        if ($stmt === false || (int) $stmt->fetchColumn() < 5) {
+            return false;
+        }
+        $prop = $pdo->query(
+            "SELECT COUNT(*) FROM dg_article_properties p
+             INNER JOIN dg_article_property_groups g ON g.id = p.group_id
+             WHERE (g.code = 'gastronomie' AND p.code = 'allergene')
+                OR (g.code = 'kfz' AND p.code = 'kraftstoff')
+                OR (g.code = 'pharma' AND p.code = 'pzn')
+                OR (g.code = 'elektronik' AND p.code = 'spannung_v')
+                OR (g.code = 'textil' AND p.code = 'groesse')"
+        );
+
+        return $prop !== false && (int) $prop->fetchColumn() >= 5;
     }
 
     /** 095: keine aktiven Kalender-Mitarbeiter ohne Kontakt. */
