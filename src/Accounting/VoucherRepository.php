@@ -535,8 +535,24 @@ final class VoucherRepository
         $stmt->execute(['id' => $voucherId]);
         $items = [];
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $lotId = (int) ($row['lot_id'] ?? 0);
+            $lotCode = '';
+            $expiryDate = '';
+            $lotKind = '';
+            if ($lotId > 0 && StockLotRepository::tableReady()) {
+                $lot = StockLotRepository::findById($lotId);
+                if ($lot !== null) {
+                    $lotCode = (string) ($lot['lot_code'] ?? '');
+                    $expiryDate = (string) ($lot['expiry_date'] ?? '');
+                    $lotKind = (string) ($lot['lot_kind'] ?? '');
+                }
+            }
             $items[] = [
                 'article_id' => (string) ($row['article_id'] ?? ''),
+                'lot_id' => $lotId > 0 ? (string) $lotId : '',
+                'lot_code' => $lotCode,
+                'lot_kind' => $lotKind,
+                'expiry_date' => $expiryDate,
                 'catalog_kind' => (string) ($row['catalog_kind'] ?? ''),
                 'article_number' => (string) ($row['article_number'] ?? ''),
                 'title' => (string) ($row['title'] ?? ''),
@@ -569,19 +585,35 @@ final class VoucherRepository
             return;
         }
 
+        $hasLotCol = false;
+        try {
+            $col = $pdo->query("SHOW COLUMNS FROM dg_voucher_items LIKE 'lot_id'");
+            $hasLotCol = $col !== false && $col->fetchColumn() !== false;
+        } catch (Throwable) {
+            $hasLotCol = false;
+        }
+
         $stmt = $pdo->prepare(
-            'INSERT INTO dg_voucher_items (
-                voucher_id, line_no, article_id, catalog_kind, article_number, title,
-                area_id, area_name, unit, quantity, unit_price_gross, gross_amount, tax_rate, tax_type
-            ) VALUES (
-                :voucher_id, :line_no, :article_id, :catalog_kind, :article_number, :title,
-                :area_id, :area_name, :unit, :quantity, :unit_price_gross, :gross_amount, :tax_rate, :tax_type
-            )'
+            $hasLotCol
+                ? 'INSERT INTO dg_voucher_items (
+                    voucher_id, line_no, article_id, lot_id, catalog_kind, article_number, title,
+                    area_id, area_name, unit, quantity, unit_price_gross, gross_amount, tax_rate, tax_type
+                ) VALUES (
+                    :voucher_id, :line_no, :article_id, :lot_id, :catalog_kind, :article_number, :title,
+                    :area_id, :area_name, :unit, :quantity, :unit_price_gross, :gross_amount, :tax_rate, :tax_type
+                )'
+                : 'INSERT INTO dg_voucher_items (
+                    voucher_id, line_no, article_id, catalog_kind, article_number, title,
+                    area_id, area_name, unit, quantity, unit_price_gross, gross_amount, tax_rate, tax_type
+                ) VALUES (
+                    :voucher_id, :line_no, :article_id, :catalog_kind, :article_number, :title,
+                    :area_id, :area_name, :unit, :quantity, :unit_price_gross, :gross_amount, :tax_rate, :tax_type
+                )'
         );
 
         $lineNo = 1;
         foreach ($itemRows as $row) {
-            $stmt->execute([
+            $params = [
                 'voucher_id' => $voucherId,
                 'line_no' => $lineNo,
                 'article_id' => max(0, (int) ($row['article_id'] ?? 0)),
@@ -596,7 +628,12 @@ final class VoucherRepository
                 'gross_amount' => self::parseMoney($row['gross_amount'] ?? 0),
                 'tax_rate' => (int) ($row['tax_rate'] ?? 19),
                 'tax_type' => (string) ($row['tax_type'] ?? 'ust19'),
-            ]);
+            ];
+            if ($hasLotCol) {
+                $lotId = max(0, (int) ($row['lot_id'] ?? 0));
+                $params['lot_id'] = $lotId > 0 ? $lotId : null;
+            }
+            $stmt->execute($params);
             $lineNo++;
         }
     }

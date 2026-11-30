@@ -108,6 +108,15 @@
       return line;
     });
 
+    if (data.lots && data.lots.length) {
+      html += '<section class="dg-audit-block"><h3 class="dg-subsection-title">Chargen / Serien</h3><div class="dg-table-wrap"><table class="dg-table dg-table--compact"><thead><tr><th>Art</th><th>Nummer</th><th>MHD</th><th>Bestand</th></tr></thead><tbody>';
+      data.lots.forEach(function (lot) {
+        html += '<tr><td>' + esc(lot.kind_label || lot.lot_kind || '') + '</td><td>' + esc(lot.lot_code || '') +
+          '</td><td>' + esc(lot.expiry_date || '—') + '</td><td>' + fmtQty(lot.qty) + '</td></tr>';
+      });
+      html += '</tbody></table></div></section>';
+    }
+
     if (data.places_overview && data.places_overview.length) {
       html += '<section class="dg-audit-block"><h3 class="dg-subsection-title">Stellplätze</h3><div class="dg-table-wrap"><table class="dg-table dg-table--compact"><thead><tr><th>Code</th><th>Art</th><th>Modus</th><th>Status</th></tr></thead><tbody>';
       data.places_overview.forEach(function (place) {
@@ -117,9 +126,14 @@
     }
 
     if (data.movements && data.movements.length) {
-      html += '<section class="dg-audit-block"><h3 class="dg-subsection-title">Letzte Bewegungen</h3><div class="dg-table-wrap"><table class="dg-table dg-table--compact"><thead><tr><th>Datum</th><th>Artikel</th><th>Menge</th><th>Art</th><th>Notiz</th></tr></thead><tbody>';
+      html += '<section class="dg-audit-block"><h3 class="dg-subsection-title">Letzte Bewegungen</h3><div class="dg-table-wrap"><table class="dg-table dg-table--compact"><thead><tr><th>Datum</th><th>Artikel</th><th>Charge</th><th>Menge</th><th>Art</th><th>Notiz</th></tr></thead><tbody>';
       data.movements.forEach(function (mov) {
-        html += '<tr><td>' + esc(mov.movement_date) + '</td><td>' + esc(mov.article_number) + ' — ' + esc(mov.title) + '</td><td>' + fmtQty(mov.quantity) + ' ' + esc(mov.unit) + '</td><td>' + esc(mov.reason) + '</td><td>' + esc(mov.note) + '</td></tr>';
+        var lotCell = mov.lot_code
+          ? (esc(mov.lot_code) + (mov.lot_expiry_date ? ' · MHD ' + esc(mov.lot_expiry_date) : ''))
+          : '—';
+        html += '<tr><td>' + esc(mov.movement_date) + '</td><td>' + esc(mov.article_number) + ' — ' + esc(mov.title) +
+          '</td><td>' + lotCell + '</td><td>' + fmtQty(mov.quantity) + ' ' + esc(mov.unit) + '</td><td>' + esc(mov.reason) +
+          '</td><td>' + esc(mov.note) + '</td></tr>';
       });
       html += '</tbody></table></div></section>';
     }

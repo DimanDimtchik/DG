@@ -424,6 +424,8 @@ spl_autoload_register(static function (string $class): void {
         'BankGhostDetectionService' => '/src/Accounting/BankGhostDetectionService.php',
         'BankReconciliationService' => '/src/Accounting/BankReconciliationService.php',
         'StockMovementRepository' => '/src/Inventory/StockMovementRepository.php',
+        'StockLotRepository' => '/src/Inventory/StockLotRepository.php',
+        'StockLotService' => '/src/Inventory/StockLotService.php',
         'StockMovementService' => '/src/Inventory/StockMovementService.php',
         'StockInventoryService' => '/src/Inventory/StockInventoryService.php',
         'StockInventoryPrintService' => '/src/Inventory/StockInventoryPrintService.php',

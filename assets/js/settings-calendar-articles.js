@@ -26,6 +26,11 @@
   const priceListOnlineInput = document.getElementById('dg_article_price_list_online');
   const stockFieldsWrap = document.getElementById('dg_article_stock_fields');
   const trackStockInput = document.getElementById('dg_article_track_stock');
+  const trackLotInput = document.getElementById('dg_article_track_lot');
+  const trackSerialInput = document.getElementById('dg_article_track_serial');
+  const trackExpiryInput = document.getElementById('dg_article_track_expiry');
+  const stockLotsWrap = document.getElementById('dg_article_stock_lots_wrap');
+  const stockLotsBody = document.getElementById('dg_article_stock_lots_body');
   const fixedAssetFieldsWrap = document.getElementById('dg_article_fixed_asset_fields');
   const fixedAssetInput = document.getElementById('dg_article_is_fixed_asset');
   const afaPresetSelect = document.getElementById('dg_article_afa_preset');
@@ -311,6 +316,26 @@
     });
   }
 
+  function renderStockLots(lots) {
+    if (!stockLotsBody) {
+      return;
+    }
+    const rows = Array.isArray(lots) ? lots : [];
+    if (stockLotsWrap) {
+      stockLotsWrap.hidden = rows.length === 0;
+    }
+    if (!rows.length) {
+      stockLotsBody.innerHTML = '<tr><td colspan="4" class="dg-muted">Keine Einträge.</td></tr>';
+      return;
+    }
+    stockLotsBody.innerHTML = rows.map(function (lot) {
+      const kind = (lot.lot_kind || 'batch') === 'serial' ? 'Serie' : 'Charge';
+      const qty = lot.qty != null ? String(lot.qty).replace('.', ',') : '0';
+      return '<tr><td>' + escapeHtml(kind) + '</td><td>' + escapeHtml(lot.lot_code || '') +
+        '</td><td>' + escapeHtml(lot.expiry_date || '—') + '</td><td>' + escapeHtml(qty) + '</td></tr>';
+    }).join('');
+  }
+
   function buildPackUnitRow(unit, index) {
     const wrap = document.createElement('div');
     wrap.className = 'dg-form-grid dg-pack-unit-row';
@@ -516,6 +541,16 @@
     if (trackStockInput) {
       trackStockInput.checked = false;
     }
+    if (trackLotInput) {
+      trackLotInput.checked = false;
+    }
+    if (trackSerialInput) {
+      trackSerialInput.checked = false;
+    }
+    if (trackExpiryInput) {
+      trackExpiryInput.checked = false;
+    }
+    renderStockLots([]);
     if (fixedAssetInput) {
       fixedAssetInput.checked = false;
     }
@@ -630,6 +665,16 @@
       if (trackStockInput) {
         trackStockInput.checked = Boolean(data.track_stock);
       }
+      if (trackLotInput) {
+        trackLotInput.checked = Number(data.track_lot || 0) === 1;
+      }
+      if (trackSerialInput) {
+        trackSerialInput.checked = Number(data.track_serial || 0) === 1;
+      }
+      if (trackExpiryInput) {
+        trackExpiryInput.checked = Number(data.track_expiry || 0) === 1;
+      }
+      renderStockLots(data.stock_lots || []);
       if (fixedAssetInput) {
         fixedAssetInput.checked = Number(data.is_fixed_asset || 0) === 1;
       }

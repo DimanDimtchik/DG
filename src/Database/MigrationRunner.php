@@ -393,6 +393,13 @@ final class MigrationRunner
             '167_article_variants_units.sql' => self::columnExists($pdo, 'dg_calendar_articles', 'variant_parent_id')
                 && self::columnExists($pdo, 'dg_calendar_articles', 'variant_label')
                 && self::tableExists($pdo, 'dg_article_pack_units'),
+            '168_stock_lots.sql' => self::columnExists($pdo, 'dg_calendar_articles', 'track_lot')
+                && self::columnExists($pdo, 'dg_calendar_articles', 'track_serial')
+                && self::columnExists($pdo, 'dg_calendar_articles', 'track_expiry')
+                && self::tableExists($pdo, 'dg_stock_lots')
+                && self::columnExists($pdo, 'dg_stock_movements', 'lot_id')
+                && self::columnExists($pdo, 'dg_voucher_items', 'lot_id'),
+            '169_stock_inventory_lots.sql' => self::columnExists($pdo, 'dg_stock_inventory_lines', 'lot_id'),
             default => false,
         };
     }
@@ -565,6 +572,8 @@ final class MigrationRunner
             '165_article_fixed_asset.sql' => true,
             '166_article_property_history.sql' => true,
             '167_article_variants_units.sql' => true,
+            '168_stock_lots.sql' => true,
+            '169_stock_inventory_lots.sql' => true,
         ];
     }
 

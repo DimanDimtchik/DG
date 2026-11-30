@@ -16,6 +16,9 @@ final class ArticlePropertyHistoryRepository
         'is_fixed_asset',
         'fixed_asset_afa_preset',
         'fixed_asset_useful_life_years',
+        'track_lot',
+        'track_serial',
+        'track_expiry',
     ];
 
     public static function ensureReady(): void
@@ -223,7 +226,13 @@ final class ArticlePropertyHistoryRepository
 
             return (string) (int) $value;
         }
-        if ($field === 'track_stock' || $field === 'is_fixed_asset') {
+        if (
+            $field === 'track_stock'
+            || $field === 'is_fixed_asset'
+            || $field === 'track_lot'
+            || $field === 'track_serial'
+            || $field === 'track_expiry'
+        ) {
             return !empty($value) ? '1' : '0';
         }
         $text = trim((string) ($value ?? ''));

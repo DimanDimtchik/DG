@@ -7541,6 +7541,9 @@ switch ($path) {
                 $articleRow['purchase_sources'] = $sources;
                 $articleRow['pack_units'] = $packUnitsByArticle[$aid] ?? [];
                 $articleRow['property_values'] = $articlePropertyValuesByArticle[$aid] ?? [];
+                $articleRow['stock_lots'] = (!empty($articleRow['track_lot']) || !empty($articleRow['track_serial']))
+                    ? StockLotRepository::forArticle($aid, true)
+                    : [];
                 $preferred = null;
                 foreach ($sources as $src) {
                     if (!empty($src['is_preferred'])) {

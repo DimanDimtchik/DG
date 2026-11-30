@@ -517,6 +517,10 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                       'is_active' => (int) $article['is_active'],
                       'price_list_online' => CalendarArticleRepository::isPriceListOnline($article) ? 1 : 0,
                       'track_stock' => (int) ($article['track_stock'] ?? 0),
+                      'track_lot' => !empty($article['track_lot']) ? 1 : 0,
+                      'track_serial' => !empty($article['track_serial']) ? 1 : 0,
+                      'track_expiry' => !empty($article['track_expiry']) ? 1 : 0,
+                      'stock_lots' => $article['stock_lots'] ?? [],
                       'is_fixed_asset' => !empty($article['is_fixed_asset']) ? 1 : 0,
                       'fixed_asset_afa_preset' => (string) ($article['fixed_asset_afa_preset'] ?? ''),
                       'fixed_asset_useful_life_years' => $article['fixed_asset_useful_life_years'] ?? null,
@@ -720,6 +724,36 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
             Positionscode: <strong id="dg_article_stock_position_code">—</strong>
           </p>
           <p class="dg-field-hint">Positionscode = Ort-Halle-Regal-Platz. Feste Plätze erfordern einen konkreten Stellplatz. Bestandsänderungen aus Belegen unter <a href="/app?page=lager">Lager</a>.</p>
+          <div id="dg_article_lot_flags" class="dg-field dg-field--wide">
+            <label class="dg-field dg-field--checkbox">
+              <span><input type="checkbox" name="track_lot" id="dg_article_track_lot" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> Charge führen</span>
+            </label>
+            <label class="dg-field dg-field--checkbox">
+              <span><input type="checkbox" name="track_serial" id="dg_article_track_serial" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> Seriennummer führen</span>
+            </label>
+            <label class="dg-field dg-field--checkbox">
+              <span><input type="checkbox" name="track_expiry" id="dg_article_track_expiry" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> Mindesthaltbarkeit (MHD) beachten</span>
+            </label>
+            <p class="dg-field-hint dg-field--wide"><?= View::escape(StockLotService::flagsHint()) ?></p>
+          </div>
+          <div id="dg_article_stock_lots_wrap" class="dg-field dg-field--wide" hidden>
+            <p class="dg-field-hint">Vorhandene Chargen / Serien (nur Anzeige — buchen unter Lager):</p>
+            <div class="dg-table-wrap">
+              <table class="dg-table dg-table--compact" id="dg_article_stock_lots_table">
+                <thead>
+                  <tr>
+                    <th>Art</th>
+                    <th>Nummer</th>
+                    <th>MHD</th>
+                    <th>Bestand</th>
+                  </tr>
+                </thead>
+                <tbody id="dg_article_stock_lots_body">
+                  <tr><td colspan="4" class="dg-muted">Keine Einträge.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
           <script type="application/json" id="dg-stock-structure-data"><?= $stockStructureJson ?></script>
         </fieldset>
       </div>

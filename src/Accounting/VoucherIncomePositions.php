@@ -288,8 +288,32 @@ final class VoucherIncomePositions
                 $areaName = trim((string) ($stmt->fetchColumn() ?: ''));
             }
 
+            $lotId = max(0, (int) ($line['lot_id'] ?? 0));
+            $lotCode = StockLotRepository::normalizeCode((string) ($line['lot_code'] ?? ''));
+            $lotKind = trim((string) ($line['lot_kind'] ?? ''));
+            $expiryDate = trim((string) ($line['expiry_date'] ?? ''));
+
+            // Charge/Serie auflösen, wenn Artikel es verlangt (Belegkette AP9e).
+            // income = typischer Abgang (kein Neuanlegen); expense = Zugang (Neuanlage erlaubt).
+            if ($articleId > 0 && StockLotRepository::tableReady()) {
+                $article = CalendarArticleRepository::findById($articleId);
+                if ($article !== null && StockLotService::articleRequiresLot($article)) {
+                    $signedForLot = $voucherType === 'expense' ? abs($quantity) : -abs($quantity);
+                    $resolved = StockLotService::resolveLotIdForMovement($article, [
+                        'lot_id' => $lotId,
+                        'lot_code' => $lotCode,
+                        'lot_kind' => $lotKind,
+                        'expiry_date' => $expiryDate,
+                    ], $signedForLot);
+                    $lotId = $resolved;
+                } else {
+                    $lotId = 0;
+                }
+            }
+
             $rows[] = [
                 'article_id' => $articleId,
+                'lot_id' => $lotId,
                 'catalog_kind' => CalendarArticleCatalog::normalizeKind((string) ($line['catalog_kind'] ?? CalendarArticleCatalog::KIND_SERVICE)),
                 'article_number' => trim((string) ($line['article_number'] ?? '')),
                 'title' => $title,

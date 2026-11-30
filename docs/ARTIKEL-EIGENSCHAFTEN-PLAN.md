@@ -1,6 +1,6 @@
 # DG CRM — Artikel & Leistungen: dynamische Eigenschaften (Zukunft)
 
-> **Status:** Plan · **AP0–AP8 ✅** · ab AP9 nur nach Auftrag.  
+> **Status:** Plan · **AP0–AP9 ✅** · Chargen/Serien/MHD Vollintegration (AP9a–g).  
 > **Issue:** [#1 Artikel Eigenschaften](https://github.com/DimanDimtchik/DG/issues/1)  
 > **Anker heute:** `dg_calendar_articles` · Lager [`LAGER-WIRTSCHAFT.md`](LAGER-WIRTSCHAFT.md) · FiBu-Anlagenbuch später ([`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) § Jahresblock)  
 > **Agent-Regel:** Pro Chat **eine** Mini-ID (AP…). Spec nur dieser Abschnitt + genannte Dateien.
@@ -64,7 +64,7 @@ Ein **universeller Artikel- und Leistungsstamm** mit **maximalem Eigenschaftskat
 | Dynamische Eigenschaften / Gruppen | ✅ AP1–AP5 | Modell + UI + Seeds + Lager-Read (Hinweise) |
 | Anlagevermögen-Rolle am Stamm | ✅ AP6 | `is_fixed_asset` + AfA-Hook-Felder; keine Buchung |
 | Merkmal-/Rollen-Historie (GoBD) | ✅ AP7 | `dg_article_property_history` append-only |
-| Chargen / Serien / MHD | ❌ | Lager-„bewusst später“ — hängt an Merkmalgruppen |
+| Chargen / Serien / MHD | ✅ AP9a–g | Flags + `dg_stock_lots` + Bewegungen/Belege/Inventur |
 | Anlagenbuch / AfA am Abschluss | ❌ | Roadmap D1; Stamm-Hooks AP6 ✅; Anschaffungsrechner leicht vorhanden |
 | Varianten / Verpackungshierarchie | ✅ AP8 | SKU-Eltern + Pack-Einheiten; Disposition → AP11 |
 | Rezeptur-Material → Artikel | ✅ Teil | optional `article_id` — profitiert von reicherem Stamm |
@@ -124,14 +124,14 @@ Nicht jeder Artikel braucht alle Bereiche. **Aktivierung der Gruppe** steuert Si
 | **AP6** | Rolle Anlagevermögen am Stamm (Flag + FiBu-Felder-Hooks) | 6 | [x] 2026-11-30 | 🟡 |
 | **AP7** | Historie / GoBD-Protokoll Merkmaländerungen | 7 | [x] 2026-11-30 | 🟡 |
 | **AP8** | Varianten / Einheiten-Umrechnung | 8 | [x] 2026-11-30 | 🟡 |
-| **AP9** | Chargen / Serien / MHD (mit Lager) | später | [ ] | 🔴 |
+| **AP9** | Chargen / Serien / MHD (mit Lager) | — | [x] AP9a–g ✅ 2026-11-30 | 🟡 |
 | **AP10** | Standards-Import (GS1/ETIM/…) | später | [ ] | 🔴 |
 | **AP11** | Automatik: Verpackung / Lagerplatz / Disposition (Services) | Vision | [ ] | 🔴 |
 
 Token: 🟢 Doc/Seed/Guard · 🟡 Service+UI · 🔴 Gate / Lizenz / großer Querschnitt.
 
 **Chat-Prompt-Vorlage:**  
-`Artikel-Eigenschaften AP8 ✅. Nächster Block AP9: laut docs/ARTIKEL-EIGENSCHAFTEN-PLAN.md (nur diese Mini-ID; Gate/später).`
+`Artikel-Eigenschaften AP9a: laut docs/ARTIKEL-EIGENSCHAFTEN-PLAN.md (nur diese Mini-ID).`
 
 ---
 
@@ -220,9 +220,60 @@ Hinweis: Branchenrecht (Allergene, Rezeptpflicht, …) speichert strukturierte H
 - [x] Selftest `bin/article-properties-ap8-selftest.php` + Satisfaction in `MigrationRunner`
 - [x] **Nicht in AP8:** Karton-/Paletten-Disposition (→ AP11), Chargen/MHD (→ AP9), PIM-Matrix-Generator
 
-### AP9–AP11 — später
+### AP9 — Chargen / Serien / MHD (Vollintegration, gestuft)
 
-Siehe Parent-Tabelle; erst nach stabilem AP1–AP8 und Kapazität (Hetzner/Lohn/FiBu haben Vorrang, sofern nicht vorgezogen).
+**Entscheidungen:** eine Tabelle `dg_stock_lots` (`lot_kind` batch|serial); Bestand GoBD über `dg_stock_movements.lot_id`; Pflicht nur bei Flags `track_lot` / `track_serial` / `track_expiry`; FEFO-Vorschlag bei MHD; eine `lot_id` je Belegposition; Altbewegungen ohne `lot_id` bleiben gültig.
+
+#### AP9a — Spec + Schema (🟢)
+
+- [x] Migration **168** `168_stock_lots.sql`: Flags am Stamm, `dg_stock_lots`, `lot_id` an `dg_stock_movements` + `dg_voucher_items`
+- [x] `MigrationRunner` Satisfaction
+- [x] Selftest `bin/article-properties-ap9a-selftest.php`
+- [x] **Nicht in AP9a:** Buchungslogik, UI, Belegpflicht
+
+#### AP9b — Lot-Service + Konsistenz (🟡) — **erledigt 2026-11-30**
+
+- [x] `StockLotRepository` / `StockLotService`: find/create, Serial Menge 1, MHD bei `track_expiry`
+- [x] `qtyForLot` aus Bewegungs-Summe; `assertConsistent`
+- [x] `StockMovementRepository::insert` mit `lot_id`; Flag ohne Lot → Exception
+- [x] Selftest `bin/article-properties-ap9b-selftest.php`
+- [x] **Nicht:** WE/WA-UI, Beleg-Editor, Inventur (→ AP9d–f)
+
+#### AP9c — Artikel-UI Flags + Chargen-Lesen (🟡) — **erledigt 2026-11-30**
+
+- [x] Checkboxen Charge/Serie/MHD nur bei `track_stock`; Endnutzer-Texte ohne Plan-Codes
+- [x] Speichern + AP7-Rollenhistorie bei Flag-Wechsel
+- [x] Read-only Liste offener Chargen/Serien am Artikel
+- [x] Selftest `bin/article-properties-ap9c-selftest.php` + UI-Form-Spacing
+
+#### AP9d — Manuell WE/WA Pflicht + FEFO (🟡) — **erledigt 2026-11-30**
+
+- [x] Wareneingang: Charge/Serie/MHD erfassen wenn Flag
+- [x] Warenausgang: Charge wählen; FEFO-Vorschlag; Abweichung → Notiz Pflicht
+- [x] Scan löst `lot_code` auf
+- [x] Selftest `bin/article-properties-ap9d-selftest.php`
+
+#### AP9e — Belegkette Pflicht (🟡) — **erledigt 2026-11-30**
+
+- [x] Belegposition `lot_id` (eine Charge pro Zeile)
+- [x] `StockMovementService::syncForVoucher` schreibt `lot_id`; ohne Lot bei Flag → Fehler
+- [x] Selftest `bin/article-properties-ap9e-selftest.php`
+
+#### AP9f — Inventur je Charge (🟡) — **erledigt 2026-11-30**
+
+- [x] Migration **169** `169_stock_inventory_lots.sql`: `lot_id` an Inventurzeilen
+- [x] Start/Abschluss bucht Differenzen mit `lot_id`; UI zeigt Charge/MHD
+- [x] Selftest `bin/article-properties-ap9f-selftest.php`
+
+#### AP9g — Scan/Audit + Doku-Abschluss (🟢) — **erledigt 2026-11-30**
+
+- [x] Platz-Check / Scan-API: Charge + MHD anzeigen
+- [x] Docs `LAGER-WIRTSCHAFT.md` + `TODOS.md`; Plan AP9 ✅
+- [x] Gesamtwächter `bin/article-properties-ap9-selftest.php`
+
+### AP10–AP11 — später
+
+Siehe Parent-Tabelle; Standards-Import und Disposition nach stabilem AP9.
 
 ---
 
@@ -253,4 +304,4 @@ Siehe Parent-Tabelle; erst nach stabilem AP1–AP8 und Kapazität (Hetzner/Lohn/
 
 ## Nächster Schritt
 
-**AP0–AP8 ✅.** Nächste Blöcke **AP9+** (Chargen / Standards / Automatik) — nur nach Auftrag; 🔴 Gate bzw. größerer Querschnitt. Priorität hinter Phase A / Hetzner / Lohn-Gates, sofern nicht vorgezogen.
+**AP0–AP9 ✅.** Nächste Blöcke **AP10** (Standards-Import) / **AP11** (Disposition) — nur nach Auftrag.

@@ -58,7 +58,7 @@ API: `/api/stock-scan?action=audit&code=…` oder manuell `/api/stock-scan?actio
 
 ## Bewusst nicht (später)
 
-- [ ] Chargen, Seriennummern, MHD
+- [x] Chargen, Seriennummern, MHD — **AP9a–g** (`dg_stock_lots`, Flags am Artikel, WE/WA/Beleg/Inventur/Scan)
 - [ ] Mehrere Mandanten-Lager / Filial-Sync
 - [ ] Automatische SKR-Bestandskonten-Buchung
 - [ ] Shop-Bestandsabzug (`shop.ganz-soft.de`)
@@ -69,9 +69,10 @@ API: `/api/stock-scan?action=audit&code=…` oder manuell `/api/stock-scan?actio
 ```bash
 php bin/stock-selftest.php
 php bin/article-properties-ap5-selftest.php
+php bin/article-properties-ap9-selftest.php
 ```
 
-Manuell: Lager → Wareneingang/Warenausgang, Strichcode scannen, Lieferschein verknüpfen. Platz-Check: bei aktivierten Gruppen Maße/Gefahr an Artikel.
+Manuell: Lager → Wareneingang/Warenausgang, Strichcode scannen, Lieferschein verknüpfen. Platz-Check: bei aktivierten Gruppen Maße/Gefahr an Artikel. Chargen: Artikel-Flags setzen, WE mit Charge/MHD, WA mit FEFO, Belegposition mit Charge, Inventur je Charge.
 
 ## Technik
 
@@ -87,5 +88,6 @@ Manuell: Lager → Wareneingang/Warenausgang, Strichcode scannen, Lieferschein v
 | Scan-API | `src/Inventory/StockScanApi.php` → `/api/stock-scan` |
 | Etiketten | `src/Inventory/StockLabelService.php`, `StockLabelPrintService.php` |
 | Merkmal-Hinweise (AP5) | `src/Inventory/StockArticlePropertyHints.php` · Guard `bin/article-properties-ap5-selftest.php` |
+| Chargen / Serien / MHD (AP9) | Migration **168–169** · `StockLotRepository` / `StockLotService` · Guards `bin/article-properties-ap9*-selftest.php` |
 | UI | `views/modules/lager.php`, `views/settings/tab-lager-struktur.php` |
 | Beleg-Hook | `VoucherRepository::save()` / `delete()` |

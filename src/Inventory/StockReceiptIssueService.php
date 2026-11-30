@@ -62,6 +62,10 @@ final class StockReceiptIssueService
         }
 
         self::assertTrackableArticle($articleId);
+        $article = CalendarArticleRepository::findById($articleId);
+        if ($article === null) {
+            throw new InvalidArgumentException('Artikel nicht gefunden.');
+        }
 
         if ($placeId < 1) {
             $suggested = StockPlaceService::suggestFreePlaces(null, null, 1);
@@ -69,6 +73,9 @@ final class StockReceiptIssueService
                 $placeId = (int) ($suggested[0]['id'] ?? 0);
             }
         }
+
+        $lotId = StockLotService::resolveLotIdForMovement($article, $line, $qty);
+        $lotId = $lotId > 0 ? $lotId : null;
 
         $packageId = null;
         if ($createPackage || $packageBarcode !== '') {
@@ -96,6 +103,7 @@ final class StockReceiptIssueService
             $userId,
             $placeId > 0 ? $placeId : null,
             $packageId,
+            $lotId,
         );
     }
 
@@ -106,6 +114,7 @@ final class StockReceiptIssueService
         $qty = round((float) str_replace(',', '.', (string) ($line['quantity'] ?? 0)), 3);
         $placeId = (int) ($line['place_id'] ?? 0);
         $packageBarcode = StockBarcodeService::normalize((string) ($line['package_barcode'] ?? ''));
+        $lineNote = trim((string) ($line['lot_note'] ?? $line['note'] ?? ''));
 
         $packageId = null;
         if ($packageBarcode !== '') {
@@ -134,18 +143,39 @@ final class StockReceiptIssueService
         }
 
         self::assertTrackableArticle($articleId);
+        $article = CalendarArticleRepository::findById($articleId);
+        if ($article === null) {
+            throw new InvalidArgumentException('Artikel nicht gefunden.');
+        }
+
+        $signedQty = -abs($qty);
+        $lotId = StockLotService::resolveLotIdForMovement($article, $line, $signedQty);
+        $lotId = $lotId > 0 ? $lotId : null;
+
+        $movementNote = $note !== '' ? $note : 'Warenausgang';
+        if ($lotId !== null && StockLotService::fefoDeviationNoteRequired($articleId, $lotId)) {
+            if ($lineNote === '') {
+                throw new InvalidArgumentException(
+                    'Abweichung vom FEFO-Vorschlag (ältestes MHD): bitte Begründung in der Positionsnotiz angeben.'
+                );
+            }
+            $movementNote = trim($movementNote . ' · FEFO-Abweichung: ' . $lineNote);
+        } elseif ($lineNote !== '') {
+            $movementNote = trim($movementNote . ' · ' . $lineNote);
+        }
 
         return StockMovementRepository::insert(
             $articleId,
             date('Y-m-d'),
-            -abs($qty),
+            $signedQty,
             'issue',
             $voucherId !== null && $voucherId > 0 ? $voucherId : null,
             null,
-            $note !== '' ? $note : 'Warenausgang',
+            $movementNote,
             $userId,
             $placeId > 0 ? $placeId : null,
             $packageId,
+            $lotId,
         );
     }
 
@@ -204,6 +234,7 @@ final class StockReceiptIssueService
             if ($article === null || empty($article['track_stock'])) {
                 continue;
             }
+            $fefo = StockLotService::suggestFefoLot($articleId);
             $lines[] = [
                 'article_id' => $articleId,
                 'article_number' => (string) ($article['article_number'] ?? ''),
@@ -211,6 +242,15 @@ final class StockReceiptIssueService
                 'gtin' => (string) ($article['gtin'] ?? ''),
                 'quantity' => round((float) ($item['quantity'] ?? 0), 3),
                 'unit' => (string) ($article['unit'] ?? ''),
+                'track_lot' => !empty($article['track_lot']),
+                'track_serial' => !empty($article['track_serial']),
+                'track_expiry' => !empty($article['track_expiry']),
+                'lot_id' => (int) ($item['lot_id'] ?? 0),
+                'lot_code' => '',
+                'expiry_date' => '',
+                'fefo_lot_id' => $fefo !== null ? (int) ($fefo['id'] ?? 0) : 0,
+                'fefo_lot_code' => $fefo !== null ? (string) ($fefo['lot_code'] ?? '') : '',
+                'open_lots' => StockLotRepository::openWithStock($articleId),
             ];
         }
 

@@ -196,34 +196,84 @@ final class StockMovementRepository
         ?int $userId = null,
         ?int $placeId = null,
         ?int $packageId = null,
+        ?int $lotId = null,
     ): int {
         if ($articleId < 1 || !Database::isConfigured()) {
             return 0;
         }
 
+        $lotId = $lotId !== null && $lotId > 0 ? $lotId : null;
+        $article = CalendarArticleRepository::findById($articleId);
+        if ($article !== null && StockLotRepository::tableReady()) {
+            StockLotService::assertLotAllowedForInsert($article, $lotId);
+        }
+
         $pdo = Database::pdo();
-        $stmt = $pdo->prepare(
-            'INSERT INTO dg_stock_movements
-             (article_id, place_id, package_id, movement_date, quantity, reason, voucher_id, inventory_id, note, created_by)
-             VALUES
-             (:article_id, :place_id, :package_id, :movement_date, :quantity, :reason, :voucher_id, :inventory_id, :note, :created_by)'
-        );
-        $stmt->execute([
-            'article_id' => $articleId,
-            'place_id' => $placeId !== null && $placeId > 0 ? $placeId : null,
-            'package_id' => $packageId !== null && $packageId > 0 ? $packageId : null,
-            'movement_date' => $movementDate,
-            'quantity' => round($quantity, 3),
-            'reason' => self::sanitizeReason($reason),
-            'voucher_id' => $voucherId !== null && $voucherId > 0 ? $voucherId : null,
-            'inventory_id' => $inventoryId !== null && $inventoryId > 0 ? $inventoryId : null,
-            'note' => mb_substr(trim($note), 0, 500),
-            'created_by' => $userId !== null && $userId > 0 ? $userId : null,
-        ]);
+        $hasLotCol = self::hasLotColumn();
+        if ($hasLotCol) {
+            $stmt = $pdo->prepare(
+                'INSERT INTO dg_stock_movements
+                 (article_id, place_id, package_id, lot_id, movement_date, quantity, reason, voucher_id, inventory_id, note, created_by)
+                 VALUES
+                 (:article_id, :place_id, :package_id, :lot_id, :movement_date, :quantity, :reason, :voucher_id, :inventory_id, :note, :created_by)'
+            );
+            $stmt->execute([
+                'article_id' => $articleId,
+                'place_id' => $placeId !== null && $placeId > 0 ? $placeId : null,
+                'package_id' => $packageId !== null && $packageId > 0 ? $packageId : null,
+                'lot_id' => $lotId,
+                'movement_date' => $movementDate,
+                'quantity' => round($quantity, 3),
+                'reason' => self::sanitizeReason($reason),
+                'voucher_id' => $voucherId !== null && $voucherId > 0 ? $voucherId : null,
+                'inventory_id' => $inventoryId !== null && $inventoryId > 0 ? $inventoryId : null,
+                'note' => mb_substr(trim($note), 0, 500),
+                'created_by' => $userId !== null && $userId > 0 ? $userId : null,
+            ]);
+        } else {
+            $stmt = $pdo->prepare(
+                'INSERT INTO dg_stock_movements
+                 (article_id, place_id, package_id, movement_date, quantity, reason, voucher_id, inventory_id, note, created_by)
+                 VALUES
+                 (:article_id, :place_id, :package_id, :movement_date, :quantity, :reason, :voucher_id, :inventory_id, :note, :created_by)'
+            );
+            $stmt->execute([
+                'article_id' => $articleId,
+                'place_id' => $placeId !== null && $placeId > 0 ? $placeId : null,
+                'package_id' => $packageId !== null && $packageId > 0 ? $packageId : null,
+                'movement_date' => $movementDate,
+                'quantity' => round($quantity, 3),
+                'reason' => self::sanitizeReason($reason),
+                'voucher_id' => $voucherId !== null && $voucherId > 0 ? $voucherId : null,
+                'inventory_id' => $inventoryId !== null && $inventoryId > 0 ? $inventoryId : null,
+                'note' => mb_substr(trim($note), 0, 500),
+                'created_by' => $userId !== null && $userId > 0 ? $userId : null,
+            ]);
+        }
 
         self::recalculateArticleStock($articleId);
 
         return (int) $pdo->lastInsertId();
+    }
+
+    private static function hasLotColumn(): bool
+    {
+        static $ready = null;
+        if ($ready !== null) {
+            return $ready;
+        }
+        if (!Database::isConfigured()) {
+            return $ready = false;
+        }
+        try {
+            MigrationRunner::runPending();
+            $stmt = Database::pdo()->query("SHOW COLUMNS FROM dg_stock_movements LIKE 'lot_id'");
+            $ready = $stmt !== false && $stmt->fetchColumn() !== false;
+        } catch (Throwable) {
+            $ready = false;
+        }
+
+        return $ready;
     }
 
     public static function recalculateArticleStock(int $articleId): void

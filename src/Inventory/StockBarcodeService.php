@@ -15,6 +15,7 @@ final class StockBarcodeService
      */
     public static function resolve(string $code): array
     {
+        $rawCode = trim($code);
         $code = self::normalize($code);
         if ($code === '') {
             throw new InvalidArgumentException('Strichcode ist leer.');
@@ -85,6 +86,22 @@ final class StockBarcodeService
             return [
                 'type' => 'article',
                 'label' => (string) ($article['title'] ?? $code),
+                'article' => $article,
+            ];
+        }
+
+        $lot = StockLotRepository::findUniqueByCode($code);
+        if ($lot === null && $rawCode !== $code) {
+            $lot = StockLotRepository::findUniqueByCode($rawCode);
+        }
+        if ($lot !== null) {
+            $article = CalendarArticleRepository::findById((int) ($lot['article_id'] ?? 0));
+
+            return [
+                'type' => 'lot',
+                'label' => (($lot['lot_kind'] ?? '') === StockLotRepository::KIND_SERIAL ? 'Serie ' : 'Charge ')
+                    . (string) ($lot['lot_code'] ?? $code),
+                'lot' => $lot,
                 'article' => $article,
             ];
         }
