@@ -1,6 +1,6 @@
 # DG CRM — Artikel & Leistungen: dynamische Eigenschaften (Zukunft)
 
-> **Status:** Plan · **AP0–AP4 ✅** · ab AP5 nur nach Auftrag.  
+> **Status:** Plan · **AP0–AP7 ✅** · ab AP8 nur nach Auftrag.  
 > **Issue:** [#1 Artikel Eigenschaften](https://github.com/DimanDimtchik/DG/issues/1)  
 > **Anker heute:** `dg_calendar_articles` · Lager [`LAGER-WIRTSCHAFT.md`](LAGER-WIRTSCHAFT.md) · FiBu-Anlagenbuch später ([`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) § Jahresblock)  
 > **Agent-Regel:** Pro Chat **eine** Mini-ID (AP…). Spec nur dieser Abschnitt + genannte Dateien.
@@ -61,9 +61,11 @@ Ein **universeller Artikel- und Leistungsstamm** mit **maximalem Eigenschaftskat
 |----------|-------|---------|
 | Katalog `dg_calendar_articles` | ✅ | `catalog_kind` Ware/Leistung, Nummer, GTIN, Steuer, Preis, Garantie, Online-Preisliste |
 | Lager Stufe A–C Teil | ✅ | `track_stock`, Bewegungen, Inventur, Plätze, Reservierung, Einkaufsquellen — [`LAGER-WIRTSCHAFT.md`](LAGER-WIRTSCHAFT.md) |
-| Dynamische Eigenschaften / Gruppen | ✅ AP1–AP4 | Modell + UI + Basis-/Branchen-Seeds (Default inaktiv) |
+| Dynamische Eigenschaften / Gruppen | ✅ AP1–AP5 | Modell + UI + Seeds + Lager-Read (Hinweise) |
+| Anlagevermögen-Rolle am Stamm | ✅ AP6 | `is_fixed_asset` + AfA-Hook-Felder; keine Buchung |
+| Merkmal-/Rollen-Historie (GoBD) | ✅ AP7 | `dg_article_property_history` append-only |
 | Chargen / Serien / MHD | ❌ | Lager-„bewusst später“ — hängt an Merkmalgruppen |
-| Anlagenbuch / AfA am Abschluss | ❌ | Roadmap; Anschaffungsrechner leicht vorhanden |
+| Anlagenbuch / AfA am Abschluss | ❌ | Roadmap D1; Stamm-Hooks AP6 ✅; Anschaffungsrechner leicht vorhanden |
 | Varianten / Verpackungshierarchie | ❌ | spätere AP-Phasen |
 | Rezeptur-Material → Artikel | ✅ Teil | optional `article_id` — profitiert von reicherem Stamm |
 
@@ -118,9 +120,9 @@ Nicht jeder Artikel braucht alle Bereiche. **Aktivierung der Gruppe** steuert Si
 | **AP2** | UI: Gruppen + Artikel-Maske (aufgeteilt) | 2 | [x] AP2a–c ✅ 2026-11-29 | 🟡 |
 | **AP3** | Seed: Basisgruppen (Allgemein, Maße, Lager, Dienstleistung) | 3 | [x] 2026-11-30 | 🟢 |
 | **AP4** | Branchenpakete (Gastronomie, KFZ, …) als **optionale** Seeds | 4 | [x] 2026-11-30 | 🟢 |
-| **AP5** | Lager-Anbindung: Merkmale → Platz/Scan/Warnungen (read) | 5 | [ ] | 🟡 |
-| **AP6** | Rolle Anlagevermögen am Stamm (Flag + FiBu-Felder-Hooks) | 6 | [ ] | 🟡 |
-| **AP7** | Historie / GoBD-Protokoll Merkmaländerungen | 7 | [ ] | 🟡 |
+| **AP5** | Lager-Anbindung: Merkmale → Platz/Scan/Warnungen (read) | 5 | [x] 2026-11-30 | 🟡 |
+| **AP6** | Rolle Anlagevermögen am Stamm (Flag + FiBu-Felder-Hooks) | 6 | [x] 2026-11-30 | 🟡 |
+| **AP7** | Historie / GoBD-Protokoll Merkmaländerungen | 7 | [x] 2026-11-30 | 🟡 |
 | **AP8** | Varianten / Einheiten-Umrechnung | später | [ ] | 🔴 |
 | **AP9** | Chargen / Serien / MHD (mit Lager) | später | [ ] | 🔴 |
 | **AP10** | Standards-Import (GS1/ETIM/…) | später | [ ] | 🔴 |
@@ -129,7 +131,7 @@ Nicht jeder Artikel braucht alle Bereiche. **Aktivierung der Gruppe** steuert Si
 Token: 🟢 Doc/Seed/Guard · 🟡 Service+UI · 🔴 Gate / Lizenz / großer Querschnitt.
 
 **Chat-Prompt-Vorlage:**  
-`Artikel-Eigenschaften AP4 ✅. Nächster Block AP5: laut docs/ARTIKEL-EIGENSCHAFTEN-PLAN.md (nur diese Mini-ID).`
+`Artikel-Eigenschaften AP7 ✅. Nächster Block AP8: laut docs/ARTIKEL-EIGENSCHAFTEN-PLAN.md (nur diese Mini-ID; Gate/später).`
 
 ---
 
@@ -186,23 +188,28 @@ Der Artikel-Anker `views/settings/tab-calendar-articles.php` ist groß genug, da
 
 Hinweis: Branchenrecht (Allergene, Rezeptpflicht, …) speichert strukturierte Hinweise — keine Abgabe-/Gefahrgut-Buchung. Instanz aktiviert nur benötigte Pakete unter Einstellungen → Artikel-Katalog.
 
-### AP5 — Lager mitnutzen (🟡)
+### AP5 — Lager mitnutzen (🟡) — **erledigt 2026-11-30**
 
-- [ ] Read-Pfad: Maße/Gewicht/Gefahr aus Merkmalen für Platz-Check / Etiketten-Hinweis (ohne Pflicht)
-- [ ] Inventur unverändert über `article_id`; Merkmale nur Anzeige/Hilfen
-- [ ] Guard: lagergeführt ohne aktive Lager-Gruppe bleibt erlaubt (heutiges Verhalten)
+- [x] Read-Pfad: `StockArticlePropertyHints` liest Maße/Gewicht/Gefahr aus aktiven Gruppen `masse_gewicht` / `lagerung` für Platz-Check, Scan und Etikett-Hinweis (ohne Pflicht)
+- [x] Inventur unverändert über `article_id` (Buchung in `StockInventoryService`); Merkmale nur Anzeige in Inventur-UI
+- [x] Guard: lagergeführt ohne aktive Lager-Gruppe bleibt erlaubt — Selftest `bin/article-properties-ap5-selftest.php`
 
-### AP6 — Anlage / Inventar-Rollen (🟡)
+### AP6 — Anlage / Inventar-Rollen (🟡) — **erledigt 2026-11-30**
 
-- [ ] Rolle `is_fixed_asset` (o. Ä.) am Kern + UI-Checkbox verständlich („Als Anlagevermögen führen“)
-- [ ] Gleicher Datensatz darf lagergeführt **oder** Anlage sein (Café-Firmenwagen = Anlage; Ersatzrad = lagergeführt — zwei Artikel oder eine klare Regel im UI-Text)
-- [ ] Hook-Punkte für späteres Anlagenbuch/AfA (keine Vollbuchung in AP6)
-- [ ] Abgleich Roadmap „Anlagenbuch / AfA an Abschluss“
+- [x] Migration **165** `165_article_fixed_asset.sql`: `is_fixed_asset`, `fixed_asset_afa_preset`, `fixed_asset_useful_life_years`
+- [x] Rolle am Kern + UI-Checkbox „Als Anlagevermögen führen“ (+ AfA-Typ / Nutzungsdauer optional)
+- [x] Gleicher Datensatz darf lagergeführt **und** Anlage sein; UI-Hinweis (Firmenwagen vs. Ersatzrad)
+- [x] Hook-Service `ArticleFixedAssetHooks` (`resolveAfaHint`, `listEligibleArticleIds`, `postsDepreciation() === false`) — keine Vollbuchung
+- [x] Abgleich Roadmap D1 „Anlagenbuch / AfA an Abschluss“ (Stamm-Hooks hier; Buchung bleibt D1)
+- [x] Selftest `bin/article-properties-ap6-selftest.php` + Satisfaction in `MigrationRunner`
 
-### AP7 — Historie (🟡)
+### AP7 — Historie (🟡) — **erledigt 2026-11-30**
 
-- [ ] Protokoll wer/wann/altes/neues bei Merkmal- und Rollenänderung (steuerrelevant)
-- [ ] Selftest + kurzer Prüfer-Hinweis in Docs
+- [x] Migration **166** `166_article_property_history.sql`: append-only `dg_article_property_history` (wer/wann/alt/neu, `change_kind` property|role)
+- [x] `ArticlePropertyHistoryRepository` — Schreiben bei Merkmal (`setValue`) und Rollen (`track_stock`, `is_fixed_asset`, AfA-Hooks) in `CalendarArticleRepository::save`
+- [x] Identische Werte erzeugen keinen Eintrag; Löschen eines Merkmals = neu `null`
+- [x] Selftest `bin/article-properties-ap7-selftest.php` + Satisfaction in `MigrationRunner`
+- [x] **Prüfer-Hinweis:** `ArticlePropertyHistoryRepository::auditorHint()` — Stammdaten-Protokoll ersetzt keine Belegkette und keine `dg_stock_movements`; Merkmale bleiben ohne stille Buchung
 
 ### AP8–AP11 — später
 
@@ -214,6 +221,7 @@ Siehe Parent-Tabelle; erst nach stabilem AP1–AP7 und Kapazität (Hetzner/Lohn/
 
 - **USt / Erlöse:** Steuerart und Preise bleiben Kernfelder; Merkmale ersetzen keine Beleglogik.
 - **Bestand:** Bewegungen weiter GoBD-fähig über `dg_stock_movements`; Merkmale sind Stammdaten, keine stillen Bestandsbuchungen.
+- **Prüfer / Merkmal-Historie (AP7):** Änderungen an Merkmalen und Rollen (Lager/Anlage/AfA-Hooks) stehen append-only in `dg_article_property_history` (wer, wann, alt, neu). Das ist Stammdaten-Nachweis, kein Ersatz für Belege oder Bestandsbewegungen.
 - **AfA:** Anlage-Rolle allein erzeugt keine Abschreibung — erst Anlagenbuch-Modul; bis dahin nur Stammdaten + Rechner-Hooks.
 - **Branchenrecht** (Allergene, Medizinprodukte, Gefahrgut): Gruppen können Felder vorsehen; Haftung/Freigabe bleibt Instanz/Org — CRM speichert strukturiert.
 - **Mehrinstanz:** Seed-Kataloge im Code/Migration; Aktivierung und Werte nur Instanz-DB.
@@ -236,4 +244,4 @@ Siehe Parent-Tabelle; erst nach stabilem AP1–AP7 und Kapazität (Hetzner/Lohn/
 
 ## Nächster Schritt
 
-**AP0–AP4 ✅.** Nächster baubarer Block: **AP5** (Lager-Anbindung Merkmale read) — nur nach Auftrag. Priorität hinter Phase A / Hetzner / Lohn-Gates, sofern nicht vorgezogen.
+**AP0–AP7 ✅.** Nächste Blöcke **AP8+** (Varianten / Chargen / Standards / Automatik) — nur nach Auftrag; 🔴 Gate bzw. größerer Querschnitt. Priorität hinter Phase A / Hetzner / Lohn-Gates, sofern nicht vorgezogen.

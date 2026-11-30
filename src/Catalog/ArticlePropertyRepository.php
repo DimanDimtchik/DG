@@ -742,6 +742,7 @@ final class ArticlePropertyRepository
 
     /**
      * Speichert einen typisierten Wert. Leerer Wert löscht den Datensatz.
+     * AP7: Änderung wird in dg_article_property_history protokolliert (alt ≠ neu).
      *
      * @param mixed $raw
      */
@@ -754,7 +755,18 @@ final class ArticlePropertyRepository
         if ($prop === null) {
             throw new InvalidArgumentException('Eigenschaft nicht gefunden.');
         }
-        $packed = self::packValue((string) $prop['data_type'], $raw);
+        $dataType = (string) $prop['data_type'];
+        $oldValue = self::rawValueForArticleProperty($articleId, $propertyId, $dataType);
+        $packed = self::packValue($dataType, $raw);
+        $newValue = $packed['empty'] ? null : self::unpackValue([
+            'data_type' => $dataType,
+            'value_text' => $packed['value_text'],
+            'value_integer' => $packed['value_integer'],
+            'value_decimal' => $packed['value_decimal'],
+            'value_boolean' => $packed['value_boolean'],
+            'value_date' => $packed['value_date'],
+            'value_json' => $packed['value_json'],
+        ]);
         $pdo = Database::pdo();
 
         if ($packed['empty']) {
@@ -762,6 +774,13 @@ final class ArticlePropertyRepository
                 'DELETE FROM dg_article_property_values
                  WHERE article_id = :aid AND property_id = :pid'
             )->execute(['aid' => $articleId, 'pid' => $propertyId]);
+            ArticlePropertyHistoryRepository::recordPropertyChange(
+                $articleId,
+                $propertyId,
+                (string) ($prop['code'] ?? ''),
+                $oldValue,
+                null
+            );
 
             return;
         }
@@ -791,6 +810,40 @@ final class ArticlePropertyRepository
             'value_date' => $packed['value_date'],
             'value_json' => $packed['value_json'],
         ]);
+        ArticlePropertyHistoryRepository::recordPropertyChange(
+            $articleId,
+            $propertyId,
+            (string) ($prop['code'] ?? ''),
+            $oldValue,
+            $newValue
+        );
+    }
+
+    /**
+     * Aktueller Merkmalwert eines Artikels (oder null).
+     */
+    public static function rawValueForArticleProperty(int $articleId, int $propertyId, ?string $dataType = null): mixed
+    {
+        if ($articleId < 1 || $propertyId < 1 || !self::tablesReady()) {
+            return null;
+        }
+        $stmt = Database::pdo()->prepare(
+            'SELECT v.*, p.data_type
+             FROM dg_article_property_values v
+             INNER JOIN dg_article_properties p ON p.id = v.property_id
+             WHERE v.article_id = :aid AND v.property_id = :pid
+             LIMIT 1'
+        );
+        $stmt->execute(['aid' => $articleId, 'pid' => $propertyId]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($row)) {
+            return null;
+        }
+        if ($dataType !== null && $dataType !== '') {
+            $row['data_type'] = $dataType;
+        }
+
+        return self::unpackValue($row);
     }
 
     /**

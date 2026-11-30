@@ -231,7 +231,7 @@ Ohne diese Punkte ersetzt DG Lex **nicht** vollständig für eine bilanzierungsp
 - [ ] **Gewerbesteuererklärung** per ELSTER
 - [ ] **USt-Jahreserklärung** per ERiC (Phase 6)
 - [ ] Anhang / Offenlegung (verkürzte Bilanz) Workflow dokumentieren
-- [ ] Anlagenbuch / AfA an Abschluss anbinden (heute nur Anschaffungsrechner leicht)
+- [ ] Anlagenbuch / AfA an Abschluss anbinden (heute: Anschaffungsrechner + Stamm-Hooks AP6 `is_fixed_asset` / `ArticleFixedAssetHooks` — noch keine Buchung)
 
 ### D2 · E-Rechnung / Automatisierung
 

@@ -26,6 +26,10 @@
   const priceListOnlineInput = document.getElementById('dg_article_price_list_online');
   const stockFieldsWrap = document.getElementById('dg_article_stock_fields');
   const trackStockInput = document.getElementById('dg_article_track_stock');
+  const fixedAssetFieldsWrap = document.getElementById('dg_article_fixed_asset_fields');
+  const fixedAssetInput = document.getElementById('dg_article_is_fixed_asset');
+  const afaPresetSelect = document.getElementById('dg_article_afa_preset');
+  const usefulLifeInput = document.getElementById('dg_article_useful_life');
   const initialStockWrap = document.getElementById('dg_article_initial_stock_wrap');
   const initialStockInput = document.getElementById('dg_article_initial_stock');
   const minStockInput = document.getElementById('dg_article_min_stock');
@@ -233,6 +237,9 @@
     if (stockFieldsWrap) {
       stockFieldsWrap.hidden = !isProduct;
     }
+    if (fixedAssetFieldsWrap) {
+      fixedAssetFieldsWrap.hidden = !isProduct;
+    }
     if (purchaseFieldsWrap) {
       purchaseFieldsWrap.hidden = !isProduct;
     }
@@ -435,6 +442,15 @@
     if (trackStockInput) {
       trackStockInput.checked = false;
     }
+    if (fixedAssetInput) {
+      fixedAssetInput.checked = false;
+    }
+    if (afaPresetSelect) {
+      afaPresetSelect.value = '';
+    }
+    if (usefulLifeInput) {
+      usefulLifeInput.value = '';
+    }
     if (initialStockInput) {
       initialStockInput.value = '';
     }
@@ -532,6 +548,17 @@
       }
       if (trackStockInput) {
         trackStockInput.checked = Boolean(data.track_stock);
+      }
+      if (fixedAssetInput) {
+        fixedAssetInput.checked = Number(data.is_fixed_asset || 0) === 1;
+      }
+      if (afaPresetSelect) {
+        afaPresetSelect.value = data.fixed_asset_afa_preset || '';
+      }
+      if (usefulLifeInput) {
+        usefulLifeInput.value = data.fixed_asset_useful_life_years != null && data.fixed_asset_useful_life_years !== ''
+          ? String(data.fixed_asset_useful_life_years)
+          : '';
       }
       if (minStockInput) {
         minStockInput.value = data.min_stock != null ? String(data.min_stock).replace('.', ',') : '';

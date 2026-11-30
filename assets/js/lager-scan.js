@@ -102,7 +102,11 @@
         create_package: mode === 'receipt',
       }, mode);
       window.dgLagerPendingPlaceId = null;
-      showScanMessage(messageEl, 'Artikel hinzugefügt: ' + article.title, 'success');
+      var msg = 'Artikel hinzugefügt: ' + article.title;
+      if (article.property_hint) {
+        msg += ' · ' + article.property_hint;
+      }
+      showScanMessage(messageEl, msg, article.is_hazardous ? 'warning' : 'success');
       return;
     }
 

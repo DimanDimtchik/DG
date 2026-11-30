@@ -180,6 +180,7 @@ final class StockPlaceAuditService
         $articleId = (int) ($article['id'] ?? 0);
         $placeId = (int) ($article['stock_place_id'] ?? 0);
         $place = $placeId > 0 ? StockStructureRepository::findPlace($placeId) : null;
+        $hints = StockArticlePropertyHints::forArticle($articleId);
 
         return [
             'scan_type' => 'article',
@@ -190,6 +191,7 @@ final class StockPlaceAuditService
             'occupancy' => [],
             'packages' => StockPackageRepository::inStockForArticle($articleId),
             'article_links' => [],
+            'property_hints' => $hints,
             'movements' => self::publicMovements(StockMovementRepository::forArticle($articleId, 15)),
             'summary' => $place !== null
                 ? 'Artikel-Stammplatz: ' . (string) ($place['position_code'] ?? '')
@@ -273,6 +275,41 @@ final class StockPlaceAuditService
                     'label' => 'Artikel-Stammplatz (Stammdaten)',
                 ];
             }
+        }
+
+        $hintArticleIds = [];
+        foreach ($occupancy as $row) {
+            $hintArticleIds[] = (int) ($row['article_id'] ?? 0);
+        }
+        foreach ($articleLinks as $row) {
+            $hintArticleIds[] = (int) ($row['article_id'] ?? 0);
+        }
+        if (is_array($reservation) && (int) ($reservation['article_id'] ?? 0) > 0) {
+            $hintArticleIds[] = (int) $reservation['article_id'];
+        }
+        $hintsByArticle = StockArticlePropertyHints::forArticles($hintArticleIds);
+
+        foreach ($occupancy as &$occRow) {
+            $aid = (int) ($occRow['article_id'] ?? 0);
+            $hints = $hintsByArticle[$aid] ?? StockArticlePropertyHints::empty();
+            $occRow['property_hint'] = (string) ($hints['summary_label'] ?? '');
+            $occRow['is_hazardous'] = !empty($hints['is_hazardous']);
+        }
+        unset($occRow);
+
+        foreach ($articleLinks as &$linkRow) {
+            $aid = (int) ($linkRow['article_id'] ?? 0);
+            $hints = $hintsByArticle[$aid] ?? StockArticlePropertyHints::empty();
+            $linkRow['property_hint'] = (string) ($hints['summary_label'] ?? '');
+            $linkRow['is_hazardous'] = !empty($hints['is_hazardous']);
+        }
+        unset($linkRow);
+
+        if (is_array($reservation) && (int) ($reservation['article_id'] ?? 0) > 0) {
+            $aid = (int) $reservation['article_id'];
+            $hints = $hintsByArticle[$aid] ?? StockArticlePropertyHints::empty();
+            $reservation['property_hint'] = (string) ($hints['summary_label'] ?? '');
+            $reservation['is_hazardous'] = !empty($hints['is_hazardous']);
         }
 
         return [

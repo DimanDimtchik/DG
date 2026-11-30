@@ -62,11 +62,38 @@
       if (data.reservation.article_number) {
         html += '<br>' + esc(data.reservation.article_number) + ' — ' + esc(data.reservation.title || '');
       }
+      if (data.reservation.property_hint) {
+        html += '<br><span class="dg-field-hint' + (data.reservation.is_hazardous ? ' dg-field-hint--warn' : '') + '">' + esc(data.reservation.property_hint) + '</span>';
+      }
       html += '</p></section>';
     }
 
+    if (data.property_hints && data.property_hints.has_data) {
+      html += '<section class="dg-audit-block"><h3 class="dg-subsection-title">Lagerhinweise (Merkmale)</h3>';
+      if (data.property_hints.warnings && data.property_hints.warnings.length) {
+        data.property_hints.warnings.forEach(function (warn) {
+          html += '<p class="dg-field-hint dg-field-hint--warn">' + esc(warn) + '</p>';
+        });
+      }
+      if (data.property_hints.lines && data.property_hints.lines.length) {
+        html += '<ul class="dg-audit-list">';
+        data.property_hints.lines.forEach(function (line) {
+          html += '<li>' + esc(line) + '</li>';
+        });
+        html += '</ul>';
+      }
+      if (data.property_hints.label_hint) {
+        html += '<p class="dg-muted">Etikett-Hinweis: ' + esc(data.property_hints.label_hint) + '</p>';
+      }
+      html += '</section>';
+    }
+
     html += renderList('Aktuelle Belegung', data.occupancy, function (item) {
-      return esc(item.article_number) + ' — ' + esc(item.title) + ': ' + fmtQty(item.quantity) + ' ' + esc(item.unit);
+      var line = esc(item.article_number) + ' — ' + esc(item.title) + ': ' + fmtQty(item.quantity) + ' ' + esc(item.unit);
+      if (item.property_hint) {
+        line += '<br><span class="dg-field-hint' + (item.is_hazardous ? ' dg-field-hint--warn' : '') + '">' + esc(item.property_hint) + '</span>';
+      }
+      return line;
     });
 
     html += renderList('Kartons auf Platz', data.packages, function (item) {
@@ -74,7 +101,11 @@
     });
 
     html += renderList('Artikel-Stammplatz', data.article_links, function (item) {
-      return esc(item.article_number) + ' — ' + esc(item.title) + ' (Bestand ' + fmtQty(item.stock_qty) + ' ' + esc(item.unit) + ')';
+      var line = esc(item.article_number) + ' — ' + esc(item.title) + ' (Bestand ' + fmtQty(item.stock_qty) + ' ' + esc(item.unit) + ')';
+      if (item.property_hint) {
+        line += '<br><span class="dg-field-hint' + (item.is_hazardous ? ' dg-field-hint--warn' : '') + '">' + esc(item.property_hint) + '</span>';
+      }
+      return line;
     });
 
     if (data.places_overview && data.places_overview.length) {

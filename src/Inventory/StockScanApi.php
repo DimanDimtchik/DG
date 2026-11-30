@@ -118,13 +118,18 @@ final class StockScanApi
 
         if (!empty($resolved['article']) && is_array($resolved['article'])) {
             $article = $resolved['article'];
+            $articleId = (int) ($article['id'] ?? 0);
+            $hints = StockArticlePropertyHints::forArticle($articleId);
             $out['article'] = [
-                'id' => (int) ($article['id'] ?? 0),
+                'id' => $articleId,
                 'article_number' => (string) ($article['article_number'] ?? ''),
                 'title' => (string) ($article['title'] ?? ''),
                 'unit' => (string) ($article['unit'] ?? ''),
                 'gtin' => (string) ($article['gtin'] ?? ''),
                 'stock_qty' => round((float) ($article['stock_qty'] ?? 0), 3),
+                'property_hint' => (string) ($hints['summary_label'] ?? ''),
+                'label_hint' => (string) ($hints['label_hint'] ?? ''),
+                'is_hazardous' => !empty($hints['is_hazardous']),
             ];
         }
 

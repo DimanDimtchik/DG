@@ -49,6 +49,8 @@ $stockStructureJson = json_encode([
     'places' => StockStructureRepository::placeOptions(),
 ], $jsonEmbedFlags);
 $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
+$afaPresets = AfaCatalog::presets();
+$fixedAssetRoleHint = ArticleFixedAssetHooks::roleHint();
 ?>
 <div class="dg-form">
   <?php if (!$dbConnected) : ?>
@@ -449,7 +451,14 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
               <td><?= View::escape((string) ($article['tax_label'] ?? '')) ?></td>
               <td><?= View::escape((string) ($article['price_label'] ?? '')) ?></td>
               <td><?= View::escape((string) ($article['duration_label'] ?? '')) ?></td>
-              <td><?php if (!empty($article['track_stock'])) : ?>
+              <td><?php
+                $showFixed = !empty($article['is_fixed_asset']);
+                $showStock = !empty($article['track_stock']);
+              ?>
+              <?php if ($showFixed) : ?>
+                <span class="dg-badge">Anlage</span><?php if ($showStock) : ?><br><?php endif; ?>
+              <?php endif; ?>
+              <?php if ($showStock) : ?>
                 <?= View::escape((string) ($article['stock_label'] ?? '')) ?>
                 <?php if ((float) ($article['reserved_qty'] ?? 0) > 0 || (float) ($article['in_transit_qty'] ?? 0) > 0 || (float) ($article['on_order_qty'] ?? 0) > 0) : ?>
                   <br><small class="dg-muted">Res. <?= View::escape((string) ($article['reserved_label'] ?? '0')) ?>
@@ -474,7 +483,7 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
                 <?php elseif ($isLowStock) : ?>
                   <br><small class="dg-muted">Nachbestellen (manuell)</small>
                 <?php endif; ?>
-              <?php else : ?>—<?php endif; ?></td>
+              <?php elseif (!$showFixed) : ?>—<?php endif; ?></td>
               <td><?= !empty($article['stock_position_code']) ? View::escape((string) $article['stock_position_code']) : '—' ?></td>
               <td><?= View::escape($areaNames[(int) ($article['area_id'] ?? 0)] ?? '—') ?></td>
               <td><?= CalendarArticleRepository::isPriceListOnline($article) ? 'Ja' : 'Nein' ?></td>
@@ -504,6 +513,9 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
                       'is_active' => (int) $article['is_active'],
                       'price_list_online' => CalendarArticleRepository::isPriceListOnline($article) ? 1 : 0,
                       'track_stock' => (int) ($article['track_stock'] ?? 0),
+                      'is_fixed_asset' => !empty($article['is_fixed_asset']) ? 1 : 0,
+                      'fixed_asset_afa_preset' => (string) ($article['fixed_asset_afa_preset'] ?? ''),
+                      'fixed_asset_useful_life_years' => $article['fixed_asset_useful_life_years'] ?? null,
                       'min_stock' => (float) ($article['min_stock'] ?? 0),
                       'stock_location_id' => (int) ($article['stock_location_id'] ?? 0),
                       'stock_hall_id' => (int) ($article['stock_hall_id'] ?? 0),
@@ -702,6 +714,33 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
           </p>
           <p class="dg-field-hint">Positionscode = Ort-Halle-Regal-Platz. Feste Plätze erfordern einen konkreten Stellplatz. Bestandsänderungen aus Belegen unter <a href="/app?page=lager">Lager</a>.</p>
           <script type="application/json" id="dg-stock-structure-data"><?= $stockStructureJson ?></script>
+        </fieldset>
+      </div>
+
+      <div class="dg-field dg-field--wide" id="dg_article_fixed_asset_fields" hidden>
+        <fieldset class="dg-fieldset">
+          <legend>Anlagevermögen</legend>
+          <label class="dg-field dg-field--checkbox">
+            <span><input type="checkbox" name="is_fixed_asset" id="dg_article_is_fixed_asset" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> Als Anlagevermögen führen</span>
+            <small class="dg-field-hint"><?= View::escape($fixedAssetRoleHint) ?></small>
+          </label>
+          <label class="dg-field">
+            <span>AfA-Typ (Vorschlag)</span>
+            <select name="fixed_asset_afa_preset" id="dg_article_afa_preset"<?= !$dbConnected ? ' disabled' : '' ?>>
+              <option value="">— optional —</option>
+              <?php foreach ($afaPresets as $preset) : ?>
+                <option
+                  value="<?= View::escape((string) ($preset['id'] ?? '')) ?>"
+                  data-useful-life="<?= (int) ($preset['useful_life_years'] ?? 0) ?>"
+                ><?= View::escape((string) ($preset['label'] ?? '')) ?> (<?= (int) ($preset['useful_life_years'] ?? 0) ?> J.)</option>
+              <?php endforeach; ?>
+            </select>
+          </label>
+          <label class="dg-field">
+            <span>Nutzungsdauer (Jahre)</span>
+            <input type="number" name="fixed_asset_useful_life_years" id="dg_article_useful_life" min="1" max="100" placeholder="optional"<?= !$dbConnected ? ' disabled' : '' ?>>
+            <small class="dg-field-hint">Leer = Vorschlag aus AfA-Typ. Noch keine Abschreibungsbuchung — nur Stammdaten für späteres Anlagenbuch.</small>
+          </label>
         </fieldset>
       </div>
 

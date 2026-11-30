@@ -386,6 +386,10 @@ final class MigrationRunner
                 && self::tableExists($pdo, 'dg_instance_property_groups'),
             '163_article_property_base_seeds.sql' => self::hasArticlePropertyBaseSeeds($pdo),
             '164_article_property_industry_seeds.sql' => self::hasArticlePropertyIndustrySeeds($pdo),
+            '165_article_fixed_asset.sql' => self::columnExists($pdo, 'dg_calendar_articles', 'is_fixed_asset')
+                && self::columnExists($pdo, 'dg_calendar_articles', 'fixed_asset_afa_preset')
+                && self::columnExists($pdo, 'dg_calendar_articles', 'fixed_asset_useful_life_years'),
+            '166_article_property_history.sql' => self::tableExists($pdo, 'dg_article_property_history'),
             default => false,
         };
     }
@@ -555,6 +559,8 @@ final class MigrationRunner
             '162_article_properties.sql' => true,
             '163_article_property_base_seeds.sql' => true,
             '164_article_property_industry_seeds.sql' => true,
+            '165_article_fixed_asset.sql' => true,
+            '166_article_property_history.sql' => true,
         ];
     }
 

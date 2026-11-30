@@ -19,7 +19,7 @@ Stand: **2026-09-17** · Migrationen **065–069**, **079–081**
 - [x] **Wareneingang / Warenausgang** — Scan-UI, Karton anlegen, Belegbezug Lieferschein/Auftrag
 - [x] **Etiketten-Druck** — Lagerstruktur → Etiketten, Avery L7163/L7160/… + Rollenformate
 - [x] **Kamera-Scan** — Smartphone/Tablet (html5-qrcode, CODE128/EAN)
-- [x] **Platz-Check** — Mini-Audit: Belegung, Reservierung, letzte Bewegungen
+- [x] **Platz-Check** — Mini-Audit: Belegung, Reservierung, letzte Bewegungen (+ Merkmal-Hinweise AP5)
 - [x] **Phase 1 Reservierung** — Angebot/AB ab Versendet/Angenommen; Anzeige Bestand/Reserviert/In Auslief./Verfügbar; Warnung bei Unterbestand (Migration **079**)
 - [x] **Phase 2 Einkaufsquellen** — Lieferant/EK/Shop-URL je Artikel (mehrfach), Link **Nachbestellen** (Migration **080**)
 - [x] **Phase 3 Einkaufsliste** — Auto-Einträge unter Min / Fehlmenge, Subtabs Einkaufsliste + Ignoriert, Ignore/Bestellt/Erledigt (Migration **081**)
@@ -51,6 +51,7 @@ Lager → **Platz-Check**: Etikett scannen (Scanner, Kamera oder Eingabe). Anzei
 
 - **Reservierung** — fest (Artikel) oder flexibel
 - **Belegung** — `dg_stock_place_occupancy`, Kartons, Artikel-Stammplatz
+- **Merkmal-Hinweise (AP5)** — Maße/Gewicht/Gefahrstoff aus aktiven Artikel-Gruppen (`StockArticlePropertyHints`), nur Anzeige
 - **Letzte Bewegungen** — aus `dg_stock_movements` am Platz
 
 API: `/api/stock-scan?action=audit&code=…` oder manuell `/api/stock-scan?action=audit&level=place&entity_id=…` (`level`: `location`, `hall`, `shelf`, `place`)
@@ -61,15 +62,16 @@ API: `/api/stock-scan?action=audit&code=…` oder manuell `/api/stock-scan?actio
 - [ ] Mehrere Mandanten-Lager / Filial-Sync
 - [ ] Automatische SKR-Bestandskonten-Buchung
 - [ ] Shop-Bestandsabzug (`shop.ganz-soft.de`)
-- [ ] Dynamische Artikel-Eigenschaften / Branchengruppen am Stamm — Plan [`ARTIKEL-EIGENSCHAFTEN-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-PLAN.md) (nutzen Lager später mit)
+- [x] Dynamische Artikel-Eigenschaften am Stamm → Lager-Read (AP5) — Plan [`ARTIKEL-EIGENSCHAFTEN-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-PLAN.md)
 
 ## Test
 
 ```bash
 php bin/stock-selftest.php
+php bin/article-properties-ap5-selftest.php
 ```
 
-Manuell: Lager → Wareneingang/Warenausgang, Strichcode scannen, Lieferschein verknüpfen.
+Manuell: Lager → Wareneingang/Warenausgang, Strichcode scannen, Lieferschein verknüpfen. Platz-Check: bei aktivierten Gruppen Maße/Gefahr an Artikel.
 
 ## Technik
 
@@ -84,5 +86,6 @@ Manuell: Lager → Wareneingang/Warenausgang, Strichcode scannen, Lieferschein v
 | Ein-/Ausgang | `src/Inventory/StockReceiptIssueService.php` |
 | Scan-API | `src/Inventory/StockScanApi.php` → `/api/stock-scan` |
 | Etiketten | `src/Inventory/StockLabelService.php`, `StockLabelPrintService.php` |
+| Merkmal-Hinweise (AP5) | `src/Inventory/StockArticlePropertyHints.php` · Guard `bin/article-properties-ap5-selftest.php` |
 | UI | `views/modules/lager.php`, `views/settings/tab-lager-struktur.php` |
 | Beleg-Hook | `VoucherRepository::save()` / `delete()` |
