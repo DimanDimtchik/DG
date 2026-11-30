@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** Inventur — gezählter Bestand vs. Buchbestand. */
+/** Inventur — gezählter Bestand vs. Buchbestand (optional je Charge). */
 final class StockInventoryService
 {
     /**
@@ -47,14 +47,26 @@ final class StockInventoryService
             return [];
         }
 
-        $stmt = Database::pdo()->prepare(
-            'SELECT l.*, a.article_number, a.title, a.unit,
+        $hasLot = self::hasLotColumn();
+        $sql = $hasLot
+            ? 'SELECT l.*, a.article_number, a.title, a.unit,
+                    a.stock_ort, a.stock_halle, a.stock_regal, a.stock_platz,
+                    a.track_lot, a.track_serial, a.track_expiry,
+                    lot.lot_code, lot.lot_kind, lot.expiry_date AS lot_expiry_date
+             FROM dg_stock_inventory_lines l
+             INNER JOIN dg_calendar_articles a ON a.id = l.article_id
+             LEFT JOIN dg_stock_lots lot ON lot.id = l.lot_id AND l.lot_id > 0
+             WHERE l.inventory_id = :id
+             ORDER BY a.stock_ort ASC, a.stock_halle ASC, a.stock_regal ASC, a.stock_platz ASC,
+                      a.title ASC, lot.expiry_date ASC, lot.lot_code ASC, l.id ASC'
+            : 'SELECT l.*, a.article_number, a.title, a.unit,
                     a.stock_ort, a.stock_halle, a.stock_regal, a.stock_platz
              FROM dg_stock_inventory_lines l
              INNER JOIN dg_calendar_articles a ON a.id = l.article_id
              WHERE l.inventory_id = :id
-             ORDER BY a.stock_ort ASC, a.stock_halle ASC, a.stock_regal ASC, a.stock_platz ASC, a.title ASC'
-        );
+             ORDER BY a.stock_ort ASC, a.stock_halle ASC, a.stock_regal ASC, a.stock_platz ASC, a.title ASC';
+
+        $stmt = Database::pdo()->prepare($sql);
         $stmt->execute(['id' => $inventoryId]);
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
@@ -90,27 +102,74 @@ final class StockInventoryService
         ]);
         $inventoryId = (int) $pdo->lastInsertId();
 
-        $articles = StockMovementService::stockOverview(false);
+        $hasLot = self::hasLotColumn();
         $lineStmt = $pdo->prepare(
-            'INSERT INTO dg_stock_inventory_lines
-             (inventory_id, article_id, book_quantity, counted_quantity, diff_quantity)
-             VALUES (:inventory_id, :article_id, :book_quantity, 0, 0)'
+            $hasLot
+                ? 'INSERT INTO dg_stock_inventory_lines
+                   (inventory_id, article_id, lot_id, book_quantity, counted_quantity, diff_quantity)
+                   VALUES (:inventory_id, :article_id, :lot_id, :book_quantity, 0, 0)'
+                : 'INSERT INTO dg_stock_inventory_lines
+                   (inventory_id, article_id, book_quantity, counted_quantity, diff_quantity)
+                   VALUES (:inventory_id, :article_id, :book_quantity, 0, 0)'
         );
+
+        $articles = StockMovementService::stockOverview(false);
         foreach ($articles as $article) {
-            $lineStmt->execute([
-                'inventory_id' => $inventoryId,
-                'article_id' => (int) ($article['id'] ?? 0),
-                'book_quantity' => (float) ($article['stock_qty'] ?? 0),
-            ]);
+            $articleId = (int) ($article['id'] ?? 0);
+            if ($articleId < 1) {
+                continue;
+            }
+            if ($hasLot && StockLotService::articleRequiresLot($article)) {
+                $lots = StockLotRepository::forArticle($articleId, true);
+                $inserted = false;
+                foreach ($lots as $lot) {
+                    $lotId = (int) ($lot['id'] ?? 0);
+                    if ($lotId < 1) {
+                        continue;
+                    }
+                    $qty = round((float) ($lot['qty'] ?? 0), 3);
+                    // Auch leere Chargen listen, damit Nachzählung möglich ist.
+                    $lineStmt->execute([
+                        'inventory_id' => $inventoryId,
+                        'article_id' => $articleId,
+                        'lot_id' => $lotId,
+                        'book_quantity' => $qty,
+                    ]);
+                    $inserted = true;
+                }
+                if (!$inserted) {
+                    $lineStmt->execute([
+                        'inventory_id' => $inventoryId,
+                        'article_id' => $articleId,
+                        'lot_id' => 0,
+                        'book_quantity' => (float) ($article['stock_qty'] ?? 0),
+                    ]);
+                }
+            } elseif ($hasLot) {
+                $lineStmt->execute([
+                    'inventory_id' => $inventoryId,
+                    'article_id' => $articleId,
+                    'lot_id' => 0,
+                    'book_quantity' => (float) ($article['stock_qty'] ?? 0),
+                ]);
+            } else {
+                $lineStmt->execute([
+                    'inventory_id' => $inventoryId,
+                    'article_id' => $articleId,
+                    'book_quantity' => (float) ($article['stock_qty'] ?? 0),
+                ]);
+            }
         }
 
         return $inventoryId;
     }
 
     /**
-     * @param array<int, float|string> $countedByArticleId
+     * @param array<int|string, float|string|array<int|string, float|string>> $countedByLineId
+     *        bevorzugt: counted[line_id] = qty
+     *        Fallback Alt: counted[article_id] = qty
      */
-    public static function saveCounts(int $inventoryId, array $countedByArticleId): void
+    public static function saveCounts(int $inventoryId, array $countedByLineId): void
     {
         $inventory = self::find($inventoryId);
         if ($inventory === null || ($inventory['status'] ?? '') !== 'open') {
@@ -118,29 +177,67 @@ final class StockInventoryService
         }
 
         $pdo = Database::pdo();
-        $fetchBook = $pdo->prepare(
-            'SELECT book_quantity FROM dg_stock_inventory_lines
-             WHERE inventory_id = :inv AND article_id = :article LIMIT 1'
+        $hasLot = self::hasLotColumn();
+
+        $fetchById = $pdo->prepare(
+            'SELECT id, book_quantity FROM dg_stock_inventory_lines
+             WHERE inventory_id = :inv AND id = :lid LIMIT 1'
         );
-        $stmt = $pdo->prepare(
+        $updById = $pdo->prepare(
+            'UPDATE dg_stock_inventory_lines
+             SET counted_quantity = :counted, diff_quantity = :diff
+             WHERE inventory_id = :inv AND id = :lid'
+        );
+
+        $fetchByArticle = $pdo->prepare(
+            'SELECT id, book_quantity FROM dg_stock_inventory_lines
+             WHERE inventory_id = :inv AND article_id = :article
+               AND ' . ($hasLot ? 'lot_id = 0' : '1=1') . '
+             LIMIT 1'
+        );
+        $updByArticle = $pdo->prepare(
             'UPDATE dg_stock_inventory_lines
              SET counted_quantity = :counted, diff_quantity = :diff
              WHERE inventory_id = :inv AND article_id = :article'
+             . ($hasLot ? ' AND lot_id = 0' : '')
         );
 
-        foreach ($countedByArticleId as $articleId => $counted) {
-            $articleId = (int) $articleId;
-            if ($articleId < 1) {
+        foreach ($countedByLineId as $key => $counted) {
+            if (is_array($counted)) {
+                continue;
+            }
+            $keyInt = (int) $key;
+            if ($keyInt < 1) {
                 continue;
             }
             $countedQty = round((float) str_replace(',', '.', (string) $counted), 3);
-            $fetchBook->execute(['inv' => $inventoryId, 'article' => $articleId]);
-            $bookQty = round((float) ($fetchBook->fetchColumn() ?: 0), 3);
-            $stmt->execute([
+
+            // Primär: Zeilen-ID (AP9f)
+            $fetchById->execute(['inv' => $inventoryId, 'lid' => $keyInt]);
+            $row = $fetchById->fetch(PDO::FETCH_ASSOC);
+            if (is_array($row)) {
+                $bookQty = round((float) ($row['book_quantity'] ?? 0), 3);
+                $updById->execute([
+                    'counted' => $countedQty,
+                    'diff' => round($countedQty - $bookQty, 3),
+                    'inv' => $inventoryId,
+                    'lid' => $keyInt,
+                ]);
+                continue;
+            }
+
+            // Fallback: Artikel-ID (Altliste ohne Charge)
+            $fetchByArticle->execute(['inv' => $inventoryId, 'article' => $keyInt]);
+            $row = $fetchByArticle->fetch(PDO::FETCH_ASSOC);
+            if (!is_array($row)) {
+                continue;
+            }
+            $bookQty = round((float) ($row['book_quantity'] ?? 0), 3);
+            $updByArticle->execute([
                 'counted' => $countedQty,
                 'diff' => round($countedQty - $bookQty, 3),
                 'inv' => $inventoryId,
-                'article' => $articleId,
+                'article' => $keyInt,
             ]);
         }
     }
@@ -165,6 +262,14 @@ final class StockInventoryService
             if ($articleId < 1) {
                 continue;
             }
+            $lotId = (int) ($line['lot_id'] ?? 0);
+            $article = CalendarArticleRepository::findById($articleId);
+            if ($article !== null && StockLotService::articleRequiresLot($article) && $lotId < 1) {
+                throw new InvalidArgumentException(
+                    'Inventurdifferenz für „' . (string) ($article['title'] ?? ('#' . $articleId))
+                    . '“ braucht eine Charge/Serie.'
+                );
+            }
 
             StockMovementRepository::insert(
                 $articleId,
@@ -175,6 +280,9 @@ final class StockInventoryService
                 $inventoryId,
                 'Inventur #' . $inventoryId,
                 $userId,
+                null,
+                null,
+                $lotId > 0 ? $lotId : null,
             );
             $applied++;
         }
@@ -197,6 +305,8 @@ final class StockInventoryService
             $rows[] = [
                 'article_number' => (string) ($line['article_number'] ?? ''),
                 'title' => (string) ($line['title'] ?? ''),
+                'lot_code' => (string) ($line['lot_code'] ?? ''),
+                'expiry_date' => (string) ($line['lot_expiry_date'] ?? ''),
                 'position_code' => StockPositionCode::fromRow($line),
                 'unit' => (string) ($line['unit'] ?? ''),
                 'book_quantity' => (string) ($line['book_quantity'] ?? '0'),
@@ -206,5 +316,25 @@ final class StockInventoryService
         }
 
         return $rows;
+    }
+
+    private static function hasLotColumn(): bool
+    {
+        static $ready = null;
+        if ($ready !== null) {
+            return $ready;
+        }
+        if (!Database::isConfigured()) {
+            return $ready = false;
+        }
+        try {
+            MigrationRunner::runPending();
+            $stmt = Database::pdo()->query("SHOW COLUMNS FROM dg_stock_inventory_lines LIKE 'lot_id'");
+            $ready = $stmt !== false && $stmt->fetchColumn() !== false;
+        } catch (Throwable) {
+            $ready = false;
+        }
+
+        return $ready;
     }
 }

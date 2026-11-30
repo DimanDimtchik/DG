@@ -899,6 +899,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           <thead>
             <tr>
               <th>Artikel / Leistung</th>
+              <th>Charge / Serie</th>
               <th>Leistungsbereich</th>
               <th>Menge</th>
               <th>Einheit</th>
@@ -938,6 +939,18 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                       <input type="hidden" class="dg-voucher-items-tax-type" name="items[<?= (int) $index ?>][tax_type]" value="<?= View::escape((string) ($item['tax_type'] ?? 'ust19')) ?>">
                       <div class="dg-article-search-results dg-voucher-items-search-results" hidden></div>
                     </div>
+                  <?php endif; ?>
+                </td>
+                <td class="dg-voucher-items-lot-cell" data-label="Charge / Serie">
+                  <?php if ($readOnly) : ?>
+                    <?= View::escape((string) (($item['lot_code'] ?? '') !== '' ? $item['lot_code'] : '—')) ?>
+                    <?php if (!empty($item['expiry_date'])) : ?>
+                      <small class="dg-muted">MHD <?= View::escape((string) $item['expiry_date']) ?></small>
+                    <?php endif; ?>
+                  <?php else : ?>
+                    <input type="hidden" class="dg-voucher-items-lot-id" name="items[<?= (int) $index ?>][lot_id]" value="<?= View::escape((string) ($item['lot_id'] ?? '')) ?>">
+                    <input type="text" class="dg-voucher-items-lot-code" name="items[<?= (int) $index ?>][lot_code]" value="<?= View::escape((string) ($item['lot_code'] ?? '')) ?>" placeholder="Charge/Serie" maxlength="64">
+                    <input type="date" class="dg-voucher-items-expiry" name="items[<?= (int) $index ?>][expiry_date]" value="<?= View::escape((string) ($item['expiry_date'] ?? '')) ?>" title="MHD">
                   <?php endif; ?>
                 </td>
                 <td class="dg-voucher-items-area-cell" data-label="Leistungsbereich">
@@ -1817,6 +1830,11 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           <input type="hidden" class="dg-voucher-items-tax-type">
           <div class="dg-article-search-results dg-voucher-items-search-results" hidden></div>
         </div>
+      </td>
+      <td class="dg-voucher-items-lot-cell" data-label="Charge / Serie">
+        <input type="hidden" class="dg-voucher-items-lot-id">
+        <input type="text" class="dg-voucher-items-lot-code" placeholder="Charge/Serie" maxlength="64">
+        <input type="date" class="dg-voucher-items-expiry" title="MHD">
       </td>
       <td class="dg-voucher-items-area-cell" data-label="Leistungsbereich">
         <select class="dg-voucher-items-area">

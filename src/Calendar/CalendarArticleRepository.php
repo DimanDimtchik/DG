@@ -159,6 +159,9 @@ final class CalendarArticleRepository
             ? (array_key_exists('price_list_online', $input) ? (!empty($input['price_list_online']) ? 1 : 0) : 1)
             : (!empty($input['price_list_online']) ? 1 : 0);
         $trackStock = $catalogKind === CalendarArticleCatalog::KIND_PRODUCT && !empty($input['track_stock']) ? 1 : 0;
+        $lotFlags = StockLotService::normalizeFlagsFromInput($input, $catalogKind, $trackStock);
+        $fixedAsset = ArticleFixedAssetHooks::normalizeFromInput($input, $catalogKind);
+        $variant = ArticleVariantHooks::normalizeFromInput($input, $catalogKind, $id);
         $minStock = 0.0;
         if ($trackStock === 1) {
             $minStock = round((float) str_replace(',', '.', (string) ($input['min_stock'] ?? 0)), 3);
@@ -171,6 +174,11 @@ final class CalendarArticleRepository
             $initialStock = round((float) str_replace(',', '.', (string) ($input['initial_stock'] ?? 0)), 3);
             if ($initialStock < 0) {
                 throw new InvalidArgumentException('Anfangsbestand darf nicht negativ sein.');
+            }
+            if ($initialStock > 0 && ($lotFlags['track_lot'] === 1 || $lotFlags['track_serial'] === 1)) {
+                throw new InvalidArgumentException(
+                    'Anfangsbestand bei Charge/Serie bitte über Wareneingang mit Nummer buchen (nicht hier).'
+                );
             }
         }
         $stockPosition = [
@@ -187,6 +195,34 @@ final class CalendarArticleRepository
         if ($trackStock === 1) {
             $stockPosition = StockPlaceService::resolveArticlePositionFromInput($input, $id);
         }
+        // Merkmale vor dem Speichern prüfen, damit Kernfelder nicht halb gespeichert werden.
+        ArticlePropertyRepository::validateValuesFromInput($input);
+
+        // AP7: Rollen-Vorher-Stand für GoBD-Protokoll (nur Update).
+        $roleBefore = null;
+        if ($id > 0) {
+            $existing = self::findById($id);
+            if ($existing !== null) {
+                $roleBefore = [
+                    'track_stock' => !empty($existing['track_stock']) ? 1 : 0,
+                    'is_fixed_asset' => !empty($existing['is_fixed_asset']) ? 1 : 0,
+                    'fixed_asset_afa_preset' => (string) ($existing['fixed_asset_afa_preset'] ?? ''),
+                    'fixed_asset_useful_life_years' => $existing['fixed_asset_useful_life_years'] ?? null,
+                    'track_lot' => !empty($existing['track_lot']) ? 1 : 0,
+                    'track_serial' => !empty($existing['track_serial']) ? 1 : 0,
+                    'track_expiry' => !empty($existing['track_expiry']) ? 1 : 0,
+                ];
+            }
+        }
+        $roleAfter = [
+            'track_stock' => $trackStock,
+            'is_fixed_asset' => $fixedAsset['is_fixed_asset'],
+            'fixed_asset_afa_preset' => $fixedAsset['fixed_asset_afa_preset'],
+            'fixed_asset_useful_life_years' => $fixedAsset['fixed_asset_useful_life_years'],
+            'track_lot' => $lotFlags['track_lot'],
+            'track_serial' => $lotFlags['track_serial'],
+            'track_expiry' => $lotFlags['track_expiry'],
+        ];
 
         if ($title === '') {
             throw new InvalidArgumentException('Bezeichnung ist erforderlich.');
@@ -235,6 +271,14 @@ final class CalendarArticleRepository
             'stock_shelf_id' => $stockPosition['shelf_id'],
             'stock_place_id' => $stockPosition['place_id'],
             'stock_place_mode' => $stockPosition['place_mode'],
+            'is_fixed_asset' => $fixedAsset['is_fixed_asset'],
+            'fixed_asset_afa_preset' => $fixedAsset['fixed_asset_afa_preset'],
+            'fixed_asset_useful_life_years' => $fixedAsset['fixed_asset_useful_life_years'],
+            'variant_parent_id' => $variant['variant_parent_id'],
+            'variant_label' => $variant['variant_label'],
+            'track_lot' => $lotFlags['track_lot'],
+            'track_serial' => $lotFlags['track_serial'],
+            'track_expiry' => $lotFlags['track_expiry'],
         ];
 
         $pdo = Database::pdo();
@@ -250,11 +294,20 @@ final class CalendarArticleRepository
                      track_stock = :track_stock, min_stock = :min_stock,
                      stock_ort = :stock_ort, stock_halle = :stock_halle, stock_regal = :stock_regal, stock_platz = :stock_platz,
                      stock_location_id = :stock_location_id, stock_hall_id = :stock_hall_id,
-                     stock_shelf_id = :stock_shelf_id, stock_place_id = :stock_place_id, stock_place_mode = :stock_place_mode
+                     stock_shelf_id = :stock_shelf_id, stock_place_id = :stock_place_id, stock_place_mode = :stock_place_mode,
+                     is_fixed_asset = :is_fixed_asset, fixed_asset_afa_preset = :fixed_asset_afa_preset,
+                     fixed_asset_useful_life_years = :fixed_asset_useful_life_years,
+                     variant_parent_id = :variant_parent_id, variant_label = :variant_label,
+                     track_lot = :track_lot, track_serial = :track_serial, track_expiry = :track_expiry
                  WHERE id = :id'
             );
             $stmt->execute($fields);
+            if ($roleBefore !== null) {
+                ArticlePropertyHistoryRepository::recordRoleChanges($id, $roleBefore, $roleAfter);
+            }
             ArticlePurchaseSourceRepository::replaceFromInput($id, $input);
+            ArticlePackUnitRepository::replaceFromInput($id, $input);
+            ArticlePropertyRepository::replaceValuesFromInput($id, $input);
 
             return $id;
         }
@@ -262,9 +315,9 @@ final class CalendarArticleRepository
         $fields['stock_qty'] = 0;
         $stmt = $pdo->prepare(
             'INSERT INTO dg_calendar_articles
-             (article_number, catalog_kind, gtin, title, description, note, warranty_kind, warranty_months, warranty_text, unit, tax_type, price_gross, work_minutes, area_id, sort_order, is_active, price_list_online, track_stock, stock_qty, min_stock, stock_ort, stock_halle, stock_regal, stock_platz, stock_location_id, stock_hall_id, stock_shelf_id, stock_place_id, stock_place_mode)
+             (article_number, catalog_kind, gtin, title, description, note, warranty_kind, warranty_months, warranty_text, unit, tax_type, price_gross, work_minutes, area_id, sort_order, is_active, price_list_online, track_stock, stock_qty, min_stock, stock_ort, stock_halle, stock_regal, stock_platz, stock_location_id, stock_hall_id, stock_shelf_id, stock_place_id, stock_place_mode, is_fixed_asset, fixed_asset_afa_preset, fixed_asset_useful_life_years, variant_parent_id, variant_label, track_lot, track_serial, track_expiry)
              VALUES
-             (:article_number, :catalog_kind, :gtin, :title, :description, :note, :warranty_kind, :warranty_months, :warranty_text, :unit, :tax_type, :price_gross, :work_minutes, :area_id, :sort_order, :is_active, :price_list_online, :track_stock, :stock_qty, :min_stock, :stock_ort, :stock_halle, :stock_regal, :stock_platz, :stock_location_id, :stock_hall_id, :stock_shelf_id, :stock_place_id, :stock_place_mode)'
+             (:article_number, :catalog_kind, :gtin, :title, :description, :note, :warranty_kind, :warranty_months, :warranty_text, :unit, :tax_type, :price_gross, :work_minutes, :area_id, :sort_order, :is_active, :price_list_online, :track_stock, :stock_qty, :min_stock, :stock_ort, :stock_halle, :stock_regal, :stock_platz, :stock_location_id, :stock_hall_id, :stock_shelf_id, :stock_place_id, :stock_place_mode, :is_fixed_asset, :fixed_asset_afa_preset, :fixed_asset_useful_life_years, :variant_parent_id, :variant_label, :track_lot, :track_serial, :track_expiry)'
         );
         $stmt->execute($fields);
         $newId = (int) $pdo->lastInsertId();
@@ -272,7 +325,19 @@ final class CalendarArticleRepository
             StockMovementService::recordOpeningBalance($newId, $initialStock, null);
         }
         if ($newId > 0) {
+            // Erstes Setzen der Rollen = alt leer → neu (Prüferpfad Anlage/Lager).
+            ArticlePropertyHistoryRepository::recordRoleChanges($newId, [
+                'track_stock' => 0,
+                'is_fixed_asset' => 0,
+                'fixed_asset_afa_preset' => '',
+                'fixed_asset_useful_life_years' => null,
+                'track_lot' => 0,
+                'track_serial' => 0,
+                'track_expiry' => 0,
+            ], $roleAfter);
             ArticlePurchaseSourceRepository::replaceFromInput($newId, $input);
+            ArticlePackUnitRepository::replaceFromInput($newId, $input);
+            ArticlePropertyRepository::replaceValuesFromInput($newId, $input);
         }
 
         return $newId;
@@ -417,6 +482,12 @@ final class CalendarArticleRepository
         }
 
         ArticlePurchaseSourceRepository::deleteForArticle($id);
+        ArticlePackUnitRepository::deleteForArticle($id);
+        if (ArticleVariantHooks::columnsReady()) {
+            Database::pdo()->prepare(
+                'UPDATE dg_calendar_articles SET variant_parent_id = NULL, variant_label = \'\' WHERE variant_parent_id = :id'
+            )->execute(['id' => $id]);
+        }
         Database::pdo()->prepare('DELETE FROM dg_calendar_articles WHERE id = :id')->execute(['id' => $id]);
     }
 
@@ -534,6 +605,19 @@ final class CalendarArticleRepository
         $row['tax_label'] = CalendarArticleValidator::taxLabel((string) ($row['tax_type'] ?? ''));
         $row['kind_label'] = CalendarArticleCatalog::kindLabel((string) ($row['catalog_kind'] ?? CalendarArticleCatalog::KIND_SERVICE));
         $row['track_stock'] = !empty($row['track_stock']);
+        $row['is_fixed_asset'] = !empty($row['is_fixed_asset']);
+        $row['track_lot'] = !empty($row['track_lot']);
+        $row['track_serial'] = !empty($row['track_serial']);
+        $row['track_expiry'] = !empty($row['track_expiry']);
+        $row['fixed_asset_afa_preset'] = (string) ($row['fixed_asset_afa_preset'] ?? '');
+        $lifeRaw = $row['fixed_asset_useful_life_years'] ?? null;
+        $row['fixed_asset_useful_life_years'] = ($lifeRaw === null || $lifeRaw === '') ? null : (int) $lifeRaw;
+        $row['fixed_asset_hint'] = ArticleFixedAssetHooks::resolveAfaHint($row);
+        $parentRaw = $row['variant_parent_id'] ?? null;
+        $row['variant_parent_id'] = ($parentRaw === null || $parentRaw === '' || (int) $parentRaw < 1)
+            ? null
+            : (int) $parentRaw;
+        $row['variant_label'] = (string) ($row['variant_label'] ?? '');
         $row['stock_qty'] = round((float) ($row['stock_qty'] ?? 0), 3);
         $row['min_stock'] = round((float) ($row['min_stock'] ?? 0), 3);
         if (!empty($row['stock_place_id'])) {

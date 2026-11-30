@@ -62,11 +62,38 @@
       if (data.reservation.article_number) {
         html += '<br>' + esc(data.reservation.article_number) + ' — ' + esc(data.reservation.title || '');
       }
+      if (data.reservation.property_hint) {
+        html += '<br><span class="dg-field-hint' + (data.reservation.is_hazardous ? ' dg-field-hint--warn' : '') + '">' + esc(data.reservation.property_hint) + '</span>';
+      }
       html += '</p></section>';
     }
 
+    if (data.property_hints && data.property_hints.has_data) {
+      html += '<section class="dg-audit-block"><h3 class="dg-subsection-title">Lagerhinweise (Merkmale)</h3>';
+      if (data.property_hints.warnings && data.property_hints.warnings.length) {
+        data.property_hints.warnings.forEach(function (warn) {
+          html += '<p class="dg-field-hint dg-field-hint--warn">' + esc(warn) + '</p>';
+        });
+      }
+      if (data.property_hints.lines && data.property_hints.lines.length) {
+        html += '<ul class="dg-audit-list">';
+        data.property_hints.lines.forEach(function (line) {
+          html += '<li>' + esc(line) + '</li>';
+        });
+        html += '</ul>';
+      }
+      if (data.property_hints.label_hint) {
+        html += '<p class="dg-muted">Etikett-Hinweis: ' + esc(data.property_hints.label_hint) + '</p>';
+      }
+      html += '</section>';
+    }
+
     html += renderList('Aktuelle Belegung', data.occupancy, function (item) {
-      return esc(item.article_number) + ' — ' + esc(item.title) + ': ' + fmtQty(item.quantity) + ' ' + esc(item.unit);
+      var line = esc(item.article_number) + ' — ' + esc(item.title) + ': ' + fmtQty(item.quantity) + ' ' + esc(item.unit);
+      if (item.property_hint) {
+        line += '<br><span class="dg-field-hint' + (item.is_hazardous ? ' dg-field-hint--warn' : '') + '">' + esc(item.property_hint) + '</span>';
+      }
+      return line;
     });
 
     html += renderList('Kartons auf Platz', data.packages, function (item) {
@@ -74,8 +101,21 @@
     });
 
     html += renderList('Artikel-Stammplatz', data.article_links, function (item) {
-      return esc(item.article_number) + ' — ' + esc(item.title) + ' (Bestand ' + fmtQty(item.stock_qty) + ' ' + esc(item.unit) + ')';
+      var line = esc(item.article_number) + ' — ' + esc(item.title) + ' (Bestand ' + fmtQty(item.stock_qty) + ' ' + esc(item.unit) + ')';
+      if (item.property_hint) {
+        line += '<br><span class="dg-field-hint' + (item.is_hazardous ? ' dg-field-hint--warn' : '') + '">' + esc(item.property_hint) + '</span>';
+      }
+      return line;
     });
+
+    if (data.lots && data.lots.length) {
+      html += '<section class="dg-audit-block"><h3 class="dg-subsection-title">Chargen / Serien</h3><div class="dg-table-wrap"><table class="dg-table dg-table--compact"><thead><tr><th>Art</th><th>Nummer</th><th>MHD</th><th>Bestand</th></tr></thead><tbody>';
+      data.lots.forEach(function (lot) {
+        html += '<tr><td>' + esc(lot.kind_label || lot.lot_kind || '') + '</td><td>' + esc(lot.lot_code || '') +
+          '</td><td>' + esc(lot.expiry_date || '—') + '</td><td>' + fmtQty(lot.qty) + '</td></tr>';
+      });
+      html += '</tbody></table></div></section>';
+    }
 
     if (data.places_overview && data.places_overview.length) {
       html += '<section class="dg-audit-block"><h3 class="dg-subsection-title">Stellplätze</h3><div class="dg-table-wrap"><table class="dg-table dg-table--compact"><thead><tr><th>Code</th><th>Art</th><th>Modus</th><th>Status</th></tr></thead><tbody>';
@@ -86,9 +126,14 @@
     }
 
     if (data.movements && data.movements.length) {
-      html += '<section class="dg-audit-block"><h3 class="dg-subsection-title">Letzte Bewegungen</h3><div class="dg-table-wrap"><table class="dg-table dg-table--compact"><thead><tr><th>Datum</th><th>Artikel</th><th>Menge</th><th>Art</th><th>Notiz</th></tr></thead><tbody>';
+      html += '<section class="dg-audit-block"><h3 class="dg-subsection-title">Letzte Bewegungen</h3><div class="dg-table-wrap"><table class="dg-table dg-table--compact"><thead><tr><th>Datum</th><th>Artikel</th><th>Charge</th><th>Menge</th><th>Art</th><th>Notiz</th></tr></thead><tbody>';
       data.movements.forEach(function (mov) {
-        html += '<tr><td>' + esc(mov.movement_date) + '</td><td>' + esc(mov.article_number) + ' — ' + esc(mov.title) + '</td><td>' + fmtQty(mov.quantity) + ' ' + esc(mov.unit) + '</td><td>' + esc(mov.reason) + '</td><td>' + esc(mov.note) + '</td></tr>';
+        var lotCell = mov.lot_code
+          ? (esc(mov.lot_code) + (mov.lot_expiry_date ? ' · MHD ' + esc(mov.lot_expiry_date) : ''))
+          : '—';
+        html += '<tr><td>' + esc(mov.movement_date) + '</td><td>' + esc(mov.article_number) + ' — ' + esc(mov.title) +
+          '</td><td>' + lotCell + '</td><td>' + fmtQty(mov.quantity) + ' ' + esc(mov.unit) + '</td><td>' + esc(mov.reason) +
+          '</td><td>' + esc(mov.note) + '</td></tr>';
       });
       html += '</tbody></table></div></section>';
     }

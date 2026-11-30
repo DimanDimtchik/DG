@@ -19,6 +19,7 @@ final class StockPlaceAuditService
             'hall' => self::auditHall($resolved),
             'location' => self::auditLocation($resolved),
             'article' => self::auditArticle($resolved),
+            'lot' => self::auditLot($resolved),
             default => throw new InvalidArgumentException('Scan-Typ nicht für Platz-Check unterstützt.'),
         };
     }
@@ -180,6 +181,8 @@ final class StockPlaceAuditService
         $articleId = (int) ($article['id'] ?? 0);
         $placeId = (int) ($article['stock_place_id'] ?? 0);
         $place = $placeId > 0 ? StockStructureRepository::findPlace($placeId) : null;
+        $hints = StockArticlePropertyHints::forArticle($articleId);
+        $lots = self::publicLots(StockLotRepository::forArticle($articleId, true));
 
         return [
             'scan_type' => 'article',
@@ -190,10 +193,52 @@ final class StockPlaceAuditService
             'occupancy' => [],
             'packages' => StockPackageRepository::inStockForArticle($articleId),
             'article_links' => [],
+            'lots' => $lots,
+            'property_hints' => $hints,
             'movements' => self::publicMovements(StockMovementRepository::forArticle($articleId, 15)),
             'summary' => $place !== null
                 ? 'Artikel-Stammplatz: ' . (string) ($place['position_code'] ?? '')
                 : 'Kein fester Stammplatz am Artikel hinterlegt',
+        ];
+    }
+
+    /** @param array<string, mixed> $resolved */
+    private static function auditLot(array $resolved): array
+    {
+        $lot = $resolved['lot'] ?? null;
+        $article = $resolved['article'] ?? null;
+        if (!is_array($lot)) {
+            throw new InvalidArgumentException('Charge/Serie nicht gefunden.');
+        }
+        $lotId = (int) ($lot['id'] ?? 0);
+        $articleId = (int) ($lot['article_id'] ?? 0);
+        if (!is_array($article) && $articleId > 0) {
+            $article = CalendarArticleRepository::findById($articleId);
+        }
+        $qty = StockLotService::qtyForLot($lotId);
+        $unit = is_array($article) ? (string) ($article['unit'] ?? '') : '';
+        $kindLabel = (($lot['lot_kind'] ?? '') === StockLotRepository::KIND_SERIAL) ? 'Serie' : 'Charge';
+        $hints = $articleId > 0 ? StockArticlePropertyHints::forArticle($articleId) : StockArticlePropertyHints::empty();
+        $expiry = (string) ($lot['expiry_date'] ?? '');
+
+        return [
+            'scan_type' => 'lot',
+            'title' => $kindLabel . ' ' . (string) ($lot['lot_code'] ?? ''),
+            'subtitle' => (is_array($article)
+                    ? ((string) ($article['article_number'] ?? '') . ' — ' . (string) ($article['title'] ?? ''))
+                    : 'Artikel')
+                . ' · Bestand ' . self::formatQty($qty) . ' ' . $unit
+                . ($expiry !== '' ? ' · MHD ' . $expiry : ''),
+            'place' => null,
+            'reservation' => null,
+            'occupancy' => [],
+            'packages' => [],
+            'article_links' => [],
+            'lots' => self::publicLots([array_merge($lot, ['qty' => $qty, 'include_empty' => true])]),
+            'property_hints' => $hints,
+            'movements' => self::publicMovements(StockMovementRepository::forArticle($articleId, 15)),
+            'summary' => $kindLabel . ' mit Bestand ' . self::formatQty($qty)
+                . ($expiry !== '' ? ' · MHD ' . $expiry : ''),
         ];
     }
 
@@ -273,6 +318,41 @@ final class StockPlaceAuditService
                     'label' => 'Artikel-Stammplatz (Stammdaten)',
                 ];
             }
+        }
+
+        $hintArticleIds = [];
+        foreach ($occupancy as $row) {
+            $hintArticleIds[] = (int) ($row['article_id'] ?? 0);
+        }
+        foreach ($articleLinks as $row) {
+            $hintArticleIds[] = (int) ($row['article_id'] ?? 0);
+        }
+        if (is_array($reservation) && (int) ($reservation['article_id'] ?? 0) > 0) {
+            $hintArticleIds[] = (int) $reservation['article_id'];
+        }
+        $hintsByArticle = StockArticlePropertyHints::forArticles($hintArticleIds);
+
+        foreach ($occupancy as &$occRow) {
+            $aid = (int) ($occRow['article_id'] ?? 0);
+            $hints = $hintsByArticle[$aid] ?? StockArticlePropertyHints::empty();
+            $occRow['property_hint'] = (string) ($hints['summary_label'] ?? '');
+            $occRow['is_hazardous'] = !empty($hints['is_hazardous']);
+        }
+        unset($occRow);
+
+        foreach ($articleLinks as &$linkRow) {
+            $aid = (int) ($linkRow['article_id'] ?? 0);
+            $hints = $hintsByArticle[$aid] ?? StockArticlePropertyHints::empty();
+            $linkRow['property_hint'] = (string) ($hints['summary_label'] ?? '');
+            $linkRow['is_hazardous'] = !empty($hints['is_hazardous']);
+        }
+        unset($linkRow);
+
+        if (is_array($reservation) && (int) ($reservation['article_id'] ?? 0) > 0) {
+            $aid = (int) $reservation['article_id'];
+            $hints = $hintsByArticle[$aid] ?? StockArticlePropertyHints::empty();
+            $reservation['property_hint'] = (string) ($hints['summary_label'] ?? '');
+            $reservation['is_hazardous'] = !empty($hints['is_hazardous']);
         }
 
         return [
@@ -380,11 +460,48 @@ final class StockPlaceAuditService
         ];
     }
 
+    /**
+     * @param list<array<string, mixed>> $lots
+     * @return list<array<string, mixed>>
+     */
+    private static function publicLots(array $lots): array
+    {
+        $out = [];
+        foreach ($lots as $lot) {
+            if (!is_array($lot)) {
+                continue;
+            }
+            $qty = array_key_exists('qty', $lot)
+                ? round((float) $lot['qty'], 3)
+                : StockLotService::qtyForLot((int) ($lot['id'] ?? 0));
+            $out[] = [
+                'id' => (int) ($lot['id'] ?? 0),
+                'lot_kind' => (string) ($lot['lot_kind'] ?? 'batch'),
+                'lot_code' => (string) ($lot['lot_code'] ?? ''),
+                'expiry_date' => (string) ($lot['expiry_date'] ?? ''),
+                'qty' => $qty,
+                'kind_label' => (($lot['lot_kind'] ?? '') === StockLotRepository::KIND_SERIAL) ? 'Serie' : 'Charge',
+            ];
+        }
+
+        return $out;
+    }
+
     /** @param list<array<string, mixed>> $rows */
     private static function publicMovements(array $rows): array
     {
         $out = [];
         foreach ($rows as $row) {
+            $lotId = (int) ($row['lot_id'] ?? 0);
+            $lotCode = '';
+            $lotExpiry = '';
+            if ($lotId > 0 && StockLotRepository::tableReady()) {
+                $lot = StockLotRepository::findById($lotId);
+                if ($lot !== null) {
+                    $lotCode = (string) ($lot['lot_code'] ?? '');
+                    $lotExpiry = (string) ($lot['expiry_date'] ?? '');
+                }
+            }
             $out[] = [
                 'movement_date' => (string) ($row['movement_date'] ?? ''),
                 'quantity' => round((float) ($row['quantity'] ?? 0), 3),
@@ -393,6 +510,8 @@ final class StockPlaceAuditService
                 'note' => (string) ($row['note'] ?? ''),
                 'article_number' => (string) ($row['article_number'] ?? ''),
                 'title' => (string) ($row['title'] ?? ''),
+                'lot_code' => $lotCode,
+                'lot_expiry_date' => $lotExpiry,
             ];
         }
 

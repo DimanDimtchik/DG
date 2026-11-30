@@ -68,6 +68,21 @@ final class StockMovementService
                 continue;
             }
 
+            $lotId = max(0, (int) ($item['lot_id'] ?? 0));
+            if (StockLotService::articleRequiresLot($article)) {
+                if ($lotId < 1) {
+                    throw new InvalidArgumentException(
+                        'Charge/Seriennummer fehlt für Artikel „'
+                        . (string) ($article['title'] ?? ('#' . $articleId))
+                        . '“ (Beleg #' . $voucherId . ').'
+                    );
+                }
+                // Menge gegen Serie prüfen (ohne Neuanlage).
+                StockLotService::resolveLotIdForMovement($article, ['lot_id' => $lotId], round($qty * $deltaSign, 3));
+            } else {
+                $lotId = 0;
+            }
+
             StockMovementRepository::insert(
                 $articleId,
                 $movementDate,
@@ -77,6 +92,9 @@ final class StockMovementService
                 null,
                 'Beleg #' . $voucherId,
                 $userId,
+                null,
+                null,
+                $lotId > 0 ? $lotId : null,
             );
 
             // Nach Abgang: Unterbestand → Einkaufsliste

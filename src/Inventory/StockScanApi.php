@@ -118,14 +118,49 @@ final class StockScanApi
 
         if (!empty($resolved['article']) && is_array($resolved['article'])) {
             $article = $resolved['article'];
+            $articleId = (int) ($article['id'] ?? 0);
+            $hints = StockArticlePropertyHints::forArticle($articleId);
+            $fefo = StockLotService::suggestFefoLot($articleId);
             $out['article'] = [
-                'id' => (int) ($article['id'] ?? 0),
+                'id' => $articleId,
                 'article_number' => (string) ($article['article_number'] ?? ''),
                 'title' => (string) ($article['title'] ?? ''),
                 'unit' => (string) ($article['unit'] ?? ''),
                 'gtin' => (string) ($article['gtin'] ?? ''),
                 'stock_qty' => round((float) ($article['stock_qty'] ?? 0), 3),
+                'track_lot' => !empty($article['track_lot']),
+                'track_serial' => !empty($article['track_serial']),
+                'track_expiry' => !empty($article['track_expiry']),
+                'fefo_lot_id' => $fefo !== null ? (int) ($fefo['id'] ?? 0) : 0,
+                'fefo_lot_code' => $fefo !== null ? (string) ($fefo['lot_code'] ?? '') : '',
+                'fefo_expiry_date' => $fefo !== null ? (string) ($fefo['expiry_date'] ?? '') : '',
+                'open_lots' => array_map(static function (array $lot): array {
+                    return [
+                        'id' => (int) ($lot['id'] ?? 0),
+                        'lot_kind' => (string) ($lot['lot_kind'] ?? 'batch'),
+                        'lot_code' => (string) ($lot['lot_code'] ?? ''),
+                        'expiry_date' => (string) ($lot['expiry_date'] ?? ''),
+                        'qty' => round((float) ($lot['qty'] ?? 0), 3),
+                    ];
+                }, StockLotRepository::openWithStock($articleId)),
+                'property_hint' => (string) ($hints['summary_label'] ?? ''),
+                'label_hint' => (string) ($hints['label_hint'] ?? ''),
+                'is_hazardous' => !empty($hints['is_hazardous']),
             ];
+        }
+
+        if (!empty($resolved['lot']) && is_array($resolved['lot'])) {
+            $lot = $resolved['lot'];
+            $out['lot'] = [
+                'id' => (int) ($lot['id'] ?? 0),
+                'lot_kind' => (string) ($lot['lot_kind'] ?? 'batch'),
+                'lot_code' => (string) ($lot['lot_code'] ?? ''),
+                'expiry_date' => (string) ($lot['expiry_date'] ?? ''),
+                'article_id' => (int) ($lot['article_id'] ?? 0),
+            ];
+            if (($out['type'] ?? '') === 'lot') {
+                $out['type'] = 'lot';
+            }
         }
 
         if (!empty($resolved['place']) && is_array($resolved['place'])) {

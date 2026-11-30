@@ -20,6 +20,39 @@
     el.hidden = text === '';
   }
 
+  function lotFieldsHtml(index, lineData, mode) {
+    const needsLot = !!(lineData.track_lot || lineData.track_serial);
+    const needsExpiry = !!lineData.track_expiry;
+    const lotId = lineData.lot_id || '';
+    const lotCode = lineData.lot_code || lineData.fefo_lot_code || '';
+    const expiry = lineData.expiry_date || lineData.fefo_expiry_date || '';
+    const openLots = Array.isArray(lineData.open_lots) ? lineData.open_lots : [];
+    let lotCell = '<input type="hidden" name="lines[' + index + '][lot_id]" value="' + lotId + '">';
+    if (mode === 'issue' && openLots.length) {
+      lotCell += '<select class="dg-input--compact" name="lines[' + index + '][lot_code]">';
+      lotCell += '<option value="">— wählen —</option>';
+      openLots.forEach(function (lot) {
+        const code = lot.lot_code || '';
+        const selected = code === lotCode || String(lot.id) === String(lotId) ? ' selected' : '';
+        const label = code + (lot.expiry_date ? ' · MHD ' + lot.expiry_date : '') +
+          (lot.qty != null ? ' (' + fmtQty(lot.qty) + ')' : '');
+        lotCell += '<option value="' + code + '" data-lot-id="' + (lot.id || '') + '"' + selected + '>' + label + '</option>';
+      });
+      lotCell += '</select>';
+    } else {
+      lotCell += '<input type="text" class="dg-input--compact" name="lines[' + index + '][lot_code]" value="' + lotCode + '"' +
+        (needsLot ? ' required' : '') + ' placeholder="' + (needsLot ? 'Pflicht' : 'optional') + '">';
+    }
+    if (lineData.lot_kind) {
+      lotCell += '<input type="hidden" name="lines[' + index + '][lot_kind]" value="' + lineData.lot_kind + '">';
+    } else if (lineData.track_serial && !lineData.track_lot) {
+      lotCell += '<input type="hidden" name="lines[' + index + '][lot_kind]" value="serial">';
+    }
+    const expiryCell = '<input type="date" class="dg-input--compact" name="lines[' + index + '][expiry_date]" value="' + expiry + '"' +
+      (needsExpiry && mode === 'receipt' ? ' required' : '') + '>';
+    return { lotCell: lotCell, expiryCell: expiryCell, needsLot: needsLot };
+  }
+
   function appendLine(tbody, lineData, mode) {
     const tr = document.createElement('tr');
     const index = tbody.children.length;
@@ -30,18 +63,23 @@
     const placeId = lineData.place_id || '';
     const packageBarcode = lineData.package_barcode || '';
     const createPackage = !!lineData.create_package;
+    const lots = lotFieldsHtml(index, lineData, mode);
 
     tr.innerHTML =
       '<td><input type="hidden" name="lines[' + index + '][article_id]" value="' + articleId + '">' +
+      '<input type="hidden" name="lines[' + index + '][track_lot]" value="' + (lineData.track_lot ? '1' : '0') + '">' +
       (number ? number + ' — ' : '') + title + '</td>' +
       '<td><input type="text" class="dg-input--compact" name="lines[' + index + '][quantity]" value="' + fmtQty(qty) + '" inputmode="decimal" required></td>' +
+      '<td>' + lots.lotCell + '</td>' +
+      '<td>' + lots.expiryCell + '</td>' +
       (mode === 'receipt'
         ? '<td><input type="hidden" name="lines[' + index + '][place_id]" value="' + placeId + '">' +
           (placeId ? 'Platz #' + placeId : '—') +
           '</td>' +
           '<td><label><input type="checkbox" name="lines[' + index + '][create_package]" value="1"' + (createPackage ? ' checked' : '') + '> Karton</label></td>' +
           '<td><input type="text" class="dg-input--compact" name="lines[' + index + '][package_barcode]" value="' + packageBarcode + '" placeholder="optional"></td>'
-        : '<td><input type="text" class="dg-input--compact" name="lines[' + index + '][package_barcode]" value="' + packageBarcode + '" placeholder="Karton-Scan"></td>') +
+        : '<td><input type="text" class="dg-input--compact" name="lines[' + index + '][note]" placeholder="bei FEFO-Abweichung"></td>' +
+          '<td><input type="text" class="dg-input--compact" name="lines[' + index + '][package_barcode]" value="' + packageBarcode + '" placeholder="Karton-Scan"></td>') +
       '<td><button type="button" class="dg-button dg-button--small dg-line-remove">×</button></td>';
 
     tbody.appendChild(tr);
@@ -80,6 +118,12 @@
         unit: article ? article.unit : '',
         place_id: pkg.place_id || (place ? place.id : ''),
         package_barcode: pkg.barcode,
+        track_lot: article ? article.track_lot : false,
+        track_serial: article ? article.track_serial : false,
+        track_expiry: article ? article.track_expiry : false,
+        open_lots: article ? article.open_lots : [],
+        fefo_lot_code: article ? article.fefo_lot_code : '',
+        fefo_expiry_date: article ? article.fefo_expiry_date : '',
       }, mode);
       showScanMessage(messageEl, data.label + ' — Karton zur Liste hinzugefügt.', 'success');
       return;
@@ -88,6 +132,31 @@
     if (type === 'place' && place) {
       showScanMessage(messageEl, 'Platz gescannt: ' + (place.position_code || place.code) + '. Nächsten Artikel scannen.', 'info');
       window.dgLagerPendingPlaceId = place.id;
+      return;
+    }
+
+    if (type === 'lot' && data.lot && article) {
+      appendLine(tbody, {
+        article_id: article.id,
+        article_number: article.article_number,
+        title: article.title,
+        quantity: (data.lot.lot_kind === 'serial') ? 1 : 1,
+        unit: article.unit,
+        place_id: window.dgLagerPendingPlaceId || '',
+        create_package: mode === 'receipt',
+        track_lot: article.track_lot,
+        track_serial: article.track_serial,
+        track_expiry: article.track_expiry,
+        lot_id: data.lot.id,
+        lot_code: data.lot.lot_code,
+        lot_kind: data.lot.lot_kind,
+        expiry_date: data.lot.expiry_date || '',
+        open_lots: article.open_lots || [],
+        fefo_lot_code: article.fefo_lot_code || '',
+        fefo_expiry_date: article.fefo_expiry_date || '',
+      }, mode);
+      window.dgLagerPendingPlaceId = null;
+      showScanMessage(messageEl, data.label + ' — Charge/Serie hinzugefügt.', 'success');
       return;
     }
 
@@ -100,9 +169,25 @@
         unit: article.unit,
         place_id: window.dgLagerPendingPlaceId || '',
         create_package: mode === 'receipt',
+        track_lot: article.track_lot,
+        track_serial: article.track_serial,
+        track_expiry: article.track_expiry,
+        open_lots: article.open_lots || [],
+        lot_code: mode === 'issue' ? (article.fefo_lot_code || '') : '',
+        expiry_date: mode === 'issue' ? (article.fefo_expiry_date || '') : '',
+        fefo_lot_code: article.fefo_lot_code || '',
+        fefo_expiry_date: article.fefo_expiry_date || '',
+        fefo_lot_id: article.fefo_lot_id || 0,
       }, mode);
       window.dgLagerPendingPlaceId = null;
-      showScanMessage(messageEl, 'Artikel hinzugefügt: ' + article.title, 'success');
+      var msg = 'Artikel hinzugefügt: ' + article.title;
+      if (article.property_hint) {
+        msg += ' · ' + article.property_hint;
+      }
+      if (mode === 'issue' && article.fefo_lot_code) {
+        msg += ' · FEFO-Vorschlag: ' + article.fefo_lot_code;
+      }
+      showScanMessage(messageEl, msg, article.is_hazardous ? 'warning' : 'success');
       return;
     }
 

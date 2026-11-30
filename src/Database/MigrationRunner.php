@@ -380,6 +380,26 @@ final class MigrationRunner
             '157_cash_ers_melde.sql' => self::tableExists($pdo, 'dg_cash_ers_taxpayer')
                 && self::tableExists($pdo, 'dg_cash_ers_clients'),
             '158_cash_tse_deferred.sql' => self::columnExists($pdo, 'dg_cash_receipts', 'tse_deferred_pending'),
+            '162_article_properties.sql' => self::tableExists($pdo, 'dg_article_property_groups')
+                && self::tableExists($pdo, 'dg_article_properties')
+                && self::tableExists($pdo, 'dg_article_property_values')
+                && self::tableExists($pdo, 'dg_instance_property_groups'),
+            '163_article_property_base_seeds.sql' => self::hasArticlePropertyBaseSeeds($pdo),
+            '164_article_property_industry_seeds.sql' => self::hasArticlePropertyIndustrySeeds($pdo),
+            '165_article_fixed_asset.sql' => self::columnExists($pdo, 'dg_calendar_articles', 'is_fixed_asset')
+                && self::columnExists($pdo, 'dg_calendar_articles', 'fixed_asset_afa_preset')
+                && self::columnExists($pdo, 'dg_calendar_articles', 'fixed_asset_useful_life_years'),
+            '166_article_property_history.sql' => self::tableExists($pdo, 'dg_article_property_history'),
+            '167_article_variants_units.sql' => self::columnExists($pdo, 'dg_calendar_articles', 'variant_parent_id')
+                && self::columnExists($pdo, 'dg_calendar_articles', 'variant_label')
+                && self::tableExists($pdo, 'dg_article_pack_units'),
+            '168_stock_lots.sql' => self::columnExists($pdo, 'dg_calendar_articles', 'track_lot')
+                && self::columnExists($pdo, 'dg_calendar_articles', 'track_serial')
+                && self::columnExists($pdo, 'dg_calendar_articles', 'track_expiry')
+                && self::tableExists($pdo, 'dg_stock_lots')
+                && self::columnExists($pdo, 'dg_stock_movements', 'lot_id')
+                && self::columnExists($pdo, 'dg_voucher_items', 'lot_id'),
+            '169_stock_inventory_lots.sql' => self::columnExists($pdo, 'dg_stock_inventory_lines', 'lot_id'),
             default => false,
         };
     }
@@ -546,6 +566,14 @@ final class MigrationRunner
             '156_cash_journal_receipt.sql' => true,
             '157_cash_ers_melde.sql' => true,
             '158_cash_tse_deferred.sql' => true,
+            '162_article_properties.sql' => true,
+            '163_article_property_base_seeds.sql' => true,
+            '164_article_property_industry_seeds.sql' => true,
+            '165_article_fixed_asset.sql' => true,
+            '166_article_property_history.sql' => true,
+            '167_article_variants_units.sql' => true,
+            '168_stock_lots.sql' => true,
+            '169_stock_inventory_lots.sql' => true,
         ];
     }
 
@@ -555,6 +583,59 @@ final class MigrationRunner
         $stmt = $pdo->query("SHOW TABLES LIKE " . $pdo->quote($table));
 
         return $stmt !== false && $stmt->fetchColumn() !== false;
+    }
+
+    /** AP3: Basisgruppen allgemein / masse_gewicht / lagerung / dienstleistung. */
+    private static function hasArticlePropertyBaseSeeds(PDO $pdo): bool
+    {
+        if (!self::tableExists($pdo, 'dg_article_property_groups')
+            || !self::tableExists($pdo, 'dg_article_properties')) {
+            return false;
+        }
+        $stmt = $pdo->query(
+            "SELECT COUNT(DISTINCT code) FROM dg_article_property_groups
+             WHERE code IN ('allgemein','masse_gewicht','lagerung','dienstleistung')"
+        );
+        if ($stmt === false || (int) $stmt->fetchColumn() < 4) {
+            return false;
+        }
+        $prop = $pdo->query(
+            "SELECT COUNT(*) FROM dg_article_properties p
+             INNER JOIN dg_article_property_groups g ON g.id = p.group_id
+             WHERE (g.code = 'masse_gewicht' AND p.code = 'gewicht_netto_kg')
+                OR (g.code = 'lagerung' AND p.code = 'lagerhinweis')
+                OR (g.code = 'dienstleistung' AND p.code = 'dauer_minuten')
+                OR (g.code = 'allgemein' AND p.code = 'material')"
+        );
+
+        return $prop !== false && (int) $prop->fetchColumn() >= 4;
+    }
+
+    /** AP4: Branchenpakete gastronomie / kfz / pharma / elektronik / textil. */
+    private static function hasArticlePropertyIndustrySeeds(PDO $pdo): bool
+    {
+        if (!self::tableExists($pdo, 'dg_article_property_groups')
+            || !self::tableExists($pdo, 'dg_article_properties')) {
+            return false;
+        }
+        $stmt = $pdo->query(
+            "SELECT COUNT(DISTINCT code) FROM dg_article_property_groups
+             WHERE code IN ('gastronomie','kfz','pharma','elektronik','textil')"
+        );
+        if ($stmt === false || (int) $stmt->fetchColumn() < 5) {
+            return false;
+        }
+        $prop = $pdo->query(
+            "SELECT COUNT(*) FROM dg_article_properties p
+             INNER JOIN dg_article_property_groups g ON g.id = p.group_id
+             WHERE (g.code = 'gastronomie' AND p.code = 'allergene')
+                OR (g.code = 'kfz' AND p.code = 'kraftstoff')
+                OR (g.code = 'pharma' AND p.code = 'pzn')
+                OR (g.code = 'elektronik' AND p.code = 'spannung_v')
+                OR (g.code = 'textil' AND p.code = 'groesse')"
+        );
+
+        return $prop !== false && (int) $prop->fetchColumn() >= 5;
     }
 
     /** 095: keine aktiven Kalender-Mitarbeiter ohne Kontakt. */

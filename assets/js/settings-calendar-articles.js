@@ -26,6 +26,15 @@
   const priceListOnlineInput = document.getElementById('dg_article_price_list_online');
   const stockFieldsWrap = document.getElementById('dg_article_stock_fields');
   const trackStockInput = document.getElementById('dg_article_track_stock');
+  const trackLotInput = document.getElementById('dg_article_track_lot');
+  const trackSerialInput = document.getElementById('dg_article_track_serial');
+  const trackExpiryInput = document.getElementById('dg_article_track_expiry');
+  const stockLotsWrap = document.getElementById('dg_article_stock_lots_wrap');
+  const stockLotsBody = document.getElementById('dg_article_stock_lots_body');
+  const fixedAssetFieldsWrap = document.getElementById('dg_article_fixed_asset_fields');
+  const fixedAssetInput = document.getElementById('dg_article_is_fixed_asset');
+  const afaPresetSelect = document.getElementById('dg_article_afa_preset');
+  const usefulLifeInput = document.getElementById('dg_article_useful_life');
   const initialStockWrap = document.getElementById('dg_article_initial_stock_wrap');
   const initialStockInput = document.getElementById('dg_article_initial_stock');
   const minStockInput = document.getElementById('dg_article_min_stock');
@@ -40,6 +49,12 @@
   const purchaseFieldsWrap = document.getElementById('dg_article_purchase_fields');
   const purchaseSourcesList = document.getElementById('dg-purchase-sources-list');
   const purchaseSourceAddBtn = document.getElementById('dg-purchase-source-add');
+  const variantFieldsWrap = document.getElementById('dg_article_variant_fields');
+  const variantParentSelect = document.getElementById('dg_article_variant_parent');
+  const variantLabelInput = document.getElementById('dg_article_variant_label');
+  const packUnitFieldsWrap = document.getElementById('dg_article_pack_unit_fields');
+  const packUnitsList = document.getElementById('dg-pack-units-list');
+  const packUnitAddBtn = document.getElementById('dg-pack-unit-add');
   const supplierOptionsEl = document.getElementById('dg-supplier-options');
   let supplierOptions = [];
   if (supplierOptionsEl) {
@@ -233,8 +248,17 @@
     if (stockFieldsWrap) {
       stockFieldsWrap.hidden = !isProduct;
     }
+    if (fixedAssetFieldsWrap) {
+      fixedAssetFieldsWrap.hidden = !isProduct;
+    }
     if (purchaseFieldsWrap) {
       purchaseFieldsWrap.hidden = !isProduct;
+    }
+    if (variantFieldsWrap) {
+      variantFieldsWrap.hidden = !isProduct;
+    }
+    if (packUnitFieldsWrap) {
+      packUnitFieldsWrap.hidden = !isProduct;
     }
     if (initialStockWrap && idInput) {
       initialStockWrap.hidden = !isProduct || idInput.value !== '';
@@ -264,6 +288,88 @@
     const rows = Array.isArray(sources) && sources.length ? sources : [{}];
     rows.forEach(function (source, index) {
       purchaseSourcesList.appendChild(buildPurchaseSourceRow(source || {}, index));
+    });
+  }
+
+  function formatFactorForInput(value) {
+    if (value == null || value === '') {
+      return '';
+    }
+    const number = Number(value);
+    if (!Number.isFinite(number)) {
+      return '';
+    }
+    return String(number).replace('.', ',');
+  }
+
+  function renderPackUnits(units) {
+    if (!packUnitsList) {
+      return;
+    }
+    packUnitsList.innerHTML = '';
+    const rows = Array.isArray(units) ? units : [];
+    if (!rows.length) {
+      return;
+    }
+    rows.forEach(function (unit, index) {
+      packUnitsList.appendChild(buildPackUnitRow(unit || {}, index));
+    });
+  }
+
+  function renderStockLots(lots) {
+    if (!stockLotsBody) {
+      return;
+    }
+    const rows = Array.isArray(lots) ? lots : [];
+    if (stockLotsWrap) {
+      stockLotsWrap.hidden = rows.length === 0;
+    }
+    if (!rows.length) {
+      stockLotsBody.innerHTML = '<tr><td colspan="4" class="dg-muted">Keine Einträge.</td></tr>';
+      return;
+    }
+    stockLotsBody.innerHTML = rows.map(function (lot) {
+      const kind = (lot.lot_kind || 'batch') === 'serial' ? 'Serie' : 'Charge';
+      const qty = lot.qty != null ? String(lot.qty).replace('.', ',') : '0';
+      return '<tr><td>' + escapeHtml(kind) + '</td><td>' + escapeHtml(lot.lot_code || '') +
+        '</td><td>' + escapeHtml(lot.expiry_date || '—') + '</td><td>' + escapeHtml(qty) + '</td></tr>';
+    }).join('');
+  }
+
+  function buildPackUnitRow(unit, index) {
+    const wrap = document.createElement('div');
+    wrap.className = 'dg-form-grid dg-pack-unit-row';
+    const salesChecked = Number(unit.is_sales_default || 0) === 1 ? ' checked' : '';
+    const factor = formatFactorForInput(unit.factor_to_stock);
+    wrap.innerHTML =
+      '<label class="dg-field"><span>Code</span>' +
+      '<input type="text" name="pack_units[' + index + '][code]" value="' + escapeHtml(unit.code || '') + '" maxlength="32" placeholder="carton"></label>' +
+      '<label class="dg-field"><span>Bezeichnung</span>' +
+      '<input type="text" name="pack_units[' + index + '][label]" value="' + escapeHtml(unit.label || '') + '" maxlength="64" placeholder="Karton"></label>' +
+      '<label class="dg-field"><span>Faktor zur Lagereinheit</span>' +
+      '<input type="text" name="pack_units[' + index + '][factor_to_stock]" inputmode="decimal" value="' + escapeHtml(factor) + '" placeholder="12"></label>' +
+      '<label class="dg-field"><span>Barcode (optional)</span>' +
+      '<input type="text" name="pack_units[' + index + '][barcode]" value="' + escapeHtml(unit.barcode || '') + '" maxlength="32" inputmode="numeric"></label>' +
+      '<label class="dg-field"><span><input type="checkbox" name="pack_units[' + index + '][is_sales_default]" value="1"' + salesChecked + '> Standard für Verkauf</span></label>' +
+      '<div class="dg-field dg-field--actions"><button type="button" class="dg-button dg-button--small dg-pack-unit-remove">Entfernen</button></div>';
+    const removeBtn = wrap.querySelector('.dg-pack-unit-remove');
+    if (removeBtn) {
+      removeBtn.addEventListener('click', function () {
+        wrap.remove();
+        reindexPackUnits();
+      });
+    }
+    return wrap;
+  }
+
+  function reindexPackUnits() {
+    if (!packUnitsList) {
+      return;
+    }
+    Array.prototype.forEach.call(packUnitsList.children, function (row, index) {
+      Array.prototype.forEach.call(row.querySelectorAll('[name]'), function (input) {
+        input.name = input.name.replace(/pack_units\[\d+]/, 'pack_units[' + index + ']');
+      });
     });
   }
 
@@ -362,6 +468,48 @@
     });
   }
 
+  function clearPropertyValues() {
+    form.querySelectorAll('[data-property-id]').forEach(function (el) {
+      const type = el.getAttribute('data-property-type') || 'text';
+      if (type === 'boolean' || type === 'multi_select') {
+        el.checked = false;
+      } else {
+        el.value = '';
+      }
+    });
+  }
+
+  function fillPropertyValues(values) {
+    clearPropertyValues();
+    const map = values && typeof values === 'object' ? values : {};
+    form.querySelectorAll('[data-property-id]').forEach(function (el) {
+      const pid = String(el.getAttribute('data-property-id') || '');
+      if (!pid || (!Object.prototype.hasOwnProperty.call(map, pid) && !Object.prototype.hasOwnProperty.call(map, Number(pid)))) {
+        return;
+      }
+      const raw = Object.prototype.hasOwnProperty.call(map, pid) ? map[pid] : map[Number(pid)];
+      const type = el.getAttribute('data-property-type') || 'text';
+      if (type === 'boolean') {
+        el.checked = raw === true || raw === 1 || raw === '1';
+        return;
+      }
+      if (type === 'multi_select') {
+        const selected = Array.isArray(raw) ? raw.map(String) : [];
+        el.checked = selected.indexOf(String(el.value)) !== -1;
+        return;
+      }
+      if (type === 'decimal' && raw != null && raw !== '') {
+        let dec = String(raw).replace('.', ',');
+        if (dec.indexOf(',') !== -1) {
+          dec = dec.replace(/0+$/, '').replace(/,$/, '');
+        }
+        el.value = dec;
+        return;
+      }
+      el.value = raw == null ? '' : String(raw);
+    });
+  }
+
   function resetForm() {
     form.reset();
     if (idInput) {
@@ -393,6 +541,31 @@
     if (trackStockInput) {
       trackStockInput.checked = false;
     }
+    if (trackLotInput) {
+      trackLotInput.checked = false;
+    }
+    if (trackSerialInput) {
+      trackSerialInput.checked = false;
+    }
+    if (trackExpiryInput) {
+      trackExpiryInput.checked = false;
+    }
+    renderStockLots([]);
+    if (fixedAssetInput) {
+      fixedAssetInput.checked = false;
+    }
+    if (afaPresetSelect) {
+      afaPresetSelect.value = '';
+    }
+    if (variantParentSelect) {
+      variantParentSelect.value = '';
+    }
+    if (variantLabelInput) {
+      variantLabelInput.value = '';
+    }
+    if (usefulLifeInput) {
+      usefulLifeInput.value = '';
+    }
     if (initialStockInput) {
       initialStockInput.value = '';
     }
@@ -403,6 +576,8 @@
     if (stockPlaceModeSelect) stockPlaceModeSelect.value = 'flexible';
     refreshStockCascade({ hall: false, shelf: false, place: false });
     renderPurchaseSources([{}]);
+    renderPackUnits([]);
+    clearPropertyValues();
   }
 
   function setWorkMinutes(minutes) {
@@ -490,6 +665,33 @@
       if (trackStockInput) {
         trackStockInput.checked = Boolean(data.track_stock);
       }
+      if (trackLotInput) {
+        trackLotInput.checked = Number(data.track_lot || 0) === 1;
+      }
+      if (trackSerialInput) {
+        trackSerialInput.checked = Number(data.track_serial || 0) === 1;
+      }
+      if (trackExpiryInput) {
+        trackExpiryInput.checked = Number(data.track_expiry || 0) === 1;
+      }
+      renderStockLots(data.stock_lots || []);
+      if (fixedAssetInput) {
+        fixedAssetInput.checked = Number(data.is_fixed_asset || 0) === 1;
+      }
+      if (afaPresetSelect) {
+        afaPresetSelect.value = data.fixed_asset_afa_preset || '';
+      }
+      if (usefulLifeInput) {
+        usefulLifeInput.value = data.fixed_asset_useful_life_years != null && data.fixed_asset_useful_life_years !== ''
+          ? String(data.fixed_asset_useful_life_years)
+          : '';
+      }
+      if (variantParentSelect) {
+        variantParentSelect.value = data.variant_parent_id ? String(data.variant_parent_id) : '';
+      }
+      if (variantLabelInput) {
+        variantLabelInput.value = data.variant_label || '';
+      }
       if (minStockInput) {
         minStockInput.value = data.min_stock != null ? String(data.min_stock).replace('.', ',') : '';
       }
@@ -500,6 +702,8 @@
       toggleStockFields();
       updatePositionPreview();
       renderPurchaseSources(data.purchase_sources || [{}]);
+      renderPackUnits(data.pack_units || []);
+      fillPropertyValues(data.property_values || {});
       if (formTitle) {
         formTitle.textContent = kindLabel(kind) + ' bearbeiten';
       }
@@ -554,10 +758,21 @@
     });
   }
 
+  if (packUnitAddBtn) {
+    packUnitAddBtn.addEventListener('click', function () {
+      if (!packUnitsList) {
+        return;
+      }
+      const index = packUnitsList.children.length;
+      packUnitsList.appendChild(buildPackUnitRow({}, index));
+    });
+  }
+
   toggleCustomMinutes();
   toggleStockFields();
   refreshStockCascade({ hall: false, shelf: false, place: false });
   renderPurchaseSources([{}]);
+  renderPackUnits([]);
 
   const urlParams = new URLSearchParams(window.location.search);
   if (urlParams.get('focus') === 'stock') {
@@ -575,5 +790,18 @@
     if (trackStockInput) {
       trackStockInput.checked = true;
     }
+  }
+
+  const editArticleId = urlParams.get('edit_article');
+  if (editArticleId) {
+    const editBtn = document.querySelector('.dg-cal-edit-article[data-article-id="' + editArticleId + '"]');
+    if (editBtn) {
+      editBtn.click();
+    }
+  } else if (urlParams.get('focus') === 'article_form') {
+    if (formPanel) {
+      formPanel.open = true;
+    }
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 })();

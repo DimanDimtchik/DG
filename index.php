@@ -4010,6 +4010,8 @@ switch ($path) {
                 isset($_POST['articles_save'])
                 || isset($_POST['articles_delete'])
                 || isset($_POST['articles_import'])
+                || isset($_POST['article_property_group_activate'])
+                || isset($_POST['article_property_group_deactivate'])
                 || isset($_POST['purchase_list_ignore'])
                 || isset($_POST['purchase_list_restore'])
                 || isset($_POST['purchase_list_ordered'])
@@ -4021,6 +4023,7 @@ switch ($path) {
             )
         ) {
             $redirect = '/app?page=artikel-leistungen';
+            $groupAnchor = '#dg-article-property-groups';
             $listKind = trim((string) ($_POST['list_kind'] ?? ''));
             if ($listKind === CalendarArticleCatalog::KIND_PRODUCT || $listKind === CalendarArticleCatalog::KIND_SERVICE) {
                 $redirect .= '&kind=' . rawurlencode($listKind);
@@ -4033,7 +4036,16 @@ switch ($path) {
                 Flash::set('error', 'Ungültiges Formular (CSRF).');
             } else {
                 try {
-                    if (isset($_POST['purchase_list_rebuild'])) {
+                    if (isset($_POST['article_property_group_activate']) || isset($_POST['article_property_group_deactivate'])) {
+                        $groupId = (int) ($_POST['group_id'] ?? 0);
+                        $active = isset($_POST['article_property_group_activate']);
+                        ArticlePropertyRepository::setGroupActive($groupId, $active);
+                        Flash::set(
+                            'success',
+                            $active ? 'Gruppe aktiviert.' : 'Gruppe deaktiviert.'
+                        );
+                        $redirect .= $groupAnchor;
+                    } elseif (isset($_POST['purchase_list_rebuild'])) {
                         $n = PurchaseListService::rebuildFromStock();
                         Flash::set('success', 'Einkaufsliste aktualisiert (' . $n . ' Einträge).');
                         $redirect = '/app?page=artikel-leistungen&list=purchase';
@@ -4128,6 +4140,14 @@ switch ($path) {
                     }
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
+                    if (isset($_POST['articles_save'])) {
+                        $editArticleId = (int) ($_POST['article_id'] ?? 0);
+                        if ($editArticleId > 0) {
+                            $redirect .= '&edit_article=' . $editArticleId;
+                        } else {
+                            $redirect .= '&focus=article_form';
+                        }
+                    }
                 }
             }
             header('Location: ' . $redirect, true, 302);
@@ -7505,12 +7525,25 @@ switch ($path) {
                 $catalogFilter = 'all';
             }
             $calendarArticles = CalendarArticleRepository::all(false, $catalogFilter === 'all' ? null : $catalogFilter);
+            $articlePropertyGroups = ArticlePropertyRepository::listGroups();
+            foreach ($articlePropertyGroups as &$propertyGroup) {
+                $propertyGroup['property_count'] = count(ArticlePropertyRepository::listProperties((int) ($propertyGroup['id'] ?? 0), false));
+            }
+            unset($propertyGroup);
+            $articlePropertyFormGroups = ArticlePropertyRepository::activeFormGroups();
             $articleIds = array_map(static fn (array $a): int => (int) ($a['id'] ?? 0), $calendarArticles);
             $purchaseSourcesByArticle = ArticlePurchaseSourceRepository::forArticles($articleIds);
+            $packUnitsByArticle = ArticlePackUnitRepository::forArticles($articleIds);
+            $articlePropertyValuesByArticle = ArticlePropertyRepository::valuesMapsForArticles($articleIds, true);
             foreach ($calendarArticles as &$articleRow) {
                 $aid = (int) ($articleRow['id'] ?? 0);
                 $sources = $purchaseSourcesByArticle[$aid] ?? [];
                 $articleRow['purchase_sources'] = $sources;
+                $articleRow['pack_units'] = $packUnitsByArticle[$aid] ?? [];
+                $articleRow['property_values'] = $articlePropertyValuesByArticle[$aid] ?? [];
+                $articleRow['stock_lots'] = (!empty($articleRow['track_lot']) || !empty($articleRow['track_serial']))
+                    ? StockLotRepository::forArticle($aid, true)
+                    : [];
                 $preferred = null;
                 foreach ($sources as $src) {
                     if (!empty($src['is_preferred'])) {

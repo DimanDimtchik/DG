@@ -2,6 +2,8 @@
 /**
  * @var list<array<string, mixed>> $calendarArticles
  * @var list<array<string, mixed>> $calendarAreas
+ * @var list<array<string, mixed>> $articlePropertyGroups
+ * @var list<array<string, mixed>> $articlePropertyFormGroups
  * @var bool $dbConnected
  */
 $staffMode = CalendarStaffRepository::hasActiveEmployees();
@@ -28,6 +30,18 @@ $purchaseListOrdered = $purchaseListOrdered ?? [];
 $purchaseListIgnored = $purchaseListIgnored ?? [];
 $purchaseOrderArticleOptions = $purchaseOrderArticleOptions ?? [];
 $openOrderUrl = $openOrderUrl ?? '';
+$articlePropertyGroups = is_array($articlePropertyGroups ?? null) ? $articlePropertyGroups : [];
+if ($articlePropertyGroups === [] && class_exists('ArticlePropertyRepository') && ArticlePropertyRepository::tablesReady()) {
+    $articlePropertyGroups = ArticlePropertyRepository::listGroups();
+    foreach ($articlePropertyGroups as &$propertyGroup) {
+        $propertyGroup['property_count'] = count(ArticlePropertyRepository::listProperties((int) ($propertyGroup['id'] ?? 0), false));
+    }
+    unset($propertyGroup);
+}
+$articlePropertyFormGroups = is_array($articlePropertyFormGroups ?? null) ? $articlePropertyFormGroups : [];
+if ($articlePropertyFormGroups === [] && class_exists('ArticlePropertyRepository') && ArticlePropertyRepository::tablesReady()) {
+    $articlePropertyFormGroups = ArticlePropertyRepository::activeFormGroups();
+}
 $jsonEmbedFlags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR;
 $stockStructureJson = json_encode([
     'halls' => StockStructureRepository::allHalls(),
@@ -35,6 +49,12 @@ $stockStructureJson = json_encode([
     'places' => StockStructureRepository::placeOptions(),
 ], $jsonEmbedFlags);
 $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
+$afaPresets = AfaCatalog::presets();
+$fixedAssetRoleHint = ArticleFixedAssetHooks::roleHint();
+$variantHint = ArticleVariantHooks::hint();
+$packUnitHint = ArticleUnitConversion::hint();
+$variantParentOptions = ArticleVariantHooks::parentOptions();
+$variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
 ?>
 <div class="dg-form">
   <?php if (!$dbConnected) : ?>
@@ -72,6 +92,69 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
       <?= $catalogView === 'ignored' ? 'aria-current="page"' : '' ?>
     >Ignoriert</a>
   </nav>
+
+  <section class="dg-panel dg-mb-5" id="dg-article-property-groups">
+    <div class="dg-page-header">
+      <div>
+        <h3 class="dg-subsection-title">Eigenschaftsgruppen</h3>
+        <p class="dg-muted">Hier legst du fest, welche Merkmal-Gruppen in der Artikelmaske sichtbar sind. Deaktivierte Gruppen bleiben gespeichert, erscheinen aber nicht beim Bearbeiten.</p>
+      </div>
+    </div>
+    <?php if (($articlePropertyGroups ?? []) === []) : ?>
+      <p class="dg-muted">Noch keine Merkmal-Gruppen vorhanden. Sobald Gruppen angelegt sind, kannst du sie hier aktivieren.</p>
+    <?php else : ?>
+      <div class="dg-table-wrap">
+        <table class="dg-table dg-table--compact">
+          <thead>
+            <tr>
+              <th>Gruppe</th>
+              <th>Kurzname</th>
+              <th>Merkmale</th>
+              <th>Status</th>
+              <th class="dg-table__actions">Aktion</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php foreach ($articlePropertyGroups as $group) : ?>
+              <?php
+                $isActiveGroup = !empty($group['instance_active']);
+                $propertyCount = (int) ($group['property_count'] ?? 0);
+              ?>
+              <tr>
+                <td>
+                  <strong><?= View::escape((string) ($group['label'] ?? '')) ?></strong>
+                  <?php if (!empty($group['description'])) : ?>
+                    <br><small class="dg-muted"><?= View::escape((string) $group['description']) ?></small>
+                  <?php endif; ?>
+                </td>
+                <td><code><?= View::escape((string) ($group['code'] ?? '')) ?></code></td>
+                <td><?= $propertyCount ?></td>
+                <td>
+                  <span class="dg-badge <?= $isActiveGroup ? 'dg-badge--ok' : 'dg-badge--muted' ?>">
+                    <?= $isActiveGroup ? 'Aktiv' : 'Inaktiv' ?>
+                  </span>
+                </td>
+                <td class="dg-table__actions">
+                  <div class="dg-table__actions-group">
+                    <form method="post" action="<?= View::escape($catalogBaseUrl) ?>" class="dg-inline-form">
+                      <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+                      <input type="hidden" name="group_id" value="<?= (int) ($group['id'] ?? 0) ?>">
+                      <input type="hidden" name="list_kind" value="<?= View::escape($catalogFilter) ?>">
+                      <?php if ($isActiveGroup) : ?>
+                        <button type="submit" name="article_property_group_deactivate" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Deaktivieren</button>
+                      <?php else : ?>
+                        <button type="submit" name="article_property_group_activate" value="1" class="dg-button dg-button--small dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Aktivieren</button>
+                      <?php endif; ?>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <?php endforeach; ?>
+          </tbody>
+        </table>
+      </div>
+    <?php endif; ?>
+  </section>
 
 <?php if ($catalogView === 'purchase') : ?>
   <p class="dg-lead">Artikel mit Nachbestellbedarf (Ziel: Mindestmenge + 1, sonst 1 Stück im Lager). „Bestellen“ öffnet den Shop, wenn eine URL hinterlegt ist; sonst erscheint ein Hinweis mit Lieferant und Menge. Nachbestellte Mengen zählen unterwegs, bis „Erledigt“.</p>
@@ -372,7 +455,14 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
               <td><?= View::escape((string) ($article['tax_label'] ?? '')) ?></td>
               <td><?= View::escape((string) ($article['price_label'] ?? '')) ?></td>
               <td><?= View::escape((string) ($article['duration_label'] ?? '')) ?></td>
-              <td><?php if (!empty($article['track_stock'])) : ?>
+              <td><?php
+                $showFixed = !empty($article['is_fixed_asset']);
+                $showStock = !empty($article['track_stock']);
+              ?>
+              <?php if ($showFixed) : ?>
+                <span class="dg-badge">Anlage</span><?php if ($showStock) : ?><br><?php endif; ?>
+              <?php endif; ?>
+              <?php if ($showStock) : ?>
                 <?= View::escape((string) ($article['stock_label'] ?? '')) ?>
                 <?php if ((float) ($article['reserved_qty'] ?? 0) > 0 || (float) ($article['in_transit_qty'] ?? 0) > 0 || (float) ($article['on_order_qty'] ?? 0) > 0) : ?>
                   <br><small class="dg-muted">Res. <?= View::escape((string) ($article['reserved_label'] ?? '0')) ?>
@@ -397,7 +487,7 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
                 <?php elseif ($isLowStock) : ?>
                   <br><small class="dg-muted">Nachbestellen (manuell)</small>
                 <?php endif; ?>
-              <?php else : ?>—<?php endif; ?></td>
+              <?php elseif (!$showFixed) : ?>—<?php endif; ?></td>
               <td><?= !empty($article['stock_position_code']) ? View::escape((string) $article['stock_position_code']) : '—' ?></td>
               <td><?= View::escape($areaNames[(int) ($article['area_id'] ?? 0)] ?? '—') ?></td>
               <td><?= CalendarArticleRepository::isPriceListOnline($article) ? 'Ja' : 'Nein' ?></td>
@@ -406,6 +496,7 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
                 <button
                   type="button"
                   class="dg-button dg-button--small dg-cal-edit-article"
+                  data-article-id="<?= (int) $article['id'] ?>"
                   data-article="<?= View::escape(json_encode([
                       'id' => (int) $article['id'],
                       'article_number' => (string) ($article['article_number'] ?? ''),
@@ -426,6 +517,16 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
                       'is_active' => (int) $article['is_active'],
                       'price_list_online' => CalendarArticleRepository::isPriceListOnline($article) ? 1 : 0,
                       'track_stock' => (int) ($article['track_stock'] ?? 0),
+                      'track_lot' => !empty($article['track_lot']) ? 1 : 0,
+                      'track_serial' => !empty($article['track_serial']) ? 1 : 0,
+                      'track_expiry' => !empty($article['track_expiry']) ? 1 : 0,
+                      'stock_lots' => $article['stock_lots'] ?? [],
+                      'is_fixed_asset' => !empty($article['is_fixed_asset']) ? 1 : 0,
+                      'fixed_asset_afa_preset' => (string) ($article['fixed_asset_afa_preset'] ?? ''),
+                      'fixed_asset_useful_life_years' => $article['fixed_asset_useful_life_years'] ?? null,
+                      'variant_parent_id' => $article['variant_parent_id'] ?? null,
+                      'variant_label' => (string) ($article['variant_label'] ?? ''),
+                      'pack_units' => $article['pack_units'] ?? [],
                       'min_stock' => (float) ($article['min_stock'] ?? 0),
                       'stock_location_id' => (int) ($article['stock_location_id'] ?? 0),
                       'stock_hall_id' => (int) ($article['stock_hall_id'] ?? 0),
@@ -437,6 +538,7 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
                       'stock_regal' => (string) ($article['stock_regal'] ?? ''),
                       'stock_platz' => (string) ($article['stock_platz'] ?? ''),
                       'purchase_sources' => $article['purchase_sources'] ?? [],
+                      'property_values' => $article['property_values'] ?? [],
                       'reorder_url' => (string) ($article['reorder_url'] ?? ''),
                   ], JSON_THROW_ON_ERROR)) ?>"
                 >Bearbeiten</button>
@@ -622,7 +724,97 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
             Positionscode: <strong id="dg_article_stock_position_code">—</strong>
           </p>
           <p class="dg-field-hint">Positionscode = Ort-Halle-Regal-Platz. Feste Plätze erfordern einen konkreten Stellplatz. Bestandsänderungen aus Belegen unter <a href="/app?page=lager">Lager</a>.</p>
+          <div id="dg_article_lot_flags" class="dg-field dg-field--wide">
+            <label class="dg-field dg-field--checkbox">
+              <span><input type="checkbox" name="track_lot" id="dg_article_track_lot" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> Charge führen</span>
+            </label>
+            <label class="dg-field dg-field--checkbox">
+              <span><input type="checkbox" name="track_serial" id="dg_article_track_serial" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> Seriennummer führen</span>
+            </label>
+            <label class="dg-field dg-field--checkbox">
+              <span><input type="checkbox" name="track_expiry" id="dg_article_track_expiry" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> Mindesthaltbarkeit (MHD) beachten</span>
+            </label>
+            <p class="dg-field-hint dg-field--wide"><?= View::escape(StockLotService::flagsHint()) ?></p>
+          </div>
+          <div id="dg_article_stock_lots_wrap" class="dg-field dg-field--wide" hidden>
+            <p class="dg-field-hint">Vorhandene Chargen / Serien (nur Anzeige — buchen unter Lager):</p>
+            <div class="dg-table-wrap">
+              <table class="dg-table dg-table--compact" id="dg_article_stock_lots_table">
+                <thead>
+                  <tr>
+                    <th>Art</th>
+                    <th>Nummer</th>
+                    <th>MHD</th>
+                    <th>Bestand</th>
+                  </tr>
+                </thead>
+                <tbody id="dg_article_stock_lots_body">
+                  <tr><td colspan="4" class="dg-muted">Keine Einträge.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
           <script type="application/json" id="dg-stock-structure-data"><?= $stockStructureJson ?></script>
+        </fieldset>
+      </div>
+
+      <div class="dg-field dg-field--wide" id="dg_article_fixed_asset_fields" hidden>
+        <fieldset class="dg-fieldset">
+          <legend>Anlagevermögen</legend>
+          <label class="dg-field dg-field--checkbox">
+            <span><input type="checkbox" name="is_fixed_asset" id="dg_article_is_fixed_asset" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> Als Anlagevermögen führen</span>
+            <small class="dg-field-hint"><?= View::escape($fixedAssetRoleHint) ?></small>
+          </label>
+          <label class="dg-field">
+            <span>AfA-Typ (Vorschlag)</span>
+            <select name="fixed_asset_afa_preset" id="dg_article_afa_preset"<?= !$dbConnected ? ' disabled' : '' ?>>
+              <option value="">— optional —</option>
+              <?php foreach ($afaPresets as $preset) : ?>
+                <option
+                  value="<?= View::escape((string) ($preset['id'] ?? '')) ?>"
+                  data-useful-life="<?= (int) ($preset['useful_life_years'] ?? 0) ?>"
+                ><?= View::escape((string) ($preset['label'] ?? '')) ?> (<?= (int) ($preset['useful_life_years'] ?? 0) ?> J.)</option>
+              <?php endforeach; ?>
+            </select>
+          </label>
+          <label class="dg-field">
+            <span>Nutzungsdauer (Jahre)</span>
+            <input type="number" name="fixed_asset_useful_life_years" id="dg_article_useful_life" min="1" max="100" placeholder="optional"<?= !$dbConnected ? ' disabled' : '' ?>>
+            <small class="dg-field-hint">Leer = Vorschlag aus AfA-Typ. Noch keine Abschreibungsbuchung — nur Stammdaten für späteres Anlagenbuch.</small>
+          </label>
+        </fieldset>
+      </div>
+
+      <div class="dg-field dg-field--wide" id="dg_article_variant_fields" hidden>
+        <fieldset class="dg-fieldset">
+          <legend>Variante</legend>
+          <p class="dg-field-hint"><?= View::escape($variantHint) ?></p>
+          <label class="dg-field">
+            <span>Eltern-Artikel</span>
+            <select name="variant_parent_id" id="dg_article_variant_parent"<?= !$dbConnected ? ' disabled' : '' ?>>
+              <option value="">— kein Eltern-Artikel —</option>
+              <?php foreach ($variantParentOptions as $parentOpt) : ?>
+                <option value="<?= (int) ($parentOpt['id'] ?? 0) ?>"><?= View::escape((string) ($parentOpt['label'] ?? '')) ?></option>
+              <?php endforeach; ?>
+            </select>
+          </label>
+          <label class="dg-field">
+            <span>Varianten-Bezeichnung</span>
+            <input type="text" name="variant_label" id="dg_article_variant_label" maxlength="80" placeholder="z. B. Größe M / blau"<?= !$dbConnected ? ' disabled' : '' ?>>
+          </label>
+          <script type="application/json" id="dg-variant-parent-options"><?= $variantParentOptionsJson ?></script>
+        </fieldset>
+      </div>
+
+      <div class="dg-field dg-field--wide" id="dg_article_pack_unit_fields" hidden>
+        <fieldset class="dg-fieldset">
+          <legend>Verpackungs- / Verkaufseinheiten</legend>
+          <input type="hidden" name="pack_units_present" value="1">
+          <p class="dg-field-hint"><?= View::escape($packUnitHint) ?></p>
+          <div id="dg-pack-units-list" class="dg-pack-units"></div>
+          <div class="dg-btn-row dg-mt-2">
+            <button type="button" class="dg-button dg-button--small" id="dg-pack-unit-add"<?= !$dbConnected ? ' disabled' : '' ?>>+ Einheit</button>
+          </div>
         </fieldset>
       </div>
 
@@ -634,6 +826,145 @@ $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
           <button type="button" class="dg-button dg-button--small" id="dg-purchase-source-add"<?= !$dbConnected ? ' disabled' : '' ?>>+ Einkaufsquelle</button>
           <script type="application/json" id="dg-supplier-options"><?= $supplierOptionsJson ?></script>
         </fieldset>
+      </div>
+
+      <div class="dg-field dg-field--wide" id="dg_article_property_fields">
+        <input type="hidden" name="property_values_present" value="1">
+        <?php if ($articlePropertyFormGroups === []) : ?>
+          <p class="dg-muted" id="dg-article-property-empty">Keine aktiven Merkmal-Gruppen. Aktiviere oben eine Gruppe, damit die Felder hier erscheinen.</p>
+        <?php else : ?>
+          <p class="dg-field-hint dg-mb-3" id="dg-article-property-hint">Felder mit * müssen ausgefüllt werden.</p>
+          <?php foreach ($articlePropertyFormGroups as $formGroup) : ?>
+            <fieldset class="dg-fieldset dg-mb-4" data-property-group="<?= (int) ($formGroup['id'] ?? 0) ?>">
+              <legend><?= View::escape((string) ($formGroup['label'] ?? 'Merkmale')) ?></legend>
+              <div class="dg-form-grid">
+                <?php foreach (($formGroup['properties'] ?? []) as $prop) : ?>
+                  <?php
+                    $propId = (int) ($prop['id'] ?? 0);
+                    $propType = (string) ($prop['data_type'] ?? 'text');
+                    $propLabel = (string) ($prop['label'] ?? '');
+                    $propUnit = trim((string) ($prop['unit'] ?? ''));
+                    $propRequired = !empty($prop['is_required']);
+                    $fieldLabel = $propLabel . ($propUnit !== '' ? ' (' . $propUnit . ')' : '');
+                    if ($propRequired) {
+                        $fieldLabel .= ' *';
+                    }
+                    $fieldName = 'property_values[' . $propId . ']';
+                    $allowed = is_array($prop['allowed_values'] ?? null) ? $prop['allowed_values'] : [];
+                    $requiredAttr = $propRequired && $dbConnected ? ' required' : '';
+                    $minAttr = ($prop['min_value'] ?? null) !== null ? ' min="' . View::escape((string) $prop['min_value']) . '"' : '';
+                    $maxAttr = ($prop['max_value'] ?? null) !== null ? ' max="' . View::escape((string) $prop['max_value']) . '"' : '';
+                  ?>
+                  <?php if ($propType === 'boolean') : ?>
+                    <label class="dg-field dg-field--checkbox">
+                      <span>
+                        <input
+                          type="checkbox"
+                          name="<?= View::escape($fieldName) ?>"
+                          value="1"
+                          data-property-id="<?= $propId ?>"
+                          data-property-type="boolean"
+                          <?= $propRequired ? ' data-property-required="1"' : '' ?>
+                          <?= !$dbConnected ? ' disabled' : '' ?>
+                        >
+                        <?= View::escape($fieldLabel) ?>
+                      </span>
+                    </label>
+                  <?php elseif ($propType === 'multi_select') : ?>
+                    <fieldset class="dg-field dg-field--wide"<?= $propRequired ? ' data-property-required="1"' : '' ?>>
+                      <legend><?= View::escape($fieldLabel) ?></legend>
+                      <div class="dg-form-section">
+                        <?php foreach ($allowed as $option) : ?>
+                          <label class="dg-field dg-field--checkbox">
+                            <span>
+                              <input
+                                type="checkbox"
+                                name="<?= View::escape($fieldName) ?>[]"
+                                value="<?= View::escape((string) $option) ?>"
+                                data-property-id="<?= $propId ?>"
+                                data-property-type="multi_select"
+                                <?= !$dbConnected ? ' disabled' : '' ?>
+                              >
+                              <?= View::escape((string) $option) ?>
+                            </span>
+                          </label>
+                        <?php endforeach; ?>
+                      </div>
+                    </fieldset>
+                  <?php elseif ($propType === 'select') : ?>
+                    <label class="dg-field">
+                      <span><?= View::escape($fieldLabel) ?></span>
+                      <select
+                        name="<?= View::escape($fieldName) ?>"
+                        data-property-id="<?= $propId ?>"
+                        data-property-type="select"
+                        <?= $requiredAttr ?>
+                        <?= !$dbConnected ? ' disabled' : '' ?>
+                      >
+                        <option value="">— bitte wählen —</option>
+                        <?php foreach ($allowed as $option) : ?>
+                          <option value="<?= View::escape((string) $option) ?>"><?= View::escape((string) $option) ?></option>
+                        <?php endforeach; ?>
+                      </select>
+                    </label>
+                  <?php elseif ($propType === 'date') : ?>
+                    <label class="dg-field">
+                      <span><?= View::escape($fieldLabel) ?></span>
+                      <input
+                        type="date"
+                        name="<?= View::escape($fieldName) ?>"
+                        data-property-id="<?= $propId ?>"
+                        data-property-type="date"
+                        <?= $requiredAttr ?>
+                        <?= !$dbConnected ? ' disabled' : '' ?>
+                      >
+                    </label>
+                  <?php elseif ($propType === 'integer') : ?>
+                    <label class="dg-field">
+                      <span><?= View::escape($fieldLabel) ?></span>
+                      <input
+                        type="number"
+                        step="1"
+                        name="<?= View::escape($fieldName) ?>"
+                        data-property-id="<?= $propId ?>"
+                        data-property-type="integer"
+                        <?= $requiredAttr ?>
+                        <?= $minAttr ?>
+                        <?= $maxAttr ?>
+                        <?= !$dbConnected ? ' disabled' : '' ?>
+                      >
+                    </label>
+                  <?php elseif ($propType === 'decimal') : ?>
+                    <label class="dg-field">
+                      <span><?= View::escape($fieldLabel) ?></span>
+                      <input
+                        type="text"
+                        inputmode="decimal"
+                        name="<?= View::escape($fieldName) ?>"
+                        data-property-id="<?= $propId ?>"
+                        data-property-type="decimal"
+                        <?= $requiredAttr ?>
+                        <?= !$dbConnected ? ' disabled' : '' ?>
+                      >
+                    </label>
+                  <?php else : ?>
+                    <label class="dg-field<?= in_array($propType, ['text'], true) ? ' dg-field--wide' : '' ?>">
+                      <span><?= View::escape($fieldLabel) ?></span>
+                      <input
+                        type="text"
+                        name="<?= View::escape($fieldName) ?>"
+                        data-property-id="<?= $propId ?>"
+                        data-property-type="text"
+                        <?= $requiredAttr ?>
+                        <?= !$dbConnected ? ' disabled' : '' ?>
+                      >
+                    </label>
+                  <?php endif; ?>
+                <?php endforeach; ?>
+              </div>
+            </fieldset>
+          <?php endforeach; ?>
+        <?php endif; ?>
       </div>
     </div>
 

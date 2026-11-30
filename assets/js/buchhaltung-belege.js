@@ -763,15 +763,34 @@
     if (!invoiceItemsBody) {
       return;
     }
+    var fieldNames = {
+      'dg-voucher-items-article-id': 'article_id',
+      'dg-voucher-items-catalog-kind': 'catalog_kind',
+      'dg-voucher-items-article-number': 'article_number',
+      'dg-voucher-items-title': 'title',
+      'dg-voucher-items-tax-type': 'tax_type',
+      'dg-voucher-items-lot-id': 'lot_id',
+      'dg-voucher-items-lot-code': 'lot_code',
+      'dg-voucher-items-expiry': 'expiry_date',
+      'dg-voucher-items-area': 'area_id',
+      'dg-voucher-items-area-name': 'area_name',
+      'dg-voucher-items-quantity': 'quantity',
+      'dg-voucher-items-unit': 'unit',
+      'dg-voucher-items-unit-price': 'unit_price_gross',
+      'dg-voucher-items-tax': 'tax_rate',
+      'dg-voucher-items-gross': 'gross_amount'
+    };
     invoiceItemsBody.querySelectorAll('.dg-voucher-items__row').forEach(function (row, index) {
       row.setAttribute('data-item-index', String(index));
-      row.querySelectorAll('[name^="items["]').forEach(function (field) {
-        field.name = field.name.replace(/items\[\d+]/, 'items[' + index + ']');
+      Object.keys(fieldNames).forEach(function (cls) {
+        var el = row.querySelector('.' + cls);
+        if (el) {
+          el.name = 'items[' + index + '][' + fieldNames[cls] + ']';
+        }
       });
     });
   }
-
-  function updateInvoiceItemLineTotal(row, fromGrossField) {
+function updateInvoiceItemLineTotal(row, fromGrossField) {
     if (!row) {
       return 0;
     }

@@ -231,7 +231,7 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
         <div class="dg-table-wrap" id="dg-receipt-lines">
           <table class="dg-table dg-table--compact">
             <thead>
-              <tr><th>Artikel</th><th>Menge</th><th>Platz</th><th>Karton</th><th>Karton-Code</th><th></th></tr>
+              <tr><th>Artikel</th><th>Menge</th><th>Charge/Serie</th><th>MHD</th><th>Platz</th><th>Karton</th><th>Karton-Code</th><th></th></tr>
             </thead>
             <tbody></tbody>
           </table>
@@ -286,7 +286,7 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
         <div class="dg-table-wrap" id="dg-issue-lines">
           <table class="dg-table dg-table--compact">
             <thead>
-              <tr><th>Artikel</th><th>Menge</th><th>Karton-Scan</th><th></th></tr>
+              <tr><th>Artikel</th><th>Menge</th><th>Charge/Serie</th><th>MHD</th><th>Notiz (FEFO)</th><th>Karton-Scan</th><th></th></tr>
             </thead>
             <tbody></tbody>
           </table>
@@ -462,23 +462,44 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
         <div class="dg-table-wrap">
           <table class="dg-table dg-table--compact">
             <thead>
-              <tr><th>Pos.</th><th>Nr.</th><th>Bezeichnung</th><th>Buchbestand</th><th>Gezählt</th><th>Differenz</th></tr>
+              <tr><th>Pos.</th><th>Nr.</th><th>Bezeichnung</th><th>Charge/Serie</th><th>MHD</th><th>Buchbestand</th><th>Gezählt</th><th>Differenz</th></tr>
             </thead>
             <tbody>
+              <?php
+                $inventurHintIds = array_map(
+                    static fn (array $l): int => (int) ($l['article_id'] ?? 0),
+                    $activeInventoryLines
+                );
+                $inventurHints = StockArticlePropertyHints::forArticles($inventurHintIds);
+              ?>
               <?php foreach ($activeInventoryLines as $line) : ?>
                 <?php
                   $book = (float) ($line['book_quantity'] ?? 0);
                   $counted = (float) ($line['counted_quantity'] ?? 0);
                   $diff = round($counted - $book, 3);
                   $posCode = StockPositionCode::fromRow($line);
+                  $lineAid = (int) ($line['article_id'] ?? 0);
+                  $lineId = (int) ($line['id'] ?? 0);
+                  $lineHint = (string) (($inventurHints[$lineAid]['summary_label'] ?? '') ?: '');
+                  $lineHazard = !empty($inventurHints[$lineAid]['is_hazardous']);
+                  $lotCode = (string) ($line['lot_code'] ?? '');
+                  $lotExpiry = (string) ($line['lot_expiry_date'] ?? '');
+                  $lotKind = (string) ($line['lot_kind'] ?? '');
                 ?>
                 <tr>
                   <td><?= View::escape($posCode) ?></td>
                   <td><?= View::escape((string) ($line['article_number'] ?? '')) ?></td>
-                  <td><?= View::escape((string) ($line['title'] ?? '')) ?></td>
+                  <td>
+                    <?= View::escape((string) ($line['title'] ?? '')) ?>
+                    <?php if ($lineHint !== '') : ?>
+                      <div class="dg-field-hint<?= $lineHazard ? ' dg-field-hint--warn' : '' ?>"><?= View::escape($lineHint) ?></div>
+                    <?php endif; ?>
+                  </td>
+                  <td><?= View::escape($lotCode !== '' ? (($lotKind === 'serial' ? 'Serie ' : '') . $lotCode) : '—') ?></td>
+                  <td><?= View::escape($lotExpiry !== '' ? $lotExpiry : '—') ?></td>
                   <td><?= View::escape($fmtQty($book)) ?> <?= View::escape((string) ($line['unit'] ?? '')) ?></td>
                   <td>
-                    <input type="text" name="counted[<?= (int) ($line['article_id'] ?? 0) ?>]"
+                    <input type="text" name="counted[<?= $lineId > 0 ? $lineId : $lineAid ?>]"
                       value="<?= $counted != 0.0 ? View::escape($fmtQty($counted)) : '' ?>"
                       inputmode="decimal" class="dg-input--compact" placeholder="0">
                   </td>
