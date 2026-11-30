@@ -1,6 +1,6 @@
 # DG CRM — Artikel & Leistungen: dynamische Eigenschaften (Zukunft)
 
-> **Status:** Plan · **AP0–AP7 ✅** · ab AP8 nur nach Auftrag.  
+> **Status:** Plan · **AP0–AP8 ✅** · ab AP9 nur nach Auftrag.  
 > **Issue:** [#1 Artikel Eigenschaften](https://github.com/DimanDimtchik/DG/issues/1)  
 > **Anker heute:** `dg_calendar_articles` · Lager [`LAGER-WIRTSCHAFT.md`](LAGER-WIRTSCHAFT.md) · FiBu-Anlagenbuch später ([`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) § Jahresblock)  
 > **Agent-Regel:** Pro Chat **eine** Mini-ID (AP…). Spec nur dieser Abschnitt + genannte Dateien.
@@ -66,7 +66,7 @@ Ein **universeller Artikel- und Leistungsstamm** mit **maximalem Eigenschaftskat
 | Merkmal-/Rollen-Historie (GoBD) | ✅ AP7 | `dg_article_property_history` append-only |
 | Chargen / Serien / MHD | ❌ | Lager-„bewusst später“ — hängt an Merkmalgruppen |
 | Anlagenbuch / AfA am Abschluss | ❌ | Roadmap D1; Stamm-Hooks AP6 ✅; Anschaffungsrechner leicht vorhanden |
-| Varianten / Verpackungshierarchie | ❌ | spätere AP-Phasen |
+| Varianten / Verpackungshierarchie | ✅ AP8 | SKU-Eltern + Pack-Einheiten; Disposition → AP11 |
 | Rezeptur-Material → Artikel | ✅ Teil | optional `article_id` — profitiert von reicherem Stamm |
 
 ---
@@ -123,7 +123,7 @@ Nicht jeder Artikel braucht alle Bereiche. **Aktivierung der Gruppe** steuert Si
 | **AP5** | Lager-Anbindung: Merkmale → Platz/Scan/Warnungen (read) | 5 | [x] 2026-11-30 | 🟡 |
 | **AP6** | Rolle Anlagevermögen am Stamm (Flag + FiBu-Felder-Hooks) | 6 | [x] 2026-11-30 | 🟡 |
 | **AP7** | Historie / GoBD-Protokoll Merkmaländerungen | 7 | [x] 2026-11-30 | 🟡 |
-| **AP8** | Varianten / Einheiten-Umrechnung | später | [ ] | 🔴 |
+| **AP8** | Varianten / Einheiten-Umrechnung | 8 | [x] 2026-11-30 | 🟡 |
 | **AP9** | Chargen / Serien / MHD (mit Lager) | später | [ ] | 🔴 |
 | **AP10** | Standards-Import (GS1/ETIM/…) | später | [ ] | 🔴 |
 | **AP11** | Automatik: Verpackung / Lagerplatz / Disposition (Services) | Vision | [ ] | 🔴 |
@@ -131,7 +131,7 @@ Nicht jeder Artikel braucht alle Bereiche. **Aktivierung der Gruppe** steuert Si
 Token: 🟢 Doc/Seed/Guard · 🟡 Service+UI · 🔴 Gate / Lizenz / großer Querschnitt.
 
 **Chat-Prompt-Vorlage:**  
-`Artikel-Eigenschaften AP7 ✅. Nächster Block AP8: laut docs/ARTIKEL-EIGENSCHAFTEN-PLAN.md (nur diese Mini-ID; Gate/später).`
+`Artikel-Eigenschaften AP8 ✅. Nächster Block AP9: laut docs/ARTIKEL-EIGENSCHAFTEN-PLAN.md (nur diese Mini-ID; Gate/später).`
 
 ---
 
@@ -211,9 +211,18 @@ Hinweis: Branchenrecht (Allergene, Rezeptpflicht, …) speichert strukturierte H
 - [x] Selftest `bin/article-properties-ap7-selftest.php` + Satisfaction in `MigrationRunner`
 - [x] **Prüfer-Hinweis:** `ArticlePropertyHistoryRepository::auditorHint()` — Stammdaten-Protokoll ersetzt keine Belegkette und keine `dg_stock_movements`; Merkmale bleiben ohne stille Buchung
 
-### AP8–AP11 — später
+### AP8 — Varianten / Einheiten-Umrechnung (🟡) — **erledigt 2026-11-30**
 
-Siehe Parent-Tabelle; erst nach stabilem AP1–AP7 und Kapazität (Hetzner/Lohn/FiBu haben Vorrang, sofern nicht vorgezogen).
+- [x] Migration **167** `167_article_variants_units.sql`: `variant_parent_id` / `variant_label` am Stamm + `dg_article_pack_units` (Code, Label, `factor_to_stock`, optional Barcode, Sales-Default)
+- [x] Lagereinheit bleibt Kernfeld `unit` / `stock_qty` — Pack-Zeilen nur Zusatz; `ArticleUnitConversion` (`toStockQty` / `fromStockQty`, `postsStockMovement() === false`)
+- [x] Varianten: ein Eltern-Artikel, eine Ebene; Kind = eigener SKU mit eigener Nummer/Bestand (`ArticleVariantHooks`)
+- [x] UI Artikel-Maske: Blöcke Variante + Verpackungs-/Verkaufseinheiten (Katalog-Klassen); Import ohne Marker lässt Pack-Einheiten unverändert
+- [x] Selftest `bin/article-properties-ap8-selftest.php` + Satisfaction in `MigrationRunner`
+- [x] **Nicht in AP8:** Karton-/Paletten-Disposition (→ AP11), Chargen/MHD (→ AP9), PIM-Matrix-Generator
+
+### AP9–AP11 — später
+
+Siehe Parent-Tabelle; erst nach stabilem AP1–AP8 und Kapazität (Hetzner/Lohn/FiBu haben Vorrang, sofern nicht vorgezogen).
 
 ---
 
@@ -244,4 +253,4 @@ Siehe Parent-Tabelle; erst nach stabilem AP1–AP7 und Kapazität (Hetzner/Lohn/
 
 ## Nächster Schritt
 
-**AP0–AP7 ✅.** Nächste Blöcke **AP8+** (Varianten / Chargen / Standards / Automatik) — nur nach Auftrag; 🔴 Gate bzw. größerer Querschnitt. Priorität hinter Phase A / Hetzner / Lohn-Gates, sofern nicht vorgezogen.
+**AP0–AP8 ✅.** Nächste Blöcke **AP9+** (Chargen / Standards / Automatik) — nur nach Auftrag; 🔴 Gate bzw. größerer Querschnitt. Priorität hinter Phase A / Hetzner / Lohn-Gates, sofern nicht vorgezogen.

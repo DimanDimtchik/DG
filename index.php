@@ -7533,11 +7533,13 @@ switch ($path) {
             $articlePropertyFormGroups = ArticlePropertyRepository::activeFormGroups();
             $articleIds = array_map(static fn (array $a): int => (int) ($a['id'] ?? 0), $calendarArticles);
             $purchaseSourcesByArticle = ArticlePurchaseSourceRepository::forArticles($articleIds);
+            $packUnitsByArticle = ArticlePackUnitRepository::forArticles($articleIds);
             $articlePropertyValuesByArticle = ArticlePropertyRepository::valuesMapsForArticles($articleIds, true);
             foreach ($calendarArticles as &$articleRow) {
                 $aid = (int) ($articleRow['id'] ?? 0);
                 $sources = $purchaseSourcesByArticle[$aid] ?? [];
                 $articleRow['purchase_sources'] = $sources;
+                $articleRow['pack_units'] = $packUnitsByArticle[$aid] ?? [];
                 $articleRow['property_values'] = $articlePropertyValuesByArticle[$aid] ?? [];
                 $preferred = null;
                 foreach ($sources as $src) {

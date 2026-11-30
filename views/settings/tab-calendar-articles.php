@@ -51,6 +51,10 @@ $stockStructureJson = json_encode([
 $supplierOptionsJson = json_encode($supplierContactOptions, $jsonEmbedFlags);
 $afaPresets = AfaCatalog::presets();
 $fixedAssetRoleHint = ArticleFixedAssetHooks::roleHint();
+$variantHint = ArticleVariantHooks::hint();
+$packUnitHint = ArticleUnitConversion::hint();
+$variantParentOptions = ArticleVariantHooks::parentOptions();
+$variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
 ?>
 <div class="dg-form">
   <?php if (!$dbConnected) : ?>
@@ -516,6 +520,9 @@ $fixedAssetRoleHint = ArticleFixedAssetHooks::roleHint();
                       'is_fixed_asset' => !empty($article['is_fixed_asset']) ? 1 : 0,
                       'fixed_asset_afa_preset' => (string) ($article['fixed_asset_afa_preset'] ?? ''),
                       'fixed_asset_useful_life_years' => $article['fixed_asset_useful_life_years'] ?? null,
+                      'variant_parent_id' => $article['variant_parent_id'] ?? null,
+                      'variant_label' => (string) ($article['variant_label'] ?? ''),
+                      'pack_units' => $article['pack_units'] ?? [],
                       'min_stock' => (float) ($article['min_stock'] ?? 0),
                       'stock_location_id' => (int) ($article['stock_location_id'] ?? 0),
                       'stock_hall_id' => (int) ($article['stock_hall_id'] ?? 0),
@@ -741,6 +748,39 @@ $fixedAssetRoleHint = ArticleFixedAssetHooks::roleHint();
             <input type="number" name="fixed_asset_useful_life_years" id="dg_article_useful_life" min="1" max="100" placeholder="optional"<?= !$dbConnected ? ' disabled' : '' ?>>
             <small class="dg-field-hint">Leer = Vorschlag aus AfA-Typ. Noch keine Abschreibungsbuchung — nur Stammdaten für späteres Anlagenbuch.</small>
           </label>
+        </fieldset>
+      </div>
+
+      <div class="dg-field dg-field--wide" id="dg_article_variant_fields" hidden>
+        <fieldset class="dg-fieldset">
+          <legend>Variante</legend>
+          <p class="dg-field-hint"><?= View::escape($variantHint) ?></p>
+          <label class="dg-field">
+            <span>Eltern-Artikel</span>
+            <select name="variant_parent_id" id="dg_article_variant_parent"<?= !$dbConnected ? ' disabled' : '' ?>>
+              <option value="">— kein Eltern-Artikel —</option>
+              <?php foreach ($variantParentOptions as $parentOpt) : ?>
+                <option value="<?= (int) ($parentOpt['id'] ?? 0) ?>"><?= View::escape((string) ($parentOpt['label'] ?? '')) ?></option>
+              <?php endforeach; ?>
+            </select>
+          </label>
+          <label class="dg-field">
+            <span>Varianten-Bezeichnung</span>
+            <input type="text" name="variant_label" id="dg_article_variant_label" maxlength="80" placeholder="z. B. Größe M / blau"<?= !$dbConnected ? ' disabled' : '' ?>>
+          </label>
+          <script type="application/json" id="dg-variant-parent-options"><?= $variantParentOptionsJson ?></script>
+        </fieldset>
+      </div>
+
+      <div class="dg-field dg-field--wide" id="dg_article_pack_unit_fields" hidden>
+        <fieldset class="dg-fieldset">
+          <legend>Verpackungs- / Verkaufseinheiten</legend>
+          <input type="hidden" name="pack_units_present" value="1">
+          <p class="dg-field-hint"><?= View::escape($packUnitHint) ?></p>
+          <div id="dg-pack-units-list" class="dg-pack-units"></div>
+          <div class="dg-btn-row dg-mt-2">
+            <button type="button" class="dg-button dg-button--small" id="dg-pack-unit-add"<?= !$dbConnected ? ' disabled' : '' ?>>+ Einheit</button>
+          </div>
         </fieldset>
       </div>
 

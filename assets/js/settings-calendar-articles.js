@@ -44,6 +44,12 @@
   const purchaseFieldsWrap = document.getElementById('dg_article_purchase_fields');
   const purchaseSourcesList = document.getElementById('dg-purchase-sources-list');
   const purchaseSourceAddBtn = document.getElementById('dg-purchase-source-add');
+  const variantFieldsWrap = document.getElementById('dg_article_variant_fields');
+  const variantParentSelect = document.getElementById('dg_article_variant_parent');
+  const variantLabelInput = document.getElementById('dg_article_variant_label');
+  const packUnitFieldsWrap = document.getElementById('dg_article_pack_unit_fields');
+  const packUnitsList = document.getElementById('dg-pack-units-list');
+  const packUnitAddBtn = document.getElementById('dg-pack-unit-add');
   const supplierOptionsEl = document.getElementById('dg-supplier-options');
   let supplierOptions = [];
   if (supplierOptionsEl) {
@@ -243,6 +249,12 @@
     if (purchaseFieldsWrap) {
       purchaseFieldsWrap.hidden = !isProduct;
     }
+    if (variantFieldsWrap) {
+      variantFieldsWrap.hidden = !isProduct;
+    }
+    if (packUnitFieldsWrap) {
+      packUnitFieldsWrap.hidden = !isProduct;
+    }
     if (initialStockWrap && idInput) {
       initialStockWrap.hidden = !isProduct || idInput.value !== '';
     }
@@ -271,6 +283,68 @@
     const rows = Array.isArray(sources) && sources.length ? sources : [{}];
     rows.forEach(function (source, index) {
       purchaseSourcesList.appendChild(buildPurchaseSourceRow(source || {}, index));
+    });
+  }
+
+  function formatFactorForInput(value) {
+    if (value == null || value === '') {
+      return '';
+    }
+    const number = Number(value);
+    if (!Number.isFinite(number)) {
+      return '';
+    }
+    return String(number).replace('.', ',');
+  }
+
+  function renderPackUnits(units) {
+    if (!packUnitsList) {
+      return;
+    }
+    packUnitsList.innerHTML = '';
+    const rows = Array.isArray(units) ? units : [];
+    if (!rows.length) {
+      return;
+    }
+    rows.forEach(function (unit, index) {
+      packUnitsList.appendChild(buildPackUnitRow(unit || {}, index));
+    });
+  }
+
+  function buildPackUnitRow(unit, index) {
+    const wrap = document.createElement('div');
+    wrap.className = 'dg-form-grid dg-pack-unit-row';
+    const salesChecked = Number(unit.is_sales_default || 0) === 1 ? ' checked' : '';
+    const factor = formatFactorForInput(unit.factor_to_stock);
+    wrap.innerHTML =
+      '<label class="dg-field"><span>Code</span>' +
+      '<input type="text" name="pack_units[' + index + '][code]" value="' + escapeHtml(unit.code || '') + '" maxlength="32" placeholder="carton"></label>' +
+      '<label class="dg-field"><span>Bezeichnung</span>' +
+      '<input type="text" name="pack_units[' + index + '][label]" value="' + escapeHtml(unit.label || '') + '" maxlength="64" placeholder="Karton"></label>' +
+      '<label class="dg-field"><span>Faktor zur Lagereinheit</span>' +
+      '<input type="text" name="pack_units[' + index + '][factor_to_stock]" inputmode="decimal" value="' + escapeHtml(factor) + '" placeholder="12"></label>' +
+      '<label class="dg-field"><span>Barcode (optional)</span>' +
+      '<input type="text" name="pack_units[' + index + '][barcode]" value="' + escapeHtml(unit.barcode || '') + '" maxlength="32" inputmode="numeric"></label>' +
+      '<label class="dg-field"><span><input type="checkbox" name="pack_units[' + index + '][is_sales_default]" value="1"' + salesChecked + '> Standard für Verkauf</span></label>' +
+      '<div class="dg-field dg-field--actions"><button type="button" class="dg-button dg-button--small dg-pack-unit-remove">Entfernen</button></div>';
+    const removeBtn = wrap.querySelector('.dg-pack-unit-remove');
+    if (removeBtn) {
+      removeBtn.addEventListener('click', function () {
+        wrap.remove();
+        reindexPackUnits();
+      });
+    }
+    return wrap;
+  }
+
+  function reindexPackUnits() {
+    if (!packUnitsList) {
+      return;
+    }
+    Array.prototype.forEach.call(packUnitsList.children, function (row, index) {
+      Array.prototype.forEach.call(row.querySelectorAll('[name]'), function (input) {
+        input.name = input.name.replace(/pack_units\[\d+]/, 'pack_units[' + index + ']');
+      });
     });
   }
 
@@ -448,6 +522,12 @@
     if (afaPresetSelect) {
       afaPresetSelect.value = '';
     }
+    if (variantParentSelect) {
+      variantParentSelect.value = '';
+    }
+    if (variantLabelInput) {
+      variantLabelInput.value = '';
+    }
     if (usefulLifeInput) {
       usefulLifeInput.value = '';
     }
@@ -461,6 +541,7 @@
     if (stockPlaceModeSelect) stockPlaceModeSelect.value = 'flexible';
     refreshStockCascade({ hall: false, shelf: false, place: false });
     renderPurchaseSources([{}]);
+    renderPackUnits([]);
     clearPropertyValues();
   }
 
@@ -560,6 +641,12 @@
           ? String(data.fixed_asset_useful_life_years)
           : '';
       }
+      if (variantParentSelect) {
+        variantParentSelect.value = data.variant_parent_id ? String(data.variant_parent_id) : '';
+      }
+      if (variantLabelInput) {
+        variantLabelInput.value = data.variant_label || '';
+      }
       if (minStockInput) {
         minStockInput.value = data.min_stock != null ? String(data.min_stock).replace('.', ',') : '';
       }
@@ -570,6 +657,7 @@
       toggleStockFields();
       updatePositionPreview();
       renderPurchaseSources(data.purchase_sources || [{}]);
+      renderPackUnits(data.pack_units || []);
       fillPropertyValues(data.property_values || {});
       if (formTitle) {
         formTitle.textContent = kindLabel(kind) + ' bearbeiten';
@@ -625,10 +713,21 @@
     });
   }
 
+  if (packUnitAddBtn) {
+    packUnitAddBtn.addEventListener('click', function () {
+      if (!packUnitsList) {
+        return;
+      }
+      const index = packUnitsList.children.length;
+      packUnitsList.appendChild(buildPackUnitRow({}, index));
+    });
+  }
+
   toggleCustomMinutes();
   toggleStockFields();
   refreshStockCascade({ hall: false, shelf: false, place: false });
   renderPurchaseSources([{}]);
+  renderPackUnits([]);
 
   const urlParams = new URLSearchParams(window.location.search);
   if (urlParams.get('focus') === 'stock') {
