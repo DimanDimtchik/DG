@@ -1,11 +1,11 @@
 # DG CRM — Artikel & Leistungen: dynamische Eigenschaften (Zukunft)
 
-> **Status:** Plan · **AP0–AP1 ✅** · ab AP2 nur nach Auftrag.  
+> **Status:** Plan · **AP0–AP3 ✅** · ab AP4 nur nach Auftrag.  
 > **Issue:** [#1 Artikel Eigenschaften](https://github.com/DimanDimtchik/DG/issues/1)  
 > **Anker heute:** `dg_calendar_articles` · Lager [`LAGER-WIRTSCHAFT.md`](LAGER-WIRTSCHAFT.md) · FiBu-Anlagenbuch später ([`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) § Jahresblock)  
 > **Agent-Regel:** Pro Chat **eine** Mini-ID (AP…). Spec nur dieser Abschnitt + genannte Dateien.
 
-Stand: **2026-11-28** · Branch-Empfehlung: `cursor/artikel-eigenschaften-…`
+Stand: **2026-11-30** · Branch-Empfehlung: `cursor/artikel-eigenschaften-…`
 
 ---
 
@@ -115,8 +115,8 @@ Nicht jeder Artikel braucht alle Bereiche. **Aktivierung der Gruppe** steuert Si
 |----|--------|-----------|--------|-------|
 | **AP0** | Dieser Plan + Ist-Inventar + Entscheidungen | — | [x] 2026-11-28 | 🟢 |
 | **AP1** | Datenmodell: Gruppen, Eigenschaften, Werte, Instanz-Aktivierung | 1 | [x] 2026-11-28 | 🟡 |
-| **AP2** | UI: Gruppen + Artikel-Maske (aufgeteilt) | 2 | [~] zerlegt 2026-11-29 | 🟡 |
-| **AP3** | Seed: Basisgruppen (Allgemein, Maße, Lager, Dienstleistung) | 3 | [ ] | 🟢 |
+| **AP2** | UI: Gruppen + Artikel-Maske (aufgeteilt) | 2 | [x] AP2a–c ✅ 2026-11-29 | 🟡 |
+| **AP3** | Seed: Basisgruppen (Allgemein, Maße, Lager, Dienstleistung) | 3 | [x] 2026-11-30 | 🟢 |
 | **AP4** | Branchenpakete (Gastronomie, KFZ, …) als **optionale** Seeds | 4 | [ ] | 🟢 |
 | **AP5** | Lager-Anbindung: Merkmale → Platz/Scan/Warnungen (read) | 5 | [ ] | 🟡 |
 | **AP6** | Rolle Anlagevermögen am Stamm (Flag + FiBu-Felder-Hooks) | 6 | [ ] | 🟡 |
@@ -129,7 +129,7 @@ Nicht jeder Artikel braucht alle Bereiche. **Aktivierung der Gruppe** steuert Si
 Token: 🟢 Doc/Seed/Guard · 🟡 Service+UI · 🔴 Gate / Lizenz / großer Querschnitt.
 
 **Chat-Prompt-Vorlage:**  
-`Artikel-Eigenschaften AP2c ✅. Nächster Block AP3: laut docs/ARTIKEL-EIGENSCHAFTEN-PLAN.md (nur diese Mini-ID).`
+`Artikel-Eigenschaften AP3 ✅. Nächster Block AP4: laut docs/ARTIKEL-EIGENSCHAFTEN-PLAN.md (nur diese Mini-ID).`
 
 ---
 
@@ -162,10 +162,12 @@ Der Artikel-Anker `views/settings/tab-calendar-articles.php` ist groß genug, da
 
 **Voraussetzung für sinnvollen Sichttest:** AP3a Basisgruppen oder minimale Testgruppen vorhanden.
 
-### AP3 — Basis-Seeds (🟢)
+### AP3 — Basis-Seeds (🟢) — **erledigt 2026-11-30**
 
-- [ ] Gruppen: `allgemein`, `masse_gewicht`, `lagerung`, `dienstleistung` (IDs stabil, Labels DE)
-- [ ] Wenige Kern-Merkmale (Gewicht, L/B/H, lagerfähig-Hinweis) — doppelte Spalten zu bestehenden Kernfeldern vermeiden oder klar als „bevorzugt Merkmal“ dokumentieren
+- [x] Migration **163** `163_article_property_base_seeds.sql`: Gruppen `allgemein`, `masse_gewicht`, `lagerung`, `dienstleistung` (Codes stabil, Labels DE, `is_system`, default **inaktiv**)
+- [x] Kern-Merkmale: Material/Farbe/Hersteller · Nettogewicht + L/B/H (mm) · Lagerhinweis/Temp/Gefahrstoff · Dauer/Vor-Ort
+- [x] **Kein** Merkmal „lagergeführt“ — Kernfeld `track_stock` („Lagerbestand führen“) bleibt führend; Gruppe *Lagerung* nur Hinweise
+- [x] Selftest `bin/article-properties-ap3-selftest.php` + Satisfaction in `MigrationRunner`
 
 ### AP4 — Branchenpakete optional (🟢)
 
@@ -222,4 +224,4 @@ Siehe Parent-Tabelle; erst nach stabilem AP1–AP7 und Kapazität (Hetzner/Lohn/
 
 ## Nächster Schritt
 
-**AP0–AP2 ✅.** Nächster baubarer Block: **AP3** (Basis-Seeds) — nur nach Auftrag. Priorität hinter Phase A / Hetzner / Lohn-Gates, sofern nicht vorgezogen.
+**AP0–AP3 ✅.** Nächster baubarer Block: **AP4** (optionale Branchenpakete, Default inaktiv) — nur nach Auftrag. Priorität hinter Phase A / Hetzner / Lohn-Gates, sofern nicht vorgezogen.

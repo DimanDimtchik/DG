@@ -384,6 +384,7 @@ final class MigrationRunner
                 && self::tableExists($pdo, 'dg_article_properties')
                 && self::tableExists($pdo, 'dg_article_property_values')
                 && self::tableExists($pdo, 'dg_instance_property_groups'),
+            '163_article_property_base_seeds.sql' => self::hasArticlePropertyBaseSeeds($pdo),
             default => false,
         };
     }
@@ -551,6 +552,7 @@ final class MigrationRunner
             '157_cash_ers_melde.sql' => true,
             '158_cash_tse_deferred.sql' => true,
             '162_article_properties.sql' => true,
+            '163_article_property_base_seeds.sql' => true,
         ];
     }
 
@@ -560,6 +562,32 @@ final class MigrationRunner
         $stmt = $pdo->query("SHOW TABLES LIKE " . $pdo->quote($table));
 
         return $stmt !== false && $stmt->fetchColumn() !== false;
+    }
+
+    /** AP3: Basisgruppen allgemein / masse_gewicht / lagerung / dienstleistung. */
+    private static function hasArticlePropertyBaseSeeds(PDO $pdo): bool
+    {
+        if (!self::tableExists($pdo, 'dg_article_property_groups')
+            || !self::tableExists($pdo, 'dg_article_properties')) {
+            return false;
+        }
+        $stmt = $pdo->query(
+            "SELECT COUNT(DISTINCT code) FROM dg_article_property_groups
+             WHERE code IN ('allgemein','masse_gewicht','lagerung','dienstleistung')"
+        );
+        if ($stmt === false || (int) $stmt->fetchColumn() < 4) {
+            return false;
+        }
+        $prop = $pdo->query(
+            "SELECT COUNT(*) FROM dg_article_properties p
+             INNER JOIN dg_article_property_groups g ON g.id = p.group_id
+             WHERE (g.code = 'masse_gewicht' AND p.code = 'gewicht_netto_kg')
+                OR (g.code = 'lagerung' AND p.code = 'lagerhinweis')
+                OR (g.code = 'dienstleistung' AND p.code = 'dauer_minuten')
+                OR (g.code = 'allgemein' AND p.code = 'material')"
+        );
+
+        return $prop !== false && (int) $prop->fetchColumn() >= 4;
     }
 
     /** 095: keine aktiven Kalender-Mitarbeiter ohne Kontakt. */
