@@ -221,12 +221,48 @@ assertCi4(
     'Konflikt Zeile 4 wieder offen'
 );
 
+$bulkExpanded = ContactImportSonstigesNumbers::expandConflictBulkPost(
+    [
+        '2' => ['customer' => ['number' => '100301']],
+        '3' => ['supplier' => ['number' => '70110']],
+        '4' => ['customer' => ['number' => '100401']],
+    ],
+    'correct',
+    [
+        '2' => ['customer' => '1'],
+        '4' => ['customer' => '1'],
+    ]
+);
+assertCi4(isset($bulkExpanded['2']['customer']['action']) && $bulkExpanded['2']['customer']['action'] === 'correct', 'Bulk expand Aktion');
+assertCi4(($bulkExpanded['2']['customer']['number'] ?? '') === '100301', 'Bulk expand Nummer');
+assertCi4(isset($bulkExpanded['4']['customer']), 'Bulk expand markierte Zeile 4');
+assertCi4(!isset($bulkExpanded['3']), 'Bulk expand lässt unmarkierte Zeile weg');
+
+$bulkSkipOnly = ContactImportSonstigesNumbers::expandConflictBulkPost(
+    ['4' => ['customer' => ['number' => '100401']]],
+    'skip',
+    ['4' => ['customer' => '1']]
+);
+$bulkApply = ContactImportSonstigesNumbers::applyConflictActions(
+    $restored['staging'],
+    $bulkSkipOnly,
+    $nextC,
+    $nextS,
+    $findCustomer,
+    $findSupplier
+);
+assertCi4($bulkApply['skipped_rows'] === 1 && $bulkApply['pending'] === 0, 'Bulk Nicht-Importieren nur markierte');
+
 $partial = (string) file_get_contents(DG_ROOT . '/views/partials/contact-import-sonstiges-conflict.php');
 assertCi4(str_contains($partial, 'Nummernkonflikt'), 'UI-Titel');
 assertCi4(str_contains($partial, 'Korrigieren'), 'Aktion Korrigieren');
 assertCi4(!str_contains($partial, 'Neu vergeben'), 'keine Aktion Neu vergeben');
 assertCi4(str_contains($partial, 'Nicht importieren'), 'Aktion Nicht importieren');
 assertCi4(!str_contains($partial, 'Überspringen'), 'kein Label Überspringen');
+assertCi4(str_contains($partial, 'conflict_bulk_action'), 'Bulk-Aktion Feld');
+assertCi4(str_contains($partial, 'conflict_sel['), 'Zeilen-Checkboxen');
+assertCi4(str_contains($partial, 'data-conflict-select-all'), 'Alle-markieren Checkbox');
+assertCi4(str_contains($partial, 'Auf markierte anwenden'), 'Bulk-Submit');
 assertCi4(str_contains($partial, 'Belegt durch'), 'Spalte Belegt durch');
 assertCi4(str_contains($partial, 'suggested_number'), 'UI nutzt Vorschlagsfeld');
 assertCi4(str_contains($partial, 'freier Vorschlag'), 'UI-Hinweis freier Vorschlag');
@@ -247,6 +283,8 @@ assertCi4(str_contains($kontakte, 'contact-import-sonstiges-skipped'), 'kontakte
 
 $index = (string) file_get_contents(DG_ROOT . '/index.php');
 assertCi4(str_contains($index, 'contact_import_sonstiges_conflict_resolve'), 'index POST Konflikt');
+assertCi4(str_contains($index, 'conflict_bulk_action'), 'index liest Bulk-Aktion');
+assertCi4(str_contains($index, 'conflict_sel'), 'index liest Markierung');
 assertCi4(str_contains($index, 'contact_import_sonstiges_skip_restore'), 'index POST Skip-Restore');
 assertCi4(str_contains($index, 'conflictReviewRows'), 'index lädt Konflikte');
 assertCi4(str_contains($index, 'skippedReviewRows'), 'index lädt Skipped');

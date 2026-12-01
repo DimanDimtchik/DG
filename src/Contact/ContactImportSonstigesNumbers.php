@@ -1057,16 +1057,79 @@ final class ContactImportSonstigesNumbers
     }
 
     /**
+     * Massenbearbeitung à la WP: eine Aktion auf markierte Konfliktzeilen.
+     * Nicht markierte Zeilen bleiben unverändert in der Liste.
+     *
+     * @param array<string, mixed> $conflictFields conflict[row][kind][number]
+     * @param array<string, mixed> $selected conflict_sel[row][kind] = 1
+     * @return array<string, mixed> conflict[row][kind][action|number] für applyConflictActions
+     */
+    public static function expandConflictBulkPost(
+        array $conflictFields,
+        string $bulkAction,
+        array $selected
+    ): array {
+        $action = strtolower(trim($bulkAction));
+        if ($action !== 'correct' && $action !== 'skip') {
+            return [];
+        }
+        $out = [];
+        foreach ($selected as $rowKey => $kinds) {
+            if (!is_array($kinds)) {
+                continue;
+            }
+            $row = max(0, (int) $rowKey);
+            if ($row < 1) {
+                continue;
+            }
+            foreach ($kinds as $kind => $raw) {
+                if ($kind !== 'customer' && $kind !== 'supplier') {
+                    continue;
+                }
+                if ($raw === '' || $raw === null || $raw === false || $raw === '0') {
+                    continue;
+                }
+                $number = '';
+                if (isset($conflictFields[$rowKey]) && is_array($conflictFields[$rowKey])) {
+                    $kindFields = $conflictFields[$rowKey][$kind] ?? null;
+                    if (is_array($kindFields)) {
+                        $number = trim((string) ($kindFields['number'] ?? ''));
+                    }
+                } elseif (isset($conflictFields[(string) $row]) && is_array($conflictFields[(string) $row])) {
+                    $kindFields = $conflictFields[(string) $row][$kind] ?? null;
+                    if (is_array($kindFields)) {
+                        $number = trim((string) ($kindFields['number'] ?? ''));
+                    }
+                }
+                $out[(string) $row][$kind] = [
+                    'action' => $action,
+                    'number' => $number,
+                ];
+            }
+        }
+
+        return $out;
+    }
+
+    /**
      * Session-Wrapper CI4.
      *
-     * @param array<string, mixed> $posted
+     * @param array<string, mixed> $posted conflict[row][kind][…] oder Rohfelder vor Bulk-Expand
+     * @param string|null $bulkAction correct|skip
+     * @param array<string, mixed> $selected conflict_sel[row][kind]
      * @return array{resolved: int, pending: int, skipped_rows: int, errors: list<string>}|null
      */
-    public static function resolveConflictsFromPost(array $posted): ?array
-    {
+    public static function resolveConflictsFromPost(
+        array $posted,
+        ?string $bulkAction = null,
+        array $selected = []
+    ): ?array {
         $staging = self::getStaging();
         if ($staging === null) {
             return null;
+        }
+        if ($bulkAction !== null && trim($bulkAction) !== '') {
+            $posted = self::expandConflictBulkPost($posted, $bulkAction, $selected);
         }
         $customerDoc = Database::isConfigured()
             ? NumberRangeSettings::document('customer')

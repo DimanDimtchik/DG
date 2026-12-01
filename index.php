@@ -5513,7 +5513,9 @@ switch ($path) {
                 exit;
             }
             $posted = is_array($_POST['conflict'] ?? null) ? $_POST['conflict'] : [];
-            $result = ContactImportSonstigesNumbers::resolveConflictsFromPost($posted);
+            $bulkAction = trim((string) ($_POST['conflict_bulk_action'] ?? ''));
+            $selected = is_array($_POST['conflict_sel'] ?? null) ? $_POST['conflict_sel'] : [];
+            $result = ContactImportSonstigesNumbers::resolveConflictsFromPost($posted, $bulkAction, $selected);
             if ($result === null) {
                 Flash::set('warning', 'Keine offenen Import-Vorschläge vorhanden.');
             } else {
@@ -5521,8 +5523,10 @@ switch ($path) {
                 if ($errors !== []) {
                     $_SESSION['dg_contact_import_errors'] = array_slice($errors, 0, 40);
                     Flash::set('warning', 'Einige Korrekturen ungültig — bitte Hinweise prüfen.');
-                } elseif ($result['resolved'] < 1 && $result['skipped_rows'] < 1) {
-                    Flash::set('warning', 'Bitte für Konflikte eine Aktion wählen.');
+                } elseif ($bulkAction === '') {
+                    Flash::set('warning', 'Bitte eine Aktion für die markierten Zeilen wählen.');
+                } elseif ($selected === [] || ($result['resolved'] < 1 && $result['skipped_rows'] < 1)) {
+                    Flash::set('warning', 'Bitte mindestens eine Zeile markieren und eine Aktion wählen.');
                 } elseif ($result['pending'] > 0) {
                     Flash::set(
                         'success',
