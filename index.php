@@ -5527,24 +5527,56 @@ switch ($path) {
                     Flash::set(
                         'success',
                         'Konflikte bearbeitet'
-                        . ($result['skipped_rows'] > 0 ? (', ' . $result['skipped_rows'] . ' Zeile(n) übersprungen') : '')
+                        . ($result['skipped_rows'] > 0 ? (', ' . $result['skipped_rows'] . ' Zeile(n) nicht importiert') : '')
                         . '. Es bleiben noch offene Konflikte.'
                     );
                 } elseif (ContactImportSonstigesNumbers::isReadyToCommit()) {
                     Flash::set(
                         'success',
                         'Nummernkonflikte erledigt'
-                        . ($result['skipped_rows'] > 0 ? (', ' . $result['skipped_rows'] . ' Zeile(n) übersprungen') : '')
+                        . ($result['skipped_rows'] > 0 ? (', ' . $result['skipped_rows'] . ' Zeile(n) nicht importiert') : '')
                         . '. Import kann gespeichert werden.'
                     );
                 } else {
                     Flash::set(
                         'success',
                         'Nummernkonflikte erledigt'
-                        . ($result['skipped_rows'] > 0 ? (', ' . $result['skipped_rows'] . ' Zeile(n) übersprungen') : '')
+                        . ($result['skipped_rows'] > 0 ? (', ' . $result['skipped_rows'] . ' Zeile(n) nicht importiert') : '')
                         . '. Weitere Prüflisten folgen.'
                     );
                 }
+            }
+            header('Location: /app?page=kontakte', true, 302);
+            exit;
+        }
+
+        // POST: Sonstiges-Import — ausgelassene Zeilen wieder aufnehmen
+        if ($page === 'kontakte' && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_import_sonstiges_skip_restore'])) {
+            if (!MenuRegistry::canAccess($user, 'kontakte')) {
+                header('Location: /app', true, 302);
+                exit;
+            }
+            if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            if (!ContactFileImportService::isAllowed($user)) {
+                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            $posted = is_array($_POST['skipped_row'] ?? null) ? $_POST['skipped_row'] : [];
+            $result = ContactImportSonstigesNumbers::restoreSkippedFromPost($posted);
+            if ($result === null) {
+                Flash::set('warning', 'Keine offenen Import-Vorschläge vorhanden.');
+            } elseif ($result['restored'] < 1) {
+                Flash::set('warning', 'Keine ausgelassene Zeile markiert.');
+            } else {
+                Flash::set(
+                    'success',
+                    $result['restored'] . ' Zeile(n) wieder aufgenommen — bitte Prüflisten prüfen.'
+                );
             }
             header('Location: /app?page=kontakte', true, 302);
             exit;
@@ -10359,6 +10391,7 @@ switch ($path) {
                 $contactImportSonstigesRemaps = ContactImportSonstigesNumbers::remapReviewRows();
                 $contactImportSonstigesConflicts = ContactImportSonstigesNumbers::conflictReviewRows();
                 $contactImportSonstigesStaffSuspects = ContactImportSonstigesNumbers::staffSuspectReviewRows();
+                $contactImportSonstigesSkipped = ContactImportSonstigesNumbers::skippedReviewRows();
                 $contactImportSonstigesReady = ContactImportSonstigesNumbers::isReadyToCommit();
                 $contactImportSonstigesReadyCount = count(ContactImportSonstigesNumbers::committableProposals());
                 $contentTemplate = 'modules/kontakte';
@@ -12861,6 +12894,7 @@ switch ($path) {
         $contactImportSonstigesRemaps = $contactImportSonstigesRemaps ?? [];
         $contactImportSonstigesConflicts = $contactImportSonstigesConflicts ?? [];
         $contactImportSonstigesStaffSuspects = $contactImportSonstigesStaffSuspects ?? [];
+        $contactImportSonstigesSkipped = $contactImportSonstigesSkipped ?? [];
         $contactImportSonstigesReady = $contactImportSonstigesReady ?? false;
         $contactImportSonstigesReadyCount = $contactImportSonstigesReadyCount ?? 0;
         $recipeList = $recipeList ?? [];
@@ -13517,6 +13551,7 @@ switch ($path) {
             'contactImportSonstigesRemaps',
             'contactImportSonstigesConflicts',
             'contactImportSonstigesStaffSuspects',
+            'contactImportSonstigesSkipped',
             'contactImportSonstigesReady',
             'contactImportSonstigesReadyCount',
             'recipeList',

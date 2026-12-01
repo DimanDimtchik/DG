@@ -199,8 +199,8 @@ $afterSkip = ContactImportSonstigesNumbers::applyConflictActions(
     $findCustomer,
     $findSupplier
 );
-assertCi4($afterSkip['pending'] === 0, 'nach Überspringen keine Konflikte');
-assertCi4($afterSkip['skipped_rows'] === 1, 'eine Zeile übersprungen');
+assertCi4($afterSkip['pending'] === 0, 'nach Nicht-Importieren keine Konflikte');
+assertCi4($afterSkip['skipped_rows'] === 1, 'eine Zeile nicht importiert');
 $p4 = null;
 foreach ($afterSkip['staging']['proposals'] as $p) {
     if ((int) ($p['row'] ?? 0) === 4) {
@@ -210,11 +210,23 @@ foreach ($afterSkip['staging']['proposals'] as $p) {
 }
 assertCi4(!empty($p4['skipped']), 'Proposal Zeile 4 als skipped');
 
+$skippedList = ContactImportSonstigesNumbers::skippedReviewRows($afterSkip['staging']);
+assertCi4(count($skippedList) === 1 && (int) $skippedList[0]['row'] === 4, 'Skipped-Liste Zeile 4');
+
+$restored = ContactImportSonstigesNumbers::restoreSkippedRows($afterSkip['staging'], [4]);
+assertCi4($restored['restored'] === 1, 'Zeile 4 wieder aufgenommen');
+assertCi4(ContactImportSonstigesNumbers::skippedReviewRows($restored['staging']) === [], 'Skipped-Liste leer');
+assertCi4(
+    count(ContactImportSonstigesNumbers::conflictReviewRows($restored['staging'], $findCustomer, $findSupplier)) === 1,
+    'Konflikt Zeile 4 wieder offen'
+);
+
 $partial = (string) file_get_contents(DG_ROOT . '/views/partials/contact-import-sonstiges-conflict.php');
 assertCi4(str_contains($partial, 'Nummernkonflikt'), 'UI-Titel');
 assertCi4(str_contains($partial, 'Korrigieren'), 'Aktion Korrigieren');
 assertCi4(!str_contains($partial, 'Neu vergeben'), 'keine Aktion Neu vergeben');
-assertCi4(str_contains($partial, 'Überspringen'), 'Aktion Überspringen');
+assertCi4(str_contains($partial, 'Nicht importieren'), 'Aktion Nicht importieren');
+assertCi4(!str_contains($partial, 'Überspringen'), 'kein Label Überspringen');
 assertCi4(str_contains($partial, 'Belegt durch'), 'Spalte Belegt durch');
 assertCi4(str_contains($partial, 'suggested_number'), 'UI nutzt Vorschlagsfeld');
 assertCi4(str_contains($partial, 'freier Vorschlag'), 'UI-Hinweis freier Vorschlag');
@@ -222,12 +234,22 @@ assertCi4(str_contains($partial, 'dg-form-actions'), 'Submit in form-actions');
 assertCi4(str_contains($partial, 'contact_import_sonstiges_conflict_resolve'), 'POST-Action');
 assertCi4(!str_contains($partial, 'CI4'), 'kein Plan-Code in UI');
 
+$skippedPartial = (string) file_get_contents(DG_ROOT . '/views/partials/contact-import-sonstiges-skipped.php');
+assertCi4(str_contains($skippedPartial, 'Nicht importiert'), 'Skipped-UI-Titel');
+assertCi4(str_contains($skippedPartial, 'Wieder aufnehmen'), 'Skipped-UI Wieder aufnehmen');
+assertCi4(str_contains($skippedPartial, 'contact_import_sonstiges_skip_restore'), 'Skipped POST');
+assertCi4(str_contains($skippedPartial, 'dg-form-actions'), 'Skipped form-actions');
+assertCi4(!preg_match('/\bCI[0-9]\b/', $skippedPartial), 'Skipped ohne Plan-Code');
+
 $kontakte = (string) file_get_contents(DG_ROOT . '/views/modules/kontakte.php');
 assertCi4(str_contains($kontakte, 'contact-import-sonstiges-conflict'), 'kontakte bindet Conflict-Partial');
+assertCi4(str_contains($kontakte, 'contact-import-sonstiges-skipped'), 'kontakte bindet Skipped-Partial');
 
 $index = (string) file_get_contents(DG_ROOT . '/index.php');
 assertCi4(str_contains($index, 'contact_import_sonstiges_conflict_resolve'), 'index POST Konflikt');
+assertCi4(str_contains($index, 'contact_import_sonstiges_skip_restore'), 'index POST Skip-Restore');
 assertCi4(str_contains($index, 'conflictReviewRows'), 'index lädt Konflikte');
+assertCi4(str_contains($index, 'skippedReviewRows'), 'index lädt Skipped');
 
 $crm = (string) file_get_contents(DG_ROOT . '/src/Contact/ContactFileImportService.php');
 assertCi4(str_contains($crm, 'attachConflicts'), 'CRM hängt Konflikte an Staging');

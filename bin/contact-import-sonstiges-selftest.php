@@ -302,6 +302,7 @@ assertCi6(count($happyStaging['proposals']) === 1, 'Happy-Path: ein Kontakt-Vors
 $partials = [
     'views/partials/contact-import-sonstiges-remap.php',
     'views/partials/contact-import-sonstiges-conflict.php',
+    'views/partials/contact-import-sonstiges-skipped.php',
     'views/partials/contact-import-sonstiges-staff.php',
     'views/partials/contact-import-sonstiges-commit.php',
 ];

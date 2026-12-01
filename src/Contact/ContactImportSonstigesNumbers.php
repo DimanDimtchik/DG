@@ -890,7 +890,7 @@ final class ContactImportSonstigesNumbers
 
     /**
      * CI4: Konflikt-Aktionen anwenden (kein ContactRepository::save).
-     * Nur Korrigieren (Feld „Neue Nummer“) oder Zeile überspringen.
+     * Nur Korrigieren (Feld „Neue Nummer“) oder Zeile nicht importieren.
      *
      * @param array<string, mixed> $staging
      * @param array<string, mixed> $posted conflict[row][kind][action|number]
@@ -1132,6 +1132,105 @@ final class ContactImportSonstigesNumbers
             'skipped_rows' => $result['skipped_rows'],
             'errors' => $result['errors'] ?? [],
         ];
+    }
+
+    /**
+     * Aus dem Import ausgelassene Zeilen (Aktion „Nicht importieren“).
+     *
+     * @param array<string, mixed>|null $staging
+     * @return list<array{
+     *   row: int,
+     *   display_name: string,
+     *   customer_number: string,
+     *   supplier_number: string
+     * }>
+     */
+    public static function skippedReviewRows(?array $staging = null): array
+    {
+        $staging ??= self::getStaging();
+        if ($staging === null) {
+            return [];
+        }
+        $rows = [];
+        foreach ($staging['proposals'] ?? [] as $proposal) {
+            if (!is_array($proposal) || empty($proposal['skipped'])) {
+                continue;
+            }
+            $row = max(0, (int) ($proposal['row'] ?? 0));
+            if ($row < 1) {
+                continue;
+            }
+            $payload = is_array($proposal['payload'] ?? null) ? $proposal['payload'] : [];
+            $rows[] = [
+                'row' => $row,
+                'display_name' => trim((string) ($proposal['display_name'] ?? $payload['display_name'] ?? '')),
+                'customer_number' => trim((string) ($payload['customer_number'] ?? '')),
+                'supplier_number' => trim((string) ($payload['supplier_number'] ?? '')),
+            ];
+        }
+        usort($rows, static fn (array $a, array $b): int => $a['row'] <=> $b['row']);
+
+        return $rows;
+    }
+
+    /**
+     * @param array<string, mixed> $staging
+     * @param list<int>|array<int|string, mixed> $rows
+     * @return array{staging: array<string, mixed>, restored: int}
+     */
+    public static function restoreSkippedRows(array $staging, array $rows): array
+    {
+        $want = [];
+        foreach ($rows as $raw) {
+            $row = max(0, (int) $raw);
+            if ($row > 0) {
+                $want[$row] = true;
+            }
+        }
+        if ($want === []) {
+            return ['staging' => $staging, 'restored' => 0];
+        }
+        $proposals = is_array($staging['proposals'] ?? null) ? $staging['proposals'] : [];
+        $restored = 0;
+        foreach ($proposals as $idx => $proposal) {
+            if (!is_array($proposal) || empty($proposal['skipped'])) {
+                continue;
+            }
+            $row = max(0, (int) ($proposal['row'] ?? 0));
+            if ($row < 1 || !isset($want[$row])) {
+                continue;
+            }
+            unset($proposal['skipped']);
+            $proposals[$idx] = $proposal;
+            $restored++;
+        }
+        $staging['proposals'] = $proposals;
+        $staging = self::attachConflicts($staging);
+
+        return ['staging' => $staging, 'restored' => $restored];
+    }
+
+    /**
+     * @param array<string|int, mixed> $posted skipped_row[row] = 1
+     * @return array{restored: int}|null
+     */
+    public static function restoreSkippedFromPost(array $posted): ?array
+    {
+        $staging = self::getStaging();
+        if ($staging === null) {
+            return null;
+        }
+        $rows = [];
+        foreach ($posted as $rowKey => $raw) {
+            if ($raw === '' || $raw === null || $raw === false || $raw === '0') {
+                continue;
+            }
+            $rows[] = (int) $rowKey;
+        }
+        $result = self::restoreSkippedRows($staging, $rows);
+        self::storeStaging($result['staging']);
+
+        return ['restored' => $result['restored']];
     }
 
     /**

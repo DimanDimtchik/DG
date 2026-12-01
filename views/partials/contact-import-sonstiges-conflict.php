@@ -17,7 +17,8 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
   <h2 class="dg-subsection-title">Nummernkonflikt</h2>
   <p class="dg-muted">
     Diese Nummern sind bereits vergeben. Unter „Neue Nummer“ steht ein freier Vorschlag aus dem Nummernkreis.
-    Vorschlag prüfen oder ändern, dann korrigieren — oder die Zeile überspringen. Kein stilles Überschreiben.
+    Aktion wählen: korrigieren — oder „Nicht importieren“ (Zeile entfällt, erscheint unter „Nicht importiert“ und kann zurückgeholt werden).
+    Ohne Aktion bleibt die Zeile in dieser Liste. Kein stilles Überschreiben.
   </p>
   <form method="post" action="/app?page=kontakte" class="dg-form">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -82,7 +83,7 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
                   <select name="conflict[<?= $rowNum ?>][<?= View::escape($kind) ?>][action]">
                     <option value="">— bitte wählen —</option>
                     <option value="correct">Korrigieren</option>
-                    <option value="skip">Überspringen</option>
+                    <option value="skip">Nicht importieren</option>
                   </select>
                 </label>
               </td>
