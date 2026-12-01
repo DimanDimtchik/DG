@@ -12839,6 +12839,11 @@ switch ($path) {
         $timePayrollAutoDownload = $timePayrollAutoDownload ?? false;
         $timeHoursImportErrors = $timeHoursImportErrors ?? [];
         $contactImportErrors = $contactImportErrors ?? [];
+        $contactImportSonstigesRemaps = $contactImportSonstigesRemaps ?? [];
+        $contactImportSonstigesConflicts = $contactImportSonstigesConflicts ?? [];
+        $contactImportSonstigesStaffSuspects = $contactImportSonstigesStaffSuspects ?? [];
+        $contactImportSonstigesReady = $contactImportSonstigesReady ?? false;
+        $contactImportSonstigesReadyCount = $contactImportSonstigesReadyCount ?? 0;
         $recipeList = $recipeList ?? [];
         $recipeForm = $recipeForm ?? null;
         $recipeId = $recipeId ?? null;
@@ -13490,6 +13495,11 @@ switch ($path) {
             'timePayrollAutoDownload',
             'timeHoursImportErrors',
             'contactImportErrors',
+            'contactImportSonstigesRemaps',
+            'contactImportSonstigesConflicts',
+            'contactImportSonstigesStaffSuspects',
+            'contactImportSonstigesReady',
+            'contactImportSonstigesReadyCount',
             'recipeList',
             'recipeForm',
             'recipeId',

@@ -397,7 +397,7 @@ final class InstallContactImporter
                 $remapCount += count($proposal['remaps'] ?? []);
             }
             $message = sprintf(
-                'Sonstiges: %d Kontakt-Vorschläge vorbereitet (noch nicht gespeichert)%s.',
+                'Sonstiges: %d Kontakt-Vorschläge vorbereitet%s.',
                 count($sonstigesProposals),
                 $remapCount > 0 ? (', ' . $remapCount . ' Nummern-Anpassungen') : ''
             );
