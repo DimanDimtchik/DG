@@ -115,6 +115,7 @@ $filterUrl = static function (string $role) use ($baseUrl, $search, $perPageKey)
           <span>Datei</span>
           <input type="file" name="contact_import_file" accept="<?= View::escape($tabularAccept) ?>" required>
         </label>
+        <p class="dg-field-hint">Excel (.xlsx) oder CSV. Am Handy: Dateien/Downloads wählen — nicht die Galerie. Wenn die Datei grau ist: erneut versuchen nach dem Update oder Dateiname auf .csv prüfen.</p>
         <label class="dg-contact-import__file">
           <span>Standard-Rolle / Modus (wenn Spalte Rolle leer)</span>
           <select name="default_role">
