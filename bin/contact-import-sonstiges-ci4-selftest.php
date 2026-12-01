@@ -92,6 +92,20 @@ $staging = [
     'conflicts' => $conflicts,
 ];
 
+$review = ContactImportSonstigesNumbers::conflictReviewRows($staging, $findCustomer, $findSupplier);
+assertCi4(count($review) === 3, 'Review-Zeilen = Konflikte');
+$seenSuggestions = [];
+foreach ($review as $row) {
+    $kind = (string) ($row['kind'] ?? 'customer');
+    $conflictNr = (string) ($row['number'] ?? '');
+    $suggested = (string) ($row['suggested_number'] ?? '');
+    $uniq = $kind . ':' . $suggested;
+    assertCi4($suggested !== '', 'Vorschlag gesetzt für ' . ($row['key'] ?? ''));
+    assertCi4($suggested !== $conflictNr, 'Vorschlag ≠ Konfliktnummer (' . $conflictNr . ')');
+    assertCi4(!isset($seenSuggestions[$uniq]), 'Vorschläge je Art eindeutig: ' . $uniq);
+    $seenSuggestions[$uniq] = true;
+}
+
 $custSeq = 100300;
 $suppSeq = 70100;
 $nextC = static function () use (&$custSeq): string {
@@ -168,6 +182,8 @@ assertCi4(str_contains($partial, 'Korrigieren'), 'Aktion Korrigieren');
 assertCi4(str_contains($partial, 'Neu vergeben'), 'Aktion Neu vergeben');
 assertCi4(str_contains($partial, 'Zeile überspringen'), 'Aktion Überspringen');
 assertCi4(str_contains($partial, 'Belegt durch'), 'Spalte Belegt durch');
+assertCi4(str_contains($partial, 'suggested_number'), 'UI nutzt Vorschlagsfeld');
+assertCi4(str_contains($partial, 'freier Vorschlag'), 'UI-Hinweis freier Vorschlag');
 assertCi4(str_contains($partial, 'dg-form-actions'), 'Submit in form-actions');
 assertCi4(str_contains($partial, 'contact_import_sonstiges_conflict_resolve'), 'POST-Action');
 assertCi4(!str_contains($partial, 'CI4'), 'kein Plan-Code in UI');

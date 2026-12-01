@@ -613,13 +613,18 @@ final class ContactImportSonstigesNumbers
     }
 
     /**
-     * Offene Konflikte für die Review-UI.
+     * Offene Konflikte für die Review-UI (inkl. freiem Nummernkreis-Vorschlag).
      *
      * @param array<string, mixed>|null $staging
+     * @param callable(string): (?array{id: int, label: string})|null $findCustomerOwner
+     * @param callable(string): (?array{id: int, label: string})|null $findSupplierOwner
      * @return list<array<string, mixed>>
      */
-    public static function conflictReviewRows(?array $staging = null): array
-    {
+    public static function conflictReviewRows(
+        ?array $staging = null,
+        ?callable $findCustomerOwner = null,
+        ?callable $findSupplierOwner = null
+    ): array {
         $staging ??= self::getStaging();
         if ($staging === null) {
             return [];
@@ -632,7 +637,114 @@ final class ContactImportSonstigesNumbers
             $out[] = $conflict;
         }
 
-        return $out;
+        return self::withSuggestedFreeNumbers(
+            $out,
+            $staging,
+            $findCustomerOwner,
+            $findSupplierOwner
+        );
+    }
+
+    /**
+     * Pro Konflikt eine freie Nummer aus dem Instanz-Nummernkreis vorschlagen
+     * (nicht die Konfliktnummer wiederholen; Vorschläge untereinander eindeutig).
+     *
+     * @param list<array<string, mixed>> $conflicts
+     * @param array<string, mixed> $staging
+     * @param callable(string): (?array{id: int, label: string})|null $findCustomerOwner
+     * @param callable(string): (?array{id: int, label: string})|null $findSupplierOwner
+     * @return list<array<string, mixed>>
+     */
+    public static function withSuggestedFreeNumbers(
+        array $conflicts,
+        array $staging,
+        ?callable $findCustomerOwner = null,
+        ?callable $findSupplierOwner = null
+    ): array {
+        if ($conflicts === []) {
+            return [];
+        }
+
+        $findCustomerOwner ??= [self::class, 'findCustomerOwner'];
+        $findSupplierOwner ??= [self::class, 'findSupplierOwner'];
+
+        // document() inkl. DATEV-Startwerte auch ohne DB — nicht nacktes documentDefaults().
+        $customerDoc = NumberRangeSettings::document('customer');
+        $supplierDoc = NumberRangeSettings::document('supplier');
+        $custAlloc = self::makeAllocator($customerDoc);
+        $suppAlloc = self::makeAllocator($supplierDoc);
+
+        /** @var array<string, true> $usedCustomer */
+        $usedCustomer = [];
+        /** @var array<string, true> $usedSupplier */
+        $usedSupplier = [];
+        foreach ($staging['proposals'] ?? [] as $proposal) {
+            if (!is_array($proposal) || !empty($proposal['skipped'])) {
+                continue;
+            }
+            $payload = is_array($proposal['payload'] ?? null) ? $proposal['payload'] : [];
+            $c = trim((string) ($payload['customer_number'] ?? ''));
+            $s = trim((string) ($payload['supplier_number'] ?? ''));
+            if ($c !== '') {
+                $usedCustomer[$c] = true;
+            }
+            if ($s !== '') {
+                $usedSupplier[$s] = true;
+            }
+        }
+
+        $nextFree = static function (
+            string $kind,
+            callable $allocatorNext,
+            callable $finder,
+            array &$used
+        ): string {
+            for ($i = 0; $i < 80; $i++) {
+                $candidate = trim((string) $allocatorNext());
+                if ($candidate === '') {
+                    continue;
+                }
+                if (isset($used[$candidate])) {
+                    continue;
+                }
+                $owner = $finder($candidate);
+                if (is_array($owner) && (int) ($owner['id'] ?? 0) > 0) {
+                    $used[$candidate] = true;
+                    continue;
+                }
+                $used[$candidate] = true;
+
+                return $candidate;
+            }
+
+            return '';
+        };
+
+        foreach ($conflicts as $idx => $conflict) {
+            if (!is_array($conflict)) {
+                continue;
+            }
+            $kind = (string) ($conflict['kind'] ?? '');
+            $conflictNumber = trim((string) ($conflict['number'] ?? ''));
+            if ($kind === 'supplier') {
+                $suggested = $nextFree('supplier', $suppAlloc['next'], $findSupplierOwner, $usedSupplier);
+            } else {
+                $suggested = $nextFree('customer', $custAlloc['next'], $findCustomerOwner, $usedCustomer);
+            }
+            // Nie die Konfliktnummer als „Vorschlag“ stehen lassen.
+            if ($suggested === '' || $suggested === $conflictNumber) {
+                $suggested = $kind === 'supplier'
+                    ? $nextFree('supplier', $suppAlloc['next'], $findSupplierOwner, $usedSupplier)
+                    : $nextFree('customer', $custAlloc['next'], $findCustomerOwner, $usedCustomer);
+            }
+            if ($suggested === $conflictNumber) {
+                $suggested = '';
+            }
+            $conflict['suggested_number'] = $suggested;
+            $conflicts[$idx] = $conflict;
+        }
+
+        return $conflicts;
     }
 
     /**

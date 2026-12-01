@@ -16,8 +16,8 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
 <section class="dg-panel dg-panel--warning dg-mb-4 dg-stack">
   <h2 class="dg-subsection-title">Nummernkonflikt</h2>
   <p class="dg-muted">
-    Diese Nummern sind bereits vergeben. Treffer prüfen und korrigieren, neu vergeben oder die Zeile überspringen.
-    Kein stilles Überschreiben. Noch nicht gespeichert.
+    Diese Nummern sind bereits vergeben. Unter „Neue Nummer“ steht ein freier Vorschlag aus dem Nummernkreis dieser Instanz.
+    Treffer prüfen und korrigieren, neu vergeben oder die Zeile überspringen. Kein stilles Überschreiben.
   </p>
   <form method="post" action="/app?page=kontakte" class="dg-form">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -42,6 +42,10 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
               $kind = (string) ($conflict['kind'] ?? '');
               $kindLabel = $kind === 'supplier' ? 'Lieferantennummer' : 'Kundennummer';
               $number = (string) ($conflict['number'] ?? '');
+              $suggested = trim((string) ($conflict['suggested_number'] ?? ''));
+              if ($suggested === '' || $suggested === $number) {
+                  $suggested = '';
+              }
               $ownerLabel = (string) ($conflict['owner_label'] ?? '');
               $ownerId = (int) ($conflict['owner_id'] ?? 0);
               $ownerImportRow = $conflict['owner_import_row'] ?? null;
@@ -65,9 +69,10 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
                   <input
                     type="text"
                     name="conflict[<?= $rowNum ?>][<?= View::escape($kind) ?>][number]"
-                    value="<?= View::escape($number) ?>"
+                    value="<?= View::escape($suggested) ?>"
                     class="dg-input dg-input--mid"
                     autocomplete="off"
+                    placeholder="freier Vorschlag"
                   >
                 </label>
               </td>
