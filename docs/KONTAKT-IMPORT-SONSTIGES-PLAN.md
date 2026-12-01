@@ -135,9 +135,9 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| CI4a | UI: Nummer schon vergeben → Treffer-Kontakt zeigen; Aktionen Korrigieren / Neu vergeben / Zeile überspringen | 🟡 | [x] 2026-12-01 |
+| CI4a | UI: Nummer schon vergeben → Treffer-Kontakt zeigen; Aktionen **Korrigieren** / **Überspringen** (kein „Neu vergeben“) | 🟡 | [x] 2026-12-01 |
 
-**CI4-Notiz:** Partial `views/partials/contact-import-sonstiges-conflict.php` · `buildConflicts` / `applyConflictActions` · POST `contact_import_sonstiges_conflict_resolve` · nach Remap-Accept Konflikte neu berechnet · Selftest `bin/contact-import-sonstiges-ci4-selftest.php`. Noch kein finales Speichern.
+**CI4-Notiz:** Partial `views/partials/contact-import-sonstiges-conflict.php` · `buildConflicts` / `applyConflictActions` · POST `contact_import_sonstiges_conflict_resolve` · Validierung Neu-Nummer: nicht Alt, im Kreis, frei in Datei/DB, max. 50 Zeichen · `ensureFormatRemaps` auch für konfliktfreie Zeilen · Selftest `bin/contact-import-sonstiges-ci4-selftest.php`.
 
 ---
 

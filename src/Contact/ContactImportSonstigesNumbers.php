@@ -355,8 +355,26 @@ final class ContactImportSonstigesNumbers
      * @param array<string|int, mixed> $postedRows remap_row[Zeile][accept|customer_neu|supplier_neu]
      * @return array{staging: array<string, mixed>, accepted: int, pending: int}
      */
-    public static function applyRemapAccept(array $staging, array $postedRows): array
-    {
+    /**
+     * @param array<string, mixed>|null $customerDocument null = Instanz-Nummernkreis
+     * @param array<string, mixed>|null $supplierDocument null = Instanz-Nummernkreis
+     * @param callable(string): (?array{id: int, label: string})|null $findCustomerOwner
+     * @param callable(string): (?array{id: int, label: string})|null $findSupplierOwner
+     * @return array{staging: array<string, mixed>, accepted: int, pending: int, errors: list<string>}
+     */
+    public static function applyRemapAccept(
+        array $staging,
+        array $postedRows,
+        ?array $customerDocument = null,
+        ?array $supplierDocument = null,
+        ?callable $findCustomerOwner = null,
+        ?callable $findSupplierOwner = null
+    ): array {
+        $customerDocument ??= NumberRangeSettings::document('customer');
+        $supplierDocument ??= NumberRangeSettings::document('supplier');
+        $findCustomerOwner ??= [self::class, 'findCustomerOwner'];
+        $findSupplierOwner ??= [self::class, 'findSupplierOwner'];
+
         $acceptedKeys = [];
         foreach ($postedRows as $rowKey => $raw) {
             if (!is_array($raw)) {
@@ -375,6 +393,27 @@ final class ContactImportSonstigesNumbers
         $remaps = is_array($staging['remaps'] ?? null) ? $staging['remaps'] : [];
         $proposals = is_array($staging['proposals'] ?? null) ? $staging['proposals'] : [];
         $accepted = 0;
+        $errors = [];
+
+        /** @var array<string, int> $usedCustomer */
+        $usedCustomer = [];
+        /** @var array<string, int> $usedSupplier */
+        $usedSupplier = [];
+        foreach ($proposals as $proposal) {
+            if (!is_array($proposal) || !empty($proposal['skipped'])) {
+                continue;
+            }
+            $row = max(0, (int) ($proposal['row'] ?? 0));
+            $payload = is_array($proposal['payload'] ?? null) ? $proposal['payload'] : [];
+            $c = trim((string) ($payload['customer_number'] ?? ''));
+            $s = trim((string) ($payload['supplier_number'] ?? ''));
+            if ($c !== '' && $row > 0) {
+                $usedCustomer[$c] = $row;
+            }
+            if ($s !== '' && $row > 0) {
+                $usedSupplier[$s] = $row;
+            }
+        }
 
         foreach ($remaps as $idx => $remap) {
             if (!is_array($remap) || !empty($remap['accepted'])) {
@@ -391,12 +430,54 @@ final class ContactImportSonstigesNumbers
             if ($neuOverride !== '') {
                 $remap['neu'] = $neuOverride;
             }
+            $field = $kind === 'customer' ? 'customer_number' : 'supplier_number';
+            $neu = trim((string) ($remap['neu'] ?? ''));
+            $alt = trim((string) ($remap['alt'] ?? ''));
+            $existingId = null;
+            foreach ($proposals as $proposal) {
+                if (!is_array($proposal) || (int) ($proposal['row'] ?? 0) !== $row) {
+                    continue;
+                }
+                $existingId = isset($proposal['existing_id']) && $proposal['existing_id'] !== null
+                    ? (int) $proposal['existing_id']
+                    : null;
+                break;
+            }
+            $used = $kind === 'customer' ? $usedCustomer : $usedSupplier;
+            // Alte Platzhalter-/Altnummer der Zeile nicht als „fremd belegt“ werten.
+            if ($alt !== '' && ($used[$alt] ?? null) === $row) {
+                unset($used[$alt]);
+            }
+            foreach ($proposals as $proposal) {
+                if (!is_array($proposal) || (int) ($proposal['row'] ?? 0) !== $row || !empty($proposal['skipped'])) {
+                    continue;
+                }
+                $payload = is_array($proposal['payload'] ?? null) ? $proposal['payload'] : [];
+                $current = trim((string) ($payload[$field] ?? ''));
+                if ($current !== '' && ($used[$current] ?? null) === $row) {
+                    unset($used[$current]);
+                }
+                break;
+            }
+            $error = self::numberValidationError(
+                $neu,
+                $kind,
+                $kind === 'customer' ? $customerDocument : $supplierDocument,
+                $alt !== '' ? $alt : null,
+                $kind === 'customer' ? $findCustomerOwner : $findSupplierOwner,
+                $used,
+                $row,
+                $existingId !== null && $existingId > 0 ? $existingId : null
+            );
+            if ($error !== null) {
+                $errors[] = 'Zeile ' . $row . ': ' . $error;
+                continue;
+            }
+
             $remap['accepted'] = true;
             $remaps[$idx] = $remap;
             $accepted++;
 
-            $field = $kind === 'customer' ? 'customer_number' : 'supplier_number';
-            $neu = trim((string) ($remap['neu'] ?? ''));
             if ($neu === '') {
                 continue;
             }
@@ -419,6 +500,11 @@ final class ContactImportSonstigesNumbers
                 }
                 $proposals[$pIdx] = $proposal;
             }
+            if ($kind === 'customer') {
+                $usedCustomer[$neu] = $row;
+            } else {
+                $usedSupplier[$neu] = $row;
+            }
         }
 
         $staging['remaps'] = $remaps;
@@ -434,6 +520,7 @@ final class ContactImportSonstigesNumbers
             'staging' => $staging,
             'accepted' => $accepted,
             'pending' => $pending,
+            'errors' => $errors,
         ];
     }
 
@@ -456,6 +543,7 @@ final class ContactImportSonstigesNumbers
         return [
             'accepted' => $result['accepted'],
             'pending' => $result['pending'],
+            'errors' => $result['errors'] ?? [],
         ];
     }
 
@@ -749,15 +837,68 @@ final class ContactImportSonstigesNumbers
     }
 
     /**
+     * Nummer prüfen: nicht leer, passt zum Nummernkreis, nicht die Altnummer,
+     * nicht schon in DB/Batch belegt (außer eigener Update-Kontakt).
+     *
+     * @param array<string, mixed> $document NumberRangeSettings::document()
+     * @param callable(string): (?array{id: int, label: string})|null $findOwner
+     * @param array<string, int> $usedInBatch Nummer → Import-Zeile
+     */
+    public static function numberValidationError(
+        string $number,
+        string $kind,
+        array $document,
+        ?string $mustNotEqual = null,
+        ?callable $findOwner = null,
+        array $usedInBatch = [],
+        int $currentRow = 0,
+        ?int $existingId = null
+    ): ?string {
+        $number = trim($number);
+        $label = $kind === 'supplier' ? 'Lieferantennummer' : 'Kundennummer';
+        if ($number === '') {
+            return $label . ' fehlt.';
+        }
+        // VARCHAR(50) in contacts — unabhängig vom Kreis, schützt vor Abschneiden.
+        if (function_exists('mb_strlen') ? mb_strlen($number) > 50 : strlen($number) > 50) {
+            return $label . ' ist zu lang (höchstens 50 Zeichen).';
+        }
+        if ($mustNotEqual !== null && $number === trim($mustNotEqual)) {
+            return $label . ' darf nicht die alte Nummer bleiben.';
+        }
+        if (!self::matchesFormat($number, $document)) {
+            return $label . ' passt nicht zum Nummernkreis dieser Instanz.';
+        }
+        $batchRow = $usedInBatch[$number] ?? null;
+        if ($batchRow !== null && (int) $batchRow !== $currentRow) {
+            return $label . ' ist in diesem Import bereits in Zeile ' . (int) $batchRow . ' belegt.';
+        }
+        if ($findOwner !== null) {
+            $owner = $findOwner($number);
+            $ownerId = is_array($owner) ? (int) ($owner['id'] ?? 0) : 0;
+            if ($ownerId > 0 && ($existingId === null || $ownerId !== $existingId)) {
+                $ownerLabel = trim((string) ($owner['label'] ?? ('#' . $ownerId)));
+
+                return $label . ' ist bereits vergeben'
+                    . ($ownerLabel !== '' ? (' (' . $ownerLabel . ')') : '')
+                    . '.';
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * CI4: Konflikt-Aktionen anwenden (kein ContactRepository::save).
+     * Nur Korrigieren (Feld „Neue Nummer“) oder Zeile überspringen.
      *
      * @param array<string, mixed> $staging
      * @param array<string, mixed> $posted conflict[row][kind][action|number]
-     * @param callable(): string $nextCustomer
-     * @param callable(): string $nextSupplier
+     * @param callable(): string $nextCustomer ungenutzt (Signatur stabil)
+     * @param callable(): string $nextSupplier ungenutzt (Signatur stabil)
      * @param callable(string): (?array{id: int, label: string})|null $findCustomerOwner
      * @param callable(string): (?array{id: int, label: string})|null $findSupplierOwner
-     * @return array{staging: array<string, mixed>, resolved: int, pending: int, skipped_rows: int}
+     * @return array{staging: array<string, mixed>, resolved: int, pending: int, skipped_rows: int, errors: list<string>}
      */
     public static function applyConflictActions(
         array $staging,
@@ -767,10 +908,15 @@ final class ContactImportSonstigesNumbers
         ?callable $findCustomerOwner = null,
         ?callable $findSupplierOwner = null
     ): array {
+        $findCustomerOwner ??= [self::class, 'findCustomerOwner'];
+        $findSupplierOwner ??= [self::class, 'findSupplierOwner'];
         $proposals = is_array($staging['proposals'] ?? null) ? $staging['proposals'] : [];
-        $openBefore = count(self::conflictReviewRows($staging));
+        $openBefore = count(self::conflictReviewRows($staging, $findCustomerOwner, $findSupplierOwner));
         $skippedRows = 0;
         $skipRows = [];
+        $errors = [];
+        $customerDoc = NumberRangeSettings::document('customer');
+        $supplierDoc = NumberRangeSettings::document('supplier');
 
         foreach ($posted as $rowKey => $kinds) {
             if (!is_array($kinds)) {
@@ -804,6 +950,26 @@ final class ContactImportSonstigesNumbers
             }
         }
 
+        /** @var array<string, int> $usedCustomer */
+        $usedCustomer = [];
+        /** @var array<string, int> $usedSupplier */
+        $usedSupplier = [];
+        foreach ($proposals as $proposal) {
+            if (!is_array($proposal) || !empty($proposal['skipped'])) {
+                continue;
+            }
+            $row = max(0, (int) ($proposal['row'] ?? 0));
+            $payload = is_array($proposal['payload'] ?? null) ? $proposal['payload'] : [];
+            $c = trim((string) ($payload['customer_number'] ?? ''));
+            $s = trim((string) ($payload['supplier_number'] ?? ''));
+            if ($c !== '' && $row > 0) {
+                $usedCustomer[$c] = $row;
+            }
+            if ($s !== '' && $row > 0) {
+                $usedSupplier[$s] = $row;
+            }
+        }
+
         foreach ($posted as $rowKey => $kinds) {
             if (!is_array($kinds)) {
                 continue;
@@ -817,37 +983,57 @@ final class ContactImportSonstigesNumbers
                     continue;
                 }
                 $action = strtolower(trim((string) ($raw['action'] ?? '')));
-                if ($action !== 'correct' && $action !== 'reallocate') {
+                if ($action !== 'correct') {
                     continue;
                 }
                 $field = $kind === 'customer' ? 'customer_number' : 'supplier_number';
-                $newNumber = '';
-                if ($action === 'correct') {
-                    $newNumber = trim((string) ($raw['number'] ?? ''));
-                    if ($newNumber === '') {
-                        continue;
-                    }
-                } else {
-                    $newNumber = $kind === 'customer' ? trim($nextCustomer()) : trim($nextSupplier());
-                    if ($newNumber === '') {
-                        continue;
-                    }
-                }
+                $newNumber = trim((string) ($raw['number'] ?? ''));
+                $oldNumber = '';
+                $existingId = null;
+                $proposalIdx = null;
                 foreach ($proposals as $pIdx => $proposal) {
                     if (!is_array($proposal) || (int) ($proposal['row'] ?? 0) !== $row || !empty($proposal['skipped'])) {
                         continue;
                     }
                     $payload = is_array($proposal['payload'] ?? null) ? $proposal['payload'] : [];
-                    $payload[$field] = $newNumber;
-                    $proposal['payload'] = $payload;
-                    if ($action === 'reallocate') {
-                        if ($kind === 'customer') {
-                            $proposal['allocated_customer'] = true;
-                        } else {
-                            $proposal['allocated_supplier'] = true;
-                        }
-                    }
-                    $proposals[$pIdx] = $proposal;
+                    $oldNumber = trim((string) ($payload[$field] ?? ''));
+                    $existingId = isset($proposal['existing_id']) && $proposal['existing_id'] !== null
+                        ? (int) $proposal['existing_id']
+                        : null;
+                    $proposalIdx = $pIdx;
+                    break;
+                }
+                if ($proposalIdx === null) {
+                    continue;
+                }
+                $used = $kind === 'customer' ? $usedCustomer : $usedSupplier;
+                // Eigene bisherige Nummer im Batch nicht als „fremd belegt“ werten.
+                if ($oldNumber !== '' && ($used[$oldNumber] ?? null) === $row) {
+                    unset($used[$oldNumber]);
+                }
+                $error = self::numberValidationError(
+                    $newNumber,
+                    $kind,
+                    $kind === 'customer' ? $customerDoc : $supplierDoc,
+                    $oldNumber !== '' ? $oldNumber : null,
+                    $kind === 'customer' ? $findCustomerOwner : $findSupplierOwner,
+                    $used,
+                    $row,
+                    $existingId !== null && $existingId > 0 ? $existingId : null
+                );
+                if ($error !== null) {
+                    $errors[] = 'Zeile ' . $row . ': ' . $error;
+                    continue;
+                }
+                $payload = is_array($proposals[$proposalIdx]['payload'] ?? null)
+                    ? $proposals[$proposalIdx]['payload']
+                    : [];
+                $payload[$field] = $newNumber;
+                $proposals[$proposalIdx]['payload'] = $payload;
+                if ($kind === 'customer') {
+                    $usedCustomer[$newNumber] = $row;
+                } else {
+                    $usedSupplier[$newNumber] = $row;
                 }
             }
         }
@@ -855,10 +1041,10 @@ final class ContactImportSonstigesNumbers
         $staging['proposals'] = $proposals;
         $staging = self::attachConflicts(
             $staging,
-            $findCustomerOwner ?? [self::class, 'findCustomerOwner'],
-            $findSupplierOwner ?? [self::class, 'findSupplierOwner']
+            $findCustomerOwner,
+            $findSupplierOwner
         );
-        $pending = count(self::conflictReviewRows($staging));
+        $pending = count(self::conflictReviewRows($staging, $findCustomerOwner, $findSupplierOwner));
         $resolved = max(0, $openBefore - $pending);
 
         return [
@@ -866,6 +1052,7 @@ final class ContactImportSonstigesNumbers
             'resolved' => $resolved,
             'pending' => $pending,
             'skipped_rows' => $skippedRows,
+            'errors' => $errors,
         ];
     }
 
@@ -873,7 +1060,7 @@ final class ContactImportSonstigesNumbers
      * Session-Wrapper CI4.
      *
      * @param array<string, mixed> $posted
-     * @return array{resolved: int, pending: int, skipped_rows: int}|null
+     * @return array{resolved: int, pending: int, skipped_rows: int, errors: list<string>}|null
      */
     public static function resolveConflictsFromPost(array $posted): ?array
     {
@@ -943,7 +1130,117 @@ final class ContactImportSonstigesNumbers
             'resolved' => $result['resolved'],
             'pending' => $result['pending'],
             'skipped_rows' => $result['skipped_rows'],
+            'errors' => $result['errors'] ?? [],
         ];
+    }
+
+    /**
+     * Nummern außerhalb des Kreises nachträglich als Remap-Zeilen öffnen
+     * (gilt auch für konfliktfreie Vorschläge).
+     *
+     * @param array<string, mixed> $staging
+     * @return array{staging: array<string, mixed>, added: int}
+     */
+    public static function ensureFormatRemaps(array $staging): array
+    {
+        $customerDoc = NumberRangeSettings::document('customer');
+        $supplierDoc = NumberRangeSettings::document('supplier');
+        $proposals = is_array($staging['proposals'] ?? null) ? $staging['proposals'] : [];
+        $remaps = is_array($staging['remaps'] ?? null) ? $staging['remaps'] : [];
+
+        /** @var array<string, true> $openKeys row:kind */
+        $openKeys = [];
+        foreach ($remaps as $remap) {
+            if (!is_array($remap) || !empty($remap['accepted'])) {
+                continue;
+            }
+            $row = max(0, (int) ($remap['row'] ?? 0));
+            $kind = (string) ($remap['kind'] ?? '');
+            if ($row > 0 && ($kind === 'customer' || $kind === 'supplier')) {
+                $openKeys[$row . ':' . $kind] = true;
+            }
+        }
+
+        /** @var array<string, true> $usedCustomer */
+        $usedCustomer = [];
+        /** @var array<string, true> $usedSupplier */
+        $usedSupplier = [];
+        foreach ($proposals as $proposal) {
+            if (!is_array($proposal) || !empty($proposal['skipped'])) {
+                continue;
+            }
+            $payload = is_array($proposal['payload'] ?? null) ? $proposal['payload'] : [];
+            $c = trim((string) ($payload['customer_number'] ?? ''));
+            $s = trim((string) ($payload['supplier_number'] ?? ''));
+            if ($c !== '') {
+                $usedCustomer[$c] = true;
+            }
+            if ($s !== '') {
+                $usedSupplier[$s] = true;
+            }
+        }
+        $custAlloc = self::makeAllocator(self::documentPastUsedNumbers($customerDoc, $usedCustomer));
+        $suppAlloc = self::makeAllocator(self::documentPastUsedNumbers($supplierDoc, $usedSupplier));
+        $added = 0;
+
+        foreach ($proposals as $pIdx => $proposal) {
+            if (!is_array($proposal) || !empty($proposal['skipped'])) {
+                continue;
+            }
+            $row = max(0, (int) ($proposal['row'] ?? 0));
+            if ($row < 1) {
+                continue;
+            }
+            $payload = is_array($proposal['payload'] ?? null) ? $proposal['payload'] : [];
+            $name = trim((string) ($proposal['display_name'] ?? $payload['display_name'] ?? ''));
+            foreach (
+                [
+                    'customer' => ['field' => 'customer_number', 'doc' => $customerDoc, 'alloc' => $custAlloc, 'used' => &$usedCustomer],
+                    'supplier' => ['field' => 'supplier_number', 'doc' => $supplierDoc, 'alloc' => $suppAlloc, 'used' => &$usedSupplier],
+                ] as $kind => $meta
+            ) {
+                $field = (string) $meta['field'];
+                $number = trim((string) ($payload[$field] ?? ''));
+                if ($number === '' || self::matchesFormat($number, $meta['doc'])) {
+                    continue;
+                }
+                $key = $row . ':' . $kind;
+                if (isset($openKeys[$key])) {
+                    continue;
+                }
+                $neu = '';
+                for ($i = 0; $i < 200; $i++) {
+                    $candidate = trim((string) $meta['alloc']['next']());
+                    if ($candidate === '' || isset($meta['used'][$candidate]) || $candidate === $number) {
+                        continue;
+                    }
+                    $neu = $candidate;
+                    $meta['used'][$candidate] = true;
+                    break;
+                }
+                if ($neu === '') {
+                    continue;
+                }
+                $remaps[] = [
+                    'row' => $row,
+                    'display_name' => $name,
+                    'kind' => $kind,
+                    'alt' => $number,
+                    'neu' => $neu,
+                ];
+                $openKeys[$key] = true;
+                $proposalRemaps = is_array($proposal['remaps'] ?? null) ? $proposal['remaps'] : [];
+                $proposalRemaps[] = ['kind' => $kind, 'alt' => $number, 'neu' => $neu];
+                $proposal['remaps'] = $proposalRemaps;
+                $proposals[$pIdx] = $proposal;
+                $added++;
+            }
+        }
+
+        $staging['proposals'] = $proposals;
+        $staging['remaps'] = $remaps;
+
+        return ['staging' => $staging, 'added' => $added];
     }
 
     /**
@@ -1279,6 +1576,8 @@ final class ContactImportSonstigesNumbers
         ?callable $findCustomerOwner = null,
         ?callable $findSupplierOwner = null
     ): array {
+        $formatGate = self::ensureFormatRemaps($staging);
+        $staging = $formatGate['staging'];
         $staging = self::attachConflicts(
             $staging,
             $findCustomerOwner ?? [self::class, 'findCustomerOwner'],
@@ -1303,6 +1602,30 @@ final class ContactImportSonstigesNumbers
         $customerAlloc = 0;
         $supplierAlloc = 0;
         $remaining = [];
+        $customerDoc = NumberRangeSettings::document('customer');
+        $supplierDoc = NumberRangeSettings::document('supplier');
+        $findCustomerOwner ??= [self::class, 'findCustomerOwner'];
+        $findSupplierOwner ??= [self::class, 'findSupplierOwner'];
+
+        /** @var array<string, int> $usedCustomer */
+        $usedCustomer = [];
+        /** @var array<string, int> $usedSupplier */
+        $usedSupplier = [];
+        foreach ($staging['proposals'] ?? [] as $proposal) {
+            if (!is_array($proposal) || !empty($proposal['skipped'])) {
+                continue;
+            }
+            $row = max(0, (int) ($proposal['row'] ?? 0));
+            $payload = is_array($proposal['payload'] ?? null) ? $proposal['payload'] : [];
+            $c = trim((string) ($payload['customer_number'] ?? ''));
+            $s = trim((string) ($payload['supplier_number'] ?? ''));
+            if ($c !== '' && $row > 0) {
+                $usedCustomer[$c] = $row;
+            }
+            if ($s !== '' && $row > 0) {
+                $usedSupplier[$s] = $row;
+            }
+        }
 
         foreach ($staging['proposals'] ?? [] as $proposal) {
             if (!is_array($proposal)) {
@@ -1314,8 +1637,9 @@ final class ContactImportSonstigesNumbers
             }
             $payload = is_array($proposal['payload'] ?? null) ? $proposal['payload'] : [];
             $login = trim((string) ($payload['login'] ?? ''));
+            $row = max(0, (int) ($proposal['row'] ?? 0));
             if ($login === '') {
-                $errors[] = 'Zeile ' . (int) ($proposal['row'] ?? 0) . ': Benutzername fehlt — nicht gespeichert.';
+                $errors[] = 'Zeile ' . $row . ': Benutzername fehlt — nicht gespeichert.';
                 $remaining[] = $proposal;
                 continue;
             }
@@ -1324,6 +1648,52 @@ final class ContactImportSonstigesNumbers
                 : null;
             if ($existingId !== null && $existingId < 1) {
                 $existingId = null;
+            }
+            $numberErrors = [];
+            foreach (
+                [
+                    'customer' => [
+                        'field' => 'customer_number',
+                        'doc' => $customerDoc,
+                        'find' => $findCustomerOwner,
+                        'used' => $usedCustomer,
+                    ],
+                    'supplier' => [
+                        'field' => 'supplier_number',
+                        'doc' => $supplierDoc,
+                        'find' => $findSupplierOwner,
+                        'used' => $usedSupplier,
+                    ],
+                ] as $kind => $meta
+            ) {
+                $num = trim((string) ($payload[$meta['field']] ?? ''));
+                if ($num === '') {
+                    continue;
+                }
+                $used = $meta['used'];
+                if (($used[$num] ?? null) === $row) {
+                    unset($used[$num]);
+                }
+                $err = self::numberValidationError(
+                    $num,
+                    $kind,
+                    $meta['doc'],
+                    null,
+                    $meta['find'],
+                    $used,
+                    $row,
+                    $existingId
+                );
+                if ($err !== null) {
+                    $numberErrors[] = $err;
+                }
+            }
+            if ($numberErrors !== []) {
+                foreach ($numberErrors as $err) {
+                    $errors[] = 'Zeile ' . $row . ': ' . $err;
+                }
+                $remaining[] = $proposal;
+                continue;
             }
             try {
                 $contactId = (int) $saveContact($payload, $existingId);

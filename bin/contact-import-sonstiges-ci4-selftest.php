@@ -115,16 +115,18 @@ $nextS = static function () use (&$suppSeq): string {
     return 'L-' . $suppSeq++;
 };
 
+// Korrektur-Nummern im Format des Instanz-Defaults ({NR}, DATEV-Start) — nicht K-/L-Präfix.
 $afterCorrect = ContactImportSonstigesNumbers::applyConflictActions(
     $staging,
     [
-        '2' => ['customer' => ['action' => 'correct', 'number' => 'K-100301']],
+        '2' => ['customer' => ['action' => 'correct', 'number' => '100301']],
     ],
     $nextC,
     $nextS,
     $findCustomer,
     $findSupplier
 );
+assertCi4(($afterCorrect['errors'] ?? []) === [], 'Korrektur ohne Validierungsfehler');
 assertCi4($afterCorrect['pending'] === 2, 'nach Korrigieren Zeile 2: zwei Konflikte offen');
 $p2 = null;
 foreach ($afterCorrect['staging']['proposals'] as $p) {
@@ -133,30 +135,62 @@ foreach ($afterCorrect['staging']['proposals'] as $p) {
         break;
     }
 }
-assertCi4(($p2['payload']['customer_number'] ?? '') === 'K-100301', 'KdNr Zeile 2 korrigiert');
+assertCi4(($p2['payload']['customer_number'] ?? '') === '100301', 'KdNr Zeile 2 korrigiert');
 
-$afterRealloc = ContactImportSonstigesNumbers::applyConflictActions(
+$afterCorrect2 = ContactImportSonstigesNumbers::applyConflictActions(
     $afterCorrect['staging'],
     [
-        '3' => ['supplier' => ['action' => 'reallocate']],
+        '3' => ['supplier' => ['action' => 'correct', 'number' => '70110']],
     ],
     $nextC,
     $nextS,
     $findCustomer,
     $findSupplier
 );
+assertCi4(($afterCorrect2['errors'] ?? []) === [], 'LiefNr-Korrektur ohne Fehler');
 $p3 = null;
-foreach ($afterRealloc['staging']['proposals'] as $p) {
+foreach ($afterCorrect2['staging']['proposals'] as $p) {
     if ((int) ($p['row'] ?? 0) === 3) {
         $p3 = $p;
         break;
     }
 }
-assertCi4(str_starts_with((string) ($p3['payload']['supplier_number'] ?? ''), 'L-'), 'LiefNr neu vergeben');
-assertCi4($afterRealloc['pending'] === 1, 'noch Konflikt Zeile 4');
+assertCi4(($p3['payload']['supplier_number'] ?? '') === '70110', 'LiefNr korrigiert');
+assertCi4($afterCorrect2['pending'] === 1, 'noch Konflikt Zeile 4');
+
+$rejectSame = ContactImportSonstigesNumbers::applyConflictActions(
+    $afterCorrect2['staging'],
+    [
+        '4' => ['customer' => ['action' => 'correct', 'number' => 'K-100250']],
+    ],
+    $nextC,
+    $nextS,
+    $findCustomer,
+    $findSupplier
+);
+assertCi4(($rejectSame['errors'] ?? []) !== [], 'Altnummer als Korrektur abgelehnt');
+assertCi4($rejectSame['pending'] === 1, 'Konflikt Zeile 4 bleibt nach ungültiger Korrektur');
+
+$badFormat = ContactImportSonstigesNumbers::numberValidationError(
+    'XYZ',
+    'customer',
+    ['prefix' => 'K-', 'number_pattern' => '{NR}', 'suffix' => '', 'counter' => '1', 'number_display' => 'decimal', 'number_pad' => 0],
+    null,
+    $findCustomer
+);
+assertCi4($badFormat !== null && str_contains((string) $badFormat, 'Nummernkreis'), 'Format außerhalb Kreis');
+
+$tooLong = ContactImportSonstigesNumbers::numberValidationError(
+    str_repeat('1', 51),
+    'customer',
+    ['prefix' => '', 'number_pattern' => '{NR}', 'suffix' => '', 'counter' => '1', 'number_display' => 'decimal', 'number_pad' => 0],
+    null,
+    $findCustomer
+);
+assertCi4($tooLong !== null && str_contains((string) $tooLong, '50'), 'Länge > 50 abgelehnt');
 
 $afterSkip = ContactImportSonstigesNumbers::applyConflictActions(
-    $afterRealloc['staging'],
+    $afterCorrect2['staging'],
     [
         '4' => ['customer' => ['action' => 'skip']],
     ],
@@ -179,8 +213,8 @@ assertCi4(!empty($p4['skipped']), 'Proposal Zeile 4 als skipped');
 $partial = (string) file_get_contents(DG_ROOT . '/views/partials/contact-import-sonstiges-conflict.php');
 assertCi4(str_contains($partial, 'Nummernkonflikt'), 'UI-Titel');
 assertCi4(str_contains($partial, 'Korrigieren'), 'Aktion Korrigieren');
-assertCi4(str_contains($partial, 'Neu vergeben'), 'Aktion Neu vergeben');
-assertCi4(str_contains($partial, 'Zeile überspringen'), 'Aktion Überspringen');
+assertCi4(!str_contains($partial, 'Neu vergeben'), 'keine Aktion Neu vergeben');
+assertCi4(str_contains($partial, 'Überspringen'), 'Aktion Überspringen');
 assertCi4(str_contains($partial, 'Belegt durch'), 'Spalte Belegt durch');
 assertCi4(str_contains($partial, 'suggested_number'), 'UI nutzt Vorschlagsfeld');
 assertCi4(str_contains($partial, 'freier Vorschlag'), 'UI-Hinweis freier Vorschlag');

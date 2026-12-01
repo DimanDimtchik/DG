@@ -16,8 +16,8 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
 <section class="dg-panel dg-panel--warning dg-mb-4 dg-stack">
   <h2 class="dg-subsection-title">Nummernkonflikt</h2>
   <p class="dg-muted">
-    Diese Nummern sind bereits vergeben. Unter „Neue Nummer“ steht ein freier Vorschlag aus dem Nummernkreis dieser Instanz.
-    Treffer prüfen und korrigieren, neu vergeben oder die Zeile überspringen. Kein stilles Überschreiben.
+    Diese Nummern sind bereits vergeben. Unter „Neue Nummer“ steht ein freier Vorschlag aus dem Nummernkreis.
+    Vorschlag prüfen oder ändern, dann korrigieren — oder die Zeile überspringen. Kein stilles Überschreiben.
   </p>
   <form method="post" action="/app?page=kontakte" class="dg-form">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -82,8 +82,7 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
                   <select name="conflict[<?= $rowNum ?>][<?= View::escape($kind) ?>][action]">
                     <option value="">— bitte wählen —</option>
                     <option value="correct">Korrigieren</option>
-                    <option value="reallocate">Neu vergeben</option>
-                    <option value="skip">Zeile überspringen</option>
+                    <option value="skip">Überspringen</option>
                   </select>
                 </label>
               </td>

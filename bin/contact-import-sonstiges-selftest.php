@@ -194,14 +194,22 @@ $remapRows = ContactImportSonstigesNumbers::remapReviewRows($staging);
 assertCi6(count($remapRows) === 1, 'CI3: eine Remap-Zeile (Otto)');
 assertCi6((int) $remapRows[0]['row'] === 3, 'Remap betrifft Otto Zeile 3');
 
-$accept = ContactImportSonstigesNumbers::applyRemapAccept($staging, [
-    '3' => [
-        'accept' => '1',
-        'customer_neu' => $otto['customer_number'],
-        'supplier_neu' => $otto['supplier_number'],
+$accept = ContactImportSonstigesNumbers::applyRemapAccept(
+    $staging,
+    [
+        '3' => [
+            'accept' => '1',
+            'customer_neu' => $otto['customer_number'],
+            'supplier_neu' => $otto['supplier_number'],
+        ],
     ],
-]);
+    $customerDoc,
+    $supplierDoc,
+    static fn (): ?array => null,
+    static fn (): ?array => null
+);
 $staging = $accept['staging'];
+assertCi6(($accept['errors'] ?? []) === [], 'CI3: Remap ohne Validierungsfehler');
 assertCi6($accept['pending'] === 0, 'CI3: Remaps übernommen');
 
 $dbOwners = [
@@ -219,15 +227,17 @@ $conflicts = ContactImportSonstigesNumbers::conflictReviewRows($staging);
 $conflictKeys = array_map(static fn (array $c): string => (string) $c['key'], $conflicts);
 assertCi6(in_array('5:customer', $conflictKeys, true), 'CI4: Kurt vs Vera KdNr (Datei-Duplikat)');
 
+// Korrigieren auf freie Nummer im Instanz-Kreis (Default {NR}, ohne K-/L-Präfix).
 $afterConflict = ContactImportSonstigesNumbers::applyConflictActions(
     $staging,
-    ['5' => ['customer' => ['action' => 'reallocate']]],
+    ['5' => ['customer' => ['action' => 'correct', 'number' => '100601']]],
     $nextC,
     $nextS,
     $findCustomer,
     $findSupplier
 );
 $staging = $afterConflict['staging'];
+assertCi6(($afterConflict['errors'] ?? []) === [], 'CI4: Korrektur ohne Validierungsfehler');
 assertCi6($afterConflict['pending'] === 0, 'CI4: Konflikt gelöst');
 
 $staffRows = ContactImportSonstigesNumbers::staffSuspectReviewRows($staging);

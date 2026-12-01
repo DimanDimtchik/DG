@@ -39,7 +39,7 @@ $openStaging = [
             'display_name' => 'Otto',
             'kind' => 'customer',
             'alt' => '112233',
-            'neu' => 'K-100201',
+            'neu' => '100201',
         ],
     ],
     'proposals' => [
@@ -54,8 +54,8 @@ $openStaging = [
             'payload' => [
                 'login' => 'otto',
                 'contact_role' => 'dg_kunde',
-                'customer_number' => 'K-100201',
-                'supplier_number' => 'L-70001',
+                'customer_number' => '100201',
+                'supplier_number' => '70001',
             ],
             'remaps' => [],
         ],
@@ -128,7 +128,7 @@ $partialStaging = [
             'payload' => [
                 'login' => 'ok.user',
                 'contact_role' => 'dg_eigenmitarbeiter',
-                'customer_number' => 'K-1',
+                'customer_number' => '10101',
                 'supplier_number' => '',
             ],
         ],
@@ -141,7 +141,7 @@ $partialStaging = [
             'payload' => [
                 'login' => 'fail.user',
                 'contact_role' => 'dg_kunde',
-                'customer_number' => 'K-2',
+                'customer_number' => '10102',
             ],
         ],
     ],
