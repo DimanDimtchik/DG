@@ -2,10 +2,11 @@
 declare(strict_types=1);
 
 /**
- * CI2–CI5: Nummern-Logik, Remap-, Konflikt- und Mitarbeiter-Review für Kontakt-Import „Sonstiges“.
+ * CI2–CI5 / CI7: Nummern-Logik, Remap-, Konflikt- und Mitarbeiter-Review für Kontakt-Import „Sonstiges“.
  * Beide Nummern (Kunde + Lieferant); fehlend → Kreis; Format-fremd → eigene Nr. + Alt merken.
- * Persistenz: nur Staging (Session), kein ContactRepository::save (CI2c).
+ * Staging: dauerhaft in Instanz-`storage/` (überlebt Session/PC), kein ContactRepository::save (CI2c).
  * CI3: Remap Alt→Neu · CI4: Nummernkonflikt · CI5: Mitarbeiter-Verdacht (MA vs. Geschäftspartner).
+ * CI7: Datei-Persistenz + Menü-Hinweis (gelbes Quadrat), solange Staging offen.
  *
  * Alt-Werte: an contact_note anhängen (nicht supplier_customer_number —
  * das Feld bedeutet „unsere Kontonummer beim Lieferanten“).
@@ -14,10 +15,17 @@ final class ContactImportSonstigesNumbers
 {
     public const MODE = 'sonstiges';
 
+    /** Legacy: Migration Session → Datei (CI7). */
     public const SESSION_KEY = 'dg_contact_import_sonstiges';
+
+    /** Relativer Pfad unter DG_ROOT — Instanz-lokal, nicht Code-Sync. */
+    public const STAGING_RELATIVE = '/storage/contact-import/sonstiges-staging.json';
 
     /** Feld für Alt-Nummern-Vermerk (Entscheidung CI2). */
     public const ALT_NOTE_FIELD = 'contact_note';
+
+    /** Nur Selftests: alternativer Staging-Pfad. */
+    private static ?string $stagingPathOverride = null;
 
     public static function isMode(string $roleOrMode): bool
     {
@@ -157,6 +165,53 @@ final class ContactImportSonstigesNumbers
     }
 
     /**
+     * Selftest-Hook: Staging-Datei umleiten (null = Standardpfad).
+     */
+    public static function setStagingPathOverride(?string $absolutePath): void
+    {
+        self::$stagingPathOverride = $absolutePath !== null && $absolutePath !== ''
+            ? $absolutePath
+            : null;
+    }
+
+    public static function stagingFilePath(): string
+    {
+        if (self::$stagingPathOverride !== null) {
+            return self::$stagingPathOverride;
+        }
+
+        return DG_ROOT . self::STAGING_RELATIVE;
+    }
+
+    /**
+     * Offener Sonstiges-Import (Listen oder noch nicht gespeicherte Vorschläge).
+     * Für Menü-Hinweis — ohne Anzahl.
+     */
+    public static function hasOpenImportAttention(): bool
+    {
+        $staging = self::getStaging();
+        if ($staging === null) {
+            return false;
+        }
+        if (self::remapReviewRows($staging) !== []) {
+            return true;
+        }
+        if (self::conflictReviewRows($staging) !== []) {
+            return true;
+        }
+        if (self::staffSuspectReviewRows($staging) !== []) {
+            return true;
+        }
+        foreach ($staging['proposals'] ?? [] as $proposal) {
+            if (is_array($proposal) && empty($proposal['skipped'])) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * @param array{
      *   proposals: list<array<string, mixed>>,
      *   remaps: list<array<string, mixed>>,
@@ -166,18 +221,33 @@ final class ContactImportSonstigesNumbers
      */
     public static function storeStaging(array $staging): void
     {
-        if (session_status() !== PHP_SESSION_ACTIVE) {
-            return;
+        $path = self::stagingFilePath();
+        $dir = dirname($path);
+        if (!is_dir($dir) && !mkdir($dir, 0750, true) && !is_dir($dir)) {
+            throw new RuntimeException('Import-Staging-Verzeichnis nicht anlegbar.');
         }
-        $_SESSION[self::SESSION_KEY] = $staging;
+        $json = json_encode($staging, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        if ($json === false) {
+            throw new RuntimeException('Import-Staging konnte nicht kodiert werden.');
+        }
+        if (@file_put_contents($path, $json, LOCK_EX) === false) {
+            throw new RuntimeException('Import-Staging konnte nicht gespeichert werden.');
+        }
+        // Session-Spiegel optional (Schnellzugriff); Quelle der Wahrheit = Datei.
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            $_SESSION[self::SESSION_KEY] = $staging;
+        }
     }
 
     public static function clearStaging(): void
     {
-        if (session_status() !== PHP_SESSION_ACTIVE) {
-            return;
+        $path = self::stagingFilePath();
+        if (is_file($path)) {
+            @unlink($path);
         }
-        unset($_SESSION[self::SESSION_KEY]);
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            unset($_SESSION[self::SESSION_KEY]);
+        }
     }
 
     /**
@@ -185,12 +255,41 @@ final class ContactImportSonstigesNumbers
      */
     public static function getStaging(): ?array
     {
-        if (session_status() !== PHP_SESSION_ACTIVE) {
-            return null;
+        $path = self::stagingFilePath();
+        if (is_file($path) && is_readable($path)) {
+            $raw = @file_get_contents($path);
+            if (is_string($raw) && $raw !== '') {
+                $decoded = json_decode($raw, true);
+                if (is_array($decoded)) {
+                    return $decoded;
+                }
+            }
         }
-        $raw = $_SESSION[self::SESSION_KEY] ?? null;
 
-        return is_array($raw) ? $raw : null;
+        // CI7: einmalig Session → Datei (älterer Lauf vor Persistenz-Fix).
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            $legacy = $_SESSION[self::SESSION_KEY] ?? null;
+            if (is_array($legacy)) {
+                try {
+                    self::storeStaging($legacy);
+                } catch (Throwable) {
+                    return $legacy;
+                }
+                if (is_file($path) && is_readable($path)) {
+                    $raw = @file_get_contents($path);
+                    if (is_string($raw) && $raw !== '') {
+                        $decoded = json_decode($raw, true);
+                        if (is_array($decoded)) {
+                            return $decoded;
+                        }
+                    }
+                }
+
+                return $legacy;
+            }
+        }
+
+        return null;
     }
 
     /**

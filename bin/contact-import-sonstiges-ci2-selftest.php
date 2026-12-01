@@ -117,8 +117,10 @@ $second = $nextCustomer();
 assertCi2($second === 'K-100201', 'Allocator zählt lokal weiter (nach Remap-Allokation)');
 
 $src = (string) file_get_contents(DG_ROOT . '/src/Contact/ContactImportSonstigesNumbers.php');
-assertCi2(str_contains($src, "SESSION_KEY = 'dg_contact_import_sonstiges'"), 'Session-Key gesetzt');
+assertCi2(str_contains($src, "SESSION_KEY = 'dg_contact_import_sonstiges'"), 'Legacy Session-Key gesetzt');
+assertCi2(str_contains($src, 'sonstiges-staging.json'), 'Dauer-Staging-Datei vorgesehen');
 assertCi2(str_contains($src, 'storeStaging'), 'storeStaging vorhanden');
+assertCi2(str_contains($src, 'hasOpenImportAttention'), 'Menü-Attention-Hilfsfunktion');
 
 $importer = (string) file_get_contents(DG_ROOT . '/src/Install/InstallContactImporter.php');
 assertCi2(str_contains($importer, 'ContactImportSonstigesNumbers::resolveBoth'), 'Importer nutzt resolveBoth');

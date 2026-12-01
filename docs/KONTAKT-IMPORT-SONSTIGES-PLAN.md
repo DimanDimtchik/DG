@@ -76,8 +76,9 @@ Import bietet nur **Mitarbeiter / Kunde / Lieferant**. Viele Partner sind **beid
 | **CI4** | Review-Liste Nummernkonflikt (bereits vergeben) | [x] 2026-12-01 | 🟡 |
 | **CI5** | Review-Liste Mitarbeiter-Verdacht (MA vs. Kunde/Lieferant) | [x] 2026-12-01 | 🟡 |
 | **CI6** | Selftest + Fixture-CSV + Abnahme-Notiz | [~] 2026-12-01 (CI6a/b ✅ · CI6c Smoke Mensch) | 🟢🟡🔴 |
+| **CI7** | Staging dauerhaft (storage) + Menü-Hinweis gelbes Quadrat | [x] 2026-12-01 | 🟡 |
 
-**Reihenfolge:** CI0 ✅ → CI1 → CI2 → CI3 → CI4 → CI5 → CI6 (CI3/CI4 können nach CI2 parallel geplant werden, nicht parallel im selben Chat).
+**Reihenfolge:** CI0 ✅ → CI1 → CI2 → CI3 → CI4 → CI5 → CI6 (CI3/CI4 parallel planbar) → **CI7** (Persistenz/Menü, vor/parallel CI6c) → danach finales Speichern (noch ohne Mini-ID).
 
 ---
 
@@ -160,6 +161,18 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 
 **CI6-Notiz:** Fixture `docs/testdata/import-fixtures/kontakte/kontakte-sonstiges.csv` · Aggregat-Selftest ruft CI2–CI5 auf + E2E Staging (Remap→Konflikt→MA) + Happy-Path ohne Listen. Persistenz (`ContactRepository::save`) bewusst noch nicht — Staging bis Review.
 
+---
+
+### CI7 — Dauerhaftes Staging + Menü-Hinweis
+
+| ID | Aufgabe | Token | Status |
+|----|---------|-------|--------|
+| CI7a | Staging in Instanz-`storage/contact-import/sonstiges-staging.json` (nicht nur Session); Session→Datei-Migration | 🟡 | [x] 2026-12-01 |
+| CI7b | Menü Kontakte: gelbes Quadrat (`.dg-sidebar__attention`) solange offene Prüflisten/Vorschläge — **ohne** Anzahl | 🟡 | [x] 2026-12-01 |
+| CI7c | Selftest Datei-Runde + Attention-Flag | 🟡 | [x] 2026-12-01 |
+
+**CI7-Fachregel:** Callcenter-/Massenimport — Korrekturliste darf Browser-/PC-Neustart überleben, bis verworfen oder (später) final gespeichert. Ein Staging-Batch pro Instanz (wie bisher: neuer Import ersetzt Staging).
+
 **Smoke Dev (CI6c) — Checkliste:**
 
 1. Dev `ganz-om.de` → Kontakte → Import: Quellsystem **Anderes Programm**, Datei `kontakte-sonstiges.csv`, Modus **Sonstiges**, „Rolle erzwingen“ **aus**, Kalender-Haken optional an.
@@ -188,7 +201,9 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 |-------|--------|
 | `src/Install/InstallContactImporter.php` | Import-Engine |
 | `src/Contact/ContactFileImportService.php` | CRM-UI-Anbindung |
-| `src/Contact/ContactImportSonstigesNumbers.php` | CI2 Nummern + Staging · CI3–CI5 Reviews |
+| `src/Contact/ContactImportSonstigesNumbers.php` | CI2 Nummern + Staging · CI3–CI5 Reviews · CI7 storage |
+| `storage/contact-import/sonstiges-staging.json` | CI7 Dauer-Staging (Instanz, nicht im Git) |
+| `views/partials/sidebar-section.php` | CI7 Menü-Hinweis `__attention` |
 | `views/partials/contact-import-sonstiges-remap.php` | CI3 Review-UI |
 | `views/partials/contact-import-sonstiges-conflict.php` | CI4 Konflikt-UI |
 | `views/partials/contact-import-sonstiges-staff.php` | CI5 Mitarbeiter-Verdacht-UI |

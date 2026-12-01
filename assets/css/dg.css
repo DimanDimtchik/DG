@@ -536,6 +536,21 @@ code {
   color: #fff;
 }
 
+/* Hinweis ohne Anzahl (z. B. offene Import-Prüfungen) — gelbes Quadrat, kein Zähler-Kreis */
+.dg-sidebar__attention {
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 1px;
+  background: var(--dg-warning);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+
+.dg-sidebar__link.is-active .dg-sidebar__attention {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
 /* ── Main Content ────────────────────────────────────────────── */
 
 .dg-content {
