@@ -671,8 +671,6 @@ final class ContactImportSonstigesNumbers
         // document() inkl. DATEV-Startwerte auch ohne DB — nicht nacktes documentDefaults().
         $customerDoc = NumberRangeSettings::document('customer');
         $supplierDoc = NumberRangeSettings::document('supplier');
-        $custAlloc = self::makeAllocator($customerDoc);
-        $suppAlloc = self::makeAllocator($supplierDoc);
 
         /** @var array<string, true> $usedCustomer */
         $usedCustomer = [];
@@ -692,6 +690,9 @@ final class ContactImportSonstigesNumbers
                 $usedSupplier[$s] = true;
             }
         }
+        // Allocator hinter bereits belegte Staging-Nummern schieben (Callcenter-Batches).
+        $custAlloc = self::makeAllocator(self::documentPastUsedNumbers($customerDoc, $usedCustomer));
+        $suppAlloc = self::makeAllocator(self::documentPastUsedNumbers($supplierDoc, $usedSupplier));
 
         $nextFree = static function (
             string $kind,
@@ -699,7 +700,7 @@ final class ContactImportSonstigesNumbers
             callable $finder,
             array &$used
         ): string {
-            for ($i = 0; $i < 80; $i++) {
+            for ($i = 0; $i < 500; $i++) {
                 $candidate = trim((string) $allocatorNext());
                 if ($candidate === '') {
                     continue;
@@ -1380,6 +1381,29 @@ final class ContactImportSonstigesNumbers
             'staging' => $staging,
             'blocked_by_reviews' => false,
         ];
+    }
+
+    /**
+     * Zähler so setzen, dass die nächste Allokation hinter rein numerischen
+     * bereits belegten Werten liegt (bei Muster {NR} ohne Präfix typisch).
+     *
+     * @param array<string, mixed> $document
+     * @param array<string, true> $used
+     * @return array<string, mixed>
+     */
+    private static function documentPastUsedNumbers(array $document, array $used): array
+    {
+        $seq = InvoiceNumberBuilder::sequenceCounter($document);
+        $maxSeq = $seq;
+        foreach (array_keys($used) as $number) {
+            $number = trim((string) $number);
+            if ($number !== '' && preg_match('/^\d+$/', $number) === 1) {
+                $maxSeq = max($maxSeq, ((int) $number) + 1);
+            }
+        }
+        $document['counter'] = (string) $maxSeq;
+
+        return $document;
     }
 
     private static function staffRoleHint(string $role): string
