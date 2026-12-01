@@ -176,18 +176,25 @@ final class ContactFileImportService
             ContactImportSonstigesNumbers::storeStaging($staging);
             $conflictCount = count($staging['conflicts'] ?? []);
             $staffSuspectCount = count(ContactImportSonstigesNumbers::staffSuspectReviewRows($staging));
+            $remapOpen = count(ContactImportSonstigesNumbers::remapReviewRows($staging));
 
             $msg = $lastMessage !== ''
                 ? $lastMessage
                 : sprintf(
-                    'Sonstiges: %d Kontakt-Vorschläge vorbereitet (noch nicht gespeichert).',
+                    'Sonstiges: %d Kontakt-Vorschläge vorbereitet.',
                     count($sonstigesProposals)
                 );
+            if ($remapOpen > 0) {
+                $msg .= ' ' . $remapOpen . ' Nummern-Anpassung(en) zur Prüfung.';
+            }
             if ($conflictCount > 0) {
                 $msg .= ' ' . $conflictCount . ' Nummernkonflikt(e) zur Prüfung.';
             }
             if ($staffSuspectCount > 0) {
                 $msg .= ' ' . $staffSuspectCount . ' Mitarbeiter-Verdacht zur Prüfung.';
+            }
+            if (ContactImportSonstigesNumbers::isReadyToCommit($staging)) {
+                $msg .= ' Import kann gespeichert werden.';
             }
 
             return [
@@ -224,6 +231,113 @@ final class ContactFileImportService
             'skipped' => $skipped,
             'errors' => $errors,
             'message' => $msg,
+        ];
+    }
+
+    /**
+     * CI8: Sonstiges-Staging endgültig speichern (nach leeren Prüflisten).
+     *
+     * @return array{
+     *   ok: bool,
+     *   imported: int,
+     *   updated: int,
+     *   skipped: int,
+     *   errors: list<string>,
+     *   message: string,
+     *   blocked_by_reviews?: bool
+     * }
+     */
+    public static function commitSonstigesStaging(User $user): array
+    {
+        if (!self::isAllowed($user)) {
+            throw new RuntimeException('Kein Recht zum Kontakt-Import.');
+        }
+        if (!Database::isConfigured()) {
+            throw new RuntimeException('Datenbank nicht verbunden.');
+        }
+
+        $staging = ContactImportSonstigesNumbers::getStaging();
+        if ($staging === null) {
+            return [
+                'ok' => false,
+                'imported' => 0,
+                'updated' => 0,
+                'skipped' => 0,
+                'errors' => ['Keine offenen Import-Vorschläge vorhanden.'],
+                'message' => 'Keine offenen Import-Vorschläge vorhanden.',
+            ];
+        }
+
+        $result = ContactImportSonstigesNumbers::commitProposals(
+            $staging,
+            static function (array $payload, ?int $existingId): int {
+                return ContactRepository::save($payload, $existingId);
+            },
+            static function (int $contactId, array $proposal): void {
+                $payload = is_array($proposal['payload'] ?? null) ? $proposal['payload'] : [];
+                $role = (string) ($payload['contact_role'] ?? '');
+                if (
+                    empty($proposal['create_calendar'])
+                    || !ContactRepository::isStaffContactRole($role)
+                ) {
+                    return;
+                }
+                $name = trim((string) ($proposal['display_name'] ?? $payload['display_name'] ?? ''));
+                if ($name === '') {
+                    $name = trim((string) ($payload['login'] ?? 'Mitarbeiter'));
+                }
+                InstallContactImporter::ensureCalendarStaff(
+                    $contactId,
+                    $name,
+                    max(0, (int) ($proposal['calendar_area_id'] ?? 0))
+                );
+            },
+            static function (int $customerAlloc, int $supplierAlloc): void {
+                for ($i = 0; $i < $customerAlloc; $i++) {
+                    NumberRangeSettings::allocateNext('customer', true);
+                }
+                for ($i = 0; $i < $supplierAlloc; $i++) {
+                    NumberRangeSettings::allocateNext('supplier', true);
+                }
+            }
+        );
+
+        if ($result['staging'] === null) {
+            ContactImportSonstigesNumbers::clearStaging();
+        } else {
+            ContactImportSonstigesNumbers::storeStaging($result['staging']);
+        }
+
+        $parts = [];
+        if ($result['imported'] > 0) {
+            $parts[] = $result['imported'] . ' neu';
+        }
+        if ($result['updated'] > 0) {
+            $parts[] = $result['updated'] . ' aktualisiert';
+        }
+        if ($result['skipped'] > 0) {
+            $parts[] = $result['skipped'] . ' übersprungen';
+        }
+        $msg = $result['ok']
+            ? ('Import gespeichert: ' . ($parts !== [] ? implode(', ', $parts) : 'keine Änderungen') . '.')
+            : (
+                !empty($result['blocked_by_reviews'])
+                    ? 'Noch nicht speicherbereit — offene Prüflisten zuerst erledigen.'
+                    : (
+                        $parts !== []
+                            ? ('Teilweise gespeichert (' . implode(', ', $parts) . '). Rest prüfen.')
+                            : 'Speichern fehlgeschlagen.'
+                    )
+            );
+
+        return [
+            'ok' => (bool) $result['ok'],
+            'imported' => (int) $result['imported'],
+            'updated' => (int) $result['updated'],
+            'skipped' => (int) $result['skipped'],
+            'errors' => $result['errors'],
+            'message' => $msg,
+            'blocked_by_reviews' => !empty($result['blocked_by_reviews']),
         ];
     }
 

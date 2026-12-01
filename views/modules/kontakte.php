@@ -205,6 +205,11 @@ $filterUrl = static function (string $role) use ($baseUrl, $search, $perPageKey)
         'contactImportSonstigesStaffSuspects' => $contactImportSonstigesStaffSuspects,
         'user' => $user,
     ]);
+    View::partial('partials/contact-import-sonstiges-commit', [
+        'contactImportSonstigesReady' => !empty($contactImportSonstigesReady),
+        'contactImportSonstigesReadyCount' => (int) ($contactImportSonstigesReadyCount ?? 0),
+        'user' => $user,
+    ]);
   ?>
 
   <details class="dg-contact-import" open>

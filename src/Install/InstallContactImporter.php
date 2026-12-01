@@ -318,6 +318,8 @@ final class InstallContactImporter
                         'match_hint' => $matchHint,
                         'create_calendar' => $createCalendar && ContactRepository::isStaffContactRole($role),
                         'calendar_area_id' => $calendarAreaId,
+                        'allocated_customer' => !empty($resolved['allocated_customer']),
+                        'allocated_supplier' => !empty($resolved['allocated_supplier']),
                     ];
                     self::markSeen($seen, $emailKey, $login);
                     $processed++;
@@ -548,7 +550,8 @@ final class InstallContactImporter
         }
     }
 
-    private static function ensureCalendarStaff(int $contactId, string $name, int $areaId): void
+    /** CI8 / Normal-Import: Kalender-Mitarbeiter nach Speichern anlegen. */
+    public static function ensureCalendarStaff(int $contactId, string $name, int $areaId): void
     {
         if ($contactId < 1 || !class_exists('CalendarStaffRepository')) {
             return;

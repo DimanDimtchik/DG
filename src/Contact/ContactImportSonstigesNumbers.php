@@ -4,9 +4,10 @@ declare(strict_types=1);
 /**
  * CI2–CI5 / CI7: Nummern-Logik, Remap-, Konflikt- und Mitarbeiter-Review für Kontakt-Import „Sonstiges“.
  * Beide Nummern (Kunde + Lieferant); fehlend → Kreis; Format-fremd → eigene Nr. + Alt merken.
- * Staging: dauerhaft in Instanz-`storage/` (überlebt Session/PC), kein ContactRepository::save (CI2c).
+ * Staging: dauerhaft in Instanz-`storage/` (überlebt Session/PC).
  * CI3: Remap Alt→Neu · CI4: Nummernkonflikt · CI5: Mitarbeiter-Verdacht (MA vs. Geschäftspartner).
  * CI7: Datei-Persistenz + Menü-Hinweis (gelbes Quadrat), solange Staging offen.
+ * CI8: Finales ContactRepository::save nach abgeschlossenen Reviews (+ Nummernkreis/Kalender).
  *
  * Alt-Werte: an contact_note anhängen (nicht supplier_customer_number —
  * das Feld bedeutet „unsere Kontonummer beim Lieferanten“).
@@ -726,6 +727,13 @@ final class ContactImportSonstigesNumbers
                     $payload = is_array($proposal['payload'] ?? null) ? $proposal['payload'] : [];
                     $payload[$field] = $newNumber;
                     $proposal['payload'] = $payload;
+                    if ($action === 'reallocate') {
+                        if ($kind === 'customer') {
+                            $proposal['allocated_customer'] = true;
+                        } else {
+                            $proposal['allocated_supplier'] = true;
+                        }
+                    }
                     $proposals[$pIdx] = $proposal;
                 }
             }
@@ -958,6 +966,12 @@ final class ContactImportSonstigesNumbers
                         ? $resolved['note_append']
                         : ($oldNote . "\n" . $resolved['note_append']);
                 }
+                if (!empty($resolved['allocated_customer'])) {
+                    $proposal['allocated_customer'] = true;
+                }
+                if (!empty($resolved['allocated_supplier'])) {
+                    $proposal['allocated_supplier'] = true;
+                }
                 if ($resolved['remaps'] !== []) {
                     $existingRemaps = is_array($proposal['remaps'] ?? null) ? $proposal['remaps'] : [];
                     foreach ($resolved['remaps'] as $remap) {
@@ -1075,6 +1089,184 @@ final class ContactImportSonstigesNumbers
             'pending' => $result['pending'],
             'as_employee' => $result['as_employee'],
             'as_partner' => $result['as_partner'],
+        ];
+    }
+
+    /**
+     * CI8: Prüflisten leer und mindestens ein speicherbarer Vorschlag.
+     */
+    public static function isReadyToCommit(?array $staging = null): bool
+    {
+        $staging ??= self::getStaging();
+        if ($staging === null) {
+            return false;
+        }
+        if (self::remapReviewRows($staging) !== []) {
+            return false;
+        }
+        if (self::conflictReviewRows($staging) !== []) {
+            return false;
+        }
+        if (self::staffSuspectReviewRows($staging) !== []) {
+            return false;
+        }
+
+        return self::committableProposals($staging) !== [];
+    }
+
+    /**
+     * @param array<string, mixed>|null $staging
+     * @return list<array<string, mixed>>
+     */
+    public static function committableProposals(?array $staging = null): array
+    {
+        $staging ??= self::getStaging();
+        if ($staging === null) {
+            return [];
+        }
+        $out = [];
+        foreach ($staging['proposals'] ?? [] as $proposal) {
+            if (!is_array($proposal) || !empty($proposal['skipped'])) {
+                continue;
+            }
+            $payload = is_array($proposal['payload'] ?? null) ? $proposal['payload'] : [];
+            if (trim((string) ($payload['login'] ?? '')) === '') {
+                continue;
+            }
+            $out[] = $proposal;
+        }
+
+        return $out;
+    }
+
+    /**
+     * CI8: Vorschläge speichern (kein DB-Hardcode — Save/Kalender/Nummernkreis injizierbar).
+     *
+     * @param array<string, mixed> $staging
+     * @param callable(array<string, mixed>, ?int): int $saveContact payload + existingId → contactId
+     * @param callable(int, array<string, mixed>): void|null $afterSave contactId + proposal
+     * @param callable(int, int): void|null $advanceRanges customerCount, supplierCount
+     * @param callable(string): (?array{id: int, label: string})|null $findCustomerOwner
+     * @param callable(string): (?array{id: int, label: string})|null $findSupplierOwner
+     * @return array{
+     *   ok: bool,
+     *   imported: int,
+     *   updated: int,
+     *   skipped: int,
+     *   errors: list<string>,
+     *   staging: array<string, mixed>|null,
+     *   blocked_by_reviews: bool
+     * }
+     */
+    public static function commitProposals(
+        array $staging,
+        callable $saveContact,
+        ?callable $afterSave = null,
+        ?callable $advanceRanges = null,
+        ?callable $findCustomerOwner = null,
+        ?callable $findSupplierOwner = null
+    ): array {
+        $staging = self::attachConflicts(
+            $staging,
+            $findCustomerOwner ?? [self::class, 'findCustomerOwner'],
+            $findSupplierOwner ?? [self::class, 'findSupplierOwner']
+        );
+        if (!self::isReadyToCommit($staging)) {
+            return [
+                'ok' => false,
+                'imported' => 0,
+                'updated' => 0,
+                'skipped' => 0,
+                'errors' => ['Import ist noch nicht speicherbereit — offene Prüflisten zuerst erledigen.'],
+                'staging' => $staging,
+                'blocked_by_reviews' => true,
+            ];
+        }
+
+        $imported = 0;
+        $updated = 0;
+        $skipped = 0;
+        $errors = [];
+        $customerAlloc = 0;
+        $supplierAlloc = 0;
+        $remaining = [];
+
+        foreach ($staging['proposals'] ?? [] as $proposal) {
+            if (!is_array($proposal)) {
+                continue;
+            }
+            if (!empty($proposal['skipped'])) {
+                $skipped++;
+                continue;
+            }
+            $payload = is_array($proposal['payload'] ?? null) ? $proposal['payload'] : [];
+            $login = trim((string) ($payload['login'] ?? ''));
+            if ($login === '') {
+                $errors[] = 'Zeile ' . (int) ($proposal['row'] ?? 0) . ': Benutzername fehlt — nicht gespeichert.';
+                $remaining[] = $proposal;
+                continue;
+            }
+            $existingId = isset($proposal['existing_id']) && $proposal['existing_id'] !== null
+                ? (int) $proposal['existing_id']
+                : null;
+            if ($existingId !== null && $existingId < 1) {
+                $existingId = null;
+            }
+            try {
+                $contactId = (int) $saveContact($payload, $existingId);
+                if ($existingId !== null) {
+                    $updated++;
+                } else {
+                    $imported++;
+                }
+                if (!empty($proposal['allocated_customer'])) {
+                    $customerAlloc++;
+                }
+                if (!empty($proposal['allocated_supplier'])) {
+                    $supplierAlloc++;
+                }
+                if ($afterSave !== null) {
+                    $afterSave($contactId, $proposal);
+                }
+            } catch (Throwable $e) {
+                $errors[] = 'Zeile ' . (int) ($proposal['row'] ?? 0) . ': ' . $e->getMessage();
+                $remaining[] = $proposal;
+            }
+        }
+
+        if ($advanceRanges !== null && ($customerAlloc > 0 || $supplierAlloc > 0)) {
+            $advanceRanges($customerAlloc, $supplierAlloc);
+        }
+
+        if ($remaining === [] && $errors === []) {
+            return [
+                'ok' => true,
+                'imported' => $imported,
+                'updated' => $updated,
+                'skipped' => $skipped,
+                'errors' => [],
+                'staging' => null,
+                'blocked_by_reviews' => false,
+            ];
+        }
+
+        // Teil-Erfolg: nur Rest behalten
+        $staging['proposals'] = $remaining;
+        $staging['remaps'] = [];
+        $staging = self::attachConflicts(
+            $staging,
+            $findCustomerOwner ?? [self::class, 'findCustomerOwner'],
+            $findSupplierOwner ?? [self::class, 'findSupplierOwner']
+        );
+
+        return [
+            'ok' => $imported + $updated > 0 && $remaining === [],
+            'imported' => $imported,
+            'updated' => $updated,
+            'skipped' => $skipped,
+            'errors' => $errors,
+            'staging' => $staging,
+            'blocked_by_reviews' => false,
         ];
     }
 

@@ -5481,8 +5481,10 @@ switch ($path) {
                 Flash::set('warning', 'Keine Zeile zum Übernehmen markiert.');
             } elseif ($result['pending'] > 0) {
                 Flash::set('success', $result['accepted'] . ' Nummern-Anpassung(en) übernommen. Es bleiben noch offene Zeilen.');
+            } elseif (ContactImportSonstigesNumbers::isReadyToCommit()) {
+                Flash::set('success', $result['accepted'] . ' Nummern-Anpassung(en) übernommen. Import kann gespeichert werden.');
             } else {
-                Flash::set('success', $result['accepted'] . ' Nummern-Anpassung(en) übernommen. Kontakte noch nicht gespeichert.');
+                Flash::set('success', $result['accepted'] . ' Nummern-Anpassung(en) übernommen. Weitere Prüflisten folgen.');
             }
             header('Location: /app?page=kontakte', true, 302);
             exit;
@@ -5517,12 +5519,19 @@ switch ($path) {
                     . ($result['skipped_rows'] > 0 ? (', ' . $result['skipped_rows'] . ' Zeile(n) übersprungen') : '')
                     . '. Es bleiben noch offene Konflikte.'
                 );
+            } elseif (ContactImportSonstigesNumbers::isReadyToCommit()) {
+                Flash::set(
+                    'success',
+                    'Nummernkonflikte erledigt'
+                    . ($result['skipped_rows'] > 0 ? (', ' . $result['skipped_rows'] . ' Zeile(n) übersprungen') : '')
+                    . '. Import kann gespeichert werden.'
+                );
             } else {
                 Flash::set(
                     'success',
                     'Nummernkonflikte erledigt'
                     . ($result['skipped_rows'] > 0 ? (', ' . $result['skipped_rows'] . ' Zeile(n) übersprungen') : '')
-                    . '. Kontakte noch nicht gespeichert.'
+                    . '. Weitere Prüflisten folgen.'
                 );
             }
             header('Location: /app?page=kontakte', true, 302);
@@ -5564,12 +5573,50 @@ switch ($path) {
                 if ($result['as_partner'] > 0) {
                     $parts[] = $result['as_partner'] . ' als Geschäftspartner';
                 }
+                $suffix = ContactImportSonstigesNumbers::isReadyToCommit()
+                    ? '. Import kann gespeichert werden.'
+                    : '. Weitere Prüflisten folgen.';
                 Flash::set(
                     'success',
                     'Mitarbeiter-Prüfung erledigt'
                     . ($parts !== [] ? (' (' . implode(', ', $parts) . ')') : '')
-                    . '. Kontakte noch nicht gespeichert.'
+                    . $suffix
                 );
+            }
+            header('Location: /app?page=kontakte', true, 302);
+            exit;
+        }
+
+        // POST: Sonstiges-Import CI8 — endgültig speichern
+        if ($page === 'kontakte' && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_import_sonstiges_commit'])) {
+            if (!MenuRegistry::canAccess($user, 'kontakte')) {
+                header('Location: /app', true, 302);
+                exit;
+            }
+            if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            if (!ContactFileImportService::isAllowed($user)) {
+                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            try {
+                $result = ContactFileImportService::commitSonstigesStaging($user);
+                if ($result['errors'] !== []) {
+                    $_SESSION['dg_contact_import_errors'] = array_slice($result['errors'], 0, 40);
+                }
+                if ($result['ok']) {
+                    Flash::set('success', $result['message']);
+                } elseif (!empty($result['blocked_by_reviews'])) {
+                    Flash::set('warning', $result['message']);
+                } else {
+                    Flash::set($result['imported'] + $result['updated'] > 0 ? 'warning' : 'error', $result['message']);
+                }
+            } catch (Throwable $e) {
+                Flash::set('error', $e->getMessage());
             }
             header('Location: /app?page=kontakte', true, 302);
             exit;
@@ -10293,6 +10340,8 @@ switch ($path) {
                 $contactImportSonstigesRemaps = ContactImportSonstigesNumbers::remapReviewRows();
                 $contactImportSonstigesConflicts = ContactImportSonstigesNumbers::conflictReviewRows();
                 $contactImportSonstigesStaffSuspects = ContactImportSonstigesNumbers::staffSuspectReviewRows();
+                $contactImportSonstigesReady = ContactImportSonstigesNumbers::isReadyToCommit();
+                $contactImportSonstigesReadyCount = count(ContactImportSonstigesNumbers::committableProposals());
                 $contentTemplate = 'modules/kontakte';
                 $title = 'Kontakte';
                 $currentPage = 'kontakte';
