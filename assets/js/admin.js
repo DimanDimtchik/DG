@@ -369,6 +369,59 @@ function syncEmployeeSection() {
   });
 }
 
+/**
+ * HTML5-Validierung in zugeklappten <details> zeigt oft keinen Hinweis —
+ * Akkordeon öffnen und Feld sichtbar machen (Kontakt speichern).
+ */
+function openDetailsAncestors(el) {
+  let node = el instanceof Element ? el.parentElement : null;
+  while (node) {
+    if (node.tagName === 'DETAILS') {
+      node.open = true;
+    }
+    node = node.parentElement;
+  }
+}
+
+document.addEventListener('invalid', (event) => {
+  const el = event.target;
+  if (!(el instanceof HTMLElement)) {
+    return;
+  }
+  const form = el.form;
+  if (!form || form.id !== 'dg-contact-main-form') {
+    return;
+  }
+  openDetailsAncestors(el);
+  // Nach Öffnen erneut melden, damit der Browser-Tooltip sichtbar wird.
+  window.setTimeout(() => {
+    try {
+      el.focus({ preventScroll: false });
+      el.reportValidity();
+    } catch (e) {
+      /* ignore */
+    }
+  }, 0);
+}, true);
+
+document.addEventListener('click', (event) => {
+  const btn = event.target.closest('button[type="submit"][form="dg-contact-main-form"], #dg-contact-main-form button[type="submit"]');
+  if (!btn) {
+    return;
+  }
+  const form = document.getElementById('dg-contact-main-form');
+  if (!(form instanceof HTMLFormElement)) {
+    return;
+  }
+  if (form.checkValidity()) {
+    return;
+  }
+  const firstInvalid = form.querySelector(':invalid');
+  if (firstInvalid instanceof HTMLElement) {
+    openDetailsAncestors(firstInvalid);
+  }
+}, true);
+
 document.addEventListener('change', (event) => {
   if (event.target.matches('[data-role-select]')) {
     syncEmployeeSection();

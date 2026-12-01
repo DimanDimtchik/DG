@@ -176,8 +176,10 @@
           <label class="dg-field dg-field--wide">
             <span><?= View::escape($meta['label']) ?><?= $required ? ' *' : '' ?></span>
             <input
-              type="url"
+              type="text"
               inputmode="url"
+              autocomplete="url"
+              data-website-url="1"
               name="<?= View::escape($name) ?>"
               value="<?= View::escape($value) ?>"
               data-health-insurer-website
@@ -190,8 +192,10 @@
           <label class="dg-field dg-field--wide">
             <span><?= View::escape($meta['label']) ?><?= $required ? ' *' : '' ?></span>
             <input
-              type="url"
+              type="text"
               inputmode="url"
+              autocomplete="url"
+              data-website-url="1"
               name="<?= View::escape($name) ?>"
               value="<?= View::escape($value) ?>"
               data-health-insurer-appointment
