@@ -577,6 +577,7 @@ final class ContactRepository
 
         self::writeOriginFirmNote($contactId, (string) ($data['origin_firm_note'] ?? ''));
 
+        $uploads = ContactFileStorage::reshapePhpFilesField($uploads);
         if ($hasEmployee && self::hasEmployeeUploads($uploads)) {
             $merged = ContactFileStorage::processUploads($contactId, $uploads, $existingFiles);
             $stmt = $pdo->prepare('UPDATE dg_contacts SET employee_files = :employee_files WHERE id = :id');

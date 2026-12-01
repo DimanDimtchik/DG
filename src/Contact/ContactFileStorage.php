@@ -105,6 +105,48 @@ final class ContactFileStorage
     }
 
         /**
+     * PHP liefert $_FILES['employee_files'] als
+     * name/type/tmp_name/error/size → [feld => …], nicht als [feld => name/…].
+     * Mobile/API kann bereits typ-schlüsselige Arrays übergeben — die bleiben unverändert.
+     *
+     * @param array<string, mixed> $uploads Roh-$_FILES['employee_files'] oder bereits umgebaut
+     * @return array<string, array<string, mixed>>
+     */
+    public static function reshapePhpFilesField(array $uploads): array
+    {
+        if ($uploads === []) {
+            return [];
+        }
+
+        $isPhpShape = isset($uploads['name'], $uploads['tmp_name'], $uploads['error'], $uploads['size'])
+            && (is_array($uploads['name']) || is_string($uploads['name']));
+        if (!$isPhpShape) {
+            return $uploads;
+        }
+
+        $names = $uploads['name'];
+        if (!is_array($names)) {
+            return [];
+        }
+
+        $out = [];
+        foreach ($names as $type => $nameVal) {
+            if (!is_string($type) || $type === '') {
+                continue;
+            }
+            $out[$type] = [
+                'name' => $nameVal,
+                'type' => $uploads['type'][$type] ?? (is_array($nameVal) ? [] : ''),
+                'tmp_name' => $uploads['tmp_name'][$type] ?? (is_array($nameVal) ? [] : ''),
+                'error' => $uploads['error'][$type] ?? (is_array($nameVal) ? [] : UPLOAD_ERR_NO_FILE),
+                'size' => $uploads['size'][$type] ?? (is_array($nameVal) ? [] : 0),
+            ];
+        }
+
+        return $out;
+    }
+
+    /**
      * Verarbeitet hochgeladene Belegdateien
      * @param int $contactId Kontakt-ID
      * @param array $uploads
@@ -114,6 +156,7 @@ final class ContactFileStorage
      */
     public static function processUploads(int $contactId, array $uploads, array $existing): array
     {
+        $uploads = self::reshapePhpFilesField($uploads);
         $files = self::normalizeFiles($existing);
         $dir = self::contactDir($contactId);
         if (!is_dir($dir) && !mkdir($dir, 0755, true) && !is_dir($dir)) {
