@@ -1,0 +1,6 @@
+Anrede;Vorname;Nachname;Firma;E-Mail;Telefon;Login;Kundennummer;Lieferantennummer;Straße;PLZ;Ort;Rolle
+Frau;Vera;BeideNr;Demo Partner GmbH;vera.beide@demo-import.ganz-om.invalid;030 2000 1001;demo-sonst-01;K-100501;L-70501;Partnerweg 1;10115;Berlin;
+Herr;Otto;FremdFormat;Altformat OHG;otto.fremd@demo-import.ganz-om.invalid;030 2000 1002;demo-sonst-02;112233;998877;Altstraße 2;20095;Hamburg;
+Frau;Paula;FehltNr;Nur Kreis KG;paula.fehlt@demo-import.ganz-om.invalid;030 2000 1003;demo-sonst-03;;;Kreisallee 3;80331;München;
+Herr;Kurt;Konflikt;Doppel Nr AG;kurt.konflikt@demo-import.ganz-om.invalid;030 2000 1004;demo-sonst-04;K-100501;L-70599;Konfliktweg 4;50667;Köln;
+Frau;Mara;Mitarbeiter;;mara.ma@demo-import.ganz-om.invalid;030 2000 1005;demo-sonst-05;;;Büro 5;90402;Nürnberg;mitarbeiter

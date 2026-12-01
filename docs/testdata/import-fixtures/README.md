@@ -69,6 +69,16 @@ Rolle in den Dateien: `mitarbeiter`. Domain jeweils `@demo-import.ganz-om.invali
 | `kontakte/kontakte-excel.xml` | tabellarisch XML (`row`) |
 | `kontakte/kontakte-excel.json` | JSON (`rows`) |
 
+### Sonstiges-Import (CI6)
+
+| Datei | Zweck |
+|-------|--------|
+| `kontakte/kontakte-sonstiges.csv` | Modus **Sonstiges**: beide Nummern, Format-fremd, fehlende Nr., Datei-Konflikt (gleiche KdNr), MA-Zeile |
+
+Demo-Logins: `demo-sonst-01` … `demo-sonst-05` · E-Mails `@demo-import.ganz-om.invalid`.
+
+**UI-Smoke (Dev):** Kontakte → Import → Quellsystem **Anderes Programm**, Datei `kontakte-sonstiges.csv`, Standard-Rolle/Modus **Sonstiges**, Rolle erzwingen **aus**, optional Kalender-Haken → Prüflisten Nummern anpassen → Nummernkonflikt → Mitarbeiter prüfen. Noch kein finales Speichern bis Persistenz nachgezogen ist. Selftest: `php bin/contact-import-sonstiges-selftest.php`.
+
 ## Stunden-Dateien (01.06.2026–19.09.2026, Werktage)
 
 | Datei | Quellsystem |

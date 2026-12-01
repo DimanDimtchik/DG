@@ -5457,6 +5457,146 @@ switch ($path) {
             exit;
         }
 
+        // POST: Sonstiges-Import CI3 — Format-Remaps übernehmen
+        if ($page === 'kontakte' && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_import_sonstiges_remap_accept'])) {
+            if (!MenuRegistry::canAccess($user, 'kontakte')) {
+                header('Location: /app', true, 302);
+                exit;
+            }
+            if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            if (!ContactFileImportService::isAllowed($user)) {
+                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            $postedRows = is_array($_POST['remap_row'] ?? null) ? $_POST['remap_row'] : [];
+            $result = ContactImportSonstigesNumbers::acceptRemapsFromPost($postedRows);
+            if ($result === null) {
+                Flash::set('warning', 'Keine offenen Import-Vorschläge vorhanden.');
+            } elseif ($result['accepted'] < 1) {
+                Flash::set('warning', 'Keine Zeile zum Übernehmen markiert.');
+            } elseif ($result['pending'] > 0) {
+                Flash::set('success', $result['accepted'] . ' Nummern-Anpassung(en) übernommen. Es bleiben noch offene Zeilen.');
+            } else {
+                Flash::set('success', $result['accepted'] . ' Nummern-Anpassung(en) übernommen. Kontakte noch nicht gespeichert.');
+            }
+            header('Location: /app?page=kontakte', true, 302);
+            exit;
+        }
+
+        // POST: Sonstiges-Import — Nummernkonflikte lösen
+        if ($page === 'kontakte' && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_import_sonstiges_conflict_resolve'])) {
+            if (!MenuRegistry::canAccess($user, 'kontakte')) {
+                header('Location: /app', true, 302);
+                exit;
+            }
+            if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            if (!ContactFileImportService::isAllowed($user)) {
+                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            $posted = is_array($_POST['conflict'] ?? null) ? $_POST['conflict'] : [];
+            $result = ContactImportSonstigesNumbers::resolveConflictsFromPost($posted);
+            if ($result === null) {
+                Flash::set('warning', 'Keine offenen Import-Vorschläge vorhanden.');
+            } elseif ($result['resolved'] < 1 && $result['skipped_rows'] < 1) {
+                Flash::set('warning', 'Bitte für Konflikte eine Aktion wählen.');
+            } elseif ($result['pending'] > 0) {
+                Flash::set(
+                    'success',
+                    'Konflikte bearbeitet'
+                    . ($result['skipped_rows'] > 0 ? (', ' . $result['skipped_rows'] . ' Zeile(n) übersprungen') : '')
+                    . '. Es bleiben noch offene Konflikte.'
+                );
+            } else {
+                Flash::set(
+                    'success',
+                    'Nummernkonflikte erledigt'
+                    . ($result['skipped_rows'] > 0 ? (', ' . $result['skipped_rows'] . ' Zeile(n) übersprungen') : '')
+                    . '. Kontakte noch nicht gespeichert.'
+                );
+            }
+            header('Location: /app?page=kontakte', true, 302);
+            exit;
+        }
+
+        // POST: Sonstiges-Import CI5 — Mitarbeiter-Verdacht entscheiden
+        if ($page === 'kontakte' && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_import_sonstiges_staff_resolve'])) {
+            if (!MenuRegistry::canAccess($user, 'kontakte')) {
+                header('Location: /app', true, 302);
+                exit;
+            }
+            if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            if (!ContactFileImportService::isAllowed($user)) {
+                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            $posted = is_array($_POST['staff_row'] ?? null) ? $_POST['staff_row'] : [];
+            $result = ContactImportSonstigesNumbers::resolveStaffFromPost($posted);
+            if ($result === null) {
+                Flash::set('warning', 'Keine offenen Import-Vorschläge vorhanden.');
+            } elseif ($result['decided'] < 1) {
+                Flash::set('warning', 'Bitte für die Zeilen Mitarbeiter oder Geschäftspartner wählen.');
+            } elseif ($result['pending'] > 0) {
+                Flash::set(
+                    'success',
+                    $result['decided'] . ' Entscheidung(en) übernommen. Es bleiben noch offene Zeilen.'
+                );
+            } else {
+                $parts = [];
+                if ($result['as_employee'] > 0) {
+                    $parts[] = $result['as_employee'] . ' als Mitarbeiter';
+                }
+                if ($result['as_partner'] > 0) {
+                    $parts[] = $result['as_partner'] . ' als Geschäftspartner';
+                }
+                Flash::set(
+                    'success',
+                    'Mitarbeiter-Prüfung erledigt'
+                    . ($parts !== [] ? (' (' . implode(', ', $parts) . ')') : '')
+                    . '. Kontakte noch nicht gespeichert.'
+                );
+            }
+            header('Location: /app?page=kontakte', true, 302);
+            exit;
+        }
+
+        // POST: Sonstiges-Import Staging verwerfen
+        if ($page === 'kontakte' && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_import_sonstiges_discard'])) {
+            if (!MenuRegistry::canAccess($user, 'kontakte')) {
+                header('Location: /app', true, 302);
+                exit;
+            }
+            if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            if (!ContactFileImportService::isAllowed($user)) {
+                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            ContactImportSonstigesNumbers::clearStaging();
+            Flash::set('success', 'Import-Vorschläge verworfen.');
+            header('Location: /app?page=kontakte', true, 302);
+            exit;
+        }
+
         // POST: Kontakt löschen
         if ($page === 'kontakte' && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_delete'])) {
             if (!MenuRegistry::canAccess($user, 'kontakte') || !RoleResolver::canEdit($user)) {
@@ -10150,6 +10290,9 @@ switch ($path) {
                     $contactImportErrors = $_SESSION['dg_contact_import_errors'];
                     unset($_SESSION['dg_contact_import_errors']);
                 }
+                $contactImportSonstigesRemaps = ContactImportSonstigesNumbers::remapReviewRows();
+                $contactImportSonstigesConflicts = ContactImportSonstigesNumbers::conflictReviewRows();
+                $contactImportSonstigesStaffSuspects = ContactImportSonstigesNumbers::staffSuspectReviewRows();
                 $contentTemplate = 'modules/kontakte';
                 $title = 'Kontakte';
                 $currentPage = 'kontakte';

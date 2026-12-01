@@ -5,11 +5,17 @@
 /** @var string $contactRoleFilter */
 /** @var array{type: string, message: string}|null $flash */
 /** @var list<string> $contactImportErrors */
+/** @var list<array{row: int, display_name: string, customer: ?array{alt: string, neu: string}, supplier: ?array{alt: string, neu: string}}> $contactImportSonstigesRemaps */
+/** @var list<array<string, mixed>> $contactImportSonstigesConflicts */
+/** @var list<array<string, mixed>> $contactImportSonstigesStaffSuspects */
 $search = $contactSearch ?? '';
 $roleFilter = $contactRoleFilter ?? '';
 $list = $contactList ?? ['items' => [], 'total' => 0, 'page' => 1, 'per_page' => 10, 'total_pages' => 1, 'per_page_key' => ListPagination::DEFAULT];
 $perPageKey = (string) ($list['per_page_key'] ?? ListPagination::DEFAULT);
 $importErrors = is_array($contactImportErrors ?? null) ? $contactImportErrors : [];
+$contactImportSonstigesRemaps = is_array($contactImportSonstigesRemaps ?? null) ? $contactImportSonstigesRemaps : [];
+$contactImportSonstigesConflicts = is_array($contactImportSonstigesConflicts ?? null) ? $contactImportSonstigesConflicts : [];
+$contactImportSonstigesStaffSuspects = is_array($contactImportSonstigesStaffSuspects ?? null) ? $contactImportSonstigesStaffSuspects : [];
 $baseUrl = '/app?page=kontakte';
 $listExtraQuery = array_filter([
     's' => $search !== '' ? $search : null,
@@ -110,13 +116,15 @@ $filterUrl = static function (string $role) use ($baseUrl, $search, $perPageKey)
           <input type="file" name="contact_import_file" accept="<?= View::escape($tabularAccept) ?>" required>
         </label>
         <label class="dg-contact-import__file">
-          <span>Standard-Rolle (wenn Spalte Rolle leer)</span>
+          <span>Standard-Rolle / Modus (wenn Spalte Rolle leer)</span>
           <select name="default_role">
             <option value="mitarbeiter">Mitarbeiter</option>
             <option value="kunde">Kunde</option>
             <option value="lieferant">Lieferant</option>
+            <option value="sonstiges">Sonstiges</option>
           </select>
         </label>
+        <p class="dg-field-hint">Sonstiges: ein Kontakt für Kunde und Lieferant; Nummern aus der Datei oder aus dem Nummernkreis. Danach ggf. Prüflisten.</p>
         <label class="dg-contact-import__file">
           <span>Bei bestehendem Kontakt (E-Mail / Login / KdNr / LiefNr)</span>
           <select name="on_duplicate">
@@ -183,6 +191,21 @@ $filterUrl = static function (string $role) use ($baseUrl, $search, $perPageKey)
       </ul>
     </section>
   <?php endif; ?>
+
+  <?php
+    View::partial('partials/contact-import-sonstiges-remap', [
+        'contactImportSonstigesRemaps' => $contactImportSonstigesRemaps,
+        'user' => $user,
+    ]);
+    View::partial('partials/contact-import-sonstiges-conflict', [
+        'contactImportSonstigesConflicts' => $contactImportSonstigesConflicts,
+        'user' => $user,
+    ]);
+    View::partial('partials/contact-import-sonstiges-staff', [
+        'contactImportSonstigesStaffSuspects' => $contactImportSonstigesStaffSuspects,
+        'user' => $user,
+    ]);
+  ?>
 
   <details class="dg-contact-import" open>
     <summary>Kontaktliste (<?= (int) $list['total'] ?>)</summary>

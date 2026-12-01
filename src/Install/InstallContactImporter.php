@@ -16,7 +16,12 @@ final class InstallContactImporter
      *   create_calendar?: bool,
      *   calendar_area_id?: int,
      *   on_duplicate?: 'skip'|'update_empty'|'update_all',
-     *   seen?: array{email: array<string, true>, login: array<string, true>}
+     *   seen?: array{email: array<string, true>, login: array<string, true>},
+     *   sonstiges_proposals?: list<array<string, mixed>>,
+     *   sonstiges_next_customer?: callable(): string,
+     *   sonstiges_next_supplier?: callable(): string,
+     *   sonstiges_customer_document?: array<string, mixed>,
+     *   sonstiges_supplier_document?: array<string, mixed>
      * } $options
      * @return array{
      *   done: bool,
@@ -28,7 +33,9 @@ final class InstallContactImporter
      *   errors: list<string>,
      *   message: string,
      *   next_offset?: int,
-     *   seen?: array{email: array<string, true>, login: array<string, true>}
+     *   seen?: array{email: array<string, true>, login: array<string, true>},
+     *   staged?: bool,
+     *   sonstiges_proposals?: list<array<string, mixed>>
      * }
      */
     public static function importBatch(
@@ -49,6 +56,8 @@ final class InstallContactImporter
                 'errors' => ['Die Datei enthält keine Datenzeilen.'],
                 'message' => 'Keine Datenzeilen gefunden.',
                 'seen' => $options['seen'] ?? ['email' => [], 'login' => []],
+                'staged' => ContactImportSonstigesNumbers::isMode((string) ($options['default_role'] ?? '')),
+                'sonstiges_proposals' => $options['sonstiges_proposals'] ?? [],
             ];
         }
 
@@ -62,6 +71,8 @@ final class InstallContactImporter
         if ($forceRole === '') {
             $forceRole = null;
         }
+        $isSonstiges = ContactImportSonstigesNumbers::isMode($defaultRole)
+            || ($forceRole !== null && ContactImportSonstigesNumbers::isMode($forceRole));
         $createCalendar = !empty($options['create_calendar']);
         $calendarAreaId = max(0, (int) ($options['calendar_area_id'] ?? 0));
         $onDuplicate = (string) ($options['on_duplicate'] ?? 'skip');
@@ -74,6 +85,38 @@ final class InstallContactImporter
         }
         if (!isset($seen['login']) || !is_array($seen['login'])) {
             $seen['login'] = [];
+        }
+        /** @var list<array<string, mixed>> $sonstigesProposals */
+        $sonstigesProposals = is_array($options['sonstiges_proposals'] ?? null)
+            ? $options['sonstiges_proposals']
+            : [];
+        $sonstigesNextCustomer = is_callable($options['sonstiges_next_customer'] ?? null)
+            ? $options['sonstiges_next_customer']
+            : null;
+        $sonstigesNextSupplier = is_callable($options['sonstiges_next_supplier'] ?? null)
+            ? $options['sonstiges_next_supplier']
+            : null;
+        $sonstigesCustomerDoc = is_array($options['sonstiges_customer_document'] ?? null)
+            ? $options['sonstiges_customer_document']
+            : NumberRangeSettings::documentDefaults();
+        $sonstigesSupplierDoc = is_array($options['sonstiges_supplier_document'] ?? null)
+            ? $options['sonstiges_supplier_document']
+            : NumberRangeSettings::documentDefaults();
+        if ($isSonstiges && ($sonstigesNextCustomer === null || $sonstigesNextSupplier === null)) {
+            $custAlloc = ContactImportSonstigesNumbers::makeAllocator(
+                is_array($options['sonstiges_customer_document'] ?? null)
+                    ? $options['sonstiges_customer_document']
+                    : (Database::isConfigured() ? NumberRangeSettings::document('customer') : NumberRangeSettings::documentDefaults())
+            );
+            $suppAlloc = ContactImportSonstigesNumbers::makeAllocator(
+                is_array($options['sonstiges_supplier_document'] ?? null)
+                    ? $options['sonstiges_supplier_document']
+                    : (Database::isConfigured() ? NumberRangeSettings::document('supplier') : NumberRangeSettings::documentDefaults())
+            );
+            $sonstigesNextCustomer = $custAlloc['next'];
+            $sonstigesNextSupplier = $suppAlloc['next'];
+            $sonstigesCustomerDoc = $custAlloc['document'];
+            $sonstigesSupplierDoc = $suppAlloc['document'];
         }
 
         $map = InstallCsvHelper::mapColumns($rows[0], InstallCsvHelper::mergeAliases([
@@ -161,7 +204,31 @@ final class InstallContactImporter
                 if ($roleRaw === '') {
                     $roleRaw = $defaultRole;
                 }
+                if ($isSonstiges && ContactImportSonstigesNumbers::isMode($roleRaw)) {
+                    $roleRaw = 'kunde';
+                }
                 $role = self::normalizeRoleInput($roleRaw);
+                $staffSuspect = false;
+                if ($isSonstiges) {
+                    $rowRoleRaw = trim((string) ($raw['contact_role'] ?? ''));
+                    $rowRole = $rowRoleRaw !== '' ? self::normalizeRoleInput($rowRoleRaw) : '';
+                    $forcedStaff = $forceRole !== null
+                        && !ContactImportSonstigesNumbers::isMode($forceRole)
+                        && ContactRepository::isStaffContactRole(self::normalizeRoleInput($forceRole));
+                    if ($forceRole !== null && ContactImportSonstigesNumbers::isMode($forceRole)) {
+                        $role = 'dg_kunde';
+                        $staffSuspect = false;
+                    } elseif ($forcedStaff) {
+                        // Erzwungener Default Mitarbeiter → Review (CI5), nicht still übernehmen
+                        $role = self::normalizeRoleInput($forceRole);
+                        $staffSuspect = true;
+                    } elseif ($rowRole !== '' && ContactRepository::isStaffContactRole($rowRole)) {
+                        $role = $rowRole;
+                        $staffSuspect = true;
+                    } elseif (ContactImportSonstigesNumbers::isMode($defaultRole) && $rowRoleRaw === '') {
+                        $role = 'dg_kunde';
+                    }
+                }
 
                 // Eigenmitarbeiter / Mitarbeiter: leere Firma → eigener Firmenname aus Einstellungen
                 if ($companyName === '' && ContactRepository::isStaffContactRole($role)) {
@@ -186,6 +253,77 @@ final class InstallContactImporter
                     'address1_country' => ($raw['country'] ?? '') !== '' ? $raw['country'] : 'DE',
                     'contact_role' => $role,
                 ];
+
+                if ($isSonstiges) {
+                    if ($sonstigesNextCustomer === null || $sonstigesNextSupplier === null) {
+                        throw new RuntimeException('Sonstiges-Nummernkreis nicht initialisiert.');
+                    }
+                    $resolved = ContactImportSonstigesNumbers::resolveBoth(
+                        $customerNumber,
+                        $supplierNumber,
+                        $sonstigesCustomerDoc,
+                        $sonstigesSupplierDoc,
+                        $sonstigesNextCustomer,
+                        $sonstigesNextSupplier
+                    );
+                    $payload['customer_number'] = $resolved['customer_number'];
+                    $payload['supplier_number'] = $resolved['supplier_number'];
+                    if ($resolved['note_append'] !== '') {
+                        $payload['contact_note'] = $resolved['note_append'];
+                    }
+
+                    if ($existing !== null && $onDuplicate === 'skip') {
+                        $duplicates++;
+                        $skipped++;
+                        $errors[] = 'Zeile ' . ($i + 1) . ': bereits vorhanden (' . $matchHint . ') — übersprungen.';
+                        self::markSeen($seen, $emailKey, $existing->login);
+                        $processed++;
+                        $offset = $i;
+                        continue;
+                    }
+
+                    $login = '';
+                    if ($existing !== null) {
+                        $login = $existing->login;
+                        $form = ContactRepository::toForm($existing);
+                        $merged = self::mergeIncoming($form, $payload, $onDuplicate === 'update_all');
+                        $merged['login'] = $login;
+                        $merged['customer_number'] = $payload['customer_number'];
+                        $merged['supplier_number'] = $payload['supplier_number'];
+                        if (!empty($payload['contact_note'])) {
+                            $oldNote = trim((string) ($form['contact_note'] ?? ''));
+                            $merged['contact_note'] = $oldNote === ''
+                                ? $payload['contact_note']
+                                : ($oldNote . "\n" . $payload['contact_note']);
+                        }
+                        $merged['contact_role'] = $role;
+                        $payload = $merged;
+                    } else {
+                        $loginBase = $loginFromFile !== '' ? $loginFromFile : ($email !== '' ? $email : $displayName);
+                        $login = InstallCsvHelper::uniqueLogin(
+                            $loginBase,
+                            static fn (string $candidate): bool => ContactRepository::loginExists($candidate)
+                                || isset($seen['login'][strtolower($candidate)])
+                        );
+                        $payload['login'] = $login;
+                    }
+
+                    $sonstigesProposals[] = [
+                        'row' => $i + 1,
+                        'display_name' => $displayName,
+                        'payload' => $payload,
+                        'remaps' => $resolved['remaps'],
+                        'existing_id' => $existing !== null ? $existing->id : null,
+                        'staff_suspect' => $staffSuspect,
+                        'match_hint' => $matchHint,
+                        'create_calendar' => $createCalendar && ContactRepository::isStaffContactRole($role),
+                        'calendar_area_id' => $calendarAreaId,
+                    ];
+                    self::markSeen($seen, $emailKey, $login);
+                    $processed++;
+                    $offset = $i;
+                    continue;
+                }
 
                 if ($existing !== null) {
                     if ($onDuplicate === 'skip') {
@@ -248,6 +386,21 @@ final class InstallContactImporter
             $parts[] = $duplicates . ' Duplikate';
         }
 
+        $message = $done
+            ? ('Kontakte: ' . ($parts !== [] ? implode(', ', $parts) : 'keine Änderungen') . '.')
+            : sprintf('Kontakte werden importiert … (%d%%)', $progress);
+        if ($isSonstiges && $done) {
+            $remapCount = 0;
+            foreach ($sonstigesProposals as $proposal) {
+                $remapCount += count($proposal['remaps'] ?? []);
+            }
+            $message = sprintf(
+                'Sonstiges: %d Kontakt-Vorschläge vorbereitet (noch nicht gespeichert)%s.',
+                count($sonstigesProposals),
+                $remapCount > 0 ? (', ' . $remapCount . ' Nummern-Anpassungen') : ''
+            );
+        }
+
         return [
             'done' => $done,
             'progress' => $progress,
@@ -256,11 +409,11 @@ final class InstallContactImporter
             'skipped' => $skipped,
             'duplicates' => $duplicates,
             'errors' => $errors,
-            'message' => $done
-                ? ('Kontakte: ' . ($parts !== [] ? implode(', ', $parts) : 'keine Änderungen') . '.')
-                : sprintf('Kontakte werden importiert … (%d%%)', $progress),
+            'message' => $message,
             'next_offset' => $offset,
             'seen' => $seen,
+            'staged' => $isSonstiges,
+            'sonstiges_proposals' => $sonstigesProposals,
         ];
     }
 
@@ -294,6 +447,7 @@ final class InstallContactImporter
             'administrator', 'admin' => 'administrator',
             'lieferant', 'supplier' => 'lieferant',
             'kunde', 'dg_kunde', 'customer', 'client' => 'dg_kunde',
+            'sonstiges', 'sonstige', 'other_partner', 'kunde_lieferant' => 'sonstiges',
             default => $raw !== '' ? $raw : 'dg_kunde',
         };
     }

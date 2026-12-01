@@ -29,7 +29,10 @@ final class ContactFileImportService
      *   duplicates: int,
      *   skipped: int,
      *   errors: list<string>,
-     *   message: string
+     *   message: string,
+     *   staged?: bool,
+     *   proposal_count?: int,
+     *   remap_count?: int
      * }
      */
     public static function importUpload(array $file, User $user, array $post): array
@@ -69,6 +72,7 @@ final class ContactFileImportService
         if (!in_array($onDuplicate, ['skip', 'update_empty', 'update_all'], true)) {
             $onDuplicate = 'update_empty';
         }
+        $isSonstiges = ContactImportSonstigesNumbers::isMode($defaultRole);
 
         $dir = DG_ROOT . '/storage/contact-import';
         if (!is_dir($dir) && !mkdir($dir, 0750, true) && !is_dir($dir)) {
@@ -78,6 +82,8 @@ final class ContactFileImportService
         if (!move_uploaded_file($tmp, $stored)) {
             throw new RuntimeException('Datei konnte nicht gespeichert werden.');
         }
+
+        ContactImportSonstigesNumbers::clearStaging();
 
         $seen = ['email' => [], 'login' => []];
         $options = [
@@ -89,6 +95,18 @@ final class ContactFileImportService
             'seen' => $seen,
         ];
 
+        if ($isSonstiges) {
+            $customerDoc = NumberRangeSettings::document('customer');
+            $supplierDoc = NumberRangeSettings::document('supplier');
+            $custAlloc = ContactImportSonstigesNumbers::makeAllocator($customerDoc);
+            $suppAlloc = ContactImportSonstigesNumbers::makeAllocator($supplierDoc);
+            $options['sonstiges_next_customer'] = $custAlloc['next'];
+            $options['sonstiges_next_supplier'] = $suppAlloc['next'];
+            $options['sonstiges_customer_document'] = $customerDoc;
+            $options['sonstiges_supplier_document'] = $supplierDoc;
+            $options['sonstiges_proposals'] = [];
+        }
+
         $imported = 0;
         $updated = 0;
         $duplicates = 0;
@@ -97,17 +115,27 @@ final class ContactFileImportService
         $offset = 0;
         $batches = 0;
         $done = false;
+        /** @var list<array<string, mixed>> $sonstigesProposals */
+        $sonstigesProposals = [];
+        $lastMessage = '';
 
         try {
             do {
                 $options['seen'] = $seen;
+                if ($isSonstiges) {
+                    $options['sonstiges_proposals'] = $sonstigesProposals;
+                }
                 $batch = InstallContactImporter::importBatch($stored, $offset, $source, $options);
                 $imported += (int) ($batch['imported'] ?? 0);
                 $updated += (int) ($batch['updated'] ?? 0);
                 $duplicates += (int) ($batch['duplicates'] ?? 0);
                 $skipped += (int) ($batch['skipped'] ?? 0);
+                $lastMessage = (string) ($batch['message'] ?? $lastMessage);
                 if (isset($batch['seen']) && is_array($batch['seen'])) {
                     $seen = $batch['seen'];
+                }
+                if ($isSonstiges && isset($batch['sonstiges_proposals']) && is_array($batch['sonstiges_proposals'])) {
+                    $sonstigesProposals = $batch['sonstiges_proposals'];
                 }
                 foreach ($batch['errors'] ?? [] as $err) {
                     if (count($errors) < 40) {
@@ -124,6 +152,57 @@ final class ContactFileImportService
             }
         } finally {
             @unlink($stored);
+        }
+
+        if ($isSonstiges) {
+            $remaps = [];
+            foreach ($sonstigesProposals as $proposal) {
+                foreach ($proposal['remaps'] ?? [] as $remap) {
+                    if (is_array($remap)) {
+                        $remaps[] = array_merge($remap, [
+                            'row' => (int) ($proposal['row'] ?? 0),
+                            'display_name' => (string) ($proposal['display_name'] ?? ''),
+                        ]);
+                    }
+                }
+            }
+            $staging = ContactImportSonstigesNumbers::attachConflicts([
+                'created_at' => date('c'),
+                'source' => $source,
+                'proposals' => $sonstigesProposals,
+                'remaps' => $remaps,
+                'create_calendar_requested' => $createCalendar,
+            ]);
+            ContactImportSonstigesNumbers::storeStaging($staging);
+            $conflictCount = count($staging['conflicts'] ?? []);
+            $staffSuspectCount = count(ContactImportSonstigesNumbers::staffSuspectReviewRows($staging));
+
+            $msg = $lastMessage !== ''
+                ? $lastMessage
+                : sprintf(
+                    'Sonstiges: %d Kontakt-Vorschläge vorbereitet (noch nicht gespeichert).',
+                    count($sonstigesProposals)
+                );
+            if ($conflictCount > 0) {
+                $msg .= ' ' . $conflictCount . ' Nummernkonflikt(e) zur Prüfung.';
+            }
+            if ($staffSuspectCount > 0) {
+                $msg .= ' ' . $staffSuspectCount . ' Mitarbeiter-Verdacht zur Prüfung.';
+            }
+
+            return [
+                'imported' => 0,
+                'updated' => 0,
+                'duplicates' => $duplicates,
+                'skipped' => $skipped,
+                'errors' => $errors,
+                'message' => $msg,
+                'staged' => true,
+                'proposal_count' => count($sonstigesProposals),
+                'remap_count' => count($remaps),
+                'conflict_count' => $conflictCount,
+                'staff_suspect_count' => $staffSuspectCount,
+            ];
         }
 
         $parts = [];
