@@ -71,7 +71,7 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 | Client: ZUGFeRD/XRechnung/UBL, Textlayer, Tesseract | `assets/js/buchhaltung-import.mjs` | ✅ vorhanden |
 | Filter „Nur Entwürfe“ / Hinweis Install | `views/modules/buchhaltung-belege.php` | ✅ |
 | CRM-Massenimport Belege | — | ❌ |
-| Review-Liste Import-Entwürfe | — | ❌ |
+| Review-Liste Import-Entwürfe | `VoucherImportReviewService` + Partial | ✅ BI3a–c |
 | Kontakt-Match vor Formular | — | ❌ / schwach |
 | Selftest Fixtures Beleg-OCR | — | ❌ |
 
@@ -84,7 +84,7 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 | **BI0** | Spec / dieser Plan | [x] 2026-12-02 | 🟢 |
 | **BI1** | Docs-Nachzug Ist/Ziel + Verweise TODOS/IMPORT | [x] 2026-12-02 | 🟢 |
 | **BI2** | CRM-Upload: Dateien/ZIP → Entwürfe (Kern wiederverwenden) | [x] BI2a–d ✅ 2026-12-02 | 🟡🔴 |
-| **BI3** | Review-Liste Import-Entwürfe (Status, Lücken, Öffnen) | [~] BI3a ✅ | 🟡🔴 |
+| **BI3** | Review-Liste Import-Entwürfe (Status, Lücken, Öffnen) | [x] BI3a–c ✅ 2026-12-02 | 🟡🔴 |
 | **BI4** | Vorschlagsqualität: E-Rechnung / Text / OCR → Felder härten + Fixtures | [~] BI4a ✅ | 🟡🔴 |
 | **BI5** | Kontakt-Match-Vorschlag (ohne Auto-Anlage) | [~] BI5a ✅ | 🟡🔴 |
 | **BI6** | Konto-/Steuer-Hinweis (nur Vorschlag, SKR-Instanz) | [x] BI6a–b ✅ 2026-12-02 | 🟡 |
@@ -256,12 +256,16 @@ Keine neue CRM-Rolle. Kein Tenant-/Firmen-Hardcode.
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | BI3a | Liste/Filter: Import-Entwürfe mit Lücken (Kontakt / Betrag / Datum / Datei) · Endnutzer-Texte | 🟡 | [x] 2026-12-02 |
-| BI3b | Aktionen: Öffnen · „erledigt/geprüft“ markieren (ohne Buchung) · optional ausblenden | 🟡 | [ ] |
-| BI3c | Smoke: nach BI2 Liste zeigt Lücken; nach manuellem Ausfüllen verschwindet/ändert Status | 🔴 | [ ] |
+| BI3b | Aktionen: Öffnen · „erledigt/geprüft“ markieren (ohne Buchung) · optional ausblenden | 🟡 | [x] 2026-12-02 |
+| BI3c | Smoke: nach BI2 Liste zeigt Lücken; nach manuellem Ausfüllen verschwindet/ändert Status | 🔴 | [x] 2026-12-02 |
 
-**Prompt:** `Nur Mini-ID BI3b laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Review-Aktionen (geprüft/ausblenden). Kein OCR-Refactor.`
+**Prompt:** `Nur Mini-ID BI4b laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Parse/Vorschlag-Härte. Kein Server-OCR.`
 
 **BI3a-Notiz:** `VoucherImportReviewService` (Query + Lücken Kontakt/Betrag/Datum/Datei) · Partial `views/partials/belege-import-review.php` · GET `import_gap` · Selftest `bin/voucher-import-review-bi3a-selftest.php`. Öffnen-Link vorhanden; „geprüft“/Ausblenden = BI3b. Datum-Lücke = Belegdatum noch Anlagetag (Import-Platzhalter).
+
+**BI3b-Notiz:** Migration **170** `import_reviewed_at/by` + `import_hidden_at/by` · Aktionen Geprüft / Ausblenden / Wieder anzeigen (POST, CSRF, Audit, **keine** Buchung/`is_draft=0`) · GET `import_review` · Selftest `bin/voucher-import-review-bi3b-selftest.php`.
+
+**BI3c-Smoke-Notiz (ganz-om.de, 2026-12-02):** CLI `php bin/voucher-import-review-bi3c-smoke.php --cleanup-after` — 3 CRM-Import-Entwürfe IDs **57/58/59**; offene Liste zeigt Kontakt-/Betrag-/Datum-Lücken; nach Ausfüllen (Kontakt+Betrag+Datum) ID **57** weg aus offener Lücken-Liste bei `is_draft=1`; Geprüft ID **58** → Ansicht Geprüft; Ausblenden/Wieder-anzeigen ID **59**; Migration 170 gelaufen. BI3b-Dateien selektiv auf Dev gesynct. Cleanup im Lauf.
 
 **Nicht:** Massen-Auto-Fill, Storno, DATEV.
 
@@ -544,7 +548,7 @@ Nur Spezifikation — Code/API/UI = **BI6b**. Kein Konto anlegen, keine Hauptbuc
 ## Abnahme Welle 1 (kurz)
 
 - [x] CRM: mehrere Dateien → Entwürfe mit Anhang (BI2d Dev 2026-12-02, IDs 47–49)  
-- [ ] Review-Liste zeigt Lücken; nach Pflege aktualisiert  
+- [x] Review-Liste zeigt Lücken; nach Pflege aktualisiert (BI3c Dev 2026-12-02, IDs 57–59)  
 - [ ] E-Rechnung oder Text-PDF füllt Vorschläge; Übernahme nur bestätigt  
 - [ ] Kontakt-Match ohne Auto-Anlage  
 - [ ] Install-Import nutzt denselben Kern  

@@ -11,7 +11,9 @@
  *   items?: list<array<string, mixed>>,
  *   total?: int,
  *   gap_filter?: string,
- *   gap_counts?: array{any?: int, contact?: int, amount?: int, date?: int, file?: int}
+ *   status_filter?: string,
+ *   gap_counts?: array{any?: int, contact?: int, amount?: int, date?: int, file?: int},
+ *   status_counts?: array{open?: int, reviewed?: int, hidden?: int}
  * } $voucherImportReview
  * @var list<int> $voucherYears
  * @var array<int, int> $voucherFileCounts
@@ -169,6 +171,7 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
         'voucherImportReview' => $voucherImportReview ?? null,
         'dbConnected' => $dbConnected,
         'isDienstleistungenFocus' => $isDienstleistungenFocus,
+        'canEdit' => $canEdit,
     ]);
   ?>
 
