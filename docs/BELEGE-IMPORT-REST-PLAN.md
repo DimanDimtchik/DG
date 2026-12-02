@@ -86,7 +86,7 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 | **BI2** | CRM-Upload: Dateien/ZIP → Entwürfe (Kern wiederverwenden) | [x] BI2a–d ✅ 2026-12-02 | 🟡🔴 |
 | **BI3** | Review-Liste Import-Entwürfe (Status, Lücken, Öffnen) | [~] BI3a ✅ | 🟡🔴 |
 | **BI4** | Vorschlagsqualität: E-Rechnung / Text / OCR → Felder härten + Fixtures | [~] BI4a ✅ | 🟡🔴 |
-| **BI5** | Kontakt-Match-Vorschlag (ohne Auto-Anlage) | [ ] | 🟡🔴 |
+| **BI5** | Kontakt-Match-Vorschlag (ohne Auto-Anlage) | [~] BI5a ✅ | 🟡🔴 |
 | **BI6** | Konto-/Steuer-Hinweis (nur Vorschlag, SKR-Instanz) | [ ] | 🟡 |
 | **BI7** | Install-Pfad an CRM-Kern anbinden + Hinweistexte | [ ] | 🟡🟢 |
 | **BI8** | Gate: strukturierter CSV/Excel-Belegimport (Lexoffice/sevDesk) | [ ] | 🟢 → später 🟡 |
@@ -287,13 +287,92 @@ Keine neue CRM-Rolle. Kein Tenant-/Firmen-Hardcode.
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| BI5a | Spec: Match-Reihenfolge USt-IdNr. → exakter Name → Lieferantennummer; bei Mehrdeutigkeit Liste, kein Auto-Pick | 🟢 | [ ] |
+| BI5a | Spec: Match-Reihenfolge USt-IdNr. → exakter Name → Lieferantennummer; bei Mehrdeutigkeit Liste, kein Auto-Pick | 🟢 | [x] 2026-12-02 |
 | BI5b | API/Service: Vorschläge lesen (nur IDs/Namen), UI-Auswahl am Entwurf | 🟡 | [ ] |
 | BI5c | Smoke: bekannter Lieferant wird vorgeschlagen; unbekannter → Hinweis „Kontakt wählen/anlegen“ ohne Auto-Create | 🔴 | [ ] |
 
 **Prompt:** `Nur Mini-ID BI5b laut docs/BELEGE-IMPORT-REST-PLAN.md. Match-Vorschlag ohne Kontakt-Create.`
 
 **Nicht:** Dubletten-Merge historischer Kontakte, Import Sonstiges (eigener Plan).
+
+#### BI5a — Spec (verbindlich für BI5b–c) ✅ 2026-12-02
+
+Nur Spezifikation — Code/API = **BI5b**, Smoke = **BI5c**. Kein Kontakt-Create, kein Dubletten-Merge, kein Auto-`contact_id` am Entwurf.
+
+##### Ist (relevant)
+
+| Baustein | Verhalten heute |
+|----------|-----------------|
+| Entwurf | `VoucherRepository::createDraft`: `contact_id` immer `NULL`; `supplier_name` aus Dateiname / Payload |
+| CRM-Import | `VoucherDraftImportService`: kein Kontakt-Match |
+| Client-Analyse | `buchhaltung-import.mjs` / E-Rechnung / OCR: `supplier`, `vatId`, ggf. „Kundennummer beim Lieferanten“ — setzt Suchfeld, **kein** Auto-`contact_id` |
+| Kontaktsuche Belege | `VoucherApi::handleContactSearch` → `ContactRepository::pickerItems` = `LIKE %q%` (Name/Firma/E-Mail/KdNr/…) |
+| USt-IdNr. Kontakt | Spalte `dg_contacts.vat_id` — Speichern nur `trim`; **kein** `findByVatId` |
+| Exakter Name | **kein** Finder `display_name` / `company_name` |
+| Lieferantennummer CRM | `dg_contacts.supplier_number` · `ContactRepository::findBySupplierNumber` (TRIM, `ORDER BY id LIMIT 1`) |
+| „Kundennummer beim Lieferanten“ | Analyse-Feld → Form `supplier_customer_number` — **andere Semantik** als CRM-`supplier_number` |
+| Stilles Anlegen | verboten (BI0 / GoBD); Bridge legt nur Prefill für **manuelle** Kontaktanlage |
+
+##### Soll Match-Vorschlag (Welle 1)
+
+**Eingaben (aus Analyse oder manuell am Entwurf, beliebig viele leer):**
+
+| Eingabe | Quelle typisch | Normalisierung vor Match |
+|---------|----------------|--------------------------|
+| USt-IdNr. | E-Rechnung / OCR `vatId` | Leerzeichen/Punkte/Bindestriche entfernen; Buchstaben **Groß**; leerer String = Stufe überspringen |
+| Lieferantenname | `supplier` / `supplier_name` | `trim`; interne Mehrfach-Leerzeichen → ein Space; **kein** Fuzzy, keine Rechtsform-Strip in BI5 |
+| Lieferantennummer (CRM) | nur wenn explizit als CRM-LiefNr. bekannt/eingegeben | `trim`; leerer String = Stufe überspringen |
+
+**Nicht** als Match-Schlüssel in BI5: E-Mail, Login, Kundennummer (`customer_number`), „Kundennummer beim Lieferanten“ (`supplier_customer_number`), Steuernummer (`tax_number`), IBAN. (Sonst Verwechslung / falsche Treffer; optional später eigener Auftrag.)
+
+**Suchraum:** alle Zeilen in `dg_contacts` der **Instanz-DB** (kein Soft-Delete-Filter im Ist-Schema). Kein Tenant-Hardcode.  
+Rollenfilter Welle 1: **kein** Zwangsfilter „nur Lieferant“ — Treffer aller Rollen erlaubt; UI-Label darf Rolle/Nummer zeigen. (Eingangsbeleg oft Lieferant, aber Match darf nicht still verwerfen.)
+
+**Reihenfolge (streng nacheinander — erste Stufe mit ≥1 Treffer stoppt weitere Stufen):**
+
+1. **USt-IdNr.** — wenn Eingabe nach Normalisierung nicht leer: alle Kontakte mit normalisierter `vat_id` **gleich** der Eingabe.  
+   - 0 Treffer → Stufe 2  
+   - 1 Treffer → Vorschlagsliste mit genau diesem Kontakt (`confidence` = stark / Schlüssel `vat_id`)  
+   - ≥2 Treffer → **Liste**, kein Auto-Pick (`confidence` = mehrdeutig)
+2. **Exakter Name** — wenn Name-Eingabe nicht leer: Match wenn normalisierter Vergleichswert **zeichengenau gleich** (nach Trim/Space-Collapse; **case-insensitive**) gegen **eines** von: `company_name`, `display_name`, oder zusammengesetzt `first_name`+` `+`last_name` (nur wenn beide gesetzt).  
+   - LIKE/`%…%` / Phonetik / Teilstring: **verboten** in BI5  
+   - 0 / 1 / ≥2 wie oben (`confidence` Schlüssel `name`)
+3. **Lieferantennummer** — wenn CRM-LiefNr.-Eingabe nicht leer: `TRIM(supplier_number) = Eingabe` (wie bestehender Finder-Semantik; bei mehreren Zeilen **alle** liefern, nicht still `LIMIT 1` als einzige Wahrheit).  
+   - 0 / 1 / ≥2 wie oben (`confidence` Schlüssel `supplier_number`)
+
+Wenn alle Stufen 0 Treffer oder alle Eingaben leer: **leere Vorschlagsliste** + Endnutzer-Hinweis sinngemäß „Kein passender Kontakt — bitte wählen oder später anlegen.“ (Formulierung ohne Plan-Codes.)
+
+##### Ergebnis-Modell (für BI5b)
+
+| Feld | Regel |
+|------|-------|
+| Rückgabe | Liste `{ id, label, match_key, match_value_preview? }` — **keine** stillen Writes |
+| `label` | wie Picker: bevorzugt `company_name` sonst `display_name` sonst Personenname |
+| Eindeutig (genau 1) | UI darf Kontakt **vorauswählen/hervorheben**, setzt `contact_id` am Entwurf **erst nach Bestätigung** (Speichern / „Übernehmen“) |
+| Mehrdeutig (≥2) | nur Liste; Nutzer wählt einen oder verwirft; kein Default-Pick nach kleinster `id` |
+| `contact_id` schreiben | nur bestehende API/Formular-Pfade nach Nutzeraktion — Match-Service selbst **nie** |
+| Kontakt anlegen | **nie** aus Match; optional Link „Kontakt anlegen“ mit Prefill (bestehende Bridge) — eigener Klick |
+| Rechte | Lesen Vorschläge: Zugang Belege (`canAccess` buchhaltung-belege); Übernehmen/`contact_id`: zusätzlich `canEdit` + CSRF wie Beleg speichern |
+| Prüfbarkeit | Kurz vermerken, welcher Schlüssel traf (`USt-IdNr.` / Name / Lieferantennummer) — für Nachvollzug; keine Plan-Codes in UI |
+
+**API-/UI-Skizze (nicht implementieren in BI5a):**
+
+- Server: z. B. Service `suggestForVoucherDraft` / API-Action unter `/api/voucher` — Query: `vat_id`, `name`, `supplier_number` (und/oder `voucher_id` zum Lesen gespeicherter Entwurfsfelder)
+- UI: am Entwurf / Review — Vorschlagsliste + bestehende Kontaktsuche als Fallback
+- Endnutzer-Texte ohne Plan-Codes (`BI5` …)
+
+##### Abnahme BI5a
+
+| Prüfung | Ergebnis |
+|---------|----------|
+| Reihenfolge USt-IdNr. → exakter Name → Lieferantennummer dokumentiert | ✅ |
+| Mehrdeutigkeit = Liste, kein Auto-Pick; 1 Treffer = Vorschlag ohne stilles Write | ✅ |
+| Normalisierung USt/Name/LiefNr. + kein Fuzzy/LIKE für Name | ✅ |
+| Abgrenzung `supplier_customer_number` vs. `supplier_number` | ✅ |
+| Kein Auto-Create / kein Dubletten-Merge | ✅ |
+| Kein Code in diesem Chat | ✅ |
+
+**Nicht:** Service/API/UI (BI5b), Smoke (BI5c), OCR-Härte (BI4b), Konto-Vorschlag (BI6), Kontakt-Import Sonstiges.
 
 ---
 
