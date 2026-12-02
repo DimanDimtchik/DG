@@ -3,7 +3,7 @@
 > Agent-Regel: Pro Chat **eine** ID (`m0a` …). Spec nur dieser Abschnitt + genannte Dateien.  
 > Kein Deploy außer „deploy“. Flutter erst nach **M0c**. Kalender (M1) und Mitarbeiter (M2) nicht mischen.
 
-Stand: **2026-12-02** — M0 API + M1/M2 Backend + Flutter · **M1e** Umbuchen · **M1d** Push-Fundament.
+Stand: **2026-12-02** — M0 API + M1/M2 Backend + Flutter · **M1e** Umbuchen · **M1d** Push-Fundament · MA-Vertiefung: [`MOBILE-MA-FLUTTER-REST-PLAN.md`](MOBILE-MA-FLUTTER-REST-PLAN.md) (MF0 ✅, Code ab MF1).
 
 ---
 
@@ -96,13 +96,14 @@ Voraussetzung: Online-Buchung in Kalender-Einstellungen aktiv.
 
 ## Serie M2 — Mitarbeiter
 
-| ID | Inhalt |
-|----|--------|
+| ID | Inhalt | Status |
+|----|--------|--------|
 | M2a | Rechte: nur eigen; HR im CRM | ✅ |
 | M2b | profil + stempel + konto | ✅ |
 | M2c | abwesenheit + schichten | ✅ |
 | M2d | personalakte | ✅ |
 | M2e–g | Flutter Screens | ✅ Skelett |
+| M2h | Flutter Vertiefung (tokenarm MF0–MF7) | [~] Plan [`MOBILE-MA-FLUTTER-REST-PLAN.md`](MOBILE-MA-FLUTTER-REST-PLAN.md) · MF0 ✅ · weiter ab **MF1a** |
 
 ### Mitarbeiter-API
 
