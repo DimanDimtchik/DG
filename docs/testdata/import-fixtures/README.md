@@ -79,6 +79,17 @@ Demo-Logins: `demo-sonst-01` … `demo-sonst-05` · E-Mails `@demo-import.ganz-o
 
 **UI-Smoke (Dev):** Kontakte → Import → Quellsystem **Anderes Programm**, Datei `kontakte-sonstiges.csv`, Standard-Rolle/Modus **Sonstiges**, Rolle erzwingen **aus**, optional Kalender-Haken → Prüflisten Nummern anpassen → Nummernkonflikt → Mitarbeiter prüfen. Noch kein finales Speichern bis Persistenz nachgezogen ist. Selftest: `php bin/contact-import-sonstiges-selftest.php`.
 
+## Belege (BI4a — Vorschlagsqualität)
+
+| Datei | Zweck |
+|-------|--------|
+| `belege/xrechnung-demo.xml` | XRechnung/CII-Demo für `parseEInvoiceXml` |
+| `belege/text-pdf-beschreibung.txt` | Textlayer-Ersatz einer PDF-Rechnung |
+| `belege/scan-notiz.md` | Scan/OCR-Erwartung (kein Bild) |
+| `belege/README.md` | Soll-Felder für BI4b/BI4c |
+
+Alle Beleg-Demo-Firmen erfunden. Details und Ist/Soll: [`belege/README.md`](belege/README.md).
+
 ## Stunden-Dateien (01.06.2026–19.09.2026, Werktage)
 
 | Datei | Quellsystem |

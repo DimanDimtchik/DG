@@ -41,5 +41,5 @@ Presets erweitern die Spalten-Erkennung (z. B. Outlook `Given Name` → Vorname)
 ## Roadmap
 
 1. **Jetzt:** Datei-Upload + Presets + Auto-Spalten
-2. **Als Nächstes:** Beleg-OCR und DATEV-Stammdaten-Profile verfeinern
+2. **Als Nächstes:** Belege-Import Welle 1 — CRM-Upload, Review-Liste, OCR/E-Rechnung-Vorschläge, Kontakt-Match → [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) (BI0–BI7/BI10); DATEV EXTF = Gate **BI9**
 3. **Später:** API-Anbindungen (ShiftBase, sevDesk), optional „Wir importieren für Sie“ im Support

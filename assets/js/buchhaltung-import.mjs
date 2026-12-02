@@ -629,6 +629,83 @@ function persistSuggestion(suggestion) {
   }
 }
 
+function accountTaxApiUrl(taxPercent) {
+  const params = new URLSearchParams();
+  params.set('action', 'account_tax_suggest');
+  const voucherType = getVoucherType();
+  if (voucherType) params.set('voucher_type', voucherType);
+  const voucherId = getVoucherId();
+  if (voucherId > 0) params.set('voucher_id', String(voucherId));
+  if (taxPercent !== '' && taxPercent != null) params.set('tax_rate', String(taxPercent));
+  return '/api/voucher?' + params.toString();
+}
+
+async function fetchAccountTaxSuggestion(taxPercent) {
+  const response = await fetch(accountTaxApiUrl(taxPercent), {
+    headers: { Accept: 'application/json' },
+    credentials: 'same-origin',
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok || !payload.success) {
+    throw new Error(payload.message || 'Konto-/Steuer-Hinweis nicht verfügbar.');
+  }
+  return payload.data || {};
+}
+
+function applyAccountTaxToForm(data) {
+  if (!data || typeof data !== 'object') return;
+
+  if (data.tax_rate != null && data.tax_rate !== '') {
+    const rate = String(data.tax_rate);
+    document.querySelectorAll('.dg-voucher-split-tax, select[name*="[tax_rate]"]').forEach((taxField) => {
+      if (taxField.tagName === 'SELECT' && taxField.querySelector('option[value="' + rate + '"]')) {
+        setFieldValue(taxField, rate);
+      }
+    });
+  }
+
+  const account = data.account;
+  if (!account || !account.number) return;
+
+  const row = document.querySelector('.dg-voucher-split__row');
+  if (!row) return;
+  const accountField = row.querySelector('.dg-voucher-split-account');
+  const queryField = row.querySelector('.dg-voucher-split-account-query');
+  if (!accountField) return;
+
+  // Nur vorausfüllen, wenn die Zeile noch leer ist — kein stilles Überschreiben.
+  if (String(accountField.value || '').replace(/\D/g, '') !== '') return;
+
+  accountField.value = String(account.number);
+  if (queryField) {
+    queryField.value = account.name
+      ? String(account.number) + ' — ' + String(account.name)
+      : String(account.number);
+    queryField.dispatchEvent(new Event('input', { bubbles: true }));
+    queryField.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  accountField.dispatchEvent(new Event('input', { bubbles: true }));
+  accountField.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
+function appendAccountTaxHintRows(rows, data) {
+  if (!data || typeof data !== 'object') return;
+  const hints = data.hints || {};
+  if (data.account && data.account.number) {
+    const label = data.account.name
+      ? data.account.number + ' — ' + data.account.name
+      : data.account.number;
+    rows.push(['Konto-Vorschlag', label]);
+  } else if (hints.account) {
+    rows.push(['Konto', hints.account]);
+  }
+  if (data.tax_rate != null && data.tax_rate !== '') {
+    rows.push(['Steuersatz-Vorschlag', String(data.tax_rate) + ' %']);
+  } else if (hints.tax) {
+    rows.push(['Steuersatz', hints.tax]);
+  }
+}
+
 function renderSuggestion(suggestion) {
   currentSuggestion = suggestion;
   persistSuggestion(suggestion);
@@ -668,6 +745,32 @@ function renderSuggestion(suggestion) {
     : `Aus <em>${escapeHtml(suggestion.sourceLabel)}</em> konnten keine Felder sicher erkannt werden.`);
   if (actionsEl) actionsEl.hidden = !found;
   updateContactSyncVisibility();
+
+  fetchAccountTaxSuggestion(suggestion.taxPercent || '')
+    .then((data) => {
+      suggestion.accountTax = data;
+      const extra = [];
+      appendAccountTaxHintRows(extra, data);
+      if (extra.length && fieldsEl) {
+        fieldsEl.insertAdjacentHTML(
+          'beforeend',
+          extra
+            .map(([label, value]) => `<div class="dg-voucher-extract__field"><strong>${escapeHtml(label)}</strong>${escapeHtml(String(value))}</div>`)
+            .join(''),
+        );
+      }
+      const hintEl = $('dg-voucher-account-tax-hint');
+      if (hintEl) {
+        const parts = [];
+        if (data.hints && data.hints.tax) parts.push(data.hints.tax);
+        if (data.hints && data.hints.account) parts.push(data.hints.account);
+        hintEl.textContent = parts.join(' ');
+        hintEl.hidden = parts.length === 0;
+      }
+    })
+    .catch(() => {
+      /* Hinweis optional — Analyse bleibt nutzbar */
+    });
 }
 
 function updateContactSyncVisibility() {
@@ -751,12 +854,27 @@ function applySuggestion() {
       });
     }
 
+    let accountTax = s.accountTax || null;
+    try {
+      if (!accountTax) {
+        accountTax = await fetchAccountTaxSuggestion(s.taxPercent || '');
+        s.accountTax = accountTax;
+      }
+      applyAccountTaxToForm(accountTax);
+    } catch {
+      /* Konto-Hinweis optional */
+    }
+
     const notes = document.querySelector('textarea[name="notes"]');
     if (notes) {
       const parts = [];
       if (s.netAmount) parts.push('Netto: ' + formatMoneyDe(s.netAmount) + ' €');
       if (s.vatAmount) parts.push('MwSt: ' + formatMoneyDe(s.vatAmount) + ' €');
       if (s.taxPercent) parts.push('MwSt-Satz: ' + normalizeTaxRate(s.taxPercent) + ' %');
+      if (accountTax && accountTax.account && accountTax.account.number) {
+        parts.push('Konto-Vorschlag: ' + accountTax.account.number
+          + (accountTax.account.name ? ' — ' + accountTax.account.name : ''));
+      }
       if (s.iban) parts.push('IBAN: ' + s.iban);
       if (s.bic) parts.push('BIC: ' + s.bic);
       if (s.vatId) parts.push('USt-ID: ' + s.vatId);
@@ -776,6 +894,12 @@ function applySuggestion() {
     }
 
     let statusMsg = 'Vorschläge übernommen. Bitte Kontakt aus der Liste bestätigen und Beleg speichern.';
+    if (accountTax && accountTax.account && accountTax.account.number) {
+      statusMsg = 'Vorschläge übernommen (inkl. Konto). Bitte prüfen und Beleg speichern.';
+    } else if (accountTax && accountTax.hints && accountTax.hints.account) {
+      statusMsg = 'Vorschläge übernommen. ' + accountTax.hints.account
+        + ' Bitte Kontakt bestätigen und Beleg speichern.';
+    }
     try {
       const updated = await patchContactMasterData(s);
       if (updated && updated.length > 0) {

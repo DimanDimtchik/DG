@@ -5980,6 +5980,43 @@ switch ($path) {
             }
         }
 
+        // POST: CRM-Belege-Massenupload → Entwürfe (BI2c)
+        if (
+            $page === 'buchhaltung-belege'
+            && $_SERVER['REQUEST_METHOD'] === 'POST'
+            && isset($_POST['crm_beleg_import'])
+            && MenuRegistry::canAccess($user, 'buchhaltung-belege')
+        ) {
+            if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
+                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                header('Location: /app?page=buchhaltung-belege', true, 302);
+                exit;
+            }
+            if (!Database::isConfigured()) {
+                Flash::set('error', 'Datenbank nicht verbunden.');
+                header('Location: /app?page=buchhaltung-belege', true, 302);
+                exit;
+            }
+            $files = $_FILES['beleg_files'] ?? null;
+            if (!is_array($files)) {
+                Flash::set('error', 'Keine Datei hochgeladen.');
+                header('Location: /app?page=buchhaltung-belege', true, 302);
+                exit;
+            }
+            try {
+                $result = VoucherDraftImportService::importCrmUploads($files, $user->id);
+                if ($result['imported'] > 0) {
+                    Flash::set('success', $result['message']);
+                } else {
+                    Flash::set('error', $result['message']);
+                }
+            } catch (Throwable $e) {
+                Flash::set('error', $e->getMessage());
+            }
+            header('Location: /app?page=buchhaltung-belege&section=action&status=drafts', true, 302);
+            exit;
+        }
+
         // GET: Beleg-Datei anzeigen / herunterladen
         if (
             $page === 'buchhaltung-beleg-form'
@@ -8907,6 +8944,22 @@ switch ($path) {
             $voucherFileCounts = VoucherFileStorage::countsForVouchers(
                 array_map(static fn (array $v): int => (int) ($v['id'] ?? 0), $voucherList['items'] ?? [])
             );
+            $voucherImportReview = $belegeFocus === VoucherBelegeBoard::FOCUS_DIENSTLEISTUNGEN
+                ? [
+                    'items' => [],
+                    'total' => 0,
+                    'gap_filter' => VoucherImportReviewService::GAP_ANY,
+                    'gap_counts' => [
+                        'any' => 0,
+                        'contact' => 0,
+                        'amount' => 0,
+                        'date' => 0,
+                        'file' => 0,
+                    ],
+                ]
+                : VoucherImportReviewService::listImportDrafts([
+                    'gap' => (string) ($_GET[VoucherImportReviewService::FILTER_PARAM] ?? VoucherImportReviewService::GAP_ANY),
+                ]);
             $voucherTypeFilter = '';
             $voucherDocumentKindFilter = '';
             $voucherDocumentStatusFilter = '';
@@ -12603,6 +12656,18 @@ switch ($path) {
         $voucherPeriod = $voucherPeriod ?? AccountingPeriodFilter::fromRequest(['year' => $voucherYear]);
         $voucherDraftCount = $voucherDraftCount ?? 0;
         $voucherImportPending = $voucherImportPending ?? [];
+        $voucherImportReview = $voucherImportReview ?? [
+            'items' => [],
+            'total' => 0,
+            'gap_filter' => VoucherImportReviewService::GAP_ANY,
+            'gap_counts' => [
+                'any' => 0,
+                'contact' => 0,
+                'amount' => 0,
+                'date' => 0,
+                'file' => 0,
+            ],
+        ];
         $voucherId = $voucherId ?? null;
         $transfersPrepared = $transfersPrepared ?? [];
         $transfersExecuted = $transfersExecuted ?? [];
@@ -13182,6 +13247,7 @@ switch ($path) {
             'voucherDocumentStatusFilter',
             'voucherDraftCount',
             'voucherImportPending',
+            'voucherImportReview',
             'voucherYears',
             'voucherFileCounts',
             'voucherId',

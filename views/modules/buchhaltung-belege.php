@@ -7,6 +7,12 @@
  * @var AccountingPeriodFilter $voucherPeriod
  * @var int $voucherDraftCount
  * @var array<string, mixed> $voucherImportPending
+ * @var array{
+ *   items?: list<array<string, mixed>>,
+ *   total?: int,
+ *   gap_filter?: string,
+ *   gap_counts?: array{any?: int, contact?: int, amount?: int, date?: int, file?: int}
+ * } $voucherImportReview
  * @var list<int> $voucherYears
  * @var array<int, int> $voucherFileCounts
  * @var bool $dbConnected
@@ -118,9 +124,53 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
         aus dem Installationsimport
       <?php endif; ?>
       — bitte Kontakt, Betrag und Konto ergänzen.
+      <a href="#dg-belege-import-review">Importierte Entwürfe prüfen</a>
+      ·
       <a href="<?= View::escape($boardUrl(['section' => VoucherBelegeBoard::SECTION_ACTION, 'status' => 'drafts', 'page' => 1])) ?>">Entwürfe im Handlungsbedarf</a>
     </div>
   <?php endif; ?>
+
+  <?php if ($canEdit && $dbConnected && !$isDienstleistungenFocus) : ?>
+    <div class="dg-stack dg-mb-4">
+      <section class="dg-panel" id="dg-belege-crm-import">
+        <h2>Belege importieren</h2>
+        <p class="dg-muted">
+          PDF, Bilder oder E-Rechnung (XML) — optional als ZIP. Pro Datei entsteht ein Entwurf mit Anhang.
+          Keine automatische Buchung; Kontakt und Beträge bitte danach prüfen.
+        </p>
+        <form class="dg-form" method="post" action="/app?page=buchhaltung-belege" enctype="multipart/form-data">
+          <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+          <input type="hidden" name="crm_beleg_import" value="1">
+          <div class="dg-form-grid">
+            <label class="dg-field">
+              <span>Dateien</span>
+              <input
+                type="file"
+                name="beleg_files[]"
+                accept="<?= View::escape(VoucherDraftImportService::acceptAttribute()) ?>"
+                multiple
+                required
+              >
+            </label>
+          </div>
+          <p class="dg-field-hint">
+            Erlaubt: PDF, JPG, PNG, WEBP, GIF, XML sowie ZIP (max. 40 Dateien je Upload, ZIP max. 100&nbsp;MB).
+          </p>
+          <div class="dg-form-actions">
+            <button type="submit" class="dg-button dg-button--primary">Entwürfe anlegen</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  <?php endif; ?>
+
+  <?php
+    View::partial('partials/belege-import-review', [
+        'voucherImportReview' => $voucherImportReview ?? null,
+        'dbConnected' => $dbConnected,
+        'isDienstleistungenFocus' => $isDienstleistungenFocus,
+    ]);
+  ?>
 
   <form class="dg-buchhaltung-belege__filters dg-panel" method="get" action="/app" id="dg-belege-filter-form">
     <input type="hidden" name="page" value="buchhaltung-belege">

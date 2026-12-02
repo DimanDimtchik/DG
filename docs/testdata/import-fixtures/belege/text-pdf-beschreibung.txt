@@ -1,0 +1,37 @@
+# BI4a Fixture — Text-PDF-Beschreibung (kein Binär-PDF)
+#
+# Zweck: stellt den Text dar, den ein lesbares PDF (Textlayer) liefern würde.
+# Parser-Ziel: assets/js/vendor/receipt-parse-core.mjs → analyzeInvoiceText
+# + Nacharbeit in assets/js/buchhaltung-import.mjs (BI4b).
+# Alle Firmen/Personen erfunden. Erwartete Felder: belege/README.md
+#
+# --- ab hier PDF-Textlayer (zum Parsen; Kommentarzeilen mit # vorher streichen) ---
+
+Demo Technikhandel KG
+Industrieweg 8
+90402 Nuernberg
+
+Rechnung
+
+Rechnungsnummer: TR-77821
+Rechnungsdatum: 08.04.2026
+
+Empfaenger:
+Demo Empfaenger UG
+Beispielweg 3
+80331 Muenchen
+Kundennummer: 10042
+
+Pos  Beschreibung              Menge  Einzel  Netto
+1    Wartung Arbeitsplatz PC      2   45,00   90,00
+
+Zwischensumme Netto                         90,00 EUR
+MwSt 19%                                    17,10 EUR
+Gesamtbetrag brutto                        107,10 EUR
+
+USt-IdNr.: DE112233445
+Steuernummer: 240/198/76543
+IBAN: DE89370400440532013000
+BIC: COBADEFFXXX
+
+Zahlbar innerhalb 14 Tagen ohne Abzug.
