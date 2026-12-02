@@ -83,7 +83,7 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 |----|--------|--------|-------|
 | **BI0** | Spec / dieser Plan | [x] 2026-12-02 | 🟢 |
 | **BI1** | Docs-Nachzug Ist/Ziel + Verweise TODOS/IMPORT | [x] 2026-12-02 | 🟢 |
-| **BI2** | CRM-Upload: Dateien/ZIP → Entwürfe (Kern wiederverwenden) | [ ] | 🟡🔴 |
+| **BI2** | CRM-Upload: Dateien/ZIP → Entwürfe (Kern wiederverwenden) | [~] BI2a ✅ | 🟡🔴 |
 | **BI3** | Review-Liste Import-Entwürfe (Status, Lücken, Öffnen) | [ ] | 🟡🔴 |
 | **BI4** | Vorschlagsqualität: E-Rechnung / Text / OCR → Felder härten + Fixtures | [ ] | 🟡🔴 |
 | **BI5** | Kontakt-Match-Vorschlag (ohne Auto-Anlage) | [ ] | 🟡🔴 |
@@ -128,7 +128,7 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| BI2a | Spec-Notiz: erlaubte Endungen (wie Install), ZIP, Batch-Größe, Speicherort, Rechte (Buchhaltung) | 🟢 | [ ] |
+| BI2a | Spec-Notiz: erlaubte Endungen (wie Install), ZIP, Batch-Größe, Speicherort, Rechte (Buchhaltung) | 🟢 | [x] 2026-12-02 |
 | BI2b | Service/Kern: Datei → `createDraft` + `attachFromPath` (gemeinsam nutzbar Install + CRM); Herkunftsmarker z. B. `crm_import` | 🟡 | [ ] |
 | BI2c | UI unter Buchhaltung → Belege: Upload-Bereich Katalog-Klassen (`.dg-form` / `.dg-button`), kein Parallel-CSS | 🟡 | [ ] |
 | BI2d | Dev-Smoke: 2 PDF/1 Bild → 3 Entwürfe mit Anhang · kurze Notiz | 🔴 | [ ] |
@@ -136,6 +136,112 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 **Prompt:** `Nur Mini-ID BI2b laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Kern Service/Importer. Kein DATEV. Kein Auto-Buchen.`
 
 **Nicht:** OCR-Server, Kontakt anlegen, Buchung, ExtF.
+
+#### BI2a — Spec (verbindlich für BI2b–d) ✅ 2026-12-02
+
+Nur Spezifikation — Code = **BI2b+**, UI = **BI2c**. Kein Parser-/OCR-Refactor, kein Auto-Buchen.
+
+##### Ist (relevant)
+
+| Baustein | Verhalten heute |
+|----------|-----------------|
+| Endungen Install | `InstallVoucherImporter::ALLOWED_EXT` = `pdf`, `jpg`, `jpeg`, `png`, `webp`, `gif`, `xml` |
+| Endungen Ablage | `VoucherFileStorage::MIME_MAP` / `allowedExtensions()` — **gleiche** Menge; Accept `.pdf,.jpg,.jpeg,.png,.webp,.gif,.xml` |
+| Max. Dateigröße | `VoucherFileStorage::MAX_BYTES` = **25 MB** |
+| Batch Install | `BATCH_SIZE = 8` Dateien pro Lauf |
+| Staging Install | `storage/install-import/vouchers/` · Fehler → `…/failed/` |
+| Endablage | `storage/vouchers/{voucherId}/` · Metadaten `dg_voucher_files.source` (max. 24 Zeichen) |
+| Herkunft Install | `attachFromPath(…, 'install_import')` |
+| ZIP Install-Belege | **nein** — nur Einzeldateien in Staging |
+| Sofort-Upload Formular | `VoucherApi::file_upload`: Zugang `MenuRegistry::canAccess(…, 'buchhaltung-belege')` + Schreibrecht `RoleResolver::canEdit` + CSRF |
+
+##### Soll CRM-Massenupload (Welle 1)
+
+**Erlaubte Nutzdateien (identisch Install / FileStorage):**
+
+| Endung | MIME (Ablage) | Hinweis |
+|--------|---------------|---------|
+| `pdf` | `application/pdf` | Scan oder Text-PDF |
+| `jpg` / `jpeg` | `image/jpeg` | |
+| `png` | `image/png` | |
+| `webp` | `image/webp` | |
+| `gif` | `image/gif` | |
+| `xml` | `application/xml` | XRechnung/UBL o. Ä. — Analyse später Client (BI4) |
+
+Andere Endungen: **überspringen** + Fehlertext (Dateiname), kein Abbruch der ganzen Charge.  
+Groß-/Kleinschreibung der Endung egal (`PDF` = `pdf`).
+
+**ZIP (nur CRM-Massenupload, neu ggü. Install):**
+
+| Regel | Vorgabe |
+|-------|---------|
+| Upload | Ein oder mehrere `.zip` **neben** Einzeldateien erlaubt; HTML-`accept` ergänzt `.zip` |
+| Entpacken | Flach: nur Einträge **ohne** Pfad-Traversal (`..`), nur Basename; Ordnerstruktur ignorieren (Datei flach werten) |
+| Filter | Nur Einträge mit erlaubter Nutz-Endung (Tabelle oben); `__MACOSX/`, `.`-Dateien, Verzeichnisse: ignorieren |
+| Verschachtelung | **Kein** Entpacken von ZIP-in-ZIP; innere `.zip` = übersprungen + Hinweis |
+| Limit je ZIP | Max. **100** Kandidaten-Einträge mit erlaubter Endung; darüber Rest überspringen + Hinweis „ZIP zu viele Dateien“ |
+| Größe | Jede entpackte Nutzdatei ≤ 25 MB (wie FileStorage); Zip-Archiv selbst ≤ **100 MB** |
+| PHP | `ZipArchive` Pflicht; fehlt die Extension → klarer Fehler, kein Partial-Silent |
+
+**Batch / Durchsatz:**
+
+| Parameter | Wert | Begründung |
+|-----------|------|------------|
+| Verarbeitungs-Batch | **8** Dateien/Request (wie Install) | PHP-Timeout / Speicher schonen |
+| Dateien pro Upload-Request | Max. **40** Nutzdateien nach ZIP-Expand (Einzel + aus ZIPs) | UI/Request-Größe; Rest → Folgebatches oder erneuter Upload |
+| Ergebnis pro Datei | 1 Beleg-**Entwurf** + 1 Anhang | 1:1; keine Zusammenführung |
+| Fehlschlag Einzeldatei | überspringen, in Staging `failed/` legen, Charge weiter | wie Install |
+
+**Speicherorte (Instanz, nie Shared-Core-fremd):**
+
+| Phase | Pfad | Inhalt |
+|-------|------|--------|
+| Staging CRM | `storage/belege-import/incoming/` | Roh-Uploads (Einzel + ZIP) vor Verarbeitung |
+| Expand | `storage/belege-import/expanded/` | Entpackte Nutzdateien (kurzlebig) |
+| Fehler | `storage/belege-import/failed/` | nicht verarbeitet |
+| Endablage | `storage/vouchers/{id}/` via `attachFromPath` | GoBD-Original am Entwurf |
+| Settings-Fortschritt (optional BI2b) | eigener Key z. B. `crm_voucher_import_pending` — **nicht** `install_voucher_import_pending` vermischen | Fortschritt/IDs/Fehler analog Install |
+
+Nach erfolgreichem `attachFromPath`: Staging-Kopie der Nutzdatei löschen. ZIPs nach Expand löschen oder in `failed` nur bei Totalausfall.
+
+**Herkunftsmarker:** `dg_voucher_files.source` = **`crm_import`** (≤ 24 Zeichen). Install bleibt `install_import`. Formular-Sofort-Upload bleibt `upload`.
+
+**Entwurf-Defaults (BI2b, hier festgehalten):**
+
+- `voucher_type` = `expense` (Eingangsbeleg-Masse; wie Install)
+- `supplier_name` / Beschreibung aus Dateiname (bereinigt), Notes: Herkunft „CRM-Import“ + Dateiname + Hinweis Kontakt/Betrag/Konto ergänzen
+- **Kein** Kontakt, Betrag, Konto, Steuersatz, Statuswechsel, Buchung
+- Kein stilles Kontakt-Anlegen
+
+**Rechte (verbindlich für BI2b/c):**
+
+| Aktion | Wer |
+|--------|-----|
+| Upload-UI sehen / Seite Belege | `MenuRegistry::canAccess($user, 'buchhaltung-belege')` (= Admin **oder** Modul `buchhaltung`) |
+| Massenupload POST / Entwürfe anlegen | zusätzlich `RoleResolver::canEdit($user)` + gültiges CSRF — analog `VoucherApi::file_upload` |
+| Nur Leserecht Buchhaltung | **kein** Upload |
+
+Keine neue CRM-Rolle. Kein Tenant-/Firmen-Hardcode.
+
+**API-/UI-Skizze (nicht implementieren in BI2a):**
+
+- Einstieg: **Buchhaltung → Belege** (kein neuer Menüpunkt)
+- POST (Name in BI2b festlegen), multipart: Dateien + optional ZIPs
+- Antwort: Anzahl angelegt / übersprungen / Fehlerliste (Dateiname + Kurzgrund)
+- Endnutzer-Texte ohne Plan-Codes (`BI2` …)
+
+##### Abnahme BI2a
+
+| Prüfung | Ergebnis |
+|---------|----------|
+| Endungen = Install/FileStorage dokumentiert | ✅ |
+| ZIP-Regeln (flach, Limits, kein ZIP-in-ZIP) | ✅ |
+| Batch 8 / Request-Cap 40 / 25 MB / ZIP ≤ 100 MB | ✅ |
+| Staging `storage/belege-import/…` · Endablage `storage/vouchers/{id}/` · `crm_import` | ✅ |
+| Rechte = Belege-Zugang + `canEdit` + CSRF | ✅ |
+| Kein Code in diesem Chat | ✅ |
+
+**Nicht:** Service-Code (BI2b), UI (BI2c), Smoke (BI2d), OCR, Kontakt-Match, DATEV/EXTF, Install-Umbau (BI7).
 
 ---
 
