@@ -117,6 +117,13 @@
   var contactIdInput = document.getElementById('dg-voucher-contact-id');
   var contactResults = document.getElementById('dg-voucher-contact-results');
   var supplierInput = document.getElementById('dg-voucher-supplier-name');
+  var contactMatchWrap = document.getElementById('dg-voucher-contact-match');
+  var contactMatchList = document.getElementById('dg-voucher-contact-match-list');
+  var contactMatchHint = document.getElementById('dg-voucher-contact-match-hint');
+  var contactMatchRun = document.getElementById('dg-voucher-contact-match-run');
+  var contactMatchVatInput = document.getElementById('dg-voucher-match-vat-id');
+  var contactMatchSupplierNumber = document.getElementById('dg-voucher-match-supplier-number');
+  var draftIdInput = document.getElementById('dg-voucher-draft-id');
   var saveButton = document.getElementById('dg-voucher-save-btn');
   var contactHint = document.getElementById('dg-voucher-contact-hint');
   var typeSelect = document.getElementById('dg-voucher-type');
@@ -2665,6 +2672,32 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
       });
   }
 
+  function applyContactChoice(id, label) {
+    if (contactIdInput) {
+      contactIdInput.value = id || '';
+      contactIdInput.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    if (contactSearch) {
+      contactSearch.value = label || '';
+    }
+    if (supplierInput && !supplierInput.value) {
+      supplierInput.value = label || '';
+    }
+    if (contactResults) {
+      contactResults.hidden = true;
+      contactResults.innerHTML = '';
+    }
+    if (contactMatchList) {
+      contactMatchList.hidden = true;
+      contactMatchList.innerHTML = '';
+    }
+    if (contactMatchHint) {
+      contactMatchHint.hidden = true;
+      contactMatchHint.textContent = '';
+    }
+    syncContactValidation();
+  }
+
   function renderContactResults(items) {
     if (!contactResults) {
       return;
@@ -2686,19 +2719,7 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
 
     contactResults.querySelectorAll('.dg-voucher-contact-results__item').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        if (contactIdInput) {
-          contactIdInput.value = btn.getAttribute('data-id') || '';
-          contactIdInput.dispatchEvent(new Event('change', { bubbles: true }));
-        }
-        if (contactSearch) {
-          contactSearch.value = btn.getAttribute('data-label') || '';
-        }
-        if (supplierInput && !supplierInput.value) {
-          supplierInput.value = btn.getAttribute('data-label') || '';
-        }
-        contactResults.hidden = true;
-        contactResults.innerHTML = '';
-        syncContactValidation();
+        applyContactChoice(btn.getAttribute('data-id') || '', btn.getAttribute('data-label') || '');
       });
     });
   }
@@ -2718,6 +2739,123 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
         renderContactResults([]);
       });
   }
+
+  function setContactMatchVatId(value) {
+    if (contactMatchVatInput) {
+      contactMatchVatInput.value = value ? String(value) : '';
+    }
+  }
+
+  function renderContactMatch(payload) {
+    if (!contactMatchList || !contactMatchHint) {
+      return;
+    }
+    var data = payload || {};
+    var items = data.items || [];
+    var hint = data.hint || '';
+    var ambiguous = !!data.ambiguous;
+
+    if (hint) {
+      contactMatchHint.hidden = false;
+      contactMatchHint.textContent = hint;
+    } else {
+      contactMatchHint.hidden = true;
+      contactMatchHint.textContent = '';
+    }
+
+    if (!items.length) {
+      contactMatchList.hidden = true;
+      contactMatchList.innerHTML = '';
+      return;
+    }
+
+    contactMatchList.hidden = false;
+    contactMatchList.innerHTML = items.map(function (item, index) {
+      var highlight = !ambiguous && items.length === 1 && index === 0
+        ? ' dg-voucher-contact-results__item--suggest'
+        : '';
+      return (
+        '<button type="button" class="dg-voucher-contact-results__item' + highlight + '" data-id="' + item.id + '" data-label="' + escapeHtml(item.label) + '">' +
+          '<span class="dg-voucher-contact-results__label">' + escapeHtml(item.label) + '</span>' +
+          (item.meta ? '<span class="dg-voucher-contact-results__meta">' + escapeHtml(item.meta) + '</span>' : '') +
+        '</button>'
+      );
+    }).join('');
+
+    contactMatchList.querySelectorAll('.dg-voucher-contact-results__item').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyContactChoice(btn.getAttribute('data-id') || '', btn.getAttribute('data-label') || '');
+      });
+    });
+  }
+
+  function runContactMatch(options) {
+    if (readOnly || !contactMatchWrap) {
+      return Promise.resolve(null);
+    }
+    options = options || {};
+    if (options.vatId != null) {
+      setContactMatchVatId(options.vatId);
+    }
+
+    var params = new URLSearchParams();
+    params.set('action', 'contact_match');
+    var vatId = contactMatchVatInput ? contactMatchVatInput.value.trim() : '';
+    var name = options.name != null
+      ? String(options.name).trim()
+      : (supplierInput ? supplierInput.value.trim() : '');
+    var supplierNumber = contactMatchSupplierNumber
+      ? contactMatchSupplierNumber.value.trim()
+      : '';
+    var voucherId = draftIdInput ? parseInt(draftIdInput.value, 10) || 0 : 0;
+
+    if (vatId) {
+      params.set('vat_id', vatId);
+    }
+    if (name) {
+      params.set('name', name);
+    }
+    if (supplierNumber) {
+      params.set('supplier_number', supplierNumber);
+    }
+    if (voucherId > 0) {
+      params.set('voucher_id', String(voucherId));
+    }
+
+    if (!vatId && !name && !supplierNumber && voucherId <= 0) {
+      renderContactMatch({
+        items: [],
+        hint: 'Kein passender Kontakt — bitte wählen oder später anlegen.',
+      });
+      return Promise.resolve(null);
+    }
+
+    return fetchJson(apiUrl + '?' + params.toString())
+      .then(function (result) {
+        if (result.ok && result.data && result.data.success) {
+          renderContactMatch(result.data.data || {});
+          return result.data.data || null;
+        }
+        renderContactMatch({
+          items: [],
+          hint: 'Kontaktvorschlag konnte nicht geladen werden.',
+        });
+        return null;
+      })
+      .catch(function () {
+        renderContactMatch({
+          items: [],
+          hint: 'Kontaktvorschlag konnte nicht geladen werden.',
+        });
+        return null;
+      });
+  }
+
+  window.dgVoucherContactMatch = {
+    run: runContactMatch,
+    setVatId: setContactMatchVatId,
+    applyChoice: applyContactChoice,
+  };
 
   function reindexBookingRows() {
     if (!bookingBody) {
@@ -3100,6 +3238,19 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
       }
       contactResults.hidden = true;
     });
+  }
+
+  if (contactMatchRun && !readOnly) {
+    contactMatchRun.addEventListener('click', function () {
+      runContactMatch();
+    });
+  }
+
+  if (!readOnly && contactMatchWrap && (!contactIdInput || !(parseInt(contactIdInput.value, 10) > 0))) {
+    var initialName = supplierInput ? supplierInput.value.trim() : '';
+    if (initialName !== '') {
+      runContactMatch({ name: initialName });
+    }
   }
 
   document.addEventListener('click', function (event) {

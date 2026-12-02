@@ -86,7 +86,7 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 | **BI2** | CRM-Upload: Dateien/ZIP → Entwürfe (Kern wiederverwenden) | [x] BI2a–d ✅ 2026-12-02 | 🟡🔴 |
 | **BI3** | Review-Liste Import-Entwürfe (Status, Lücken, Öffnen) | [~] BI3a ✅ | 🟡🔴 |
 | **BI4** | Vorschlagsqualität: E-Rechnung / Text / OCR → Felder härten + Fixtures | [~] BI4a ✅ | 🟡🔴 |
-| **BI5** | Kontakt-Match-Vorschlag (ohne Auto-Anlage) | [~] BI5a ✅ | 🟡🔴 |
+| **BI5** | Kontakt-Match-Vorschlag (ohne Auto-Anlage) | [~] BI5a–b ✅ | 🟡🔴 |
 | **BI6** | Konto-/Steuer-Hinweis (nur Vorschlag, SKR-Instanz) | [ ] | 🟡 |
 | **BI7** | Install-Pfad an CRM-Kern anbinden + Hinweistexte | [ ] | 🟡🟢 |
 | **BI8** | Gate: strukturierter CSV/Excel-Belegimport (Lexoffice/sevDesk) | [ ] | 🟢 → später 🟡 |
@@ -288,10 +288,12 @@ Keine neue CRM-Rolle. Kein Tenant-/Firmen-Hardcode.
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | BI5a | Spec: Match-Reihenfolge USt-IdNr. → exakter Name → Lieferantennummer; bei Mehrdeutigkeit Liste, kein Auto-Pick | 🟢 | [x] 2026-12-02 |
-| BI5b | API/Service: Vorschläge lesen (nur IDs/Namen), UI-Auswahl am Entwurf | 🟡 | [ ] |
+| BI5b | API/Service: Vorschläge lesen (nur IDs/Namen), UI-Auswahl am Entwurf | 🟡 | [x] 2026-12-02 |
 | BI5c | Smoke: bekannter Lieferant wird vorgeschlagen; unbekannter → Hinweis „Kontakt wählen/anlegen“ ohne Auto-Create | 🔴 | [ ] |
 
-**Prompt:** `Nur Mini-ID BI5b laut docs/BELEGE-IMPORT-REST-PLAN.md. Match-Vorschlag ohne Kontakt-Create.`
+**Prompt:** `Nur Mini-ID BI5c laut docs/BELEGE-IMPORT-REST-PLAN.md. Smoke Kontakt-Match Dev. Kein Auto-Create.`
+
+**BI5b-Notiz:** `VoucherContactMatchService` (Normierung + Stufen-Match, kein Write) · GET `/api/voucher?action=contact_match` · UI Belegformular „Kontaktvorschlag prüfen“ + Liste · nach OCR/XML-Übernahme via `dgVoucherContactMatch` · Selftest `bin/voucher-contact-match-bi5b-selftest.php`. `contact_id` erst nach Klick; kein Kontakt-Create.
 
 **Nicht:** Dubletten-Merge historischer Kontakte, Import Sonstiges (eigener Plan).
 

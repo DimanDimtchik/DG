@@ -733,8 +733,20 @@ function applySuggestion() {
     setFieldValue($('dg-voucher-delivery-date'), s.invoiceDate);
     setFieldValue($('dg-voucher-supplier-name'), s.supplier);
 
+    if (window.dgVoucherContactMatch && typeof window.dgVoucherContactMatch.setVatId === 'function') {
+      window.dgVoucherContactMatch.setVatId(s.vatId || '');
+    }
+    if (window.dgVoucherContactMatch && typeof window.dgVoucherContactMatch.run === 'function') {
+      window.dgVoucherContactMatch.run({
+        vatId: s.vatId || '',
+        name: s.supplier || '',
+      });
+    }
+
     const contactSearch = $('dg-voucher-contact-search');
-    if (contactSearch && !contactSearch.value && s.supplier) {
+    const contactIdEl = $('dg-voucher-contact-id');
+    const hasContact = contactIdEl && parseInt(contactIdEl.value, 10) > 0;
+    if (contactSearch && !contactSearch.value && s.supplier && !hasContact) {
       contactSearch.value = s.supplier;
       contactSearch.dispatchEvent(new Event('input', { bubbles: true }));
     }
