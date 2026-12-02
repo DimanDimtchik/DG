@@ -36,20 +36,22 @@ Parser-Ist: `assets/js/vendor/dg-einvoice-xml.mjs`, `assets/js/vendor/receipt-pa
 
 ### B — `text-pdf-beschreibung.txt` (nur Textkörper, ohne `#`-Zeilen)
 
-| Feld | Soll | Ist `analyzeInvoiceText` (2026-12-02) |
+| Feld | Soll | Ist nach BI4b (`finalizeSuggestion`) |
 |------|------|----------------------------------------|
 | Lieferant | `Demo Technikhandel KG` | ✅ |
-| `invoiceNumber` | `TR-77821` | ❌ Label `Rechnungsnummer:` (ohne Leerzeichen/`nr.`) — **Härte BI4b** (`Rechnungsnr.` / `Rechnung Nummer` gehen heute) |
-| `invoiceDate` (roh) | `08.04.2026` → ISO `2026-04-08` | ✅ roh `08.04.2026` |
+| `invoiceNumber` | `TR-77821` | ✅ Label `Rechnungsnummer:` |
+| `invoiceDate` | ISO `2026-04-08` | ✅ |
 | Brutto | `107.10` | ✅ |
-| Netto / MwSt | `90.00` / `17.10` | oft nur Brutto im Kern → **Härte BI4b** |
-| Steuersatz | `19` | aus `MwSt 19%` / Beträge — **Härte BI4b** |
+| Netto / MwSt | `90.00` / `17.10` | ✅ |
+| Steuersatz | `19` | ✅ |
 | `vatId` | `DE112233445` | ✅ |
-| IBAN | `DE89370400440532013000` | in `ibanLine` / Master-Extrakt |
+| IBAN | `DE89370400440532013000` | Master-Extrakt / `ibanLine` |
+
+Selftest: `node bin/voucher-import-suggest-bi4b-selftest.mjs` (XML + Text + Scan).
 
 ### C — Scan
 
-Siehe `scan-notiz.md` (Brutto `220.15`, Nr. `RH-4409`, Datum `2026-05-22`).
+Siehe `scan-notiz.md`. Nach BI4b: Nr. `RH-4409`, Datum `2026-05-22`, Netto/MwSt/Brutto `185.00`/`35.15`/`220.15`, Satz `19` (OCR `Rechnunqsnummer`/`Gesarnt`/`l9%`/`22O,15`). Lieferant-OCR `Derno` bleibt manuell.
 
 ## Nutzung
 

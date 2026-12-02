@@ -25,7 +25,7 @@ Stand: **2026-11-11** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZN
 | Super-Kichel / GEX | [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) · UI: [`SUPERKICHEL-UI-PLAN.md`](SUPERKICHEL-UI-PLAN.md) · Agent: [`SUPERKICHEL-SKP-PLAN.md`](SUPERKICHEL-SKP-PLAN.md) | **SKU/SKC/SKD/SKP0 ✅** · **SKP1a–e ✅** |
 | Kichel RAG → Training | [`KICHEL-RAG-TRAINING-PLAN.md`](KICHEL-RAG-TRAINING-PLAN.md) · Basis [`KICHEL-PHASE2.md`](KICHEL-PHASE2.md) | **KR0–9 ✅** · **KL0–5 ✅** · **KR8b ✅** · **KH0–3 ✅** · **KI0 ✅** · KI1–3/KT/KP gesperrt |
 
-**Nächster Block:** **Belege-Import Welle 1** — Plan [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) (**BI0–BI3a ✅** · **BI4a ✅** · weiter **BI3b** / **BI4b** …). Cutover/SC2 geparkt. optional SKP2 geparkt. UI/CSS U0–U5 ✅.
+**Nächster Block:** **Belege-Import Welle 1** — Plan [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) (**BI0–BI3a ✅** · **BI4a–b ✅** · weiter **BI3b** / **BI4c** …). Cutover/SC2 geparkt. optional SKP2 geparkt. UI/CSS U0–U5 ✅.
 
 **Backlog (nicht jetzt):** **Artikel-Eigenschaften / Branchengruppen** — Plan [`ARTIKEL-EIGENSCHAFTEN-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-PLAN.md) (Issue [#1](https://github.com/DimanDimtchik/DG/issues/1); **AP0–AP9 ✅**; weiter AP10/AP11 nur nach Auftrag). · Recruiting in HR — Plan [`RECRUITING-HR-PLAN.md`](RECRUITING-HR-PLAN.md) (eigene `/rekrut`-Seite; Xing/LinkedIn nur Anzeigen-Link). · Fließlinie FL0–FL9 ✅ · optionale Verfeinerungen [`FLIESSLINIE-FL8-BACKLOG.md`](FLIESSLINIE-FL8-BACKLOG.md). · Registerkasse/TSE — [`REGISTERKASSE-TSE-PLAN.md`](REGISTERKASSE-TSE-PLAN.md) Kern weitgehend ✅; bewusst später: **K18b**, **K19c**. · **Kontakt-Import Sonstiges** — [`KONTAKT-IMPORT-SONSTIGES-PLAN.md`](KONTAKT-IMPORT-SONSTIGES-PLAN.md) (**CI0–CI6a/b ✅**; **CI6c** Smoke Dev offen).
 
@@ -58,7 +58,7 @@ Deploy: `bash bin/deploy-via-rsync.sh` (Cloud) oder `deploy.bat` (PC) → `bash 
 > Offene Arbeitspakete: **Belege-Import** Mini-IDs **[`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md)** · daneben Phase **A/B** [`PHASE-A-REST-PLAN.md`](PHASE-A-REST-PLAN.md) / [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md).  
 > Kurz Belege: CRM-Upload → Review → OCR/XML-Vorschläge → Kontakt-Match; kein Auto-Buchen; DATEV-EXTF erst BI9.
 
-- [ ] **Belege-Import Welle 1 (tokenarm):** [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) — **BI0–BI3a ✅** · **BI4a ✅** · weiter BI3b / BI4b–BI7 / BI10 · Gates BI8/BI9
+- [ ] **Belege-Import Welle 1 (tokenarm):** [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) — **BI0–BI3a ✅** · **BI4a–b ✅** · weiter BI3b / BI4c–BI7 / BI10 · Gates BI8/BI9
 - [x] **UI/CSS-Rest:** [`UI-CSS-REST-PLAN.md`](UI-CSS-REST-PLAN.md) — U0–U5 ✅ (2026-11-08; Guards/Scan grün) · optional später: U2b Sichtcheck, margin-left/Print
 - [~] **Phase A (tokenarm):** [`PHASE-A-REST-PLAN.md`](PHASE-A-REST-PLAN.md) — PA0–PA5 ✅ · **PA4a–i ✅** · **PA6a ✅** · **Hetzner-AVV ✅** · PA6b deferred · Fach: [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)
 - [x] **ERP-Maschinenblock M0–M5** — Kapazität, Zusatzmaterial, Wartung, Belegung/Kalender, Kalkulation/Snapshot (Branch gemergt 2026-10-29) → [`MASCHINENBLOCK-M0A-DATENMODELL.md`](MASCHINENBLOCK-M0A-DATENMODELL.md)
