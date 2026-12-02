@@ -114,7 +114,11 @@ $ok(
 $partialPath = DG_ROOT . '/views/partials/belege-import-review.php';
 $ok(is_file($partialPath), 'Partial belege-import-review.php vorhanden');
 $partialSrc = (string) file_get_contents($partialPath);
-$ok(str_contains($partialSrc, 'Importierte Entwürfe prüfen'), 'Partial-Titel Endnutzer');
+$ok(
+    str_contains($partialSrc, 'VoucherDraftImportService::userPhraseReviewDrafts')
+        || str_contains($partialSrc, 'Importierte Entwürfe prüfen'),
+    'Partial-Titel Endnutzer'
+);
 $ok(!str_contains($partialSrc, 'BI3a'), 'kein Plan-Code im Partial');
 $ok(str_contains($partialSrc, 'dg-table__actions-group'), 'Aktionsgruppe Katalog');
 $ok(str_contains($partialSrc, 'dg-button dg-button--small'), 'Öffnen-Button Katalog');

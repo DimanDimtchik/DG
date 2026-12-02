@@ -88,7 +88,7 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 | **BI4** | Vorschlagsqualität: E-Rechnung / Text / OCR → Felder härten + Fixtures | [x] BI4a–c ✅ 2026-12-02 | 🟡🔴 |
 | **BI5** | Kontakt-Match-Vorschlag (ohne Auto-Anlage) | [x] BI5a–c ✅ 2026-12-02 | 🟡🔴 |
 | **BI6** | Konto-/Steuer-Hinweis (nur Vorschlag, SKR-Instanz) | [x] BI6a–b ✅ 2026-12-02 | 🟡 |
-| **BI7** | Install-Pfad an CRM-Kern anbinden + Hinweistexte | [ ] | 🟡🟢 |
+| **BI7** | Install-Pfad an CRM-Kern anbinden + Hinweistexte | [x] BI7a–b ✅ 2026-12-02 | 🟡🟢 |
 | **BI8** | Gate: strukturierter CSV/Excel-Belegimport (Lexoffice/sevDesk) | [ ] | 🟢 → später 🟡 |
 | **BI9** | Gate: DATEV EXTF Buchungsstapel | [ ] | 🟢 → später 🔴 |
 | **BI10** | Selftest-Suite + Dev-Smoke-Notiz + Haken Docs | [ ] | 🟢🟡🔴 |
@@ -137,7 +137,7 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 
 **Nicht:** OCR-Server, Kontakt anlegen, Buchung, ExtF.
 
-**BI2b-Notiz:** `src/Accounting/VoucherDraftImportService.php` · `importOneFromPath` / `importBatchFromDir` · CRM-Staging `storage/belege-import/{incoming,expanded,failed}` · ZIP-Expand flach · `source=crm_import` · Pending-Key `crm_voucher_import_pending` · API-Aktion-Name `crm_draft_import` (UI/Route = BI2c) · Selftest `bin/voucher-draft-import-bi2b-selftest.php`. Install-Umbau = **BI7a** (Kern ist vorbereitet, `InstallVoucherImporter` noch unverändert).
+**BI2b-Notiz:** `src/Accounting/VoucherDraftImportService.php` · `importOneFromPath` / `importBatchFromDir` · CRM-Staging `storage/belege-import/{incoming,expanded,failed}` · ZIP-Expand flach · `source=crm_import` · Pending-Key `crm_voucher_import_pending` · API-Aktion-Name `crm_draft_import` (UI/Route = BI2c) · Selftest `bin/voucher-draft-import-bi2b-selftest.php`. Install-Umbau = **BI7a ✅** (`InstallVoucherImporter` → Kern + `SOURCE_INSTALL`).
 
 **BI2c-Notiz:** Panel „Belege importieren“ in `views/modules/buchhaltung-belege.php` (`.dg-form` / `.dg-form-actions` / `.dg-button--primary`, nur `canEdit` + DB, nicht Dienstleistungen-Fokus) · Page-POST `crm_beleg_import` in `index.php` · API `POST /api/voucher?action=crm_draft_import` · `importCrmUploads` / `stageUploadedFiles`.
 
@@ -510,12 +510,34 @@ Nur Spezifikation — Code/API/UI = **BI6b**. Kein Konto anlegen, keine Hauptbuc
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| BI7a | `InstallVoucherImporter` auf gemeinsamen Kern (BI2b) umbiegen; Pending-Settings behalten | 🟡 | [ ] |
-| BI7b | Install- und Belege-Hinweistexte angleichen („Entwürfe prüfen“) — Katalog/Form-Regeln | 🟢 | [ ] |
+| BI7a | `InstallVoucherImporter` auf gemeinsamen Kern (BI2b) umbiegen; Pending-Settings behalten | 🟡 | [x] 2026-12-02 |
+| BI7b | Install- und Belege-Hinweistexte angleichen („Entwürfe prüfen“) — Katalog/Form-Regeln | 🟢 | [x] 2026-12-02 |
 
-**Prompt:** `Nur Mini-ID BI7a laut docs/BELEGE-IMPORT-REST-PLAN.md. Install auf gemeinsamen Kern. Kein ExtF.`
+**Prompt:** `Nur Mini-ID BI7b laut docs/BELEGE-IMPORT-REST-PLAN.md. Hinweistexte angleichen. Kein Wizard-Redesign.`
 
 **Nicht:** Install-Wizard Redesign.
+
+#### BI7a — Umsetzung ✅ 2026-12-02
+
+| Prüfung | Ergebnis |
+|---------|----------|
+| `InstallVoucherImporter::importBatch` → `VoucherDraftImportService::importBatchFromDir` + `SOURCE_INSTALL` | ✅ |
+| Pending-Key `install_voucher_import_pending` (nicht CRM) · Staging-Pfad `storage/install-import/vouchers` | ✅ |
+| Kein paralleles `createDraft`/`attachFromPath` im Installer | ✅ |
+| Selftest `bin/voucher-install-import-bi7a-selftest.php` | ✅ |
+
+**Nicht:** Hinweistexte angleichen (BI7b), CSV/EXTF (BI8/BI9), Wizard-Redesign.
+
+#### BI7b — Umsetzung ✅ 2026-12-02
+
+| Prüfung | Ergebnis |
+|---------|----------|
+| Kanonische Phrase `Importierte Entwürfe prüfen` in Service + Install-UI + Belege-UI + Review | ✅ |
+| Install-Hinweis nicht mehr „später“; Accept = `VoucherFileStorage` | ✅ |
+| Flash/Pending-Meldungen Install+CRM über `userMessageDraftsCreated` / `Partial` | ✅ |
+| Selftest `bin/voucher-import-hints-bi7b-selftest.php` | ✅ |
+
+**Nicht:** Wizard-Redesign, CSV/EXTF (BI8/BI9).
 
 ---
 
@@ -559,9 +581,9 @@ Nur Spezifikation — Code/API/UI = **BI6b**. Kein Konto anlegen, keine Hauptbuc
 - [x] Review-Liste zeigt Lücken; nach Pflege aktualisiert (BI3c Dev 2026-12-02, IDs 57–59)  
 - [x] E-Rechnung oder Text-PDF füllt Vorschläge (BI4c Fixture-Selftest 2026-12-02); Übernahme nur per UI-Bestätigung  
 - [x] Kontakt-Match ohne Auto-Anlage (BI5c Dev 2026-12-02)  
-
-- [ ] Install-Import nutzt denselben Kern  
+- [x] Install-Import nutzt denselben Kern (BI7a 2026-12-02)  
 - [~] Keine Auto-Buchung; Guards/Selftests grün (BI4c Selftest ✅; weitere Guards = BI10a)  
+
 - [ ] Kein Tenant-Hardcode; UI laut Katalog  
 
 ---

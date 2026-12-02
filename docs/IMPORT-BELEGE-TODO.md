@@ -19,6 +19,11 @@ Beim Installationsimport (Schritt „Datenimport“) werden Belegdateien (PDF, J
 11. **BI4a:** Fixtures `docs/testdata/import-fixtures/belege/` (XRechnung-XML, Text-PDF-Beschreibung, Scan-Notiz + Soll-Felder); Härte = BI4b
 12. **BI4b:** Vorschlags-Härte Rechnungsnr./Datum/Netto/MwSt/Brutto/Steuersatz in `receipt-parse-core.mjs` + `buchhaltung-import.mjs`; Selftest `bin/voucher-import-suggest-bi4b-selftest.mjs`
 13. **BI4c:** Fixture-Abnahme 2026-12-02 — siehe Abschnitt unten; Runner `node bin/voucher-import-suggest-bi4c-selftest.mjs`
+14. **BI5b:** Kontakt-Match-Vorschlag API/UI (`VoucherContactMatchService`, `contact_match`) — kein Auto-Create
+15. **BI5c:** Dev-Smoke Kontakt-Match ohne Auto-Create (`bin/voucher-contact-match-bi5c-smoke.php`)
+16. **BI7a:** Install-Importer nutzt `VoucherDraftImportService` (`SOURCE_INSTALL`); Pending-Key unverändert
+17. **BI7b:** Hinweistexte Install + Belege auf „Importierte Entwürfe prüfen“ angeglichen
+
 
 OCR bleibt **clientseitig** (`assets/js/buchhaltung-import.mjs` / Tesseract) — beim Öffnen eines Entwurfs kann die angehängte Datei ausgewertet und das Formular vervollständigt werden. Formular-Übernahme nur per Button (keine Auto-Buchung).
 
@@ -45,11 +50,16 @@ OCR bleibt **clientseitig** (`assets/js/buchhaltung-import.mjs` / Tesseract) —
 - `src/Install/InstallVoucherImporter.php`
 - `src/Accounting/VoucherRepository.php` (`createDraft`)
 - `src/Accounting/VoucherFileStorage.php` (`attachFromPath`)
-- `src/Accounting/VoucherDraftImportService.php` — gemeinsamer Kern (**BI2b**): Datei → Entwurf + Anhang; CRM-Staging/ZIP; Install-Anbindung = BI7a
+- `src/Accounting/VoucherDraftImportService.php` — gemeinsamer Kern (**BI2b**): Datei → Entwurf + Anhang; CRM-Staging/ZIP
+- `src/Install/InstallVoucherImporter.php` — Install-Batch über Kern (**BI7a**); Pending `install_voucher_import_pending`
 - `src/Accounting/VoucherImportReviewService.php` — Review-Query + Lücken (**BI3a**) + geprüft/ausblenden (**BI3b**)
+- `src/Accounting/VoucherContactMatchService.php` — Kontakt-Match (**BI5b**)
 - `views/partials/belege-import-review.php` — Review-Liste UI + Aktionen
 - `database/migrations/170_voucher_import_review.sql` — Review-Spalten
+
 - `bin/voucher-draft-import-bi2b-selftest.php`
+- `bin/voucher-install-import-bi7a-selftest.php`
+- `bin/voucher-import-hints-bi7b-selftest.php`
 - `bin/voucher-import-review-bi3a-selftest.php`
 - `bin/voucher-import-review-bi3b-selftest.php`
 - `bin/voucher-import-review-bi3c-smoke.php`

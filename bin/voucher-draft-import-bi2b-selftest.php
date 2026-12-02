@@ -57,10 +57,12 @@ $ok(
 $crm = VoucherDraftImportService::draftPayloadFor('beleg.pdf', VoucherDraftImportService::SOURCE_CRM);
 $ok(($crm['voucher_type'] ?? '') === 'expense', 'CRM Draft expense');
 $ok(str_contains((string) ($crm['notes'] ?? ''), 'CRM-Import'), 'CRM Notes erwähnen CRM-Import');
+$ok(str_contains((string) ($crm['notes'] ?? ''), VoucherDraftImportService::userPhraseReviewDrafts()), 'CRM Notes Review-Phrase');
 $ok(!str_contains((string) ($crm['notes'] ?? ''), 'BI2'), 'keine Plan-Codes in Notes');
 
 $inst = VoucherDraftImportService::draftPayloadFor('beleg.pdf', VoucherDraftImportService::SOURCE_INSTALL);
 $ok(str_contains((string) ($inst['notes'] ?? ''), 'Installationsimport'), 'Install Notes');
+$ok(str_contains((string) ($inst['notes'] ?? ''), VoucherDraftImportService::userPhraseReviewDrafts()), 'Install Notes Review-Phrase');
 
 $ok(VoucherDraftImportService::safeZipEntryBasename('folder/ok.pdf') === 'ok.pdf', 'ZIP Basename flach');
 $ok(VoucherDraftImportService::safeZipEntryBasename('../etc/passwd') === null, 'ZIP .. abgelehnt');

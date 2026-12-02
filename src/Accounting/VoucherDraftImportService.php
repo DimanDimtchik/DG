@@ -6,6 +6,7 @@ declare(strict_types=1);
  * Keine Buchung, kein Kontakt-Anlegen, kein OCR.
  *
  * BI2b — API-Aktion für BI2c: {@see self::API_ACTION}
+ * BI7a — Install-Entry: {@see InstallVoucherImporter} (Pending-Key Install getrennt).
  */
 final class VoucherDraftImportService
 {
@@ -18,6 +19,8 @@ final class VoucherDraftImportService
     public const MAX_ZIP_ENTRIES = 100;
 
     public const PENDING_KEY_CRM = 'crm_voucher_import_pending';
+    /** Nur Dokumentation — Schreibzugriff bleibt in InstallVoucherImporter. */
+    public const PENDING_KEY_INSTALL = 'install_voucher_import_pending';
 
     /** POST /api/voucher?action=… (UI in BI2c) */
     public const API_ACTION = 'crm_draft_import';
@@ -64,6 +67,35 @@ final class VoucherDraftImportService
         return $base !== '' ? mb_substr($base, 0, 191) : 'Import (offen)';
     }
 
+    /** Gemeinsame Endnutzer-Formulierung (BI7b) — ohne Plan-Codes. */
+    public static function userPhraseReviewDrafts(): string
+    {
+        return 'Importierte Entwürfe prüfen';
+    }
+
+    public static function userMessageDraftsCreated(int $count): string
+    {
+        if ($count < 1) {
+            return 'Keine Beleg-Entwürfe angelegt.';
+        }
+
+        return sprintf(
+            '%d Beleg-Entwürfe angelegt — bitte %s.',
+            $count,
+            self::userPhraseReviewDrafts()
+        );
+    }
+
+    public static function userMessageDraftsPartial(int $imported, int $skipped): string
+    {
+        return sprintf(
+            '%d Beleg-Entwürfe angelegt, %d übersprungen. Bitte %s.',
+            $imported,
+            $skipped,
+            self::userPhraseReviewDrafts()
+        );
+    }
+
     /**
      * Entwurfsfelder ohne Kontakt/Betrag/Konto.
      *
@@ -72,12 +104,13 @@ final class VoucherDraftImportService
     public static function draftPayloadFor(string $originalName, string $source): array
     {
         $label = self::labelFromFilename($originalName);
+        $review = self::userPhraseReviewDrafts();
         if ($source === self::SOURCE_INSTALL) {
             return [
                 'voucher_type' => 'expense',
                 'supplier_name' => $label,
                 'description' => 'Import aus Installation: ' . $originalName,
-                'notes' => "Belegdatei aus Installationsimport.\nDateiname: {$originalName}\nBitte Kontakt, Betrag und Konto ergänzen (OCR im Belegformular).",
+                'notes' => "Belegdatei aus Installationsimport.\nDateiname: {$originalName}\nBitte Kontakt, Betrag und Konto ergänzen — {$review}.",
             ];
         }
 
@@ -85,7 +118,7 @@ final class VoucherDraftImportService
             'voucher_type' => 'expense',
             'supplier_name' => $label,
             'description' => 'Import aus CRM: ' . $originalName,
-            'notes' => "Belegdatei aus CRM-Import.\nDateiname: {$originalName}\nBitte Kontakt, Betrag und Konto ergänzen (OCR im Belegformular).",
+            'notes' => "Belegdatei aus CRM-Import.\nDateiname: {$originalName}\nBitte Kontakt, Betrag und Konto ergänzen — {$review}.",
         ];
     }
 
@@ -494,10 +527,7 @@ final class VoucherDraftImportService
         $done = $remaining === 0 && self::incomingIsEmpty();
 
         $message = $done
-            ? sprintf(
-                '%d Beleg-Entwürfe angelegt — bitte unter Belege prüfen.',
-                count($batch['voucher_ids'])
-            )
+            ? self::userMessageDraftsCreated(count($batch['voucher_ids']))
             : sprintf(
                 'Belege importiert: %d, übersprungen: %d, noch offen: %d.',
                 $batch['imported'],
@@ -689,18 +719,11 @@ final class VoucherDraftImportService
         $voucherIds = array_values(array_unique(array_map('intval', $voucherIds)));
 
         if ($imported > 0 && $skipped === 0 && $errors === []) {
-            $message = sprintf(
-                '%d Beleg-Entwürfe angelegt — bitte unter Belege prüfen und vervollständigen.',
-                $imported
-            );
+            $message = self::userMessageDraftsCreated($imported);
         } elseif ($imported > 0) {
-            $message = sprintf(
-                '%d Beleg-Entwürfe angelegt, %d übersprungen. Bitte Entwürfe prüfen.',
-                $imported,
-                $skipped
-            );
+            $message = self::userMessageDraftsPartial($imported, $skipped);
         } else {
-            $message = 'Keine Beleg-Entwürfe angelegt.'
+            $message = self::userMessageDraftsCreated(0)
                 . ($errors !== [] ? ' ' . $errors[0] : '');
         }
 
