@@ -91,7 +91,7 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 | **BI7** | Install-Pfad an CRM-Kern anbinden + Hinweistexte | [ ] | 🟡🟢 |
 | **BI8** | Gate: strukturierter CSV/Excel-Belegimport (Lexoffice/sevDesk) | [ ] | 🟢 → später 🟡 |
 | **BI9** | Gate: DATEV EXTF Buchungsstapel | [ ] | 🟢 → später 🔴 |
-| **BI10** | Selftest-Suite + Dev-Smoke-Notiz + Haken Docs | [~] BI10a–b ✅ | 🟢🟡🔴 |
+| **BI10** | Selftest-Suite + Dev-Smoke-Notiz + Haken Docs | [x] BI10a–c ✅ 2026-12-02 | 🟢🟡🔴 |
 
 **Reihenfolge:** BI0 ✅ → BI1 ✅ → **BI2** → BI3 → BI4 → BI5 → BI6 → BI7 → BI10.  
 **BI8/BI9** erst nach BI3 (Review) und ausdrücklichem Auftrag — nicht parallel zur Welle 1.
@@ -535,7 +535,7 @@ Nur Spezifikation — Code/API/UI = **BI6b**. Kein Konto anlegen, keine Hauptbuc
 |----|---------|-------|--------|
 | BI10a | Selftests grün (`bin/…` falls angelegt) + UI-Spacing-Guard wenn Views geändert | 🟡 | [x] 2026-12-02 |
 | BI10b | Dev-Smoke-Notiz (Upload → Review → OCR/XML → Kontakt → Speichern Entwurf) | 🔴 | [x] 2026-12-02 |
-| BI10c | Haken in diesem Plan + `IMPORT-BELEGE-TODO.md` + `TODOS.md`; `buchhaltung-todo.html` §6 Status anpassen | 🟢 | [ ] |
+| BI10c | Haken in diesem Plan + `IMPORT-BELEGE-TODO.md` + `TODOS.md`; `buchhaltung-todo.html` §6 Status anpassen | 🟢 | [x] 2026-12-02 |
 
 **Prompt:** `Nur Mini-ID BI10c laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Doc-Haken. Kein Feature-Code.`
 
@@ -550,9 +550,11 @@ Nur Spezifikation — Code/API/UI = **BI6b**. Kein Konto anlegen, keine Hauptbuc
 
 **BI10b-Smoke-Notiz (ganz-om.de, 2026-12-02):** CLI `php bin/voucher-import-bi10b-smoke.php` — Fixture `xrechnung-demo.xml` → Staging → `processCrmBatch` → Entwurf **56** (`source=crm_import`) → Review zeigt Lücken Kontakt/Betrag/Datum → XML-Vorschlag `RE-2026-1001` / `119.00` / `DE998877665` → Kontakt-Match über USt-IdNr. (Kontakt **2062**, kein Auto-Create, kein stilles `contact_id`) → Felder + Kontakt am Entwurf speichern → Lücken weg, `is_draft=1` (keine Buchung). Cleanup im Lauf. Begleitend auf Dev: `voucher-import-review-bi3c-smoke` ✅ · `voucher-contact-match-bi5c-smoke` ✅.
 
-Noch offen: **BI10c** Doc-Haken · Merge offener Feature-Branches BI3b+/BI4b+/BI5b+/BI7 auf `master` (Code auf Dev schon für Smoke genutzt).
+**BI10c-Notiz (2026-12-02):** Doc-Haken gesetzt in diesem Plan · `IMPORT-BELEGE-TODO.md` · `TODOS.md` · `buchhaltung-todo.html` §6. Kein Feature-Code.
 
-**Nicht:** Doc-Haken TODOS/IMPORT/buchhaltung-todo (BI10c).
+Welle-1-Rest nach BI10: **BI7** (Install→Kern) · Merge offener Feature-Branches BI3b+/BI4b+/BI5b+ auf `master` wo noch nicht · Gates **BI8/BI9** nur nach Auftrag.
+
+**Nicht:** Feature-Code, BI7/BI8/BI9-Implementierung.
 
 ---
 
@@ -562,9 +564,9 @@ Noch offen: **BI10c** Doc-Haken · Merge offener Feature-Branches BI3b+/BI4b+/BI
 - [x] Review-Liste zeigt Lücken; nach Pflege aktualisiert (BI10b / BI3c Dev 2026-12-02)  
 - [x] E-Rechnung oder Text-PDF füllt Vorschläge; Übernahme nur bestätigt (BI10b XML-Fixture → Speichern Entwurf)  
 - [x] Kontakt-Match ohne Auto-Anlage (BI10b / BI5c Dev 2026-12-02)  
-- [ ] Install-Import nutzt denselben Kern  
+- [ ] Install-Import nutzt denselben Kern (→ **BI7**)  
 - [x] Keine Auto-Buchung; Guards/Selftests grün (BI10a 2026-12-02)  
-- [ ] Kein Tenant-Hardcode; UI laut Katalog  
+- [x] Kein Tenant-Hardcode; UI laut Katalog (Guard BI10a; Katalog-Klassen in Review/Upload)  
 
 ---
 
