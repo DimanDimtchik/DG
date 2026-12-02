@@ -91,7 +91,7 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 | **BI7** | Install-Pfad an CRM-Kern anbinden + Hinweistexte | [x] BI7a–b ✅ 2026-12-02 | 🟡🟢 |
 | **BI8** | Gate: strukturierter CSV/Excel-Belegimport (Lexoffice/sevDesk) | [ ] | 🟢 → später 🟡 |
 | **BI9** | Gate: DATEV EXTF Buchungsstapel | [ ] | 🟢 → später 🔴 |
-| **BI10** | Selftest-Suite + Dev-Smoke-Notiz + Haken Docs | [ ] | 🟢🟡🔴 |
+| **BI10** | Selftest-Suite + Dev-Smoke-Notiz + Haken Docs | [x] BI10a–c ✅ 2026-12-02 | 🟢🟡🔴 |
 
 **Reihenfolge:** BI0 ✅ → BI1 ✅ → **BI2** → BI3 → BI4 → BI5 → BI6 → BI7 → BI10.  
 **BI8/BI9** erst nach BI3 (Review) und ausdrücklichem Auftrag — nicht parallel zur Welle 1.
@@ -567,24 +567,44 @@ Nur Spezifikation — Code/API/UI = **BI6b**. Kein Konto anlegen, keine Hauptbuc
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| BI10a | Selftests grün (`bin/…` falls angelegt) + UI-Spacing-Guard wenn Views geändert | 🟡 | [ ] |
-| BI10b | Dev-Smoke-Notiz (Upload → Review → OCR/XML → Kontakt → Speichern Entwurf) | 🔴 | [ ] |
-| BI10c | Haken in diesem Plan + `IMPORT-BELEGE-TODO.md` + `TODOS.md`; `buchhaltung-todo.html` §6 Status anpassen | 🟢 | [ ] |
+| BI10a | Selftests grün (`bin/…` falls angelegt) + UI-Spacing-Guard wenn Views geändert | 🟡 | [x] 2026-12-02 |
+| BI10b | Dev-Smoke-Notiz (Upload → Review → OCR/XML → Kontakt → Speichern Entwurf) | 🔴 | [x] 2026-12-02 |
+| BI10c | Haken in diesem Plan + `IMPORT-BELEGE-TODO.md` + `TODOS.md`; `buchhaltung-todo.html` §6 Status anpassen | 🟢 | [x] 2026-12-02 |
 
 **Prompt:** `Nur Mini-ID BI10c laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Doc-Haken. Kein Feature-Code.`
+
+**BI10a-Notiz (2026-12-02):** Alle angelegten Welle-1-Selftests Exit 0 · Guard Exit 0.
+
+| Lauf | Ergebnis |
+|------|----------|
+| `php bin/voucher-draft-import-bi2b-selftest.php` | ✅ |
+| `php bin/voucher-import-review-bi3a-selftest.php` | ✅ |
+| `php bin/voucher-import-review-bi3b-selftest.php` | ✅ (nach Merge) |
+| `node bin/voucher-import-suggest-bi4c-selftest.mjs` | ✅ |
+| `php bin/voucher-contact-match-bi5b-selftest.php` | ✅ (nach Merge) |
+| `php bin/voucher-account-tax-suggest-bi6b-selftest.php` | ✅ |
+| `php bin/voucher-install-import-bi7a-selftest.php` | ✅ (nach Merge) |
+| `php bin/voucher-import-hints-bi7b-selftest.php` | ✅ (nach Merge) |
+| `php bin/ui-form-spacing-selftest.php` (Views BI2c/BI3a) | ✅ |
+
+**BI10b-Smoke-Notiz (ganz-om.de, 2026-12-02):** CLI `php bin/voucher-import-bi10b-smoke.php` — Fixture `xrechnung-demo.xml` → Staging → `processCrmBatch` → Entwurf **56** (`source=crm_import`) → Review zeigt Lücken Kontakt/Betrag/Datum → XML-Vorschlag `RE-2026-1001` / `119.00` / `DE998877665` → Kontakt-Match über USt-IdNr. (Kontakt **2062**, kein Auto-Create, kein stilles `contact_id`) → Felder + Kontakt am Entwurf speichern → Lücken weg, `is_draft=1` (keine Buchung). Cleanup im Lauf. Begleitend auf Dev: `voucher-import-review-bi3c-smoke` ✅ · `voucher-contact-match-bi5c-smoke` ✅.
+
+**BI10c-Notiz (2026-12-02):** Doc-Haken gesetzt in diesem Plan · `IMPORT-BELEGE-TODO.md` · `TODOS.md` · `buchhaltung-todo.html` §6. Kein Feature-Code.
+
+Welle 1 abgeschlossen (Merge 2026-12-02): BI0–BI7 + BI10 auf Integrationsbranch. Gates **BI8/BI9** nur nach Auftrag.
 
 ---
 
 ## Abnahme Welle 1 (kurz)
 
 - [x] CRM: mehrere Dateien → Entwürfe mit Anhang (BI2d Dev 2026-12-02, IDs 47–49)  
-- [x] Review-Liste zeigt Lücken; nach Pflege aktualisiert (BI3c Dev 2026-12-02, IDs 57–59)  
-- [x] E-Rechnung oder Text-PDF füllt Vorschläge (BI4c Fixture-Selftest 2026-12-02); Übernahme nur per UI-Bestätigung  
-- [x] Kontakt-Match ohne Auto-Anlage (BI5c Dev 2026-12-02)  
+- [x] Review-Liste zeigt Lücken; nach Pflege aktualisiert (BI3c / BI10b Dev 2026-12-02)  
+- [x] E-Rechnung oder Text-PDF füllt Vorschläge; Übernahme nur bestätigt (BI4c / BI10b)  
+- [x] Kontakt-Match ohne Auto-Anlage (BI5c / BI10b Dev 2026-12-02)  
 - [x] Install-Import nutzt denselben Kern (BI7a 2026-12-02)  
-- [~] Keine Auto-Buchung; Guards/Selftests grün (BI4c Selftest ✅; weitere Guards = BI10a)  
+- [x] Keine Auto-Buchung; Guards/Selftests grün (BI10a 2026-12-02)  
+- [x] Kein Tenant-Hardcode; UI laut Katalog (Guard BI10a; Katalog-Klassen in Review/Upload)  
 
-- [ ] Kein Tenant-Hardcode; UI laut Katalog  
 
 ---
 

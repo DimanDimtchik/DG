@@ -57,7 +57,7 @@
 </head>
 <body>
   <h1>Buchhaltung – Offene Aufgaben</h1>
-  <p class="sub">DG CRM · Arbeits-Checkliste · Stand 21.08.2026 · Erledigtes ist ausgegraut oder entfernt</p>
+  <p class="sub">DG CRM · Arbeits-Checkliste · Stand 02.12.2026 · Erledigtes ist ausgegraut oder entfernt</p>
 
   <div class="legend">
     <span><span class="pill p-done">ERLEDIGT</span> umgesetzt</span>
@@ -86,10 +86,12 @@
   </section>
 
   <section>
-    <h2>6 · Belege · OCR <span class="tag">zurückgestellt</span></h2>
+    <h2>6 · Belege · OCR <span class="tag">teilweise</span></h2>
     <ul>
-      <li><span class="box"></span><span class="txt"><span class="t">Beleg-Upload, Bildbearbeitung, OCR/Auslesen</span> <span class="pill p-backlog">ZURÜCKGESTELLT</span><span class="d">Belege werden manuell vorbereitet — Upload/OCR folgt später</span></span></li>
-      <li><span class="box"></span><span class="txt"><span class="t">Erkannte Felder automatisch ins Belegformular</span> <span class="pill p-backlog">ZURÜCKGESTELLT</span></span></li>
+      <li><span class="box done"></span><span class="txt"><span class="t">CRM-Beleg-Upload → Entwürfe + Review-Liste</span> <span class="pill p-done">ERLEDIGT</span><span class="d">Welle 1 BI2–BI3 / BI10 — Massenupload (+ZIP), Lücken-Review; kein Auto-Buchen · Plan BELEGE-IMPORT-REST-PLAN.md</span></span></li>
+      <li><span class="box done"></span><span class="txt"><span class="t">OCR/E-Rechnung-Vorschläge → Formular nach Bestätigung</span> <span class="pill p-part">TEILWEISE</span><span class="d">Clientseitig (buchhaltung-import.mjs / Tesseract / XML); Übernahme nur nach Nutzeraktion; Kontakt-Match ohne Auto-Anlage · Server-OCR bewusst später</span></span></li>
+      <li><span class="box"></span><span class="txt"><span class="t">Install-Import auf gemeinsamen CRM-Kern</span> <span class="pill p-open">OFFEN</span><span class="d">Mini-ID BI7</span></span></li>
+      <li><span class="box"></span><span class="txt"><span class="t">Struktur-CSV / DATEV-EXTF Buchungsstapel</span> <span class="pill p-backlog">ZURÜCKGESTELLT</span><span class="d">Gates BI8 / BI9 — nur nach ausdrücklichem Auftrag</span></span></li>
     </ul>
   </section>
 
