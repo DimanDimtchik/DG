@@ -50,9 +50,8 @@ $filterBase = '/app?page=buchhaltung-belege#dg-belege-import-review';
 <section class="dg-panel dg-mb-4 dg-stack" id="dg-belege-import-review">
   <h2 class="dg-subsection-title"><?= View::escape(VoucherDraftImportService::userPhraseReviewDrafts()) ?></h2>
   <p class="dg-muted">
-    Entwürfe aus dem Beleg-Import (CRM oder Installation). Fehlende Angaben ergänzen —
+    Entwürfe aus dem Beleg-Import (CRM oder Installation). Fehlende Angaben ergänzen — ohne automatische Buchung.
     „Geprüft“ oder „Ausblenden“ entfernt nur aus dieser Liste, ohne zu buchen.
-
   </p>
 
   <form class="dg-form" method="get" action="/app" id="dg-belege-import-review-filter">
