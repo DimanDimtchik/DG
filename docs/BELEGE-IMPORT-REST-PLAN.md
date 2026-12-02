@@ -83,7 +83,7 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 |----|--------|--------|-------|
 | **BI0** | Spec / dieser Plan | [x] 2026-12-02 | 🟢 |
 | **BI1** | Docs-Nachzug Ist/Ziel + Verweise TODOS/IMPORT | [x] 2026-12-02 | 🟢 |
-| **BI2** | CRM-Upload: Dateien/ZIP → Entwürfe (Kern wiederverwenden) | [~] BI2a–c ✅ | 🟡🔴 |
+| **BI2** | CRM-Upload: Dateien/ZIP → Entwürfe (Kern wiederverwenden) | [x] BI2a–d ✅ 2026-12-02 | 🟡🔴 |
 | **BI3** | Review-Liste Import-Entwürfe (Status, Lücken, Öffnen) | [ ] | 🟡🔴 |
 | **BI4** | Vorschlagsqualität: E-Rechnung / Text / OCR → Felder härten + Fixtures | [ ] | 🟡🔴 |
 | **BI5** | Kontakt-Match-Vorschlag (ohne Auto-Anlage) | [ ] | 🟡🔴 |
@@ -131,15 +131,17 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 | BI2a | Spec-Notiz: erlaubte Endungen (wie Install), ZIP, Batch-Größe, Speicherort, Rechte (Buchhaltung) | 🟢 | [x] 2026-12-02 |
 | BI2b | Service/Kern: Datei → `createDraft` + `attachFromPath` (gemeinsam nutzbar Install + CRM); Herkunftsmarker z. B. `crm_import` | 🟡 | [x] 2026-12-02 |
 | BI2c | UI unter Buchhaltung → Belege: Upload-Bereich Katalog-Klassen (`.dg-form` / `.dg-button`), kein Parallel-CSS | 🟡 | [x] 2026-12-02 |
-| BI2d | Dev-Smoke: 2 PDF/1 Bild → 3 Entwürfe mit Anhang · kurze Notiz | 🔴 | [ ] |
+| BI2d | Dev-Smoke: 2 PDF/1 Bild → 3 Entwürfe mit Anhang · kurze Notiz | 🔴 | [x] 2026-12-02 |
 
-**Prompt:** `Nur Mini-ID BI2d laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Dev-Smoke Upload→Entwürfe. Kein OCR.`
+**Prompt:** `Nur Mini-ID BI3a laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Review-Liste UI+Query. Kein OCR-Refactor.`
 
 **Nicht:** OCR-Server, Kontakt anlegen, Buchung, ExtF.
 
 **BI2b-Notiz:** `src/Accounting/VoucherDraftImportService.php` · `importOneFromPath` / `importBatchFromDir` · CRM-Staging `storage/belege-import/{incoming,expanded,failed}` · ZIP-Expand flach · `source=crm_import` · Pending-Key `crm_voucher_import_pending` · API-Aktion-Name `crm_draft_import` (UI/Route = BI2c) · Selftest `bin/voucher-draft-import-bi2b-selftest.php`. Install-Umbau = **BI7a** (Kern ist vorbereitet, `InstallVoucherImporter` noch unverändert).
 
 **BI2c-Notiz:** Panel „Belege importieren“ in `views/modules/buchhaltung-belege.php` (`.dg-form` / `.dg-form-actions` / `.dg-button--primary`, nur `canEdit` + DB, nicht Dienstleistungen-Fokus) · Page-POST `crm_beleg_import` in `index.php` · API `POST /api/voucher?action=crm_draft_import` · `importCrmUploads` / `stageUploadedFiles`.
+
+**BI2d-Smoke-Notiz (ganz-om.de, 2026-12-02):** CLI `php bin/voucher-draft-import-bi2d-smoke.php` auf Dev — Fixtures 2× PDF + 1× PNG → Staging → `processCrmBatch` → **3 Entwürfe** IDs **47, 48, 49**, je 1 Anhang `source=crm_import`, Draft-Count 0→3, skipped 0. Marker `BI2d-Smoke` in Notes. UI-Dateien selektiv auf Dev gesynct. Cleanup: `php bin/voucher-draft-import-bi2d-smoke.php --cleanup`.
 
 #### BI2a — Spec (verbindlich für BI2b–d) ✅ 2026-12-02
 
@@ -353,7 +355,7 @@ Keine neue CRM-Rolle. Kein Tenant-/Firmen-Hardcode.
 
 ## Abnahme Welle 1 (kurz)
 
-- [ ] CRM: mehrere Dateien → Entwürfe mit Anhang  
+- [x] CRM: mehrere Dateien → Entwürfe mit Anhang (BI2d Dev 2026-12-02, IDs 47–49)  
 - [ ] Review-Liste zeigt Lücken; nach Pflege aktualisiert  
 - [ ] E-Rechnung oder Text-PDF füllt Vorschläge; Übernahme nur bestätigt  
 - [ ] Kontakt-Match ohne Auto-Anlage  
