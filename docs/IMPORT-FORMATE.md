@@ -41,5 +41,7 @@ Presets erweitern die Spalten-Erkennung (z. B. Outlook `Given Name` → Vorname)
 ## Roadmap
 
 1. **Jetzt:** Datei-Upload + Presets + Auto-Spalten
-2. **Als Nächstes:** Belege-Import Welle 1 — CRM-Upload, Review-Liste, OCR/E-Rechnung-Vorschläge, Kontakt-Match → [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) (BI0–BI7/BI10); DATEV EXTF = Gate **BI9**
-3. **Später:** API-Anbindungen (ShiftBase, sevDesk), optional „Wir importieren für Sie“ im Support
+2. **Welle 1 erledigt:** Belege-Import CRM-Upload, Review, OCR/E-Rechnung-Vorschläge, Kontakt-Match → [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) (BI0–BI7/BI10)
+3. **Gate BI8:** strukturierter Lexoffice/sevDesk-CSV nur **offene** Posten — Spec **BI8a ✅**; Parser/UI = BI8b+ nach Auftrag
+4. **Gate BI9:** DATEV EXTF Buchungsstapel — Spec später BI9a; nicht im Install-Assistenten
+5. **Später:** API-Anbindungen (ShiftBase, sevDesk), optional „Wir importieren für Sie“ im Support

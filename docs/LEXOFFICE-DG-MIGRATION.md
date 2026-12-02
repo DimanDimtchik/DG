@@ -112,6 +112,8 @@ Stammdaten und offene Vorgänge aus **Lexoffice** (Export CSV/Excel) in eine **D
 
 ## 4 · Belege / offene Posten
 
+> **Struktur-CSV Spec (BI8a):** Spalten/Mapping/OPOS-Filter → [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) § BI8a. Implementierung BI8b+ nur nach Auftrag. Keine Produktiv-CSV in Git.
+
 ### Was **nicht** pauschal übernehmen
 
 | Inhalt | Empfehlung |
@@ -123,8 +125,8 @@ Stammdaten und offene Vorgänge aus **Lexoffice** (Export CSV/Excel) in eine **D
 ### Was **sinnvoll** ist
 
 - [ ] Offene Forderungen / Verbindlichkeiten (OPOS) als Liste aus Lexoffice exportieren
-- [ ] Pro offenem Posten: Kontakt existiert in DG → Beleg in DG neu erfassen **oder** Startsaldo/OPOS-Buchung laut Steuerberater-Abstimmung
-- [ ] PDF-Originale der offenen Belege in `storage/` / Beleganhang ablegen (Install-Belegimport nur als Datei-Anhang-Hilfe, Beträge manuell prüfen)
+- [ ] Pro offenem Posten: Kontakt existiert in DG → Beleg in DG neu erfassen **oder** Startsaldo/OPOS-Buchung laut Steuerberater-Abstimmung · später optional strukturierter CSV-Weg laut BI8a
+- [ ] PDF-Originale der offenen Belege in `storage/` / Beleganhang ablegen (Install-/CRM-Belegimport nur als Datei-Anhang-Hilfe, Beträge manuell prüfen)
 - [ ] Ausgangskette ab Stichtag nur noch in DG (siehe PA4g)
 
 ### Checkliste Belege
@@ -163,4 +165,5 @@ Stammdaten und offene Vorgänge aus **Lexoffice** (Export CSV/Excel) in eine **D
 | [`LEXOFFICE-DG-PARALLELBETRIEB.md`](LEXOFFICE-DG-PARALLELBETRIEB.md) | PA4g Zeitraum + Originalbeleg-Regel |
 | [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) | A4 Migrationskonzept |
 | [`testdata/import-fixtures/README.md`](testdata/import-fixtures/README.md) | Demo-CSV inkl. sevDesk/Lexoffice-Preset |
+| [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) | BI8a Spec strukturierter Beleg-CSV (nur OPOS) |
 | [`ZUGFERD-AUSGANG-ENTSCHEIDUNG.md`](ZUGFERD-AUSGANG-ENTSCHEIDUNG.md) | E-Rechnung Ausgang (nach Umstieg) |

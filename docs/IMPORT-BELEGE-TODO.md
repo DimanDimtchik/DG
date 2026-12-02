@@ -1,6 +1,6 @@
 # Belege-Import — Stand
 
-> **Plan (tokenarm):** [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) — Mini-IDs **BI0–BI10** (**BI10a–c ✅** 2026-12-02). Welle-1-Rest: **BI7** (Install→Kern). Gates CSV/EXTF = **BI8/BI9** (nur nach Auftrag).
+> **Plan (tokenarm):** [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) — Welle 1 **BI0–BI7/BI10 ✅** · Gate **BI8a ✅** (Spec) · **BI8b+/BI9** nur nach Auftrag.
 
 ## Implementiert
 
@@ -52,7 +52,7 @@ CRM-Import: eigener Pending-Key `crm_voucher_import_pending` (nicht mit Install 
 
 | Thema | ID |
 |-------|-----|
-| Struktur-CSV Lexoffice/sevDesk | **BI8** (Gate, nur nach Auftrag) |
+| Struktur-CSV Lexoffice/sevDesk | **BI8** — Spec **BI8a ✅**; Parser/UI **BI8b+** gesperrt (nur nach Auftrag) |
 | DATEV EXTF Buchungsstapel | **BI9** (Gate, nur nach Auftrag) |
 
 ## Referenzen

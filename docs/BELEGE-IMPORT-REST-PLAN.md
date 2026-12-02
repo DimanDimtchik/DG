@@ -89,7 +89,7 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 | **BI5** | Kontakt-Match-Vorschlag (ohne Auto-Anlage) | [x] BI5a–c ✅ 2026-12-02 | 🟡🔴 |
 | **BI6** | Konto-/Steuer-Hinweis (nur Vorschlag, SKR-Instanz) | [x] BI6a–b ✅ 2026-12-02 | 🟡 |
 | **BI7** | Install-Pfad an CRM-Kern anbinden + Hinweistexte | [x] BI7a–b ✅ 2026-12-02 | 🟡🟢 |
-| **BI8** | Gate: strukturierter CSV/Excel-Belegimport (Lexoffice/sevDesk) | [ ] | 🟢 → später 🟡 |
+| **BI8** | Gate: strukturierter CSV/Excel-Belegimport (Lexoffice/sevDesk) | [~] BI8a ✅ | 🟢 → später 🟡 |
 | **BI9** | Gate: DATEV EXTF Buchungsstapel | [ ] | 🟢 → später 🔴 |
 | **BI10** | Selftest-Suite + Dev-Smoke-Notiz + Haken Docs | [x] BI10a–c ✅ 2026-12-02 | 🟢🟡🔴 |
 
@@ -545,10 +545,134 @@ Nur Spezifikation — Code/API/UI = **BI6b**. Kein Konto anlegen, keine Hauptbuc
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| BI8a | Spec-only: Spalten, Mapping, nur offene Posten vs. Archiv — Verweis [`LEXOFFICE-DG-MIGRATION.md`](LEXOFFICE-DG-MIGRATION.md) §4 | 🟢 | [ ] |
-| BI8b+ | Implementierung **nur nach Auftrag** und nach BI3 | 🟡 | gesperrt |
+| BI8a | Spec-only: Spalten, Mapping, nur offene Posten vs. Archiv — Verweis [`LEXOFFICE-DG-MIGRATION.md`](LEXOFFICE-DG-MIGRATION.md) §4 | 🟢 | [x] 2026-12-02 |
+| BI8b | Parser + Alias-Map + Offen-Filter → Zeilenmodell (kein Write) | 🟡 | gesperrt |
+| BI8c | Preview → Beleg-**Entwürfe** (Review BI3); Kontakt nur via BI5-Vorschlag | 🟡 | gesperrt |
+| BI8d | Synthetische Fixture-CSV + Selftest | 🟡 | gesperrt |
+| BI8e | Dev-Smoke mit **lokaler** Export-Datei (Mensch; keine Produktiv-CSV in Git) | 🔴 | gesperrt |
 
-**Nicht starten** ohne ausdrücklichen Chat-Befehl „BI8“.
+**Prompt BI8a:** `Nur Mini-ID BI8a laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Spec Spalten/Mapping/OPOS. Kein Parser-Code.`
+
+**Implementierung (BI8b+)** erst nach ausdrücklichem Chat-Befehl „BI8b“ (o. Ä.) — nicht parallel zu Spec.
+
+#### BI8a — Spec (verbindlich für BI8b–e) ✅ 2026-12-02
+
+Nur Spezifikation — **kein** Parser, kein UI-Code, keine Produktiv-CSV im Repo. Fachanker: [`LEXOFFICE-DG-MIGRATION.md`](LEXOFFICE-DG-MIGRATION.md) §4 · Formate: [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md).
+
+##### Problem / Abgrenzung zu Welle 1
+
+| Heute (Welle 1) | BI8-Ziel |
+|-----------------|----------|
+| Datei PDF/JPG/XML → leerer/angereicherter **Entwurf** + Anhang | **Strukturzeile** CSV/Excel → Felder am Entwurf vorbelegen |
+| OCR/E-Rechnung clientseitig | Spalten-Aliasse Lexoffice/sevDesk |
+| Kein Massen-CSV für Belege | Nur **offene** Posten (OPOS), kein Archiv-Vollimport |
+
+**Nicht BI8:** DATEV EXTF Buchungsstapel (→ **BI9**) · API-Live-Pull Lexoffice/sevDesk · gebuchte Journalhistorie 1:1 · stilles Buchen · stilles Kontakt-Anlegen · Tenant-/Firmen-Hardcode.
+
+##### Fachziel: nur offene Posten vs. Archiv
+
+Verbindlich wie Lexoffice-Checkliste §4:
+
+| Inhalt | BI8 |
+|--------|-----|
+| Offene Forderungen / Verbindlichkeiten (unbezahlt / teilweise offen*) | **Ja** — Import-Kandidaten |
+| Alte, **bezahlte** Ausgangs-/Eingangsrechnungen | **Nein** — Lexoffice/DATEV-Archiv belassen; in DG nicht neu buchen |
+| Stornierte / ungültige Belege | **Nein** |
+| Reine Angebote / Entwürfe ohne akzeptierte Rechnung | **Nein** (optional später eigener Pfad; nicht BI8) |
+| Komplette Journalhistorie | **Nein** — Salden/OPOS nur mit Steuerberater-Konzept (§4) |
+
+\*Erste Implementierung (**BI8c**): bevorzugt **vollständig offene** Posten. Teilbezahlt: entweder Restbetrag als Brutto-Vorschlag **oder** Zeile überspringen + Hinweis „Teilzahlung — manuell“ (in BI8b festlegen anhand echter Spalten; Default-Vorschlag Spec: **überspringen + Hinweis**, kein Rate-Raten-Split).
+
+**Stichtag:** Export „offen zum Stichtag“; Parallelbetrieb ab Stichtag nur noch DG ([`LEXOFFICE-DG-PARALLELBETRIEB.md`](LEXOFFICE-DG-PARALLELBETRIEB.md)). Doppelbuchung Lexoffice + DG für denselben Umsatz verboten.
+
+##### Quelldateien (ohne echte Datei in diesem Ticket)
+
+| Regel | Vorgabe |
+|-------|---------|
+| Formate | `.csv`, `.xlsx` (wie Kontakt-Preset sevDesk/Lexoffice) |
+| Herkunft | Export aus Lexoffice / sevDesk (UI: offene Rechnungen / OPOS / unbezahlte Belege) |
+| Encoding CSV | UTF-8 bevorzugt; `;` oder `,` Trennzeichen — Parser erkennt beides (BI8b) |
+| Produktivdaten | **nie** ins Git; nur lokal / Staging der Instanz |
+| Fixtures später (BI8d) | synthetisch, anonym, unter `docs/testdata/import-fixtures/` |
+
+Install-Preset `InstallImportSourcePresets::SOURCE_SEVDESK` („sevDesk / Lexoffice“) gilt heute für **Kontakte/Artikel**, **nicht** für Beleg-CSV — BI8 ist eigener Beleg-Pfad (CRM Buchhaltung), kein stiller Umbau des Kontakt-Importers.
+
+##### Zielobjekt in DG
+
+| Regel | Vorgabe |
+|-------|---------|
+| Ergebnis je Zeile | 1 Beleg-**Entwurf** (`is_draft=1`) — gleiche Review-Queue wie Welle 1 (BI3) |
+| Buchung / Status „gesendet“ | **nie** aus Import |
+| PDF-Original | CSV ersetzt **kein** GoBD-Original; PDF weiter per Welle-1-Upload/Anhang; CSV-Zeile darf auf fehlende Datei hinweisen |
+| Kontakt | nur **Vorschlag** nach BI5 (USt-IdNr. → Name → LiefNr.); sonst „Kontakt wählen“ — **kein** Auto-Create |
+| Konto / Steuersatz | nur Vorschlag nach BI6-Regeln; Konto muss im **Instanz-SKR** existieren |
+| Rechte | analog BI2: Belege-Zugang + `canEdit` + CSRF |
+
+##### Kanonisches Zeilenmodell → DG-Felder
+
+Spaltenköpfe der Exporte variieren (DE/EN). Parser (BI8b) mappt über **Aliasse** (Groß/klein, Leerzeichen/`_` egal) auf:
+
+| DG-Feld / Zweck | Pflicht für Übernahme-Vorschlag | Typische Aliasse (nicht abschließend) |
+|-----------------|----------------------------------|----------------------------------------|
+| Richtung / Belegart | ja* | `Typ`, `Art`, `Belegart`, `Rechnungsart`, `type`, `invoice_type`, `document_type` |
+| `invoice_number` | ja | `Rechnungsnummer`, `Nummer`, `Belegnummer`, `invoice_number`, `number`, `beleg_nr` |
+| `voucher_date` | ja | `Rechnungsdatum`, `Belegdatum`, `Datum`, `invoice_date`, `date` |
+| Kontakt-Text (`supplier_name` / Anzeigename) | ja** | `Name`, `Kunde`, `Lieferant`, `Firma`, `customer_name`, `contact_name`, `partner` |
+| Match-Hilfe USt-IdNr. | nein | `USt-IdNr.`, `USt-Id`, `USt Id`, `vat_id`, `vatid`, `umsatzsteuer_id` |
+| Match-Hilfe Kunden-/LiefNr. | nein | `Kundennummer`, `Debitor`, `Kreditor`, `Lieferantennummer`, `customer_number`, `supplier_number` |
+| `gross_amount` | ja** | `Brutto`, `Bruttobetrag`, `amount_gross`, `total`, `summe_brutto`, `gross` |
+| `net_amount` | nein | `Netto`, `Nettobetrag`, `amount_net`, `net` |
+| `tax_amount` | nein | `MwSt`, `USt`, `Steuer`, `vat_amount`, `tax` |
+| `tax_rate` | nein | `Steuersatz`, `MwSt %`, `tax_rate`, `vat_rate` → nur {0,7,19} |
+| `account_number` | nein | `Konto`, `Sachkonto`, `Erlöskonto`, `Aufwandskonto`, `account` |
+| Offen-/Status-Filter | ja (Filter) | `Status`, `Zahlstatus`, `Bezahlt`, `paid`, `open`, `payment_status`, `offen` |
+| Währung | nein | `Währung`, `currency` — Welle BI8: nur **EUR** (sonst Zeile skip + Hinweis) |
+| Fälligkeit | nein | `Fälligkeit`, `due_date` — nur Notes/Hinweis, wenn kein DG-Feld gesetzt wird |
+| Beschreibung | nein | `Beschreibung`, `Betreff`, `description`, `title` → `description` / Notes |
+
+\*Richtung ableiten:
+
+| Export-Hinweis | DG `voucher_type` (Vorschlag) |
+|----------------|-------------------------------|
+| Ausgang / Rechnung / AR / Sales / Kunde zahlt uns | `income` (bzw. dokumentnah Ausgang) |
+| Eingang / Einkauf / AP / Expense / wir zahlen | `expense` |
+| unklar | skip + Hinweis „Belegart prüfen“ — kein Rate |
+
+\*\*Wenn Betrag **oder** Kontakt-Text fehlt → Zeile nicht als übernahmefähig markieren; in Preview als Lücke (an BI3-Lückenlogik anschlussfähig).
+
+**Beträge:** deutsches (`1.234,56`) und englisches (`1,234.56`) Format in BI8b parsen; leere MwSt bei gegebenem Netto/Brutto darf berechnet **vorgeschlagen** werden, speichern erst nach Bestätigung.
+
+##### Offen-Filter (verbindlich)
+
+Zeile ist **Import-Kandidat** nur wenn Status klar **offen** ist, z. B. Alias-Werte (normalisiert, case-insensitive):  
+`offen`, `open`, `unpaid`, `nicht bezahlt`, `open_amount` &gt; 0, `bezahlt`/`paid` = nein/0.
+
+Zeile **ausschließen** bei: `bezahlt`, `paid`, `ausgezahlt`, `canceled`, `storniert`, `cancelled`, `draft` (Lex-Entwurf).
+
+Fehlt jede Status-Spalte: **nicht** raten — ganze Datei nur nach ausdrücklicher Nutzerbestätigung „alle Zeilen als offen behandeln“ (UI in BI8c); Spec-Default ohne Statusspalte = ablehnen mit Hinweis „Status-Spalte fehlt“.
+
+##### GoBD / Prüfbarkeit
+
+| Regel | Vorgabe |
+|-------|---------|
+| Entwurf only | Keine Hauptbuch-Buchung aus CSV |
+| Herkunft | Notes/Protokoll: Quelle „CSV Lexoffice/sevDesk“, Dateiname, Zeilen-Nr., Mapping-Weg — **ohne** Plan-Codes in UI |
+| Kein stilles Überschreiben | Felder nur Vorschlag; Übernahme bestätigt (wie Welle 1) |
+| Keine Doppelnummer | Existierende `invoice_number`+Richtung in Instanz → Hinweis/Duplikat-Liste, kein zweites Buchen |
+| Endnutzer-Texte | kurze Sprache; keine `BI8`/`OPOS`-Jargon-Labels |
+
+##### Abnahme BI8a
+
+| Prüfung | Ergebnis |
+|---------|----------|
+| OPOS vs. Archiv laut Lexoffice §4 dokumentiert | ✅ |
+| Spalten → DG-Felder + Aliasse | ✅ |
+| Entwurf/Review/kein Auto-Buch / kein Auto-Kontakt | ✅ |
+| Produktiv-CSV nicht in Git; Fixtures später BI8d | ✅ |
+| BI8b–e als gesperrt skizziert | ✅ |
+| Kein Feature-Code in diesem Chat | ✅ |
+
+**Nicht:** Parser (BI8b), Preview/Write (BI8c), Fixture-CSV (BI8d), Live-Export-Smoke (BI8e), DATEV EXTF (BI9).
 
 ---
 
