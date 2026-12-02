@@ -402,6 +402,7 @@ final class MigrationRunner
             '169_stock_inventory_lots.sql' => self::columnExists($pdo, 'dg_stock_inventory_lines', 'lot_id'),
             '170_voucher_import_review.sql' => self::columnExists($pdo, 'dg_vouchers', 'import_reviewed_at')
                 && self::columnExists($pdo, 'dg_vouchers', 'import_hidden_at'),
+            '171_mobile_push_devices.sql' => self::tableExists($pdo, 'dg_mobile_push_devices'),
             default => false,
         };
     }
@@ -577,6 +578,7 @@ final class MigrationRunner
             '168_stock_lots.sql' => true,
             '169_stock_inventory_lots.sql' => true,
             '170_voucher_import_review.sql' => true,
+            '171_mobile_push_devices.sql' => true,
         ];
     }
 

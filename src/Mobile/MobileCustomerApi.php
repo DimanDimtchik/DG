@@ -12,12 +12,37 @@ final class MobileCustomerApi
     {
         $auth = MobileAuthService::requireAuth('customer');
         $contactId = (int) $auth['contact_id'];
+        $subjectId = (int) $auth['subject_id'];
         $contact = ContactRepository::findById($contactId);
         $email = strtolower(trim((string) ($contact?->email ?? '')));
 
         $head = $parts[0] ?? '';
         $id = isset($parts[1]) ? (int) $parts[1] : 0;
         $action = $parts[2] ?? '';
+
+        // M1d — Push-Gerät registrieren / abmelden
+        if ($head === 'push' && $id < 1) {
+            $sub = $parts[1] ?? '';
+            if ($sub === 'register' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+                $body = MobileApi::jsonBody();
+                $result = MobilePushDeviceRepository::upsert(
+                    'customer',
+                    $subjectId,
+                    $contactId,
+                    (string) ($body['app_id'] ?? 'kalender'),
+                    (string) ($body['platform'] ?? 'other'),
+                    (string) ($body['token'] ?? $body['device_token'] ?? '')
+                );
+                MobileApi::ok($result);
+            }
+            if ($sub === 'unregister' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+                $body = MobileApi::jsonBody();
+                $tok = trim((string) ($body['token'] ?? $body['device_token'] ?? ''));
+                $ok = MobilePushDeviceRepository::disableToken($tok, $subjectId, 'customer');
+                MobileApi::ok(['unregistered' => $ok]);
+            }
+            MobileApi::fail(404, 'Unbekannter Push-Endpunkt.', 'not_found');
+        }
 
         if ($head === 'catalog' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
             self::assertBookingEnabled();
@@ -97,6 +122,9 @@ final class MobileCustomerApi
                 'admin_notes' => trim($booking->adminNotes . ' | Storno per App'),
             ], $booking->id);
             $updated = BookingRepository::findById($booking->id);
+            if ($updated !== null) {
+                BookingEmailNotifier::afterSave($booking, $updated, null);
+            }
             MobileApi::ok(['booking' => $updated !== null ? self::bookingView($updated) : null]);
         }
 

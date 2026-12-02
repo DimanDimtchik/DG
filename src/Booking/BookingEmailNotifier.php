@@ -16,6 +16,11 @@ final class BookingEmailNotifier
      */
     public static function afterSave(?Booking $before, Booking $after, ?User $actor = null): void
     {
+        // M1d: Push unabhängig von Mail (App-Geräte); Fehler schlucken intern.
+        if (class_exists('MobilePushNotifier', false) || class_exists('MobilePushNotifier')) {
+            MobilePushNotifier::afterSave($before, $after);
+        }
+
         if (!Database::isConfigured() || !MailSettings::isConfigured()) {
             return;
         }

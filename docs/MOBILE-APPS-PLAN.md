@@ -3,7 +3,7 @@
 > Agent-Regel: Pro Chat **eine** ID (`m0a` …). Spec nur dieser Abschnitt + genannte Dateien.  
 > Kein Deploy außer „deploy“. Flutter erst nach **M0c**. Kalender (M1) und Mitarbeiter (M2) nicht mischen.
 
-Stand: **2026-12-02** — M0 API + M1/M2 Backend + Flutter-Skelette (`apps/kalender`, `apps/mitarbeiter`) · **M1e** Umbuchen-UI.
+Stand: **2026-12-02** — M0 API + M1/M2 Backend + Flutter · **M1e** Umbuchen · **M1d** Push-Fundament.
 
 ---
 
@@ -64,7 +64,7 @@ Token-TTL: **30 Tage**; Logout revokiert. Refresh = neues Token, altes invalid.
 | M1a | API Buchung | ✅ |
 | M1b | Flutter Shell | ✅ Skelett |
 | M1c | UI Buchen / Meine Termine | ✅ Skelett |
-| M1d | Push (später) | [ ] |
+| M1d | Push-Fundament: Geräte-API + Notifier + App-Registrierung (FCM-Versand optional je Instanz) | ✅ 2026-12-02 |
 | M1e | Flutter: Umbuchen gegen `…/bookings/{id}/reschedule` + Unit-Tests URL/Slot-Format | ✅ 2026-12-02 |
 
 ### Kunden-API (nur eigener Kontakt / eigene E-Mail)
@@ -77,8 +77,20 @@ Token-TTL: **30 Tage**; Logout revokiert. Refresh = neues Token, altes invalid.
 | POST | `/api/mobile/customer/bookings` | Buchen |
 | POST | `/api/mobile/customer/bookings/{id}/cancel` | Storno |
 | POST | `/api/mobile/customer/bookings/{id}/reschedule` | Umbuchen (neuer slot_datetime) |
+| POST | `/api/mobile/customer/push/register` | M1d: `{token, platform, app_id?}` Gerät speichern |
+| POST | `/api/mobile/customer/push/unregister` | M1d: `{token}` Gerät deaktivieren |
 
 Voraussetzung: Online-Buchung in Kalender-Einstellungen aktiv.
+
+#### M1d — Push (verbindlich)
+
+| Thema | Regel |
+|-------|--------|
+| Events | Buchung bestätigt · Umbuchen · Storno (über `MobilePushNotifier` / `BookingEmailNotifier`) |
+| Geräte | Tabelle `dg_mobile_push_devices` (Migration **171**); Unique `device_token` |
+| Remote-Versand | Nur wenn Instanz `mobile_push.fcm_server_key` oder Env `DG_MOBILE_FCM_SERVER_KEY` gesetzt — sonst Registrierung ok, Versand skip |
+| App | Nach Login registrieren; Glocke toggelt an/aus; Logout unregister |
+| Nicht in M1d | Firebase-Projekt/Store-Secrets in Git · Push für Mitarbeiter-App · Termin-Erinnerung X Stunden vorher (später) |
 
 ---
 
