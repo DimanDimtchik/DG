@@ -6,7 +6,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
-import 'main.dart' show ApiClient;
+import 'api_client.dart';
 
 /// ES6b: Minimal-UI Unterschrift aufnehmen + speichern (source=app).
 class SignaturePage extends StatefulWidget {

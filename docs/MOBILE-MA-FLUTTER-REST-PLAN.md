@@ -79,7 +79,7 @@ Stand: **2026-12-02** · Branch-Empfehlung: `DG/mobile-ma-…`
 | Block | Inhalt | Status |
 |-------|--------|--------|
 | **MF0** | Doc / Inventar | [x] 2026-12-02 |
-| **MF1** | Lib-Split (ohne Verhaltensänderung) | [ ] |
+| **MF1** | Lib-Split (ohne Verhaltensänderung) | [~] MF1a ✅ |
 | **MF2** | Auth-Härte (401, Refresh, Fehlermeldungen) | [ ] |
 | **MF3** | Screen-Politur (Stempel → Profil) | [ ] |
 | **MF4** | Staff-Push (API + App, M1d wiederverwenden) | [ ] |
@@ -111,7 +111,7 @@ Ziel: `main.dart` wartbar; **kein** Feature-Zuwachs in diesem Block.
 
 | ID | Aufgabe | Token | Status | Dateien |
 |----|---------|-------|--------|---------|
-| MF1a | Extrahieren: `api_client.dart` + Datums-/URL-Helfer aus `main.dart` | 🟡 | [ ] | `apps/mitarbeiter/lib/api_client.dart`, `lib/format_de.dart`, Imports in `main.dart` |
+| MF1a | Extrahieren: `api_client.dart` + Datums-/URL-Helfer aus `main.dart` | 🟡 | [x] 2026-12-02 | `apps/mitarbeiter/lib/api_client.dart`, `lib/format_de.dart`, Imports in `main.dart` |
 | MF1b | Extrahieren: Bootstrap + Login | 🟡 | [ ] | `lib/bootstrap_page.dart`, `lib/login_page.dart` |
 | MF1c | Extrahieren: Shell + Navigation | 🟡 | [ ] | `lib/shell_page.dart` |
 | MF1d | Extrahieren: Stempel + Konto Tabs | 🟡 | [ ] | `lib/clock_tab.dart`, `lib/konto_tab.dart` |
@@ -215,7 +215,7 @@ Voraussetzung: Migration **171**, `MobilePush*` Klassen (M1d ✅).
 6. **MF5** + **MF6** parallel möglich  
 7. **MF7** Abschluss  
 
-**Nächster Code-Chat:** `MF1a` (ApiClient auslagern).
+**Nächster Code-Chat:** `MF1b` (Bootstrap + Login auslagern).
 
 ---
 

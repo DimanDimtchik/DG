@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 
@@ -7,12 +6,11 @@ import 'package:app_links/app_links.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:http/http.dart' as http;
-import 'package:http_parser/http_parser.dart';
-import 'package:intl/intl.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'api_client.dart';
+import 'format_de.dart';
 import 'signature_page.dart';
 
 void main() {
@@ -21,73 +19,6 @@ void main() {
 }
 
 const _localeDe = Locale('de', 'DE');
-final _deDate = DateFormat('dd.MM.yyyy', 'de_DE');
-final _deDateTime = DateFormat('dd.MM.yyyy HH:mm', 'de_DE');
-
-/// Anzeige: TT.MM.JJJJ (ISO oder schon deutsch).
-String formatDeDate(Object? raw) {
-  if (raw is DateTime) return _deDate.format(raw);
-  final s = raw?.toString().trim() ?? '';
-  if (s.isEmpty) return '';
-  final dt = DateTime.tryParse(s.replaceFirst(' ', 'T'));
-  if (dt != null) return _deDate.format(dt);
-  final m = RegExp(r'^(\d{1,2})\.(\d{1,2})\.(\d{4})$').firstMatch(s);
-  if (m != null) {
-    final d = int.parse(m.group(1)!);
-    final mo = int.parse(m.group(2)!);
-    final y = int.parse(m.group(3)!);
-    return _deDate.format(DateTime(y, mo, d));
-  }
-  return s;
-}
-
-String formatDeDateTime(Object? raw) {
-  if (raw is DateTime) return _deDateTime.format(raw);
-  final s = raw?.toString().trim() ?? '';
-  if (s.isEmpty) return '';
-  final dt = DateTime.tryParse(s.replaceFirst(' ', 'T'));
-  if (dt != null) return _deDateTime.format(dt);
-  return formatDeDate(s);
-}
-
-/// ISO-Datum (yyyy-MM-dd…) → deutsch, sonst unverändert.
-String formatDeIfDate(Object? raw) {
-  final s = raw?.toString().trim() ?? '';
-  if (s.isEmpty) return '';
-  if (RegExp(r'^\d{4}-\d{2}-\d{2}').hasMatch(s)) return formatDeDate(s);
-  return s;
-}
-
-DateTime? parseFlexibleDate(String raw) {
-  final s = raw.trim();
-  if (s.isEmpty) return null;
-  final iso = DateTime.tryParse(s);
-  if (iso != null) return iso;
-  final m = RegExp(r'^(\d{1,2})\.(\d{1,2})\.(\d{4})$').firstMatch(s);
-  if (m != null) {
-    return DateTime(int.parse(m.group(3)!), int.parse(m.group(2)!), int.parse(m.group(1)!));
-  }
-  return null;
-}
-
-String toApiDate(DateTime d) =>
-    '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
-
-String normalizeBaseUrl(String raw) {
-  var u = raw.trim();
-  if (u.isEmpty) {
-    throw ArgumentError('CRM-Adresse fehlt.');
-  }
-  if (!u.contains('://')) {
-    u = 'https://$u';
-  }
-  u = u.replaceAll(RegExp(r'/+$'), '');
-  final parsed = Uri.tryParse(u);
-  if (parsed == null || !parsed.hasScheme || parsed.host.isEmpty) {
-    throw ArgumentError('Ungültige CRM-Adresse. Beispiel: https://dg.ganz-om.de');
-  }
-  return u;
-}
 
 class DgMitarbeiterApp extends StatelessWidget {
   const DgMitarbeiterApp({super.key});
@@ -109,96 +40,6 @@ class DgMitarbeiterApp extends StatelessWidget {
       ),
       home: const BootstrapPage(),
     );
-  }
-}
-
-class ApiClient {
-  ApiClient(String baseUrl, {this.token}) : baseUrl = normalizeBaseUrl(baseUrl);
-  final String baseUrl;
-  String? token;
-
-  Uri _u(String path, [Map<String, String>? q]) {
-    final base = Uri.parse(baseUrl);
-    final uri = base.replace(path: '${base.path.replaceAll(RegExp(r'/+$'), '')}$path');
-    if (q == null || q.isEmpty) return uri;
-    return uri.replace(queryParameters: q);
-  }
-
-  Map<String, String> get _headers => {
-        'Content-Type': 'application/json',
-        if (token != null) 'Authorization': 'Bearer $token',
-      };
-
-  Future<Map<String, dynamic>> post(String path, Map<String, dynamic> body) async {
-    final res = await http.post(_u(path), headers: _headers, body: jsonEncode(body));
-    return jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
-  }
-
-  Future<Map<String, dynamic>> get(String path, [Map<String, String>? q]) async {
-    final res = await http.get(_u(path, q), headers: {
-      if (token != null) 'Authorization': 'Bearer $token',
-    });
-    return jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
-  }
-
-  Future<({List<int> bytes, String? filename, String? mime})> getBinary(
-    String path, [
-    Map<String, String>? q,
-  ]) async {
-    final res = await http.get(_u(path, q), headers: {
-      if (token != null) 'Authorization': 'Bearer $token',
-    });
-    if (res.statusCode < 200 || res.statusCode >= 300) {
-      throw Exception('Download fehlgeschlagen (${res.statusCode}).');
-    }
-    String? filename;
-    final disp = res.headers['content-disposition'];
-    if (disp != null) {
-      final m = RegExp(r'filename="?([^";]+)"?', caseSensitive: false).firstMatch(disp);
-      filename = m?.group(1);
-    }
-    return (bytes: res.bodyBytes, filename: filename, mime: res.headers['content-type']);
-  }
-
-  Future<Map<String, dynamic>> postMultipart(
-    String path, {
-    required Map<String, String> fields,
-    required String fileField,
-    required String filePath,
-    String? filename,
-  }) async {
-    final req = http.MultipartRequest('POST', _u(path));
-    if (token != null) {
-      req.headers['Authorization'] = 'Bearer $token';
-    }
-    req.fields.addAll(fields);
-    final name = filename ?? p.basename(filePath);
-    final ext = p.extension(name).toLowerCase().replaceFirst('.', '');
-    MediaType? mime;
-    switch (ext) {
-      case 'pdf':
-        mime = MediaType('application', 'pdf');
-        break;
-      case 'png':
-        mime = MediaType('image', 'png');
-        break;
-      case 'jpg':
-      case 'jpeg':
-        mime = MediaType('image', 'jpeg');
-        break;
-      case 'webp':
-        mime = MediaType('image', 'webp');
-        break;
-    }
-    req.files.add(await http.MultipartFile.fromPath(
-      fileField,
-      filePath,
-      filename: name,
-      contentType: mime,
-    ));
-    final streamed = await req.send();
-    final body = await streamed.stream.toBytes();
-    return jsonDecode(utf8.decode(body)) as Map<String, dynamic>;
   }
 }
 
