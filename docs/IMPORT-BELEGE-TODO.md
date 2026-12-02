@@ -16,6 +16,7 @@ Beim Installationsimport (Schritt „Datenimport“) werden Belegdateien (PDF, J
 8. **BI3a:** Review-Liste „Importierte Entwürfe prüfen“ unter Buchhaltung → Belege — Lücken Kontakt/Betrag/Datum/Datei + Filter `import_gap`
 9. **BI4a:** Fixtures `docs/testdata/import-fixtures/belege/` (XRechnung-XML, Text-PDF-Beschreibung, Scan-Notiz + Soll-Felder); Härte = BI4b
 10. **BI7a:** Install-Importer nutzt `VoucherDraftImportService` (`SOURCE_INSTALL`); Pending-Key unverändert
+11. **BI7b:** Hinweistexte Install + Belege auf „Importierte Entwürfe prüfen“ angeglichen
 
 OCR bleibt **clientseitig** (`assets/js/buchhaltung-import.mjs` / Tesseract) — beim Öffnen eines Entwurfs kann die angehängte Datei ausgewertet und das Formular vervollständigt werden.
 
@@ -34,6 +35,7 @@ OCR bleibt **clientseitig** (`assets/js/buchhaltung-import.mjs` / Tesseract) —
 - `views/partials/belege-import-review.php` — Review-Liste UI
 - `bin/voucher-draft-import-bi2b-selftest.php`
 - `bin/voucher-install-import-bi7a-selftest.php`
+- `bin/voucher-import-hints-bi7b-selftest.php`
 - `bin/voucher-import-review-bi3a-selftest.php`
 - `assets/js/buchhaltung-import.mjs`
 - Plan: [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md)

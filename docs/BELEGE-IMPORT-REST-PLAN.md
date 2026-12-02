@@ -88,7 +88,7 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 | **BI4** | Vorschlagsqualität: E-Rechnung / Text / OCR → Felder härten + Fixtures | [~] BI4a ✅ | 🟡🔴 |
 | **BI5** | Kontakt-Match-Vorschlag (ohne Auto-Anlage) | [~] BI5a ✅ | 🟡🔴 |
 | **BI6** | Konto-/Steuer-Hinweis (nur Vorschlag, SKR-Instanz) | [x] BI6a–b ✅ 2026-12-02 | 🟡 |
-| **BI7** | Install-Pfad an CRM-Kern anbinden + Hinweistexte | [~] BI7a ✅ | 🟡🟢 |
+| **BI7** | Install-Pfad an CRM-Kern anbinden + Hinweistexte | [x] BI7a–b ✅ 2026-12-02 | 🟡🟢 |
 | **BI8** | Gate: strukturierter CSV/Excel-Belegimport (Lexoffice/sevDesk) | [ ] | 🟢 → später 🟡 |
 | **BI9** | Gate: DATEV EXTF Buchungsstapel | [ ] | 🟢 → später 🔴 |
 | **BI10** | Selftest-Suite + Dev-Smoke-Notiz + Haken Docs | [ ] | 🟢🟡🔴 |
@@ -499,9 +499,9 @@ Nur Spezifikation — Code/API/UI = **BI6b**. Kein Konto anlegen, keine Hauptbuc
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | BI7a | `InstallVoucherImporter` auf gemeinsamen Kern (BI2b) umbiegen; Pending-Settings behalten | 🟡 | [x] 2026-12-02 |
-| BI7b | Install- und Belege-Hinweistexte angleichen („Entwürfe prüfen“) — Katalog/Form-Regeln | 🟢 | [ ] |
+| BI7b | Install- und Belege-Hinweistexte angleichen („Entwürfe prüfen“) — Katalog/Form-Regeln | 🟢 | [x] 2026-12-02 |
 
-**Prompt:** `Nur Mini-ID BI7a laut docs/BELEGE-IMPORT-REST-PLAN.md. Install auf gemeinsamen Kern. Kein ExtF.`
+**Prompt:** `Nur Mini-ID BI7b laut docs/BELEGE-IMPORT-REST-PLAN.md. Hinweistexte angleichen. Kein Wizard-Redesign.`
 
 **Nicht:** Install-Wizard Redesign.
 
@@ -515,6 +515,17 @@ Nur Spezifikation — Code/API/UI = **BI6b**. Kein Konto anlegen, keine Hauptbuc
 | Selftest `bin/voucher-install-import-bi7a-selftest.php` | ✅ |
 
 **Nicht:** Hinweistexte angleichen (BI7b), CSV/EXTF (BI8/BI9), Wizard-Redesign.
+
+#### BI7b — Umsetzung ✅ 2026-12-02
+
+| Prüfung | Ergebnis |
+|---------|----------|
+| Kanonische Phrase `Importierte Entwürfe prüfen` in Service + Install-UI + Belege-UI + Review | ✅ |
+| Install-Hinweis nicht mehr „später“; Accept = `VoucherFileStorage` | ✅ |
+| Flash/Pending-Meldungen Install+CRM über `userMessageDraftsCreated` / `Partial` | ✅ |
+| Selftest `bin/voucher-import-hints-bi7b-selftest.php` | ✅ |
+
+**Nicht:** Wizard-Redesign, CSV/EXTF (BI8/BI9).
 
 ---
 

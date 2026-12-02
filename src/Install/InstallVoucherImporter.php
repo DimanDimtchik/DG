@@ -56,7 +56,7 @@ final class InstallVoucherImporter
                 $ids,
                 is_array($pending['errors'] ?? null) ? $pending['errors'] : [],
                 'done',
-                sprintf('%d Beleg-Entwürfe angelegt — bitte unter Belege prüfen.', count($ids))
+                VoucherDraftImportService::userMessageDraftsCreated(count($ids))
             );
 
             return [
@@ -65,7 +65,7 @@ final class InstallVoucherImporter
                 'imported' => 0,
                 'skipped' => 0,
                 'errors' => [],
-                'message' => sprintf('%d Beleg-Entwürfe angelegt — bitte unter Belege prüfen.', count($ids)),
+                'message' => VoucherDraftImportService::userMessageDraftsCreated(count($ids)),
                 'next_offset' => $alreadyProcessed - 1,
             ];
         }
@@ -104,7 +104,7 @@ final class InstallVoucherImporter
             array_values(array_slice($allErrors, -20)),
             $done ? ($allIds === [] && $allErrors !== [] ? 'partial' : 'done') : 'processing',
             $done
-                ? sprintf('%d Beleg-Entwürfe angelegt — bitte unter Belege prüfen und vervollständigen.', count($allIds))
+                ? VoucherDraftImportService::userMessageDraftsCreated(count($allIds))
                 : sprintf('Belege werden importiert (%d/%d) …', $processed, $total)
         );
 
@@ -115,7 +115,7 @@ final class InstallVoucherImporter
             'skipped' => $skipped,
             'errors' => $errors,
             'message' => $done
-                ? sprintf('%d Beleg-Entwürfe angelegt — bitte unter Belege prüfen.', count($allIds))
+                ? VoucherDraftImportService::userMessageDraftsCreated(count($allIds))
                 : sprintf('Belege %d von %d …', $processed, $total),
             'next_offset' => $processed - 1,
         ];
