@@ -5,7 +5,11 @@
  *  - Scan-PDF / Foto: OCR via Tesseract.js
  * Die Originaldatei wird beim Hochladen sofort am Beleg gespeichert (Beleg-Entwurf).
  */
-import { analyzeInvoiceText, parseReceiptAmount } from './vendor/receipt-parse-core.mjs';
+import {
+  analyzeInvoiceText,
+  normalizeOcrLineText,
+  parseReceiptAmount,
+} from './vendor/receipt-parse-core.mjs';
 import {
   parseEInvoiceXml,
   looksLikeEInvoiceXml,
@@ -15,7 +19,8 @@ import {
 const PDFJS_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.min.mjs';
 const PDFJS_WORKER_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.worker.min.mjs';
 const TESSERACT_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
-const importConfig = window.dgBuchhaltungBelege || {};
+const importConfig =
+  (typeof window !== 'undefined' && window.dgBuchhaltungBelege) || {};
 
 function getDocumentKind() {
   const select = document.getElementById('dg-voucher-document-kind');
@@ -390,9 +395,13 @@ async function ocrCanvasOrImage(source) {
 
 function isoFromLoose(value) {
   if (!value) return '';
-  const iso = String(value).match(/(\d{4})-(\d{2})-(\d{2})/);
+  const cleaned = String(value)
+    .replace(/(\d)[oO](\d)/g, '$10$2')
+    .replace(/([./-])[oO](\d)/g, '$10$2')
+    .replace(/\b[oO](\d)([./-])/g, '0$1$2');
+  const iso = cleaned.match(/(\d{4})-(\d{2})-(\d{2})/);
   if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
-  const de = String(value).match(/(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})/);
+  const de = cleaned.match(/(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})/);
   if (de) {
     const year = de[3].length === 2 ? `20${de[3]}` : de[3];
     return `${year}-${de[2].padStart(2, '0')}-${de[1].padStart(2, '0')}`;
@@ -432,26 +441,37 @@ function enrichSuggestion(suggestion, rawText) {
   if (!rawText) return suggestion;
   const lines = rawText
     .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter(Boolean);
+    .map((line) => normalizeOcrLineText(line))
+    .filter((line) => line.replace(/\s/g, '').length > 1);
+  const normalizedText = lines.join('\n');
 
   if (!suggestion.invoiceNumber || suggestion.invoiceNumber.length > 40 || /^urn:/i.test(suggestion.invoiceNumber)) {
     for (let i = 0; i < lines.length; i += 1) {
       const line = lines[i];
-      const inline = line.match(/(?:rechnungs?-?\s*nr\.?|rechnungsnummer)[:\s-]+([A-Z0-9][A-Z0-9\-/.]{2,})/i);
+      const inline = line.match(
+        /(?:rechnungsnummer|rechnunqsnummer|rechnungs?-?\s*nr\.?)[:\s-]+([A-Z0-9][A-Z0-9\-/.]{2,})/i,
+      );
       if (inline?.[1]) {
         suggestion.invoiceNumber = inline[1];
         break;
       }
-      if (/^rechnungs?(?:\s*-?\s*nr\.?|\s*nummer)?$/i.test(line) && lines[i + 1] && /^\d{6,}$/.test(lines[i + 1])) {
+      if (
+        /^rechnungs?(?:\s*-?\s*nr\.?|\s*nummer)?$/i.test(line) &&
+        lines[i + 1] &&
+        /^[A-Z0-9][A-Z0-9\-/.]{2,}$/i.test(lines[i + 1])
+      ) {
         suggestion.invoiceNumber = lines[i + 1];
         break;
       }
     }
   }
 
-  const grossMatch = rawText.match(
-    /(?:gesamtbetrag|rechnungsbetrag|zu\s*zahlen|endsumme)\s*(?:eur|€)?\s*(\d{1,3}(?:\.\d{3})*,\d{2}|\d+[,.]\d{2})/i,
+  const amountToken = String.raw`(\d{1,3}(?:\.\d{3})*,\d{2}|\d+[,.]\d{2})`;
+  const grossMatch = normalizedText.match(
+    new RegExp(
+      String.raw`(?:gesamtbetrag(?:\s+brutto)?|rechnungsbetrag|zu\s*zahlen|endsumme|gesamt)\s*(?:eur|€)?\s*${amountToken}`,
+      'i',
+    ),
   );
   if (grossMatch?.[1]) {
     const gross = parseReceiptAmount(grossMatch[1]);
@@ -464,7 +484,12 @@ function enrichSuggestion(suggestion, rawText) {
   }
 
   if (!suggestion.netAmount) {
-    const netMatch = rawText.match(/(?:nettowert|netto(?:wert)?|taxbasis)\s*(?:eur|€)?\s*(\d{1,3}(?:\.\d{3})*,\d{2}|\d+[,.]\d{2})/i);
+    const netMatch = normalizedText.match(
+      new RegExp(
+        String.raw`(?:zwischensumme\s+)?(?:nettowert|netto(?:wert)?|taxbasis)\s*(?:eur|€)?\s*${amountToken}`,
+        'i',
+      ),
+    );
     if (netMatch?.[1]) {
       const net = parseReceiptAmount(netMatch[1]);
       if (net !== null) suggestion.netAmount = net.toFixed(2);
@@ -472,35 +497,49 @@ function enrichSuggestion(suggestion, rawText) {
   }
 
   if (!suggestion.vatAmount) {
-    const vatLine = lines.find((line) => /^mwst$/i.test(line));
-    if (vatLine) {
-      const idx = lines.indexOf(vatLine);
-      const next = lines[idx + 1];
-      if (next) {
-        const amt = parseReceiptAmount(next.replace(/[^\d,.-]/g, '').match(/-?\d+[,.]\d{2}/)?.[0] || next);
-        if (amt !== null) suggestion.vatAmount = amt.toFixed(2);
+    const mwstLines = lines.filter(
+      (line) => /\bmwst\.?\b|\bsteuerbetrag\b|\bumsatzsteuer\b/i.test(line) && !/\bust-?id/i.test(line),
+    );
+    for (const line of mwstLines) {
+      const amounts = [...line.matchAll(new RegExp(amountToken, 'g'))].map((m) => m[1] || m[0]);
+      const last = amounts[amounts.length - 1];
+      if (!last) continue;
+      const vat = parseReceiptAmount(last);
+      if (vat !== null) {
+        suggestion.vatAmount = vat.toFixed(2);
+        break;
       }
     }
     if (!suggestion.vatAmount) {
-      const steuerMatch = rawText.match(/steuerbetrag\s+(\d{1,3}(?:\.\d{3})*,\d{2}|\d+[,.]\d{2})/i);
-      if (steuerMatch?.[1]) {
-        const vat = parseReceiptAmount(steuerMatch[1]);
-        if (vat !== null) suggestion.vatAmount = vat.toFixed(2);
+      const vatLine = lines.find((line) => /^mwst\.?$/i.test(line));
+      if (vatLine) {
+        const idx = lines.indexOf(vatLine);
+        const next = lines[idx + 1];
+        if (next) {
+          const token = next.match(/-?\d{1,3}(?:\.\d{3})*,\d{2}|-?\d+[,.]\d{2}/)?.[0] || next;
+          const amt = parseReceiptAmount(token);
+          if (amt !== null) suggestion.vatAmount = amt.toFixed(2);
+        }
       }
     }
   }
 
   if (!suggestion.taxPercent) {
-    const rateMatch = rawText.match(/(?:mwst\.?-?\s*satz|steuer(?:betrag)?|ust)[^\d]{0,20}(\d{1,2})[,.]\d{0,2}\s*%/i);
+    // Keine Ziffern vor dem Satz schlucken (sonst „19%“ → Capture „9“ → normalize 7).
+    const rateMatch =
+      normalizedText.match(/\bmwst\.?\b[^\d\n]{0,8}(\d{1,2})(?:[,.]\d{1,2})?\s*%/i) ||
+      normalizedText.match(/(?:mwst\.?-?\s*satz|steuerbetrag)[^\d\n]{0,12}(\d{1,2})(?:[,.]\d{1,2})?\s*%/i);
     if (rateMatch?.[1]) suggestion.taxPercent = normalizeTaxRate(rateMatch[1]);
   }
 
   if (!suggestion.invoiceDate) {
-    const dateMatch = rawText.match(/(?:rechnungsdatum|belegdatum)[:\s]+(\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4})/i);
+    const dateMatch = normalizedText.match(
+      /(?:rechnungsdatum|belegdatum|datum)[:\s]+(\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4})/i,
+    );
     if (dateMatch?.[1]) suggestion.invoiceDate = isoFromLoose(dateMatch[1]);
   }
 
-  const contactExtra = extractContactMasterFromText(rawText);
+  const contactExtra = extractContactMasterFromText(normalizedText);
   const contactFields = [
     'taxNumber',
     'customerNumber',
@@ -520,12 +559,28 @@ function enrichSuggestion(suggestion, rawText) {
 
   if (suggestion.taxPercent) suggestion.taxPercent = normalizeTaxRate(suggestion.taxPercent);
 
+  if (!suggestion.taxPercent && suggestion.netAmount && suggestion.vatAmount) {
+    const net = parseReceiptAmount(String(suggestion.netAmount));
+    const vat = parseReceiptAmount(String(suggestion.vatAmount));
+    if (net !== null && vat !== null && Math.abs(net) >= 0.01) {
+      suggestion.taxPercent = normalizeTaxRate((Math.abs(vat) / Math.abs(net)) * 100);
+    }
+  }
+
   return suggestion;
 }
 
 function finalizeSuggestion(suggestion, sourceLabel, rawText) {
   return enrichSuggestion({ ...suggestion, sourceLabel }, rawText);
 }
+
+/** Für Selftests (BI4b) — reine Vorschlags-Härte ohne DOM. */
+export {
+  enrichSuggestion,
+  suggestionFromAnalysis,
+  finalizeSuggestion,
+  isoFromLoose,
+};
 
 /** analyzeInvoiceText-Ergebnis -> einheitliches Vorschlagsobjekt. */
 function suggestionFromAnalysis(analysis, source) {
@@ -1038,15 +1093,17 @@ function init() {
   }
 }
 
-window.dgVoucherImportRestoreSuggestion = function restoreSuggestion(suggestion) {
-  if (!suggestion) return;
-  renderSuggestion(suggestion);
-  const panel = $('dg-voucher-extract');
-  if (panel) panel.hidden = false;
-};
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  window.dgVoucherImportRestoreSuggestion = function restoreSuggestion(suggestion) {
+    if (!suggestion) return;
+    renderSuggestion(suggestion);
+    const panel = $('dg-voucher-extract');
+    if (panel) panel.hidden = false;
+  };
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init);
-} else {
-  init();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 }
