@@ -39,7 +39,24 @@ final class EmailExistenceChecker
             ];
         }
         $domain = substr($email, $at + 1);
-        if ($domain === '' || !self::domainHasMailExchange($domain)) {
+        if ($domain === '') {
+            return [
+                'ok' => false,
+                'status' => self::STATUS_INVALID,
+                'detail' => 'Ungültiges E-Mail-Format.',
+                'checked_at' => $checkedAt,
+            ];
+        }
+        // RFC 2606 / 6761: Test-Domains ohne MX — Import-Fixtures (.invalid) nicht hart blockieren.
+        if (self::isReservedTestDomain($domain)) {
+            return [
+                'ok' => true,
+                'status' => self::STATUS_UNKNOWN,
+                'detail' => 'Reservierte Test-Domain (kein MX-Check).',
+                'checked_at' => $checkedAt,
+            ];
+        }
+        if (!self::domainHasMailExchange($domain)) {
             return [
                 'ok' => false,
                 'status' => self::STATUS_NO_MX,
@@ -54,6 +71,21 @@ final class EmailExistenceChecker
             'detail' => 'Domain hat MX- oder A-Eintrag.',
             'checked_at' => $checkedAt,
         ];
+    }
+
+    /**
+     * Reservierte Sonder-Domains (kein echtes DNS erwartet).
+     */
+    private static function isReservedTestDomain(string $domain): bool
+    {
+        $domain = strtolower(rtrim($domain, '.'));
+        $labels = explode('.', $domain);
+        $tld = $labels !== [] ? (string) end($labels) : '';
+
+        return in_array($tld, ['invalid', 'test', 'localhost', 'example'], true)
+            || str_ends_with($domain, '.example.com')
+            || str_ends_with($domain, '.example.org')
+            || str_ends_with($domain, '.example.net');
     }
 
     public static function assertDeliverable(string $email): void
