@@ -16,8 +16,23 @@ Beim Installationsimport (Schritt „Datenimport“) werden Belegdateien (PDF, J
 8. **BI3a:** Review-Liste „Importierte Entwürfe prüfen“ unter Buchhaltung → Belege — Lücken Kontakt/Betrag/Datum/Datei + Filter `import_gap`
 9. **BI4a:** Fixtures `docs/testdata/import-fixtures/belege/` (XRechnung-XML, Text-PDF-Beschreibung, Scan-Notiz + Soll-Felder); Härte = BI4b
 10. **BI4b:** Vorschlags-Härte Rechnungsnr./Datum/Netto/MwSt/Brutto/Steuersatz in `receipt-parse-core.mjs` + `buchhaltung-import.mjs`; Selftest `bin/voucher-import-suggest-bi4b-selftest.mjs`
+11. **BI4c:** Fixture-Abnahme 2026-12-02 — siehe Abschnitt unten; Runner `node bin/voucher-import-suggest-bi4c-selftest.mjs`
 
-OCR bleibt **clientseitig** (`assets/js/buchhaltung-import.mjs` / Tesseract) — beim Öffnen eines Entwurfs kann die angehängte Datei ausgewertet und das Formular vervollständigt werden.
+OCR bleibt **clientseitig** (`assets/js/buchhaltung-import.mjs` / Tesseract) — beim Öffnen eines Entwurfs kann die angehängte Datei ausgewertet und das Formular vervollständigt werden. Formular-Übernahme nur per Button (keine Auto-Buchung).
+
+## BI4c — Fixture-Check (2026-12-02)
+
+**Methode:** Node-Selftest gegen `docs/testdata/import-fixtures/belege/` (kein Server-OCR, kein Live-Browser).  
+**Befehl:** `node bin/voucher-import-suggest-bi4c-selftest.mjs` → ruft BI4b-Runner auf.  
+**Ergebnis:** **PASS**
+
+| Fixture | Quelle | Rechnungsnr. | Datum | Netto | MwSt | Brutto | Satz % | USt-Id |
+|---------|--------|--------------|-------|-------|------|--------|--------|--------|
+| `xrechnung-demo.xml` | `parseEInvoiceXml` + Enrich | RE-2026-1001 | 2026-03-15 | 100.00 | 19.00 | 119.00 | 19 | DE998877665 |
+| `text-pdf-beschreibung.txt` | Textlayer-Pfad | TR-77821 | 2026-04-08 | 90.00 | 17.10 | 107.10 | 19 | DE112233445 |
+| `scan-notiz.md` (OCR-Rohblock) | OCR-Pfad | RH-4409 | 2026-05-22 | 185.00 | 35.15 | 220.15 | 19 | DE556677889 |
+
+**Hinweise:** Lieferant-OCR `Derno`→`Demo` bewusst nicht auto-korrigiert (manuell). UI-Übernahme der Vorschläge bleibt Bestätigung (`Übernehmen`) — nicht Teil dieses Selftests. Optionaler Browser-Smoke auf Dev = BI10b.
 
 ## Status in Settings
 
@@ -33,5 +48,6 @@ OCR bleibt **clientseitig** (`assets/js/buchhaltung-import.mjs` / Tesseract) —
 - `views/partials/belege-import-review.php` — Review-Liste UI
 - `bin/voucher-draft-import-bi2b-selftest.php`
 - `bin/voucher-import-review-bi3a-selftest.php`
+- `bin/voucher-import-suggest-bi4b-selftest.mjs` / `bin/voucher-import-suggest-bi4c-selftest.mjs`
 - `assets/js/buchhaltung-import.mjs`
 - Plan: [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md)

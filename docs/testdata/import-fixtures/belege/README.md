@@ -47,7 +47,7 @@ Parser-Ist: `assets/js/vendor/dg-einvoice-xml.mjs`, `assets/js/vendor/receipt-pa
 | `vatId` | `DE112233445` | ✅ |
 | IBAN | `DE89370400440532013000` | Master-Extrakt / `ibanLine` |
 
-Selftest: `node bin/voucher-import-suggest-bi4b-selftest.mjs` (XML + Text + Scan).
+Selftest / BI4c-Abnahme: `node bin/voucher-import-suggest-bi4c-selftest.mjs` (XML + Text + Scan; Ergebnistabelle in `IMPORT-BELEGE-TODO.md`).
 
 ### C — Scan
 

@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
- * BI4b — Vorschlagsqualität gegen Fixtures (XML / Text-PDF / Scan-OCR-Notiz).
+ * BI4b/BI4c — Vorschlagsqualität gegen Fixtures (XML / Text-PDF / Scan-OCR-Notiz).
+ * BI4c-Abnahme = dieser Lauf + Ergebnisnotiz in docs/IMPORT-BELEGE-TODO.md.
  * Usage: node bin/voucher-import-suggest-bi4b-selftest.mjs
+ *        node bin/voucher-import-suggest-bi4c-selftest.mjs
  */
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -93,4 +95,4 @@ if (fail) {
   console.error(`voucher-import-suggest-bi4b-selftest FAILED (${fail})`);
   process.exit(1);
 }
-console.log('voucher-import-suggest-bi4b-selftest OK (BI4b)');
+console.log('voucher-import-suggest-bi4b-selftest OK (BI4b/BI4c fixtures)');
