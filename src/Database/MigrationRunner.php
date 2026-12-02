@@ -400,6 +400,8 @@ final class MigrationRunner
                 && self::columnExists($pdo, 'dg_stock_movements', 'lot_id')
                 && self::columnExists($pdo, 'dg_voucher_items', 'lot_id'),
             '169_stock_inventory_lots.sql' => self::columnExists($pdo, 'dg_stock_inventory_lines', 'lot_id'),
+            '170_voucher_import_review.sql' => self::columnExists($pdo, 'dg_vouchers', 'import_reviewed_at')
+                && self::columnExists($pdo, 'dg_vouchers', 'import_hidden_at'),
             default => false,
         };
     }
@@ -574,6 +576,7 @@ final class MigrationRunner
             '167_article_variants_units.sql' => true,
             '168_stock_lots.sql' => true,
             '169_stock_inventory_lots.sql' => true,
+            '170_voucher_import_review.sql' => true,
         ];
     }
 

@@ -1398,9 +1398,9 @@ $selectedSource = InstallImportSourcePresets::normalize($wizard['import']['sourc
         </div>
         <?php endif; ?>
         <?php if ($type === InstallImportQueue::TYPE_VOUCHERS): ?>
-        <label>Belegdateien (PDF, JPG, PNG — mehrere möglich)</label>
-        <input type="file" name="file_vouchers[]" accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff" multiple>
-        <p class="hint">Die Verarbeitung von Belegen/Rechnungen folgt in einer späteren Version. Dateien werden zwischengespeichert.</p>
+        <label>Belegdateien (PDF, Bilder, XML — mehrere möglich)</label>
+        <input type="file" name="file_vouchers[]" accept="<?= htmlspecialchars(VoucherFileStorage::acceptAttribute()) ?>" multiple>
+        <p class="hint">Pro Datei entsteht ein Beleg-Entwurf mit Anhang — ohne automatische Buchung. Nach dem Login unter Buchhaltung → Belege: <?= htmlspecialchars(VoucherDraftImportService::userPhraseReviewDrafts()) ?> (Kontakt, Betrag, Konto ergänzen).</p>
         <?php else: ?>
         <label>Datei hochladen</label>
         <input type="file" name="file_<?= htmlspecialchars($type) ?>" accept="<?= htmlspecialchars($type === InstallImportQueue::TYPE_ARTICLES ? $tabularAccept . ',.pdf' : $tabularAccept) ?>">

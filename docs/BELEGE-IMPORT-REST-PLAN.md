@@ -71,7 +71,7 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 | Client: ZUGFeRD/XRechnung/UBL, Textlayer, Tesseract | `assets/js/buchhaltung-import.mjs` | ✅ vorhanden |
 | Filter „Nur Entwürfe“ / Hinweis Install | `views/modules/buchhaltung-belege.php` | ✅ |
 | CRM-Massenimport Belege | — | ❌ |
-| Review-Liste Import-Entwürfe | — | ❌ |
+| Review-Liste Import-Entwürfe | `VoucherImportReviewService` + Partial | ✅ BI3a–c |
 | Kontakt-Match vor Formular | — | ❌ / schwach |
 | Selftest Fixtures Beleg-OCR | — | ❌ |
 
@@ -84,14 +84,14 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 | **BI0** | Spec / dieser Plan | [x] 2026-12-02 | 🟢 |
 | **BI1** | Docs-Nachzug Ist/Ziel + Verweise TODOS/IMPORT | [x] 2026-12-02 | 🟢 |
 | **BI2** | CRM-Upload: Dateien/ZIP → Entwürfe (Kern wiederverwenden) | [x] BI2a–d ✅ 2026-12-02 | 🟡🔴 |
-| **BI3** | Review-Liste Import-Entwürfe (Status, Lücken, Öffnen) | [~] BI3a ✅ | 🟡🔴 |
-| **BI4** | Vorschlagsqualität: E-Rechnung / Text / OCR → Felder härten + Fixtures | [~] BI4a ✅ | 🟡🔴 |
-| **BI5** | Kontakt-Match-Vorschlag (ohne Auto-Anlage) | [~] BI5a ✅ | 🟡🔴 |
+| **BI3** | Review-Liste Import-Entwürfe (Status, Lücken, Öffnen) | [x] BI3a–c ✅ 2026-12-02 | 🟡🔴 |
+| **BI4** | Vorschlagsqualität: E-Rechnung / Text / OCR → Felder härten + Fixtures | [x] BI4a–c ✅ 2026-12-02 | 🟡🔴 |
+| **BI5** | Kontakt-Match-Vorschlag (ohne Auto-Anlage) | [x] BI5a–c ✅ 2026-12-02 | 🟡🔴 |
 | **BI6** | Konto-/Steuer-Hinweis (nur Vorschlag, SKR-Instanz) | [x] BI6a–b ✅ 2026-12-02 | 🟡 |
-| **BI7** | Install-Pfad an CRM-Kern anbinden + Hinweistexte | [ ] | 🟡🟢 |
+| **BI7** | Install-Pfad an CRM-Kern anbinden + Hinweistexte | [x] BI7a–b ✅ 2026-12-02 | 🟡🟢 |
 | **BI8** | Gate: strukturierter CSV/Excel-Belegimport (Lexoffice/sevDesk) | [ ] | 🟢 → später 🟡 |
 | **BI9** | Gate: DATEV EXTF Buchungsstapel | [ ] | 🟢 → später 🔴 |
-| **BI10** | Selftest-Suite + Dev-Smoke-Notiz + Haken Docs | [ ] | 🟢🟡🔴 |
+| **BI10** | Selftest-Suite + Dev-Smoke-Notiz + Haken Docs | [x] BI10a–c ✅ 2026-12-02 | 🟢🟡🔴 |
 
 **Reihenfolge:** BI0 ✅ → BI1 ✅ → **BI2** → BI3 → BI4 → BI5 → BI6 → BI7 → BI10.  
 **BI8/BI9** erst nach BI3 (Review) und ausdrücklichem Auftrag — nicht parallel zur Welle 1.
@@ -137,7 +137,7 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 
 **Nicht:** OCR-Server, Kontakt anlegen, Buchung, ExtF.
 
-**BI2b-Notiz:** `src/Accounting/VoucherDraftImportService.php` · `importOneFromPath` / `importBatchFromDir` · CRM-Staging `storage/belege-import/{incoming,expanded,failed}` · ZIP-Expand flach · `source=crm_import` · Pending-Key `crm_voucher_import_pending` · API-Aktion-Name `crm_draft_import` (UI/Route = BI2c) · Selftest `bin/voucher-draft-import-bi2b-selftest.php`. Install-Umbau = **BI7a** (Kern ist vorbereitet, `InstallVoucherImporter` noch unverändert).
+**BI2b-Notiz:** `src/Accounting/VoucherDraftImportService.php` · `importOneFromPath` / `importBatchFromDir` · CRM-Staging `storage/belege-import/{incoming,expanded,failed}` · ZIP-Expand flach · `source=crm_import` · Pending-Key `crm_voucher_import_pending` · API-Aktion-Name `crm_draft_import` (UI/Route = BI2c) · Selftest `bin/voucher-draft-import-bi2b-selftest.php`. Install-Umbau = **BI7a ✅** (`InstallVoucherImporter` → Kern + `SOURCE_INSTALL`).
 
 **BI2c-Notiz:** Panel „Belege importieren“ in `views/modules/buchhaltung-belege.php` (`.dg-form` / `.dg-form-actions` / `.dg-button--primary`, nur `canEdit` + DB, nicht Dienstleistungen-Fokus) · Page-POST `crm_beleg_import` in `index.php` · API `POST /api/voucher?action=crm_draft_import` · `importCrmUploads` / `stageUploadedFiles`.
 
@@ -256,12 +256,16 @@ Keine neue CRM-Rolle. Kein Tenant-/Firmen-Hardcode.
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | BI3a | Liste/Filter: Import-Entwürfe mit Lücken (Kontakt / Betrag / Datum / Datei) · Endnutzer-Texte | 🟡 | [x] 2026-12-02 |
-| BI3b | Aktionen: Öffnen · „erledigt/geprüft“ markieren (ohne Buchung) · optional ausblenden | 🟡 | [ ] |
-| BI3c | Smoke: nach BI2 Liste zeigt Lücken; nach manuellem Ausfüllen verschwindet/ändert Status | 🔴 | [ ] |
+| BI3b | Aktionen: Öffnen · „erledigt/geprüft“ markieren (ohne Buchung) · optional ausblenden | 🟡 | [x] 2026-12-02 |
+| BI3c | Smoke: nach BI2 Liste zeigt Lücken; nach manuellem Ausfüllen verschwindet/ändert Status | 🔴 | [x] 2026-12-02 |
 
-**Prompt:** `Nur Mini-ID BI3b laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Review-Aktionen (geprüft/ausblenden). Kein OCR-Refactor.`
+**Prompt:** `Nur Mini-ID BI4b laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Parse/Vorschlag-Härte. Kein Server-OCR.`
 
 **BI3a-Notiz:** `VoucherImportReviewService` (Query + Lücken Kontakt/Betrag/Datum/Datei) · Partial `views/partials/belege-import-review.php` · GET `import_gap` · Selftest `bin/voucher-import-review-bi3a-selftest.php`. Öffnen-Link vorhanden; „geprüft“/Ausblenden = BI3b. Datum-Lücke = Belegdatum noch Anlagetag (Import-Platzhalter).
+
+**BI3b-Notiz:** Migration **170** `import_reviewed_at/by` + `import_hidden_at/by` · Aktionen Geprüft / Ausblenden / Wieder anzeigen (POST, CSRF, Audit, **keine** Buchung/`is_draft=0`) · GET `import_review` · Selftest `bin/voucher-import-review-bi3b-selftest.php`.
+
+**BI3c-Smoke-Notiz (ganz-om.de, 2026-12-02):** CLI `php bin/voucher-import-review-bi3c-smoke.php --cleanup-after` — 3 CRM-Import-Entwürfe IDs **57/58/59**; offene Liste zeigt Kontakt-/Betrag-/Datum-Lücken; nach Ausfüllen (Kontakt+Betrag+Datum) ID **57** weg aus offener Lücken-Liste bei `is_draft=1`; Geprüft ID **58** → Ansicht Geprüft; Ausblenden/Wieder-anzeigen ID **59**; Migration 170 gelaufen. BI3b-Dateien selektiv auf Dev gesynct. Cleanup im Lauf.
 
 **Nicht:** Massen-Auto-Fill, Storno, DATEV.
 
@@ -272,12 +276,16 @@ Keine neue CRM-Rolle. Kein Tenant-/Firmen-Hardcode.
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | BI4a | Fixtures unter `docs/testdata/` oder `demo/`: 1× XRechnung/XML, 1× Text-PDF-Beschreibung, 1× Scan-Notiz (was erwartet wird) | 🟢 | [x] 2026-12-02 |
-| BI4b | Härten: Rechnungsnr., Datum, Brutto/Netto/USt, Steuersatz — nur `buchhaltung-import.mjs` / bestehende Parse-Module | 🟡 | [ ] |
-| BI4c | Selftest oder dokumentierter Browser-Check gegen Fixtures; Ergebnis in `IMPORT-BELEGE-TODO.md` | 🟡🔴 | [ ] |
+| BI4b | Härten: Rechnungsnr., Datum, Brutto/Netto/USt, Steuersatz — nur `buchhaltung-import.mjs` / bestehende Parse-Module | 🟡 | [x] 2026-12-02 |
+| BI4c | Selftest oder dokumentierter Browser-Check gegen Fixtures; Ergebnis in `IMPORT-BELEGE-TODO.md` | 🟡🔴 | [x] 2026-12-02 |
 
-**Prompt:** `Nur Mini-ID BI4b laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Parse/Vorschlag-Härte. Kein Server-OCR.`
+**Prompt:** `Nur Mini-ID BI5a laut docs/BELEGE-IMPORT-REST-PLAN.md. Match-Spec ohne Kontakt-Create.`
 
 **BI4a-Notiz:** Fixtures `docs/testdata/import-fixtures/belege/` — `xrechnung-demo.xml` (Parser ✅ RE-2026-1001 / 119.00 / 19 %), `text-pdf-beschreibung.txt` (Soll `TR-77821`; Ist-Lücke Label `Rechnungsnummer:` → BI4b), `scan-notiz.md` (OCR-Rauschen + Soll `RH-4409` / 220.15). Index in `import-fixtures/README.md`.
+
+**BI4b-Notiz:** `receipt-parse-core.mjs` — `Rechnungsnummer`/`Rechnunqsnummer`, OCR-Datum/Beträge (`185,OO`/`22O,15`), `Gesarnt`→Gesamt, `l9%`→19%. `buchhaltung-import.mjs` — `enrichSuggestion` Netto/MwSt/Satz/Datum; Selftest `node bin/voucher-import-suggest-bi4b-selftest.mjs` ✅ XML+Text+Scan.
+
+**BI4c-Notiz:** Fixture-Abnahme Selftest ✅ 2026-12-02 — `node bin/voucher-import-suggest-bi4c-selftest.mjs`; Ergebnistabelle in [`IMPORT-BELEGE-TODO.md`](IMPORT-BELEGE-TODO.md) § BI4c. Kein Server-OCR; optionaler UI-Browser = BI10b.
 
 **Nicht:** Neues OCR-Backend, Kontobuchung.
 
@@ -288,10 +296,14 @@ Keine neue CRM-Rolle. Kein Tenant-/Firmen-Hardcode.
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | BI5a | Spec: Match-Reihenfolge USt-IdNr. → exakter Name → Lieferantennummer; bei Mehrdeutigkeit Liste, kein Auto-Pick | 🟢 | [x] 2026-12-02 |
-| BI5b | API/Service: Vorschläge lesen (nur IDs/Namen), UI-Auswahl am Entwurf | 🟡 | [ ] |
-| BI5c | Smoke: bekannter Lieferant wird vorgeschlagen; unbekannter → Hinweis „Kontakt wählen/anlegen“ ohne Auto-Create | 🔴 | [ ] |
+| BI5b | API/Service: Vorschläge lesen (nur IDs/Namen), UI-Auswahl am Entwurf | 🟡 | [x] 2026-12-02 |
+| BI5c | Smoke: bekannter Lieferant wird vorgeschlagen; unbekannter → Hinweis „Kontakt wählen/anlegen“ ohne Auto-Create | 🔴 | [x] 2026-12-02 |
 
-**Prompt:** `Nur Mini-ID BI5b laut docs/BELEGE-IMPORT-REST-PLAN.md. Match-Vorschlag ohne Kontakt-Create.`
+**Prompt:** `Nur Mini-ID BI6a laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Spec. Kein Code.`
+
+**BI5b-Notiz:** `VoucherContactMatchService` (Normierung + Stufen-Match, kein Write) · GET `/api/voucher?action=contact_match` · UI Belegformular „Kontaktvorschlag prüfen“ + Liste · nach OCR/XML-Übernahme via `dgVoucherContactMatch` · Selftest `bin/voucher-contact-match-bi5b-selftest.php`. `contact_id` erst nach Klick; kein Kontakt-Create.
+
+**BI5c-Smoke-Notiz (ganz-om.de, 2026-12-02):** CLI `php bin/voucher-contact-match-bi5c-smoke.php` — Smoke-Lieferant id **2060** (`DE116481691` / LiefNr `BI5C-FB7D9B`) → Vorschlag über USt, Name und Lieferantennummer ✅ · unbekannte Werte → leere Liste + Hinweis `Kein passender Kontakt — bitte wählen oder später anlegen.` · Kontaktzahl unverändert (kein Auto-Create) · Entwurf id **52** behält `contact_id=NULL` nach Match · Cleanup-After entfernt Entwurf + Smoke-Kontakt. Cleanup: `php bin/voucher-contact-match-bi5c-smoke.php --cleanup`.
 
 **Nicht:** Dubletten-Merge historischer Kontakte, Import Sonstiges (eigener Plan).
 
@@ -498,12 +510,34 @@ Nur Spezifikation — Code/API/UI = **BI6b**. Kein Konto anlegen, keine Hauptbuc
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| BI7a | `InstallVoucherImporter` auf gemeinsamen Kern (BI2b) umbiegen; Pending-Settings behalten | 🟡 | [ ] |
-| BI7b | Install- und Belege-Hinweistexte angleichen („Entwürfe prüfen“) — Katalog/Form-Regeln | 🟢 | [ ] |
+| BI7a | `InstallVoucherImporter` auf gemeinsamen Kern (BI2b) umbiegen; Pending-Settings behalten | 🟡 | [x] 2026-12-02 |
+| BI7b | Install- und Belege-Hinweistexte angleichen („Entwürfe prüfen“) — Katalog/Form-Regeln | 🟢 | [x] 2026-12-02 |
 
-**Prompt:** `Nur Mini-ID BI7a laut docs/BELEGE-IMPORT-REST-PLAN.md. Install auf gemeinsamen Kern. Kein ExtF.`
+**Prompt:** `Nur Mini-ID BI7b laut docs/BELEGE-IMPORT-REST-PLAN.md. Hinweistexte angleichen. Kein Wizard-Redesign.`
 
 **Nicht:** Install-Wizard Redesign.
+
+#### BI7a — Umsetzung ✅ 2026-12-02
+
+| Prüfung | Ergebnis |
+|---------|----------|
+| `InstallVoucherImporter::importBatch` → `VoucherDraftImportService::importBatchFromDir` + `SOURCE_INSTALL` | ✅ |
+| Pending-Key `install_voucher_import_pending` (nicht CRM) · Staging-Pfad `storage/install-import/vouchers` | ✅ |
+| Kein paralleles `createDraft`/`attachFromPath` im Installer | ✅ |
+| Selftest `bin/voucher-install-import-bi7a-selftest.php` | ✅ |
+
+**Nicht:** Hinweistexte angleichen (BI7b), CSV/EXTF (BI8/BI9), Wizard-Redesign.
+
+#### BI7b — Umsetzung ✅ 2026-12-02
+
+| Prüfung | Ergebnis |
+|---------|----------|
+| Kanonische Phrase `Importierte Entwürfe prüfen` in Service + Install-UI + Belege-UI + Review | ✅ |
+| Install-Hinweis nicht mehr „später“; Accept = `VoucherFileStorage` | ✅ |
+| Flash/Pending-Meldungen Install+CRM über `userMessageDraftsCreated` / `Partial` | ✅ |
+| Selftest `bin/voucher-import-hints-bi7b-selftest.php` | ✅ |
+
+**Nicht:** Wizard-Redesign, CSV/EXTF (BI8/BI9).
 
 ---
 
@@ -533,23 +567,44 @@ Nur Spezifikation — Code/API/UI = **BI6b**. Kein Konto anlegen, keine Hauptbuc
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| BI10a | Selftests grün (`bin/…` falls angelegt) + UI-Spacing-Guard wenn Views geändert | 🟡 | [ ] |
-| BI10b | Dev-Smoke-Notiz (Upload → Review → OCR/XML → Kontakt → Speichern Entwurf) | 🔴 | [ ] |
-| BI10c | Haken in diesem Plan + `IMPORT-BELEGE-TODO.md` + `TODOS.md`; `buchhaltung-todo.html` §6 Status anpassen | 🟢 | [ ] |
+| BI10a | Selftests grün (`bin/…` falls angelegt) + UI-Spacing-Guard wenn Views geändert | 🟡 | [x] 2026-12-02 |
+| BI10b | Dev-Smoke-Notiz (Upload → Review → OCR/XML → Kontakt → Speichern Entwurf) | 🔴 | [x] 2026-12-02 |
+| BI10c | Haken in diesem Plan + `IMPORT-BELEGE-TODO.md` + `TODOS.md`; `buchhaltung-todo.html` §6 Status anpassen | 🟢 | [x] 2026-12-02 |
 
 **Prompt:** `Nur Mini-ID BI10c laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Doc-Haken. Kein Feature-Code.`
+
+**BI10a-Notiz (2026-12-02):** Alle angelegten Welle-1-Selftests Exit 0 · Guard Exit 0.
+
+| Lauf | Ergebnis |
+|------|----------|
+| `php bin/voucher-draft-import-bi2b-selftest.php` | ✅ |
+| `php bin/voucher-import-review-bi3a-selftest.php` | ✅ |
+| `php bin/voucher-import-review-bi3b-selftest.php` | ✅ (nach Merge) |
+| `node bin/voucher-import-suggest-bi4c-selftest.mjs` | ✅ |
+| `php bin/voucher-contact-match-bi5b-selftest.php` | ✅ (nach Merge) |
+| `php bin/voucher-account-tax-suggest-bi6b-selftest.php` | ✅ |
+| `php bin/voucher-install-import-bi7a-selftest.php` | ✅ (nach Merge) |
+| `php bin/voucher-import-hints-bi7b-selftest.php` | ✅ (nach Merge) |
+| `php bin/ui-form-spacing-selftest.php` (Views BI2c/BI3a) | ✅ |
+
+**BI10b-Smoke-Notiz (ganz-om.de, 2026-12-02):** CLI `php bin/voucher-import-bi10b-smoke.php` — Fixture `xrechnung-demo.xml` → Staging → `processCrmBatch` → Entwurf **56** (`source=crm_import`) → Review zeigt Lücken Kontakt/Betrag/Datum → XML-Vorschlag `RE-2026-1001` / `119.00` / `DE998877665` → Kontakt-Match über USt-IdNr. (Kontakt **2062**, kein Auto-Create, kein stilles `contact_id`) → Felder + Kontakt am Entwurf speichern → Lücken weg, `is_draft=1` (keine Buchung). Cleanup im Lauf. Begleitend auf Dev: `voucher-import-review-bi3c-smoke` ✅ · `voucher-contact-match-bi5c-smoke` ✅.
+
+**BI10c-Notiz (2026-12-02):** Doc-Haken gesetzt in diesem Plan · `IMPORT-BELEGE-TODO.md` · `TODOS.md` · `buchhaltung-todo.html` §6. Kein Feature-Code.
+
+Welle 1 abgeschlossen (Merge 2026-12-02): BI0–BI7 + BI10 auf Integrationsbranch. Gates **BI8/BI9** nur nach Auftrag.
 
 ---
 
 ## Abnahme Welle 1 (kurz)
 
 - [x] CRM: mehrere Dateien → Entwürfe mit Anhang (BI2d Dev 2026-12-02, IDs 47–49)  
-- [ ] Review-Liste zeigt Lücken; nach Pflege aktualisiert  
-- [ ] E-Rechnung oder Text-PDF füllt Vorschläge; Übernahme nur bestätigt  
-- [ ] Kontakt-Match ohne Auto-Anlage  
-- [ ] Install-Import nutzt denselben Kern  
-- [ ] Keine Auto-Buchung; Guards/Selftests grün  
-- [ ] Kein Tenant-Hardcode; UI laut Katalog  
+- [x] Review-Liste zeigt Lücken; nach Pflege aktualisiert (BI3c / BI10b Dev 2026-12-02)  
+- [x] E-Rechnung oder Text-PDF füllt Vorschläge; Übernahme nur bestätigt (BI4c / BI10b)  
+- [x] Kontakt-Match ohne Auto-Anlage (BI5c / BI10b Dev 2026-12-02)  
+- [x] Install-Import nutzt denselben Kern (BI7a 2026-12-02)  
+- [x] Keine Auto-Buchung; Guards/Selftests grün (BI10a 2026-12-02)  
+- [x] Kein Tenant-Hardcode; UI laut Katalog (Guard BI10a; Katalog-Klassen in Review/Upload)  
+
 
 ---
 

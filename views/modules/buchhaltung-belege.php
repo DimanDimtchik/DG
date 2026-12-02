@@ -11,7 +11,9 @@
  *   items?: list<array<string, mixed>>,
  *   total?: int,
  *   gap_filter?: string,
- *   gap_counts?: array{any?: int, contact?: int, amount?: int, date?: int, file?: int}
+ *   status_filter?: string,
+ *   gap_counts?: array{any?: int, contact?: int, amount?: int, date?: int, file?: int},
+ *   status_counts?: array{open?: int, reviewed?: int, hidden?: int}
  * } $voucherImportReview
  * @var list<int> $voucherYears
  * @var array<int, int> $voucherFileCounts
@@ -121,10 +123,10 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
     <div class="dg-flash dg-flash--info">
       <?= (int) $draftCount ?> Beleg-Entwurf<?= $draftCount === 1 ? '' : 'e' ?>
       <?php if (($importPending['status'] ?? '') !== '' && ($importPending['status'] ?? '') !== 'todo') : ?>
-        aus dem Installationsimport
+        aus dem Beleg-Import
       <?php endif; ?>
       — bitte Kontakt, Betrag und Konto ergänzen.
-      <a href="#dg-belege-import-review">Importierte Entwürfe prüfen</a>
+      <a href="#dg-belege-import-review"><?= View::escape(VoucherDraftImportService::userPhraseReviewDrafts()) ?></a>
       ·
       <a href="<?= View::escape($boardUrl(['section' => VoucherBelegeBoard::SECTION_ACTION, 'status' => 'drafts', 'page' => 1])) ?>">Entwürfe im Handlungsbedarf</a>
     </div>
@@ -135,8 +137,8 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
       <section class="dg-panel" id="dg-belege-crm-import">
         <h2>Belege importieren</h2>
         <p class="dg-muted">
-          PDF, Bilder oder E-Rechnung (XML) — optional als ZIP. Pro Datei entsteht ein Entwurf mit Anhang.
-          Keine automatische Buchung; Kontakt und Beträge bitte danach prüfen.
+          PDF, Bilder oder E-Rechnung (XML) — optional als ZIP. Pro Datei entsteht ein Entwurf mit Anhang — ohne automatische Buchung.
+          Danach <?= View::escape(VoucherDraftImportService::userPhraseReviewDrafts()) ?> (Kontakt, Betrag, Konto ergänzen).
         </p>
         <form class="dg-form" method="post" action="/app?page=buchhaltung-belege" enctype="multipart/form-data">
           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -169,6 +171,7 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
         'voucherImportReview' => $voucherImportReview ?? null,
         'dbConnected' => $dbConnected,
         'isDienstleistungenFocus' => $isDienstleistungenFocus,
+        'canEdit' => $canEdit,
     ]);
   ?>
 

@@ -6017,6 +6017,45 @@ switch ($path) {
             exit;
         }
 
+        // POST: Import-Review — geprüft / ausblenden / wieder anzeigen (ohne Buchung)
+        if (
+            $page === 'buchhaltung-belege'
+            && $_SERVER['REQUEST_METHOD'] === 'POST'
+            && (
+                isset($_POST[VoucherImportReviewService::ACTION_MARK])
+                || isset($_POST[VoucherImportReviewService::ACTION_HIDE])
+                || isset($_POST[VoucherImportReviewService::ACTION_REOPEN])
+            )
+            && MenuRegistry::canAccess($user, 'buchhaltung-belege')
+        ) {
+            $reviewRedirect = '/app?page=buchhaltung-belege#dg-belege-import-review';
+            if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
+                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                header('Location: ' . $reviewRedirect, true, 302);
+                exit;
+            }
+            $reviewVoucherId = (int) ($_POST['voucher_id'] ?? 0);
+            try {
+                if (isset($_POST[VoucherImportReviewService::ACTION_MARK])) {
+                    VoucherImportReviewService::markReviewed($reviewVoucherId, $user->id);
+                    Flash::set('success', 'Import-Entwurf als geprüft markiert — nicht gebucht.');
+                } elseif (isset($_POST[VoucherImportReviewService::ACTION_HIDE])) {
+                    VoucherImportReviewService::hideFromReview($reviewVoucherId, $user->id);
+                    Flash::set('success', 'Import-Entwurf ausgeblendet — nicht gebucht.');
+                } else {
+                    VoucherImportReviewService::reopen($reviewVoucherId, $user->id);
+                    Flash::set('success', 'Import-Entwurf wieder in der offenen Prüfung.');
+                    $reviewRedirect = '/app?page=buchhaltung-belege&'
+                        . VoucherImportReviewService::STATUS_PARAM . '=' . VoucherImportReviewService::STATUS_OPEN
+                        . '#dg-belege-import-review';
+                }
+            } catch (Throwable $e) {
+                Flash::set('error', $e->getMessage());
+            }
+            header('Location: ' . $reviewRedirect, true, 302);
+            exit;
+        }
+
         // GET: Beleg-Datei anzeigen / herunterladen
         if (
             $page === 'buchhaltung-beleg-form'
@@ -8949,6 +8988,7 @@ switch ($path) {
                     'items' => [],
                     'total' => 0,
                     'gap_filter' => VoucherImportReviewService::GAP_ANY,
+                    'status_filter' => VoucherImportReviewService::STATUS_OPEN,
                     'gap_counts' => [
                         'any' => 0,
                         'contact' => 0,
@@ -8956,9 +8996,15 @@ switch ($path) {
                         'date' => 0,
                         'file' => 0,
                     ],
+                    'status_counts' => [
+                        'open' => 0,
+                        'reviewed' => 0,
+                        'hidden' => 0,
+                    ],
                 ]
                 : VoucherImportReviewService::listImportDrafts([
                     'gap' => (string) ($_GET[VoucherImportReviewService::FILTER_PARAM] ?? VoucherImportReviewService::GAP_ANY),
+                    'status' => (string) ($_GET[VoucherImportReviewService::STATUS_PARAM] ?? VoucherImportReviewService::STATUS_OPEN),
                 ]);
             $voucherTypeFilter = '';
             $voucherDocumentKindFilter = '';
@@ -12660,12 +12706,18 @@ switch ($path) {
             'items' => [],
             'total' => 0,
             'gap_filter' => VoucherImportReviewService::GAP_ANY,
+            'status_filter' => VoucherImportReviewService::STATUS_OPEN,
             'gap_counts' => [
                 'any' => 0,
                 'contact' => 0,
                 'amount' => 0,
                 'date' => 0,
                 'file' => 0,
+            ],
+            'status_counts' => [
+                'open' => 0,
+                'reviewed' => 0,
+                'hidden' => 0,
             ],
         ];
         $voucherId = $voucherId ?? null;

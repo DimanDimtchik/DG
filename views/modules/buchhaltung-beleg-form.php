@@ -863,6 +863,21 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           <input type="text" name="supplier_name" id="dg-voucher-supplier-name" value="<?= View::escape($form['supplier_name'] ?? '') ?>" maxlength="191"<?= $readOnly ? ' readonly' : '' ?>>
           <small class="dg-field-hint">Wird vom gewählten Kontakt übernommen, kann bei Bedarf angepasst werden.</small>
         </label>
+        <?php if (!$readOnly) : ?>
+        <input type="hidden" id="dg-voucher-match-vat-id" value="" autocomplete="off">
+        <label class="dg-field dg-field--wide">
+          <span>CRM-Lieferantennummer (optional, nur für Vorschlag)</span>
+          <input type="text" id="dg-voucher-match-supplier-number" value="" maxlength="50" autocomplete="off">
+          <small class="dg-field-hint">Nicht die Kundennummer beim Lieferanten — nur Ihre interne Lieferantennummer im CRM.</small>
+        </label>
+        <div class="dg-field dg-field--wide dg-field--actions">
+          <button type="button" class="dg-button dg-button--small" id="dg-voucher-contact-match-run">Kontaktvorschlag prüfen</button>
+        </div>
+        <div class="dg-field dg-field--wide dg-voucher-contact-match" id="dg-voucher-contact-match">
+          <p class="dg-field-hint" id="dg-voucher-contact-match-hint" hidden></p>
+          <div id="dg-voucher-contact-match-list" class="dg-voucher-contact-results" hidden></div>
+        </div>
+        <?php endif; ?>
       </div>
     </section>
 

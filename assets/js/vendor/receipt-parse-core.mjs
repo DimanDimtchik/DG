@@ -3,15 +3,22 @@
  */
 
 export const INVOICE_TOTAL_KEYWORDS =
-  /gesamt|summe|total|zu\s*zahlen|endsumme|betrag|brutto|gesamtbetrag|rueckstand|rechnungsbetrag|vorlaeufige|vorläufige/i;
+  /gesamt|gesarnt|summe|total|zu\s*zahlen|endsumme|betrag|brutto|gesamtbetrag|rueckstand|rechnungsbetrag|vorlaeufige|vorläufige/i;
 
 export const INVOICE_GROSS_KEYWORDS =
-  /gesamt|summe|total|zu\s*zahlen|endsumme|rechnungsbetrag|brutto|gesamtbetrag|rueckstand|gesamtrueckstand|vorlaeufige|vorläufige/i;
+  /gesamt|gesarnt|summe|total|zu\s*zahlen|endsumme|rechnungsbetrag|brutto|gesamtbetrag|rueckstand|gesamtrueckstand|vorlaeufige|vorläufige/i;
 
 export function normalizeOcrLineText(line) {
   return line
     .replace(/[|]/g, '1')
+    .replace(/\brechnunqsnummer\b/gi, 'Rechnungsnummer')
+    .replace(/\bgesarnt\b/gi, 'Gesamt')
     .replace(/(\d)[oO](\d)/g, '$10$2')
+    .replace(/([./-])[oO](\d)/g, '$10$2')
+    .replace(/\b[oO](\d)([./-])/g, '0$1$2')
+    .replace(/(\d),([Oo]{2})\b/g, '$1,00')
+    .replace(/(\d)[oO],(\d{2})\b/g, '$10,$2')
+    .replace(/\b([lI])(\d)\s*%/g, '1$2%')
     .replace(/\b1BANN\b/gi, 'IBAN')
     .replace(/\s+/g, ' ')
     .trim();
@@ -196,8 +203,15 @@ export function normalizeOcrAmountToken(token) {
     return negative ? `-${value}` : value;
   }
 
-  if (/^\d{1,2}\.\d{3}\d{2}$/.test(repairOcrAmountLetters(cleaned).replace(/[^\d.]/g, ''))) {
-    const fixedDigits = repairOcrAmountLetters(cleaned).replace(/[^\d]/g, '');
+  // Klare Beträge mit O/I-OCR zuerst reparieren (vor Brute-Force, der sonst 185,OO → 1985 verfehlt).
+  const repairedMoney = repairOcrAmountLetters(cleaned);
+  if (/^-?\d{1,3}(?:\.\d{3})*,\d{2}$/.test(repairedMoney) || /^-?\d{1,6},\d{2}$/.test(repairedMoney)) {
+    const value = repairedMoney.replace(/\./g, '').replace(',', '.');
+    return negative ? `-${value}` : value;
+  }
+
+  if (/^\d{1,2}\.\d{3}\d{2}$/.test(repairedMoney.replace(/[^\d.]/g, ''))) {
+    const fixedDigits = repairedMoney.replace(/[^\d]/g, '');
     if (fixedDigits.length >= 5) {
       const value = `${fixedDigits.slice(0, -2)}.${fixedDigits.slice(-2)}`;
       return negative ? `-${value}` : value;
@@ -212,7 +226,7 @@ export function normalizeOcrAmountToken(token) {
     }
   }
 
-  cleaned = repairOcrAmountLetters(cleaned);
+  cleaned = repairedMoney;
   if (/^\d{1,3}(\.\d{3})+,\d{2}$/.test(cleaned)) {
     const value = cleaned.replace(/\./g, '').replace(',', '.');
     return negative ? `-${value}` : value;
@@ -736,7 +750,7 @@ export function findGrossAmountOcrTolerant(lines) {
     if (/bitte\s+[uü]berweisen/i.test(line)) {
       continue;
     }
-    if (/rechnungsbetrag|gesamtbetrag|gesamtsumme|gesamtr[uü]ckstand|offene\s+gesamtsumme|vorlaeufige|vorläufige|gesamtbetrag\s+brutto|zu\s*zahlende[r]?\s+gesamtbetrag|endbetrag/i.test(line)) {
+    if (/rechnungsbetrag|gesamtbetrag|gesamtsumme|gesarnt|gesamt\b|gesamtr[uü]ckstand|offene\s+gesamtsumme|vorlaeufige|vorläufige|gesamtbetrag\s+brutto|zu\s*zahlende[r]?\s+gesamtbetrag|endbetrag/i.test(line)) {
       if (isNetAmountLabelLine(line)) {
         continue;
       }
@@ -864,13 +878,13 @@ function findSupplierFromLines(lines) {
 function findInvoiceNumberFromLines(lines) {
   for (const line of lines) {
     const inline = line.match(
-      /(?:rechnungs?-?\s*nr\.?|rechnung\s*nummer|beleg\s*nr\.?|invoice\s*(?:no|#|nr))[:\s-]*([A-Z0-9\-/.]+)/i,
+      /(?:rechnungsnummer|rechnunqsnummer|rechnungs?-?\s*nr\.?|rechnung\s*nummer|beleg\s*nr\.?|invoice\s*(?:no|#|nr))[:\s-]*([A-Z0-9\-/.]+)/i,
     );
     if (inline?.[1] && inline[1].length >= 3) return inline[1];
   }
 
   for (let index = 0; index < lines.length; index += 1) {
-    if (/rechnungs?-?\s*nr|rechnung\s*nummer|vorgangs-?\s*nr|auftragsnr/i.test(lines[index])) {
+    if (/rechnungsnummer|rechnunqsnummer|rechnungs?-?\s*nr|rechnung\s*nummer|vorgangs-?\s*nr|auftragsnr/i.test(lines[index])) {
       const next = lines[index + 1]?.trim();
       if (next && /^[A-Z0-9][A-Z0-9\-/.]{2,}$/i.test(next) && !/\d{1,2}[./-]\d{1,2}/.test(next)) {
         return next;

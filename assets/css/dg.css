@@ -5215,6 +5215,17 @@ body.dg-login-page {
   background: var(--dg-surface-muted);
 }
 
+.dg-voucher-contact-results__item--suggest {
+  border-color: var(--dg-accent, #2f6fed);
+  background: var(--dg-surface-muted);
+}
+
+.dg-voucher-contact-match {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dg-space-2);
+}
+
 .dg-voucher-contact-results__meta {
   font-size: 0.85rem;
   color: var(--dg-text-muted);
