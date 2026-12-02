@@ -85,7 +85,7 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 | **BI1** | Docs-Nachzug Ist/Ziel + Verweise TODOS/IMPORT | [x] 2026-12-02 | 🟢 |
 | **BI2** | CRM-Upload: Dateien/ZIP → Entwürfe (Kern wiederverwenden) | [x] BI2a–d ✅ 2026-12-02 | 🟡🔴 |
 | **BI3** | Review-Liste Import-Entwürfe (Status, Lücken, Öffnen) | [~] BI3a ✅ | 🟡🔴 |
-| **BI4** | Vorschlagsqualität: E-Rechnung / Text / OCR → Felder härten + Fixtures | [ ] | 🟡🔴 |
+| **BI4** | Vorschlagsqualität: E-Rechnung / Text / OCR → Felder härten + Fixtures | [~] BI4a ✅ | 🟡🔴 |
 | **BI5** | Kontakt-Match-Vorschlag (ohne Auto-Anlage) | [ ] | 🟡🔴 |
 | **BI6** | Konto-/Steuer-Hinweis (nur Vorschlag, SKR-Instanz) | [ ] | 🟡 |
 | **BI7** | Install-Pfad an CRM-Kern anbinden + Hinweistexte | [ ] | 🟡🟢 |
@@ -271,11 +271,13 @@ Keine neue CRM-Rolle. Kein Tenant-/Firmen-Hardcode.
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| BI4a | Fixtures unter `docs/testdata/` oder `demo/`: 1× XRechnung/XML, 1× Text-PDF-Beschreibung, 1× Scan-Notiz (was erwartet wird) | 🟢 | [ ] |
+| BI4a | Fixtures unter `docs/testdata/` oder `demo/`: 1× XRechnung/XML, 1× Text-PDF-Beschreibung, 1× Scan-Notiz (was erwartet wird) | 🟢 | [x] 2026-12-02 |
 | BI4b | Härten: Rechnungsnr., Datum, Brutto/Netto/USt, Steuersatz — nur `buchhaltung-import.mjs` / bestehende Parse-Module | 🟡 | [ ] |
 | BI4c | Selftest oder dokumentierter Browser-Check gegen Fixtures; Ergebnis in `IMPORT-BELEGE-TODO.md` | 🟡🔴 | [ ] |
 
 **Prompt:** `Nur Mini-ID BI4b laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Parse/Vorschlag-Härte. Kein Server-OCR.`
+
+**BI4a-Notiz:** Fixtures `docs/testdata/import-fixtures/belege/` — `xrechnung-demo.xml` (Parser ✅ RE-2026-1001 / 119.00 / 19 %), `text-pdf-beschreibung.txt` (Soll `TR-77821`; Ist-Lücke Label `Rechnungsnummer:` → BI4b), `scan-notiz.md` (OCR-Rauschen + Soll `RH-4409` / 220.15). Index in `import-fixtures/README.md`.
 
 **Nicht:** Neues OCR-Backend, Kontobuchung.
 
