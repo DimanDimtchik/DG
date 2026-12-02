@@ -1,5 +1,7 @@
 # Belege-Import — Stand
 
+> **Weiter (tokenarm):** [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) — Mini-IDs **BI0–BI10** (Welle 1: CRM-Upload, Review, Vorschläge, Kontakt-Match; DATEV/EXTF = Gate BI9).
+
 ## Implementiert
 
 Beim Installationsimport (Schritt „Datenimport“) werden Belegdateien (PDF, JPG, PNG, …) als **Beleg-Entwürfe** angelegt:
@@ -22,3 +24,4 @@ OCR bleibt **clientseitig** (`assets/js/buchhaltung-import.mjs` / Tesseract) —
 - `src/Accounting/VoucherRepository.php` (`createDraft`)
 - `src/Accounting/VoucherFileStorage.php` (`attachFromPath`)
 - `assets/js/buchhaltung-import.mjs`
+- Plan: [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md)
