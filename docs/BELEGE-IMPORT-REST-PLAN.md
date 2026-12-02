@@ -87,7 +87,7 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 | **BI3** | Review-Liste Import-Entwürfe (Status, Lücken, Öffnen) | [~] BI3a ✅ | 🟡🔴 |
 | **BI4** | Vorschlagsqualität: E-Rechnung / Text / OCR → Felder härten + Fixtures | [~] BI4a ✅ | 🟡🔴 |
 | **BI5** | Kontakt-Match-Vorschlag (ohne Auto-Anlage) | [~] BI5a ✅ | 🟡🔴 |
-| **BI6** | Konto-/Steuer-Hinweis (nur Vorschlag, SKR-Instanz) | [ ] | 🟡 |
+| **BI6** | Konto-/Steuer-Hinweis (nur Vorschlag, SKR-Instanz) | [~] BI6a ✅ | 🟡 |
 | **BI7** | Install-Pfad an CRM-Kern anbinden + Hinweistexte | [ ] | 🟡🟢 |
 | **BI8** | Gate: strukturierter CSV/Excel-Belegimport (Lexoffice/sevDesk) | [ ] | 🟢 → später 🟡 |
 | **BI9** | Gate: DATEV EXTF Buchungsstapel | [ ] | 🟢 → später 🔴 |
@@ -380,14 +380,104 @@ Wenn alle Stufen 0 Treffer oder alle Eingaben leer: **leere Vorschlagsliste** + 
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| BI6a | Spec: nur **Hinweis**/Vorauswahl aus vorhandenen Kontohinweisen/SKR; keine neuen Konten anlegen | 🟢 | [ ] |
+| BI6a | Spec: nur **Hinweis**/Vorauswahl aus vorhandenen Kontohinweisen/SKR; keine neuen Konten anlegen | 🟢 | [x] 2026-12-02 |
 | BI6b | Optional Vorauswahl Aufwandskonto / Steuersatz am Entwurf wenn Vorschlag eindeutig; sonst leer + Hinweis | 🟡 | [ ] |
 
-**Prompt:** `Nur Mini-ID BI6a laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Spec. Kein Code.`
+**Prompt:** `Nur Mini-ID BI6b laut docs/BELEGE-IMPORT-REST-PLAN.md. Vorauswahl nur wenn eindeutig; sonst leer + Hinweis. Kein Konto anlegen. Keine Buchung.`
 
-**Nicht:** Automatische Hauptbuch-Buchung.
+**Nicht:** Automatische Hauptbuch-Buchung · neue Konten im SKR anlegen · DATEV-EXTF.
+
+#### BI6a — Spec (verbindlich für BI6b) ✅ 2026-12-02
+
+Nur Spezifikation — Code/API/UI = **BI6b**. Kein Konto anlegen, keine Hauptbuch-Buchung, kein stilles Write von `account_number` / `tax_rate` am Entwurf.
+
+##### Ist (relevant)
+
+| Baustein | Verhalten heute |
+|----------|-----------------|
+| Entwurf CRM/Install | `createDraft` / `VoucherDraftImportService`: `account_number` leer, `tax_rate` Default-Form-Pfad; **kein** Konto-/Steuer-Vorschlag aus Datei |
+| Client-Analyse | `buchhaltung-import.mjs` `applySuggestion`: setzt bei Nutzeraktion `taxPercent` → Select `tax_rate` (0/7/19); **setzt kein** Aufwand-/Erlöskonto |
+| Kontosuche Belege | `VoucherApi::handleAccountSearch` / `handleAccountLookup` → `ChartAccountRepository` + `ChartAccountBookingEligibility` (Abschnitt Aufwand/Ertrag je Belegart) |
+| Steuersatz-Hinweis aus Konto | `ChartAccountBookingEligibility::inferTaxRateFromAccountName` — Marker `19 %` / `7 %` / `0 %` / steuerfrei im **Kontonamen**; Rückgabe `suggested_tax_rate` |
+| Filter Suche nach Satz | `ChartAccountRepository::search(…, taxRate)` + `matchesVoucherTaxRate` — schränkt Treffer auf Konten mit passendem Namensmarker ein |
+| Standard-Erlöskonto | `LedgerAccounts::revenueAccount(skr, taxRate)` — SKR03 `8300`/`8400`, SKR04 `4300`/`4400` (7 %/19 %) |
+| Standard-Aufwandskonto | **kein** festes Default je Steuersatz in `LedgerAccounts` — Nutzer wählt Aufwandskonto manuell |
+| Aktiver SKR | `ChartOfAccountsSettings::activeSkrType()` — nur Instanz-Kontenrahmen; Seed über `ChartAccountRepository::ensureSeeded` |
+| Erlaubte Sätze | `VoucherTaxKeys::allowedTaxRates()` = `0`, `7`, `19`; Sanitize-Fallback heute oft `19` |
+| Kontakt → Konto | **kein** Stammdatum „Standard-Aufwandskonto“ am Kontakt |
+| Artikel → Konto | kein Import-Mapping Artikel→Konto in Welle 1 |
+| Konto anlegen aus Import | **nicht vorhanden** — und in BI6 verboten |
+
+##### Soll Hinweis / Vorauswahl (Welle 1)
+
+**Grundsätze (GoBD / Plan BI0):**
+
+| Regel | Vorgabe |
+|-------|---------|
+| Quelle Konten | **Nur** bestehende Konten im **aktiven SKR der Instanz** (`findByNumber` / suchbare Zeilen). Kein Hardcode von Firmenkonten. |
+| Neue Konten | **Niemals** aus Import/Analyse anlegen oder umbenennen |
+| Schreiben | Match-/Hinweis-Service schreibt `account_number` / `tax_rate` am Entwurf **nicht still**; Übernahme erst nach Nutzeraktion (wie Kontakt BI5) |
+| Buchung | **Keine** Journal-/Hauptbuch-Buchung, kein Status „gebucht/gesendet“ |
+| Endnutzer-Texte | ohne Plan-Codes (`BI6` …) |
+
+**Eingaben (aus Analyse oder Entwurf, beliebig viele leer):**
+
+| Eingabe | Quelle typisch | Nutzung |
+|---------|----------------|---------|
+| Steuersatz % | E-Rechnung / Text / OCR `taxPercent` | Primär für Steuer-Hinweis; normalisieren auf {0,7,19}; unklar/leer → keine Satz-Vorauswahl |
+| Belegart | Entwurf `voucher_type` (meist Aufwand/Eingang) | steuert erlaubte Kontenabschnitte (Aufwand vs. Ertrag) |
+| Brutto/Netto/MwSt-Betrag | Analyse | **nicht** allein für Kontowahl; nur Plausibilität Hinweistext optional |
+| Freitext Beschreibung / Lieferant | Analyse | **kein** Fuzzy-Kontomatching in Welle 1 (zu fehleranfällig) |
+
+**Steuersatz-Vorschlag:**
+
+1. Wenn Analyse einen klaren Satz liefert und er in {0,7,19} liegt → Vorschlag dieser Satz (`source` = Analyse).  
+2. Sonst wenn genau **ein** eindeutiges Konto vorgeschlagen wird und `inferTaxRateFromAccountName` einen Satz liefert → optional Satz aus Kontoname (`source` = Konto).  
+3. Mehrdeutigkeit / kein Satz → Feld **leer lassen** bzw. Formular-Default **nicht** als „Import-Vorschlag“ kennzeichnen; Hinweis sinngemäß „Steuersatz bitte prüfen.“  
+4. `sanitizeTaxRate`-Fallback auf 19 **nicht** als Import-Erkenntnis ausgeben.
+
+**Konto-Vorschlag (Reihenfolge — erste Stufe mit eindeutigem Treffer stoppt):**
+
+1. **Einnahmen / Erlöse** (`income` / verwandt): wenn Steuersatz-Vorschlag gesetzt → `LedgerAccounts::revenueAccount(activeSkr, rate)` **nur wenn** Konto in Instanz-SKR existiert und für Belegart suchbar/buchbar ist → ein Vorschlag (`match_key` = `revenue_default`). Fehlt Konto / nicht suchbar → Stufe 2.  
+2. **Aufwand / sonstige**: **kein** pauschales Default-Aufwandskonto. Wenn Steuersatz bekannt: suchbare Konten der Belegart mit `matchesVoucherTaxRate` —  
+   - genau **1** Treffer → Vorschlag dieses Kontos (`match_key` = `tax_filtered_unique`)  
+   - 0 oder ≥2 → **kein** Auto-Pick; optional kurze Liste (max. sinnvoll begrenzt, z. B. wie Suche 20) nur zur Auswahl, kein Default nach kleinster Nummer  
+3. Ohne Steuersatz und ohne Stufe-1-Treffer: **leere** Kontovorschlagsliste + Hinweis „Konto aus dem Kontenrahmen wählen.“ (bestehende Kontosuche bleibt Fallback)
+
+**Nicht** in BI6 Welle 1: Konto aus Kontakt-Historie „zuletzt gebucht“, Artikel-Mapping, Lexikon-Freitext→Konto, Anlegen fehlender Erlöskonten, Vorsteuer-/USt-Verrechnungskonten als Belegziel (Eligibility schließt sie aus — so belassen).
+
+##### Ergebnis-Modell (für BI6b)
+
+| Feld | Regel |
+|------|-------|
+| Rückgabe | `{ tax_rate?: 0\|7\|19\|null, tax_source?, account?: { number, name, match_key } \| null, account_candidates?: [...] }` — **keine** stillen Writes |
+| Eindeutig Konto (genau 1) | UI darf Konto **hervorheben/vorauswählen**; Persistenz am Entwurf erst nach Bestätigung |
+| Mehrdeutig | Liste oder leer; kein Pick nach kleinster `account_number` |
+| Steuersatz eindeutig | UI darf Select vorausfüllen als Vorschlag; speichern erst mit Nutzeraktion / Speichern Entwurf |
+| Rechte | Lesen Vorschläge: `canAccess` buchhaltung-belege; Übernehmen: `canEdit` + CSRF wie Beleg speichern |
+| Prüfbarkeit | Kurz vermerken, ob Satz aus Analyse oder Kontoname und welcher Kontoschlüssel traf — ohne Plan-Codes in UI |
+
+**API-/UI-Skizze (nicht implementieren in BI6a):**
+
+- Server: z. B. Action unter `/api/voucher` — Query: `voucher_type`, `tax_rate`, optional `voucher_id`  
+- UI: am Entwurf / Review — Hinweiszeile + bestehende Kontosuche; Übernahme-Button analog Analyse-Vorschläge  
+- Wiederverwenden: `ChartAccountBookingEligibility`, `ChartAccountRepository::findByNumber` / Search-Filter, `LedgerAccounts::revenueAccount` — **kein** paralleler Kontenstamm
+
+##### Abnahme BI6a
+
+| Prüfung | Ergebnis |
+|---------|----------|
+| Nur vorhandene Instanz-SKR-Konten; keine Konto-Anlage | ✅ |
+| Steuersatz {0,7,19} aus Analyse; Fallback 19 nicht als Erkenntnis | ✅ |
+| Erlöse: Default-Konto nur wenn vorhanden/suchbar; Aufwand: nur bei genau 1 tax-gefiltertem Treffer | ✅ |
+| Mehrdeutigkeit = leer/Liste, kein Auto-Pick; kein stilles Write | ✅ |
+| Keine Hauptbuch-Buchung | ✅ |
+| Kein Code in diesem Chat | ✅ |
+
+**Nicht:** Service/API/UI (BI6b), Install-Umbau (BI7), CSV/EXTF (BI8/BI9), Kontakt-Match (BI5b).
 
 ---
+
 
 ### BI7 — Install an CRM-Kern
 
