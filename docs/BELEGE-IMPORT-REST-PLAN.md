@@ -84,7 +84,7 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 | **BI0** | Spec / dieser Plan | [x] 2026-12-02 | 🟢 |
 | **BI1** | Docs-Nachzug Ist/Ziel + Verweise TODOS/IMPORT | [x] 2026-12-02 | 🟢 |
 | **BI2** | CRM-Upload: Dateien/ZIP → Entwürfe (Kern wiederverwenden) | [x] BI2a–d ✅ 2026-12-02 | 🟡🔴 |
-| **BI3** | Review-Liste Import-Entwürfe (Status, Lücken, Öffnen) | [~] BI3a ✅ | 🟡🔴 |
+| **BI3** | Review-Liste Import-Entwürfe (Status, Lücken, Öffnen) | [~] BI3a–b ✅ | 🟡🔴 |
 | **BI4** | Vorschlagsqualität: E-Rechnung / Text / OCR → Felder härten + Fixtures | [~] BI4a ✅ | 🟡🔴 |
 | **BI5** | Kontakt-Match-Vorschlag (ohne Auto-Anlage) | [~] BI5a ✅ | 🟡🔴 |
 | **BI6** | Konto-/Steuer-Hinweis (nur Vorschlag, SKR-Instanz) | [x] BI6a–b ✅ 2026-12-02 | 🟡 |
@@ -256,12 +256,14 @@ Keine neue CRM-Rolle. Kein Tenant-/Firmen-Hardcode.
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | BI3a | Liste/Filter: Import-Entwürfe mit Lücken (Kontakt / Betrag / Datum / Datei) · Endnutzer-Texte | 🟡 | [x] 2026-12-02 |
-| BI3b | Aktionen: Öffnen · „erledigt/geprüft“ markieren (ohne Buchung) · optional ausblenden | 🟡 | [ ] |
+| BI3b | Aktionen: Öffnen · „erledigt/geprüft“ markieren (ohne Buchung) · optional ausblenden | 🟡 | [x] 2026-12-02 |
 | BI3c | Smoke: nach BI2 Liste zeigt Lücken; nach manuellem Ausfüllen verschwindet/ändert Status | 🔴 | [ ] |
 
-**Prompt:** `Nur Mini-ID BI3b laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Review-Aktionen (geprüft/ausblenden). Kein OCR-Refactor.`
+**Prompt:** `Nur Mini-ID BI3c laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Dev-Smoke Review-Liste. Kein OCR-Refactor.`
 
 **BI3a-Notiz:** `VoucherImportReviewService` (Query + Lücken Kontakt/Betrag/Datum/Datei) · Partial `views/partials/belege-import-review.php` · GET `import_gap` · Selftest `bin/voucher-import-review-bi3a-selftest.php`. Öffnen-Link vorhanden; „geprüft“/Ausblenden = BI3b. Datum-Lücke = Belegdatum noch Anlagetag (Import-Platzhalter).
+
+**BI3b-Notiz:** Migration **170** `import_reviewed_at/by` + `import_hidden_at/by` · Aktionen Geprüft / Ausblenden / Wieder anzeigen (POST, CSRF, Audit, **keine** Buchung/`is_draft=0`) · GET `import_review` · Selftest `bin/voucher-import-review-bi3b-selftest.php`.
 
 **Nicht:** Massen-Auto-Fill, Storno, DATEV.
 
