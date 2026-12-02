@@ -23,5 +23,7 @@ OCR bleibt **clientseitig** (`assets/js/buchhaltung-import.mjs` / Tesseract) —
 - `src/Install/InstallVoucherImporter.php`
 - `src/Accounting/VoucherRepository.php` (`createDraft`)
 - `src/Accounting/VoucherFileStorage.php` (`attachFromPath`)
+- `src/Accounting/VoucherDraftImportService.php` — gemeinsamer Kern (**BI2b**): Datei → Entwurf + Anhang; CRM-Staging/ZIP; Install-Anbindung = BI7a
+- `bin/voucher-draft-import-bi2b-selftest.php`
 - `assets/js/buchhaltung-import.mjs`
 - Plan: [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md)
