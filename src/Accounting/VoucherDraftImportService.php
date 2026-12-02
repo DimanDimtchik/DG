@@ -547,6 +547,185 @@ final class VoucherDraftImportService
         return $target;
     }
 
+    /**
+     * PHP-Upload ($_FILES-Eintrag, auch multiple) nach Incoming legen.
+     * Erlaubt: Nutz-Endungen + zip.
+     *
+     * @param array<string, mixed> $fileGroup z. B. $_FILES['beleg_files']
+     * @return array{staged: int, errors: list<string>}
+     */
+    public static function stageUploadedFiles(array $fileGroup): array
+    {
+        self::ensureStagingDirs();
+        $incoming = self::incomingDir();
+        $errors = [];
+        $staged = 0;
+
+        $names = $fileGroup['name'] ?? null;
+        if (!is_array($names)) {
+            if (!isset($fileGroup['name'])) {
+                return ['staged' => 0, 'errors' => ['Keine Datei hochgeladen.']];
+            }
+            $names = [$fileGroup['name']];
+            $tmpNames = [(string) ($fileGroup['tmp_name'] ?? '')];
+            $errorsCodes = [(int) ($fileGroup['error'] ?? UPLOAD_ERR_NO_FILE)];
+            $sizes = [(int) ($fileGroup['size'] ?? 0)];
+        } else {
+            $tmpNames = is_array($fileGroup['tmp_name'] ?? null) ? $fileGroup['tmp_name'] : [];
+            $errorsCodes = is_array($fileGroup['error'] ?? null) ? $fileGroup['error'] : [];
+            $sizes = is_array($fileGroup['size'] ?? null) ? $fileGroup['size'] : [];
+        }
+
+        foreach ($names as $i => $originalName) {
+            $error = (int) ($errorsCodes[$i] ?? UPLOAD_ERR_NO_FILE);
+            if ($error === UPLOAD_ERR_NO_FILE) {
+                continue;
+            }
+            $name = basename((string) $originalName);
+            if ($error !== UPLOAD_ERR_OK) {
+                $errors[] = $name . ': Upload fehlgeschlagen (Code ' . $error . ').';
+                continue;
+            }
+            $tmp = (string) ($tmpNames[$i] ?? '');
+            if ($tmp === '' || !is_uploaded_file($tmp)) {
+                $errors[] = $name . ': Ungültiger Upload.';
+                continue;
+            }
+            $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+            $size = (int) ($sizes[$i] ?? 0);
+            if (self::isZipExtension($ext)) {
+                if ($size <= 0 || $size > self::MAX_ZIP_BYTES) {
+                    $errors[] = $name . ': ZIP zu groß oder leer (max. 100 MB).';
+                    @unlink($tmp);
+                    continue;
+                }
+            } elseif (self::isAllowedExtension($ext)) {
+                if ($size <= 0 || $size > VoucherFileStorage::MAX_BYTES) {
+                    $errors[] = $name . ': Datei zu groß oder leer (max. 25 MB).';
+                    @unlink($tmp);
+                    continue;
+                }
+            } else {
+                $errors[] = $name . ': Dateityp nicht erlaubt.';
+                @unlink($tmp);
+                continue;
+            }
+
+            $target = $incoming . '/' . self::uniqueTargetName($incoming, $name);
+            if (!@move_uploaded_file($tmp, $target)) {
+                $errors[] = $name . ': Speichern im Staging fehlgeschlagen.';
+                @unlink($tmp);
+                continue;
+            }
+            @chmod($target, 0644);
+            $staged++;
+        }
+
+        if ($staged === 0 && $errors === []) {
+            $errors[] = 'Keine Datei hochgeladen.';
+        }
+
+        return ['staged' => $staged, 'errors' => $errors];
+    }
+
+    /**
+     * Kompletter CRM-Upload: stage → expand → Batches bis leer / Cap.
+     *
+     * @param array<string, mixed> $fileGroup
+     * @return array{
+     *   imported: int,
+     *   skipped: int,
+     *   staged: int,
+     *   errors: list<string>,
+     *   voucher_ids: list<int>,
+     *   message: string,
+     *   done: bool
+     * }
+     */
+    public static function importCrmUploads(array $fileGroup, ?int $userId = null): array
+    {
+        $stage = self::stageUploadedFiles($fileGroup);
+        $errors = $stage['errors'];
+        $staged = $stage['staged'];
+
+        if ($staged === 0) {
+            return [
+                'imported' => 0,
+                'skipped' => 0,
+                'staged' => 0,
+                'errors' => $errors,
+                'voucher_ids' => [],
+                'message' => $errors[0] ?? 'Keine Datei hochgeladen.',
+                'done' => true,
+            ];
+        }
+
+        $prep = self::prepareCrmFilesFromIncoming();
+        $errors = array_merge($errors, $prep['errors']);
+
+        $imported = 0;
+        $skipped = 0;
+        $voucherIds = [];
+        $maxLoops = (int) ceil(self::MAX_FILES_PER_REQUEST / self::BATCH_SIZE) + 2;
+        for ($i = 0; $i < $maxLoops; $i++) {
+            if (self::listAllowedFiles(self::expandedDir()) === []) {
+                break;
+            }
+            $batch = self::importBatchFromDir(
+                self::expandedDir(),
+                self::SOURCE_CRM,
+                $userId,
+                self::BATCH_SIZE,
+                self::failedDir()
+            );
+            $imported += $batch['imported'];
+            $skipped += $batch['skipped'];
+            $voucherIds = array_merge($voucherIds, $batch['voucher_ids']);
+            $errors = array_merge($errors, $batch['errors']);
+        }
+
+        $remaining = count(self::listAllowedFiles(self::expandedDir()));
+        $done = $remaining === 0 && self::incomingIsEmpty();
+        $voucherIds = array_values(array_unique(array_map('intval', $voucherIds)));
+
+        if ($imported > 0 && $skipped === 0 && $errors === []) {
+            $message = sprintf(
+                '%d Beleg-Entwürfe angelegt — bitte unter Belege prüfen und vervollständigen.',
+                $imported
+            );
+        } elseif ($imported > 0) {
+            $message = sprintf(
+                '%d Beleg-Entwürfe angelegt, %d übersprungen. Bitte Entwürfe prüfen.',
+                $imported,
+                $skipped
+            );
+        } else {
+            $message = 'Keine Beleg-Entwürfe angelegt.'
+                . ($errors !== [] ? ' ' . $errors[0] : '');
+        }
+
+        if (Database::isConfigured()) {
+            self::updateCrmPendingSettings(
+                max($staged, $imported + $skipped + $remaining),
+                $imported + $skipped,
+                $voucherIds,
+                array_values(array_slice($errors, -20)),
+                $done ? ($voucherIds === [] && $errors !== [] ? 'partial' : 'done') : 'processing',
+                $message
+            );
+        }
+
+        return [
+            'imported' => $imported,
+            'skipped' => $skipped,
+            'staged' => $staged,
+            'errors' => array_values($errors),
+            'voucher_ids' => $voucherIds,
+            'message' => $message,
+            'done' => $done,
+        ];
+    }
+
     public static function normalizeSource(string $source): string
     {
         $source = mb_substr(trim($source), 0, 24);

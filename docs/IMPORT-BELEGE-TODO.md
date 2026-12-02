@@ -11,6 +11,7 @@ Beim Installationsimport (Schritt „Datenimport“) werden Belegdateien (PDF, J
 3. Fortschritt über `InstallImportRunner` / `install-import.js`
 4. Hinweis + Filter „Nur Entwürfe“ unter **Buchhaltung → Belege**
 5. API `POST /api/voucher?action=file_upload` für Sofort-Upload im Belegformular
+6. **BI2c:** CRM-Massenupload unter Buchhaltung → Belege (`beleg_files[]`, optional ZIP) → Entwürfe; API `POST /api/voucher?action=crm_draft_import`
 
 OCR bleibt **clientseitig** (`assets/js/buchhaltung-import.mjs` / Tesseract) — beim Öffnen eines Entwurfs kann die angehängte Datei ausgewertet und das Formular vervollständigt werden.
 

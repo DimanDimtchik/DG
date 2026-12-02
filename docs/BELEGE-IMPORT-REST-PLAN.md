@@ -83,7 +83,7 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 |----|--------|--------|-------|
 | **BI0** | Spec / dieser Plan | [x] 2026-12-02 | 🟢 |
 | **BI1** | Docs-Nachzug Ist/Ziel + Verweise TODOS/IMPORT | [x] 2026-12-02 | 🟢 |
-| **BI2** | CRM-Upload: Dateien/ZIP → Entwürfe (Kern wiederverwenden) | [~] BI2a–b ✅ | 🟡🔴 |
+| **BI2** | CRM-Upload: Dateien/ZIP → Entwürfe (Kern wiederverwenden) | [~] BI2a–c ✅ | 🟡🔴 |
 | **BI3** | Review-Liste Import-Entwürfe (Status, Lücken, Öffnen) | [ ] | 🟡🔴 |
 | **BI4** | Vorschlagsqualität: E-Rechnung / Text / OCR → Felder härten + Fixtures | [ ] | 🟡🔴 |
 | **BI5** | Kontakt-Match-Vorschlag (ohne Auto-Anlage) | [ ] | 🟡🔴 |
@@ -130,14 +130,16 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 |----|---------|-------|--------|
 | BI2a | Spec-Notiz: erlaubte Endungen (wie Install), ZIP, Batch-Größe, Speicherort, Rechte (Buchhaltung) | 🟢 | [x] 2026-12-02 |
 | BI2b | Service/Kern: Datei → `createDraft` + `attachFromPath` (gemeinsam nutzbar Install + CRM); Herkunftsmarker z. B. `crm_import` | 🟡 | [x] 2026-12-02 |
-| BI2c | UI unter Buchhaltung → Belege: Upload-Bereich Katalog-Klassen (`.dg-form` / `.dg-button`), kein Parallel-CSS | 🟡 | [ ] |
+| BI2c | UI unter Buchhaltung → Belege: Upload-Bereich Katalog-Klassen (`.dg-form` / `.dg-button`), kein Parallel-CSS | 🟡 | [x] 2026-12-02 |
 | BI2d | Dev-Smoke: 2 PDF/1 Bild → 3 Entwürfe mit Anhang · kurze Notiz | 🔴 | [ ] |
 
-**Prompt:** `Nur Mini-ID BI2c laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Upload-UI Belege. Kein OCR. Kein Auto-Buchen.`
+**Prompt:** `Nur Mini-ID BI2d laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Dev-Smoke Upload→Entwürfe. Kein OCR.`
 
 **Nicht:** OCR-Server, Kontakt anlegen, Buchung, ExtF.
 
 **BI2b-Notiz:** `src/Accounting/VoucherDraftImportService.php` · `importOneFromPath` / `importBatchFromDir` · CRM-Staging `storage/belege-import/{incoming,expanded,failed}` · ZIP-Expand flach · `source=crm_import` · Pending-Key `crm_voucher_import_pending` · API-Aktion-Name `crm_draft_import` (UI/Route = BI2c) · Selftest `bin/voucher-draft-import-bi2b-selftest.php`. Install-Umbau = **BI7a** (Kern ist vorbereitet, `InstallVoucherImporter` noch unverändert).
+
+**BI2c-Notiz:** Panel „Belege importieren“ in `views/modules/buchhaltung-belege.php` (`.dg-form` / `.dg-form-actions` / `.dg-button--primary`, nur `canEdit` + DB, nicht Dienstleistungen-Fokus) · Page-POST `crm_beleg_import` in `index.php` · API `POST /api/voucher?action=crm_draft_import` · `importCrmUploads` / `stageUploadedFiles`.
 
 #### BI2a — Spec (verbindlich für BI2b–d) ✅ 2026-12-02
 

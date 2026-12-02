@@ -31,6 +31,10 @@ final class VoucherApi
                 self::handleFileUpload();
                 return;
             }
+            if ($action === VoucherDraftImportService::API_ACTION) {
+                self::handleCrmDraftImport();
+                return;
+            }
 
             http_response_code(405);
             echo json_encode(['success' => false, 'message' => 'Unbekannte POST-Aktion.'], JSON_UNESCAPED_UNICODE);
@@ -292,6 +296,61 @@ final class VoucherApi
             'success' => true,
             'data' => ['items' => $out],
         ], JSON_UNESCAPED_UNICODE);
+    }
+
+    /**
+     * CRM-Massenupload: Dateien/ZIP → Beleg-Entwürfe mit Anhang (keine Buchung).
+     */
+    private static function handleCrmDraftImport(): void
+    {
+        $user = AuthService::user();
+        if ($user === null || !RoleResolver::canEdit($user)) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'message' => 'Keine Berechtigung.'], JSON_UNESCAPED_UNICODE);
+            return;
+        }
+
+        if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'message' => 'CSRF ungültig.'], JSON_UNESCAPED_UNICODE);
+            return;
+        }
+
+        if (!Database::isConfigured()) {
+            http_response_code(503);
+            echo json_encode(['success' => false, 'message' => 'Datenbank nicht verbunden.'], JSON_UNESCAPED_UNICODE);
+            return;
+        }
+
+        $files = $_FILES['beleg_files'] ?? null;
+        if (!is_array($files)) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => 'Keine Datei hochgeladen.'], JSON_UNESCAPED_UNICODE);
+            return;
+        }
+
+        try {
+            $result = VoucherDraftImportService::importCrmUploads($files, $user->id);
+            $ok = $result['imported'] > 0;
+            if (!$ok) {
+                http_response_code(400);
+            }
+            echo json_encode([
+                'success' => $ok,
+                'message' => $result['message'],
+                'data' => [
+                    'imported' => $result['imported'],
+                    'skipped' => $result['skipped'],
+                    'staged' => $result['staged'],
+                    'voucher_ids' => $result['voucher_ids'],
+                    'errors' => $result['errors'],
+                    'done' => $result['done'],
+                ],
+            ], JSON_UNESCAPED_UNICODE);
+        } catch (Throwable $e) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+        }
     }
 
     /**

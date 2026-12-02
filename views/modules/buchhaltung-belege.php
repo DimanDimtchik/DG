@@ -122,6 +122,40 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
     </div>
   <?php endif; ?>
 
+  <?php if ($canEdit && $dbConnected && !$isDienstleistungenFocus) : ?>
+    <div class="dg-stack dg-mb-4">
+      <section class="dg-panel" id="dg-belege-crm-import">
+        <h2>Belege importieren</h2>
+        <p class="dg-muted">
+          PDF, Bilder oder E-Rechnung (XML) — optional als ZIP. Pro Datei entsteht ein Entwurf mit Anhang.
+          Keine automatische Buchung; Kontakt und Beträge bitte danach prüfen.
+        </p>
+        <form class="dg-form" method="post" action="/app?page=buchhaltung-belege" enctype="multipart/form-data">
+          <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+          <input type="hidden" name="crm_beleg_import" value="1">
+          <div class="dg-form-grid">
+            <label class="dg-field">
+              <span>Dateien</span>
+              <input
+                type="file"
+                name="beleg_files[]"
+                accept="<?= View::escape(VoucherDraftImportService::acceptAttribute()) ?>"
+                multiple
+                required
+              >
+            </label>
+          </div>
+          <p class="dg-field-hint">
+            Erlaubt: PDF, JPG, PNG, WEBP, GIF, XML sowie ZIP (max. 40 Dateien je Upload, ZIP max. 100&nbsp;MB).
+          </p>
+          <div class="dg-form-actions">
+            <button type="submit" class="dg-button dg-button--primary">Entwürfe anlegen</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  <?php endif; ?>
+
   <form class="dg-buchhaltung-belege__filters dg-panel" method="get" action="/app" id="dg-belege-filter-form">
     <input type="hidden" name="page" value="buchhaltung-belege">
     <input type="hidden" name="section" value="<?= View::escape($section) ?>">

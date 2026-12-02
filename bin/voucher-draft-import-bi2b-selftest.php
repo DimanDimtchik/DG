@@ -32,6 +32,9 @@ $ok(VoucherDraftImportService::SOURCE_CRM === 'crm_import', 'source crm_import')
 $ok(VoucherDraftImportService::SOURCE_INSTALL === 'install_import', 'source install_import');
 $ok(VoucherDraftImportService::API_ACTION === 'crm_draft_import', 'API_ACTION crm_draft_import');
 $ok(VoucherDraftImportService::PENDING_KEY_CRM === 'crm_voucher_import_pending', 'Pending-Key getrennt von Install');
+$ok(method_exists('VoucherDraftImportService', 'stageUploadedFiles'), 'stageUploadedFiles');
+$ok(method_exists('VoucherDraftImportService', 'importCrmUploads'), 'importCrmUploads');
+$ok(method_exists('VoucherApi', 'handle'), 'VoucherApi handle');
 
 $exts = VoucherDraftImportService::allowedExtensions();
 $storageExts = VoucherFileStorage::allowedExtensions();

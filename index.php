@@ -5980,6 +5980,43 @@ switch ($path) {
             }
         }
 
+        // POST: CRM-Belege-Massenupload → Entwürfe (BI2c)
+        if (
+            $page === 'buchhaltung-belege'
+            && $_SERVER['REQUEST_METHOD'] === 'POST'
+            && isset($_POST['crm_beleg_import'])
+            && MenuRegistry::canAccess($user, 'buchhaltung-belege')
+        ) {
+            if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
+                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                header('Location: /app?page=buchhaltung-belege', true, 302);
+                exit;
+            }
+            if (!Database::isConfigured()) {
+                Flash::set('error', 'Datenbank nicht verbunden.');
+                header('Location: /app?page=buchhaltung-belege', true, 302);
+                exit;
+            }
+            $files = $_FILES['beleg_files'] ?? null;
+            if (!is_array($files)) {
+                Flash::set('error', 'Keine Datei hochgeladen.');
+                header('Location: /app?page=buchhaltung-belege', true, 302);
+                exit;
+            }
+            try {
+                $result = VoucherDraftImportService::importCrmUploads($files, $user->id);
+                if ($result['imported'] > 0) {
+                    Flash::set('success', $result['message']);
+                } else {
+                    Flash::set('error', $result['message']);
+                }
+            } catch (Throwable $e) {
+                Flash::set('error', $e->getMessage());
+            }
+            header('Location: /app?page=buchhaltung-belege&section=action&status=drafts', true, 302);
+            exit;
+        }
+
         // GET: Beleg-Datei anzeigen / herunterladen
         if (
             $page === 'buchhaltung-beleg-form'
