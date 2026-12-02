@@ -86,7 +86,7 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 | **BI2** | CRM-Upload: Dateien/ZIP → Entwürfe (Kern wiederverwenden) | [x] BI2a–d ✅ 2026-12-02 | 🟡🔴 |
 | **BI3** | Review-Liste Import-Entwürfe (Status, Lücken, Öffnen) | [x] BI3a–c ✅ 2026-12-02 | 🟡🔴 |
 | **BI4** | Vorschlagsqualität: E-Rechnung / Text / OCR → Felder härten + Fixtures | [x] BI4a–c ✅ 2026-12-02 | 🟡🔴 |
-| **BI5** | Kontakt-Match-Vorschlag (ohne Auto-Anlage) | [~] BI5a ✅ | 🟡🔴 |
+| **BI5** | Kontakt-Match-Vorschlag (ohne Auto-Anlage) | [x] BI5a–c ✅ 2026-12-02 | 🟡🔴 |
 | **BI6** | Konto-/Steuer-Hinweis (nur Vorschlag, SKR-Instanz) | [x] BI6a–b ✅ 2026-12-02 | 🟡 |
 | **BI7** | Install-Pfad an CRM-Kern anbinden + Hinweistexte | [ ] | 🟡🟢 |
 | **BI8** | Gate: strukturierter CSV/Excel-Belegimport (Lexoffice/sevDesk) | [ ] | 🟢 → später 🟡 |
@@ -296,10 +296,14 @@ Keine neue CRM-Rolle. Kein Tenant-/Firmen-Hardcode.
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | BI5a | Spec: Match-Reihenfolge USt-IdNr. → exakter Name → Lieferantennummer; bei Mehrdeutigkeit Liste, kein Auto-Pick | 🟢 | [x] 2026-12-02 |
-| BI5b | API/Service: Vorschläge lesen (nur IDs/Namen), UI-Auswahl am Entwurf | 🟡 | [ ] |
-| BI5c | Smoke: bekannter Lieferant wird vorgeschlagen; unbekannter → Hinweis „Kontakt wählen/anlegen“ ohne Auto-Create | 🔴 | [ ] |
+| BI5b | API/Service: Vorschläge lesen (nur IDs/Namen), UI-Auswahl am Entwurf | 🟡 | [x] 2026-12-02 |
+| BI5c | Smoke: bekannter Lieferant wird vorgeschlagen; unbekannter → Hinweis „Kontakt wählen/anlegen“ ohne Auto-Create | 🔴 | [x] 2026-12-02 |
 
-**Prompt:** `Nur Mini-ID BI5b laut docs/BELEGE-IMPORT-REST-PLAN.md. Match-Vorschlag ohne Kontakt-Create.`
+**Prompt:** `Nur Mini-ID BI6a laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Spec. Kein Code.`
+
+**BI5b-Notiz:** `VoucherContactMatchService` (Normierung + Stufen-Match, kein Write) · GET `/api/voucher?action=contact_match` · UI Belegformular „Kontaktvorschlag prüfen“ + Liste · nach OCR/XML-Übernahme via `dgVoucherContactMatch` · Selftest `bin/voucher-contact-match-bi5b-selftest.php`. `contact_id` erst nach Klick; kein Kontakt-Create.
+
+**BI5c-Smoke-Notiz (ganz-om.de, 2026-12-02):** CLI `php bin/voucher-contact-match-bi5c-smoke.php` — Smoke-Lieferant id **2060** (`DE116481691` / LiefNr `BI5C-FB7D9B`) → Vorschlag über USt, Name und Lieferantennummer ✅ · unbekannte Werte → leere Liste + Hinweis `Kein passender Kontakt — bitte wählen oder später anlegen.` · Kontaktzahl unverändert (kein Auto-Create) · Entwurf id **52** behält `contact_id=NULL` nach Match · Cleanup-After entfernt Entwurf + Smoke-Kontakt. Cleanup: `php bin/voucher-contact-match-bi5c-smoke.php --cleanup`.
 
 **Nicht:** Dubletten-Merge historischer Kontakte, Import Sonstiges (eigener Plan).
 
@@ -554,8 +558,8 @@ Nur Spezifikation — Code/API/UI = **BI6b**. Kein Konto anlegen, keine Hauptbuc
 - [x] CRM: mehrere Dateien → Entwürfe mit Anhang (BI2d Dev 2026-12-02, IDs 47–49)  
 - [x] Review-Liste zeigt Lücken; nach Pflege aktualisiert (BI3c Dev 2026-12-02, IDs 57–59)  
 - [x] E-Rechnung oder Text-PDF füllt Vorschläge (BI4c Fixture-Selftest 2026-12-02); Übernahme nur per UI-Bestätigung  
+- [x] Kontakt-Match ohne Auto-Anlage (BI5c Dev 2026-12-02)  
 
-- [ ] Kontakt-Match ohne Auto-Anlage  
 - [ ] Install-Import nutzt denselben Kern  
 - [~] Keine Auto-Buchung; Guards/Selftests grün (BI4c Selftest ✅; weitere Guards = BI10a)  
 - [ ] Kein Tenant-Hardcode; UI laut Katalog  

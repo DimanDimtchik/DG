@@ -55,6 +55,11 @@ final class VoucherApi
                 return;
             }
 
+            if ($action === VoucherContactMatchService::API_ACTION) {
+                self::handleContactMatch();
+                return;
+            }
+
             if ($action === 'account') {
                 self::handleAccountLookup();
                 return;
@@ -93,7 +98,8 @@ final class VoucherApi
             http_response_code(400);
             echo json_encode([
                 'success' => false,
-                'message' => 'Parameter action erforderlich (contacts, account, account_search, invoice_number_preview, article_search, gift_voucher_search, ledger_preview, account_tax_suggest).',
+                'message' => 'Parameter action erforderlich (contacts, contact_match, account, account_search, invoice_number_preview, article_search, gift_voucher_search, ledger_preview, account_tax_suggest).',
+
             ], JSON_UNESCAPED_UNICODE);
         } catch (Throwable $e) {
             http_response_code(500);
@@ -102,6 +108,49 @@ final class VoucherApi
                 'message' => $e->getMessage(),
             ], JSON_UNESCAPED_UNICODE);
         }
+    }
+
+    /**
+     * BI5b — Kontakt-Match-Vorschläge (nur lesen, kein contact_id-Write).
+     * @return void
+     */
+    private static function handleContactMatch(): void
+    {
+        if (!Database::isConfigured()) {
+            echo json_encode([
+                'success' => true,
+                'data' => [
+                    'items' => [],
+                    'match_key' => null,
+                    'ambiguous' => false,
+                    'hint' => VoucherContactMatchService::HINT_EMPTY,
+                ],
+            ], JSON_UNESCAPED_UNICODE);
+            return;
+        }
+
+        $vatId = trim((string) ($_GET['vat_id'] ?? ''));
+        $name = trim((string) ($_GET['name'] ?? ''));
+        $supplierNumber = trim((string) ($_GET['supplier_number'] ?? ''));
+        $voucherId = (int) ($_GET['voucher_id'] ?? 0);
+
+        if ($voucherId > 0 && $name === '') {
+            $voucher = VoucherRepository::findById($voucherId);
+            if (is_array($voucher)) {
+                $name = trim((string) ($voucher['supplier_name'] ?? ''));
+            }
+        }
+
+        $result = VoucherContactMatchService::suggestFromDatabase([
+            'vat_id' => $vatId,
+            'name' => $name,
+            'supplier_number' => $supplierNumber,
+        ]);
+
+        echo json_encode([
+            'success' => true,
+            'data' => $result,
+        ], JSON_UNESCAPED_UNICODE);
     }
 
     /**
