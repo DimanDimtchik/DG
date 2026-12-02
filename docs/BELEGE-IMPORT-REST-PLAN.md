@@ -90,7 +90,7 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 | **BI6** | Konto-/Steuer-Hinweis (nur Vorschlag, SKR-Instanz) | [x] BI6a–b ✅ 2026-12-02 | 🟡 |
 | **BI7** | Install-Pfad an CRM-Kern anbinden + Hinweistexte | [x] BI7a–b ✅ 2026-12-02 | 🟡🟢 |
 | **BI8** | Gate: strukturierter CSV/Excel-Belegimport (Lexoffice/sevDesk) | [~] BI8a ✅ | 🟢 → später 🟡 |
-| **BI9** | Gate: DATEV EXTF Buchungsstapel | [ ] | 🟢 → später 🔴 |
+| **BI9** | Gate: DATEV EXTF Buchungsstapel | [~] BI9a ✅ | 🟢 → später 🔴 |
 | **BI10** | Selftest-Suite + Dev-Smoke-Notiz + Haken Docs | [x] BI10a–c ✅ 2026-12-02 | 🟢🟡🔴 |
 
 **Reihenfolge:** BI0 ✅ → BI1 ✅ → **BI2** → BI3 → BI4 → BI5 → BI6 → BI7 → BI10.  
@@ -680,10 +680,117 @@ Fehlt jede Status-Spalte: **nicht** raten — ganze Datei nur nach ausdrücklich
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| BI9a | Spec-only: warum Assistent heute nein ([`IMPORT-FORMATE.md`](IMPORT-FORMATE.md)); eigener Buchungs-Import-Pfad | 🟢 | [ ] |
-| BI9b+ | Parser/Import **nur nach Auftrag** | 🔴 | gesperrt |
+| BI9a | Spec-only: warum Assistent heute nein ([`IMPORT-FORMATE.md`](IMPORT-FORMATE.md)); eigener Buchungs-Import-Pfad | 🟢 | [x] 2026-12-02 |
+| BI9b | Parser: EXTF-Header + Zeilen → internes Buchungsmodell (nur lesen/Preview) | 🔴 | gesperrt |
+| BI9c | UI Preview + Abgleich Berater/Mandant/SKR; keine stillen Writes | 🟡 | gesperrt |
+| BI9d | Übernahme nur nach Bestätigung → manueller Buchungs-/Import-Pfad (kein Auto-Journal) | 🔴 | gesperrt |
+| BI9e | Synthetische Fixture + Selftest; lokaler Smoke mit Arbeits-PC-Datei (Mensch) | 🔴 | gesperrt |
 
-**Nicht starten** ohne ausdrücklichen Chat-Befehl „BI9“.
+**Prompt BI9a:** `Nur Mini-ID BI9a laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Spec warum kein Assistent + eigener Buchungs-Pfad. Kein Parser-Code.`
+
+**Implementierung (BI9b+)** erst nach ausdrücklichem Chat-Befehl „BI9b“ (o. Ä.).
+
+#### BI9a — Spec (verbindlich für BI9b–e) ✅ 2026-12-02
+
+Nur Spezifikation — **kein** Parser, kein UI-Code, keine Produktiv-EXTF in Git. Anker: [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md) „Bewusst nicht im Installationsassistenten“ · Export-Ist: `DatevExtfExporter`.
+
+##### Warum der Install-/Datenimport-Assistent EXTF **heute nein** sagt
+
+Laut [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md):
+
+| Quelle | Warum nicht im Assistenten | Alternative (dort) |
+|--------|----------------------------|--------------------|
+| DATEV EXTF Buchungsstapel | Eigenes Format, **Buchhaltungslogik** | „Phase 2 Beleg-Import“ → hier Gate **BI9** |
+
+Konkret für DG (GoBD / Steuerberater / Prüfer):
+
+| Risiko im Assistenten „Datei hochladen, fertig“ | Folge |
+|--------------------------------------------------|--------|
+| EXTF = bereits **gebuchte** Soll/Haben-Zeilen (Konto, Gegenkonto, BU-Schlüssel), keine Beleg-Oberfläche | Falscher UX-Pfad neben Kontakt-/Artikel-CSV |
+| Stilles Einspielen → Journal ohne menschliche Prüfung | GoBD: keine nachvollziehbare Freigabe, Doppelbuchungsgefahr |
+| Berater-/Mandantennummer, Wirtschaftsjahr, SKR müssen zur **Instanz** passen | Falscher Mandant = falsche Bücher |
+| Belegbilder fehlen oft in der Stapel-Datei | Kette Beleg↔Buchung bricht |
+| Kunde ohne FiBu-Kenntnis erkennt Format/Fehler nicht | Support-Fall, Datenkorruption |
+
+**Deshalb:** EXTF bleibt **außerhalb** des Install-Assistenten und außerhalb des Welle-1-Beleg-PDF/CSV-OPOS-Pfads (BI2–BI8). Eigener, klar beschrifteter **Buchungs-Import** (CRM Buchhaltung), nur nach Auftrag BI9b+.
+
+##### Abgrenzung zu bestehenden DATEV-Bausteinen
+
+| Baustein | Richtung | Ort | BI9? |
+|----------|----------|-----|------|
+| `DatevExtfExporter` Format **700/21** Buchungsstapel | **Export** Journal → EXTF | Steuerberater-Export / Paket | nein (Ist ✅) |
+| `DatevStammdatenExporter` Konten/Personen | Export | wie oben | nein |
+| `DatevBelegExportService` ZIP | Export | wie oben | nein |
+| Install-Preset `SOURCE_DATEV` | Import **Kontakte** (CSV-Aliasse) | Install | nein — kein Buchungsstapel |
+| Welle 1 Belege PDF/XML | Import → **Entwurf** | Buchhaltung Belege | nein |
+| BI8 Lexoffice/sevDesk OPOS-CSV | Import → **Entwurf** offene Posten | Gate BI8 | nein |
+| **BI9 EXTF Buchungsstapel** | Import → **Buchungszeilen-Preview** (später Übernahme) | eigener Pfad | **ja** |
+
+##### Fachziel: eigener Buchungs-Import-Pfad
+
+| Regel | Vorgabe |
+|-------|---------|
+| Einstieg | CRM **Buchhaltung** (z. B. unter Steuerberater-Export / Journal-nahe Seite) — **nicht** Install-Wizard, **nicht** „Belege importieren“-PDF-Panel |
+| Datei | DATEV EXTF Buchungsstapel (typisch CSV; Kopfkennung `EXTF` … `Buchungsstapel`) |
+| Erste Stufe | Nur **lesen + Preview** (BI9b/c) — Zeilen zählen, Summen Soll/Haben, Warnungen |
+| Schreiben | Erst BI9d nach **expliziter** Nutzerbestätigung; Default = keine Journal-Buchung |
+| Zielmodell (BI9d, festzulegen) | Bevorzugt: Übernahme in einen **prüfbaren Import-Stapel** / manuelle Buchungsvorschau, die erst nach Freigabe ins Journal geht — **nicht** still `Ledger` füllen wie ein fertiger Export-Rückweg |
+| Beleg-Entwurf | EXTF erzeugt **keine** Welle-1-Beleg-Entwürfe 1:1 (andere Semantik). Optional später Verknüpfung Belegfeld↔`invoice_number` nur als Hinweis |
+| Kontakt-Anlage | **nein** aus EXTF |
+| Konten anlegen | **nein** — Konto/Gegenkonto müssen im **Instanz-SKR** existieren; sonst Zeile = Fehler/Hinweis |
+| Tenant-Hardcode | verboten |
+| Produktiv-EXTF | nie ins Git; Fixture synthetisch (BI9e) |
+
+##### Format-Ist (Export als Spiegel für Import-Spec)
+
+`DatevExtfExporter` schreibt u. a.:
+
+1. Meta-Zeile: `EXTF`, `700`, `21`, `Buchungsstapel`, …, Berater-Nr., Mandanten-Nr., Firma, `EUR`
+2. Spaltenköpfe (Auszug): Umsatz · Soll/Haben · WKZ · Konto · Gegenkonto · BU-Schlüssel · Belegdatum · Belegfeld 1/2 · Buchungstext
+3. Datenzeilen: Betrag DE-Format, `S`/`H`, Kontonummern, Kurzdatum
+
+**Import (BI9b)** muss spiegelbildlich:
+
+| Prüfung | Regel |
+|---------|--------|
+| Header | `EXTF` + Kennung Buchungsstapel (700/21 o. Ä.) — sonst ablehnen mit klarer Meldung („Kein DATEV-Buchungsstapel“) |
+| Berater/Mandant | mit `DatevExportSettings` der Instanz vergleichen — Abweichung = harte Warnung; Übernahme nur nach Bestätigung „trotzdem“ |
+| Währung | nur EUR in v1 |
+| Konto / Gegenkonto | müssen in Instanz-SKR suchbar/existieren |
+| BU-Schlüssel / Steuerschlüssel | nur übernehmen wenn Instanz sie kennt; sonst Hinweis, kein stilles Mapping-Raten |
+| Leere/0-Beträge | überspringen |
+| Duplikate | gleicher Stapel erneut → erkennen (Hash Dateiname+Zeilen oder Belegfeld+Datum+Betrag+Konten); kein Doppel-Import ohne Warnung |
+
+##### GoBD / Prüfbarkeit
+
+| Regel | Vorgabe |
+|-------|---------|
+| Nachvollziehbarkeit | Protokoll: Dateiname, Importzeit, User, Anzahl Zeilen, übernommen/abgelehnt |
+| Kein Auto-Journal | Assistenten-Prinzip „hochladen, fertig“ gilt **nicht** für EXTF |
+| Belegkette | Wenn nur Stapel ohne PDF: Endnutzer-Hinweis „Belege ggf. separat ablegen“ |
+| Endnutzer-Texte | ohne Plan-Codes (`BI9`); Formulierungen wie „DATEV-Buchungsstapel prüfen“ |
+| Rolle Steuerberater | Import oft Kanzlei-Übergabe **rückwärts** (Altdaten) — nur mit bewusstem Stichtag/Konzept, analog Lexoffice §4 (keine blinde Historie) |
+
+##### Abgrenzung „was BI9 nicht ist“
+
+- Kein Ersatz für Welle-1-Belegscan/E-Rechnung  
+- Kein Lexoffice-OPOS-CSV (BI8)  
+- Kein Lohn-DATEV (`TimePayrollDatevExporter` ist Export)  
+- Kein Live-ELSTER  
+- Kein stiller Full-History-Import aller Jahre ohne Stichtag-Entscheidung (Org)
+
+##### Abnahme BI9a
+
+| Prüfung | Ergebnis |
+|---------|----------|
+| Warum Assistent nein — aus IMPORT-FORMATE + GoBD-Gründen | ✅ |
+| Eigener Buchungs-Pfad vs. Beleg-Entwurf / BI8 dokumentiert | ✅ |
+| Export-Ist (`DatevExtfExporter`) als Format-Spiegel genannt | ✅ |
+| Preview-first, kein Auto-Journal; SKR/Berater-Abgleich | ✅ |
+| BI9b–e gesperrt skizziert | ✅ |
+| Kein Feature-Code in diesem Chat | ✅ |
+
+**Nicht:** Parser (BI9b), UI (BI9c), Journal-Write (BI9d), Fixture/Smoke (BI9e), BI8-Implementierung.
 
 ---
 
