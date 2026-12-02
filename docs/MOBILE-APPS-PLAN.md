@@ -3,7 +3,7 @@
 > Agent-Regel: Pro Chat **eine** ID (`m0a` …). Spec nur dieser Abschnitt + genannte Dateien.  
 > Kein Deploy außer „deploy“. Flutter erst nach **M0c**. Kalender (M1) und Mitarbeiter (M2) nicht mischen.
 
-Stand: **2026-09-22** — M0 API + M1/M2 Backend + Flutter-Skelette (`apps/kalender`, `apps/mitarbeiter`).
+Stand: **2026-12-02** — M0 API + M1/M2 Backend + Flutter-Skelette (`apps/kalender`, `apps/mitarbeiter`) · **M1e** Umbuchen-UI.
 
 ---
 
@@ -59,12 +59,13 @@ Token-TTL: **30 Tage**; Logout revokiert. Refresh = neues Token, altes invalid.
 
 ## Serie M1 — Kalender (Kunden)
 
-| ID | Inhalt |
-|----|--------|
+| ID | Inhalt | Status |
+|----|--------|--------|
 | M1a | API Buchung | ✅ |
 | M1b | Flutter Shell | ✅ Skelett |
 | M1c | UI Buchen / Meine Termine | ✅ Skelett |
-| M1d | Push (später) | |
+| M1d | Push (später) | [ ] |
+| M1e | Flutter: Umbuchen gegen `…/bookings/{id}/reschedule` + Unit-Tests URL/Slot-Format | ✅ 2026-12-02 |
 
 ### Kunden-API (nur eigener Kontakt / eigene E-Mail)
 

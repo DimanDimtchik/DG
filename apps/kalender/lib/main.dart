@@ -659,6 +659,40 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
+  Map<String, dynamic> _articleForBooking(Map<String, dynamic> b) {
+    final articleId = int.tryParse('${b['article_id']}') ?? 0;
+    for (final raw in _articles) {
+      if (raw is! Map) continue;
+      final a = Map<String, dynamic>.from(raw);
+      if ((int.tryParse('${a['id']}') ?? 0) == articleId) {
+        return a;
+      }
+    }
+    return {
+      'id': articleId,
+      'title': articleId > 0 ? 'Leistung #$articleId' : 'Termin',
+      'duration_minutes': '',
+      'price_label': '',
+    };
+  }
+
+  Future<void> _openReschedule(Map<String, dynamic> b) async {
+    final changed = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => BookSlotPage(
+          client: widget.client,
+          article: _articleForBooking(b),
+          existingBooking: b,
+        ),
+      ),
+    );
+    if (!mounted) return;
+    if (changed == true) {
+      await _reload();
+      setState(() => _tab = 0);
+    }
+  }
+
   bool _isCancellable(Map<String, dynamic> b) {
     final status = '${b['status'] ?? ''}'.toLowerCase();
     if (status.contains('storn') || status.contains('cancel')) return false;
@@ -807,22 +841,31 @@ class _HomePageState extends State<HomePage> {
                 ),
                 if (canCancel) ...[
                   const SizedBox(height: 14),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: TextButton.icon(
-                      onPressed: (_cancellingId != null) ? null : () => _cancelBooking(b),
-                      icon: cancelling
-                          ? const SizedBox(
-                              width: 16,
-                              height: 16,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Icon(Icons.event_busy_rounded, size: 18),
-                      label: Text(cancelling ? 'Storniere …' : 'Stornieren'),
-                      style: TextButton.styleFrom(
-                        foregroundColor: const Color(0xFFB91C1C),
+                  Wrap(
+                    alignment: WrapAlignment.end,
+                    spacing: 4,
+                    children: [
+                      TextButton.icon(
+                        onPressed: (_cancellingId != null) ? null : () => _openReschedule(b),
+                        icon: const Icon(Icons.edit_calendar_rounded, size: 18),
+                        label: const Text('Umbuchen'),
+                        style: TextButton.styleFrom(foregroundColor: _brandTealDark),
                       ),
-                    ),
+                      TextButton.icon(
+                        onPressed: (_cancellingId != null) ? null : () => _cancelBooking(b),
+                        icon: cancelling
+                            ? const SizedBox(
+                                width: 16,
+                                height: 16,
+                                child: CircularProgressIndicator(strokeWidth: 2),
+                              )
+                            : const Icon(Icons.event_busy_rounded, size: 18),
+                        label: Text(cancelling ? 'Storniere …' : 'Stornieren'),
+                        style: TextButton.styleFrom(
+                          foregroundColor: const Color(0xFFB91C1C),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ],
@@ -979,10 +1022,19 @@ class _StatusChip extends StatelessWidget {
 
 /// Terminwahl: Datum + Slot wählen, erst nach Bestätigung buchen.
 class BookSlotPage extends StatefulWidget {
-  const BookSlotPage({super.key, required this.client, required this.article});
+  const BookSlotPage({
+    super.key,
+    required this.client,
+    required this.article,
+    this.existingBooking,
+  });
 
   final ApiClient client;
   final Map<String, dynamic> article;
+  /// Wenn gesetzt: Umbuchen statt Neu-Buchung (`…/reschedule`).
+  final Map<String, dynamic>? existingBooking;
+
+  bool get isReschedule => existingBooking != null;
 
   @override
   State<BookSlotPage> createState() => _BookSlotPageState();
@@ -1007,6 +1059,12 @@ class _BookSlotPageState extends State<BookSlotPage> {
     return d is Map<String, dynamic> ? d : null;
   }
 
+  String? get _employeeIdParam {
+    final fromBooking = widget.existingBooking?['employee_id'];
+    final id = int.tryParse('$fromBooking') ?? 0;
+    return id > 0 ? '$id' : null;
+  }
+
   Future<void> _loadSlots() async {
     setState(() {
       _loadingSlots = true;
@@ -1014,10 +1072,13 @@ class _BookSlotPageState extends State<BookSlotPage> {
       _slots = [];
     });
     try {
-      final res = await widget.client.get('/api/mobile/customer/slots', {
+      final q = <String, String>{
         'article_id': '${widget.article['id']}',
         'date': ymd(_selectedDay),
-      });
+      };
+      final emp = _employeeIdParam;
+      if (emp != null) q['employee_id'] = emp;
+      final res = await widget.client.get('/api/mobile/customer/slots', q);
       if (!mounted) return;
       if (res['ok'] != true) {
         setState(() {
@@ -1043,10 +1104,11 @@ class _BookSlotPageState extends State<BookSlotPage> {
   Future<void> _confirmAndBook(String slot) async {
     if (_bookingBusy) return;
     final title = '${widget.article['title']}';
+    final reschedule = widget.isReschedule;
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Termin verbindlich buchen?'),
+        title: Text(reschedule ? 'Termin umbuchen?' : 'Termin verbindlich buchen?'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1056,7 +1118,9 @@ class _BookSlotPageState extends State<BookSlotPage> {
             Text(formatSlotFull(slot)),
             const SizedBox(height: 14),
             Text(
-              'Erst nach „Jetzt buchen“ wird der Termin angelegt.',
+              reschedule
+                  ? 'Der bisherige Termin wird auf die neue Uhrzeit verschoben.'
+                  : 'Erst nach „Jetzt buchen“ wird der Termin angelegt.',
               style: TextStyle(color: Colors.grey.shade700, height: 1.35),
             ),
           ],
@@ -1066,7 +1130,7 @@ class _BookSlotPageState extends State<BookSlotPage> {
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
-            child: const Text('Jetzt buchen'),
+            child: Text(reschedule ? 'Umbuchen' : 'Jetzt buchen'),
           ),
         ],
       ),
@@ -1075,20 +1139,40 @@ class _BookSlotPageState extends State<BookSlotPage> {
 
     setState(() => _bookingBusy = true);
     try {
-      final book = await widget.client.post('/api/mobile/customer/bookings', {
-        'article_id': widget.article['id'],
-        'slot_datetime': slot,
-      });
+      final Map<String, dynamic> book;
+      if (reschedule) {
+        final id = int.tryParse('${widget.existingBooking!['id']}') ?? 0;
+        final body = <String, dynamic>{'slot_datetime': slot};
+        final emp = int.tryParse('${widget.existingBooking!['employee_id']}') ?? 0;
+        if (emp > 0) body['employee_id'] = emp;
+        book = await widget.client.post('/api/mobile/customer/bookings/$id/reschedule', body);
+      } else {
+        book = await widget.client.post('/api/mobile/customer/bookings', {
+          'article_id': widget.article['id'],
+          'slot_datetime': slot,
+        });
+      }
       if (!mounted) return;
       if (book['ok'] == true) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Termin gebucht: ${formatSlotFull(slot)}')),
+          SnackBar(
+            content: Text(
+              reschedule
+                  ? 'Termin umgebucht: ${formatSlotFull(slot)}'
+                  : 'Termin gebucht: ${formatSlotFull(slot)}',
+            ),
+          ),
         );
         Navigator.of(context).pop(true);
         return;
       }
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text((book['error'] ?? 'Buchung fehlgeschlagen').toString())),
+        SnackBar(
+          content: Text(
+            (book['error'] ?? (reschedule ? 'Umbuchen fehlgeschlagen' : 'Buchung fehlgeschlagen'))
+                .toString(),
+          ),
+        ),
       );
     } catch (e) {
       if (!mounted) return;
@@ -1103,11 +1187,15 @@ class _BookSlotPageState extends State<BookSlotPage> {
     final days = List.generate(14, (i) => DateTime.now().add(Duration(days: i)));
     final articleTitle = '${widget.article['title']}';
     final price = '${widget.article['price_label'] ?? ''}'.trim();
-    final subtitle =
-        '${widget.article['duration_minutes']} Min.${price.isNotEmpty ? '  ·  $price' : ''}';
+    final duration = '${widget.article['duration_minutes']}'.trim();
+    final subtitle = [
+      if (duration.isNotEmpty && duration != 'null') '$duration Min.',
+      if (price.isNotEmpty) price,
+      if (widget.isReschedule) 'Umbuchen',
+    ].join('  ·  ');
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Zeit wählen')),
+      appBar: AppBar(title: Text(widget.isReschedule ? 'Neuen Termin wählen' : 'Zeit wählen')),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
