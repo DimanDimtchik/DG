@@ -91,7 +91,7 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 | **BI7** | Install-Pfad an CRM-Kern anbinden + Hinweistexte | [ ] | 🟡🟢 |
 | **BI8** | Gate: strukturierter CSV/Excel-Belegimport (Lexoffice/sevDesk) | [ ] | 🟢 → später 🟡 |
 | **BI9** | Gate: DATEV EXTF Buchungsstapel | [ ] | 🟢 → später 🔴 |
-| **BI10** | Selftest-Suite + Dev-Smoke-Notiz + Haken Docs | [ ] | 🟢🟡🔴 |
+| **BI10** | Selftest-Suite + Dev-Smoke-Notiz + Haken Docs | [~] BI10a ✅ | 🟢🟡🔴 |
 
 **Reihenfolge:** BI0 ✅ → BI1 ✅ → **BI2** → BI3 → BI4 → BI5 → BI6 → BI7 → BI10.  
 **BI8/BI9** erst nach BI3 (Review) und ausdrücklichem Auftrag — nicht parallel zur Welle 1.
@@ -533,11 +533,24 @@ Nur Spezifikation — Code/API/UI = **BI6b**. Kein Konto anlegen, keine Hauptbuc
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| BI10a | Selftests grün (`bin/…` falls angelegt) + UI-Spacing-Guard wenn Views geändert | 🟡 | [ ] |
+| BI10a | Selftests grün (`bin/…` falls angelegt) + UI-Spacing-Guard wenn Views geändert | 🟡 | [x] 2026-12-02 |
 | BI10b | Dev-Smoke-Notiz (Upload → Review → OCR/XML → Kontakt → Speichern Entwurf) | 🔴 | [ ] |
 | BI10c | Haken in diesem Plan + `IMPORT-BELEGE-TODO.md` + `TODOS.md`; `buchhaltung-todo.html` §6 Status anpassen | 🟢 | [ ] |
 
 **Prompt:** `Nur Mini-ID BI10c laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Doc-Haken. Kein Feature-Code.`
+
+**BI10a-Notiz (2026-12-02):** Alle angelegten Welle-1-Selftests Exit 0 · Guard Exit 0.
+
+| Lauf | Ergebnis |
+|------|----------|
+| `php bin/voucher-draft-import-bi2b-selftest.php` | ✅ |
+| `php bin/voucher-import-review-bi3a-selftest.php` | ✅ |
+| `php bin/voucher-account-tax-suggest-bi6b-selftest.php` | ✅ |
+| `php bin/ui-form-spacing-selftest.php` (Views BI2c/BI3a) | ✅ |
+
+Noch offen in Welle 1 (kein Blocker für BI10a): BI3b, BI4b–c, BI5b–c, BI7a–b — weitere Selftests erst wenn angelegt. BI10b/c folgen separat.
+
+**Nicht:** Dev-Smoke-Notiz (BI10b), Doc-Haken TODOS/IMPORT/buchhaltung-todo (BI10c), Feature-Code.
 
 ---
 
