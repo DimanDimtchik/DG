@@ -6,6 +6,7 @@ declare(strict_types=1);
  * Keine Buchung, kein Kontakt-Anlegen, kein OCR.
  *
  * BI2b — API-Aktion für BI2c: {@see self::API_ACTION}
+ * BI7a — Install-Entry: {@see InstallVoucherImporter} (Pending-Key Install getrennt).
  */
 final class VoucherDraftImportService
 {
@@ -18,6 +19,8 @@ final class VoucherDraftImportService
     public const MAX_ZIP_ENTRIES = 100;
 
     public const PENDING_KEY_CRM = 'crm_voucher_import_pending';
+    /** Nur Dokumentation — Schreibzugriff bleibt in InstallVoucherImporter. */
+    public const PENDING_KEY_INSTALL = 'install_voucher_import_pending';
 
     /** POST /api/voucher?action=… (UI in BI2c) */
     public const API_ACTION = 'crm_draft_import';

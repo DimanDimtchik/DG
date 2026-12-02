@@ -3,22 +3,23 @@ declare(strict_types=1);
 
 /**
  * Belege/Rechnungen beim Installationsimport:
- * legt Entwürfe an und hängt die Dateien an (OCR erfolgt später im Browser).
+ * Fortschritt/Pending-Settings bleiben install-spezifisch;
+ * Datei → Entwurf + Anhang läuft über {@see VoucherDraftImportService} (BI7a).
  */
 final class InstallVoucherImporter
 {
-    private const BATCH_SIZE = 8;
+    /** Settings-Key — nicht mit CRM-Pending vermischen. */
+    public const PENDING_KEY = VoucherDraftImportService::PENDING_KEY_INSTALL;
 
-    /** @var list<string> */
-    private const ALLOWED_EXT = ['pdf', 'jpg', 'jpeg', 'png', 'webp', 'gif', 'xml'];
+    private const STAGING_PATH_NOTE = 'storage/install-import/vouchers';
 
     /**
      * @return array{done: bool, progress: int, imported: int, skipped: int, errors: list<string>, message: string, next_offset?: int}
      */
     public static function importBatch(string $stagingDir, int $offset = -1): array
     {
-        $files = self::listImportFiles($stagingDir);
-        $pending = SettingsStore::get('install_voucher_import_pending', []);
+        $files = VoucherDraftImportService::listAllowedFiles($stagingDir);
+        $pending = SettingsStore::get(self::PENDING_KEY, []);
         if (!is_array($pending)) {
             $pending = [];
         }
@@ -69,36 +70,18 @@ final class InstallVoucherImporter
             ];
         }
 
-        $batch = array_slice($files, 0, self::BATCH_SIZE);
-        $imported = 0;
-        $skipped = 0;
-        $errors = [];
-        $voucherIds = [];
+        $batch = VoucherDraftImportService::importBatchFromDir(
+            $stagingDir,
+            VoucherDraftImportService::SOURCE_INSTALL,
+            null,
+            VoucherDraftImportService::BATCH_SIZE,
+            rtrim($stagingDir, '/\\') . '/failed'
+        );
 
-        foreach ($batch as $path) {
-            $name = basename($path);
-            try {
-                $voucherId = VoucherRepository::createDraft([
-                    'voucher_type' => 'expense',
-                    'supplier_name' => self::labelFromFilename($name),
-                    'description' => 'Import aus Installation: ' . $name,
-                    'notes' => "Belegdatei aus Installationsimport.\nDateiname: {$name}\nBitte Kontakt, Betrag und Konto ergänzen (OCR im Belegformular).",
-                ]);
-                VoucherFileStorage::attachFromPath($voucherId, $path, $name, null, 'install_import');
-                $voucherIds[] = $voucherId;
-                @unlink($path);
-                $imported++;
-            } catch (Throwable $e) {
-                $skipped++;
-                $errors[] = $name . ': ' . $e->getMessage();
-                // Fehlerhafte Datei beiseite legen, damit der Batch nicht hängen bleibt
-                $failedDir = rtrim($stagingDir, '/\\') . '/failed';
-                if (!is_dir($failedDir)) {
-                    @mkdir($failedDir, 0755, true);
-                }
-                @rename($path, $failedDir . '/' . $name);
-            }
-        }
+        $imported = (int) ($batch['imported'] ?? 0);
+        $skipped = (int) ($batch['skipped'] ?? 0);
+        $errors = is_array($batch['errors'] ?? null) ? $batch['errors'] : [];
+        $voucherIds = array_map('intval', is_array($batch['voucher_ids'] ?? null) ? $batch['voucher_ids'] : []);
 
         $processed = $alreadyProcessed + $imported + $skipped;
         $allIds = array_values(array_unique(array_merge(
@@ -110,7 +93,7 @@ final class InstallVoucherImporter
             $errors
         );
 
-        $stillRemaining = count(self::listImportFiles($stagingDir));
+        $stillRemaining = count(VoucherDraftImportService::listAllowedFiles($stagingDir));
         $done = $stillRemaining === 0;
         $progress = $total > 0 ? (int) min(100, round(($processed / $total) * 100)) : 100;
 
@@ -139,42 +122,6 @@ final class InstallVoucherImporter
     }
 
     /**
-     * @return list<string>
-     */
-    private static function listImportFiles(string $dir): array
-    {
-        if (!is_dir($dir)) {
-            return [];
-        }
-
-        $files = [];
-        $iterator = new DirectoryIterator($dir);
-        foreach ($iterator as $file) {
-            if ($file->isDot() || !$file->isFile()) {
-                continue;
-            }
-            $ext = strtolower($file->getExtension());
-            if (!in_array($ext, self::ALLOWED_EXT, true)) {
-                continue;
-            }
-            $files[] = $file->getPathname();
-        }
-
-        sort($files, SORT_STRING);
-
-        return $files;
-    }
-
-    private static function labelFromFilename(string $name): string
-    {
-        $base = pathinfo($name, PATHINFO_FILENAME);
-        $base = preg_replace('/[_\-]+/', ' ', $base) ?? $base;
-        $base = trim($base);
-
-        return $base !== '' ? mb_substr($base, 0, 191) : 'Import (offen)';
-    }
-
-    /**
      * @param list<int> $voucherIds
      * @param list<string> $errors
      */
@@ -186,9 +133,9 @@ final class InstallVoucherImporter
         string $status,
         string $note
     ): void {
-        SettingsStore::set('install_voucher_import_pending', [
+        SettingsStore::set(self::PENDING_KEY, [
             'staged_at' => date('c'),
-            'path' => 'storage/install-import/vouchers',
+            'path' => self::STAGING_PATH_NOTE,
             'status' => $status,
             'file_count' => $fileCount,
             'processed' => $processed,
