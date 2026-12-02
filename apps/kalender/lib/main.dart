@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:http/http.dart' as http;
@@ -54,6 +56,55 @@ String formatDayChip(DateTime d) {
 
 String ymd(DateTime d) =>
     '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+/// M1d — stabile Geräte-ID für Push-Registrierung (FCM-Token folgt, wenn Instanz FCM aktiviert).
+Future<String> ensurePushDeviceId() async {
+  final p = await SharedPreferences.getInstance();
+  var id = (p.getString('push_device_id') ?? '').trim();
+  if (id.length >= 16) return id;
+  final rnd = Random.secure();
+  final bytes = List<int>.generate(24, (_) => rnd.nextInt(256));
+  id = base64UrlEncode(bytes).replaceAll('=', '');
+  await p.setString('push_device_id', id);
+  return id;
+}
+
+String pushPlatformLabel() {
+  if (kIsWeb) return 'web';
+  return switch (defaultTargetPlatform) {
+    TargetPlatform.android => 'android',
+    TargetPlatform.iOS => 'ios',
+    TargetPlatform.windows => 'windows',
+    TargetPlatform.macOS => 'macos',
+    TargetPlatform.linux => 'linux',
+    _ => 'other',
+  };
+}
+
+Future<void> registerPushDevice(ApiClient client) async {
+  final p = await SharedPreferences.getInstance();
+  if (p.getBool('push_enabled') == false) return;
+  final token = await ensurePushDeviceId();
+  try {
+    await client.post('/api/mobile/customer/push/register', {
+      'app_id': 'kalender',
+      'platform': pushPlatformLabel(),
+      'token': token,
+    });
+    await p.setBool('push_enabled', true);
+  } catch (_) {
+    // Buchung bleibt nutzbar, auch wenn Push-Registrierung scheitert.
+  }
+}
+
+Future<void> unregisterPushDevice(ApiClient client) async {
+  final p = await SharedPreferences.getInstance();
+  final token = (p.getString('push_device_id') ?? '').trim();
+  if (token.isEmpty) return;
+  try {
+    await client.post('/api/mobile/customer/push/unregister', {'token': token});
+  } catch (_) {}
+}
 
 ThemeData buildKalenderTheme() {
   final scheme = ColorScheme.fromSeed(
@@ -356,10 +407,12 @@ class _BootstrapPageState extends State<BootstrapPage> {
     _url.text = saved;
     setState(() => _loading = false);
     if (saved.isNotEmpty && _token != null && _token!.isNotEmpty) {
+      final homeClient = ApiClient(saved, token: _token);
+      await registerPushDevice(homeClient);
       if (!mounted) return;
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
-          builder: (_) => HomePage(client: ApiClient(saved, token: _token)),
+          builder: (_) => HomePage(client: homeClient),
         ),
       );
     }
@@ -478,10 +531,12 @@ class _LoginPageState extends State<LoginPage> {
       final p = await SharedPreferences.getInstance();
       await p.setString('base_url', client.baseUrl);
       await p.setString('token', token);
+      final homeClient = ApiClient(client.baseUrl, token: token);
+      await registerPushDevice(homeClient);
       if (!mounted) return;
       Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute(
-          builder: (_) => HomePage(client: ApiClient(client.baseUrl, token: token)),
+          builder: (_) => HomePage(client: homeClient),
         ),
         (_) => false,
       );
@@ -589,11 +644,19 @@ class _HomePageState extends State<HomePage> {
   String? _catalogError;
   bool _loading = true;
   int? _cancellingId;
+  bool _pushEnabled = true;
 
   @override
   void initState() {
     super.initState();
+    _loadPushPref();
     _reload();
+  }
+
+  Future<void> _loadPushPref() async {
+    final p = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() => _pushEnabled = p.getBool('push_enabled') ?? true);
   }
 
   Map<String, dynamic>? _dataMap(Map<String, dynamic> res) {
@@ -634,6 +697,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _logout() async {
+    await unregisterPushDevice(widget.client);
     try {
       await widget.client.post('/api/mobile/auth/logout', {});
     } catch (_) {}
@@ -644,6 +708,27 @@ class _HomePageState extends State<HomePage> {
       MaterialPageRoute(builder: (_) => const BootstrapPage()),
       (_) => false,
     );
+  }
+
+  Future<void> _togglePush(bool enabled) async {
+    final p = await SharedPreferences.getInstance();
+    if (enabled) {
+      await p.setBool('push_enabled', true);
+      await registerPushDevice(widget.client);
+      if (!mounted) return;
+      setState(() => _pushEnabled = true);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Benachrichtigungen aktiviert.')),
+      );
+    } else {
+      await unregisterPushDevice(widget.client);
+      await p.setBool('push_enabled', false);
+      if (!mounted) return;
+      setState(() => _pushEnabled = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Benachrichtigungen aus.')),
+      );
+    }
   }
 
   Future<void> _openBooking(Map<String, dynamic> a) async {
@@ -962,6 +1047,11 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         title: Text(_tab == 0 ? 'Meine Termine' : 'Termin buchen'),
         actions: [
+          IconButton(
+            onPressed: _loading ? null : () => _togglePush(!_pushEnabled),
+            icon: Icon(_pushEnabled ? Icons.notifications_active_rounded : Icons.notifications_off_outlined),
+            tooltip: _pushEnabled ? 'Benachrichtigungen aus' : 'Benachrichtigungen an',
+          ),
           IconButton(
             onPressed: _loading ? null : _reload,
             icon: const Icon(Icons.refresh_rounded),

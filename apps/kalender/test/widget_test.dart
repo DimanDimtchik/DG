@@ -40,4 +40,9 @@ void main() {
       expect(ymd(DateTime(2026, 3, 5)), '2026-03-05');
     });
   });
+
+  test('pushPlatformLabel liefert bekannten Wert', () {
+    const allowed = {'android', 'ios', 'web', 'windows', 'macos', 'linux', 'other'};
+    expect(allowed.contains(pushPlatformLabel()), isTrue);
+  });
 }
