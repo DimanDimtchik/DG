@@ -15,7 +15,8 @@ Beim Installationsimport (Schritt „Datenimport“) werden Belegdateien (PDF, J
 7. **BI2d:** Dev-Smoke `ganz-om.de` 2026-12-02 — 2 PDF + 1 PNG → Entwürfe **47/48/49** mit Anhang `crm_import` (`bin/voucher-draft-import-bi2d-smoke.php`)
 8. **BI3a:** Review-Liste „Importierte Entwürfe prüfen“ unter Buchhaltung → Belege — Lücken Kontakt/Betrag/Datum/Datei + Filter `import_gap`
 9. **BI3b:** Aktionen Geprüft / Ausblenden / Wieder anzeigen (Migration 170, ohne Buchung) + Filter `import_review`
-10. **BI4a:** Fixtures `docs/testdata/import-fixtures/belege/` (XRechnung-XML, Text-PDF-Beschreibung, Scan-Notiz + Soll-Felder); Härte = BI4b
+10. **BI3c:** Dev-Smoke `ganz-om.de` 2026-12-02 — Lücken → Ausfüllen verschwindet; Geprüft/Ausblenden (`bin/voucher-import-review-bi3c-smoke.php`, IDs 57–59)
+11. **BI4a:** Fixtures `docs/testdata/import-fixtures/belege/` (XRechnung-XML, Text-PDF-Beschreibung, Scan-Notiz + Soll-Felder); Härte = BI4b
 
 OCR bleibt **clientseitig** (`assets/js/buchhaltung-import.mjs` / Tesseract) — beim Öffnen eines Entwurfs kann die angehängte Datei ausgewertet und das Formular vervollständigt werden.
 
@@ -35,5 +36,6 @@ OCR bleibt **clientseitig** (`assets/js/buchhaltung-import.mjs` / Tesseract) —
 - `bin/voucher-draft-import-bi2b-selftest.php`
 - `bin/voucher-import-review-bi3a-selftest.php`
 - `bin/voucher-import-review-bi3b-selftest.php`
+- `bin/voucher-import-review-bi3c-smoke.php`
 - `assets/js/buchhaltung-import.mjs`
 - Plan: [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md)
