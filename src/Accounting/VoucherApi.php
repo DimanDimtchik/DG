@@ -85,10 +85,15 @@ final class VoucherApi
                 return;
             }
 
+            if ($action === VoucherAccountTaxSuggestService::API_ACTION) {
+                self::handleAccountTaxSuggest();
+                return;
+            }
+
             http_response_code(400);
             echo json_encode([
                 'success' => false,
-                'message' => 'Parameter action erforderlich (contacts, account, account_search, invoice_number_preview, article_search, gift_voucher_search, ledger_preview).',
+                'message' => 'Parameter action erforderlich (contacts, account, account_search, invoice_number_preview, article_search, gift_voucher_search, ledger_preview, account_tax_suggest).',
             ], JSON_UNESCAPED_UNICODE);
         } catch (Throwable $e) {
             http_response_code(500);
@@ -229,6 +234,26 @@ final class VoucherApi
         echo json_encode([
             'success' => true,
             'data' => ['items' => $items],
+        ], JSON_UNESCAPED_UNICODE);
+    }
+
+    /**
+     * BI6b — Konto-/Steuer-Hinweis (nur lesen, kein Write).
+     */
+    private static function handleAccountTaxSuggest(): void
+    {
+        $voucherType = self::voucherTypeFromRequest((string) ($_GET['voucher_type'] ?? ''));
+        $voucherId = (int) ($_GET['voucher_id'] ?? 0);
+        $taxRaw = $_GET['tax_rate'] ?? null;
+        if (is_string($taxRaw) && trim($taxRaw) === '') {
+            $taxRaw = null;
+        }
+
+        $data = VoucherAccountTaxSuggestService::suggestForRequest($voucherType, $taxRaw, $voucherId);
+
+        echo json_encode([
+            'success' => true,
+            'data' => $data,
         ], JSON_UNESCAPED_UNICODE);
     }
 

@@ -87,7 +87,7 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 | **BI3** | Review-Liste Import-Entwürfe (Status, Lücken, Öffnen) | [~] BI3a ✅ | 🟡🔴 |
 | **BI4** | Vorschlagsqualität: E-Rechnung / Text / OCR → Felder härten + Fixtures | [~] BI4a ✅ | 🟡🔴 |
 | **BI5** | Kontakt-Match-Vorschlag (ohne Auto-Anlage) | [~] BI5a ✅ | 🟡🔴 |
-| **BI6** | Konto-/Steuer-Hinweis (nur Vorschlag, SKR-Instanz) | [~] BI6a ✅ | 🟡 |
+| **BI6** | Konto-/Steuer-Hinweis (nur Vorschlag, SKR-Instanz) | [x] BI6a–b ✅ 2026-12-02 | 🟡 |
 | **BI7** | Install-Pfad an CRM-Kern anbinden + Hinweistexte | [ ] | 🟡🟢 |
 | **BI8** | Gate: strukturierter CSV/Excel-Belegimport (Lexoffice/sevDesk) | [ ] | 🟢 → später 🟡 |
 | **BI9** | Gate: DATEV EXTF Buchungsstapel | [ ] | 🟢 → später 🔴 |
@@ -381,11 +381,13 @@ Wenn alle Stufen 0 Treffer oder alle Eingaben leer: **leere Vorschlagsliste** + 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | BI6a | Spec: nur **Hinweis**/Vorauswahl aus vorhandenen Kontohinweisen/SKR; keine neuen Konten anlegen | 🟢 | [x] 2026-12-02 |
-| BI6b | Optional Vorauswahl Aufwandskonto / Steuersatz am Entwurf wenn Vorschlag eindeutig; sonst leer + Hinweis | 🟡 | [ ] |
+| BI6b | Optional Vorauswahl Aufwandskonto / Steuersatz am Entwurf wenn Vorschlag eindeutig; sonst leer + Hinweis | 🟡 | [x] 2026-12-02 |
 
 **Prompt:** `Nur Mini-ID BI6b laut docs/BELEGE-IMPORT-REST-PLAN.md. Vorauswahl nur wenn eindeutig; sonst leer + Hinweis. Kein Konto anlegen. Keine Buchung.`
 
 **Nicht:** Automatische Hauptbuch-Buchung · neue Konten im SKR anlegen · DATEV-EXTF.
+
+**BI6b-Notiz:** `VoucherAccountTaxSuggestService` · API `GET /api/voucher?action=account_tax_suggest` · UI in `buchhaltung-import.mjs` (Hinweis + Vorauswahl nur bei eindeutigem Konto/Satz, leere Zeile nicht überschreiben) · kein DB-Write, keine Konto-Anlage · Selftest `bin/voucher-account-tax-suggest-bi6b-selftest.php`.
 
 #### BI6a — Spec (verbindlich für BI6b) ✅ 2026-12-02
 
@@ -475,6 +477,19 @@ Nur Spezifikation — Code/API/UI = **BI6b**. Kein Konto anlegen, keine Hauptbuc
 | Kein Code in diesem Chat | ✅ |
 
 **Nicht:** Service/API/UI (BI6b), Install-Umbau (BI7), CSV/EXTF (BI8/BI9), Kontakt-Match (BI5b).
+
+#### BI6b — Umsetzung ✅ 2026-12-02
+
+| Prüfung | Ergebnis |
+|---------|----------|
+| Service schreibt `account_number` / `tax_rate` nicht; keine Konto-Anlage; keine Buchung | ✅ |
+| Steuersatz nur {0,7,19}; Fallback 19 nicht als Erkenntnis | ✅ |
+| Einnahme: `revenue_default` wenn Konto vorhanden/suchbar; Aufwand: nur bei genau 1 tax-Treffer | ✅ |
+| Mehrdeutig = Kandidaten/leer, kein Auto-Pick | ✅ |
+| API `account_tax_suggest` + UI-Hinweis/Vorauswahl bei Übernehmen | ✅ |
+| Selftest `bin/voucher-account-tax-suggest-bi6b-selftest.php` | ✅ |
+
+**Nicht:** Install-Umbau (BI7), CSV/EXTF (BI8/BI9), Kontakt-Match (BI5b).
 
 ---
 

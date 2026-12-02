@@ -1398,6 +1398,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
             </tbody>
           </table>
         </div>
+        <p class="dg-field-hint" id="dg-voucher-account-tax-hint" hidden></p>
         <p class="dg-field-hint" id="dg-voucher-booking-sum-hint">Summe Buchungszeilen: <strong id="dg-voucher-booking-sum">0,00</strong> €</p>
       </div>
     </section>
