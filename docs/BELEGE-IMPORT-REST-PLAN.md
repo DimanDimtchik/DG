@@ -561,7 +561,7 @@ Noch offen in Welle 1 (kein Blocker für BI10a): BI3b, BI4b–c, BI5b–c, BI7a�
 - [ ] E-Rechnung oder Text-PDF füllt Vorschläge; Übernahme nur bestätigt  
 - [ ] Kontakt-Match ohne Auto-Anlage  
 - [ ] Install-Import nutzt denselben Kern  
-- [ ] Keine Auto-Buchung; Guards/Selftests grün  
+- [x] Keine Auto-Buchung; Guards/Selftests grün (BI10a 2026-12-02)  
 - [ ] Kein Tenant-Hardcode; UI laut Katalog  
 
 ---
