@@ -13,6 +13,7 @@ Beim Installationsimport (Schritt „Datenimport“) werden Belegdateien (PDF, J
 5. API `POST /api/voucher?action=file_upload` für Sofort-Upload im Belegformular
 6. **BI2c:** CRM-Massenupload unter Buchhaltung → Belege (`beleg_files[]`, optional ZIP) → Entwürfe; API `POST /api/voucher?action=crm_draft_import`
 7. **BI2d:** Dev-Smoke `ganz-om.de` 2026-12-02 — 2 PDF + 1 PNG → Entwürfe **47/48/49** mit Anhang `crm_import` (`bin/voucher-draft-import-bi2d-smoke.php`)
+8. **BI3a:** Review-Liste „Importierte Entwürfe prüfen“ unter Buchhaltung → Belege — Lücken Kontakt/Betrag/Datum/Datei + Filter `import_gap`
 
 OCR bleibt **clientseitig** (`assets/js/buchhaltung-import.mjs` / Tesseract) — beim Öffnen eines Entwurfs kann die angehängte Datei ausgewertet und das Formular vervollständigt werden.
 
@@ -26,6 +27,9 @@ OCR bleibt **clientseitig** (`assets/js/buchhaltung-import.mjs` / Tesseract) —
 - `src/Accounting/VoucherRepository.php` (`createDraft`)
 - `src/Accounting/VoucherFileStorage.php` (`attachFromPath`)
 - `src/Accounting/VoucherDraftImportService.php` — gemeinsamer Kern (**BI2b**): Datei → Entwurf + Anhang; CRM-Staging/ZIP; Install-Anbindung = BI7a
+- `src/Accounting/VoucherImportReviewService.php` — Review-Query + Lücken (**BI3a**)
+- `views/partials/belege-import-review.php` — Review-Liste UI
 - `bin/voucher-draft-import-bi2b-selftest.php`
+- `bin/voucher-import-review-bi3a-selftest.php`
 - `assets/js/buchhaltung-import.mjs`
 - Plan: [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md)

@@ -8944,6 +8944,22 @@ switch ($path) {
             $voucherFileCounts = VoucherFileStorage::countsForVouchers(
                 array_map(static fn (array $v): int => (int) ($v['id'] ?? 0), $voucherList['items'] ?? [])
             );
+            $voucherImportReview = $belegeFocus === VoucherBelegeBoard::FOCUS_DIENSTLEISTUNGEN
+                ? [
+                    'items' => [],
+                    'total' => 0,
+                    'gap_filter' => VoucherImportReviewService::GAP_ANY,
+                    'gap_counts' => [
+                        'any' => 0,
+                        'contact' => 0,
+                        'amount' => 0,
+                        'date' => 0,
+                        'file' => 0,
+                    ],
+                ]
+                : VoucherImportReviewService::listImportDrafts([
+                    'gap' => (string) ($_GET[VoucherImportReviewService::FILTER_PARAM] ?? VoucherImportReviewService::GAP_ANY),
+                ]);
             $voucherTypeFilter = '';
             $voucherDocumentKindFilter = '';
             $voucherDocumentStatusFilter = '';
@@ -12640,6 +12656,18 @@ switch ($path) {
         $voucherPeriod = $voucherPeriod ?? AccountingPeriodFilter::fromRequest(['year' => $voucherYear]);
         $voucherDraftCount = $voucherDraftCount ?? 0;
         $voucherImportPending = $voucherImportPending ?? [];
+        $voucherImportReview = $voucherImportReview ?? [
+            'items' => [],
+            'total' => 0,
+            'gap_filter' => VoucherImportReviewService::GAP_ANY,
+            'gap_counts' => [
+                'any' => 0,
+                'contact' => 0,
+                'amount' => 0,
+                'date' => 0,
+                'file' => 0,
+            ],
+        ];
         $voucherId = $voucherId ?? null;
         $transfersPrepared = $transfersPrepared ?? [];
         $transfersExecuted = $transfersExecuted ?? [];
@@ -13219,6 +13247,7 @@ switch ($path) {
             'voucherDocumentStatusFilter',
             'voucherDraftCount',
             'voucherImportPending',
+            'voucherImportReview',
             'voucherYears',
             'voucherFileCounts',
             'voucherId',

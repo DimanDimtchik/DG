@@ -7,6 +7,12 @@
  * @var AccountingPeriodFilter $voucherPeriod
  * @var int $voucherDraftCount
  * @var array<string, mixed> $voucherImportPending
+ * @var array{
+ *   items?: list<array<string, mixed>>,
+ *   total?: int,
+ *   gap_filter?: string,
+ *   gap_counts?: array{any?: int, contact?: int, amount?: int, date?: int, file?: int}
+ * } $voucherImportReview
  * @var list<int> $voucherYears
  * @var array<int, int> $voucherFileCounts
  * @var bool $dbConnected
@@ -118,6 +124,8 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
         aus dem Installationsimport
       <?php endif; ?>
       — bitte Kontakt, Betrag und Konto ergänzen.
+      <a href="#dg-belege-import-review">Importierte Entwürfe prüfen</a>
+      ·
       <a href="<?= View::escape($boardUrl(['section' => VoucherBelegeBoard::SECTION_ACTION, 'status' => 'drafts', 'page' => 1])) ?>">Entwürfe im Handlungsbedarf</a>
     </div>
   <?php endif; ?>
@@ -155,6 +163,14 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
       </section>
     </div>
   <?php endif; ?>
+
+  <?php
+    View::partial('partials/belege-import-review', [
+        'voucherImportReview' => $voucherImportReview ?? null,
+        'dbConnected' => $dbConnected,
+        'isDienstleistungenFocus' => $isDienstleistungenFocus,
+    ]);
+  ?>
 
   <form class="dg-buchhaltung-belege__filters dg-panel" method="get" action="/app" id="dg-belege-filter-form">
     <input type="hidden" name="page" value="buchhaltung-belege">
