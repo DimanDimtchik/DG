@@ -1,0 +1,174 @@
+import 'dart:async';
+
+import 'package:app_links/app_links.dart';
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'api_client.dart';
+import 'format_de.dart';
+import 'login_page.dart';
+import 'main.dart' show ShellPage;
+
+class BootstrapPage extends StatefulWidget {
+  const BootstrapPage({super.key});
+  @override
+  State<BootstrapPage> createState() => _BootstrapPageState();
+}
+
+class _BootstrapPageState extends State<BootstrapPage> {
+  final _url = TextEditingController();
+  bool _loading = true;
+  StreamSubscription<Uri>? _linkSub;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+    _listenDeepLinks();
+  }
+
+  @override
+  void dispose() {
+    _linkSub?.cancel();
+    _url.dispose();
+    super.dispose();
+  }
+
+  Future<void> _listenDeepLinks() async {
+    final appLinks = AppLinks();
+    try {
+      final initial = await appLinks.getInitialLink();
+      if (initial != null) {
+        await _applyDeepLink(initial);
+      }
+    } catch (_) {}
+    _linkSub = appLinks.uriLinkStream.listen((uri) {
+      _applyDeepLink(uri);
+    });
+  }
+
+  Future<void> _applyDeepLink(Uri uri) async {
+    if (uri.scheme != 'dg-mitarbeiter') return;
+    final baseRaw = uri.queryParameters['base'] ?? '';
+    if (baseRaw.isEmpty) return;
+    try {
+      final normalized = normalizeBaseUrl(baseRaw);
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('base_url', normalized);
+      if (!mounted) return;
+      setState(() => _url.text = normalized);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('CRM verbunden: $normalized')),
+      );
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => LoginPage(baseUrl: normalized)),
+      );
+    } catch (_) {}
+  }
+
+  Future<void> _load() async {
+    final p = await SharedPreferences.getInstance();
+    var saved = p.getString('base_url') ?? '';
+    final token = p.getString('token');
+    if (saved.isNotEmpty) {
+      try {
+        saved = normalizeBaseUrl(saved);
+        await p.setString('base_url', saved);
+      } catch (_) {
+        saved = '';
+        await p.remove('base_url');
+      }
+    }
+    _url.text = saved;
+    setState(() => _loading = false);
+    if (saved.isNotEmpty && token != null && token.isNotEmpty) {
+      if (!mounted) return;
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (_) => ShellPage(client: ApiClient(saved, token: token)),
+        ),
+      );
+    } else if (saved.isNotEmpty) {
+      if (!mounted) return;
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => LoginPage(baseUrl: saved)),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_loading) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    return Scaffold(
+      appBar: AppBar(title: const Text('DG Mitarbeiter — Setup')),
+      body: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(24),
+                child: Image.asset(
+                  'assets/branding/app_icon.png',
+                  width: 112,
+                  height: 112,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              'Mitarbeiter-App',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Stempel · Schichten · Abwesenheiten · Akte · Unterschrift',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+            ),
+            const SizedBox(height: 24),
+            TextField(
+              controller: _url,
+              decoration: const InputDecoration(
+                labelText: 'CRM-Adresse',
+                hintText: 'https://dg.ganz-om.de',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: () async {
+                try {
+                  final normalized = normalizeBaseUrl(_url.text);
+                  final p = await SharedPreferences.getInstance();
+                  await p.setString('base_url', normalized);
+                  if (!context.mounted) return;
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => LoginPage(baseUrl: normalized)),
+                  );
+                } catch (e) {
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        e.toString().replaceFirst('Invalid argument(s): ', ''),
+                      ),
+                    ),
+                  );
+                }
+              },
+              child: const Text('Weiter'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
