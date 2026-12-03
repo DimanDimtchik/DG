@@ -72,7 +72,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | Schema 078 + LDAP-Client + UI + Readiness | ✅ Phase 1 |
 | `ldap.local.php` live auf Instanz | ❌ |
 | php-ldap auf GEX45 | ✅ LP3a (`php8.5-ldap`, `php -m` → `ldap`) |
-| Verzeichnisdienst (LDAP/LDAPS) von GEX45 | ✅ LP3b — OpenLDAP loopback; **STARTTLS** primary (`:389`, `simple_bind=128`); LDAPS `:636` optional |
+| Verzeichnisdienst (LDAP/LDAPS) von GEX45 | ✅ LP3b — **OpenLDAP** loopback + STARTTLS; FreeIPA-Server auf Ubuntu 26.04 **nicht** in apt |
 | Hybrid-Smoke | ❌ |
 | WordPress-Anbindung | ❌ bewusst gestrichen |
 
@@ -147,6 +147,8 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 **Ops-Nachweis LP3a (ohne Secrets):** Auf GEX45 fehlte die Extension → `sudo apt-get install -y php8.5-ldap` → `php -m | grep ldap` → `ldap`; `extension_loaded('ldap')=1`; Ini unter `cli`/`fpm` `conf.d/20-ldap.ini`. CRM-Auth-Modus unverändert; keine `ldap.local.php` committed.
 
 **Ops-Nachweis LP3b (ohne Secrets):** Auftrag OpenLDAP → auf GEX45 `slapd` + `ldap-utils` (`2.6.10+dfsg-1ubuntu5`). `base_dn=dc=gex45,dc=local`. Loopback: `ldap://127.0.0.1:389/` · `ldaps://127.0.0.1:636/` · `ldapi:///`. Self-signed `/etc/ldap/tls/`. **STARTTLS primary:** `olcSecurity: simple_bind=128` (Plain-Admin-Bind → Confidentiality required; nach `ldap_start_tls` Admin-Bind OK) · `olcLocalSSF: 256` (ldapi). Nachweis: `-ZZ` → `namingContexts: dc=gex45,dc=local`; PHP `php_starttls_admin=1` / `php_plain_admin=0`. UFW ohne öffentliche 389/636. Admin-PW nur `/root/dg-ldap-ops/` (nicht Git). **LP4-Hinweis:** `host=127.0.0.1` `port=389` `use_tls=true` `use_ssl=false` (wie `LdapAuthenticator`). Keine live-`ldap.local.php`; kein CRM-Modus-Wechsel.
+
+**FreeIPA-Check (Auftrag, ohne Secrets):** Auf GEX45 **Ubuntu 26.04** gibt es **kein** `freeipa-server`-Paket (`apt-cache policy` → Candidate none). Nur `freeipa-client` 4.13.1-1. Externes IPA (`idm`/`ipa` DNS) :389/:636 refused. **Kein** FreeIPA-Client-Join ohne Server; OpenLDAP+STARTTLS bleibt das LP3b-Verzeichnis. FreeIPA-Server bräuchte eigenen Host (typ. RHEL/CentOS-Stream) oder expliziten Container-Auftrag.
 
 **Prompt LP3a:**  
 `Nur Mini-ID LP3a laut docs/LDAP-PHASE2-REST-PLAN.md. Nur Ops-Nachweis php-ldap auf GEX45. Kein CRM-Modus-Wechsel. Keine Secrets in Git.`
