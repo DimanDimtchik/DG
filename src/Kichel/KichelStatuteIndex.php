@@ -203,10 +203,20 @@ final class KichelStatuteIndex
                 $tokens[] = '§' . mb_strtolower((string) $num, 'UTF-8');
             }
         }
-        foreach (['ustg', 'estg', 'ao', 'hgb'] as $law) {
+        foreach (['ustg', 'estg', 'ao', 'hgb', 'milog', 'milov5', 'sgb4', 'sgb5'] as $law) {
             if (preg_match('/\b' . $law . '\b/iu', $query)) {
                 $tokens[] = $law;
             }
+        }
+        // MiLoV / SGB römisch (Tokenizer liefert oft nur „milov“/„sgb“)
+        if (preg_match('/\bmilov\s*\d*\b/iu', $query)) {
+            $tokens[] = 'milov5';
+        }
+        if (preg_match('/\bsgb\s*iv\b|\bsgb[\s_]*4\b/iu', $query)) {
+            $tokens[] = 'sgb4';
+        }
+        if (preg_match('/\bsgb\s*v\b(?!\w)|\bsgb[\s_]*5\b/iu', $query)) {
+            $tokens[] = 'sgb5';
         }
         $tokens = array_values(array_unique($tokens));
 
@@ -317,6 +327,12 @@ final class KichelStatuteIndex
             'abgabenordnung' => 'ao',
             'hgb' => 'hgb',
             'handelsgesetzbuch' => 'hgb',
+            // MS3b — MiLoG / MiLoV / SGB
+            'milog' => 'milog',
+            'milov5' => 'milov5',
+            'milov' => 'milov5',
+            'sgb4' => 'sgb4',
+            'sgb5' => 'sgb5',
         ];
         $out = [];
         foreach ($tokens as $t) {

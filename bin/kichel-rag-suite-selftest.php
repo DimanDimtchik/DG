@@ -20,6 +20,7 @@ $scripts = [
     'kichel-gii-import-selftest.php',
     'kichel-statute-index-selftest.php',
     'kichel-statute-retriever-selftest.php',
+    'kichel-milog-sgb-selftest.php', // MS3c — MiLoG/MiLoV/SGB IV–V
     'kichel-gii-update-selftest.php',
     'kichel-rii-import-selftest.php',
     'kichel-disclaimer-selftest.php',

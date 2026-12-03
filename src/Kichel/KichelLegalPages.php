@@ -70,7 +70,8 @@ final class KichelLegalPages
             if (in_array($token, ['pflichtseite', 'pflichtseiten', 'impressum', 'datenschutz', 'agb', 'widerruf'], true)) {
                 return true;
             }
-            if (str_contains($token, 'pflicht')) {
+            // Nur Pflichtseiten — nicht Meldepflicht / Versicherungspflicht (SGB/MiLo-Fragen).
+            if ($token === 'pflicht' || str_starts_with($token, 'pflichtseite')) {
                 return true;
             }
         }
