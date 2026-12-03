@@ -74,7 +74,7 @@ Nach **KL0–5** (AO/UStG/EStG/HGB + BFH-Pilot) fehlen Mindestlohn- und Sozialve
 | ID | Inhalt | Stufe | Status |
 |----|--------|-------|--------|
 | **MS0** | Plan + TODOS-Haken (diese Datei) | 🟢 | [x] 2026-12-03 |
-| **MS1** | Quellenentscheid: Slugs, MiLoV-Wechsel, Abgrenzung Beitragssätze/Tarife | 🟢 | [ ] |
+| **MS1** | Quellenentscheid: Slugs, MiLoV-Wechsel, Abgrenzung Beitragssätze/Tarife | 🟢 | [x] 2026-12-03 (**MS1a**) |
 | **MS2a** | Whitelist + Import-Pfad **MiLoG** (`milog`) | 🟡 | [ ] |
 | **MS2b** | Whitelist + Import **MiLoV** (aktuell `milov5`) + Hinweis Re-Point | 🟡 | [ ] |
 | **MS2c** | Whitelist + Import **SGB IV** (`sgb_4`) | 🟡 | [ ] |
@@ -85,43 +85,63 @@ Nach **KL0–5** (AO/UStG/EStG/HGB + BFH-Pilot) fehlen Mindestlohn- und Sozialve
 | **MS6** | Dev-Import `ganz-om.de` + Super-Kichel-/Protokoll-Smoke | 🔴 | [ ] |
 | **MS7** | Abnahme / Docs-Haken (RAG-Training-Plan + TODOS) | 🟢 | [ ] |
 
-**Empfohlene Reihenfolge:** MS0 ✅ → MS1 → MS2a → MS2b → MS3 (MiLo-Teil) → MS2c → MS2d → MS3 (SGB) → MS4 → MS5 → MS6 → MS7.
+**Empfohlene Reihenfolge:** MS0 ✅ → MS1 ✅ → MS2a → MS2b → MS3 (MiLo-Teil) → MS2c → MS2d → MS3 (SGB) → MS4 → MS5 → MS6 → MS7.
 
 ---
 
-## MS1 — Quellenentscheid (Doc) 🟢
+## MS1 — Quellenentscheid (Doc) 🟢 ✅ 2026-12-03
 
-**Ziel:** Verbindliche Slugs und Grenzen — **kein Code**.
+**Ziel:** Verbindliche Slugs und Grenzen — **kein Code**.  
+**Auftrag:** Mini-ID **MS1a** (= gesamtes MS1; kein MS1b — analog KL1a nur TOC/Whitelist-Entscheidung, Code erst MS2*).
 
-### Festlegung (Arbeitsstand, in MS1 gegen TOC bestätigen)
+### Festlegung (TOC-bestätigt 2026-12-03)
 
-| Abbr (Whitelist-Key) | GII-Slug | title_needle (Arbeitswert) | xml.zip |
-|----------------------|----------|----------------------------|---------|
-| `MiLoG` | `milog` | Mindestlohn | `…/milog/xml.zip` |
-| `MiLoV5` | `milov5` | Mindestlohnanpassungsverordnung **oder** Höhe des Mindestlohns | `…/milov5/xml.zip` |
-| `SGB4` | `sgb_4` | Viertes Buch **oder** Gemeinsame Vorschriften für die Sozialversicherung | `…/sgb_4/xml.zip` |
-| `SGB5` | `sgb_5` | Fünftes Buch **oder** Gesetzliche Krankenversicherung | `…/sgb_5/xml.zip` |
+TOC-Quelle: [`gii-toc.xml`](https://www.gesetze-im-internet.de/gii-toc.xml) (Probe per Fetch; Slug + `<title>` exakt).
 
-TOC-Probe MS1: `gii-toc.xml` → genau diese Slugs; Needle so wählen, dass KL1-Titelcheck nicht flaky ist (wie AO/UStG).
+| Abbr (Whitelist-Key) | GII-Slug | TOC-Titel (Ist) | `title_needle` (verbindlich) | xml.zip |
+|----------------------|----------|-----------------|------------------------------|---------|
+| `MiLoG` | `milog` | Gesetz zur Regelung eines allgemeinen Mindestlohns | `allgemeinen Mindestlohns` | `https://www.gesetze-im-internet.de/milog/xml.zip` |
+| `MiLoV5` | `milov5` | Fünfte Verordnung zur Anpassung der Höhe des Mindestlohns | `Anpassung der Höhe des Mindestlohns` | `https://www.gesetze-im-internet.de/milov5/xml.zip` |
+| `SGB4` | `sgb_4` | Sozialgesetzbuch (SGB) Viertes Buch (IV) - Gemeinsame Vorschriften für die Sozialversicherung - (Artikel I des Gesetzes vom 23. Dezember 1976, BGBl. I S. 3845) | `Viertes Buch` | `https://www.gesetze-im-internet.de/sgb_4/xml.zip` |
+| `SGB5` | `sgb_5` | Sozialgesetzbuch (SGB) Fünftes Buch (V) - Gesetzliche Krankenversicherung - (Artikel 1 des Gesetzes v. 20. Dezember 1988, BGBl. I S. 2477) | `Fünftes Buch` | `https://www.gesetze-im-internet.de/sgb_5/xml.zip` |
+
+**Needle-Begründung (wie AO/UStG):** kurz, im TOC-Titel stabil, nicht flaky.
+
+- `MiLoG`: nicht nur `Mindestlohn` (viele Neben-VO/Melde-Vorschriften) — `allgemeinen Mindestlohns` trifft genau das Gesetz.
+- `MiLoV5`: `Anpassung der Höhe des Mindestlohns` bleibt bei `MiLoV6`/`MiLoV4`-Muster gültig (nur Ordinalzahl/Slug wechselt).
+- `SGB4` / `SGB5`: `Viertes Buch` / `Fünftes Buch` — parallel, eindeutig; Langtitel-Anhänge (Artikel/BGBl.) ignorieren.
+
+**CLI-Keys (Hinweis für MS2a):** `KichelGiiImporter::normalizeLawList` uppercased Keys — wie bei `UStG`/`EStG` Alias-Mapping für `MiLoG`/`MiLoV5`/`SGB4`/`SGB5` vorsehen (nicht `MILOG`).
+
+**Nicht in Whitelist (Welle 1):** `milov4` und ältere MiLoV; `milogmeldstellv` / `milomeldv` und sonstige MiLoG-Nebenverordnungen; SGB III/VI/VII/XI.
 
 ### MiLoV-Wechsel (verbindlich)
 
-- Der **Betrag** steht in der Anpassungs-VO (`MiLoV5`, später `MiLoV6` …), nicht dauerhaft nur in MiLoG § 1.
-- Bei neuer VO: Whitelist-Key/Slug in **MS2b-Nachfolger** umstellen + Dev `--apply` / `--force`; alten Slug aus Whitelist nehmen oder als historisch belassen (Entscheidung in MS1 Doc-Satz).
-- **Empfehlung MS1:** nur **aktuelle** VO in Whitelist; Vorgänger nicht indexieren (weniger Halluzinationsfläche „alter Satz“).
+- Der **aktuelle Euro-Betrag** steht in der Anpassungs-VO (`MiLoV5`, später `MiLoV6` …), nicht dauerhaft nur in MiLoG § 1 (dort Rahmen + Verweis auf VO).
+- **Nur die aktuelle VO** in der Whitelist; Vorgänger (`milov4` …) **nicht** indexieren — weniger Halluzinationsfläche „alter Satz“.
+- Bei neuer VO (**MS2b-Nachfolger**): Whitelist-Key + Slug tauschen (`MiLoV5`/`milov5` → `MiLoV6`/`milov6`), Needle kann bleiben; alten Key entfernen; Dev `--apply` / `--force`. Kein Parallel-Index zweier Betrags-VOs.
 
 ### Beitragssätze / Bemessungsgrenzen
 
 - SGB-Texte beschreiben **Verfahren und Rechtsgrundlagen**.
-- Konkrete %-Sätze und Jahres-Bemessungsgrenzen kommen oft aus **Bekanntmachungen / Verordnungen / Portalen** und ändern sich — **nicht** als feste Zahl in `tax-shorttexts` hardcoden.
-- MS4: Kurztext „Sätze ändern sich; im Lohn/HR-Stammdaten und bei der Krankenkasse/ Clearingstelle prüfen“ + Nav-Link CRM.
+- Konkrete %-Sätze und Jahres-Bemessungsgrenzen kommen oft aus **Bekanntmachungen / Verordnungen / Portalen** und ändern sich — **nicht** als feste Zahl in `tax-shorttexts` / `labor-shorttexts` hardcoden.
+- MS4: Kurztext „Sätze ändern sich; im Lohn/HR-Stammdaten und bei der Krankenkasse/Clearingstelle prüfen“ + Nav-Link CRM.
+
+### Explizite Grenzen Welle 1
+
+| Verboten in MS1–MS7 | Warum |
+|---------------------|--------|
+| Tarifverträge / Branchen-TV-Volltexte | Urheberrecht; kein Open-Data-Volltext |
+| Beitragssatz-% / Bemessungsgrenzen als Produktwahrheit | ändern sich; nicht hardcoden |
+| BSG-/Sozialgerichts-Urteile (RII) | separates Gate (KL5 = BFH) |
+| Code in MS1 | nur Doc/Entscheidung |
 
 ### Abnahme MS1
 
-- [ ] Tabelle Abbr/Slug/Needle + TOC-Stichprobe dokumentiert  
-- [ ] MiLoV-Re-Point-Regel schriftlich  
-- [ ] Explizit: keine Tarife, keine %-Hardcodes, kein BSG in Welle 1  
-- [ ] kein Code in MS1  
+- [x] Tabelle Abbr/Slug/Needle + TOC-Stichprobe dokumentiert (2026-12-03)  
+- [x] MiLoV-Re-Point-Regel schriftlich (nur aktuelle VO; Vorgänger raus)  
+- [x] Explizit: keine Tarife, keine %-Hardcodes, kein BSG in Welle 1  
+- [x] kein Code in MS1  
 
 **Nächste Mini-ID:** **MS2a**.
 
@@ -263,7 +283,7 @@ Protokoll: gemeinsame Seite `kichel-protokoll` (wie Widget).
 
 ```text
 KR9 ✅ · KL0–5 ✅ · KH0–3 ✅
-  → MS0 ✅ → MS1 → MS2a → MS2b → MS3…
+  → MS0 ✅ → MS1 ✅ → MS2a → MS2b → MS3…
        → MS2c → MS2d
        → MS4 → MS5 → MS6 → MS7
 ```
@@ -277,3 +297,4 @@ SKP/OpenHands bleibt getrennt. Ollama/Proxy (SKC) weiter Voraussetzung für Form
 | Datum | Inhalt |
 |-------|--------|
 | 2026-12-03 | **MS0 ✅** Erstfassung: MiLoG + MiLoV5 + SGB IV/V · Mini-IDs MS1–MS7 · Tarife/KT/KP außen vor |
+| 2026-12-03 | **MS1 ✅ (MS1a)** TOC-Probe: Slugs `milog`/`milov5`/`sgb_4`/`sgb_5` · Needles fest · nur aktuelle MiLoV · keine Tarife/%/BSG · kein Code |
