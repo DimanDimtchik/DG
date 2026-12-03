@@ -108,6 +108,7 @@ $staging = [
             'create_calendar' => false,
             'existing_id' => null,
             'payload' => [
+                'login' => 'vera.beide',
                 'display_name' => 'Vera BeideNr',
                 'contact_role' => 'dg_kunde',
                 'customer_number' => $vera['customer_number'],
@@ -122,6 +123,7 @@ $staging = [
             'create_calendar' => false,
             'existing_id' => null,
             'payload' => [
+                'login' => 'otto.fremd',
                 'display_name' => 'Otto FremdFormat',
                 'contact_role' => 'dg_kunde',
                 'customer_number' => $otto['customer_number'],
@@ -137,6 +139,7 @@ $staging = [
             'create_calendar' => false,
             'existing_id' => null,
             'payload' => [
+                'login' => 'paula.fehlt',
                 'display_name' => 'Paula FehltNr',
                 'contact_role' => 'dg_kunde',
                 'customer_number' => $paula['customer_number'],
@@ -151,6 +154,7 @@ $staging = [
             'create_calendar' => false,
             'existing_id' => null,
             'payload' => [
+                'login' => 'kurt.konflikt',
                 'display_name' => 'Kurt Konflikt',
                 'contact_role' => 'dg_kunde',
                 'customer_number' => $kurt['customer_number'],
@@ -165,6 +169,7 @@ $staging = [
             'create_calendar' => true,
             'existing_id' => null,
             'payload' => [
+                'login' => 'mara.ma',
                 'display_name' => 'Mara Mitarbeiter',
                 'contact_role' => 'dg_eigenmitarbeiter',
                 'customer_number' => $mara['customer_number'],
@@ -189,14 +194,22 @@ $remapRows = ContactImportSonstigesNumbers::remapReviewRows($staging);
 assertCi6(count($remapRows) === 1, 'CI3: eine Remap-Zeile (Otto)');
 assertCi6((int) $remapRows[0]['row'] === 3, 'Remap betrifft Otto Zeile 3');
 
-$accept = ContactImportSonstigesNumbers::applyRemapAccept($staging, [
-    '3' => [
-        'accept' => '1',
-        'customer_neu' => $otto['customer_number'],
-        'supplier_neu' => $otto['supplier_number'],
+$accept = ContactImportSonstigesNumbers::applyRemapAccept(
+    $staging,
+    [
+        '3' => [
+            'accept' => '1',
+            'customer_neu' => $otto['customer_number'],
+            'supplier_neu' => $otto['supplier_number'],
+        ],
     ],
-]);
+    $customerDoc,
+    $supplierDoc,
+    static fn (): ?array => null,
+    static fn (): ?array => null
+);
 $staging = $accept['staging'];
+assertCi6(($accept['errors'] ?? []) === [], 'CI3: Remap ohne Validierungsfehler');
 assertCi6($accept['pending'] === 0, 'CI3: Remaps übernommen');
 
 $dbOwners = [
@@ -214,15 +227,17 @@ $conflicts = ContactImportSonstigesNumbers::conflictReviewRows($staging);
 $conflictKeys = array_map(static fn (array $c): string => (string) $c['key'], $conflicts);
 assertCi6(in_array('5:customer', $conflictKeys, true), 'CI4: Kurt vs Vera KdNr (Datei-Duplikat)');
 
+// Korrigieren auf freie Nummer im Instanz-Kreis (Default {NR}, ohne K-/L-Präfix).
 $afterConflict = ContactImportSonstigesNumbers::applyConflictActions(
     $staging,
-    ['5' => ['customer' => ['action' => 'reallocate']]],
+    ['5' => ['customer' => ['action' => 'correct', 'number' => '100601']]],
     $nextC,
     $nextS,
     $findCustomer,
     $findSupplier
 );
 $staging = $afterConflict['staging'];
+assertCi6(($afterConflict['errors'] ?? []) === [], 'CI4: Korrektur ohne Validierungsfehler');
 assertCi6($afterConflict['pending'] === 0, 'CI4: Konflikt gelöst');
 
 $staffRows = ContactImportSonstigesNumbers::staffSuspectReviewRows($staging);
@@ -268,6 +283,7 @@ $happyStaging = [
             'create_calendar' => false,
             'existing_id' => null,
             'payload' => [
+                'login' => 'happy.partner',
                 'contact_role' => 'dg_kunde',
                 'customer_number' => $happy['customer_number'],
                 'supplier_number' => $happy['supplier_number'],
@@ -286,7 +302,9 @@ assertCi6(count($happyStaging['proposals']) === 1, 'Happy-Path: ein Kontakt-Vors
 $partials = [
     'views/partials/contact-import-sonstiges-remap.php',
     'views/partials/contact-import-sonstiges-conflict.php',
+    'views/partials/contact-import-sonstiges-skipped.php',
     'views/partials/contact-import-sonstiges-staff.php',
+    'views/partials/contact-import-sonstiges-commit.php',
 ];
 foreach ($partials as $rel) {
     $body = (string) file_get_contents(DG_ROOT . '/' . $rel);
@@ -306,6 +324,9 @@ assertCi6(str_contains($index, 'contact_import_sonstiges_remap_accept'), 'POST R
 assertCi6(str_contains($index, 'contact_import_sonstiges_conflict_resolve'), 'POST Konflikt');
 assertCi6(str_contains($index, 'contact_import_sonstiges_staff_resolve'), 'POST Staff');
 assertCi6(str_contains($index, 'contact_import_sonstiges_discard'), 'POST Verwerfen');
+assertCi6(str_contains($index, 'contact_import_sonstiges_commit'), 'POST Commit CI8');
+assertCi6(ContactImportSonstigesNumbers::isReadyToCommit($staging), 'nach Reviews speicherbereit');
+assertCi6(ContactImportSonstigesNumbers::isReadyToCommit($happyStaging), 'Happy-Path speicherbereit');
 
 $readme = (string) file_get_contents(DG_ROOT . '/docs/testdata/import-fixtures/README.md');
 assertCi6(str_contains($readme, 'kontakte-sonstiges.csv'), 'README nennt Sonstiges-Fixture');

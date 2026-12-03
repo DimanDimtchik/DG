@@ -76,8 +76,10 @@ Import bietet nur **Mitarbeiter / Kunde / Lieferant**. Viele Partner sind **beid
 | **CI4** | Review-Liste Nummernkonflikt (bereits vergeben) | [x] 2026-12-01 | 🟡 |
 | **CI5** | Review-Liste Mitarbeiter-Verdacht (MA vs. Kunde/Lieferant) | [x] 2026-12-01 | 🟡 |
 | **CI6** | Selftest + Fixture-CSV + Abnahme-Notiz | [~] 2026-12-01 (CI6a/b ✅ · CI6c Smoke Mensch) | 🟢🟡🔴 |
+| **CI7** | Staging dauerhaft (storage) + Menü-Hinweis gelbes Quadrat | [x] 2026-12-01 | 🟡 |
+| **CI8** | Finales Speichern nach leeren Prüflisten | [x] 2026-12-01 | 🟡 |
 
-**Reihenfolge:** CI0 ✅ → CI1 → CI2 → CI3 → CI4 → CI5 → CI6 (CI3/CI4 können nach CI2 parallel geplant werden, nicht parallel im selben Chat).
+**Reihenfolge:** CI0 ✅ → … → CI6 → **CI7** → **CI8** → CI6c Smoke.
 
 ---
 
@@ -133,9 +135,9 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| CI4a | UI: Nummer schon vergeben → Treffer-Kontakt zeigen; Aktionen Korrigieren / Neu vergeben / Zeile überspringen | 🟡 | [x] 2026-12-01 |
+| CI4a | UI: Nummer schon vergeben → Treffer-Kontakt zeigen; **Bulk-Aktion** + Checkboxen (Default alle; Rest bleibt); Korrigieren / Nicht importieren | 🟡 | [x] 2026-12-01 |
 
-**CI4-Notiz:** Partial `views/partials/contact-import-sonstiges-conflict.php` · `buildConflicts` / `applyConflictActions` · POST `contact_import_sonstiges_conflict_resolve` · nach Remap-Accept Konflikte neu berechnet · Selftest `bin/contact-import-sonstiges-ci4-selftest.php`. Noch kein finales Speichern.
+**CI4-Notiz:** Partial `views/partials/contact-import-sonstiges-conflict.php` · `buildConflicts` / `applyConflictActions` · POST `contact_import_sonstiges_conflict_resolve` · Validierung Neu-Nummer: nicht Alt, im Kreis, frei in Datei/DB, max. 50 Zeichen · `ensureFormatRemaps` auch für konfliktfreie Zeilen · Selftest `bin/contact-import-sonstiges-ci4-selftest.php`.
 
 **CI4b (2026-12-01):** Allocator spart Datei- + DB-Nummern aus (`prescanFileClaimedNumbers` / `makeAvoidingAllocator`) — verhindert Massen-LiefNr-Konflikte durch Kreis vs. Datei. UI: „Alle Konflikte neu vergeben“ · POST `contact_import_sonstiges_conflict_reallocate_all` · Selftest `bin/contact-import-sonstiges-ci4b-selftest.php`.
 
@@ -162,6 +164,30 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 
 **CI6-Notiz:** Fixture `docs/testdata/import-fixtures/kontakte/kontakte-sonstiges.csv` · Aggregat-Selftest ruft CI2–CI5 auf + E2E Staging (Remap→Konflikt→MA) + Happy-Path ohne Listen. Persistenz (`ContactRepository::save`) bewusst noch nicht — Staging bis Review.
 
+---
+
+### CI7 — Dauerhaftes Staging + Menü-Hinweis
+
+| ID | Aufgabe | Token | Status |
+|----|---------|-------|--------|
+| CI7a | Staging in Instanz-`storage/contact-import/sonstiges-staging.json` (nicht nur Session); Session→Datei-Migration | 🟡 | [x] 2026-12-01 |
+| CI7b | Menü Kontakte: gelbes Quadrat (`.dg-sidebar__attention`) solange offene Prüflisten/Vorschläge — **ohne** Anzahl | 🟡 | [x] 2026-12-01 |
+| CI7c | Selftest Datei-Runde + Attention-Flag | 🟡 | [x] 2026-12-01 |
+
+**CI7-Fachregel:** Callcenter-/Massenimport — Korrekturliste darf Browser-/PC-Neustart überleben, bis verworfen oder final gespeichert. Ein Staging-Batch pro Instanz (wie bisher: neuer Import ersetzt Staging).
+
+---
+
+### CI8 — Finales Speichern
+
+| ID | Aufgabe | Token | Status |
+|----|---------|-------|--------|
+| CI8a | `commitProposals` / `isReadyToCommit`: Save nach leeren Remap-/Konflikt-/MA-Listen | 🟡 | [x] 2026-12-01 |
+| CI8b | UI-Panel „Import speichern“ + POST; Nummernkreis-Allokation + Kalender bei MA | 🟡 | [x] 2026-12-01 |
+| CI8c | Selftest ohne Live-DB | 🟡 | [x] 2026-12-01 |
+
+**CI8-Notiz:** Service `ContactFileImportService::commitSonstigesStaging` · Partial `contact-import-sonstiges-commit.php` · Allokations-Flags am Proposal · bei Teilfehlern Rest-Staging behalten.
+
 **Smoke Dev (CI6c) — Checkliste:**
 
 1. Dev `ganz-om.de` → Kontakte → Import: Quellsystem **Anderes Programm**, Datei `kontakte-sonstiges.csv`, Modus **Sonstiges**, „Rolle erzwingen“ **aus**, Kalender-Haken optional an.
@@ -180,6 +206,7 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 - [x] Konflikt und MA-Verdacht nur mit bewusster Entscheidung *(Selftest Kurt/Mara)*
 - [x] Keine Dublette Kunde/Lieferant; keine Plan-Codes in UI *(Selftest + Partials)*
 - [x] Guard/UI-Katalog grün bei View-Änderungen *(CI5-Lauf; Views unverändert in CI6)*
+- [x] Finales Speichern nach Reviews *(CI8 Selftest + Panel)*
 - [ ] Manuelle Smoke Dev (CI6c)
 
 ---
@@ -190,7 +217,11 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 |-------|--------|
 | `src/Install/InstallContactImporter.php` | Import-Engine |
 | `src/Contact/ContactFileImportService.php` | CRM-UI-Anbindung |
-| `src/Contact/ContactImportSonstigesNumbers.php` | CI2 Nummern + Staging · CI3–CI5 Reviews |
+| `src/Contact/ContactImportSonstigesNumbers.php` | CI2 Nummern + Staging · CI3–CI5 Reviews · CI7 storage |
+| `storage/contact-import/sonstiges-staging.json` | CI7 Dauer-Staging (Instanz, nicht im Git) |
+| `views/partials/sidebar-section.php` | CI7 Menü-Hinweis `__attention` |
+| `views/partials/contact-import-sonstiges-commit.php` | CI8 Speichern-Panel |
+| `bin/contact-import-sonstiges-ci8-selftest.php` | CI8 Selftest |
 | `views/partials/contact-import-sonstiges-remap.php` | CI3 Review-UI |
 | `views/partials/contact-import-sonstiges-conflict.php` | CI4 Konflikt-UI |
 | `views/partials/contact-import-sonstiges-staff.php` | CI5 Mitarbeiter-Verdacht-UI |

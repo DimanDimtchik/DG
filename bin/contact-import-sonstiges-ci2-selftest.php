@@ -121,12 +121,14 @@ $second = $nextCustomer();
 assertCi2($second === 'K-100201', 'Allocator zählt lokal weiter (nach Remap-Allokation)');
 
 $src = (string) file_get_contents(DG_ROOT . '/src/Contact/ContactImportSonstigesNumbers.php');
-assertCi2(str_contains($src, "SESSION_KEY = 'dg_contact_import_sonstiges'"), 'Session-Key gesetzt');
-assertCi2(str_contains($src, 'SESSION_FILE_KEY'), 'Datei-Token-Key gesetzt');
-assertCi2(str_contains($src, 'sonstiges-staging'), 'Staging-Verzeichnis vorgesehen');
+assertCi2(str_contains($src, "SESSION_KEY = 'dg_contact_import_sonstiges'"), 'Legacy Session-Key gesetzt');
+assertCi2(str_contains($src, 'sonstiges-staging.json'), 'Dauer-Staging-Datei vorgesehen');
 assertCi2(str_contains($src, 'storeStaging'), 'storeStaging vorhanden');
+assertCi2(str_contains($src, 'hasOpenImportAttention'), 'Menü-Attention-Hilfsfunktion');
 
-// Datei-Staging über Session-Token
+// Dauer-Staging in Instanz-Datei (+ optionaler Session-Spiegel)
+$stagingTmp = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'dg-ci2-staging-' . bin2hex(random_bytes(4)) . '.json';
+ContactImportSonstigesNumbers::setStagingPathOverride($stagingTmp);
 ContactImportSonstigesNumbers::clearStaging();
 ContactImportSonstigesNumbers::storeStaging([
     'created_at' => date('c'),
@@ -135,15 +137,15 @@ ContactImportSonstigesNumbers::storeStaging([
 ]);
 $loaded = ContactImportSonstigesNumbers::getStaging();
 assertCi2(is_array($loaded), 'Staging aus Datei geladen');
-assertCi2(isset($_SESSION[ContactImportSonstigesNumbers::SESSION_FILE_KEY]), 'Session hält Datei-Token');
-assertCi2(!isset($_SESSION[ContactImportSonstigesNumbers::SESSION_KEY]), 'keine fetten Daten mehr in Session');
-$token = (string) $_SESSION[ContactImportSonstigesNumbers::SESSION_FILE_KEY];
-$file = ContactImportSonstigesNumbers::stagingDirectory() . DIRECTORY_SEPARATOR . $token . '.json';
-assertCi2(is_file($file), 'Staging-JSON existiert');
+assertCi2(is_file($stagingTmp), 'Staging-JSON existiert');
+assertCi2(isset($_SESSION[ContactImportSonstigesNumbers::SESSION_KEY]), 'Session-Spiegel gesetzt');
 ContactImportSonstigesNumbers::clearStaging();
-assertCi2(!is_file($file), 'Staging-JSON nach clear gelöscht');
+assertCi2(!is_file($stagingTmp), 'Staging-JSON nach clear gelöscht');
 assertCi2(ContactImportSonstigesNumbers::getStaging() === null, 'Staging leer nach clear');
-
+ContactImportSonstigesNumbers::setStagingPathOverride(null);
+if (is_file($stagingTmp)) {
+    @unlink($stagingTmp);
+}
 $importer = (string) file_get_contents(DG_ROOT . '/src/Install/InstallContactImporter.php');
 assertCi2(str_contains($importer, 'ContactImportSonstigesNumbers::resolveBoth'), 'Importer nutzt resolveBoth');
 assertCi2(str_contains($importer, 'sonstiges_proposals'), 'Importer liefert Staging-Vorschläge');

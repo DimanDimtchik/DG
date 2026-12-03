@@ -298,12 +298,22 @@ final class MenuRegistry
         }
 
         foreach (self::modules($user) as $module) {
-            $items[] = [
+            $item = [
                 'slug' => $module['slug'],
                 'label' => $module['label'],
                 'icon' => $module['icon'],
                 'href' => (string) ($module['href'] ?? ('/app?page=' . $module['slug'])),
             ];
+            // CI7: gelbes Quadrat bei offenem Sonstiges-Import (ohne Anzahl).
+            if (
+                $module['slug'] === 'kontakte'
+                && class_exists('ContactImportSonstigesNumbers')
+                && ContactImportSonstigesNumbers::hasOpenImportAttention()
+            ) {
+                $item['attention'] = true;
+                $item['attention_label'] = 'Offene Import-Prüfungen';
+            }
+            $items[] = $item;
         }
 
         if (RoleResolver::isAdmin($user)) {

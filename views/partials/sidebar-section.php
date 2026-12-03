@@ -4,7 +4,7 @@
  *
  * @var string $sectionId kurze ID, z. B. "hr"
  * @var string $sectionLabel sichtbarer Bereichstitel
- * @var list<array{slug: string, label: string, icon: string, href: string, is_active?: bool}> $sectionItems
+ * @var list<array{slug: string, label: string, icon: string, href: string, is_active?: bool, attention?: bool, attention_label?: string}> $sectionItems
  * @var bool $sectionOpen ob der Bereich aufgeklappt starten soll
  * @var string $sectionModifier optionaler Extra-Klassen-Suffix, z. B. "buchhaltung"
  * @var bool $sectionCollapsible Akkordeon (Standard true); false = immer offen
@@ -53,6 +53,19 @@ if ($sectionCollapsible) {
         <a href="<?= View::escape((string) $item['href']) ?>" class="dg-sidebar__link<?= !empty($item['is_active']) ? ' is-active' : '' ?>">
           <?php View::render('partials/icon', ['name' => (string) $item['icon']]); ?>
           <span><?= View::escape((string) $item['label']) ?></span>
+          <?php if (!empty($item['attention'])) : ?>
+            <?php
+              $attentionLabel = trim((string) ($item['attention_label'] ?? 'Hinweis'));
+              if ($attentionLabel === '') {
+                  $attentionLabel = 'Hinweis';
+              }
+            ?>
+            <span
+              class="dg-sidebar__attention"
+              title="<?= View::escape($attentionLabel) ?>"
+              aria-label="<?= View::escape($attentionLabel) ?>"
+            ></span>
+          <?php endif; ?>
         </a>
       </li>
     <?php endforeach; ?>

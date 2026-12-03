@@ -111,13 +111,19 @@ assertCi4b(count($conflicts) >= 1, 'Datei-Duplikat LiefNr erzeugt Konflikt');
 
 $staging = ['proposals' => $proposals, 'remaps' => [], 'conflicts' => $conflicts];
 $posted = [];
-foreach (ContactImportSonstigesNumbers::conflictReviewRows($staging) as $c) {
-    $posted[(int) $c['row']][(string) $c['kind']] = ['action' => 'reallocate'];
+foreach (ContactImportSonstigesNumbers::conflictReviewRows($staging, $findC, $findS) as $c) {
+    $row = (int) ($c['row'] ?? 0);
+    $kind = (string) ($c['kind'] ?? '');
+    $suggested = trim((string) ($c['suggested_number'] ?? ''));
+    $current = trim((string) ($c['number'] ?? ''));
+    assertCi4b($row > 0 && $kind !== '' && $suggested !== '' && $suggested !== $current, 'Konfliktzeile hat freien Vorschlag');
+    $posted[(string) $row][$kind] = [
+        'action' => 'correct',
+        'number' => $suggested,
+    ];
 }
 $usedCust = [];
-$usedSupp = ['70012' => true]; // freigabe passiert in resolveConflictsFromPost; hier manuell
-// simulate unlock of conflicting numbers for rows being reallocated
-unset($usedSupp['70012']);
+$usedSupp = [];
 $nextCust = ContactImportSonstigesNumbers::makeAvoidingAllocator($customerDoc, $usedCust)['next'];
 $nextSupp = ContactImportSonstigesNumbers::makeAvoidingAllocator($supplierDoc, $usedSupp)['next'];
 $after = ContactImportSonstigesNumbers::applyConflictActions(
@@ -134,7 +140,6 @@ foreach ($after['staging']['proposals'] as $p) {
     $nums[] = (string) ($p['payload']['supplier_number'] ?? '');
 }
 assertCi4b($nums[0] !== $nums[1], 'beide Zeilen haben unterschiedliche LiefNr');
-
 $partial = (string) file_get_contents(DG_ROOT . '/views/partials/contact-import-sonstiges-conflict.php');
 assertCi4b(str_contains($partial, 'contact_import_sonstiges_conflict_reallocate_all'), 'Bulk-Button POST');
 assertCi4b(str_contains($partial, 'Alle'), 'Bulk-Button Text');

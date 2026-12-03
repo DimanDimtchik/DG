@@ -192,10 +192,30 @@ final class InstallImportSourcePresets
         };
     }
 
-    /** Dateitypen, die tabellarische Importe akzeptieren. */
+    /**
+     * Dateitypen für &lt;input type="file" accept&gt;.
+     * MIME-Typen zuerst: Android/Chrome filtert sonst oft .csv aus Downloads aus
+     * (Datei sichtbar, aber nicht wählbar). Server prüft weiter nur die Endung.
+     */
     public static function tabularAcceptAttribute(): string
     {
-        return '.csv,.txt,.xlsx,.xml,.json';
+        return implode(',', [
+            'text/csv',
+            'text/plain',
+            'text/comma-separated-values',
+            'application/csv',
+            'application/vnd.ms-excel',
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'application/json',
+            'text/json',
+            'text/xml',
+            'application/xml',
+            '.csv',
+            '.txt',
+            '.xlsx',
+            '.xml',
+            '.json',
+        ]);
     }
 
     /** @return list<string> */

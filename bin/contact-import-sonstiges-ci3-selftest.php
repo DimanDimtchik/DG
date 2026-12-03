@@ -84,13 +84,41 @@ assertCi3($rows[0]['customer']['alt'] === '112233', 'Alt-KdNr Zeile 2');
 assertCi3($rows[0]['supplier'] === null, 'keine LiefNr-Remap Zeile 2');
 assertCi3($rows[1]['customer'] !== null && $rows[1]['supplier'] !== null, 'Zeile 3 beide Remaps');
 
-$onlyRow3 = ContactImportSonstigesNumbers::applyRemapAccept($staging, [
-    '3' => [
-        'accept' => '1',
-        'customer_neu' => 'K-100299',
-        'supplier_neu' => 'L-70099',
+$customerDoc = [
+    'prefix' => 'K-',
+    'number_pattern' => '{NR}',
+    'suffix' => '',
+    'counter' => '100200',
+    'number_display' => 'decimal',
+    'number_pad' => 0,
+    'country_code' => 'DE',
+];
+$supplierDoc = [
+    'prefix' => 'L-',
+    'number_pattern' => '{NR}',
+    'suffix' => '',
+    'counter' => '70000',
+    'number_display' => 'decimal',
+    'number_pad' => 0,
+    'country_code' => 'DE',
+];
+$findNone = static fn (): ?array => null;
+
+$onlyRow3 = ContactImportSonstigesNumbers::applyRemapAccept(
+    $staging,
+    [
+        '3' => [
+            'accept' => '1',
+            'customer_neu' => 'K-100299',
+            'supplier_neu' => 'L-70099',
+        ],
     ],
-]);
+    $customerDoc,
+    $supplierDoc,
+    $findNone,
+    $findNone
+);
+assertCi3(($onlyRow3['errors'] ?? []) === [], 'Remap Zeile 3 ohne Validierungsfehler');
 assertCi3($onlyRow3['accepted'] === 2, 'zwei Remaps in Zeile 3 übernommen');
 assertCi3($onlyRow3['pending'] === 1, 'Zeile 2 bleibt offen');
 
@@ -111,9 +139,30 @@ assertCi3(
     'Neu-Nummern in Proposal geschrieben'
 );
 
-$all = ContactImportSonstigesNumbers::applyRemapAccept($onlyRow3['staging'], [
-    '2' => ['accept' => '1', 'customer_neu' => 'K-100200'],
-]);
+$rejectAlt = ContactImportSonstigesNumbers::applyRemapAccept(
+    $onlyRow3['staging'],
+    [
+        '2' => ['accept' => '1', 'customer_neu' => '112233'],
+    ],
+    $customerDoc,
+    $supplierDoc,
+    $findNone,
+    $findNone
+);
+assertCi3(($rejectAlt['errors'] ?? []) !== [], 'Altnummer als Neu-KdNr abgelehnt');
+assertCi3($rejectAlt['accepted'] === 0, 'ungültiges Remap nicht übernommen');
+
+$all = ContactImportSonstigesNumbers::applyRemapAccept(
+    $onlyRow3['staging'],
+    [
+        '2' => ['accept' => '1', 'customer_neu' => 'K-100200'],
+    ],
+    $customerDoc,
+    $supplierDoc,
+    $findNone,
+    $findNone
+);
+assertCi3(($all['errors'] ?? []) === [], 'Remap Zeile 2 ohne Fehler');
 assertCi3($all['accepted'] === 1 && $all['pending'] === 0, 'alles übernommen');
 assertCi3(ContactImportSonstigesNumbers::remapReviewRows($all['staging']) === [], 'keine offenen Remaps');
 

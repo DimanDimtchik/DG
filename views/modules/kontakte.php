@@ -8,7 +8,9 @@
 /** @var list<array{row: int, display_name: string, customer: ?array{alt: string, neu: string}, supplier: ?array{alt: string, neu: string}}> $contactImportSonstigesRemaps */
 /** @var list<array<string, mixed>> $contactImportSonstigesConflicts */
 /** @var list<array<string, mixed>> $contactImportSonstigesStaffSuspects */
+/** @var list<array{row: int, display_name: string, customer_number: string, supplier_number: string}> $contactImportSonstigesSkipped */
 /** @var array{proposals: int, remaps: int, conflicts: int, staff: int}|null $contactImportSonstigesSummary */
+
 $search = $contactSearch ?? '';
 $roleFilter = $contactRoleFilter ?? '';
 $list = $contactList ?? ['items' => [], 'total' => 0, 'page' => 1, 'per_page' => 10, 'total_pages' => 1, 'per_page_key' => ListPagination::DEFAULT];
@@ -17,6 +19,7 @@ $importErrors = is_array($contactImportErrors ?? null) ? $contactImportErrors : 
 $contactImportSonstigesRemaps = is_array($contactImportSonstigesRemaps ?? null) ? $contactImportSonstigesRemaps : [];
 $contactImportSonstigesConflicts = is_array($contactImportSonstigesConflicts ?? null) ? $contactImportSonstigesConflicts : [];
 $contactImportSonstigesStaffSuspects = is_array($contactImportSonstigesStaffSuspects ?? null) ? $contactImportSonstigesStaffSuspects : [];
+$contactImportSonstigesSkipped = is_array($contactImportSonstigesSkipped ?? null) ? $contactImportSonstigesSkipped : [];
 $contactImportSonstigesSummary = is_array($contactImportSonstigesSummary ?? null) ? $contactImportSonstigesSummary : null;
 $baseUrl = '/app?page=kontakte';
 $listExtraQuery = array_filter([
@@ -117,6 +120,7 @@ $filterUrl = static function (string $role) use ($baseUrl, $search, $perPageKey)
           <span>Datei</span>
           <input type="file" name="contact_import_file" accept="<?= View::escape($tabularAccept) ?>" required>
         </label>
+        <p class="dg-field-hint">Excel (.xlsx) oder CSV. Am Handy: Dateien/Downloads wählen — nicht die Galerie. Wenn die Datei grau ist: erneut versuchen nach dem Update oder Dateiname auf .csv prüfen.</p>
         <label class="dg-contact-import__file">
           <span>Standard-Rolle / Modus</span>
           <select name="default_role" id="dg-contact-import-default-role" required>
@@ -233,8 +237,17 @@ $filterUrl = static function (string $role) use ($baseUrl, $search, $perPageKey)
         'contactImportSonstigesConflicts' => $contactImportSonstigesConflicts,
         'user' => $user,
     ]);
+    View::partial('partials/contact-import-sonstiges-skipped', [
+        'contactImportSonstigesSkipped' => $contactImportSonstigesSkipped,
+        'user' => $user,
+    ]);
     View::partial('partials/contact-import-sonstiges-staff', [
         'contactImportSonstigesStaffSuspects' => $contactImportSonstigesStaffSuspects,
+        'user' => $user,
+    ]);
+    View::partial('partials/contact-import-sonstiges-commit', [
+        'contactImportSonstigesReady' => !empty($contactImportSonstigesReady),
+        'contactImportSonstigesReadyCount' => (int) ($contactImportSonstigesReadyCount ?? 0),
         'user' => $user,
     ]);
   ?>
