@@ -91,7 +91,7 @@ Stand: **2026-12-03** · Branch-Empfehlung: `DG/mobile-ma-…`
 | **MF4** | Staff-Push (API + App, M1d wiederverwenden) | [x] MF4a–d ✅ |
 | **MF5** | Tests / Analyze | [x] MF5a–c ✅ |
 | **MF6** | Store-Prep (ohne Secrets) | [~] MF6a–c ✅ · MF6d Mensch |
-| **MF7** | Abschluss Parent-Haken | [~] MF7a ✅ · weiter MF7b |
+| **MF7** | Abschluss Parent-Haken | [x] MF7a–b ✅ |
 
 ---
 
@@ -207,7 +207,7 @@ Voraussetzung: Migration **171**, `MobilePush*` Klassen (M1d ✅).
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | MF7a | `MOBILE-APPS-PLAN.md`: M2e–g von „Skelett“ → Vertiefung-Stand; Link Rest-Plan Haken | 🟢 | [x] 2026-12-03 |
-| MF7b | `TODOS.md` Mobile-Zeile: Vertiefung `[~]`/`[x]` je nach MF1–MF6 | 🟢 | [ ] |
+| MF7b | `TODOS.md` Mobile-Zeile: Vertiefung `[~]`/`[x]` je nach MF1–MF6 | 🟢 | [x] 2026-12-03 |
 
 ---
 
@@ -221,7 +221,7 @@ Voraussetzung: Migration **171**, `MobilePush*` Klassen (M1d ✅).
 6. **MF5** + **MF6** parallel möglich  
 7. **MF7** Abschluss  
 
-**Nächster Code-Chat:** `MF7b` (`TODOS.md` Mobile-Zeile) · **MF6d** = Mensch (Play Console).
+**Abschluss MF0–MF7:** Agent-Vertiefung ✅ · **MF6d** = Mensch (Play Console) · FCM-Key je Instanz = Ops.
 
 ---
 

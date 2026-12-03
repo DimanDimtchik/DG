@@ -3,7 +3,7 @@
 > Agent-Regel: Pro Chat **eine** ID (`m0a` …). Spec nur dieser Abschnitt + genannte Dateien.  
 > Kein Deploy außer „deploy“. Flutter erst nach **M0c**. Kalender (M1) und Mitarbeiter (M2) nicht mischen.
 
-Stand: **2026-12-03** — M0 API + M1/M2 Backend + Flutter · **M1e** Umbuchen · **M1d** Push-Fundament · MA-Vertiefung: [`MOBILE-MA-FLUTTER-REST-PLAN.md`](MOBILE-MA-FLUTTER-REST-PLAN.md) (**MF0–MF6a–c ✅** · **MF7a ✅** · MF6d Mensch · weiter **MF7b**).
+Stand: **2026-12-03** — M0 API + M1/M2 Backend + Flutter · **M1e** Umbuchen · **M1d** Push-Fundament · MA-Vertiefung: [`MOBILE-MA-FLUTTER-REST-PLAN.md`](MOBILE-MA-FLUTTER-REST-PLAN.md) (**MF0–MF7 ✅** · MF6d Mensch / Play Console).
 
 ---
 
@@ -103,7 +103,7 @@ Voraussetzung: Online-Buchung in Kalender-Einstellungen aktiv.
 | M2c | abwesenheit + schichten | ✅ |
 | M2d | personalakte | ✅ |
 | M2e–g | Flutter Screens | ✅ Vertiefung (MF1–MF6: Lib-Split, Auth, UX, Staff-Push, Tests, Store-Prep) |
-| M2h | Flutter Vertiefung (tokenarm MF0–MF7) | [~] Plan [`MOBILE-MA-FLUTTER-REST-PLAN.md`](MOBILE-MA-FLUTTER-REST-PLAN.md) · **MF0–MF6a–c ✅** · **MF7a ✅** · MF6d Mensch · weiter **MF7b** |
+| M2h | Flutter Vertiefung (tokenarm MF0–MF7) | ✅ Plan [`MOBILE-MA-FLUTTER-REST-PLAN.md`](MOBILE-MA-FLUTTER-REST-PLAN.md) · **MF0–MF7 ✅** · MF6d Mensch / Play Console |
 
 ### Mitarbeiter-API
 
