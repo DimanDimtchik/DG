@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * KL4 — TOC-Diff / Snapshot (offline Fixtures).
+ * KL4 / MS5a — TOC-Diff / Snapshot (offline Fixtures).
  * Usage: php bin/kichel-gii-update-selftest.php
  */
 if (!defined('DG_ROOT')) {
@@ -14,6 +14,7 @@ $failed = 0;
 $fixDir = DG_ROOT . '/tests/fixtures/kichel';
 $tocA = $fixDir . '/gii-toc-mini.xml';
 $workDir = sys_get_temp_dir() . '/kichel-kl4-' . bin2hex(random_bytes(4));
+$workDirMs = sys_get_temp_dir() . '/kichel-ms5a-' . bin2hex(random_bytes(4));
 $tocB = $workDir . '/gii-toc-changed.xml';
 
 function kl4_assert(bool $ok, string $label, mixed $detail = null): void
@@ -31,6 +32,9 @@ function kl4_assert(bool $ok, string $label, mixed $detail = null): void
 try {
     if (!is_dir($workDir) && !mkdir($workDir, 0775, true) && !is_dir($workDir)) {
         throw new RuntimeException('workDir');
+    }
+    if (!is_dir($workDirMs) && !mkdir($workDirMs, 0775, true) && !is_dir($workDirMs)) {
+        throw new RuntimeException('workDirMs');
     }
 
     // Erster Stand: Snapshot aus Mini-TOC
@@ -95,16 +99,71 @@ try {
     $fp2 = KichelGiiUpdater::fingerprint(['slug' => 'a', 'title' => 't', 'link' => 'l']);
     $fp3 = KichelGiiUpdater::fingerprint(['slug' => 'a', 'title' => 't2', 'link' => 'l']);
     kl4_assert($fp1 === $fp2 && $fp1 !== $fp3, 'fingerprint differs on title');
-} finally {
-    foreach (glob($workDir . '/*') ?: [] as $f) {
-        @unlink($f);
+
+    // MS5a — Updater/Snapshot kennt Whitelist-Keys MiLoG/MiLoV5/SGB4/SGB5
+    $msLaws = KichelGiiImporter::MS_LAWS;
+    kl4_assert($msLaws === ['MiLoG', 'MiLoV5', 'SGB4', 'SGB5'], 'MS_LAWS constant', $msLaws);
+    kl4_assert(
+        array_intersect($msLaws, KichelGiiImporter::PILOT_LAWS) === [],
+        'MS_LAWS not in pilot'
+    );
+    foreach ($msLaws as $abbr) {
+        kl4_assert(isset(KichelGiiImporter::WHITELIST[$abbr]), 'whitelist has ' . $abbr);
     }
-    @rmdir($workDir);
+
+    $checkMs1 = KichelGiiUpdater::check($msLaws, $tocA, $workDirMs, false);
+    $expectedAdded = $msLaws;
+    sort($expectedAdded);
+    kl4_assert($checkMs1['previous'] === null, 'MS5a no previous snapshot');
+    kl4_assert($checkMs1['diff']['added'] === $expectedAdded, 'MS5a first run all added', $checkMs1['diff']['added']);
+    $toImportMs = $checkMs1['to_import'];
+    sort($toImportMs);
+    kl4_assert($toImportMs === $expectedAdded, 'MS5a to_import all MS keys', $checkMs1['to_import']);
+
+    $slugsByAbbr = [];
+    foreach ($checkMs1['resolved'] as $row) {
+        $slugsByAbbr[(string) $row['abbr']] = (string) $row['slug'];
+    }
+    kl4_assert(($slugsByAbbr['MiLoG'] ?? '') === 'milog', 'MS5a resolve MiLoG→milog');
+    kl4_assert(($slugsByAbbr['MiLoV5'] ?? '') === 'milov5', 'MS5a resolve MiLoV5→milov5');
+    kl4_assert(($slugsByAbbr['SGB4'] ?? '') === 'sgb_4', 'MS5a resolve SGB4→sgb_4');
+    kl4_assert(($slugsByAbbr['SGB5'] ?? '') === 'sgb_5', 'MS5a resolve SGB5→sgb_5');
+
+    $applyMs = KichelGiiUpdater::apply($msLaws, $tocA, $workDirMs, false, false);
+    kl4_assert(is_readable($applyMs['snapshot_path']), 'MS5a snapshot written');
+    $snapMs = KichelGiiUpdater::loadSnapshot($applyMs['snapshot_path']);
+    kl4_assert($snapMs !== null, 'MS5a snapshot load');
+    $snapKeys = array_keys($snapMs['laws'] ?? []);
+    sort($snapKeys);
+    kl4_assert($snapKeys === $expectedAdded, 'MS5a snapshot keys', $snapKeys);
+    kl4_assert(($snapMs['laws']['MiLoG']['slug'] ?? '') === 'milog', 'MS5a snap MiLoG slug');
+    kl4_assert(($snapMs['laws']['MiLoV5']['slug'] ?? '') === 'milov5', 'MS5a snap MiLoV5 slug');
+    kl4_assert(($snapMs['laws']['SGB4']['slug'] ?? '') === 'sgb_4', 'MS5a snap SGB4 slug');
+    kl4_assert(($snapMs['laws']['SGB5']['slug'] ?? '') === 'sgb_5', 'MS5a snap SGB5 slug');
+    foreach ($expectedAdded as $abbr) {
+        $fp = (string) ($snapMs['laws'][$abbr]['fingerprint'] ?? '');
+        kl4_assert($fp !== '' && strlen($fp) === 64, 'MS5a fingerprint ' . $abbr);
+    }
+
+    $checkMs2 = KichelGiiUpdater::check($msLaws, $tocA, $workDirMs, false);
+    kl4_assert($checkMs2['diff']['added'] === [], 'MS5a no re-add after apply');
+    kl4_assert($checkMs2['diff']['changed'] === [], 'MS5a unchanged after same toc');
+    kl4_assert($checkMs2['to_import'] === [], 'MS5a nothing to import');
+    $unchangedMs = $checkMs2['diff']['unchanged'];
+    sort($unchangedMs);
+    kl4_assert($unchangedMs === $expectedAdded, 'MS5a all MS keys unchanged', $unchangedMs);
+} finally {
+    foreach ([$workDir, $workDirMs] as $dir) {
+        foreach (glob($dir . '/*') ?: [] as $f) {
+            @unlink($f);
+        }
+        @rmdir($dir);
+    }
 }
 
 if ($failed > 0) {
     echo "FAILED: {$failed}\n";
     exit(1);
 }
-echo "OK KL4 selftest\n";
+echo "OK KL4/MS5a selftest\n";
 exit(0);

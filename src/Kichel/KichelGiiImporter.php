@@ -43,6 +43,14 @@ final class KichelGiiImporter
     /** Pilot ohne HGB, MiLoG/MiLoV und SGB4/SGB5 (Default-CLI). Erweiterungen nur explizit per --laws=. */
     public const PILOT_LAWS = ['AO', 'UStG', 'EStG'];
 
+    /**
+     * MS2a–d / MS5 — explizite Erweiterung (nicht Pilot).
+     * KL4-Updater: Snapshot/Diff nur mit diesen Keys, wenn per --laws= übergeben.
+     *
+     * @var list<string>
+     */
+    public const MS_LAWS = ['MiLoG', 'MiLoV5', 'SGB4', 'SGB5'];
+
     public static function baseDir(): string
     {
         return DG_ROOT . '/storage/kichel/gii';

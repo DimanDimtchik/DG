@@ -81,7 +81,7 @@ Nach **KL0–5** (AO/UStG/EStG/HGB + BFH-Pilot) fehlen Mindestlohn- und Sozialve
 | **MS2d** | Whitelist + Import **SGB V** (`sgb_5`) — eigener Schritt (Volumen) | 🟡 | [x] 2026-12-03 |
 | **MS3** | Offline-Fixtures + Selftests (Parser/Index/Retriever) | 🟡 | [x] 2026-12-03 (**MS3a–c**) |
 | **MS4** | Kurztexte Orientierung (CRM-Pfade Lohn/HR; **keine** %-Hardcodes) | 🟡 | [x] 2026-12-03 (**MS4a**) |
-| **MS5** | KL4-Updater: neue Abkürzungen im Snapshot/Diff | 🟡 | [ ] |
+| **MS5** | KL4-Updater: neue Abkürzungen im Snapshot/Diff | 🟡 | [~] MS5a ✅ · MS5b offen |
 | **MS6** | Dev-Import `ganz-om.de` + Super-Kichel-/Protokoll-Smoke | 🔴 | [ ] |
 | **MS7** | Abnahme / Docs-Haken (RAG-Training-Plan + TODOS) | 🟢 | [ ] |
 
@@ -297,10 +297,20 @@ Suite-Konvention wie KL3c/KL4c/KL5: neuer Offline-Selftest gehört in `bin/kiche
 
 | Teil | Inhalt | Status |
 |------|--------|--------|
-| **MS5a** | Updater/Snapshot kennt neue Whitelist-Keys | [ ] |
+| **MS5a** | Updater/Snapshot kennt neue Whitelist-Keys | [x] 2026-12-03 |
 | **MS5b** | Selftest: Diff erkennt neues Gesetz / Titeländerung | [ ] |
 
-**Nächste:** **MS6**.
+| Teil | Inhalt | Status |
+|------|--------|--------|
+| **MS5a1** | `KichelGiiImporter::MS_LAWS` (MiLoG/MiLoV5/SGB4/SGB5); Updater-Doc + CLI `--laws=` | [x] |
+| **MS5a2** | Snapshot speichert kanonische Keys + Slugs (`milog`/`milov5`/`sgb_4`/`sgb_5`) | [x] |
+| **MS5a3** | Offline-Selftest: erster Lauf `added`, Apply dry-run, zweiter Lauf `unchanged`/`to_import=[]` | [x] |
+
+**Nicht in MS5a:** Titeländerung / „neues Gesetz“-Diff (→ **MS5b**); Dev-Import (→ **MS6**).
+
+**Abnahme MS5a:** `php bin/kichel-gii-update-selftest.php` · Snapshot-Keys = `MS_LAWS` · Pilot unverändert.
+
+**Nächste:** **MS5b**.
 
 ---
 
@@ -365,3 +375,4 @@ SKP/OpenHands bleibt getrennt. Ollama/Proxy (SKC) weiter Voraussetzung für Form
 | 2026-12-03 | **MS3b ✅** `bin/kichel-milog-sgb-selftest.php` · Law-Hints MiLo/SGB · LegalPages ohne Melde-/Versicherungspflicht-Fehltreffer · MS3c Suite offen |
 | 2026-12-03 | **MS3c ✅** Suite-Haken `kichel-milog-sgb-selftest.php` in `kichel-rag-suite-selftest.php` · MS3 geschlossen · weiter MS4 |
 | 2026-12-03 | **MS4a ✅** (= MS4) `labor-shorttexts.php` · Corpus/Retriever · keine %-Hardcodes · Selftest Keyword→Fact · Normfrage Statute bleibt · weiter MS5 |
+| 2026-12-03 | **MS5a ✅** `MS_LAWS` · Updater/CLI Snapshot-Keys MiLoG/MiLoV5/SGB4/SGB5 · Selftest added→unchanged · MS5b offen |

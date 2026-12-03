@@ -2,13 +2,14 @@
 declare(strict_types=1);
 
 /**
- * KL4 — GII TOC-Diff Update (Whitelist).
+ * KL4 / MS5 — GII TOC-Diff Update (Whitelist).
  *
  * Usage:
  *   php bin/kichel-gii-update.php --check
  *   php bin/kichel-gii-update.php --apply
  *   php bin/kichel-gii-update.php --apply --force
  *   php bin/kichel-gii-update.php --check --toc=path/to/gii-toc.xml --laws=AO,UStG
+ *   php bin/kichel-gii-update.php --check --laws=MiLoG,MiLoV5,SGB4,SGB5
  */
 if (!defined('DG_ROOT')) {
     define('DG_ROOT', dirname(__DIR__));
@@ -17,12 +18,13 @@ require_once DG_ROOT . '/src/autoload.php';
 
 $opts = getopt('', ['check', 'apply', 'force', 'laws:', 'toc:', 'dir:', 'dry-run', 'help']);
 if (isset($opts['help']) || (!isset($opts['check']) && !isset($opts['apply']))) {
-    echo "KL4 GII TOC-Diff Update\n";
+    echo "KL4/MS5 GII TOC-Diff Update\n";
     echo "  --check            Diff gegen Snapshot (kein Import)\n";
     echo "  --apply            Diff + Import geänderter/neuer Gesetze + Snapshot speichern\n";
     echo "  --force            mit --apply: alle Whitelist-Gesetze neu laden\n";
     echo "  --dry-run          mit --apply: Snapshot aktualisieren, kein Download\n";
-    echo "  --laws=AO,UStG     Teilmenge\n";
+    echo "  --laws=AO,UStG     Teilmenge (Default Pilot AO,UStG,EStG)\n";
+    echo "  --laws=MiLoG,MiLoV5,SGB4,SGB5  MS-Erweiterung (nicht Pilot)\n";
     echo "  --toc=URL|Pfad     gii-toc.xml\n";
     echo "  --dir=Pfad         Zielordner (Default storage/kichel/gii)\n";
     exit(isset($opts['help']) ? 0 : 1);
