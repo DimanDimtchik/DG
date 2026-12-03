@@ -1,10 +1,27 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 import 'package:path/path.dart' as p;
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'format_de.dart';
+
+/// Prefs-Keys für Auth-Session (keine Secrets außer dem Bearer-Token).
+class MobileAuthPrefs {
+  MobileAuthPrefs._();
+
+  static const baseUrl = 'base_url';
+  static const token = 'token';
+  static const tokenExpiresAt = 'token_expires_at';
+
+  static Future<void> clearSession() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(token);
+    await prefs.remove(tokenExpiresAt);
+  }
+}
 
 /// API-/HTTP-Fehler mit kurzer Endnutzer-Meldung (kein Stacktrace).
 class ApiException implements Exception {
@@ -23,14 +40,24 @@ class ApiException implements Exception {
 }
 
 class ApiClient {
-  ApiClient(String baseUrl, {this.token}) : baseUrl = normalizeBaseUrl(baseUrl);
+  ApiClient(
+    String baseUrl, {
+    this.token,
+    this.tokenExpiresAt,
+  }) : baseUrl = normalizeBaseUrl(baseUrl);
+
   final String baseUrl;
   String? token;
+  DateTime? tokenExpiresAt;
 
   /// Wird bei HTTP 401 / `code=unauthorized` einmalig aufgerufen (Session beenden).
   void Function()? onUnauthorized;
 
   bool _unauthorizedNotified = false;
+  Future<bool>? _refreshInFlight;
+
+  /// Proaktiv refreshen, wenn Ablauf innerhalb dieses Fensters liegt.
+  static const Duration refreshSkew = Duration(days: 1);
 
   Uri _u(String path, [Map<String, String>? q]) {
     final base = Uri.parse(baseUrl);
@@ -44,10 +71,40 @@ class ApiClient {
         if (token != null) 'Authorization': 'Bearer $token',
       };
 
+  Map<String, String> get _authHeadersOnly => {
+        if (token != null) 'Authorization': 'Bearer $token',
+      };
+
   void _emitUnauthorized() {
     if (_unauthorizedNotified) return;
     _unauthorizedNotified = true;
     onUnauthorized?.call();
+  }
+
+  /// PHP `Y-m-d H:i:s` → DateTime (lokal); ISO ebenfalls.
+  static DateTime? parseExpiresAt(String? raw) {
+    if (raw == null) return null;
+    final s = raw.trim();
+    if (s.isEmpty) return null;
+    final normalized = s.contains('T') ? s : s.replaceFirst(' ', 'T');
+    return DateTime.tryParse(normalized);
+  }
+
+  /// Token + Ablauf in Speicher und Prefs schreiben (Login / Refresh).
+  Future<void> applySession({
+    required String newToken,
+    String? expiresAt,
+  }) async {
+    token = newToken;
+    tokenExpiresAt = parseExpiresAt(expiresAt);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(MobileAuthPrefs.token, newToken);
+    final exp = expiresAt?.trim() ?? '';
+    if (exp.isNotEmpty) {
+      await prefs.setString(MobileAuthPrefs.tokenExpiresAt, exp);
+    } else {
+      await prefs.remove(MobileAuthPrefs.tokenExpiresAt);
+    }
   }
 
   /// Menschliche Meldung aus API-Body / HTTP-Status (ohne Plan-Codes).
@@ -78,7 +135,7 @@ class ApiClient {
       return 'Am Server ist ein Fehler aufgetreten. Bitte später erneut versuchen.';
     }
     if (statusCode != null && statusCode >= 400) {
-      return 'Die Anfrage wurde abgelehnt (${statusCode}).';
+      return 'Die Anfrage wurde abgelehnt ($statusCode).';
     }
 
     if (cause != null) {
@@ -104,6 +161,71 @@ class ApiClient {
     return code == 'unauthorized';
   }
 
+  Future<void> _ensureFreshToken() async {
+    final t = token;
+    if (t == null || t.isEmpty) return;
+    final exp = tokenExpiresAt;
+    if (exp == null) return;
+    final threshold = DateTime.now().add(refreshSkew);
+    if (exp.isAfter(threshold)) return;
+    await _silentRefresh();
+  }
+
+  /// `POST /api/mobile/auth/refresh` — ohne Auth-Retry-Schleife.
+  Future<bool> _silentRefresh() {
+    if (_refreshInFlight != null) return _refreshInFlight!;
+    return _refreshInFlight = _doSilentRefresh().whenComplete(() {
+      _refreshInFlight = null;
+    });
+  }
+
+  Future<bool> _doSilentRefresh() async {
+    final t = token;
+    if (t == null || t.isEmpty) return false;
+    try {
+      final res = await http.post(
+        _u('/api/mobile/auth/refresh'),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $t',
+        },
+        body: '{}',
+      );
+      final body = _tryDecode(res.bodyBytes);
+      if (res.statusCode < 200 || res.statusCode >= 300 || body?['ok'] != true) {
+        return false;
+      }
+      final data = body?['data'];
+      if (data is! Map) return false;
+      final map = Map<String, dynamic>.from(data);
+      final newToken = map['token']?.toString() ?? '';
+      if (newToken.isEmpty) return false;
+      await applySession(
+        newToken: newToken,
+        expiresAt: map['expires_at']?.toString(),
+      );
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Ein Versuch: bei 401 einmal Silent Refresh + Request wiederholen.
+  Future<T> _sendAuthed<T>(
+    Future<T> Function() send, {
+    required int Function(T result) statusCode,
+    required List<int> Function(T result) bodyBytes,
+  }) async {
+    await _ensureFreshToken();
+    var result = await send();
+    if (_isUnauthorized(statusCode(result), _tryDecode(bodyBytes(result)))) {
+      if (await _silentRefresh()) {
+        result = await send();
+      }
+    }
+    return result;
+  }
+
   /// JSON-APIs: bei 401 Session-Callback + Exception; sonst Map (auch `ok:false`).
   Map<String, dynamic> _parseJsonBody(int statusCode, List<int> bytes) {
     final body = _tryDecode(bytes);
@@ -125,14 +247,20 @@ class ApiClient {
   }
 
   Future<Map<String, dynamic>> post(String path, Map<String, dynamic> body) async {
-    final res = await http.post(_u(path), headers: _headers, body: jsonEncode(body));
+    final res = await _sendAuthed(
+      () => http.post(_u(path), headers: _headers, body: jsonEncode(body)),
+      statusCode: (r) => r.statusCode,
+      bodyBytes: (r) => r.bodyBytes,
+    );
     return _parseJsonBody(res.statusCode, res.bodyBytes);
   }
 
   Future<Map<String, dynamic>> get(String path, [Map<String, String>? q]) async {
-    final res = await http.get(_u(path, q), headers: {
-      if (token != null) 'Authorization': 'Bearer $token',
-    });
+    final res = await _sendAuthed(
+      () => http.get(_u(path, q), headers: _authHeadersOnly),
+      statusCode: (r) => r.statusCode,
+      bodyBytes: (r) => r.bodyBytes,
+    );
     return _parseJsonBody(res.statusCode, res.bodyBytes);
   }
 
@@ -140,9 +268,11 @@ class ApiClient {
     String path, [
     Map<String, String>? q,
   ]) async {
-    final res = await http.get(_u(path, q), headers: {
-      if (token != null) 'Authorization': 'Bearer $token',
-    });
+    final res = await _sendAuthed(
+      () => http.get(_u(path, q), headers: _authHeadersOnly),
+      statusCode: (r) => r.statusCode,
+      bodyBytes: (r) => r.bodyBytes,
+    );
     final probe = _tryDecode(res.bodyBytes);
     if (_isUnauthorized(res.statusCode, probe)) {
       _emitUnauthorized();
@@ -174,37 +304,46 @@ class ApiClient {
     required String filePath,
     String? filename,
   }) async {
-    final req = http.MultipartRequest('POST', _u(path));
-    if (token != null) {
-      req.headers['Authorization'] = 'Bearer $token';
+    Future<(int, List<int>)> send() async {
+      final req = http.MultipartRequest('POST', _u(path));
+      if (token != null) {
+        req.headers['Authorization'] = 'Bearer $token';
+      }
+      req.fields.addAll(fields);
+      final name = filename ?? p.basename(filePath);
+      final ext = p.extension(name).toLowerCase().replaceFirst('.', '');
+      MediaType? mime;
+      switch (ext) {
+        case 'pdf':
+          mime = MediaType('application', 'pdf');
+          break;
+        case 'png':
+          mime = MediaType('image', 'png');
+          break;
+        case 'jpg':
+        case 'jpeg':
+          mime = MediaType('image', 'jpeg');
+          break;
+        case 'webp':
+          mime = MediaType('image', 'webp');
+          break;
+      }
+      req.files.add(await http.MultipartFile.fromPath(
+        fileField,
+        filePath,
+        filename: name,
+        contentType: mime,
+      ));
+      final streamed = await req.send();
+      final body = await streamed.stream.toBytes();
+      return (streamed.statusCode, body);
     }
-    req.fields.addAll(fields);
-    final name = filename ?? p.basename(filePath);
-    final ext = p.extension(name).toLowerCase().replaceFirst('.', '');
-    MediaType? mime;
-    switch (ext) {
-      case 'pdf':
-        mime = MediaType('application', 'pdf');
-        break;
-      case 'png':
-        mime = MediaType('image', 'png');
-        break;
-      case 'jpg':
-      case 'jpeg':
-        mime = MediaType('image', 'jpeg');
-        break;
-      case 'webp':
-        mime = MediaType('image', 'webp');
-        break;
-    }
-    req.files.add(await http.MultipartFile.fromPath(
-      fileField,
-      filePath,
-      filename: name,
-      contentType: mime,
-    ));
-    final streamed = await req.send();
-    final body = await streamed.stream.toBytes();
-    return _parseJsonBody(streamed.statusCode, body);
+
+    final result = await _sendAuthed(
+      send,
+      statusCode: (r) => r.$1,
+      bodyBytes: (r) => r.$2,
+    );
+    return _parseJsonBody(result.$1, result.$2);
   }
 }

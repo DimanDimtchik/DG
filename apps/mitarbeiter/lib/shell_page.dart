@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'absences_tab.dart';
 import 'api_client.dart';
@@ -62,8 +61,8 @@ class _ShellPageState extends State<ShellPage> {
       } catch (_) {}
     }
     widget.client.token = null;
-    final p = await SharedPreferences.getInstance();
-    await p.remove('token');
+    widget.client.tokenExpiresAt = null;
+    await MobileAuthPrefs.clearSession();
     if (!mounted) return;
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute(builder: (_) => const BootstrapPage()),

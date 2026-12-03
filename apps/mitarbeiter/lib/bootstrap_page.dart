@@ -54,7 +54,7 @@ class _BootstrapPageState extends State<BootstrapPage> {
     try {
       final normalized = normalizeBaseUrl(baseRaw);
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('base_url', normalized);
+      await prefs.setString(MobileAuthPrefs.baseUrl, normalized);
       if (!mounted) return;
       setState(() => _url.text = normalized);
       ScaffoldMessenger.of(context).showSnackBar(
@@ -68,15 +68,16 @@ class _BootstrapPageState extends State<BootstrapPage> {
 
   Future<void> _load() async {
     final p = await SharedPreferences.getInstance();
-    var saved = p.getString('base_url') ?? '';
-    final token = p.getString('token');
+    var saved = p.getString(MobileAuthPrefs.baseUrl) ?? '';
+    final token = p.getString(MobileAuthPrefs.token);
+    final expiresAt = ApiClient.parseExpiresAt(p.getString(MobileAuthPrefs.tokenExpiresAt));
     if (saved.isNotEmpty) {
       try {
         saved = normalizeBaseUrl(saved);
-        await p.setString('base_url', saved);
+        await p.setString(MobileAuthPrefs.baseUrl, saved);
       } catch (_) {
         saved = '';
-        await p.remove('base_url');
+        await p.remove(MobileAuthPrefs.baseUrl);
       }
     }
     _url.text = saved;
@@ -85,7 +86,9 @@ class _BootstrapPageState extends State<BootstrapPage> {
       if (!mounted) return;
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
-          builder: (_) => ShellPage(client: ApiClient(saved, token: token)),
+          builder: (_) => ShellPage(
+            client: ApiClient(saved, token: token, tokenExpiresAt: expiresAt),
+          ),
         ),
       );
     } else if (saved.isNotEmpty) {
@@ -148,7 +151,7 @@ class _BootstrapPageState extends State<BootstrapPage> {
                 try {
                   final normalized = normalizeBaseUrl(_url.text);
                   final p = await SharedPreferences.getInstance();
-                  await p.setString('base_url', normalized);
+                  await p.setString(MobileAuthPrefs.baseUrl, normalized);
                   if (!context.mounted) return;
                   Navigator.of(context).push(
                     MaterialPageRoute(builder: (_) => LoginPage(baseUrl: normalized)),

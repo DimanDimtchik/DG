@@ -32,14 +32,24 @@ class _LoginPageState extends State<LoginPage> {
         setState(() => _error = ApiClient.humanMessage(body: res));
         return;
       }
-      final token = (res['data'] as Map)['token'] as String;
+      final data = Map<String, dynamic>.from(res['data'] as Map);
+      final token = data['token'] as String;
       final p = await SharedPreferences.getInstance();
-      await p.setString('base_url', client.baseUrl);
-      await p.setString('token', token);
+      await p.setString(MobileAuthPrefs.baseUrl, client.baseUrl);
+      await client.applySession(
+        newToken: token,
+        expiresAt: data['expires_at']?.toString(),
+      );
       if (!mounted) return;
       Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute(
-          builder: (_) => ShellPage(client: ApiClient(client.baseUrl, token: token)),
+          builder: (_) => ShellPage(
+            client: ApiClient(
+              client.baseUrl,
+              token: client.token,
+              tokenExpiresAt: client.tokenExpiresAt,
+            ),
+          ),
         ),
         (_) => false,
       );
