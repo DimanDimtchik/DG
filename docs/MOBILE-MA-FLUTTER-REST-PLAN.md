@@ -1,7 +1,7 @@
 # Mitarbeiter-App Flutter — Vertiefung (tokenarm)
 
 > **Eine Chat-Session = eine Mini-ID.**  
-> Parent-Spec: [`MOBILE-APPS-PLAN.md`](MOBILE-APPS-PLAN.md) · Serie **M2** (Backend ✅, Flutter bisher **Skelett**).  
+> Parent-Spec: [`MOBILE-APPS-PLAN.md`](MOBILE-APPS-PLAN.md) · Serie **M2** (Backend ✅, Flutter Screens **Vertiefung** MF1–MF6).  
 > Kalender-Push **M1d ✅** (2026-12-02) — Geräte-Tabelle/FCM-Service wiederverwenden; **kein** Kalender-Chat mischen.  
 > **Nur Plan in diesem Ticket — keine Implementierung ohne Mini-ID-Auftrag.**
 
@@ -31,12 +31,12 @@ Stand: **2026-12-03** · Branch-Empfehlung: `DG/mobile-ma-…`
 
 ---
 
-## Ist (2026-12-02)
+## Ist (2026-12-03)
 
 | Baustein | Stand |
 |----------|--------|
-| Staff-API M2a–d | ✅ `MobileStaffApi` (Profil, Stempel, Konto, Abwesenheit, Schichten, Akte, Signatur) |
-| Flutter Skelett M2e–g | ✅ Lib-Split MF1a–f (`main` + Tabs + `signature_page`) |
+| Staff-API M2a–d | ✅ `MobileStaffApi` (Profil, Stempel, Konto, Abwesenheit, Schichten, Akte, Signatur, Staff-Push) |
+| Flutter Screens M2e–g | ✅ Vertiefung MF1–MF6 (Lib-Split, Auth, UX, Push, Tests, Store-Prep) |
 | Deep-Link Basis-URL | ✅ `app_links` in Bootstrap |
 | ES6 Unterschrift | ✅ |
 | Widget-Test | ✅ nur „MaterialApp baut“ |
@@ -91,7 +91,7 @@ Stand: **2026-12-03** · Branch-Empfehlung: `DG/mobile-ma-…`
 | **MF4** | Staff-Push (API + App, M1d wiederverwenden) | [x] MF4a–d ✅ |
 | **MF5** | Tests / Analyze | [x] MF5a–c ✅ |
 | **MF6** | Store-Prep (ohne Secrets) | [~] MF6a–c ✅ · MF6d Mensch |
-| **MF7** | Abschluss Parent-Haken | [ ] |
+| **MF7** | Abschluss Parent-Haken | [~] MF7a ✅ · weiter MF7b |
 
 ---
 
@@ -206,7 +206,7 @@ Voraussetzung: Migration **171**, `MobilePush*` Klassen (M1d ✅).
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| MF7a | `MOBILE-APPS-PLAN.md`: M2e–g von „Skelett“ → Vertiefung-Stand; Link Rest-Plan Haken | 🟢 | [ ] |
+| MF7a | `MOBILE-APPS-PLAN.md`: M2e–g von „Skelett“ → Vertiefung-Stand; Link Rest-Plan Haken | 🟢 | [x] 2026-12-03 |
 | MF7b | `TODOS.md` Mobile-Zeile: Vertiefung `[~]`/`[x]` je nach MF1–MF6 | 🟢 | [ ] |
 
 ---
@@ -221,7 +221,7 @@ Voraussetzung: Migration **171**, `MobilePush*` Klassen (M1d ✅).
 6. **MF5** + **MF6** parallel möglich  
 7. **MF7** Abschluss  
 
-**Nächster Code-Chat:** `MF7a` (Parent-Haken in `MOBILE-APPS-PLAN.md`) · **MF6d** = Mensch (Play Console).
+**Nächster Code-Chat:** `MF7b` (`TODOS.md` Mobile-Zeile) · **MF6d** = Mensch (Play Console).
 
 ---
 
