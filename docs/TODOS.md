@@ -97,7 +97,7 @@ Deploy: `bash bin/deploy-via-rsync.sh` (Cloud) oder `deploy.bat` (PC) → `bash 
 - [x] **ARAP-Prozent-Vorschlag:** Code bereits vorhanden; Jahresabschluss nutzt die resultierenden Ledger-/Folgejahresbuchungen, kein separater ARAP-Abschlussprozess
 - [~] **Mobile Apps (Flutter):** Spec [`MOBILE-APPS-PLAN.md`](MOBILE-APPS-PLAN.md) — **M0 ✅** · **M1a–e ✅** (Umbuchen + Push-Fundament) · **M2 Backend+Vertiefung ✅** · FCM-Key je Instanz Ops · MA-Vertiefung tokenarm [`MOBILE-MA-FLUTTER-REST-PLAN.md`](MOBILE-MA-FLUTTER-REST-PLAN.md) (**MF0–MF7 ✅** · MF6d Mensch / Play Console)
 - [x] **Multi-Firma Betrieb MB1–MB4** — SSO-Secret, Switcher-Smoke, Contact-Export/Import, Provision-Gates (`MULTI-FIRMA-KONZEPT.md` §15); **MB1–MB4 ✅** (KAS-Voll-Lauf nur auf expliziten Befehl)
-- [~] **LDAP Phase 2 (auf GEX45):** tokenarm [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) (**LP0–LP2b ✅** · **LP3a–b ✅** php-ldap + OpenLDAP loopback TLS · kein WordPress · optional LP2c · weiter **LP3c** / LP4) · Fach [`LDAP-INTEGRATION.md`](LDAP-INTEGRATION.md)
+- [~] **LDAP Phase 2 (auf GEX45):** tokenarm [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) (**LP0–LP2b ✅** · **LP3a–c ✅** php-ldap + OpenLDAP STARTTLS + readiness Extension-OK · kein WordPress · optional LP2c · weiter **LP4**) · Fach [`LDAP-INTEGRATION.md`](LDAP-INTEGRATION.md)
 - [~] **Amazon Business Stufe 2** — Code A0–A5 ✅ (Selftest `bin/amazon-business-stufe2-selftest.php`) · Fach: [`AMAZON-BUSINESS-STUFE2.md`](AMAZON-BUSINESS-STUFE2.md) · Plan: [`AMAZON-BUSINESS-REST-PLAN.md`](AMAZON-BUSINESS-REST-PLAN.md) · **[x] erst nach Live-Bestellung** · Onboarding API = Mensch parallel
 - [x] **Zeiterfassung Phase 2** — Z2a–Z2e ✅
 - [x] **Zeiterfassung Phase 3 Schichten** — Z3a–Z3d ✅
