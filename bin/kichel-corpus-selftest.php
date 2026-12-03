@@ -107,5 +107,59 @@ kr4_assert(
 );
 kr4_assert(!empty($answer['sources']), 'ist-versteuerung has sources', $answer['sources'] ?? null);
 
+// MS4a — Lohn-/SV-Kurztexte
+kr4_assert(count(KichelCorpus::laborShorttexts()) >= 2, 'at least 2 labor shorttexts', count(KichelCorpus::laborShorttexts()));
+
+foreach (KichelCorpus::laborShorttexts() as $laborEntry) {
+    $body = (string) ($laborEntry['body'] ?? '');
+    kr4_assert(
+        !preg_match('/\b\d{1,2}[,.]\d\s*%|\b\d{1,2}\s*%/', $body),
+        'labor shorttext ohne %-Hardcode: ' . (string) ($laborEntry['id'] ?? '?'),
+        $body
+    );
+}
+
+$milogHits = KichelCorpus::matchLaborShorttexts(KichelKnowledge::tokenize('gesetzlicher Mindestlohn Unterlohn'), 3);
+kr4_assert(
+    $milogHits !== [] && (($milogHits[0]['entry']['id'] ?? '') === 'labor-milog'),
+    'mindestlohn → labor-milog',
+    $milogHits[0]['entry']['id'] ?? null
+);
+
+$svHits = KichelCorpus::matchLaborShorttexts(KichelKnowledge::tokenize('Beitragssatz Krankenkasse Sozialversicherung'), 3);
+kr4_assert(
+    $svHits !== [] && (($svHits[0]['entry']['id'] ?? '') === 'labor-sv'),
+    'sozialversicherung → labor-sv',
+    $svHits[0]['entry']['id'] ?? null
+);
+
+$laborCand = KichelCorpus::laborEntryToCandidate($milogHits[0]['entry'], (int) $milogHits[0]['score']);
+$laborFact = KichelCorpus::chunkFromCandidate($laborCand);
+kr4_assert(
+    $laborFact !== null
+    && ($laborFact['type'] ?? '') === KichelRagFact::TYPE_TAX_NOTE
+    && ($laborFact['source_label'] ?? '') === 'CRM-Lohnkurztext'
+    && ($laborFact['source_ref'] ?? '') === 'labor:labor-milog'
+    && str_contains((string) ($laborFact['body'] ?? ''), 'MiLoG'),
+    'labor chunk label/ref',
+    $laborFact
+);
+
+$laborHit = KichelRetriever::retrieve($user, 'Was ist der gesetzliche Mindestlohn?');
+$laborRefs = array_map(static fn (array $f): string => (string) ($f['source_ref'] ?? ''), $laborHit['facts'] ?? []);
+kr4_assert(
+    ($laborHit['path'] ?? '') === 'candidates' && in_array('labor:labor-milog', $laborRefs, true),
+    'retrieve includes labor:labor-milog',
+    ['path' => $laborHit['path'] ?? null, 'refs' => $laborRefs]
+);
+
+$svHit = KichelRetriever::retrieve($user, 'Wo stelle ich Beitragsgruppe und Krankenkasse ein?');
+$svRefs = array_map(static fn (array $f): string => (string) ($f['source_ref'] ?? ''), $svHit['facts'] ?? []);
+kr4_assert(
+    in_array('labor:labor-sv', $svRefs, true),
+    'retrieve includes labor:labor-sv',
+    ['path' => $svHit['path'] ?? null, 'refs' => $svRefs]
+);
+
 echo $failed === 0 ? "ALL OK\n" : "FAILED {$failed}\n";
 exit($failed === 0 ? 0 : 1);

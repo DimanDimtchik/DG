@@ -394,6 +394,19 @@ final class KichelRetriever
             $raw[] = KichelCorpus::taxEntryToCandidate($entry, $score);
         }
 
+        // MS4a — Lohn-/SV-Kurztexte (Orientierung, keine %-Hardcodes)
+        foreach (KichelCorpus::matchLaborShorttexts($tokens, 5) as $laborMatch) {
+            $score = (int) ($laborMatch['score'] ?? 0);
+            if ($score < 4) {
+                continue;
+            }
+            $entry = $laborMatch['entry'] ?? [];
+            if (!is_array($entry)) {
+                continue;
+            }
+            $raw[] = KichelCorpus::laborEntryToCandidate($entry, $score);
+        }
+
         // KL3 — GII-Normen (Volltext-Index)
         if (self::isStatuteEnabled()) {
             foreach (self::statuteCandidates($query, $tokens) as $statuteRow) {

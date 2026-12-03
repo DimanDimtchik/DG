@@ -9,6 +9,9 @@ final class KichelCorpus
     /** @var list<array<string, mixed>>|null */
     private static ?array $taxShorttexts = null;
 
+    /** @var list<array<string, mixed>>|null */
+    private static ?array $laborShorttexts = null;
+
     /**
      * KR4a — Knowledge-Topic → RAG-Fakt (Quelle CRM-Hilfe).
      *
@@ -92,7 +95,8 @@ final class KichelCorpus
             KichelRagFact::TYPE_TOPIC => 'CRM-Hilfe',
             KichelRagFact::TYPE_FIELD => 'CRM-Feldhilfe',
             KichelRagFact::TYPE_MEDIA => 'CRM-Medien',
-            KichelRagFact::TYPE_TAX_NOTE => 'CRM-Steuerkurztext',
+            // MS4a: Lohnkurztexte nutzen kind=tax_note mit Label-Override
+            KichelRagFact::TYPE_TAX_NOTE => $labelOverride !== '' ? $labelOverride : 'CRM-Steuerkurztext',
             KichelRagFact::TYPE_STATUTE => $labelOverride !== '' ? $labelOverride : 'GII',
             KichelRagFact::TYPE_CASELAW => $labelOverride !== '' ? $labelOverride : 'RII',
             default => $labelOverride !== '' ? $labelOverride : 'CRM',
@@ -148,42 +152,18 @@ final class KichelCorpus
      */
     public static function matchTaxShorttexts(array $tokens, int $limit = 5): array
     {
-        if ($tokens === []) {
-            return [];
-        }
+        return self::matchShorttextEntries(self::taxShorttexts(), $tokens, $limit);
+    }
 
-        $scored = [];
-        foreach (self::taxShorttexts() as $entry) {
-            $score = 0;
-            $keywords = $entry['keywords'] ?? [];
-            if (!is_array($keywords)) {
-                continue;
-            }
-            foreach ($tokens as $token) {
-                foreach ($keywords as $keyword) {
-                    $kw = mb_strtolower((string) $keyword, 'UTF-8');
-                    if ($token === $kw) {
-                        $score += 8;
-                        continue;
-                    }
-                    if (mb_strlen($token, 'UTF-8') >= 3 && (str_contains($kw, $token) || str_contains($token, $kw))) {
-                        $score += 3;
-                    }
-                }
-                $title = mb_strtolower((string) ($entry['title'] ?? ''), 'UTF-8');
-                if ($title !== '' && str_contains($title, $token)) {
-                    $score += 1;
-                }
-            }
-            // Query-Tokens wie "19" + "ustg" / "kleinunternehmer"
-            if ($score > 0) {
-                $scored[] = ['entry' => $entry, 'score' => $score];
-            }
-        }
-
-        usort($scored, static fn (array $a, array $b): int => $b['score'] <=> $a['score']);
-
-        return array_slice($scored, 0, $limit);
+    /**
+     * MS4a — Lohn-/SV-Kurztexte matchen.
+     *
+     * @param list<string> $tokens
+     * @return list<array{entry: array<string, mixed>, score: int}>
+     */
+    public static function matchLaborShorttexts(array $tokens, int $limit = 5): array
+    {
+        return self::matchShorttextEntries(self::laborShorttexts(), $tokens, $limit);
     }
 
     /**
@@ -209,6 +189,31 @@ final class KichelCorpus
     }
 
     /**
+     * MS4a — Lohnkurztext → Kandidat (kind=tax_note, Label CRM-Lohnkurztext).
+     *
+     * @param array<string, mixed> $entry
+     * @return array{kind: string, score: int, title: string, body: string, href: string, action_label: string, dedupe: string, norm_label: string, source_label: string}
+     */
+    public static function laborEntryToCandidate(array $entry, int $score): array
+    {
+        $id = trim((string) ($entry['id'] ?? 'labor'));
+        $href = trim((string) ($entry['href'] ?? ''));
+        $action = trim((string) ($entry['action_label'] ?? ''));
+
+        return [
+            'kind' => 'tax_note',
+            'score' => $score,
+            'title' => trim((string) ($entry['title'] ?? 'Lohnkurztext')),
+            'body' => trim((string) ($entry['body'] ?? '')),
+            'href' => $href,
+            'action_label' => $action !== '' ? $action : 'Öffnen',
+            'dedupe' => 'labor:' . $id,
+            'norm_label' => trim((string) ($entry['norm_label'] ?? '')),
+            'source_label' => 'CRM-Lohnkurztext',
+        ];
+    }
+
+    /**
      * @return list<array<string, mixed>>
      */
     public static function taxShorttexts(): array
@@ -220,6 +225,64 @@ final class KichelCorpus
         }
 
         return self::$taxShorttexts;
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    public static function laborShorttexts(): array
+    {
+        if (self::$laborShorttexts === null) {
+            /** @var list<array<string, mixed>> $loaded */
+            $loaded = require __DIR__ . '/data/labor-shorttexts.php';
+            self::$laborShorttexts = $loaded;
+        }
+
+        return self::$laborShorttexts;
+    }
+
+    /**
+     * @param list<array<string, mixed>> $entries
+     * @param list<string> $tokens
+     * @return list<array{entry: array<string, mixed>, score: int}>
+     */
+    private static function matchShorttextEntries(array $entries, array $tokens, int $limit): array
+    {
+        if ($tokens === [] || $entries === []) {
+            return [];
+        }
+
+        $scored = [];
+        foreach ($entries as $entry) {
+            $score = 0;
+            $keywords = $entry['keywords'] ?? [];
+            if (!is_array($keywords)) {
+                continue;
+            }
+            foreach ($tokens as $token) {
+                foreach ($keywords as $keyword) {
+                    $kw = mb_strtolower((string) $keyword, 'UTF-8');
+                    if ($token === $kw) {
+                        $score += 8;
+                        continue;
+                    }
+                    if (mb_strlen($token, 'UTF-8') >= 3 && (str_contains($kw, $token) || str_contains($token, $kw))) {
+                        $score += 3;
+                    }
+                }
+                $title = mb_strtolower((string) ($entry['title'] ?? ''), 'UTF-8');
+                if ($title !== '' && str_contains($title, $token)) {
+                    $score += 1;
+                }
+            }
+            if ($score > 0) {
+                $scored[] = ['entry' => $entry, 'score' => $score];
+            }
+        }
+
+        usort($scored, static fn (array $a, array $b): int => $b['score'] <=> $a['score']);
+
+        return array_slice($scored, 0, $limit);
     }
 
     private static function confidenceFromScore(int $score): float

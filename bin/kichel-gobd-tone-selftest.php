@@ -56,6 +56,7 @@ foreach ($safeSamples as $sample) {
 $corpusFiles = [
     DG_ROOT . '/src/Kichel/data/knowledge.php',
     DG_ROOT . '/src/Kichel/data/tax-shorttexts.php',
+    DG_ROOT . '/src/Kichel/data/labor-shorttexts.php',
     DG_ROOT . '/src/Kichel/data/fields.php',
 ];
 foreach ($corpusFiles as $file) {

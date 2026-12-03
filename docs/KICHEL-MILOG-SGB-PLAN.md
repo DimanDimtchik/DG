@@ -80,7 +80,7 @@ Nach **KL0–5** (AO/UStG/EStG/HGB + BFH-Pilot) fehlen Mindestlohn- und Sozialve
 | **MS2c** | Whitelist + Import **SGB IV** (`sgb_4`) | 🟡 | [x] 2026-12-03 |
 | **MS2d** | Whitelist + Import **SGB V** (`sgb_5`) — eigener Schritt (Volumen) | 🟡 | [x] 2026-12-03 |
 | **MS3** | Offline-Fixtures + Selftests (Parser/Index/Retriever) | 🟡 | [x] 2026-12-03 (**MS3a–c**) |
-| **MS4** | Kurztexte Orientierung (CRM-Pfade Lohn/HR; **keine** %-Hardcodes) | 🟡 | [ ] |
+| **MS4** | Kurztexte Orientierung (CRM-Pfade Lohn/HR; **keine** %-Hardcodes) | 🟡 | [x] 2026-12-03 (**MS4a**) |
 | **MS5** | KL4-Updater: neue Abkürzungen im Snapshot/Diff | 🟡 | [ ] |
 | **MS6** | Dev-Import `ganz-om.de` + Super-Kichel-/Protokoll-Smoke | 🔴 | [ ] |
 | **MS7** | Abnahme / Docs-Haken (RAG-Training-Plan + TODOS) | 🟢 | [ ] |
@@ -270,18 +270,24 @@ Suite-Konvention wie KL3c/KL4c/KL5: neuer Offline-Selftest gehört in `bin/kiche
 
 ---
 
-## MS4 — Kurztexte (Orientierung) 🟡
+## MS4 — Kurztexte (Orientierung) 🟡 ✅ 2026-12-03 (**MS4a** = gesamtes MS4)
 
-Eigene Texte in `src/Kichel/data/tax-shorttexts.php` **oder** schlanke neue Datei `labor-shorttexts.php` + Retriever-Haken — **eine** Variante in der ID festlegen, kein Doppelkorpus.
+**Variante (fest):** eigene Datei `src/Kichel/data/labor-shorttexts.php` + Haken in `KichelCorpus` / `KichelRetriever` — **kein** Doppelkorpus in `tax-shorttexts.php`.
 
-| id (Vorschlag) | Keywords (Auszug) | Inhalt |
-|----------------|-------------------|--------|
-| `labor-milog` | mindestlohn, milog, unterlohn | Rahmen MiLoG + „Betrag siehe aktuelle Anpassungs-VO / Index“ + CRM-Pfad Lohn/HR wenn vorhanden |
-| `labor-sv` | sozialversicherung, krankenkasse, beitragsgruppe | Orientierung: Stammdaten MA, keine %-Erfindung; Norm SGB IV/V im Index |
+| Teil | Inhalt | Status |
+|------|--------|--------|
+| **MS4a1** | Datei `labor-shorttexts.php` mit `labor-milog` + `labor-sv` | [x] |
+| **MS4a2** | Corpus `matchLaborShorttexts` / `laborEntryToCandidate` (Label `CRM-Lohnkurztext`) | [x] |
+| **MS4a3** | Retriever-Haken; Selftest Keyword→Fact; Normfrage behält Statute | [x] |
+
+| id | Keywords (Auszug) | Inhalt |
+|----|-------------------|--------|
+| `labor-milog` | mindestlohn, milog, unterlohn | Rahmen MiLoG + Betrag nur über aktuelle MiLoV/Index + CRM `einstellungen&tab=lohn` |
+| `labor-sv` | sozialversicherung, krankenkasse, beitragsgruppe | Stammdaten am Kontakt; keine %-Erfindung; Norm SGB IV/V im Index |
 
 **Verboten:** feste Beitragssätze („X % KV“) als zeitlose Wahrheit.
 
-**Abnahme:** Selftest Keyword → Kurztext-Fact; bei Normfrage weiter Statute bevorzugt (Ranking nicht regressieren).
+**Abnahme MS4a:** Keyword → `labor:…`-Fact; GoBD-Tone scannt `labor-shorttexts.php`; bei „§ 1 MiLoG“ weiter Statute (`gii:milog:`) — ✅.
 
 **Nächste:** **MS5**.
 
@@ -358,3 +364,4 @@ SKP/OpenHands bleibt getrennt. Ollama/Proxy (SKC) weiter Voraussetzung für Form
 | 2026-12-03 | **MS3a ✅** Fixture-Inventar MiLoG/MiLoV5/SGB4/SGB5 unter `tests/fixtures/kichel/` abgenommen (XML mit MS2a–d); Selftests offline grün; MS3b–c offen |
 | 2026-12-03 | **MS3b ✅** `bin/kichel-milog-sgb-selftest.php` · Law-Hints MiLo/SGB · LegalPages ohne Melde-/Versicherungspflicht-Fehltreffer · MS3c Suite offen |
 | 2026-12-03 | **MS3c ✅** Suite-Haken `kichel-milog-sgb-selftest.php` in `kichel-rag-suite-selftest.php` · MS3 geschlossen · weiter MS4 |
+| 2026-12-03 | **MS4a ✅** (= MS4) `labor-shorttexts.php` · Corpus/Retriever · keine %-Hardcodes · Selftest Keyword→Fact · Normfrage Statute bleibt · weiter MS5 |
