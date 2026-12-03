@@ -96,7 +96,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | **LP7** | Gruppen→Rollen + JIT-Nachweis | [x] LP7a–b ✅ 2026-12-03 | 🔴 |
 | **LP8** | Optional `ldap_only` (nach Hybrid grün) | [x] LP8a–c ✅ 2026-12-03 | 🔴 |
 | **LP9** | ~~WordPress~~ | [x] **gestrichen** | — |
-| **LP10** | Closeout Docs/Haken | [~] LP10a–b ✅ · LP10c offen | 🟢 |
+| **LP10** | Closeout Docs/Haken | [x] LP10a–c ✅ 2026-12-03 | 🟢 |
 
 **Reihenfolge:** LP0–LP1 ✅ → LP2a–b ✅ → (**LP2c** optional) → **LP3** → LP4 → LP5 → LP6 → (LP7) → (LP8) → LP10.  
 **LP3+** nur mit Auftrag auf GEX45. DNS-Cutover **PB4** ist **kein** Blocker für Probe-LDAP auf `crm-gex` / GEX-Instanz.
@@ -308,7 +308,7 @@ WordPress / dg-user / OpenStage **nicht** Teil Phase 2. Historische Notizen nur 
 |----|---------|-------|--------|
 | LP10a | `LDAP-INTEGRATION.md` Checkliste abhaken | 🟢 | [x] 2026-12-03 |
 | LP10b | `TODOS.md` + IQ-STROM §C2 Haken | 🟢 | [x] 2026-12-03 |
-| LP10c | Welche Instanzen hybrid/ldap_only (nur Ops-Doc) | 🟢 | [ ] |
+| LP10c | Welche Instanzen hybrid/ldap_only (nur Ops-Doc) | 🟢 | [x] 2026-12-03 |
 
 **Nachweis LP10a:** In [`LDAP-INTEGRATION.md`](LDAP-INTEGRATION.md) § Checkliste Go-Live sind alle technischen Haken LP3–LP8 (Migration 078, Readiness, Hybrid-Login, Gruppen/JIT, Break-Glass, ldap_only Freigabe/Smoke/Rollback) **[x]**. Offen nur Doc-Closeout **LP10b** (TODOS + IQ-STROM §C2) und **LP10c** (Instanz-Modi Ops-Doc). Kein Code, kein Ops, keine Secrets, kein WordPress.
 
@@ -320,6 +320,11 @@ WordPress / dg-user / OpenStage **nicht** Teil Phase 2. Historische Notizen nur 
 **Prompt LP10b:**  
 `Nur Mini-ID LP10b laut docs/LDAP-PHASE2-REST-PLAN.md. Nur TODOS.md + IQ-STROM §C2 Haken. Kein Instanz-Ops-Doc (LP10c).`
 
+**Nachweis LP10c (ohne Secrets):** Ops-Tabelle in [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md) § LDAP Auth-Modus. Live 2026-12-03: GEX45-Probe `crm-gex.ganz-soft.de` / `instances/ganz-om.de` → CRM-Modus **hybrid**, `ldap.local.php` enabled, Readiness **BEREIT**. All-Inkl-CRM (`dg.ganz-soft.de`, `ganz-om.de`, `dg.ganz-om.de`, `ganz-soft.de`, `kontur-cosmetics.de`) → **local**, keine `ldap.local.php`. `office.iqstrom.com` → keine `ldap.local.php` (Default local). **Keine** Instanz `ldap_only`. Kein Produktcode, keine Secrets.
+
+**Prompt LP10c:**  
+`Nur Mini-ID LP10c laut docs/LDAP-PHASE2-REST-PLAN.md. Nur Ops-Doc Instanz-Modi hybrid/ldap_only. Keine Secrets. Kein Tenant im Produktcode.`
+
 ---
 
 ## Abnahme (Mindest-Go-Live = LP6)
@@ -330,7 +335,7 @@ WordPress / dg-user / OpenStage **nicht** Teil Phase 2. Historische Notizen nur 
 - [x] Keine Secrets in Git (`ldap.local.php` nicht committed) — LP4a–c
 - [x] AuditLog Login nachvollziehbar — `login_success` LDAP (LP6a) + lokal (LP6c); `login_failed` Hybrid (LP6b)
 
-Optional: LP7 ✅ → LP8 ✅ → LP10 (LP10a–b ✅ · LP10c offen).
+Optional: LP7 ✅ → LP8 ✅ → LP10 ✅ (LP10a–c).
 
 ---
 

@@ -167,8 +167,8 @@ Tokenarm: [`PHASE-B-REST-PLAN.md`](PHASE-B-REST-PLAN.md) · Hardware: [`SERVER-M
 
 ### C2 · Auth / Betrieb
 
-- [~] **LDAP Phase 2 (GEX45, ohne WordPress):** `ldap.local.php` + Hybrid-Login (Mini-IDs **LP0–LP10**, LP9 gestrichen) — LP0–LP4 ✅ · LP5b/LP6a–c ✅ (Mindest-Go-Live) · LP7 ✅ · **LP8a–c ✅** (ldap_only Freigabe/Smoke/Rollback hybrid) · **LP10a–b ✅** · weiter **LP10c** (Instanz-Modi Ops-Doc)  
-  → tokenarm [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) · Fach [`LDAP-INTEGRATION.md`](LDAP-INTEGRATION.md)
+- [x] **LDAP Phase 2 (GEX45, ohne WordPress):** `ldap.local.php` + Hybrid-Login (Mini-IDs **LP0–LP10**, LP9 gestrichen) — LP0–LP4 ✅ · LP5b/LP6a–c ✅ (Mindest-Go-Live) · LP7 ✅ · **LP8a–c ✅** · **LP10a–c ✅** Closeout · Instanz-Modi Ops: [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md) § LDAP (Probe **hybrid**; KAS **local**; kein `ldap_only`)  
+  → tokenarm [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) · Fach [`LDAP-INTEGRATION.md`](LDAP-INTEGRATION.md) · optional LP5a/LP2c offen
 - [ ] Backup-Konzept Hetzner (DB + Belege + Zertifikate offline)
 - [ ] Retention / Löschkonzepte Übersicht vervollständigen
 
