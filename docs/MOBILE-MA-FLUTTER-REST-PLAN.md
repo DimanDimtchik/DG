@@ -79,7 +79,7 @@ Stand: **2026-12-03** · Branch-Empfehlung: `DG/mobile-ma-…`
 | Block | Inhalt | Status |
 |-------|--------|--------|
 | **MF0** | Doc / Inventar | [x] 2026-12-02 |
-| **MF1** | Lib-Split (ohne Verhaltensänderung) | [~] MF1a–d ✅ · MF1e/f offen |
+| **MF1** | Lib-Split (ohne Verhaltensänderung) | [~] MF1a–e ✅ · MF1f offen |
 | **MF2** | Auth-Härte (401, Refresh, Fehlermeldungen) | [ ] |
 | **MF3** | Screen-Politur (Stempel → Profil) | [ ] |
 | **MF4** | Staff-Push (API + App, M1d wiederverwenden) | [ ] |
@@ -115,7 +115,7 @@ Ziel: `main.dart` wartbar; **kein** Feature-Zuwachs in diesem Block.
 | MF1b | Extrahieren: Bootstrap + Login | 🟡 | [x] 2026-12-02 | `lib/bootstrap_page.dart`, `lib/login_page.dart` |
 | MF1c | Extrahieren: Shell + Navigation | 🟡 | [x] 2026-12-03 | `lib/shell_page.dart` |
 | MF1d | Extrahieren: Stempel + Konto Tabs | 🟡 | [x] 2026-12-02 | `lib/clock_tab.dart`, `lib/konto_tab.dart` |
-| MF1e | Extrahieren: Abwesenheit + Schicht | 🟡 | [ ] | `lib/absences_tab.dart`, `lib/shifts_tab.dart` |
+| MF1e | Extrahieren: Abwesenheit + Schicht | 🟡 | [x] 2026-12-03 | `lib/absences_tab.dart`, `lib/shifts_tab.dart` |
 | MF1f | Extrahieren: Akte + Profil (Signatur-Page bleibt) | 🟡 | [ ] | `lib/docs_tab.dart`, `lib/profile_tab.dart` |
 
 **Prompt MF1a:**  
@@ -215,7 +215,7 @@ Voraussetzung: Migration **171**, `MobilePush*` Klassen (M1d ✅).
 6. **MF5** + **MF6** parallel möglich  
 7. **MF7** Abschluss  
 
-**Nächster Code-Chat:** `MF1e` (Abwesenheit + Schicht auslagern).
+**Nächster Code-Chat:** `MF1f` (Akte + Profil auslagern).
 
 ---
 

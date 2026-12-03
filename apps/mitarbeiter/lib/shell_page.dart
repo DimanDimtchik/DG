@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'absences_tab.dart';
 import 'api_client.dart';
 import 'bootstrap_page.dart';
 import 'clock_tab.dart';
 import 'konto_tab.dart';
-import 'main.dart' show AbsencesTab, DocsTab, ProfileTab, ShiftsTab;
+import 'main.dart' show DocsTab, ProfileTab;
+import 'shifts_tab.dart';
 
 class ShellPage extends StatefulWidget {
   const ShellPage({super.key, required this.client});
