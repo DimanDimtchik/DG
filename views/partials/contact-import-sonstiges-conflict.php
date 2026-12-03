@@ -14,11 +14,21 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
 }
 ?>
 <section class="dg-panel dg-panel--warning dg-mb-4 dg-stack">
-  <h2 class="dg-subsection-title">Nummernkonflikt</h2>
+  <h2 class="dg-subsection-title">Nummernkonflikt (<?= count($conflictRows) ?>)</h2>
   <p class="dg-muted">
     Diese Nummern sind bereits vergeben. Treffer prüfen und korrigieren, neu vergeben oder die Zeile überspringen.
     Kein stilles Überschreiben. Noch nicht gespeichert.
   </p>
+  <?php if (count($conflictRows) >= 5) : ?>
+    <form method="post" action="/app?page=kontakte" class="dg-form">
+      <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+      <input type="hidden" name="contact_import_sonstiges_conflict_reallocate_all" value="1">
+      <div class="dg-form-actions">
+        <button type="submit" class="dg-button dg-button--primary">Alle <?= count($conflictRows) ?> Konflikte neu vergeben</button>
+      </div>
+      <p class="dg-field-hint">Vergibt für jede Konfliktzeile eine freie Nummer aus dem Nummernkreis (Datei- und DB-Nummern werden ausgespart).</p>
+    </form>
+  <?php endif; ?>
   <form method="post" action="/app?page=kontakte" class="dg-form">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
     <input type="hidden" name="contact_import_sonstiges_conflict_resolve" value="1">

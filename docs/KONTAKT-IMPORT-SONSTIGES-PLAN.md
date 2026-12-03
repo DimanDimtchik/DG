@@ -137,6 +137,8 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 
 **CI4-Notiz:** Partial `views/partials/contact-import-sonstiges-conflict.php` · `buildConflicts` / `applyConflictActions` · POST `contact_import_sonstiges_conflict_resolve` · nach Remap-Accept Konflikte neu berechnet · Selftest `bin/contact-import-sonstiges-ci4-selftest.php`. Noch kein finales Speichern.
 
+**CI4b (2026-12-01):** Allocator spart Datei- + DB-Nummern aus (`prescanFileClaimedNumbers` / `makeAvoidingAllocator`) — verhindert Massen-LiefNr-Konflikte durch Kreis vs. Datei. UI: „Alle Konflikte neu vergeben“ · POST `contact_import_sonstiges_conflict_reallocate_all` · Selftest `bin/contact-import-sonstiges-ci4b-selftest.php`.
+
 ---
 
 ### CI5 — Liste Mitarbeiter-Verdacht

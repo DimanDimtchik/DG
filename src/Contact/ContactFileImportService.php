@@ -61,9 +61,13 @@ final class ContactFileImportService
         }
 
         $source = InstallImportSourcePresets::normalize((string) ($post['import_source'] ?? 'other'));
-        $defaultRole = trim((string) ($post['default_role'] ?? 'kunde'));
+        $defaultRole = trim((string) ($post['default_role'] ?? ''));
         if ($defaultRole === '') {
-            $defaultRole = 'kunde';
+            throw new InvalidArgumentException('Bitte Standard-Rolle / Modus wählen (für Kunden+Lieferanten: Sonstiges).');
+        }
+        $allowedRoles = ['mitarbeiter', 'kunde', 'lieferant', 'sonstiges'];
+        if (!in_array($defaultRole, $allowedRoles, true) && !ContactImportSonstigesNumbers::isMode($defaultRole)) {
+            throw new InvalidArgumentException('Unbekannte Standard-Rolle / Modus.');
         }
         $forceRole = !empty($post['force_role']) ? $defaultRole : null;
         $createCalendar = !empty($post['create_calendar']);
@@ -98,8 +102,17 @@ final class ContactFileImportService
         if ($isSonstiges) {
             $customerDoc = NumberRangeSettings::document('customer');
             $supplierDoc = NumberRangeSettings::document('supplier');
-            $custAlloc = ContactImportSonstigesNumbers::makeAllocator($customerDoc);
-            $suppAlloc = ContactImportSonstigesNumbers::makeAllocator($supplierDoc);
+            $dbUsed = ContactImportSonstigesNumbers::loadUsedNumbersFromDatabase();
+            $fileUsed = ContactImportSonstigesNumbers::prescanFileClaimedNumbers(
+                $stored,
+                $source,
+                $customerDoc,
+                $supplierDoc
+            );
+            $usedCustomer = $dbUsed['customer'] + $fileUsed['customer'];
+            $usedSupplier = $dbUsed['supplier'] + $fileUsed['supplier'];
+            $custAlloc = ContactImportSonstigesNumbers::makeAvoidingAllocator($customerDoc, $usedCustomer);
+            $suppAlloc = ContactImportSonstigesNumbers::makeAvoidingAllocator($supplierDoc, $usedSupplier);
             $options['sonstiges_next_customer'] = $custAlloc['next'];
             $options['sonstiges_next_supplier'] = $suppAlloc['next'];
             $options['sonstiges_customer_document'] = $customerDoc;

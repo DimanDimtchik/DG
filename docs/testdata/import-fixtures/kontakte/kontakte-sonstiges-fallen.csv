@@ -1,0 +1,592 @@
+﻿Kundennummer;Lieferantennummer;Firmenname;Anrede;Kontakt;Vorname;Nachname;Steuernummer;"Umsatzsteuer ID";Notiz;"KDNR bei Lieferant";"Straße (Rechnungsadresse 1)";"Adresszusatz (Rechnungsadresse 1)";"Ort (Rechnungsadresse 1)";"PLZ (Rechnungsadresse 1)";"Land (Rechnungsadresse 1)";"Straße (Lieferadresse 1)";"Adresszusatz (Lieferadresse 1)";"Ort (Lieferadresse 1)";"PLZ (Lieferadresse 1)";"Land (Lieferadresse 1)";"Rufnummer (Geschäftlich 1)";"Rufnummer (Geschäftlich 2)";"Rufnummer (Mobil 1)";"Rufnummer (Fax 1)";"Rufnummer (Büro 1)";"E-Mail (Geschäftlich 1)";"E-Mail (Geschäftlich 2)";"E-Mail (Privat 1)";"Anrede (Ansprechpartner 1)";"Vorname (Ansprechpartner 1)";"Nachname (Ansprechpartner 1)";"Rufnummer (Ansprechpartner 1)";"E-Mail (Ansprechpartner 1)";Rolle
+ALT-998877;LIEF-XYZ;"FALLEN Format-fremd GmbH";Firma;"FALLEN Format-fremd GmbH";;;;;;;"Fallenweg 1";;Schweinfurt;97421;DE;;;;;;;;;;;fallen.format@demo-import.ganz-om.invalid;;;;;;;;
+;;"FALLEN Ohne Nummern KG";Firma;"FALLEN Ohne Nummern KG";;;;;;;"Fallenweg 1";;Schweinfurt;97421;DE;;;;;;;;;;;fallen.ohnenr@demo-import.ganz-om.invalid;;;;;;;;
+K-999001;;"FALLEN Nur-fremde-KdNr UG";Firma;"FALLEN Nur-fremde-KdNr UG";;;;;;;"Fallenweg 1";;Schweinfurt;97421;DE;;;;;;;;;;;fallen.nurkd@demo-import.ganz-om.invalid;;;;;;;;
+10297;70999;"FALLEN Konflikt gleiche KdNr";Firma;"FALLEN Konflikt gleiche KdNr";;;;;;;"Fallenweg 1";;Schweinfurt;97421;DE;;;;;;;;;;;fallen.konflikt@demo-import.ganz-om.invalid;;;;;;;;
+;;;Frau;"Mara Fallen-MA";Mara;Fallen-MA;;;;;"Fallenweg 1";;Schweinfurt;97421;DE;;;;;;;;;;;fallen.mitarbeiter@demo-import.ganz-om.invalid;;;;;;;;mitarbeiter
+10297;;"Abele GmbH";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;SUP-70381;"Abele GmbH";;;;;;DE144958225;;;"Hintere Gasse 2-4";;Sersheim;74372;DE;;;;;;'+49704233938;;;;;info@abele-sersheim.de;;;;;;;;
+;70179;"Achim Schmidt";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10220;;"Achim Schmidt";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70085;Action;;;;;;DE267643744;;;"Graf-Egbert-Straße 19";;Schüttorf;48465;DE;;;;;;;;;;;;;;;;;;;
+;70402;;;"Ernst Otto Afflerbach";"Ernst Otto";Afflerbach;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70214;Agip;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70120;Aldi;;;;;;DE182558453;;;"Neckarstrasse 72";;;71686;DE;;;;;;;;;;;;;;;;;;;
+;70060;"Alexander Plättner";;;;;205/258/70228;DE346311229;;;"Maeko-Dyga-Str. 7";;Hammelburg;97762;DE;;;;;;'+4915906768484;;;;;;;;;;;;;
+10255;70321;"Alexander Trupp und Mario Solla GbR";;;;;;;"Lagerhalle Salz ab 15.03.2026";;"Ludwig-Elsbett-Straße 16";;Salz;97616;DE;;;;;;015778388013;;;;;;;;Herr;Alexander;Trupp;015778388013;;
+;70325;"Alexander Trupp Und Mario Solla Gbr";;;;;;;;;"Ludwig-Elsbett-Straße 16";;Salz;97616;DE;;;;;;;;;;;;;;;;;;;
+;70278;"Alexander Tucan";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70405;"Alexander Völker";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70289;"Alex Hepelmann";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10171;70068;;Herr;"Khaled Alhammada";Khaled;Alhammada;;;;;"Roßbrunnstr. 11";;Schweinfurt;97421;DE;;;;;;;;;;;;;;;;;;;
+10152;;"All-in-Energy GmbH";;;;;;;;;"Spitalstraße 37";;Schweinfurt;97421;DE;;;;;;;;;;;buchhaltung@all-in-energy.de;info@iqstrom.de;;;;;;;
+;70053;"All-In-Energy GmbH";;;;;257/128/00715;DE364494342;;;"Spitalstraße 37";;Schweinfurt;97421;DE;;;;;;'+4915258581879;;;;;info@all-in-energy.de;;;Herr;Johann;Haas;;;
+10188;;"Almut Preuschhof";;;;;;;;;"Mustleitenstraße 4";;"Schwaig Bei Nürnberg";90571;DE;;;;;;;;;;;;;;;;;;;
+10122;70012;"Amazon Europe Core S.à r.l.";;;;;;;;;"38 avenue John F. Kennedy";;Luxemburg;1855;LU;;;;;;'+4918063453001;;;;;;;;;;;;;
+;70205;Ameis;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10195;;Ameis;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70213;"ams reese gmbh";;;;;;;;;"Carl-Zeiss-Str 6";;Schweinfurt;97424;DE;;;;;;;;;;;;;;;;;;;
+;70177;"Amt Für Digitalisierung, Breitband Und Vermessung";;;;;;DE129523541;;;"Otto-Hahn-Straße 18";;"Bad Neustadt";97616;DE;;;;;;;;;;;;;;;;;;;
+;70100;Amtsgericht;;;;;;;;;"PF 1120";;"Bad Kissingen";97661;DE;;;;;;;;;;;;;;;;;;;
+10003;;;Herr;"Anatoli Ananin";Anatoli;Ananin;;;;;"Kemmathen 4";;Flachslanden;91604;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+;70288;"Andrea Geiselsoeder";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10310;;"Anita Theiß";;;;;;;;;"Kastanienweg 10";;Homberg;34578;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+;70390;"Anton Kürzinger GmbH";;;;;;;;;"Rederstr 22";;"Bad Neustadt";97616;DE;;;;;;'+499771630015;;;;;;;;;;;;;
+;70141;"Anton Manfred";;;;;;;;;"Sicherstraße 32";;Würzburg;97070;DE;;;;;;;;;;;;;;;;;;;
+10125;70015;"AOK Bayern";;;;;;;"KK-Betriebsnummer: 87880235
+AG-Betriebsnummer: 74400491
+Montag bis Dienstag
+09:00 - 16:30 Uhr
+Mittwoch
+09:00 - 13:00 Uhr
+Donnerstag
+09:00 - 18:00 Uhr
+Freitag
+09:00 - 13:00 Uhr
+Sie können vorab einen Termin buchen. Das geht für Sie ganz einfach über unser Online-Formular oder unsere Servicehotline 089 22844050.";OB-74400491;"Am Zollberg 2-4";;"Bad Neustadt";97616;DE;;;;;;9771623010;;;;;;;;;;;;;
+10232;70169;"AOK Bayern Die Gesundheitskasse";;;;;;;;74400491;"Carl-Wery-Str. 28";;München;81739;DE;;;;;;;;;;;;;;;;;;;
+;70394;"AOK Hessen";;;;;;;;74400491;"Basler Strasse 2";;"Bad Homburg";61352;DE;;;;;;;;;;;;;;;;;;;
+10301;70314;"AOK PLUS";;;;;;;;74400491;"Sternplatz 7";;Dresden;01067;DE;;;;;;;;;;;;;;;;;;;
+;70164;"Apm Autoteile GmbH";;;;;;DE317305429;;;"Bielefelderstraße 3F";;Sülzetal;39171;DE;;;;;;;;;;;;;;;;;;;
+10131;70021;"Aral AG";;;;;27/151/00447;DE118616994;;;"Wittener Straße 45";;Bochum;44789;DE;;;;;;'+492343150;;;;;info@aral.de;;;;;;;;
+;70339;"Aral Österreich";;;;;;ATU65337058;;;;;;;;;;;;;;;;;;;;;;;;;;
+10280;70300;ARD;;;;;;;"ARD ZDF Deutschlandradio GEZ Beitragsservice Rundfunk";;;;;;;;;;;;;;;;;;;;;;;;;
+;70298;ASFiNAG;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70191;"Asia-Mongolisches Haus";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70258;"Asia World";;;;;249/257/11221;;;;31;;Schweinfurt;97424;DE;;;;;;'+4997215417298;;;;;;;;;;;;;
+;70061;"Asvendo GmbH";;;;;;IT00367369998;;;"Haberstraße 15";;Heidelberg;69126;DE;;;;;;;;;;;info@asvendo.de;;;;;;;;
+10176;;"Autargy GmbH";;;;;;;;;"Limbach 35";;Pommersfelden;96178;DE;;;;;;;;;;;3ff51e11-1d96-488a-bb12-562fd78b4052@uploadmail.datev.de;projektmanagement@autargy.eu;;Herr;Julius-Friedrich;Ostermai;;;
+;70263;Autodoc;;;;;;DE260634589;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70170;"Autohaus Heermann Und Rhein GmbH";;;;;;DE145765147;;;"Ludwig-Elsbett-Straße 1";;Salz;97616;DE;;;;;;;;;;;;;;;;;;;
+;70075;"Auto SPA Hein";;;;;;;;;"Am Langen Hans 27";;"Bad Neustadt An Der Saale";97616;DE;;;;;;;;;;;;;;;;;;;
+;70248;"autoteile prime";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70196;"Autowelt GmbH";;;;;;DE252264977;;;"Raiffeisenplatz 1-3";;"Bad Neustadt";97616;DE;;;;;;;;;;;;;;;;;;;
+;70388;"Avanti Pizza & Pasta";;;;;;;;;"Marktplatz 2A";;Baunatal;34225;DE;;;;;;'+495614913629;;;;;info@avanti-baunatal.de;;;;;;;;
+;70370;"A.V. Veronika Völker";;;;;;;;;"Henneberger Straße 8";;Gersfeld;36129;DE;;;;;;;;;;;;;;;;;;;
+;70201;"Awg Allgemeine Warenvertriebs-GmbH";;;;;;DE145338635;;;"Riedgraben 7";;"Bad Kissingen";97688;DE;;;;;;;;;;;;;;;;;;;
+10162;70050;"AW-Tools Fachhandel für Elektrowerkzeuge";;;;;064/287/02091;DE211952519;;1518822;"Mühlenstraße 13";;Seelow;15306;DE;;;;;;"'+493346 4291968";;;;;shop@aw-tools.de;;;;;;;;
+10248;;Axa;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70294;Axa;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70117;"B&B Hotel Leipzig-Nord";;;;;;DE298095507;;;"Torgauer Straße 277a";;Leipzig;04347;DE;;;;;;;;;;;;;;;;;;;
+10111;;;Herr;"Gerhard Barczik";Gerhard;Barczik;;;;;"Tulpenweg 2";;Rödelmaier;97618;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+;70145;;Herr;"Eraslan Baris";Eraslan;Baris;;;;;;;Schwandorf;92421;DE;;;;;;;;;;;;;;;;;;;
+10167;70062;Barmer;;;;;;DE121009029;;74400491;"Axel-Springer-Straße 44";;Berlin;10969;DE;;;;;;08003331010;;;;;service@barmer.de;;;;;;;;
+10300;70228;BARMER;;;;;;;;74400491;"Lichtscheider Str. 89";;Wuppertal;42285;DE;;;;;;;;;;;;;;;;;;;
+10275;;;Herr;"Marco Bäßler";Marco;Bäßler;;;;;"Am Kirchacker 3";;Knüllwald;34593;DE;;;;;;;;;;;info@iqstrom.de;a.schaefer@se-energiekonzepte.de;;;;;;;
+10177;70077;"Bauamt Bad Neustadt";;;;;;;"Mo-Di: 8-12 und 14-16
+Mi: 8-12
+Do: 8-12 und 14-18
+Fr: 8-12";;"Alte Pfarrgasse 3";;"Bad Neustadt an der Saale";97616;DE;;;;;;'+4997719106310;'+4997719106312;;;;bauverwaltung@bad-neustadt.de;;;;;;;;
+;70302;"Baudi Süd GmbH & Co. KG";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10157;70045;"BAUHAUS E-Business Gesellschaft für Bau- und Hausbedarf mbH & Co. KG";;;;;;DE815358358;;;"Gutenbergstraße 21";;Mannheim;68167;DE;;;;;;"'+49621 3905 1000";;;;;service@bauhaus.info;;;;;;;;
+10273;;;Herr;"Hendrik Bäulke";Hendrik;Bäulke;;;;;"Langgönser Straße 3";;Pohlheim;35415;DE;;;;;;;;;;;info@iqstrom.de;a.schaefer@se-energiekonzepte.de;;;;;;;
+10268;;"bavaria City Fonds KG";;;;;;;;;"Am Bogen 32";;Eichenau;82223;DE;;;;;;;;;;;;;;;;;;;
+10269;;"bavaria City Fonds KG";;;;;;;;;"Am Bogen 32";;Eichenau;82223;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+;70091;"Bayerisches Polizeiverwaltungsamt Zentrale Bußgeldstelle";;;;;;;;;"Mönchshofstr 43";;Viechtach;94234;DE;;;;;;;;;;;;;;;;;;;
+10194;;Baywa;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70203;Baywa;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10271;;;Frau;"Sabine Becker";Sabine;Becker;;;;;"Wartburgstr. 25";;Schwalmstadt;34613;DE;;;;;;;;;;;info@iqstrom.de;a.schaefer@se-energiekonzepte.de;;;;;;;
+;70220;"Beck Gerold";;;;;;;;;"Meininger Str 18";;"Bad Neustadt";97616;DE;;;;;;;;;;;;;;;;;;;
+10192;;"Beck Gerold";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70187;"Beck Gerold";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70153;"Beny Hotel Apartments GmbH";;;;;;DE316767447;;;"Im Tal 1";;"Bad Bellingen";79415;DE;;;;;;;;;;;;;;;;;;;
+;70235;;Herr;"Eugen Benzler";Eugen;Benzler;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10126;70016;;Herr;"Johann Benzler";Johann;Benzler;;;"Mitarbeiternummer: 1
+Rechnungsnummer für Lohnabrechnung: 43812706579";;"Meiningerstr. 20";;"Bad Neustadt an der Saale";97616;DE;;;;;;;;;;;j.benzler@iqstrom.de;;;;;;;;
+;70351;"Berufsgenossenschaft ETEM";;;;;;;;;"Gustav-Heinemann-Ufer 130";;Köln;50968;DE;;;;;;;;;;;;;;;;;;;
+10225;;;Frau;"Babelsberg Bezverkha";Babelsberg;Bezverkha;;;;;"Moosburger Weg 10";;Maintal;63477;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+10151;70040;"BG ETEM";;;;;219/5880/1816;DE814331971;"IK-NR: 120590446
+Betriebsnummer( BBNRUV ): 37916971
+Unternehmensnummer ( UNR.S): 825715894217001
+PIN: 63619
+Mietgliedschaft seit dem 06.05.2024";825715894217001;"Frauentorgraben 29";;Nürnberg;90443;DE;;;;;;022137780;'+4991124990;;'+49221377821199;;ba.koeln@bgetem.de;MuB_Team.Schlenger@bgetem.de;;;;;;;
+10172;70067;"BKK SKD";;;;;;;;74400491;;;;;;;;;;;;;;;;;;;;;;;;
+10227;;;Herr;"Manfred Blassauer";Manfred;Blassauer;;;;;"Pfarrer-Hußlein-Str. 7";;Höchberg;97204;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+;70244;"Blatterspiel Michael";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70310;Bohlinger-Seeapartaments;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10267;;;Frau;"Petra Bomsdorf";Petra;Bomsdorf;;;;;"Nikolaus-Otto-Ring 8";;Baunatal;34225;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+10173;70069;"Böttcher AG";;;;;;DE219636488;;45488367;"Stadtrodaer Landstraße 1";;Jena-Zöllnitz;07751;DE;;;;;;;;;;;info@bueromarkt-ag.de;;;;;;;;
+;70115;"Brandl Hans Dieter";;;;;;;;;"Buchgasse 3";;Obertraubling;93083;DE;;;;;;;;;;;;;;;;;;;
+;70279;"Bsh Bauelemente-Steuerungsbau-Hofmann GmbH";;;;;;DE190962398;;;;;Großeicholzheim;74743;DE;;;;;;'+4962931334;;;;;;;;;;;;;
+10184;;"Bundesagentur für Arbeit-Se rvice-Haus";;;;;;;;;"Keselstr 14A";;Kempten;87435;DE;;;;;;;;;;;;;;;;;;;
+;70375;"Bundesanzeiger Verlag GmbH";;;;;;DE122787997;;;"Amsterdamer Str. 192";;Köln;50735;DE;;;;;;"'+49 221 97668-0";;;;;Rechnung@bundesanzeiger.de;;;;;;;;
+10146;70034;;Herr;"Alexander Busch";Alexander;Busch;;;;;"Meininger Str. 18";;"Bad Neustadt an der Saale";97616;DE;;;;;;;;;;;;;;;;;;;
+;70245;"Busch Und Benzler Verwaltung";;;;;;;;;"Hintere Straße 22";;Münnerstadt;97702;DE;;;;;;;;;;;;;;;;;;;
+10169;70064;;Herr;"Pavlo Butenko";Pavlo;Butenko;;;;;"Peter-Herrlein-Str. 2";;"Saal an der Saale";97633;DE;;;;;;;;;;;;;;;;;;;
+;70251;Cakar;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10170;70065;;Herr;"Oleh Chekan";Oleh;Chekan;;;;;"Hauptstr. 55";;Schwebheim;97525;DE;;;;;;;;;;;;;;;;;;;
+;70341;"Christian Simon";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70114;"Christoph Kroschke GmbH";;;;;;DE811887896;;;"Ladestraße 1";;Ahrensburg;22926;DE;;;;;;;;;;;;;;;;;;;
+10229;;"Clavell sro";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70272;"Clavell sro";;;;;;;;;;;Bratislava;81109;SK;;;;;;;;;;;;;;;;;;;
+;70395;"Cleverlog-Autoteile GmbH";;;;;;DE276957437;;;"Westhafenstraße 1";;Berlin;13353;DE;;;;;;'+493030808048;;;;;info@motointegrator.de;;;;;;;;
+10201;70227;coeo;;;;;;DE301556580;;;"Postfach 10 03 20";;Dormagen;41521;DE;;;;;;02133-2463888;;;;;kontakt@coeo-inkasso.de;;;;;;;;
+;70363;"Constantin Schmitt";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70097;"Coop Genossenschaft";;;;;;;;;"Postfach 2550";;Basel;4002;DE;;;;;;;;;;;;;;;;;;;
+10145;70033;"Couche-Tard Deutschland GmbH & Co. KG";;;;;;DE362357373;;;"Jean-Monnet-Str. 2";;Berlin;10557;DE;;;;;;'+49202760;;;;;ck.de-communication@circlekeur.com;;;;;;;;
+;70295;"C und A";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10114;;;Herr;"Ruslan Cyganok";Ruslan;Cyganok;;;;;"Hauptstraße 85";;Dittelbrunn;97456;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+;70122;Dachreiter;;;;;;DE112598244;;;"Raiffeisenstr. 24 26";;Rosbach;61191;DE;;;;;;;;;;;;;;;;;;;
+;70136;"Dalins Grißic";;;;;;;;;;;Schweinfurt;;DE;;;;;;;;;;;;;;;;;;;
+10107;;;;Daniel;;Daniel;;;;;"Eyershäuser Straße 15";;"Bad Königshofen Ortsteil Eyershausen";97631;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+10274;;;Herr;"Jürgen Dannhauer";Jürgen;Dannhauer;;;;;"Spohrweg 33a";;Schauenburg;34270;DE;;;;;;;;;;;a.schaefer@se-energiekonzepte.de;info@iqstrom.de;;;;;;;
+;70299;"Dars D.D.";;;;;;SI92473717;;;"Ulica Xiv Divizije 4";;Celje;3000;DE;;;;;;;;;;;;;;;;;;;
+;70172;"DATEV eG";;;;;;DE133546770;;;"Paumgartnerstraße 6-14";;Nürnberg;90429;DE;;;;;;;;;;;;;;;;;;;
+;70149;Decathlon;;;;;;DE124645601;;;;;;;DE;;;;;;;;;;;;;;;;;;;
+;70254;Deichmann;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70224;"Denis Zingan";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10139;70028;"Deutsche AVIA Mineralöl-GmbH";;;;;;DE129333708;;;"Grillparzerstraße 8";;München;81675;DE;;;;;;'+49894550450;;;;;info@avia.de;;;;;;;;
+;70090;"Deutsche Post";;;;;;;;;"A D Saa 25";;"Bad Neustadt";97616;DE;;;;;;;;;;;;;;;;;;;
+;70148;"Die Zeder GmbH";;;;;;DE370082360;;;"Parkstr 12";;Titisee-Neustadt;79822;DE;;;;;;;;;;;;;;;;;;;
+;70256;"Diller GmbH";;;;;;DE134169158;;;"Oberer Kirschberg 3";;Gerbrunn;97218;DE;;;;;;'+49931705760;;;;;info@dillergmbh.de;;;;;;;;
+10284;;;Herr;"Waios Dinudis";Waios;Dinudis;;;;;"Burgstr. 18";;"Bad Neustadt";97616;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+;70007;"DKV Euro Service GmbH + Co.KG";;;;;;DE368236841;;4301971666;"Balcke-Dürr-Allee 3";;Ratingen;40882;DE;;;;;;'+4921025518444;;;;;kundenberatung@dkv-mobiity.com;;;;;;;;
+10142;70031;"dm-drogerie markt GmbH + Co. KG";;;;;;DE143619945;"dm-ServiceCenter: 0800 / 3 65 86 33, Montag bis Samstag 8:00 bis 20:00 Uhr";;"Am dm-Platz 1";;Karsruhe;76232;DE;;;;;;072155920;;;;;ServiceCenter@dm.de;;;;;;;;
+;70273;;Herr;Dmitrov;;Dmitrov;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70277;"Dmytro Rumyantsev";;;;;;;;;"Meininger Str 18";;"Bad Neustadt An Der Saale";97616;DE;;;;;;;;;;;;;;;;;;;
+10260;;;Herr;"Remo Domeneghetti";Remo;Domeneghetti;;;;;"Brahmstraße 5a";;"Schwaig bei Nürnberg";90571;DE;;;;;;;;;;;remo.domeneghetti@sai-g.com;info@iqstrom.de;;;;;;;
+;70350;"Dr. Anschütz & Kollegen";;;;;;DE168085444;;;"Charlottenstraße 7";;Meiningen;98617;DE;;;;;;'+49369344510;;;;;;;;;;;;;
+;70361;"Dream Inn Hotel";;;;;;DE281005217;;;"Thermalbadstr 5";;"Bad Griesbach";94086;DE;;;;;;;;;;;;;;;;;;;
+10224;;"Dr. Hans Dieter Heinrich";;;;;;;;;"Dr. Rudolf-Wobser Straße 4";;Lauda-Königshofen;97922;DE;;;;;;;;;;;;;;;;;;;
+10309;;"Dr. Mohammad Alsheik";;;;;;;;;"Schäferweg 9";;"Bad Neustadst";97616;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+;70333;"Easy Apotheke Dr. Christian Machon E.K.";;;;;;DE228511505;;;"Meininger Str 14";;"Bad Neustadt";97616;DE;;;;;;'+4997716008120;;;;;;;;;;;;;
+10178;70094;"eBay GmbH";;;;;;;;;"Albert-Einstein-Ring 2-6";;Kleinmachnow;14532;DE;;;;;;;;;;;;;;;;;;;
+;70374;"ebilanzplus GmbH";;;;;;DE329424713;;;"Spessartweg 80";;Kassel;34134;DE;;;;;;'+4956147393525;;;;;mail@ebilanzplus.de;;;;;;;;
+10160;70048;"EDEKA ZENTRALE Stiftung & Co. KG";;;;;;DE220008494;;;"New-York-Ring 6";;Hamburg;22297;DE;;;;;;'+494063770;;;;;info@edeka.de;;;;;;;;
+;70386;"EDELIZON Handelsgeselschaft mbH";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70262;"Elektro Fischer Gmbh & Co.Kg";;;;;;DE205409486;;;"Riedgraben 20";;"Bad Kissingen";97688;DE;;;;;;'+499713780;;;;;;;;;;;;;
+;70159;elektroland24;;;;;;DE325206717;;;"Kreuzweg 45";;Heist;25492;DE;;;;;;;;;;;;;;;;;;;
+10135;70025;"Elektro Müller GmbH";;;;;;DE210359363;"öffnungszeiten
+Montag – Donnerstag
+08.00 Uhr – 16.00 Uhr
+
+Freitag
+08.00 Uhr – 14.30 Uhr";20591;"Hauptstraße 31";;Salz;97616;DE;;;;;;'+49977161620;;;;;info@muellersalz.de;;;;;;;;
+;70219;"Elektroversand Schmidt GmbH";;;;;;DE296220970;;;"Am Lehmberg 16";;Rabel;24376;DE;;;;;;;;;;;;;;;;;;;
+10168;70063;"Energiekonzepte Deutschland GmbH";;;;;;DE318392423;"Deal ID: 8000675";8000675;"Torgauer Straße 336";;Leipzig;04347;DE;;;;;;;;;;;info@ekd-solar.de;;;;;;;;
+;70309;"Energieversum GmbH & Co. KG";;;;;;DE288813646;;;"Bahndamm 16";;Steinhagen;33803;DE;;;;;;'+495241504070;;;;;info@energieversum.de;;;;;;;;
+10191;;"Energieversum GmbH & Co. KG";;;;;;DE288813646;;;"Bahndamm 16";;Steinhagen;33803;DE;;;;;;;;;;;invoicecx25@energieversum.de;info@iqstrom.de;;;;;;;
+10207;;"Ernst Spettel";;;;;;;;;"Hans-Sachs-Str. 146";;Höchberg;97204;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+10206;;"Ernst Spettel";;;;;;;;;"Hans-Sachs-Str. 146";;Höchberg;97204;DE;;;;;;;;;;;;;;;;;;;
+;70398;"Erwin Weber GmbH";;;;;;DE184126769;;;"Von-Reuental-Str 8A";;Hetzenhausen;85376;DE;;;;;;'+4981659487724;;;;;shop@kfzparts24.de;;;;;;;;
+10113;70241;"ES Energiesysteme GmbH";;;;;;;"Rechnungsliste an h.heyen@es-sys.de";;"Hohenrod 3";;"Bad Emstal";34308;DE;;;;;;;;;;;info@iqstrom.de;j.benzler@iqstrom.de;;;;;;;
+10130;70020;"ESSO Deutschland GmbH";;;;;;DE118617001;;;"Caffamacherreihe 5";;Hamburg;20355;DE;;;;;;'+496950071428;;;;;customercare-ece@exxonmobil.com;;;;;;;;
+;70103;Expert;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70383;"Expondo Gmbh";;;;;;PL5263364073;;;"Dessauer Str 28-29";;Berlin;10963;DE;;;;;;;;;;;;;;;;;;;
+;70399;"Fahrschule Drive Academy";;;;;205/225/40111;;;;"Poppenlauerer Str. 10";;Maßbach;97711;DE;;;;;;09733/7820460;;;;;info@driveacademy-fahrschule.de;;;;;;;;
+;70242;"Fallerhof GmbH";;;;;;DE369393323;;;"Tunibergstraße 2B";;"Bad Krozingen";79189;DE;;;;;;'+4976334400;;;;;info@fallerhof.de;;;;;;;;
+10278;;Fam.Ziegler;;;;;;;;;"Lindenhelle 55";;Werbach;97956;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+10128;70018;"Fega und Schmitt Elektrogroßhandel GmbH";;;;;;DE131937938;;1012001001;"Rettistraße 5";;Ansbach;91522;DE;;;;;;'+4998189030;;;'+499818903161;;info@fega-schmitt.de;;;;;;;;
+;70005;"Fega und Schmitt Elektrogroßhandel GmbH";;;;;;;;;"Robert-Bosch-Straße 9";;Schweinfurt;97424;DE;;;;;;;;;;;;;;;;;;;
+;70362;"Fensterplanet Gmbh & Co. KG";;;;;;DE299436213;;;"Ostendstrasse 14";;Pfungstadt;64319;DE;;;;;;'+4961579887271;;;;;info@fensterplanet.com;;;;;;;;
+;70293;"Ferkinghoff & Rebbert";;;;;;;;;"Hansastraße 39";;Lippstadt;59557;DE;;;;;;'+4929417463015;;;;;;;;;;;;;
+;70183;"Finanzamt Bad Kissingen";;;;;;;;205/129/30078;;;;;DE;;;;;;;;;;;;;;;;;;;
+;70232;"Finanzamt Bad Kissingen";;;;;;;;;"Bibrastr. 10";;"Bad Kissingen";97688;DE;;;;;;"0971 8021-0";;;"0971 8021-200";;;;;;;;;;
+10190;;"Finanzamt Bad Neustadt";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70186;"Finanzamt Bad Neustadt";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70233;"Finanzamt Bad Neustadt a.d.S.";;;;;;;;206/197/00377;;;;;DE;;;;;;;;;;;;;;;;;;;
+;70192;"Fire Dönner";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70210;"Firma Jaroslaw Grosic";;;;;;;;;"Gelthari-Ring 6";;Geldersheim;97505;DE;;;;;;;;;;;;;;;;;;;
+;70343;"Fiverr International Ltd.";;;;;917369274;;;;"Eliezer Kaplan St 8";;"Tel Aviv";6473409;IL;;;;;;;;;;;;;;;;;;;
+10208;;"Florence 1033 GmbH";;;;;;;;;"Provinzstr. 40a";;Berlin;13409;DE;;;;;;;;;;;schmidt@medici-holding.com;;;Herr;Gunther;Schmidt;;info@iqstrom.de;
+10213;;;Herr;"Thomas Förste";Thomas;Förste;;;;;"Einsteinstr. 1";;Aschaffenburg;63741;DE;;;;;;;;;;;info@iqstrom.de;info@handels-und-consulting.com;th.foerste@t-online.de;;;;;;
+;70270;;Herr;"Kraus Stephan Franz";"Kraus Stephan";Franz;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70306;freenet;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10118;70008;"Freistaat Bayern Finanzamt Bad Kissingen";;;;;206/197/00377;;;20619700377;"Bibra-Str. 10";;"Bad Kissingen";97688;DE;;;;;;'+499718021535;;;;;;;;;;;;;
+;70311;Fressnapf;;;;;;DE813694753;;;"Quen Nie Ro 9";;Schweinfurt;97424;DE;;;;;;'+4997215412590;;;;;;;;;;;;;
+;70231;"Friedrich Herbert";;;;;;;;;"Am Hang 1";;Obertraubling;93083;DE;;;;;;;;;;;;;;;;;;;
+10150;70039;;Herr;"Andreas Funkner";Andreas;Funkner;;;"Mietvertrag im Cloud: Mietverträge -&gt; Lagerhalle_Funkner";;"Grüntorstr. 3";;Rödelmaier;97618;DE;;;;;;;;;;;;;;;;;;;
+10117;;"Galvanek Bau GmbH";;;;;;;;;"Am Steinbruch 3";;Gerhardshofen;91466;DE;;;;;;;;;;;info@iqstrom.de;j.fechter@galvanek-bau.de;;;;;;;
+10119;70009;;Herr;"Dietrich Ganz";Dietrich;Ganz;;;;;"Auf dem Bühl 1";;"Kempten (Allgäu)";87437;DE;;;;;;;;;;;buchhaltung@iqstrom.de;;dietrichganz@gmx.de;;;;;;
+;70104;"Gasthaus Mösle";;;;;;;;;"Kreuzmattenstr. 16";;Reute;79276;DE;;;;;;;;;;;;;;;;;;;
+10123;70013;"Gasthaus Vogelgarten";;;;;569/457/18033;;Hotel;;"Amselweg 2";;Eislingen/Fils;73054;DE;;;;;;"'+497161 89160";;;;;info@gasthaus-vogelgarten.de;;;Frau;Bettina;Klink;;;
+10153;70041;"Gasthaus zu 7 Winden";;;;;21384/01020;;;;"Hauptstr. 150";;Spaichingen;78549;DE;;;;;;'+4974249589095;;;;;info@gasthaus-7-winde.de;;;;;;;;
+;70267;"Geiss Marina";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10124;70014;"Gesellschaft im Ostalbkreis für Abfallbewirtschaftung mbH";;;;;;DE146752969;;;"Im Wert 2/1";;Mögglingen;73563;DE;;;;;;'+49717427110;;;'+4971742711111;;goa@goa-online.de;;;;;;;;
+10002;;;Herr;"Pasecinic Ghenadie";Pasecinic;Ghenadie;;;;;"Günthersbühler Weg 6";;Rückersdorf;"90607 Rückersdof";DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+10129;70019;"Globus Fachmärkte GmbH & Co. KG";;;;;;DE163646243;;;"Zechenstr. 8";;Völklingen;66333;DE;;;;;;'+4968985150;;;;;info@globus-baumarkt.de;;;;;;;;
+10164;;"go4.energy GmbH";;;;;;;;;"Hauptbahnhofstr. 2";;Schweinfurt;97424;DE;;;;;;;;;;;info@iqstrom.de;3ff51e11-1d96-488a-bb12-562fd78b4052@uploadmail.datev.de;;;;;;;
+10204;;;Herr;"Corina und Eugen-Sabin Gorici";"Corina und Eugen-Sabin";Gorici;;;;;"Holzweg 7a";;Oberstreu;97641;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+;70161;"Götz + Moriz Gmbh";;;;;;DE811251661;;;"Freiburger-Straße 23";;"Bad Krozingen";79189;DE;;;;;;;;;;;;;;;;;;;
+10198;;;Frau;"Bettina Gressenberger";Bettina;Gressenberger;;;;;"Tulpenstr. 10";;Oberasbach;90522;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+10246;;;Herr;"Jurgen Gruss";Jurgen;Gruss;;;;;"Heßbergstraße 4";;Hollstadt;97618;DE;;;;;;;;;;;info@iqstrom.de;;juergen.gruss@gmail.com;;;;;;
+;70160;"Günther Fachhandel Gmbh & Co. KG";;;;;;DE191650147;;;"Postfach 1305";;"Bad Neustadt";97616;DE;;;;;;;;;;;;;;;;;;;
+10185;70147;;Herr;"Alexander Hadzhy";Alexander;Hadzhy;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10182;70125;;Herr;"Oleksandr Hadzhy";Oleksandr;Hadzhy;;;;;"Rhönstr. 15";;"Bad Bocklet";97708;DE;;;;;;;;;;;;;;;;;;;
+;70124;"Hadzhy, Oleksandr";;;;;;;;;"Rhönstraße 15";;"Bad Bocklet";97708;DE;;;;;;;;;;;;;;;;;;;
+10235;;;;"Christina und Kevin Häfner";"Christina und Kevin";Häfner;;;;;"Rüdentaler Straße 13";;Külsheim;97900;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+;70243;Hagebaumarkt;;;;;;DE132356548;;;"Wölsauer Str.40";;Marktredwitz;95615;DE;;;;;;'+4992319550;;;;;;;;;;;;;
+10265;;;Herr;"Torben Hainbuch";Torben;Hainbuch;;;;;"Am Feldgraben 11";;Alsfeld;36304;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+10203;;;Herr;Hakan;;Hakan;;;;;"Friedrich Stein Str. 14";;Schweinfurt;97421;DE;;;;;;;;;;;stefan.andreicovits@yahoo.de;info@iqstrom.de;;;;;;;
+10108;70049;"Handwerkskammer für Unterfranken";;;;;;;"Ansprechpartner Löser aus der Abteilung Handwerks- und Gewerberecht
+Öffnungszeiten: 
+Montag bis Donnerstag:
+7:30 Uhr bis 16:30 Uhr
+Freitag:
+7:30 Uhr - 12:00 Uhr
+
+Anfahrt
+Die Hauptverwaltung der Handwerkskammer liegt im Zentrum Würzburgs, in der Nähe des Hauptbahnhofes. Sie ist mit dem Auto entweder vom Hauptbahnhof kommend über den Berliner Ring (3. Ausfahrt), nach etwa 300 m zwischen dem Siebold-Gymnasium und der St.-Johannis-Kirche oder von der Innenstadt über Rennweg, Husarenstraße und hinter der St.-Johannis-Kirche in den Rennweger Ring einbiegend, erreichbar.
+
+Mit öffentlichen Verkehrsmitteln
+Linie 1 oder 5 (Grombühl) vom Hbf bis Haltestelle Berliner Platz, dann ca. 5 Minuten Fußweg.
+
+Parkmöglichkeiten
+Auf dem Vorplatz der Hauptverwaltung stehen einige gekennzeichnete Besucherparkplätze zur Verfügung. Als Ausweichmöglichkeit stehen Parkplätze im Umfeld oder auf dem Residenzplatz (ca. 300 m Fußweg) zur Verfügung.";;"Rennweger Ring 3";;Würzburg;97070;DE;;;;;;'+49931309080;;;;;info@hwk-ufr.de;;;Herr;Andreas;Löser;'+49931309081185;a.loeser@hwk-ufr.de;
+10175;70071;Handyvertrag.de;;;;;;DE251219456;;;"Wilhelm-Röntgen-Str. 1-5";"Drillisch Online GmbH";Maintal;63477;DE;;;;;;061817074243;;;;;kontakt@handyvertrag.de;;;;;;;;
+;70377;"Hans-Gerd Hermans OHG";;;;;;DE248213181;;;"Fuggerstraße 23";;Korschenbroich;41352;DE;;;;;;;;;;;;;;;;;;;
+;70001;"Haufe Service Center GmbH";;;;;;;;;Postfach;;Freiburg;79091;DE;;;;;;;;;;;;;;;;;;;
+10132;70022;"Haufe Service Center GmbH";;;;;06392/11008;DE812398835;;;"Munzinger Straße 9";;"Freiburg im Breisgau";79111;DE;;;;;;'+498005050445;;;;;service@haufe.de;;;;;;;;
+10304;70055;"Hauptzollamt Schweinfurt";;;;;;;;;"Postfach 41 50";;Schweinfurt;97408;DE;;;;;;'+4922830326010;;;;;auskunft-zoll.gzd@zoll.de-mail.de;;;;;;;;
+;70110;"Haus 2 Tannen";;;;;;;;;"Birkenstrasse 18";;Dachsberg;79875;DE;;;;;;;;;;;;;;;;;;;
+;70190;"Hauser Gmbh";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70261;"Hbm Machines";;;;;;NL812631663B01;;;"Louis Dobbelmannweg 12";;Waddinxveen;"2742 JZ";DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+10221;;;Herr;"Bruno Heinlein";Bruno;Heinlein;;;;;"Schönbornstraße 18";;Wiesentheid;97353;DE;;;;;;;;;;;info@iqstrom.de;;heinlein.buch@online.de;;;;;;
+10158;70046;"HELLWEG Die Profi-Bau- & Gartenmärkte GmbH & Co. KG";;;;;;DE359540540;;;"Zeche Oespel 15";;Dortmund;44149;DE;;;;;;'+4923122618240;;;;;kundenservice@hellweg.de;;;;;;;;
+;70080;HEM;;;;;257/282/50200;DE331193098;;;"Am Handelshof 15";;Wuerzburg;97076;DE;;;;;;;;;;;;;;;;;;;
+;70250;"Hemen Ahmad";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70236;"Herr Andreas Miller";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10163;70051;"Herr Nedal Othman";;;;;;;;;"St.-Georg-Str. 17";;"Poppenhausen OT Kützberg";97490;DE;;;;;;;;'+491636724420;;;;;;;;;;;
+;70253;"H.-J. Müller Malermeister";;;;;;DE210151482;;;"Im Grund 19";;Öhningen;78337;DE;;;;;;'+4977352362;;;;;malerhjmueller@aol.com;;;;;;;;
+;70083;Hornbach;;;;;;;;;"Am Handelshof 9";;Würzburg;97076;DE;;;;;;;;;;;;;;;;;;;
+10222;;"Horst Schuhmann";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70209;"Horst Schuhmann";;;;;;;;;"Am Brandanger 5";;Offenhausen;91238;DE;;;;;;;;;;;;;;;;;;;
+;70111;"Hotel 2Places, Rainer Wiedmer";;;;;;DE182874869;;;"Baselstr. 7 A+E";;Lörrach;79540;DE;;;;;;'+497621890780;;;;;info@base1-hotel.de;;;;;;;;
+;70189;"Hotel Freiraum";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70178;"Hotel Markgraf Im";;;;;11325/041139;;;;"Mittelgrund 7";;"Bad Bellingen";79415;DE;;;;;;;;;;;;;;;;;;;
+10180;;"Hotel Mösle";;;;;;;;;"Kreuzmatten 16";;Reute;79276;DE;;;;;;;;;;;;;;;;;;;
+;70105;"Hotel Sonnenhof";;;;;;DE198646948;;;"Schlondorf 14";;Cham;93413;DE;;;;;;;;;;;;;;;;;;;
+;70283;"Hottgenroth Software AG";;;;;;DE814473767;;;"Von-Hünefeld-Str. 3";;Köln;50829;DE;;;;;;"'+ 49 (0) 221.70 99 33 00";;;;;info@hottgenroth.de;;;;;;;;
+;70146;"ibis budget";;;;;;;;;"Maggistr. 11";;"Singen (Hohentwiel)";78224;DE;;;;;;;;;;;;;;;;;;;
+;70318;IHK;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70202;Ikea;;;;;;DE130504827;;;"Mainfrankenhöhe 2";;Würzburg;97078;DE;;;;;;;;;;;;;;;;;;;
+;70212;"Inge Brendl";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70403;"Ingenieurbüro Geiger Gbr";;;;;;DE162499068;;;"Zur Küs 1";;"Losheim am See";66679;DE;;;;;;'+4994519430620;;;;;info@kues.de;;;;;;;;
+10109;70037;"Ingrid Böhm Steuerberater";;;;;;DE228151338;"https://www.boehm-steuerkanzlei.de/
+Öffnungszeiten:
+Mo: 8:00 - 12:00 Uhr, 12:30 - 17:00 Uhr
+Di: 8:00 - 12:00 Uhr, 12:30 - 17:00 Uhr
+Mi: 8:00 - 12:00 Uhr
+Do: 8:00 - 12:00 Uhr, 12:30 - 17:00 Uhr
+Fr: 8:00 - 14:00 Uhr";;"Goethestraße 15 g";;"Bad Neustadt";97616;DE;;;;;;"09771 687696";;;"09771 687697";;info@boehm-steuerkanzlei.de;;;;;;;;
+;70229;"ITSG GmbH";;;;;3523645737;DE199033267;;;"Kaiserleistraße 10-16";;"Offenbach am Main";63067;DE;;;;;;"069 8700358-0";;;;;rechnungen@itsg.de;;;;;;;;
+;70356;"Itsline Deutscher Fenstershop GmbH";;;;;;DE815742984;deutscher-fenstershop.de;;"Stadelhoferstr 14";;Baden-Baden;76530;DE;;;;;;'+4972213022333;;;;;info@deutscher-fenstershop.de;;;;;;;;
+10116;;;Herr;"Felix Jähnichen";Felix;Jähnichen;;;;;"Kelkheimer Straße 35";;Rodgau;63110;DE;;;;;;015228972662;;;;;info@iqstrom.de;;;;;;;;
+10282;;"Jannis Krämer";;;;;;;;;"Nikolaus-Fey-Straße 2a";;Güntersleben;97261;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+10159;70047;"J. A. Woll-Handels GmbH";;;;;;DE188559117;"Mo. – Do.: 9:30 – 16:00 Uhr 
+Freitags: 9:30 – 14:00 Uhr";;"Am Hornberg 6";;Soltau;29614;DE;;;;;;'+49519198030;;;;;info@jawoll.de;;;;;;;;
+;70162;Jet;;;;;;DE280808901;;;"Margentheimer Straße 10";;Tauberbischofsheim;97941;DE;;;;;;;;;;;;;;;;;;;
+10112;;Jetzt-Energie;;;;;;;;;"Harheimerweg 38";;"Frankfurt am Main";60437;DE;;;;;;;;;;;info@iqstrom.de;;;Herr;Saiman;Talwar;;saiman.talwar@jetzt-energie.de;
+;70312;"Jobcenter Kempten";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70337;"Jobcenter Suhl";;;;;;;;;"Werner-Seelenbinder-Str 8";;Suhl;98529;DE;;;;;;'+493681821917;;;;;;;;;;;;;
+10270;;"Jobcenter Suhl";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10216;;;Herr;"Peter Joos";Peter;Joos;;;;;"Albrecht Dürer Str. 177";;Höchberg;97204;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+10252;;"Josef Prudnikov";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70137;"Jürgen Berger";;;;;;;;;"Würzburger Str 61";;Steinfeld;97854;DE;;;;;;;;;;;;;;;;;;;
+;70352;"Justin Rödig";;;;;;;;;"Leimbachstr. 57";;"Bad Brückenau";97769;DE;;;;;;;;;;;;;;;;;;;
+;70184;Jysk;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10249;70303;;Herr;"Martin Kalkuhl";Martin;Kalkuhl;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10290;;"Kammerdiener KRIEG Baugeseltschaft mbH";;;;;;;;;"Blöcklerstr. 29";;Fulda;36041;DE;;;;;;;;;;;info@istrom.de;sergej.lohmann@kp-gruppe.de;;;;;;;
+10251;;"Kamody GmbH";;;;;;DE328305192;;;"Cranachweg 3";;Regensburg;93051;DE;;;;;;;;;;;;;;;;;;;
+;70307;"Kamody GmbH";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70252;"K&K Office Interior";;;;;;;;;"Meininger Straße 18";;"Bad Neustadt";97616;DE;;;;;;;;;;;;;;;;;;;
+;70171;"K&K Office Interior";;;;;;;;;"Hermertsbuck 9";;"Rot Am See";74585;DE;;;;;;;;;;;;;;;;;;;
+;70180;"K&K Office Interior";;;;;;;;;"Hermertsbuck 9";;"Rot Am See";74585;DE;;;;;;;;;;;;;;;;;;;
+;70364;"Kardanwelle24 GmbH";;;;;;DE286406962;;;"Lessingstr 10A";;Neu-Ulm;89231;DE;;;;;;'+4973140342105;;;;;sales@kardanwelle24.de;;;;;;;;
+;70078;Kaufland;;;;;;DE299140610;;;"Meininger Straße 10";;"Bad Neustadt A D Saale";97616;DE;;;;;;;;;;;;;;;;;;;
+;70282;"Kehm Gmbh & Co. KG";;;;;;DE362462943;;;"Rudolf-Diesel-Ring 7";;"Bad Neustadt";97616;DE;;;;;;'+49977161220;;;;;;;;;;;;;
+10106;;;Herr;"René Kehrberg";René;Kehrberg;;;;;"Adelmannsdorf 32";;Dietenhofen;90599;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+10253;;;Herr;"Thomas Keller";Thomas;Keller;;;;;"Wiesenweg 15";;Unterpleichfeld;97294;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+;70404;;;Khuckaev;;Khuckaev;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70084;Kik;;;;;;DE811671397;;;"Untere Au 1";;Muennerstadt;97702;DE;;;;;;;;;;;;;;;;;;;
+10241;;;Herr;"André Klink";André;Klink;;;;;"Eggesiner Str. 14";;Ueckermünde;17373;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+10305;70355;"Knappschaft (allg. Verf. einschl. Minijobs)";;;;;;;;74400491;"Pieperstrasse 14-28";;Bochum;44789;DE;;;;;;;;;;;;;;;;;;;
+10215;;;Frau;"Daniela Knotzer";Daniela;Knotzer;;;;;"Mühlsteige 26";;Marktbreit;97340;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+;70234;"Koch-Mannes GmbH";;;;;;DE134172475;;;"Felix-Wankel-Straße 3";;Sennfeld;97526;DE;;;;;;'+499721388950;;;;;;;;;;;;;
+;70304;"Kohlhepp Logistik GmbH";;;;;;;;;"Littmannstr 2-97688";;"Bad Kissingen";97688;DE;;;;;;097112184320;;;;;;;;;;;;;
+;70317;Kommunalunternehmen;;;;;;DE246139283;;;"A D S";;"Bad Neustadt";97616;DE;;;;;;'+4997716369021;;;;;;;;;;;;;
+10277;70173;"Korynevych, Andrii";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10211;;;Herr;"Thomas Kosch";Thomas;Kosch;;;;;"Göthering 30";;Dettelbach;97337;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+;70290;;Herr;"Thomas Krämer";Thomas;Krämer;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70400;Krasniqi;;;;;;;;;"Hauptstr 13";;Leinburg;91227;DE;;;;;;;;;;;;;;;;;;;
+;70138;;Herr;"Alexander Krawtschenko";Alexander;Krawtschenko;;;;;"Ahornweg 3";;Eichenzell;36124;DE;;;;;;;;;;;;;;;;;;;
+10307;;;Herr;"Oleg Kreiber";Oleg;Kreiber;;;;;"Jahnstraße 34";;"Bad Neustadt a.d. Saale";97616;DE;;;;;;;;;;;info@iqstrom.de;;kreiber1@freenet.de;;;;;;
+10115;;;Herr;"Waldemar Krein";Waldemar;Krein;;;;;"Dekan-Schütz-Straße 20";;Burgebrach;96138;DE;;;;;;;;01608119128;;;info@iqstrom.de;;;;;;;;
+10286;;;;"Heidrun u. Michael Krieg";"Heidrun u. Michael";Krieg;;;;;"Bertholdstr. 7a";;Petersberg;36100;DE;;;;;;;;;;;m.krieg@kammerdiener-krieg.de;info@iqstrom.de;;;;;;;
+;70150;Krückel;;;;;;;;;"Am Eschenbach 4";;Werneck;97440;DE;;;;;;;;;;;;;;;;;;;
+;70354;Ksp;;;;;;;;;;;;;;;;;;;;;;;;ksp@ksp.de;;;;;;;;
+10193;;"Kubyschta Sergej";;;;;;;;;"An Der Schlehenhecke 5";;"Bad Bocklet-Großenbrach";97708;DE;;;;;;;;;;;;;;;;;;;
+;70276;"Kujtim Topalli";;;;;;;;;"Brunnenstr 3";;Hollstadt;97618;DE;;;;;;;;;;;;;;;;;;;
+;70271;;Herr;"Arben Lajqi";Arben;Lajqi;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10230;;;;"K. Lamprecht";K.;Lamprecht;;;;;"Hennebergstr. 11";;Irmelshausen;97633;DE;;;;;;;;;;;Hs.hausautomation@gmail.com;info@iqstrom.de;;;;;;;
+;70003;"Landesjustizkasse Bamberg";;;;;;;;;"Dr.-Valentin-Leicht-Straße 10";;Hollstadt;97618;DE;;;;;;;;;;;;;;;;;;;
+;70239;"Landkreis Hersfeld-Rotenburg";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70237;"Landkreis Hersfeld-Rotenburg";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70238;"Landkreis Hersfeld-Rotenburg";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70338;"Leikermoser Energiehandel GmbH";;;;;;ATU62877177;;;"Bundesstrasse 49";;Wals;5071;DE;;;;;;'+43508300;;;;;;;;;;;;;
+10245;;;Herr;"Armin Leimeister";Armin;Leimeister;;;;;"Grundstraße 5";;Bischbrunn;97836;DE;;;;;;;;;;;info@handels-und-consulting.com;A.leimeister@t-online.de;;;;;;;
+;70358;"Lexware BBV";;;;;;DE812499727;;;"Munzinger Straße 9";;Freiburg;79111;DE;;;;;;;;;;;;;;;;;;;
+;70056;"Lidl Digital Deutschland GmbH & Co. KG";;;;;;DE814429027;;;"Stiftsbergstraße 1";;Neckarsulm;74172;DE;;;;;;;;;;;;;;;;;;;
+10308;;"LL Energy UG (haftungsbeschränkt)";;;;;;;;;"Raiffeisenplatz 9";;Wasserlosen;97535;DE;;;;;;;;;;;info@ll-energy.de;;;;;;;;
+10148;70036;Loftconcept-BP;;;;;206/208/80281;DE303727280;;;"Hintere Str. 22";;Münnerstadt;97702;DE;;;;;;;;;;;;;;;;;;;
+;70081;Logo;;;;;;DE182450271;;;"Hauptstr 5";;"Bad Neustadt";97616;DE;;;;;;;;;;;;;;;;;;;
+10283;;;Herr;"Sergej Lohmann";Sergej;Lohmann;;;;;"Lindenstr. 4";;Ebersburg;36157;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+;70246;"Löser Tim";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10218;;"Löser Tim";;;;;;;;;"Meininger Straße 18";;"Bad Neustadt";97616;DE;;;;;;;;;;;;;;;;;;;
+;70357;Losteria;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70099;Mäc-Geiz;;;;;;DE815211500;;;;;;;DE;;;;;;;;;;;;;;;;;;;
+10165;;"Mack Haustechnik GmbH und Co.Kg";;;;;;;;;"Fischrain 5";;Grafenrheinfeld;97506;DE;;;;;;;;;;;info@mack-haustechnik.de;;;;;;;;
+;70157;"Mack Robert";;;;;;;;;"Breslauer Straße 30";;Burgthann;90559;DE;;;;;;;;;;;;;;;;;;;
+10240;;;Herr;"Wolfgang Mack";Wolfgang;Mack;;;;;"Sudetenstraße 13";;Mellrichstadt;97638;DE;;;;;;;;;;;wolfgangmack@outlook.de;info@iqstrom.de;wolfgangmack@outlook.de;;;;;;
+;70360;"Magnus Walter";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70387;"Maher Tulli";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70281;"Main-Post Gmbh";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70208;"M&P GmbH & Co.KG";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70384;"M&P GmbH & Co. KG";;;;;205/169/03407;DE357502985;;;"Winkelser Str. 1a";;"Bad Kissingen";97688;DE;;;;;;0971-61868;;;;;office@mp-druck.de;;;;;;;;
+10209;;;Herr;"Markus Maninger";Markus;Maninger;;;;;"Am Tauberberg 9";;Lauda-Königshofen;97922;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+;70319;"Marco Bojovic";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70211;"Marco Caputo";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10144;70032;"Marianne Steingruber c/o Gasthof Fischbach";;;;;;;;;"Fischbach 48";;Wackersberg;83646;DE;;;;;;"'+ 4980414817";;;;;info@gasthaus-fischbach.de;;;;;;;;
+;70329;"Marko Bojovic";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70144;;Herr;"Gerhard Mauer";Gerhard;Mauer;;;;;;;;;DE;;;;;;;;;;;;;;;;;;;
+;70346;"Maxsel GmbH";;;;;;DE312021566;;;"Hauptstr 83";;Rheinbreitbach;53619;DE;;;;;;'+4922249865373;;;;;info@maxsel.de;;;;;;;;
+;70249;"Meckl Franz";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70156;"Meier Roland";;;;;;;;;"Birretstrasse 9";;Jestetten;79798;DE;;;;;;;;;;;;;;;;;;;
+;70257;meinelektro24;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10272;;;Herr;"Bernhard Meise";Bernhard;Meise;;;;;"Am Ellergarten 25";;Fritzlar;34560;DE;;;;;;;;;;;a.schaefer@se-energiekonzepte.de;info@iqstrom.de;;;;;;;
+;70079;;Herr;"Alexander Mejer";Alexander;Mejer;;;;;;;Salz;;DE;;;;;;;;;;;;;;;;;;;
+10250;;;Herr;"Heinz Rudolf Merte";"Heinz Rudolf";Merte;;;;;"In der UnterenRebenau 13";;Feldatal;36325;DE;;;;;;;;;;;Andreas.Schaffler@handels-und-consulting.de;info@iqstrom.de;;;;;;;
+;70135;"Metzgerei Krause";;;;;;DE351386267;;;"Falltorstr 1";;"Bad Neustadt";97616;DE;;;;;;097716870440;;;;;metzgerei-d.krause@web.de;;;;;;;;
+;70185;"Mg-Solar Gmbh";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70143;"Michael Kuhbach";;;;;;;;;;;"Bad Königshofen";;DE;;;;;;;;;;;;;;;;;;;
+;70344;"Michael Müller";;;;;;;;;"Weingartenweg 20";;Schweinfurt;97422;DE;;;;;;;;;;;;;;;;;;;
+10257;70323;"Michael Neumeier";;;;;;;"EV-0687322; 2025479 und 2025650";;"Kohlerweg 3";;Berngau;92361;DE;;;;;;;;;;;;;neumemicha@web.de;;;;;;
+;70217;"Michael Pelchenko";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70285;;Herr;"Stumpf Michael";Stumpf;Michael;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10234;;;Herr;"Bernhard Michel";Bernhard;Michel;;;;;"Mühlenweg 9";;Eibelstadt;97246;DE;;;;;;;;;;;bernhardmichel@freenet.de;info@iqstrom.de;;;;;;;
+;70284;MiniMix;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10289;70345;"mkk - meine krankenkasse";;;;;;;;74400491;"Prenzlauer Allee 96";;Berlin;10409;DE;;;;;;;;;;;;;;;;;;;
+10127;70017;"MMS E-Commerce GmbH";;;;;;DE233830101;"Kontaktformular: https://faq.mediamarkt.de/app/contact";;"Media-Saturn-Str. 1";;Ingolstadt;85053;DE;;;;;;022122243333;;;;;kontakt@mediamarkt.de;;;;;;;;
+;70297;"Mol & Ina D.O.O.";;;;;;SI57536163;;;"Koper Is Srgasi 42A";;Smarje;6274;DE;;;;;;'+38640453299;;;;;;;;;;;;;
+;70266;"Morawez Boris";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70128;"M-Tec Energy Systems GmbH";;;;;;ATU75302003;;;"Aumühlweg 20 A";;Pinsdorf;4812;DE;;;;;;'+43761220805;;;;;office@mtec-systems.com;;;;;;;;
+10264;;;Herr;Müller;;Müller;;;;;"Brückenstr. 6";;"Bad Neustadt";97616;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+;70198;"My Hammer GmbH";;;;;;DE349559413;;;"Wallstrasse 9-13";;Berlin;10179;DE;;;;;;;;;;;;;;;;;;;
+;70397;"NAUTIC FIT";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10306;;"NAUTIC FIT";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70215;"Nazar Restaurant";;;;;078/336/4777;;;;"Kasinostr 36";;Darmstadt;64293;DE;;;;;;;;;;;;;;;;;;;
+;70139;;Herr;"Alex Neimann";Alex;Neimann;;;;;"Unztergasse 37";;Röttingen;97618;DE;;;;;;;;;;;;;;;;;;;
+10183;70126;;Herr;"Aleksandr Nereuta";Aleksandr;Nereuta;;;;;"Rhönstr. 15";;"Bad Bocklet";97708;DE;;;;;;;;;;;;;;;;;;;
+;70166;Netto;;;;;;DE133822409;;;"Badberneck August-M 68";;;;DE;;;;;;;;;;;;;;;;;;;
+10154;70042;"Neue Medien Münnich";;;;;208/251/03091;DE212657916;"Vertragsnummer:  1643395 
+Tarifbezeichnung: all-inkl Premium";D789009;"Hauptstrasse 68";;Friedersdorf;02742;DE;;;;;;"'+49 35872 353 - 10";;;;;;;;;;;;;
+;70163;"Niclas Liggert";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70324;"Nikita Melnikov";;;;;;;;;"Heinrich-Liebs-Straße 81";;Hardheim;74736;DE;;;;;;;;;;;;;;;;;;;
+;70366;"Nikolaj Kammer";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10288;;"Nikolaj Kammer";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70119;Norma;;;;;;DE132748925;;;"Coburger Str 15";;Rödental;96472;DE;;;;;;;;;;;;;;;;;;;
+10121;70011;"Nor­ma Le­bens­mit­tel­fi­li­al­be­trieb Stif­tung & Co. KG";;;;;;DE132748925;;;"Heis­ter­stra­ße 4";;Nürnberg;90441;DE;;;;;;;;;;;Kon­takt-For­mu­lar-In­ter­net@norma-on­line.com;;;;;;;;
+10186;70151;"Notar Dr. Vitali Schmitkel";;;;;;;;;"Am Weichselrain 5";;"Bad Neustadt an der Saale";97616;DE;;;;;;09771635370;;;;;zentrale@notarnes.de;;;;;;;;
+;70401;;;"Bogdan Nowak";Bogdan;Nowak;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10231;70082;OBI;;;;;;DE123711890;;;"Saalestraße 20";;"Bad Neustadt";97616;DE;;;;;;;;;;;;;;;;;;;
+;70182;"OGVin Mauer B.";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70074;"OM Kfz Service Gbr";;;;;205/171/50003;DE324665546;;;"Untere Au 5";;Münnerstadt;97702;DE;;;;;;;;;;;omkfzservice@web.de;;;;;;;;
+;70347;OMV;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10133;70023;"One-Bath GmbH";;;;;;DE815369430;;;"Kaiserstraße 179";;Gummersbach;51643;DE;;;;;;'+4922619797820;;;;;info@one-bath.de;;;;;;;;
+;70247;OpenAI;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70155;"Oskar Burger Gmbh & Co.Kg";;;;;;DE142933634;;;"Achauerstr 26";;Trossingen;78647;DE;;;;;;;;;;;;;;;;;;;
+10174;70070;"Ossig Weisenberger Grundstückgemeinschaft BR";;;;;;;Vermieter;;"Pleichachweg 10";;Schweinfurt;97422;DE;;;;;;01713363878;;;;;;;;;;;;;
+;70089;Papierschmitt;;;;;;DE132200782;;;"Talstraße 3";;Salz;97616;DE;;;;;;;;;;;;;;;;;;;
+;70092;"Park & Control Pac Gmbh";;;;;;DE280813368;;;"1 34";;Stuttgart;70621;DE;;;;;;;;;;;;;;;;;;;
+;70194;"Parkhaus Zentralstrasse";;;;;;DE162463073;;;"Zentralstr 5A";;Leipzig;04109;DE;;;;;;;;;;;;;;;;;;;
+;70265;PayOne;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10281;70348;"PayPal (Europe) S.à r.l. et Cie, S.C.A.";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70216;Personalwissen;;;;;;DE812639372;;;"Th Heuss-Str 2-4";;Bonn;53095;DE;;;;;;;;;;;;;;;;;;;
+;70379;"Peter Ahrend";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70296;Petrol;;;;;;;;;"C 50";;;;SI;;;;;;'+38645865050;;;;;;;;;;;;;
+;70335;"Phylokarte Print GmbH";;;;;;DE134177641;;;"Klosterhof 4";;Zell;97299;DE;;;;;;'+49931463080;;;;;ochsenfurt@dentaldrei.de;;;;;;;;
+;70380;"Pio Remarketing Pl Spółka Z Ograniczoną Odpowiedzialnością";;;;;;PL6972330998;;;"Andrzejów Duranowski 1C";;Sochaczew;96-500;PL;;;;;;'+48000095831;;;;;;;;;;;;;
+;70112;"Piospartslap GmbH";;;;;;DE350201324;;;"Süchtelner Str 65";;Mönchengladbach;41066;DE;;;;;;;;;;;;;;;;;;;
+;70316;Prudnikov;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70315;"pvXchange Trading GmbH";;;;;;DE815555154;;;"Kahlgrundstraße 131";;Mömbris;63776;DE;;;;;;"'+ 49 6029 95798-50";;;;;sales@pvxchange.com;;;;;;;;
+;70167;Pyür;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70396;"Qm-Akademie GmbH";;;;;;DE271162579;;;"Overather Feld 2";;Heinsberg;52525;DE;;;;;;'+492433970180;;;;;info@qm-akademie.eu;;;;;;;;
+;70142;;Herr;"Hartmart Raatz";Hartmart;Raatz;;;;;;;;;DE;;;;;;;;;;;;;;;;;;;
+10262;70330;"Radius Business Solutions (Deutschland) GmbH";;;;;;;;;;;;;;;;;;;;;;;;rechnung@radius.com;;;;;;;;
+10181;70123;"RB Schraubfundamente GmbH";;;;;;;;;"Regensburger Str. 350b";;Nürnberg;90480;DE;;;;;;;;;;;;;;;;;;;
+;70392;"Rechtsanwälte Klett & Kollegen";;;;;;;;;;;"Bad Brückenau";97769;DE;;;;;;'+49977170717072;;;;;rae@kanzlei-klett.de;;;;;;;;
+;70226;Reichelt;;;;;;DE259817039;;;"Elektronikring 1";;Sande;26452;DE;;;;;;;;;;;;;;;;;;;
+;70373;"Reifen Müller Gmbh & Co. Kg";;;;;;DE813081405;;;"Schweinfurter Straße 39";;"Bad Neustadt";97616;DE;;;;;;'+4997714744;;;;;;;;;;;;;
+;70113;"RE-INvent Retail GmbH";;;;;;;;;"Nordring 98a";;Nürnberg;90409;DE;;;;;;;;;;;;;;;;;;;
+;70305;Rewe;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10263;70332;"Rhön-Grabfeld Umweltservice GmbH";;;;;;DE261437077;;;"Gartenstraße 14";;Schönau;97659;DE;;;;;;;;;;;info@knettenbrech-gurdulic.de;;;;;;;;
+;70259;Richard-Müller-Schule;;;;;;;;;"Pappelweg 8";;Fulda;36037;DE;;;;;;'+496611024700;;;;;;;;;;;;;
+;70326;"Rist Berufskleidung & Arbeitsschutz GmbH";;;;;;DE352004647;;;"Rückertstraße 1";;Dörfles-Esbach;96487;DE;;;;;;'+4995612397935;;;;;coburg@rist.eu;;;;;;;;
+;70230;"Riverty Services GmbH";;;;;;DE241977674;;;"Gütersloher Str. 123";;Verl;33415;DE;;;;;;"'+49 5246 / 905 2300";;;;;amazon@riverty.com;;;;;;;;
+;70165;"RL Fundgrube Leisner GmbH";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70336;"Rl-Fundgrube Leissler GmbH";;;;;;DE111657505;;;"Industriestr 12";;"Bad Neustadt";97616;DE;;;;;;'+499771687863;;;;;;;;;;;;;
+10294;70371;"Röhr&Krieg  Bauunternehmen GmbH & Co. KG";;;;;;;;;"Böcklerstr. 29";;Fulda;36041;DE;;;;;;;;;;;m.krieg@kammerdiener-krieg.de;;;;;;;;
+10233;;;Frau;"Karin Röser";Karin;Röser;;;;;"Am Berglein 11";;Gerbrunn;97218;DE;;;;;;;;;;;info@iqstrom.de;karin.roeser@gmx.de;;;;;;;
+;70127;Roth;;;;;;;"Private EBay Kauf von gebrauchtem DJI";;;;;;DE;;;;;;;;;;;;;;;;;;;
+10259;;;Herr;"Volker Rothengaß";Volker;Rothengaß;;;;;"Alte Marktstraße 2";;Waldbrunn;69429;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+10226;70372;;Frau;"Irina Rot";Irina;Rot;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70223;;Herr;"Dmytro Rumyantsev";Dmytro;Rumyantsev;;;;;"Ostlandstraße 18";;"Bad Neustadt an der Saale";97616;DE;;;;;;;;;;;;;;;;;;;
+;70206;"Running Sushi Sapporo";;;;;257/218/70939;;;;"Bahnhofstraße 22";;Würzburg;97070;DE;;;;;;;;;;;;;;;;;;;
+;70004;"R+V Allgemeine Versicherung";;;;;;;"Unser Betreuer:
+Oliver Runkel
+Dr.-Georg-Heim-Str. 14
+97688 Bad Kissingen
+Agenturnummer: 192067";30284354923033S;"Voltastraße 84";;"Frankfurt am Main";60486;DE;;;;;;'+498005331118;;;'+496978031111;'+499717850752;ruv@ruf.de;;;Herr;Oliver;Runkel;'+499717850752;;
+;70006;"R+V KfZ Versicherung";;;;;;DE811198334;;;"Voltastraße 84";;Frankfurt;60486;DE;;;;;;;;;;;;;;;;;;;
+10292;;"Sabine Keupp";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10293;70269;"Sabine Keupp";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70106;Sagasser;;;;;;DE356470858;;;;;;;DE;;;;;;;;;;;;;;;;;;;
+;70378;"Saldierung Gesellschafter 2026";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10295;;"Saldierung Gesellschafter 2026";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70140;;Herr;"Ahmad Sarikoni";Ahmad;Sarikoni;;;;;"Büttnerstraße 42";;Würzburg;97070;DE;;;;;;;;;;;;;;;;;;;
+10285;70342;SBK;;;;;;;;74400491;"St.-Pöltener-Str. 37";;Heidenheim;89522;DE;;;;;;;;;;;;;;;;;;;
+;70221;"Schaffler Handels- & Consulting GmbH";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10299;;;Herr;"Thomas Schatner";Thomas;Schatner;;;;;"Kornburger Str. 8a";;Wendelstein;90530;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+;70334;"Schilder Service GmbH";;;;;156/119/00705;;;;"Siemensstr 10";;"Neustadt Saale";97616;DE;;;;;;'+4997113954;;;;;;;;;;;;;
+10138;70066;"Schilder Service GmbH";;;;;;DE211151919;"Montag	08:00-12:00 Uhr
+Dienstag	08:00-12:00, 13:30-15:30 Uhr
+Mittwoch	08:00-12:00 Uhr
+Donnerstag	08:00-12:00, 13:30-15:30 Uhr
+Freitag	08:00-12:30 Uhr
+Samstag	Geschlossen
+Sonntag	Geschlossen";;"Siemensstr.10 ¼";;"Bad Neustadt-Saale";97616;DE;;;;;;'+4997713954;;;;;support@kennzeichen.de;;;;;;;;
+10223;;"Schmidt Steffen";;;;;;;;;"Meininger Straße 18";;"Bad Neustadt";97616;DE;;;;;;;;;;;;;;;;;;;
+;70393;"Schnell Haustechnik GmbH";;;;;;DE323311268;;;;;Neuenstein;74632;DE;;;;;;'+4979428366;;;;;info@schnell-shk.de;;;;;;;;
+10303;;"Schnell Haustechnik GmbH";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70353;Schuhpalast;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70175;"Schwab Dienstleistungen GmbH";;;;;;;;;"Wackersdorfer Str 80";;Schwandorf;92421;DE;;;;;;;;;;;;;;;;;;;
+10189;;Schwunn-Häussler;;;;;;;;;"Oswald Hesse Str 101B";;Stuttgart;70469;DE;;;;;;;;;;;;;;;;;;;
+10200;70129;"Seger Recycling und Transporte GmbH & Co. KG";;;;;;;;;"Am Aspen 1";;"Bad Neustadt an der Saale";97616;DE;;;;;;097716369021;;;;;verena.schuldheis@rhoen-grabfeld.de;;;;;;;;
+;70158;"Sergej Kubyschta";;;;;;;;;"An der Schlehenhecke 6";;"Bad Bocklet";97708;DE;;;;;;;;;;;;;;;;;;;
+;70275;Shanghai;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70121;Shell;;;;;;DE811127597;;;;;;;DE;;;;;;;;;;;;;;;;;;;
+10136;70026;"Shell Deutschland GmbH";;;;;;;;;"Suhrenkamp 71 - 77";;Hamburg;22335;DE;;;;;;'+494063240;;;;;kontakt@shell.com;;;;;;;;
+;70174;Shiftbase;;;;;;NL853533350B01;;;"Groeneweg 2 A";;Zoetermeer;"2718 AA";DE;;;;;;;;;;;;;;;;;;;
+;70072;"Sichtbar Media Gmbh";;;;;;DE368669984;;;"Gewerbestraße 2";;Kalbach;36148;DE;;;;;;;;;;;;;;;;;;;
+;70052;"Sixt GmbH & Co. Autovermietung Kg";;;;;143/366/40211;DE223999470;;;"Zugspitzstraße 1";;Pullach;82049;DE;;;;;;;;;;;;;;;;;;;
+;70102;"Smart Hotel Hegau Gmbh";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70349;"Smartsteuer GmbH";;;;;;DE245989326;;;"Drostestraße 16";;Hannover;30161;DE;;;;;;;;;;;hilfe@smartsteuer.de;;;;;;;;
+;70313;Smf-Transportservice;;;;;;DE362109341;;;"Friedenstr 1C";;Hünfeld;36088;DE;;;;;;'+491622021521;;;;;;;;;;;;;
+10256;70322;Solares-Anlagen-Bau;;;;;206/191/03263;DE358750749;;;Mellrichstädterstr.16;;Stockheim;97640;DE;;;;;;017670985309;;;;;kirstenedelmann@yahoo.de;info@iqstrom.de;;Frau;Ricardo;Edelmann;017680338421;;
+10156;70044;"Sonderpreis Baumarkt";;;;;;DE242263989;"Telefonischen Kundenservice
+09568 897270-270
+Montag bis Donnerstag von 08:00 – 17:00 Uhr
+Freitag: 08:00 – 15:00 Uhr";;"Liebigstraße 7";;"Neustadt bei Coburg";96465;DE;;;;;;'+4995688972700;;;;;kundenservice@sonderpreis-baumarkt.de;;;;;;;;
+;70054;"Sonepar Deutschland";;;;;105/5843/2733;DE811792403;;;"Zirbelstraße 50";;Augsburg;86154;DE;;;;;;'+4982124180;;;;;info.sued@sonepar.de;;;;;;;;
+;70096;"Sparkasse Kredit";;;;;;;;;"Meininger Str. 31-37";;"Bad Neustadt";97616;DE;;;;;;;;;;;;;;;;;;;
+10155;70043;Spiegel-Shop;;;;;2687032900;DE190381076;;;"Holländische Straße 207b";;Kassel;34127;DE;;;;;;0561-220798-0;;;;;info@myspiegel.de;;;;;;;;
+;70088;"Spk Rechtsanwaltsgesellschaft Mbh";;;;;;DE292396028;;;"Nell-Breuning-Allee 6";;Saarbrücken;68115;DE;;;;;;;;;;;;;;;;;;;
+;70406;"Sport Ludwig OHG";;;;;;DE246151009;;;"Alois-Türk-Strasse 16";;Schweinfurt;97424;DE;;;;;;'+49972178650;;;;;info@sport-ludwig.de;;;;;;;;
+;70087;"Stadt Münnerstadt";;;;;;;;;"Marktplatz 1";;Münnerstadt;97702;DE;;;;;;;;;;;;;;;;;;;
+;70116;"Stadt Regensburg";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70059;"Stadtverwaltung Bad Neustadt";;;;;;;;;"Am Zollberg 5";;"Bad Neustadt A D Saale";97616;DE;;;;;;'+49977191060;;;;;;;;;;;;;
+10279;70328;"Stadtwerke Duisburg AG";;;;;;;"Gas für Lager im Salz";;"Bungertstraße 27";;Duisburg;47053;DE;;;;;;"0203 39 39 35";;;;;service@rheinpower.de;;;;;;;;
+10196;;;Herr;"Georg Stang";Georg;Stang;;;;;"Hohenloher Weg 1";;Külsheim;97900;DE;;;;;;;;;;;info@iqstrom.de;stang-georg@web.de;;;;;;;
+;70188;"Star Tankstelle";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70093;"Stattsanwaltschaft Schweinfurt";;;;;;;;;"Rüfferstr 1";;Schweinfurt;97421;DE;;;;;;09721545327;;;;;;;;;;;;;
+10276;;"Steffen Möller";;;;;;;;;"Röslstraße 1a";;Frammersbach;97833;DE;;;;;;0935599994;01709950561;;;;info@iqstrom.de;steffen.moeller@moeller-bad.de;;;;;;;
+;70260;"Steffen Schmidt";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70359;;Herr;"Daniel Steinbrecher";Daniel;Steinbrecher;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70193;"Sternenbäck Thüringen Gmbh & Co. KG";;;;;;DE449668330;;;"Industriestraße 4";;"Zella Mehlis";98544;DE;;;;;;;;;;;;;;;;;;;
+;70308;"Storm Media";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10266;;;Herr;Stuhlmann;;Stuhlmann;;;;;"Homberger Str. 22";;"Homberg (Efze)";34576;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+10187;;"Sunspot GmbH";;;;;;;;;"Dieselstraße 2";;Buchen;74722;DE;;;;;;;;;;;info@iqstrom.de;dosch@sunspot-solar.de;;;;;;;
+;70268;"Sunspot GmbH";;;;;;DE367591455;;;"Dieselstraße 2";;Buchen;74722;DE;;;;;;'+4915146371869;;;;;;;;;;;;;
+;70367;Takko;;;;;;DE209094382;;;;;;;;;;;;;;;;;;;;;;;;;;
+10143;;"T&B Culinary Team GmbH";;;;;117/140/12551;;;;"Seestr. 17";;Berg;82335;DE;;;;;;'+4981519591470;;;;;info@strandhotel-berg.de;;;;;;;;
+;70197;Tandmore;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70200;tankpoint;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70154;"Tankstelle Dreisamtal GmbH";;;;;;DE214542335;;;"Zartener Str 31";;Kirchzarten;79199;DE;;;;;;;;;;;;;;;;;;;
+;70098;"Tapeten Teppichboden Land";;;;;;DE132269991;;;"Alter Molkereiweg 14-18";;"Bad Neustadt";97616;DE;;;;;;;;;;;;;;;;;;;
+10302;70391;;Herr;"Abubakar Taramov";Abubakar;Taramov;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70107;"Tedi Gmbh & Co. Kg (Deu)";;;;;316/5953/0703;;;;"Saalestr 3-5";;"Bad Neustadt";97616;DE;;;;;;;;;;;;;;;;;;;
+;70118;Tegut;;;;;;DE285544520;;;"Kronacher Straße 9";;Rodentel;96472;DE;;;;;;;;;;;;;;;;;;;
+10179;70095;"Telekom Deutschland GmbH";;;;;;;;;"Landgrabenweg 151";;Bonn;53227;DE;;;;;;;;;;;;;;;;;;;
+;70073;"Temo Gmbh";;;;;;DE298127403;;;"Gewerbestraße 10";;Bächingen;89431;DE;;;;;;;;;;;service@temo-elektro.de;;;;;;;;
+;70204;"Tepto GmbH";;;;;;DE286064016;;;"Zum Schlahn 28";;Marienheide;51709;DE;;;;;;;;;;;;;;;;;;;
+10287;70365;;Herr;"Maxim Thiel";Maxim;Thiel;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10210;;"Thomas Bätz";;;;;;;;;"Ferdinand-N ickels-Straße 46";;Würzburg;97076;DE;;;;;;;;;;;;;;;;;;;
+10214;;"Thomas Bätz";;;;;;;;;"Ferdinand-N ickels-Straße 46";;Würzburg;97076;DE;;;;;;;;;;;;;;;;;;;
+;70255;"Thomas Pfister";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10197;;"Thomas Schneider";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70218;"Thomas Schneider";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70176;"Tilo Krieg";;;;;;;;;;;;;DE;;;;;;;;;;;;;;;;;;;
+;70340;"Tim Schwarz";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70240;"Tmc Turbolader Manufaktur Coesfeld";;;;;;DE813379689;;;"Am Wasserturm 55";;Coesfeld;48653;DE;;;;;;'+4925418483601;;;;;;;;;;;;;
+;70368;Tooler;;;;;;DE117036212;;;"Twentestraße 7";;Nordhorn;48527;DE;;;;;;;;;;;lithiumbatterien@tooler.de;;;;;;;;
+;70086;Toom;;;;;215/5940/2539;DE812720447;;;"Zeppelinstraße 6";;Radolfzell;78315;DE;;;;;;;;;;;;;;;;;;;
+10202;70199;;Herr;"Kujtim Topalli";Kujtim;Topalli;;;;;"Brunnenstr. 3";;Hollstadt;97618;DE;;;;;;;;;;;;;;;;;;;
+10147;70035;"TotalEnergies Marketing Deutschland GmbH";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70291;"Tucan&Hadzhy Gbr";;;;;;;;;"Gartenstr 16";;Wargolshausen;97618;DE;;;;;;'+4916095832025;;;;;oleksandrhadzhy0001@gmail.com;;;;;;;;
+10217;;"TUeV SUeD Aktiengesell";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70181;"Tuev Sued Auto Service GmbH";;;;;;DE177565595;;;"Westendstr 199";;München;80686;DE;;;;;;;;;;;;;;;;;;;
+;70274;Tukan;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70320;"Tüv Süd Auto Service GmbH";;;;;;DE177565595;;;"Westendstr 199";;München;80686;DE;;;;;;'+498008888090;;;;;;;;;;;;;
+;70133;"TÜW Süd";;;;;;;;;"Luois-Pasteur-Str. 13";;Würzburg;97076;DE;;;;;;;;;;;;;;;;;;;
+10205;;"Uab Pagegiu Giraite";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70327;Umbuchung;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10261;;Umbuchung;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70168;"Uniboarding Betriebsgesellschaft Mbh Co. KG";;;;;208/179/51806;;;;"Nürnberger Str 11 I";;Bayreuth;95448;DE;;;;;;;;;;;;;;;;;;;
+10199;;;Herr;"Fabian Unruh";Fabian;Unruh;;;;;"Artäcker 8";;Gössenheim;97780;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+;70287;"Ursula Waltfried";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10243;;"Ursula Waltfried";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70264;Vaicekauskas;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10141;70030;"Valentin Software GmbH";;;;;;DE813330426;;B91845;"Stralauer Platz 34";;Berlin;10243;DE;;;;;;"'+ 49305884390";;;;;info@valentin-software.com;;;;;;;;
+10110;;"Vasile Bezman Photovoltaikanlagen";;;;;;;;;"Ysenburgerstraße 38";;Wächtersbach;63607;DE;;;;;;;;;;;info@iqstrom.de;dumitru.belus@gmail.com;;;;;;;
+;70057;"Vasile Bezman Photovoltaikanlagen Montage";;;;;01980602365;;Subunternehmer;;"Ysenburgerstraße 38";;Wächtersbach;63607;DE;;;;;;;;;;;;;;;;;;;
+;70207;"Vde Verlag GmbH";;;;;;DE203732669;;;"Bismarckstr 33";;Berlin;10625;DE;;;;;;;;;;;;;;;;;;;
+;70134;"Vermietungen Sb";;;;;;DE268181661;;;"Spriegelsbachstr 6";;Titisee;79822;DE;;;;;;;;;;;;;;;;;;;
+;70280;"Verti Versicherung AG";;;;;;;;;"Rheinstr. 7A";;Teltow;14513;DE;;;;;;;;;;;;;;;;;;;
+10166;70058;"Verwaltungsgemeinschaft Heustreu";;;;;;;Gewerbesteuer;;"Wetterstr. 4";;Heustreu;97618;DE;;;;;;'+499773912212;;;;;doreen.koellmer@heustreu.de;;;Frau;Doreen;Köllmer;;;
+10254;;;Herr;"Hans Joachim Viereck";"Hans Joachim";Viereck;;;;;"Reiherweg 28";;Kassel;34128;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+;70109;Viking;;;;;;DE812166759;;;"Linus-Pauling-Str 2";;Großostheim;63762;DE;;;;;;;;;;;;;;;;;;;
+10140;70029;"VIMCAR GMBH";;;;;;DE292305932;;;"Warschauer Str. 57";;Berlin;10243;DE;;;;;;'+493055579852;;;;;kontakt@vimcar.com;;;;;;;;
+;70331;;Herr;"Yehorushyn, Vladyslav";Yehorushyn,;Vladyslav;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10120;70010;"VR Bank Main-Rhön eG";;;;;;;"Weitere Kontakt Möglichkeiten unter: https://www.vr-bank-mr.de/firmenkunden.html";5661579;"Felix-Wankel-Str. 5";;Sennfeld;97526;DE;;;;;;'+49977191010;;;;;info@vr-bank-mr.de;;;Herr;Nils;Thomas;'+49977191011402;;
+;70385;"Wagner eCommerce Group GmbH";;;;;;DE297644265;;;"Ludwigstraße 43";;Nidda;63667;DE;;;;;;"'+49 (0) 6043 - 556 9009";;;;;info@elektroshopwagner.de;;;;;;;;
+10237;;;Herr;"Paul Waigand";Paul;Waigand;;;;;"Marktstraße 19";;Kleinwallstadt;63839;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+;70225;"Walter Wiener";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70131;Walther;;;;;;DE133888431;;;"Hauptstr 1";;Poppenhausen;97490;DE;;;;;;;;;;;;;;;;;;;
+10239;;;Herr;"Daniel Wangler";Daniel;Wangler;;;;;"Chammisostraße 6";;Hösbach;63768;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+10134;70024;"W. Dorst Mineralöle GmbH";;;;;;DE267032991;;;"An der Bahn 7";;Niederlauer;97618;DE;;;;;;'+49977162260;;;;;info@wdorst.de;;;;;;;;
+10258;;;Herr;"Uwe Wegmann";Uwe;Wegmann;;;;;"Im Waldgut 8";;Bischbrunn;97863;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+10296;;"WEG Michael Krämer und Erika Hart";;;;;;;;;"Nikolaus-Fey-Straße 2a";;Güntersleben;97261;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+10242;;;Herr;"Heiko Weilhart";Heiko;Weilhart;;;;;"Haagstraße 11";;Külsheim;97900;DE;;;;;;;;;;;nfo@iqstrom.de;info@iqstrom.de;;;;;;;
+;70382;"Weyer Holzbau GmbH";;;;;;;;;"Urspringer Weg 1";;Roden-Ansbach;97849;DE;;;;;;'+499396993080;;;;;info@weyer-holzbau.de;;;;;;;;
+10298;;"Weyer Holzbau GmbH";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70376;"Wiegand & Partner GmbH";;;;;;DE128241137;;;"Werner-Von-Siemens Straße 4-6";;Olching;82140;DE;;;;;;;;;;;;;;;;;;;
+;70222;Wiltec;;;;;;DE233170854;;;"Alter Messeplatz 2";;München;80339;DE;;;;;;;;;;;;;;;;;;;
+;70301;Wix;;;;;;LU26427332;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70152;"Wmm Hotel Betriebs GmbH";;;;;136/142/50320;DE130845529;;;"Hahnenfeldstr 20";;"Bad Wörishofen";86825;DE;;;;;;'+4982617695155;;;;;info@loe-hotel.de;;;;;;;;
+;70286;"Wolfgang Rogalsky";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70389;"Wollbach Gmbh & Co. KG";;;;;;DE229988751;;;"Spörleinstraße 28";;"Bad Neustadt";97616;DE;;;;;;'+4997715023;;;;;;;;;;;;;
+;70101;Wpplugin;;;;;;;;;;;;;DE;;;;;;;;;;;;;;;;;;;
+10161;70002;Würth;;;;;76/006/00072;DE146280061;;401442576;"Reinhold-Würth-Str. 12";;Künzelsau;74653;DE;;;;;;'+497940152727;097716369980;;;;kundenstamm@wuerth.com;zahlungseingang@wuerth.com;;Herr;Alexander;Hartmann;01719712199;alexander.hartmann2@wuerth.com;
+;70132;"Wütschner Fahrzeugtelle GmbH";;;;;249/116/62503;DE278120063;;;"Meininger Str 55";;"Bad Neustadt";97616;DE;;;;;;;;;;;;;;;;;;;
+10149;70038;"Xenia Zaiser";;;;;013/885/04129;;;;"Goethering 7a";;"Offenbach am Main";63067;DE;;;;;;'+4917628470120;;;;;info@stb-zaiser.de;;;;;;;;
+10238;;;Frau;"Diana Yamaci";Diana;Yamaci;;;;;"Pestalozzistraße 19";;Großostheim;63762;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+10291;70369;"YE-Abgrenzung 2025";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70108;"Yulia Kakushkina";;;;;;;;;"Glaffenäcker 16";;"Zimmern ob Rottweil";78658;DE;;;;;;;;;;;;;;;;;;;
+10236;;"Yulia Kostrova";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;70195;"Yulia Kostrova Baumontage";;;;;;;;;"Franz-Marschall-Str. 3";;"Bad Neustadt an der Saale";97616;DE;;;;;;;;;;;;;;;;;;;
+;70076;"Zabo Real Estate International Gmbh";;;;;;DE258459844;;;"Balgheimerstr 40";;Spaichingen;78549;DE;;;;;;'+49772158011;;;;;post.zaboo@gmail.com;info@hak-vs.de;;;;;;;
+10219;;;Herr;"Jürgen Zehe";Jürgen;Zehe;;;;;"Robert-Kirchhoff-Str. 12";;Würzburg;97076;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+10228;;;Herr;Zehnter;;Zehnter;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10212;;;Herr;"Walter Zeier";Walter;Zeier;;;;;"Otto-Hahn-Str. 63";;Gerbrunn;97218;DE;;;;;;;;;;;info@iqstrom.de;ib-zeier@t-online.de;;;;;;;
+;70292;Zielke;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+10247;;"Zielke Michael";;;;;;;;;"Meininger Str 18";;;;DE;;;;;;;;;;;;;;;;;;;
+10244;;;Frau;"Sabrina Zinn";Sabrina;Zinn;;;;;"Am Rasen 6";;Knüllwald;34593;DE;;;;;;;;;;;info@iqstrom.de;;;;;;;;
+10137;70027;"Zulassungsstelle NES - RHOEN-GRABFELD";;;;;;;"Öffnungszeiten
+Mo    	8:00 - 12:00	
+Di    	8:00 - 12:00 | 13:30 - 15:30	
+Mi    	8:00 - 12:00	
+Do    	8:00 - 12:00 | 13:30 - 15:30	
+Fr    	8:00 - 12:30	
+Sa    	geschlossen
+Wünsch Kennzeichen unter
+https://kfz.rhoen-grabfeld.de/verkehr-igv/servlet/Internetgeschaeftsvorfaelle?AUFRUF=WKZ&MANDANT=KFZ";;"Siemensstraße 10";;"Bad Neustadt";97616;DE;;;;;;'+49977194661;;;;;KFZ@RHOEN-GRABFELD.DE;;;;;;;;

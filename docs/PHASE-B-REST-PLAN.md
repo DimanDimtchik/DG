@@ -133,7 +133,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 |----|---------|-------|--------|
 | PB3a | Cutover-Checkliste: Domains, TTL, Dump-Reihenfolge, Rollback | 🟢 | [x] 2026-11-12 · [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md) |
 | PB3b | Backup/off-site Ziel auf GEX45 skizzieren (kein HDD wie SX65) | 🟢 | [x] 2026-11-12 · [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) |
-| PB3c | SMTP/Mail-Plan nach Cutover (kurz) | 🟢 | [x] 2026-11-12 · [`PB3C-SMTP-MAIL-PLAN.md`](PB3C-SMTP-MAIL-PLAN.md) |
+| PB3c | SMTP/Mail-Plan nach Cutover (kurz) | 🟢 | [x] 2026-11-12 · erweitert 2026-11-30 (Phase 2→[`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md)) · [`PB3C-SMTP-MAIL-PLAN.md`](PB3C-SMTP-MAIL-PLAN.md) |
 
 ### PB4 — Cutover (nur mit ausdrücklicher Freigabe)
 
@@ -171,7 +171,8 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 | [`SERVER-MIGRATION.md`](SERVER-MIGRATION.md) | Hardware GEX45-1 · Bestellung B20261107-3544202 |
 | [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md) | **PB3a** Domains/TTL/Dump/Rollback |
 | [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) | **PB3b** Storage Box + restic-Skizze |
-| [`PB3C-SMTP-MAIL-PLAN.md`](PB3C-SMTP-MAIL-PLAN.md) | **PB3c** MX bleibt All-Inkl · SMTP extern |
+| [`PB3C-SMTP-MAIL-PLAN.md`](PB3C-SMTP-MAIL-PLAN.md) | **PB3c** Phase 1: MX All-Inkl · SMTP extern |
+| [`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md) | Mail Phase 2+ (MG0–MG5): Relay zuerst, MX später |
 | [`DEPLOY-PIPELINE-PREP.md`](DEPLOY-PIPELINE-PREP.md) | rsync/SSH Prep |
 | [`HETZNER-AVV-TOM-CHECKLISTE.md`](HETZNER-AVV-TOM-CHECKLISTE.md) | AVV ✅ |
 | [`ELSTER-ERIC-TODO.md`](ELSTER-ERIC-TODO.md) | nach Cutover |

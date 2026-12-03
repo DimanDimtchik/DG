@@ -13,6 +13,10 @@ if (!defined('DG_ROOT')) {
 
 require_once DG_ROOT . '/src/autoload.php';
 
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+
 function assertCi2(bool $ok, string $msg): void
 {
     if (!$ok) {
@@ -118,7 +122,27 @@ assertCi2($second === 'K-100201', 'Allocator zählt lokal weiter (nach Remap-All
 
 $src = (string) file_get_contents(DG_ROOT . '/src/Contact/ContactImportSonstigesNumbers.php');
 assertCi2(str_contains($src, "SESSION_KEY = 'dg_contact_import_sonstiges'"), 'Session-Key gesetzt');
+assertCi2(str_contains($src, 'SESSION_FILE_KEY'), 'Datei-Token-Key gesetzt');
+assertCi2(str_contains($src, 'sonstiges-staging'), 'Staging-Verzeichnis vorgesehen');
 assertCi2(str_contains($src, 'storeStaging'), 'storeStaging vorhanden');
+
+// Datei-Staging über Session-Token
+ContactImportSonstigesNumbers::clearStaging();
+ContactImportSonstigesNumbers::storeStaging([
+    'created_at' => date('c'),
+    'proposals' => [['row' => 2, 'display_name' => 'Test', 'payload' => ['customer_number' => '1']]],
+    'remaps' => [],
+]);
+$loaded = ContactImportSonstigesNumbers::getStaging();
+assertCi2(is_array($loaded), 'Staging aus Datei geladen');
+assertCi2(isset($_SESSION[ContactImportSonstigesNumbers::SESSION_FILE_KEY]), 'Session hält Datei-Token');
+assertCi2(!isset($_SESSION[ContactImportSonstigesNumbers::SESSION_KEY]), 'keine fetten Daten mehr in Session');
+$token = (string) $_SESSION[ContactImportSonstigesNumbers::SESSION_FILE_KEY];
+$file = ContactImportSonstigesNumbers::stagingDirectory() . DIRECTORY_SEPARATOR . $token . '.json';
+assertCi2(is_file($file), 'Staging-JSON existiert');
+ContactImportSonstigesNumbers::clearStaging();
+assertCi2(!is_file($file), 'Staging-JSON nach clear gelöscht');
+assertCi2(ContactImportSonstigesNumbers::getStaging() === null, 'Staging leer nach clear');
 
 $importer = (string) file_get_contents(DG_ROOT . '/src/Install/InstallContactImporter.php');
 assertCi2(str_contains($importer, 'ContactImportSonstigesNumbers::resolveBoth'), 'Importer nutzt resolveBoth');

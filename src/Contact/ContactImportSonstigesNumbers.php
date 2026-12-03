@@ -4,7 +4,9 @@ declare(strict_types=1);
 /**
  * CI2–CI5: Nummern-Logik, Remap-, Konflikt- und Mitarbeiter-Review für Kontakt-Import „Sonstiges“.
  * Beide Nummern (Kunde + Lieferant); fehlend → Kreis; Format-fremd → eigene Nr. + Alt merken.
- * Persistenz: nur Staging (Session), kein ContactRepository::save (CI2c).
+ * Persistenz: Staging-Datei unter storage/ + Session-Token (nicht die ganze Liste in der Session —
+ * große Importe sprengen sonst die Session; Flash käme an, Listen nicht).
+ * Kein ContactRepository::save bis Review erledigt (CI2c).
  * CI3: Remap Alt→Neu · CI4: Nummernkonflikt · CI5: Mitarbeiter-Verdacht (MA vs. Geschäftspartner).
  *
  * Alt-Werte: an contact_note anhängen (nicht supplier_customer_number —
@@ -14,7 +16,11 @@ final class ContactImportSonstigesNumbers
 {
     public const MODE = 'sonstiges';
 
+    /** @deprecated Legacy: früher komplette Staging-Daten in der Session */
     public const SESSION_KEY = 'dg_contact_import_sonstiges';
+
+    /** Session hält nur den Datei-Token. */
+    public const SESSION_FILE_KEY = 'dg_contact_import_sonstiges_file';
 
     /** Feld für Alt-Nummern-Vermerk (Entscheidung CI2). */
     public const ALT_NOTE_FIELD = 'contact_note';
@@ -157,6 +163,147 @@ final class ContactImportSonstigesNumbers
     }
 
     /**
+     * Allocator, der bereits belegte Nummern (Datei/DB/Staging) überspringt.
+     *
+     * @param array<string, mixed> $document
+     * @param array<string, true> $used
+     * @return array{next: callable(): string, document: array<string, mixed>}
+     */
+    public static function makeAvoidingAllocator(array $document, array &$used): array
+    {
+        $inner = self::makeAllocator($document);
+        $next = static function () use ($inner, &$used): string {
+            for ($i = 0; $i < 2000; $i++) {
+                $n = trim($inner['next']());
+                if ($n === '') {
+                    continue;
+                }
+                if (!isset($used[$n])) {
+                    $used[$n] = true;
+
+                    return $n;
+                }
+            }
+            $fallback = trim($inner['next']());
+            if ($fallback !== '') {
+                $used[$fallback] = true;
+            }
+
+            return $fallback;
+        };
+
+        return ['next' => $next, 'document' => $inner['document']];
+    }
+
+    /**
+     * Belegte Nummern aus der CRM-DB (für Allocator-Aussparung).
+     *
+     * @return array{customer: array<string, true>, supplier: array<string, true>}
+     */
+    public static function loadUsedNumbersFromDatabase(): array
+    {
+        $customer = [];
+        $supplier = [];
+        if (!Database::isConfigured()) {
+            return ['customer' => $customer, 'supplier' => $supplier];
+        }
+        $pdo = Database::pdo();
+        foreach ($pdo->query(
+            "SELECT TRIM(customer_number) AS n FROM dg_contacts
+             WHERE customer_number IS NOT NULL AND TRIM(customer_number) <> ''"
+        ) as $row) {
+            $n = trim((string) ($row['n'] ?? ''));
+            if ($n !== '') {
+                $customer[$n] = true;
+            }
+        }
+        foreach ($pdo->query(
+            "SELECT TRIM(supplier_number) AS n FROM dg_contacts
+             WHERE supplier_number IS NOT NULL AND TRIM(supplier_number) <> ''"
+        ) as $row) {
+            $n = trim((string) ($row['n'] ?? ''));
+            if ($n !== '') {
+                $supplier[$n] = true;
+            }
+        }
+
+        return ['customer' => $customer, 'supplier' => $supplier];
+    }
+
+    /**
+     * Format-passende Nummern aus der Importdatei vorab reservieren
+     * (verhindert Kreis-Allokation in schon belegte Datei-Nummern).
+     *
+     * @param array<string, mixed> $customerDocument
+     * @param array<string, mixed> $supplierDocument
+     * @return array{customer: array<string, true>, supplier: array<string, true>}
+     */
+    public static function prescanFileClaimedNumbers(
+        string $path,
+        string $source,
+        array $customerDocument,
+        array $supplierDocument
+    ): array {
+        $customer = [];
+        $supplier = [];
+        $rows = InstallCsvHelper::readRows($path);
+        if (count($rows) < 2) {
+            return ['customer' => $customer, 'supplier' => $supplier];
+        }
+        $map = InstallCsvHelper::mapColumns($rows[0], InstallCsvHelper::mergeAliases([
+            'customer_number' => [
+                'kundennummer', 'customer_number', 'kdnr',
+                'mitarbeiternummer', 'mitarbeiter_nr', 'employee_number', 'personal_nr',
+            ],
+            'supplier_number' => ['lieferantennummer', 'supplier_number', 'liefnr'],
+        ], InstallImportSourcePresets::contactAliases($source)));
+
+        for ($i = 1, $count = count($rows); $i < $count; $i++) {
+            $line = $rows[$i];
+            if (InstallCsvHelper::isEmptyRow($line)) {
+                continue;
+            }
+            $raw = InstallCsvHelper::rowFromMap($map, $line);
+            $c = trim((string) ($raw['customer_number'] ?? ''));
+            $s = trim((string) ($raw['supplier_number'] ?? ''));
+            if ($c !== '' && self::matchesFormat($c, $customerDocument)) {
+                $customer[$c] = true;
+            }
+            if ($s !== '' && self::matchesFormat($s, $supplierDocument)) {
+                $supplier[$s] = true;
+            }
+        }
+
+        return ['customer' => $customer, 'supplier' => $supplier];
+    }
+
+    /**
+     * @param list<array<string, mixed>> $proposals
+     * @return array{customer: array<string, true>, supplier: array<string, true>}
+     */
+    public static function usedNumbersFromProposals(array $proposals): array
+    {
+        $customer = [];
+        $supplier = [];
+        foreach ($proposals as $proposal) {
+            if (!is_array($proposal) || !empty($proposal['skipped'])) {
+                continue;
+            }
+            $payload = is_array($proposal['payload'] ?? null) ? $proposal['payload'] : [];
+            $c = trim((string) ($payload['customer_number'] ?? ''));
+            $s = trim((string) ($payload['supplier_number'] ?? ''));
+            if ($c !== '') {
+                $customer[$c] = true;
+            }
+            if ($s !== '') {
+                $supplier[$s] = true;
+            }
+        }
+
+        return ['customer' => $customer, 'supplier' => $supplier];
+    }
+
+    /**
      * @param array{
      *   proposals: list<array<string, mixed>>,
      *   remaps: list<array<string, mixed>>,
@@ -167,17 +314,32 @@ final class ContactImportSonstigesNumbers
     public static function storeStaging(array $staging): void
     {
         if (session_status() !== PHP_SESSION_ACTIVE) {
-            return;
+            throw new RuntimeException('Sitzung nicht aktiv — Import-Vorschläge können nicht gehalten werden.');
         }
-        $_SESSION[self::SESSION_KEY] = $staging;
+
+        $dir = self::stagingDirectory();
+        self::deleteStagingFileFromSession();
+
+        $token = bin2hex(random_bytes(16));
+        $path = $dir . DIRECTORY_SEPARATOR . $token . '.json';
+        $json = json_encode($staging, JSON_UNESCAPED_UNICODE);
+        if ($json === false) {
+            throw new RuntimeException('Import-Vorschläge konnten nicht kodiert werden.');
+        }
+        if (file_put_contents($path, $json, LOCK_EX) === false) {
+            throw new RuntimeException('Import-Vorschläge konnten nicht zwischengespeichert werden.');
+        }
+
+        $_SESSION[self::SESSION_FILE_KEY] = $token;
+        unset($_SESSION[self::SESSION_KEY]);
     }
 
     public static function clearStaging(): void
     {
-        if (session_status() !== PHP_SESSION_ACTIVE) {
-            return;
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            self::deleteStagingFileFromSession();
+            unset($_SESSION[self::SESSION_KEY], $_SESSION[self::SESSION_FILE_KEY]);
         }
-        unset($_SESSION[self::SESSION_KEY]);
     }
 
     /**
@@ -188,9 +350,57 @@ final class ContactImportSonstigesNumbers
         if (session_status() !== PHP_SESSION_ACTIVE) {
             return null;
         }
-        $raw = $_SESSION[self::SESSION_KEY] ?? null;
 
-        return is_array($raw) ? $raw : null;
+        // Legacy: komplette Daten noch in der Session
+        $legacy = $_SESSION[self::SESSION_KEY] ?? null;
+        if (is_array($legacy)) {
+            return $legacy;
+        }
+
+        $token = preg_replace('/[^a-f0-9]/', '', (string) ($_SESSION[self::SESSION_FILE_KEY] ?? '')) ?? '';
+        if ($token === '' || strlen($token) < 16) {
+            return null;
+        }
+        $path = self::stagingDirectory() . DIRECTORY_SEPARATOR . $token . '.json';
+        if (!is_file($path)) {
+            return null;
+        }
+        $raw = file_get_contents($path);
+        if ($raw === false || $raw === '') {
+            return null;
+        }
+        $decoded = json_decode($raw, true);
+
+        return is_array($decoded) ? $decoded : null;
+    }
+
+    public static function stagingDirectory(): string
+    {
+        $dir = DG_ROOT . '/storage/contact-import/sonstiges-staging';
+        if (!is_dir($dir) && !mkdir($dir, 0750, true) && !is_dir($dir)) {
+            throw new RuntimeException('Staging-Verzeichnis nicht anlegbar.');
+        }
+        $htaccess = $dir . '/.htaccess';
+        if (!is_file($htaccess)) {
+            @file_put_contents($htaccess, "Require all denied\nDeny from all\n");
+        }
+
+        return $dir;
+    }
+
+    private static function deleteStagingFileFromSession(): void
+    {
+        if (session_status() !== PHP_SESSION_ACTIVE) {
+            return;
+        }
+        $token = preg_replace('/[^a-f0-9]/', '', (string) ($_SESSION[self::SESSION_FILE_KEY] ?? '')) ?? '';
+        if ($token === '') {
+            return;
+        }
+        $path = self::stagingDirectory() . DIRECTORY_SEPARATOR . $token . '.json';
+        if (is_file($path)) {
+            @unlink($path);
+        }
     }
 
     /**
@@ -667,55 +877,55 @@ final class ContactImportSonstigesNumbers
         $supplierDoc = Database::isConfigured()
             ? NumberRangeSettings::document('supplier')
             : NumberRangeSettings::documentDefaults();
-        $custAlloc = self::makeAllocator($customerDoc);
-        $suppAlloc = self::makeAllocator($supplierDoc);
-        // Zähler an bereits in Vorschlägen genutzte Nummern anpassen (lokal weiterzählen)
-        $usedCustomer = [];
-        $usedSupplier = [];
-        foreach ($staging['proposals'] ?? [] as $proposal) {
-            if (!is_array($proposal) || !empty($proposal['skipped'])) {
+        $dbUsed = self::loadUsedNumbersFromDatabase();
+        $propUsed = self::usedNumbersFromProposals(
+            is_array($staging['proposals'] ?? null) ? $staging['proposals'] : []
+        );
+        $usedCustomer = $dbUsed['customer'] + $propUsed['customer'];
+        $usedSupplier = $dbUsed['supplier'] + $propUsed['supplier'];
+        // Bei Neuvergabe: die aktuell konfliktbehaftete Nummer der Zeile freigeben,
+        // sonst bleibt sie „belegt“ und der Allocator läuft ins Leere.
+        foreach ($posted as $rowKey => $kinds) {
+            if (!is_array($kinds)) {
                 continue;
             }
-            $payload = is_array($proposal['payload'] ?? null) ? $proposal['payload'] : [];
-            $c = trim((string) ($payload['customer_number'] ?? ''));
-            $s = trim((string) ($payload['supplier_number'] ?? ''));
-            if ($c !== '') {
-                $usedCustomer[$c] = true;
+            $row = max(0, (int) $rowKey);
+            if ($row < 1) {
+                continue;
             }
-            if ($s !== '') {
-                $usedSupplier[$s] = true;
+            foreach ($kinds as $kind => $raw) {
+                if (!is_array($raw) || ($kind !== 'customer' && $kind !== 'supplier')) {
+                    continue;
+                }
+                if (strtolower(trim((string) ($raw['action'] ?? ''))) !== 'reallocate') {
+                    continue;
+                }
+                foreach ($staging['proposals'] ?? [] as $proposal) {
+                    if (!is_array($proposal) || (int) ($proposal['row'] ?? 0) !== $row || !empty($proposal['skipped'])) {
+                        continue;
+                    }
+                    $payload = is_array($proposal['payload'] ?? null) ? $proposal['payload'] : [];
+                    $field = $kind === 'customer' ? 'customer_number' : 'supplier_number';
+                    $old = trim((string) ($payload[$field] ?? ''));
+                    if ($old === '') {
+                        continue;
+                    }
+                    if ($kind === 'customer') {
+                        unset($usedCustomer[$old]);
+                    } else {
+                        unset($usedSupplier[$old]);
+                    }
+                }
             }
         }
-        $nextCustomer = static function () use ($custAlloc, &$usedCustomer): string {
-            for ($i = 0; $i < 50; $i++) {
-                $n = $custAlloc['next']();
-                if (!isset($usedCustomer[$n])) {
-                    $usedCustomer[$n] = true;
-
-                    return $n;
-                }
-            }
-
-            return $custAlloc['next']();
-        };
-        $nextSupplier = static function () use ($suppAlloc, &$usedSupplier): string {
-            for ($i = 0; $i < 50; $i++) {
-                $n = $suppAlloc['next']();
-                if (!isset($usedSupplier[$n])) {
-                    $usedSupplier[$n] = true;
-
-                    return $n;
-                }
-            }
-
-            return $suppAlloc['next']();
-        };
+        $custAlloc = self::makeAvoidingAllocator($customerDoc, $usedCustomer);
+        $suppAlloc = self::makeAvoidingAllocator($supplierDoc, $usedSupplier);
 
         $result = self::applyConflictActions(
             $staging,
             $posted,
-            $nextCustomer,
-            $nextSupplier
+            $custAlloc['next'],
+            $suppAlloc['next']
         );
         self::storeStaging($result['staging']);
 
@@ -726,6 +936,32 @@ final class ContactImportSonstigesNumbers
         ];
     }
 
+    /**
+     * Alle offenen Konflikte auf einmal neu vergeben (kein stilles Überschreiben der Treffer).
+     *
+     * @return array{resolved: int, pending: int, skipped_rows: int}|null
+     */
+    public static function reallocateAllOpenConflictsFromPost(): ?array
+    {
+        $staging = self::getStaging();
+        if ($staging === null) {
+            return null;
+        }
+        $posted = [];
+        foreach (self::conflictReviewRows($staging) as $conflict) {
+            $row = (int) ($conflict['row'] ?? 0);
+            $kind = (string) ($conflict['kind'] ?? '');
+            if ($row < 1 || ($kind !== 'customer' && $kind !== 'supplier')) {
+                continue;
+            }
+            $posted[$row][$kind] = ['action' => 'reallocate'];
+        }
+        if ($posted === []) {
+            return ['resolved' => 0, 'pending' => 0, 'skipped_rows' => 0];
+        }
+
+        return self::resolveConflictsFromPost($posted);
+    }
     /**
      * CI5: offene Mitarbeiter-Verdachtszeilen für Review-UI.
      *
@@ -918,54 +1154,20 @@ final class ContactImportSonstigesNumbers
         $supplierDoc = Database::isConfigured()
             ? NumberRangeSettings::document('supplier')
             : NumberRangeSettings::documentDefaults();
-        $custAlloc = self::makeAllocator($customerDoc);
-        $suppAlloc = self::makeAllocator($supplierDoc);
-        $usedCustomer = [];
-        $usedSupplier = [];
-        foreach ($staging['proposals'] ?? [] as $proposal) {
-            if (!is_array($proposal) || !empty($proposal['skipped'])) {
-                continue;
-            }
-            $payload = is_array($proposal['payload'] ?? null) ? $proposal['payload'] : [];
-            $c = trim((string) ($payload['customer_number'] ?? ''));
-            $s = trim((string) ($payload['supplier_number'] ?? ''));
-            if ($c !== '') {
-                $usedCustomer[$c] = true;
-            }
-            if ($s !== '') {
-                $usedSupplier[$s] = true;
-            }
-        }
-        $nextCustomer = static function () use ($custAlloc, &$usedCustomer): string {
-            for ($i = 0; $i < 50; $i++) {
-                $n = $custAlloc['next']();
-                if (!isset($usedCustomer[$n])) {
-                    $usedCustomer[$n] = true;
-
-                    return $n;
-                }
-            }
-
-            return $custAlloc['next']();
-        };
-        $nextSupplier = static function () use ($suppAlloc, &$usedSupplier): string {
-            for ($i = 0; $i < 50; $i++) {
-                $n = $suppAlloc['next']();
-                if (!isset($usedSupplier[$n])) {
-                    $usedSupplier[$n] = true;
-
-                    return $n;
-                }
-            }
-
-            return $suppAlloc['next']();
-        };
+        $dbUsed = self::loadUsedNumbersFromDatabase();
+        $propUsed = self::usedNumbersFromProposals(
+            is_array($staging['proposals'] ?? null) ? $staging['proposals'] : []
+        );
+        $usedCustomer = $dbUsed['customer'] + $propUsed['customer'];
+        $usedSupplier = $dbUsed['supplier'] + $propUsed['supplier'];
+        $custAlloc = self::makeAvoidingAllocator($customerDoc, $usedCustomer);
+        $suppAlloc = self::makeAvoidingAllocator($supplierDoc, $usedSupplier);
 
         $result = self::applyStaffDecisions(
             $staging,
             $posted,
-            $nextCustomer,
-            $nextSupplier,
+            $custAlloc['next'],
+            $suppAlloc['next'],
             $customerDoc,
             $supplierDoc
         );

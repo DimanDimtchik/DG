@@ -5529,6 +5529,42 @@ switch ($path) {
             exit;
         }
 
+        // POST: Sonstiges-Import — alle Nummernkonflikte neu vergeben
+        if ($page === 'kontakte' && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_import_sonstiges_conflict_reallocate_all'])) {
+            if (!MenuRegistry::canAccess($user, 'kontakte')) {
+                header('Location: /app', true, 302);
+                exit;
+            }
+            if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            if (!ContactFileImportService::isAllowed($user)) {
+                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            $result = ContactImportSonstigesNumbers::reallocateAllOpenConflictsFromPost();
+            if ($result === null) {
+                Flash::set('warning', 'Keine offenen Import-Vorschläge vorhanden.');
+            } elseif ($result['resolved'] < 1) {
+                Flash::set('warning', 'Keine offenen Konflikte zum Neuvergeben.');
+            } elseif ($result['pending'] > 0) {
+                Flash::set(
+                    'success',
+                    $result['resolved'] . ' Konflikt(e) neu vergeben. Es bleiben noch ' . $result['pending'] . ' offen.'
+                );
+            } else {
+                Flash::set(
+                    'success',
+                    $result['resolved'] . ' Konflikt(e) neu vergeben. Kontakte noch nicht gespeichert.'
+                );
+            }
+            header('Location: /app?page=kontakte', true, 302);
+            exit;
+        }
+
         // POST: Sonstiges-Import CI5 — Mitarbeiter-Verdacht entscheiden
         if ($page === 'kontakte' && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_import_sonstiges_staff_resolve'])) {
             if (!MenuRegistry::canAccess($user, 'kontakte')) {
@@ -10392,6 +10428,22 @@ switch ($path) {
                 $contactImportSonstigesRemaps = ContactImportSonstigesNumbers::remapReviewRows();
                 $contactImportSonstigesConflicts = ContactImportSonstigesNumbers::conflictReviewRows();
                 $contactImportSonstigesStaffSuspects = ContactImportSonstigesNumbers::staffSuspectReviewRows();
+                $contactImportSonstigesStaging = ContactImportSonstigesNumbers::getStaging();
+                $contactImportSonstigesSummary = null;
+                if (is_array($contactImportSonstigesStaging)) {
+                    $proposalCount = 0;
+                    foreach ($contactImportSonstigesStaging['proposals'] ?? [] as $p) {
+                        if (is_array($p) && empty($p['skipped'])) {
+                            $proposalCount++;
+                        }
+                    }
+                    $contactImportSonstigesSummary = [
+                        'proposals' => $proposalCount,
+                        'remaps' => count($contactImportSonstigesRemaps),
+                        'conflicts' => count($contactImportSonstigesConflicts),
+                        'staff' => count($contactImportSonstigesStaffSuspects),
+                    ];
+                }
                 $contentTemplate = 'modules/kontakte';
                 $title = 'Kontakte';
                 $currentPage = 'kontakte';
@@ -12907,6 +12959,10 @@ switch ($path) {
         $timePayrollAutoDownload = $timePayrollAutoDownload ?? false;
         $timeHoursImportErrors = $timeHoursImportErrors ?? [];
         $contactImportErrors = $contactImportErrors ?? [];
+        $contactImportSonstigesRemaps = $contactImportSonstigesRemaps ?? [];
+        $contactImportSonstigesConflicts = $contactImportSonstigesConflicts ?? [];
+        $contactImportSonstigesStaffSuspects = $contactImportSonstigesStaffSuspects ?? [];
+        $contactImportSonstigesSummary = $contactImportSonstigesSummary ?? null;
         $recipeList = $recipeList ?? [];
         $recipeForm = $recipeForm ?? null;
         $recipeId = $recipeId ?? null;
@@ -13559,6 +13615,10 @@ switch ($path) {
             'timePayrollAutoDownload',
             'timeHoursImportErrors',
             'contactImportErrors',
+            'contactImportSonstigesRemaps',
+            'contactImportSonstigesConflicts',
+            'contactImportSonstigesStaffSuspects',
+            'contactImportSonstigesSummary',
             'recipeList',
             'recipeForm',
             'recipeId',

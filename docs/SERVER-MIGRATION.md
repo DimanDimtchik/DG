@@ -161,5 +161,5 @@ Nach Umzug: `config/elster.local.php` anlegen, Tab **Einstellungen → ELSTER** 
 - [x] OS: **Ubuntu 26.04 LTS** · `Europe/Berlin` · Updates · Reboot ok (PB1b)
 - [x] User `deploy`, kein Passwort-SSH (PermitRootLogin prohibit-password)
 - [x] MariaDB + PHP-FPM + nginx + certbot (PB2a ✅) · Probe-vHost + LE **`crm-gex.ganz-soft.de`** (PB2c ✅ 2026-11-12)
-- [x] Mini-IDs PB2 · **PB3a–c** ✅ (Checkliste · Off-site [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) · Mail [`PB3C-SMTP-MAIL-PLAN.md`](PB3C-SMTP-MAIL-PLAN.md)) · weiter SC2 · Cutover **PB4**
+- [x] Mini-IDs PB2 · **PB3a–c** ✅ (Checkliste · Off-site [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) · Mail Phase 1 [`PB3C-SMTP-MAIL-PLAN.md`](PB3C-SMTP-MAIL-PLAN.md) · Phase 2 geplant [`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md)) · weiter SC2 · Cutover **PB4**
 - [ ] **Ollama Absicherung:** nach Testphase Port 11434 nicht öffentlich lassen (aktuell Cursor-Override über `2.29.242.28:11434`; Ziel: localhost + Tunnel/Proxy)

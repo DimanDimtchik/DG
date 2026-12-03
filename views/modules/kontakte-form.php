@@ -346,10 +346,6 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
       </div>
     </details>
 
-    <div class="dg-form-actions">
-      <button type="submit" name="contact_save" value="1" class="dg-button dg-button--primary">Speichern</button>
-      <a class="dg-button" href="<?= View::escape($kontakteBackHref) ?>">Abbrechen</a>
-    </div>
   </form>
 
   <?php if ($isEdit) : ?>
@@ -452,7 +448,7 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
   <?php endif; ?>
 
   <div class="dg-form-actions">
-    <button type="submit" form="dg-contact-main-form" name="contact_save" value="1" class="dg-button dg-button--primary" data-contact-save-bottom="1">Speichern</button>
+    <button type="submit" form="dg-contact-main-form" name="contact_save" value="1" class="dg-button dg-button--primary">Speichern</button>
     <a class="dg-button" href="<?= View::escape($kontakteBackHref) ?>">Abbrechen</a>
   </div>
   </div>

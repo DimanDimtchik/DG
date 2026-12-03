@@ -10,6 +10,10 @@ DirectoryIndex index.php index.html
   # Geschützte Verzeichnisse nicht direkt aufrufbar
   RewriteRule ^(config|src|views|admin|bin|database|storage)/ - [F,L]
 
+  # CMS-Download-Seite /apps — Flutter-Quellen unter apps/ nicht öffentlich
+  RewriteRule ^apps/?$ index.php [L]
+  RewriteRule ^apps/ - [F,L]
+
   # Statische Dateien direkt ausliefern
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d

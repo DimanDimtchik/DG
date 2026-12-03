@@ -52,6 +52,10 @@ apps/**/.flutter-plugins
 apps/**/.flutter-plugins-dependencies
 apps/**/.packages
 
+# Kontakt-Import Staging (CI) — Instanz-Laufzeit, nicht committen
+storage/contact-import/
+
 # App-APKs (groß) — auf Server unter downloads/ ablegen, nicht committen
 downloads/*.apk
+downloads/Kontakte-sonstiges-fallen.csv
 

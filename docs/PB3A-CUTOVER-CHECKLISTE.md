@@ -92,7 +92,7 @@ Rollback-Notiz festhalten: Host, Uhrzeit UTC/Berlin, wer, alter/neuer A, Symptom
 - [ ] TTL der ersten Cutover-Hosts gesenkt
 - [ ] Dump-Übung an Dev/`crm-gex` verstanden (Größe, Dauer)
 - [ ] LE/Certbot-Weg pro Host klar (HTTP-01 nur wenn A bereits GEX — Huhn-Ei: kurz HTTP oder DNS-01)
-- [x] PB3b Backup-Ziel · PB3c SMTP-Plan gelesen ([`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) · [`PB3C-SMTP-MAIL-PLAN.md`](PB3C-SMTP-MAIL-PLAN.md))
+- [x] PB3b Backup-Ziel · PB3c SMTP-Plan gelesen ([`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) · [`PB3C-SMTP-MAIL-PLAN.md`](PB3C-SMTP-MAIL-PLAN.md) · Phase 2 später: [`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md))
 - [ ] Explizite Freigabe-Nachricht für **PB4a** (welcher Host zuerst)
 
 ---
