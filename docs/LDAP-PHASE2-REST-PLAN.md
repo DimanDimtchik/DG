@@ -74,7 +74,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | CRM Auth-Modus Probe | ✅ **hybrid** (LP5b beobachtet; `ldap_only` aus) |
 | php-ldap auf GEX45 | ✅ LP3a (`php8.5-ldap`, `php -m` → `ldap`) |
 | Verzeichnisdienst (LDAP/LDAPS) von GEX45 | ✅ LP3b — **OpenLDAP** loopback + STARTTLS; FreeIPA-Server auf Ubuntu 26.04 **nicht** in apt |
-| Hybrid-Smoke | [~] **LP6a ✅** · LP6b–c offen |
+| Hybrid-Smoke | [~] **LP6a–b ✅** · LP6c offen |
 | WordPress-Anbindung | ❌ bewusst gestrichen |
 
 ---
@@ -89,7 +89,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | **LP3** | GEX45: php-ldap + Verzeichnis erreichbar | [x] LP3a–c ✅ 2026-12-03 | 🔴 |
 | **LP4** | `ldap.local.php` auf Zielinstanz (ohne Commit) | [x] LP4a–c ✅ 2026-12-03 | 🔴 |
 | **LP5** | CRM-Einstellungen hybrid + JIT/Rolle | [~] LP5b ✅ · LP5a offen | 🔴 |
-| **LP6** | Hybrid-Login Smoke + Audit | [~] LP6a ✅ · LP6b–c offen | 🔴 |
+| **LP6** | Hybrid-Login Smoke + Audit | [~] LP6a–b ✅ · LP6c offen | 🔴 |
 | **LP7** | Gruppen→Rollen + JIT-Nachweis | [ ] | 🔴 |
 | **LP8** | Optional `ldap_only` (nach Hybrid grün) | [ ] | 🔴 |
 | **LP9** | ~~WordPress~~ | [x] **gestrichen** | — |
@@ -209,13 +209,18 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | LP6a | LDAP-Passwort → Session · `auth_source` / `auth_external_id` | 🔴 | [x] 2026-12-03 · Hybrid-Smoke PASS |
-| LP6b | Falsches LDAP-Passwort → hybrid/lokal-Verhalten | 🔴 | [ ] |
+| LP6b | Falsches LDAP-Passwort → hybrid/lokal-Verhalten | 🔴 | [x] 2026-12-03 · wrong-pw → fail + Hybrid-Fallthrough |
 | LP6c | Lokaler Admin-Fallback · AuditLog | 🔴 | [ ] |
 
 **Ops-Nachweis LP6a (ohne Secrets):** Probe `crm-gex.ganz-soft.de` (= `instances/ganz-om.de`), Modus **hybrid**, `ldap_only=no`. LDAP-User `uid=cursor` (OpenLDAP `ou=people`) → CRM-Login: `AuthService::attempt` **true**, Session `dg_user_id=1`, HTTP `POST /login` → **302** `/app`, `GET /app` **200** (kein Passwort-Feld). DB: `auth_source=ldap`, `auth_external_id` = LDAP `entryUUID` (36 Zeichen). `LdapAuthenticator::authenticate` Profil OK. `dg_audit_log`: `login_success` user_id=1. Kein `ldap_only`. Keine Secrets in Git/Docs. Weiter **LP6b**.
 
+**Ops-Nachweis LP6b (ohne Secrets):** Gleiche Probe, Modus **hybrid**. Falsches Passwort für `cursor`: `LdapAuthenticator::authenticate` → **null**; `AuthService::attempt` → **false**; keine Session. Audit `login_failed` **ohne** Suffix `(LDAP)` (= Hybrid-Fallthrough auf lokale Prüfung, nicht `ldap_only`-Pfad). Lokaler User vorhanden, `verifyPassword(wrong)` false. HTTP `POST /login` → **200** (Login-Form bleibt); `/app` → Redirect **Login**. Kontroll-Login mit korrektem LDAP-PW weiterhin OK. Kein `ldap_only`. Keine Secrets in Docs. Weiter **LP6c**.
+
 **Prompt LP6a:**  
 `Nur Mini-ID LP6a laut docs/LDAP-PHASE2-REST-PLAN.md. Nur Hybrid-Smoke. Kein ldap_only. Keine Secrets in Docs.`
+
+**Prompt LP6b:**  
+`Nur Mini-ID LP6b laut docs/LDAP-PHASE2-REST-PLAN.md. Nur Hybrid-Smoke falsches LDAP-Passwort. Kein ldap_only. Keine Secrets in Docs.`
 
 ### LP7 — Gruppen / JIT
 
