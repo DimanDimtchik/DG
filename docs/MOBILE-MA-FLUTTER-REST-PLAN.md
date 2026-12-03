@@ -85,7 +85,7 @@ Stand: **2026-12-03** · Branch-Empfehlung: `DG/mobile-ma-…`
 | **MF0** | Doc / Inventar | [x] 2026-12-02 |
 | **MF1** | Lib-Split (ohne Verhaltensänderung) | [x] MF1a–f ✅ |
 | **MF2** | Auth-Härte (401, Refresh, Fehlermeldungen) | [x] MF2a–c ✅ |
-| **MF3** | Screen-Politur (Stempel → Profil) | [~] MF3a–d ✅ |
+| **MF3** | Screen-Politur (Stempel → Profil) | [x] MF3a–e ✅ |
 | **MF4** | Staff-Push (API + App, M1d wiederverwenden) | [ ] |
 | **MF5** | Tests / Analyze | [ ] |
 | **MF6** | Store-Prep (ohne Secrets) | [ ] |
@@ -152,7 +152,7 @@ Nur UX/Stabilität an **bestehenden** Endpunkten — keine neuen Staff-Routen au
 | MF3b | Abwesenheit: Antrag-Validierung + Upload-Fehlertexte; Kalender-Monat laden robuster | 🟡 | [x] 2026-12-03 |
 | MF3c | Akte: Download-Fehler + leere Liste verständlich; Share/Open nur wenn Plattform ok | 🟡 | [x] 2026-12-03 |
 | MF3d | Profil + Unterschrift: CTA/Status „aktive Unterschrift“ nach Speichern aktualisieren | 🟡 | [x] 2026-12-03 |
-| MF3e | Emulator/Gerät Smoke Stempel→Abwesenheit→Akte (🔴 Mensch oder Cloud-Desktop) | 🔴 | [ ] |
+| MF3e | Emulator/Gerät Smoke Stempel→Abwesenheit→Akte (🔴 Mensch oder Cloud-Desktop) | 🔴 | [x] 2026-12-03 Cloud-Desktop: Linux-App Bootstrap→Login (`ganz-soft.de`); Widget-Nav-Smoke Stempel→Abwesend→Akte; Live-PIN/Tabs mit Daten = Mensch |
 
 **Prompt MF3a:**  
 `Nur Mini-ID MF3a laut docs/MOBILE-MA-FLUTTER-REST-PLAN.md. Nur clock_tab (bzw. Stempel in main bis MF1d). Keine API-Änderung.`
@@ -219,7 +219,7 @@ Voraussetzung: Migration **171**, `MobilePush*` Klassen (M1d ✅).
 6. **MF5** + **MF6** parallel möglich  
 7. **MF7** Abschluss  
 
-**Nächster Code-Chat:** `MF3e` (Emulator/Gerät-Smoke) oder bei Bedarf **MF4a** (Staff-Push API).
+**Nächster Code-Chat:** `MF4a` (Staff-Push register/unregister API).
 
 ---
 
