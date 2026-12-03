@@ -72,7 +72,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | Schema 078 + LDAP-Client + UI + Readiness | ✅ Phase 1 |
 | `ldap.local.php` live auf Instanz | ❌ |
 | php-ldap auf GEX45 | ✅ LP3a (`php8.5-ldap`, `php -m` → `ldap`) |
-| Verzeichnisdienst (LDAP/LDAPS) von GEX45 | ❌ LP3b — lokal kein slapd/IPA; DNS `ldap.*`/`idm.*` :389/:636 refused |
+| Verzeichnisdienst (LDAP/LDAPS) von GEX45 | ✅ LP3b — OpenLDAP `slapd` loopback `127.0.0.1:389` + LDAPS `:636` (STARTTLS/LDAPS) |
 | Hybrid-Smoke | ❌ |
 | WordPress-Anbindung | ❌ bewusst gestrichen |
 
@@ -85,7 +85,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | **LP0** | Spec / dieser Plan | [x] 2026-12-03 | 🟢 |
 | **LP1** | Docs-Hygiene + Ist-Korrektur GEX45 / ohne WP | [x] 2026-12-03 | 🟢 |
 | **LP2** | Repo-Prep (Example, UI-Texte, optional Selftest) | [~] LP2a–b ✅ · LP2c offen | 🟢🟡 |
-| **LP3** | GEX45: php-ldap + Verzeichnis erreichbar | [~] LP3a ✅ · LP3b Blocker · LP3c offen | 🔴 |
+| **LP3** | GEX45: php-ldap + Verzeichnis erreichbar | [~] LP3a–b ✅ · LP3c offen | 🔴 |
 | **LP4** | `ldap.local.php` auf Zielinstanz (ohne Commit) | [ ] | 🔴 |
 | **LP5** | CRM-Einstellungen hybrid + JIT/Rolle | [ ] | 🔴 |
 | **LP6** | Hybrid-Login Smoke + Audit | [ ] | 🔴 |
@@ -141,18 +141,18 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | LP3a | Auf GEX45: `php-ldap` (php8.x-ldap) · `php -m \| grep ldap` | 🔴 | [x] 2026-12-03 · `php8.5-ldap=8.5.4-0ubuntu1.6` · CLI+FPM · kein CRM-Modus-Wechsel |
-| LP3b | Verzeichnisdienst erreichbar (OpenLDAP/FreeIPA) · TLS/LDAPS · Ops-Notiz **ohne** Secrets | 🔴 | [~] 2026-12-03 Ops: **nicht erreichbar** — Blocker vor LP4 (kein Install in dieser Mini-ID) |
+| LP3b | Verzeichnisdienst erreichbar (OpenLDAP/FreeIPA) · TLS/LDAPS · Ops-Notiz **ohne** Secrets | 🔴 | [x] 2026-12-03 · OpenLDAP `slapd` loopback + STARTTLS/LDAPS |
 | LP3c | `php bin/ldap-readiness.php` auf GEX-Instanz: Extension OK; Config darf noch fehlen | 🔴 | [ ] |
 
 **Ops-Nachweis LP3a (ohne Secrets):** Auf GEX45 fehlte die Extension → `sudo apt-get install -y php8.5-ldap` → `php -m | grep ldap` → `ldap`; `extension_loaded('ldap')=1`; Ini unter `cli`/`fpm` `conf.d/20-ldap.ini`. CRM-Auth-Modus unverändert; keine `ldap.local.php` committed.
 
-**Ops-Nachweis LP3b (ohne Secrets):** Von GEX45 aus (SSH): `php -m` → `ldap` weiter OK; **kein** `slapd`/`freeipa-*`/`389-ds-base` installiert; lokal `:389`/`:636` geschlossen. DNS `ldap.ganz-soft.de` / `idm.ganz-soft.de` / `ldap.iqstrom.com` auflösbar, aber TCP **Connection refused** auf 389/636 (Apache auf 80/443, kein LDAP-Dienst). Anon-`ldap_bind` → „Can't contact LDAP server“. Keine live-`ldap.local.php` unter Instanzen; **kein** CRM-Modus-Wechsel; nichts Secret-haltiges committed. **Nächster Schritt (eigene Mini-ID/Auftrag):** Verzeichnis provisionieren (OpenLDAP oder FreeIPA, TLS/LDAPS) — dann LP3b auf erreichbar setzen.
+**Ops-Nachweis LP3b (ohne Secrets):** Auftrag OpenLDAP → auf GEX45 `slapd` + `ldap-utils` (`2.6.10+dfsg-1ubuntu5`). `base_dn=dc=gex45,dc=local`. `SLAPD_SERVICES` nur Loopback: `ldap://127.0.0.1:389/` · `ldaps://127.0.0.1:636/` · `ldapi:///`. Self-signed TLS unter `/etc/ldap/tls/` (SAN localhost/127.0.0.1). Nachweis: STARTTLS `namingContexts: dc=gex45,dc=local`; PHP `ldaps` anon-Bind + `ldap_start_tls` OK; UFW **ohne** öffentliche 389/636. Admin-Passwort nur serverseitig `/root/dg-ldap-ops/` (nicht Git). Keine live-`ldap.local.php`; **kein** CRM-Modus-Wechsel. DNS-Namen `ldap.*`/`idm.*` bleiben Web-Hosts — CRM-Host für LP4 = `127.0.0.1`.
 
 **Prompt LP3a:**  
 `Nur Mini-ID LP3a laut docs/LDAP-PHASE2-REST-PLAN.md. Nur Ops-Nachweis php-ldap auf GEX45. Kein CRM-Modus-Wechsel. Keine Secrets in Git.`
 
 **Prompt LP3b:**  
-`Nur Mini-ID LP3b laut docs/LDAP-PHASE2-REST-PLAN.md. Nur Ops-Nachweis Verzeichnisdienst/TLS von GEX45. Kein CRM-Modus-Wechsel. Keine Secrets in Git. Kein slapd-Install ohne Auftrag.`
+`Nur Mini-ID LP3b laut docs/LDAP-PHASE2-REST-PLAN.md. Nur Ops-Nachweis Verzeichnisdienst/TLS von GEX45. Kein CRM-Modus-Wechsel. Keine Secrets in Git.`
 
 ### LP4 — Instanz-Config (nicht committen)
 
