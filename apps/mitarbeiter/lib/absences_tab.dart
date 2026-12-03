@@ -6,6 +6,52 @@ import 'format_de.dart';
 
 const _localeDe = Locale('de', 'DE');
 
+/// Lokale Antragsprüfung (ohne API). Rückgabe = erste Fehlermeldung oder null.
+String? validateAbsenceDraft({
+  required String? type,
+  required String fromText,
+  required String toText,
+  required String reason,
+  required bool halfDay,
+  required bool acknowledged,
+  required bool needsAcknowledge,
+  required bool allowsHalfDay,
+}) {
+  if (type == null || type.isEmpty) {
+    return 'Bitte Abwesenheitsart wählen.';
+  }
+  if (fromText.trim().isEmpty) {
+    return 'Bitte „Von“-Datum wählen.';
+  }
+  if (toText.trim().isEmpty) {
+    return 'Bitte „Bis“-Datum wählen.';
+  }
+  final fromDt = parseFlexibleDate(fromText);
+  final toDt = parseFlexibleDate(toText);
+  if (fromDt == null || toDt == null) {
+    return 'Bitte Datum als TT.MM.JJJJ wählen.';
+  }
+  if (toDt.isBefore(fromDt)) {
+    return '„Bis“ darf nicht vor „Von“ liegen.';
+  }
+  if (halfDay && !allowsHalfDay) {
+    return 'Halber Tag ist für diese Art nicht möglich.';
+  }
+  if (halfDay && (fromDt.year != toDt.year || fromDt.month != toDt.month || fromDt.day != toDt.day)) {
+    return 'Bei halbem Tag müssen Von und Bis derselbe Tag sein.';
+  }
+  if (reason.trim().isEmpty) {
+    return 'Bitte einen kurzen Grund angeben.';
+  }
+  if (reason.trim().length > 500) {
+    return 'Der Grund darf höchstens 500 Zeichen haben.';
+  }
+  if (needsAcknowledge && !acknowledged) {
+    return 'Bitte den Hinweis bestätigen.';
+  }
+  return null;
+}
+
 class AbsencesTab extends StatefulWidget {
   const AbsencesTab({super.key, required this.client});
   final ApiClient client;
@@ -16,8 +62,11 @@ class AbsencesTab extends StatefulWidget {
 class _AbsencesTabState extends State<AbsencesTab> {
   late DateTime _month;
   Map<String, dynamic>? _data;
-  String? _error;
+  String? _loadError;
+  String? _formError;
+  String? _uploadError;
   bool _loading = true;
+  int _loadSeq = 0;
   double _dragDx = 0;
 
   String? _formType;
@@ -49,32 +98,58 @@ class _AbsencesTabState extends State<AbsencesTab> {
   String get _monthKey =>
       '${_month.year.toString().padLeft(4, '0')}-${_month.month.toString().padLeft(2, '0')}';
 
+  String get _monthFallbackLabel {
+    const names = [
+      'Januar',
+      'Februar',
+      'März',
+      'April',
+      'Mai',
+      'Juni',
+      'Juli',
+      'August',
+      'September',
+      'Oktober',
+      'November',
+      'Dezember',
+    ];
+    return '${names[_month.month - 1]} ${_month.year}';
+  }
+
   Future<void> _load() async {
+    final seq = ++_loadSeq;
+    final requestedMonth = _monthKey;
     setState(() {
       _loading = true;
-      _error = null;
+      _loadError = null;
+      // Kein alter Kalender unter neuem Monatstitel.
+      _data = null;
     });
     try {
-      final res = await widget.client.get('/api/mobile/staff/absences', {'month': _monthKey});
-      if (!mounted) return;
+      final res = await widget.client.get('/api/mobile/staff/absences', {'month': requestedMonth});
+      if (!mounted || seq != _loadSeq) return;
       setState(() {
         _loading = false;
         if (res['ok'] == true) {
           _data = Map<String, dynamic>.from(res['data'] as Map? ?? {});
+          _loadError = null;
         } else {
-          _error = res['error']?.toString() ?? 'Abwesenheiten nicht ladbar';
+          _data = null;
+          _loadError = res['error']?.toString() ?? 'Abwesenheiten nicht ladbar.';
         }
       });
     } catch (e) {
-      if (!mounted) return;
+      if (!mounted || seq != _loadSeq) return;
       setState(() {
         _loading = false;
-        _error = ApiClient.userFacingError(e);
+        _data = null;
+        _loadError = ApiClient.userFacingError(e);
       });
     }
   }
 
   void _shiftMonth(int delta) {
+    if (_loading) return;
     setState(() {
       _month = DateTime(_month.year, _month.month + delta, 1);
     });
@@ -151,56 +226,96 @@ class _AbsencesTabState extends State<AbsencesTab> {
     );
     if (picked == null) return;
     ctrl.text = formatDeDate(picked);
-    setState(() {});
+    setState(() {
+      _formError = null;
+    });
   }
 
   Future<void> _pickEvidence() async {
-    final picked = await FilePicker.platform.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: const ['pdf', 'jpg', 'jpeg', 'png', 'webp'],
-    );
-    if (picked == null || picked.files.isEmpty) return;
-    final f = picked.files.first;
-    if (f.path == null) return;
+    setState(() => _uploadError = null);
+    try {
+      final picked = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: const ['pdf', 'jpg', 'jpeg', 'png', 'webp'],
+      );
+      if (picked == null || picked.files.isEmpty) return;
+      final f = picked.files.first;
+      final path = f.path;
+      if (path == null || path.isEmpty) {
+        setState(() {
+          _evidencePath = null;
+          _evidenceName = null;
+          _uploadError = 'Die ausgewählte Datei konnte nicht gelesen werden.';
+        });
+        return;
+      }
+      final name = (f.name).trim();
+      final lower = name.toLowerCase();
+      final okExt = lower.endsWith('.pdf') ||
+          lower.endsWith('.jpg') ||
+          lower.endsWith('.jpeg') ||
+          lower.endsWith('.png') ||
+          lower.endsWith('.webp');
+      if (!okExt) {
+        setState(() {
+          _evidencePath = null;
+          _evidenceName = null;
+          _uploadError = 'Nur PDF, JPG, PNG oder WEBP sind erlaubt.';
+        });
+        return;
+      }
+      setState(() {
+        _evidencePath = path;
+        _evidenceName = name.isEmpty ? 'Nachweis' : name;
+        _uploadError = null;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _evidencePath = null;
+        _evidenceName = null;
+        _uploadError = ApiClient.userFacingError(e);
+      });
+    }
+  }
+
+  void _clearEvidence() {
     setState(() {
-      _evidencePath = f.path;
-      _evidenceName = f.name;
+      _evidencePath = null;
+      _evidenceName = null;
+      _uploadError = null;
     });
   }
 
   Future<void> _submit() async {
-    final type = _formType;
-    if (type == null || type.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Bitte Abwesenheitsart wählen.')),
-      );
-      return;
-    }
-    if (_fromCtrl.text.isEmpty || _toCtrl.text.isEmpty || _reasonCtrl.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Von, Bis und Grund sind Pflicht.')),
-      );
-      return;
-    }
     final typeMeta = _selectedTypeMeta();
-    final ackText = typeMeta?['acknowledge_text']?.toString();
-    if (ackText != null && ackText.isNotEmpty && !_acknowledged) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Bitte den Hinweis bestätigen (Checkbox).')),
-      );
+    final ackText = typeMeta?['acknowledge_text']?.toString() ?? '';
+    final msg = validateAbsenceDraft(
+      type: _formType,
+      fromText: _fromCtrl.text,
+      toText: _toCtrl.text,
+      reason: _reasonCtrl.text,
+      halfDay: _halfDay,
+      acknowledged: _acknowledged,
+      needsAcknowledge: ackText.isNotEmpty,
+      allowsHalfDay: typeMeta?['allows_half_day'] == true,
+    );
+    if (msg != null) {
+      setState(() => _formError = msg);
       return;
     }
-    final fromDt = parseFlexibleDate(_fromCtrl.text);
-    final toDt = parseFlexibleDate(_toCtrl.text);
-    if (fromDt == null || toDt == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Bitte Datum als TT.MM.JJJJ wählen.')),
-      );
-      return;
-    }
+
+    final type = _formType!;
+    final fromDt = parseFlexibleDate(_fromCtrl.text)!;
+    final toDt = parseFlexibleDate(_toCtrl.text)!;
     final dateFrom = toApiDate(fromDt);
     final dateTo = toApiDate(toDt);
-    setState(() => _submitting = true);
+
+    setState(() {
+      _submitting = true;
+      _formError = null;
+      _uploadError = null;
+    });
     try {
       Map<String, dynamic> res;
       if (_evidencePath != null) {
@@ -231,10 +346,10 @@ class _AbsencesTabState extends State<AbsencesTab> {
       if (!mounted) return;
       setState(() => _submitting = false);
       if (res['ok'] == true) {
-        final msg = (res['data'] is Map)
+        final okMsg = (res['data'] is Map)
             ? ((res['data'] as Map)['message']?.toString() ?? 'Antrag gestellt.')
             : 'Antrag gestellt.';
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(okMsg)));
         setState(() {
           _formType = null;
           _fromCtrl.clear();
@@ -244,40 +359,95 @@ class _AbsencesTabState extends State<AbsencesTab> {
           _acknowledged = false;
           _evidencePath = null;
           _evidenceName = null;
+          _formError = null;
+          _uploadError = null;
         });
         await _load();
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${res['error'] ?? 'Antrag fehlgeschlagen'}')),
-        );
+        final err = res['error']?.toString() ?? 'Antrag fehlgeschlagen.';
+        // Upload-/Serverfehler am Formular sichtbar, nicht nur SnackBar.
+        setState(() {
+          if (_evidencePath != null) {
+            _uploadError = err;
+          } else {
+            _formError = err;
+          }
+        });
       }
     } catch (e) {
       if (!mounted) return;
-      setState(() => _submitting = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(ApiClient.userFacingError(e))),
-      );
+      setState(() {
+        _submitting = false;
+        final text = ApiClient.userFacingError(e);
+        if (_evidencePath != null) {
+          _uploadError = text;
+        } else {
+          _formError = text;
+        }
+      });
     }
+  }
+
+  Widget _errorBanner({
+    required ThemeData theme,
+    required String message,
+    required VoidCallback onDismiss,
+    VoidCallback? onRetry,
+  }) {
+    return Material(
+      color: theme.colorScheme.errorContainer,
+      borderRadius: BorderRadius.circular(12),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 10, 4, 10),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(Icons.error_outline, color: theme.colorScheme.onErrorContainer),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                message,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onErrorContainer,
+                ),
+              ),
+            ),
+            if (onRetry != null)
+              TextButton(
+                onPressed: onRetry,
+                child: Text(
+                  'Erneut',
+                  style: TextStyle(color: theme.colorScheme.onErrorContainer),
+                ),
+              ),
+            IconButton(
+              tooltip: 'Schließen',
+              onPressed: onDismiss,
+              icon: Icon(Icons.close, color: theme.colorScheme.onErrorContainer),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_loading && _data == null) {
-      return const Center(child: CircularProgressIndicator());
-    }
-    if (_error != null && _data == null) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(_error!, textAlign: TextAlign.center),
-              const SizedBox(height: 12),
-              FilledButton(onPressed: _load, child: const Text('Erneut laden')),
-            ],
-          ),
-        ),
+    final theme = Theme.of(context);
+    return RefreshIndicator(
+      onRefresh: _load,
+      child: _buildBody(theme),
+    );
+  }
+
+  Widget _buildBody(ThemeData theme) {
+    if (_loading && _data == null && _loadError == null) {
+      return ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        children: const [
+          SizedBox(height: 160),
+          Center(child: CircularProgressIndicator()),
+        ],
       );
     }
 
@@ -287,181 +457,203 @@ class _AbsencesTabState extends State<AbsencesTab> {
     final absences = (_data?['absences'] as List?) ?? const [];
     final typeOpts = (_data?['type_options'] as List?) ?? const [];
     final typeMeta = _selectedTypeMeta();
-    final theme = Theme.of(context);
+    final monthLabel = cal['month_label']?.toString().trim();
+    final showMonthLabel =
+        (monthLabel != null && monthLabel.isNotEmpty) ? monthLabel : _monthFallbackLabel;
 
-    return RefreshIndicator(
-      onRefresh: _load,
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(12, 12, 12, 28),
-        children: [
-          GestureDetector(
-            onHorizontalDragUpdate: (d) => _dragDx += d.delta.dx,
-            onHorizontalDragEnd: (_) {
-              if (_dragDx > 60) {
-                _shiftMonth(-1);
-              } else if (_dragDx < -60) {
-                _shiftMonth(1);
-              }
-              _dragDx = 0;
-            },
-            child: Card(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(8, 10, 8, 12),
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        IconButton(
-                          tooltip: 'Vorheriger Monat',
-                          onPressed: () => _shiftMonth(-1),
-                          icon: const Icon(Icons.chevron_left),
+    return ListView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 28),
+      children: [
+        if (_loadError != null) ...[
+          _errorBanner(
+            theme: theme,
+            message: _loadError!,
+            onDismiss: () => setState(() => _loadError = null),
+            onRetry: _load,
+          ),
+          const SizedBox(height: 12),
+        ],
+        GestureDetector(
+          onHorizontalDragUpdate: (d) => _dragDx += d.delta.dx,
+          onHorizontalDragEnd: (_) {
+            if (_dragDx > 60) {
+              _shiftMonth(-1);
+            } else if (_dragDx < -60) {
+              _shiftMonth(1);
+            }
+            _dragDx = 0;
+          },
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(8, 10, 8, 12),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      IconButton(
+                        tooltip: 'Vorheriger Monat',
+                        onPressed: _loading ? null : () => _shiftMonth(-1),
+                        icon: const Icon(Icons.chevron_left),
+                      ),
+                      Expanded(
+                        child: Text(
+                          showMonthLabel,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
                         ),
-                        Expanded(
-                          child: Text(
-                            cal['month_label']?.toString() ?? _monthKey,
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-                          ),
-                        ),
-                        IconButton(
-                          tooltip: 'Nächster Monat',
-                          onPressed: () => _shiftMonth(1),
-                          icon: const Icon(Icons.chevron_right),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Row(
-                      children: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
-                          .map(
-                            (w) => Expanded(
-                              child: Text(
-                                w,
-                                textAlign: TextAlign.center,
-                                style: theme.textTheme.labelSmall?.copyWith(
-                                  color: theme.colorScheme.onSurfaceVariant,
-                                  fontWeight: FontWeight.w600,
-                                ),
+                      ),
+                      IconButton(
+                        tooltip: 'Nächster Monat',
+                        onPressed: _loading ? null : () => _shiftMonth(1),
+                        icon: const Icon(Icons.chevron_right),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
+                        .map(
+                          (w) => Expanded(
+                            child: Text(
+                              w,
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
-                          )
-                          .toList(),
-                    ),
-                    const SizedBox(height: 6),
-                    if (_loading)
-                      const Padding(
-                        padding: EdgeInsets.all(24),
-                        child: CircularProgressIndicator(),
-                      )
-                    else
-                      GridView.builder(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: days.length,
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 7,
-                          mainAxisSpacing: 4,
-                          crossAxisSpacing: 4,
-                          childAspectRatio: 0.72,
+                          ),
+                        )
+                        .toList(),
+                  ),
+                  const SizedBox(height: 6),
+                  if (_loading)
+                    const Padding(
+                      padding: EdgeInsets.all(24),
+                      child: CircularProgressIndicator(),
+                    )
+                  else if (days.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
+                      child: Text(
+                        _loadError != null
+                            ? 'Kalender für diesen Monat nicht geladen.'
+                            : 'Für diesen Monat liegen keine Kalendertage vor.',
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
                         ),
-                        itemBuilder: (context, i) {
-                          final day = Map<String, dynamic>.from(days[i] as Map);
-                          final inMonth = day['in_month'] == true;
-                          final absence = day['absence'] is Map
-                              ? Map<String, dynamic>.from(day['absence'] as Map)
-                              : null;
-                          final style = (day['display_style'] ?? '').toString();
-                          final isFill = style == 'fill' ||
-                              (style.isEmpty &&
-                                  absence != null &&
-                                  absence['status']?.toString() == 'approved');
-                          final isOutline = style == 'outline' ||
-                              (style.isEmpty &&
-                                  absence != null &&
-                                  absence['status']?.toString() != 'approved');
-                          final colorHex = (day['display_color'] ?? absence?['color'])?.toString();
-                          final accent = absence != null
-                              ? _parseColor(colorHex, opacity: 1)
-                              : Colors.transparent;
-                          final fillColor = isFill && accent != Colors.transparent
-                              ? accent.withValues(alpha: 0.85)
-                              : (accent == Colors.transparent
-                                  ? theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.35)
-                                  : theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.25));
-                          final planned = (day['planned_display'] ?? '').toString();
-                          final textOnFill = isFill && accent != Colors.transparent;
-                          return Opacity(
-                            opacity: inMonth ? 1 : 0.35,
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: fillColor,
-                                borderRadius: BorderRadius.circular(8),
-                                border: () {
-                                  if (isOutline && accent != Colors.transparent) {
-                                    return Border.all(color: accent, width: 2.5);
-                                  }
-                                  if (day['is_today'] == true) {
-                                    return Border.all(color: theme.colorScheme.primary, width: 2);
-                                  }
-                                  return null;
-                                }(),
-                              ),
-                              padding: const EdgeInsets.all(3),
-                              child: Column(
-                                children: [
+                      ),
+                    )
+                  else
+                    GridView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: days.length,
+                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 7,
+                        mainAxisSpacing: 4,
+                        crossAxisSpacing: 4,
+                        childAspectRatio: 0.72,
+                      ),
+                      itemBuilder: (context, i) {
+                        final day = Map<String, dynamic>.from(days[i] as Map);
+                        final inMonth = day['in_month'] == true;
+                        final absence = day['absence'] is Map
+                            ? Map<String, dynamic>.from(day['absence'] as Map)
+                            : null;
+                        final style = (day['display_style'] ?? '').toString();
+                        final isFill = style == 'fill' ||
+                            (style.isEmpty &&
+                                absence != null &&
+                                absence['status']?.toString() == 'approved');
+                        final isOutline = style == 'outline' ||
+                            (style.isEmpty &&
+                                absence != null &&
+                                absence['status']?.toString() != 'approved');
+                        final colorHex = (day['display_color'] ?? absence?['color'])?.toString();
+                        final accent = absence != null
+                            ? _parseColor(colorHex, opacity: 1)
+                            : Colors.transparent;
+                        final fillColor = isFill && accent != Colors.transparent
+                            ? accent.withValues(alpha: 0.85)
+                            : (accent == Colors.transparent
+                                ? theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.35)
+                                : theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.25));
+                        final planned = (day['planned_display'] ?? '').toString();
+                        final textOnFill = isFill && accent != Colors.transparent;
+                        return Opacity(
+                          opacity: inMonth ? 1 : 0.35,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: fillColor,
+                              borderRadius: BorderRadius.circular(8),
+                              border: () {
+                                if (isOutline && accent != Colors.transparent) {
+                                  return Border.all(color: accent, width: 2.5);
+                                }
+                                if (day['is_today'] == true) {
+                                  return Border.all(color: theme.colorScheme.primary, width: 2);
+                                }
+                                return null;
+                              }(),
+                            ),
+                            padding: const EdgeInsets.all(3),
+                            child: Column(
+                              children: [
+                                Text(
+                                  '${day['day']}',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 13,
+                                    color: textOnFill
+                                        ? Colors.white
+                                        : (isOutline && accent != Colors.transparent ? accent : null),
+                                  ),
+                                ),
+                                if (absence != null)
                                   Text(
-                                    '${day['day']}',
+                                    '${absence['type_short'] ?? ''}',
                                     style: TextStyle(
+                                      fontSize: 10,
                                       fontWeight: FontWeight.w700,
-                                      fontSize: 13,
                                       color: textOnFill
                                           ? Colors.white
-                                          : (isOutline && accent != Colors.transparent
+                                          : (accent != Colors.transparent
                                               ? accent
-                                              : null),
+                                              : theme.colorScheme.primary),
                                     ),
                                   ),
-                                  if (absence != null)
-                                    Text(
-                                      '${absence['type_short'] ?? ''}',
-                                      style: TextStyle(
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.w700,
-                                        color: textOnFill
-                                            ? Colors.white
-                                            : (accent != Colors.transparent
-                                                ? accent
-                                                : theme.colorScheme.primary),
-                                      ),
+                                if (planned.isNotEmpty)
+                                  Text(
+                                    planned,
+                                    style: TextStyle(
+                                      fontSize: 9,
+                                      color: textOnFill
+                                          ? Colors.white.withValues(alpha: 0.9)
+                                          : theme.colorScheme.onSurfaceVariant,
                                     ),
-                                  if (planned.isNotEmpty)
-                                    Text(
-                                      planned,
-                                      style: TextStyle(
-                                        fontSize: 9,
-                                        color: textOnFill
-                                            ? Colors.white.withValues(alpha: 0.9)
-                                            : theme.colorScheme.onSurfaceVariant,
-                                      ),
-                                    ),
-                                ],
-                              ),
+                                  ),
+                              ],
                             ),
-                          );
-                        },
-                      ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Rahmen = beantragt · volle Farbe = freigegeben · Wischen oder Pfeile',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
+                          ),
+                        );
+                      },
                     ),
-                  ],
-                ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Rahmen = beantragt · volle Farbe = freigegeben · Wischen oder Pfeile',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
+        ),
+        if (_data != null) ...[
           const SizedBox(height: 12),
           Text('Legende', style: theme.textTheme.titleSmall),
           const SizedBox(height: 6),
@@ -501,6 +693,14 @@ class _AbsencesTabState extends State<AbsencesTab> {
             'Wie auf der Stempeluhr: Art wählen, Zeitraum, Grund — HR bestätigt.',
             style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
           ),
+          if (_formError != null) ...[
+            const SizedBox(height: 10),
+            _errorBanner(
+              theme: theme,
+              message: _formError!,
+              onDismiss: () => setState(() => _formError = null),
+            ),
+          ],
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
@@ -516,10 +716,12 @@ class _AbsencesTabState extends State<AbsencesTab> {
                 onSelected: (_) => setState(() {
                   _formType = t;
                   _acknowledged = false;
+                  _formError = null;
                   if (m['allows_half_day'] != true) _halfDay = false;
                   if (m['needs_evidence'] != true) {
                     _evidencePath = null;
                     _evidenceName = null;
+                    _uploadError = null;
                   }
                 }),
               );
@@ -563,6 +765,9 @@ class _AbsencesTabState extends State<AbsencesTab> {
               controller: _reasonCtrl,
               maxLines: 3,
               maxLength: 500,
+              onChanged: (_) {
+                if (_formError != null) setState(() => _formError = null);
+              },
               decoration: const InputDecoration(
                 labelText: 'Grund',
                 hintText: 'Kurz begründen',
@@ -573,18 +778,37 @@ class _AbsencesTabState extends State<AbsencesTab> {
               CheckboxListTile(
                 contentPadding: EdgeInsets.zero,
                 value: _halfDay,
-                onChanged: (v) => setState(() => _halfDay = v ?? false),
+                onChanged: (v) => setState(() {
+                  _halfDay = v ?? false;
+                  _formError = null;
+                }),
                 title: const Text('Halber Tag (gleiches Von/Bis)'),
               ),
             if (typeMeta?['needs_evidence'] == true) ...[
               const SizedBox(height: 4),
+              if (_uploadError != null) ...[
+                _errorBanner(
+                  theme: theme,
+                  message: _uploadError!,
+                  onDismiss: () => setState(() => _uploadError = null),
+                ),
+                const SizedBox(height: 8),
+              ],
               OutlinedButton.icon(
-                onPressed: _pickEvidence,
+                onPressed: _submitting ? null : _pickEvidence,
                 icon: const Icon(Icons.attach_file),
                 label: Text(_evidenceName ?? 'Nachweis anhängen (optional)'),
               ),
+              if (_evidenceName != null) ...[
+                const SizedBox(height: 4),
+                TextButton.icon(
+                  onPressed: _submitting ? null : _clearEvidence,
+                  icon: const Icon(Icons.close, size: 18),
+                  label: const Text('Anhang entfernen'),
+                ),
+              ],
               Text(
-                'z. B. Attest — JPG/PNG/PDF',
+                'z. B. Attest — JPG/PNG/PDF/WEBP',
                 style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
               ),
             ],
@@ -592,7 +816,10 @@ class _AbsencesTabState extends State<AbsencesTab> {
               CheckboxListTile(
                 contentPadding: EdgeInsets.zero,
                 value: _acknowledged,
-                onChanged: (v) => setState(() => _acknowledged = v ?? false),
+                onChanged: (v) => setState(() {
+                  _acknowledged = v ?? false;
+                  _formError = null;
+                }),
                 controlAffinity: ListTileControlAffinity.leading,
                 title: Text(
                   typeMeta!['acknowledge_text'].toString(),
@@ -639,7 +866,7 @@ class _AbsencesTabState extends State<AbsencesTab> {
               );
             }),
         ],
-      ),
+      ],
     );
   }
 }
