@@ -2,15 +2,19 @@
 declare(strict_types=1);
 
 /**
- * KL1 / MS2a–b — GII-Import Whitelist: TOC → xml.zip → §-Chunks → storage/kichel/gii/.
+ * KL1 / MS2a–c — GII-Import Whitelist: TOC → xml.zip → §-Chunks → storage/kichel/gii/.
  *
  * Kein Massenimport. Abruf nur für fest verdrahtete Slugs
- * (AO/UStG/EStG/+HGB; MS2a: MiLoG; MS2b: aktuelle MiLoV).
- * Default-CLI bleibt Pilot ohne HGB/MiLoG/MiLoV.
+ * (AO/UStG/EStG/+HGB; MS2a: MiLoG; MS2b: aktuelle MiLoV; MS2c: SGB IV).
+ * Default-CLI bleibt Pilot ohne HGB, MiLoG/MiLoV und SGB4.
  *
  * MiLoV-Re-Point (MS1/MS2b): Bei neuer Anpassungs-VO Key+Slug tauschen
  * (z. B. MiLoV5/milov5 → MiLoV6/milov6), Vorgänger aus der Whitelist nehmen —
  * nur die aktuelle Betrags-VO indexieren. Needle „Anpassung der Höhe des Mindestlohns“ bleibt.
+ *
+ * MS2c Volumen (SGB IV / sgb_4): Inhaltsübersicht ~100+ chunkbare Normen
+ * (§§ 1–135 inkl. Buchstaben-Abschnitte); mit Absatz-Split typisch mehrere hundert
+ * Chunks — Shared-Host-Import erwartbar machbar, deutlich kleiner als SGB V (MS2d).
  */
 final class KichelGiiImporter
 {
@@ -26,9 +30,11 @@ final class KichelGiiImporter
         'MiLoG' => ['slug' => 'milog', 'title_needle' => 'allgemeinen Mindestlohns'],
         // MS2b — aktuelle Betrags-VO only (bei MiLoV6: Key+Slug hier tauschen, MiLoV5 entfernen)
         'MiLoV5' => ['slug' => 'milov5', 'title_needle' => 'Anpassung der Höhe des Mindestlohns'],
+        // MS2c — SGB IV (Parser-Ref: gii:sgb4:…, Slug-Pfad sgb_4)
+        'SGB4' => ['slug' => 'sgb_4', 'title_needle' => 'Viertes Buch'],
     ];
 
-    /** Pilot ohne HGB/MiLoG/MiLoV (Default-CLI). MiLo* nur explizit per --laws=. */
+    /** Pilot ohne HGB, MiLoG/MiLoV und SGB4 (Default-CLI). Erweiterungen nur explizit per --laws=. */
     public const PILOT_LAWS = ['AO', 'UStG', 'EStG'];
 
     public static function baseDir(): string

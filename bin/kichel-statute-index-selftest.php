@@ -13,6 +13,7 @@ require_once DG_ROOT . '/src/autoload.php';
 $failed = 0;
 $xmlMini = DG_ROOT . '/tests/fixtures/kichel/gii-ustg-mini.xml';
 $xmlMilov5 = DG_ROOT . '/tests/fixtures/kichel/gii-milov5-mini.xml';
+$xmlSgb4 = DG_ROOT . '/tests/fixtures/kichel/gii-sgb4-mini.xml';
 $workDir = sys_get_temp_dir() . '/kichel-kl2-' . bin2hex(random_bytes(4));
 
 function kl2_assert(bool $ok, string $label, mixed $detail = null): void
@@ -126,6 +127,43 @@ try {
     $topHoeheRef = (string) ($hitsHoehe[0]['chunk']['source_ref'] ?? '');
     kl2_assert(str_starts_with($topHoeheRef, 'gii:milov5:'), 'top Höhe Mindestlohn → milov5', $topHoeheRef);
     kl2_assert(str_contains((string) ($hitsHoehe[0]['chunk']['body'] ?? ''), 'Euro'), 'Höhe hit has Euro');
+
+    // MS2c — SGB IV Index: Meldepflicht / Beitragsmaßstab → gii:sgb4:
+    $sgb4Chunks = KichelGiiXmlParser::parseFile($xmlSgb4, 'SGB4', 'sgb_4', '2026-12-03T12:00:00+00:00');
+    $sgb4Jsonl = $workDir . '/sgb4.jsonl';
+    $fhS = fopen($sgb4Jsonl, 'wb');
+    if ($fhS === false) {
+        throw new RuntimeException('sgb4 jsonl open');
+    }
+    foreach ($sgb4Chunks as $c) {
+        fwrite($fhS, json_encode($c, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n");
+    }
+    fclose($fhS);
+    file_put_contents($workDir . '/sgb4.manifest.json', json_encode([
+        'law' => 'SGB4',
+        'chunk_count' => count($sgb4Chunks),
+        'source' => 'fixture',
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+
+    KichelStatuteIndex::reset();
+    $withSgb4 = KichelStatuteIndex::loadFromDir($workDir);
+    kl2_assert(
+        count($withSgb4) === count($chunks) + count($milovChunks) + count($sgb4Chunks),
+        'load UStG+MiLoV5+SGB4',
+        count($withSgb4)
+    );
+
+    $hitsMelde = KichelStatuteIndex::searchQuery('Meldepflicht Arbeitgeber Einzugsstelle', 5, $workDir);
+    kl2_assert($hitsMelde !== [], 'search Meldepflicht hits');
+    $topMeldeRef = (string) ($hitsMelde[0]['chunk']['source_ref'] ?? '');
+    kl2_assert(str_starts_with($topMeldeRef, 'gii:sgb4:'), 'top Meldepflicht → sgb4', $topMeldeRef);
+    kl2_assert(($hitsMelde[0]['chunk']['enbez'] ?? '') === '§ 28a' || str_contains($topMeldeRef, '§28a'), 'Meldepflicht § 28a', $hitsMelde[0]['chunk']['enbez'] ?? null);
+
+    $hitsBeitrag = KichelStatuteIndex::searchQuery('Bemessung der Beiträge Versicherungsträger', 5, $workDir);
+    kl2_assert($hitsBeitrag !== [], 'search Beitragsmaßstab hits');
+    $topBeitragRef = (string) ($hitsBeitrag[0]['chunk']['source_ref'] ?? '');
+    kl2_assert(str_starts_with($topBeitragRef, 'gii:sgb4:'), 'top Beitragsmaßstab → sgb4', $topBeitragRef);
+    kl2_assert(($hitsBeitrag[0]['chunk']['enbez'] ?? '') === '§ 21', 'Beitragsmaßstab § 21', $hitsBeitrag[0]['chunk']['enbez'] ?? null);
 
     KichelStatuteIndex::reset();
 } finally {

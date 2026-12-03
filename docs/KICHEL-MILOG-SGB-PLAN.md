@@ -77,7 +77,7 @@ Nach **KL0–5** (AO/UStG/EStG/HGB + BFH-Pilot) fehlen Mindestlohn- und Sozialve
 | **MS1** | Quellenentscheid: Slugs, MiLoV-Wechsel, Abgrenzung Beitragssätze/Tarife | 🟢 | [x] 2026-12-03 (**MS1a**) |
 | **MS2a** | Whitelist + Import-Pfad **MiLoG** (`milog`) | 🟡 | [x] 2026-12-03 |
 | **MS2b** | Whitelist + Import **MiLoV** (aktuell `milov5`) + Hinweis Re-Point | 🟡 | [x] 2026-12-03 |
-| **MS2c** | Whitelist + Import **SGB IV** (`sgb_4`) | 🟡 | [ ] |
+| **MS2c** | Whitelist + Import **SGB IV** (`sgb_4`) | 🟡 | [x] 2026-12-03 |
 | **MS2d** | Whitelist + Import **SGB V** (`sgb_5`) — eigener Schritt (Volumen) | 🟡 | [ ] |
 | **MS3** | Offline-Fixtures + Selftests (Parser/Index/Retriever) | 🟡 | [ ] |
 | **MS4** | Kurztexte Orientierung (CRM-Pfade Lohn/HR; **keine** %-Hardcodes) | 🟡 | [ ] |
@@ -85,7 +85,7 @@ Nach **KL0–5** (AO/UStG/EStG/HGB + BFH-Pilot) fehlen Mindestlohn- und Sozialve
 | **MS6** | Dev-Import `ganz-om.de` + Super-Kichel-/Protokoll-Smoke | 🔴 | [ ] |
 | **MS7** | Abnahme / Docs-Haken (RAG-Training-Plan + TODOS) | 🟢 | [ ] |
 
-**Empfohlene Reihenfolge:** MS0 ✅ → MS1 ✅ → MS2a ✅ → MS2b ✅ → MS3 (MiLo-Teil) → MS2c → MS2d → MS3 (SGB) → MS4 → MS5 → MS6 → MS7.
+**Empfohlene Reihenfolge:** MS0 ✅ → MS1 ✅ → MS2a ✅ → MS2b ✅ → MS3 (MiLo-Teil) → MS2c ✅ → MS2d → MS3 (SGB) → MS4 → MS5 → MS6 → MS7.
 
 ---
 
@@ -177,13 +177,17 @@ TOC-Quelle: [`gii-toc.xml`](https://www.gesetze-im-internet.de/gii-toc.xml) (Pro
 
 ---
 
-## MS2c — SGB IV 🟡
+## MS2c — SGB IV 🟡 ✅ 2026-12-03
 
 | Teil | Inhalt | Status |
 |------|--------|--------|
-| **MS2c1** | Whitelist `SGB4` / `sgb_4` | [ ] |
-| **MS2c2** | Import-Volumen kurz notieren (Chunk-Zahl) — bei Extremwerten Budget/Limit prüfen | [ ] |
-| **MS2c3** | Probe-Query z. B. Meldepflicht / Beitragsmaßstab → `gii:sgb4:…` oder `gii:sgb_4:…` (Ref-Schema wie Parser) | [ ] |
+| **MS2c1** | Whitelist `SGB4` / `sgb_4` + Needle `Viertes Buch` | [x] |
+| **MS2c2** | Import-Volumen notiert (~100+ Normen / mehrere hundert Chunks; Shared-Host ok) | [x] |
+| **MS2c3** | Probe Meldepflicht / Beitragsmaßstab → `gii:sgb4:…` (Parser-Ref; Slug-Pfad `sgb_4`) | [x] |
+
+**Volumen (MS2c2):** GII-Inhaltsübersicht SGB IV ≈ 100+ chunkbare Normen (§§ 1–135 inkl. Buchstaben); mit Absatz-Split typisch mehrere hundert Chunks. Erwartbar auf Shared-Host importierbar — deutlich kleiner als SGB V (MS2d). Kein Budget-/Limit-Eingriff nötig.
+
+**Abnahme:** Offline-Fixture `gii-sgb4-mini.xml` (§ 21 Bemessung, § 28a Meldepflicht); Index-Suche → Top `gii:sgb4:…`.
 
 **Nächste:** **MS2d**.
 
@@ -284,7 +288,7 @@ Protokoll: gemeinsame Seite `kichel-protokoll` (wie Widget).
 ```text
 KR9 ✅ · KL0–5 ✅ · KH0–3 ✅
   → MS0 ✅ → MS1 ✅ → MS2a ✅ → MS2b ✅ → MS3…
-       → MS2c → MS2d
+       → MS2c ✅ → MS2d
        → MS4 → MS5 → MS6 → MS7
 ```
 
@@ -300,3 +304,4 @@ SKP/OpenHands bleibt getrennt. Ollama/Proxy (SKC) weiter Voraussetzung für Form
 | 2026-12-03 | **MS1 ✅ (MS1a)** TOC-Probe: Slugs `milog`/`milov5`/`sgb_4`/`sgb_5` · Needles fest · nur aktuelle MiLoV · keine Tarife/%/BSG · kein Code |
 | 2026-12-03 | **MS2a ✅** Whitelist `MiLoG`/`milog` · Alias `canonicalizeLawAbbr` · TOC-/XML-Fixtures · Selftest `gii:milog:` · Pilot unverändert |
 | 2026-12-03 | **MS2b ✅** Whitelist `MiLoV5`/`milov5` · Re-Point-Kommentar · Fixture Betrag · Index-Suche „Mindestlohn Euro“/`Höhe Mindestlohn` → `gii:milov5:` |
+| 2026-12-03 | **MS2c ✅** Whitelist `SGB4`/`sgb_4` · Volumennotiz · Fixture Meldepflicht/Beitragsmaßstab · Index → `gii:sgb4:` |
