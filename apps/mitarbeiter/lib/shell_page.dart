@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'absences_tab.dart';
 import 'api_client.dart';
@@ -7,6 +8,7 @@ import 'clock_tab.dart';
 import 'docs_tab.dart';
 import 'konto_tab.dart';
 import 'profile_tab.dart';
+import 'push_device.dart';
 import 'shifts_tab.dart';
 
 class ShellPage extends StatefulWidget {
@@ -19,11 +21,13 @@ class ShellPage extends StatefulWidget {
 class _ShellPageState extends State<ShellPage> {
   int _tab = 0;
   bool _endingSession = false;
+  bool _pushEnabled = true;
 
   @override
   void initState() {
     super.initState();
     widget.client.onUnauthorized = _onUnauthorized;
+    _loadPushPref();
   }
 
   @override
@@ -47,6 +51,33 @@ class _ShellPageState extends State<ShellPage> {
     _endSession(callLogoutApi: false);
   }
 
+  Future<void> _loadPushPref() async {
+    final p = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() => _pushEnabled = p.getBool(MobilePushPrefs.enabled) ?? true);
+  }
+
+  Future<void> _togglePush(bool enabled) async {
+    final p = await SharedPreferences.getInstance();
+    if (enabled) {
+      await p.setBool(MobilePushPrefs.enabled, true);
+      await registerPushDevice(widget.client);
+      if (!mounted) return;
+      setState(() => _pushEnabled = true);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Benachrichtigungen aktiviert.')),
+      );
+    } else {
+      await unregisterPushDevice(widget.client);
+      await p.setBool(MobilePushPrefs.enabled, false);
+      if (!mounted) return;
+      setState(() => _pushEnabled = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Benachrichtigungen aus.')),
+      );
+    }
+  }
+
   Future<void> _logout() async {
     await _endSession(callLogoutApi: true);
   }
@@ -55,6 +86,7 @@ class _ShellPageState extends State<ShellPage> {
     if (_endingSession) return;
     _endingSession = true;
     widget.client.onUnauthorized = null;
+    await unregisterPushDevice(widget.client);
     if (callLogoutApi) {
       try {
         await widget.client.post('/api/mobile/auth/logout', {});
@@ -83,7 +115,16 @@ class _ShellPageState extends State<ShellPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('DG Mitarbeiter'),
-        actions: [IconButton(onPressed: _logout, icon: const Icon(Icons.logout))],
+        actions: [
+          IconButton(
+            onPressed: () => _togglePush(!_pushEnabled),
+            icon: Icon(
+              _pushEnabled ? Icons.notifications_active_rounded : Icons.notifications_off_outlined,
+            ),
+            tooltip: _pushEnabled ? 'Benachrichtigungen aus' : 'Benachrichtigungen an',
+          ),
+          IconButton(onPressed: _logout, icon: const Icon(Icons.logout)),
+        ],
       ),
       body: pages[_tab],
       bottomNavigationBar: NavigationBar(

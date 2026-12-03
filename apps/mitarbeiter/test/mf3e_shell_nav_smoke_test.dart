@@ -2,11 +2,15 @@ import 'package:dg_mitarbeiter/api_client.dart';
 import 'package:dg_mitarbeiter/shell_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// MF3e: Smoke ohne Live-Login — Navigation Stempel → Abwesend → Akte.
 /// API zeigt erwartete Fehlerbanner (unerreichbare Basis-URL).
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   testWidgets('MF3e Smoke: Stempel → Abwesend → Akte navigierbar', (tester) async {
+    SharedPreferences.setMockInitialValues({});
     final client = ApiClient('http://127.0.0.1:1');
 
     await tester.pumpWidget(

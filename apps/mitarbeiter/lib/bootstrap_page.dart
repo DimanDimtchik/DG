@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'api_client.dart';
 import 'format_de.dart';
 import 'login_page.dart';
+import 'push_device.dart';
 import 'shell_page.dart';
 
 class BootstrapPage extends StatefulWidget {
@@ -83,12 +84,12 @@ class _BootstrapPageState extends State<BootstrapPage> {
     _url.text = saved;
     setState(() => _loading = false);
     if (saved.isNotEmpty && token != null && token.isNotEmpty) {
+      final homeClient = ApiClient(saved, token: token, tokenExpiresAt: expiresAt);
+      await registerPushDevice(homeClient);
       if (!mounted) return;
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
-          builder: (_) => ShellPage(
-            client: ApiClient(saved, token: token, tokenExpiresAt: expiresAt),
-          ),
+          builder: (_) => ShellPage(client: homeClient),
         ),
       );
     } else if (saved.isNotEmpty) {
