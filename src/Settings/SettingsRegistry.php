@@ -73,7 +73,7 @@ final class SettingsRegistry
                     ],
                     'ldap' => [
                         'label' => 'Anmeldung / LDAP',
-                        'lead' => 'Externes Verzeichnis (LDAP) und WordPress dg-user — Vorbereitung bis Server-Umzug.',
+                        'lead' => 'Externes Verzeichnis (LDAP): hybrid oder nur LDAP — lokale Vorbereitung und Live auf Root-Server.',
                         'template' => 'ldap',
                         'kichel_aliases' => ['ldap', 'login verzeichnis', 'active directory', 'ad anbindung', 'single sign-on'],
                     ],

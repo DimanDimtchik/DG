@@ -6,13 +6,15 @@ declare(strict_types=1);
  *
  * Kopie: cp config/ldap.local.php.example config/ldap.local.php
  *
- * Auf All-Inkl Shared Hosting: PHP ldap-Extension fehlt oft — nur Vorbereitung.
- * LDAP-Server läuft extern (eigener VPS/Hetzner); CRM ist Client.
+ * Phase 2 (GEX45): php-ldap → diese Datei → enabled=true nach Ping → CRM-Modus hybrid
+ * → Smoke → optional ldap_only. Details: docs/LDAP-PHASE2-REST-PLAN.md
+ *
+ * Shared Hosting: Extension fehlt oft — Modus lokal lassen. CRM ist immer nur Client.
  *
  * @see docs/LDAP-INTEGRATION.md
  */
 return [
-    // Erst auf Root-Server / wenn php-ldap + erreichbarer LDAP-Host verfügbar:
+    // Erst wenn php-ldap + erreichbarer LDAP-Host verfügbar und Ping OK:
     'enabled' => false,
 
     'host' => 'ldap.example.internal',
@@ -22,10 +24,10 @@ return [
     'timeout_seconds' => 5,
 
     // Service-Account für Benutzersuche (optional; sonst anonymes Bind + User-Bind)
-    'bind_dn' => 'cn=readonly,ou=services,dc=ganz-om,dc=de',
+    'bind_dn' => 'cn=readonly,ou=services,dc=example,dc=internal',
     'bind_password' => '',
 
-    'base_dn' => 'ou=users,dc=ganz-om,dc=de',
+    'base_dn' => 'ou=users,dc=example,dc=internal',
 
     // %s = escaped login (uid oder mail)
     'user_filter' => '(&(objectClass=inetOrgPerson)(|(uid=%s)(mail=%s)))',
@@ -38,7 +40,7 @@ return [
         'external_id' => 'entryUUID',
     ],
 
-    // LDAP-Gruppe (memberOf CN) → CRM-Rolle (dg-user-plugin-kompatibel)
+    // LDAP-Gruppe (memberOf CN) → CRM-Rolle
     'group_role_map' => [
         'crm-admins' => 'administrator',
         'crm-staff' => 'dg_eigenmitarbeiter',
@@ -50,10 +52,10 @@ return [
     'jit_provision' => true,
 
     // hybrid = LDAP zuerst, sonst lokales Passwort; ldap_only = nur Verzeichnis
+    // Go-Live-Reihenfolge: local (CRM-UI) → hybrid testen → optional ldap_only
     'mode' => 'hybrid',
 
-    // OpenStage Telefonbuch (ma.iqstrom.com): REST + Export
-    // Token: WP-Admin → Telefonbuch → Einstellungen → API-Token (Header X-OSTB-Token)
-    'wordpress_base_url' => 'https://ma.iqstrom.com',
+    // Historisch / ungenutzt in Phase 2 (kein WordPress-Pfad):
+    'wordpress_base_url' => '',
     'wordpress_api_token' => '',
 ];
