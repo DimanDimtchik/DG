@@ -251,15 +251,26 @@ try {
 
     $packMilog = KichelRetriever::retrieve($user, 'Was regelt § 1 MiLoG zum Anspruch auf Mindestlohn?');
     $statuteMilog = null;
+    $laborMilogBeside = null;
     foreach ($packMilog['facts'] ?? [] as $f) {
         if (($f['type'] ?? '') === KichelRagFact::TYPE_STATUTE
             && str_starts_with((string) ($f['source_ref'] ?? ''), 'gii:milog:')) {
             $statuteMilog = $f;
-            break;
+        }
+        if (($f['source_ref'] ?? '') === 'labor:labor-milog') {
+            $laborMilogBeside = $f;
         }
     }
     ms3b_assert($statuteMilog !== null, 'retriever §1 MiLoG fact');
     ms3b_assert(str_starts_with((string) ($statuteMilog['source_label'] ?? ''), 'GII'), 'retriever MiLoG label');
+    // MS4a: Normfrage behält Statute; Kurztext darf mitlaufen, ersetzt die Norm nicht
+    ms3b_assert($statuteMilog !== null, 'MS4a Normfrage Statute bleibt');
+    if ($laborMilogBeside !== null) {
+        ms3b_assert(
+            !preg_match('/\b\d{1,2}[,.]\d\s*%|\b\d{1,2}\s*%/', (string) ($laborMilogBeside['body'] ?? '')),
+            'MS4a labor-milog ohne %-Hardcode neben Statute'
+        );
+    }
 
     $packKv = KichelRetriever::retrieve($user, 'Was ist Versicherungspflicht in der gesetzlichen Krankenversicherung?');
     ms3b_assert(($packKv['path'] ?? '') !== 'legal', 'retriever KV nicht LegalPages', $packKv['path'] ?? null);
