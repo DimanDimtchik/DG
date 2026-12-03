@@ -88,7 +88,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 |----|--------|--------|-------|
 | **LP0** | Spec / dieser Plan | [x] 2026-12-03 | 🟢 |
 | **LP1** | Docs-Hygiene + Ist-Korrektur GEX45 / ohne WP | [x] 2026-12-03 | 🟢 |
-| **LP2** | Repo-Prep (Example, UI-Texte, optional Selftest) | [~] LP2a–b ✅ · LP2c offen | 🟢🟡 |
+| **LP2** | Repo-Prep (Example, UI-Texte, optional Selftest) | [x] LP2a–c ✅ 2026-12-03 | 🟢🟡 |
 | **LP3** | GEX45: php-ldap + Verzeichnis erreichbar | [x] LP3a–c ✅ 2026-12-03 | 🔴 |
 | **LP4** | `ldap.local.php` auf Zielinstanz (ohne Commit) | [x] LP4a–c ✅ 2026-12-03 | 🔴 |
 | **LP5** | CRM-Einstellungen hybrid + JIT/Rolle | [~] LP5b ✅ · LP5a offen | 🔴 |
@@ -98,7 +98,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | **LP9** | ~~WordPress~~ | [x] **gestrichen** | — |
 | **LP10** | Closeout Docs/Haken | [x] LP10a–c ✅ 2026-12-03 | 🟢 |
 
-**Reihenfolge:** LP0–LP1 ✅ → LP2a–b ✅ → (**LP2c** optional) → **LP3** → LP4 → LP5 → LP6 → (LP7) → (LP8) → LP10.  
+**Reihenfolge:** LP0–LP1 ✅ → LP2a–c ✅ → **LP3** → LP4 → LP5 → LP6 → (LP7) → (LP8) → LP10.  
 **LP3+** nur mit Auftrag auf GEX45. DNS-Cutover **PB4** ist **kein** Blocker für Probe-LDAP auf `crm-gex` / GEX-Instanz.
 
 ---
@@ -129,13 +129,15 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 |----|---------|-------|--------|
 | LP2a | `ldap.local.php.example`: Phase-2-Reihenfolge; WP-Keys ungenutzt; kein `enabled=true` Default | 🟢 | [x] 2026-12-03 |
 | LP2b | `tab-ldap.php` + Settings-Lead: aktuell, **ohne** WordPress-/„nach Umzug“-Text; Katalog; Guard | 🟢 | [x] 2026-12-03 |
-| LP2c | Optional: `bin/ldap-phase2-selftest.php` offline (Extension-Flag, Mode-Sanitize, Example lesbar); **kein** Netz-Bind | 🟡 | [ ] |
+| LP2c | Optional: `bin/ldap-phase2-selftest.php` offline (Extension-Flag, Mode-Sanitize, Example lesbar); **kein** Netz-Bind | 🟡 | [x] 2026-12-03 |
 
 **Prompt LP2a:**  
 `Nur Mini-ID LP2a laut docs/LDAP-PHASE2-REST-PLAN.md. Nur config/ldap.local.php.example. Keine Secrets. Kein WordPress-Pfad. Kein enabled=true Default.`
 
 **Prompt LP2b:**  
 `Nur Mini-ID LP2b laut docs/LDAP-PHASE2-REST-PLAN.md. Nur views/settings/tab-ldap.php (+ SettingsRegistry-Lead falls nötig). Katalog. Kein WordPress. Keine Plan-Codes im Endnutzer-Text. Guard: php bin/ui-form-spacing-selftest.php.`
+
+**Nachweis LP2c:** `php bin/ldap-phase2-selftest.php` → Exit 0. Offline: `extension_loaded('ldap')`-Flag + Source-Gate in `LdapAuthenticator`, `LdapSettings::sanitizeMode` (local/hybrid/ldap_only + Fallback), `config/ldap.local.php.example` lesbar mit `enabled=false` / leerem `bind_password`. Kein `ldap_bind`/`ldap_connect`/Readiness-Ping. Keine Secrets.
 
 **Prompt LP2c:**  
 `Nur Mini-ID LP2c laut docs/LDAP-PHASE2-REST-PLAN.md. Nur neues bin/ldap-phase2-selftest.php. Offline, kein ldap_bind gegen Netz.`
