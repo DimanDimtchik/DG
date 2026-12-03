@@ -2,11 +2,11 @@
 declare(strict_types=1);
 
 /**
- * KL1 / MS2a–c — GII-Import Whitelist: TOC → xml.zip → §-Chunks → storage/kichel/gii/.
+ * KL1 / MS2a–d — GII-Import Whitelist: TOC → xml.zip → §-Chunks → storage/kichel/gii/.
  *
  * Kein Massenimport. Abruf nur für fest verdrahtete Slugs
- * (AO/UStG/EStG/+HGB; MS2a: MiLoG; MS2b: aktuelle MiLoV; MS2c: SGB IV).
- * Default-CLI bleibt Pilot ohne HGB, MiLoG/MiLoV und SGB4.
+ * (AO/UStG/EStG/+HGB; MS2a: MiLoG; MS2b: aktuelle MiLoV; MS2c: SGB IV; MS2d: SGB V).
+ * Default-CLI bleibt Pilot ohne HGB, MiLoG/MiLoV und SGB4/SGB5.
  *
  * MiLoV-Re-Point (MS1/MS2b): Bei neuer Anpassungs-VO Key+Slug tauschen
  * (z. B. MiLoV5/milov5 → MiLoV6/milov6), Vorgänger aus der Whitelist nehmen —
@@ -15,6 +15,10 @@ declare(strict_types=1);
  * MS2c Volumen (SGB IV / sgb_4): Inhaltsübersicht ~100+ chunkbare Normen
  * (§§ 1–135 inkl. Buchstaben-Abschnitte); mit Absatz-Split typisch mehrere hundert
  * Chunks — Shared-Host-Import erwartbar machbar, deutlich kleiner als SGB V (MS2d).
+ *
+ * MS2d Volumen (SGB V / sgb_5): sehr groß (viele hundert Normen, oft 1000+ Chunks
+ * nach Absatz-Split). Auf All-Inkl Timeout/Memory beim Import beobachten.
+ * Wenn knapp: Dev nur MS2c produktiv, SGB V auf GEX oder später — nicht still scheitern.
  */
 final class KichelGiiImporter
 {
@@ -32,9 +36,11 @@ final class KichelGiiImporter
         'MiLoV5' => ['slug' => 'milov5', 'title_needle' => 'Anpassung der Höhe des Mindestlohns'],
         // MS2c — SGB IV (Parser-Ref: gii:sgb4:…, Slug-Pfad sgb_4)
         'SGB4' => ['slug' => 'sgb_4', 'title_needle' => 'Viertes Buch'],
+        // MS2d — SGB V groß (Parser-Ref: gii:sgb5:…, Slug-Pfad sgb_5); Host-Limits beachten
+        'SGB5' => ['slug' => 'sgb_5', 'title_needle' => 'Fünftes Buch'],
     ];
 
-    /** Pilot ohne HGB, MiLoG/MiLoV und SGB4 (Default-CLI). Erweiterungen nur explizit per --laws=. */
+    /** Pilot ohne HGB, MiLoG/MiLoV und SGB4/SGB5 (Default-CLI). Erweiterungen nur explizit per --laws=. */
     public const PILOT_LAWS = ['AO', 'UStG', 'EStG'];
 
     public static function baseDir(): string

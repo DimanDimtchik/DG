@@ -17,6 +17,7 @@ $xmlMini = $fixDir . '/gii-ustg-mini.xml';
 $xmlMilog = $fixDir . '/gii-milog-mini.xml';
 $xmlMilov5 = $fixDir . '/gii-milov5-mini.xml';
 $xmlSgb4 = $fixDir . '/gii-sgb4-mini.xml';
+$xmlSgb5 = $fixDir . '/gii-sgb5-mini.xml';
 
 function kl1_assert(bool $ok, string $label, mixed $detail = null): void
 {
@@ -35,6 +36,7 @@ kl1_assert(is_readable($xmlMini), 'fixture xml readable', $xmlMini);
 kl1_assert(is_readable($xmlMilog), 'fixture milog xml readable', $xmlMilog);
 kl1_assert(is_readable($xmlMilov5), 'fixture milov5 xml readable', $xmlMilov5);
 kl1_assert(is_readable($xmlSgb4), 'fixture sgb4 xml readable', $xmlSgb4);
+kl1_assert(is_readable($xmlSgb5), 'fixture sgb5 xml readable', $xmlSgb5);
 
 // KL1a — Whitelist / TOC
 $resolved = KichelGiiImporter::resolveFromTocFile($tocMini, ['AO', 'UStG', 'EStG']);
@@ -81,6 +83,17 @@ kl1_assert(str_contains((string) ($withSgb4[0]['link'] ?? ''), '/sgb_4/xml.zip')
 $drySgb4 = KichelGiiImporter::run(['SGB4'], $tocMini, false);
 kl1_assert(($drySgb4['resolved'][0]['abbr'] ?? '') === 'SGB4', 'dry-run SGB4 resolve');
 kl1_assert(!empty($drySgb4['results'][0]['skipped_download']), 'dry-run SGB4 skips download');
+
+// MS2d — SGB V Whitelist; Pilot ohne SGB5; Ref-Schema gii:sgb5:
+kl1_assert(KichelGiiImporter::normalizeLawList(['SGB5']) === ['SGB5'], 'normalize SGB5');
+kl1_assert(!in_array('SGB5', KichelGiiImporter::PILOT_LAWS, true), 'SGB5 not in pilot');
+$withSgb5 = KichelGiiImporter::resolveFromTocFile($tocMini, ['SGB5']);
+kl1_assert(($withSgb5[0]['slug'] ?? '') === 'sgb_5', 'SGB5 slug sgb_5');
+kl1_assert(str_contains((string) ($withSgb5[0]['title'] ?? ''), 'Fünftes Buch'), 'SGB5 title needle');
+kl1_assert(str_contains((string) ($withSgb5[0]['link'] ?? ''), '/sgb_5/xml.zip'), 'SGB5 link');
+$drySgb5 = KichelGiiImporter::run(['SGB5'], $tocMini, false);
+kl1_assert(($drySgb5['resolved'][0]['abbr'] ?? '') === 'SGB5', 'dry-run SGB5 resolve');
+kl1_assert(!empty($drySgb5['results'][0]['skipped_download']), 'dry-run SGB5 skips download');
 
 $threw = false;
 try {
@@ -208,9 +221,32 @@ kl1_assert(
     str_contains($sgb4BeitragBody, 'beiträge') || str_contains($sgb4BeitragBody, 'bemessung'),
     'SGB4 Beitragsmaßstab body'
 );
+
+// MS2d — Offline-Parse SGB5 → Krankenkasse / Versicherungspflicht, Ref gii:sgb5:
+$sgb5Chunks = KichelGiiImporter::importLawFromXmlFile($xmlSgb5, 'SGB5', 'sgb_5', $fetched);
+kl1_assert($sgb5Chunks !== [], 'sgb5 chunks non-empty', count($sgb5Chunks));
+$sgb5Refs = array_column($sgb5Chunks, 'source_ref');
+$hasSgb5Ref = (bool) array_filter($sgb5Refs, static fn ($r) => str_starts_with((string) $r, 'gii:sgb5:'));
+kl1_assert($hasSgb5Ref, 'sgb5 source_ref gii:sgb5:…', $sgb5Refs);
+$sgb5Kasse = null;
+$sgb5Pflicht = null;
+foreach ($sgb5Chunks as $c) {
+    if (($c['enbez'] ?? '') === '§ 4') {
+        $sgb5Kasse = $c;
+    }
+    if (($c['enbez'] ?? '') === '§ 5') {
+        $sgb5Pflicht = $c;
+    }
+}
+kl1_assert($sgb5Kasse !== null, 'SGB5 § 4 Krankenkassen exists');
+kl1_assert(($sgb5Kasse['type'] ?? '') === KichelRagFact::TYPE_STATUTE, 'SGB5 Krankenkassen statute');
+kl1_assert(str_contains(mb_strtolower((string) ($sgb5Kasse['body'] ?? ''), 'UTF-8'), 'krankenkasse'), 'SGB5 Krankenkassen body');
+kl1_assert($sgb5Pflicht !== null, 'SGB5 § 5 Versicherungspflicht exists');
+kl1_assert(str_contains(mb_strtolower((string) ($sgb5Pflicht['body'] ?? ''), 'UTF-8'), 'versicherungspflicht'), 'SGB5 Versicherungspflicht body');
+
 if ($failed > 0) {
     echo "FAILED: {$failed}\n";
     exit(1);
 }
-echo "OK KL1+MS2a+MS2b+MS2c selftest\n";
+echo "OK KL1+MS2a–d selftest\n";
 exit(0);

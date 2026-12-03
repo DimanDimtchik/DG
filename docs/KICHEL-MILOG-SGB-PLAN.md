@@ -78,14 +78,14 @@ Nach **KL0–5** (AO/UStG/EStG/HGB + BFH-Pilot) fehlen Mindestlohn- und Sozialve
 | **MS2a** | Whitelist + Import-Pfad **MiLoG** (`milog`) | 🟡 | [x] 2026-12-03 |
 | **MS2b** | Whitelist + Import **MiLoV** (aktuell `milov5`) + Hinweis Re-Point | 🟡 | [x] 2026-12-03 |
 | **MS2c** | Whitelist + Import **SGB IV** (`sgb_4`) | 🟡 | [x] 2026-12-03 |
-| **MS2d** | Whitelist + Import **SGB V** (`sgb_5`) — eigener Schritt (Volumen) | 🟡 | [ ] |
+| **MS2d** | Whitelist + Import **SGB V** (`sgb_5`) — eigener Schritt (Volumen) | 🟡 | [x] 2026-12-03 |
 | **MS3** | Offline-Fixtures + Selftests (Parser/Index/Retriever) | 🟡 | [ ] |
 | **MS4** | Kurztexte Orientierung (CRM-Pfade Lohn/HR; **keine** %-Hardcodes) | 🟡 | [ ] |
 | **MS5** | KL4-Updater: neue Abkürzungen im Snapshot/Diff | 🟡 | [ ] |
 | **MS6** | Dev-Import `ganz-om.de` + Super-Kichel-/Protokoll-Smoke | 🔴 | [ ] |
 | **MS7** | Abnahme / Docs-Haken (RAG-Training-Plan + TODOS) | 🟢 | [ ] |
 
-**Empfohlene Reihenfolge:** MS0 ✅ → MS1 ✅ → MS2a ✅ → MS2b ✅ → MS3 (MiLo-Teil) → MS2c ✅ → MS2d → MS3 (SGB) → MS4 → MS5 → MS6 → MS7.
+**Empfohlene Reihenfolge:** MS0 ✅ → MS1 ✅ → MS2a ✅ → MS2b ✅ → MS3 (MiLo-Teil) → MS2c ✅ → MS2d ✅ → MS3 (SGB) → MS4 → MS5 → MS6 → MS7.
 
 ---
 
@@ -193,15 +193,17 @@ TOC-Quelle: [`gii-toc.xml`](https://www.gesetze-im-internet.de/gii-toc.xml) (Pro
 
 ---
 
-## MS2d — SGB V 🟡
+## MS2d — SGB V 🟡 ✅ 2026-12-03
 
 | Teil | Inhalt | Status |
 |------|--------|--------|
-| **MS2d1** | Whitelist `SGB5` / `sgb_5` | [ ] |
-| **MS2d2** | Bewusst eigener Schritt: SGB V ist **groß** — Timeout/Memory beim Import auf Shared-Host beobachten | [ ] |
-| **MS2d3** | Probe Krankenkasse / Versicherungspflicht → statute-Facts | [ ] |
+| **MS2d1** | Whitelist `SGB5` / `sgb_5` + Needle `Fünftes Buch` | [x] |
+| **MS2d2** | Volumen/Host-Hinweis: groß — Timeout/Memory All-Inkl beobachten; Fallback GEX | [x] |
+| **MS2d3** | Probe Krankenkasse / Versicherungspflicht → `gii:sgb5:…` | [x] |
 
-Wenn Import auf All-Inkl knappt: nur MS2c produktiv, MS2d auf GEX oder später — in MS2d Doc vermerken, nicht still scheitern.
+**Volumen (MS2d2):** SGB V ist **groß** (viele hundert Normen, oft 1000+ Chunks nach Absatz-Split). Beim Live-Import (`MS6`) Timeout/Memory auf Shared-Host beobachten. **Fallback:** wenn All-Inkl knappt → nur MS2c (SGB IV) produktiv indexieren, SGB V auf GEX oder später — nicht still scheitern.
+
+**Abnahme:** Offline-Fixture `gii-sgb5-mini.xml` (§ 4 Krankenkassen, § 5 Versicherungspflicht); Index → Top `gii:sgb5:…`.
 
 **Nächste:** **MS3** Rest + **MS4**.
 
@@ -288,7 +290,7 @@ Protokoll: gemeinsame Seite `kichel-protokoll` (wie Widget).
 ```text
 KR9 ✅ · KL0–5 ✅ · KH0–3 ✅
   → MS0 ✅ → MS1 ✅ → MS2a ✅ → MS2b ✅ → MS3…
-       → MS2c ✅ → MS2d
+       → MS2c ✅ → MS2d ✅
        → MS4 → MS5 → MS6 → MS7
 ```
 
@@ -305,3 +307,4 @@ SKP/OpenHands bleibt getrennt. Ollama/Proxy (SKC) weiter Voraussetzung für Form
 | 2026-12-03 | **MS2a ✅** Whitelist `MiLoG`/`milog` · Alias `canonicalizeLawAbbr` · TOC-/XML-Fixtures · Selftest `gii:milog:` · Pilot unverändert |
 | 2026-12-03 | **MS2b ✅** Whitelist `MiLoV5`/`milov5` · Re-Point-Kommentar · Fixture Betrag · Index-Suche „Mindestlohn Euro“/`Höhe Mindestlohn` → `gii:milov5:` |
 | 2026-12-03 | **MS2c ✅** Whitelist `SGB4`/`sgb_4` · Volumennotiz · Fixture Meldepflicht/Beitragsmaßstab · Index → `gii:sgb4:` |
+| 2026-12-03 | **MS2d ✅** Whitelist `SGB5`/`sgb_5` · Host-Fallback-Hinweis · Fixture Krankenkasse/Versicherungspflicht · Index → `gii:sgb5:` |

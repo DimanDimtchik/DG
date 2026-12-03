@@ -2,12 +2,12 @@
 declare(strict_types=1);
 
 /**
- * KL1 / MS2a–c — GII-Import Whitelist (AO/UStG/EStG, optional HGB/MiLoG/MiLoV5/SGB4).
+ * KL1 / MS2a–d — GII-Import Whitelist (AO/UStG/EStG, optional HGB/MiLoG/MiLoV5/SGB4/SGB5).
  *
  * Usage:
  *   php bin/kichel-gii-import.php --dry-run
  *   php bin/kichel-gii-import.php --laws=AO,UStG,EStG
- *   php bin/kichel-gii-import.php --toc=path/to/gii-toc.xml --laws=SGB4 --dry-run
+ *   php bin/kichel-gii-import.php --toc=path/to/gii-toc.xml --laws=SGB5 --dry-run
  *   php bin/kichel-gii-import.php --xml=path.xml --law=UStG --slug=ustg_1980
  */
 if (!defined('DG_ROOT')) {
@@ -17,9 +17,9 @@ require_once DG_ROOT . '/src/autoload.php';
 
 $opts = getopt('', ['dry-run', 'laws:', 'toc:', 'xml:', 'law:', 'slug:', 'help']);
 if (isset($opts['help'])) {
-    echo "KL1/MS2a–c GII-Import\n";
+    echo "KL1/MS2a–d GII-Import\n";
     echo "  --dry-run          nur TOC auflösen, kein Download\n";
-    echo "  --laws=AO,UStG,EStG[,HGB|,MiLoG|,MiLoV5|,SGB4]  Whitelist (Default Pilot ohne HGB/MiLoG/SGB4)\n";
+    echo "  --laws=AO,UStG,EStG[,HGB|,MiLoG|,MiLoV5|,SGB4|,SGB5]  Whitelist (Default Pilot ohne HGB/MiLoG/SGB)\n";
     echo "  --toc=URL|Pfad     gii-toc.xml (Default Remote)\n";
     echo "  --xml=Pfad --law=UStG --slug=ustg_1980  Offline-Parse einer XML\n";
     exit(0);

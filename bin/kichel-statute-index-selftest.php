@@ -14,6 +14,7 @@ $failed = 0;
 $xmlMini = DG_ROOT . '/tests/fixtures/kichel/gii-ustg-mini.xml';
 $xmlMilov5 = DG_ROOT . '/tests/fixtures/kichel/gii-milov5-mini.xml';
 $xmlSgb4 = DG_ROOT . '/tests/fixtures/kichel/gii-sgb4-mini.xml';
+$xmlSgb5 = DG_ROOT . '/tests/fixtures/kichel/gii-sgb5-mini.xml';
 $workDir = sys_get_temp_dir() . '/kichel-kl2-' . bin2hex(random_bytes(4));
 
 function kl2_assert(bool $ok, string $label, mixed $detail = null): void
@@ -164,6 +165,43 @@ try {
     $topBeitragRef = (string) ($hitsBeitrag[0]['chunk']['source_ref'] ?? '');
     kl2_assert(str_starts_with($topBeitragRef, 'gii:sgb4:'), 'top Beitragsmaßstab → sgb4', $topBeitragRef);
     kl2_assert(($hitsBeitrag[0]['chunk']['enbez'] ?? '') === '§ 21', 'Beitragsmaßstab § 21', $hitsBeitrag[0]['chunk']['enbez'] ?? null);
+
+    // MS2d — SGB V Index: Krankenkasse / Versicherungspflicht → gii:sgb5:
+    $sgb5Chunks = KichelGiiXmlParser::parseFile($xmlSgb5, 'SGB5', 'sgb_5', '2026-12-03T12:00:00+00:00');
+    $sgb5Jsonl = $workDir . '/sgb5.jsonl';
+    $fh5 = fopen($sgb5Jsonl, 'wb');
+    if ($fh5 === false) {
+        throw new RuntimeException('sgb5 jsonl open');
+    }
+    foreach ($sgb5Chunks as $c) {
+        fwrite($fh5, json_encode($c, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n");
+    }
+    fclose($fh5);
+    file_put_contents($workDir . '/sgb5.manifest.json', json_encode([
+        'law' => 'SGB5',
+        'chunk_count' => count($sgb5Chunks),
+        'source' => 'fixture',
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+
+    KichelStatuteIndex::reset();
+    $withSgb5 = KichelStatuteIndex::loadFromDir($workDir);
+    kl2_assert(
+        count($withSgb5) === count($chunks) + count($milovChunks) + count($sgb4Chunks) + count($sgb5Chunks),
+        'load UStG+MiLoV5+SGB4+SGB5',
+        count($withSgb5)
+    );
+
+    $hitsKasse = KichelStatuteIndex::searchQuery('Krankenkassen Körperschaften Selbstverwaltung', 5, $workDir);
+    kl2_assert($hitsKasse !== [], 'search Krankenkasse hits');
+    $topKasseRef = (string) ($hitsKasse[0]['chunk']['source_ref'] ?? '');
+    kl2_assert(str_starts_with($topKasseRef, 'gii:sgb5:'), 'top Krankenkasse → sgb5', $topKasseRef);
+    kl2_assert(($hitsKasse[0]['chunk']['enbez'] ?? '') === '§ 4', 'Krankenkasse § 4', $hitsKasse[0]['chunk']['enbez'] ?? null);
+
+    $hitsPflicht = KichelStatuteIndex::searchQuery('Versicherungspflicht Beschäftigte Arbeitsentgelt', 5, $workDir);
+    kl2_assert($hitsPflicht !== [], 'search Versicherungspflicht hits');
+    $topPflichtRef = (string) ($hitsPflicht[0]['chunk']['source_ref'] ?? '');
+    kl2_assert(str_starts_with($topPflichtRef, 'gii:sgb5:'), 'top Versicherungspflicht → sgb5', $topPflichtRef);
+    kl2_assert(($hitsPflicht[0]['chunk']['enbez'] ?? '') === '§ 5', 'Versicherungspflicht § 5', $hitsPflicht[0]['chunk']['enbez'] ?? null);
 
     KichelStatuteIndex::reset();
 } finally {
