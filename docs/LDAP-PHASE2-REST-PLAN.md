@@ -90,7 +90,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | **LP4** | `ldap.local.php` auf Zielinstanz (ohne Commit) | [x] LP4a–c ✅ 2026-12-03 | 🔴 |
 | **LP5** | CRM-Einstellungen hybrid + JIT/Rolle | [~] LP5b ✅ · LP5a offen | 🔴 |
 | **LP6** | Hybrid-Login Smoke + Audit | [x] LP6a–c ✅ 2026-12-03 | 🔴 |
-| **LP7** | Gruppen→Rollen + JIT-Nachweis | [ ] | 🔴 |
+| **LP7** | Gruppen→Rollen + JIT-Nachweis | [~] LP7a ✅ · LP7b offen | 🔴 |
 | **LP8** | Optional `ldap_only` (nach Hybrid grün) | [ ] | 🔴 |
 | **LP9** | ~~WordPress~~ | [x] **gestrichen** | — |
 | **LP10** | Closeout Docs/Haken | [ ] | 🟢 |
@@ -231,8 +231,13 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| LP7a | `group_role_map` → CRM-Rolle | 🔴 | [ ] |
+| LP7a | `group_role_map` → CRM-Rolle | 🔴 | [x] 2026-12-03 |
 | LP7b | JIT an/aus Nachweis | 🔴 | [ ] |
+
+**Ops-Nachweis LP7a (ohne Secrets):** Probe `instances/ganz-om.de` / OpenLDAP `dc=gex45,dc=local`. `group_role_map` in Instanz-`ldap.local.php`: `crm-admins→administrator`, `crm-staff→dg_eigenmitarbeiter`. Verzeichnis: `ou=groups` · `cn=crm-admins` (`groupOfNames`) · User `uid=cursor` mit `memberOf` · Overlay `memberof` aktiv. CRM-Modus bereits **hybrid** · Readiness Exit 0. Nachweis: (1) Reflection `mapEntryToProfile` → cursor=`administrator`, synthetisch crm-staff=`dg_eigenmitarbeiter`, ohne Gruppe=`default_role`. (2) Live `LdapAuthenticator::authenticate('cursor')` + `UserRepository::syncFromLdap` → `dg_users.role=administrator`, `auth_source=ldap`. Repo: `resolveRole` normalisiert via `CrmRole`; Offline `php bin/ldap-group-role-lp7a-selftest.php`. Keine Secrets in Git. Weiter **LP7b** (JIT an/aus).
+
+**Prompt LP7a:**  
+`Nur Mini-ID LP7a laut docs/LDAP-PHASE2-REST-PLAN.md. Nur group_role_map → CRM-Rolle. Keine Secrets. Kein WordPress. Kein ldap_only.`
 
 ### LP8 — Optional ldap_only
 

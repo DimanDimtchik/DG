@@ -275,15 +275,34 @@ final class LdapAuthenticator
         }
 
         foreach ($groupMap as $groupKey => $role) {
-            $needle = strtolower((string) $groupKey);
+            $needle = strtolower(trim((string) $groupKey));
+            if ($needle === '') {
+                continue;
+            }
             foreach ((array) $memberOf as $groupDn) {
-                if (is_string($groupDn) && stripos($groupDn, $needle) !== false) {
-                    return (string) $role;
+                if (!is_string($groupDn) || $groupDn === '') {
+                    continue;
+                }
+                if (stripos($groupDn, $needle) === false) {
+                    continue;
+                }
+                $mapped = CrmRole::normalize((string) $role);
+                if (CrmRole::isValid($mapped)) {
+                    return $mapped;
                 }
             }
         }
 
-        return trim((string) ($config['default_role'] ?? 'dg_eigenmitarbeiter'));
+        return self::normalizeConfiguredRole(
+            (string) ($config['default_role'] ?? 'dg_eigenmitarbeiter')
+        );
+    }
+
+    private static function normalizeConfiguredRole(string $role): string
+    {
+        $normalized = CrmRole::normalize($role);
+
+        return CrmRole::isValid($normalized) ? $normalized : 'dg_eigenmitarbeiter';
     }
 
     /**
