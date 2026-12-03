@@ -295,22 +295,24 @@ class _ClockTabState extends State<ClockTab> {
     final warnings = (summary['warnings'] as List?) ?? const [];
 
     final sinceAt = _parseServerTime(status['since']?.toString());
-    var sessionStartAt = _parseServerTime(status['session_start']?.toString());
-    var sessionStartDisplay = status['session_start_display']?.toString();
-    if (sessionStartAt == null || sessionStartDisplay == null) {
+    // API-Keys session_start* = Arbeitsbeginn des heutigen Stempelblocks (Server-Feldname).
+    // Kein PHP-/App-Session-Speicher — Stempel kommen immer frisch von der API.
+    var workStartAt = _parseServerTime(status['session_start']?.toString());
+    var workStartDisplay = status['session_start_display']?.toString();
+    if (workStartAt == null || workStartDisplay == null) {
       for (final raw in events) {
         final e = Map<String, dynamic>.from(raw as Map);
         if (e['event_type']?.toString() == 'clock_in') {
-          sessionStartAt ??= _parseServerTime(e['occurred_at']?.toString());
-          sessionStartDisplay ??= e['occurred_display']?.toString();
+          workStartAt ??= _parseServerTime(e['occurred_at']?.toString());
+          workStartDisplay ??= e['occurred_display']?.toString();
           break;
         }
       }
     }
     final segmentElapsed = sinceAt == null ? null : _now.difference(sinceAt);
-    final sessionElapsed = sessionStartAt == null || state == 'off'
+    final workElapsed = workStartAt == null || state == 'off'
         ? null
-        : _now.difference(sessionStartAt);
+        : _now.difference(workStartAt);
 
     final workedMin = (summary['worked_minutes'] as num?)?.toInt() ?? 0;
     final breakMin = (summary['break_minutes'] as num?)?.toInt() ?? 0;
@@ -460,11 +462,11 @@ class _ClockTabState extends State<ClockTab> {
                     style: theme.textTheme.titleMedium,
                   ),
                 ],
-                if (sessionStartDisplay != null) ...[
+                if (workStartDisplay != null) ...[
                   const SizedBox(height: 4),
                   Text(
-                    'Arbeitsbeginn: $sessionStartDisplay'
-                    '${sessionElapsed != null ? '  ·  ${_fmtDuration(sessionElapsed)} insgesamt' : ''}',
+                    'Arbeitsbeginn: $workStartDisplay'
+                    '${workElapsed != null ? '  ·  ${_fmtDuration(workElapsed)} insgesamt' : ''}',
                     style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                   ),
                 ] else if (status['since_display'] != null) ...[
