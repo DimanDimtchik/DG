@@ -36,13 +36,13 @@ Stand: **2026-12-03** · Branch-Empfehlung: `DG/mobile-ma-…`
 | Baustein | Stand |
 |----------|--------|
 | Staff-API M2a–d | ✅ `MobileStaffApi` (Profil, Stempel, Konto, Abwesenheit, Schichten, Akte, Signatur) |
-| Flutter Skelett M2e–g | ✅ ein großes `lib/main.dart` + `signature_page.dart` |
+| Flutter Skelett M2e–g | ✅ Lib-Split MF1a–f (`main` + Tabs + `signature_page`) |
 | Deep-Link Basis-URL | ✅ `app_links` in Bootstrap |
 | ES6 Unterschrift | ✅ |
 | Widget-Test | ✅ nur „MaterialApp baut“ |
 | Android `applicationId` | ❌ noch `com.example.dg_mitarbeiter` |
-| Token-Refresh / 401-Flow | ❌ schwach / fehlt |
-| Lib-Split (wartbar) | ❌ Monolith ~2k Zeilen |
+| Token-Refresh / 401-Flow | 🟡 MF2a ✅ (401→Login); Refresh = MF2b |
+| Lib-Split (wartbar) | ✅ MF1a–f |
 | Staff-Push register/API | ❌ (Repo unterstützt `staff`, nur Kunden-API/Notifier aus M1d) |
 | FCM-Key je Instanz | Ops parallel (wie M1d) |
 
@@ -79,8 +79,8 @@ Stand: **2026-12-03** · Branch-Empfehlung: `DG/mobile-ma-…`
 | Block | Inhalt | Status |
 |-------|--------|--------|
 | **MF0** | Doc / Inventar | [x] 2026-12-02 |
-| **MF1** | Lib-Split (ohne Verhaltensänderung) | [~] MF1a–e ✅ · MF1f offen |
-| **MF2** | Auth-Härte (401, Refresh, Fehlermeldungen) | [ ] |
+| **MF1** | Lib-Split (ohne Verhaltensänderung) | [x] MF1a–f ✅ |
+| **MF2** | Auth-Härte (401, Refresh, Fehlermeldungen) | [~] MF2a ✅ |
 | **MF3** | Screen-Politur (Stempel → Profil) | [ ] |
 | **MF4** | Staff-Push (API + App, M1d wiederverwenden) | [ ] |
 | **MF5** | Tests / Analyze | [ ] |
@@ -116,7 +116,7 @@ Ziel: `main.dart` wartbar; **kein** Feature-Zuwachs in diesem Block.
 | MF1c | Extrahieren: Shell + Navigation | 🟡 | [x] 2026-12-03 | `lib/shell_page.dart` |
 | MF1d | Extrahieren: Stempel + Konto Tabs | 🟡 | [x] 2026-12-02 | `lib/clock_tab.dart`, `lib/konto_tab.dart` |
 | MF1e | Extrahieren: Abwesenheit + Schicht | 🟡 | [x] 2026-12-03 | `lib/absences_tab.dart`, `lib/shifts_tab.dart` |
-| MF1f | Extrahieren: Akte + Profil (Signatur-Page bleibt) | 🟡 | [ ] | `lib/docs_tab.dart`, `lib/profile_tab.dart` |
+| MF1f | Extrahieren: Akte + Profil (Signatur-Page bleibt) | 🟡 | [x] 2026-12-03 | `lib/docs_tab.dart`, `lib/profile_tab.dart` |
 
 **Prompt MF1a:**  
 `Nur Mini-ID MF1a laut docs/MOBILE-MA-FLUTTER-REST-PLAN.md. Nur Auslagerung ApiClient/Helfer. Kein neues Feature. flutter test smoke grün.`
@@ -129,7 +129,7 @@ Ziel: `main.dart` wartbar; **kein** Feature-Zuwachs in diesem Block.
 
 | ID | Aufgabe | Token | Status | Dateien |
 |----|---------|-------|--------|---------|
-| MF2a | Einheitliche API-Fehler: `ok==false` / HTTP → **menschliche** Meldung; bei 401 Session beenden → Bootstrap/Login | 🟡 | [ ] | `api_client.dart`, Login/Shell |
+| MF2a | Einheitliche API-Fehler: `ok==false` / HTTP → **menschliche** Meldung; bei 401 Session beenden → Bootstrap/Login | 🟡 | [x] 2026-12-03 | `api_client.dart`, Login/Shell |
 | MF2b | Silent Refresh über `POST /api/mobile/auth/refresh` (vor Ablauf / bei 401 einmalig) + Token in Prefs | 🟡 | [ ] | `api_client.dart`, Prefs-Keys |
 | MF2c | Offline/Timeout-Text („Keine Verbindung zur CRM-Adresse.“) ohne Stacktrace in UI | 🟢 | [ ] | betroffene Screens / Client |
 
@@ -215,7 +215,7 @@ Voraussetzung: Migration **171**, `MobilePush*` Klassen (M1d ✅).
 6. **MF5** + **MF6** parallel möglich  
 7. **MF7** Abschluss  
 
-**Nächster Code-Chat:** `MF1f` (Akte + Profil auslagern).
+**Nächster Code-Chat:** `MF2b` (Silent Refresh + Token in Prefs).
 
 ---
 

@@ -5,8 +5,9 @@ import 'absences_tab.dart';
 import 'api_client.dart';
 import 'bootstrap_page.dart';
 import 'clock_tab.dart';
+import 'docs_tab.dart';
 import 'konto_tab.dart';
-import 'main.dart' show DocsTab, ProfileTab;
+import 'profile_tab.dart';
 import 'shifts_tab.dart';
 
 class ShellPage extends StatefulWidget {
@@ -18,11 +19,49 @@ class ShellPage extends StatefulWidget {
 
 class _ShellPageState extends State<ShellPage> {
   int _tab = 0;
+  bool _endingSession = false;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.client.onUnauthorized = _onUnauthorized;
+  }
+
+  @override
+  void didUpdateWidget(covariant ShellPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.client != widget.client) {
+      oldWidget.client.onUnauthorized = null;
+      widget.client.onUnauthorized = _onUnauthorized;
+    }
+  }
+
+  @override
+  void dispose() {
+    if (widget.client.onUnauthorized == _onUnauthorized) {
+      widget.client.onUnauthorized = null;
+    }
+    super.dispose();
+  }
+
+  void _onUnauthorized() {
+    _endSession(callLogoutApi: false);
+  }
 
   Future<void> _logout() async {
-    try {
-      await widget.client.post('/api/mobile/auth/logout', {});
-    } catch (_) {}
+    await _endSession(callLogoutApi: true);
+  }
+
+  Future<void> _endSession({required bool callLogoutApi}) async {
+    if (_endingSession) return;
+    _endingSession = true;
+    widget.client.onUnauthorized = null;
+    if (callLogoutApi) {
+      try {
+        await widget.client.post('/api/mobile/auth/logout', {});
+      } catch (_) {}
+    }
+    widget.client.token = null;
     final p = await SharedPreferences.getInstance();
     await p.remove('token');
     if (!mounted) return;

@@ -29,7 +29,7 @@ class _LoginPageState extends State<LoginPage> {
         'pin': _pin.text.trim(),
       });
       if (res['ok'] != true) {
-        setState(() => _error = (res['error'] ?? 'Fehler').toString());
+        setState(() => _error = ApiClient.humanMessage(body: res));
         return;
       }
       final token = (res['data'] as Map)['token'] as String;
@@ -43,8 +43,10 @@ class _LoginPageState extends State<LoginPage> {
         ),
         (_) => false,
       );
+    } on ApiException catch (e) {
+      setState(() => _error = e.message);
     } catch (e) {
-      setState(() => _error = e.toString().replaceFirst('Invalid argument(s): ', ''));
+      setState(() => _error = ApiClient.humanMessage(cause: e));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
