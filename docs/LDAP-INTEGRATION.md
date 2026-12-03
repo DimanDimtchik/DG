@@ -136,7 +136,8 @@ Abgehakt und zerlegt in [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) (
 - [x] Migration **078** auf betroffenen CRM-Instanzen
 - [x] `php bin/ldap-readiness.php` → Exit 0 auf GEX45 (LP4c)
 - [x] Test-User hybrid-Login (LP6a 2026-12-03 — Session + `auth_source`/`auth_external_id`)
-- [ ] Admin-Rolle via Gruppe prüfen
+- [ ] Admin-Rolle via Gruppe prüfen (LP7a — Code-Branch offen; Staff-Map mitbewiesen LP7b)
+- [x] JIT an/aus (LP7b 2026-12-03 — Anlage nur bei `jit_provision`; aus → kein CRM-User)
 - [x] Fallback lokaler Admin in hybrid bis Cutover (LP6c — `breakglass` / `auth_source=local`)
 - [ ] Dokumentation in `docs/TODOS.md` aktualisieren (LP10)
 

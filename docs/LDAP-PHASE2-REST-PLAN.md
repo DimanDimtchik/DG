@@ -90,7 +90,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | **LP4** | `ldap.local.php` auf Zielinstanz (ohne Commit) | [x] LP4a–c ✅ 2026-12-03 | 🔴 |
 | **LP5** | CRM-Einstellungen hybrid + JIT/Rolle | [~] LP5b ✅ · LP5a offen | 🔴 |
 | **LP6** | Hybrid-Login Smoke + Audit | [x] LP6a–c ✅ 2026-12-03 | 🔴 |
-| **LP7** | Gruppen→Rollen + JIT-Nachweis | [ ] | 🔴 |
+| **LP7** | Gruppen→Rollen + JIT-Nachweis | [~] LP7b ✅ · LP7a separat | 🔴 |
 | **LP8** | Optional `ldap_only` (nach Hybrid grün) | [ ] | 🔴 |
 | **LP9** | ~~WordPress~~ | [x] **gestrichen** | — |
 | **LP10** | Closeout Docs/Haken | [ ] | 🟢 |
@@ -231,8 +231,13 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| LP7a | `group_role_map` → CRM-Rolle | 🔴 | [ ] |
-| LP7b | JIT an/aus Nachweis | 🔴 | [ ] |
+| LP7a | `group_role_map` → CRM-Rolle | 🔴 | [ ] · Ops mitbewiesen in LP7b (`crm-staff`→`dg_eigenmitarbeiter`); Code-Selftest auf Branch `DG/ldap-lp7a-group-role-e897` |
+| LP7b | JIT an/aus Nachweis | 🔴 | [x] 2026-12-03 |
+
+**Ops-Nachweis LP7b (ohne Secrets):** Probe `instances/ganz-om.de`, Modus **hybrid**. Neuer OpenLDAP-User `uid=jitprobe` in `cn=crm-staff` (Passwort nur `/root/dg-ldap-ops/jitprobe-lp7b.pass`, nicht Git). **JIT an:** `authenticate` + `syncFromLdap` legt `dg_users` an (`role=dg_eigenmitarbeiter`, `auth_source=ldap`). **JIT aus:** CRM-Zeile entfernt, `jit_provision=false` → `syncFromLdap` → **null**, `AuthService::attempt` → **false**, kein neuer Datensatz. Danach JIT wieder **an**, User erneut provisioniert. Kein `ldap_only`. Keine Secrets in Docs. Weiter optional **LP8** / LP7a-Code-PR.
+
+**Prompt LP7b:**  
+`Nur Mini-ID LP7b laut docs/LDAP-PHASE2-REST-PLAN.md. Nur JIT an/aus Nachweis. Kein ldap_only. Keine Secrets in Docs.`
 
 ### LP8 — Optional ldap_only
 
