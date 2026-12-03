@@ -1,0 +1,228 @@
+# LDAP Phase 2 — Rest (tokenarm)
+
+> **Eine Chat-Session = eine Mini-ID.**  
+> Fach: [`LDAP-INTEGRATION.md`](LDAP-INTEGRATION.md) · Roadmap C2: [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) · Server: [`PHASE-B-REST-PLAN.md`](PHASE-B-REST-PLAN.md) · [`SERVER-MIGRATION.md`](SERVER-MIGRATION.md)  
+> UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md)
+
+Stand: **2026-12-03** · Branch-Empfehlung: `DG/ldap-…`  
+**Zielhost: GEX45-1 (Hetzner HEL1) — Server läuft (PB1–PB3 ✅).**  
+**Kein WordPress / dg-user / OpenStage in diesem Plan.**  
+**Keine Live-LDAP-Aktivierung ohne Mini-ID-Auftrag.**
+
+---
+
+## Warum tokenarm
+
+| Regel | Bedeutung |
+|-------|-----------|
+| **Kein Explorer** | Nur Datei(en) / Checkliste der Mini-ID |
+| **1 ID = 1 Commit oder 1 Ops-Nachweis** | Spec, Hinweistext, Selftest **oder** ein Smoke auf GEX45 |
+| **Kein Tenant im Produktcode** | Keine Kunden-/Instanz-Firmen in `src/`/`views/`; Hosts/DN nur Ops-Docs + `ldap.local.php` |
+| **Secrets nie in Git** | Bind-Passwort nur in `config/ldap.local.php` (gitignored) |
+| **Kein LDAP-Server im CRM** | CRM bleibt **Client**; OpenLDAP/FreeIPA extern (typisch auf/neben GEX45) |
+| **Hybrid vor ldap_only** | Lokaler Admin-Fallback bis Abnahme |
+| **Kein WordPress** | Phase 2 = nur CRM↔LDAP; WP/dg-user/Telefonbuch-Plugin **out of scope** |
+
+**Chat-Prompt:**  
+`Nur Mini-ID LP2a laut docs/LDAP-PHASE2-REST-PLAN.md. Nur genannte Datei(en)/Checkliste. Kein Refactor. Keine Secrets committen. Kein Tenant-Hardcode. Kein WordPress. Kein ldap_only ohne Hybrid-Smoke.`
+
+---
+
+## Token-Stufen
+
+| Symbol | Wann |
+|--------|------|
+| 🟢 | Doc, Checkliste, Hinweistext, Example ohne Secret |
+| 🟡 | kleines PHP / Selftest / UI-Text (ohne Live-Bind) |
+| 🔴 | Ops auf GEX45 · Verzeichnis · Live-Login |
+
+---
+
+## Fachziel (verbindlich)
+
+### Problem
+
+Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** ist da (Ubuntu 26.04, Probe `crm-gex.ganz-soft.de`, PB1–PB3 ✅). Offen ist der **zerlegte Go-Live** auf diesem Host: `php-ldap`, `ldap.local.php`, Hybrid-Test, Rollen/JIT — ohne Mega-Chat und ohne WordPress-Nebenpfad.
+
+### Zielbild Phase 2
+
+| Thema | Regel |
+|-------|--------|
+| **Host** | Arbeit auf **GEX45** (nicht „warten auf Hetzner“) |
+| **Config** | `config/ldap.local.php` je Instanz aus Example; `enabled=true` erst nach Ping |
+| **Modus** | zuerst **hybrid**; `ldap_only` erst nach Hybrid + lokalem Admin-Fallback |
+| **Login** | LDAP-Bind → Profil → `UserRepository::syncFromLdap()`; sonst lokal (hybrid) |
+| **JIT** | nur wenn Flag an; sonst vorab angelegte CRM-Konten |
+| **Rollen** | `group_role_map` in local.php; Default-Rolle aus CRM-Einstellungen |
+| **Prüfbarkeit** | Readiness CLI Exit 0 · AuditLog Login · kein Secret in Logs/UI |
+
+### Nicht in diesem Plan
+
+- WordPress, dg-user, OpenStage-Telefonbuch, ma.iqstrom.com-Plugin-Handoff
+- Eigenen LDAP-Server-Code im CRM
+- Stripe / ELSTER live / DNS-Cutover PB4 / Shared-Core SC2 (andere Pläne)
+- Tenant-Hardcodes oder Kopieren fremder Instanz-DBs
+- Produktiv-`ldap_only` ohne Hybrid-Abnahme
+
+### Ist (Kurz)
+
+| Baustein | Stand |
+|----------|--------|
+| GEX45-1 Server / Stack / CRM-Probe | ✅ PB1–PB3 |
+| Schema 078 + LDAP-Client + UI + Readiness | ✅ Phase 1 |
+| `ldap.local.php` live auf Instanz | ❌ |
+| php-ldap auf GEX45 | ❓ LP3a klären |
+| Hybrid-Smoke | ❌ |
+| WordPress-Anbindung | ❌ bewusst gestrichen |
+
+---
+
+## Parent-Übersicht
+
+| ID | Thema | Status | Token |
+|----|--------|--------|-------|
+| **LP0** | Spec / dieser Plan | [x] 2026-12-03 | 🟢 |
+| **LP1** | Docs-Hygiene + Ist-Korrektur GEX45 / ohne WP | [x] 2026-12-03 | 🟢 |
+| **LP2** | Repo-Prep (Example, UI-Texte, optional Selftest) | [~] LP2a–b ✅ · LP2c offen | 🟢🟡 |
+| **LP3** | GEX45: php-ldap + Verzeichnis erreichbar | [ ] | 🔴 |
+| **LP4** | `ldap.local.php` auf Zielinstanz (ohne Commit) | [ ] | 🔴 |
+| **LP5** | CRM-Einstellungen hybrid + JIT/Rolle | [ ] | 🔴 |
+| **LP6** | Hybrid-Login Smoke + Audit | [ ] | 🔴 |
+| **LP7** | Gruppen→Rollen + JIT-Nachweis | [ ] | 🔴 |
+| **LP8** | Optional `ldap_only` (nach Hybrid grün) | [ ] | 🔴 |
+| **LP9** | ~~WordPress~~ | [x] **gestrichen** | — |
+| **LP10** | Closeout Docs/Haken | [ ] | 🟢 |
+
+**Reihenfolge:** LP0–LP1 ✅ → LP2a–b ✅ → (**LP2c** optional) → **LP3** → LP4 → LP5 → LP6 → (LP7) → (LP8) → LP10.  
+**LP3+** nur mit Auftrag auf GEX45. DNS-Cutover **PB4** ist **kein** Blocker für Probe-LDAP auf `crm-gex` / GEX-Instanz.
+
+---
+
+## Mini-IDs
+
+### LP0 — Plan
+
+| ID | Aufgabe | Token | Status |
+|----|---------|-------|--------|
+| LP0a | Plan angelegt | 🟢 | [x] 2026-12-03 |
+| LP0b | Erste Verweise in TODOS / Integration / IQ-STROM | 🟢 | [x] 2026-12-03 |
+
+### LP1 — Docs-Hygiene + Ist-Korrektur
+
+| ID | Aufgabe | Token | Status |
+|----|---------|-------|--------|
+| LP1a | `TODOS.md` → dieser Plan | 🟢 | [x] 2026-12-03 |
+| LP1b | `LDAP-INTEGRATION.md` Migration 078 + Phase-2-Link | 🟢 | [x] 2026-12-03 |
+| LP1c | IQ-STROM §C2 Mini-IDs | 🟢 | [x] 2026-12-03 |
+| LP1d | **Korrektur:** GEX45 läuft; WordPress out of scope; Plan/Docs/UI-Texte nachziehen | 🟢 | [x] 2026-12-03 |
+
+**Prompt LP1d:** (dieser Stand) — keine weitere LP1-Arbeit.
+
+### LP2 — Repo-Prep (ohne Live-Bind)
+
+| ID | Aufgabe | Token | Status |
+|----|---------|-------|--------|
+| LP2a | `ldap.local.php.example`: Phase-2-Reihenfolge; WP-Keys ungenutzt; kein `enabled=true` Default | 🟢 | [x] 2026-12-03 |
+| LP2b | `tab-ldap.php` + Settings-Lead: aktuell, **ohne** WordPress-/„nach Umzug“-Text; Katalog; Guard | 🟢 | [x] 2026-12-03 |
+| LP2c | Optional: `bin/ldap-phase2-selftest.php` offline (Extension-Flag, Mode-Sanitize, Example lesbar); **kein** Netz-Bind | 🟡 | [ ] |
+
+**Prompt LP2a:**  
+`Nur Mini-ID LP2a laut docs/LDAP-PHASE2-REST-PLAN.md. Nur config/ldap.local.php.example. Keine Secrets. Kein WordPress-Pfad. Kein enabled=true Default.`
+
+**Prompt LP2b:**  
+`Nur Mini-ID LP2b laut docs/LDAP-PHASE2-REST-PLAN.md. Nur views/settings/tab-ldap.php (+ SettingsRegistry-Lead falls nötig). Katalog. Kein WordPress. Keine Plan-Codes im Endnutzer-Text. Guard: php bin/ui-form-spacing-selftest.php.`
+
+**Prompt LP2c:**  
+`Nur Mini-ID LP2c laut docs/LDAP-PHASE2-REST-PLAN.md. Nur neues bin/ldap-phase2-selftest.php. Offline, kein ldap_bind gegen Netz.`
+
+### LP3 — GEX45 Ops (php-ldap + Verzeichnis)
+
+| ID | Aufgabe | Token | Status |
+|----|---------|-------|--------|
+| LP3a | Auf GEX45: `php-ldap` (php8.x-ldap) · `php -m \| grep ldap` | 🔴 | [ ] |
+| LP3b | Verzeichnisdienst erreichbar (OpenLDAP/FreeIPA) · TLS/LDAPS · Ops-Notiz **ohne** Secrets | 🔴 | [ ] |
+| LP3c | `php bin/ldap-readiness.php` auf GEX-Instanz: Extension OK; Config darf noch fehlen | 🔴 | [ ] |
+
+**Prompt LP3a:**  
+`Nur Mini-ID LP3a laut docs/LDAP-PHASE2-REST-PLAN.md. Nur Ops-Nachweis php-ldap auf GEX45. Kein CRM-Modus-Wechsel. Keine Secrets in Git.`
+
+### LP4 — Instanz-Config (nicht committen)
+
+| ID | Aufgabe | Token | Status |
+|----|---------|-------|--------|
+| LP4a | Auf Zielinstanz: Example → `ldap.local.php` · host/base_dn/bind | 🔴 | [ ] |
+| LP4b | `enabled => true` erst nach Ping | 🔴 | [ ] |
+| LP4c | Readiness „BEREIT“ oder Restblocker — **Datei nicht committen** | 🔴 | [ ] |
+
+**Prompt LP4a:**  
+`Nur Mini-ID LP4a laut docs/LDAP-PHASE2-REST-PLAN.md. Nur Instanz-Datei ldap.local.php. Nicht git add. CRM-Modus noch local. Kein WordPress.`
+
+### LP5 — CRM hybrid
+
+| ID | Aufgabe | Token | Status |
+|----|---------|-------|--------|
+| LP5a | Einstellungen → Anmeldung / LDAP: **Hybrid**, JIT, Default-Rolle | 🔴 | [ ] |
+| LP5b | UI: local.php vorhanden/aktiviert · Modus hybrid | 🔴 | [ ] |
+
+**Prompt LP5a:**  
+`Nur Mini-ID LP5a laut docs/LDAP-PHASE2-REST-PLAN.md. Nur CRM-UI LDAP hybrid. Kein ldap_only.`
+
+### LP6 — Hybrid-Smoke
+
+| ID | Aufgabe | Token | Status |
+|----|---------|-------|--------|
+| LP6a | LDAP-Passwort → Session · `auth_source` / `auth_external_id` | 🔴 | [ ] |
+| LP6b | Falsches LDAP-Passwort → hybrid/lokal-Verhalten | 🔴 | [ ] |
+| LP6c | Lokaler Admin-Fallback · AuditLog | 🔴 | [ ] |
+
+**Prompt LP6a:**  
+`Nur Mini-ID LP6a laut docs/LDAP-PHASE2-REST-PLAN.md. Nur Hybrid-Smoke. Kein ldap_only. Keine Secrets in Docs.`
+
+### LP7 — Gruppen / JIT
+
+| ID | Aufgabe | Token | Status |
+|----|---------|-------|--------|
+| LP7a | `group_role_map` → CRM-Rolle | 🔴 | [ ] |
+| LP7b | JIT an/aus Nachweis | 🔴 | [ ] |
+
+### LP8 — Optional ldap_only
+
+| ID | Aufgabe | Token | Status |
+|----|---------|-------|--------|
+| LP8a | Freigabe: Hybrid grün + Break-Glass dokumentiert | 🟢 | [ ] |
+| LP8b | `ldap_only` Smoke | 🔴 | [ ] |
+| LP8c | Rollback auf hybrid in UI | 🔴 | [ ] |
+
+### LP9 — gestrichen
+
+WordPress / dg-user / OpenStage **nicht** Teil Phase 2. Historische Notizen nur noch in alter Fachdoku, nicht abarbeiten.
+
+### LP10 — Closeout
+
+| ID | Aufgabe | Token | Status |
+|----|---------|-------|--------|
+| LP10a | `LDAP-INTEGRATION.md` Checkliste abhaken | 🟢 | [ ] |
+| LP10b | `TODOS.md` + IQ-STROM §C2 Haken | 🟢 | [ ] |
+| LP10c | Welche Instanzen hybrid/ldap_only (nur Ops-Doc) | 🟢 | [ ] |
+
+---
+
+## Abnahme (Mindest-Go-Live = LP6)
+
+- [ ] `php bin/ldap-readiness.php` → Exit 0 auf GEX45-Instanz
+- [ ] Hybrid-Login Test-User OK
+- [ ] Lokaler Admin-Fallback OK
+- [ ] Keine Secrets in Git (`ldap.local.php` nicht committed)
+- [ ] AuditLog Login nachvollziehbar
+
+Optional: LP7 → LP8 → LP10.
+
+---
+
+## Referenzen
+
+- `docs/LDAP-INTEGRATION.md` — Fach & Phase-1-Ist
+- `docs/PHASE-B-REST-PLAN.md` — GEX45 PB* (Server da)
+- `docs/SERVER-MIGRATION.md` — GEX45-1
+- `docs/CLOUD-AGENT-ACCESS.md` — SSH / rsync
+- `AGENTS.md` — gleicher Code, eigene Instanz-Dateien

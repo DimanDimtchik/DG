@@ -14,12 +14,13 @@ $roleOptions = CrmRole::options();
 
   <div class="dg-panel dg-panel--notice">
     <p>
-      <strong>Aktuell:</strong> Anmeldung nur über lokale CRM-Benutzer (<code>dg_users</code>).
-      LDAP-Client und WordPress-Plugin <code>dg-user</code> sind vorbereitet — Live-Betrieb erst nach
-      Umzug auf Root-Server (php-ldap + erreichbarer LDAP-Host).
+      <strong>Aktuell:</strong> Anmeldung über lokale CRM-Benutzer (<code>dg_users</code>), solange der Modus
+      „Lokal“ ist. Der LDAP-Client ist vorbereitet — Live-Betrieb auf dem Root-Server mit
+      <code>php-ldap</code>, <code>config/ldap.local.php</code> und erreichbarem Verzeichnis.
     </p>
     <p>
       Anleitung: <code>docs/LDAP-INTEGRATION.md</code> · Migration <code>078_user_auth_source.sql</code>
+      · CLI: <code>php bin/ldap-readiness.php</code>
     </p>
   </div>
 
@@ -45,7 +46,7 @@ $roleOptions = CrmRole::options();
       <?php if (!$supportsLdap) : ?>
         <small class="dg-field-hint">
           LDAP ist auf diesem Server noch nicht verfügbar.
-          <code>config/ldap.local.php</code> anlegen und <code>enabled = true</code> setzen (nach Umzug).
+          Extension <code>ldap</code> und <code>config/ldap.local.php</code> mit <code>enabled = true</code> nötig.
         </small>
       <?php endif; ?>
     </label>
@@ -76,9 +77,8 @@ $roleOptions = CrmRole::options();
       <div><dt>ldap.local.php</dt><dd><?= !empty($cfg['local_configured']) ? 'vorhanden' : 'fehlt (Beispiel: config/ldap.local.php.example)' ?></dd></div>
       <div><dt>LDAP aktiviert</dt><dd><?= !empty($cfg['local_enabled']) ? 'ja' : 'nein' ?></dd></div>
       <div><dt>Host</dt><dd><?= View::escape((string) ($cfg['host'] ?? '—')) ?></dd></div>
-      <div><dt>WordPress dg-user (optional)</dt><dd><?= View::escape((string) ($cfg['wordpress_base_url'] ?? '—')) ?></dd></div>
     </dl>
-    <p class="dg-muted">Bind-Passwort und API-Token nur in <code>config/ldap.local.php</code> — nicht in der Datenbank.</p>
+    <p class="dg-muted">Bind-Passwort nur in <code>config/ldap.local.php</code> — nicht in der Datenbank.</p>
   </section>
 
   <section class="dg-panel">
@@ -103,10 +103,9 @@ $roleOptions = CrmRole::options();
 </form>
 
 <section class="dg-panel">
-  <h3 class="dg-subsection-title">All-Inkl vs. Ziel-Server</h3>
+  <h3 class="dg-subsection-title">Betriebshinweis</h3>
   <dl class="dg-dl">
-    <div><dt>Kasserver (jetzt)</dt><dd>php-ldap meist fehlt · kein LDAP-Server · Modus bleibt lokal</dd></div>
-    <div><dt>Hetzner / VPS (Ziel)</dt><dd>OpenLDAP oder FreeIPA · TLS · CRM als LDAP-Client</dd></div>
-    <div><dt>WordPress</dt><dd>Plugin dg-user synchronisiert Benutzer — REST-URL in ldap.local.php</dd></div>
+    <div><dt>Root-Server</dt><dd>php-ldap · erreichbares Verzeichnis (TLS) · CRM als LDAP-Client</dd></div>
+    <div><dt>Shared Hosting</dt><dd>php-ldap oft fehlt · Modus lokal lassen</dd></div>
   </dl>
 </section>

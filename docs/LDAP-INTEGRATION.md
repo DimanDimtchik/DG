@@ -1,18 +1,20 @@
-# LDAP / dg-user — Integration ins DG CRM
+# LDAP — Integration ins DG CRM
 
-Stand: **2026-09-11** · Vorbereitung für Server-Umzug (Hetzner). Auf **All-Inkl Kasserver** ist LDAP-Login **nicht** live nutzbar.
+Stand: **2026-12-03** · Zielhost **GEX45-1** (Hetzner HEL1, PB1–PB3 ✅). CRM ist **LDAP-Client** — kein eigener LDAP-Server im Produktcode.
+
+**Phase 2 (tokenarm):** Mini-IDs **LP0–LP10** → [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) — eine Chat-Session = eine Mini-ID.  
+**WordPress / dg-user / OpenStage:** bewusst **nicht** Teil Phase 2 (historisch; nicht weiterverfolgen).
 
 ---
 
 ## Ziel
 
-Ein zentraler Benutzerstamm (LDAP/OpenLDAP) plus optional WordPress-Plugin **dg-user** für Webseiten-Konten. Das CRM authentifiziert sich als **LDAP-Client** — kein eigener LDAP-Server im CRM-Code.
+Zentraler Benutzerstamm (LDAP/OpenLDAP oder FreeIPA). Das CRM meldet Nutzer am Verzeichnis an und mappt Gruppen auf CRM-Rollen.
 
 | Komponente | Rolle |
 |------------|--------|
-| **LDAP-Server** | Benutzer, Gruppen, Passwörter (extern, z. B. VPS) |
+| **LDAP-Server** | Benutzer, Gruppen, Passwörter (extern, typisch auf/neben GEX45) |
 | **DG CRM** | Login `/login`, JIT-Provision in `dg_users`, Rollen-Mapping |
-| **WordPress + dg-user** | Frontend-Konten, optional Sync per REST (Plugin aus separatem Chat/Repo) |
 
 ---
 
@@ -31,82 +33,62 @@ Ein zentraler Benutzerstamm (LDAP/OpenLDAP) plus optional WordPress-Plugin **dg-
 
 ---
 
-## All-Inkl (jetzt)
+## Hosts
 
-- PHP-Extension **`ldap`** fehlt auf Shared Hosting in der Regel.
-- Kein eingehender LDAP-Port, kein Docker.
-- **Modus bleibt `local`** — Code liegt bereit, schadet nicht.
-- Migration **065** kann trotzdem laufen (Spalten sind abwärtskompatibel).
+### GEX45 (jetzt — Phase 2)
 
-Readiness (erwartetes Ergebnis auf Kasserver):
+- Root-Server **GEX45-1**, Ubuntu 26.04 LTS, HEL1 — siehe [`SERVER-MIGRATION.md`](SERVER-MIGRATION.md) / [`PHASE-B-REST-PLAN.md`](PHASE-B-REST-PLAN.md).
+- CRM-Probe: `https://crm-gex.ganz-soft.de/login` (PB2 ✅). DNS-Cutover Produktivdomains = **PB4** (kein LDAP-Blocker für Probe).
+- Phase 2: `php-ldap` prüfen, Verzeichnis anbinden, hybrid testen → [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md).
+
+### All-Inkl Kasserver (Alt / parallel)
+
+- PHP-Extension **`ldap`** fehlt oft; kein typischer LDAP-Betrieb.
+- Modus dort **`local`** lassen — Phase-1-Code schadet nicht.
+- Migration **078** ist abwärtskompatibel.
 
 ```bash
 php bin/ldap-readiness.php
-# → php-ldap OFFEN, Verbindung OFFEN, Exit-Code 1
+# Kasserver: oft Extension/Verbindung OFFEN, Exit 1
+# GEX45 Ziel: Extension OK, nach Config Exit 0
 ```
 
 ---
 
-## Schritte nach Server-Umzug
+## Schritte Phase 2 (Kurz — Details = Mini-IDs)
+
+Zerlegt in [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md). Kurz:
 
 ### 1. Migration
 
 ```bash
 php bin/migrate.php
-# oder über CRM: Einstellungen → Datenbank
+# oder CRM: Einstellungen → Datenbank
+# 078_user_auth_source.sql
 ```
 
 ### 2. LDAP-Server
 
-- OpenLDAP oder FreeIPA auf Hetzner-VPS (gleiches Netz/VPN wie CRM).
+- OpenLDAP oder FreeIPA (gleiches Netz/VPN wie CRM auf GEX45).
 - TLS (`use_tls` oder `ldaps://`).
-- Service-Account für Readonly-Suche (`bind_dn` / `bind_password`).
-- Gruppen z. B. `crm-admins`, `crm-staff` → Mapping in `group_role_map`.
+- Service-Account Readonly (`bind_dn` / `bind_password`).
+- Gruppen z. B. `crm-admins`, `crm-staff` → `group_role_map`.
 
-### 3. CRM-Konfiguration
+### 3. CRM-Konfiguration (Instanz, nicht Git)
 
 ```bash
 cp config/ldap.local.php.example config/ldap.local.php
 # host, base_dn, bind_dn, filter anpassen
-# enabled => true
+# enabled => true erst nach Ping
 ```
 
 ### 4. CRM-Einstellungen (Admin)
 
 Einstellungen → Organisation → **Anmeldung / LDAP**:
 
-- Modus: zuerst **hybrid** testen, dann optional **ldap_only**.
+- Modus: zuerst **hybrid**, dann optional **ldap_only**.
 - JIT: an, wenn neue LDAP-Nutzer automatisch CRM-Konten bekommen sollen.
-- Standard-Rolle: `dg_eigenmitarbeiter` (oder per Gruppen-Mapping überschreiben).
-
-### 5. WordPress / Telefonbuch (ma.iqstrom.com)
-
-**Live-System (Sep 2026):** `https://ma.iqstrom.com` — Mitarbeiterportal IQ-Strom GmbH (WordPress, KAS-Account **`w01f1176`**).
-
-Cloud-Agent SSH: `bash bin/cloud-agent-iq-ssh-setup.sh` → `ssh allinkl-iqstrom`  
-Plugin-Pfad: `/www/htdocs/w01f1176/ma.iqstrom.com/wp-content/plugins/openstage-telefonbuch/`
-
-Plugin **`openstage-telefonbuch`** (OpenStage Telefonbuch):
-
-| Endpunkt | Zugriff |
-|----------|---------|
-| `GET /wp-json/openstage-telefonbuch/v1/health` | öffentlich — `{ ok, plugin, version, count }` |
-| `GET /wp-json/openstage-telefonbuch/v1/contacts` | Header `X-OSTB-Token` oder `?token=` (WP-Option `ostb_settings`) |
-| `GET /wp-json/openstage-telefonbuch/v1/template` | wie contacts |
-| Export-URLs | `/openstage-telefonbuch/template|ldif|json/?token=…` |
-
-Laut `readme.txt`: Kontakte in WordPress, Ausgabe als LDAP-Template/LDIF/REST; **Node-LDAP-Gateway** für Unify OpenStage 40 SIP.
-
-**CRM-only Felder:** `contact_note` (Bemerkung, z. B. Geräte-IP) bleibt nur in `dg_contacts` — nicht LDAP/OpenStage.
-
-### 6. WordPress dg-user (Plugin — separates Repo)
-
-Zusätzlich zum Telefonbuch-Plugin (LDAP-Gateway) ggf. dg-user für allgemeine WP-Konten:
-
-- REST-Basis-URL in `wordpress_base_url` (ldap.local.php).
-- API-Token nur lokal, nicht in Git.
-
-**Handoff:** Plugin-Quellcode aus No-Repo-Chat in Repo legen (z. B. `wordpress/openstage-telefonbuch/`).
+- Standard-Rolle: `dg_eigenmitarbeiter` (oder Gruppen-Mapping).
 
 ---
 
@@ -126,7 +108,7 @@ LDAP ist nur aktiv, wenn **gleichzeitig**:
 
 ---
 
-## Rollen (dg-user-kompatibel)
+## Rollen
 
 | CRM-Rolle | Typisch |
 |-----------|---------|
@@ -140,8 +122,8 @@ Gruppen-Mapping in `ldap.local.php` → `group_role_map`.
 
 ## Sicherheit / Prüfpfad
 
-- Bind-Passwort und WP-Token nur in `ldap.local.php` (gitignored).
-- LDAP-User erhalten zufälligen `password_hash` (Login nur über LDAP).
+- Bind-Passwort nur in `ldap.local.php` (gitignored).
+- LDAP-User erhalten zufälligen `password_hash` (Login nur über LDAP, wenn aktiv).
 - Login-Fehler weiter über `LoginThrottle` + `AuditLog`.
 - JIT nur wenn explizit aktiviert — sonst müssen Konten vorher existieren.
 
@@ -149,18 +131,21 @@ Gruppen-Mapping in `ldap.local.php` → `group_role_map`.
 
 ## Checkliste Go-Live
 
-- [ ] Migration 065 auf allen CRM-Instanzen
-- [ ] `php bin/ldap-readiness.php` → Exit 0
+Abgehakt und zerlegt in [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) (LP3–LP8, LP10). Kurz:
+
+- [ ] Migration **078** auf betroffenen CRM-Instanzen
+- [ ] `php bin/ldap-readiness.php` → Exit 0 auf GEX45
 - [ ] Test-User hybrid-Login
 - [ ] Admin-Rolle via Gruppe prüfen
 - [ ] Fallback lokaler Admin in hybrid bis Cutover
-- [ ] WordPress-Plugin deployed und REST erreichbar (optional)
-- [ ] Dokumentation in `docs/TODOS.md` aktualisieren
+- [ ] Dokumentation in `docs/TODOS.md` aktualisieren (LP10)
 
 ---
 
 ## Referenzen
 
-- `docs/SERVER-MIGRATION.md` — Hetzner-Umzug
-- `AGENTS.md` — Entwicklung nur Master, Sync auf Instanzen
-- ELSTER-Vorbereitung analog: `docs/ELSTER-ERIC-TODO.md`
+- `docs/LDAP-PHASE2-REST-PLAN.md` — Phase 2 Mini-IDs (tokenarm)
+- `docs/SERVER-MIGRATION.md` — GEX45-1
+- `docs/PHASE-B-REST-PLAN.md` — PB* (Server da)
+- `AGENTS.md` — gleicher Code, eigene Instanz-Dateien
+- ELSTER analog: `docs/ELSTER-ERIC-TODO.md`
