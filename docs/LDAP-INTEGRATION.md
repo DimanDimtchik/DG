@@ -155,6 +155,7 @@ Abgehakt und zerlegt in [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) (
 - [x] JIT an/aus (LP7b 2026-12-03 — Anlage nur bei `jit_provision`; aus → kein CRM-User)
 - [x] Fallback lokaler Admin in hybrid bis Cutover (LP6c — `breakglass` / `auth_source=local`)
 - [x] Freigabe optional `ldap_only` (LP8a — Hybrid grün + Break-Glass dokumentiert)
+- [x] `ldap_only` Smoke Probe (LP8b 2026-12-03 — LDAP-Login OK; lokaler Break-Glass blockiert)
 - [ ] Dokumentation in `docs/TODOS.md` aktualisieren (LP10)
 
 ---

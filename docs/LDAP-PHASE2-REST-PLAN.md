@@ -75,7 +75,8 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | php-ldap auf GEX45 | ✅ LP3a (`php8.5-ldap`, `php -m` → `ldap`) |
 | Verzeichnisdienst (LDAP/LDAPS) von GEX45 | ✅ LP3b — **OpenLDAP** loopback + STARTTLS; FreeIPA-Server auf Ubuntu 26.04 **nicht** in apt |
 | Hybrid-Smoke | ✅ **LP6a–c** 2026-12-03 |
-| ldap_only-Freigabe | ✅ **LP8a** 2026-12-03 — Hybrid grün + Break-Glass dokumentiert; Smoke = LP8b |
+| ldap_only-Freigabe | ✅ **LP8a** 2026-12-03 — Hybrid grün + Break-Glass dokumentiert |
+| ldap_only Smoke (Probe) | ✅ **LP8b** 2026-12-03 — Modus **ldap_only**; Rollback = LP8c |
 | WordPress-Anbindung | ❌ bewusst gestrichen |
 
 ---
@@ -92,7 +93,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | **LP5** | CRM-Einstellungen hybrid + JIT/Rolle | [~] LP5b ✅ · LP5a offen | 🔴 |
 | **LP6** | Hybrid-Login Smoke + Audit | [x] LP6a–c ✅ 2026-12-03 | 🔴 |
 | **LP7** | Gruppen→Rollen + JIT-Nachweis | [x] LP7a–b ✅ 2026-12-03 | 🔴 |
-| **LP8** | Optional `ldap_only` (nach Hybrid grün) | [~] LP8a ✅ · LP8b–c offen | 🔴 |
+| **LP8** | Optional `ldap_only` (nach Hybrid grün) | [~] LP8a–b ✅ · LP8c Rollback offen | 🔴 |
 | **LP9** | ~~WordPress~~ | [x] **gestrichen** | — |
 | **LP10** | Closeout Docs/Haken | [ ] | 🟢 |
 
@@ -250,7 +251,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | LP8a | Freigabe: Hybrid grün + Break-Glass dokumentiert | 🟢 | [x] 2026-12-03 · Freigabe-Satz + Break-Glass |
-| LP8b | `ldap_only` Smoke | 🔴 | [ ] |
+| LP8b | `ldap_only` Smoke | 🔴 | [x] 2026-12-03 · Probe ldap_only PASS |
 | LP8c | Rollback auf hybrid in UI | 🔴 | [ ] |
 
 #### Freigabe-Kriterien LP8a (Nachweis)
@@ -286,8 +287,13 @@ In **`ldap_only`** ignoriert `AuthService` lokale Passwörter — UI-Login mit B
 
 Keine Secrets in Git. Kein WordPress. Kein Tenant-Hardcode.
 
+**Ops-Nachweis LP8b (ohne Secrets):** Probe `crm-gex.ganz-soft.de` (= `instances/ganz-om.de`). CRM-Modus hybrid→**ldap_only** (`SettingsStore` Key `ldap`; Readiness zeigt Modus `ldap_only`, Exit 0). (1) LDAP-User `uid=cursor`: `LdapAuthenticator::authenticate` OK · `AuthService::attempt` **true** · Session `dg_user_id=1` · HTTP `POST /login` → **302** `/app`, `GET /app` **200** (kein Passwort-Feld) · DB `auth_source=ldap`, `auth_external_id` Länge 36 · Audit `login_success` user_id=1. (2) Lokaler Break-Glass `breakglass` (`auth_source=local`, `verifyPassword` weiterhin **ja**): `AuthService::attempt` **false** · Audit `login_failed` mit Suffix `(LDAP)` · HTTP `POST /login` → **200** Login-Form · `GET /app` → **302** `/login`. Kein Produktiv-Cutover. Secrets nur Server/`Cursor_crm_*` (nicht Git/Docs). Modus bleibt **ldap_only** für **LP8c** Rollback.
+
 **Prompt LP8b:**  
 `Nur Mini-ID LP8b laut docs/LDAP-PHASE2-REST-PLAN.md. Nur ldap_only Smoke auf Probe. Break-Glass vorher bekannt. Keine Secrets in Docs. Kein Produktiv-Cutover.`
+
+**Prompt LP8c:**  
+`Nur Mini-ID LP8c laut docs/LDAP-PHASE2-REST-PLAN.md. Nur Rollback CRM-Modus ldap_only → hybrid (Probe). Keine Secrets in Docs.`
 
 ### LP9 — gestrichen
 
