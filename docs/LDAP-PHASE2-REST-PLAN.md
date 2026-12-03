@@ -70,10 +70,11 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 |----------|--------|
 | GEX45-1 Server / Stack / CRM-Probe | ✅ PB1–PB3 |
 | Schema 078 + LDAP-Client + UI + Readiness | ✅ Phase 1 |
-| `ldap.local.php` live auf Instanz | ✅ LP4a–c — Datei da, `enabled=true`, Readiness **BEREIT**, CRM-Modus **local** |
+| `ldap.local.php` live auf Instanz | ✅ LP4a–c — Datei da, `enabled=true`, Readiness **BEREIT** |
+| CRM Auth-Modus Probe | ✅ **hybrid** (LP5b beobachtet; `ldap_only` aus) |
 | php-ldap auf GEX45 | ✅ LP3a (`php8.5-ldap`, `php -m` → `ldap`) |
 | Verzeichnisdienst (LDAP/LDAPS) von GEX45 | ✅ LP3b — **OpenLDAP** loopback + STARTTLS; FreeIPA-Server auf Ubuntu 26.04 **nicht** in apt |
-| Hybrid-Smoke | ❌ |
+| Hybrid-Smoke | [~] **LP6a ✅** · LP6b–c offen |
 | WordPress-Anbindung | ❌ bewusst gestrichen |
 
 ---
@@ -88,7 +89,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | **LP3** | GEX45: php-ldap + Verzeichnis erreichbar | [x] LP3a–c ✅ 2026-12-03 | 🔴 |
 | **LP4** | `ldap.local.php` auf Zielinstanz (ohne Commit) | [x] LP4a–c ✅ 2026-12-03 | 🔴 |
 | **LP5** | CRM-Einstellungen hybrid + JIT/Rolle | [~] LP5b ✅ · LP5a offen | 🔴 |
-| **LP6** | Hybrid-Login Smoke + Audit | [ ] | 🔴 |
+| **LP6** | Hybrid-Login Smoke + Audit | [~] LP6a ✅ · LP6b–c offen | 🔴 |
 | **LP7** | Gruppen→Rollen + JIT-Nachweis | [ ] | 🔴 |
 | **LP8** | Optional `ldap_only` (nach Hybrid grün) | [ ] | 🔴 |
 | **LP9** | ~~WordPress~~ | [x] **gestrichen** | — |
@@ -207,9 +208,11 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| LP6a | LDAP-Passwort → Session · `auth_source` / `auth_external_id` | 🔴 | [ ] |
+| LP6a | LDAP-Passwort → Session · `auth_source` / `auth_external_id` | 🔴 | [x] 2026-12-03 · Hybrid-Smoke PASS |
 | LP6b | Falsches LDAP-Passwort → hybrid/lokal-Verhalten | 🔴 | [ ] |
 | LP6c | Lokaler Admin-Fallback · AuditLog | 🔴 | [ ] |
+
+**Ops-Nachweis LP6a (ohne Secrets):** Probe `crm-gex.ganz-soft.de` (= `instances/ganz-om.de`), Modus **hybrid**, `ldap_only=no`. LDAP-User `uid=cursor` (OpenLDAP `ou=people`) → CRM-Login: `AuthService::attempt` **true**, Session `dg_user_id=1`, HTTP `POST /login` → **302** `/app`, `GET /app` **200** (kein Passwort-Feld). DB: `auth_source=ldap`, `auth_external_id` = LDAP `entryUUID` (36 Zeichen). `LdapAuthenticator::authenticate` Profil OK. `dg_audit_log`: `login_success` user_id=1. Kein `ldap_only`. Keine Secrets in Git/Docs. Weiter **LP6b**.
 
 **Prompt LP6a:**  
 `Nur Mini-ID LP6a laut docs/LDAP-PHASE2-REST-PLAN.md. Nur Hybrid-Smoke. Kein ldap_only. Keine Secrets in Docs.`
@@ -246,10 +249,10 @@ WordPress / dg-user / OpenStage **nicht** Teil Phase 2. Historische Notizen nur 
 ## Abnahme (Mindest-Go-Live = LP6)
 
 - [x] `php bin/ldap-readiness.php` → Exit 0 auf GEX45-Instanz (LP4c 2026-12-03)
-- [ ] Hybrid-Login Test-User OK
+- [x] Hybrid-Login Test-User OK — LP6a 2026-12-03 (`auth_source=ldap` + Session)
 - [ ] Lokaler Admin-Fallback OK
 - [x] Keine Secrets in Git (`ldap.local.php` nicht committed) — LP4a–c
-- [ ] AuditLog Login nachvollziehbar
+- [~] AuditLog Login nachvollziehbar — `login_success` bei LP6a gesehen; Fallback-Nachweis = LP6c
 
 Optional: LP7 → LP8 → LP10.
 

@@ -133,9 +133,9 @@ Gruppen-Mapping in `ldap.local.php` → `group_role_map`.
 
 Abgehakt und zerlegt in [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) (LP3–LP8, LP10). Kurz:
 
-- [ ] Migration **078** auf betroffenen CRM-Instanzen
-- [ ] `php bin/ldap-readiness.php` → Exit 0 auf GEX45
-- [ ] Test-User hybrid-Login
+- [x] Migration **078** auf betroffenen CRM-Instanzen
+- [x] `php bin/ldap-readiness.php` → Exit 0 auf GEX45 (LP4c)
+- [x] Test-User hybrid-Login (LP6a 2026-12-03 — Session + `auth_source`/`auth_external_id`)
 - [ ] Admin-Rolle via Gruppe prüfen
 - [ ] Fallback lokaler Admin in hybrid bis Cutover
 - [ ] Dokumentation in `docs/TODOS.md` aktualisieren (LP10)
