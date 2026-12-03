@@ -43,6 +43,7 @@ Stand: **2026-12-03** · Branch-Empfehlung: `DG/mobile-ma-…`
 | Android `applicationId` | ❌ noch `com.example.dg_mitarbeiter` |
 | Token-Refresh / 401-Flow | 🟡 MF2a ✅ (401→Login) · MF2b ✅ (Silent Refresh + Prefs) · MF2c ✅ (Offline/Timeout-Text) |
 | Lib-Split (wartbar) | ✅ MF1a–f |
+| Stempel-UX (Pull/Zustände/Banner) | ✅ MF3a |
 | Staff-Push register/API | ❌ (Repo unterstützt `staff`, nur Kunden-API/Notifier aus M1d) |
 | FCM-Key je Instanz | Ops parallel (wie M1d) |
 
@@ -81,7 +82,7 @@ Stand: **2026-12-03** · Branch-Empfehlung: `DG/mobile-ma-…`
 | **MF0** | Doc / Inventar | [x] 2026-12-02 |
 | **MF1** | Lib-Split (ohne Verhaltensänderung) | [x] MF1a–f ✅ |
 | **MF2** | Auth-Härte (401, Refresh, Fehlermeldungen) | [x] MF2a–c ✅ |
-| **MF3** | Screen-Politur (Stempel → Profil) | [ ] |
+| **MF3** | Screen-Politur (Stempel → Profil) | [~] MF3a ✅ |
 | **MF4** | Staff-Push (API + App, M1d wiederverwenden) | [ ] |
 | **MF5** | Tests / Analyze | [ ] |
 | **MF6** | Store-Prep (ohne Secrets) | [ ] |
@@ -144,7 +145,7 @@ Nur UX/Stabilität an **bestehenden** Endpunkten — keine neuen Staff-Routen au
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| MF3a | Stempel: Pull-to-refresh, klare Zustände (eingestempelt/Pause), Fehlerbanner | 🟡 | [ ] |
+| MF3a | Stempel: Pull-to-refresh, klare Zustände (eingestempelt/Pause), Fehlerbanner | 🟡 | [x] 2026-12-03 |
 | MF3b | Abwesenheit: Antrag-Validierung + Upload-Fehlertexte; Kalender-Monat laden robuster | 🟡 | [ ] |
 | MF3c | Akte: Download-Fehler + leere Liste verständlich; Share/Open nur wenn Plattform ok | 🟡 | [ ] |
 | MF3d | Profil + Unterschrift: CTA/Status „aktive Unterschrift“ nach Speichern aktualisieren | 🟡 | [ ] |
@@ -215,7 +216,7 @@ Voraussetzung: Migration **171**, `MobilePush*` Klassen (M1d ✅).
 6. **MF5** + **MF6** parallel möglich  
 7. **MF7** Abschluss  
 
-**Nächster Code-Chat:** `MF3a` (Stempel Pull-to-refresh / Zustände).
+**Nächster Code-Chat:** `MF3b` (Abwesenheit-UX).
 
 ---
 
