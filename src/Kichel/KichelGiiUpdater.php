@@ -2,7 +2,10 @@
 declare(strict_types=1);
 
 /**
- * KL4 — TOC-Diff Update: Whitelist-Snapshot vergleichen, geänderte Gesetze neu importieren.
+ * KL4 / MS5 — TOC-Diff Update: Whitelist-Snapshot vergleichen, geänderte Gesetze neu importieren.
+ *
+ * Snapshot-Keys = kanonische Whitelist-Abbr (AO/UStG/… sowie MS: MiLoG, MiLoV5, SGB4, SGB5).
+ * Teilmenge über $laws / CLI --laws=; Default bleibt Pilot (ohne MS_LAWS).
  */
 final class KichelGiiUpdater
 {
