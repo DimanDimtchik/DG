@@ -2,9 +2,23 @@
 declare(strict_types=1);
 
 /**
- * KL1 — GII-Import Whitelist: TOC → xml.zip → §-Chunks → storage/kichel/gii/.
+ * KL1 / MS2a–d — GII-Import Whitelist: TOC → xml.zip → §-Chunks → storage/kichel/gii/.
  *
- * Kein Massenimport. Abruf nur für fest verdrahtete Slugs (AO/UStG/EStG/+HGB).
+ * Kein Massenimport. Abruf nur für fest verdrahtete Slugs
+ * (AO/UStG/EStG/+HGB; MS2a: MiLoG; MS2b: aktuelle MiLoV; MS2c: SGB IV; MS2d: SGB V).
+ * Default-CLI bleibt Pilot ohne HGB, MiLoG/MiLoV und SGB4/SGB5.
+ *
+ * MiLoV-Re-Point (MS1/MS2b): Bei neuer Anpassungs-VO Key+Slug tauschen
+ * (z. B. MiLoV5/milov5 → MiLoV6/milov6), Vorgänger aus der Whitelist nehmen —
+ * nur die aktuelle Betrags-VO indexieren. Needle „Anpassung der Höhe des Mindestlohns“ bleibt.
+ *
+ * MS2c Volumen (SGB IV / sgb_4): Inhaltsübersicht ~100+ chunkbare Normen
+ * (§§ 1–135 inkl. Buchstaben-Abschnitte); mit Absatz-Split typisch mehrere hundert
+ * Chunks — Shared-Host-Import erwartbar machbar, deutlich kleiner als SGB V (MS2d).
+ *
+ * MS2d Volumen (SGB V / sgb_5): sehr groß (viele hundert Normen, oft 1000+ Chunks
+ * nach Absatz-Split). Auf All-Inkl Timeout/Memory beim Import beobachten.
+ * Wenn knapp: Dev nur MS2c produktiv, SGB V auf GEX oder später — nicht still scheitern.
  */
 final class KichelGiiImporter
 {
@@ -16,9 +30,17 @@ final class KichelGiiImporter
         'UStG' => ['slug' => 'ustg_1980', 'title_needle' => 'Umsatzsteuergesetz'],
         'EStG' => ['slug' => 'estg', 'title_needle' => 'Einkommensteuergesetz'],
         'HGB' => ['slug' => 'hgb', 'title_needle' => 'Handelsgesetzbuch'],
+        // MS2a — Needles laut docs/KICHEL-MILOG-SGB-PLAN.md MS1
+        'MiLoG' => ['slug' => 'milog', 'title_needle' => 'allgemeinen Mindestlohns'],
+        // MS2b — aktuelle Betrags-VO only (bei MiLoV6: Key+Slug hier tauschen, MiLoV5 entfernen)
+        'MiLoV5' => ['slug' => 'milov5', 'title_needle' => 'Anpassung der Höhe des Mindestlohns'],
+        // MS2c — SGB IV (Parser-Ref: gii:sgb4:…, Slug-Pfad sgb_4)
+        'SGB4' => ['slug' => 'sgb_4', 'title_needle' => 'Viertes Buch'],
+        // MS2d — SGB V groß (Parser-Ref: gii:sgb5:…, Slug-Pfad sgb_5); Host-Limits beachten
+        'SGB5' => ['slug' => 'sgb_5', 'title_needle' => 'Fünftes Buch'],
     ];
 
-    /** Pilot ohne HGB (Default-CLI). */
+    /** Pilot ohne HGB, MiLoG/MiLoV und SGB4/SGB5 (Default-CLI). Erweiterungen nur explizit per --laws=. */
     public const PILOT_LAWS = ['AO', 'UStG', 'EStG'];
 
     public static function baseDir(): string
@@ -45,12 +67,7 @@ final class KichelGiiImporter
         }
         $out = [];
         foreach ($laws as $raw) {
-            $abbr = strtoupper(trim((string) $raw));
-            if ($abbr === 'USTG') {
-                $abbr = 'UStG';
-            } elseif ($abbr === 'ESTG') {
-                $abbr = 'EStG';
-            }
+            $abbr = self::canonicalizeLawAbbr((string) $raw);
             if (!isset(self::WHITELIST[$abbr])) {
                 throw new InvalidArgumentException('Gesetz nicht in Whitelist: ' . $raw);
             }
@@ -124,6 +141,21 @@ final class KichelGiiImporter
         }
 
         return $resolved;
+    }
+
+    /**
+     * CLI/Whitelist-Keys: strtoupper allein macht UStG→USTG, MiLoG→MILOG, MiLoV5→MILOV5.
+     */
+    public static function canonicalizeLawAbbr(string $raw): string
+    {
+        $abbr = strtoupper(trim($raw));
+        return match ($abbr) {
+            'USTG' => 'UStG',
+            'ESTG' => 'EStG',
+            'MILOG' => 'MiLoG',
+            'MILOV5' => 'MiLoV5',
+            default => $abbr,
+        };
     }
 
     public static function httpsLink(string $link): string
