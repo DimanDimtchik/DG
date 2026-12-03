@@ -71,7 +71,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | GEX45-1 Server / Stack / CRM-Probe | ✅ PB1–PB3 |
 | Schema 078 + LDAP-Client + UI + Readiness | ✅ Phase 1 |
 | `ldap.local.php` live auf Instanz | ❌ |
-| php-ldap auf GEX45 | ❓ LP3a klären |
+| php-ldap auf GEX45 | ✅ LP3a (`php8.5-ldap`, `php -m` → `ldap`) |
 | Hybrid-Smoke | ❌ |
 | WordPress-Anbindung | ❌ bewusst gestrichen |
 
@@ -84,7 +84,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | **LP0** | Spec / dieser Plan | [x] 2026-12-03 | 🟢 |
 | **LP1** | Docs-Hygiene + Ist-Korrektur GEX45 / ohne WP | [x] 2026-12-03 | 🟢 |
 | **LP2** | Repo-Prep (Example, UI-Texte, optional Selftest) | [~] LP2a–b ✅ · LP2c offen | 🟢🟡 |
-| **LP3** | GEX45: php-ldap + Verzeichnis erreichbar | [ ] | 🔴 |
+| **LP3** | GEX45: php-ldap + Verzeichnis erreichbar | [~] LP3a ✅ · LP3b–c offen | 🔴 |
 | **LP4** | `ldap.local.php` auf Zielinstanz (ohne Commit) | [ ] | 🔴 |
 | **LP5** | CRM-Einstellungen hybrid + JIT/Rolle | [ ] | 🔴 |
 | **LP6** | Hybrid-Login Smoke + Audit | [ ] | 🔴 |
@@ -139,9 +139,11 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| LP3a | Auf GEX45: `php-ldap` (php8.x-ldap) · `php -m \| grep ldap` | 🔴 | [ ] |
+| LP3a | Auf GEX45: `php-ldap` (php8.x-ldap) · `php -m \| grep ldap` | 🔴 | [x] 2026-12-03 · `php8.5-ldap=8.5.4-0ubuntu1.6` · CLI+FPM · kein CRM-Modus-Wechsel |
 | LP3b | Verzeichnisdienst erreichbar (OpenLDAP/FreeIPA) · TLS/LDAPS · Ops-Notiz **ohne** Secrets | 🔴 | [ ] |
 | LP3c | `php bin/ldap-readiness.php` auf GEX-Instanz: Extension OK; Config darf noch fehlen | 🔴 | [ ] |
+
+**Ops-Nachweis LP3a (ohne Secrets):** Auf GEX45 fehlte die Extension → `sudo apt-get install -y php8.5-ldap` → `php -m | grep ldap` → `ldap`; `extension_loaded('ldap')=1`; Ini unter `cli`/`fpm` `conf.d/20-ldap.ini`. CRM-Auth-Modus unverändert; keine `ldap.local.php` committed.
 
 **Prompt LP3a:**  
 `Nur Mini-ID LP3a laut docs/LDAP-PHASE2-REST-PLAN.md. Nur Ops-Nachweis php-ldap auf GEX45. Kein CRM-Modus-Wechsel. Keine Secrets in Git.`
