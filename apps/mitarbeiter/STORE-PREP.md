@@ -1,0 +1,70 @@
+# Mitarbeiter-App — Store-Prep (ohne Secrets)
+
+> Mini-ID **MF6b** · Parent: [`docs/MOBILE-MA-FLUTTER-REST-PLAN.md`](../../docs/MOBILE-MA-FLUTTER-REST-PLAN.md)  
+> **Keine** Keystore-Dateien, Passwörter oder FCM-Keys in Git.
+
+---
+
+## 1. Launcher-Icons — Ist
+
+| Plattform | Stand | Ort |
+|-----------|--------|-----|
+| **Android** | ✅ Adaptive Icon (Teal-Hintergrund `#0F766E` + Branding-Foreground) | `android/app/src/main/res/mipmap-*`, `drawable-*dpi/ic_launcher_foreground.png` |
+| **Windows** | ✅ ICO aus Branding | `windows/runner/resources/app_icon.ico` |
+| **Web** | ✅ Favicon / PWA-Icons | `web/favicon.png`, `web/icons/` |
+| **Quelle** | ✅ 1024² Branding | `assets/branding/app_icon.png` (+ `app_icon_rgb.png`) |
+| **iOS** | ❌ **Flag:** Ordner `ios/` fehlt — kein Xcode-Projekt, keine `AppIcon.appiconset` | siehe §2 |
+
+### Icons neu erzeugen (lokal)
+
+```bash
+cd apps/mitarbeiter
+python3 tool/prepare_app_icon.py   # trimmt Branding + schreibt Windows-ICO
+# Android Adaptive Icons bei Logo-Wechsel manuell/mit flutter_launcher_icons nachziehen
+```
+
+Produktneutral: kein Kundenlogo als Default-Icon im Kern-Repo.
+
+---
+
+## 2. iOS-Flag (verbindlich)
+
+| Punkt | Status |
+|-------|--------|
+| Flutter-Plattform `ios/` im Repo | **fehlt** (Stand MF6b) |
+| App-Store / TestFlight | blockiert bis Plattform angelegt |
+| Bundle-ID-Vorschlag (wenn angelegt) | `de.dgcrm.mitarbeiter` (analog Android MF6a; kein Kundenfirma-Bundle) |
+
+**Ops / lokal (nicht in diesem Ticket):**
+
+```bash
+cd apps/mitarbeiter
+flutter create --platforms=ios .
+# danach: AppIcon in ios/Runner/Assets.xcassets setzen (Quelle: assets/branding/app_icon.png)
+# Signing: Xcode → Team / Distribution Certificate — Secrets nur lokal / CI-Vault
+```
+
+---
+
+## 3. Android Release-Signing — Checkliste (Secrets lokal)
+
+Aktuell signiert `release` noch mit **Debug-Keys** (`android/app/build.gradle.kts`) — ok für interne Smoke, **nicht** für Play Store.
+
+### Lokal vorbereiten
+
+- [ ] Upload-Keystore **nur** lokal erzeugen (nie committen):  
+      `keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload`
+- [ ] Datei `android/key.properties` anlegen (Vorlage: [`android/key.properties.example`](android/key.properties.example))
+- [ ] Pfade/Passwörter nur in `key.properties` — Datei steht in `android/.gitignore` (`key.properties`, `*.jks`, `*.keystore`)
+- [ ] In `build.gradle.kts` Release-`signingConfig` auf den Upload-Key umstellen (wenn `key.properties` existiert) — **kein** Secret in Git
+- [ ] Smoke: `flutter build appbundle` lokal; AAB prüfen, bevor Play Console (MF6d / Mensch)
+
+### Verboten in Git
+
+- `*.jks` / `*.keystore`
+- echte `key.properties`
+- Store-/Key-Passwörter, Base64-Keystores in Docs oder CI-YAML ohne Vault
+
+### Nach Signing (Mensch)
+
+- Play Console Upload → Mini-ID **MF6d** (nicht Automatik dieses Tickets)

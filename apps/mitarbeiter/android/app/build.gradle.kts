@@ -31,8 +31,8 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+            // Release-Upload-Key nur lokal (key.properties) — Checkliste: ../../STORE-PREP.md (MF6b).
+            // Debug-Keys, damit `flutter run --release` ohne Keystore weiter geht.
             signingConfig = signingConfigs.getByName("debug")
         }
     }

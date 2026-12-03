@@ -49,6 +49,7 @@ Stand: **2026-12-03** · Branch-Empfehlung: `DG/mobile-ma-…`
 | Profil-Unterschrift CTA/Status | ✅ MF3d |
 | Staff-Push register/API | ✅ MF4a–d (register/unregister, App-Glocke, Abwesenheits-Notifier, Selftest) |
 | FCM-Key je Instanz | Ops parallel (wie M1d) |
+| Store-Prep Icons/Signing | ✅ MF6b: `STORE-PREP.md` · iOS-`ios/`-Flag · `key.properties.example` (keine Secrets) |
 
 ---
 
@@ -88,7 +89,7 @@ Stand: **2026-12-03** · Branch-Empfehlung: `DG/mobile-ma-…`
 | **MF3** | Screen-Politur (Stempel → Profil) | [x] MF3a–e ✅ |
 | **MF4** | Staff-Push (API + App, M1d wiederverwenden) | [x] MF4a–d ✅ |
 | **MF5** | Tests / Analyze | [x] MF5a–c ✅ |
-| **MF6** | Store-Prep (ohne Secrets) | [~] MF6a ✅ |
+| **MF6** | Store-Prep (ohne Secrets) | [~] MF6a–b ✅ |
 | **MF7** | Abschluss Parent-Haken | [ ] |
 
 ---
@@ -194,7 +195,7 @@ Voraussetzung: Migration **171**, `MobilePush*` Klassen (M1d ✅).
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | MF6a | Android: `applicationId` / namespace weg von `com.example.*` → produktneutral z. B. `de.dgcrm.mitarbeiter` (kein Kundenfirma-Package) | 🟢 | [x] 2026-12-03 |
-| MF6b | Launcher-Icons iOS-Flag/README; Release-Signing **nur** Doc-Checkliste (Secrets lokal) | 🟢 | [ ] |
+| MF6b | Launcher-Icons iOS-Flag/README; Release-Signing **nur** Doc-Checkliste (Secrets lokal) | 🟢 | [x] 2026-12-03 |
 | MF6c | `apps/mitarbeiter/README.md`: Login, Deep-Link, Push-Ops (FCM-Key Instanz), Verweis Rest-Plan | 🟢 | [ ] |
 | MF6d | Store-Listing / Play Console Upload | 🔴 | Mensch |
 
@@ -219,7 +220,7 @@ Voraussetzung: Migration **171**, `MobilePush*` Klassen (M1d ✅).
 6. **MF5** + **MF6** parallel möglich  
 7. **MF7** Abschluss  
 
-**Nächster Code-Chat:** `MF6b` (Launcher-Icons / iOS-Flag / Release-Signing-Checkliste).
+**Nächster Code-Chat:** `MF6c` (`apps/mitarbeiter/README.md`: Login, Deep-Link, Push-Ops, Rest-Plan).
 
 ---
 

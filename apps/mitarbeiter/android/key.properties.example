@@ -1,0 +1,9 @@
+# Lokal kopieren nach key.properties — echte Werte nie committen.
+# cp key.properties.example key.properties
+#
+# storeFile: absoluter oder relativer Pfad zur .jks/.keystore (außerhalb von Git halten).
+
+storePassword=REPLACE_ME
+keyPassword=REPLACE_ME
+keyAlias=upload
+storeFile=/absolute/path/to/upload-keystore.jks
