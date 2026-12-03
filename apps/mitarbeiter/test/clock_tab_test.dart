@@ -20,9 +20,11 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle(const Duration(seconds: 2));
 
-    // Fehlerbanner + Hinweis/Retry bleiben pullbar.
+    // Nach fehlgeschlagenem Laden: keine Stempel-Daten, nur Banner + Retry.
     expect(find.byType(RefreshIndicator), findsOneWidget);
     expect(find.text('Erneut laden'), findsOneWidget);
     expect(find.byIcon(Icons.error_outline), findsOneWidget);
+    expect(find.text('Einstempeln'), findsNothing);
+    expect(find.text('Eingestempelt'), findsNothing);
   });
 }

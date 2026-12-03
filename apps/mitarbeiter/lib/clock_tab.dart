@@ -30,7 +30,9 @@ class _ClockTabState extends State<ClockTab> {
       if (!mounted) return;
       setState(() => _now = DateTime.now());
     });
-    _refresh = Timer.periodic(const Duration(seconds: 30), (_) => _load(silent: true));
+    // Hintergrund-Aktualisierung: nur bei Erfolg ersetzen, nie alte Daten stehen lassen
+    // und zugleich Fehlerbanner blitzen — kein silent-Flag mehr.
+    _refresh = Timer.periodic(const Duration(seconds: 30), (_) => _pollBackground());
   }
 
   @override
@@ -40,13 +42,14 @@ class _ClockTabState extends State<ClockTab> {
     super.dispose();
   }
 
-  Future<void> _load({bool silent = false}) async {
-    if (!silent && _data == null) {
-      setState(() {
-        _loading = true;
-        _loadError = null;
-      });
-    }
+  /// Manuelles Laden (Pull / Button / Erststart): alte Daten weg, dann neu.
+  Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _loadError = null;
+      _actionError = null;
+      _data = null;
+    });
     try {
       final res = await widget.client.get('/api/mobile/staff/clock');
       if (!mounted) return;
@@ -56,7 +59,7 @@ class _ClockTabState extends State<ClockTab> {
           _data = res['data'] as Map<String, dynamic>;
           _loadError = null;
         } else {
-          // Stale Daten behalten; Banner statt Vollbild-Fehler.
+          _data = null;
           _loadError = res['error']?.toString() ?? 'Stempelstatus nicht ladbar.';
         }
       });
@@ -64,8 +67,26 @@ class _ClockTabState extends State<ClockTab> {
       if (!mounted) return;
       setState(() {
         _loading = false;
+        _data = null;
         _loadError = e is ApiException ? e.message : ApiClient.humanMessage(cause: e);
       });
+    }
+  }
+
+  /// Periodischer Hintergrund-Abruf: nur bei Erfolg aktualisieren, sonst unverändert.
+  Future<void> _pollBackground() async {
+    if (_loading || _actionBusy) return;
+    try {
+      final res = await widget.client.get('/api/mobile/staff/clock');
+      if (!mounted) return;
+      if (res['ok'] == true) {
+        setState(() {
+          _data = res['data'] as Map<String, dynamic>;
+          _loadError = null;
+        });
+      }
+    } catch (_) {
+      // Hintergrund: kein Banner, keine Daten löschen.
     }
   }
 
@@ -220,7 +241,7 @@ class _ClockTabState extends State<ClockTab> {
     final theme = Theme.of(context);
 
     return RefreshIndicator(
-      onRefresh: () => _load(),
+      onRefresh: _load,
       child: _buildBody(theme),
     );
   }
