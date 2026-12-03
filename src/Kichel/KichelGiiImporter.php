@@ -2,9 +2,10 @@
 declare(strict_types=1);
 
 /**
- * KL1 — GII-Import Whitelist: TOC → xml.zip → §-Chunks → storage/kichel/gii/.
+ * KL1 / MS2a — GII-Import Whitelist: TOC → xml.zip → §-Chunks → storage/kichel/gii/.
  *
- * Kein Massenimport. Abruf nur für fest verdrahtete Slugs (AO/UStG/EStG/+HGB).
+ * Kein Massenimport. Abruf nur für fest verdrahtete Slugs
+ * (AO/UStG/EStG/+HGB; MS2a: MiLoG). Default-CLI bleibt Pilot ohne MiLoG/HGB.
  */
 final class KichelGiiImporter
 {
@@ -16,9 +17,11 @@ final class KichelGiiImporter
         'UStG' => ['slug' => 'ustg_1980', 'title_needle' => 'Umsatzsteuergesetz'],
         'EStG' => ['slug' => 'estg', 'title_needle' => 'Einkommensteuergesetz'],
         'HGB' => ['slug' => 'hgb', 'title_needle' => 'Handelsgesetzbuch'],
+        // MS2a — Needles laut docs/KICHEL-MILOG-SGB-PLAN.md MS1
+        'MiLoG' => ['slug' => 'milog', 'title_needle' => 'allgemeinen Mindestlohns'],
     ];
 
-    /** Pilot ohne HGB (Default-CLI). */
+    /** Pilot ohne HGB/MiLoG (Default-CLI). MiLoG nur mit --laws=MiLoG. */
     public const PILOT_LAWS = ['AO', 'UStG', 'EStG'];
 
     public static function baseDir(): string
@@ -45,12 +48,7 @@ final class KichelGiiImporter
         }
         $out = [];
         foreach ($laws as $raw) {
-            $abbr = strtoupper(trim((string) $raw));
-            if ($abbr === 'USTG') {
-                $abbr = 'UStG';
-            } elseif ($abbr === 'ESTG') {
-                $abbr = 'EStG';
-            }
+            $abbr = self::canonicalizeLawAbbr((string) $raw);
             if (!isset(self::WHITELIST[$abbr])) {
                 throw new InvalidArgumentException('Gesetz nicht in Whitelist: ' . $raw);
             }
@@ -124,6 +122,20 @@ final class KichelGiiImporter
         }
 
         return $resolved;
+    }
+
+    /**
+     * CLI/Whitelist-Keys: strtoupper allein macht UStG→USTG, MiLoG→MILOG.
+     */
+    public static function canonicalizeLawAbbr(string $raw): string
+    {
+        $abbr = strtoupper(trim($raw));
+        return match ($abbr) {
+            'USTG' => 'UStG',
+            'ESTG' => 'EStG',
+            'MILOG' => 'MiLoG',
+            default => $abbr,
+        };
     }
 
     public static function httpsLink(string $link): string

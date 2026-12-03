@@ -75,7 +75,7 @@ Nach **KL0–5** (AO/UStG/EStG/HGB + BFH-Pilot) fehlen Mindestlohn- und Sozialve
 |----|--------|-------|--------|
 | **MS0** | Plan + TODOS-Haken (diese Datei) | 🟢 | [x] 2026-12-03 |
 | **MS1** | Quellenentscheid: Slugs, MiLoV-Wechsel, Abgrenzung Beitragssätze/Tarife | 🟢 | [x] 2026-12-03 (**MS1a**) |
-| **MS2a** | Whitelist + Import-Pfad **MiLoG** (`milog`) | 🟡 | [ ] |
+| **MS2a** | Whitelist + Import-Pfad **MiLoG** (`milog`) | 🟡 | [x] 2026-12-03 |
 | **MS2b** | Whitelist + Import **MiLoV** (aktuell `milov5`) + Hinweis Re-Point | 🟡 | [ ] |
 | **MS2c** | Whitelist + Import **SGB IV** (`sgb_4`) | 🟡 | [ ] |
 | **MS2d** | Whitelist + Import **SGB V** (`sgb_5`) — eigener Schritt (Volumen) | 🟡 | [ ] |
@@ -85,7 +85,7 @@ Nach **KL0–5** (AO/UStG/EStG/HGB + BFH-Pilot) fehlen Mindestlohn- und Sozialve
 | **MS6** | Dev-Import `ganz-om.de` + Super-Kichel-/Protokoll-Smoke | 🔴 | [ ] |
 | **MS7** | Abnahme / Docs-Haken (RAG-Training-Plan + TODOS) | 🟢 | [ ] |
 
-**Empfohlene Reihenfolge:** MS0 ✅ → MS1 ✅ → MS2a → MS2b → MS3 (MiLo-Teil) → MS2c → MS2d → MS3 (SGB) → MS4 → MS5 → MS6 → MS7.
+**Empfohlene Reihenfolge:** MS0 ✅ → MS1 ✅ → MS2a ✅ → MS2b → MS3 (MiLo-Teil) → MS2c → MS2d → MS3 (SGB) → MS4 → MS5 → MS6 → MS7.
 
 ---
 
@@ -147,17 +147,17 @@ TOC-Quelle: [`gii-toc.xml`](https://www.gesetze-im-internet.de/gii-toc.xml) (Pro
 
 ---
 
-## MS2a — Whitelist MiLoG 🟡
+## MS2a — Whitelist MiLoG 🟡 ✅ 2026-12-03
 
 | Teil | Inhalt | Status |
 |------|--------|--------|
-| **MS2a1** | `KichelGiiImporter::WHITELIST` + `MiLoG`/`milog` | [ ] |
-| **MS2a2** | CLI `--laws=MiLoG` löst TOC + Download (oder Dry-Run in Abnahme) | [ ] |
-| **MS2a3** | Bestehende GII-Selftests bleiben grün; Pilot-Default `PILOT_LAWS` **unverändert** (AO/UStG/EStG) — MiLoG nur explizit | [ ] |
+| **MS2a1** | `KichelGiiImporter::WHITELIST` + `MiLoG`/`milog` + Needle MS1 | [x] |
+| **MS2a2** | CLI `--laws=MiLoG` löst TOC (Dry-Run Selftest + Alias `milog`→`MiLoG`) | [x] |
+| **MS2a3** | GII-Selftests grün; `PILOT_LAWS` unverändert (AO/UStG/EStG) — MiLoG nur explizit | [x] |
 
 **Nicht in MS2a:** MiLoV, SGB, Kurztexte, Dev-Vollimport (→ MS2b/c/d, MS6).
 
-**Abnahme:** Selftest oder gezielter Import-Lauf offline/Fixture; Chunk `type=statute`, ref `gii:milog:…`.
+**Abnahme:** Offline-Fixture `tests/fixtures/kichel/gii-milog-mini.xml` → Chunk `type=statute`, ref `gii:milog:…`; TOC-Dry-Run `--laws=MiLoG`.
 
 **Nächste:** **MS2b**.
 
@@ -283,7 +283,7 @@ Protokoll: gemeinsame Seite `kichel-protokoll` (wie Widget).
 
 ```text
 KR9 ✅ · KL0–5 ✅ · KH0–3 ✅
-  → MS0 ✅ → MS1 ✅ → MS2a → MS2b → MS3…
+  → MS0 ✅ → MS1 ✅ → MS2a ✅ → MS2b → MS3…
        → MS2c → MS2d
        → MS4 → MS5 → MS6 → MS7
 ```
@@ -298,3 +298,4 @@ SKP/OpenHands bleibt getrennt. Ollama/Proxy (SKC) weiter Voraussetzung für Form
 |-------|--------|
 | 2026-12-03 | **MS0 ✅** Erstfassung: MiLoG + MiLoV5 + SGB IV/V · Mini-IDs MS1–MS7 · Tarife/KT/KP außen vor |
 | 2026-12-03 | **MS1 ✅ (MS1a)** TOC-Probe: Slugs `milog`/`milov5`/`sgb_4`/`sgb_5` · Needles fest · nur aktuelle MiLoV · keine Tarife/%/BSG · kein Code |
+| 2026-12-03 | **MS2a ✅** Whitelist `MiLoG`/`milog` · Alias `canonicalizeLawAbbr` · TOC-/XML-Fixtures · Selftest `gii:milog:` · Pilot unverändert |
