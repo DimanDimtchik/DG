@@ -157,7 +157,11 @@ Abgehakt und zerlegt in [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) (
 - [x] Freigabe optional `ldap_only` (LP8a — Hybrid grün + Break-Glass dokumentiert)
 - [x] `ldap_only` Smoke Probe (LP8b 2026-12-03 — LDAP-Login OK; lokaler Break-Glass blockiert)
 - [x] Rollback `ldap_only` → hybrid in UI (LP8c 2026-12-03 — Break-Glass wieder OK)
-- [ ] Dokumentation in `docs/TODOS.md` aktualisieren (LP10)
+
+**LP10a (2026-12-03):** Technische Go-Live-Haken (LP3–LP8) in dieser Checkliste abgehakt. Doc-Closeout getrennt:
+
+- [ ] `docs/TODOS.md` + IQ-STROM §C2 Haken (LP10b)
+- [ ] Welche Instanzen hybrid/`ldap_only` — nur Ops-Doc (LP10c)
 
 ---
 
