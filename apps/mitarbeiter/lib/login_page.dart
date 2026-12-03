@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'api_client.dart';
-import 'main.dart' show ShellPage;
+import 'shell_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key, required this.baseUrl});
