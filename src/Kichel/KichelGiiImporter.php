@@ -2,10 +2,15 @@
 declare(strict_types=1);
 
 /**
- * KL1 / MS2a — GII-Import Whitelist: TOC → xml.zip → §-Chunks → storage/kichel/gii/.
+ * KL1 / MS2a–b — GII-Import Whitelist: TOC → xml.zip → §-Chunks → storage/kichel/gii/.
  *
  * Kein Massenimport. Abruf nur für fest verdrahtete Slugs
- * (AO/UStG/EStG/+HGB; MS2a: MiLoG). Default-CLI bleibt Pilot ohne MiLoG/HGB.
+ * (AO/UStG/EStG/+HGB; MS2a: MiLoG; MS2b: aktuelle MiLoV).
+ * Default-CLI bleibt Pilot ohne HGB/MiLoG/MiLoV.
+ *
+ * MiLoV-Re-Point (MS1/MS2b): Bei neuer Anpassungs-VO Key+Slug tauschen
+ * (z. B. MiLoV5/milov5 → MiLoV6/milov6), Vorgänger aus der Whitelist nehmen —
+ * nur die aktuelle Betrags-VO indexieren. Needle „Anpassung der Höhe des Mindestlohns“ bleibt.
  */
 final class KichelGiiImporter
 {
@@ -19,9 +24,11 @@ final class KichelGiiImporter
         'HGB' => ['slug' => 'hgb', 'title_needle' => 'Handelsgesetzbuch'],
         // MS2a — Needles laut docs/KICHEL-MILOG-SGB-PLAN.md MS1
         'MiLoG' => ['slug' => 'milog', 'title_needle' => 'allgemeinen Mindestlohns'],
+        // MS2b — aktuelle Betrags-VO only (bei MiLoV6: Key+Slug hier tauschen, MiLoV5 entfernen)
+        'MiLoV5' => ['slug' => 'milov5', 'title_needle' => 'Anpassung der Höhe des Mindestlohns'],
     ];
 
-    /** Pilot ohne HGB/MiLoG (Default-CLI). MiLoG nur mit --laws=MiLoG. */
+    /** Pilot ohne HGB/MiLoG/MiLoV (Default-CLI). MiLo* nur explizit per --laws=. */
     public const PILOT_LAWS = ['AO', 'UStG', 'EStG'];
 
     public static function baseDir(): string
@@ -125,7 +132,7 @@ final class KichelGiiImporter
     }
 
     /**
-     * CLI/Whitelist-Keys: strtoupper allein macht UStG→USTG, MiLoG→MILOG.
+     * CLI/Whitelist-Keys: strtoupper allein macht UStG→USTG, MiLoG→MILOG, MiLoV5→MILOV5.
      */
     public static function canonicalizeLawAbbr(string $raw): string
     {
@@ -134,6 +141,7 @@ final class KichelGiiImporter
             'USTG' => 'UStG',
             'ESTG' => 'EStG',
             'MILOG' => 'MiLoG',
+            'MILOV5' => 'MiLoV5',
             default => $abbr,
         };
     }

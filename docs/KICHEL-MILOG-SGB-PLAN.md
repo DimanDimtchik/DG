@@ -76,7 +76,7 @@ Nach **KL0–5** (AO/UStG/EStG/HGB + BFH-Pilot) fehlen Mindestlohn- und Sozialve
 | **MS0** | Plan + TODOS-Haken (diese Datei) | 🟢 | [x] 2026-12-03 |
 | **MS1** | Quellenentscheid: Slugs, MiLoV-Wechsel, Abgrenzung Beitragssätze/Tarife | 🟢 | [x] 2026-12-03 (**MS1a**) |
 | **MS2a** | Whitelist + Import-Pfad **MiLoG** (`milog`) | 🟡 | [x] 2026-12-03 |
-| **MS2b** | Whitelist + Import **MiLoV** (aktuell `milov5`) + Hinweis Re-Point | 🟡 | [ ] |
+| **MS2b** | Whitelist + Import **MiLoV** (aktuell `milov5`) + Hinweis Re-Point | 🟡 | [x] 2026-12-03 |
 | **MS2c** | Whitelist + Import **SGB IV** (`sgb_4`) | 🟡 | [ ] |
 | **MS2d** | Whitelist + Import **SGB V** (`sgb_5`) — eigener Schritt (Volumen) | 🟡 | [ ] |
 | **MS3** | Offline-Fixtures + Selftests (Parser/Index/Retriever) | 🟡 | [ ] |
@@ -85,7 +85,7 @@ Nach **KL0–5** (AO/UStG/EStG/HGB + BFH-Pilot) fehlen Mindestlohn- und Sozialve
 | **MS6** | Dev-Import `ganz-om.de` + Super-Kichel-/Protokoll-Smoke | 🔴 | [ ] |
 | **MS7** | Abnahme / Docs-Haken (RAG-Training-Plan + TODOS) | 🟢 | [ ] |
 
-**Empfohlene Reihenfolge:** MS0 ✅ → MS1 ✅ → MS2a ✅ → MS2b → MS3 (MiLo-Teil) → MS2c → MS2d → MS3 (SGB) → MS4 → MS5 → MS6 → MS7.
+**Empfohlene Reihenfolge:** MS0 ✅ → MS1 ✅ → MS2a ✅ → MS2b ✅ → MS3 (MiLo-Teil) → MS2c → MS2d → MS3 (SGB) → MS4 → MS5 → MS6 → MS7.
 
 ---
 
@@ -163,15 +163,15 @@ TOC-Quelle: [`gii-toc.xml`](https://www.gesetze-im-internet.de/gii-toc.xml) (Pro
 
 ---
 
-## MS2b — Whitelist aktuelle MiLoV 🟡
+## MS2b — Whitelist aktuelle MiLoV 🟡 ✅ 2026-12-03
 
 | Teil | Inhalt | Status |
 |------|--------|--------|
-| **MS2b1** | Whitelist-Eintrag aktuelle VO (Stand Plan: `MiLoV5` / `milov5`) | [ ] |
-| **MS2b2** | Kommentar/Doc im Importer: bei neuer VO Key+Slug tauschen | [ ] |
-| **MS2b3** | Suche „Mindestlohn Euro“ / „Höhe Mindestlohn“ trifft MiLoV-Chunk (Index-Selftest) | [ ] |
+| **MS2b1** | Whitelist-Eintrag aktuelle VO (`MiLoV5` / `milov5`, Needle MS1) | [x] |
+| **MS2b2** | Kommentar/Doc im Importer: bei neuer VO Key+Slug tauschen | [x] |
+| **MS2b3** | Suche „Mindestlohn Euro“ / „Höhe Mindestlohn“ trifft MiLoV-Chunk (Index-Selftest) | [x] |
 
-**Abnahme:** Top-Treffer nennt Betrag/§ aus VO-Fakt — nicht aus Modellgedächtnis ohne Fact.
+**Abnahme:** Top-Treffer `gii:milov5:…` mit Betrag (`13,90`/`14,60` Euro) aus Fixture-Fact — offline in `kichel-statute-index-selftest`.
 
 **Nächste:** **MS3** (MiLo-Fixtures) oder parallel **MS2c**.
 
@@ -283,7 +283,7 @@ Protokoll: gemeinsame Seite `kichel-protokoll` (wie Widget).
 
 ```text
 KR9 ✅ · KL0–5 ✅ · KH0–3 ✅
-  → MS0 ✅ → MS1 ✅ → MS2a ✅ → MS2b → MS3…
+  → MS0 ✅ → MS1 ✅ → MS2a ✅ → MS2b ✅ → MS3…
        → MS2c → MS2d
        → MS4 → MS5 → MS6 → MS7
 ```
@@ -299,3 +299,4 @@ SKP/OpenHands bleibt getrennt. Ollama/Proxy (SKC) weiter Voraussetzung für Form
 | 2026-12-03 | **MS0 ✅** Erstfassung: MiLoG + MiLoV5 + SGB IV/V · Mini-IDs MS1–MS7 · Tarife/KT/KP außen vor |
 | 2026-12-03 | **MS1 ✅ (MS1a)** TOC-Probe: Slugs `milog`/`milov5`/`sgb_4`/`sgb_5` · Needles fest · nur aktuelle MiLoV · keine Tarife/%/BSG · kein Code |
 | 2026-12-03 | **MS2a ✅** Whitelist `MiLoG`/`milog` · Alias `canonicalizeLawAbbr` · TOC-/XML-Fixtures · Selftest `gii:milog:` · Pilot unverändert |
+| 2026-12-03 | **MS2b ✅** Whitelist `MiLoV5`/`milov5` · Re-Point-Kommentar · Fixture Betrag · Index-Suche „Mindestlohn Euro“/`Höhe Mindestlohn` → `gii:milov5:` |

@@ -15,6 +15,7 @@ $fixDir = DG_ROOT . '/tests/fixtures/kichel';
 $tocMini = $fixDir . '/gii-toc-mini.xml';
 $xmlMini = $fixDir . '/gii-ustg-mini.xml';
 $xmlMilog = $fixDir . '/gii-milog-mini.xml';
+$xmlMilov5 = $fixDir . '/gii-milov5-mini.xml';
 
 function kl1_assert(bool $ok, string $label, mixed $detail = null): void
 {
@@ -31,6 +32,7 @@ function kl1_assert(bool $ok, string $label, mixed $detail = null): void
 kl1_assert(is_readable($tocMini), 'fixture toc readable', $tocMini);
 kl1_assert(is_readable($xmlMini), 'fixture xml readable', $xmlMini);
 kl1_assert(is_readable($xmlMilog), 'fixture milog xml readable', $xmlMilog);
+kl1_assert(is_readable($xmlMilov5), 'fixture milov5 xml readable', $xmlMilov5);
 
 // KL1a — Whitelist / TOC
 $resolved = KichelGiiImporter::resolveFromTocFile($tocMini, ['AO', 'UStG', 'EStG']);
@@ -54,6 +56,18 @@ kl1_assert(str_contains((string) ($withMilog[0]['link'] ?? ''), '/milog/xml.zip'
 $dryMilog = KichelGiiImporter::run(['MiLoG'], $tocMini, false);
 kl1_assert(($dryMilog['resolved'][0]['abbr'] ?? '') === 'MiLoG', 'dry-run MiLoG resolve');
 kl1_assert(!empty($dryMilog['results'][0]['skipped_download']), 'dry-run MiLoG skips download');
+
+// MS2b — aktuelle MiLoV5 Whitelist + Alias; Pilot weiterhin ohne MiLo*
+kl1_assert(KichelGiiImporter::canonicalizeLawAbbr('milov5') === 'MiLoV5', 'alias milov5→MiLoV5');
+kl1_assert(KichelGiiImporter::normalizeLawList(['MiLoV5']) === ['MiLoV5'], 'normalize MiLoV5');
+kl1_assert(!in_array('MiLoV5', KichelGiiImporter::PILOT_LAWS, true), 'MiLoV5 not in pilot');
+$withMilov = KichelGiiImporter::resolveFromTocFile($tocMini, ['MiLoV5']);
+kl1_assert(($withMilov[0]['slug'] ?? '') === 'milov5', 'MiLoV5 slug milov5');
+kl1_assert(str_contains((string) ($withMilov[0]['title'] ?? ''), 'Anpassung der Höhe des Mindestlohns'), 'MiLoV5 title needle');
+kl1_assert(str_contains((string) ($withMilov[0]['link'] ?? ''), '/milov5/xml.zip'), 'MiLoV5 link');
+$dryMilov = KichelGiiImporter::run(['MiLoV5'], $tocMini, false);
+kl1_assert(($dryMilov['resolved'][0]['abbr'] ?? '') === 'MiLoV5', 'dry-run MiLoV5 resolve');
+kl1_assert(!empty($dryMilov['results'][0]['skipped_download']), 'dry-run MiLoV5 skips download');
 
 $threw = false;
 try {
@@ -138,9 +152,27 @@ kl1_assert(($milogOne['type'] ?? '') === KichelRagFact::TYPE_STATUTE, 'MiLoG typ
 kl1_assert(($milogOne['source_label'] ?? '') === 'GII MiLoG', 'MiLoG source_label');
 kl1_assert(str_contains(mb_strtolower((string) ($milogOne['body'] ?? ''), 'UTF-8'), 'mindestlohn'), 'MiLoG §1 body');
 
+// MS2b — Offline-Parse MiLoV5 → Betrag in statute-Fact
+$milovChunks = KichelGiiImporter::importLawFromXmlFile($xmlMilov5, 'MiLoV5', 'milov5', $fetched);
+kl1_assert($milovChunks !== [], 'milov5 chunks non-empty', count($milovChunks));
+$milovRefs = array_column($milovChunks, 'source_ref');
+$hasMilovRef = (bool) array_filter($milovRefs, static fn ($r) => str_starts_with((string) $r, 'gii:milov5:'));
+kl1_assert($hasMilovRef, 'milov5 source_ref gii:milov5:…', $milovRefs);
+$milovOne = null;
+foreach ($milovChunks as $c) {
+    if (($c['enbez'] ?? '') === '§ 1') {
+        $milovOne = $c;
+        break;
+    }
+}
+kl1_assert($milovOne !== null, 'MiLoV5 § 1 chunk exists');
+kl1_assert(($milovOne['type'] ?? '') === KichelRagFact::TYPE_STATUTE, 'MiLoV5 type statute');
+kl1_assert(str_contains((string) ($milovOne['body'] ?? ''), '13,90'), 'MiLoV5 Betrag 13,90 in body');
+kl1_assert(str_contains((string) ($milovOne['body'] ?? ''), 'Euro'), 'MiLoV5 Euro in body');
+
 if ($failed > 0) {
     echo "FAILED: {$failed}\n";
     exit(1);
 }
-echo "OK KL1+MS2a selftest\n";
+echo "OK KL1+MS2a+MS2b selftest\n";
 exit(0);

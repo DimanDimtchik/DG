@@ -12,6 +12,7 @@ require_once DG_ROOT . '/src/autoload.php';
 
 $failed = 0;
 $xmlMini = DG_ROOT . '/tests/fixtures/kichel/gii-ustg-mini.xml';
+$xmlMilov5 = DG_ROOT . '/tests/fixtures/kichel/gii-milov5-mini.xml';
 $workDir = sys_get_temp_dir() . '/kichel-kl2-' . bin2hex(random_bytes(4));
 
 function kl2_assert(bool $ok, string $label, mixed $detail = null): void
@@ -91,6 +92,40 @@ try {
     KichelStatuteIndex::reset();
     $deduped = KichelStatuteIndex::loadFromDir($workDir);
     kl2_assert(count($deduped) === count($chunks), 'dedupe source_ref', count($deduped));
+
+    // MS2b — MiLoV5 Index: „Mindestlohn Euro“ / „Höhe Mindestlohn“ → Betrags-Fact
+    $milovChunks = KichelGiiXmlParser::parseFile($xmlMilov5, 'MiLoV5', 'milov5', '2026-12-03T12:00:00+00:00');
+    $milovJsonl = $workDir . '/milov5.jsonl';
+    $fhM = fopen($milovJsonl, 'wb');
+    if ($fhM === false) {
+        throw new RuntimeException('milov5 jsonl open');
+    }
+    foreach ($milovChunks as $c) {
+        fwrite($fhM, json_encode($c, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n");
+    }
+    fclose($fhM);
+    file_put_contents($workDir . '/milov5.manifest.json', json_encode([
+        'law' => 'MiLoV5',
+        'chunk_count' => count($milovChunks),
+        'source' => 'fixture',
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+
+    KichelStatuteIndex::reset();
+    $withMilov = KichelStatuteIndex::loadFromDir($workDir);
+    kl2_assert(count($withMilov) === count($chunks) + count($milovChunks), 'load UStG+MiLoV5', count($withMilov));
+
+    $hitsEuro = KichelStatuteIndex::searchQuery('Mindestlohn Euro', 5, $workDir);
+    kl2_assert($hitsEuro !== [], 'search Mindestlohn Euro hits');
+    $topEuroBody = (string) ($hitsEuro[0]['chunk']['body'] ?? '');
+    $topEuroRef = (string) ($hitsEuro[0]['chunk']['source_ref'] ?? '');
+    kl2_assert(str_starts_with($topEuroRef, 'gii:milov5:'), 'top Mindestlohn Euro → milov5', $topEuroRef);
+    kl2_assert(str_contains($topEuroBody, '13,90') || str_contains($topEuroBody, '14,60'), 'top hit has Betrag', $topEuroBody);
+
+    $hitsHoehe = KichelStatuteIndex::searchQuery('Höhe Mindestlohn', 5, $workDir);
+    kl2_assert($hitsHoehe !== [], 'search Höhe Mindestlohn hits');
+    $topHoeheRef = (string) ($hitsHoehe[0]['chunk']['source_ref'] ?? '');
+    kl2_assert(str_starts_with($topHoeheRef, 'gii:milov5:'), 'top Höhe Mindestlohn → milov5', $topHoeheRef);
+    kl2_assert(str_contains((string) ($hitsHoehe[0]['chunk']['body'] ?? ''), 'Euro'), 'Höhe hit has Euro');
 
     KichelStatuteIndex::reset();
 } finally {
