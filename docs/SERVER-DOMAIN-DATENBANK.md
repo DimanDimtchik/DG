@@ -59,3 +59,22 @@ Instanzen: **gleicher Code** · **eigene DB** · **eigene Instanz-Dateien** (`co
 - **DB:** KAS-DB über Secrets `IQ_CRM_DB_*` → `config/database.local.php` nur auf dem Server (nicht Git). Stand PA4a 2026-11-08: Code ✅ · local.php ✅ · Schema ✅ · Install-Lock ✅  
 - **TLS (PA4h 2026-11-08):** DNS A → All-Inkl · Let's Encrypt für `office.iqstrom.com` + `www.office.iqstrom.com` (gültig bis 2027-01-30) · HTTPS `/login` 200 + HSTS · `home_url` https · HTTP ohne Force-Redirect (wie andere CRM-Hosts)  
 - ToDo: [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) A4  
+
+---
+
+## LDAP Auth-Modus je Instanz (Ops, LP10c)
+
+> Stand **2026-12-03** · Nachweis ohne Secrets · Fach: [`LDAP-INTEGRATION.md`](LDAP-INTEGRATION.md) · Plan: [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md)  
+> Modus = CRM-Einstellung (`local` / `hybrid` / `ldap_only`). LDAP wirkt nur mit `ldap.local.php` `enabled=true` + erreichbarem Verzeichnis.
+
+| Host / Instanz-Pfad | Server | CRM-Modus | `ldap.local.php` | Readiness | Hinweis |
+|---------------------|--------|-----------|------------------|-----------|---------|
+| `crm-gex.ganz-soft.de` → `instances/ganz-om.de` | GEX45-1 | **hybrid** | vorhanden, `enabled=yes`, Host `127.0.0.1` | **BEREIT** | Phase-2-Probe; nach LP8c wieder hybrid (kein Produktiv-`ldap_only`) |
+| `dg.ganz-soft.de` | All-Inkl w0217246 | **local** | fehlt | noch nicht bereit | Code-Kern |
+| `ganz-om.de` | All-Inkl w0217246 | **local** | fehlt | noch nicht bereit | Dev (KAS) |
+| `dg.ganz-om.de` | All-Inkl w0217246 | **local** | fehlt | noch nicht bereit | |
+| `ganz-soft.de` | All-Inkl w0217246 | **local** | fehlt | noch nicht bereit | |
+| `kontur-cosmetics.de` | All-Inkl w0217246 | **local** | fehlt | noch nicht bereit | Kundeninstanz |
+| `office.iqstrom.com` | All-Inkl w01f1176 | **local** (Default) | fehlt | CLI-Readiness nicht gelaufen (PHP-CLI 7.4 vs. App ≥8.1) | Kein LDAP aktiv |
+
+**Keine Instanz auf `ldap_only` (2026-12-03).** Produktiv-`ldap_only` nur nach erneuter Freigabe (LP8a-Regel). 

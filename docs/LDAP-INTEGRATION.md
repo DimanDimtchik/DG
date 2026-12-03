@@ -39,7 +39,8 @@ Zentraler Benutzerstamm (LDAP/OpenLDAP oder FreeIPA). Das CRM meldet Nutzer am V
 
 - Root-Server **GEX45-1**, Ubuntu 26.04 LTS, HEL1 — siehe [`SERVER-MIGRATION.md`](SERVER-MIGRATION.md) / [`PHASE-B-REST-PLAN.md`](PHASE-B-REST-PLAN.md).
 - CRM-Probe: `https://crm-gex.ganz-soft.de/login` (PB2 ✅). DNS-Cutover Produktivdomains = **PB4** (kein LDAP-Blocker für Probe).
-- Phase 2: **php-ldap ✅** (LP3a) · **OpenLDAP ✅** (LP3b STARTTLS) · **Readiness ✅** (LP3c: Extension OK, `ldap.local.php` fehlt, Modus local) · FreeIPA-Server auf Ubuntu 26.04/GEX45 nicht in apt → weiter LP4 → [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md).
+- Phase 2: **php-ldap ✅** (LP3a) · **OpenLDAP ✅** (LP3b STARTTLS) · **Readiness ✅** · Probe-Modus **hybrid** (LP8c/LP10c). FreeIPA-Server auf Ubuntu 26.04/GEX45 nicht in apt.
+- **Instanz-Modi (Ops):** [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md) § LDAP Auth-Modus (LP10c).
 
 ### All-Inkl Kasserver (Alt / parallel)
 
@@ -157,7 +158,11 @@ Abgehakt und zerlegt in [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) (
 - [x] Freigabe optional `ldap_only` (LP8a — Hybrid grün + Break-Glass dokumentiert)
 - [x] `ldap_only` Smoke Probe (LP8b 2026-12-03 — LDAP-Login OK; lokaler Break-Glass blockiert)
 - [x] Rollback `ldap_only` → hybrid in UI (LP8c 2026-12-03 — Break-Glass wieder OK)
-- [ ] Dokumentation in `docs/TODOS.md` aktualisieren (LP10)
+
+**LP10a (2026-12-03):** Technische Go-Live-Haken (LP3–LP8) in dieser Checkliste abgehakt. Doc-Closeout getrennt:
+
+- [x] `docs/TODOS.md` + IQ-STROM §C2 Haken (LP10b 2026-12-03)
+- [x] Welche Instanzen hybrid/`ldap_only` — nur Ops-Doc (LP10c 2026-12-03 → [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md) § LDAP Auth-Modus)
 
 ---
 
