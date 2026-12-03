@@ -770,7 +770,9 @@ KR0 ✅
 
 ## 12. Nächster konkreter Schritt
 
-**KH0–3 ✅** · **KI0 ✅** (Intent-LLM vorerst nein, KI1–3 geparkt). Nächste optional **KU** oder Roadmap außerhalb.  
+**KH0–3 ✅** · **KI0 ✅** (Intent-LLM vorerst nein, KI1–3 geparkt).  
+Korpus-Erweiterung **MiLoG / MiLoV / SGB IV–V:** tokenarm [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md) (**MS0 ✅**, MS1+ nach Auftrag).  
+Nächste optional **KU** oder Roadmap außerhalb.  
 **Kein** KT/KP ohne neues Gate · **kein** KI1 ohne Freigabe §5.1.
 
 ---
@@ -801,3 +803,4 @@ KR0 ✅
 | 2026-11-27 | **KH2 ✅** Rollenfilter API · `KichelRoleView` · Selftest |
 | 2026-11-27 | **KH3 ✅** GoBD-Ton Guard · Ollama-Verbot Buchungsrat · Selftest |
 | 2026-11-27 | **KI0 ✅** Intent-LLM vorerst nein · KI1–3 geparkt · Öffnungs-Kriterien |
+| 2026-12-03 | Verweis **MS0** MiLoG/SGB-Erweiterung → [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md) |
