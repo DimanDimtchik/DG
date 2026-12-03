@@ -79,7 +79,7 @@ Nach **KL0–5** (AO/UStG/EStG/HGB + BFH-Pilot) fehlen Mindestlohn- und Sozialve
 | **MS2b** | Whitelist + Import **MiLoV** (aktuell `milov5`) + Hinweis Re-Point | 🟡 | [x] 2026-12-03 |
 | **MS2c** | Whitelist + Import **SGB IV** (`sgb_4`) | 🟡 | [x] 2026-12-03 |
 | **MS2d** | Whitelist + Import **SGB V** (`sgb_5`) — eigener Schritt (Volumen) | 🟡 | [x] 2026-12-03 |
-| **MS3** | Offline-Fixtures + Selftests (Parser/Index/Retriever) | 🟡 | [ ] |
+| **MS3** | Offline-Fixtures + Selftests (Parser/Index/Retriever) | 🟡 | [~] **MS3a ✅** · MS3b–c offen |
 | **MS4** | Kurztexte Orientierung (CRM-Pfade Lohn/HR; **keine** %-Hardcodes) | 🟡 | [ ] |
 | **MS5** | KL4-Updater: neue Abkürzungen im Snapshot/Diff | 🟡 | [ ] |
 | **MS6** | Dev-Import `ganz-om.de` + Super-Kichel-/Protokoll-Smoke | 🔴 | [ ] |
@@ -213,13 +213,31 @@ TOC-Quelle: [`gii-toc.xml`](https://www.gesetze-im-internet.de/gii-toc.xml) (Pro
 
 | Teil | Inhalt | Status |
 |------|--------|--------|
-| **MS3a** | Mini-Fixtures XML (MiLoG-§1 und/oder MiLoV-§1; optional SGB-IV-Schnipsel) unter `tests/fixtures/kichel/` | [ ] |
+| **MS3a** | Mini-Fixtures XML (MiLoG-§1 und/oder MiLoV-§1; optional SGB-IV-Schnipsel) unter `tests/fixtures/kichel/` | [x] 2026-12-03 |
 | **MS3b** | `kichel-gii-import-selftest` / statute-index / retriever erweitern oder eigene `bin/kichel-milog-sgb-selftest.php` | [ ] |
 | **MS3c** | Suite-Haken (`kichel-rag-suite-selftest`) — nur wenn Suite-Konvention das verlangt | [ ] |
 
-**Abnahme:** offline grün, kein Netz.
+### MS3a — Mini-Fixtures ✅ 2026-12-03
 
-**Nächste:** **MS4**.
+XML unter `tests/fixtures/kichel/` (mit MS2a–d gelandet; hier formal als MS3a abgenommen). Offline-Parse/`gii-import-selftest` + Index-Selftest grün, kein Netz.
+
+| Datei | Normen (Fixture) | Zweck |
+|-------|------------------|--------|
+| `gii-milog-mini.xml` | § 1 Mindestlohn, § 3 Unabdingbarkeit | Parser → `gii:milog:…` |
+| `gii-milov5-mini.xml` | § 1 Höhe (`13,90`/`14,60` Euro), § 2 Inkrafttreten | Betrags-Fact → `gii:milov5:…` |
+| `gii-sgb4-mini.xml` | § 21 Bemessung, § 28a Meldepflicht | SGB-IV-Schnipsel → `gii:sgb4:…` |
+| `gii-sgb5-mini.xml` | § 4 Krankenkassen, § 5 Versicherungspflicht | SGB-V-Schnipsel → `gii:sgb5:…` |
+| `gii-toc-mini.xml` | TOC-Zeilen MiLoG/MiLoV5/SGB4/SGB5 | Dry-Run-Auflösung |
+
+**Nicht in MS3a:** Selftest-Erweiterung / Suite-Haken (→ MS3b/c) · Kurztexte · Dev-Import.
+
+**Abnahme MS3a:** Dateien lesbar; MiLoG-§1 und MiLoV-§1 vorhanden; optional SGB-IV (+ SGB-V) vorhanden; Selftests offline grün.
+
+**Nächste:** **MS3b**.
+
+**Abnahme MS3 (gesamt):** offline grün, kein Netz — nach MS3b(/c).
+
+**Nächste nach MS3:** **MS4**.
 
 ---
 
@@ -308,3 +326,4 @@ SKP/OpenHands bleibt getrennt. Ollama/Proxy (SKC) weiter Voraussetzung für Form
 | 2026-12-03 | **MS2b ✅** Whitelist `MiLoV5`/`milov5` · Re-Point-Kommentar · Fixture Betrag · Index-Suche „Mindestlohn Euro“/`Höhe Mindestlohn` → `gii:milov5:` |
 | 2026-12-03 | **MS2c ✅** Whitelist `SGB4`/`sgb_4` · Volumennotiz · Fixture Meldepflicht/Beitragsmaßstab · Index → `gii:sgb4:` |
 | 2026-12-03 | **MS2d ✅** Whitelist `SGB5`/`sgb_5` · Host-Fallback-Hinweis · Fixture Krankenkasse/Versicherungspflicht · Index → `gii:sgb5:` |
+| 2026-12-03 | **MS3a ✅** Fixture-Inventar MiLoG/MiLoV5/SGB4/SGB5 unter `tests/fixtures/kichel/` abgenommen (XML mit MS2a–d); Selftests offline grün; MS3b–c offen |
