@@ -87,7 +87,7 @@ Stand: **2026-12-03** · Branch-Empfehlung: `DG/mobile-ma-…`
 | **MF2** | Auth-Härte (401, Refresh, Fehlermeldungen) | [x] MF2a–c ✅ |
 | **MF3** | Screen-Politur (Stempel → Profil) | [x] MF3a–e ✅ |
 | **MF4** | Staff-Push (API + App, M1d wiederverwenden) | [ ] |
-| **MF5** | Tests / Analyze | [ ] |
+| **MF5** | Tests / Analyze | [x] MF5a–c ✅ |
 | **MF6** | Store-Prep (ohne Secrets) | [ ] |
 | **MF7** | Abschluss Parent-Haken | [ ] |
 
@@ -183,9 +183,9 @@ Voraussetzung: Migration **171**, `MobilePush*` Klassen (M1d ✅).
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| MF5a | Unit-Tests: `normalizeBaseUrl`, Datumshelfer (DE↔API) | 🟡 | [ ] |
-| MF5b | Widget: NavigationBar-Labels Stempel/Konto/… nach Login-Fake oder Shell-pump | 🟡 | [ ] |
-| MF5c | `flutter analyze` + `flutter test` grün dokumentieren | 🟢 | [ ] |
+| MF5a | Unit-Tests: `normalizeBaseUrl`, Datumshelfer (DE↔API) | 🟡 | [x] 2026-12-03 |
+| MF5b | Widget: NavigationBar-Labels Stempel/Konto/… nach Login-Fake oder Shell-pump | 🟡 | [x] 2026-12-03 |
+| MF5c | `flutter analyze` + `flutter test` grün dokumentieren | 🟢 | [x] 2026-12-03: `analyze` No issues · `test` 26/26 |
 
 ---
 
@@ -219,7 +219,7 @@ Voraussetzung: Migration **171**, `MobilePush*` Klassen (M1d ✅).
 6. **MF5** + **MF6** parallel möglich  
 7. **MF7** Abschluss  
 
-**Nächster Code-Chat:** `MF5a` (Unit-Tests normalizeBaseUrl / Datumshelfer).
+**Nächster Code-Chat:** `MF6a` (Android `applicationId`/`namespace` → `de.dgcrm.mitarbeiter`).
 
 ---
 
