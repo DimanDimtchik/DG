@@ -771,7 +771,7 @@ KR0 ✅
 ## 12. Nächster konkreter Schritt
 
 **KH0–3 ✅** · **KI0 ✅** (Intent-LLM vorerst nein, KI1–3 geparkt).  
-Korpus-Erweiterung **MiLoG / MiLoV / SGB IV–V:** tokenarm [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md) (**MS0–MS5 ✅**, MS6+ nach Auftrag).  
+Korpus-Erweiterung **MiLoG / MiLoV / SGB IV–V:** tokenarm [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md) (**MS0–MS6 ✅**, MS7 Closeout nach Auftrag).  
 Nächste optional **KU** oder Roadmap außerhalb.  
 **Kein** KT/KP ohne neues Gate · **kein** KI1 ohne Freigabe §5.1.
 
@@ -805,3 +805,4 @@ Nächste optional **KU** oder Roadmap außerhalb.
 | 2026-11-27 | **KI0 ✅** Intent-LLM vorerst nein · KI1–3 geparkt · Öffnungs-Kriterien |
 | 2026-12-03 | Verweis **MS0** MiLoG/SGB-Erweiterung → [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md) |
 | 2026-12-03 | **MS4a ✅** Lohn-/SV-Kurztexte (`labor-shorttexts.php`) — Stand MS0–MS4 |
+| 2026-12-03 | **MS6a ✅** Dev-Import MiLoG/MiLoV/SGB IV–V auf `ganz-om.de` + Smoke — Stand MS0–MS6 · Closeout MS7 |

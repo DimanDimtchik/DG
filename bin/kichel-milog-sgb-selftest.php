@@ -220,6 +220,25 @@ try {
         'LegalPages ignores Meldepflicht'
     );
 
+    // MS6-Alltagsfrage: Hint mindestlohn → milog/milov5 (ohne Abkürzung in der Query)
+    $packAlltag = KichelRetriever::retrieve($user, 'Wie hoch ist der gesetzliche Mindestlohn?');
+    ms3b_assert(($packAlltag['path'] ?? '') === 'candidates', 'retriever Alltag path candidates', $packAlltag['path'] ?? null);
+    $statuteAlltag = null;
+    foreach ($packAlltag['facts'] ?? [] as $f) {
+        if (($f['type'] ?? '') !== KichelRagFact::TYPE_STATUTE) {
+            continue;
+        }
+        $ref = (string) ($f['source_ref'] ?? '');
+        if (str_starts_with($ref, 'gii:milov5:') || str_starts_with($ref, 'gii:milog:')) {
+            $statuteAlltag = $f;
+            break;
+        }
+    }
+    ms3b_assert($statuteAlltag !== null, 'retriever Alltag milov5 oder milog', array_map(
+        static fn (array $f): string => (string) (($f['type'] ?? '') . ':' . ($f['source_ref'] ?? '')),
+        $packAlltag['facts'] ?? []
+    ));
+
     // Betragsfrage: genug Tokens für Score ≥ STATUTE_MIN_SCORE; MiLoV und/oder MiLoG
     $packBetrag = KichelRetriever::retrieve($user, 'gesetzlicher Mindestlohn Euro brutto Zeitstunde 2026');
     ms3b_assert(($packBetrag['path'] ?? '') === 'candidates', 'retriever Betrag path candidates', $packBetrag['path'] ?? null);
