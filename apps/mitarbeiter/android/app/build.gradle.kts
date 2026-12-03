@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.dg_mitarbeiter"
+    namespace = "de.dgcrm.mitarbeiter"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -15,8 +15,8 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.dg_mitarbeiter"
+        // Produktneutrale ID (kein com.example.*, kein Kundenfirma-Package).
+        applicationId = "de.dgcrm.mitarbeiter"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -31,8 +31,8 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+            // Release-Upload-Key nur lokal (key.properties) — Checkliste: ../../STORE-PREP.md (MF6b).
+            // Debug-Keys, damit `flutter run --release` ohne Keystore weiter geht.
             signingConfig = signingConfigs.getByName("debug")
         }
     }
