@@ -184,7 +184,7 @@ Voraussetzung: Migration **171**, `MobilePush*` Klassen (M1d ✅).
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | MF5a | Unit-Tests: `normalizeBaseUrl`, Datumshelfer (DE↔API) | 🟡 | [x] 2026-12-03 |
-| MF5b | Widget: NavigationBar-Labels Stempel/Konto/… nach Login-Fake oder Shell-pump | 🟡 | [ ] |
+| MF5b | Widget: NavigationBar-Labels Stempel/Konto/… nach Login-Fake oder Shell-pump | 🟡 | [x] 2026-12-03 |
 | MF5c | `flutter analyze` + `flutter test` grün dokumentieren | 🟢 | [ ] |
 
 ---
@@ -219,7 +219,7 @@ Voraussetzung: Migration **171**, `MobilePush*` Klassen (M1d ✅).
 6. **MF5** + **MF6** parallel möglich  
 7. **MF7** Abschluss  
 
-**Nächster Code-Chat:** `MF5b` (Widget NavigationBar-Labels nach Login-Fake/Shell-pump).
+**Nächster Code-Chat:** `MF5c` (`flutter analyze` + `flutter test` grün dokumentieren).
 
 ---
 
