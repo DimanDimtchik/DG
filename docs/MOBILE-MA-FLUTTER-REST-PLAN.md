@@ -166,9 +166,9 @@ Voraussetzung: Migration **171**, `MobilePush*` Klassen (M1d ✅).
 
 | ID | Aufgabe | Token | Status | Dateien |
 |----|---------|-------|--------|---------|
-| MF4a | API: `POST /api/mobile/staff/push/register` + `unregister` (Spiegel Kunden-API) | 🟡 | [ ] | `MobileStaffApi.php`, Selftest |
-| MF4b | App: nach Login registrieren; Glocke an/aus; Logout unregister (wie Kalender) | 🟡 | [ ] | Shell/Login, Prefs |
-| MF4c | Notifier: Abwesenheit **genehmigt/abgelehnt** (HR im CRM) → Push an Staff-Geräte | 🟡 | [ ] | neuer kleiner Hook neben bestehendem Absence-Save; Endnutzer-Text ohne Plan-Codes |
+| MF4a | API: `POST /api/mobile/staff/push/register` + `unregister` (Spiegel Kunden-API) | 🟡 | [x] 2026-12-03 | `MobileStaffApi.php`, Selftest |
+| MF4b | App: nach Login registrieren; Glocke an/aus; Logout unregister (wie Kalender) | 🟡 | [x] 2026-12-03 | Shell/Login, Prefs, `push_device.dart` |
+| MF4c | Notifier: Abwesenheit **genehmigt/abgelehnt** (HR im CRM) → Push an Staff-Geräte | 🟡 | [x] 2026-12-03 | `MobileStaffPushNotifier`, Absence/Vacation approve/reject + updateByHr |
 | MF4d | Selftest `bin/mobile-push-mf4-selftest.php` (oder Erweiterung M1d-Selftest nur Staff-Zweige) | 🟢 | [ ] | `bin/…` |
 | MF4e | Schicht-Erinnerung / Stempel-Vergessen | — | **nicht** MF4 | später eigener Block |
 
@@ -219,7 +219,7 @@ Voraussetzung: Migration **171**, `MobilePush*` Klassen (M1d ✅).
 6. **MF5** + **MF6** parallel möglich  
 7. **MF7** Abschluss  
 
-**Nächster Code-Chat:** `MF4a` (Staff-Push register/unregister API).
+**Nächster Code-Chat:** `MF4d` (Selftest Staff-Push / MF4-Zweige).
 
 ---
 

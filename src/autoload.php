@@ -396,6 +396,7 @@ spl_autoload_register(static function (string $class): void {
         'MobilePushDeviceRepository' => '/src/Mobile/MobilePushDeviceRepository.php',
         'MobilePushService' => '/src/Mobile/MobilePushService.php',
         'MobilePushNotifier' => '/src/Mobile/MobilePushNotifier.php',
+        'MobileStaffPushNotifier' => '/src/Mobile/MobileStaffPushNotifier.php',
 
         'MobileStaffApi' => '/src/Mobile/MobileStaffApi.php',
         'TimeProvisionService' => '/src/TimeTracking/TimeProvisionService.php',
