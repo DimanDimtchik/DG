@@ -482,6 +482,15 @@ final class TimeAbsenceService
             'decided_by' => $by,
         ]);
 
+        // MF4c: Push nur bei HR-Statuswechsel beantragt → genehmigt/abgelehnt (eigener Kontakt)
+        if ($prevStatus !== $status) {
+            $notifyRow = $row;
+            $notifyRow['type'] = $type;
+            $notifyRow['date_from'] = $dateFrom;
+            $notifyRow['date_to'] = $dateTo;
+            MobileStaffPushNotifier::afterHrDecision($notifyRow, $prevStatus, $status);
+        }
+
         $msg = 'Abwesenheit gespeichert';
         if (TimeAbsenceOverlapService::isInterruptType($type) && $status === 'approved') {
             $carve = TimeAbsenceOverlapService::applyInterrupt($absenceId, $by);
@@ -572,7 +581,9 @@ final class TimeAbsenceService
             self::assertOtCompPossible($contactId, $dateFrom, $dateTo);
         }
 
+        $prevStatus = (string) ($row['status'] ?? 'requested');
         TimeAbsenceRepository::setStatus($absenceId, 'approved', (int) ($user->id ?? 0));
+        MobileStaffPushNotifier::afterHrDecision($row, $prevStatus, 'approved');
 
         $msg = self::typeLabel($type) . ' bestätigt';
         if ($type === 'ot_comp') {
@@ -610,7 +621,9 @@ final class TimeAbsenceService
         if ($reason === '') {
             throw new InvalidArgumentException('Ablehnungsgrund erforderlich.');
         }
+        $prevStatus = (string) ($row['status'] ?? 'requested');
         TimeAbsenceRepository::setStatus($absenceId, 'rejected', (int) ($user->id ?? 0), $reason);
+        MobileStaffPushNotifier::afterHrDecision($row, $prevStatus, 'rejected');
         if (TimeAbsenceOverlapService::isInterruptType((string) ($row['type'] ?? ''))) {
             TimeAbsenceOverlapService::restoreAfterInterruptRemoved(
                 $absenceId,

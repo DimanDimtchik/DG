@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'api_client.dart';
+import 'push_device.dart';
 import 'shell_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -40,16 +41,16 @@ class _LoginPageState extends State<LoginPage> {
         newToken: token,
         expiresAt: data['expires_at']?.toString(),
       );
+      final homeClient = ApiClient(
+        client.baseUrl,
+        token: client.token,
+        tokenExpiresAt: client.tokenExpiresAt,
+      );
+      await registerPushDevice(homeClient);
       if (!mounted) return;
       Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute(
-          builder: (_) => ShellPage(
-            client: ApiClient(
-              client.baseUrl,
-              token: client.token,
-              tokenExpiresAt: client.tokenExpiresAt,
-            ),
-          ),
+          builder: (_) => ShellPage(client: homeClient),
         ),
         (_) => false,
       );

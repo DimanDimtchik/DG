@@ -12,8 +12,33 @@ final class MobileStaffApi
     {
         $auth = MobileAuthService::requireAuth('staff');
         $contactId = (int) $auth['contact_id'];
+        $subjectId = (int) $auth['subject_id'];
         $head = $parts[0] ?? '';
         $sub = $parts[1] ?? '';
+
+        // MF4a — Push-Gerät registrieren / abmelden (Spiegel Kunden-API, app_id=mitarbeiter)
+        if ($head === 'push') {
+            if ($sub === 'register' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+                $body = MobileApi::jsonBody();
+                $result = MobilePushDeviceRepository::upsert(
+                    'staff',
+                    $subjectId > 0 ? $subjectId : $contactId,
+                    $contactId,
+                    (string) ($body['app_id'] ?? 'mitarbeiter'),
+                    (string) ($body['platform'] ?? 'other'),
+                    (string) ($body['token'] ?? $body['device_token'] ?? '')
+                );
+                MobileApi::ok($result);
+            }
+            if ($sub === 'unregister' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+                $body = MobileApi::jsonBody();
+                $tok = trim((string) ($body['token'] ?? $body['device_token'] ?? ''));
+                $sid = $subjectId > 0 ? $subjectId : $contactId;
+                $ok = MobilePushDeviceRepository::disableToken($tok, $sid, 'staff');
+                MobileApi::ok(['unregistered' => $ok]);
+            }
+            MobileApi::fail(404, 'Unbekannter Push-Endpunkt.', 'not_found');
+        }
 
         if ($head === 'profile' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
             MobileApi::ok(self::profile($contactId));

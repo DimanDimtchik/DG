@@ -42,6 +42,16 @@ $ok(str_contains($api, 'push/register') || str_contains($api, "'register'"), 're
 $ok(str_contains($api, 'MobilePushDeviceRepository::upsert'), 'Register upsert');
 $ok(str_contains($api, 'MobilePushDeviceRepository::disableToken'), 'Unregister');
 
+// MF4a — Staff-API Spiegel (register/unregister, subject staff, Default app_id mitarbeiter)
+$staffApi = (string) file_get_contents(DG_ROOT . '/src/Mobile/MobileStaffApi.php');
+$ok(str_contains($staffApi, "\$head === 'push'"), 'Staff-API Push-Zweig');
+$ok(str_contains($staffApi, "'register'"), 'Staff register-Pfad');
+$ok(str_contains($staffApi, "'unregister'"), 'Staff unregister-Pfad');
+$ok(str_contains($staffApi, "MobilePushDeviceRepository::upsert"), 'Staff Register upsert');
+$ok(str_contains($staffApi, "MobilePushDeviceRepository::disableToken"), 'Staff Unregister');
+$ok(str_contains($staffApi, "'staff'"), 'Staff subject_type');
+$ok(str_contains($staffApi, "'mitarbeiter'"), 'Staff Default app_id mitarbeiter');
+
 $mail = (string) file_get_contents(DG_ROOT . '/src/Booking/BookingEmailNotifier.php');
 $ok(str_contains($mail, 'MobilePushNotifier::afterSave'), 'E-Mail-Notifier ruft Push');
 
