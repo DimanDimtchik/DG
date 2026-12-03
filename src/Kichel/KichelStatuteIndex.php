@@ -334,10 +334,27 @@ final class KichelStatuteIndex
             'sgb4' => 'sgb4',
             'sgb5' => 'sgb5',
         ];
+        // MS6: Alltagsfragen ohne Abkürzung (z. B. „gesetzlicher Mindestlohn“)
+        // brauchen Themen→Gesetz-Hints, sonst Score < STATUTE_MIN_SCORE.
+        $multi = [
+            'mindestlohn' => ['milog', 'milov5'],
+            'mindestlohns' => ['milog', 'milov5'],
+            'unterlohn' => ['milog', 'milov5'],
+            'versicherungspflicht' => ['sgb5'],
+            'krankenversicherung' => ['sgb5'],
+            'krankenkasse' => ['sgb5'],
+            'meldepflicht' => ['sgb4'],
+            'einzugsstelle' => ['sgb4'],
+        ];
         $out = [];
         foreach ($tokens as $t) {
             if (isset($map[$t])) {
                 $out[$map[$t]] = $map[$t];
+            }
+            if (isset($multi[$t])) {
+                foreach ($multi[$t] as $law) {
+                    $out[$law] = $law;
+                }
             }
         }
 
@@ -404,7 +421,14 @@ final class KichelStatuteIndex
                 continue;
             }
             // reine Gesetzes-/§-Tokens schon oben gewertet
-            if (in_array($token, ['ustg', 'estg', 'ao', 'hgb', 'umsatzsteuer', 'einkommensteuer', 'abgabenordnung', 'handelsgesetzbuch'], true)) {
+            if (in_array($token, [
+                'ustg', 'estg', 'ao', 'hgb',
+                'umsatzsteuer', 'einkommensteuer', 'abgabenordnung', 'handelsgesetzbuch',
+                'milog', 'milov', 'milov5', 'sgb4', 'sgb5',
+                'mindestlohn', 'mindestlohns', 'unterlohn',
+                'versicherungspflicht', 'krankenversicherung', 'krankenkasse',
+                'meldepflicht', 'einzugsstelle',
+            ], true)) {
                 continue;
             }
             if (preg_match('/^§?\d+[a-z]?$/u', $token)) {

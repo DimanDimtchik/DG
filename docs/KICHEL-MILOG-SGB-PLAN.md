@@ -82,7 +82,7 @@ Nach **KL0–5** (AO/UStG/EStG/HGB + BFH-Pilot) fehlen Mindestlohn- und Sozialve
 | **MS3** | Offline-Fixtures + Selftests (Parser/Index/Retriever) | 🟡 | [x] 2026-12-03 (**MS3a–c**) |
 | **MS4** | Kurztexte Orientierung (CRM-Pfade Lohn/HR; **keine** %-Hardcodes) | 🟡 | [x] 2026-12-03 (**MS4a**) |
 | **MS5** | KL4-Updater: neue Abkürzungen im Snapshot/Diff | 🟡 | [x] 2026-12-03 (**MS5a–b**) |
-| **MS6** | Dev-Import `ganz-om.de` + Super-Kichel-/Protokoll-Smoke | 🔴 | [ ] |
+| **MS6** | Dev-Import `ganz-om.de` + Super-Kichel-/Protokoll-Smoke | 🔴 | [x] 2026-12-03 (**MS6a**) |
 | **MS7** | Abnahme / Docs-Haken (RAG-Training-Plan + TODOS) | 🟢 | [ ] |
 
 **Empfohlene Reihenfolge:** MS0 ✅ → MS1 ✅ → MS2a ✅ → MS2b ✅ → MS3 (MiLo-Teil) → MS2c ✅ → MS2d ✅ → MS3 (SGB) → MS4 → MS5 → MS6 → MS7.
@@ -317,26 +317,46 @@ Suite-Konvention wie KL3c/KL4c/KL5: neuer Offline-Selftest gehört in `bin/kiche
 
 ---
 
-## MS6 — Dev-Import + Smoke 🔴
+## MS6 — Dev-Import + Smoke 🔴 ✅ 2026-12-03 (**MS6a** = gesamtes MS6)
 
 Auf **`ganz-om.de`** (Instanz-Storage, kein Git):
 
 ```bash
 cd /www/htdocs/w0217246/ganz-om.de
 php bin/kichel-gii-import.php --laws=MiLoG,MiLoV5,SGB4,SGB5
-php bin/kichel-gii-update.php --apply --dry-run --laws=MiLoG,MiLoV5,SGB4,SGB5
+# Snapshot: Pilot + MS gemeinsam — Teilmenge --laws= nur MS würde AO/UStG/… als removed speichern
+php bin/kichel-gii-update.php --apply --dry-run --laws=AO,UStG,EStG,HGB,MiLoG,MiLoV5,SGB4,SGB5
+php bin/kichel-milog-ms6-smoke.php
 ```
 
-| Probe Super-Kichel / API | Erwartung |
-|--------------------------|-----------|
-| „Wie hoch ist der gesetzliche Mindestlohn?“ | Quellen MiLoV (Betrag) und/oder MiLoG; `sources[]` GII |
-| „Was regelt § 1 MiLoG?“ | `statute` MiLoG |
-| „Was ist Versicherungspflicht in der KV?“ | SGB-V-Fact oder Kurztext+Statute — **kein** Fantasie-% |
-| Nonsense | Leerfall, keine erfundenen §§ |
+| Teil | Inhalt | Status |
+|------|--------|--------|
+| **MS6a1** | Live-Import MiLoG/MiLoV5/SGB4/SGB5 auf Dev | [x] |
+| **MS6a2** | Updater Snapshot Pilot+MS (dry-run, kein Download) | [x] |
+| **MS6a3** | Smoke-Proben + Protokoll (`bin/kichel-milog-ms6-smoke.php`) | [x] |
+| **MS6a4** | Alltags-Hint `mindestlohn`→MiLoG/MiLoV5 (Index; sonst Score &lt; min) | [x] |
 
-Protokoll: gemeinsame Seite `kichel-protokoll` (wie Widget).
+| Probe Super-Kichel / API | Erwartung | Ist Dev 2026-12-03 |
+|--------------------------|-----------|---------------------|
+| „Wie hoch ist der gesetzliche Mindestlohn?“ | Quellen MiLoV (Betrag) und/oder MiLoG; `sources[]` GII | ✅ statute `gii:milog:…` (+ labor-kurz) |
+| „Was regelt § 1 MiLoG?“ | `statute` MiLoG | ✅ `gii:milog:§1:…` |
+| „Was ist Versicherungspflicht in der KV?“ | SGB-V-Fact oder Kurztext+Statute — **kein** Fantasie-% | ✅ `gii:sgb5:…` / labor-sv, kein % |
+| Nonsense | Leerfall, keine erfundenen §§ | ✅ kein erzwungenes MiLo/SGB-Top |
 
-**Abnahme:** Checkliste oben + Chunk-Zahlen kurz in Plan-Historie.
+Protokoll: gemeinsame Seite `kichel-protokoll` (wie Widget) — Smoke schreibt `dg_kichel_log` (IDs 16–19).
+
+### Chunk-Zahlen Dev (`ganz-om.de` / `storage/kichel/gii/`)
+
+| Law | Datei | Chunks |
+|-----|-------|--------|
+| MiLoG | `milog.jsonl` | **66** |
+| MiLoV5 | `milov5.jsonl` | **2** |
+| SGB4 | `sgb4.jsonl` | **719** |
+| SGB5 | `sgb5.jsonl` | **3020** |
+
+SGB V auf Shared-Host ok (kein Timeout/Memory-Fallback nötig).
+
+**Abnahme MS6a:** Import + Snapshot + Smoke grün + Chunk-Zahlen hier · offline `kichel-milog-sgb-selftest` inkl. Alltagsfrage.
 
 **Nächste:** **MS7**.
 
@@ -357,7 +377,7 @@ Protokoll: gemeinsame Seite `kichel-protokoll` (wie Widget).
 KR9 ✅ · KL0–5 ✅ · KH0–3 ✅
   → MS0 ✅ → MS1 ✅ → MS2a ✅ → MS2b ✅ → MS3…
        → MS2c ✅ → MS2d ✅
-       → MS4 → MS5 → MS6 → MS7
+       → MS4 → MS5 → MS6 ✅ → MS7
 ```
 
 SKP/OpenHands bleibt getrennt. Ollama/Proxy (SKC) weiter Voraussetzung für Formulierung.
@@ -380,3 +400,4 @@ SKP/OpenHands bleibt getrennt. Ollama/Proxy (SKC) weiter Voraussetzung für Form
 | 2026-12-03 | **MS4a ✅** (= MS4) `labor-shorttexts.php` · Corpus/Retriever · keine %-Hardcodes · Selftest Keyword→Fact · Normfrage Statute bleibt · weiter MS5 |
 | 2026-12-03 | **MS5a ✅** `MS_LAWS` · Updater/CLI Snapshot-Keys MiLoG/MiLoV5/SGB4/SGB5 · Selftest added→unchanged · MS5b offen |
 | 2026-12-03 | **MS5b ✅** (= MS5) Diff Titeländerung MiLoG + neues Gesetz SGB4/SGB5 · Selftest grün · weiter MS6 |
+| 2026-12-03 | **MS6a ✅** (= MS6) Dev-Import ganz-om.de MiLoG 66 / MiLoV5 2 / SGB4 719 / SGB5 3020 · Snapshot Pilot+MS · Smoke+Protokoll · Index-Hints Alltagsfrage Mindestlohn · weiter MS7 |
