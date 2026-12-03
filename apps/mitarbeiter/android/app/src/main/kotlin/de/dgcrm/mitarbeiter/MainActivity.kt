@@ -1,4 +1,4 @@
-package com.example.dg_mitarbeiter
+package de.dgcrm.mitarbeiter
 
 import io.flutter.embedding.android.FlutterActivity
 

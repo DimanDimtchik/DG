@@ -40,14 +40,14 @@ Stand: **2026-12-03** · Branch-Empfehlung: `DG/mobile-ma-…`
 | Deep-Link Basis-URL | ✅ `app_links` in Bootstrap |
 | ES6 Unterschrift | ✅ |
 | Widget-Test | ✅ nur „MaterialApp baut“ |
-| Android `applicationId` | ❌ noch `com.example.dg_mitarbeiter` |
+| Android `applicationId` | ✅ `de.dgcrm.mitarbeiter` (MF6a) |
 | Token-Refresh / 401-Flow | 🟡 MF2a ✅ (401→Login) · MF2b ✅ (Silent Refresh + Prefs) · MF2c ✅ (Offline/Timeout-Text) |
 | Lib-Split (wartbar) | ✅ MF1a–f |
 | Stempel-UX (Pull/Zustände/Banner) | ✅ MF3a |
 | Abwesenheit-UX (Validierung/Upload/Monat) | ✅ MF3b |
 | Akte-UX (Download/leer/Open-Plattform) | ✅ MF3c |
 | Profil-Unterschrift CTA/Status | ✅ MF3d |
-| Staff-Push register/API | ❌ (Repo unterstützt `staff`, nur Kunden-API/Notifier aus M1d) |
+| Staff-Push register/API | ✅ MF4a–d (register/unregister, App-Glocke, Abwesenheits-Notifier, Selftest) |
 | FCM-Key je Instanz | Ops parallel (wie M1d) |
 
 ---
@@ -86,9 +86,9 @@ Stand: **2026-12-03** · Branch-Empfehlung: `DG/mobile-ma-…`
 | **MF1** | Lib-Split (ohne Verhaltensänderung) | [x] MF1a–f ✅ |
 | **MF2** | Auth-Härte (401, Refresh, Fehlermeldungen) | [x] MF2a–c ✅ |
 | **MF3** | Screen-Politur (Stempel → Profil) | [x] MF3a–e ✅ |
-| **MF4** | Staff-Push (API + App, M1d wiederverwenden) | [ ] |
+| **MF4** | Staff-Push (API + App, M1d wiederverwenden) | [x] MF4a–d ✅ |
 | **MF5** | Tests / Analyze | [x] MF5a–c ✅ |
-| **MF6** | Store-Prep (ohne Secrets) | [ ] |
+| **MF6** | Store-Prep (ohne Secrets) | [~] MF6a ✅ |
 | **MF7** | Abschluss Parent-Haken | [ ] |
 
 ---
@@ -193,7 +193,7 @@ Voraussetzung: Migration **171**, `MobilePush*` Klassen (M1d ✅).
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| MF6a | Android: `applicationId` / namespace weg von `com.example.*` → produktneutral z. B. `de.dgcrm.mitarbeiter` (kein Kundenfirma-Package) | 🟢 | [ ] |
+| MF6a | Android: `applicationId` / namespace weg von `com.example.*` → produktneutral z. B. `de.dgcrm.mitarbeiter` (kein Kundenfirma-Package) | 🟢 | [x] 2026-12-03 |
 | MF6b | Launcher-Icons iOS-Flag/README; Release-Signing **nur** Doc-Checkliste (Secrets lokal) | 🟢 | [ ] |
 | MF6c | `apps/mitarbeiter/README.md`: Login, Deep-Link, Push-Ops (FCM-Key Instanz), Verweis Rest-Plan | 🟢 | [ ] |
 | MF6d | Store-Listing / Play Console Upload | 🔴 | Mensch |
@@ -219,7 +219,7 @@ Voraussetzung: Migration **171**, `MobilePush*` Klassen (M1d ✅).
 6. **MF5** + **MF6** parallel möglich  
 7. **MF7** Abschluss  
 
-**Nächster Code-Chat:** `MF6a` (Android `applicationId`/`namespace` → `de.dgcrm.mitarbeiter`).
+**Nächster Code-Chat:** `MF6b` (Launcher-Icons / iOS-Flag / Release-Signing-Checkliste).
 
 ---
 
