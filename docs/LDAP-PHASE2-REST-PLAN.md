@@ -76,7 +76,8 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | Verzeichnisdienst (LDAP/LDAPS) von GEX45 | ✅ LP3b — **OpenLDAP** loopback + STARTTLS; FreeIPA-Server auf Ubuntu 26.04 **nicht** in apt |
 | Hybrid-Smoke | ✅ **LP6a–c** 2026-12-03 |
 | ldap_only-Freigabe | ✅ **LP8a** 2026-12-03 — Hybrid grün + Break-Glass dokumentiert |
-| ldap_only Smoke (Probe) | ✅ **LP8b** 2026-12-03 — Modus **ldap_only**; Rollback = LP8c |
+| ldap_only Smoke (Probe) | ✅ **LP8b** 2026-12-03 — Modus **ldap_only** |
+| Rollback hybrid (Probe) | ✅ **LP8c** 2026-12-03 — UI Modus wieder **hybrid** |
 | WordPress-Anbindung | ❌ bewusst gestrichen |
 
 ---
@@ -93,7 +94,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | **LP5** | CRM-Einstellungen hybrid + JIT/Rolle | [~] LP5b ✅ · LP5a offen | 🔴 |
 | **LP6** | Hybrid-Login Smoke + Audit | [x] LP6a–c ✅ 2026-12-03 | 🔴 |
 | **LP7** | Gruppen→Rollen + JIT-Nachweis | [x] LP7a–b ✅ 2026-12-03 | 🔴 |
-| **LP8** | Optional `ldap_only` (nach Hybrid grün) | [~] LP8a–b ✅ · LP8c Rollback offen | 🔴 |
+| **LP8** | Optional `ldap_only` (nach Hybrid grün) | [x] LP8a–c ✅ 2026-12-03 | 🔴 |
 | **LP9** | ~~WordPress~~ | [x] **gestrichen** | — |
 | **LP10** | Closeout Docs/Haken | [ ] | 🟢 |
 
@@ -252,7 +253,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 |----|---------|-------|--------|
 | LP8a | Freigabe: Hybrid grün + Break-Glass dokumentiert | 🟢 | [x] 2026-12-03 · Freigabe-Satz + Break-Glass |
 | LP8b | `ldap_only` Smoke | 🔴 | [x] 2026-12-03 · Probe ldap_only PASS |
-| LP8c | Rollback auf hybrid in UI | 🔴 | [ ] |
+| LP8c | Rollback auf hybrid in UI | 🔴 | [x] 2026-12-03 · UI → hybrid · Break-Glass OK |
 
 #### Freigabe-Kriterien LP8a (Nachweis)
 
@@ -291,6 +292,8 @@ Keine Secrets in Git. Kein WordPress. Kein Tenant-Hardcode.
 
 **Prompt LP8b:**  
 `Nur Mini-ID LP8b laut docs/LDAP-PHASE2-REST-PLAN.md. Nur ldap_only Smoke auf Probe. Break-Glass vorher bekannt. Keine Secrets in Docs. Kein Produktiv-Cutover.`
+
+**Ops-Nachweis LP8c (ohne Secrets):** Probe `crm-gex.ganz-soft.de`. Vorher Modus **ldap_only**. LDAP-Admin `uid=cursor` → Session → Einstellungen → Anmeldung / LDAP: UI zeigte `ldap_only` selected → Formular-POST `ldap_mode=hybrid` + `ldap_save` (CSRF) → **302** zurück auf Tab · UI selected **hybrid** · Flash gespeichert. Danach: `LdapSettings::mode=hybrid`, `ldapOnly=no`, Readiness Modus hybrid. Lokaler Break-Glass `breakglass`: HTTP `POST /login` → **302** `/app`, App **200**; `AuthService::attempt` **true**, Session user_id=2; Audit `login_success` (ohne `(LDAP)`-Suffix). Keine Secrets in Git/Docs. Weiter optional **LP10** Closeout.
 
 **Prompt LP8c:**  
 `Nur Mini-ID LP8c laut docs/LDAP-PHASE2-REST-PLAN.md. Nur Rollback CRM-Modus ldap_only → hybrid (Probe). Keine Secrets in Docs.`
