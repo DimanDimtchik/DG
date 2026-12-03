@@ -54,16 +54,24 @@ class _AbsencesTabState extends State<AbsencesTab> {
       _loading = true;
       _error = null;
     });
-    final res = await widget.client.get('/api/mobile/staff/absences', {'month': _monthKey});
-    if (!mounted) return;
-    setState(() {
-      _loading = false;
-      if (res['ok'] == true) {
-        _data = Map<String, dynamic>.from(res['data'] as Map? ?? {});
-      } else {
-        _error = res['error']?.toString() ?? 'Abwesenheiten nicht ladbar';
-      }
-    });
+    try {
+      final res = await widget.client.get('/api/mobile/staff/absences', {'month': _monthKey});
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        if (res['ok'] == true) {
+          _data = Map<String, dynamic>.from(res['data'] as Map? ?? {});
+        } else {
+          _error = res['error']?.toString() ?? 'Abwesenheiten nicht ladbar';
+        }
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _error = ApiClient.userFacingError(e);
+      });
+    }
   }
 
   void _shiftMonth(int delta) {
@@ -246,7 +254,9 @@ class _AbsencesTabState extends State<AbsencesTab> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _submitting = false);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(ApiClient.userFacingError(e))),
+      );
     }
   }
 

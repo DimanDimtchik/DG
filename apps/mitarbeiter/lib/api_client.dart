@@ -59,6 +59,12 @@ class ApiClient {
   /// Proaktiv refreshen, wenn Ablauf innerhalb dieses Fensters liegt.
   static const Duration refreshSkew = Duration(days: 1);
 
+  /// Timeout pro HTTP-Versuch (Offline/hängende Verbindung).
+  static const Duration requestTimeout = Duration(seconds: 20);
+
+  /// Einheitlicher Offline-/Timeout-Text (MF2c) — nie Stacktrace in der UI.
+  static const String offlineMessage = 'Keine Verbindung zur CRM-Adresse.';
+
   Uri _u(String path, [Map<String, String>? q]) {
     final base = Uri.parse(baseUrl);
     final uri = base.replace(path: '${base.path.replaceAll(RegExp(r'/+$'), '')}$path');
@@ -107,6 +113,26 @@ class ApiClient {
     }
   }
 
+  /// Offline / Timeout / Transportfehler (kein Stacktrace, kein Exception-Dump).
+  static bool isOfflineCause(Object? cause) {
+    if (cause == null) return false;
+    if (cause is TimeoutException) return true;
+    if (cause is http.ClientException) return true;
+    final raw = cause.toString();
+    return raw.contains('SocketException') ||
+        raw.contains('HttpException') ||
+        raw.contains('HandshakeException') ||
+        raw.contains('TimeoutException') ||
+        raw.contains('ClientException') ||
+        raw.contains('Failed host lookup') ||
+        raw.contains('Connection refused') ||
+        raw.contains('Network is unreachable') ||
+        raw.contains('Connection reset') ||
+        raw.contains('Software caused connection abort') ||
+        raw.contains('Connection timed out') ||
+        raw.contains('OS Error');
+  }
+
   /// Menschliche Meldung aus API-Body / HTTP-Status (ohne Plan-Codes).
   static String humanMessage({
     Map<String, dynamic>? body,
@@ -138,11 +164,47 @@ class ApiClient {
       return 'Die Anfrage wurde abgelehnt ($statusCode).';
     }
 
+    if (isOfflineCause(cause)) return offlineMessage;
+
     if (cause != null) {
       final raw = cause.toString().replaceFirst('Invalid argument(s): ', '').trim();
-      if (raw.isNotEmpty && !raw.startsWith('FormatException')) return raw;
+      if (raw.isEmpty || raw.startsWith('FormatException')) {
+        return 'Unerwartete Antwort vom Server.';
+      }
+      // Keine Exception-/Error-Klassenstrings in der UI (Stacktrace-Schutz).
+      if (raw.contains('Exception') ||
+          raw.contains('Error:') ||
+          raw.contains('\n') ||
+          raw.contains('#')) {
+        return 'Die Anfrage ist fehlgeschlagen. Bitte erneut versuchen.';
+      }
+      return raw;
     }
     return 'Unerwartete Antwort vom Server.';
+  }
+
+  /// Einheitliche UI-Meldung aus catch (ApiException oder Transport).
+  static String userFacingError(Object error) {
+    if (error is ApiException) return error.message;
+    return humanMessage(cause: error);
+  }
+
+  /// HTTP mit Timeout; Transportfehler → [ApiException] mit [offlineMessage].
+  Future<T> _withTransportGuard<T>(Future<T> Function() send) async {
+    try {
+      return await send().timeout(requestTimeout);
+    } on ApiException {
+      rethrow;
+    } on TimeoutException catch (_, st) {
+      Error.throwWithStackTrace(ApiException(offlineMessage), st);
+    } on http.ClientException catch (_, st) {
+      Error.throwWithStackTrace(ApiException(offlineMessage), st);
+    } catch (e, st) {
+      if (isOfflineCause(e)) {
+        Error.throwWithStackTrace(ApiException(offlineMessage), st);
+      }
+      rethrow;
+    }
   }
 
   Map<String, dynamic>? _tryDecode(List<int> bytes) {
@@ -183,13 +245,15 @@ class ApiClient {
     final t = token;
     if (t == null || t.isEmpty) return false;
     try {
-      final res = await http.post(
-        _u('/api/mobile/auth/refresh'),
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $t',
-        },
-        body: '{}',
+      final res = await _withTransportGuard(
+        () => http.post(
+          _u('/api/mobile/auth/refresh'),
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer $t',
+          },
+          body: '{}',
+        ),
       );
       final body = _tryDecode(res.bodyBytes);
       if (res.statusCode < 200 || res.statusCode >= 300 || body?['ok'] != true) {
@@ -248,7 +312,9 @@ class ApiClient {
 
   Future<Map<String, dynamic>> post(String path, Map<String, dynamic> body) async {
     final res = await _sendAuthed(
-      () => http.post(_u(path), headers: _headers, body: jsonEncode(body)),
+      () => _withTransportGuard(
+        () => http.post(_u(path), headers: _headers, body: jsonEncode(body)),
+      ),
       statusCode: (r) => r.statusCode,
       bodyBytes: (r) => r.bodyBytes,
     );
@@ -257,7 +323,9 @@ class ApiClient {
 
   Future<Map<String, dynamic>> get(String path, [Map<String, String>? q]) async {
     final res = await _sendAuthed(
-      () => http.get(_u(path, q), headers: _authHeadersOnly),
+      () => _withTransportGuard(
+        () => http.get(_u(path, q), headers: _authHeadersOnly),
+      ),
       statusCode: (r) => r.statusCode,
       bodyBytes: (r) => r.bodyBytes,
     );
@@ -269,7 +337,9 @@ class ApiClient {
     Map<String, String>? q,
   ]) async {
     final res = await _sendAuthed(
-      () => http.get(_u(path, q), headers: _authHeadersOnly),
+      () => _withTransportGuard(
+        () => http.get(_u(path, q), headers: _authHeadersOnly),
+      ),
       statusCode: (r) => r.statusCode,
       bodyBytes: (r) => r.bodyBytes,
     );
@@ -334,7 +404,7 @@ class ApiClient {
         filename: name,
         contentType: mime,
       ));
-      final streamed = await req.send();
+      final streamed = await _withTransportGuard(req.send);
       final body = await streamed.stream.toBytes();
       return (streamed.statusCode, body);
     }

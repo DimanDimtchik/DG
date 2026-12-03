@@ -61,7 +61,7 @@ class _SignaturePageState extends State<SignaturePage> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = e.toString();
+        _error = ApiClient.userFacingError(e);
         _busy = false;
       });
     }
@@ -113,7 +113,7 @@ class _SignaturePageState extends State<SignaturePage> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = e.toString();
+        _error = ApiClient.userFacingError(e);
         _busy = false;
       });
     }
@@ -168,7 +168,7 @@ class _SignaturePageState extends State<SignaturePage> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = e.toString();
+        _error = ApiClient.userFacingError(e);
         _busy = false;
       });
     }

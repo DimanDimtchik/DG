@@ -12,17 +12,42 @@ class KontoTab extends StatefulWidget {
 
 class _KontoTabState extends State<KontoTab> {
   Map<String, dynamic>? _data;
+  String? _error;
 
   @override
   void initState() {
     super.initState();
-    widget.client.get('/api/mobile/staff/konto').then((res) {
-      if (res['ok'] == true) setState(() => _data = res['data'] as Map<String, dynamic>);
-    });
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final res = await widget.client.get('/api/mobile/staff/konto');
+      if (!mounted) return;
+      if (res['ok'] == true) {
+        setState(() {
+          _data = res['data'] as Map<String, dynamic>;
+          _error = null;
+        });
+      } else {
+        setState(() => _error = res['error']?.toString() ?? 'Konto nicht ladbar');
+      }
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _error = ApiClient.userFacingError(e));
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    if (_error != null && _data == null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(_error!, textAlign: TextAlign.center),
+        ),
+      );
+    }
     if (_data == null) return const Center(child: CircularProgressIndicator());
     final lots = (_data!['lots'] as List?) ?? [];
     return ListView(

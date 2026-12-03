@@ -22,16 +22,21 @@ class _ProfileTabState extends State<ProfileTab> {
   }
 
   Future<void> _load() async {
-    final res = await widget.client.get('/api/mobile/staff/profile');
-    if (!mounted) return;
-    setState(() {
-      if (res['ok'] == true) {
-        _data = res['data'] as Map<String, dynamic>;
-        _error = null;
-      } else {
-        _error = res['error']?.toString() ?? 'Profil nicht ladbar';
-      }
-    });
+    try {
+      final res = await widget.client.get('/api/mobile/staff/profile');
+      if (!mounted) return;
+      setState(() {
+        if (res['ok'] == true) {
+          _data = res['data'] as Map<String, dynamic>;
+          _error = null;
+        } else {
+          _error = res['error']?.toString() ?? 'Profil nicht ladbar';
+        }
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _error = ApiClient.userFacingError(e));
+    }
   }
 
   Widget _kv(String label, String? value) {

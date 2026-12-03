@@ -31,32 +31,40 @@ class _DocsTabState extends State<DocsTab> {
       _loading = true;
       _error = null;
     });
-    final res = await widget.client.get('/api/mobile/staff/documents');
-    if (!mounted) return;
-    setState(() {
-      _loading = false;
-      if (res['ok'] == true) {
-        final data = res['data'] as Map? ?? {};
-        _slots = (data['slots'] as List?) ?? const [];
-        if (_slots.isEmpty) {
-          // Fallback ältere API: nur documents-Liste
-          final docs = (data['documents'] as List?) ?? const [];
-          _slots = docs
-              .map((d) {
-                final m = Map<String, dynamic>.from(d as Map);
-                return {
-                  'type': m['type'],
-                  'label': m['label'],
-                  'multi': false,
-                  'files': [m],
-                };
-              })
-              .toList();
+    try {
+      final res = await widget.client.get('/api/mobile/staff/documents');
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        if (res['ok'] == true) {
+          final data = res['data'] as Map? ?? {};
+          _slots = (data['slots'] as List?) ?? const [];
+          if (_slots.isEmpty) {
+            // Fallback ältere API: nur documents-Liste
+            final docs = (data['documents'] as List?) ?? const [];
+            _slots = docs
+                .map((d) {
+                  final m = Map<String, dynamic>.from(d as Map);
+                  return {
+                    'type': m['type'],
+                    'label': m['label'],
+                    'multi': false,
+                    'files': [m],
+                  };
+                })
+                .toList();
+          }
+        } else {
+          _error = res['error']?.toString() ?? 'Akte nicht ladbar';
         }
-      } else {
-        _error = res['error']?.toString() ?? 'Akte nicht ladbar';
-      }
-    });
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _error = ApiClient.userFacingError(e);
+      });
+    }
   }
 
   Future<void> _upload(String type, String label) async {
@@ -76,24 +84,32 @@ class _DocsTabState extends State<DocsTab> {
       return;
     }
     setState(() => _busyType = type);
-    final res = await widget.client.postMultipart(
-      '/api/mobile/staff/documents',
-      fields: {'type': type},
-      fileField: 'file',
-      filePath: path,
-      filename: file.name,
-    );
-    if (!mounted) return;
-    setState(() => _busyType = null);
-    if (res['ok'] == true) {
-      final data = res['data'] as Map? ?? {};
-      setState(() => _slots = (data['slots'] as List?) ?? _slots);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('$label hochgeladen.')),
+    try {
+      final res = await widget.client.postMultipart(
+        '/api/mobile/staff/documents',
+        fields: {'type': type},
+        fileField: 'file',
+        filePath: path,
+        filename: file.name,
       );
-    } else {
+      if (!mounted) return;
+      setState(() => _busyType = null);
+      if (res['ok'] == true) {
+        final data = res['data'] as Map? ?? {};
+        setState(() => _slots = (data['slots'] as List?) ?? _slots);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('$label hochgeladen.')),
+        );
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('${res['error'] ?? 'Upload fehlgeschlagen'}')),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _busyType = null);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('${res['error'] ?? 'Upload fehlgeschlagen'}')),
+        SnackBar(content: Text(ApiClient.userFacingError(e))),
       );
     }
   }
@@ -125,7 +141,9 @@ class _DocsTabState extends State<DocsTab> {
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(ApiClient.userFacingError(e))),
+      );
     }
   }
 

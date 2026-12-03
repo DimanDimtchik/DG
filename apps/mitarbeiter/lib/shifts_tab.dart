@@ -12,19 +12,48 @@ class ShiftsTab extends StatefulWidget {
 
 class _ShiftsTabState extends State<ShiftsTab> {
   List<dynamic> _shifts = [];
+  String? _error;
+  bool _loading = true;
 
   @override
   void initState() {
     super.initState();
-    widget.client.get('/api/mobile/staff/shifts').then((res) {
-      if (res['ok'] == true) {
-        setState(() => _shifts = (res['data']?['shifts'] as List?) ?? []);
-      }
-    });
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final res = await widget.client.get('/api/mobile/staff/shifts');
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        if (res['ok'] == true) {
+          _shifts = (res['data']?['shifts'] as List?) ?? [];
+          _error = null;
+        } else {
+          _error = res['error']?.toString() ?? 'Schichten nicht ladbar';
+        }
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _error = ApiClient.userFacingError(e);
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    if (_loading) return const Center(child: CircularProgressIndicator());
+    if (_error != null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(_error!, textAlign: TextAlign.center),
+        ),
+      );
+    }
     if (_shifts.isEmpty) {
       return const Center(child: Text('Keine Schichten diese Woche.'));
     }
