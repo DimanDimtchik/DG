@@ -7,8 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
 import 'api_client.dart';
+import 'format_de.dart';
 
 /// ES6b: Minimal-UI Unterschrift aufnehmen + speichern (source=app).
+/// Poppt mit `true`, wenn eine neue aktive Unterschrift gespeichert wurde.
 class SignaturePage extends StatefulWidget {
   const SignaturePage({super.key, required this.client});
 
@@ -25,6 +27,7 @@ class _SignaturePageState extends State<SignaturePage> {
   bool _hasCrmUser = true;
   bool _busy = false;
   bool _dirty = false;
+  bool _savedOk = false;
   String? _error;
   String? _info;
 
@@ -106,8 +109,9 @@ class _SignaturePageState extends State<SignaturePage> {
             ? Map<String, dynamic>.from(data['active'] as Map)
             : null;
         _hasCrmUser = data['has_crm_user'] != false;
-        _info = data['message']?.toString() ?? 'Unterschrift gespeichert.';
+        _info = data['message']?.toString() ?? 'Aktive Unterschrift gespeichert.';
         _busy = false;
+        _savedOk = _active != null;
       });
       _clearPad();
     } catch (e) {
@@ -161,8 +165,9 @@ class _SignaturePageState extends State<SignaturePage> {
             ? Map<String, dynamic>.from(data['active'] as Map)
             : null;
         _hasCrmUser = data['has_crm_user'] != false;
-        _info = data['message']?.toString() ?? 'Unterschrift gespeichert.';
+        _info = data['message']?.toString() ?? 'Aktive Unterschrift gespeichert.';
         _busy = false;
+        _savedOk = _active != null;
       });
       _clearPad();
     } catch (e) {
@@ -185,7 +190,15 @@ class _SignaturePageState extends State<SignaturePage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Scaffold(
+    final sinceRaw = (_active?['valid_from'] ?? '').toString().trim();
+    final since = sinceRaw.isEmpty ? '' : formatDeDateTime(sinceRaw);
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        Navigator.of(context).pop(_savedOk);
+      },
+      child: Scaffold(
       appBar: AppBar(title: const Text('Unterschrift')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
@@ -209,16 +222,28 @@ class _SignaturePageState extends State<SignaturePage> {
             ),
           if (_active != null) ...[
             Card(
+              color: const Color(0xFF15803D).withValues(alpha: 0.08),
               child: Padding(
                 padding: const EdgeInsets.all(14),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Aktuelle Unterschrift', style: theme.textTheme.titleMedium),
+                    Row(
+                      children: [
+                        const Icon(Icons.check_circle_outline, color: Color(0xFF15803D)),
+                        const SizedBox(width: 8),
+                        Text(
+                          'Aktive Unterschrift',
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: const Color(0xFF15803D),
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
                     const SizedBox(height: 6),
                     Text('Quelle: ${_active!['source'] ?? '—'}'),
-                    if ('${_active!['valid_from'] ?? ''}'.trim().isNotEmpty)
-                      Text('Seit: ${_active!['valid_from']}'),
+                    if (since.isNotEmpty) Text('Seit: $since'),
                   ],
                 ),
               ),
@@ -309,6 +334,7 @@ class _SignaturePageState extends State<SignaturePage> {
           ],
         ],
       ),
+    ),
     );
   }
 }

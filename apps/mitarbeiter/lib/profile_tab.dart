@@ -4,6 +4,25 @@ import 'api_client.dart';
 import 'format_de.dart';
 import 'signature_page.dart';
 
+String signatureCtaLabel({required bool hasActive}) =>
+    hasActive ? 'Unterschrift ändern' : 'Unterschrift aufnehmen';
+
+String signatureStatusLine({
+  required bool hasCrmUser,
+  required bool hasActive,
+  required String sinceDisplay,
+}) {
+  if (!hasCrmUser) {
+    return 'Kein CRM-Benutzer verknüpft — Unterschrift nicht möglich.';
+  }
+  if (hasActive) {
+    return sinceDisplay.isEmpty
+        ? 'Aktive Unterschrift vorhanden.'
+        : 'Aktive Unterschrift vorhanden (seit $sinceDisplay).';
+  }
+  return 'Noch keine aktive Unterschrift.';
+}
+
 class ProfileTab extends StatefulWidget {
   const ProfileTab({super.key, required this.client});
   final ApiClient client;
@@ -14,28 +33,92 @@ class ProfileTab extends StatefulWidget {
 class _ProfileTabState extends State<ProfileTab> {
   Map<String, dynamic>? _data;
   String? _error;
+  bool _loading = true;
+
+  bool _sigLoading = true;
+  String? _sigError;
+  bool _hasCrmUser = true;
+  Map<String, dynamic>? _activeSignature;
 
   @override
   void initState() {
     super.initState();
-    _load();
+    _loadAll();
   }
 
-  Future<void> _load() async {
+  Future<void> _loadAll() async {
+    await Future.wait([_loadProfile(), _loadSignatureStatus()]);
+  }
+
+  Future<void> _loadProfile() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
     try {
       final res = await widget.client.get('/api/mobile/staff/profile');
       if (!mounted) return;
       setState(() {
+        _loading = false;
         if (res['ok'] == true) {
           _data = res['data'] as Map<String, dynamic>;
           _error = null;
         } else {
-          _error = res['error']?.toString() ?? 'Profil nicht ladbar';
+          _data = null;
+          _error = res['error']?.toString() ?? 'Profil nicht ladbar.';
         }
       });
     } catch (e) {
       if (!mounted) return;
-      setState(() => _error = ApiClient.userFacingError(e));
+      setState(() {
+        _loading = false;
+        _data = null;
+        _error = ApiClient.userFacingError(e);
+      });
+    }
+  }
+
+  Future<void> _loadSignatureStatus() async {
+    setState(() {
+      _sigLoading = true;
+      _sigError = null;
+    });
+    try {
+      final res = await widget.client.get('/api/mobile/staff/signature');
+      if (!mounted) return;
+      setState(() {
+        _sigLoading = false;
+        if (res['ok'] == true) {
+          final data = Map<String, dynamic>.from(res['data'] as Map? ?? {});
+          _hasCrmUser = data['has_crm_user'] == true;
+          _activeSignature = data['active'] is Map
+              ? Map<String, dynamic>.from(data['active'] as Map)
+              : null;
+          _sigError = null;
+        } else {
+          _activeSignature = null;
+          _sigError = res['error']?.toString() ?? 'Unterschrift-Status nicht ladbar.';
+        }
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _sigLoading = false;
+        _activeSignature = null;
+        _sigError = ApiClient.userFacingError(e);
+      });
+    }
+  }
+
+  Future<void> _openSignature() async {
+    final changed = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => SignaturePage(client: widget.client),
+      ),
+    );
+    if (!mounted) return;
+    if (changed == true) {
+      await _loadSignatureStatus();
     }
   }
 
@@ -56,29 +139,127 @@ class _ProfileTabState extends State<ProfileTab> {
     );
   }
 
+  Widget _signatureStatusCard(ThemeData theme) {
+    final hasActive = _activeSignature != null;
+    final sinceRaw = (_activeSignature?['valid_from'] ?? '').toString().trim();
+    final since = sinceRaw.isEmpty ? '' : formatDeDateTime(sinceRaw);
+    final source = (_activeSignature?['source'] ?? '').toString().trim();
+
+    final String statusText;
+    final Color statusColor;
+    final IconData statusIcon;
+    if (_sigLoading) {
+      statusText = 'Unterschrift-Status wird geladen …';
+      statusColor = theme.colorScheme.onSurfaceVariant;
+      statusIcon = Icons.hourglass_empty;
+    } else if (!_hasCrmUser) {
+      statusText = signatureStatusLine(hasCrmUser: false, hasActive: false, sinceDisplay: '');
+      statusColor = theme.colorScheme.error;
+      statusIcon = Icons.error_outline;
+    } else if (hasActive) {
+      statusText = signatureStatusLine(hasCrmUser: true, hasActive: true, sinceDisplay: since);
+      statusColor = const Color(0xFF15803D);
+      statusIcon = Icons.check_circle_outline;
+    } else {
+      statusText = signatureStatusLine(hasCrmUser: true, hasActive: false, sinceDisplay: '');
+      statusColor = theme.colorScheme.onSurfaceVariant;
+      statusIcon = Icons.draw_outlined;
+    }
+
+    final ctaLabel = signatureCtaLabel(hasActive: hasActive);
+    final canOpen = _hasCrmUser && !_sigLoading;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Unterschrift', style: theme.textTheme.titleMedium),
+            const SizedBox(height: 6),
+            Text(
+              'Zeichnen oder PNG/WebP speichern — Zweck: Briefe und E-Mails im CRM (kein QES, Historie ohne Löschen).',
+              style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(statusIcon, color: statusColor, size: 22),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    statusText,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: statusColor,
+                      fontWeight: hasActive ? FontWeight.w600 : FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            if (hasActive && source.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Text(
+                'Quelle: $source',
+                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              ),
+            ],
+            if (_sigError != null) ...[
+              const SizedBox(height: 8),
+              Text(_sigError!, style: TextStyle(color: theme.colorScheme.error, fontSize: 13)),
+              TextButton(
+                onPressed: _loadSignatureStatus,
+                child: const Text('Status erneut laden'),
+              ),
+            ],
+            const SizedBox(height: 10),
+            FilledButton.icon(
+              onPressed: canOpen ? _openSignature : null,
+              icon: const Icon(Icons.draw),
+              label: Text(ctaLabel),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    if (_error != null) {
-      return Center(
-        child: Padding(
+    final theme = Theme.of(context);
+
+    if (_loading && _data == null && _error == null) {
+      return ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        children: const [
+          SizedBox(height: 160),
+          Center(child: CircularProgressIndicator()),
+        ],
+      );
+    }
+
+    if (_error != null && _data == null) {
+      return RefreshIndicator(
+        onRefresh: _loadAll,
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(_error!, textAlign: TextAlign.center),
-              const SizedBox(height: 12),
-              FilledButton(onPressed: _load, child: const Text('Erneut laden')),
-            ],
-          ),
+          children: [
+            const SizedBox(height: 80),
+            Text(_error!, textAlign: TextAlign.center),
+            const SizedBox(height: 12),
+            Center(
+              child: FilledButton(onPressed: _loadAll, child: const Text('Erneut laden')),
+            ),
+          ],
         ),
       );
     }
-    if (_data == null) return const Center(child: CircularProgressIndicator());
 
     final c = Map<String, dynamic>.from(_data!['contact'] as Map? ?? {});
     final sections = (_data!['sections'] as List?) ?? const [];
     final banks = (_data!['bank_accounts'] as List?) ?? const [];
-    final theme = Theme.of(context);
     final addressLines = (c['address_lines'] as List?)?.map((e) => '$e').where((e) => e.trim().isNotEmpty).toList() ??
         [
           if ('${c['address_street'] ?? ''}'.trim().isNotEmpty) '${c['address_street']}',
@@ -90,42 +271,19 @@ class _ProfileTabState extends State<ProfileTab> {
         ].where((e) => e.trim().isNotEmpty).toList();
 
     return RefreshIndicator(
-      onRefresh: _load,
+      onRefresh: _loadAll,
       child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
         children: [
           Text('${c['label'] ?? 'Mitarbeiter'}', style: theme.textTheme.headlineSmall),
           if ('${c['login'] ?? ''}'.trim().isNotEmpty)
-            Text('Kennung: ${c['login']}', style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-          const SizedBox(height: 12),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Unterschrift', style: theme.textTheme.titleMedium),
-                  const SizedBox(height: 6),
-                  Text(
-                    'Zeichnen oder PNG/WebP speichern — Zweck: Briefe und E-Mails im CRM (kein QES, Historie ohne Löschen).',
-                    style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-                  ),
-                  const SizedBox(height: 10),
-                  FilledButton.icon(
-                    onPressed: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => SignaturePage(client: widget.client),
-                        ),
-                      );
-                    },
-                    icon: const Icon(Icons.draw),
-                    label: const Text('Unterschrift aufnehmen'),
-                  ),
-                ],
-              ),
+            Text(
+              'Kennung: ${c['login']}',
+              style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
-          ),
+          const SizedBox(height: 12),
+          _signatureStatusCard(theme),
           const SizedBox(height: 12),
           Card(
             child: Padding(
