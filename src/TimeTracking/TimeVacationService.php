@@ -94,7 +94,9 @@ final class TimeVacationService
         if (!AbsenceApprovalService::canDecide($user, (int) ($row['contact_id'] ?? 0))) {
             throw new RuntimeException('Keine Berechtigung für Freigabe.');
         }
+        $prevStatus = (string) ($row['status'] ?? 'requested');
         TimeAbsenceRepository::setStatus($absenceId, 'approved', (int) ($user->id ?? 0));
+        MobileStaffPushNotifier::afterHrDecision($row, $prevStatus, 'approved');
         $year = (int) substr((string) $row['date_from'], 0, 4);
         $rest = TimeVacationEntitlementRepository::restDays((int) $row['contact_id'], $year);
         $msg = 'Urlaub genehmigt.';
@@ -115,7 +117,9 @@ final class TimeVacationService
         if ($reason === '') {
             throw new InvalidArgumentException('Ablehnungsgrund ist erforderlich.');
         }
+        $prevStatus = (string) ($row['status'] ?? 'requested');
         TimeAbsenceRepository::setStatus($absenceId, 'rejected', (int) ($user->id ?? 0), $reason);
+        MobileStaffPushNotifier::afterHrDecision($row, $prevStatus, 'rejected');
     }
 
     /**
