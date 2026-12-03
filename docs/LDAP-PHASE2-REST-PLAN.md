@@ -70,7 +70,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 |----------|--------|
 | GEX45-1 Server / Stack / CRM-Probe | ✅ PB1–PB3 |
 | Schema 078 + LDAP-Client + UI + Readiness | ✅ Phase 1 |
-| `ldap.local.php` live auf Instanz | ✅ LP4a — Datei da, `enabled=false`, CRM-Modus **local** |
+| `ldap.local.php` live auf Instanz | ✅ LP4a–b — Datei da, `enabled=true` nach Ping, CRM-Modus **local** |
 | php-ldap auf GEX45 | ✅ LP3a (`php8.5-ldap`, `php -m` → `ldap`) |
 | Verzeichnisdienst (LDAP/LDAPS) von GEX45 | ✅ LP3b — **OpenLDAP** loopback + STARTTLS; FreeIPA-Server auf Ubuntu 26.04 **nicht** in apt |
 | Hybrid-Smoke | ❌ |
@@ -86,7 +86,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | **LP1** | Docs-Hygiene + Ist-Korrektur GEX45 / ohne WP | [x] 2026-12-03 | 🟢 |
 | **LP2** | Repo-Prep (Example, UI-Texte, optional Selftest) | [~] LP2a–b ✅ · LP2c offen | 🟢🟡 |
 | **LP3** | GEX45: php-ldap + Verzeichnis erreichbar | [x] LP3a–c ✅ 2026-12-03 | 🔴 |
-| **LP4** | `ldap.local.php` auf Zielinstanz (ohne Commit) | [~] LP4a ✅ · LP4b–c offen | 🔴 |
+| **LP4** | `ldap.local.php` auf Zielinstanz (ohne Commit) | [~] LP4a–b ✅ · LP4c offen | 🔴 |
 | **LP5** | CRM-Einstellungen hybrid + JIT/Rolle | [ ] | 🔴 |
 | **LP6** | Hybrid-Login Smoke + Audit | [ ] | 🔴 |
 | **LP7** | Gruppen→Rollen + JIT-Nachweis | [ ] | 🔴 |
@@ -168,13 +168,18 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | LP4a | Auf Zielinstanz: Example → `ldap.local.php` · host/base_dn/bind | 🔴 | [x] 2026-12-03 · `enabled=false` · CRM-Modus **local** · nicht in Git |
-| LP4b | `enabled => true` erst nach Ping | 🔴 | [ ] |
+| LP4b | `enabled => true` erst nach Ping | 🔴 | [x] 2026-12-03 · Ping OK → `enabled=true` · CRM-Modus **local** · nicht in Git |
 | LP4c | Readiness „BEREIT“ oder Restblocker — **Datei nicht committen** | 🔴 | [ ] |
 
 **Ops-Nachweis LP4a (ohne Secrets):** Probe-Instanz `instances/ganz-om.de` (= `crm-gex.ganz-soft.de`). Aus Example + LP3b-Ops: `host=127.0.0.1` `port=389` `use_tls=true` `use_ssl=false` · `base_dn=dc=gex45,dc=local` · `bind_dn=cn=admin,dc=gex45,dc=local` · Bind-PW nur auf Server (wie `/root/dg-ldap-ops/admin.pass`, nicht in Git/Docs). Datei: `…/instances/ganz-om.de/config/ldap.local.php` **und** Kopie unter `…/shared/config/ldap.local.php` (DG_ROOT liest Shared). Rechte `640` Owner wie `database.local.php`. `enabled=false`. CRM `LdapSettings::forForm()` → Modus **local**, `local_configured=yes`, `local_enabled=no`, `isLdapEnabled=no`. Kein WordPress. Weiter **LP4b** (`enabled=true` nach Ping).
 
+**Ops-Nachweis LP4b (ohne Secrets):** Vor `enabled=true`: PHP-Ping gegen OpenLDAP (STARTTLS + Admin-Bind, gleiche Parameter wie LP4a) → **PING=OK**. Danach nur Flag `enabled` false→true in Instanz- **und** Shared-`ldap.local.php` (DG_ROOT). CRM-Auth-Modus unverändert **local** (`isLdapEnabled=no`). Nach Enable: `php bin/ldap-readiness.php` im Shared-Baum → Extension/Config/Host/enabled/Ping alle **OK**, Gesamt **BEREIT**, Exit **0**. Keine Secrets in Git; kein Hybrid-Umschalten (→ LP5); formales LP4c-Closeout offen.
+
 **Prompt LP4a:**  
 `Nur Mini-ID LP4a laut docs/LDAP-PHASE2-REST-PLAN.md. Nur Instanz-Datei ldap.local.php. Nicht git add. CRM-Modus noch local. Kein WordPress.`
+
+**Prompt LP4b:**  
+`Nur Mini-ID LP4b laut docs/LDAP-PHASE2-REST-PLAN.md. Nur enabled=true nach Ping auf Zielinstanz. Nicht git add. CRM-Modus noch local. Kein WordPress.`
 
 ### LP5 — CRM hybrid
 
