@@ -129,6 +129,21 @@ Gruppen-Mapping in `ldap.local.php` → `group_role_map`.
 
 ---
 
+## Break-Glass / Notfallzugang
+
+| Modus | Lokaler Admin-Login |
+|-------|---------------------|
+| `hybrid` | Ja — LDAP zuerst, sonst `password_hash` (Probe: User `breakglass`, LP6c) |
+| `ldap_only` | Nein — lokale Passwörter werden ignoriert |
+
+**Vor `ldap_only`:** mind. ein lokaler Administrator mit bekanntem Passwort (nur Server-Ops, nicht Git) und dokumentierter Rollback-Pfad.
+
+**Notfall ohne CRM-Session unter `ldap_only`:** per SSH `enabled => false` in `ldap.local.php` (temporär) **oder** Settings-Modus auf `hybrid` setzen → lokal einloggen → Modus hybrid belassen / Verzeichnis reparieren → `enabled` wieder `true`. Details und Freigabe: [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) § LP8a.
+
+**Freigabe ldap_only (LP8a, 2026-12-03):** Hybrid-Mindest-Go-Live (LP6) + Break-Glass dokumentiert → Probe-Smoke **LP8b** erlaubt. Kein Produktiv-`ldap_only` ohne erneute Freigabe.
+
+---
+
 ## Checkliste Go-Live
 
 Abgehakt und zerlegt in [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) (LP3–LP8, LP10). Kurz:
@@ -139,6 +154,7 @@ Abgehakt und zerlegt in [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) (
 - [x] Admin-Rolle via Gruppe prüfen (LP7a 2026-12-03 — `crm-admins` → `administrator`)
 - [x] JIT an/aus (LP7b 2026-12-03 — Anlage nur bei `jit_provision`; aus → kein CRM-User)
 - [x] Fallback lokaler Admin in hybrid bis Cutover (LP6c — `breakglass` / `auth_source=local`)
+- [x] Freigabe optional `ldap_only` (LP8a — Hybrid grün + Break-Glass dokumentiert)
 - [ ] Dokumentation in `docs/TODOS.md` aktualisieren (LP10)
 
 ---

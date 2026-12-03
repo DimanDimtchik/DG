@@ -75,6 +75,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | php-ldap auf GEX45 | ✅ LP3a (`php8.5-ldap`, `php -m` → `ldap`) |
 | Verzeichnisdienst (LDAP/LDAPS) von GEX45 | ✅ LP3b — **OpenLDAP** loopback + STARTTLS; FreeIPA-Server auf Ubuntu 26.04 **nicht** in apt |
 | Hybrid-Smoke | ✅ **LP6a–c** 2026-12-03 |
+| ldap_only-Freigabe | ✅ **LP8a** 2026-12-03 — Hybrid grün + Break-Glass dokumentiert; Smoke = LP8b |
 | WordPress-Anbindung | ❌ bewusst gestrichen |
 
 ---
@@ -91,7 +92,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | **LP5** | CRM-Einstellungen hybrid + JIT/Rolle | [~] LP5b ✅ · LP5a offen | 🔴 |
 | **LP6** | Hybrid-Login Smoke + Audit | [x] LP6a–c ✅ 2026-12-03 | 🔴 |
 | **LP7** | Gruppen→Rollen + JIT-Nachweis | [x] LP7a–b ✅ 2026-12-03 | 🔴 |
-| **LP8** | Optional `ldap_only` (nach Hybrid grün) | [ ] | 🔴 |
+| **LP8** | Optional `ldap_only` (nach Hybrid grün) | [~] LP8a ✅ · LP8b–c offen | 🔴 |
 | **LP9** | ~~WordPress~~ | [x] **gestrichen** | — |
 | **LP10** | Closeout Docs/Haken | [ ] | 🟢 |
 
@@ -248,9 +249,45 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| LP8a | Freigabe: Hybrid grün + Break-Glass dokumentiert | 🟢 | [ ] |
+| LP8a | Freigabe: Hybrid grün + Break-Glass dokumentiert | 🟢 | [x] 2026-12-03 · Freigabe-Satz + Break-Glass |
 | LP8b | `ldap_only` Smoke | 🔴 | [ ] |
 | LP8c | Rollback auf hybrid in UI | 🔴 | [ ] |
+
+#### Freigabe-Kriterien LP8a (Nachweis)
+
+| # | Kriterium | Nachweis |
+|---|-----------|----------|
+| 1 | Readiness Exit 0 | LP4c 2026-12-03 |
+| 2 | CRM-Modus hybrid (nicht ldap_only) | LP5b beobachtet |
+| 3 | Hybrid-Login + `auth_source`/`auth_external_id` | LP6a |
+| 4 | Falsches LDAP-PW → Hybrid-Fallthrough | LP6b |
+| 5 | Lokaler Admin-Fallback + Audit | LP6c (`breakglass`, `auth_source=local`) |
+| 6 | Optional Gruppen/JIT | LP7a–b ✅ |
+| 7 | Break-Glass für `ldap_only` dokumentiert | **dieser Abschnitt** + [`LDAP-INTEGRATION.md`](LDAP-INTEGRATION.md) § Break-Glass |
+
+#### Freigabe-Satz (verbindlich)
+
+> **ldap_only-Gate LP8a ist offen (2026-12-03).**  
+> Erlaubt: **LP8b** (`ldap_only` Smoke auf Probe) und **LP8c** (Rollback auf hybrid in UI).  
+> **Nicht** ohne erneute Freigabe: Produktiv-`ldap_only` auf Kundeninstanzen.  
+> Hybrid-Mindest-Go-Live (LP6) und Break-Glass-Doku sind Voraussetzung — erfüllt.
+
+**LP8a = Doc-Haken + Freigabe-Satz — kein Moduswechsel.** `ldap_only` erst in LP8b.
+
+#### Break-Glass (Ops, ohne Secrets)
+
+In **hybrid** greift lokales Admin-Konto (LP6c: User `breakglass`, `auth_source=local`; Passwort nur Server `/root/dg-ldap-ops/`, nicht Git/Docs).
+
+In **`ldap_only`** ignoriert `AuthService` lokale Passwörter — UI-Login mit Break-Glass **funktioniert nicht**, solange LDAP aktiv (`enabled=true` + Modus `ldap_only`). Wiederherstellung:
+
+1. **Bevorzugt:** noch eingeloggter Admin → Einstellungen → Anmeldung / LDAP → Modus **Hybrid** speichern (**LP8c**).
+2. **Ohne Session (Notfall, SSH GEX45):** temporär in Instanz-`config/ldap.local.php` (und Shared-Kopie, falls DG_ROOT Shared liest) `enabled => false` setzen → `/login` wieder lokal → Break-Glass-Admin → Modus auf **hybrid** → `enabled => true` zurück. Alternative: `SettingsStore` Key `ldap` → `mode=hybrid` per PHP-CLI auf der Instanz (kein Secret in Docs).
+3. Danach Verzeichnis/Connectivity prüfen (`php bin/ldap-readiness.php`); erst dann erneut über LP8b an `ldap_only` denken.
+
+Keine Secrets in Git. Kein WordPress. Kein Tenant-Hardcode.
+
+**Prompt LP8b:**  
+`Nur Mini-ID LP8b laut docs/LDAP-PHASE2-REST-PLAN.md. Nur ldap_only Smoke auf Probe. Break-Glass vorher bekannt. Keine Secrets in Docs. Kein Produktiv-Cutover.`
 
 ### LP9 — gestrichen
 
