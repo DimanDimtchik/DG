@@ -72,7 +72,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | Schema 078 + LDAP-Client + UI + Readiness | ✅ Phase 1 |
 | `ldap.local.php` live auf Instanz | ❌ |
 | php-ldap auf GEX45 | ✅ LP3a (`php8.5-ldap`, `php -m` → `ldap`) |
-| Verzeichnisdienst (LDAP/LDAPS) von GEX45 | ✅ LP3b — OpenLDAP `slapd` loopback `127.0.0.1:389` + LDAPS `:636` (STARTTLS/LDAPS) |
+| Verzeichnisdienst (LDAP/LDAPS) von GEX45 | ✅ LP3b — OpenLDAP loopback; **STARTTLS** primary (`:389`, `simple_bind=128`); LDAPS `:636` optional |
 | Hybrid-Smoke | ❌ |
 | WordPress-Anbindung | ❌ bewusst gestrichen |
 
@@ -141,12 +141,12 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | LP3a | Auf GEX45: `php-ldap` (php8.x-ldap) · `php -m \| grep ldap` | 🔴 | [x] 2026-12-03 · `php8.5-ldap=8.5.4-0ubuntu1.6` · CLI+FPM · kein CRM-Modus-Wechsel |
-| LP3b | Verzeichnisdienst erreichbar (OpenLDAP/FreeIPA) · TLS/LDAPS · Ops-Notiz **ohne** Secrets | 🔴 | [x] 2026-12-03 · OpenLDAP `slapd` loopback + STARTTLS/LDAPS |
+| LP3b | Verzeichnisdienst erreichbar (OpenLDAP/FreeIPA) · TLS/LDAPS · Ops-Notiz **ohne** Secrets | 🔴 | [x] 2026-12-03 · OpenLDAP loopback · **STARTTLS** enforced (`simple_bind=128`) |
 | LP3c | `php bin/ldap-readiness.php` auf GEX-Instanz: Extension OK; Config darf noch fehlen | 🔴 | [ ] |
 
 **Ops-Nachweis LP3a (ohne Secrets):** Auf GEX45 fehlte die Extension → `sudo apt-get install -y php8.5-ldap` → `php -m | grep ldap` → `ldap`; `extension_loaded('ldap')=1`; Ini unter `cli`/`fpm` `conf.d/20-ldap.ini`. CRM-Auth-Modus unverändert; keine `ldap.local.php` committed.
 
-**Ops-Nachweis LP3b (ohne Secrets):** Auftrag OpenLDAP → auf GEX45 `slapd` + `ldap-utils` (`2.6.10+dfsg-1ubuntu5`). `base_dn=dc=gex45,dc=local`. `SLAPD_SERVICES` nur Loopback: `ldap://127.0.0.1:389/` · `ldaps://127.0.0.1:636/` · `ldapi:///`. Self-signed TLS unter `/etc/ldap/tls/` (SAN localhost/127.0.0.1). Nachweis: STARTTLS `namingContexts: dc=gex45,dc=local`; PHP `ldaps` anon-Bind + `ldap_start_tls` OK; UFW **ohne** öffentliche 389/636. Admin-Passwort nur serverseitig `/root/dg-ldap-ops/` (nicht Git). Keine live-`ldap.local.php`; **kein** CRM-Modus-Wechsel. DNS-Namen `ldap.*`/`idm.*` bleiben Web-Hosts — CRM-Host für LP4 = `127.0.0.1`.
+**Ops-Nachweis LP3b (ohne Secrets):** Auftrag OpenLDAP → auf GEX45 `slapd` + `ldap-utils` (`2.6.10+dfsg-1ubuntu5`). `base_dn=dc=gex45,dc=local`. Loopback: `ldap://127.0.0.1:389/` · `ldaps://127.0.0.1:636/` · `ldapi:///`. Self-signed `/etc/ldap/tls/`. **STARTTLS primary:** `olcSecurity: simple_bind=128` (Plain-Admin-Bind → Confidentiality required; nach `ldap_start_tls` Admin-Bind OK) · `olcLocalSSF: 256` (ldapi). Nachweis: `-ZZ` → `namingContexts: dc=gex45,dc=local`; PHP `php_starttls_admin=1` / `php_plain_admin=0`. UFW ohne öffentliche 389/636. Admin-PW nur `/root/dg-ldap-ops/` (nicht Git). **LP4-Hinweis:** `host=127.0.0.1` `port=389` `use_tls=true` `use_ssl=false` (wie `LdapAuthenticator`). Keine live-`ldap.local.php`; kein CRM-Modus-Wechsel.
 
 **Prompt LP3a:**  
 `Nur Mini-ID LP3a laut docs/LDAP-PHASE2-REST-PLAN.md. Nur Ops-Nachweis php-ldap auf GEX45. Kein CRM-Modus-Wechsel. Keine Secrets in Git.`
