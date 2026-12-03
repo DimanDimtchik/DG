@@ -91,7 +91,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | **LP2** | Repo-Prep (Example, UI-Texte, optional Selftest) | [x] LP2a–c ✅ 2026-12-03 | 🟢🟡 |
 | **LP3** | GEX45: php-ldap + Verzeichnis erreichbar | [x] LP3a–c ✅ 2026-12-03 | 🔴 |
 | **LP4** | `ldap.local.php` auf Zielinstanz (ohne Commit) | [x] LP4a–c ✅ 2026-12-03 | 🔴 |
-| **LP5** | CRM-Einstellungen hybrid + JIT/Rolle | [~] LP5b ✅ · LP5a offen | 🔴 |
+| **LP5** | CRM-Einstellungen hybrid + JIT/Rolle | [x] LP5a–b ✅ 2026-12-03 | 🔴 |
 | **LP6** | Hybrid-Login Smoke + Audit | [x] LP6a–c ✅ 2026-12-03 | 🔴 |
 | **LP7** | Gruppen→Rollen + JIT-Nachweis | [x] LP7a–b ✅ 2026-12-03 | 🔴 |
 | **LP8** | Optional `ldap_only` (nach Hybrid grün) | [x] LP8a–c ✅ 2026-12-03 | 🔴 |
@@ -198,13 +198,15 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| LP5a | Einstellungen → Anmeldung / LDAP: **Hybrid**, JIT, Default-Rolle | 🔴 | [ ] |
+| LP5a | Einstellungen → Anmeldung / LDAP: **Hybrid**, JIT, Default-Rolle | 🔴 | [x] 2026-12-03 · UI-Save Hybrid+JIT+Rolle |
 | LP5b | UI: local.php vorhanden/aktiviert · Modus hybrid | 🔴 | [x] 2026-12-03 · UI-Nachweis Hybrid · local.php aktiv · JIT/Rolle |
 
-**Ops-Nachweis LP5b (ohne Secrets):** Probe `https://crm-gex.ganz-soft.de` · Break-Glass lokal (`Cursor_crm_*`, Werte nicht in Docs/Chat). Einstellungen → Anmeldung / LDAP: Anmeldemodus **Hybrid** (kein `ldap_only`) · `ldap.local.php` **vorhanden** · LDAP aktiviert **ja** · Host `127.0.0.1` · JIT **Ja — bei erstem Login** · Standard-Rolle **Mitarbeiter** · Readiness alle OK. Keine Form-Änderung/Speichern in diesem Mini-ID. Hybrid/JIT/Rolle bereits gesetzt beobachtet (LP5a-Haken separat). Weiter **LP6** Hybrid-Smoke.
+**Ops-Nachweis LP5a (ohne Secrets):** Probe `https://crm-gex.ganz-soft.de`. Vorher CRM-Modus absichtlich **local** (nur für Nachweis). Break-Glass lokal (`Cursor_crm_*`, Werte nicht in Docs/Chat) → Einstellungen → Anmeldung / LDAP: UI selected **local** → Formular-POST `ldap_mode=hybrid` + `ldap_jit_provision=1` + `ldap_default_role=dg_eigenmitarbeiter` + `ldap_save` (CSRF) → **302** zurück auf Tab · Flash gespeichert · UI selected **hybrid**, JIT **Ja — bei erstem Login**, Standard-Rolle **Mitarbeiter** (`dg_eigenmitarbeiter`). Danach `LdapSettings::mode=hybrid`, `ldapOnly=no`, `isLdapEnabled=yes`, Readiness Modus hybrid. Kein `ldap_only`. Keine Secrets in Docs.
 
 **Prompt LP5a:**  
 `Nur Mini-ID LP5a laut docs/LDAP-PHASE2-REST-PLAN.md. Nur CRM-UI LDAP hybrid. Kein ldap_only.`
+
+**Ops-Nachweis LP5b (ohne Secrets):** Probe `https://crm-gex.ganz-soft.de` · Break-Glass lokal (`Cursor_crm_*`, Werte nicht in Docs/Chat). Einstellungen → Anmeldung / LDAP: Anmeldemodus **Hybrid** (kein `ldap_only`) · `ldap.local.php` **vorhanden** · LDAP aktiviert **ja** · Host `127.0.0.1` · JIT **Ja — bei erstem Login** · Standard-Rolle **Mitarbeiter** · Readiness alle OK. Keine Form-Änderung/Speichern in diesem Mini-ID. Hybrid/JIT/Rolle bereits gesetzt beobachtet (LP5a-Haken separat). Weiter **LP6** Hybrid-Smoke.
 
 **Prompt LP5b:**  
 `Nur Mini-ID LP5b laut docs/LDAP-PHASE2-REST-PLAN.md. Nur UI-Nachweis: Einstellungen → Anmeldung/LDAP zeigt Hybrid, local.php aktiv, JIT/Rolle. Break-Glass Cursor (Secrets Cursor_crm_*) zum Einloggen nutzen. Kein ldap_only. Keine Secrets in Docs/Chat. Kein Refactor.`
