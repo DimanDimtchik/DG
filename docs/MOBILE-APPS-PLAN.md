@@ -120,6 +120,8 @@ Voraussetzung: Online-Buchung in Kalender-Einstellungen aktiv.
 | GET | `/api/mobile/staff/documents/download?type=&file=` | Stream |
 | GET | `/api/mobile/staff/signature` | Aktive User-Unterschrift (ES6a) |
 | POST | `/api/mobile/staff/signature` | Upload PNG/WebP oder `png_base64`/`data_url` → `source=app` |
+| POST | `/api/mobile/staff/push/register` | MF4a: `{token, platform, app_id?}` Gerät speichern (`subject_type=staff`, Default `app_id=mitarbeiter`) |
+| POST | `/api/mobile/staff/push/unregister` | MF4a: `{token}` Gerät deaktivieren |
 
 ---
 
