@@ -1,6 +1,8 @@
 # LDAP / dg-user — Integration ins DG CRM
 
-Stand: **2026-09-11** · Vorbereitung für Server-Umzug (Hetzner). Auf **All-Inkl Kasserver** ist LDAP-Login **nicht** live nutzbar.
+Stand: **2026-12-03** · Vorbereitung für Server-Umzug (Hetzner). Auf **All-Inkl Kasserver** ist LDAP-Login **nicht** live nutzbar.
+
+**Phase 2 (tokenarm, nach Hetzner):** Mini-IDs **LP0–LP10** → [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) — eine Chat-Session = eine Mini-ID.
 
 ---
 
@@ -149,18 +151,22 @@ Gruppen-Mapping in `ldap.local.php` → `group_role_map`.
 
 ## Checkliste Go-Live
 
-- [ ] Migration 065 auf allen CRM-Instanzen
+Abgehakt und zerlegt in [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) (LP3–LP10). Kurz:
+
+- [ ] Migration **078** auf allen CRM-Instanzen (`078_user_auth_source.sql`)
 - [ ] `php bin/ldap-readiness.php` → Exit 0
 - [ ] Test-User hybrid-Login
 - [ ] Admin-Rolle via Gruppe prüfen
 - [ ] Fallback lokaler Admin in hybrid bis Cutover
-- [ ] WordPress-Plugin deployed und REST erreichbar (optional)
-- [ ] Dokumentation in `docs/TODOS.md` aktualisieren
+- [ ] WordPress-Plugin auf dem Host bereitgestellt und REST erreichbar (optional, LP9)
+- [ ] Dokumentation in `docs/TODOS.md` aktualisieren (LP10)
 
 ---
 
 ## Referenzen
 
+- `docs/LDAP-PHASE2-REST-PLAN.md` — Phase 2 Mini-IDs (tokenarm)
 - `docs/SERVER-MIGRATION.md` — Hetzner-Umzug
+- `docs/PHASE-B-REST-PLAN.md` — Hetzner PB* Gates
 - `AGENTS.md` — Entwicklung nur Master, Sync auf Instanzen
 - ELSTER-Vorbereitung analog: `docs/ELSTER-ERIC-TODO.md`

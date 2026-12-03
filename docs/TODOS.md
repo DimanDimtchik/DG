@@ -97,7 +97,7 @@ Deploy: `bash bin/deploy-via-rsync.sh` (Cloud) oder `deploy.bat` (PC) → `bash 
 - [x] **ARAP-Prozent-Vorschlag:** Code bereits vorhanden; Jahresabschluss nutzt die resultierenden Ledger-/Folgejahresbuchungen, kein separater ARAP-Abschlussprozess
 - [~] **Mobile Apps (Flutter):** Spec [`MOBILE-APPS-PLAN.md`](MOBILE-APPS-PLAN.md) — **M0 ✅** · **M1a–e ✅** (Umbuchen + Push-Fundament) · **M2 Backend+Vertiefung ✅** · FCM-Key je Instanz Ops · MA-Vertiefung tokenarm [`MOBILE-MA-FLUTTER-REST-PLAN.md`](MOBILE-MA-FLUTTER-REST-PLAN.md) (**MF0–MF7 ✅** · MF6d Mensch / Play Console)
 - [x] **Multi-Firma Betrieb MB1–MB4** — SSO-Secret, Switcher-Smoke, Contact-Export/Import, Provision-Gates (`MULTI-FIRMA-KONZEPT.md` §15); **MB1–MB4 ✅** (KAS-Voll-Lauf nur auf expliziten Befehl)
-- [ ] **LDAP Phase 2 (nach Hetzner):** `ldap.local.php` + Hybrid-Login testen · Plugin-Code aus No-Repo-Chat
+- [ ] **LDAP Phase 2 (nach Hetzner):** tokenarm [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) (**LP0–LP1 ✅** · weiter **LP2** Repo-Prep; Live **LP3–LP8** erst nach Server-Gate) · Fach [`LDAP-INTEGRATION.md`](LDAP-INTEGRATION.md)
 - [~] **Amazon Business Stufe 2** — Code A0–A5 ✅ (Selftest `bin/amazon-business-stufe2-selftest.php`) · Fach: [`AMAZON-BUSINESS-STUFE2.md`](AMAZON-BUSINESS-STUFE2.md) · Plan: [`AMAZON-BUSINESS-REST-PLAN.md`](AMAZON-BUSINESS-REST-PLAN.md) · **[x] erst nach Live-Bestellung** · Onboarding API = Mensch parallel
 - [x] **Zeiterfassung Phase 2** — Z2a–Z2e ✅
 - [x] **Zeiterfassung Phase 3 Schichten** — Z3a–Z3d ✅
@@ -135,7 +135,7 @@ Deploy: `bash bin/deploy-via-rsync.sh` (Cloud) oder `deploy.bat` (PC) → `bash 
 | Wartungsmodus einheitlicher Code | `WebsiteMaintenanceRenderer` |
 | Website-Menü Icons (Lucide) | `src/Website/` |
 
-Doku: `BUCHHALTUNG-BELEGKETTE.md`, `BELEGKETTE-DARSTELLUNG.md`, `ARBEITSVERTRAG-VORLAGEN-HINWEIS.md`, `LDAP-INTEGRATION.md`, `LAGER-WIRTSCHAFT.md`, `ZEITERFASSUNG-PLAN.md`
+Doku: `BUCHHALTUNG-BELEGKETTE.md`, `BELEGKETTE-DARSTELLUNG.md`, `ARBEITSVERTRAG-VORLAGEN-HINWEIS.md`, `LDAP-INTEGRATION.md`, `LDAP-PHASE2-REST-PLAN.md`, `LAGER-WIRTSCHAFT.md`, `ZEITERFASSUNG-PLAN.md`
 
 ---
 
@@ -191,7 +191,7 @@ Basis: [`TESTLISTE-2026-08-21.md`](TESTLISTE-2026-08-21.md) Abschnitt K
 |-------|------|
 | Stripe Live | `SHOP-TODO.md` |
 | ELSTER/ERiC live | `ELSTER-ERIC-TODO.md` |
-| LDAP / dg-user live | `LDAP-INTEGRATION.md` |
+| LDAP / dg-user live | `LDAP-PHASE2-REST-PLAN.md` (LP0–LP10) · Fach `LDAP-INTEGRATION.md` |
 | PHP 8.5 KAS-Umstellung | `PHP85-TEST-HANDOFF.md` |
 | Nextcloud cloud.ganz-om.de | `CLOUD-NEXTCLOUD-RESTORE.md` |
 | Zeiterfassung Ph.3–6 (nach Z2) | `ZEITERFASSUNG-PLAN.md` *(Code Z2–Z7 erledigt — Zeile historisch)* |
@@ -239,7 +239,8 @@ Nur **1 Cloud-Chat** + **1 Lokal-Chat** behalten. Agent kann nicht archivieren �
 | `ARBEITSVERTRAG-VORLAGEN-HINWEIS.md` | Vertragsvorlagen (Rechtliches) |
 | `MULTI-FIRMA-KONZEPT.md` | Multi-Firma, Umfirmierung, Pakete/Rabatt |
 | `HANDOFF-WEBSITE-MENU-ICONS.md` | Menü-Icons Phase 2 |
-| `LDAP-INTEGRATION.md` | LDAP-Vorbereitung |
+| `LDAP-INTEGRATION.md` | LDAP-Vorbereitung (Phase 1) |
+| `LDAP-PHASE2-REST-PLAN.md` | LDAP Phase 2 tokenarm LP0–LP10 (hybrid → Smoke → optional ldap_only / WP) |
 | `LAGER-WIRTSCHAFT.md` | Lager |
 | `ARTIKEL-EIGENSCHAFTEN-PLAN.md` | Artikel-/Leistungsmerkmale, Branchengruppen, Lager-Read AP5 ✅, Anlage AP6 ✅, Historie AP7 ✅, Varianten/Einheiten AP8 ✅, Chargen/Serien/MHD AP9 ✅; nächster Block AP10+ (Issue #1) |
 | `KOMMUNIKATION-POSTFAECHER-TODO.md` | Kommunikation: Postfächer P1–P6 (eigene UI) |
