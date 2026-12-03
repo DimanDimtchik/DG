@@ -81,8 +81,8 @@ Stand: **2026-12-03** · Branch-Empfehlung: `DG/mobile-ma-…`
 |-------|--------|--------|
 | **MF0** | Doc / Inventar | [x] 2026-12-02 |
 | **MF1** | Lib-Split (ohne Verhaltensänderung) | [x] MF1a–f ✅ |
-| **MF2** | Auth-Härte (401, Refresh, Fehlermeldungen) | [~] MF2a ✅ · MF2b ✅ |
-| **MF3** | Screen-Politur (Stempel → Profil) | [~] MF3a ✅ |
+| **MF2** | Auth-Härte (401, Refresh, Fehlermeldungen) | [~] MF2a–b ✅ auf master · **MF2c ✅ Code, Merge nach master offen** |
+| **MF3** | Screen-Politur (Stempel → Profil) | [~] MF3a ✅ (dieser Branch; nach Merge) |
 | **MF4** | Staff-Push (API + App, M1d wiederverwenden) | [ ] |
 | **MF5** | Tests / Analyze | [ ] |
 | **MF6** | Store-Prep (ohne Secrets) | [ ] |
@@ -132,7 +132,7 @@ Ziel: `main.dart` wartbar; **kein** Feature-Zuwachs in diesem Block.
 |----|---------|-------|--------|---------|
 | MF2a | Einheitliche API-Fehler: `ok==false` / HTTP → **menschliche** Meldung; bei 401 Session beenden → Bootstrap/Login | 🟡 | [x] 2026-12-03 | `api_client.dart`, Login/Shell |
 | MF2b | Silent Refresh über `POST /api/mobile/auth/refresh` (vor Ablauf / bei 401 einmalig) + Token in Prefs | 🟡 | [x] 2026-12-03 | `api_client.dart`, Prefs-Keys |
-| MF2c | Offline/Timeout-Text („Keine Verbindung zur CRM-Adresse.“) ohne Stacktrace in UI | 🟢 | [ ] | betroffene Screens / Client |
+| MF2c | Offline/Timeout-Text („Keine Verbindung zur CRM-Adresse.“) ohne Stacktrace in UI | 🟢 | [x] 2026-12-03 Parallel-Branch `DG/mobile-ma-mf2c-offline-b52a` — **noch nicht auf master** | `api_client.dart`, Tabs/Login/Signatur |
 
 **Prompt MF2a:**  
 `Nur Mini-ID MF2a laut docs/MOBILE-MA-FLUTTER-REST-PLAN.md. ApiClient + 401→Login. Kein Push. Kein Lib-Split außer Imports.`
@@ -216,7 +216,8 @@ Voraussetzung: Migration **171**, `MobilePush*` Klassen (M1d ✅).
 6. **MF5** + **MF6** parallel möglich  
 7. **MF7** Abschluss  
 
-**Nächster Code-Chat:** `MF2c` (Offline/Timeout-Text) oder `MF3b` (Abwesenheit-UX).
+**Nächster Schritt:** zuerst **MF2c** und **MF3a** nach `master` mergen (Reihenfolge: MF2c vor MF3a wegen `clock_tab`/`userFacingError`).  
+**Nächster Code-Chat danach:** `MF3b` (Abwesenheit-UX).
 
 ---
 
