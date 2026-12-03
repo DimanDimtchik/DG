@@ -96,7 +96,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | **LP7** | Gruppen→Rollen + JIT-Nachweis | [x] LP7a–b ✅ 2026-12-03 | 🔴 |
 | **LP8** | Optional `ldap_only` (nach Hybrid grün) | [x] LP8a–c ✅ 2026-12-03 | 🔴 |
 | **LP9** | ~~WordPress~~ | [x] **gestrichen** | — |
-| **LP10** | Closeout Docs/Haken | [~] LP10a ✅ · LP10b–c offen | 🟢 |
+| **LP10** | Closeout Docs/Haken | [~] LP10a–b ✅ · LP10c offen | 🟢 |
 
 **Reihenfolge:** LP0–LP1 ✅ → LP2a–b ✅ → (**LP2c** optional) → **LP3** → LP4 → LP5 → LP6 → (LP7) → (LP8) → LP10.  
 **LP3+** nur mit Auftrag auf GEX45. DNS-Cutover **PB4** ist **kein** Blocker für Probe-LDAP auf `crm-gex` / GEX-Instanz.
@@ -307,13 +307,18 @@ WordPress / dg-user / OpenStage **nicht** Teil Phase 2. Historische Notizen nur 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | LP10a | `LDAP-INTEGRATION.md` Checkliste abhaken | 🟢 | [x] 2026-12-03 |
-| LP10b | `TODOS.md` + IQ-STROM §C2 Haken | 🟢 | [ ] |
+| LP10b | `TODOS.md` + IQ-STROM §C2 Haken | 🟢 | [x] 2026-12-03 |
 | LP10c | Welche Instanzen hybrid/ldap_only (nur Ops-Doc) | 🟢 | [ ] |
 
 **Nachweis LP10a:** In [`LDAP-INTEGRATION.md`](LDAP-INTEGRATION.md) § Checkliste Go-Live sind alle technischen Haken LP3–LP8 (Migration 078, Readiness, Hybrid-Login, Gruppen/JIT, Break-Glass, ldap_only Freigabe/Smoke/Rollback) **[x]**. Offen nur Doc-Closeout **LP10b** (TODOS + IQ-STROM §C2) und **LP10c** (Instanz-Modi Ops-Doc). Kein Code, kein Ops, keine Secrets, kein WordPress.
 
 **Prompt LP10a:**  
 `Nur Mini-ID LP10a laut docs/LDAP-PHASE2-REST-PLAN.md. Nur LDAP-INTEGRATION.md Checkliste abhaken. Kein TODOS/IQ-STROM (LP10b). Kein Instanz-Ops-Doc (LP10c).`
+
+**Nachweis LP10b:** [`TODOS.md`](TODOS.md) Prioritäten-Zeile LDAP Phase 2 und [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) §C2 auf Stand **LP10a–b ✅**, weiter **LP10c**. Checkliste in [`LDAP-INTEGRATION.md`](LDAP-INTEGRATION.md) LP10b **[x]**. Kein Instanz-Ops-Doc (LP10c), kein Code, keine Secrets.
+
+**Prompt LP10b:**  
+`Nur Mini-ID LP10b laut docs/LDAP-PHASE2-REST-PLAN.md. Nur TODOS.md + IQ-STROM §C2 Haken. Kein Instanz-Ops-Doc (LP10c).`
 
 ---
 
@@ -325,7 +330,7 @@ WordPress / dg-user / OpenStage **nicht** Teil Phase 2. Historische Notizen nur 
 - [x] Keine Secrets in Git (`ldap.local.php` nicht committed) — LP4a–c
 - [x] AuditLog Login nachvollziehbar — `login_success` LDAP (LP6a) + lokal (LP6c); `login_failed` Hybrid (LP6b)
 
-Optional: LP7 ✅ → LP8 ✅ → LP10 (LP10a ✅ · LP10b–c offen).
+Optional: LP7 ✅ → LP8 ✅ → LP10 (LP10a–b ✅ · LP10c offen).
 
 ---
 

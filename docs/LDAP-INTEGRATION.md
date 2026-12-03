@@ -160,7 +160,7 @@ Abgehakt und zerlegt in [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) (
 
 **LP10a (2026-12-03):** Technische Go-Live-Haken (LP3–LP8) in dieser Checkliste abgehakt. Doc-Closeout getrennt:
 
-- [ ] `docs/TODOS.md` + IQ-STROM §C2 Haken (LP10b)
+- [x] `docs/TODOS.md` + IQ-STROM §C2 Haken (LP10b 2026-12-03)
 - [ ] Welche Instanzen hybrid/`ldap_only` — nur Ops-Doc (LP10c)
 
 ---
