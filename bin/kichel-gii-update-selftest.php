@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * KL4 / MS5a — TOC-Diff / Snapshot (offline Fixtures).
+ * KL4 / MS5a–b — TOC-Diff / Snapshot (offline Fixtures).
  * Usage: php bin/kichel-gii-update-selftest.php
  */
 if (!defined('DG_ROOT')) {
@@ -15,7 +15,9 @@ $fixDir = DG_ROOT . '/tests/fixtures/kichel';
 $tocA = $fixDir . '/gii-toc-mini.xml';
 $workDir = sys_get_temp_dir() . '/kichel-kl4-' . bin2hex(random_bytes(4));
 $workDirMs = sys_get_temp_dir() . '/kichel-ms5a-' . bin2hex(random_bytes(4));
+$workDirMsNew = sys_get_temp_dir() . '/kichel-ms5b-' . bin2hex(random_bytes(4));
 $tocB = $workDir . '/gii-toc-changed.xml';
+$tocMsChanged = $workDirMs . '/gii-toc-milog-changed.xml';
 
 function kl4_assert(bool $ok, string $label, mixed $detail = null): void
 {
@@ -35,6 +37,9 @@ try {
     }
     if (!is_dir($workDirMs) && !mkdir($workDirMs, 0775, true) && !is_dir($workDirMs)) {
         throw new RuntimeException('workDirMs');
+    }
+    if (!is_dir($workDirMsNew) && !mkdir($workDirMsNew, 0775, true) && !is_dir($workDirMsNew)) {
+        throw new RuntimeException('workDirMsNew');
     }
 
     // Erster Stand: Snapshot aus Mini-TOC
@@ -152,8 +157,65 @@ try {
     $unchangedMs = $checkMs2['diff']['unchanged'];
     sort($unchangedMs);
     kl4_assert($unchangedMs === $expectedAdded, 'MS5a all MS keys unchanged', $unchangedMs);
+
+    // MS5b — Diff: Titeländerung (MiLoG) bei gleichbleibendem Needle
+    $tocXml = file_get_contents($tocA);
+    if ($tocXml === false) {
+        throw new RuntimeException('tocA for MS5b');
+    }
+    $tocMsXml = str_replace(
+        'Gesetz zur Regelung eines allgemeinen Mindestlohns',
+        'Gesetz zur Regelung eines allgemeinen Mindestlohns (geändert)',
+        $tocXml
+    );
+    kl4_assert($tocMsXml !== $tocXml, 'MS5b toc title mutated');
+    file_put_contents($tocMsChanged, $tocMsXml);
+
+    $checkMsTitle = KichelGiiUpdater::check($msLaws, $tocMsChanged, $workDirMs, false);
+    kl4_assert($checkMsTitle['diff']['changed'] === ['MiLoG'], 'MS5b MiLoG title changed', $checkMsTitle['diff']['changed']);
+    kl4_assert($checkMsTitle['to_import'] === ['MiLoG'], 'MS5b only MiLoG to import', $checkMsTitle['to_import']);
+    kl4_assert($checkMsTitle['diff']['added'] === [], 'MS5b no added on title change');
+    kl4_assert(in_array('MiLoV5', $checkMsTitle['diff']['unchanged'], true), 'MS5b MiLoV5 unchanged');
+    kl4_assert(in_array('SGB4', $checkMsTitle['diff']['unchanged'], true), 'MS5b SGB4 unchanged');
+    kl4_assert(in_array('SGB5', $checkMsTitle['diff']['unchanged'], true), 'MS5b SGB5 unchanged');
+    $newTitle = (string) ($checkMsTitle['diff']['details']['MiLoG']['new']['title'] ?? '');
+    kl4_assert(str_contains($newTitle, '(geändert)'), 'MS5b detail new title', $newTitle);
+
+    $applyMsTitle = KichelGiiUpdater::apply($msLaws, $tocMsChanged, $workDirMs, false, false);
+    kl4_assert($applyMsTitle['to_import'] === ['MiLoG'], 'MS5b apply only MiLoG');
+    $checkMsTitle2 = KichelGiiUpdater::check($msLaws, $tocMsChanged, $workDirMs, false);
+    kl4_assert($checkMsTitle2['to_import'] === [], 'MS5b stable after title apply');
+    kl4_assert($checkMsTitle2['diff']['changed'] === [], 'MS5b no changed after apply');
+
+    // MS5b — Diff: neues Gesetz (Teilmenge → volle MS_LAWS → SGB4/SGB5 added)
+    $subset = ['MiLoG', 'MiLoV5'];
+    $applySubset = KichelGiiUpdater::apply($subset, $tocA, $workDirMsNew, false, false);
+    $subsetKeys = array_keys($applySubset['snapshot']['laws'] ?? []);
+    sort($subsetKeys);
+    kl4_assert($subsetKeys === ['MiLoG', 'MiLoV5'], 'MS5b subset snapshot', $subsetKeys);
+
+    $checkExpand = KichelGiiUpdater::check($msLaws, $tocA, $workDirMsNew, false);
+    kl4_assert($checkExpand['diff']['added'] === ['SGB4', 'SGB5'], 'MS5b new laws added', $checkExpand['diff']['added']);
+    kl4_assert($checkExpand['diff']['changed'] === [], 'MS5b expand no changed');
+    $toImportExpand = $checkExpand['to_import'];
+    sort($toImportExpand);
+    kl4_assert($toImportExpand === ['SGB4', 'SGB5'], 'MS5b to_import only new', $checkExpand['to_import']);
+    kl4_assert(in_array('MiLoG', $checkExpand['diff']['unchanged'], true), 'MS5b MiLoG still unchanged');
+    kl4_assert(in_array('MiLoV5', $checkExpand['diff']['unchanged'], true), 'MS5b MiLoV5 still unchanged');
+
+    $applyExpand = KichelGiiUpdater::apply($msLaws, $tocA, $workDirMsNew, false, false);
+    $expandImport = $applyExpand['to_import'];
+    sort($expandImport);
+    kl4_assert($expandImport === ['SGB4', 'SGB5'], 'MS5b apply imports new laws', $applyExpand['to_import']);
+    $snapExpandKeys = array_keys($applyExpand['snapshot']['laws'] ?? []);
+    sort($snapExpandKeys);
+    kl4_assert($snapExpandKeys === $expectedAdded, 'MS5b snapshot after expand', $snapExpandKeys);
+
+    $checkExpand2 = KichelGiiUpdater::check($msLaws, $tocA, $workDirMsNew, false);
+    kl4_assert($checkExpand2['diff']['added'] === [], 'MS5b no added after expand apply');
+    kl4_assert($checkExpand2['to_import'] === [], 'MS5b stable after expand');
 } finally {
-    foreach ([$workDir, $workDirMs] as $dir) {
+    foreach ([$workDir, $workDirMs, $workDirMsNew] as $dir) {
         foreach (glob($dir . '/*') ?: [] as $f) {
             @unlink($f);
         }
@@ -165,5 +227,5 @@ if ($failed > 0) {
     echo "FAILED: {$failed}\n";
     exit(1);
 }
-echo "OK KL4/MS5a selftest\n";
+echo "OK KL4/MS5a–b selftest\n";
 exit(0);

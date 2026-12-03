@@ -771,7 +771,7 @@ KR0 ✅
 ## 12. Nächster konkreter Schritt
 
 **KH0–3 ✅** · **KI0 ✅** (Intent-LLM vorerst nein, KI1–3 geparkt).  
-Korpus-Erweiterung **MiLoG / MiLoV / SGB IV–V:** tokenarm [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md) (**MS0–MS4 ✅** · **MS5a ✅**, MS5b+ nach Auftrag).  
+Korpus-Erweiterung **MiLoG / MiLoV / SGB IV–V:** tokenarm [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md) (**MS0–MS5 ✅**, MS6+ nach Auftrag).  
 Nächste optional **KU** oder Roadmap außerhalb.  
 **Kein** KT/KP ohne neues Gate · **kein** KI1 ohne Freigabe §5.1.
 
