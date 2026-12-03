@@ -53,10 +53,8 @@ class _LoginPageState extends State<LoginPage> {
         ),
         (_) => false,
       );
-    } on ApiException catch (e) {
-      setState(() => _error = e.message);
     } catch (e) {
-      setState(() => _error = ApiClient.humanMessage(cause: e));
+      setState(() => _error = ApiClient.userFacingError(e));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

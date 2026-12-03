@@ -38,25 +38,39 @@ class _ClockTabState extends State<ClockTab> {
   }
 
   Future<void> _load({bool silent = false}) async {
-    final res = await widget.client.get('/api/mobile/staff/clock');
-    if (!mounted) return;
-    setState(() {
-      if (res['ok'] == true) {
-        _data = res['data'] as Map<String, dynamic>;
-        _error = null;
-      } else if (!silent) {
-        _error = res['error']?.toString();
-      }
-    });
+    try {
+      final res = await widget.client.get('/api/mobile/staff/clock');
+      if (!mounted) return;
+      setState(() {
+        if (res['ok'] == true) {
+          _data = res['data'] as Map<String, dynamic>;
+          _error = null;
+        } else if (!silent) {
+          _error = res['error']?.toString();
+        }
+      });
+    } catch (e) {
+      if (!mounted || silent) return;
+      setState(() => _error = ApiClient.userFacingError(e));
+    }
   }
 
   Future<void> _event(String type) async {
-    final res = await widget.client.post('/api/mobile/staff/clock', {'event_type': type});
-    if (!mounted) return;
-    if (res['ok'] == true) {
-      setState(() => _data = res['data'] as Map<String, dynamic>);
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${res['error']}')));
+    try {
+      final res = await widget.client.post('/api/mobile/staff/clock', {'event_type': type});
+      if (!mounted) return;
+      if (res['ok'] == true) {
+        setState(() => _data = res['data'] as Map<String, dynamic>);
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('${res['error']}')),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(ApiClient.userFacingError(e))),
+      );
     }
   }
 
