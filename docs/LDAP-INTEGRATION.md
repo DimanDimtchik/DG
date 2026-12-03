@@ -39,7 +39,7 @@ Zentraler Benutzerstamm (LDAP/OpenLDAP oder FreeIPA). Das CRM meldet Nutzer am V
 
 - Root-Server **GEX45-1**, Ubuntu 26.04 LTS, HEL1 — siehe [`SERVER-MIGRATION.md`](SERVER-MIGRATION.md) / [`PHASE-B-REST-PLAN.md`](PHASE-B-REST-PLAN.md).
 - CRM-Probe: `https://crm-gex.ganz-soft.de/login` (PB2 ✅). DNS-Cutover Produktivdomains = **PB4** (kein LDAP-Blocker für Probe).
-- Phase 2: **php-ldap ✅** (`php8.5-ldap` auf GEX45, LP3a) → Verzeichnis anbinden, hybrid testen → [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md).
+- Phase 2: **php-ldap ✅** (`php8.5-ldap` auf GEX45, LP3a) · **Verzeichnis ❌** (LP3b: kein LDAP/LDAPS erreichbar von GEX45) → erst Verzeichnis provisionieren, dann anbinden/hybrid → [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md).
 
 ### All-Inkl Kasserver (Alt / parallel)
 
