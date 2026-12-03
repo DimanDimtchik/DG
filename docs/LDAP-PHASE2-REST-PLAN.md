@@ -90,7 +90,7 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | **LP4** | `ldap.local.php` auf Zielinstanz (ohne Commit) | [x] LP4a–c ✅ 2026-12-03 | 🔴 |
 | **LP5** | CRM-Einstellungen hybrid + JIT/Rolle | [~] LP5b ✅ · LP5a offen | 🔴 |
 | **LP6** | Hybrid-Login Smoke + Audit | [x] LP6a–c ✅ 2026-12-03 | 🔴 |
-| **LP7** | Gruppen→Rollen + JIT-Nachweis | [~] LP7a ✅ · LP7b offen | 🔴 |
+| **LP7** | Gruppen→Rollen + JIT-Nachweis | [x] LP7a–b ✅ 2026-12-03 | 🔴 |
 | **LP8** | Optional `ldap_only` (nach Hybrid grün) | [ ] | 🔴 |
 | **LP9** | ~~WordPress~~ | [x] **gestrichen** | — |
 | **LP10** | Closeout Docs/Haken | [ ] | 🟢 |
@@ -232,12 +232,17 @@ Phase-1-Code ist fertig (Migration **078**, Client, UI, Readiness). **GEX45-1** 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | LP7a | `group_role_map` → CRM-Rolle | 🔴 | [x] 2026-12-03 |
-| LP7b | JIT an/aus Nachweis | 🔴 | [ ] |
+| LP7b | JIT an/aus Nachweis | 🔴 | [x] 2026-12-03 |
 
-**Ops-Nachweis LP7a (ohne Secrets):** Probe `instances/ganz-om.de` / OpenLDAP `dc=gex45,dc=local`. `group_role_map` in Instanz-`ldap.local.php`: `crm-admins→administrator`, `crm-staff→dg_eigenmitarbeiter`. Verzeichnis: `ou=groups` · `cn=crm-admins` (`groupOfNames`) · User `uid=cursor` mit `memberOf` · Overlay `memberof` aktiv. CRM-Modus bereits **hybrid** · Readiness Exit 0. Nachweis: (1) Reflection `mapEntryToProfile` → cursor=`administrator`, synthetisch crm-staff=`dg_eigenmitarbeiter`, ohne Gruppe=`default_role`. (2) Live `LdapAuthenticator::authenticate('cursor')` + `UserRepository::syncFromLdap` → `dg_users.role=administrator`, `auth_source=ldap`. Repo: `resolveRole` normalisiert via `CrmRole`; Offline `php bin/ldap-group-role-lp7a-selftest.php`. Keine Secrets in Git. Weiter **LP7b** (JIT an/aus).
+**Ops-Nachweis LP7a (ohne Secrets):** Probe `instances/ganz-om.de` / OpenLDAP `dc=gex45,dc=local`. `group_role_map` in Instanz-`ldap.local.php`: `crm-admins→administrator`, `crm-staff→dg_eigenmitarbeiter`. Verzeichnis: `ou=groups` · `cn=crm-admins` (`groupOfNames`) · User `uid=cursor` mit `memberOf` · Overlay `memberof` aktiv. CRM-Modus bereits **hybrid** · Readiness Exit 0. Nachweis: (1) Reflection `mapEntryToProfile` → cursor=`administrator`, synthetisch crm-staff=`dg_eigenmitarbeiter`, ohne Gruppe=`default_role`. (2) Live `LdapAuthenticator::authenticate('cursor')` + `UserRepository::syncFromLdap` → `dg_users.role=administrator`, `auth_source=ldap`. Repo: `resolveRole` normalisiert via `CrmRole`; Offline `php bin/ldap-group-role-lp7a-selftest.php`. Keine Secrets in Git.
 
 **Prompt LP7a:**  
 `Nur Mini-ID LP7a laut docs/LDAP-PHASE2-REST-PLAN.md. Nur group_role_map → CRM-Rolle. Keine Secrets. Kein WordPress. Kein ldap_only.`
+
+**Ops-Nachweis LP7b (ohne Secrets):** Probe `instances/ganz-om.de`, Modus **hybrid**. Neuer OpenLDAP-User `uid=jitprobe` in `cn=crm-staff` (Passwort nur `/root/dg-ldap-ops/jitprobe-lp7b.pass`, nicht Git). **JIT an:** `authenticate` + `syncFromLdap` legt `dg_users` an (`role=dg_eigenmitarbeiter`, `auth_source=ldap`). **JIT aus:** CRM-Zeile entfernt, `jit_provision=false` → `syncFromLdap` → **null**, `AuthService::attempt` → **false**, kein neuer Datensatz. Danach JIT wieder **an**, User erneut provisioniert. Kein `ldap_only`. Keine Secrets in Docs. Weiter optional **LP8**.
+
+**Prompt LP7b:**  
+`Nur Mini-ID LP7b laut docs/LDAP-PHASE2-REST-PLAN.md. Nur JIT an/aus Nachweis. Kein ldap_only. Keine Secrets in Docs.`
 
 ### LP8 — Optional ldap_only
 
