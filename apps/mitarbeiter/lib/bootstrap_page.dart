@@ -7,7 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'api_client.dart';
 import 'format_de.dart';
 import 'login_page.dart';
-import 'main.dart' show ShellPage;
+import 'shell_page.dart';
 
 class BootstrapPage extends StatefulWidget {
   const BootstrapPage({super.key});
