@@ -79,7 +79,7 @@ Nach **KL0–5** (AO/UStG/EStG/HGB + BFH-Pilot) fehlen Mindestlohn- und Sozialve
 | **MS2b** | Whitelist + Import **MiLoV** (aktuell `milov5`) + Hinweis Re-Point | 🟡 | [x] 2026-12-03 |
 | **MS2c** | Whitelist + Import **SGB IV** (`sgb_4`) | 🟡 | [x] 2026-12-03 |
 | **MS2d** | Whitelist + Import **SGB V** (`sgb_5`) — eigener Schritt (Volumen) | 🟡 | [x] 2026-12-03 |
-| **MS3** | Offline-Fixtures + Selftests (Parser/Index/Retriever) | 🟡 | [~] **MS3a–b ✅** · MS3c offen |
+| **MS3** | Offline-Fixtures + Selftests (Parser/Index/Retriever) | 🟡 | [x] 2026-12-03 (**MS3a–c**) |
 | **MS4** | Kurztexte Orientierung (CRM-Pfade Lohn/HR; **keine** %-Hardcodes) | 🟡 | [ ] |
 | **MS5** | KL4-Updater: neue Abkürzungen im Snapshot/Diff | 🟡 | [ ] |
 | **MS6** | Dev-Import `ganz-om.de` + Super-Kichel-/Protokoll-Smoke | 🔴 | [ ] |
@@ -215,7 +215,7 @@ TOC-Quelle: [`gii-toc.xml`](https://www.gesetze-im-internet.de/gii-toc.xml) (Pro
 |------|--------|--------|
 | **MS3a** | Mini-Fixtures XML (MiLoG-§1 und/oder MiLoV-§1; optional SGB-IV-Schnipsel) unter `tests/fixtures/kichel/` | [x] 2026-12-03 |
 | **MS3b** | `kichel-gii-import-selftest` / statute-index / retriever erweitern oder eigene `bin/kichel-milog-sgb-selftest.php` | [x] 2026-12-03 |
-| **MS3c** | Suite-Haken (`kichel-rag-suite-selftest`) — nur wenn Suite-Konvention das verlangt | [ ] |
+| **MS3c** | Suite-Haken (`kichel-rag-suite-selftest`) — nur wenn Suite-Konvention das verlangt | [x] 2026-12-03 |
 
 ### MS3a — Mini-Fixtures ✅ 2026-12-03
 
@@ -251,11 +251,22 @@ Eigene Datei `bin/kichel-milog-sgb-selftest.php` (statt die schon langen KL1/KL2
 
 **Abnahme MS3b:** `php bin/kichel-milog-sgb-selftest.php` offline grün.
 
-**Nächste:** **MS3c** (Suite) oder **MS4**.
+**Nächste:** **MS3c**.
 
-**Abnahme MS3 (gesamt):** offline grün, kein Netz — nach MS3b(/c).
+### MS3c — Suite-Haken ✅ 2026-12-03
 
-**Nächste nach MS3:** **MS4**.
+Suite-Konvention wie KL3c/KL4c/KL5: neuer Offline-Selftest gehört in `bin/kichel-rag-suite-selftest.php`.
+
+| Teil | Inhalt |
+|------|--------|
+| **MS3c1** | Eintrag `kichel-milog-sgb-selftest.php` nach statute-retriever | [x] |
+| **MS3c2** | Suite läuft den Script (Exit 0) | [x] |
+
+**Abnahme MS3c:** Suite listet den Script; `php bin/kichel-milog-sgb-selftest.php` grün (voller Suite-Lauf optional, teuer).
+
+**Abnahme MS3 (gesamt):** offline grün — MS3a–c ✅.
+
+**Nächste:** **MS4**.
 
 ---
 
@@ -346,3 +357,4 @@ SKP/OpenHands bleibt getrennt. Ollama/Proxy (SKC) weiter Voraussetzung für Form
 | 2026-12-03 | **MS2d ✅** Whitelist `SGB5`/`sgb_5` · Host-Fallback-Hinweis · Fixture Krankenkasse/Versicherungspflicht · Index → `gii:sgb5:` |
 | 2026-12-03 | **MS3a ✅** Fixture-Inventar MiLoG/MiLoV5/SGB4/SGB5 unter `tests/fixtures/kichel/` abgenommen (XML mit MS2a–d); Selftests offline grün; MS3b–c offen |
 | 2026-12-03 | **MS3b ✅** `bin/kichel-milog-sgb-selftest.php` · Law-Hints MiLo/SGB · LegalPages ohne Melde-/Versicherungspflicht-Fehltreffer · MS3c Suite offen |
+| 2026-12-03 | **MS3c ✅** Suite-Haken `kichel-milog-sgb-selftest.php` in `kichel-rag-suite-selftest.php` · MS3 geschlossen · weiter MS4 |
