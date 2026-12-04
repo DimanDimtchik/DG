@@ -175,5 +175,23 @@ Ursache vieler Overview-/Log-Meldungen nach Cutover (+ Upgrade auf **35.0.3**):
 | Redis Sock | `redis.port=0` (bereits) |
 | Alte Log-Zähler | `nextcloud.log` rotiert |
 
-**Offen / bewusst später:** MetaVox ohne Team-Folders · Whiteboard-WebSocket · OCRmyPDF · MariaDB-Tuning (Buffer-Pool etc., Serverinfo-Hinweise). **ClamAV ✅**.
+**Offen / bewusst später:** MetaVox ohne Team-Folders · Whiteboard-WebSocket · OCRmyPDF. **ClamAV ✅** · **MariaDB-Tuning ✅** (`/etc/mysql/mariadb.conf.d/99-gex-shared-tuning.cnf`: Buffer-Pool 4 G, Log 256 M, tmp 64 M, slow log, READ-COMMITTED — shared Host, nicht 60 % RAM).
+
+---
+
+## 8. MariaDB shared tuning (2026-12-04)
+
+Datei: `/etc/mysql/mariadb.conf.d/99-gex-shared-tuning.cnf`
+
+| Setting | Wert | Begründung |
+|---------|------|------------|
+| `innodb_buffer_pool_size` | **4G** | Alle DBs ~1,2 GiB Daten; Host shared (PHP/ClamAV/Redis) — nicht 60 % von 62 GiB |
+| `innodb_log_file_size` | **256M** | Schreibdurchsatz; MariaDB 11.8 Ubuntu ohne `innodb_redo_log_capacity` |
+| `tmp_table_size` / `max_heap_table_size` | **64M** | weniger Temp-Tables auf Disk |
+| `max_connections` | **200** | Peak war niedrig (~5) |
+| `max_allowed_packet` | **64M** | größere Packets |
+| `slow_query_log` / `long_query_time` | ON / **2** | Beobachtung |
+| `transaction_isolation` | **READ-COMMITTED** | NC/CRM |
+
+Hinweis: Serverinfo-Advisor nutzt teils Lifetime-Counter (Aborted/Replica) — nach Tuning können Warnungen in der UI noch kurz nachziehen.
 
