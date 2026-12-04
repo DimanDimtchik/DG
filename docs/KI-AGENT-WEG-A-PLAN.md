@@ -24,7 +24,7 @@
 | ID | Aufgabe | Geschätzt | Status |
 |----|---------|-----------|--------|
 | **KA0** | Entscheidung: **Cline** (nicht Roo; Roo optional später) · Doc-Haken hier | 🟢 0,5 h | [x] 2026-11-11 |
-| **KA1** | Plugin + Tunnel + Base URL + Modell + Smoke „Hallo“ — Kind-IDs **KA1a–d** | 🔴 0,5–1 Tag | [~] KA1a ✅ |
+| **KA1** | Plugin + Tunnel + Base URL + Modell + Smoke „Hallo“ — Kind-IDs **KA1a–d** | 🔴 0,5–1 Tag | [~] KA1a+KA1b ✅ |
 | **KA2** | Websuche: Brave **oder** Tavily API-Key im Plugin · Test: „Suche X, 5 Bulletpoints“ | 🔴 0,5–1 Tag | [ ] |
 | **KA3** | Repo-Smoke im DG-Clone: kleine Doc-Datei anlegen lassen (ohne Auto) | 🔴 0,5 Tag | [ ] |
 | **KA4** | Laptop gleiche Config · Firewall/URL ok · Kurztest | 🔴 0,5 Tag | [ ] |
@@ -34,7 +34,7 @@
 **Reihenfolge:** KA0 → KA1a→d → KA2 → KA3 → KA4 · KA5 nach stabil · KA6 Abschluss.
 
 **Chat-Prompt:**  
-`Nur Mini-ID KA1a laut docs/KI-AGENT-WEG-A-PLAN.md. Kein Weg B. Kein CRM-Cutover.`
+`Nur Mini-ID KA1c laut docs/KI-AGENT-WEG-A-PLAN.md. Kein Weg B. Kein CRM-Cutover.`
 
 **Nicht im Agent-Chat:** Weg B / Kichel / Super-Kichel-Install · CRM-Cutover · Roo parallel erfinden · Secrets/IPs committen.
 
@@ -47,7 +47,7 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | **KA1a** | Install-/Config-Checkliste (Doc): Extension, Provider, Base URL, Modell, Key, Tunnel-Voraussetzung | 🟢 | [x] 2026-12-04 · § KA1a unten |
-| **KA1b** | SSH-Tunnel PC → GEX `11434` · Smoke `http://127.0.0.1:11434/api/version` | 🔴 Mensch | [ ] |
+| **KA1b** | SSH-Tunnel → GEX `11434` · Smoke `http://127.0.0.1:11434/api/version` | 🟢 | [x] 2026-12-04 · § KA1b unten |
 | **KA1c** | Cline-Plugin installieren · Provider OpenAI-compatible setzen (Werte aus KA1a) | 🔴 Mensch | [ ] |
 | **KA1d** | Smoke in Cline: „Hallo“ → Modellantwort · kurz hier abhaken | 🔴 Mensch | [ ] |
 
@@ -78,6 +78,21 @@ CRM-Proxy `llm.ganz-soft.de` (**SKC1**) ist **nicht** die Cline-Base-URL — Des
 
 **Abgrenzung:** Websuche-Keys (Brave/Tavily) = **KA2**. Repo-Datei anlegen = **KA3**. Laptop-Kopie = **KA4**.  
 **Nicht** Cline für Super-Kichel/GEX-Serverstack — dort OpenHands ([`SUPERKICHEL-SKB0-ENTSCHEIDUNG.md`](SUPERKICHEL-SKB0-ENTSCHEIDUNG.md)); Weg A = Desktop parallel.
+
+### KA1b — SSH-Tunnel + `api/version` (✅ 2026-12-04)
+
+**Scope:** nur Tunnel + Version-Smoke. Kein Cline-Plugin (**KA1c**). Kein Weg B. Kein CRM-Cutover.
+
+| Check | Ergebnis |
+|-------|----------|
+| SSH GEX | `SSH_OK` (Cloud-Agent, Secret-Key) |
+| Tunnel | `ssh -N -L 11434:127.0.0.1:11434` → lokal lauscht `127.0.0.1:11434` |
+| Smoke | `GET http://127.0.0.1:11434/api/version` → **HTTP 200** · `{"version":"0.40.16"}` |
+| Außen `Host:11434` | zu (Timeout) — Härte SKB1 bleibt |
+| Modelle (Stichprobe) | u. a. `qwen3-coder:30b-a3b-q4_K_M`, `llama3.1:8b` (für **KA1c**-Modellwahl) |
+
+**PC-Alltag** (weiterhin): PowerShell-Tunnel laut [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md) § Ollama vom PC (SKB1d); Fenster offen lassen, dann dieselbe URL.  
+**Nicht:** Base-URL auf `llm.ganz-soft.de` / öffentliches `:11434` · Plugin in diesem Schritt.
 
 ---
 
