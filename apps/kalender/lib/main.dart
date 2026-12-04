@@ -7,6 +7,10 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'api_auth.dart';
+import 'api_base_url.dart';
+import 'api_message.dart';
+
 const Color _brandTeal = Color(0xFF0F766E);
 const Color _brandTealDark = Color(0xFF115E59);
 const Color _surfaceMist = Color(0xFFF3F7F6);
@@ -522,8 +526,8 @@ class _LoginPageState extends State<LoginPage> {
         if (_register) 'name': _name.text.trim(),
       };
       final res = await client.post(path, body);
-      if (res['ok'] != true) {
-        setState(() => _error = (res['error'] ?? 'Fehler').toString());
+      if (!apiIsOk(res)) {
+        setState(() => _error = apiUserMessage(res, fallback: 'Fehler'));
         return;
       }
       final data = res['data'] as Map<String, dynamic>;
@@ -541,7 +545,7 @@ class _LoginPageState extends State<LoginPage> {
         (_) => false,
       );
     } catch (e) {
-      setState(() => _error = e.toString().replaceFirst('Invalid argument(s): ', ''));
+      setState(() => _error = apiUserMessage(e));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -677,20 +681,20 @@ class _HomePageState extends State<HomePage> {
       final bData = _dataMap(b);
       final cData = _dataMap(c);
       setState(() {
-        _bookings = (bData?['bookings'] as List?) ?? [];
-        _articles = (cData?['articles'] as List?) ?? [];
+        _bookings = apiIsOk(b) ? ((bData?['bookings'] as List?) ?? []) : _bookings;
+        _articles = apiIsOk(c) ? ((cData?['articles'] as List?) ?? []) : [];
         _bookingsError =
-            b['ok'] == true ? null : (b['error'] ?? 'Termine konnten nicht geladen werden.').toString();
-        _catalogError = c['ok'] == true
-            ? null
-            : (c['error'] ?? 'Katalog konnte nicht geladen werden.').toString();
+            apiIsOk(b) ? null : apiUserMessage(b, fallback: 'Termine konnten nicht geladen werden.');
+        _catalogError =
+            apiIsOk(c) ? null : apiUserMessage(c, fallback: 'Katalog konnte nicht geladen werden.');
         _loading = false;
       });
     } catch (e) {
       if (!mounted) return;
+      final msg = apiUserMessage(e);
       setState(() {
-        _bookingsError = e.toString();
-        _catalogError = e.toString();
+        _bookingsError = msg;
+        _catalogError = msg;
         _loading = false;
       });
     }
@@ -831,19 +835,19 @@ class _HomePageState extends State<HomePage> {
     try {
       final res = await widget.client.post('/api/mobile/customer/bookings/$id/cancel', {});
       if (!mounted) return;
-      if (res['ok'] == true) {
+      if (apiIsOk(res)) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Termin storniert.')),
         );
         await _reload();
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text((res['error'] ?? 'Storno fehlgeschlagen').toString())),
+          SnackBar(content: Text(apiUserMessage(res, fallback: 'Storno fehlgeschlagen.'))),
         );
       }
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(apiUserMessage(e))));
     } finally {
       if (mounted) setState(() => _cancellingId = null);
     }
@@ -1170,9 +1174,9 @@ class _BookSlotPageState extends State<BookSlotPage> {
       if (emp != null) q['employee_id'] = emp;
       final res = await widget.client.get('/api/mobile/customer/slots', q);
       if (!mounted) return;
-      if (res['ok'] != true) {
+      if (!apiIsOk(res)) {
         setState(() {
-          _error = (res['error'] ?? 'Zeiten nicht ladbar').toString();
+          _error = apiUserMessage(res, fallback: 'Zeiten nicht ladbar.');
           _loadingSlots = false;
         });
         return;
@@ -1185,7 +1189,7 @@ class _BookSlotPageState extends State<BookSlotPage> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = e.toString();
+        _error = apiUserMessage(e);
         _loadingSlots = false;
       });
     }
@@ -1243,7 +1247,7 @@ class _BookSlotPageState extends State<BookSlotPage> {
         });
       }
       if (!mounted) return;
-      if (book['ok'] == true) {
+      if (apiIsOk(book)) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
@@ -1259,14 +1263,16 @@ class _BookSlotPageState extends State<BookSlotPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            (book['error'] ?? (reschedule ? 'Umbuchen fehlgeschlagen' : 'Buchung fehlgeschlagen'))
-                .toString(),
+            apiUserMessage(
+              book,
+              fallback: reschedule ? 'Umbuchen fehlgeschlagen' : 'Buchung fehlgeschlagen',
+            ),
           ),
         ),
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(apiUserMessage(e))));
     } finally {
       if (mounted) setState(() => _bookingBusy = false);
     }

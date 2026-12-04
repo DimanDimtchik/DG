@@ -3300,6 +3300,178 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
     reindexGiftRows();
   });
 
+  /**
+   * Erlös → items[]; Ausgabe → Split-Zeilen (Konto leer) + Summary für Notizen.
+   *
+   * @param {Array<Object>} rawLines BO2 extract.lines
+   * @return {{mode: string, count: number, summaryLines: string[], skipped: number, skippedEmptyTitle: number, skippedNoAmount: number, skippedTitles: string[]}}
+   */
+  function applyOcrExtractLines(rawLines) {
+    var parsed = normalizeOcrExtractLines(rawLines);
+    var emptyResult = {
+      mode: 'none',
+      count: 0,
+      summaryLines: [],
+      skipped: parsed.skippedEmptyTitle + parsed.skippedNoAmount,
+      skippedEmptyTitle: parsed.skippedEmptyTitle,
+      skippedNoAmount: parsed.skippedNoAmount,
+      skippedTitles: parsed.skippedTitles,
+    };
+    if (parsed.lines.length === 0) {
+      return emptyResult;
+    }
+    if (readOnly) {
+      emptyResult.mode = 'readonly';
+      return emptyResult;
+    }
+    var filled = usesIncomeItems()
+      ? fillInvoiceItemsFromOcr(parsed.lines)
+      : fillBookingSplitsFromOcr(parsed.lines);
+    filled.skipped = parsed.skippedEmptyTitle + parsed.skippedNoAmount;
+    filled.skippedEmptyTitle = parsed.skippedEmptyTitle;
+    filled.skippedNoAmount = parsed.skippedNoAmount;
+    filled.skippedTitles = parsed.skippedTitles;
+    return filled;
+  }
+
+  function normalizeOcrExtractLines(rawLines) {
+    // BO4d — gemeinsame Logik in vendor/dg-voucher-ocr-apply.mjs (window.dgVoucherOcrApply)
+    if (window.dgVoucherOcrApply && typeof window.dgVoucherOcrApply.normalizeOcrExtractLines === 'function') {
+      return window.dgVoucherOcrApply.normalizeOcrExtractLines(rawLines);
+    }
+    return {
+      lines: [],
+      skippedEmptyTitle: Array.isArray(rawLines) ? rawLines.length : 0,
+      skippedNoAmount: 0,
+      skippedTitles: [],
+    };
+  }
+
+  function ocrLineSummary(line) {
+    var kindLabel = line.catalog_kind === 'product' ? 'Artikel' : 'Leistung';
+    var qty = formatAmount(line.quantity).replace(/,00$/, '');
+    return kindLabel + ': ' + line.title
+      + ' · ' + qty + ' ' + line.unit
+      + ' · ' + formatAmount(line.gross_amount) + ' €'
+      + ' · ' + line.tax_rate + ' %';
+  }
+
+  function fillInvoiceItemsFromOcr(lines) {
+    if (!invoiceItemsBody || !invoiceItemRowTemplate) {
+      return { mode: 'none', count: 0, summaryLines: [], skipped: 0, skippedEmptyTitle: 0, skippedNoAmount: 0, skippedTitles: [] };
+    }
+    invoiceItemsBody.innerHTML = '';
+    lines.forEach(function (line) {
+      addInvoiceItemRow();
+      var row = invoiceItemsBody.querySelector('.dg-voucher-items__row:last-child');
+      if (!row) {
+        return;
+      }
+      var queryField = row.querySelector('.dg-voucher-items-article-query');
+      var idField = row.querySelector('.dg-voucher-items-article-id');
+      var kindField = row.querySelector('.dg-voucher-items-catalog-kind');
+      var numberField = row.querySelector('.dg-voucher-items-article-number');
+      var titleField = row.querySelector('.dg-voucher-items-title');
+      var taxTypeField = row.querySelector('.dg-voucher-items-tax-type');
+      var qtyField = row.querySelector('.dg-voucher-items-quantity');
+      var unitField = row.querySelector('.dg-voucher-items-unit');
+      var priceField = row.querySelector('.dg-voucher-items-unit-price');
+      var taxField = row.querySelector('.dg-voucher-items-tax');
+      var grossField = row.querySelector('.dg-voucher-items-gross');
+      if (idField) {
+        idField.value = line.match_article_id ? String(line.match_article_id) : '';
+      }
+      if (kindField) {
+        kindField.value = line.catalog_kind;
+      }
+      if (numberField) {
+        numberField.value = line.sku || '';
+      }
+      if (titleField) {
+        titleField.value = line.title;
+      }
+      if (queryField) {
+        var kindLabel = line.catalog_kind === 'product' ? 'Artikel' : 'Leistung';
+        if (line.match_article_id && line.match_label) {
+          queryField.value = line.match_label;
+        } else {
+          queryField.value = (line.sku ? line.sku + ' — ' : '') + line.title + ' (' + kindLabel + ', aus Beleg)';
+        }
+      }
+      if (qtyField) {
+        qtyField.value = formatAmount(line.quantity).replace(/,00$/, '') || '1';
+      }
+      if (unitField) {
+        unitField.value = line.unit;
+      }
+      if (priceField) {
+        priceField.value = formatAmount(line.unit_price_gross);
+      }
+      if (grossField) {
+        grossField.value = formatAmount(line.gross_amount);
+      }
+      if (taxField) {
+        taxField.value = String(line.tax_rate);
+      }
+      if (taxTypeField) {
+        taxTypeField.value = line.tax_rate === 7 ? 'ust7' : (line.tax_rate === 0 ? 'ust0' : 'ust19');
+      }
+      updateInvoiceItemLineTotal(row, true);
+    });
+    ensureTrailingInvoiceItemRow();
+    reindexInvoiceItems();
+    syncInvoiceItemsSum();
+    syncBookingFromItems();
+    return {
+      mode: 'items',
+      count: lines.length,
+      summaryLines: lines.map(ocrLineSummary),
+    };
+  }
+
+  function fillBookingSplitsFromOcr(lines) {
+    if (!bookingBody || !bookingRowTemplate) {
+      return { mode: 'none', count: 0, summaryLines: [], skipped: 0, skippedEmptyTitle: 0, skippedNoAmount: 0, skippedTitles: [] };
+    }
+    bookingBody.innerHTML = '';
+    lines.forEach(function (line) {
+      addBookingRow();
+      var row = bookingBody.querySelector('.dg-voucher-split__row:last-child');
+      if (!row) {
+        return;
+      }
+      var grossField = row.querySelector('.dg-voucher-split-gross');
+      var taxField = row.querySelector('select[name*="[tax_rate]"], .dg-voucher-split-tax');
+      var accountField = row.querySelector('.dg-voucher-split-account');
+      var queryField = row.querySelector('.dg-voucher-split-account-query');
+      if (grossField) {
+        grossField.value = formatAmount(line.gross_amount);
+      }
+      if (taxField) {
+        taxField.value = String(line.tax_rate);
+      }
+      if (accountField) {
+        accountField.value = '';
+      }
+      if (queryField) {
+        queryField.value = '';
+        queryField.placeholder = line.title.slice(0, 80);
+      }
+    });
+    reindexBookingRows();
+    onBookingInput();
+    var desc = document.querySelector('#dg-voucher-form input[name="description"], textarea[name="description"]');
+    if (desc && !String(desc.value || '').trim()) {
+      desc.value = lines.map(function (line) { return line.title; }).join('; ').slice(0, 500);
+      desc.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    return {
+      mode: 'splits',
+      count: lines.length,
+      summaryLines: lines.map(ocrLineSummary),
+    };
+  }
+
   window.dgVoucherFormApi = {
     addBookingRow: addBookingRow,
     addInvoiceItemRow: addInvoiceItemRow,
@@ -3311,5 +3483,6 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
     onBookingInput: onBookingInput,
     syncIncomeMode: syncIncomeMode,
     syncInvoiceNumberField: syncInvoiceNumberField,
+    applyOcrExtractLines: applyOcrExtractLines,
   };
 })();

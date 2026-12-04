@@ -53,7 +53,7 @@ Nutzerfrage
 | `src/Kichel/KichelRagFact.php` | KR2: einheitliches `facts[]`-Schema + Fallback ohne Ollama |
 | `src/Kichel/KichelRetriever.php` | KR3: eine Abrufkette (Pflichtpfade → Suche → Budget → Fakten) |
 | `src/Kichel/KichelCorpus.php` | KR4: Chunks Knowledge/Nav/Media + Steuerkurztexte |
-| `src/Kichel/KichelGiiImporter.php` | KL1: GII TOC/Whitelist → ZIP → JSONL |
+| `src/Kichel/KichelGiiImporter.php` | KL1: GII TOC/Whitelist → ZIP → JSONL · Whitelist: AO/UStG/EStG/HGB + **MS** `MiLoG`/`milog`, `MiLoV5`/`milov5`, `SGB4`/`sgb_4`, `SGB5`/`sgb_5` (`MS_LAWS`; Pilot unverändert) |
 | `src/Kichel/KichelGiiXmlParser.php` | KL1: GII-XML → §/Abs.-Chunks (`statute`) |
 | `src/Kichel/KichelStatuteIndex.php` | KL2: JSONL-Volltext-Index |
 | `src/Kichel/KichelRetriever.php` | KR3 + **KL3:** Statute-Kandidaten aus Index |
@@ -61,6 +61,10 @@ Nutzerfrage
 | `src/Kichel/KichelRiiImporter.php` | KL5: RII BFH-Pilot + Themenfilter |
 | `src/Kichel/KichelCaselawIndex.php` | KL5: Urteils-Volltext-Index |
 | `src/Kichel/data/tax-shorttexts.php` | KR4c: eigene Steuer-Kurztexte (ohne Verlagskommentar) |
+| `src/Kichel/data/labor-shorttexts.php` | **MS4:** Lohn-/SV-Orientierung (`labor-milog`, `labor-sv`; keine %-Hardcodes) |
+| `bin/kichel-milog-sgb-selftest.php` | **MS3:** Offline Parser/Index/Retriever MiLoG/MiLoV/SGB |
+| `bin/kichel-milog-ms6-smoke.php` | **MS6:** Dev-Smoke Mindestlohn/SGB-Proben |
+| `tests/fixtures/kichel/gii-milog-mini.xml` u. a. | **MS3a:** Fixtures `milog` / `milov5` / `sgb4` / `sgb5` |
 | `src/Kichel/KichelRanker.php` | KR5: Score-Minimum, Top-K, Leerfall-Hinweis |
 | `src/Kichel/KichelAssistant.php` | Orchestrierung |
 | `MenuRegistry::kichelAliases()` | Such-Aliase Menü/Module (Quelle der Wahrheit) |

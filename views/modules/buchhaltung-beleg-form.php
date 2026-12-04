@@ -468,6 +468,12 @@ $paymentTermsPreview = PaymentTermsService::composeText(
         </p>
       </div>
       <div class="dg-voucher-attachments" id="dg-voucher-attachments-live" hidden></div>
+      <div class="dg-mt-3" id="dg-voucher-extract-reread-wrap" hidden>
+        <div class="dg-btn-row">
+          <button type="button" class="dg-button" id="dg-voucher-extract-reread">Erneut auslesen</button>
+        </div>
+        <p class="dg-field-hint" id="dg-voucher-extract-reread-hint">Gespeicherte Datei noch einmal analysieren (z.&nbsp;B. nach Install-Import).</p>
+      </div>
       <div class="dg-voucher-extract" id="dg-voucher-extract" hidden>
         <div class="dg-voucher-extract__status" id="dg-voucher-extract-status"></div>
         <div class="dg-voucher-extract__layout">
@@ -476,6 +482,21 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           </div>
           <div class="dg-voucher-extract__data">
             <div class="dg-voucher-extract__fields" id="dg-voucher-extract-fields"></div>
+            <div class="dg-voucher-extract__matches" id="dg-voucher-extract-matches" hidden>
+              <h3 class="dg-subsection-title">Katalog-Vorschläge</h3>
+              <p class="dg-field-hint" id="dg-voucher-extract-matches-hint">
+                Bestehende Artikel/Leistungen zuordnen oder neu anlegen — erst nach Ihrer Bestätigung.
+                Neuanlage ohne Lagerbuchung. Einkaufspreis vom Beleg optional am Artikel speichern.
+              </p>
+              <div id="dg-voucher-extract-matches-body"></div>
+              <div class="dg-voucher-extract__receipt dg-mt-2" id="dg-voucher-extract-receipt" hidden>
+                <h3 class="dg-subsection-title">Wareneingang-Vorschlag</h3>
+                <p class="dg-field-hint">
+                  Nur lagergeführte Artikel — erst nach Speichern des Belegs und Ihrem Klick.
+                </p>
+                <div id="dg-voucher-extract-receipt-body"></div>
+              </div>
+            </div>
             <div class="dg-voucher-extract__actions" id="dg-voucher-extract-actions" hidden>
               <label class="dg-voucher-extract__contact-sync" id="dg-voucher-extract-contact-sync-wrap" hidden>
                 <input type="checkbox" id="dg-voucher-extract-contact-sync" checked>

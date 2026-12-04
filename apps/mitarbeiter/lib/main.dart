@@ -1,7 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+import 'api_auth.dart';
+import 'api_base_url.dart';
+import 'api_message.dart';
 import 'bootstrap_page.dart';
+
+/// Einheitliche API-Fehlertexte (Tabs/Signature nutzen dieselben Helfer).
+String maApiUserMessage(Object? source, {String fallback = 'Fehler'}) =>
+    apiUserMessage(source, fallback: fallback);
+
+bool maApiIsOk(Object? source) => apiIsOk(source);
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

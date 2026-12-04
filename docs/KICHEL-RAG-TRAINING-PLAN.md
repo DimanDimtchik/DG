@@ -59,7 +59,7 @@ Kein Fine-Tuning, kein Gesetzes-Vollimport außerhalb dieser ID.
 | Phase | Kürzel | Inhalt | Status |
 |-------|--------|--------|--------|
 | **A — RAG (jetzt)** | **KR0–KR9** | Verdrahtung Suche → Fakten → Qwen; CRM-Korpus; Quellen; Smoke | **KR0–9 ✅** Gate offen |
-| **B — Rechtskorpus** | **KL0–KL5** | Gesetze/Urteile importieren & indexieren (nach stabilem RAG) | **KL0–5 ✅** · KR8b ✅ |
+| **B — Rechtskorpus** | **KL0–KL5** | Gesetze/Urteile importieren & indexieren (nach stabilem RAG) | **KL0–5 ✅** · KR8b ✅ · **MS0–MS7 ✅** (MiLoG/MiLoV/SGB IV–V, [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md)) |
 | **C — Intent-LLM** | **KI0–KI3** | Qwen nur als Frage-Parser (JSON), Suche weiter PHP | **KI0 ✅** · KI1–3 geparkt |
 | **D — Produkt/Haftung** | **KH0–KH3** | Disclaimer, Protokoll-Felder, Admin-Qualität | **KH0–3 ✅** |
 | **E — Fine-Tuning** | **KT0–KT5** | LoRA auf Q&A/Stil — **nur nach RAG-Stabil** | später, beschrieben |
@@ -595,6 +595,12 @@ Nach `--apply` mit Download: `KichelStatuteIndex::reset()`. Snapshot ist Instanz
 
 **Kein Vollbestand** — Default `--max=15`. Themenfilter nach Download (TOC hat keine Normen).
 
+### 4.7 KL-Erweiterung MS — MiLoG / MiLoV / SGB IV–V ✅ 2026-12-03
+
+Tokenarme Whitelist-Erweiterung nach KL0–5: **MS0–MS7 ✅** — Plan [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md).  
+GII-Keys `MiLoG`/`MiLoV5`/`SGB4`/`SGB5` · Kurztexte `labor-shorttexts.php` · Dev-Import `ganz-om.de`.  
+**Außerhalb:** Tarifverträge · Beitragssatz-%-Hardcodes · BSG · KT/KP.
+
 #### Abnahme KL5
 
 - [x] TOC filtert BVerwG weg  
@@ -771,7 +777,7 @@ KR0 ✅
 ## 12. Nächster konkreter Schritt
 
 **KH0–3 ✅** · **KI0 ✅** (Intent-LLM vorerst nein, KI1–3 geparkt).  
-Korpus-Erweiterung **MiLoG / MiLoV / SGB IV–V:** tokenarm [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md) (**MS0–MS6 ✅**, MS7 Closeout nach Auftrag).  
+Korpus-Erweiterung **MiLoG / MiLoV / SGB IV–V (KL-Erweiterung MS):** tokenarm [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md) — **MS0–MS7 ✅** (Welle 1 geschlossen; keine Tarifverträge).  
 Nächste optional **KU** oder Roadmap außerhalb.  
 **Kein** KT/KP ohne neues Gate · **kein** KI1 ohne Freigabe §5.1.
 
@@ -806,3 +812,4 @@ Nächste optional **KU** oder Roadmap außerhalb.
 | 2026-12-03 | Verweis **MS0** MiLoG/SGB-Erweiterung → [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md) |
 | 2026-12-03 | **MS4a ✅** Lohn-/SV-Kurztexte (`labor-shorttexts.php`) — Stand MS0–MS4 |
 | 2026-12-03 | **MS6a ✅** Dev-Import MiLoG/MiLoV/SGB IV–V auf `ganz-om.de` + Smoke — Stand MS0–MS6 · Closeout MS7 |
+| 2026-12-03 | **MS7 ✅** Closeout Welle 1 MiLoG/MiLoV/SGB IV–V · Phase-B-Verweis KL-Erweiterung MS · TODOS/PHASE2 |

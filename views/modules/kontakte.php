@@ -12,6 +12,7 @@
 /** @var array{proposals: int, remaps: int, conflicts: int, staff: int}|null $contactImportSonstigesSummary */
 /** @var list<array<string, mixed>> $contactImportSoftMatches */
 /** @var list<array<string, mixed>> $contactImportSoftDecided */
+/** @var list<array<string, mixed>> $contactImportSonstigesIdentities */
 
 $search = $contactSearch ?? '';
 $roleFilter = $contactRoleFilter ?? '';
@@ -25,6 +26,7 @@ $contactImportSonstigesSkipped = is_array($contactImportSonstigesSkipped ?? null
 $contactImportSonstigesSummary = is_array($contactImportSonstigesSummary ?? null) ? $contactImportSonstigesSummary : null;
 $contactImportSoftMatches = is_array($contactImportSoftMatches ?? null) ? $contactImportSoftMatches : [];
 $contactImportSoftDecided = is_array($contactImportSoftDecided ?? null) ? $contactImportSoftDecided : [];
+$contactImportSonstigesIdentities = is_array($contactImportSonstigesIdentities ?? null) ? $contactImportSonstigesIdentities : [];
 $baseUrl = '/app?page=kontakte';
 $listExtraQuery = array_filter([
     's' => $search !== '' ? $search : null,
@@ -257,6 +259,10 @@ $filterUrl = static function (string $role) use ($baseUrl, $search, $perPageKey)
     View::partial('partials/contact-import-soft-match', [
         'contactImportSoftMatches' => $contactImportSoftMatches,
         'contactImportSoftDecided' => $contactImportSoftDecided,
+        'user' => $user,
+    ]);
+    View::partial('partials/contact-import-sonstiges-identity', [
+        'contactImportSonstigesIdentities' => $contactImportSonstigesIdentities,
         'user' => $user,
     ]);
   ?>

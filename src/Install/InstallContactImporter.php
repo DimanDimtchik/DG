@@ -17,6 +17,7 @@ final class InstallContactImporter
      *   calendar_area_id?: int,
      *   on_duplicate?: 'skip'|'update_empty'|'update_all',
      *   seen?: array{email: array<string, true>, login: array<string, true>},
+     *   stage_reviews?: bool,
      *   sonstiges_proposals?: list<array<string, mixed>>,
      *   soft_match_proposals?: list<array<string, mixed>>,
      *   soft_candidates?: list<Contact|array<string, mixed>>,
@@ -77,6 +78,13 @@ final class InstallContactImporter
         }
         $isSonstiges = ContactImportSonstigesNumbers::isMode($defaultRole)
             || ($forceRole !== null && ContactImportSonstigesNumbers::isMode($forceRole));
+        $stageReviews = !empty($options['stage_reviews']) || $isSonstiges;
+        // Nummern je Modus: ContactImportSonstigesNumbers::resolveForMode / resolveOne
+        $importMode = ContactImportSonstigesNumbers::normalizeImportMode(
+            $forceRole !== null && !ContactImportSonstigesNumbers::isMode($forceRole)
+                ? $forceRole
+                : $defaultRole
+        );
         $createCalendar = !empty($options['create_calendar']);
         $calendarAreaId = max(0, (int) ($options['calendar_area_id'] ?? 0));
         $onDuplicate = (string) ($options['on_duplicate'] ?? 'skip');
@@ -342,6 +350,36 @@ final class InstallContactImporter
                         $payload['login'] = $login;
                     }
 
+                    $identitySuspect = false;
+                    $identityReasons = [];
+                    $identityExisting = [];
+                    $identityIncoming = [];
+                    if ($existing !== null) {
+                        $formIdent = ContactRepository::toForm($existing);
+                        $identityExisting = [
+                            'display_name' => trim((string) ($formIdent['display_name'] ?? '')),
+                            'first_name' => trim((string) ($formIdent['first_name'] ?? '')),
+                            'last_name' => trim((string) ($formIdent['last_name'] ?? '')),
+                            'company_name' => trim((string) ($formIdent['company_name'] ?? '')),
+                            'tax_number' => trim((string) ($formIdent['tax_number'] ?? '')),
+                        ];
+                        $identityIncoming = [
+                            'display_name' => $displayName,
+                            'first_name' => $firstName,
+                            'last_name' => $lastName,
+                            'company_name' => $companyName,
+                            'tax_number' => trim((string) ($payload['tax_number'] ?? '')),
+                        ];
+                        $identityMismatch = ContactImportSonstigesNumbers::detectIdentityMismatch(
+                            $identityExisting,
+                            $identityIncoming
+                        );
+                        if ($identityMismatch !== null) {
+                            $identitySuspect = true;
+                            $identityReasons = $identityMismatch['reasons'] ?? [];
+                        }
+                    }
+
                     // Soft: existing_id bleibt null (kein stilles Merge); soft_match für CD4.
                     $sonstigesProposals[] = [
                         'row' => $i + 1,
@@ -351,6 +389,10 @@ final class InstallContactImporter
                         'existing_id' => $existing !== null ? $existing->id : null,
                         'staff_suspect' => $staffSuspect,
                         'soft_match' => $softMatchFlag,
+                        'identity_suspect' => $identitySuspect,
+                        'identity_reasons' => $identityReasons,
+                        'identity_existing' => $identityExisting,
+                        'identity_incoming' => $identityIncoming,
                         'match_hint' => $matchHint,
                         'create_calendar' => $createCalendar && ContactRepository::isStaffContactRole($role),
                         'calendar_area_id' => $calendarAreaId,
@@ -464,7 +506,8 @@ final class InstallContactImporter
                 }
             }
             $message = sprintf(
-                'Sonstiges: %d Kontakt-Vorschläge vorbereitet (noch nicht gespeichert)%s%s.',
+                '%s: %d Kontakt-Vorschläge vorbereitet (noch nicht gespeichert)%s%s.',
+                ContactImportSonstigesNumbers::modeLabel($importMode),
                 count($sonstigesProposals),
                 $remapCount > 0 ? (', ' . $remapCount . ' Nummern-Anpassungen') : '',
                 $softInSonstiges > 0 ? (', ' . $softInSonstiges . ' ähnliche Kontakte zur Prüfung') : ''
@@ -482,7 +525,7 @@ final class InstallContactImporter
             'message' => $message,
             'next_offset' => $offset,
             'seen' => $seen,
-            'staged' => $isSonstiges || $softMatchProposals !== [],
+            'staged' => $stageReviews || $softMatchProposals !== [],
             'sonstiges_proposals' => $sonstigesProposals,
             'soft_match_proposals' => $softMatchProposals,
         ];
@@ -846,6 +889,14 @@ final class InstallContactImporter
         if ($loginKey !== '') {
             $seen['login'][$loginKey] = true;
         }
+    }
+
+    /**
+     * Kalender-Ressource für importierten Mitarbeiter (CRM-Staging Persist + Direkt-Import).
+     */
+    public static function linkCalendarStaff(int $contactId, string $name, int $areaId): void
+    {
+        self::ensureCalendarStaff($contactId, $name, $areaId);
     }
 
     /** CI8 / Normal-Import: Kalender-Mitarbeiter nach Speichern anlegen. */

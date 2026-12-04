@@ -31,6 +31,22 @@ final class VoucherApi
                 self::handleFileUpload();
                 return;
             }
+            if ($action === 'voucher_extract') {
+                self::handleVoucherExtract();
+                return;
+            }
+            if ($action === 'article_create') {
+                self::handleArticleCreate();
+                return;
+            }
+            if ($action === 'article_purchase_source') {
+                self::handleArticlePurchaseSource();
+                return;
+            }
+            if ($action === 'stock_receipt') {
+                self::handleStockReceipt();
+                return;
+            }
             if ($action === VoucherDraftImportService::API_ACTION) {
                 self::handleCrmDraftImport();
                 return;
@@ -80,6 +96,16 @@ final class VoucherApi
                 return;
             }
 
+            if ($action === 'article_match') {
+                self::handleArticleMatch();
+                return;
+            }
+
+            if ($action === 'stock_receipt_preview') {
+                self::handleStockReceiptPreview();
+                return;
+            }
+
             if ($action === 'gift_voucher_search') {
                 self::handleGiftVoucherSearch();
                 return;
@@ -98,7 +124,7 @@ final class VoucherApi
             http_response_code(400);
             echo json_encode([
                 'success' => false,
-                'message' => 'Parameter action erforderlich (contacts, contact_match, account, account_search, invoice_number_preview, article_search, gift_voucher_search, ledger_preview, account_tax_suggest).',
+                'message' => 'Parameter action erforderlich (contacts, contact_match, account, account_search, invoice_number_preview, article_search, article_match, gift_voucher_search, ledger_preview, account_tax_suggest).',
 
             ], JSON_UNESCAPED_UNICODE);
         } catch (Throwable $e) {
@@ -348,6 +374,196 @@ final class VoucherApi
         ], JSON_UNESCAPED_UNICODE);
     }
 
+    private static function handleArticleMatch(): void
+    {
+        $linesRaw = $_GET['lines'] ?? '';
+        if (is_string($linesRaw) && trim($linesRaw) !== '') {
+            $decoded = json_decode($linesRaw, true);
+            if (is_array($decoded)) {
+                echo json_encode([
+                    'success' => true,
+                    'data' => [
+                        'matches' => VoucherArticleMatchService::candidatesForLines($decoded, 5),
+                    ],
+                ], JSON_UNESCAPED_UNICODE);
+
+                return;
+            }
+        }
+
+        $title = trim((string) ($_GET['title'] ?? $_GET['q'] ?? ''));
+        $sku = trim((string) ($_GET['sku'] ?? ''));
+        $kind = trim((string) ($_GET['catalog_kind'] ?? ''));
+        echo json_encode([
+            'success' => true,
+            'data' => [
+                'candidates' => VoucherArticleMatchService::candidatesForLine([
+                    'title' => $title,
+                    'sku' => $sku,
+                    'catalog_kind' => $kind,
+                ], 5),
+            ],
+        ], JSON_UNESCAPED_UNICODE);
+    }
+
+    /**
+     * BO5e — WE-Vorschlag aus Extrakt (nur lesen). Kein Buchen.
+     */
+    private static function handleStockReceiptPreview(): void
+    {
+        try {
+            $linesRaw = $_GET['lines'] ?? '[]';
+            if (is_string($linesRaw)) {
+                $decoded = json_decode($linesRaw, true);
+                $lines = is_array($decoded) ? $decoded : [];
+            } else {
+                $lines = is_array($linesRaw) ? $linesRaw : [];
+            }
+            $voucherId = (int) ($_GET['voucher_id'] ?? 0);
+            $proposal = StockReceiptIssueService::proposalFromExtractLines($lines, $voucherId);
+            echo json_encode([
+                'success' => true,
+                'data' => $proposal,
+            ], JSON_UNESCAPED_UNICODE);
+        } catch (Throwable $e) {
+            http_response_code(500);
+            echo json_encode(['success' => false, 'message' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+        }
+    }
+
+    /**
+     * BO5e — Wareneingang nach User-Klick (Path B / processReceipt). Kein syncForVoucher.
+     */
+    private static function handleStockReceipt(): void
+    {
+        $user = AuthService::user();
+        if ($user === null || !RoleResolver::canEdit($user)) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'message' => 'Keine Berechtigung.'], JSON_UNESCAPED_UNICODE);
+            return;
+        }
+
+        if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'message' => 'CSRF ungültig.'], JSON_UNESCAPED_UNICODE);
+            return;
+        }
+
+        try {
+            $linesRaw = $_POST['lines'] ?? '[]';
+            if (is_string($linesRaw)) {
+                $decoded = json_decode($linesRaw, true);
+                $lines = is_array($decoded) ? $decoded : [];
+            } else {
+                $lines = is_array($linesRaw) ? $linesRaw : [];
+            }
+            $voucherId = (int) ($_POST['voucher_id'] ?? 0);
+            $note = trim((string) ($_POST['note'] ?? ''));
+            $result = StockReceiptIssueService::bookExtractProposal(
+                $lines,
+                $voucherId,
+                (int) ($user->id ?? 0) ?: null,
+                $note
+            );
+            echo json_encode([
+                'success' => true,
+                'data' => $result,
+            ], JSON_UNESCAPED_UNICODE);
+        } catch (InvalidArgumentException $e) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+        } catch (Throwable $e) {
+            http_response_code(500);
+            echo json_encode(['success' => false, 'message' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+        }
+    }
+
+    /**
+     * BO5d — EK-Quelle aus Beleg an Katalogartikel (nur nach User-Klick). Kein Wareneingang.
+     */
+    private static function handleArticlePurchaseSource(): void
+    {
+        $user = AuthService::user();
+        if ($user === null || !RoleResolver::canEdit($user)) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'message' => 'Keine Berechtigung.'], JSON_UNESCAPED_UNICODE);
+            return;
+        }
+
+        if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'message' => 'CSRF ungültig.'], JSON_UNESCAPED_UNICODE);
+            return;
+        }
+
+        try {
+            $articleId = (int) ($_POST['article_id'] ?? 0);
+            $source = ArticlePurchaseSourceRepository::upsertFromBeleg($articleId, [
+                'supplier_contact_id' => (int) ($_POST['supplier_contact_id'] ?? 0),
+                'supplier_name' => (string) ($_POST['supplier_name'] ?? ''),
+                'purchase_price' => (string) ($_POST['purchase_price'] ?? '0'),
+                'currency' => (string) ($_POST['currency'] ?? 'EUR'),
+                'external_sku' => (string) ($_POST['external_sku'] ?? ''),
+                'is_preferred' => !empty($_POST['is_preferred']),
+                'note' => (string) ($_POST['note'] ?? ''),
+            ]);
+            echo json_encode([
+                'success' => true,
+                'data' => ['purchase_source' => $source],
+            ], JSON_UNESCAPED_UNICODE);
+        } catch (InvalidArgumentException $e) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+        } catch (Throwable $e) {
+            http_response_code(500);
+            echo json_encode(['success' => false, 'message' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+        }
+    }
+
+    /**
+     * BO5c — Katalog-Neuanlage aus Extrakt-Zeile (nur nach User-Klick). Kein Wareneingang.
+     */
+    private static function handleArticleCreate(): void
+    {
+        $user = AuthService::user();
+        if ($user === null || !RoleResolver::canEdit($user)) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'message' => 'Keine Berechtigung.'], JSON_UNESCAPED_UNICODE);
+            return;
+        }
+
+        if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'message' => 'CSRF ungültig.'], JSON_UNESCAPED_UNICODE);
+            return;
+        }
+
+        try {
+            $line = [
+                'title' => (string) ($_POST['title'] ?? ''),
+                'sku' => (string) ($_POST['sku'] ?? ''),
+                'catalog_kind' => (string) ($_POST['catalog_kind'] ?? 'service'),
+                'unit' => (string) ($_POST['unit'] ?? 'Stück'),
+                'tax_percent' => (int) ($_POST['tax_percent'] ?? $_POST['tax_rate'] ?? 19),
+            ];
+            $forceKind = trim((string) ($_POST['force_kind'] ?? ''));
+            $article = VoucherArticleMatchService::createFromExtractLine(
+                $line,
+                $forceKind !== '' ? $forceKind : null
+            );
+            echo json_encode([
+                'success' => true,
+                'data' => ['article' => $article],
+            ], JSON_UNESCAPED_UNICODE);
+        } catch (InvalidArgumentException $e) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+        } catch (Throwable $e) {
+            http_response_code(500);
+            echo json_encode(['success' => false, 'message' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+        }
+    }
+
     private static function handleGiftVoucherSearch(): void
     {
         $query = trim((string) ($_GET['q'] ?? ''));
@@ -430,6 +646,45 @@ final class VoucherApi
     /**
      * Sofortiger Datei-Upload: legt bei Bedarf einen Entwurf an und hängt die Datei an.
      */
+    /**
+     * BO3c — Rohtext → Extrakt (optional Ollama). Kein Speichern/Buchen.
+     */
+    private static function handleVoucherExtract(): void
+    {
+        $user = AuthService::user();
+        if ($user === null || !RoleResolver::canEdit($user)) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'message' => 'Keine Berechtigung.'], JSON_UNESCAPED_UNICODE);
+            return;
+        }
+
+        if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'message' => 'CSRF ungültig.'], JSON_UNESCAPED_UNICODE);
+            return;
+        }
+
+        try {
+            $result = VoucherExtractService::extract([
+                'raw_text' => (string) ($_POST['raw_text'] ?? ''),
+                'source' => (string) ($_POST['source'] ?? 'pdf_text'),
+                'voucher_id' => (int) ($_POST['voucher_id'] ?? 0),
+                'hint_extract' => $_POST['hint_extract'] ?? null,
+                'file_name' => (string) ($_POST['file_name'] ?? ''),
+            ]);
+            echo json_encode([
+                'success' => true,
+                'data' => $result,
+            ], JSON_UNESCAPED_UNICODE);
+        } catch (InvalidArgumentException $e) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+        } catch (Throwable $e) {
+            http_response_code(500);
+            echo json_encode(['success' => false, 'message' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+        }
+    }
+
     private static function handleFileUpload(): void
     {
         $user = AuthService::user();

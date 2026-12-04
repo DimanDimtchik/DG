@@ -5793,6 +5793,55 @@ switch ($path) {
             exit;
         }
 
+        // POST: Kontakt-Import CV5 — Name/Steuernummer bei Update entscheiden
+        if ($page === 'kontakte' && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_import_sonstiges_identity_resolve'])) {
+            if (!MenuRegistry::canAccess($user, 'kontakte')) {
+                header('Location: /app', true, 302);
+                exit;
+            }
+            if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            if (!ContactFileImportService::isAllowed($user)) {
+                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            $posted = is_array($_POST['identity_row'] ?? null) ? $_POST['identity_row'] : [];
+            $result = ContactImportSonstigesNumbers::resolveIdentityFromPost($posted);
+            if ($result === null) {
+                Flash::set('warning', 'Keine offenen Import-Vorschläge vorhanden.');
+            } elseif ($result['decided'] < 1) {
+                Flash::set('warning', 'Bitte für die Abweichungen eine Entscheidung wählen.');
+            } elseif ($result['pending'] > 0) {
+                Flash::set(
+                    'success',
+                    $result['decided'] . ' Identitäts-Entscheidung(en) übernommen. Es bleiben noch offene Zeilen.'
+                );
+            } else {
+                $parts = [];
+                if ($result['accepted'] > 0) {
+                    $parts[] = $result['accepted'] . ' Datei übernommen';
+                }
+                if ($result['kept'] > 0) {
+                    $parts[] = $result['kept'] . ' Bestand behalten';
+                }
+                if ($result['skipped_rows'] > 0) {
+                    $parts[] = $result['skipped_rows'] . ' übersprungen';
+                }
+                Flash::set(
+                    'success',
+                    'Identität geprüft'
+                    . ($parts !== [] ? (' (' . implode(', ', $parts) . ')') : '')
+                    . '.'
+                );
+            }
+            header('Location: /app?page=kontakte', true, 302);
+            exit;
+        }
+
         // POST: Soft-Match-Import — ähnliche Kontakte entscheiden (noch kein Speichern)
         if ($page === 'kontakte' && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_import_soft_match_resolve'])) {
             if (!MenuRegistry::canAccess($user, 'kontakte')) {
@@ -10929,6 +10978,7 @@ switch ($path) {
                 $contactImportSoftDecided = ContactImportSoftMatch::hasPendingReview()
                     ? []
                     : ContactImportSoftMatch::decidedProposals();
+                $contactImportSonstigesIdentities = ContactImportSonstigesNumbers::identityReviewRows();
                 $contactImportSonstigesSummary = null;
                 if (is_array($contactImportSonstigesStaging)) {
                     $proposalCount = 0;
@@ -13473,6 +13523,7 @@ switch ($path) {
         $contactImportSonstigesSummary = $contactImportSonstigesSummary ?? null;
         $contactImportSoftMatches = $contactImportSoftMatches ?? [];
         $contactImportSoftDecided = $contactImportSoftDecided ?? [];
+        $contactImportSonstigesIdentities = $contactImportSonstigesIdentities ?? [];
         $recipeList = $recipeList ?? [];
         $recipeForm = $recipeForm ?? null;
         $recipeId = $recipeId ?? null;
@@ -14139,6 +14190,7 @@ switch ($path) {
             'contactImportSonstigesSummary',
             'contactImportSoftMatches',
             'contactImportSoftDecided',
+            'contactImportSonstigesIdentities',
             'recipeList',
             'recipeForm',
             'recipeId',

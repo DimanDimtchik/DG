@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md)
 
 Stand: **2026-12-03** · Dev: **`ganz-om.de`** · Branch-Empfehlung: `DG/kichel-milog-sgb-…`  
-**Nur Plan in diesem Ticket — keine Implementierung ohne Mini-ID-Auftrag.**
+**Welle 1 MS0–MS7 ✅** — weitere Mini-IDs nur nach Auftrag (keine Tarifverträge · kein KT/KP).
 
 ---
 
@@ -52,7 +52,7 @@ Nach **KL0–5** (AO/UStG/EStG/HGB + BFH-Pilot) fehlen Mindestlohn- und Sozialve
 | **SV gemeinsame Vorschriften** | `sgb_4` — SGB IV | Melde-/Beitragsrahmen, gemeinsames Recht |
 | **KV-Gesetz** | `sgb_5` — SGB V | Krankenkasse / gesetzliche KV (Normtext, groß) |
 
-**Ist Dev (2026-12-03):** `storage/kichel/gii/` hat AO/UStG/EStG/HGB — **ohne** MiLoG/SGB.
+**Ist Dev (2026-12-03, nach MS6):** `storage/kichel/gii/` hat AO/UStG/EStG/HGB **plus** MiLoG/MiLoV5/SGB4/SGB5 (Chunk-Zahlen → MS6).
 
 ---
 
@@ -83,9 +83,9 @@ Nach **KL0–5** (AO/UStG/EStG/HGB + BFH-Pilot) fehlen Mindestlohn- und Sozialve
 | **MS4** | Kurztexte Orientierung (CRM-Pfade Lohn/HR; **keine** %-Hardcodes) | 🟡 | [x] 2026-12-03 (**MS4a**) |
 | **MS5** | KL4-Updater: neue Abkürzungen im Snapshot/Diff | 🟡 | [x] 2026-12-03 (**MS5a–b**) |
 | **MS6** | Dev-Import `ganz-om.de` + Super-Kichel-/Protokoll-Smoke | 🔴 | [x] 2026-12-03 (**MS6a**) |
-| **MS7** | Abnahme / Docs-Haken (RAG-Training-Plan + TODOS) | 🟢 | [ ] |
+| **MS7** | Abnahme / Docs-Haken (RAG-Training-Plan + TODOS) | 🟢 | [x] 2026-12-03 |
 
-**Empfohlene Reihenfolge:** MS0 ✅ → MS1 ✅ → MS2a ✅ → MS2b ✅ → MS3 (MiLo-Teil) → MS2c ✅ → MS2d ✅ → MS3 (SGB) → MS4 → MS5 → MS6 → MS7.
+**Empfohlene Reihenfolge:** MS0 ✅ → MS1 ✅ → MS2a ✅ → MS2b ✅ → MS3 ✅ → MS2c ✅ → MS2d ✅ → MS4 ✅ → MS5 ✅ → MS6 ✅ → MS7 ✅.
 
 ---
 
@@ -358,16 +358,18 @@ SGB V auf Shared-Host ok (kein Timeout/Memory-Fallback nötig).
 
 **Abnahme MS6a:** Import + Snapshot + Smoke grün + Chunk-Zahlen hier · offline `kichel-milog-sgb-selftest` inkl. Alltagsfrage.
 
-**Nächste:** **MS7**.
+**Nächste:** **MS7** ✅.
 
 ---
 
-## MS7 — Closeout 🟢
+## MS7 — Closeout 🟢 ✅ 2026-12-03
 
-- [ ] Diese Datei: alle MS1–MS6 Haken  
-- [ ] [`KICHEL-RAG-TRAINING-PLAN.md`](KICHEL-RAG-TRAINING-PLAN.md): Verweis Phase KL-Erweiterung MS  
-- [ ] [`TODOS.md`](TODOS.md): Statuszeile  
-- [ ] Optional [`KICHEL-PHASE2.md`](KICHEL-PHASE2.md): Dateiliste Whitelist  
+- [x] Diese Datei: alle MS1–MS6 Haken  
+- [x] [`KICHEL-RAG-TRAINING-PLAN.md`](KICHEL-RAG-TRAINING-PLAN.md): Verweis Phase KL-Erweiterung MS  
+- [x] [`TODOS.md`](TODOS.md): Statuszeile  
+- [x] Optional [`KICHEL-PHASE2.md`](KICHEL-PHASE2.md): Dateiliste Whitelist  
+
+Welle 1 (MS0–MS7) geschlossen. Keine Tarifverträge · kein KT/KP. Weitere SGB-Bücher / MiLoV-Re-Point = eigene Mini-IDs nach Auftrag.
 
 ---
 
@@ -375,9 +377,9 @@ SGB V auf Shared-Host ok (kein Timeout/Memory-Fallback nötig).
 
 ```text
 KR9 ✅ · KL0–5 ✅ · KH0–3 ✅
-  → MS0 ✅ → MS1 ✅ → MS2a ✅ → MS2b ✅ → MS3…
+  → MS0 ✅ → MS1 ✅ → MS2a ✅ → MS2b ✅ → MS3 ✅
        → MS2c ✅ → MS2d ✅
-       → MS4 → MS5 → MS6 ✅ → MS7
+       → MS4 ✅ → MS5 ✅ → MS6 ✅ → MS7 ✅
 ```
 
 SKP/OpenHands bleibt getrennt. Ollama/Proxy (SKC) weiter Voraussetzung für Formulierung.
@@ -401,3 +403,4 @@ SKP/OpenHands bleibt getrennt. Ollama/Proxy (SKC) weiter Voraussetzung für Form
 | 2026-12-03 | **MS5a ✅** `MS_LAWS` · Updater/CLI Snapshot-Keys MiLoG/MiLoV5/SGB4/SGB5 · Selftest added→unchanged · MS5b offen |
 | 2026-12-03 | **MS5b ✅** (= MS5) Diff Titeländerung MiLoG + neues Gesetz SGB4/SGB5 · Selftest grün · weiter MS6 |
 | 2026-12-03 | **MS6a ✅** (= MS6) Dev-Import ganz-om.de MiLoG 66 / MiLoV5 2 / SGB4 719 / SGB5 3020 · Snapshot Pilot+MS · Smoke+Protokoll · Index-Hints Alltagsfrage Mindestlohn · weiter MS7 |
+| 2026-12-03 | **MS7 ✅** Closeout: Plan-Haken MS1–MS6 · RAG-Training-Plan KL-Erweiterung MS · TODOS · PHASE2 Whitelist-Dateiliste · Welle 1 geschlossen |

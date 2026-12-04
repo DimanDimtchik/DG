@@ -14,13 +14,15 @@ import {
   parseEInvoiceXml,
   looksLikeEInvoiceXml,
   extractContactMasterFromText,
+  mapEInvoiceToBo2Extract,
+  mapReceiptHintsToBo2Extract,
 } from './vendor/dg-einvoice-xml.mjs';
+import { buildApplyStatus } from './vendor/dg-voucher-ocr-apply.mjs';
 
 const PDFJS_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.min.mjs';
 const PDFJS_WORKER_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.worker.min.mjs';
 const TESSERACT_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
-const importConfig =
-  (typeof window !== 'undefined' && window.dgBuchhaltungBelege) || {};
+const importConfig = window.dgBuchhaltungBelege || {};
 
 function getDocumentKind() {
   const select = document.getElementById('dg-voucher-document-kind');
@@ -110,17 +112,50 @@ function setVoucherId(voucherId) {
   }
 }
 
+/** Zuletzt gerenderte Anhänge (für „Erneut auslesen“). */
+let storedFilesCache = [];
+
+function canAnalyzeFileMeta(file) {
+  if (!file) return false;
+  if (file.is_pdf || file.is_image) return true;
+  const mime = String(file.mime || '').toLowerCase();
+  if (mime === 'application/pdf' || mime.startsWith('image/') || mime.includes('xml')) return true;
+  const name = String(file.original_name || '').toLowerCase();
+  const ext = name.split('.').pop() || '';
+  return ['pdf', 'jpg', 'jpeg', 'png', 'webp', 'gif', 'xml'].includes(ext);
+}
+
+function latestAnalyzableStoredFile() {
+  for (let i = storedFilesCache.length - 1; i >= 0; i -= 1) {
+    if (canAnalyzeFileMeta(storedFilesCache[i])) return storedFilesCache[i];
+  }
+  return null;
+}
+
+function updateRereadToolbar() {
+  const wrap = $('dg-voucher-extract-reread-wrap');
+  if (!wrap) return;
+  if (isNotesAttachmentMode() || !latestAnalyzableStoredFile()) {
+    wrap.hidden = true;
+    return;
+  }
+  wrap.hidden = false;
+}
+
 function renderAttachedFiles(files) {
   const container = $('dg-voucher-attachments-live');
   if (!container) return;
-  if (!files || files.length === 0) {
+  storedFilesCache = Array.isArray(files) ? files.slice() : [];
+  if (storedFilesCache.length === 0) {
     container.hidden = true;
     container.innerHTML = '';
+    updateRereadToolbar();
     return;
   }
   container.hidden = false;
+  const allowReread = !isNotesAttachmentMode();
   container.innerHTML = '<h3 class="dg-subsection-title">Gespeicherte Dateien</h3><ul class="dg-voucher-attachments__list">'
-    + files.map((file) => {
+    + storedFilesCache.map((file, idx) => {
       const name = escapeHtml(file.original_name || 'Datei');
       const size = escapeHtml(file.size_label || '');
       const viewUrl = escapeHtml(file.view_url || '#');
@@ -128,9 +163,35 @@ function renderAttachedFiles(files) {
       const thumb = file.is_image
         ? `<a href="${viewUrl}" target="_blank" rel="noopener" class="dg-voucher-attachments__thumb"><img src="${viewUrl}" alt="${name}" loading="lazy"></a>`
         : `<a href="${viewUrl}" target="_blank" rel="noopener" class="dg-voucher-attachments__thumb dg-voucher-attachments__thumb--file">PDF</a>`;
-      return `<li class="dg-voucher-attachments__item">${thumb}<div class="dg-voucher-attachments__meta"><a href="${viewUrl}" target="_blank" rel="noopener" class="dg-voucher-attachments__name">${name}</a><span class="dg-muted">${size}</span><span class="dg-voucher-attachments__links"><a href="${downloadUrl}">Herunterladen</a></span></div></li>`;
+      const rereadBtn = allowReread && canAnalyzeFileMeta(file)
+        ? `<button type="button" class="dg-button dg-button--small" data-voucher-reread="${idx}">Erneut auslesen</button>`
+        : '';
+      return `<li class="dg-voucher-attachments__item">${thumb}<div class="dg-voucher-attachments__meta"><a href="${viewUrl}" target="_blank" rel="noopener" class="dg-voucher-attachments__name">${name}</a><span class="dg-muted">${size}</span><span class="dg-voucher-attachments__links dg-table__actions-group"><a class="dg-button dg-button--small" href="${downloadUrl}">Herunterladen</a>${rereadBtn}</span></div></li>`;
     }).join('')
     + '</ul>';
+  updateRereadToolbar();
+}
+
+async function rereadStoredAttachment(fileMeta) {
+  if (isNotesAttachmentMode()) {
+    setNotesUploadStatus('error', 'Bei Auftrag/Angebot gibt es kein automatisches Auslesen.');
+    return;
+  }
+  if (!canAnalyzeFileMeta(fileMeta)) {
+    setStatus('warn', 'Dieser Dateityp kann nicht automatisch ausgelesen werden.');
+    return;
+  }
+  showServerFilePreview(fileMeta, fileMeta.original_name || 'Beleg');
+  try {
+    setStatus('working', `${spinner()} Gespeicherte Datei wird erneut ausgelesen …`);
+    const suggestion = await analyzeStoredFile(fileMeta, null);
+    renderSuggestion(suggestion);
+  } catch (error) {
+    setStatus('warn', 'Erneutes Auslesen fehlgeschlagen: ' + escapeHtml(error.message || String(error))
+      + ' — Felder bitte manuell ausfüllen.');
+    const actionsEl = $('dg-voucher-extract-actions');
+    if (actionsEl) actionsEl.hidden = true;
+  }
 }
 
 async function uploadFileImmediate(file) {
@@ -393,15 +454,43 @@ async function ocrCanvasOrImage(source) {
   return data && data.text ? data.text : '';
 }
 
+/** Max. Seiten für Scan-PDF-OCR (Tesseract ist langsam). */
+const OCR_PDF_MAX_PAGES = 5;
+
+/**
+ * OCR über mehrere PDF-Seiten; Statuszeile mit Fortschritt.
+ * @returns {Promise<{ text: string, pagesUsed: number, pagesTotal: number, truncated: boolean }>}
+ */
+async function ocrPdfPages(pdf) {
+  const pagesTotal = Math.max(1, Number(pdf.numPages) || 1);
+  const pagesUsed = Math.min(pagesTotal, OCR_PDF_MAX_PAGES);
+  const chunks = [];
+  for (let pageNo = 1; pageNo <= pagesUsed; pageNo += 1) {
+    setStatus(
+      'working',
+      `${spinner()} Scan-PDF OCR: Seite ${pageNo} von ${pagesUsed}`
+        + (pagesTotal > pagesUsed ? ` (von ${pagesTotal}, Limit ${OCR_PDF_MAX_PAGES})` : '')
+        + ' …',
+    );
+    const canvas = await renderPdfPageToCanvas(pdf, pageNo);
+    const pageText = await ocrCanvasOrImage(canvas);
+    if (pageText && pageText.trim()) {
+      chunks.push(pageText.trim());
+    }
+  }
+  return {
+    text: chunks.join('\n\n'),
+    pagesUsed,
+    pagesTotal,
+    truncated: pagesTotal > pagesUsed,
+  };
+}
+
 function isoFromLoose(value) {
   if (!value) return '';
-  const cleaned = String(value)
-    .replace(/(\d)[oO](\d)/g, '$10$2')
-    .replace(/([./-])[oO](\d)/g, '$10$2')
-    .replace(/\b[oO](\d)([./-])/g, '0$1$2');
-  const iso = cleaned.match(/(\d{4})-(\d{2})-(\d{2})/);
+  const iso = String(value).match(/(\d{4})-(\d{2})-(\d{2})/);
   if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
-  const de = cleaned.match(/(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})/);
+  const de = String(value).match(/(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})/);
   if (de) {
     const year = de[3].length === 2 ? `20${de[3]}` : de[3];
     return `${year}-${de[2].padStart(2, '0')}-${de[1].padStart(2, '0')}`;
@@ -443,35 +532,24 @@ function enrichSuggestion(suggestion, rawText) {
     .split(/\r?\n/)
     .map((line) => normalizeOcrLineText(line))
     .filter((line) => line.replace(/\s/g, '').length > 1);
-  const normalizedText = lines.join('\n');
 
   if (!suggestion.invoiceNumber || suggestion.invoiceNumber.length > 40 || /^urn:/i.test(suggestion.invoiceNumber)) {
     for (let i = 0; i < lines.length; i += 1) {
       const line = lines[i];
-      const inline = line.match(
-        /(?:rechnungsnummer|rechnunqsnummer|rechnungs?-?\s*nr\.?)[:\s-]+([A-Z0-9][A-Z0-9\-/.]{2,})/i,
-      );
+      const inline = line.match(/(?:rechnungs?-?\s*nr\.?|rechnungsnummer)[:\s-]+([A-Z0-9][A-Z0-9\-/.]{2,})/i);
       if (inline?.[1]) {
         suggestion.invoiceNumber = inline[1];
         break;
       }
-      if (
-        /^rechnungs?(?:\s*-?\s*nr\.?|\s*nummer)?$/i.test(line) &&
-        lines[i + 1] &&
-        /^[A-Z0-9][A-Z0-9\-/.]{2,}$/i.test(lines[i + 1])
-      ) {
+      if (/^rechnungs?(?:\s*-?\s*nr\.?|\s*nummer)?$/i.test(line) && lines[i + 1] && /^\d{6,}$/.test(lines[i + 1])) {
         suggestion.invoiceNumber = lines[i + 1];
         break;
       }
     }
   }
 
-  const amountToken = String.raw`(\d{1,3}(?:\.\d{3})*,\d{2}|\d+[,.]\d{2})`;
-  const grossMatch = normalizedText.match(
-    new RegExp(
-      String.raw`(?:gesamtbetrag(?:\s+brutto)?|rechnungsbetrag|zu\s*zahlen|endsumme|gesamt)\s*(?:eur|€)?\s*${amountToken}`,
-      'i',
-    ),
+  const grossMatch = rawText.match(
+    /(?:gesamtbetrag|rechnungsbetrag|zu\s*zahlen|endsumme)\s*(?:eur|€)?\s*(\d{1,3}(?:\.\d{3})*,\d{2}|\d+[,.]\d{2})/i,
   );
   if (grossMatch?.[1]) {
     const gross = parseReceiptAmount(grossMatch[1]);
@@ -484,12 +562,7 @@ function enrichSuggestion(suggestion, rawText) {
   }
 
   if (!suggestion.netAmount) {
-    const netMatch = normalizedText.match(
-      new RegExp(
-        String.raw`(?:zwischensumme\s+)?(?:nettowert|netto(?:wert)?|taxbasis)\s*(?:eur|€)?\s*${amountToken}`,
-        'i',
-      ),
-    );
+    const netMatch = rawText.match(/(?:nettowert|netto(?:wert)?|taxbasis)\s*(?:eur|€)?\s*(\d{1,3}(?:\.\d{3})*,\d{2}|\d+[,.]\d{2})/i);
     if (netMatch?.[1]) {
       const net = parseReceiptAmount(netMatch[1]);
       if (net !== null) suggestion.netAmount = net.toFixed(2);
@@ -497,49 +570,35 @@ function enrichSuggestion(suggestion, rawText) {
   }
 
   if (!suggestion.vatAmount) {
-    const mwstLines = lines.filter(
-      (line) => /\bmwst\.?\b|\bsteuerbetrag\b|\bumsatzsteuer\b/i.test(line) && !/\bust-?id/i.test(line),
-    );
-    for (const line of mwstLines) {
-      const amounts = [...line.matchAll(new RegExp(amountToken, 'g'))].map((m) => m[1] || m[0]);
-      const last = amounts[amounts.length - 1];
-      if (!last) continue;
-      const vat = parseReceiptAmount(last);
-      if (vat !== null) {
-        suggestion.vatAmount = vat.toFixed(2);
-        break;
+    const vatLine = lines.find((line) => /^mwst$/i.test(line));
+    if (vatLine) {
+      const idx = lines.indexOf(vatLine);
+      const next = lines[idx + 1];
+      if (next) {
+        const amt = parseReceiptAmount(next.replace(/[^\d,.-]/g, '').match(/-?\d+[,.]\d{2}/)?.[0] || next);
+        if (amt !== null) suggestion.vatAmount = amt.toFixed(2);
       }
     }
     if (!suggestion.vatAmount) {
-      const vatLine = lines.find((line) => /^mwst\.?$/i.test(line));
-      if (vatLine) {
-        const idx = lines.indexOf(vatLine);
-        const next = lines[idx + 1];
-        if (next) {
-          const token = next.match(/-?\d{1,3}(?:\.\d{3})*,\d{2}|-?\d+[,.]\d{2}/)?.[0] || next;
-          const amt = parseReceiptAmount(token);
-          if (amt !== null) suggestion.vatAmount = amt.toFixed(2);
-        }
+      const steuerMatch = rawText.match(/steuerbetrag\s+(\d{1,3}(?:\.\d{3})*,\d{2}|\d+[,.]\d{2})/i);
+      if (steuerMatch?.[1]) {
+        const vat = parseReceiptAmount(steuerMatch[1]);
+        if (vat !== null) suggestion.vatAmount = vat.toFixed(2);
       }
     }
   }
 
   if (!suggestion.taxPercent) {
-    // Keine Ziffern vor dem Satz schlucken (sonst „19%“ → Capture „9“ → normalize 7).
-    const rateMatch =
-      normalizedText.match(/\bmwst\.?\b[^\d\n]{0,8}(\d{1,2})(?:[,.]\d{1,2})?\s*%/i) ||
-      normalizedText.match(/(?:mwst\.?-?\s*satz|steuerbetrag)[^\d\n]{0,12}(\d{1,2})(?:[,.]\d{1,2})?\s*%/i);
+    const rateMatch = rawText.match(/(?:mwst\.?-?\s*satz|steuer(?:betrag)?|ust)[^\d]{0,20}(\d{1,2})[,.]\d{0,2}\s*%/i);
     if (rateMatch?.[1]) suggestion.taxPercent = normalizeTaxRate(rateMatch[1]);
   }
 
   if (!suggestion.invoiceDate) {
-    const dateMatch = normalizedText.match(
-      /(?:rechnungsdatum|belegdatum|datum)[:\s]+(\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4})/i,
-    );
+    const dateMatch = rawText.match(/(?:rechnungsdatum|belegdatum)[:\s]+(\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4})/i);
     if (dateMatch?.[1]) suggestion.invoiceDate = isoFromLoose(dateMatch[1]);
   }
 
-  const contactExtra = extractContactMasterFromText(normalizedText);
+  const contactExtra = extractContactMasterFromText(rawText);
   const contactFields = [
     'taxNumber',
     'customerNumber',
@@ -559,28 +618,155 @@ function enrichSuggestion(suggestion, rawText) {
 
   if (suggestion.taxPercent) suggestion.taxPercent = normalizeTaxRate(suggestion.taxPercent);
 
-  if (!suggestion.taxPercent && suggestion.netAmount && suggestion.vatAmount) {
-    const net = parseReceiptAmount(String(suggestion.netAmount));
-    const vat = parseReceiptAmount(String(suggestion.vatAmount));
-    if (net !== null && vat !== null && Math.abs(net) >= 0.01) {
-      suggestion.taxPercent = normalizeTaxRate((Math.abs(vat) / Math.abs(net)) * 100);
-    }
-  }
-
   return suggestion;
 }
 
-function finalizeSuggestion(suggestion, sourceLabel, rawText) {
-  return enrichSuggestion({ ...suggestion, sourceLabel }, rawText);
+function hasCompleteEInvoiceLines(suggestion) {
+  return suggestion?.source === 'einvoice'
+    && ((Array.isArray(suggestion.lines) && suggestion.lines.length > 0)
+      || (Array.isArray(suggestion.extract?.lines) && suggestion.extract.lines.length > 0));
 }
 
-/** Für Selftests (BI4b) — reine Vorschlags-Härte ohne DOM. */
-export {
-  enrichSuggestion,
-  suggestionFromAnalysis,
-  finalizeSuggestion,
-  isoFromLoose,
-};
+function syncSuggestionFromExtract(suggestion) {
+  const extract = suggestion.extract;
+  if (!extract || typeof extract !== 'object') return suggestion;
+  if (extract.supplier_name) suggestion.supplier = extract.supplier_name;
+  if (extract.invoice_number) suggestion.invoiceNumber = extract.invoice_number;
+  if (extract.invoice_date) suggestion.invoiceDate = extract.invoice_date;
+  if (extract.gross_total) suggestion.grossAmount = extract.gross_total;
+  if (extract.net_total) suggestion.netAmount = extract.net_total;
+  if (extract.vat_total) suggestion.vatAmount = extract.vat_total;
+  if (extract.iban) suggestion.iban = extract.iban;
+  if (extract.bic) suggestion.bic = extract.bic;
+  if (extract.vat_id) suggestion.vatId = extract.vat_id;
+  if (extract.tax_number) suggestion.taxNumber = extract.tax_number;
+  if (Array.isArray(extract.lines)) {
+    suggestion.lines = extract.lines;
+    suggestion.itemCount = extract.lines.length;
+    suggestion.items = extract.lines.map((line) => ({
+      id: `line-${line.line_no}`,
+      description: line.title,
+      amount: Number(String(line.line_net || '').replace(',', '.')) || 0,
+    }));
+  }
+  return suggestion;
+}
+
+/**
+ * BO3d — optional Server-Extrakt nach Textlayer/OCR (kein Chat).
+ * Soft-Fail / Netzwerkfehler: Client-Hints behalten.
+ */
+async function enrichWithAssistenz(suggestion, rawText, fileName) {
+  const text = String(rawText || '').trim();
+  if (!text || hasCompleteEInvoiceLines(suggestion)) {
+    return suggestion;
+  }
+
+  const csrf = importConfig.csrf
+    || document.querySelector('#dg-voucher-form input[name="_csrf"]')?.value
+    || '';
+  if (!csrf) {
+    return suggestion;
+  }
+
+  setStatus('working', `${spinner()} Assistenz ordnet den Text …`);
+
+  const body = new FormData();
+  body.set('_csrf', csrf);
+  body.set('raw_text', text.slice(0, 100000));
+  const extractSource = suggestion.source === 'ocr'
+    ? 'ocr'
+    : (suggestion.source === 'einvoice' ? 'einvoice_xml' : 'pdf_text');
+  body.set('source', extractSource);
+  if (fileName) body.set('file_name', fileName);
+  const voucherId = getVoucherId();
+  if (voucherId > 0) body.set('voucher_id', String(voucherId));
+  if (suggestion.extract && suggestion.extract.schema_version === 1) {
+    body.set('hint_extract', JSON.stringify(suggestion.extract));
+  }
+
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), 90000) : null;
+  try {
+    const response = await fetch('/api/voucher?action=voucher_extract', {
+      method: 'POST',
+      body,
+      credentials: 'same-origin',
+      signal: controller ? controller.signal : undefined,
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok || !payload.success || !payload.data) {
+      suggestion.assistenz = {
+        ollama_used: false,
+        soft_fail: true,
+        soft_fail_reason: payload.message || 'Assistenz nicht erreichbar',
+      };
+      return suggestion;
+    }
+    const data = payload.data;
+    const meta = data.meta && typeof data.meta === 'object' ? data.meta : {};
+    suggestion.assistenz = {
+      ollama_used: !!meta.ollama_used,
+      soft_fail: !!meta.soft_fail,
+      soft_fail_reason: String(meta.soft_fail_reason || ''),
+      model: String(meta.model || ''),
+    };
+    if (data.extract && typeof data.extract === 'object' && data.extract.schema_version === 1) {
+      suggestion.extract = data.extract;
+      syncSuggestionFromExtract(suggestion);
+      if (meta.ollama_used) {
+        suggestion.sourceLabel = `${suggestion.sourceLabel || 'Beleg'} · geordnet durch Assistenz`;
+      }
+    }
+    return suggestion;
+  } catch {
+    suggestion.assistenz = {
+      ollama_used: false,
+      soft_fail: true,
+      soft_fail_reason: 'Assistenz nicht erreichbar — Text-Hinweise behalten.',
+    };
+    return suggestion;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+async function finalizeSuggestion(suggestion, sourceLabel, rawText, fileName = '') {
+  const next = enrichSuggestion({ ...suggestion, sourceLabel }, rawText);
+  const hasEInvoiceLines = hasCompleteEInvoiceLines(next);
+
+  if (hasEInvoiceLines) {
+    if (!next.extract || next.extract.schema_version !== 1) {
+      next.extract = mapEInvoiceToBo2Extract(next);
+    }
+  } else if (next.source === 'textlayer' || next.source === 'ocr' || next.source === 'pdf_text') {
+    const hintSource = next.source === 'ocr' ? 'ocr' : 'pdf_text';
+    next.extract = mapReceiptHintsToBo2Extract(next, rawText || '', hintSource);
+  } else if (next.source === 'einvoice') {
+    // XML ohne Positionen: optional Text-Hints aus Rohtext (ohne LLM)
+    next.extract = mapEInvoiceToBo2Extract(next);
+    if (!next.extract.lines.length && rawText) {
+      const hints = mapReceiptHintsToBo2Extract({ ...next, source: 'textlayer' }, rawText, 'pdf_text');
+      if (hints.lines.length) {
+        next.extract = { ...hints, source: 'einvoice_xml', warnings: [...(hints.warnings || []), 'Positionen aus Text-Hints ergänzt.'] };
+      }
+    }
+  }
+
+  if (next.extract?.lines) {
+    next.lines = next.extract.lines;
+    next.itemCount = next.extract.lines.length;
+    if (!Array.isArray(next.items) || next.items.length === 0) {
+      next.items = next.extract.lines.map((line) => ({
+        id: `line-${line.line_no}`,
+        description: line.title,
+        amount: Number(String(line.line_net || '').replace(',', '.')) || 0,
+      }));
+    }
+  }
+
+  return enrichWithAssistenz(next, rawText, fileName || '');
+}
 
 /** analyzeInvoiceText-Ergebnis -> einheitliches Vorschlagsobjekt. */
 function suggestionFromAnalysis(analysis, source) {
@@ -605,8 +791,8 @@ function suggestionFromAnalysis(analysis, source) {
     postal: '',
     commercialRegister: '',
     weeeRegistration: '',
-    items: [],
-    itemCount: Number(analysis.itemCount) || 0,
+    items: Array.isArray(analysis.items) ? analysis.items : [],
+    itemCount: Number(analysis.itemCount) || (Array.isArray(analysis.items) ? analysis.items.length : 0),
   };
 }
 
@@ -618,7 +804,7 @@ async function analyzeFile(file) {
   if (ext === 'xml' || type.includes('xml')) {
     const text = await file.text();
     if (looksLikeEInvoiceXml(text)) {
-      return finalizeSuggestion(parseEInvoiceXml(text, name), 'E-Rechnung (XML)', text);
+      return finalizeSuggestion(parseEInvoiceXml(text, name), 'E-Rechnung (XML)', text, name);
     }
     throw new Error('XML ist keine erkennbare E-Rechnung.');
   }
@@ -635,6 +821,7 @@ async function analyzeFile(file) {
         parseEInvoiceXml(xml, name),
         'E-Rechnung (ZUGFeRD/XRechnung im PDF)',
         `${xml}\n${pdfText}`,
+        name,
       );
     }
 
@@ -644,16 +831,22 @@ async function analyzeFile(file) {
         suggestionFromAnalysis(analyzeInvoiceText(text), 'textlayer'),
         'Digitales PDF (Textebene)',
         text,
+        name,
       );
     }
 
-    setStatus('working', `${spinner()} Kein Textlayer gefunden – OCR läuft (kann etwas dauern) …`);
-    const canvas = await renderPdfPageToCanvas(pdf, 1);
-    const ocrText = await ocrCanvasOrImage(canvas);
+    setStatus('working', `${spinner()} Kein Textlayer gefunden – OCR über Seiten (kann etwas dauern) …`);
+    const ocr = await ocrPdfPages(pdf);
+    const sourceLabel = ocr.truncated
+      ? `Scan-PDF (OCR, ${ocr.pagesUsed}/${ocr.pagesTotal} Seiten)`
+      : (ocr.pagesUsed > 1
+        ? `Scan-PDF (OCR, ${ocr.pagesUsed} Seiten)`
+        : 'Scan-PDF (OCR)');
     return finalizeSuggestion(
-      suggestionFromAnalysis(analyzeInvoiceText(ocrText), 'ocr'),
-      'Scan-PDF (OCR)',
-      ocrText,
+      suggestionFromAnalysis(analyzeInvoiceText(ocr.text), 'ocr'),
+      sourceLabel,
+      ocr.text,
+      name,
     );
   }
 
@@ -666,6 +859,7 @@ async function analyzeFile(file) {
         suggestionFromAnalysis(analyzeInvoiceText(ocrText), 'ocr'),
         'Foto (OCR)',
         ocrText,
+        name,
       );
     } finally {
       URL.revokeObjectURL(url);
@@ -684,80 +878,536 @@ function persistSuggestion(suggestion) {
   }
 }
 
-function accountTaxApiUrl(taxPercent) {
-  const params = new URLSearchParams();
-  params.set('action', 'account_tax_suggest');
-  const voucherType = getVoucherType();
-  if (voucherType) params.set('voucher_type', voucherType);
-  const voucherId = getVoucherId();
-  if (voucherId > 0) params.set('voucher_id', String(voucherId));
-  if (taxPercent !== '' && taxPercent != null) params.set('tax_rate', String(taxPercent));
-  return '/api/voucher?' + params.toString();
+function suggestionExtractLines(suggestion) {
+  if (Array.isArray(suggestion?.extract?.lines) && suggestion.extract.lines.length) {
+    return suggestion.extract.lines;
+  }
+  if (Array.isArray(suggestion?.lines)) return suggestion.lines;
+  return [];
 }
 
-async function fetchAccountTaxSuggestion(taxPercent) {
-  const response = await fetch(accountTaxApiUrl(taxPercent), {
-    headers: { Accept: 'application/json' },
-    credentials: 'same-origin',
+function ensureExtractLines(suggestion) {
+  if (!suggestion.extract || typeof suggestion.extract !== 'object') {
+    suggestion.extract = { schema_version: 1, lines: [], warnings: [] };
+  }
+  if (!Array.isArray(suggestion.extract.lines)) {
+    suggestion.extract.lines = [];
+  }
+  if ((!suggestion.extract.lines.length) && Array.isArray(suggestion.lines)) {
+    suggestion.extract.lines = suggestion.lines;
+  }
+  return suggestion.extract.lines;
+}
+
+function confirmArticleMatch(lineIndex, article) {
+  if (!currentSuggestion || !article) return;
+  const lines = ensureExtractLines(currentSuggestion);
+  if (!lines[lineIndex]) return;
+  const label = article.article_number
+    ? `${article.article_number} — ${article.title}`
+    : String(article.title || '');
+  lines[lineIndex].match_article_id = Number(article.id) || null;
+  lines[lineIndex].match_label = label;
+  lines[lineIndex].match_reason = article.match_reason || '';
+  if (article.catalog_kind) {
+    lines[lineIndex].catalog_kind = article.catalog_kind;
+  }
+  if (article.article_number && !lines[lineIndex].sku) {
+    lines[lineIndex].sku = article.article_number;
+  }
+  currentSuggestion.lines = lines;
+  persistSuggestion(currentSuggestion);
+  renderMatchPanel(currentSuggestion, currentSuggestion._matchRows || []);
+}
+
+function clearArticleMatch(lineIndex) {
+  if (!currentSuggestion) return;
+  const lines = ensureExtractLines(currentSuggestion);
+  if (!lines[lineIndex]) return;
+  lines[lineIndex].match_article_id = null;
+  lines[lineIndex].match_label = '';
+  lines[lineIndex].match_reason = '';
+  lines[lineIndex].purchase_source_saved = false;
+  currentSuggestion.lines = lines;
+  persistSuggestion(currentSuggestion);
+  renderMatchPanel(currentSuggestion, currentSuggestion._matchRows || []);
+}
+
+/** EK-Stückpreis netto aus Extraktzeile (unit_price_net oder line_net/qty). */
+function extractUnitPurchasePrice(line) {
+  if (!line || typeof line !== 'object') return 0;
+  const parseNum = (v) => {
+    const n = Number(String(v ?? '').replace(/\s/g, '').replace(',', '.'));
+    return Number.isFinite(n) ? n : 0;
+  };
+  const unitNet = parseNum(line.unit_price_net);
+  if (unitNet > 0) return Math.round(unitNet * 10000) / 10000;
+  const lineNet = parseNum(line.line_net);
+  const qty = parseNum(line.quantity) || 1;
+  if (lineNet > 0 && qty > 0) return Math.round((lineNet / qty) * 10000) / 10000;
+  const unitGross = parseNum(line.unit_price_gross);
+  const tax = parseNum(line.tax_percent ?? line.tax_rate);
+  if (unitGross > 0) {
+    const net = tax > 0 ? unitGross / (1 + tax / 100) : unitGross;
+    return Math.round(net * 10000) / 10000;
+  }
+  return 0;
+}
+
+function formatPurchasePriceDe(price) {
+  return Number(price || 0).toLocaleString('de-DE', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 4,
   });
-  const payload = await response.json().catch(() => ({}));
-  if (!response.ok || !payload.success) {
-    throw new Error(payload.message || 'Konto-/Steuer-Hinweis nicht verfügbar.');
-  }
-  return payload.data || {};
 }
 
-function applyAccountTaxToForm(data) {
-  if (!data || typeof data !== 'object') return;
+async function savePurchaseSourceFromExtract(suggestion, matchRows, lineIdx, buttonEl) {
+  const row = matchRows[lineIdx];
+  const lines = ensureExtractLines(suggestion);
+  const extractIdx = lines.findIndex((l) => Number(l.line_no) === Number(row?.line_no));
+  const line = extractIdx >= 0 ? lines[extractIdx] : lines[lineIdx];
+  const articleId = Number(line?.match_article_id || 0);
+  if (!line || articleId < 1) return;
 
-  if (data.tax_rate != null && data.tax_rate !== '') {
-    const rate = String(data.tax_rate);
-    document.querySelectorAll('.dg-voucher-split-tax, select[name*="[tax_rate]"]').forEach((taxField) => {
-      if (taxField.tagName === 'SELECT' && taxField.querySelector('option[value="' + rate + '"]')) {
-        setFieldValue(taxField, rate);
-      }
+  const csrf = importConfig.csrf
+    || document.querySelector('#dg-voucher-form input[name="_csrf"]')?.value
+    || '';
+  if (!csrf) {
+    setStatus('warn', 'Einkaufspreis nicht speicherbar — Sicherheitstoken fehlt. Bitte Seite neu laden.');
+    return;
+  }
+
+  const contactId = Number(($('dg-voucher-contact-id') || {}).value || 0);
+  const supplierName = String(
+    ($('dg-voucher-supplier-name') || {}).value
+    || suggestion.supplier
+    || suggestion.extract?.supplier_name
+    || '',
+  ).trim();
+  const price = extractUnitPurchasePrice(line);
+  if (contactId < 1 && !supplierName && price <= 0) {
+    setStatus('warn', 'Lieferant oder Einkaufspreis fehlt — bitte Kontakt wählen oder Preis prüfen.');
+    return;
+  }
+
+  const preferredEl = bodyQueryPreferredCheckbox(lineIdx);
+  const isPreferred = !!(preferredEl && preferredEl.checked);
+  const prevLabel = buttonEl ? buttonEl.textContent : '';
+  if (buttonEl) {
+    buttonEl.disabled = true;
+    buttonEl.textContent = 'Wird gespeichert …';
+  }
+
+  const body = new FormData();
+  body.set('_csrf', csrf);
+  body.set('article_id', String(articleId));
+  if (contactId > 0) body.set('supplier_contact_id', String(contactId));
+  if (supplierName) body.set('supplier_name', supplierName);
+  body.set('purchase_price', String(price));
+  body.set('currency', String(suggestion.extract?.currency || suggestion.currency || 'EUR'));
+  if (line.sku) body.set('external_sku', String(line.sku));
+  if (isPreferred) body.set('is_preferred', '1');
+  body.set('note', 'Aus Beleg-Vorschlag');
+
+  try {
+    const response = await fetch('/api/voucher?action=article_purchase_source', {
+      method: 'POST',
+      body,
+      credentials: 'same-origin',
     });
+    const json = await response.json().catch(() => ({}));
+    if (!response.ok || !json.success || !json.data?.purchase_source) {
+      throw new Error(json.message || 'Speichern fehlgeschlagen.');
+    }
+    const idx = extractIdx >= 0 ? extractIdx : lineIdx;
+    lines[idx].purchase_source_saved = true;
+    currentSuggestion.lines = lines;
+    persistSuggestion(currentSuggestion);
+    renderMatchPanel(currentSuggestion, currentSuggestion._matchRows || []);
+    const savedPrice = formatPurchasePriceDe(json.data.purchase_source.purchase_price ?? price);
+    setStatus(
+      'ok',
+      `Einkaufspreis ${escapeHtml(savedPrice)} € am Artikel gespeichert`
+        + (isPreferred ? ' (bevorzugte Quelle).' : '.')
+        + ' Kein Wareneingang gebucht.',
+    );
+  } catch (error) {
+    setStatus('warn', 'Einkaufspreis nicht gespeichert: ' + escapeHtml(error.message || String(error)));
+    if (buttonEl) {
+      buttonEl.disabled = false;
+      buttonEl.textContent = prevLabel;
+    }
   }
-
-  const account = data.account;
-  if (!account || !account.number) return;
-
-  const row = document.querySelector('.dg-voucher-split__row');
-  if (!row) return;
-  const accountField = row.querySelector('.dg-voucher-split-account');
-  const queryField = row.querySelector('.dg-voucher-split-account-query');
-  if (!accountField) return;
-
-  // Nur vorausfüllen, wenn die Zeile noch leer ist — kein stilles Überschreiben.
-  if (String(accountField.value || '').replace(/\D/g, '') !== '') return;
-
-  accountField.value = String(account.number);
-  if (queryField) {
-    queryField.value = account.name
-      ? String(account.number) + ' — ' + String(account.name)
-      : String(account.number);
-    queryField.dispatchEvent(new Event('input', { bubbles: true }));
-    queryField.dispatchEvent(new Event('change', { bubbles: true }));
-  }
-  accountField.dispatchEvent(new Event('input', { bubbles: true }));
-  accountField.dispatchEvent(new Event('change', { bubbles: true }));
 }
 
-function appendAccountTaxHintRows(rows, data) {
-  if (!data || typeof data !== 'object') return;
-  const hints = data.hints || {};
-  if (data.account && data.account.number) {
-    const label = data.account.name
-      ? data.account.number + ' — ' + data.account.name
-      : data.account.number;
-    rows.push(['Konto-Vorschlag', label]);
-  } else if (hints.account) {
-    rows.push(['Konto', hints.account]);
+function bodyQueryPreferredCheckbox(lineIdx) {
+  const body = $('dg-voucher-extract-matches-body');
+  if (!body) return null;
+  return body.querySelector(`[data-ek-preferred="${lineIdx}"]`);
+}
+
+function renderMatchPanel(suggestion, matchRows) {
+  const wrap = $('dg-voucher-extract-matches');
+  const body = $('dg-voucher-extract-matches-body');
+  if (!wrap || !body) return;
+  suggestion._matchRows = matchRows;
+  const lines = suggestionExtractLines(suggestion);
+  if (!lines.length) {
+    wrap.hidden = true;
+    body.innerHTML = '';
+    return;
   }
-  if (data.tax_rate != null && data.tax_rate !== '') {
-    rows.push(['Steuersatz-Vorschlag', String(data.tax_rate) + ' %']);
-  } else if (hints.tax) {
-    rows.push(['Steuersatz', hints.tax]);
+  wrap.hidden = false;
+  if (!Array.isArray(matchRows) || matchRows.length === 0) {
+    body.innerHTML = '<p class="dg-field-hint">Keine Katalog-Treffer zu den Positionen.</p>';
+    refreshReceiptProposal(suggestion);
+    return;
+  }
+
+  body.innerHTML = matchRows.map((row, idx) => {
+    const line = lines.find((l) => Number(l.line_no) === Number(row.line_no)) || lines[idx] || {};
+    const kind = (row.catalog_kind || line.catalog_kind) === 'product' ? 'Artikel' : 'Leistung';
+    const chosenId = Number(line.match_article_id || 0);
+    const chosenLabel = line.match_label
+      ? `<p class="dg-voucher-extract__match-chosen">Zugeordnet: ${escapeHtml(line.match_label)}</p>`
+      : '';
+    const candidates = Array.isArray(row.candidates) ? row.candidates : [];
+    let listHtml;
+    if (!candidates.length) {
+      listHtml = '<p class="dg-muted">Kein Treffer im Katalog.</p>';
+    } else {
+      listHtml = `<ul class="dg-voucher-extract__match-list">${candidates.map((c) => {
+        const label = c.article_number ? `${c.article_number} — ${c.title}` : c.title;
+        const meta = `${c.kind_label || kind}`
+          + (c.match_reason ? ` · ${c.match_reason}` : '')
+          + (c.score != null ? ` · ${Math.round(Number(c.score) * 100)} %` : '');
+        const isChosen = chosenId > 0 && chosenId === Number(c.id);
+        const btn = isChosen
+          ? `<button type="button" class="dg-button dg-button--small dg-button--ghost" data-match-clear="${idx}">Entfernen</button>`
+          : `<button type="button" class="dg-button dg-button--small" data-match-confirm="${idx}" data-article-id="${Number(c.id)}">Zuordnen</button>`;
+        return `<li class="dg-voucher-extract__match-item"><div class="dg-voucher-extract__match-meta"><strong>${escapeHtml(label)}</strong><br><span class="dg-muted">${escapeHtml(meta)}</span></div><span class="dg-table__actions-group">${btn}</span></li>`;
+      }).join('')}</ul>`;
+    }
+    const createHtml = chosenId > 0
+      ? ''
+      : `<div class="dg-btn-row dg-mt-2">
+          <button type="button" class="dg-button dg-button--small" data-match-create="${idx}" data-create-kind="product">Als Artikel anlegen</button>
+          <button type="button" class="dg-button dg-button--small" data-match-create="${idx}" data-create-kind="service">Als Leistung anlegen</button>
+        </div>
+        <p class="dg-field-hint">Nur nach Klick — ohne Lagerbuchung. Einkaufspreis danach zuordnen.</p>`;
+    const ekPrice = extractUnitPurchasePrice(line);
+    let ekHtml = '';
+    if (chosenId > 0) {
+      if (line.purchase_source_saved) {
+        ekHtml = `<p class="dg-field-hint">Einkaufspreis am Artikel gespeichert.</p>`;
+      } else {
+        const priceLabel = ekPrice > 0
+          ? `${formatPurchasePriceDe(ekPrice)} € netto`
+          : 'Preis aus Beleg prüfen';
+        ekHtml = `<div class="dg-voucher-extract__ek dg-mt-2">
+          <p class="dg-field-hint">Einkaufspreis vom Beleg: ${escapeHtml(priceLabel)} — Lieferant aus Kontaktfeld.</p>
+          <label class="dg-voucher-extract__contact-sync">
+            <input type="checkbox" data-ek-preferred="${idx}">
+            Als bevorzugte Einkaufsquelle setzen
+          </label>
+          <div class="dg-btn-row">
+            <button type="button" class="dg-button dg-button--small" data-ek-save="${idx}">Einkaufspreis speichern</button>
+          </div>
+        </div>`;
+      }
+    }
+    return `<div class="dg-voucher-extract__match-block" data-match-line="${idx}">
+      <p class="dg-voucher-extract__match-title">${escapeHtml(kind)}: ${escapeHtml(row.title || line.title || '—')}</p>
+      ${chosenLabel}
+      ${listHtml}
+      ${createHtml}
+      ${ekHtml}
+    </div>`;
+  }).join('');
+
+  body.querySelectorAll('[data-match-confirm]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const lineIdx = Number(btn.getAttribute('data-match-confirm'));
+      const articleId = Number(btn.getAttribute('data-article-id'));
+      const row = matchRows[lineIdx];
+      const article = (row?.candidates || []).find((c) => Number(c.id) === articleId);
+      if (!article) return;
+      const extractIdx = ensureExtractLines(suggestion).findIndex(
+        (l) => Number(l.line_no) === Number(row.line_no),
+      );
+      confirmArticleMatch(extractIdx >= 0 ? extractIdx : lineIdx, article);
+    });
+  });
+  body.querySelectorAll('[data-match-clear]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const lineIdx = Number(btn.getAttribute('data-match-clear'));
+      const row = matchRows[lineIdx];
+      const extractIdx = ensureExtractLines(suggestion).findIndex(
+        (l) => Number(l.line_no) === Number(row?.line_no),
+      );
+      clearArticleMatch(extractIdx >= 0 ? extractIdx : lineIdx);
+    });
+  });
+  body.querySelectorAll('[data-match-create]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const lineIdx = Number(btn.getAttribute('data-match-create'));
+      const kind = btn.getAttribute('data-create-kind') || 'service';
+      createArticleFromExtract(suggestion, matchRows, lineIdx, kind, btn);
+    });
+  });
+  body.querySelectorAll('[data-ek-save]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const lineIdx = Number(btn.getAttribute('data-ek-save'));
+      savePurchaseSourceFromExtract(suggestion, matchRows, lineIdx, btn);
+    });
+  });
+
+  refreshReceiptProposal(suggestion);
+}
+
+async function refreshReceiptProposal(suggestion) {
+  const wrap = $('dg-voucher-extract-receipt');
+  const body = $('dg-voucher-extract-receipt-body');
+  if (!wrap || !body) return;
+
+  const lines = suggestionExtractLines(suggestion);
+  const matched = lines.filter((l) => Number(l.match_article_id || 0) > 0);
+  if (!matched.length) {
+    wrap.hidden = true;
+    body.innerHTML = '';
+    return;
+  }
+
+  wrap.hidden = false;
+  body.innerHTML = `<p class="dg-field-hint">${spinner()} Wareneingang wird geprüft …</p>`;
+
+  const payload = matched.map((line, i) => ({
+    line_no: line.line_no || i + 1,
+    title: line.title || '',
+    match_article_id: Number(line.match_article_id) || 0,
+    quantity: line.quantity || '1',
+    unit: line.unit || 'Stück',
+    catalog_kind: line.catalog_kind || 'product',
+  }));
+  const voucherId = getVoucherId();
+  try {
+    const url = '/api/voucher?action=stock_receipt_preview'
+      + '&voucher_id=' + encodeURIComponent(String(voucherId || 0))
+      + '&lines=' + encodeURIComponent(JSON.stringify(payload));
+    const response = await fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+    const json = await response.json().catch(() => ({}));
+    if (!response.ok || !json.success || !json.data) {
+      body.innerHTML = '<p class="dg-field-hint">Wareneingang-Vorschlag nicht geladen.</p>';
+      return;
+    }
+    renderReceiptProposal(suggestion, json.data);
+  } catch {
+    body.innerHTML = '<p class="dg-field-hint">Wareneingang-Vorschlag nicht geladen.</p>';
+  }
+}
+
+function renderReceiptProposal(suggestion, proposal) {
+  const wrap = $('dg-voucher-extract-receipt');
+  const body = $('dg-voucher-extract-receipt-body');
+  if (!wrap || !body) return;
+  wrap.hidden = false;
+
+  const bookable = Array.isArray(proposal.bookable) ? proposal.bookable : [];
+  const skipped = Array.isArray(proposal.skipped) ? proposal.skipped : [];
+  const already = !!proposal.already_booked;
+  const voucherId = getVoucherId();
+
+  let html = '';
+  if (already) {
+    html += '<p class="dg-field-hint dg-field-hint--ok">Für diesen Beleg ist bereits ein Wareneingang gebucht.</p>';
+  }
+  if (bookable.length) {
+    html += `<ul class="dg-voucher-extract__match-list">${bookable.map((row) => {
+      const label = row.article_number
+        ? `${row.article_number} — ${row.title}`
+        : (row.title || 'Artikel');
+      const qty = `${row.quantity} ${row.unit || ''}`.trim();
+      return `<li class="dg-voucher-extract__match-item"><div class="dg-voucher-extract__match-meta"><strong>${escapeHtml(label)}</strong><br><span class="dg-muted">${escapeHtml(qty)}</span></div></li>`;
+    }).join('')}</ul>`;
+  } else if (!already) {
+    html += '<p class="dg-muted">Keine lagergeführten Artikel zum Buchen (Lagerführung am Artikel prüfen).</p>';
+  }
+  if (skipped.length) {
+    html += `<p class="dg-field-hint">Übersprungen:</p><ul class="dg-voucher-extract__match-list">${skipped.map((row) => (
+      `<li class="dg-voucher-extract__match-item"><div class="dg-voucher-extract__match-meta"><strong>${escapeHtml(row.title || '—')}</strong><br><span class="dg-muted">${escapeHtml(row.reason || '')}</span></div></li>`
+    )).join('')}</ul>`;
+  }
+
+  if (!already && bookable.length) {
+    if (voucherId < 1) {
+      html += '<p class="dg-field-hint">Beleg zuerst speichern — danach Wareneingang buchen.</p>';
+    } else {
+      html += `<div class="dg-btn-row dg-mt-2">
+        <button type="button" class="dg-button dg-button--small" id="dg-voucher-extract-receipt-book">Wareneingang buchen</button>
+      </div>`;
+    }
+  }
+
+  body.innerHTML = html;
+  const bookBtn = $('dg-voucher-extract-receipt-book');
+  if (bookBtn) {
+    bookBtn.addEventListener('click', () => bookReceiptFromExtract(suggestion, bookBtn));
+  }
+}
+
+async function bookReceiptFromExtract(suggestion, buttonEl) {
+  const voucherId = getVoucherId();
+  if (voucherId < 1) {
+    setStatus('warn', 'Beleg zuerst speichern — dann Wareneingang buchen.');
+    return;
+  }
+  const csrf = importConfig.csrf
+    || document.querySelector('#dg-voucher-form input[name="_csrf"]')?.value
+    || '';
+  if (!csrf) {
+    setStatus('warn', 'Wareneingang nicht möglich — Sicherheitstoken fehlt. Bitte Seite neu laden.');
+    return;
+  }
+
+  const lines = suggestionExtractLines(suggestion).filter((l) => Number(l.match_article_id || 0) > 0);
+  const prevLabel = buttonEl ? buttonEl.textContent : '';
+  if (buttonEl) {
+    buttonEl.disabled = true;
+    buttonEl.textContent = 'Wird gebucht …';
+  }
+
+  const body = new FormData();
+  body.set('_csrf', csrf);
+  body.set('voucher_id', String(voucherId));
+  body.set('lines', JSON.stringify(lines.map((line, i) => ({
+    line_no: line.line_no || i + 1,
+    title: line.title || '',
+    match_article_id: Number(line.match_article_id) || 0,
+    quantity: line.quantity || '1',
+    unit: line.unit || 'Stück',
+  }))));
+  body.set('note', 'Wareneingang aus Beleg-Vorschlag');
+
+  try {
+    const response = await fetch('/api/voucher?action=stock_receipt', {
+      method: 'POST',
+      body,
+      credentials: 'same-origin',
+    });
+    const json = await response.json().catch(() => ({}));
+    if (!response.ok || !json.success) {
+      throw new Error(json.message || 'Wareneingang fehlgeschlagen.');
+    }
+    const count = Number(json.data?.count || 0);
+    setStatus('ok', `Wareneingang gebucht (${count} Position${count === 1 ? '' : 'en'}). Bitte Bestand prüfen.`);
+    if (json.data?.proposal) {
+      renderReceiptProposal(suggestion, json.data.proposal);
+    } else {
+      refreshReceiptProposal(suggestion);
+    }
+  } catch (error) {
+    setStatus('warn', 'Wareneingang nicht gebucht: ' + escapeHtml(error.message || String(error)));
+    if (buttonEl) {
+      buttonEl.disabled = false;
+      buttonEl.textContent = prevLabel;
+    }
+  }
+}
+
+async function createArticleFromExtract(suggestion, matchRows, lineIdx, forceKind, buttonEl) {
+  const row = matchRows[lineIdx];
+  const lines = ensureExtractLines(suggestion);
+  const extractIdx = lines.findIndex((l) => Number(l.line_no) === Number(row?.line_no));
+  const line = extractIdx >= 0 ? lines[extractIdx] : lines[lineIdx];
+  if (!line || !row) return;
+
+  const csrf = importConfig.csrf
+    || document.querySelector('#dg-voucher-form input[name="_csrf"]')?.value
+    || '';
+  if (!csrf) {
+    setStatus('warn', 'Neuanlage nicht möglich — Sicherheitstoken fehlt. Bitte Seite neu laden.');
+    return;
+  }
+
+  const prevLabel = buttonEl ? buttonEl.textContent : '';
+  bodyQueryDisableCreate(true);
+  if (buttonEl) buttonEl.textContent = 'Wird angelegt …';
+
+  const body = new FormData();
+  body.set('_csrf', csrf);
+  body.set('title', line.title || row.title || '');
+  body.set('sku', line.sku || row.sku || '');
+  body.set('catalog_kind', forceKind);
+  body.set('force_kind', forceKind);
+  body.set('unit', line.unit || 'Stück');
+  body.set('tax_percent', String(line.tax_percent ?? line.tax_rate ?? 19));
+
+  try {
+    const response = await fetch('/api/voucher?action=article_create', {
+      method: 'POST',
+      body,
+      credentials: 'same-origin',
+    });
+    const json = await response.json().catch(() => ({}));
+    if (!response.ok || !json.success || !json.data?.article) {
+      throw new Error(json.message || 'Neuanlage fehlgeschlagen.');
+    }
+    const article = json.data.article;
+    confirmArticleMatch(extractIdx >= 0 ? extractIdx : lineIdx, article);
+    setStatus(
+      'ok',
+      `${forceKind === 'product' ? 'Artikel' : 'Leistung'} „${escapeHtml(article.title || '')}“ angelegt und zugeordnet. Bitte prüfen — kein Wareneingang gebucht.`,
+    );
+  } catch (error) {
+    setStatus('warn', 'Neuanlage fehlgeschlagen: ' + escapeHtml(error.message || String(error)));
+    if (buttonEl) buttonEl.textContent = prevLabel;
+    bodyQueryDisableCreate(false);
+  }
+}
+
+function bodyQueryDisableCreate(disabled) {
+  const body = $('dg-voucher-extract-matches-body');
+  if (!body) return;
+  body.querySelectorAll('[data-match-create]').forEach((btn) => {
+    btn.disabled = !!disabled;
+  });
+}
+
+async function loadArticleMatches(suggestion) {
+  const lines = suggestionExtractLines(suggestion);
+  const wrap = $('dg-voucher-extract-matches');
+  const body = $('dg-voucher-extract-matches-body');
+  if (!lines.length) {
+    if (wrap) wrap.hidden = true;
+    if (body) body.innerHTML = '';
+    return;
+  }
+  if (wrap) wrap.hidden = false;
+  if (body) {
+    body.innerHTML = `<p class="dg-field-hint">${spinner()} Katalog wird durchsucht …</p>`;
+  }
+  const payload = lines.map((line, i) => ({
+    line_no: line.line_no || i + 1,
+    title: line.title || '',
+    sku: line.sku || '',
+    catalog_kind: line.catalog_kind || 'service',
+  }));
+  try {
+    const url = '/api/voucher?action=article_match&lines=' + encodeURIComponent(JSON.stringify(payload));
+    const response = await fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+    const json = await response.json().catch(() => ({}));
+    const matches = json?.data?.matches;
+    if (!response.ok || !json.success || !Array.isArray(matches)) {
+      if (body) {
+        body.innerHTML = '<p class="dg-field-hint">Katalog-Vorschläge nicht geladen — Zuordnung später möglich.</p>';
+      }
+      return;
+    }
+    renderMatchPanel(suggestion, matches);
+  } catch {
+    if (body) {
+      body.innerHTML = '<p class="dg-field-hint">Katalog-Vorschläge nicht geladen — Zuordnung später möglich.</p>';
+    }
   }
 }
 
@@ -768,6 +1418,15 @@ function renderSuggestion(suggestion) {
   const actionsEl = $('dg-voucher-extract-actions');
   if (!fieldsEl) return;
 
+  const lines = suggestionExtractLines(suggestion);
+  const linePreview = lines.slice(0, 8).map((line) => {
+    const kind = line.catalog_kind === 'product' ? 'Artikel' : 'Leistung';
+    const qty = line.quantity ? `${line.quantity} ${line.unit || ''}`.trim() : '';
+    const net = line.line_net ? `${line.line_net} €` : '';
+    const match = line.match_label ? ` → ${line.match_label}` : '';
+    return `${kind}: ${line.title || '—'}${qty ? ` · ${qty}` : ''}${net ? ` · ${net}` : ''}${match}`;
+  }).join(' | ');
+  const amountCheck = suggestion.extract?.amount_check;
   const rows = [
     ['Lieferant', suggestion.supplier],
     ['Rechnungsnummer', suggestion.invoiceNumber],
@@ -787,7 +1446,9 @@ function renderSuggestion(suggestion) {
     ['Straße', suggestion.street],
     ['Ort', suggestion.city ? [suggestion.postal, suggestion.city].filter(Boolean).join(' ') : suggestion.postal],
     ['Telefon', suggestion.phone],
-    ['Positionen', (suggestion.items && suggestion.items.length) || suggestion.itemCount ? String((suggestion.items && suggestion.items.length) || suggestion.itemCount) : ''],
+    ['Positionen', lines.length ? String(lines.length) : ((suggestion.items && suggestion.items.length) || suggestion.itemCount ? String((suggestion.items && suggestion.items.length) || suggestion.itemCount) : '')],
+    ['Positionsvorschau', linePreview],
+    ['Summenprüfung', amountCheck && amountCheck.ok === false ? (amountCheck.detail || 'Abweichung') : ''],
   ].filter(([, value]) => value);
 
   fieldsEl.innerHTML = rows
@@ -795,11 +1456,22 @@ function renderSuggestion(suggestion) {
     .join('');
 
   const found = rows.length > 0;
-  setStatus(found ? 'ok' : 'warn', found
-    ? `Erkannt aus <em>${escapeHtml(suggestion.sourceLabel)}</em> — bitte prüfen.`
-    : `Aus <em>${escapeHtml(suggestion.sourceLabel)}</em> konnten keine Felder sicher erkannt werden.`);
+  const assistenz = suggestion.assistenz || null;
+  let statusHtml;
+  if (!found) {
+    statusHtml = `Aus <em>${escapeHtml(suggestion.sourceLabel)}</em> konnten keine Felder sicher erkannt werden.`;
+  } else if (assistenz?.ollama_used) {
+    statusHtml = `Erkannt aus <em>${escapeHtml(suggestion.sourceLabel)}</em> — Text geordnet durch Assistenz, bitte prüfen.`;
+  } else {
+    statusHtml = `Erkannt aus <em>${escapeHtml(suggestion.sourceLabel)}</em> — bitte prüfen.`;
+    if (assistenz?.soft_fail && assistenz.soft_fail_reason) {
+      statusHtml += ` ${escapeHtml(assistenz.soft_fail_reason)}`;
+    }
+  }
+  setStatus(found ? 'ok' : 'warn', statusHtml);
   if (actionsEl) actionsEl.hidden = !found;
   updateContactSyncVisibility();
+  loadArticleMatches(suggestion);
 
   fetchAccountTaxSuggestion(suggestion.taxPercent || '')
     .then((data) => {
@@ -879,11 +1551,89 @@ function setFieldValue(el, value) {
   el.dispatchEvent(new Event('change', { bubbles: true }));
 }
 
+function accountTaxApiUrl(taxPercent) {
+  const params = new URLSearchParams();
+  params.set('action', 'account_tax_suggest');
+  const voucherType = getVoucherType();
+  if (voucherType) params.set('voucher_type', voucherType);
+  const voucherId = getVoucherId();
+  if (voucherId > 0) params.set('voucher_id', String(voucherId));
+  if (taxPercent !== '' && taxPercent != null) params.set('tax_rate', String(taxPercent));
+  return '/api/voucher?' + params.toString();
+}
+
+async function fetchAccountTaxSuggestion(taxPercent) {
+  const response = await fetch(accountTaxApiUrl(taxPercent), {
+    headers: { Accept: 'application/json' },
+    credentials: 'same-origin',
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok || !payload.success) {
+    throw new Error(payload.message || 'Konto-/Steuer-Hinweis nicht verfügbar.');
+  }
+  return payload.data || {};
+}
+
+function applyAccountTaxToForm(data) {
+  if (!data || typeof data !== 'object') return;
+
+  if (data.tax_rate != null && data.tax_rate !== '') {
+    const rate = String(data.tax_rate);
+    document.querySelectorAll('.dg-voucher-split-tax, select[name*="[tax_rate]"]').forEach((taxField) => {
+      if (taxField.tagName === 'SELECT' && taxField.querySelector('option[value="' + rate + '"]')) {
+        setFieldValue(taxField, rate);
+      }
+    });
+  }
+
+  const account = data.account;
+  if (!account || !account.number) return;
+
+  const row = document.querySelector('.dg-voucher-split__row');
+  if (!row) return;
+  const accountField = row.querySelector('.dg-voucher-split-account');
+  const queryField = row.querySelector('.dg-voucher-split-account-query');
+  if (!accountField) return;
+
+  // Nur vorausfüllen, wenn die Zeile noch leer ist — kein stilles Überschreiben.
+  if (String(accountField.value || '').replace(/\D/g, '') !== '') return;
+
+  accountField.value = String(account.number);
+  if (queryField) {
+    queryField.value = account.name
+      ? String(account.number) + ' — ' + String(account.name)
+      : String(account.number);
+    queryField.dispatchEvent(new Event('input', { bubbles: true }));
+    queryField.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  accountField.dispatchEvent(new Event('input', { bubbles: true }));
+  accountField.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
+function appendAccountTaxHintRows(rows, data) {
+  if (!data || typeof data !== 'object') return;
+  const hints = data.hints || {};
+  if (data.account && data.account.number) {
+    const label = data.account.name
+      ? data.account.number + ' — ' + data.account.name
+      : data.account.number;
+    rows.push(['Konto-Vorschlag', label]);
+  } else if (hints.account) {
+    rows.push(['Konto', hints.account]);
+  }
+  if (data.tax_rate != null && data.tax_rate !== '') {
+    rows.push(['Steuersatz-Vorschlag', String(data.tax_rate) + ' %']);
+  } else if (hints.tax) {
+    rows.push(['Steuersatz', hints.tax]);
+  }
+}
+
 function applySuggestion() {
   if (!currentSuggestion) return;
   const s = currentSuggestion;
 
   const apply = async () => {
+    // Kopfdaten immer zuerst — unabhängig von Positions-Apply (BO4c).
     const invoiceEl = $('dg-voucher-invoice-number');
     if (invoiceEl && invoiceEl.name === 'invoice_number') setFieldValue(invoiceEl, s.invoiceNumber);
 
@@ -891,34 +1641,45 @@ function applySuggestion() {
     setFieldValue($('dg-voucher-delivery-date'), s.invoiceDate);
     setFieldValue($('dg-voucher-supplier-name'), s.supplier);
 
-    if (window.dgVoucherContactMatch && typeof window.dgVoucherContactMatch.setVatId === 'function') {
-      window.dgVoucherContactMatch.setVatId(s.vatId || '');
-    }
-    if (window.dgVoucherContactMatch && typeof window.dgVoucherContactMatch.run === 'function') {
-      window.dgVoucherContactMatch.run({
-        vatId: s.vatId || '',
-        name: s.supplier || '',
-      });
-    }
-
     const contactSearch = $('dg-voucher-contact-search');
-    const contactIdEl = $('dg-voucher-contact-id');
-    const hasContact = contactIdEl && parseInt(contactIdEl.value, 10) > 0;
-    if (contactSearch && !contactSearch.value && s.supplier && !hasContact) {
+    if (contactSearch && !contactSearch.value && s.supplier) {
       contactSearch.value = s.supplier;
       contactSearch.dispatchEvent(new Event('input', { bubbles: true }));
     }
 
-    if (s.grossAmount) {
-      const grossInput = document.querySelector('.dg-voucher-split-gross');
-      if (grossInput) setFieldValue(grossInput, formatMoneyDe(s.grossAmount));
-    }
-
-    if (s.taxPercent) {
-      const rate = normalizeTaxRate(s.taxPercent);
-      document.querySelectorAll('.dg-voucher-split-tax, select[name*="[tax_rate]"]').forEach((taxField) => {
-        if (taxField.tagName === 'SELECT') setFieldValue(taxField, rate);
-      });
+    const extractLines = Array.isArray(s.extract?.lines) && s.extract.lines.length
+      ? s.extract.lines
+      : (Array.isArray(s.lines) ? s.lines : []);
+    const formApi = window.dgVoucherFormApi;
+    let lineApply = {
+      mode: 'none',
+      count: 0,
+      summaryLines: [],
+      skipped: 0,
+      skippedEmptyTitle: 0,
+      skippedNoAmount: 0,
+      skippedTitles: [],
+    };
+    try {
+      if (extractLines.length && formApi && typeof formApi.applyOcrExtractLines === 'function') {
+        lineApply = formApi.applyOcrExtractLines(extractLines) || lineApply;
+      } else if (s.grossAmount) {
+        const grossInput = document.querySelector('.dg-voucher-split-gross');
+        if (grossInput) setFieldValue(grossInput, formatMoneyDe(s.grossAmount));
+        if (s.taxPercent) {
+          const rate = normalizeTaxRate(s.taxPercent);
+          document.querySelectorAll('.dg-voucher-split-tax, select[name*="[tax_rate]"]').forEach((taxField) => {
+            if (taxField.tagName === 'SELECT') setFieldValue(taxField, rate);
+          });
+        }
+      }
+    } catch (lineError) {
+      lineApply = {
+        ...lineApply,
+        mode: 'error',
+        count: 0,
+      };
+      lineApply._error = lineError?.message || String(lineError);
     }
 
     let accountTax = s.accountTax || null;
@@ -938,10 +1699,6 @@ function applySuggestion() {
       if (s.netAmount) parts.push('Netto: ' + formatMoneyDe(s.netAmount) + ' €');
       if (s.vatAmount) parts.push('MwSt: ' + formatMoneyDe(s.vatAmount) + ' €');
       if (s.taxPercent) parts.push('MwSt-Satz: ' + normalizeTaxRate(s.taxPercent) + ' %');
-      if (accountTax && accountTax.account && accountTax.account.number) {
-        parts.push('Konto-Vorschlag: ' + accountTax.account.number
-          + (accountTax.account.name ? ' — ' + accountTax.account.name : ''));
-      }
       if (s.iban) parts.push('IBAN: ' + s.iban);
       if (s.bic) parts.push('BIC: ' + s.bic);
       if (s.vatId) parts.push('USt-ID: ' + s.vatId);
@@ -953,31 +1710,38 @@ function applySuggestion() {
       if (s.street) parts.push('Straße: ' + s.street);
       if (s.postal || s.city) parts.push('Ort: ' + [s.postal, s.city].filter(Boolean).join(' '));
       if (s.phone) parts.push('Telefon: ' + s.phone);
+      const chunks = [];
       if (parts.length) {
-        const addition = 'Aus Beleg erkannt — ' + parts.join(', ');
+        chunks.push('Aus Beleg erkannt — ' + parts.join(', '));
+      }
+      if (lineApply.summaryLines && lineApply.summaryLines.length) {
+        chunks.push('Positionen aus Beleg:\n' + lineApply.summaryLines.join('\n'));
+      }
+      if (chunks.length) {
+        const addition = chunks.join('\n');
         notes.value = notes.value ? notes.value + '\n' + addition : addition;
         notes.dispatchEvent(new Event('input', { bubbles: true }));
       }
     }
 
-    let statusMsg = 'Vorschläge übernommen. Bitte Kontakt aus der Liste bestätigen und Beleg speichern.';
-    if (accountTax && accountTax.account && accountTax.account.number) {
-      statusMsg = 'Vorschläge übernommen (inkl. Konto). Bitte prüfen und Beleg speichern.';
-    } else if (accountTax && accountTax.hints && accountTax.hints.account) {
-      statusMsg = 'Vorschläge übernommen. ' + accountTax.hints.account
-        + ' Bitte Kontakt bestätigen und Beleg speichern.';
+    const status = buildApplyStatus(s, lineApply, extractLines.length);
+    let statusMsg = status.message;
+    if (lineApply._error) {
+      statusMsg = `Kopfdaten übernommen. Positionen konnten nicht übernommen werden: ${lineApply._error}`;
+      status.kind = 'warn';
     }
     try {
       const updated = await patchContactMasterData(s);
       if (updated && updated.length > 0) {
-        statusMsg = `Vorschläge übernommen. Beim Kontakt ergänzt: ${updated.join(', ')}.`;
+        statusMsg += ` Beim Kontakt ergänzt: ${updated.join(', ')}.`;
       }
     } catch (error) {
-      statusMsg = 'Vorschläge übernommen, aber Kontakt-Stammdaten konnten nicht gespeichert werden: '
+      statusMsg += ' Kontakt-Stammdaten konnten nicht gespeichert werden: '
         + (error.message || String(error));
+      status.kind = 'warn';
     }
 
-    setStatus('ok', statusMsg);
+    setStatus(status.kind, statusMsg);
     const actionsEl = $('dg-voucher-extract-actions');
     if (actionsEl) actionsEl.hidden = true;
   };
@@ -1052,12 +1816,19 @@ function init() {
 
   if (Array.isArray(importConfig.initialFiles) && importConfig.initialFiles.length > 0) {
     renderAttachedFiles(importConfig.initialFiles);
-    const latestFile = importConfig.initialFiles[importConfig.initialFiles.length - 1];
+    const latestFile = latestAnalyzableStoredFile()
+      || importConfig.initialFiles[importConfig.initialFiles.length - 1];
     if (latestFile && !isNotesAttachmentMode()) {
       showServerFilePreview(latestFile, latestFile.original_name || 'Beleg');
       const panel = $('dg-voucher-extract');
       if (panel) panel.hidden = false;
+      setStatus(
+        'ok',
+        'Gespeicherte Datei bereit. Mit <strong>Erneut auslesen</strong> Felder vorschlagen.',
+      );
     }
+  } else {
+    updateRereadToolbar();
   }
 
   input.addEventListener('change', () => handleFiles(input.files));
@@ -1072,6 +1843,39 @@ function init() {
       clearPreview();
       const panel = $('dg-voucher-extract');
       if (panel) panel.hidden = true;
+      const matches = $('dg-voucher-extract-matches');
+      if (matches) {
+        matches.hidden = true;
+        const body = $('dg-voucher-extract-matches-body');
+        if (body) body.innerHTML = '';
+      }
+    });
+  }
+
+  const rereadBtn = $('dg-voucher-extract-reread');
+  if (rereadBtn) {
+    rereadBtn.addEventListener('click', () => {
+      const fileMeta = latestAnalyzableStoredFile();
+      if (!fileMeta) {
+        setStatus('warn', 'Keine gespeicherte Datei zum Auslesen gefunden.');
+        return;
+      }
+      rereadStoredAttachment(fileMeta);
+    });
+  }
+
+  const attachmentsLive = $('dg-voucher-attachments-live');
+  if (attachmentsLive) {
+    attachmentsLive.addEventListener('click', (event) => {
+      const btn = event.target && event.target.closest
+        ? event.target.closest('[data-voucher-reread]')
+        : null;
+      if (!btn) return;
+      event.preventDefault();
+      const idx = Number(btn.getAttribute('data-voucher-reread'));
+      const fileMeta = storedFilesCache[idx];
+      if (!fileMeta) return;
+      rereadStoredAttachment(fileMeta);
     });
   }
 
@@ -1105,17 +1909,15 @@ function init() {
   }
 }
 
-if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-  window.dgVoucherImportRestoreSuggestion = function restoreSuggestion(suggestion) {
-    if (!suggestion) return;
-    renderSuggestion(suggestion);
-    const panel = $('dg-voucher-extract');
-    if (panel) panel.hidden = false;
-  };
+window.dgVoucherImportRestoreSuggestion = function restoreSuggestion(suggestion) {
+  if (!suggestion) return;
+  renderSuggestion(suggestion);
+  const panel = $('dg-voucher-extract');
+  if (panel) panel.hidden = false;
+};
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
 }

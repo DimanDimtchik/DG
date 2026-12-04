@@ -77,7 +77,7 @@ Rolle in den Dateien: `mitarbeiter`. Domain jeweils `@demo-import.ganz-om.invali
 
 Demo-Logins: `demo-sonst-01` … `demo-sonst-05` · E-Mails `@demo-import.ganz-om.invalid`.
 
-**UI-Smoke (Dev):** Kontakte → Import → Quellsystem **Anderes Programm**, Datei `kontakte-sonstiges.csv`, Standard-Rolle/Modus **Sonstiges**, Rolle erzwingen **aus**, optional Kalender-Haken → Prüflisten Nummern anpassen → Nummernkonflikt → Mitarbeiter prüfen. Noch kein finales Speichern bis Persistenz nachgezogen ist. Selftest: `php bin/contact-import-sonstiges-selftest.php`.
+**UI-Smoke (Dev):** Kontakte → Import → Quellsystem **Anderes Programm**, Datei `kontakte-sonstiges.csv`, Standard-Rolle/Modus **Sonstiges**, Rolle erzwingen **aus**, optional Kalender-Haken → Prüflisten Nummern anpassen → Nummernkonflikt → Mitarbeiter prüfen → danach Auto-Speichern wenn Listen leer. Gleiche Prüflisten gelten auch für Modi **Mitarbeiter / Kunde / Lieferant** (Happy-Path ohne Konflikte speichert sofort). Selftests: `php bin/contact-import-sonstiges-selftest.php` · `php bin/contact-import-validierung-selftest.php`.
 
 ### Doppelgänger Fuzzy (CD6a)
 

@@ -99,6 +99,7 @@ final class ContactFileImportService
             'calendar_area_id' => $areaId,
             'on_duplicate' => $onDuplicate,
             'seen' => $seen,
+            'stage_reviews' => true,
         ];
 
         if ($isSonstiges) {
@@ -231,6 +232,7 @@ final class ContactFileImportService
             ContactImportSonstigesNumbers::storeStaging($staging);
             $conflictCount = count($staging['conflicts'] ?? []);
             $staffSuspectCount = count(ContactImportSonstigesNumbers::staffSuspectReviewRows($staging));
+            $identityCount = count(ContactImportSonstigesNumbers::identityReviewRows($staging));
             $remapOpen = count(ContactImportSonstigesNumbers::remapReviewRows($staging));
 
             $msg = $lastMessage !== ''
@@ -248,9 +250,42 @@ final class ContactFileImportService
             if ($staffSuspectCount > 0) {
                 $msg .= ' ' . $staffSuspectCount . ' Mitarbeiter-Verdacht zur Prüfung.';
             }
+            if ($identityCount > 0) {
+                $msg .= ' ' . $identityCount . ' Namens-/Steuernummer-Abweichung(en) zur Prüfung.';
+            }
             if ($softMatchCount > 0 && !str_contains($msg, 'ähnliche Kontakte')) {
                 $msg .= ' ' . $softMatchCount . ' ähnliche Kontakte zur Prüfung.';
             }
+
+            $persisted = ContactImportSonstigesNumbers::tryPersistIfReady();
+            if ($persisted !== null) {
+                foreach ($persisted['errors'] as $err) {
+                    if (count($errors) < 40) {
+                        $errors[] = (string) $err;
+                    }
+                }
+                $persistMsg = (string) ($persisted['message'] ?? 'Import gespeichert.');
+                if ($duplicates > 0) {
+                    $persistMsg .= ' ' . $duplicates . ' Duplikate übersprungen.';
+                }
+
+                return [
+                    'imported' => (int) ($persisted['imported'] ?? 0),
+                    'updated' => (int) ($persisted['updated'] ?? 0),
+                    'duplicates' => $duplicates,
+                    'skipped' => $skipped + (int) ($persisted['skipped'] ?? 0),
+                    'errors' => $errors,
+                    'message' => $persistMsg,
+                    'staged' => false,
+                    'proposal_count' => count($sonstigesProposals),
+                    'remap_count' => 0,
+                    'conflict_count' => 0,
+                    'staff_suspect_count' => 0,
+                    'identity_count' => 0,
+                    'soft_match_count' => $softMatchCount,
+                ];
+            }
+
             if (ContactImportSonstigesNumbers::isReadyToCommit($staging)) {
                 $msg .= ' Import kann gespeichert werden.';
             }
@@ -267,6 +302,7 @@ final class ContactFileImportService
                 'remap_count' => count($remaps),
                 'conflict_count' => $conflictCount,
                 'staff_suspect_count' => $staffSuspectCount,
+                'identity_count' => $identityCount,
                 'soft_match_count' => $softMatchCount,
             ];
         }

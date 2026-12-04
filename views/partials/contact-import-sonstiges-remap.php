@@ -1,6 +1,6 @@
 <?php
 /**
- * Review-Liste Format/Remap (Alt → Neu) für Kontakt-Import Sonstiges.
+ * Review-Liste Format/Remap (Alt → Neu) für Kontakt-Dateiimport (alle Modi).
  *
  * @var list<array{
  *   row: int,

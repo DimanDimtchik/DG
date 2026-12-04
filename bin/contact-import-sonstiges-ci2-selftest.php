@@ -147,7 +147,11 @@ if (is_file($stagingTmp)) {
     @unlink($stagingTmp);
 }
 $importer = (string) file_get_contents(DG_ROOT . '/src/Install/InstallContactImporter.php');
-assertCi2(str_contains($importer, 'ContactImportSonstigesNumbers::resolveBoth'), 'Importer nutzt resolveBoth');
+assertCi2(str_contains($importer, 'ContactImportSonstigesNumbers::resolveForMode'), 'Importer nutzt resolveForMode');
+assertCi2(
+    str_contains((string) file_get_contents(DG_ROOT . '/src/Contact/ContactImportSonstigesNumbers.php'), 'function resolveBoth'),
+    'resolveBoth bleibt für Sonstiges/Lieferant'
+);
 assertCi2(str_contains($importer, 'sonstiges_proposals'), 'Importer liefert Staging-Vorschläge');
 
 $crm = (string) file_get_contents(DG_ROOT . '/src/Contact/ContactFileImportService.php');

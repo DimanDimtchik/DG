@@ -14,6 +14,645 @@ declare(strict_types=1);
  */
 final class ContactImportSonstigesNumbers
 {
+
+    /**
+     * Import-Modus für Nummern-/Verdachtslogik (kein CRM-Rollen-Slug).
+     */
+    public static function normalizeImportMode(string $roleOrMode): string
+    {
+        if (self::isMode($roleOrMode)) {
+            return self::MODE;
+        }
+        $v = mb_strtolower(trim($roleOrMode), 'UTF-8');
+        $v = str_replace([' ', '-'], ['_', '_'], $v);
+
+        return match ($v) {
+            'mitarbeiter', 'eigenmitarbeiter', 'dg_eigenmitarbeiter', 'employee', 'staff',
+            'administrator', 'admin' => 'mitarbeiter',
+            'lieferant', 'supplier' => 'lieferant',
+            default => 'kunde',
+        };
+    }
+
+
+    /**
+     * Eine Nummer: leer → Kreis; Format-fremd → neue Nr. + Remap/Notiz.
+     *
+     * @param 'customer'|'supplier' $kind
+     * @param array<string, mixed> $document
+     * @param callable(): string $next
+     * @return array{
+     *   number: string,
+     *   remaps: list<array{kind: 'customer'|'supplier', alt: string, neu: string}>,
+     *   note_append: string,
+     *   allocated: bool
+     * }
+     */
+    public static function resolveOne(string $kind, string $fromFile, array $document, callable $next): array
+    {
+        $kind = $kind === 'supplier' ? 'supplier' : 'customer';
+        $fromFile = trim($fromFile);
+        $notePrefix = $kind === 'supplier' ? 'Import Alt-LiefNr: ' : 'Import Alt-KdNr: ';
+
+        if ($fromFile === '') {
+            return [
+                'number' => trim($next()),
+                'remaps' => [],
+                'note_append' => '',
+                'allocated' => true,
+            ];
+        }
+        if (!self::matchesFormat($fromFile, $document)) {
+            $neu = trim($next());
+
+            return [
+                'number' => $neu,
+                'remaps' => [['kind' => $kind, 'alt' => $fromFile, 'neu' => $neu]],
+                'note_append' => $notePrefix . $fromFile,
+                'allocated' => true,
+            ];
+        }
+
+        return [
+            'number' => $fromFile,
+            'remaps' => [],
+            'note_append' => '',
+            'allocated' => false,
+        ];
+    }
+
+
+    /**
+     * Nummern je Import-Modus (CV1).
+     * Sonstiges + Lieferant: beide Nummern. Kunde/Mitarbeiter: Kunden-/MA-Nr.; LiefNr nur wenn in Datei.
+     *
+     * @param callable(): string $nextCustomer
+     * @param callable(): string $nextSupplier
+     * @return array{
+     *   customer_number: string,
+     *   supplier_number: string,
+     *   remaps: list<array{kind: 'customer'|'supplier', alt: string, neu: string}>,
+     *   note_append: string,
+     *   allocated_customer: bool,
+     *   allocated_supplier: bool
+     * }
+     */
+    public static function resolveForMode(
+        string $mode,
+        string $customerFromFile,
+        string $supplierFromFile,
+        array $customerDocument,
+        array $supplierDocument,
+        callable $nextCustomer,
+        callable $nextSupplier
+    ): array {
+        $mode = self::normalizeImportMode($mode);
+        if ($mode === self::MODE || $mode === 'lieferant') {
+            return self::resolveBoth(
+                $customerFromFile,
+                $supplierFromFile,
+                $customerDocument,
+                $supplierDocument,
+                $nextCustomer,
+                $nextSupplier
+            );
+        }
+
+        $customer = self::resolveOne('customer', $customerFromFile, $customerDocument, $nextCustomer);
+        $remaps = $customer['remaps'];
+        $notes = [];
+        if ($customer['note_append'] !== '') {
+            $notes[] = $customer['note_append'];
+        }
+        $supplierNumber = trim($supplierFromFile);
+        $allocatedSupplier = false;
+        if ($supplierNumber !== '') {
+            $supplier = self::resolveOne('supplier', $supplierFromFile, $supplierDocument, $nextSupplier);
+            $supplierNumber = $supplier['number'];
+            $allocatedSupplier = $supplier['allocated'];
+            foreach ($supplier['remaps'] as $remap) {
+                $remaps[] = $remap;
+            }
+            if ($supplier['note_append'] !== '') {
+                $notes[] = $supplier['note_append'];
+            }
+        }
+
+        return [
+            'customer_number' => $customer['number'],
+            'supplier_number' => $supplierNumber,
+            'remaps' => $remaps,
+            'note_append' => implode("\n", $notes),
+            'allocated_customer' => $customer['allocated'],
+            'allocated_supplier' => $allocatedSupplier,
+        ];
+    }
+
+
+    /**
+     * Offene Review-Schritte (Remap / Konflikt / MA-Verdacht / Identität).
+     */
+    public static function hasOpenReviews(?array $staging = null): bool
+    {
+        return self::remapReviewRows($staging) !== []
+            || self::conflictReviewRows($staging) !== []
+            || self::staffSuspectReviewRows($staging) !== []
+            || self::identityReviewRows($staging) !== [];
+    }
+
+
+    /**
+     * CV5: Steuernummer für Vergleich (nur Ziffern).
+     */
+    public static function normalizeTaxNumberForCompare(string $tax): string
+    {
+        return preg_replace('/\D+/', '', trim($tax)) ?? '';
+    }
+
+
+    /**
+     * CV5: Name für Vergleich (Kleinbuchstaben, Umlaute, ohne Sonderzeichen).
+     */
+    public static function normalizeNameForCompare(string $name): string
+    {
+        $name = trim(mb_strtolower($name, 'UTF-8'));
+        if ($name === '') {
+            return '';
+        }
+        $map = [
+            'ä' => 'ae', 'ö' => 'oe', 'ü' => 'ue', 'ß' => 'ss',
+            'à' => 'a', 'á' => 'a', 'â' => 'a', 'ã' => 'a',
+            'è' => 'e', 'é' => 'e', 'ê' => 'e',
+            'ì' => 'i', 'í' => 'i', 'î' => 'i',
+            'ò' => 'o', 'ó' => 'o', 'ô' => 'o',
+            'ù' => 'u', 'ú' => 'u', 'û' => 'u',
+        ];
+        $name = strtr($name, $map);
+        $name = preg_replace('/[^a-z0-9]+/u', ' ', $name) ?? $name;
+        $name = preg_replace('/\s+/u', ' ', trim($name)) ?? trim($name);
+
+        return $name;
+    }
+
+
+    /**
+     * CV5: Anzeigename aus Identitätsfeldern.
+     *
+     * @param array<string, mixed> $identity
+     */
+    public static function identityDisplayLabel(array $identity): string
+    {
+        $display = trim((string) ($identity['display_name'] ?? ''));
+        if ($display !== '') {
+            return $display;
+        }
+        $company = trim((string) ($identity['company_name'] ?? ''));
+        if ($company !== '') {
+            return $company;
+        }
+
+        return trim(
+            trim((string) ($identity['first_name'] ?? ''))
+            . ' '
+            . trim((string) ($identity['last_name'] ?? ''))
+        );
+    }
+
+
+    /**
+     * CV5: stark abweichender Name (Ähnlichkeit unter Schwelle).
+     */
+    public static function isStrongNameDeviation(string $existingName, string $incomingName): bool
+    {
+        $a = self::normalizeNameForCompare($existingName);
+        $b = self::normalizeNameForCompare($incomingName);
+        if ($a === '' || $b === '') {
+            return false;
+        }
+        if ($a === $b) {
+            return false;
+        }
+        $aCore = self::stripLegalNameSuffix($a);
+        $bCore = self::stripLegalNameSuffix($b);
+        if ($aCore !== '' && $aCore === $bCore) {
+            return false;
+        }
+        // Teilstring: „Muster GmbH“ vs „Muster“ zählt nicht als stark abweichend.
+        foreach ([[$a, $b], [$aCore, $bCore]] as [$left, $right]) {
+            if ($left === '' || $right === '') {
+                continue;
+            }
+            $shorter = mb_strlen($left, 'UTF-8') <= mb_strlen($right, 'UTF-8') ? $left : $right;
+            $longer = $shorter === $left ? $right : $left;
+            if ($shorter !== '' && str_contains($longer, $shorter)) {
+                $ratio = mb_strlen($shorter, 'UTF-8') / max(1, mb_strlen($longer, 'UTF-8'));
+                if ($ratio >= 0.45) {
+                    return false;
+                }
+            }
+        }
+        similar_text($a, $b, $percent);
+        if ($percent < 55.0) {
+            return true;
+        }
+        $maxLen = max(mb_strlen($a, 'UTF-8'), mb_strlen($b, 'UTF-8'));
+        if ($maxLen < 1) {
+            return false;
+        }
+        $dist = levenshtein(
+            substr($a, 0, 255),
+            substr($b, 0, 255)
+        );
+
+        return ($dist / $maxLen) > 0.45;
+    }
+
+
+    /**
+     * Entfernt häufige Rechtsform-Zusätze für den Namensvergleich.
+     */
+    private static function stripLegalNameSuffix(string $normalizedName): string
+    {
+        $name = trim($normalizedName);
+        if ($name === '') {
+            return '';
+        }
+        $name = preg_replace(
+            '/\b(gmbh|ug|ag|kg|ohg|gbr|eg|ev|se|inc|ltd|llc|co|company|haftungsbeschraenkt)\b/u',
+            ' ',
+            $name
+        ) ?? $name;
+
+        return trim(preg_replace('/\s+/u', ' ', $name) ?? $name);
+    }
+
+
+    /**
+     * CV5: Abweichung Name und/oder Steuernummer bei Update.
+     *
+     * @param array<string, mixed> $existingIdentity
+     * @param array<string, mixed> $incomingIdentity
+     * @return array{
+     *   reasons: list<'name'|'tax_number'>,
+     *   existing: array{display_name: string, first_name: string, last_name: string, company_name: string, tax_number: string},
+     *   incoming: array{display_name: string, first_name: string, last_name: string, company_name: string, tax_number: string}
+     * }|null
+     */
+    public static function detectIdentityMismatch(array $existingIdentity, array $incomingIdentity): ?array
+    {
+        $existing = [
+            'display_name' => trim((string) ($existingIdentity['display_name'] ?? '')),
+            'first_name' => trim((string) ($existingIdentity['first_name'] ?? '')),
+            'last_name' => trim((string) ($existingIdentity['last_name'] ?? '')),
+            'company_name' => trim((string) ($existingIdentity['company_name'] ?? '')),
+            'tax_number' => trim((string) ($existingIdentity['tax_number'] ?? '')),
+        ];
+        $incoming = [
+            'display_name' => trim((string) ($incomingIdentity['display_name'] ?? '')),
+            'first_name' => trim((string) ($incomingIdentity['first_name'] ?? '')),
+            'last_name' => trim((string) ($incomingIdentity['last_name'] ?? '')),
+            'company_name' => trim((string) ($incomingIdentity['company_name'] ?? '')),
+            'tax_number' => trim((string) ($incomingIdentity['tax_number'] ?? '')),
+        ];
+
+        $reasons = [];
+        $existingTax = self::normalizeTaxNumberForCompare($existing['tax_number']);
+        $incomingTax = self::normalizeTaxNumberForCompare($incoming['tax_number']);
+        if ($existingTax !== '' && $incomingTax !== '' && $existingTax !== $incomingTax) {
+            $reasons[] = 'tax_number';
+        }
+
+        $existingLabel = self::identityDisplayLabel($existing);
+        $incomingLabel = self::identityDisplayLabel($incoming);
+        if (self::isStrongNameDeviation($existingLabel, $incomingLabel)) {
+            $reasons[] = 'name';
+        }
+
+        if ($reasons === []) {
+            return null;
+        }
+
+        return [
+            'reasons' => $reasons,
+            'existing' => $existing,
+            'incoming' => $incoming,
+        ];
+    }
+
+
+    /**
+     * Speichert Staging-Vorschläge, wenn keine Prüflisten mehr offen sind.
+     *
+     * @return array{
+     *   imported: int,
+     *   updated: int,
+     *   skipped: int,
+     *   errors: list<string>,
+     *   calendar: int
+     * }|null null = nichts zu tun / noch offene Reviews / kein Staging
+     */
+    public static function persistStaging(?array $staging = null): ?array
+    {
+        $staging ??= self::getStaging();
+        if ($staging === null) {
+            return null;
+        }
+        if (self::hasOpenReviews($staging)) {
+            return null;
+        }
+        if (!Database::isConfigured()) {
+            return null;
+        }
+
+        $imported = 0;
+        $updated = 0;
+        $skipped = 0;
+        $calendar = 0;
+        $errors = [];
+        $proposals = is_array($staging['proposals'] ?? null) ? $staging['proposals'] : [];
+
+        foreach ($proposals as $proposal) {
+            if (!is_array($proposal) || !empty($proposal['skipped'])) {
+                $skipped++;
+                continue;
+            }
+            $payload = is_array($proposal['payload'] ?? null) ? $proposal['payload'] : [];
+            if ($payload === []) {
+                $skipped++;
+                continue;
+            }
+            $existingId = isset($proposal['existing_id']) && $proposal['existing_id'] !== null
+                ? (int) $proposal['existing_id']
+                : 0;
+            $row = max(0, (int) ($proposal['row'] ?? 0));
+            try {
+                if ($existingId > 0) {
+                    $contactId = ContactRepository::save($payload, $existingId);
+                    $updated++;
+                } else {
+                    $contactId = ContactRepository::save($payload);
+                    $imported++;
+                }
+                $role = (string) ($payload['contact_role'] ?? '');
+                $wantCalendar = !empty($proposal['create_calendar'])
+                    && ContactRepository::isStaffContactRole($role);
+                if ($wantCalendar && $contactId > 0) {
+                    $name = trim((string) ($proposal['display_name'] ?? $payload['display_name'] ?? ''));
+                    $areaId = max(0, (int) ($proposal['calendar_area_id'] ?? 0));
+                    InstallContactImporter::linkCalendarStaff($contactId, $name !== '' ? $name : 'Mitarbeiter', $areaId);
+                    $calendar++;
+                }
+            } catch (Throwable $e) {
+                $skipped++;
+                if (count($errors) < 40) {
+                    $errors[] = 'Zeile ' . ($row > 0 ? (string) $row : '?') . ': ' . $e->getMessage();
+                }
+            }
+        }
+
+        self::clearStaging();
+
+        return [
+            'imported' => $imported,
+            'updated' => $updated,
+            'skipped' => $skipped,
+            'errors' => $errors,
+            'calendar' => $calendar,
+        ];
+    }
+
+
+    /**
+     * Nach Import/Review: speichern sobald keine offenen Listen.
+     *
+     * @return array{
+     *   imported: int,
+     *   updated: int,
+     *   skipped: int,
+     *   errors: list<string>,
+     *   calendar: int,
+     *   message: string
+     * }|null
+     */
+    public static function tryPersistIfReady(): ?array
+    {
+        $result = self::persistStaging();
+        if ($result === null) {
+            return null;
+        }
+        $parts = [];
+        if ($result['imported'] > 0) {
+            $parts[] = $result['imported'] . ' neu';
+        }
+        if ($result['updated'] > 0) {
+            $parts[] = $result['updated'] . ' aktualisiert';
+        }
+        if ($result['calendar'] > 0) {
+            $parts[] = $result['calendar'] . ' Kalender';
+        }
+        if ($result['skipped'] > 0) {
+            $parts[] = $result['skipped'] . ' übersprungen';
+        }
+        $result['message'] = 'Import gespeichert: '
+            . ($parts !== [] ? implode(', ', $parts) : 'keine Änderungen')
+            . '.';
+
+        return $result;
+    }
+
+
+    public static function modeLabel(string $mode): string
+    {
+        return match (self::normalizeImportMode($mode)) {
+            'mitarbeiter' => 'Mitarbeiter',
+            'lieferant' => 'Lieferant',
+            self::MODE => 'Sonstiges',
+            default => 'Kunde',
+        };
+    }
+
+
+    /**
+     * CV5: offene Identitäts-Abweichungen (Update Name / Steuernummer).
+     *
+     * @param array<string, mixed>|null $staging
+     * @return list<array{
+     *   row: int,
+     *   display_name: string,
+     *   match_hint: string,
+     *   reasons: list<string>,
+     *   existing_name: string,
+     *   incoming_name: string,
+     *   existing_tax: string,
+     *   incoming_tax: string
+     * }>
+     */
+    public static function identityReviewRows(?array $staging = null): array
+    {
+        $staging ??= self::getStaging();
+        if ($staging === null) {
+            return [];
+        }
+
+        $out = [];
+        foreach ($staging['proposals'] ?? [] as $proposal) {
+            if (!is_array($proposal) || !empty($proposal['skipped'])) {
+                continue;
+            }
+            if (empty($proposal['identity_suspect'])) {
+                continue;
+            }
+            if (!empty($proposal['identity_decision'])) {
+                continue;
+            }
+            $row = max(0, (int) ($proposal['row'] ?? 0));
+            if ($row < 1) {
+                continue;
+            }
+            $existing = is_array($proposal['identity_existing'] ?? null) ? $proposal['identity_existing'] : [];
+            $incoming = is_array($proposal['identity_incoming'] ?? null) ? $proposal['identity_incoming'] : [];
+            $reasons = [];
+            foreach ($proposal['identity_reasons'] ?? [] as $reason) {
+                $reason = (string) $reason;
+                if ($reason === 'name' || $reason === 'tax_number') {
+                    $reasons[] = $reason;
+                }
+            }
+            $out[] = [
+                'row' => $row,
+                'display_name' => trim((string) ($proposal['display_name'] ?? '')),
+                'match_hint' => trim((string) ($proposal['match_hint'] ?? '')),
+                'reasons' => $reasons,
+                'existing_name' => self::identityDisplayLabel($existing),
+                'incoming_name' => self::identityDisplayLabel($incoming),
+                'existing_tax' => trim((string) ($existing['tax_number'] ?? '')),
+                'incoming_tax' => trim((string) ($incoming['tax_number'] ?? '')),
+            ];
+        }
+
+        return $out;
+    }
+
+
+    /**
+     * CV5: Entscheidung Identität übernehmen / behalten / überspringen (kein ContactRepository::save).
+     *
+     * @param array<string, mixed> $staging
+     * @param array<string|int, mixed> $posted identity_row[Zeile][decision]
+     * @return array{staging: array<string, mixed>, decided: int, pending: int, accepted: int, kept: int, skipped_rows: int}
+     */
+    public static function applyIdentityDecisions(array $staging, array $posted): array
+    {
+        $proposals = is_array($staging['proposals'] ?? null) ? $staging['proposals'] : [];
+        $decided = 0;
+        $accepted = 0;
+        $kept = 0;
+        $skippedRows = 0;
+
+        /** @var array<int, string> $decisions */
+        $decisions = [];
+        foreach ($posted as $rowKey => $raw) {
+            if (!is_array($raw)) {
+                continue;
+            }
+            $row = max(0, (int) $rowKey);
+            if ($row < 1) {
+                continue;
+            }
+            $decision = strtolower(trim((string) ($raw['decision'] ?? '')));
+            if (!in_array($decision, ['accept', 'keep', 'skip'], true)) {
+                continue;
+            }
+            $decisions[$row] = $decision;
+        }
+
+        foreach ($proposals as $pIdx => $proposal) {
+            if (!is_array($proposal) || !empty($proposal['skipped']) || empty($proposal['identity_suspect'])) {
+                continue;
+            }
+            if (!empty($proposal['identity_decision'])) {
+                continue;
+            }
+            $row = max(0, (int) ($proposal['row'] ?? 0));
+            if ($row < 1 || !isset($decisions[$row])) {
+                continue;
+            }
+            $decision = $decisions[$row];
+            $payload = is_array($proposal['payload'] ?? null) ? $proposal['payload'] : [];
+            $existing = is_array($proposal['identity_existing'] ?? null) ? $proposal['identity_existing'] : [];
+            $incoming = is_array($proposal['identity_incoming'] ?? null) ? $proposal['identity_incoming'] : [];
+
+            if ($decision === 'skip') {
+                $proposal['skipped'] = true;
+                $proposal['identity_decision'] = 'skip';
+                $skippedRows++;
+            } elseif ($decision === 'keep') {
+                foreach (['display_name', 'first_name', 'last_name', 'company_name', 'tax_number'] as $field) {
+                    if (array_key_exists($field, $existing)) {
+                        $payload[$field] = (string) ($existing[$field] ?? '');
+                    }
+                }
+                $proposal['payload'] = $payload;
+                $proposal['identity_decision'] = 'keep';
+                $kept++;
+            } else {
+                foreach (['display_name', 'first_name', 'last_name', 'company_name', 'tax_number'] as $field) {
+                    $value = trim((string) ($incoming[$field] ?? ''));
+                    if ($value !== '') {
+                        $payload[$field] = $value;
+                    }
+                }
+                $proposal['payload'] = $payload;
+                $proposal['identity_decision'] = 'accept';
+                $accepted++;
+            }
+
+            $proposals[$pIdx] = $proposal;
+            $decided++;
+        }
+
+        $staging['proposals'] = $proposals;
+        if ($skippedRows > 0) {
+            $staging = self::attachConflicts($staging);
+        }
+        $pending = count(self::identityReviewRows($staging));
+
+        return [
+            'staging' => $staging,
+            'decided' => $decided,
+            'pending' => $pending,
+            'accepted' => $accepted,
+            'kept' => $kept,
+            'skipped_rows' => $skippedRows,
+        ];
+    }
+
+
+    /**
+     * Session-Wrapper CV5.
+     *
+     * @param array<string|int, mixed> $posted
+     * @return array{decided: int, pending: int, accepted: int, kept: int, skipped_rows: int}|null
+     */
+    public static function resolveIdentityFromPost(array $posted): ?array
+    {
+        $staging = self::getStaging();
+        if ($staging === null) {
+            return null;
+        }
+        $result = self::applyIdentityDecisions($staging, $posted);
+        self::storeStaging($result['staging']);
+
+        return [
+            'decided' => $result['decided'],
+            'pending' => $result['pending'],
+            'accepted' => $result['accepted'],
+            'kept' => $result['kept'],
+            'skipped_rows' => $result['skipped_rows'],
+        ];
+    }
+
+
     public const MODE = 'sonstiges';
 
     /** Legacy: Migration Session → Datei (CI7). */
@@ -342,6 +981,9 @@ final class ContactImportSonstigesNumbers
             return true;
         }
         if (self::staffSuspectReviewRows($staging) !== []) {
+            return true;
+        }
+        if (self::identityReviewRows($staging) !== []) {
             return true;
         }
         foreach ($staging['proposals'] ?? [] as $proposal) {
@@ -1859,6 +2501,9 @@ final class ContactImportSonstigesNumbers
             return false;
         }
         if (self::staffSuspectReviewRows($staging) !== []) {
+            return false;
+        }
+        if (self::identityReviewRows($staging) !== []) {
             return false;
         }
 

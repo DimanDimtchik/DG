@@ -268,6 +268,8 @@ spl_autoload_register(static function (string $class): void {
         'VoucherPaymentStatus' => '/src/Accounting/VoucherPaymentStatus.php',
         'VoucherReverseCharge' => '/src/Accounting/VoucherReverseCharge.php',
         'VoucherApi' => '/src/Accounting/VoucherApi.php',
+        'VoucherArticleMatchService' => '/src/Accounting/VoucherArticleMatchService.php',
+        'VoucherExtractService' => '/src/Accounting/VoucherExtractService.php',
         'VoucherFileStorage' => '/src/Accounting/VoucherFileStorage.php',
         'VoucherDraftImportService' => '/src/Accounting/VoucherDraftImportService.php',
         'VoucherImportReviewService' => '/src/Accounting/VoucherImportReviewService.php',
