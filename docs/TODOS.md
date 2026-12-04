@@ -194,7 +194,7 @@ Basis: [`TESTLISTE-2026-08-21.md`](TESTLISTE-2026-08-21.md) Abschnitt K
 | ELSTER/ERiC live | `ELSTER-ERIC-TODO.md` |
 | LDAP live (CRM↔Verzeichnis) | `LDAP-PHASE2-REST-PLAN.md` (LP0–LP10, ohne WP) · Fach `LDAP-INTEGRATION.md` |
 | PHP 8.5 KAS-Umstellung | `PHP85-TEST-HANDOFF.md` |
-| Nextcloud cloud.ganz-om.de | `CLOUD-NEXTCLOUD-RESTORE.md` |
+| Nextcloud cloud.ganz-om.de | GEX-Cutover: [`CLOUD-NEXTCLOUD-GEX-CUTOVER.md`](CLOUD-NEXTCLOUD-GEX-CUTOVER.md) · Restore: `CLOUD-NEXTCLOUD-RESTORE.md` |
 | Zeiterfassung Ph.3–6 (nach Z2) | `ZEITERFASSUNG-PLAN.md` *(Code Z2–Z7 erledigt — Zeile historisch)* |
 | Baulohn-Modul (Produkt) | `IQ-STROM-HETZNER-TODO.md` § D0 Stufe C — **nach** Normal-Lohn (A), ideal nach B |
 | ERP-Erweiterung V2 | `ERP-REST-PLAN.md` (E0–E2 ✅; E3–E5 Gates) · Fach: `ERP-ERWEITERUNG-LASTENHEFT-V2.md` |

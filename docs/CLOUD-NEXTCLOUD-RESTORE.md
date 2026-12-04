@@ -2,6 +2,8 @@
 
 Stand: **2026-08-28** · **Restore abgeschlossen** ✅
 
+> **Umzug All-Inkl → GEX45 (2026-12):** Cutover-Checkliste → [`CLOUD-NEXTCLOUD-GEX-CUTOVER.md`](CLOUD-NEXTCLOUD-GEX-CUTOVER.md)
+
 ---
 
 ## Restore-Status (28.08.2026)
