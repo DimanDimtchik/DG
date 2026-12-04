@@ -33,7 +33,7 @@ Instanzen: **gleicher Code** · **eigene DB** · **eigene Instanz-Dateien** (`co
 | **kontur-cosmetics.de** | w0217246 | d047f810 | CRM Kunde | Kundeninstanz Kontur Cosmetics |
 | **office.iqstrom.com** | w01f1176 | office.iqstrom.com | CRM Kunde **IQ Strom** | Neu: komplette Einrichtung + Test mit **echten Daten** ab 2026-11-01 |
 | **cloud.ganz-om.de** | w0217246 | d046bc58 | Nextcloud | Datei-Cloud |
-| **shop.ganz-soft.de** | w0217246 | d0472653 | Shop | SaaS-Shop (`shop/`), nicht im CRM-Sync |
+| **shop.ganz-soft.de** | w0217246 → **GEX45** (Cutover 2026-12-04) | All-Inkl alt `d0472653` · GEX `shop_ganz_soft` | Shop | SaaS-Shop (`shop/` → `/var/www/shop.ganz-soft.de`), nicht im CRM-Sync · LE bis 2027-03-04 · Wartung an · Stripe nicht live · Cutover: [`SHOP-GEX-CUTOVER.md`](SHOP-GEX-CUTOVER.md) |
 | **kasse.ganz-soft.de** | w0217246 | d0472650 | Kasse | Kassensystem |
 | **license-server.ganz-soft.de** | w0217246 | d048ba6c | Lizenzserver | LicenseGuard + KDV |
 | **wg.ganz-soft.de** | w0217246 | — | WG-Tool | Experiment |
