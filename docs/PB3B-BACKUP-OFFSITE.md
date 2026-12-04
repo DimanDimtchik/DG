@@ -84,3 +84,4 @@ Bestellung + Zugangsdaten + erster `restic init` = **eigene Freigabe** (Ops), ni
 | [`BACKUP-RESTORE-TEST.md`](BACKUP-RESTORE-TEST.md) | Instanz-Backup-Übung All-Inkl |
 | [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md) | Dump-Reihenfolge Cutover |
 | [`CRON-AUTOSTART.md`](CRON-AUTOSTART.md) | bisherige Kasserver-Backup-Idee |
+| [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) SC6a | Backup-Matrix Shared vs Instanz vs Storage |

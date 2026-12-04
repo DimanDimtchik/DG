@@ -1,0 +1,167 @@
+#!/usr/bin/env bash
+# Deploy DG CRM code → GEX45 Shared Core only (/var/www/dg-crm/shared).
+# Parallel to All-Inkl deploy.bat / bin/deploy-via-rsync.sh — does NOT touch them.
+#
+# Usage:
+#   bash bin/deploy-shared-core.sh           # live upload
+#   bash bin/deploy-shared-core.sh --dry-run # rsync dry-run (no changes)
+#
+# Auth (Cloud Secrets or local key file):
+#   Hetzner_user / Hetrzner_Host / Hetzner_Private_Key
+#   or existing ~/.ssh/id_ed25519_hetzner_gex | id_ed25519_hetzner_agent
+#
+# Spec: docs/SHARED-CORE-REST-PLAN.md SC4b
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+
+REMOTE_PATH="/var/www/dg-crm/shared"
+DRY_RUN=false
+if [[ "${1:-}" == "--dry-run" ]]; then
+  DRY_RUN=true
+fi
+
+USER_NAME="${Hetzner_user:-deploy}"
+# Secret name has known typo Hetrzner_Host (CLOUD-AGENT-ACCESS §1b)
+HOST_NAME="${Hetrzner_Host:-${Hetzner_Host:-2.29.242.28}}"
+
+KEY_GEX="$HOME/.ssh/id_ed25519_hetzner_gex"
+KEY_AGENT="$HOME/.ssh/id_ed25519_hetzner_agent"
+KEY_FILE=""
+
+materialize_key_from_secret() {
+  local dest="$1"
+  local raw="${Hetzner_Private_Key:-}"
+  if [[ -z "$raw" ]]; then
+    return 1
+  fi
+  mkdir -p "$HOME/.ssh"
+  chmod 700 "$HOME/.ssh"
+  python3 - "$dest" <<'PY'
+import os, re, sys
+from pathlib import Path
+
+raw = os.environ.get("Hetzner_Private_Key", "").strip().replace("\\n", "\n")
+if not raw:
+    sys.exit("missing Hetzner_Private_Key")
+if raw.startswith("ssh-ed25519 ") or raw.startswith("ssh-rsa "):
+    sys.exit("Hetzner_Private_Key looks like a PUBLIC key — need PRIVATE key PEM")
+if "\n" not in raw:
+    match = re.match(r"(-----BEGIN [^-]+-----)\s*(.+?)\s*(-----END [^-]+-----)$", raw)
+    if not match:
+        sys.exit("could not parse single-line SSH private key")
+    begin, body, end = match.groups()
+    body = re.sub(r"\s+", "", body)
+    wrapped = "\n".join(body[i : i + 70] for i in range(0, len(body), 70))
+    raw = f"{begin}\n{wrapped}\n{end}\n"
+path = Path(sys.argv[1])
+path.write_text(raw if raw.endswith("\n") else raw + "\n")
+path.chmod(0o600)
+PY
+  chmod 600 "$dest"
+}
+
+if [[ -n "${Hetzner_Private_Key:-}" ]]; then
+  materialize_key_from_secret "$KEY_GEX"
+  KEY_FILE="$KEY_GEX"
+elif [[ -f "$KEY_GEX" ]]; then
+  KEY_FILE="$KEY_GEX"
+elif [[ -f "$KEY_AGENT" ]]; then
+  KEY_FILE="$KEY_AGENT"
+else
+  echo "deploy-shared-core: no Hetzner SSH key." >&2
+  echo "  Set Hetzner_Private_Key (Cloud) or place id_ed25519_hetzner_gex / id_ed25519_hetzner_agent in ~/.ssh/" >&2
+  echo "  See docs/CLOUD-AGENT-ACCESS.md §1b" >&2
+  exit 1
+fi
+
+SSH_BASE=(ssh -a -x -i "$KEY_FILE" -o BatchMode=yes -o IdentitiesOnly=yes
+  -o ConnectTimeout=30 -o StrictHostKeyChecking=accept-new)
+
+echo "=== Shared Core deploy → ${USER_NAME}@${HOST_NAME}:${REMOTE_PATH}/ ==="
+echo "Key: $KEY_FILE · dry-run=$DRY_RUN"
+
+# Quick auth probe
+"${SSH_BASE[@]}" "${USER_NAME}@${HOST_NAME}" 'test -d /var/www/dg-crm/shared && echo SSH_OK' || {
+  echo "deploy-shared-core: SSH or remote shared/ missing." >&2
+  exit 1
+}
+
+# Minify (same as All-Inkl deploy; offline stub untouched)
+if [[ -f "$ROOT/bin/minify-dg-css.sh" ]]; then
+  bash "$ROOT/bin/minify-dg-css.sh" || echo "deploy-shared-core: minify skipped/failed (continue)" >&2
+fi
+
+RSYNC_EXCLUDES=(
+  --exclude 'config/*.local.php'
+  --exclude 'config/database.local.php'
+  --exclude 'config/app.local.php'
+  --exclude 'config/users.php'
+  --exclude 'config/license.php'
+  --exclude 'config/mail.local.php'
+  --exclude 'config/kas.local.php'
+  --exclude 'config/cron.local.php'
+  --exclude 'config/company.local.php'
+  --exclude 'storage/'
+  --exclude 'logs/'
+  --exclude 'tmp-upload/'
+  --exclude '.git/'
+  --exclude 'cursor-transfer/'
+  --exclude 'klarwin/'
+  --exclude 'shop/'
+  --exclude 'apps/'
+  --exclude 'license-server/'
+  --exclude 'probe*.txt'
+  --exclude '*.bak'
+  --exclude 'instances/'
+  --exclude 'deploy/shared-core/'
+  --exclude 'node_modules/'
+  --exclude 'docs/'
+  --exclude 'tests/'
+  --exclude '.cursor/'
+  --exclude 'agent-transcripts/'
+)
+
+RSYNC_SSH="ssh -a -x -i ${KEY_FILE} -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=30 -o StrictHostKeyChecking=accept-new"
+
+if command -v rsync >/dev/null 2>&1; then
+  RSYNC_FLAGS=(-az --delete)
+  if $DRY_RUN; then
+    RSYNC_FLAGS+=(--dry-run --itemize-changes)
+  fi
+  echo "=== rsync → shared/ ==="
+  rsync "${RSYNC_FLAGS[@]}" \
+    "${RSYNC_EXCLUDES[@]}" \
+    -e "$RSYNC_SSH" \
+    "$ROOT/" "${USER_NAME}@${HOST_NAME}:${REMOTE_PATH}/"
+else
+  if $DRY_RUN; then
+    echo "deploy-shared-core: rsync missing — dry-run not available; would tar|scp core trees." >&2
+    exit 0
+  fi
+  echo "=== tar|ssh fallback (no rsync) ==="
+  # Core trees only — mirrors PB2b probe; never Locals/Storage
+  tar -czf - \
+    --exclude='config/*.local.php' \
+    --exclude='config/users.php' \
+    --exclude='config/license.php' \
+    index.php bootstrap.php .htaccess cron.php composer.json composer.lock \
+    assets config src views database bin downloads vendor 2>/dev/null \
+    | "${SSH_BASE[@]}" "${USER_NAME}@${HOST_NAME}" \
+      "mkdir -p '${REMOTE_PATH}' && tar -xzf - -C '${REMOTE_PATH}'"
+fi
+
+# Readable assets for FPM/nginx alias
+if ! $DRY_RUN; then
+  "${SSH_BASE[@]}" "${USER_NAME}@${HOST_NAME}" \
+    "chmod -R a+rX '${REMOTE_PATH}/assets' '${REMOTE_PATH}/downloads' 2>/dev/null || true"
+fi
+
+echo
+if $DRY_RUN; then
+  echo "deploy-shared-core: dry-run complete (no remote changes)."
+else
+  echo "deploy-shared-core: OK → ${REMOTE_PATH}/"
+  echo "All-Inkl pipeline unchanged. Next: SC4c smoke on pilot instance."
+fi

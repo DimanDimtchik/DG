@@ -108,7 +108,7 @@ Nach Freigabe denselben Prompt mit „Freigabe erteilt — nur diese ID umsetzen
 |----|---------|---------|-------|--------|
 | **SKA0-1** | OS, Version, Architektur (`uname`, `/etc/os-release`, Zeitzone) | Nachweis Ubuntu/Arch/Berlin | 🔴 | [ ] |
 | **SKA0-2** | CPU/RAM/Swap, Last-Snapshot | Kernzahlen dokumentiert | 🔴 | [ ] |
-| **SKA0-3** | NVMe / Mounts / `df -h` vs. [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) | Soll/Ist Mounts | 🔴 | [ ] |
+| **SKA0-3** | NVMe / Mounts / `df -h` vs. [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) | Soll/Ist Mounts | 🔴 | [x] 2026-12-04 · nur 1× NVMe Blockgerät; `/mnt/data` interim auf `/`; Detail Disk-Layout § Ist |
 | **SKA0-4** | User `deploy`, sudo, SSH-Keys, Passwort-SSH aus | PB1c bestätigt oder Diff | 🔴 | [ ] |
 | **SKA0-5** | UFW / offene Ports (außen + `ss` lokal) | Portliste; Ollama-Bindung | 🔴🟢 | [ ] |
 | **SKA0-6** | CRM-Stack: nginx, PHP-FPM, MariaDB, certbot (PB2a) | Versionen + Dienststatus | 🔴 | [ ] |

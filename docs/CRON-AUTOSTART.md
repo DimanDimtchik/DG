@@ -56,3 +56,5 @@ Zahlungserinnerung = **Stufe 1** in den Mahnstufen (Einstellungen → Zahlungsbe
 ## Hinweis Tages-Backup
 
 Das Tages-Backup ist bewusst ein **Instanzdaten-Backup** für das Shared-Core-Zielbild: Datenbank-Dump, `storage/` ohne `storage/backups/` und `storage/cache/`, sowie alle `config/*.local.php`. Allgemeiner CRM-Code (`src/`, `views/`, `assets/` usw.) wird nicht pro Kundeninstanz gesichert, sondern kommt aus Git/Deploy.
+
+**GEX45 Shared Core:** Schichten & Rhythmus (Shared selten · Locals/DB/`crm-storage` oft · Off-site restic) → Backup-Matrix [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) **SC6a**. UI-`BackupService` ergänzt die Maschinen-Schicht ([`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md)), ersetzt sie nicht. CLI unter Shared: `DG_INSTANCE_ROOT=…/instances/<fqdn> php …/shared/bin/…`.

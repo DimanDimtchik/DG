@@ -4,7 +4,7 @@
 
 Stand: **2026-11-11** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)** (A→C FiBu/Hetzner · **D0 Lohn:** zuerst Lexware-Office-Niveau, dann SV-Automatik, dann Baulohn-Produkt · D1 Jahresblock). Lohn-Detailquelle: [`LOHNABRECHNUNG-ERWEITERUNG.md`](LOHNABRECHNUNG-ERWEITERUNG.md).
 
-**Nächste Session:** Kichel **KR0–9 ✅** · **KL0–5 ✅** · **KR8b ✅** · **KH0–3 ✅** · **KI0 ✅** (Intent-LLM geparkt) · Super-Kichel **SKP1a–e ✅**. Cutover/SC2 **geparkt**. **PB1–PB3 ✅**. AVV ✅.
+**Nächste Session:** Kichel **KR0–9 ✅** · **KL0–5 ✅** · **KR8b ✅** · **KH0–3 ✅** · **KI0 ✅** (Intent-LLM geparkt) · Super-Kichel **SKP1a–e ✅**. **Shared-Core SC0–SC4 ✅** · **SC5a ✅** · **SC6 ✅** · **SC7a ✅** · weiter **SC5b**/PB4/SC7b nur mit Freigabe. **PB1–PB3 ✅**. AVV ✅.
 
 **Ops-Merkposten (GEX45):** Ollama **SKB1 ✅** + CRM-Proxy **SKC1 ✅** (`llm.ganz-soft.de`). OpenHands **SKP0 ✅** · **SKP1a–e ✅** (`/superkihel` → `https://agent.ganz-soft.de/`, MCP ohne Basic Auth). Details: [`SUPERKICHEL-SKP-PLAN.md`](SUPERKICHEL-SKP-PLAN.md) · [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md).
 
@@ -26,7 +26,7 @@ Stand: **2026-11-11** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZN
 | Kichel RAG → Training | [`KICHEL-RAG-TRAINING-PLAN.md`](KICHEL-RAG-TRAINING-PLAN.md) · Basis [`KICHEL-PHASE2.md`](KICHEL-PHASE2.md) | **KR0–9 ✅** · **KL0–5 ✅** · **KR8b ✅** · **KH0–3 ✅** · **KI0 ✅** · KI1–3/KT/KP gesperrt |
 | Kichel MiLoG/SGB | [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md) | **MS0–MS6 ✅** · weiter **MS7** Closeout nur nach Auftrag (keine Tarifverträge) |
 
-**Nächster Block:** Belege-Import Gates **BI8/BI9 ✅** — Plan [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md). Weiter Phase A/B / Hetzner. Cutover/SC2 geparkt. optional SKP2 geparkt. UI/CSS U0–U5 ✅.
+**Nächster Block:** Shared-Core **SC5b**/PB4/SC7b nur mit Freigabe ([`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md); **SC7a ✅** Sync=All-Inkl only). Belege-Import **BI8/BI9 ✅**. optional SKP2 geparkt. UI/CSS U0–U5 ✅.
 
 **Backlog (nicht jetzt):** **Kichel MiLoG/SGB** — Plan [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md) (**MS0–MS6 ✅**; MS7 Closeout nach Auftrag). · **Artikel-Eigenschaften / Branchengruppen** — Plan [`ARTIKEL-EIGENSCHAFTEN-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-PLAN.md) (Issue [#1](https://github.com/DimanDimtchik/DG/issues/1); **AP0–AP9 ✅**; weiter AP10/AP11 nur nach Auftrag). · Recruiting in HR — Plan [`RECRUITING-HR-PLAN.md`](RECRUITING-HR-PLAN.md) (eigene `/rekrut`-Seite; Xing/LinkedIn nur Anzeigen-Link). · Fließlinie FL0–FL9 ✅ · optionale Verfeinerungen [`FLIESSLINIE-FL8-BACKLOG.md`](FLIESSLINIE-FL8-BACKLOG.md). · Registerkasse/TSE — [`REGISTERKASSE-TSE-PLAN.md`](REGISTERKASSE-TSE-PLAN.md) Kern weitgehend ✅; bewusst später: **K18b**, **K19c**. · **Kontakt-Import Sonstiges** — [`KONTAKT-IMPORT-SONSTIGES-PLAN.md`](KONTAKT-IMPORT-SONSTIGES-PLAN.md) (**CI0–CI6a/b ✅** · **CI7 ✅** · **CI8 ✅** Speichern · Konflikt-UI Korrigieren/Überspringen + Nummern-Validierung; **CI6c** Smoke Dev offen).
 

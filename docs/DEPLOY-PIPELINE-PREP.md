@@ -28,13 +28,15 @@ Instanzen  ganz-om.de · dg.ganz-om.de · ganz-soft.de · kontur-…
 | Cloud optional | `bash bin/deploy-via-rsync.sh --all` | Kern + einige Instanzen direkt |
 | Alternative | `bash bin/deploy-via-sftp.sh` | Upload Kern |
 | PC | `deploy.bat` / `deploy.ps1` | Kern (intern minify) |
-| Nach Kern | auf Server: `bash bin/sync-crm-from-master.sh` | Instanzen vom Kern |
+| Nach Kern | auf Server: `bash bin/sync-crm-from-master.sh` | Instanzen vom Kern (**All-Inkl only**) |
 
 **Secrets (Cursor / Umgebung):** `DG_ALLINKL_SSH_USER` (= `ssh-…`, nicht KAS-Login), `DG_ALLINKL_SSH_HOST`, `DG_ALLINKL_SSH_PRIVATE_KEY`.  
 IQ-Instanz: `IQ_ALLINKL_*` + `bin/cloud-agent-iq-ssh-setup.sh` (eigener Account) · Sync Kern→Instanz: `bin/sync-crm-to-iqstrom.sh`.
 
 **Excludes (Kern↔Instanz):** Locals, `storage/`, `logs/`, Nutzerordner (`klarwin/` …) — siehe `bin/sync-crm-from-master.sh` / `deploy-via-rsync.sh`.  
 **Verboten:** Sync mit `--delete` gegen den **Account-Root**.
+
+**GEX45 (SC7a):** `sync-crm-from-master.sh` ist für Shared Core **obsolet** — Code nur nach `/var/www/dg-crm/shared/` (`bin/deploy-shared-core.sh`). All-Inkl-Pipeline §1 bleibt bis Cutover.
 
 **Minify:** vor Upload `bin/minify-dg-css.sh` (PA3c ✅).
 
@@ -83,6 +85,23 @@ Instanz-Hüllen (`instances/…/config`, `storage`) leer anlegen — **keine** P
 | `storage/`-Migration | Phase **B** |
 | Live-ELSTER/ERiC | Phase **C** |
 | Shared-Core-Symlinks produktiv scharf | nach erfolgreichem B-Cutover |
+
+### 2.4 Shared-Core Deploy-Ziel (SC4a — verbindlich)
+
+> Stand **2026-12-04** · Spec: [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) SC4a · SSH: [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md) §1b  
+> **Nur Doku.** Parallel-Skript = **SC4b**. All-Inkl-Pipeline §1 bleibt.
+
+| | |
+|--|--|
+| **Ziel** | `deploy@2.29.242.28:/var/www/dg-crm/shared/` |
+| **Einmal** | Code nur nach `shared/` — **kein** N× Sync auf `instances/*` |
+| **Cloud** | `bash bin/deploy-shared-core.sh` (+ Secrets `Hetzner_user` / `Hetrzner_Host` / `Hetzner_Private_Key`) |
+| **PC** | `deploy-shared-core.bat` oder `bash bin/deploy-shared-core.sh` (Key oft `id_ed25519_hetzner_agent`) |
+| **Dry-run** | `bash bin/deploy-shared-core.sh --dry-run` |
+| **Excludes** | Locals, `storage/`, `logs/`, `.git/`, Nutzerordner, `instances/` — volle Liste SC4a/SC1c |
+| **Nicht** | DNS-Cutover · Locals nach Shared · All-Inkl-Skripte ändern · `sync-crm-from-master.sh` auf GEX45 ersetzen (erst SC7) |
+
+Skript: [`bin/deploy-shared-core.sh`](../bin/deploy-shared-core.sh) (**SC4b ✅**). Kurztest Probe-Host Asset-Alias (**SC4c ✅** 2026-12-04). Spec SC4 in [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md).
 
 ---
 

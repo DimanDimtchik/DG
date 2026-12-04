@@ -3,6 +3,11 @@
 # Preserves each instance's local config and storage.
 # NEVER use --delete against the account root (would wipe sibling domains).
 # Tenant folders at domain root (e.g. klarwin/) are user content — never delete.
+#
+# Scope (SC7a): ALL-INKL ONLY (KAS account w0217246, Full-Tree).
+# GEX45 Shared Core: this script is OBSOLETE — deploy once to
+#   /var/www/dg-crm/shared/ via bin/deploy-shared-core.sh; instances are
+#   shells only (no N× rsync from a master tree). See docs/SHARED-CORE-REST-PLAN.md.
 set -euo pipefail
 ROOT=/www/htdocs/w0217246
 MASTER="$ROOT/dg.ganz-soft.de"

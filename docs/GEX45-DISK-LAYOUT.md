@@ -144,6 +144,8 @@ Große Checkpoint-Sammlungen: primär **Backup/Box**, bei Bedarf syncen.
 
 **Off-site-Skizze (PB3b ✅):** [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) — Storage Box + restic; Box-Bestellung/Install eigene Freigabe.
 
+**Shared-Core Backup-Matrix (SC6a ✅):** [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) § SC6 — Shared selten (Deploy) · Locals + DB + `crm-storage/<fqdn>` oft · Staging `/mnt/data/backup-staging/` kurzlebig. Abgleich mit Tabelle oben; UI-Tagesbackup = Instanz-Hilfe ([`CRON-AUTOSTART.md`](CRON-AUTOSTART.md)).
+
 Vor DNS-Cutover: **Restore-Probe** (DB + eine Instanz `storage/`) dokumentieren — [`VOR-HETZNER-CHECK.md`](VOR-HETZNER-CHECK.md).
 
 ---
@@ -172,8 +174,34 @@ Eigener Account auf All-Inkl — eigener Ordner unter `crm-storage/office.iqstro
 
 ---
 
+## Ist-Stand Platten (2026-12-04) — Separat-Mount blockiert
+
+> Nach SC3b: `/mnt/data/crm-storage/…` existiert, liegt aber **interim auf `/` (`md2`)**. Eigener NVMe-B-Mount **nicht** möglich, solange die zweite Platte kein Blockgerät liefert.
+
+| Punkt | Soll ([oben](#physische-zuordnung-install--rescue--erstformat)) | Ist |
+|-------|------------------------------------------------------------------|-----|
+| Physische NVMe | 2× ~512 GB getrennt | **1×** nutzbar: `nvme1n1` Samsung MZVL2512HCJQ (`S63CNX0L600549`) |
+| PCI | 2 Controller | **beide** sichtbar: `02:00.0` + `03:00.0` (Samsung PM9A1/980 PRO) |
+| Blockgerät 2. Platte | `/dev/nvme0n1` o. ä. | **fehlt** — `02:00.0` war unbound, `enable=0`, kein Namespace |
+| System | NVMe A → `/` | degraded **RAID1** `md0/md1/md2` (`[2/1] [U_]`, Slot 1 = removed) auf **nur** `nvme1n1` |
+| `/mnt/data` | Mount von NVMe B | Verzeichnis auf **Root-FS**; `crm-storage/ganz-om.de` + Symlink SC3b OK |
+| Bind-Versuch | — | Kernel: `nvme nvme0: Device not ready; aborting initialisation, CSTS=0x0` · `error -ENODEV: probe failed` · danach weiter unbound; **kein** `/dev/nvme0*` |
+
+**Folge:** Format/fstab/`mount /mnt/data` erst, wenn `/dev/nvme*n1` für die zweite SSD erscheint.
+
+**Nächste Ops (Mensch / Hetzner, nicht Agent-Rateversuch):**
+
+1. [robot.hetzner.com](https://robot.hetzner.com) → Server **GEX45-1** → prüfen, ob Robot **2× NVMe** listet  
+2. Bei Hardware-Zweifel: **Rescue** / Support — zweite SSD tauschen oder Slot prüfen  
+3. Danach (eigene Freigabe): Partition → ext4 → `fstab` UUID `/mnt/data noatime` → Daten aus interim-`/mnt/data` rüber → Symlinks unverändert lassen → `df -h` beide Platten  
+
+Inventar-Haken: **SKA0-3** in [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md).
+
+---
+
 ## Änderungshistorie
 
 | Datum | Inhalt |
 |-------|--------|
+| 2026-12-04 | Ist: nur 1 NVMe nutzbar; 2. PCI-Controller tot/unbound; Separat-Mount blockiert; Bind-Versuch hängt |
 | 2026-11-08 | Erstfassung GEX45-only, 2×512 GB, Start ~250 GB |

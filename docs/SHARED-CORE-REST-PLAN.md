@@ -4,7 +4,7 @@
 > Ziel: **ein** Code-Baum auf GEX45, Instanzen nur Hülle + DB + Storage.  
 > Fach-Skizze: [`VOR-HETZNER-CHECK.md`](VOR-HETZNER-CHECK.md) §1.1 · Platten: [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) · Umzug: [`PHASE-B-REST-PLAN.md`](PHASE-B-REST-PLAN.md)
 
-Stand: **2026-11-09** · Entscheidung: Kern = `/var/www/dg-crm/shared` (**kein** öffentliches `kern.ganz-om.de`) · MariaDB **eine DB pro Instanz** · Storage auf NVMe B
+Stand: **2026-12-04** · Entscheidung: Kern = `/var/www/dg-crm/shared` (**kein** öffentliches `kern.ganz-om.de`) · MariaDB **eine DB pro Instanz** · Storage auf NVMe B · **SC3 Pilot ✅**
 
 ---
 
@@ -54,10 +54,10 @@ Stand: **2026-11-09** · Entscheidung: Kern = `/var/www/dg-crm/shared` (**kein**
 | SC0 | Inventar / dieser Plan | [x] 2026-11-09 | 🟢 |
 | SC1 | Ordner + nginx Spec (Docs) | [x] SC1a–c ✅ 2026-11-09 | 🟢 |
 | SC2 | Bootstrap `DG_INSTANCE_ROOT` (Repo) | [x] SC2a–c ✅ 2026-11-09 | 🟡 |
-| SC3 | Pilot-Instanz Dev auf GEX45 | [ ] | 🔴🟡 |
-| SC4 | Deploy-Pipeline → nur `shared/` | [ ] | 🟡🔴 |
+| SC3 | Pilot-Instanz Dev auf GEX45 | [x] SC3a–d ✅ 2026-12-04 | 🔴🟡 |
+| SC4 | Deploy-Pipeline → nur `shared/` | [x] SC4a–c ✅ 2026-12-04 | 🟡🔴 |
 | SC5 | Weitere Instanzen umhängen | [ ] | 🔴 |
-| SC6 | Backup-Doku an Shared-Core | [ ] | 🟢 |
+| SC6 | Backup-Doku an Shared-Core | [x] SC6a–b ✅ 2026-12-04 | 🟢 |
 | SC7 | Full-Tree-Sync abschalten / Nachzug | [ ] | 🟢🟡 |
 
 ---
@@ -93,12 +93,27 @@ Stand: **2026-11-09** · Entscheidung: Kern = `/var/www/dg-crm/shared` (**kein**
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | SC3a | Ordner `shared/` + `instances/ganz-om.de/` auf GEX45 anlegen (Rechte `deploy`) | 🔴 | [x] 2026-11-11 shared schon PB2b · Hülle public/config/logs + index-Stub |
-| SC3b | Storage-Symlink → `/mnt/data/crm-storage/ganz-om.de` | 🔴 | [ ] |
-| SC3c | nginx Dev-vHost auf Instanz-`public/` · Smoke `/login` | 🔴 | [ ] |
-| SC3d | Statusnotiz Pilot OK in IQ-STROM / diesem Plan | 🟢 | [ ] |
+| SC3b | Storage-Symlink → `/mnt/data/crm-storage/ganz-om.de` | 🔴 | [x] 2026-12-04 · `instances/ganz-om.de/storage` → Ziel; Schreibtest OK · **Hinweis:** `/mnt/data` liegt interim auf Root (`md2`) — zweite NVMe/Separat-Mount fehlt noch (`lsblk` nur `nvme1n1`, RAID1 `[U_]`) |
+| SC3c | nginx Dev-vHost auf Instanz-`public/` · Smoke `/login` | 🔴 | [x] 2026-12-04 · Ops schon mit PB2c; Plan-Haken nachgeholt (Git war `[ ]`) |
+| SC3d | Statusnotiz Pilot OK in IQ-STROM / diesem Plan | 🟢 | [x] 2026-12-04 |
 
 **Prompt SC3a:**  
 `Nur Mini-ID SC3a laut docs/SHARED-CORE-REST-PLAN.md. Nur Ordner anlegen. Kein DNS-Cutover.`
+
+**SC3b Nachweis (2026-12-04):**  
+`/var/www/dg-crm/instances/ganz-om.de/storage` → `/mnt/data/crm-storage/ganz-om.de` (Owner `deploy:www-data`, leer, Schreibtest OK). Kein DNS-Cutover.  
+**Platten-Gap:** Soll laut [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) = NVMe B → `/mnt/data`; Ist = Pfad auf Systemplatte. **2026-12-04:** 2. PCI-NVMe (`02:00.0`) ohne Blockgerät; Bind hängt — Separat-Mount **blockiert** bis Hetzner/Rescue zweite SSD liefert (Disk-Layout § Ist).
+
+**SC3c Nachweis (2026-12-04):**  
+Voraussetzungen: **SC3a** Hülle vollständig (`public/`+Stub, `config/`, `logs/`, `storage`→NVMe-Pfad). **Git:** SC3c war in `SHARED-CORE-REST-PLAN.md` noch `[ ]` (nie abgehakt); Live-Arbeit steckte in **PB2c**.  
+| Punkt | Ist |
+|-------|-----|
+| vHost | `/etc/nginx/sites-enabled/ganz-om.de` · `root …/instances/ganz-om.de/public` |
+| SC1b-Bits | `/storage/` deny · `/assets/` → `shared/assets/` · `DG_INSTANCE_ROOT` + `DG_SHARED_ROOT` · PHP 8.5-FPM |
+| Probe-Host | `crm-gex.ganz-soft.de` (LE) — öffentliches DNS `ganz-om.de` bleibt All-Inkl (**kein Cutover**) |
+| Smoke | `https://crm-gex.ganz-soft.de/login` → **200** + Login-Form („Anmelden“, Passwortfeld) · `nginx -t` OK |
+
+**SC3d — Pilot OK (2026-12-04):** Parent **SC3 ✅**. Probe-Host lauffähig; All-Inkl-DNS für `ganz-om.de` unverändert. Offen außerhalb SC3: NVMe-B-Separat-Mount · Deploy nur `shared/` (**SC4**) · Cutover (**PB4**/SC5). Verweis: [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) §B.
 
 **Voraussetzung:** PB2a (Stack) grün.
 
@@ -106,34 +121,158 @@ Stand: **2026-11-09** · Entscheidung: Kern = `/var/www/dg-crm/shared` (**kein**
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| SC4a | Deploy-Ziel dokumentieren: rsync/scp → `/var/www/dg-crm/shared` (PC + Cloud) | 🟢 | [ ] |
-| SC4b | Skript oder `deploy.ps1`-Pfad anpassen / Parallel-Skript `deploy-shared-core` (ohne All-Inkl brechen) | 🟡 | [ ] |
-| SC4c | Kurztest: Datei in Shared sichtbar für Pilot-Instanz | 🔴 | [ ] |
+| SC4a | Deploy-Ziel dokumentieren: rsync/scp → `/var/www/dg-crm/shared` (PC + Cloud) | 🟢 | [x] 2026-12-04 |
+| SC4b | Skript oder `deploy.ps1`-Pfad anpassen / Parallel-Skript `deploy-shared-core` (ohne All-Inkl brechen) | 🟡 | [x] 2026-12-04 |
+| SC4c | Kurztest: Datei in Shared sichtbar für Pilot-Instanz | 🔴 | [x] 2026-12-04 |
+
+**SC4c Nachweis (2026-12-04):**  
+Marker `assets/sc4c-probe.txt` nur unter `/var/www/dg-crm/shared/` (nicht in Instanz-`public/`). Über Pilot-vHost nginx-Alias `/assets/` → Shared:
+
+| Punkt | Ist |
+|-------|-----|
+| Datei auf Shared | `MARKER_ON_SHARED_OK` · Token `sc4c-20261204-110626-b` |
+| Nicht in Instanz-public | `NOT_IN_INSTANCE_PUBLIC_OK` |
+| HTTPS Probe | `https://crm-gex.ganz-soft.de/assets/sc4c-probe.txt` → **200** + Token |
+| Login weiter | `https://crm-gex.ganz-soft.de/login` → **200** |
+| Aufräumen | Marker entfernt |
+
+**Kein** DNS-Cutover `ganz-om.de`. Parent **SC4 ✅**. Weiter: **SC5** (Freigabe) · **SC6** Backup-Docs.
+
+**SC4b — Parallel-Skript (2026-12-04):**
+
+| Datei | Rolle |
+|-------|--------|
+| `bin/deploy-shared-core.sh` | Cloud + Git Bash/WSL → `deploy@…:/var/www/dg-crm/shared/` |
+| `deploy-shared-core.bat` | PC-Wrapper (ruft bash-Skript) |
+
+```bash
+bash bin/deploy-shared-core.sh           # live
+bash bin/deploy-shared-core.sh --dry-run # nur rsync-Vorschau
+# PC: deploy-shared-core.bat
+```
+
+Auth: Secrets `Hetzner_user` / `Hetrzner_Host` / `Hetzner_Private_Key` **oder** lokale Keys `id_ed25519_hetzner_gex` / `id_ed25519_hetzner_agent`.  
+All-Inkl: `deploy.bat` / `deploy.ps1` / `bin/deploy-via-rsync.sh` **unverändert**. Kein Cutover.
+
+**SC4a — Deploy-Ziel (verbindlich, nur Docs):**
+
+| Punkt | Wert |
+|-------|------|
+| Host | GEX45-1 · IPv4 `2.29.242.28` (Secret `Hetrzner_Host`) |
+| SSH-User | `deploy` (Secret `Hetzner_user`) |
+| Remote-Pfad | **`/var/www/dg-crm/shared/`** — einziges Code-Deploy-Ziel auf GEX45 |
+| Nicht-Ziel | `instances/*` · `/mnt/data/crm-storage/*` · All-Inkl-Kern `dg.ganz-soft.de` |
+| All-Inkl | `deploy.bat` / `deploy-via-rsync.sh` **unverändert** (Full-Tree) — Parallelweg = **SC4b** ✅ |
+
+**Excludes (mindestens, Abgleich SC1c):**  
+`config/*.local.php`, `config/users.php`, `config/license.php`, `storage/`, `logs/`, `tmp-upload/`, `.git/`, `cursor-transfer/`, `klarwin/`, `shop/`, `apps/`, `license-server/`, `probe*.txt`, `*.bak`, `instances/`
+
+**Cloud / PC:** ab SC4b → `bash bin/deploy-shared-core.sh` (Details oben). Manuelle rsync-Skizze bleibt in Git-History / DEPLOY-PIPELINE-PREP §2.2.  
+**Nicht in SC4a:** Live-Upload-Pflicht, DNS-Cutover, Instanz-Sync.
 
 ### SC5 — Weitere Instanzen
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| SC5a | Checkliste „neue Instanz“: Ordner, Locals, DB-User, Storage-Symlink, vHost, TLS | 🟢 | [ ] |
+| SC5a | Checkliste „neue Instanz“: Ordner, Locals, DB-User, Storage-Symlink, vHost, TLS | 🟢 | [x] 2026-12-04 |
 | SC5b | `dg.ganz-om.de` / `ganz-soft.de` / `kontur` umhängen (einzeln, mit Freigabe) | 🔴 | [ ] |
 | SC5c | `office.iqstrom.com` gleiches Muster (eigener Account-Pfad egal, gleiches Layout) | 🔴 | [ ] |
 
-**Regel:** eine Instanz pro Chat/Freigabe — kein Massen-Umbau.
+**Regel:** eine Instanz pro Chat/Freigabe — kein Massen-Umbau. **SC5a = nur Docs** (kein Anlegen, kein Cutover).
+
+#### Checkliste neue Instanz (SC5a — verbindlich)
+
+Platzhalter: `<fqdn>` = Ordnername = Storage-Name (z. B. `ganz-soft.de`) — **nicht** verkürzen.  
+Voraussetzung: Shared Core auf GEX45 lauffähig (**SC3–SC4 ✅**). Referenz-Pilot: `instances/ganz-om.de` + Probe `crm-gex.ganz-soft.de`.
+
+| # | Schritt | Soll |
+|---|---------|------|
+| 0 | **Freigabe** | Expliziter Auftrag für genau **eine** Domain (SC5b/c). Kein Massen-Umbau. |
+| 1 | **Ordner-Hülle** | `mkdir -p /var/www/dg-crm/instances/<fqdn>/{public,config,logs}` · Owner typisch `deploy:deploy` (config später enger) |
+| 2 | **public-Stub** | `deploy/shared-core/public-index.php.example` → `…/instances/<fqdn>/public/index.php` · **kein** App-Code in `public/` |
+| 3 | **Storage** | `mkdir -p /mnt/data/crm-storage/<fqdn>` · Symlink `…/instances/<fqdn>/storage` → dieses Ziel · Owner `deploy:www-data` · Schreibtest · *(NVMe-B-Separat-Mount ggf. noch Gap — Pfad trotzdem so)* |
+| 4 | **MariaDB** | **eine** DB + User **pro** Instanz · Rechte nur auf diese DB · Zugangsdaten **nie** in Git |
+| 5 | **Locals** | unter `…/instances/<fqdn>/config/`: mindestens `database.local.php`; nach Bedarf `app.local.php`, `mail.local.php`, `license.php`, `users.php`, … · **verboten** in `shared/config/` |
+| 6 | **nginx vHost** | Vorlage SC1b: `root …/instances/<fqdn>/public` · `/storage/` deny · `/assets/` → `shared/assets/` · `fastcgi_param DG_INSTANCE_ROOT` + `DG_SHARED_ROOT` · PHP **8.5-FPM** (`unix:/run/php/php8.5-fpm.sock`) · **kein** `root` auf `shared/` |
+| 7 | **Aktivieren** | `sites-available/<fqdn>` → `sites-enabled/` · `nginx -t` · reload |
+| 8 | **TLS** | nach DNS (oder temporärer Probe-Name): `certbot --nginx` · HTTP→HTTPS OK |
+| 9 | **CLI/Cron** | `DG_INSTANCE_ROOT=/var/www/dg-crm/instances/<fqdn> php /var/www/dg-crm/shared/bin/cron.php` (kein zweites Code-Tree) |
+| 10 | **Smoke** | `/login` → **200** + Login-Form · Asset-Stichprobe `/assets/…` aus Shared · Locals/Storage beschreibbar |
+
+**Ausdrücklich nicht:**
+
+- Code nach `instances/<fqdn>/` syncen oder `vendor/`/`src/` kopieren  
+- Full-Tree parallel zu Shared für dieselbe Domain (außer Übergang All-Inkl bis Cutover)  
+- DNS-Cutover ohne Freigabe (**PB4** / SC5b)  
+- Firmendaten/Personen in Shared oder Repo hardcoden  
+- `--delete` gegen Account-Root / fremde Instanz-DB
+
+**Minimal-Befehle (Skizze, nicht live ausführen in SC5a):**
+
+```bash
+FQDN=beispiel.de   # nur nach Freigabe setzen
+sudo -u deploy mkdir -p /var/www/dg-crm/instances/$FQDN/{public,config,logs}
+sudo -u deploy mkdir -p /mnt/data/crm-storage/$FQDN
+sudo -u deploy ln -sfn /mnt/data/crm-storage/$FQDN /var/www/dg-crm/instances/$FQDN/storage
+# Stub + Locals + DB-User + nginx aus SC1b / Pilot kopieren und anpassen
+# certbot erst wenn server_name erreichbar
+```
+
+**Abnahme SC5a:** Checkliste steht in diesem Plan; Live-Anlage = **SC5b/c** mit Freigabe.
 
 ### SC6 — Backup
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| SC6a | Backup-Matrix: Shared (selten) · Locals · DB/Instanz · `crm-storage/<host>` (oft) | 🟢 | [ ] |
-| SC6b | Verweis in `CRON-AUTOSTART.md` / `GEX45-DISK-LAYOUT.md` nachziehen | 🟢 | [ ] |
+| SC6a | Backup-Matrix: Shared (selten) · Locals · DB/Instanz · `crm-storage/<host>` (oft) | 🟢 | [x] 2026-12-04 |
+| SC6b | Verweis in `CRON-AUTOSTART.md` / `GEX45-DISK-LAYOUT.md` nachziehen | 🟢 | [x] 2026-12-04 |
+
+**SC6b Nachweis (2026-12-04):**  
+Verweise auf SC6a-Matrix + PB3b in [`CRON-AUTOSTART.md`](CRON-AUTOSTART.md) (Hinweis Tages-Backup) und [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) (§ MariaDB & Backups). Parent **SC6 ✅**.
+
+**SC6a — Backup-Matrix Shared Core (verbindlich, nur Docs):**
+
+Abgleich: Off-site-Skizze [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) · Platten [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) · UI-Hilfe [`BACKUP-RESTORE-TEST.md`](BACKUP-RESTORE-TEST.md) / `BackupService` (Instanz, kein Maschinenersatz).
+
+| Schicht | Pfad | Rhythmus | Staging NVMe | Off-site (restic→Box) | Wiederherstellung |
+|---------|------|----------|--------------|----------------------|-------------------|
+| **Shared (Code)** | `/var/www/dg-crm/shared/` | **selten** / bei Bedarf | nein | optional; meist **Deploy/Git** reicht | `bash bin/deploy-shared-core.sh` |
+| **Instanz-Hülle** | `…/instances/<fqdn>/public/` (Stub) | selten | nein | mit Locals ok | Stub aus `deploy/shared-core/` neu legen |
+| **Locals / Secrets** | `…/instances/<fqdn>/config/*.local.php`, `users.php`, `license.php` | **mit DB** (täglich) | ja (Dump-Nebenkopie) | **ja** (verschlüsselt) | Dateien zurück + Rechte eng |
+| **DB pro Instanz** | MariaDB eine DB/`<fqdn>` | **oft** (täglich) | ja → `/mnt/data/backup-staging/` | **ja** | `mysql`/`mariadb` Restore dieser DB only |
+| **Belege/Medien** | `/mnt/data/crm-storage/<fqdn>/` (= Symlink `instances/…/storage`) | **oft** (täglich, inkrementell) | nein (Quelle schon NVMe) | **ja** direkt | Ordner zurück; Symlink prüfen |
+| **Instanz-logs** | `…/instances/<fqdn>/logs/` | optional / selten | nein Pflicht | optional | neu anlegen reicht oft |
+| **ELSTER-Zert.** | Instanz-/geschützter Pfad | bei Änderung + regelmäßig | getrennt | **ja**, eigener Include | niemals unverschlüsselt in Git |
+| **Ollama/Comfy** | Modell-Caches | nein Pflicht | nein | nein | neu laden |
+
+**Regeln (kurz):**
+
+1. **Eine DB + ein Storage-Ordner pro Instanz** — Restore nie „alle Mandanten in einem Dump“ vermischen.  
+2. **Shared nicht N× sichern** — Code kommt aus Deploy; Backup-Fokus = Daten (DB + `crm-storage` + Locals).  
+3. **Staging** nur kurzlebig (1–3 Tage); Archiv = Off-site Box ([`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md)).  
+4. **CRM-UI-Tagesbackup** (`BackupService` / [`CRON-AUTOSTART.md`](CRON-AUTOSTART.md)) = Instanz-Hilfe (Dump + storage ohne backups/cache + Locals) — ergänzt restic, ersetzt es nicht.  
+5. **NVMe B > 85 %:** ältere Belegjahre auf Box archivieren, nicht mehr Staging auf derselben Platte.  
+6. Secrets nur in verschlüsseltem restic / Secret-Store — **nie** Repo.
+
+**Nicht in SC6a:** Storage-Box bestellen, restic installieren, Cron live. Verweise CRON/Disk-Layout = **SC6b ✅**.
 
 ### SC7 — Altwege abschalten
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| SC7a | `sync-crm-from-master.sh`: Status „GEX45 Shared Core = obsolet / All-Inkl only“ dokumentieren | 🟢 | [ ] |
+| SC7a | `sync-crm-from-master.sh`: Status „GEX45 Shared Core = obsolet / All-Inkl only“ dokumentieren | 🟢 | [x] 2026-12-04 |
 | SC7b | Nach allen Instanzen: Full-Tree-Kopien auf GEX45 entfernen (Freigabe) | 🔴 | [ ] |
 | SC7c | Parent-Haken SC0–SC7 + TODOS/IQ-STROM Nachzug | 🟢 | [ ] |
+
+**SC7a — Sync-Status (2026-12-04, nur Docs + Skript-Kopf):**
+
+| Umgebung | Code-Verteilung | Skript |
+|----------|-----------------|--------|
+| **All-Inkl** (KAS `w0217246`) | Full-Tree: Deploy → `dg.ganz-soft.de` → Sync auf Domains | **`bin/sync-crm-from-master.sh`** weiter nutzen |
+| **GEX45 Shared Core** | einmal `shared/` · Instanzen = Hülle | Sync **obsolet** → `bin/deploy-shared-core.sh` |
+
+Kopfkommentar in `bin/sync-crm-from-master.sh` gesetzt. Verhalten/Excludes unverändert (All-Inkl).  
+**Nicht in SC7a:** Skript auf GEX löschen/umschreiben, Full-Tree-Kopien entfernen (**SC7b**), Parent-Closeout (**SC7c**).
 
 ---
 
@@ -306,9 +445,9 @@ Abgleich mit `bin/sync-crm-from-master.sh` (All-Inkl Full-Tree). Unter Shared Co
 
 **Deploy nach `shared/` (SC4):** nur Kern-Dateien; Excludes mindestens: `config/*.local.php`, `storage/`, `logs/`, `tmp-upload/`, `.git/`, `instances/`, Nutzerordner.
 
-**Neue Instanz (SC5a):** anlegen = `public/` + `config/*.local.php` + `logs/` + Storage-Symlink + DB — **kein** Code-Sync.
+**Neue Instanz (SC5a ✅):** Checkliste oben — `public/` + Locals + `logs/` + Storage-Symlink + DB + vHost/TLS — **kein** Code-Sync.
 
-**All-Inkl:** `sync-crm-from-master.sh` Excludes bleiben gültig, bis GEX45 Shared Core alle Instanzen trägt (SC7).
+**All-Inkl:** `sync-crm-from-master.sh` Excludes bleiben gültig, bis GEX45 Shared Core alle Instanzen trägt. Status **SC7a ✅**: Sync = All-Inkl only · auf GEX45 obsolet (`deploy-shared-core.sh`).
 
 ### Bootstrap-Konstanten (SC2a — Spec, noch kein Code)
 
@@ -370,14 +509,17 @@ instances/<fqdn>/public/index.php     ← Vorlage: deploy/shared-core/public-ind
 
 ## Empfohlene Reihenfolge
 
-1. **Jetzt (ohne Server):** SC0–SC2 ✅ (Spec, Stub, Guard)  
-2. **Nach PB2 (Stack):** **SC3** Pilot Dev  
-3. **SC4** Deploy-Pipeline Shared  
-4. Cutover weiterer Domains: **SC5** (einzeln) · parallel **SC6** Backup-Docs  
-5. **SC7** Alt-Sync / Aufräumen  
+1. **Erledigt:** SC0–**SC4** ✅ · **SC5a** ✅ · **SC6** ✅ · **SC7a** ✅  
+2. **Als Nächstes:** **SC5b** nur mit Freigabe · sonst warten auf Cutover/SC7b  
+3. Cutover Domains: **SC5b/c** einzeln  
+4. **SC7b** Full-Tree auf GEX45 entfernen (Freigabe) · **SC7c** Closeout  
 
-**Nächster Chat (nach PB2 / Server da):**  
-`Nur Mini-ID SC3a laut docs/SHARED-CORE-REST-PLAN.md. Nur Ordner anlegen. Kein DNS-Cutover.`
+**Nächster Chat (ohne Freigabe / Docs-Closeout erst nach SC5+SC7b):**  
+warten oder parallel andere Roadmap.  
+**Mit Freigabe (eine Domain):**  
+`Nur Mini-ID SC5b laut docs/SHARED-CORE-REST-PLAN.md. Nur <fqdn>. Kein Massen-Umbau.`  
+**Nach allen Instanzen auf Shared (Freigabe):**  
+`Nur Mini-ID SC7b laut docs/SHARED-CORE-REST-PLAN.md. Full-Tree-Kopien entfernen. Kein Massen ohne Liste.`
 
 ---
 
@@ -392,3 +534,5 @@ instances/<fqdn>/public/index.php     ← Vorlage: deploy/shared-core/public-ind
 | [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) | Roadmap A→C |
 | [`deploy/shared-core/`](../deploy/shared-core/) | Stub `public-index.php.example` (SC2b) |
 | [`bin/shared-core-layout-selftest.php`](../bin/shared-core-layout-selftest.php) | Guard Vorlagen + optional Live-Pfade (SC2c) |
+| [`bin/deploy-shared-core.sh`](../bin/deploy-shared-core.sh) | Parallel-Deploy → `shared/` (SC4b); All-Inkl unangetastet |
+| [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) | Off-site restic/Box-Skizze · Inhalt SC6a-Matrix |

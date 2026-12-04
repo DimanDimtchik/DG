@@ -30,6 +30,12 @@ $readme = $root . '/deploy/shared-core/README.md';
 sc_ok(is_readable($example), 'deploy/shared-core/public-index.php.example lesbar');
 sc_ok(is_readable($readme), 'deploy/shared-core/README.md lesbar');
 
+$deployShared = $root . '/bin/deploy-shared-core.sh';
+sc_ok(is_readable($deployShared), 'bin/deploy-shared-core.sh lesbar (SC4b)');
+$deployBody = is_readable($deployShared) ? (string) file_get_contents($deployShared) : '';
+sc_ok(str_contains($deployBody, '/var/www/dg-crm/shared'), 'deploy-shared-core Ziel shared/');
+sc_ok(!str_contains($deployBody, 'dg.ganz-soft.de'), 'deploy-shared-core ohne All-Inkl-Kern');
+
 $body = is_readable($example) ? (string) file_get_contents($example) : '';
 sc_ok(str_contains($body, 'DG_INSTANCE_ROOT'), 'Stub setzt DG_INSTANCE_ROOT');
 sc_ok(str_contains($body, 'dirname(__DIR__)'), 'Stub: Instanz = Parent von public/');
