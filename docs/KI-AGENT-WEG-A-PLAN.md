@@ -2,7 +2,8 @@
 
 > Stand: **2026-12-04** · Ziel: Du programmierst/recherchierst agentisch ohne Cursor-Auto-Volumen.  
 > **Nicht** Kichel/Tablet (das ist Weg B).  
-> Server: Ollama nur localhost am GEX · vom PC per SSH-Tunnel → `http://127.0.0.1:11434/v1` (SKB1d) · Modelle `qwen2.5-coder:14b`, `llama3.1:8b`.
+> Server: Ollama nur localhost am GEX · vom PC per SSH-Tunnel → `http://127.0.0.1:11434/v1` (SKB1d) · Modelle laut KA1 / Ops.  
+> **Eine Chat-Session = eine Mini-ID** (KA2 = Kind-IDs KA2a–d).
 
 **Fremdsoftware (verbindlich):** nur **legal · kostenlos · ohne Anmeldung · ohne Cloud-API-Key/Limits**. Verworfen: Brave Search, Tavily und vergleichbare Key-/Abo-Dienste (siehe auch [`SUPERKICHEL-SKB0-ENTSCHEIDUNG.md`](SUPERKICHEL-SKB0-ENTSCHEIDUNG.md)).
 
@@ -25,25 +26,71 @@
 | ID | Aufgabe | Geschätzt | Status |
 |----|---------|-----------|--------|
 | **KA0** | Entscheidung: **Cline** (nicht Roo; Roo optional später) · Doc-Haken hier | 🟢 0,5 h | [x] 2026-11-11 |
-| **KA1** | Plugin installieren · Tunnel + Base URL `http://127.0.0.1:11434/v1` · Modell `qwen2.5-coder:14b` · API-Key beliebig · Smoke „Hallo“ | 🔴 0,5–1 Tag | [ ] |
-| **KA2** | Websuche: **SearXNG** self-host (SKB2b ✅, GEX `127.0.0.1:8080`) per SSH-Tunnel im Agent — **kein** Brave/Tavily/API-Key · Test: „Suche X, 5 Bulletpoints“ | 🔴 0,5–1 Tag | [ ] |
+| **KA1** | Plugin + Tunnel + Base URL + Modell + Smoke „Hallo“ — Kind-IDs **KA1a–d** (eigene Chats) | 🔴 0,5–1 Tag | [~] parallel |
+| **KA2** | Websuche **SearXNG** (SKB2b) — Kind-IDs **KA2a–d** · kein Brave/Tavily | 🔴 0,5–1 Tag | [~] KA2a+KA2d ✅ |
 | **KA3** | Repo-Smoke im DG-Clone: kleine Doc-Datei anlegen lassen (ohne Auto) | 🔴 0,5 Tag | [ ] |
 | **KA4** | Laptop gleiche Config · Firewall/URL ok · Kurztest | 🔴 0,5 Tag | [ ] |
 | **KA5** | Absicherung 11434 planen/umsetzen (nach Alltag) — siehe `TODOS.md` Ops-Merkposten | 🔴 1–2 Tage | [ ] später |
 | **KA6** | Statusnotiz: A grün / Grenzen · Verweis Weg B für Kichel/Tablet | 🟢 0,5 h | [ ] |
 
-**Reihenfolge:** KA0 → KA1 → KA2 → KA3 → KA4 · KA5 nach stabil · KA6 Abschluss.
+**Reihenfolge:** KA0 → KA1a–d → KA2a–d → KA3 → KA4 · KA5 nach stabil · KA6 Abschluss.
 
 **Chat-Prompt:**  
-`Nur Mini-ID KAx laut docs/KI-AGENT-WEG-A-PLAN.md. Kein Weg B. Kein CRM-Cutover.`
+`Nur Mini-ID KA2b laut docs/KI-AGENT-WEG-A-PLAN.md. Kein Weg B. Kein CRM-Cutover.`
 
-### KA2 — Websuche (Korrektur 2026-12-04)
+**Nicht im Agent-Chat:** Weg B / Kichel · CRM-Cutover · Brave/Tavily-Keys · Secrets/IPs committen.
+
+---
+
+## KA2 — Websuche SearXNG (Kind-IDs)
+
+Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
+
+| ID | Aufgabe | Token | Status |
+|----|---------|-------|--------|
+| **KA2a** | Doc-Korrektur: SearXNG statt Brave/Tavily (Fremdsoftware-Regel) | 🟢 | [x] 2026-12-04 |
+| **KA2b** | SSH-Tunnel PC → GEX `8080` · Smoke UI `http://127.0.0.1:8080/` | 🔴 | [ ] |
+| **KA2c** | Cline/Agent: Suche auf SearXNG `127.0.0.1:8080` (kein API-Key) | 🔴 Mensch | [ ] |
+| **KA2d** | Smoke: „Suche X, 5 Bulletpoints“ über SearXNG JSON | 🟢 | [x] 2026-12-04 · § KA2d unten |
+
+**Prompt KA2b:**  
+`Nur Mini-ID KA2b laut docs/KI-AGENT-WEG-A-PLAN.md. Tunnel 8080 + UI-Smoke. Kein Cline. Kein Weg B.`
+
+**Prompt KA2c:**  
+`Nur Mini-ID KA2c laut docs/KI-AGENT-WEG-A-PLAN.md. Cline/Agent auf SearXNG. Kein Brave/Tavily.`
+
+**Prompt KA2d:**  
+`Nur Mini-ID KA2d laut docs/KI-AGENT-WEG-A-PLAN.md. SearXNG-Suche, 5 Bulletpoints. Kein Weg B.`
+
+### KA2 — Soll/Nicht (Korrektur 2026-12-04)
 
 | Soll | Nicht |
 |------|--------|
 | SearXNG auf GEX (SKB2b), lokal `http://127.0.0.1:8080` · vom PC per SSH-Tunnel wie Ollama | Brave Search API, Tavily, sonstige Dienste mit Anmeldung/API-Key/Limits |
 
-Smoke: Agent sucht über SearXNG, liefert 5 Bulletpoints — ohne Fremd-API-Key.
+Details SKB2b: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) · Tunnel-Hinweis: [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md).
+
+### KA2d — Smoke 5 Bulletpoints (✅ 2026-12-04)
+
+**Scope:** nur SearXNG-Suche → 5 Bulletpoints. Kein Cline-Wiring (**KA2c**). Kein Weg B. Kein CRM-Cutover. Kein Brave/Tavily.
+
+| Check | Ergebnis |
+|-------|----------|
+| Tunnel | `ssh -N -L 8080:127.0.0.1:8080` → lokal UI HTTP **200** |
+| Außen `:8080` | zu (Timeout) |
+| Query | `UStG Vorsteuerabzug Voraussetzungen` · `format=json` |
+| Treffer | **44** (≥5) |
+| Abnahme | 5 Bulletpoints (Titel + Kurztext + URL) |
+
+**5 Bulletpoints (Auszug):**
+
+1. **UStG § 15 Vorsteuerabzug** — Abzugstatbestände / Unternehmensbezug — https://www.gesetze-im-internet.de/ustg_1980/__15.html  
+2. **Vorsteuerabzug erklärt** — §§ 15, 15a UStG, Recht auf Abzug bezahlter USt — https://www.buchhaltung-einfach-sicher.de/buchhaltung/vorsteuerabzug  
+3. **Grundvoraussetzungen** — inländischer Grundfall, §§ 14, 14a UStG — https://www.haufe.de/id/beitrag/basiswissen-umsatzsteuer-121-grundvoraussetzungen-fuer-den-vorsteuerabzug-nach-15-abs1-nr1-ustg-HI1504221.html  
+4. **Vorsteuerabzugsberechtigt** — Unternehmer i. S. d. § 2 UStG, ordnungsgemäße Rechnung — https://onlinebilanz.de/vorsteuerabzugsberechtigt-wer-darf-vorsteuer-ziehen/  
+5. **Vorsteuerabzug (Kurs)** — Rechnung als Ausübungsvoraussetzung, Zeitpunkt — https://www.steuerkurse.de/umsatzsteuer-ust/vorsteuerabzug.html  
+
+**Offen danach:** **KA2b** formal am PC dokumentieren/abhaken falls noch nicht · **KA2c** Cline-Anbindung.
 
 ---
 
