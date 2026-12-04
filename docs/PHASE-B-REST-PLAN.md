@@ -140,7 +140,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | PB4a | DB-Dump + `storage/` Sync Produktiv → GEX45 | 🔴 | [~] 2026-12-04 · **`ganz-om.de` ✅** (Dump 2,3 MB · storage 183 MB ohne backups · Import `dg_ganz_om` 182 Tabellen) · **`dg.ganz-om.de` ✅** 2026-12-04 (Dump ~2,9 MB · storage 164 MB ohne backups · Import `dg_dg_ganz_om_de` 182 Tabellen · Smoke Host-Header `/login` 200 · `home_url` https) · weitere Hosts nur mit Freigabe |
-| PB4b | DNS Cutover · 48 h Monitoring | 🔴 | [ ] |
+| PB4b | DNS Cutover · 48 h Monitoring | 🔴 | [~] 2026-12-04 · `ganz-om.de` Apex A→GEX + LE ✅ · **`dg.ganz-om.de` A `dg`→`2.29.242.28` + LE ✅** (Auth-NS A; LE bis 2027-03-04; HTTPS `/login` 200) · 48 h Monitoring · weitere Hosts nur mit Freigabe |
 | PB4c | All-Inkl read-only / Abschaltplan | 🔴 | [ ] |
 
 ### PB5 — Nachzug
@@ -160,7 +160,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 
 **Hinweis Ops:** Hetzner-Support für Finnland HEL1 nur **Englisch**.
 
-**PB3 ✅.** **PB4a `ganz-om.de` ✅** · **PB4a `dg.ganz-om.de` ✅** (Daten auf GEX; DNS noch All-Inkl bis Freigabe PB4b). Apex-A `ganz-om.de` → GEX (`2.29.242.28`) · Login OK (PB4b Dev teilweise). **`www.ganz-om.de` existiert nicht** — kein Cutover. **Weiter:** PB4b `dg.ganz-om.de` (Freigabe) · 48 h Monitoring · PB4c · oder PB4a nächster Host · kein Massen-DNS.
+**PB3 ✅.** **PB4a `ganz-om.de`/`dg.ganz-om.de` ✅** · **PB4b** Apex `ganz-om.de` + Subdomain-A `dg` → GEX + LE ✅ (2026-12-04). **`www.ganz-om.de` existiert nicht**. **Weiter:** 48 h Monitoring · PB4c · oder PB4a nächster Host · kein Massen-DNS.
 
 ---
 
