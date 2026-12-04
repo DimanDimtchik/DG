@@ -175,7 +175,7 @@ Ursache vieler Overview-/Log-Meldungen nach Cutover (+ Upgrade auf **35.0.3**):
 | Redis Sock | `redis.port=0` (bereits) |
 | Alte Log-Zähler | `nextcloud.log` rotiert |
 
-**Offen / bewusst später:** MetaVox ohne Team-Folders · Whiteboard-WebSocket · OCRmyPDF. **ClamAV ✅** · **MariaDB-Tuning ✅** (`/etc/mysql/mariadb.conf.d/99-gex-shared-tuning.cnf`: Buffer-Pool 4 G, Log 256 M, tmp 64 M, slow log, READ-COMMITTED — shared Host, nicht 60 % RAM).
+**Offen / bewusst später:** MetaVox ohne Team-Folders · OCRmyPDF. **ClamAV ✅** · **MariaDB-Tuning ✅** · **Whiteboard-WebSocket ✅** (`/etc/mysql/mariadb.conf.d/99-gex-shared-tuning.cnf`: Buffer-Pool 4 G, Log 256 M, tmp 64 M, slow log, READ-COMMITTED — shared Host, nicht 60 % RAM).
 
 ---
 
@@ -194,4 +194,20 @@ Datei: `/etc/mysql/mariadb.conf.d/99-gex-shared-tuning.cnf`
 | `transaction_isolation` | **READ-COMMITTED** | NC/CRM |
 
 Hinweis: Serverinfo-Advisor nutzt teils Lifetime-Counter (Aborted/Replica) — nach Tuning können Warnungen in der UI noch kurz nachziehen.
+
+---
+
+## 9. Whiteboard WebSocket (2026-12-04)
+
+Ohne Collab-Server speichert die App Änderungen **nicht** in Nextcloud (nur Browser-Local). Daher Docker + nginx:
+
+| Was | Wert |
+|-----|------|
+| Compose | `/opt/nextcloud-whiteboard/docker-compose.yml` |
+| Image | `ghcr.io/nextcloud-releases/whiteboard:stable` |
+| Bind | `127.0.0.1:3002` · Recording aus |
+| nginx | `location /whiteboard/` → Proxy + WebSocket-Upgrade |
+| App | `collabBackendUrl=https://cloud.ganz-om.de/whiteboard` · JWT in App + `/opt/nextcloud-whiteboard/jwt_secret` |
+
+Setup-Check: **✓** Whiteboard real-time collaboration. Browser-Admin-Test ggf. noch manuell.
 
