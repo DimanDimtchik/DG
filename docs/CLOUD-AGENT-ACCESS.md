@@ -177,7 +177,9 @@ ssh -o IdentitiesOnly=yes -i $env:USERPROFILE\.ssh\id_ed25519_hetzner_agent -N -
 ```
 
 Lokal: UI `http://127.0.0.1:8080/` · JSON `http://127.0.0.1:8080/search?q=…&format=json`. **Kein** Brave/Tavily-Key.  
-**KA2d ✅ (2026-12-04):** Tunnel-Smoke + Suche → 5 Bulletpoints — [`KI-AGENT-WEG-A-PLAN.md`](KI-AGENT-WEG-A-PLAN.md) § KA2d.
+**KA2b ✅:** UI-Smoke lokal HTTP 200 (Titel SearXNG) · öffentliches `:8080` zu.  
+**KA2c ✅:** Cline MCP `npx -y mcp-searxng` mit `SEARXNG_URL=http://127.0.0.1:8080` (kein Search-API-Key) — Plan § KA2c.  
+**KA2d ✅:** Suche → 5 Bulletpoints — Plan § KA2d.
 
 ### OpenHands vom PC (SKP0 / SKB2d)
 

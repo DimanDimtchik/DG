@@ -27,7 +27,7 @@
 |----|---------|-----------|--------|
 | **KA0** | Entscheidung: **Cline** (nicht Roo; Roo optional später) · Doc-Haken hier | 🟢 0,5 h | [x] 2026-11-11 |
 | **KA1** | Plugin + Tunnel + Base URL + Modell + Smoke „Hallo“ — Kind-IDs **KA1a–d** (eigene Chats) | 🔴 0,5–1 Tag | [~] parallel |
-| **KA2** | Websuche **SearXNG** (SKB2b) — Kind-IDs **KA2a–d** · kein Brave/Tavily | 🔴 0,5–1 Tag | [~] KA2a+KA2d ✅ |
+| **KA2** | Websuche **SearXNG** (SKB2b) — Kind-IDs **KA2a–d** · kein Brave/Tavily | 🟢 | [x] KA2a–d ✅ 2026-12-04 |
 | **KA3** | Repo-Smoke im DG-Clone: kleine Doc-Datei anlegen lassen (ohne Auto) | 🔴 0,5 Tag | [ ] |
 | **KA4** | Laptop gleiche Config · Firewall/URL ok · Kurztest | 🔴 0,5 Tag | [ ] |
 | **KA5** | Absicherung 11434 planen/umsetzen (nach Alltag) — siehe `TODOS.md` Ops-Merkposten | 🔴 1–2 Tage | [ ] später |
@@ -36,7 +36,7 @@
 **Reihenfolge:** KA0 → KA1a–d → KA2a–d → KA3 → KA4 · KA5 nach stabil · KA6 Abschluss.
 
 **Chat-Prompt:**  
-`Nur Mini-ID KA2b laut docs/KI-AGENT-WEG-A-PLAN.md. Kein Weg B. Kein CRM-Cutover.`
+`Nur Mini-ID KA3 laut docs/KI-AGENT-WEG-A-PLAN.md. Kein Weg B. Kein CRM-Cutover.`
 
 **Nicht im Agent-Chat:** Weg B / Kichel · CRM-Cutover · Brave/Tavily-Keys · Secrets/IPs committen.
 
@@ -49,8 +49,8 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | **KA2a** | Doc-Korrektur: SearXNG statt Brave/Tavily (Fremdsoftware-Regel) | 🟢 | [x] 2026-12-04 |
-| **KA2b** | SSH-Tunnel PC → GEX `8080` · Smoke UI `http://127.0.0.1:8080/` | 🔴 | [ ] |
-| **KA2c** | Cline/Agent: Suche auf SearXNG `127.0.0.1:8080` (kein API-Key) | 🔴 Mensch | [ ] |
+| **KA2b** | SSH-Tunnel PC → GEX `8080` · Smoke UI `http://127.0.0.1:8080/` | 🟢 | [x] 2026-12-04 · § KA2b unten |
+| **KA2c** | Cline/Agent: Suche auf SearXNG `127.0.0.1:8080` (kein API-Key) | 🟢 | [x] 2026-12-04 · § KA2c unten |
 | **KA2d** | Smoke: „Suche X, 5 Bulletpoints“ über SearXNG JSON | 🟢 | [x] 2026-12-04 · § KA2d unten |
 
 **Prompt KA2b:**  
@@ -70,9 +70,68 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 
 Details SKB2b: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) · Tunnel-Hinweis: [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md).
 
+### KA2b — Tunnel `:8080` + UI-Smoke (✅ 2026-12-04)
+
+**Scope:** nur Tunnel + UI. Kein Cline (**KA2c**). Kein 5-Bullet-Test (**KA2d** schon erledigt). Kein Weg B. Kein CRM-Cutover.
+
+| Schritt | Soll |
+|---------|------|
+| 1 | SSH `-N -L 8080:127.0.0.1:8080` zum GEX (optional parallel `-L 11434:…` für Ollama) |
+| 2 | Fenster offen lassen |
+| 3 | Browser/curl: `http://127.0.0.1:8080/` |
+
+| Check | Ergebnis |
+|-------|----------|
+| UI | HTTP **200** · Titel **SearXNG** · Suchformular da |
+| JSON (Stichprobe) | `GET /search?q=…&format=json` HTTP **200** |
+| Außen `:8080` | zu (Timeout) |
+
+PC-Alltag: PowerShell laut [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md) § SearXNG vom PC.
+
+### KA2c — Cline/Agent → SearXNG (✅ 2026-12-04)
+
+**Scope:** Suche ohne Brave/Tavily/API-Key. Voraussetzung: Tunnel **KA2b**. Kein Weg B. Kein CRM-Cutover.
+
+**Weg:** MCP-Server **`mcp-searxng`** (OSS, kein Search-API-Key) → lokale Instanz über Tunnel.
+
+#### Cline MCP (IDE)
+
+1. Cline → **MCP Servers** → **Configure** → **Configure MCP Servers**
+2. Eintrag unter `mcpServers` (Node.js ≥ 22, `npx` im PATH):
+
+```json
+{
+  "mcpServers": {
+    "searxng": {
+      "command": "npx",
+      "args": ["-y", "mcp-searxng"],
+      "env": {
+        "SEARXNG_URL": "http://127.0.0.1:8080"
+      },
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
+```
+
+3. Speichern · MCP neu laden · Tool **`searxng_web_search`** sichtbar  
+4. **Nicht** Brave Search / Tavily in Cline aktivieren
+
+#### Nachweis Settings-Pfad (Cloud-Agent)
+
+| Check | Ergebnis |
+|-------|----------|
+| Paket | `mcp-searxng` npm **2.12.0** (ohne API-Key) |
+| `SEARXNG_URL` | `http://127.0.0.1:8080` |
+| JSON ohne Auth | `format=json` → Treffer (**40** bei Stichprobe) |
+| Fremd-Keys | keine |
+
+PC: nach MCP-Eintrag eine Suchanfrage in Cline (Abnahme-Inhalt schon **KA2d**).
+
 ### KA2d — Smoke 5 Bulletpoints (✅ 2026-12-04)
 
-**Scope:** nur SearXNG-Suche → 5 Bulletpoints. Kein Cline-Wiring (**KA2c**). Kein Weg B. Kein CRM-Cutover. Kein Brave/Tavily.
+**Scope:** nur SearXNG-Suche → 5 Bulletpoints. Cline-Wiring = **KA2c**. Kein Weg B. Kein CRM-Cutover. Kein Brave/Tavily.
 
 | Check | Ergebnis |
 |-------|----------|
@@ -90,7 +149,7 @@ Details SKB2b: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) · Tunnel-Hi
 4. **Vorsteuerabzugsberechtigt** — Unternehmer i. S. d. § 2 UStG, ordnungsgemäße Rechnung — https://onlinebilanz.de/vorsteuerabzugsberechtigt-wer-darf-vorsteuer-ziehen/  
 5. **Vorsteuerabzug (Kurs)** — Rechnung als Ausübungsvoraussetzung, Zeitpunkt — https://www.steuerkurse.de/umsatzsteuer-ust/vorsteuerabzug.html  
 
-**Offen danach:** **KA2b** formal am PC dokumentieren/abhaken falls noch nicht · **KA2c** Cline-Anbindung.
+**KA2 geschlossen:** KA2a–d ✅. Weiter: **KA3** (Repo-Smoke).
 
 ---
 
