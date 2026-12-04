@@ -139,7 +139,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| PB4a | DB-Dump + `storage/` Sync Produktiv → GEX45 | 🔴 | [ ] |
+| PB4a | DB-Dump + `storage/` Sync Produktiv → GEX45 | 🔴 | [~] 2026-12-04 · **`ganz-om.de` ✅** (Dump 2,3 MB · storage 183 MB ohne backups · Import `dg_ganz_om` 182 Tabellen · Smoke `https://crm-gex.ganz-soft.de/login` 200) · weitere Hosts nur mit Freigabe |
 | PB4b | DNS Cutover · 48 h Monitoring | 🔴 | [ ] |
 | PB4c | All-Inkl read-only / Abschaltplan | 🔴 | [ ] |
 
@@ -160,7 +160,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 
 **Hinweis Ops:** Hetzner-Support für Finnland HEL1 nur **Englisch**.
 
-**PB3 ✅.** **Nächste Freigabe:** Shared-Core **SC2** · oder ausdrückliche **PB4a**-Freigabe (erster Host) · kein stiller Cutover.
+**PB3 ✅.** **PB4a `ganz-om.de` ✅** (Daten auf GEX, DNS noch All-Inkl). **Nächste Freigabe:** **PB4b** A-Record `ganz-om.de` → GEX · oder PB4a für nächsten Host · kein Massen-DNS.
 
 ---
 

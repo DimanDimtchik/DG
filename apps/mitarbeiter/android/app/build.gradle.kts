@@ -5,8 +5,9 @@ plugins {
 }
 
 android {
-    namespace = "de.dgcrm.mitarbeiter"
-    compileSdk = flutter.compileSdkVersion
+    namespace = "de.ganzsoft.dgmitarbeiter"
+    // file_picker / flutter_plugin_android_lifecycle verlangen API 36+
+    compileSdk = maxOf(36, flutter.compileSdkVersion)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -15,8 +16,8 @@ android {
     }
 
     defaultConfig {
-        // Produktneutrale ID (kein com.example.*, kein Kundenfirma-Package).
-        applicationId = "de.dgcrm.mitarbeiter"
+        // Produktneutrale ID (MA5a) — kein Placeholder-Package, kein Kundenfirma-Package.
+        applicationId = "de.ganzsoft.dgmitarbeiter"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

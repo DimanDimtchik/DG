@@ -8,7 +8,7 @@ Hier die gebauten Flutter-APKs ablegen (Dateinamen fest):
 | `dg-mitarbeiter.apk` | Mitarbeiter-App |
 | `dg-control.apk` | DG Control Admin (GEX / Server-Monitoring) |
 
-Öffentliche Seiten: `/apps` (Kalender/Mitarbeiter) · `/dg-controll` (DG Control).
+Öffentliche Seiten: `/app-download` (Kalender/Mitarbeiter) · `/dg-controll` (DG Control).
 
 Build-Beispiel:
 

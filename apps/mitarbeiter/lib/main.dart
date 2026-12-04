@@ -10,7 +10,8 @@ import 'bootstrap_page.dart';
 String maApiUserMessage(Object? source, {String fallback = 'Fehler'}) =>
     apiUserMessage(source, fallback: fallback);
 
-bool maApiIsOk(Object? source) => apiIsOk(source);
+bool maApiIsOk(Object? source) =>
+    source is Map<String, dynamic> && apiIsOk(source);
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

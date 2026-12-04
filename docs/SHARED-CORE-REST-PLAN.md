@@ -523,7 +523,7 @@ instances/<fqdn>/public/index.php     ← Vorlage: deploy/shared-core/public-ind
 ## Empfohlene Reihenfolge
 
 1. **Erledigt:** SC0–**SC5** ✅ · **SC6** ✅ · **SC7a** ✅  
-2. **Als Nächstes:** **PB4** DNS-Cutover (eine Domain, Freigabe) · Daten/License/Storage von All-Inkl  
+2. **Als Nächstes:** **PB4b** DNS `ganz-om.de` (Freigabe) · **PB4a** Daten für weitere Hosts · Staging `/mnt/data/backup-staging/pb4a-ganz-om/` nach Cutover löschen  
 3. **SC7b** Full-Tree auf GEX45 entfernen (Freigabe) · **SC7c** Closeout  
 
 **Mit Freigabe Cutover (eine Domain):**  

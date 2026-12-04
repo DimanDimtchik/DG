@@ -114,8 +114,9 @@ foreach (['kalender', 'mitarbeiter'] as $name) {
         if (preg_match('/\.(png|jpg|ico|lock)$/i', $path)) {
             continue;
         }
-        // build/ und .dart_tool ignorieren
-        if (str_contains($path, '/build/') || str_contains($path, '/.dart_tool/')) {
+        // build/ und .dart_tool ignorieren (auch Windows-Backslash)
+        $norm = str_replace('\\', '/', $path);
+        if (str_contains($norm, '/build/') || str_contains($norm, '/.dart_tool/')) {
             continue;
         }
         $content = (string) @file_get_contents($path);
