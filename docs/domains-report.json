@@ -206,12 +206,12 @@
         {
             "domain": "kasse.ganz-soft.de",
             "folder": "kasse.ganz-soft.de",
-            "path": "/www/htdocs/w0217246/kasse.ganz-soft.de",
+            "path": "/var/www/kasse.ganz-soft.de (GEX45); All-Inkl DocumentRoot fehlt",
             "url": "https://kasse.ganz-soft.de",
             "stack": "WordPress",
             "crm": false,
             "version": "",
-            "purpose": "WordPress Kasse/POS (Alt oder Vorbereitung)",
+            "purpose": "WordPress Laden-Kasse auf GEX45 (DB+LE+503; Plugin/Theme-Restore offen)",
             "users": {
                 "mode": "none",
                 "count": 0,

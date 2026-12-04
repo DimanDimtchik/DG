@@ -1,6 +1,6 @@
 # Server / Domains / Verwendung
 
-> Stand: **2026-11-01** (Rollen korrigiert)  
+> Stand: **2026-12-04** (Kasse-GEX-Cutover; Rollen unverändert)  
 > Druck-PDF: [`Server-Domains-Ueberblick.pdf`](Server-Domains-Ueberblick.pdf) · HTML: [`Server-Domains-Ueberblick.html`](Server-Domains-Ueberblick.html) · CSV: [`server-domain-databases.csv`](server-domain-databases.csv)
 
 **Accounts:** Ganz Soft / ganz-om → All-Inkl **`w0217246`** · IQ Strom → All-Inkl **`w01f1176`**  
@@ -34,7 +34,7 @@ Instanzen: **gleicher Code** · **eigene DB** · **eigene Instanz-Dateien** (`co
 | **office.iqstrom.com** | w01f1176 | office.iqstrom.com | CRM Kunde **IQ Strom** | Neu: komplette Einrichtung + Test mit **echten Daten** ab 2026-11-01 |
 | **cloud.ganz-om.de** | w0217246 | d046bc58 | Nextcloud | Datei-Cloud |
 | **shop.ganz-soft.de** | w0217246 | d0472653 | Shop | SaaS-Shop (`shop/`), nicht im CRM-Sync |
-| **kasse.ganz-soft.de** | w0217246 | d0472650 | Kasse | Kassensystem |
+| **kasse.ganz-soft.de** | w0217246 → **GEX45** (Cutover 2026-12-04) | All-Inkl alt `d0472650` · GEX `kasse_ganz_soft` | Kasse (WordPress Laden-Kasse) | A→GEX · LE bis 2027-03-04 · öffentlich 503 Wartung · DB importiert · WP-Dateien/Plugin fehlen auf Quelle · Cutover: [`KASSE-GEX-CUTOVER.md`](KASSE-GEX-CUTOVER.md) |
 | **license-server.ganz-soft.de** | w0217246 | d048ba6c | Lizenzserver | LicenseGuard + KDV |
 | **wg.ganz-soft.de** | w0217246 | — | WG-Tool | Experiment |
 

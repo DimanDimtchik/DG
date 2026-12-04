@@ -7,6 +7,6 @@ kontur-cosmetics.de;w0217246;d047f810;CRM Kunde;Kundeninstanz Kontur Cosmetics;o
 office.iqstrom.com;w01f1176;office.iqstrom.com;CRM Kunde IQ Strom;Neue Installation echte Daten ab 2026-11-01;neu
 cloud.ganz-om.de;w0217246;d046bc58;Nextcloud;Datei-Cloud;ok
 shop.ganz-soft.de;w0217246;d0472653;Shop;SaaS-Shop nicht im CRM-Sync;ok
-kasse.ganz-soft.de;w0217246;d0472650;Kasse;Kassensystem;ok
+kasse.ganz-soft.de;w0217246→GEX45;d0472650→kasse_ganz_soft;Kasse WordPress Laden-Kasse;GEX LE+503 Wartung DB importiert WP-Dateien fehlen;cutover-2026-12-04
 license-server.ganz-soft.de;w0217246;d048ba6c;Lizenzserver;LicenseGuard und KDV;ok
 wg.ganz-soft.de;w0217246;;WG-Tool;Experiment;ok

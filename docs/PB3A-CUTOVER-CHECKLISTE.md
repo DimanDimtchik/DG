@@ -30,7 +30,8 @@ Staffelung = weniger Blast-Radius. **Ein** Host pro Freigabe-Fenster, wenn unsic
 
 **Kein Host:** `www.ganz-om.de` — **existiert nicht** als CRM-/Produktseite. Kein Cutover-Ziel, kein LE, kein `home_url`. (Alte KAS-CNAME-Reste oder nginx-`server_name`-Beispiele sind Restmüll / Fantasie, keine echte Instanz.)
 
-**Außerhalb CRM-Cutover-Fenster (eigene Entscheidung):** `shop.ganz-soft.de`, `cloud.ganz-om.de`, `kasse.*`, `license-server.*`, Nextcloud.
+**Außerhalb CRM-Cutover-Fenster (eigene Entscheidung):** `shop.ganz-soft.de`, `cloud.ganz-om.de`, `kasse.*`, `license-server.*`, Nextcloud.  
+**Kasse 2026-12-04:** `kasse.ganz-soft.de` Basis auf GEX (DB+LE+503) — [`KASSE-GEX-CUTOVER.md`](KASSE-GEX-CUTOVER.md); WP-Dateien-Restore separat.
 
 **Bereits GEX (stehen lassen):** `llm.ganz-soft.de`, `crm-gex.ganz-soft.de` — nicht löschen; Apex/`*`-CNAME All-Inkl nur für nicht umgezogene Namen.
 
