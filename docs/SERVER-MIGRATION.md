@@ -134,7 +134,8 @@ Tokenarme Mini-IDs: [`PHASE-B-REST-PLAN.md`](./PHASE-B-REST-PLAN.md) · Details 
 |--------|-------|------|
 | dg.ganz-soft.de / CRM-Kern | All-Inkl | Hetzner GEX45 |
 | Dev / Kunden-Instanzen | All-Inkl | gleicher Server oder gestaffelt |
-| shop.ganz-soft.de | All-Inkl | gleicher Server oder separat |
+| shop.ganz-soft.de | All-Inkl / GEX (siehe Shop-Cutover) | GEX45 |
+| license-server.ganz-soft.de | All-Inkl → **GEX ✅ 2026-12-04** | GEX45 · [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md) |
 
 **Cutover-Checkliste (PB3a ✅):** [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md) — Domains/TTL/Dump/Rollback; Ausführung erst **PB4**.
 

@@ -35,7 +35,7 @@ Instanzen: **gleicher Code** · **eigene DB** · **eigene Instanz-Dateien** (`co
 | **cloud.ganz-om.de** | w0217246 | d046bc58 | Nextcloud | Datei-Cloud |
 | **shop.ganz-soft.de** | w0217246 | d0472653 | Shop | SaaS-Shop (`shop/`), nicht im CRM-Sync |
 | **kasse.ganz-soft.de** | w0217246 | d0472650 | Kasse | Kassensystem |
-| **license-server.ganz-soft.de** | w0217246 | d048ba6c | Lizenzserver | LicenseGuard + KDV |
+| **license-server.ganz-soft.de** | **GEX45** (Alt: w0217246) | **`license_ganz_soft`** (Alt: `d048ba6c`) | Lizenzserver | LicenseGuard + KDV · Cutover [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md) ✅ 2026-12-04 |
 | **wg.ganz-soft.de** | w0217246 | — | WG-Tool | Experiment |
 
 ---
