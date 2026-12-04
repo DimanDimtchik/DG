@@ -367,13 +367,21 @@ final class VoucherRepository
             $supplierName = 'Import (offen)';
         }
 
+        $grossAmount = array_key_exists('gross_amount', $data) ? round((float) $data['gross_amount'], 2) : 0.0;
+        $netAmount = array_key_exists('net_amount', $data) ? round((float) $data['net_amount'], 2) : 0.0;
+        $taxAmount = array_key_exists('tax_amount', $data) ? round((float) $data['tax_amount'], 2) : 0.0;
+        $taxRate = array_key_exists('tax_rate', $data) && $data['tax_rate'] !== null && $data['tax_rate'] !== ''
+            ? VoucherTaxKeys::sanitizeTaxRate((int) $data['tax_rate'])
+            : 19;
+        $accountNumber = mb_substr(trim((string) ($data['account_number'] ?? '')), 0, 32);
+
         $stmt = Database::pdo()->prepare(
             'INSERT INTO dg_vouchers (
                 voucher_type, document_kind, document_status, is_draft, voucher_date, contact_id, supplier_name, invoice_number, description,
                 gross_amount, net_amount, tax_amount, tax_rate, tax_key, account_number, payment_status, notes, created_by
             ) VALUES (
                 :voucher_type, :document_kind, :document_status, 1, :voucher_date, NULL, :supplier_name, :invoice_number, :description,
-                0, 0, 0, 19, \'\', \'\', :payment_status, :notes, :created_by
+                :gross_amount, :net_amount, :tax_amount, :tax_rate, \'\', :account_number, :payment_status, :notes, :created_by
             )'
         );
         $stmt->execute([
@@ -384,12 +392,58 @@ final class VoucherRepository
             'supplier_name' => mb_substr($supplierName, 0, 191),
             'invoice_number' => mb_substr(trim((string) ($data['invoice_number'] ?? '')), 0, 100),
             'description' => mb_substr(trim((string) ($data['description'] ?? '')), 0, 500),
+            'gross_amount' => $grossAmount,
+            'net_amount' => $netAmount,
+            'tax_amount' => $taxAmount,
+            'tax_rate' => $taxRate,
+            'account_number' => $accountNumber,
             'payment_status' => 'open',
             'notes' => trim((string) ($data['notes'] ?? '')),
             'created_by' => $userId !== null && $userId > 0 ? $userId : null,
         ]);
 
         return (int) Database::pdo()->lastInsertId();
+    }
+
+    /**
+     * Vorhandener Beleg mit gleicher Rechnungsnummer + Richtung (Duplikat-Hinweis Import).
+     *
+     * @return array{id: int, is_draft: int, invoice_number: string, voucher_type: string}|null
+     */
+    public static function findByInvoiceNumberAndType(string $invoiceNumber, string $voucherType): ?array
+    {
+        $invoiceNumber = trim($invoiceNumber);
+        if ($invoiceNumber === '' || !Database::isConfigured()) {
+            return null;
+        }
+
+        MigrationRunner::runPending();
+        $voucherType = self::sanitizeVoucherType($voucherType);
+
+        $stmt = Database::pdo()->prepare(
+            'SELECT id, is_draft, invoice_number, voucher_type
+             FROM dg_vouchers
+             WHERE invoice_number = :invoice_number
+               AND voucher_type = :voucher_type
+               AND voided_at IS NULL
+             ORDER BY id ASC
+             LIMIT 1'
+        );
+        $stmt->execute([
+            'invoice_number' => mb_substr($invoiceNumber, 0, 100),
+            'voucher_type' => $voucherType,
+        ]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($row)) {
+            return null;
+        }
+
+        return [
+            'id' => (int) ($row['id'] ?? 0),
+            'is_draft' => (int) ($row['is_draft'] ?? 0),
+            'invoice_number' => (string) ($row['invoice_number'] ?? ''),
+            'voucher_type' => (string) ($row['voucher_type'] ?? ''),
+        ];
     }
 
     /**

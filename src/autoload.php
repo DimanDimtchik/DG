@@ -273,6 +273,8 @@ spl_autoload_register(static function (string $class): void {
         'VoucherImportReviewService' => '/src/Accounting/VoucherImportReviewService.php',
         'VoucherAccountTaxSuggestService' => '/src/Accounting/VoucherAccountTaxSuggestService.php',
         'VoucherContactMatchService' => '/src/Accounting/VoucherContactMatchService.php',
+        'VoucherOposCsvParser' => '/src/Accounting/VoucherOposCsvParser.php',
+        'VoucherOposCsvImportService' => '/src/Accounting/VoucherOposCsvImportService.php',
 
         'VoucherIncomePositions' => '/src/Accounting/VoucherIncomePositions.php',
         'GiftVoucherRepository' => '/src/Accounting/GiftVoucherRepository.php',
@@ -324,6 +326,7 @@ spl_autoload_register(static function (string $class): void {
         'EuerReportService' => '/src/Accounting/EuerReportService.php',
         'DatevExportSettings' => '/src/Accounting/DatevExportSettings.php',
         'DatevExtfExporter' => '/src/Accounting/DatevExtfExporter.php',
+        'DatevExtfBookingParser' => '/src/Accounting/DatevExtfBookingParser.php',
         'PersonAccountService' => '/src/Accounting/PersonAccountService.php',
         'OpenItemsRepository' => '/src/Accounting/OpenItemsRepository.php',
         'CashJournalRepository' => '/src/Accounting/CashJournalRepository.php',

@@ -89,8 +89,8 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 | **BI5** | Kontakt-Match-Vorschlag (ohne Auto-Anlage) | [x] BI5a–c ✅ 2026-12-02 | 🟡🔴 |
 | **BI6** | Konto-/Steuer-Hinweis (nur Vorschlag, SKR-Instanz) | [x] BI6a–b ✅ 2026-12-02 | 🟡 |
 | **BI7** | Install-Pfad an CRM-Kern anbinden + Hinweistexte | [x] BI7a–b ✅ 2026-12-02 | 🟡🟢 |
-| **BI8** | Gate: strukturierter CSV/Excel-Belegimport (Lexoffice/sevDesk) | [~] BI8a ✅ | 🟢 → später 🟡 |
-| **BI9** | Gate: DATEV EXTF Buchungsstapel | [~] BI9a ✅ | 🟢 → später 🔴 |
+| **BI8** | Gate: strukturierter CSV/Excel-Belegimport (Lexoffice/sevDesk) | [~] BI8a ✅ · BI8b ✅ | 🟢 → später 🟡 |
+| **BI9** | Gate: DATEV EXTF Buchungsstapel | [~] BI9a ✅ · BI9b ✅ | 🟢 → später 🔴 |
 | **BI10** | Selftest-Suite + Dev-Smoke-Notiz + Haken Docs | [x] BI10a–c ✅ 2026-12-02 | 🟢🟡🔴 |
 
 **Reihenfolge:** BI0 ✅ → BI1 ✅ → **BI2** → BI3 → BI4 → BI5 → BI6 → BI7 → BI10.  
@@ -546,14 +546,99 @@ Nur Spezifikation — Code/API/UI = **BI6b**. Kein Konto anlegen, keine Hauptbuc
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | BI8a | Spec-only: Spalten, Mapping, nur offene Posten vs. Archiv — Verweis [`LEXOFFICE-DG-MIGRATION.md`](LEXOFFICE-DG-MIGRATION.md) §4 | 🟢 | [x] 2026-12-02 |
-| BI8b | Parser + Alias-Map + Offen-Filter → Zeilenmodell (kein Write) | 🟡 | gesperrt |
-| BI8c | Preview → Beleg-**Entwürfe** (Review BI3); Kontakt nur via BI5-Vorschlag | 🟡 | gesperrt |
-| BI8d | Synthetische Fixture-CSV + Selftest | 🟡 | gesperrt |
-| BI8e | Dev-Smoke mit **lokaler** Export-Datei (Mensch; keine Produktiv-CSV in Git) | 🔴 | gesperrt |
+| BI8b | Parser + Alias-Map + Offen-Filter → Zeilenmodell (kein Write) | 🟡 | [x] 2026-12-04 |
+| BI8c | Preview → Beleg-**Entwürfe** (Review BI3); Kontakt nur via BI5-Vorschlag | 🟡 | [x] 2026-12-04 |
+| BI8d | Synthetische Fixture-CSV + Selftest | 🟡 | [x] 2026-12-04 |
+| BI8e | Dev-Smoke mit **lokaler** Export-Datei (Mensch; keine Produktiv-CSV in Git) | 🔴 | [x] 2026-12-04 |
 
 **Prompt BI8a:** `Nur Mini-ID BI8a laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Spec Spalten/Mapping/OPOS. Kein Parser-Code.`
 
-**Implementierung (BI8b+)** erst nach ausdrücklichem Chat-Befehl „BI8b“ (o. Ä.) — nicht parallel zu Spec.
+#### BI8e — Dev-Smoke ✅ 2026-12-04
+
+| Artefakt | Rolle |
+|----------|--------|
+| `bin/voucher-opos-csv-bi8e-smoke.php` | Preview-Smoke (Fixtures/`--file`) · optional `--live` Entwürfe+Review+Cleanup |
+| Checkliste unten | UI-Mensch auf Dev |
+
+**Aufruf:**
+
+```bash
+php bin/voucher-opos-csv-bi8e-smoke.php
+php bin/voucher-opos-csv-bi8e-smoke.php --file=/pfad/lokaler-export.csv
+php bin/voucher-opos-csv-bi8e-smoke.php --live          # Dev-DB
+php bin/voucher-opos-csv-bi8e-smoke.php --cleanup
+```
+
+##### UI-Checkliste (Mensch, Dev)
+
+1. Belege → Panel **Offene Posten aus CSV**
+2. Fixture `opos-lexoffice-offen.csv` (oder lokaler OPOS-Export) hochladen → Vorschau
+3. Optional ohne Status: Checkbox **Alle Zeilen als offen behandeln** → erneut Vorschau
+4. Entwürfe anlegen → Review-Liste: Quelle „CSV-Import“, Datei-Lücke, kein stilles Buchen/Kontakt
+5. Entwürfe manuell prüfen oder Smoke-Cleanup; **keine** Produktiv-CSV ins Git
+
+##### Abnahme BI8e
+
+| Prüfung | Ergebnis |
+|---------|----------|
+| Offline-Preview Smoke PASS | ✅ `php bin/voucher-opos-csv-bi8e-smoke.php` |
+| `--file=` Pfad akzeptiert | ✅ |
+| Kein Produktiv-CSV in Git | ✅ |
+| Live optional auf Dev (`--live`) | dokumentiert |
+| UI-Checkliste dokumentiert | ✅ |
+
+**Nicht:** DATEV EXTF (BI9).
+
+#### BI8d — Fixture-CSV + Selftest ✅ 2026-12-04
+
+| Artefakt | Rolle |
+|----------|--------|
+| `docs/testdata/import-fixtures/belege/opos-lexoffice-offen.csv` | DE `;` Lexoffice-Aliasse, Offen/Skip/Lücken |
+| `docs/testdata/import-fixtures/belege/opos-sevdesk-offen.csv` | EN `,` sevDesk-Aliasse, EN-Beträge |
+| `docs/testdata/import-fixtures/belege/opos-ohne-status.csv` | Status fehlt → `treat_all_as_open` |
+| `bin/voucher-opos-csv-bi8d-selftest.php` | Parser+Preview gegen Fixtures (kein DB-Write) |
+
+##### Abnahme BI8d
+
+| Prüfung | Ergebnis |
+|---------|----------|
+| Selftest PASS | ✅ `php bin/voucher-opos-csv-bi8d-selftest.php` |
+| Fixtures anonym unter `import-fixtures/belege/` | ✅ |
+| Zähler Lexoffice 4 Kandidaten / sevDesk 2 / ohne Status treat 2 | ✅ |
+| Kein Produktiv-CSV · kein DB-Write im Selftest | ✅ |
+
+**Nicht:** Live-Export-Smoke war BI8e (✅) · DATEV (BI9).
+
+#### BI8c — Preview + Entwurf-Write ✅ 2026-12-04
+
+| Artefakt | Rolle |
+|----------|--------|
+| `src/Accounting/VoucherOposCsvImportService.php` | Preview-Enrichment (BI5-Match, SKR-Konto, Duplikat), Staging, `createDraft` |
+| `views/partials/belege-opos-csv-import.php` | Upload + `treat_all_as_open` + Vorschau-Tabelle + Übernahme |
+| `bin/voucher-opos-csv-bi8c-selftest.php` | Selftest ohne DB-Write |
+
+**Festlegungen:**
+
+| Thema | Umsetzung |
+|-------|-----------|
+| Kontakt | nur Vorschlag in Preview/Notes — **kein** `contact_id`-Write |
+| Duplikat `invoice_number`+Richtung | Zeile nicht anlegen, Hinweis in Preview |
+| Konto aus CSV | nur wenn im Instanz-SKR vorhanden |
+| Status fehlt | Datei ablehnen; Checkbox „Alle Zeilen als offen behandeln“ |
+| Review | Notes `CSV Lexoffice/sevDesk` → BI3-Liste (Quelle „CSV-Import“) |
+| Buchung / Auto-Kontakt | **nie** |
+
+##### Abnahme BI8c
+
+| Prüfung | Ergebnis |
+|---------|----------|
+| Selftest PASS | ✅ `php bin/voucher-opos-csv-bi8c-selftest.php` |
+| Preview + treat_all_as_open | ✅ |
+| Draft-Payload Beträge/Notes, kein contact_id | ✅ |
+| UI Katalog-Form (`.dg-form` / `.dg-table`) | ✅ Guard grün |
+| Kein Auto-Buch / kein Auto-Kontakt | ✅ |
+
+**Nicht:** Fixture-CSV im Repo war BI8d (✅) · Live-Export-Smoke (BI8e) · DATEV (BI9).
 
 #### BI8a — Spec (verbindlich für BI8b–e) ✅ 2026-12-02
 
@@ -674,6 +759,36 @@ Fehlt jede Status-Spalte: **nicht** raten — ganze Datei nur nach ausdrücklich
 
 **Nicht:** Parser (BI8b), Preview/Write (BI8c), Fixture-CSV (BI8d), Live-Export-Smoke (BI8e), DATEV EXTF (BI9).
 
+#### BI8b — Parser + Zeilenmodell (kein Write) ✅ 2026-12-04
+
+| Artefakt | Rolle |
+|----------|--------|
+| `src/Accounting/VoucherOposCsvParser.php` | Alias-Map, DE/EN-Beträge, Offen-Filter, Richtung, Zeilenmodell |
+| `bin/voucher-opos-csv-bi8b-selftest.php` | Selftest ohne DB/Write (Temp-CSV) |
+
+**Festlegungen laut Spec:**
+
+| Thema | Umsetzung |
+|-------|-----------|
+| Teilbezahlt | Zeile **skip** + `skip_reason` „Teilzahlung — manuell“ (kein Restbetrag-Split) |
+| Status-Spalte fehlt | Datei ablehnen; optional `treat_all_as_open` erst für UI BI8c |
+| Währung ≠ EUR | Zeile skip |
+| Belegart unklar | Zeile skip „Belegart prüfen“ |
+| Lücken (Nr./Datum/Kontakt/Brutto) | Kandidat bleibt, `gaps[]` gesetzt |
+| Write | **kein** `createDraft` / kein INSERT |
+
+##### Abnahme BI8b
+
+| Prüfung | Ergebnis |
+|---------|----------|
+| Selftest PASS | ✅ `php bin/voucher-opos-csv-bi8b-selftest.php` |
+| Alias-Map + Offen/Teil/Storno/Draft | ✅ |
+| Beträge DE + EN | ✅ |
+| Kein DB-Write | ✅ |
+| Autoload | ✅ |
+
+**Nicht:** Preview/Entwurf-Write (BI8c), Fixture-CSV im Repo (BI8d), Live-Export-Smoke (BI8e), DATEV (BI9).
+
 ---
 
 ### BI9 — Gate: DATEV EXTF (später)
@@ -681,14 +796,14 @@ Fehlt jede Status-Spalte: **nicht** raten — ganze Datei nur nach ausdrücklich
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | BI9a | Spec-only: warum Assistent heute nein ([`IMPORT-FORMATE.md`](IMPORT-FORMATE.md)); eigener Buchungs-Import-Pfad | 🟢 | [x] 2026-12-02 |
-| BI9b | Parser: EXTF-Header + Zeilen → internes Buchungsmodell (nur lesen/Preview) | 🔴 | gesperrt |
+| BI9b | Parser: EXTF-Header + Zeilen → internes Buchungsmodell (nur lesen/Preview) | 🔴 | [x] 2026-12-04 |
 | BI9c | UI Preview + Abgleich Berater/Mandant/SKR; keine stillen Writes | 🟡 | gesperrt |
 | BI9d | Übernahme nur nach Bestätigung → manueller Buchungs-/Import-Pfad (kein Auto-Journal) | 🔴 | gesperrt |
 | BI9e | Synthetische Fixture + Selftest; lokaler Smoke mit Arbeits-PC-Datei (Mensch) | 🔴 | gesperrt |
 
 **Prompt BI9a:** `Nur Mini-ID BI9a laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Spec warum kein Assistent + eigener Buchungs-Pfad. Kein Parser-Code.`
 
-**Implementierung (BI9b+)** erst nach ausdrücklichem Chat-Befehl „BI9b“ (o. Ä.).
+**Implementierung (BI9c+)** erst nach ausdrücklichem Chat-Befehl „BI9c“ (o. Ä.).
 
 #### BI9a — Spec (verbindlich für BI9b–e) ✅ 2026-12-02
 
@@ -791,6 +906,37 @@ Konkret für DG (GoBD / Steuerberater / Prüfer):
 | Kein Feature-Code in diesem Chat | ✅ |
 
 **Nicht:** Parser (BI9b), UI (BI9c), Journal-Write (BI9d), Fixture/Smoke (BI9e), BI8-Implementierung.
+
+#### BI9b — Parser EXTF → Buchungsmodell (kein Write) ✅ 2026-12-04
+
+| Artefakt | Rolle |
+|----------|--------|
+| `src/Accounting/DatevExtfBookingParser.php` | Meta EXTF/700/21, Spalten-Map, Zeilen, Summen Soll/Haben, Hash |
+| `bin/datev-extf-booking-bi9b-selftest.php` | Selftest ohne DB/Write (synthetischer Stapel) |
+
+**Festlegungen laut Spec:**
+
+| Thema | Umsetzung |
+|-------|-----------|
+| Header | `EXTF` + Kategorie Buchungsstapel — sonst ablehnen |
+| Berater/Mandant | optional vs. `DatevExportSettings`-Werte; Abweichung = Warnung, Datei lesbar |
+| Währung | nur EUR (Meta oder Zeile) |
+| 0-Betrag | skip |
+| SKR | optional `account_exists`-Callback → `account_exists`/`gaps` (UI = BI9c) |
+| BU-Schlüssel | gegen `VoucherTaxKeys` (oder Option); unbekannt = Hinweis, kein Auto-Mapping |
+| Write | **kein** Journal/INSERT/`createDraft` |
+| content_hash | SHA-256 für spätere Doppel-Import-Warnung (BI9c/d) |
+
+##### Abnahme BI9b
+
+| Prüfung | Ergebnis |
+|---------|----------|
+| Selftest PASS | ✅ `php bin/datev-extf-booking-bi9b-selftest.php` |
+| Spiegel `DatevExtfExporter`-Spalten | ✅ |
+| Kein Auto-Journal / kein Write | ✅ |
+| Autoload | ✅ |
+
+**Nicht:** UI Preview (BI9c), Journal-Übernahme (BI9d), Fixture im Repo / Live-Smoke (BI9e).
 
 ---
 

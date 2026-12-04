@@ -33,6 +33,7 @@ final class VoucherImportReviewService
         return [
             VoucherDraftImportService::SOURCE_CRM,
             VoucherDraftImportService::SOURCE_INSTALL,
+            VoucherOposCsvImportService::SOURCE,
         ];
     }
 
@@ -147,6 +148,7 @@ final class VoucherImportReviewService
         return match ($source) {
             VoucherDraftImportService::SOURCE_CRM => 'CRM-Import',
             VoucherDraftImportService::SOURCE_INSTALL => 'Installation',
+            VoucherOposCsvImportService::SOURCE => 'CSV-Import',
             default => $source !== '' ? 'Import' : 'Unbekannt',
         };
     }
@@ -316,6 +318,8 @@ WHERE v.is_draft = 1
     )
     OR v.notes LIKE ?
     OR v.notes LIKE ?
+    OR v.notes LIKE ?
+    OR v.description LIKE ?
     OR v.description LIKE ?
     OR v.description LIKE ?
   )
@@ -326,8 +330,10 @@ SQL;
         $params = array_merge($sources, [
             '%CRM-Import%',
             '%Installationsimport%',
+            '%CSV Lexoffice/sevDesk%',
             'Import aus CRM:%',
             'Import aus Installation:%',
+            'Import aus CSV:%',
         ]);
 
         $stmt = Database::pdo()->prepare($sql);
@@ -355,9 +361,14 @@ SQL;
             $reviewStatus = self::reviewStatusForRow($row);
             $source = (string) ($row['import_source'] ?? '');
             if ($source === '' || !in_array($source, $sources, true)) {
-                if (str_contains((string) ($row['notes'] ?? ''), 'Installationsimport')
-                    || str_starts_with((string) ($row['description'] ?? ''), 'Import aus Installation:')) {
+                $notes = (string) ($row['notes'] ?? '');
+                $description = (string) ($row['description'] ?? '');
+                if (str_contains($notes, 'Installationsimport')
+                    || str_starts_with($description, 'Import aus Installation:')) {
                     $source = VoucherDraftImportService::SOURCE_INSTALL;
+                } elseif (str_contains($notes, 'CSV Lexoffice/sevDesk')
+                    || str_starts_with($description, 'Import aus CSV:')) {
+                    $source = VoucherOposCsvImportService::SOURCE;
                 } else {
                     $source = VoucherDraftImportService::SOURCE_CRM;
                 }
@@ -530,8 +541,8 @@ SQL;
             'SELECT 1 FROM dg_vouchers
              WHERE id = :id
                AND (
-                 notes LIKE :n1 OR notes LIKE :n2
-                 OR description LIKE :d1 OR description LIKE :d2
+                 notes LIKE :n1 OR notes LIKE :n2 OR notes LIKE :n3
+                 OR description LIKE :d1 OR description LIKE :d2 OR description LIKE :d3
                )
              LIMIT 1'
         );
@@ -539,8 +550,10 @@ SQL;
             'id' => $voucherId,
             'n1' => '%CRM-Import%',
             'n2' => '%Installationsimport%',
+            'n3' => '%CSV Lexoffice/sevDesk%',
             'd1' => 'Import aus CRM:%',
             'd2' => 'Import aus Installation:%',
+            'd3' => 'Import aus CSV:%',
         ]);
 
         return $noteStmt->fetchColumn() !== false;

@@ -6148,6 +6148,124 @@ switch ($path) {
             exit;
         }
 
+        // POST: OPOS-CSV Vorschau (BI8c)
+        if (
+            $page === 'buchhaltung-belege'
+            && $_SERVER['REQUEST_METHOD'] === 'POST'
+            && isset($_POST['crm_opos_csv_preview'])
+            && MenuRegistry::canAccess($user, 'buchhaltung-belege')
+        ) {
+            $oposRedirect = '/app?page=buchhaltung-belege#dg-belege-opos-csv-import';
+            if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
+                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                header('Location: ' . $oposRedirect, true, 302);
+                exit;
+            }
+            if (!Database::isConfigured()) {
+                Flash::set('error', 'Datenbank nicht verbunden.');
+                header('Location: ' . $oposRedirect, true, 302);
+                exit;
+            }
+            $treatAll = !empty($_POST['treat_all_as_open']);
+            try {
+                $oposFile = $_FILES['opos_csv_file'] ?? null;
+                $hasUpload = is_array($oposFile)
+                    && (int) ($oposFile['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
+                if ($hasUpload) {
+                    $staged = VoucherOposCsvImportService::stageUploadedFile($oposFile);
+                    if (!$staged['ok'] || $staged['path'] === null) {
+                        Flash::set('error', (string) ($staged['error'] ?? 'Upload fehlgeschlagen.'));
+                        header('Location: ' . $oposRedirect, true, 302);
+                        exit;
+                    }
+                    $stagedPath = $staged['path'];
+                    $stagedName = (string) ($staged['filename'] ?? basename($stagedPath));
+                } else {
+                    $existing = VoucherOposCsvImportService::loadPending();
+                    if ($existing === null) {
+                        Flash::set('error', 'Keine Datei hochgeladen.');
+                        header('Location: ' . $oposRedirect, true, 302);
+                        exit;
+                    }
+                    $stagedPath = $existing['path'];
+                    $stagedName = $existing['filename'];
+                }
+                VoucherOposCsvImportService::storePending(
+                    $stagedPath,
+                    $stagedName,
+                    ['treat_all_as_open' => $treatAll]
+                );
+                $preview = VoucherOposCsvImportService::buildPreview($stagedPath, [
+                    'treat_all_as_open' => $treatAll,
+                ]);
+                if (!$preview['ok']) {
+                    Flash::set('error', (string) ($preview['error'] ?? 'Vorschau fehlgeschlagen.'));
+                    if (!empty($preview['needs_treat_all_as_open'])) {
+                        $oposRedirect = '/app?page=buchhaltung-belege&opos_treat=1#dg-belege-opos-csv-import';
+                    }
+                } else {
+                    Flash::set(
+                        'success',
+                        sprintf(
+                            'Vorschau: %d übernehmbar von %d Zeilen.',
+                            (int) ($preview['stats']['creatable'] ?? 0),
+                            (int) ($preview['stats']['total'] ?? 0)
+                        )
+                    );
+                    $oposRedirect = '/app?page=buchhaltung-belege&opos_preview=1#dg-belege-opos-csv-import';
+                }
+            } catch (Throwable $e) {
+                Flash::set('error', $e->getMessage());
+            }
+            header('Location: ' . $oposRedirect, true, 302);
+            exit;
+        }
+
+        // POST: OPOS-CSV Entwürfe anlegen (BI8c)
+        if (
+            $page === 'buchhaltung-belege'
+            && $_SERVER['REQUEST_METHOD'] === 'POST'
+            && isset($_POST['crm_opos_csv_commit'])
+            && MenuRegistry::canAccess($user, 'buchhaltung-belege')
+        ) {
+            $oposCommitRedirect = '/app?page=buchhaltung-belege#dg-belege-import-review';
+            if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
+                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                header('Location: /app?page=buchhaltung-belege', true, 302);
+                exit;
+            }
+            if (!Database::isConfigured()) {
+                Flash::set('error', 'Datenbank nicht verbunden.');
+                header('Location: /app?page=buchhaltung-belege', true, 302);
+                exit;
+            }
+            $pending = VoucherOposCsvImportService::loadPending();
+            if ($pending === null) {
+                Flash::set('error', 'Keine Vorschau-Datei mehr vorhanden — bitte erneut hochladen.');
+                header('Location: /app?page=buchhaltung-belege#dg-belege-opos-csv-import', true, 302);
+                exit;
+            }
+            try {
+                $result = VoucherOposCsvImportService::createDraftsFromFile(
+                    $pending['path'],
+                    $user->id,
+                    ['treat_all_as_open' => $pending['treat_all_as_open']]
+                );
+                VoucherOposCsvImportService::clearPending(true);
+                if ($result['imported'] > 0) {
+                    Flash::set('success', $result['message']);
+                    $oposCommitRedirect = '/app?page=buchhaltung-belege&section=action&status=drafts#dg-belege-import-review';
+                } else {
+                    Flash::set('error', $result['message']);
+                    $oposCommitRedirect = '/app?page=buchhaltung-belege#dg-belege-opos-csv-import';
+                }
+            } catch (Throwable $e) {
+                Flash::set('error', $e->getMessage());
+            }
+            header('Location: ' . $oposCommitRedirect, true, 302);
+            exit;
+        }
+
         // POST: Import-Review — geprüft / ausblenden / wieder anzeigen (ohne Buchung)
         if (
             $page === 'buchhaltung-belege'
@@ -9137,6 +9255,44 @@ switch ($path) {
                     'gap' => (string) ($_GET[VoucherImportReviewService::FILTER_PARAM] ?? VoucherImportReviewService::GAP_ANY),
                     'status' => (string) ($_GET[VoucherImportReviewService::STATUS_PARAM] ?? VoucherImportReviewService::STATUS_OPEN),
                 ]);
+            $oposCsvPreview = null;
+            $oposCsvNeedsTreatAll = (string) ($_GET['opos_treat'] ?? '') === '1';
+            $oposCsvHasPending = false;
+            $oposPendingForUi = null;
+            if ($belegeFocus !== VoucherBelegeBoard::FOCUS_DIENSTLEISTUNGEN) {
+                $oposPendingForUi = VoucherOposCsvImportService::loadPending();
+                $oposCsvHasPending = $oposPendingForUi !== null;
+            }
+            if (
+                $belegeFocus !== VoucherBelegeBoard::FOCUS_DIENSTLEISTUNGEN
+                && (string) ($_GET['opos_preview'] ?? '') === '1'
+                && $oposPendingForUi !== null
+            ) {
+                $oposCsvPreview = VoucherOposCsvImportService::buildPreview($oposPendingForUi['path'], [
+                    'treat_all_as_open' => $oposPendingForUi['treat_all_as_open'],
+                ]);
+                if (!empty($oposCsvPreview['needs_treat_all_as_open'])) {
+                    $oposCsvNeedsTreatAll = true;
+                }
+            } elseif ($oposCsvNeedsTreatAll && $oposPendingForUi !== null) {
+                // Status-Spalte fehlte: Checkbox vorauswählen; Pending-Datei für erneute Vorschau behalten.
+                $oposCsvPreview = [
+                    'ok' => false,
+                    'error' => 'Status-Spalte fehlt. Bitte „Alle Zeilen als offen behandeln“ setzen und erneut Vorschau laden.',
+                    'filename' => $oposPendingForUi['filename'],
+                    'has_status_column' => false,
+                    'needs_treat_all_as_open' => true,
+                    'rows' => [],
+                    'stats' => [
+                        'total' => 0,
+                        'candidates' => 0,
+                        'skipped' => 0,
+                        'gaps' => 0,
+                        'creatable' => 0,
+                        'duplicates' => 0,
+                    ],
+                ];
+            }
             $voucherTypeFilter = '';
             $voucherDocumentKindFilter = '';
             $voucherDocumentStatusFilter = '';
@@ -12877,6 +13033,9 @@ switch ($path) {
                 'hidden' => 0,
             ],
         ];
+        $oposCsvPreview = $oposCsvPreview ?? null;
+        $oposCsvNeedsTreatAll = $oposCsvNeedsTreatAll ?? false;
+        $oposCsvHasPending = $oposCsvHasPending ?? false;
         $voucherId = $voucherId ?? null;
         $transfersPrepared = $transfersPrepared ?? [];
         $transfersExecuted = $transfersExecuted ?? [];
@@ -13464,6 +13623,9 @@ switch ($path) {
             'voucherDraftCount',
             'voucherImportPending',
             'voucherImportReview',
+            'oposCsvPreview',
+            'oposCsvNeedsTreatAll',
+            'oposCsvHasPending',
             'voucherYears',
             'voucherFileCounts',
             'voucherId',

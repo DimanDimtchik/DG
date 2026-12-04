@@ -79,16 +79,21 @@ Demo-Logins: `demo-sonst-01` … `demo-sonst-05` · E-Mails `@demo-import.ganz-o
 
 **UI-Smoke (Dev):** Kontakte → Import → Quellsystem **Anderes Programm**, Datei `kontakte-sonstiges.csv`, Standard-Rolle/Modus **Sonstiges**, Rolle erzwingen **aus**, optional Kalender-Haken → Prüflisten Nummern anpassen → Nummernkonflikt → Mitarbeiter prüfen. Noch kein finales Speichern bis Persistenz nachgezogen ist. Selftest: `php bin/contact-import-sonstiges-selftest.php`.
 
-## Belege (BI4a — Vorschlagsqualität)
+## Belege (BI4a — Vorschlagsqualität · BI8d — OPOS-CSV)
 
 | Datei | Zweck |
 |-------|--------|
 | `belege/xrechnung-demo.xml` | XRechnung/CII-Demo für `parseEInvoiceXml` |
 | `belege/text-pdf-beschreibung.txt` | Textlayer-Ersatz einer PDF-Rechnung |
 | `belege/scan-notiz.md` | Scan/OCR-Erwartung (kein Bild) |
-| `belege/README.md` | Soll-Felder für BI4b/BI4c |
+| `belege/opos-lexoffice-offen.csv` | OPOS Lexoffice-Stil (DE, offen/skip/Lücken) |
+| `belege/opos-sevdesk-offen.csv` | OPOS sevDesk-Stil (EN-Aliasse/Beträge) |
+| `belege/opos-ohne-status.csv` | ohne Status → `treat_all_as_open` |
+| `belege/README.md` | Soll-Felder BI4 + OPOS-Zähler BI8d |
 
-Alle Beleg-Demo-Firmen erfunden. Details und Ist/Soll: [`belege/README.md`](belege/README.md).
+Alle Beleg-Demo-Firmen erfunden. Details und Ist/Soll: [`belege/README.md`](belege/README.md).  
+OPOS-Selftest: `php bin/voucher-opos-csv-bi8d-selftest.php`.  
+OPOS-Smoke: `php bin/voucher-opos-csv-bi8e-smoke.php` (`--live` Dev · `--file=` lokaler Export).
 
 ## Stunden-Dateien (01.06.2026–19.09.2026, Werktage)
 

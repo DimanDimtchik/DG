@@ -26,7 +26,7 @@ Stand: **2026-11-11** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZN
 | Kichel RAG → Training | [`KICHEL-RAG-TRAINING-PLAN.md`](KICHEL-RAG-TRAINING-PLAN.md) · Basis [`KICHEL-PHASE2.md`](KICHEL-PHASE2.md) | **KR0–9 ✅** · **KL0–5 ✅** · **KR8b ✅** · **KH0–3 ✅** · **KI0 ✅** · KI1–3/KT/KP gesperrt |
 | Kichel MiLoG/SGB | [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md) | **MS0–MS6 ✅** · weiter **MS7** Closeout nur nach Auftrag (keine Tarifverträge) |
 
-**Nächster Block:** **Belege-Import Gates** — Plan [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) (Welle 1 **BI0–BI7/BI10 ✅** · **BI8a ✅** / **BI9a ✅** Specs · weiter **BI8b+** / **BI9b+** nur nach Auftrag + lokale Export-Dateien). Cutover/SC2 geparkt. optional SKP2 geparkt. UI/CSS U0–U5 ✅.
+**Nächster Block:** **Belege-Import Gates** — Plan [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) (Welle 1 **BI0–BI7/BI10 ✅** · **BI8a–e ✅** · **BI9a/b ✅** Parser · weiter **BI9c+** nur nach Auftrag). Cutover/SC2 geparkt. optional SKP2 geparkt. UI/CSS U0–U5 ✅.
 
 **Backlog (nicht jetzt):** **Kichel MiLoG/SGB** — Plan [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md) (**MS0–MS6 ✅**; MS7 Closeout nach Auftrag). · **Artikel-Eigenschaften / Branchengruppen** — Plan [`ARTIKEL-EIGENSCHAFTEN-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-PLAN.md) (Issue [#1](https://github.com/DimanDimtchik/DG/issues/1); **AP0–AP9 ✅**; weiter AP10/AP11 nur nach Auftrag). · Recruiting in HR — Plan [`RECRUITING-HR-PLAN.md`](RECRUITING-HR-PLAN.md) (eigene `/rekrut`-Seite; Xing/LinkedIn nur Anzeigen-Link). · Fließlinie FL0–FL9 ✅ · optionale Verfeinerungen [`FLIESSLINIE-FL8-BACKLOG.md`](FLIESSLINIE-FL8-BACKLOG.md). · Registerkasse/TSE — [`REGISTERKASSE-TSE-PLAN.md`](REGISTERKASSE-TSE-PLAN.md) Kern weitgehend ✅; bewusst später: **K18b**, **K19c**. · **Kontakt-Import Sonstiges** — [`KONTAKT-IMPORT-SONSTIGES-PLAN.md`](KONTAKT-IMPORT-SONSTIGES-PLAN.md) (**CI0–CI6a/b ✅** · **CI7 ✅** · **CI8 ✅** Speichern · Konflikt-UI Korrigieren/Überspringen + Nummern-Validierung; **CI6c** Smoke Dev offen).
 
@@ -60,7 +60,7 @@ Deploy: `bash bin/deploy-via-rsync.sh` (Cloud) oder `deploy.bat` (PC) → `bash 
 > Kurz Belege: CRM-Upload → Review → OCR/XML-Vorschläge → Kontakt-Match; kein Auto-Buchen; DATEV-EXTF erst BI9.
 
 - [x] **Belege-Import Welle 1 (tokenarm):** [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) — **BI0–BI7 ✅** · **BI10 ✅** 2026-12-02
-- [~] **Belege-Import Gates:** **BI8a ✅** (Spec OPOS-CSV) · **BI9a ✅** (Spec DATEV EXTF, warum kein Assistent) · **BI8b–e** / **BI9b–e** gesperrt bis Auftrag (+ lokale Exporte)
+- [~] **Belege-Import Gates:** **BI8a–e ✅** (OPOS Spec→Smoke) · **BI9a/b ✅** (EXTF Spec+Parser, kein Write) · **BI9c–e** gesperrt bis Auftrag
 - [x] **UI/CSS-Rest:** [`UI-CSS-REST-PLAN.md`](UI-CSS-REST-PLAN.md) — U0–U5 ✅ (2026-11-08; Guards/Scan grün) · optional später: U2b Sichtcheck, margin-left/Print
 - [~] **Phase A (tokenarm):** [`PHASE-A-REST-PLAN.md`](PHASE-A-REST-PLAN.md) — PA0–PA5 ✅ · **PA4a–i ✅** · **PA6a ✅** · **Hetzner-AVV ✅** · PA6b deferred · Fach: [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)
 - [x] **ERP-Maschinenblock M0–M5** — Kapazität, Zusatzmaterial, Wartung, Belegung/Kalender, Kalkulation/Snapshot (Branch gemergt 2026-10-29) → [`MASCHINENBLOCK-M0A-DATENMODELL.md`](MASCHINENBLOCK-M0A-DATENMODELL.md)

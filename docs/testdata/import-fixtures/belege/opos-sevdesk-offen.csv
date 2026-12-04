@@ -1,0 +1,7 @@
+document_type,invoice_number,invoice_date,customer_name,vat_id,supplier_number,amount_gross,amount_net,vat_amount,tax_rate,account,payment_status,currency,description
+purchase,AP-DEMO-3001,2026-04-08,Demo Werkstatt Nord UG,DE445566778,S-3301,"1,234.56","1,037.45",197.11,19,3400,unpaid,EUR,Ersatzteile Q2
+sales,INV-DEMO-4001,2026-03-15,Demo Buerobedarf GmbH,DE998877665,C-10042,119.00,100.00,19.00,19,8400,open,EUR,Paket A
+purchase,AP-DEMO-3002,2026-05-01,Demo Werkstatt Nord UG,DE445566778,S-3301,50.00,42.02,7.98,19,3400,paid,EUR,paid archive
+purchase,AP-DEMO-3003,2026-05-10,Demo Werkstatt Nord UG,DE445566778,S-3301,80.00,67.23,12.77,19,3400,partial,EUR,partial skip
+sales,INV-DEMO-4002,2026-01-20,Demo Buerobedarf GmbH,DE998877665,C-10042,10.00,10.00,0.00,0,8400,draft,EUR,lex draft
+purchase,AP-DEMO-3004,2026-06-01,Demo CHF Partner AG,,S-8800,200.00,200.00,0.00,0,3400,open,CHF,non-EUR

@@ -112,7 +112,7 @@ Stammdaten und offene Vorgänge aus **Lexoffice** (Export CSV/Excel) in eine **D
 
 ## 4 · Belege / offene Posten
 
-> **Struktur-CSV Spec (BI8a):** Spalten/Mapping/OPOS-Filter → [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) § BI8a. Implementierung BI8b+ nur nach Auftrag. Keine Produktiv-CSV in Git.
+> **Struktur-CSV:** Spec→Smoke **BI8a–e ✅** → [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md). Smoke: `php bin/voucher-opos-csv-bi8e-smoke.php` (`--file=` lokaler Export, `--live` Dev-DB). Keine Produktiv-CSV in Git.
 
 ### Was **nicht** pauschal übernehmen
 

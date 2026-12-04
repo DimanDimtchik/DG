@@ -1,6 +1,6 @@
 # Belege-Import — Stand
 
-> **Plan (tokenarm):** [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) — Welle 1 **BI0–BI7/BI10 ✅** · Gates **BI8a ✅** / **BI9a ✅** (Specs) · **BI8b+/BI9b+** nur nach Auftrag.
+> **Plan (tokenarm):** [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) — Welle 1 **BI0–BI7/BI10 ✅** · Gates **BI8a–e ✅** · **BI9a/b ✅** (EXTF-Parser) · **BI9c+** nur nach Auftrag.
 
 ## Implementiert
 
@@ -52,8 +52,8 @@ CRM-Import: eigener Pending-Key `crm_voucher_import_pending` (nicht mit Install 
 
 | Thema | ID |
 |-------|-----|
-| Struktur-CSV Lexoffice/sevDesk | **BI8** — Spec **BI8a ✅**; Parser/UI **BI8b+** gesperrt (nur nach Auftrag) |
-| DATEV EXTF Buchungsstapel | **BI9** — Spec **BI9a ✅**; Parser/UI **BI9b+** gesperrt (nur nach Auftrag; nicht Install-Assistent) |
+| Struktur-CSV Lexoffice/sevDesk | **BI8** — Spec→Smoke **BI8a–e ✅** (`VoucherOposCsvImportService` + Fixtures + `voucher-opos-csv-bi8e-smoke.php`) |
+| DATEV EXTF Buchungsstapel | **BI9** — Spec **BI9a ✅** · Parser **BI9b ✅** (`DatevExtfBookingParser`); UI/Write **BI9c+** gesperrt (nicht Install-Assistent) |
 
 ## Referenzen
 
@@ -76,5 +76,15 @@ CRM-Import: eigener Pending-Key `crm_voucher_import_pending` (nicht mit Install 
 - `bin/voucher-contact-match-bi5b-selftest.php`
 - `bin/voucher-account-tax-suggest-bi6b-selftest.php`
 - `bin/voucher-import-bi10b-smoke.php`
+- `src/Accounting/VoucherOposCsvParser.php` — OPOS-CSV Parser (**BI8b**, kein Write)
+- `src/Accounting/VoucherOposCsvImportService.php` — Preview + Entwurf-Write (**BI8c**)
+- `views/partials/belege-opos-csv-import.php` — CSV-Upload/Vorschau UI (**BI8c**)
+- `bin/voucher-opos-csv-bi8b-selftest.php`
+- `bin/voucher-opos-csv-bi8c-selftest.php`
+- `bin/voucher-opos-csv-bi8d-selftest.php`
+- `bin/voucher-opos-csv-bi8e-smoke.php` — Dev-Smoke Preview/`--live`/`--file` (**BI8e**)
+- `docs/testdata/import-fixtures/belege/opos-*.csv` — OPOS-Fixtures (**BI8d**)
+- `src/Accounting/DatevExtfBookingParser.php` — EXTF Buchungsstapel Parser (**BI9b**, kein Write)
+- `bin/datev-extf-booking-bi9b-selftest.php`
 - `assets/js/buchhaltung-import.mjs`
 - Plan: [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md)

@@ -1,9 +1,10 @@
-# Belege-Import Fixtures (BI4a)
+# Belege-Import Fixtures (BI4a + BI8d)
 
-Testdaten für Client-Vorschläge (E-Rechnung / Text-PDF / Scan-OCR).  
-Firmen und Personen sind **erfunden**. Kein Auto-Buchen — nur Vorschläge für BI4b/BI4c.
+Testdaten für Client-Vorschläge (E-Rechnung / Text-PDF / Scan-OCR) und **OPOS-Struktur-CSV** (Lexoffice/sevDesk).  
+Firmen und Personen sind **erfunden**. Kein Auto-Buchen — nur Vorschläge / Entwürfe nach Bestätigung.
 
-Parser-Ist: `assets/js/vendor/dg-einvoice-xml.mjs`, `assets/js/vendor/receipt-parse-core.mjs`, `assets/js/buchhaltung-import.mjs`.
+Parser-Ist Welle 1: `assets/js/vendor/dg-einvoice-xml.mjs`, `assets/js/vendor/receipt-parse-core.mjs`, `assets/js/buchhaltung-import.mjs`.  
+OPOS (BI8): `VoucherOposCsvParser` / `VoucherOposCsvImportService`.
 
 ## Dateien
 
@@ -12,6 +13,9 @@ Parser-Ist: `assets/js/vendor/dg-einvoice-xml.mjs`, `assets/js/vendor/receipt-pa
 | `xrechnung-demo.xml` | XRechnung/CII-ähnlich | XML → `parseEInvoiceXml` |
 | `text-pdf-beschreibung.txt` | Textlayer-Ersatz | Text wie aus PDF; `#`-Kommentarzeilen vor dem Parse streichen |
 | `scan-notiz.md` | Scan-Erwartung | kein Bild; OCR-Rauschen + Soll-Felder |
+| `opos-lexoffice-offen.csv` | OPOS DE `;` | Lexoffice-Aliasse, Offen-Filter, Lücken |
+| `opos-sevdesk-offen.csv` | OPOS EN `,` | sevDesk-Aliasse, EN-Beträge |
+| `opos-ohne-status.csv` | OPOS ohne Status | `treat_all_as_open` |
 
 ## Erwartete Kernfelder
 
@@ -58,3 +62,37 @@ Siehe `scan-notiz.md`. Nach BI4b: Nr. `RH-4409`, Datum `2026-05-22`, Netto/MwSt/
 - **BI4b:** gegen A/B härten (Rechnungsnr., Datum, Brutto/Netto/USt, Steuersatz).
 - **BI4c:** Selftest oder Browser-Check; Ergebnis kurz in `IMPORT-BELEGE-TODO.md`.
 - CRM-Upload: XML kann als Anhang an einen Entwurf; Text-PDF-Beschreibung und Scan-Notiz sind Spec/Fixtures, kein Pflicht-Binärupload.
+
+---
+
+## D — OPOS-CSV (BI8d)
+
+Synthetisch, anonym. Keine Produktiv-Exporte. Selftest: `php bin/voucher-opos-csv-bi8d-selftest.php`.
+
+### `opos-lexoffice-offen.csv`
+
+| Erwartung | Soll |
+|-----------|------|
+| Zeilen | 9 |
+| Kandidaten | 4 (`AR-DEMO-1001`, `ER-DEMO-2001`, `AR-DEMO-1004`, Lücken-Zeile) |
+| Skip | bezahlt, teilbezahlt, storniert, USD, Belegart unklar |
+| Lücken | 1 (ohne Belegnummer) |
+
+### `opos-sevdesk-offen.csv`
+
+| Erwartung | Soll |
+|-----------|------|
+| Zeilen | 6 |
+| Kandidaten | 2 (`AP-DEMO-3001` Brutto `1234.56`, `INV-DEMO-4001`) |
+| Skip | paid, partial, draft, CHF |
+
+### `opos-ohne-status.csv`
+
+| Erwartung | Soll |
+|-----------|------|
+| ohne Option | ablehnen („Status-Spalte fehlt“) |
+| `treat_all_as_open` | 2 Kandidaten (`ER-DEMO-5001` Brutto `220,15`, `AR-DEMO-5002`) |
+
+**CLI-Smoke (BI8e):** `php bin/voucher-opos-csv-bi8e-smoke.php` (Preview) · `--live` auf Dev-DB · `--file=PFAD` für lokalen Export (nie committen).
+
+**UI-Smoke (Mensch, BI8e):** Belege → „Offene Posten aus CSV“ → Fixture/Export → Vorschau → Entwürfe → Review „CSV-Import“ / Datei-Lücke (nur Dev).
