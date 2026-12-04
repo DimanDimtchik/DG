@@ -164,7 +164,7 @@ Ollama lauscht nur auf **`127.0.0.1:11434`** am GEX; Port 11434 ist in der UFW *
 ssh -o IdentitiesOnly=yes -i $env:USERPROFILE\.ssh\id_ed25519_hetzner_agent -N -L 11434:127.0.0.1:11434 deploy@2.29.242.28
 ```
 
-Cursor Override: Base URL **`http://127.0.0.1:11434/v1`**. Lokal am PC: Datei oft `id_ed25519_hetzner_agent` (Fingerprint `SHA256:v1atqLF/…`, Comment `hetzner-gex45-cursor-agent`).
+Cursor Override: Base URL **`http://127.0.0.1:11434/v1`** · Modell **`qwen3-coder:30b`**. Lokal am PC: Datei oft `id_ed25519_hetzner_agent` (Fingerprint `SHA256:v1atqLF/…`, Comment `hetzner-gex45-cursor-agent`).
 
 **CRM → Ollama (SKC1 ✅):** Dev nutzt HTTPS-Hostname **`llm.ganz-soft.de`** (path-secret Proxy, LE-Cert). Hostname/IP öffentlich ok; **Path-Token und volle Base-URL nie** in Git/Chat. Cursor-Tunnel oben bleibt der PC-Zugang zu `:11434/v1`.
 
@@ -176,7 +176,7 @@ OpenHands-UI nur lokal auf GEX **`:3000`** (UFW zu). Vom PC parallel zum Ollama-
 ssh -o IdentitiesOnly=yes -i $env:USERPROFILE\.ssh\id_ed25519_hetzner_agent -N -L 3000:127.0.0.1:3000 -L 11434:127.0.0.1:11434 deploy@2.29.242.28
 ```
 
-Primär ohne Tunnel: **`https://agent.ganz-soft.de/`** (Basic Auth) · CRM **`/superkihel`** → „Agent öffnen“ (**SKP1e**). Optional Tunnel wie oben → `http://127.0.0.1:3000`. LLM oft serverseitig; bei Tunnel-LLM: Base `http://127.0.0.1:11434/v1`, Modell z. B. `openai/qwen2.5-coder:14b`. Plan: [`SUPERKICHEL-SKP-PLAN.md`](SUPERKICHEL-SKP-PLAN.md).
+Primär ohne Tunnel: **`https://agent.ganz-soft.de/`** (Basic Auth) · CRM **`/superkihel`** → „Agent öffnen“ (**SKP1e**). Optional Tunnel wie oben → `http://127.0.0.1:3000`. LLM oft serverseitig; bei Tunnel-LLM: Base `http://127.0.0.1:11434/v1`, Modell **`openai/qwen3-coder:30b`**. Plan: [`SUPERKICHEL-SKP-PLAN.md`](SUPERKICHEL-SKP-PLAN.md).
 
 ---
 

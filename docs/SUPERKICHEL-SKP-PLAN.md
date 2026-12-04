@@ -51,7 +51,7 @@ PHP-Regel bleibt: **Beträge/Steuer = PHP**; der Agent schreibt Code/Docs, rechn
 | Ollama | `127.0.0.1:11434/api/tags` → **200** (für LLM in OpenHands-UI) |
 | Daten | `/home/deploy/.openhands` · Docker-Sock gemountet |
 | Helper | `/opt/openhands/run-openhands.sh` (SKB2d) |
-| LLM in UI (Erinnerung) | Base `http://127.0.0.1:11434/v1` · Model z. B. `openai/qwen2.5-coder:14b` · Key beliebig |
+| LLM in UI (Erinnerung) | Base `http://127.0.0.1:11434/v1` · Model **`openai/qwen3-coder:30b`** · Key beliebig |
 
 **PC-Tunnel (PowerShell):**
 

@@ -2,7 +2,7 @@
 
 > Stand: **2026-12-04** · Ziel: Du programmierst/recherchierst agentisch ohne Cursor-Auto-Volumen.  
 > **Nicht** Kichel/Tablet (das ist Weg B).  
-> Server: Ollama nur localhost am GEX · vom PC per SSH-Tunnel → `http://127.0.0.1:11434/v1` (SKB1d) · Modelle `qwen2.5-coder:14b`, `llama3.1:8b`.  
+> Server: Ollama nur localhost am GEX · vom PC per SSH-Tunnel → `http://127.0.0.1:11434/v1` (SKB1d) · **Soll-Modell `qwen3-coder:30b`** (Fallback Chat: `llama3.1:8b`).  
 > **Eine Chat-Session = eine Mini-ID** (KA1 = Kind-IDs KA1a–d).
 
 ---
@@ -72,7 +72,7 @@ CRM-Proxy `llm.ganz-soft.de` (**SKC1**) ist **nicht** die Cline-Base-URL — Des
 | 3. Tunnel (vor Chat) | SSH `-N -L 11434:127.0.0.1:11434` zum GEX | Fenster offen lassen · Details SKB1d / Cloud-Agent-Access · **KA1b** |
 | 4. Provider in Cline | **OpenAI Compatible** (oder „Ollama“ falls angeboten) | OpenAI-API-Pfad `/v1` |
 | 5. Base URL | `http://127.0.0.1:11434/v1` | **kein** `https`, **kein** öffentliches Host:11434 |
-| 6. Modell | `qwen2.5-coder:14b` | Fallback Chat: `llama3.1:8b` |
+| 6. Modell | **`qwen3-coder:30b`** | Fallback Chat: `llama3.1:8b` · nicht mehr `qwen2.5-coder:*` |
 | 7. API-Key | beliebig, z. B. `ollama` | Ollama prüft den Key nicht |
 | 8. Erster Chat | Nachricht „Hallo“ | Abnahme = **KA1d** |
 
