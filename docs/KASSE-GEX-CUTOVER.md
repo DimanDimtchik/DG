@@ -1,7 +1,7 @@
 # Kasse `kasse.ganz-soft.de` — Cutover-Checkliste (All-Inkl → GEX45)
 
 > Stand: **2026-12-04** · Eigenes Fenster (**nicht** CRM-PB4 Shared Core) · Domains: [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md)  
-> Analog: [`SHOP-GEX-CUTOVER.md`](SHOP-GEX-CUTOVER.md) · [`CLOUD-NEXTCLOUD-GEX-CUTOVER.md`](CLOUD-NEXTCLOUD-GEX-CUTOVER.md)
+> Analog: [`CLOUD-NEXTCLOUD-GEX-CUTOVER.md`](CLOUD-NEXTCLOUD-GEX-CUTOVER.md) · Shop-Cutover ggf. eigener Branch/PR (`shop.ganz-soft.de`)
 
 **Ziel:** gleiche URL `https://kasse.ganz-soft.de` auf GEX45. Alt-Stack = **WordPress** „Laden-Kasse“ (nicht CRM-Registerkasse).
 
@@ -102,5 +102,4 @@ Ohne Plugin/Theme-Zip ist nur **DB-Erhalt + Wartungs-HTTPS** möglich. CRM-Regis
 
 - CRM-Registerkasse (anderes Produkt): [`REGISTERKASSE-TSE-PLAN.md`](REGISTERKASSE-TSE-PLAN.md)
 - CRM-Cutover (Kasse **außerhalb**): [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md)
-- Shop-Analog: [`SHOP-GEX-CUTOVER.md`](SHOP-GEX-CUTOVER.md)
 - Cloud-Zugang: [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md)
