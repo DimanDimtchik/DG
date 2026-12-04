@@ -49,6 +49,7 @@
 | A7 | PHP 8.5 Module (gd/intl/zip/… + gmp/apcu/imagick/redis) | [x] | |
 | A8 | PHP Upload-Limits 16G / memory 512M (FPM+CLI) | [x] | `99-nextcloud-uploads.ini` |
 | A9 | nginx vHost Nextcloud + LE + Holding-503 | [x] | HTTPS 503 „Umzug“ öffentlich OK |
+| A10 | Redis-Server lokal (127.0.0.1 + Unix-Socket, `requirepass`, maxmemory 256 MB) | [x] | 2026-12-04 · Secret `/root/nextcloud-cloud.ganz-om.de.redis.secret` · `www-data` ∈ Gruppe `redis` · **kein** UFW 6379 |
 
 ### B — Restore auf GEX (nach Stream-Ende)
 
@@ -61,7 +62,7 @@
 | B5 | `config/config.php` anpassen | [ ] | siehe §3 |
 | B6 | `occ maintenance:mode --on` (Ziel) · `occ status` | [ ] | version 34.0.5, needsDbUpgrade false |
 | B7 | `occ files:scan --all` (kann dauern) | [ ] | |
-| B8 | Optional: Redis in config (Modul da; Daemon prüfen) | [ ] | nicht Blocker für ersten Smoke |
+| B8 | Redis-Dienst + PHP: Cache/Locking in `config.php` | [~] | Daemon ✅ 2026-12-04 · Snippet `/root/nextcloud-redis.config.php.snippet` nach Restore mergen · APCu lokal + Redis distributed/locking |
 
 ### C — Go-Live
 
@@ -102,9 +103,24 @@ Aus All-Inkl-Backup anpassen (keine Secrets committen):
 | `overwriteprotocol` | `https` |
 | `maintenance` | erst `true`, nach Smoke `false` |
 
-Optional später: `memcache.local` → `\OC\Memcache\APCu` · Redis bei Bedarf.
+**Cache (vorbereitet):** Snippet auf dem Server `/root/nextcloud-redis.config.php.snippet` in `$CONFIG` mergen:
 
-CLI-Smoke (als `www-data`):
+| Key | Wert |
+|-----|------|
+| `memcache.local` | `\OC\Memcache\APCu` |
+| `memcache.distributed` / `memcache.locking` | `\OC\Memcache\Redis` |
+| `redis.host` | `/run/redis/redis-server.sock` |
+| `redis.port` | `0` |
+| `redis.password` | aus `/root/nextcloud-cloud.ganz-om.de.redis.secret` |
+
+CLI-Smoke Redis (ohne Secrets ausgeben):
+
+```bash
+sudo systemctl is-active redis-server
+sudo -u www-data redis-cli -s /run/redis/redis-server.sock -a "$(sudo awk -F= '/^redis_pass=/{print $2}' /root/nextcloud-cloud.ganz-om.de.redis.secret)" --no-auth-warning ping
+```
+
+CLI-Smoke Nextcloud (als `www-data`):
 
 ```bash
 sudo -u www-data php /var/www/cloud.ganz-om.de/occ status
