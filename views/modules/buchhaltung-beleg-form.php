@@ -493,6 +493,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                 <h3 class="dg-subsection-title">Wareneingang-Vorschlag</h3>
                 <p class="dg-field-hint">
                   Nur lagergeführte Artikel — erst nach Speichern des Belegs und Ihrem Klick.
+                  Keine automatische Lagerbuchung.
                 </p>
                 <div id="dg-voucher-extract-receipt-body"></div>
               </div>
