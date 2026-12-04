@@ -215,7 +215,7 @@ Zugang vom PC (ohne öffentliche 11434):
 ssh -o IdentitiesOnly=yes -i $env:USERPROFILE\.ssh\id_ed25519_hetzner_agent -N -L 11434:127.0.0.1:11434 deploy@2.29.242.28
 ```
 
-Fenster offen lassen. Cursor Override Base URL: **`http://127.0.0.1:11434/v1`** · Modell z. B. `qwen2.5-coder:14b` · Key beliebig (`ollama`).
+Fenster offen lassen. Cursor Override Base URL: **`http://127.0.0.1:11434/v1`** · Modell **`qwen3-coder:30b`** · Key beliebig (`ollama`).
 
 **Nachweis:** Tunnel-Smoke → `http://127.0.0.1:11434/api/version` = `0.40.16`.  
 SSH-Config-Alias `hetzner-gex45` zeigt noch auf anderen Key — für Tunnel den **Agent-Key** nutzen (oder Alias anpassen, eigene Mini-ID).
@@ -263,7 +263,7 @@ SSH-Config-Alias `hetzner-gex45` zeigt noch auf anderen Key — für Tunnel den 
 | UI | Host Port **3000** · UFW default-deny → von außen Timeout · lokal 200 |
 | Daten | `/home/deploy/.openhands` · Helper `/opt/openhands/run-openhands.sh` |
 | PC-Zugang | Tunnel `-L 3000:127.0.0.1:3000` → Browser `http://127.0.0.1:3000` |
-| LLM in UI | Advanced: Base URL `http://127.0.0.1:11434/v1` · Model `openai/qwen2.5-coder:14b` (oder `:32b`) · Key beliebig |
+| LLM in UI | Advanced: Base URL `http://127.0.0.1:11434/v1` · Model **`openai/qwen3-coder:30b`** · Key beliebig |
 
 Hinweis: OpenHands will großen Context; ggf. später `OLLAMA_CONTEXT_LENGTH` (eigene Freigabe). Tool-Qualität lokal ≠ Cloud.
 
