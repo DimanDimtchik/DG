@@ -93,7 +93,7 @@ Stand: **2026-12-04** · Entscheidung: Kern = `/var/www/dg-crm/shared` (**kein**
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | SC3a | Ordner `shared/` + `instances/ganz-om.de/` auf GEX45 anlegen (Rechte `deploy`) | 🔴 | [x] 2026-11-11 shared schon PB2b · Hülle public/config/logs + index-Stub |
-| SC3b | Storage-Symlink → `/mnt/data/crm-storage/ganz-om.de` | 🔴 | [x] 2026-12-04 · `instances/ganz-om.de/storage` → Ziel; Schreibtest OK · **Hinweis:** `/mnt/data` liegt interim auf Root (`md2`) — zweite NVMe/Separat-Mount fehlt noch (`lsblk` nur `nvme1n1`, RAID1 `[U_]`) |
+| SC3b | Storage-Symlink → `/mnt/data/crm-storage/ganz-om.de` | 🔴 | [x] 2026-12-04 · Symlink + Schreibtest OK · **2026-12-04 ~12:50:** `/mnt/data` = `nvme1n1p1` Separat-Mount ✅ (RAID `[U_]` bewusst) |
 | SC3c | nginx Dev-vHost auf Instanz-`public/` · Smoke `/login` | 🔴 | [x] 2026-12-04 · Ops schon mit PB2c; Plan-Haken nachgeholt (Git war `[ ]`) |
 | SC3d | Statusnotiz Pilot OK in IQ-STROM / diesem Plan | 🟢 | [x] 2026-12-04 |
 
@@ -102,7 +102,7 @@ Stand: **2026-12-04** · Entscheidung: Kern = `/var/www/dg-crm/shared` (**kein**
 
 **SC3b Nachweis (2026-12-04):**  
 `/var/www/dg-crm/instances/ganz-om.de/storage` → `/mnt/data/crm-storage/ganz-om.de` (Owner `deploy:www-data`, leer, Schreibtest OK). Kein DNS-Cutover.  
-**Platten-Gap:** Soll laut [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) = NVMe B → `/mnt/data`; Ist = Pfad auf Systemplatte. **2026-12-04:** 2. PCI-NVMe (`02:00.0`) ohne Blockgerät; Bind hängt — Separat-Mount **blockiert** bis Hetzner/Rescue zweite SSD liefert (Disk-Layout § Ist).
+**Platten:** Soll laut [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) = NVMe B → `/mnt/data`. **2026-12-04 ~12:50:** Separat-Mount ✅ (`nvme1n1p1`, UUID `ef7edd77-…`, fstab `noatime`).
 
 **SC3c Nachweis (2026-12-04):**  
 Voraussetzungen: **SC3a** Hülle vollständig (`public/`+Stub, `config/`, `logs/`, `storage`→NVMe-Pfad). **Git:** SC3c war in `SHARED-CORE-REST-PLAN.md` noch `[ ]` (nie abgehakt); Live-Arbeit steckte in **PB2c**.  
@@ -113,7 +113,7 @@ Voraussetzungen: **SC3a** Hülle vollständig (`public/`+Stub, `config/`, `logs/
 | Probe-Host | `crm-gex.ganz-soft.de` (LE) — öffentliches DNS `ganz-om.de` bleibt All-Inkl (**kein Cutover**) |
 | Smoke | `https://crm-gex.ganz-soft.de/login` → **200** + Login-Form („Anmelden“, Passwortfeld) · `nginx -t` OK |
 
-**SC3d — Pilot OK (2026-12-04):** Parent **SC3 ✅**. Probe-Host lauffähig; All-Inkl-DNS für `ganz-om.de` unverändert. Offen außerhalb SC3: NVMe-B-Separat-Mount · Deploy nur `shared/` (**SC4**) · Cutover (**PB4**/SC5). Verweis: [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) §B.
+**SC3d — Pilot OK (2026-12-04):** Parent **SC3 ✅**. Probe-Host lauffähig; All-Inkl-DNS für `ganz-om.de` unverändert. NVMe-B-Separat-Mount ✅ (12:50). Offen außerhalb SC3: Deploy nur `shared/` (**SC4**) · Cutover (**PB4**/SC5). Verweis: [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) §B.
 
 **Voraussetzung:** PB2a (Stack) grün.
 

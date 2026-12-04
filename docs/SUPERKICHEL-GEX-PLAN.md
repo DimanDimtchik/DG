@@ -108,7 +108,7 @@ Nach Freigabe denselben Prompt mit „Freigabe erteilt — nur diese ID umsetzen
 |----|---------|---------|-------|--------|
 | **SKA0-1** | OS, Version, Architektur (`uname`, `/etc/os-release`, Zeitzone) | Nachweis Ubuntu/Arch/Berlin | 🔴 | [ ] |
 | **SKA0-2** | CPU/RAM/Swap, Last-Snapshot | Kernzahlen dokumentiert | 🔴 | [ ] |
-| **SKA0-3** | NVMe / Mounts / `df -h` vs. [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) | Soll/Ist Mounts | 🔴 | [x] 2026-12-04 · nur 1× NVMe Blockgerät; `/mnt/data` interim auf `/`; Detail Disk-Layout § Ist |
+| **SKA0-3** | NVMe / Mounts / `df -h` vs. [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) | Soll/Ist Mounts | 🔴 | [x] 2026-12-04 · Separat-Mount ✅ `nvme1n1p1`→`/mnt/data`; RAID `[U_]` bewusst; Detail Disk-Layout § Ist |
 | **SKA0-4** | User `deploy`, sudo, SSH-Keys, Passwort-SSH aus | PB1c bestätigt oder Diff | 🔴 | [ ] |
 | **SKA0-5** | UFW / offene Ports (außen + `ss` lokal) | Portliste; Ollama-Bindung | 🔴🟢 | [ ] |
 | **SKA0-6** | CRM-Stack: nginx, PHP-FPM, MariaDB, certbot (PB2a) | Versionen + Dienststatus | 🔴 | [ ] |
@@ -178,7 +178,8 @@ SSH: `deploy` + Key `id_ed25519_hetzner_agent` (Fingerprint Docs §7). Host-Alia
 |-------|-----|
 | Version | Ollama **0.40.16** · `/usr/local/bin/ollama` |
 | systemd | `active/running` · Unit `/etc/systemd/system/ollama.service` |
-| Bind | Drop-in `ollama.service.d/override.conf`: **`OLLAMA_HOST=0.0.0.0:11434`** |
+| Bind | Drop-in `ollama.service.d/override.conf`: **`OLLAMA_HOST=0.0.0.0:11434`** (später SKB1b → `127.0.0.1`) |
+| Models (Nachzug 2026-12-04) | **`OLLAMA_MODELS=/mnt/data/ollama`** (~72G) · siehe [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) |
 | Listen | `*:11434` (alle Interfaces) |
 | UFW | **aktiv** · **11434/tcp ALLOW Anywhere** (+ v6) · daneben 22/80/443 |
 | API lokal | `127.0.0.1:11434` OK |
@@ -270,7 +271,7 @@ Hinweis: OpenHands will großen Context; ggf. später `OLLAMA_CONTEXT_LENGTH` (e
 
 | Punkt | Ist |
 |-------|-----|
-| Pfad | `/opt/comfy/ComfyUI` (+ venv) · später Modelle ggf. nach `/mnt/data/comfy` (Disk-Layout noch ohne Mount) |
+| Pfad | `/mnt/data/comfy/ComfyUI` (+ venv) · `/opt/comfy` → Symlink · umgezogen 2026-12-04 |
 | Torch | **2.15.0+cu132** · CUDA **True** · GPU RTX PRO 4000 Blackwell |
 | Dienst | `comfyui.service` · `127.0.0.1:8188` · enable+active |
 | Smoke | lokal HTTP 200 · außen nicht erreichbar |

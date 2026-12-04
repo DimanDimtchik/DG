@@ -174,28 +174,32 @@ Eigener Account auf All-Inkl — eigener Ordner unter `crm-storage/office.iqstro
 
 ---
 
-## Ist-Stand Platten (2026-12-04) — Separat-Mount blockiert
+## Ist-Stand Platten (2026-12-04, ~12:50 CET) — Separat-Mount ✅
 
-> Nach SC3b: `/mnt/data/crm-storage/…` existiert, liegt aber **interim auf `/` (`md2`)**. Eigener NVMe-B-Mount **nicht** möglich, solange die zweite Platte kein Blockgerät liefert.
+> Nach Freigabe: `nvme1n1` (`S63CNX0L601885`) als NVMe B → `/mnt/data`. RAID bewusst **nicht** geheilt.
 
-| Punkt | Soll ([oben](#physische-zuordnung-install--rescue--erstformat)) | Ist |
-|-------|------------------------------------------------------------------|-----|
-| Physische NVMe | 2× ~512 GB getrennt | **1×** nutzbar: `nvme1n1` Samsung MZVL2512HCJQ (`S63CNX0L600549`) |
-| PCI | 2 Controller | **beide** sichtbar: `02:00.0` + `03:00.0` (Samsung PM9A1/980 PRO) |
-| Blockgerät 2. Platte | `/dev/nvme0n1` o. ä. | **fehlt** — `02:00.0` war unbound, `enable=0`, kein Namespace |
-| System | NVMe A → `/` | degraded **RAID1** `md0/md1/md2` (`[2/1] [U_]`, Slot 1 = removed) auf **nur** `nvme1n1` |
-| `/mnt/data` | Mount von NVMe B | Verzeichnis auf **Root-FS**; `crm-storage/ganz-om.de` + Symlink SC3b OK |
-| Bind-Versuch | — | Kernel: `nvme nvme0: Device not ready; aborting initialisation, CSTS=0x0` · `error -ENODEV: probe failed` · danach weiter unbound; **kein** `/dev/nvme0*` |
+| Punkt | Soll | Ist |
+|-------|------|-----|
+| Physische NVMe | 2× ~512 GB getrennt | **2×** live: `nvme0n1` `…600549` · `nvme1n1` `…601885` |
+| System `/` | NVMe A | `md2` auf `nvme0n1p4` · **~27G/436G (7 %)** nach Comfy+Ollama · RAID1 weiter `[U_]` |
+| `/mnt/data` | NVMe B ext4 `noatime` | **`/dev/nvme1n1p1`** · **~106G/469G (24 %)** (Comfy 35G + Ollama 72G) · UUID `ef7edd77-…` |
+| fstab | UUID → `/mnt/data` | Eintrag gesetzt · `mount -a` ok |
+| Baum | crm-storage / ollama / comfy / backup-staging / archive | angelegt · `crm-storage` Owner `deploy:www-data` |
+| Symlink SC3b | `instances/ganz-om.de/storage` → `crm-storage/…` | unverändert, Ziel auf Datenplatte · Schreibtest OK |
+| RAID | kein Add der Datenplatte | `md0/md1/md2` weiter degraded `[U_]` — **kein** `mdadm --add` |
 
-**Folge:** Format/fstab/`mount /mnt/data` erst, wenn `/dev/nvme*n1` für die zweite SSD erscheint.
+**Comfy ✅:** `/mnt/data/comfy` (~35G) · systemd dort · `/opt/comfy` → Symlink.  
+**Ollama ✅:** `OLLAMA_MODELS=/mnt/data/ollama` (~72G) in `override.conf` · Stub-Symlink unter `.ollama/models`.  
+**Interim ✅ gelöscht:** `/root/mnt-data-interim-backup` (+ `/mnt/data.root-interim`).
 
-**Nächste Ops (Mensch / Hetzner, nicht Agent-Rateversuch):**
+### Durchgeführte Schritte (2026-12-04)
 
-1. [robot.hetzner.com](https://robot.hetzner.com) → Server **GEX45-1** → prüfen, ob Robot **2× NVMe** listet  
-2. Bei Hardware-Zweifel: **Rescue** / Support — zweite SSD tauschen oder Slot prüfen  
-3. Danach (eigene Freigabe): Partition → ext4 → `fstab` UUID `/mnt/data noatime` → Daten aus interim-`/mnt/data` rüber → Symlinks unverändert lassen → `df -h` beide Platten  
+1. Serial-Check nur `nvme1n1` / `…601885`
+2. GPT + eine Partition 100 % · `mkfs.ext4 -L dg-data`
+3. Interim → `/root/mnt-data-interim-backup` · Dir beiseite → Mount UUID `noatime`
+4. fstab + Baum + Rechte · Symlinks gelassen · Smoke `df` / Schreibtest · RAID unverändert
 
-Inventar-Haken: **SKA0-3** in [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md).
+Inventar: **SKA0-3** in [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) — Mount erledigt.
 
 ---
 
@@ -203,5 +207,10 @@ Inventar-Haken: **SKA0-3** in [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.m
 
 | Datum | Inhalt |
 |-------|--------|
-| 2026-12-04 | Ist: nur 1 NVMe nutzbar; 2. PCI-Controller tot/unbound; Separat-Mount blockiert; Bind-Versuch hängt |
+| 2026-12-04 ~13:07 | Interim-Backups `/root/mnt-data-interim-backup` + `/mnt/data.root-interim` gelöscht |
+| 2026-12-04 ~13:05 | Ollama `OLLAMA_MODELS=/mnt/data/ollama` · ~72G · Root ~27G |
+| 2026-12-04 ~12:53 | Comfy → `/mnt/data/comfy` · systemd + `/opt/comfy` Symlink · Root −35G |
+| 2026-12-04 ~12:50 | **Separat-Mount ✅** `nvme1n1p1` → `/mnt/data` UUID `ef7edd77-…` · fstab · kein RAID-Add |
+| 2026-12-04 12:34 | Re-Check SSH: beide NVMe live; neu blank; Checkliste |
+| 2026-12-04 | Vormittag: nur 1 NVMe; 2. PCI tot; Bind `CSTS=0x0` |
 | 2026-11-08 | Erstfassung GEX45-only, 2×512 GB, Start ~250 GB |
