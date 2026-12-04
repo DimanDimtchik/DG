@@ -21,12 +21,14 @@ Staffelung = weniger Blast-Radius. **Ein** Host pro Freigabe-Fenster, wenn unsic
 
 | # | Host | Rolle | Account | Soll nach Cutover |
 |---|------|-------|---------|-------------------|
-| 1 | `ganz-om.de` (+ `www` falls genutzt) | Dev-CRM | w0217246 | A → GEX · LE auf GEX · `home_url` https |
+| 1 | `ganz-om.de` | Dev-CRM | w0217246 | A → GEX · LE auf GEX · `home_url` https |
 | 2 | `dg.ganz-soft.de` | Code-Kern | w0217246 | A → GEX · Sync-Quelle |
 | 3 | `dg.ganz-om.de` | Firma Ganz OM | w0217246 | A → GEX · eigene DB |
 | 4 | `ganz-soft.de` | CRM (wie Kunde) | w0217246 | A → GEX · **nicht** mit Apex-Mail/SPF verwechseln |
 | 5 | `kontur-cosmetics.de` | Kunde | w0217246 | A → GEX |
 | 6 | `office.iqstrom.com` (+ `www`) | Kunde IQ | w01f1176 | A → GEX · eigene Freigabe |
+
+**Kein Host:** `www.ganz-om.de` — **existiert nicht** als CRM-/Produktseite. Kein Cutover-Ziel, kein LE, kein `home_url`. (Alte KAS-CNAME-Reste oder nginx-`server_name`-Beispiele sind Restmüll / Fantasie, keine echte Instanz.)
 
 **Außerhalb CRM-Cutover-Fenster (eigene Entscheidung):** `shop.ganz-soft.de`, `cloud.ganz-om.de`, `kasse.*`, `license-server.*`, Nextcloud.
 

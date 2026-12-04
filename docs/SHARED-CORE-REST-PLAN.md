@@ -376,7 +376,8 @@ Datei z. B. `/etc/nginx/sites-available/ganz-om.de` (Let’s Encrypt später p
 server {
     listen 80;
     listen [::]:80;
-    server_name ganz-om.de www.ganz-om.de;
+    # nur Apex — www.ganz-om.de existiert nicht als Produkt-/CRM-Host
+    server_name ganz-om.de;
 
     root /var/www/dg-crm/instances/ganz-om.de/public;
     index index.php;

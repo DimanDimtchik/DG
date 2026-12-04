@@ -11,7 +11,7 @@
 | Rolle | Domain |
 |--------|--------|
 | **Code-Kern (Master)** | `dg.ganz-soft.de` — nur CRM-Code; Instanzen ziehen Code von hier |
-| **Dev** | `ganz-om.de` — neue CRM-Installation zum Entwickeln/Testen; wenn ok → auf Master |
+| **Dev** | `ganz-om.de` — neue CRM-Installation zum Entwickeln/Testen; wenn ok → auf Master. **`www.ganz-om.de` existiert nicht** (kein CRM-Host, kein Cutover-Ziel). |
 | **Firma Ganz OM** | `dg.ganz-om.de` — eigenes CRM (Einzelunternehmen), wie produktive Nutzung |
 | **Kunde (künftig GmbH)** | `ganz-soft.de` — CRM für spätere Ganz Soft GmbH, **wie Kunde** behandeln |
 | **Kunde** | `kontur-cosmetics.de`, `office.iqstrom.com` |

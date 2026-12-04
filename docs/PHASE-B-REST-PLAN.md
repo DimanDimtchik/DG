@@ -82,17 +82,17 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 
 ### PB2c4 — Zerlegung CRM-Probe HTTPS (2026-11-12)
 
-**Warum eigener Hostname:** Öffentliches DNS `ganz-om.de` / `www` → All-Inkl. LE HTTP-01 auf GEX für diesen Namen trifft All-Inkl. Probe-Host analog SKC1: **`crm-gex.ganz-soft.de`**.
+**Warum eigener Hostname:** Öffentliches DNS `ganz-om.de` → All-Inkl. LE HTTP-01 auf GEX für diesen Namen trifft All-Inkl. Probe-Host analog SKC1: **`crm-gex.ganz-soft.de`**. **`www.ganz-om.de` ist kein realer Host** (keine Produktseite; siehe [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md)).
 
 #### PB2c4a — Ist (2026-11-12, nur lesen) ✅
 
 | Punkt | Befund |
 |-------|--------|
 | **Ports GEX** | `:80` + `:443` (443 nur durch **`llm.ganz-soft.de`**, SKC1) |
-| **CRM-vHost** | `sites-enabled/ganz-om.de` · `listen 80` only · `server_name ganz-om.de www.ganz-om.de` · root `instances/ganz-om.de/public` |
+| **CRM-vHost** | `sites-enabled/ganz-om.de` · `listen 80` only · `server_name` u. a. `ganz-om.de` (historisch ggf. auch `www.ganz-om.de` im File — **kein** realer Host) · root `instances/ganz-om.de/public` |
 | **CRM-Cert** | **kein** `/etc/letsencrypt/live/ganz-om.de` · live nur `llm.ganz-soft.de` |
 | **Smoke** | `Host: ganz-om.de` HTTP `/login` → **200** · HTTPS gleicher Host → **404** (kein CRM-SSL-Server) |
-| **DNS öffentlich** | `ganz-om.de` / `www` → **85.13.168.110** (All-Inkl) · `crm-gex.ganz-soft.de` noch Catch-all/CNAME All-Inkl (kein A→GEX) |
+| **DNS öffentlich** | `ganz-om.de` → **85.13.168.110** (All-Inkl, Stand PB2c4a) · `www.ganz-om.de` **kein** CRM-Ziel · `crm-gex.ganz-soft.de` noch Catch-all/CNAME All-Inkl (kein A→GEX) |
 | **Instanz** | `instances/ganz-om.de` da · `config/database.local.php` · **kein** `app.local.php` in Instanz/shared (SC2-Wiring weiter offen) |
 | **Nicht** | Certbot · DNS ändern · Cutover (**PB4**) · Ollama-vHost |
 
@@ -160,7 +160,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 
 **Hinweis Ops:** Hetzner-Support für Finnland HEL1 nur **Englisch**.
 
-**PB3 ✅.** **PB4a `ganz-om.de` ✅** (Daten auf GEX, DNS noch All-Inkl). **Nächste Freigabe:** **PB4b** A-Record `ganz-om.de` → GEX · oder PB4a für nächsten Host · kein Massen-DNS.
+**PB3 ✅.** **PB4a `ganz-om.de` ✅** (Daten auf GEX). Apex-A `ganz-om.de` → GEX (`2.29.242.28`) · Login OK (PB4b teilweise). **`www.ganz-om.de` existiert nicht** — kein Cutover. **Weiter:** PB4b 48 h Monitoring · PB4c · oder PB4a nächster Host · kein Massen-DNS.
 
 ---
 
