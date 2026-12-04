@@ -1,6 +1,6 @@
 # Nextcloud `cloud.ganz-om.de` — Cutover-Checkliste (All-Inkl → GEX45)
 
-> Stand: **2026-12-04** · Eigenes Fenster (**nicht** CRM-PB4) · Restore-Hintergrund: [`CLOUD-NEXTCLOUD-RESTORE.md`](CLOUD-NEXTCLOUD-RESTORE.md) · Domains: [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md)  
+> Stand: **2026-12-04 (Go-Live)** · Eigenes Fenster (**nicht** CRM-PB4) · Restore-Hintergrund: [`CLOUD-NEXTCLOUD-RESTORE.md`](CLOUD-NEXTCLOUD-RESTORE.md) · Domains: [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md)  
 > **Kein CRM Shared Core** — Nextcloud ist eigener Stack (Code + `data/` + MariaDB).
 
 **Ziel:** gleiche URL `https://cloud.ganz-om.de` auf GEX45 · Clients (Desktop/Handy) möglichst **ohne** Neu-Einrichtung · Upgrade 34→35 **nach** stabilem Smoke, nicht im Restore.
@@ -40,50 +40,50 @@
 
 | # | Schritt | Status | Hinweis |
 |---|---------|--------|---------|
-| A1 | All-Inkl: `occ maintenance:mode --on` während Dump/Tar | [~] | Während Stream oft an; nach Backup-Ende Quelle wieder aus |
+| A1 | All-Inkl: `occ maintenance:mode --on` während Dump/Tar | [x] | Quelle bleibt Wartung bis D1/C8 | [~] | Während Stream oft an; nach Backup-Ende Quelle wieder aus |
 | A2 | DB-Dump `nextcloud_om` / `d046bc58` → `nextcloud_om.sql.gz` | [x] | 2026-12-04 · ~1,8 MB · SHA256 im Staging |
-| A3 | Voll-Tar Code+`data/` → `cloud.ganz-om.de-files.tar.gz` auf GEX | [~] | Stream 20261204T164004Z (läuft / Größe prüfen) |
-| A4 | SHA256 Tar + MANIFEST im Staging | [ ] | Nach Stream-Ende |
+| A3 | Dateien All-Inkl → GEX Staging | [x] | **2026-12-04** Chunk-Rsync Stamp `20261204T192629Z` · Tree **9,7 GB** · P1 Code ✅ · P2 data ✅ · P3 Photoshop 3,6 GB ✅ · P4 Premiere 3,5 GB ✅ · Skip: `updater-*`, `nextcloud.log` · Monolith-Tar verworfen (EOF/Stall) | [~] | Monolith-Tar **abgebrochen** (EOF/Stall). **Chunk-Rsync** Stamp `20261204T192629Z`: **P1** Code · **P2** data ohne Updater/Log/2×ESD-ZIP · **P3** PhotoshopElements 3,6 GB · **P4** PremiereElements 3,5 GB · Skip: `updater-*`, `nextcloud.log` |
+| A4 | MANIFEST im Staging | [x] | `MANIFEST.txt` (method=`rsync_chunks_p1_p4`, tree_bytes≈10,2 GB) · kein Einzel-Tar-SHA | [ ] | Nach Stream-Ende |
 | A5 | GEX: Ordner Web + Data angelegt, Rechte `www-data` | [x] | |
 | A6 | GEX: DB anlegen + Dump importieren (193 Tabellen) | [x] | |
 | A7 | PHP 8.5 Module (gd/intl/zip/… + gmp/apcu/imagick/redis) | [x] | |
 | A8 | PHP Upload-Limits 16G / memory 512M (FPM+CLI) | [x] | `99-nextcloud-uploads.ini` |
-| A9 | nginx vHost Nextcloud + LE + Holding-503 | [x] | HTTPS 503 „Umzug“ öffentlich OK |
+| A9 | nginx vHost Nextcloud + LE + Holding-503 | [x] | Holding entfernt bei C1 | [x] | HTTPS 503 „Umzug“ öffentlich OK |
 | A10 | Redis-Server lokal (127.0.0.1 + Unix-Socket, `requirepass`, maxmemory 256 MB) | [x] | 2026-12-04 · Secret `/root/nextcloud-cloud.ganz-om.de.redis.secret` · `www-data` ∈ Gruppe `redis` · **kein** UFW 6379 |
 
 ### B — Restore auf GEX (nach Stream-Ende)
 
 | # | Schritt | Status | Hinweis |
 |---|---------|--------|---------|
-| B1 | Tar-Integrität: `sha256sum -c …files.tar.gz.sha256` | [ ] | |
-| B2 | Entpacken nach Staging, dann Code → `/var/www/cloud.ganz-om.de` | [ ] | Nicht CRM-Pfade überschreiben |
-| B3 | `data/` nach `/mnt/data/nextcloud/cloud.ganz-om.de/data` | [ ] | Alte All-Inkl-Pfade nicht als DocumentRoot lassen |
-| B4 | Rechte: Code + data → `www-data` (data beschreibbar) | [ ] | |
-| B5 | `config/config.php` anpassen | [ ] | siehe §3 |
-| B6 | `occ maintenance:mode --on` (Ziel) · `occ status` | [ ] | version 34.0.5, needsDbUpgrade false |
-| B7 | `occ files:scan --all` (kann dauern) | [ ] | |
-| B8 | Redis-Dienst + PHP: Cache/Locking in `config.php` | [~] | Daemon ✅ 2026-12-04 · Snippet `/root/nextcloud-redis.config.php.snippet` nach Restore mergen · APCu lokal + Redis distributed/locking |
+| B1 | Integrität | [x] | Rsync-Parts statt Tar; ZIPs 1:1 Größe | [ ] | |
+| B2 | Code → `/var/www/cloud.ganz-om.de` | [x] | rsync aus Staging-Tree · **1,6 GB** | [ ] | Nicht CRM-Pfade überschreiben |
+| B3 | `data/` → `/mnt/data/nextcloud/cloud.ganz-om.de/data` | [x] | **8,2 GB** | [ ] | Alte All-Inkl-Pfade nicht als DocumentRoot lassen |
+| B4 | Rechte: Code + data → `www-data` | [x] | | [ ] | |
+| B5 | `config/config.php` anpassen | [x] | datadir/DB/HTTPS/Redis Sock `port=0` | [ ] | siehe §3 |
+| B6 | `occ status` | [x] | 34.0.5 · needsDbUpgrade false | [ ] | version 34.0.5, needsDbUpgrade false |
+| B7 | `occ files:scan --all` | [x] | 533 Ordner / 2008 Dateien · 0 Errors | [ ] | |
+| B8 | Redis Cache/Locking in `config.php` | [x] | APCu + Redis Unix-Socket · `port=0` Pflicht | [~] | Daemon ✅ 2026-12-04 · Snippet `/root/nextcloud-redis.config.php.snippet` nach Restore mergen · APCu lokal + Redis distributed/locking |
 
 ### C — Go-Live
 
 | # | Schritt | Status | Hinweis |
 |---|---------|--------|---------|
-| C1 | Umzugssperre aus: Snippet ohne `return 503` · `nginx -t` · reload | [ ] | |
-| C2 | HTTPS `/` → Login (kein 503, gültiges LE) | [ ] | |
+| C1 | Umzugssperre aus | [x] | 2026-12-04 Snippet ohne `return 503` · nginx reload | [ ] | |
+| C2 | HTTPS `/` → Login | [x] | `/` 302 → `/login` **200** | [ ] | |
 | C3 | Login `info@ganz-om.de` (Web) | [ ] | Nutzer |
 | C4 | Passwords-App + Master-Passwort | [ ] | Nutzer |
 | C5 | Datei hochladen / öffnen · Sync Desktop/Handy **ohne** Server-URL-Wechsel | [ ] | |
-| C6 | `occ maintenance:mode --off` | [ ] | |
-| C7 | Cron: `occ` System-Cron / systemd-Timer alle 5 Min | [ ] | |
+| C6 | `occ maintenance:mode --off` | [x] | nach Scan | [ ] | |
+| C7 | Cron alle 5 Min | [x] | `/etc/cron.d/nextcloud-cloud-ganz-om` | [ ] | |
 | C8 | 24–48 h beobachten (Logs, freier Platz `/mnt/data`) | [ ] | |
 
 ### D — Aufräumen / Rollback-Fähigkeit
 
 | # | Schritt | Status | Hinweis |
 |---|---------|--------|---------|
-| D1 | All-Inkl NC read-only / Wartung lassen bis C8 grün | [ ] | Nicht sofort löschen |
-| D2 | Staging-Tar behalten ≥ 7 Tage | [ ] | |
-| D3 | DNS bleibt GEX (bereits gedreht) — Rollback = A zurück All-Inkl | [ ] | nur wenn GEX hapert **und** All-Inkl noch steht |
+| D1 | All-Inkl NC Wartung lassen bis C8 | [~] | Quelle weiter `maintenance=true` | [ ] | Nicht sofort löschen |
+| D2 | Staging behalten ≥ 7 Tage | [~] | `…/20261204T192629Z/` + ältere Truncated/Stalled | [ ] | |
+| D3 | DNS bleibt GEX | [x] | bereits gedreht | [ ] | nur wenn GEX hapert **und** All-Inkl noch steht |
 | D4 | Docs/Domainliste: Host = GEX notieren | [ ] | [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md) |
 | D5 | Optional Update 34.0.6 — **nach** C5 | [ ] | Major 35 eigener Schritt |
 
