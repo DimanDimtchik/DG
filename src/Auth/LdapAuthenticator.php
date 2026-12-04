@@ -211,7 +211,16 @@ final class LdapAuthenticator
         }
 
         $entry = $entries[0];
-        $entry['dn'] = @ldap_get_dn($connection, $search) ?: ($entry['dn'] ?? '');
+        // ldap_get_entries already includes dn; ldap_get_dn needs LDAP\ResultEntry (not the search result).
+        if (!is_string($entry['dn'] ?? null) || $entry['dn'] === '') {
+            $resultEntry = @ldap_first_entry($connection, $search);
+            if ($resultEntry !== false) {
+                $dn = @ldap_get_dn($connection, $resultEntry);
+                if (is_string($dn) && $dn !== '') {
+                    $entry['dn'] = $dn;
+                }
+            }
+        }
 
         return is_array($entry) ? $entry : null;
     }
