@@ -327,6 +327,7 @@ spl_autoload_register(static function (string $class): void {
         'DatevExportSettings' => '/src/Accounting/DatevExportSettings.php',
         'DatevExtfExporter' => '/src/Accounting/DatevExtfExporter.php',
         'DatevExtfBookingParser' => '/src/Accounting/DatevExtfBookingParser.php',
+        'DatevExtfBookingImportService' => '/src/Accounting/DatevExtfBookingImportService.php',
         'PersonAccountService' => '/src/Accounting/PersonAccountService.php',
         'OpenItemsRepository' => '/src/Accounting/OpenItemsRepository.php',
         'CashJournalRepository' => '/src/Accounting/CashJournalRepository.php',

@@ -90,7 +90,7 @@ Heute: Install-Import legt aus PDF/JPG/PNG/XML nur **leere Beleg-Entwürfe** + D
 | **BI6** | Konto-/Steuer-Hinweis (nur Vorschlag, SKR-Instanz) | [x] BI6a–b ✅ 2026-12-02 | 🟡 |
 | **BI7** | Install-Pfad an CRM-Kern anbinden + Hinweistexte | [x] BI7a–b ✅ 2026-12-02 | 🟡🟢 |
 | **BI8** | Gate: strukturierter CSV/Excel-Belegimport (Lexoffice/sevDesk) | [~] BI8a ✅ · BI8b ✅ | 🟢 → später 🟡 |
-| **BI9** | Gate: DATEV EXTF Buchungsstapel | [~] BI9a ✅ · BI9b ✅ | 🟢 → später 🔴 |
+| **BI9** | Gate: DATEV EXTF Buchungsstapel | [x] BI9a–e ✅ | 🟢 |
 | **BI10** | Selftest-Suite + Dev-Smoke-Notiz + Haken Docs | [x] BI10a–c ✅ 2026-12-02 | 🟢🟡🔴 |
 
 **Reihenfolge:** BI0 ✅ → BI1 ✅ → **BI2** → BI3 → BI4 → BI5 → BI6 → BI7 → BI10.  
@@ -797,13 +797,109 @@ Fehlt jede Status-Spalte: **nicht** raten — ganze Datei nur nach ausdrücklich
 |----|---------|-------|--------|
 | BI9a | Spec-only: warum Assistent heute nein ([`IMPORT-FORMATE.md`](IMPORT-FORMATE.md)); eigener Buchungs-Import-Pfad | 🟢 | [x] 2026-12-02 |
 | BI9b | Parser: EXTF-Header + Zeilen → internes Buchungsmodell (nur lesen/Preview) | 🔴 | [x] 2026-12-04 |
-| BI9c | UI Preview + Abgleich Berater/Mandant/SKR; keine stillen Writes | 🟡 | gesperrt |
-| BI9d | Übernahme nur nach Bestätigung → manueller Buchungs-/Import-Pfad (kein Auto-Journal) | 🔴 | gesperrt |
-| BI9e | Synthetische Fixture + Selftest; lokaler Smoke mit Arbeits-PC-Datei (Mensch) | 🔴 | gesperrt |
+| BI9c | UI Preview + Abgleich Berater/Mandant/SKR; keine stillen Writes | 🟡 | [x] 2026-12-04 |
+| BI9d | Übernahme nur nach Bestätigung → manueller Buchungs-/Import-Pfad (kein Auto-Journal) | 🔴 | [x] 2026-12-04 |
+| BI9e | Synthetische Fixture + Selftest; lokaler Smoke mit Arbeits-PC-Datei (Mensch) | 🔴 | [x] 2026-12-04 |
 
 **Prompt BI9a:** `Nur Mini-ID BI9a laut docs/BELEGE-IMPORT-REST-PLAN.md. Nur Spec warum kein Assistent + eigener Buchungs-Pfad. Kein Parser-Code.`
 
-**Implementierung (BI9c+)** erst nach ausdrücklichem Chat-Befehl „BI9c“ (o. Ä.).
+#### BI9e — Fixture + Selftest + Dev-Smoke ✅ 2026-12-04
+
+| Artefakt | Rolle |
+|----------|--------|
+| `docs/testdata/import-fixtures/belege/datev-extf-buchungsstapel-demo.csv` | ausgeglichene Demo + Skip/Gap |
+| `docs/testdata/import-fixtures/belege/datev-extf-buchungsstapel-mismatch.csv` | Berater/Mandant-Abweichung |
+| `bin/datev-extf-booking-bi9e-selftest.php` | Fixture-Selftest ohne DB-Write |
+| `bin/datev-extf-booking-bi9e-smoke.php` | Preview-Smoke · `--file=` · optional `--live` / `--cleanup` |
+
+**Aufruf:**
+
+```bash
+php bin/datev-extf-booking-bi9e-selftest.php
+php bin/datev-extf-booking-bi9e-smoke.php
+php bin/datev-extf-booking-bi9e-smoke.php --file=/pfad/lokaler-stapel.csv
+php bin/datev-extf-booking-bi9e-smoke.php --live
+php bin/datev-extf-booking-bi9e-smoke.php --cleanup
+```
+
+##### UI-Checkliste (Mensch, Dev)
+
+1. Buchhaltung → Steuerberater-Export → **DATEV-Buchungsstapel prüfen**
+2. Fixture `datev-extf-buchungsstapel-demo.csv` (oder lokaler EXTF) hochladen → Vorschau
+3. Optional Mismatch-Fixture: Checkbox „trotzdem“ nötig
+4. Übernehmen → Manuelle Buchungen (`source=datev_extf`); Smoke-Cleanup oder manuell stornieren
+5. **Keine** Produktiv-EXTF ins Git
+
+##### Abnahme BI9e
+
+| Prüfung | Ergebnis |
+|---------|----------|
+| Selftest PASS | ✅ `php bin/datev-extf-booking-bi9e-selftest.php` |
+| Offline-Smoke PASS | ✅ `php bin/datev-extf-booking-bi9e-smoke.php` |
+| `--file=` akzeptiert | ✅ |
+| Kein Produktiv-EXTF in Git | ✅ |
+| Live optional (`--live`) | dokumentiert |
+| UI-Checkliste | ✅ |
+
+**Gate BI9 abgeschlossen** (BI9a–e).
+
+#### BI9d — Übernahme nach Bestätigung → manuelle Buchungsstapel ✅ 2026-12-04
+
+| Artefakt | Rolle |
+|----------|--------|
+| `DatevExtfBookingImportService::commitFromFile` / `commitPending` | Commit-Plan, Bestätigungen, `ManualLedgerService::createBatch` |
+| `views/partials/datev-extf-booking-import.php` | Commit-Form + Mismatch-/Duplikat-Checkbox |
+| `ManualLedgerService` | Zeilen-`posting_date` + `document_field2` |
+| `bin/datev-extf-booking-bi9d-selftest.php` | Selftest ohne Live-DB-Write |
+
+**Festlegungen:**
+
+| Thema | Umsetzung |
+|-------|-----------|
+| Ziel | Manuelle Buchungsstapel (`source=datev_extf`), prüfbar/stornierbar — kein stilles Auto-Journal |
+| Bestätigung | Expliziter Button; bei Berater/Mandant-Abweichung Checkbox „trotzdem“; bei schon importiertem Hash Checkbox Doppelübernahme |
+| Konten | Nur Zeilen mit Konto+Gegenkonto im SKR; unbekannter BU nicht übernommen |
+| Protokoll | `AuditLog` `datev_extf_booking_imported` (Datei, Hash, Zeilen, Batch-IDs) |
+| Beleg-Entwürfe | nein |
+
+##### Abnahme BI9d
+
+| Prüfung | Ergebnis |
+|---------|----------|
+| Selftest PASS | ✅ `php bin/datev-extf-booking-bi9d-selftest.php` |
+| Nur nach Bestätigung / Mismatch-Gate | ✅ |
+| Write über ManualLedger, Audit | ✅ |
+| UI-Spacing-Guard | ✅ |
+
+**Fixture/Smoke:** BI9e ✅
+
+#### BI9c — UI Preview + Berater/Mandant/SKR (kein Write) ✅ 2026-12-04
+
+| Artefakt | Rolle |
+|----------|--------|
+| `src/Accounting/DatevExtfBookingImportService.php` | Staging, Preview mit Instanz-Settings + SKR-Callback, Hash-Warnung |
+| `views/partials/datev-extf-booking-import.php` | Upload/Vorschau auf Steuerberater-Export |
+| `bin/datev-extf-booking-bi9c-selftest.php` | Selftest ohne DB-Write |
+
+**Festlegungen:**
+
+| Thema | Umsetzung |
+|-------|-----------|
+| Einstieg | `buchhaltung-steuerberater-export` — nicht Install, nicht Belege-PDF-Panel |
+| Abgleich | Berater/Mandant vs. `DatevExportSettings`; Konten via `ChartAccountRepository` |
+| Write | Preview ohne Write; Commit = BI9d |
+| Endnutzer | „DATEV-Buchungsstapel prüfen“; Hinweis Belege separat |
+
+##### Abnahme BI9c
+
+| Prüfung | Ergebnis |
+|---------|----------|
+| Selftest PASS | ✅ `php bin/datev-extf-booking-bi9c-selftest.php` |
+| UI Preview + Berater/Mandant/SKR | ✅ |
+| Kein Auto-Journal in Preview | ✅ |
+| UI-Spacing-Guard | ✅ |
+
+**Übernahme:** BI9d ✅ · **Fixture/Smoke:** BI9e ✅
 
 #### BI9a — Spec (verbindlich für BI9b–e) ✅ 2026-12-02
 
@@ -936,7 +1032,7 @@ Konkret für DG (GoBD / Steuerberater / Prüfer):
 | Kein Auto-Journal / kein Write | ✅ |
 | Autoload | ✅ |
 
-**Nicht:** UI Preview (BI9c), Journal-Übernahme (BI9d), Fixture im Repo / Live-Smoke (BI9e).
+**UI/Übernahme/Fixture:** BI9c–e ✅
 
 ---
 

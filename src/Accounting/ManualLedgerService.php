@@ -5,7 +5,17 @@ declare(strict_types=1);
 final class ManualLedgerService
 {
     /**
-     * @param list<array{account_number: string, side: string, amount: float, tax_key?: string, description?: string, contra_account?: string, document_field1?: string}> $lines
+     * @param list<array{
+     *   account_number: string,
+     *   side: string,
+     *   amount: float,
+     *   tax_key?: string,
+     *   description?: string,
+     *   contra_account?: string,
+     *   document_field1?: string,
+     *   document_field2?: string,
+     *   posting_date?: string
+     * }> $lines
      */
     public static function createBatch(
         string $batchDate,
@@ -26,8 +36,9 @@ final class ManualLedgerService
             throw new InvalidArgumentException('Geschäftsjahr ' . $year . ' ist abgeschlossen.');
         }
 
-        $normalized = self::normalizeLines($lines);
+        $normalized = self::normalizeLines($lines, $batchDate);
         self::assertBalanced($normalized);
+        self::assertLinesInFiscalYear($normalized, $year);
 
         $pdo = Database::pdo();
         $pdo->beginTransaction();
@@ -56,7 +67,7 @@ final class ManualLedgerService
             foreach ($normalized as $line) {
                 $insert->execute([
                     'fiscal_year' => $year,
-                    'posting_date' => $batchDate,
+                    'posting_date' => $line['posting_date'],
                     'manual_batch_id' => $batchId,
                     'account_number' => $line['account_number'],
                     'contra_account' => $line['contra_account'],
@@ -65,7 +76,7 @@ final class ManualLedgerService
                     'tax_key' => $line['tax_key'],
                     'description' => $line['description'],
                     'document_field1' => $line['document_field1'],
-                    'document_field2' => '',
+                    'document_field2' => $line['document_field2'],
                     'source' => $source,
                 ]);
             }
@@ -244,9 +255,10 @@ final class ManualLedgerService
      * @param list<array<string, mixed>> $lines
      * @return list<array<string, mixed>>
      */
-    private static function normalizeLines(array $lines): array
+    private static function normalizeLines(array $lines, string $fallbackDate = ''): array
     {
         $skr = ChartOfAccountsSettings::activeSkrType();
+        $fallbackDate = $fallbackDate !== '' ? self::sanitizeDate($fallbackDate) : date('Y-m-d');
         $out = [];
         foreach ($lines as $line) {
             if (!is_array($line)) {
@@ -266,6 +278,8 @@ final class ManualLedgerService
                 $contra = LedgerAccounts::carryForwardAccount($skr);
             }
             $desc = trim((string) ($line['description'] ?? ''));
+            $postingRaw = trim((string) ($line['posting_date'] ?? ''));
+            $postingDate = $postingRaw !== '' ? self::sanitizeDate($postingRaw) : $fallbackDate;
             $out[] = [
                 'account_number' => $account,
                 'contra_account' => mb_substr($contra, 0, 16),
@@ -274,6 +288,8 @@ final class ManualLedgerService
                 'tax_key' => VoucherTaxKeys::sanitizeTaxKey((string) ($line['tax_key'] ?? '')),
                 'description' => $desc,
                 'document_field1' => mb_substr(trim((string) ($line['document_field1'] ?? '')), 0, 36),
+                'document_field2' => mb_substr(trim((string) ($line['document_field2'] ?? '')), 0, 36),
+                'posting_date' => $postingDate,
             ];
         }
         if (count($out) < 2) {
@@ -281,6 +297,22 @@ final class ManualLedgerService
         }
 
         return $out;
+    }
+
+    /**
+     * @param list<array<string, mixed>> $lines
+     */
+    private static function assertLinesInFiscalYear(array $lines, int $year): void
+    {
+        foreach ($lines as $line) {
+            $postingYear = (int) substr((string) ($line['posting_date'] ?? ''), 0, 4);
+            if ($postingYear !== $year) {
+                throw new InvalidArgumentException(
+                    'Buchungsdatum ' . (string) ($line['posting_date'] ?? '')
+                    . ' gehört nicht zum Geschäftsjahr ' . $year . '.'
+                );
+            }
+        }
     }
 
     /**

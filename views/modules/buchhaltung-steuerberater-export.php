@@ -4,12 +4,16 @@
  * @var list<int> $datevExportYears
  * @var array{consultant_number: string, client_number: string} $datevExportSettings
  * @var bool $dbConnected
+ * @var bool $canEdit
+ * @var array<string, mixed>|null $datevExtfPreview
+ * @var bool $datevExtfHasPending
  * @var array{type: string, message: string}|null $flash
  */
 $year = (int) ($datevExportYear ?? (int) date('Y'));
 $years = $datevExportYears ?? [(int) date('Y')];
 $settings = $datevExportSettings ?? DatevExportSettings::forForm();
 $configured = DatevExportSettings::isConfigured();
+$canEdit = (bool) ($canEdit ?? false);
 $base = '/app?page=buchhaltung-steuerberater-export&year=' . (int) $year;
 ?>
 <div class="dg-wrap dg-buchhaltung-steuerberater-export">
@@ -67,6 +71,16 @@ $base = '/app?page=buchhaltung-steuerberater-export&year=' . (int) $year;
     </div>
     <p class="dg-field-hint">Agenda und Addison importieren über Transfer → DATEV-Import-Assistent in der Kanzlei-Software.</p>
   </section>
+
+  <?php
+    View::partial('partials/datev-extf-booking-import', [
+        'canEdit' => $canEdit,
+        'dbConnected' => $dbConnected,
+        'datevExportYear' => $year,
+        'datevExtfPreview' => $datevExtfPreview ?? null,
+        'datevExtfHasPending' => !empty($datevExtfHasPending),
+    ]);
+  ?>
 
   <section class="dg-panel">
     <h2 class="dg-subsection-title">GoBD-Prüferexport</h2>

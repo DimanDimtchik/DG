@@ -745,7 +745,7 @@ final class MenuRegistry
             'buchhaltung-manuelle-buchung' => 'Freie Journalbuchungen ohne Beleg — Soll gleich Haben.',
             'buchhaltung-auswertungen' => 'Bilanz und GuV je Geschäftsjahr für Überblick und Prüfung.',
             'buchhaltung-bankabgleich' => 'CAMT.053 importieren und Umsätze Belegen zuordnen.',
-            'buchhaltung-steuerberater-export' => 'DATEV, Agenda oder Addison — Buchungsstapel und Belege exportieren.',
+            'buchhaltung-steuerberater-export' => 'DATEV, Agenda oder Addison — Buchungsstapel exportieren und DATEV-Stapel prüfen.',
             'buchhaltung-ustva' => 'Umsatzsteuer-Voranmeldung und ELSTER-CSV vorbereiten.',
             'buchhaltung-jahresabschluss' => 'Checkliste, GuV-Abschluss und Saldenvortrag — DIY-Assistent.',
             'buchhaltung-anschaffungsrechner' => 'Barkauf, Leasing, Rate und Miete mit AfA- und Steuerorientierung vergleichen.',

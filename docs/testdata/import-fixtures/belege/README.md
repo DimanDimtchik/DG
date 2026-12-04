@@ -1,10 +1,11 @@
-# Belege-Import Fixtures (BI4a + BI8d)
+# Belege-Import Fixtures (BI4a + BI8d + BI9e)
 
-Testdaten für Client-Vorschläge (E-Rechnung / Text-PDF / Scan-OCR) und **OPOS-Struktur-CSV** (Lexoffice/sevDesk).  
-Firmen und Personen sind **erfunden**. Kein Auto-Buchen — nur Vorschläge / Entwürfe nach Bestätigung.
+Testdaten für Client-Vorschläge (E-Rechnung / Text-PDF / Scan-OCR), **OPOS-Struktur-CSV** (Lexoffice/sevDesk) und **DATEV EXTF Buchungsstapel**.  
+Firmen und Personen sind **erfunden**. Kein Auto-Buchen — nur Vorschläge / Entwürfe / manuelle Stapel nach Bestätigung.
 
 Parser-Ist Welle 1: `assets/js/vendor/dg-einvoice-xml.mjs`, `assets/js/vendor/receipt-parse-core.mjs`, `assets/js/buchhaltung-import.mjs`.  
-OPOS (BI8): `VoucherOposCsvParser` / `VoucherOposCsvImportService`.
+OPOS (BI8): `VoucherOposCsvParser` / `VoucherOposCsvImportService`.  
+DATEV EXTF (BI9): `DatevExtfBookingParser` / `DatevExtfBookingImportService`.
 
 ## Dateien
 
@@ -16,6 +17,8 @@ OPOS (BI8): `VoucherOposCsvParser` / `VoucherOposCsvImportService`.
 | `opos-lexoffice-offen.csv` | OPOS DE `;` | Lexoffice-Aliasse, Offen-Filter, Lücken |
 | `opos-sevdesk-offen.csv` | OPOS EN `,` | sevDesk-Aliasse, EN-Beträge |
 | `opos-ohne-status.csv` | OPOS ohne Status | `treat_all_as_open` |
+| `datev-extf-buchungsstapel-demo.csv` | EXTF 700/21 | ausgeglichene Demo-Zeilen + Skip/Gap |
+| `datev-extf-buchungsstapel-mismatch.csv` | EXTF Berater/Mandant | Abweichung für Confirm-Gate |
 
 ## Erwartete Kernfelder
 
@@ -96,3 +99,32 @@ Synthetisch, anonym. Keine Produktiv-Exporte. Selftest: `php bin/voucher-opos-cs
 **CLI-Smoke (BI8e):** `php bin/voucher-opos-csv-bi8e-smoke.php` (Preview) · `--live` auf Dev-DB · `--file=PFAD` für lokalen Export (nie committen).
 
 **UI-Smoke (Mensch, BI8e):** Belege → „Offene Posten aus CSV“ → Fixture/Export → Vorschau → Entwürfe → Review „CSV-Import“ / Datei-Lücke (nur Dev).
+
+---
+
+## E — DATEV EXTF Buchungsstapel (BI9e)
+
+Synthetisch, anonym. Keine Produktiv-EXTF. Selftest: `php bin/datev-extf-booking-bi9e-selftest.php`.
+
+Konten in der Demo absichtlich SKR-üblich (`1200` Bank, `8400` Erlöse 19 %, `3400` Bezugsnebenkosten). Berater `12345` / Mandant `67890` sind Fixture-Werte.
+
+### `datev-extf-buchungsstapel-demo.csv`
+
+| Erwartung | Soll |
+|-----------|------|
+| Datenzeilen | 9 |
+| Parser-Kandidaten | 7 (ohne 0-Betrag und USD) |
+| Commit-übernehmbar | 6 (3 Paare; Gap-Konto `9999` außen vor) |
+| Skip | 0-Betrag, USD, fehlendes Konto |
+| BU `77` | Hinweis; Schlüssel bei Übernahme geleert |
+
+### `datev-extf-buchungsstapel-mismatch.csv`
+
+| Erwartung | Soll |
+|-----------|------|
+| Berater/Mandant | `99999` / `11111` → Confirm „trotzdem“ nötig |
+| Commit-übernehmbar | 2 (bei erwarteten Settings `12345`/`67890`) |
+
+**CLI-Smoke (BI9e):** `php bin/datev-extf-booking-bi9e-smoke.php` (Preview) · `--live` auf Dev-DB · `--file=PFAD` für lokalen Stapel (nie Produktiv-EXTF committen) · `--cleanup` storniert Smoke-Stapel.
+
+**UI-Smoke (Mensch, BI9e):** Steuerberater-Export → „DATEV-Buchungsstapel prüfen“ → Fixture/lokale Datei → Vorschau → optional Übernehmen → Manuelle Buchungen (nur Dev).

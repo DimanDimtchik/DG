@@ -1,6 +1,6 @@
 # Belege-Import — Stand
 
-> **Plan (tokenarm):** [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) — Welle 1 **BI0–BI7/BI10 ✅** · Gates **BI8a–e ✅** · **BI9a/b ✅** (EXTF-Parser) · **BI9c+** nur nach Auftrag.
+> **Plan (tokenarm):** [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) — Welle 1 **BI0–BI7/BI10 ✅** · Gates **BI8a–e ✅** · **BI9a–e ✅** (EXTF komplett).
 
 ## Implementiert
 
@@ -53,7 +53,7 @@ CRM-Import: eigener Pending-Key `crm_voucher_import_pending` (nicht mit Install 
 | Thema | ID |
 |-------|-----|
 | Struktur-CSV Lexoffice/sevDesk | **BI8** — Spec→Smoke **BI8a–e ✅** (`VoucherOposCsvImportService` + Fixtures + `voucher-opos-csv-bi8e-smoke.php`) |
-| DATEV EXTF Buchungsstapel | **BI9** — Spec **BI9a ✅** · Parser **BI9b ✅** (`DatevExtfBookingParser`); UI/Write **BI9c+** gesperrt (nicht Install-Assistent) |
+| DATEV EXTF Buchungsstapel | **BI9a–e ✅** — Spec/Parser/Preview/Übernahme/Fixture+Smoke (`datev_extf` → Manuelle Buchungen; nicht Install-Assistent) |
 
 ## Referenzen
 
@@ -85,6 +85,13 @@ CRM-Import: eigener Pending-Key `crm_voucher_import_pending` (nicht mit Install 
 - `bin/voucher-opos-csv-bi8e-smoke.php` — Dev-Smoke Preview/`--live`/`--file` (**BI8e**)
 - `docs/testdata/import-fixtures/belege/opos-*.csv` — OPOS-Fixtures (**BI8d**)
 - `src/Accounting/DatevExtfBookingParser.php` — EXTF Buchungsstapel Parser (**BI9b**, kein Write)
+- `src/Accounting/DatevExtfBookingImportService.php` — Preview (**BI9c**) + Commit in manuelle Stapel (**BI9d**)
+- `views/partials/datev-extf-booking-import.php` — EXTF-Upload/Vorschau/Übernahme UI (**BI9c/d**)
 - `bin/datev-extf-booking-bi9b-selftest.php`
+- `bin/datev-extf-booking-bi9c-selftest.php`
+- `bin/datev-extf-booking-bi9d-selftest.php`
+- `bin/datev-extf-booking-bi9e-selftest.php`
+- `bin/datev-extf-booking-bi9e-smoke.php`
+- `docs/testdata/import-fixtures/belege/datev-extf-buchungsstapel-*.csv` — EXTF-Fixtures (**BI9e**)
 - `assets/js/buchhaltung-import.mjs`
 - Plan: [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md)

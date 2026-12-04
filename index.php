@@ -6148,6 +6148,120 @@ switch ($path) {
             exit;
         }
 
+        // POST: DATEV EXTF Buchungsstapel Übernahme (BI9d) → manuelle Buchungsstapel
+        if (
+            $page === 'buchhaltung-steuerberater-export'
+            && $_SERVER['REQUEST_METHOD'] === 'POST'
+            && isset($_POST['crm_datev_extf_commit'])
+            && MenuRegistry::canAccess($user, 'buchhaltung-steuerberater-export')
+        ) {
+            $extfYear = max(2000, (int) ($_GET['year'] ?? $_POST['year'] ?? (int) date('Y')));
+            $extfRedirect = '/app?page=buchhaltung-steuerberater-export&year=' . $extfYear
+                . '#dg-datev-extf-booking-import';
+            if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
+                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                header('Location: ' . $extfRedirect, true, 302);
+                exit;
+            }
+            if (!Database::isConfigured()) {
+                Flash::set('error', 'Datenbank nicht verbunden.');
+                header('Location: ' . $extfRedirect, true, 302);
+                exit;
+            }
+            try {
+                $result = DatevExtfBookingImportService::commitPending((int) $user->id, [
+                    'confirm_mismatch' => !empty($_POST['confirm_mismatch']),
+                    'confirm_duplicate' => !empty($_POST['confirm_duplicate']),
+                ]);
+                if (!empty($result['ok'])) {
+                    Flash::set('success', (string) $result['message']);
+                    $batchYear = $extfYear;
+                    $planLines = is_array($result['plan']['lines'] ?? null) ? $result['plan']['lines'] : [];
+                    if ($planLines !== [] && !empty($planLines[0]['posting_date'])) {
+                        $batchYear = max(2000, (int) substr((string) $planLines[0]['posting_date'], 0, 4));
+                    }
+                    $batchIds = is_array($result['batch_ids'] ?? null) ? $result['batch_ids'] : [];
+                    if ($batchIds !== []) {
+                        $extfRedirect = '/app?page=buchhaltung-manuelle-buchung&year=' . $batchYear;
+                    }
+                } else {
+                    Flash::set('error', (string) ($result['error'] ?? $result['message'] ?? 'Übernahme fehlgeschlagen.'));
+                    $extfRedirect = '/app?page=buchhaltung-steuerberater-export&year=' . $extfYear
+                        . '&extf_preview=1#dg-datev-extf-booking-import';
+                }
+            } catch (Throwable $e) {
+                Flash::set('error', $e->getMessage());
+            }
+            header('Location: ' . $extfRedirect, true, 302);
+            exit;
+        }
+
+        // POST: DATEV EXTF Buchungsstapel Vorschau (BI9c) — kein stilles Journal
+        if (
+            $page === 'buchhaltung-steuerberater-export'
+            && $_SERVER['REQUEST_METHOD'] === 'POST'
+            && isset($_POST['crm_datev_extf_preview'])
+            && MenuRegistry::canAccess($user, 'buchhaltung-steuerberater-export')
+        ) {
+            $extfYear = max(2000, (int) ($_GET['year'] ?? $_POST['year'] ?? (int) date('Y')));
+            $extfRedirect = '/app?page=buchhaltung-steuerberater-export&year=' . $extfYear
+                . '#dg-datev-extf-booking-import';
+            if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
+                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                header('Location: ' . $extfRedirect, true, 302);
+                exit;
+            }
+            if (!Database::isConfigured()) {
+                Flash::set('error', 'Datenbank nicht verbunden.');
+                header('Location: ' . $extfRedirect, true, 302);
+                exit;
+            }
+            try {
+                $extfFile = $_FILES['datev_extf_file'] ?? null;
+                if (!is_array($extfFile)) {
+                    Flash::set('error', 'Keine Datei hochgeladen.');
+                    header('Location: ' . $extfRedirect, true, 302);
+                    exit;
+                }
+                $staged = DatevExtfBookingImportService::stageUploadedFile($extfFile);
+                if (!$staged['ok'] || $staged['path'] === null) {
+                    Flash::set('error', (string) ($staged['error'] ?? 'Upload fehlgeschlagen.'));
+                    header('Location: ' . $extfRedirect, true, 302);
+                    exit;
+                }
+                $previousHash = DatevExtfBookingImportService::loadLastContentHash();
+                $preview = DatevExtfBookingImportService::buildPreview($staged['path'], [
+                    'previous_content_hash' => $previousHash,
+                ]);
+                DatevExtfBookingImportService::clearPending(true);
+                if (!$preview['ok']) {
+                    @unlink($staged['path']);
+                    Flash::set('error', (string) ($preview['error'] ?? 'Vorschau fehlgeschlagen.'));
+                } else {
+                    DatevExtfBookingImportService::storePending(
+                        $staged['path'],
+                        (string) ($staged['filename'] ?? basename($staged['path'])),
+                        (string) ($preview['content_hash'] ?? '')
+                    );
+                    Flash::set(
+                        'success',
+                        sprintf(
+                            'Vorschau: %d prüfbare von %d Zeilen. %s',
+                            (int) ($preview['stats']['candidates'] ?? 0),
+                            (int) ($preview['stats']['total'] ?? 0),
+                            DatevExtfBookingImportService::userPhrasePreviewOnly()
+                        )
+                    );
+                    $extfRedirect = '/app?page=buchhaltung-steuerberater-export&year=' . $extfYear
+                        . '&extf_preview=1#dg-datev-extf-booking-import';
+                }
+            } catch (Throwable $e) {
+                Flash::set('error', $e->getMessage());
+            }
+            header('Location: ' . $extfRedirect, true, 302);
+            exit;
+        }
+
         // POST: OPOS-CSV Vorschau (BI8c)
         if (
             $page === 'buchhaltung-belege'
@@ -9917,6 +10031,13 @@ switch ($path) {
             $datevExportYear = $exportYear;
             $datevExportSettings = DatevExportSettings::forForm();
             $datevExportYears = LedgerRepository::availableYears();
+            $datevExtfPreview = null;
+            $datevExtfHasPending = false;
+            $datevExtfPending = DatevExtfBookingImportService::loadPending();
+            $datevExtfHasPending = $datevExtfPending !== null;
+            if ((string) ($_GET['extf_preview'] ?? '') === '1' && $datevExtfPending !== null) {
+                $datevExtfPreview = DatevExtfBookingImportService::buildPreview($datevExtfPending['path']);
+            }
             $contentTemplate = 'modules/buchhaltung-steuerberater-export';
             $title = 'Steuerberater-Export';
             $currentPage = 'buchhaltung-steuerberater-export';
@@ -13071,6 +13192,8 @@ switch ($path) {
         $oposData = $oposData ?? ['items' => [], 'totals' => ['receivable' => 0.0, 'payable' => 0.0]];
         $datevExportYear = $datevExportYear ?? (int) date('Y');
         $datevExportSettings = $datevExportSettings ?? DatevExportSettings::forForm();
+        $datevExtfPreview = $datevExtfPreview ?? null;
+        $datevExtfHasPending = $datevExtfHasPending ?? false;
         $accountingPaymentSettings = $accountingPaymentSettings ?? AccountingPaymentSettings::forForm();
         $documentPresentationSettings = $documentPresentationSettings ?? DocumentPresentationSettings::forForm();
         $letterheadSettings = $letterheadSettings ?? LetterheadSettings::forForm();
@@ -13660,6 +13783,8 @@ switch ($path) {
             'datevExportYear',
             'datevExportSettings',
             'datevExportYears',
+            'datevExtfPreview',
+            'datevExtfHasPending',
             'cashYear',
             'cashYears',
             'cashEntries',

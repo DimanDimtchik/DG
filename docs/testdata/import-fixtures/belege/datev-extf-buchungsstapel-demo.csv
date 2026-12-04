@@ -1,0 +1,11 @@
+EXTF;700;21;Buchungsstapel;13;20260315120000;20260101;20261231;12345;67890;;Demo Fixture GmbH;;EUR
+Umsatz (ohne Soll/Haben-Kz);Soll/Haben-Kennzeichen;WKZ Umsatz;Kurs;Basis-Umsatz;WKZ Basis-Umsatz;Konto;Gegenkonto (ohne BU-Schlüssel);BU-Schlüssel;Belegdatum;Belegfeld 1;Belegfeld 2;Buchungstext
+119,00;S;EUR;1;;;1200;8400;3;1503;EXTF-DEMO-100;;Bank Zahlung Demo
+119,00;H;EUR;1;;;8400;1200;3;1503;EXTF-DEMO-100;;Erloese 19 Demo
+50,00;S;EUR;1;;;3400;1200;;2003;EXTF-DEMO-200;;Bezugsnebenkosten Demo
+50,00;H;EUR;1;;;1200;3400;;2003;EXTF-DEMO-200;;Bank Gegenbuchung Demo
+25,00;S;EUR;1;;;1200;8400;77;2503;EXTF-DEMO-BU;;BU unbekannt Demo Soll
+25,00;H;EUR;1;;;8400;1200;77;2503;EXTF-DEMO-BU;;BU unbekannt Demo Haben
+10,00;S;EUR;1;;;9999;1200;;1603;EXTF-DEMO-GAP;;Konto fehlt im SKR
+0,00;S;EUR;1;;;1200;8400;;1703;EXTF-DEMO-0;;Nullbetrag
+50,00;S;USD;1;;;1200;8400;;1803;EXTF-DEMO-USD;;Fremdwaehrung
