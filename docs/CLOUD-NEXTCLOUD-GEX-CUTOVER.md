@@ -169,11 +169,11 @@ Ursache vieler Overview-/Log-Meldungen nach Cutover (+ Upgrade auf **35.0.3**):
 |-----|----------|
 | `.mjs` als `application/octet-stream` | nginx `types { text/javascript js mjs; … }` in Static-Location |
 | Security-Header-Warnungen | HSTS + X-Content-Type-Options / Frame / Robots / Referrer / Permitted-Cross-Domain |
-| Log-Spam `clamscan` fehlt | App `files_antivirus` **disabled** (kein ClamAV auf GEX) |
+| Log-Spam `clamscan` fehlt | zuerst App disabled · **2026-12-04 Abend:** ClamAV 1.5.4 + `clamav-daemon` installiert · App wieder **enabled** (`av_mode=socket`, `/var/run/clamav/clamd.ctl`, max 256 MiB, Aktion `onlylog`) |
 | App inkompatibel NC35 | `markdownreadme` disabled |
 | Fehlende Indizes | `occ db:add-missing-indices` |
 | Redis Sock | `redis.port=0` (bereits) |
 | Alte Log-Zähler | `nextcloud.log` rotiert |
 
-**Offen / bewusst später:** MetaVox ohne Team-Folders · Whiteboard-WebSocket · OCRmyPDF · optional ClamAV neu · MariaDB-Tuning (Buffer-Pool etc., Serverinfo-Hinweise).
+**Offen / bewusst später:** MetaVox ohne Team-Folders · Whiteboard-WebSocket · OCRmyPDF · MariaDB-Tuning (Buffer-Pool etc., Serverinfo-Hinweise). **ClamAV ✅**.
 
