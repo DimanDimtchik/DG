@@ -1,0 +1,11 @@
+Anrede;Vorname;Nachname;Firma;E-Mail;Telefon;Login;Kundennummer;Lieferantennummer;Straße;PLZ;Ort;Steuernummer;USt-IdNr;Rolle
+Frau;Nora;Hartmatch;Hartmatch Consulting ALT;nora.hartmatch@ganz-om.de;030 3000 1999;demo-cd-hard-imp-email;;;Musterstraße 1;10115;Berlin;;;kunde
+Herr;Lars;Logindup;Login Variante;lars.logindup.alt@ganz-om.de;030 3000 1998;demo-cd-hard-02;;;Loginweg 2;10115;Berlin;;;kunde
+Frau;Kara;Kundennr;KdNr Variante;kara.kundennr.alt@ganz-om.de;030 3000 1997;demo-cd-hard-imp-kdnr;K-CD-KDNR;;Nummernplatz 3;10115;Berlin;;;kunde
+Firma;;;Ust Demo;ust.demo.alt@ganz-om.de;09771 100099;demo-cd-ust-imp;;;Industriestr. 10;97616;Bad Neustadt an der Saale;;DE 123 456 789;kunde
+Herr;Tim;Taxmann;Taxmann Büro;tim.tax.alt@ganz-om.de;09771 100098;demo-cd-tax-imp;;;Steuerweg 3;97616;Bad Neustadt an der Saale;127 219 40770;;kunde
+Frau;Pia;Ortscheck;Ortscheck KG;pia.ort.alt@ganz-om.de;09771 100097;demo-cd-place-imp;;;Saalestr. 8;DE-97616;Bad Neustadt a.d.S.;;;kunde
+Herr;Theo;Telefon;Telefon Service;theo.tel.alt@ganz-om.de;+49 9771 123456;demo-cd-phone-imp;;;Anrufweg 2;80331;München;;;kunde
+Firma;;;Acme Handl;acme.handl.alt@ganz-om.de;089 555 0199;demo-cd-firma-imp;;;Handelsplatz 4;80331;München;;;kunde
+Firma;;;ACME;acme.combo.alt@ganz-om.de;+49 9771 555111;demo-cd-combo-imp;;;Bahnhofstr. 5;DE-97616;Bad Neustadt a.d.S.;;;kunde
+Frau;Erika;Beispiel;Beta Süd;erika.beispiel@ganz-om.de;089 111 2222;demo-cd-neg-imp;K-CD-NEG2;;Südweg 1;80331;München;;;kunde

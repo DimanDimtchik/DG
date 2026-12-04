@@ -79,6 +79,30 @@ Demo-Logins: `demo-sonst-01` … `demo-sonst-05` · E-Mails `@demo-import.ganz-o
 
 **UI-Smoke (Dev):** Kontakte → Import → Quellsystem **Anderes Programm**, Datei `kontakte-sonstiges.csv`, Standard-Rolle/Modus **Sonstiges**, Rolle erzwingen **aus**, optional Kalender-Haken → Prüflisten Nummern anpassen → Nummernkonflikt → Mitarbeiter prüfen. Noch kein finales Speichern bis Persistenz nachgezogen ist. Selftest: `php bin/contact-import-sonstiges-selftest.php`.
 
+### Doppelgänger Fuzzy (CD6a)
+
+| Datei | Zweck |
+|-------|--------|
+| `kontakte/kontakte-duplikat-seed.csv` | **1. Import** — 10 kanonische Partner (hart + weich Basis) |
+| `kontakte/kontakte-duplikat.csv` | **2. Import** — harte Duplikate + weiche Schreibweisen |
+
+Demo-Logins: `demo-cd-*` · E-Mails `@ganz-om.de` (MX-fähig für Live-Smoke; kein Versand vorgesehen) · Quellsystem **Excel** / **Anderes Programm**.
+
+| Zeile in `kontakte-duplikat.csv` | Erwartung (nach Seed) |
+|----------------------------------|------------------------|
+| Nora gleiche E-Mail | **hart** E-Mail |
+| Lars gleicher Login `demo-cd-hard-02` | **hart** Login |
+| Kara gleiche Kundennummer `K-CD-KDNR` | **hart** KdNr |
+| USt `DE 123 456 789` | **weich** USt-Norm |
+| Steuer `127 219 40770` | **weich** Steuer-Norm |
+| PLZ `DE-97616` + Ort `a.d.S.` | **weich** PLZ/Ort |
+| Telefon `+49 9771 123456` | **weich** Telefon |
+| Firma `Acme Handl` | **weich** Firma-Fuzzy |
+| Combo ACME +49 / DE-PLZ / a.d.S. / Bahnhofstr. | **weich** stark (Firma+Tel+Ort+Straße) |
+| Erika Beta Süd | **kein** Treffer (Negativkontrolle) |
+
+**UI-Smoke (Dev):** Seed importieren (alles neu) → `kontakte-duplikat.csv` → harte Fälle wie bisher `skip`/`update_*` · weiche Fälle in Prüfliste „Ähnlicher Kontakt“ · Negativkontrolle ohne Liste. Aggregat: `php bin/contact-import-duplikat-selftest.php` (**CD6b ✅**). Live-Dev: `php bin/contact-import-duplikat-cd6c-smoke.php` (**CD6c ✅**).
+
 ## Belege (BI4a — Vorschlagsqualität · BI8d — OPOS-CSV)
 
 | Datei | Zweck |

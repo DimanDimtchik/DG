@@ -27,7 +27,7 @@ if (preg_match('#^/media/training/([a-z0-9_-]+)/([a-z0-9_.-]+\.mp4)$#', $path, $
 }
 
 // App-APKs unter /downloads/ — Datei fehlt: klare Meldung (existierende Dateien liefert Apache direkt)
-if (preg_match('#^/downloads/(dg-kalender|dg-mitarbeiter)\.apk$#', $path, $apkMatch)) {
+if (preg_match('#^/downloads/(dg-kalender|dg-mitarbeiter|dg-control)\.apk$#', $path, $apkMatch)) {
     $apkFile = DG_ROOT . '/downloads/' . $apkMatch[1] . '.apk';
     if (is_file($apkFile) && is_readable($apkFile)) {
         header('Content-Type: application/vnd.android.package-archive');
@@ -44,6 +44,13 @@ if (preg_match('#^/downloads/(dg-kalender|dg-mitarbeiter)\.apk$#', $path, $apkMa
         . '<p>Die Installationsdatei liegt noch nicht auf dem Server. Bitte wenden Sie sich an Ihre Firma oder versuchen Sie es später erneut.</p>'
         . '<p><a href="/apps">Zurück zur App-Download-Seite</a></p>'
         . '</body></html>';
+    exit;
+}
+
+// DG Control: /dg-control → Website-Seite /dg-controll (sonst Login-Fallback /app).
+$dgControlPath = strtolower(rtrim($path, '/'));
+if ($dgControlPath === '/dg-control') {
+    header('Location: /dg-controll', true, 301);
     exit;
 }
 
@@ -5728,6 +5735,113 @@ switch ($path) {
             exit;
         }
 
+        // POST: Soft-Match — Entscheidungen speichern (Zuordnen/Neu/Skip anwenden)
+        if ($page === 'kontakte' && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_import_soft_match_commit'])) {
+            if (!MenuRegistry::canAccess($user, 'kontakte')) {
+                header('Location: /app', true, 302);
+                exit;
+            }
+            if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            if (!ContactFileImportService::isAllowed($user)) {
+                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            $result = ContactImportSoftMatch::commitStaging();
+            if ($result === null) {
+                Flash::set('warning', 'Keine ähnlichen Kontakte zum Speichern vorhanden.');
+            } elseif (!$result['ok']) {
+                Flash::set('warning', $result['message']);
+                foreach ($result['errors'] as $err) {
+                    if (count($_SESSION['dg_contact_import_errors'] ?? []) < 40) {
+                        $_SESSION['dg_contact_import_errors'][] = (string) $err;
+                    }
+                }
+            } else {
+                Flash::set('success', $result['message']);
+                if ($result['errors'] !== []) {
+                    $_SESSION['dg_contact_import_errors'] = $result['errors'];
+                }
+            }
+            header('Location: /app?page=kontakte', true, 302);
+            exit;
+        }
+
+        // POST: Soft-Match-Staging verwerfen
+        if ($page === 'kontakte' && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_import_soft_match_discard'])) {
+            if (!MenuRegistry::canAccess($user, 'kontakte')) {
+                header('Location: /app', true, 302);
+                exit;
+            }
+            if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            if (!ContactFileImportService::isAllowed($user)) {
+                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            ContactImportSoftMatch::clearStaging();
+            Flash::set('success', 'Ähnliche-Kontakte-Prüfung verworfen.');
+            header('Location: /app?page=kontakte', true, 302);
+            exit;
+        }
+
+        // POST: Soft-Match-Import — ähnliche Kontakte entscheiden (noch kein Speichern)
+        if ($page === 'kontakte' && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_import_soft_match_resolve'])) {
+            if (!MenuRegistry::canAccess($user, 'kontakte')) {
+                header('Location: /app', true, 302);
+                exit;
+            }
+            if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            if (!ContactFileImportService::isAllowed($user)) {
+                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                header('Location: /app?page=kontakte', true, 302);
+                exit;
+            }
+            $posted = is_array($_POST['soft_row'] ?? null) ? $_POST['soft_row'] : [];
+            $result = ContactImportSoftMatch::resolveSoftFromPost($posted);
+            if ($result === null) {
+                Flash::set('warning', 'Keine offenen ähnlichen Kontakte vorhanden.');
+            } elseif ($result['decided'] < 1) {
+                Flash::set('warning', 'Bitte für die Zeilen Zuordnen, Neu anlegen oder Überspringen wählen.');
+            } elseif ($result['pending'] > 0) {
+                Flash::set(
+                    'success',
+                    $result['decided'] . ' Entscheidung(en) übernommen. Es bleiben noch offene Zeilen.'
+                );
+            } else {
+                $parts = [];
+                if ($result['assigned'] > 0) {
+                    $parts[] = $result['assigned'] . ' zuordnen';
+                }
+                if ($result['created'] > 0) {
+                    $parts[] = $result['created'] . ' neu';
+                }
+                if ($result['skipped'] > 0) {
+                    $parts[] = $result['skipped'] . ' übersprungen';
+                }
+                Flash::set(
+                    'success',
+                    'Ähnliche Kontakte geprüft'
+                    . ($parts !== [] ? (' (' . implode(', ', $parts) . ')') : '')
+                    . '. Noch nicht gespeichert — bitte „Import speichern“.'
+                );
+            }
+            header('Location: /app?page=kontakte', true, 302);
+            exit;
+        }
+
         // POST: Kontakt löschen
         if ($page === 'kontakte' && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_delete'])) {
             if (!MenuRegistry::canAccess($user, 'kontakte') || !RoleResolver::canEdit($user)) {
@@ -10811,6 +10925,10 @@ switch ($path) {
                 $contactImportSonstigesReady = ContactImportSonstigesNumbers::isReadyToCommit();
                 $contactImportSonstigesReadyCount = count(ContactImportSonstigesNumbers::committableProposals());
                 $contactImportSonstigesStaging = ContactImportSonstigesNumbers::getStaging();
+                $contactImportSoftMatches = ContactImportSoftMatch::reviewRows();
+                $contactImportSoftDecided = ContactImportSoftMatch::hasPendingReview()
+                    ? []
+                    : ContactImportSoftMatch::decidedProposals();
                 $contactImportSonstigesSummary = null;
                 if (is_array($contactImportSonstigesStaging)) {
                     $proposalCount = 0;
@@ -13353,6 +13471,8 @@ switch ($path) {
         $contactImportSonstigesReady = $contactImportSonstigesReady ?? false;
         $contactImportSonstigesReadyCount = $contactImportSonstigesReadyCount ?? 0;
         $contactImportSonstigesSummary = $contactImportSonstigesSummary ?? null;
+        $contactImportSoftMatches = $contactImportSoftMatches ?? [];
+        $contactImportSoftDecided = $contactImportSoftDecided ?? [];
         $recipeList = $recipeList ?? [];
         $recipeForm = $recipeForm ?? null;
         $recipeId = $recipeId ?? null;
@@ -14017,6 +14137,8 @@ switch ($path) {
             'contactImportSonstigesReady',
             'contactImportSonstigesReadyCount',
             'contactImportSonstigesSummary',
+            'contactImportSoftMatches',
+            'contactImportSoftDecided',
             'recipeList',
             'recipeForm',
             'recipeId',

@@ -10,6 +10,8 @@
 /** @var list<array<string, mixed>> $contactImportSonstigesStaffSuspects */
 /** @var list<array{row: int, display_name: string, customer_number: string, supplier_number: string}> $contactImportSonstigesSkipped */
 /** @var array{proposals: int, remaps: int, conflicts: int, staff: int}|null $contactImportSonstigesSummary */
+/** @var list<array<string, mixed>> $contactImportSoftMatches */
+/** @var list<array<string, mixed>> $contactImportSoftDecided */
 
 $search = $contactSearch ?? '';
 $roleFilter = $contactRoleFilter ?? '';
@@ -21,6 +23,8 @@ $contactImportSonstigesConflicts = is_array($contactImportSonstigesConflicts ?? 
 $contactImportSonstigesStaffSuspects = is_array($contactImportSonstigesStaffSuspects ?? null) ? $contactImportSonstigesStaffSuspects : [];
 $contactImportSonstigesSkipped = is_array($contactImportSonstigesSkipped ?? null) ? $contactImportSonstigesSkipped : [];
 $contactImportSonstigesSummary = is_array($contactImportSonstigesSummary ?? null) ? $contactImportSonstigesSummary : null;
+$contactImportSoftMatches = is_array($contactImportSoftMatches ?? null) ? $contactImportSoftMatches : [];
+$contactImportSoftDecided = is_array($contactImportSoftDecided ?? null) ? $contactImportSoftDecided : [];
 $baseUrl = '/app?page=kontakte';
 $listExtraQuery = array_filter([
     's' => $search !== '' ? $search : null,
@@ -248,6 +252,11 @@ $filterUrl = static function (string $role) use ($baseUrl, $search, $perPageKey)
     View::partial('partials/contact-import-sonstiges-commit', [
         'contactImportSonstigesReady' => !empty($contactImportSonstigesReady),
         'contactImportSonstigesReadyCount' => (int) ($contactImportSonstigesReadyCount ?? 0),
+        'user' => $user,
+    ]);
+    View::partial('partials/contact-import-soft-match', [
+        'contactImportSoftMatches' => $contactImportSoftMatches,
+        'contactImportSoftDecided' => $contactImportSoftDecided,
         'user' => $user,
     ]);
   ?>

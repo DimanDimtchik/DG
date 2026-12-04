@@ -346,6 +346,202 @@ final class ContactRepository
         return $row ? self::map($row) : null;
     }
 
+    /** CD2b: max. Kandidaten vor Soft-Score (kein Full-Scan). */
+    public const SOFT_DUPLICATE_CANDIDATE_CAP = 25;
+
+    /**
+     * Schlanke Vorfilter für Soft-Duplikate (CD2b).
+     * Mindestens ein Filter-Signal nötig — sonst leere Liste (kein Full-Table-Scan).
+     *
+     * Erwartete Filter-Keys (bereits normiert wo sinnvoll):
+     * - vat_id (z. B. DE123456789)
+     * - tax_number (nur Ziffern)
+     * - postal_code (Ziffernkern)
+     * - phone_suffix (letzte 8 Ziffern)
+     * - company_prefix (Norm-Firmenpräfix, mind. 3 Zeichen)
+     *
+     * @param array<string, string> $filters
+     * @return list<Contact>
+     */
+    public static function findSoftDuplicateCandidates(array $filters, ?int $limit = null): array
+    {
+        $limit = $limit === null ? self::SOFT_DUPLICATE_CANDIDATE_CAP : max(1, min(100, $limit));
+        if (!Database::isConfigured()) {
+            return [];
+        }
+
+        $vat = trim((string) ($filters['vat_id'] ?? ''));
+        $tax = trim((string) ($filters['tax_number'] ?? ''));
+        $postal = trim((string) ($filters['postal_code'] ?? ''));
+        $phoneSuffix = trim((string) ($filters['phone_suffix'] ?? ''));
+        $companyPrefix = trim((string) ($filters['company_prefix'] ?? ''));
+
+        $hasSignal = $vat !== '' || $tax !== '' || $postal !== '' || $phoneSuffix !== '' || $companyPrefix !== '';
+        if (!$hasSignal) {
+            return [];
+        }
+
+        $byId = [];
+        $pdo = Database::pdo();
+
+        if ($vat !== '') {
+            foreach (self::querySoftCandidatesByVat($pdo, $vat, $limit) as $contact) {
+                $byId[$contact->id] = $contact;
+                if (count($byId) >= $limit) {
+                    return array_values($byId);
+                }
+            }
+        }
+        if ($tax !== '') {
+            foreach (self::querySoftCandidatesByTax($pdo, $tax, $limit) as $contact) {
+                $byId[$contact->id] = $contact;
+                if (count($byId) >= $limit) {
+                    return array_values($byId);
+                }
+            }
+        }
+        if ($postal !== '') {
+            foreach (self::querySoftCandidatesByPostal($pdo, $postal, $limit) as $contact) {
+                $byId[$contact->id] = $contact;
+                if (count($byId) >= $limit) {
+                    return array_values($byId);
+                }
+            }
+        }
+        if ($phoneSuffix !== '') {
+            foreach (self::querySoftCandidatesByPhoneSuffix($pdo, $phoneSuffix, $limit) as $contact) {
+                $byId[$contact->id] = $contact;
+                if (count($byId) >= $limit) {
+                    return array_values($byId);
+                }
+            }
+        }
+        if ($companyPrefix !== '' && mb_strlen($companyPrefix) >= 3) {
+            foreach (self::querySoftCandidatesByCompanyPrefix($pdo, $companyPrefix, $limit) as $contact) {
+                $byId[$contact->id] = $contact;
+                if (count($byId) >= $limit) {
+                    return array_values($byId);
+                }
+            }
+        }
+
+        return array_values($byId);
+    }
+
+    /**
+     * @return list<Contact>
+     */
+    private static function querySoftCandidatesByVat(PDO $pdo, string $vatNorm, int $limit): array
+    {
+        // Rohwerte in DB; Vergleich über bereinigte Form (Spaces/Punkte weg).
+        $sql = 'SELECT * FROM dg_contacts
+            WHERE vat_id IS NOT NULL AND TRIM(vat_id) <> \'\'
+              AND (
+                REPLACE(REPLACE(UPPER(TRIM(vat_id)), \' \', \'\'), \'.\', \'\') = :vat
+                OR REPLACE(REPLACE(UPPER(TRIM(vat_id)), \' \', \'\'), \'.\', \'\') = :vat_de
+              )
+            ORDER BY id ASC
+            LIMIT ' . (int) $limit;
+        $vatBare = str_starts_with($vatNorm, 'DE') ? substr($vatNorm, 2) : $vatNorm;
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            'vat' => $vatNorm,
+            'vat_de' => strlen($vatBare) === 9 ? 'DE' . $vatBare : $vatNorm,
+        ]);
+
+        return self::mapContactRows($stmt->fetchAll() ?: []);
+    }
+
+    /**
+     * @return list<Contact>
+     */
+    private static function querySoftCandidatesByTax(PDO $pdo, string $taxDigits, int $limit): array
+    {
+        $sql = 'SELECT * FROM dg_contacts
+            WHERE tax_number IS NOT NULL AND TRIM(tax_number) <> \'\'
+              AND REPLACE(REPLACE(REPLACE(REPLACE(TRIM(tax_number), \'/\', \'\'), \' \', \'\'), \'.\', \'\'), \'-\', \'\') = :tax
+            ORDER BY id ASC
+            LIMIT ' . (int) $limit;
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute(['tax' => $taxDigits]);
+
+        return self::mapContactRows($stmt->fetchAll() ?: []);
+    }
+
+    /**
+     * @return list<Contact>
+     */
+    private static function querySoftCandidatesByPostal(PDO $pdo, string $postalDigits, int $limit): array
+    {
+        $sql = 'SELECT * FROM dg_contacts
+            WHERE address1_postal IS NOT NULL AND TRIM(address1_postal) <> \'\'
+              AND REPLACE(REPLACE(REPLACE(REPLACE(UPPER(TRIM(address1_postal)), \'DE-\', \'\'), \'D-\', \'\'), \' \', \'\'), \'-\', \'\') = :plz
+            ORDER BY id ASC
+            LIMIT ' . (int) $limit;
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute(['plz' => $postalDigits]);
+
+        return self::mapContactRows($stmt->fetchAll() ?: []);
+    }
+
+    /**
+     * @return list<Contact>
+     */
+    private static function querySoftCandidatesByPhoneSuffix(PDO $pdo, string $suffix, int $limit): array
+    {
+        // Grober SQL-Vorfilter (LIKE); Norm-Suffix prüft findSoftCandidates / Score.
+        $like = '%' . $suffix;
+        $sql = 'SELECT * FROM dg_contacts
+            WHERE (
+                (phone_1 IS NOT NULL AND TRIM(phone_1) <> \'\' AND REPLACE(REPLACE(REPLACE(phone_1, \' \', \'\'), \'-\', \'\'), \'/\', \'\') LIKE :s1)
+                OR (phone_2 IS NOT NULL AND TRIM(phone_2) <> \'\' AND REPLACE(REPLACE(REPLACE(phone_2, \' \', \'\'), \'-\', \'\'), \'/\', \'\') LIKE :s2)
+              )
+            ORDER BY id ASC
+            LIMIT ' . (int) $limit;
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute(['s1' => $like, 's2' => $like]);
+
+        return self::mapContactRows($stmt->fetchAll() ?: []);
+    }
+
+    /**
+     * @return list<Contact>
+     */
+    private static function querySoftCandidatesByCompanyPrefix(PDO $pdo, string $prefixNorm, int $limit): array
+    {
+        // LIKE auf Rohfirma; PHP-Norm filtert nach. Kein leeres Prefix (Caller).
+        $like = $prefixNorm . '%';
+        $sql = 'SELECT * FROM dg_contacts
+            WHERE company_name IS NOT NULL AND TRIM(company_name) <> \'\'
+              AND (
+                LOWER(company_name) LIKE :p1
+                OR LOWER(REPLACE(REPLACE(REPLACE(company_name, \'ä\', \'ae\'), \'ö\', \'oe\'), \'ü\', \'ue\')) LIKE :p2
+              )
+            ORDER BY id ASC
+            LIMIT ' . (int) $limit;
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute(['p1' => $like, 'p2' => $like]);
+
+        return self::mapContactRows($stmt->fetchAll() ?: []);
+    }
+
+    /**
+     * @param list<array<string, mixed>> $rows
+     * @return list<Contact>
+     */
+    private static function mapContactRows(array $rows): array
+    {
+        $out = [];
+        foreach ($rows as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $out[] = self::map($row);
+        }
+
+        return $out;
+    }
+
     /**
      * loginExists
      * @param string $login

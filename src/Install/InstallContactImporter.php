@@ -18,6 +18,8 @@ final class InstallContactImporter
      *   on_duplicate?: 'skip'|'update_empty'|'update_all',
      *   seen?: array{email: array<string, true>, login: array<string, true>},
      *   sonstiges_proposals?: list<array<string, mixed>>,
+     *   soft_match_proposals?: list<array<string, mixed>>,
+     *   soft_candidates?: list<Contact|array<string, mixed>>,
      *   sonstiges_next_customer?: callable(): string,
      *   sonstiges_next_supplier?: callable(): string,
      *   sonstiges_customer_document?: array<string, mixed>,
@@ -35,7 +37,8 @@ final class InstallContactImporter
      *   next_offset?: int,
      *   seen?: array{email: array<string, true>, login: array<string, true>},
      *   staged?: bool,
-     *   sonstiges_proposals?: list<array<string, mixed>>
+     *   sonstiges_proposals?: list<array<string, mixed>>,
+     *   soft_match_proposals?: list<array<string, mixed>>
      * }
      */
     public static function importBatch(
@@ -58,6 +61,7 @@ final class InstallContactImporter
                 'seen' => $options['seen'] ?? ['email' => [], 'login' => []],
                 'staged' => ContactImportSonstigesNumbers::isMode((string) ($options['default_role'] ?? '')),
                 'sonstiges_proposals' => $options['sonstiges_proposals'] ?? [],
+                'soft_match_proposals' => $options['soft_match_proposals'] ?? [],
             ];
         }
 
@@ -89,6 +93,14 @@ final class InstallContactImporter
         /** @var list<array<string, mixed>> $sonstigesProposals */
         $sonstigesProposals = is_array($options['sonstiges_proposals'] ?? null)
             ? $options['sonstiges_proposals']
+            : [];
+        /** @var list<array<string, mixed>> $softMatchProposals */
+        $softMatchProposals = is_array($options['soft_match_proposals'] ?? null)
+            ? $options['soft_match_proposals']
+            : [];
+        /** @var list<Contact|array<string, mixed>> $softCandidates */
+        $softCandidates = is_array($options['soft_candidates'] ?? null)
+            ? $options['soft_candidates']
             : [];
         $sonstigesNextCustomer = is_callable($options['sonstiges_next_customer'] ?? null)
             ? $options['sonstiges_next_customer']
@@ -199,6 +211,28 @@ final class InstallContactImporter
 
                 $existing = self::findExistingContact($email, $loginFromFile, $customerNumber, $supplierNumber);
                 $matchHint = $existing !== null ? self::matchHint($existing, $email, $loginFromFile, $customerNumber, $supplierNumber) : '';
+                // CD3b: Soft nur wenn hart leer — nie on_duplicate auto-anwenden.
+                $softMatchFlag = null;
+                if ($existing === null) {
+                    $softHint = self::findSoftMatchHint(
+                        [
+                            'vat_id' => $raw['vat_id'] ?? '',
+                            'tax_number' => $raw['tax_number'] ?? '',
+                            'company' => $companyName,
+                            'first_name' => $firstName,
+                            'last_name' => $lastName,
+                            'phone' => $raw['phone_1'] ?? '',
+                            'postal' => $raw['postal'] ?? '',
+                            'postal_code' => $raw['postal'] ?? '',
+                            'city' => $raw['city'] ?? '',
+                            'street' => $raw['street'] ?? '',
+                        ],
+                        $softCandidates
+                    );
+                    $softMatchFlag = $softHint !== null
+                        ? ContactImportSoftMatch::proposalFlagFromMatch($softHint)
+                        : null;
+                }
 
                 $roleRaw = $forceRole ?? ($raw['contact_role'] ?? '');
                 if ($roleRaw === '') {
@@ -308,6 +342,7 @@ final class InstallContactImporter
                         $payload['login'] = $login;
                     }
 
+                    // Soft: existing_id bleibt null (kein stilles Merge); soft_match für CD4.
                     $sonstigesProposals[] = [
                         'row' => $i + 1,
                         'display_name' => $displayName,
@@ -315,6 +350,7 @@ final class InstallContactImporter
                         'remaps' => $resolved['remaps'],
                         'existing_id' => $existing !== null ? $existing->id : null,
                         'staff_suspect' => $staffSuspect,
+                        'soft_match' => $softMatchFlag,
                         'match_hint' => $matchHint,
                         'create_calendar' => $createCalendar && ContactRepository::isStaffContactRole($role),
                         'calendar_area_id' => $calendarAreaId,
@@ -349,6 +385,29 @@ final class InstallContactImporter
                     $contactId = ContactRepository::save($merged, $existing->id);
                     $updated++;
                     self::markSeen($seen, $emailKey, $existing->login);
+                } elseif ($softMatchFlag !== null) {
+                    // CD3b: weicher Treffer → Prüfliste, kein auto create/update.
+                    $loginBase = $loginFromFile !== '' ? $loginFromFile : ($email !== '' ? $email : $displayName);
+                    $login = InstallCsvHelper::uniqueLogin(
+                        $loginBase,
+                        static fn (string $candidate): bool => ContactRepository::loginExists($candidate)
+                            || isset($seen['login'][strtolower($candidate)])
+                    );
+                    $payload['login'] = $login;
+                    $softMatchProposals[] = [
+                        'row' => $i + 1,
+                        'display_name' => $displayName,
+                        'payload' => $payload,
+                        'existing_id' => null,
+                        'soft_match' => $softMatchFlag,
+                        'match_hint' => '',
+                        'create_calendar' => $createCalendar && ContactRepository::isStaffContactRole($role),
+                        'calendar_area_id' => $calendarAreaId,
+                    ];
+                    self::markSeen($seen, $emailKey, $login);
+                    $processed++;
+                    $offset = $i;
+                    continue;
                 } else {
                     $loginBase = $loginFromFile !== '' ? $loginFromFile : ($email !== '' ? $email : $displayName);
                     $login = InstallCsvHelper::uniqueLogin(
@@ -387,19 +446,28 @@ final class InstallContactImporter
         if ($duplicates > 0) {
             $parts[] = $duplicates . ' Duplikate';
         }
+        $softCount = count($softMatchProposals);
+        if (!$isSonstiges && $softCount > 0) {
+            $parts[] = $softCount . ' ähnliche Kontakte zur Prüfung';
+        }
 
         $message = $done
             ? ('Kontakte: ' . ($parts !== [] ? implode(', ', $parts) : 'keine Änderungen') . '.')
             : sprintf('Kontakte werden importiert … (%d%%)', $progress);
         if ($isSonstiges && $done) {
             $remapCount = 0;
+            $softInSonstiges = 0;
             foreach ($sonstigesProposals as $proposal) {
                 $remapCount += count($proposal['remaps'] ?? []);
+                if (!empty($proposal['soft_match'])) {
+                    $softInSonstiges++;
+                }
             }
             $message = sprintf(
-                'Sonstiges: %d Kontakt-Vorschläge vorbereitet%s.',
+                'Sonstiges: %d Kontakt-Vorschläge vorbereitet (noch nicht gespeichert)%s%s.',
                 count($sonstigesProposals),
-                $remapCount > 0 ? (', ' . $remapCount . ' Nummern-Anpassungen') : ''
+                $remapCount > 0 ? (', ' . $remapCount . ' Nummern-Anpassungen') : '',
+                $softInSonstiges > 0 ? (', ' . $softInSonstiges . ' ähnliche Kontakte zur Prüfung') : ''
             );
         }
 
@@ -414,8 +482,9 @@ final class InstallContactImporter
             'message' => $message,
             'next_offset' => $offset,
             'seen' => $seen,
-            'staged' => $isSonstiges,
+            'staged' => $isSonstiges || $softMatchProposals !== [],
             'sonstiges_proposals' => $sonstigesProposals,
+            'soft_match_proposals' => $softMatchProposals,
         ];
     }
 
@@ -454,6 +523,9 @@ final class InstallContactImporter
         };
     }
 
+    /**
+     * Hartes Matching unverändert (E-Mail / Login / KdNr / LiefNr). CD3a: Soft nur separat.
+     */
     private static function findExistingContact(
         string $email,
         string $login,
@@ -485,6 +557,230 @@ final class InstallContactImporter
         return null;
     }
 
+    /**
+     * CD3a: Hart zuerst; Soft-Hint nur wenn hart leer.
+     * Soft-Kandidaten (CD2b) als Liste — kein Auto-Merge (CD3b/CD4).
+     *
+     * @param array<string, mixed> $rowRaw Import-Rohfelder (vat_id, tax_number, company, …)
+     * @param list<Contact|array<string, mixed>> $softCandidates
+     * @return array{
+     *   existing_id: int,
+     *   score: int|null,
+     *   reasons: list<array{code: string, points?: int}>,
+     *   match_kind: 'hard'|'soft'
+     * }|null
+     */
+    public static function resolveContactMatch(
+        string $email,
+        string $login,
+        string $customerNumber,
+        string $supplierNumber,
+        array $rowRaw = [],
+        array $softCandidates = []
+    ): ?array {
+        $hard = self::findExistingContact($email, $login, $customerNumber, $supplierNumber);
+
+        return self::resolveMatchResult(
+            $hard,
+            $email,
+            $login,
+            $customerNumber,
+            $supplierNumber,
+            $rowRaw,
+            $softCandidates
+        );
+    }
+
+    /**
+     * CD3a: Ergebnisstruktur aus bereits ermitteltem Hart-Treffer (oder null) + Soft-Kandidaten.
+     * Ohne DB testbar — Hart wird injiziert.
+     *
+     * @param array<string, mixed> $rowRaw
+     * @param list<Contact|array<string, mixed>> $softCandidates
+     * @return array{
+     *   existing_id: int,
+     *   score: int|null,
+     *   reasons: list<array{code: string, points?: int}>,
+     *   match_kind: 'hard'|'soft'
+     * }|null
+     */
+    public static function resolveMatchResult(
+        ?Contact $hardExisting,
+        string $email,
+        string $login,
+        string $customerNumber,
+        string $supplierNumber,
+        array $rowRaw = [],
+        array $softCandidates = []
+    ): ?array {
+        if ($hardExisting !== null) {
+            return [
+                'existing_id' => $hardExisting->id,
+                'score' => null,
+                'reasons' => self::hardMatchReasons(
+                    $hardExisting,
+                    $email,
+                    $login,
+                    $customerNumber,
+                    $supplierNumber
+                ),
+                'match_kind' => 'hard',
+            ];
+        }
+
+        return self::findSoftMatchHint($rowRaw, $softCandidates);
+    }
+
+    /**
+     * CD3a: Weicher Treffer nur wenn hart leer (Aufrufer-Pflicht). Score ≥ Mittel-Schwelle.
+     *
+     * @param array<string, mixed> $rowRaw
+     * @param list<Contact|array<string, mixed>> $candidates
+     * @return array{
+     *   existing_id: int,
+     *   score: int,
+     *   reasons: list<array{code: string, points: int}>,
+     *   match_kind: 'soft'
+     * }|null
+     */
+    public static function findSoftMatchHint(array $rowRaw, array $candidates = []): ?array
+    {
+        // CD2b: ohne injizierte Liste → Vorfilter + Cap (DB oder leer ohne Signal).
+        if ($candidates === []) {
+            $candidates = ContactDuplicateMatcher::findSoftCandidates($rowRaw);
+        }
+        if ($candidates === []) {
+            return null;
+        }
+
+        $incoming = ContactDuplicateMatcher::buildSnapshot(self::rowRawForSnapshot($rowRaw));
+        $scoredCandidates = [];
+        foreach ($candidates as $cand) {
+            $prepared = self::candidateForSoftMatch($cand);
+            if ($prepared === null) {
+                continue;
+            }
+            $scoredCandidates[] = $prepared;
+        }
+
+        $best = ContactDuplicateMatcher::pickBestSoftMatch($incoming, $scoredCandidates);
+        if ($best === null) {
+            return null;
+        }
+
+        return [
+            'existing_id' => $best['existing_id'],
+            'score' => $best['score'],
+            'reasons' => $best['reasons'],
+            'match_kind' => 'soft',
+        ];
+    }
+
+    /**
+     * @return list<array{code: string}>
+     */
+    private static function hardMatchReasons(
+        Contact $existing,
+        string $email,
+        string $login,
+        string $customerNumber,
+        string $supplierNumber
+    ): array {
+        $reasons = [];
+        if ($email !== '' && (
+            strtolower(trim($existing->email)) === strtolower($email)
+            || strtolower(trim($existing->email2)) === strtolower($email)
+        )) {
+            $reasons[] = ['code' => 'hard_email'];
+        }
+        if ($login !== '' && $existing->login === $login) {
+            $reasons[] = ['code' => 'hard_login'];
+        }
+        if ($customerNumber !== '' && trim($existing->customerNumber) === $customerNumber) {
+            $reasons[] = ['code' => 'hard_customer_number'];
+        }
+        if ($supplierNumber !== '' && trim($existing->supplierNumber) === $supplierNumber) {
+            $reasons[] = ['code' => 'hard_supplier_number'];
+        }
+        if ($reasons === []) {
+            $reasons[] = ['code' => 'hard_match'];
+        }
+
+        return $reasons;
+    }
+
+    /**
+     * @param array<string, mixed> $rowRaw
+     * @return array<string, mixed>
+     */
+    public static function rowRawForSnapshot(array $rowRaw): array
+    {
+        $company = trim((string) ($rowRaw['company'] ?? $rowRaw['company_name'] ?? ''));
+        $phone = trim((string) ($rowRaw['phone'] ?? $rowRaw['phone_1'] ?? ''));
+        $postal = trim((string) ($rowRaw['postal_code'] ?? $rowRaw['postal'] ?? $rowRaw['address1_postal'] ?? ''));
+        $city = trim((string) ($rowRaw['city'] ?? $rowRaw['address1_city'] ?? ''));
+        $street = trim((string) ($rowRaw['street'] ?? $rowRaw['address1_street'] ?? ''));
+
+        return [
+            'vat_id' => $rowRaw['vat_id'] ?? '',
+            'tax_number' => $rowRaw['tax_number'] ?? '',
+            'company' => $company,
+            'first_name' => $rowRaw['first_name'] ?? '',
+            'last_name' => $rowRaw['last_name'] ?? '',
+            'person' => $rowRaw['person'] ?? '',
+            'phone' => $phone,
+            'postal_code' => $postal,
+            'city' => $city,
+            'street' => $street,
+            'house_number' => $rowRaw['house_number'] ?? '',
+        ];
+    }
+
+    /**
+     * @param Contact|array<string, mixed> $cand
+     * @return array{id: int, snapshot: array<string, mixed>}|null
+     */
+    private static function candidateForSoftMatch(Contact|array $cand): ?array
+    {
+        if ($cand instanceof Contact) {
+            $id = $cand->id;
+            if ($id <= 0) {
+                return null;
+            }
+
+            return [
+                'id' => $id,
+                'snapshot' => ContactDuplicateMatcher::buildSnapshot(self::rowRawForSnapshot([
+                    'vat_id' => $cand->vatId,
+                    'tax_number' => $cand->taxNumber,
+                    'company' => $cand->companyName,
+                    'first_name' => $cand->firstName,
+                    'last_name' => $cand->lastName,
+                    'phone' => $cand->phone1 !== '' ? $cand->phone1 : $cand->phone2,
+                    'postal_code' => $cand->address1Postal,
+                    'city' => $cand->address1City,
+                    'street' => $cand->address1Street,
+                ])),
+            ];
+        }
+
+        $id = (int) ($cand['id'] ?? $cand['existing_id'] ?? 0);
+        if ($id <= 0) {
+            return null;
+        }
+        if (isset($cand['snapshot']) && is_array($cand['snapshot'])) {
+            return [
+                'id' => $id,
+                'snapshot' => ContactDuplicateMatcher::buildSnapshot($cand['snapshot']),
+            ];
+        }
+
+        return [
+            'id' => $id,
+            'snapshot' => ContactDuplicateMatcher::buildSnapshot(self::rowRawForSnapshot($cand)),
+        ];
+    }
+
     private static function matchHint(
         Contact $existing,
         string $email,
@@ -513,11 +809,13 @@ final class InstallContactImporter
     }
 
     /**
+     * Merge-Logik für Duplikat-Update (hart + Soft-Zuordnung CD5a).
+     *
      * @param array<string, mixed> $existing
-     * @param array<string, string> $incoming
+     * @param array<string, mixed> $incoming
      * @return array<string, mixed>
      */
-    private static function mergeIncoming(array $existing, array $incoming, bool $overwrite): array
+    public static function mergeIncoming(array $existing, array $incoming, bool $overwrite): array
     {
         foreach ($incoming as $key => $value) {
             if ($key === 'login') {

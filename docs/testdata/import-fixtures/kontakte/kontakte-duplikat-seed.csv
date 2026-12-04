@@ -1,0 +1,11 @@
+Anrede;Vorname;Nachname;Firma;E-Mail;Telefon;Login;Kundennummer;Lieferantennummer;Straße;PLZ;Ort;Steuernummer;USt-IdNr;Rolle
+Frau;Nora;Hartmatch;Hartmatch Consulting;nora.hartmatch@ganz-om.de;030 3000 1001;demo-cd-hard-01;K-CD-HARD;;Musterstraße 1;10115;Berlin;;;kunde
+Herr;Lars;Logindup;Login Basis GmbH;lars.logindup@ganz-om.de;030 3000 1002;demo-cd-hard-02;K-CD-LOGIN;;Loginweg 2;10115;Berlin;;;kunde
+Frau;Kara;Kundennr;KdNr Basis OHG;kara.kundennr@ganz-om.de;030 3000 1003;demo-cd-hard-03;K-CD-KDNR;;Nummernplatz 3;10115;Berlin;;;kunde
+Firma;;;Ust Demo GmbH;ust.demo@ganz-om.de;09771 100001;demo-cd-ust-01;K-CD-UST;;Industriestr. 10;97616;Bad Neustadt an der Saale;;DE123456789;kunde
+Herr;Tim;Taxmann;Taxmann Büro;tim.taxmann@ganz-om.de;09771 100002;demo-cd-tax-01;K-CD-TAX;;Steuerweg 3;97616;Bad Neustadt an der Saale;127/219/40770;;kunde
+Frau;Pia;Ortscheck;Ortscheck KG;pia.ortscheck@ganz-om.de;09771 100003;demo-cd-place-01;K-CD-PLACE;;Saalestraße 8;97616;Bad Neustadt an der Saale;;;kunde
+Herr;Theo;Telefon;Telefon Service;theo.telefon@ganz-om.de;09771 123456;demo-cd-phone-01;K-CD-PHONE;;Anrufweg 2;80331;München;;;kunde
+Firma;;;Acme Handel GmbH;acme.handel@ganz-om.de;089 555 0100;demo-cd-firma-01;K-CD-FIRMA;;Handelsplatz 4;80331;München;;;kunde
+Firma;;;Acme GmbH;acme.combo@ganz-om.de;09771 555111;demo-cd-combo-01;K-CD-COMBO;;Bahnhofstraße 5;97616;Bad Neustadt an der Saale;;;kunde
+Herr;Max;Anders;Alpha Berlin;max.anders@ganz-om.de;030 4000 9999;demo-cd-neg-01;K-CD-NEG;;Andere Straße 9;10115;Berlin;;;kunde

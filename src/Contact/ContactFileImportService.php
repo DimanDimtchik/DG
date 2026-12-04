@@ -32,6 +32,7 @@ final class ContactFileImportService
      *   message: string,
      *   staged?: bool,
      *   proposal_count?: int,
+     *   soft_match_count?: int,
      *   remap_count?: int
      * }
      */
@@ -88,6 +89,7 @@ final class ContactFileImportService
         }
 
         ContactImportSonstigesNumbers::clearStaging();
+        ContactImportSoftMatch::clearStaging();
 
         $seen = ['email' => [], 'login' => []];
         $options = [
@@ -119,6 +121,7 @@ final class ContactFileImportService
             $options['sonstiges_supplier_document'] = $supplierDoc;
             $options['sonstiges_proposals'] = [];
         }
+        $options['soft_match_proposals'] = [];
 
         $imported = 0;
         $updated = 0;
@@ -130,6 +133,8 @@ final class ContactFileImportService
         $done = false;
         /** @var list<array<string, mixed>> $sonstigesProposals */
         $sonstigesProposals = [];
+        /** @var list<array<string, mixed>> $softMatchProposals */
+        $softMatchProposals = [];
         $lastMessage = '';
 
         try {
@@ -138,6 +143,7 @@ final class ContactFileImportService
                 if ($isSonstiges) {
                     $options['sonstiges_proposals'] = $sonstigesProposals;
                 }
+                $options['soft_match_proposals'] = $softMatchProposals;
                 $batch = InstallContactImporter::importBatch($stored, $offset, $source, $options);
                 $imported += (int) ($batch['imported'] ?? 0);
                 $updated += (int) ($batch['updated'] ?? 0);
@@ -149,6 +155,9 @@ final class ContactFileImportService
                 }
                 if ($isSonstiges && isset($batch['sonstiges_proposals']) && is_array($batch['sonstiges_proposals'])) {
                     $sonstigesProposals = $batch['sonstiges_proposals'];
+                }
+                if (isset($batch['soft_match_proposals']) && is_array($batch['soft_match_proposals'])) {
+                    $softMatchProposals = $batch['soft_match_proposals'];
                 }
                 foreach ($batch['errors'] ?? [] as $err) {
                     if (count($errors) < 40) {
@@ -165,6 +174,39 @@ final class ContactFileImportService
             }
         } finally {
             @unlink($stored);
+        }
+
+        // CD3b: Soft-Treffer aus normalem Import + Sonstiges-Proposals → Session für CD4.
+        $softForSession = $softMatchProposals;
+        if ($isSonstiges) {
+            foreach ($sonstigesProposals as $proposal) {
+                if (!is_array($proposal) || empty($proposal['soft_match'])) {
+                    continue;
+                }
+                $softForSession[] = $proposal;
+            }
+        }
+        $softMatchCount = 0;
+        if ($softForSession !== []) {
+            if ($isSonstiges) {
+                foreach ($softForSession as $idx => $proposal) {
+                    if (!is_array($proposal)) {
+                        continue;
+                    }
+                    $softForSession[$idx]['from_sonstiges'] = true;
+                }
+            }
+            ContactImportSoftMatch::storeStaging([
+                'created_at' => date('c'),
+                'source' => $source,
+                'on_duplicate' => $onDuplicate,
+                'proposals' => $softForSession,
+            ]);
+            $softMatchCount = count(ContactImportSoftMatch::reviewRows([
+                'proposals' => $softForSession,
+            ]));
+        } else {
+            ContactImportSoftMatch::clearStaging();
         }
 
         if ($isSonstiges) {
@@ -206,6 +248,9 @@ final class ContactFileImportService
             if ($staffSuspectCount > 0) {
                 $msg .= ' ' . $staffSuspectCount . ' Mitarbeiter-Verdacht zur Prüfung.';
             }
+            if ($softMatchCount > 0 && !str_contains($msg, 'ähnliche Kontakte')) {
+                $msg .= ' ' . $softMatchCount . ' ähnliche Kontakte zur Prüfung.';
+            }
             if (ContactImportSonstigesNumbers::isReadyToCommit($staging)) {
                 $msg .= ' Import kann gespeichert werden.';
             }
@@ -222,6 +267,7 @@ final class ContactFileImportService
                 'remap_count' => count($remaps),
                 'conflict_count' => $conflictCount,
                 'staff_suspect_count' => $staffSuspectCount,
+                'soft_match_count' => $softMatchCount,
             ];
         }
 
@@ -235,6 +281,9 @@ final class ContactFileImportService
         if ($duplicates > 0) {
             $parts[] = $duplicates . ' Duplikate';
         }
+        if ($softMatchCount > 0) {
+            $parts[] = $softMatchCount . ' ähnliche Kontakte zur Prüfung';
+        }
         $msg = 'Import: ' . ($parts !== [] ? implode(', ', $parts) : 'keine Änderungen') . '.';
 
         return [
@@ -244,6 +293,8 @@ final class ContactFileImportService
             'skipped' => $skipped,
             'errors' => $errors,
             'message' => $msg,
+            'staged' => $softMatchCount > 0,
+            'soft_match_count' => $softMatchCount,
         ];
     }
 
