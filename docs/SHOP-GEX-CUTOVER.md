@@ -96,7 +96,20 @@ Shop-Wartung bleibt **Anwendungs**-Logik (`ShopMaintenance` + Flag `config/.main
 
 ---
 
-## 5. Verweise
+## 5. Ops-Stand (Kurz)
+
+| Punkt | Stand 2026-12-04 |
+|-------|------------------|
+| Produktiv-URL | `https://shop.ganz-soft.de` auf **GEX45** |
+| DocumentRoot | `/var/www/shop.ganz-soft.de` |
+| Öffentlich | Wartung **an** (503 „Shop im Aufbau“) · Admin `/admin/login` |
+| Stripe | bewusst **nicht** live |
+| All-Inkl-Quelle | noch behalten bis Monitoring B5 |
+| CRM Shared Core | **nein** — Shop bleibt eigenes Produkt |
+
+---
+
+## 6. Verweise
 
 - Produkt-Todo: [`SHOP-TODO.md`](SHOP-TODO.md)
 - CRM-Cutover (Shop **außerhalb**): [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md)
