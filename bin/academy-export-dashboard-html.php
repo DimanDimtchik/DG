@@ -99,7 +99,7 @@ if (!str_contains($html, '<base ')) {
     ) ?? $html;
 }
 
-$outDir = DG_ROOT . '/storage/media/training/allgemein';
+$outDir = DG_STORAGE . '/media/training/allgemein';
 if (!is_dir($outDir)) {
     mkdir($outDir, 0775, true);
 }

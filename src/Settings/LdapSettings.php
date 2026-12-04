@@ -34,7 +34,7 @@ final class LdapSettings
             return $cached;
         }
 
-        $path = DG_ROOT . '/config/ldap.local.php';
+        $path = dg_instance_path('config/ldap.local.php');
         if (!is_file($path)) {
             $cached = [];
 

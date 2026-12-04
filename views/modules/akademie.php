@@ -220,9 +220,9 @@ $riskClass = static function (?string $level): string {
   <?php elseif ($academyView === 'modul' && $academyCourse !== null && $academyModule !== null && $academyAssignment !== null && $academyRulesAccepted) : ?>
   <?php
     $videoPath = trim((string) ($academyModule['video_path'] ?? ''));
-    $hasVideo = $videoPath !== '' && is_file(DG_ROOT . '/storage/' . ltrim($videoPath, '/'));
+    $hasVideo = $videoPath !== '' && is_file(DG_STORAGE . '/' . ltrim($videoPath, '/'));
     $vttPath = trim((string) ($academyModule['subtitle_vtt_path'] ?? ''));
-    $hasVtt = $vttPath !== '' && is_file(DG_ROOT . '/storage/' . ltrim($vttPath, '/'));
+    $hasVtt = $vttPath !== '' && is_file(DG_STORAGE . '/' . ltrim($vttPath, '/'));
     $academyReadingText = AcademyModulePresentation::readingText($academyModule);
     $academyCrmTargets = AcademyModulePresentation::crmTargets($academyModule);
   ?>
@@ -321,9 +321,9 @@ $riskClass = static function (?string $level): string {
   <?php elseif ($academyView === 'video-vorschau' && $canManageAcademy && $academyModule !== null) : ?>
   <?php
     $videoPath = trim((string) ($academyModule['video_path'] ?? ''));
-    $hasVideo = $videoPath !== '' && is_file(DG_ROOT . '/storage/' . ltrim($videoPath, '/'));
+    $hasVideo = $videoPath !== '' && is_file(DG_STORAGE . '/' . ltrim($videoPath, '/'));
     $vttPath = trim((string) ($academyModule['subtitle_vtt_path'] ?? ''));
-    $hasVtt = $vttPath !== '' && is_file(DG_ROOT . '/storage/' . ltrim($vttPath, '/'));
+    $hasVtt = $vttPath !== '' && is_file(DG_STORAGE . '/' . ltrim($vttPath, '/'));
     $academyReadingText = AcademyModulePresentation::readingText($academyModule);
     $academyCrmTargets = AcademyModulePresentation::crmTargets($academyModule);
   ?>

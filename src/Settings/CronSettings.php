@@ -12,7 +12,7 @@ final class CronSettings
      */
     public static function retentionToken(): string
     {
-        $local = DG_ROOT . '/config/cron.local.php';
+        $local = dg_instance_path('config/cron.local.php');
         if (is_file($local)) {
     /** @var array<string, mixed> $config */
             $config = require $local;

@@ -99,7 +99,7 @@ final class VideoPublishQueueService
         if (!Database::isConfigured()) {
             return;
         }
-        $stateFile = DG_ROOT . '/storage/video-publish/queue-auto-state.json';
+        $stateFile = DG_STORAGE . '/video-publish/queue-auto-state.json';
         $today = date('Y-m-d H:i'); // max. 1×/Minute
         $state = [];
         if (is_file($stateFile)) {

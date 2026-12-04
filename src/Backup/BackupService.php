@@ -130,7 +130,7 @@ final class BackupService
     {
         $dbConfig = require DG_ROOT . '/config/database.php';
         if (!is_array($dbConfig)) {
-            $dbConfig = require DG_ROOT . '/config/database.local.php';
+            $dbConfig = require dg_instance_path('config/database.local.php');
         }
         $host = (string) ($dbConfig['host'] ?? 'localhost');
         $name = (string) ($dbConfig['database'] ?? $dbConfig['name'] ?? '');
@@ -224,7 +224,7 @@ final class BackupService
 
     private static function copyInstanceStorage(string $filesDir): void
     {
-        $src = DG_ROOT . '/storage';
+        $src = DG_STORAGE;
         if (!is_dir($src)) {
             return;
         }
@@ -238,7 +238,7 @@ final class BackupService
 
     private static function copyLocalConfigs(string $filesDir): void
     {
-        $configFiles = glob(DG_ROOT . '/config/*.local.php') ?: [];
+        $configFiles = glob(dg_instance_path('config/*.local.php')) ?: [];
         foreach ($configFiles as $src) {
             if (!is_file($src)) {
                 continue;

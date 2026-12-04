@@ -28,7 +28,7 @@ final class FileIntegrity
      */
     public static function runIfDue(): void
     {
-        $stateFile = DG_ROOT . '/storage/integrity_last_check.txt';
+        $stateFile = DG_STORAGE . '/integrity_last_check.txt';
         $last = is_readable($stateFile) ? (int) file_get_contents($stateFile) : 0;
 
         if ((time() - $last) < self::CHECK_INTERVAL) {

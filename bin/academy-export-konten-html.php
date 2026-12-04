@@ -155,7 +155,7 @@ HTML;
     return str_replace('</body>', $snippet . "\n</body>", $html);
 }
 
-$outDir = DG_ROOT . '/storage/media/training/konten';
+$outDir = DG_STORAGE . '/media/training/konten';
 if (!is_dir($outDir)) {
     mkdir($outDir, 0775, true);
 }

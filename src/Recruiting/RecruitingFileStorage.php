@@ -25,7 +25,7 @@ final class RecruitingFileStorage
 
     public static function baseDir(): string
     {
-        return DG_ROOT . '/storage/recruiting';
+        return DG_STORAGE . '/recruiting';
     }
 
     /**

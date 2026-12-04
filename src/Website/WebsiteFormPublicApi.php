@@ -84,7 +84,7 @@ final class WebsiteFormPublicApi
 
     private static function allowRate(string $ip): bool
     {
-        $dir = DG_ROOT . '/storage/cache';
+        $dir = DG_STORAGE . '/cache';
         if (!is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir)) {
             return true;
         }

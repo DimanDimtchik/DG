@@ -27,7 +27,7 @@ final class VoucherFileStorage
      */
     public static function baseDir(): string
     {
-        return DG_ROOT . '/storage/vouchers';
+        return DG_STORAGE . '/vouchers';
     }
 
     /**
@@ -370,7 +370,7 @@ final class VoucherFileStorage
         if (!preg_match('#^vouchers/\d+/[A-Za-z0-9_.-]+$#', $relativePath)) {
             return null;
         }
-        $absolute = DG_ROOT . '/storage/' . $relativePath;
+        $absolute = DG_STORAGE . '/' . $relativePath;
 
         return is_file($absolute) ? $absolute : null;
     }

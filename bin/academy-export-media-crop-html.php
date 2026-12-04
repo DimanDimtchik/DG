@@ -38,7 +38,7 @@ if ($user === null || !RoleResolver::isAdmin($user)) {
 
 MediaRepository::ensureTables();
 
-$demoDir = DG_ROOT . '/storage/media/training/media/demo';
+$demoDir = DG_STORAGE . '/media/training/media/demo';
 $variants = [
     'orig' => [
         'file' => 'media-demo-becher.png',
@@ -138,7 +138,7 @@ if ($importOnly) {
     exit(0);
 }
 
-$outDir = DG_ROOT . '/storage/media/training/media';
+$outDir = DG_STORAGE . '/media/training/media';
 
 $layout = [
     'user' => $user,

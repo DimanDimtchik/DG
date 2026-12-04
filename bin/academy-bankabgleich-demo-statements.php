@@ -18,7 +18,7 @@ $writeOnly = in_array('--write-only', $argv, true);
 $importOnly = in_array('--import-only', $argv, true);
 
 $outDirs = [
-    DG_ROOT . '/storage/media/training/bankabgleich/demo',
+    DG_STORAGE . '/media/training/bankabgleich/demo',
     DG_ROOT . '/docs/demo/bankabgleich',
 ];
 
@@ -211,7 +211,7 @@ if (!Database::isConfigured()) {
 
 MigrationRunner::runPending();
 
-$demoDir = DG_ROOT . '/storage/media/training/bankabgleich/demo';
+$demoDir = DG_STORAGE . '/media/training/bankabgleich/demo';
 $totalImported = 0;
 $totalDup = 0;
 foreach ($statements as $stmt) {

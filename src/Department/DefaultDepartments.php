@@ -87,7 +87,7 @@ final class DefaultDepartments
      */
     public static function membersFromConfigFile(): array
     {
-        $path = DG_ROOT . '/config/users.php';
+        $path = dg_instance_path('config/users.php');
         if (!is_readable($path)) {
             return [];
         }

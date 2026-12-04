@@ -221,7 +221,7 @@ final class VoucherDraftImportService
 
     public static function stagingRoot(): string
     {
-        return DG_ROOT . '/storage/belege-import';
+        return DG_STORAGE . '/belege-import';
     }
 
     public static function incomingDir(): string

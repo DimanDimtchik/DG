@@ -10,7 +10,7 @@ final class KichelKnowledgeOverrides
 {
     public static function path(): string
     {
-        return DG_ROOT . '/storage/kichel/knowledge-overrides.json';
+        return DG_STORAGE . '/kichel/knowledge-overrides.json';
     }
 
     /**

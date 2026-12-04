@@ -205,7 +205,7 @@ final class OvertimeReminderService
     /** @return array<string, mixed> */
     private static function loadAutoState(): array
     {
-        $path = DG_ROOT . '/storage/overtime-reminder-state.json';
+        $path = DG_STORAGE . '/overtime-reminder-state.json';
         if (!is_file($path)) {
             return [];
         }
@@ -221,7 +221,7 @@ final class OvertimeReminderService
     /** @param array<string, mixed> $state */
     private static function saveAutoState(array $state): void
     {
-        $dir = DG_ROOT . '/storage';
+        $dir = DG_STORAGE;
         if (!is_dir($dir)) {
             mkdir($dir, 0750, true);
         }
@@ -256,7 +256,7 @@ final class OvertimeReminderService
             $line .= ' FEHLER: ' . implode('; ', $result['errors']);
         }
         $line .= "\n";
-        $logDir = DG_ROOT . '/storage/logs';
+        $logDir = DG_STORAGE . '/logs';
         if (!is_dir($logDir)) {
             mkdir($logDir, 0750, true);
         }

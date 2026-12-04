@@ -37,7 +37,7 @@ final class VoucherOposCsvImportService
 
     public static function stagingDir(): string
     {
-        return DG_ROOT . '/storage/belege-import/opos';
+        return DG_STORAGE . '/belege-import/opos';
     }
 
     public static function userPhraseReviewDrafts(): string

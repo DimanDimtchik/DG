@@ -54,7 +54,7 @@ function durationFromMeta(?array $meta, int $fallback = 120): int
  */
 function ensureCourseWithModule(PDO $pdo, array $spec): void
 {
-    $dir = DG_ROOT . '/storage/media/training/' . $spec['dir'];
+    $dir = DG_STORAGE . '/media/training/' . $spec['dir'];
     $mp4 = $dir . '/' . $spec['file'] . '.mp4';
     if (!is_file($mp4)) {
         fwrite(STDERR, "Fehlt: {$mp4}\n");

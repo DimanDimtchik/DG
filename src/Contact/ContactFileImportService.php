@@ -79,7 +79,7 @@ final class ContactFileImportService
         }
         $isSonstiges = ContactImportSonstigesNumbers::isMode($defaultRole);
 
-        $dir = DG_ROOT . '/storage/contact-import';
+        $dir = DG_STORAGE . '/contact-import';
         if (!is_dir($dir) && !mkdir($dir, 0750, true) && !is_dir($dir)) {
             throw new RuntimeException('Import-Verzeichnis nicht anlegbar.');
         }

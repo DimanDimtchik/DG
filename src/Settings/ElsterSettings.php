@@ -37,7 +37,7 @@ final class ElsterSettings
             return $cached;
         }
 
-        $path = DG_ROOT . '/config/elster.local.php';
+        $path = dg_instance_path('config/elster.local.php');
         if (!is_file($path)) {
             $cached = [];
 

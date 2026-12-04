@@ -199,7 +199,7 @@ final class FirmSwitcherService
      */
     private static function fromLocalConfig(): array
     {
-        $file = DG_ROOT . '/config/firm-switcher.local.php';
+        $file = dg_instance_path('config/firm-switcher.local.php');
         if (!is_readable($file)) {
             return [];
         }

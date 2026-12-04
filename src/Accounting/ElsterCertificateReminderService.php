@@ -96,7 +96,7 @@ final class ElsterCertificateReminderService
         }
 
         $today = date('Y-m-d');
-        $stateFile = DG_ROOT . '/storage/elster/reminder-auto-state.json';
+        $stateFile = DG_STORAGE . '/elster/reminder-auto-state.json';
         $state = [];
         if (is_file($stateFile)) {
             $raw = json_decode((string) file_get_contents($stateFile), true);
@@ -337,7 +337,7 @@ final class ElsterCertificateReminderService
 
     private static function log(string $line): void
     {
-        $dir = DG_ROOT . '/storage/logs';
+        $dir = DG_STORAGE . '/logs';
         if (!is_dir($dir)) {
             @mkdir($dir, 0750, true);
         }

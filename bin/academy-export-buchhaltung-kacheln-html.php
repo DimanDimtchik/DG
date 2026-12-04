@@ -129,7 +129,7 @@ if ($cashEntries === []) {
     $cashTotals = ['in' => 500.00, 'out' => 45.50, 'balance' => 454.50];
 }
 academyWriteHtml(
-    DG_ROOT . '/storage/media/training/kassenbuch/kassenbuch-page.html',
+    DG_STORAGE . '/media/training/kassenbuch/kassenbuch-page.html',
     array_merge($layoutBase, [
         'contentTemplate' => 'modules/buchhaltung-kassenbuch',
         'title' => 'Kassenbuch',
@@ -196,7 +196,7 @@ if (($oposData['items'] ?? []) === []) {
     }
 }
 academyWriteHtml(
-    DG_ROOT . '/storage/media/training/opos/opos-page.html',
+    DG_STORAGE . '/media/training/opos/opos-page.html',
     array_merge($layoutBase, [
         'contentTemplate' => 'modules/buchhaltung-opos',
         'title' => 'Offene Posten',
@@ -226,7 +226,7 @@ if (($profitLoss['income'] ?? []) === [] && ($profitLoss['expense'] ?? []) === [
     ];
 }
 academyWriteHtml(
-    DG_ROOT . '/storage/media/training/guv/guv-page.html',
+    DG_STORAGE . '/media/training/guv/guv-page.html',
     array_merge($layoutBase, [
         'contentTemplate' => 'modules/buchhaltung-auswertungen',
         'title' => 'Bilanz & GuV',
@@ -243,7 +243,7 @@ academyWriteHtml(
 
 // --- Steuerberater-Export ---
 academyWriteHtml(
-    DG_ROOT . '/storage/media/training/steuerberater-export/steuerberater-export-page.html',
+    DG_STORAGE . '/media/training/steuerberater-export/steuerberater-export-page.html',
     array_merge($layoutBase, [
         'contentTemplate' => 'modules/buchhaltung-steuerberater-export',
         'title' => 'Steuerberater-Export',
@@ -300,7 +300,7 @@ if ((int) ($websiteStatsSummary['total'] ?? 0) < 1 && $websiteStatsByDay === [])
     ];
 }
 academyWriteHtml(
-    DG_ROOT . '/storage/media/training/statistik/statistik-page.html',
+    DG_STORAGE . '/media/training/statistik/statistik-page.html',
     array_merge($layoutBase, [
         'contentTemplate' => 'modules/website-statistik',
         'title' => 'Statistik',
@@ -316,7 +316,7 @@ academyWriteHtml(
 );
 
 file_put_contents(
-    DG_ROOT . '/storage/media/training/kassenbuch/buchhaltung-kacheln-export.meta.json',
+    DG_STORAGE . '/media/training/kassenbuch/buchhaltung-kacheln-export.meta.json',
     json_encode([
         'base' => $baseUrl,
         'year' => $year,

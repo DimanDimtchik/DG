@@ -84,7 +84,7 @@ function durationFromMeta(?array $meta, int $fallback = 120): int
 /** @return array<string, mixed>|null */
 function loadMeta(string $slug, string $subdir = 'terminkalender'): ?array
 {
-    $path = DG_ROOT . '/storage/media/training/' . $subdir . '/' . $slug . '.meta.json';
+    $path = DG_STORAGE . '/media/training/' . $subdir . '/' . $slug . '.meta.json';
     if (!is_file($path)) {
         return null;
     }

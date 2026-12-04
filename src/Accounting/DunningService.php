@@ -110,7 +110,7 @@ final class DunningService
             $line .= ' FEHLER: ' . implode('; ', $result['errors']);
         }
         $line .= "\n";
-        $logDir = DG_ROOT . '/storage/logs';
+        $logDir = DG_STORAGE . '/logs';
         if (!is_dir($logDir)) {
             mkdir($logDir, 0750, true);
         }
@@ -120,7 +120,7 @@ final class DunningService
     /** @return array<string, mixed> */
     private static function loadAutoState(): array
     {
-        $path = DG_ROOT . '/storage/dunning-auto-state.json';
+        $path = DG_STORAGE . '/dunning-auto-state.json';
         if (!is_readable($path)) {
             return [];
         }
@@ -136,7 +136,7 @@ final class DunningService
     /** @param array<string, mixed> $state */
     private static function saveAutoState(array $state): void
     {
-        $dir = DG_ROOT . '/storage';
+        $dir = DG_STORAGE;
         if (!is_dir($dir)) {
             mkdir($dir, 0750, true);
         }

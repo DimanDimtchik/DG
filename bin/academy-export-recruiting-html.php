@@ -43,7 +43,7 @@ if ($user === null || !MenuRegistry::canAccess($user, 'hr-stellen')) {
     exit(1);
 }
 
-$outDir = DG_ROOT . '/storage/media/training/recruiting';
+$outDir = DG_STORAGE . '/media/training/recruiting';
 if (!is_dir($outDir)) {
     mkdir($outDir, 0775, true);
 }

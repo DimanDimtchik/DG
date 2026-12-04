@@ -44,7 +44,7 @@ final class DatevExtfBookingImportService
 
     public static function stagingDir(): string
     {
-        return DG_ROOT . '/storage/belege-import/datev-extf';
+        return DG_STORAGE . '/belege-import/datev-extf';
     }
 
     public static function userPhrasePreviewOnly(): string

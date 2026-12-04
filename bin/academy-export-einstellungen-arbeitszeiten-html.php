@@ -44,7 +44,7 @@ if ($user === null || !MenuRegistry::canAccess($user, 'einstellungen')) {
     exit(1);
 }
 
-$outDir = DG_ROOT . '/storage/media/training/einstellungen';
+$outDir = DG_STORAGE . '/media/training/einstellungen';
 if (!is_dir($outDir)) {
     mkdir($outDir, 0775, true);
 }

@@ -61,7 +61,7 @@ final class TimeHoursImportService
             $onConflict = 'skip';
         }
 
-        $dir = DG_ROOT . '/storage/time-hours-import';
+        $dir = DG_STORAGE . '/time-hours-import';
         if (!is_dir($dir) && !mkdir($dir, 0750, true) && !is_dir($dir)) {
             throw new RuntimeException('Import-Verzeichnis nicht anlegbar.');
         }

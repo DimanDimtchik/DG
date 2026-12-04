@@ -29,7 +29,7 @@ if (!Database::isConfigured()) {
     exit(1);
 }
 
-$outDir = DG_ROOT . '/storage/media/training/terminkalender';
+$outDir = DG_STORAGE . '/media/training/terminkalender';
 if (!is_dir($outDir)) {
     mkdir($outDir, 0775, true);
 }

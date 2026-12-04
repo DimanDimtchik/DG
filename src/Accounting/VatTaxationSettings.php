@@ -11,7 +11,7 @@ final class VatTaxationSettings
 
     public static function storageDir(): string
     {
-        return DG_ROOT . '/storage/vat-taxation';
+        return DG_STORAGE . '/vat-taxation';
     }
 
     /**

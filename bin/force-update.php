@@ -11,7 +11,7 @@ echo "Current version: " . App::version() . PHP_EOL;
 
 $state = UpdateChecker::getState();
 $state['force_pending'] = true;
-$stateFile = DG_ROOT . '/storage/update-state.json';
+$stateFile = DG_STORAGE . '/update-state.json';
 if (!is_dir(dirname($stateFile))) {
     mkdir(dirname($stateFile), 0755, true);
 }

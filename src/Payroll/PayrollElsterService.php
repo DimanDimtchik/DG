@@ -22,7 +22,7 @@ final class PayrollElsterService
 
     public static function storageDir(): string
     {
-        return DG_ROOT . '/storage/payroll/elster';
+        return DG_STORAGE . '/payroll/elster';
     }
 
     public static function isLstaLiveFlag(): bool

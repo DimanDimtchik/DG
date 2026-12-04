@@ -12,7 +12,7 @@ final class CompanyProofStorage
 
     public static function storageDir(): string
     {
-        return DG_ROOT . '/storage/company-proofs';
+        return DG_STORAGE . '/company-proofs';
     }
 
     /**

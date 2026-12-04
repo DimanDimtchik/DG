@@ -53,7 +53,7 @@ final class KichelGiiImporter
 
     public static function baseDir(): string
     {
-        return DG_ROOT . '/storage/kichel/gii';
+        return DG_STORAGE . '/kichel/gii';
     }
 
     /**

@@ -601,7 +601,7 @@ final class TimeClockService
     /** @return array<string, mixed> */
     private static function loadAutoCloseState(): array
     {
-        $path = DG_ROOT . '/storage/time-clock-autoclose-state.json';
+        $path = DG_STORAGE . '/time-clock-autoclose-state.json';
         if (!is_file($path)) {
             return [];
         }
@@ -617,7 +617,7 @@ final class TimeClockService
     /** @param array<string, mixed> $state */
     private static function saveAutoCloseState(array $state): void
     {
-        $dir = DG_ROOT . '/storage';
+        $dir = DG_STORAGE;
         if (!is_dir($dir)) {
             mkdir($dir, 0750, true);
         }
@@ -635,7 +635,7 @@ final class TimeClockService
             $line .= ' FEHLER: ' . $error;
         }
         $line .= "\n";
-        $logDir = DG_ROOT . '/storage/logs';
+        $logDir = DG_STORAGE . '/logs';
         if (!is_dir($logDir)) {
             mkdir($logDir, 0750, true);
         }

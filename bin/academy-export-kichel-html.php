@@ -43,7 +43,7 @@ if ($user === null) {
     exit(1);
 }
 
-$outDir = DG_ROOT . '/storage/media/training/kichel';
+$outDir = DG_STORAGE . '/media/training/kichel';
 if (!is_dir($outDir)) {
     mkdir($outDir, 0775, true);
 }

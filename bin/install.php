@@ -65,7 +65,7 @@ if ($apiAction !== '') {
     exit;
 }
 
-$lockFile = DG_ROOT . '/storage/.installed';
+$lockFile = DG_STORAGE . '/.installed';
 if (is_file($lockFile)) {
     http_response_code(403);
     echo '<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Gesperrt</title></head>';
@@ -76,7 +76,7 @@ if (is_file($lockFile)) {
 }
 
 // Vorausfüllung aus Shop/KDV (storage/install-prefill.json)
-$installPrefillFile = DG_ROOT . '/storage/install-prefill.json';
+$installPrefillFile = DG_STORAGE . '/install-prefill.json';
 if (is_readable($installPrefillFile)) {
     $prefillRaw = json_decode((string) file_get_contents($installPrefillFile), true);
     if (is_array($prefillRaw)) {
@@ -435,7 +435,7 @@ function performInstallation(array $wizard, bool $deferLock = false): array
                 mkdir($path, 0755, true);
             }
         }
-        file_put_contents(DG_ROOT . '/storage/.htaccess', "Deny from all\n");
+        file_put_contents(DG_STORAGE . '/.htaccess', "Deny from all\n");
 
         // Boot the app for migrations and settings
         require_once DG_ROOT . '/src/autoload.php';
@@ -742,7 +742,7 @@ function systemChecks(): array
     $checks['json']       = extension_loaded('json');
     $checks['ZipArchive'] = class_exists('ZipArchive');
     $checks['config/ beschreibbar'] = is_writable(DG_ROOT . '/config') || is_writable(DG_ROOT);
-    $checks['storage/ beschreibbar'] = is_writable(DG_ROOT . '/storage') || (!is_dir(DG_ROOT . '/storage') && is_writable(DG_ROOT));
+    $checks['storage/ beschreibbar'] = is_writable(DG_STORAGE) || (!is_dir(DG_STORAGE) && is_writable(DG_ROOT));
     $checks['mail() verfügbar'] = function_exists('mail');
     return $checks;
 }

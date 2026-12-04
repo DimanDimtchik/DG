@@ -33,7 +33,7 @@ final class FirmSsoService
         if (self::$configCache !== null) {
             return self::$configCache === [] ? null : self::$configCache;
         }
-        $file = DG_ROOT . '/config/firm-sso.local.php';
+        $file = dg_instance_path('config/firm-sso.local.php');
         if (!is_readable($file)) {
             self::$configCache = [];
 

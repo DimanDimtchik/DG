@@ -50,13 +50,13 @@ function durationFromMeta(?array $meta, int $fallback = 120): int
 }
 
 $slug = 'bankabgleich-ueberblick';
-$mp4 = DG_ROOT . '/storage/media/training/bankabgleich/' . $slug . '.mp4';
+$mp4 = DG_STORAGE . '/media/training/bankabgleich/' . $slug . '.mp4';
 if (!is_file($mp4)) {
     fwrite(STDERR, "Fehlt: {$mp4}\n");
     exit(1);
 }
 
-$metaPath = DG_ROOT . '/storage/media/training/bankabgleich/' . $slug . '.meta.json';
+$metaPath = DG_STORAGE . '/media/training/bankabgleich/' . $slug . '.meta.json';
 $meta = is_file($metaPath) ? json_decode((string) file_get_contents($metaPath), true) : null;
 $sec = durationFromMeta(is_array($meta) ? $meta : null, 150);
 

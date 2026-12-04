@@ -22,7 +22,7 @@ final class WebsiteFormFileStorage
 
     public static function baseDir(): string
     {
-        return DG_ROOT . '/storage/website-forms';
+        return DG_STORAGE . '/website-forms';
     }
 
     public static function submissionDir(int $formId, int $submissionId): string

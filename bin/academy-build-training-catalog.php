@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 define('DG_ROOT', dirname(__DIR__));
 
-$root = DG_ROOT . '/storage/media/training';
+$root = DG_STORAGE . '/media/training';
 $outFile = DG_ROOT . '/src/Academy/data/training-catalog.php';
 
 if (!is_dir($root)) {

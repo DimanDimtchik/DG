@@ -26,7 +26,7 @@ final class TimeAbsenceEvidenceStorage
 
     public static function baseDir(): string
     {
-        return DG_ROOT . '/storage/time-absences';
+        return DG_STORAGE . '/time-absences';
     }
 
     public static function tableReady(): bool

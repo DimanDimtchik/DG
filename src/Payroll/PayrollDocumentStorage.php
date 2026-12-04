@@ -8,7 +8,7 @@ final class PayrollDocumentStorage
 {
     public static function baseDir(): string
     {
-        return DG_ROOT . '/storage/payroll';
+        return DG_STORAGE . '/payroll';
     }
 
     public static function ensureBase(): void

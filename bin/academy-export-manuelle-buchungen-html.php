@@ -42,7 +42,7 @@ if ($user === null || !MenuRegistry::canAccess($user, 'buchhaltung-manuelle-buch
     exit(1);
 }
 
-$outDir = DG_ROOT . '/storage/media/training/manuelle-buchungen';
+$outDir = DG_STORAGE . '/media/training/manuelle-buchungen';
 if (!is_dir($outDir)) {
     mkdir($outDir, 0775, true);
 }

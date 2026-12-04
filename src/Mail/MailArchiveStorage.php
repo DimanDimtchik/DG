@@ -12,7 +12,7 @@ final class MailArchiveStorage
      */
     public static function baseDir(): string
     {
-        return DG_ROOT . '/storage/mail/sent';
+        return DG_STORAGE . '/mail/sent';
     }
 
     /**
@@ -21,7 +21,7 @@ final class MailArchiveStorage
      */
     public static function inboxBaseDir(): string
     {
-        return DG_ROOT . '/storage/mail/inbox';
+        return DG_STORAGE . '/mail/inbox';
     }
 
     /**

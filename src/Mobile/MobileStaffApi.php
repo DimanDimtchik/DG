@@ -488,7 +488,7 @@ final class MobileStaffApi
         $abs = DG_ROOT . '/' . ltrim(str_replace('\\', '/', $pathRel), '/');
         if (!is_file($abs)) {
             // try storage-relative
-            $abs2 = DG_ROOT . '/storage/' . ltrim(str_replace('\\', '/', $pathRel), '/');
+            $abs2 = DG_STORAGE . '/' . ltrim(str_replace('\\', '/', $pathRel), '/');
             $abs = is_file($abs2) ? $abs2 : $abs;
         }
         if (!is_file($abs)) {

@@ -23,7 +23,7 @@ final class ContactFileStorage
      */
     public static function baseDir(): string
     {
-        return DG_ROOT . '/storage/contacts';
+        return DG_STORAGE . '/contacts';
     }
 
     /**
@@ -299,7 +299,7 @@ final class ContactFileStorage
         if (!preg_match('#^contacts/\d+/[a-z0-9_.-]+$#i', $relativePath)) {
             return null;
         }
-        $absolute = DG_ROOT . '/storage/' . $relativePath;
+        $absolute = DG_STORAGE . '/' . $relativePath;
         if (!is_file($absolute)) {
             return null;
         }

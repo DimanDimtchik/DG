@@ -262,7 +262,7 @@ final class AcademyRepository
         if ($rel === '') {
             return null;
         }
-        $abs = DG_ROOT . '/storage/' . ltrim($rel, '/');
+        $abs = DG_STORAGE . '/' . ltrim($rel, '/');
 
         return is_file($abs) ? $abs : null;
     }
@@ -286,7 +286,7 @@ final class AcademyRepository
         if ($rel === '' || !preg_match('#^media/training/[a-z0-9_-]+/[a-z0-9_.-]+\.mp4$#', $rel)) {
             return null;
         }
-        $abs = DG_ROOT . '/storage/' . $rel;
+        $abs = DG_STORAGE . '/' . $rel;
 
         return is_file($abs) ? '/' . $rel : null;
     }

@@ -18,7 +18,7 @@ require dirname(__DIR__) . '/bootstrap.php';
 
 $pdo = Database::pdo();
 
-$data = require DG_ROOT . '/config/users.php';
+$data = require dg_instance_path('config/users.php');
 
 
 

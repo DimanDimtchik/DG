@@ -327,7 +327,7 @@ final class VacationPlanningReminderService
     /** @return array<string, mixed> */
     private static function loadAutoState(): array
     {
-        $path = DG_ROOT . '/storage/vacation-planning-reminder-state.json';
+        $path = DG_STORAGE . '/vacation-planning-reminder-state.json';
         if (!is_file($path)) {
             return [];
         }
@@ -343,7 +343,7 @@ final class VacationPlanningReminderService
     /** @param array<string, mixed> $state */
     private static function saveAutoState(array $state): void
     {
-        $dir = DG_ROOT . '/storage';
+        $dir = DG_STORAGE;
         if (!is_dir($dir)) {
             @mkdir($dir, 0755, true);
         }

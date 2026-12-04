@@ -10,7 +10,7 @@ final class KasSettings
      */
     public static function config(): array
     {
-        $path = DG_ROOT . '/config/kas.local.php';
+        $path = dg_instance_path('config/kas.local.php');
         if (!is_readable($path)) {
             return self::empty();
         }

@@ -7,7 +7,7 @@ declare(strict_types=1);
 final class LicenseGuard
 {
     private const LICENSE_SERVER = 'https://license-server.ganz-soft.de/check';
-    private const STATE_FILE     = '/storage/license_state.json';
+    private const STATE_FILE     = '/license_state.json';
     private const CHECK_INTERVAL = 86400; // 24h
     private const GRACE_DAYS     = 7;
 
@@ -17,7 +17,7 @@ final class LicenseGuard
     public static function verify(): void
     {
         // Bypass for localhost development
-        if ($_SERVER['HTTP_HOST'] ?? '' === 'localhost:8080') {
+        if (($_SERVER['HTTP_HOST'] ?? '') === 'localhost:8080') {
             return;
         }
         // CLI tools (updates, migrations, seeds) must not be blocked by license UI.
@@ -87,7 +87,7 @@ final class LicenseGuard
      */
     public static function licenseKey(): string
     {
-        $file = DG_ROOT . '/config/license.php';
+        $file = dg_instance_path('config/license.php');
         if (!is_readable($file)) {
             return '';
         }
@@ -187,7 +187,7 @@ final class LicenseGuard
      */
     private static function loadState(): array
     {
-        $file = DG_ROOT . self::STATE_FILE;
+        $file = DG_STORAGE . self::STATE_FILE;
         if (!is_readable($file)) {
             return [];
         }
@@ -199,10 +199,10 @@ final class LicenseGuard
      */
     private static function saveState(array $state): void
     {
-        $dir = dirname(DG_ROOT . self::STATE_FILE);
+        $dir = dirname(DG_STORAGE . self::STATE_FILE);
         if (!is_dir($dir)) {
             @mkdir($dir, 0755, true);
         }
-        @file_put_contents(DG_ROOT . self::STATE_FILE, json_encode($state, JSON_PRETTY_PRINT));
+        @file_put_contents(DG_STORAGE . self::STATE_FILE, json_encode($state, JSON_PRETTY_PRINT));
     }
 }

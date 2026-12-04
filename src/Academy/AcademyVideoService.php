@@ -199,7 +199,7 @@ final class AcademyVideoService
     public static function ensureStorageDir(string $storageSegment): string
     {
         $segment = self::safeStorageSegment($storageSegment);
-        $dir = DG_ROOT . '/storage/media/training/' . $segment;
+        $dir = DG_STORAGE . '/media/training/' . $segment;
         if (!is_dir($dir) && !mkdir($dir, 0755, true) && !is_dir($dir)) {
             throw new RuntimeException('Trainingsverzeichnis konnte nicht erstellt werden.');
         }

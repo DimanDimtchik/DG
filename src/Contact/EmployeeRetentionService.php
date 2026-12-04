@@ -131,7 +131,7 @@ final class EmployeeRetentionService
     private static function logPurge(int $count, string $source): void
     {
         $line = date('c') . " employee-retention ({$source}) bereinigt: {$count}\n";
-        $logDir = DG_ROOT . '/storage/logs';
+        $logDir = DG_STORAGE . '/logs';
         if (!is_dir($logDir)) {
             mkdir($logDir, 0750, true);
         }

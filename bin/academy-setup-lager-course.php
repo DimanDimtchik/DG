@@ -46,7 +46,7 @@ function durationFromMeta(?array $meta, int $fallback = 120): int
 /** @return array<string, mixed>|null */
 function loadMeta(string $slug): ?array
 {
-    $path = DG_ROOT . '/storage/media/training/lager/' . $slug . '.meta.json';
+    $path = DG_STORAGE . '/media/training/lager/' . $slug . '.meta.json';
     if (!is_file($path)) {
         return null;
     }

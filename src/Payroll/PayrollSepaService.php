@@ -66,7 +66,7 @@ final class PayrollSepaService
 
     public static function storageDir(): string
     {
-        return DG_ROOT . '/storage/payroll/sepa';
+        return DG_STORAGE . '/payroll/sepa';
     }
 
     public static function endToEndId(int $runId, int $contactId): string

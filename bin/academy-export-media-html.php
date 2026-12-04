@@ -44,7 +44,7 @@ if ($user === null || !RoleResolver::isAdmin($user)) {
 
 MediaRepository::ensureTables();
 
-$outDir = DG_ROOT . '/storage/media/training/media';
+$outDir = DG_STORAGE . '/media/training/media';
 if (!is_dir($outDir)) {
     mkdir($outDir, 0775, true);
 }

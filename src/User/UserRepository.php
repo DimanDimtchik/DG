@@ -607,7 +607,7 @@ final class UserRepository
     private static function loadFile(): array
     {
         if (self::$fileData === null) {
-            $path = DG_ROOT . '/config/users.php';
+            $path = dg_instance_path('config/users.php');
             if (!is_file($path)) {
                 // Platzhalter-Instanz ohne DB/users.php (z. B. ganz-om.de vor CRM-Install)
                 self::$fileData = ['users' => [], 'departments' => []];

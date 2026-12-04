@@ -13,7 +13,7 @@ if (strcasecmp($path, '/login') === 0) {
 
 if (preg_match('#^/media/training/([a-z0-9_-]+)/([a-z0-9_.-]+\.mp4)$#', $path, $trainingVideoMatch)) {
     $rel = 'media/training/' . $trainingVideoMatch[1] . '/' . $trainingVideoMatch[2];
-    $file = DG_ROOT . '/storage/' . $rel;
+    $file = DG_STORAGE . '/' . $rel;
     if (!is_file($file) || !is_readable($file)) {
         http_response_code(404);
         echo 'Nicht gefunden.';
@@ -774,7 +774,7 @@ switch ($path) {
             $username = trim((string) ($_POST['username'] ?? ''));
             $password = (string) ($_POST['password'] ?? '');
 
-            if (!Database::isConfigured() && !is_file(DG_ROOT . '/config/users.php')) {
+            if (!Database::isConfigured() && !is_file(dg_instance_path('config/users.php'))) {
                 $error = 'Anmeldung nicht möglich — für diese Domain ist das CRM noch nicht eingerichtet (keine Datenbank).';
             } elseif ($username === '' || $password === '') {
                 $error = 'Bitte Benutzername und Passwort eingeben.';
@@ -8892,7 +8892,7 @@ switch ($path) {
                     http_response_code(404);
                     exit;
                 }
-                $path = DG_ROOT . '/storage/' . $rel;
+                $path = DG_STORAGE . '/' . $rel;
                 if (!is_file($path)) {
                     http_response_code(404);
                     exit;

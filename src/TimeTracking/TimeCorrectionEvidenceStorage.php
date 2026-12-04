@@ -18,7 +18,7 @@ final class TimeCorrectionEvidenceStorage
 
     public static function baseDir(): string
     {
-        return DG_ROOT . '/storage/time-corrections';
+        return DG_STORAGE . '/time-corrections';
     }
 
     public static function tableReady(): bool

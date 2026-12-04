@@ -15,7 +15,7 @@ $defaults = [
     'collation' => 'utf8mb4_unicode_ci',
 ];
 
-$local = DG_ROOT . '/config/database.local.php';
+$local = dg_instance_path('config/database.local.php');
 if (is_readable($local)) {
     $overrides = require $local;
     if (is_array($overrides)) {

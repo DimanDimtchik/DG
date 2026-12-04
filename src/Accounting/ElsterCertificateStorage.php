@@ -14,7 +14,7 @@ final class ElsterCertificateStorage
 
     public static function storageDir(): string
     {
-        return DG_ROOT . '/storage/elster';
+        return DG_STORAGE . '/elster';
     }
 
     public static function certificatePath(): string

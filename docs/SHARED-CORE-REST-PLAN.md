@@ -56,7 +56,7 @@ Stand: **2026-12-04** · Entscheidung: Kern = `/var/www/dg-crm/shared` (**kein**
 | SC2 | Bootstrap `DG_INSTANCE_ROOT` (Repo) | [x] SC2a–c ✅ 2026-11-09 | 🟡 |
 | SC3 | Pilot-Instanz Dev auf GEX45 | [x] SC3a–d ✅ 2026-12-04 | 🔴🟡 |
 | SC4 | Deploy-Pipeline → nur `shared/` | [x] SC4a–c ✅ 2026-12-04 | 🟡🔴 |
-| SC5 | Weitere Instanzen umhängen | [ ] | 🔴 |
+| SC5 | Weitere Instanzen umhängen | [x] SC5a–c ✅ 2026-12-04 | 🔴 |
 | SC6 | Backup-Doku an Shared-Core | [x] SC6a–b ✅ 2026-12-04 | 🟢 |
 | SC7 | Full-Tree-Sync abschalten / Nachzug | [ ] | 🟢🟡 |
 
@@ -82,7 +82,7 @@ Stand: **2026-12-04** · Entscheidung: Kern = `/var/www/dg-crm/shared` (**kein**
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| SC2a | Spec: `DG_INSTANCE_ROOT` + wie `DG_ROOT` = Shared; Locals/Storage nur über Instanz | 🟢 | [x] 2026-11-09 |
+| SC2a | Spec + Code: `DG_INSTANCE_ROOT` / `DG_STORAGE` + Locals/Storage über Instanz | 🟢 | [x] 2026-11-09 · Code 2026-12-04 |
 | SC2b | `public/index.php`-Stub (Instanz) → `require shared/bootstrap.php` — Beispiel im Repo (`docs/` oder `deploy/shared-core/`) | 🟡 | [x] 2026-11-09 `deploy/shared-core/public-index.php.example` |
 | SC2c | Selftest oder kurzer Guard: Shared ohne `*.local.php`; Instanz-Pfad lesbar | 🟡 | [x] 2026-11-09 `bin/shared-core-layout-selftest.php` |
 
@@ -175,8 +175,8 @@ All-Inkl: `deploy.bat` / `deploy.ps1` / `bin/deploy-via-rsync.sh` **unverändert
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | SC5a | Checkliste „neue Instanz“: Ordner, Locals, DB-User, Storage-Symlink, vHost, TLS | 🟢 | [x] 2026-12-04 |
-| SC5b | `dg.ganz-om.de` / `ganz-soft.de` / `kontur` umhängen (einzeln, mit Freigabe) | 🔴 | [ ] |
-| SC5c | `office.iqstrom.com` gleiches Muster (eigener Account-Pfad egal, gleiches Layout) | 🔴 | [ ] |
+| SC5b | `dg.ganz-om.de` / `ganz-soft.de` / `kontur` umhängen (einzeln, mit Freigabe) | 🔴 | [x] 2026-12-04 |
+| SC5c | `office.iqstrom.com` gleiches Muster (eigener Account-Pfad egal, gleiches Layout) | 🔴 | [x] 2026-12-04 |
 
 **Regel:** eine Instanz pro Chat/Freigabe — kein Massen-Umbau. **SC5a = nur Docs** (kein Anlegen, kein Cutover).
 
@@ -219,6 +219,19 @@ sudo -u deploy ln -sfn /mnt/data/crm-storage/$FQDN /var/www/dg-crm/instances/$FQ
 ```
 
 **Abnahme SC5a:** Checkliste steht in diesem Plan; Live-Anlage = **SC5b/c** mit Freigabe.
+
+**SC5b/c Nachweis (2026-12-04):** Hüllen auf GEX45 angelegt (kein DNS-Cutover / **PB4**). Bootstrap nutzt `DG_INSTANCE_ROOT` + `DG_STORAGE` (SC2a Code nachgezogen). Shared-Secrets quarantined → nur Instanz-`config/`.
+
+| FQDN | Instanz-Pfad | Storage | DB | nginx | Form-Smoke¹ | Asset |
+|------|--------------|---------|----|-------|-------------|-------|
+| `dg.ganz-om.de` | `…/instances/dg.ganz-om.de` | `crm-storage/dg.ganz-om.de` | `dg_dg_ganz_om_de` | sites-enabled | 200 + Anmelden | 200 |
+| `ganz-soft.de` | `…/instances/ganz-soft.de` | `crm-storage/ganz-soft.de` | `dg_ganz_soft_de` | sites-enabled | 200 + Anmelden | 200 |
+| `kontur-cosmetics.de` | `…/instances/kontur-cosmetics.de` | `crm-storage/kontur-cosmetics.de` | `dg_kontur_cosmetics_de` | sites-enabled | 200 + Anmelden | 200 |
+| `office.iqstrom.com` | `…/instances/office.iqstrom.com` | `crm-storage/office.iqstrom.com` | `dg_office_iqstrom_com` | sites-enabled | 200 + Anmelden | 200 |
+| Pilot `ganz-om.de` | unverändert | `crm-storage/ganz-om.de` | `dg_ganz_om` | `crm-gex.ganz-soft.de` | HTTPS 200 + Anmelden | — |
+
+¹ Form-Smoke per `Host:`-Header auf `127.0.0.1` **ohne** aktives `database.local.php` (sonst Lizenzblock bis Cutover). Locals+DB-User liegen bereit unter Instanz-`config/`. TLS/DNS = **PB4**. Daten-/Storage-Migration All-Inkl → GEX = Cutover, nicht SC5.  
+Nebenbei: `LicenseGuard` Bypass-Bug (`??`/`===` Vorrang) behoben — Web prüft Lizenz wieder.
 
 ### SC6 — Backup
 
@@ -449,7 +462,7 @@ Abgleich mit `bin/sync-crm-from-master.sh` (All-Inkl Full-Tree). Unter Shared Co
 
 **All-Inkl:** `sync-crm-from-master.sh` Excludes bleiben gültig, bis GEX45 Shared Core alle Instanzen trägt. Status **SC7a ✅**: Sync = All-Inkl only · auf GEX45 obsolet (`deploy-shared-core.sh`).
 
-### Bootstrap-Konstanten (SC2a — Spec, noch kein Code)
+### Bootstrap-Konstanten (SC2a — Spec + Code 2026-12-04)
 
 Heute: `bootstrap.php` setzt `DG_ROOT = __DIR__` (voller Instanzbaum). Locals und `storage/` hängen überall an `DG_ROOT` (`Database`, `BackupService`, Media, …).
 
@@ -509,16 +522,13 @@ instances/<fqdn>/public/index.php     ← Vorlage: deploy/shared-core/public-ind
 
 ## Empfohlene Reihenfolge
 
-1. **Erledigt:** SC0–**SC4** ✅ · **SC5a** ✅ · **SC6** ✅ · **SC7a** ✅  
-2. **Als Nächstes:** **SC5b** nur mit Freigabe · sonst warten auf Cutover/SC7b  
-3. Cutover Domains: **SC5b/c** einzeln  
-4. **SC7b** Full-Tree auf GEX45 entfernen (Freigabe) · **SC7c** Closeout  
+1. **Erledigt:** SC0–**SC5** ✅ · **SC6** ✅ · **SC7a** ✅  
+2. **Als Nächstes:** **PB4** DNS-Cutover (eine Domain, Freigabe) · Daten/License/Storage von All-Inkl  
+3. **SC7b** Full-Tree auf GEX45 entfernen (Freigabe) · **SC7c** Closeout  
 
-**Nächster Chat (ohne Freigabe / Docs-Closeout erst nach SC5+SC7b):**  
-warten oder parallel andere Roadmap.  
-**Mit Freigabe (eine Domain):**  
-`Nur Mini-ID SC5b laut docs/SHARED-CORE-REST-PLAN.md. Nur <fqdn>. Kein Massen-Umbau.`  
-**Nach allen Instanzen auf Shared (Freigabe):**  
+**Mit Freigabe Cutover (eine Domain):**  
+`Nur Mini-ID PB4 laut docs/PHASE-B-REST-PLAN.md. Nur <fqdn>. Kein Massen-DNS.`  
+**Nach Cutover aller Instanzen (Freigabe):**  
 `Nur Mini-ID SC7b laut docs/SHARED-CORE-REST-PLAN.md. Full-Tree-Kopien entfernen. Kein Massen ohne Liste.`
 
 ---

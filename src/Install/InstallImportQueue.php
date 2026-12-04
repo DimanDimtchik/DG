@@ -36,7 +36,7 @@ final class InstallImportQueue
 
     public static function storageDir(): string
     {
-        return DG_ROOT . '/storage/install-import';
+        return DG_STORAGE . '/install-import';
     }
 
     public static function manifestPath(): string

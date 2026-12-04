@@ -38,7 +38,7 @@ final class AcademyTrainingCatalog
             return false;
         }
 
-        return is_file(DG_ROOT . '/storage/' . $rel);
+        return is_file(DG_STORAGE . '/' . $rel);
     }
 
     /**

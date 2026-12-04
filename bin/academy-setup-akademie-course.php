@@ -52,7 +52,7 @@ function durationFromMeta(?array $meta, int $fallback = 120): int
 /** @return array<string, mixed>|null */
 function loadMeta(string $slug): ?array
 {
-    $path = DG_ROOT . '/storage/media/training/akademie/' . $slug . '.meta.json';
+    $path = DG_STORAGE . '/media/training/akademie/' . $slug . '.meta.json';
     if (!is_file($path)) {
         return null;
     }
@@ -82,7 +82,7 @@ $modules = [
 $moduleIds = [];
 foreach ($modules as $mod) {
     $slug = $mod['slug'];
-    $mp4 = DG_ROOT . '/storage/media/training/akademie/' . $slug . '.mp4';
+    $mp4 = DG_STORAGE . '/media/training/akademie/' . $slug . '.mp4';
     if (!is_file($mp4)) {
         fwrite(STDERR, "Fehlt: {$mp4}\n");
         continue;

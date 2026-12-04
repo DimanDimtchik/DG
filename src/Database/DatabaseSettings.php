@@ -54,7 +54,7 @@ final class DatabaseSettings
             throw new InvalidArgumentException('Host, Datenbank, Benutzer und Passwort sind Pflichtfelder.');
         }
 
-        $path = DG_ROOT . '/config/database.local.php';
+        $path = dg_instance_path('config/database.local.php');
         $export = var_export($data, true);
         $php = "<?php\ndeclare(strict_types=1);\n\nreturn {$export};\n";
 

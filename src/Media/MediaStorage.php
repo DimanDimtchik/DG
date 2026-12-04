@@ -24,7 +24,7 @@ final class MediaStorage
      */
     public static function baseDir(): string
     {
-        return DG_ROOT . '/storage/media';
+        return DG_STORAGE . '/media';
     }
 
     /**

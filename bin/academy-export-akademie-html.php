@@ -42,7 +42,7 @@ if ($user === null || !MenuRegistry::canAccess($user, 'akademie')) {
     exit(1);
 }
 
-$outDir = DG_ROOT . '/storage/media/training/akademie';
+$outDir = DG_STORAGE . '/media/training/akademie';
 if (!is_dir($outDir)) {
     mkdir($outDir, 0775, true);
 }

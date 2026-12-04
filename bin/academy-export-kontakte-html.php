@@ -46,7 +46,7 @@ if ($user === null || !MenuRegistry::canAccess($user, 'kontakte')) {
     exit(1);
 }
 
-$outDir = DG_ROOT . '/storage/media/training/kontakte';
+$outDir = DG_STORAGE . '/media/training/kontakte';
 if (!is_dir($outDir)) {
     mkdir($outDir, 0775, true);
 }

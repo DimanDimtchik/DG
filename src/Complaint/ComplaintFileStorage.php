@@ -19,7 +19,7 @@ final class ComplaintFileStorage
 
     public static function baseDir(): string
     {
-        return DG_ROOT . '/storage/complaints';
+        return DG_STORAGE . '/complaints';
     }
 
     public static function tableReady(): bool

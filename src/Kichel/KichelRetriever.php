@@ -234,7 +234,7 @@ final class KichelRetriever
      */
     private static function config(): array
     {
-        $file = DG_ROOT . '/config/kichel.local.php';
+        $file = dg_instance_path('config/kichel.local.php');
         if (!is_readable($file)) {
             return [];
         }

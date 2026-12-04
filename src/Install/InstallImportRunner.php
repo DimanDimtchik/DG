@@ -150,7 +150,7 @@ final class InstallImportRunner
     public static function finalizeInstallation(array $wizard): void
     {
         $company = $wizard['company'] ?? ['name' => 'CRM'];
-        file_put_contents(DG_ROOT . '/storage/.installed', json_encode([
+        file_put_contents(DG_STORAGE . '/.installed', json_encode([
             'installed_at' => date('Y-m-d H:i:s'),
             'version' => is_readable(DG_ROOT . '/config/version.php') ? (string) require DG_ROOT . '/config/version.php' : '?',
             'company' => $company['name'] ?? '',

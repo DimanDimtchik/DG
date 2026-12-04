@@ -34,7 +34,7 @@ final class PayrollSvPortalService
 
     public static function storageDir(): string
     {
-        return DG_ROOT . '/storage/payroll/sv';
+        return DG_STORAGE . '/payroll/sv';
     }
 
     /**

@@ -43,7 +43,7 @@ if ($user === null || !MenuRegistry::canAccess($user, 'lager')) {
     exit(1);
 }
 
-$outDir = DG_ROOT . '/storage/media/training/lager';
+$outDir = DG_STORAGE . '/media/training/lager';
 if (!is_dir($outDir)) {
     mkdir($outDir, 0775, true);
 }

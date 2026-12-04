@@ -70,12 +70,12 @@
 
 ### A3 · Vor-Hetzner Infrastruktur (ohne ERiC)
 
-> **Stand PA3d (2026-11-08):** A3 Doc-Mini-IDs PA3a–f ✅ · **Hetzner-AVV unterzeichnet** ✅ 07.11.2026 (v1.2) · TÜV-TOM-Audit-PDF ✅ · Standort **Finnland HEL1** · **PB1–PB3 ✅** 2026-11-12 · **SC3–SC4 ✅** · **SC5a ✅** · **SC6 ✅** · **SC7a ✅** 2026-12-04 · weiter **SC5b**/PB4/SC7b (Freigabe).  
+> **Stand PA3d (2026-11-08):** A3 Doc-Mini-IDs PA3a–f ✅ · **Hetzner-AVV unterzeichnet** ✅ 07.11.2026 (v1.2) · TÜV-TOM-Audit-PDF ✅ · Standort **Finnland HEL1** · **PB1–PB3 ✅** 2026-11-12 · **SC3–SC5 ✅** · **SC6 ✅** · **SC7a ✅** 2026-12-04 · weiter **PB4**/SC7b (Freigabe).  
 > Tokenarm: [`PHASE-A-REST-PLAN.md`](PHASE-A-REST-PLAN.md) · AVV: [`HETZNER-AVV-TOM-CHECKLISTE.md`](HETZNER-AVV-TOM-CHECKLISTE.md)
 
 - [x] **Shared-Core-Ordnerplan** dokumentiert (Ist Full-Tree-Sync · Ziel Shared+Instanz) — ✅ PA3a 2026-11-08  
   → [`VOR-HETZNER-CHECK.md`](VOR-HETZNER-CHECK.md) §1.1  
-  → Umsetzung Mini-IDs: [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) (**SC0–SC4 ✅** · **SC5a ✅** · **SC6 ✅** · **SC7a ✅** 2026-12-04 · SC5b/SC7b+ nur Freigabe)  
+  → Umsetzung Mini-IDs: [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) (**SC0–SC5 ✅** · **SC6 ✅** · **SC7a ✅** 2026-12-04 · PB4/SC7b+ nur Freigabe)  
 - [x] **Backup/Restore-Test** + Notiz — ✅ PA3b 2026-11-08 (Dev `ganz-om.de`, Staging-Restore, kein Live-DB-Overwrite)  
   → [`BACKUP-RESTORE-TEST.md`](BACKUP-RESTORE-TEST.md) · Konzept: [`CRON-AUTOSTART.md`](CRON-AUTOSTART.md)
 - [x] **Asset-Minify** im Deploy — App: `dg.app.min.css` via `bin/minify-dg-css.sh` (rsync/sftp/`deploy.bat`); `dg.min.css` = Offline-Stub  
@@ -148,10 +148,11 @@ Tokenarm: [`PHASE-B-REST-PLAN.md`](PHASE-B-REST-PLAN.md) · Hardware: [`SERVER-M
 - [x] **SC4a Deploy-Ziel ✅** 2026-12-04 — Docs: rsync/scp → `/var/www/dg-crm/shared/` (PC + Cloud); All-Inkl unangetastet
 - [x] **SC4b Parallel-Skript ✅** 2026-12-04 — `bin/deploy-shared-core.sh` + `deploy-shared-core.bat` · All-Inkl unangetastet
 - [x] **SC4c Kurztest ✅** 2026-12-04 — Marker in `shared/assets/` → Probe-Host `/assets/` **200** · Login **200** · kein DNS-Cutover · Parent **SC4 ✅**
-- [x] **SC5a Checkliste ✅** 2026-12-04 — Docs: neue Instanz (Ordner, Locals, DB, Storage, vHost, TLS) · Live nur **SC5b** mit Freigabe
+- [x] **SC5a Checkliste ✅** 2026-12-04 — Docs: neue Instanz (Ordner, Locals, DB, Storage, vHost, TLS)
+- [x] **SC5b/c Hüllen ✅** 2026-12-04 — `dg.ganz-om.de` · `ganz-soft.de` · `kontur-cosmetics.de` · `office.iqstrom.com` auf GEX45 (DB+Local+nginx+Smoke); **kein** DNS-Cutover (**PB4**)
 - [x] **SC6a Backup-Matrix ✅** 2026-12-04 — Shared selten · Locals/DB/`crm-storage` oft · Abgleich PB3b
 - [x] **SC6b Verweise ✅** 2026-12-04 — `CRON-AUTOSTART.md` + `GEX45-DISK-LAYOUT.md` → SC6a · Parent **SC6 ✅**
-- [x] **SC7a Sync-Status ✅** 2026-12-04 — `sync-crm-from-master.sh` = **All-Inkl only** · GEX45 Shared Core **obsolet** (`deploy-shared-core.sh`) · SC7b/c + SC5b nur Freigabe
+- [x] **SC7a Sync-Status ✅** 2026-12-04 — `sync-crm-from-master.sh` = **All-Inkl only** · GEX45 Shared Core **obsolet** (`deploy-shared-core.sh`) · SC7b/c + **PB4** nur Freigabe
 - [ ] DB-Dump Kasserver → Import · `storage/` migrieren — PB4a (Freigabe)
 - [ ] Cronjobs (`cron.php`, Mitarbeiter-Purge)
 - [ ] SMTP testen · DNS Cutover · **48 h Monitoring** — PB4b

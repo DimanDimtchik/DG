@@ -16,7 +16,7 @@ final class VideoAssetStorage
 
     public static function baseDir(): string
     {
-        return DG_ROOT . '/storage/video-publish';
+        return DG_STORAGE . '/video-publish';
     }
 
     public static function ensureDir(): void

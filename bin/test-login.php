@@ -6,7 +6,7 @@ echo 'verify: ' . (password_verify($pw, $hash) ? 'OK' : 'FAIL') . "\n";
 define('DG_ROOT', dirname(__DIR__));
 require DG_ROOT . '/src/autoload.php';
 
-$users = require DG_ROOT . '/config/users.php';
+$users = require dg_instance_path('config/users.php');
 foreach ($users as $u) {
     $match = password_verify($pw, $u['password']);
     echo 'User: ' . $u['username'] . ' => ' . ($match ? 'OK' : 'FAIL') . "\n";
