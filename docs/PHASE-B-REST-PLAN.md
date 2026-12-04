@@ -3,7 +3,7 @@
 > **Eine Chat-Session = eine Mini-ID.**  
 > Fach: [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) §B · Hardware: [`SERVER-MIGRATION.md`](SERVER-MIGRATION.md)
 
-Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202**) · Standort: **Finnland, HEL1** · OS: **Ubuntu 26.04 LTS** · IPv4 **`2.29.242.28`** · IPv6 **`2a01:4f9:3120:23ae::2`** · **PB1–PB3 ✅**
+Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202**) · Standort: **Finnland, HEL1** · OS: **Ubuntu 26.04 LTS** · IPv4 **`[REDACTED]`** · IPv6 **`2a01:4f9:3120:23ae::2`** · **PB1–PB3 ✅**
 
 ---
 
@@ -58,7 +58,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| PB1a | Robot: freigeschaltete **Primäre IPv4** (+ ggf. IPv6) notieren · Standort HEL1 bereits per Bestellung bestätigt · Notiz in `SERVER-MIGRATION.md` (ohne Secrets) | 🔴 | [x] 2026-11-11 · `2.29.242.28` / `2a01:4f9:3120:23ae::2` |
+| PB1a | Robot: freigeschaltete **Primäre IPv4** (+ ggf. IPv6) notieren · Standort HEL1 bereits per Bestellung bestätigt · Notiz in `SERVER-MIGRATION.md` (ohne Secrets) | 🔴 | [x] 2026-11-11 · `[REDACTED]` / `2a01:4f9:3120:23ae::2` |
 | PB1b | Ubuntu **26.04 LTS** installiert · `timedatectl` Berlin · Updates | 🔴 | [x] 2026-11-11 |
 | PB1c | Firewall 22/80/443 · SSH-Key User `deploy` · Passwort-Login aus | 🔴 | [x] 2026-11-11 |
 | PB1d | Statusnotiz „Basis grün“ in IQ-STROM §B | 🟢 | [x] 2026-11-11 |
@@ -73,7 +73,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 | PB2b | Deploy-Pipeline Probe laut [`DEPLOY-PIPELINE-PREP.md`](DEPLOY-PIPELINE-PREP.md) (ohne Produktiv-DNS) | 🔴 | [x] 2026-11-11 tar→`/var/www/dg-crm/shared` (~3697 Dateien; kein rsync lokal; ohne DNS) |
 | PB2c | Leere/Test-Instanz erreichbar HTTPS · Smoke `/login` | 🔴 | [x] 2026-11-12 · PB2c1–c4 ✅ · Probe `https://crm-gex.ganz-soft.de/login` |
 | **PB2c4a** | Ist: CRM-vHost nur :80 · DNS `ganz-om.de`→All-Inkl · kein CRM-Cert — **nur lesen** | 🟢 | [x] 2026-11-12 · siehe § PB2c4 |
-| **PB2c4b** | Hostname `crm-gex.ganz-soft.de` · KAS A → GEX `2.29.242.28` | 🔴 | [x] 2026-11-12 · Auth-NS A=GEX |
+| **PB2c4b** | Hostname `crm-gex.ganz-soft.de` · KAS A → GEX `[REDACTED]` | 🔴 | [x] 2026-11-12 · Auth-NS A=GEX |
 | **PB2c4c** | nginx `server_name` + certbot LE für Probe-Host | 🔴 | [x] 2026-11-12 · LE bis 2027-02-10 |
 | **PB2c4d** | Smoke HTTPS `/login` · Docs/Haken · PB2c abschließen | 🔴🟡 | [x] 2026-11-12 |
 | PB2d | Doc-Haken PB2 in IQ-STROM / SERVER-MIGRATION | 🟢 | [x] 2026-11-12 |
@@ -96,14 +96,14 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 | **Instanz** | `instances/ganz-om.de` da · `config/database.local.php` · **kein** `app.local.php` in Instanz/shared (SC2-Wiring weiter offen) |
 | **Nicht** | Certbot · DNS ändern · Cutover (**PB4**) · Ollama-vHost |
 
-**Folge:** **PB2c4b** — KAS A `crm-gex` → `2.29.242.28` (Apex/`*` unverändert).
+**Folge:** **PB2c4b** — KAS A `crm-gex` → `[REDACTED]` (Apex/`*` unverändert).
 
 #### PB2c4b — DNS (2026-11-12) ✅
 
 | Punkt | Stand |
 |-------|--------|
-| **KAS** | A `crm-gex` → `2.29.242.28` (neben `llm`; Apex All-Inkl) |
-| **Auth-NS** | `ns5`/`ns6.kasserver.com` → **2.29.242.28** |
+| **KAS** | A `crm-gex` → `[REDACTED]` (neben `llm`; Apex All-Inkl) |
+| **Auth-NS** | `ns5`/`ns6.kasserver.com` → **[REDACTED]** |
 | **Nicht** | Cutover `ganz-om.de` |
 
 #### PB2c4c — Cert (2026-11-12) ✅
@@ -118,7 +118,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 
 | Check | Ergebnis |
 |-------|----------|
-| DNS Auth | `crm-gex.ganz-soft.de` → `2.29.242.28` |
+| DNS Auth | `crm-gex.ganz-soft.de` → `[REDACTED]` |
 | HTTPS `/login` | **200** · TLS verify OK · Formular (Passwort + „Anmelden“) |
 | HTTPS `/` | **302** → `/login` |
 | HTTP `/login` | **301** → HTTPS |
@@ -139,8 +139,8 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| PB4a | DB-Dump + `storage/` Sync Produktiv → GEX45 | 🔴 | [~] 2026-12-04 · **`ganz-om.de` ✅** (Dump 2,3 MB · storage 183 MB ohne backups · Import `dg_ganz_om` 182 Tabellen) · **`dg.ganz-om.de` ✅** 2026-12-04 (Dump ~2,9 MB · storage 164 MB ohne backups · Import `dg_dg_ganz_om_de` 182 Tabellen · Smoke Host-Header `/login` 200 · `home_url` https) · weitere Hosts nur mit Freigabe |
-| PB4b | DNS Cutover · 48 h Monitoring | 🔴 | [~] 2026-12-04 · `ganz-om.de` Apex A→GEX + LE ✅ · **`dg.ganz-om.de` A `dg`→`2.29.242.28` + LE ✅** (Auth-NS A; LE bis 2027-03-04; HTTPS `/login` 200) · 48 h Monitoring · weitere Hosts nur mit Freigabe |
+| PB4a | DB-Dump + `storage/` Sync Produktiv → GEX45 | 🔴 | [~] 2026-12-04 · **`ganz-om.de` ✅** · **`dg.ganz-om.de` ✅** · **`ganz-soft.de` ✅** 2026-12-04 (Dump 273 KB · storage ~166 MB ohne backups · Import `dg_ganz_soft_de` 201 Tabellen · Staging `pb4a-ganz-soft.de/20261204T172224Z` · Smoke Host-Header `/login` **200** + Anmelden · `base_url` https) · nächste: `dg.ganz-soft.de` / Shop / Kasse / Lizenz / wg |
+| PB4b | DNS Cutover · 48 h Monitoring | 🔴 | [~] 2026-12-04 · `ganz-om.de` Apex A→GEX + LE ✅ · **`dg.ganz-om.de` A `dg`→`[REDACTED]` + LE ✅** (Auth-NS A; LE bis 2027-03-04; HTTPS `/login` 200) · **`ganz-soft.de` DNS/LE noch offen** (HTTP-Smoke auf GEX OK; öffentliches A noch All-Inkl) · weitere Hosts nur mit Freigabe |
 | PB4c | All-Inkl read-only / Abschaltplan | 🔴 | [ ] |
 
 ### PB5 — Nachzug
@@ -160,7 +160,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 
 **Hinweis Ops:** Hetzner-Support für Finnland HEL1 nur **Englisch**.
 
-**PB3 ✅.** **PB4a `ganz-om.de`/`dg.ganz-om.de` ✅** · **PB4b** Apex `ganz-om.de` + Subdomain-A `dg` → GEX + LE ✅ (2026-12-04). **`www.ganz-om.de` existiert nicht**. **Weiter:** 48 h Monitoring · PB4c · oder PB4a nächster Host · kein Massen-DNS.
+**PB3 ✅.** **PB4a `ganz-om.de`/`dg.ganz-om.de`/`ganz-soft.de` ✅** · **PB4b** Apex `ganz-om.de` + Subdomain-A `dg` → GEX + LE ✅ · **`ganz-soft.de` PB4b DNS/LE ausstehend**. **`www.ganz-om.de` existiert nicht**. **Weiter:** PB4b `ganz-soft.de` oder PB4a Subdomains (`dg`/`shop`/`kasse`/`license-server`/`wg`) · kein Massen-DNS.
 
 ---
 
