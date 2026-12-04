@@ -32,7 +32,7 @@ Instanzen: **gleicher Code** · **eigene DB** · **eigene Instanz-Dateien** (`co
 | **ganz-soft.de** | w0217246 | d046f637 | CRM Kunde (künftig) | Später Ganz Soft GmbH — **wie Kundeninstanz** behandeln (Sync vom Code-Kern). |
 | **kontur-cosmetics.de** | w0217246 | d047f810 | CRM Kunde | Kundeninstanz Kontur Cosmetics |
 | **office.iqstrom.com** | w01f1176 | office.iqstrom.com | CRM Kunde **IQ Strom** | Neu: komplette Einrichtung + Test mit **echten Daten** ab 2026-11-01 |
-| **cloud.ganz-om.de** | w0217246 | d046bc58 | Nextcloud | Datei-Cloud |
+| **cloud.ganz-om.de** | **GEX45** (Cutover 2026-12-04) · All-Inkl Quelle `w0217246`/`d046bc58` noch Wartung | `nextcloud_om` auf GEX | Nextcloud **34.0.5** | Datei-Cloud · Data `/mnt/data/nextcloud/…` |
 | **shop.ganz-soft.de** | w0217246 | d0472653 | Shop | SaaS-Shop (`shop/`), nicht im CRM-Sync |
 | **kasse.ganz-soft.de** | w0217246 | d0472650 | Kasse | Kassensystem |
 | **license-server.ganz-soft.de** | **GEX45** (Alt: w0217246) | **`license_ganz_soft`** (Alt: `d048ba6c`) | Lizenzserver | LicenseGuard + KDV · Cutover [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md) ✅ 2026-12-04 |
