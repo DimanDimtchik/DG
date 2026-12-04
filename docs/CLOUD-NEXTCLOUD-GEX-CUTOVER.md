@@ -158,3 +158,22 @@ sudo nginx -t && sudo systemctl reload nginx
 - Restore-Historie August 2026: [`CLOUD-NEXTCLOUD-RESTORE.md`](CLOUD-NEXTCLOUD-RESTORE.md)
 - CRM-Cutover (Nextcloud **außerhalb**): [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md)
 - Platten GEX: [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md)
+
+---
+
+## 7. Post-Go-Live Fixes (2026-12-04 Abend)
+
+Ursache vieler Overview-/Log-Meldungen nach Cutover (+ Upgrade auf **35.0.3**):
+
+| Fix | Maßnahme |
+|-----|----------|
+| `.mjs` als `application/octet-stream` | nginx `types { text/javascript js mjs; … }` in Static-Location |
+| Security-Header-Warnungen | HSTS + X-Content-Type-Options / Frame / Robots / Referrer / Permitted-Cross-Domain |
+| Log-Spam `clamscan` fehlt | App `files_antivirus` **disabled** (kein ClamAV auf GEX) |
+| App inkompatibel NC35 | `markdownreadme` disabled |
+| Fehlende Indizes | `occ db:add-missing-indices` |
+| Redis Sock | `redis.port=0` (bereits) |
+| Alte Log-Zähler | `nextcloud.log` rotiert |
+
+**Offen / bewusst später:** MetaVox ohne Team-Folders · Whiteboard-WebSocket · OCRmyPDF · optional ClamAV neu · MariaDB-Tuning (Buffer-Pool etc., Serverinfo-Hinweise).
+
