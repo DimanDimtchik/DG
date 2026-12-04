@@ -8,7 +8,7 @@ Stand: **2026-11-11** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZN
 
 **Ops-Merkposten (GEX45):** Ollama **SKB1 ✅** + CRM-Proxy **SKC1 ✅** (`llm.ganz-soft.de`). OpenHands **SKP0 ✅** · **SKP1a–e ✅** (`/superkihel` → `https://agent.ganz-soft.de/`, MCP ohne Basic Auth). Details: [`SUPERKICHEL-SKP-PLAN.md`](SUPERKICHEL-SKP-PLAN.md) · [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md).
 
-**Weg A (Desktop-Agent):** optional **KA0–KA6** → [`KI-AGENT-WEG-A-PLAN.md`](KI-AGENT-WEG-A-PLAN.md) · **KA0 ✅** · **KA1a–c ✅** (Checkliste, Tunnel, Cline-Settings/`/v1`) · **KA1d** Mensch (Smoke „Hallo“). Primär jetzt Super-Kichel + OpenHands (SKP0).
+**Weg A (Desktop-Agent):** optional **KA0–KA6** → [`KI-AGENT-WEG-A-PLAN.md`](KI-AGENT-WEG-A-PLAN.md) · **KA0 ✅** · **KA1a–c ✅** · **KA2a–d ✅** · **PC-Checkliste** im Plan · noch **KA1d**/KA3/KA4. Primär jetzt Super-Kichel + OpenHands (SKP0).
 
 ---
 

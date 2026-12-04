@@ -171,6 +171,19 @@ Cursor Override / Cline: Base URL **`http://127.0.0.1:11434/v1`** · Modell **`q
 
 **CRM → Ollama (SKC1 ✅):** Dev nutzt HTTPS-Hostname **`llm.ganz-soft.de`** (path-secret Proxy, LE-Cert). Hostname/IP öffentlich ok; **Path-Token und volle Base-URL nie** in Git/Chat. Cursor-Tunnel oben bleibt der PC-Zugang zu `:11434/v1`.
 
+### SearXNG vom PC (SKB2b / Weg A KA2)
+
+SearXNG lauscht nur auf **`127.0.0.1:8080`** am GEX. Vom PC (ggf. zusammen mit Ollama):
+
+```powershell
+ssh -o IdentitiesOnly=yes -i $env:USERPROFILE\.ssh\id_ed25519_hetzner_agent -N -L 8080:127.0.0.1:8080 -L 11434:127.0.0.1:11434 [REDACTED]@[REDACTED]
+```
+
+Lokal: UI `http://127.0.0.1:8080/` · JSON `http://127.0.0.1:8080/search?q=…&format=json`. **Kein** Brave/Tavily-Key.  
+**KA2b ✅:** UI-Smoke lokal HTTP 200 (Titel SearXNG) · öffentliches `:8080` zu.  
+**KA2c ✅:** Cline MCP `npx -y mcp-searxng` mit `SEARXNG_URL=http://127.0.0.1:8080` (kein Search-API-Key) — Plan § KA2c.  
+**KA2d ✅:** Suche → 5 Bulletpoints — Plan § KA2d.
+
 ### OpenHands vom PC (SKP0 / SKB2d)
 
 OpenHands-UI nur lokal auf GEX **`:3000`** (UFW zu). Vom PC parallel zum Ollama-Tunnel:
