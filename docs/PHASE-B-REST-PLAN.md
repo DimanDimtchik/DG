@@ -140,7 +140,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | PB4a | DB-Dump + `storage/` Sync Produktiv → GEX45 | 🔴 | [~] 2026-12-04 · **`ganz-om.de` ✅** · **`dg.ganz-om.de` ✅** · **`ganz-soft.de` ✅** 2026-12-04 (Dump 273 KB · storage ~166 MB ohne backups · Import `dg_ganz_soft_de` 201 Tabellen · Staging `pb4a-ganz-soft.de/20261204T172224Z` · Smoke Host-Header `/login` **200** + Anmelden · `base_url` https) · nächste: `dg.ganz-soft.de` / Shop / Kasse / Lizenz / wg |
-| PB4b | DNS Cutover · 48 h Monitoring | 🔴 | [~] 2026-12-04 · `ganz-om.de` Apex A→GEX + LE ✅ · **`dg.ganz-om.de` A `dg`→`[REDACTED]` + LE ✅** (Auth-NS A; LE bis 2027-03-04; HTTPS `/login` 200) · **`ganz-soft.de` DNS/LE noch offen** (HTTP-Smoke auf GEX OK; öffentliches A noch All-Inkl) · weitere Hosts nur mit Freigabe |
+| PB4b | DNS Cutover · 48 h Monitoring | 🔴 | [~] 2026-12-04 · `ganz-om.de` Apex A→GEX + LE ✅ · **`dg.ganz-om.de` A `dg`→`[REDACTED]` + LE ✅** (Auth-NS A; LE bis 2027-03-04; HTTPS `/login` 200) · **`ganz-soft.de` A→GEX + LE ✅** 2026-12-04 (HTTPS `/login` 200; Cert bis 2027-03-04; **www** CNAME noch All-Inkl — A/CNAME nachziehen) · weitere Hosts nur mit Freigabe |
 | PB4c | All-Inkl read-only / Abschaltplan | 🔴 | [ ] |
 
 ### PB5 — Nachzug
@@ -160,7 +160,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 
 **Hinweis Ops:** Hetzner-Support für Finnland HEL1 nur **Englisch**.
 
-**PB3 ✅.** **PB4a `ganz-om.de`/`dg.ganz-om.de`/`ganz-soft.de` ✅** · **PB4b** Apex `ganz-om.de` + Subdomain-A `dg` → GEX + LE ✅ · **`ganz-soft.de` PB4b DNS/LE ausstehend**. **`www.ganz-om.de` existiert nicht**. **Weiter:** PB4b `ganz-soft.de` oder PB4a Subdomains (`dg`/`shop`/`kasse`/`license-server`/`wg`) · kein Massen-DNS.
+**PB3 ✅.** **PB4a `ganz-om.de`/`dg.ganz-om.de`/`ganz-soft.de` ✅** · **PB4b** Apex `ganz-om.de` + Subdomain-A `dg` → GEX + LE ✅ · **`ganz-soft.de` PB4a+b ✅** (www-CNAME noch All-Inkl). **`www.ganz-om.de` existiert nicht**. **Weiter:** PB4b `ganz-soft.de` oder PB4a Subdomains (`dg`/`shop`/`kasse`/`license-server`/`wg`) · kein Massen-DNS.
 
 ---
 
