@@ -153,6 +153,62 @@ PC: nach MCP-Eintrag eine Suchanfrage in Cline (Abnahme-Inhalt schon **KA2d**).
 
 ---
 
+## PC-Checkliste (aus Cloud-Chats 2026-12-04)
+
+> Für dich am **PC** (nicht Tablet). Cloud hat Tunnel/`/v1`/SearXNG-JSON schon geprüft — am PC einmal klicken/eintragen.
+
+### A — Tunnel (Fenster offen lassen)
+
+PowerShell (Key wie in [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md)):
+
+```powershell
+ssh -o IdentitiesOnly=yes -i $env:USERPROFILE\.ssh\id_ed25519_hetzner_agent -N -L 11434:127.0.0.1:11434 -L 8080:127.0.0.1:8080 [REDACTED]@[REDACTED]
+```
+
+Kurzcheck: Browser `http://127.0.0.1:11434/api/version` und `http://127.0.0.1:8080/` (SearXNG-UI).
+
+### B — Cline (KA1c / KA1d)
+
+1. Extension **Cline** installieren: `saoudrizwan.claude-dev`
+2. Provider **OpenAI Compatible**
+3. Base URL: `http://127.0.0.1:11434/v1`
+4. API-Key: `ollama` (beliebig)
+5. Modell: **`qwen3-coder:30b-a3b-q4_K_M`** (Fallback `llama3.1:8b`)
+6. **KA1d:** Chat „Hallo“ → Modellantwort · in Plan abhaken
+
+### C — SearXNG in Cline (KA2c)
+
+1. Tunnel `:8080` läuft (Abschnitt A)
+2. Cline → MCP Servers → Configure → Eintrag:
+
+```json
+{
+  "mcpServers": {
+    "searxng": {
+      "command": "npx",
+      "args": ["-y", "mcp-searxng"],
+      "env": { "SEARXNG_URL": "http://127.0.0.1:8080" },
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
+```
+
+3. Node.js ≥ 22 · MCP neu laden · Tool `searxng_web_search`
+4. **Kein** Brave/Tavily-Key
+5. Optional: eine Suche in Cline (Inhalt schon KA2d)
+
+### D — Noch offen im Plan
+
+| ID | Am PC |
+|----|--------|
+| **KA1d** | Smoke „Hallo“ in Cline |
+| **KA3** | Repo-Smoke: kleine Doc-Datei anlegen lassen |
+| **KA4** | Laptop gleiche Config |
+
+---
+
 ## Erfolg
 
 - Agent-Chat ohne Cursor-Auto erledigt eine **Web-Recherche** (SearXNG) und eine **Repo-Änderung**.  
