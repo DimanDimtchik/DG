@@ -1,0 +1,144 @@
+# Nextcloud `cloud.ganz-om.de` — Cutover-Checkliste (All-Inkl → GEX45)
+
+> Stand: **2026-12-04** · Eigenes Fenster (**nicht** CRM-PB4) · Restore-Hintergrund: [`CLOUD-NEXTCLOUD-RESTORE.md`](CLOUD-NEXTCLOUD-RESTORE.md) · Domains: [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md)  
+> **Kein CRM Shared Core** — Nextcloud ist eigener Stack (Code + `data/` + MariaDB).
+
+**Ziel:** gleiche URL `https://cloud.ganz-om.de` auf GEX45 · Clients (Desktop/Handy) möglichst **ohne** Neu-Einrichtung · Upgrade 34→35 **nach** stabilem Smoke, nicht im Restore.
+
+---
+
+## 0. Abgrenzung
+
+| Thema | Regel |
+|--------|--------|
+| DNS | A `cloud.ganz-om.de` zeigt bereits auf GEX (früh gedreht) |
+| CRM | Unberührt; eigener Cutover-Plan PB4 |
+| Update | Erst 1:1 **34.0.5** live, dann optional 34.0.6 / später Major 35 via `occ upgrade` |
+| Passwords-App | Mitziehen; Master-Passwort nur Nutzer-seitig prüfen |
+| Rollback | A-Record zurück All-Inkl `85.13.168.110` (solange Quelle noch existiert) |
+
+---
+
+## 1. Pfade & Rollen (Soll)
+
+| Was | Wo |
+|-----|-----|
+| Code (DocumentRoot) | `/var/www/cloud.ganz-om.de` |
+| `data/` | `/mnt/data/nextcloud/cloud.ganz-om.de/data` |
+| Backup-Staging | `/mnt/data/backup-staging/nextcloud-cloud.ganz-om.de/<stamp>/` |
+| DB | MariaDB `nextcloud_om` · User `nextcloud_om` · Secret nur Server: `/root/nextcloud-cloud.ganz-om.de.db.secret` |
+| nginx | `/etc/nginx/sites-available/cloud.ganz-om.de` |
+| Umzugssperre | `/etc/nginx/snippets/cloud-ganz-om-maintenance.conf` (`return 503` → nach Go-Live entfernen) |
+| TLS | Let’s Encrypt `cloud.ganz-om.de` |
+| Quelle All-Inkl | `/www/htdocs/w0217246/cloud.ganz-om.de` · alte DB `d046bc58` |
+
+---
+
+## 2. Checkliste
+
+### A — Backup & Vorbereitung
+
+| # | Schritt | Status | Hinweis |
+|---|---------|--------|---------|
+| A1 | All-Inkl: `occ maintenance:mode --on` während Dump/Tar | [~] | Während Stream oft an; nach Backup-Ende Quelle wieder aus |
+| A2 | DB-Dump `nextcloud_om` / `d046bc58` → `nextcloud_om.sql.gz` | [x] | 2026-12-04 · ~1,8 MB · SHA256 im Staging |
+| A3 | Voll-Tar Code+`data/` → `cloud.ganz-om.de-files.tar.gz` auf GEX | [~] | Stream 20261204T164004Z (läuft / Größe prüfen) |
+| A4 | SHA256 Tar + MANIFEST im Staging | [ ] | Nach Stream-Ende |
+| A5 | GEX: Ordner Web + Data angelegt, Rechte `www-data` | [x] | |
+| A6 | GEX: DB anlegen + Dump importieren (193 Tabellen) | [x] | |
+| A7 | PHP 8.5 Module (gd/intl/zip/… + gmp/apcu/imagick/redis) | [x] | |
+| A8 | PHP Upload-Limits 16G / memory 512M (FPM+CLI) | [x] | `99-nextcloud-uploads.ini` |
+| A9 | nginx vHost Nextcloud + LE + Holding-503 | [x] | HTTPS 503 „Umzug“ öffentlich OK |
+
+### B — Restore auf GEX (nach Stream-Ende)
+
+| # | Schritt | Status | Hinweis |
+|---|---------|--------|---------|
+| B1 | Tar-Integrität: `sha256sum -c …files.tar.gz.sha256` | [ ] | |
+| B2 | Entpacken nach Staging, dann Code → `/var/www/cloud.ganz-om.de` | [ ] | Nicht CRM-Pfade überschreiben |
+| B3 | `data/` nach `/mnt/data/nextcloud/cloud.ganz-om.de/data` | [ ] | Alte All-Inkl-Pfade nicht als DocumentRoot lassen |
+| B4 | Rechte: Code + data → `www-data` (data beschreibbar) | [ ] | |
+| B5 | `config/config.php` anpassen | [ ] | siehe §3 |
+| B6 | `occ maintenance:mode --on` (Ziel) · `occ status` | [ ] | version 34.0.5, needsDbUpgrade false |
+| B7 | `occ files:scan --all` (kann dauern) | [ ] | |
+| B8 | Optional: Redis in config (Modul da; Daemon prüfen) | [ ] | nicht Blocker für ersten Smoke |
+
+### C — Go-Live
+
+| # | Schritt | Status | Hinweis |
+|---|---------|--------|---------|
+| C1 | Umzugssperre aus: Snippet ohne `return 503` · `nginx -t` · reload | [ ] | |
+| C2 | HTTPS `/` → Login (kein 503, gültiges LE) | [ ] | |
+| C3 | Login `info@ganz-om.de` (Web) | [ ] | Nutzer |
+| C4 | Passwords-App + Master-Passwort | [ ] | Nutzer |
+| C5 | Datei hochladen / öffnen · Sync Desktop/Handy **ohne** Server-URL-Wechsel | [ ] | |
+| C6 | `occ maintenance:mode --off` | [ ] | |
+| C7 | Cron: `occ` System-Cron / systemd-Timer alle 5 Min | [ ] | |
+| C8 | 24–48 h beobachten (Logs, freier Platz `/mnt/data`) | [ ] | |
+
+### D — Aufräumen / Rollback-Fähigkeit
+
+| # | Schritt | Status | Hinweis |
+|---|---------|--------|---------|
+| D1 | All-Inkl NC read-only / Wartung lassen bis C8 grün | [ ] | Nicht sofort löschen |
+| D2 | Staging-Tar behalten ≥ 7 Tage | [ ] | |
+| D3 | DNS bleibt GEX (bereits gedreht) — Rollback = A zurück All-Inkl | [ ] | nur wenn GEX hapert **und** All-Inkl noch steht |
+| D4 | Docs/Domainliste: Host = GEX notieren | [ ] | [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md) |
+| D5 | Optional Update 34.0.6 — **nach** C5 | [ ] | Major 35 eigener Schritt |
+
+---
+
+## 3. `config.php` — Pflichtfelder nach Restore
+
+Aus All-Inkl-Backup anpassen (keine Secrets committen):
+
+| Key | Soll |
+|-----|------|
+| `datadirectory` | `/mnt/data/nextcloud/cloud.ganz-om.de/data` |
+| `dbtype` | `mysql` |
+| `dbname` / `dbuser` / `dbpassword` / `dbhost` | aus `/root/nextcloud-cloud.ganz-om.de.db.secret` · host `localhost` |
+| `trusted_domains` | mind. `cloud.ganz-om.de` |
+| `overwrite.cli.url` | `https://cloud.ganz-om.de` |
+| `overwriteprotocol` | `https` |
+| `maintenance` | erst `true`, nach Smoke `false` |
+
+Optional später: `memcache.local` → `\OC\Memcache\APCu` · Redis bei Bedarf.
+
+CLI-Smoke (als `www-data`):
+
+```bash
+sudo -u www-data php /var/www/cloud.ganz-om.de/occ status
+sudo -u www-data php /var/www/cloud.ganz-om.de/occ maintenance:mode --off
+```
+
+Umzugssperre öffnen:
+
+```bash
+# Snippet: nur Kommentare, kein "return 503;"
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+---
+
+## 4. Clients
+
+| Client | Erwartung |
+|--------|-----------|
+| Desktop / Handy Nextcloud-App | Server-URL bleibt `https://cloud.ganz-om.de` — **kein** Neu-Setup, wenn TLS+Login OK |
+| Neu verbinden | nur bei URL-Wechsel, kaputtem App-Passwort oder Zertifikat-Ablehnung während Holding |
+
+---
+
+## 5. Rollback (kurz)
+
+1. Snippet wieder `return 503` **oder** A-Record `cloud.ganz-om.de` → `85.13.168.110`
+2. All-Inkl: `occ maintenance:mode --off` wenn Nutzer wieder dort sollen
+3. GEX-Instanz nicht löschen, bis Ursache klar
+
+---
+
+## 6. Verweise
+
+- Restore-Historie August 2026: [`CLOUD-NEXTCLOUD-RESTORE.md`](CLOUD-NEXTCLOUD-RESTORE.md)
+- CRM-Cutover (Nextcloud **außerhalb**): [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md)
+- Platten GEX: [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md)
