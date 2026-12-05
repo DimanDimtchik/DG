@@ -3,13 +3,13 @@ declare(strict_types=1);
 
 /**
  * KW3b — Web-Fakten hinter Statute/CRM mergen (Ranking + Quellen).
+ * KW3c — Domain-Filter + Slot-Reserve aus {@see KichelWebSearchBudget}.
  *
- * Offline zuerst; Web danach nach domain_score. Budget reserviert Platz für Web,
- * wenn Treffer da sind (KW3c verfeinert Whitelist/Timeout).
+ * Offline zuerst; Web danach nach domain_score. Budget reserviert Platz für Web.
  */
 final class KichelWebSearchMerge
 {
-    /** Mindestens so viele Slots für Web freihalten, wenn Web-Treffer existieren. */
+    /** Fallback, wenn Budget-Klasse fehlt (Tests/Alt). */
     public const WEB_SLOT_RESERVE = 2;
 
     /**
@@ -50,7 +50,7 @@ final class KichelWebSearchMerge
         }
 
         $web = [];
-        foreach (KichelRagFact::normalizeList($webFacts) as $fact) {
+        foreach (KichelWebSearchBudget::filterFacts(KichelRagFact::normalizeList($webFacts)) as $fact) {
             if (($fact['type'] ?? '') !== KichelRagFact::TYPE_WEB) {
                 continue;
             }
@@ -72,7 +72,8 @@ final class KichelWebSearchMerge
             return strcmp((string) ($a['source_ref'] ?? ''), (string) ($b['source_ref'] ?? ''));
         });
 
-        $reserve = $web === [] ? 0 : min(self::WEB_SLOT_RESERVE, count($web), max(0, $max - 1));
+        $slotReserve = KichelWebSearchBudget::slotReserve();
+        $reserve = $web === [] ? 0 : min($slotReserve, count($web), max(0, $max - 1));
         $offlineCap = $max - $reserve;
         $keptOffline = array_slice($offline, 0, $offlineCap);
         $remaining = $max - count($keptOffline);
@@ -141,7 +142,7 @@ final class KichelWebSearchMerge
 
         // Override nur für Selftests; Live nur wenn needed.
         if ($webFactsOverride !== null) {
-            $webFacts = KichelRagFact::normalizeList($webFactsOverride);
+            $webFacts = KichelWebSearchBudget::filterFacts(KichelRagFact::normalizeList($webFactsOverride));
         } elseif ($needed) {
             $webFacts = KichelWebSearch::search((string) ($pack['query'] ?? ''));
         } else {
@@ -149,6 +150,8 @@ final class KichelWebSearchMerge
         }
 
         $pack['web_search']['fetched'] = count($webFacts);
+        $pack['web_search']['prefer_only'] = KichelWebSearchBudget::preferOnly();
+        $pack['web_search']['max_facts'] = KichelWebSearchBudget::maxFacts();
         if ($webFacts === []) {
             return $pack;
         }

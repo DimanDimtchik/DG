@@ -71,17 +71,26 @@ if (is_array($first)) {
     kw2b_assert(str_contains((string) $first['body'], 'Stand Abruf:'), 'retrievedAt in body');
 }
 
-// mixed: preferred before blog
+// mixed: KW3c default prefer_only → Blog raus; mit Override Ranking inkl. Blog
 $mixed = KichelWebSearch::loadJsonFixture($fixDir . '/searxng-mixed-domains.json');
 kw2b_assert($mixed !== null, 'load mixed fixture');
+$mixedPreferred = $mixed !== null ? KichelWebSearch::factsFromJson($mixed) : [];
+kw2b_assert(count($mixedPreferred) === 3, 'prefer_only drops blog', count($mixedPreferred));
+foreach ($mixedPreferred as $fact) {
+    kw2b_assert(
+        !str_contains((string) ($fact['source_label'] ?? ''), 'beispiel-steuerblog'),
+        'no blog in prefer_only facts',
+        $fact['source_label'] ?? null
+    );
+}
+
+KichelWebSearchBudget::setTestConfigOverride(['web_search_prefer_only' => false]);
 $mixedFacts = $mixed !== null ? KichelWebSearch::factsFromJson($mixed) : [];
-kw2b_assert(count($mixedFacts) === 4, 'mixed fact count', count($mixedFacts));
+kw2b_assert(count($mixedFacts) === 4, 'mixed fact count with prefer_only=false', count($mixedFacts));
 
 $scores = [];
-$hosts = [];
 foreach ($mixedFacts as $fact) {
     $scores[] = (float) ($fact['numbers']['domain_score'] ?? 0);
-    $hosts[] = (string) ($fact['source_label'] ?? '');
 }
 $sorted = $scores;
 rsort($sorted, SORT_NUMERIC);
@@ -92,11 +101,11 @@ kw2b_assert(
     is_array($last)
     && abs((float) ($last['numbers']['domain_score'] ?? 0) - KichelWebSearch::DOMAIN_SCORE_OTHER) < 0.001
     && str_contains((string) ($last['source_label'] ?? ''), 'beispiel-steuerblog.example'),
-    'blog ranked last',
+    'blog ranked last when prefer_only=false',
     $last['source_label'] ?? null
 );
 
-// maxFacts budget
+// maxFacts budget (prefer_only off for ranking; cap still preferred first)
 $capped = $mixed !== null ? KichelWebSearch::factsFromJson($mixed, 2) : [];
 kw2b_assert(count($capped) === 2, 'maxFacts=2', count($capped));
 foreach ($capped as $fact) {
@@ -106,6 +115,7 @@ foreach ($capped as $fact) {
         $fact['source_label'] ?? null
     );
 }
+KichelWebSearchBudget::setTestConfigOverride(null);
 
 // normalize / sources UI
 $ui = KichelRagFact::sourcesForUi($bmasFacts);
