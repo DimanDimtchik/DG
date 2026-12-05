@@ -59,7 +59,7 @@ Nach Freigabe denselben Prompt mit „Freigabe erteilt — nur diese ID umsetzen
 | 🟡 | kleines Script oder Config-Beispiel im Repo |
 | 🔴 | SSH/Robot am GEX45 · Pakete · systemd · Firewall |
 
-**Gate SSH:** Cloud-Agent braucht gültiges Secret `Hetzner_Private_Key` (**Private** Key zu Comment `hetzner-gex45-cursor-agent`) + Host/User. Ohne SSH: SKA0 nur Doc-/Portprobe-Teile, klar als unvollständig markieren.
+**Gate SSH:** Cloud-Agent braucht gültiges Secret `Hetzner_Private_Key` (**Private** Key zu Comment `hetzner-gex45-cursor-agent-tablet-20261205`, Smoke 2026-12-05) + Host/User. Ohne SSH: SKA0 nur Doc-/Portprobe-Teile, klar als unvollständig markieren.
 
 ---
 
@@ -166,13 +166,14 @@ Kanonsich: [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md) **§1b** (SK0b).
 | `Hetzner_Private_Key` | **muss** OpenSSH-**Private**-Key sein (nicht Public) |
 | Robot | Rescue / vKVM bei Schlüsselverlust |
 
-Public-Key-Comment: `hetzner-gex45-cursor-agent` · Fingerprint `SHA256:v1atqLF/jX329gWUORfjlsR1yX0srjhnU5i5z4R2Sh8`.
+Public-Key-Comment (Cloud aktuell): `hetzner-gex45-cursor-agent-tablet-20261205` · Fingerprint `SHA256:G0wefx5t4ZU1BthTNKdx3K6MRi+lfpmNU9i7IMiuShI` · Smoke 2026-12-05 `SSH_OK`.  
+Älter (PC/Agent, ggf. parallel): `hetzner-gex45-cursor-agent` · `SHA256:v1atqLF/jX329gWUORfjlsR1yX0srjhnU5i5z4R2Sh8`.
 
 ---
 
 ## 8. SKB1a — Ist Ollama/UFW (2026-11-12, nur lesen)
 
-SSH: `deploy` + Key `id_ed25519_hetzner_agent` (Fingerprint Docs §7). Host-Alias `hetzner-gex45` nutzt aktuell **anderen** Key → `Permission denied`; Agent-Key OK.
+SSH: Key `id_ed25519_hetzner_agent` (Fingerprint Docs §7 — Stand SKB1a 2026-11-12; Cloud-Secret seit 2026-12-05 Tablet-Key). Host-Alias `hetzner-gex45` nutzte damals **anderen** Key → `Permission denied`; Agent-Key OK.
 
 | Punkt | Ist |
 |-------|-----|

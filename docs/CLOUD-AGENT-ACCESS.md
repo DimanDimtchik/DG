@@ -1,6 +1,6 @@
 # Cloud-Agent / Cursor Browser — Zugänge (DG CRM)
 
-Stand: 2026-11-11
+Stand: 2026-12-05
 
 > **Konsolidierter Stand:** [`docs/HANDOFF.md`](HANDOFF.md) · Agent-Rolle: [`AGENTS.md`](../AGENTS.md) · Super-Kichel/GEX: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md)
 
@@ -120,11 +120,13 @@ Optional später: Secret in `Hetzner_Host` umbenennen und Agent-Skripte nachzieh
 
 ### Welcher Key?
 
-Am Server autorisiert (Comment): **`hetzner-gex45-cursor-agent`**.
+**Aktuell im Cloud-Secret** (Smoke **2026-12-05** → `SSH_OK`): Comment **`hetzner-gex45-cursor-agent-tablet-20261205`**.
 
 Public-Key-Fingerprint zur Kontrolle (zugehörige **`.pub`**, nicht den Private Key posten):
 
-`SHA256:v1atqLF/jX329gWUORfjlsR1yX0srjhnU5i5z4R2Sh8` · ED25519 · Comment `hetzner-gex45-cursor-agent`
+`SHA256:G0wefx5t4ZU1BthTNKdx3K6MRi+lfpmNU9i7IMiuShI` · ED25519 · Comment `hetzner-gex45-cursor-agent-tablet-20261205`
+
+Älterer PC-/Agent-Key (kann parallel in `authorized_keys` stehen; **nicht** der aktuelle Cloud-Secret-Wert): Comment `hetzner-gex45-cursor-agent` · Fingerprint `SHA256:v1atqLF/jX329gWUORfjlsR1yX0srjhnU5i5z4R2Sh8`.
 
 **Passenden Private Key auf dem PC finden** (PowerShell):
 
@@ -132,15 +134,15 @@ Public-Key-Fingerprint zur Kontrolle (zugehörige **`.pub`**, nicht den Private 
 Get-ChildItem $env:USERPROFILE\.ssh\*.pub | ForEach-Object { ssh-keygen -l -f $_.FullName }
 ```
 
-Treffer mit obigem Fingerprint/Comment → Datei **ohne** `.pub` ist der Private Key. Inhalt als Secret `Hetzner_Private_Key` setzen (kompletter PEM-Block). Danach **neuen** Cloud-Agent starten (alte Runs behalten alte Secret-Werte).
+Treffer mit dem **aktuellen** Fingerprint/Comment oben → Datei **ohne** `.pub` ist der Private Key. Inhalt als Secret `Hetzner_Private_Key` setzen (kompletter PEM-Block). Danach **neuen** Cloud-Agent starten (alte Runs behalten alte Secret-Werte).
 
-### Häufiger Fehler (2026-11-11)
+### Häufiger Fehler (2026-11-11 · Nachzug 2026-12-05)
 
 | Symptom | Ursache | Lösung |
 |---------|---------|--------|
 | `Permission denied (publickey)` trotz gesetztem `Hetzner_Private_Key` | Im Secret liegt die **Public**-Key-Zeile (`ssh-ed25519 …`) | Secret durch echten **Private** Key ersetzen |
 | Key startet mit `ssh-ed25519` | Das ist immer Public | Private beginnt mit `-----BEGIN OPENSSH PRIVATE KEY-----` |
-| SSH vom PC ok, Cloud nicht | Anderer Key / Secret noch Public | Fingerprint der `.pub` mit Tabelle oben abgleichen |
+| SSH vom PC ok, Cloud nicht | Anderer Key / Secret noch Public / veralteter Fingerprint in Docs | Fingerprint der `.pub` mit **aktueller** Tabelle oben abgleichen |
 
 ### Ohne Private Key (Notfall)
 
@@ -164,7 +166,7 @@ Ollama lauscht nur auf **`127.0.0.1:11434`** am GEX; Port 11434 ist in der UFW *
 ssh -o IdentitiesOnly=yes -i $env:USERPROFILE\.ssh\id_ed25519_hetzner_agent -N -L 11434:127.0.0.1:11434 deploy@2.29.242.28
 ```
 
-Cursor Override / Cline: Base URL **`http://127.0.0.1:11434/v1`** · Modell **`qwen3-coder:30b-a3b-q4_K_M`** · Key beliebig (`ollama`). Lokal am PC: Datei oft `id_ed25519_hetzner_agent` (Fingerprint `SHA256:v1atqLF/…`, Comment `hetzner-gex45-cursor-agent`).
+Cursor Override / Cline: Base URL **`http://127.0.0.1:11434/v1`** · Modell **`qwen3-coder:30b-a3b-q4_K_M`** · Key beliebig (`ollama`). Lokal am PC: Datei oft `id_ed25519_hetzner_agent` — Fingerprint mit §1b abgleichen (Cloud: Tablet-Key `…tablet-20261205`; älterer Agent-Key ggf. parallel).
 
 **KA1b ✅ (2026-12-04):** Cloud-Agent-Tunnel-Smoke `http://127.0.0.1:11434/api/version` → Ollama **`0.40.16`** (HTTP 200); öffentliches `:11434` weiter zu. Details: [`KI-AGENT-WEG-A-PLAN.md`](KI-AGENT-WEG-A-PLAN.md) § KA1b.  
 **KA1c ✅ (2026-12-04):** OpenAI-compatible `/v1/models` + `/v1/chat/completions` mit obigen Werten → **`KA1C_OK`**; Extension `saoudrizwan.claude-dev` am PC. Details: Plan § KA1c.
