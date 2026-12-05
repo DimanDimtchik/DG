@@ -160,7 +160,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 
 **Hinweis Ops:** Hetzner-Support für Finnland HEL1 nur **Englisch**.
 
-**PB3 ✅.** **PB4a `ganz-om.de`/`dg.ganz-om.de` ✅** · **PB4b** Apex `ganz-om.de` + Subdomain-A `dg` → GEX + LE ✅ (2026-12-04). **`www.ganz-om.de` existiert nicht**. **Weiter:** 48 h Monitoring · PB4c · oder PB4a nächster Host · kein Massen-DNS.
+**PB3 ✅.** **PB4a `ganz-om.de`/`dg.ganz-om.de` ✅** · **PB4b** Apex `ganz-om.de` + Subdomain-A `dg` → GEX + LE ✅ (2026-12-04). **`www.ganz-om.de` existiert nicht**. **Weiter:** 48 h Monitoring (Zwischenstand 2026-12-05: erreichbar · Login ok · Test läuft) · PB4c · oder PB4a nächster Host · kein Massen-DNS.
 
 ---
 
