@@ -1,0 +1,165 @@
+# Kichel — Live-Web-Recherche (Buchhaltung / Arbeit / Recht)
+
+> **Eine Chat-Session = eine Mini-ID.**  
+> Basis: [`KICHEL-RAG-TRAINING-PLAN.md`](KICHEL-RAG-TRAINING-PLAN.md) (KR/KL ✅) · MiLoG/SGB: [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md) · Stack: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) · Desktop-Suche: [`KI-AGENT-WEG-A-PLAN.md`](KI-AGENT-WEG-A-PLAN.md) (KA2)  
+> UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md)
+
+Stand: **2026-12-05** · Dev: **`ganz-om.de`** · Branch-Empfehlung: `DG/kichel-web-…`  
+**KW0 ✅** (dieser Plan). Code erst ab **KW1** nach Freigabe.
+
+---
+
+## 0. Warum die Antwort „falsch“ war (Ist)
+
+| Schicht | Heute | Folge |
+|---------|--------|--------|
+| **Qwen / Ollama** | Nur `phrase` aus gelieferten Fakten — **kein** Netz | Modell „weiß“ nichts Aktuelles; rät oder halluziniert, wenn Fakten fehlen |
+| **Kichel RAG** | CRM-Hilfe + GII-Normen + RII-Pilot + MiLoG/SGB | Gut bei indexierten §§; schwach bei neuen BMF-/BMAS-Hinweisen, Zahlen außerhalb Index, Randfragen |
+| **SearXNG** | Läuft auf GEX (`127.0.0.1:8080`, SKB2b ✅) | Nur für **Desktop Cline** (KA2) verdrahtet — **nicht** in Super-Kichel-/Widget-Chat |
+| **OpenHands** | Programmieren (`/superkihel` → Agent) | Kein Rechts-RAG; `native_tool_calling=false` für Qwen |
+
+**Kernaussage:** Qwen braucht Internet nicht „im Modell“, sondern **PHP muss Treffer holen** (wie bei GII) und als `KichelRagFact` übergeben. SearXNG ist dafür schon da — die Lücke ist die **Anbindung an die Antwortpipeline**.
+
+Beispiel `ganz-soft.de/superkichel`: ohne Web-Fakten antwortet die Pipeline aus Index/Fallback → erwartbar falsch bei aktuellen Rechts-/Arbeitsfragen außerhalb des Korpus.
+
+---
+
+## 1. Zielbild (verbindlich)
+
+| Schicht | Aufgabe | Wer |
+|---------|---------|-----|
+| **Verstehen** | Intent inkl. „Rechts-/Arbeits-/Steuerfrage braucht Live?“ | PHP (Regeln zuerst; optional später KI0-Parser) |
+| **Suchen offline** | CRM + Statute/Caselaw wie bisher | `KichelRetriever` |
+| **Suchen online** | Nur bei Bedarf / schwachem Offline-Treffer | **SearXNG** (self-host, kein API-Key) |
+| **Seiten lesen** | Kurztext/Snippet; bei Whitelist-Domains optional Fetch | PHP (+ ggf. Playwright nur später) |
+| **Entscheiden / Rechnen** | Beträge, USt, Skonto | **nur PHP** |
+| **Formulieren** | Antwort nur aus Fakten | Qwen `phrase` |
+| **Nachweisen** | URL + Titel + Abrufzeit in Quellenzeile/Protokoll | CRM |
+
+**Haftung (wie KR/KL):**
+
+- Keine Rechtsaussage nur aus Modellgedächtnis.
+- Web-Treffer = Fakten mit `source_label` / URL / Stand — sonst „nicht gesichert“.
+- Preferierte Domains: `gesetze-im-internet.de`, `rechtsprechung-im-internet.de`, `bundesfinanzministerium.de`, `bmas.de`, `destatis.de`, `zoll.de`, `elster.de`, `datev.de` (Hilfe), eigene CRM-Hilfe — Blog/SEO-Seiten nur nachrangig oder gar nicht.
+- Endnutzer: keine Plan-Codes (`KW2` …).
+
+**Fremdsoftware:** weiter **legal · kostenlos · ohne Anmeldung · ohne Cloud-Search-Key** — Brave/Tavily verworfen (SKB0 / Weg A).
+
+---
+
+## 2. Arbeitsweise
+
+| Regel | Bedeutung |
+|-------|-----------|
+| **1 ID = 1 Chat** | Nur freigegebene Mini-ID |
+| **Pipeline wiederverwenden** | Offline-RAG zuerst → Web als **Zusatz/Fallback** → gleiche `phrase`-Verträge |
+| **Kein Parallel-Chat** | Widget und Super-Kichel dieselbe Pipeline (KR7) |
+| **Kein Tenant im Kern** | Keine Kundenfirma/Personen in Defaults |
+| **CRM nativ** | SearXNG bleibt Docker auf GEX; CRM ruft Proxy/URL |
+
+**Chat-Prompt:**
+
+```text
+Nur Mini-ID KW1a laut docs/KICHEL-WEB-RECHERCHE-PLAN.md.
+Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily.
+```
+
+---
+
+## 3. Mini-IDs (KW)
+
+| ID | Aufgabe | Token | Status |
+|----|---------|-------|--------|
+| **KW0** | Plan + Abgrenzung + Haken TODOS | 🟢 | [x] 2026-12-05 |
+| **KW1** | Ist-Zugang: CRM/GEX → SearXNG JSON (Proxy-Entscheidung) | 🟢🔴 | [ ] |
+| **KW1a** | Lesen: wie `llm.ganz-soft.de` Ollama proxied; SearXNG nur localhost | 🟢 | [ ] |
+| **KW1b** | Entscheidung Doc: HTTPS-Proxy `search.…` **oder** Tunnel-interner Pfad für CRM | 🟢 | [ ] |
+| **KW1c** | Ops laut KW1b (nginx/Auth analog llm) — nur nach Freigabe | 🔴 | [ ] |
+| **KW2** | PHP-Client `KichelWebSearch` → SearXNG `format=json` | 🟡 | [ ] |
+| **KW2a** | Config (`kichel.local.php`: `web_search_enabled`, URL, Timeout) + Fixtures offline | 🟡 | [ ] |
+| **KW2b** | Selftest JSON→`KichelRagFact` (Titel, Snippet, URL, domain_score) | 🟡 | [ ] |
+| **KW3** | Retriever-Hook: wann Web läuft | 🟡 | [ ] |
+| **KW3a** | Trigger: Intent explain/general **und** (Rechts-/Arbeits-/Steuer-Keywords **oder** Offline `not_found`/schwacher Score) | 🟡 | [ ] |
+| **KW3b** | Merge: Web-Fakten hinter Statute/CRM; Ranking + Quellen | 🟡 | [ ] |
+| **KW3c** | Budget: max. N Treffer, Domain-Whitelist/Blacklist, Timeout | 🟡 | [ ] |
+| **KW4** | Super-Kichel/Widget Smoke Dev (`ganz-om.de`) | 🔴 | [ ] |
+| **KW4a** | Frage mit Offline-Treffer → Web **nicht** nötig / nicht störend | 🔴 | [ ] |
+| **KW4b** | Frage ohne Offline-Treffer (z. B. aktuelles BMF-/BMAS-Thema) → Quellen mit URL | 🔴 | [ ] |
+| **KW5** | Docs/Haken · Abnahme „Web-RAG stabil“ | 🟢 | [ ] |
+| **KW6** | Optional: Whitelist-Fetch (HTML→Text) für Top-1–2 URLs | 🟡 | [ ] geparkt bis KW5 |
+| **KW7** | Optional: OpenHands + SearXNG-MCP (wie KA2c) für Agent-Recherche | 🟡 | [ ] geparkt |
+| **KW8** | Optional: Intent-Flag `needs_web` via KI1 — nur nach KW5 | 🟡 | [ ] geparkt |
+
+**Empfohlene Reihenfolge:** KW0 ✅ → KW1a–c → KW2a–b → KW3a–c → KW4a–b → KW5.  
+Dann erst KW6/7/8.
+
+---
+
+## 4. KW1 — Zugang (Skizze)
+
+SearXNG bindet **`127.0.0.1:8080`** (außen zu). CRM-Instanzen (All-Inkl) erreichen das **nicht** direkt — analog Ollama brauchte **`llm.ganz-soft.de`**.
+
+| Option | Idee | Pro | Contra |
+|--------|------|-----|--------|
+| **A — HTTPS-Proxy** | z. B. `search.ganz-soft.de` → `127.0.0.1:8080` + Auth/Path-Token wie llm | CRM-Config einfach | Ops + Absicherung Pflicht |
+| **B — Nur GEX-CRM** | Suche nur wenn CRM auf GEX läuft (shared/localhost) | kein neuer Host | hilft Dev auf All-Inkl nicht |
+| **C — PHP auf GEX-Hilfsdienst** | kleiner interner Search-Service neben llm | enge Kontrolle | mehr Code |
+
+**Soll-Entscheidung in KW1b** (nicht hier vorwegnehmen). Desktop-Tunnel bleibt für Weg A / Debug.
+
+---
+
+## 5. KW3 — Trigger (Fach)
+
+Web-Suche **einschalten**, wenn mindestens eines gilt:
+
+1. Offline-Ranking `not_found` oder unter Mindest-Score **und** Frage nach Recht/Steuer/Arbeit/Lohn/SV/USt/GoBD/…  
+2. Explizite Aktualitätsmarker: „aktuell“, „2025“, „2026“, „Mindestlohn“, „BMF“, „Beitragssatz“, „Bemessungsgrenze“  
+3. Staff-Toggle / Config `web_search_enabled` (Default: an auf Dev nach KW4, sonst bewusst)
+
+Web-Suche **nicht** für:
+
+- reine CRM-Navigation („Wo ist …?“)
+- Skonto-/USt-**Berechnung** (Money-Pfad bleibt PHP)
+- Buchungsvorschläge ohne Belegkette
+
+---
+
+## 6. Abnahme KW5 („Web-RAG stabil“)
+
+- [ ] Config aus; Suche aus → Verhalten wie heute  
+- [ ] Config an; Offline-Treffer stark → Antwort weiter aus Index, Web optional still  
+- [ ] Config an; Offline leer + Rechtsfrage → ≥1 Quelle mit URL in UI/Protokoll  
+- [ ] Keine Beträge aus Web-Snippets „nachgerechnet“ durch Qwen  
+- [ ] Selftests offline grün · Guard UI unverändert  
+- [ ] Kein Brave/Tavily · kein Tenant-Hardcode  
+
+---
+
+## 7. Was wir bewusst nicht tun
+
+| Thema | Warum |
+|-------|--------|
+| Qwen „Internet-Plugin“ / Fine-Tune aufs Web | Haftungs- und Halluzinationsrisiko; widerspricht phrase-Vertrag |
+| Brave / Tavily / SerpAPI | Keys, Limits, SKB0 |
+| Volltext-Scraping aller Treffer | Rechts/ToS; erst KW6 Whitelist |
+| Tarifvertrag-Volltexte | wie MS-Plan |
+| OpenHands als Ersatz für Kichel-Chat | anderes Produkt (Code); KW7 nur Zusatz |
+
+---
+
+## 8. Sofort nutzbar (ohne KW-Code)
+
+Bis KW verdrahtet ist:
+
+1. **Desktop:** Tunnel SearXNG + Cline MCP (`searxng_web_search`) — KA2 ✅  
+2. **Offline-Korpus pflegen:** GII-Updater / MiLoV-Slug bei neuer Verordnung (MS)  
+3. **Super-Kichel:** bei Unsicherheit „keine gesicherte Angabe“ erwarten — das ist Feature, nicht Bug, solange Web fehlt  
+
+---
+
+## Änderungshistorie
+
+| Datum | Inhalt |
+|-------|--------|
+| 2026-12-05 | **KW0** Plan: Lücke SearXNG↔Kichel, Mini-IDs KW1–KW8, Abnahme |
