@@ -5,7 +5,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md)
 
 Stand: **2026-12-05** · Dev: **`ganz-om.de`** · Branch-Empfehlung: `DG/kichel-web-…`  
-**KW0 ✅** · **KW1a ✅** · **KW1b ✅** (Zugang = HTTPS-Proxy `search.ganz-soft.de`). Nächste Freigabe: **KW1c** (Ops). PHP-Client ab KW2.
+**KW0 ✅** · **KW1a ✅** · **KW1b ✅** · **KW1c ✅** (HTTPS-Proxy `search.ganz-soft.de` live). Nächste Freigabe: **KW2a** (Config/PHP-Client).
 
 ---
 
@@ -60,8 +60,8 @@ Beispiel `ganz-soft.de/superkichel`: ohne Web-Fakten antwortet die Pipeline aus 
 **Chat-Prompt:**
 
 ```text
-Nur Mini-ID KW1c laut docs/KICHEL-WEB-RECHERCHE-PLAN.md §4.3 / §4.4.
-Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily. Kein PHP-Client (KW2).
+Nur Mini-ID KW2a laut docs/KICHEL-WEB-RECHERCHE-PLAN.md.
+Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily. Kein nginx/DNS (KW1c ✅).
 ```
 
 ---
@@ -71,10 +71,10 @@ Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily. Kein PHP
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | **KW0** | Plan + Abgrenzung + Haken TODOS | 🟢 | [x] 2026-12-05 |
-| **KW1** | Ist-Zugang: CRM/GEX → SearXNG JSON (Proxy-Entscheidung) | 🟢🔴 | [ ] KW1a–b ✅ · KW1c offen |
+| **KW1** | Ist-Zugang: CRM/GEX → SearXNG JSON (Proxy-Entscheidung) | 🟢🔴 | [x] KW1a–c ✅ |
 | **KW1a** | Lesen: wie `llm.ganz-soft.de` Ollama proxied; SearXNG nur localhost | 🟢 | [x] 2026-12-05 · §4.1 |
 | **KW1b** | Entscheidung Doc: HTTPS-Proxy `search.…` **oder** Tunnel-interner Pfad für CRM | 🟢 | [x] 2026-12-05 · §4.3 **Option A** |
-| **KW1c** | Ops laut KW1b (nginx/Auth analog llm) — nur nach Freigabe | 🔴 | [ ] Checkliste §4.4 |
+| **KW1c** | Ops laut KW1b (nginx/Auth analog llm) — nur nach Freigabe | 🔴 | [x] 2026-12-05 · §4.4 / §4.5 |
 | **KW2** | PHP-Client `KichelWebSearch` → SearXNG `format=json` | 🟡 | [ ] |
 | **KW2a** | Config (`kichel.local.php`: `web_search_enabled`, URL, Timeout) + Fixtures offline | 🟡 | [ ] |
 | **KW2b** | Selftest JSON→`KichelRagFact` (Titel, Snippet, URL, domain_score) | 🟡 | [ ] |
@@ -191,7 +191,7 @@ Desktop-Tunnel bleibt für Weg A / Debug (unabhängig von A/B/C).
 | `web_search_*` in Example/Config + PHP-Client | **KW2a–b** |
 | Retriever-Trigger / Merge | **KW3** |
 
-### 4.4 KW1c — Ops-Checkliste (nur nach Freigabe, 🔴)
+### 4.4 KW1c — Ops-Checkliste
 
 Spiegel SKC1b–d; **kein** PHP-Client, **kein** Retriever-Hook.
 
@@ -206,6 +206,18 @@ Spiegel SKC1b–d; **kein** PHP-Client, **kein** Retriever-Hook.
 | **Nicht** | `kichel.local.php` Keys (KW2a) · `KichelWebSearch` (KW2) · CRM-Code ausrollen |
 
 Quellen-Muster: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) § SKC1 · [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md).
+
+### 4.5 KW1c — Ist (2026-12-05) ✅
+
+| Baustein | Stand |
+|----------|--------|
+| **DNS** | KAS A `search` → GEX (gleiche IPv4 wie `llm`) · öffentliche Resolver ok |
+| **nginx** | vHost `search.ganz-soft.de` · `snippets/searxng-proxy.conf` → `127.0.0.1:8080/` · Root 404 |
+| **Path-Secret** | `/opt/searxng-proxy/` (`path-token` 48 B, `crm-base-url`) · root `600` · Token **nie** in Git/Chat |
+| **TLS** | Let's Encrypt `search.ganz-soft.de` · gültig bis **2027-03-05** · HTTP→HTTPS · Auto-Renew |
+| **Smoke außen** | mit Token: HTTPS **200** + JSON `results` · Root/ohne Token/falscher Pfad: **404** · öffentliches `:8080`: Timeout |
+| **Desktop** | Tunnel/Cline MCP unverändert (KA2) |
+| **Nicht** | keine `web_search_*` in `kichel.local.php` (KW2a) · kein PHP-Client |
 
 ---
 
@@ -265,3 +277,4 @@ Bis KW verdrahtet ist:
 | 2026-12-05 | **KW0** Plan: Lücke SearXNG↔Kichel, Mini-IDs KW1–KW8, Abnahme |
 | 2026-12-05 | **KW1a ✅** Ist: llm-Proxy-Muster + SearXNG nur localhost; Außenprobe; SSH-Live blockiert (Key) |
 | 2026-12-05 | **KW1b ✅** Entscheidung **Option A**: HTTPS-Proxy `search.ganz-soft.de` + Path-Secret analog SKC1; B/C verworfen; KW1c-Checkliste §4.4 |
+| 2026-12-05 | **KW1c ✅** Ops: KAS A `search` · nginx Path-Secret · LE HTTPS · Außen-Smoke 200/404; weiter KW2a |
