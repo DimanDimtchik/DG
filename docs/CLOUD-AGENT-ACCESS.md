@@ -195,6 +195,8 @@ Lokal: UI `http://127.0.0.1:8080/` · JSON `http://127.0.0.1:8080/search?q=…&f
 **KA2c ✅:** Cline MCP `npx -y mcp-searxng` mit `SEARXNG_URL=http://127.0.0.1:8080` (kein Search-API-Key) — Plan § KA2c.  
 **KA2d ✅:** Suche → 5 Bulletpoints — Plan § KA2d.
 
+**CRM → SearXNG (KW1c ✅):** HTTPS-Hostname **`search.ganz-soft.de`** (path-secret Proxy analog `llm…`, LE-Cert, Root 404). Token/Base-URL nur unter `/opt/searxng-proxy/` auf GEX — **nie** in Git/Chat. PHP-Config `web_search_*` folgt in **KW2a**. Desktop-Tunnel oben bleibt der PC-/Cline-Zugang.
+
 ### OpenHands vom PC (SKP0 / SKB2d)
 
 OpenHands-UI nur lokal auf GEX **`:3000`** (UFW zu). Vom PC parallel zum Ollama-Tunnel:
