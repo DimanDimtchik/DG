@@ -140,7 +140,7 @@ Quellen: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) § SKC0c/SKC1 · [
 | Öffentlich GEX `:11434` | **Timeout** (zu) |
 | Öffentlich GEX `:8080` | **Timeout** (zu) |
 | `https://agent.ganz-soft.de/` | **401** Basic Auth (OpenHands — Nebenbefund) |
-| GEX SSH Live-`127.0.0.1:8080` | **nicht** in dieser Session — Cloud-Secret-Key Fingerprint weicht von Docs `SHA256:v1atqLF/…` ab → `Permission denied (publickey)`; Localhost-JSON bleibt durch **KA2d** (2026-12-04) belegt |
+| GEX SSH Live-`127.0.0.1:8080` | **KW1a-Session:** nicht geprüft (Docs zeigten damals noch alten Fingerprint `SHA256:v1atqLF/…`); Localhost-JSON durch **KA2d** (2026-12-04). **Nachzug 2026-12-05:** Cloud-SSH mit Tablet-Key `SHA256:G0wefx5t4ZU1…` → `SSH_OK` ([`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md) §1b) |
 
 #### D — Fazit für KW1b (nur Input, keine Entscheidung)
 
