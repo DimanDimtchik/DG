@@ -9,18 +9,18 @@ Stand: **2026-12-05** · Dev: **`ganz-om.de`** · Branch-Empfehlung: `DG/kichel-
 
 ---
 
-## 0. Warum die Antwort „falsch“ war (Ist)
+## 0. Warum die Antwort „falsch“ war (Ausgangslage → Ist nach KW4)
 
-| Schicht | Heute | Folge |
-|---------|--------|--------|
-| **Qwen / Ollama** | Nur `phrase` aus gelieferten Fakten — **kein** Netz | Modell „weiß“ nichts Aktuelles; rät oder halluziniert, wenn Fakten fehlen |
-| **Kichel RAG** | CRM-Hilfe + GII-Normen + RII-Pilot + MiLoG/SGB | Gut bei indexierten §§; schwach bei neuen BMF-/BMAS-Hinweisen, Zahlen außerhalb Index, Randfragen |
-| **SearXNG** | Läuft auf GEX (`127.0.0.1:8080`, SKB2b ✅) | Nur für **Desktop Cline** (KA2) verdrahtet — **nicht** in Super-Kichel-/Widget-Chat |
-| **OpenHands** | Programmieren (`/superkihel` → Agent) | Kein Rechts-RAG; `native_tool_calling=false` für Qwen |
+| Schicht | Ausgangslage | Ist (nach KW0–KW4b) |
+|---------|--------------|---------------------|
+| **Qwen / Ollama** | Nur `phrase` aus gelieferten Fakten — **kein** Netz | unverändert: kein Modell-Internet; braucht PHP-Fakten |
+| **Kichel RAG** | CRM-Hilfe + GII + RII-Pilot + MiLoG/SGB offline | plus **Web-Fallback** bei Trigger (KW3) · Budget Prefer-Domains (KW3c) |
+| **SearXNG** | GEX `127.0.0.1:8080` · nur Desktop Cline (KA2) | + CRM-Proxy `search.ganz-soft.de` (KW1c) · Client/Trigger/Merge (KW2–KW3) · Dev-Smoke (KW4) |
+| **OpenHands** | Programmieren (`/superkihel` → Agent) | unverändert: kein Rechts-RAG; `native_tool_calling=false` für Qwen |
 
-**Kernaussage:** Qwen braucht Internet nicht „im Modell“, sondern **PHP muss Treffer holen** (wie bei GII) und als `KichelRagFact` übergeben. SearXNG ist dafür schon da — die Lücke ist die **Anbindung an die Antwortpipeline**.
+**Kernaussage:** Qwen braucht Internet nicht „im Modell“, sondern **PHP holt Treffer** (wie bei GII) und übergibt sie als `KichelRagFact`. **Anbindung an die Antwortpipeline: KW3a–c ✅ · Dev-Smoke KW4a–b ✅.** Offen: Abnahme **KW5**.
 
-Beispiel `ganz-soft.de/superkichel`: ohne Web-Fakten antwortet die Pipeline aus Index/Fallback → erwartbar falsch bei aktuellen Rechts-/Arbeitsfragen außerhalb des Korpus.
+Beispiel: mit `web_search_enabled` und Offline-Lücke/Freshness liefert Super-Kichel/Widget Quellen mit URL (Prefer-Hosts); ohne Config oder ohne Trigger bleibt Offline-Verhalten.
 
 ---
 
@@ -363,13 +363,15 @@ Web-Suche **nicht** für:
 
 ---
 
-## 8. Sofort nutzbar (ohne KW-Code)
+## 8. Sofort nutzbar / parallel
 
-Bis KW verdrahtet ist:
+KW0–KW4b sind verdrahtet (Dev-Smoke ✅). Parallel weiter:
 
-1. **Desktop:** Tunnel SearXNG + Cline MCP (`searxng_web_search`) — KA2 ✅  
+1. **Desktop:** Tunnel SearXNG + Cline MCP (`searxng_web_search`) — KA2 ✅ (unabhängig vom CRM-Pfad)  
 2. **Offline-Korpus pflegen:** GII-Updater / MiLoV-Slug bei neuer Verordnung (MS)  
-3. **Super-Kichel:** bei Unsicherheit „keine gesicherte Angabe“ erwarten — das ist Feature, nicht Bug, solange Web fehlt  
+3. **CRM-Web:** Instanz-`kichel.local.php` mit Proxy-URL + `web_search_enabled` (Dev `ganz-om.de` an); ohne Config → Offline wie früher  
+4. **Abnahme:** Checkliste §6 = **KW5** (noch offen)  
+
 
 ---
 
@@ -388,3 +390,4 @@ Bis KW verdrahtet ist:
 | 2026-12-05 | **KW3c ✅** Budget Whitelist/Blacklist/max N/Timeout; `KichelWebSearchBudget`; weiter KW4a |
 | 2026-12-05 | **KW4a ✅** Dev-Smoke Offline-stark → kein Web (`offline_strong`, fetched=0); Config web_search an; weiter KW4b |
 | 2026-12-05 | **KW4b ✅** Dev-Smoke BMF/BMAS/Freshness → TYPE_WEB + URL-Quellen; weiter KW5 |
+| 2026-12-05 | Docs-Sync: §0/§8 an Git-Stand KW3a–c + KW4a–b (Pipeline verdrahtet; KW5 Abnahme offen) |
