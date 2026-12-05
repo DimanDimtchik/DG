@@ -1,0 +1,220 @@
+# Kichel — Live-Web-Recherche (Buchhaltung / Arbeit / Recht)
+
+> **Eine Chat-Session = eine Mini-ID.**  
+> Basis: [`KICHEL-RAG-TRAINING-PLAN.md`](KICHEL-RAG-TRAINING-PLAN.md) (KR/KL ✅) · MiLoG/SGB: [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md) · Stack: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) · Desktop-Suche: [`KI-AGENT-WEG-A-PLAN.md`](KI-AGENT-WEG-A-PLAN.md) (KA2)  
+> UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md)
+
+Stand: **2026-12-05** · Dev: **`ganz-om.de`** · Branch-Empfehlung: `DG/kichel-web-…`  
+**KW0 ✅** · **KW1a ✅** (Ist Zugang). Nächste Freigabe: **KW1b**. Code/Ops erst ab KW1c/KW2.
+
+---
+
+## 0. Warum die Antwort „falsch“ war (Ist)
+
+| Schicht | Heute | Folge |
+|---------|--------|--------|
+| **Qwen / Ollama** | Nur `phrase` aus gelieferten Fakten — **kein** Netz | Modell „weiß“ nichts Aktuelles; rät oder halluziniert, wenn Fakten fehlen |
+| **Kichel RAG** | CRM-Hilfe + GII-Normen + RII-Pilot + MiLoG/SGB | Gut bei indexierten §§; schwach bei neuen BMF-/BMAS-Hinweisen, Zahlen außerhalb Index, Randfragen |
+| **SearXNG** | Läuft auf GEX (`127.0.0.1:8080`, SKB2b ✅) | Nur für **Desktop Cline** (KA2) verdrahtet — **nicht** in Super-Kichel-/Widget-Chat |
+| **OpenHands** | Programmieren (`/superkihel` → Agent) | Kein Rechts-RAG; `native_tool_calling=false` für Qwen |
+
+**Kernaussage:** Qwen braucht Internet nicht „im Modell“, sondern **PHP muss Treffer holen** (wie bei GII) und als `KichelRagFact` übergeben. SearXNG ist dafür schon da — die Lücke ist die **Anbindung an die Antwortpipeline**.
+
+Beispiel `ganz-soft.de/superkichel`: ohne Web-Fakten antwortet die Pipeline aus Index/Fallback → erwartbar falsch bei aktuellen Rechts-/Arbeitsfragen außerhalb des Korpus.
+
+---
+
+## 1. Zielbild (verbindlich)
+
+| Schicht | Aufgabe | Wer |
+|---------|---------|-----|
+| **Verstehen** | Intent inkl. „Rechts-/Arbeits-/Steuerfrage braucht Live?“ | PHP (Regeln zuerst; optional später KI0-Parser) |
+| **Suchen offline** | CRM + Statute/Caselaw wie bisher | `KichelRetriever` |
+| **Suchen online** | Nur bei Bedarf / schwachem Offline-Treffer | **SearXNG** (self-host, kein API-Key) |
+| **Seiten lesen** | Kurztext/Snippet; bei Whitelist-Domains optional Fetch | PHP (+ ggf. Playwright nur später) |
+| **Entscheiden / Rechnen** | Beträge, USt, Skonto | **nur PHP** |
+| **Formulieren** | Antwort nur aus Fakten | Qwen `phrase` |
+| **Nachweisen** | URL + Titel + Abrufzeit in Quellenzeile/Protokoll | CRM |
+
+**Haftung (wie KR/KL):**
+
+- Keine Rechtsaussage nur aus Modellgedächtnis.
+- Web-Treffer = Fakten mit `source_label` / URL / Stand — sonst „nicht gesichert“.
+- Preferierte Domains: `gesetze-im-internet.de`, `rechtsprechung-im-internet.de`, `bundesfinanzministerium.de`, `bmas.de`, `destatis.de`, `zoll.de`, `elster.de`, `datev.de` (Hilfe), eigene CRM-Hilfe — Blog/SEO-Seiten nur nachrangig oder gar nicht.
+- Endnutzer: keine Plan-Codes (`KW2` …).
+
+**Fremdsoftware:** weiter **legal · kostenlos · ohne Anmeldung · ohne Cloud-Search-Key** — Brave/Tavily verworfen (SKB0 / Weg A).
+
+---
+
+## 2. Arbeitsweise
+
+| Regel | Bedeutung |
+|-------|-----------|
+| **1 ID = 1 Chat** | Nur freigegebene Mini-ID |
+| **Pipeline wiederverwenden** | Offline-RAG zuerst → Web als **Zusatz/Fallback** → gleiche `phrase`-Verträge |
+| **Kein Parallel-Chat** | Widget und Super-Kichel dieselbe Pipeline (KR7) |
+| **Kein Tenant im Kern** | Keine Kundenfirma/Personen in Defaults |
+| **CRM nativ** | SearXNG bleibt Docker auf GEX; CRM ruft Proxy/URL |
+
+**Chat-Prompt:**
+
+```text
+Nur Mini-ID KW1a laut docs/KICHEL-WEB-RECHERCHE-PLAN.md.
+Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily.
+```
+
+---
+
+## 3. Mini-IDs (KW)
+
+| ID | Aufgabe | Token | Status |
+|----|---------|-------|--------|
+| **KW0** | Plan + Abgrenzung + Haken TODOS | 🟢 | [x] 2026-12-05 |
+| **KW1** | Ist-Zugang: CRM/GEX → SearXNG JSON (Proxy-Entscheidung) | 🟢🔴 | [ ] KW1a ✅ |
+| **KW1a** | Lesen: wie `llm.ganz-soft.de` Ollama proxied; SearXNG nur localhost | 🟢 | [x] 2026-12-05 · §4.1 |
+| **KW1b** | Entscheidung Doc: HTTPS-Proxy `search.…` **oder** Tunnel-interner Pfad für CRM | 🟢 | [ ] |
+| **KW1c** | Ops laut KW1b (nginx/Auth analog llm) — nur nach Freigabe | 🔴 | [ ] |
+| **KW2** | PHP-Client `KichelWebSearch` → SearXNG `format=json` | 🟡 | [ ] |
+| **KW2a** | Config (`kichel.local.php`: `web_search_enabled`, URL, Timeout) + Fixtures offline | 🟡 | [ ] |
+| **KW2b** | Selftest JSON→`KichelRagFact` (Titel, Snippet, URL, domain_score) | 🟡 | [ ] |
+| **KW3** | Retriever-Hook: wann Web läuft | 🟡 | [ ] |
+| **KW3a** | Trigger: Intent explain/general **und** (Rechts-/Arbeits-/Steuer-Keywords **oder** Offline `not_found`/schwacher Score) | 🟡 | [ ] |
+| **KW3b** | Merge: Web-Fakten hinter Statute/CRM; Ranking + Quellen | 🟡 | [ ] |
+| **KW3c** | Budget: max. N Treffer, Domain-Whitelist/Blacklist, Timeout | 🟡 | [ ] |
+| **KW4** | Super-Kichel/Widget Smoke Dev (`ganz-om.de`) | 🔴 | [ ] |
+| **KW4a** | Frage mit Offline-Treffer → Web **nicht** nötig / nicht störend | 🔴 | [ ] |
+| **KW4b** | Frage ohne Offline-Treffer (z. B. aktuelles BMF-/BMAS-Thema) → Quellen mit URL | 🔴 | [ ] |
+| **KW5** | Docs/Haken · Abnahme „Web-RAG stabil“ | 🟢 | [ ] |
+| **KW6** | Optional: Whitelist-Fetch (HTML→Text) für Top-1–2 URLs | 🟡 | [ ] geparkt bis KW5 |
+| **KW7** | Optional: OpenHands + SearXNG-MCP (wie KA2c) für Agent-Recherche | 🟡 | [ ] geparkt |
+| **KW8** | Optional: Intent-Flag `needs_web` via KI1 — nur nach KW5 | 🟡 | [ ] geparkt |
+
+**Empfohlene Reihenfolge:** KW0 ✅ → KW1a–c → KW2a–b → KW3a–c → KW4a–b → KW5.  
+Dann erst KW6/7/8.
+
+---
+
+## 4. KW1 — Zugang
+
+SearXNG bindet **`127.0.0.1:8080`** (außen zu). CRM-Instanzen (All-Inkl) erreichen das **nicht** direkt — analog Ollama brauchte **`llm.ganz-soft.de`**.
+
+### 4.1 KW1a — Ist (2026-12-05, nur lesen) ✅
+
+**Scope:** Muster `llm.ganz-soft.de` dokumentieren · SearXNG-Erreichbarkeit von außen prüfen · **kein** nginx/Cert/Config-Schreiben · **keine** KW1b-Entscheidung.
+
+#### A — Ollama-Proxy-Muster (SKC1, Referenz für KW1b)
+
+| Baustein | Ist |
+|----------|-----|
+| Upstream | Ollama nur **`127.0.0.1:11434`** (SKB1); öffentlich `:11434` zu |
+| nginx | Snippet `ollama-proxy.conf` → `127.0.0.1:11434/` · `proxy_set_header Host 127.0.0.1:11434` (fremder Host → Ollama 403) |
+| Schutz | **Path-Secret** unter `/opt/ollama-proxy/` (`path-token`, `crm-base-url`) — Token **nie** in Git/Chat |
+| Öffentlicher Host | **`llm.ganz-soft.de`** · A → GEX · eigener vHost · Root **404** (kein CRM) |
+| TLS | Let's Encrypt · HTTP→HTTPS |
+| CRM-Config | `config/kichel.local.php` → `ollama_url` = `https://llm.ganz-soft.de/<path-token>` · `ollama_enabled` · Modell (z. B. `qwen2.5-coder:14b`) |
+| Code | `KichelOllamaClient` liest `ollama_url` und hängt `/api/generate` an — kein Secret im Repo |
+| Example | `config/kichel.local.php.example` zeigt nur `http://127.0.0.1:11434` (ohne Token) |
+| PC-Zugang parallel | SSH-Tunnel `-L 11434:127.0.0.1:11434` für Cursor/Cline `/v1` |
+
+Quellen: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) § SKC0c/SKC1 · [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md) § CRM→Ollama.
+
+#### B — SearXNG Ist (SKB2b / KA2)
+
+| Baustein | Ist |
+|----------|-----|
+| Stack | `/opt/searxng/stack` · Compose · `searxng-core` + Valkey |
+| Bind | **`127.0.0.1:8080`** (`SEARXNG_HOST`) |
+| JSON | `formats: html, json` · Query ` /search?q=…&format=json` |
+| Öffentlich | **kein** HTTPS-Host analog `llm…` · **kein** Path-Token-Proxy |
+| CRM | `kichel.local.php(.example)` hat **keine** `web_search_*`-Keys |
+| Desktop | Tunnel `-L 8080:…` · Cline MCP `mcp-searxng` (KA2c–d ✅) |
+
+#### C — Außenprobe Cloud-Agent (2026-12-05)
+
+| Check | Ergebnis |
+|-------|----------|
+| DNS `llm.ganz-soft.de` | löst auf GEX-IPv4 |
+| `https://llm.ganz-soft.de/` | **404** `not found` (vHost da, Root leer — erwartet) |
+| `https://llm.ganz-soft.de/api/version` ohne Path-Token | **404** (ohne Secret kein Ollama — erwartet) |
+| Öffentlich GEX `:11434` | **Timeout** (zu) |
+| Öffentlich GEX `:8080` | **Timeout** (zu) |
+| `https://agent.ganz-soft.de/` | **401** Basic Auth (OpenHands — Nebenbefund) |
+| GEX SSH Live-`127.0.0.1:8080` | **nicht** in dieser Session — Cloud-Secret-Key Fingerprint weicht von Docs `SHA256:v1atqLF/…` ab → `Permission denied (publickey)`; Localhost-JSON bleibt durch **KA2d** (2026-12-04) belegt |
+
+#### D — Fazit für KW1b (nur Input, keine Entscheidung)
+
+| Frage | Befund |
+|-------|--------|
+| Kann All-Inkl-CRM SearXNG heute erreichen? | **Nein** — nur localhost/Tunnel |
+| Gibt es schon ein Vorbild? | **Ja** — `llm.ganz-soft.de` + Path-Secret + `kichel.local.php` URL |
+| Was fehlt analog? | Eigener Host **oder** anderer Ops-Weg + Config-Keys + PHP-Client (KW2) |
+| Optionen unverändert | A HTTPS-Proxy · B nur GEX-CRM · C Hilfsdienst — **Entscheidung = KW1b** |
+
+### 4.2 KW1 — Optionen (Entscheidung in KW1b)
+
+| Option | Idee | Pro | Contra |
+|--------|------|-----|--------|
+| **A — HTTPS-Proxy** | z. B. `search.ganz-soft.de` → `127.0.0.1:8080` + Auth/Path-Token wie llm | CRM-Config einfach; gleiches Muster wie SKC1 | Ops + Absicherung Pflicht |
+| **B — Nur GEX-CRM** | Suche nur wenn CRM auf GEX läuft (shared/localhost) | kein neuer Host | hilft Dev auf All-Inkl / `ganz-soft.de` nicht |
+| **C — PHP auf GEX-Hilfsdienst** | kleiner interner Search-Service neben llm | enge Kontrolle | mehr Code |
+
+**Soll-Entscheidung in KW1b** (nicht in KW1a). Desktop-Tunnel bleibt für Weg A / Debug.
+
+---
+
+## 5. KW3 — Trigger (Fach)
+
+Web-Suche **einschalten**, wenn mindestens eines gilt:
+
+1. Offline-Ranking `not_found` oder unter Mindest-Score **und** Frage nach Recht/Steuer/Arbeit/Lohn/SV/USt/GoBD/…  
+2. Explizite Aktualitätsmarker: „aktuell“, „2025“, „2026“, „Mindestlohn“, „BMF“, „Beitragssatz“, „Bemessungsgrenze“  
+3. Staff-Toggle / Config `web_search_enabled` (Default: an auf Dev nach KW4, sonst bewusst)
+
+Web-Suche **nicht** für:
+
+- reine CRM-Navigation („Wo ist …?“)
+- Skonto-/USt-**Berechnung** (Money-Pfad bleibt PHP)
+- Buchungsvorschläge ohne Belegkette
+
+---
+
+## 6. Abnahme KW5 („Web-RAG stabil“)
+
+- [ ] Config aus; Suche aus → Verhalten wie heute  
+- [ ] Config an; Offline-Treffer stark → Antwort weiter aus Index, Web optional still  
+- [ ] Config an; Offline leer + Rechtsfrage → ≥1 Quelle mit URL in UI/Protokoll  
+- [ ] Keine Beträge aus Web-Snippets „nachgerechnet“ durch Qwen  
+- [ ] Selftests offline grün · Guard UI unverändert  
+- [ ] Kein Brave/Tavily · kein Tenant-Hardcode  
+
+---
+
+## 7. Was wir bewusst nicht tun
+
+| Thema | Warum |
+|-------|--------|
+| Qwen „Internet-Plugin“ / Fine-Tune aufs Web | Haftungs- und Halluzinationsrisiko; widerspricht phrase-Vertrag |
+| Brave / Tavily / SerpAPI | Keys, Limits, SKB0 |
+| Volltext-Scraping aller Treffer | Rechts/ToS; erst KW6 Whitelist |
+| Tarifvertrag-Volltexte | wie MS-Plan |
+| OpenHands als Ersatz für Kichel-Chat | anderes Produkt (Code); KW7 nur Zusatz |
+
+---
+
+## 8. Sofort nutzbar (ohne KW-Code)
+
+Bis KW verdrahtet ist:
+
+1. **Desktop:** Tunnel SearXNG + Cline MCP (`searxng_web_search`) — KA2 ✅  
+2. **Offline-Korpus pflegen:** GII-Updater / MiLoV-Slug bei neuer Verordnung (MS)  
+3. **Super-Kichel:** bei Unsicherheit „keine gesicherte Angabe“ erwarten — das ist Feature, nicht Bug, solange Web fehlt  
+
+---
+
+## Änderungshistorie
+
+| Datum | Inhalt |
+|-------|--------|
+| 2026-12-05 | **KW0** Plan: Lücke SearXNG↔Kichel, Mini-IDs KW1–KW8, Abnahme |
+| 2026-12-05 | **KW1a ✅** Ist: llm-Proxy-Muster + SearXNG nur localhost; Außenprobe; SSH-Live blockiert (Key) |
