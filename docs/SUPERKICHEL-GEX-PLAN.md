@@ -167,7 +167,8 @@ Kanonsich: [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md) **§1b** (SK0b).
 | Robot | Rescue / vKVM bei Schlüsselverlust |
 
 Public-Key-Comment (Cloud aktuell): `hetzner-gex45-cursor-agent-tablet-20261205` · Fingerprint `SHA256:G0wefx5t4ZU1BthTNKdx3K6MRi+lfpmNU9i7IMiuShI` · Smoke 2026-12-05 `SSH_OK`.  
-Älter (PC/Agent, ggf. parallel): `hetzner-gex45-cursor-agent` · `SHA256:v1atqLF/jX329gWUORfjlsR1yX0srjhnU5i5z4R2Sh8`.
+Älter (PC/Agent, ggf. parallel): `hetzner-gex45-cursor-agent` · `SHA256:v1atqLF/jX329gWUORfjlsR1yX0srjhnU5i5z4R2Sh8`.  
+Smoke: `bash bin/cloud-agent-hetzner-ssh-setup.sh` (prüft aktuellen Fingerprint + lehnt passphrase-geschützte Secrets ab).
 
 ---
 

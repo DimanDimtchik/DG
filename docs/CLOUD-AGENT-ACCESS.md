@@ -90,7 +90,8 @@ Get-Content $env:USERPROFILE\.ssh\id_ed25519_ganzom -Raw
 ssh -G allinkl-ganzom | findstr /i "^user "
 ```
 
-Fingerprint Private Key (Kontrolle): `SHA256:RoWIYpvE7HH1cQbVS7YUmSouM4pGvYv33i3AEiFriPw` — Kommentar in `id_ed25519_ganzom.pub`: `ganz-om.de (s000e3d3)`.
+Fingerprint Private Key (Kontrolle): `SHA256:NdD/16ZECAYrAseVb1EruVevqRag0jTOv9NvOVfEUjA` — Kommentar `ganz-om.de (w0217246)` (auf dem Server in `authorized_keys2`).  
+`bash bin/cloud-agent-ssh-setup.sh` prüft diesen Fingerprint und lehnt passphrase-geschützte Keys ab.
 
 **Zwei All-Inkl-Accounts** — jeweils die passenden Secrets verwenden:
 
@@ -128,13 +129,19 @@ Public-Key-Fingerprint zur Kontrolle (zugehörige **`.pub`**, nicht den Private 
 
 Älterer PC-/Agent-Key (kann parallel in `authorized_keys` stehen; **nicht** der aktuelle Cloud-Secret-Wert): Comment `hetzner-gex45-cursor-agent` · Fingerprint `SHA256:v1atqLF/jX329gWUORfjlsR1yX0srjhnU5i5z4R2Sh8`.
 
+Setup / Smoke:
+
+```bash
+bash bin/cloud-agent-hetzner-ssh-setup.sh   # muss SSH_OK + Fingerprint G0wefx5t4ZU1… ausgeben
+```
+
 **Passenden Private Key auf dem PC finden** (PowerShell):
 
 ```powershell
 Get-ChildItem $env:USERPROFILE\.ssh\*.pub | ForEach-Object { ssh-keygen -l -f $_.FullName }
 ```
 
-Treffer mit dem **aktuellen** Fingerprint/Comment oben → Datei **ohne** `.pub` ist der Private Key. Inhalt als Secret `Hetzner_Private_Key` setzen (kompletter PEM-Block). Danach **neuen** Cloud-Agent starten (alte Runs behalten alte Secret-Werte).
+Treffer mit dem **aktuellen** Fingerprint/Comment oben → Datei **ohne** `.pub` ist der Private Key. Inhalt als Secret `Hetzner_Private_Key` setzen (kompletter PEM-Block, **ohne Passphrase**). Danach **neuen** Cloud-Agent starten (alte Runs behalten alte Secret-Werte).
 
 ### Häufiger Fehler (2026-11-11 · Nachzug 2026-12-05)
 
@@ -142,7 +149,9 @@ Treffer mit dem **aktuellen** Fingerprint/Comment oben → Datei **ohne** `.pub`
 |---------|---------|--------|
 | `Permission denied (publickey)` trotz gesetztem `Hetzner_Private_Key` | Im Secret liegt die **Public**-Key-Zeile (`ssh-ed25519 …`) | Secret durch echten **Private** Key ersetzen |
 | Key startet mit `ssh-ed25519` | Das ist immer Public | Private beginnt mit `-----BEGIN OPENSSH PRIVATE KEY-----` |
-| SSH vom PC ok, Cloud nicht | Anderer Key / Secret noch Public / veralteter Fingerprint in Docs | Fingerprint der `.pub` mit **aktueller** Tabelle oben abgleichen |
+| Setup: „passphrase-protected“ / BatchMode fail | Secret-Key ist **verschlüsselt** | Unverschlüsselten Private Key setzen (Cloud kann keine Passphrase eingeben) |
+| Setup: fingerprint mismatch | Falscher Key im Secret / veralteter Soll-FP in Docs | Fingerprint der `.pub` mit **aktueller** Tabelle oben abgleichen |
+| SSH vom PC ok, Cloud nicht | Anderer Key / Secret noch Public / verschlüsselt | Fingerprint + Passphrase-Check wie oben |
 
 ### Ohne Private Key (Notfall)
 
@@ -258,10 +267,11 @@ JSON mit Frage/Antwort von **ganz-soft.de** (Live Account-Root). Details: [`KICH
 
 | Prüfung | Erwartung |
 |---------|-----------|
-| `DG_ALLINKL_SSH_PRIVATE_KEY` | Fingerprint `SHA256:RoWIYpvE7HH1cQbVS7YUmSouM4pGvYv33i3AEiFriPw` |
+| `DG_ALLINKL_SSH_PRIVATE_KEY` | Fingerprint `SHA256:NdD/16ZECAYrAseVb1EruVevqRag0jTOv9NvOVfEUjA` (Comment `ganz-om.de (w0217246)`), **ohne** Passphrase |
 | `DG_ALLINKL_SSH_USER` | beginnt mit `ssh-`, Länge typisch 11–12 Zeichen |
 | `DG_ALLINKL_SSH_HOST` | `[login].kasserver.com` |
-| IQ-Strom / ma.iqstrom.com | `IQ_ALLINKL_*` + `bash bin/cloud-agent-iq-ssh-setup.sh` → `ssh allinkl-iqstrom` |
+| IQ-Strom / ma.iqstrom.com | `IQ_ALLINKL_*` + Fingerprint `SHA256:zN+r33nBDFt8bhe9w0VesYsX/T+5jKaDStuxWTKCY5s` · `bash bin/cloud-agent-iq-ssh-setup.sh` → `ssh allinkl-iqstrom` |
+| Hetzner GEX45 | `Hetzner_*` / `Hetrzner_Host` · Fingerprint `SHA256:G0wefx5t4ZU1BthTNKdx3K6MRi+lfpmNU9i7IMiuShI` (Tablet-Key) · `bash bin/cloud-agent-hetzner-ssh-setup.sh` |
 
 **Fix:**
 
