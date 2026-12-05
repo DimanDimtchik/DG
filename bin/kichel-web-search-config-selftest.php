@@ -44,6 +44,9 @@ kw2a_assert(
     'example timeout 8s',
     $example['web_search_timeout_seconds'] ?? null
 );
+kw2a_assert(array_key_exists('web_search_max_facts', $example), 'key web_search_max_facts');
+kw2a_assert(array_key_exists('web_search_prefer_only', $example), 'key web_search_prefer_only');
+kw2a_assert(($example['web_search_prefer_only'] ?? false) === true, 'example prefer_only=true');
 $exampleRaw = (string) file_get_contents($examplePath);
 kw2a_assert(
     !str_contains($exampleRaw, 'search.ganz-soft.de/')

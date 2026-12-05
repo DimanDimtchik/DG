@@ -8,6 +8,7 @@ declare(strict_types=1);
  * KW2b: JSON→KichelRagFact (Titel, Snippet, URL, domain_score) + Live-GET soft-fail.
  * KW3a: Trigger → {@see KichelWebSearchTrigger}.
  * KW3b: Merge → {@see KichelWebSearchMerge}.
+ * KW3c: Budget → {@see KichelWebSearchBudget} (max N, Whitelist/Blacklist, Timeout).
  *
  * CRM-URL (Dev): https://search.ganz-soft.de/<path-token> — Token nie in Git.
  */
@@ -56,18 +57,12 @@ final class KichelWebSearch
 
     public static function timeoutSeconds(): int
     {
-        $cfg = self::config();
-        $n = (int) ($cfg['web_search_timeout_seconds'] ?? self::DEFAULT_TIMEOUT_SECONDS);
-
-        return $n > 0 ? $n : self::DEFAULT_TIMEOUT_SECONDS;
+        return KichelWebSearchBudget::timeoutSeconds();
     }
 
     public static function maxFacts(): int
     {
-        $cfg = self::config();
-        $n = (int) ($cfg['web_search_max_facts'] ?? self::DEFAULT_MAX_FACTS);
-
-        return $n > 0 ? $n : self::DEFAULT_MAX_FACTS;
+        return KichelWebSearchBudget::maxFacts();
     }
 
     /**
@@ -239,6 +234,12 @@ final class KichelWebSearch
 
             return $a['ord'] <=> $b['ord'];
         });
+
+        // KW3c — Domain-Budget vor Cap (Whitelist/prefer_only + Blacklist)
+        $scored = array_values(array_filter(
+            $scored,
+            static fn (array $item): bool => KichelWebSearchBudget::allowsHost((string) ($item['url'] ?? ''))
+        ));
 
         $out = [];
         foreach ($scored as $item) {

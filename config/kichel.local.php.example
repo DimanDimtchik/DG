@@ -30,5 +30,11 @@ return [
     // KW2a — SearXNG (Proxy search.ganz-soft.de / Tunnel :8080); Live-HTTP ab KW2b
     'web_search_enabled' => false,
     'web_search_url' => 'http://127.0.0.1:8080',
-    'web_search_timeout_seconds' => 8,
+    'web_search_timeout_seconds' => 8, // KW3c: geklemmt 1–30
+    // KW3c — Budget / Domains
+    'web_search_max_facts' => 5,
+    'web_search_slot_reserve' => 2,
+    'web_search_prefer_only' => true, // nur Preferierte Hosts (Plan §1); Blog/SEO raus
+    // 'web_search_domain_whitelist' => ['bmas.de', 'bundesfinanzministerium.de'], // optional eng
+    'web_search_domain_blacklist' => [], // z. B. ['beispiel-steuerblog.example']
 ];

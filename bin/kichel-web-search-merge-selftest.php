@@ -105,7 +105,8 @@ foreach ($hrefs as $c) {
 }
 kw3b_assert(!$dup, 'dedupe web by href', $hrefs);
 
-// domain_score ordering among web
+// domain_score ordering among web (prefer_only aus, sonst fällt Blog weg)
+KichelWebSearchBudget::setTestConfigOverride(['web_search_prefer_only' => false]);
 $mixedPayload = KichelWebSearch::loadJsonFixture($fixDir . '/searxng-mixed-domains.json');
 $mixedWeb = $mixedPayload !== null ? KichelWebSearch::factsFromJson($mixedPayload) : [];
 $onlyWeb = KichelWebSearchMerge::mergeFacts([], $mixedWeb, 4);
@@ -119,6 +120,7 @@ if ($onlyWeb !== []) {
     rsort($sorted);
     kw3b_assert($scores === $sorted, 'web sorted by domain_score desc', $scores);
 }
+KichelWebSearchBudget::setTestConfigOverride(null);
 
 // candidatesFromWebFacts
 $cands = KichelWebSearchMerge::candidatesFromWebFacts($webFacts);
