@@ -153,7 +153,7 @@ Tokenarm: [`PHASE-B-REST-PLAN.md`](PHASE-B-REST-PLAN.md) · Hardware: [`SERVER-M
 - [x] **SC6a Backup-Matrix ✅** 2026-12-04 — Shared selten · Locals/DB/`crm-storage` oft · Abgleich PB3b
 - [x] **SC6b Verweise ✅** 2026-12-04 — `CRON-AUTOSTART.md` + `GEX45-DISK-LAYOUT.md` → SC6a · Parent **SC6 ✅**
 - [x] **SC7a Sync-Status ✅** 2026-12-04 — `sync-crm-from-master.sh` = **All-Inkl only** · GEX45 Shared Core **obsolet** (`deploy-shared-core.sh`) · SC7b/c + **PB4** nur Freigabe
-- [x] DB-Dump Kasserver → Import · `storage/` migrieren — **PB4a `ganz-om.de` ✅** 2026-12-04 (weitere Hosts Freigabe)
+- [x] DB-Dump Kasserver → Import · `storage/` migrieren — **PB4a `ganz-om.de` ✅** 2026-12-04 · **`dg.ganz-om.de` ✅** · **`kontur-cosmetics.de` ✅** 2026-12-05 (weitere Hosts Freigabe)
 - [ ] Cronjobs (`cron.php`, Mitarbeiter-Purge)
 - [ ] SMTP testen · DNS Cutover · **48 h Monitoring** — PB4b
 - [ ] Kasserver-Instanzen read-only / abschalten — PB4c
