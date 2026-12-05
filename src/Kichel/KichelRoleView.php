@@ -6,7 +6,7 @@ declare(strict_types=1);
  * KH2 — Sichtbarkeit nach Rolle: Mitarbeiter vs. Admin.
  *
  * Mitarbeiter: Antwort, Links, verständliche Quellen (ohne interne Refs/Roh-Fakten).
- * Admin: zusätzlich rag_facts, rank_meta, Quellen-Refs, Rechen-Rohdaten.
+ * Admin: zusätzlich rag_facts, rank_meta, web_search, Quellen-Refs, Rechen-Rohdaten.
  *
  * Protokoll speichert weiterhin die volle Antwort (vor Filter) — nur die API-Ausgabe filtert.
  */
@@ -16,6 +16,7 @@ final class KichelRoleView
     public const ADMIN_ONLY_KEYS = [
         'rag_facts',
         'rank_meta',
+        'web_search',
     ];
 
     /**

@@ -574,6 +574,7 @@ spl_autoload_register(static function (string $class): void {
         'KichelMoneyLogic' => '/src/Kichel/KichelMoneyLogic.php',
         'KichelOllamaClient' => '/src/Kichel/KichelOllamaClient.php',
         'KichelWebSearch' => '/src/Kichel/KichelWebSearch.php',
+        'KichelWebSearchTrigger' => '/src/Kichel/KichelWebSearchTrigger.php',
         'KichelRagFact' => '/src/Kichel/KichelRagFact.php',
         'KichelRetriever' => '/src/Kichel/KichelRetriever.php',
 

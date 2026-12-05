@@ -38,7 +38,18 @@ final class KichelRetriever
      *     confidence: float,
      *     numbers: array<string, float|int>
      *   }>,
-     *   rank_meta: array{top_score: int, kept: int, rejected: int, reason: string}
+     *   rank_meta: array{top_score: int, kept: int, rejected: int, reason: string},
+     *   web_search: array{
+     *     eligible: bool,
+     *     needed: bool,
+     *     reason: string,
+     *     topic_hit: bool,
+     *     freshness_hit: bool,
+     *     offline_weak: bool,
+     *     enabled: bool,
+     *     intent: string,
+     *     path: string
+     *   }
      * }
      */
     public static function retrieve(User $user, string $query): array
@@ -69,26 +80,26 @@ final class KichelRetriever
         ];
 
         if ($query === '') {
-            return $empty;
+            return self::withWebSearchDecision($empty);
         }
 
         // KR3b — Pflichtpfade vor freier Suche
         $legalAnswer = KichelLegalPages::tryAnswer($query, $tokens);
         if ($legalAnswer !== null) {
-            return array_merge($empty, [
+            return self::withWebSearchDecision(array_merge($empty, [
                 'path' => 'legal',
                 'legal' => $legalAnswer,
                 'facts' => self::factsFromLegal($legalAnswer),
-            ]);
+            ]));
         }
 
         $ledgerAnswer = KichelLedgerAccounts::tryAnswer($query);
         if ($ledgerAnswer !== null) {
-            return array_merge($empty, [
+            return self::withWebSearchDecision(array_merge($empty, [
                 'path' => 'ledger',
                 'ledger' => $ledgerAnswer,
                 'facts' => self::factsFromLedger($ledgerAnswer),
-            ]);
+            ]));
         }
 
         $moneyAnswer = KichelMoneyLogic::tryAnswer($query);
@@ -96,11 +107,11 @@ final class KichelRetriever
             $base = (string) ($moneyAnswer['answer'] ?? '');
             $moneyFacts = is_array($moneyAnswer['facts'] ?? null) ? $moneyAnswer['facts'] : [];
 
-            return array_merge($empty, [
+            return self::withWebSearchDecision(array_merge($empty, [
                 'path' => 'money',
                 'money' => $moneyAnswer,
                 'facts' => self::applyBudget(KichelRagFact::fromMoneyCalculation($moneyFacts, $base)),
-            ]);
+            ]));
         }
 
         $fieldAnswer = KichelFieldCatalog::tryAnswer($query, $tokens);
@@ -113,36 +124,54 @@ final class KichelRetriever
             $base = (string) ($moneyAnswer['answer'] ?? '');
             $moneyFacts = is_array($moneyAnswer['facts'] ?? null) ? $moneyAnswer['facts'] : [];
 
-            return array_merge($empty, [
+            return self::withWebSearchDecision(array_merge($empty, [
                 'path' => 'money',
                 'money' => $moneyAnswer,
                 'facts' => self::applyBudget(KichelRagFact::fromMoneyCalculation($moneyFacts, $base)),
-            ]);
+            ]));
         }
 
         // KR5 — Ranking / Leerfall (keine schwachen Treffer an phrase)
         $ranked = KichelRanker::select($candidates);
         $candidates = $ranked['candidates'];
         if ($candidates === []) {
-            return array_merge($empty, [
+            return self::withWebSearchDecision(array_merge($empty, [
                 'rank_meta' => $ranked['meta'],
-            ]);
+            ]));
         }
 
         $facts = self::applyBudget(KichelCorpus::factsFromCandidates($candidates));
         if ($facts === []) {
-            return array_merge($empty, [
+            return self::withWebSearchDecision(array_merge($empty, [
                 'rank_meta' => array_merge($ranked['meta'], ['reason' => 'no_facts']),
-            ]);
+            ]));
         }
 
-        return array_merge($empty, [
+        return self::withWebSearchDecision(array_merge($empty, [
             'path' => 'candidates',
             'money' => $moneyAnswer,
             'candidates' => $candidates,
             'facts' => $facts,
             'rank_meta' => $ranked['meta'],
-        ]);
+        ]));
+    }
+
+    /**
+     * KW3a — Trigger-Meta anhängen (kein HTTP; Merge folgt in KW3b).
+     *
+     * @param array<string, mixed> $pack
+     * @return array<string, mixed>
+     */
+    private static function withWebSearchDecision(array $pack): array
+    {
+        $pack['web_search'] = KichelWebSearchTrigger::decide(
+            (string) ($pack['query'] ?? ''),
+            (string) ($pack['intent'] ?? ''),
+            is_array($pack['rank_meta'] ?? null) ? $pack['rank_meta'] : [],
+            (string) ($pack['path'] ?? '')
+        );
+
+        return $pack;
     }
 
     public static function isRagEnabled(): bool

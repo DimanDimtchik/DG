@@ -19,8 +19,9 @@ final class KichelAssistant
         }
 
         $hit = KichelRetriever::retrieve($user, $query);
+        $webSearch = is_array($hit['web_search'] ?? null) ? $hit['web_search'] : [];
 
-        return match ($hit['path']) {
+        $response = match ($hit['path']) {
             'legal' => self::wrapLegal(is_array($hit['legal'] ?? null) ? $hit['legal'] : []),
             'ledger' => self::wrapSimple(is_array($hit['ledger'] ?? null) ? $hit['ledger'] : [], 'ledger_account'),
             'money' => self::wrapMoney($query, is_array($hit['money'] ?? null) ? $hit['money'] : [], $hit['facts'] ?? []),
@@ -30,8 +31,30 @@ final class KichelAssistant
                 $hit['facts'] ?? [],
                 is_array($hit['rank_meta'] ?? null) ? $hit['rank_meta'] : []
             ),
-            default => self::emptyResponse(KichelRanker::notFoundMessage()),
+            default => self::emptyResponse(
+                KichelRanker::notFoundMessage(),
+                is_array($hit['rank_meta'] ?? null) ? $hit['rank_meta'] : []
+            ),
         };
+
+        return self::attachWebSearchMeta($response, $webSearch);
+    }
+
+    /**
+     * KW3a — Admin-/Protokoll-Meta: Trigger-Entscheidung (kein Live-Fetch hier).
+     *
+     * @param array<string, mixed> $response
+     * @param array<string, mixed> $webSearch
+     * @return array<string, mixed>
+     */
+    private static function attachWebSearchMeta(array $response, array $webSearch): array
+    {
+        if ($webSearch === []) {
+            return $response;
+        }
+        $response['web_search'] = $webSearch;
+
+        return $response;
     }
 
     /**
@@ -355,11 +378,12 @@ final class KichelAssistant
     }
 
     /**
+     * @param array<string, mixed> $rankMeta
      * @return array<string, mixed>
      */
-    private static function emptyResponse(string $message): array
+    private static function emptyResponse(string $message, array $rankMeta = []): array
     {
-        return self::applyGobdTone([
+        $out = self::applyGobdTone([
             'presentation' => 'simple',
             'answer' => $message,
             'follow_up' => self::FOLLOW_UP,
@@ -367,5 +391,10 @@ final class KichelAssistant
             'rag_used' => false,
             'sources' => [],
         ]);
+        if ($rankMeta !== []) {
+            $out['rank_meta'] = $rankMeta;
+        }
+
+        return $out;
     }
 }
