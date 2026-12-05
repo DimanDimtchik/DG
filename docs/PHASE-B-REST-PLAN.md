@@ -40,7 +40,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 | PB1 | Server da / Basis-OS | [x] 2026-11-11 | 🟢 |
 | PB2 | Stack + Deploy-Probe | [x] 2026-11-12 | 🔴🟢 |
 | PB3 | Cutover-Vorbereitung | [x] 2026-11-12 | 🟢 |
-| PB4 | Cutover + 48 h | [ ] | 🔴 |
+| PB4 | Cutover + 48 h | [~] PB4a ✅ · PB4b Monitoring | 🔴 |
 | PB5 | Nachzug Docs/Haken | [ ] | 🟢 |
 
 ---
@@ -139,8 +139,8 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| PB4a | DB-Dump + `storage/` Sync Produktiv → GEX45 | 🔴 | [~] 2026-12-04 · **`ganz-om.de` ✅** (Dump 2,3 MB · storage 183 MB ohne backups · Import `dg_ganz_om` 182 Tabellen) · **`dg.ganz-om.de` ✅** 2026-12-04 (Dump ~2,9 MB · storage 164 MB ohne backups · Import `dg_dg_ganz_om_de` 182 Tabellen · Smoke Host-Header `/login` 200 · `home_url` https) · **`kontur-cosmetics.de` ✅** 2026-12-05 (Dump ~2,2 MB · storage 166 MB ohne backups · Import `dg_kontur_cosmetics_de` 182 Tabellen · Locals `license.php`/`users.php`/`app.local.php` · HTTPS `/login` 200) · weitere Hosts nur mit Freigabe |
-| PB4b | DNS Cutover · 48 h Monitoring | 🔴 | [~] 2026-12-04 · `ganz-om.de` Apex A→GEX + LE ✅ · **`dg.ganz-om.de` A `dg`→`GEX-IPv4` + LE ✅** (Auth-NS A; LE bis 2027-03-04; HTTPS `/login` 200) · **`kontur-cosmetics.de` Apex A→GEX + LE ✅** 2026-12-05 (LE bis 2027-03-05; HTTPS `/login` 200 · Asset 200 · HTTP→HTTPS) · 48 h Monitoring · weitere Hosts nur mit Freigabe |
+| PB4a | DB-Dump + `storage/` Sync Produktiv → GEX45 | 🔴 | [x] 2026-12-05 · **`ganz-om.de` ✅** · **`dg.ganz-om.de` ✅** · **`ganz-soft.de` ✅** · **`dg.ganz-soft.de` ✅** (Code-Kern-Hülle) · **`kontur-cosmetics.de` ✅** · **`office.iqstrom.com` bewusst nicht** (eigener Weg, kein PB4a) |
+| PB4b | DNS Cutover · 48 h Monitoring | 🔴 | [~] Cutover ✅ `ganz-om.de` / `dg.ganz-om.de` / `ganz-soft.de` / `dg.ganz-soft.de` / `kontur-cosmetics.de` → GEX + LE · **48 h Monitoring läuft** (Fenster 2026-12-05) · IQ Strom nicht in PB4b |
 | PB4c | All-Inkl read-only / Abschaltplan | 🔴 | [ ] |
 
 ### PB5 — Nachzug
@@ -160,7 +160,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 
 **Hinweis Ops:** Hetzner-Support für Finnland HEL1 nur **Englisch**.
 
-**PB3 ✅.** **PB4a `ganz-om.de`/`dg.ganz-om.de`/`kontur-cosmetics.de` ✅** · **PB4b** Apex `ganz-om.de` + Subdomain-A `dg` + Apex `kontur-cosmetics.de` → GEX + LE ✅. **`www.*` bei All-Inkl = automatischer KAS-CNAME auf Account-Host, kein CRM-Ziel** (wie `www.ganz-om.de`). **Weiter:** 48 h Monitoring · PB4c · oder PB4a nächster Host · kein Massen-DNS.
+**PB3 ✅.** **PB4a ✅** 2026-12-05 (aktive CRM-Hosts auf GEX; **`office.iqstrom.com` bewusst ausgenommen**, eigener Weg). **PB4b** Cutover ✅ · **48 h Monitoring läuft**. **`www.*` bei All-Inkl = automatischer KAS-CNAME auf Account-Host, kein CRM-Ziel**. **Weiter:** Monitoring zu Ende · dann **PB4c** · kein Massen-DNS.
 
 ---
 

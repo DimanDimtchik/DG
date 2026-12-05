@@ -543,8 +543,8 @@ instances/<fqdn>/public/index.php     ← Vorlage: deploy/shared-core/public-ind
 
 ## Empfohlene Reihenfolge
 
-1. **Erledigt:** SC0–**SC7** ✅ (SC7b/c 2026-12-05)  
-2. **Als Nächstes (Phase B):** PB4c All-Inkl read-only · **PB4a/b** `office.iqstrom.com` (noch All-Inkl) · 48 h Monitoring Rest  
+1. **Erledigt:** SC0–**SC7** ✅ (SC7b/c 2026-12-05) · **PB4a ✅** 2026-12-05 (`office.iqstrom.com` bewusst nicht / eigener Weg)  
+2. **Als Nächstes (Phase B):** **PB4b** 48 h Monitoring (läuft) · danach **PB4c**  
 
 **Mit Freigabe Cutover (eine Domain):**  
 `Nur Mini-ID PB4 laut docs/PHASE-B-REST-PLAN.md. Nur <fqdn>. Kein Massen-DNS.`
