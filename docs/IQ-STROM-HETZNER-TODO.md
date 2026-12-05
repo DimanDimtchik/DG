@@ -70,12 +70,12 @@
 
 ### A3 · Vor-Hetzner Infrastruktur (ohne ERiC)
 
-> **Stand PA3d (2026-11-08):** A3 Doc-Mini-IDs PA3a–f ✅ · **Hetzner-AVV unterzeichnet** ✅ 07.11.2026 (v1.2) · TÜV-TOM-Audit-PDF ✅ · Standort **Finnland HEL1** · **PB1–PB3 ✅** 2026-11-12 · **SC3–SC5 ✅** · **SC6 ✅** · **SC7a ✅** 2026-12-04 · weiter **PB4**/SC7b (Freigabe).  
+> **Stand PA3d (2026-11-08):** A3 Doc-Mini-IDs PA3a–f ✅ · **Hetzner-AVV unterzeichnet** ✅ 07.11.2026 (v1.2) · TÜV-TOM-Audit-PDF ✅ · Standort **Finnland HEL1** · **PB1–PB3 ✅** 2026-11-12 · **SC3–SC7 ✅** (SC7b/c 2026-12-05) · weiter **PB4** Rest (`office.iqstrom.com` / PB4c).  
 > Tokenarm: [`PHASE-A-REST-PLAN.md`](PHASE-A-REST-PLAN.md) · AVV: [`HETZNER-AVV-TOM-CHECKLISTE.md`](HETZNER-AVV-TOM-CHECKLISTE.md)
 
 - [x] **Shared-Core-Ordnerplan** dokumentiert (Ist Full-Tree-Sync · Ziel Shared+Instanz) — ✅ PA3a 2026-11-08  
   → [`VOR-HETZNER-CHECK.md`](VOR-HETZNER-CHECK.md) §1.1  
-  → Umsetzung Mini-IDs: [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) (**SC0–SC5 ✅** · **SC6 ✅** · **SC7a ✅** 2026-12-04 · PB4/SC7b+ nur Freigabe)  
+  → Umsetzung Mini-IDs: [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) (**SC0–SC7 ✅** 2026-12-05 · PB4 Rest Freigabe)  
 - [x] **Backup/Restore-Test** + Notiz — ✅ PA3b 2026-11-08 (Dev `ganz-om.de`, Staging-Restore, kein Live-DB-Overwrite)  
   → [`BACKUP-RESTORE-TEST.md`](BACKUP-RESTORE-TEST.md) · Konzept: [`CRON-AUTOSTART.md`](CRON-AUTOSTART.md)
 - [x] **Asset-Minify** im Deploy — App: `dg.app.min.css` via `bin/minify-dg-css.sh` (rsync/sftp/`deploy.bat`); `dg.min.css` = Offline-Stub  
@@ -152,7 +152,9 @@ Tokenarm: [`PHASE-B-REST-PLAN.md`](PHASE-B-REST-PLAN.md) · Hardware: [`SERVER-M
 - [x] **SC5b/c Hüllen ✅** 2026-12-04 — `dg.ganz-om.de` · `ganz-soft.de` · `kontur-cosmetics.de` · `office.iqstrom.com` auf GEX45 (DB+Local+nginx+Smoke); **kein** DNS-Cutover (**PB4**)
 - [x] **SC6a Backup-Matrix ✅** 2026-12-04 — Shared selten · Locals/DB/`crm-storage` oft · Abgleich PB3b
 - [x] **SC6b Verweise ✅** 2026-12-04 — `CRON-AUTOSTART.md` + `GEX45-DISK-LAYOUT.md` → SC6a · Parent **SC6 ✅**
-- [x] **SC7a Sync-Status ✅** 2026-12-04 — `sync-crm-from-master.sh` = **All-Inkl only** · GEX45 Shared Core **obsolet** (`deploy-shared-core.sh`) · SC7b/c + **PB4** nur Freigabe
+- [x] **SC7a Sync-Status ✅** 2026-12-04 — `sync-crm-from-master.sh` = **All-Inkl only** · GEX45 Shared Core **obsolet** (Parallel-Skript unter `bin/`, Suffix `-shared-core.sh`) · **SC7b/c ✅** 2026-12-05 · PB4 Rest Freigabe
+- [x] **SC7b Full-Tree-Aufräumen ✅** 2026-12-05 — Liste: `pb4a-ganz-om`/`pb4a-dg-ganz-om`/`pb4a-ganz-soft.de` Staging + `shared/storage`/`logs`/SC5-Quarantäne/ldap.bak entfernt · `/login` 200 · Guard im Shared-Core-Skript unter `bin/` (Suffix `-shared-core.sh`)
+- [x] **SC7c Parent-Closeout ✅** 2026-12-05 — SC0–SC7 in Plan/TODOS/IQ-STROM nachgezogen
 - [x] DB-Dump Kasserver → Import · `storage/` migrieren — **PB4a `ganz-om.de` ✅** 2026-12-04 · **`dg.ganz-om.de` ✅** · **`kontur-cosmetics.de` ✅** 2026-12-05 (weitere Hosts Freigabe)
 - [ ] Cronjobs (`cron.php`, Mitarbeiter-Purge)
 - [ ] SMTP testen · DNS Cutover · **48 h Monitoring** — PB4b

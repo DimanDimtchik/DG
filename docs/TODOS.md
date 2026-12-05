@@ -2,9 +2,9 @@
 
 > **Regeln (nicht hier):** [`AGENTS.md`](../AGENTS.md) · SSH: [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md)
 
-Stand: **2026-11-11** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)** (A→C FiBu/Hetzner · **D0 Lohn:** zuerst Lexware-Office-Niveau, dann SV-Automatik, dann Baulohn-Produkt · D1 Jahresblock). Lohn-Detailquelle: [`LOHNABRECHNUNG-ERWEITERUNG.md`](LOHNABRECHNUNG-ERWEITERUNG.md).
+Stand: **2026-12-05** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)** (A→C FiBu/Hetzner · **D0 Lohn:** zuerst Lexware-Office-Niveau, dann SV-Automatik, dann Baulohn-Produkt · D1 Jahresblock). Lohn-Detailquelle: [`LOHNABRECHNUNG-ERWEITERUNG.md`](LOHNABRECHNUNG-ERWEITERUNG.md).
 
-**Nächste Session:** Kichel **KR0–9 ✅** · **KL0–5 ✅** · **MS0–MS7 ✅** (MiLoG/MiLoV/SGB) · **KR8b ✅** · **KH0–3 ✅** · **KI0 ✅** (Intent-LLM geparkt) · Super-Kichel **SKP1a–e ✅**. **Shared-Core SC0–SC5 ✅** · **SC6 ✅** · **SC7a ✅** · **PB4a+PB4b `ganz-om.de`/`dg.ganz-om.de` ✅** 2026-12-04 · **PB4a+PB4b Apex `kontur-cosmetics.de` ✅** 2026-12-05 · weiter PB4a weitere Hosts / PB4c / SC7b nur mit Freigabe. **PB1–PB3 ✅**. AVV ✅.
+**Nächste Session:** Kichel **KR0–9 ✅** · **KL0–5 ✅** · **MS0–MS7 ✅** (MiLoG/MiLoV/SGB) · **KR8b ✅** · **KH0–3 ✅** · **KI0 ✅** (Intent-LLM geparkt) · Super-Kichel **SKP1a–e ✅**. **Shared-Core SC0–SC7 ✅** (SC7b/c 2026-12-05) · **PB4a+PB4b `ganz-om.de`/`dg.ganz-om.de`/`kontur`/`ganz-soft` ✅** · weiter PB4a/b `office.iqstrom.com` / PB4c. **PB1–PB3 ✅**. AVV ✅.
 
 **Ops-Merkposten (GEX45):** Ollama **SKB1 ✅** + CRM-Proxy **SKC1 ✅** (`llm.ganz-soft.de`). OpenHands **SKP0 ✅** · **SKP1a–e ✅** (`/superkihel` → `https://agent.ganz-soft.de/`, MCP ohne Basic Auth). Details: [`SUPERKICHEL-SKP-PLAN.md`](SUPERKICHEL-SKP-PLAN.md) · [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md).
 
@@ -26,7 +26,7 @@ Stand: **2026-11-11** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZN
 | Kichel RAG → Training | [`KICHEL-RAG-TRAINING-PLAN.md`](KICHEL-RAG-TRAINING-PLAN.md) · Basis [`KICHEL-PHASE2.md`](KICHEL-PHASE2.md) | **KR0–9 ✅** · **KL0–5 ✅** · **MS0–MS7 ✅** · **KR8b ✅** · **KH0–3 ✅** · **KI0 ✅** · KI1–3/KT/KP gesperrt |
 | Kichel MiLoG/SGB | [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md) | **MS0–MS7 ✅** (Welle 1 geschlossen; keine Tarifverträge) |
 
-**Nächster Block:** 48 h Monitoring PB4b (`ganz-om.de`/`dg.ganz-om.de`/`kontur-cosmetics.de`) · dann PB4c oder **PB4a** nächster Host · **SC7b** Full-Tree aufräumen erst nach Cutover ([`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md); **PB4a+b `ganz-om.de`/`dg`/`kontur` Apex ✅** · **SC5b/c ✅** · **SC7a ✅**). Belege-Import **BI8/BI9 ✅**. optional SKP2 geparkt. UI/CSS U0–U5 ✅.
+**Nächster Block:** PB4c All-Inkl read-only · **PB4a/b** `office.iqstrom.com` (noch All-Inkl) · 48 h Monitoring Rest · Shared-Core **SC0–SC7 ✅** ([`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md)). Belege-Import **BI8/BI9 ✅**. optional SKP2 geparkt. UI/CSS U0–U5 ✅.
 
 **Ops 2026-12-04:** Lizenzserver `license-server.ganz-soft.de` All-Inkl → **GEX45 ✅** (DB `license_ganz_soft`, LE, Smoke `/check`+Admin) — [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md). All-Inkl-Quelle noch Rollback-fähig (L10 offen).
 
