@@ -166,7 +166,8 @@ Kanonsich: [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md) **§1b** (SK0b).
 | `Hetzner_Private_Key` | **muss** OpenSSH-**Private**-Key sein (nicht Public) |
 | Robot | Rescue / vKVM bei Schlüsselverlust |
 
-Public-Key-Comment: `hetzner-gex45-cursor-agent` · Fingerprint `SHA256:v1atqLF/jX329gWUORfjlsR1yX0srjhnU5i5z4R2Sh8`.
+Public-Key-Comment: `hetzner-gex45-cursor-agent` · Fingerprint `SHA256:v1atqLF/jX329gWUORfjlsR1yX0srjhnU5i5z4R2Sh8`.  
+Smoke: `bash bin/cloud-agent-hetzner-ssh-setup.sh` (prüft Fingerprint + lehnt passphrase-geschützte Secrets ab). **2026-12-05:** Cursor-Secret weicht ab / ist verschlüsselt → `Permission denied` — Secret am Dashboard korrigieren (Details §1b in CLOUD-AGENT-ACCESS).
 
 ---
 

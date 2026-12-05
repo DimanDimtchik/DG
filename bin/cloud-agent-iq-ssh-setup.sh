@@ -54,6 +54,25 @@ key_path.chmod(0o600)
 PY
 chmod 600 "$KEY_FILE"
 
+# Erwarteter Fingerprint = docs/CLOUD-AGENT-ACCESS.md (Ist Cursor-Secret, Stand 2026-12-05)
+EXPECTED_FP="SHA256:zN+r33nBDFt8bhe9w0VesYsX/T+5jKaDStuxWTKCY5s"
+ACTUAL_FP="$(ssh-keygen -lf "$KEY_FILE" 2>/dev/null | awk '{print $2}')"
+echo "cloud-agent-iq-ssh-setup: key fingerprint ${ACTUAL_FP:-unknown}"
+if [[ -z "$ACTUAL_FP" ]]; then
+  echo "cloud-agent-iq-ssh-setup: could not read key fingerprint (ssh-keygen -lf failed)." >&2
+  exit 1
+fi
+if [[ "$ACTUAL_FP" != "$EXPECTED_FP" ]]; then
+  echo "cloud-agent-iq-ssh-setup: WARN fingerprint mismatch." >&2
+  echo "  expected (docs): $EXPECTED_FP" >&2
+  echo "  actual (secret): $ACTUAL_FP" >&2
+  echo "  Update docs/CLOUD-AGENT-ACCESS.md or Cursor Secret IQ_ALLINKL_SSH_PRIVATE_KEY." >&2
+fi
+if ! ssh-keygen -y -P '' -f "$KEY_FILE" >/dev/null 2>&1; then
+  echo "cloud-agent-iq-ssh-setup: IQ_ALLINKL_SSH_PRIVATE_KEY is passphrase-protected — Cloud Agents need an unencrypted key." >&2
+  exit 1
+fi
+
 MARKER="# cloud-agent-iq-ssh-setup"
 CONFIG="$HOME/.ssh/config"
 touch "$CONFIG"
