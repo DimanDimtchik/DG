@@ -7,10 +7,7 @@ declare(strict_types=1);
  * Usage: php bin/kichel-role-view-selftest.php
  */
 
-if (!defined('DG_ROOT')) {
-    define('DG_ROOT', dirname(__DIR__));
-}
-require_once DG_ROOT . '/src/autoload.php';
+require_once dirname(__DIR__) . '/bootstrap.php';
 
 $failed = 0;
 $assert = static function (bool $ok, string $label, mixed $detail = null) use (&$failed): void {
@@ -41,6 +38,7 @@ $full = [
         ['type' => 'topic', 'title' => 'USt-ID', 'body' => '…', 'source_ref' => 'topic:ust-id', 'confidence' => 0.9],
     ],
     'rank_meta' => ['top_k' => 3],
+    'web_search' => ['eligible' => true, 'needed' => false, 'reason' => 'freshness'],
     'rag_used' => true,
     'calculation' => [
         'kind' => 'skonto',
@@ -52,12 +50,14 @@ $full = [
 $asAdmin = KichelRoleView::forUser($admin, $full);
 $assert(isset($asAdmin['rag_facts']), 'admin keeps rag_facts');
 $assert(isset($asAdmin['rank_meta']), 'admin keeps rank_meta');
+$assert(isset($asAdmin['web_search']), 'admin keeps web_search');
 $assert(($asAdmin['sources'][0]['ref'] ?? '') === 'topic:ust-id', 'admin keeps source ref');
 $assert(isset($asAdmin['calculation']['facts']), 'admin keeps calculation.facts');
 
 $asStaff = KichelRoleView::forUser($staff, $full);
 $assert(!isset($asStaff['rag_facts']), 'staff without rag_facts');
 $assert(!isset($asStaff['rank_meta']), 'staff without rank_meta');
+$assert(!isset($asStaff['web_search']), 'staff without web_search');
 $assert(!array_key_exists('ref', $asStaff['sources'][0] ?? []), 'staff sources without ref');
 $assert(($asStaff['sources'][0]['label'] ?? '') === 'CRM-Hilfe', 'staff keeps source label');
 $assert(($asStaff['answer'] ?? '') === 'Unter Firmendaten.', 'staff keeps answer');
