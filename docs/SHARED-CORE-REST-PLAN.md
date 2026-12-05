@@ -58,7 +58,7 @@ Stand: **2026-12-04** · Entscheidung: Kern = `/var/www/dg-crm/shared` (**kein**
 | SC4 | Deploy-Pipeline → nur `shared/` | [x] SC4a–c ✅ 2026-12-04 | 🟡🔴 |
 | SC5 | Weitere Instanzen umhängen | [x] SC5a–c ✅ 2026-12-04 | 🔴 |
 | SC6 | Backup-Doku an Shared-Core | [x] SC6a–b ✅ 2026-12-04 | 🟢 |
-| SC7 | Full-Tree-Sync abschalten / Nachzug | [ ] | 🟢🟡 |
+| SC7 | Full-Tree-Sync abschalten / Nachzug | [x] SC7a–c ✅ 2026-12-05 | 🟢🟡 |
 
 ---
 
@@ -274,8 +274,8 @@ Abgleich: Off-site-Skizze [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) · 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | SC7a | `sync-crm-from-master.sh`: Status „GEX45 Shared Core = obsolet / All-Inkl only“ dokumentieren | 🟢 | [x] 2026-12-04 |
-| SC7b | Nach allen Instanzen: Full-Tree-Kopien auf GEX45 entfernen (Freigabe) | 🔴 | [ ] |
-| SC7c | Parent-Haken SC0–SC7 + TODOS/IQ-STROM Nachzug | 🟢 | [ ] |
+| SC7b | Nach allen Instanzen: Full-Tree-Kopien auf GEX45 entfernen (Freigabe) | 🔴 | [x] 2026-12-05 |
+| SC7c | Parent-Haken SC0–SC7 + TODOS/IQ-STROM Nachzug | 🟢 | [x] 2026-12-05 |
 
 **SC7a — Sync-Status (2026-12-04, nur Docs + Skript-Kopf):**
 
@@ -286,6 +286,26 @@ Abgleich: Off-site-Skizze [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) · 
 
 Kopfkommentar in `bin/sync-crm-from-master.sh` gesetzt. Verhalten/Excludes unverändert (All-Inkl).  
 **Nicht in SC7a:** Skript auf GEX löschen/umschreiben, Full-Tree-Kopien entfernen (**SC7b**), Parent-Closeout (**SC7c**).
+
+
+**SC7b — Full-Tree/Leftover-Aufräumen auf GEX45 (2026-12-05, Freigabe):**
+
+Liste (kein Massen ohne Liste). Entfernt:
+
+| Pfad | Warum |
+|------|--------|
+| `/mnt/data/backup-staging/pb4a-ganz-om` | Cutover-Staging nach PB4a/b |
+| `/mnt/data/backup-staging/pb4a-dg-ganz-om` | Cutover-Staging nach PB4a/b |
+| `/mnt/data/backup-staging/pb4a-ganz-soft.de` | Cutover-Staging (`ganz-soft.de` → GEX) |
+| `/var/www/dg-crm/shared/storage` | Full-Tree-Rest (u. a. Fehl-Tagesbackups); verboten unter Shared |
+| `/var/www/dg-crm/shared/logs` | Full-Tree-Rest |
+| `/var/www/dg-crm/shared/config/sc5-quarantine-*` | SC5-Quarantäne Locals (Instanzen haben eigene) |
+| `/var/www/dg-crm/shared/config/ldap.local.php.bak-*` | Bak unter Shared |
+
+**Behalten:** `shared/` Code · `instances/*` Hüllen · `crm-storage/*` · Staging `kasse`/`shop`/`nextcloud` · Git-Checkout unter `~/repos/DG` (kein Web-Full-Tree) · `office.iqstrom.com` weiter All-Inkl bis eigener Cutover.  
+**Nachweis:** Shared ohne Full-Tree-Fallback (`storage`/`database.local`/`users.php` fehlen) · `/login` 200 auf `ganz-om.de` / `dg.ganz-om.de` / `ganz-soft.de` / `kontur-cosmetics.de` / `dg.ganz-soft.de`.  
+**Guard:** Shared-Core-Skript unter `bin/` (Suffix `-shared-core.sh`) entfernt nach Shared-Upload erneut `shared/storage` + `shared/logs` (rsync `--exclude` schützt sie sonst vor `--delete`).
+
 
 ---
 
@@ -523,13 +543,11 @@ instances/<fqdn>/public/index.php     ← Vorlage: deploy/shared-core/public-ind
 
 ## Empfohlene Reihenfolge
 
-1. **Erledigt:** SC0–**SC5** ✅ · **SC6** ✅ · **SC7a** ✅ · **PB4a ✅** 2026-12-05 (`office.iqstrom.com` bewusst nicht / eigener Weg)  
-2. **Als Nächstes:** **PB4b** 48 h Monitoring (läuft) · danach **PB4c** · **SC7b** Full-Tree-Aufräumen (Freigabe) · **SC7c** Closeout  
+1. **Erledigt:** SC0–**SC7** ✅ (SC7b/c 2026-12-05) · **PB4a ✅** 2026-12-05 (`office.iqstrom.com` bewusst nicht / eigener Weg)  
+2. **Als Nächstes (Phase B):** **PB4b** 48 h Monitoring (läuft) · danach **PB4c**  
 
 **Mit Freigabe Cutover (eine Domain):**  
-`Nur Mini-ID PB4 laut docs/PHASE-B-REST-PLAN.md. Nur <fqdn>. Kein Massen-DNS.`  
-**Nach Cutover der PB4a-Hosts (Freigabe):**  
-`Nur Mini-ID SC7b laut docs/SHARED-CORE-REST-PLAN.md. Full-Tree-Kopien entfernen. Kein Massen ohne Liste.`
+`Nur Mini-ID PB4 laut docs/PHASE-B-REST-PLAN.md. Nur <fqdn>. Kein Massen-DNS.`
 
 ---
 

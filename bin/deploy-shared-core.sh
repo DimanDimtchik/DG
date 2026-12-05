@@ -156,6 +156,10 @@ fi
 if ! $DRY_RUN; then
   "${SSH_BASE[@]}" "${USER_NAME}@${HOST_NAME}" \
     "chmod -R a+rX '${REMOTE_PATH}/assets' '${REMOTE_PATH}/downloads' 2>/dev/null || true"
+  # SC7b: shared/ may never carry Full-Tree leftovers (storage/logs). rsync
+  # --exclude protects them from --delete, so remove explicitly if recreated.
+  "${SSH_BASE[@]}" "${USER_NAME}@${HOST_NAME}" \
+    "rm -rf '${REMOTE_PATH}/storage' '${REMOTE_PATH}/logs' && echo SC7b_shared_clean_ok"
 fi
 
 echo
@@ -163,5 +167,5 @@ if $DRY_RUN; then
   echo "deploy-shared-core: dry-run complete (no remote changes)."
 else
   echo "deploy-shared-core: OK → ${REMOTE_PATH}/"
-  echo "All-Inkl pipeline unchanged. Next: SC4c smoke on pilot instance."
+  echo "All-Inkl pipeline unchanged. Shared storage/logs stripped (SC7b)."
 fi
