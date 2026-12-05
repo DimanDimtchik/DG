@@ -6,6 +6,10 @@ declare(strict_types=1);
  *
  * Regel: Geldbeträge immer PHP (KichelMoneyLogic). Ollama nur Formulierung.
  * rag_enabled: freie Suche → Fakten → compose (sonst klassische PHP-Bausteine).
+ *
+ * KW2a — Live-Web (SearXNG): Default aus. Dev mit Proxy:
+ *   web_search_url = https://search.ganz-soft.de/<path-token>  (Token nur Server-lokal)
+ * Example ohne Token: localhost wie Desktop-Tunnel (KA2).
  */
 return [
     'ollama_enabled' => false,
@@ -23,4 +27,8 @@ return [
     'rag_caselaw_enabled' => true,
     'rag_caselaw_limit' => 5,
     // 'rag_caselaw_dir' => null,
+    // KW2a — SearXNG (Proxy search.ganz-soft.de / Tunnel :8080); Live-HTTP ab KW2b
+    'web_search_enabled' => false,
+    'web_search_url' => 'http://127.0.0.1:8080',
+    'web_search_timeout_seconds' => 8,
 ];
