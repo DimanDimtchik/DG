@@ -26,12 +26,12 @@ Instanzen: **gleicher Code** · **eigene DB** · **eigene Instanz-Dateien** (`co
 
 | Domain | Account | DB | System | Verwendung |
 |--------|---------|-----|--------|------------|
-| **dg.ganz-soft.de** | w0217246 | — | CRM **Code-Kern** | Nur Code (Master). Andere Instanzen syncen von hier. Keine eigene Fach-DB nötig. |
-| **ganz-om.de** | w0217246 | d046bc57 | CRM **Dev** | Neu installieren / entwickeln / testen. Wenn ok → auf Code-Master ausrollen. Vor Umbau Website/DB-Reste retten. |
-| **dg.ganz-om.de** | w0217246 | d0477ae6 | CRM Firma **Ganz OM** | Eigenes CRM des Einzelunternehmens Ganz OM (nicht Code-Master). |
-| **ganz-soft.de** | w0217246 | d046f637 | CRM Kunde (künftig) | Später Ganz Soft GmbH — **wie Kundeninstanz** behandeln (Sync vom Code-Kern). |
-| **kontur-cosmetics.de** | w0217246 | d047f810 | CRM Kunde | Kundeninstanz Kontur Cosmetics |
-| **office.iqstrom.com** | w01f1176 | office.iqstrom.com | CRM Kunde **IQ Strom** | Neu: komplette Einrichtung + Test mit **echten Daten** ab 2026-11-01 |
+| **dg.ganz-soft.de** | **GEX45** (Alt: w0217246 Full-Tree noch Rollback) | — | CRM **Code-Kern** | GEX Shared-Core-Hülle + LE ✅ 2026-12-05 · keine Fach-DB · Code-Ziel GEX = `/var/www/dg-crm/shared` |
+| **ganz-om.de** | **GEX45** (Alt: w0217246) | `dg_ganz_om` (Alt: d046bc57) | CRM **Dev** | Live-DNS → GEX · entwickeln / testen |
+| **dg.ganz-om.de** | **GEX45** (Alt: w0217246) | `dg_dg_ganz_om_de` (Alt: d0477ae6) | CRM Firma **Ganz OM** | Live-DNS → GEX |
+| **ganz-soft.de** | **GEX45** (Alt: w0217246) | `dg_ganz_soft_de` (Alt: d046f637) | CRM Kunde (künftig) | Live-DNS → GEX · **wie Kundeninstanz** |
+| **kontur-cosmetics.de** | w0217246 | d047f810 | CRM Kunde | **noch All-Inkl-DNS** · Hülle auf GEX vorbereitet |
+| **office.iqstrom.com** | w01f1176 | office.iqstrom.com | CRM Kunde **IQ Strom** | **noch All-Inkl-DNS** · Hülle auf GEX vorbereitet |
 | **cloud.ganz-om.de** | **GEX45** (Cutover 2026-12-04) · All-Inkl Quelle `w0217246`/`d046bc58` noch Wartung | `nextcloud_om` auf GEX | Nextcloud **34.0.5** | Datei-Cloud · Data `/mnt/data/nextcloud/…` |
 | **shop.ganz-soft.de** | w0217246 | d0472653 | Shop | SaaS-Shop (`shop/`), nicht im CRM-Sync |
 | **kasse.ganz-soft.de** | w0217246 | d0472650 | Kasse | Kassensystem |
@@ -70,11 +70,11 @@ Instanzen: **gleicher Code** · **eigene DB** · **eigene Instanz-Dateien** (`co
 | Host / Instanz-Pfad | Server | CRM-Modus | `ldap.local.php` | Readiness | Hinweis |
 |---------------------|--------|-----------|------------------|-----------|---------|
 | `crm-gex.ganz-soft.de` → `instances/ganz-om.de` | GEX45-1 | **hybrid** | vorhanden, `enabled=yes`, Host `127.0.0.1` | **BEREIT** | Phase-2-Probe; nach LP8c wieder hybrid (kein Produktiv-`ldap_only`) |
-| `dg.ganz-soft.de` | All-Inkl w0217246 | **local** | fehlt | noch nicht bereit | Code-Kern |
-| `ganz-om.de` | All-Inkl w0217246 | **local** | fehlt | noch nicht bereit | Dev (KAS) |
-| `dg.ganz-om.de` | All-Inkl w0217246 | **local** | fehlt | noch nicht bereit | |
-| `ganz-soft.de` | All-Inkl w0217246 | **local** | fehlt | noch nicht bereit | |
-| `kontur-cosmetics.de` | All-Inkl w0217246 | **local** | fehlt | noch nicht bereit | Kundeninstanz |
-| `office.iqstrom.com` | All-Inkl w01f1176 | **local** (Default) | fehlt | CLI-Readiness nicht gelaufen (PHP-CLI 7.4 vs. App ≥8.1) | Kein LDAP aktiv |
+| `dg.ganz-soft.de` | GEX45-1 | **local** | fehlt | Code-Kern-Hülle (keine Fach-DB) | LE ✅ 2026-12-05 |
+| `ganz-om.de` | GEX45-1 | siehe Instanz | Instanz | Live GEX | Dev |
+| `dg.ganz-om.de` | GEX45-1 | siehe Instanz | Instanz | Live GEX | |
+| `ganz-soft.de` | GEX45-1 | siehe Instanz | Instanz | Live GEX | |
+| `kontur-cosmetics.de` | All-Inkl w0217246 | **local** | fehlt | noch nicht bereit | Kundeninstanz · DNS noch All-Inkl |
+| `office.iqstrom.com` | All-Inkl w01f1176 | **local** (Default) | fehlt | CLI-Readiness nicht gelaufen (PHP-CLI 7.4 vs. App ≥8.1) | Kein LDAP aktiv · DNS noch All-Inkl |
 
 **Keine Instanz auf `ldap_only` (2026-12-03).** Produktiv-`ldap_only` nur nach erneuter Freigabe (LP8a-Regel). 
