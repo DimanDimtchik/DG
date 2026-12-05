@@ -5,7 +5,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md)
 
 Stand: **2026-12-05** · Dev: **`ganz-om.de`** · Branch-Empfehlung: `DG/kichel-web-…`  
-**KW0 ✅** · **KW1a–c ✅** · **KW2a–b ✅** · **KW3a–c ✅** (Trigger+Merge+Budget). Nächste Freigabe: **KW4a**.
+**KW0 ✅** · **KW1a–c ✅** · **KW2a–b ✅** · **KW3a–c ✅** · **KW4a ✅** (Offline-stark → kein Web). Nächste Freigabe: **KW4b**.
 
 ---
 
@@ -60,7 +60,7 @@ Beispiel `ganz-soft.de/superkichel`: ohne Web-Fakten antwortet die Pipeline aus 
 **Chat-Prompt:**
 
 ```text
-Nur Mini-ID KW4a laut docs/KICHEL-WEB-RECHERCHE-PLAN.md.
+Nur Mini-ID KW4b laut docs/KICHEL-WEB-RECHERCHE-PLAN.md.
 Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily.
 ```
 
@@ -82,8 +82,8 @@ Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily.
 | **KW3a** | Trigger: Intent explain/general **und** (Rechts-/Arbeits-/Steuer-Keywords **oder** Offline `not_found`/schwacher Score) | 🟡 | [x] 2026-12-05 · §4.8 |
 | **KW3b** | Merge: Web-Fakten hinter Statute/CRM; Ranking + Quellen | 🟡 | [x] 2026-12-05 · §4.9 |
 | **KW3c** | Budget: max. N Treffer, Domain-Whitelist/Blacklist, Timeout | 🟡 | [x] 2026-12-05 · §4.10 |
-| **KW4** | Super-Kichel/Widget Smoke Dev (`ganz-om.de`) | 🔴 | [ ] |
-| **KW4a** | Frage mit Offline-Treffer → Web **nicht** nötig / nicht störend | 🔴 | [ ] |
+| **KW4** | Super-Kichel/Widget Smoke Dev (`ganz-om.de`) | 🔴 | [ ] KW4a ✅ |
+| **KW4a** | Frage mit Offline-Treffer → Web **nicht** nötig / nicht störend | 🔴 | [x] 2026-12-05 · §4.11 |
 | **KW4b** | Frage ohne Offline-Treffer (z. B. aktuelles BMF-/BMAS-Thema) → Quellen mit URL | 🔴 | [ ] |
 | **KW5** | Docs/Haken · Abnahme „Web-RAG stabil“ | 🟢 | [ ] |
 | **KW6** | Optional: Whitelist-Fetch (HTML→Text) für Top-1–2 URLs | 🟡 | [ ] geparkt bis KW5 |
@@ -295,6 +295,19 @@ Quellen-Muster: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) § SKC1 · 
 | **Selftest** | `php bin/kichel-web-search-budget-selftest.php` |
 | **Nicht** | Live-Smoke Dev (KW4) · HTML-Fetch (KW6) |
 
+### 4.11 KW4a — Offline-stark → Web still (2026-12-05) ✅
+
+**Scope:** Dev-Smoke `ganz-om.de` (GEX Shared Core) · starke Offline-Treffer · Web **nicht** nötig / nicht störend · **kein** KW4b (Offline-Lücke → URL-Quellen).
+
+| Baustein | Stand |
+|----------|--------|
+| **Ausrollen** | Shared Core GEX mit KW3a–c · Instanz-`kichel.local.php`: `web_search_enabled=true` · `web_search_url=https://search.ganz-soft.de/<path-token>` (Token nur Server) |
+| **Smoke** | `DG_INSTANCE_ROOT=…/instances/ganz-om.de php bin/kichel-kw4a-offline-strong-smoke.php` |
+| **Probes** | Kleinunternehmer UStG · GoBD Aufbewahrung · § 1 MiLoG (ohne Freshness-Needle) |
+| **Ergebnis** | `reason=offline_strong` · `needed=false` trotz enabled · `fetched=0`/`merged=0` · keine `TYPE_WEB` · Antwort aus Index · Protokoll-IDs |
+| **Pipeline** | gleiche Retriever/Assistant-Pfad wie Widget/Super-Kichel (KR7) |
+| **Nicht** | Offline-Lücke/URL-Quellen (KW4b) · Abnahme KW5 |
+
 ---
 
 ## 5. KW3 — Trigger (Fach)
@@ -359,3 +372,4 @@ Bis KW verdrahtet ist:
 | 2026-12-05 | **KW3a ✅** Trigger `KichelWebSearchTrigger` + Retriever-Meta `web_search`; Selftest; weiter KW3b |
 | 2026-12-05 | **KW3b ✅** Merge `KichelWebSearchMerge` hinter Offline + Quellen; Selftest; weiter KW3c |
 | 2026-12-05 | **KW3c ✅** Budget Whitelist/Blacklist/max N/Timeout; `KichelWebSearchBudget`; weiter KW4a |
+| 2026-12-05 | **KW4a ✅** Dev-Smoke Offline-stark → kein Web (`offline_strong`, fetched=0); Config web_search an; weiter KW4b |
