@@ -30,7 +30,7 @@ Instanzen: **gleicher Code** · **eigene DB** · **eigene Instanz-Dateien** (`co
 | **ganz-om.de** | w0217246 | d046bc57 | CRM **Dev** | Neu installieren / entwickeln / testen. Wenn ok → auf Code-Master ausrollen. Vor Umbau Website/DB-Reste retten. |
 | **dg.ganz-om.de** | w0217246 | d0477ae6 | CRM Firma **Ganz OM** | Eigenes CRM des Einzelunternehmens Ganz OM (nicht Code-Master). |
 | **ganz-soft.de** | w0217246 | d046f637 | CRM Kunde (künftig) | Später Ganz Soft GmbH — **wie Kundeninstanz** behandeln (Sync vom Code-Kern). |
-| **kontur-cosmetics.de** | **GEX45** (Cutover 2026-12-05) · All-Inkl Quelle `w0217246`/`d047f810` noch Rollback | **`dg_kontur_cosmetics_de`** (Alt: `d047f810`) | CRM Kunde | Kundeninstanz · Shared Core `instances/kontur-cosmetics.de` · Apex A+LE ✅ · **`www` noch All-Inkl** |
+| **kontur-cosmetics.de** | **GEX45** (Cutover 2026-12-05) · All-Inkl Quelle `w0217246`/`d047f810` noch Rollback | **`dg_kontur_cosmetics_de`** (Alt: `d047f810`) | CRM Kunde | Kundeninstanz · Shared Core `instances/kontur-cosmetics.de` · Apex A+LE ✅ |
 | **office.iqstrom.com** | w01f1176 | office.iqstrom.com | CRM Kunde **IQ Strom** | Neu: komplette Einrichtung + Test mit **echten Daten** ab 2026-11-01 |
 | **cloud.ganz-om.de** | **GEX45** (Cutover 2026-12-04) · All-Inkl Quelle `w0217246`/`d046bc58` noch Wartung | `nextcloud_om` auf GEX | Nextcloud **34.0.5** | Datei-Cloud · Data `/mnt/data/nextcloud/…` |
 | **shop.ganz-soft.de** | w0217246 | d0472653 | Shop | SaaS-Shop (`shop/`), nicht im CRM-Sync |

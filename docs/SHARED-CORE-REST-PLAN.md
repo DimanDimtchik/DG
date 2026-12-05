@@ -524,7 +524,7 @@ instances/<fqdn>/public/index.php     ← Vorlage: deploy/shared-core/public-ind
 ## Empfohlene Reihenfolge
 
 1. **Erledigt:** SC0–**SC5** ✅ · **SC6** ✅ · **SC7a** ✅  
-2. **Als Nächstes:** 48 h Monitoring PB4b (`ganz-om.de` + `dg.ganz-om.de` A+LE ✅ 2026-12-04 · Apex `kontur-cosmetics.de` A+LE ✅ 2026-12-05; **`www.kontur` noch All-Inkl**) · **PB4a** Daten für weitere Hosts · Staging `pb4a-ganz-om` / `pb4a-dg-ganz-om` nach Cutover löschen  
+2. **Als Nächstes:** 48 h Monitoring PB4b (`ganz-om.de` + `dg.ganz-om.de` A+LE ✅ 2026-12-04 · Apex `kontur-cosmetics.de` A+LE ✅ 2026-12-05) · **PB4a** Daten für weitere Hosts · Staging `pb4a-ganz-om` / `pb4a-dg-ganz-om` nach Cutover löschen  
 3. **SC7b** Full-Tree auf GEX45 entfernen (Freigabe) · **SC7c** Closeout  
 
 **Mit Freigabe Cutover (eine Domain):**  

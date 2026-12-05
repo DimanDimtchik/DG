@@ -28,7 +28,7 @@ Staffelung = weniger Blast-Radius. **Ein** Host pro Freigabe-Fenster, wenn unsic
 | 5 | `kontur-cosmetics.de` | Kunde | w0217246 | A → GEX |
 | 6 | `office.iqstrom.com` (+ `www`) | Kunde IQ | w01f1176 | A → GEX · eigene Freigabe |
 
-**Kein Host:** `www.ganz-om.de` — **existiert nicht** als CRM-/Produktseite. Kein Cutover-Ziel, kein LE, kein `home_url`. (Alte KAS-CNAME-Reste oder nginx-`server_name`-Beispiele sind Restmüll / Fantasie, keine echte Instanz.)
+**Kein CRM-Host:** `www.<domain>` — All-Inkl/KAS legt oft automatisch `www` als **CNAME → `w0….kasserver.com`** an (Account-Host). Das ist **kein** Produkt-/CRM-Ziel, kein eigener Docroot, kein Cutover, kein LE, kein `home_url`. Gleiches für `www.ganz-om.de` / `www.kontur-cosmetics.de` / `www.ganz-soft.de`. nginx-`server_name` mit `www.` = Vorlage-Restmüll, keine echte Instanz. Ausnahme nur wenn **bewusst** eingerichtet (z. B. IQ `www.office.iqstrom.com`).
 
 **Außerhalb CRM-Cutover-Fenster (eigene Entscheidung):** `shop.ganz-soft.de`, `cloud.ganz-om.de`, `kasse.*`, Nextcloud.  
 **Erledigt (eigenes Fenster):** `license-server.ganz-soft.de` → GEX ✅ 2026-12-04 — [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md).

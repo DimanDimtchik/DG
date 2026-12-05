@@ -140,7 +140,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | PB4a | DB-Dump + `storage/` Sync Produktiv → GEX45 | 🔴 | [~] 2026-12-04 · **`ganz-om.de` ✅** (Dump 2,3 MB · storage 183 MB ohne backups · Import `dg_ganz_om` 182 Tabellen) · **`dg.ganz-om.de` ✅** 2026-12-04 (Dump ~2,9 MB · storage 164 MB ohne backups · Import `dg_dg_ganz_om_de` 182 Tabellen · Smoke Host-Header `/login` 200 · `home_url` https) · **`kontur-cosmetics.de` ✅** 2026-12-05 (Dump ~2,2 MB · storage 166 MB ohne backups · Import `dg_kontur_cosmetics_de` 182 Tabellen · Locals `license.php`/`users.php`/`app.local.php` · HTTPS `/login` 200) · weitere Hosts nur mit Freigabe |
-| PB4b | DNS Cutover · 48 h Monitoring | 🔴 | [~] 2026-12-04 · `ganz-om.de` Apex A→GEX + LE ✅ · **`dg.ganz-om.de` A `dg`→`GEX-IPv4` + LE ✅** (Auth-NS A; LE bis 2027-03-04; HTTPS `/login` 200) · **`kontur-cosmetics.de` Apex A→GEX + LE ✅** 2026-12-05 (LE bis 2027-03-05; HTTPS `/login` 200 · Asset 200 · HTTP→HTTPS) · **`www.kontur-cosmetics.de` noch All-Inkl** (CNAME→KAS) — A/CNAME auf GEX + Cert-SAN nachziehen · 48 h Monitoring · weitere Hosts nur mit Freigabe |
+| PB4b | DNS Cutover · 48 h Monitoring | 🔴 | [~] 2026-12-04 · `ganz-om.de` Apex A→GEX + LE ✅ · **`dg.ganz-om.de` A `dg`→`GEX-IPv4` + LE ✅** (Auth-NS A; LE bis 2027-03-04; HTTPS `/login` 200) · **`kontur-cosmetics.de` Apex A→GEX + LE ✅** 2026-12-05 (LE bis 2027-03-05; HTTPS `/login` 200 · Asset 200 · HTTP→HTTPS) · 48 h Monitoring · weitere Hosts nur mit Freigabe |
 | PB4c | All-Inkl read-only / Abschaltplan | 🔴 | [ ] |
 
 ### PB5 — Nachzug
@@ -160,7 +160,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 
 **Hinweis Ops:** Hetzner-Support für Finnland HEL1 nur **Englisch**.
 
-**PB3 ✅.** **PB4a `ganz-om.de`/`dg.ganz-om.de`/`kontur-cosmetics.de` ✅** · **PB4b** Apex `ganz-om.de` + Subdomain-A `dg` + Apex `kontur-cosmetics.de` → GEX + LE ✅ (`www.kontur` noch All-Inkl). **`www.ganz-om.de` existiert nicht**. **Weiter:** 48 h Monitoring · `www.kontur` A/CNAME · PB4c · oder PB4a nächster Host · kein Massen-DNS.
+**PB3 ✅.** **PB4a `ganz-om.de`/`dg.ganz-om.de`/`kontur-cosmetics.de` ✅** · **PB4b** Apex `ganz-om.de` + Subdomain-A `dg` + Apex `kontur-cosmetics.de` → GEX + LE ✅. **`www.*` bei All-Inkl = automatischer KAS-CNAME auf Account-Host, kein CRM-Ziel** (wie `www.ganz-om.de`). **Weiter:** 48 h Monitoring · PB4c · oder PB4a nächster Host · kein Massen-DNS.
 
 ---
 
