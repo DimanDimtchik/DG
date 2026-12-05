@@ -10,7 +10,7 @@ declare(strict_types=1);
  *
  * Nicht: navigate, calculate, Money-/Legal-/Ledger-Pflichtpfade.
  * Config-Gate `web_search_enabled` steuert `needed` (eligible bleibt prüfbar).
- * Abruf/Merge: KW3b · Budget: KW3c.
+ * Abruf/Merge: {@see KichelWebSearchMerge} (KW3b) · Budget-Fein: KW3c.
  */
 final class KichelWebSearchTrigger
 {

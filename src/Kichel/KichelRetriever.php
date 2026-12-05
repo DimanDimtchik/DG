@@ -48,7 +48,9 @@ final class KichelRetriever
      *     offline_weak: bool,
      *     enabled: bool,
      *     intent: string,
-     *     path: string
+     *     path: string,
+     *     fetched?: int,
+     *     merged?: int
      *   }
      * }
      */
@@ -157,7 +159,7 @@ final class KichelRetriever
     }
 
     /**
-     * KW3a — Trigger-Meta anhängen (kein HTTP; Merge folgt in KW3b).
+     * KW3a/KW3b — Trigger-Meta; bei needed Live-Suche + Merge hinter Offline.
      *
      * @param array<string, mixed> $pack
      * @return array<string, mixed>
@@ -171,7 +173,7 @@ final class KichelRetriever
             (string) ($pack['path'] ?? '')
         );
 
-        return $pack;
+        return KichelWebSearchMerge::applyToPack($pack);
     }
 
     public static function isRagEnabled(): bool
