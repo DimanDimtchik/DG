@@ -5,7 +5,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md)
 
 Stand: **2026-12-05** · Dev: **`ganz-om.de`** · Branch-Empfehlung: `DG/kichel-web-…`  
-**KW0 ✅** (dieser Plan). Code erst ab **KW1** nach Freigabe.
+**KW0 ✅** · **KW1a ✅** (Ist Zugang). Nächste Freigabe: **KW1b**. Code/Ops erst ab KW1c/KW2.
 
 ---
 
@@ -71,8 +71,8 @@ Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily.
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | **KW0** | Plan + Abgrenzung + Haken TODOS | 🟢 | [x] 2026-12-05 |
-| **KW1** | Ist-Zugang: CRM/GEX → SearXNG JSON (Proxy-Entscheidung) | 🟢🔴 | [ ] |
-| **KW1a** | Lesen: wie `llm.ganz-soft.de` Ollama proxied; SearXNG nur localhost | 🟢 | [ ] |
+| **KW1** | Ist-Zugang: CRM/GEX → SearXNG JSON (Proxy-Entscheidung) | 🟢🔴 | [ ] KW1a ✅ |
+| **KW1a** | Lesen: wie `llm.ganz-soft.de` Ollama proxied; SearXNG nur localhost | 🟢 | [x] 2026-12-05 · §4.1 |
 | **KW1b** | Entscheidung Doc: HTTPS-Proxy `search.…` **oder** Tunnel-interner Pfad für CRM | 🟢 | [ ] |
 | **KW1c** | Ops laut KW1b (nginx/Auth analog llm) — nur nach Freigabe | 🔴 | [ ] |
 | **KW2** | PHP-Client `KichelWebSearch` → SearXNG `format=json` | 🟡 | [ ] |
@@ -95,17 +95,71 @@ Dann erst KW6/7/8.
 
 ---
 
-## 4. KW1 — Zugang (Skizze)
+## 4. KW1 — Zugang
 
 SearXNG bindet **`127.0.0.1:8080`** (außen zu). CRM-Instanzen (All-Inkl) erreichen das **nicht** direkt — analog Ollama brauchte **`llm.ganz-soft.de`**.
 
+### 4.1 KW1a — Ist (2026-12-05, nur lesen) ✅
+
+**Scope:** Muster `llm.ganz-soft.de` dokumentieren · SearXNG-Erreichbarkeit von außen prüfen · **kein** nginx/Cert/Config-Schreiben · **keine** KW1b-Entscheidung.
+
+#### A — Ollama-Proxy-Muster (SKC1, Referenz für KW1b)
+
+| Baustein | Ist |
+|----------|-----|
+| Upstream | Ollama nur **`127.0.0.1:11434`** (SKB1); öffentlich `:11434` zu |
+| nginx | Snippet `ollama-proxy.conf` → `127.0.0.1:11434/` · `proxy_set_header Host 127.0.0.1:11434` (fremder Host → Ollama 403) |
+| Schutz | **Path-Secret** unter `/opt/ollama-proxy/` (`path-token`, `crm-base-url`) — Token **nie** in Git/Chat |
+| Öffentlicher Host | **`llm.ganz-soft.de`** · A → GEX · eigener vHost · Root **404** (kein CRM) |
+| TLS | Let's Encrypt · HTTP→HTTPS |
+| CRM-Config | `config/kichel.local.php` → `ollama_url` = `https://llm.ganz-soft.de/<path-token>` · `ollama_enabled` · Modell (z. B. `qwen2.5-coder:14b`) |
+| Code | `KichelOllamaClient` liest `ollama_url` und hängt `/api/generate` an — kein Secret im Repo |
+| Example | `config/kichel.local.php.example` zeigt nur `http://127.0.0.1:11434` (ohne Token) |
+| PC-Zugang parallel | SSH-Tunnel `-L 11434:127.0.0.1:11434` für Cursor/Cline `/v1` |
+
+Quellen: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) § SKC0c/SKC1 · [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md) § CRM→Ollama.
+
+#### B — SearXNG Ist (SKB2b / KA2)
+
+| Baustein | Ist |
+|----------|-----|
+| Stack | `/opt/searxng/stack` · Compose · `searxng-core` + Valkey |
+| Bind | **`127.0.0.1:8080`** (`SEARXNG_HOST`) |
+| JSON | `formats: html, json` · Query ` /search?q=…&format=json` |
+| Öffentlich | **kein** HTTPS-Host analog `llm…` · **kein** Path-Token-Proxy |
+| CRM | `kichel.local.php(.example)` hat **keine** `web_search_*`-Keys |
+| Desktop | Tunnel `-L 8080:…` · Cline MCP `mcp-searxng` (KA2c–d ✅) |
+
+#### C — Außenprobe Cloud-Agent (2026-12-05)
+
+| Check | Ergebnis |
+|-------|----------|
+| DNS `llm.ganz-soft.de` | löst auf GEX-IPv4 |
+| `https://llm.ganz-soft.de/` | **404** `not found` (vHost da, Root leer — erwartet) |
+| `https://llm.ganz-soft.de/api/version` ohne Path-Token | **404** (ohne Secret kein Ollama — erwartet) |
+| Öffentlich GEX `:11434` | **Timeout** (zu) |
+| Öffentlich GEX `:8080` | **Timeout** (zu) |
+| `https://agent.ganz-soft.de/` | **401** Basic Auth (OpenHands — Nebenbefund) |
+| GEX SSH Live-`127.0.0.1:8080` | **nicht** in dieser Session — Cloud-Secret-Key Fingerprint weicht von Docs `SHA256:v1atqLF/…` ab → `Permission denied (publickey)`; Localhost-JSON bleibt durch **KA2d** (2026-12-04) belegt |
+
+#### D — Fazit für KW1b (nur Input, keine Entscheidung)
+
+| Frage | Befund |
+|-------|--------|
+| Kann All-Inkl-CRM SearXNG heute erreichen? | **Nein** — nur localhost/Tunnel |
+| Gibt es schon ein Vorbild? | **Ja** — `llm.ganz-soft.de` + Path-Secret + `kichel.local.php` URL |
+| Was fehlt analog? | Eigener Host **oder** anderer Ops-Weg + Config-Keys + PHP-Client (KW2) |
+| Optionen unverändert | A HTTPS-Proxy · B nur GEX-CRM · C Hilfsdienst — **Entscheidung = KW1b** |
+
+### 4.2 KW1 — Optionen (Entscheidung in KW1b)
+
 | Option | Idee | Pro | Contra |
 |--------|------|-----|--------|
-| **A — HTTPS-Proxy** | z. B. `search.ganz-soft.de` → `127.0.0.1:8080` + Auth/Path-Token wie llm | CRM-Config einfach | Ops + Absicherung Pflicht |
-| **B — Nur GEX-CRM** | Suche nur wenn CRM auf GEX läuft (shared/localhost) | kein neuer Host | hilft Dev auf All-Inkl nicht |
+| **A — HTTPS-Proxy** | z. B. `search.ganz-soft.de` → `127.0.0.1:8080` + Auth/Path-Token wie llm | CRM-Config einfach; gleiches Muster wie SKC1 | Ops + Absicherung Pflicht |
+| **B — Nur GEX-CRM** | Suche nur wenn CRM auf GEX läuft (shared/localhost) | kein neuer Host | hilft Dev auf All-Inkl / `ganz-soft.de` nicht |
 | **C — PHP auf GEX-Hilfsdienst** | kleiner interner Search-Service neben llm | enge Kontrolle | mehr Code |
 
-**Soll-Entscheidung in KW1b** (nicht hier vorwegnehmen). Desktop-Tunnel bleibt für Weg A / Debug.
+**Soll-Entscheidung in KW1b** (nicht in KW1a). Desktop-Tunnel bleibt für Weg A / Debug.
 
 ---
 
@@ -163,3 +217,4 @@ Bis KW verdrahtet ist:
 | Datum | Inhalt |
 |-------|--------|
 | 2026-12-05 | **KW0** Plan: Lücke SearXNG↔Kichel, Mini-IDs KW1–KW8, Abnahme |
+| 2026-12-05 | **KW1a ✅** Ist: llm-Proxy-Muster + SearXNG nur localhost; Außenprobe; SSH-Live blockiert (Key) |
