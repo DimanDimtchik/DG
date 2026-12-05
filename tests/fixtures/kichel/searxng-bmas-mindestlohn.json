@@ -1,0 +1,38 @@
+{
+  "query": "Mindestlohn 2026 BMAS",
+  "number_of_results": 3,
+  "results": [
+    {
+      "url": "https://www.bmas.de/DE/Arbeit/Arbeitsrecht/Mindestlohn/mindestlohn.html",
+      "title": "Mindestlohn — Bundesministerium für Arbeit und Soziales",
+      "content": "Informationen zum gesetzlichen Mindestlohn und aktuellen Anpassungen.",
+      "engine": "duckduckgo",
+      "category": "general",
+      "score": 2.1,
+      "pretty_url": "www.bmas.de/DE/Arbeit/Arbeitsrecht/Mindestlohn/mindestlohn.html"
+    },
+    {
+      "url": "https://www.gesetze-im-internet.de/milog/__1.html",
+      "title": "§ 1 MiLoG — Gesetze im Internet",
+      "content": "Gesetzlicher Mindestlohn. Anspruch auf Mindestlohn.",
+      "engine": "duckduckgo",
+      "category": "general",
+      "score": 1.8,
+      "pretty_url": "www.gesetze-im-internet.de/milog/__1.html"
+    },
+    {
+      "url": "https://www.destatis.de/DE/Themen/Arbeit/Verdienste/Mindestloehne/_inhalt.html",
+      "title": "Mindestlöhne — Destatis",
+      "content": "Statistische Angaben zu Mindestlöhnen und Verdiensten.",
+      "engine": "duckduckgo",
+      "category": "general",
+      "score": 1.2,
+      "pretty_url": "www.destatis.de/DE/Themen/Arbeit/Verdienste/Mindestloehne/_inhalt.html"
+    }
+  ],
+  "answers": [],
+  "corrections": [],
+  "infoboxes": [],
+  "suggestions": [],
+  "unresponsive_engines": []
+}

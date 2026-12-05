@@ -1,0 +1,43 @@
+{
+  "query": "BMF Schreiben USt aktuell",
+  "number_of_results": 4,
+  "results": [
+    {
+      "url": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/umsatzsteuer.html",
+      "title": "Umsatzsteuer — BMF-Schreiben",
+      "content": "Aktuelle BMF-Schreiben zur Umsatzsteuer.",
+      "engine": "duckduckgo",
+      "category": "general",
+      "score": 2.4
+    },
+    {
+      "url": "https://www.elster.de/eportal/help",
+      "title": "Hilfe — ELSTER",
+      "content": "Hilfe und Hinweise zu ELSTER-Verfahren.",
+      "engine": "duckduckgo",
+      "category": "general",
+      "score": 1.5
+    },
+    {
+      "url": "https://beispiel-steuerblog.example/seo-ust-tipps-2026",
+      "title": "10 USt-Tipps für 2026 — Steuerblog",
+      "content": "SEO-Ratgeber ohne amtliche Quelle.",
+      "engine": "duckduckgo",
+      "category": "general",
+      "score": 1.9
+    },
+    {
+      "url": "https://www.datev.de/web/de/datev-shop/software/hilfe",
+      "title": "DATEV Hilfe",
+      "content": "Hilfeartikel zu DATEV-Software.",
+      "engine": "duckduckgo",
+      "category": "general",
+      "score": 1.1
+    }
+  ],
+  "answers": [],
+  "corrections": [],
+  "infoboxes": [],
+  "suggestions": [],
+  "unresponsive_engines": []
+}

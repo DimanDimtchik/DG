@@ -573,8 +573,10 @@ spl_autoload_register(static function (string $class): void {
         'KichelApi' => '/src/Kichel/KichelApi.php',
         'KichelMoneyLogic' => '/src/Kichel/KichelMoneyLogic.php',
         'KichelOllamaClient' => '/src/Kichel/KichelOllamaClient.php',
+        'KichelWebSearch' => '/src/Kichel/KichelWebSearch.php',
         'KichelRagFact' => '/src/Kichel/KichelRagFact.php',
         'KichelRetriever' => '/src/Kichel/KichelRetriever.php',
+
         'KichelCorpus' => '/src/Kichel/KichelCorpus.php',
         'KichelRanker' => '/src/Kichel/KichelRanker.php',
         'KichelProtocolRepository' => '/src/Kichel/KichelProtocolRepository.php',
