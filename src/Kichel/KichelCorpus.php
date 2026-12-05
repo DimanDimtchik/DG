@@ -99,6 +99,7 @@ final class KichelCorpus
             KichelRagFact::TYPE_TAX_NOTE => $labelOverride !== '' ? $labelOverride : 'CRM-Steuerkurztext',
             KichelRagFact::TYPE_STATUTE => $labelOverride !== '' ? $labelOverride : 'GII',
             KichelRagFact::TYPE_CASELAW => $labelOverride !== '' ? $labelOverride : 'RII',
+            KichelRagFact::TYPE_WEB => $labelOverride !== '' ? $labelOverride : 'Web',
             default => $labelOverride !== '' ? $labelOverride : 'CRM',
         };
 

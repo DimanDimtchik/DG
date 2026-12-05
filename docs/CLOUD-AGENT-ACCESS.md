@@ -195,7 +195,7 @@ Lokal: UI `http://127.0.0.1:8080/` · JSON `http://127.0.0.1:8080/search?q=…&f
 **KA2c ✅:** Cline MCP `npx -y mcp-searxng` mit `SEARXNG_URL=http://127.0.0.1:8080` (kein Search-API-Key) — Plan § KA2c.  
 **KA2d ✅:** Suche → 5 Bulletpoints — Plan § KA2d.
 
-**CRM → SearXNG (KW1c ✅ · KW2a ✅):** HTTPS-Hostname **`search.ganz-soft.de`** (path-secret Proxy analog `llm…`, LE-Cert, Root 404). Token/Base-URL nur unter `/opt/searxng-proxy/` auf GEX — **nie** in Git/Chat. CRM-Keys in `kichel.local.php`: `web_search_enabled` · `web_search_url` (= `https://search.ganz-soft.de/<path-token>`) · `web_search_timeout_seconds` — Example ohne Token: `http://127.0.0.1:8080`. Live-HTTP-Client: **KW2b**. Desktop-Tunnel oben bleibt der PC-/Cline-Zugang.
+**CRM → SearXNG (KW1c ✅ · KW2a–b ✅):** HTTPS-Hostname **`search.ganz-soft.de`** (path-secret Proxy analog `llm…`, LE-Cert, Root 404). Token/Base-URL nur unter `/opt/searxng-proxy/` auf GEX — **nie** in Git/Chat. CRM-Keys in `kichel.local.php`: `web_search_enabled` · `web_search_url` (= `https://search.ganz-soft.de/<path-token>`) · `web_search_timeout_seconds` — Example ohne Token: `http://127.0.0.1:8080`. PHP: `KichelWebSearch::search` / `factsFromJson` → `TYPE_WEB` RagFacts (`domain_score`). Retriever-Hook: **KW3**. Desktop-Tunnel oben bleibt der PC-/Cline-Zugang.
 
 ### OpenHands vom PC (SKP0 / SKB2d)
 
