@@ -5,7 +5,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md)
 
 Stand: **2026-12-05** · Dev: **`ganz-om.de`** · Branch-Empfehlung: `DG/kichel-web-…`  
-**KW0 ✅** · **KW1a ✅** · **KW1b ✅** · **KW1c ✅** · **KW2a ✅** (Config + Offline-Fixtures). Nächste Freigabe: **KW2b**.
+**KW0 ✅** · **KW1a–c ✅** · **KW2a–b ✅** (Client JSON→RagFact). Nächste Freigabe: **KW3a**.
 
 ---
 
@@ -60,7 +60,7 @@ Beispiel `ganz-soft.de/superkichel`: ohne Web-Fakten antwortet die Pipeline aus 
 **Chat-Prompt:**
 
 ```text
-Nur Mini-ID KW2b laut docs/KICHEL-WEB-RECHERCHE-PLAN.md.
+Nur Mini-ID KW3a laut docs/KICHEL-WEB-RECHERCHE-PLAN.md.
 Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily. Kein nginx/DNS.
 ```
 
@@ -75,9 +75,9 @@ Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily. Kein ngi
 | **KW1a** | Lesen: wie `llm.ganz-soft.de` Ollama proxied; SearXNG nur localhost | 🟢 | [x] 2026-12-05 · §4.1 |
 | **KW1b** | Entscheidung Doc: HTTPS-Proxy `search.…` **oder** Tunnel-interner Pfad für CRM | 🟢 | [x] 2026-12-05 · §4.3 **Option A** |
 | **KW1c** | Ops laut KW1b (nginx/Auth analog llm) — nur nach Freigabe | 🔴 | [x] 2026-12-05 · §4.4 / §4.5 |
-| **KW2** | PHP-Client `KichelWebSearch` → SearXNG `format=json` | 🟡 | [ ] KW2a ✅ |
+| **KW2** | PHP-Client `KichelWebSearch` → SearXNG `format=json` | 🟡 | [x] KW2a–b ✅ |
 | **KW2a** | Config (`kichel.local.php`: `web_search_enabled`, URL, Timeout) + Fixtures offline | 🟡 | [x] 2026-12-05 · §4.6 |
-| **KW2b** | Selftest JSON→`KichelRagFact` (Titel, Snippet, URL, domain_score) | 🟡 | [ ] |
+| **KW2b** | Selftest JSON→`KichelRagFact` (Titel, Snippet, URL, domain_score) | 🟡 | [x] 2026-12-05 · §4.7 |
 | **KW3** | Retriever-Hook: wann Web läuft | 🟡 | [ ] |
 | **KW3a** | Trigger: Intent explain/general **und** (Rechts-/Arbeits-/Steuer-Keywords **oder** Offline `not_found`/schwacher Score) | 🟡 | [ ] |
 | **KW3b** | Merge: Web-Fakten hinter Statute/CRM; Ranking + Quellen | 🟡 | [ ] |
@@ -232,6 +232,18 @@ Quellen-Muster: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) § SKC1 · 
 | **Selftest** | `php bin/kichel-web-search-config-selftest.php` |
 | **Nicht** | Live-GET gegen Proxy · RagFact-Mapping · Retriever-Trigger |
 
+### 4.7 KW2b — JSON→`KichelRagFact` (2026-12-05) ✅
+
+**Scope:** Mapping Titel/Snippet/URL/`domain_score` · Live-GET soft-fail · Selftest offline · **kein** Retriever-Hook (KW3).
+
+| Baustein | Stand |
+|----------|--------|
+| **Typ** | `KichelRagFact::TYPE_WEB` · `href` = URL · `body` = Snippet · optional „Stand Abruf“ |
+| **Score** | Preferierte Domains `0.9` · sonst `0.35` · in `confidence` + `numbers.domain_score` · Sortierung absteigend |
+| **API** | `factsFromJson` / `factsFromResults` · `domainScore` · `fetchJson` / `search` (nur wenn `web_search_enabled`) |
+| **Selftest** | `php bin/kichel-web-search-facts-selftest.php` (Fixtures, kein Netz) |
+| **Nicht** | Retriever-Trigger/Merge (KW3) · Whitelist-Fetch (KW6) |
+
 ---
 
 ## 5. KW3 — Trigger (Fach)
@@ -292,3 +304,4 @@ Bis KW verdrahtet ist:
 | 2026-12-05 | **KW1b ✅** Entscheidung **Option A**: HTTPS-Proxy `search.ganz-soft.de` + Path-Secret analog SKC1; B/C verworfen; KW1c-Checkliste §4.4 |
 | 2026-12-05 | **KW1c ✅** Ops: KAS A `search` · nginx Path-Secret · LE HTTPS · Außen-Smoke 200/404; weiter KW2a |
 | 2026-12-05 | **KW2a ✅** `web_search_*` Example + `KichelWebSearch` Config/Fixtures offline; Selftest; weiter KW2b |
+| 2026-12-05 | **KW2b ✅** JSON→`TYPE_WEB` RagFact + domain_score · Live-GET soft-fail · Selftest; weiter KW3a |

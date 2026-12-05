@@ -2,18 +2,25 @@
 declare(strict_types=1);
 
 /**
- * KW2a — Config + Offline-Fixtures für SearXNG-Websuche (kein Live-HTTP hier).
+ * KW2 — SearXNG-Client für Kichel-Websuche.
  *
- * Live-GET + JSON→KichelRagFact: KW2b. Retriever-Hook: KW3.
+ * KW2a: Config + Offline-Fixtures.
+ * KW2b: JSON→KichelRagFact (Titel, Snippet, URL, domain_score) + Live-GET soft-fail.
+ * Retriever-Hook: KW3.
+ *
  * CRM-URL (Dev): https://search.ganz-soft.de/<path-token> — Token nie in Git.
  */
 final class KichelWebSearch
 {
     public const DEFAULT_URL = 'http://127.0.0.1:8080';
     public const DEFAULT_TIMEOUT_SECONDS = 8;
+    public const DEFAULT_MAX_FACTS = 5;
+
+    public const DOMAIN_SCORE_PREFERRED = 0.9;
+    public const DOMAIN_SCORE_OTHER = 0.35;
 
     /**
-     * Preferierte Host-Suffixe (Plan §1) — Ranking/domain_score ab KW2b/KW3c.
+     * Preferierte Host-Suffixe (Plan §1) — domain_score / KW3c.
      *
      * @var list<string>
      */
@@ -54,6 +61,14 @@ final class KichelWebSearch
         return $n > 0 ? $n : self::DEFAULT_TIMEOUT_SECONDS;
     }
 
+    public static function maxFacts(): int
+    {
+        $cfg = self::config();
+        $n = (int) ($cfg['web_search_max_facts'] ?? self::DEFAULT_MAX_FACTS);
+
+        return $n > 0 ? $n : self::DEFAULT_MAX_FACTS;
+    }
+
     /**
      * Offline: SearXNG-JSON-Fixture laden (kein Netz).
      *
@@ -79,7 +94,7 @@ final class KichelWebSearch
     }
 
     /**
-     * Rohe Trefferzeilen aus SearXNG-JSON (Titel/URL/Snippet) — ohne RagFact (KW2b).
+     * Rohe Trefferzeilen aus SearXNG-JSON (Titel/URL/Snippet).
      *
      * @param array<string, mixed> $payload
      * @return list<array{title: string, url: string, content: string, engine: string}>
@@ -114,7 +129,21 @@ final class KichelWebSearch
     }
 
     /**
-     * Host-Suffix gegen PREFERRED_DOMAINS (Vorbereitung domain_score / KW2b).
+     * Domain-Score 0..1 — Preferierte Hosts hoch, Blog/SEO niedrig.
+     */
+    public static function domainScore(string $hostOrUrl): float
+    {
+        if (self::isPreferredHost($hostOrUrl)) {
+            return self::DOMAIN_SCORE_PREFERRED;
+        }
+
+        $host = self::hostFromUrlOrHost($hostOrUrl);
+
+        return $host !== '' ? self::DOMAIN_SCORE_OTHER : 0.0;
+    }
+
+    /**
+     * Host-Suffix gegen PREFERRED_DOMAINS.
      */
     public static function isPreferredHost(string $hostOrUrl): bool
     {
@@ -131,6 +160,173 @@ final class KichelWebSearch
         }
 
         return false;
+    }
+
+    /**
+     * KW2b — SearXNG-JSON → KichelRagFact (Titel, Snippet, URL, domain_score).
+     * Sortiert nach domain_score absteigend; ohne URL verworfen.
+     *
+     * @param array<string, mixed> $payload
+     * @return list<array{
+     *   type: string,
+     *   title: string,
+     *   body: string,
+     *   source_label: string,
+     *   source_ref: string,
+     *   href: string|null,
+     *   confidence: float,
+     *   numbers: array<string, float|int>
+     * }>
+     */
+    public static function factsFromJson(array $payload, ?int $maxFacts = null, ?string $retrievedAt = null): array
+    {
+        return self::factsFromResults(self::resultsFromJson($payload), $maxFacts, $retrievedAt);
+    }
+
+    /**
+     * @param list<array{title: string, url: string, content: string, engine?: string}> $results
+     * @return list<array{
+     *   type: string,
+     *   title: string,
+     *   body: string,
+     *   source_label: string,
+     *   source_ref: string,
+     *   href: string|null,
+     *   confidence: float,
+     *   numbers: array<string, float|int>
+     * }>
+     */
+    public static function factsFromResults(array $results, ?int $maxFacts = null, ?string $retrievedAt = null): array
+    {
+        $limit = $maxFacts ?? self::maxFacts();
+        if ($limit < 1) {
+            $limit = self::DEFAULT_MAX_FACTS;
+        }
+
+        $stand = $retrievedAt !== null ? trim($retrievedAt) : '';
+        $scored = [];
+        $i = 0;
+        foreach ($results as $row) {
+            $url = trim((string) ($row['url'] ?? ''));
+            if ($url === '' || !preg_match('#^https?://#i', $url)) {
+                $i++;
+                continue;
+            }
+            $title = trim((string) ($row['title'] ?? ''));
+            $snippet = trim((string) ($row['content'] ?? ''));
+            if ($title === '' && $snippet === '') {
+                $i++;
+                continue;
+            }
+            $host = self::hostFromUrlOrHost($url);
+            $score = self::domainScore($url);
+            $scored[] = [
+                'ord' => $i,
+                'score' => $score,
+                'title' => $title !== '' ? $title : ($host !== '' ? $host : 'Web-Treffer'),
+                'snippet' => $snippet,
+                'url' => $url,
+                'host' => $host,
+            ];
+            $i++;
+        }
+
+        usort($scored, static function (array $a, array $b): int {
+            if ($a['score'] !== $b['score']) {
+                return $b['score'] <=> $a['score'];
+            }
+
+            return $a['ord'] <=> $b['ord'];
+        });
+
+        $out = [];
+        foreach ($scored as $item) {
+            if (count($out) >= $limit) {
+                break;
+            }
+            $body = (string) $item['snippet'];
+            if ($stand !== '') {
+                $body = ($body !== '' ? $body . "\n\n" : '') . 'Stand Abruf: ' . $stand . '.';
+            }
+            $labelHost = (string) $item['host'];
+            $sourceLabel = $labelHost !== '' ? 'Web (' . $labelHost . ')' : 'Web';
+            $sourceRef = 'web:' . substr(hash('sha256', (string) $item['url']), 0, 16);
+            $out[] = KichelRagFact::make(
+                KichelRagFact::TYPE_WEB,
+                (string) $item['title'],
+                $body,
+                $sourceLabel,
+                $sourceRef,
+                (string) $item['url'],
+                (float) $item['score'],
+                ['domain_score' => (float) $item['score']]
+            );
+        }
+
+        return $out;
+    }
+
+    /**
+     * Live-Suche → RagFacts. Soft-Fail: aus / Fehler → [].
+     *
+     * @return list<array{
+     *   type: string,
+     *   title: string,
+     *   body: string,
+     *   source_label: string,
+     *   source_ref: string,
+     *   href: string|null,
+     *   confidence: float,
+     *   numbers: array<string, float|int>
+     * }>
+     */
+    public static function search(string $query, ?int $maxFacts = null): array
+    {
+        $payload = self::fetchJson($query);
+        if ($payload === null) {
+            return [];
+        }
+
+        return self::factsFromJson($payload, $maxFacts, gmdate('Y-m-d H:i') . ' UTC');
+    }
+
+    /**
+     * Live-GET SearXNG `format=json`. null wenn aus/Fehler (kein Exception).
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function fetchJson(string $query): ?array
+    {
+        if (!self::isEnabled()) {
+            return null;
+        }
+
+        $q = trim($query);
+        if ($q === '') {
+            return null;
+        }
+
+        $url = self::baseUrl() . '/search?q=' . rawurlencode($q) . '&format=json';
+        $ctx = stream_context_create([
+            'http' => [
+                'method' => 'GET',
+                'header' => "Accept: application/json\r\n",
+                'timeout' => self::timeoutSeconds(),
+                'ignore_errors' => true,
+            ],
+        ]);
+
+        $raw = @file_get_contents($url, false, $ctx);
+        if ($raw === false || $raw === '') {
+            return null;
+        }
+
+        $data = json_decode($raw, true);
+        if (!is_array($data)) {
+            return null;
+        }
+
+        return $data;
     }
 
     /**

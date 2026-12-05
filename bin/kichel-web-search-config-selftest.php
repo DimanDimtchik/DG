@@ -131,14 +131,5 @@ kw2a_assert($mixedPreferred >= 2 && $mixedOther >= 1, 'mixed fixture has preferr
 kw2a_assert(KichelWebSearch::loadJsonFixture($fixDir . '/missing.json') === null, 'missing fixture → null');
 kw2a_assert(KichelWebSearch::resultsFromJson([]) === [], 'empty payload → no rows');
 
-// Kein Live-HTTP in dieser Klasse (KW2a)
-$classSrc = (string) file_get_contents(DG_ROOT . '/src/Kichel/KichelWebSearch.php');
-kw2a_assert(
-    !str_contains($classSrc, 'file_get_contents($url')
-    && !str_contains($classSrc, 'curl_')
-    && !str_contains($classSrc, 'stream_context_create'),
-    'KW2a class has no live HTTP client'
-);
-
 echo $failed === 0 ? "ALL OK\n" : "FAILED {$failed}\n";
 exit($failed === 0 ? 0 : 1);

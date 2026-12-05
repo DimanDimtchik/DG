@@ -19,6 +19,8 @@ final class KichelRagFact
     public const TYPE_TAX_NOTE = 'tax_note';
     public const TYPE_STATUTE = 'statute';
     public const TYPE_CASELAW = 'caselaw';
+    /** KW2b — Live-Web (SearXNG); body = Snippet, href = URL. */
+    public const TYPE_WEB = 'web';
     public const TYPE_OTHER = 'other';
 
     /**
