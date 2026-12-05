@@ -30,7 +30,7 @@ Instanzen: **gleicher Code** · **eigene DB** · **eigene Instanz-Dateien** (`co
 | **ganz-om.de** | w0217246 | d046bc57 | CRM **Dev** | Neu installieren / entwickeln / testen. Wenn ok → auf Code-Master ausrollen. Vor Umbau Website/DB-Reste retten. |
 | **dg.ganz-om.de** | w0217246 | d0477ae6 | CRM Firma **Ganz OM** | Eigenes CRM des Einzelunternehmens Ganz OM (nicht Code-Master). |
 | **ganz-soft.de** | w0217246 | d046f637 | CRM Kunde (künftig) | Später Ganz Soft GmbH — **wie Kundeninstanz** behandeln (Sync vom Code-Kern). |
-| **kontur-cosmetics.de** | w0217246 | d047f810 | CRM Kunde | Kundeninstanz Kontur Cosmetics |
+| **kontur-cosmetics.de** | **GEX45** (Cutover 2026-12-05) · All-Inkl Quelle `w0217246`/`d047f810` noch Rollback | **`dg_kontur_cosmetics_de`** (Alt: `d047f810`) | CRM Kunde | Kundeninstanz · Shared Core `instances/kontur-cosmetics.de` · Apex A+LE ✅ |
 | **office.iqstrom.com** | w01f1176 | office.iqstrom.com | CRM Kunde **IQ Strom** | Neu: komplette Einrichtung + Test mit **echten Daten** ab 2026-11-01 |
 | **cloud.ganz-om.de** | **GEX45** (Cutover 2026-12-04) · All-Inkl Quelle `w0217246`/`d046bc58` noch Wartung | `nextcloud_om` auf GEX | Nextcloud **34.0.5** | Datei-Cloud · Data `/mnt/data/nextcloud/…` |
 | **shop.ganz-soft.de** | w0217246 | d0472653 | Shop | SaaS-Shop (`shop/`), nicht im CRM-Sync |
@@ -74,7 +74,7 @@ Instanzen: **gleicher Code** · **eigene DB** · **eigene Instanz-Dateien** (`co
 | `ganz-om.de` | All-Inkl w0217246 | **local** | fehlt | noch nicht bereit | Dev (KAS) |
 | `dg.ganz-om.de` | All-Inkl w0217246 | **local** | fehlt | noch nicht bereit | |
 | `ganz-soft.de` | All-Inkl w0217246 | **local** | fehlt | noch nicht bereit | |
-| `kontur-cosmetics.de` | All-Inkl w0217246 | **local** | fehlt | noch nicht bereit | Kundeninstanz |
+| `kontur-cosmetics.de` | **GEX45** (Cutover 2026-12-05) · All-Inkl Quelle noch Rollback | **local** | fehlt | noch nicht bereit | Kundeninstanz Shared Core |
 | `office.iqstrom.com` | All-Inkl w01f1176 | **local** (Default) | fehlt | CLI-Readiness nicht gelaufen (PHP-CLI 7.4 vs. App ≥8.1) | Kein LDAP aktiv |
 
 **Keine Instanz auf `ldap_only` (2026-12-03).** Produktiv-`ldap_only` nur nach erneuter Freigabe (LP8a-Regel). 
