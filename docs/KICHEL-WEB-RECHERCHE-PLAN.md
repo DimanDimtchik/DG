@@ -5,7 +5,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md)
 
 Stand: **2026-12-05** · Dev: **`ganz-om.de`** · Branch-Empfehlung: `DG/kichel-web-…`  
-**KW0 ✅** · **KW1a–c ✅** · **KW2a–b ✅** · **KW3a–c ✅** · **KW4a ✅** (Offline-stark → kein Web). Nächste Freigabe: **KW4b**.
+**KW0 ✅** · **KW1a–c ✅** · **KW2a–b ✅** · **KW3a–c ✅** · **KW4a–b ✅** (Dev-Smoke Offline/Web). Nächste Freigabe: **KW5**.
 
 ---
 
@@ -60,7 +60,7 @@ Beispiel `ganz-soft.de/superkichel`: ohne Web-Fakten antwortet die Pipeline aus 
 **Chat-Prompt:**
 
 ```text
-Nur Mini-ID KW4b laut docs/KICHEL-WEB-RECHERCHE-PLAN.md.
+Nur Mini-ID KW5 laut docs/KICHEL-WEB-RECHERCHE-PLAN.md.
 Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily.
 ```
 
@@ -82,9 +82,9 @@ Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily.
 | **KW3a** | Trigger: Intent explain/general **und** (Rechts-/Arbeits-/Steuer-Keywords **oder** Offline `not_found`/schwacher Score) | 🟡 | [x] 2026-12-05 · §4.8 |
 | **KW3b** | Merge: Web-Fakten hinter Statute/CRM; Ranking + Quellen | 🟡 | [x] 2026-12-05 · §4.9 |
 | **KW3c** | Budget: max. N Treffer, Domain-Whitelist/Blacklist, Timeout | 🟡 | [x] 2026-12-05 · §4.10 |
-| **KW4** | Super-Kichel/Widget Smoke Dev (`ganz-om.de`) | 🔴 | [ ] KW4a ✅ |
+| **KW4** | Super-Kichel/Widget Smoke Dev (`ganz-om.de`) | 🔴 | [x] KW4a–b ✅ |
 | **KW4a** | Frage mit Offline-Treffer → Web **nicht** nötig / nicht störend | 🔴 | [x] 2026-12-05 · §4.11 |
-| **KW4b** | Frage ohne Offline-Treffer (z. B. aktuelles BMF-/BMAS-Thema) → Quellen mit URL | 🔴 | [ ] |
+| **KW4b** | Frage ohne Offline-Treffer (z. B. aktuelles BMF-/BMAS-Thema) → Quellen mit URL | 🔴 | [x] 2026-12-05 · §4.12 |
 | **KW5** | Docs/Haken · Abnahme „Web-RAG stabil“ | 🟢 | [ ] |
 | **KW6** | Optional: Whitelist-Fetch (HTML→Text) für Top-1–2 URLs | 🟡 | [ ] geparkt bis KW5 |
 | **KW7** | Optional: OpenHands + SearXNG-MCP (wie KA2c) für Agent-Recherche | 🟡 | [ ] geparkt |
@@ -308,6 +308,20 @@ Quellen-Muster: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) § SKC1 · 
 | **Pipeline** | gleiche Retriever/Assistant-Pfad wie Widget/Super-Kichel (KR7) |
 | **Nicht** | Offline-Lücke/URL-Quellen (KW4b) · Abnahme KW5 |
 
+### 4.12 KW4b — BMF/BMAS/Freshness → URL-Quellen (2026-12-05) ✅
+
+**Scope:** Dev-Smoke `ganz-om.de` · Aktualitäts-/BMF-/BMAS-Fragen → Live-Web · ≥1 Quelle mit URL · **kein** KW5-Closeout.
+
+| Baustein | Stand |
+|----------|--------|
+| **Voraussetzung** | KW4a: `web_search_enabled=true` · Proxy `search.ganz-soft.de` · Prefer-only Domains |
+| **Smoke** | `DG_INSTANCE_ROOT=…/instances/ganz-om.de php bin/kichel-kw4b-offline-gap-web-smoke.php` |
+| **Probes** | BMAS Mindestlohn 2026 · BMAS Beitragssatz Pflege 2026 · BMF Gutscheine aktuell |
+| **Trigger** | `reason=freshness` · `needed=true` · `fetched≥1` / `merged≥1` |
+| **Ergebnis** | ≥1 `TYPE_WEB` mit `https://…` · Prefer-Host (bmas.de / bundesfinanzministerium.de) · Assistant `sources`/`action_links` mit URL · Protokoll |
+| **Hinweis** | Korpus kann weich mit-matchen; Freshness (§5.2) erzwingt Web trotzdem — Plan-Beispiel BMF/BMAS |
+| **Nicht** | Abnahme-Checkliste KW5 · HTML-Fetch (KW6) |
+
 ---
 
 ## 5. KW3 — Trigger (Fach)
@@ -373,3 +387,4 @@ Bis KW verdrahtet ist:
 | 2026-12-05 | **KW3b ✅** Merge `KichelWebSearchMerge` hinter Offline + Quellen; Selftest; weiter KW3c |
 | 2026-12-05 | **KW3c ✅** Budget Whitelist/Blacklist/max N/Timeout; `KichelWebSearchBudget`; weiter KW4a |
 | 2026-12-05 | **KW4a ✅** Dev-Smoke Offline-stark → kein Web (`offline_strong`, fetched=0); Config web_search an; weiter KW4b |
+| 2026-12-05 | **KW4b ✅** Dev-Smoke BMF/BMAS/Freshness → TYPE_WEB + URL-Quellen; weiter KW5 |
