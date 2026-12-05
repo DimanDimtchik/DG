@@ -21,6 +21,7 @@ final class KichelAssistant
         $hit = KichelRetriever::retrieve($user, $query);
         $webSearch = is_array($hit['web_search'] ?? null) ? $hit['web_search'] : [];
 
+        // KW3b — Web-only Packs kommen als path=candidates mit TYPE_WEB-Fakten.
         $response = match ($hit['path']) {
             'legal' => self::wrapLegal(is_array($hit['legal'] ?? null) ? $hit['legal'] : []),
             'ledger' => self::wrapSimple(is_array($hit['ledger'] ?? null) ? $hit['ledger'] : [], 'ledger_account'),
@@ -31,8 +32,10 @@ final class KichelAssistant
                 $hit['facts'] ?? [],
                 is_array($hit['rank_meta'] ?? null) ? $hit['rank_meta'] : []
             ),
-            default => self::emptyResponse(
-                KichelRanker::notFoundMessage(),
+            default => self::wrapEmptyOrWeb(
+                $query,
+                $hit['candidates'] ?? [],
+                $hit['facts'] ?? [],
                 is_array($hit['rank_meta'] ?? null) ? $hit['rank_meta'] : []
             ),
         };
@@ -41,7 +44,7 @@ final class KichelAssistant
     }
 
     /**
-     * KW3a — Admin-/Protokoll-Meta: Trigger-Entscheidung (kein Live-Fetch hier).
+     * KW3a/b — Admin-/Protokoll-Meta inkl. fetched/merged.
      *
      * @param array<string, mixed> $response
      * @param array<string, mixed> $webSearch
@@ -58,6 +61,35 @@ final class KichelAssistant
     }
 
     /**
+     * KW3b — falls Merge path nicht angehoben hat, aber Web-Fakten da sind.
+     *
+     * @param list<array<string, mixed>> $candidates
+     * @param list<array<string, mixed>> $facts
+     * @param array<string, mixed> $rankMeta
+     * @return array<string, mixed>
+     */
+    private static function wrapEmptyOrWeb(string $query, array $candidates, array $facts, array $rankMeta = []): array
+    {
+        $facts = KichelRagFact::normalizeList($facts);
+        $hasWeb = false;
+        foreach ($facts as $fact) {
+            if (($fact['type'] ?? '') === KichelRagFact::TYPE_WEB) {
+                $hasWeb = true;
+                break;
+            }
+        }
+        if ($hasWeb && $facts !== []) {
+            if ($candidates === []) {
+                $candidates = KichelWebSearchMerge::candidatesFromWebFacts($facts);
+            }
+
+            return self::wrapCandidates($query, $candidates, $facts, $rankMeta);
+        }
+
+        return self::emptyResponse(KichelRanker::notFoundMessage(), $rankMeta);
+    }
+
+    /**
      * @param list<array{kind: string, score: int, title: string, body: string, href: string, action_label: string}> $candidates
      * @param list<array<string, mixed>> $facts
      * @param array<string, mixed> $rankMeta
@@ -65,6 +97,10 @@ final class KichelAssistant
      */
     private static function wrapCandidates(string $query, array $candidates, array $facts, array $rankMeta = []): array
     {
+        $facts = KichelRagFact::normalizeList($facts);
+        if ($facts !== [] && $candidates === []) {
+            $candidates = KichelWebSearchMerge::candidatesFromWebFacts($facts);
+        }
         if ($candidates === [] || $facts === []) {
             $response = self::emptyResponse(KichelRanker::notFoundMessage());
             if ($rankMeta !== []) {

@@ -5,7 +5,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md)
 
 Stand: **2026-12-05** · Dev: **`ganz-om.de`** · Branch-Empfehlung: `DG/kichel-web-…`  
-**KW0 ✅** · **KW1a–c ✅** · **KW2a–b ✅** · **KW3a ✅** (Trigger). Nächste Freigabe: **KW3b**.
+**KW0 ✅** · **KW1a–c ✅** · **KW2a–b ✅** · **KW3a–b ✅** (Trigger+Merge). Nächste Freigabe: **KW3c**.
 
 ---
 
@@ -60,7 +60,7 @@ Beispiel `ganz-soft.de/superkichel`: ohne Web-Fakten antwortet die Pipeline aus 
 **Chat-Prompt:**
 
 ```text
-Nur Mini-ID KW3b laut docs/KICHEL-WEB-RECHERCHE-PLAN.md.
+Nur Mini-ID KW3c laut docs/KICHEL-WEB-RECHERCHE-PLAN.md.
 Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily. Kein nginx/DNS.
 ```
 
@@ -78,9 +78,9 @@ Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily. Kein ngi
 | **KW2** | PHP-Client `KichelWebSearch` → SearXNG `format=json` | 🟡 | [x] KW2a–b ✅ |
 | **KW2a** | Config (`kichel.local.php`: `web_search_enabled`, URL, Timeout) + Fixtures offline | 🟡 | [x] 2026-12-05 · §4.6 |
 | **KW2b** | Selftest JSON→`KichelRagFact` (Titel, Snippet, URL, domain_score) | 🟡 | [x] 2026-12-05 · §4.7 |
-| **KW3** | Retriever-Hook: wann Web läuft | 🟡 | [ ] KW3a ✅ |
+| **KW3** | Retriever-Hook: wann Web läuft | 🟡 | [ ] KW3a–b ✅ |
 | **KW3a** | Trigger: Intent explain/general **und** (Rechts-/Arbeits-/Steuer-Keywords **oder** Offline `not_found`/schwacher Score) | 🟡 | [x] 2026-12-05 · §4.8 |
-| **KW3b** | Merge: Web-Fakten hinter Statute/CRM; Ranking + Quellen | 🟡 | [ ] |
+| **KW3b** | Merge: Web-Fakten hinter Statute/CRM; Ranking + Quellen | 🟡 | [x] 2026-12-05 · §4.9 |
 | **KW3c** | Budget: max. N Treffer, Domain-Whitelist/Blacklist, Timeout | 🟡 | [ ] |
 | **KW4** | Super-Kichel/Widget Smoke Dev (`ganz-om.de`) | 🔴 | [ ] |
 | **KW4a** | Frage mit Offline-Treffer → Web **nicht** nötig / nicht störend | 🔴 | [ ] |
@@ -261,6 +261,22 @@ Quellen-Muster: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) § SKC1 · 
 | **Selftest** | `php bin/kichel-web-search-trigger-selftest.php` |
 | **Nicht** | `KichelWebSearch::search` im Retriever · Fakten-Merge (KW3b) · Budget/Whitelist (KW3c) |
 
+### 4.9 KW3b — Merge hinter Statute/CRM (2026-12-05) ✅
+
+**Scope:** Bei `web_search.needed` Live-Suche soft-fail · Web-Fakten hinter Offline · Quellen/Action-Links · Selftest offline (Fixture-Inject) · **kein** Domain-Whitelist-Cut (KW3c).
+
+| Baustein | Stand |
+|----------|--------|
+| **Klasse** | `KichelWebSearchMerge::mergeFacts` / `applyToPack` / `candidatesFromWebFacts` |
+| **Reihenfolge** | Offline (Statute/CRM/…) zuerst · Web danach nach `domain_score` |
+| **Budget** | `rag_max_facts`; bis **2** Slots für Web reserviert, wenn Treffer da |
+| **Dedupe** | nach `href` / `source_ref` |
+| **Leerfall** | Offline empty + Web → `path=candidates`, `rank_meta.reason=web_fallback` |
+| **Retriever** | `withWebSearchDecision` → Trigger + `applyToPack` (Live nur wenn `needed`) |
+| **Quellen** | `KichelRagFact::sourcesForUi` inkl. URL; Action „Quelle öffnen“ |
+| **Selftest** | `php bin/kichel-web-search-merge-selftest.php` (Fixtures, Override, kein Netz) |
+| **Nicht** | Whitelist/Blacklist/Timeout-Fein (KW3c) · HTML-Fetch (KW6) |
+
 ---
 
 ## 5. KW3 — Trigger (Fach)
@@ -323,3 +339,4 @@ Bis KW verdrahtet ist:
 | 2026-12-05 | **KW2a ✅** `web_search_*` Example + `KichelWebSearch` Config/Fixtures offline; Selftest; weiter KW2b |
 | 2026-12-05 | **KW2b ✅** JSON→`TYPE_WEB` RagFact + domain_score · Live-GET soft-fail · Selftest; weiter KW3a |
 | 2026-12-05 | **KW3a ✅** Trigger `KichelWebSearchTrigger` + Retriever-Meta `web_search`; Selftest; weiter KW3b |
+| 2026-12-05 | **KW3b ✅** Merge `KichelWebSearchMerge` hinter Offline + Quellen; Selftest; weiter KW3c |

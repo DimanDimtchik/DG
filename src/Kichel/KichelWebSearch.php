@@ -6,7 +6,8 @@ declare(strict_types=1);
  *
  * KW2a: Config + Offline-Fixtures.
  * KW2b: JSON→KichelRagFact (Titel, Snippet, URL, domain_score) + Live-GET soft-fail.
- * KW3a: Trigger-Entscheidung → {@see KichelWebSearchTrigger} (Merge: KW3b).
+ * KW3a: Trigger → {@see KichelWebSearchTrigger}.
+ * KW3b: Merge → {@see KichelWebSearchMerge}.
  *
  * CRM-URL (Dev): https://search.ganz-soft.de/<path-token> — Token nie in Git.
  */
