@@ -225,7 +225,19 @@ final class KdvCustomerRepository
         }
 
         if ($fields['company_name'] === '') throw new InvalidArgumentException('Firmenname ist erforderlich.');
-        if ($fields['domain'] === '') throw new InvalidArgumentException('Domain ist erforderlich.');
+
+        // DS4: leere Domain / Pending → Auto-Host {id}.{base} (D3a: Pending → UPDATE)
+        $domainNorm = KdvKundeSubdomain::normalizeHostname($fields['domain']);
+        $needsAutoAssign = ($domainNorm === '' || KdvKundeSubdomain::isPendingPlaceholder($domainNorm));
+        $isExistingAutoHost = !$needsAutoAssign
+            && KdvKundeSubdomain::isManagedAutoHost($domainNorm, $id);
+        if ($needsAutoAssign) {
+            $fields['domain'] = KdvProvisionApi::pendingDomainPlaceholder();
+        } elseif ($domainNorm === '') {
+            throw new InvalidArgumentException('Domain ist erforderlich.');
+        } else {
+            $fields['domain'] = $domainNorm;
+        }
 
         $pdo = Database::pdo();
 
@@ -235,6 +247,12 @@ final class KdvCustomerRepository
             $fields['id'] = $id;
             $stmt->execute($fields);
             self::maybeSetShopPassword($id, $data);
+            if ($needsAutoAssign) {
+                KdvProvisionApi::applyAutoDomainAfterInsert($id);
+                self::mergeAutoSubdomainNotes($id, true, $data);
+            } elseif ($isExistingAutoHost) {
+                self::mergeAutoSubdomainNotes($id, true, $data);
+            }
             return $id;
         }
 
@@ -244,7 +262,59 @@ final class KdvCustomerRepository
         $stmt->execute($fields);
         $newId = (int) $pdo->lastInsertId();
         self::maybeSetShopPassword($newId, $data);
+        if ($needsAutoAssign) {
+            try {
+                KdvProvisionApi::applyAutoDomainAfterInsert($newId);
+            } catch (Throwable $e) {
+                try {
+                    self::delete($newId);
+                } catch (Throwable) {
+                    // ignore cleanup
+                }
+                throw $e;
+            }
+            self::mergeAutoSubdomainNotes($newId, true, $data);
+        }
         return $newId;
+    }
+
+    /**
+     * notes.auto_subdomain setzen (DS4), ohne andere Notes zu löschen.
+     *
+     * @param array<string, mixed> $data
+     */
+    private static function mergeAutoSubdomainNotes(int $id, bool $autoSubdomain, array $data): void
+    {
+        if (!$autoSubdomain || $id < 1 || !Database::isConfigured()) {
+            return;
+        }
+        $existing = self::findById($id);
+        if ($existing === null) {
+            return;
+        }
+        $notesRaw = (string) ($existing['notes'] ?? '');
+        $notes = [];
+        if ($notesRaw !== '') {
+            $decoded = json_decode($notesRaw, true);
+            if (is_array($decoded)) {
+                $notes = $decoded;
+            }
+        }
+        if (!empty($notes['auto_subdomain'])) {
+            return;
+        }
+        $notes['auto_subdomain'] = true;
+        $notes['website_intent'] = false;
+        try {
+            Database::pdo()->prepare(
+                'UPDATE dg_kdv_customers SET notes = :n WHERE id = :id'
+            )->execute([
+                'n' => json_encode($notes, JSON_UNESCAPED_UNICODE),
+                'id' => $id,
+            ]);
+        } catch (Throwable) {
+            // best effort
+        }
     }
 
     public static function multiFirmaColumnsReady(): bool
