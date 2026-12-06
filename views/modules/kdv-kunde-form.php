@@ -6,6 +6,13 @@ $isEdit = !empty($c['id']);
 $action = $isEdit ? 'edit' : 'new';
 $hasShopPw = !empty($c['shop_password_hash']);
 $licenseConfigured = KdvLicenseClient::isConfigured();
+$autoBase = KdvKundeSubdomain::baseDomain();
+$customerDomain = KdvKundeSubdomain::normalizeHostname((string) ($c['domain'] ?? ''));
+$isAutoHost = $isEdit && KdvKundeSubdomain::isManagedAutoHost($customerDomain, (int) ($c['id'] ?? 0));
+$autoLoginUrl = $isAutoHost ? ('https://' . $customerDomain . '/login') : null;
+$autoHintExample = $isEdit && (int) ($c['id'] ?? 0) > 0
+    ? KdvKundeSubdomain::hostnameForId((int) $c['id'])
+    : ('Nummer.' . $autoBase);
 ?>
 <div class="dg-wrap">
   <header class="dg-page-header">
@@ -17,7 +24,7 @@ $licenseConfigured = KdvLicenseClient::isConfigured();
     <div class="dg-alert dg-alert--danger"><?= View::escape($formError) ?></div>
   <?php endif; ?>
 
-  <form method="post" action="/app?page=kdv-kunden&amp;action=<?= $action ?><?= $isEdit ? '&amp;id=' . (int) $c['id'] : '' ?>">
+  <form method="post" action="/app?page=kdv-kunden&amp;action=<?= $action ?><?= $isEdit ? '&amp;id=' . (int) $c['id'] : '' ?>" class="dg-form">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
 
     <div class="dg-panel">
@@ -26,8 +33,8 @@ $licenseConfigured = KdvLicenseClient::isConfigured();
         <label class="dg-label">Firmenname *
           <input class="dg-input" type="text" name="company_name" value="<?= View::escape($c['company_name'] ?? '') ?>" required>
         </label>
-        <label class="dg-label">Domain *
-          <input class="dg-input" type="text" name="domain" placeholder="kunde.de" value="<?= View::escape($c['domain'] ?? '') ?>" required>
+        <label class="dg-label">Domain
+          <input class="dg-input" type="text" name="domain" placeholder="kunde.de oder leer lassen" value="<?= View::escape($c['domain'] ?? '') ?>">
         </label>
         <label class="dg-label">Datenbank-Name
           <input class="dg-input" type="text" name="db_name" value="<?= View::escape($c['db_name'] ?? '') ?>">
@@ -36,6 +43,14 @@ $licenseConfigured = KdvLicenseClient::isConfigured();
           <input class="dg-input" type="text" name="kas_login" placeholder="w0123456" value="<?= View::escape($c['kas_login'] ?? '') ?>">
         </label>
       </div>
+      <p class="dg-field-hint dg-mt-2">
+        Ohne eigene Domain leer lassen — CRM erhält automatisch
+        <code><?= View::escape($autoHintExample) ?></code>.
+        <?php if ($autoLoginUrl !== null) : ?>
+          Aktuelle Anmeldung:
+          <a href="<?= View::escape($autoLoginUrl) ?>" target="_blank" rel="noopener"><?= View::escape($autoLoginUrl) ?></a>
+        <?php endif; ?>
+      </p>
     </div>
 
     <?php if (KdvCustomerRepository::multiFirmaColumnsReady()) : ?>
