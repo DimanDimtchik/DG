@@ -270,19 +270,41 @@ switch ($path) {
                 $message = 'Zahlung bestätigt. Die Einrichtung Ihres CRM startet automatisch; Sie erhalten eine E-Mail.';
                 // Best-effort provision if webhook delayed
                 $prov = ShopStripe::provisionFromSession($sess['data'] ?? []);
+                $loginUrl = null;
+                $crmDomain = null;
                 if (!$prov['ok']) {
                     $message .= ' (Hinweis: Einrichtung folgt in Kürze – Support: ' . $contactEmail . ')';
+                } else {
+                    $provResp = is_array($prov['response'] ?? null) ? $prov['response'] : [];
+                    $loginUrl = trim((string) ($provResp['login_url'] ?? ''));
+                    $crmDomain = trim((string) ($provResp['domain'] ?? ''));
+                    if ($loginUrl === '') {
+                        $loginUrl = null;
+                    }
+                    if ($crmDomain === '') {
+                        $crmDomain = null;
+                    }
+                    if ($loginUrl !== null) {
+                        $message = 'Zahlung bestätigt. Ihr CRM ist unter der zugewiesenen Adresse erreichbar (Anmeldung siehe unten).';
+                    }
                 }
                 unset($_SESSION['shop_checkout_draft']);
             } else {
                 $message = $sess['error'] ?? 'Zahlung noch nicht bestätigt. Bitte Seite in einer Minute neu laden.';
+                $loginUrl = null;
+                $crmDomain = null;
             }
+        } else {
+            $loginUrl = null;
+            $crmDomain = null;
         }
         ShopView::render('checkout-success', [
             'title' => ($ok ? 'Erfolg' : 'Zahlung') . ' – ' . $appName,
             'ok' => $ok,
             'message' => $message,
             'sessionId' => $sessionId,
+            'loginUrl' => $loginUrl ?? null,
+            'crmDomain' => $crmDomain ?? null,
             'marketingUrl' => $marketingUrl,
             'contactEmail' => $contactEmail,
         ]);

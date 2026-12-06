@@ -111,13 +111,8 @@ ds2_ok(KdvKundeSubdomain::hostnameForId(3) === '3.crm.example', 'override base_d
 
 KdvKundeSubdomain::useConfigForTests(null);
 
-// --- Autoload + no Shop/API touch in this Mini-ID (class exists) ---
+// --- Autoload ---
 ds2_ok(class_exists('KdvKundeSubdomain'), 'KdvKundeSubdomain autoload');
-$apiSrc = (string) file_get_contents(DG_ROOT . '/src/Kdv/KdvProvisionApi.php');
-ds2_ok(
-    !str_contains($apiSrc, 'KdvKundeSubdomain'),
-    'ProvisionApi still untouched (DS3)'
-);
 
 if ($fail > 0) {
     fwrite(STDERR, "kunde-subdomain-ds2-selftest: {$fail} Fehler\n");

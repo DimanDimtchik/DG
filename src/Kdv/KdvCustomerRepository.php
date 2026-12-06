@@ -485,6 +485,34 @@ final class KdvCustomerRepository
         ]);
     }
 
+    /**
+     * Nur Domain setzen (DS3 Auto-Subdomain nach INSERT).
+     *
+     * @throws InvalidArgumentException
+     * @throws RuntimeException
+     */
+    public static function updateDomain(int $id, string $domain): void
+    {
+        if ($id < 1) {
+            throw new InvalidArgumentException('Ungültige Kunden-ID.');
+        }
+        $domain = strtolower(trim($domain));
+        $domain = preg_replace('/:\d+$/', '', $domain) ?? $domain;
+        if (str_starts_with($domain, 'www.')) {
+            $domain = substr($domain, 4);
+        }
+        if ($domain === '') {
+            throw new InvalidArgumentException('Domain ist erforderlich.');
+        }
+        if (!Database::isConfigured()) {
+            throw new RuntimeException('Datenbank nicht verbunden.');
+        }
+        MigrationRunner::runPending();
+        Database::pdo()->prepare(
+            'UPDATE dg_kdv_customers SET domain = :d WHERE id = :id'
+        )->execute(['d' => $domain, 'id' => $id]);
+    }
+
     public static function delete(int $id): void
     {
         if ($id < 1 || !Database::isConfigured()) return;

@@ -87,6 +87,7 @@ final class ShopStripe
             'metadata[tariff]' => (string) ($payload['tariff'] ?? ''),
             'metadata[monthly_price]' => (string) ($payload['monthly_price'] ?? ''),
             'metadata[business_profile]' => (string) ($payload['business_profile'] ?? ''),
+            'metadata[website_intent]' => !empty($payload['website_intent']) ? '1' : '0',
             'subscription_data[metadata][plan]' => (string) $plan['id'],
             'subscription_data[metadata][tariff]' => (string) ($payload['tariff'] ?? ''),
             'locale' => 'de',
@@ -177,9 +178,18 @@ final class ShopStripe
             return ['ok' => true, 'response' => ['idempotent' => true]];
         }
 
+        $domain = (string) ($meta['domain'] ?? '');
+        $websiteIntentMeta = $meta['website_intent'] ?? null;
+        $websiteIntent = $domain !== '' && (
+            $websiteIntentMeta === '1'
+            || $websiteIntentMeta === 1
+            || $websiteIntentMeta === true
+            || $websiteIntentMeta === 'true'
+        );
+
         $body = [
             'company_name' => (string) ($meta['company_name'] ?? ''),
-            'domain' => (string) ($meta['domain'] ?? ''),
+            'domain' => $domain,
             'contact_name' => (string) ($meta['contact_name'] ?? ''),
             'contact_email' => (string) ($meta['contact_email'] ?? ($session['customer_details']['email'] ?? $session['customer_email'] ?? '')),
             'contact_phone' => (string) ($meta['contact_phone'] ?? ''),
@@ -190,6 +200,8 @@ final class ShopStripe
             'stripe_customer' => (string) ($session['customer'] ?? ''),
             'stripe_subscription' => (string) ($session['subscription'] ?? ''),
             'business_profile' => (string) ($meta['business_profile'] ?? ''),
+            // Leere Domain → Auto-Host; website_intent immer false (DS3)
+            'website_intent' => $websiteIntent,
         ];
 
         if ($body['company_name'] === '' || $body['contact_email'] === '') {

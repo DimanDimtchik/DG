@@ -30,7 +30,7 @@ Stand: **2026-12-06** · Shop-Ist: Domain optional im Checkout, API/Gates verlan
 | Baustein | Stand |
 |----------|--------|
 | Shop: Domain-Feld optional + Text „leer lassen“ | ✅ UI |
-| Shop → API mit leerer Domain | ❌ Provision-API verlangt `domain` (422) |
+| Shop → API mit leerer Domain | ✅ DS3 Auto-Host + `login_url` · `website_intent=false` |
 | Auto-Hostname `{id}.ganz-soft.de` | ✅ DS2 `KdvKundeSubdomain` + Selftest |
 | Host-Stamm-Config (Beispiel) | ✅ DS1 `config/kunde-subdomain.local.example.php` |
 | DNS/TLS Wildcard oder Auto-A + LE | ❌ Ops offen (DS5) |
@@ -73,7 +73,7 @@ Token: 🟢 Doc · 🟡 Code · 🔴 Ops/DNS/Mensch
 | **DS0** | Dieser Plan + Haken `TODOS.md` | 🟢 | [x] 2026-12-06 |
 | **DS1** | Entscheidungen D1–D6 final (Kundennummer-Quelle, Host-Stamm-Config) | 🟢 | [x] 2026-12-06 |
 | **DS2** | Generator + Uniqueness: `{id}.ganz-soft.de` · Selftest offline | 🟡 | [x] 2026-12-06 |
-| **DS3** | Shop/API: leere Domain → Auto-Host · `website_intent=false` · Response mit Login-URL | 🟡 | [ ] |
+| **DS3** | Shop/API: leere Domain → Auto-Host · `website_intent=false` · Response mit Login-URL | 🟡 | [x] 2026-12-06 |
 | **DS4** | KDV-Gates/UI: Auto-Host erlauben · Provision ohne Kunden-FQDN | 🟡 | [ ] |
 | **DS5** | Ops-Spec DNS/TLS: Wildcard `*.ganz-soft.de` **oder** pro Host A+LE (GEX) | 🟢🔴 | [ ] |
 | **DS6** | GEX-Provision-Pfad: Instanz-Hülle + vHost/Cert für Auto-Subdomain (kein KAS-Pflicht) | 🟡🔴 | [ ] |
@@ -81,9 +81,9 @@ Token: 🟢 Doc · 🟡 Code · 🔴 Ops/DNS/Mensch
 | **DS8** | Smoke Dev: leerer Domainwunsch → Host lebt · `/login` · Kunde sieht URL | 🔴 | [ ] |
 
 **Chat-Prompt (nächste Mini-ID):**  
-`Nur Mini-ID DS3 laut docs/KUNDE-SUBDOMAIN-REST-PLAN.md. Shop/API: leere Domain → Auto-Host · website_intent=false · Response mit Login-URL. Kein DNS live.`
+`Nur Mini-ID DS4 laut docs/KUNDE-SUBDOMAIN-REST-PLAN.md. KDV-Gates/UI: Auto-Host erlauben · Provision ohne Kunden-FQDN. Kein DNS live.`
 
-**Empfohlene Reihenfolge:** DS0 ✅ → DS1 ✅ → DS2 ✅ → DS3/DS4 → DS5 → DS6 → DS7 → DS8.
+**Empfohlene Reihenfolge:** DS0 ✅ → DS1 ✅ → DS2 ✅ → DS3 ✅ → DS4 → DS5 → DS6 → DS7 → DS8.
 
 ---
 
@@ -109,5 +109,7 @@ Token: 🟢 Doc · 🟡 Code · 🔴 Ops/DNS/Mensch
 | `config/kunde-subdomain.local.example.php` | Host-Stamm + reserved_labels (DS1) |
 | `src/Kdv/KdvKundeSubdomain.php` | Generator + reserved/occupied Guard (DS2) |
 | `bin/kunde-subdomain-ds2-selftest.php` | Offline-Selftest DS2 |
-| `src/Kdv/KdvProvisionApi.php` | domain heute Pflicht → DS3 |
+| `src/Kdv/KdvProvisionApi.php` | leere Domain → Auto-Host + `login_url` (DS3 ✅) |
+| `bin/kunde-subdomain-ds3-selftest.php` | Offline-Selftest DS3 |
 | `shop/views/checkout.php` | UI-Hinweis leer lassen |
+| `shop/views/checkout-success.php` | Login-URL / CRM-Adresse anzeigen (DS3) |
