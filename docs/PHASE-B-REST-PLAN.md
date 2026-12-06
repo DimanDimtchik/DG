@@ -40,7 +40,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 | PB1 | Server da / Basis-OS | [x] 2026-11-11 | 🟢 |
 | PB2 | Stack + Deploy-Probe | [x] 2026-11-12 | 🔴🟢 |
 | PB3 | Cutover-Vorbereitung | [x] 2026-11-12 | 🟢 |
-| PB4 | Cutover + 48 h | [~] PB4a ✅ · PB4b Monitoring | 🔴 |
+| PB4 | Cutover + 48 h | [~] PB4a ✅ · PB4b ✅ · PB4c offen | 🔴 |
 | PB5 | Nachzug Docs/Haken | [ ] | 🟢 |
 
 ---
@@ -140,7 +140,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
 | PB4a | DB-Dump + `storage/` Sync Produktiv → GEX45 | 🔴 | [x] 2026-12-05 · **`ganz-om.de` ✅** · **`dg.ganz-om.de` ✅** · **`ganz-soft.de` ✅** · **`dg.ganz-soft.de` ✅** (Code-Kern-Hülle) · **`kontur-cosmetics.de` ✅** · **`office.iqstrom.com` bewusst nicht** (eigener Weg, kein PB4a) |
-| PB4b | DNS Cutover · 48 h Monitoring | 🔴 | [~] Cutover ✅ `ganz-om.de` / `dg.ganz-om.de` / `ganz-soft.de` / `dg.ganz-soft.de` / `kontur-cosmetics.de` → GEX + LE · **48 h Monitoring läuft** (Fenster 2026-12-05) · IQ Strom nicht in PB4b |
+| PB4b | DNS Cutover · 48 h Monitoring | 🔴 | [x] 2026-12-06 · Cutover ✅ `ganz-om.de` / `dg.ganz-om.de` / `ganz-soft.de` / `dg.ganz-soft.de` / `kontur-cosmetics.de` → GEX + LE · **48 h Monitoring grün** (nichts Auffälliges) · IQ Strom nicht in PB4b |
 | PB4c | All-Inkl read-only / Abschaltplan | 🔴 | [ ] |
 
 ### PB5 — Nachzug
@@ -160,7 +160,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 
 **Hinweis Ops:** Hetzner-Support für Finnland HEL1 nur **Englisch**.
 
-**PB3 ✅.** **PB4a ✅** 2026-12-05 (aktive CRM-Hosts auf GEX; **`office.iqstrom.com` bewusst ausgenommen**, eigener Weg). **PB4b** Cutover ✅ · **48 h Monitoring läuft**. **`www.*` bei All-Inkl = automatischer KAS-CNAME auf Account-Host, kein CRM-Ziel**. **Weiter:** Monitoring zu Ende · dann **PB4c** · kein Massen-DNS.
+**PB3 ✅.** **PB4a ✅** 2026-12-05 (aktive CRM-Hosts auf GEX; **`office.iqstrom.com` bewusst ausgenommen**, eigener Weg). **PB4b ✅** 2026-12-06 (Cutover + 48 h Monitoring grün, nichts Auffälliges). **`www.*` bei All-Inkl = automatischer KAS-CNAME auf Account-Host, kein CRM-Ziel**. **Weiter:** **PB4c** (All-Inkl read-only / Abschaltplan) · kein Massen-DNS.
 
 ---
 
