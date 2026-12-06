@@ -559,6 +559,7 @@ spl_autoload_register(static function (string $class): void {
         'KdvAccountApi' => '/src/Kdv/KdvAccountApi.php',
         'KdvShopPasswordReset' => '/src/Kdv/KdvShopPasswordReset.php',
         'KdvConfig' => '/src/Kdv/KdvConfig.php',
+        'KdvKundeSubdomain' => '/src/Kdv/KdvKundeSubdomain.php',
         'BackupService' => '/src/Backup/BackupService.php',
         'LoginThrottle' => '/src/Security/LoginThrottle.php',
         'SecurityHeaders' => '/src/Security/SecurityHeaders.php',

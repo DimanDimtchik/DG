@@ -31,7 +31,7 @@ Stand: **2026-12-06** · Shop-Ist: Domain optional im Checkout, API/Gates verlan
 |----------|--------|
 | Shop: Domain-Feld optional + Text „leer lassen“ | ✅ UI |
 | Shop → API mit leerer Domain | ❌ Provision-API verlangt `domain` (422) |
-| Auto-Hostname `{id}.ganz-soft.de` | ❌ fehlt (Generator = DS2) |
+| Auto-Hostname `{id}.ganz-soft.de` | ✅ DS2 `KdvKundeSubdomain` + Selftest |
 | Host-Stamm-Config (Beispiel) | ✅ DS1 `config/kunde-subdomain.local.example.php` |
 | DNS/TLS Wildcard oder Auto-A + LE | ❌ Ops offen (DS5) |
 | Shared-Core-Hülle ohne Fremdhoster-Domain-API | ❌ Bereitstellung-Pfad noch Hoster-gebunden (DS6) |
@@ -49,7 +49,7 @@ Stand: **2026-12-06** · Shop-Ist: Domain optional im Checkout, API/Gates verlan
 | **D3a** | Reihenfolge im Provision-Schritt: **INSERT** KDV-Zeile → **`domain = "{id}.{base}"` setzen** (UPDATE) → Unique/`reserved` prüfen · bei Konflikt **fail** (kein stilles Überschreiben) | `domain` ist NOT NULL + UNIQUE; ID erst nach INSERT bekannt |
 | **D4** | Konflikt (Host belegt / reserved Label): Provision **fail** + klare Meldung | Prüfbarkeit; kein Überschreiben fremder Instanz |
 | **D5** | Website-Intent (`firma.de`) und Kunden-Subdomain (`crm.firma.de`) bleiben **andere** Pfade | Shop `isWebsiteIntent` unverändert; leere Domain → Auto-Host + `website_intent=false` (DS3) |
-| **D6** | Host-Stamm **nur** aus Config/Ops — Default `ganz-soft.de` · Vorlage `config/kunde-subdomain.local.example.php` · Laufzeit später `KdvConfig`/`kunde-subdomain.local.php` (DS2) · **kein** Firmenname im Kern | AGENTS §5 „Kein Tenant im Kern“ |
+| **D6** | Host-Stamm **nur** aus Config/Ops — Default `ganz-soft.de` · Vorlage `config/kunde-subdomain.local.example.php` · Laufzeit `KdvKundeSubdomain` / `kunde-subdomain.local.php` (DS2 ✅) · **kein** Firmenname im Kern | AGENTS §5 „Kein Tenant im Kern“ |
 
 ### Host-Stamm-Config (DS1)
 
@@ -57,7 +57,7 @@ Stand: **2026-12-06** · Shop-Ist: Domain optional im Checkout, API/Gates verlan
 |-----------|------|-----|
 | `base_domain` | `ganz-soft.de` | `config/kunde-subdomain.local.example.php` (Sync-Exclude `*.local.php`) |
 | `reserved_labels` | benannte Ops-Labels (`www`, `dg`, `shop`, `kasse`, `license-server`, `mail`, `llm`, `search`, `agent`, …) | dieselbe Datei — Guard für DS2 |
-| Formel | `strtolower((string)$id) . '.' . base_domain` | Generator DS2 |
+| Formel | `strtolower((string)$id) . '.' . base_domain` | `KdvKundeSubdomain::hostnameForId` (DS2 ✅) |
 | Login-URL | `https://{id}.{base_domain}/login` | Response/Info DS3/DS7 |
 
 **Nicht:** Domainverkauf · Apex `ganz-soft.de` als Kunden-Host · Hardcode einzelner Kundenfirmen in `src/`.
@@ -72,7 +72,7 @@ Token: 🟢 Doc · 🟡 Code · 🔴 Ops/DNS/Mensch
 |----|--------|-------|--------|
 | **DS0** | Dieser Plan + Haken `TODOS.md` | 🟢 | [x] 2026-12-06 |
 | **DS1** | Entscheidungen D1–D6 final (Kundennummer-Quelle, Host-Stamm-Config) | 🟢 | [x] 2026-12-06 |
-| **DS2** | Generator + Uniqueness: `{id}.ganz-soft.de` · Selftest offline | 🟡 | [ ] |
+| **DS2** | Generator + Uniqueness: `{id}.ganz-soft.de` · Selftest offline | 🟡 | [x] 2026-12-06 |
 | **DS3** | Shop/API: leere Domain → Auto-Host · `website_intent=false` · Response mit Login-URL | 🟡 | [ ] |
 | **DS4** | KDV-Gates/UI: Auto-Host erlauben · Provision ohne Kunden-FQDN | 🟡 | [ ] |
 | **DS5** | Ops-Spec DNS/TLS: Wildcard `*.ganz-soft.de` **oder** pro Host A+LE (GEX) | 🟢🔴 | [ ] |
@@ -81,9 +81,9 @@ Token: 🟢 Doc · 🟡 Code · 🔴 Ops/DNS/Mensch
 | **DS8** | Smoke Dev: leerer Domainwunsch → Host lebt · `/login` · Kunde sieht URL | 🔴 | [ ] |
 
 **Chat-Prompt (nächste Mini-ID):**  
-`Nur Mini-ID DS2 laut docs/KUNDE-SUBDOMAIN-REST-PLAN.md. Nur Generator + Uniqueness-Selftest offline. Kein DNS live. Kein Shop/API.`
+`Nur Mini-ID DS3 laut docs/KUNDE-SUBDOMAIN-REST-PLAN.md. Shop/API: leere Domain → Auto-Host · website_intent=false · Response mit Login-URL. Kein DNS live.`
 
-**Empfohlene Reihenfolge:** DS0 ✅ → DS1 ✅ → DS2 → DS3/DS4 → DS5 → DS6 → DS7 → DS8.
+**Empfohlene Reihenfolge:** DS0 ✅ → DS1 ✅ → DS2 ✅ → DS3/DS4 → DS5 → DS6 → DS7 → DS8.
 
 ---
 
@@ -107,5 +107,7 @@ Token: 🟢 Doc · 🟡 Code · 🔴 Ops/DNS/Mensch
 | [`MULTI-FIRMA-KONZEPT.md`](MULTI-FIRMA-KONZEPT.md) § Provision | Gates / Domain |
 | [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md) | benannte `*.ganz-soft.de`-Hosts (Reserveliste) |
 | `config/kunde-subdomain.local.example.php` | Host-Stamm + reserved_labels (DS1) |
+| `src/Kdv/KdvKundeSubdomain.php` | Generator + reserved/occupied Guard (DS2) |
+| `bin/kunde-subdomain-ds2-selftest.php` | Offline-Selftest DS2 |
 | `src/Kdv/KdvProvisionApi.php` | domain heute Pflicht → DS3 |
 | `shop/views/checkout.php` | UI-Hinweis leer lassen |
