@@ -43,7 +43,7 @@ Beispiel: mit `web_search_enabled` und Offline-Lücke/Freshness liefert Super-Ki
 - Preferierte Domains: `gesetze-im-internet.de`, `rechtsprechung-im-internet.de`, `bundesfinanzministerium.de`, `bmas.de`, `destatis.de`, `zoll.de`, `elster.de`, `datev.de` (Hilfe), eigene CRM-Hilfe — Blog/SEO-Seiten nur nachrangig oder gar nicht.
 - Endnutzer: keine Plan-Codes (`KW2` …).
 
-**Fremdsoftware:** weiter **legal · kostenlos · ohne Anmeldung · ohne Cloud-Search-Key** — Brave/Tavily verworfen (SKB0 / Weg A).
+**Fremdsoftware (global):** **legal · kostenlos · ohne Anmeldung · ohne Cloud-API-Key/Limits** · self-host — Brave/Tavily verworfen (SKB0 / Weg A · [`AGENTS.md`](../AGENTS.md) §5).
 
 ---
 

@@ -10,7 +10,7 @@ Stand: **2026-11-12** (Nachtrag) · Erstfassung 2026-11-11
 
 ## 0. Hinweis zum Stopp 2026-11-11
 
-„Jetzt nein“ in der Erstfassung war **kein Produkt-Nein**. Vom Tablet war **SSH/Secret** blockiert → Install auf GEX war nicht möglich. Cline + Brave (Anmeldung/Limits) sind verworfen. Kriterien für den Stack: **kostenlos · legal · ohne Anmeldung · ohne Limits**.
+„Jetzt nein“ in der Erstfassung war **kein Produkt-Nein**. Vom Tablet war **SSH/Secret** blockiert → Install auf GEX war nicht möglich. Cline + Brave (Anmeldung/Limits) sind verworfen. Kriterien **global** (nicht nur KI): **kostenlos · legal · ohne Anmeldung · ohne Cloud-API-Key/Limits · bevorzugt self-host** — siehe [`AGENTS.md`](../AGENTS.md) §5. Cloud-ESP (Brevo/…) ebenfalls verworfen ([`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md)).
 
 ---
 

@@ -5,7 +5,7 @@
 > Server: Ollama nur localhost am GEX · vom PC per SSH-Tunnel → `http://127.0.0.1:11434/v1` (SKB1d) · **Soll-Modell `qwen3-coder:30b-a3b-q4_K_M`** (Fallback Chat: `llama3.1:8b`).  
 > **Eine Chat-Session = eine Mini-ID** (KA1 = KA1a–d · KA2 = KA2a–d).
 
-**Fremdsoftware (verbindlich):** nur **legal · kostenlos · ohne Anmeldung · ohne Cloud-API-Key/Limits**. Verworfen: Brave Search, Tavily und vergleichbare Key-/Abo-Dienste (siehe auch [`SUPERKICHEL-SKB0-ENTSCHEIDUNG.md`](SUPERKICHEL-SKB0-ENTSCHEIDUNG.md)).
+**Fremdsoftware (verbindlich, global):** nur **legal · kostenlos · ohne Anmeldung · ohne Cloud-API-Key/Limits** · bevorzugt self-host. Verworfen u. a.: Brave Search, Tavily, Cloud-ESP (Brevo/Postmark/…) und vergleichbare Key-/Abo-Dienste — siehe [`AGENTS.md`](../AGENTS.md) §5 · [`SUPERKICHEL-SKB0-ENTSCHEIDUNG.md`](SUPERKICHEL-SKB0-ENTSCHEIDUNG.md) · Mail: [`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md).
 
 ---
 
