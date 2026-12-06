@@ -172,8 +172,8 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 | [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md) | **PB3a** Domains/TTL/Dump/Rollback |
 | [`PB4C-ABSCHALTPLAN.md`](PB4C-ABSCHALTPLAN.md) | **PB4c** All-Inkl retire / 503 / Sync-ABORT |
 | [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) | **PB3b** Storage Box + restic-Skizze |
-| [`PB3C-SMTP-MAIL-PLAN.md`](PB3C-SMTP-MAIL-PLAN.md) | **PB3c** Phase 1: MX All-Inkl · SMTP extern |
-| [`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md) | Mail Phase 2+ (MG0–MG5): Relay zuerst, MX später |
+| [`PB3C-SMTP-MAIL-PLAN.md`](PB3C-SMTP-MAIL-PLAN.md) | **PB3c** Phase 1: MX All-Inkl · SMTP/IMAP All-Inkl |
+| [`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md) | Mail Phase 2+ (MG0–MG5): self-host Mailcow · kein Cloud-ESP · MX später |
 | [`DEPLOY-PIPELINE-PREP.md`](DEPLOY-PIPELINE-PREP.md) | rsync/SSH Prep |
 | [`HETZNER-AVV-TOM-CHECKLISTE.md`](HETZNER-AVV-TOM-CHECKLISTE.md) | AVV ✅ |
 | [`ELSTER-ERIC-TODO.md`](ELSTER-ERIC-TODO.md) | nach Cutover |

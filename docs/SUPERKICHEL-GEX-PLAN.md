@@ -16,7 +16,7 @@ Stand: **2026-11-12** · Server: **GEX45-1** · HEL1 · Ubuntu 26.04 LTS (PB1 �
 | **Kichel (CRM)** | Instanz-DB + PHP (`src/Kichel/…`) | Regeln, Beträge, Navigation, Protokoll — **GoBD-/Fachlogik bleibt PHP** |
 | **Ollama** | GEX45, ideal nur `127.0.0.1:11434` | Nur Formulierung (`KichelOllamaClient::phrase`) |
 | **Dev-Oberfläche** | **`ganz-om.de`**, eingeloggt · Seite `/app?page=superkihel` | Skizze: [`SUPERKICHEL-PRODUKT-SKIZZE.md`](SUPERKICHEL-PRODUKT-SKIZZE.md) (SKC0a) |
-| **Ops-Hilfen** | nach Freigabe je Mini-ID, oft Docker | SearXNG, Playwright, OpenHands, Comfy — Kriterien: kostenlos/legal/ohne Anmeldung/ohne Limits · Forgejo **nein** |
+| **Ops-Hilfen** | nach Freigabe je Mini-ID, oft Docker | SearXNG, Playwright, OpenHands, Comfy — Fremdsoftware **global**: kostenlos/legal/ohne Anmeldung/ohne Cloud-Key · Forgejo **nein** · Cloud-ESP **nein** |
 
 **Kein Tenant im Produktcode:** keine Kundenfirma als Default; Firmendaten nur aus Instanz-Settings/DB. Hosts nur in Ops-Docs.
 
