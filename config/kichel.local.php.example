@@ -37,4 +37,9 @@ return [
     'web_search_prefer_only' => true, // nur Preferierte Hosts (Plan §1); Blog/SEO raus
     // 'web_search_domain_whitelist' => ['bmas.de', 'bundesfinanzministerium.de'], // optional eng
     'web_search_domain_blacklist' => [], // z. B. ['beispiel-steuerblog.example']
+    // KW6 — HTML→Text für Top-1–2 Whitelist-URLs (opt-in; Soft-Fail → Snippet)
+    'web_fetch_enabled' => false,
+    'web_fetch_max_urls' => 2, // 0–2
+    'web_fetch_max_chars' => 4000,
+    // 'web_fetch_timeout_seconds' => 8, // optional; sonst web_search_timeout_seconds
 ];

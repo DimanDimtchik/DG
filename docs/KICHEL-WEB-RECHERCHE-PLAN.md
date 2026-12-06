@@ -4,8 +4,8 @@
 > Basis: [`KICHEL-RAG-TRAINING-PLAN.md`](KICHEL-RAG-TRAINING-PLAN.md) (KR/KL ✅) · MiLoG/SGB: [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md) · Stack: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) · Desktop-Suche: [`KI-AGENT-WEG-A-PLAN.md`](KI-AGENT-WEG-A-PLAN.md) (KA2)  
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md)
 
-Stand: **2026-12-05** · Dev: **`ganz-om.de`** · Branch-Empfehlung: `DG/kichel-web-…`  
-**KW0–KW5 ✅** Web-RAG stabil (Abnahme §6). Optional geparkt: **KW6–KW8**.
+Stand: **2026-12-06** · Dev: **`ganz-om.de`** · Branch-Empfehlung: `DG/kichel-web-…`  
+**KW0–KW6 ✅** (Web-RAG + Whitelist-Fetch). Optional geparkt: **KW7–KW8**.
 
 ---
 
@@ -60,7 +60,7 @@ Beispiel: mit `web_search_enabled` und Offline-Lücke/Freshness liefert Super-Ki
 **Chat-Prompt:**
 
 ```text
-Nur Mini-ID KW6 laut docs/KICHEL-WEB-RECHERCHE-PLAN.md (nur nach Freigabe).
+Nur Mini-ID KW7 laut docs/KICHEL-WEB-RECHERCHE-PLAN.md (nur nach Freigabe).
 Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily.
 ```
 
@@ -86,12 +86,12 @@ Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily.
 | **KW4a** | Frage mit Offline-Treffer → Web **nicht** nötig / nicht störend | 🔴 | [x] 2026-12-05 · §4.11 |
 | **KW4b** | Frage ohne Offline-Treffer (z. B. aktuelles BMF-/BMAS-Thema) → Quellen mit URL | 🔴 | [x] 2026-12-05 · §4.12 |
 | **KW5** | Docs/Haken · Abnahme „Web-RAG stabil“ | 🟢 | [x] 2026-12-05 · §4.13 / §6 |
-| **KW6** | Optional: Whitelist-Fetch (HTML→Text) für Top-1–2 URLs | 🟡 | [ ] geparkt |
+| **KW6** | Optional: Whitelist-Fetch (HTML→Text) für Top-1–2 URLs | 🟡 | [x] 2026-12-06 · §4.14 |
 | **KW7** | Optional: OpenHands + SearXNG-MCP (wie KA2c) für Agent-Recherche | 🟡 | [ ] geparkt |
 | **KW8** | Optional: Intent-Flag `needs_web` via KI1 — nur nach KW5 | 🟡 | [ ] geparkt |
 
-**Empfohlene Reihenfolge:** KW0 ✅ → KW1a–c → KW2a–b → KW3a–c → KW4a–b → KW5.  
-Dann erst KW6/7/8.
+**Empfohlene Reihenfolge:** KW0 ✅ → KW1a–c → KW2a–b → KW3a–c → KW4a–b → KW5 → KW6.  
+Dann erst KW7/8.
 
 ---
 
@@ -338,6 +338,20 @@ Quellen-Muster: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) § SKC1 · 
 | **Verbote** | kein Brave/Tavily/SerpAPI · keine Tenant-Hosts in `KichelWebSearch*` / Example |
 | **Nicht** | Whitelist-HTML-Fetch (KW6) · OpenHands-MCP (KW7) · Intent-LLM `needs_web` (KW8) |
 
+### 4.14 KW6 — Whitelist-Fetch HTML→Text (2026-12-06) ✅
+
+**Scope:** Top-1–2 Prefer-/Whitelist-URLs nach SearXNG-Snippet optional als HTML→Fließtext anreichern · Soft-Fail · Default aus · **kein** Scraping aller Treffer · **kein** Playwright · **kein** KW7/KW8.
+
+| Baustein | Stand |
+|----------|--------|
+| **Klasse** | `KichelWebFetch` — `htmlToText` · `fetchHtml` · `enrichFacts` |
+| **Config** | `web_fetch_enabled` (Default **false**) · `web_fetch_max_urls` (0–2, Default 2) · `web_fetch_max_chars` (Default 4000) · optional `web_fetch_timeout_seconds` |
+| **Whitelist** | nur Hosts laut `KichelWebSearchBudget::allowsHost` (Prefer-only / Whitelist / Blacklist) |
+| **Verdrahtung** | `KichelWebSearchMerge::applyToPack` ruft `enrichFacts` nach Snippet-Suche; Meta `fetch_enabled` / `fetch_max_urls` / `fetch_enriched` |
+| **Body** | HTML-Text ersetzt Snippet; bei Fetch-Fehler bleibt Snippet; `numbers.body_source=1` + `fetched_chars` |
+| **Selftest** | `php bin/kichel-web-fetch-selftest.php` · Fixtures `web-fetch-bmas-mindestlohn.html` / `web-fetch-blog-noise.html` |
+| **Nicht** | Volltext aller Treffer · Blog/SEO · OpenHands-MCP (KW7) · Intent-LLM (KW8) |
+
 ---
 
 ## 5. KW3 — Trigger (Fach)
@@ -373,7 +387,7 @@ Web-Suche **nicht** für:
 |-------|--------|
 | Qwen „Internet-Plugin“ / Fine-Tune aufs Web | Haftungs- und Halluzinationsrisiko; widerspricht phrase-Vertrag |
 | Brave / Tavily / SerpAPI | Keys, Limits, SKB0 |
-| Volltext-Scraping aller Treffer | Rechts/ToS; erst KW6 Whitelist |
+| Volltext-Scraping aller Treffer | Rechts/ToS; nur Top-1–2 Whitelist (KW6 ✅), nie alle Treffer |
 | Tarifvertrag-Volltexte | wie MS-Plan |
 | OpenHands als Ersatz für Kichel-Chat | anderes Produkt (Code); KW7 nur Zusatz |
 
@@ -381,12 +395,13 @@ Web-Suche **nicht** für:
 
 ## 8. Sofort nutzbar / parallel
 
-**KW0–KW5 ✅** (Web-RAG stabil). Parallel / optional:
+**KW0–KW6 ✅** (Web-RAG + Whitelist-Fetch). Parallel / optional:
 
 1. **Desktop:** Tunnel SearXNG + Cline MCP (`searxng_web_search`) — KA2 ✅ (unabhängig vom CRM-Pfad)  
 2. **Offline-Korpus pflegen:** GII-Updater / MiLoV-Slug bei neuer Verordnung (MS)  
 3. **CRM-Web:** Instanz-`kichel.local.php` mit Proxy-URL + `web_search_enabled` (Dev `ganz-om.de` an); ohne Config → Offline wie früher  
-4. **Optional nach Freigabe:** KW6 Whitelist-Fetch · KW7 OpenHands-MCP · KW8 Intent-Flag  
+4. **KW6 opt-in:** `web_fetch_enabled=true` (+ max_urls/max_chars) — HTML→Text Top-1–2 Whitelist  
+5. **Optional nach Freigabe:** KW7 OpenHands-MCP · KW8 Intent-Flag  
 
 
 ---
@@ -408,3 +423,4 @@ Web-Suche **nicht** für:
 | 2026-12-05 | **KW4b ✅** Dev-Smoke BMF/BMAS/Freshness → TYPE_WEB + URL-Quellen; weiter KW5 |
 | 2026-12-05 | Docs-Sync: §0/§8 an Git-Stand KW3a–c + KW4a–b (Pipeline verdrahtet; KW5 Abnahme offen) |
 | 2026-12-05 | **KW5 ✅** Abnahme §6 · Runner `kichel-kw5-web-rag-abnahme-selftest` · KW4a/b Live-Nachweis · TODOS; KW6–8 geparkt |
+| 2026-12-06 | **KW6 ✅** Whitelist-Fetch `KichelWebFetch` HTML→Text Top-1–2 · Merge-Verdrahtung · Selftest; KW7–8 geparkt |

@@ -4,6 +4,7 @@ declare(strict_types=1);
 /**
  * KW3b — Web-Fakten hinter Statute/CRM mergen (Ranking + Quellen).
  * KW3c — Domain-Filter + Slot-Reserve aus {@see KichelWebSearchBudget}.
+ * KW6 — optional HTML→Text für Top-1–2 Whitelist-URLs ({@see KichelWebFetch}).
  *
  * Offline zuerst; Web danach nach domain_score. Budget reserviert Platz für Web.
  */
@@ -149,9 +150,22 @@ final class KichelWebSearchMerge
             return $pack;
         }
 
+        // KW6 — Whitelist-HTML→Text (opt-in; Soft-Fail behält Snippet)
+        $webFacts = KichelWebFetch::enrichFacts($webFacts);
+
         $pack['web_search']['fetched'] = count($webFacts);
         $pack['web_search']['prefer_only'] = KichelWebSearchBudget::preferOnly();
         $pack['web_search']['max_facts'] = KichelWebSearchBudget::maxFacts();
+        $pack['web_search']['fetch_enabled'] = KichelWebFetch::isEnabled();
+        $pack['web_search']['fetch_max_urls'] = KichelWebFetch::maxUrls();
+        $htmlBodies = 0;
+        foreach ($webFacts as $wf) {
+            $nums = is_array($wf['numbers'] ?? null) ? $wf['numbers'] : [];
+            if ((int) ($nums['body_source'] ?? 0) === 1) {
+                $htmlBodies++;
+            }
+        }
+        $pack['web_search']['fetch_enriched'] = $htmlBodies;
         if ($webFacts === []) {
             return $pack;
         }
