@@ -40,7 +40,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 | PB1 | Server da / Basis-OS | [x] 2026-11-11 | 🟢 |
 | PB2 | Stack + Deploy-Probe | [x] 2026-11-12 | 🔴🟢 |
 | PB3 | Cutover-Vorbereitung | [x] 2026-11-12 | 🟢 |
-| PB4 | Cutover + 48 h | [~] PB4a ✅ · PB4b ✅ · PB4c offen | 🔴 |
+| PB4 | Cutover + 48 h | [x] PB4a ✅ · PB4b ✅ · PB4c ✅ 2026-12-06 | 🔴 |
 | PB5 | Nachzug Docs/Haken | [ ] | 🟢 |
 
 ---
@@ -141,7 +141,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 |----|---------|-------|--------|
 | PB4a | DB-Dump + `storage/` Sync Produktiv → GEX45 | 🔴 | [x] 2026-12-05 · **`ganz-om.de` ✅** · **`dg.ganz-om.de` ✅** · **`ganz-soft.de` ✅** · **`dg.ganz-soft.de` ✅** (Code-Kern-Hülle) · **`kontur-cosmetics.de` ✅** · **`office.iqstrom.com` bewusst nicht** (eigener Weg, kein PB4a) |
 | PB4b | DNS Cutover · 48 h Monitoring | 🔴 | [x] 2026-12-06 · Cutover ✅ `ganz-om.de` / `dg.ganz-om.de` / `ganz-soft.de` / `dg.ganz-soft.de` / `kontur-cosmetics.de` → GEX + LE · **48 h Monitoring grün** (nichts Auffälliges) · IQ Strom nicht in PB4b |
-| PB4c | All-Inkl read-only / Abschaltplan | 🔴 | [ ] |
+| PB4c | All-Inkl read-only / Abschaltplan | 🔴 | [x] 2026-12-06 · Marker + `.htaccess` 503 + Cron off + Sync-ABORT · DBs/Docroots belassen · IQ nicht · Plan [`PB4C-ABSCHALTPLAN.md`](PB4C-ABSCHALTPLAN.md) |
 
 ### PB5 — Nachzug
 
@@ -160,7 +160,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 
 **Hinweis Ops:** Hetzner-Support für Finnland HEL1 nur **Englisch**.
 
-**PB3 ✅.** **PB4a ✅** 2026-12-05 (aktive CRM-Hosts auf GEX; **`office.iqstrom.com` bewusst ausgenommen**, eigener Weg). **PB4b ✅** 2026-12-06 (Cutover + 48 h Monitoring grün, nichts Auffälliges). **`www.*` bei All-Inkl = automatischer KAS-CNAME auf Account-Host, kein CRM-Ziel**. **Weiter:** **PB4c** (All-Inkl read-only / Abschaltplan) · kein Massen-DNS.
+**PB3 ✅.** **PB4a–c ✅** 2026-12-06 (aktive CRM-Hosts auf GEX; All-Inkl Orphans 503/retired; **`office.iqstrom.com` bewusst ausgenommen**, eigener Weg). **`www.*` bei All-Inkl = automatischer KAS-CNAME auf Account-Host, kein CRM-Ziel**. **Weiter:** **PB5** · kein Massen-DNS.
 
 ---
 
@@ -170,6 +170,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 |-------|--------|
 | [`SERVER-MIGRATION.md`](SERVER-MIGRATION.md) | Hardware GEX45-1 · Bestellung B20261107-3544202 |
 | [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md) | **PB3a** Domains/TTL/Dump/Rollback |
+| [`PB4C-ABSCHALTPLAN.md`](PB4C-ABSCHALTPLAN.md) | **PB4c** All-Inkl retire / 503 / Sync-ABORT |
 | [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) | **PB3b** Storage Box + restic-Skizze |
 | [`PB3C-SMTP-MAIL-PLAN.md`](PB3C-SMTP-MAIL-PLAN.md) | **PB3c** Phase 1: MX All-Inkl · SMTP extern |
 | [`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md) | Mail Phase 2+ (MG0–MG5): Relay zuerst, MX später |

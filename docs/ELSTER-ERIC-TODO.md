@@ -35,7 +35,7 @@
 - [ ] Cronjobs (`cron.php`, Mitarbeiter-Purge) auf neuem Server
 - [ ] SMTP/Versand testen
 - [x] DNS Cutover + 48 h Monitoring — **PB4b ✅** 2026-12-06 (aktive CRM-Hosts; IQ Strom eigener Weg)
-- [ ] Kasserver-Instanz read-only / abschalten — PB4c
+- [x] Kasserver-Instanz read-only / abschalten — **PB4c ✅** 2026-12-06 · [`PB4C-ABSCHALTPLAN.md`](PB4C-ABSCHALTPLAN.md)
 
 ### Konfiguration
 

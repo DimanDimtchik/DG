@@ -8,7 +8,19 @@
 # GEX45 Shared Core: this script is OBSOLETE — deploy once to
 #   /var/www/dg-crm/shared/ via bin/deploy-shared-core.sh; instances are
 #   shells only (no N× rsync from a master tree). See docs/SHARED-CORE-REST-PLAN.md.
+#
+# PB4c (2026-12-06): All-Inkl CRM Cutover-Hosts retired (live on GEX).
+# Full-Tree sync must not refresh orphan trees. See docs/PB4C-ABSCHALTPLAN.md.
 set -euo pipefail
+
+if [ "${DG_PB4C_FORCE_ALLINKL_SYNC:-}" != "1" ]; then
+  echo "ABORT PB4c: All-Inkl CRM Full-Tree sync retired 2026-12-06."
+  echo "Live = GEX45 Shared Core. Use bin/*-shared-core.sh (SC4b)."
+  echo "Plan: docs/PB4C-ABSCHALTPLAN.md"
+  echo "Emergency only: DG_PB4C_FORCE_ALLINKL_SYNC=1 (orphan trees, not live)."
+  exit 1
+fi
+
 ROOT=/www/htdocs/w0217246
 MASTER="$ROOT/dg.ganz-soft.de"
 

@@ -83,7 +83,7 @@ Code: weiter Deploy/Sync vom Kern — Cutover kopiert **Daten**, nicht den Git-A
 | Nur TLS/nginx falsch | DNS lassen wenn A schon GEX und HTTP-App ok; Cert/vHost reparieren |
 | Mail betroffen | MX/TXT prüfen — Web-A allein zurückdrehen reicht oft |
 
-All-Inkl **nicht** löschen/read-only setzen, bevor PB4c und 48 h grün — **48 h Monitoring ✅** 2026-12-06 → **PB4c** freigegeben (Ausführung nur mit Auftrag).
+All-Inkl **nicht** löschen, bevor PB4c und 48 h grün — **48 h Monitoring ✅** · **PB4c ✅** 2026-12-06 ([`PB4C-ABSCHALTPLAN.md`](PB4C-ABSCHALTPLAN.md): 503/Marker/Cron-off/Sync-ABORT, DBs belassen).
 
 Rollback-Notiz festhalten: Host, Uhrzeit UTC/Berlin, wer, alter/neuer A, Symptom.
 

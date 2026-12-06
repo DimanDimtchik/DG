@@ -122,7 +122,7 @@ Produkt: [Hetzner GEX45](https://www.hetzner.com/dedicated-rootserver/gex45/) ·
 | **3 — Daten** | DB-Dump, `storage/` rsync, Cron, Mail | Cutover-Fenster |
 | **4 — ERiC** | Hersteller-ID, ERiC, Test-Zertifikat | Nach stabilem CRM |
 | **5 — Produktion ELSTER** | Echtes Zertifikat, Modus `eric` | Nach Tests |
-| **6 — Kasserver** | Alt read-only, dann abschalten | Wenn neu stabil |
+| **6 — Kasserver** | Alt read-only, dann abschalten | **PB4c ✅** 2026-12-06 · [`PB4C-ABSCHALTPLAN.md`](PB4C-ABSCHALTPLAN.md) |
 
 Tokenarme Mini-IDs: [`PHASE-B-REST-PLAN.md`](./PHASE-B-REST-PLAN.md) · Details ERiC: [`ELSTER-ERIC-TODO.md`](./ELSTER-ERIC-TODO.md)
 
