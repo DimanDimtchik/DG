@@ -9,6 +9,7 @@ declare(strict_types=1);
  * KW3a: Trigger → {@see KichelWebSearchTrigger}.
  * KW3b: Merge → {@see KichelWebSearchMerge}.
  * KW3c: Budget → {@see KichelWebSearchBudget} (max N, Whitelist/Blacklist, Timeout).
+ * KW6: optional HTML→Text → {@see KichelWebFetch} (Top-1–2 Whitelist-URLs).
  *
  * CRM-URL (Dev): https://search.ganz-soft.de/<path-token> — Token nie in Git.
  */
