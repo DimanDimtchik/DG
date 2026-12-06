@@ -13,16 +13,17 @@ declare(strict_types=1);
  * Request body:
  * {
  *   "company_name": "Firma GmbH",
- *   "domain": "firma.de",
+ *   "domain": "firma.de",          // optional — leer → Auto-Host {id}.ganz-soft.de (DS3)
  *   "contact_name": "Max Mustermann",
  *   "contact_email": "max@firma.de",
  *   "contact_phone": "+49 123 456789",
  *   "tariff": "basic",           // basic|business|enterprise
  *   "billing_cycle": "monatlich", // monatlich|jaehrlich
- *   "monthly_price": 29.90
+ *   "monthly_price": 29.90,
+ *   "website_intent": false
  * }
  *
- * Response: { "success": true, "customer_id": 1, "install_url": "...", "steps": [...] }
+ * Response: { "success": true, "customer_id": 1, "domain": "...", "login_url": "...", ... }
  */
 final class KdvProvisionApi
 {
@@ -59,33 +60,28 @@ final class KdvProvisionApi
             self::error(400, 'Ungültiger JSON-Body.');
         }
 
-        $companyName  = trim((string) ($body['company_name'] ?? ''));
-        $domain       = trim((string) ($body['domain'] ?? ''));
-        $contactName  = trim((string) ($body['contact_name'] ?? ''));
-        $contactEmail = trim((string) ($body['contact_email'] ?? ''));
-        $contactPhone = trim((string) ($body['contact_phone'] ?? ''));
-        $tariff       = (string) ($body['tariff'] ?? 'basic');
-        $billingCycle = (string) ($body['billing_cycle'] ?? 'monatlich');
-        $monthlyPrice = (float) ($body['monthly_price'] ?? 0);
-        $orgId        = (int) ($body['org_id'] ?? 0);
-        $additionalFirm = !empty($body['additional_firm']);
-        $firmSlotStatus = (string) ($body['firm_slot_status'] ?? 'active');
-        $firmRelation = (string) ($body['firm_relation'] ?? 'standalone');
-        $businessProfile = trim((string) ($body['business_profile'] ?? ''));
-        $businessKind = $body['business_kind'] ?? [];
-        if (!is_array($businessKind)) {
-            $businessKind = [];
-        }
-        $businessKind = array_values(array_filter(array_map('strval', $businessKind)));
-        if ($businessProfile !== '' && $businessKind === []) {
-            $businessKind = WebsiteHomepageTemplates::businessKindsFromProfile($businessProfile);
+        try {
+            $prepared = self::prepareRequest($body);
+        } catch (InvalidArgumentException $e) {
+            self::error(422, $e->getMessage());
         }
 
-        if ($companyName === '') self::error(422, 'company_name ist erforderlich.');
-        if ($domain === '')     self::error(422, 'domain ist erforderlich.');
-        if ($contactEmail === '' || !filter_var($contactEmail, FILTER_VALIDATE_EMAIL)) {
-            self::error(422, 'Gültige contact_email ist erforderlich.');
-        }
+        $companyName = $prepared['company_name'];
+        $domainInput = $prepared['domain_input'];
+        $autoAssign = $prepared['auto_assign'];
+        $websiteIntent = $prepared['website_intent'];
+        $contactName = $prepared['contact_name'];
+        $contactEmail = $prepared['contact_email'];
+        $contactPhone = $prepared['contact_phone'];
+        $tariff = $prepared['tariff'];
+        $billingCycle = $prepared['billing_cycle'];
+        $monthlyPrice = $prepared['monthly_price'];
+        $orgId = $prepared['org_id'];
+        $additionalFirm = $prepared['additional_firm'];
+        $firmSlotStatus = $prepared['firm_slot_status'];
+        $firmRelation = $prepared['firm_relation'];
+        $businessProfile = $prepared['business_profile'];
+        $businessKind = $prepared['business_kind'];
 
         // MF2: Org aus bestehendem Kontakt ableiten, Preisregeln anwenden
         if ($orgId < 1 && KdvCustomerRepository::multiFirmaColumnsReady()) {
@@ -114,20 +110,24 @@ final class KdvProvisionApi
             $monthlyPrice = $priceQuote['monthly_net'];
         }
 
-        $provisionNotes = null;
-        if ($businessProfile !== '' || $businessKind !== []) {
-            $provisionNotes = json_encode([
-                'business_profile' => $businessProfile,
-                'business_kind' => $businessKind,
-                'website_intent' => !empty($body['website_intent']),
-            ], JSON_UNESCAPED_UNICODE);
-        }
+        $provisionNotes = self::encodeProvisionNotes(
+            $businessProfile,
+            $businessKind,
+            $websiteIntent,
+            $autoAssign
+        );
 
-        // 1. Create customer in KDV
+        $insertDomain = $autoAssign ? self::pendingDomainPlaceholder() : $domainInput;
+        $customerId = 0;
+        $domain = $domainInput;
+        $loginUrl = null;
+        $autoSubdomain = false;
+
+        // 1. Create customer in KDV (D3a: INSERT → ggf. domain UPDATE)
         try {
             $customerId = KdvCustomerRepository::save([
                 'company_name'  => $companyName,
-                'domain'        => $domain,
+                'domain'        => $insertDomain,
                 'contact_name'  => $contactName,
                 'contact_email' => $contactEmail,
                 'contact_phone' => $contactPhone,
@@ -141,8 +141,43 @@ final class KdvProvisionApi
                 'firm_relation' => $firmRelation,
                 'firm_slot_status' => $firmSlotStatus,
             ]);
+
+            if ($autoAssign) {
+                $assigned = self::applyAutoDomainAfterInsert($customerId);
+                $domain = $assigned['domain'];
+                $loginUrl = $assigned['login_url'];
+                $autoSubdomain = true;
+            } else {
+                $loginUrl = self::loginUrlForDomain($domain);
+            }
         } catch (Throwable $e) {
-            self::error(500, 'Kunde konnte nicht angelegt werden: ' . $e->getMessage());
+            if ($customerId > 0) {
+                try {
+                    KdvCustomerRepository::delete($customerId);
+                } catch (Throwable) {
+                    // ignore cleanup failure
+                }
+            }
+            $code = str_contains($e->getMessage(), 'vergeben') || str_contains($e->getMessage(), 'reserviert')
+                ? 409
+                : 500;
+            self::error($code, 'Kunde konnte nicht angelegt werden: ' . $e->getMessage());
+        }
+
+        // Auto-Subdomain: kein KAS/DNS in DS3 (Bereitstellung → DS6)
+        if ($autoSubdomain) {
+            echo json_encode([
+                'success'         => true,
+                'customer_id'     => $customerId,
+                'domain'          => $domain,
+                'login_url'       => $loginUrl,
+                'auto_subdomain'  => true,
+                'website_intent'  => false,
+                'install_url'     => null,
+                'message'         => 'CRM-Adresse wurde zugewiesen. Die technische Bereitstellung folgt.',
+                'steps'           => [],
+            ], JSON_UNESCAPED_UNICODE);
+            exit;
         }
 
         // 2. Read KAS credentials from settings
@@ -151,11 +186,15 @@ final class KdvProvisionApi
 
         if ($kasLogin === '' || $kasPass === '') {
             echo json_encode([
-                'success'     => true,
-                'customer_id' => $customerId,
-                'install_url' => null,
-                'message'     => 'Kunde angelegt, aber KAS-Zugangsdaten fehlen. Bereitstellung muss manuell über KDV erfolgen.',
-                'steps'       => [],
+                'success'         => true,
+                'customer_id'     => $customerId,
+                'domain'          => $domain,
+                'login_url'       => $loginUrl,
+                'auto_subdomain'  => false,
+                'website_intent'  => $websiteIntent,
+                'install_url'     => null,
+                'message'         => 'Kunde angelegt, aber KAS-Zugangsdaten fehlen. Bereitstellung muss manuell über KDV erfolgen.',
+                'steps'           => [],
             ], JSON_UNESCAPED_UNICODE);
             exit;
         }
@@ -177,12 +216,186 @@ final class KdvProvisionApi
         echo json_encode([
             'success'           => $result['success'],
             'customer_id'       => $customerId,
+            'domain'            => $domain,
+            'login_url'         => $loginUrl,
+            'auto_subdomain'    => false,
+            'website_intent'    => $websiteIntent,
             'install_url'       => $result['install_url'] ?? null,
             'mailbox_email'     => $result['mailbox_email'] ?? null,
             'mailbox_password'  => $result['mailbox_password'] ?? null,
             'steps'             => $result['steps'],
         ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
         exit;
+    }
+
+    /**
+     * Request-Normalisierung (offline testbar, DS3).
+     *
+     * @param array<string, mixed> $body
+     * @return array{
+     *   company_name: string,
+     *   domain_input: string,
+     *   auto_assign: bool,
+     *   website_intent: bool,
+     *   contact_name: string,
+     *   contact_email: string,
+     *   contact_phone: string,
+     *   tariff: string,
+     *   billing_cycle: string,
+     *   monthly_price: float,
+     *   org_id: int,
+     *   additional_firm: bool,
+     *   firm_slot_status: string,
+     *   firm_relation: string,
+     *   business_profile: string,
+     *   business_kind: list<string>
+     * }
+     */
+    public static function prepareRequest(array $body): array
+    {
+        $companyName = trim((string) ($body['company_name'] ?? ''));
+        $domainInput = strtolower(trim((string) ($body['domain'] ?? '')));
+        $contactName = trim((string) ($body['contact_name'] ?? ''));
+        $contactEmail = trim((string) ($body['contact_email'] ?? ''));
+        $contactPhone = trim((string) ($body['contact_phone'] ?? ''));
+        $tariff = (string) ($body['tariff'] ?? 'basic');
+        $billingCycle = (string) ($body['billing_cycle'] ?? 'monatlich');
+        $monthlyPrice = (float) ($body['monthly_price'] ?? 0);
+        $orgId = (int) ($body['org_id'] ?? 0);
+        $additionalFirm = !empty($body['additional_firm']);
+        $firmSlotStatus = (string) ($body['firm_slot_status'] ?? 'active');
+        $firmRelation = (string) ($body['firm_relation'] ?? 'standalone');
+        $businessProfile = trim((string) ($body['business_profile'] ?? ''));
+        $businessKind = $body['business_kind'] ?? [];
+        if (!is_array($businessKind)) {
+            $businessKind = [];
+        }
+        $businessKind = array_values(array_filter(array_map('strval', $businessKind)));
+        if ($businessProfile !== '' && $businessKind === [] && class_exists('WebsiteHomepageTemplates')) {
+            $businessKind = WebsiteHomepageTemplates::businessKindsFromProfile($businessProfile);
+        }
+
+        if ($companyName === '') {
+            throw new InvalidArgumentException('company_name ist erforderlich.');
+        }
+        if ($contactEmail === '' || !filter_var($contactEmail, FILTER_VALIDATE_EMAIL)) {
+            throw new InvalidArgumentException('Gültige contact_email ist erforderlich.');
+        }
+
+        $autoAssign = self::shouldAutoAssignDomain($domainInput);
+        $websiteIntent = self::resolveWebsiteIntent($domainInput, $body['website_intent'] ?? null);
+
+        return [
+            'company_name' => $companyName,
+            'domain_input' => $domainInput,
+            'auto_assign' => $autoAssign,
+            'website_intent' => $websiteIntent,
+            'contact_name' => $contactName,
+            'contact_email' => $contactEmail,
+            'contact_phone' => $contactPhone,
+            'tariff' => $tariff,
+            'billing_cycle' => $billingCycle,
+            'monthly_price' => $monthlyPrice,
+            'org_id' => $orgId,
+            'additional_firm' => $additionalFirm,
+            'firm_slot_status' => $firmSlotStatus,
+            'firm_relation' => $firmRelation,
+            'business_profile' => $businessProfile,
+            'business_kind' => $businessKind,
+        ];
+    }
+
+    public static function shouldAutoAssignDomain(string $domain): bool
+    {
+        return trim($domain) === '';
+    }
+
+    /**
+     * Leere Domain → immer false (D5/DS3); sonst Body-Flag.
+     */
+    public static function resolveWebsiteIntent(string $domain, mixed $bodyIntent): bool
+    {
+        if (self::shouldAutoAssignDomain($domain)) {
+            return false;
+        }
+
+        return !empty($bodyIntent);
+    }
+
+    /** Temporärer UNIQUE-Platzhalter bis ID bekannt (D3a). */
+    public static function pendingDomainPlaceholder(): string
+    {
+        return 'pending-' . bin2hex(random_bytes(8)) . '.invalid';
+    }
+
+    /**
+     * Offline: erwartete Auto-Domain-Payload nach bekannter KDV-ID.
+     *
+     * @return array{domain: string, login_url: string, auto_subdomain: true, website_intent: false}
+     */
+    public static function autoDomainPayload(int $customerId): array
+    {
+        return [
+            'domain' => KdvKundeSubdomain::hostnameForId($customerId),
+            'login_url' => KdvKundeSubdomain::loginUrlForId($customerId),
+            'auto_subdomain' => true,
+            'website_intent' => false,
+        ];
+    }
+
+    public static function loginUrlForDomain(string $domain): ?string
+    {
+        $host = KdvKundeSubdomain::normalizeHostname($domain);
+        if ($host === '') {
+            return null;
+        }
+
+        return 'https://' . $host . '/login';
+    }
+
+    /**
+     * D3a: reserved/unique prüfen → domain UPDATE.
+     *
+     * @return array{domain: string, login_url: string}
+     */
+    public static function applyAutoDomainAfterInsert(int $customerId): array
+    {
+        $eval = KdvKundeSubdomain::evaluateAssignment($customerId, []);
+        if (empty($eval['ok'])) {
+            throw new InvalidArgumentException((string) ($eval['error'] ?? 'Hostname nicht zuweisbar.'));
+        }
+        $hostname = (string) $eval['hostname'];
+        $other = KdvCustomerRepository::findByDomain($hostname);
+        if ($other !== null && (int) ($other['id'] ?? 0) !== $customerId) {
+            throw new InvalidArgumentException('Hostname bereits vergeben.');
+        }
+        KdvCustomerRepository::updateDomain($customerId, $hostname);
+
+        return [
+            'domain' => $hostname,
+            'login_url' => (string) $eval['login_url'],
+        ];
+    }
+
+    /**
+     * @param list<string> $businessKind
+     */
+    public static function encodeProvisionNotes(
+        string $businessProfile,
+        array $businessKind,
+        bool $websiteIntent,
+        bool $autoSubdomain
+    ): ?string {
+        if ($businessProfile === '' && $businessKind === [] && !$autoSubdomain && !$websiteIntent) {
+            return null;
+        }
+
+        return json_encode([
+            'business_profile' => $businessProfile,
+            'business_kind' => $businessKind,
+            'website_intent' => $websiteIntent,
+            'auto_subdomain' => $autoSubdomain,
+        ], JSON_UNESCAPED_UNICODE);
     }
 
     /**
