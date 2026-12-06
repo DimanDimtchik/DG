@@ -195,7 +195,7 @@ Lokal: UI `http://127.0.0.1:8080/` · JSON `http://127.0.0.1:8080/search?q=…&f
 **KA2c ✅:** Cline MCP `npx -y mcp-searxng` mit `SEARXNG_URL=http://127.0.0.1:8080` (kein Search-API-Key) — Plan § KA2c.  
 **KA2d ✅:** Suche → 5 Bulletpoints — Plan § KA2d.
 
-**CRM → SearXNG (KW1c ✅ · KW2–KW6 ✅):** HTTPS-Hostname **`search.ganz-soft.de`** (path-secret Proxy analog `llm…`, LE-Cert, Root 404). Token/Base-URL nur unter `/opt/searxng-proxy/` auf GEX — **nie** in Git/Chat. CRM-Keys in `kichel.local.php`: `web_search_enabled` · `web_search_url` · `web_search_timeout_seconds` (1–30) · `web_search_max_facts` · `web_search_prefer_only` · Whitelist/Blacklist · optional KW6 `web_fetch_enabled` / `web_fetch_max_urls` / `web_fetch_max_chars` — Example ohne Token: `http://127.0.0.1:8080`. PHP: Search/Trigger/Merge/Budget (`KichelWebSearch*`) + Fetch (`KichelWebFetch`). Dev `ganz-om.de`: `web_search_enabled=true` · Smoke Offline-stark **KW4a ✅** · BMF/BMAS-URL **KW4b ✅** · Abnahme **KW5 ✅** · Whitelist-Fetch **KW6 ✅** (`bin/kichel-web-fetch-selftest.php`). KW7–8 geparkt. Desktop-Tunnel oben bleibt der PC-/Cline-Zugang.
+**CRM → SearXNG (KW1c ✅ · KW2–KW6 ✅):** HTTPS-Hostname **`search.ganz-soft.de`** (path-secret Proxy analog `llm…`, LE-Cert, Root 404). Token/Base-URL nur unter `/opt/searxng-proxy/` auf GEX — **nie** in Git/Chat. CRM-Keys in `kichel.local.php`: `web_search_enabled` · `web_search_url` · `web_search_timeout_seconds` (1–30) · `web_search_max_facts` · `web_search_prefer_only` · Whitelist/Blacklist · optional KW6 `web_fetch_enabled` / `web_fetch_max_urls` / `web_fetch_max_chars` — Example ohne Token: `http://127.0.0.1:8080`. PHP: Search/Trigger/Merge/Budget (`KichelWebSearch*`) + Fetch (`KichelWebFetch`). Dev `ganz-om.de`: `web_search_enabled=true` · Smoke Offline-stark **KW4a ✅** · BMF/BMAS-URL **KW4b ✅** · Abnahme **KW5 ✅** · Whitelist-Fetch **KW6 ✅** (`bin/kichel-web-fetch-selftest.php`). Desktop-Tunnel oben bleibt der PC-/Cline-Zugang.
 
 ### OpenHands vom PC (SKP0 / SKB2d)
 
@@ -206,6 +206,8 @@ ssh -o IdentitiesOnly=yes -i $env:USERPROFILE\.ssh\id_ed25519_hetzner_agent -N -
 ```
 
 Primär ohne Tunnel: **`https://agent.ganz-soft.de/`** (Basic Auth) · CRM **`/superkihel`** → „Agent öffnen“ (**SKP1e**). Optional Tunnel wie oben → `http://127.0.0.1:3000`. LLM oft serverseitig; bei Tunnel-LLM: Base `http://127.0.0.1:11434/v1`, Modell **`openai/qwen3-coder:30b-a3b-q4_K_M`**. Plan: [`SUPERKICHEL-SKP-PLAN.md`](SUPERKICHEL-SKP-PLAN.md).
+
+**OpenHands → SearXNG-MCP (KW7 ✅):** Container `mcp-searxng-http` auf GEX · nur **`127.0.0.1:8811`** · `SEARXNG_URL=http://127.0.0.1:8080` · OpenHands `mcp_config` HTTP → `http://127.0.0.1:8811/mcp` · Prompt-Suffix `[DG-SEARXNG]`. Kein Brave/Tavily · kein öffentliches `:8811`. Smoke: `bash bin/kichel-kw7-openhands-searxng-mcp-smoke.sh` (nach Hetzner-SSH-Setup). Plan §4.15: [`KICHEL-WEB-RECHERCHE-PLAN.md`](KICHEL-WEB-RECHERCHE-PLAN.md). KW8 geparkt.
 
 ---
 

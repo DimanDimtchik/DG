@@ -5,7 +5,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md)
 
 Stand: **2026-12-06** · Dev: **`ganz-om.de`** · Branch-Empfehlung: `DG/kichel-web-…`  
-**KW0–KW6 ✅** (Web-RAG + Whitelist-Fetch). Optional geparkt: **KW7–KW8**.
+**KW0–KW7 ✅** (Web-RAG + Whitelist-Fetch + OpenHands SearXNG-MCP). Optional geparkt: **KW8**.
 
 ---
 
@@ -16,7 +16,7 @@ Stand: **2026-12-06** · Dev: **`ganz-om.de`** · Branch-Empfehlung: `DG/kichel-
 | **Qwen / Ollama** | Nur `phrase` aus gelieferten Fakten — **kein** Netz | unverändert: kein Modell-Internet; braucht PHP-Fakten |
 | **Kichel RAG** | CRM-Hilfe + GII + RII-Pilot + MiLoG/SGB offline | plus **Web-Fallback** bei Trigger (KW3) · Budget Prefer-Domains (KW3c) |
 | **SearXNG** | GEX `127.0.0.1:8080` · nur Desktop Cline (KA2) | + CRM-Proxy `search.ganz-soft.de` (KW1c) · Client/Trigger/Merge (KW2–KW3) · Dev-Smoke (KW4) |
-| **OpenHands** | Programmieren (`/superkihel` → Agent) | unverändert: kein Rechts-RAG; `native_tool_calling=false` für Qwen |
+| **OpenHands** | Programmieren (`/superkihel` → Agent) | **KW7 ✅** SearXNG-MCP `127.0.0.1:8811` (wie KA2c); kein Ersatz für Kichel-Chat |
 
 **Kernaussage:** Qwen braucht Internet nicht „im Modell“, sondern **PHP holt Treffer** (wie bei GII) und übergibt sie als `KichelRagFact`. **Pipeline KW3a–c ✅ · Dev-Smoke KW4a–b ✅ · Abnahme KW5 ✅.**
 
@@ -60,7 +60,7 @@ Beispiel: mit `web_search_enabled` und Offline-Lücke/Freshness liefert Super-Ki
 **Chat-Prompt:**
 
 ```text
-Nur Mini-ID KW7 laut docs/KICHEL-WEB-RECHERCHE-PLAN.md (nur nach Freigabe).
+Nur Mini-ID KW8 laut docs/KICHEL-WEB-RECHERCHE-PLAN.md (nur nach Freigabe).
 Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily.
 ```
 
@@ -87,11 +87,11 @@ Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily.
 | **KW4b** | Frage ohne Offline-Treffer (z. B. aktuelles BMF-/BMAS-Thema) → Quellen mit URL | 🔴 | [x] 2026-12-05 · §4.12 |
 | **KW5** | Docs/Haken · Abnahme „Web-RAG stabil“ | 🟢 | [x] 2026-12-05 · §4.13 / §6 |
 | **KW6** | Optional: Whitelist-Fetch (HTML→Text) für Top-1–2 URLs | 🟡 | [x] 2026-12-06 · §4.14 |
-| **KW7** | Optional: OpenHands + SearXNG-MCP (wie KA2c) für Agent-Recherche | 🟡 | [ ] geparkt |
+| **KW7** | Optional: OpenHands + SearXNG-MCP (wie KA2c) für Agent-Recherche | 🟡 | [x] 2026-12-06 · §4.15 |
 | **KW8** | Optional: Intent-Flag `needs_web` via KI1 — nur nach KW5 | 🟡 | [ ] geparkt |
 
-**Empfohlene Reihenfolge:** KW0 ✅ → KW1a–c → KW2a–b → KW3a–c → KW4a–b → KW5 → KW6.  
-Dann erst KW7/8.
+**Empfohlene Reihenfolge:** KW0 ✅ → KW1a–c → KW2a–b → KW3a–c → KW4a–b → KW5 → KW6 → KW7.  
+Dann erst KW8.
 
 ---
 
@@ -336,7 +336,7 @@ Quellen-Muster: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) § SKC1 · 
 | **Money** | Intent `calculate` / Pfad `money` → Web `eligible=false` (keine Snippet-Nachrechnung) |
 | **Guard** | `php bin/ui-form-spacing-selftest.php` grün |
 | **Verbote** | kein Brave/Tavily/SerpAPI · keine Tenant-Hosts in `KichelWebSearch*` / Example |
-| **Nicht** | Whitelist-HTML-Fetch (KW6) · OpenHands-MCP (KW7) · Intent-LLM `needs_web` (KW8) |
+| **Nicht** | Whitelist-HTML-Fetch (KW6, später ✅) · OpenHands-MCP (KW7, später ✅) · Intent-LLM `needs_web` (KW8) |
 
 ### 4.14 KW6 — Whitelist-Fetch HTML→Text (2026-12-06) ✅
 
@@ -351,6 +351,36 @@ Quellen-Muster: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) § SKC1 · 
 | **Body** | HTML-Text ersetzt Snippet; bei Fetch-Fehler bleibt Snippet; `numbers.body_source=1` + `fetched_chars` |
 | **Selftest** | `php bin/kichel-web-fetch-selftest.php` · Fixtures `web-fetch-bmas-mindestlohn.html` / `web-fetch-blog-noise.html` |
 | **Nicht** | Volltext aller Treffer · Blog/SEO · OpenHands-MCP (KW7) · Intent-LLM (KW8) |
+
+### 4.15 KW7 — OpenHands + SearXNG-MCP (2026-12-06) ✅
+
+**Scope:** Agent-Recherche in OpenHands über SearXNG-MCP (Spiegel **KA2c**/Cline) · GEX-Ops + Smoke · **kein** CRM-PHP · **kein** Ersatz für Kichel-Chat · **kein** Brave/Tavily · **kein** KW8.
+
+| Baustein | Stand |
+|----------|--------|
+| **MCP-Container** | `mcp-searxng-http` · Image `isokoliuk/mcp-searxng` · `--network host` · `restart unless-stopped` |
+| **Bind** | **`127.0.0.1:8811`** (UFW ohne 8811; öffentlich zu) · Upstream SearXNG **`127.0.0.1:8080`** |
+| **Env** | `SEARXNG_URL=http://127.0.0.1:8080` · `MCP_HTTP_HOST=127.0.0.1` · `MCP_HTTP_PORT=8811` · `MCP_HTTP_STATELESS=true` |
+| **OpenHands** | `~/.openhands/settings.json` → `agent_settings.mcp_config.mcpServers.searxng` = `{ "url": "http://127.0.0.1:8811/mcp", "transport": "http" }` |
+| **Prompt** | System-Suffix **`[DG-SEARXNG]`**: Web nur über MCP-Tools `searxng_web_search` / `web_url_read`; Browser nicht als Suchersatz |
+| **Tools** | `searxng_web_search` · `searxng_search_suggestions` · `searxng_instance_info` · `web_url_read` |
+| **Abgrenzung** | Desktop-Cline weiter Tunnel+`npx mcp-searxng` (KA2) · CRM-Web weiter PHP/`search.ganz-soft.de` (KW1–KW6) |
+| **Smoke** | `bash bin/kichel-kw7-openhands-searxng-mcp-smoke.sh` (nach `cloud-agent-hetzner-ssh-setup.sh`) |
+| **Nicht** | Path-Token-Proxy für 8811 · CRM-Retriever-Hook · Intent-LLM `needs_web` (KW8) · OpenHands als Rechts-Chat |
+
+#### Recreate (Ops, ohne Secrets)
+
+```bash
+docker rm -f mcp-searxng-http 2>/dev/null || true
+docker run -d --name mcp-searxng-http --restart unless-stopped --network host \
+  -e SEARXNG_URL=http://127.0.0.1:8080 \
+  -e MCP_HTTP_HOST=127.0.0.1 \
+  -e MCP_HTTP_PORT=8811 \
+  -e MCP_HTTP_STATELESS=true \
+  isokoliuk/mcp-searxng:latest
+```
+
+OpenHands-UI: neue Conversation nach MCP-Config-Änderung · Tool `searxng_web_search` sichtbar.
 
 ---
 
@@ -389,19 +419,20 @@ Web-Suche **nicht** für:
 | Brave / Tavily / SerpAPI | Keys, Limits, SKB0 |
 | Volltext-Scraping aller Treffer | Rechts/ToS; nur Top-1–2 Whitelist (KW6 ✅), nie alle Treffer |
 | Tarifvertrag-Volltexte | wie MS-Plan |
-| OpenHands als Ersatz für Kichel-Chat | anderes Produkt (Code); KW7 nur Zusatz |
+| OpenHands als Ersatz für Kichel-Chat | anderes Produkt (Code); KW7 ✅ nur Zusatz (SearXNG-MCP) |
 
 ---
 
 ## 8. Sofort nutzbar / parallel
 
-**KW0–KW6 ✅** (Web-RAG + Whitelist-Fetch). Parallel / optional:
+**KW0–KW7 ✅** (Web-RAG + Whitelist-Fetch + OpenHands SearXNG-MCP). Parallel / optional:
 
 1. **Desktop:** Tunnel SearXNG + Cline MCP (`searxng_web_search`) — KA2 ✅ (unabhängig vom CRM-Pfad)  
 2. **Offline-Korpus pflegen:** GII-Updater / MiLoV-Slug bei neuer Verordnung (MS)  
 3. **CRM-Web:** Instanz-`kichel.local.php` mit Proxy-URL + `web_search_enabled` (Dev `ganz-om.de` an); ohne Config → Offline wie früher  
 4. **KW6 opt-in:** `web_fetch_enabled=true` (+ max_urls/max_chars) — HTML→Text Top-1–2 Whitelist  
-5. **Optional nach Freigabe:** KW7 OpenHands-MCP · KW8 Intent-Flag  
+5. **OpenHands:** SearXNG-MCP lokal `127.0.0.1:8811` (KW7 ✅) — Smoke `bin/kichel-kw7-openhands-searxng-mcp-smoke.sh`  
+6. **Optional nach Freigabe:** KW8 Intent-Flag `needs_web`  
 
 
 ---
@@ -424,3 +455,4 @@ Web-Suche **nicht** für:
 | 2026-12-05 | Docs-Sync: §0/§8 an Git-Stand KW3a–c + KW4a–b (Pipeline verdrahtet; KW5 Abnahme offen) |
 | 2026-12-05 | **KW5 ✅** Abnahme §6 · Runner `kichel-kw5-web-rag-abnahme-selftest` · KW4a/b Live-Nachweis · TODOS; KW6–8 geparkt |
 | 2026-12-06 | **KW6 ✅** Whitelist-Fetch `KichelWebFetch` HTML→Text Top-1–2 · Merge-Verdrahtung · Selftest; KW7–8 geparkt |
+| 2026-12-06 | **KW7 ✅** OpenHands + `mcp-searxng-http` `:8811` · Settings MCP + `[DG-SEARXNG]` · Smoke `kichel-kw7-…`; KW8 geparkt |
