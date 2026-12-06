@@ -66,7 +66,7 @@ Pro Host **eigene** DB + `storage/` + `config/*.local.php` — nie fremde Instan
 | F | nginx vHost + LE | `server_name` = Produktiv-Host; **nicht** nur `crm-gex` lassen |
 | G | Smoke | `/login` · eine Beleg-PDF · Nummernkreis-Stichprobe |
 | H | DNS A drehen | erst wenn G–Smoke grün |
-| I | 48 h Monitoring | PB4b |
+| I | 48 h Monitoring | **PB4b ✅** 2026-12-06 (grün, nichts Auffälliges) |
 
 **Reihenfolge der Instanzen:** Dev (`ganz-om.de`) zuerst üben → Kern → Firmen/Kunden. IQ (`office.iqstrom.com`) = **eigene** Freigabe (echte Daten).
 
@@ -83,7 +83,7 @@ Code: weiter Deploy/Sync vom Kern — Cutover kopiert **Daten**, nicht den Git-A
 | Nur TLS/nginx falsch | DNS lassen wenn A schon GEX und HTTP-App ok; Cert/vHost reparieren |
 | Mail betroffen | MX/TXT prüfen — Web-A allein zurückdrehen reicht oft |
 
-All-Inkl **nicht** löschen/read-only setzen, bevor PB4c und 48 h grün (**PB4c** erst nach stabil).
+All-Inkl **nicht** löschen/read-only setzen, bevor PB4c und 48 h grün — **48 h Monitoring ✅** 2026-12-06 → **PB4c** freigegeben (Ausführung nur mit Auftrag).
 
 Rollback-Notiz festhalten: Host, Uhrzeit UTC/Berlin, wer, alter/neuer A, Symptom.
 

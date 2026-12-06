@@ -34,8 +34,8 @@
 - [ ] `storage/` migrieren (Belege, Medien, Mail-Archive)
 - [ ] Cronjobs (`cron.php`, Mitarbeiter-Purge) auf neuem Server
 - [ ] SMTP/Versand testen
-- [ ] DNS Cutover + 48 h Monitoring
-- [ ] Kasserver-Instanz read-only / abschalten
+- [x] DNS Cutover + 48 h Monitoring — **PB4b ✅** 2026-12-06 (aktive CRM-Hosts; IQ Strom eigener Weg)
+- [ ] Kasserver-Instanz read-only / abschalten — PB4c
 
 ### Konfiguration
 
