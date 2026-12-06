@@ -5,7 +5,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md)
 
 Stand: **2026-12-05** · Dev: **`ganz-om.de`** · Branch-Empfehlung: `DG/kichel-web-…`  
-**KW0 ✅** · **KW1a–c ✅** · **KW2a–b ✅** · **KW3a–c ✅** · **KW4a–b ✅** (Dev-Smoke Offline/Web). Nächste Freigabe: **KW5**.
+**KW0–KW5 ✅** Web-RAG stabil (Abnahme §6). Optional geparkt: **KW6–KW8**.
 
 ---
 
@@ -18,7 +18,7 @@ Stand: **2026-12-05** · Dev: **`ganz-om.de`** · Branch-Empfehlung: `DG/kichel-
 | **SearXNG** | GEX `127.0.0.1:8080` · nur Desktop Cline (KA2) | + CRM-Proxy `search.ganz-soft.de` (KW1c) · Client/Trigger/Merge (KW2–KW3) · Dev-Smoke (KW4) |
 | **OpenHands** | Programmieren (`/superkihel` → Agent) | unverändert: kein Rechts-RAG; `native_tool_calling=false` für Qwen |
 
-**Kernaussage:** Qwen braucht Internet nicht „im Modell“, sondern **PHP holt Treffer** (wie bei GII) und übergibt sie als `KichelRagFact`. **Anbindung an die Antwortpipeline: KW3a–c ✅ · Dev-Smoke KW4a–b ✅.** Offen: Abnahme **KW5**.
+**Kernaussage:** Qwen braucht Internet nicht „im Modell“, sondern **PHP holt Treffer** (wie bei GII) und übergibt sie als `KichelRagFact`. **Pipeline KW3a–c ✅ · Dev-Smoke KW4a–b ✅ · Abnahme KW5 ✅.**
 
 Beispiel: mit `web_search_enabled` und Offline-Lücke/Freshness liefert Super-Kichel/Widget Quellen mit URL (Prefer-Hosts); ohne Config oder ohne Trigger bleibt Offline-Verhalten.
 
@@ -60,7 +60,7 @@ Beispiel: mit `web_search_enabled` und Offline-Lücke/Freshness liefert Super-Ki
 **Chat-Prompt:**
 
 ```text
-Nur Mini-ID KW5 laut docs/KICHEL-WEB-RECHERCHE-PLAN.md.
+Nur Mini-ID KW6 laut docs/KICHEL-WEB-RECHERCHE-PLAN.md (nur nach Freigabe).
 Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily.
 ```
 
@@ -85,8 +85,8 @@ Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily.
 | **KW4** | Super-Kichel/Widget Smoke Dev (`ganz-om.de`) | 🔴 | [x] KW4a–b ✅ |
 | **KW4a** | Frage mit Offline-Treffer → Web **nicht** nötig / nicht störend | 🔴 | [x] 2026-12-05 · §4.11 |
 | **KW4b** | Frage ohne Offline-Treffer (z. B. aktuelles BMF-/BMAS-Thema) → Quellen mit URL | 🔴 | [x] 2026-12-05 · §4.12 |
-| **KW5** | Docs/Haken · Abnahme „Web-RAG stabil“ | 🟢 | [ ] |
-| **KW6** | Optional: Whitelist-Fetch (HTML→Text) für Top-1–2 URLs | 🟡 | [ ] geparkt bis KW5 |
+| **KW5** | Docs/Haken · Abnahme „Web-RAG stabil“ | 🟢 | [x] 2026-12-05 · §4.13 / §6 |
+| **KW6** | Optional: Whitelist-Fetch (HTML→Text) für Top-1–2 URLs | 🟡 | [ ] geparkt |
 | **KW7** | Optional: OpenHands + SearXNG-MCP (wie KA2c) für Agent-Recherche | 🟡 | [ ] geparkt |
 | **KW8** | Optional: Intent-Flag `needs_web` via KI1 — nur nach KW5 | 🟡 | [ ] geparkt |
 
@@ -322,6 +322,22 @@ Quellen-Muster: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) § SKC1 · 
 | **Hinweis** | Korpus kann weich mit-matchen; Freshness (§5.2) erzwingt Web trotzdem — Plan-Beispiel BMF/BMAS |
 | **Nicht** | Abnahme-Checkliste KW5 · HTML-Fetch (KW6) |
 
+### 4.13 KW5 — Abnahme „Web-RAG stabil“ (2026-12-05) ✅
+
+**Scope:** Checkliste §6 · Docs/Haken TODOS · Offline-Runner · Live-Nachweis = KW4a/KW4b Dev-Smoke · **kein** HTML-Fetch (KW6).
+
+| Baustein | Stand |
+|----------|--------|
+| **Offline-Runner** | `php bin/kichel-kw5-web-rag-abnahme-selftest.php` — Child-Selftests KW2a–KW3c + §6-Asserts + UI-Guard |
+| **GEX Shared** | Temp-`DG_INSTANCE_ROOT` mit `web_search_enabled=false` (+ DB-Locals der Dev-Instanz); Fixtures unter `tests/fixtures/kichel/` (`tests/` liegt nicht im Shared-rsync). Dev-`kichel.local` bleibt an für KW4. |
+| **Config aus** | Default/`kichel.local` aus → `needed=false` · `search`/`fetchJson` soft-fail · kein Live-GET |
+| **Offline-stark** | Trigger `offline_strong` · Live: KW4a Smoke `ganz-om.de` ✅ |
+| **Offline-Lücke / Freshness** | Live: KW4b Smoke → ≥1 Prefer-Host-URL in Quellen/Protokoll ✅ |
+| **Money** | Intent `calculate` / Pfad `money` → Web `eligible=false` (keine Snippet-Nachrechnung) |
+| **Guard** | `php bin/ui-form-spacing-selftest.php` grün |
+| **Verbote** | kein Brave/Tavily/SerpAPI · keine Tenant-Hosts in `KichelWebSearch*` / Example |
+| **Nicht** | Whitelist-HTML-Fetch (KW6) · OpenHands-MCP (KW7) · Intent-LLM `needs_web` (KW8) |
+
 ---
 
 ## 5. KW3 — Trigger (Fach)
@@ -340,14 +356,14 @@ Web-Suche **nicht** für:
 
 ---
 
-## 6. Abnahme KW5 („Web-RAG stabil“)
+## 6. Abnahme KW5 („Web-RAG stabil“) ✅ 2026-12-05
 
-- [ ] Config aus; Suche aus → Verhalten wie heute  
-- [ ] Config an; Offline-Treffer stark → Antwort weiter aus Index, Web optional still  
-- [ ] Config an; Offline leer + Rechtsfrage → ≥1 Quelle mit URL in UI/Protokoll  
-- [ ] Keine Beträge aus Web-Snippets „nachgerechnet“ durch Qwen  
-- [ ] Selftests offline grün · Guard UI unverändert  
-- [ ] Kein Brave/Tavily · kein Tenant-Hardcode  
+- [x] Config aus; Suche aus → Verhalten wie heute — Selftest KW5 + Trigger/Config  
+- [x] Config an; Offline-Treffer stark → Antwort weiter aus Index, Web still — **KW4a** Dev-Smoke  
+- [x] Config an; Offline leer + Rechtsfrage → ≥1 Quelle mit URL in UI/Protokoll — **KW4b** Dev-Smoke  
+- [x] Keine Beträge aus Web-Snippets „nachgerechnet“ durch Qwen — `calculate`/`money` blockiert Web  
+- [x] Selftests offline grün · Guard UI unverändert — `kichel-kw5-web-rag-abnahme-selftest` + `ui-form-spacing-selftest`  
+- [x] Kein Brave/Tavily · kein Tenant-Hardcode — Scan `KichelWebSearch*` / Example / Prefer-Domains  
 
 ---
 
@@ -365,12 +381,12 @@ Web-Suche **nicht** für:
 
 ## 8. Sofort nutzbar / parallel
 
-KW0–KW4b sind verdrahtet (Dev-Smoke ✅). Parallel weiter:
+**KW0–KW5 ✅** (Web-RAG stabil). Parallel / optional:
 
 1. **Desktop:** Tunnel SearXNG + Cline MCP (`searxng_web_search`) — KA2 ✅ (unabhängig vom CRM-Pfad)  
 2. **Offline-Korpus pflegen:** GII-Updater / MiLoV-Slug bei neuer Verordnung (MS)  
 3. **CRM-Web:** Instanz-`kichel.local.php` mit Proxy-URL + `web_search_enabled` (Dev `ganz-om.de` an); ohne Config → Offline wie früher  
-4. **Abnahme:** Checkliste §6 = **KW5** (noch offen)  
+4. **Optional nach Freigabe:** KW6 Whitelist-Fetch · KW7 OpenHands-MCP · KW8 Intent-Flag  
 
 
 ---
@@ -391,3 +407,4 @@ KW0–KW4b sind verdrahtet (Dev-Smoke ✅). Parallel weiter:
 | 2026-12-05 | **KW4a ✅** Dev-Smoke Offline-stark → kein Web (`offline_strong`, fetched=0); Config web_search an; weiter KW4b |
 | 2026-12-05 | **KW4b ✅** Dev-Smoke BMF/BMAS/Freshness → TYPE_WEB + URL-Quellen; weiter KW5 |
 | 2026-12-05 | Docs-Sync: §0/§8 an Git-Stand KW3a–c + KW4a–b (Pipeline verdrahtet; KW5 Abnahme offen) |
+| 2026-12-05 | **KW5 ✅** Abnahme §6 · Runner `kichel-kw5-web-rag-abnahme-selftest` · KW4a/b Live-Nachweis · TODOS; KW6–8 geparkt |
