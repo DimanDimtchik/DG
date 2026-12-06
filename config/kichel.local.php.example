@@ -42,4 +42,6 @@ return [
     'web_fetch_max_urls' => 2, // 0–2
     'web_fetch_max_chars' => 4000,
     // 'web_fetch_timeout_seconds' => 8, // optional; sonst web_search_timeout_seconds
+    // KW8 — Intent-Flag needs_web via Ollama-JSON (KI1-Schnitt; Default aus; braucht ollama_enabled)
+    'intent_needs_web_enabled' => false,
 ];

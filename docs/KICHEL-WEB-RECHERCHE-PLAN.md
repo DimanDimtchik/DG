@@ -5,7 +5,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md)
 
 Stand: **2026-12-06** · Dev: **`ganz-om.de`** · Branch-Empfehlung: `DG/kichel-web-…`  
-**KW0–KW7 ✅** (Web-RAG + Whitelist-Fetch + OpenHands SearXNG-MCP). Optional geparkt: **KW8**.
+**KW0–KW8 ✅** (Web-RAG + Whitelist-Fetch + OpenHands SearXNG-MCP + Intent-Flag `needs_web`).
 
 ---
 
@@ -60,7 +60,7 @@ Beispiel: mit `web_search_enabled` und Offline-Lücke/Freshness liefert Super-Ki
 **Chat-Prompt:**
 
 ```text
-Nur Mini-ID KW8 laut docs/KICHEL-WEB-RECHERCHE-PLAN.md (nur nach Freigabe).
+Nur Mini-ID laut docs/KICHEL-WEB-RECHERCHE-PLAN.md (nur nach Freigabe).
 Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily.
 ```
 
@@ -88,10 +88,9 @@ Nur genannte Datei(en)/Checkliste. Kein Fine-Tuning. Kein Brave/Tavily.
 | **KW5** | Docs/Haken · Abnahme „Web-RAG stabil“ | 🟢 | [x] 2026-12-05 · §4.13 / §6 |
 | **KW6** | Optional: Whitelist-Fetch (HTML→Text) für Top-1–2 URLs | 🟡 | [x] 2026-12-06 · §4.14 |
 | **KW7** | Optional: OpenHands + SearXNG-MCP (wie KA2c) für Agent-Recherche | 🟡 | [x] 2026-12-06 · §4.15 |
-| **KW8** | Optional: Intent-Flag `needs_web` via KI1 — nur nach KW5 | 🟡 | [ ] geparkt |
+| **KW8** | Optional: Intent-Flag `needs_web` via KI1 — nur nach KW5 | 🟡 | [x] 2026-12-06 · §4.16 |
 
-**Empfohlene Reihenfolge:** KW0 ✅ → KW1a–c → KW2a–b → KW3a–c → KW4a–b → KW5 → KW6 → KW7.  
-Dann erst KW8.
+**Empfohlene Reihenfolge:** KW0 ✅ → KW1a–c → KW2a–b → KW3a–c → KW4a–b → KW5 → KW6 → KW7 → KW8.
 
 ---
 
@@ -336,7 +335,7 @@ Quellen-Muster: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) § SKC1 · 
 | **Money** | Intent `calculate` / Pfad `money` → Web `eligible=false` (keine Snippet-Nachrechnung) |
 | **Guard** | `php bin/ui-form-spacing-selftest.php` grün |
 | **Verbote** | kein Brave/Tavily/SerpAPI · keine Tenant-Hosts in `KichelWebSearch*` / Example |
-| **Nicht** | Whitelist-HTML-Fetch (KW6, später ✅) · OpenHands-MCP (KW7, später ✅) · Intent-LLM `needs_web` (KW8) |
+| **Nicht** | Whitelist-HTML-Fetch (KW6, später ✅) · OpenHands-MCP (KW7, später ✅) · Intent-LLM `needs_web` (KW8, später ✅) |
 
 ### 4.14 KW6 — Whitelist-Fetch HTML→Text (2026-12-06) ✅
 
@@ -366,7 +365,23 @@ Quellen-Muster: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) § SKC1 · 
 | **Tools** | `searxng_web_search` · `searxng_search_suggestions` · `searxng_instance_info` · `web_url_read` |
 | **Abgrenzung** | Desktop-Cline weiter Tunnel+`npx mcp-searxng` (KA2) · CRM-Web weiter PHP/`search.ganz-soft.de` (KW1–KW6) |
 | **Smoke** | `bash bin/kichel-kw7-openhands-searxng-mcp-smoke.sh` (nach `cloud-agent-hetzner-ssh-setup.sh`) |
-| **Nicht** | Path-Token-Proxy für 8811 · CRM-Retriever-Hook · Intent-LLM `needs_web` (KW8) · OpenHands als Rechts-Chat |
+| **Nicht** | Path-Token-Proxy für 8811 · CRM-Retriever-Hook · Intent-LLM `needs_web` (KW8, später ✅) · OpenHands als Rechts-Chat |
+
+### 4.16 KW8 — Intent-Flag `needs_web` (2026-12-06) ✅
+
+**Scope:** Optionaler Ollama-JSON-Flag `needs_web` (KI1-Schnitt) · Kill-Switch Default aus · Schema-Gate · Soft-Fail → PHP-Trigger · **kein** voller KI1 (Intent/Suchstrings/Normen ersetzen) · **kein** Fine-Tuning · **kein** Brave/Tavily.
+
+| Baustein | Stand |
+|----------|--------|
+| **Klasse** | `KichelIntentNeedsWeb` — `evaluate` / `parse` / `buildPrompt` |
+| **Config** | `intent_needs_web_enabled` (Default **false**) · braucht zusätzlich `ollama_enabled` |
+| **JSON** | nur `{"needs_web": true\|false}` — sonst Soft-Fail |
+| **Trigger** | additiv: `needs_web=true` → `reason=intent_needs_web` (nach Freshness/Gap); `false` unterdrückt nichts |
+| **Sperren** | `navigate` / `calculate` / Pflichtpfade `legal`/`ledger`/`money` bleiben blockiert |
+| **PHP-Intent** | `KichelIntent::detect` unverändert (kein Ollama in der Klasse) |
+| **Verdrahtung** | `KichelRetriever::withWebSearchDecision` hängt Meta `needs_web` / `needs_web_source` / `needs_web_soft_fail` |
+| **Selftest** | `php bin/kichel-kw8-needs-web-selftest.php` · Fixtures `intent-needs-web-*.json` |
+| **Nicht** | KI1–3 vollständig öffnen · Intent per LLM ersetzen · Suchstrings/Norm-Hints (weiter geparkt) |
 
 #### Recreate (Ops, ohne Secrets)
 
@@ -425,15 +440,14 @@ Web-Suche **nicht** für:
 
 ## 8. Sofort nutzbar / parallel
 
-**KW0–KW7 ✅** (Web-RAG + Whitelist-Fetch + OpenHands SearXNG-MCP). Parallel / optional:
+**KW0–KW8 ✅** (Web-RAG + Whitelist-Fetch + OpenHands SearXNG-MCP + Intent-Flag `needs_web`). Parallel / optional:
 
 1. **Desktop:** Tunnel SearXNG + Cline MCP (`searxng_web_search`) — KA2 ✅ (unabhängig vom CRM-Pfad)  
 2. **Offline-Korpus pflegen:** GII-Updater / MiLoV-Slug bei neuer Verordnung (MS)  
 3. **CRM-Web:** Instanz-`kichel.local.php` mit Proxy-URL + `web_search_enabled` (Dev `ganz-om.de` an); ohne Config → Offline wie früher  
 4. **KW6 opt-in:** `web_fetch_enabled=true` (+ max_urls/max_chars) — HTML→Text Top-1–2 Whitelist  
 5. **OpenHands:** SearXNG-MCP lokal `127.0.0.1:8811` (KW7 ✅) — Smoke `bin/kichel-kw7-openhands-searxng-mcp-smoke.sh`  
-6. **Optional nach Freigabe:** KW8 Intent-Flag `needs_web`  
-
+6. **KW8 opt-in:** `intent_needs_web_enabled=true` (+ `ollama_enabled`) — JSON-Flag `needs_web`  
 
 ---
 
@@ -456,3 +470,4 @@ Web-Suche **nicht** für:
 | 2026-12-05 | **KW5 ✅** Abnahme §6 · Runner `kichel-kw5-web-rag-abnahme-selftest` · KW4a/b Live-Nachweis · TODOS; KW6–8 geparkt |
 | 2026-12-06 | **KW6 ✅** Whitelist-Fetch `KichelWebFetch` HTML→Text Top-1–2 · Merge-Verdrahtung · Selftest; KW7–8 geparkt |
 | 2026-12-06 | **KW7 ✅** OpenHands + `mcp-searxng-http` `:8811` · Settings MCP + `[DG-SEARXNG]` · Smoke `kichel-kw7-…`; KW8 geparkt |
+| 2026-12-06 | **KW8 ✅** `KichelIntentNeedsWeb` JSON-Flag · Trigger `intent_needs_web` · Kill-Switch; KI1–3 weiter geparkt |
