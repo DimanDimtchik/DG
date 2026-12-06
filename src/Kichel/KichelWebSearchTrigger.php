@@ -51,6 +51,7 @@ final class KichelWebSearchTrigger
 
     /**
      * @param array{top_score?: int, kept?: int, rejected?: int, reason?: string} $rankMeta
+     * @param bool|null $needsWeb KW8 — LLM-Flag (null = aus/Soft-Fail); nur additiv, blockiert nicht
      * @return array{
      *   eligible: bool,
      *   needed: bool,
@@ -60,11 +61,17 @@ final class KichelWebSearchTrigger
      *   offline_weak: bool,
      *   enabled: bool,
      *   intent: string,
-     *   path: string
+     *   path: string,
+     *   needs_web: bool|null
      * }
      */
-    public static function decide(string $query, string $intent, array $rankMeta = [], string $path = ''): array
-    {
+    public static function decide(
+        string $query,
+        string $intent,
+        array $rankMeta = [],
+        string $path = '',
+        ?bool $needsWeb = null
+    ): array {
         $query = trim($query);
         $intent = trim($intent);
         $path = trim($path);
@@ -83,6 +90,7 @@ final class KichelWebSearchTrigger
             'enabled' => $enabled,
             'intent' => $intent,
             'path' => $path,
+            'needs_web' => $needsWeb,
         ];
 
         if ($query === '') {
@@ -112,6 +120,11 @@ final class KichelWebSearchTrigger
 
         if ($topicHit && $offlineWeak) {
             return self::accept($base, 'offline_gap', $enabled);
+        }
+
+        // KW8: LLM sagt Live-Web nötig — auch ohne Keyword/Lücke (additiv; false unterdrückt nichts).
+        if ($needsWeb === true) {
+            return self::accept($base, 'intent_needs_web', $enabled);
         }
 
         if ($topicHit && !$offlineWeak) {
@@ -228,7 +241,8 @@ final class KichelWebSearchTrigger
      *   offline_weak: bool,
      *   enabled: bool,
      *   intent: string,
-     *   path: string
+     *   path: string,
+     *   needs_web: bool|null
      * } $base
      * @return array{
      *   eligible: bool,
@@ -239,7 +253,8 @@ final class KichelWebSearchTrigger
      *   offline_weak: bool,
      *   enabled: bool,
      *   intent: string,
-     *   path: string
+     *   path: string,
+     *   needs_web: bool|null
      * }
      */
     private static function accept(array $base, string $reason, bool $enabled): array

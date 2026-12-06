@@ -49,6 +49,9 @@ final class KichelRetriever
      *     enabled: bool,
      *     intent: string,
      *     path: string,
+     *     needs_web?: bool|null,
+     *     needs_web_source?: string,
+     *     needs_web_soft_fail?: bool,
      *     fetched?: int,
      *     merged?: int
      *   }
@@ -166,12 +169,18 @@ final class KichelRetriever
      */
     private static function withWebSearchDecision(array $pack): array
     {
+        $query = (string) ($pack['query'] ?? '');
+        $needsMeta = KichelIntentNeedsWeb::evaluate($query);
         $pack['web_search'] = KichelWebSearchTrigger::decide(
-            (string) ($pack['query'] ?? ''),
+            $query,
             (string) ($pack['intent'] ?? ''),
             is_array($pack['rank_meta'] ?? null) ? $pack['rank_meta'] : [],
-            (string) ($pack['path'] ?? '')
+            (string) ($pack['path'] ?? ''),
+            $needsMeta['needs_web']
         );
+        $pack['web_search']['needs_web'] = $needsMeta['needs_web'];
+        $pack['web_search']['needs_web_source'] = $needsMeta['source'];
+        $pack['web_search']['needs_web_soft_fail'] = $needsMeta['soft_fail'];
 
         return KichelWebSearchMerge::applyToPack($pack);
     }

@@ -589,6 +589,7 @@ spl_autoload_register(static function (string $class): void {
         'KichelNavIndex' => '/src/Kichel/KichelNavIndex.php',
         'KichelFieldCatalog' => '/src/Kichel/KichelFieldCatalog.php',
         'KichelIntent' => '/src/Kichel/KichelIntent.php',
+        'KichelIntentNeedsWeb' => '/src/Kichel/KichelIntentNeedsWeb.php',
         'KichelMediaSearch' => '/src/Kichel/KichelMediaSearch.php',
         'KichelGiiXmlParser' => '/src/Kichel/KichelGiiXmlParser.php',
         'KichelGiiImporter' => '/src/Kichel/KichelGiiImporter.php',
