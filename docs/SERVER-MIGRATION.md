@@ -1,7 +1,7 @@
 # Server-Umzug & Infrastruktur-Plan
 
-> Stand: **2026-11-11**  
-> Verwandt: [ELSTER-ERIC-TODO.md](./ELSTER-ERIC-TODO.md) · [CLOUD-AGENT-ACCESS.md](./CLOUD-AGENT-ACCESS.md) · Phase B: [`IQ-STROM-HETZNER-TODO.md`](./IQ-STROM-HETZNER-TODO.md) · tokenarm: [`PHASE-B-REST-PLAN.md`](./PHASE-B-REST-PLAN.md)
+> Stand: **2026-12-06** · **PB5a ✅** Phase-B-Cutover-Nachzug (PB4-Hosts auf GEX; IQ eigener Weg)  
+> Verwandt: [ELSTER-ERIC-TODO.md](./ELSTER-ERIC-TODO.md) · [CLOUD-AGENT-ACCESS.md](./CLOUD-AGENT-ACCESS.md) · Phase B: [`IQ-STROM-HETZNER-TODO.md`](./IQ-STROM-HETZNER-TODO.md) · tokenarm: [`PHASE-B-REST-PLAN.md`](./PHASE-B-REST-PLAN.md) · Abschalt: [`PB4C-ABSCHALTPLAN.md`](./PB4C-ABSCHALTPLAN.md)
 
 ---
 
@@ -9,15 +9,16 @@
 
 | Punkt | Stand |
 |--------|--------|
-| **Derzeitiger Server** | Kasserver / All-Inkl Shared Webhosting (`dg.ganz-soft.de` / CRM-Instanzen) |
-| **Deploy heute** | `scp`/`ssh`/`rsync`, PHP + MariaDB, **kein Root** auf All-Inkl, **kein Docker** |
-| **ELSTER-Strategie** | **ERiC direkt** (keine Middleware wie Elmar) — **erst nach Umzug** |
-| **Zielserver** | **Hetzner GEX45-1** — **live** · Bestellnr. **B20261107-3544202** (2026-11-07) · Basis-OS PB1 ✅ 2026-11-11 · Platten: [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) |
+| **Live-CRM (PB4-Hosts)** | **Hetzner GEX45-1** Shared Core — `ganz-om.de` / `dg.ganz-om.de` / `ganz-soft.de` / `dg.ganz-soft.de` / `kontur-cosmetics.de` |
+| **All-Inkl** | Orphans **PB4c ✅** (503/Marker; Rollback-DBs belassen) · IQ `office.iqstrom.com` weiter All-Inkl (eigener Weg) |
+| **Code-Pfad GEX** | Shared Core `/var/www/dg-crm/shared/` · Hüllen `instances/<fqdn>/` · Skript `bin/*-shared-core.sh` |
+| **ELSTER-Strategie** | **ERiC direkt** (keine Middleware wie Elmar) — Phase **C** nach stabilem CRM |
+| **Zielserver** | **Hetzner GEX45-1** — **live** · Bestellnr. **B20261107-3544202** (2026-11-07) · Basis-OS PB1 ✅ · Cutover **PB4a–c ✅** · Doc-Nachzug **PB5a ✅** 2026-12-06 · Platten: [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) |
 | **OS-Ziel** | **Ubuntu 26.04 LTS** (x64) · Zeitzone `Europe/Berlin` |
 | **Standort** | **Finnland, HEL1** (Bestellung bestätigt) · Hetzner-Support für HEL1 **nur Englisch** |
 | **Netz** | Primäre IPv4 **`2.29.242.28`** · IPv6 **`2a01:4f9:3120:23ae::2`** (ohne Secrets; SSH lokal `Host hetzner-gex45`) |
-| **Skalierung** | **SX65** o. ä. erst bei Mandantenwachstum / voller Platte — nicht für ersten Cutover |
-| **Bis Umzug** | CSV-Export + manuelle ELSTER-Eingabe (bereits implementiert) · CRM weiter All-Inkl |
+| **Skalierung** | **SX65** o. ä. erst bei Mandantenwachstum / voller Platte |
+| **Bis ERiC** | CSV-Export + manuelle ELSTER-Eingabe (bereits implementiert) |
 
 ---
 
@@ -116,13 +117,13 @@ Produkt: [Hetzner GEX45](https://www.hetzner.com/dedicated-rootserver/gex45/) ·
 
 | Phase | Inhalt | Wann |
 |-------|--------|------|
-| **0 — Jetzt** | CSV-UStVA, Docs, Code-Vorbereitung | ✅ Kasserver |
-| **1 — Server** | GEX45-1 geliefert · Ubuntu 26.04 LTS · Hardening · User `deploy` | Nach Bereitstellung (Wochen) |
-| **2 — Parallel** | DG probeweise deployen, Test-Domain/TTL | Vor Cutover |
-| **3 — Daten** | DB-Dump, `storage/` rsync, Cron, Mail | Cutover-Fenster |
-| **4 — ERiC** | Hersteller-ID, ERiC, Test-Zertifikat | Nach stabilem CRM |
-| **5 — Produktion ELSTER** | Echtes Zertifikat, Modus `eric` | Nach Tests |
-| **6 — Kasserver** | Alt read-only, dann abschalten | **PB4c ✅** 2026-12-06 · [`PB4C-ABSCHALTPLAN.md`](PB4C-ABSCHALTPLAN.md) |
+| **0 — Jetzt** | CSV-UStVA, Docs, Code-Vorbereitung | ✅ erledigt |
+| **1 — Server** | GEX45-1 · Ubuntu 26.04 LTS · Hardening · SSH-Key-User | ✅ **PB1** |
+| **2 — Parallel** | Probe-Host / Stack / Shared Core | ✅ **PB2** + **SC3–SC7** |
+| **3 — Daten** | DB-Dump, `storage/`, Cutover, 48 h | ✅ **PB4a/b** 2026-12-05/06 |
+| **4 — ERiC** | Hersteller-ID, ERiC, Test-Zertifikat | Phase **C** (offen) |
+| **5 — Produktion ELSTER** | Echtes Zertifikat, Modus `eric` | Phase **C** (offen) |
+| **6 — Kasserver** | Alt read-only / Abschaltplan | ✅ **PB4c** · Doc-Nachzug ✅ **PB5a** 2026-12-06 · [`PB4C-ABSCHALTPLAN.md`](PB4C-ABSCHALTPLAN.md) |
 
 Tokenarme Mini-IDs: [`PHASE-B-REST-PLAN.md`](./PHASE-B-REST-PLAN.md) · Details ERiC: [`ELSTER-ERIC-TODO.md`](./ELSTER-ERIC-TODO.md)
 
@@ -130,14 +131,15 @@ Tokenarme Mini-IDs: [`PHASE-B-REST-PLAN.md`](./PHASE-B-REST-PLAN.md) · Details 
 
 ## DNS & Domains (bei Umzug)
 
-| Domain | Heute | Ziel |
-|--------|-------|------|
-| dg.ganz-soft.de / CRM-Kern | All-Inkl | Hetzner GEX45 |
-| Dev / Kunden-Instanzen | All-Inkl | gleicher Server oder gestaffelt |
-| shop.ganz-soft.de | All-Inkl / GEX (siehe Shop-Cutover) | GEX45 |
-| license-server.ganz-soft.de | All-Inkl → **GEX ✅ 2026-12-04** | GEX45 · [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md) |
+| Domain | Stand 2026-12-06 | Hinweis |
+|--------|------------------|---------|
+| `dg.ganz-soft.de` / CRM-Kern | **GEX ✅** (PB4) | Shared Core + Hülle |
+| `ganz-om.de` / `dg.ganz-om.de` / `ganz-soft.de` / `kontur-cosmetics.de` | **GEX ✅** (PB4) | All-Inkl Orphans PB4c |
+| `office.iqstrom.com` | All-Inkl `w01f1176` | **nicht** über PB4/PB5 |
+| `shop.ganz-soft.de` | All-Inkl / GEX (Shop-Plan) | nicht PB4 |
+| `license-server.ganz-soft.de` | **GEX ✅** 2026-12-04 | L10 All-Inkl-Aufräumen optional · [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md) |
 
-**Cutover-Checkliste (PB3a ✅):** [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md) — Domains/TTL/Dump/Rollback; Ausführung erst **PB4**.
+**Cutover:** Checkliste [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md) · Ausführung **PB4a–c ✅** · Doc-Nachzug **PB5a ✅**.
 
 ---
 
@@ -162,5 +164,6 @@ Nach Umzug: `config/elster.local.php` anlegen, Tab **Einstellungen → ELSTER** 
 - [x] OS: **Ubuntu 26.04 LTS** · `Europe/Berlin` · Updates · Reboot ok (PB1b)
 - [x] User `deploy`, kein Passwort-SSH (PermitRootLogin prohibit-password)
 - [x] MariaDB + PHP-FPM + nginx + certbot (PB2a ✅) · Probe-vHost + LE **`crm-gex.ganz-soft.de`** (PB2c ✅ 2026-11-12)
-- [x] Mini-IDs PB2 · **PB3a–c** ✅ (Checkliste · Off-site [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) · Mail Phase 1 [`PB3C-SMTP-MAIL-PLAN.md`](PB3C-SMTP-MAIL-PLAN.md) · Phase 2 geplant [`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md)) · weiter SC2 · Cutover **PB4**
+- [x] Mini-IDs PB2 · **PB3a–c** ✅ (Checkliste · Off-site [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) · Mail Phase 1 [`PB3C-SMTP-MAIL-PLAN.md`](PB3C-SMTP-MAIL-PLAN.md) · Phase 2 geplant [`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md))
+- [x] Shared Core **SC0–SC7 ✅** · Cutover **PB4a–c ✅** · Doc-Nachzug **PB5a ✅** 2026-12-06 (IQ nicht über PB4/PB5)
 - [ ] **Ollama Absicherung:** nach Testphase Port 11434 nicht öffentlich lassen (aktuell Cursor-Override über `2.29.242.28:11434`; Ziel: localhost + Tunnel/Proxy)

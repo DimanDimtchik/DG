@@ -41,7 +41,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 | PB2 | Stack + Deploy-Probe | [x] 2026-11-12 | 🔴🟢 |
 | PB3 | Cutover-Vorbereitung | [x] 2026-11-12 | 🟢 |
 | PB4 | Cutover + 48 h | [x] PB4a ✅ · PB4b ✅ · PB4c ✅ 2026-12-06 | 🔴 |
-| PB5 | Nachzug Docs/Haken | [ ] | 🟢 |
+| PB5 | Nachzug Docs/Haken | [x] PB5a ✅ 2026-12-06 | 🟢 |
 
 ---
 
@@ -147,7 +147,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 
 | ID | Aufgabe | Token | Status |
 |----|---------|-------|--------|
-| PB5a | IQ-STROM §B + SERVER-MIGRATION Haken setzen | 🟢 | [ ] |
+| PB5a | IQ-STROM §B + SERVER-MIGRATION Haken setzen | 🟢 | [x] 2026-12-06 · Phase B Cutover geschlossen (PB4-Hosts); Rest Cron/ERiC/IQ → Phase C |
 
 ---
 
@@ -160,7 +160,7 @@ Stand: **2026-11-12** · Zielserver: **GEX45-1** (Bestellnr. **B20261107-3544202
 
 **Hinweis Ops:** Hetzner-Support für Finnland HEL1 nur **Englisch**.
 
-**PB3 ✅.** **PB4a–c ✅** 2026-12-06 (aktive CRM-Hosts auf GEX; All-Inkl Orphans 503/retired; **`office.iqstrom.com` bewusst ausgenommen**, eigener Weg). **`www.*` bei All-Inkl = automatischer KAS-CNAME auf Account-Host, kein CRM-Ziel**. **Weiter:** **PB5** · kein Massen-DNS.
+**PB3 ✅.** **PB4a–c ✅** · **PB5a ✅** 2026-12-06 (aktive CRM-Hosts auf GEX; All-Inkl Orphans 503/retired; Doc-Nachzug; **`office.iqstrom.com` bewusst ausgenommen**, eigener Weg). **`www.*` bei All-Inkl = automatischer KAS-CNAME auf Account-Host, kein CRM-Ziel**. **Weiter:** Phase **C** (ERiC/LDAP/IQ) · kein Massen-DNS.
 
 ---
 

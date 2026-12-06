@@ -134,8 +134,9 @@
 
 ## B · Umzug auf Hetzner (Cutover)
 
-Voraussetzung: A1–A3 weitgehend grün · **AVV ✅**.  
-Tokenarm: [`PHASE-B-REST-PLAN.md`](PHASE-B-REST-PLAN.md) · Hardware: [`SERVER-MIGRATION.md`](SERVER-MIGRATION.md)
+> **PB5a ✅** 2026-12-06 — Phase **B Cutover geschlossen** für die PB4-Hosts (PB1–PB4c + Doc-Nachzug). **`office.iqstrom.com` nicht** (eigener Weg). Offen darunter = Rest/Phase **C**, kein B-Blocker.  
+> Voraussetzung war: A1–A3 weitgehend grün · **AVV ✅**.  
+> Tokenarm: [`PHASE-B-REST-PLAN.md`](PHASE-B-REST-PLAN.md) · Hardware: [`SERVER-MIGRATION.md`](SERVER-MIGRATION.md) · Abschalt: [`PB4C-ABSCHALTPLAN.md`](PB4C-ABSCHALTPLAN.md)
 
 - [x] Server **Hetzner GEX45-1** bestellt — Bestellnr. **B20261107-3544202** (2026-11-07) · Standort **Finnland, HEL1** · OS **Ubuntu 26.04 LTS** · **1× Primäre IPv4**  
   → früher Favorit SX65-2 verworfen · Specs in [`SERVER-MIGRATION.md`](SERVER-MIGRATION.md) · Support HEL1 nur Englisch
@@ -156,11 +157,11 @@ Tokenarm: [`PHASE-B-REST-PLAN.md`](PHASE-B-REST-PLAN.md) · Hardware: [`SERVER-M
 - [x] **SC7b Full-Tree-Aufräumen ✅** 2026-12-05 — Liste: `pb4a-ganz-om`/`pb4a-dg-ganz-om`/`pb4a-ganz-soft.de` Staging + `shared/storage`/`logs`/SC5-Quarantäne/ldap.bak entfernt · `/login` 200 · Guard im Shared-Core-Skript unter `bin/` (Suffix `-shared-core.sh`)
 - [x] **SC7c Parent-Closeout ✅** 2026-12-05 — SC0–SC7 in Plan/TODOS/IQ-STROM nachgezogen
 - [x] DB-Dump Kasserver → Import · `storage/` migrieren — **PB4a ✅** 2026-12-05 (`ganz-om.de` / `dg.ganz-om.de` / `ganz-soft.de` / `dg.ganz-soft.de` / `kontur-cosmetics.de`) · **`office.iqstrom.com` bewusst nicht** (eigener Weg, kein PB4a)
-- [ ] Cronjobs (`cron.php`, Mitarbeiter-Purge)
+- [ ] Cronjobs (`cron.php`, Mitarbeiter-Purge) — Rest **nach B** (GEX Shared Core / Instanz-Cron; kein PB4-Blocker)
 - [x] DNS Cutover ✅ (aktive Hosts) · **48 h Monitoring grün** 2026-12-06 (nichts Auffälliges) — **PB4b ✅** · SMTP-Nachzug bei Bedarf · IQ Strom nicht in PB4b
 - [x] Kasserver-Instanzen read-only / abschalten — **PB4c ✅** 2026-12-06 · [`PB4C-ABSCHALTPLAN.md`](PB4C-ABSCHALTPLAN.md) (IQ nicht)
-- [ ] `config/elster.local.php` auf Server (nicht in Git)
-- [ ] Alle Instanzen syncen inkl. **IQ Strom**-Instanz
+- [ ] `config/elster.local.php` auf Server (nicht in Git) — Phase **C** / ERiC
+- [ ] Alle Instanzen syncen inkl. **IQ Strom**-Instanz — IQ = **eigener Weg** (nicht PB4/PB5)
 
 ---
 
@@ -284,7 +285,7 @@ Ohne diese Punkte ersetzt DG Lex **nicht** vollständig für eine bilanzierungsp
 | Phase | Fokus | Grobe Dauer |
 |-------|--------|-------------|
 | **A** | GoBD, Tests, IQ-Instanz, Lex-Parallel | 2–6 Wochen |
-| **B** | Hetzner Cutover | 1–2 Wochen + 48 h |
+| **B** | Hetzner Cutover | **✅ PB5a** 2026-12-06 (PB4-Hosts; IQ eigener Weg) |
 | **C** | ERiC UStVA, LDAP, IQ Cutover | 2–4 Wochen nach B |
 | **D0 A** | Normal-Lohn wie Lexware Office (PDF, FiBu, LSt; SV via Portal) | Monate + Jahrespflege Tabellen |
 | **D0 B** | SV-Automatik + ITSG | nach A |
