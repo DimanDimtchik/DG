@@ -3,7 +3,7 @@
 Stand: **2026-12-07** · Zielhost Server **gex45-1** (Anbieter **Hetzner**, HEL1; Kurz `gex45`/`GEX45`/`Hetzner` = dieselbe Maschine). CRM ist **LDAP-Client** — kein Verzeichnisdienst-Code im Produkt. Login-LDAP-Snapshot: [`archive/ldap-crm-login/`](../archive/ldap-crm-login/README.md).
 
 **Produktziel (verbindlich):** LDAP = **Telefonbuch** aus CRM-Kontakten für OpenStage 40 / SIP / PC.  
-**Ein Plan:** [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) — Fehler F1–F4, Login-Abnahmen LP* ❌ FEHLERHAFT zurückgesetzt, Fortsetzung Mini-IDs **LT0–LT10** (**LT0–LT6 ✅**, weiter **LT7**).  
+**Ein Plan:** [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) — Fehler F1–F4, Login-Abnahmen LP* ❌ FEHLERHAFT zurückgesetzt, Fortsetzung Mini-IDs **LT0–LT10** (**LT0–LT7 ✅**, weiter **LT8**).  
 **DN/Attribute:** [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) (LT2) · Mapper: `src/Ldap/ContactToLdapMapper.php` (LT3) · Writer: `src/Ldap/LdapPhonebookWriter.php` (LT4/LT5) · Hook: `src/Ldap/LdapPhonebookContactHook.php` (LT5) · CLI: `bin/ldap-phonebook-sync.php` (LT6).
 
 **CRM-Login:** **lokal** (`dg_users` / `password_hash`) — **ohne** LDAP.  
@@ -95,14 +95,14 @@ Zerlegt in [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md). **Soll:** Tel
 
 ### 1. OpenLDAP auf Hetzner gex45-1
 
-- Verzeichnis bereits Technik-Ist (LP3) — für Telefonbuch: OU `ou=phonebook`, Read-ACL für Telefone (LT7).
+- Verzeichnis Technik-Ist (LP3) · Telefonbuch-OU/`ou=phonebook` + Read-ACL Writer/Reader (**LT7 ✅**).
 - TLS/STARTTLS; Bind nur Server-`local.php`, nie Git.
 
 ### 2. CRM Telefonbuch-Config (Instanz, nicht Git)
 
 ```bash
 # Example: config/ldap-phonebook.local.example.php (LT4 ✅)
-# Live:    cp … → config/ldap-phonebook.local.php (gitignored; Ops LT7)
+# Live Dev: instances/ganz-om.de/config/ldap-phonebook.local.php (LT7 ✅, enabled=false bis LT8)
 # Nicht Auth-ldap.local.php missbrauchen
 ```
 
@@ -182,7 +182,8 @@ Früher abgehakt als Produkt-Go-Live. **Gilt nicht** — falsches Ziel (siehe Pl
 - [x] `ldap-phonebook.local.example.php` + `LdapPhonebookWriter` Dry-Run (LT4 2026-12-07) — `bin/ldap-phonebook-lt4-selftest.php`
 - [x] Kontakt-Hook Speichern/Löschen → Writer (LT5 2026-12-07) — `LdapPhonebookContactHook` · Live nur bei enabled · `bin/ldap-phonebook-lt5-selftest.php`
 - [x] CLI Vollsync `--dry-run` / `--apply` (LT6 2026-12-07) — `bin/ldap-phonebook-sync.php` · `LdapPhonebookSync`
-- [ ] Kontakt mit Tel → `ou=phonebook` live sichtbar (LT7–LT8)
+- [x] Ops `ou=phonebook` + Read-ACL + Live-Config `enabled=false` (LT7 2026-12-07) — Hetzner gex45-1
+- [ ] Kontakt mit Tel → `ou=phonebook` live sichtbar (LT8 Freigabe `enabled=true` + Smoke)
 - [ ] Löschen/ohne Nummer → LDAP nachgezogen
 - [ ] OpenStage 40 / PC (LT9)
 - [ ] CRM-Login nur lokal (Produkt T1 — Code-Umbau nicht nötig bei Modus `local`)
@@ -191,7 +192,7 @@ Früher abgehakt als Produkt-Go-Live. **Gilt nicht** — falsches Ziel (siehe Pl
 
 ## Referenzen
 
-- `docs/LDAP-PHASE2-REST-PLAN.md` — **der** LDAP-Plan (Fehler, LP* zurückgesetzt, LT0–LT6 ✅, weiter LT7)
+- `docs/LDAP-PHASE2-REST-PLAN.md` — **der** LDAP-Plan (Fehler, LP* zurückgesetzt, LT0–LT7 ✅, weiter LT8)
 - `docs/LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md` — DN/`employeeNumber`/Attribute (LT2)
 - `src/Ldap/ContactToLdapMapper.php` — Kontakt → DN/Attribute (LT3)
 - `bin/ldap-phonebook-lt3-selftest.php` — LT3 Offline-Selftest
