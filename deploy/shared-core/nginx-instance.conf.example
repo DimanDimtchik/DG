@@ -1,0 +1,48 @@
+# Shared Core — nginx Instanz-vHost (GEX45)
+# Vorlage für DS6 / SC5a: ein server pro FQDN, root = Instanz-public.
+# Platzhalter: __FQDN__ · __INSTANCE_ROOT__ · __SHARED_ROOT__ · __PHP_FPM__
+#
+# Live: sites-available/__FQDN__ → sites-enabled · nginx -t · reload
+# TLS: certbot --nginx -d __FQDN__ (HTTP-01, Spec DS5) — nur mit Freigabe
+#
+# Verboten: root auf /var/www/dg-crm/shared · Catch-all auf fremde Tenant-public/
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name __FQDN__;
+
+    root __INSTANCE_ROOT__/public;
+    index index.php;
+
+    # Belege/Uploads nicht per URL freigeben (nur App)
+    location ^~ /storage/ {
+        deny all;
+        return 404;
+    }
+
+    # Statische Kern-Assets aus Shared (eine Kopie für alle Instanzen)
+    location ^~ /assets/ {
+        alias __SHARED_ROOT__/assets/;
+        access_log off;
+        expires 7d;
+        try_files $uri =404;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass __PHP_FPM__;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_param DG_INSTANCE_ROOT __INSTANCE_ROOT__;
+        fastcgi_param DG_SHARED_ROOT __SHARED_ROOT__;
+        include fastcgi_params;
+    }
+
+    location ~* \.(?:bak|local\.php)$ {
+        deny all;
+    }
+}

@@ -151,7 +151,7 @@ final class KdvProvisionGateService
             }
         }
 
-        // G7 — Auto-Subdomain: kein KAS bis DS6/GEX
+        // G7 — Auto-Subdomain: GEX-Pfad (DS6), kein KAS
         if (!$autoSubdomain) {
             $kasLogin = trim((string) ($opts['kas_login'] ?? ''));
             $kasPass = (string) ($opts['kas_pass'] ?? '');
@@ -233,13 +233,15 @@ final class KdvProvisionGateService
     }
 
     /**
-     * Führt Gates + Lock + KdvDeployService::provision aus.
+     * Führt Gates + Lock + Provision aus (KAS oder GEX-Auto-Subdomain).
      *
      * @param array{
      *   mode?: 'auto'|'manual',
      *   kas_login?: string,
      *   kas_pass?: string,
-     *   confirm_dns?: bool
+     *   confirm_dns?: bool,
+     *   gex_apply?: bool,
+     *   gex_tls?: bool
      * } $opts
      * @return array{
      *   ok: bool,
@@ -284,7 +286,7 @@ final class KdvProvisionGateService
             ];
         }
 
-        // DS4: Auto-Subdomain — Domain zuweisen, kein KAS/DNS (→ DS6)
+        // DS6: Auto-Subdomain — Domain zuweisen + GEX-Plan (Hülle/vHost/Cert); kein KAS
         if (!empty($gate['auto_subdomain'])) {
             try {
                 $currentDomain = FirmSwitcherService::normalizeHost((string) ($customer['domain'] ?? ''));
@@ -302,26 +304,63 @@ final class KdvProvisionGateService
                 }
                 $domain = (string) $assigned['domain'];
                 $loginUrl = (string) ($assigned['login_url'] ?? ('https://' . $domain . '/login'));
-                $message = 'CRM-Adresse wurde zugewiesen. Die technische Bereitstellung folgt.';
+
+                $gexApply = !empty($opts['gex_apply']);
+                $gexTls = !empty($opts['gex_tls']);
+                $gexPlan = KdvGexProvisionService::buildPlan($domain, [
+                    'customer_id' => $customerId,
+                    'apply' => $gexApply,
+                    'tls' => $gexTls,
+                ]);
+                if (empty($gexPlan['ok'])) {
+                    throw new RuntimeException((string) ($gexPlan['error'] ?? 'GEX-Plan fehlgeschlagen.'));
+                }
+
+                $installUrl = (string) ($gexPlan['install_url'] ?? ('https://' . $domain . '/install.php'));
+                $steps = [
+                    [
+                        'step' => 'CRM-Adresse zuweisen',
+                        'ok' => true,
+                        'detail' => $domain . ' · ' . $loginUrl,
+                    ],
+                ];
+                foreach ($gexPlan['steps'] ?? [] as $step) {
+                    if (!is_array($step)) {
+                        continue;
+                    }
+                    $steps[] = [
+                        'step' => (string) ($step['step'] ?? 'GEX'),
+                        'ok' => !empty($step['ok']),
+                        'detail' => (string) ($step['detail'] ?? ''),
+                    ];
+                }
+                if (empty($gexPlan['applied'])) {
+                    $steps[] = [
+                        'step' => 'GEX Apply',
+                        'ok' => true,
+                        'detail' => 'Plan only — Live: bash bin/gex-provision-kunde-instance.sh --fqdn '
+                            . $domain . ' --apply (TLS mit Freigabe)',
+                    ];
+                }
+
+                $message = !empty($gexPlan['applied'])
+                    ? 'CRM-Adresse zugewiesen und GEX-Hülle angelegt.'
+                    : 'CRM-Adresse zugewiesen. GEX-Hülle/vHost geplant (kein Live-Apply).';
                 $result = [
                     'success' => true,
                     'auto_subdomain' => true,
+                    'gex_plan' => true,
+                    'gex_applied' => !empty($gexPlan['applied']),
                     'domain' => $domain,
                     'login_url' => $loginUrl,
-                    'install_url' => null,
-                    'steps' => [
-                        [
-                            'step' => 'CRM-Adresse zuweisen',
-                            'ok' => true,
-                            'detail' => $domain . ' · ' . $loginUrl,
-                        ],
-                    ],
+                    'install_url' => $installUrl,
+                    'steps' => $steps,
                     'message' => $message,
                 ];
                 self::remember($customerId, [
                     'ok' => true,
                     'message' => $message,
-                    'install_url' => null,
+                    'install_url' => $installUrl,
                     'steps' => $result['steps'],
                     'gate_failures' => [],
                 ]);

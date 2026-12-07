@@ -88,7 +88,7 @@ Live-vHost-Anlage + certbot-Lauf = **DS6**, nicht DS5.
 
 | Thema | Wo |
 |-------|-----|
-| Instanz-Hülle, vHost-Template, Provision-Hook | **DS6** |
+| Instanz-Hülle, vHost-Template, Provision-Hook | **DS6 ✅** (`KdvGexProvisionService` · `bin/gex-provision-kunde-instance.sh`) |
 | Install-Wizard-Texte | **DS7** |
 | End-to-End Smoke Login-URL | **DS8** |
 | Shared-Core-Checkliste allgemein | [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) SC5a |

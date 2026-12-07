@@ -1,0 +1,140 @@
+#!/usr/bin/env bash
+# DS6 — GEX Shared-Core Provision für Auto-Subdomain {id}.ganz-soft.de
+#
+#   bash bin/gex-provision-kunde-instance.sh --fqdn 42.ganz-soft.de
+#   bash bin/gex-provision-kunde-instance.sh --fqdn 42.ganz-soft.de --apply
+#   bash bin/gex-provision-kunde-instance.sh --fqdn 42.ganz-soft.de --apply --tls
+#
+# Default: Dry-Run (kein mkdir, kein nginx, kein certbot).
+# Spec: docs/KUNDE-SUBDOMAIN-REST-PLAN.md · DNS/TLS: docs/KUNDE-SUBDOMAIN-DS5-DNS-TLS.md
+# Kein Live ohne Freigabe. Kein KAS.
+set -euo pipefail
+
+FQDN=""
+APPLY=0
+TLS=0
+CRM_ROOT="${DG_CRM_ROOT:-/var/www/dg-crm}"
+SHARED_ROOT="${DG_SHARED_ROOT:-/var/www/dg-crm/shared}"
+STORAGE_ROOT="${DG_STORAGE_ROOT:-/mnt/data/crm-storage}"
+PHP_FPM="${DG_PHP_FPM:-unix:/run/php/php8.5-fpm.sock}"
+NGINX_AVAILABLE="${DG_NGINX_AVAILABLE:-/etc/nginx/sites-available}"
+NGINX_ENABLED="${DG_NGINX_ENABLED:-/etc/nginx/sites-enabled}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+NGINX_TPL="${REPO_ROOT}/deploy/shared-core/nginx-instance.conf.example"
+PUBLIC_TPL="${REPO_ROOT}/deploy/shared-core/public-index.php.example"
+
+usage() {
+  sed -n '2,12p' "$0" | sed 's/^# \?//'
+  exit "${1:-0}"
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --fqdn) FQDN="${2:-}"; shift 2 ;;
+    --apply) APPLY=1; shift ;;
+    --tls) TLS=1; shift ;;
+    --crm-root) CRM_ROOT="${2:-}"; shift 2 ;;
+    --help|-h) usage 0 ;;
+    *) echo "Unbekanntes Argument: $1" >&2; usage 1 ;;
+  esac
+done
+
+FQDN="$(echo -n "$FQDN" | tr '[:upper:]' '[:lower:]' | sed -E 's#^https?://##; s#/.*##; s/\.$##')"
+if [[ -z "$FQDN" ]]; then
+  echo "Fehler: --fqdn erforderlich (z. B. 42.ganz-soft.de)" >&2
+  usage 1
+fi
+
+# Nur numerisches Label.{domain} — Ops-Hosts / Apex nicht über dieses Skript
+LABEL="${FQDN%%.*}"
+if ! [[ "$LABEL" =~ ^[0-9]+$ ]]; then
+  echo "Fehler: nur Auto-Subdomain {kdv_id}.{base} — Label '$LABEL' ist nicht numerisch." >&2
+  exit 1
+fi
+
+INSTANCE_ROOT="${CRM_ROOT}/instances/${FQDN}"
+STORAGE_PATH="${STORAGE_ROOT}/${FQDN}"
+NGINX_AVAIL_FILE="${NGINX_AVAILABLE}/${FQDN}"
+NGINX_EN_FILE="${NGINX_ENABLED}/${FQDN}"
+DB_HINT="dg_$(echo -n "$FQDN" | tr '.-' '_' | tr '[:upper:]' '[:lower:]')"
+CERTBOT_CMD="certbot --nginx -d ${FQDN}"
+
+echo "=== DS6 GEX Provision ==="
+echo "FQDN:            ${FQDN}"
+echo "Instance:        ${INSTANCE_ROOT}"
+echo "Storage:         ${STORAGE_PATH}"
+echo "nginx available: ${NGINX_AVAIL_FILE}"
+echo "DB-Hinweis:      ${DB_HINT}"
+echo "Login:           https://${FQDN}/login"
+echo "Install:         https://${FQDN}/install.php"
+echo "Mode:            $([[ $APPLY -eq 1 ]] && echo APPLY || echo DRY-RUN)$([[ $TLS -eq 1 ]] && echo ' +TLS' || true)"
+echo
+
+if [[ ! -f "$NGINX_TPL" ]]; then
+  echo "Fehler: nginx-Vorlage fehlt: $NGINX_TPL" >&2
+  exit 1
+fi
+if [[ ! -f "$PUBLIC_TPL" ]]; then
+  echo "Fehler: public-index Stub fehlt: $PUBLIC_TPL" >&2
+  exit 1
+fi
+
+render_nginx() {
+  sed \
+    -e "s|__FQDN__|${FQDN}|g" \
+    -e "s|__INSTANCE_ROOT__|${INSTANCE_ROOT}|g" \
+    -e "s|__SHARED_ROOT__|${SHARED_ROOT}|g" \
+    -e "s|__PHP_FPM__|${PHP_FPM}|g" \
+    "$NGINX_TPL"
+}
+
+if [[ $APPLY -eq 0 ]]; then
+  echo "[dry-run] mkdir -p ${INSTANCE_ROOT}/{public,config,logs}"
+  echo "[dry-run] mkdir -p ${STORAGE_PATH}"
+  echo "[dry-run] cp public-index.php.example → ${INSTANCE_ROOT}/public/index.php"
+  echo "[dry-run] ln -sfn ${STORAGE_PATH} ${INSTANCE_ROOT}/storage"
+  echo "[dry-run] write ${NGINX_AVAIL_FILE}"
+  echo "[dry-run] ln -sfn ${NGINX_AVAIL_FILE} ${NGINX_EN_FILE}"
+  echo "[dry-run] nginx -t && systemctl reload nginx"
+  echo "[dry-run] MariaDB: DB/User ${DB_HINT} (manuell / Locals)"
+  if [[ $TLS -eq 1 ]]; then
+    echo "[dry-run] ${CERTBOT_CMD}"
+  else
+    echo "[dry-run] TLS übersprungen (ohne --tls) — später: ${CERTBOT_CMD}"
+  fi
+  echo
+  echo "nginx-Vorschau (erste Zeilen):"
+  render_nginx | head -n 20
+  echo "…"
+  echo "OK dry-run. Mit --apply auf GEX ausführen (TLS nur mit Freigabe + DNS)."
+  exit 0
+fi
+
+# --- Apply (nur auf GEX mit Freigabe) ---
+mkdir -p "${INSTANCE_ROOT}/public" "${INSTANCE_ROOT}/config" "${INSTANCE_ROOT}/logs"
+mkdir -p "${STORAGE_PATH}"
+if [[ ! -f "${INSTANCE_ROOT}/public/index.php" ]]; then
+  cp "$PUBLIC_TPL" "${INSTANCE_ROOT}/public/index.php"
+fi
+if [[ ! -e "${INSTANCE_ROOT}/storage" ]]; then
+  ln -sfn "${STORAGE_PATH}" "${INSTANCE_ROOT}/storage"
+fi
+
+render_nginx > "${NGINX_AVAIL_FILE}"
+if [[ ! -e "${NGINX_EN_FILE}" ]]; then
+  ln -sfn "${NGINX_AVAIL_FILE}" "${NGINX_EN_FILE}"
+fi
+
+nginx -t
+systemctl reload nginx
+
+echo "MariaDB: bitte DB/User ${DB_HINT} anlegen und ${INSTANCE_ROOT}/config/database.local.php setzen (nicht in Shared)."
+
+if [[ $TLS -eq 1 ]]; then
+  ${CERTBOT_CMD}
+else
+  echo "TLS nicht angefordert. Nach DNS: ${CERTBOT_CMD}"
+fi
+
+echo "OK apply: https://${FQDN}/login"

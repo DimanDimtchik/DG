@@ -1,0 +1,490 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * GEX Shared-Core Provision für Auto-Subdomains (DS6).
+ *
+ * Plant Instanz-Hülle + nginx-vHost + Cert-Befehl (kein KAS).
+ * Live-Apply nur explizit (CLI-Skript / apply=true auf dem Server) —
+ * Standard ist Plan/Dry-Run. DNS/TLS gemäß DS5.
+ *
+ * @see docs/KUNDE-SUBDOMAIN-REST-PLAN.md
+ * @see docs/KUNDE-SUBDOMAIN-DS5-DNS-TLS.md
+ * @see docs/SHARED-CORE-REST-PLAN.md SC5a
+ */
+final class KdvGexProvisionService
+{
+    public const DEFAULT_CRM_ROOT = '/var/www/dg-crm';
+    public const DEFAULT_SHARED_ROOT = '/var/www/dg-crm/shared';
+    public const DEFAULT_STORAGE_ROOT = '/mnt/data/crm-storage';
+    public const DEFAULT_PHP_FPM = 'unix:/run/php/php8.5-fpm.sock';
+    public const DEFAULT_NGINX_AVAILABLE = '/etc/nginx/sites-available';
+    public const DEFAULT_NGINX_ENABLED = '/etc/nginx/sites-enabled';
+
+    /**
+     * @param array{
+     *   crm_root?: string,
+     *   shared_root?: string,
+     *   storage_root?: string,
+     *   php_fpm?: string,
+     *   nginx_available?: string,
+     *   nginx_enabled?: string,
+     *   customer_id?: int,
+     *   apply?: bool,
+     *   tls?: bool
+     * } $opts
+     * @return array{
+     *   ok: bool,
+     *   fqdn: string,
+     *   login_url: string,
+     *   install_url: string,
+     *   instance_root: string,
+     *   storage_path: string,
+     *   nginx_available_path: string,
+     *   nginx_enabled_path: string,
+     *   db_name_hint: string,
+     *   nginx_conf: string,
+     *   certbot_cmd: string,
+     *   applied: bool,
+     *   steps: list<array{step: string, ok: bool, detail: string}>,
+     *   error: string|null
+     * }
+     */
+    public static function buildPlan(string $fqdn, array $opts = []): array
+    {
+        $fqdn = self::normalizeFqdn($fqdn);
+        $customerId = (int) ($opts['customer_id'] ?? 0);
+        $empty = self::emptyResult($fqdn);
+
+        if ($fqdn === '') {
+            return $empty + ['ok' => false, 'error' => 'FQDN fehlt.'];
+        }
+
+        if ($customerId > 0) {
+            if (!KdvKundeSubdomain::isManagedAutoHost($fqdn, $customerId)) {
+                return $empty + [
+                    'ok' => false,
+                    'error' => 'FQDN passt nicht zur Auto-Subdomain der Kundennummer.',
+                ];
+            }
+        } elseif (!KdvKundeSubdomain::isManagedAutoHost($fqdn)) {
+            return $empty + [
+                'ok' => false,
+                'error' => 'Nur Auto-Subdomains {id}.{base} — kein Ops-/Kunden-FQDN.',
+            ];
+        }
+
+        $crmRoot = self::normalizePath((string) ($opts['crm_root'] ?? self::DEFAULT_CRM_ROOT));
+        $sharedRoot = self::normalizePath((string) ($opts['shared_root'] ?? self::DEFAULT_SHARED_ROOT));
+        $storageRoot = self::normalizePath((string) ($opts['storage_root'] ?? self::DEFAULT_STORAGE_ROOT));
+        $phpFpm = trim((string) ($opts['php_fpm'] ?? self::DEFAULT_PHP_FPM));
+        if ($phpFpm === '') {
+            $phpFpm = self::DEFAULT_PHP_FPM;
+        }
+        $nginxAvailable = self::normalizePath((string) ($opts['nginx_available'] ?? self::DEFAULT_NGINX_AVAILABLE));
+        $nginxEnabled = self::normalizePath((string) ($opts['nginx_enabled'] ?? self::DEFAULT_NGINX_ENABLED));
+
+        $instanceRoot = $crmRoot . '/instances/' . $fqdn;
+        $storagePath = $storageRoot . '/' . $fqdn;
+        $nginxAvailablePath = $nginxAvailable . '/' . $fqdn;
+        $nginxEnabledPath = $nginxEnabled . '/' . $fqdn;
+        $dbNameHint = self::databaseNameForFqdn($fqdn);
+        $loginUrl = 'https://' . $fqdn . '/login';
+        $installUrl = 'https://' . $fqdn . '/install.php';
+        $certbotCmd = 'certbot --nginx -d ' . $fqdn;
+        $nginxConf = self::renderNginxConf($fqdn, $instanceRoot, $sharedRoot, $phpFpm);
+
+        $steps = [
+            [
+                'step' => 'Instanz-Hülle',
+                'ok' => true,
+                'detail' => $instanceRoot . '/{public,config,logs} + public/index.php-Stub',
+            ],
+            [
+                'step' => 'Storage-Symlink',
+                'ok' => true,
+                'detail' => $instanceRoot . '/storage → ' . $storagePath,
+            ],
+            [
+                'step' => 'nginx-vHost',
+                'ok' => true,
+                'detail' => $nginxAvailablePath . ' → sites-enabled · root …/public',
+            ],
+            [
+                'step' => 'MariaDB (Hinweis)',
+                'ok' => true,
+                'detail' => 'eine DB/User pro Instanz, Name-Hinweis: ' . $dbNameHint . ' — Locals nur unter Instanz-config/',
+            ],
+            [
+                'step' => 'TLS (certbot)',
+                'ok' => true,
+                'detail' => $certbotCmd . ' — nur nach DNS (DS5) und Freigabe',
+            ],
+        ];
+
+        $result = [
+            'ok' => true,
+            'fqdn' => $fqdn,
+            'login_url' => $loginUrl,
+            'install_url' => $installUrl,
+            'instance_root' => $instanceRoot,
+            'storage_path' => $storagePath,
+            'nginx_available_path' => $nginxAvailablePath,
+            'nginx_enabled_path' => $nginxEnabledPath,
+            'db_name_hint' => $dbNameHint,
+            'nginx_conf' => $nginxConf,
+            'certbot_cmd' => $certbotCmd,
+            'applied' => false,
+            'steps' => $steps,
+            'error' => null,
+        ];
+
+        $apply = !empty($opts['apply']);
+        $tls = !empty($opts['tls']);
+        if (!$apply) {
+            return $result;
+        }
+
+        return self::applyLocally($result, $tls);
+    }
+
+    /**
+     * Plan aus KDV-Kundennummer (Hostname über KdvKundeSubdomain).
+     *
+     * @param array<string, mixed> $opts
+     * @return array<string, mixed>
+     */
+    public static function buildPlanForCustomerId(int $customerId, array $opts = []): array
+    {
+        if ($customerId < 1) {
+            return self::emptyResult('') + [
+                'ok' => false,
+                'error' => 'KDV-Kundennummer muss >= 1 sein.',
+            ];
+        }
+        $opts['customer_id'] = $customerId;
+        $fqdn = KdvKundeSubdomain::hostnameForId($customerId);
+
+        return self::buildPlan($fqdn, $opts);
+    }
+
+    public static function databaseNameForFqdn(string $fqdn): string
+    {
+        $fqdn = self::normalizeFqdn($fqdn);
+        $slug = strtolower(str_replace(['.', '-'], '_', $fqdn));
+        $slug = preg_replace('/[^a-z0-9_]/', '', $slug) ?? '';
+        $slug = trim($slug, '_');
+        if ($slug === '') {
+            return 'dg_instance';
+        }
+
+        return 'dg_' . $slug;
+    }
+
+    public static function nginxTemplatePath(): string
+    {
+        $root = defined('DG_ROOT') ? DG_ROOT : dirname(__DIR__, 2);
+
+        return $root . '/deploy/shared-core/nginx-instance.conf.example';
+    }
+
+    public static function publicIndexTemplatePath(): string
+    {
+        $root = defined('DG_ROOT') ? DG_ROOT : dirname(__DIR__, 2);
+
+        return $root . '/deploy/shared-core/public-index.php.example';
+    }
+
+    /**
+     * @param array{
+     *   fqdn: string,
+     *   instance_root: string,
+     *   storage_path: string,
+     *   nginx_available_path: string,
+     *   nginx_enabled_path: string,
+     *   nginx_conf: string,
+     *   certbot_cmd: string,
+     *   login_url: string,
+     *   install_url: string,
+     *   db_name_hint: string,
+     *   steps: list<array{step: string, ok: bool, detail: string}>,
+     *   ...
+     * } $plan
+     * @return array<string, mixed>
+     */
+    private static function applyLocally(array $plan, bool $tls): array
+    {
+        $steps = [];
+        $instanceRoot = (string) $plan['instance_root'];
+        $storagePath = (string) $plan['storage_path'];
+        $nginxAvailablePath = (string) $plan['nginx_available_path'];
+        $nginxEnabledPath = (string) $plan['nginx_enabled_path'];
+        $nginxConf = (string) $plan['nginx_conf'];
+
+        try {
+            self::ensureDir($instanceRoot . '/public');
+            self::ensureDir($instanceRoot . '/config');
+            self::ensureDir($instanceRoot . '/logs');
+            self::ensureDir($storagePath);
+
+            $stubSrc = self::publicIndexTemplatePath();
+            $stubDst = $instanceRoot . '/public/index.php';
+            if (!is_readable($stubSrc)) {
+                throw new RuntimeException('public-index Stub fehlt: ' . $stubSrc);
+            }
+            if (!is_file($stubDst)) {
+                if (!copy($stubSrc, $stubDst)) {
+                    throw new RuntimeException('Stub konnte nicht nach public/index.php kopiert werden.');
+                }
+            }
+
+            $storageLink = $instanceRoot . '/storage';
+            if (!(is_link($storageLink) || is_dir($storageLink) || is_file($storageLink))) {
+                if (!self::linkStorage($storagePath, $storageLink)) {
+                    throw new RuntimeException('Storage-Symlink fehlgeschlagen: ' . $storageLink);
+                }
+            }
+
+            $steps[] = [
+                'step' => 'Instanz-Hülle',
+                'ok' => true,
+                'detail' => $instanceRoot . ' angelegt',
+            ];
+            $steps[] = [
+                'step' => 'Storage-Symlink',
+                'ok' => true,
+                'detail' => $storageLink . ' → ' . $storagePath,
+            ];
+        } catch (Throwable $e) {
+            $steps[] = [
+                'step' => 'Instanz-Hülle',
+                'ok' => false,
+                'detail' => $e->getMessage(),
+            ];
+
+            return array_merge($plan, [
+                'ok' => false,
+                'applied' => false,
+                'steps' => $steps,
+                'error' => $e->getMessage(),
+            ]);
+        }
+
+        try {
+            $nginxDir = dirname($nginxAvailablePath);
+            if (!is_dir($nginxDir)) {
+                throw new RuntimeException('nginx sites-available fehlt: ' . $nginxDir);
+            }
+            if (file_put_contents($nginxAvailablePath, $nginxConf) === false) {
+                throw new RuntimeException('nginx-Config schreiben fehlgeschlagen.');
+            }
+            if (!is_link($nginxEnabledPath) && !is_file($nginxEnabledPath)) {
+                if (!self::linkOrCopyFile($nginxAvailablePath, $nginxEnabledPath)) {
+                    throw new RuntimeException('sites-enabled Symlink fehlgeschlagen.');
+                }
+            }
+            $steps[] = [
+                'step' => 'nginx-vHost',
+                'ok' => true,
+                'detail' => $nginxAvailablePath,
+            ];
+        } catch (Throwable $e) {
+            $steps[] = [
+                'step' => 'nginx-vHost',
+                'ok' => false,
+                'detail' => $e->getMessage(),
+            ];
+
+            return array_merge($plan, [
+                'ok' => false,
+                'applied' => false,
+                'steps' => array_merge($steps, [
+                    [
+                        'step' => 'MariaDB (Hinweis)',
+                        'ok' => true,
+                        'detail' => 'Name-Hinweis: ' . $plan['db_name_hint'] . ' — manuell',
+                    ],
+                    [
+                        'step' => 'TLS (certbot)',
+                        'ok' => false,
+                        'detail' => 'übersprungen (nginx fehlgeschlagen)',
+                    ],
+                ]),
+                'error' => $e->getMessage(),
+            ]);
+        }
+
+        $steps[] = [
+            'step' => 'MariaDB (Hinweis)',
+            'ok' => true,
+            'detail' => 'Name-Hinweis: ' . $plan['db_name_hint'] . ' — Locals nur unter Instanz-config/ (nicht auto)',
+        ];
+
+        if ($tls) {
+            $cmd = (string) $plan['certbot_cmd'];
+            $out = [];
+            $code = 1;
+            exec($cmd . ' 2>&1', $out, $code);
+            $steps[] = [
+                'step' => 'TLS (certbot)',
+                'ok' => $code === 0,
+                'detail' => $code === 0 ? 'Zertifikat OK' : ('Exit ' . $code . ': ' . implode(' ', $out)),
+            ];
+            if ($code !== 0) {
+                return array_merge($plan, [
+                    'ok' => false,
+                    'applied' => true,
+                    'steps' => $steps,
+                    'error' => 'certbot fehlgeschlagen',
+                ]);
+            }
+        } else {
+            $steps[] = [
+                'step' => 'TLS (certbot)',
+                'ok' => true,
+                'detail' => 'nicht ausgeführt (tls=false) — ' . $plan['certbot_cmd'],
+            ];
+        }
+
+        return array_merge($plan, [
+            'ok' => true,
+            'applied' => true,
+            'steps' => $steps,
+            'error' => null,
+        ]);
+    }
+
+    /**
+     * Symlink auf Unix; unter Windows Junction bzw. leeres Dir + Zielmarker (Selftest).
+     */
+    private static function linkStorage(string $target, string $link): bool
+    {
+        if (@symlink($target, $link)) {
+            return true;
+        }
+        if (DIRECTORY_SEPARATOR !== '\\') {
+            return false;
+        }
+        // Fehlgeschlagener Symlink kann eine leere Datei hinterlassen
+        clearstatcache(true, $link);
+        if (is_file($link) && !is_dir($link) && !is_link($link)) {
+            @unlink($link);
+        }
+        $linkWin = str_replace('/', '\\', $link);
+        $targetWin = str_replace('/', '\\', $target);
+        $cmd = 'cmd /c mklink /J "' . $linkWin . '" "' . $targetWin . '"';
+        $out = [];
+        $code = 1;
+        @exec($cmd, $out, $code);
+        clearstatcache(true, $link);
+        if ($code === 0 && (is_link($link) || is_dir($link))) {
+            return true;
+        }
+        // Letzter Fallback (Dev/Windows): echtes Verzeichnis + Marker
+        clearstatcache(true, $link);
+        if (is_dir($link) || @mkdir($link, 0775, true)) {
+            @file_put_contents($link . DIRECTORY_SEPARATOR . '.storage-target', $target . "\n");
+
+            return true;
+        }
+
+        return false;
+    }
+
+    /** Symlink für Dateien; Windows-Fallback: Kopie (nur Selftest/Dev). */
+    private static function linkOrCopyFile(string $target, string $link): bool
+    {
+        if (@symlink($target, $link)) {
+            return true;
+        }
+
+        return @copy($target, $link);
+    }
+
+    public static function renderNginxConf(
+        string $fqdn,
+        string $instanceRoot,
+        string $sharedRoot,
+        string $phpFpm = self::DEFAULT_PHP_FPM
+    ): string {
+        $path = self::nginxTemplatePath();
+        if (!is_readable($path)) {
+            throw new RuntimeException('nginx-Vorlage fehlt: ' . $path);
+        }
+        $tpl = (string) file_get_contents($path);
+        $map = [
+            '__FQDN__' => self::normalizeFqdn($fqdn),
+            '__INSTANCE_ROOT__' => self::normalizePath($instanceRoot),
+            '__SHARED_ROOT__' => self::normalizePath($sharedRoot),
+            '__PHP_FPM__' => trim($phpFpm) !== '' ? trim($phpFpm) : self::DEFAULT_PHP_FPM,
+        ];
+
+        return str_replace(array_keys($map), array_values($map), $tpl);
+    }
+
+    private static function ensureDir(string $path): void
+    {
+        if (is_dir($path)) {
+            return;
+        }
+        if (!mkdir($path, 0775, true) && !is_dir($path)) {
+            throw new RuntimeException('Verzeichnis nicht anlegbar: ' . $path);
+        }
+    }
+
+    private static function normalizeFqdn(string $fqdn): string
+    {
+        $fqdn = strtolower(trim($fqdn));
+        $fqdn = preg_replace('#^https?://#', '', $fqdn) ?? $fqdn;
+        $fqdn = explode('/', $fqdn, 2)[0];
+        $fqdn = rtrim($fqdn, '.');
+
+        return $fqdn;
+    }
+
+    private static function normalizePath(string $path): string
+    {
+        $path = str_replace('\\', '/', trim($path));
+        $path = rtrim($path, '/');
+
+        return $path === '' ? '/' : $path;
+    }
+
+    /**
+     * @return array{
+     *   ok: bool,
+     *   fqdn: string,
+     *   login_url: string,
+     *   install_url: string,
+     *   instance_root: string,
+     *   storage_path: string,
+     *   nginx_available_path: string,
+     *   nginx_enabled_path: string,
+     *   db_name_hint: string,
+     *   nginx_conf: string,
+     *   certbot_cmd: string,
+     *   applied: bool,
+     *   steps: list<array{step: string, ok: bool, detail: string}>,
+     *   error: string|null
+     * }
+     */
+    private static function emptyResult(string $fqdn): array
+    {
+        return [
+            'ok' => false,
+            'fqdn' => $fqdn,
+            'login_url' => $fqdn !== '' ? 'https://' . $fqdn . '/login' : '',
+            'install_url' => $fqdn !== '' ? 'https://' . $fqdn . '/install.php' : '',
+            'instance_root' => '',
+            'storage_path' => '',
+            'nginx_available_path' => '',
+            'nginx_enabled_path' => '',
+            'db_name_hint' => '',
+            'nginx_conf' => '',
+            'certbot_cmd' => '',
+            'applied' => false,
+            'steps' => [],
+            'error' => null,
+        ];
+    }
+}

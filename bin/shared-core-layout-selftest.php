@@ -25,10 +25,15 @@ function sc_ok(bool $cond, string $msg): void
 }
 
 $example = $root . '/deploy/shared-core/public-index.php.example';
+$nginxExample = $root . '/deploy/shared-core/nginx-instance.conf.example';
 $readme = $root . '/deploy/shared-core/README.md';
 
 sc_ok(is_readable($example), 'deploy/shared-core/public-index.php.example lesbar');
+sc_ok(is_readable($nginxExample), 'deploy/shared-core/nginx-instance.conf.example lesbar');
 sc_ok(is_readable($readme), 'deploy/shared-core/README.md lesbar');
+$nginxTplBody = is_readable($nginxExample) ? (string) file_get_contents($nginxExample) : '';
+sc_ok(str_contains($nginxTplBody, '__FQDN__'), 'nginx Vorlage Platzhalter __FQDN__');
+sc_ok(str_contains($nginxTplBody, 'DG_INSTANCE_ROOT'), 'nginx Vorlage DG_INSTANCE_ROOT');
 
 $deployShared = $root . '/bin/deploy-shared-core.sh';
 sc_ok(is_readable($deployShared), 'bin/deploy-shared-core.sh lesbar (SC4b)');
