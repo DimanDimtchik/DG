@@ -6,7 +6,7 @@
 > Bei Installation **abfragen/bestätigen** und den Kunden **klar informieren**.  
 > **Kein** Domainverkauf (INWX) · **kein** Mailbox-Verkauf · **kein** Tenant-Firmenname im Kern.
 
-Stand: **2026-12-06** · Shop-Ist: Domain optional im Checkout, API/Gates verlangen heute noch FQDN · Shared Core: [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) · Shop: [`SHOP-TODO.md`](SHOP-TODO.md)
+Stand: **2026-12-07** · Shop/API/Gates Auto-Host **DS0–DS4 ✅** · DNS/TLS-Spec **DS5 ✅** · Shared Core: [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) · Shop: [`SHOP-TODO.md`](SHOP-TODO.md)
 
 ---
 
@@ -34,7 +34,7 @@ Stand: **2026-12-06** · Shop-Ist: Domain optional im Checkout, API/Gates verlan
 | Auto-Hostname `{id}.ganz-soft.de` | ✅ DS2 `KdvKundeSubdomain` + Selftest |
 | Host-Stamm-Config (Beispiel) | ✅ DS1 `config/kunde-subdomain.local.example.php` |
 | KDV-UI/Gates ohne Kunden-FQDN | ✅ DS4 Form optional · Gate G4/G7 Auto-Pfad · Provision „Adresse zuweisen“ |
-| DNS/TLS Wildcard oder Auto-A + LE | ❌ Ops offen (DS5) |
+| DNS/TLS Wildcard oder Auto-A + LE | ✅ Spec DS5 — Wildcard-A + LE pro Host ([`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md); Live-DNS erst mit Freigabe) |
 | Shared-Core-Hülle ohne Fremdhoster-Domain-API | ❌ Bereitstellung-Pfad noch Hoster-gebunden (DS6) |
 | Install-Wizard Abfrage + Info | ❌ fehlt (DS7) |
 
@@ -76,15 +76,23 @@ Token: 🟢 Doc · 🟡 Code · 🔴 Ops/DNS/Mensch
 | **DS2** | Generator + Uniqueness: `{id}.ganz-soft.de` · Selftest offline | 🟡 | [x] 2026-12-06 |
 | **DS3** | Shop/API: leere Domain → Auto-Host · `website_intent=false` · Response mit Login-URL | 🟡 | [x] 2026-12-06 |
 | **DS4** | KDV-Gates/UI: Auto-Host erlauben · Provision ohne Kunden-FQDN | 🟡 | [x] 2026-12-06 |
-| **DS5** | Ops-Spec DNS/TLS: Wildcard `*.ganz-soft.de` **oder** pro Host A+LE (GEX) | 🟢🔴 | [ ] |
+| **DS5** | Ops-Spec DNS/TLS: Wildcard `*.ganz-soft.de` **oder** pro Host A+LE (GEX) | 🟢🔴 | [x] 2026-12-07 · Spec [`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md) (Live-DNS offen) |
 | **DS6** | GEX-Provision-Pfad: Instanz-Hülle + vHost/Cert für Auto-Subdomain (kein KAS-Pflicht) | 🟡🔴 | [ ] |
 | **DS7** | Install-Wizard: Abfrage/Bestätigung + verständliche Info-Texte | 🟡 | [ ] |
 | **DS8** | Smoke Dev: leerer Domainwunsch → Host lebt · `/login` · Kunde sieht URL | 🔴 | [ ] |
 
 **Chat-Prompt (nächste Mini-ID):**  
-`Nur Mini-ID DS5 laut docs/KUNDE-SUBDOMAIN-REST-PLAN.md. Ops-Spec DNS/TLS: Wildcard *.ganz-soft.de oder pro Host A+LE (GEX). Kein Live-Cutover ohne Freigabe.`
+`Nur Mini-ID DS6 laut docs/KUNDE-SUBDOMAIN-REST-PLAN.md. GEX-Provision-Pfad: Instanz-Hülle + vHost/Cert für Auto-Subdomain (kein KAS-Pflicht). DNS/TLS gemäß DS5. Kein Live ohne Freigabe.`
 
-**Empfohlene Reihenfolge:** DS0 ✅ → DS1 ✅ → DS2 ✅ → DS3 ✅ → DS4 ✅ → DS5 → DS6 → DS7 → DS8.
+**Empfohlene Reihenfolge:** DS0 ✅ → DS1 ✅ → DS2 ✅ → DS3 ✅ → DS4 ✅ → DS5 ✅ → DS6 → DS7 → DS8.
+
+---
+
+## DS5 — DNS/TLS (2026-12-07) ✅ Spec
+
+Kurz: **DNS** = Wildcard-A `*.ganz-soft.de` → GEX · **TLS** = LE **pro** `{id}` via HTTP-01 · reserved Labels explizit · Catch-all ohne Tenant-Leak · **kein** Live ohne Freigabe.
+
+Volltext + Checkliste: [`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md).
 
 ---
 
@@ -107,6 +115,7 @@ Token: 🟢 Doc · 🟡 Code · 🔴 Ops/DNS/Mensch
 | [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) | `instances/<fqdn>/` |
 | [`MULTI-FIRMA-KONZEPT.md`](MULTI-FIRMA-KONZEPT.md) § Provision | Gates / Domain |
 | [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md) | benannte `*.ganz-soft.de`-Hosts (Reserveliste) |
+| [`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md) | DS5 Ops-Spec DNS Wildcard + TLS pro Host |
 | `config/kunde-subdomain.local.example.php` | Host-Stamm + reserved_labels (DS1) |
 | `src/Kdv/KdvKundeSubdomain.php` | Generator + reserved/occupied Guard (DS2) |
 | `bin/kunde-subdomain-ds2-selftest.php` | Offline-Selftest DS2 |

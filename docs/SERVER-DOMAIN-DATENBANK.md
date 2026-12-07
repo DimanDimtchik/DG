@@ -37,6 +37,7 @@ Instanzen: **gleicher Code** · **eigene DB** · **eigene Instanz-Dateien** (`co
 | **kasse.ganz-soft.de** | w0217246 | d0472650 | Kasse | Kassensystem |
 | **license-server.ganz-soft.de** | **GEX45** (Alt: w0217246) | **`license_ganz_soft`** (Alt: `d048ba6c`) | Lizenzserver | LicenseGuard + KDV · Cutover [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md) ✅ 2026-12-04 |
 | **wg.ganz-soft.de** | w0217246 | — | WG-Tool | Experiment |
+| **`{id}.ganz-soft.de`** | **GEX45** (Soll DS5) | eigene Instanz-DB | CRM Auto-Subdomain | Kunde ohne eigene Domain · Spec [`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md) · Wildcard-A → GEX · LE pro Host · **kein** Live ohne Freigabe |
 
 ---
 
