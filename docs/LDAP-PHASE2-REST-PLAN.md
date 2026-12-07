@@ -105,6 +105,7 @@ LDAP sollte **Telefonbuch** liefern (CRM-Kontakte → OpenStage 40 / SIP / PC). 
 | Kontakt → LDAP Telefonbuch | ✅ Mapper **LT3** · Writer **LT4** · Hook **LT5** · CLI **LT6** · Ops **LT7** · Freigabe/Smoke **LT8** |
 | `ldap-phonebook.local.php` | Example **LT4 ✅** · Live Dev **LT7/LT8 ✅** (`enabled=true` nach LT8-Smoke) |
 | OpenStage/PC liest CRM-Kontakte | ⚠️ Checkliste **LT9 ✅** · Gerätetest Mensch (LT9b–d) offen |
+| Closeout Login≠Telefonbuch | ✅ **LT10** Docs/UI Klartext · Produkt-Login **local** |
 
 ---
 
@@ -142,11 +143,12 @@ Ops-Protokolle unter „Archiv LP*“ bleiben als **Nachweis was passiert ist** 
 | **LT7** | Hetzner gex45-1 Ops: `ou=phonebook` + Read-ACL · Config live | 🔴 | [x] 2026-12-07 · `ou=phonebook` · Writer/Reader · ACL · `instances/ganz-om.de/config/ldap-phonebook.local.php` `enabled=false` |
 | **LT8** | Smoke: Kontakt mit Tel → `ldapsearch` zeigt Eintrag | 🔴 | [x] 2026-12-07 · Shared-Core-Upload · `enabled=true` · Writer upsert id=1 · Reader `ldapsearch` `# numEntries: 1` |
 | **LT9** | Ops-Checkliste OpenStage 40 + PC (Mensch im LAN) | 🟢🔴 | [x] 2026-12-07 · [`LDAP-OPENSTAGE-PC-CHECKLISTE.md`](LDAP-OPENSTAGE-PC-CHECKLISTE.md) · Gerätetest LT9b–d Mensch offen |
-| **LT10** | Closeout: Integration/TODOS · Login≠Telefonbuch | 🟢 | [ ] |
+| **LT10** | Closeout: Integration/TODOS · Login≠Telefonbuch | 🟢 | [x] 2026-12-07 · Docs/UI Klartext · Settings-Tab „Anmeldung“ · Produkt **local** · kein Auth-Umbau |
 
-**Reihenfolge:** LT0 ✅ → … → LT8 ✅ → LT9 ✅ → LT10.  
-**Nächster Chat-Prompt:**  
-`Nur Mini-ID LT10 laut docs/LDAP-PHASE2-REST-PLAN.md. Closeout: Integration/TODOS · Login≠Telefonbuch klar. Kein Auth-Umbau.`
+**Reihenfolge:** LT0 ✅ → … → LT10 ✅.  
+**Serie LT\* Telefonbuch-Code/Ops geschlossen.** Offen nur Mensch-Gerätetest LT9b–d ([`LDAP-OPENSTAGE-PC-CHECKLISTE.md`](LDAP-OPENSTAGE-PC-CHECKLISTE.md)).  
+**Nächster Chat-Prompt (außerhalb LT\*):**  
+`Phase C ERiC/IQ laut docs/IQ-STROM-HETZNER-TODO.md` · optional License L10 · Gerätetest OpenStage/PC Mensch.
 
 ---
 
@@ -204,7 +206,7 @@ flowchart LR
 | Live-Tree | Kopien dürfen vorerst in `src/` bleiben (Modus **local** → greift nicht); Produktziel Login-LDAP = aus |
 | Produktregel | CRM-Anmeldung **ohne** LDAP |
 | Probe gex45-1 | Auth **local**; Telefonbuch = andere Config/OU |
-| UI „Anmeldung / LDAP“ | Später LT10: Klartext Login lokal / Telefonbuch separat |
+| UI „Anmeldung“ | ✅ **LT10:** Klartext Login lokal / Telefonbuch separat |
 | Anderes Projekt | Archiv-Ordner oder Tag auschecken — nicht aus dem Telefonbuch-Pfad „weiterentwickeln“ |
 
 ---
@@ -227,7 +229,7 @@ Technik-Ist (darf bleiben, ohne Login-Produkt-Haken): php-ldap, OpenLDAP STARTTL
 - [ ] Kontakt Telefon löschen / Kontakt löschen → LDAP-Eintrag weg oder ohne Nummer
 - [x] `ldapsearch` (Ops) zeigt `telephoneNumber` / Name (**LT8**)
 - [x] Ops-Checkliste OpenStage 40 + PC (**LT9** Doc) · Gerätetest Mensch [`LDAP-OPENSTAGE-PC-CHECKLISTE.md`](LDAP-OPENSTAGE-PC-CHECKLISTE.md) LT9b–d
-- [ ] CRM-Login weiterhin **nur lokal** (kein LDAP-Bind beim `/login`) — Closeout LT10
+- [x] CRM-Login weiterhin **nur lokal** (kein LDAP-Bind beim `/login`) — Closeout **LT10** 2026-12-07 (Docs/UI; kein Auth-Umbau)
 
 ### LT7 — Ops-Nachweis (ohne Secrets)
 

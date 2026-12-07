@@ -138,6 +138,6 @@ Werte in der Telefon-UI (Menüpfade je Firmware leicht abweichend: **Einstellung
 
 ## Referenzen
 
-- `docs/LDAP-PHASE2-REST-PLAN.md` — LT7 OU/ACL · LT8 Freigabe/Smoke · weiter LT10
+- `docs/LDAP-PHASE2-REST-PLAN.md` — LT7 OU/ACL · LT8 Freigabe/Smoke · LT10 Closeout ✅
 - `docs/LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md` §8 Lesesicht
 - Server-Ops (nicht Git): `/root/dg-ldap-ops/README.txt` · `phonebook-reader.pass`

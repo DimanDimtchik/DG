@@ -3,10 +3,10 @@
 Stand: **2026-12-07** · Zielhost Server **gex45-1** (Anbieter **Hetzner**, HEL1; Kurz `gex45`/`GEX45`/`Hetzner` = dieselbe Maschine). CRM ist **LDAP-Client** — kein Verzeichnisdienst-Code im Produkt. Login-LDAP-Snapshot: [`archive/ldap-crm-login/`](../archive/ldap-crm-login/README.md).
 
 **Produktziel (verbindlich):** LDAP = **Telefonbuch** aus CRM-Kontakten für OpenStage 40 / SIP / PC.  
-**Ein Plan:** [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) — Fehler F1–F4, Login-Abnahmen LP* ❌ FEHLERHAFT zurückgesetzt, Fortsetzung Mini-IDs **LT0–LT10** (**LT0–LT9 ✅**, weiter **LT10**).  
-**DN/Attribute:** [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) (LT2) · Mapper/Writer/Hook/CLI LT3–LT6 · Ops LT7–LT8 · Gerät-Checkliste [`LDAP-OPENSTAGE-PC-CHECKLISTE.md`](LDAP-OPENSTAGE-PC-CHECKLISTE.md) (LT9).
+**Ein Plan:** [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) — Fehler F1–F4, Login-Abnahmen LP* ❌ FEHLERHAFT zurückgesetzt, Mini-IDs **LT0–LT10 ✅**.  
+**DN/Attribute:** [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) (LT2) · Mapper/Writer/Hook/CLI LT3–LT6 · Ops LT7–LT8 · Gerät-Checkliste [`LDAP-OPENSTAGE-PC-CHECKLISTE.md`](LDAP-OPENSTAGE-PC-CHECKLISTE.md) (LT9) · Closeout LT10.
 
-**CRM-Login:** **lokal** (`dg_users` / `password_hash`) — **ohne** LDAP.  
+**CRM-Login:** **lokal** (`dg_users` / `password_hash`) — **ohne** LDAP (**LT10** Docs/UI bestätigt).  
 **WordPress / dg-user:** tot / nicht weiterverfolgen.
 
 ---
@@ -51,7 +51,7 @@ Entscheidungen **T1–T7 FINAL:** Plan § Telefonbuch — Entscheidungen.
 | `src/Settings/LdapSettings.php` | Modus local / hybrid / ldap_only, JIT-Flag |
 | `src/Auth/AuthService.php` | Login: LDAP zuerst (wenn aktiv), sonst lokal |
 | `src/User/UserRepository.php` | `syncFromLdap()` — Update oder JIT-Anlage |
-| Einstellungen → Organisation → **Anmeldung / LDAP** | UI + Readiness |
+| Einstellungen → Organisation → **Anmeldung** | UI + Readiness (LT10: Login lokal ≠ Telefonbuch) |
 | `bin/ldap-readiness.php` | CLI-Check vor Go-Live |
 | `src/Ldap/ContactToLdapMapper.php` | LT3: Kontakt → DN/`inetOrgPerson`-Attribute (offline) |
 | `bin/ldap-phonebook-lt3-selftest.php` | LT3 Offline-Selftest |
@@ -108,8 +108,9 @@ Zerlegt in [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md). **Soll:** Tel
 
 ### 3. CRM-Login
 
-Einstellungen → Organisation → **Anmeldung / LDAP**: Modus **local** (Produkt).  
-Hybrid/`ldap_only` = Code vorhanden, **kein** Produktziel (LP* ❌ FEHLERHAFT).
+Einstellungen → Organisation → **Anmeldung**: Modus **local** (Produkt, LT10 Klartext).  
+Hybrid/`ldap_only` = Code vorhanden, **kein** Produktziel (LP* ❌ FEHLERHAFT).  
+LDAP-Telefonbuch = eigene Server-Config (`ldap-phonebook.local.php`) — nicht dieser Anmelde-Tab.
 
 ---
 
@@ -186,13 +187,13 @@ Früher abgehakt als Produkt-Go-Live. **Gilt nicht** — falsches Ziel (siehe Pl
 - [x] Freigabe `enabled=true` + Smoke Kontakt→Reader-`ldapsearch` (LT8 2026-12-07)
 - [ ] Löschen/ohne Nummer → LDAP nachgezogen
 - [x] Ops-Checkliste OpenStage 40 / PC (LT9 2026-12-07) — [`LDAP-OPENSTAGE-PC-CHECKLISTE.md`](LDAP-OPENSTAGE-PC-CHECKLISTE.md) · Gerätetest Mensch offen
-- [ ] CRM-Login nur lokal (Produkt T1 — Closeout LT10)
+- [x] CRM-Login nur lokal (Produkt T1 — Closeout **LT10** 2026-12-07: Docs/UI Klartext, kein Auth-Umbau)
 
 ---
 
 ## Referenzen
 
-- `docs/LDAP-PHASE2-REST-PLAN.md` — **der** LDAP-Plan (Fehler, LP* zurückgesetzt, LT0–LT9 ✅, weiter LT10)
+- `docs/LDAP-PHASE2-REST-PLAN.md` — **der** LDAP-Plan (Fehler, LP* zurückgesetzt, **LT0–LT10 ✅**)
 - `docs/LDAP-OPENSTAGE-PC-CHECKLISTE.md` — LT9 OpenStage/PC (Mensch im LAN)
 - `docs/LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md` — DN/`employeeNumber`/Attribute (LT2)
 - `src/Ldap/ContactToLdapMapper.php` — Kontakt → DN/Attribute (LT3)

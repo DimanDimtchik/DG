@@ -72,10 +72,13 @@ final class SettingsRegistry
                         'kichel_aliases' => ['allgemeine einstellungen', 'crm optionen'],
                     ],
                     'ldap' => [
-                        'label' => 'Anmeldung / LDAP',
-                        'lead' => 'Externes Verzeichnis (LDAP): hybrid oder nur LDAP — lokale Vorbereitung und Live auf Root-Server.',
+                        'label' => 'Anmeldung',
+                        'lead' => 'CRM-Login lokal. LDAP-Telefonbuch (Kontakte → Telefon/PC) ist getrennt und läuft nicht über diese Login-Einstellungen.',
                         'template' => 'ldap',
-                        'kichel_aliases' => ['ldap', 'login verzeichnis', 'active directory', 'ad anbindung', 'single sign-on'],
+                        'kichel_aliases' => [
+                            'ldap', 'anmeldung', 'login', 'crm login', 'telefonbuch ldap',
+                            'login verzeichnis', 'active directory', 'ad anbindung',
+                        ],
                     ],
                     'nummernkreise' => [
                         'label' => 'Nummernkreise',
