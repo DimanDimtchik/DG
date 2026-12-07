@@ -179,10 +179,8 @@
 
 ### C2 · Auth / Betrieb
 
-- [x] **LDAP Phase 2 Login-Probe (GEX45):** Mini-IDs **LP0–LP10** — historisch Hybrid; **Produktziel verworfen** → CRM-Login **local**  
-  → [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md)
-- [ ] **LDAP Telefonbuch (Auftrag):** CRM-Kontakte → OpenStage/PC · Login lokal · Mini-IDs **LT0–LT10**  
-  → [`LDAP-TELEFONBUCH-REST-PLAN.md`](LDAP-TELEFONBUCH-REST-PLAN.md) · Fach [`LDAP-INTEGRATION.md`](LDAP-INTEGRATION.md) · **LT0 ✅** · weiter LT1
+- [~] **LDAP Phase 2 (Hetzner gex45-1):** Login-Abnahmen **LP0–LP10 ❌ FEHLERHAFT** zurückgesetzt · Telefonbuch **LT0–LT10** (LT0 ✅, weiter LT1) · Login **local**  
+  → [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) · Fach [`LDAP-INTEGRATION.md`](LDAP-INTEGRATION.md)
 - [ ] Backup-Konzept Hetzner (DB + Belege + Zertifikate offline)
 - [ ] Retention / Löschkonzepte Übersicht vervollständigen
 

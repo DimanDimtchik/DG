@@ -65,7 +65,7 @@ Instanzen: **gleicher Code** · **eigene DB** · **eigene Instanz-Dateien** (`co
 
 ## LDAP Auth-Modus je Instanz (Ops, LP10c)
 
-> Stand **2026-12-03** · Nachweis ohne Secrets · Fach: [`LDAP-INTEGRATION.md`](LDAP-INTEGRATION.md) · Plan: [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md)  
+> Stand **2026-12-03** (Ops-Ist) · **2026-12-07:** Login-Produkt-Closeout LP10 ❌ FEHLERHAFT zurückgesetzt — Soll Produkt **local** / LDAP nur Telefonbuch · Fach: [`LDAP-INTEGRATION.md`](LDAP-INTEGRATION.md) · Plan: [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md)  
 > Modus = CRM-Einstellung (`local` / `hybrid` / `ldap_only`). LDAP wirkt nur mit `ldap.local.php` `enabled=true` + erreichbarem Verzeichnis.
 
 | Host / Instanz-Pfad | Server | CRM-Modus | `ldap.local.php` | Readiness | Hinweis |
