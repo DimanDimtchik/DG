@@ -4,7 +4,7 @@
 
 Stand: **2026-12-07** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)** (A→C FiBu/Hetzner · **D0 Lohn:** zuerst Lexware-Office-Niveau, dann SV-Automatik, dann Baulohn-Produkt · D1 Jahresblock). Lohn-Detailquelle: [`LOHNABRECHNUNG-ERWEITERUNG.md`](LOHNABRECHNUNG-ERWEITERUNG.md).
 
-**Nächste Session:** **LDAP LT3+** ([`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md)) — `ContactToLdapMapper` + Offline-Selftest laut [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) · Login lokal · LDAP nur Telefonbuch. Daneben Phase C ERiC/IQ · optional L10. DS0–DS8 ✅ · Shared-Core/PB ✅ · Kichel/SKP Wellen ✅.
+**Nächste Session:** **LDAP LT4+** ([`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md)) — `ldap-phonebook.local.example.php` + `LdapPhonebookWriter` (Dry-Run) laut [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) · Login lokal · LDAP nur Telefonbuch. Daneben Phase C ERiC/IQ · optional L10. DS0–DS8 ✅ · Shared-Core/PB ✅ · Kichel/SKP Wellen ✅.
 
 **Ops-Merkposten (GEX45):** Ollama **SKB1 ✅** + CRM-Proxy **SKC1 ✅** (`llm.ganz-soft.de`) · SearXNG-Proxy **KW1c ✅** (`search.ganz-soft.de`) · OpenHands SearXNG-MCP **KW7 ✅** (`127.0.0.1:8811`). OpenHands **SKP0 ✅** · **SKP1a–e ✅** (`/superkihel` → `https://agent.ganz-soft.de/`, MCP ohne Basic Auth). Details: [`SUPERKICHEL-SKP-PLAN.md`](SUPERKICHEL-SKP-PLAN.md) · [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md).
 
@@ -27,9 +27,9 @@ Stand: **2026-12-07** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZN
 | Kichel MiLoG/SGB | [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md) | **MS0–MS7 ✅** (Welle 1 geschlossen; keine Tarifverträge) |
 | Kichel Web-Recherche | [`KICHEL-WEB-RECHERCHE-PLAN.md`](KICHEL-WEB-RECHERCHE-PLAN.md) | **KW0–KW8 ✅** Web-RAG + Whitelist-Fetch + OpenHands MCP + `needs_web` |
 | Kunde ohne Domain | [`KUNDE-SUBDOMAIN-REST-PLAN.md`](KUNDE-SUBDOMAIN-REST-PLAN.md) | Auto-Host `{id}.ganz-soft.de` · **DS0–DS8 ✅** (Live-Smoke `99999` A→GEX + `/login` 200) |
-| LDAP | [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) · Spec [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) | Ein Plan: Fehler/Korrektur · LP* ❌ FEHLERHAFT · Fortsetzung **LT*** Telefonbuch · Login **lokal** · **LT0–LT2 ✅** · weiter **LT3** |
+| LDAP | [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) · Spec [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) | Ein Plan: Fehler/Korrektur · LP* ❌ FEHLERHAFT · Fortsetzung **LT*** Telefonbuch · Login **lokal** · **LT0–LT3 ✅** · weiter **LT4** |
 
-**Nächster Block:** **LDAP LT3+** ([`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) · Spec [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md)) · parallel möglich Phase C ERiC / IQ-Cutover · optional License **L10**. **PB1–PB5 ✅** · Shared-Core **SC0–SC7 ✅** · **DS0–DS8 ✅**.
+**Nächster Block:** **LDAP LT4+** ([`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) · Spec [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md)) · parallel möglich Phase C ERiC / IQ-Cutover · optional License **L10**. **PB1–PB5 ✅** · Shared-Core **SC0–SC7 ✅** · **DS0–DS8 ✅**.
 
 **Ops 2026-12-04:** Lizenzserver `license-server.ganz-soft.de` All-Inkl → **GEX45 ✅** (DB `license_ganz_soft`, LE, Smoke `/check`+Admin) — [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md). All-Inkl-Quelle noch Rollback-fähig (L10 offen).
 
@@ -107,7 +107,7 @@ Deploy: `bash bin/deploy-via-rsync.sh` (Cloud) oder `deploy.bat` (PC) → `bash 
 - [x] **ARAP-Prozent-Vorschlag:** Code bereits vorhanden; Jahresabschluss nutzt die resultierenden Ledger-/Folgejahresbuchungen, kein separater ARAP-Abschlussprozess
 - [x] **Mobile Apps (Flutter):** Spec [`MOBILE-APPS-PLAN.md`](MOBILE-APPS-PLAN.md) — **M0 ✅** · **M1a–e ✅** · **M2 ✅** · Rest **MA0–MA6 ✅** · FCM-Key je Instanz Ops · MA-Vertiefung [`MOBILE-MA-FLUTTER-REST-PLAN.md`](MOBILE-MA-FLUTTER-REST-PLAN.md) (**MF0–MF7 ✅** · MF6d Mensch / Play Console)
 - [x] **Multi-Firma Betrieb MB1–MB4** — SSO-Secret, Switcher-Smoke, Contact-Export/Import, Provision-Gates (`MULTI-FIRMA-KONZEPT.md` §15); **MB1–MB4 ✅** (KAS-Voll-Lauf nur auf expliziten Befehl)
-- [~] **LDAP Phase 2:** [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) — Login-Abnahmen **LP0–LP10 ❌ FEHLERHAFT** zurückgesetzt · Technik-Ist php-ldap/OpenLDAP auf Hetzner gex45-1 nutzbar · Auftrag Telefonbuch **LT0–LT2 ✅** (T1–T7 FINAL · OpenStage-DN-Spec) · weiter **LT3** · Fach [`LDAP-INTEGRATION.md`](LDAP-INTEGRATION.md) · Spec [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) · Stub [`LDAP-TELEFONBUCH-REST-PLAN.md`](LDAP-TELEFONBUCH-REST-PLAN.md)
+- [~] **LDAP Phase 2:** [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) — Login-Abnahmen **LP0–LP10 ❌ FEHLERHAFT** zurückgesetzt · Technik-Ist php-ldap/OpenLDAP auf Hetzner gex45-1 nutzbar · Auftrag Telefonbuch **LT0–LT3 ✅** (T1–T7 FINAL · OpenStage-DN-Spec · `ContactToLdapMapper`) · weiter **LT4** · Fach [`LDAP-INTEGRATION.md`](LDAP-INTEGRATION.md) · Spec [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) · Stub [`LDAP-TELEFONBUCH-REST-PLAN.md`](LDAP-TELEFONBUCH-REST-PLAN.md)
 - [~] **Amazon Business Stufe 2** — Code A0–A5 ✅ (Selftest `bin/amazon-business-stufe2-selftest.php`) · Fach: [`AMAZON-BUSINESS-STUFE2.md`](AMAZON-BUSINESS-STUFE2.md) · Plan: [`AMAZON-BUSINESS-REST-PLAN.md`](AMAZON-BUSINESS-REST-PLAN.md) · **[x] erst nach Live-Bestellung** · Onboarding API = Mensch parallel
 - [x] **Zeiterfassung Phase 2** — Z2a–Z2e ✅
 - [x] **Zeiterfassung Phase 3 Schichten** — Z3a–Z3d ✅
@@ -256,6 +256,7 @@ Nur **1 Cloud-Chat** + **1 Lokal-Chat** behalten. Agent kann nicht archivieren �
 | `LDAP-INTEGRATION.md` | LDAP Fach: Telefonbuch-Ziel · Login lokal |
 | `LDAP-PHASE2-REST-PLAN.md` | **LDAP-Plan:** Fehler F1–F4 · LP* ❌ · LT0–LT10 Telefonbuch |
 | `LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md` | LT2: DN `employeeNumber={id}` · Attribute OpenStage |
+| `ContactToLdapMapper.php` / `ldap-phonebook-lt3-selftest.php` | LT3: Kontakt → DN/Attribute · Offline-Selftest |
 | `archive/ldap-crm-login/` | Versteckter Snapshot Login-LDAP (nicht löschen; für anderes Projekt) |
 | `LDAP-TELEFONBUCH-REST-PLAN.md` | Stub → PHASE2 (kein zweiter Plan) |
 | `LAGER-WIRTSCHAFT.md` | Lager |

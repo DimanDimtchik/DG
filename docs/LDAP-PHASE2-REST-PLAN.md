@@ -102,7 +102,7 @@ LDAP sollte **Telefonbuch** liefern (CRM-Kontakte → OpenStage 40 / SIP / PC). 
 | php-ldap + OpenLDAP STARTTLS auf gex45-1 | ✅ Technik-Ist LP3 (wiederverwendbar für Telefonbuch) |
 | `ldap.local.php` Auth-Probe | Technik da — **Produkt-Abnahme Login ❌ FEHLERHAFT** |
 | CRM Auth-Modus Produkt | Soll **local** (Probe ggf. noch hybrid → zurück auf local bei LT) |
-| Kontakt → LDAP Telefonbuch | ❌ fehlt |
+| Kontakt → LDAP Telefonbuch | ⚠️ Mapper **LT3 ✅** · Writer/Hook/CLI/Ops noch offen |
 | `ldap-phonebook.local.php` | ❌ fehlt |
 | OpenStage/PC liest CRM-Kontakte | ❌ fehlt |
 
@@ -135,7 +135,7 @@ Ops-Protokolle unter „Archiv LP*“ bleiben als **Nachweis was passiert ist** 
 | **LT0** | Korrektur in **diesem** Plan + Verweise TODOS/Integration (kein Separatplan) | 🟢 | [x] 2026-12-07 · Separatdatei LT0 als Fehler **F4** korrigiert |
 | **LT1** | Entscheidungen T1–T7 + Auth bleibt local dokumentieren | 🟢 | [x] 2026-12-07 |
 | **LT2** | OpenStage-Attribut-/DN-Spec (ohne Code) | 🟢 | [x] 2026-12-07 · [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) |
-| **LT3** | `ContactToLdapMapper` + Offline-Selftest | 🟡 | [ ] |
+| **LT3** | `ContactToLdapMapper` + Offline-Selftest | 🟡 | [x] 2026-12-07 · `src/Ldap/ContactToLdapMapper.php` · `bin/ldap-phonebook-lt3-selftest.php` |
 | **LT4** | `ldap-phonebook.local.example.php` + `LdapPhonebookWriter` (Dry-Run) | 🟡 | [ ] |
 | **LT5** | Hook: Kontakt speichern → Upsert/Delete LDAP | 🟡 | [ ] |
 | **LT6** | CLI `bin/ldap-phonebook-sync.php` (`--dry-run` / `--apply`) | 🟡 | [ ] |
@@ -144,9 +144,9 @@ Ops-Protokolle unter „Archiv LP*“ bleiben als **Nachweis was passiert ist** 
 | **LT9** | Ops-Checkliste OpenStage 40 + PC (Mensch im LAN) | 🟢🔴 | [ ] |
 | **LT10** | Closeout: Integration/TODOS · Login≠Telefonbuch | 🟢 | [ ] |
 
-**Reihenfolge:** LT0 ✅ → LT1 ✅ → LT2 ✅ → LT3 → … → LT10.  
+**Reihenfolge:** LT0 ✅ → LT1 ✅ → LT2 ✅ → LT3 ✅ → LT4 → … → LT10.  
 **Nächster Chat-Prompt:**  
-`Nur Mini-ID LT3 laut docs/LDAP-PHASE2-REST-PLAN.md. ContactToLdapMapper + Offline-Selftest laut docs/LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md. Kein Live-Bind, kein Writer/CLI, kein Auth-Umbau.`
+`Nur Mini-ID LT4 laut docs/LDAP-PHASE2-REST-PLAN.md. ldap-phonebook.local.example.php + LdapPhonebookWriter (Dry-Run) laut docs/LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md. Kein Live-Bind, kein Kontakt-Hook, kein Auth-Umbau.`
 
 ---
 
@@ -305,5 +305,7 @@ WordPress / dg-user **nicht** Teil Phase 2.
 - `docs/SERVER-MIGRATION.md` — Server  
 - `docs/CLOUD-AGENT-ACCESS.md` — SSH / rsync  
 - `src/Contact/ContactRepository.php` — `phone_1` / `phone_2`  
+- `src/Ldap/ContactToLdapMapper.php` — **LT3** Kontakt → DN/Attribute (offline)  
+- `bin/ldap-phonebook-lt3-selftest.php` — **LT3** Offline-Selftest  
 - `src/Auth/LdapAuthenticator.php` — Login-Client im Live-Tree · Archiv-Kopie unter `archive/ldap-crm-login/` · **nicht** Telefonbuch-Writer  
 - `AGENTS.md` — gleicher Code, eigene Instanz-Dateien

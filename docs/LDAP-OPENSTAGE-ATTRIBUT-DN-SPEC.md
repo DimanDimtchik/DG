@@ -240,4 +240,6 @@ CRM-Login bleibt **local** (T1).
 - [x] Kein PHP, kein Secret, kein Tenant-Host in Spec
 - [x] Verweise Plan / Integration / TODOS gesetzt
 
-**Nächste Mini-ID:** **LT3** — `ContactToLdapMapper` + Offline-Selftest **laut dieser Spec**.
+**LT3 ✅ (2026-12-07):** `src/Ldap/ContactToLdapMapper.php` · Offline-Selftest `bin/ldap-phonebook-lt3-selftest.php`.
+
+**Nächste Mini-ID:** **LT4** — `ldap-phonebook.local.example.php` + `LdapPhonebookWriter` (Dry-Run).
