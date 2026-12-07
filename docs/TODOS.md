@@ -26,9 +26,9 @@ Stand: **2026-12-07** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZN
 | Kichel RAG → Training | [`KICHEL-RAG-TRAINING-PLAN.md`](KICHEL-RAG-TRAINING-PLAN.md) · Basis [`KICHEL-PHASE2.md`](KICHEL-PHASE2.md) | **KR0–9 ✅** · **KL0–5 ✅** · **MS0–MS7 ✅** · **KR8b ✅** · **KH0–3 ✅** · **KI0 ✅** · KI1–3/KT/KP gesperrt |
 | Kichel MiLoG/SGB | [`KICHEL-MILOG-SGB-PLAN.md`](KICHEL-MILOG-SGB-PLAN.md) | **MS0–MS7 ✅** (Welle 1 geschlossen; keine Tarifverträge) |
 | Kichel Web-Recherche | [`KICHEL-WEB-RECHERCHE-PLAN.md`](KICHEL-WEB-RECHERCHE-PLAN.md) | **KW0–KW8 ✅** Web-RAG + Whitelist-Fetch + OpenHands MCP + `needs_web` |
-| Kunde ohne Domain | [`KUNDE-SUBDOMAIN-REST-PLAN.md`](KUNDE-SUBDOMAIN-REST-PLAN.md) | Auto-Host `{id}.ganz-soft.de` · Install-Info · **DS0–DS7 ✅** · weiter DS8 Smoke |
+| Kunde ohne Domain | [`KUNDE-SUBDOMAIN-REST-PLAN.md`](KUNDE-SUBDOMAIN-REST-PLAN.md) | Auto-Host `{id}.ganz-soft.de` · Install-Info · **DS0–DS7 ✅** · **DS8 [~]** Offline-Smoke ✅ · Live blockiert (DNS All-Inkl, Freigabe D5-3) |
 
-**Nächster Block:** **Phase C** (ERiC / LDAP / IQ-Cutover) · optional License **L10** · **PB1–PB5 ✅** 2026-12-06 (IQ Strom nicht über PB4/PB5; eigener Weg) · Shared-Core **SC0–SC7 ✅** ([`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md)) · Abschaltplan [`PB4C-ABSCHALTPLAN.md`](PB4C-ABSCHALTPLAN.md). Belege-Import **BI8/BI9 ✅**. optional SKP2 geparkt. UI/CSS U0–U5 ✅. Parallel möglich: **DS8** Kunde-Subdomain-Smoke (DS7 Install-Wizard ✅).
+**Nächster Block:** **Phase C** (ERiC / LDAP / IQ-Cutover) · optional License **L10** · **PB1–PB5 ✅** 2026-12-06 (IQ Strom nicht über PB4/PB5; eigener Weg) · Shared-Core **SC0–SC7 ✅** ([`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md)) · Abschaltplan [`PB4C-ABSCHALTPLAN.md`](PB4C-ABSCHALTPLAN.md). Belege-Import **BI8/BI9 ✅**. optional SKP2 geparkt. UI/CSS U0–U5 ✅. **DS8 [~]:** Offline-Smoke ✅ · Live wartet auf DNS-Freigabe (Wildcard/Testlabel → GEX + Provision).
 
 **Ops 2026-12-04:** Lizenzserver `license-server.ganz-soft.de` All-Inkl → **GEX45 ✅** (DB `license_ganz_soft`, LE, Smoke `/check`+Admin) — [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md). All-Inkl-Quelle noch Rollback-fähig (L10 offen).
 
@@ -229,7 +229,7 @@ Nur **1 Cloud-Chat** + **1 Lokal-Chat** behalten. Agent kann nicht archivieren �
 | `SUPERKICHEL-INVENTAR-VORLAEUFIG.md` | **SKA0-12v** GEX-Inventar Außenprobe+Docs (kein SSH) |
 | `SUPERKICHEL-SKB0-ENTSCHEIDUNG.md` | **SKB0** + Nachtrag 2026-11-12 (Docker/SearXNG/Playwright/OpenHands/Comfy ja; Forgejo nein) |
 | `KICHEL-WEB-RECHERCHE-PLAN.md` | **KW0–KW8 ✅** Web-RAG + Whitelist-Fetch + OpenHands MCP + `needs_web` |
-| `KUNDE-SUBDOMAIN-REST-PLAN.md` | Kunde ohne Domain → `{id}.ganz-soft.de` · DS0–DS7 ✅ · DS8 Smoke |
+| `KUNDE-SUBDOMAIN-REST-PLAN.md` | Kunde ohne Domain → `{id}.ganz-soft.de` · DS0–DS7 ✅ · DS8 [~] Offline ✅ / Live DNS-Freigabe |
 | `KUNDE-SUBDOMAIN-DS5-DNS-TLS.md` | DS5 Ops-Spec: Wildcard-A + LE pro Host (kein Live ohne Freigabe) |
 | `SHARED-CORE-REST-PLAN.md` | Shared Core SC0–SC7 · `/var/www/dg-crm/shared` (nach PB2) |
 | `SERVER-MIGRATION.md` | Hetzner-Zielserver GEX45-1 · B20261107-3544202 (bestellt) |
