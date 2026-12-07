@@ -5,9 +5,11 @@ Spec: [`docs/SHARED-CORE-REST-PLAN.md`](../../docs/SHARED-CORE-REST-PLAN.md).
 | Datei | Zweck |
 |-------|--------|
 | `public-index.php.example` | Nach `…/instances/<fqdn>/public/index.php` kopieren |
+| `nginx-instance.conf.example` | vHost-Vorlage pro FQDN (DS6 / SC5a) — Platzhalter `__FQDN__` … |
 
 Guard: `php bin/shared-core-layout-selftest.php`  
-Optional Live: `DG_SHARED_ROOT=… DG_INSTANCE_ROOT=… php bin/shared-core-layout-selftest.php`
+Optional Live: `DG_SHARED_ROOT=… DG_INSTANCE_ROOT=… php bin/shared-core-layout-selftest.php`  
+Auto-Subdomain Apply (Dry-Run Default): `bash bin/gex-provision-kunde-instance.sh --fqdn {id}.ganz-soft.de` · Selftest `php bin/kunde-subdomain-ds6-selftest.php`
 
 ## Deploy (SC4a/SC4b)
 

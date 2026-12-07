@@ -164,7 +164,7 @@ final class KdvProvisionApi
             self::error($code, 'Kunde konnte nicht angelegt werden: ' . $e->getMessage());
         }
 
-        // Auto-Subdomain: kein KAS/DNS in DS3 (Bereitstellung → DS6)
+        // Auto-Subdomain: kein KAS (GEX-Pfad DS6)
         if ($autoSubdomain) {
             echo json_encode([
                 'success'         => true,
