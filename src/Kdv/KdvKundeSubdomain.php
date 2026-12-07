@@ -213,6 +213,53 @@ final class KdvKundeSubdomain
         return $host;
     }
 
+    /** Temporärer UNIQUE-Platzhalter bis ID bekannt (D3a / DS4). */
+    public static function isPendingPlaceholder(string $host): bool
+    {
+        $host = self::normalizeHostname($host);
+
+        return (bool) preg_match('/^pending-[a-f0-9]{16}\.invalid$/', $host);
+    }
+
+    /**
+     * Host unter dem konfigurierten Stamm mit numerischem Label (Auto-Subdomain).
+     * Mit $customerId: Label muss genau diese KDV-ID sein.
+     */
+    public static function isManagedAutoHost(string $host, ?int $customerId = null): bool
+    {
+        $host = self::normalizeHostname($host);
+        if ($host === '') {
+            return false;
+        }
+        $base = self::baseDomain();
+        $suffix = '.' . $base;
+        if ($base === '' || !str_ends_with($host, $suffix)) {
+            return false;
+        }
+        $label = substr($host, 0, -strlen($suffix));
+        if ($label === '' || !ctype_digit($label) || self::isReservedLabel($label)) {
+            return false;
+        }
+        if ($customerId !== null && $customerId > 0) {
+            return $label === self::labelForId($customerId);
+        }
+
+        return true;
+    }
+
+    /**
+     * Leer, Pending-Platzhalter oder bereits zugewiesener Auto-Host → Auto-Subdomain-Pfad.
+     */
+    public static function wantsAutoSubdomain(string $host, ?int $customerId = null): bool
+    {
+        $host = self::normalizeHostname($host);
+        if ($host === '' || self::isPendingPlaceholder($host)) {
+            return true;
+        }
+
+        return self::isManagedAutoHost($host, $customerId);
+    }
+
     /**
      * @return array<string, mixed>
      */

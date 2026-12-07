@@ -21,6 +21,8 @@ final class KdvProvisionGateService
      * } $opts
      * @return array{
      *   ok: bool,
+     *   auto_subdomain: bool,
+     *   effective_domain: string,
      *   failures: list<array{code: string, message: string}>,
      *   warnings: list<array{code: string, message: string}>
      * }
@@ -37,6 +39,21 @@ final class KdvProvisionGateService
         $slot = (string) ($customer['firm_slot_status'] ?? 'active');
         $domain = FirmSwitcherService::normalizeHost((string) ($customer['domain'] ?? ''));
         $relatedId = (int) ($customer['related_customer_id'] ?? 0);
+
+        // DS4: leere Domain / Pending / {id}.{base} → Auto-Host ohne Kunden-FQDN
+        $autoSubdomain = false;
+        $resolved = self::resolveAutoDomain($id, $domain);
+        if ($resolved['wants_auto']) {
+            $autoSubdomain = true;
+            if ($resolved['error'] !== null) {
+                $failures[] = [
+                    'code' => 'G4',
+                    'message' => $resolved['error'],
+                ];
+            } else {
+                $domain = $resolved['domain'];
+            }
+        }
 
         // G1 — nur Auto-Modus (Nachfolger-Hook)
         if ($mode === 'auto') {
@@ -64,11 +81,16 @@ final class KdvProvisionGateService
             ];
         }
 
-        // G4
-        if ($domain === '' || !self::isValidFqdn($domain)) {
+        // G4 — Kunden-FQDN oder aufgelöster Auto-Host
+        if (!$autoSubdomain && ($domain === '' || !self::isValidFqdn($domain))) {
             $failures[] = [
                 'code' => 'G4',
                 'message' => 'Domain fehlt oder ist kein gültiger FQDN.',
+            ];
+        } elseif ($autoSubdomain && $domain !== '' && !self::isValidFqdn($domain)) {
+            $failures[] = [
+                'code' => 'G4',
+                'message' => 'Auto-Host ist kein gültiger FQDN.',
             ];
         }
 
@@ -91,12 +113,16 @@ final class KdvProvisionGateService
 
         // G5
         if ($domain !== '') {
-            $other = KdvCustomerRepository::findByDomain($domain);
-            if ($other !== null && (int) ($other['id'] ?? 0) !== $id) {
-                $failures[] = [
-                    'code' => 'G5',
-                    'message' => 'Domain bereits bei anderem KDV-Kunden #' . (int) ($other['id'] ?? 0) . ' vergeben.',
-                ];
+            try {
+                $other = KdvCustomerRepository::findByDomain($domain);
+                if ($other !== null && (int) ($other['id'] ?? 0) !== $id) {
+                    $failures[] = [
+                        'code' => 'G5',
+                        'message' => 'Domain bereits bei anderem KDV-Kunden #' . (int) ($other['id'] ?? 0) . ' vergeben.',
+                    ];
+                }
+            } catch (Throwable) {
+                // Offline/ohne DB-Config: Unique-Check überspringen
             }
         }
 
@@ -125,17 +151,19 @@ final class KdvProvisionGateService
             }
         }
 
-        // G7
-        $kasLogin = trim((string) ($opts['kas_login'] ?? ''));
-        $kasPass = (string) ($opts['kas_pass'] ?? '');
-        if ($kasLogin === '') {
-            $kasLogin = trim((string) ($customer['kas_login'] ?? ''));
-        }
-        if ($kasLogin === '' || $kasPass === '') {
-            $failures[] = [
-                'code' => 'G7',
-                'message' => 'KAS-Zugangsdaten erforderlich (Login + Passwort).',
-            ];
+        // G7 — Auto-Subdomain: kein KAS bis DS6/GEX
+        if (!$autoSubdomain) {
+            $kasLogin = trim((string) ($opts['kas_login'] ?? ''));
+            $kasPass = (string) ($opts['kas_pass'] ?? '');
+            if ($kasLogin === '') {
+                $kasLogin = trim((string) ($customer['kas_login'] ?? ''));
+            }
+            if ($kasLogin === '' || $kasPass === '') {
+                $failures[] = [
+                    'code' => 'G7',
+                    'message' => 'KAS-Zugangsdaten erforderlich (Login + Passwort).',
+                ];
+            }
         }
 
         // G9
@@ -146,8 +174,8 @@ final class KdvProvisionGateService
             ];
         }
 
-        // D1 Soft
-        if ($domain !== '' && self::domainHasDns($domain)) {
+        // D1 Soft — Auto-Subdomain: kein DNS-live in DS4
+        if (!$autoSubdomain && $domain !== '' && self::domainHasDns($domain)) {
             $warnings[] = [
                 'code' => 'D1',
                 'message' => 'Domain hat bereits DNS-Records (fremde Nutzung möglich).',
@@ -162,8 +190,45 @@ final class KdvProvisionGateService
 
         return [
             'ok' => $failures === [],
+            'auto_subdomain' => $autoSubdomain,
+            'effective_domain' => $domain,
             'failures' => $failures,
             'warnings' => $warnings,
+        ];
+    }
+
+    /**
+     * @return array{wants_auto: bool, domain: string, error: string|null}
+     */
+    public static function resolveAutoDomain(int $customerId, string $domain): array
+    {
+        $domain = KdvKundeSubdomain::normalizeHostname($domain);
+        if (!KdvKundeSubdomain::wantsAutoSubdomain($domain, $customerId > 0 ? $customerId : null)) {
+            return ['wants_auto' => false, 'domain' => $domain, 'error' => null];
+        }
+        if ($customerId < 1) {
+            return [
+                'wants_auto' => true,
+                'domain' => '',
+                'error' => 'Auto-Host braucht eine gespeicherte Kundennummer.',
+            ];
+        }
+        if (KdvKundeSubdomain::isManagedAutoHost($domain, $customerId)) {
+            return ['wants_auto' => true, 'domain' => $domain, 'error' => null];
+        }
+        $eval = KdvKundeSubdomain::evaluateAssignment($customerId, []);
+        if (empty($eval['ok'])) {
+            return [
+                'wants_auto' => true,
+                'domain' => (string) ($eval['hostname'] ?? ''),
+                'error' => (string) ($eval['error'] ?? 'Hostname nicht zuweisbar.'),
+            ];
+        }
+
+        return [
+            'wants_auto' => true,
+            'domain' => (string) $eval['hostname'],
+            'error' => null,
         ];
     }
 
@@ -219,6 +284,73 @@ final class KdvProvisionGateService
             ];
         }
 
+        // DS4: Auto-Subdomain — Domain zuweisen, kein KAS/DNS (→ DS6)
+        if (!empty($gate['auto_subdomain'])) {
+            try {
+                $currentDomain = FirmSwitcherService::normalizeHost((string) ($customer['domain'] ?? ''));
+                if (
+                    $currentDomain === ''
+                    || KdvKundeSubdomain::isPendingPlaceholder($currentDomain)
+                    || !KdvKundeSubdomain::isManagedAutoHost($currentDomain, $customerId)
+                ) {
+                    $assigned = KdvProvisionApi::applyAutoDomainAfterInsert($customerId);
+                } else {
+                    $assigned = [
+                        'domain' => $currentDomain,
+                        'login_url' => 'https://' . $currentDomain . '/login',
+                    ];
+                }
+                $domain = (string) $assigned['domain'];
+                $loginUrl = (string) ($assigned['login_url'] ?? ('https://' . $domain . '/login'));
+                $message = 'CRM-Adresse wurde zugewiesen. Die technische Bereitstellung folgt.';
+                $result = [
+                    'success' => true,
+                    'auto_subdomain' => true,
+                    'domain' => $domain,
+                    'login_url' => $loginUrl,
+                    'install_url' => null,
+                    'steps' => [
+                        [
+                            'step' => 'CRM-Adresse zuweisen',
+                            'ok' => true,
+                            'detail' => $domain . ' · ' . $loginUrl,
+                        ],
+                    ],
+                    'message' => $message,
+                ];
+                self::remember($customerId, [
+                    'ok' => true,
+                    'message' => $message,
+                    'install_url' => null,
+                    'steps' => $result['steps'],
+                    'gate_failures' => [],
+                ]);
+
+                return [
+                    'ok' => true,
+                    'gate' => $gate,
+                    'result' => $result,
+                    'message' => $message,
+                ];
+            } catch (Throwable $e) {
+                $message = 'Auto-Host fehlgeschlagen: ' . $e->getMessage();
+                self::remember($customerId, [
+                    'ok' => false,
+                    'message' => $message,
+                    'install_url' => null,
+                    'steps' => [],
+                    'gate_failures' => [['code' => 'G4', 'message' => $e->getMessage()]],
+                ]);
+
+                return [
+                    'ok' => false,
+                    'gate' => $gate,
+                    'result' => null,
+                    'message' => $message,
+                ];
+            }
+        }
+
         $kasLogin = trim((string) ($opts['kas_login'] ?? ''));
         if ($kasLogin === '') {
             $kasLogin = trim((string) ($customer['kas_login'] ?? ''));
@@ -239,6 +371,8 @@ final class KdvProvisionGateService
                 'ok' => false,
                 'gate' => [
                     'ok' => false,
+                    'auto_subdomain' => false,
+                    'effective_domain' => (string) ($gate['effective_domain'] ?? ''),
                     'failures' => [['code' => 'G9', 'message' => 'Lock konnte nicht gesetzt werden.']],
                     'warnings' => $gate['warnings'],
                 ],

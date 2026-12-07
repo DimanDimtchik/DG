@@ -1,15 +1,33 @@
 <?php
 /** @var array<string, mixed> $customer */
-/** @var array{success: bool, steps: list<array{step: string, ok: bool, detail: string}>, install_url?: string}|null $result */
+/** @var array{success: bool, steps: list<array{step: string, ok: bool, detail: string}>, install_url?: string, auto_subdomain?: bool, domain?: string, login_url?: string, message?: string}|null $result */
 /** @var string|null $provisionGateError */
 $c = $customer ?? [];
 $result = $result ?? null;
 $gateError = $provisionGateError ?? null;
+$customerId = (int) ($c['id'] ?? 0);
+$domainNorm = KdvKundeSubdomain::normalizeHostname((string) ($c['domain'] ?? ''));
+$isAutoSubdomain = KdvKundeSubdomain::wantsAutoSubdomain($domainNorm, $customerId > 0 ? $customerId : null);
+$previewHost = '';
+$previewLogin = '';
+if ($isAutoSubdomain && $customerId > 0) {
+    $resolved = KdvProvisionGateService::resolveAutoDomain($customerId, $domainNorm);
+    $previewHost = (string) ($resolved['domain'] ?? '');
+    if ($previewHost !== '') {
+        $previewLogin = 'https://' . $previewHost . '/login';
+    }
+}
+$resultAuto = !empty($result['auto_subdomain']);
 ?>
 <div class="dg-wrap">
   <header class="dg-page-header">
     <h1 class="dg-page-title">CRM bereitstellen</h1>
-    <p class="dg-lead"><?= View::escape($c['company_name'] ?? '') ?> – <?= View::escape($c['domain'] ?? '') ?></p>
+    <p class="dg-lead">
+      <?= View::escape($c['company_name'] ?? '') ?>
+      <?php if ($previewHost !== '' || $domainNorm !== '') : ?>
+        – <?= View::escape($previewHost !== '' ? $previewHost : $domainNorm) ?>
+      <?php endif; ?>
+    </p>
   </header>
 
   <?php if ($gateError !== null && $gateError !== '') : ?>
@@ -18,7 +36,17 @@ $gateError = $provisionGateError ?? null;
 
   <?php if ($result !== null): ?>
   <div class="dg-panel">
-    <h2><?= $result['success'] ? 'Bereitstellung erfolgreich' : 'Bereitstellung mit Fehlern' ?></h2>
+    <h2><?= !empty($result['success']) ? 'Bereitstellung erfolgreich' : 'Bereitstellung mit Fehlern' ?></h2>
+    <?php if ($resultAuto && !empty($result['domain'])) : ?>
+      <p>CRM-Adresse: <code><?= View::escape((string) $result['domain']) ?></code></p>
+      <?php if (!empty($result['login_url'])) : ?>
+        <p>
+          Anmeldung:
+          <a href="<?= View::escape((string) $result['login_url']) ?>" target="_blank" rel="noopener"><?= View::escape((string) $result['login_url']) ?></a>
+        </p>
+      <?php endif; ?>
+      <p class="dg-field-hint">Die technische Server-Bereitstellung folgt in einem späteren Schritt.</p>
+    <?php endif; ?>
     <div class="dg-table-wrap">
     <table class="dg-table">
       <thead><tr><th>Schritt</th><th>Status</th><th>Details</th></tr></thead>
@@ -55,6 +83,28 @@ $gateError = $provisionGateError ?? null;
 
   <?php else: ?>
   <div class="dg-panel">
+    <?php if ($isAutoSubdomain): ?>
+    <h2>CRM-Adresse ohne eigene Domain</h2>
+    <p>Für diesen Kunden wird keine eigene Domain benötigt. Die CRM-Adresse lautet:</p>
+    <ul class="dg-list">
+      <li>Adresse: <code><?= View::escape($previewHost !== '' ? $previewHost : ('….' . KdvKundeSubdomain::baseDomain())) ?></code></li>
+      <?php if ($previewLogin !== '') : ?>
+        <li>Anmeldung: <a href="<?= View::escape($previewLogin) ?>" target="_blank" rel="noopener"><?= View::escape($previewLogin) ?></a></li>
+      <?php endif; ?>
+    </ul>
+    <p class="dg-field-hint">KAS/DNS entfällt hier. Die technische Server-Bereitstellung folgt später.</p>
+
+    <form method="post" action="/app?page=kdv-provision&amp;id=<?= (int) $c['id'] ?>" class="dg-form">
+      <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+      <div class="dg-form-actions">
+        <button class="dg-button dg-button--primary" type="submit"
+                onclick="return confirm('CRM-Adresse <?= View::escape($previewHost !== '' ? $previewHost : '') ?> zuweisen?')">
+          Adresse zuweisen
+        </button>
+        <a class="dg-button" href="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $c['id'] ?>">Abbrechen</a>
+      </div>
+    </form>
+    <?php else: ?>
     <h2>Automatische Bereitstellung</h2>
     <p>Folgende Schritte werden automatisch durchgeführt (nach MF7-Gates):</p>
     <ol style="margin:12px 0 12px 20px; line-height:1.8;">
@@ -66,7 +116,7 @@ $gateError = $provisionGateError ?? null;
       <li>Installations-Link an <strong><?= View::escape($c['contact_email'] ?? '') ?></strong> senden</li>
     </ol>
 
-    <form method="post" action="/app?page=kdv-provision&amp;id=<?= (int) $c['id'] ?>">
+    <form method="post" action="/app?page=kdv-provision&amp;id=<?= (int) $c['id'] ?>" class="dg-form">
       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
 
       <div class="dg-form-grid dg-mb-4">
@@ -90,6 +140,7 @@ $gateError = $provisionGateError ?? null;
         <a class="dg-button" href="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $c['id'] ?>">Abbrechen</a>
       </div>
     </form>
+    <?php endif; ?>
   </div>
   <?php endif; ?>
 </div>
