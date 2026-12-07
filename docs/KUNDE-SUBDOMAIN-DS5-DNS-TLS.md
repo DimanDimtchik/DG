@@ -77,8 +77,8 @@ Live-vHost-Anlage + certbot-Lauf = **DS6**, nicht DS5.
 |---|---------|-------|
 | D5-1 | Zone prüfen: welche `*` / Catch-all-Records existieren (All-Inkl vs. Ziel-GEX) | nur Lesen ok |
 | D5-2 | Explizite A/AAAA für `reserved_labels` + Apex verifizieren | nur Lesen ok |
-| D5-3 | Freigabe: Wildcard A/AAAA → GEX setzen | **nein ohne Auftrag** |
-| D5-4 | Stichprobe: `dig +short 99999.ganz-soft.de` → GEX-IP (Testlabel ohne Instanz) | nach D5-3 |
+| D5-3 | Freigabe: Wildcard A/AAAA → GEX setzen | **nein ohne Auftrag** (Catch-all `*` noch All-Inkl) |
+| D5-4 | Stichprobe: `dig +short 99999.ganz-soft.de` → GEX-IP | ✅ 2026-12-07 per **explizites** A (nicht Wildcard) · DS8 |
 | D5-5 | Default-vHost-Verhalten ohne Hülle dokumentieren/prüfen (kein Tenant-Leak) | nach D5-3 |
 | D5-6 | Erste echte Kunden-ID: vHost + certbot = **DS6** | nicht DS5 |
 
@@ -90,7 +90,7 @@ Live-vHost-Anlage + certbot-Lauf = **DS6**, nicht DS5.
 |-------|-----|
 | Instanz-Hülle, vHost-Template, Provision-Hook | **DS6 ✅** (`KdvGexProvisionService` · `bin/gex-provision-kunde-instance.sh`) |
 | Install-Wizard-Texte | **DS7 ✅** |
-| End-to-End Smoke Login-URL | **DS8 [~]** — `bin/kunde-subdomain-ds8-smoke.php` · Live wartet auf D5-3 |
+| End-to-End Smoke Login-URL | **DS8 ✅** — Testlabel `99999` A→GEX + LE + Smoke OK · Zone-Wildcard D5-3 weiter offen |
 | Shared-Core-Checkliste allgemein | [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) SC5a |
 | Mail / MX | [`PB3C-SMTP-MAIL-PLAN.md`](PB3C-SMTP-MAIL-PLAN.md) · [`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md) |
 

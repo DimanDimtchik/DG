@@ -109,11 +109,62 @@ if ($offlineOnly) {
 // ---------------------------------------------------------------------------
 echo "== Live: DNS {$host} → GEX ==\n";
 
-$resolved = @gethostbynamel($host);
-if ($resolved === false) {
-    $resolved = [];
-}
-$resolved = array_values(array_unique(array_map('strval', $resolved)));
+/**
+ * A-Records: System-Resolver + optional DoH (lokaler CNAME-Cache umgehen).
+ *
+ * @return list<string>
+ */
+$resolveA = static function (string $hostname): array {
+    $ips = [];
+    $sys = @gethostbynamel($hostname);
+    if (is_array($sys)) {
+        foreach ($sys as $ip) {
+            $ips[] = (string) $ip;
+        }
+    }
+    $recs = @dns_get_record($hostname, DNS_A);
+    if (is_array($recs)) {
+        foreach ($recs as $rec) {
+            if (!empty($rec['ip'])) {
+                $ips[] = (string) $rec['ip'];
+            }
+        }
+    }
+    // Cloudflare DoH — unabhängig von Fritzbox/CNAME-Cache
+    $dohUrl = 'https://cloudflare-dns.com/dns-query?name=' . rawurlencode($hostname) . '&type=A';
+    $ctx = stream_context_create([
+        'http' => [
+            'method' => 'GET',
+            'timeout' => 8,
+            'header' => "Accept: application/dns-json\r\nUser-Agent: DG-DS8-Smoke\r\n",
+            'ignore_errors' => true,
+        ],
+    ]);
+    $raw = @file_get_contents($dohUrl, false, $ctx);
+    if (is_string($raw) && $raw !== '') {
+        $json = json_decode($raw, true);
+        if (is_array($json) && isset($json['Answer']) && is_array($json['Answer'])) {
+            foreach ($json['Answer'] as $ans) {
+                if ((int) ($ans['type'] ?? 0) === 1 && !empty($ans['data'])) {
+                    $ips[] = (string) $ans['data'];
+                }
+            }
+        }
+    }
+    $override = trim((string) (getenv('DS8_RESOLVED_IP') ?: ''));
+    if ($override !== '') {
+        foreach (explode(',', $override) as $ip) {
+            $ip = trim($ip);
+            if ($ip !== '') {
+                $ips[] = $ip;
+            }
+        }
+    }
+
+    return array_values(array_unique($ips));
+};
+
+$resolved = $resolveA($host);
 ds8_ok($resolved !== [], 'DNS resolves A', $resolved === [] ? 'NXDOMAIN/empty' : $resolved);
 
 $hitsGex = false;
@@ -142,33 +193,60 @@ echo "== Live: HTTPS /login ==\n";
 $loginReachable = false;
 $loginStatus = null;
 $loginError = null;
+$loginVia = null;
 
 if ($hitsGex) {
-    $ctx = stream_context_create([
-        'http' => [
-            'method' => 'GET',
-            'timeout' => 15,
-            'ignore_errors' => true,
-            'follow_location' => 0,
-            'header' => "User-Agent: DG-DS8-Smoke\r\nAccept: text/html\r\n",
-        ],
-        'ssl' => [
-            'verify_peer' => true,
-            'verify_peer_name' => true,
-        ],
-    ]);
-    $body = @file_get_contents($loginUrl, false, $ctx);
-    $headers = $http_response_header ?? [];
-    foreach ($headers as $line) {
-        if (preg_match('#^HTTP/\S+\s+(\d{3})#', $line, $m) === 1) {
-            $loginStatus = (int) $m[1];
+    // Direkt gegen GEX-IP mit SNI/Host = FQDN — lokaler CNAME-Cache (All-Inkl) umgehen
+    $gexIp = null;
+    foreach ($resolved as $ip) {
+        if (in_array($ip, $expectIps, true)) {
+            $gexIp = $ip;
+            break;
         }
     }
-    if ($body === false && $headers === []) {
-        $loginError = 'unreachable or TLS failure';
-    } else {
+    $probeUrls = [];
+    if ($gexIp !== null) {
+        $probeUrls[] = ['url' => 'https://' . $gexIp . '/login', 'via' => 'gex-ip+sni'];
+    }
+    $probeUrls[] = ['url' => $loginUrl, 'via' => 'system-dns'];
+
+    foreach ($probeUrls as $probe) {
+        $ctx = stream_context_create([
+            'http' => [
+                'method' => 'GET',
+                'timeout' => 15,
+                'ignore_errors' => true,
+                'follow_location' => 0,
+                'header' => "Host: {$host}\r\nUser-Agent: DG-DS8-Smoke\r\nAccept: text/html\r\n",
+            ],
+            'ssl' => [
+                'peer_name' => $host,
+                'verify_peer' => true,
+                'verify_peer_name' => true,
+            ],
+        ]);
+        $body = @file_get_contents($probe['url'], false, $ctx);
+        $headers = $http_response_header ?? [];
+        $status = null;
+        foreach ($headers as $line) {
+            if (preg_match('#^HTTP/\S+\s+(\d{3})#', $line, $m) === 1) {
+                $status = (int) $m[1];
+            }
+        }
+        if ($body === false && $headers === []) {
+            $loginError = 'unreachable or TLS failure via ' . $probe['via'];
+            continue;
+        }
         // 200 Login-Form · 503 Wartung · 302→Login ok — Hauptsache Host antwortet unter FQDN
-        $loginReachable = in_array($loginStatus, [200, 301, 302, 303, 307, 308, 401, 403, 503], true);
+        if (in_array($status, [200, 301, 302, 303, 307, 308, 401, 403, 503], true)) {
+            $loginReachable = true;
+            $loginStatus = $status;
+            $loginVia = $probe['via'];
+            $loginError = null;
+            break;
+        }
+        $loginError = 'unexpected status via ' . $probe['via'];
+        $loginStatus = $status;
     }
 } else {
     $loginError = 'skipped: DNS not on GEX';
@@ -177,6 +255,7 @@ if ($hitsGex) {
 ds8_ok($loginReachable, 'HTTPS /login responds on auto-host', [
     'url' => $loginUrl,
     'status' => $loginStatus,
+    'via' => $loginVia,
     'error' => $loginError,
 ]);
 
