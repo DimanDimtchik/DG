@@ -3,7 +3,8 @@
 Stand: **2026-12-07** · Zielhost Server **gex45-1** (Anbieter **Hetzner**, HEL1; Kurz `gex45`/`GEX45`/`Hetzner` = dieselbe Maschine). CRM ist **LDAP-Client** — kein Verzeichnisdienst-Code im Produkt. Login-LDAP-Snapshot: [`archive/ldap-crm-login/`](../archive/ldap-crm-login/README.md).
 
 **Produktziel (verbindlich):** LDAP = **Telefonbuch** aus CRM-Kontakten für OpenStage 40 / SIP / PC.  
-**Ein Plan:** [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) — Fehler F1–F4, Login-Abnahmen LP* ❌ FEHLERHAFT zurückgesetzt, Fortsetzung Mini-IDs **LT0–LT10** (**LT0–LT1 ✅**, weiter **LT2**).
+**Ein Plan:** [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) — Fehler F1–F4, Login-Abnahmen LP* ❌ FEHLERHAFT zurückgesetzt, Fortsetzung Mini-IDs **LT0–LT10** (**LT0–LT2 ✅**, weiter **LT3**).  
+**DN/Attribute:** [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) (LT2).
 
 **CRM-Login:** **lokal** (`dg_users` / `password_hash`) — **ohne** LDAP.  
 **WordPress / dg-user:** tot / nicht weiterverfolgen.
@@ -164,7 +165,7 @@ Früher abgehakt als Produkt-Go-Live. **Gilt nicht** — falsches Ziel (siehe Pl
 ### Telefonbuch (gültig) — Mini-IDs LT* im Plan
 
 - [x] Entscheidungen T1–T7 FINAL + Abgrenzung Login lokal (LT1 2026-12-07)
-- [ ] OpenStage-Attribut-/DN-Spec (LT2)
+- [x] OpenStage-Attribut-/DN-Spec (LT2 2026-12-07) — [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md)
 - [ ] Kontakt mit Tel → `ou=phonebook` (LT5–LT8)
 - [ ] Löschen/ohne Nummer → LDAP nachgezogen
 - [ ] OpenStage 40 / PC (LT9)
@@ -174,7 +175,8 @@ Früher abgehakt als Produkt-Go-Live. **Gilt nicht** — falsches Ziel (siehe Pl
 
 ## Referenzen
 
-- `docs/LDAP-PHASE2-REST-PLAN.md` — **der** LDAP-Plan (Fehler, LP* zurückgesetzt, LT0–LT1 ✅, weiter LT2)
+- `docs/LDAP-PHASE2-REST-PLAN.md` — **der** LDAP-Plan (Fehler, LP* zurückgesetzt, LT0–LT2 ✅, weiter LT3)
+- `docs/LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md` — DN/`employeeNumber`/Attribute (LT2)
 - `docs/LDAP-TELEFONBUCH-REST-PLAN.md` — Stub → PHASE2
 - `docs/SERVER-MIGRATION.md` — Hetzner gex45-1
 - `docs/PHASE-B-REST-PLAN.md` — PB* (Server da)

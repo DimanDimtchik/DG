@@ -134,7 +134,7 @@ Ops-Protokolle unter „Archiv LP*“ bleiben als **Nachweis was passiert ist** 
 |----|--------|-------|--------|
 | **LT0** | Korrektur in **diesem** Plan + Verweise TODOS/Integration (kein Separatplan) | 🟢 | [x] 2026-12-07 · Separatdatei LT0 als Fehler **F4** korrigiert |
 | **LT1** | Entscheidungen T1–T7 + Auth bleibt local dokumentieren | 🟢 | [x] 2026-12-07 |
-| **LT2** | OpenStage-Attribut-/DN-Spec (ohne Code) | 🟢 | [ ] |
+| **LT2** | OpenStage-Attribut-/DN-Spec (ohne Code) | 🟢 | [x] 2026-12-07 · [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) |
 | **LT3** | `ContactToLdapMapper` + Offline-Selftest | 🟡 | [ ] |
 | **LT4** | `ldap-phonebook.local.example.php` + `LdapPhonebookWriter` (Dry-Run) | 🟡 | [ ] |
 | **LT5** | Hook: Kontakt speichern → Upsert/Delete LDAP | 🟡 | [ ] |
@@ -144,9 +144,9 @@ Ops-Protokolle unter „Archiv LP*“ bleiben als **Nachweis was passiert ist** 
 | **LT9** | Ops-Checkliste OpenStage 40 + PC (Mensch im LAN) | 🟢🔴 | [ ] |
 | **LT10** | Closeout: Integration/TODOS · Login≠Telefonbuch | 🟢 | [ ] |
 
-**Reihenfolge:** LT0 ✅ → LT1 ✅ → LT2 → … → LT10.  
+**Reihenfolge:** LT0 ✅ → LT1 ✅ → LT2 ✅ → LT3 → … → LT10.  
 **Nächster Chat-Prompt:**  
-`Nur Mini-ID LT2 laut docs/LDAP-PHASE2-REST-PLAN.md. OpenStage-Attribut-/DN-Spec (ohne Code) laut T2–T5 + Attribute-Tabelle. Kein PHP, kein Live-Bind, kein Auth-Umbau.`
+`Nur Mini-ID LT3 laut docs/LDAP-PHASE2-REST-PLAN.md. ContactToLdapMapper + Offline-Selftest laut docs/LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md. Kein Live-Bind, kein Writer/CLI, kein Auth-Umbau.`
 
 ---
 
@@ -168,19 +168,21 @@ Ops-Protokolle unter „Archiv LP*“ bleiben als **Nachweis was passiert ist** 
 
 ### Attribute (Soll → OpenStage)
 
+Kurzüberblick — **verbindliche Detail-Spec:** [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) (**LT2 ✅**).
+
 | LDAP | CRM-Quelle |
 |------|------------|
-| `crmContactId` (oder `employeeNumber`) | `contacts.id` |
+| `employeeNumber` (= Sync-ID / RDN; Semantik crmContactId) | `contacts.id` |
 | `cn` / `displayName` | Anzeigename |
 | `sn` | Nachname (Fallback „.“ wenn leer) |
 | `givenName` | Vorname |
-| `telephoneNumber` | `phone_1` (normiert) |
-| `mobile` | `phone_2` wenn gesetzt |
+| `telephoneNumber` | `phone_1` (normiert; nur-`phone_2` → hier) |
+| `mobile` | `phone_2` wenn `phone_1` auch gesetzt |
 | `mail` | `email` |
 | `o` | Firmenname |
-| `ou` | optional / später |
+| `ou` | v1 weglassen / später |
 
-**Nicht syncen:** Passwörter, CRM-Login, Rollen, Belegdaten.
+**DN:** `employeeNumber={id},ou=phonebook,{base_dn}` · **Nicht syncen:** Passwörter, CRM-Login, Rollen, Belegdaten.
 
 ### Datenfluss
 
@@ -296,6 +298,7 @@ WordPress / dg-user **nicht** Teil Phase 2.
 ## Referenzen
 
 - `docs/LDAP-INTEGRATION.md` — Fach; Login lokal / LDAP Telefonbuch  
+- `docs/LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md` — **LT2** DN/Attribute OpenStage (verbindlich für LT3+)  
 - `docs/LDAP-TELEFONBUCH-REST-PLAN.md` — **Stub** → verweist hierher (kein zweiter Plan)  
 - `archive/ldap-crm-login/` — Login-LDAP Snapshot (nicht löschen; anderes Projekt)  
 - `docs/PHASE-B-REST-PLAN.md` — gex45-1 / Hetzner PB*  
