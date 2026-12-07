@@ -1,20 +1,27 @@
 # LDAP — Integration ins DG CRM
 
-Stand: **2026-12-03** · Zielhost **GEX45-1** (Hetzner HEL1, PB1–PB3 ✅). CRM ist **LDAP-Client** — kein eigener LDAP-Server im Produktcode.
+Stand: **2026-12-07** · Zielhost **GEX45-1** (Hetzner HEL1). CRM ist **LDAP-Client** — kein eigener LDAP-Server im Produktcode.
 
-**Phase 2 (tokenarm):** Mini-IDs **LP0–LP10** → [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) — eine Chat-Session = eine Mini-ID.  
-**WordPress / dg-user / OpenStage:** bewusst **nicht** Teil Phase 2 (historisch; nicht weiterverfolgen).
+**Produktziel (verbindlich):** LDAP = **Telefonbuch** aus CRM-Kontakten für OpenStage 40 / SIP / PC.  
+Mini-IDs: [`LDAP-TELEFONBUCH-REST-PLAN.md`](LDAP-TELEFONBUCH-REST-PLAN.md) (**LT0–LT10**).
+
+**CRM-Login:** **lokal** (`dg_users` / `password_hash`) — **ohne** LDAP.  
+Historischer Login-Pfad LP0–LP10: [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) (Code/Probe vorhanden, **kein** Produktziel Telefonbuch).  
+**WordPress / dg-user:** tot / nicht weiterverfolgen.
 
 ---
 
 ## Ziel
 
-Zentraler Benutzerstamm (LDAP/OpenLDAP oder FreeIPA). Das CRM meldet Nutzer am Verzeichnis an und mappt Gruppen auf CRM-Rollen.
+| Nutzung | Soll |
+|---------|------|
+| **Telefonbuch** | CRM-Kontakte mit Rufnummer → LDAP `ou=phonebook` → OpenStage/PC lesen |
+| **CRM-Anmeldung** | Nur lokal — LDAP prüft **kein** Login-Passwort |
 
 | Komponente | Rolle |
 |------------|--------|
-| **LDAP-Server** | Benutzer, Gruppen, Passwörter (extern, typisch auf/neben GEX45) |
-| **DG CRM** | Login `/login`, JIT-Provision in `dg_users`, Rollen-Mapping |
+| **LDAP-Server** | Telefonbuch-Einträge (extern, typisch OpenLDAP auf/neben GEX45) |
+| **DG CRM** | Schreibt Kontakte ins Verzeichnis; Login bleibt DB-lokal |
 
 ---
 
@@ -168,7 +175,8 @@ Abgehakt und zerlegt in [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) (
 
 ## Referenzen
 
-- `docs/LDAP-PHASE2-REST-PLAN.md` — Phase 2 Mini-IDs (tokenarm)
+- `docs/LDAP-TELEFONBUCH-REST-PLAN.md` — **aktueller Auftrag** Telefonbuch LT0–LT10
+- `docs/LDAP-PHASE2-REST-PLAN.md` — historischer Login-Pfad LP* (nicht Telefonbuch)
 - `docs/SERVER-MIGRATION.md` — GEX45-1
 - `docs/PHASE-B-REST-PLAN.md` — PB* (Server da)
 - `AGENTS.md` — gleicher Code, eigene Instanz-Dateien

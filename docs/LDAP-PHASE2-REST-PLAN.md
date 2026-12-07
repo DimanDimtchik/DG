@@ -9,6 +9,10 @@ Stand: **2026-12-03** · Branch-Empfehlung: `DG/ldap-…`
 **Kein WordPress / dg-user / OpenStage in diesem Plan.**  
 **Keine Live-LDAP-Aktivierung ohne Mini-ID-Auftrag.**
 
+> **Korrektur 2026-12-07:** Dieser Plan = historischer **CRM-Login**-Pfad.  
+> **Eigentlicher LDAP-Auftrag (Telefonbuch):** [`LDAP-TELEFONBUCH-REST-PLAN.md`](LDAP-TELEFONBUCH-REST-PLAN.md).  
+> CRM-Login bleibt **local**.
+
 ---
 
 ## Warum tokenarm
