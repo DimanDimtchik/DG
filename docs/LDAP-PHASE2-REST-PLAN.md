@@ -102,9 +102,9 @@ LDAP sollte **Telefonbuch** liefern (CRM-Kontakte → OpenStage 40 / SIP / PC). 
 | php-ldap + OpenLDAP STARTTLS auf gex45-1 | ✅ Technik-Ist LP3 (wiederverwendbar für Telefonbuch) |
 | `ldap.local.php` Auth-Probe | Technik da — **Produkt-Abnahme Login ❌ FEHLERHAFT** |
 | CRM Auth-Modus Produkt | Soll **local** (Probe ggf. noch hybrid → zurück auf local bei LT) |
-| Kontakt → LDAP Telefonbuch | ⚠️ Mapper **LT3 ✅** · Writer **LT4 ✅** · Hook **LT5 ✅** · CLI **LT6 ✅** · Ops **LT7 ✅** · Live-Sync noch `enabled=false` |
-| `ldap-phonebook.local.php` | Example **LT4 ✅** · Live Dev **LT7 ✅** (`enabled=false` bis Freigabe LT8) |
-| OpenStage/PC liest CRM-Kontakte | ❌ fehlt (LT8/LT9) |
+| Kontakt → LDAP Telefonbuch | ✅ Mapper **LT3** · Writer **LT4** · Hook **LT5** · CLI **LT6** · Ops **LT7** · Freigabe/Smoke **LT8** |
+| `ldap-phonebook.local.php` | Example **LT4 ✅** · Live Dev **LT7/LT8 ✅** (`enabled=true` nach LT8-Smoke) |
+| OpenStage/PC liest CRM-Kontakte | ❌ fehlt (LT9 Gerätetest) |
 
 ---
 
@@ -140,13 +140,13 @@ Ops-Protokolle unter „Archiv LP*“ bleiben als **Nachweis was passiert ist** 
 | **LT5** | Hook: Kontakt speichern → Upsert/Delete LDAP | 🟡 | [x] 2026-12-07 · `LdapPhonebookContactHook` in `ContactRepository::save`/`delete` · Live nur bei enabled |
 | **LT6** | CLI `bin/ldap-phonebook-sync.php` (`--dry-run` / `--apply`) | 🟡 | [x] 2026-12-07 · `LdapPhonebookSync` · `bin/ldap-phonebook-sync.php` · Selftest `bin/ldap-phonebook-lt6-selftest.php` |
 | **LT7** | Hetzner gex45-1 Ops: `ou=phonebook` + Read-ACL · Config live | 🔴 | [x] 2026-12-07 · `ou=phonebook` · Writer/Reader · ACL · `instances/ganz-om.de/config/ldap-phonebook.local.php` `enabled=false` |
-| **LT8** | Smoke: Kontakt mit Tel → `ldapsearch` zeigt Eintrag | 🔴 | [ ] |
+| **LT8** | Smoke: Kontakt mit Tel → `ldapsearch` zeigt Eintrag | 🔴 | [x] 2026-12-07 · Shared-Core-Upload · `enabled=true` · Writer upsert id=1 · Reader `ldapsearch` `# numEntries: 1` |
 | **LT9** | Ops-Checkliste OpenStage 40 + PC (Mensch im LAN) | 🟢🔴 | [ ] |
 | **LT10** | Closeout: Integration/TODOS · Login≠Telefonbuch | 🟢 | [ ] |
 
-**Reihenfolge:** LT0 ✅ → LT1 ✅ → LT2 ✅ → LT3 ✅ → LT4 ✅ → LT5 ✅ → LT6 ✅ → LT7 ✅ → LT8 → … → LT10.  
+**Reihenfolge:** LT0 ✅ → LT1 ✅ → LT2 ✅ → LT3 ✅ → LT4 ✅ → LT5 ✅ → LT6 ✅ → LT7 ✅ → LT8 ✅ → LT9 → LT10.  
 **Nächster Chat-Prompt:**  
-`Nur Mini-ID LT8 laut docs/LDAP-PHASE2-REST-PLAN.md. Freigabe: ldap-phonebook.local.php enabled=true auf ganz-om.de · Smoke Kontakt mit Tel → ldapsearch (Reader) zeigt Eintrag. Kein Auth-Umbau. Kein Gerätetest.`
+`Nur Mini-ID LT9 laut docs/LDAP-PHASE2-REST-PLAN.md. Ops-Checkliste OpenStage 40 + PC (Mensch im LAN) — Bind Reader, Base ou=phonebook. Kein Auth-Umbau.`
 
 ---
 
@@ -223,9 +223,9 @@ Technik-Ist (darf bleiben, ohne Login-Produkt-Haken): php-ldap, OpenLDAP STARTTL
 
 ### Produkt-Abnahme Telefonbuch (gültig)
 
-- [ ] Kontakt mit Telefon speichern → Eintrag unter `ou=phonebook` (**LT8**)
+- [x] Kontakt mit Telefon → Eintrag unter `ou=phonebook` (**LT8** 2026-12-07 · Writer upsert + Reader `ldapsearch`)
 - [ ] Kontakt Telefon löschen / Kontakt löschen → LDAP-Eintrag weg oder ohne Nummer
-- [ ] `ldapsearch` (Ops) zeigt `telephoneNumber` / Name (**LT8**)
+- [x] `ldapsearch` (Ops) zeigt `telephoneNumber` / Name (**LT8**)
 - [ ] OpenStage 40 (LAN) findet Eintrag (LT9)
 - [ ] CRM-Login weiterhin **nur lokal** (kein LDAP-Bind beim `/login`)
 
@@ -239,8 +239,19 @@ Technik-Ist (darf bleiben, ohne Login-Produkt-Haken): php-ldap, OpenLDAP STARTTL
 | Writer Probe add/delete | OK (Eintrag wieder entfernt) |
 | Reader Search | OK |
 | Anon auf phonebook | verweigert |
-| CRM Config Dev | `instances/ganz-om.de/config/ldap-phonebook.local.php` · **`enabled=false`** |
+| CRM Config Dev | `instances/ganz-om.de/config/ldap-phonebook.local.php` · damals `enabled=false` |
 | Auth-Umbau | keiner |
+
+### LT8 — Freigabe + Smoke (ohne Secrets / ohne Personenakten)
+
+| Check | Ergebnis 2026-12-07 |
+|-------|---------------------|
+| Shared-Core-Upload | LT3–LT6 PHP auf `/var/www/dg-crm/shared` |
+| Config Freigabe | `enabled=true` auf `instances/ganz-om.de` |
+| Dry-Run CLI | contacts mit Tel = 6 (upsert geplant) |
+| Targeted Apply | `employeeNumber={id},ou=phonebook,…` · `applied=true` |
+| Reader `ldapsearch` | `# numEntries: 1` · `telephoneNumber` + `cn` gesetzt |
+| Auth-Umbau / Gerätetest | keiner (LT9) |
 
 ---
 
@@ -328,6 +339,7 @@ WordPress / dg-user **nicht** Teil Phase 2.
 - `src/Ldap/LdapPhonebookSync.php` — **LT6** Vollsync-Orchestrierung + Orphan-Cleanup  
 - `bin/ldap-phonebook-sync.php` — **LT6** CLI (`--dry-run` Default / `--apply`)  
 - `bin/ldap-phonebook-lt6-selftest.php` — **LT6** Offline-Selftest  
-- Ops **LT7** (nur Server, nicht Git): `ou=phonebook,dc=gex45,dc=local` · `cn=crm-phonebook-writer` / `cn=phonebook-reader` unter `ou=services` · Passwort-Dateien `/root/dg-ldap-ops/phonebook-*.pass` · Instanz-Config `instances/ganz-om.de/config/ldap-phonebook.local.php` (`enabled=false`)  
+- Ops **LT7** (nur Server, nicht Git): `ou=phonebook,dc=gex45,dc=local` · `cn=crm-phonebook-writer` / `cn=phonebook-reader` unter `ou=services` · Passwort-Dateien `/root/dg-ldap-ops/phonebook-*.pass` · Instanz-Config `instances/ganz-om.de/config/ldap-phonebook.local.php`  
+- Ops **LT8**: Config `enabled=true` · Shared-Core-Upload · Writer upsert → Reader `ldapsearch` OK  
 - `src/Auth/LdapAuthenticator.php` — Login-Client im Live-Tree · Archiv-Kopie unter `archive/ldap-crm-login/` · **nicht** Telefonbuch-Writer  
 - `AGENTS.md` — gleicher Code, eigene Instanz-Dateien
