@@ -255,6 +255,7 @@ Nur **1 Cloud-Chat** + **1 Lokal-Chat** behalten. Agent kann nicht archivieren �
 | `HANDOFF-WEBSITE-MENU-ICONS.md` | Menü-Icons Phase 2 |
 | `LDAP-INTEGRATION.md` | LDAP Fach: Telefonbuch-Ziel · Login lokal |
 | `LDAP-PHASE2-REST-PLAN.md` | **LDAP-Plan:** Fehler F1–F4 · LP* ❌ · LT0–LT10 Telefonbuch |
+| `archive/ldap-crm-login/` | Versteckter Snapshot Login-LDAP (nicht löschen; für anderes Projekt) |
 | `LDAP-TELEFONBUCH-REST-PLAN.md` | Stub → PHASE2 (kein zweiter Plan) |
 | `LAGER-WIRTSCHAFT.md` | Lager |
 | `ARTIKEL-EIGENSCHAFTEN-PLAN.md` | Artikel-/Leistungsmerkmale, Branchengruppen, Lager-Read AP5 ✅, Anlage AP6 ✅, Historie AP7 ✅, Varianten/Einheiten AP8 ✅, Chargen/Serien/MHD AP9 ✅; nächster Block AP10+ (Issue #1) |

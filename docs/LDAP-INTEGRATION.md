@@ -1,6 +1,6 @@
 # LDAP — Integration ins DG CRM
 
-Stand: **2026-12-07** · Zielhost **Hetzner gex45-1** (HEL1; Kurz „GEX45“ = derselbe Server). CRM ist **LDAP-Client** — kein Verzeichnisdienst-Code im Produkt.
+Stand: **2026-12-07** · Zielhost Server **gex45-1** (Anbieter **Hetzner**, HEL1; Kurz `gex45`/`GEX45`/`Hetzner` = dieselbe Maschine). CRM ist **LDAP-Client** — kein Verzeichnisdienst-Code im Produkt. Login-LDAP-Snapshot: [`archive/ldap-crm-login/`](../archive/ldap-crm-login/README.md).
 
 **Produktziel (verbindlich):** LDAP = **Telefonbuch** aus CRM-Kontakten für OpenStage 40 / SIP / PC.  
 **Ein Plan:** [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) — Fehler F1–F4, Login-Abnahmen LP* ❌ FEHLERHAFT zurückgesetzt, Fortsetzung Mini-IDs **LT0–LT10**.

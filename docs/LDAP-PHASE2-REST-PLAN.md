@@ -5,7 +5,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md)
 
 Stand: **2026-12-07** · Branch-Empfehlung: `DG/ldap-…`  
-**Zielhost:** **Hetzner gex45-1** (HEL1, Ubuntu 26.04) — Kurzname in Docs oft „GEX45“; **dasselbe** System, kein zweiter Server.  
+**Zielhost:** Server **gex45-1** beim Anbieter **Hetzner** (HEL1, Ubuntu 26.04). Kurz `gex45` / `GEX45` / „Hetzner“ = dieselbe Maschine (Schreibfaulheit) — **kein** zweiter Host.  
 **Kein WordPress / dg-user.**  
 **Keine Live-LDAP-Aktivierung ohne Mini-ID-Auftrag.**
 
@@ -18,7 +18,7 @@ Stand: **2026-12-07** · Branch-Empfehlung: `DG/ldap-…`
 | # | Fehler | Folge |
 |---|--------|--------|
 | **F1** | LDAP-Auftrag als **CRM-Login** (Hybrid / `ldap_only`) geführt | LP5–LP8, LP10 und Go-Live-Checkliste als „fertig“ abgehakt — **falsches Produktziel** |
-| **F2** | Formulierung „Arbeit auf GEX45 (nicht warten auf Hetzner)“ | Irreführend: **GEX45 = Hetzner gex45-1**; kein Gegensatz |
+| **F2** | Satz „Arbeit auf GEX45 (**nicht** warten auf Hetzner)“ | Klingt nach Gegensatz. **Gegenteil der Wahrheit:** Hetzner = Anbieter, **gex45-1** = gemieteter Server; Kurzformen `gex45`/`GEX45`/„Hetzner“ sind Absicht (Faulheit), nicht zwei Orte |
 | **F3** | OpenStage-/Kontakt-Telefonbuch in „Nicht in diesem Plan“ | Eigentlicher Auftrag ausgeklammert |
 | **F4** | Separater Plan `LDAP-TELEFONBUCH-REST-PLAN.md` (LT0) statt Korrektur **hier** | Fehler und Fortschritt waren gespalten; Agent zeigte falsche Datei als „den“ Plan |
 
@@ -26,15 +26,17 @@ Stand: **2026-12-07** · Branch-Empfehlung: `DG/ldap-…`
 
 1. **Ein** Plan: **diese Datei**. Telefonbuch-Fortsetzung = Mini-IDs **LT*** hier.  
 2. Alle **Produkt-Abnahmen** Login-LDAP (unten LP*) sind **zurückgesetzt** und als **❌ FEHLERHAFT** markiert.  
-3. Ops-Infrastruktur (php-ldap, OpenLDAP auf Hetzner gex45-1) bleibt als **Technik-Ist** nutzbar — das ist **keine** Produkt-Abnahme für Login.  
-4. **CRM-Login = lokal.** LDAP = **Telefonbuch** (Kontakte → OpenStage/PC).
+3. Ops-Infrastruktur (php-ldap, OpenLDAP auf gex45-1) bleibt als **Technik-Ist** nutzbar — das ist **keine** Produkt-Abnahme für Login.  
+4. **CRM-Login = lokal.** LDAP = **Telefonbuch** (Kontakte → OpenStage/PC).  
+5. **Fehlerhaften Login-LDAP-Code nicht löschen** — **verstecken / archivieren** unter [`archive/ldap-crm-login/`](../archive/ldap-crm-login/README.md) (+ Git-Tag), damit er für ein **anderes Projekt** wiederfindbar ist.
 
 ### Klarstellungen (keine „fehlenden Arbeitspakete“)
 
 | Satz (alt missverstanden) | Bedeutung |
 |---------------------------|-----------|
-| „Kein eigenen LDAP-Server-Code im CRM“ | **Architektur:** CRM bleibt **Client**; kein `slapd`/Verzeichnisdienst im PHP-Produkt. OpenLDAP läuft auf **Hetzner gex45-1** (oder daneben). Kein Mini-ID „LDAP-Server bauen“. |
+| „Kein eigenen LDAP-Server-Code im CRM“ | **Architektur:** CRM bleibt **Client**; kein `slapd`/Verzeichnisdienst im PHP-Produkt. OpenLDAP läuft auf **gex45-1** (Hetzner). Kein Mini-ID „LDAP-Server bauen“. |
 | „Kein Produktiv-`ldap_only` ohne Hybrid-Abnahme“ | War Login-Pfad-Regel. Mit Korrektur: **kein** Produktiv-Login über LDAP — Modus Produkt **`local`**. Hybrid/`ldap_only` als Produktziel = **FEHLERHAFT**. |
+| Kurz `gex45` / `GEX45` / „Hetzner“ | = Server **gex45-1** beim Anbieter Hetzner. Vollform nur wenn Missverständnis droht. |
 
 ---
 
@@ -75,7 +77,7 @@ LDAP sollte **Telefonbuch** liefern (CRM-Kontakte → OpenStage 40 / SIP / PC). 
 
 | Thema | Regel |
 |-------|--------|
-| **Host** | **Hetzner gex45-1** (GEX45 = derselbe Server) |
+| **Host** | Server **gex45-1** (Anbieter Hetzner; Kurz gex45/GEX45) |
 | **CRM-Login** | Immer **local** (`password_hash` in `dg_users`) |
 | **LDAP** | Nur Telefonbuch — CRM schreibt, Telefone/PC lesen |
 | **Quelle** | `dg_contacts` mit mind. einer Rufnummer (`phone_1` / `phone_2`) |
@@ -192,10 +194,12 @@ flowchart LR
 
 | Maßnahme | Bedeutung |
 |----------|-----------|
-| Code behalten | Kein Groß-Delete; schadet nicht bei Modus **local** |
+| **Nicht löschen** | Snapshot + README: [`archive/ldap-crm-login/`](../archive/ldap-crm-login/README.md) · Git-Tag `archive/ldap-crm-login-2026-12-07` |
+| Live-Tree | Kopien dürfen vorerst in `src/` bleiben (Modus **local** → greift nicht); Produktziel Login-LDAP = aus |
 | Produktregel | CRM-Anmeldung **ohne** LDAP |
-| Probe Hetzner gex45-1 | Auth zurück auf **local**; Telefonbuch = andere Config/OU |
+| Probe gex45-1 | Auth **local**; Telefonbuch = andere Config/OU |
 | UI „Anmeldung / LDAP“ | Später LT10: Klartext Login lokal / Telefonbuch separat |
+| Anderes Projekt | Archiv-Ordner oder Tag auschecken — nicht aus dem Telefonbuch-Pfad „weiterentwickeln“ |
 
 ---
 
@@ -289,9 +293,10 @@ WordPress / dg-user **nicht** Teil Phase 2.
 
 - `docs/LDAP-INTEGRATION.md` — Fach; Login lokal / LDAP Telefonbuch  
 - `docs/LDAP-TELEFONBUCH-REST-PLAN.md` — **Stub** → verweist hierher (kein zweiter Plan)  
-- `docs/PHASE-B-REST-PLAN.md` — Hetzner gex45-1 PB*  
+- `archive/ldap-crm-login/` — Login-LDAP Snapshot (nicht löschen; anderes Projekt)  
+- `docs/PHASE-B-REST-PLAN.md` — gex45-1 / Hetzner PB*  
 - `docs/SERVER-MIGRATION.md` — Server  
 - `docs/CLOUD-AGENT-ACCESS.md` — SSH / rsync  
 - `src/Contact/ContactRepository.php` — `phone_1` / `phone_2`  
-- `src/Auth/LdapAuthenticator.php` — nur Login-Client · **nicht** Telefonbuch-Writer  
+- `src/Auth/LdapAuthenticator.php` — Login-Client im Live-Tree · Archiv-Kopie unter `archive/ldap-crm-login/` · **nicht** Telefonbuch-Writer  
 - `AGENTS.md` — gleicher Code, eigene Instanz-Dateien
