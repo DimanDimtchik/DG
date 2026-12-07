@@ -40,7 +40,7 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-FQDN="$(echo -n "$FQDN" | tr '[:upper:]' '[:lower:]' | sed -E 's#^https?://##; s#/.*##; s/\.$##')"
+FQDN="$(echo -n "$FQDN" | tr '[:upper:]' '[:lower:]' | sed -E 's#^https?://##; s#/.*##; s#\.$##')"
 if [[ -z "$FQDN" ]]; then
   echo "Fehler: --fqdn erforderlich (z. B. 42.ganz-soft.de)" >&2
   usage 1

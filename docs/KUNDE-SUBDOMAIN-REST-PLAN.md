@@ -6,7 +6,7 @@
 > Bei Installation **abfragen/bestätigen** und den Kunden **klar informieren**.  
 > **Kein** Domainverkauf (INWX) · **kein** Mailbox-Verkauf · **kein** Tenant-Firmenname im Kern.
 
-Stand: **2026-12-07** · Shop/API/Gates Auto-Host **DS0–DS4 ✅** · DNS/TLS-Spec **DS5 ✅** · GEX-Provision-Pfad **DS6 ✅** · Install-Wizard **DS7 ✅** · Smoke **DS8 [~]** (Offline ✅ · Live DNS blockiert) · Shared Core: [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) · Shop: [`SHOP-TODO.md`](SHOP-TODO.md)
+Stand: **2026-12-07** · Shop/API/Gates Auto-Host **DS0–DS4 ✅** · DNS/TLS-Spec **DS5 ✅** · GEX-Provision-Pfad **DS6 ✅** · Install-Wizard **DS7 ✅** · Smoke **DS8 ✅** · Shared Core: [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) · Shop: [`SHOP-TODO.md`](SHOP-TODO.md)
 
 ---
 
@@ -37,7 +37,7 @@ Stand: **2026-12-07** · Shop/API/Gates Auto-Host **DS0–DS4 ✅** · DNS/TLS-S
 | DNS/TLS Wildcard oder Auto-A + LE | ✅ Spec DS5 — Wildcard-A + LE pro Host ([`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md); Live-DNS erst mit Freigabe) |
 | Shared-Core-Hülle ohne Fremdhoster-Domain-API | ✅ DS6 Plan + Skript (Dry-Run Default; Live nur mit `--apply`) |
 | Install-Wizard Abfrage + Info | ✅ DS7 Bestätigung + Info/Abschluss-Texte |
-| Smoke Host/`/login`/URL sichtbar | [~] DS8 Harness ✅ · Live: DNS noch All-Inkl (`85.13…`), Freigabe D5-3 |
+| Smoke Host/`/login`/URL sichtbar | ✅ DS8 2026-12-07 · Testlabel `99999` A→GEX + LE + `/login` 200 |
 
 ---
 
@@ -80,12 +80,11 @@ Token: 🟢 Doc · 🟡 Code · 🔴 Ops/DNS/Mensch
 | **DS5** | Ops-Spec DNS/TLS: Wildcard `*.ganz-soft.de` **oder** pro Host A+LE (GEX) | 🟢🔴 | [x] 2026-12-07 · Spec [`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md) (Live-DNS offen) |
 | **DS6** | GEX-Provision-Pfad: Instanz-Hülle + vHost/Cert für Auto-Subdomain (kein KAS-Pflicht) | 🟡🔴 | [x] 2026-12-07 · Plan/Skript/Selftest; Live-Apply + Wildcard-DNS erst mit Freigabe |
 | **DS7** | Install-Wizard: Abfrage/Bestätigung + verständliche Info-Texte | 🟡 | [x] 2026-12-07 |
-| **DS8** | Smoke Dev: leerer Domainwunsch → Host lebt · `/login` · Kunde sieht URL | 🔴 | [~] Harness ✅ · Live DNS blockiert (All-Inkl) |
+| **DS8** | Smoke Dev: leerer Domainwunsch → Host lebt · `/login` · Kunde sieht URL | 🔴 | [x] 2026-12-07 |
 
-**Chat-Prompt (nach Freigabe DNS):**  
-`Nur Mini-ID DS8 laut docs/KUNDE-SUBDOMAIN-REST-PLAN.md. Live: Wildcard/Testlabel → GEX, Provision Smoke-Host, php bin/kunde-subdomain-ds8-smoke.php grün.`
+**Serie DS0–DS8 geschlossen.** Nächste Arbeit außerhalb dieser Mini-IDs (z. B. Wildcard D5-3 für alle IDs, oder Phase C).
 
-**Empfohlene Reihenfolge:** DS0 ✅ → DS1 ✅ → DS2 ✅ → DS3 ✅ → DS4 ✅ → DS5 ✅ → DS6 ✅ → DS7 ✅ → DS8 (Live nach DNS-Freigabe).
+**Empfohlene Reihenfolge:** DS0 ✅ → DS1 ✅ → DS2 ✅ → DS3 ✅ → DS4 ✅ → DS5 ✅ → DS6 ✅ → DS7 ✅ → DS8 ✅.
 
 ---
 
@@ -124,21 +123,22 @@ Volltext + Checkliste: [`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DN
 
 ---
 
-## DS8 — Smoke (2026-12-07) [~]
+## DS8 — Smoke (2026-12-07) ✅
 
 | Baustein | Stand |
 |----------|--------|
-| `bin/kunde-subdomain-ds8-smoke.php` | Offline ✅ (API/Shop/Wizard zeigen `login_url`) · Live DNS/HTTPS |
-| Probe-Label | Default `99999.ganz-soft.de` (`DS8_PROBE_ID`) · Soll-IP GEX `2.29.242.28` |
-| Ist-DNS (2026-12-07) | `99999` → **85.13.168.110** (All-Inkl Catch-all/CNAME) — **nicht** GEX |
-| Freigabe nötig | DS5 D5-3: Wildcard-A `*.ganz-soft.de` → GEX **oder** Testlabel-A → GEX + DS6 `--apply --tls` |
+| DNS Testlabel | KAS `add_dns_settings` A `99999` → `2.29.242.28` · Auth-NS/1.1.1.1 OK · Skript `bin/ds8-kas-dns-smoke-label.php` |
+| GEX Provision | `gex-provision-kunde-instance.sh --fqdn 99999.ganz-soft.de --apply --tls` · LE bis 2027-03-07 |
+| `/login` | HTTPS **200** Login-Form (Shared Core) |
+| Smoke | `php bin/kunde-subdomain-ds8-smoke.php` → **OK** (DoH + SNI gegen GEX-IP; lokaler CNAME-Cache toleriert) |
+| Fix nebenbei | FQDN-`sed` in `gex-provision-kunde-instance.sh` (`s#\.$##`) |
 
 ```bash
-php bin/kunde-subdomain-ds8-smoke.php --offline-only   # URL-Sichtbarkeit
-php bin/kunde-subdomain-ds8-smoke.php                  # + DNS/GEX + /login
+php bin/kunde-subdomain-ds8-smoke.php --offline-only
+php bin/kunde-subdomain-ds8-smoke.php
 ```
 
-**Nicht als ✅:** solange DNS nicht auf GEX zeigt und `/login` unter dem Auto-Host nicht antwortet.
+**Noch offen (nicht DS8):** Zone-weiter Wildcard D5-3 (Catch-all `*` noch All-Inkl) — neue IDs brauchen weiterhin explizites A oder später Wildcard.
 
 ---
 
@@ -179,6 +179,7 @@ php bin/kunde-subdomain-ds8-smoke.php                  # + DNS/GEX + /login
 | `src/Install/InstallKundeSubdomainWizard.php` | Wizard-Texte + Bestätigung (DS7 ✅) |
 | `bin/install.php` | Schritt 2 Abfrage + Abschluss-Info (DS7 ✅) |
 | `bin/kunde-subdomain-ds7-selftest.php` | Offline-Selftest DS7 |
-| `bin/kunde-subdomain-ds8-smoke.php` | Smoke Offline+Live DNS/`/login` (DS8) |
+| `bin/kunde-subdomain-ds8-smoke.php` | Smoke Offline+Live DNS/`/login` (DS8 ✅) |
+| `bin/ds8-kas-dns-smoke-label.php` | Ops: Testlabel-A via KAS-API (DS8) |
 | `shop/views/checkout.php` | UI-Hinweis leer lassen |
 | `shop/views/checkout-success.php` | Login-URL / CRM-Adresse anzeigen (DS3) |
