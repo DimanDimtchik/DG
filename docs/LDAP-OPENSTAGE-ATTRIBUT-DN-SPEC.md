@@ -202,7 +202,7 @@ o: Beispiel GmbH
 
 ---
 
-## 8. OpenStage 40 / PC — Lesesicht (Vorbereitung LT9)
+## 8. OpenStage 40 / PC — Lesesicht
 
 | Thema | Empfehlung (Ops, kein CRM-Code) |
 |-------|----------------------------------|
@@ -213,7 +213,8 @@ o: Beispiel GmbH
 | Bind | Read-only User (LT7 ACL) — kein Admin-DN am Telefon |
 | Schema | Standard `inetOrgPerson` reicht für v1 |
 
-CRM mappt **nicht** gerätespezifische OpenStage-XML; Geräte lesen LDAP-Attribute direkt.
+CRM mappt **nicht** gerätespezifische OpenStage-XML; Geräte lesen LDAP-Attribute direkt.  
+**Ops-Checkliste (LT9):** [`LDAP-OPENSTAGE-PC-CHECKLISTE.md`](LDAP-OPENSTAGE-PC-CHECKLISTE.md) — Mensch im LAN; slapd derzeit nur Loopback.
 
 ---
 
@@ -245,6 +246,7 @@ CRM-Login bleibt **local** (T1).
 **LT5 ✅ (2026-12-07):** `LdapPhonebookContactHook` in `ContactRepository::save`/`delete` · Live nur bei `enabled` · `bin/ldap-phonebook-lt5-selftest.php`.  
 **LT6 ✅ (2026-12-07):** CLI `bin/ldap-phonebook-sync.php` (`--dry-run` Default / `--apply`) · `LdapPhonebookSync` · Orphan-Purge · `bin/ldap-phonebook-lt6-selftest.php`.  
 **LT7 ✅ (2026-12-07):** Ops Hetzner gex45-1 — `ou=phonebook` · Writer/Reader · Read-ACL · `ldap-phonebook.local.php` live.  
-**LT8 ✅ (2026-12-07):** Freigabe `enabled=true` · Writer upsert · Reader `ldapsearch` zeigt `telephoneNumber`/`cn`.
+**LT8 ✅ (2026-12-07):** Freigabe `enabled=true` · Writer upsert · Reader `ldapsearch` zeigt `telephoneNumber`/`cn`.  
+**LT9 ✅ (2026-12-07):** Ops-Checkliste [`LDAP-OPENSTAGE-PC-CHECKLISTE.md`](LDAP-OPENSTAGE-PC-CHECKLISTE.md) · Gerätetest Mensch offen.
 
-**Nächste Mini-ID:** **LT9** — Ops-Checkliste OpenStage 40 + PC (Mensch im LAN).
+**Nächste Mini-ID:** **LT10** — Closeout Integration/TODOS · Login≠Telefonbuch.

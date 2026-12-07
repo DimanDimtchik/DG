@@ -3,8 +3,8 @@
 Stand: **2026-12-07** · Zielhost Server **gex45-1** (Anbieter **Hetzner**, HEL1; Kurz `gex45`/`GEX45`/`Hetzner` = dieselbe Maschine). CRM ist **LDAP-Client** — kein Verzeichnisdienst-Code im Produkt. Login-LDAP-Snapshot: [`archive/ldap-crm-login/`](../archive/ldap-crm-login/README.md).
 
 **Produktziel (verbindlich):** LDAP = **Telefonbuch** aus CRM-Kontakten für OpenStage 40 / SIP / PC.  
-**Ein Plan:** [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) — Fehler F1–F4, Login-Abnahmen LP* ❌ FEHLERHAFT zurückgesetzt, Fortsetzung Mini-IDs **LT0–LT10** (**LT0–LT8 ✅**, weiter **LT9**).  
-**DN/Attribute:** [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) (LT2) · Mapper: `src/Ldap/ContactToLdapMapper.php` (LT3) · Writer: `src/Ldap/LdapPhonebookWriter.php` (LT4/LT5) · Hook: `src/Ldap/LdapPhonebookContactHook.php` (LT5) · CLI: `bin/ldap-phonebook-sync.php` (LT6).
+**Ein Plan:** [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) — Fehler F1–F4, Login-Abnahmen LP* ❌ FEHLERHAFT zurückgesetzt, Fortsetzung Mini-IDs **LT0–LT10** (**LT0–LT9 ✅**, weiter **LT10**).  
+**DN/Attribute:** [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) (LT2) · Mapper/Writer/Hook/CLI LT3–LT6 · Ops LT7–LT8 · Gerät-Checkliste [`LDAP-OPENSTAGE-PC-CHECKLISTE.md`](LDAP-OPENSTAGE-PC-CHECKLISTE.md) (LT9).
 
 **CRM-Login:** **lokal** (`dg_users` / `password_hash`) — **ohne** LDAP.  
 **WordPress / dg-user:** tot / nicht weiterverfolgen.
@@ -185,14 +185,15 @@ Früher abgehakt als Produkt-Go-Live. **Gilt nicht** — falsches Ziel (siehe Pl
 - [x] Ops `ou=phonebook` + Read-ACL + Live-Config (LT7 2026-12-07) — Hetzner gex45-1
 - [x] Freigabe `enabled=true` + Smoke Kontakt→Reader-`ldapsearch` (LT8 2026-12-07)
 - [ ] Löschen/ohne Nummer → LDAP nachgezogen
-- [ ] OpenStage 40 / PC (LT9)
-- [ ] CRM-Login nur lokal (Produkt T1 — Code-Umbau nicht nötig bei Modus `local`)
+- [x] Ops-Checkliste OpenStage 40 / PC (LT9 2026-12-07) — [`LDAP-OPENSTAGE-PC-CHECKLISTE.md`](LDAP-OPENSTAGE-PC-CHECKLISTE.md) · Gerätetest Mensch offen
+- [ ] CRM-Login nur lokal (Produkt T1 — Closeout LT10)
 
 ---
 
 ## Referenzen
 
-- `docs/LDAP-PHASE2-REST-PLAN.md` — **der** LDAP-Plan (Fehler, LP* zurückgesetzt, LT0–LT8 ✅, weiter LT9)
+- `docs/LDAP-PHASE2-REST-PLAN.md` — **der** LDAP-Plan (Fehler, LP* zurückgesetzt, LT0–LT9 ✅, weiter LT10)
+- `docs/LDAP-OPENSTAGE-PC-CHECKLISTE.md` — LT9 OpenStage/PC (Mensch im LAN)
 - `docs/LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md` — DN/`employeeNumber`/Attribute (LT2)
 - `src/Ldap/ContactToLdapMapper.php` — Kontakt → DN/Attribute (LT3)
 - `bin/ldap-phonebook-lt3-selftest.php` — LT3 Offline-Selftest
