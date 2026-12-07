@@ -266,6 +266,26 @@ final class ContactRepository
     }
 
     /**
+     * Alle Kontakte für LDAP-Telefonbuch-Vollsync (LT6) — ohne Viewer-Filter.
+     *
+     * @return list<Contact>
+     */
+    public static function listAllForPhonebookSync(): array
+    {
+        $stmt = Database::pdo()->query('SELECT * FROM dg_contacts ORDER BY id ASC');
+        if ($stmt === false) {
+            return [];
+        }
+
+        $items = [];
+        while ($row = $stmt->fetch()) {
+            $items[] = self::map($row);
+        }
+
+        return $items;
+    }
+
+    /**
      * Findet einen Datensatz anhand der ID
      * @param int $id Datensatz-ID
      * @return ?Contact

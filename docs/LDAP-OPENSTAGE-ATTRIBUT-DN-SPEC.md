@@ -242,6 +242,7 @@ CRM-Login bleibt **local** (T1).
 
 **LT3 ✅ (2026-12-07):** `src/Ldap/ContactToLdapMapper.php` · Offline-Selftest `bin/ldap-phonebook-lt3-selftest.php`.  
 **LT4 ✅ (2026-12-07):** `config/ldap-phonebook.local.example.php` · `src/Ldap/LdapPhonebookWriter.php` (Dry-Run) · `bin/ldap-phonebook-lt4-selftest.php`.  
-**LT5 ✅ (2026-12-07):** `LdapPhonebookContactHook` in `ContactRepository::save`/`delete` · Live nur bei `enabled` · `bin/ldap-phonebook-lt5-selftest.php`.
+**LT5 ✅ (2026-12-07):** `LdapPhonebookContactHook` in `ContactRepository::save`/`delete` · Live nur bei `enabled` · `bin/ldap-phonebook-lt5-selftest.php`.  
+**LT6 ✅ (2026-12-07):** CLI `bin/ldap-phonebook-sync.php` (`--dry-run` Default / `--apply`) · `LdapPhonebookSync` · Orphan-Purge · `bin/ldap-phonebook-lt6-selftest.php`.
 
-**Nächste Mini-ID:** **LT6** — CLI `bin/ldap-phonebook-sync.php` (`--dry-run` / `--apply`).
+**Nächste Mini-ID:** **LT7** — Ops Hetzner gex45-1: `ou=phonebook` + Read-ACL + `ldap-phonebook.local.php` live.

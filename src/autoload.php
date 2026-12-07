@@ -42,6 +42,7 @@ spl_autoload_register(static function (string $class): void {
         'ContactToLdapMapper' => '/src/Ldap/ContactToLdapMapper.php',
         'LdapPhonebookWriter' => '/src/Ldap/LdapPhonebookWriter.php',
         'LdapPhonebookContactHook' => '/src/Ldap/LdapPhonebookContactHook.php',
+        'LdapPhonebookSync' => '/src/Ldap/LdapPhonebookSync.php',
         'UvCarriers' => '/src/Company/UvCarriers.php',
         'FinanzamtRegistry' => '/src/Company/FinanzamtRegistry.php',
         'FinanzamtOpeningHours' => '/src/Company/FinanzamtOpeningHours.php',

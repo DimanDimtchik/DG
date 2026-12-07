@@ -102,8 +102,8 @@ LDAP sollte **Telefonbuch** liefern (CRM-Kontakte → OpenStage 40 / SIP / PC). 
 | php-ldap + OpenLDAP STARTTLS auf gex45-1 | ✅ Technik-Ist LP3 (wiederverwendbar für Telefonbuch) |
 | `ldap.local.php` Auth-Probe | Technik da — **Produkt-Abnahme Login ❌ FEHLERHAFT** |
 | CRM Auth-Modus Produkt | Soll **local** (Probe ggf. noch hybrid → zurück auf local bei LT) |
-| Kontakt → LDAP Telefonbuch | ⚠️ Mapper **LT3 ✅** · Writer **LT4 ✅** · Hook **LT5 ✅** · CLI/Ops noch offen |
-| `ldap-phonebook.local.php` | Example **LT4 ✅** · Live-Instanz-Datei erst LT7 (Hook No-Op bis enabled) |
+| Kontakt → LDAP Telefonbuch | ⚠️ Mapper **LT3 ✅** · Writer **LT4 ✅** · Hook **LT5 ✅** · CLI **LT6 ✅** · Ops noch offen |
+| `ldap-phonebook.local.php` | Example **LT4 ✅** · Live-Instanz-Datei erst LT7 (Hook/CLI No-Op bis enabled) |
 | OpenStage/PC liest CRM-Kontakte | ❌ fehlt |
 
 ---
@@ -138,15 +138,15 @@ Ops-Protokolle unter „Archiv LP*“ bleiben als **Nachweis was passiert ist** 
 | **LT3** | `ContactToLdapMapper` + Offline-Selftest | 🟡 | [x] 2026-12-07 · `src/Ldap/ContactToLdapMapper.php` · `bin/ldap-phonebook-lt3-selftest.php` |
 | **LT4** | `ldap-phonebook.local.example.php` + `LdapPhonebookWriter` (Dry-Run) | 🟡 | [x] 2026-12-07 · `config/ldap-phonebook.local.example.php` · `src/Ldap/LdapPhonebookWriter.php` · `bin/ldap-phonebook-lt4-selftest.php` |
 | **LT5** | Hook: Kontakt speichern → Upsert/Delete LDAP | 🟡 | [x] 2026-12-07 · `LdapPhonebookContactHook` in `ContactRepository::save`/`delete` · Live nur bei enabled |
-| **LT6** | CLI `bin/ldap-phonebook-sync.php` (`--dry-run` / `--apply`) | 🟡 | [ ] |
+| **LT6** | CLI `bin/ldap-phonebook-sync.php` (`--dry-run` / `--apply`) | 🟡 | [x] 2026-12-07 · `LdapPhonebookSync` · `bin/ldap-phonebook-sync.php` · Selftest `bin/ldap-phonebook-lt6-selftest.php` |
 | **LT7** | Hetzner gex45-1 Ops: `ou=phonebook` + Read-ACL · Config live | 🔴 | [ ] |
 | **LT8** | Smoke: Kontakt mit Tel → `ldapsearch` zeigt Eintrag | 🔴 | [ ] |
 | **LT9** | Ops-Checkliste OpenStage 40 + PC (Mensch im LAN) | 🟢🔴 | [ ] |
 | **LT10** | Closeout: Integration/TODOS · Login≠Telefonbuch | 🟢 | [ ] |
 
-**Reihenfolge:** LT0 ✅ → LT1 ✅ → LT2 ✅ → LT3 ✅ → LT4 ✅ → LT5 ✅ → LT6 → … → LT10.  
+**Reihenfolge:** LT0 ✅ → LT1 ✅ → LT2 ✅ → LT3 ✅ → LT4 ✅ → LT5 ✅ → LT6 ✅ → LT7 → … → LT10.  
 **Nächster Chat-Prompt:**  
-`Nur Mini-ID LT6 laut docs/LDAP-PHASE2-REST-PLAN.md. CLI bin/ldap-phonebook-sync.php (--dry-run Default / --apply) über LdapPhonebookWriter. Kein Auth-Umbau. Kein Gerätetest.`
+`Nur Mini-ID LT7 laut docs/LDAP-PHASE2-REST-PLAN.md. Ops auf Hetzner gex45-1: ou=phonebook + Read-ACL + ldap-phonebook.local.php live (enabled erst nach Freigabe). Kein Auth-Umbau. Kein Gerätetest.`
 
 ---
 
@@ -312,5 +312,8 @@ WordPress / dg-user **nicht** Teil Phase 2.
 - `bin/ldap-phonebook-lt4-selftest.php` — **LT4** Offline-Selftest  
 - `src/Ldap/LdapPhonebookContactHook.php` — **LT5** afterSave/afterDelete (nie Exception nach außen)  
 - `bin/ldap-phonebook-lt5-selftest.php` — **LT5** Offline-Selftest  
+- `src/Ldap/LdapPhonebookSync.php` — **LT6** Vollsync-Orchestrierung + Orphan-Cleanup  
+- `bin/ldap-phonebook-sync.php` — **LT6** CLI (`--dry-run` Default / `--apply`)  
+- `bin/ldap-phonebook-lt6-selftest.php` — **LT6** Offline-Selftest  
 - `src/Auth/LdapAuthenticator.php` — Login-Client im Live-Tree · Archiv-Kopie unter `archive/ldap-crm-login/` · **nicht** Telefonbuch-Writer  
 - `AGENTS.md` — gleicher Code, eigene Instanz-Dateien
