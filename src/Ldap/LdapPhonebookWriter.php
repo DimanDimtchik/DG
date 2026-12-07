@@ -185,6 +185,148 @@ final class LdapPhonebookWriter
     }
 
     /**
+     * Orphan-Cleanup unter ou=phonebook (LT6 Vollsync).
+     * Löscht LDAP-Einträge, deren employeeNumber nicht in $keepEmployeeNumbers liegt.
+     *
+     * Dry-Run / disabled: kein LDAP-List (kein Live-Bind).
+     *
+     * @param array<string, mixed> $config
+     * @param list<int|string> $keepEmployeeNumbers Sync-Menge (Kontakte mit Rufnummer)
+     * @return array{
+     *   dry_run: bool,
+     *   scanned: bool,
+     *   applied: bool,
+     *   skipped: bool,
+     *   reason: string,
+     *   keep_count: int,
+     *   found?: int,
+     *   deleted_dns?: list<string>,
+     *   planned_delete_dns?: list<string>,
+     *   error?: string
+     * }
+     */
+    public static function purgeOrphans(array $config, array $keepEmployeeNumbers, bool $dryRun = true): array
+    {
+        $keep = [];
+        foreach ($keepEmployeeNumbers as $id) {
+            $key = trim((string) $id);
+            if ($key !== '') {
+                $keep[$key] = true;
+            }
+        }
+        $base = [
+            'dry_run' => $dryRun,
+            'scanned' => false,
+            'applied' => false,
+            'skipped' => false,
+            'reason' => '',
+            'keep_count' => count($keep),
+        ];
+
+        if ($dryRun) {
+            return array_merge($base, [
+                'skipped' => true,
+                'reason' => 'dry_run',
+            ]);
+        }
+
+        if (!self::isEnabled($config)) {
+            return array_merge($base, [
+                'skipped' => true,
+                'reason' => 'disabled',
+            ]);
+        }
+
+        if (!extension_loaded('ldap')) {
+            return array_merge($base, [
+                'skipped' => true,
+                'reason' => 'ldap_extension_missing',
+                'error' => 'PHP-Extension ldap fehlt.',
+            ]);
+        }
+
+        $baseDn = trim((string) ($config['base_dn'] ?? ''));
+        if ($baseDn === '') {
+            return array_merge($base, [
+                'skipped' => true,
+                'reason' => 'invalid_config',
+                'error' => 'base_dn must not be empty',
+            ]);
+        }
+
+        $connection = self::connect($config);
+        if ($connection === null) {
+            return array_merge($base, [
+                'skipped' => false,
+                'reason' => 'connect_failed',
+                'error' => 'LDAP-Verbindung/Bind fehlgeschlagen.',
+            ]);
+        }
+
+        try {
+            $ou = 'ou=phonebook,' . $baseDn;
+            $search = @ldap_search($connection, $ou, '(objectClass=inetOrgPerson)', ['employeeNumber']);
+            if ($search === false) {
+                return array_merge($base, [
+                    'scanned' => false,
+                    'skipped' => false,
+                    'reason' => 'search_failed',
+                    'error' => 'LDAP-Suche ou=phonebook fehlgeschlagen: ' . self::ldapError($connection),
+                ]);
+            }
+
+            $entries = @ldap_get_entries($connection, $search);
+            if ($entries === false) {
+                return array_merge($base, [
+                    'scanned' => false,
+                    'skipped' => false,
+                    'reason' => 'search_failed',
+                    'error' => 'LDAP-Einträge konnten nicht gelesen werden.',
+                ]);
+            }
+
+            $deleted = [];
+            $count = (int) ($entries['count'] ?? 0);
+            for ($i = 0; $i < $count; $i++) {
+                $entry = $entries[$i] ?? null;
+                if (!is_array($entry)) {
+                    continue;
+                }
+                $dn = (string) ($entry['dn'] ?? '');
+                $emp = '';
+                if (isset($entry['employeenumber'][0])) {
+                    $emp = trim((string) $entry['employeenumber'][0]);
+                }
+                if ($dn === '' || $emp === '' || isset($keep[$emp])) {
+                    continue;
+                }
+                self::applyDelete($connection, $dn);
+                $deleted[] = $dn;
+            }
+
+            return array_merge($base, [
+                'dry_run' => false,
+                'scanned' => true,
+                'applied' => true,
+                'skipped' => false,
+                'reason' => 'applied',
+                'found' => $count,
+                'deleted_dns' => $deleted,
+            ]);
+        } catch (Throwable $e) {
+            return array_merge($base, [
+                'scanned' => true,
+                'applied' => false,
+                'skipped' => false,
+                'reason' => 'apply_failed',
+                'error' => $e->getMessage(),
+            ]);
+        } finally {
+            @ldap_unbind($connection);
+        }
+    }
+
+    /**
      * @param array<string, mixed> $plan aus dryRunSync
      * @param array<string, mixed> $config
      * @return array<string, mixed>
