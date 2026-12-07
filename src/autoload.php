@@ -534,6 +534,7 @@ spl_autoload_register(static function (string $class): void {
         'InstallImportRunner' => '/src/Install/InstallImportRunner.php',
         'InstallImportSourcePresets' => '/src/Install/InstallImportSourcePresets.php',
         'InstallPersonContactSeeder' => '/src/Install/InstallPersonContactSeeder.php',
+        'InstallKundeSubdomainWizard' => '/src/Install/InstallKundeSubdomainWizard.php',
         'KdvCustomerRepository' => '/src/Kdv/KdvCustomerRepository.php',
         'KdvOrgRepository' => '/src/Kdv/KdvOrgRepository.php',
         'FirmSwitcherService' => '/src/MultiFirma/FirmSwitcherService.php',

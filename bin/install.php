@@ -77,9 +77,11 @@ if (is_file($lockFile)) {
 
 // Vorausfüllung aus Shop/KDV (storage/install-prefill.json)
 $installPrefillFile = DG_STORAGE . '/install-prefill.json';
+$installPrefillRaw = [];
 if (is_readable($installPrefillFile)) {
     $prefillRaw = json_decode((string) file_get_contents($installPrefillFile), true);
     if (is_array($prefillRaw)) {
+        $installPrefillRaw = $prefillRaw;
         $wizardPrefill = $_SESSION['install_wizard'] ?? [];
         if (!isset($wizardPrefill['company']) || !is_array($wizardPrefill['company'])) {
             $wizardPrefill['company'] = [];
@@ -101,6 +103,11 @@ if (is_readable($installPrefillFile)) {
             $wizardPrefill['company']['business_kind'] = WebsiteHomepageTemplates::businessKindsFromProfile(
                 (string) $prefillRaw['business_profile']
             );
+        }
+        $prefillDomain = KdvKundeSubdomain::normalizeHostname((string) ($prefillRaw['domain'] ?? ''));
+        if ($prefillDomain !== '' && empty($wizardPrefill['crm_host'])) {
+            $wizardPrefill['crm_host'] = $prefillDomain;
+            $wizardPrefill['crm_login_url'] = InstallKundeSubdomainWizard::loginUrlForHost($prefillDomain);
         }
         $_SESSION['install_wizard'] = $wizardPrefill;
     }
@@ -206,17 +213,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'old_imap_user'   => trim($_POST['old_imap_user'] ?? ''),
             'old_imap_pass'   => trim($_POST['old_imap_pass'] ?? ''),
             'email_addresses' => trim($_POST['email_addresses'] ?? ''),
+            'auto_crm_confirm'=> ($_POST['auto_crm_confirm'] ?? '') === '1',
             'provider'        => '',
         ];
 
+        $step2Errors = InstallKundeSubdomainWizard::validateStep($_POST);
+        foreach ($step2Errors as $err) {
+            $errors[] = $err;
+        }
+
         $mig = $wizard['migration'];
-        if ($mig['has_domain'] && $mig['existing_domain'] !== '') {
+        if (empty($errors) && $mig['has_domain'] && $mig['existing_domain'] !== '') {
             $wizard['migration']['provider'] = DomainMigrationService::detectProvider($mig['existing_domain']);
             $wizard['migration']['domain_resolves'] = DomainMigrationService::domainExists($mig['existing_domain']);
             $wizard['migration']['has_mx'] = DomainMigrationService::hasMxRecords($mig['existing_domain']);
         }
 
-        $step = 3;
+        if (empty($errors) && InstallKundeSubdomainWizard::wantsAutoCrm($mig)) {
+            $crmHost = InstallKundeSubdomainWizard::resolveCrmHost(
+                ['domain' => (string) ($wizard['crm_host'] ?? '')],
+                $_SERVER
+            );
+            if ($crmHost !== '') {
+                $wizard['crm_host'] = $crmHost;
+                $wizard['crm_login_url'] = InstallKundeSubdomainWizard::loginUrlForHost($crmHost);
+            }
+            $wizard['migration']['auto_crm'] = true;
+        } else {
+            $wizard['migration']['auto_crm'] = false;
+        }
+
+        $step = empty($errors) ? 3 : 2;
     }
 
     if ($postedStep === 3) {
@@ -837,6 +864,24 @@ $version = is_readable(DG_ROOT . '/config/version.php') ? (string) require DG_RO
 $importState = InstallImportQueue::loadState();
 $importJobs = is_array($importState) ? ($importState['jobs'] ?? []) : [];
 
+$installCrmHost = InstallKundeSubdomainWizard::resolveCrmHost(
+    ['domain' => (string) ($wizard['crm_host'] ?? ($installPrefillRaw['domain'] ?? ''))],
+    $_SERVER
+);
+$installCrmTexts = InstallKundeSubdomainWizard::textsForHost($installCrmHost);
+if ($installCrmTexts['login_url'] !== '' && empty($wizard['crm_login_url'])) {
+    $wizard['crm_login_url'] = $installCrmTexts['login_url'];
+}
+if ($installCrmTexts['host'] !== '' && empty($wizard['crm_host'])) {
+    $wizard['crm_host'] = $installCrmTexts['host'];
+}
+$installSuccessLoginUrl = trim((string) ($wizard['crm_login_url'] ?? $installCrmTexts['login_url'] ?? ''));
+$installSuccessHost = trim((string) ($wizard['crm_host'] ?? $installCrmTexts['host'] ?? ''));
+$installSuccessShowCrm = $installSuccessHost !== '' && (
+    !empty($wizard['migration']['auto_crm'])
+    || InstallKundeSubdomainWizard::isAutoCrmHost($installSuccessHost)
+);
+
 ?><!doctype html>
 <html lang="de">
 <head>
@@ -961,6 +1006,15 @@ input:focus,select:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px 
         <?php foreach ($wizard['invited'] ?? [] as $inv): ?>
         <p><strong><?= htmlspecialchars($inv['name']) ?></strong> – <?= htmlspecialchars($inv['email']) ?></p>
         <?php endforeach; ?>
+        <?php if ($installSuccessShowCrm): ?>
+        <div class="hint-box" style="text-align:left;margin-top:1.5rem">
+            <h3><?= htmlspecialchars($installCrmTexts['success_title']) ?></h3>
+            <p><?= htmlspecialchars($installCrmTexts['success_body']) ?></p>
+            <?php if ($installSuccessLoginUrl !== ''): ?>
+            <p>Anmeldung: <a href="<?= htmlspecialchars($installSuccessLoginUrl) ?>"><code><?= htmlspecialchars($installSuccessLoginUrl) ?></code></a></p>
+            <?php endif; ?>
+        </div>
+        <?php endif; ?>
         <p style="margin-top:1rem"><a href="/login" class="btn">Zum Login</a></p>
     </div>
 </div>
@@ -974,6 +1028,19 @@ input:focus,select:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px 
     <p><strong><?= htmlspecialchars($inv['name']) ?></strong> – <?= htmlspecialchars($inv['email']) ?></p>
     <?php endforeach; ?>
     <p style="margin-top:1rem;font-size:.85rem;color:#64748b">Jeder eingeladene Benutzer erhält eine E-Mail mit einem Bestätigungslink. Nach Klick auf den Link wird ein Passwort vergeben und das Konto aktiviert.</p>
+
+    <?php if ($installSuccessShowCrm): ?>
+    <div class="hint-box" style="text-align:left;margin-top:1.5rem">
+        <h3><?= htmlspecialchars($installCrmTexts['success_title']) ?></h3>
+        <p><?= htmlspecialchars($installCrmTexts['success_body']) ?></p>
+        <?php if ($installSuccessHost !== ''): ?>
+        <p>CRM-Adresse: <code><?= htmlspecialchars($installSuccessHost) ?></code></p>
+        <?php endif; ?>
+        <?php if ($installSuccessLoginUrl !== ''): ?>
+        <p>Anmeldung: <a href="<?= htmlspecialchars($installSuccessLoginUrl) ?>"><code><?= htmlspecialchars($installSuccessLoginUrl) ?></code></a></p>
+        <?php endif; ?>
+    </div>
+    <?php endif; ?>
 
     <div class="hint-box" style="text-align:left;margin-top:1.5rem">
         <h3>Ihre Website</h3>
@@ -1074,15 +1141,35 @@ input:focus,select:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px 
 
 <label>
     <input type="radio" name="has_domain" value="0" <?= empty($wizard['migration']['has_domain']) ? 'checked' : '' ?>
-           onchange="document.getElementById('domain-details').style.display='none'">
-    Nein, ich brauche eine neue Domain
+           onchange="document.getElementById('domain-details').style.display='none';document.getElementById('auto-crm-details').style.display='block';document.getElementById('auto-crm-confirm').required=true">
+    <?= htmlspecialchars($installCrmTexts['radio_label']) ?>
 </label>
 
 <label>
     <input type="radio" name="has_domain" value="1" <?= !empty($wizard['migration']['has_domain']) ? 'checked' : '' ?>
-           onchange="document.getElementById('domain-details').style.display='block'">
+           onchange="document.getElementById('domain-details').style.display='block';document.getElementById('auto-crm-details').style.display='none';document.getElementById('auto-crm-confirm').required=false;document.getElementById('auto-crm-confirm').checked=false">
     Ja, ich habe bereits eine Domain
 </label>
+
+<div id="auto-crm-details" style="<?= empty($wizard['migration']['has_domain']) ? '' : 'display:none;' ?> margin-top:12px;">
+    <div class="hint-box" style="text-align:left;margin:0 0 12px">
+        <h3 style="margin-top:0"><?= htmlspecialchars($installCrmTexts['info_title']) ?></h3>
+        <p><?= htmlspecialchars($installCrmTexts['info_body']) ?></p>
+        <?php if ($installCrmTexts['auto_host']): ?>
+        <p>CRM-Adresse: <code><?= htmlspecialchars($installCrmTexts['host']) ?></code></p>
+        <p>Anmeldung: <code><?= htmlspecialchars($installCrmTexts['login_url']) ?></code></p>
+        <?php else: ?>
+        <p>Beispieladresse: <code><?= htmlspecialchars($installCrmTexts['example_host']) ?></code></p>
+        <?php endif; ?>
+        <p style="font-size:.85rem;color:#64748b;margin-bottom:0">Das ist keine eigene Website-Domain und kein Domainkauf — nur die Adresse Ihres CRM bei uns.</p>
+    </div>
+    <label style="margin-top:8px;">
+        <input type="checkbox" id="auto-crm-confirm" name="auto_crm_confirm" value="1"
+               <?= !empty($wizard['migration']['auto_crm_confirm']) ? 'checked' : '' ?>
+               <?= empty($wizard['migration']['has_domain']) ? 'required' : '' ?>>
+        <?= htmlspecialchars($installCrmTexts['confirm_label']) ?>
+    </label>
+</div>
 
 <div id="domain-details" style="<?= empty($wizard['migration']['has_domain']) ? 'display:none' : '' ?>; margin-top:12px;">
     <label>Aktuelle Domain

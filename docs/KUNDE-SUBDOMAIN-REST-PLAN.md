@@ -6,7 +6,7 @@
 > Bei Installation **abfragen/bestätigen** und den Kunden **klar informieren**.  
 > **Kein** Domainverkauf (INWX) · **kein** Mailbox-Verkauf · **kein** Tenant-Firmenname im Kern.
 
-Stand: **2026-12-07** · Shop/API/Gates Auto-Host **DS0–DS4 ✅** · DNS/TLS-Spec **DS5 ✅** · GEX-Provision-Pfad **DS6 ✅** · Shared Core: [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) · Shop: [`SHOP-TODO.md`](SHOP-TODO.md)
+Stand: **2026-12-07** · Shop/API/Gates Auto-Host **DS0–DS4 ✅** · DNS/TLS-Spec **DS5 ✅** · GEX-Provision-Pfad **DS6 ✅** · Install-Wizard **DS7 ✅** · Shared Core: [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) · Shop: [`SHOP-TODO.md`](SHOP-TODO.md)
 
 ---
 
@@ -36,7 +36,7 @@ Stand: **2026-12-07** · Shop/API/Gates Auto-Host **DS0–DS4 ✅** · DNS/TLS-S
 | KDV-UI/Gates ohne Kunden-FQDN | ✅ DS4 Form optional · Gate G4/G7 Auto-Pfad · Provision „Adresse zuweisen“ |
 | DNS/TLS Wildcard oder Auto-A + LE | ✅ Spec DS5 — Wildcard-A + LE pro Host ([`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md); Live-DNS erst mit Freigabe) |
 | Shared-Core-Hülle ohne Fremdhoster-Domain-API | ✅ DS6 Plan + Skript (Dry-Run Default; Live nur mit `--apply`) |
-| Install-Wizard Abfrage + Info | ❌ fehlt (DS7) |
+| Install-Wizard Abfrage + Info | ✅ DS7 Bestätigung + Info/Abschluss-Texte |
 
 ---
 
@@ -78,13 +78,13 @@ Token: 🟢 Doc · 🟡 Code · 🔴 Ops/DNS/Mensch
 | **DS4** | KDV-Gates/UI: Auto-Host erlauben · Provision ohne Kunden-FQDN | 🟡 | [x] 2026-12-06 |
 | **DS5** | Ops-Spec DNS/TLS: Wildcard `*.ganz-soft.de` **oder** pro Host A+LE (GEX) | 🟢🔴 | [x] 2026-12-07 · Spec [`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md) (Live-DNS offen) |
 | **DS6** | GEX-Provision-Pfad: Instanz-Hülle + vHost/Cert für Auto-Subdomain (kein KAS-Pflicht) | 🟡🔴 | [x] 2026-12-07 · Plan/Skript/Selftest; Live-Apply + Wildcard-DNS erst mit Freigabe |
-| **DS7** | Install-Wizard: Abfrage/Bestätigung + verständliche Info-Texte | 🟡 | [ ] |
+| **DS7** | Install-Wizard: Abfrage/Bestätigung + verständliche Info-Texte | 🟡 | [x] 2026-12-07 |
 | **DS8** | Smoke Dev: leerer Domainwunsch → Host lebt · `/login` · Kunde sieht URL | 🔴 | [ ] |
 
 **Chat-Prompt (nächste Mini-ID):**  
-`Nur Mini-ID DS7 laut docs/KUNDE-SUBDOMAIN-REST-PLAN.md. Install-Wizard: Abfrage/Bestätigung + verständliche Info-Texte zur Auto-Subdomain. Keine Plan-Codes in Endnutzer-Texten.`
+`Nur Mini-ID DS8 laut docs/KUNDE-SUBDOMAIN-REST-PLAN.md. Smoke Dev: leerer Domainwunsch → Host lebt · /login · Kunde sieht URL.`
 
-**Empfohlene Reihenfolge:** DS0 ✅ → DS1 ✅ → DS2 ✅ → DS3 ✅ → DS4 ✅ → DS5 ✅ → DS6 ✅ → DS7 → DS8.
+**Empfohlene Reihenfolge:** DS0 ✅ → DS1 ✅ → DS2 ✅ → DS3 ✅ → DS4 ✅ → DS5 ✅ → DS6 ✅ → DS7 ✅ → DS8.
 
 ---
 
@@ -107,6 +107,19 @@ Volltext + Checkliste: [`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DN
 | Selftest | `php bin/kunde-subdomain-ds6-selftest.php` |
 
 **Live:** Wildcard-DNS (DS5) + `bash bin/gex-provision-kunde-instance.sh --fqdn {id}.ganz-soft.de --apply` · TLS erst mit Freigabe (`--tls`). MariaDB/Locals bleiben Instanz-seitig (SC5a), nicht auto.
+
+---
+
+## DS7 — Install-Wizard (2026-12-07) ✅ Texte/Bestätigung
+
+| Baustein | Rolle |
+|----------|--------|
+| `InstallKundeSubdomainWizard` | Host aus Prefill/`HTTP_HOST` · Info-/Bestätigungs-/Erfolgs-Texte · Step-Validierung |
+| `bin/install.php` Schritt 2 | Radio „Keine eigene Domain…“ · Info-Box · Pflicht-Checkbox · Abschluss zeigt CRM-Adresse/Login |
+| Prefill | `install-prefill.json` + Deploy schreibt `domain` mit |
+| Selftest | `php bin/kunde-subdomain-ds7-selftest.php` |
+
+**Nicht:** DNS/TLS live (DS5/DS8) · Domainverkauf · Plan-Codes in Endnutzer-Texten.
 
 ---
 
@@ -144,5 +157,8 @@ Volltext + Checkliste: [`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DN
 | `deploy/shared-core/nginx-instance.conf.example` | nginx-Vorlage Instanz (DS6) |
 | `bin/gex-provision-kunde-instance.sh` | GEX Apply/Dry-Run (DS6) |
 | `bin/kunde-subdomain-ds6-selftest.php` | Offline-Selftest DS6 |
+| `src/Install/InstallKundeSubdomainWizard.php` | Wizard-Texte + Bestätigung (DS7 ✅) |
+| `bin/install.php` | Schritt 2 Abfrage + Abschluss-Info (DS7 ✅) |
+| `bin/kunde-subdomain-ds7-selftest.php` | Offline-Selftest DS7 |
 | `shop/views/checkout.php` | UI-Hinweis leer lassen |
 | `shop/views/checkout-success.php` | Login-URL / CRM-Adresse anzeigen (DS3) |
