@@ -804,6 +804,8 @@ final class ContactRepository
                     ->execute(['id' => $contactId]);
                 ContactCompanyLinkRepository::syncEmployerForPerson($contactId, $data);
             }
+            // LT5: LDAP Telefonbuch (No-Op wenn Config fehlt/disabled; nie Save abbrechen)
+            LdapPhonebookContactHook::afterSave($savedContact);
         }
 
         return $contactId;
@@ -1538,5 +1540,7 @@ final class ContactRepository
         ContactFileStorage::deleteAll($contact->employeeFiles);
         ContactCompanyLinkRepository::deleteForContact($id);
         Database::pdo()->prepare('DELETE FROM dg_contacts WHERE id = :id')->execute(['id' => $id]);
+        // LT5: LDAP-Eintrag entfernen (Snapshot vor Delete; No-Op ohne enabled Config)
+        LdapPhonebookContactHook::afterDelete($contact);
     }
 }

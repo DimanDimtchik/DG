@@ -189,13 +189,10 @@ try {
 } catch (InvalidArgumentException) {
     // expected
 }
-try {
-    LdapPhonebookWriter::sync($erika, $config, false);
-    lt4_fail('live sync must be refused in LT4');
-} catch (RuntimeException $e) {
-    if (!str_contains($e->getMessage(), 'LT4')) {
-        lt4_fail('live refusal message should mention LT4');
-    }
+// LT5+: dryRun=false + disabled → No-Op (kein Throw); Live nur bei enabled
+$noop = LdapPhonebookWriter::sync($erika, $config, false);
+if (($noop['applied'] ?? true) !== false || ($noop['reason'] ?? '') !== 'disabled') {
+    lt4_fail('disabled config + dryRun=false must no-op with reason=disabled');
 }
 $redacted = LdapPhonebookWriter::redactConfig([
     'bind_dn' => 'cn=writer,dc=example,dc=local',
@@ -208,7 +205,7 @@ if (($redacted['bind_password'] ?? null) !== '***') {
 if (($redacted['bind_dn'] ?? '') !== 'cn=writer,dc=example,dc=local') {
     lt4_fail('redactConfig must keep bind_dn visible (not secret)');
 }
-lt4_ok('Guards: empty base_dn · live refuse · redactConfig');
+lt4_ok('Guards: empty base_dn · disabled no-op · redactConfig');
 
 // --- 6) Helpers ---
 if (!LdapPhonebookWriter::isConfigured($config)) {

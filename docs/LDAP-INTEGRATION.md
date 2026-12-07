@@ -3,8 +3,8 @@
 Stand: **2026-12-07** · Zielhost Server **gex45-1** (Anbieter **Hetzner**, HEL1; Kurz `gex45`/`GEX45`/`Hetzner` = dieselbe Maschine). CRM ist **LDAP-Client** — kein Verzeichnisdienst-Code im Produkt. Login-LDAP-Snapshot: [`archive/ldap-crm-login/`](../archive/ldap-crm-login/README.md).
 
 **Produktziel (verbindlich):** LDAP = **Telefonbuch** aus CRM-Kontakten für OpenStage 40 / SIP / PC.  
-**Ein Plan:** [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) — Fehler F1–F4, Login-Abnahmen LP* ❌ FEHLERHAFT zurückgesetzt, Fortsetzung Mini-IDs **LT0–LT10** (**LT0–LT4 ✅**, weiter **LT5**).  
-**DN/Attribute:** [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) (LT2) · Mapper: `src/Ldap/ContactToLdapMapper.php` (LT3) · Writer Dry-Run: `src/Ldap/LdapPhonebookWriter.php` (LT4).
+**Ein Plan:** [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) — Fehler F1–F4, Login-Abnahmen LP* ❌ FEHLERHAFT zurückgesetzt, Fortsetzung Mini-IDs **LT0–LT10** (**LT0–LT5 ✅**, weiter **LT6**).  
+**DN/Attribute:** [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) (LT2) · Mapper: `src/Ldap/ContactToLdapMapper.php` (LT3) · Writer: `src/Ldap/LdapPhonebookWriter.php` (LT4/LT5) · Hook: `src/Ldap/LdapPhonebookContactHook.php` (LT5).
 
 **CRM-Login:** **lokal** (`dg_users` / `password_hash`) — **ohne** LDAP.  
 **WordPress / dg-user:** tot / nicht weiterverfolgen.
@@ -56,8 +56,10 @@ Entscheidungen **T1–T7 FINAL:** Plan § Telefonbuch — Entscheidungen.
 | `src/Ldap/ContactToLdapMapper.php` | LT3: Kontakt → DN/`inetOrgPerson`-Attribute (offline) |
 | `bin/ldap-phonebook-lt3-selftest.php` | LT3 Offline-Selftest |
 | `config/ldap-phonebook.local.example.php` | LT4: Telefonbuch-Config Example (T6; nicht Auth-`ldap.local.php`) |
-| `src/Ldap/LdapPhonebookWriter.php` | LT4: Dry-Run Upsert/Delete-Plan (kein Live-Bind) |
+| `src/Ldap/LdapPhonebookWriter.php` | LT4/LT5: Dry-Run + Live-Apply nur bei `enabled` |
 | `bin/ldap-phonebook-lt4-selftest.php` | LT4 Offline-Selftest |
+| `src/Ldap/LdapPhonebookContactHook.php` | LT5: afterSave/afterDelete → Writer (Kontakt-DB bleibt führend) |
+| `bin/ldap-phonebook-lt5-selftest.php` | LT5 Offline-Selftest |
 
 ---
 
@@ -175,7 +177,8 @@ Früher abgehakt als Produkt-Go-Live. **Gilt nicht** — falsches Ziel (siehe Pl
 - [x] OpenStage-Attribut-/DN-Spec (LT2 2026-12-07) — [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md)
 - [x] `ContactToLdapMapper` + Offline-Selftest (LT3 2026-12-07) — `src/Ldap/ContactToLdapMapper.php` · `bin/ldap-phonebook-lt3-selftest.php`
 - [x] `ldap-phonebook.local.example.php` + `LdapPhonebookWriter` Dry-Run (LT4 2026-12-07) — `bin/ldap-phonebook-lt4-selftest.php`
-- [ ] Kontakt mit Tel → `ou=phonebook` (LT5–LT8)
+- [x] Kontakt-Hook Speichern/Löschen → Writer (LT5 2026-12-07) — `LdapPhonebookContactHook` · Live nur bei enabled · `bin/ldap-phonebook-lt5-selftest.php`
+- [ ] Kontakt mit Tel → `ou=phonebook` live sichtbar (LT6–LT8)
 - [ ] Löschen/ohne Nummer → LDAP nachgezogen
 - [ ] OpenStage 40 / PC (LT9)
 - [ ] CRM-Login nur lokal (Produkt T1 — Code-Umbau nicht nötig bei Modus `local`)
@@ -184,13 +187,15 @@ Früher abgehakt als Produkt-Go-Live. **Gilt nicht** — falsches Ziel (siehe Pl
 
 ## Referenzen
 
-- `docs/LDAP-PHASE2-REST-PLAN.md` — **der** LDAP-Plan (Fehler, LP* zurückgesetzt, LT0–LT4 ✅, weiter LT5)
+- `docs/LDAP-PHASE2-REST-PLAN.md` — **der** LDAP-Plan (Fehler, LP* zurückgesetzt, LT0–LT5 ✅, weiter LT6)
 - `docs/LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md` — DN/`employeeNumber`/Attribute (LT2)
 - `src/Ldap/ContactToLdapMapper.php` — Kontakt → DN/Attribute (LT3)
 - `bin/ldap-phonebook-lt3-selftest.php` — LT3 Offline-Selftest
 - `config/ldap-phonebook.local.example.php` — Telefonbuch-Config Example (LT4)
-- `src/Ldap/LdapPhonebookWriter.php` — Dry-Run Writer (LT4)
+- `src/Ldap/LdapPhonebookWriter.php` — Dry-Run + Apply bei enabled (LT4/LT5)
 - `bin/ldap-phonebook-lt4-selftest.php` — LT4 Offline-Selftest
+- `src/Ldap/LdapPhonebookContactHook.php` — Kontakt save/delete Hook (LT5)
+- `bin/ldap-phonebook-lt5-selftest.php` — LT5 Offline-Selftest
 - `docs/LDAP-TELEFONBUCH-REST-PLAN.md` — Stub → PHASE2
 - `docs/SERVER-MIGRATION.md` — Hetzner gex45-1
 - `docs/PHASE-B-REST-PLAN.md` — PB* (Server da)
