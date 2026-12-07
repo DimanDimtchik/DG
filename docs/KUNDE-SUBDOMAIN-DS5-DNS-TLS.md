@@ -90,7 +90,7 @@ Live-vHost-Anlage + certbot-Lauf = **DS6**, nicht DS5.
 |-------|-----|
 | Instanz-Hülle, vHost-Template, Provision-Hook | **DS6 ✅** (`KdvGexProvisionService` · `bin/gex-provision-kunde-instance.sh`) |
 | Install-Wizard-Texte | **DS7 ✅** |
-| End-to-End Smoke Login-URL | **DS8** |
+| End-to-End Smoke Login-URL | **DS8 [~]** — `bin/kunde-subdomain-ds8-smoke.php` · Live wartet auf D5-3 |
 | Shared-Core-Checkliste allgemein | [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) SC5a |
 | Mail / MX | [`PB3C-SMTP-MAIL-PLAN.md`](PB3C-SMTP-MAIL-PLAN.md) · [`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md) |
 
