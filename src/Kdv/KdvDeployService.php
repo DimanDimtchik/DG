@@ -287,8 +287,14 @@ final class KdvDeployService
             'contact_phone' => trim((string) ($params['contact_phone'] ?? '')),
             'business_profile' => trim((string) ($params['business_profile'] ?? '')),
             'business_kind' => is_array($params['business_kind'] ?? null) ? $params['business_kind'] : [],
+            'domain' => KdvKundeSubdomain::normalizeHostname($domain),
         ];
-        if ($prefill['company_name'] !== '' || $prefill['business_profile'] !== '' || $prefill['business_kind'] !== []) {
+        if (
+            $prefill['company_name'] !== ''
+            || $prefill['business_profile'] !== ''
+            || $prefill['business_kind'] !== []
+            || $prefill['domain'] !== ''
+        ) {
             $prefillJson = json_encode($prefill, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
             self::execSsh($sshKey, $sshHost,
                 "mkdir -p $remotePath/storage && printf " . escapeshellarg($prefillJson) . " > $remotePath/storage/install-prefill.json"
