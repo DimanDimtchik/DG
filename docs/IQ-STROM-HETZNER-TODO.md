@@ -179,7 +179,7 @@
 
 ### C2 · Auth / Betrieb
 
-- [~] **LDAP Phase 2 (Hetzner gex45-1):** Login-Abnahmen **LP0–LP10 ❌ FEHLERHAFT** zurückgesetzt · Telefonbuch **LT0–LT10** (LT0–LT9 ✅, weiter LT10) · Login **local** · T1–T7 FINAL · Spec [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) · Checkliste [`LDAP-OPENSTAGE-PC-CHECKLISTE.md`](LDAP-OPENSTAGE-PC-CHECKLISTE.md)  
+- [x] **LDAP Phase 2 Telefonbuch (Hetzner gex45-1):** Login-Abnahmen **LP0–LP10 ❌ FEHLERHAFT** · **LT0–LT10 ✅** · Login **local** · T1–T7 FINAL · Spec [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) · Checkliste [`LDAP-OPENSTAGE-PC-CHECKLISTE.md`](LDAP-OPENSTAGE-PC-CHECKLISTE.md) (Gerätetest Mensch LT9b–d offen)  
   → [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) · Fach [`LDAP-INTEGRATION.md`](LDAP-INTEGRATION.md)
 - [ ] Backup-Konzept Hetzner (DB + Belege + Zertifikate offline)
 - [ ] Retention / Löschkonzepte Übersicht vervollständigen

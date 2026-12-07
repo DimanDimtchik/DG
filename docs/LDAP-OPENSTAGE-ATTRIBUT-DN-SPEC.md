@@ -249,4 +249,5 @@ CRM-Login bleibt **local** (T1).
 **LT8 ✅ (2026-12-07):** Freigabe `enabled=true` · Writer upsert · Reader `ldapsearch` zeigt `telephoneNumber`/`cn`.  
 **LT9 ✅ (2026-12-07):** Ops-Checkliste [`LDAP-OPENSTAGE-PC-CHECKLISTE.md`](LDAP-OPENSTAGE-PC-CHECKLISTE.md) · Gerätetest Mensch offen.
 
-**Nächste Mini-ID:** **LT10** — Closeout Integration/TODOS · Login≠Telefonbuch.
+**LT10 ✅ (2026-12-07):** Closeout Integration/TODOS · UI Klartext Login≠Telefonbuch · Serie LT0–LT10 geschlossen.  
+**Offen:** Gerätetest Mensch LT9b–d ([`LDAP-OPENSTAGE-PC-CHECKLISTE.md`](LDAP-OPENSTAGE-PC-CHECKLISTE.md)).
