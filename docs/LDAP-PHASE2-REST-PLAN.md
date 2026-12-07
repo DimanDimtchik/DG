@@ -133,7 +133,7 @@ Ops-Protokolle unter „Archiv LP*“ bleiben als **Nachweis was passiert ist** 
 | ID | Thema | Token | Status |
 |----|--------|-------|--------|
 | **LT0** | Korrektur in **diesem** Plan + Verweise TODOS/Integration (kein Separatplan) | 🟢 | [x] 2026-12-07 · Separatdatei LT0 als Fehler **F4** korrigiert |
-| **LT1** | Entscheidungen T1–T7 + Auth bleibt local dokumentieren | 🟢 | [ ] |
+| **LT1** | Entscheidungen T1–T7 + Auth bleibt local dokumentieren | 🟢 | [x] 2026-12-07 |
 | **LT2** | OpenStage-Attribut-/DN-Spec (ohne Code) | 🟢 | [ ] |
 | **LT3** | `ContactToLdapMapper` + Offline-Selftest | 🟡 | [ ] |
 | **LT4** | `ldap-phonebook.local.example.php` + `LdapPhonebookWriter` (Dry-Run) | 🟡 | [ ] |
@@ -144,23 +144,27 @@ Ops-Protokolle unter „Archiv LP*“ bleiben als **Nachweis was passiert ist** 
 | **LT9** | Ops-Checkliste OpenStage 40 + PC (Mensch im LAN) | 🟢🔴 | [ ] |
 | **LT10** | Closeout: Integration/TODOS · Login≠Telefonbuch | 🟢 | [ ] |
 
-**Reihenfolge:** LT0 ✅ → LT1 → LT2 → … → LT10.  
+**Reihenfolge:** LT0 ✅ → LT1 ✅ → LT2 → … → LT10.  
 **Nächster Chat-Prompt:**  
-`Nur Mini-ID LT1 laut docs/LDAP-PHASE2-REST-PLAN.md. Entscheidungen T1–T7 final in diesem Plan + LDAP-INTEGRATION Abgrenzung Login lokal / LDAP nur Telefonbuch. Kein Code-Auth-Umbau.`
+`Nur Mini-ID LT2 laut docs/LDAP-PHASE2-REST-PLAN.md. OpenStage-Attribut-/DN-Spec (ohne Code) laut T2–T5 + Attribute-Tabelle. Kein PHP, kein Live-Bind, kein Auth-Umbau.`
 
 ---
 
-## Telefonbuch — Entscheidungen (fest bei LT1)
+## Telefonbuch — Entscheidungen T1–T7 (**FINAL** · LT1 2026-12-07)
 
-| # | Wahl | Begründung |
-|---|------|------------|
-| **T1** | Auth-Modus Produkt = **local** | Login war fertig; LDAP nicht für Anmeldung |
-| **T2** | OU `ou=phonebook,{base_dn}` | Nicht mit Login-Probe `ou=people` vermischen |
-| **T3** | Sync nur Kontakte mit Rufnummer | OpenStage braucht Nummern |
-| **T4** | ObjectClass `inetOrgPerson` (+ `organizationalPerson`/`person`) | Üblich für OpenStage |
-| **T5** | Stabile Sync-ID = CRM-Kontakt-ID (`crmContactId` / RDN) | Upsert/Delete eindeutig |
-| **T6** | Config `ldap-phonebook.local.php` | Auth-Config nicht missbrauchen |
-| **T7** | Trigger: Kontakt speichern + CLI-Vollsync (`--dry-run` Default) | Sofort + nachziehbar |
+> Verbindlich für LT2–LT10. Änderung nur mit neuer Mini-ID und Begründung — nicht „kurz mal so“ im Code.
+
+| # | Wahl | Begründung | Status |
+|---|------|------------|--------|
+| **T1** | Auth-Modus Produkt = **local** | Login war fertig; LDAP nicht für Anmeldung | **FINAL** |
+| **T2** | OU `ou=phonebook,{base_dn}` | Nicht mit Login-Probe `ou=people` vermischen | **FINAL** |
+| **T3** | Sync nur Kontakte mit Rufnummer (`phone_1` oder `phone_2` nicht leer) | OpenStage braucht Nummern; leere Einträge sinnlos | **FINAL** |
+| **T4** | ObjectClass `inetOrgPerson` (+ `organizationalPerson`/`person`) | Üblich für OpenStage LDAP-Telefonbuch | **FINAL** |
+| **T5** | Stabile Sync-ID = CRM-Kontakt-ID (`crmContactId` / RDN) | Upsert/Delete eindeutig | **FINAL** |
+| **T6** | Config `ldap-phonebook.local.php` | Auth-`ldap.local.php` nicht missbrauchen | **FINAL** |
+| **T7** | Trigger: Kontakt speichern + CLI-Vollsync (`--dry-run` Default) | Sofort sichtbar + nachziehbar | **FINAL** |
+
+**Abgrenzung (T1, dokumentiert):** CRM-Login prüft **kein** LDAP-Passwort. Hybrid/`ldap_only` im Code = historisch / Archiv — **kein** Produktziel. Fachtext: [`LDAP-INTEGRATION.md`](LDAP-INTEGRATION.md) § Abgrenzung.
 
 ### Attribute (Soll → OpenStage)
 
