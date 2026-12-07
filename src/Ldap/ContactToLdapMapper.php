@@ -4,7 +4,7 @@ declare(strict_types=1);
 /**
  * Contact → LDAP Telefonbuch-Eintrag (LT3).
  *
- * Offline-Mapper ohne Netz-Bind. Writer/CLI = LT4+.
+ * Offline-Mapper ohne Netz-Bind. Writer Dry-Run = LT4 · Hook/CLI = LT5+.
  *
  * @see docs/LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md
  * @see docs/LDAP-PHASE2-REST-PLAN.md

@@ -223,7 +223,7 @@ CRM mappt **nicht** gerätespezifische OpenStage-XML; Geräte lesen LDAP-Attribu
 |--|--------------------------|--------------------------------|
 | OU | `ou=phonebook` | `ou=people` |
 | Config | `ldap-phonebook.local.php` | `ldap.local.php` |
-| Writer | künftig `LdapPhonebookWriter` | `LdapAuthenticator` — **nicht** wiederverwenden |
+| Writer | `LdapPhonebookWriter` (LT4 Dry-Run; Apply LT5+) | `LdapAuthenticator` — **nicht** wiederverwenden |
 | objectClass | `inetOrgPerson` Kontakt | Nutzer-Accounts (Probe) |
 
 CRM-Login bleibt **local** (T1).
@@ -240,6 +240,7 @@ CRM-Login bleibt **local** (T1).
 - [x] Kein PHP, kein Secret, kein Tenant-Host in Spec
 - [x] Verweise Plan / Integration / TODOS gesetzt
 
-**LT3 ✅ (2026-12-07):** `src/Ldap/ContactToLdapMapper.php` · Offline-Selftest `bin/ldap-phonebook-lt3-selftest.php`.
+**LT3 ✅ (2026-12-07):** `src/Ldap/ContactToLdapMapper.php` · Offline-Selftest `bin/ldap-phonebook-lt3-selftest.php`.  
+**LT4 ✅ (2026-12-07):** `config/ldap-phonebook.local.example.php` · `src/Ldap/LdapPhonebookWriter.php` (Dry-Run) · `bin/ldap-phonebook-lt4-selftest.php`.
 
-**Nächste Mini-ID:** **LT4** — `ldap-phonebook.local.example.php` + `LdapPhonebookWriter` (Dry-Run).
+**Nächste Mini-ID:** **LT5** — Hook Kontakt speichern → Upsert/Delete LDAP.
