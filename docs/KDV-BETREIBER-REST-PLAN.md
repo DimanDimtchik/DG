@@ -10,12 +10,13 @@ Stand: **2026-12-08**
 
 ## Regeln (kurz)
 
-1. Nur die **eine** Mini-ID aus dem Prompt.
-2. Kein Tenant-Hardcode, keine Secrets in Git, keine Plan-Codes in der UI.
-3. Kein Doppel-Adressbuch: KDV nutzt CRM (Kontakte, Belege, CTI, Mail, Dokumente).
-4. **Keine** Versionsanzeige in KDV. Stattdessen Pflichtlücken.
-5. LoginThrottle (IP) behalten. **Keine** User-Sperre nach N Fehl-Logins.
-6. Reihenfolge: **SI1→SI5**, dann **KB1→KB14**. SI* vor KB13.
+1. Nur die **eine** Mini-ID aus dem Prompt **ausführen/implementieren**.
+2. Den **ganzen Plan** lesen (Regeln, Entscheidungen, Tabelle, eigener Prompt) — damit der Kontext stimmt. Andere IDs **nicht** bauen.
+3. Kein Tenant-Hardcode, keine Secrets in Git, keine Plan-Codes in der UI.
+4. Kein Doppel-Adressbuch: KDV nutzt CRM (Kontakte, Belege, CTI, Mail, Dokumente).
+5. **Keine** Versionsanzeige in KDV. Stattdessen Pflichtlücken.
+6. LoginThrottle (IP) behalten. **Keine** User-Sperre nach N Fehl-Logins.
+7. Reihenfolge: **SI1→SI5**, dann **KB1→KB14**. SI* vor KB13.
 
 ### Entscheidungen
 
@@ -41,44 +42,44 @@ Stand: **2026-12-08**
 
 ---
 
-## Prompt-Aufbau (verbindlich für jede ID)
+## Prompt-Aufbau (verbindlich)
 
-Jeder Prompt ist eine **nummerierte Schrittliste**. Nicht als Fließtext „Ist/Soll“ schreiben.
+Jeder Prompt ist eine **nummerierte Schrittliste**.
 
-1. Git aktualisieren (`git fetch` / `git pull` auf aktuellem `master`).
-2. Plan lesen: nur `docs/KDV-BETREIBER-REST-PLAN.md`, nur diese Mini-ID.
-3. Nur diese Mini-ID implementieren (nichts aus anderen IDs).
+1. Git aktualisieren (`git fetch` / `git pull` auf `master`).
+2. **Ganzen** Plan `docs/KDV-BETREIBER-REST-PLAN.md` lesen (Regeln, Entscheidungen, Tabelle, Prompt dieser ID). Danach **nur** die genannte Mini-ID ausführen — keine anderen IDs implementieren.
+3. Nur diese Mini-ID implementieren (konkrete Lieferobjekte im Prompt).
 4. Testen (Selftest und/oder Smoke laut Ziel).
-5. Dokumentation anlegen oder pflegen (Plan-Statushaken + nötige Docs).
-6. Commit, Push, Pull-Request erstellen. **Nicht mergen** — Mensch prüft und merged.
+5. Dokumentation pflegen (Plan-Statushaken `[x]` + nötige Docs).
+6. Commit, Push, Pull-Request. **Nicht mergen.**
 
 ---
 
 ## Mini-IDs — Tabelle (ID · Ziel · Prompt)
 
-| ID | Ziel (ausführlich) | Prompt (kopieren) |
-|----|--------------------|-------------------|
-| **SI0** | Spec Shared-Core-Installer im Plan und in TODOS verankern. Kein PHP. | siehe unten |
-| **SI1** | Shared-Core-Hülle bekommt `public/install.php` (Stub wie `index.php`), der den Wizard aus dem Shared-Code startet. Provision-Skript kopiert den Stub mit. Danach ist `https://{fqdn}/install.php` erreichbar. Locals-Schreiblogik noch nicht umbauen (das ist SI2). | siehe unten |
-| **SI2** | Installer schreibt `database.local.php`, `app.local.php`, Storage-Ordner und Lock `.installed` nur unter `DG_INSTANCE_ROOT` / Instanz-Storage — niemals nach `shared/config`. Systemboot des Installers kennt Instanz-Root. | siehe unten |
-| **SI3** | Wizard-Systemcheck prüft beschreibbare Instanz-config/storage. Offline-Selftest beweist: Stub-Vorlage existiert, Schreibpfade gehen auf Instanz, kein Write nach `shared/config`. | siehe unten |
-| **SI4** | Docs erklären den Shared-Core-Install-Weg (Hülle + `/install.php`). Verweise in Shared-Core-README / KDV-TODO / kurzer Hinweis SHARED-CORE-Plan. Kein PHP. | siehe unten |
-| **SI5** | Live-Smoke auf freigegebenem Probe-/Test-Host: leere Hülle → Wizard durch → Lock gesetzt → `/login` 200. Locals nur in Instanz. Ergebnis als Smoke-Notiz im Plan. Kein Produktiv-`office.iqstrom.com` ohne Extra-Freigabe. | siehe unten |
-| **KB0** | Spec KDV-Betreiber im Plan; TODOS/KDV-TODO verlinken. Kein Feature-Code. | siehe unten |
-| **KB1** | Domaintabelle/Docs: `dg.ganz-om.de` = Betreiber-CRM + KDV-Modul; keine KDV-Subdomain; `dg.ganz-soft.de` = Code-Kern. Nur Docs. | siehe unten |
-| **KB2** | Jeder KDV-SaaS-Kunde kann mit genau einem CRM-Kontakt auf dem Betreiber verknüpft werden (`contact_id`). Migration + Repository + Formularfeld + Selftest. Kein zweites Adressbuch. | siehe unten |
-| **KB3** | KDV-Detail-Akte mit Panels: Stammdaten, Instanz, Pflichtlücken, Lizenz, Rechnungen, Kommunikation, Support. Leerzustände erlaubt. **Keine** Versionszeile. Katalog-UI. Noch keine volle Panel-Logik. | siehe unten |
-| **KB4** | Panel listet fehlende **Pflichtfelder** der Kundeninstanz (z. B. Steuernummer fehlt → USt-Problem erkennbar). Nur lesen/anzeigen, nichts Stillschweigendes in die Kunden-DB schreiben. Keine Versionsinfo. | siehe unten |
-| **KB5** | Panel listet fehlende **Pflichtnachweise/Dokumente** der Kundeninstanz (analog KB4). Kein Upload von KDV in die Kundeninstanz. | siehe unten |
-| **KB6** | Panel zeigt Erreichbarkeit der Kundeninstanz (online/offline bzw. HTTP-Check) und eine kurze Liste letzter kritischer Fehlermeldungen. Keine Versionsnummer als Hauptinfo. Kein volles APM. | siehe unten |
-| **KB7** | Panel zeigt Lizenzstatus und erlaubt manuell sperren / entsperren / einfache Reparatur über den License-Server. Keine Auto-Sperre wegen Rechnungen (KB9). Keine Secrets in Git. | siehe unten |
-| **KB8** | Panel listet Hosting-/Lizenz-Rechnungen des verknüpften Kontakts inkl. Status aus der Betreiber-Buchhaltung. Kein zweites Rechnungsmodul, kein Auto-Buchen. | siehe unten |
-| **KB9** | Ab ≥3 unbezahlten Hosting-/Lizenz-Rechnungen wird die Kundeninstanz automatisch gesperrt (`block_reason`). Manuelles Sperren/Entsperren bleibt. Vorgänge auditieren. Keine Sperre aller beliebigen OPOS ohne Filter. Kein User-Login-Lockout. | siehe unten |
-| **KB10** | Panel zeigt Telefonate, Mails und Briefe/Dokumente des verknüpften CRM-Kontakts (Links/Listen aus bestehendem CRM). Kein neues Ticket- oder Mail-Backend. | siehe unten |
-| **KB11** | Support kann IP-Throttle-Lage (`dg_login_attempts`) der Kundeninstanz sehen und Fehlversuche zurücksetzen. **Keine** User-Konto-Sperre nach N Fehlversuchen. | siehe unten |
-| **KB12** | Panel „Support-Bildschirm“: Platz + Status + Einstieg (Link/Session-Platzhalter), self-host-tauglich. Kein Cloud-Key-SaaS. Noch kein Zwang zu Live-Streaming in dieser ID — Grundlage reicht. | siehe unten |
-| **KB13** | KDV-Provision legt/nutzt GEX Shared-Core-Hülle (DS6-Pfad), liefert Install-URL, Status bis „CRM installiert“. Default nicht mehr Full-Tree All-Inkl. Voraussetzung: SI* erledigt. Kein IQ-Produktiv-Cutover ohne Freigabe. | siehe unten |
-| **KB14** | Closeout: Plan-Haken, TODOS aktuell, kurze Smoke-Notiz Mensch auf `dg.ganz-om.de` für erledigte Panels. Keine neuen Features. | siehe unten |
+| ID | Ziel (ausführlich, konkret) | Prompt |
+|----|------------------------------|--------|
+| **SI0** | Plan und `TODOS.md` nennen Shared-Core-Installer (Serie SI*) als offenen Block. Kein PHP, keine neuen Features — nur Spec/Verweise/Statushaken. | unten |
+| **SI1** | Neue Datei `deploy/shared-core/public-install.php.example`: Stub wie `public-index.php.example`, setzt `DG_INSTANCE_ROOT`, lädt Shared-`install.php`/`bin/install.php`. Skript `bin/gex-provision-kunde-instance.sh` kopiert den Stub nach `instances/<fqdn>/public/install.php`. Kurz in `deploy/shared-core/README.md` erwähnen. Danach existiert auf der Hülle die Datei `public/install.php` (URL `/install.php`). **Nicht** Locals-Schreibpfade in `bin/install.php` ändern (SI2). | unten |
+| **SI2** | In `bin/install.php`: alle Writes für `database.local.php`, `app.local.php`, Storage-Unterordner und Lock `storage/.installed` gehen über `DG_INSTANCE_ROOT` / `dg_instance_path` / `DG_STORAGE`. Installer-Boot definiert Instanz-Root wie `bootstrap.php` (nginx/Env). **Verboten:** Schreiben nach `/var/www/dg-crm/shared/config` bzw. `DG_ROOT/config` für Locals. Kein KDV-Code. | unten |
+| **SI3** | Wizard-Systemcheck zeigt „config beschreibbar“ / „storage beschreibbar“ bezogen auf **Instanz**-Pfade. Neuer Offline-Selftest (z. B. `bin/shared-install-si3-selftest.php`) prüft: Stub-Vorlage existiert, Installer-Quelltext nutzt Instanz-Pfade, kein Write-Ziel `shared/config` für Locals. Selftest muss grün sein. | unten |
+| **SI4** | Docs ergänzen: `deploy/shared-core/README.md`, Verweis in `docs/KDV-TODO.md` und Kurzabsatz in `docs/SHARED-CORE-REST-PLAN.md` — neue Instanz = Hülle + `/install.php`, nicht Full-Tree-Copy. Kein PHP. | unten |
+| **SI5** | Einmaliger Live-Smoke (Probe-/Test-Host mit Freigabe): leere Hülle anlegen → `/install.php` Wizard durchklicken → Lock-Datei gesetzt → `/login` HTTP 200. Locals nur unter Instanz-`config/`. Smoke-Notiz (Datum, Host, Ergebnis) in diesen Plan. **Nicht** Produktiv-`office.iqstrom.com` ohne Extra-Freigabe. Keine Secrets in Git. | unten |
+| **KB0** | `TODOS.md` und `docs/KDV-TODO.md` verlinken auf diesen Plan als Umsetzungsplan. Status KB0 `[x]`. Kein Feature-Code. | unten |
+| **KB1** | In `docs/SERVER-DOMAIN-DATENBANK.md` (und Kopf `KDV-TODO.md`) festschreiben: `dg.ganz-om.de` = Betreiber-CRM **inkl. KDV-Modul**; es gibt **keine** Domain `kdv.…`; `dg.ganz-soft.de` = Code-Kern/Deploy-Quelle. Nur Docs. | unten |
+| **KB2** | Datenbank: Spalte/FK `contact_id` (oder gleichwertig) an `dg_kdv_customers`. `KdvCustomerRepository` speichern/laden. Im KDV-Kundenformular: Kontakt-Auswahl/Suche (Katalog-UI), speichern der Verknüpfung. Selftest: speichern + lesen der `contact_id`. **Kein** zweites Adressbuch, kein Gaps-Scan (KB4). | unten |
+| **KB3** | KDV-Kundendetail-Seite umbauen/erweitern zu einer Akte mit sichtbaren Panel-Überschriften: Stammdaten, Instanz, Pflichtlücken, Lizenz, Rechnungen, Kommunikation, Support. Jedes Panel darf vorerst Leertext haben („folgt“). **Keine** Zeile „CRM-Version …“. Klassen laut UI-Katalog. Noch keine Remote-API für Lücken/Lizenz. | unten |
+| **KB4** | Im Panel „Pflichtlücken“: Liste fehlender Pflichtfelder der **Kundeninstanz** als lesbare Bullet-/Tabellenzeilen (Beispieltext: „Steuernummer fehlt“). Daten per lesendem Check/API — **kein** stilles Speichern in die Kunden-DB. Selftest mit Fixture „Feld fehlt“. Keine Versionsanzeige. | unten |
+| **KB5** | Im selben oder angrenzenden Lücken-Panel: Liste fehlender Pflichtnachweise/Dokumente der Kundeninstanz (z. B. „Handelsregisterauszug fehlt“ — Labels aus Instanz-Matrix/Settings). Nur Anzeige. Kein Datei-Upload von KDV zur Kundeninstanz. Selftest. | unten |
+| **KB6** | Im Panel „Instanz“: (1) Statuszeile Erreichbarkeit, z. B. Badge/Text „Erreichbar“ / „Nicht erreichbar“ nach HTTP-Check auf Login-URL der Kundeninstanz; (2) darunter bis zu N letzte kritische Fehlermeldungen (Tabelle oder Liste). Keine Versionsnummer. Selftest/Mock erlaubt. | unten |
+| **KB7** | Im Panel „Lizenz“: Anzeige Lizenzstatus (aktiv/gesperrt + Sperrgrund falls vorhanden). Drei Aktionen als Katalog-Buttons: **Sperren**, **Entsperren**, **Lizenz prüfen/reparieren** (License-Server-Aufruf). Keine Auto-Sperre aus Rechnungen (KB9). Keine Secrets in Git. Selftest. | unten |
+| **KB8** | Im Panel „Rechnungen“: Tabelle aus Betreiber-CRM-Belegen/OPOS des verknüpften Kontakts — Spalten mind. Datum, Nummer/Bezug, Betrag, Status (offen/teil/bezahlt/…). Filter auf Hosting-/Lizenz-Belege falls Kennzeichnung existiert, sonst dokumentierte Heuristik. Kein neues Rechnungsmodul, kein Buchen. Selftest. | unten |
+| **KB9** | Cron oder Service: zählt unbezahlte Hosting-/Lizenz-Rechnungen des KDV-Kontakts; bei **≥ 3** setzt Instanzsperre über LicenseGuard/`block_reason` (z. B. `unpaid_invoice`). Manuelle Buttons aus KB7 bleiben. Jede Auto-Sperre/Entsperrung auditieren. Selftest mit 2 vs. 3 offenen Rechnungen. Kein User-Login-Lockout. | unten |
+| **KB10** | Im Panel „Kommunikation“: drei Blöcke oder Tabs — Telefonate (CallLog), Mails, Briefe/Dokumente — Daten vom verknüpften `contact_id`. Je Eintrag Link „Öffnen“ in bestehende CRM-Ansicht. Leerzustand: „Keine Einträge“. Kein neues Ticket-System. Katalog-UI. | unten |
+| **KB11** | Im Panel „Instanz“ oder Unterbereich Login-Schutz: Tabelle aktueller IP-Fehlversuche/`dg_login_attempts`-Lage der Kundeninstanz (soweit angebunden). Button **„Fehlversuche löschen / IP entsperren“** (Katalog). Bestätigung vor Reset. **Keine** User-Konto-Sperre nach N Fehl-Logins bauen. Selftest/Mock. | unten |
+| **KB12** | Im Panel „Support“: sichtbarer Katalog-Button **„Support-Ansicht öffnen“** (Label klar für Endnutzer). Klick öffnet Support-Bildschirm-URL in neuem Tab (Config/Platzhalter-URL erlaubt, z. B. Setting am KDV-Kunden oder Instanz-Default). Kurztext unter dem Button: wofür der Button ist. Zusätzlich 5–10 Zeilen Spec: nur self-host, kein Cloud-Key-SaaS. Live-Video-Stream ist in dieser ID **nicht** Pflicht — Button + URL-Platzhalter + Spec reichen. | unten |
+| **KB13** | KDV-Provision (UI/Service): statt All-Inkl-Full-Tree-Default den GEX-Pfad nutzen (`gex-provision-kunde-instance.sh` / DS6). Ergebnis: Hülle angelegt (oder Dry-Run dokumentiert), Install-URL `https://{fqdn}/install.php` angezeigt, KDV-Status bis „CRM installiert“ nachvollziehbar. Voraussetzung SI* erledigt. Kein IQ-Produktiv-Cutover ohne Freigabe. Selftest/Dry-Run. | unten |
+| **KB14** | Closeout ohne neue Features: alle erledigten IDs im Status `[x]`; `TODOS.md` aktuell; Smoke-Notiz Mensch auf `dg.ganz-om.de` (Akte öffnen, sichtbare Panels stichproben). PR ohne Merge. | unten |
 
 ---
 
@@ -89,12 +90,12 @@ Jeder Prompt ist eine **nummerierte Schrittliste**. Nicht als Fließtext „Ist/
 ```
 Mini-ID SI0 laut docs/KDV-BETREIBER-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen: nur SI0 / Regeln / Status.
+2. Ganzen Plan docs/KDV-BETREIBER-REST-PLAN.md lesen (Regeln, Entscheidungen, Tabelle, diesen Prompt). Danach nur SI0 ausführen — keine anderen Mini-IDs implementieren.
 3. Nur SI0: Spec/Statushaken und TODOS-Verweis prüfen oder nachziehen. Kein PHP.
-4. Test: Datei vorhanden, Verweis in TODOS sichtbar.
-5. Dokumentation: Status SI0 [x] im Plan pflegen.
+4. Test: Plan-Datei vorhanden, Verweis in TODOS sichtbar.
+5. Dokumentation: Status SI0 [x] im Plan.
 6. Commit, Push, Pull-Request. Nicht mergen.
-Ziel: Spec Shared-Core-Installer ist im Plan und in TODOS verankert.
+Ziel: Shared-Core-Installer-Serie SI* ist im Plan und in TODOS als Block verankert, ohne Codeänderung.
 ```
 
 ### SI1
@@ -102,16 +103,16 @@ Ziel: Spec Shared-Core-Installer ist im Plan und in TODOS verankert.
 ```
 Mini-ID SI1 laut docs/KDV-BETREIBER-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen: nur SI1.
+2. Ganzen Plan docs/KDV-BETREIBER-REST-PLAN.md lesen (Regeln, Entscheidungen, Tabelle, diesen Prompt). Danach nur SI1 ausführen — keine anderen Mini-IDs implementieren.
 3. Nur SI1 implementieren:
-   - Vorlage deploy/shared-core/public-install.php.example (Stub setzt DG_INSTANCE_ROOT, lädt Shared-Installer).
+   - Datei deploy/shared-core/public-install.php.example anlegen (Stub setzt DG_INSTANCE_ROOT, lädt Shared-Installer analog public-index Stub).
    - bin/gex-provision-kunde-instance.sh kopiert Stub nach instances/<fqdn>/public/install.php.
-   - README Shared-Core kurz erwähnen.
-   - Kein Umbau der Locals-Schreibpfade in bin/install.php (SI2).
-4. Test: Offline-Selftest oder Dateiprüfung Stub + Provision dry-run erwähnt install.php.
-5. Dokumentation: Plan-Status SI1 [x]; kurze Notiz was angelegt wurde.
+   - deploy/shared-core/README.md kurz ergänzen.
+   - Nicht: Locals-Schreibpfade in bin/install.php (das ist SI2).
+4. Test: Stub-Datei existiert; Provision dry-run erwähnt install.php; optional kleiner Selftest.
+5. Dokumentation: Plan-Status SI1 [x] + kurze Notiz welche Dateien.
 6. Commit, Push, Pull-Request. Nicht mergen.
-Ziel: Auf Shared-Core-Hülle existiert public/install.php und startet den Wizard aus Shared.
+Ziel: Jede neue Shared-Core-Hülle hat public/install.php; Browser-URL /install.php startet den Wizard aus dem Shared-Code.
 ```
 
 ### SI2
@@ -119,15 +120,16 @@ Ziel: Auf Shared-Core-Hülle existiert public/install.php und startet den Wizard
 ```
 Mini-ID SI2 laut docs/KDV-BETREIBER-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen: nur SI2.
+2. Ganzen Plan docs/KDV-BETREIBER-REST-PLAN.md lesen (Regeln, Entscheidungen, Tabelle, diesen Prompt). Danach nur SI2 ausführen — keine anderen Mini-IDs implementieren.
 3. Nur SI2 implementieren:
-   - bin/install.php nutzt DG_INSTANCE_ROOT / dg_instance_path / DG_STORAGE für Locals, Storage, Lock.
-   - Keine Writes nach shared/config.
+   - bin/install.php: database.local.php, app.local.php, Storage, .installed nur über DG_INSTANCE_ROOT / dg_instance_path / DG_STORAGE.
+   - Installer-Boot kennt Instanz-Root (wie bootstrap.php aus nginx/Env).
+   - Verboten: Locals nach shared/config bzw. DG_ROOT/config schreiben.
    - Kein KDV-Code.
-4. Test: Selftest oder gezielte Prüfung der Schreibpfade.
+4. Test: Selftest oder Quelltext-/Pfadprüfung der Write-Ziele.
 5. Dokumentation: Plan-Status SI2 [x] + kurze technische Notiz.
 6. Commit, Push, Pull-Request. Nicht mergen.
-Ziel: Installation schreibt nur in die Instanz-Hülle, nie in shared/config.
+Ziel: Nach dem Wizard liegen Locals und Lock nur in der Instanz-Hülle; shared/config bleibt ohne Kunden-Locals.
 ```
 
 ### SI3
@@ -135,14 +137,14 @@ Ziel: Installation schreibt nur in die Instanz-Hülle, nie in shared/config.
 ```
 Mini-ID SI3 laut docs/KDV-BETREIBER-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen: nur SI3.
+2. Ganzen Plan docs/KDV-BETREIBER-REST-PLAN.md lesen (Regeln, Entscheidungen, Tabelle, diesen Prompt). Danach nur SI3 ausführen — keine anderen Mini-IDs implementieren.
 3. Nur SI3 implementieren:
-   - Systemcheck im Wizard prüft Instanz-config/storage beschreibbar.
-   - Offline-Selftest bin/shared-install-si3-selftest.php (oder gleichwertig): Stub, Instanzpfade, kein shared/config-Write.
+   - Systemcheck im Wizard prüft Instanz-config und Instanz-storage auf Beschreibbarkeit.
+   - Offline-Selftest (z. B. bin/shared-install-si3-selftest.php): Stub-Vorlage, Instanz-Schreibpfade, kein Locals-Write nach shared/config.
 4. Test: Selftest muss grün laufen.
 5. Dokumentation: Plan-Status SI3 [x].
 6. Commit, Push, Pull-Request. Nicht mergen.
-Ziel: Automatischer Nachweis, dass Shared-Install-Pfade korrekt sind.
+Ziel: Automatischer grüner Selftest beweist Stub + korrekte Instanz-Schreibpfade des Installers.
 ```
 
 ### SI4
@@ -150,12 +152,12 @@ Ziel: Automatischer Nachweis, dass Shared-Install-Pfade korrekt sind.
 ```
 Mini-ID SI4 laut docs/KDV-BETREIBER-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen: nur SI4.
-3. Nur SI4: Docs pflegen (Shared-Core-README, KDV-TODO-Hinweis, kurzer Verweis SHARED-CORE-Plan). Kein PHP.
-4. Test: Docs lesbar, Links stimmen.
+2. Ganzen Plan docs/KDV-BETREIBER-REST-PLAN.md lesen (Regeln, Entscheidungen, Tabelle, diesen Prompt). Danach nur SI4 ausführen — keine anderen Mini-IDs implementieren.
+3. Nur SI4: Docs pflegen in deploy/shared-core/README.md, docs/KDV-TODO.md, kurzer Absatz docs/SHARED-CORE-REST-PLAN.md. Inhalt: neue Instanz = Hülle + /install.php. Kein PHP.
+4. Test: Links und Formulierungen stimmen, kein Widerspruch Full-Tree als Default.
 5. Dokumentation: Plan-Status SI4 [x].
 6. Commit, Push, Pull-Request. Nicht mergen.
-Ziel: Nachzulesen ist klar, wie man auf GEX per Hülle + /install.php installiert.
+Ziel: Ops/Agent findet schriftlich den Shared-Core-Install-Weg (Hülle + install.php) ohne All-Inkl-Full-Tree als Soll.
 ```
 
 ### SI5
@@ -163,12 +165,12 @@ Ziel: Nachzulesen ist klar, wie man auf GEX per Hülle + /install.php installier
 ```
 Mini-ID SI5 laut docs/KDV-BETREIBER-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen: nur SI5.
-3. Nur SI5: Smoke auf freigegebenem Probe/Test-Host (leere Hülle → Wizard → Lock → /login 200). Kein Feature-Umbau. Kein office.iqstrom.com ohne Extra-Freigabe. Keine Secrets in Git.
-4. Test: Smoke-Checkliste abarbeiten und Ergebnis notieren.
-5. Dokumentation: Smoke-Notiz + Plan-Status SI5 [x].
+2. Ganzen Plan docs/KDV-BETREIBER-REST-PLAN.md lesen (Regeln, Entscheidungen, Tabelle, diesen Prompt). Danach nur SI5 ausführen — keine anderen Mini-IDs implementieren.
+3. Nur SI5: Live-Smoke auf freigegebenem Probe/Test-Host — leere Hülle, /install.php Wizard durch, Lock gesetzt, /login 200, Locals nur Instanz. Kein Feature-Umbau. Kein office.iqstrom.com ohne Extra-Freigabe. Keine Secrets in Git.
+4. Test: Smoke-Checkliste abarbeiten.
+5. Dokumentation: Smoke-Notiz (Datum, Host, Ergebnis) + Plan-Status SI5 [x].
 6. Commit, Push, Pull-Request. Nicht mergen.
-Ziel: Dokumentierter erfolgreicher Shared-Core-Install-Lauf.
+Ziel: Es gibt eine dokumentierte erfolgreiche Neuinstallation über Shared-Core-Installer auf einem Test-Host.
 ```
 
 ### KB0
@@ -176,12 +178,12 @@ Ziel: Dokumentierter erfolgreicher Shared-Core-Install-Lauf.
 ```
 Mini-ID KB0 laut docs/KDV-BETREIBER-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen: nur KB0 / Regeln.
-3. Nur KB0: Spec/Status und Verweise TODOS + KDV-TODO prüfen. Kein Feature-Code.
-4. Test: Verweise vorhanden.
+2. Ganzen Plan docs/KDV-BETREIBER-REST-PLAN.md lesen (Regeln, Entscheidungen, Tabelle, diesen Prompt). Danach nur KB0 ausführen — keine anderen Mini-IDs implementieren.
+3. Nur KB0: Verweise in TODOS.md und docs/KDV-TODO.md auf diesen Plan prüfen/nachziehen. Kein Feature-Code.
+4. Test: Links öffnen/stimmen.
 5. Dokumentation: Status KB0 [x].
 6. Commit, Push, Pull-Request. Nicht mergen.
-Ziel: KDV-Betreiber-Plan ist kanonisch verlinkt.
+Ziel: KDV-Umsetzung zeigt klar auf diesen Mini-ID-Plan, nicht nur auf die Legacy-KDV-TODO-Liste.
 ```
 
 ### KB1
@@ -189,12 +191,12 @@ Ziel: KDV-Betreiber-Plan ist kanonisch verlinkt.
 ```
 Mini-ID KB1 laut docs/KDV-BETREIBER-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen: nur KB1.
-3. Nur KB1: docs/SERVER-DOMAIN-DATENBANK.md (und ggf. KDV-TODO-Kopf) anpassen — Betreiber dg.ganz-om.de + KDV-Modul; keine KDV-Subdomain; Code-Kern getrennt. Nur Docs.
-4. Test: Domaintabelle widerspruchsfrei lesen.
+2. Ganzen Plan docs/KDV-BETREIBER-REST-PLAN.md lesen (Regeln, Entscheidungen, Tabelle, diesen Prompt). Danach nur KB1 ausführen — keine anderen Mini-IDs implementieren.
+3. Nur KB1: docs/SERVER-DOMAIN-DATENBANK.md und Kopf docs/KDV-TODO.md anpassen — dg.ganz-om.de = Betreiber-CRM inkl. KDV; keine Domain kdv.…; dg.ganz-soft.de = Code-Kern. Nur Docs.
+4. Test: Domaintabelle ohne Widerspruch lesen.
 5. Dokumentation: Plan-Status KB1 [x].
 6. Commit, Push, Pull-Request. Nicht mergen.
-Ziel: Domain-Rollen sind schriftlich klar für Betreiber vs. Kern vs. Kunden.
+Ziel: Schriftlich eindeutig: wo KDV läuft (dg.ganz-om.de) und dass es keine eigene KDV-Subdomain gibt.
 ```
 
 ### KB2
@@ -202,12 +204,17 @@ Ziel: Domain-Rollen sind schriftlich klar für Betreiber vs. Kern vs. Kunden.
 ```
 Mini-ID KB2 laut docs/KDV-BETREIBER-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen: nur KB2.
-3. Nur KB2 implementieren: contact_id an KDV-Kunde (Migration, Repository, Formular, Selftest). Katalog-UI. Kein Gaps-Scan (KB4).
+2. Ganzen Plan docs/KDV-BETREIBER-REST-PLAN.md lesen (Regeln, Entscheidungen, Tabelle, diesen Prompt). Danach nur KB2 ausführen — keine anderen Mini-IDs implementieren.
+3. Nur KB2 implementieren:
+   - Migration: contact_id (FK) an dg_kdv_customers.
+   - KdvCustomerRepository laden/speichern.
+   - KDV-Formular: Kontakt suchen/wählen und speichern (UI-Katalog).
+   - Selftest speichern+lesen.
+   - Nicht: Pflichtlücken (KB4), keine zweite Kontakttabelle.
 4. Test: Selftest grün.
-5. Dokumentation: Plan-Status KB2 [x] + kurze Notiz Spalte/API.
+5. Dokumentation: Plan-Status KB2 [x] + Notiz Spaltenname.
 6. Commit, Push, Pull-Request. Nicht mergen.
-Ziel: SaaS-Kunde in KDV hängt am CRM-Kontakt der Betreiber-Instanz.
+Ziel: Am KDV-Kunden hängt ein CRM-Kontakt der Betreiber-Instanz; Formular kann die Verknüpfung setzen.
 ```
 
 ### KB3
@@ -215,12 +222,17 @@ Ziel: SaaS-Kunde in KDV hängt am CRM-Kontakt der Betreiber-Instanz.
 ```
 Mini-ID KB3 laut docs/KDV-BETREIBER-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen: nur KB3.
-3. Nur KB3 implementieren: KDV-Detail-Akte mit Panel-Gerüst (Stammdaten, Instanz, Lücken, Lizenz, Rechnungen, Kommunikation, Support). Leerhinweise ok. Keine Versionszeile. UI-Katalog. Keine volle Remote-Logik.
-4. Test: Seite rendert; ui-form/guard falls Views geändert.
+2. Ganzen Plan docs/KDV-BETREIBER-REST-PLAN.md lesen (Regeln, Entscheidungen, Tabelle, diesen Prompt). Danach nur KB3 ausführen — keine anderen Mini-IDs implementieren.
+3. Nur KB3 implementieren:
+   - KDV-Detailseite als Akte mit Panels: Stammdaten, Instanz, Pflichtlücken, Lizenz, Rechnungen, Kommunikation, Support.
+   - Leerhinweise in noch leeren Panels erlaubt.
+   - Keine CRM-Versionszeile.
+   - UI-Katalog / Guard.
+   - Keine Remote-Lücken-/Lizenz-Logik (spätere IDs).
+4. Test: Seite rendert; UI-Guard wenn Views geändert.
 5. Dokumentation: Plan-Status KB3 [x].
 6. Commit, Push, Pull-Request. Nicht mergen.
-Ziel: Eine übersichtliche KDV-Akte-Seite ohne Versionszeile.
+Ziel: Admin öffnet einen KDV-Kunden und sieht eine Akte mit den genannten Panel-Blöcken, ohne Versionsanzeige.
 ```
 
 ### KB4
@@ -228,12 +240,16 @@ Ziel: Eine übersichtliche KDV-Akte-Seite ohne Versionszeile.
 ```
 Mini-ID KB4 laut docs/KDV-BETREIBER-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen: nur KB4.
-3. Nur KB4 implementieren: Pflichtfeld-Lücken der Kundeninstanz lesen und im Lücken-Panel anzeigen. Kein stilles Write. Keine Version. Selftest mit Fixture-Lücke.
-4. Test: Selftest grün; Anzeige verständlich ohne Plan-Codes.
+2. Ganzen Plan docs/KDV-BETREIBER-REST-PLAN.md lesen (Regeln, Entscheidungen, Tabelle, diesen Prompt). Danach nur KB4 ausführen — keine anderen Mini-IDs implementieren.
+3. Nur KB4 implementieren:
+   - Panel Pflichtlücken füllen: Liste fehlender Pflichtfelder der Kundeninstanz (z. B. Zeile „Steuernummer fehlt“).
+   - Nur lesen/anzeigen, kein stilles Write in Kunden-DB.
+   - Selftest mit Fixture „Feld fehlt“.
+   - Keine Versionsanzeige.
+4. Test: Selftest grün; Texte ohne Plan-Codes.
 5. Dokumentation: Plan-Status KB4 [x].
 6. Commit, Push, Pull-Request. Nicht mergen.
-Ziel: Support sieht fehlende Pflichtangaben (z. B. Steuernummer) in KDV.
+Ziel: Support sieht in der KDV-Akte konkret, welche Pflichtangaben in der Kundeninstanz fehlen (Beispiel Steuernummer).
 ```
 
 ### KB5
@@ -241,12 +257,15 @@ Ziel: Support sieht fehlende Pflichtangaben (z. B. Steuernummer) in KDV.
 ```
 Mini-ID KB5 laut docs/KDV-BETREIBER-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen: nur KB5.
-3. Nur KB5 implementieren: Pflichtnachweis-Lücken anzeigen (Anschluss an KB4). Kein Upload in Kundeninstanz. Selftest.
+2. Ganzen Plan docs/KDV-BETREIBER-REST-PLAN.md lesen (Regeln, Entscheidungen, Tabelle, diesen Prompt). Danach nur KB5 ausführen — keine anderen Mini-IDs implementieren.
+3. Nur KB5 implementieren:
+   - Fehlende Pflichtnachweise/Dokumente der Kundeninstanz als Liste im Lücken-Bereich anzeigen.
+   - Kein Upload von KDV zur Kundeninstanz.
+   - Selftest.
 4. Test: Selftest grün.
 5. Dokumentation: Plan-Status KB5 [x].
 6. Commit, Push, Pull-Request. Nicht mergen.
-Ziel: Support sieht fehlende Pflichtnachweise/Dokumente der Kundeninstanz.
+Ziel: Support sieht in KDV, welche Pflichtnachweise in der Kundeninstanz noch fehlen.
 ```
 
 ### KB6
@@ -254,12 +273,16 @@ Ziel: Support sieht fehlende Pflichtnachweise/Dokumente der Kundeninstanz.
 ```
 Mini-ID KB6 laut docs/KDV-BETREIBER-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen: nur KB6.
-3. Nur KB6 implementieren: Erreichbarkeit + Fehlerkurzlog in der Akte. Keine Versionszeile. Selftest/Mock ok.
-4. Test: Selftest oder Mock-Nachweis.
+2. Ganzen Plan docs/KDV-BETREIBER-REST-PLAN.md lesen (Regeln, Entscheidungen, Tabelle, diesen Prompt). Danach nur KB6 ausführen — keine anderen Mini-IDs implementieren.
+3. Nur KB6 implementieren:
+   - Panel Instanz: Badge/Text Erreichbar vs. Nicht erreichbar (HTTP-Check Login-URL).
+   - Liste/Tabelle letzter kritischer Fehler (begrenzt).
+   - Keine Versionsnummer.
+   - Selftest oder Mock.
+4. Test: Selftest/Mock grün.
 5. Dokumentation: Plan-Status KB6 [x].
 6. Commit, Push, Pull-Request. Nicht mergen.
-Ziel: Support sieht online/offline und letzte kritische Fehler der Kundeninstanz.
+Ziel: In der Akte steht sichtbar, ob die Kundeninstanz erreichbar ist, plus eine kurze Fehlerliste.
 ```
 
 ### KB7
@@ -267,12 +290,15 @@ Ziel: Support sieht online/offline und letzte kritische Fehler der Kundeninstanz
 ```
 Mini-ID KB7 laut docs/KDV-BETREIBER-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen: nur KB7.
-3. Nur KB7 implementieren: Lizenz anzeigen, manuell sperren/entsperren/reparieren über License-Server. Keine Rechnungs-Auto-Sperre. Keine Secrets committen. Selftest.
+2. Ganzen Plan docs/KDV-BETREIBER-REST-PLAN.md lesen (Regeln, Entscheidungen, Tabelle, diesen Prompt). Danach nur KB7 ausführen — keine anderen Mini-IDs implementieren.
+3. Nur KB7 implementieren:
+   - Panel Lizenz: Status + Sperrgrund anzeigen.
+   - Buttons: Sperren, Entsperren, Lizenz prüfen/reparieren (License-Server).
+   - Keine Rechnungs-Auto-Sperre (KB9). Keine Secrets in Git. Selftest.
 4. Test: Selftest grün.
 5. Dokumentation: Plan-Status KB7 [x].
 6. Commit, Push, Pull-Request. Nicht mergen.
-Ziel: Betreiber steuert Lizenz-/Instanzsperre manuell aus KDV.
+Ziel: Betreiber kann in KDV den Lizenzstatus sehen und die Instanz per Button sperren, entsperren oder prüfen.
 ```
 
 ### KB8
@@ -280,12 +306,15 @@ Ziel: Betreiber steuert Lizenz-/Instanzsperre manuell aus KDV.
 ```
 Mini-ID KB8 laut docs/KDV-BETREIBER-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen: nur KB8.
-3. Nur KB8 implementieren: Rechnungsliste/Status aus Betreiber-CRM-Belegen am verknüpften Kontakt. Kein paralleles Invoice-System. Selftest.
+2. Ganzen Plan docs/KDV-BETREIBER-REST-PLAN.md lesen (Regeln, Entscheidungen, Tabelle, diesen Prompt). Danach nur KB8 ausführen — keine anderen Mini-IDs implementieren.
+3. Nur KB8 implementieren:
+   - Panel Rechnungen: Tabelle aus CRM-Belegen/OPOS am verknüpften Kontakt (Datum, Nummer, Betrag, Status).
+   - Fokus Hosting/Lizenz; Heuristik dokumentieren falls nötig.
+   - Kein neues Invoice-Modul, kein Buchen. Selftest.
 4. Test: Selftest grün.
 5. Dokumentation: Plan-Status KB8 [x].
 6. Commit, Push, Pull-Request. Nicht mergen.
-Ziel: KDV zeigt Hosting-/Lizenz-Rechnungen mit Status aus der Buchhaltung.
+Ziel: In der KDV-Akte sieht man die relevanten Rechnungen des SaaS-Kunden mit Zahlungsstatus aus der Betreiber-Buchhaltung.
 ```
 
 ### KB9
@@ -293,12 +322,16 @@ Ziel: KDV zeigt Hosting-/Lizenz-Rechnungen mit Status aus der Buchhaltung.
 ```
 Mini-ID KB9 laut docs/KDV-BETREIBER-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen: nur KB9.
-3. Nur KB9 implementieren: Regel ≥3 unbezahlte Hosting-/Lizenz-Rechnungen → Instanzsperre; Zusammenspiel mit manueller Sperre; Audit; Selftest. Kein User-Lockout.
-4. Test: Selftest grün (Zähler + Sperrpfad).
+2. Ganzen Plan docs/KDV-BETREIBER-REST-PLAN.md lesen (Regeln, Entscheidungen, Tabelle, diesen Prompt). Danach nur KB9 ausführen — keine anderen Mini-IDs implementieren.
+3. Nur KB9 implementieren:
+   - Zähler unbezahlte Hosting-/Lizenz-Rechnungen; bei >= 3 Auto-Sperre (block_reason).
+   - Manuelle Sperre/Entsperre (KB7) bleibt; Audit schreiben.
+   - Selftest: 2 offen = keine Auto-Sperre, 3 offen = Sperre.
+   - Kein User-Login-Lockout.
+4. Test: Selftest grün.
 5. Dokumentation: Plan-Status KB9 [x].
 6. Commit, Push, Pull-Request. Nicht mergen.
-Ziel: Auto-Sperre bei 3 offenen Hosting/Lizenz-Rechnungen funktioniert nachvollziehbar.
+Ziel: Ab der dritten unbezahlten Hosting-/Lizenz-Rechnung wird die Kundeninstanz automatisch gesperrt; der Vorgang ist nachvollziehbar.
 ```
 
 ### KB10
@@ -306,12 +339,15 @@ Ziel: Auto-Sperre bei 3 offenen Hosting/Lizenz-Rechnungen funktioniert nachvollz
 ```
 Mini-ID KB10 laut docs/KDV-BETREIBER-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen: nur KB10.
-3. Nur KB10 implementieren: Kommunikations-Panel aus CRM-Daten (Telefon/Mail/Briefe) am contact_id. Kein neues Ticket-System. Katalog-UI.
-4. Test: Render/Selftest soweit möglich.
+2. Ganzen Plan docs/KDV-BETREIBER-REST-PLAN.md lesen (Regeln, Entscheidungen, Tabelle, diesen Prompt). Danach nur KB10 ausführen — keine anderen Mini-IDs implementieren.
+3. Nur KB10 implementieren:
+   - Panel Kommunikation: Blöcke/Tabs Telefonate, Mails, Briefe/Dokumente vom contact_id.
+   - Pro Zeile Link Öffnen in bestehende CRM-Ansicht.
+   - Leerzustand-Text. Kein Ticket-System. Katalog-UI.
+4. Test: Render; Selftest wenn sinnvoll.
 5. Dokumentation: Plan-Status KB10 [x].
 6. Commit, Push, Pull-Request. Nicht mergen.
-Ziel: Anrufe, Mails und Briefe des SaaS-Kunden sind in KDV sichtbar ohne Doppelpflege.
+Ziel: In der KDV-Akte sieht man Anrufe, Mails und Briefe des verknüpften Kontakts und kann sie im CRM öffnen.
 ```
 
 ### KB11
@@ -319,12 +355,15 @@ Ziel: Anrufe, Mails und Briefe des SaaS-Kunden sind in KDV sichtbar ohne Doppelp
 ```
 Mini-ID KB11 laut docs/KDV-BETREIBER-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen: nur KB11.
-3. Nur KB11 implementieren: LoginThrottle-IP-Lage anzeigen und Fehlversuche zurücksetzen (Support). Keine User-Account-Sperre nach Fehl-Logins.
-4. Test: Selftest/Mock.
+2. Ganzen Plan docs/KDV-BETREIBER-REST-PLAN.md lesen (Regeln, Entscheidungen, Tabelle, diesen Prompt). Danach nur KB11 ausführen — keine anderen Mini-IDs implementieren.
+3. Nur KB11 implementieren:
+   - Anzeige IP-Fehlversuche / LoginThrottle-Lage der Kundeninstanz.
+   - Button „Fehlversuche löschen / IP entsperren“ mit Bestätigung.
+   - Keine User-Konto-Sperre nach N Fehl-Logins. Selftest/Mock.
+4. Test: Selftest/Mock grün.
 5. Dokumentation: Plan-Status KB11 [x].
 6. Commit, Push, Pull-Request. Nicht mergen.
-Ziel: Support kann IP-Login-Sperren der Kundeninstanz prüfen und lösen.
+Ziel: Support sieht IP-Login-Sperren der Kundeninstanz und kann sie per Button zurücksetzen.
 ```
 
 ### KB12
@@ -332,12 +371,17 @@ Ziel: Support kann IP-Login-Sperren der Kundeninstanz prüfen und lösen.
 ```
 Mini-ID KB12 laut docs/KDV-BETREIBER-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen: nur KB12.
-3. Nur KB12 implementieren: Support-Bildschirm-Panel (UI + kurze Spec erlaubter self-host Weg). Kein Key-SaaS. Live-Streaming nicht Pflicht in dieser ID.
-4. Test: UI rendert; Spec-Absatz vorhanden.
-5. Dokumentation: Plan-Status KB12 [x] + Kurzspec im Plan oder Docs.
+2. Ganzen Plan docs/KDV-BETREIBER-REST-PLAN.md lesen (Regeln, Entscheidungen, Tabelle, diesen Prompt). Danach nur KB12 ausführen — keine anderen Mini-IDs implementieren.
+3. Nur KB12 implementieren:
+   - Im Panel Support: Button „Support-Ansicht öffnen“ (Katalog .dg-button).
+   - Klick öffnet konfigurierbare/platzhalter Support-URL in neuem Tab.
+   - Kurzer Hilfetext unter dem Button.
+   - 5–10 Zeilen Spec: self-host, kein Cloud-Key-SaaS.
+   - Live-Streaming nicht Pflicht — Button + URL + Spec reichen.
+4. Test: Button sichtbar; Link-Ziel gesetzt; Spec-Absatz vorhanden; UI-Guard.
+5. Dokumentation: Plan-Status KB12 [x] + Spec-Absatz.
 6. Commit, Push, Pull-Request. Nicht mergen.
-Ziel: In der Akte gibt es einen klaren Einstieg für Support-Bildschirm.
+Ziel: In der KDV-Akte gibt es einen sichtbaren Button „Support-Ansicht öffnen“, der die Support-URL startet; daneben steht die erlaubte Technik kurz beschrieben.
 ```
 
 ### KB13
@@ -345,12 +389,16 @@ Ziel: In der Akte gibt es einen klaren Einstieg für Support-Bildschirm.
 ```
 Mini-ID KB13 laut docs/KDV-BETREIBER-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen: nur KB13. Voraussetzung SI* erledigt prüfen.
-3. Nur KB13 implementieren: KDV-Provision → GEX Shared-Core-Hülle, Install-URL, Statusmaschine. Kein All-Inkl-Full-Tree-Default. Kein IQ-Cutover ohne Freigabe.
-4. Test: Selftest und/oder Dry-Run-Provision.
+2. Ganzen Plan docs/KDV-BETREIBER-REST-PLAN.md lesen (Regeln, Entscheidungen, Tabelle, diesen Prompt). Danach nur KB13 ausführen — keine anderen Mini-IDs implementieren. Prüfen: SI* erledigt.
+3. Nur KB13 implementieren:
+   - KDV-Provision nutzt GEX Shared-Core-Hülle (gex-provision / DS6), nicht All-Inkl-Full-Tree-Default.
+   - Install-URL https://{fqdn}/install.php anzeigen.
+   - Status bis „CRM installiert“ nachvollziehbar.
+   - Kein IQ-Produktiv-Cutover ohne Freigabe.
+4. Test: Selftest und/oder Dry-Run.
 5. Dokumentation: Plan-Status KB13 [x].
 6. Commit, Push, Pull-Request. Nicht mergen.
-Ziel: Aus KDV entsteht GEX-Hülle inkl. Install-URL mit nachvollziehbarem Status.
+Ziel: Aus KDV heraus entsteht (oder dry-run plant) eine GEX-Hülle und die Install-URL ist im KDV sichtbar.
 ```
 
 ### KB14
@@ -358,12 +406,12 @@ Ziel: Aus KDV entsteht GEX-Hülle inkl. Install-URL mit nachvollziehbarem Status
 ```
 Mini-ID KB14 laut docs/KDV-BETREIBER-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen: nur KB14.
-3. Nur KB14: Closeout-Docs, TODOS, Smoke-Notiz Mensch auf dg.ganz-om.de. Keine neuen Features.
-4. Test: Smoke-Checkliste der erledigten Panels abhaken.
+2. Ganzen Plan docs/KDV-BETREIBER-REST-PLAN.md lesen (Regeln, Entscheidungen, Tabelle, diesen Prompt). Danach nur KB14 ausführen — keine anderen Mini-IDs implementieren.
+3. Nur KB14: Closeout — Statushaken, TODOS, Smoke-Notiz Mensch auf dg.ganz-om.de (Akte/Panels stichproben). Keine neuen Features.
+4. Test: Smoke-Checkliste abhaken.
 5. Dokumentation: Plan-Status KB14 [x] + Abschlussnotiz.
 6. Commit, Push, Pull-Request. Nicht mergen.
-Ziel: Serie ist dokumentiert abgenommen; Mensch merged den PR.
+Ziel: Serie ist dokumentiert abgenommen; Mensch prüft den PR und merged.
 ```
 
 ---
@@ -373,8 +421,8 @@ Ziel: Serie ist dokumentiert abgenommen; Mensch merged den PR.
 - Shared-Core-Install: Stub + Instanz-Locals + Smoke SI5  
 - KDV nur auf `dg.ganz-om.de`  
 - Pflichtlücken statt Version  
-- Lizenz manuell + Auto-Sperre ≥3 Hosting/Lizenz  
+- Lizenz-Buttons + Auto-Sperre ≥3 Hosting/Lizenz  
 - Rechnungen/Kommunikation aus CRM  
-- IP-Throttle-Support; kein User-Lockout  
-- Support-Bildschirm-Grundlage  
+- IP-Throttle-Button; kein User-Lockout  
+- Button „Support-Ansicht öffnen“  
 - Provision GEX  
