@@ -1,5 +1,8 @@
 # Kundenverwaltung (KDV) – Todo-Liste
 
+> **Umsetzung ab 2026-12-08 (tokenarm):** [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) — Mini-IDs **SI*** (Shared-Core-Installer) + **KB*** (Betreiber-Akte).  
+> Betreiber-CRM: **`dg.ganz-om.de`** · KDV = Modul dort · **keine** eigene KDV-Subdomain.
+
 > Erreichbar unter: `dg.ganz-om.de` → Menü **SaaS-Kunden (Ganz Soft)** (Admin)
 > Zweck: Zentrale Verwaltung **Ihrer** CRM-Hosting-/Lizenzkunden (Domains)
 > Abgrenzung: **nicht** CRM-Kontakte der Endkunden; Endkunden sehen nur das **Shop-Konto** auf shop.ganz-soft.de  

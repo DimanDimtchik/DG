@@ -2,9 +2,9 @@
 
 > **Regeln (nicht hier):** [`AGENTS.md`](../AGENTS.md) · SSH: [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md)
 
-Stand: **2026-12-07** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)** (A→C FiBu/Hetzner · **D0 Lohn:** zuerst Lexware-Office-Niveau, dann SV-Automatik, dann Baulohn-Produkt · D1 Jahresblock). Lohn-Detailquelle: [`LOHNABRECHNUNG-ERWEITERUNG.md`](LOHNABRECHNUNG-ERWEITERUNG.md).
+Stand: **2026-12-08** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)** (A→C FiBu/Hetzner · **D0 Lohn:** zuerst Lexware-Office-Niveau, dann SV-Automatik, dann Baulohn-Produkt · D1 Jahresblock). Lohn-Detailquelle: [`LOHNABRECHNUNG-ERWEITERUNG.md`](LOHNABRECHNUNG-ERWEITERUNG.md).
 
-**Nächste Session:** Phase **C ERiC/IQ** ([`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)) · optional License **L10** · Gerätetest OpenStage/PC Mensch ([`LDAP-OPENSTAGE-PC-CHECKLISTE.md`](LDAP-OPENSTAGE-PC-CHECKLISTE.md) LT9b–d). LDAP Telefonbuch **LT0–LT10 ✅**. DS0–DS8 ✅ · Shared-Core/PB ✅ · Kichel/SKP Wellen ✅.
+**Nächste Session:** **KDV Betreiber + Shared-Install** [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) (**SI1+** / **KB1+**; Betreiber = `dg.ganz-om.de`) · parallel Phase **C ERiC/IQ** · optional License **L10** · LDAP Gerätetest Mensch LT9b–d. LDAP **LT0–LT10 ✅** · DS0–DS8 ✅ · Shared-Core/PB ✅.
 
 **Ops-Merkposten (GEX45):** Ollama **SKB1 ✅** + CRM-Proxy **SKC1 ✅** (`llm.ganz-soft.de`) · SearXNG-Proxy **KW1c ✅** (`search.ganz-soft.de`) · OpenHands SearXNG-MCP **KW7 ✅** (`127.0.0.1:8811`). OpenHands **SKP0 ✅** · **SKP1a–e ✅** (`/superkihel` → `https://agent.ganz-soft.de/`, MCP ohne Basic Auth). Details: [`SUPERKICHEL-SKP-PLAN.md`](SUPERKICHEL-SKP-PLAN.md) · [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md).
 
@@ -28,8 +28,9 @@ Stand: **2026-12-07** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZN
 | Kichel Web-Recherche | [`KICHEL-WEB-RECHERCHE-PLAN.md`](KICHEL-WEB-RECHERCHE-PLAN.md) | **KW0–KW8 ✅** Web-RAG + Whitelist-Fetch + OpenHands MCP + `needs_web` |
 | Kunde ohne Domain | [`KUNDE-SUBDOMAIN-REST-PLAN.md`](KUNDE-SUBDOMAIN-REST-PLAN.md) | Auto-Host `{id}.ganz-soft.de` · **DS0–DS8 ✅** (Live-Smoke `99999` A→GEX + `/login` 200) |
 | LDAP | [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) · Spec [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) · Checkliste [`LDAP-OPENSTAGE-PC-CHECKLISTE.md`](LDAP-OPENSTAGE-PC-CHECKLISTE.md) | Ein Plan: Fehler/Korrektur · LP* ❌ FEHLERHAFT · **LT*** Telefonbuch · Login **lokal** · **LT0–LT10 ✅** · Gerätetest Mensch LT9b–d offen |
+| **KDV Betreiber + Install** | [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) · Legacy [`KDV-TODO.md`](KDV-TODO.md) | Betreiber-CRM **`dg.ganz-om.de`** · KDV-Modul · Shared-Core-Installer **SI*** · Akte **KB*** (Pflichtlücken, Lizenz, Rechnungen, Sperre ≥3, Kommunikation) |
 
-**Nächster Block:** Phase **C ERiC/IQ** ([`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)) · optional License **L10** · LDAP Gerätetest Mensch LT9b–d. **LDAP LT0–LT10 ✅** · **PB1–PB5 ✅** · Shared-Core **SC0–SC7 ✅** · **DS0–DS8 ✅**.
+**Nächster Block:** **SI1+ / KB1+** [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) · parallel Phase **C ERiC/IQ** · optional License **L10** · LDAP Gerätetest Mensch LT9b–d. **LDAP LT0–LT10 ✅** · **PB1–PB5 ✅** · Shared-Core **SC0–SC7 ✅** · **DS0–DS8 ✅**.
 
 **Ops 2026-12-04:** Lizenzserver `license-server.ganz-soft.de` All-Inkl → **GEX45 ✅** (DB `license_ganz_soft`, LE, Smoke `/check`+Admin) — [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md). All-Inkl-Quelle noch Rollback-fähig (L10 offen).
 
@@ -233,6 +234,8 @@ Nur **1 Cloud-Chat** + **1 Lokal-Chat** behalten. Agent kann nicht archivieren �
 | `KICHEL-WEB-RECHERCHE-PLAN.md` | **KW0–KW8 ✅** Web-RAG + Whitelist-Fetch + OpenHands MCP + `needs_web` |
 | `KUNDE-SUBDOMAIN-REST-PLAN.md` | Kunde ohne Domain → `{id}.ganz-soft.de` · **DS0–DS8 ✅** |
 | `KUNDE-SUBDOMAIN-DS5-DNS-TLS.md` | DS5 Ops-Spec: Wildcard-A + LE pro Host (kein Live ohne Freigabe) |
+| `KDV-BETREIBER-REST-PLAN.md` | **SI0–SI5** Shared-Install · **KB0–KB14** KDV-Akte auf `dg.ganz-om.de` (Prompt+Ziel je ID) |
+| `KDV-TODO.md` | Legacy-Phasen KDV · Umsetzung über `KDV-BETREIBER-REST-PLAN.md` |
 | `SHARED-CORE-REST-PLAN.md` | Shared Core SC0–SC7 · `/var/www/dg-crm/shared` (nach PB2) |
 | `SERVER-MIGRATION.md` | Hetzner-Zielserver GEX45-1 · B20261107-3544202 (bestellt) |
 | `CONTACT-SIGNATURE-REST-PLAN.md` | Kontakt-Unterschriftsbild Brief/Mail (ES0–ES8, kein QES) |
