@@ -282,6 +282,7 @@ spl_autoload_register(static function (string $class): void {
         'VoucherOposCsvParser' => '/src/Accounting/VoucherOposCsvParser.php',
         'VoucherOposCsvImportService' => '/src/Accounting/VoucherOposCsvImportService.php',
         'VoucherTableImportStagingStore' => '/src/Accounting/VoucherTableImportStagingStore.php',
+        'VoucherTableImportService' => '/src/Accounting/VoucherTableImportService.php',
 
         'VoucherIncomePositions' => '/src/Accounting/VoucherIncomePositions.php',
         'GiftVoucherRepository' => '/src/Accounting/GiftVoucherRepository.php',
