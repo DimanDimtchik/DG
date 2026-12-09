@@ -1,0 +1,160 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Beleg-Tabellenimport Review-Staging: große Payloads als JSON unter storage/belege-import/staging/.
+ * Session hält nur den Datei-Zeiger (kein volles Staging — Session wäre zu klein).
+ *
+ * Vorbild: ContactImportStagingStore. Kein Parser, kein createDraft.
+ */
+final class VoucherTableImportStagingStore
+{
+    public const DIR_REL = 'storage/belege-import/staging';
+
+    /** Session-Key: nur Zeiger/Dateiname, nie die Payload. */
+    public const SESSION_KEY = 'dg_voucher_table_import';
+
+    /** Erlaubte Staging-Dateinamen. */
+    private const FILE_PATTERN = '/^staging-table-[a-f0-9]{32}\.json$/';
+
+    /** Prozess-Fallback wenn keine PHP-Session (CLI/Selftest). */
+    /** @var array<string, string> */
+    private static array $memoryPointers = [];
+
+    /**
+     * @param array<string, mixed> $staging
+     */
+    public static function store(string $sessionKey, array $staging): void
+    {
+        $dir = self::ensureDirectory();
+        $token = self::pointerFromSession($sessionKey);
+        if ($token === null || !self::isValidToken($token)) {
+            $token = self::newToken();
+        }
+        $path = $dir . DIRECTORY_SEPARATOR . $token;
+        $json = json_encode($staging, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        if ($json === false) {
+            throw new RuntimeException('Beleg-Tabellenimport-Staging konnte nicht als JSON kodiert werden.');
+        }
+        $tmp = $path . '.tmp.' . bin2hex(random_bytes(4));
+        if (file_put_contents($tmp, $json, LOCK_EX) === false) {
+            throw new RuntimeException('Beleg-Tabellenimport-Staging-Datei konnte nicht geschrieben werden.');
+        }
+        if (!@rename($tmp, $path)) {
+            @unlink($tmp);
+            throw new RuntimeException('Beleg-Tabellenimport-Staging-Datei konnte nicht gespeichert werden.');
+        }
+        self::setPointer($sessionKey, $token);
+    }
+
+    /**
+     * @return array<string, mixed>|null
+     */
+    public static function load(string $sessionKey): ?array
+    {
+        $token = self::pointerFromSession($sessionKey);
+        if ($token === null || !self::isValidToken($token)) {
+            return null;
+        }
+        $path = self::ensureDirectory() . DIRECTORY_SEPARATOR . $token;
+        if (!is_file($path)) {
+            self::clearPointer($sessionKey);
+
+            return null;
+        }
+        $raw = file_get_contents($path);
+        if ($raw === false || $raw === '') {
+            return null;
+        }
+        $decoded = json_decode($raw, true);
+
+        return is_array($decoded) ? $decoded : null;
+    }
+
+    public static function clear(string $sessionKey): void
+    {
+        $token = self::pointerFromSession($sessionKey);
+        self::clearPointer($sessionKey);
+        if ($token === null || !self::isValidToken($token)) {
+            return;
+        }
+        $path = self::directoryPath() . DIRECTORY_SEPARATOR . $token;
+        if (is_file($path)) {
+            @unlink($path);
+        }
+    }
+
+    public static function directoryPath(): string
+    {
+        return rtrim(str_replace('\\', '/', DG_ROOT), '/') . '/' . self::DIR_REL;
+    }
+
+    /**
+     * Ob ein gültiger Zeiger und eine Staging-Datei existieren (ohne Payload zu laden).
+     */
+    public static function hasFile(string $sessionKey): bool
+    {
+        $token = self::pointerFromSession($sessionKey);
+        if ($token === null || !self::isValidToken($token)) {
+            return false;
+        }
+
+        return is_file(self::directoryPath() . DIRECTORY_SEPARATOR . $token);
+    }
+
+    private static function ensureDirectory(): string
+    {
+        $dir = self::directoryPath();
+        if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) {
+            throw new RuntimeException('Ordner für Beleg-Tabellenimport-Staging fehlt: ' . self::DIR_REL);
+        }
+
+        return $dir;
+    }
+
+    private static function newToken(): string
+    {
+        return 'staging-table-' . bin2hex(random_bytes(16)) . '.json';
+    }
+
+    private static function isValidToken(string $token): bool
+    {
+        return preg_match(self::FILE_PATTERN, $token) === 1;
+    }
+
+    private static function pointerFromSession(string $sessionKey): ?string
+    {
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            $raw = $_SESSION[$sessionKey] ?? null;
+            if (is_string($raw) && self::isValidToken($raw)) {
+                return $raw;
+            }
+            if (is_array($raw)) {
+                $file = trim((string) ($raw['file'] ?? ''));
+                if (self::isValidToken($file)) {
+                    return $file;
+                }
+            }
+        }
+        $mem = self::$memoryPointers[$sessionKey] ?? null;
+
+        return is_string($mem) && self::isValidToken($mem) ? $mem : null;
+    }
+
+    private static function setPointer(string $sessionKey, string $token): void
+    {
+        self::$memoryPointers[$sessionKey] = $token;
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            $_SESSION[$sessionKey] = ['file' => $token];
+        }
+    }
+
+    private static function clearPointer(string $sessionKey): void
+    {
+        unset(self::$memoryPointers[$sessionKey]);
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            unset($_SESSION[$sessionKey]);
+        }
+    }
+}

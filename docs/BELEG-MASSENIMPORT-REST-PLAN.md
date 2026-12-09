@@ -45,7 +45,8 @@ Stand: **2026-12-09**
 |----|--------|
 | BM0 | [x] 2026-12-09 Plan angelegt |
 | BM1 | [x] 2026-12-09 Docs-Abgrenzung in `IMPORT-FORMATE.md` |
-| BM2–BM14 | [ ] |
+| BM2 | [x] 2026-12-09 `VoucherTableImportStagingStore` + Selftest |
+| BM3–BM14 | [ ] |
 
 ---
 
@@ -343,6 +344,7 @@ BI8 = Parser/Aliasse (wiederverwenden); UX für Tabellen = **BM\*** — nicht pa
 
 | Datei | Rolle |
 |-------|--------|
+| `src/Accounting/VoucherTableImportStagingStore.php` | **BM2 ✅** Staging JSON unter `storage/belege-import/staging/` · Session-Key `dg_voucher_table_import` · Selftest `bin/beleg-massenimport-bm2-selftest.php` |
 | `src/Accounting/VoucherOposCsvParser.php` | Alias-/Offen-Parser (wiederverwenden) |
 | `src/Accounting/VoucherOposCsvImportService.php` | bisher Preview/Commit — Umbau Richtung Staging |
 | `src/Contact/ContactImportStagingStore.php` | Vorbild Storage-Staging |
@@ -355,5 +357,5 @@ BI8 = Parser/Aliasse (wiederverwenden); UX für Tabellen = **BM\*** — nicht pa
 
 ## Start für Agent / Qwen
 
-Zuerst **BM2** (Staging-Store), Prompt steht oben unter BM2.  
-**BM0–BM1 ✅.**
+Zuerst **BM3** (Service → Staging, kein createDraft), Prompt steht oben unter BM3.  
+**BM0–BM2 ✅.**
