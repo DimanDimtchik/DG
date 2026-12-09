@@ -1,0 +1,107 @@
+<?php
+/**
+ * Belege aus Tabelle (CSV/Excel) — Upload → Staging-Summary (Prüflisten folgen).
+ *
+ * @var bool $canEdit
+ * @var bool $dbConnected
+ * @var bool $isDienstleistungenFocus
+ * @var array<string, mixed>|null $voucherTableImportStaging
+ * @var bool $voucherTableImportNeedsTreatAll
+ */
+$canEdit = (bool) ($canEdit ?? false);
+$dbConnected = (bool) ($dbConnected ?? false);
+$isDienstleistungenFocus = (bool) ($isDienstleistungenFocus ?? false);
+$staging = is_array($voucherTableImportStaging ?? null) ? $voucherTableImportStaging : null;
+$needsTreatAll = !empty($voucherTableImportNeedsTreatAll);
+
+if (!$canEdit || !$dbConnected || $isDienstleistungenFocus) {
+    return;
+}
+
+$summary = is_array($staging['summary'] ?? null) ? $staging['summary'] : [];
+$hasStaging = $staging !== null;
+$candidates = (int) ($summary['candidates'] ?? 0);
+$skipped = (int) ($summary['skipped'] ?? 0);
+$total = (int) ($summary['total'] ?? 0);
+$gaps = (int) ($summary['gaps'] ?? 0);
+$duplicates = (int) ($summary['duplicates'] ?? 0);
+$contactHints = (int) ($summary['contact_hints'] ?? 0);
+$openChecks = $gaps + $duplicates + $contactHints;
+$filename = trim((string) ($staging['filename'] ?? ''));
+?>
+<section class="dg-panel" id="dg-belege-table-import">
+  <h2>Belege aus Tabelle importieren</h2>
+  <p class="dg-muted">
+    CSV oder Excel mit offenen Rechnungen (z. B. Lexoffice oder sevDesk).
+    Die Datei wird zuerst geprüft — Entwürfe entstehen erst nach den Prüflisten, ohne automatische Buchung und ohne neuen Kontakt.
+  </p>
+
+  <form class="dg-form" method="post" action="/app?page=buchhaltung-belege" enctype="multipart/form-data">
+    <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+    <input type="hidden" name="crm_voucher_table_import" value="1">
+    <div class="dg-form-grid">
+      <label class="dg-field">
+        <span>CSV- oder Excel-Datei</span>
+        <input
+          type="file"
+          name="voucher_table_file"
+          accept="<?= View::escape(VoucherTableImportService::acceptAttribute()) ?>"
+          required
+        >
+      </label>
+      <label class="dg-field dg-field--checkbox">
+        <label class="dg-checkbox">
+          <input type="checkbox" name="treat_all_as_open" value="1"<?= $needsTreatAll ? ' checked' : '' ?>>
+          Alle Zeilen als offen behandeln
+        </label>
+      </label>
+    </div>
+    <p class="dg-field-hint">
+      Nur nötig, wenn der Export keine Status-Spalte hat. Bezahlt und storniert werden sonst ausgefiltert.
+    </p>
+    <div class="dg-form-actions">
+      <button type="submit" class="dg-button dg-button--primary">Tabelle prüfen</button>
+    </div>
+  </form>
+
+  <?php if ($hasStaging) : ?>
+    <div class="dg-stack dg-mt-4">
+      <p class="dg-muted">
+        <?php if ($filename !== '') : ?>
+          Datei <?= View::escape($filename) ?>:
+        <?php endif; ?>
+        <?= (int) $candidates ?> Zeile<?= $candidates === 1 ? '' : 'n' ?> in Prüfung,
+        <?= (int) $skipped ?> übersprungen
+        <?php if ($total > 0) : ?>
+          (<?= (int) $total ?> insgesamt)
+        <?php endif; ?>.
+        <?php if ($openChecks > 0) : ?>
+          Offene Prüfungen:
+          <?php
+            $parts = [];
+            if ($gaps > 0) {
+                $parts[] = $gaps . ' Lücke' . ($gaps === 1 ? '' : 'n');
+            }
+            if ($duplicates > 0) {
+                $parts[] = $duplicates . ' Nummernkonflikt' . ($duplicates === 1 ? '' : 'e');
+            }
+            if ($contactHints > 0) {
+                $parts[] = $contactHints . ' Kontakt';
+            }
+            echo View::escape(implode(', ', $parts));
+          ?>.
+        <?php else : ?>
+          Keine offenen Pflichtprüfungen in der Kurzübersicht.
+        <?php endif; ?>
+      </p>
+      <p class="dg-muted">Prüflisten folgen — Speichern der Entwürfe erst danach.</p>
+      <form class="dg-form" method="post" action="/app?page=buchhaltung-belege">
+        <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+        <input type="hidden" name="crm_voucher_table_import_discard" value="1">
+        <div class="dg-form-actions">
+          <button type="submit" class="dg-button dg-button--secondary">Prüfung verwerfen</button>
+        </div>
+      </form>
+    </div>
+  <?php endif; ?>
+</section>
