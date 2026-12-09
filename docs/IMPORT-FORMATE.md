@@ -15,9 +15,23 @@
 | Mitarbeiter | ✓ | ✓ | ✓ | ✓ | — |
 | Termine | ✓ | ✓ | ✓ | ✓ | — |
 | Artikel/Leistungen | ✓ | ✓ | ✓ | ✓ | ✓ (Tabellen) |
-| Belege | — | — | — | — | ✓ (Staging, Verarbeitung TODO) |
+| Belege | — | — | ✓ (E-Rechnung) | — | ✓ (Scan/PDF → Entwurf) |
 
 Alte Excel-Dateien (.xls): Hinweis im Assistenten, einmal als .xlsx speichern.
+
+## Belege im laufenden CRM — welcher Weg wann
+
+Drei getrennte Wege; nicht vermischen. Alle erzeugen höchstens **Entwürfe** bzw. manuelle Buchungsübernahme — kein Auto-Buchen.
+
+| Weg | Eingabe | Ergebnis | Wann nutzen | Plan |
+|-----|---------|----------|-------------|------|
+| **Datei-Upload** (Scan/PDF/XML) | PDF, Bild, ZIP, E-Rechnung-XML | Leere/angereicherte Beleg-**Entwürfe** + Anhang; OCR/Vorschläge beim Öffnen | Papier-Scans, einzelne PDFs, XML-Rechnungen | [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) **BI2–BI7** |
+| **Tabellen-Massenimport** | CSV / Excel (Lexoffice/sevDesk-Stil, offene Posten) | **Staging** → Prüflisten (Lücken, Nummern, Kontakt, Skips) → erst dann Entwürfe | Massenliste aus Tabellenexport; gleiche Prüflogik wie Kontakt-Import | [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) **BM\*** |
+| **DATEV EXTF** | Buchungsstapel | Preview → **manuelle** Buchungsübernahme (kein Beleg-Massen-Entwurf) | Steuerberater-Export / Journalstapel | [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) **BI9** |
+
+**Parser vs. UX:** Alias-/OPOS-Parser aus **BI8** (`VoucherOposCsvParser`) bleibt und wird von **BM\*** wiederverwendet. Die frühere Direkt-Commit-/Preview-UX von BI8 wird durch Staging+Prüflisten (**BM\***) abgelöst — kein zweites paralleles Tabellen-Panel dauerhaft.
+
+Skizze/Auftrag: [`BUCHHALTUNG-BELEG-IMPORT-PLAN.md`](BUCHHALTUNG-BELEG-IMPORT-PLAN.md).
 
 ## Quellsystem-Presets (`InstallImportSourcePresets`)
 
@@ -34,14 +48,16 @@ Presets erweitern die Spalten-Erkennung (z. B. Outlook `Given Name` → Vorname)
 | Quelle | Warum | Alternative |
 |--------|-------|-------------|
 | Direkte Datenbank-Verbindung | Zu fehleranfällig, Sicherheit, Kunde versteht es nicht | Datei-Export oder Support |
-| DATEV EXTF Buchungsstapel | Eigenes Format, Buchhaltungslogik; GoBD-Risiko bei stillem Journal-Import | Gate **BI9** — Spec [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) § BI9a; eigener Buchungs-Pfad, nicht Assistent |
+| DATEV EXTF Buchungsstapel | Eigenes Format, Buchhaltungslogik; GoBD-Risiko bei stillem Journal-Import | Eigener CRM-Weg **BI9** — [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md); nicht Assistent, nicht BM* |
+| Lexoffice/sevDesk-Struktur-CSV (Belege) | Prüflisten/Staging gehören ins laufende CRM, nicht in die Installation | Tabellen-Massenimport **BM\*** — [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) |
 | ShiftBase API | OAuth, laufende Sync-Jobs | Export-Datei jetzt, API später |
 | Lexware proprietäre DB | Kein Zugang beim Kunden | Excel-Export aus Lexware |
 
 ## Roadmap
 
-1. **Jetzt:** Datei-Upload + Presets + Auto-Spalten
-2. **Welle 1 erledigt:** Belege-Import CRM-Upload, Review, OCR/E-Rechnung-Vorschläge, Kontakt-Match → [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) (BI0–BI7/BI10)
-3. **Gate BI8:** strukturierter Lexoffice/sevDesk-CSV nur **offene** Posten — Spec→Smoke **BI8a–e ✅** (`voucher-opos-csv-bi8e-smoke.php`)
-4. **Gate BI9:** DATEV EXTF Buchungsstapel — **BI9a–e ✅** (Spec→Parser→Preview→Übernahme→Fixture/Smoke); nicht im Install-Assistenten
-5. **Später:** API-Anbindungen (ShiftBase, sevDesk), optional „Wir importieren für Sie“ im Support
+1. **Jetzt:** Datei-Upload + Presets + Auto-Spalten (Installation)
+2. **Welle 1 erledigt:** Belege Datei→Entwurf im CRM, Review, OCR/E-Rechnung-Vorschläge, Kontakt-Match → [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) (**BI2–BI7**/BI10)
+3. **BI8 Parser ✅:** Lexoffice/sevDesk-CSV nur **offene** Posten — Parser/Fixture/Smoke; **UX-Nachzug = BM\*** (Staging)
+4. **BI9 ✅:** DATEV EXTF Buchungsstapel (eigener Weg); nicht im Install-Assistenten, nicht BM*
+5. **Offen:** Tabellen-Massenimport Staging **BM\*** → [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md)
+6. **Später:** API-Anbindungen (ShiftBase, sevDesk), optional „Wir importieren für Sie“ im Support

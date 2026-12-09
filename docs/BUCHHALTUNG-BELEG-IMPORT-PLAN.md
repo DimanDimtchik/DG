@@ -1,7 +1,7 @@
-# Buchhaltung — Beleg-Import im laufenden CRM (später)
+# Buchhaltung — Beleg-Import im laufenden CRM (Skizze)
 
-> **Status:** nur notiert · **nicht jetzt umsetzen**  
-> Stand: **2026-12-02**
+> **Umsetzung:** Mini-ID-Serie **BM\*** → [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md)  
+> Stand Skizze: **2026-12-09** (Auftrag behalten; Details nur noch im Rest-Plan)
 
 ---
 
@@ -9,7 +9,7 @@
 
 Unter **Buchhaltung** einen **Beleg-Import** anbieten (CSV/Excel o. Ä. + ggf. Dateianhänge), mit **derselben Prüflogik** wie beim Kontakt-Import — angepasst auf Belege (Staging, Konflikt-/Format-Listen, kein stilles Überschreiben; GoBD/Prüfbarkeit).
 
-Zusätzlich: **gelbes Quadrat im Menü** als sichtbarer Marker (geplante/noch unfertige Funktion), analog bekannter UI-Hinweis-Sprache.
+Zusätzlich: **gelbes Quadrat im Menü** als sichtbarer Marker (geplante/noch unfertige bzw. offene Staging-Prüfung), analog Kontakt-Import.
 
 ---
 
@@ -17,35 +17,28 @@ Zusätzlich: **gelbes Quadrat im Menü** als sichtbarer Marker (geplante/noch un
 
 | Bereich | Stand |
 |---------|--------|
-| Install-Belegimport (Dateien → Entwürfe) | vorhanden — [`IMPORT-BELEGE-TODO.md`](IMPORT-BELEGE-TODO.md) |
+| Install-/CRM Datei→Entwurf (PDF/Scan) | Welle 1 **BI2–BI7** — [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) |
+| OPOS-Parser Lexoffice/sevDesk | **BI8** Parser vorhanden — UX wird durch **BM\*** Staging abgelöst/umbaut |
+| DATEV EXTF | **BI9** — eigener Weg, nicht BM* |
 | Kontakt-Import Staging/Reviews | [`KONTAKT-IMPORT-SONSTIGES-PLAN.md`](KONTAKT-IMPORT-SONSTIGES-PLAN.md) · [`KONTAKT-IMPORT-VALIDIERUNG-PLAN.md`](KONTAKT-IMPORT-VALIDIERUNG-PLAN.md) |
-| CRM-UI Beleg-Massenimport mit Validierung | **fehlt** (dieser Plan) |
+| CRM-UI Tabellen-Import mit Staging wie Kontakte | **BM\*** — [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) |
 
 ---
 
-## Fachziel (Skizze — bei Start ausarbeiten)
+## Fachziel (Kurz — verbindlich im Rest-Plan)
 
 | Thema | Richtung |
 |-------|----------|
-| **Ort** | Buchhaltung → Belege (oder eigener Unterpunkt „Import“) |
-| **Menü** | Eintrag mit **gelbem Quadrat** (WIP/geplant), bis Feature freigegeben |
-| **Logik** | Staging + Review wie Kontakt-Import: Nummern/Belegnr.-Konflikte, Dubletten, Pflichtfelder, Partner-Zuordnung — **angepasst** an Belegfelder (kein 1:1 Copy-Paste) |
-| **GoBD** | Kein stilles Überschreiben gebuchter Belege; Entwürfe vs. gebucht klar trennen; Nachvollziehbarkeit |
-| **Install** | Bestehenden Datei→Entwurf-Pfad nicht zerstören |
-
----
-
-## Nicht jetzt
-
-- Keine Mini-IDs / kein Code in dieser Notiz  
-- Kein Menü-Marker ohne Feature-Start (nur dokumentiert)  
-- OCR/Amazon/DATEV-Stapel nur falls später explizit beauftragt  
+| **Ort** | Buchhaltung → Belege · Panel Tabellen-Import |
+| **Menü** | Gelbes Quadrat solange Staging/Prüflisten offen |
+| **Logik** | Staging → Lücken / Nummernkonflikt / Kontakt / Skips → erst dann Entwürfe |
+| **GoBD** | Nur Entwürfe; kein Auto-Buchen; kein stilles Überschreiben |
+| **Parser** | `VoucherOposCsvParser` wiederverwenden |
 
 ---
 
 ## Verweise
 
-- [`IMPORT-BELEGE-TODO.md`](IMPORT-BELEGE-TODO.md) — Install-Stand  
-- [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md) — Formate (u. a. DATEV Phase 2)  
-- [`KONTAKT-IMPORT-VALIDIERUNG-PLAN.md`](KONTAKT-IMPORT-VALIDIERUNG-PLAN.md) — Vorbild Staging/Persist  
-- `src/Install/InstallVoucherImporter.php` · `VoucherRepository` · Belege-UI  
+- Umsetzung: [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md)
+- Datei-Upload Welle 1: [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md)
+- Formate: [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md)
