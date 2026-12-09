@@ -15,9 +15,8 @@
  *   gap_counts?: array{any?: int, contact?: int, amount?: int, date?: int, file?: int},
  *   status_counts?: array{open?: int, reviewed?: int, hidden?: int}
  * } $voucherImportReview
- * @var array<string, mixed>|null $oposCsvPreview
- * @var bool $oposCsvNeedsTreatAll
- * @var bool $oposCsvHasPending
+ * @var array<string, mixed>|null $voucherTableImportStaging
+ * @var bool $voucherTableImportNeedsTreatAll
  * @var list<int> $voucherYears
  * @var array<int, int> $voucherFileCounts
  * @var bool $dbConnected
@@ -168,13 +167,12 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
       </section>
 
       <?php
-        View::partial('partials/belege-opos-csv-import', [
+        View::partial('partials/belege-table-import', [
             'canEdit' => $canEdit,
             'dbConnected' => $dbConnected,
             'isDienstleistungenFocus' => $isDienstleistungenFocus,
-            'oposCsvPreview' => $oposCsvPreview ?? null,
-            'oposCsvNeedsTreatAll' => !empty($oposCsvNeedsTreatAll),
-            'oposCsvHasPending' => !empty($oposCsvHasPending),
+            'voucherTableImportStaging' => $voucherTableImportStaging ?? null,
+            'voucherTableImportNeedsTreatAll' => !empty($voucherTableImportNeedsTreatAll),
         ]);
       ?>
     </div>

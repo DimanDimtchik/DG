@@ -47,7 +47,8 @@ Stand: **2026-12-09**
 | BM1 | [x] 2026-12-09 Docs-Abgrenzung in `IMPORT-FORMATE.md` |
 | BM2 | [x] 2026-12-09 `VoucherTableImportStagingStore` + Selftest |
 | BM3 | [x] 2026-12-09 `VoucherTableImportService` → Staging (kein Entwurf) |
-| BM4–BM14 | [ ] |
+| BM4 | [x] 2026-12-09 UI „Belege aus Tabelle“ + Staging-Summary |
+| BM5–BM14 | [ ] |
 
 ---
 
@@ -348,10 +349,11 @@ BI8 = Parser/Aliasse (wiederverwenden); UX für Tabellen = **BM\*** — nicht pa
 | `src/Accounting/VoucherTableImportStagingStore.php` | **BM2 ✅** Staging JSON unter `storage/belege-import/staging/` · Session-Key `dg_voucher_table_import` · Selftest `bin/beleg-massenimport-bm2-selftest.php` |
 | `src/Accounting/VoucherTableImportService.php` | **BM3 ✅** CSV/xlsx → Parser → Staging (`stageFromFile`) · Datei-Duplikate · kein Entwurf · Selftest `bin/beleg-massenimport-bm3-selftest.php` |
 | `src/Accounting/VoucherOposCsvParser.php` | Alias-/Offen-Parser (wiederverwenden) |
-| `src/Accounting/VoucherOposCsvImportService.php` | bisher Preview/Commit — Umbau Richtung Staging · `databaseReady()` für Offline-Enrichment |
+| `src/Accounting/VoucherOposCsvImportService.php` | Parser-Enrichment bleibt; UI-Direkt-Commit abgelöst · `databaseReady()` für Offline-Enrichment |
 | `src/Contact/ContactImportStagingStore.php` | Vorbild Storage-Staging |
 | `src/Contact/ContactImportSonstigesNumbers.php` | Vorbild Attention + Persist-Ready |
-| `views/partials/belege-opos-csv-import.php` | bisherige OPOS-UI (E12) |
+| `views/partials/belege-table-import.php` | **BM4 ✅** Formular + Staging-Summary · Selftest `bin/beleg-massenimport-bm4-selftest.php` |
+| `views/partials/belege-opos-csv-import.php` | Alias → `belege-table-import` (E12) |
 | `views/partials/contact-import-sonstiges-*.php` | Vorbild Review-Partials |
 | `src/Menu/MenuRegistry.php` | gelbes Quadrat Kontakt — analog Belege |
 
@@ -359,5 +361,5 @@ BI8 = Parser/Aliasse (wiederverwenden); UX für Tabellen = **BM\*** — nicht pa
 
 ## Start für Agent / Qwen
 
-Zuerst **BM4** (UI-Einstieg Tabelle importieren), Prompt steht oben unter BM4.  
-**BM0–BM3 ✅.**
+Zuerst **BM5** (Prüfliste Pflichtlücken), Prompt steht oben unter BM5.  
+**BM0–BM4 ✅.**
