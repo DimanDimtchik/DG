@@ -434,6 +434,280 @@ final class VoucherTableImportService
     }
 
     /**
+     * Prüfliste Belegnummer-Konflikt: Nummer+Richtung in DB oder doppelt in Datei.
+     *
+     * @return list<array{
+     *   line: int,
+     *   kind: 'db'|'file'|'both',
+     *   invoice_number: string,
+     *   voucher_type: string,
+     *   duplicate_voucher_id: int|null,
+     *   duplicate_file_lines: list<int>,
+     *   contact_name: string|null,
+     *   voucher_date: string|null,
+     *   gross_amount: float|null
+     * }>
+     */
+    public static function numberConflictReviewRows(?array $staging): array
+    {
+        if ($staging === null || !is_array($staging['rows'] ?? null)) {
+            return [];
+        }
+
+        $out = [];
+        foreach ($staging['rows'] as $row) {
+            if (!is_array($row) || !empty($row['user_skipped'])) {
+                continue;
+            }
+            if (empty($row['import_candidate'])) {
+                continue;
+            }
+            if (!empty($row['duplicate_force_create'])) {
+                continue;
+            }
+            $dupDb = (int) ($row['duplicate_voucher_id'] ?? 0) > 0;
+            $dupFile = !empty($row['duplicate_in_file']);
+            if (!$dupDb && !$dupFile) {
+                continue;
+            }
+
+            $invoice = trim((string) ($row['invoice_number'] ?? ''));
+            if ($invoice === '') {
+                continue;
+            }
+            $type = (string) ($row['voucher_type'] ?? '');
+            if ($type !== 'income' && $type !== 'expense') {
+                continue;
+            }
+
+            $kind = 'file';
+            if ($dupDb && $dupFile) {
+                $kind = 'both';
+            } elseif ($dupDb) {
+                $kind = 'db';
+            }
+
+            $fileLines = is_array($row['duplicate_file_lines'] ?? null)
+                ? array_values(array_map('intval', $row['duplicate_file_lines']))
+                : [];
+
+            $out[] = [
+                'line' => (int) ($row['line'] ?? 0),
+                'kind' => $kind,
+                'invoice_number' => $invoice,
+                'voucher_type' => $type,
+                'duplicate_voucher_id' => $dupDb ? (int) $row['duplicate_voucher_id'] : null,
+                'duplicate_file_lines' => $fileLines,
+                'contact_name' => isset($row['contact_name']) && $row['contact_name'] !== null && trim((string) $row['contact_name']) !== ''
+                    ? trim((string) $row['contact_name'])
+                    : null,
+                'voucher_date' => isset($row['voucher_date']) && is_string($row['voucher_date']) && $row['voucher_date'] !== ''
+                    ? $row['voucher_date']
+                    : null,
+                'gross_amount' => is_numeric($row['gross_amount'] ?? null)
+                    ? round((float) $row['gross_amount'], 2)
+                    : null,
+            ];
+        }
+
+        return $out;
+    }
+
+    /**
+     * Konflikt-Aktionen: überspringen / Nummer ändern / bewusst trotzdem Entwurf.
+     *
+     * @param array<string, mixed> $staging
+     * @param array<int|string, array<string, mixed>> $postedRows conflict_row[line] => fields
+     * @return array{
+     *   ok: bool,
+     *   error: string|null,
+     *   remapped: int,
+     *   forced: int,
+     *   skipped: int,
+     *   staging: array<string, mixed>|null
+     * }
+     */
+    public static function applyNumberConflictActions(
+        array $staging,
+        array $postedRows,
+        ?string $sessionKey = null
+    ): array {
+        if (!is_array($staging['rows'] ?? null)) {
+            return [
+                'ok' => false,
+                'error' => 'Keine Prüfliste geladen.',
+                'remapped' => 0,
+                'forced' => 0,
+                'skipped' => 0,
+                'staging' => null,
+            ];
+        }
+
+        $openLines = [];
+        foreach (self::numberConflictReviewRows($staging) as $conflict) {
+            $openLines[(int) ($conflict['line'] ?? 0)] = true;
+        }
+
+        $byLine = [];
+        foreach ($staging['rows'] as $idx => $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $line = (int) ($row['line'] ?? 0);
+            if ($line > 0) {
+                $byLine[$line] = $idx;
+            }
+        }
+
+        $remapped = 0;
+        $forced = 0;
+        $skipped = 0;
+        $touched = 0;
+
+        foreach ($postedRows as $lineKey => $posted) {
+            if (!is_array($posted)) {
+                continue;
+            }
+            $line = (int) $lineKey;
+            if ($line < 1 || !isset($byLine[$line]) || empty($openLines[$line])) {
+                continue;
+            }
+            $idx = $byLine[$line];
+            $row = $staging['rows'][$idx];
+            if (!is_array($row)) {
+                continue;
+            }
+
+            $action = trim((string) ($posted['action'] ?? ''));
+            if ($action === 'skip') {
+                $row['user_skipped'] = true;
+                $row['import_candidate'] = false;
+                $row['skip_reason'] = 'Vom Nutzer übersprungen';
+                $row['gaps'] = [];
+                $row['can_create'] = false;
+                $row['create_block_reason'] = 'Vom Nutzer übersprungen';
+                $row['duplicate_force_create'] = false;
+                $staging['rows'][$idx] = $row;
+                $skipped++;
+                $touched++;
+                continue;
+            }
+
+            if ($action === 'force') {
+                $row['duplicate_force_create'] = true;
+                $row = self::refreshRowAfterGapEdit($row);
+                $staging['rows'][$idx] = $row;
+                $forced++;
+                $touched++;
+                continue;
+            }
+
+            if ($action !== 'remap') {
+                continue;
+            }
+
+            $newInvoice = trim((string) ($posted['invoice_number'] ?? ''));
+            if ($newInvoice === '') {
+                return [
+                    'ok' => false,
+                    'error' => 'Neue Belegnummer für Zeile ' . $line . ' fehlt.',
+                    'remapped' => $remapped,
+                    'forced' => $forced,
+                    'skipped' => $skipped,
+                    'staging' => $staging,
+                ];
+            }
+
+            $oldInvoice = trim((string) ($row['invoice_number'] ?? ''));
+            if (mb_strtolower($newInvoice) === mb_strtolower($oldInvoice)) {
+                return [
+                    'ok' => false,
+                    'error' => 'Neue Belegnummer für Zeile ' . $line . ' muss sich von der bisherigen unterscheiden.',
+                    'remapped' => $remapped,
+                    'forced' => $forced,
+                    'skipped' => $skipped,
+                    'staging' => $staging,
+                ];
+            }
+
+            $row['invoice_number'] = $newInvoice;
+            if (is_array($row['raw'] ?? null)) {
+                $row['raw']['invoice_number'] = $newInvoice;
+            }
+            $row['duplicate_force_create'] = false;
+            $row['duplicate_voucher_id'] = self::lookupDuplicateVoucherId(
+                $newInvoice,
+                (string) ($row['voucher_type'] ?? '')
+            );
+            $staging['rows'][$idx] = $row;
+            $remapped++;
+            $touched++;
+        }
+
+        if ($touched === 0) {
+            return [
+                'ok' => false,
+                'error' => 'Bitte mindestens einen Nummernkonflikt entscheiden.',
+                'remapped' => 0,
+                'forced' => 0,
+                'skipped' => 0,
+                'staging' => $staging,
+            ];
+        }
+
+        $staging['rows'] = self::markInFileDuplicates($staging['rows']);
+        foreach ($staging['rows'] as $i => $row) {
+            if (!is_array($row) || empty($row['import_candidate']) || !empty($row['user_skipped'])) {
+                continue;
+            }
+            $staging['rows'][$i] = self::refreshRowAfterGapEdit($row);
+        }
+
+        $staging['summary'] = self::summarizeRows(
+            $staging['rows'],
+            ['total' => (int) ($staging['summary']['total'] ?? count($staging['rows']))]
+        );
+
+        $key = trim((string) ($sessionKey ?? ''));
+        if ($key === '') {
+            $key = self::sessionKey();
+        }
+        VoucherTableImportStagingStore::store($key, $staging);
+
+        return [
+            'ok' => true,
+            'error' => null,
+            'remapped' => $remapped,
+            'forced' => $forced,
+            'skipped' => $skipped,
+            'staging' => $staging,
+        ];
+    }
+
+    /**
+     * POST-Payload `conflict_row` einlesen.
+     *
+     * @param array<string, mixed> $posted
+     * @return array<int, array<string, mixed>>
+     */
+    public static function numberConflictActionsFromPost(array $posted): array
+    {
+        $raw = $posted['conflict_row'] ?? null;
+        if (!is_array($raw)) {
+            return [];
+        }
+        $out = [];
+        foreach ($raw as $line => $fields) {
+            if (!is_array($fields)) {
+                continue;
+            }
+            $out[(int) $line] = $fields;
+        }
+
+        return $out;
+    }
+
+    /**
      * @return list<string>
      */
     public static function pflichtGapsOfRow(array $row): array
@@ -447,6 +721,26 @@ final class VoucherTableImportService
         }
 
         return $pflicht;
+    }
+
+    /**
+     * DB-Duplikat zu Nummer+Richtung (null ohne DB / ohne Treffer).
+     */
+    public static function lookupDuplicateVoucherId(string $invoice, string $voucherType): ?int
+    {
+        $invoice = trim($invoice);
+        if ($invoice === '' || ($voucherType !== 'income' && $voucherType !== 'expense')) {
+            return null;
+        }
+        if (!self::databaseReady()) {
+            return null;
+        }
+        $existing = VoucherRepository::findByInvoiceNumberAndType($invoice, $voucherType);
+        if ($existing !== null && (int) ($existing['id'] ?? 0) > 0) {
+            return (int) $existing['id'];
+        }
+
+        return null;
     }
 
     /**
@@ -554,17 +848,22 @@ final class VoucherTableImportService
 
         $dupDb = (int) ($row['duplicate_voucher_id'] ?? 0) > 0;
         $dupFile = !empty($row['duplicate_in_file']);
-        if ($dupDb || $dupFile) {
+        $forceDup = !empty($row['duplicate_force_create']);
+        if (($dupDb || $dupFile) && !$forceDup) {
             $row['can_create'] = false;
-            if (trim((string) ($row['create_block_reason'] ?? '')) === '') {
-                $row['create_block_reason'] = $dupFile
-                    ? 'Belegnummer doppelt in Datei'
-                    : 'Belegnummer bereits vorhanden';
-            }
+            $row['create_block_reason'] = $dupFile
+                ? 'Belegnummer doppelt in Datei'
+                : 'Belegnummer bereits vorhanden';
         } else {
             $row['can_create'] = true;
-            if (($row['create_block_reason'] ?? null) === 'Belegart prüfen') {
-                $row['create_block_reason'] = null;
+            if (
+                ($row['create_block_reason'] ?? null) === 'Belegart prüfen'
+                || ($row['create_block_reason'] ?? null) === 'Belegnummer doppelt in Datei'
+                || ($row['create_block_reason'] ?? null) === 'Belegnummer bereits vorhanden'
+            ) {
+                $row['create_block_reason'] = $forceDup && ($dupDb || $dupFile)
+                    ? 'Trotz Nummernkonflikt freigegeben'
+                    : null;
             }
         }
 
@@ -573,16 +872,22 @@ final class VoucherTableImportService
 
     /**
      * Doppelte Belegnummer+Richtung innerhalb der Datei markieren (ohne DB).
+     * Setzt Flags zuerst zurück, damit Remaps den Konflikt auflösen können.
      *
      * @param list<array<string, mixed>> $rows
      * @return list<array<string, mixed>>
      */
     public static function markInFileDuplicates(array $rows): array
     {
+        foreach ($rows as $i => $row) {
+            $rows[$i]['duplicate_in_file'] = false;
+            $rows[$i]['duplicate_file_lines'] = [];
+        }
+
         /** @var array<string, list<int>> $index */
         $index = [];
         foreach ($rows as $i => $row) {
-            if (empty($row['import_candidate'])) {
+            if (empty($row['import_candidate']) || !empty($row['user_skipped'])) {
                 continue;
             }
             $invoice = trim((string) ($row['invoice_number'] ?? ''));
@@ -608,21 +913,17 @@ final class VoucherTableImportService
                 $hint = 'Belegnummer mehrfach in der Datei (Zeilen '
                     . implode(', ', array_map('strval', $lines)) . ').';
                 $hints = is_array($rows[$i]['hints'] ?? null) ? $rows[$i]['hints'] : [];
-                if (!in_array($hint, $hints, true)) {
-                    $hints[] = $hint;
-                }
+                // Alte Datei-Duplikat-Hinweise dieser Art entfernen, dann aktuellen setzen
+                $hints = array_values(array_filter(
+                    $hints,
+                    static fn ($h): bool => !is_string($h) || !str_starts_with($h, 'Belegnummer mehrfach in der Datei')
+                ));
+                $hints[] = $hint;
                 $rows[$i]['hints'] = $hints;
-                if (empty($rows[$i]['create_block_reason'])) {
+                if (empty($rows[$i]['duplicate_force_create'])) {
                     $rows[$i]['create_block_reason'] = 'Belegnummer doppelt in Datei';
+                    $rows[$i]['can_create'] = false;
                 }
-                $rows[$i]['can_create'] = false;
-            }
-        }
-
-        foreach ($rows as $i => $row) {
-            if (!array_key_exists('duplicate_in_file', $row)) {
-                $rows[$i]['duplicate_in_file'] = false;
-                $rows[$i]['duplicate_file_lines'] = [];
             }
         }
 
@@ -658,7 +959,8 @@ final class VoucherTableImportService
                 }
                 $dupDb = (int) ($row['duplicate_voucher_id'] ?? 0) > 0;
                 $dupFile = !empty($row['duplicate_in_file']);
-                if ($dupDb || $dupFile) {
+                $forceDup = !empty($row['duplicate_force_create']);
+                if (($dupDb || $dupFile) && !$forceDup) {
                     $duplicates++;
                 }
                 $ambiguous = !empty($row['contact_match_ambiguous']);

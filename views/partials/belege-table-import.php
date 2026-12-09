@@ -30,6 +30,8 @@ $openChecks = $gaps + $duplicates + $contactHints;
 $filename = trim((string) ($staging['filename'] ?? ''));
 $gapReviewRows = $hasStaging ? VoucherTableImportService::gapReviewRows($staging) : [];
 $pflichtGapCount = count($gapReviewRows);
+$conflictReviewRows = $hasStaging ? VoucherTableImportService::numberConflictReviewRows($staging) : [];
+$conflictCount = count($conflictReviewRows);
 ?>
 <section class="dg-panel" id="dg-belege-table-import">
   <h2>Belege aus Tabelle importieren</h2>
@@ -77,7 +79,7 @@ $pflichtGapCount = count($gapReviewRows);
         <?php if ($total > 0) : ?>
           (<?= (int) $total ?> insgesamt)
         <?php endif; ?>.
-        <?php if ($openChecks > 0 || $pflichtGapCount > 0) : ?>
+        <?php if ($openChecks > 0 || $pflichtGapCount > 0 || $conflictCount > 0) : ?>
           Offene Prüfungen:
           <?php
             $parts = [];
@@ -86,7 +88,9 @@ $pflichtGapCount = count($gapReviewRows);
             } elseif ($gaps > 0) {
                 $parts[] = $gaps . ' Lücke' . ($gaps === 1 ? '' : 'n');
             }
-            if ($duplicates > 0) {
+            if ($conflictCount > 0) {
+                $parts[] = $conflictCount . ' Nummernkonflikt' . ($conflictCount === 1 ? '' : 'e');
+            } elseif ($duplicates > 0) {
                 $parts[] = $duplicates . ' Nummernkonflikt' . ($duplicates === 1 ? '' : 'e');
             }
             if ($contactHints > 0) {
@@ -103,10 +107,14 @@ $pflichtGapCount = count($gapReviewRows);
             'voucherTableImportGaps' => $gapReviewRows,
             'canEdit' => $canEdit,
         ]);
+        View::partial('partials/belege-table-import-conflicts', [
+            'voucherTableImportConflicts' => $conflictReviewRows,
+            'canEdit' => $canEdit,
+        ]);
       ?>
-      <?php if ($duplicates > 0 || $contactHints > 0) : ?>
-        <p class="dg-muted">Weitere Prüflisten (Nummernkonflikt, Kontakt) folgen.</p>
-      <?php elseif ($pflichtGapCount === 0) : ?>
+      <?php if ($contactHints > 0) : ?>
+        <p class="dg-muted">Weitere Prüfliste (Kontakt) folgt.</p>
+      <?php elseif ($pflichtGapCount === 0 && $conflictCount === 0) : ?>
         <p class="dg-muted">Weitere Prüflisten folgen — Speichern der Entwürfe erst danach.</p>
       <?php endif; ?>
       <form class="dg-form" method="post" action="/app?page=buchhaltung-belege">
