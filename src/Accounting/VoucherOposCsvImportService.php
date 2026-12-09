@@ -259,7 +259,7 @@ final class VoucherOposCsvImportService
 
         $rawAccount = trim((string) ($row['account_number'] ?? ''));
         if ($rawAccount !== '') {
-            if (Database::isConfigured()) {
+            if (self::databaseReady()) {
                 $found = ChartAccountRepository::findByNumber($rawAccount);
                 if ($found !== null) {
                     $row['account_number_resolved'] = (string) ($found['account_number'] ?? $rawAccount);
@@ -274,7 +274,7 @@ final class VoucherOposCsvImportService
 
         $invoice = trim((string) ($row['invoice_number'] ?? ''));
         $voucherType = (string) ($row['voucher_type'] ?? '');
-        if ($invoice !== '' && ($voucherType === 'income' || $voucherType === 'expense') && Database::isConfigured()) {
+        if ($invoice !== '' && ($voucherType === 'income' || $voucherType === 'expense') && self::databaseReady()) {
             $existing = VoucherRepository::findByInvoiceNumberAndType($invoice, $voucherType);
             if ($existing !== null && (int) ($existing['id'] ?? 0) > 0) {
                 $row['duplicate_voucher_id'] = (int) $existing['id'];
@@ -505,11 +505,23 @@ final class VoucherOposCsvImportService
     }
 
     /**
+     * Offline-/CLI-sicher: false wenn Config/Bootstrap fehlt (kein Fatal).
+     */
+    private static function databaseReady(): bool
+    {
+        try {
+            return Database::isConfigured();
+        } catch (Throwable) {
+            return false;
+        }
+    }
+
+    /**
      * @return list<array<string, mixed>>
      */
     private static function loadContactsForMatch(): array
     {
-        if (!Database::isConfigured()) {
+        if (!self::databaseReady()) {
             return [];
         }
 
