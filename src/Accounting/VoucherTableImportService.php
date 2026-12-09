@@ -16,6 +16,14 @@ final class VoucherTableImportService
 
     public const MAX_UPLOAD_BYTES = 10_485_760; // 10 MB
 
+    /** Pflichtfelder der Lücken-Prüfliste (ohne Kontakt — eigener Review). */
+    public const PFLICHT_GAP_KEYS = [
+        'invoice_number',
+        'voucher_date',
+        'gross_amount',
+        'document_type',
+    ];
+
     /**
      * @return list<string>
      */
@@ -189,6 +197,378 @@ final class VoucherTableImportService
                 @unlink($path);
             }
         }
+    }
+
+    /**
+     * Prüfliste Pflichtlücken: Belegnummer, Datum, Betrag, Belegart.
+     *
+     * @return list<array{
+     *   line: int,
+     *   gaps: list<string>,
+     *   invoice_number: string|null,
+     *   voucher_date: string|null,
+     *   gross_amount: float|null,
+     *   voucher_type: string|null,
+     *   contact_name: string|null,
+     *   import_candidate: bool
+     * }>
+     */
+    public static function gapReviewRows(?array $staging): array
+    {
+        if ($staging === null || !is_array($staging['rows'] ?? null)) {
+            return [];
+        }
+
+        $out = [];
+        foreach ($staging['rows'] as $row) {
+            if (!is_array($row) || !empty($row['user_skipped'])) {
+                continue;
+            }
+            $pflicht = self::pflichtGapsOfRow($row);
+            if ($pflicht === []) {
+                continue;
+            }
+            $out[] = [
+                'line' => (int) ($row['line'] ?? 0),
+                'gaps' => $pflicht,
+                'invoice_number' => isset($row['invoice_number']) && $row['invoice_number'] !== null && $row['invoice_number'] !== ''
+                    ? (string) $row['invoice_number']
+                    : null,
+                'voucher_date' => isset($row['voucher_date']) && is_string($row['voucher_date']) && $row['voucher_date'] !== ''
+                    ? $row['voucher_date']
+                    : null,
+                'gross_amount' => is_numeric($row['gross_amount'] ?? null)
+                    ? round((float) $row['gross_amount'], 2)
+                    : null,
+                'voucher_type' => (($row['voucher_type'] ?? null) === 'income' || ($row['voucher_type'] ?? null) === 'expense')
+                    ? (string) $row['voucher_type']
+                    : null,
+                'contact_name' => isset($row['contact_name']) && $row['contact_name'] !== null && trim((string) $row['contact_name']) !== ''
+                    ? trim((string) $row['contact_name'])
+                    : null,
+                'import_candidate' => !empty($row['import_candidate']),
+            ];
+        }
+
+        return $out;
+    }
+
+    /**
+     * Korrekturen / Überspringen aus POST auf Staging anwenden und speichern.
+     *
+     * @param array<string, mixed> $staging
+     * @param array<int|string, array<string, mixed>> $postedRows gap_row[line] => fields
+     * @return array{
+     *   ok: bool,
+     *   error: string|null,
+     *   saved: int,
+     *   skipped: int,
+     *   staging: array<string, mixed>|null
+     * }
+     */
+    public static function applyGapActions(
+        array $staging,
+        array $postedRows,
+        ?string $sessionKey = null
+    ): array {
+        if (!is_array($staging['rows'] ?? null)) {
+            return [
+                'ok' => false,
+                'error' => 'Keine Prüfliste geladen.',
+                'saved' => 0,
+                'skipped' => 0,
+                'staging' => null,
+            ];
+        }
+
+        $byLine = [];
+        foreach ($staging['rows'] as $idx => $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $line = (int) ($row['line'] ?? 0);
+            if ($line > 0) {
+                $byLine[$line] = $idx;
+            }
+        }
+
+        $saved = 0;
+        $skipped = 0;
+        $touched = 0;
+
+        foreach ($postedRows as $lineKey => $posted) {
+            if (!is_array($posted)) {
+                continue;
+            }
+            $line = (int) $lineKey;
+            if ($line < 1 || !isset($byLine[$line])) {
+                continue;
+            }
+            $idx = $byLine[$line];
+            $row = $staging['rows'][$idx];
+            if (!is_array($row) || self::pflichtGapsOfRow($row) === []) {
+                continue;
+            }
+
+            $action = trim((string) ($posted['action'] ?? ''));
+            if ($action === 'skip') {
+                $row['user_skipped'] = true;
+                $row['import_candidate'] = false;
+                $row['skip_reason'] = 'Vom Nutzer übersprungen';
+                $row['gaps'] = [];
+                $row['can_create'] = false;
+                $row['create_block_reason'] = 'Vom Nutzer übersprungen';
+                $staging['rows'][$idx] = $row;
+                $skipped++;
+                $touched++;
+                continue;
+            }
+            if ($action !== 'save') {
+                continue;
+            }
+
+            $pflicht = self::pflichtGapsOfRow($row);
+            if (in_array('invoice_number', $pflicht, true) || array_key_exists('invoice_number', $posted)) {
+                $invoice = trim((string) ($posted['invoice_number'] ?? $row['invoice_number'] ?? ''));
+                $row['invoice_number'] = $invoice !== '' ? $invoice : null;
+                if (is_array($row['raw'] ?? null)) {
+                    $row['raw']['invoice_number'] = $invoice;
+                }
+            }
+            if (in_array('voucher_date', $pflicht, true) || array_key_exists('voucher_date', $posted)) {
+                $rawDate = trim((string) ($posted['voucher_date'] ?? $row['voucher_date'] ?? ''));
+                $parsedDate = $rawDate !== '' ? VoucherOposCsvParser::parseDate($rawDate) : null;
+                $row['voucher_date'] = $parsedDate;
+                if (is_array($row['raw'] ?? null)) {
+                    $row['raw']['voucher_date'] = $rawDate;
+                }
+            }
+            if (in_array('gross_amount', $pflicht, true) || array_key_exists('gross_amount', $posted)) {
+                $rawGross = trim((string) ($posted['gross_amount'] ?? ''));
+                if ($rawGross === '' && isset($row['gross_amount']) && is_numeric($row['gross_amount'])) {
+                    $row['gross_amount'] = round((float) $row['gross_amount'], 2);
+                } else {
+                    $row['gross_amount'] = $rawGross !== ''
+                        ? VoucherOposCsvParser::parseAmount($rawGross)
+                        : null;
+                }
+                if (is_array($row['raw'] ?? null)) {
+                    $row['raw']['gross_amount'] = $rawGross !== ''
+                        ? $rawGross
+                        : (string) ($row['raw']['gross_amount'] ?? '');
+                }
+            }
+            if (in_array('document_type', $pflicht, true) || array_key_exists('voucher_type', $posted)) {
+                $type = trim((string) ($posted['voucher_type'] ?? $row['voucher_type'] ?? ''));
+                if ($type !== 'income' && $type !== 'expense') {
+                    $mapped = VoucherOposCsvParser::mapDirection($type);
+                    $type = $mapped ?? '';
+                }
+                $row['voucher_type'] = ($type === 'income' || $type === 'expense') ? $type : null;
+                if (is_array($row['raw'] ?? null)) {
+                    $row['raw']['document_type'] = $row['voucher_type'] === 'income'
+                        ? 'Ausgangsrechnung'
+                        : ($row['voucher_type'] === 'expense' ? 'Eingangsrechnung' : '');
+                }
+            }
+
+            $row = self::refreshRowAfterGapEdit($row);
+            $staging['rows'][$idx] = $row;
+            $saved++;
+            $touched++;
+        }
+
+        if ($touched === 0) {
+            return [
+                'ok' => false,
+                'error' => 'Bitte mindestens eine Zeile korrigieren oder überspringen.',
+                'saved' => 0,
+                'skipped' => 0,
+                'staging' => $staging,
+            ];
+        }
+
+        // Datei-Duplikate nach Nummern-Korrektur neu bewerten
+        $staging['rows'] = self::markInFileDuplicates($staging['rows']);
+        $staging['summary'] = self::summarizeRows(
+            $staging['rows'],
+            ['total' => (int) ($staging['summary']['total'] ?? count($staging['rows']))]
+        );
+
+        $key = trim((string) ($sessionKey ?? ''));
+        if ($key === '') {
+            $key = self::sessionKey();
+        }
+        VoucherTableImportStagingStore::store($key, $staging);
+
+        return [
+            'ok' => true,
+            'error' => null,
+            'saved' => $saved,
+            'skipped' => $skipped,
+            'staging' => $staging,
+        ];
+    }
+
+    /**
+     * POST-Payload `gap_row` einlesen.
+     *
+     * @param array<string, mixed> $posted
+     * @return array<int, array<string, mixed>>
+     */
+    public static function gapActionsFromPost(array $posted): array
+    {
+        $raw = $posted['gap_row'] ?? null;
+        if (!is_array($raw)) {
+            return [];
+        }
+        $out = [];
+        foreach ($raw as $line => $fields) {
+            if (!is_array($fields)) {
+                continue;
+            }
+            $out[(int) $line] = $fields;
+        }
+
+        return $out;
+    }
+
+    /**
+     * @return list<string>
+     */
+    public static function pflichtGapsOfRow(array $row): array
+    {
+        $gaps = is_array($row['gaps'] ?? null) ? $row['gaps'] : [];
+        $pflicht = [];
+        foreach (self::PFLICHT_GAP_KEYS as $key) {
+            if (in_array($key, $gaps, true)) {
+                $pflicht[] = $key;
+            }
+        }
+
+        return $pflicht;
+    }
+
+    /**
+     * Nach Feldkorrektur: Lücken und Kandidaten-Status neu setzen (ohne DB).
+     *
+     * @param array<string, mixed> $row
+     * @return array<string, mixed>
+     */
+    public static function refreshRowAfterGapEdit(array $row): array
+    {
+        if (!empty($row['user_skipped'])) {
+            $row['import_candidate'] = false;
+            $row['gaps'] = [];
+            $row['can_create'] = false;
+            $row['skip_reason'] = trim((string) ($row['skip_reason'] ?? '')) !== ''
+                ? (string) $row['skip_reason']
+                : 'Vom Nutzer übersprungen';
+            $row['create_block_reason'] = $row['skip_reason'];
+
+            return $row;
+        }
+
+        $invoice = trim((string) ($row['invoice_number'] ?? ''));
+        $dateRaw = $row['voucher_date'] ?? null;
+        $date = is_string($dateRaw) && trim($dateRaw) !== '' ? trim($dateRaw) : null;
+        if ($date !== null && VoucherOposCsvParser::parseDate($date) === null) {
+            $date = null;
+        } elseif ($date !== null) {
+            $date = VoucherOposCsvParser::parseDate($date) ?? $date;
+        }
+        $gross = $row['gross_amount'] ?? null;
+        if ($gross !== null && !is_float($gross) && !is_int($gross)) {
+            $gross = VoucherOposCsvParser::parseAmount((string) $gross);
+        } elseif (is_int($gross) || is_float($gross)) {
+            $gross = round((float) $gross, 2);
+        } else {
+            $gross = null;
+        }
+        $voucherType = $row['voucher_type'] ?? null;
+        if ($voucherType !== 'income' && $voucherType !== 'expense') {
+            $voucherType = null;
+        }
+        $contactName = trim((string) ($row['contact_name'] ?? ''));
+
+        $row['invoice_number'] = $invoice !== '' ? $invoice : null;
+        $row['voucher_date'] = $date;
+        $row['gross_amount'] = $gross;
+        $row['voucher_type'] = $voucherType;
+        $row['contact_name'] = $contactName !== '' ? $contactName : null;
+
+        $currency = $row['currency'] ?? 'EUR';
+        $openStatus = (string) ($row['open_status'] ?? '');
+
+        if (is_string($currency) && $currency !== '' && $currency !== 'EUR') {
+            $row['import_candidate'] = false;
+            $row['skip_reason'] = 'Nur Euro möglich';
+            $row['gaps'] = [];
+            $row['can_create'] = false;
+            $row['create_block_reason'] = $row['skip_reason'];
+
+            return $row;
+        }
+
+        if (in_array($openStatus, ['partial', 'excluded', 'unknown'], true)) {
+            $row['import_candidate'] = false;
+            if (trim((string) ($row['skip_reason'] ?? '')) === '') {
+                $row['skip_reason'] = 'Nicht offen';
+            }
+            $row['gaps'] = $voucherType === null ? ['document_type'] : [];
+            $row['can_create'] = false;
+            $row['create_block_reason'] = (string) $row['skip_reason'];
+
+            return $row;
+        }
+
+        $gaps = [];
+        if ($voucherType === null) {
+            $gaps[] = 'document_type';
+            $row['import_candidate'] = false;
+            $row['skip_reason'] = 'Belegart prüfen';
+            $row['can_create'] = false;
+            $row['create_block_reason'] = 'Belegart prüfen';
+            $row['gaps'] = $gaps;
+
+            return $row;
+        }
+
+        $row['import_candidate'] = true;
+        if (($row['skip_reason'] ?? null) === 'Belegart prüfen') {
+            $row['skip_reason'] = null;
+        }
+        if ($invoice === '') {
+            $gaps[] = 'invoice_number';
+        }
+        if ($date === null) {
+            $gaps[] = 'voucher_date';
+        }
+        if ($contactName === '') {
+            $gaps[] = 'contact_name';
+        }
+        if ($gross === null) {
+            $gaps[] = 'gross_amount';
+        }
+        $row['gaps'] = $gaps;
+
+        $dupDb = (int) ($row['duplicate_voucher_id'] ?? 0) > 0;
+        $dupFile = !empty($row['duplicate_in_file']);
+        if ($dupDb || $dupFile) {
+            $row['can_create'] = false;
+            if (trim((string) ($row['create_block_reason'] ?? '')) === '') {
+                $row['create_block_reason'] = $dupFile
+                    ? 'Belegnummer doppelt in Datei'
+                    : 'Belegnummer bereits vorhanden';
+            }
+        } else {
+            $row['can_create'] = true;
+            if (($row['create_block_reason'] ?? null) === 'Belegart prüfen') {
+                $row['create_block_reason'] = null;
+            }
+        }
+
+        return $row;
     }
 
     /**

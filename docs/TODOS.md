@@ -4,7 +4,7 @@
 
 Stand: **2026-12-08** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)** (A→C FiBu/Hetzner · **D0 Lohn:** zuerst Lexware-Office-Niveau, dann SV-Automatik, dann Baulohn-Produkt · D1 Jahresblock). Lohn-Detailquelle: [`LOHNABRECHNUNG-ERWEITERUNG.md`](LOHNABRECHNUNG-ERWEITERUNG.md).
 
-**Nächste Session:** **Beleg-Massenimport Staging** [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) (**BM5+**; Qwen-tauglich) · parallel **KDV** [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) (**SI1+** / **KB1+**) · Phase **C ERiC/IQ** · optional License **L10** · LDAP Gerätetest Mensch LT9b–d. LDAP **LT0–LT10 ✅** · DS0–DS8 ✅ · Shared-Core/PB ✅.
+**Nächste Session:** **Beleg-Massenimport Staging** [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) (**BM6+**; Qwen-tauglich) · parallel **KDV** [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) (**SI1+** / **KB1+**) · Phase **C ERiC/IQ** · optional License **L10** · LDAP Gerätetest Mensch LT9b–d. LDAP **LT0–LT10 ✅** · DS0–DS8 ✅ · Shared-Core/PB ✅.
 
 **Ops-Merkposten (GEX45):** Ollama **SKB1 ✅** + CRM-Proxy **SKC1 ✅** (`llm.ganz-soft.de`) · SearXNG-Proxy **KW1c ✅** (`search.ganz-soft.de`) · OpenHands SearXNG-MCP **KW7 ✅** (`127.0.0.1:8811`). OpenHands **SKP0 ✅** · **SKP1a–e ✅** (`/superkihel` → `https://agent.ganz-soft.de/`, MCP ohne Basic Auth). Details: [`SUPERKICHEL-SKP-PLAN.md`](SUPERKICHEL-SKP-PLAN.md) · [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md).
 
@@ -66,10 +66,10 @@ Deploy: `bash bin/deploy-via-rsync.sh` (Cloud) oder `deploy.bat` (PC) → `bash 
 
 ## Prioritäten (jetzt)
 
-> Offene Arbeitspakete: **Beleg-Massenimport Staging BM\*** [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) (**BM0–BM4 ✅**, weiter **BM5+**) · daneben **KDV SI1+/KB1+** · Phase **C ERiC** · [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md).  
+> Offene Arbeitspakete: **Beleg-Massenimport Staging BM\*** [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) (**BM0–BM5 ✅**, weiter **BM6+**) · daneben **KDV SI1+/KB1+** · Phase **C ERiC** · [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md).  
 > Kurz BM*: CSV/Excel → Staging → Prüflisten wie Kontakt-Import → erst Entwürfe; kein Auto-Buchen. PDF-Welle BI* und DATEV BI9 bleiben eigene Wege — Abgrenzung: [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md).
 
-- [ ] **Beleg-Massenimport Staging (tokenarm / Qwen-tauglich):** [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) — **BM0–BM4 ✅** · weiter **BM5+** (ID·Ziel·nummerierter Prompt)
+- [ ] **Beleg-Massenimport Staging (tokenarm / Qwen-tauglich):** [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) — **BM0–BM5 ✅** · weiter **BM6+** (ID·Ziel·nummerierter Prompt)
 - [x] **Belege-Import Welle 1 (tokenarm):** [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) — **BI0–BI7 ✅** · **BI10 ✅** 2026-12-02
 - [x] **Belege-Import Gates:** **BI8a–e ✅** (OPOS Spec→Smoke) · **BI9a–e ✅** (EXTF Spec→Parser→Preview→Übernahme→Fixture/Smoke) · Tabellen-UX-Nachzug = **BM\***
 - [x] **UI/CSS-Rest:** [`UI-CSS-REST-PLAN.md`](UI-CSS-REST-PLAN.md) — U0–U5 ✅ (2026-11-08; Guards/Scan grün) · optional später: U2b Sichtcheck, margin-left/Print
