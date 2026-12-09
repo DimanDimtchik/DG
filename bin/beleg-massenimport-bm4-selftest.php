@@ -31,7 +31,10 @@ assertBm4(str_contains($src, 'dg-form-actions'), 'dg-form-actions vorhanden');
 assertBm4(str_contains($src, 'crm_voucher_table_import'), 'POST-Key Upload');
 assertBm4(str_contains($src, 'voucher_table_file'), 'Datei-Feld');
 assertBm4(str_contains($src, 'Belege aus Tabelle importieren'), 'Panel-Titel ohne Plan-Code');
-assertBm4(str_contains($src, 'Prüflisten folgen'), 'Platzhalter Prüflisten');
+assertBm4(
+    str_contains($src, 'Prüflisten folgen') || str_contains($src, 'belege-table-import-gaps'),
+    'Prüflisten-Hinweis oder Gaps-Partial'
+);
 assertBm4(!str_contains($src, 'crm_opos_csv_commit'), 'kein OPOS-Direkt-Commit im Partial');
 assertBm4(!str_contains($src, 'BM4'), 'kein Plan-Code BM4 in UI');
 assertBm4(!str_contains($src, 'BI8'), 'kein Plan-Code BI8 in UI');

@@ -6484,6 +6484,58 @@ switch ($path) {
             exit;
         }
 
+        // POST: Tabellen-Import Pflichtlücken korrigieren / überspringen
+        if (
+            $page === 'buchhaltung-belege'
+            && $_SERVER['REQUEST_METHOD'] === 'POST'
+            && isset($_POST['crm_voucher_table_import_gaps'])
+            && MenuRegistry::canAccess($user, 'buchhaltung-belege')
+        ) {
+            $gapsRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import-gaps';
+            if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
+                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                header('Location: ' . $gapsRedirect, true, 302);
+                exit;
+            }
+            $sessionKey = VoucherTableImportService::sessionKey();
+            $staging = VoucherTableImportStagingStore::load($sessionKey);
+            if ($staging === null) {
+                Flash::set('error', 'Keine offene Tabellen-Prüfung.');
+                header('Location: /app?page=buchhaltung-belege#dg-belege-table-import', true, 302);
+                exit;
+            }
+            try {
+                $result = VoucherTableImportService::applyGapActions(
+                    $staging,
+                    VoucherTableImportService::gapActionsFromPost($_POST),
+                    $sessionKey
+                );
+                if (!$result['ok']) {
+                    Flash::set('error', (string) ($result['error'] ?? 'Korrektur fehlgeschlagen.'));
+                } else {
+                    $left = count(VoucherTableImportService::gapReviewRows($result['staging']));
+                    Flash::set(
+                        'success',
+                        sprintf(
+                            'Pflichtfelder: %d gespeichert, %d übersprungen%s.',
+                            (int) ($result['saved'] ?? 0),
+                            (int) ($result['skipped'] ?? 0),
+                            $left > 0
+                                ? (', noch ' . $left . ' offen')
+                                : ''
+                        )
+                    );
+                    if ($left === 0) {
+                        $gapsRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import';
+                    }
+                }
+            } catch (Throwable $e) {
+                Flash::set('error', $e->getMessage());
+            }
+            header('Location: ' . $gapsRedirect, true, 302);
+            exit;
+        }
+
         // POST: Tabellen-Import-Staging verwerfen
         if (
             $page === 'buchhaltung-belege'

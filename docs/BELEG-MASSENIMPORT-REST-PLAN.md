@@ -48,7 +48,8 @@ Stand: **2026-12-09**
 | BM2 | [x] 2026-12-09 `VoucherTableImportStagingStore` + Selftest |
 | BM3 | [x] 2026-12-09 `VoucherTableImportService` → Staging (kein Entwurf) |
 | BM4 | [x] 2026-12-09 UI „Belege aus Tabelle“ + Staging-Summary |
-| BM5–BM14 | [ ] |
+| BM5 | [x] 2026-12-09 Pflichtlücken-Prüfliste + Selftest |
+| BM6–BM14 | [ ] |
 
 ---
 
@@ -353,6 +354,7 @@ BI8 = Parser/Aliasse (wiederverwenden); UX für Tabellen = **BM\*** — nicht pa
 | `src/Contact/ContactImportStagingStore.php` | Vorbild Storage-Staging |
 | `src/Contact/ContactImportSonstigesNumbers.php` | Vorbild Attention + Persist-Ready |
 | `views/partials/belege-table-import.php` | **BM4 ✅** Formular + Staging-Summary · Selftest `bin/beleg-massenimport-bm4-selftest.php` |
+| `views/partials/belege-table-import-gaps.php` | **BM5 ✅** Prüfliste Pflichtlücken · Service `gapReviewRows` / `applyGapActions` · Selftest `bin/beleg-massenimport-bm5-selftest.php` |
 | `views/partials/belege-opos-csv-import.php` | Alias → `belege-table-import` (E12) |
 | `views/partials/contact-import-sonstiges-*.php` | Vorbild Review-Partials |
 | `src/Menu/MenuRegistry.php` | gelbes Quadrat Kontakt — analog Belege |
@@ -361,5 +363,5 @@ BI8 = Parser/Aliasse (wiederverwenden); UX für Tabellen = **BM\*** — nicht pa
 
 ## Start für Agent / Qwen
 
-Zuerst **BM5** (Prüfliste Pflichtlücken), Prompt steht oben unter BM5.  
-**BM0–BM4 ✅.**
+Zuerst **BM6** (Prüfliste Belegnummer-Konflikt), Prompt steht oben unter BM6.  
+**BM0–BM5 ✅.**

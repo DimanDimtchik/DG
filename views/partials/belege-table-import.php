@@ -28,6 +28,8 @@ $duplicates = (int) ($summary['duplicates'] ?? 0);
 $contactHints = (int) ($summary['contact_hints'] ?? 0);
 $openChecks = $gaps + $duplicates + $contactHints;
 $filename = trim((string) ($staging['filename'] ?? ''));
+$gapReviewRows = $hasStaging ? VoucherTableImportService::gapReviewRows($staging) : [];
+$pflichtGapCount = count($gapReviewRows);
 ?>
 <section class="dg-panel" id="dg-belege-table-import">
   <h2>Belege aus Tabelle importieren</h2>
@@ -75,11 +77,13 @@ $filename = trim((string) ($staging['filename'] ?? ''));
         <?php if ($total > 0) : ?>
           (<?= (int) $total ?> insgesamt)
         <?php endif; ?>.
-        <?php if ($openChecks > 0) : ?>
+        <?php if ($openChecks > 0 || $pflichtGapCount > 0) : ?>
           Offene Prüfungen:
           <?php
             $parts = [];
-            if ($gaps > 0) {
+            if ($pflichtGapCount > 0) {
+                $parts[] = $pflichtGapCount . ' Pflichtlücke' . ($pflichtGapCount === 1 ? '' : 'n');
+            } elseif ($gaps > 0) {
                 $parts[] = $gaps . ' Lücke' . ($gaps === 1 ? '' : 'n');
             }
             if ($duplicates > 0) {
@@ -94,7 +98,17 @@ $filename = trim((string) ($staging['filename'] ?? ''));
           Keine offenen Pflichtprüfungen in der Kurzübersicht.
         <?php endif; ?>
       </p>
-      <p class="dg-muted">Prüflisten folgen — Speichern der Entwürfe erst danach.</p>
+      <?php
+        View::partial('partials/belege-table-import-gaps', [
+            'voucherTableImportGaps' => $gapReviewRows,
+            'canEdit' => $canEdit,
+        ]);
+      ?>
+      <?php if ($duplicates > 0 || $contactHints > 0) : ?>
+        <p class="dg-muted">Weitere Prüflisten (Nummernkonflikt, Kontakt) folgen.</p>
+      <?php elseif ($pflichtGapCount === 0) : ?>
+        <p class="dg-muted">Weitere Prüflisten folgen — Speichern der Entwürfe erst danach.</p>
+      <?php endif; ?>
       <form class="dg-form" method="post" action="/app?page=buchhaltung-belege">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="crm_voucher_table_import_discard" value="1">
