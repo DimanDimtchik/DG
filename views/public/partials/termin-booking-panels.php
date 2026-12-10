@@ -41,7 +41,13 @@
             <select id="tk-book-employee" class="tk-book__input">
               <option value="0">— Beliebiger verfügbarer Mitarbeiter —</option>
               <?php foreach ($bookingEmployees as $employee) : ?>
-                <option value="<?= (int) ($employee['id'] ?? 0) ?>"><?= View::escape((string) ($employee['label'] ?? '')) ?></option>
+                <?php
+                  $employeeLabel = trim((string) ($employee['name'] ?? ''));
+                  if ($employeeLabel === '') {
+                      $employeeLabel = trim((string) ($employee['label'] ?? ''));
+                  }
+                ?>
+                <option value="<?= (int) ($employee['id'] ?? 0) ?>"><?= View::escape($employeeLabel) ?></option>
               <?php endforeach; ?>
             </select>
           </label>
