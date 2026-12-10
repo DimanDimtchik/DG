@@ -2459,9 +2459,21 @@
       return;
     }
     if (selected.colId) {
-      inspector.innerHTML = '<p class="dg-field-hint">Spalte ausgewählt. Plus-Zeichen nutzen oder links einen Block wählen.</p>' +
+      var colPosHint = findColumnPosition(layout, selected.colId);
+      var colBlockCount = colPosHint && colPosHint.col.blocks ? colPosHint.col.blocks.length : 0;
+      var rowColCount = colPosHint && colPosHint.row.columns ? colPosHint.row.columns.length : 0;
+      var colHint = colBlockCount
+        ? 'Spalte ausgewählt (' + colBlockCount + ' Block' + (colBlockCount === 1 ? '' : 'e') + '). Plus nutzen oder links einen Block wählen.'
+        : 'Leere Spalte ausgewählt. Plus in der Mitte nutzen oder links einen Block wählen.';
+      var colRemoveLabel = rowColCount <= 1
+        ? 'Spalte entfernen (entfernt auch die Zeile)'
+        : 'Spalte entfernen';
+      inspector.innerHTML = '<p class="dg-field-hint">' + escapeHtml(colHint) + '</p>' +
         '<div class="dg-form-actions dg-website-inspector-actions">' +
-        '<button type="button" class="dg-button dg-button--danger" data-remove-row>Zeile entfernen</button>' +
+        '<button type="button" class="dg-button dg-button--danger" data-remove-col>' + escapeHtml(colRemoveLabel) + '</button>' +
+        (rowColCount > 1
+          ? '<button type="button" class="dg-button dg-button--ghost" data-remove-row>Ganze Zeile entfernen</button>'
+          : '') +
         '</div>';
       return;
     }
@@ -2726,6 +2738,7 @@
     var insertPatternBtn = event.target.closest('[data-insert-pattern]');
     var addRow = event.target.closest('[data-add-row]');
     var removeBlock = event.target.closest('[data-remove-block]');
+    var removeCol = event.target.closest('[data-remove-col]');
     var removeRow = event.target.closest('[data-remove-row]');
     var moveBlock = event.target.closest('[data-move-block]');
     var galleryAdd = event.target.closest('[data-gallery-add]');
@@ -2802,7 +2815,59 @@
       return;
     }
 
+    if (removeCol && selected.colId) {
+      var colPos = findColumnPosition(layout, selected.colId);
+      if (!colPos) return;
+      var colBlocks = colPos.col.blocks || [];
+      if (builderCfg.isOnlineBookingPage) {
+        var hasProtected = colBlocks.some(function (block) {
+          return block && block.type === 'online_booking';
+        });
+        if (hasProtected) {
+          window.alert('Diese Spalte enthält die Online-Terminbuchung und kann auf dieser Seite nicht entfernt werden.');
+          return;
+        }
+      }
+      if (colBlocks.length && !window.confirm('Spalte mit ' + colBlocks.length + ' Block' + (colBlocks.length === 1 ? '' : 'en') + ' wirklich entfernen?')) {
+        return;
+      }
+      if (colPos.row.columns.length <= 1) {
+        layout.rows = layout.rows.filter(function (r) {
+          return r.id !== colPos.row.id;
+        });
+        selected = { type: '', rowId: '', colId: '', blockId: '' };
+      } else {
+        colPos.row.columns.splice(colPos.colIndex, 1);
+        redistributeWidths(colPos.row.columns);
+        var nextCol = colPos.row.columns[Math.min(colPos.colIndex, colPos.row.columns.length - 1)];
+        selected = {
+          type: 'column',
+          rowId: colPos.row.id,
+          colId: nextCol ? nextCol.id : '',
+          blockId: '',
+        };
+      }
+      persist(layout);
+      render();
+      return;
+    }
+
     if (removeRow && selected.rowId) {
+      var rowToRemove = null;
+      layout.rows.forEach(function (row) {
+        if (row.id === selected.rowId) rowToRemove = row;
+      });
+      if (builderCfg.isOnlineBookingPage && rowToRemove) {
+        var rowHasProtected = (rowToRemove.columns || []).some(function (col) {
+          return (col.blocks || []).some(function (block) {
+            return block && block.type === 'online_booking';
+          });
+        });
+        if (rowHasProtected) {
+          window.alert('Diese Zeile enthält die Online-Terminbuchung und kann auf dieser Seite nicht entfernt werden.');
+          return;
+        }
+      }
       layout.rows = layout.rows.filter(function (row) {
         return row.id !== selected.rowId;
       });
