@@ -12844,7 +12844,7 @@ switch ($path) {
                 $formError = null;
             } elseif ($action === 'edit' && $bookingId > 0) {
                 if (!$canEdit) {
-                    header('Location: /app?page=terminkalender&id=' . $bookingId, true, 302);
+                    header('Location: /app?page=terminkalender&action=view&id=' . $bookingId, true, 302);
                     exit;
                 }
                 $booking = BookingRepository::findById($bookingId);
@@ -12857,6 +12857,16 @@ switch ($path) {
                 $currentPage = 'terminkalender';
                 $form = BookingRepository::toForm($booking);
                 $formError = null;
+            } elseif ($action === 'view' && $bookingId > 0) {
+                // Explizite Ansicht (Zurück zum Termin) nie auf Bearbeiten umleiten.
+                $booking = BookingRepository::findById($bookingId);
+                if (!$booking) {
+                    header('Location: /app?page=terminkalender', true, 302);
+                    exit;
+                }
+                $contentTemplate = 'modules/terminkalender-detail';
+                $title = $booking->customerName;
+                $currentPage = 'terminkalender';
             } elseif ($bookingId > 0) {
                 if ($canEdit) {
                     header('Location: /app?page=terminkalender&action=edit&id=' . $bookingId, true, 302);
