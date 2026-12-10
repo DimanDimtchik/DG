@@ -1,6 +1,6 @@
 # Server / Domains / Verwendung
 
-> Stand: **2026-11-01** (Rollen korrigiert)  
+> Stand: **2026-12-04** (Shop-/Kasse-GEX-Cutover; Rollen unverändert)  
 > Druck-PDF: [`Server-Domains-Ueberblick.pdf`](Server-Domains-Ueberblick.pdf) · HTML: [`Server-Domains-Ueberblick.html`](Server-Domains-Ueberblick.html) · CSV: [`server-domain-databases.csv`](server-domain-databases.csv)
 
 **Accounts:** Ganz Soft / ganz-om → All-Inkl **`w0217246`** · IQ Strom → All-Inkl **`w01f1176`**  
@@ -33,8 +33,8 @@ Instanzen: **gleicher Code** · **eigene DB** · **eigene Instanz-Dateien** (`co
 | **kontur-cosmetics.de** | **GEX45** (Cutover 2026-12-05) · All-Inkl Quelle `w0217246`/`d047f810` noch Rollback | **`dg_kontur_cosmetics_de`** (Alt: `d047f810`) | CRM Kunde | Kundeninstanz · Shared Core `instances/kontur-cosmetics.de` · Apex A+LE ✅ |
 | **office.iqstrom.com** | w01f1176 | office.iqstrom.com | CRM Kunde **IQ Strom** | Neu: komplette Einrichtung + Test mit **echten Daten** ab 2026-11-01 |
 | **cloud.ganz-om.de** | **GEX45** (Cutover 2026-12-04) · All-Inkl Quelle `w0217246`/`d046bc58` noch Wartung | `nextcloud_om` auf GEX | Nextcloud **34.0.5** | Datei-Cloud · Data `/mnt/data/nextcloud/…` |
-| **shop.ganz-soft.de** | w0217246 | d0472653 | Shop | SaaS-Shop (`shop/`), nicht im CRM-Sync |
-| **kasse.ganz-soft.de** | w0217246 | d0472650 | Kasse | Kassensystem |
+| **shop.ganz-soft.de** | w0217246 → **GEX45** (Cutover 2026-12-04) | All-Inkl alt `d0472653` · GEX `shop_ganz_soft` | Shop | SaaS-Shop (`shop/` → `/var/www/shop.ganz-soft.de`), nicht im CRM-Sync · LE bis 2027-03-04 · Wartung an · Stripe nicht live · Cutover: [`SHOP-GEX-CUTOVER.md`](SHOP-GEX-CUTOVER.md) |
+| **kasse.ganz-soft.de** | w0217246 → **GEX45** (Cutover 2026-12-04) | All-Inkl alt `d0472650` · GEX `kasse_ganz_soft` | Kasse (WordPress Laden-Kasse) | A→GEX · LE bis 2027-03-04 · öffentlich 503 Wartung · DB importiert · WP-Dateien/Plugin fehlen auf Quelle · Cutover: [`KASSE-GEX-CUTOVER.md`](KASSE-GEX-CUTOVER.md) |
 | **license-server.ganz-soft.de** | **GEX45** (Alt: w0217246) | **`license_ganz_soft`** (Alt: `d048ba6c`) | Lizenzserver | LicenseGuard + KDV · Cutover [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md) ✅ 2026-12-04 |
 | **wg.ganz-soft.de** | w0217246 | — | WG-Tool | Experiment |
 | **`{id}.ganz-soft.de`** | **GEX45** (Soll DS5) | eigene Instanz-DB | CRM Auto-Subdomain | Kunde ohne eigene Domain · Spec [`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md) · Wildcard-A → GEX · LE pro Host · **kein** Live ohne Freigabe |

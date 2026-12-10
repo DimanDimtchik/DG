@@ -31,7 +31,9 @@ Staffelung = weniger Blast-Radius. **Ein** Host pro Freigabe-Fenster, wenn unsic
 **Kein CRM-Host:** `www.<domain>` — All-Inkl/KAS legt oft automatisch `www` als **CNAME → `w0….kasserver.com`** an (Account-Host). Das ist **kein** Produkt-/CRM-Ziel, kein eigener Docroot, kein Cutover, kein LE, kein `home_url`. Gleiches für `www.ganz-om.de` / `www.kontur-cosmetics.de` / `www.ganz-soft.de`. nginx-`server_name` mit `www.` = Vorlage-Restmüll, keine echte Instanz. Ausnahme nur wenn **bewusst** eingerichtet (z. B. IQ `www.office.iqstrom.com`).
 
 **Außerhalb CRM-Cutover-Fenster (eigene Entscheidung):** `shop.ganz-soft.de`, `cloud.ganz-om.de`, `kasse.*`, Nextcloud.  
-**Erledigt (eigenes Fenster):** `license-server.ganz-soft.de` → GEX ✅ 2026-12-04 — [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md).
+**Erledigt (eigenes Fenster):** `license-server.ganz-soft.de` → GEX ✅ 2026-12-04 — [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md).  
+**Shop 2026-12-04:** `shop.ganz-soft.de` Basis auf GEX (DB+LE+Wartung) — [`SHOP-GEX-CUTOVER.md`](SHOP-GEX-CUTOVER.md).  
+**Kasse 2026-12-04:** `kasse.ganz-soft.de` Basis auf GEX (DB+LE+503) — [`KASSE-GEX-CUTOVER.md`](KASSE-GEX-CUTOVER.md); WP-Dateien-Restore separat.
 
 **Bereits GEX (stehen lassen):** `llm.ganz-soft.de`, `crm-gex.ganz-soft.de` — nicht löschen; Apex/`*`-CNAME All-Inkl nur für nicht umgezogene Namen.
 
