@@ -8390,6 +8390,12 @@ switch ($path) {
                 $catalogFilter = 'all';
             }
             $calendarArticles = CalendarArticleRepository::all(false, $catalogFilter === 'all' ? null : $catalogFilter);
+            $catalogSort = CalendarArticleCatalogSorter::normalizeColumn(
+                isset($_GET['sort']) ? (string) $_GET['sort'] : ''
+            );
+            $catalogSortDir = CalendarArticleCatalogSorter::normalizeDir(
+                isset($_GET['dir']) ? (string) $_GET['dir'] : 'asc'
+            );
             $articlePropertyGroups = ArticlePropertyRepository::listGroups();
             foreach ($articlePropertyGroups as &$propertyGroup) {
                 $propertyGroup['property_count'] = count(ArticlePropertyRepository::listProperties((int) ($propertyGroup['id'] ?? 0), false));
@@ -8425,6 +8431,18 @@ switch ($path) {
                 $articleRow['has_purchase_source'] = $preferred !== null;
             }
             unset($articleRow);
+            if ($catalogSort !== '') {
+                $areaNamesForSort = [];
+                foreach ($calendarAreas as $areaRow) {
+                    $areaNamesForSort[(int) ($areaRow['id'] ?? 0)] = (string) ($areaRow['name'] ?? '');
+                }
+                $calendarArticles = CalendarArticleCatalogSorter::sort(
+                    $calendarArticles,
+                    $catalogSort,
+                    $catalogSortDir,
+                    $areaNamesForSort
+                );
+            }
             $supplierContactOptions = ArticlePurchaseSourceRepository::supplierContactOptions();
             $purchaseListOpen = $catalogView === 'purchase' ? PurchaseListService::listOpen() : [];
             $purchaseListOrdered = $catalogView === 'ordered' ? PurchaseListService::listOrdered() : [];
@@ -13649,6 +13667,8 @@ switch ($path) {
         $recipeCostRates = $recipeCostRates ?? null;
         $recipeCostRatesForm = $recipeCostRatesForm ?? null;
         $catalogFilter = $catalogFilter ?? 'all';
+        $catalogSort = $catalogSort ?? '';
+        $catalogSortDir = $catalogSortDir ?? 'asc';
         $catalogView = $catalogView ?? 'catalog';
         $purchaseListOpen = $purchaseListOpen ?? [];
         $purchaseListOrdered = $purchaseListOrdered ?? [];
@@ -13938,6 +13958,8 @@ switch ($path) {
             'calendarEmbedConfig',
             'calendarArticles',
             'catalogFilter',
+            'catalogSort',
+            'catalogSortDir',
             'catalogView',
             'purchaseListOpen',
             'purchaseListOrdered',

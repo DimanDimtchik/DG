@@ -980,6 +980,39 @@ code {
   padding: var(--dg-space-5) var(--dg-space-3) !important;
 }
 
+.dg-table__sort {
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font: inherit;
+  font-weight: inherit;
+}
+
+.dg-table__sort:hover {
+  text-decoration: underline;
+}
+
+.dg-table__sort.is-active {
+  color: var(--dg-primary, #336);
+}
+
+th[aria-sort="ascending"] > .dg-table__sort::after,
+th[aria-sort="descending"] > .dg-table__sort::after {
+  font-size: 0.7em;
+  line-height: 1;
+  color: var(--dg-text-secondary, #666);
+}
+
+th[aria-sort="ascending"] > .dg-table__sort::after {
+  content: "▲";
+}
+
+th[aria-sort="descending"] > .dg-table__sort::after {
+  content: "▼";
+}
+
 .dg-table__actions {
   white-space: nowrap;
   vertical-align: middle;

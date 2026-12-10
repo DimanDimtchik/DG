@@ -233,6 +233,7 @@ spl_autoload_register(static function (string $class): void {
         'CalendarArticleImporter' => '/src/Calendar/CalendarArticleImporter.php',
         'CalendarArticleImportReader' => '/src/Calendar/CalendarArticleImportReader.php',
         'CalendarArticleCatalog' => '/src/Calendar/CalendarArticleCatalog.php',
+        'CalendarArticleCatalogSorter' => '/src/Calendar/CalendarArticleCatalogSorter.php',
         'CalendarColorPresets' => '/src/Calendar/CalendarColorPresets.php',
         'CalendarAppearanceSettings' => '/src/Calendar/CalendarAppearanceSettings.php',
         'CalendarFrontendTheme' => '/src/Calendar/CalendarFrontendTheme.php',
