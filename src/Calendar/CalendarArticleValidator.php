@@ -21,12 +21,14 @@ final class CalendarArticleValidator
     }
 
     /**
-     * Methode units.
-     * @return array<string, mixed>
+     * Aktive Einheiten für Selects (Einstellungen → Lager → Einheiten).
+     *
+     * @param string|null $includeLabel optional aktueller Wert (auch wenn abgewählt)
+     * @return list<string>
      */
-    public static function units(): array
+    public static function units(?string $includeLabel = null): array
     {
-        return ['Einheit', 'Stück', 'Stunde'];
+        return UnitCatalogRepository::labelsForSelect($includeLabel);
     }
 
     /**
@@ -97,20 +99,31 @@ final class CalendarArticleValidator
     /**
      * Führt aus: validate unit.
      * @param string $value
+     * @param string|null $currentUnit bestehender Wert (Legacy/Import bleibt editierbar)
      * @return string
      * @throws InvalidArgumentException
      */
-    public static function validateUnit(string $value): string
+    public static function validateUnit(string $value, ?string $currentUnit = null): string
     {
         $value = trim($value);
         if ($value === '') {
             return 'Stück';
         }
-        if (!in_array($value, self::units(), true)) {
-            throw new InvalidArgumentException('Ungültige Einheit.');
+        $value = UnitCatalogRepository::normalizeLabel($value);
+        if (UnitCatalogRepository::isKnownLabel($value)) {
+            return $value;
+        }
+        $currentUnit = $currentUnit !== null ? trim($currentUnit) : null;
+        if ($currentUnit !== null && $currentUnit !== '' && $value === $currentUnit) {
+            return $value;
+        }
+        if (in_array($value, self::units($currentUnit), true)) {
+            return $value;
         }
 
-        return $value;
+        throw new InvalidArgumentException(
+            'Ungültige Einheit. Bitte unter Einstellungen → Einheiten aktivieren oder anlegen.'
+        );
     }
 
     /**
@@ -205,18 +218,48 @@ final class CalendarArticleValidator
             'St?ck' => 'Stück',
             'Stck' => 'Stück',
             'Stueck' => 'Stück',
-            'Pauschal' => 'Pauschal',
-            'Gesamt' => 'Gesamt',
+            'Stk' => 'Stück',
+            'stk' => 'Stück',
+            'Pauschal' => 'Pauschale',
+            'Gesamt' => 'Pauschale',
+            'Std' => 'Stunde',
+            'std' => 'Stunde',
+            'h' => 'Stunde',
+            'min' => 'Minute',
+            'Min' => 'Minute',
+            'kg' => 'Kilogramm',
+            'KG' => 'Kilogramm',
+            't' => 'Tonne',
+            'T' => 'Tonne',
+            'm' => 'Meter',
+            'm2' => 'Quadratmeter',
+            'qm' => 'Quadratmeter',
+            'm²' => 'Quadratmeter',
+            'm3' => 'Kubikmeter',
+            'm³' => 'Kubikmeter',
+            'l' => 'Liter',
+            'L' => 'Liter',
+            'ml' => 'Milliliter',
+            'ML' => 'Milliliter',
         ];
-        $value = strtr($value, $replacements);
+        if (isset($replacements[$value])) {
+            $value = $replacements[$value];
+        } else {
+            $value = strtr($value, [
+                'Stόck' => 'Stück',
+                'St?ck' => 'Stück',
+            ]);
+        }
         if (preg_match('/^st.ck$/iu', $value)) {
             $value = 'Stück';
         }
 
-        if (function_exists('mb_strlen') && mb_strlen($value) > 64) {
-            $value = mb_substr($value, 0, 64);
-        } elseif (strlen($value) > 64) {
-            $value = substr($value, 0, 64);
+        $value = UnitCatalogRepository::normalizeLabel($value);
+        if ($value !== '' && UnitCatalogRepository::tableReady()) {
+            $known = UnitCatalogRepository::findByLabel($value);
+            if ($known !== null) {
+                return (string) $known['label'];
+            }
         }
 
         return $value;

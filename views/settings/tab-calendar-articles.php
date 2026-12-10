@@ -593,6 +593,7 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
             <option value="<?= View::escape($unit) ?>"<?= $unit === 'Stück' ? ' selected' : '' ?>><?= View::escape($unit) ?></option>
           <?php endforeach; ?>
         </select>
+        <small class="dg-field-hint">Liste unter <a href="<?= View::escape(SettingsRegistry::tabUrl('einheiten')) ?>">Einstellungen → Einheiten</a>.</small>
       </label>
       <label class="dg-field">
         <span>Steuer *</span>

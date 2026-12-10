@@ -246,6 +246,14 @@ final class SettingsRegistry
                         'template' => 'lager-struktur',
                         'kichel_aliases' => ['lagerort', 'halle', 'regal', 'stellplatz', 'lagerplätze', 'lagerplaetze'],
                     ],
+                    'einheiten' => [
+                        'label' => 'Einheiten',
+                        'lead' => 'Mengeneinheiten für Artikel, Leistungen und Lager — Standard anhaken oder eigene anlegen.',
+                        'template' => 'einheiten',
+                        'kichel_aliases' => [
+                            'einheit', 'mengeneinheit', 'stück', 'stueck', 'kilogramm', 'pauschale', 'manntag',
+                        ],
+                    ],
                 ],
             ],
             'buchhaltung' => [
@@ -457,7 +465,7 @@ final class SettingsRegistry
             if (isset($_POST['backup_action'])) {
                 return 'backup';
             }
-if (isset($_POST['stock_location_save']) || isset($_POST['stock_location_delete'])) {
+            if (isset($_POST['stock_location_save']) || isset($_POST['stock_location_delete'])) {
                 return 'lager-struktur';
             }
             if (isset($_POST['stock_hall_save']) || isset($_POST['stock_hall_delete'])) {
@@ -471,6 +479,13 @@ if (isset($_POST['stock_location_save']) || isset($_POST['stock_location_delete'
             }
             if (isset($_POST['amazon_business_save']) || isset($_POST['amazon_business_test'])) {
                 return 'lager-struktur';
+            }
+            if (
+                isset($_POST['units_save_active'])
+                || isset($_POST['units_create'])
+                || isset($_POST['units_delete'])
+            ) {
+                return 'einheiten';
             }
             if (isset($_POST['legal_products_save'])) {
                 return 'agb';

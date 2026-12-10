@@ -2683,6 +2683,44 @@ switch ($path) {
             exit;
         }
 
+        // POST: Einstellungen Einheiten (Lager)
+        if (
+            $page === 'einstellungen'
+            && $_SERVER['REQUEST_METHOD'] === 'POST'
+            && RoleResolver::isAdmin($user)
+            && (
+                isset($_POST['units_save_active'])
+                || isset($_POST['units_create'])
+                || isset($_POST['units_delete'])
+            )
+        ) {
+            $redirect = SettingsRegistry::tabUrl('einheiten');
+            if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                Flash::set('error', 'Ungültiges Formular (CSRF).');
+            } else {
+                try {
+                    if (isset($_POST['units_save_active'])) {
+                        $active = is_array($_POST['units_active'] ?? null) ? $_POST['units_active'] : [];
+                        UnitCatalogRepository::saveActiveFlags($active);
+                        Flash::set('success', 'Einheiten-Auswahl gespeichert.');
+                    } elseif (isset($_POST['units_create'])) {
+                        UnitCatalogRepository::createCustom(
+                            (string) ($_POST['unit_label'] ?? ''),
+                            !empty($_POST['unit_active'])
+                        );
+                        Flash::set('success', 'Eigene Einheit angelegt.');
+                    } elseif (isset($_POST['units_delete'])) {
+                        UnitCatalogRepository::deleteCustom((int) ($_POST['unit_id'] ?? 0));
+                        Flash::set('success', 'Eigene Einheit gelöscht.');
+                    }
+                } catch (Throwable $e) {
+                    Flash::set('error', $e->getMessage());
+                }
+            }
+            header('Location: ' . $redirect, true, 302);
+            exit;
+        }
+
         // POST: Rezeptur speichern/löschen (R1/R3)
         if (
             $page === 'rezeptur-form'
@@ -6533,6 +6571,59 @@ switch ($path) {
                 Flash::set('error', $e->getMessage());
             }
             header('Location: ' . $gapsRedirect, true, 302);
+            exit;
+        }
+
+        // POST: Tabellen-Import Belegnummer-Konflikte entscheiden
+        if (
+            $page === 'buchhaltung-belege'
+            && $_SERVER['REQUEST_METHOD'] === 'POST'
+            && isset($_POST['crm_voucher_table_import_conflicts'])
+            && MenuRegistry::canAccess($user, 'buchhaltung-belege')
+        ) {
+            $conflictRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import-conflicts';
+            if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
+                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                header('Location: ' . $conflictRedirect, true, 302);
+                exit;
+            }
+            $sessionKey = VoucherTableImportService::sessionKey();
+            $staging = VoucherTableImportStagingStore::load($sessionKey);
+            if ($staging === null) {
+                Flash::set('error', 'Keine offene Tabellen-Prüfung.');
+                header('Location: /app?page=buchhaltung-belege#dg-belege-table-import', true, 302);
+                exit;
+            }
+            try {
+                $result = VoucherTableImportService::applyNumberConflictActions(
+                    $staging,
+                    VoucherTableImportService::numberConflictActionsFromPost($_POST),
+                    $sessionKey
+                );
+                if (!$result['ok']) {
+                    Flash::set('error', (string) ($result['error'] ?? 'Nummernentscheidung fehlgeschlagen.'));
+                } else {
+                    $left = count(VoucherTableImportService::numberConflictReviewRows($result['staging']));
+                    Flash::set(
+                        'success',
+                        sprintf(
+                            'Nummernkonflikte: %d geändert, %d freigegeben, %d übersprungen%s.',
+                            (int) ($result['remapped'] ?? 0),
+                            (int) ($result['forced'] ?? 0),
+                            (int) ($result['skipped'] ?? 0),
+                            $left > 0
+                                ? (', noch ' . $left . ' offen')
+                                : ''
+                        )
+                    );
+                    if ($left === 0) {
+                        $conflictRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import';
+                    }
+                }
+            } catch (Throwable $e) {
+                Flash::set('error', $e->getMessage());
+            }
+            header('Location: ' . $conflictRedirect, true, 302);
             exit;
         }
 
@@ -13157,6 +13248,11 @@ switch ($path) {
         $stockShelves = $stockShelves ?? StockStructureRepository::allShelves();
         $stockLocationOptions = $stockLocationOptions ?? StockStructureRepository::locationOptions();
         $stockPlaces = $stockPlaces ?? [];
+        $catalogUnits = $catalogUnits ?? (
+            (($settingsSelection['template'] ?? '') === 'einheiten')
+                ? UnitCatalogRepository::all()
+                : []
+        );
         $calendarTeamTab = $calendarTeamTab ?? 'bereiche';
         $calendarAreas = $calendarAreas ?? [];
         $calendarEmployees = $calendarEmployees ?? [];

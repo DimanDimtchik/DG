@@ -116,6 +116,8 @@
           <?php View::render('settings/tab-linkedin-recruiting', compact('linkedinRecruitingForm', 'dbConnected')); ?>
         <?php elseif ($settingsSelection['template'] === 'lager-struktur') : ?>
           <?php View::render('settings/tab-lager-struktur', compact('dbConnected', 'lagerStrukturTab', 'stockLocations', 'stockHalls', 'stockShelves', 'stockLocationOptions')); ?>
+        <?php elseif ($settingsSelection['template'] === 'einheiten') : ?>
+          <?php View::render('settings/tab-einheiten', compact('dbConnected', 'catalogUnits')); ?>
         <?php elseif ($settingsSelection['template'] === 'legal-products') : ?>
           <?php View::render('settings/tab-legal-products', compact('legalProductsConfig', 'dbConnected')); ?>
         <?php else : ?>
