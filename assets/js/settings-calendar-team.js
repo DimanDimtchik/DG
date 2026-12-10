@@ -372,7 +372,10 @@ document.addEventListener('DOMContentLoaded', () => {
           timeSelectHtml('schedule-end', '') +
           '<button type="button" class="dg-button dg-button--small dg-cal-remove-window" title="Fenster entfernen">&times;</button>';
         windows.appendChild(row);
-        bindRemoveWindow(row);
+        const removeBtn = row.querySelector('.dg-cal-remove-window');
+        if (removeBtn) {
+          bindRemoveWindow(removeBtn);
+        }
       };
     });
 
@@ -402,9 +405,21 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function bindRemoveWindow(button) {
-    button.onclick = () => {
+    if (!button || button.dataset.removeBound === '1') {
+      return;
+    }
+    button.dataset.removeBound = '1';
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
       const row = button.closest('.dg-cal-schedule-window');
+      if (!row) {
+        return;
+      }
       const windows = row.parentElement;
+      if (!windows) {
+        return;
+      }
       if (windows.querySelectorAll('.dg-cal-schedule-window').length <= 1) {
         row.querySelectorAll('select').forEach((select) => {
           select.value = '';
@@ -412,7 +427,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         row.remove();
       }
-    };
+    });
   }
 
   const absenceForm = document.getElementById('dg-calendar-absence-form');
