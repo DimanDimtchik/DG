@@ -59,8 +59,21 @@ final class ComplaintRepository
     /**
      * @return array{items: list<array<string, mixed>>, total: int, page: int, per_page: int, total_pages: int, per_page_key: string}
      */
-    public static function paginate(int $page = 1, string $perPageKey = ListPagination::DEFAULT, int $hardCap = 5000): array
-    {
+    /** @var array<string, string> */
+    public const LIST_SORT_COLUMNS = [
+        'number' => 'complaint_number',
+        'subject' => 'subject',
+        'status' => 'status',
+        'fault' => 'fault',
+    ];
+
+    public static function paginate(
+        int $page = 1,
+        string $perPageKey = ListPagination::DEFAULT,
+        int $hardCap = 5000,
+        string $sort = '',
+        string $dir = 'asc'
+    ): array {
         self::ensureReady();
         $perPageKey = ListPagination::parsePerPageKey($perPageKey);
         if (!Database::isConfigured()) {
@@ -68,7 +81,13 @@ final class ComplaintRepository
         }
         $total = min((int) Database::pdo()->query('SELECT COUNT(*) FROM dg_complaints')->fetchColumn(), max(1, $hardCap));
         $meta = ListPagination::sliceMeta($total, $page, $perPageKey);
-        $sql = 'SELECT * FROM dg_complaints ORDER BY id DESC';
+        $order = TableSort::sqlOrderClause(
+            $sort,
+            $dir,
+            self::LIST_SORT_COLUMNS,
+            'ORDER BY id DESC'
+        );
+        $sql = 'SELECT * FROM dg_complaints ' . $order;
         if ($meta['show_all'] || $total === 0) {
             $stmt = Database::pdo()->query($sql . ' LIMIT ' . max(1, $hardCap));
             $rows = $stmt ? ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: []) : [];

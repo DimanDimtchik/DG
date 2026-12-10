@@ -67,11 +67,21 @@ final class WriterDocumentRepository
      *
      * @return array{items: list<array<string, mixed>>, total: int, page: int, per_page: int, total_pages: int, per_page_key: string}
      */
+    /** @var array<string, string> */
+    public const LIST_SORT_COLUMNS = [
+        'title' => 'd.title',
+        'status' => 'd.status',
+        'version' => 'd.version',
+        'updated' => 'd.updated_at',
+    ];
+
     public static function paginate(
         int $page = 1,
         string $perPageKey = ListPagination::DEFAULT,
         ?string $status = null,
-        ?int $contactId = null
+        ?int $contactId = null,
+        string $sort = '',
+        string $dir = 'asc'
     ): array {
         self::ensureReady();
         $perPageKey = ListPagination::parsePerPageKey($perPageKey);
@@ -84,13 +94,19 @@ final class WriterDocumentRepository
         $meta = ListPagination::sliceMeta($total, $page, $perPageKey);
 
         [$whereSql, $params] = self::listWhere($status, $contactId);
+        $order = TableSort::sqlOrderClause(
+            $sort,
+            $dir,
+            self::LIST_SORT_COLUMNS,
+            'ORDER BY d.updated_at DESC, d.id DESC'
+        );
         $sql = 'SELECT d.id, d.status, d.version, d.title, d.subject, d.contact_id, d.voucher_id,
                        d.created_by, d.updated_by, d.finalized_at, d.created_at, d.updated_at,
                        u.username AS updated_by_username, u.display_name AS updated_by_display_name
                 FROM dg_writer_documents d
                 LEFT JOIN dg_users u ON u.id = d.updated_by'
             . $whereSql
-            . ' ORDER BY d.updated_at DESC, d.id DESC';
+            . ' ' . $order;
 
         if ($meta['show_all'] || $total === 0) {
             $stmt = Database::pdo()->prepare($sql);

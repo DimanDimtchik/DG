@@ -20,6 +20,18 @@ if ($recipePaged !== null && isset($recipePaged['items'])) {
     $recipePerPageKey = ListPagination::DEFAULT;
 }
 $statusLabels = RecipeRepository::statusOptions();
+$recipeSort = TableSort::normalizeColumn($recipeSort ?? '', array_keys(RecipeRepository::LIST_SORT_COLUMNS));
+$recipeSortDir = TableSort::normalizeDir($recipeSortDir ?? 'asc');
+$recipeTableSort = new TableSort(
+    array_keys(RecipeRepository::LIST_SORT_COLUMNS),
+    '/app?page=rezeptur',
+    $recipeSort,
+    $recipeSortDir,
+    array_filter([
+        'per_page' => $recipePerPageKey !== ListPagination::DEFAULT ? $recipePerPageKey : null,
+    ], static fn ($v) => $v !== null && $v !== '')
+);
+$recipeExtra = $recipeTableSort->queryParams();
 ?>
 <div class="dg-wrap">
   <?php View::render('partials/flash', compact('flash')); ?>
@@ -50,20 +62,30 @@ $statusLabels = RecipeRepository::statusOptions();
         'total' => $recipeTotal,
         'perPageKey' => $recipePerPageKey,
         'listPage' => 'rezeptur',
-        'extraQuery' => [],
+        'extraQuery' => $recipeExtra,
     ]);
   ?>
   <div class="dg-table-wrap">
     <table class="dg-table">
       <thead>
         <tr>
-          <th>Titel</th>
-          <th>Status</th>
-          <th>Zielmenge</th>
-          <th>Zeit (Min.)</th>
+          <?php foreach (['title' => 'Titel', 'status' => 'Status', 'qty' => 'Zielmenge', 'time' => 'Zeit (Min.)'] as $rk => $rl) :
+              $aria = $recipeTableSort->ariaSort($rk);
+          ?>
+          <th<?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
+            <a class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
+               href="<?= View::escape($recipeTableSort->columnUrl($rk, ['paged' => null])) ?>"
+               title="Sortierung umschalten"><?= View::escape($rl) ?></a>
+          </th>
+          <?php endforeach; ?>
           <th>Stückliste</th>
           <th>Routing</th>
-          <th>Version</th>
+          <?php $ariaVer = $recipeTableSort->ariaSort('version'); ?>
+          <th<?= $ariaVer !== null ? ' aria-sort="' . View::escape($ariaVer) . '"' : '' ?>>
+            <a class="dg-table__sort<?= $ariaVer !== null ? ' is-active' : '' ?>"
+               href="<?= View::escape($recipeTableSort->columnUrl('version', ['paged' => null])) ?>"
+               title="Sortierung umschalten">Version</a>
+          </th>
           <th></th>
         </tr>
       </thead>
@@ -108,7 +130,7 @@ $statusLabels = RecipeRepository::statusOptions();
         'totalPages' => $recipeTotalPages,
         'perPageKey' => $recipePerPageKey,
         'listPage' => 'rezeptur',
-        'extraQuery' => [],
+        'extraQuery' => $recipeExtra,
     ]);
   ?>
 </div>

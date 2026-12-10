@@ -77,8 +77,20 @@ final class MediaRepository
      *
      * @return array{items: list<array<string, mixed>>, total: int, page: int, per_page: int, total_pages: int, per_page_key: string}
      */
-    public static function paginateWithUsage(int $page = 1, string $perPageKey = ListPagination::DEFAULT): array
-    {
+    /** @var array<string, string> */
+    public const LIST_SORT_COLUMNS = [
+        'name' => 'm.original_name',
+        'size' => 'm.size_bytes',
+        'format' => 'm.extension',
+        'uploaded' => 'm.uploaded_at',
+    ];
+
+    public static function paginateWithUsage(
+        int $page = 1,
+        string $perPageKey = ListPagination::DEFAULT,
+        string $sort = '',
+        string $dir = 'asc'
+    ): array {
         self::ensureTables();
         $perPageKey = ListPagination::parsePerPageKey($perPageKey);
         $pdo = Database::pdo();
@@ -87,13 +99,19 @@ final class MediaRepository
         )->fetchColumn();
         $meta = ListPagination::sliceMeta($total, $page, $perPageKey);
 
+        $order = TableSort::sqlOrderClause(
+            $sort,
+            $dir,
+            self::LIST_SORT_COLUMNS,
+            'ORDER BY m.uploaded_at DESC'
+        );
         $sql = 'SELECT m.*,
                 (SELECT COUNT(*) FROM dg_media_usage u WHERE u.media_id = m.media_id AND u.used_until IS NULL) AS active_usage_count,
                 (SELECT MIN(u.used_from) FROM dg_media_usage u WHERE u.media_id = m.media_id) AS usage_from,
                 (SELECT MAX(COALESCE(u.used_until, u.last_seen_at)) FROM dg_media_usage u WHERE u.media_id = m.media_id) AS usage_until
              FROM dg_media m
              WHERE m.status = \'active\'
-             ORDER BY m.uploaded_at DESC';
+             ' . $order;
 
         if ($meta['show_all'] || $total === 0) {
             $rows = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC) ?: [];

@@ -3,41 +3,66 @@
  * @var list<array<string, mixed>> $jobPostings
  * @var bool $dbConnected
  * @var array{type: string, message: string}|null $flash
+ * @var string $jobSort
+ * @var string $jobSortDir
  */
 $jobPostings = is_array($jobPostings ?? null) ? $jobPostings : [];
+$jobSort = TableSort::normalizeColumn($jobSort ?? '', ['title', 'location', 'type', 'status', 'applications']);
+$jobSortDir = TableSort::normalizeDir($jobSortDir ?? 'asc');
+$jobTableSort = new TableSort(
+    ['title', 'location', 'type', 'status', 'applications'],
+    '/app?page=hr-stellen',
+    $jobSort,
+    $jobSortDir
+);
 $statusLabels = JobPostingRepository::statusOptions();
 $typeLabels = JobPostingRepository::employmentTypeOptions();
 $publishStatusLabels = JobPostingRepository::publishStatusOptions();
-?>
-<div class="dg-wrap">
-  <?php View::render('partials/flash', compact('flash')); ?>
 
-  <header class="dg-page-header dg-page-header--toolbar">
-    <div>
-      <h1 class="dg-page-title">Stellen</h1>
-      <p class="dg-lead">Offene Stellen für die Bewerbungsseite verwalten.</p>
-    </div>
-    <div class="dg-page-header__actions">
-      <a class="dg-button dg-button--primary" href="/app?page=hr-stelle-form&amp;action=new">Neue Stelle</a>
-      <a class="dg-button" href="/app?page=hr-bewerber">Zu Bewerber</a>
-      <a class="dg-button" href="<?= View::escape(JobPostingRepository::publicUrl()) ?>" target="_blank" rel="noopener">Öffentliche Seite</a>
-    </div>
-  </header>
-
-  <?php if (!$dbConnected) : ?>
-    <div class="dg-flash dg-flash--warning">Datenbank nicht verbunden.</div>
-  <?php else : ?>
+CrmAppScreen::make(
+    'hr-stellen',
+    'Stellen',
+    'Offene Stellen für die Bewerbungsseite verwalten.',
+    [
+        CrmAppSection::make('dg-hr-stellen-list', 'Stellen', static function () use (
+            $jobPostings,
+            $jobTableSort,
+            $statusLabels,
+            $typeLabels,
+            $publishStatusLabels,
+            $dbConnected
+        ): void {
+            if (!$dbConnected) {
+                echo '<div class="dg-flash dg-flash--warning">Datenbank nicht verbunden.</div>';
+                return;
+            }
+            $headers = [
+                'title' => 'Titel',
+                'location' => 'Ort',
+                'type' => 'Art',
+                'status' => 'Status',
+            ];
+            ?>
     <div class="dg-table-wrap">
       <table class="dg-table">
         <thead>
           <tr>
-            <th>Titel</th>
-            <th>Ort</th>
-            <th>Art</th>
-            <th>Status</th>
+            <?php foreach ($headers as $key => $label) : ?>
+              <?php $aria = $jobTableSort->ariaSort($key); ?>
+              <th<?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
+                <a class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
+                   href="<?= View::escape($jobTableSort->columnUrl($key)) ?>"
+                   title="Sortierung umschalten"><?= View::escape($label) ?></a>
+              </th>
+            <?php endforeach; ?>
             <th>Xing</th>
             <th>LinkedIn</th>
-            <th class="dg-table__num">Bewerbungen</th>
+            <?php $ariaApps = $jobTableSort->ariaSort('applications'); ?>
+            <th class="dg-table__num"<?= $ariaApps !== null ? ' aria-sort="' . View::escape($ariaApps) . '"' : '' ?>>
+              <a class="dg-table__sort<?= $ariaApps !== null ? ' is-active' : '' ?>"
+                 href="<?= View::escape($jobTableSort->columnUrl('applications')) ?>"
+                 title="Sortierung umschalten">Bewerbungen</a>
+            </th>
             <th></th>
           </tr>
         </thead>
@@ -78,5 +103,13 @@ $publishStatusLabels = JobPostingRepository::publishStatusOptions();
         </tbody>
       </table>
     </div>
-  <?php endif; ?>
-</div>
+            <?php
+        }, count($jobPostings), true),
+    ],
+    [
+        ['label' => 'Neue Stelle', 'href' => '/app?page=hr-stelle-form&action=new', 'primary' => true],
+        ['label' => 'Zu Bewerber', 'href' => '/app?page=hr-bewerber'],
+        ['label' => 'Öffentliche Seite', 'href' => JobPostingRepository::publicUrl(), 'title' => 'Öffentliche Bewerbungsseite'],
+    ],
+    $flash ?? null
+)->render();

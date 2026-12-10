@@ -52,7 +52,16 @@ $stockShelves = $stockShelves ?? [];
 $activeInventory = $activeInventory ?? null;
 $activeInventoryLines = $activeInventoryLines ?? [];
 $lagerView = $lagerView ?? 'overview';
-$lagerExtraQuery = ['view' => $lagerView];
+$lagerSort = TableSort::normalizeColumn($lagerSort ?? '', ['number', 'title', 'position', 'stock', 'available', 'min']);
+$lagerSortDir = TableSort::normalizeDir($lagerSortDir ?? 'asc');
+$lagerTableSort = new TableSort(
+    ['number', 'title', 'position', 'stock', 'available', 'min'],
+    '/app?page=lager',
+    $lagerSort,
+    $lagerSortDir,
+    ['view' => $lagerView]
+);
+$lagerExtraQuery = array_merge(['view' => $lagerView], $lagerTableSort->queryParams());
 $csrf = Csrf::token();
 $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', '.'), '0'), ',');
 ?>
@@ -110,15 +119,37 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
         <table class="dg-table dg-table--compact">
           <thead>
             <tr>
-              <th>Nr.</th>
-              <th>Bezeichnung</th>
-              <th>Positionscode</th>
-              <th>Bestand</th>
+              <?php
+                $lagerHeaders = [
+                    'number' => 'Nr.',
+                    'title' => 'Bezeichnung',
+                    'position' => 'Positionscode',
+                    'stock' => 'Bestand',
+                ];
+                foreach ($lagerHeaders as $lk => $ll) :
+                    $aria = $lagerTableSort->ariaSort($lk);
+              ?>
+              <th<?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
+                <a class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
+                   href="<?= View::escape($lagerTableSort->columnUrl($lk, ['paged' => null])) ?>"
+                   title="Sortierung umschalten"><?= View::escape($ll) ?></a>
+              </th>
+              <?php endforeach; ?>
               <th>Reserviert</th>
               <th>In Auslief.</th>
               <th>Nachbestellt</th>
-              <th>Verfügbar</th>
-              <th>Mindest</th>
+              <?php $ariaAv = $lagerTableSort->ariaSort('available'); ?>
+              <th<?= $ariaAv !== null ? ' aria-sort="' . View::escape($ariaAv) . '"' : '' ?>>
+                <a class="dg-table__sort<?= $ariaAv !== null ? ' is-active' : '' ?>"
+                   href="<?= View::escape($lagerTableSort->columnUrl('available', ['paged' => null])) ?>"
+                   title="Sortierung umschalten">Verfügbar</a>
+              </th>
+              <?php $ariaMin = $lagerTableSort->ariaSort('min'); ?>
+              <th<?= $ariaMin !== null ? ' aria-sort="' . View::escape($ariaMin) . '"' : '' ?>>
+                <a class="dg-table__sort<?= $ariaMin !== null ? ' is-active' : '' ?>"
+                   href="<?= View::escape($lagerTableSort->columnUrl('min', ['paged' => null])) ?>"
+                   title="Sortierung umschalten">Mindest</a>
+              </th>
               <th></th>
             </tr>
           </thead>

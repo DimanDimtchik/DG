@@ -123,11 +123,23 @@ final class GiftVoucherRepository
     /**
      * @return array{items: list<array<string, mixed>>, total: int, page: int, per_page: int, total_pages: int, per_page_key: string}
      */
+    /** @var array<string, string> */
+    public const LIST_SORT_COLUMNS = [
+        'code' => 'code',
+        'type' => 'voucher_type',
+        'status' => 'status',
+        'amount' => 'face_value_gross',
+        'remaining' => 'remaining_gross',
+        'valid_until' => 'valid_until',
+    ];
+
     public static function paginate(
         int $page = 1,
         string $perPageKey = ListPagination::DEFAULT,
         ?string $status = null,
-        int $hardCap = 5000
+        int $hardCap = 5000,
+        string $sort = '',
+        string $dir = 'asc'
     ): array {
         self::ensureTables();
         $perPageKey = ListPagination::parsePerPageKey($perPageKey);
@@ -145,7 +157,16 @@ final class GiftVoucherRepository
         $countStmt->execute($params);
         $total = min((int) $countStmt->fetchColumn(), max(1, $hardCap));
         $meta = ListPagination::sliceMeta($total, $page, $perPageKey);
-        $sql = 'SELECT * FROM dg_gift_vouchers' . $where . ' ORDER BY created_at DESC, id DESC';
+        $order = TableSort::sqlOrderClause(
+            $sort,
+            $dir,
+            self::LIST_SORT_COLUMNS,
+            'ORDER BY created_at DESC, id DESC'
+        );
+        if (!str_contains($order, 'id ')) {
+            $order .= ', id DESC';
+        }
+        $sql = 'SELECT * FROM dg_gift_vouchers' . $where . ' ' . $order;
         if ($meta['show_all'] || $total === 0) {
             $stmt = Database::pdo()->prepare($sql . ' LIMIT ' . max(1, $hardCap));
             $stmt->execute($params);

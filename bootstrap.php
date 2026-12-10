@@ -72,5 +72,6 @@ if (is_readable($composerAutoload)) {
 
 require_once DG_ROOT . '/src/autoload.php';
 require_once DG_ROOT . '/src/App.php';
+require_once DG_ROOT . '/src/Ui/crm-page-registry-pages.php';
 
 App::boot();

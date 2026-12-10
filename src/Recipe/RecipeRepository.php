@@ -98,8 +98,22 @@ final class RecipeRepository
     /**
      * @return array{items: list<array<string, mixed>>, total: int, page: int, per_page: int, total_pages: int, per_page_key: string}
      */
-    public static function paginate(int $page = 1, string $perPageKey = ListPagination::DEFAULT, int $hardCap = 5000): array
-    {
+    /** @var array<string, string> */
+    public const LIST_SORT_COLUMNS = [
+        'title' => 'r.title',
+        'status' => 'r.status',
+        'qty' => 'r.target_qty',
+        'time' => 'r.labor_minutes',
+        'version' => 'r.version',
+    ];
+
+    public static function paginate(
+        int $page = 1,
+        string $perPageKey = ListPagination::DEFAULT,
+        int $hardCap = 5000,
+        string $sort = '',
+        string $dir = 'asc'
+    ): array {
         self::ensureReady();
         $perPageKey = ListPagination::parsePerPageKey($perPageKey);
         if (!Database::isConfigured()) {
@@ -107,11 +121,17 @@ final class RecipeRepository
         }
         $total = min((int) Database::pdo()->query('SELECT COUNT(*) FROM dg_recipes')->fetchColumn(), max(1, $hardCap));
         $meta = ListPagination::sliceMeta($total, $page, $perPageKey);
+        $order = TableSort::sqlOrderClause(
+            $sort,
+            $dir,
+            self::LIST_SORT_COLUMNS,
+            'ORDER BY r.updated_at DESC, r.id DESC'
+        );
         $sql = 'SELECT r.*,
                        (SELECT COUNT(*) FROM dg_recipe_bom b WHERE b.recipe_id = r.id) AS bom_count,
                        (SELECT COUNT(*) FROM dg_recipe_routing rt WHERE rt.recipe_id = r.id) AS routing_count
                 FROM dg_recipes r
-                ORDER BY r.updated_at DESC, r.id DESC';
+                ' . $order;
         if ($meta['show_all'] || $total === 0) {
             $stmt = Database::pdo()->query($sql . ' LIMIT ' . max(1, $hardCap));
             $rows = $stmt ? ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: []) : [];

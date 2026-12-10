@@ -7,6 +7,8 @@
  * @var bool $tiktokConnected
  * @var bool $dbConnected
  * @var array{type: string, message: string}|null $flash
+ * @var string $videoSort
+ * @var string $videoSortDir
  */
 $videoList = is_array($videoList ?? null) ? $videoList : null;
 if ($videoList === null || !isset($videoList['items'])) {
@@ -18,44 +20,32 @@ $videoTotal = (int) ($videoList['total'] ?? count($videoAssets));
 $videoPageNum = (int) ($videoList['page'] ?? 1);
 $videoTotalPages = (int) ($videoList['total_pages'] ?? 1);
 $videoPerPageKey = (string) ($videoList['per_page_key'] ?? ListPagination::DEFAULT);
+$videoSort = TableSort::normalizeColumn($videoSort ?? '', array_keys(VideoAssetRepository::LIST_SORT_COLUMNS));
+$videoSortDir = TableSort::normalizeDir($videoSortDir ?? 'asc');
+$videoTableSort = new TableSort(
+    array_keys(VideoAssetRepository::LIST_SORT_COLUMNS),
+    '/app?page=videos',
+    $videoSort,
+    $videoSortDir,
+    array_filter([
+        'per_page' => $videoPerPageKey !== ListPagination::DEFAULT ? $videoPerPageKey : null,
+    ], static fn ($v) => $v !== null && $v !== '')
+);
+$listExtraQuery = $videoTableSort->queryParams();
 $youtubeConnected = !empty($youtubeConnected);
 $linkedinConnected = !empty($linkedinConnected);
 $instagramConnected = !empty($instagramConnected);
 $tiktokConnected = !empty($tiktokConnected);
 $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
 $anyPlatform = $youtubeConnected || $linkedinConnected || $instagramConnected || $tiktokConnected;
-?>
-<div class="dg-wrap">
-  <?php View::render('partials/flash', compact('flash')); ?>
 
-  <header class="dg-page-header dg-page-header--toolbar">
-    <div>
-      <h1 class="dg-page-title">Social-Video</h1>
-      <p class="dg-lead">Clips speichern und auf YouTube, LinkedIn, Instagram oder TikTok veröffentlichen (max. 100 MB).</p>
-    </div>
-    <div class="dg-page-header__actions">
-      <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('youtube-publish')) ?>">YouTube</a>
-      <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('linkedin-publish')) ?>">LinkedIn</a>
-      <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('instagram-publish')) ?>">Instagram</a>
-      <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('tiktok-publish')) ?>">TikTok</a>
-    </div>
-  </header>
-
-  <?php if (!$anyPlatform) : ?>
-    <div class="dg-flash dg-flash--warning">
-      Noch keine Plattform verbunden.
-      <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('youtube-publish')) ?>">YouTube</a>
-      <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('linkedin-publish')) ?>">LinkedIn</a>
-      <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('instagram-publish')) ?>">Instagram</a>
-      <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('tiktok-publish')) ?>">TikTok</a>
-    </div>
-  <?php endif; ?>
-
-  <?php if (!$dbConnected) : ?>
-    <div class="dg-flash dg-flash--warning">Datenbank nicht verbunden.</div>
-  <?php else : ?>
-    <section class="dg-panel dg-mb-4">
-      <h2 class="dg-subsection-title">Video hochladen</h2>
+$sections = [];
+if ($dbConnected) {
+    $sections[] = CrmAppSection::make(
+        'dg-videos-upload',
+        'Video hochladen',
+        static function (): void {
+            ?>
       <form method="post" action="/app?page=videos" class="dg-form" enctype="multipart/form-data">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="video_asset_upload" value="1">
@@ -70,24 +60,46 @@ $anyPlatform = $youtubeConnected || $linkedinConnected || $instagramConnected ||
           <button type="submit" class="dg-button dg-button--primary">Hochladen</button>
         </div>
       </form>
-    </section>
-
-    <?php
-      View::partial('partials/list-per-page', [
-          'total' => $videoTotal,
-          'perPageKey' => $videoPerPageKey,
-          'listPage' => 'videos',
-          'extraQuery' => [],
-      ]);
-    ?>
+            <?php
+        }
+    );
+    $sections[] = CrmAppSection::make(
+        'dg-videos-list',
+        'Videos',
+        static function () use (
+            $videoAssets,
+            $videoTotal,
+            $videoPageNum,
+            $videoTotalPages,
+            $videoPerPageKey,
+            $listExtraQuery,
+            $videoTableSort
+        ): void {
+            View::partial('partials/list-per-page', [
+                'total' => $videoTotal,
+                'perPageKey' => $videoPerPageKey,
+                'listPage' => 'videos',
+                'extraQuery' => $listExtraQuery,
+            ]);
+            $headers = [
+                'file' => 'Datei',
+                'type' => 'Typ',
+                'size' => 'Größe',
+                'uploaded' => 'Hochgeladen',
+            ];
+            ?>
     <div class="dg-table-wrap">
       <table class="dg-table">
         <thead>
           <tr>
-            <th>Datei</th>
-            <th>Typ</th>
-            <th class="dg-table__num">Größe</th>
-            <th>Hochgeladen</th>
+            <?php foreach ($headers as $key => $label) : ?>
+              <?php $aria = $videoTableSort->ariaSort($key); ?>
+              <th<?= $key === 'size' ? ' class="dg-table__num"' : '' ?><?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
+                <a class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
+                   href="<?= View::escape($videoTableSort->columnUrl($key, ['paged' => null])) ?>"
+                   title="Sortierung umschalten"><?= View::escape($label) ?></a>
+              </th>
+            <?php endforeach; ?>
             <th></th>
           </tr>
         </thead>
@@ -113,15 +125,48 @@ $anyPlatform = $youtubeConnected || $linkedinConnected || $instagramConnected ||
         </tbody>
       </table>
     </div>
-    <?php
-      View::partial('partials/list-pagination-nav', [
-          'total' => $videoTotal,
-          'page' => $videoPageNum,
-          'totalPages' => $videoTotalPages,
-          'perPageKey' => $videoPerPageKey,
-          'listPage' => 'videos',
-          'extraQuery' => [],
-      ]);
-    ?>
-  <?php endif; ?>
-</div>
+            <?php
+            View::partial('partials/list-pagination-nav', [
+                'total' => $videoTotal,
+                'page' => $videoPageNum,
+                'totalPages' => $videoTotalPages,
+                'perPageKey' => $videoPerPageKey,
+                'listPage' => 'videos',
+                'extraQuery' => $listExtraQuery,
+            ]);
+        },
+        $videoTotal,
+        true
+    );
+}
+
+CrmAppScreen::make(
+    'videos',
+    'Social-Video',
+    'Clips speichern und auf YouTube, LinkedIn, Instagram oder TikTok veröffentlichen (max. 100 MB).',
+    $sections,
+    [
+        ['label' => 'YouTube', 'href' => SettingsRegistry::tabUrl('youtube-publish')],
+        ['label' => 'LinkedIn', 'href' => SettingsRegistry::tabUrl('linkedin-publish')],
+        ['label' => 'Instagram', 'href' => SettingsRegistry::tabUrl('instagram-publish')],
+        ['label' => 'TikTok', 'href' => SettingsRegistry::tabUrl('tiktok-publish')],
+    ],
+    $flash ?? null,
+    'dg-wrap',
+    static function () use ($anyPlatform, $dbConnected): void {
+        if (!$anyPlatform) {
+            ?>
+    <div class="dg-flash dg-flash--warning">
+      Noch keine Plattform verbunden.
+      <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('youtube-publish')) ?>">YouTube</a>
+      <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('linkedin-publish')) ?>">LinkedIn</a>
+      <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('instagram-publish')) ?>">Instagram</a>
+      <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('tiktok-publish')) ?>">TikTok</a>
+    </div>
+            <?php
+        }
+        if (!$dbConnected) {
+            echo '<div class="dg-flash dg-flash--warning">Datenbank nicht verbunden.</div>';
+        }
+    }
+)->render();

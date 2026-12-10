@@ -28,22 +28,26 @@ $statusLabels = WriterDocument::statusOptions();
 $filter = (string) ($writerStatusFilter ?? '');
 $contactFilter = (int) ($writerContactFilter ?? 0);
 $filterContact = $writerFilterContact ?? null;
-$writerListUrl = static function (?string $status = null, ?int $contact = null, ?string $size = null, ?int $paged = null) use ($filter, $contactFilter, $perPageKey): string {
-    $params = ['page' => 'dokumentenverfasser'];
-    $statusVal = $status ?? $filter;
-    if ($statusVal !== '') {
-        $params['status'] = $statusVal;
-    }
-    $contactVal = $contact ?? $contactFilter;
-    if ($contactVal > 0) {
-        $params['contact'] = $contactVal;
-    }
-    $params['per_page'] = $size ?? $perPageKey;
-    if ($paged !== null && $paged > 1) {
-        $params['paged'] = $paged;
-    }
-
-    return '/app?' . http_build_query($params);
+$writerSort = TableSort::normalizeColumn($writerSort ?? '', array_keys(WriterDocumentRepository::LIST_SORT_COLUMNS));
+$writerSortDir = TableSort::normalizeDir($writerSortDir ?? 'asc');
+$writerTableSort = new TableSort(
+    array_keys(WriterDocumentRepository::LIST_SORT_COLUMNS),
+    '/app?page=dokumentenverfasser',
+    $writerSort,
+    $writerSortDir,
+    array_filter([
+        'status' => ($writerStatusFilter ?? '') !== '' ? (string) $writerStatusFilter : null,
+        'contact' => ($writerContactFilter ?? 0) > 0 ? (int) $writerContactFilter : null,
+        'per_page' => $perPageKey !== ListPagination::DEFAULT ? $perPageKey : null,
+    ], static fn ($v) => $v !== null && $v !== '')
+);
+$writerListUrl = static function (?string $status = null, ?int $contact = null, ?string $size = null, ?int $paged = null) use ($filter, $contactFilter, $perPageKey, $writerTableSort): string {
+    return $writerTableSort->preserveUrl([
+        'status' => ($status ?? $filter) !== '' ? ($status ?? $filter) : null,
+        'contact' => ($contact ?? $contactFilter) > 0 ? ($contact ?? $contactFilter) : null,
+        'per_page' => $size ?? $perPageKey,
+        'paged' => ($paged !== null && $paged > 1) ? $paged : null,
+    ]);
 };
 ?>
 <div class="dg-wrap">
@@ -87,10 +91,13 @@ $writerListUrl = static function (?string $status = null, ?int $contact = null, 
   <?php endif; ?>
 
   <?php
-    $writerExtra = array_filter([
-        'status' => $filter !== '' ? $filter : null,
-        'contact' => $contactFilter > 0 ? $contactFilter : null,
-    ], static fn ($v) => $v !== null && $v !== '');
+    $writerExtra = $writerTableSort->queryParams();
+    if ($filter !== '') {
+        $writerExtra['status'] = $filter;
+    }
+    if ($contactFilter > 0) {
+        $writerExtra['contact'] = $contactFilter;
+    }
     View::partial('partials/list-per-page', [
         'total' => (int) $list['total'],
         'perPageKey' => $perPageKey,
@@ -103,11 +110,31 @@ $writerListUrl = static function (?string $status = null, ?int $contact = null, 
     <table class="dg-table">
       <thead>
         <tr>
-          <th>Titel / Betreff</th>
+          <?php $ariaT = $writerTableSort->ariaSort('title'); ?>
+          <th<?= $ariaT !== null ? ' aria-sort="' . View::escape($ariaT) . '"' : '' ?>>
+            <a class="dg-table__sort<?= $ariaT !== null ? ' is-active' : '' ?>"
+               href="<?= View::escape($writerTableSort->columnUrl('title', ['paged' => null])) ?>"
+               title="Sortierung umschalten">Titel / Betreff</a>
+          </th>
           <th>Kontakt</th>
-          <th>Status</th>
-          <th>Version</th>
-          <th>Geändert</th>
+          <?php $ariaS = $writerTableSort->ariaSort('status'); ?>
+          <th<?= $ariaS !== null ? ' aria-sort="' . View::escape($ariaS) . '"' : '' ?>>
+            <a class="dg-table__sort<?= $ariaS !== null ? ' is-active' : '' ?>"
+               href="<?= View::escape($writerTableSort->columnUrl('status', ['paged' => null])) ?>"
+               title="Sortierung umschalten">Status</a>
+          </th>
+          <?php $ariaV = $writerTableSort->ariaSort('version'); ?>
+          <th<?= $ariaV !== null ? ' aria-sort="' . View::escape($ariaV) . '"' : '' ?>>
+            <a class="dg-table__sort<?= $ariaV !== null ? ' is-active' : '' ?>"
+               href="<?= View::escape($writerTableSort->columnUrl('version', ['paged' => null])) ?>"
+               title="Sortierung umschalten">Version</a>
+          </th>
+          <?php $ariaU = $writerTableSort->ariaSort('updated'); ?>
+          <th<?= $ariaU !== null ? ' aria-sort="' . View::escape($ariaU) . '"' : '' ?>>
+            <a class="dg-table__sort<?= $ariaU !== null ? ' is-active' : '' ?>"
+               href="<?= View::escape($writerTableSort->columnUrl('updated', ['paged' => null])) ?>"
+               title="Sortierung umschalten">Geändert</a>
+          </th>
           <th></th>
         </tr>
       </thead>

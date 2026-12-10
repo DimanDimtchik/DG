@@ -8583,6 +8583,37 @@ switch ($path) {
             unset($stockItem);
             $lagerListPage = ListPagination::parsePage($_GET['paged'] ?? null);
             $lagerPerPage = ListPagination::parsePerPageKey($_GET['per_page'] ?? null);
+            $lagerSort = TableSort::normalizeColumn(
+                isset($_GET['sort']) ? (string) $_GET['sort'] : '',
+                ['number', 'title', 'position', 'stock', 'available', 'min']
+            );
+            $lagerSortDir = TableSort::normalizeDir(isset($_GET['dir']) ? (string) $_GET['dir'] : 'asc');
+            if ($lagerSort !== '') {
+                $stockItems = (new TableSort(
+                    ['number', 'title', 'position', 'stock', 'available', 'min'],
+                    '/app?page=lager',
+                    $lagerSort,
+                    $lagerSortDir,
+                    ['view' => $lagerView]
+                ))->sortRows($stockItems, [
+                    'number' => static fn (array $a, array $b): int => TableSort::naturalCompare(
+                        trim((string) ($a['article_number'] ?? '')),
+                        trim((string) ($b['article_number'] ?? ''))
+                    ),
+                    'title' => 'string',
+                    'position' => static fn (array $a, array $b): int => strnatcasecmp(
+                        (string) ($a['stock_position_code'] ?? ''),
+                        (string) ($b['stock_position_code'] ?? '')
+                    ),
+                    'stock' => static fn (array $a, array $b): int =>
+                        ((float) ($a['stock_qty'] ?? 0)) <=> ((float) ($b['stock_qty'] ?? 0)),
+                    'available' => static fn (array $a, array $b): int =>
+                        ((float) ($a['available_qty'] ?? $a['stock_qty'] ?? 0))
+                        <=> ((float) ($b['available_qty'] ?? $b['stock_qty'] ?? 0)),
+                    'min' => static fn (array $a, array $b): int =>
+                        ((float) ($a['min_stock'] ?? 0)) <=> ((float) ($b['min_stock'] ?? 0)),
+                ]);
+            }
             $stockList = ListPagination::paginateArray($stockItems, $lagerListPage, $lagerPerPage);
             $stockItems = $stockList['items'];
             $stockMovementList = StockMovementRepository::paginate($lagerListPage, $lagerPerPage);
@@ -9001,7 +9032,18 @@ switch ($path) {
             } else {
                 $recipePage = ListPagination::parsePage($_GET['paged'] ?? null);
                 $recipePerPage = ListPagination::parsePerPageKey($_GET['per_page'] ?? null);
-                $recipePaged = RecipeRepository::paginate($recipePage, $recipePerPage);
+                $recipeSort = TableSort::normalizeColumn(
+                    isset($_GET['sort']) ? (string) $_GET['sort'] : '',
+                    array_keys(RecipeRepository::LIST_SORT_COLUMNS)
+                );
+                $recipeSortDir = TableSort::normalizeDir(isset($_GET['dir']) ? (string) $_GET['dir'] : 'asc');
+                $recipePaged = RecipeRepository::paginate(
+                    $recipePage,
+                    $recipePerPage,
+                    5000,
+                    $recipeSort,
+                    $recipeSortDir
+                );
                 $recipeList = $recipePaged['items'];
                 $contentTemplate = 'modules/rezeptur';
                 $title = 'Rezeptur';
@@ -9271,6 +9313,29 @@ switch ($path) {
             } catch (Throwable) {
             }
             $jobPostings = JobPostingRepository::listAll();
+            $jobSort = TableSort::normalizeColumn(
+                isset($_GET['sort']) ? (string) $_GET['sort'] : '',
+                ['title', 'location', 'type', 'status', 'applications']
+            );
+            $jobSortDir = TableSort::normalizeDir(isset($_GET['dir']) ? (string) $_GET['dir'] : 'asc');
+            if ($jobSort !== '') {
+                $jobPostings = (new TableSort(
+                    ['title', 'location', 'type', 'status', 'applications'],
+                    '/app?page=hr-stellen',
+                    $jobSort,
+                    $jobSortDir
+                ))->sortRows($jobPostings, [
+                    'title' => 'string',
+                    'location' => 'string',
+                    'type' => static fn (array $a, array $b): int => strcasecmp(
+                        (string) ($a['employment_type'] ?? ''),
+                        (string) ($b['employment_type'] ?? '')
+                    ),
+                    'status' => 'string',
+                    'applications' => static fn (array $a, array $b): int =>
+                        ((int) ($a['application_count'] ?? 0)) <=> ((int) ($b['application_count'] ?? 0)),
+                ]);
+            }
             $dbConnected = Database::isConfigured();
             $contentTemplate = 'modules/hr-stellen';
             $title = 'Stellen';
@@ -9308,7 +9373,18 @@ switch ($path) {
             MigrationRunner::runPending();
             $jobAppListPage = ListPagination::parsePage($_GET['paged'] ?? null);
             $jobAppListPerPage = ListPagination::parsePerPageKey($_GET['per_page'] ?? null);
-            $jobApplicationsPaged = JobApplicationRepository::paginate($jobAppListPage, $jobAppListPerPage);
+            $jobAppSort = TableSort::normalizeColumn(
+                isset($_GET['sort']) ? (string) $_GET['sort'] : '',
+                array_keys(JobApplicationRepository::LIST_SORT_COLUMNS)
+            );
+            $jobAppSortDir = TableSort::normalizeDir(isset($_GET['dir']) ? (string) $_GET['dir'] : 'asc');
+            $jobApplicationsPaged = JobApplicationRepository::paginate(
+                $jobAppListPage,
+                $jobAppListPerPage,
+                10000,
+                $jobAppSort,
+                $jobAppSortDir
+            );
             $jobApplications = $jobApplicationsPaged['items'];
             $dbConnected = Database::isConfigured();
             $contentTemplate = 'modules/hr-bewerber';
@@ -9372,7 +9448,18 @@ switch ($path) {
             VideoPublishQueueService::runIfDue();
             $videoPage = ListPagination::parsePage($_GET['paged'] ?? null);
             $videoPerPage = ListPagination::parsePerPageKey($_GET['per_page'] ?? null);
-            $videoList = VideoAssetRepository::paginate($videoPage, $videoPerPage);
+            $videoSort = TableSort::normalizeColumn(
+                isset($_GET['sort']) ? (string) $_GET['sort'] : '',
+                array_keys(VideoAssetRepository::LIST_SORT_COLUMNS)
+            );
+            $videoSortDir = TableSort::normalizeDir(isset($_GET['dir']) ? (string) $_GET['dir'] : 'asc');
+            $videoList = VideoAssetRepository::paginate(
+                $videoPage,
+                $videoPerPage,
+                5000,
+                $videoSort,
+                $videoSortDir
+            );
             $videoAssets = $videoList['items'];
             $youtubeConnected = OAuthConnectionRepository::isConnected(OAuthConnectionRepository::PLATFORM_YOUTUBE);
             $linkedinConnected = OAuthConnectionRepository::isConnected(OAuthConnectionRepository::PLATFORM_LINKEDIN);
@@ -9726,7 +9813,19 @@ switch ($path) {
             } else {
                 $giftPage = ListPagination::parsePage($_GET['paged'] ?? null);
                 $giftPerPage = ListPagination::parsePerPageKey($_GET['per_page'] ?? null);
-                $giftVoucherPaged = GiftVoucherRepository::paginate($giftPage, $giftPerPage);
+                $giftSort = TableSort::normalizeColumn(
+                    isset($_GET['sort']) ? (string) $_GET['sort'] : '',
+                    array_keys(GiftVoucherRepository::LIST_SORT_COLUMNS)
+                );
+                $giftSortDir = TableSort::normalizeDir(isset($_GET['dir']) ? (string) $_GET['dir'] : 'asc');
+                $giftVoucherPaged = GiftVoucherRepository::paginate(
+                    $giftPage,
+                    $giftPerPage,
+                    null,
+                    5000,
+                    $giftSort,
+                    $giftSortDir
+                );
                 $giftVoucherList = $giftVoucherPaged['items'];
                 $contentTemplate = 'modules/gutscheine';
                 $title = 'Gutscheine';
@@ -9826,7 +9925,18 @@ switch ($path) {
             } else {
                 $complaintPage = ListPagination::parsePage($_GET['paged'] ?? null);
                 $complaintPerPage = ListPagination::parsePerPageKey($_GET['per_page'] ?? null);
-                $complaintPaged = ComplaintRepository::paginate($complaintPage, $complaintPerPage);
+                $complaintSort = TableSort::normalizeColumn(
+                    isset($_GET['sort']) ? (string) $_GET['sort'] : '',
+                    array_keys(ComplaintRepository::LIST_SORT_COLUMNS)
+                );
+                $complaintSortDir = TableSort::normalizeDir(isset($_GET['dir']) ? (string) $_GET['dir'] : 'asc');
+                $complaintPaged = ComplaintRepository::paginate(
+                    $complaintPage,
+                    $complaintPerPage,
+                    5000,
+                    $complaintSort,
+                    $complaintSortDir
+                );
                 $complaintList = $complaintPaged['items'];
                 $contentTemplate = 'modules/reklamation';
                 $title = 'Reklamation';
@@ -10924,6 +11034,11 @@ switch ($path) {
             if (!in_array($contactRoleFilter, ['mitarbeiter', 'kunde', 'lieferant'], true)) {
                 $contactRoleFilter = '';
             }
+            $contactSort = TableSort::normalizeColumn(
+                isset($_GET['sort']) ? (string) $_GET['sort'] : '',
+                array_keys(ContactRepository::LIST_SORT_COLUMNS)
+            );
+            $contactSortDir = TableSort::normalizeDir(isset($_GET['dir']) ? (string) $_GET['dir'] : 'asc');
             $allowedContactRoles = ContactAccessResolver::allowedContactRoleOptions($user);
             $canDeleteContact = false;
             $contact = null;
@@ -11065,7 +11180,15 @@ switch ($path) {
                 $contactSignatures = UserSignatureStore::listForContact($contact->id);
                 $contactAkte = ContactAkteService::build($user, $contact);
             } else {
-                $contactList = ContactRepository::paginate($contactSearch, $contactPage, $user, $contactRoleFilter, $contactPerPage);
+                $contactList = ContactRepository::paginate(
+                    $contactSearch,
+                    $contactPage,
+                    $user,
+                    $contactRoleFilter,
+                    $contactPerPage,
+                    $contactSort,
+                    $contactSortDir
+                );
                 $contactImportErrors = [];
                 if (isset($_SESSION['dg_contact_import_errors']) && is_array($_SESSION['dg_contact_import_errors'])) {
                     $contactImportErrors = $_SESSION['dg_contact_import_errors'];
@@ -11144,7 +11267,29 @@ switch ($path) {
                 }
                 $websiteListPage = ListPagination::parsePage($_GET['paged'] ?? null);
                 $websiteListPerPage = ListPagination::parsePerPageKey($_GET['per_page'] ?? null);
-                $websitePagePaged = ListPagination::paginateArray(WebsitePageRepository::list(), $websiteListPage, $websiteListPerPage);
+                $websitePagesAll = WebsitePageRepository::list();
+                $websiteSort = TableSort::normalizeColumn(
+                    isset($_GET['sort']) ? (string) $_GET['sort'] : '',
+                    ['title', 'slug', 'status']
+                );
+                $websiteSortDir = TableSort::normalizeDir(isset($_GET['dir']) ? (string) $_GET['dir'] : 'asc');
+                if ($websiteSort !== '') {
+                    $websitePagesAll = (new TableSort(
+                        ['title', 'slug', 'status'],
+                        '/app?page=website-seiten',
+                        $websiteSort,
+                        $websiteSortDir
+                    ))->sortRows($websitePagesAll, [
+                        'title' => 'string',
+                        'slug' => 'string',
+                        'status' => 'string',
+                    ]);
+                }
+                $websitePagePaged = ListPagination::paginateArray(
+                    $websitePagesAll,
+                    $websiteListPage,
+                    $websiteListPerPage
+                );
                 $websitePageList = $websitePagePaged['items'];
                 $websiteMaintenance = WebsiteMaintenanceSettings::config();
                 $contentTemplate = 'modules/website-seiten';
@@ -11645,7 +11790,18 @@ switch ($path) {
             } else {
                 $kdvListPage = ListPagination::parsePage($_GET['paged'] ?? null);
                 $kdvListPerPage = ListPagination::parsePerPageKey($_GET['per_page'] ?? null);
-                $customersPaged = KdvCustomerRepository::paginate($kdvListPage, $kdvListPerPage);
+                $kdvSort = TableSort::normalizeColumn(
+                    isset($_GET['sort']) ? (string) $_GET['sort'] : '',
+                    array_keys(KdvCustomerRepository::LIST_SORT_COLUMNS)
+                );
+                $kdvSortDir = TableSort::normalizeDir(isset($_GET['dir']) ? (string) $_GET['dir'] : 'asc');
+                $customersPaged = KdvCustomerRepository::paginate(
+                    $kdvListPage,
+                    $kdvListPerPage,
+                    10000,
+                    $kdvSort,
+                    $kdvSortDir
+                );
                 $customers = $customersPaged['items'];
                 $contentTemplate = 'modules/kdv-kunden';
                 $title = 'SaaS-Kunden';
@@ -11714,7 +11870,17 @@ switch ($path) {
                 if (!in_array($mediaPerPage, MediaRepository::PER_PAGE_OPTIONS, true)) {
                     $mediaPerPage = MediaRepository::DEFAULT_PER_PAGE;
                 }
-                $mediaList = MediaRepository::paginateWithUsage($mediaPage, $mediaPerPage);
+                $mediaSort = TableSort::normalizeColumn(
+                    isset($_GET['sort']) ? (string) $_GET['sort'] : '',
+                    array_keys(MediaRepository::LIST_SORT_COLUMNS)
+                );
+                $mediaSortDir = TableSort::normalizeDir(isset($_GET['dir']) ? (string) $_GET['dir'] : 'asc');
+                $mediaList = MediaRepository::paginateWithUsage(
+                    $mediaPage,
+                    $mediaPerPage,
+                    $mediaSort,
+                    $mediaSortDir
+                );
                 $contentTemplate = 'modules/bilder';
                 $title = 'Media';
                 $currentPage = 'bilder';
@@ -12660,6 +12826,11 @@ switch ($path) {
             if (!in_array($bookingPeriodFilter, BookingRepository::PERIOD_FILTERS, true)) {
                 $bookingPeriodFilter = '';
             }
+            $bookingSort = TableSort::normalizeColumn(
+                isset($_GET['sort']) ? (string) $_GET['sort'] : '',
+                array_keys(BookingRepository::LIST_SORT_COLUMNS)
+            );
+            $bookingSortDir = TableSort::normalizeDir(isset($_GET['dir']) ? (string) $_GET['dir'] : 'asc');
 
             if ($action === 'new') {
                 if (!$canEdit) {
@@ -12700,7 +12871,14 @@ switch ($path) {
                 $title = $booking->customerName;
                 $currentPage = 'terminkalender';
             } else {
-                $bookingList = BookingRepository::paginate($bookingSearch, $bookingPage, $bookingPeriodFilter, $bookingPerPage);
+                $bookingList = BookingRepository::paginate(
+                    $bookingSearch,
+                    $bookingPage,
+                    $bookingPeriodFilter,
+                    $bookingPerPage,
+                    $bookingSort,
+                    $bookingSortDir
+                );
                 $contentTemplate = 'modules/terminkalender';
                 $title = 'Terminkalender';
                 $currentPage = 'terminkalender';
@@ -13177,12 +13355,19 @@ switch ($path) {
                 if (!in_array($writerPerPage, WriterDocumentRepository::PER_PAGE_OPTIONS, true)) {
                     $writerPerPage = WriterDocumentRepository::DEFAULT_PER_PAGE;
                 }
+                $writerSort = TableSort::normalizeColumn(
+                    isset($_GET['sort']) ? (string) $_GET['sort'] : '',
+                    array_keys(WriterDocumentRepository::LIST_SORT_COLUMNS)
+                );
+                $writerSortDir = TableSort::normalizeDir(isset($_GET['dir']) ? (string) $_GET['dir'] : 'asc');
                 $writerDocumentList = $dbConnected
                     ? WriterDocumentRepository::paginate(
                         $writerPage,
                         $writerPerPage,
                         $writerStatusFilter !== '' ? $writerStatusFilter : null,
-                        $writerContactFilter > 0 ? $writerContactFilter : null
+                        $writerContactFilter > 0 ? $writerContactFilter : null,
+                        $writerSort,
+                        $writerSortDir
                     )
                     : [
                         'items' => [],
@@ -13211,6 +13396,8 @@ switch ($path) {
         $contactSearch = $contactSearch ?? '';
         $contactRoleFilter = $contactRoleFilter ?? '';
         $contactPage = $contactPage ?? 1;
+        $contactSort = $contactSort ?? '';
+        $contactSortDir = $contactSortDir ?? 'asc';
         $contactList = $contactList ?? [
             'items' => [],
             'total' => 0,
@@ -13221,6 +13408,30 @@ switch ($path) {
         $bookingSearch = $bookingSearch ?? '';
         $bookingPeriodFilter = $bookingPeriodFilter ?? '';
         $bookingPage = $bookingPage ?? 1;
+        $bookingSort = $bookingSort ?? '';
+        $bookingSortDir = $bookingSortDir ?? 'asc';
+        $jobSort = $jobSort ?? '';
+        $jobSortDir = $jobSortDir ?? 'asc';
+        $jobAppSort = $jobAppSort ?? '';
+        $jobAppSortDir = $jobAppSortDir ?? 'asc';
+        $giftSort = $giftSort ?? '';
+        $giftSortDir = $giftSortDir ?? 'asc';
+        $videoSort = $videoSort ?? '';
+        $videoSortDir = $videoSortDir ?? 'asc';
+        $lagerSort = $lagerSort ?? '';
+        $lagerSortDir = $lagerSortDir ?? 'asc';
+        $kdvSort = $kdvSort ?? '';
+        $kdvSortDir = $kdvSortDir ?? 'asc';
+        $mediaSort = $mediaSort ?? '';
+        $mediaSortDir = $mediaSortDir ?? 'asc';
+        $writerSort = $writerSort ?? '';
+        $writerSortDir = $writerSortDir ?? 'asc';
+        $recipeSort = $recipeSort ?? '';
+        $recipeSortDir = $recipeSortDir ?? 'asc';
+        $complaintSort = $complaintSort ?? '';
+        $complaintSortDir = $complaintSortDir ?? 'asc';
+        $websiteSort = $websiteSort ?? '';
+        $websiteSortDir = $websiteSortDir ?? 'asc';
         $bookingList = $bookingList ?? [
             'items' => [],
             'total' => 0,
@@ -14114,10 +14325,36 @@ switch ($path) {
             'contactSearch',
             'contactRoleFilter',
             'contactPage',
+            'contactSort',
+            'contactSortDir',
             'bookingList',
             'bookingSearch',
             'bookingPeriodFilter',
             'bookingPage',
+            'bookingSort',
+            'bookingSortDir',
+            'jobSort',
+            'jobSortDir',
+            'jobAppSort',
+            'jobAppSortDir',
+            'giftSort',
+            'giftSortDir',
+            'videoSort',
+            'videoSortDir',
+            'lagerSort',
+            'lagerSortDir',
+            'kdvSort',
+            'kdvSortDir',
+            'mediaSort',
+            'mediaSortDir',
+            'writerSort',
+            'writerSortDir',
+            'recipeSort',
+            'recipeSortDir',
+            'complaintSort',
+            'complaintSortDir',
+            'websiteSort',
+            'websiteSortDir',
             'contactId',
             'contact',
             'form',

@@ -15,38 +15,29 @@ $catalogFilter = $catalogFilter ?? 'all';
 $catalogSort = CalendarArticleCatalogSorter::normalizeColumn($catalogSort ?? '');
 $catalogSortDir = CalendarArticleCatalogSorter::normalizeDir($catalogSortDir ?? 'asc');
 $catalogKinds = CalendarArticleCatalog::kinds();
-$catalogSortQuerySuffix = static function (string $kindKey = '') use ($catalogBaseUrl, $catalogFilter, $catalogSort, $catalogSortDir): string {
-    $url = $catalogBaseUrl;
+$catalogPreserved = $catalogFilter !== 'all' ? ['kind' => $catalogFilter] : [];
+$catalogTableSort = CalendarArticleCatalogSorter::tableSort(
+    $catalogBaseUrl,
+    $catalogSort,
+    $catalogSortDir,
+    $catalogPreserved
+);
+$catalogSortQuerySuffix = static function (string $kindKey = '') use ($catalogTableSort, $catalogFilter): string {
     $kind = $kindKey !== '' ? $kindKey : $catalogFilter;
+    $overrides = [];
     if ($kind !== 'all' && $kind !== '') {
-        $url .= '&kind=' . rawurlencode($kind);
-    }
-    if ($catalogSort !== '') {
-        $url .= '&sort=' . rawurlencode($catalogSort) . '&dir=' . rawurlencode($catalogSortDir);
+        $overrides['kind'] = $kind;
+    } else {
+        $overrides['kind'] = null;
     }
 
-    return $url;
+    return $catalogTableSort->preserveUrl($overrides);
 };
-$catalogColumnSortUrl = static function (string $column) use ($catalogBaseUrl, $catalogFilter, $catalogSort, $catalogSortDir): string {
-    $column = CalendarArticleCatalogSorter::normalizeColumn($column);
-    if ($column === '') {
-        return $catalogBaseUrl;
-    }
-    $url = $catalogBaseUrl;
-    if ($catalogFilter !== 'all') {
-        $url .= '&kind=' . rawurlencode($catalogFilter);
-    }
-    $nextDir = ($catalogSort === $column && $catalogSortDir === 'asc') ? 'desc' : 'asc';
-    $url .= '&sort=' . rawurlencode($column) . '&dir=' . rawurlencode($nextDir);
-
-    return $url;
+$catalogColumnSortUrl = static function (string $column) use ($catalogTableSort): string {
+    return $catalogTableSort->columnUrl($column);
 };
-$catalogSortAria = static function (string $column) use ($catalogSort, $catalogSortDir): ?string {
-    if ($catalogSort !== $column) {
-        return null;
-    }
-
-    return $catalogSortDir === 'desc' ? 'descending' : 'ascending';
+$catalogSortAria = static function (string $column) use ($catalogTableSort): ?string {
+    return $catalogTableSort->ariaSort($column);
 };
 $suggestedKind = $catalogFilter === CalendarArticleCatalog::KIND_PRODUCT
     ? CalendarArticleCatalog::KIND_PRODUCT

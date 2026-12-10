@@ -27,12 +27,24 @@ final class ContactRepository
      * @param User|null $viewer
      * @return array{
      */
+    /** @var array<string, string> UI-Sort-Key → SQL-Spalte */
+    public const LIST_SORT_COLUMNS = [
+        'login' => 'login',
+        'name' => 'display_name',
+        'company' => 'company_name',
+        'customer_number' => 'customer_number',
+        'email' => 'email',
+        'role' => 'contact_role',
+    ];
+
     public static function paginate(
         string $search = '',
         int $page = 1,
         ?User $viewer = null,
         string $roleFilter = '',
-        string $perPageKey = ListPagination::DEFAULT
+        string $perPageKey = ListPagination::DEFAULT,
+        string $sort = '',
+        string $dir = 'asc'
     ): array {
         $perPageKey = ListPagination::parsePerPageKey($perPageKey);
         [$where, $params] = self::buildSearchWhere($search, $viewer, $roleFilter);
@@ -44,7 +56,15 @@ final class ContactRepository
         $total = (int) $stmt->fetchColumn();
         $meta = ListPagination::sliceMeta($total, $page, $perPageKey);
 
-        $sql = 'SELECT * FROM dg_contacts ' . $where . ' ORDER BY display_name ASC, company_name ASC';
+        $sortKey = TableSort::normalizeColumn($sort, array_keys(self::LIST_SORT_COLUMNS));
+        $sortDir = TableSort::normalizeDir($dir);
+        $orderSql = ' ORDER BY display_name ASC, company_name ASC';
+        if ($sortKey !== '') {
+            $sqlCol = self::LIST_SORT_COLUMNS[$sortKey];
+            $dirSql = $sortDir === 'desc' ? 'DESC' : 'ASC';
+            $orderSql = ' ORDER BY ' . $sqlCol . ' ' . $dirSql . ', display_name ASC, id ASC';
+        }
+        $sql = 'SELECT * FROM dg_contacts ' . $where . $orderSql;
         if ($meta['show_all'] || $total === 0) {
             $stmt = $pdo->prepare($sql);
             $stmt->execute($params);
