@@ -32,7 +32,8 @@ Stand: **2026-12-08** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZN
 
 **Nächster Block:** **SI1+ / KB1+** [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) · parallel Phase **C ERiC/IQ** · optional License **L10** · LDAP Gerätetest Mensch LT9b–d. **LDAP LT0–LT10 ✅** · **PB1–PB5 ✅** · Shared-Core **SC0–SC7 ✅** · **DS0–DS8 ✅**.
 
-**Ops 2026-12-04:** Lizenzserver `license-server.ganz-soft.de` All-Inkl → **GEX45 ✅** (DB `license_ganz_soft`, LE, Smoke `/check`+Admin) — [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md). All-Inkl-Quelle noch Rollback-fähig (L10 offen).
+**Ops 2026-12-04:** Lizenzserver `license-server.ganz-soft.de` All-Inkl → **GEX45 ✅** (DB `license_ganz_soft`, LE, Smoke `/check`+Admin) — [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md). All-Inkl-Quelle noch Rollback-fähig (L10 offen).  
+**Ops 2026-12-04 (neben CRM):** `shop.ganz-soft.de` → GEX45 Basis-Cutover ✅ — [`SHOP-GEX-CUTOVER.md`](SHOP-GEX-CUTOVER.md) · `kasse.ganz-soft.de` → GEX45 Basis-Cutover ✅ (DB+LE+503; WP-Plugin/Theme-Restore offen) — [`KASSE-GEX-CUTOVER.md`](KASSE-GEX-CUTOVER.md).
 
 **Ops 2026-12-05:** SSH-Fingerprints in [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md) an Ist-Secrets angeglichen (DG `NdD/16…`, IQ `zN+r33…`, Hetzner Cloud `G0wefx5t4ZU1…` / Comment `hetzner-gex45-cursor-agent-tablet-20261205`). Setup-Skripte prüfen Fingerprint + Passphrase · Hetzner-Smoke `SSH_OK`.
 
