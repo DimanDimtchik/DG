@@ -12,7 +12,42 @@ $taxTypes = CalendarArticleValidator::taxTypes();
 $units = CalendarArticleValidator::units();
 $catalogBaseUrl = $catalogBaseUrl ?? SettingsRegistry::tabUrl('leistungen');
 $catalogFilter = $catalogFilter ?? 'all';
+$catalogSort = CalendarArticleCatalogSorter::normalizeColumn($catalogSort ?? '');
+$catalogSortDir = CalendarArticleCatalogSorter::normalizeDir($catalogSortDir ?? 'asc');
 $catalogKinds = CalendarArticleCatalog::kinds();
+$catalogSortQuerySuffix = static function (string $kindKey = '') use ($catalogBaseUrl, $catalogFilter, $catalogSort, $catalogSortDir): string {
+    $url = $catalogBaseUrl;
+    $kind = $kindKey !== '' ? $kindKey : $catalogFilter;
+    if ($kind !== 'all' && $kind !== '') {
+        $url .= '&kind=' . rawurlencode($kind);
+    }
+    if ($catalogSort !== '') {
+        $url .= '&sort=' . rawurlencode($catalogSort) . '&dir=' . rawurlencode($catalogSortDir);
+    }
+
+    return $url;
+};
+$catalogColumnSortUrl = static function (string $column) use ($catalogBaseUrl, $catalogFilter, $catalogSort, $catalogSortDir): string {
+    $column = CalendarArticleCatalogSorter::normalizeColumn($column);
+    if ($column === '') {
+        return $catalogBaseUrl;
+    }
+    $url = $catalogBaseUrl;
+    if ($catalogFilter !== 'all') {
+        $url .= '&kind=' . rawurlencode($catalogFilter);
+    }
+    $nextDir = ($catalogSort === $column && $catalogSortDir === 'asc') ? 'desc' : 'asc';
+    $url .= '&sort=' . rawurlencode($column) . '&dir=' . rawurlencode($nextDir);
+
+    return $url;
+};
+$catalogSortAria = static function (string $column) use ($catalogSort, $catalogSortDir): ?string {
+    if ($catalogSort !== $column) {
+        return null;
+    }
+
+    return $catalogSortDir === 'desc' ? 'descending' : 'ascending';
+};
 $suggestedKind = $catalogFilter === CalendarArticleCatalog::KIND_PRODUCT
     ? CalendarArticleCatalog::KIND_PRODUCT
     : CalendarArticleCatalog::KIND_SERVICE;
@@ -72,7 +107,7 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
 
   <nav class="dg-subtabs" aria-label="Artikel-Bereiche">
     <a
-      href="<?= View::escape($catalogBaseUrl . ($catalogFilter !== 'all' ? '&kind=' . rawurlencode($catalogFilter) : '')) ?>"
+      href="<?= View::escape($catalogSortQuerySuffix()) ?>"
       class="dg-subtabs__link<?= $catalogView === 'catalog' ? ' is-active' : '' ?>"
       <?= $catalogView === 'catalog' ? 'aria-current="page"' : '' ?>
     >Katalog</a>
@@ -450,7 +485,7 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
       <nav class="dg-subtabs" aria-label="Katalogfilter">
         <?php foreach (['all' => 'Alle', 'service' => 'Leistungen', 'product' => 'Artikel'] as $kindKey => $kindLabel) : ?>
           <a
-            href="<?= View::escape($catalogBaseUrl . ($kindKey !== 'all' ? '&kind=' . rawurlencode($kindKey) : '')) ?>"
+            href="<?= View::escape($catalogSortQuerySuffix($kindKey)) ?>"
             class="dg-subtabs__link<?= $catalogFilter === $kindKey ? ' is-active' : '' ?>"
             <?= $catalogFilter === $kindKey ? 'aria-current="page"' : '' ?>
           ><?= View::escape($kindLabel) ?></a>
@@ -461,17 +496,35 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
         <table class="dg-table dg-table--compact">
           <thead>
             <tr>
-              <th>Art</th>
-              <th>Nr.</th>
-              <th>Bezeichnung</th>
-              <th>Einheit</th>
-              <th>Steuer</th>
-              <th>Preis (brutto)</th>
-              <th>Dauer</th>
-              <th>Bestand</th>
-              <th>Positionscode</th>
-              <th>Bereich</th>
-              <th>Online</th>
+              <?php
+                $catalogSortHeaders = [
+                    'kind' => 'Art',
+                    'number' => 'Nr.',
+                    'title' => 'Bezeichnung',
+                    'unit' => 'Einheit',
+                    'tax' => 'Steuer',
+                    '' => 'Preis (brutto)',
+                    'duration' => 'Dauer',
+                    'stock' => 'Bestand',
+                    'position' => 'Positionscode',
+                    'area' => 'Bereich',
+                    'online' => 'Online',
+                ];
+              ?>
+              <?php foreach ($catalogSortHeaders as $sortKey => $sortLabel) : ?>
+                <?php if ($sortKey === '') : ?>
+                  <th><?= View::escape($sortLabel) ?></th>
+                <?php else : ?>
+                  <?php $ariaSort = $catalogSortAria($sortKey); ?>
+                  <th<?= $ariaSort !== null ? ' aria-sort="' . View::escape($ariaSort) . '"' : '' ?>>
+                    <a
+                      class="dg-table__sort<?= $ariaSort !== null ? ' is-active' : '' ?>"
+                      href="<?= View::escape($catalogColumnSortUrl($sortKey)) ?>"
+                      title="Sortierung umschalten"
+                    ><?= View::escape($sortLabel) ?></a>
+                  </th>
+                <?php endif; ?>
+              <?php endforeach; ?>
               <th></th>
             </tr>
           </thead>

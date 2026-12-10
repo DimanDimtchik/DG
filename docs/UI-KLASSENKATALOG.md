@@ -155,6 +155,7 @@ Offener Rest (tokenarm): [`UI-CSS-REST-PLAN.md`](UI-CSS-REST-PLAN.md).
 |----------|--------|
 | Wrapper | `.dg-table-wrap` |
 | Tabelle | `.dg-table` (+ `--compact`) |
+| Sortier-Link in `th` | `.dg-table__sort` (+ `.is-active`; `aria-sort` am `th`) |
 | Aktionszelle | `.dg-table__actions` |
 | Aktionsgruppe | `.dg-table__actions-group` |
 | Leer / Zahl / Summe | `.dg-table__empty` / `__num` / `__total` |
