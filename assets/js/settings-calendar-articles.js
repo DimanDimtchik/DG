@@ -1,4 +1,11 @@
 (function () {
+  if (window.location.hash === '#dg-article-property-groups') {
+    const propertyGroups = document.getElementById('dg-article-property-groups');
+    if (propertyGroups && 'open' in propertyGroups) {
+      propertyGroups.open = true;
+    }
+  }
+
   const form = document.getElementById('dg-calendar-article-form');
   if (!form) {
     return;

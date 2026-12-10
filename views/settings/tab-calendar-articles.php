@@ -93,168 +93,178 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
     >Ignoriert</a>
   </nav>
 
-  <section class="dg-panel dg-mb-5" id="dg-article-property-groups">
-    <div class="dg-page-header">
-      <div>
-        <h3 class="dg-subsection-title">Eigenschaftsgruppen</h3>
-        <p class="dg-muted">Hier legst du fest, welche Merkmal-Gruppen in der Artikelmaske sichtbar sind. Deaktivierte Gruppen bleiben gespeichert, erscheinen aber nicht beim Bearbeiten.</p>
-      </div>
+  <?php $propertyGroupCount = count($articlePropertyGroups ?? []); ?>
+  <details class="dg-collapsible-form" id="dg-article-property-groups">
+    <summary class="dg-subsection-title dg-collapsible-form__summary">
+      Eigenschaftsgruppen<?= $propertyGroupCount > 0 ? ' (' . $propertyGroupCount . ')' : '' ?>
+    </summary>
+    <div class="dg-collapsible-form__body">
+      <p class="dg-muted">Hier legst du fest, welche Merkmal-Gruppen in der Artikelmaske sichtbar sind. Deaktivierte Gruppen bleiben gespeichert, erscheinen aber nicht beim Bearbeiten.</p>
+      <?php if ($propertyGroupCount === 0) : ?>
+        <p class="dg-muted">Noch keine Merkmal-Gruppen vorhanden. Sobald Gruppen angelegt sind, kannst du sie hier aktivieren.</p>
+      <?php else : ?>
+        <div class="dg-table-wrap">
+          <table class="dg-table dg-table--compact">
+            <thead>
+              <tr>
+                <th>Gruppe</th>
+                <th>Kurzname</th>
+                <th>Merkmale</th>
+                <th>Status</th>
+                <th class="dg-table__actions">Aktion</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php foreach ($articlePropertyGroups as $group) : ?>
+                <?php
+                  $isActiveGroup = !empty($group['instance_active']);
+                  $propertyCount = (int) ($group['property_count'] ?? 0);
+                ?>
+                <tr>
+                  <td>
+                    <strong><?= View::escape((string) ($group['label'] ?? '')) ?></strong>
+                    <?php if (!empty($group['description'])) : ?>
+                      <br><small class="dg-muted"><?= View::escape((string) $group['description']) ?></small>
+                    <?php endif; ?>
+                  </td>
+                  <td><code><?= View::escape((string) ($group['code'] ?? '')) ?></code></td>
+                  <td><?= $propertyCount ?></td>
+                  <td>
+                    <span class="dg-badge <?= $isActiveGroup ? 'dg-badge--ok' : 'dg-badge--muted' ?>">
+                      <?= $isActiveGroup ? 'Aktiv' : 'Inaktiv' ?>
+                    </span>
+                  </td>
+                  <td class="dg-table__actions">
+                    <div class="dg-table__actions-group">
+                      <form method="post" action="<?= View::escape($catalogBaseUrl) ?>" class="dg-inline-form">
+                        <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+                        <input type="hidden" name="group_id" value="<?= (int) ($group['id'] ?? 0) ?>">
+                        <input type="hidden" name="list_kind" value="<?= View::escape($catalogFilter) ?>">
+                        <?php if ($isActiveGroup) : ?>
+                          <button type="submit" name="article_property_group_deactivate" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Deaktivieren</button>
+                        <?php else : ?>
+                          <button type="submit" name="article_property_group_activate" value="1" class="dg-button dg-button--small dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Aktivieren</button>
+                        <?php endif; ?>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              <?php endforeach; ?>
+            </tbody>
+          </table>
+        </div>
+      <?php endif; ?>
     </div>
-    <?php if (($articlePropertyGroups ?? []) === []) : ?>
-      <p class="dg-muted">Noch keine Merkmal-Gruppen vorhanden. Sobald Gruppen angelegt sind, kannst du sie hier aktivieren.</p>
-    <?php else : ?>
+  </details>
+
+<?php if ($catalogView === 'purchase') : ?>
+  <?php $purchaseOpenCount = count($purchaseListOpen); ?>
+  <details class="dg-collapsible-form" open id="dg-article-purchase-list">
+    <summary class="dg-subsection-title dg-collapsible-form__summary">
+      Offene Einkaufsliste (<?= $purchaseOpenCount ?>)
+    </summary>
+    <div class="dg-collapsible-form__body">
+      <p class="dg-lead">Artikel mit Nachbestellbedarf (Ziel: Mindestmenge + 1, sonst 1 Stück im Lager). „Bestellen“ öffnet den Shop, wenn eine URL hinterlegt ist; sonst erscheint ein Hinweis mit Lieferant und Menge. Nachbestellte Mengen zählen unterwegs, bis „Erledigt“.</p>
+      <?php if ($openOrderUrl !== '') : ?>
+        <script>
+          (function () {
+            var u = <?= json_encode($openOrderUrl, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>;
+            if (u) {
+              window.open(u, '_blank', 'noopener');
+            }
+          })();
+        </script>
+      <?php endif; ?>
+      <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=purchase') ?>" class="dg-inline-form dg-mb-4">
+        <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+        <button type="submit" name="purchase_list_rebuild" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Liste aus Bestand aktualisieren</button>
+      </form>
       <div class="dg-table-wrap">
         <table class="dg-table dg-table--compact">
           <thead>
             <tr>
-              <th>Gruppe</th>
-              <th>Kurzname</th>
-              <th>Merkmale</th>
-              <th>Status</th>
-              <th class="dg-table__actions">Aktion</th>
+              <th>Artikel</th>
+              <th>Bestand / Verfügbar / Min</th>
+              <th>Vorschlag</th>
+              <th>Menge</th>
+              <th>Grund</th>
+              <th>Nachbestellen</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
-            <?php foreach ($articlePropertyGroups as $group) : ?>
-              <?php
-                $isActiveGroup = !empty($group['instance_active']);
-                $propertyCount = (int) ($group['property_count'] ?? 0);
-              ?>
-              <tr>
-                <td>
-                  <strong><?= View::escape((string) ($group['label'] ?? '')) ?></strong>
-                  <?php if (!empty($group['description'])) : ?>
-                    <br><small class="dg-muted"><?= View::escape((string) $group['description']) ?></small>
-                  <?php endif; ?>
-                </td>
-                <td><code><?= View::escape((string) ($group['code'] ?? '')) ?></code></td>
-                <td><?= $propertyCount ?></td>
-                <td>
-                  <span class="dg-badge <?= $isActiveGroup ? 'dg-badge--ok' : 'dg-badge--muted' ?>">
-                    <?= $isActiveGroup ? 'Aktiv' : 'Inaktiv' ?>
-                  </span>
-                </td>
-                <td class="dg-table__actions">
-                  <div class="dg-table__actions-group">
-                    <form method="post" action="<?= View::escape($catalogBaseUrl) ?>" class="dg-inline-form">
+            <?php if ($purchaseListOpen === []) : ?>
+              <tr><td colspan="7" class="dg-muted">Keine offenen Einträge.</td></tr>
+            <?php else : ?>
+              <?php foreach ($purchaseListOpen as $pli) : ?>
+                <?php
+                  $ru = trim((string) ($pli['reorder_url'] ?? ''));
+                  $hint = (string) ($pli['manual_order_hint'] ?? '');
+                  $orderTitle = $ru !== ''
+                    ? ('Shop öffnen und als bestellt markieren' . (($pli['reorder_label'] ?? '') !== '' ? ': ' . $pli['reorder_label'] : ''))
+                    : $hint;
+                  $qtyDisplay = rtrim(rtrim(number_format((float) ($pli['suggested_qty'] ?? 0), 3, ',', '.'), '0'), ',');
+                ?>
+                <tr>
+                  <td>
+                    <?= View::escape((string) ($pli['article_number'] ?? '')) ?>
+                    — <?= View::escape((string) ($pli['article_title'] ?? '')) ?>
+                  </td>
+                  <td>
+                    <?= View::escape((string) ($pli['stock_label'] ?? '')) ?>
+                    / <?= View::escape((string) ($pli['available_label'] ?? '')) ?>
+                    / <?= View::escape((string) ($pli['min_label'] ?? '')) ?>
+                  </td>
+                  <td><?= View::escape((string) ($pli['suggested_label'] ?? '')) ?></td>
+                  <td>
+                    <?php $amazonCanOrder = AmazonBusinessOrderService::canOrderItem($pli); ?>
+                    <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=ordered') ?>" class="dg-inline-form">
                       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
-                      <input type="hidden" name="group_id" value="<?= (int) ($group['id'] ?? 0) ?>">
-                      <input type="hidden" name="list_kind" value="<?= View::escape($catalogFilter) ?>">
-                      <?php if ($isActiveGroup) : ?>
-                        <button type="submit" name="article_property_group_deactivate" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Deaktivieren</button>
-                      <?php else : ?>
-                        <button type="submit" name="article_property_group_activate" value="1" class="dg-button dg-button--small dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Aktivieren</button>
+                      <input type="hidden" name="list" value="ordered">
+                      <input type="hidden" name="purchase_list_id" value="<?= (int) ($pli['id'] ?? 0) ?>">
+                      <label class="dg-field dg-field--compact">
+                        <span class="dg-visually-hidden">Bestellmenge</span>
+                        <input type="text" name="suggested_qty" inputmode="decimal" value="<?= View::escape($qtyDisplay) ?>" style="width:5.5rem" title="<?= View::escape($orderTitle) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
+                      </label>
+                      <button type="submit" name="purchase_list_ordered" value="1" class="dg-button dg-button--small" title="<?= View::escape($orderTitle) ?>"<?= !$dbConnected ? ' disabled' : '' ?><?= $ru !== '' ? ' data-order-url="' . View::escape($ru) . '" onclick="var u=this.getAttribute(\'data-order-url\'); if(u){window.open(u,\'_blank\',\'noopener\');}"' : '' ?>>Bestellen</button>
+                      <?php if ($amazonCanOrder) : ?>
+                        <button type="submit" name="purchase_list_amazon_order" value="1" class="dg-button dg-button--small dg-button--secondary" title="Über Amazon Business Ordering API bestellen (ASIN der bevorzugten Einkaufsquelle)"<?= !$dbConnected ? ' disabled' : '' ?>>Bei Amazon Business bestellen</button>
                       <?php endif; ?>
                     </form>
-                  </div>
-                </td>
-              </tr>
-            <?php endforeach; ?>
+                  </td>
+                  <td><?= View::escape((string) ($pli['reason_label'] ?? '')) ?></td>
+                  <td>
+                    <?php if ($ru !== '') : ?>
+                      <a class="dg-button dg-button--small" href="<?= View::escape($ru) ?>" target="_blank" rel="noopener"><?= View::escape((string) ($pli['reorder_label'] !== '' ? $pli['reorder_label'] : 'Shop')) ?></a>
+                    <?php else : ?>
+                      <span class="dg-muted" title="<?= View::escape($hint) ?>">—</span>
+                    <?php endif; ?>
+                  </td>
+                  <td class="dg-table__actions">
+                    <div class="dg-table__actions-group">
+                      <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=purchase') ?>" class="dg-inline-form">
+                        <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+                        <input type="hidden" name="purchase_list_id" value="<?= (int) ($pli['id'] ?? 0) ?>">
+                        <button type="submit" name="purchase_list_ignore" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Ignorieren</button>
+                      </form>
+                      <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=purchase') ?>" class="dg-inline-form">
+                        <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+                        <input type="hidden" name="list" value="purchase">
+                        <input type="hidden" name="purchase_list_id" value="<?= (int) ($pli['id'] ?? 0) ?>">
+                        <button type="submit" name="purchase_list_done" value="1" class="dg-button dg-button--small" title="Ware eingetroffen — aus Nachbestellt entfernen"<?= !$dbConnected ? ' disabled' : '' ?>>Erledigt</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              <?php endforeach; ?>
+            <?php endif; ?>
           </tbody>
         </table>
       </div>
-    <?php endif; ?>
-  </section>
-
-<?php if ($catalogView === 'purchase') : ?>
-  <p class="dg-lead">Artikel mit Nachbestellbedarf (Ziel: Mindestmenge + 1, sonst 1 Stück im Lager). „Bestellen“ öffnet den Shop, wenn eine URL hinterlegt ist; sonst erscheint ein Hinweis mit Lieferant und Menge. Nachbestellte Mengen zählen unterwegs, bis „Erledigt“.</p>
-  <?php if ($openOrderUrl !== '') : ?>
-    <script>
-      (function () {
-        var u = <?= json_encode($openOrderUrl, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>;
-        if (u) {
-          window.open(u, '_blank', 'noopener');
-        }
-      })();
-    </script>
-  <?php endif; ?>
-  <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=purchase') ?>" class="dg-inline-form dg-mb-4">
-    <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
-    <button type="submit" name="purchase_list_rebuild" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Liste aus Bestand aktualisieren</button>
-  </form>
-  <div class="dg-table-wrap">
-    <table class="dg-table dg-table--compact">
-      <thead>
-        <tr>
-          <th>Artikel</th>
-          <th>Bestand / Verfügbar / Min</th>
-          <th>Vorschlag</th>
-          <th>Menge</th>
-          <th>Grund</th>
-          <th>Nachbestellen</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <?php if ($purchaseListOpen === []) : ?>
-          <tr><td colspan="7" class="dg-muted">Keine offenen Einträge.</td></tr>
-        <?php else : ?>
-          <?php foreach ($purchaseListOpen as $pli) : ?>
-            <?php
-              $ru = trim((string) ($pli['reorder_url'] ?? ''));
-              $hint = (string) ($pli['manual_order_hint'] ?? '');
-              $orderTitle = $ru !== ''
-                ? ('Shop öffnen und als bestellt markieren' . (($pli['reorder_label'] ?? '') !== '' ? ': ' . $pli['reorder_label'] : ''))
-                : $hint;
-              $qtyDisplay = rtrim(rtrim(number_format((float) ($pli['suggested_qty'] ?? 0), 3, ',', '.'), '0'), ',');
-            ?>
-            <tr>
-              <td>
-                <?= View::escape((string) ($pli['article_number'] ?? '')) ?>
-                — <?= View::escape((string) ($pli['article_title'] ?? '')) ?>
-              </td>
-              <td>
-                <?= View::escape((string) ($pli['stock_label'] ?? '')) ?>
-                / <?= View::escape((string) ($pli['available_label'] ?? '')) ?>
-                / <?= View::escape((string) ($pli['min_label'] ?? '')) ?>
-              </td>
-              <td><?= View::escape((string) ($pli['suggested_label'] ?? '')) ?></td>
-              <td>
-                <?php $amazonCanOrder = AmazonBusinessOrderService::canOrderItem($pli); ?>
-                <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=ordered') ?>" class="dg-inline-form">
-                  <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
-                  <input type="hidden" name="list" value="ordered">
-                  <input type="hidden" name="purchase_list_id" value="<?= (int) ($pli['id'] ?? 0) ?>">
-                  <label class="dg-field dg-field--compact">
-                    <span class="dg-visually-hidden">Bestellmenge</span>
-                    <input type="text" name="suggested_qty" inputmode="decimal" value="<?= View::escape($qtyDisplay) ?>" style="width:5.5rem" title="<?= View::escape($orderTitle) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-                  </label>
-                  <button type="submit" name="purchase_list_ordered" value="1" class="dg-button dg-button--small" title="<?= View::escape($orderTitle) ?>"<?= !$dbConnected ? ' disabled' : '' ?><?= $ru !== '' ? ' data-order-url="' . View::escape($ru) . '" onclick="var u=this.getAttribute(\'data-order-url\'); if(u){window.open(u,\'_blank\',\'noopener\');}"' : '' ?>>Bestellen</button>
-                  <?php if ($amazonCanOrder) : ?>
-                    <button type="submit" name="purchase_list_amazon_order" value="1" class="dg-button dg-button--small dg-button--secondary" title="Über Amazon Business Ordering API bestellen (ASIN der bevorzugten Einkaufsquelle)"<?= !$dbConnected ? ' disabled' : '' ?>>Bei Amazon Business bestellen</button>
-                  <?php endif; ?>
-                </form>
-              </td>
-              <td><?= View::escape((string) ($pli['reason_label'] ?? '')) ?></td>
-              <td>
-                <?php if ($ru !== '') : ?>
-                  <a class="dg-button dg-button--small" href="<?= View::escape($ru) ?>" target="_blank" rel="noopener"><?= View::escape((string) ($pli['reorder_label'] !== '' ? $pli['reorder_label'] : 'Shop')) ?></a>
-                <?php else : ?>
-                  <span class="dg-muted" title="<?= View::escape($hint) ?>">—</span>
-                <?php endif; ?>
-              </td>
-              <td class="dg-table__actions">
-                <div class="dg-table__actions-group">
-                  <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=purchase') ?>" class="dg-inline-form">
-                    <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
-                    <input type="hidden" name="purchase_list_id" value="<?= (int) ($pli['id'] ?? 0) ?>">
-                    <button type="submit" name="purchase_list_ignore" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Ignorieren</button>
-                  </form>
-                  <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=purchase') ?>" class="dg-inline-form">
-                    <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
-                    <input type="hidden" name="list" value="purchase">
-                    <input type="hidden" name="purchase_list_id" value="<?= (int) ($pli['id'] ?? 0) ?>">
-                    <button type="submit" name="purchase_list_done" value="1" class="dg-button dg-button--small" title="Ware eingetroffen — aus Nachbestellt entfernen"<?= !$dbConnected ? ' disabled' : '' ?>>Erledigt</button>
-                  </form>
-                </div>
-              </td>
-            </tr>
-          <?php endforeach; ?>
-        <?php endif; ?>
-      </tbody>
-    </table>
-  </div>
+    </div>
+  </details>
 <?php elseif ($catalogView === 'ordered') : ?>
+  <?php $purchaseOrderedCount = count($purchaseListOrdered); ?>
   <p class="dg-lead">Bereits bestellt, Ware noch nicht eingetroffen — auch manuell erfassbar (z. B. Jahresvorrat / Sonderangebot), ohne dass der Artikel auf der Einkaufsliste stand. Zählt im Bestand als „Nachbestellt“, bis „Erledigt“.</p>
   <?php if ($openOrderUrl !== '') : ?>
     <script>
@@ -267,295 +277,320 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
     </script>
   <?php endif; ?>
 
-  <section class="dg-panel dg-mb-5">
-    <h3 class="dg-subsection-title">Nachbestellung manuell eintragen</h3>
-    <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=ordered') ?>" class="dg-form-grid dg-form-grid--compact">
-      <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
-      <input type="hidden" name="list" value="ordered">
-      <label class="dg-field dg-field--wide">
-        <span>Artikel (mit Lagerführung)</span>
-        <select name="manual_order_article_id" required<?= !$dbConnected || $purchaseOrderArticleOptions === [] ? ' disabled' : '' ?>>
-          <option value="">— bitte wählen —</option>
-          <?php foreach ($purchaseOrderArticleOptions as $opt) : ?>
-            <option value="<?= (int) ($opt['id'] ?? 0) ?>"><?= View::escape((string) ($opt['label'] ?? '')) ?></option>
-          <?php endforeach; ?>
-        </select>
-      </label>
-      <label class="dg-field">
-        <span>Bestellmenge</span>
-        <input type="text" name="manual_order_qty" inputmode="decimal" required placeholder="z. B. 120"<?= !$dbConnected ? ' disabled' : '' ?>>
-      </label>
-      <label class="dg-field dg-field--wide">
-        <span>Notiz (optional)</span>
-        <input type="text" name="manual_order_note" maxlength="500" placeholder="z. B. Jahresvorrat Sonderangebot"<?= !$dbConnected ? ' disabled' : '' ?>>
-      </label>
-      <div class="dg-field dg-field--actions">
-        <button type="submit" name="purchase_list_manual_order" value="1" class="dg-button dg-button--primary"<?= !$dbConnected || $purchaseOrderArticleOptions === [] ? ' disabled' : '' ?>>Als nachbestellt speichern</button>
-      </div>
-    </form>
-    <?php if ($purchaseOrderArticleOptions === []) : ?>
-      <p class="dg-muted">Keine Artikel mit Lagerführung — zuerst unter Katalog anlegen und „Lager führen“ aktivieren.</p>
-    <?php endif; ?>
-  </section>
+  <details class="dg-collapsible-form" id="dg-article-manual-order">
+    <summary class="dg-subsection-title dg-collapsible-form__summary">Nachbestellung manuell eintragen</summary>
+    <div class="dg-collapsible-form__body">
+      <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=ordered') ?>" class="dg-form dg-form-grid dg-form-grid--compact">
+        <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+        <input type="hidden" name="list" value="ordered">
+        <label class="dg-field dg-field--wide">
+          <span>Artikel (mit Lagerführung)</span>
+          <select name="manual_order_article_id" required<?= !$dbConnected || $purchaseOrderArticleOptions === [] ? ' disabled' : '' ?>>
+            <option value="">— bitte wählen —</option>
+            <?php foreach ($purchaseOrderArticleOptions as $opt) : ?>
+              <option value="<?= (int) ($opt['id'] ?? 0) ?>"><?= View::escape((string) ($opt['label'] ?? '')) ?></option>
+            <?php endforeach; ?>
+          </select>
+        </label>
+        <label class="dg-field">
+          <span>Bestellmenge</span>
+          <input type="text" name="manual_order_qty" inputmode="decimal" required placeholder="z. B. 120"<?= !$dbConnected ? ' disabled' : '' ?>>
+        </label>
+        <label class="dg-field dg-field--wide">
+          <span>Notiz (optional)</span>
+          <input type="text" name="manual_order_note" maxlength="500" placeholder="z. B. Jahresvorrat Sonderangebot"<?= !$dbConnected ? ' disabled' : '' ?>>
+        </label>
+        <div class="dg-field dg-field--actions">
+          <button type="submit" name="purchase_list_manual_order" value="1" class="dg-button dg-button--primary"<?= !$dbConnected || $purchaseOrderArticleOptions === [] ? ' disabled' : '' ?>>Als nachbestellt speichern</button>
+        </div>
+      </form>
+      <?php if ($purchaseOrderArticleOptions === []) : ?>
+        <p class="dg-muted">Keine Artikel mit Lagerführung — zuerst unter Katalog anlegen und „Lager führen“ aktivieren.</p>
+      <?php endif; ?>
+    </div>
+  </details>
 
-  <div class="dg-table-wrap">
-    <table class="dg-table dg-table--compact">
-      <thead>
-        <tr>
-          <th>Artikel</th>
-          <th>Bestand / Verfügbar / Min</th>
-          <th>Nachbestellt</th>
-          <th>Shop</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <?php if ($purchaseListOrdered === []) : ?>
-          <tr><td colspan="5" class="dg-muted">Keine nachbestellten Einträge.</td></tr>
-        <?php else : ?>
-          <?php foreach ($purchaseListOrdered as $pli) : ?>
-            <?php
-              $ru = trim((string) ($pli['reorder_url'] ?? ''));
-              $qtyDisplay = rtrim(rtrim(number_format((float) ($pli['suggested_qty'] ?? 0), 3, ',', '.'), '0'), ',');
-              $note = trim((string) ($pli['note'] ?? ''));
-              $extOrderId = trim((string) ($pli['external_order_id'] ?? ''));
-              $extOrderChannel = trim((string) ($pli['external_order_channel'] ?? ''));
-            ?>
+  <details class="dg-collapsible-form" open id="dg-article-ordered-list">
+    <summary class="dg-subsection-title dg-collapsible-form__summary">
+      Nachbestellt (<?= $purchaseOrderedCount ?>)
+    </summary>
+    <div class="dg-collapsible-form__body">
+      <div class="dg-table-wrap">
+        <table class="dg-table dg-table--compact">
+          <thead>
             <tr>
-              <td>
-                <?= View::escape((string) ($pli['article_number'] ?? '')) ?>
-                — <?= View::escape((string) ($pli['article_title'] ?? '')) ?>
-                <?php if ($note !== '') : ?>
-                  <br><small class="dg-muted"><?= View::escape($note) ?></small>
-                <?php endif; ?>
-                <?php if ($extOrderId !== '') : ?>
-                  <br><small class="dg-muted" title="<?= View::escape($extOrderChannel !== '' ? $extOrderChannel : 'externe Bestellreferenz') ?>">Bestellnr.<?= $extOrderChannel === PurchaseListRepository::CHANNEL_AMAZON_BUSINESS ? ' Amazon Business' : '' ?>: <?= View::escape($extOrderId) ?></small>
-                <?php endif; ?>
-              </td>
-              <td>
-                <?= View::escape((string) ($pli['stock_label'] ?? '')) ?>
-                / <?= View::escape((string) ($pli['available_label'] ?? '')) ?>
-                / <?= View::escape((string) ($pli['min_label'] ?? '')) ?>
-              </td>
-              <td>
-                <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=ordered') ?>" class="dg-inline-form">
-                  <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
-                  <input type="hidden" name="list" value="ordered">
-                  <input type="hidden" name="purchase_list_id" value="<?= (int) ($pli['id'] ?? 0) ?>">
-                  <label class="dg-field dg-field--compact">
-                    <span class="dg-visually-hidden">Nachbestellte Menge</span>
-                    <input type="text" name="suggested_qty" inputmode="decimal" value="<?= View::escape($qtyDisplay) ?>" style="width:5.5rem"<?= !$dbConnected ? ' disabled' : '' ?>>
-                    <span class="dg-muted"><?= View::escape((string) ($pli['unit'] ?? '')) ?></span>
-                  </label>
-                  <button type="submit" name="purchase_list_qty" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Speichern</button>
-                </form>
-              </td>
-              <td>
-                <?php if ($ru !== '') : ?>
-                  <a class="dg-button dg-button--small" href="<?= View::escape($ru) ?>" target="_blank" rel="noopener"><?= View::escape((string) ($pli['reorder_label'] !== '' ? $pli['reorder_label'] : 'Shop')) ?></a>
-                <?php else : ?>
-                  <span class="dg-muted">—</span>
-                <?php endif; ?>
-              </td>
-              <td class="dg-table__actions">
-                <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=ordered') ?>" class="dg-inline-form">
-                  <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
-                  <input type="hidden" name="list" value="ordered">
-                  <input type="hidden" name="purchase_list_id" value="<?= (int) ($pli['id'] ?? 0) ?>">
-                  <button type="submit" name="purchase_list_done" value="1" class="dg-button dg-button--small" title="Ware eingetroffen"<?= !$dbConnected ? ' disabled' : '' ?>>Erledigt</button>
-                </form>
-              </td>
+              <th>Artikel</th>
+              <th>Bestand / Verfügbar / Min</th>
+              <th>Nachbestellt</th>
+              <th>Shop</th>
+              <th></th>
             </tr>
-          <?php endforeach; ?>
-        <?php endif; ?>
-      </tbody>
-    </table>
-  </div>
-<?php elseif ($catalogView === 'ignored') : ?>
-  <p class="dg-lead">Ignorierte Artikel erscheinen nicht wieder auf der Einkaufsliste, bis sie reaktiviert werden.</p>
-  <div class="dg-table-wrap">
-    <table class="dg-table dg-table--compact">
-      <thead>
-        <tr>
-          <th>Artikel</th>
-          <th>Bestand / Verfügbar / Min</th>
-          <th>Grund</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <?php if ($purchaseListIgnored === []) : ?>
-          <tr><td colspan="4" class="dg-muted">Keine ignorierten Einträge.</td></tr>
-        <?php else : ?>
-          <?php foreach ($purchaseListIgnored as $pli) : ?>
-            <tr>
-              <td>
-                <?= View::escape((string) ($pli['article_number'] ?? '')) ?>
-                — <?= View::escape((string) ($pli['article_title'] ?? '')) ?>
-              </td>
-              <td>
-                <?= View::escape((string) ($pli['stock_label'] ?? '')) ?>
-                / <?= View::escape((string) ($pli['available_label'] ?? '')) ?>
-                / <?= View::escape((string) ($pli['min_label'] ?? '')) ?>
-              </td>
-              <td><?= View::escape((string) ($pli['reason_label'] ?? '')) ?></td>
-              <td class="dg-table__actions">
-                <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=ignored') ?>" class="dg-inline-form">
-                  <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
-                  <input type="hidden" name="purchase_list_id" value="<?= (int) ($pli['id'] ?? 0) ?>">
-                  <button type="submit" name="purchase_list_restore" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Wieder aktivieren</button>
-                </form>
-              </td>
-            </tr>
-          <?php endforeach; ?>
-        <?php endif; ?>
-      </tbody>
-    </table>
-  </div>
-<?php else : ?>
-
-  <nav class="dg-subtabs" aria-label="Katalogfilter">
-    <?php foreach (['all' => 'Alle', 'service' => 'Leistungen', 'product' => 'Artikel'] as $kindKey => $kindLabel) : ?>
-      <a
-        href="<?= View::escape($catalogBaseUrl . ($kindKey !== 'all' ? '&kind=' . rawurlencode($kindKey) : '')) ?>"
-        class="dg-subtabs__link<?= $catalogFilter === $kindKey ? ' is-active' : '' ?>"
-        <?= $catalogFilter === $kindKey ? 'aria-current="page"' : '' ?>
-      ><?= View::escape($kindLabel) ?></a>
-    <?php endforeach; ?>
-  </nav>
-
-  <div class="dg-table-wrap">
-    <table class="dg-table dg-table--compact">
-      <thead>
-        <tr>
-          <th>Art</th>
-          <th>Nr.</th>
-          <th>Bezeichnung</th>
-          <th>Einheit</th>
-          <th>Steuer</th>
-          <th>Preis (brutto)</th>
-          <th>Dauer</th>
-          <th>Bestand</th>
-          <th>Positionscode</th>
-          <th>Bereich</th>
-          <th>Online</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <?php if ($calendarArticles === []) : ?>
-          <tr><td colspan="12" class="dg-muted">Noch keine Einträge angelegt.</td></tr>
-        <?php else : ?>
-          <?php foreach ($calendarArticles as $article) : ?>
-            <tr>
-              <td><?= View::escape((string) ($article['kind_label'] ?? '')) ?></td>
-              <td><?= View::escape((string) ($article['article_number'] ?? '')) ?></td>
-              <td><?= View::escape((string) $article['title']) ?></td>
-              <td><?= View::escape((string) ($article['unit'] ?? '')) ?></td>
-              <td><?= View::escape((string) ($article['tax_label'] ?? '')) ?></td>
-              <td><?= View::escape((string) ($article['price_label'] ?? '')) ?></td>
-              <td><?= View::escape((string) ($article['duration_label'] ?? '')) ?></td>
-              <td><?php
-                $showFixed = !empty($article['is_fixed_asset']);
-                $showStock = !empty($article['track_stock']);
-              ?>
-              <?php if ($showFixed) : ?>
-                <span class="dg-badge">Anlage</span><?php if ($showStock) : ?><br><?php endif; ?>
-              <?php endif; ?>
-              <?php if ($showStock) : ?>
-                <?= View::escape((string) ($article['stock_label'] ?? '')) ?>
-                <?php if ((float) ($article['reserved_qty'] ?? 0) > 0 || (float) ($article['in_transit_qty'] ?? 0) > 0 || (float) ($article['on_order_qty'] ?? 0) > 0) : ?>
-                  <br><small class="dg-muted">Res. <?= View::escape((string) ($article['reserved_label'] ?? '0')) ?>
-                  · Auslief. <?= View::escape((string) ($article['in_transit_label'] ?? '0')) ?>
-                  · Nachbest. <?= View::escape((string) ($article['on_order_label'] ?? '0')) ?>
-                  · Verf. <?= View::escape((string) ($article['available_label'] ?? '')) ?></small>
-                <?php endif; ?>
-                <?php if (!empty($article['is_low_stock'])) : ?> <span class="dg-badge dg-badge--warning">Min.</span><?php endif; ?>
+          </thead>
+          <tbody>
+            <?php if ($purchaseListOrdered === []) : ?>
+              <tr><td colspan="5" class="dg-muted">Keine nachbestellten Einträge.</td></tr>
+            <?php else : ?>
+              <?php foreach ($purchaseListOrdered as $pli) : ?>
                 <?php
-                  $reorderUrl = trim((string) ($article['reorder_url'] ?? ''));
-                  $reorderLabel = trim((string) ($article['reorder_label'] ?? ''));
-                  $hasSource = !empty($article['has_purchase_source']);
-                  $onOrderQty = (float) ($article['on_order_qty'] ?? 0);
-                  $isLowStock = !empty($article['is_low_stock']);
+                  $ru = trim((string) ($pli['reorder_url'] ?? ''));
+                  $qtyDisplay = rtrim(rtrim(number_format((float) ($pli['suggested_qty'] ?? 0), 3, ',', '.'), '0'), ',');
+                  $note = trim((string) ($pli['note'] ?? ''));
+                  $extOrderId = trim((string) ($pli['external_order_id'] ?? ''));
+                  $extOrderChannel = trim((string) ($pli['external_order_channel'] ?? ''));
                 ?>
-                <?php if ($onOrderQty > 0.0005) : ?>
-                  <br><a class="dg-button dg-button--small dg-button--secondary" href="<?= View::escape($catalogBaseUrl . '&list=ordered') ?>" title="Unterwegs — Menge unter Nachbestellt anpassen">Nachbestellt</a>
-                <?php elseif ($isLowStock && $reorderUrl !== '') : ?>
-                  <br><a class="dg-button dg-button--small" href="<?= View::escape($reorderUrl) ?>" target="_blank" rel="noopener" title="<?= View::escape($reorderLabel !== '' ? $reorderLabel : 'Shop') ?>">Nachbestellen</a>
-                <?php elseif ($isLowStock && $hasSource) : ?>
-                  <br><small class="dg-muted" title="Shop-URL optional — Chef recherchiert und bestellt manuell">Nachbestellen<?= $reorderLabel !== '' ? ': ' . View::escape($reorderLabel) : '' ?></small>
-                <?php elseif ($isLowStock) : ?>
-                  <br><small class="dg-muted">Nachbestellen (manuell)</small>
-                <?php endif; ?>
-              <?php elseif (!$showFixed) : ?>—<?php endif; ?></td>
-              <td><?= !empty($article['stock_position_code']) ? View::escape((string) $article['stock_position_code']) : '—' ?></td>
-              <td><?= View::escape($areaNames[(int) ($article['area_id'] ?? 0)] ?? '—') ?></td>
-              <td><?= CalendarArticleRepository::isPriceListOnline($article) ? 'Ja' : 'Nein' ?></td>
-              <td class="dg-table__actions">
-                <div class="dg-table__actions-group">
-                <button
-                  type="button"
-                  class="dg-button dg-button--small dg-cal-edit-article"
-                  data-article-id="<?= (int) $article['id'] ?>"
-                  data-article="<?= View::escape(json_encode([
-                      'id' => (int) $article['id'],
-                      'article_number' => (string) ($article['article_number'] ?? ''),
-                      'catalog_kind' => (string) ($article['catalog_kind'] ?? CalendarArticleCatalog::KIND_SERVICE),
-                      'gtin' => (string) ($article['gtin'] ?? ''),
-                      'title' => (string) $article['title'],
-                      'description' => (string) ($article['description'] ?? ''),
-                      'note' => (string) ($article['note'] ?? ''),
-                      'warranty_kind' => (string) ($article['warranty_kind'] ?? ArticleWarranty::KIND_NONE),
-                      'warranty_months' => (int) ($article['warranty_months'] ?? 0),
-                      'warranty_text' => (string) ($article['warranty_text'] ?? ''),
-                      'unit' => (string) ($article['unit'] ?? 'Stück'),
-                      'tax_type' => (string) ($article['tax_type'] ?? 'ust19'),
-                      'price_gross' => (float) ($article['price_gross'] ?? 0),
-                      'work_minutes' => (int) $article['work_minutes'],
-                      'area_id' => (int) $article['area_id'],
-                      'sort_order' => (int) $article['sort_order'],
-                      'is_active' => (int) $article['is_active'],
-                      'price_list_online' => CalendarArticleRepository::isPriceListOnline($article) ? 1 : 0,
-                      'track_stock' => (int) ($article['track_stock'] ?? 0),
-                      'track_lot' => !empty($article['track_lot']) ? 1 : 0,
-                      'track_serial' => !empty($article['track_serial']) ? 1 : 0,
-                      'track_expiry' => !empty($article['track_expiry']) ? 1 : 0,
-                      'stock_lots' => $article['stock_lots'] ?? [],
-                      'is_fixed_asset' => !empty($article['is_fixed_asset']) ? 1 : 0,
-                      'fixed_asset_afa_preset' => (string) ($article['fixed_asset_afa_preset'] ?? ''),
-                      'fixed_asset_useful_life_years' => $article['fixed_asset_useful_life_years'] ?? null,
-                      'variant_parent_id' => $article['variant_parent_id'] ?? null,
-                      'variant_label' => (string) ($article['variant_label'] ?? ''),
-                      'pack_units' => $article['pack_units'] ?? [],
-                      'min_stock' => (float) ($article['min_stock'] ?? 0),
-                      'stock_location_id' => (int) ($article['stock_location_id'] ?? 0),
-                      'stock_hall_id' => (int) ($article['stock_hall_id'] ?? 0),
-                      'stock_shelf_id' => (int) ($article['stock_shelf_id'] ?? 0),
-                      'stock_place_id' => (int) ($article['stock_place_id'] ?? 0),
-                      'stock_place_mode' => (string) ($article['stock_place_mode'] ?? 'flexible'),
-                      'stock_ort' => (string) ($article['stock_ort'] ?? ''),
-                      'stock_halle' => (string) ($article['stock_halle'] ?? ''),
-                      'stock_regal' => (string) ($article['stock_regal'] ?? ''),
-                      'stock_platz' => (string) ($article['stock_platz'] ?? ''),
-                      'purchase_sources' => $article['purchase_sources'] ?? [],
-                      'property_values' => $article['property_values'] ?? [],
-                      'reorder_url' => (string) ($article['reorder_url'] ?? ''),
-                  ], JSON_THROW_ON_ERROR)) ?>"
-                >Bearbeiten</button>
-                <form method="post" action="<?= View::escape($catalogBaseUrl) ?>" class="dg-inline-form">
-                  <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
-                  <input type="hidden" name="list_kind" value="<?= View::escape($catalogFilter) ?>">
-                  <input type="hidden" name="article_id" value="<?= (int) $article['id'] ?>">
-                  <button type="submit" name="articles_delete" value="1" class="dg-button dg-button--danger dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Löschen</button>
-                </form>
-                </div>
-              </td>
+                <tr>
+                  <td>
+                    <?= View::escape((string) ($pli['article_number'] ?? '')) ?>
+                    — <?= View::escape((string) ($pli['article_title'] ?? '')) ?>
+                    <?php if ($note !== '') : ?>
+                      <br><small class="dg-muted"><?= View::escape($note) ?></small>
+                    <?php endif; ?>
+                    <?php if ($extOrderId !== '') : ?>
+                      <br><small class="dg-muted" title="<?= View::escape($extOrderChannel !== '' ? $extOrderChannel : 'externe Bestellreferenz') ?>">Bestellnr.<?= $extOrderChannel === PurchaseListRepository::CHANNEL_AMAZON_BUSINESS ? ' Amazon Business' : '' ?>: <?= View::escape($extOrderId) ?></small>
+                    <?php endif; ?>
+                  </td>
+                  <td>
+                    <?= View::escape((string) ($pli['stock_label'] ?? '')) ?>
+                    / <?= View::escape((string) ($pli['available_label'] ?? '')) ?>
+                    / <?= View::escape((string) ($pli['min_label'] ?? '')) ?>
+                  </td>
+                  <td>
+                    <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=ordered') ?>" class="dg-inline-form">
+                      <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+                      <input type="hidden" name="list" value="ordered">
+                      <input type="hidden" name="purchase_list_id" value="<?= (int) ($pli['id'] ?? 0) ?>">
+                      <label class="dg-field dg-field--compact">
+                        <span class="dg-visually-hidden">Nachbestellte Menge</span>
+                        <input type="text" name="suggested_qty" inputmode="decimal" value="<?= View::escape($qtyDisplay) ?>" style="width:5.5rem"<?= !$dbConnected ? ' disabled' : '' ?>>
+                        <span class="dg-muted"><?= View::escape((string) ($pli['unit'] ?? '')) ?></span>
+                      </label>
+                      <button type="submit" name="purchase_list_qty" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Speichern</button>
+                    </form>
+                  </td>
+                  <td>
+                    <?php if ($ru !== '') : ?>
+                      <a class="dg-button dg-button--small" href="<?= View::escape($ru) ?>" target="_blank" rel="noopener"><?= View::escape((string) ($pli['reorder_label'] !== '' ? $pli['reorder_label'] : 'Shop')) ?></a>
+                    <?php else : ?>
+                      <span class="dg-muted">—</span>
+                    <?php endif; ?>
+                  </td>
+                  <td class="dg-table__actions">
+                    <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=ordered') ?>" class="dg-inline-form">
+                      <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+                      <input type="hidden" name="list" value="ordered">
+                      <input type="hidden" name="purchase_list_id" value="<?= (int) ($pli['id'] ?? 0) ?>">
+                      <button type="submit" name="purchase_list_done" value="1" class="dg-button dg-button--small" title="Ware eingetroffen"<?= !$dbConnected ? ' disabled' : '' ?>>Erledigt</button>
+                    </form>
+                  </td>
+                </tr>
+              <?php endforeach; ?>
+            <?php endif; ?>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+<?php elseif ($catalogView === 'ignored') : ?>
+  <?php $purchaseIgnoredCount = count($purchaseListIgnored); ?>
+  <details class="dg-collapsible-form" open id="dg-article-ignored-list">
+    <summary class="dg-subsection-title dg-collapsible-form__summary">
+      Ignoriert (<?= $purchaseIgnoredCount ?>)
+    </summary>
+    <div class="dg-collapsible-form__body">
+      <p class="dg-lead">Ignorierte Artikel erscheinen nicht wieder auf der Einkaufsliste, bis sie reaktiviert werden.</p>
+      <div class="dg-table-wrap">
+        <table class="dg-table dg-table--compact">
+          <thead>
+            <tr>
+              <th>Artikel</th>
+              <th>Bestand / Verfügbar / Min</th>
+              <th>Grund</th>
+              <th></th>
             </tr>
-          <?php endforeach; ?>
-        <?php endif; ?>
-      </tbody>
-    </table>
-  </div>
+          </thead>
+          <tbody>
+            <?php if ($purchaseListIgnored === []) : ?>
+              <tr><td colspan="4" class="dg-muted">Keine ignorierten Einträge.</td></tr>
+            <?php else : ?>
+              <?php foreach ($purchaseListIgnored as $pli) : ?>
+                <tr>
+                  <td>
+                    <?= View::escape((string) ($pli['article_number'] ?? '')) ?>
+                    — <?= View::escape((string) ($pli['article_title'] ?? '')) ?>
+                  </td>
+                  <td>
+                    <?= View::escape((string) ($pli['stock_label'] ?? '')) ?>
+                    / <?= View::escape((string) ($pli['available_label'] ?? '')) ?>
+                    / <?= View::escape((string) ($pli['min_label'] ?? '')) ?>
+                  </td>
+                  <td><?= View::escape((string) ($pli['reason_label'] ?? '')) ?></td>
+                  <td class="dg-table__actions">
+                    <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=ignored') ?>" class="dg-inline-form">
+                      <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+                      <input type="hidden" name="purchase_list_id" value="<?= (int) ($pli['id'] ?? 0) ?>">
+                      <button type="submit" name="purchase_list_restore" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Wieder aktivieren</button>
+                    </form>
+                  </td>
+                </tr>
+              <?php endforeach; ?>
+            <?php endif; ?>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+<?php else : ?>
+  <?php $catalogArticleCount = count($calendarArticles); ?>
+
+  <details class="dg-collapsible-form" open id="dg-article-catalog-list">
+    <summary class="dg-subsection-title dg-collapsible-form__summary">
+      Katalog (<?= $catalogArticleCount ?>)
+    </summary>
+    <div class="dg-collapsible-form__body">
+      <nav class="dg-subtabs" aria-label="Katalogfilter">
+        <?php foreach (['all' => 'Alle', 'service' => 'Leistungen', 'product' => 'Artikel'] as $kindKey => $kindLabel) : ?>
+          <a
+            href="<?= View::escape($catalogBaseUrl . ($kindKey !== 'all' ? '&kind=' . rawurlencode($kindKey) : '')) ?>"
+            class="dg-subtabs__link<?= $catalogFilter === $kindKey ? ' is-active' : '' ?>"
+            <?= $catalogFilter === $kindKey ? 'aria-current="page"' : '' ?>
+          ><?= View::escape($kindLabel) ?></a>
+        <?php endforeach; ?>
+      </nav>
+
+      <div class="dg-table-wrap">
+        <table class="dg-table dg-table--compact">
+          <thead>
+            <tr>
+              <th>Art</th>
+              <th>Nr.</th>
+              <th>Bezeichnung</th>
+              <th>Einheit</th>
+              <th>Steuer</th>
+              <th>Preis (brutto)</th>
+              <th>Dauer</th>
+              <th>Bestand</th>
+              <th>Positionscode</th>
+              <th>Bereich</th>
+              <th>Online</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php if ($calendarArticles === []) : ?>
+              <tr><td colspan="12" class="dg-muted">Noch keine Einträge angelegt.</td></tr>
+            <?php else : ?>
+              <?php foreach ($calendarArticles as $article) : ?>
+                <tr>
+                  <td><?= View::escape((string) ($article['kind_label'] ?? '')) ?></td>
+                  <td><?= View::escape((string) ($article['article_number'] ?? '')) ?></td>
+                  <td><?= View::escape((string) $article['title']) ?></td>
+                  <td><?= View::escape((string) ($article['unit'] ?? '')) ?></td>
+                  <td><?= View::escape((string) ($article['tax_label'] ?? '')) ?></td>
+                  <td><?= View::escape((string) ($article['price_label'] ?? '')) ?></td>
+                  <td><?= View::escape((string) ($article['duration_label'] ?? '')) ?></td>
+                  <td><?php
+                    $showFixed = !empty($article['is_fixed_asset']);
+                    $showStock = !empty($article['track_stock']);
+                  ?>
+                  <?php if ($showFixed) : ?>
+                    <span class="dg-badge">Anlage</span><?php if ($showStock) : ?><br><?php endif; ?>
+                  <?php endif; ?>
+                  <?php if ($showStock) : ?>
+                    <?= View::escape((string) ($article['stock_label'] ?? '')) ?>
+                    <?php if ((float) ($article['reserved_qty'] ?? 0) > 0 || (float) ($article['in_transit_qty'] ?? 0) > 0 || (float) ($article['on_order_qty'] ?? 0) > 0) : ?>
+                      <br><small class="dg-muted">Res. <?= View::escape((string) ($article['reserved_label'] ?? '0')) ?>
+                      · Auslief. <?= View::escape((string) ($article['in_transit_label'] ?? '0')) ?>
+                      · Nachbest. <?= View::escape((string) ($article['on_order_label'] ?? '0')) ?>
+                      · Verf. <?= View::escape((string) ($article['available_label'] ?? '')) ?></small>
+                    <?php endif; ?>
+                    <?php if (!empty($article['is_low_stock'])) : ?> <span class="dg-badge dg-badge--warning">Min.</span><?php endif; ?>
+                    <?php
+                      $reorderUrl = trim((string) ($article['reorder_url'] ?? ''));
+                      $reorderLabel = trim((string) ($article['reorder_label'] ?? ''));
+                      $hasSource = !empty($article['has_purchase_source']);
+                      $onOrderQty = (float) ($article['on_order_qty'] ?? 0);
+                      $isLowStock = !empty($article['is_low_stock']);
+                    ?>
+                    <?php if ($onOrderQty > 0.0005) : ?>
+                      <br><a class="dg-button dg-button--small dg-button--secondary" href="<?= View::escape($catalogBaseUrl . '&list=ordered') ?>" title="Unterwegs — Menge unter Nachbestellt anpassen">Nachbestellt</a>
+                    <?php elseif ($isLowStock && $reorderUrl !== '') : ?>
+                      <br><a class="dg-button dg-button--small" href="<?= View::escape($reorderUrl) ?>" target="_blank" rel="noopener" title="<?= View::escape($reorderLabel !== '' ? $reorderLabel : 'Shop') ?>">Nachbestellen</a>
+                    <?php elseif ($isLowStock && $hasSource) : ?>
+                      <br><small class="dg-muted" title="Shop-URL optional — Chef recherchiert und bestellt manuell">Nachbestellen<?= $reorderLabel !== '' ? ': ' . View::escape($reorderLabel) : '' ?></small>
+                    <?php elseif ($isLowStock) : ?>
+                      <br><small class="dg-muted">Nachbestellen (manuell)</small>
+                    <?php endif; ?>
+                  <?php elseif (!$showFixed) : ?>—<?php endif; ?></td>
+                  <td><?= !empty($article['stock_position_code']) ? View::escape((string) $article['stock_position_code']) : '—' ?></td>
+                  <td><?= View::escape($areaNames[(int) ($article['area_id'] ?? 0)] ?? '—') ?></td>
+                  <td><?= CalendarArticleRepository::isPriceListOnline($article) ? 'Ja' : 'Nein' ?></td>
+                  <td class="dg-table__actions">
+                    <div class="dg-table__actions-group">
+                    <button
+                      type="button"
+                      class="dg-button dg-button--small dg-cal-edit-article"
+                      data-article-id="<?= (int) $article['id'] ?>"
+                      data-article="<?= View::escape(json_encode([
+                          'id' => (int) $article['id'],
+                          'article_number' => (string) ($article['article_number'] ?? ''),
+                          'catalog_kind' => (string) ($article['catalog_kind'] ?? CalendarArticleCatalog::KIND_SERVICE),
+                          'gtin' => (string) ($article['gtin'] ?? ''),
+                          'title' => (string) $article['title'],
+                          'description' => (string) ($article['description'] ?? ''),
+                          'note' => (string) ($article['note'] ?? ''),
+                          'warranty_kind' => (string) ($article['warranty_kind'] ?? ArticleWarranty::KIND_NONE),
+                          'warranty_months' => (int) ($article['warranty_months'] ?? 0),
+                          'warranty_text' => (string) ($article['warranty_text'] ?? ''),
+                          'unit' => (string) ($article['unit'] ?? 'Stück'),
+                          'tax_type' => (string) ($article['tax_type'] ?? 'ust19'),
+                          'price_gross' => (float) ($article['price_gross'] ?? 0),
+                          'work_minutes' => (int) $article['work_minutes'],
+                          'area_id' => (int) $article['area_id'],
+                          'sort_order' => (int) $article['sort_order'],
+                          'is_active' => (int) $article['is_active'],
+                          'price_list_online' => CalendarArticleRepository::isPriceListOnline($article) ? 1 : 0,
+                          'track_stock' => (int) ($article['track_stock'] ?? 0),
+                          'track_lot' => !empty($article['track_lot']) ? 1 : 0,
+                          'track_serial' => !empty($article['track_serial']) ? 1 : 0,
+                          'track_expiry' => !empty($article['track_expiry']) ? 1 : 0,
+                          'stock_lots' => $article['stock_lots'] ?? [],
+                          'is_fixed_asset' => !empty($article['is_fixed_asset']) ? 1 : 0,
+                          'fixed_asset_afa_preset' => (string) ($article['fixed_asset_afa_preset'] ?? ''),
+                          'fixed_asset_useful_life_years' => $article['fixed_asset_useful_life_years'] ?? null,
+                          'variant_parent_id' => $article['variant_parent_id'] ?? null,
+                          'variant_label' => (string) ($article['variant_label'] ?? ''),
+                          'pack_units' => $article['pack_units'] ?? [],
+                          'min_stock' => (float) ($article['min_stock'] ?? 0),
+                          'stock_location_id' => (int) ($article['stock_location_id'] ?? 0),
+                          'stock_hall_id' => (int) ($article['stock_hall_id'] ?? 0),
+                          'stock_shelf_id' => (int) ($article['stock_shelf_id'] ?? 0),
+                          'stock_place_id' => (int) ($article['stock_place_id'] ?? 0),
+                          'stock_place_mode' => (string) ($article['stock_place_mode'] ?? 'flexible'),
+                          'stock_ort' => (string) ($article['stock_ort'] ?? ''),
+                          'stock_halle' => (string) ($article['stock_halle'] ?? ''),
+                          'stock_regal' => (string) ($article['stock_regal'] ?? ''),
+                          'stock_platz' => (string) ($article['stock_platz'] ?? ''),
+                          'purchase_sources' => $article['purchase_sources'] ?? [],
+                          'property_values' => $article['property_values'] ?? [],
+                          'reorder_url' => (string) ($article['reorder_url'] ?? ''),
+                      ], JSON_THROW_ON_ERROR)) ?>"
+                    >Bearbeiten</button>
+                    <form method="post" action="<?= View::escape($catalogBaseUrl) ?>" class="dg-inline-form">
+                      <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+                      <input type="hidden" name="list_kind" value="<?= View::escape($catalogFilter) ?>">
+                      <input type="hidden" name="article_id" value="<?= (int) $article['id'] ?>">
+                      <button type="submit" name="articles_delete" value="1" class="dg-button dg-button--danger dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Löschen</button>
+                    </form>
+                    </div>
+                  </td>
+                </tr>
+              <?php endforeach; ?>
+            <?php endif; ?>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
 
   <details class="dg-collapsible-form" id="dg-article-form-panel">
     <summary class="dg-subsection-title dg-collapsible-form__summary" id="dg-article-form-title">Neu anlegen</summary>
@@ -974,42 +1009,46 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
       <button type="button" class="dg-button" id="dg-article-cancel" hidden>Abbrechen</button>
     </div>
   </form>
+    </div>
+  </details>
 
-  <h3 class="dg-subsection-title">Import aus Datei</h3>
-  <form class="dg-form" method="post" action="<?= View::escape($catalogBaseUrl) ?>" enctype="multipart/form-data">
-    <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
-    <input type="hidden" name="list_kind" value="<?= View::escape($catalogFilter) ?>">
-    <p class="dg-field-hint">
-      Leistungskatalog importieren: <?= View::escape($importFormats) ?>. Spalten werden flexibel erkannt
-      (Artikelnummer, Bezeichnung, Einheit, Steuerart, VK brutto/netto, optional Arbeitszeit).
-      Mit Artikelnummer: Aktualisierung bestehender Einträge. Ohne Nummer: Vergabe aus dem Nummernkreis (Artikel/Leistung).
-      Bei PDF muss der Text tabellarisch lesbar sein — sonst bitte Excel oder CSV exportieren.
-      <a href="/api/calendar-articles-template.csv">CSV-Vorlage</a> ·
-      <a href="/api/calendar-articles-template.json">JSON-Vorlage</a>
-    </p>
-    <div class="dg-form-grid">
-      <label class="dg-field">
-        <span>Datei *</span>
-        <input type="file" name="import_file" accept=".csv,.txt,.xlsx,.xls,.xml,.json,.pdf,text/csv,application/json,application/xml,text/xml,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required<?= !$dbConnected ? ' disabled' : '' ?>>
-      </label>
-      <?php if ($staffMode && $calendarAreas !== []) : ?>
-        <label class="dg-field">
-          <span>Standard-Bereich (optional)</span>
-          <select name="import_area_id"<?= !$dbConnected ? ' disabled' : '' ?>>
-            <option value="0">— Kein Bereich —</option>
-            <?php foreach ($calendarAreas as $area) : ?>
-              <?php if (empty($area['is_active'])) { continue; } ?>
-              <option value="<?= (int) $area['id'] ?>"><?= View::escape((string) $area['name']) ?></option>
-            <?php endforeach; ?>
-          </select>
-          <small class="dg-field-hint">Wird gesetzt, wenn in der Datei kein Bereich enthalten ist.</small>
-        </label>
-      <?php endif; ?>
-    </div>
-    <div class="dg-form-actions">
-      <button type="submit" name="articles_import" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Import starten</button>
-    </div>
-  </form>
+  <details class="dg-collapsible-form" id="dg-article-import-panel">
+    <summary class="dg-subsection-title dg-collapsible-form__summary">Import aus Datei</summary>
+    <div class="dg-collapsible-form__body">
+      <form class="dg-form" method="post" action="<?= View::escape($catalogBaseUrl) ?>" enctype="multipart/form-data">
+        <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+        <input type="hidden" name="list_kind" value="<?= View::escape($catalogFilter) ?>">
+        <p class="dg-field-hint">
+          Leistungskatalog importieren: <?= View::escape($importFormats) ?>. Spalten werden flexibel erkannt
+          (Artikelnummer, Bezeichnung, Einheit, Steuerart, VK brutto/netto, optional Arbeitszeit).
+          Mit Artikelnummer: Aktualisierung bestehender Einträge. Ohne Nummer: Vergabe aus dem Nummernkreis (Artikel/Leistung).
+          Bei PDF muss der Text tabellarisch lesbar sein — sonst bitte Excel oder CSV exportieren.
+          <a href="/api/calendar-articles-template.csv">CSV-Vorlage</a> ·
+          <a href="/api/calendar-articles-template.json">JSON-Vorlage</a>
+        </p>
+        <div class="dg-form-grid">
+          <label class="dg-field">
+            <span>Datei *</span>
+            <input type="file" name="import_file" accept=".csv,.txt,.xlsx,.xls,.xml,.json,.pdf,text/csv,application/json,application/xml,text/xml,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required<?= !$dbConnected ? ' disabled' : '' ?>>
+          </label>
+          <?php if ($staffMode && $calendarAreas !== []) : ?>
+            <label class="dg-field">
+              <span>Standard-Bereich (optional)</span>
+              <select name="import_area_id"<?= !$dbConnected ? ' disabled' : '' ?>>
+                <option value="0">— Kein Bereich —</option>
+                <?php foreach ($calendarAreas as $area) : ?>
+                  <?php if (empty($area['is_active'])) { continue; } ?>
+                  <option value="<?= (int) $area['id'] ?>"><?= View::escape((string) $area['name']) ?></option>
+                <?php endforeach; ?>
+              </select>
+              <small class="dg-field-hint">Wird gesetzt, wenn in der Datei kein Bereich enthalten ist.</small>
+            </label>
+          <?php endif; ?>
+        </div>
+        <div class="dg-form-actions">
+          <button type="submit" name="articles_import" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Import starten</button>
+        </div>
+      </form>
     </div>
   </details>
 <?php endif; ?>
