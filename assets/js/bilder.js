@@ -17,10 +17,31 @@
       }
     });
     if (fileField) {
-      fd.append('file', fileField.blob, fileField.name);
+      fd.append('file', fileField.blob, fileField.name || 'upload.bin');
     }
     return fetch(apiUrl, { method: 'POST', body: fd, credentials: 'same-origin' }).then(function (r) {
-      return r.json();
+      return r.text().then(function (text) {
+        var data = null;
+        if (text) {
+          try {
+            data = JSON.parse(text);
+          } catch (err) {
+            throw new Error(
+              r.status >= 500
+                ? 'Serverfehler beim Speichern (HTTP ' + r.status + ').'
+                : 'Unerwartete Antwort vom Server (kein JSON).'
+            );
+          }
+        }
+        if (!data || typeof data !== 'object') {
+          throw new Error('Leere Antwort vom Server.');
+        }
+        if (!r.ok && data.success !== false) {
+          data.success = false;
+          data.message = data.message || ('HTTP ' + r.status);
+        }
+        return data;
+      });
     });
   }
 
@@ -133,15 +154,33 @@
   function runUpload(file, extra) {
     var fields = extra || {};
     var saveBtn = document.getElementById('dg-media-save-primary');
-    if (saveBtn) saveBtn.disabled = true;
-    maybeShrinkBeforeUpload(file).then(function (prepared) {
-      post('upload', fields, { blob: prepared, name: prepared.name }).then(function (res) {
-        if (saveBtn) saveBtn.disabled = false;
+    var saveLabel = saveBtn ? saveBtn.textContent : '';
+    if (saveBtn) {
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Wird hochgeladen …';
+    }
+    maybeShrinkBeforeUpload(file)
+      .then(function (prepared) {
+        var blob = prepared;
+        var name = (prepared && prepared.name) || (file && file.name) || 'upload.bin';
+        return post('upload', fields, { blob: blob, name: name });
+      })
+      .then(function (res) {
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = saveLabel;
+        }
         handleResponse(res, function (data) {
           if (data.redirect) window.location.href = data.redirect;
         });
+      })
+      .catch(function (err) {
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = saveLabel;
+        }
+        alert((err && err.message) || 'Netzwerkfehler beim Hochladen.');
       });
-    });
   }
 
   var uploadInput = document.getElementById('dg-media-upload');
@@ -182,14 +221,32 @@
         return;
       }
 
+      var saveBtn = document.getElementById('dg-media-save-primary');
+      var saveLabel = saveBtn ? saveBtn.textContent : '';
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Wird gespeichert …';
+      }
       post('save_meta', {
         media_id: fd.get('media_id'),
         title: payload.title,
         alt_text: payload.alt_text,
         source_note: payload.source_note,
-      }).then(function (res) {
-        handleResponse(res);
-      });
+      })
+        .then(function (res) {
+          if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = saveLabel;
+          }
+          handleResponse(res);
+        })
+        .catch(function (err) {
+          if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = saveLabel;
+          }
+          alert((err && err.message) || 'Netzwerkfehler beim Speichern.');
+        });
     });
   }
 
