@@ -99,7 +99,22 @@ Selftest muss grün sein.
 
 ---
 
-## 5. Sicherheit
+## 5. Page-Style (Seiten-/Content-Hintergrund) — Abgrenzung
+
+**Nicht** Block-Advanced. Pro Seite in `layout.page_style`:
+
+| Ziel | CSS-Selektor | Bedeutung |
+|------|--------------|-----------|
+| `page` | `body` | Gesamte Seitenfläche; überschreibt Website → Design (`--ws-bg`) |
+| `content` | `.ws-main` | Content-Spalte |
+
+Felder = gleiche BG-Allowlist wie Block-Farben (`WebsiteBlockAdvanced::normalizeBackgroundForm` / `backgroundFormToCss`). Klasse: `WebsitePageStyle`. Editor: Inspector ohne Block-Auswahl + Palette „Hintergrund“. Selftest: `php bin/website-page-style-selftest.php`.
+
+Kein globales Design-Hintergrundbild, kein freies CSS, keine Hover/Visited für Seite.
+
+---
+
+## 6. Sicherheit
 
 - Alles über Allowlist; leere Werte weglassen.
 - Kein freies Custom-CSS-Feld.
@@ -109,8 +124,9 @@ Selftest muss grün sein.
 
 ---
 
-## 6. Abnahme
+## 7. Abnahme
 
 - Speichern → `/vorschau/{slug}` zeigt Styles am Block.
 - Popup-Crop zeigt nur gewählten Block.
 - Ungültige Eingaben verschwinden nach Normalize (Selftest).
+- Page-Style: Speichern → body / `.ws-main` in Public+Vorschau; Fallback Website → Design.

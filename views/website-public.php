@@ -12,6 +12,9 @@ $headerIconStyle = WebsiteMenuIcons::headerIconStyleDefaults();
 $headerIconVars = WebsiteMenuIcons::iconStyleCssVars($headerIconStyle);
 $menuIconRight = $headerIconStyle['position'] === 'right';
 $layout = $page['layout'] ?? ['rows' => []];
+$pageStyle = WebsitePageStyle::normalize(is_array($layout['page_style'] ?? null) ? $layout['page_style'] : null);
+$pageBodyCss = WebsitePageStyle::toBodyCss($pageStyle);
+$pageMainCss = WebsitePageStyle::toMainCss($pageStyle);
 $bookingPreview = !empty($previewMode);
 $needsBookingAssets = PublicBookingPageRenderer::pageNeedsAssets(is_array($page) ? $page : []);
 $siteName = View::escape($chrome['header_title'] ?: (string) App::config('crm_name'));
@@ -85,6 +88,9 @@ if (!empty($_GET['form_err']) && $flashFormId > 0) {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: var(--ws-text);
       background: var(--ws-bg);
+<?php if ($pageBodyCss !== '') : ?>
+      <?= $pageBodyCss ?>;
+<?php endif; ?>
       line-height: 1.6;
     }
     a { color: var(--ws-primary); }
@@ -233,7 +239,16 @@ if (!empty($_GET['form_err']) && $flashFormId > 0) {
     .ws-header.is-compact .ws-nav__item.is-open > .ws-nav__sub { display: block; }
 
     /* Main */
-    .ws-main { flex: 1 0 auto; width: 100%; max-width: 1140px; margin: 0 auto; padding: 40px 20px; }
+    .ws-main {
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 40px 20px;
+<?php if ($pageMainCss !== '') : ?>
+      <?= $pageMainCss ?>;
+<?php endif; ?>
+    }
     .ws-legal-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
     .ws-legal-tabs a {
       display: inline-block; padding: 8px 14px; border-radius: 6px;
