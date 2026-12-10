@@ -4553,6 +4553,73 @@ body.dg-login-page {
   color: var(--tk-cal-muted, #64748b);
 }
 
+.tk-book__service-groups {
+  display: grid;
+  gap: var(--dg-space-3);
+}
+
+.tk-book__service-group {
+  border: 1px solid var(--tk-cal-border, #e2e8f0);
+  border-radius: 12px;
+  background: var(--tk-cal-surface, #fff);
+  overflow: hidden;
+}
+
+.tk-book__service-group-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dg-space-3);
+  padding: var(--dg-space-3) var(--dg-space-3);
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  color: var(--tk-cal-text, #1e293b);
+  background: var(--tk-cal-surface-alt, #f8fafc);
+}
+
+.tk-book__service-group-summary::-webkit-details-marker {
+  display: none;
+}
+
+.tk-book__service-group-summary::before {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid var(--tk-cal-muted, #64748b);
+  border-bottom: 2px solid var(--tk-cal-muted, #64748b);
+  transform: rotate(-45deg);
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.tk-book__service-group[open] > .tk-book__service-group-summary::before {
+  transform: rotate(45deg);
+}
+
+.tk-book__service-group-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.tk-book__service-group-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tk-cal-primary, #2563eb) 12%, #fff);
+  color: var(--tk-cal-primary, #2563eb);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tk-book__service-group .tk-book__services {
+  padding: var(--dg-space-3) var(--dg-space-3) var(--dg-space-3);
+  border-top: 1px solid var(--tk-cal-border, #e2e8f0);
+}
+
 .tk-book__services {
   display: grid;
   gap: var(--dg-space-3);
