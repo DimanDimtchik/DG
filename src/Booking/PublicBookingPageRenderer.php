@@ -61,9 +61,12 @@ final class PublicBookingPageRenderer
         CalendarWorkingHoursRepository::ensureSeeded();
         CalendarStaffRepository::ensureSeeded();
 
+        $bookingArticles = CalendarArticleRepository::bookingOptions();
+
         return [
             'embedConfig' => CalendarEmbedSettings::config(),
-            'bookingArticles' => CalendarArticleRepository::bookingOptions(),
+            'bookingArticles' => $bookingArticles,
+            'bookingServiceSections' => CalendarArticleRepository::bookingServiceSections($bookingArticles),
             'bookingEmployees' => CalendarStaffRepository::bookingEmployeeOptions(),
             'previewMode' => $preview,
             'onlineBookingEnabled' => $onlineBookingEnabled,

@@ -574,6 +574,7 @@ final class CalendarArticleRepository
                 'title' => (string) ($row['title'] ?? ''),
                 'work_minutes' => (int) ($row['work_minutes'] ?? 0),
                 'area_id' => (int) ($row['area_id'] ?? 0),
+                'sort_order' => (int) ($row['sort_order'] ?? 0),
                 'uses_employees' => CalendarStaffRepository::usesEmployeeSchedulingForArticle($id),
                 'price_gross' => (float) ($row['price_gross'] ?? 0),
                 'price_label' => (string) ($row['price_label'] ?? ''),
@@ -581,6 +582,37 @@ final class CalendarArticleRepository
         }
 
         return $options;
+    }
+
+    /**
+     * Online-Buchung: buchbare Leistungen nach Kalender-Bereich (wie Preisliste).
+     *
+     * @param list<array<string, mixed>>|null $bookingArticles null → {@see bookingOptions()}
+     * @param list<array<string, mixed>>|null $areas null → aktive Bereiche aus DB
+     * @return list<array{key: string, title: string, show_kind: bool, items: list<array<string, mixed>>}>
+     */
+    public static function bookingServiceSections(?array $bookingArticles = null, ?array $areas = null): array
+    {
+        $articles = $bookingArticles ?? self::bookingOptions();
+        if ($articles === []) {
+            return [];
+        }
+
+        if ($areas === null) {
+            $areas = Database::isConfigured() ? CalendarStaffRepository::getAreas(true) : [];
+        }
+
+        $rows = [];
+        foreach ($articles as $article) {
+            if (!is_array($article)) {
+                continue;
+            }
+            $rows[] = array_merge($article, [
+                'catalog_kind' => CalendarArticleCatalog::KIND_SERVICE,
+            ]);
+        }
+
+        return PriceListPageRenderer::buildSections($rows, $areas);
     }
 
     /**

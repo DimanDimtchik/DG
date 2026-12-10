@@ -1,17 +1,22 @@
 <?php
 /** Booking step panels — shared by termin.php and termin-widget.php. */
-?>
-      <div class="tk-book__panel<?= $panelVisible('1') ? ' is-active' : '' ?>" data-step-panel="1"<?= !$panelVisible('1') ? ' hidden' : '' ?>>
-        <h2 class="tk-book__panel-title">Leistung wählen</h2>
-        <?php if ($bookingArticles === []) : ?>
-          <p class="tk-book__muted">Derzeit sind keine Leistungen für die Online-Buchung hinterlegt.</p>
-        <?php else : ?>
-          <div class="tk-book__services" role="list">
-            <?php foreach ($bookingArticles as $article) : ?>
+/** @var list<array<string, mixed>> $bookingArticles */
+/** @var list<array{key: string, title: string, show_kind?: bool, items: list<array<string, mixed>>}>|null $bookingServiceSections */
+$bookingArticles = $bookingArticles ?? [];
+$bookingServiceSections = $bookingServiceSections ?? null;
+if ($bookingServiceSections === null) {
+    $bookingServiceSections = CalendarArticleRepository::bookingServiceSections($bookingArticles);
+}
+$useServiceAccordion = count($bookingServiceSections) >= 2;
+
+$renderServiceButton = static function (array $article) use ($isAcademyDemo, $activeDemoStep, $demoArticleId): void {
+    $articleId = (int) ($article['id'] ?? 0);
+    $selected = $isAcademyDemo && $activeDemoStep >= 2 && $articleId === $demoArticleId;
+    ?>
               <button
                 type="button"
-                class="tk-book__service<?= $isAcademyDemo && $activeDemoStep >= 2 && (int) ($article['id'] ?? 0) === $demoArticleId ? ' is-selected' : '' ?>"
-                data-article-id="<?= (int) ($article['id'] ?? 0) ?>"
+                class="tk-book__service<?= $selected ? ' is-selected' : '' ?>"
+                data-article-id="<?= $articleId ?>"
                 data-uses-employees="<?= !empty($article['uses_employees']) ? '1' : '0' ?>"
                 data-duration="<?= (int) ($article['work_minutes'] ?? 0) ?>"
               >
@@ -23,7 +28,58 @@
                   <?php endif; ?>
                 </span>
               </button>
+    <?php
+};
+
+$sectionContainsDemo = static function (array $section) use ($isAcademyDemo, $activeDemoStep, $demoArticleId): bool {
+    if (!$isAcademyDemo || $activeDemoStep < 2 || $demoArticleId < 1) {
+        return false;
+    }
+    foreach ($section['items'] ?? [] as $item) {
+        if ((int) ($item['id'] ?? 0) === $demoArticleId) {
+            return true;
+        }
+    }
+
+    return false;
+};
+?>
+      <div class="tk-book__panel<?= $panelVisible('1') ? ' is-active' : '' ?>" data-step-panel="1"<?= !$panelVisible('1') ? ' hidden' : '' ?>>
+        <h2 class="tk-book__panel-title">Leistung wählen</h2>
+        <?php if ($bookingArticles === []) : ?>
+          <p class="tk-book__muted">Derzeit sind keine Leistungen für die Online-Buchung hinterlegt.</p>
+        <?php elseif ($useServiceAccordion) : ?>
+          <div class="tk-book__service-groups" role="list">
+            <?php foreach ($bookingServiceSections as $sectionIndex => $section) : ?>
+              <?php
+                $sectionItems = is_array($section['items'] ?? null) ? $section['items'] : [];
+                $sectionTitle = trim((string) ($section['title'] ?? ''));
+                if ($sectionTitle === '') {
+                    $sectionTitle = 'Leistungen';
+                }
+                $sectionOpen = $sectionContainsDemo($section) || (!$isAcademyDemo && $sectionIndex === 0);
+              ?>
+              <details class="tk-book__service-group" role="listitem"<?= $sectionOpen ? ' open' : '' ?>>
+                <summary class="tk-book__service-group-summary">
+                  <span class="tk-book__service-group-title"><?= View::escape($sectionTitle) ?></span>
+                  <span class="tk-book__service-group-count"><?= count($sectionItems) ?></span>
+                </summary>
+                <div class="tk-book__services" role="list">
+                  <?php foreach ($sectionItems as $article) : ?>
+                    <?php $renderServiceButton($article); ?>
+                  <?php endforeach; ?>
+                </div>
+              </details>
             <?php endforeach; ?>
+          </div>
+        <?php else : ?>
+          <div class="tk-book__services" role="list">
+            <?php
+              $flatItems = $bookingServiceSections[0]['items'] ?? $bookingArticles;
+              foreach ($flatItems as $article) :
+                  $renderServiceButton($article);
+              endforeach;
+            ?>
           </div>
         <?php endif; ?>
       </div>

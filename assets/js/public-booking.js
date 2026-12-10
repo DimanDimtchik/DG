@@ -168,6 +168,17 @@
       });
   }
 
+  function openSelectedServiceGroup() {
+    var selected = root.querySelector('.tk-book__service.is-selected');
+    if (!selected) {
+      return;
+    }
+    var group = selected.closest('.tk-book__service-group');
+    if (group) {
+      group.open = true;
+    }
+  }
+
   serviceButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var id = Number(btn.getAttribute('data-article-id') || 0);
@@ -204,7 +215,11 @@
 
   root.querySelectorAll('[data-step-back]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      showStep(Number(btn.getAttribute('data-step-back')));
+      var target = Number(btn.getAttribute('data-step-back'));
+      showStep(target);
+      if (target === 1) {
+        openSelectedServiceGroup();
+      }
     });
   });
 

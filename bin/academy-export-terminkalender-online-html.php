@@ -169,6 +169,7 @@ exportAppHtml(
 $publicVars = [
     'embedConfig' => CalendarEmbedSettings::config(),
     'bookingArticles' => $bookingArticles,
+    'bookingServiceSections' => CalendarArticleRepository::bookingServiceSections($bookingArticles),
     'bookingEmployees' => $bookingEmployees,
     'previewMode' => false,
     'onlineBookingEnabled' => true,
