@@ -115,8 +115,22 @@ final class JobApplicationRepository
     /**
      * @return array{items: list<array<string, mixed>>, total: int, page: int, per_page: int, total_pages: int, per_page_key: string}
      */
-    public static function paginate(int $page = 1, string $perPageKey = ListPagination::DEFAULT, int $hardCap = 10000): array
-    {
+    /** @var array<string, string> */
+    public const LIST_SORT_COLUMNS = [
+        'name' => 'ap.last_name',
+        'email' => 'ap.email',
+        'job' => 'p.title',
+        'status' => 'a.status',
+        'updated' => 'a.updated_at',
+    ];
+
+    public static function paginate(
+        int $page = 1,
+        string $perPageKey = ListPagination::DEFAULT,
+        int $hardCap = 10000,
+        string $sort = '',
+        string $dir = 'asc'
+    ): array {
         self::ensureReady();
         $perPageKey = ListPagination::parsePerPageKey($perPageKey);
         if (!Database::isConfigured() || !self::tableReady()) {
@@ -124,6 +138,12 @@ final class JobApplicationRepository
         }
         $total = min((int) Database::pdo()->query('SELECT COUNT(*) FROM dg_job_applications')->fetchColumn(), max(1, $hardCap));
         $meta = ListPagination::sliceMeta($total, $page, $perPageKey);
+        $order = TableSort::sqlOrderClause(
+            $sort,
+            $dir,
+            self::LIST_SORT_COLUMNS,
+            'ORDER BY a.updated_at DESC'
+        );
         $sql = 'SELECT a.*,
                     ap.email AS applicant_email,
                     ap.first_name AS applicant_first_name,
@@ -134,7 +154,7 @@ final class JobApplicationRepository
              FROM dg_job_applications a
              INNER JOIN dg_applicants ap ON ap.id = a.applicant_id
              INNER JOIN dg_job_postings p ON p.id = a.job_posting_id
-             ORDER BY a.updated_at DESC';
+             ' . $order;
         if ($meta['show_all'] || $total === 0) {
             $stmt = Database::pdo()->query($sql . ' LIMIT ' . max(1, $hardCap));
             $rows = $stmt ? ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: []) : [];

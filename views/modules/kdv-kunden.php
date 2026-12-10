@@ -24,6 +24,18 @@ if ($multiFirma) {
         }
     }
 }
+$kdvSort = TableSort::normalizeColumn($kdvSort ?? '', array_keys(KdvCustomerRepository::LIST_SORT_COLUMNS));
+$kdvSortDir = TableSort::normalizeDir($kdvSortDir ?? 'asc');
+$kdvTableSort = new TableSort(
+    array_keys(KdvCustomerRepository::LIST_SORT_COLUMNS),
+    '/app?page=kdv-kunden',
+    $kdvSort,
+    $kdvSortDir,
+    array_filter([
+        'per_page' => $kdvPerPageKey !== ListPagination::DEFAULT ? $kdvPerPageKey : null,
+    ], static fn ($v) => $v !== null && $v !== '')
+);
+$kdvExtraQuery = $kdvTableSort->queryParams();
 ?>
 <div class="dg-wrap">
   <header class="dg-page-header dg-page-header--toolbar">
@@ -46,22 +58,58 @@ if ($multiFirma) {
           'total' => $kdvTotal,
           'perPageKey' => $kdvPerPageKey,
           'listPage' => 'kdv-kunden',
-          'extraQuery' => [],
+          'extraQuery' => $kdvExtraQuery,
       ]);
     ?>
     <div class="dg-table-wrap">
       <table class="dg-table">
         <thead>
           <tr>
-            <th>Firma</th>
-            <th>Domain</th>
+            <?php
+              $kdvHeaders = [
+                  'company' => 'Firma',
+                  'domain' => 'Domain',
+              ];
+              foreach ($kdvHeaders as $hk => $hl) :
+                  $aria = $kdvTableSort->ariaSort($hk);
+            ?>
+            <th<?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
+              <a class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
+                 href="<?= View::escape($kdvTableSort->columnUrl($hk, ['paged' => null])) ?>"
+                 title="Sortierung umschalten"><?= View::escape($hl) ?></a>
+            </th>
+            <?php endforeach; ?>
             <?php if ($multiFirma): ?><th>Organisation</th><?php endif; ?>
-            <th>Ansprechpartner</th>
-            <th>Tarif</th>
+            <?php
+              $kdvHeaders2 = [
+                  'contact' => 'Ansprechpartner',
+                  'tariff' => 'Tarif',
+              ];
+              foreach ($kdvHeaders2 as $hk => $hl) :
+                  $aria = $kdvTableSort->ariaSort($hk);
+            ?>
+            <th<?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
+              <a class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
+                 href="<?= View::escape($kdvTableSort->columnUrl($hk, ['paged' => null])) ?>"
+                 title="Sortierung umschalten"><?= View::escape($hl) ?></a>
+            </th>
+            <?php endforeach; ?>
             <th>Lizenz</th>
-            <th>Preis/Monat</th>
-            <th>Status</th>
-            <th>Version</th>
+            <?php
+              $kdvHeaders3 = [
+                  'price' => 'Preis/Monat',
+                  'status' => 'Status',
+                  'version' => 'Version',
+              ];
+              foreach ($kdvHeaders3 as $hk => $hl) :
+                  $aria = $kdvTableSort->ariaSort($hk);
+            ?>
+            <th<?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
+              <a class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
+                 href="<?= View::escape($kdvTableSort->columnUrl($hk, ['paged' => null])) ?>"
+                 title="Sortierung umschalten"><?= View::escape($hl) ?></a>
+            </th>
+            <?php endforeach; ?>
           </tr>
         </thead>
         <tbody>
@@ -117,7 +165,7 @@ if ($multiFirma) {
           'totalPages' => $kdvTotalPages,
           'perPageKey' => $kdvPerPageKey,
           'listPage' => 'kdv-kunden',
-          'extraQuery' => [],
+          'extraQuery' => $kdvExtraQuery,
       ]);
     ?>
   </div>

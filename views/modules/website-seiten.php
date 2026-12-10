@@ -45,6 +45,18 @@ $previewImage = (string) ($maintenance['image_url'] ?? WebsiteMaintenanceSetting
 if ($previewImage === '') {
     $previewImage = WebsiteMaintenanceSettings::DEFAULT_IMAGE;
 }
+$websiteSort = TableSort::normalizeColumn($websiteSort ?? '', ['title', 'slug', 'status']);
+$websiteSortDir = TableSort::normalizeDir($websiteSortDir ?? 'asc');
+$websiteTableSort = new TableSort(
+    ['title', 'slug', 'status'],
+    '/app?page=website-seiten',
+    $websiteSort,
+    $websiteSortDir,
+    array_filter([
+        'per_page' => $websitePagesPerPageKey !== ListPagination::DEFAULT ? $websitePagesPerPageKey : null,
+    ], static fn ($v) => $v !== null && $v !== '')
+);
+$websiteExtraQuery = $websiteTableSort->queryParams();
 ?>
 <div class="dg-wrap">
   <?php View::render('partials/flash', compact('flash')); ?>
@@ -228,16 +240,22 @@ if ($previewImage === '') {
         'total' => $websitePagesTotal,
         'perPageKey' => $websitePagesPerPageKey,
         'listPage' => 'website-seiten',
-        'extraQuery' => [],
+        'extraQuery' => $websiteExtraQuery,
     ]);
   ?>
   <div class="dg-table-wrap">
     <table class="dg-table">
       <thead>
         <tr>
-          <th>Titel</th>
-          <th>URL</th>
-          <th>Status</th>
+          <?php foreach (['title' => 'Titel', 'slug' => 'URL', 'status' => 'Status'] as $wk => $wl) :
+              $aria = $websiteTableSort->ariaSort($wk);
+          ?>
+          <th<?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
+            <a class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
+               href="<?= View::escape($websiteTableSort->columnUrl($wk, ['paged' => null])) ?>"
+               title="Sortierung umschalten"><?= View::escape($wl) ?></a>
+          </th>
+          <?php endforeach; ?>
           <th>Geändert</th>
           <th></th>
         </tr>

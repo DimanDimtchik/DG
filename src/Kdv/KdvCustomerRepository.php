@@ -44,8 +44,24 @@ final class KdvCustomerRepository
     /**
      * @return array{items: list<array<string, mixed>>, total: int, page: int, per_page: int, total_pages: int, per_page_key: string}
      */
-    public static function paginate(int $page = 1, string $perPageKey = ListPagination::DEFAULT, int $hardCap = 10000): array
-    {
+    /** @var array<string, string> */
+    public const LIST_SORT_COLUMNS = [
+        'company' => 'company_name',
+        'domain' => 'domain',
+        'contact' => 'contact_name',
+        'tariff' => 'tariff',
+        'price' => 'monthly_price',
+        'status' => 'status',
+        'version' => 'crm_version',
+    ];
+
+    public static function paginate(
+        int $page = 1,
+        string $perPageKey = ListPagination::DEFAULT,
+        int $hardCap = 10000,
+        string $sort = '',
+        string $dir = 'asc'
+    ): array {
         $perPageKey = ListPagination::parsePerPageKey($perPageKey);
         if (!Database::isConfigured()) {
             return ListPagination::emptyResult($perPageKey);
@@ -53,7 +69,13 @@ final class KdvCustomerRepository
         MigrationRunner::runPending();
         $total = min((int) Database::pdo()->query('SELECT COUNT(*) FROM dg_kdv_customers')->fetchColumn(), max(1, $hardCap));
         $meta = ListPagination::sliceMeta($total, $page, $perPageKey);
-        $sql = 'SELECT * FROM dg_kdv_customers ORDER BY company_name ASC';
+        $order = TableSort::sqlOrderClause(
+            $sort,
+            $dir,
+            self::LIST_SORT_COLUMNS,
+            'ORDER BY company_name ASC'
+        );
+        $sql = 'SELECT * FROM dg_kdv_customers ' . $order;
         if ($meta['show_all'] || $total === 0) {
             $stmt = Database::pdo()->query($sql . ' LIMIT ' . max(1, $hardCap));
             $rows = $stmt ? ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: []) : [];

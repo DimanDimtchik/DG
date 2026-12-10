@@ -2,16 +2,28 @@
 /** @var array{items: list<Booking>, total: int, page: int, per_page: int, total_pages: int} $bookingList */
 /** @var string $bookingSearch */
 /** @var string $bookingPeriodFilter */
+/** @var string $bookingSort */
+/** @var string $bookingSortDir */
 /** @var array{type: string, message: string}|null $flash */
 $list = $bookingList ?? ['items' => [], 'total' => 0, 'page' => 1, 'per_page' => 10, 'total_pages' => 1, 'per_page_key' => ListPagination::DEFAULT];
 $search = $bookingSearch ?? '';
 $periodFilter = $bookingPeriodFilter ?? '';
+$bookingSort = TableSort::normalizeColumn($bookingSort ?? '', array_keys(BookingRepository::LIST_SORT_COLUMNS));
+$bookingSortDir = TableSort::normalizeDir($bookingSortDir ?? 'asc');
 $perPageKey = (string) ($list['per_page_key'] ?? ListPagination::DEFAULT);
 $baseUrl = '/app?page=terminkalender';
-$listExtraQuery = array_filter([
-    's' => $search !== '' ? $search : null,
-    'period' => $periodFilter !== '' ? $periodFilter : null,
-], static fn ($v) => $v !== null && $v !== '');
+$bookingTableSort = new TableSort(
+    array_keys(BookingRepository::LIST_SORT_COLUMNS),
+    $baseUrl,
+    $bookingSort,
+    $bookingSortDir,
+    array_filter([
+        's' => $search !== '' ? $search : null,
+        'period' => $periodFilter !== '' ? $periodFilter : null,
+        'per_page' => $perPageKey !== ListPagination::DEFAULT ? $perPageKey : null,
+    ], static fn ($v) => $v !== null && $v !== '')
+);
+$listExtraQuery = $bookingTableSort->queryParams();
 $filterChips = [
     '' => 'Alle',
     'heute' => 'Heute',
@@ -20,77 +32,58 @@ $filterChips = [
     'zukunft' => 'Zukünftige',
     'vergangen' => 'Vergangene',
 ];
-$filterUrl = static function (string $period) use ($baseUrl, $search, $perPageKey): string {
-    $url = $baseUrl;
-    if ($period !== '') {
-        $url .= '&period=' . rawurlencode($period);
-    }
-    if ($search !== '') {
-        $url .= '&s=' . rawurlencode($search);
-    }
-    $url .= '&per_page=' . rawurlencode($perPageKey);
-    return $url;
-};
-?>
-<div class="dg-wrap">
-  <?php View::render('partials/flash', compact('flash')); ?>
-
-  <header class="dg-page-header dg-page-header--toolbar">
-    <div>
-      <h1 class="dg-page-title">Terminkalender</h1>
-      <p class="dg-lead">Buchungen und Termine – <?= (int) $list['total'] ?> Einträge</p>
-    </div>
-    <div class="dg-toolbar">
-      <?php if ($canEdit ?? false) : ?>
-        <a class="dg-button dg-button--primary" href="/app?page=terminkalender&amp;action=new">Neuer Termin</a>
-      <?php endif; ?>
-    </div>
-  </header>
-
-  <form class="dg-search" method="get" action="/app">
-    <input type="hidden" name="page" value="terminkalender">
-    <?php if ($periodFilter !== '') : ?>
-      <input type="hidden" name="period" value="<?= View::escape($periodFilter) ?>">
-    <?php endif; ?>
-    <label class="dg-search__label" for="tk-search">Suchen</label>
-    <input class="dg-search__input" type="search" id="tk-search" name="s" value="<?= View::escape($search) ?>" placeholder="Kunde, E-Mail, Status …">
-    <button class="dg-button dg-button--primary" type="submit">Suchen</button>
-    <?php if ($search !== '' || $periodFilter !== '') : ?>
-      <a class="dg-button" href="<?= View::escape($baseUrl) ?>">Zurücksetzen</a>
-    <?php endif; ?>
-  </form>
-
-  <nav class="dg-subtabs" aria-label="Termine filtern">
-    <?php foreach ($filterChips as $chipPeriod => $chipLabel) : ?>
-      <?php $isActive = $periodFilter === $chipPeriod; ?>
-      <a
-        href="<?= View::escape($filterUrl($chipPeriod)) ?>"
-        class="dg-subtabs__link<?= $isActive ? ' is-active' : '' ?>"
-        <?= $isActive ? 'aria-current="true"' : '' ?>
-      ><?= View::escape($chipLabel) ?></a>
-    <?php endforeach; ?>
-  </nav>
-
-  <?php
-    View::partial('partials/list-per-page', [
-        'total' => (int) $list['total'],
-        'perPageKey' => $perPageKey,
-        'listPage' => 'terminkalender',
-        'extraQuery' => $listExtraQuery,
+$filterUrl = static function (string $period) use ($bookingTableSort, $perPageKey): string {
+    return $bookingTableSort->preserveUrl([
+        'period' => $period !== '' ? $period : null,
+        'per_page' => $perPageKey,
+        'paged' => null,
     ]);
-  ?>
+};
+$toolbar = [];
+if ($canEdit ?? false) {
+    $toolbar[] = ['label' => 'Neuer Termin', 'href' => $baseUrl . '&action=new', 'primary' => true];
+}
 
+CrmAppScreen::make(
+    'terminkalender',
+    'Terminkalender',
+    'Buchungen und Termine – ' . (int) $list['total'] . ' Einträge',
+    [
+        CrmAppSection::make('dg-terminkalender-list', 'Termine', static function () use (
+            $list,
+            $perPageKey,
+            $listExtraQuery,
+            $bookingTableSort,
+            $canEdit
+        ): void {
+            View::partial('partials/list-per-page', [
+                'total' => (int) $list['total'],
+                'perPageKey' => $perPageKey,
+                'listPage' => 'terminkalender',
+                'extraQuery' => $listExtraQuery,
+            ]);
+            $headers = [
+                'slot' => 'Termin',
+                'service' => 'Leistung',
+                'staff' => 'Mitarbeiter',
+                'customer' => 'Kunde',
+                'email' => 'E-Mail',
+                'phone' => 'Telefon',
+                'status' => 'Status',
+            ];
+            ?>
   <div class="dg-table-wrap">
     <table class="dg-table">
       <thead>
         <tr>
-          <th>Termin</th>
-          <th>Leistung</th>
-          <th>Mitarbeiter</th>
-          <th>Kunde</th>
-          <th>E-Mail</th>
-          <th>Telefon</th>
-          <th>Status</th>
+          <?php foreach ($headers as $key => $label) : ?>
+            <?php $aria = $bookingTableSort->ariaSort($key); ?>
+            <th<?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
+              <a class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
+                 href="<?= View::escape($bookingTableSort->columnUrl($key, ['paged' => null])) ?>"
+                 title="Sortierung umschalten"><?= View::escape($label) ?></a>
+            </th>
+          <?php endforeach; ?>
           <th></th>
         </tr>
       </thead>
@@ -108,11 +101,13 @@ $filterUrl = static function (string $period) use ($baseUrl, $search, $perPageKe
               <td><?= ContactChannelLink::phoneHtml($booking->customerPhone) ?></td>
               <td><?= View::escape($booking->statusLabel()) ?></td>
               <td class="dg-table__actions">
+                <div class="dg-table__actions-group">
                 <?php if ($canEdit ?? false) : ?>
                   <a class="dg-button dg-button--small" href="/app?page=terminkalender&amp;action=edit&amp;id=<?= $booking->id ?>">Bearbeiten</a>
                 <?php else : ?>
                   <a class="dg-button dg-button--small" href="/app?page=terminkalender&amp;id=<?= $booking->id ?>">Anzeigen</a>
                 <?php endif; ?>
+                </div>
               </td>
             </tr>
           <?php endforeach; ?>
@@ -120,15 +115,56 @@ $filterUrl = static function (string $period) use ($baseUrl, $search, $perPageKe
       </tbody>
     </table>
   </div>
-
-  <?php
-    View::partial('partials/list-pagination-nav', [
-        'total' => (int) $list['total'],
-        'page' => (int) $list['page'],
-        'totalPages' => (int) $list['total_pages'],
-        'perPageKey' => $perPageKey,
-        'listPage' => 'terminkalender',
-        'extraQuery' => $listExtraQuery,
-    ]);
-  ?>
-</div>
+            <?php
+            View::partial('partials/list-pagination-nav', [
+                'total' => (int) $list['total'],
+                'page' => (int) $list['page'],
+                'totalPages' => (int) $list['total_pages'],
+                'perPageKey' => $perPageKey,
+                'listPage' => 'terminkalender',
+                'extraQuery' => $listExtraQuery,
+            ]);
+        }, (int) $list['total'], true),
+    ],
+    $toolbar,
+    $flash ?? null,
+    'dg-wrap',
+    static function () use (
+        $search,
+        $periodFilter,
+        $baseUrl,
+        $filterChips,
+        $filterUrl,
+        $bookingSort,
+        $bookingSortDir
+    ): void {
+        ?>
+  <form class="dg-search" method="get" action="/app">
+    <input type="hidden" name="page" value="terminkalender">
+    <?php if ($periodFilter !== '') : ?>
+      <input type="hidden" name="period" value="<?= View::escape($periodFilter) ?>">
+    <?php endif; ?>
+    <?php if ($bookingSort !== '') : ?>
+      <input type="hidden" name="sort" value="<?= View::escape($bookingSort) ?>">
+      <input type="hidden" name="dir" value="<?= View::escape($bookingSortDir) ?>">
+    <?php endif; ?>
+    <label class="dg-search__label" for="tk-search">Suchen</label>
+    <input class="dg-search__input" type="search" id="tk-search" name="s" value="<?= View::escape($search) ?>" placeholder="Kunde, E-Mail, Status …">
+    <button class="dg-button dg-button--primary" type="submit">Suchen</button>
+    <?php if ($search !== '' || $periodFilter !== '') : ?>
+      <a class="dg-button" href="<?= View::escape($baseUrl) ?>">Zurücksetzen</a>
+    <?php endif; ?>
+  </form>
+  <nav class="dg-subtabs" aria-label="Termine filtern">
+    <?php foreach ($filterChips as $chipPeriod => $chipLabel) : ?>
+      <?php $isActive = $periodFilter === $chipPeriod; ?>
+      <a
+        href="<?= View::escape($filterUrl($chipPeriod)) ?>"
+        class="dg-subtabs__link<?= $isActive ? ' is-active' : '' ?>"
+        <?= $isActive ? 'aria-current="true"' : '' ?>
+      ><?= View::escape($chipLabel) ?></a>
+    <?php endforeach; ?>
+  </nav>
+        <?php
+    }
+)->render();

@@ -21,6 +21,18 @@ if ($complaintPaged !== null && isset($complaintPaged['items'])) {
 }
 $statusLabels = ComplaintRepository::statusOptions();
 $faultLabels = ComplaintRepository::faultOptions();
+$complaintSort = TableSort::normalizeColumn($complaintSort ?? '', array_keys(ComplaintRepository::LIST_SORT_COLUMNS));
+$complaintSortDir = TableSort::normalizeDir($complaintSortDir ?? 'asc');
+$complaintTableSort = new TableSort(
+    array_keys(ComplaintRepository::LIST_SORT_COLUMNS),
+    '/app?page=reklamation',
+    $complaintSort,
+    $complaintSortDir,
+    array_filter([
+        'per_page' => $complaintPerPageKey !== ListPagination::DEFAULT ? $complaintPerPageKey : null,
+    ], static fn ($v) => $v !== null && $v !== '')
+);
+$complaintExtra = $complaintTableSort->queryParams();
 ?>
 <div class="dg-wrap">
   <?php View::render('partials/flash', compact('flash')); ?>
@@ -42,17 +54,22 @@ $faultLabels = ComplaintRepository::faultOptions();
         'total' => $complaintTotal,
         'perPageKey' => $complaintPerPageKey,
         'listPage' => 'reklamation',
-        'extraQuery' => [],
+        'extraQuery' => $complaintExtra,
     ]);
   ?>
   <div class="dg-table-wrap">
     <table class="dg-table">
       <thead>
         <tr>
-          <th>Nr.</th>
-          <th>Betreff</th>
-          <th>Status</th>
-          <th>Schuld</th>
+          <?php foreach (['number' => 'Nr.', 'subject' => 'Betreff', 'status' => 'Status', 'fault' => 'Schuld'] as $ck => $cl) :
+              $aria = $complaintTableSort->ariaSort($ck);
+          ?>
+          <th<?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
+            <a class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
+               href="<?= View::escape($complaintTableSort->columnUrl($ck, ['paged' => null])) ?>"
+               title="Sortierung umschalten"><?= View::escape($cl) ?></a>
+          </th>
+          <?php endforeach; ?>
           <th>Kontakt</th>
           <th></th>
         </tr>
@@ -91,7 +108,7 @@ $faultLabels = ComplaintRepository::faultOptions();
         'totalPages' => $complaintTotalPages,
         'perPageKey' => $complaintPerPageKey,
         'listPage' => 'reklamation',
-        'extraQuery' => [],
+        'extraQuery' => $complaintExtra,
     ]);
   ?>
 </div>

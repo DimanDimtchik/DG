@@ -3,6 +3,8 @@
  * @var list<array<string, mixed>> $jobApplications
  * @var bool $dbConnected
  * @var array{type: string, message: string}|null $flash
+ * @var string $jobAppSort
+ * @var string $jobAppSortDir
  */
 $jobApplicationsPaged = is_array($jobApplicationsPaged ?? null) ? $jobApplicationsPaged : null;
 if ($jobApplicationsPaged !== null && isset($jobApplicationsPaged['items'])) {
@@ -18,42 +20,66 @@ if ($jobApplicationsPaged !== null && isset($jobApplicationsPaged['items'])) {
     $jobAppTotalPages = 1;
     $jobAppPerPageKey = ListPagination::DEFAULT;
 }
+$jobAppSort = TableSort::normalizeColumn($jobAppSort ?? '', array_keys(JobApplicationRepository::LIST_SORT_COLUMNS));
+$jobAppSortDir = TableSort::normalizeDir($jobAppSortDir ?? 'asc');
+$appTableSort = new TableSort(
+    array_keys(JobApplicationRepository::LIST_SORT_COLUMNS),
+    '/app?page=hr-bewerber',
+    $jobAppSort,
+    $jobAppSortDir,
+    array_filter([
+        'per_page' => $jobAppPerPageKey !== ListPagination::DEFAULT ? $jobAppPerPageKey : null,
+    ], static fn ($v) => $v !== null && $v !== '')
+);
+$listExtraQuery = $appTableSort->queryParams();
 $statusLabels = JobApplicationRepository::statusOptions();
-?>
-<div class="dg-wrap">
-  <?php View::render('partials/flash', compact('flash')); ?>
 
-  <header class="dg-page-header dg-page-header--toolbar">
-    <div>
-      <h1 class="dg-page-title">Bewerber</h1>
-      <p class="dg-lead">Bewerbungen mit Status und Unterlagen.</p>
-    </div>
-    <div class="dg-page-header__actions">
-      <a class="dg-button dg-button--primary" href="/app?page=hr-bewerber-form&amp;action=new">Neue Bewerbung</a>
-      <a class="dg-button" href="/app?page=hr-stellen">Zu Stellen</a>
-    </div>
-  </header>
-
-  <?php if (!$dbConnected) : ?>
-    <div class="dg-flash dg-flash--warning">Datenbank nicht verbunden.</div>
-  <?php else : ?>
-    <?php
-      View::partial('partials/list-per-page', [
-          'total' => $jobAppTotal,
-          'perPageKey' => $jobAppPerPageKey,
-          'listPage' => 'hr-bewerber',
-          'extraQuery' => [],
-      ]);
-    ?>
+CrmAppScreen::make(
+    'hr-bewerber',
+    'Bewerber',
+    'Bewerbungen mit Status und Unterlagen.',
+    [
+        CrmAppSection::make('dg-hr-bewerber-list', 'Bewerber', static function () use (
+            $jobApplications,
+            $jobAppTotal,
+            $jobAppPageNum,
+            $jobAppTotalPages,
+            $jobAppPerPageKey,
+            $listExtraQuery,
+            $appTableSort,
+            $statusLabels,
+            $dbConnected
+        ): void {
+            if (!$dbConnected) {
+                echo '<div class="dg-flash dg-flash--warning">Datenbank nicht verbunden.</div>';
+                return;
+            }
+            View::partial('partials/list-per-page', [
+                'total' => $jobAppTotal,
+                'perPageKey' => $jobAppPerPageKey,
+                'listPage' => 'hr-bewerber',
+                'extraQuery' => $listExtraQuery,
+            ]);
+            $headers = [
+                'name' => 'Name',
+                'email' => 'E-Mail',
+                'job' => 'Stelle',
+                'status' => 'Status',
+                'updated' => 'Aktualisiert',
+            ];
+            ?>
     <div class="dg-table-wrap">
       <table class="dg-table">
         <thead>
           <tr>
-            <th>Name</th>
-            <th>E-Mail</th>
-            <th>Stelle</th>
-            <th>Status</th>
-            <th>Aktualisiert</th>
+            <?php foreach ($headers as $key => $label) : ?>
+              <?php $aria = $appTableSort->ariaSort($key); ?>
+              <th<?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
+                <a class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
+                   href="<?= View::escape($appTableSort->columnUrl($key, ['paged' => null])) ?>"
+                   title="Sortierung umschalten"><?= View::escape($label) ?></a>
+              </th>
+            <?php endforeach; ?>
             <th></th>
           </tr>
         </thead>
@@ -87,15 +113,20 @@ $statusLabels = JobApplicationRepository::statusOptions();
         </tbody>
       </table>
     </div>
-    <?php
-      View::partial('partials/list-pagination-nav', [
-          'total' => $jobAppTotal,
-          'page' => $jobAppPageNum,
-          'totalPages' => $jobAppTotalPages,
-          'perPageKey' => $jobAppPerPageKey,
-          'listPage' => 'hr-bewerber',
-          'extraQuery' => [],
-      ]);
-    ?>
-  <?php endif; ?>
-</div>
+            <?php
+            View::partial('partials/list-pagination-nav', [
+                'total' => $jobAppTotal,
+                'page' => $jobAppPageNum,
+                'totalPages' => $jobAppTotalPages,
+                'perPageKey' => $jobAppPerPageKey,
+                'listPage' => 'hr-bewerber',
+                'extraQuery' => $listExtraQuery,
+            ]);
+        }, $jobAppTotal, true),
+    ],
+    [
+        ['label' => 'Neue Bewerbung', 'href' => '/app?page=hr-bewerber-form&action=new', 'primary' => true],
+        ['label' => 'Zu Stellen', 'href' => '/app?page=hr-stellen'],
+    ],
+    $flash ?? null
+)->render();

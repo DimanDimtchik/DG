@@ -18,6 +18,18 @@ if (isset($mediaList['items']) && is_array($mediaList['items'])) {
 }
 $items = $list['items'];
 $perPageKey = (string) ($list['per_page_key'] ?? ListPagination::DEFAULT);
+$mediaSort = TableSort::normalizeColumn($mediaSort ?? '', array_keys(MediaRepository::LIST_SORT_COLUMNS));
+$mediaSortDir = TableSort::normalizeDir($mediaSortDir ?? 'asc');
+$mediaTableSort = new TableSort(
+    array_keys(MediaRepository::LIST_SORT_COLUMNS),
+    '/app?page=bilder',
+    $mediaSort,
+    $mediaSortDir,
+    array_filter([
+        'per_page' => $perPageKey !== ListPagination::DEFAULT ? $perPageKey : null,
+    ], static fn ($v) => $v !== null && $v !== '')
+);
+$mediaExtraQuery = $mediaTableSort->queryParams();
 ?>
 <div class="dg-wrap dg-media-library">
   <?php View::render('partials/flash', compact('flash')); ?>
@@ -43,7 +55,7 @@ $perPageKey = (string) ($list['per_page_key'] ?? ListPagination::DEFAULT);
           'total' => (int) $list['total'],
           'perPageKey' => $perPageKey,
           'listPage' => 'bilder',
-          'extraQuery' => [],
+          'extraQuery' => $mediaExtraQuery,
       ]);
     ?>
 
@@ -52,9 +64,24 @@ $perPageKey = (string) ($list['per_page_key'] ?? ListPagination::DEFAULT);
         <thead>
           <tr>
             <th>Vorschau</th>
-            <th>ID / Name</th>
-            <th>Größe</th>
-            <th>Format</th>
+            <?php $ariaN = $mediaTableSort->ariaSort('name'); ?>
+            <th<?= $ariaN !== null ? ' aria-sort="' . View::escape($ariaN) . '"' : '' ?>>
+              <a class="dg-table__sort<?= $ariaN !== null ? ' is-active' : '' ?>"
+                 href="<?= View::escape($mediaTableSort->columnUrl('name', ['paged' => null])) ?>"
+                 title="Sortierung umschalten">ID / Name</a>
+            </th>
+            <?php $ariaSz = $mediaTableSort->ariaSort('size'); ?>
+            <th<?= $ariaSz !== null ? ' aria-sort="' . View::escape($ariaSz) . '"' : '' ?>>
+              <a class="dg-table__sort<?= $ariaSz !== null ? ' is-active' : '' ?>"
+                 href="<?= View::escape($mediaTableSort->columnUrl('size', ['paged' => null])) ?>"
+                 title="Sortierung umschalten">Größe</a>
+            </th>
+            <?php $ariaF = $mediaTableSort->ariaSort('format'); ?>
+            <th<?= $ariaF !== null ? ' aria-sort="' . View::escape($ariaF) . '"' : '' ?>>
+              <a class="dg-table__sort<?= $ariaF !== null ? ' is-active' : '' ?>"
+                 href="<?= View::escape($mediaTableSort->columnUrl('format', ['paged' => null])) ?>"
+                 title="Sortierung umschalten">Format</a>
+            </th>
             <th>Quelle</th>
             <th>Benutzung</th>
             <th></th>
@@ -129,7 +156,7 @@ $perPageKey = (string) ($list['per_page_key'] ?? ListPagination::DEFAULT);
           'totalPages' => (int) $list['total_pages'],
           'perPageKey' => $perPageKey,
           'listPage' => 'bilder',
-          'extraQuery' => [],
+          'extraQuery' => $mediaExtraQuery,
       ]);
     ?>
   <?php endif; ?>

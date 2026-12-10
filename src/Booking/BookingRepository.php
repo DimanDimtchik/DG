@@ -13,11 +13,24 @@ final class BookingRepository
      * @param string $periodFilter heute|woche|monat|zukunft|vergangen|''
      * @return array{items: list<Booking>, total: int, page: int, per_page: int, total_pages: int, per_page_key: string}
      */
+    /** @var array<string, string> */
+    public const LIST_SORT_COLUMNS = [
+        'slot' => 'slot_datetime',
+        'service' => 'article_id',
+        'staff' => 'employee_id',
+        'customer' => 'customer_name',
+        'email' => 'customer_email',
+        'phone' => 'customer_phone',
+        'status' => 'status',
+    ];
+
     public static function paginate(
         string $search = '',
         int $page = 1,
         string $periodFilter = '',
-        string $perPageKey = ListPagination::DEFAULT
+        string $perPageKey = ListPagination::DEFAULT,
+        string $sort = '',
+        string $dir = 'asc'
     ): array {
         $perPageKey = ListPagination::parsePerPageKey($perPageKey);
         $pdo = Database::pdo();
@@ -28,9 +41,10 @@ final class BookingRepository
         $total = (int) $stmt->fetchColumn();
         $meta = ListPagination::sliceMeta($total, $page, $perPageKey);
 
-        $order = $periodFilter === 'zukunft' || $periodFilter === 'heute'
+        $defaultOrder = $periodFilter === 'zukunft' || $periodFilter === 'heute'
             ? 'ORDER BY slot_datetime ASC'
             : 'ORDER BY slot_datetime DESC';
+        $order = TableSort::sqlOrderClause($sort, $dir, self::LIST_SORT_COLUMNS, $defaultOrder);
 
         $sql = 'SELECT * FROM dg_bookings ' . $where . ' ' . $order;
         if ($meta['show_all'] || $total === 0) {

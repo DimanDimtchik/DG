@@ -166,6 +166,30 @@ Offener Rest (tokenarm): [`UI-CSS-REST-PLAN.md`](UI-CSS-REST-PLAN.md).
 
 Alle Zellen-Aktionen = Small-Buttons in `__actions-group`. Kein Mix Link+Button in derselben `td`.
 
+PHP-Helfer: `TableSort` (GET `sort`/`dir`, Whitelist, Natural-Compare) · `CrmDataTable` (Header + Zellen + Actions).
+
+---
+
+## 8b. App-Screen / Abschnitte (Listen-Shell)
+
+Einheitliche `/app?page=*`-Listen wie WordPress-Beiträge: Beschreibung in PHP, Renderer setzt Katalog-Klassen.
+
+| PHP | Aufgabe |
+|-----|---------|
+| `CrmAppScreen` | Seite: Titel, Lead, Toolbar, Abschnitte |
+| `CrmAppSection` | Abschnitt: id, Titel, Count, open, Body (callable/Partial) |
+| `CrmAppPageLayout` | Rendert `.dg-wrap` / `.dg-page-header` / Abschnitte |
+| `CrmPageRegistry` | optionale Metadaten/Screen-Factory (Routing bleibt in `index.php`) |
+
+| CSS-Abschnitt | Klasse |
+|---------------|--------|
+| Collapsible-Block | `.dg-collapsible-form` + `__summary` + `__body` |
+| Summary-Titel | `.dg-subsection-title` auf dem `<summary>` |
+
+**Akkordeon-Regel:** ab **2** erweiterbaren Abschnitten jedes in `.dg-collapsible-form`; bei genau **1** Abschnitt kein Akkordeon (nur Inhalt + ggf. Sortierung). Master-Formulare (Kontakt bearbeiten) nutzen weiter `.dg-form-accordion` — nicht die Listen-Shell.
+
+Guard: `php bin/ui-app-screen-selftest.php`.
+
 ---
 
 ## 9. Navigation / Tabs

@@ -3,6 +3,8 @@
 /** @var array{items: list<Contact>, total: int, page: int, per_page: int, total_pages: int} $contactList */
 /** @var string $contactSearch */
 /** @var string $contactRoleFilter */
+/** @var string $contactSort */
+/** @var string $contactSortDir */
 /** @var array{type: string, message: string}|null $flash */
 /** @var list<string> $contactImportErrors */
 /** @var list<array{row: int, display_name: string, customer: ?array{alt: string, neu: string}, supplier: ?array{alt: string, neu: string}}> $contactImportSonstigesRemaps */
@@ -16,6 +18,8 @@
 
 $search = $contactSearch ?? '';
 $roleFilter = $contactRoleFilter ?? '';
+$contactSort = TableSort::normalizeColumn($contactSort ?? '', array_keys(ContactRepository::LIST_SORT_COLUMNS));
+$contactSortDir = TableSort::normalizeDir($contactSortDir ?? 'asc');
 $list = $contactList ?? ['items' => [], 'total' => 0, 'page' => 1, 'per_page' => 10, 'total_pages' => 1, 'per_page_key' => ListPagination::DEFAULT];
 $perPageKey = (string) ($list['per_page_key'] ?? ListPagination::DEFAULT);
 $importErrors = is_array($contactImportErrors ?? null) ? $contactImportErrors : [];
@@ -31,88 +35,79 @@ $baseUrl = '/app?page=kontakte';
 $listExtraQuery = array_filter([
     's' => $search !== '' ? $search : null,
     'role' => $roleFilter !== '' ? $roleFilter : null,
+    'sort' => $contactSort !== '' ? $contactSort : null,
+    'dir' => ($contactSort !== '' ? $contactSortDir : null),
 ], static fn ($v) => $v !== null && $v !== '');
+$contactTableSort = new TableSort(
+    array_keys(ContactRepository::LIST_SORT_COLUMNS),
+    $baseUrl,
+    $contactSort,
+    $contactSortDir,
+    array_filter([
+        's' => $search !== '' ? $search : null,
+        'role' => $roleFilter !== '' ? $roleFilter : null,
+        'per_page' => $perPageKey !== ListPagination::DEFAULT ? $perPageKey : null,
+    ], static fn ($v) => $v !== null && $v !== '')
+);
 $filterChips = [
     '' => 'Alle',
     'kunde' => 'Aktive Kunden',
     'mitarbeiter' => 'Mitarbeiter',
 ];
-$filterUrl = static function (string $role) use ($baseUrl, $search, $perPageKey): string {
-    $url = $baseUrl;
-    if ($role !== '') {
-        $url .= '&role=' . rawurlencode($role);
-    }
-    if ($search !== '') {
-        $url .= '&s=' . rawurlencode($search);
-    }
-    $url .= '&per_page=' . rawurlencode($perPageKey);
-    return $url;
+$filterUrl = static function (string $role) use ($contactTableSort, $perPageKey): string {
+    return $contactTableSort->preserveUrl([
+        'role' => $role !== '' ? $role : null,
+        'per_page' => $perPageKey,
+        'paged' => null,
+    ]);
 };
-?>
-<div class="dg-wrap">
-  <?php View::render('partials/flash', compact('flash')); ?>
 
-  <header class="dg-page-header dg-page-header--toolbar">
-    <div>
-      <h1 class="dg-page-title">Kontakte</h1>
-      <p class="dg-lead">Benutzer, Kunden, Lieferanten und Firmen – <?= (int) $list['total'] ?> Einträge</p>
-    </div>
-    <div class="dg-toolbar">
-      <a class="dg-button" href="/app?page=kontakte&amp;action=export-csv<?= $search !== '' ? '&amp;s=' . rawurlencode($search) : '' ?><?= $roleFilter !== '' ? '&amp;role=' . rawurlencode($roleFilter) : '' ?>" title="CSV-Download (Import-kompatibel, aktuelle Suche)">
-        Kontakte exportieren
-      </a>
-      <?php if (ContactExportService::isExportAllowed($user)) : ?>
-        <form method="post" action="/app?page=kontakte" class="dg-toolbar__inline-form">
-          <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
-          <input type="hidden" name="contact_org_export" value="1">
-          <input type="hidden" name="s" value="<?= View::escape($search) ?>">
-          <button type="submit" class="dg-button" title="JSON-Download für Import auf einer Org-Schwesterinstanz">
-            Für Org-Schwester exportieren
-          </button>
-        </form>
-      <?php endif; ?>
-      <?php if (ContactAccessResolver::canEditContact($user)) : ?>
-        <a class="dg-button dg-button--primary" href="/app?page=kontakte&amp;action=new">Neuer Kontakt</a>
-      <?php endif; ?>
-    </div>
-  </header>
+$toolbar = [
+    [
+        'label' => 'Kontakte exportieren',
+        'href' => $baseUrl . '&action=export-csv'
+            . ($search !== '' ? '&s=' . rawurlencode($search) : '')
+            . ($roleFilter !== '' ? '&role=' . rawurlencode($roleFilter) : ''),
+        'title' => 'CSV-Download (Import-kompatibel, aktuelle Suche)',
+    ],
+];
+if (ContactExportService::isExportAllowed($user)) {
+    $toolbar[] = [
+        'html' => '<form method="post" action="/app?page=kontakte" class="dg-toolbar__inline-form">'
+            . '<input type="hidden" name="_csrf" value="' . View::escape(Csrf::token()) . '">'
+            . '<input type="hidden" name="contact_org_export" value="1">'
+            . '<input type="hidden" name="s" value="' . View::escape($search) . '">'
+            . '<button type="submit" class="dg-button" title="JSON-Download für Import auf einer Org-Schwesterinstanz">'
+            . 'Für Org-Schwester exportieren</button></form>',
+    ];
+}
+if (ContactAccessResolver::canEditContact($user)) {
+    $toolbar[] = [
+        'label' => 'Neuer Kontakt',
+        'href' => $baseUrl . '&action=new',
+        'primary' => true,
+    ];
+}
 
-  <form class="dg-search" method="get" action="/app">
-    <input type="hidden" name="page" value="kontakte">
-    <?php if ($roleFilter !== '') : ?>
-      <input type="hidden" name="role" value="<?= View::escape($roleFilter) ?>">
-    <?php endif; ?>
-    <label class="dg-search__label" for="kontakte-search">Suchen</label>
-    <input
-      class="dg-search__input"
-      type="search"
-      id="kontakte-search"
-      name="s"
-      value="<?= View::escape($search) ?>"
-      placeholder="Name, Firma, E-Mail, Kunden-/Lieferantennummer, Bemerkung/IP …"
-    >
-    <button class="dg-button dg-button--primary" type="submit">Suchen</button>
-    <?php if ($search !== '' || $roleFilter !== '') : ?>
-      <a class="dg-button" href="<?= View::escape($baseUrl) ?>">Zurücksetzen</a>
-    <?php endif; ?>
-  </form>
-
-  <?php if (ContactFileImportService::isAllowed($user)) : ?>
-    <?php
-      $contactImportSources = InstallImportSourcePresets::all();
-      $contactImportAreas = Database::isConfigured() ? CalendarStaffRepository::getAreas(true) : [];
-      $tabularAccept = InstallImportSourcePresets::tabularAcceptAttribute();
-    ?>
-    <details class="dg-contact-import">
-      <summary>Kontakte aus Datei importieren (Excel/CSV)</summary>
-      <form method="post" action="/app?page=kontakte" enctype="multipart/form-data" class="dg-contact-import__form">
+$sections = [];
+if (ContactFileImportService::isAllowed($user)) {
+    $sections[] = CrmAppSection::make(
+        'dg-contact-import-file',
+        'Kontakte aus Datei importieren (Excel/CSV)',
+        static function () use ($user): void {
+            unset($user);
+            $contactImportSources = InstallImportSourcePresets::all();
+            $contactImportAreas = Database::isConfigured() ? CalendarStaffRepository::getAreas(true) : [];
+            $tabularAccept = InstallImportSourcePresets::tabularAcceptAttribute();
+            ?>
+      <form method="post" action="/app?page=kontakte" enctype="multipart/form-data" class="dg-form dg-contact-import__form">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="contact_file_import" value="1">
         <p class="dg-muted">
           Dieselbe Engine wie bei der Installation. Quellsystem wählen (z. B. ShiftBase), Datei hochladen.
           <a href="/app?page=kontakte&amp;action=import-csv-template">Beispiel-Vorlage herunterladen</a>
         </p>
-        <label class="dg-contact-import__file">
+        <label class="dg-field">
           <span>Quellsystem</span>
           <select name="import_source" required>
             <?php foreach ($contactImportSources as $srcKey => $srcMeta) : ?>
@@ -122,12 +117,12 @@ $filterUrl = static function (string $role) use ($baseUrl, $search, $perPageKey)
             <?php endforeach; ?>
           </select>
         </label>
-        <label class="dg-contact-import__file">
+        <label class="dg-field">
           <span>Datei</span>
           <input type="file" name="contact_import_file" accept="<?= View::escape($tabularAccept) ?>" required>
         </label>
         <p class="dg-field-hint">Excel (.xlsx) oder CSV. Am Handy: Dateien/Downloads wählen — nicht die Galerie. Wenn die Datei grau ist: erneut versuchen nach dem Update oder Dateiname auf .csv prüfen.</p>
-        <label class="dg-contact-import__file">
+        <label class="dg-field">
           <span>Standard-Rolle / Modus</span>
           <select name="default_role" id="dg-contact-import-default-role" required>
             <option value="" selected disabled>— bitte wählen —</option>
@@ -140,7 +135,7 @@ $filterUrl = static function (string $role) use ($baseUrl, $search, $perPageKey)
         <p class="dg-field-hint" id="dg-contact-import-mode-hint">
           Für Lexware-Adressen mit Kunden- und Lieferantennummer: <strong>Sonstiges</strong> wählen — sonst werden alle Zeilen sofort als die gewählte Rolle gespeichert, ohne Korrekturlisten.
         </p>
-        <label class="dg-contact-import__file">
+        <label class="dg-field">
           <span>Bei bestehendem Kontakt (E-Mail / Login / KdNr / LiefNr)</span>
           <select name="on_duplicate">
             <option value="skip">Überspringen (keine Doppelgänger)</option>
@@ -148,16 +143,16 @@ $filterUrl = static function (string $role) use ($baseUrl, $search, $perPageKey)
             <option value="update_all">Aktualisieren — Felder überschreiben</option>
           </select>
         </label>
-        <label class="dg-contact-import__check dg-field dg-field--checkbox">
+        <label class="dg-field dg-field--checkbox">
           <input type="checkbox" name="force_role" id="dg-contact-import-force-role" value="1">
           <span>Rolle aus Auswahl für alle Zeilen erzwingen (Spalte Rolle ignorieren)</span>
         </label>
-        <label class="dg-contact-import__check dg-field dg-field--checkbox">
+        <label class="dg-field dg-field--checkbox">
           <input type="checkbox" name="create_calendar" value="1">
           <span>Mitarbeiter zusätzlich als Kalender-Ressource anlegen</span>
         </label>
         <?php if ($contactImportAreas !== []) : ?>
-          <label class="dg-contact-import__file">
+          <label class="dg-field">
             <span>Kalender-Bereich (bei Kalender-Anlage)</span>
             <select name="calendar_area_id">
               <?php foreach ($contactImportAreas as $area) : ?>
@@ -166,7 +161,9 @@ $filterUrl = static function (string $role) use ($baseUrl, $search, $perPageKey)
             </select>
           </label>
         <?php endif; ?>
-        <button type="submit" class="dg-button dg-button--primary">Datei importieren</button>
+        <div class="dg-form-actions">
+          <button type="submit" class="dg-button dg-button--primary">Datei importieren</button>
+        </div>
         <p class="dg-muted">Max. 5 MB. Abgleich über E-Mail, Login/Personalnummer, Kunden- oder Lieferantennummer. Ohne Treffer: Neu-Anlage.</p>
       </form>
       <script>
@@ -192,34 +189,187 @@ $filterUrl = static function (string $role) use ($baseUrl, $search, $perPageKey)
           sync();
         })();
       </script>
-    </details>
-  <?php endif; ?>
-
-  <?php if (ContactImportService::isImportAllowed($user)) : ?>
-    <details class="dg-contact-import">
-      <summary>Kontakte von Org-Schwester importieren (JSON)</summary>
-      <form method="post" action="/app?page=kontakte" enctype="multipart/form-data" class="dg-contact-import__form">
+            <?php
+        }
+    );
+}
+if (ContactImportService::isImportAllowed($user)) {
+    $sections[] = CrmAppSection::make(
+        'dg-contact-import-org',
+        'Kontakte von Org-Schwester importieren (JSON)',
+        static function (): void {
+            ?>
+      <form method="post" action="/app?page=kontakte" enctype="multipart/form-data" class="dg-form dg-contact-import__form">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="contact_org_import" value="1">
-        <label class="dg-contact-import__file">
+        <label class="dg-field">
           <span>Export-Datei</span>
           <input type="file" name="contact_export_file" accept="application/json,.json" required>
         </label>
-        <label class="dg-contact-import__check dg-field dg-field--checkbox">
+        <label class="dg-field dg-field--checkbox">
           <input type="checkbox" name="overwrite_fields" value="1">
           <span>Bestehende Felder überschreiben (sonst nur leere Felder füllen)</span>
         </label>
-        <label class="dg-contact-import__check dg-field dg-field--checkbox">
+        <label class="dg-field dg-field--checkbox">
           <input type="checkbox" name="confirm_warnings" value="1">
           <span>Warnungen bestätigen (Selbst-Import, Flag aus, Paket &gt; 90 Tage)</span>
         </label>
-        <button type="submit" class="dg-button dg-button--primary">Import starten</button>
+        <div class="dg-form-actions">
+          <button type="submit" class="dg-button dg-button--primary">Import starten</button>
+        </div>
         <p class="dg-muted">Herkunft wird in <code>origin_firm_note</code> gesetzt, wenn dort noch nichts steht. Kein Live-Sync.</p>
       </form>
-    </details>
-  <?php endif; ?>
+            <?php
+        }
+    );
+}
 
-  <?php if ($importErrors !== []) : ?>
+$sections[] = CrmAppSection::make(
+    'dg-contact-list',
+    'Kontaktliste',
+    static function () use (
+        $list,
+        $perPageKey,
+        $listExtraQuery,
+        $filterChips,
+        $filterUrl,
+        $roleFilter,
+        $contactTableSort,
+        $user
+    ): void {
+        ?>
+      <nav class="dg-subtabs" aria-label="Kontaktliste filtern">
+        <?php foreach ($filterChips as $chipRole => $chipLabel) : ?>
+          <?php $isActive = $roleFilter === $chipRole; ?>
+          <a
+            href="<?= View::escape($filterUrl($chipRole)) ?>"
+            class="dg-subtabs__link<?= $isActive ? ' is-active' : '' ?>"
+            <?= $isActive ? 'aria-current="true"' : '' ?>
+          ><?= View::escape($chipLabel) ?></a>
+        <?php endforeach; ?>
+      </nav>
+      <?php
+        View::partial('partials/list-per-page', [
+            'total' => (int) $list['total'],
+            'perPageKey' => $perPageKey,
+            'listPage' => 'kontakte',
+            'extraQuery' => $listExtraQuery,
+        ]);
+        $sortHeaders = [
+            'login' => 'Benutzername',
+            'name' => 'Anzeigename',
+            'company' => 'Firmenname',
+            'customer_number' => 'Kundennummer',
+            'email' => 'E-Mail',
+            'role' => 'Rolle',
+        ];
+      ?>
+      <div class="dg-table-wrap">
+        <table class="dg-table">
+          <thead>
+            <tr>
+              <?php foreach ($sortHeaders as $sortKey => $sortLabel) : ?>
+                <?php $aria = $contactTableSort->ariaSort($sortKey); ?>
+                <th<?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
+                  <a
+                    class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
+                    href="<?= View::escape($contactTableSort->columnUrl($sortKey, ['paged' => null])) ?>"
+                    title="Sortierung umschalten"
+                  ><?= View::escape($sortLabel) ?></a>
+                </th>
+              <?php endforeach; ?>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php if ($list['items'] === []) : ?>
+              <tr>
+                <td colspan="7" class="dg-table__empty">Keine Kontakte gefunden.</td>
+              </tr>
+            <?php else : ?>
+              <?php foreach ($list['items'] as $contact) : ?>
+                <tr>
+                  <td><strong><?= View::escape($contact->login) ?></strong></td>
+                  <td><?= View::escape($contact->listLabel()) ?></td>
+                  <td><?= View::escape($contact->companyName) ?></td>
+                  <td><?= View::escape($contact->customerNumber) ?></td>
+                  <td><?= ContactChannelLink::emailHtml($contact->email) ?></td>
+                  <td><?= View::escape($contact->roleLabel()) ?></td>
+                  <td class="dg-table__actions">
+                    <div class="dg-table__actions-group">
+                    <?php if (ContactAccessResolver::canEditContact($user, $contact)) : ?>
+                      <a class="dg-button dg-button--small" href="/app?page=kontakte&amp;action=edit&amp;id=<?= $contact->id ?>">Bearbeiten</a>
+                    <?php else : ?>
+                      <a class="dg-button dg-button--small" href="/app?page=kontakte&amp;action=view&amp;id=<?= $contact->id ?>">Anzeigen</a>
+                    <?php endif; ?>
+                    </div>
+                  </td>
+                </tr>
+              <?php endforeach; ?>
+            <?php endif; ?>
+          </tbody>
+        </table>
+      </div>
+      <?php
+        View::partial('partials/list-pagination-nav', [
+            'total' => (int) $list['total'],
+            'page' => (int) $list['page'],
+            'totalPages' => (int) $list['total_pages'],
+            'perPageKey' => $perPageKey,
+            'listPage' => 'kontakte',
+            'extraQuery' => $listExtraQuery,
+        ]);
+    },
+    (int) $list['total'],
+    true
+);
+
+$preamble = static function () use (
+    $search,
+    $roleFilter,
+    $baseUrl,
+    $importErrors,
+    $contactImportSonstigesSummary,
+    $contactImportSonstigesRemaps,
+    $contactImportSonstigesConflicts,
+    $contactImportSonstigesSkipped,
+    $contactImportSonstigesStaffSuspects,
+    $contactImportSonstigesReady,
+    $contactImportSonstigesReadyCount,
+    $contactImportSoftMatches,
+    $contactImportSoftDecided,
+    $contactImportSonstigesIdentities,
+    $user,
+    $contactSort,
+    $contactSortDir
+): void {
+    ?>
+  <form class="dg-search" method="get" action="/app">
+    <input type="hidden" name="page" value="kontakte">
+    <?php if ($roleFilter !== '') : ?>
+      <input type="hidden" name="role" value="<?= View::escape($roleFilter) ?>">
+    <?php endif; ?>
+    <?php if ($contactSort !== '') : ?>
+      <input type="hidden" name="sort" value="<?= View::escape($contactSort) ?>">
+      <input type="hidden" name="dir" value="<?= View::escape($contactSortDir) ?>">
+    <?php endif; ?>
+    <label class="dg-search__label" for="kontakte-search">Suchen</label>
+    <input
+      class="dg-search__input"
+      type="search"
+      id="kontakte-search"
+      name="s"
+      value="<?= View::escape($search) ?>"
+      placeholder="Name, Firma, E-Mail, Kunden-/Lieferantennummer, Bemerkung/IP …"
+    >
+    <button class="dg-button dg-button--primary" type="submit">Suchen</button>
+    <?php if ($search !== '' || $roleFilter !== '') : ?>
+      <a class="dg-button" href="<?= View::escape($baseUrl) ?>">Zurücksetzen</a>
+    <?php endif; ?>
+  </form>
+    <?php
+    if ($importErrors !== []) :
+        ?>
     <section class="dg-panel dg-panel--warning dg-mb-4">
       <h2 class="dg-subsection-title">Hinweise aus dem letzten Import</h2>
       <ul class="dg-list">
@@ -228,9 +378,8 @@ $filterUrl = static function (string $role) use ($baseUrl, $search, $perPageKey)
         <?php endforeach; ?>
       </ul>
     </section>
-  <?php endif; ?>
-
-  <?php
+        <?php
+    endif;
     View::partial('partials/contact-import-sonstiges-summary', [
         'contactImportSonstigesSummary' => $contactImportSonstigesSummary,
         'user' => $user,
@@ -265,80 +414,15 @@ $filterUrl = static function (string $role) use ($baseUrl, $search, $perPageKey)
         'contactImportSonstigesIdentities' => $contactImportSonstigesIdentities,
         'user' => $user,
     ]);
-  ?>
+};
 
-  <details class="dg-contact-import" open>
-    <summary>Kontaktliste (<?= (int) $list['total'] ?>)</summary>
-    <div class="dg-contact-import__form">
-      <nav class="dg-subtabs" aria-label="Kontaktliste filtern">
-        <?php foreach ($filterChips as $chipRole => $chipLabel) : ?>
-          <?php $isActive = $roleFilter === $chipRole; ?>
-          <a
-            href="<?= View::escape($filterUrl($chipRole)) ?>"
-            class="dg-subtabs__link<?= $isActive ? ' is-active' : '' ?>"
-            <?= $isActive ? 'aria-current="true"' : '' ?>
-          ><?= View::escape($chipLabel) ?></a>
-        <?php endforeach; ?>
-      </nav>
-      <?php
-        View::partial('partials/list-per-page', [
-            'total' => (int) $list['total'],
-            'perPageKey' => $perPageKey,
-            'listPage' => 'kontakte',
-            'extraQuery' => $listExtraQuery,
-        ]);
-      ?>
-      <div class="dg-table-wrap">
-        <table class="dg-table">
-          <thead>
-            <tr>
-              <th>Benutzername</th>
-              <th>Anzeigename</th>
-              <th>Firmenname</th>
-              <th>Kundennummer</th>
-              <th>E-Mail</th>
-              <th>Rolle</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <?php if ($list['items'] === []) : ?>
-              <tr>
-                <td colspan="7" class="dg-table__empty">Keine Kontakte gefunden.</td>
-              </tr>
-            <?php else : ?>
-              <?php foreach ($list['items'] as $contact) : ?>
-                <tr>
-                  <td><strong><?= View::escape($contact->login) ?></strong></td>
-                  <td><?= View::escape($contact->listLabel()) ?></td>
-                  <td><?= View::escape($contact->companyName) ?></td>
-                  <td><?= View::escape($contact->customerNumber) ?></td>
-                  <td><?= ContactChannelLink::emailHtml($contact->email) ?></td>
-                  <td><?= View::escape($contact->roleLabel()) ?></td>
-                  <td class="dg-table__actions">
-                    <?php if (ContactAccessResolver::canEditContact($user, $contact)) : ?>
-                      <a class="dg-button dg-button--small" href="/app?page=kontakte&amp;action=edit&amp;id=<?= $contact->id ?>">Bearbeiten</a>
-                    <?php else : ?>
-                      <a class="dg-button dg-button--small" href="/app?page=kontakte&amp;action=view&amp;id=<?= $contact->id ?>">Anzeigen</a>
-                    <?php endif; ?>
-                  </td>
-                </tr>
-              <?php endforeach; ?>
-            <?php endif; ?>
-          </tbody>
-        </table>
-      </div>
-
-      <?php
-        View::partial('partials/list-pagination-nav', [
-            'total' => (int) $list['total'],
-            'page' => (int) $list['page'],
-            'totalPages' => (int) $list['total_pages'],
-            'perPageKey' => $perPageKey,
-            'listPage' => 'kontakte',
-            'extraQuery' => $listExtraQuery,
-        ]);
-      ?>
-    </div>
-  </details>
-</div>
+CrmAppScreen::make(
+    'kontakte',
+    'Kontakte',
+    'Benutzer, Kunden, Lieferanten und Firmen – ' . (int) $list['total'] . ' Einträge',
+    $sections,
+    $toolbar,
+    $flash ?? null,
+    'dg-wrap',
+    $preamble
+)->render();
