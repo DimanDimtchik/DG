@@ -1535,9 +1535,17 @@ final class CalendarStaffRepository
             if ($id < 1) {
                 continue;
             }
+            $name = trim((string) ($employee['name'] ?? ''));
+            if ($name === '') {
+                $name = trim((string) ($employee['contact_label'] ?? ''));
+            }
+            if ($name === '') {
+                $name = 'Mitarbeiter #' . $id;
+            }
             $options[] = [
                 'id' => $id,
-                'name' => (string) ($employee['name'] ?? ''),
+                'name' => $name,
+                'label' => $name, // Alias für ältere Views/Templates
                 'area_ids' => array_map('intval', $employee['area_ids'] ?? []),
             ];
         }
