@@ -141,9 +141,14 @@ final class CalendarArticleRepository
         if ($warrantyKind === ArticleWarranty::KIND_NONE) {
             $warrantyMonths = 0;
         }
+        $currentUnit = null;
+        if ($id > 0) {
+            $existing = self::findById($id);
+            $currentUnit = is_array($existing) ? (string) ($existing['unit'] ?? '') : null;
+        }
         $unit = !empty($input['import'])
             ? CalendarArticleValidator::normalizeUnitForImport((string) ($input['unit'] ?? ''))
-            : CalendarArticleValidator::validateUnit((string) ($input['unit'] ?? 'Stück'));
+            : CalendarArticleValidator::validateUnit((string) ($input['unit'] ?? 'Stück'), $currentUnit);
         $taxType = !empty($input['import'])
             ? (string) ($input['tax_type'] ?? 'ust19')
             : CalendarArticleValidator::validateTaxType((string) ($input['tax_type'] ?? 'ust19'));

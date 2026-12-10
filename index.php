@@ -2683,6 +2683,44 @@ switch ($path) {
             exit;
         }
 
+        // POST: Einstellungen Einheiten (Lager)
+        if (
+            $page === 'einstellungen'
+            && $_SERVER['REQUEST_METHOD'] === 'POST'
+            && RoleResolver::isAdmin($user)
+            && (
+                isset($_POST['units_save_active'])
+                || isset($_POST['units_create'])
+                || isset($_POST['units_delete'])
+            )
+        ) {
+            $redirect = SettingsRegistry::tabUrl('einheiten');
+            if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                Flash::set('error', 'Ungültiges Formular (CSRF).');
+            } else {
+                try {
+                    if (isset($_POST['units_save_active'])) {
+                        $active = is_array($_POST['units_active'] ?? null) ? $_POST['units_active'] : [];
+                        UnitCatalogRepository::saveActiveFlags($active);
+                        Flash::set('success', 'Einheiten-Auswahl gespeichert.');
+                    } elseif (isset($_POST['units_create'])) {
+                        UnitCatalogRepository::createCustom(
+                            (string) ($_POST['unit_label'] ?? ''),
+                            !empty($_POST['unit_active'])
+                        );
+                        Flash::set('success', 'Eigene Einheit angelegt.');
+                    } elseif (isset($_POST['units_delete'])) {
+                        UnitCatalogRepository::deleteCustom((int) ($_POST['unit_id'] ?? 0));
+                        Flash::set('success', 'Eigene Einheit gelöscht.');
+                    }
+                } catch (Throwable $e) {
+                    Flash::set('error', $e->getMessage());
+                }
+            }
+            header('Location: ' . $redirect, true, 302);
+            exit;
+        }
+
         // POST: Rezeptur speichern/löschen (R1/R3)
         if (
             $page === 'rezeptur-form'
@@ -13210,6 +13248,11 @@ switch ($path) {
         $stockShelves = $stockShelves ?? StockStructureRepository::allShelves();
         $stockLocationOptions = $stockLocationOptions ?? StockStructureRepository::locationOptions();
         $stockPlaces = $stockPlaces ?? [];
+        $catalogUnits = $catalogUnits ?? (
+            (($settingsSelection['template'] ?? '') === 'einheiten')
+                ? UnitCatalogRepository::all()
+                : []
+        );
         $calendarTeamTab = $calendarTeamTab ?? 'bereiche';
         $calendarAreas = $calendarAreas ?? [];
         $calendarEmployees = $calendarEmployees ?? [];

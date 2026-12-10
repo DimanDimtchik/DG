@@ -403,6 +403,8 @@ final class MigrationRunner
             '170_voucher_import_review.sql' => self::columnExists($pdo, 'dg_vouchers', 'import_reviewed_at')
                 && self::columnExists($pdo, 'dg_vouchers', 'import_hidden_at'),
             '171_mobile_push_devices.sql' => self::tableExists($pdo, 'dg_mobile_push_devices'),
+            '173_units.sql' => self::tableExists($pdo, 'dg_units')
+                && self::hasUnitCatalogSeeds($pdo),
             default => false,
         };
     }
@@ -579,7 +581,26 @@ final class MigrationRunner
             '169_stock_inventory_lots.sql' => true,
             '170_voucher_import_review.sql' => true,
             '171_mobile_push_devices.sql' => true,
+            '173_units.sql' => true,
         ];
+    }
+
+    /** 173: System-Einheiten (Stück + Kernkatalog) vorhanden. */
+    private static function hasUnitCatalogSeeds(PDO $pdo): bool
+    {
+        if (!self::tableExists($pdo, 'dg_units')) {
+            return false;
+        }
+        try {
+            $stmt = $pdo->query(
+                "SELECT COUNT(*) FROM dg_units WHERE is_system = 1 AND code IN ('stk','stunde','kg','pauschale')"
+            );
+            $count = $stmt ? (int) $stmt->fetchColumn() : 0;
+
+            return $count >= 4;
+        } catch (Throwable) {
+            return false;
+        }
     }
 
     /** @return bool */
