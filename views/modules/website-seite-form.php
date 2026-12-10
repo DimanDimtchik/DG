@@ -141,6 +141,10 @@ $previewPath = $initialSlug !== '' ? '/vorschau/' . $initialSlug : '';
           <h2>Vorlagen</h2>
           <p class="dg-field-hint">Fertige Abschnitte einfügen — danach anpassen.</p>
           <div class="dg-website-builder__palette-list" id="dg-website-pattern-list"></div>
+          <h2>Seite</h2>
+          <div class="dg-website-builder__palette-list">
+            <button type="button" class="dg-website-tool" data-edit-page-style>Hintergrund</button>
+          </div>
         </aside>
       <?php endif; ?>
 

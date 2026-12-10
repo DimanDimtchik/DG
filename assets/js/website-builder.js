@@ -288,9 +288,178 @@
     }
   }
 
+  function normalizePageStyleBgForm(raw) {
+    if (!raw || typeof raw !== 'object') return {};
+    var out = {};
+    var bg = advSanitizeColor(raw.background);
+    if (bg) out.background = bg;
+    var bgImg = advSanitizeBgImageUrl(raw.backgroundImage);
+    if (bgImg) out.backgroundImage = bgImg;
+    var bgSize = advSanitizeBgSize(raw.backgroundSize);
+    if (bgSize) out.backgroundSize = bgSize;
+    var bgPos = advSanitizeBgPosition(raw.backgroundPosition);
+    if (bgPos) out.backgroundPosition = bgPos;
+    var bgRepeat = advPickEnum(String(raw.backgroundRepeat || '').toLowerCase(), ADV_BG_REPEAT);
+    if (bgRepeat) out.backgroundRepeat = bgRepeat;
+    return out;
+  }
+
+  function normalizePageStyle(raw) {
+    if (!raw || typeof raw !== 'object') return {};
+    var out = {};
+    var page = normalizePageStyleBgForm(raw.page);
+    var content = normalizePageStyleBgForm(raw.content);
+    if (Object.keys(page).length) out.page = page;
+    if (Object.keys(content).length) out.content = content;
+    return out;
+  }
+
+  function pageStyleBgToCss(form) {
+    form = form || {};
+    var parts = [];
+    if (form.background) parts.push('background-color:' + form.background);
+    if (form.backgroundImage) parts.push('background-image:url("' + form.backgroundImage + '")');
+    if (form.backgroundSize) parts.push('background-size:' + form.backgroundSize);
+    if (form.backgroundPosition) parts.push('background-position:' + form.backgroundPosition);
+    if (form.backgroundRepeat) parts.push('background-repeat:' + form.backgroundRepeat);
+    return parts.join(';');
+  }
+
+  function getPageStyleValue(layout, target, key) {
+    var style = normalizePageStyle(layout.page_style);
+    var form = style[target] && typeof style[target] === 'object' ? style[target] : {};
+    return form[key] || '';
+  }
+
+  function setPageStyleValue(layout, target, key, value) {
+    if (target !== 'page' && target !== 'content') return;
+    var style = normalizePageStyle(layout.page_style);
+    var form = style[target] && typeof style[target] === 'object' ? Object.assign({}, style[target]) : {};
+    if (value === '' || value == null) {
+      delete form[key];
+    } else {
+      form[key] = value;
+    }
+    form = normalizePageStyleBgForm(form);
+    if (Object.keys(form).length) {
+      style[target] = form;
+    } else {
+      delete style[target];
+    }
+    if (Object.keys(style).length) {
+      layout.page_style = style;
+    } else {
+      delete layout.page_style;
+    }
+  }
+
+  function applyBgFormToElement(el, form) {
+    if (!el) return;
+    el.style.removeProperty('background-color');
+    el.style.removeProperty('background-image');
+    el.style.removeProperty('background-size');
+    el.style.removeProperty('background-position');
+    el.style.removeProperty('background-repeat');
+    form = form || {};
+    if (form.background) el.style.backgroundColor = form.background;
+    if (form.backgroundImage) el.style.backgroundImage = 'url("' + form.backgroundImage + '")';
+    if (form.backgroundSize) el.style.backgroundSize = form.backgroundSize;
+    if (form.backgroundPosition) el.style.backgroundPosition = form.backgroundPosition;
+    if (form.backgroundRepeat) el.style.backgroundRepeat = form.backgroundRepeat;
+  }
+
+  function applyPageStylePreview(layout) {
+    var style = normalizePageStyle(layout.page_style);
+    var wrap = builder.querySelector('.dg-website-builder__canvas-wrap');
+    applyBgFormToElement(wrap, style.page || {});
+    applyBgFormToElement(canvas, style.content || {});
+  }
+
+  function pageStyleBgFieldsHtml(target, title) {
+    var layout = parseLayout();
+    var bg = getPageStyleValue(layout, target, 'background');
+    var bgImage = getPageStyleValue(layout, target, 'backgroundImage');
+    var bgSize = getPageStyleValue(layout, target, 'backgroundSize');
+    var bgPos = getPageStyleValue(layout, target, 'backgroundPosition');
+    var bgRepeat = getPageStyleValue(layout, target, 'backgroundRepeat');
+    var html = '<div class="dg-website-page-style" data-page-style-panel="' + escapeHtml(target) + '">';
+    html += '<h3 class="dg-subsection-title">' + escapeHtml(title) + '</h3>';
+    html += '<label class="dg-field"><span>Hintergrund</span>' +
+      '<input type="color" data-page-style-target="' + escapeHtml(target) + '" data-page-style-key="background" value="' +
+      escapeHtml(bg || '#ffffff') + '"></label>';
+    html += '<label class="dg-field"><span>Hintergrund (Hex / RGBA)</span>' +
+      '<input data-page-style-target="' + escapeHtml(target) + '" data-page-style-key="background" value="' +
+      escapeHtml(bg) + '" placeholder="#fff oder rgba(255,255,255,0.8)">' +
+      '<small class="dg-field-hint">Hex oder rgba — benannte Farben werden verworfen</small></label>';
+    html += '<p class="dg-field-hint" style="margin-top:8px;font-weight:600;">Hintergrundbild</p>';
+    html += '<label class="dg-field"><span>Bild-URL</span>' +
+      '<input data-page-style-target="' + escapeHtml(target) + '" data-page-style-key="backgroundImage" value="' +
+      escapeHtml(bgImage) + '" placeholder="/media/… oder https://…">' +
+      '<small class="dg-field-hint">Nur /media/…, /app/media… oder http(s)-URL</small></label>';
+    html += '<div class="dg-website-image-tools" style="margin-bottom:10px;">' +
+      '<button type="button" class="dg-button" data-media-pick="page_style.' + escapeHtml(target) + '.backgroundImage">Aus Mediathek</button>' +
+      '<button type="button" class="dg-button" data-page-style-clear-bg="' + escapeHtml(target) + '" style="margin-left:6px;">Bild entfernen</button>' +
+      '</div>';
+    html += '<label class="dg-field"><span>Größe</span><select data-page-style-target="' + escapeHtml(target) + '" data-page-style-key="backgroundSize">' +
+      '<option value=""' + (bgSize === '' ? ' selected' : '') + '>— Standard —</option>' +
+      '<option value="cover"' + (bgSize === 'cover' ? ' selected' : '') + '>cover (ausfüllen)</option>' +
+      '<option value="contain"' + (bgSize === 'contain' ? ' selected' : '') + '>contain (einpassen)</option>' +
+      '<option value="auto"' + (bgSize === 'auto' ? ' selected' : '') + '>auto</option>' +
+      '</select></label>';
+    html += '<label class="dg-field"><span>Größe (frei)</span>' +
+      '<input data-page-style-target="' + escapeHtml(target) + '" data-page-style-key="backgroundSize" value="' +
+      escapeHtml(bgSize) + '" placeholder="cover oder 100% 50%">' +
+      '<small class="dg-field-hint">cover / contain / auto oder 1–2 Längen</small></label>';
+    html += '<label class="dg-field"><span>Position</span><select data-page-style-target="' + escapeHtml(target) + '" data-page-style-key="backgroundPosition">' +
+      '<option value=""' + (bgPos === '' ? ' selected' : '') + '>— Standard —</option>' +
+      '<option value="center"' + (bgPos === 'center' ? ' selected' : '') + '>center</option>' +
+      '<option value="top"' + (bgPos === 'top' ? ' selected' : '') + '>top</option>' +
+      '<option value="bottom"' + (bgPos === 'bottom' ? ' selected' : '') + '>bottom</option>' +
+      '<option value="left"' + (bgPos === 'left' ? ' selected' : '') + '>left</option>' +
+      '<option value="right"' + (bgPos === 'right' ? ' selected' : '') + '>right</option>' +
+      '<option value="center top"' + (bgPos === 'center top' ? ' selected' : '') + '>center top</option>' +
+      '<option value="left top"' + (bgPos === 'left top' ? ' selected' : '') + '>left top</option>' +
+      '<option value="right bottom"' + (bgPos === 'right bottom' ? ' selected' : '') + '>right bottom</option>' +
+      '</select></label>';
+    html += '<label class="dg-field"><span>Wiederholen</span><select data-page-style-target="' + escapeHtml(target) + '" data-page-style-key="backgroundRepeat">' +
+      '<option value=""' + (bgRepeat === '' ? ' selected' : '') + '>— Standard —</option>' +
+      '<option value="no-repeat"' + (bgRepeat === 'no-repeat' ? ' selected' : '') + '>no-repeat</option>' +
+      '<option value="repeat"' + (bgRepeat === 'repeat' ? ' selected' : '') + '>repeat</option>' +
+      '<option value="repeat-x"' + (bgRepeat === 'repeat-x' ? ' selected' : '') + '>repeat-x</option>' +
+      '<option value="repeat-y"' + (bgRepeat === 'repeat-y' ? ' selected' : '') + '>repeat-y</option>' +
+      '</select></label>';
+    html += '</div>';
+    return html;
+  }
+
+  function pageStyleInspectorHtml() {
+    return '<p class="dg-field-hint">Hintergrund für die gesamte Seite (Browserfläche) und den Content-Bereich. Ohne Angabe gilt Website → Design.</p>' +
+      pageStyleBgFieldsHtml('page', 'Seitenhintergrund') +
+      pageStyleBgFieldsHtml('content', 'Content-Hintergrund');
+  }
+
+  function syncPageStyleFieldPeers(target, key, stored) {
+    if (!inspector) return;
+    inspector.querySelectorAll('[data-page-style-target="' + target + '"][data-page-style-key="' + key + '"]').forEach(function (el) {
+      if (el.type === 'color') {
+        el.value = stored || '#ffffff';
+      } else if (el.tagName === 'SELECT') {
+        el.value = stored || '';
+      } else {
+        el.value = stored || '';
+      }
+    });
+  }
+
   function normalizeLayoutMeta(layout) {
     if (builderCfg.isOnlineBookingPage) {
       layout.page_kind = 'online_booking';
+    }
+    var pageStyle = normalizePageStyle(layout.page_style);
+    if (Object.keys(pageStyle).length) {
+      layout.page_style = pageStyle;
+    } else {
+      delete layout.page_style;
     }
     return layout;
   }
@@ -1682,6 +1851,7 @@
         return rowHtml;
       }).join('');
     }
+    applyPageStylePreview(layout);
     if (!(options && options.keepInspector)) {
       renderInspector();
     }
@@ -1960,10 +2130,28 @@
 
   function applyImageSelection(targetField, item) {
     var layout = parseLayout();
-    var block = findBlock(layout, selected.blockId);
-    if (!block) return;
     var url = item.url || '';
     var alt = item.alt_text || item.title || '';
+
+    if (targetField === 'page_style.page.backgroundImage' || targetField === 'page_style.content.backgroundImage') {
+      var psTarget = targetField === 'page_style.page.backgroundImage' ? 'page' : 'content';
+      setPageStyleValue(layout, psTarget, 'backgroundImage', url);
+      if (!getPageStyleValue(layout, psTarget, 'backgroundSize')) {
+        setPageStyleValue(layout, psTarget, 'backgroundSize', 'cover');
+      }
+      if (!getPageStyleValue(layout, psTarget, 'backgroundRepeat')) {
+        setPageStyleValue(layout, psTarget, 'backgroundRepeat', 'no-repeat');
+      }
+      if (!getPageStyleValue(layout, psTarget, 'backgroundPosition')) {
+        setPageStyleValue(layout, psTarget, 'backgroundPosition', 'center');
+      }
+      persist(layout);
+      render();
+      return;
+    }
+
+    var block = findBlock(layout, selected.blockId);
+    if (!block) return;
     if (targetField === 'gallery_add') {
       block.images = block.images || [];
       block.images.push({ src: url, alt: alt });
@@ -2468,7 +2656,9 @@
       var colRemoveLabel = rowColCount <= 1
         ? 'Spalte entfernen (entfernt auch die Zeile)'
         : 'Spalte entfernen';
-      inspector.innerHTML = '<p class="dg-field-hint">' + escapeHtml(colHint) + '</p>' +
+      inspector.innerHTML = pageStyleInspectorHtml() +
+        '<h3 class="dg-subsection-title">Spalte</h3>' +
+        '<p class="dg-field-hint">' + escapeHtml(colHint) + '</p>' +
         '<div class="dg-form-actions dg-website-inspector-actions">' +
         '<button type="button" class="dg-button dg-button--danger" data-remove-col>' + escapeHtml(colRemoveLabel) + '</button>' +
         (rowColCount > 1
@@ -2477,7 +2667,8 @@
         '</div>';
       return;
     }
-    inspector.innerHTML = '<p class="dg-field-hint">Einen Block oder eine Spalte in der Vorschau auswählen.</p>';
+    inspector.innerHTML = pageStyleInspectorHtml() +
+      '<p class="dg-field-hint" style="margin-top:12px;">Oder einen Block bzw. eine Spalte in der Vorschau auswählen.</p>';
   }
 
   function ensureSelection(layout) {
@@ -2752,6 +2943,16 @@
       return;
     }
 
+    var editPageStyle = event.target.closest('[data-edit-page-style]');
+    if (editPageStyle) {
+      event.preventDefault();
+      selected = { type: '', rowId: '', colId: '', blockId: '' };
+      pendingInsert = null;
+      closeInsertMenus();
+      render();
+      return;
+    }
+
     if (addBlock) {
       var type = addBlock.getAttribute('data-add-block');
       if (!layout.rows.length) {
@@ -2959,6 +3160,18 @@
 
     inspector.addEventListener('input', function (event) {
       var field = event.target;
+      var pageStyleField = field.closest('[data-page-style-target][data-page-style-key]');
+      if (pageStyleField) {
+        if (pageStyleField.type === 'checkbox' || pageStyleField.type === 'radio') return;
+        var layoutPs = parseLayout();
+        var psTarget = pageStyleField.getAttribute('data-page-style-target');
+        var psKey = pageStyleField.getAttribute('data-page-style-key');
+        setPageStyleValue(layoutPs, psTarget, psKey, pageStyleField.value);
+        persist(layoutPs);
+        applyPageStylePreview(layoutPs);
+        syncPageStyleFieldPeers(psTarget, psKey, getPageStyleValue(layoutPs, psTarget, psKey));
+        return;
+      }
       if (!field.name || !selected.blockId) return;
       if (field.type === 'checkbox' || field.type === 'radio') return;
       var layout = parseLayout();
@@ -2974,6 +3187,17 @@
     });
 
     inspector.addEventListener('change', function (event) {
+      var pageStyleSelect = event.target.closest('select[data-page-style-target][data-page-style-key]');
+      if (pageStyleSelect) {
+        var layoutPsCh = parseLayout();
+        var psTargetCh = pageStyleSelect.getAttribute('data-page-style-target');
+        var psKeyCh = pageStyleSelect.getAttribute('data-page-style-key');
+        setPageStyleValue(layoutPsCh, psTargetCh, psKeyCh, pageStyleSelect.value);
+        persist(layoutPsCh);
+        applyPageStylePreview(layoutPsCh);
+        syncPageStyleFieldPeers(psTargetCh, psKeyCh, getPageStyleValue(layoutPsCh, psTargetCh, psKeyCh));
+        return;
+      }
       var quoteBox = event.target.closest('input[name="quote"][type="checkbox"]');
       if (quoteBox && selected.blockId) {
         var layoutQ = parseLayout();
@@ -3102,6 +3326,16 @@
     });
 
     inspector.addEventListener('click', function (event) {
+      var clearPageBg = event.target.closest('[data-page-style-clear-bg]');
+      if (clearPageBg) {
+        event.preventDefault();
+        var clearTarget = clearPageBg.getAttribute('data-page-style-clear-bg');
+        var layoutClear = parseLayout();
+        setPageStyleValue(layoutClear, clearTarget, 'backgroundImage', '');
+        persist(layoutClear);
+        render({ keepInspector: true });
+        return;
+      }
       var applySuggest = event.target.closest('[data-apply-heading-suggest]');
       if (applySuggest && selected.blockId) {
         event.preventDefault();

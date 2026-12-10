@@ -64,31 +64,10 @@ final class WebsiteBlockAdvanced
         }
 
         $colorsIn = is_array($advanced['colors'] ?? null) ? $advanced['colors'] : [];
-        $colors = [];
-        foreach (['color', 'background'] as $colorKey) {
-            $col = self::sanitizeColor((string) ($colorsIn[$colorKey] ?? ''));
-            if ($col !== '') {
-                $colors[$colorKey] = $col;
-            }
-        }
-        $bgImage = self::sanitizeBackgroundImageUrl((string) ($colorsIn['backgroundImage'] ?? ''));
-        if ($bgImage !== '') {
-            $colors['backgroundImage'] = $bgImage;
-        }
-        $bgSize = self::sanitizeBackgroundSize((string) ($colorsIn['backgroundSize'] ?? ''));
-        if ($bgSize !== '') {
-            $colors['backgroundSize'] = $bgSize;
-        }
-        $bgPos = self::sanitizeBackgroundPosition((string) ($colorsIn['backgroundPosition'] ?? ''));
-        if ($bgPos !== '') {
-            $colors['backgroundPosition'] = $bgPos;
-        }
-        $bgRepeat = self::pickEnum(
-            strtolower(trim((string) ($colorsIn['backgroundRepeat'] ?? ''))),
-            self::BG_REPEAT_VALUES
-        );
-        if ($bgRepeat !== '') {
-            $colors['backgroundRepeat'] = $bgRepeat;
+        $colors = self::normalizeBackgroundForm($colorsIn);
+        $textColor = self::sanitizeColor((string) ($colorsIn['color'] ?? ''));
+        if ($textColor !== '') {
+            $colors = array_merge(['color' => $textColor], $colors);
         }
         if ($colors !== []) {
             $out['colors'] = $colors;
@@ -174,20 +153,14 @@ final class WebsiteBlockAdvanced
         if (!empty($colors['color'])) {
             $parts[] = 'color:' . $colors['color'];
         }
-        if (!empty($colors['background'])) {
-            $parts[] = 'background-color:' . $colors['background'];
-        }
-        if (!empty($colors['backgroundImage'])) {
-            $parts[] = 'background-image:url("' . $colors['backgroundImage'] . '")';
-        }
-        if (!empty($colors['backgroundSize'])) {
-            $parts[] = 'background-size:' . $colors['backgroundSize'];
-        }
-        if (!empty($colors['backgroundPosition'])) {
-            $parts[] = 'background-position:' . $colors['backgroundPosition'];
-        }
-        if (!empty($colors['backgroundRepeat'])) {
-            $parts[] = 'background-repeat:' . $colors['backgroundRepeat'];
+        $bgCss = self::backgroundFormToCss($colors);
+        if ($bgCss !== '') {
+            foreach (explode(';', $bgCss) as $decl) {
+                $decl = trim($decl);
+                if ($decl !== '') {
+                    $parts[] = $decl;
+                }
+            }
         }
 
         $border = is_array($advanced['border'] ?? null) ? $advanced['border'] : [];
@@ -520,6 +493,72 @@ final class WebsiteBlockAdvanced
         }
 
         return implode(' ', $clean);
+    }
+
+    /**
+     * Hintergrund-Felder (Farbe + Bild) — shared Allowlist für Block-Advanced und Page-Style.
+     *
+     * @param mixed $form
+     * @return array<string, string>
+     */
+    public static function normalizeBackgroundForm(mixed $form): array
+    {
+        if (!is_array($form)) {
+            return [];
+        }
+        $out = [];
+        $bg = self::sanitizeColor((string) ($form['background'] ?? ''));
+        if ($bg !== '') {
+            $out['background'] = $bg;
+        }
+        $bgImage = self::sanitizeBackgroundImageUrl((string) ($form['backgroundImage'] ?? ''));
+        if ($bgImage !== '') {
+            $out['backgroundImage'] = $bgImage;
+        }
+        $bgSize = self::sanitizeBackgroundSize((string) ($form['backgroundSize'] ?? ''));
+        if ($bgSize !== '') {
+            $out['backgroundSize'] = $bgSize;
+        }
+        $bgPos = self::sanitizeBackgroundPosition((string) ($form['backgroundPosition'] ?? ''));
+        if ($bgPos !== '') {
+            $out['backgroundPosition'] = $bgPos;
+        }
+        $bgRepeat = self::pickEnum(
+            strtolower(trim((string) ($form['backgroundRepeat'] ?? ''))),
+            self::BG_REPEAT_VALUES
+        );
+        if ($bgRepeat !== '') {
+            $out['backgroundRepeat'] = $bgRepeat;
+        }
+
+        return $out;
+    }
+
+    /**
+     * CSS-Deklarationen für ein normalisiertes Hintergrund-Form (ohne trailing `;`).
+     *
+     * @param array<string, string> $form already normalized via normalizeBackgroundForm
+     */
+    public static function backgroundFormToCss(array $form): string
+    {
+        $parts = [];
+        if (!empty($form['background'])) {
+            $parts[] = 'background-color:' . $form['background'];
+        }
+        if (!empty($form['backgroundImage'])) {
+            $parts[] = 'background-image:url("' . $form['backgroundImage'] . '")';
+        }
+        if (!empty($form['backgroundSize'])) {
+            $parts[] = 'background-size:' . $form['backgroundSize'];
+        }
+        if (!empty($form['backgroundPosition'])) {
+            $parts[] = 'background-position:' . $form['backgroundPosition'];
+        }
+        if (!empty($form['backgroundRepeat'])) {
+            $parts[] = 'background-repeat:' . $form['backgroundRepeat'];
+        }
+
+        return implode(';', $parts);
     }
 
     /**

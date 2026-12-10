@@ -121,6 +121,13 @@ final class WebsiteContent
      */
     public static function normalizeLayout(array $layout): array
     {
+        $pageStyle = WebsitePageStyle::normalize($layout['page_style'] ?? null);
+        if ($pageStyle === []) {
+            unset($layout['page_style']);
+        } else {
+            $layout['page_style'] = $pageStyle;
+        }
+
         $rows = $layout['rows'] ?? null;
         if (!is_array($rows)) {
             return $layout;

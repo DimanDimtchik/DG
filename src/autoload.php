@@ -497,6 +497,7 @@ spl_autoload_register(static function (string $class): void {
         'WebsiteHeading' => '/src/Website/WebsiteHeading.php',
         'WebsiteListMarkers' => '/src/Website/WebsiteListMarkers.php',
         'WebsiteBlockAdvanced' => '/src/Website/WebsiteBlockAdvanced.php',
+        'WebsitePageStyle' => '/src/Website/WebsitePageStyle.php',
         'WebsiteMenuIcons' => '/src/Website/WebsiteMenuIcons.php',
         'WebsiteMaintenanceSettings' => '/src/Website/WebsiteMaintenanceSettings.php',
         'WebsiteMaintenanceRenderer' => '/src/Website/WebsiteMaintenanceRenderer.php',
