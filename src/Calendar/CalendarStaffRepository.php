@@ -365,12 +365,39 @@ final class CalendarStaffRepository
     }
 
     /**
-     * Methode linkable users.
-     * @return array<string, mixed>
+     * CRM-Benutzer für Kalender-MA-Verknüpfung:
+     * nur aktive Mitarbeiter bzw. Admin, die noch keinem Kalender-MA zugeordnet sind.
+     * Beim Bearbeiten ($forEmployeeId) bleibt der aktuell verknüpfte Benutzer wählbar.
+     *
+     * @return list<User>
      */
-    public static function linkableUsers(): array
+    public static function linkableUsers(int $forEmployeeId = 0): array
     {
-        return UserRepository::all();
+        $usedUserIds = [];
+        foreach (self::getEmployees() as $employee) {
+            $userId = (int) ($employee['user_id'] ?? 0);
+            $employeeId = (int) ($employee['id'] ?? 0);
+            if ($userId < 1) {
+                continue;
+            }
+            if ($forEmployeeId > 0 && $employeeId === $forEmployeeId) {
+                continue;
+            }
+            $usedUserIds[$userId] = true;
+        }
+
+        $out = [];
+        foreach (UserRepository::all() as $user) {
+            if (isset($usedUserIds[$user->id])) {
+                continue;
+            }
+            if (!RoleResolver::isStaff($user)) {
+                continue;
+            }
+            $out[] = $user;
+        }
+
+        return $out;
     }
 
     /**
@@ -634,8 +661,16 @@ final class CalendarStaffRepository
         if ($areaIds === []) {
             throw new InvalidArgumentException('Bitte wählen Sie mindestens einen Bereich aus.');
         }
-        if ($userId > 0 && UserRepository::findById($userId) === null) {
-            throw new InvalidArgumentException('Der gewählte CRM-Benutzer existiert nicht.');
+        if ($userId > 0) {
+            $linkedUser = UserRepository::findById($userId);
+            if ($linkedUser === null) {
+                throw new InvalidArgumentException('Der gewählte CRM-Benutzer existiert nicht.');
+            }
+            if (!RoleResolver::isStaff($linkedUser)) {
+                throw new InvalidArgumentException(
+                    'Nur CRM-Benutzer mit Mitarbeiter-Markierung oder Admin-Rolle können verknüpft werden.'
+                );
+            }
         }
         if ($supervisorId > 0) {
             if ($supervisorId === $id) {

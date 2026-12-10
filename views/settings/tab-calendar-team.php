@@ -276,6 +276,7 @@ $csrf = Csrf::token();
                         'sort_order' => (int) $employee['sort_order'],
                         'is_active' => (int) $employee['is_active'],
                         'user_id' => $linkedUserId,
+                        'user_label' => $linkedUser ? $linkedUser->displayName : '',
                         'supervisor_id' => $supervisorId,
                         'area_ids' => array_map('intval', $employee['area_ids'] ?? []),
                     ], JSON_THROW_ON_ERROR)) ?>">Bearbeiten</button>
@@ -337,6 +338,7 @@ $csrf = Csrf::token();
                 <option value="<?= (int) $linkUser->id ?>"><?= View::escape($linkUser->displayName) ?></option>
               <?php endforeach; ?>
             </select>
+            <span class="dg-field-hint">Nur Admin und als Mitarbeiter markierte CRM-Benutzer, die noch keinem Kalender-Mitarbeiter zugeordnet sind.</span>
           </label>
           <label class="dg-field">
             <span>Vorgesetzter</span>

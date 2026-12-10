@@ -9,6 +9,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const timeOptions = (window.dgCalendarStaff && window.dgCalendarStaff.timeOptions) || [];
   const linkContacts = (window.dgCalendarStaff && window.dgCalendarStaff.linkContacts) || [];
   const departmentSuggestions = (window.dgCalendarStaff && window.dgCalendarStaff.departmentSuggestions) || [];
+  const userSelect = document.getElementById('dg_employee_user');
+  const userSelectBaseHtml = userSelect ? userSelect.innerHTML : '';
+
+  function resetUserSelect(selectedUserId) {
+    if (!userSelect) {
+      return;
+    }
+    userSelect.innerHTML = userSelectBaseHtml;
+    userSelect.value = selectedUserId && Number(selectedUserId) > 0 ? String(selectedUserId) : '0';
+    if (selectedUserId && Number(selectedUserId) > 0 && userSelect.value !== String(selectedUserId)) {
+      userSelect.value = '0';
+    }
+  }
 
   function postStaff(action, data) {
     const body = new FormData();
@@ -274,7 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('dg_employee_id').value = '';
       document.getElementById('dg_employee_contact').value = '';
       document.getElementById('dg_employee_active').checked = true;
-      document.getElementById('dg_employee_user').value = '0';
+      resetUserSelect(0);
       document.getElementById('dg_employee_supervisor').value = '0';
       employeeForm.querySelectorAll('input[name="area_ids[]"]').forEach((input) => {
         input.checked = false;
@@ -296,7 +309,10 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('dg_employee_name').value = data.name || '';
         document.getElementById('dg_employee_sort').value = data.sort_order || 0;
         document.getElementById('dg_employee_active').checked = !!parseInt(data.is_active, 10);
-        document.getElementById('dg_employee_user').value = data.user_id ? String(data.user_id) : '0';
+        resetUserSelect(0);
+        if (data.user_id) {
+          ensureUserOption(data.user_id, data.user_label || '');
+        }
         document.getElementById('dg_employee_supervisor').value = data.supervisor_id ? String(data.supervisor_id) : '0';
         employeeForm.querySelectorAll('input[name="area_ids[]"]').forEach((input) => {
           input.checked = (data.area_ids || []).includes(parseInt(input.value, 10));
