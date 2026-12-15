@@ -132,9 +132,9 @@ $skippedReviewCount = count($skippedReviewRows);
           && $contactReviewCount === 0
           && $skippedReviewCount === 0
       ) : ?>
-        <p class="dg-muted">Keine offenen Prüflisten — Speichern der Entwürfe folgt im nächsten Schritt.</p>
+        <p class="dg-muted">Keine offenen Prüflisten — freigegebene Zeilen werden als Entwürfe gespeichert (ohne Buchung).</p>
       <?php elseif ($pflichtGapCount === 0 && $conflictCount === 0 && $contactReviewCount === 0) : ?>
-        <p class="dg-muted">Übersprungene Zeilen sind sichtbar. Speichern der Entwürfe folgt, sobald die übrigen Prüflisten leer sind.</p>
+        <p class="dg-muted">Übersprungene Zeilen sind sichtbar. Freigegebene Zeilen werden als Entwürfe gespeichert, sobald keine Pflichtprüfungen mehr offen sind.</p>
       <?php endif; ?>
       <form class="dg-form" method="post" action="/app?page=buchhaltung-belege">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">

@@ -39,8 +39,14 @@ assertBm3(
 );
 
 $src = file_get_contents(DG_ROOT . '/src/Accounting/VoucherTableImportService.php') ?: '';
-assertBm3(!preg_match('/::createDraft\b/', $src), 'Service ohne createDraft-Aufruf');
-assertBm3(!str_contains($src, 'VoucherRepository::'), 'Service ohne VoucherRepository-Write');
+// stageFromFile darf keine Entwürfe schreiben; Persist (tryPersistIfReady) darf createDraft.
+if (!preg_match('/function stageFromFile\b[\s\S]*?(?=\n    public static function )/u', $src, $stageMatch)) {
+    fwrite(STDERR, "FEHLER: stageFromFile-Block nicht gefunden\n");
+    exit(1);
+}
+$stageChunk = $stageMatch[0];
+assertBm3(!str_contains($stageChunk, 'createDraft'), 'stageFromFile ohne createDraft');
+assertBm3(!str_contains($stageChunk, 'VoucherRepository::'), 'stageFromFile ohne VoucherRepository');
 
 $fixture = DG_ROOT . '/docs/testdata/import-fixtures/belege/opos-lexoffice-offen.csv';
 assertBm3(is_file($fixture), 'Fixture opos-lexoffice-offen.csv');

@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 /**
- * BM3 — Beleg-Tabellenimport: CSV/xlsx → VoucherOposCsvParser → Staging (Review), ohne Entwürfe.
+ * Beleg-Tabellenimport: CSV/xlsx → Staging → Prüflisten → Entwürfe (tryPersistIfReady).
  *
- * Schreibt nur VoucherTableImportStagingStore. Keine Entwürfe, kein Journal, kein Kontakt-Anlegen.
- * Duplikat-/Kontakt-Hinweise wie BI8c (enrichPreviewRow); Datei-Duplikate zusätzlich markiert.
+ * Upload/Review schreiben nur Staging. Entwürfe erst wenn Pflicht-/Konflikt-/Kontakt-Listen leer.
+ * Kein Journal, kein Auto-Buchen, kein stilles Überschreiben gebuchter Belege, kein Kontakt-Anlegen.
  */
 final class VoucherTableImportService
 {
@@ -1332,6 +1332,260 @@ final class VoucherTableImportService
         }
 
         return $out;
+    }
+
+    /**
+     * Offene Pflicht-/Konflikt-/Kontakt-Prüfungen (Übersprungen-Liste blockiert nicht).
+     *
+     * @param array<string, mixed>|null $staging
+     * @param list<array<string, mixed>>|null $contacts optional Offline-Kontaktliste
+     */
+    public static function hasOpenReviews(?array $staging = null, ?array $contacts = null): bool
+    {
+        if ($staging === null) {
+            return false;
+        }
+
+        return self::gapReviewRows($staging) !== []
+            || self::numberConflictReviewRows($staging) !== []
+            || self::contactReviewRows($staging, $contacts) !== [];
+    }
+
+    /**
+     * Zeilen, die als Entwurf angelegt werden dürfen (nach leeren Prüflisten).
+     *
+     * @param array<string, mixed>|null $staging
+     * @return list<array<string, mixed>>
+     */
+    public static function committableRows(?array $staging): array
+    {
+        if ($staging === null || !is_array($staging['rows'] ?? null)) {
+            return [];
+        }
+
+        $out = [];
+        foreach ($staging['rows'] as $row) {
+            if (!is_array($row) || !self::rowIsCommittable($row)) {
+                continue;
+            }
+            $out[] = $row;
+        }
+
+        return $out;
+    }
+
+    /**
+     * Staging bereit zum Speichern: keine offenen Listen und mind. eine freigegebene Zeile.
+     *
+     * @param array<string, mixed>|null $staging
+     * @param list<array<string, mixed>>|null $contacts
+     */
+    public static function isReadyToCommit(?array $staging = null, ?array $contacts = null): bool
+    {
+        if ($staging === null) {
+            return false;
+        }
+        if (self::hasOpenReviews($staging, $contacts)) {
+            return false;
+        }
+
+        return self::committableRows($staging) !== [];
+    }
+
+    /**
+     * Entwürfe anlegen wenn Prüflisten leer; Staging danach löschen.
+     * Nie Journal buchen, nie bestehende (gebuchte) Belege überschreiben — nur createDraft.
+     *
+     * @param array<string, mixed>|null $staging
+     * @param callable(array<string, mixed>, ?int): int|null $createDraft Payload + userId → voucherId (Selftest-Injektion)
+     * @param list<array<string, mixed>>|null $contacts
+     * @return array{
+     *   imported: int,
+     *   skipped: int,
+     *   errors: list<string>,
+     *   voucher_ids: list<int>
+     * }|null null = Staging fehlt / offene Reviews / DB nicht bereit (ohne Injektion)
+     */
+    public static function persistStaging(
+        ?array $staging = null,
+        ?int $userId = null,
+        ?string $sessionKey = null,
+        ?callable $createDraft = null,
+        ?array $contacts = null
+    ): ?array {
+        $key = trim((string) ($sessionKey ?? ''));
+        if ($key === '') {
+            $key = self::sessionKey();
+        }
+        $staging ??= VoucherTableImportStagingStore::load($key);
+        if ($staging === null) {
+            return null;
+        }
+        if (self::hasOpenReviews($staging, $contacts)) {
+            return null;
+        }
+        if ($createDraft === null && !self::databaseReady()) {
+            return null;
+        }
+
+        $createDraft ??= static function (array $payload, ?int $uid): int {
+            return VoucherRepository::createDraft($payload, $uid);
+        };
+
+        $filename = trim((string) ($staging['filename'] ?? 'import.csv'));
+        if ($filename === '') {
+            $filename = 'import.csv';
+        }
+
+        $imported = 0;
+        $skipped = 0;
+        $errors = [];
+        $voucherIds = [];
+
+        $rows = is_array($staging['rows'] ?? null) ? $staging['rows'] : [];
+        foreach ($rows as $row) {
+            if (!is_array($row)) {
+                $skipped++;
+                continue;
+            }
+            if (!self::rowIsCommittable($row)) {
+                $skipped++;
+                continue;
+            }
+
+            $line = (int) ($row['line'] ?? 0);
+            try {
+                $payload = VoucherOposCsvImportService::draftPayloadForRow($row, $filename);
+                $contactId = self::resolveContactIdForPersist($row);
+                if ($contactId !== null) {
+                    $payload['contact_id'] = $contactId;
+                }
+                $id = (int) $createDraft($payload, $userId);
+                if ($id > 0) {
+                    $voucherIds[] = $id;
+                    $imported++;
+                } else {
+                    $skipped++;
+                    if (count($errors) < 40) {
+                        $errors[] = 'Zeile ' . ($line > 0 ? (string) $line : '?') . ': Entwurf nicht angelegt.';
+                    }
+                }
+            } catch (Throwable $e) {
+                $skipped++;
+                if (count($errors) < 40) {
+                    $errors[] = 'Zeile ' . ($line > 0 ? (string) $line : '?') . ': ' . $e->getMessage();
+                }
+            }
+        }
+
+        VoucherTableImportStagingStore::clear($key);
+
+        return [
+            'imported' => $imported,
+            'skipped' => $skipped,
+            'errors' => $errors,
+            'voucher_ids' => $voucherIds,
+        ];
+    }
+
+    /**
+     * Nach Upload/Review: speichern sobald keine offenen Listen.
+     *
+     * @param array<string, mixed>|null $staging
+     * @param callable(array<string, mixed>, ?int): int|null $createDraft
+     * @param list<array<string, mixed>>|null $contacts
+     * @return array{
+     *   imported: int,
+     *   skipped: int,
+     *   errors: list<string>,
+     *   voucher_ids: list<int>,
+     *   message: string
+     * }|null
+     */
+    public static function tryPersistIfReady(
+        ?array $staging = null,
+        ?int $userId = null,
+        ?string $sessionKey = null,
+        ?callable $createDraft = null,
+        ?array $contacts = null
+    ): ?array {
+        $result = self::persistStaging($staging, $userId, $sessionKey, $createDraft, $contacts);
+        if ($result === null) {
+            return null;
+        }
+
+        $imported = (int) ($result['imported'] ?? 0);
+        $skipped = (int) ($result['skipped'] ?? 0);
+        if ($imported > 0 && $skipped === 0 && ($result['errors'] ?? []) === []) {
+            $message = VoucherDraftImportService::userMessageDraftsCreated($imported);
+        } elseif ($imported > 0) {
+            $message = VoucherDraftImportService::userMessageDraftsPartial($imported, $skipped);
+        } else {
+            $message = VoucherDraftImportService::userMessageDraftsCreated(0);
+            $errors = is_array($result['errors'] ?? null) ? $result['errors'] : [];
+            if ($errors !== []) {
+                $message .= ' ' . $errors[0];
+            } elseif ($skipped > 0) {
+                $message = 'Keine Beleg-Entwürfe angelegt — alle Zeilen übersprungen.';
+            }
+        }
+        $result['message'] = $message;
+
+        return $result;
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     */
+    public static function rowIsCommittable(array $row): bool
+    {
+        if (empty($row['import_candidate']) || !empty($row['user_skipped'])) {
+            return false;
+        }
+        if (self::pflichtGapsOfRow($row) !== []) {
+            return false;
+        }
+        $dupDb = (int) ($row['duplicate_voucher_id'] ?? 0) > 0;
+        $dupFile = !empty($row['duplicate_in_file']);
+        $forceDup = !empty($row['duplicate_force_create']);
+        if (($dupDb || $dupFile) && !$forceDup) {
+            return false;
+        }
+
+        return !empty($row['can_create']) || $forceDup;
+    }
+
+    /**
+     * contact_id nur aus bewusster Wahl, „später“, oder starkem Match bei Persist (nie still beim Stage).
+     *
+     * @param array<string, mixed> $row
+     */
+    public static function resolveContactIdForPersist(array $row): ?int
+    {
+        $assigned = (int) ($row['contact_id'] ?? 0);
+        if ($assigned > 0) {
+            return $assigned;
+        }
+        if (!empty($row['contact_later'])) {
+            return null;
+        }
+        $match = is_array($row['contact_match'] ?? null) ? $row['contact_match'] : null;
+        if ($match === null) {
+            return null;
+        }
+        $matchId = (int) ($match['id'] ?? 0);
+        if ($matchId < 1) {
+            return null;
+        }
+        $matchKey = (string) ($match['match_key'] ?? '');
+        if (
+            $matchKey === VoucherContactMatchService::KEY_VAT_ID
+            || $matchKey === VoucherContactMatchService::KEY_SUPPLIER_NUMBER
+        ) {
+            return $matchId;
+        }
+
+        return null;
     }
 
     /**
