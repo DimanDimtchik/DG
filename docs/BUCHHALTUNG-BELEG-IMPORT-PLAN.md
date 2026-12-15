@@ -1,7 +1,7 @@
 # Buchhaltung — Beleg-Import im laufenden CRM (Skizze)
 
 > **Umsetzung:** Mini-ID-Serie **BM\*** → [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md)  
-> Stand Skizze: **2026-12-09** (Auftrag behalten; Details nur noch im Rest-Plan)
+> Stand Skizze: **2026-12-15** (Auftrag behalten; Details nur noch im Rest-Plan · **BM0–BM12 ✅**, Docs **BM13**, Closeout **BM14**)
 
 ---
 
@@ -18,10 +18,10 @@ Zusätzlich: **gelbes Quadrat im Menü** als sichtbarer Marker (geplante/noch un
 | Bereich | Stand |
 |---------|--------|
 | Install-/CRM Datei→Entwurf (PDF/Scan) | Welle 1 **BI2–BI7** — [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) |
-| OPOS-Parser Lexoffice/sevDesk | **BI8** Parser vorhanden — UX wird durch **BM\*** Staging abgelöst/umbaut |
+| OPOS-Parser Lexoffice/sevDesk | **BI8** = Parser/Aliasse bleibt; **UX = BM\*** (Staging+Prüflisten; altes Direkt-Commit abgelöst) |
 | DATEV EXTF | **BI9** — eigener Weg, nicht BM* |
 | Kontakt-Import Staging/Reviews | [`KONTAKT-IMPORT-SONSTIGES-PLAN.md`](KONTAKT-IMPORT-SONSTIGES-PLAN.md) · [`KONTAKT-IMPORT-VALIDIERUNG-PLAN.md`](KONTAKT-IMPORT-VALIDIERUNG-PLAN.md) |
-| CRM-UI Tabellen-Import mit Staging wie Kontakte | **BM\*** — [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) |
+| CRM-UI Tabellen-Import mit Staging wie Kontakte | **BM\*** — [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) (**BM0–BM12 ✅**) |
 
 ---
 
