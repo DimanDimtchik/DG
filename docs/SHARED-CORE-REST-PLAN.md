@@ -185,24 +185,30 @@ All-Inkl: `deploy.bat` / `deploy.ps1` / `bin/deploy-via-rsync.sh` **unverändert
 Platzhalter: `<fqdn>` = Ordnername = Storage-Name (z. B. `ganz-soft.de`) — **nicht** verkürzen.  
 Voraussetzung: Shared Core auf GEX45 lauffähig (**SC3–SC4 ✅**). Referenz-Pilot: `instances/ganz-om.de` + Probe `crm-gex.ganz-soft.de`.
 
+##### Install-Weg (Soll, SI4)
+
+**Neue Instanz = Hülle + `/install.php`**, nicht Full-Tree-Copy. Provision legt die Hülle inkl. `public/install.php` an (`bin/gex-provision-kunde-instance.sh`); der Browser-Wizard unter `https://<fqdn>/install.php` schreibt Locals und Lock nur in die Instanz. Ops-Kurzform: `shared-core/README.md` (GEX-Vorlagen) · Serie [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) (**SI***). All-Inkl-Full-Tree bleibt Legacy/Übergang, nicht GEX-Default.
+
+
+
 | # | Schritt | Soll |
 |---|---------|------|
 | 0 | **Freigabe** | Expliziter Auftrag für genau **eine** Domain (SC5b/c). Kein Massen-Umbau. |
 | 1 | **Ordner-Hülle** | `mkdir -p /var/www/dg-crm/instances/<fqdn>/{public,config,logs}` · Owner typisch `deploy:deploy` (config später enger) |
-| 2 | **public-Stub** | `deploy/shared-core/public-index.php.example` → `…/instances/<fqdn>/public/index.php` · **kein** App-Code in `public/` |
+| 2 | **public-Stubs** | `…/shared-core/public-index.php.example` → `…/public/index.php` **und** `…/shared-core/public-install.php.example` → `…/public/install.php` · **kein** App-Code in `public/` |
 | 3 | **Storage** | `mkdir -p /mnt/data/crm-storage/<fqdn>` · Symlink `…/instances/<fqdn>/storage` → dieses Ziel · Owner `deploy:www-data` · Schreibtest · *(NVMe-B-Separat-Mount ggf. noch Gap — Pfad trotzdem so)* |
 | 4 | **MariaDB** | **eine** DB + User **pro** Instanz · Rechte nur auf diese DB · Zugangsdaten **nie** in Git |
-| 5 | **Locals** | unter `…/instances/<fqdn>/config/`: mindestens `database.local.php`; nach Bedarf `app.local.php`, `mail.local.php`, `license.php`, `users.php`, … · **verboten** in `shared/config/` |
+| 5 | **Locals** | bevorzugt per Wizard **`/install.php`** (schreibt nur Instanz-`config/` + Lock); manuell: unter `…/instances/<fqdn>/config/` mindestens `database.local.php`; nach Bedarf `app.local.php`, … · **verboten** in `shared/config/` |
 | 6 | **nginx vHost** | Vorlage SC1b: `root …/instances/<fqdn>/public` · `/storage/` deny · `/assets/` → `shared/assets/` · `fastcgi_param DG_INSTANCE_ROOT` + `DG_SHARED_ROOT` · PHP **8.5-FPM** (`unix:/run/php/php8.5-fpm.sock`) · **kein** `root` auf `shared/` |
 | 7 | **Aktivieren** | `sites-available/<fqdn>` → `sites-enabled/` · `nginx -t` · reload |
 | 8 | **TLS** | nach DNS (oder temporärer Probe-Name): `certbot --nginx` · HTTP→HTTPS OK |
 | 9 | **CLI/Cron** | `DG_INSTANCE_ROOT=/var/www/dg-crm/instances/<fqdn> php /var/www/dg-crm/shared/bin/cron.php` (kein zweites Code-Tree) |
-| 10 | **Smoke** | `/login` → **200** + Login-Form · Asset-Stichprobe `/assets/…` aus Shared · Locals/Storage beschreibbar |
+| 10 | **Smoke** | `/install.php` Wizard (falls Neu) · danach `/login` → **200** + Login-Form · Asset-Stichprobe `/assets/…` aus Shared · Locals/Storage beschreibbar · Locals nur unter Instanz-`config/` |
 
 **Ausdrücklich nicht:**
 
 - Code nach `instances/<fqdn>/` syncen oder `vendor/`/`src/` kopieren  
-- Full-Tree parallel zu Shared für dieselbe Domain (außer Übergang All-Inkl bis Cutover)  
+- Full-Tree parallel zu Shared für dieselbe Domain (außer Übergang All-Inkl bis Cutover) — **GEX-Soll ist Hülle + `/install.php`**  
 - DNS-Cutover ohne Freigabe (**PB4** / SC5b)  
 - Firmendaten/Personen in Shared oder Repo hardcoden  
 - `--delete` gegen Account-Root / fremde Instanz-DB
@@ -214,7 +220,7 @@ FQDN=beispiel.de   # nur nach Freigabe setzen
 sudo -u deploy mkdir -p /var/www/dg-crm/instances/$FQDN/{public,config,logs}
 sudo -u deploy mkdir -p /mnt/data/crm-storage/$FQDN
 sudo -u deploy ln -sfn /mnt/data/crm-storage/$FQDN /var/www/dg-crm/instances/$FQDN/storage
-# Stub + Locals + DB-User + nginx aus SC1b / Pilot kopieren und anpassen
+# Stubs (index.php + install.php) + Locals (oder /install.php-Wizard) + DB-User + nginx aus SC1b / Pilot
 # certbot erst wenn server_name erreichbar
 ```
 
