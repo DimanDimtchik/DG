@@ -1,6 +1,8 @@
 # Belege-Import — Stand
 
-> **Plan (tokenarm):** [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) — Welle 1 **BI0–BI7/BI10 ✅** · Gates **BI8a–e ✅** · **BI9a–e ✅** (EXTF komplett).
+> **Datei→Entwurf (Welle 1):** [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) — **BI0–BI7/BI10 ✅** · Gates **BI8a–e ✅** (Parser) · **BI9a–e ✅** (EXTF).  
+> **Tabellen-CSV/Excel (Soll-UX):** Staging → Prüflisten → Entwürfe = **BM\*** → [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) (**BM0–BM12 ✅**; Closeout BM14).  
+> Abgrenzung der Wege: [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md).
 
 ## Implementiert
 
@@ -48,12 +50,14 @@ OCR bleibt **clientseitig** (`assets/js/buchhaltung-import.mjs` / Tesseract) —
 `install_voucher_import_pending`: `status` = `processing` | `done` | `partial`, plus `voucher_ids`, `processed`, `file_count`.  
 CRM-Import: eigener Pending-Key `crm_voucher_import_pending` (nicht mit Install vermischen).
 
-## Offen / Gates
+## Wege & Gates
 
-| Thema | ID |
-|-------|-----|
-| Struktur-CSV Lexoffice/sevDesk | **BI8** — Spec→Smoke **BI8a–e ✅** (`VoucherOposCsvImportService` + Fixtures + `voucher-opos-csv-bi8e-smoke.php`) |
-| DATEV EXTF Buchungsstapel | **BI9a–e ✅** — Spec/Parser/Preview/Übernahme/Fixture+Smoke (`datev_extf` → Manuelle Buchungen; nicht Install-Assistent) |
+| Thema | Stand |
+|-------|--------|
+| Datei-Upload Scan/PDF/XML | **BI2–BI7 / BI10 ✅** — Entwürfe + Review; kein Auto-Buchen |
+| Struktur-CSV Lexoffice/sevDesk | **BI8 = Parser/Aliasse ✅** (`VoucherOposCsvParser` + Enrichment/`VoucherOposCsvImportService` + Fixtures/Smoke). **UX = BM\*** (Staging+Prüflisten) — kein paralleles Direkt-Commit-Panel |
+| Tabellen-Massenimport CSV/xlsx | **BM0–BM12 ✅** — [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md); Closeout Dev-Smoke = **BM14** |
+| DATEV EXTF Buchungsstapel | **BI9a–e ✅** — Spec/Parser/Preview/Übernahme/Fixture+Smoke (`datev_extf` → Manuelle Buchungen; nicht Install-Assistent, nicht BM*) |
 
 ## Referenzen
 
@@ -76,14 +80,16 @@ CRM-Import: eigener Pending-Key `crm_voucher_import_pending` (nicht mit Install 
 - `bin/voucher-contact-match-bi5b-selftest.php`
 - `bin/voucher-account-tax-suggest-bi6b-selftest.php`
 - `bin/voucher-import-bi10b-smoke.php`
-- `src/Accounting/VoucherOposCsvParser.php` — OPOS-CSV Parser (**BI8b**, kein Write)
-- `src/Accounting/VoucherOposCsvImportService.php` — Preview + Entwurf-Write (**BI8c**)
-- `views/partials/belege-opos-csv-import.php` — CSV-Upload/Vorschau UI (**BI8c**)
-- `bin/voucher-opos-csv-bi8b-selftest.php`
-- `bin/voucher-opos-csv-bi8c-selftest.php`
-- `bin/voucher-opos-csv-bi8d-selftest.php`
-- `bin/voucher-opos-csv-bi8e-smoke.php` — Dev-Smoke Preview/`--live`/`--file` (**BI8e**)
+- `src/Accounting/VoucherOposCsvParser.php` — OPOS-CSV Parser (**BI8b**, wiederverwendet von BM*)
+- `src/Accounting/VoucherOposCsvImportService.php` — Parser-Enrichment (**BI8**); UI-Direkt-Commit abgelöst durch BM*
+- `views/partials/belege-opos-csv-import.php` — Alias → `belege-table-import` (E12)
+- `src/Accounting/VoucherTableImportStagingStore.php` — Staging JSON (**BM2**)
+- `src/Accounting/VoucherTableImportService.php` — CSV/xlsx → Staging → Prüflisten → `tryPersistIfReady` (**BM3–BM12**)
+- `views/partials/belege-table-import.php` (+ gaps/conflicts/contacts/skipped) — Tabellen-UX (**BM4–BM8**)
+- `bin/beleg-massenimport-bm*-selftest.php` — Offline-Selftests BM2–BM12
+- `bin/voucher-opos-csv-bi8b-selftest.php` … `bi8e-smoke.php` — Parser/Enrichment-Nachweis (**BI8**)
 - `docs/testdata/import-fixtures/belege/opos-*.csv` — OPOS-Fixtures (**BI8d**)
+- `docs/testdata/import-fixtures/belege/massenimport-mix.csv` — BM*-Mix (**BM11**)
 - `src/Accounting/DatevExtfBookingParser.php` — EXTF Buchungsstapel Parser (**BI9b**, kein Write)
 - `src/Accounting/DatevExtfBookingImportService.php` — Preview (**BI9c**) + Commit in manuelle Stapel (**BI9d**)
 - `views/partials/datev-extf-booking-import.php` — EXTF-Upload/Vorschau/Übernahme UI (**BI9c/d**)
@@ -94,4 +100,4 @@ CRM-Import: eigener Pending-Key `crm_voucher_import_pending` (nicht mit Install 
 - `bin/datev-extf-booking-bi9e-smoke.php`
 - `docs/testdata/import-fixtures/belege/datev-extf-buchungsstapel-*.csv` — EXTF-Fixtures (**BI9e**)
 - `assets/js/buchhaltung-import.mjs`
-- Plan: [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md)
+- Pläne: [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) · [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) · Skizze [`BUCHHALTUNG-BELEG-IMPORT-PLAN.md`](BUCHHALTUNG-BELEG-IMPORT-PLAN.md)

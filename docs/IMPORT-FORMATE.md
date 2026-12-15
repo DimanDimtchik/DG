@@ -57,7 +57,7 @@ Presets erweitern die Spalten-Erkennung (z. B. Outlook `Given Name` → Vorname)
 
 1. **Jetzt:** Datei-Upload + Presets + Auto-Spalten (Installation)
 2. **Welle 1 erledigt:** Belege Datei→Entwurf im CRM, Review, OCR/E-Rechnung-Vorschläge, Kontakt-Match → [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) (**BI2–BI7**/BI10)
-3. **BI8 Parser ✅:** Lexoffice/sevDesk-CSV nur **offene** Posten — Parser/Fixture/Smoke; **UX-Nachzug = BM\*** (Staging)
+3. **BI8 Parser ✅:** Lexoffice/sevDesk-CSV nur **offene** Posten — Parser/Fixture/Smoke; **UX = BM\*** (Staging+Prüflisten; altes Direkt-Commit-Panel abgelöst)
 4. **BI9 ✅:** DATEV EXTF Buchungsstapel (eigener Weg); nicht im Install-Assistenten, nicht BM*
-5. **Offen:** Tabellen-Massenimport Staging **BM\*** → [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md)
+5. **BM\* Tabellen-Massenimport:** Staging/Prüflisten/Persist/Attention/Fixtures/Anhänge **BM0–BM12 ✅** → [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) · Closeout **BM14** (Dev-Smoke Mensch)
 6. **Später:** API-Anbindungen (ShiftBase, sevDesk), optional „Wir importieren für Sie“ im Support

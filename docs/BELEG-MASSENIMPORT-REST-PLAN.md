@@ -56,7 +56,8 @@ Stand: **2026-12-15**
 | BM10 | [x] 2026-12-15 Menü-Attention + Summary + Selftest |
 | BM11 | [x] 2026-12-15 Mix-Fixture + Offline-Selftest-Suite |
 | BM12 | [x] 2026-12-15 Optionale Anhänge per Belegnummer (ZIP/Dateien → Staging → Entwurf) |
-| BM13–BM14 | [ ] |
+| BM13 | [x] 2026-12-15 Docs-Closeout IMPORT-FORMATE / IMPORT-BELEGE-TODO / Skizze / buchhaltung-todo §6 |
+| BM14 | [ ] |
 
 ---
 
@@ -375,5 +376,5 @@ BI8 = Parser/Aliasse (wiederverwenden); UX für Tabellen = **BM\*** — nicht pa
 
 ## Start für Agent / Qwen
 
-Zuerst **BM13** (Docs-Closeout), Prompt steht oben unter BM13.  
-**BM0–BM12 ✅.**
+Zuerst **BM14** (Closeout TODOS + Dev-Smoke-Notiz), Prompt steht oben unter BM14.  
+**BM0–BM13 ✅.**
