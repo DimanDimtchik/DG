@@ -38,7 +38,8 @@ Stand: **2026-12-15**
 |----|--------|
 | SI0 / KB0 | [x] 2026-12-08 Plan angelegt |
 | SI1 | [x] 2026-12-15 public-install Stub + Provision-Kopie |
-| SI2–SI5 | [ ] |
+| SI2 | [x] 2026-12-15 Installer-Writes nur Instanz-Hülle |
+| SI3–SI5 | [ ] |
 | KB1–KB14 | [ ] |
 
 ### SI1 Notiz (2026-12-15)
@@ -48,6 +49,14 @@ Stand: **2026-12-15**
 - `KdvGexProvisionService::applyLocally` spiegelt denselben Kopierschritt
 - README Shared-Core + Layout-/DS6-Selftests ergänzt
 - **Nicht** in SI1: Locals-Schreibpfade in `bin/install.php` (SI2)
+
+### SI2 Notiz (2026-12-15)
+
+- `bin/install.php`: Boot wie `bootstrap.php` (`DG_INSTANCE_ROOT` aus Stub/nginx/Env, sonst Full-Tree-Fallback; sonst Fail-fast)
+- Writes: `database.local.php`, `app.local.php`, `users.php`, Storage-Unterordner, `tmp-upload`, Lock via `dg_instance_path` / `DG_STORAGE` — **nicht** `DG_ROOT/config` bei Shared Core
+- Guard gegen Locals-Write nach shared/config wenn Instanz ≠ Shared
+- Systemcheck-Beschreibbarkeit bezieht sich auf Instanz-Pfade (SI3: eigener Offline-Selftest)
+- Guard: `php bin/shared-install-si2-selftest.php`
 
 ---
 
