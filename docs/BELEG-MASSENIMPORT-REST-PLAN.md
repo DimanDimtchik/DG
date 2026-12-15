@@ -55,7 +55,8 @@ Stand: **2026-12-15**
 | BM9 | [x] 2026-12-15 `tryPersistIfReady` Entwürfe + Selftest |
 | BM10 | [x] 2026-12-15 Menü-Attention + Summary + Selftest |
 | BM11 | [x] 2026-12-15 Mix-Fixture + Offline-Selftest-Suite |
-| BM12–BM14 | [ ] |
+| BM12 | [x] 2026-12-15 Optionale Anhänge per Belegnummer (ZIP/Dateien → Staging → Entwurf) |
+| BM13–BM14 | [ ] |
 
 ---
 
@@ -353,13 +354,13 @@ BI8 = Parser/Aliasse (wiederverwenden); UX für Tabellen = **BM\*** — nicht pa
 
 | Datei | Rolle |
 |-------|--------|
-| `src/Accounting/VoucherTableImportStagingStore.php` | **BM2 ✅** Staging JSON unter `storage/belege-import/staging/` · Session-Key `dg_voucher_table_import` · Selftest `bin/beleg-massenimport-bm2-selftest.php` |
-| `src/Accounting/VoucherTableImportService.php` | **BM3 ✅** CSV/xlsx → Parser → Staging (`stageFromFile`) · Datei-Duplikate · Selftest `bin/beleg-massenimport-bm3-selftest.php` · **BM9 ✅** `tryPersistIfReady` / `persistStaging` → `createDraft` · Selftest `bin/beleg-massenimport-bm9-selftest.php` |
+| `src/Accounting/VoucherTableImportStagingStore.php` | **BM2 ✅** Staging JSON unter `storage/belege-import/staging/` · Session-Key `dg_voucher_table_import` · Selftest `bin/beleg-massenimport-bm2-selftest.php` · **BM12 ✅** `storage/belege-import/attachments/` pro Token, Clear mit Staging |
+| `src/Accounting/VoucherTableImportService.php` | **BM3 ✅** CSV/xlsx → Parser → Staging (`stageFromFile`) · Datei-Duplikate · Selftest `bin/beleg-massenimport-bm3-selftest.php` · **BM9 ✅** `tryPersistIfReady` / `persistStaging` → `createDraft` · Selftest `bin/beleg-massenimport-bm9-selftest.php` · **BM12 ✅** `stageAttachmentsFromFiles` / Upload · Match Dateiname↔Belegnummer · Persist `attachFromPath` · Selftest `bin/beleg-massenimport-bm12-selftest.php` |
 | `src/Accounting/VoucherOposCsvParser.php` | Alias-/Offen-Parser (wiederverwenden) |
 | `src/Accounting/VoucherOposCsvImportService.php` | Parser-Enrichment bleibt; UI-Direkt-Commit abgelöst · `databaseReady()` für Offline-Enrichment |
 | `src/Contact/ContactImportStagingStore.php` | Vorbild Storage-Staging |
 | `src/Contact/ContactImportSonstigesNumbers.php` | Vorbild Attention + Persist-Ready |
-| `views/partials/belege-table-import.php` | **BM4 ✅** Formular + Staging-Summary · Selftest `bin/beleg-massenimport-bm4-selftest.php` |
+| `views/partials/belege-table-import.php` | **BM4 ✅** Formular + Staging-Summary · **BM12 ✅** optional Anhänge-Formular · Selftest `bin/beleg-massenimport-bm4-selftest.php` / `bm12` |
 | `views/partials/belege-table-import-gaps.php` | **BM5 ✅** Prüfliste Pflichtlücken · Service `gapReviewRows` / `applyGapActions` · Selftest `bin/beleg-massenimport-bm5-selftest.php` |
 | `views/partials/belege-table-import-conflicts.php` | **BM6 ✅** Prüfliste Belegnummer-Konflikt · Service `numberConflictReviewRows` / `applyNumberConflictActions` · Selftest `bin/beleg-massenimport-bm6-selftest.php` |
 | `views/partials/belege-table-import-contacts.php` | **BM7 ✅** Prüfliste Kontakt · Service `contactReviewRows` / `applyContactActions` · Selftest `bin/beleg-massenimport-bm7-selftest.php` |
@@ -374,5 +375,5 @@ BI8 = Parser/Aliasse (wiederverwenden); UX für Tabellen = **BM\*** — nicht pa
 
 ## Start für Agent / Qwen
 
-Zuerst **BM12** (optionale Anhänge oder zurückgestellt), Prompt steht oben unter BM12.  
-**BM0–BM11 ✅.**
+Zuerst **BM13** (Docs-Closeout), Prompt steht oben unter BM13.  
+**BM0–BM12 ✅.**

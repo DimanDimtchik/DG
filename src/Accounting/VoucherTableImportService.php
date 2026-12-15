@@ -143,12 +143,15 @@ final class VoucherTableImportService
             'column_map' => $parsed['column_map'],
             'rows' => $rows,
             'summary' => $summary,
+            'attachments' => self::emptyAttachmentsMeta(),
         ];
 
         $sessionKey = trim((string) ($options['session_key'] ?? ''));
         if ($sessionKey === '') {
             $sessionKey = self::sessionKey();
         }
+        // Vorherige Anhänge der Session verwerfen — neue Tabelle startet ohne Dateikopplung.
+        VoucherTableImportStagingStore::clearAttachments($sessionKey);
         VoucherTableImportStagingStore::store($sessionKey, $staging);
 
         return [
@@ -1456,15 +1459,18 @@ final class VoucherTableImportService
     /**
      * Entwürfe anlegen wenn Prüflisten leer; Staging danach löschen.
      * Nie Journal buchen, nie bestehende (gebuchte) Belege überschreiben — nur createDraft.
+     * Optionale Tabellen-Anhänge (Dateiname enthält Belegnummer) werden am Entwurf angehängt.
      *
      * @param array<string, mixed>|null $staging
      * @param callable(array<string, mixed>, ?int): int|null $createDraft Payload + userId → voucherId (Selftest-Injektion)
      * @param list<array<string, mixed>>|null $contacts
+     * @param callable(int, string, string, ?int): int|null $attachFile voucherId, path, originalName, userId → fileId
      * @return array{
      *   imported: int,
      *   skipped: int,
      *   errors: list<string>,
-     *   voucher_ids: list<int>
+     *   voucher_ids: list<int>,
+     *   attachments_linked: int
      * }|null null = Staging fehlt / offene Reviews / DB nicht bereit (ohne Injektion)
      */
     public static function persistStaging(
@@ -1472,7 +1478,8 @@ final class VoucherTableImportService
         ?int $userId = null,
         ?string $sessionKey = null,
         ?callable $createDraft = null,
-        ?array $contacts = null
+        ?array $contacts = null,
+        ?callable $attachFile = null
     ): ?array {
         $key = trim((string) ($sessionKey ?? ''));
         if ($key === '') {
@@ -1492,6 +1499,9 @@ final class VoucherTableImportService
         $createDraft ??= static function (array $payload, ?int $uid): int {
             return VoucherRepository::createDraft($payload, $uid);
         };
+        $attachFile ??= static function (int $voucherId, string $path, string $originalName, ?int $uid): int {
+            return VoucherFileStorage::attachFromPath($voucherId, $path, $originalName, $uid, 'table_import');
+        };
 
         $filename = trim((string) ($staging['filename'] ?? 'import.csv'));
         if ($filename === '') {
@@ -1502,6 +1512,7 @@ final class VoucherTableImportService
         $skipped = 0;
         $errors = [];
         $voucherIds = [];
+        $attachmentsLinked = 0;
 
         $rows = is_array($staging['rows'] ?? null) ? $staging['rows'] : [];
         foreach ($rows as $row) {
@@ -1525,6 +1536,7 @@ final class VoucherTableImportService
                 if ($id > 0) {
                     $voucherIds[] = $id;
                     $imported++;
+                    $attachmentsLinked += self::attachRowFilesOnPersist($row, $id, $userId, $attachFile, $errors, $line);
                 } else {
                     $skipped++;
                     if (count($errors) < 40) {
@@ -1546,6 +1558,7 @@ final class VoucherTableImportService
             'skipped' => $skipped,
             'errors' => $errors,
             'voucher_ids' => $voucherIds,
+            'attachments_linked' => $attachmentsLinked,
         ];
     }
 
@@ -1555,11 +1568,13 @@ final class VoucherTableImportService
      * @param array<string, mixed>|null $staging
      * @param callable(array<string, mixed>, ?int): int|null $createDraft
      * @param list<array<string, mixed>>|null $contacts
+     * @param callable(int, string, string, ?int): int|null $attachFile
      * @return array{
      *   imported: int,
      *   skipped: int,
      *   errors: list<string>,
      *   voucher_ids: list<int>,
+     *   attachments_linked: int,
      *   message: string
      * }|null
      */
@@ -1568,15 +1583,17 @@ final class VoucherTableImportService
         ?int $userId = null,
         ?string $sessionKey = null,
         ?callable $createDraft = null,
-        ?array $contacts = null
+        ?array $contacts = null,
+        ?callable $attachFile = null
     ): ?array {
-        $result = self::persistStaging($staging, $userId, $sessionKey, $createDraft, $contacts);
+        $result = self::persistStaging($staging, $userId, $sessionKey, $createDraft, $contacts, $attachFile);
         if ($result === null) {
             return null;
         }
 
         $imported = (int) ($result['imported'] ?? 0);
         $skipped = (int) ($result['skipped'] ?? 0);
+        $linked = (int) ($result['attachments_linked'] ?? 0);
         if ($imported > 0 && $skipped === 0 && ($result['errors'] ?? []) === []) {
             $message = VoucherDraftImportService::userMessageDraftsCreated($imported);
         } elseif ($imported > 0) {
@@ -1590,9 +1607,364 @@ final class VoucherTableImportService
                 $message = 'Keine Beleg-Entwürfe angelegt — alle Zeilen übersprungen.';
             }
         }
+        if ($linked > 0) {
+            $message .= ' ' . $linked . ' Anhang' . ($linked === 1 ? '' : 'e') . ' zugeordnet.';
+        }
         $result['message'] = $message;
 
         return $result;
+    }
+
+    /**
+     * HTML accept für optionale Anhänge (Nutzdateien + ZIP).
+     */
+    public static function attachmentAcceptAttribute(): string
+    {
+        return VoucherDraftImportService::acceptAttribute();
+    }
+
+    /**
+     * Kurzinfo zu gekoppelten / nicht zuordenbaren Anhängen im Staging.
+     *
+     * @param array<string, mixed>|null $staging
+     * @return array{
+     *   matched: int,
+     *   unmatched: int,
+     *   unmatched_names: list<string>,
+     *   errors: list<string>
+     * }
+     */
+    public static function attachmentSummary(?array $staging): array
+    {
+        $meta = is_array($staging['attachments'] ?? null) ? $staging['attachments'] : self::emptyAttachmentsMeta();
+        $matched = is_array($meta['matched'] ?? null) ? $meta['matched'] : [];
+        $unmatched = is_array($meta['unmatched'] ?? null) ? $meta['unmatched'] : [];
+        $errors = is_array($meta['errors'] ?? null) ? $meta['errors'] : [];
+        $names = [];
+        foreach ($unmatched as $item) {
+            if (!is_array($item)) {
+                continue;
+            }
+            $name = trim((string) ($item['name'] ?? ''));
+            if ($name !== '') {
+                $names[] = $name;
+            }
+        }
+
+        return [
+            'matched' => count($matched),
+            'unmatched' => count($unmatched),
+            'unmatched_names' => $names,
+            'errors' => array_values(array_filter($errors, static fn ($e): bool => is_string($e) && $e !== '')),
+        ];
+    }
+
+    /**
+     * Dateiname enthält Belegnummer (Groß/Klein egal) — Basis für Anhang-Zuordnung.
+     */
+    public static function filenameContainsInvoiceNumber(string $filename, string $invoiceNumber): bool
+    {
+        $invoice = trim($invoiceNumber);
+        if ($invoice === '') {
+            return false;
+        }
+        $base = basename($filename);
+        $stem = pathinfo($base, PATHINFO_FILENAME);
+        $needle = mb_strtolower($invoice);
+        if ($needle === '') {
+            return false;
+        }
+
+        return mb_stripos($stem, $invoice) !== false
+            || mb_stripos($base, $invoice) !== false
+            || mb_strpos(mb_strtolower($stem), $needle) !== false
+            || mb_strpos(mb_strtolower($base), $needle) !== false;
+    }
+
+    /**
+     * Beste Zeile für Dateiname: längste passende Belegnummer; bei Mehrdeutigkeit null.
+     *
+     * @param list<array<string, mixed>> $rows
+     * @return array{line: int, invoice_number: string}|null
+     */
+    public static function matchFilenameToStagingRow(string $filename, array $rows): ?array
+    {
+        $candidates = [];
+        foreach ($rows as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $invoice = trim((string) ($row['invoice_number'] ?? ''));
+            if ($invoice === '' || !self::filenameContainsInvoiceNumber($filename, $invoice)) {
+                continue;
+            }
+            $line = (int) ($row['line'] ?? 0);
+            if ($line < 1) {
+                continue;
+            }
+            $candidates[] = [
+                'line' => $line,
+                'invoice_number' => $invoice,
+                'len' => mb_strlen($invoice),
+            ];
+        }
+        if ($candidates === []) {
+            return null;
+        }
+
+        usort(
+            $candidates,
+            static fn (array $a, array $b): int => $b['len'] <=> $a['len']
+        );
+        $bestLen = (int) $candidates[0]['len'];
+        $top = [];
+        foreach ($candidates as $c) {
+            if ((int) $c['len'] !== $bestLen) {
+                break;
+            }
+            $top[] = $c;
+        }
+
+        $invoiceKeys = [];
+        foreach ($top as $c) {
+            $invoiceKeys[mb_strtolower((string) $c['invoice_number'])] = true;
+        }
+        if (count($invoiceKeys) > 1) {
+            return null;
+        }
+
+        return [
+            'line' => (int) $top[0]['line'],
+            'invoice_number' => (string) $top[0]['invoice_number'],
+        ];
+    }
+
+    /**
+     * Optionale Anhänge (bereits entpackt) per Belegnummer an Staging-Zeilen koppeln.
+     *
+     * @param list<array{path: string, name: string}> $files
+     * @return array{
+     *   ok: bool,
+     *   error: string|null,
+     *   staging: array<string, mixed>|null,
+     *   matched: int,
+     *   unmatched: int,
+     *   errors: list<string>
+     * }
+     */
+    public static function stageAttachmentsFromFiles(array $files, ?string $sessionKey = null): array
+    {
+        $key = trim((string) ($sessionKey ?? ''));
+        if ($key === '') {
+            $key = self::sessionKey();
+        }
+        $staging = VoucherTableImportStagingStore::load($key);
+        if ($staging === null) {
+            return [
+                'ok' => false,
+                'error' => 'Keine offene Tabellen-Prüfung — zuerst die Tabelle hochladen.',
+                'staging' => null,
+                'matched' => 0,
+                'unmatched' => 0,
+                'errors' => [],
+            ];
+        }
+
+        $rows = is_array($staging['rows'] ?? null) ? $staging['rows'] : [];
+        foreach ($rows as $i => $row) {
+            if (is_array($row)) {
+                $rows[$i]['attachment_files'] = [];
+            }
+        }
+
+        VoucherTableImportStagingStore::clearAttachments($key);
+        $attachDir = VoucherTableImportStagingStore::ensureAttachmentsDirectory($key);
+
+        $matchedMeta = [];
+        $unmatchedMeta = [];
+        $errors = [];
+        $lineIndex = [];
+        foreach ($rows as $i => $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $line = (int) ($row['line'] ?? 0);
+            if ($line > 0) {
+                $lineIndex[$line] = $i;
+            }
+        }
+
+        foreach ($files as $file) {
+            if (!is_array($file)) {
+                continue;
+            }
+            $path = (string) ($file['path'] ?? '');
+            $name = trim((string) ($file['name'] ?? ''));
+            if ($name === '') {
+                $name = $path !== '' ? basename($path) : '';
+            }
+            if ($path === '' || !is_file($path) || !is_readable($path)) {
+                $errors[] = ($name !== '' ? $name : 'Datei') . ': nicht lesbar.';
+                continue;
+            }
+            $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+            if (!VoucherDraftImportService::isAllowedExtension($ext)) {
+                $unmatchedMeta[] = [
+                    'name' => $name,
+                    'reason' => 'Dateityp nicht erlaubt (PDF, Bilder oder XML).',
+                ];
+                continue;
+            }
+
+            $match = self::matchFilenameToStagingRow($name, $rows);
+            if ($match === null) {
+                $ambiguous = self::filenameHasAmbiguousInvoiceMatch($name, $rows);
+                $unmatchedMeta[] = [
+                    'name' => $name,
+                    'reason' => $ambiguous
+                        ? 'Mehrere Belegnummern passen — Dateiname eindeutiger wählen.'
+                        : 'Keine Belegnummer aus der Tabelle im Dateinamen gefunden.',
+                ];
+                continue;
+            }
+
+            $line = (int) $match['line'];
+            $rowIdx = $lineIndex[$line] ?? null;
+            if ($rowIdx === null) {
+                $unmatchedMeta[] = [
+                    'name' => $name,
+                    'reason' => 'Keine passende Tabellenzeile.',
+                ];
+                continue;
+            }
+
+            $storedName = self::uniqueAttachmentStoredName($attachDir, $name);
+            $target = rtrim($attachDir, '/\\') . '/' . $storedName;
+            if (!@copy($path, $target)) {
+                $errors[] = $name . ': konnte nicht im Staging abgelegt werden.';
+                continue;
+            }
+            @chmod($target, 0644);
+
+            $rows[$rowIdx]['attachment_files'] = is_array($rows[$rowIdx]['attachment_files'] ?? null)
+                ? $rows[$rowIdx]['attachment_files']
+                : [];
+            $rows[$rowIdx]['attachment_files'][] = [
+                'stored_name' => $storedName,
+                'original_name' => $name,
+                'path' => $target,
+            ];
+            $matchedMeta[] = [
+                'name' => $name,
+                'stored_name' => $storedName,
+                'line' => $line,
+                'invoice_number' => (string) $match['invoice_number'],
+            ];
+        }
+
+        $staging['rows'] = $rows;
+        $staging['attachments'] = [
+            'matched' => $matchedMeta,
+            'unmatched' => $unmatchedMeta,
+            'errors' => $errors,
+        ];
+        VoucherTableImportStagingStore::store($key, $staging);
+
+        return [
+            'ok' => true,
+            'error' => null,
+            'staging' => $staging,
+            'matched' => count($matchedMeta),
+            'unmatched' => count($unmatchedMeta),
+            'errors' => $errors,
+        ];
+    }
+
+    /**
+     * $_FILES-Gruppe (mehrere Dateien und/oder ZIP) → Staging-Anhänge.
+     *
+     * @param array<string, mixed> $fileGroup
+     * @return array{
+     *   ok: bool,
+     *   error: string|null,
+     *   staging: array<string, mixed>|null,
+     *   matched: int,
+     *   unmatched: int,
+     *   errors: list<string>
+     * }
+     */
+    public static function stageAttachmentsFromUpload(array $fileGroup, ?string $sessionKey = null): array
+    {
+        $key = trim((string) ($sessionKey ?? ''));
+        if ($key === '') {
+            $key = self::sessionKey();
+        }
+        if (VoucherTableImportStagingStore::load($key) === null) {
+            return [
+                'ok' => false,
+                'error' => 'Keine offene Tabellen-Prüfung — zuerst die Tabelle hochladen.',
+                'staging' => null,
+                'matched' => 0,
+                'unmatched' => 0,
+                'errors' => [],
+            ];
+        }
+
+        $tmpRoot = sys_get_temp_dir() . '/dg-voucher-table-attach-' . bin2hex(random_bytes(8));
+        if (!@mkdir($tmpRoot, 0775, true) && !is_dir($tmpRoot)) {
+            return [
+                'ok' => false,
+                'error' => 'Temporärer Ordner für Anhänge konnte nicht angelegt werden.',
+                'staging' => null,
+                'matched' => 0,
+                'unmatched' => 0,
+                'errors' => [],
+            ];
+        }
+
+        try {
+            $prepared = self::collectAttachmentUploadFiles($fileGroup, $tmpRoot);
+            if ($prepared['files'] === [] && $prepared['errors'] === []) {
+                return [
+                    'ok' => false,
+                    'error' => 'Keine Anhang-Datei hochgeladen.',
+                    'staging' => null,
+                    'matched' => 0,
+                    'unmatched' => 0,
+                    'errors' => [],
+                ];
+            }
+            if ($prepared['files'] === []) {
+                return [
+                    'ok' => false,
+                    'error' => $prepared['errors'][0] ?? 'Anhänge konnten nicht gelesen werden.',
+                    'staging' => null,
+                    'matched' => 0,
+                    'unmatched' => 0,
+                    'errors' => $prepared['errors'],
+                ];
+            }
+
+            $result = self::stageAttachmentsFromFiles($prepared['files'], $key);
+            if ($prepared['errors'] !== []) {
+                $result['errors'] = array_values(array_merge(
+                    is_array($result['errors'] ?? null) ? $result['errors'] : [],
+                    $prepared['errors']
+                ));
+                if (is_array($result['staging'] ?? null)) {
+                    $meta = is_array($result['staging']['attachments'] ?? null)
+                        ? $result['staging']['attachments']
+                        : self::emptyAttachmentsMeta();
+                    $meta['errors'] = $result['errors'];
+                    $result['staging']['attachments'] = $meta;
+                    VoucherTableImportStagingStore::store($key, $result['staging']);
+                }
+            }
+
+            return $result;
+        } finally {
+            self::removeDirectoryRecursive($tmpRoot);
+        }
     }
 
     /**
@@ -1987,6 +2359,243 @@ final class VoucherTableImportService
             'duplicates' => 0,
             'contact_hints' => 0,
         ];
+    }
+
+    /**
+     * @return array{matched: list<array<string, mixed>>, unmatched: list<array<string, mixed>>, errors: list<string>}
+     */
+    private static function emptyAttachmentsMeta(): array
+    {
+        return [
+            'matched' => [],
+            'unmatched' => [],
+            'errors' => [],
+        ];
+    }
+
+    /**
+     * @param list<array<string, mixed>> $rows
+     */
+    private static function filenameHasAmbiguousInvoiceMatch(string $filename, array $rows): bool
+    {
+        $hits = [];
+        foreach ($rows as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $invoice = trim((string) ($row['invoice_number'] ?? ''));
+            if ($invoice === '' || !self::filenameContainsInvoiceNumber($filename, $invoice)) {
+                continue;
+            }
+            $hits[mb_strtolower($invoice)] = mb_strlen($invoice);
+        }
+        if (count($hits) < 2) {
+            return false;
+        }
+        $max = max($hits);
+
+        return count(array_filter($hits, static fn (int $len): bool => $len === $max)) > 1;
+    }
+
+    private static function uniqueAttachmentStoredName(string $dir, string $originalName): string
+    {
+        $base = basename($originalName);
+        $ext = strtolower(pathinfo($base, PATHINFO_EXTENSION));
+        $stem = pathinfo($base, PATHINFO_FILENAME);
+        $stem = preg_replace('/[^A-Za-z0-9._\-]+/', '_', $stem) ?? 'anhang';
+        $stem = trim($stem, '._-');
+        if ($stem === '') {
+            $stem = 'anhang';
+        }
+        $candidate = $stem . ($ext !== '' ? '.' . $ext : '');
+        if (!is_file($dir . '/' . $candidate)) {
+            return $candidate;
+        }
+        $i = 2;
+        while (is_file($dir . '/' . $stem . '_' . $i . ($ext !== '' ? '.' . $ext : ''))) {
+            $i++;
+        }
+
+        return $stem . '_' . $i . ($ext !== '' ? '.' . $ext : '');
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     * @param callable(int, string, string, ?int): int $attachFile
+     * @param list<string> $errors
+     */
+    private static function attachRowFilesOnPersist(
+        array $row,
+        int $voucherId,
+        ?int $userId,
+        callable $attachFile,
+        array &$errors,
+        int $line
+    ): int {
+        $files = is_array($row['attachment_files'] ?? null) ? $row['attachment_files'] : [];
+        if ($files === []) {
+            return 0;
+        }
+        $linked = 0;
+        foreach ($files as $file) {
+            if (!is_array($file)) {
+                continue;
+            }
+            $path = (string) ($file['path'] ?? '');
+            $original = trim((string) ($file['original_name'] ?? ''));
+            if ($original === '') {
+                $original = $path !== '' ? basename($path) : 'anhang';
+            }
+            if ($path === '' || !is_file($path)) {
+                if (count($errors) < 40) {
+                    $errors[] = 'Zeile ' . ($line > 0 ? (string) $line : '?')
+                        . ': Anhang ' . $original . ' fehlt im Staging.';
+                }
+                continue;
+            }
+            try {
+                $fileId = (int) $attachFile($voucherId, $path, $original, $userId);
+                if ($fileId > 0) {
+                    $linked++;
+                }
+            } catch (Throwable $e) {
+                if (count($errors) < 40) {
+                    $errors[] = 'Zeile ' . ($line > 0 ? (string) $line : '?')
+                        . ': Anhang ' . $original . ' — ' . $e->getMessage();
+                }
+            }
+        }
+
+        return $linked;
+    }
+
+    /**
+     * @param array<string, mixed> $fileGroup
+     * @return array{files: list<array{path: string, name: string}>, errors: list<string>}
+     */
+    private static function collectAttachmentUploadFiles(array $fileGroup, string $tmpRoot): array
+    {
+        $incoming = $tmpRoot . '/incoming';
+        $expanded = $tmpRoot . '/expanded';
+        @mkdir($incoming, 0775, true);
+        @mkdir($expanded, 0775, true);
+
+        $errors = [];
+        $names = $fileGroup['name'] ?? null;
+        $uploads = [];
+        if (is_array($names)) {
+            foreach ($names as $index => $originalName) {
+                $error = (int) ($fileGroup['error'][$index] ?? UPLOAD_ERR_NO_FILE);
+                if ($error === UPLOAD_ERR_NO_FILE) {
+                    continue;
+                }
+                $uploads[] = [
+                    'name' => (string) $originalName,
+                    'tmp_name' => (string) ($fileGroup['tmp_name'][$index] ?? ''),
+                    'error' => $error,
+                    'size' => (int) ($fileGroup['size'][$index] ?? 0),
+                ];
+            }
+        } elseif (isset($fileGroup['name'])) {
+            if ((int) ($fileGroup['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+                $uploads[] = [
+                    'name' => (string) ($fileGroup['name'] ?? ''),
+                    'tmp_name' => (string) ($fileGroup['tmp_name'] ?? ''),
+                    'error' => (int) ($fileGroup['error'] ?? UPLOAD_ERR_NO_FILE),
+                    'size' => (int) ($fileGroup['size'] ?? 0),
+                ];
+            }
+        }
+
+        $collected = [];
+        foreach ($uploads as $upload) {
+            if (count($collected) >= VoucherDraftImportService::MAX_FILES_PER_REQUEST) {
+                $errors[] = 'Upload-Limit erreicht (max. '
+                    . VoucherDraftImportService::MAX_FILES_PER_REQUEST . ' Dateien).';
+                break;
+            }
+            $name = basename((string) ($upload['name'] ?? 'anhang'));
+            if ((int) ($upload['error'] ?? UPLOAD_ERR_OK) !== UPLOAD_ERR_OK) {
+                $errors[] = $name . ': Upload fehlgeschlagen.';
+                continue;
+            }
+            $tmp = (string) ($upload['tmp_name'] ?? '');
+            if ($tmp === '' || !is_uploaded_file($tmp)) {
+                // Selftest/CLI: erlauben wenn Datei lesbar (kein is_uploaded_file)
+                if ($tmp === '' || !is_file($tmp) || !is_readable($tmp)) {
+                    $errors[] = $name . ': ungültiger Upload.';
+                    continue;
+                }
+            }
+            $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+            $safe = preg_replace('/[^A-Za-z0-9._\-]+/', '_', $name) ?: 'upload.bin';
+            $dest = $incoming . '/' . $safe;
+            $n = 1;
+            while (is_file($dest)) {
+                $dest = $incoming . '/' . $n . '_' . $safe;
+                $n++;
+            }
+            if (!@copy($tmp, $dest)) {
+                $errors[] = $name . ': Zwischenspeicher fehlgeschlagen.';
+                continue;
+            }
+
+            if (VoucherDraftImportService::isZipExtension($ext)) {
+                $zipResult = VoucherDraftImportService::expandZipToDir($dest, $expanded, count($collected));
+                foreach ($zipResult['errors'] as $err) {
+                    $errors[] = $err;
+                }
+                foreach ($zipResult['files'] as $item) {
+                    if (count($collected) >= VoucherDraftImportService::MAX_FILES_PER_REQUEST) {
+                        break;
+                    }
+                    $collected[] = $item;
+                }
+                @unlink($dest);
+                continue;
+            }
+
+            if (!VoucherDraftImportService::isAllowedExtension($ext)) {
+                $errors[] = $name . ': Dateityp nicht erlaubt.';
+                @unlink($dest);
+                continue;
+            }
+            $size = (int) filesize($dest);
+            if ($size <= 0 || $size > VoucherFileStorage::MAX_BYTES) {
+                $errors[] = $name . ': Datei zu groß oder leer (max. 25 MB).';
+                @unlink($dest);
+                continue;
+            }
+            $collected[] = ['path' => $dest, 'name' => $name];
+        }
+
+        return [
+            'files' => $collected,
+            'errors' => $errors,
+        ];
+    }
+
+    private static function removeDirectoryRecursive(string $dir): void
+    {
+        if ($dir === '' || !is_dir($dir)) {
+            return;
+        }
+        $items = scandir($dir);
+        if (!is_array($items)) {
+            return;
+        }
+        foreach ($items as $entry) {
+            if ($entry === '.' || $entry === '..') {
+                continue;
+            }
+            $path = $dir . '/' . $entry;
+            if (is_dir($path)) {
+                self::removeDirectoryRecursive($path);
+            } elseif (is_file($path)) {
+                @unlink($path);
+            }
+        }
+        @rmdir($dir);
     }
 
     /**

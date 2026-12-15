@@ -58,6 +58,7 @@ storage/contact-import/
 
 # Beleg-Tabellenimport Staging (BM*) — Instanz-Laufzeit, nicht committen
 storage/belege-import/staging/
+storage/belege-import/attachments/
 
 # App-APKs (groß) — auf Server unter downloads/ ablegen, nicht committen
 downloads/*.apk

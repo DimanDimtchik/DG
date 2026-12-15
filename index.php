@@ -6779,6 +6779,66 @@ switch ($path) {
             exit;
         }
 
+        // POST: Tabellen-Import optionale Anhänge (Dateiname enthält Belegnummer)
+        if (
+            $page === 'buchhaltung-belege'
+            && $_SERVER['REQUEST_METHOD'] === 'POST'
+            && isset($_POST['crm_voucher_table_import_attachments'])
+            && MenuRegistry::canAccess($user, 'buchhaltung-belege')
+        ) {
+            $attachRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import-attachments';
+            if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
+                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                header('Location: ' . $attachRedirect, true, 302);
+                exit;
+            }
+            $sessionKey = VoucherTableImportService::sessionKey();
+            $staging = VoucherTableImportStagingStore::load($sessionKey);
+            if ($staging === null) {
+                Flash::set('error', 'Keine offene Tabellen-Prüfung.');
+                header('Location: /app?page=buchhaltung-belege#dg-belege-table-import', true, 302);
+                exit;
+            }
+            try {
+                $fileGroup = $_FILES['voucher_table_attachments'] ?? null;
+                if (!is_array($fileGroup)) {
+                    Flash::set('error', 'Keine Anhang-Datei hochgeladen.');
+                    header('Location: ' . $attachRedirect, true, 302);
+                    exit;
+                }
+                $result = VoucherTableImportService::stageAttachmentsFromUpload($fileGroup, $sessionKey);
+                if (!$result['ok']) {
+                    Flash::set('error', (string) ($result['error'] ?? 'Anhänge konnten nicht zugeordnet werden.'));
+                } else {
+                    $matched = (int) ($result['matched'] ?? 0);
+                    $unmatched = (int) ($result['unmatched'] ?? 0);
+                    $msg = sprintf(
+                        'Anhänge: %d zugeordnet, %d ohne passende Belegnummer.',
+                        $matched,
+                        $unmatched
+                    );
+                    $extraErrors = is_array($result['errors'] ?? null) ? $result['errors'] : [];
+                    if ($extraErrors !== []) {
+                        $msg .= ' ' . $extraErrors[0];
+                    }
+                    Flash::set($unmatched > 0 || $extraErrors !== [] ? 'warning' : 'success', $msg);
+                    $persisted = VoucherTableImportService::tryPersistIfReady(
+                        is_array($result['staging'] ?? null) ? $result['staging'] : null,
+                        (int) $user->id,
+                        $sessionKey
+                    );
+                    if ($persisted !== null) {
+                        Flash::set('success', (string) ($persisted['message'] ?? 'Entwürfe angelegt.'));
+                        $attachRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import';
+                    }
+                }
+            } catch (Throwable $e) {
+                Flash::set('error', $e->getMessage());
+            }
+            header('Location: ' . $attachRedirect, true, 302);
+            exit;
+        }
+
         // POST: Tabellen-Import-Staging verwerfen
         if (
             $page === 'buchhaltung-belege'

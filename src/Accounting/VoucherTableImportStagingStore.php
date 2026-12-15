@@ -12,6 +12,9 @@ final class VoucherTableImportStagingStore
 {
     public const DIR_REL = 'storage/belege-import/staging';
 
+    /** Dateianhänge zum Tabellen-Staging (pro Staging-Token). */
+    public const ATTACHMENTS_DIR_REL = 'storage/belege-import/attachments';
+
     /** Session-Key: nur Zeiger/Dateiname, nie die Payload. */
     public const SESSION_KEY = 'dg_voucher_table_import';
 
@@ -79,6 +82,7 @@ final class VoucherTableImportStagingStore
         if ($token === null || !self::isValidToken($token)) {
             return;
         }
+        self::clearAttachmentsForToken($token);
         $path = self::directoryPath() . DIRECTORY_SEPARATOR . $token;
         if (is_file($path)) {
             @unlink($path);
@@ -88,6 +92,78 @@ final class VoucherTableImportStagingStore
     public static function directoryPath(): string
     {
         return rtrim(str_replace('\\', '/', DG_ROOT), '/') . '/' . self::DIR_REL;
+    }
+
+    public static function attachmentsRootPath(): string
+    {
+        return rtrim(str_replace('\\', '/', DG_ROOT), '/') . '/' . self::ATTACHMENTS_DIR_REL;
+    }
+
+    /**
+     * Ordner für Dateianhänge der aktuellen Staging-Session (Token muss existieren).
+     */
+    public static function attachmentsDirectoryForSession(string $sessionKey): ?string
+    {
+        $token = self::pointerFromSession($sessionKey);
+        if ($token === null || !self::isValidToken($token)) {
+            return null;
+        }
+
+        return self::attachmentsDirectoryForToken($token);
+    }
+
+    /**
+     * Stellt den Anhang-Ordner für die Session bereit (legt an falls nötig).
+     */
+    public static function ensureAttachmentsDirectory(string $sessionKey): string
+    {
+        $token = self::pointerFromSession($sessionKey);
+        if ($token === null || !self::isValidToken($token)) {
+            throw new RuntimeException('Kein Tabellen-Staging — Anhänge können nicht abgelegt werden.');
+        }
+        $dir = self::attachmentsDirectoryForToken($token);
+        if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) {
+            throw new RuntimeException('Ordner für Tabellenimport-Anhänge fehlt: ' . self::ATTACHMENTS_DIR_REL);
+        }
+
+        return $dir;
+    }
+
+    /**
+     * Entfernt nur die Anhang-Dateien der Session (Staging-JSON bleibt).
+     */
+    public static function clearAttachments(string $sessionKey): void
+    {
+        $token = self::pointerFromSession($sessionKey);
+        if ($token === null || !self::isValidToken($token)) {
+            return;
+        }
+        self::clearAttachmentsForToken($token);
+    }
+
+    private static function attachmentsDirectoryForToken(string $token): string
+    {
+        $slug = preg_replace('/\.json$/', '', $token) ?? $token;
+
+        return self::attachmentsRootPath() . '/' . $slug;
+    }
+
+    private static function clearAttachmentsForToken(string $token): void
+    {
+        $dir = self::attachmentsDirectoryForToken($token);
+        if (!is_dir($dir)) {
+            return;
+        }
+        foreach (scandir($dir) ?: [] as $entry) {
+            if ($entry === '.' || $entry === '..') {
+                continue;
+            }
+            $path = $dir . '/' . $entry;
+            if (is_file($path)) {
+                @unlink($path);
+            }
+        }
+        @rmdir($dir);
     }
 
     /**
