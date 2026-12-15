@@ -42,7 +42,8 @@ Stand: **2026-12-15**
 | SI3 | [x] 2026-12-15 Systemcheck Instanz-Pfade + Offline-Selftest |
 | SI4 | [x] 2026-12-15 Docs: Hülle + `/install.php` (kein Full-Tree-Soll) |
 | SI5 | [x] 2026-12-15 Live-Smoke `99999.ganz-soft.de` |
-| KB1–KB14 | [ ] |
+| KB1 | [x] 2026-12-15 Domänen: Betreiber inkl. KDV; keine `kdv.…`; Kern = `dg.ganz-soft.de` |
+| KB2–KB14 | [ ] |
 
 ### SI1 Notiz (2026-12-15)
 
