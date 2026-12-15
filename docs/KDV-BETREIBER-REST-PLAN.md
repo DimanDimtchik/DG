@@ -43,7 +43,16 @@ Stand: **2026-12-15**
 | SI4 | [x] 2026-12-15 Docs: Hülle + `/install.php` (kein Full-Tree-Soll) |
 | SI5 | [x] 2026-12-15 Live-Smoke `99999.ganz-soft.de` |
 | KB1 | [x] 2026-12-15 Domänen: Betreiber inkl. KDV; keine `kdv.…`; Kern = `dg.ganz-soft.de` |
-| KB2–KB14 | [ ] |
+| KB2 | [x] 2026-12-15 `contact_id` FK an `dg_kdv_customers` + Formular-Suche + Selftest |
+| KB3–KB14 | [ ] |
+
+### KB2 Notiz (2026-12-15)
+
+- Migration `174_kdv_customers_contact_id.sql`: Spalte **`contact_id`** (FK → `dg_contacts`, `ON DELETE SET NULL`)
+- `KdvCustomerRepository::save`/`findById` laden/speichern; Guard `contactIdColumnReady` + Existenzprüfung
+- Formular: Panel „CRM-Kontakt“ mit Suche (Writer-Assist `action=contacts`), Speichern, Lösen, Öffnen
+- Selftest: `php bin/kdv-kb2-contact-id-selftest.php` (SQLite speichern+lesen)
+- **Nicht** in KB2: Pflichtlücken (KB4), Akte-Panels (KB3), zweites Adressbuch
 
 ### SI1 Notiz (2026-12-15)
 

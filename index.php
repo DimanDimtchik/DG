@@ -11996,6 +11996,11 @@ switch ($path) {
                 }
                 $kdvOrgOptions = KdvOrgRepository::options();
                 $kdvFirmOptions = KdvCustomerRepository::list();
+                $kdvCrmContact = null;
+                $crmContactId = (int) ($customer['contact_id'] ?? 0);
+                if ($crmContactId > 0 && KdvCustomerRepository::contactIdColumnReady()) {
+                    $kdvCrmContact = ContactRepository::findById($crmContactId);
+                }
                 $contentTemplate = 'modules/kdv-kunde-form';
                 $title = $action === 'edit' ? 'SaaS-Kunde bearbeiten' : 'Neuer SaaS-Kunde';
                 $currentPage = 'kdv-kunden';
