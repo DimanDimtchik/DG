@@ -1026,6 +1026,315 @@ final class VoucherTableImportService
     }
 
     /**
+     * Kategorie einer übersprungenen Zeile (für UI und Force-Freigabe).
+     *
+     * @return 'partial'|'excluded'|'unknown_status'|'currency'|'document_type'|'user'|'other'
+     */
+    public static function skipCategoryOfRow(array $row): string
+    {
+        $reason = trim((string) ($row['skip_reason'] ?? ''));
+        $openStatus = (string) ($row['open_status'] ?? '');
+
+        if (!empty($row['user_skipped']) || $reason === 'Vom Nutzer übersprungen') {
+            return 'user';
+        }
+        if ($reason === 'Teilzahlung — manuell' || $openStatus === 'partial') {
+            return 'partial';
+        }
+        if ($reason === 'Nur Euro möglich') {
+            return 'currency';
+        }
+        if ($reason === 'Belegart prüfen') {
+            return 'document_type';
+        }
+        if ($reason === 'Zahlungsstatus unklar' || $openStatus === 'unknown') {
+            return 'unknown_status';
+        }
+        if ($openStatus === 'excluded' || str_starts_with($reason, 'Nicht offen')) {
+            return 'excluded';
+        }
+
+        return 'other';
+    }
+
+    /**
+     * „Doch als Entwurf“ nur wo fachlich erlaubt (nicht Teilzahlung/Storno/Draft/Fremdwährung).
+     *
+     * @param array<string, mixed> $row
+     */
+    public static function canForceSkippedAsDraft(array $row): bool
+    {
+        if (!empty($row['import_candidate']) && empty($row['user_skipped'])) {
+            return false;
+        }
+
+        return in_array(
+            self::skipCategoryOfRow($row),
+            ['document_type', 'unknown_status', 'user'],
+            true
+        );
+    }
+
+    /**
+     * Review-/Info-Liste übersprungener Zeilen (sichtbarer Grund, kein stilles Droppen).
+     *
+     * @return list<array{
+     *   line: int,
+     *   category: string,
+     *   skip_reason: string,
+     *   can_force: bool,
+     *   invoice_number: string|null,
+     *   voucher_type: string|null,
+     *   contact_name: string|null,
+     *   voucher_date: string|null,
+     *   gross_amount: float|null,
+     *   currency: string|null,
+     *   open_status: string|null,
+     *   hints: list<string>
+     * }>
+     */
+    public static function skippedReviewRows(?array $staging): array
+    {
+        if ($staging === null || !is_array($staging['rows'] ?? null)) {
+            return [];
+        }
+
+        $out = [];
+        foreach ($staging['rows'] as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            if (!empty($row['import_candidate']) && empty($row['user_skipped'])) {
+                continue;
+            }
+
+            $reason = trim((string) ($row['skip_reason'] ?? ''));
+            if ($reason === '') {
+                $reason = 'Übersprungen';
+            }
+            $category = self::skipCategoryOfRow($row);
+            $currency = $row['currency'] ?? null;
+            $hints = is_array($row['hints'] ?? null)
+                ? array_values(array_filter($row['hints'], static fn ($h): bool => is_string($h) && trim($h) !== ''))
+                : [];
+
+            $out[] = [
+                'line' => (int) ($row['line'] ?? 0),
+                'category' => $category,
+                'skip_reason' => $reason,
+                'can_force' => self::canForceSkippedAsDraft($row),
+                'invoice_number' => isset($row['invoice_number']) && $row['invoice_number'] !== null && trim((string) $row['invoice_number']) !== ''
+                    ? trim((string) $row['invoice_number'])
+                    : null,
+                'voucher_type' => (($row['voucher_type'] ?? null) === 'income' || ($row['voucher_type'] ?? null) === 'expense')
+                    ? (string) $row['voucher_type']
+                    : null,
+                'contact_name' => isset($row['contact_name']) && $row['contact_name'] !== null && trim((string) $row['contact_name']) !== ''
+                    ? trim((string) $row['contact_name'])
+                    : null,
+                'voucher_date' => isset($row['voucher_date']) && is_string($row['voucher_date']) && $row['voucher_date'] !== ''
+                    ? $row['voucher_date']
+                    : null,
+                'gross_amount' => is_numeric($row['gross_amount'] ?? null)
+                    ? round((float) $row['gross_amount'], 2)
+                    : null,
+                'currency' => is_string($currency) && $currency !== '' ? $currency : null,
+                'open_status' => isset($row['open_status']) && is_string($row['open_status']) && $row['open_status'] !== ''
+                    ? $row['open_status']
+                    : null,
+                'hints' => $hints,
+            ];
+        }
+
+        return $out;
+    }
+
+    /**
+     * Skip-Aktionen: optional „doch als Entwurf“ nur bei erlaubten Kategorien.
+     *
+     * @param array<string, mixed> $staging
+     * @param array<int|string, array<string, mixed>> $postedRows skip_row[line] => fields
+     * @return array{
+     *   ok: bool,
+     *   error: string|null,
+     *   forced: int,
+     *   staging: array<string, mixed>|null
+     * }
+     */
+    public static function applySkippedActions(
+        array $staging,
+        array $postedRows,
+        ?string $sessionKey = null
+    ): array {
+        if (!is_array($staging['rows'] ?? null)) {
+            return [
+                'ok' => false,
+                'error' => 'Keine Prüfliste geladen.',
+                'forced' => 0,
+                'staging' => null,
+            ];
+        }
+
+        $openForce = [];
+        foreach (self::skippedReviewRows($staging) as $review) {
+            if (!empty($review['can_force'])) {
+                $openForce[(int) ($review['line'] ?? 0)] = true;
+            }
+        }
+
+        $byLine = [];
+        foreach ($staging['rows'] as $idx => $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $line = (int) ($row['line'] ?? 0);
+            if ($line > 0) {
+                $byLine[$line] = $idx;
+            }
+        }
+
+        $forced = 0;
+        $touched = 0;
+
+        foreach ($postedRows as $lineKey => $posted) {
+            if (!is_array($posted)) {
+                continue;
+            }
+            $line = (int) $lineKey;
+            if ($line < 1 || !isset($byLine[$line])) {
+                continue;
+            }
+            $action = trim((string) ($posted['action'] ?? ''));
+            if ($action === '' || $action === 'keep') {
+                continue;
+            }
+            if ($action !== 'force') {
+                continue;
+            }
+
+            $idx = $byLine[$line];
+            $row = $staging['rows'][$idx];
+            if (!is_array($row)) {
+                continue;
+            }
+            if (empty($openForce[$line]) || !self::canForceSkippedAsDraft($row)) {
+                return [
+                    'ok' => false,
+                    'error' => 'Zeile ' . $line . ' darf nicht als Entwurf übernommen werden.',
+                    'forced' => $forced,
+                    'staging' => $staging,
+                ];
+            }
+
+            $category = self::skipCategoryOfRow($row);
+            if ($category === 'document_type') {
+                $type = trim((string) ($posted['voucher_type'] ?? $row['voucher_type'] ?? ''));
+                if ($type !== 'income' && $type !== 'expense') {
+                    $mapped = VoucherOposCsvParser::mapDirection($type);
+                    $type = $mapped ?? '';
+                }
+                if ($type !== 'income' && $type !== 'expense') {
+                    return [
+                        'ok' => false,
+                        'error' => 'Belegart für Zeile ' . $line . ' wählen (Eingang oder Ausgang).',
+                        'forced' => $forced,
+                        'staging' => $staging,
+                    ];
+                }
+                $row['voucher_type'] = $type;
+                if (is_array($row['raw'] ?? null)) {
+                    $row['raw']['document_type'] = $type === 'income'
+                        ? 'Ausgangsrechnung'
+                        : 'Eingangsrechnung';
+                }
+            }
+
+            if ($category === 'unknown_status' || $category === 'document_type') {
+                $row['open_status'] = 'open';
+            }
+
+            $row['user_skipped'] = false;
+            $row['skip_reason'] = null;
+            $row['skip_force_as_draft'] = true;
+            $row['create_block_reason'] = null;
+            $row = self::refreshRowAfterGapEdit($row);
+
+            if (empty($row['import_candidate'])) {
+                return [
+                    'ok' => false,
+                    'error' => 'Zeile ' . $line . ' bleibt gesperrt ('
+                        . trim((string) ($row['skip_reason'] ?? $row['create_block_reason'] ?? 'Grund unbekannt'))
+                        . ').',
+                    'forced' => $forced,
+                    'staging' => $staging,
+                ];
+            }
+
+            $staging['rows'][$idx] = $row;
+            $forced++;
+            $touched++;
+        }
+
+        if ($touched === 0) {
+            return [
+                'ok' => false,
+                'error' => 'Bitte mindestens eine übersprungene Zeile als Entwurf freigeben.',
+                'forced' => 0,
+                'staging' => $staging,
+            ];
+        }
+
+        $staging['rows'] = self::markInFileDuplicates($staging['rows']);
+        foreach ($staging['rows'] as $i => $row) {
+            if (!is_array($row) || empty($row['import_candidate']) || !empty($row['user_skipped'])) {
+                continue;
+            }
+            $staging['rows'][$i] = self::refreshRowAfterGapEdit($row);
+        }
+
+        $staging['summary'] = self::summarizeRows(
+            $staging['rows'],
+            ['total' => (int) ($staging['summary']['total'] ?? count($staging['rows']))]
+        );
+
+        $key = trim((string) ($sessionKey ?? ''));
+        if ($key === '') {
+            $key = self::sessionKey();
+        }
+        VoucherTableImportStagingStore::store($key, $staging);
+
+        return [
+            'ok' => true,
+            'error' => null,
+            'forced' => $forced,
+            'staging' => $staging,
+        ];
+    }
+
+    /**
+     * POST-Payload `skip_row` einlesen.
+     *
+     * @param array<string, mixed> $posted
+     * @return array<int, array<string, mixed>>
+     */
+    public static function skippedActionsFromPost(array $posted): array
+    {
+        $raw = $posted['skip_row'] ?? null;
+        if (!is_array($raw)) {
+            return [];
+        }
+        $out = [];
+        foreach ($raw as $line => $fields) {
+            if (!is_array($fields)) {
+                continue;
+            }
+            $out[(int) $line] = $fields;
+        }
+
+        return $out;
+    }
+
+    /**
      * Label für manuelle Kontaktwahl; null wenn ID offline/online ungültig.
      *
      * @param list<array<string, mixed>>|null $contacts

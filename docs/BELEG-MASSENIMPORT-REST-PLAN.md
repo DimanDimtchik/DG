@@ -51,7 +51,8 @@ Stand: **2026-12-15**
 | BM5 | [x] 2026-12-09 Pflichtlücken-Prüfliste + Selftest |
 | BM6 | [x] 2026-12-09 Belegnummer-Konflikt-Prüfliste + Selftest |
 | BM7 | [x] 2026-12-15 Kontakt-Prüfliste + Selftest |
-| BM8–BM14 | [ ] |
+| BM8 | [x] 2026-12-15 Übersprungen-Liste + Selftest |
+| BM9–BM14 | [ ] |
 
 ---
 
@@ -359,6 +360,7 @@ BI8 = Parser/Aliasse (wiederverwenden); UX für Tabellen = **BM\*** — nicht pa
 | `views/partials/belege-table-import-gaps.php` | **BM5 ✅** Prüfliste Pflichtlücken · Service `gapReviewRows` / `applyGapActions` · Selftest `bin/beleg-massenimport-bm5-selftest.php` |
 | `views/partials/belege-table-import-conflicts.php` | **BM6 ✅** Prüfliste Belegnummer-Konflikt · Service `numberConflictReviewRows` / `applyNumberConflictActions` · Selftest `bin/beleg-massenimport-bm6-selftest.php` |
 | `views/partials/belege-table-import-contacts.php` | **BM7 ✅** Prüfliste Kontakt · Service `contactReviewRows` / `applyContactActions` · Selftest `bin/beleg-massenimport-bm7-selftest.php` |
+| `views/partials/belege-table-import-skipped.php` | **BM8 ✅** Übersprungen-Liste · Service `skippedReviewRows` / `applySkippedActions` · Selftest `bin/beleg-massenimport-bm8-selftest.php` |
 | `views/partials/belege-opos-csv-import.php` | Alias → `belege-table-import` (E12) |
 | `views/partials/contact-import-sonstiges-*.php` | Vorbild Review-Partials |
 | `src/Menu/MenuRegistry.php` | gelbes Quadrat Kontakt — analog Belege |
@@ -367,5 +369,5 @@ BI8 = Parser/Aliasse (wiederverwenden); UX für Tabellen = **BM\*** — nicht pa
 
 ## Start für Agent / Qwen
 
-Zuerst **BM8** (Übersprungen-Liste), Prompt steht oben unter BM8.  
-**BM0–BM7 ✅.**
+Zuerst **BM9** (Persistenz `tryPersistIfReady`), Prompt steht oben unter BM9.  
+**BM0–BM8 ✅.**

@@ -34,6 +34,8 @@ $conflictReviewRows = $hasStaging ? VoucherTableImportService::numberConflictRev
 $conflictCount = count($conflictReviewRows);
 $contactReviewRows = $hasStaging ? VoucherTableImportService::contactReviewRows($staging) : [];
 $contactReviewCount = count($contactReviewRows);
+$skippedReviewRows = $hasStaging ? VoucherTableImportService::skippedReviewRows($staging) : [];
+$skippedReviewCount = count($skippedReviewRows);
 ?>
 <section class="dg-panel" id="dg-belege-table-import">
   <h2>Belege aus Tabelle importieren</h2>
@@ -119,9 +121,20 @@ $contactReviewCount = count($contactReviewRows);
             'voucherTableImportContacts' => $contactReviewRows,
             'canEdit' => $canEdit,
         ]);
+        View::partial('partials/belege-table-import-skipped', [
+            'voucherTableImportSkipped' => $skippedReviewRows,
+            'canEdit' => $canEdit,
+        ]);
       ?>
-      <?php if ($pflichtGapCount === 0 && $conflictCount === 0 && $contactReviewCount === 0) : ?>
-        <p class="dg-muted">Weitere Prüflisten folgen — Speichern der Entwürfe erst danach.</p>
+      <?php if (
+          $pflichtGapCount === 0
+          && $conflictCount === 0
+          && $contactReviewCount === 0
+          && $skippedReviewCount === 0
+      ) : ?>
+        <p class="dg-muted">Keine offenen Prüflisten — Speichern der Entwürfe folgt im nächsten Schritt.</p>
+      <?php elseif ($pflichtGapCount === 0 && $conflictCount === 0 && $contactReviewCount === 0) : ?>
+        <p class="dg-muted">Übersprungene Zeilen sind sichtbar. Speichern der Entwürfe folgt, sobald die übrigen Prüflisten leer sind.</p>
       <?php endif; ?>
       <form class="dg-form" method="post" action="/app?page=buchhaltung-belege">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
