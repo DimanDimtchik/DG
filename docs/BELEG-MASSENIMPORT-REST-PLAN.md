@@ -57,7 +57,7 @@ Stand: **2026-12-15**
 | BM11 | [x] 2026-12-15 Mix-Fixture + Offline-Selftest-Suite |
 | BM12 | [x] 2026-12-15 Optionale Anhänge per Belegnummer (ZIP/Dateien → Staging → Entwurf) |
 | BM13 | [x] 2026-12-15 Docs-Closeout IMPORT-FORMATE / IMPORT-BELEGE-TODO / Skizze / buchhaltung-todo §6 |
-| BM14 | [ ] |
+| BM14 | [x] 2026-12-15 Closeout TODOS + Dev-Smoke-Notiz Mensch · Offline-Suite BM2–BM12 grün |
 
 ---
 
@@ -374,7 +374,35 @@ BI8 = Parser/Aliasse (wiederverwenden); UX für Tabellen = **BM\*** — nicht pa
 
 ---
 
+## BM14 — Closeout & Dev-Smoke-Notiz
+
+**Serie BM0–BM14 ✅** (2026-12-15). Kein neues Feature-PHP in BM14.
+
+### Offline-Nachweis (Agent)
+
+| Check | Ergebnis |
+|-------|----------|
+| `php bin/beleg-massenimport-bm2-selftest.php` … `bm12` | [x] 2026-12-15 alle **PASS** |
+| Fixture `docs/testdata/import-fixtures/belege/massenimport-mix.csv` | [x] in BM11-Suite |
+| Statushaken BM0–BM14 im Plan | [x] |
+| `TODOS.md` Priorität/Backlog auf **BM0–BM14 ✅** | [x] |
+
+### Dev-Smoke Mensch — Dev-Instanz (nach Freigabe und Sync)
+
+Voraussetzung: freigegebener Stand auf der Dev-Instanz (Code-Kern → Sync laut `AGENTS.md`). Fixture: `docs/testdata/import-fixtures/belege/massenimport-mix.csv`.
+
+1. [ ] **Upload:** Buchhaltung → Belege → „Belege aus Tabelle importieren“ → Mix-CSV hochladen.
+2. [ ] **Summary / Attention:** Staging-Summary sichtbar; Menü Belege zeigt gelbes Quadrat (kein Plan-Code in Labels).
+3. [ ] **Prüflisten:** Pflichtlücken / Belegnummer-Konflikt / Kontakt / Übersprungen — je nach Mix-Zeilen bedienen (korrigieren, überspringen, später, Kontakt wählen).
+4. [ ] **Speichern:** Wenn Listen leer → Entwürfe anlegen; Flash mit Anzahl; Staging weg; gelbes Quadrat aus.
+5. [ ] **Entwürfe:** Unter Belege (Filter Entwürfe) neue Entwürfe sichtbar; **keine** Auto-Buchung, keine gebuchten Belege überschrieben.
+6. [ ] Optional Anhänge: ZIP/Datei mit Belegnummer im Namen → Anhang am Entwurf (BM12).
+
+**Ergebnis Mensch:** _offen — nach manuellem Lauf kurz hier abhaken und Datum notieren._
+
+---
+
 ## Start für Agent / Qwen
 
-Zuerst **BM14** (Closeout TODOS + Dev-Smoke-Notiz), Prompt steht oben unter BM14.  
-**BM0–BM13 ✅.**
+**Serie BM* geschlossen (BM0–BM14 ✅).** Nächster Block laut `TODOS.md` (nicht BM*).  
+Weitere Beleg-Arbeit nur nach neuem Auftrag (kein BM15 in diesem Plan).
