@@ -1,7 +1,7 @@
 # Belege-Import — Stand
 
 > **Datei→Entwurf (Welle 1):** [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) — **BI0–BI7/BI10 ✅** · Gates **BI8a–e ✅** (Parser) · **BI9a–e ✅** (EXTF).  
-> **Tabellen-CSV/Excel (Soll-UX):** Staging → Prüflisten → Entwürfe = **BM\*** → [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) (**BM0–BM12 ✅**; Closeout BM14).  
+> **Tabellen-CSV/Excel (Soll-UX):** Staging → Prüflisten → Entwürfe = **BM\*** → [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) (**BM0–BM14 ✅**; Dev-Smoke Mensch offen).  
 > Abgrenzung der Wege: [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md).
 
 ## Implementiert
@@ -56,7 +56,7 @@ CRM-Import: eigener Pending-Key `crm_voucher_import_pending` (nicht mit Install 
 |-------|--------|
 | Datei-Upload Scan/PDF/XML | **BI2–BI7 / BI10 ✅** — Entwürfe + Review; kein Auto-Buchen |
 | Struktur-CSV Lexoffice/sevDesk | **BI8 = Parser/Aliasse ✅** (`VoucherOposCsvParser` + Enrichment/`VoucherOposCsvImportService` + Fixtures/Smoke). **UX = BM\*** (Staging+Prüflisten) — kein paralleles Direkt-Commit-Panel |
-| Tabellen-Massenimport CSV/xlsx | **BM0–BM12 ✅** — [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md); Closeout Dev-Smoke = **BM14** |
+| Tabellen-Massenimport CSV/xlsx | **BM0–BM14 ✅** — [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md); Offline-Suite grün; Dev-Smoke Mensch Checkliste im Plan |
 | DATEV EXTF Buchungsstapel | **BI9a–e ✅** — Spec/Parser/Preview/Übernahme/Fixture+Smoke (`datev_extf` → Manuelle Buchungen; nicht Install-Assistent, nicht BM*) |
 
 ## Referenzen
