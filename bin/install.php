@@ -5,9 +5,57 @@ declare(strict_types=1);
  * Multi-step installation wizard.
  * Access via browser: https://example.com/install.php
  * After successful installation the script locks itself.
+ *
+ * Shared Core (SI2): Locals/Storage/Lock nur unter DG_INSTANCE_ROOT — nie shared/config.
+ * Boot-Reihenfolge wie bootstrap.php (Stub/nginx/Env, sonst Full-Tree-Fallback).
  */
 
 define('DG_ROOT', dirname(__DIR__));
+
+if (!defined('DG_INSTANCE_ROOT')) {
+    $fromServer = isset($_SERVER['DG_INSTANCE_ROOT']) ? trim((string) $_SERVER['DG_INSTANCE_ROOT']) : '';
+    $fromEnv = getenv('DG_INSTANCE_ROOT');
+    $fromEnv = is_string($fromEnv) ? trim($fromEnv) : '';
+    $candidate = $fromServer !== '' ? $fromServer : $fromEnv;
+
+    if ($candidate !== '') {
+        define('DG_INSTANCE_ROOT', rtrim(str_replace('\\', '/', $candidate), '/'));
+    } elseif (
+        is_readable(DG_ROOT . '/config/database.local.php')
+        || is_readable(DG_ROOT . '/config/users.php')
+        || is_dir(DG_ROOT . '/storage')
+    ) {
+        // Klassisches Full-Tree (All-Inkl): Codebaum = Instanz.
+        define('DG_INSTANCE_ROOT', DG_ROOT);
+    } else {
+        http_response_code(500);
+        header('Content-Type: text/plain; charset=UTF-8');
+        echo "DG_INSTANCE_ROOT fehlt. Shared-Core-Installer braucht Stub/nginx/Env oder Full-Tree-Locals.\n";
+        exit(1);
+    }
+}
+
+if (!defined('DG_STORAGE')) {
+    define('DG_STORAGE', DG_INSTANCE_ROOT . '/storage');
+}
+
+if (!function_exists('dg_instance_path')) {
+    function dg_instance_path(string $rel = ''): string
+    {
+        $rel = ltrim(str_replace('\\', '/', $rel), '/');
+
+        return $rel === '' ? DG_INSTANCE_ROOT : DG_INSTANCE_ROOT . '/' . $rel;
+    }
+}
+
+if (!function_exists('dg_storage_path')) {
+    function dg_storage_path(string $rel = ''): string
+    {
+        $rel = ltrim(str_replace('\\', '/', $rel), '/');
+
+        return $rel === '' ? DG_STORAGE : DG_STORAGE . '/' . $rel;
+    }
+}
 
 session_start();
 require_once DG_ROOT . '/src/autoload.php';
@@ -426,7 +474,17 @@ function performInstallation(array $wizard, bool $deferLock = false): array
         $legal = $wizard['legal'];
         $users = $wizard['users'];
 
-        $configDir = DG_ROOT . '/config';
+        // Locals + Storage nur unter Instanz-Hülle (SI2) — nie DG_ROOT/config bei Shared Core.
+        $configDir = dg_instance_path('config');
+        if (DG_INSTANCE_ROOT !== DG_ROOT) {
+            $sharedConfig = rtrim(str_replace('\\', '/', DG_ROOT . '/config'), '/');
+            $instanceConfig = rtrim(str_replace('\\', '/', $configDir), '/');
+            if ($instanceConfig === $sharedConfig || str_starts_with($instanceConfig . '/', $sharedConfig . '/')) {
+                throw new RuntimeException(
+                    'Installer darf Locals nicht nach shared/config schreiben (DG_INSTANCE_ROOT prüfen).'
+                );
+            }
+        }
         if (!is_dir($configDir)) {
             mkdir($configDir, 0755, true);
         }
@@ -453,14 +511,21 @@ function performInstallation(array $wizard, bool $deferLock = false): array
             var_export($sessionName, true)
         ));
 
-        // Storage dirs
-        $storageDirs = ['storage/logs', 'storage/media', 'storage/contacts', 'storage/vouchers',
-                        'storage/mail/sent', 'storage/mail/inbox', 'storage/install-import', 'tmp-upload'];
+        // Storage + tmp-upload unter Instanz (DG_STORAGE / DG_INSTANCE_ROOT)
+        $storageDirs = ['logs', 'media', 'contacts', 'vouchers',
+                        'mail/sent', 'mail/inbox', 'install-import'];
+        if (!is_dir(DG_STORAGE)) {
+            mkdir(DG_STORAGE, 0755, true);
+        }
         foreach ($storageDirs as $d) {
-            $path = DG_ROOT . '/' . $d;
+            $path = dg_storage_path($d);
             if (!is_dir($path)) {
                 mkdir($path, 0755, true);
             }
+        }
+        $tmpUpload = dg_instance_path('tmp-upload');
+        if (!is_dir($tmpUpload)) {
+            mkdir($tmpUpload, 0755, true);
         }
         file_put_contents(DG_STORAGE . '/.htaccess', "Deny from all\n");
 
@@ -768,8 +833,12 @@ function systemChecks(): array
     $checks['mbstring']   = extension_loaded('mbstring');
     $checks['json']       = extension_loaded('json');
     $checks['ZipArchive'] = class_exists('ZipArchive');
-    $checks['config/ beschreibbar'] = is_writable(DG_ROOT . '/config') || is_writable(DG_ROOT);
-    $checks['storage/ beschreibbar'] = is_writable(DG_STORAGE) || (!is_dir(DG_STORAGE) && is_writable(DG_ROOT));
+    // Beschreibbarkeit der Instanz-Pfade (Writes landen dort; SI3 vertieft den Selftest).
+    $instanceConfig = dg_instance_path('config');
+    $checks['config/ beschreibbar'] = is_writable($instanceConfig)
+        || (!is_dir($instanceConfig) && is_writable(DG_INSTANCE_ROOT));
+    $checks['storage/ beschreibbar'] = is_writable(DG_STORAGE)
+        || (!is_dir(DG_STORAGE) && is_writable(DG_INSTANCE_ROOT));
     $checks['mail() verfügbar'] = function_exists('mail');
     return $checks;
 }
