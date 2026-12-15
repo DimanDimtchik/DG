@@ -39,7 +39,8 @@ Stand: **2026-12-15**
 | SI0 / KB0 | [x] 2026-12-08 Plan angelegt |
 | SI1 | [x] 2026-12-15 public-install Stub + Provision-Kopie |
 | SI2 | [x] 2026-12-15 Installer-Writes nur Instanz-Hülle |
-| SI3–SI5 | [ ] |
+| SI3 | [x] 2026-12-15 Systemcheck Instanz-Pfade + Offline-Selftest |
+| SI4–SI5 | [ ] |
 | KB1–KB14 | [ ] |
 
 ### SI1 Notiz (2026-12-15)
@@ -57,6 +58,12 @@ Stand: **2026-12-15**
 - Guard gegen Locals-Write nach shared/config wenn Instanz ≠ Shared
 - Systemcheck-Beschreibbarkeit bezieht sich auf Instanz-Pfade (SI3: eigener Offline-Selftest)
 - Guard: `php bin/shared-install-si2-selftest.php`
+
+### SI3 Notiz (2026-12-15)
+
+- Wizard-`systemChecks()`: „config/ beschreibbar“ / „storage/ beschreibbar“ nur über `dg_instance_path('config')` / `DG_STORAGE` (+ Fallback `DG_INSTANCE_ROOT`) — nicht `DG_ROOT/config`
+- Offline-Selftest `bin/shared-install-si3-selftest.php`: Stub-Vorlage, Systemcheck-Quelltext, Locals-Writes ≠ shared/config, Laufzeit-Probe Instanz vs. Shared
+- Guard: `php bin/shared-install-si3-selftest.php`
 
 ---
 

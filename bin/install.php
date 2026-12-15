@@ -833,7 +833,7 @@ function systemChecks(): array
     $checks['mbstring']   = extension_loaded('mbstring');
     $checks['json']       = extension_loaded('json');
     $checks['ZipArchive'] = class_exists('ZipArchive');
-    // Beschreibbarkeit der Instanz-Pfade (Writes landen dort; SI3 vertieft den Selftest).
+    // Shared Core (SI3): Beschreibbarkeit nur der Instanz-Pfade — nie DG_ROOT/config / shared/config.
     $instanceConfig = dg_instance_path('config');
     $checks['config/ beschreibbar'] = is_writable($instanceConfig)
         || (!is_dir($instanceConfig) && is_writable(DG_INSTANCE_ROOT));
