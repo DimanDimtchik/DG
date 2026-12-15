@@ -1,6 +1,6 @@
 # Server / Domains / Verwendung
 
-> Stand: **2026-12-04** (Shop-/Kasse-GEX-Cutover; Rollen unverändert)  
+> Stand: **2026-12-15** (KB1: Betreiber-CRM inkl. KDV festgeschrieben; keine Domain `kdv.…`)  
 > Druck-PDF: [`Server-Domains-Ueberblick.pdf`](Server-Domains-Ueberblick.pdf) · HTML: [`Server-Domains-Ueberblick.html`](Server-Domains-Ueberblick.html) · CSV: [`server-domain-databases.csv`](server-domain-databases.csv)
 
 **Accounts:** Ganz Soft / ganz-om → All-Inkl **`w0217246`** · IQ Strom → All-Inkl **`w01f1176`**  
@@ -10,9 +10,9 @@
 
 | Rolle | Domain |
 |--------|--------|
-| **Code-Kern (Master)** | `dg.ganz-soft.de` — nur CRM-Code; Instanzen ziehen Code von hier |
+| **Code-Kern (Master)** | `dg.ganz-soft.de` — nur CRM-Code; Sync-/Update-Quelle für Instanzen. **Kein** KDV-Betreiber. |
 | **Dev** | `ganz-om.de` — neue CRM-Installation zum Entwickeln/Testen; wenn ok → auf Master. **`www.ganz-om.de` existiert nicht** (kein CRM-Host, kein Cutover-Ziel). |
-| **Firma Ganz OM** | `dg.ganz-om.de` — eigenes CRM (Einzelunternehmen), wie produktive Nutzung |
+| **Betreiber-CRM (Firma Ganz OM)** | `dg.ganz-om.de` — eigenes CRM (Einzelunternehmen) **inkl. KDV-Modul** (SaaS-Kundenakte). Es gibt **keine** Domain `kdv.…`. |
 | **Kunde (künftig GmbH)** | `ganz-soft.de` — CRM für spätere Ganz Soft GmbH, **wie Kunde** behandeln |
 | **Kunde** | `kontur-cosmetics.de`, `office.iqstrom.com` |
 
@@ -26,9 +26,9 @@ Instanzen: **gleicher Code** · **eigene DB** · **eigene Instanz-Dateien** (`co
 
 | Domain | Account | DB | System | Verwendung |
 |--------|---------|-----|--------|------------|
-| **dg.ganz-soft.de** | w0217246 | — | CRM **Code-Kern** | Nur Code (Master). Andere Instanzen syncen von hier. Keine eigene Fach-DB nötig. |
+| **dg.ganz-soft.de** | w0217246 | — | CRM **Code-Kern** | Nur Code (Master). Andere Instanzen syncen von hier. Keine eigene Fach-DB nötig. **Nicht** Betreiber-KDV. |
 | **ganz-om.de** | w0217246 | d046bc57 | CRM **Dev** | Neu installieren / entwickeln / testen. Wenn ok → auf Code-Master ausrollen. Vor Umbau Website/DB-Reste retten. |
-| **dg.ganz-om.de** | w0217246 | d0477ae6 | CRM Firma **Ganz OM** | Eigenes CRM des Einzelunternehmens Ganz OM (nicht Code-Master). |
+| **dg.ganz-om.de** | w0217246 | d0477ae6 | CRM **Betreiber** (Firma Ganz OM) | Eigenes CRM inkl. **KDV-Modul** (SaaS-Kunden). Nicht Code-Master. **Keine** eigene KDV-Subdomain. |
 | **ganz-soft.de** | w0217246 | d046f637 | CRM Kunde (künftig) | Später Ganz Soft GmbH — **wie Kundeninstanz** behandeln (Sync vom Code-Kern). |
 | **kontur-cosmetics.de** | **GEX45** (Cutover 2026-12-05) · All-Inkl Quelle `w0217246`/`d047f810` noch Rollback | **`dg_kontur_cosmetics_de`** (Alt: `d047f810`) | CRM Kunde | Kundeninstanz · Shared Core `instances/kontur-cosmetics.de` · Apex A+LE ✅ |
 | **office.iqstrom.com** | w01f1176 | office.iqstrom.com | CRM Kunde **IQ Strom** | Neu: komplette Einrichtung + Test mit **echten Daten** ab 2026-11-01 |
