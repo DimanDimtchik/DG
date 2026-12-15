@@ -1,11 +1,12 @@
-# Belege-Import Fixtures (BI4a + BI8d + BI9e)
+# Belege-Import Fixtures (BI4a + BI8d + BI9e + BM11)
 
-Testdaten für Client-Vorschläge (E-Rechnung / Text-PDF / Scan-OCR), **OPOS-Struktur-CSV** (Lexoffice/sevDesk) und **DATEV EXTF Buchungsstapel**.  
+Testdaten für Client-Vorschläge (E-Rechnung / Text-PDF / Scan-OCR), **OPOS-Struktur-CSV** (Lexoffice/sevDesk), **DATEV EXTF Buchungsstapel** und **Tabellen-Massenimport Staging**.  
 Firmen und Personen sind **erfunden**. Kein Auto-Buchen — nur Vorschläge / Entwürfe / manuelle Stapel nach Bestätigung.
 
 Parser-Ist Welle 1: `assets/js/vendor/dg-einvoice-xml.mjs`, `assets/js/vendor/receipt-parse-core.mjs`, `assets/js/buchhaltung-import.mjs`.  
 OPOS (BI8): `VoucherOposCsvParser` / `VoucherOposCsvImportService`.  
-DATEV EXTF (BI9): `DatevExtfBookingParser` / `DatevExtfBookingImportService`.
+DATEV EXTF (BI9): `DatevExtfBookingParser` / `DatevExtfBookingImportService`.  
+Tabellen-Staging (BM*): `VoucherTableImportService` · Suite `php bin/beleg-massenimport-bm11-selftest.php`.
 
 ## Dateien
 
@@ -17,6 +18,7 @@ DATEV EXTF (BI9): `DatevExtfBookingParser` / `DatevExtfBookingImportService`.
 | `opos-lexoffice-offen.csv` | OPOS DE `;` | Lexoffice-Aliasse, Offen-Filter, Lücken |
 | `opos-sevdesk-offen.csv` | OPOS EN `,` | sevDesk-Aliasse, EN-Beträge |
 | `opos-ohne-status.csv` | OPOS ohne Status | `treat_all_as_open` |
+| `massenimport-mix.csv` | BM* Mix DE `;` | ok / Lücke / Duplikat-Nr. / Skip / Kontakt-Hint → Staging-Listen |
 | `datev-extf-buchungsstapel-demo.csv` | EXTF 700/21 | ausgeglichene Demo-Zeilen + Skip/Gap |
 | `datev-extf-buchungsstapel-mismatch.csv` | EXTF Berater/Mandant | Abweichung für Confirm-Gate |
 
@@ -99,6 +101,26 @@ Synthetisch, anonym. Keine Produktiv-Exporte. Selftest: `php bin/voucher-opos-cs
 **CLI-Smoke (BI8e):** `php bin/voucher-opos-csv-bi8e-smoke.php` (Preview) · `--live` auf Dev-DB · `--file=PFAD` für lokalen Export (nie committen).
 
 **UI-Smoke (Mensch, BI8e):** Belege → „Offene Posten aus CSV“ → Fixture/Export → Vorschau → Entwürfe → Review „CSV-Import“ / Datei-Lücke (nur Dev).
+
+---
+
+## D2 — Tabellen-Massenimport Mix (BM11)
+
+Synthetisch, anonym. Keine Produktiv-CSV. Selftest: `php bin/beleg-massenimport-bm11-selftest.php`.
+
+### `massenimport-mix.csv`
+
+| Erwartung | Soll |
+|-----------|------|
+| Zeilen | 6 |
+| Kandidaten | 5 (`AR-MIX-OK`, Lücke, 2× `AR-MIX-DUP`, `AR-MIX-HINT`) |
+| Skip | 1 (`ER-MIX-PART` teilbezahlt) |
+| Lücken | 1 (ohne Belegnummer) |
+| Datei-Duplikate | 2 (`AR-MIX-DUP`) |
+| Kontakt-Hint | 1 (`AR-MIX-HINT`, kein Treffer) |
+| ok ohne Kontakt-Liste | `AR-MIX-OK` (USt-IdNr. `DE998877001` gegen Offline-Kontakt) |
+
+Offline-Suite: Parser → Staging → Gap-/Konflikt-/Kontakt-/Skip-Listen → nach Korrektur Persist (5 Entwürfe, Staging weg).
 
 ---
 

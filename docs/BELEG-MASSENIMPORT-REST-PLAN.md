@@ -54,7 +54,8 @@ Stand: **2026-12-15**
 | BM8 | [x] 2026-12-15 Übersprungen-Liste + Selftest |
 | BM9 | [x] 2026-12-15 `tryPersistIfReady` Entwürfe + Selftest |
 | BM10 | [x] 2026-12-15 Menü-Attention + Summary + Selftest |
-| BM11–BM14 | [ ] |
+| BM11 | [x] 2026-12-15 Mix-Fixture + Offline-Selftest-Suite |
+| BM12–BM14 | [ ] |
 
 ---
 
@@ -367,10 +368,11 @@ BI8 = Parser/Aliasse (wiederverwenden); UX für Tabellen = **BM\*** — nicht pa
 | `views/partials/contact-import-sonstiges-*.php` | Vorbild Review-Partials |
 | `src/Menu/MenuRegistry.php` | **BM10 ✅** gelbes Quadrat Belege bei `VoucherTableImportService::hasOpenImportAttention` · Selftest `bin/beleg-massenimport-bm10-selftest.php` |
 | `src/Accounting/VoucherTableImportService.php` | **BM10 ✅** `hasOpenImportAttention` / `openImportAttentionSummary` |
+| `docs/testdata/import-fixtures/belege/massenimport-mix.csv` | **BM11 ✅** Mix ok/Lücke/Duplikat/Skip/Kontakt-Hint · Selftest `bin/beleg-massenimport-bm11-selftest.php` · README-Abschnitt D2 |
 
 ---
 
 ## Start für Agent / Qwen
 
-Zuerst **BM11** (Fixtures + Offline-Selftest-Suite), Prompt steht oben unter BM11.  
-**BM0–BM10 ✅.**
+Zuerst **BM12** (optionale Anhänge oder zurückgestellt), Prompt steht oben unter BM12.  
+**BM0–BM11 ✅.**
