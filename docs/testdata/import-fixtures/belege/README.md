@@ -6,7 +6,7 @@ Firmen und Personen sind **erfunden**. Kein Auto-Buchen — nur Vorschläge / En
 Parser-Ist Welle 1: `assets/js/vendor/dg-einvoice-xml.mjs`, `assets/js/vendor/receipt-parse-core.mjs`, `assets/js/buchhaltung-import.mjs`.  
 OPOS (BI8): `VoucherOposCsvParser` / `VoucherOposCsvImportService`.  
 DATEV EXTF (BI9): `DatevExtfBookingParser` / `DatevExtfBookingImportService`.  
-Tabellen-Staging (BM*): `VoucherTableImportService` · Suite `php bin/beleg-massenimport-bm11-selftest.php`.
+Tabellen-Staging (BM*): `VoucherTableImportService` · Suite `php bin/beleg-massenimport-bm11-selftest.php` · Anhänge BM12 `php bin/beleg-massenimport-bm12-selftest.php`.
 
 ## Dateien
 
@@ -121,6 +121,12 @@ Synthetisch, anonym. Keine Produktiv-CSV. Selftest: `php bin/beleg-massenimport-
 | ok ohne Kontakt-Liste | `AR-MIX-OK` (USt-IdNr. `DE998877001` gegen Offline-Kontakt) |
 
 Offline-Suite: Parser → Staging → Gap-/Konflikt-/Kontakt-/Skip-Listen → nach Korrektur Persist (5 Entwürfe, Staging weg).
+
+### BM12 — Anhänge (kein festes Fixture-Binär)
+
+Optional: ZIP/Dateien hochladen, Dateiname enthält Belegnummer → Anhang am späteren Entwurf.  
+Kein Match → Staging-Hinweis; Import ohne Anhänge bleibt gültig.  
+Selftest: `php bin/beleg-massenimport-bm12-selftest.php` (Temp-PDF/JPG, kein Produktiv-Scan).
 
 ---
 

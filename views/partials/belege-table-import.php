@@ -35,6 +35,14 @@ $contactReviewRows = $hasStaging ? VoucherTableImportService::contactReviewRows(
 $contactReviewCount = count($contactReviewRows);
 $skippedReviewRows = $hasStaging ? VoucherTableImportService::skippedReviewRows($staging) : [];
 $skippedReviewCount = count($skippedReviewRows);
+$attachmentSummary = $hasStaging
+    ? VoucherTableImportService::attachmentSummary($staging)
+    : ['matched' => 0, 'unmatched' => 0, 'unmatched_names' => [], 'errors' => []];
+$attachmentMatched = (int) ($attachmentSummary['matched'] ?? 0);
+$attachmentUnmatched = (int) ($attachmentSummary['unmatched'] ?? 0);
+$attachmentUnmatchedNames = is_array($attachmentSummary['unmatched_names'] ?? null)
+    ? $attachmentSummary['unmatched_names']
+    : [];
 $attentionSummary = $hasStaging
     ? VoucherTableImportService::openImportAttentionSummary($staging)
     : null;
@@ -112,8 +120,46 @@ $openTotal = (int) ($attentionSummary['open_total'] ?? ($pflichtGapCount + $conf
           <?php else : ?>
             Keine offenen Pflichtprüfungen — freigegebene Zeilen können als Entwürfe gespeichert werden.
           <?php endif; ?>
+          <?php if ($attachmentMatched > 0 || $attachmentUnmatched > 0) : ?>
+            Anhänge:
+            <?= (int) $attachmentMatched ?> zugeordnet
+            <?php if ($attachmentUnmatched > 0) : ?>
+              , <?= (int) $attachmentUnmatched ?> ohne passende Belegnummer
+              <?php if ($attachmentUnmatchedNames !== []) : ?>
+                (<?= View::escape(implode(', ', array_slice($attachmentUnmatchedNames, 0, 5))) ?><?= count($attachmentUnmatchedNames) > 5 ? ' …' : '' ?>)
+              <?php endif; ?>
+            <?php endif; ?>.
+          <?php endif; ?>
         </p>
       </section>
+
+      <section class="dg-panel" id="dg-belege-table-import-attachments">
+        <h3 class="dg-subsection-title">PDF-Anhänge zuordnen (optional)</h3>
+        <p class="dg-muted">
+          Einzeldateien oder ZIP. Der Dateiname muss die Belegnummer enthalten — dann hängt der Anhang am späteren Entwurf.
+          Ohne Treffer bleibt ein Hinweis in der Prüfung; der Tabellenimport funktioniert auch ohne Anhänge.
+        </p>
+        <form class="dg-form" method="post" action="/app?page=buchhaltung-belege" enctype="multipart/form-data">
+          <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+          <input type="hidden" name="crm_voucher_table_import_attachments" value="1">
+          <div class="dg-form-grid">
+            <label class="dg-field">
+              <span>Anhänge (PDF, Bild, XML oder ZIP)</span>
+              <input
+                type="file"
+                name="voucher_table_attachments[]"
+                accept="<?= View::escape(VoucherTableImportService::attachmentAcceptAttribute()) ?>"
+                multiple
+                required
+              >
+            </label>
+          </div>
+          <div class="dg-form-actions">
+            <button type="submit" class="dg-button dg-button--secondary">Anhänge zuordnen</button>
+          </div>
+        </form>
+      </section>
+
       <?php
         View::partial('partials/belege-table-import-gaps', [
             'voucherTableImportGaps' => $gapReviewRows,
