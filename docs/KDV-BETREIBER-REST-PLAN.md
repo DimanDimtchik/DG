@@ -4,7 +4,7 @@
 > Betreiber-CRM: **`dg.ganz-om.de`** · KDV = Modul dort · **keine** KDV-Subdomain.  
 > Verweise: [`KDV-TODO.md`](KDV-TODO.md) · [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) · [`KUNDE-SUBDOMAIN-REST-PLAN.md`](KUNDE-SUBDOMAIN-REST-PLAN.md) · [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md) · [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md)
 
-Stand: **2026-12-08**
+Stand: **2026-12-15**
 
 ---
 
@@ -37,8 +37,17 @@ Stand: **2026-12-08**
 | ID | Status |
 |----|--------|
 | SI0 / KB0 | [x] 2026-12-08 Plan angelegt |
-| SI1–SI5 | [ ] |
+| SI1 | [x] 2026-12-15 public-install Stub + Provision-Kopie |
+| SI2–SI5 | [ ] |
 | KB1–KB14 | [ ] |
+
+### SI1 Notiz (2026-12-15)
+
+- Neu: Shared-Core-Vorlage `public-install.php.example` (setzt `DG_INSTANCE_ROOT`, lädt Shared `install.php`)
+- `bin/gex-provision-kunde-instance.sh` kopiert Stub nach `instances/<fqdn>/public/install.php` (Dry-Run + Apply)
+- `KdvGexProvisionService::applyLocally` spiegelt denselben Kopierschritt
+- README Shared-Core + Layout-/DS6-Selftests ergänzt
+- **Nicht** in SI1: Locals-Schreibpfade in `bin/install.php` (SI2)
 
 ---
 

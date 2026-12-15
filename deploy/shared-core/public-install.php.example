@@ -1,0 +1,29 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * Instanz-Install-Einstieg für Shared Core (nginx root = …/instances/<fqdn>/public/).
+ *
+ * Kopie nach: /var/www/dg-crm/instances/<fqdn>/public/install.php
+ * Spec: docs/KDV-BETREIBER-REST-PLAN.md (SI1) · Shared-Core: docs/SHARED-CORE-REST-PLAN.md
+ *
+ * Lädt den Shared-Installer (shared/install.php → bin/install.php).
+ * Locals/Lock-Schreibpfade: SI2.
+ */
+
+if (!defined('DG_INSTANCE_ROOT')) {
+    define('DG_INSTANCE_ROOT', dirname(__DIR__));
+}
+
+$sharedRoot = getenv('DG_SHARED_ROOT') ?: '/var/www/dg-crm/shared';
+$sharedInstall = rtrim(str_replace('\\', '/', $sharedRoot), '/') . '/install.php';
+
+if (!is_readable($sharedInstall)) {
+    http_response_code(500);
+    header('Content-Type: text/plain; charset=UTF-8');
+    echo "Shared Core Installer nicht gefunden: {$sharedInstall}\n";
+    exit(1);
+}
+
+require $sharedInstall;
+

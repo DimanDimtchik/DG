@@ -48,9 +48,11 @@ KdvKundeSubdomain::useConfigForTests([
 // --- Vorlagen ---
 $nginxTpl = DG_ROOT . '/deploy/shared-core/nginx-instance.conf.example';
 $publicTpl = DG_ROOT . '/deploy/shared-core/public-index.php.example';
+$installTpl = dirname($publicTpl) . '/public-install.php.example';
 $script = DG_ROOT . '/bin/gex-provision-kunde-instance.sh';
 ds6_ok(is_readable($nginxTpl), 'nginx-instance.conf.example lesbar');
 ds6_ok(is_readable($publicTpl), 'public-index.php.example lesbar');
+ds6_ok(is_readable($installTpl), 'public-install.php.example lesbar');
 ds6_ok(is_readable($script), 'gex-provision-kunde-instance.sh lesbar');
 
 $nginxBody = is_readable($nginxTpl) ? (string) file_get_contents($nginxTpl) : '';
@@ -66,6 +68,8 @@ ds6_ok(str_contains($shBody, '--apply'), 'Skript kennt --apply');
 ds6_ok(str_contains($shBody, '--tls'), 'Skript kennt --tls');
 ds6_ok(str_contains($shBody, 'DRY-RUN') || str_contains($shBody, 'dry-run'), 'Skript Dry-Run Default');
 ds6_ok(!str_contains($shBody, 'kasapi'), 'Skript ohne KAS-API');
+ds6_ok(str_contains($shBody, 'public-install.php.example'), 'Skript kennt public-install Stub');
+ds6_ok(str_contains($shBody, 'public/install.php'), 'Skript kopiert public/install.php');
 
 // --- Plan Auto-Host ---
 $plan = KdvGexProvisionService::buildPlan('42.ganz-soft.de', ['customer_id' => 42]);
@@ -130,6 +134,7 @@ $storageLink = $inst . '/storage';
 ds6_ok(is_dir($inst . '/public'), 'Temp public/');
 ds6_ok(is_dir($inst . '/config'), 'Temp config/');
 ds6_ok(is_readable($inst . '/public/index.php'), 'Temp public/index.php');
+ds6_ok(is_readable($inst . '/public/install.php'), 'Temp public/install.php');
 ds6_ok(is_dir((string) ($applied['storage_path'] ?? ($storage . '/42.ganz-soft.de'))), 'Temp storage target');
 clearstatcache(true, $storageLink);
 $storageOk = is_link($storageLink) || is_dir($storageLink) || file_exists($storageLink);

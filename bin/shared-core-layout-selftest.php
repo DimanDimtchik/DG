@@ -48,6 +48,15 @@ sc_ok(str_contains($body, 'DG_SHARED_ROOT'), 'Stub erlaubt DG_SHARED_ROOT');
 sc_ok(str_contains($body, '/var/www/dg-crm/shared'), 'Stub Default Shared-Pfad');
 sc_ok(str_contains($body, 'require $sharedIndex'), 'Stub require shared/index.php');
 
+$installExample = dirname($example) . '/public-install.php.example';
+sc_ok(is_readable($installExample), 'public-install.php.example lesbar');
+$installBody = is_readable($installExample) ? (string) file_get_contents($installExample) : '';
+sc_ok(str_contains($installBody, 'DG_INSTANCE_ROOT'), 'Install-Stub setzt DG_INSTANCE_ROOT');
+sc_ok(str_contains($installBody, 'dirname(__DIR__)'), 'Install-Stub: Instanz = Parent von public/');
+sc_ok(str_contains($installBody, 'DG_SHARED_ROOT'), 'Install-Stub erlaubt DG_SHARED_ROOT');
+sc_ok(str_contains($installBody, '/install.php'), 'Install-Stub lädt shared/install.php');
+sc_ok(str_contains($installBody, 'require $sharedInstall'), 'Install-Stub require sharedInstall');
+
 $localsInDeploy = glob($root . '/deploy/shared-core/*.local.php') ?: [];
 sc_ok($localsInDeploy === [], 'deploy/shared-core ohne *.local.php');
 

@@ -5,6 +5,7 @@ Spec: [`docs/SHARED-CORE-REST-PLAN.md`](../../docs/SHARED-CORE-REST-PLAN.md).
 | Datei | Zweck |
 |-------|--------|
 | `public-index.php.example` | Nach `…/instances/<fqdn>/public/index.php` kopieren |
+| `public-install.php.example` | Nach `…/instances/<fqdn>/public/install.php` kopieren (URL `/install.php`, SI1) |
 | `nginx-instance.conf.example` | vHost-Vorlage pro FQDN (DS6 / SC5a) — Platzhalter `__FQDN__` … |
 
 Guard: `php bin/shared-core-layout-selftest.php`  
