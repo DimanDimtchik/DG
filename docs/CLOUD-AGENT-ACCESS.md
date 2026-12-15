@@ -1,10 +1,19 @@
 # Cloud-Agent / Cursor Browser — Zugänge (DG CRM)
 
-Stand: 2026-12-05
+Stand: 2026-12-15
 
 > **Konsolidierter Stand:** [`docs/HANDOFF.md`](HANDOFF.md) · Agent-Rolle: [`AGENTS.md`](../AGENTS.md) · Super-Kichel/GEX: [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md)
 
 > **Kein Passwort-SSH.** All-Inkl akzeptiert den Key `id_ed25519_ganzom`. Ein „veraltetes Passwort“ ist normal — der Browser-Agent braucht den **Private Key** als Cursor-Secret. Hetzner GEX45: ebenfalls nur Key (`deploy`), siehe **§1b**.
+
+### Cloud-Agent Toolchain (PHP CLI)
+
+`.cursor/environment.json` installiert beim Environment-Build:
+
+1. `bash bin/cloud-agent-php-setup.sh` — PHP-CLI + mbstring/xml/curl/zip/sqlite/mysql (Ubuntu-Paket, typisch **8.3**; nur für Selftests/Guards im Agent, **nicht** Produktions-PHP 8.5 auf GEX)
+2. `bash bin/cloud-agent-ssh-setup.sh || true` — SSH wie bisher
+
+Nach Merge + aktiviertem Build haben neue Cloud-Agents `php` im PATH. Manuell nachziehen: `bash bin/cloud-agent-php-setup.sh`.
 
 ---
 
