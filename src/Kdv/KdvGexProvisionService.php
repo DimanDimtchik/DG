@@ -195,6 +195,11 @@ final class KdvGexProvisionService
         return $root . '/deploy/shared-core/public-index.php.example';
     }
 
+    public static function publicInstallTemplatePath(): string
+    {
+        return dirname(self::publicIndexTemplatePath()) . '/public-install.php.example';
+    }
+
     /**
      * @param array{
      *   fqdn: string,
@@ -235,6 +240,17 @@ final class KdvGexProvisionService
             if (!is_file($stubDst)) {
                 if (!copy($stubSrc, $stubDst)) {
                     throw new RuntimeException('Stub konnte nicht nach public/index.php kopiert werden.');
+                }
+            }
+
+            $installSrc = self::publicInstallTemplatePath();
+            $installDst = $instanceRoot . '/public/install.php';
+            if (!is_readable($installSrc)) {
+                throw new RuntimeException('public-install Stub fehlt: ' . $installSrc);
+            }
+            if (!is_file($installDst)) {
+                if (!copy($installSrc, $installDst)) {
+                    throw new RuntimeException('Stub konnte nicht nach public/install.php kopiert werden.');
                 }
             }
 

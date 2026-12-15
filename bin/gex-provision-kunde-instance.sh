@@ -23,6 +23,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 NGINX_TPL="${REPO_ROOT}/deploy/shared-core/nginx-instance.conf.example"
 PUBLIC_TPL="${REPO_ROOT}/deploy/shared-core/public-index.php.example"
+INSTALL_TPL="$(dirname "$PUBLIC_TPL")/public-install.php.example"
 
 usage() {
   sed -n '2,12p' "$0" | sed 's/^# \?//'
@@ -79,6 +80,10 @@ if [[ ! -f "$PUBLIC_TPL" ]]; then
   echo "Fehler: public-index Stub fehlt: $PUBLIC_TPL" >&2
   exit 1
 fi
+if [[ ! -f "$INSTALL_TPL" ]]; then
+  echo "Fehler: public-install Stub fehlt: $INSTALL_TPL" >&2
+  exit 1
+fi
 
 render_nginx() {
   sed \
@@ -93,6 +98,7 @@ if [[ $APPLY -eq 0 ]]; then
   echo "[dry-run] mkdir -p ${INSTANCE_ROOT}/{public,config,logs}"
   echo "[dry-run] mkdir -p ${STORAGE_PATH}"
   echo "[dry-run] cp public-index.php.example → ${INSTANCE_ROOT}/public/index.php"
+  echo "[dry-run] cp public-install.php.example → ${INSTANCE_ROOT}/public/install.php"
   echo "[dry-run] ln -sfn ${STORAGE_PATH} ${INSTANCE_ROOT}/storage"
   echo "[dry-run] write ${NGINX_AVAIL_FILE}"
   echo "[dry-run] ln -sfn ${NGINX_AVAIL_FILE} ${NGINX_EN_FILE}"
@@ -116,6 +122,9 @@ mkdir -p "${INSTANCE_ROOT}/public" "${INSTANCE_ROOT}/config" "${INSTANCE_ROOT}/l
 mkdir -p "${STORAGE_PATH}"
 if [[ ! -f "${INSTANCE_ROOT}/public/index.php" ]]; then
   cp "$PUBLIC_TPL" "${INSTANCE_ROOT}/public/index.php"
+fi
+if [[ ! -f "${INSTANCE_ROOT}/public/install.php" ]]; then
+  cp "$INSTALL_TPL" "${INSTANCE_ROOT}/public/install.php"
 fi
 if [[ ! -e "${INSTANCE_ROOT}/storage" ]]; then
   ln -sfn "${STORAGE_PATH}" "${INSTANCE_ROOT}/storage"
