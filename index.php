@@ -12002,7 +12002,7 @@ switch ($path) {
                     $kdvCrmContact = ContactRepository::findById($crmContactId);
                 }
                 $contentTemplate = 'modules/kdv-kunde-form';
-                $title = $action === 'edit' ? 'SaaS-Kunde bearbeiten' : 'Neuer SaaS-Kunde';
+                $title = $action === 'edit' ? 'Kundenakte' : 'Neuer SaaS-Kunde';
                 $currentPage = 'kdv-kunden';
             } else {
                 $kdvListPage = ListPagination::parsePage($_GET['paged'] ?? null);
