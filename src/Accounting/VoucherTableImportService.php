@@ -708,6 +708,368 @@ final class VoucherTableImportService
     }
 
     /**
+     * Ob eine Staging-Zeile die Kontakt-Prüfliste braucht (kein Treffer / mehrdeutig / nur Name).
+     * Starke Einzel-Treffer (USt-IdNr., Lieferantennummer) brauchen keine Liste —
+     * contact_id wird trotzdem nie still gesetzt (erst Wahl oder Persist).
+     *
+     * @param array<string, mixed> $row
+     */
+    public static function rowNeedsContactReview(array $row): bool
+    {
+        if (empty($row['import_candidate']) || !empty($row['user_skipped'])) {
+            return false;
+        }
+        if ((int) ($row['contact_id'] ?? 0) > 0) {
+            return false;
+        }
+        if (!empty($row['contact_later'])) {
+            return false;
+        }
+
+        if (!empty($row['contact_match_ambiguous'])) {
+            return true;
+        }
+
+        $match = is_array($row['contact_match'] ?? null) ? $row['contact_match'] : null;
+        if ($match === null) {
+            return true;
+        }
+
+        $matchKey = (string) ($match['match_key'] ?? '');
+
+        return $matchKey === VoucherContactMatchService::KEY_NAME
+            || $matchKey === '';
+    }
+
+    /**
+     * Prüfliste Kontakt: kein Treffer, Mehrfachtreffer oder nur Name-Treffer.
+     *
+     * @param list<array<string, mixed>>|null $contacts optional für Offline-Selftest / Kandidaten
+     * @return list<array{
+     *   line: int,
+     *   reason: 'none'|'ambiguous'|'name',
+     *   contact_name: string|null,
+     *   invoice_number: string|null,
+     *   voucher_type: string|null,
+     *   voucher_date: string|null,
+     *   gross_amount: float|null,
+     *   contact_match_hint: string|null,
+     *   suggested_contact_id: int|null,
+     *   candidates: list<array{id:int,label:string,match_key:string,match_value_preview:string,meta:string}>
+     * }>
+     */
+    public static function contactReviewRows(?array $staging, ?array $contacts = null): array
+    {
+        if ($staging === null || !is_array($staging['rows'] ?? null)) {
+            return [];
+        }
+
+        if ($contacts === null) {
+            $contacts = self::loadContactsForMatch();
+        }
+
+        $out = [];
+        foreach ($staging['rows'] as $row) {
+            if (!is_array($row) || !self::rowNeedsContactReview($row)) {
+                continue;
+            }
+
+            $reason = 'none';
+            if (!empty($row['contact_match_ambiguous'])) {
+                $reason = 'ambiguous';
+            } elseif (is_array($row['contact_match'] ?? null)) {
+                $matchKey = (string) ($row['contact_match']['match_key'] ?? '');
+                if ($matchKey === VoucherContactMatchService::KEY_NAME || $matchKey === '') {
+                    $reason = 'name';
+                }
+            }
+
+            $suggest = VoucherContactMatchService::suggest([
+                'vat_id' => (string) ($row['vat_id'] ?? ''),
+                'name' => (string) ($row['contact_name'] ?? ''),
+                'supplier_number' => (string) ($row['partner_number'] ?? ''),
+            ], $contacts);
+            $candidates = is_array($suggest['items'] ?? null) ? $suggest['items'] : [];
+
+            $suggestedId = null;
+            if (is_array($row['contact_match'] ?? null) && (int) ($row['contact_match']['id'] ?? 0) > 0) {
+                $suggestedId = (int) $row['contact_match']['id'];
+            } elseif (count($candidates) === 1) {
+                $suggestedId = (int) ($candidates[0]['id'] ?? 0);
+                if ($suggestedId < 1) {
+                    $suggestedId = null;
+                }
+            }
+
+            $out[] = [
+                'line' => (int) ($row['line'] ?? 0),
+                'reason' => $reason,
+                'contact_name' => isset($row['contact_name']) && $row['contact_name'] !== null && trim((string) $row['contact_name']) !== ''
+                    ? trim((string) $row['contact_name'])
+                    : null,
+                'invoice_number' => isset($row['invoice_number']) && $row['invoice_number'] !== null && trim((string) $row['invoice_number']) !== ''
+                    ? trim((string) $row['invoice_number'])
+                    : null,
+                'voucher_type' => (($row['voucher_type'] ?? null) === 'income' || ($row['voucher_type'] ?? null) === 'expense')
+                    ? (string) $row['voucher_type']
+                    : null,
+                'voucher_date' => isset($row['voucher_date']) && is_string($row['voucher_date']) && $row['voucher_date'] !== ''
+                    ? $row['voucher_date']
+                    : null,
+                'gross_amount' => is_numeric($row['gross_amount'] ?? null)
+                    ? round((float) $row['gross_amount'], 2)
+                    : null,
+                'contact_match_hint' => isset($row['contact_match_hint']) && is_string($row['contact_match_hint']) && $row['contact_match_hint'] !== ''
+                    ? $row['contact_match_hint']
+                    : null,
+                'suggested_contact_id' => $suggestedId,
+                'candidates' => $candidates,
+            ];
+        }
+
+        return $out;
+    }
+
+    /**
+     * Kontakt-Aktionen: zuordnen / später (ohne contact_id) / überspringen.
+     *
+     * @param array<string, mixed> $staging
+     * @param array<int|string, array<string, mixed>> $postedRows contact_row[line] => fields
+     * @param list<array<string, mixed>>|null $contacts optional Offline-Validierung der IDs
+     * @return array{
+     *   ok: bool,
+     *   error: string|null,
+     *   assigned: int,
+     *   later: int,
+     *   skipped: int,
+     *   staging: array<string, mixed>|null
+     * }
+     */
+    public static function applyContactActions(
+        array $staging,
+        array $postedRows,
+        ?string $sessionKey = null,
+        ?array $contacts = null
+    ): array {
+        if (!is_array($staging['rows'] ?? null)) {
+            return [
+                'ok' => false,
+                'error' => 'Keine Prüfliste geladen.',
+                'assigned' => 0,
+                'later' => 0,
+                'skipped' => 0,
+                'staging' => null,
+            ];
+        }
+
+        $openLines = [];
+        foreach (self::contactReviewRows($staging, $contacts) as $review) {
+            $openLines[(int) ($review['line'] ?? 0)] = true;
+        }
+
+        $byLine = [];
+        foreach ($staging['rows'] as $idx => $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $line = (int) ($row['line'] ?? 0);
+            if ($line > 0) {
+                $byLine[$line] = $idx;
+            }
+        }
+
+        $assigned = 0;
+        $later = 0;
+        $skipped = 0;
+        $touched = 0;
+
+        foreach ($postedRows as $lineKey => $posted) {
+            if (!is_array($posted)) {
+                continue;
+            }
+            $line = (int) $lineKey;
+            if ($line < 1 || !isset($byLine[$line]) || empty($openLines[$line])) {
+                continue;
+            }
+            $idx = $byLine[$line];
+            $row = $staging['rows'][$idx];
+            if (!is_array($row)) {
+                continue;
+            }
+
+            $action = trim((string) ($posted['action'] ?? ''));
+            if ($action === 'skip') {
+                $row['user_skipped'] = true;
+                $row['import_candidate'] = false;
+                $row['skip_reason'] = 'Vom Nutzer übersprungen';
+                $row['gaps'] = [];
+                $row['can_create'] = false;
+                $row['create_block_reason'] = 'Vom Nutzer übersprungen';
+                $row['contact_id'] = null;
+                $row['contact_later'] = false;
+                $staging['rows'][$idx] = $row;
+                $skipped++;
+                $touched++;
+                continue;
+            }
+
+            if ($action === 'later') {
+                $row['contact_later'] = true;
+                $row['contact_id'] = null;
+                $row['contact_match_ambiguous'] = false;
+                $staging['rows'][$idx] = $row;
+                $later++;
+                $touched++;
+                continue;
+            }
+
+            if ($action !== 'assign') {
+                continue;
+            }
+
+            $contactId = (int) ($posted['contact_id'] ?? 0);
+            if ($contactId < 1) {
+                $contactId = (int) ($posted['match_contact_id'] ?? 0);
+            }
+            if ($contactId < 1) {
+                return [
+                    'ok' => false,
+                    'error' => 'Kontakt für Zeile ' . $line . ' fehlt — bitte wählen oder Nummer eintragen.',
+                    'assigned' => $assigned,
+                    'later' => $later,
+                    'skipped' => $skipped,
+                    'staging' => $staging,
+                ];
+            }
+
+            $label = self::resolveContactLabelForAssign($contactId, $contacts, $posted);
+            if ($label === null) {
+                return [
+                    'ok' => false,
+                    'error' => 'Kontakt #' . $contactId . ' für Zeile ' . $line . ' wurde nicht gefunden.',
+                    'assigned' => $assigned,
+                    'later' => $later,
+                    'skipped' => $skipped,
+                    'staging' => $staging,
+                ];
+            }
+
+            $row['contact_id'] = $contactId;
+            $row['contact_later'] = false;
+            $row['contact_match_ambiguous'] = false;
+            $row['contact_match'] = [
+                'id' => $contactId,
+                'label' => $label,
+                'match_key' => 'manual',
+                'match_value_preview' => $label,
+                'meta' => 'Gewählt',
+            ];
+            $row['contact_match_hint'] = $label . ' (gewählt)';
+            $staging['rows'][$idx] = $row;
+            $assigned++;
+            $touched++;
+        }
+
+        if ($touched === 0) {
+            return [
+                'ok' => false,
+                'error' => 'Bitte mindestens eine Kontaktzeile entscheiden.',
+                'assigned' => 0,
+                'later' => 0,
+                'skipped' => 0,
+                'staging' => $staging,
+            ];
+        }
+
+        $staging['summary'] = self::summarizeRows(
+            $staging['rows'],
+            ['total' => (int) ($staging['summary']['total'] ?? count($staging['rows']))]
+        );
+
+        $key = trim((string) ($sessionKey ?? ''));
+        if ($key === '') {
+            $key = self::sessionKey();
+        }
+        VoucherTableImportStagingStore::store($key, $staging);
+
+        return [
+            'ok' => true,
+            'error' => null,
+            'assigned' => $assigned,
+            'later' => $later,
+            'skipped' => $skipped,
+            'staging' => $staging,
+        ];
+    }
+
+    /**
+     * POST-Payload `contact_row` einlesen.
+     *
+     * @param array<string, mixed> $posted
+     * @return array<int, array<string, mixed>>
+     */
+    public static function contactActionsFromPost(array $posted): array
+    {
+        $raw = $posted['contact_row'] ?? null;
+        if (!is_array($raw)) {
+            return [];
+        }
+        $out = [];
+        foreach ($raw as $line => $fields) {
+            if (!is_array($fields)) {
+                continue;
+            }
+            $out[(int) $line] = $fields;
+        }
+
+        return $out;
+    }
+
+    /**
+     * Label für manuelle Kontaktwahl; null wenn ID offline/online ungültig.
+     *
+     * @param list<array<string, mixed>>|null $contacts
+     * @param array<string, mixed> $posted
+     */
+    private static function resolveContactLabelForAssign(int $contactId, ?array $contacts, array $posted): ?string
+    {
+        $postedLabel = trim((string) ($posted['contact_label'] ?? ''));
+
+        if (is_array($contacts)) {
+            foreach ($contacts as $c) {
+                if (!is_array($c)) {
+                    continue;
+                }
+                if ((int) ($c['id'] ?? 0) === $contactId) {
+                    $label = VoucherContactMatchService::contactLabel($c);
+
+                    return $label !== '' ? $label : ('Kontakt #' . $contactId);
+                }
+            }
+
+            // Explizite Kontaktliste (Selftest): unbekannte ID ablehnen.
+            return null;
+        }
+
+        if (self::databaseReady()) {
+            try {
+                $found = ContactRepository::findById($contactId);
+                if ($found === null) {
+                    return null;
+                }
+                $label = trim($found->listLabel());
+
+                return $label !== '' ? $label : ('Kontakt #' . $contactId);
+            } catch (Throwable) {
+                return null;
+            }
+        }
+
+        // Offline ohne Kontaktliste: ID akzeptieren (nur Selftest ohne DB).
+        return $postedLabel !== '' ? $postedLabel : ('Kontakt #' . $contactId);
+    }
+
+    /**
      * @return list<string>
      */
     public static function pflichtGapsOfRow(array $row): array
@@ -963,11 +1325,7 @@ final class VoucherTableImportService
                 if (($dupDb || $dupFile) && !$forceDup) {
                     $duplicates++;
                 }
-                $ambiguous = !empty($row['contact_match_ambiguous']);
-                $hint = trim((string) ($row['contact_match_hint'] ?? ''));
-                $noMatch = $hint === VoucherContactMatchService::HINT_EMPTY
-                    || ($hint !== '' && empty($row['contact_match']));
-                if ($ambiguous || $noMatch) {
+                if (self::rowNeedsContactReview($row)) {
                     $contactHints++;
                 }
             } else {

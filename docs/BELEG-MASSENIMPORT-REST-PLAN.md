@@ -6,7 +6,7 @@
 > Vorhanden (nicht neu bauen): Datei→Entwurf Welle 1 [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) **BI2–BI7** · OPOS-Parser/Preview **BI8** · DATEV EXTF **BI9**  
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md)
 
-Stand: **2026-12-09**
+Stand: **2026-12-15**
 
 ---
 
@@ -50,7 +50,8 @@ Stand: **2026-12-09**
 | BM4 | [x] 2026-12-09 UI „Belege aus Tabelle“ + Staging-Summary |
 | BM5 | [x] 2026-12-09 Pflichtlücken-Prüfliste + Selftest |
 | BM6 | [x] 2026-12-09 Belegnummer-Konflikt-Prüfliste + Selftest |
-| BM7–BM14 | [ ] |
+| BM7 | [x] 2026-12-15 Kontakt-Prüfliste + Selftest |
+| BM8–BM14 | [ ] |
 
 ---
 
@@ -357,6 +358,7 @@ BI8 = Parser/Aliasse (wiederverwenden); UX für Tabellen = **BM\*** — nicht pa
 | `views/partials/belege-table-import.php` | **BM4 ✅** Formular + Staging-Summary · Selftest `bin/beleg-massenimport-bm4-selftest.php` |
 | `views/partials/belege-table-import-gaps.php` | **BM5 ✅** Prüfliste Pflichtlücken · Service `gapReviewRows` / `applyGapActions` · Selftest `bin/beleg-massenimport-bm5-selftest.php` |
 | `views/partials/belege-table-import-conflicts.php` | **BM6 ✅** Prüfliste Belegnummer-Konflikt · Service `numberConflictReviewRows` / `applyNumberConflictActions` · Selftest `bin/beleg-massenimport-bm6-selftest.php` |
+| `views/partials/belege-table-import-contacts.php` | **BM7 ✅** Prüfliste Kontakt · Service `contactReviewRows` / `applyContactActions` · Selftest `bin/beleg-massenimport-bm7-selftest.php` |
 | `views/partials/belege-opos-csv-import.php` | Alias → `belege-table-import` (E12) |
 | `views/partials/contact-import-sonstiges-*.php` | Vorbild Review-Partials |
 | `src/Menu/MenuRegistry.php` | gelbes Quadrat Kontakt — analog Belege |
@@ -365,5 +367,5 @@ BI8 = Parser/Aliasse (wiederverwenden); UX für Tabellen = **BM\*** — nicht pa
 
 ## Start für Agent / Qwen
 
-Zuerst **BM7** (Prüfliste Kontakt), Prompt steht oben unter BM7.  
-**BM0–BM6 ✅.**
+Zuerst **BM8** (Übersprungen-Liste), Prompt steht oben unter BM8.  
+**BM0–BM7 ✅.**
