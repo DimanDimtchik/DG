@@ -41,7 +41,7 @@ Stand: **2026-12-15**
 | SI2 | [x] 2026-12-15 Installer-Writes nur Instanz-Hülle |
 | SI3 | [x] 2026-12-15 Systemcheck Instanz-Pfade + Offline-Selftest |
 | SI4 | [x] 2026-12-15 Docs: Hülle + `/install.php` (kein Full-Tree-Soll) |
-| SI5 | [ ] |
+| SI5 | [x] 2026-12-15 Live-Smoke `99999.ganz-soft.de` |
 | KB1–KB14 | [ ] |
 
 ### SI1 Notiz (2026-12-15)
@@ -72,6 +72,19 @@ Stand: **2026-12-15**
 - Verweis Kopf `docs/KDV-TODO.md` (GEX-Soll vs. All-Inkl-Legacy)
 - Kurzabsatz + Checkliste SC5a in `docs/SHARED-CORE-REST-PLAN.md` (Stubs inkl. `install.php`, kein Full-Tree als Soll)
 - Kein PHP
+
+### SI5 Smoke-Notiz (2026-12-15)
+
+| | |
+|--|--|
+| **Datum** | 2026-12-15 |
+| **Host** | `99999.ganz-soft.de` (Probe aus DS8; **nicht** `office.iqstrom.com`) |
+| **Vorarbeit** | Shared Core mit SI1–SI4 auf GEX aktualisiert · `public/install.php`-Stub auf die Hülle · leere MariaDB `dg_99999_ganz_soft_de` · Probe-Lizenz am License-Server (Key nur Instanz-`config/license.php`, nicht in Git) |
+| **Wizard** | `/install.php` Schritte 1–6 (bestehende DB, Auto-CRM ohne Domain, Firmendaten, Import übersprungen, Admin-Einladung) |
+| **Lock** | `storage/.installed` gesetzt · `/install.php` danach **403** |
+| **Locals** | nur unter `instances/99999.ganz-soft.de/config/` (`database.local.php`, `app.local.php`, `users.php`, `license.php`) · **0** `*.local.php` in `shared/config/` |
+| **Login** | `https://99999.ganz-soft.de/login` → **HTTP 200** (Anmeldeformular) |
+| **Hinweis** | Erster `performInstallation`-Lauf brach mit PDO-Unbuffered-Fehler ab; Retry nach Teil-Migrationen erfolgreich. Kein Feature-Umbau in SI5. |
 
 ---
 
