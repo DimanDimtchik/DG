@@ -6500,19 +6500,27 @@ switch ($path) {
                         $tableRedirect = '/app?page=buchhaltung-belege&table_treat=1#dg-belege-table-import';
                     }
                 } else {
-                    $sum = is_array($result['summary'] ?? null) ? $result['summary'] : [];
-                    $open = (int) ($sum['gaps'] ?? 0)
-                        + (int) ($sum['duplicates'] ?? 0)
-                        + (int) ($sum['contact_hints'] ?? 0);
-                    Flash::set(
-                        'success',
-                        sprintf(
-                            'Tabelle geprüft: %d in Prüfung, %d übersprungen%s.',
-                            (int) ($sum['candidates'] ?? 0),
-                            (int) ($sum['skipped'] ?? 0),
-                            $open > 0 ? (', ' . $open . ' offene Prüfung' . ($open === 1 ? '' : 'en')) : ''
-                        )
+                    $persisted = VoucherTableImportService::tryPersistIfReady(
+                        is_array($result['staging'] ?? null) ? $result['staging'] : null,
+                        (int) $user->id
                     );
+                    if ($persisted !== null) {
+                        Flash::set('success', (string) ($persisted['message'] ?? 'Entwürfe angelegt.'));
+                    } else {
+                        $sum = is_array($result['summary'] ?? null) ? $result['summary'] : [];
+                        $open = (int) ($sum['gaps'] ?? 0)
+                            + (int) ($sum['duplicates'] ?? 0)
+                            + (int) ($sum['contact_hints'] ?? 0);
+                        Flash::set(
+                            'success',
+                            sprintf(
+                                'Tabelle geprüft: %d in Prüfung, %d übersprungen%s.',
+                                (int) ($sum['candidates'] ?? 0),
+                                (int) ($sum['skipped'] ?? 0),
+                                $open > 0 ? (', ' . $open . ' offene Prüfung' . ($open === 1 ? '' : 'en')) : ''
+                            )
+                        );
+                    }
                     $tableRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import';
                 }
             } catch (Throwable $e) {
@@ -6551,20 +6559,30 @@ switch ($path) {
                 if (!$result['ok']) {
                     Flash::set('error', (string) ($result['error'] ?? 'Korrektur fehlgeschlagen.'));
                 } else {
-                    $left = count(VoucherTableImportService::gapReviewRows($result['staging']));
-                    Flash::set(
-                        'success',
-                        sprintf(
-                            'Pflichtfelder: %d gespeichert, %d übersprungen%s.',
-                            (int) ($result['saved'] ?? 0),
-                            (int) ($result['skipped'] ?? 0),
-                            $left > 0
-                                ? (', noch ' . $left . ' offen')
-                                : ''
-                        )
+                    $persisted = VoucherTableImportService::tryPersistIfReady(
+                        is_array($result['staging'] ?? null) ? $result['staging'] : null,
+                        (int) $user->id,
+                        $sessionKey
                     );
-                    if ($left === 0) {
+                    if ($persisted !== null) {
+                        Flash::set('success', (string) ($persisted['message'] ?? 'Entwürfe angelegt.'));
                         $gapsRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import';
+                    } else {
+                        $left = count(VoucherTableImportService::gapReviewRows($result['staging']));
+                        Flash::set(
+                            'success',
+                            sprintf(
+                                'Pflichtfelder: %d gespeichert, %d übersprungen%s.',
+                                (int) ($result['saved'] ?? 0),
+                                (int) ($result['skipped'] ?? 0),
+                                $left > 0
+                                    ? (', noch ' . $left . ' offen')
+                                    : ''
+                            )
+                        );
+                        if ($left === 0) {
+                            $gapsRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import';
+                        }
                     }
                 }
             } catch (Throwable $e) {
@@ -6603,21 +6621,31 @@ switch ($path) {
                 if (!$result['ok']) {
                     Flash::set('error', (string) ($result['error'] ?? 'Nummernentscheidung fehlgeschlagen.'));
                 } else {
-                    $left = count(VoucherTableImportService::numberConflictReviewRows($result['staging']));
-                    Flash::set(
-                        'success',
-                        sprintf(
-                            'Nummernkonflikte: %d geändert, %d freigegeben, %d übersprungen%s.',
-                            (int) ($result['remapped'] ?? 0),
-                            (int) ($result['forced'] ?? 0),
-                            (int) ($result['skipped'] ?? 0),
-                            $left > 0
-                                ? (', noch ' . $left . ' offen')
-                                : ''
-                        )
+                    $persisted = VoucherTableImportService::tryPersistIfReady(
+                        is_array($result['staging'] ?? null) ? $result['staging'] : null,
+                        (int) $user->id,
+                        $sessionKey
                     );
-                    if ($left === 0) {
+                    if ($persisted !== null) {
+                        Flash::set('success', (string) ($persisted['message'] ?? 'Entwürfe angelegt.'));
                         $conflictRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import';
+                    } else {
+                        $left = count(VoucherTableImportService::numberConflictReviewRows($result['staging']));
+                        Flash::set(
+                            'success',
+                            sprintf(
+                                'Nummernkonflikte: %d geändert, %d freigegeben, %d übersprungen%s.',
+                                (int) ($result['remapped'] ?? 0),
+                                (int) ($result['forced'] ?? 0),
+                                (int) ($result['skipped'] ?? 0),
+                                $left > 0
+                                    ? (', noch ' . $left . ' offen')
+                                    : ''
+                            )
+                        );
+                        if ($left === 0) {
+                            $conflictRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import';
+                        }
                     }
                 }
             } catch (Throwable $e) {
@@ -6656,21 +6684,31 @@ switch ($path) {
                 if (!$result['ok']) {
                     Flash::set('error', (string) ($result['error'] ?? 'Kontaktentscheidung fehlgeschlagen.'));
                 } else {
-                    $left = count(VoucherTableImportService::contactReviewRows($result['staging']));
-                    Flash::set(
-                        'success',
-                        sprintf(
-                            'Kontakte: %d zugeordnet, %d später, %d übersprungen%s.',
-                            (int) ($result['assigned'] ?? 0),
-                            (int) ($result['later'] ?? 0),
-                            (int) ($result['skipped'] ?? 0),
-                            $left > 0
-                                ? (', noch ' . $left . ' offen')
-                                : ''
-                        )
+                    $persisted = VoucherTableImportService::tryPersistIfReady(
+                        is_array($result['staging'] ?? null) ? $result['staging'] : null,
+                        (int) $user->id,
+                        $sessionKey
                     );
-                    if ($left === 0) {
+                    if ($persisted !== null) {
+                        Flash::set('success', (string) ($persisted['message'] ?? 'Entwürfe angelegt.'));
                         $contactRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import';
+                    } else {
+                        $left = count(VoucherTableImportService::contactReviewRows($result['staging']));
+                        Flash::set(
+                            'success',
+                            sprintf(
+                                'Kontakte: %d zugeordnet, %d später, %d übersprungen%s.',
+                                (int) ($result['assigned'] ?? 0),
+                                (int) ($result['later'] ?? 0),
+                                (int) ($result['skipped'] ?? 0),
+                                $left > 0
+                                    ? (', noch ' . $left . ' offen')
+                                    : ''
+                            )
+                        );
+                        if ($left === 0) {
+                            $contactRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import';
+                        }
                     }
                 }
             } catch (Throwable $e) {
@@ -6709,19 +6747,29 @@ switch ($path) {
                 if (!$result['ok']) {
                     Flash::set('error', (string) ($result['error'] ?? 'Freigabe fehlgeschlagen.'));
                 } else {
-                    $left = count(VoucherTableImportService::skippedReviewRows($result['staging']));
-                    Flash::set(
-                        'success',
-                        sprintf(
-                            'Übersprungene Zeilen: %d als Entwurf freigegeben%s.',
-                            (int) ($result['forced'] ?? 0),
-                            $left > 0
-                                ? (', noch ' . $left . ' sichtbar')
-                                : ''
-                        )
+                    $persisted = VoucherTableImportService::tryPersistIfReady(
+                        is_array($result['staging'] ?? null) ? $result['staging'] : null,
+                        (int) $user->id,
+                        $sessionKey
                     );
-                    if ($left === 0) {
+                    if ($persisted !== null) {
+                        Flash::set('success', (string) ($persisted['message'] ?? 'Entwürfe angelegt.'));
                         $skippedRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import';
+                    } else {
+                        $left = count(VoucherTableImportService::skippedReviewRows($result['staging']));
+                        Flash::set(
+                            'success',
+                            sprintf(
+                                'Übersprungene Zeilen: %d als Entwurf freigegeben%s.',
+                                (int) ($result['forced'] ?? 0),
+                                $left > 0
+                                    ? (', noch ' . $left . ' sichtbar')
+                                    : ''
+                            )
+                        );
+                        if ($left === 0) {
+                            $skippedRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import';
+                        }
                     }
                 }
             } catch (Throwable $e) {

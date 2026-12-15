@@ -52,7 +52,8 @@ Stand: **2026-12-15**
 | BM6 | [x] 2026-12-09 Belegnummer-Konflikt-Prüfliste + Selftest |
 | BM7 | [x] 2026-12-15 Kontakt-Prüfliste + Selftest |
 | BM8 | [x] 2026-12-15 Übersprungen-Liste + Selftest |
-| BM9–BM14 | [ ] |
+| BM9 | [x] 2026-12-15 `tryPersistIfReady` Entwürfe + Selftest |
+| BM10–BM14 | [ ] |
 
 ---
 
@@ -351,7 +352,7 @@ BI8 = Parser/Aliasse (wiederverwenden); UX für Tabellen = **BM\*** — nicht pa
 | Datei | Rolle |
 |-------|--------|
 | `src/Accounting/VoucherTableImportStagingStore.php` | **BM2 ✅** Staging JSON unter `storage/belege-import/staging/` · Session-Key `dg_voucher_table_import` · Selftest `bin/beleg-massenimport-bm2-selftest.php` |
-| `src/Accounting/VoucherTableImportService.php` | **BM3 ✅** CSV/xlsx → Parser → Staging (`stageFromFile`) · Datei-Duplikate · kein Entwurf · Selftest `bin/beleg-massenimport-bm3-selftest.php` |
+| `src/Accounting/VoucherTableImportService.php` | **BM3 ✅** CSV/xlsx → Parser → Staging (`stageFromFile`) · Datei-Duplikate · Selftest `bin/beleg-massenimport-bm3-selftest.php` · **BM9 ✅** `tryPersistIfReady` / `persistStaging` → `createDraft` · Selftest `bin/beleg-massenimport-bm9-selftest.php` |
 | `src/Accounting/VoucherOposCsvParser.php` | Alias-/Offen-Parser (wiederverwenden) |
 | `src/Accounting/VoucherOposCsvImportService.php` | Parser-Enrichment bleibt; UI-Direkt-Commit abgelöst · `databaseReady()` für Offline-Enrichment |
 | `src/Contact/ContactImportStagingStore.php` | Vorbild Storage-Staging |
@@ -369,5 +370,5 @@ BI8 = Parser/Aliasse (wiederverwenden); UX für Tabellen = **BM\*** — nicht pa
 
 ## Start für Agent / Qwen
 
-Zuerst **BM9** (Persistenz `tryPersistIfReady`), Prompt steht oben unter BM9.  
-**BM0–BM8 ✅.**
+Zuerst **BM10** (gelbes Quadrat / Attention), Prompt steht oben unter BM10.  
+**BM0–BM9 ✅.**

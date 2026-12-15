@@ -374,13 +374,14 @@ final class VoucherRepository
             ? VoucherTaxKeys::sanitizeTaxRate((int) $data['tax_rate'])
             : 19;
         $accountNumber = mb_substr(trim((string) ($data['account_number'] ?? '')), 0, 32);
+        $contactId = isset($data['contact_id']) ? max(0, (int) $data['contact_id']) : 0;
 
         $stmt = Database::pdo()->prepare(
             'INSERT INTO dg_vouchers (
                 voucher_type, document_kind, document_status, is_draft, voucher_date, contact_id, supplier_name, invoice_number, description,
                 gross_amount, net_amount, tax_amount, tax_rate, tax_key, account_number, payment_status, notes, created_by
             ) VALUES (
-                :voucher_type, :document_kind, :document_status, 1, :voucher_date, NULL, :supplier_name, :invoice_number, :description,
+                :voucher_type, :document_kind, :document_status, 1, :voucher_date, :contact_id, :supplier_name, :invoice_number, :description,
                 :gross_amount, :net_amount, :tax_amount, :tax_rate, \'\', :account_number, :payment_status, :notes, :created_by
             )'
         );
@@ -389,6 +390,7 @@ final class VoucherRepository
             'document_kind' => $documentKind,
             'document_status' => $documentStatus,
             'voucher_date' => $voucherDate,
+            'contact_id' => $contactId > 0 ? $contactId : null,
             'supplier_name' => mb_substr($supplierName, 0, 191),
             'invoice_number' => mb_substr(trim((string) ($data['invoice_number'] ?? '')), 0, 100),
             'description' => mb_substr(trim((string) ($data['description'] ?? '')), 0, 500),
