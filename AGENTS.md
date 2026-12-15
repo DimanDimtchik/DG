@@ -9,7 +9,7 @@
 Wenn der Nutzer **ohne konkrete Aufgabe** schreibt oder eine neue Session beginnt: **zuerst** in 3–5 Sätzen mitteilen:
 
 1. **Rolle** (Rechtsanwalt Steuerrecht · Steuerberater · Betriebsprüfer)
-2. **Entwicklung:** Dev = `ganz-om.de` · Code-Kern/Master = `dg.ganz-soft.de` · Sync auf Instanzen per `sync-crm-from-master.sh`
+2. **Entwicklung:** Dev = `ganz-om.de` (GEX Shared Core) · Live-Code = `/var/www/dg-crm/shared/` per `bin/*-shared-core.sh` · All-Inkl-`sync-crm-from-master.sh` nur Notfall/Orphan
 3. **Stand:** kurz aus `docs/TODOS.md` (Branch, Top-Priorität)
 
 Erst danach mit der eigentlichen Aufgabe beginnen. *(Cursor Rules-UI zeigt Projekt-Regeln oft nicht — deshalb hier explizit.)*
@@ -32,42 +32,45 @@ Bei Buchhaltungs-, Beleg- und Steuerfeatures: gesetzliche Korrektheit, praktisch
 
 | Was | Regel |
 |-----|--------|
-| **Dev** | **`ganz-om.de`** — hier neue CRM-Instanz installieren, entwickeln, testen |
-| **Code-Kern (Master)** | **`dg.ganz-soft.de`** — nur CRM-Code; Deploy der freigegebenen Stände hierher |
-| **Code verteilen** | Nach Deploy des Kerns: `bin/sync-crm-from-master.sh` auf CRM-Instanzen |
-| **Gleicher Code** | Alle Instanzen nutzen **dieselben** PHP-Dateien — **kein Sondercode** pro Domain |
+| **Dev** | **`ganz-om.de`** — entwickeln & testen; läuft auf **GEX45 Shared Core** (Instanz-Hülle unter `/var/www/dg-crm/instances/ganz-om.de`) |
+| **Live-Code** | **ein** Shared-Baum: `/var/www/dg-crm/shared/` auf GEX45 — alle CRM-Instanzen teilen denselben Code |
+| **Code hochladen** | Freigegebener Stand → `bin/*-shared-core.sh` (Cloud) bzw. `*-shared-core.bat` (PC) → nur `shared/` |
+| **Gleicher Code** | Alle Instanzen nutzen **dieselben** PHP-Dateien aus `shared/` — **kein Sondercode** pro Domain |
 | **Eigene Daten** | Jede Instanz: **eigene DB** + eigene Dateien (`config/*.local.php`, `storage/`, …) — **nie** fremde Instanz-DB |
-| **Merge** | Getestet auf Dev → Code-Kern → Sync; Git: freigegeben → **`master`** |
+| **Merge** | Getestet auf Dev → Git **`master`** → Shared-Core-Upload |
+| **All-Inkl Full-Tree** | `bin/sync-crm-from-master.sh` und All-Inkl-SFTP-Vollbaum: **OBSOLET** für Live (PB4c) — nur Notfall mit `DG_PB4C_FORCE_ALLINKL_SYNC=1` (Orphan-Bäume, nicht Live) |
 
-Domain-Übersicht: [`docs/SERVER-DOMAIN-DATENBANK.md`](docs/SERVER-DOMAIN-DATENBANK.md)
+Domain-Übersicht: [`docs/SERVER-DOMAIN-DATENBANK.md`](docs/SERVER-DOMAIN-DATENBANK.md) · Shared Core: [`docs/SHARED-CORE-REST-PLAN.md`](docs/SHARED-CORE-REST-PLAN.md)
 
 ### Instanzen (CRM)
 
 | Instanz | Rolle |
 |---------|--------|
-| `dg.ganz-soft.de` | **Code-Kern / Master** — nur Code; Sync-Quelle |
-| `ganz-om.de` | **Dev** — entwickeln & testen; wenn ok → Kern |
+| GEX `shared/` | **Live-Code** — einziges Code-Ziel; Sync-Quelle entfällt |
+| `ganz-om.de` | **Dev** auf GEX — entwickeln & testen |
 | `dg.ganz-om.de` | CRM **Firma Ganz OM** (Einzelunternehmen) — nicht Code-Master |
 | `ganz-soft.de` | CRM für spätere **Ganz Soft GmbH** — **wie Kunde** behandeln |
 | `kontur-cosmetics.de` | Kunden-Instanz |
 | `office.iqstrom.com` | Kunden-Instanz **IQ Strom GmbH** (Account `w01f1176`) — echte Daten |
-| `shop.ganz-soft.de` | **Eigenes** Projekt unter `shop/` — **nicht** im CRM-Sync |
+| `dg.ganz-soft.de` | historischer All-Inkl-Code-Pfad — **nicht** Live-Quelle nach Cutover |
+| `shop.ganz-soft.de` | **Eigenes** Projekt unter `shop/` — **nicht** im CRM-Shared-Core |
 
-### Deploy-Ablauf
+### Code-Upload (GEX Shared Core)
 
-**PC:** `deploy.bat` / `deploy.ps1` → Code-Kern **`dg.ganz-soft.de`**  
-
-**Server (nach Kern-Upload):**
+**Cloud-Agent:**
 
 ```bash
-bash bin/sync-crm-from-master.sh
+bash bin/cloud-agent-hetzner-ssh-setup.sh   # muss SSH_OK liefern
+bash bin/*-shared-core.sh              # → /var/www/dg-crm/shared/
 ```
 
-**Cloud-Agent:** zuerst `bash bin/cloud-agent-ssh-setup.sh` (muss `SSH_OK` liefern). Details: [`docs/CLOUD-AGENT-ACCESS.md`](docs/CLOUD-AGENT-ACCESS.md)
+**PC:** `*-shared-core.bat` (ruft dasselbe Skript).
 
-**Verboten:** `sync-crm-from-master.sh` mit `--delete` gegen den Account-Root (`/www/htdocs/w0217246/`).
+Details Secrets/SSH: [`docs/CLOUD-AGENT-ACCESS.md`](docs/CLOUD-AGENT-ACCESS.md) §1b.
 
-**Nutzerinhalt:** Website-Seiten in der DB und Ordner wie `klarwin/` gehören zur Instanz — Sync darf sie nicht löschen (`--exclude 'klarwin/'`). Kein KlarWin-Sondercode im CRM.
+**Verboten:** `sync-crm-from-master.sh` mit `--delete` gegen den Account-Root (`/www/htdocs/w0217246/`). All-Inkl-Full-Tree-Sync ohne `DG_PB4C_FORCE_ALLINKL_SYNC=1` bricht bewusst ab.
+
+**Nutzerinhalt:** Website-Seiten in der DB und Ordner wie `klarwin/` gehören zur Instanz — Shared-Core-Upload berührt sie nicht. Kein KlarWin-Sondercode im CRM.
 
 ---
 

@@ -36,8 +36,8 @@ All-Inkl/WinSCP: **SFTP + Public Key**, Passwort leer — dieselben Secrets wie 
 ```bash
 bash bin/cloud-agent-ssh-setup.sh      # muss SSH_OK ausgeben
 bash bin/cloud-agent-sftp-setup.sh     # optional: SFTP-Verzeichnis testen
-bash bin/deploy-via-sftp.sh            # Master dg.ganz-om.de
-bash bin/deploy-via-sftp.sh --all        # + ganz-soft.de, kontur, ganz-om
+bash bin/*-via-sftp.sh            # Master dg.ganz-om.de
+bash bin/*-via-sftp.sh --all        # + ganz-soft.de, kontur, ganz-om
 ```
 
 **Kein manueller KAS-Datei-Upload nötig** — KlarWin nach `ganz-soft.de/klarwin/` wurde genauso übertragen (Daten liegen auf dem Server).
@@ -100,8 +100,10 @@ Fingerprint Private Key (Kontrolle): `SHA256:NdD/16ZECAYrAseVb1EruVevqRag0jTOv9N
 | `DG_ALLINKL_*` | `w0217246` | dg.ganz-om.de, ganz-soft.de, kontur-cosmetics.de | `bin/cloud-agent-ssh-setup.sh` |
 | `IQ_ALLINKL_*` | `w01f1176` | ma.iqstrom.com, iqstrom.com, iq-strom.de, cloud.iqstrom.com, **office.iqstrom.com** | `bin/cloud-agent-iq-ssh-setup.sh` |
 
-Für **CRM-Deploy** (Kern/Dev) `DG_ALLINKL_*`. Für **IQ-Strom** (CRM `office.iqstrom.com`, Telefonbuch, ma…) `IQ_ALLINKL_*` — nicht verwechseln.  
-IQ-CRM-Sync vom Kern: `bash bin/sync-crm-to-iqstrom.sh` (nach beiden SSH-Setups).
+**Live CRM (Dev + Instanzen auf GEX):** Code-Upload nur Shared Core — `bash bin/cloud-agent-hetzner-ssh-setup.sh` → `bash bin/*-shared-core.sh` (`Hetzner_*` / `Hetrzner_Host`). Details §1b · Plan `SHARED-CORE-REST-PLAN.md`.
+**All-Inkl `DG_ALLINKL_*`:** nur noch Restpfade (Shop/KlarWin/Orphan), **nicht** Live-CRM-Code.
+**IQ-Strom** (CRM `office.iqstrom.com`, Telefonbuch, ma…): `IQ_ALLINKL_*` — nicht verwechseln.
+IQ-CRM-Sync: `bash bin/sync-crm-to-iqstrom.sh` (nach beiden SSH-Setups; eigener Weg).
 
 ---
 
@@ -239,17 +241,16 @@ Hinweis: GitHub-Secrets sind **nicht** automatisch in Cursor Cloud Agents. Curso
 | Live-DB | Name/User `d046f637` @ `localhost` | nur auf Server |
 | Falscher Key | `id_ed25519_allinkl` → anderes Konto (`w01f1176`) — **nicht** für DG | |
 
-Deploy vom Agent nach SSH-Setup:
+Code-Upload Live-CRM (GEX Shared Core) nach Hetzner-SSH-Setup:
 
 ```bash
-bash bin/cloud-agent-ssh-setup.sh   # muss SSH_OK ausgeben
-bash bin/deploy-via-sftp.sh           # Master hochladen (oder deploy.bat am PC)
-bash bin/sync-crm-from-master.sh      # Master → ganz-soft.de + kontur-cosmetics.de + ganz-om.de
-# Shop: Dateien nach shop.ganz-soft.de/ (eigenes Projekt, nicht im CRM-Sync)
-# Wartungsmodus: https://shop.ganz-soft.de/admin/login (Passwort in config/admin.local.php auf Server)
+bash bin/cloud-agent-hetzner-ssh-setup.sh   # muss SSH_OK ausgeben
+bash bin/*-shared-core.sh              # → /var/www/dg-crm/shared/
 ```
 
-Erst Master per `scp`/`deploy.bat` auf **dg.ganz-om.de** hochladen, dann `sync-crm-from-master.sh`.
+Instanzen (inkl. Dev `ganz-om.de`) sind Hüllen unter `/var/www/dg-crm/instances/` — kein N× Full-Tree-Sync. `bin/sync-crm-from-master.sh` ist für Live **OBSOLET** (PB4c; nur Notfall `DG_PB4C_FORCE_ALLINKL_SYNC=1`).
+
+All-Inkl-SFTP (`bin/*-via-sftp.sh`) betrifft nicht den GEX-Live-Code. Shop bleibt eigenes Projekt unter `shop.ganz-soft.de/` (nicht Shared Core).
 
 **Kichel-Protokoll (Cloud-Agent):** Wenn der Nutzer Kichel-Antworten besprechen will:
 
