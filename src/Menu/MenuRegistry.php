@@ -487,7 +487,7 @@ final class MenuRegistry
     /**
      * Buchhaltungs-Bereich in der Seitenleiste (eigene Sektion mit Untermenü).
      *
-     * @return array{label: string, items: list<array{slug: string, label: string, icon: string, href: string}>}|null
+     * @return array{label: string, items: list<array{slug: string, label: string, icon: string, href: string, attention?: bool, attention_label?: string}>}|null
      */
     public static function buchhaltungSection(User $user): ?array
     {
@@ -608,6 +608,21 @@ final class MenuRegistry
                 $section['items'],
                 static fn (array $item): bool => !in_array($item['slug'], ['gutscheine', 'gutscheine-flyer-vorlagen'], true)
             ));
+        }
+
+        // BM10: gelbes Quadrat bei offenem Beleg-Tabellenimport (ohne Anzahl).
+        if (
+            class_exists('VoucherTableImportService')
+            && VoucherTableImportService::hasOpenImportAttention()
+        ) {
+            foreach ($section['items'] as $idx => $item) {
+                if (($item['slug'] ?? '') !== 'buchhaltung-belege') {
+                    continue;
+                }
+                $section['items'][$idx]['attention'] = true;
+                $section['items'][$idx]['attention_label'] = 'Offene Import-Prüfungen';
+                break;
+            }
         }
 
         return $section;

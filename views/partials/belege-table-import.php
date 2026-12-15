@@ -26,7 +26,6 @@ $total = (int) ($summary['total'] ?? 0);
 $gaps = (int) ($summary['gaps'] ?? 0);
 $duplicates = (int) ($summary['duplicates'] ?? 0);
 $contactHints = (int) ($summary['contact_hints'] ?? 0);
-$openChecks = $gaps + $duplicates + $contactHints;
 $filename = trim((string) ($staging['filename'] ?? ''));
 $gapReviewRows = $hasStaging ? VoucherTableImportService::gapReviewRows($staging) : [];
 $pflichtGapCount = count($gapReviewRows);
@@ -36,6 +35,10 @@ $contactReviewRows = $hasStaging ? VoucherTableImportService::contactReviewRows(
 $contactReviewCount = count($contactReviewRows);
 $skippedReviewRows = $hasStaging ? VoucherTableImportService::skippedReviewRows($staging) : [];
 $skippedReviewCount = count($skippedReviewRows);
+$attentionSummary = $hasStaging
+    ? VoucherTableImportService::openImportAttentionSummary($staging)
+    : null;
+$openTotal = (int) ($attentionSummary['open_total'] ?? ($pflichtGapCount + $conflictCount + $contactReviewCount));
 ?>
 <section class="dg-panel" id="dg-belege-table-import">
   <h2>Belege aus Tabelle importieren</h2>
@@ -74,40 +77,43 @@ $skippedReviewCount = count($skippedReviewRows);
 
   <?php if ($hasStaging) : ?>
     <div class="dg-stack dg-mt-4">
-      <p class="dg-muted">
-        <?php if ($filename !== '') : ?>
-          Datei <?= View::escape($filename) ?>:
-        <?php endif; ?>
-        <?= (int) $candidates ?> Zeile<?= $candidates === 1 ? '' : 'n' ?> in Prüfung,
-        <?= (int) $skipped ?> übersprungen
-        <?php if ($total > 0) : ?>
-          (<?= (int) $total ?> insgesamt)
-        <?php endif; ?>.
-        <?php if ($openChecks > 0 || $pflichtGapCount > 0 || $conflictCount > 0 || $contactReviewCount > 0) : ?>
-          Offene Prüfungen:
-          <?php
-            $parts = [];
-            if ($pflichtGapCount > 0) {
-                $parts[] = $pflichtGapCount . ' Pflichtlücke' . ($pflichtGapCount === 1 ? '' : 'n');
-            } elseif ($gaps > 0) {
-                $parts[] = $gaps . ' Lücke' . ($gaps === 1 ? '' : 'n');
-            }
-            if ($conflictCount > 0) {
-                $parts[] = $conflictCount . ' Nummernkonflikt' . ($conflictCount === 1 ? '' : 'e');
-            } elseif ($duplicates > 0) {
-                $parts[] = $duplicates . ' Nummernkonflikt' . ($duplicates === 1 ? '' : 'e');
-            }
-            if ($contactReviewCount > 0) {
-                $parts[] = $contactReviewCount . ' Kontakt';
-            } elseif ($contactHints > 0) {
-                $parts[] = $contactHints . ' Kontakt';
-            }
-            echo View::escape(implode(', ', $parts));
-          ?>.
-        <?php else : ?>
-          Keine offenen Pflichtprüfungen in der Kurzübersicht.
-        <?php endif; ?>
-      </p>
+      <section class="dg-panel dg-panel--notice">
+        <h3 class="dg-subsection-title">Tabelle noch in Prüfung</h3>
+        <p class="dg-muted">
+          <?php if ($filename !== '') : ?>
+            Datei <?= View::escape($filename) ?>:
+          <?php endif; ?>
+          <?= (int) $candidates ?> Zeile<?= $candidates === 1 ? '' : 'n' ?> in Prüfung,
+          <?= (int) $skipped ?> übersprungen
+          <?php if ($total > 0) : ?>
+            (<?= (int) $total ?> insgesamt)
+          <?php endif; ?>.
+          <?php if ($openTotal > 0) : ?>
+            Offene Prüfpunkte: <?= (int) $openTotal ?>
+            (<?php
+              $parts = [];
+              if ($pflichtGapCount > 0) {
+                  $parts[] = $pflichtGapCount . ' Pflichtlücke' . ($pflichtGapCount === 1 ? '' : 'n');
+              } elseif ($gaps > 0) {
+                  $parts[] = $gaps . ' Lücke' . ($gaps === 1 ? '' : 'n');
+              }
+              if ($conflictCount > 0) {
+                  $parts[] = $conflictCount . ' Nummernkonflikt' . ($conflictCount === 1 ? '' : 'e');
+              } elseif ($duplicates > 0) {
+                  $parts[] = $duplicates . ' Nummernkonflikt' . ($duplicates === 1 ? '' : 'e');
+              }
+              if ($contactReviewCount > 0) {
+                  $parts[] = $contactReviewCount . ' Kontakt';
+              } elseif ($contactHints > 0) {
+                  $parts[] = $contactHints . ' Kontakt';
+              }
+              echo View::escape(implode(', ', $parts));
+            ?>).
+          <?php else : ?>
+            Keine offenen Pflichtprüfungen — freigegebene Zeilen können als Entwürfe gespeichert werden.
+          <?php endif; ?>
+        </p>
+      </section>
       <?php
         View::partial('partials/belege-table-import-gaps', [
             'voucherTableImportGaps' => $gapReviewRows,
