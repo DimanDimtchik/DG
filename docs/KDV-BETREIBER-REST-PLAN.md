@@ -44,7 +44,15 @@ Stand: **2026-12-15**
 | SI5 | [x] 2026-12-15 Live-Smoke `99999.ganz-soft.de` |
 | KB1 | [x] 2026-12-15 Domänen: Betreiber inkl. KDV; keine `kdv.…`; Kern = `dg.ganz-soft.de` |
 | KB2 | [x] 2026-12-15 `contact_id` FK an `dg_kdv_customers` + Formular-Suche + Selftest |
-| KB3–KB14 | [ ] |
+| KB3 | [x] 2026-12-15 Kundenakte mit Panels Stammdaten/Instanz/Pflichtlücken/Lizenz/Rechnungen/Kommunikation/Support |
+| KB4–KB14 | [ ] |
+
+### KB3 Notiz (2026-12-15)
+
+- `views/modules/kdv-kunde-form.php`: Edit-Ansicht = **Kundenakte** mit sichtbaren Panel-Überschriften (IDs `kdv-akte-*`)
+- Stammdaten + Instanz + Lizenz mit Bestand; Pflichtlücken/Rechnungen/Kommunikation/Support vorerst „folgt“
+- **Keine** Zeile „CRM-Version …“; Selftest `php bin/kdv-kb3-akte-panels-selftest.php`
+- **Nicht** in KB3: Remote-Lücken (KB4/KB5), Erreichbarkeit (KB6), Lizenz-Buttons-Umbau (KB7), Rechnungen/Kommunikation/Support-Inhalt
 
 ### KB2 Notiz (2026-12-15)
 
