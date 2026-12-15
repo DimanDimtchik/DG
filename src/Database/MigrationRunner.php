@@ -758,8 +758,23 @@ final class MigrationRunner
             if ($statement === '') {
                 continue;
             }
+            // Bare SELECT/SHOW/… via exec() lässt bei mysqlnd einen unbuffered Cursor offen
+            // → nächstes prepare/query scheitert mit HY000/2014 (frischer Installer / Migration 109).
+            if (self::statementReturnsResultSet($statement)) {
+                $stmt = $pdo->query($statement);
+                if ($stmt instanceof PDOStatement) {
+                    $stmt->closeCursor();
+                }
+                continue;
+            }
             $pdo->exec($statement);
         }
+    }
+
+    /** True für Statements, die ein Ergebnis-Set liefern (nicht INSERT…SELECT). */
+    private static function statementReturnsResultSet(string $sql): bool
+    {
+        return (bool) preg_match('/^(SELECT|SHOW|DESCRIBE|DESC|EXPLAIN|WITH)\b/i', ltrim($sql));
     }
 
     /** Entfernt Zeilenkommentare (-- ...) aus einem SQL-Statement. */
