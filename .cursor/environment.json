@@ -1,5 +1,5 @@
 {
   "name": "DG CRM",
-  "install": "bash bin/cloud-agent-ssh-setup.sh || true",
+  "install": "bash bin/cloud-agent-php-setup.sh\nbash bin/cloud-agent-ssh-setup.sh || true",
   "terminals": []
 }
