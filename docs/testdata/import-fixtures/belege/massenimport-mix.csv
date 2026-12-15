@@ -1,0 +1,7 @@
+Typ;Rechnungsnummer;Rechnungsdatum;Name;USt-IdNr.;Brutto;Status;Währung
+Ausgangsrechnung;AR-MIX-OK;01.03.2026;Demo Mix Ok GmbH;DE998877001;119,00;offen;EUR
+Eingangsrechnung;;02.03.2026;Demo Mix Gap GmbH;DE998877001;50,00;offen;EUR
+Ausgangsrechnung;AR-MIX-DUP;03.03.2026;Demo Mix Dup A;DE998877001;10,00;offen;EUR
+Ausgangsrechnung;AR-MIX-DUP;04.03.2026;Demo Mix Dup B;DE998877001;20,00;offen;EUR
+Eingangsrechnung;ER-MIX-PART;05.03.2026;Demo Mix Skip GmbH;;30,00;teilbezahlt;EUR
+Ausgangsrechnung;AR-MIX-HINT;06.03.2026;Unbekannter Mix Kontakt;;40,00;offen;EUR
