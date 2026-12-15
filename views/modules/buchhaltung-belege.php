@@ -134,6 +134,34 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
     </div>
   <?php endif; ?>
 
+  <?php
+    $voucherTableAttention = null;
+    if (
+        $canEdit
+        && $dbConnected
+        && !$isDienstleistungenFocus
+        && is_array($voucherTableImportStaging ?? null)
+    ) {
+        $voucherTableAttention = VoucherTableImportService::openImportAttentionSummary(
+            $voucherTableImportStaging
+        );
+    }
+  ?>
+  <?php if (is_array($voucherTableAttention)) : ?>
+    <div class="dg-flash dg-flash--warning">
+      Tabellenimport noch offen
+      <?php if ($voucherTableAttention['filename'] !== '') : ?>
+        (<?= View::escape($voucherTableAttention['filename']) ?>)
+      <?php endif; ?>:
+      <?php if ((int) $voucherTableAttention['open_total'] > 0) : ?>
+        <?= (int) $voucherTableAttention['open_total'] ?> offene Prüfpunkt<?= (int) $voucherTableAttention['open_total'] === 1 ? '' : 'e' ?>.
+      <?php else : ?>
+        keine offenen Pflichtprüfungen — Speichern oder Verwerfen möglich.
+      <?php endif; ?>
+      <a href="#dg-belege-table-import">Zur Tabellenprüfung</a>
+    </div>
+  <?php endif; ?>
+
   <?php if ($canEdit && $dbConnected && !$isDienstleistungenFocus) : ?>
     <div class="dg-stack dg-mb-4">
       <section class="dg-panel" id="dg-belege-crm-import">

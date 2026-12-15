@@ -1352,6 +1352,67 @@ final class VoucherTableImportService
     }
 
     /**
+     * Offener Tabellen-Import (Staging-Datei vorhanden) — für Menü-Hinweis ohne Anzahl.
+     * Attention bleibt bis Speichern (Staging clear) oder Abbruch/Verwerfen.
+     */
+    public static function hasOpenImportAttention(?string $sessionKey = null): bool
+    {
+        $key = trim((string) ($sessionKey ?? ''));
+        if ($key === '') {
+            $key = self::sessionKey();
+        }
+
+        return VoucherTableImportStagingStore::load($key) !== null;
+    }
+
+    /**
+     * Kurzüberblick für Belege-Seite / Selftest: offene Prüfpunkte aus Staging.
+     *
+     * @param array<string, mixed>|null $staging
+     * @param list<array<string, mixed>>|null $contacts
+     * @return array{
+     *   open_gaps: int,
+     *   open_conflicts: int,
+     *   open_contacts: int,
+     *   open_total: int,
+     *   skipped: int,
+     *   candidates: int,
+     *   filename: string
+     * }|null
+     */
+    public static function openImportAttentionSummary(
+        ?array $staging = null,
+        ?string $sessionKey = null,
+        ?array $contacts = null
+    ): ?array {
+        if ($staging === null) {
+            $key = trim((string) ($sessionKey ?? ''));
+            if ($key === '') {
+                $key = self::sessionKey();
+            }
+            $staging = VoucherTableImportStagingStore::load($key);
+        }
+        if ($staging === null) {
+            return null;
+        }
+
+        $gaps = count(self::gapReviewRows($staging));
+        $conflicts = count(self::numberConflictReviewRows($staging));
+        $contactRows = count(self::contactReviewRows($staging, $contacts));
+        $summary = is_array($staging['summary'] ?? null) ? $staging['summary'] : [];
+
+        return [
+            'open_gaps' => $gaps,
+            'open_conflicts' => $conflicts,
+            'open_contacts' => $contactRows,
+            'open_total' => $gaps + $conflicts + $contactRows,
+            'skipped' => count(self::skippedReviewRows($staging)),
+            'candidates' => (int) ($summary['candidates'] ?? 0),
+            'filename' => trim((string) ($staging['filename'] ?? '')),
+        ];
+    }
+
+    /**
      * Zeilen, die als Entwurf angelegt werden dürfen (nach leeren Prüflisten).
      *
      * @param array<string, mixed>|null $staging
