@@ -158,6 +158,48 @@ $autoHintExample = $isEdit && (int) ($c['id'] ?? 0) > 0
     </div>
     <?php endif; ?>
 
+    <?php if (KdvCustomerRepository::contactIdColumnReady()) :
+      $kdvCrmContactId = (int) ($c['contact_id'] ?? 0);
+      $kdvCrmContact = $kdvCrmContact ?? null;
+      if ($kdvCrmContact === null && $kdvCrmContactId > 0 && class_exists('ContactRepository')) {
+          $kdvCrmContact = ContactRepository::findById($kdvCrmContactId);
+      }
+      $kdvCrmContactLabel = '';
+      if ($kdvCrmContact instanceof Contact) {
+          $kdvCrmContactLabel = $kdvCrmContact->listLabel();
+      } elseif ($kdvCrmContactId > 0) {
+          $kdvCrmContactLabel = 'Kontakt #' . $kdvCrmContactId;
+      }
+    ?>
+    <div class="dg-panel">
+      <h2>CRM-Kontakt</h2>
+      <p class="dg-field-hint">Verknüpfung mit dem Adressbuch dieser Instanz (Rechnungen, Anrufe, Post). Kein zweites Adressbuch.</p>
+      <div class="dg-form-grid">
+        <div class="dg-field dg-field--wide">
+          <span>Kontakt suchen</span>
+          <input type="hidden" name="contact_id" id="dg-kdv-contact-id" value="<?= $kdvCrmContactId > 0 ? $kdvCrmContactId : '' ?>">
+          <div class="dg-btn-row">
+            <input
+              type="search"
+              id="dg-kdv-contact-search"
+              class="dg-field-grow"
+              value="<?= View::escape($kdvCrmContactLabel) ?>"
+              placeholder="Name, Firma oder E-Mail …"
+              autocomplete="off"
+            >
+            <button type="button" class="dg-button" id="dg-kdv-contact-clear"<?= $kdvCrmContactId < 1 ? ' hidden' : '' ?>>Löschen</button>
+            <?php if ($kdvCrmContactId > 0) : ?>
+              <a class="dg-button" id="dg-kdv-contact-open" href="/app?page=kontakte&amp;id=<?= $kdvCrmContactId ?>">Öffnen</a>
+            <?php else : ?>
+              <a class="dg-button" id="dg-kdv-contact-open" href="/app?page=kontakte" hidden>Öffnen</a>
+            <?php endif; ?>
+          </div>
+          <div id="dg-kdv-contact-results" class="dg-voucher-contact-results" hidden></div>
+        </div>
+      </div>
+    </div>
+    <?php endif; ?>
+
     <div class="dg-panel">
       <h2>Ansprechpartner (Shop-Login = diese E-Mail)</h2>
       <div class="dg-form-grid">
@@ -410,3 +452,11 @@ $autoHintExample = $isEdit && (int) ($c['id'] ?? 0) > 0
   </div>
   <?php endif; ?>
 </div>
+<?php if (KdvCustomerRepository::contactIdColumnReady()) : ?>
+<script>
+  window.dgKdvContactPicker = {
+    apiUrl: '/api/writer-assist'
+  };
+</script>
+<script src="<?= View::escape(Asset::url('/assets/js/kdv-contact-picker.js')) ?>" defer></script>
+<?php endif; ?>

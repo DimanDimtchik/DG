@@ -2,7 +2,9 @@
 declare(strict_types=1);
 
 /**
- * CRUD und Statistik für KDV-SaaS-Kunden (nicht CRM-Kontakte).
+ * CRUD und Statistik für KDV-SaaS-Kunden.
+ * Stammdaten der Akte bleiben in `dg_kdv_customers`; optionaler CRM-Kontakt
+ * über `contact_id` → `dg_contacts` (kein zweites Adressbuch).
  */
 final class KdvCustomerRepository
 {
@@ -184,6 +186,14 @@ final class KdvCustomerRepository
             'billing_cycle' => in_array($data['billing_cycle'] ?? '', ['monatlich', 'jaehrlich'], true) ? $data['billing_cycle'] : 'monatlich',
             'notes'         => trim((string) ($data['notes'] ?? '')) ?: null,
         ];
+
+        if (self::contactIdColumnReady()) {
+            $crmContactId = (int) ($data['contact_id'] ?? 0);
+            if ($crmContactId > 0 && !self::crmContactExists($crmContactId)) {
+                throw new InvalidArgumentException('Gewählter CRM-Kontakt wurde nicht gefunden.');
+            }
+            $fields['contact_id'] = $crmContactId > 0 ? $crmContactId : null;
+        }
 
         if (self::multiFirmaColumnsReady()) {
             $orgId = (int) ($data['org_id'] ?? 0);
@@ -377,6 +387,52 @@ final class KdvCustomerRepository
         }
 
         return $ready;
+    }
+
+    /**
+     * Spalte contact_id (KB2) vorhanden — SHOW COLUMNS oder SELECT-Probe (SQLite-Selftest).
+     */
+    public static function contactIdColumnReady(): bool
+    {
+        static $ready = null;
+        if ($ready !== null) {
+            return $ready;
+        }
+        if (!Database::isConfigured()) {
+            return false;
+        }
+        try {
+            $col = Database::pdo()->query(
+                "SHOW COLUMNS FROM dg_kdv_customers LIKE 'contact_id'"
+            )->fetchColumn();
+            $ready = $col !== false;
+        } catch (Throwable) {
+            try {
+                Database::pdo()->query('SELECT contact_id FROM dg_kdv_customers LIMIT 0');
+                $ready = true;
+            } catch (Throwable) {
+                $ready = false;
+            }
+        }
+
+        return $ready;
+    }
+
+    private static function crmContactExists(int $contactId): bool
+    {
+        if ($contactId < 1 || !Database::isConfigured()) {
+            return false;
+        }
+        try {
+            $stmt = Database::pdo()->prepare(
+                'SELECT 1 FROM dg_contacts WHERE id = :id LIMIT 1'
+            );
+            $stmt->execute(['id' => $contactId]);
+
+            return (bool) $stmt->fetchColumn();
+        } catch (Throwable) {
+            return false;
+        }
     }
 
     /**
