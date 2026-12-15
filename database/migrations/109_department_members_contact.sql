@@ -1,3 +1,3 @@
 -- Abteilungsmitglieder: Kontakt (MA) statt CRM-User.
 -- Schema-Umbau + Datenübernahme in DepartmentRepository::migrateMembersSchemaToContacts().
-SELECT 1;
+-- Kein bare SELECT: PDO::exec(SELECT) lässt unbuffered Cursor → HY000/2014 beim nächsten prepare.
