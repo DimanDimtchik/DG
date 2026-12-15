@@ -989,6 +989,10 @@ switch ($path) {
         SupportAccessApi::handleHubGrant();
         exit;
 
+    case '/api/kdv/instance-field-gaps':
+        KdvInstanceFieldGapsApi::handle();
+        exit;
+
     case '/api/kdv/account/login':
     case '/api/kdv/account/me':
     case '/api/kdv/account/logout':
@@ -12001,6 +12005,10 @@ switch ($path) {
                 if ($crmContactId > 0 && KdvCustomerRepository::contactIdColumnReady()) {
                     $kdvCrmContact = ContactRepository::findById($crmContactId);
                 }
+                $kdvFieldGapsResult = null;
+                if ($action === 'edit' && is_array($customer) && !empty($customer['id'])) {
+                    $kdvFieldGapsResult = KdvInstanceFieldGapsClient::fetchForCustomer($customer);
+                }
                 $contentTemplate = 'modules/kdv-kunde-form';
                 $title = $action === 'edit' ? 'Kundenakte' : 'Neuer SaaS-Kunde';
                 $currentPage = 'kdv-kunden';
@@ -14207,6 +14215,8 @@ switch ($path) {
         $customers = $customers ?? [];
         $kdvOrgOptions = $kdvOrgOptions ?? [];
         $kdvFirmOptions = $kdvFirmOptions ?? [];
+        $kdvCrmContact = $kdvCrmContact ?? null;
+        $kdvFieldGapsResult = $kdvFieldGapsResult ?? null;
         $predecessor = $predecessor ?? null;
         $umfirmForm = $umfirmForm ?? [];
         $umfirmChecklist = $umfirmChecklist ?? [];
@@ -14626,6 +14636,8 @@ switch ($path) {
             'customers',
             'kdvOrgOptions',
             'kdvFirmOptions',
+            'kdvCrmContact',
+            'kdvFieldGapsResult',
             'predecessor',
             'umfirmForm',
             'umfirmChecklist',

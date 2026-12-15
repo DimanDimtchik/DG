@@ -45,7 +45,16 @@ Stand: **2026-12-15**
 | KB1 | [x] 2026-12-15 Domänen: Betreiber inkl. KDV; keine `kdv.…`; Kern = `dg.ganz-soft.de` |
 | KB2 | [x] 2026-12-15 `contact_id` FK an `dg_kdv_customers` + Formular-Suche + Selftest |
 | KB3 | [x] 2026-12-15 Kundenakte mit Panels Stammdaten/Instanz/Pflichtlücken/Lizenz/Rechnungen/Kommunikation/Support |
-| KB4–KB14 | [ ] |
+| KB4 | [x] 2026-12-15 Panel Pflichtlücken: lesende Feld-Lücken der Kundeninstanz |
+| KB5–KB14 | [ ] |
+
+### KB4 Notiz (2026-12-15)
+
+- `KdvInstanceFieldGapService`: Snapshot/lokal → lesbare Zeilen (z. B. „Steuernummer fehlt“); Briefkopf-Pflicht + Kernfeld Steuernummer
+- Kundeninstanz: `GET /api/kdv/instance-field-gaps` (Bearer = Lizenzschlüssel) — **nur lesen**, kein Settings-Write
+- Betreiber: `KdvInstanceFieldGapsClient` → Panel `kdv-akte-pflichtluecken` (`dg-list`)
+- Selftest: `php bin/kdv-kb4-field-gaps-selftest.php` (Fixture „Steuernummer fehlt“)
+- **Nicht** in KB4: Pflichtnachweise (KB5), Erreichbarkeit (KB6), Versionsanzeige
 
 ### KB3 Notiz (2026-12-15)
 
