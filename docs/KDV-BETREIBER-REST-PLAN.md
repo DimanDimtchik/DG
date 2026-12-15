@@ -84,7 +84,7 @@ Stand: **2026-12-15**
 | **Lock** | `storage/.installed` gesetzt · `/install.php` danach **403** |
 | **Locals** | nur unter `instances/99999.ganz-soft.de/config/` (`database.local.php`, `app.local.php`, `users.php`, `license.php`) · **0** `*.local.php` in `shared/config/` |
 | **Login** | `https://99999.ganz-soft.de/login` → **HTTP 200** (Anmeldeformular) |
-| **Hinweis** | Erster `performInstallation`-Lauf brach mit PDO-Unbuffered-Fehler ab; Retry nach Teil-Migrationen erfolgreich. Kein Feature-Umbau in SI5. |
+| **Hinweis** | Erster `performInstallation`-Lauf: PDO HY000/2014 durch Migration 109 (`SELECT 1` via `exec`); Retry ok. Fix in PR `DG/si5-pdo-unbuffered-fix-fe4b` (`MigrationRunner::executeFile` + Migration 109). |
 
 ---
 
