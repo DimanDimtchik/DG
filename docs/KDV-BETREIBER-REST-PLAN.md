@@ -40,7 +40,8 @@ Stand: **2026-12-15**
 | SI1 | [x] 2026-12-15 public-install Stub + Provision-Kopie |
 | SI2 | [x] 2026-12-15 Installer-Writes nur Instanz-Hülle |
 | SI3 | [x] 2026-12-15 Systemcheck Instanz-Pfade + Offline-Selftest |
-| SI4–SI5 | [ ] |
+| SI4 | [x] 2026-12-15 Docs: Hülle + `/install.php` (kein Full-Tree-Soll) |
+| SI5 | [ ] |
 | KB1–KB14 | [ ] |
 
 ### SI1 Notiz (2026-12-15)
@@ -64,6 +65,13 @@ Stand: **2026-12-15**
 - Wizard-`systemChecks()`: „config/ beschreibbar“ / „storage/ beschreibbar“ nur über `dg_instance_path('config')` / `DG_STORAGE` (+ Fallback `DG_INSTANCE_ROOT`) — nicht `DG_ROOT/config`
 - Offline-Selftest `bin/shared-install-si3-selftest.php`: Stub-Vorlage, Systemcheck-Quelltext, Locals-Writes ≠ shared/config, Laufzeit-Probe Instanz vs. Shared
 - Guard: `php bin/shared-install-si3-selftest.php`
+
+### SI4 Notiz (2026-12-15)
+
+- Docs: `shared-core/README.md` (GEX-Vorlagen) — Abschnitt „Neue Instanz = Hülle + `/install.php`“
+- Verweis Kopf `docs/KDV-TODO.md` (GEX-Soll vs. All-Inkl-Legacy)
+- Kurzabsatz + Checkliste SC5a in `docs/SHARED-CORE-REST-PLAN.md` (Stubs inkl. `install.php`, kein Full-Tree als Soll)
+- Kein PHP
 
 ---
 

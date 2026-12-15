@@ -1,14 +1,26 @@
 # Shared Core — Deploy-Vorlagen (GEX45)
 
-Spec: [`docs/SHARED-CORE-REST-PLAN.md`](../../docs/SHARED-CORE-REST-PLAN.md).
+Spec: [`docs/SHARED-CORE-REST-PLAN.md`](../../docs/SHARED-CORE-REST-PLAN.md) · Installer-Serie: [`docs/KDV-BETREIBER-REST-PLAN.md`](../../docs/KDV-BETREIBER-REST-PLAN.md) (**SI***).
 
 | Datei | Zweck |
 |-------|--------|
 | `public-index.php.example` | Nach `…/instances/<fqdn>/public/index.php` kopieren |
-| `public-install.php.example` | Nach `…/instances/<fqdn>/public/install.php` kopieren (URL `/install.php`, SI1) |
+| `public-install.php.example` | Nach `…/instances/<fqdn>/public/install.php` kopieren (URL `/install.php`) |
 | `nginx-instance.conf.example` | vHost-Vorlage pro FQDN (DS6 / SC5a) — Platzhalter `__FQDN__` … |
 
+## Neue Instanz = Hülle + `/install.php` (Soll)
+
+Auf GEX45 ist **kein** Full-Tree-Copy mehr der Sollweg. Eine neue Kundeninstanz besteht aus:
+
+1. **Hülle** unter `/var/www/dg-crm/instances/<fqdn>/` (`public/`, `config/`, `logs/`, Symlink `storage/` → NVMe) — angelegt per `bash bin/gex-provision-kunde-instance.sh --fqdn <fqdn>` (Checkliste SC5a).
+2. **Stubs** in `public/`: `index.php` + `install.php` (aus den `.example`-Vorlagen hier). Kein App-Code in der Hülle.
+3. **Browser-Install:** `https://<fqdn>/install.php` startet den Shared-Installer (`shared/install.php` → `bin/install.php`). Locals (`database.local.php`, `app.local.php`, …) und Lock `storage/.installed` landen **nur** in der Instanz-Hülle — nie in `shared/config/`.
+4. Danach `/login` auf derselben Domain.
+
+**Nicht Soll:** CRM-Baum per SCP/rsync in den Kunden-Webspace kopieren (All-Inkl-Übergang bleibt als Legacy bestehen, ist aber nicht der GEX-Default). Details: SC5a in [`SHARED-CORE-REST-PLAN.md`](../../docs/SHARED-CORE-REST-PLAN.md) · Live-Smoke **SI5**.
+
 Guard: `php bin/shared-core-layout-selftest.php`  
+Installer-Guards: `php bin/shared-install-si2-selftest.php` · `php bin/shared-install-si3-selftest.php`  
 Optional Live: `DG_SHARED_ROOT=… DG_INSTANCE_ROOT=… php bin/shared-core-layout-selftest.php`  
 Auto-Subdomain Apply (Dry-Run Default): `bash bin/gex-provision-kunde-instance.sh --fqdn {id}.ganz-soft.de` · Selftest `php bin/kunde-subdomain-ds6-selftest.php`
 
