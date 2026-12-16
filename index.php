@@ -11933,6 +11933,24 @@ switch ($path) {
                 $editId = ($action === 'edit' && !empty($_GET['id'])) ? (int) $_GET['id'] : null;
                 $licenseAction = trim((string) ($_POST['kdv_license_action'] ?? ''));
                 $loginAttemptsAction = trim((string) ($_POST['kdv_login_attempts_action'] ?? ''));
+                $provisionAction = trim((string) ($_POST['kdv_provision_action'] ?? ''));
+
+                if ($editId && $provisionAction === 'mark_installed') {
+                    try {
+                        if (!RoleResolver::canEdit($user)) {
+                            throw new RuntimeException('Keine Berechtigung.');
+                        }
+                        $mark = KdvProvisionGateService::markCrmInstalled($editId);
+                        if (empty($mark['ok'])) {
+                            throw new RuntimeException((string) ($mark['message'] ?? 'Status konnte nicht gesetzt werden.'));
+                        }
+                        Flash::set('success', (string) ($mark['message'] ?? 'Status → CRM installiert.'));
+                    } catch (Throwable $e) {
+                        Flash::set('error', $e->getMessage());
+                    }
+                    header('Location: /app?page=kdv-kunden&action=edit&id=' . $editId, true, 302);
+                    exit;
+                }
 
                 if ($editId && $licenseAction !== '') {
                     try {
@@ -12104,9 +12122,12 @@ switch ($path) {
                 }
                 $prov = KdvProvisionGateService::run($provisionId, [
                     'mode' => ((string) ($customer['firm_relation'] ?? '') === 'nachfolger') ? 'auto' : 'manual',
+                    'engine' => strtolower(trim((string) ($_POST['engine'] ?? 'gex'))) === 'kas' ? 'kas' : 'gex',
                     'kas_login' => trim((string) ($_POST['kas_login'] ?? '')),
                     'kas_pass' => (string) ($_POST['kas_pass'] ?? ''),
                     'confirm_dns' => !empty($_POST['confirm_dns']),
+                    'gex_apply' => !empty($_POST['gex_apply']),
+                    'gex_tls' => !empty($_POST['gex_tls']),
                 ]);
                 if ($prov['result'] !== null) {
                     $result = $prov['result'];

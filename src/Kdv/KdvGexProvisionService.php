@@ -30,6 +30,7 @@ final class KdvGexProvisionService
      *   nginx_available?: string,
      *   nginx_enabled?: string,
      *   customer_id?: int,
+     *   allow_custom_fqdn?: bool,
      *   apply?: bool,
      *   tls?: bool
      * } $opts
@@ -54,24 +55,16 @@ final class KdvGexProvisionService
     {
         $fqdn = self::normalizeFqdn($fqdn);
         $customerId = (int) ($opts['customer_id'] ?? 0);
+        $allowCustom = !empty($opts['allow_custom_fqdn']);
         $empty = self::emptyResult($fqdn);
 
         if ($fqdn === '') {
             return $empty + ['ok' => false, 'error' => 'FQDN fehlt.'];
         }
 
-        if ($customerId > 0) {
-            if (!KdvKundeSubdomain::isManagedAutoHost($fqdn, $customerId)) {
-                return $empty + [
-                    'ok' => false,
-                    'error' => 'FQDN passt nicht zur Auto-Subdomain der Kundennummer.',
-                ];
-            }
-        } elseif (!KdvKundeSubdomain::isManagedAutoHost($fqdn)) {
-            return $empty + [
-                'ok' => false,
-                'error' => 'Nur Auto-Subdomains {id}.{base} — kein Ops-/Kunden-FQDN.',
-            ];
+        $hostError = self::validateFqdnForPlan($fqdn, $customerId, $allowCustom);
+        if ($hostError !== null) {
+            return $empty + ['ok' => false, 'error' => $hostError];
         }
 
         $crmRoot = self::normalizePath((string) ($opts['crm_root'] ?? self::DEFAULT_CRM_ROOT));
@@ -446,6 +439,69 @@ final class KdvGexProvisionService
         if (!mkdir($path, 0775, true) && !is_dir($path)) {
             throw new RuntimeException('Verzeichnis nicht anlegbar: ' . $path);
         }
+    }
+
+    /**
+     * Auto-Host (DS6) immer; optional eigener Kunden-FQDN (kein Ops-/Apex/Reserved).
+     */
+    private static function validateFqdnForPlan(string $fqdn, int $customerId, bool $allowCustom): ?string
+    {
+        if ($customerId > 0 && KdvKundeSubdomain::isManagedAutoHost($fqdn, $customerId)) {
+            return null;
+        }
+        if ($customerId < 1 && KdvKundeSubdomain::isManagedAutoHost($fqdn)) {
+            return null;
+        }
+        if ($customerId > 0 && KdvKundeSubdomain::isManagedAutoHost($fqdn) && !KdvKundeSubdomain::isManagedAutoHost($fqdn, $customerId)) {
+            return 'FQDN passt nicht zur Auto-Subdomain der Kundennummer.';
+        }
+        if (!$allowCustom) {
+            if ($customerId > 0) {
+                return 'FQDN passt nicht zur Auto-Subdomain der Kundennummer.';
+            }
+
+            return 'Nur Auto-Subdomains {id}.{base} — kein Ops-/Kunden-FQDN.';
+        }
+
+        if (!self::isValidCustomerFqdn($fqdn)) {
+            return 'FQDN ungültig.';
+        }
+        if (self::isBlockedOpsOrApexHost($fqdn)) {
+            return 'Ops-/Apex-Host darf nicht als Kundeninstanz provisioniert werden.';
+        }
+
+        return null;
+    }
+
+    public static function isValidCustomerFqdn(string $fqdn): bool
+    {
+        $fqdn = self::normalizeFqdn($fqdn);
+        if ($fqdn === '' || !str_contains($fqdn, '.') || strlen($fqdn) > 253) {
+            return false;
+        }
+
+        return (bool) preg_match(
+            '/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/i',
+            $fqdn
+        );
+    }
+
+    /** Reservierte Labels unter base_domain sowie Apex. */
+    public static function isBlockedOpsOrApexHost(string $fqdn): bool
+    {
+        $fqdn = self::normalizeFqdn($fqdn);
+        $base = KdvKundeSubdomain::baseDomain();
+        if ($base !== '' && $fqdn === $base) {
+            return true;
+        }
+        if ($base !== '' && str_ends_with($fqdn, '.' . $base)) {
+            $label = substr($fqdn, 0, -(strlen($base) + 1));
+            if ($label !== '' && !str_contains($label, '.') && KdvKundeSubdomain::isReservedLabel($label)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static function normalizeFqdn(string $fqdn): string

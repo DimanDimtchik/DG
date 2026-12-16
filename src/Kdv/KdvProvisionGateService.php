@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 /**
  * Multi-Firma MF7b: Provision-Gates (Spec MF7a) vor KdvDeployService::provision.
+ * Default-Engine: GEX Shared-Core-Hülle (DS6 / KB13) — All-Inkl-Full-Tree nur Legacy.
  */
 final class KdvProvisionGateService
 {
@@ -11,10 +12,14 @@ final class KdvProvisionGateService
     private const LOCK_TTL = 1800; // 30 Min.
     private const RESULT_MAX = 80;
 
+    public const ENGINE_GEX = 'gex';
+    public const ENGINE_KAS = 'kas';
+
     /**
      * @param array<string, mixed> $customer KDV-Zeile
      * @param array{
      *   mode?: 'auto'|'manual',
+     *   engine?: 'gex'|'kas',
      *   kas_login?: string,
      *   kas_pass?: string,
      *   confirm_dns?: bool
@@ -22,6 +27,7 @@ final class KdvProvisionGateService
      * @return array{
      *   ok: bool,
      *   auto_subdomain: bool,
+     *   engine: 'gex'|'kas',
      *   effective_domain: string,
      *   failures: list<array{code: string, message: string}>,
      *   warnings: list<array{code: string, message: string}>
@@ -54,6 +60,9 @@ final class KdvProvisionGateService
                 $domain = $resolved['domain'];
             }
         }
+
+        // KB13: Default GEX; Auto-Host immer GEX; KAS nur explizit (Legacy Full-Tree)
+        $engine = self::resolveEngine($opts, $autoSubdomain);
 
         // G1 — nur Auto-Modus (Nachfolger-Hook)
         if ($mode === 'auto') {
@@ -151,8 +160,8 @@ final class KdvProvisionGateService
             }
         }
 
-        // G7 — Auto-Subdomain: GEX-Pfad (DS6), kein KAS
-        if (!$autoSubdomain) {
+        // G7 — nur Legacy-KAS (Full-Tree); GEX braucht keine KAS-Zugangsdaten
+        if ($engine === self::ENGINE_KAS) {
             $kasLogin = trim((string) ($opts['kas_login'] ?? ''));
             $kasPass = (string) ($opts['kas_pass'] ?? '');
             if ($kasLogin === '') {
@@ -161,26 +170,26 @@ final class KdvProvisionGateService
             if ($kasLogin === '' || $kasPass === '') {
                 $failures[] = [
                     'code' => 'G7',
-                    'message' => 'KAS-Zugangsdaten erforderlich (Login + Passwort).',
+                    'message' => 'KAS-Zugangsdaten erforderlich (Login + Passwort) für Legacy-All-Inkl.',
                 ];
             }
         }
 
-        // G9
-        if ($id > 0 && self::isLocked($id)) {
+        // G9 — Lock nur bei Live-KAS (GEX-Plan/Dry-Run braucht keinen Lock)
+        if ($engine === self::ENGINE_KAS && $id > 0 && self::isLocked($id)) {
             $failures[] = [
                 'code' => 'G9',
                 'message' => 'Provision läuft bereits oder Lock aktiv (max. 30 Min.).',
             ];
         }
 
-        // D1 Soft — Auto-Subdomain: kein DNS-live in DS4
+        // D1 Soft — Auto-Subdomain: kein DNS-live in DS4; GEX-Plan ohne Apply ebenfalls weich
         if (!$autoSubdomain && $domain !== '' && self::domainHasDns($domain)) {
             $warnings[] = [
                 'code' => 'D1',
                 'message' => 'Domain hat bereits DNS-Records (fremde Nutzung möglich).',
             ];
-            if (empty($opts['confirm_dns'])) {
+            if ($engine === self::ENGINE_KAS && empty($opts['confirm_dns'])) {
                 $failures[] = [
                     'code' => 'D1',
                     'message' => 'DNS-Warnung bestätigen (confirm_dns), bevor provisioniert wird.',
@@ -191,10 +200,25 @@ final class KdvProvisionGateService
         return [
             'ok' => $failures === [],
             'auto_subdomain' => $autoSubdomain,
+            'engine' => $engine,
             'effective_domain' => $domain,
             'failures' => $failures,
             'warnings' => $warnings,
         ];
+    }
+
+    /**
+     * @param array{engine?: string, ...} $opts
+     * @return 'gex'|'kas'
+     */
+    public static function resolveEngine(array $opts, bool $autoSubdomain): string
+    {
+        if ($autoSubdomain) {
+            return self::ENGINE_GEX;
+        }
+        $raw = strtolower(trim((string) ($opts['engine'] ?? self::ENGINE_GEX)));
+
+        return $raw === self::ENGINE_KAS ? self::ENGINE_KAS : self::ENGINE_GEX;
     }
 
     /**
@@ -233,10 +257,12 @@ final class KdvProvisionGateService
     }
 
     /**
-     * Führt Gates + Lock + Provision aus (KAS oder GEX-Auto-Subdomain).
+     * Führt Gates + Provision aus. Default: GEX Shared-Core (Dry-Run/Plan).
+     * Legacy All-Inkl-Full-Tree nur mit engine=kas.
      *
      * @param array{
      *   mode?: 'auto'|'manual',
+     *   engine?: 'gex'|'kas',
      *   kas_login?: string,
      *   kas_pass?: string,
      *   confirm_dns?: bool,
@@ -258,6 +284,9 @@ final class KdvProvisionGateService
                 'ok' => false,
                 'gate' => [
                     'ok' => false,
+                    'engine' => self::ENGINE_GEX,
+                    'auto_subdomain' => false,
+                    'effective_domain' => '',
                     'failures' => [['code' => 'G0', 'message' => 'KDV-Kunde nicht gefunden.']],
                     'warnings' => [],
                 ],
@@ -286,9 +315,27 @@ final class KdvProvisionGateService
             ];
         }
 
-        // DS6: Auto-Subdomain — Domain zuweisen + GEX-Plan (Hülle/vHost/Cert); kein KAS
-        if (!empty($gate['auto_subdomain'])) {
-            try {
+        $engine = (string) ($gate['engine'] ?? self::ENGINE_GEX);
+        if ($engine === self::ENGINE_GEX) {
+            return self::runGex($customerId, $customer, $gate, $opts);
+        }
+
+        return self::runKasLegacy($customerId, $customer, $gate, $opts);
+    }
+
+    /**
+     * GEX Shared-Core-Hülle (DS6): Domain zuweisen falls Auto-Host, Plan/Apply, Install-URL, Status dns_pending.
+     *
+     * @param array<string, mixed> $customer
+     * @param array<string, mixed> $gate
+     * @param array<string, mixed> $opts
+     * @return array{ok: bool, gate: array<string, mixed>, result: array<string, mixed>|null, message: string}
+     */
+    private static function runGex(int $customerId, array $customer, array $gate, array $opts): array
+    {
+        $autoSubdomain = !empty($gate['auto_subdomain']);
+        try {
+            if ($autoSubdomain) {
                 $currentDomain = FirmSwitcherService::normalizeHost((string) ($customer['domain'] ?? ''));
                 if (
                     $currentDomain === ''
@@ -304,92 +351,133 @@ final class KdvProvisionGateService
                 }
                 $domain = (string) $assigned['domain'];
                 $loginUrl = (string) ($assigned['login_url'] ?? ('https://' . $domain . '/login'));
-
-                $gexApply = !empty($opts['gex_apply']);
-                $gexTls = !empty($opts['gex_tls']);
-                $gexPlan = KdvGexProvisionService::buildPlan($domain, [
-                    'customer_id' => $customerId,
-                    'apply' => $gexApply,
-                    'tls' => $gexTls,
-                ]);
-                if (empty($gexPlan['ok'])) {
-                    throw new RuntimeException((string) ($gexPlan['error'] ?? 'GEX-Plan fehlgeschlagen.'));
+            } else {
+                $domain = (string) ($gate['effective_domain'] ?? '');
+                $domain = FirmSwitcherService::normalizeHost($domain);
+                if ($domain === '') {
+                    throw new RuntimeException('Domain fehlt für GEX-Provision.');
                 }
+                $loginUrl = 'https://' . $domain . '/login';
+            }
 
-                $installUrl = (string) ($gexPlan['install_url'] ?? ('https://' . $domain . '/install.php'));
-                $steps = [
-                    [
-                        'step' => 'CRM-Adresse zuweisen',
-                        'ok' => true,
-                        'detail' => $domain . ' · ' . $loginUrl,
-                    ],
-                ];
-                foreach ($gexPlan['steps'] ?? [] as $step) {
-                    if (!is_array($step)) {
-                        continue;
-                    }
-                    $steps[] = [
-                        'step' => (string) ($step['step'] ?? 'GEX'),
-                        'ok' => !empty($step['ok']),
-                        'detail' => (string) ($step['detail'] ?? ''),
-                    ];
-                }
-                if (empty($gexPlan['applied'])) {
-                    $steps[] = [
-                        'step' => 'GEX Apply',
-                        'ok' => true,
-                        'detail' => 'Plan only — Live: bash bin/gex-provision-kunde-instance.sh --fqdn '
-                            . $domain . ' --apply (TLS mit Freigabe)',
-                    ];
-                }
+            $gexApply = !empty($opts['gex_apply']);
+            $gexTls = !empty($opts['gex_tls']);
+            $gexPlan = KdvGexProvisionService::buildPlan($domain, [
+                'customer_id' => $customerId,
+                'allow_custom_fqdn' => !$autoSubdomain,
+                'apply' => $gexApply,
+                'tls' => $gexTls,
+            ]);
+            if (empty($gexPlan['ok'])) {
+                throw new RuntimeException((string) ($gexPlan['error'] ?? 'GEX-Plan fehlgeschlagen.'));
+            }
 
-                $message = !empty($gexPlan['applied'])
-                    ? 'CRM-Adresse zugewiesen und GEX-Hülle angelegt.'
-                    : 'CRM-Adresse zugewiesen. GEX-Hülle/vHost geplant (kein Live-Apply).';
-                $result = [
-                    'success' => true,
-                    'auto_subdomain' => true,
-                    'gex_plan' => true,
-                    'gex_applied' => !empty($gexPlan['applied']),
-                    'domain' => $domain,
-                    'login_url' => $loginUrl,
-                    'install_url' => $installUrl,
-                    'steps' => $steps,
-                    'message' => $message,
-                ];
-                self::remember($customerId, [
+            $installUrl = (string) ($gexPlan['install_url'] ?? ('https://' . $domain . '/install.php'));
+            $steps = [];
+            if ($autoSubdomain) {
+                $steps[] = [
+                    'step' => 'CRM-Adresse zuweisen',
                     'ok' => true,
-                    'message' => $message,
-                    'install_url' => $installUrl,
-                    'steps' => $result['steps'],
-                    'gate_failures' => [],
-                ]);
-
-                return [
-                    'ok' => true,
-                    'gate' => $gate,
-                    'result' => $result,
-                    'message' => $message,
-                ];
-            } catch (Throwable $e) {
-                $message = 'Auto-Host fehlgeschlagen: ' . $e->getMessage();
-                self::remember($customerId, [
-                    'ok' => false,
-                    'message' => $message,
-                    'install_url' => null,
-                    'steps' => [],
-                    'gate_failures' => [['code' => 'G4', 'message' => $e->getMessage()]],
-                ]);
-
-                return [
-                    'ok' => false,
-                    'gate' => $gate,
-                    'result' => null,
-                    'message' => $message,
+                    'detail' => $domain . ' · ' . $loginUrl,
                 ];
             }
-        }
+            $steps[] = [
+                'step' => 'Bereitstellungsweg',
+                'ok' => true,
+                'detail' => 'GEX Shared-Core-Hülle (kein All-Inkl-Full-Tree)',
+            ];
+            foreach ($gexPlan['steps'] ?? [] as $step) {
+                if (!is_array($step)) {
+                    continue;
+                }
+                $steps[] = [
+                    'step' => (string) ($step['step'] ?? 'GEX'),
+                    'ok' => !empty($step['ok']),
+                    'detail' => (string) ($step['detail'] ?? ''),
+                ];
+            }
+            if (empty($gexPlan['applied'])) {
+                $applyHint = $autoSubdomain
+                    ? 'bash bin/gex-provision-kunde-instance.sh --fqdn ' . $domain . ' --apply (TLS mit Freigabe)'
+                    : 'Hülle auf GEX anlegen (Ops) — Install-URL danach erreichbar';
+                $steps[] = [
+                    'step' => 'GEX Apply',
+                    'ok' => true,
+                    'detail' => 'Dry-Run / Plan — Live: ' . $applyHint,
+                ];
+            }
+            $steps[] = [
+                'step' => 'Install-URL',
+                'ok' => true,
+                'detail' => $installUrl,
+            ];
 
+            self::advanceStatusAfterGex($customerId, $gexPlan);
+            $steps[] = [
+                'step' => 'Status aktualisieren',
+                'ok' => true,
+                'detail' => 'Status → DNS ausstehend (nächster Schritt: Wizard → CRM installiert)',
+            ];
+
+            $message = !empty($gexPlan['applied'])
+                ? 'GEX-Hülle angelegt. Install-URL bereit — nach Wizard Status „CRM installiert“ setzen.'
+                : 'GEX-Hülle/vHost geplant (Dry-Run). Install-URL bereit — Live-Apply nur mit Freigabe.';
+            $result = [
+                'success' => true,
+                'auto_subdomain' => $autoSubdomain,
+                'engine' => self::ENGINE_GEX,
+                'gex_plan' => true,
+                'gex_applied' => !empty($gexPlan['applied']),
+                'domain' => $domain,
+                'login_url' => $loginUrl,
+                'install_url' => $installUrl,
+                'steps' => $steps,
+                'message' => $message,
+            ];
+            self::remember($customerId, [
+                'ok' => true,
+                'message' => $message,
+                'install_url' => $installUrl,
+                'steps' => $result['steps'],
+                'gate_failures' => [],
+            ]);
+
+            return [
+                'ok' => true,
+                'gate' => $gate,
+                'result' => $result,
+                'message' => $message,
+            ];
+        } catch (Throwable $e) {
+            $message = ($autoSubdomain ? 'GEX-Auto-Host fehlgeschlagen: ' : 'GEX-Provision fehlgeschlagen: ')
+                . $e->getMessage();
+            self::remember($customerId, [
+                'ok' => false,
+                'message' => $message,
+                'install_url' => null,
+                'steps' => [],
+                'gate_failures' => [['code' => 'G4', 'message' => $e->getMessage()]],
+            ]);
+
+            return [
+                'ok' => false,
+                'gate' => $gate,
+                'result' => null,
+                'message' => $message,
+            ];
+        }
+    }
+
+    /**
+     * Legacy All-Inkl Full-Tree (nur explizit engine=kas).
+     *
+     * @param array<string, mixed> $customer
+     * @param array<string, mixed> $gate
+     * @param array<string, mixed> $opts
+     * @return array{ok: bool, gate: array<string, mixed>, result: array<string, mixed>|null, message: string}
+     */
+    private static function runKasLegacy(int $customerId, array $customer, array $gate, array $opts): array
+    {
         $kasLogin = trim((string) ($opts['kas_login'] ?? ''));
         if ($kasLogin === '') {
             $kasLogin = trim((string) ($customer['kas_login'] ?? ''));
@@ -411,6 +499,7 @@ final class KdvProvisionGateService
                 'gate' => [
                     'ok' => false,
                     'auto_subdomain' => false,
+                    'engine' => self::ENGINE_KAS,
                     'effective_domain' => (string) ($gate['effective_domain'] ?? ''),
                     'failures' => [['code' => 'G9', 'message' => 'Lock konnte nicht gesetzt werden.']],
                     'warnings' => $gate['warnings'],
@@ -431,17 +520,17 @@ final class KdvProvisionGateService
                 'contact_name' => (string) ($customer['contact_name'] ?? ''),
             ]);
             $ok = !empty($result['success']);
-            // Bei Teilfehler Domain ok → dns_pending belassen/setzen (MF7a)
             if (!$ok) {
                 self::markDnsPendingIfDomainStepOk($customerId, $result['steps'] ?? []);
             }
             $message = $ok
-                ? 'Provision erfolgreich.'
-                : 'Provision mit Fehlern — siehe Schritte (kein stilles Löschen).';
+                ? 'Legacy-All-Inkl-Provision erfolgreich.'
+                : 'Legacy-Provision mit Fehlern — siehe Schritte (kein stilles Löschen).';
             $installUrl = isset($result['install_url']) ? (string) $result['install_url'] : null;
             if ($installUrl === null || $installUrl === '') {
                 $installUrl = self::suggestInstallUrl($customer);
             }
+            $result['engine'] = self::ENGINE_KAS;
             self::remember($customerId, [
                 'ok' => $ok,
                 'message' => $message,
@@ -458,6 +547,86 @@ final class KdvProvisionGateService
             ];
         } finally {
             self::releaseLock($customerId);
+        }
+    }
+
+    /**
+     * Nach Wizard / Ops: Status auf „CRM installiert“ setzen (nachvollziehbarer Ablauf).
+     *
+     * @return array{ok: bool, message: string, status?: string}
+     */
+    public static function markCrmInstalled(int $customerId): array
+    {
+        if ($customerId < 1) {
+            return ['ok' => false, 'message' => 'Ungültige Kundennummer.'];
+        }
+        $customer = KdvCustomerRepository::findById($customerId);
+        if ($customer === null) {
+            return ['ok' => false, 'message' => 'KDV-Kunde nicht gefunden.'];
+        }
+        $status = (string) ($customer['status'] ?? '');
+        if ($status === 'installiert' || $status === 'aktiv') {
+            return [
+                'ok' => true,
+                'message' => 'Status ist bereits „CRM installiert“ bzw. aktiv.',
+                'status' => $status,
+            ];
+        }
+        if (!in_array($status, ['neu', 'dns_pending'], true)) {
+            return [
+                'ok' => false,
+                'message' => 'Status kann so nicht auf CRM installiert gesetzt werden (aktuell: ' . $status . ').',
+            ];
+        }
+        try {
+            KdvCustomerRepository::save(array_merge($customer, ['status' => 'installiert']), $customerId);
+        } catch (Throwable $e) {
+            return ['ok' => false, 'message' => $e->getMessage()];
+        }
+        $installUrl = self::suggestInstallUrl($customer);
+        $last = self::lastResult($customerId);
+        self::remember($customerId, [
+            'ok' => true,
+            'message' => 'Status → CRM installiert.',
+            'install_url' => $last['install_url'] ?? $installUrl,
+            'steps' => array_merge(
+                is_array($last['steps'] ?? null) ? $last['steps'] : [],
+                [['step' => 'Status aktualisieren', 'ok' => true, 'detail' => 'Status → CRM installiert']]
+            ),
+            'gate_failures' => [],
+        ]);
+
+        return [
+            'ok' => true,
+            'message' => 'Status → CRM installiert.',
+            'status' => 'installiert',
+        ];
+    }
+
+    /**
+     * Nach GEX-Plan/Apply: Status dns_pending + optional DB-Hinweis.
+     *
+     * @param array<string, mixed> $gexPlan
+     */
+    private static function advanceStatusAfterGex(int $customerId, array $gexPlan): void
+    {
+        $existing = KdvCustomerRepository::findById($customerId);
+        if ($existing === null) {
+            return;
+        }
+        $status = (string) ($existing['status'] ?? 'neu');
+        if (!in_array($status, ['neu', 'dns_pending'], true)) {
+            return;
+        }
+        $patch = ['status' => 'dns_pending'];
+        $dbHint = trim((string) ($gexPlan['db_name_hint'] ?? ''));
+        if ($dbHint !== '' && trim((string) ($existing['db_name'] ?? '')) === '') {
+            $patch['db_name'] = $dbHint;
+        }
+        try {
+            KdvCustomerRepository::save(array_merge($existing, $patch), $customerId);
+        } catch (Throwable) {
+            // best effort
         }
     }
 
