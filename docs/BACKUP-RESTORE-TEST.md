@@ -1,7 +1,8 @@
 # Backup/Restore-Test — Notiz (PA3b)
 
 > Stand: **2026-11-08** · Mini-ID **PA3b** · Bezug: [`VOR-HETZNER-CHECK.md`](VOR-HETZNER-CHECK.md) §4 · UI: Einstellungen → Backup  
-> Getestet auf **Dev** `ganz-om.de` (Account `w0217246`). Kein Cutover, keine Produktiv-DB überschrieben.
+> Getestet auf **Dev** `ganz-om.de` (Account `w0217246`). Kein Cutover, keine Produktiv-DB überschrieben.  
+> **GEX-Restore-Protokoll (verbindlich):** [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) Abschnitt **CB4** (UI/Staging · restic-Stichprobe · Zertifikate). Live-Probe = CB7 + Freigabe.
 
 ---
 
@@ -61,3 +62,4 @@ Tageslauf: `BackupService::runIfDue()` · manuell: Einstellungen → Backup · R
 | [`DEPLOY-PIPELINE-PREP.md`](DEPLOY-PIPELINE-PREP.md) | Deploy ohne Cutover |
 | [`VOR-HETZNER-CHECK.md`](VOR-HETZNER-CHECK.md) | Vor-Umzug-Reihenfolge |
 | [`PHASE-A-REST-PLAN.md`](PHASE-A-REST-PLAN.md) | PA3b |
+| [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) **CB4** | GEX Restore-Protokoll (A/B/C) |

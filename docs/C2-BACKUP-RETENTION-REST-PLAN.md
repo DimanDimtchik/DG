@@ -40,7 +40,7 @@ Stand: **2026-12-16**
 | CB1 | [x] 2026-12-16 Ist-Inventar Schichten (Docs) |
 | CB2 | [x] 2026-12-16 Verbindliches Backup-Konzept Hetzner (Docs, verdichtet) |
 | CB3 | [x] 2026-12-16 Ops-Spec Storage Box + restic (Docs; Live = Freigabe) |
-| CB4 | [ ] Restore-Protokoll GEX (Docs) |
+| CB4 | [x] 2026-12-16 Restore-Protokoll GEX (Docs) |
 | CB5 | [ ] Retention-/Löschkonzepte-Übersicht (Docs) |
 | CB6 | [ ] Lückenliste Ist vs Soll (Docs; ggf. Folge-IDs nur benennen) |
 | CB7 | [ ] Live-Ops erster Lauf + Restore-Stichprobe (🔴 Freigabe) |
@@ -256,7 +256,7 @@ Instanz-UI (BackupService)
   → storage/backups/ (max. 14)   ← parallel, kein Ersatz
 ```
 
-**Nächste Docs:** CB4 = Restore-Protokoll · CB5 = Retention-Matrix · Live Box/restic = **CB7 + Freigabe**.
+**Nächste Docs:** CB4 = Restore-Protokoll ✅ · CB5 = Retention-Matrix · Live Box/restic = **CB7 + Freigabe**.
 
 ---
 
@@ -376,7 +376,157 @@ Kurzübernahme für den Freigabe-Lauf (Details oben):
 
 ### Kurzfazit CB3
 
-Ops-Pfad ist spezifiziert (Box → Env/Passphrase → Includes → Timer → Monitoring → Rollback). **Umsetzung auf GEX = CB7 mit Freigabe.** Nächste Docs: **CB4** Restore-Protokoll, dann CB5 Retention-Matrix.
+Ops-Pfad ist spezifiziert (Box → Env/Passphrase → Includes → Timer → Monitoring → Rollback). **Umsetzung auf GEX = CB7 mit Freigabe.** Restore-Protokoll = **CB4** ✅; nächste Docs: CB5 Retention-Matrix.
+
+---
+
+## CB4 — Restore-Protokoll GEX
+
+> Stand **2026-12-16**. Verbindliches Wiederherstellungs-Protokoll für GEX45 Shared Core.  
+> Ergänzt PA3b ([`BACKUP-RESTORE-TEST.md`](BACKUP-RESTORE-TEST.md), historisch All-Inkl-Dev) um **GEX-Pfade** und Schicht B (restic).  
+> **Kein Live-Restore in dieser Mini-ID.** Produktiv-DB nie überschreiben ohne ausdrückliche Freigabe. Live-Stichprobe = **CB7 + Freigabe**.
+
+### Harte Regeln
+
+| # | Regel |
+|---|--------|
+| R1 | **Eine Instanz = eine DB + ein `crm-storage/<fqdn>/`** — nie Mandanten in einem Dump/Restore vermischen. |
+| R2 | Produktiv-DB / Live-`crm-storage` **nur** mit Freigabe + Wartungsfenster + vorherigem Ist-Dump/Snapshot. |
+| R3 | Default-Übung = **Staging-Ziel**: leere Test-DB und/oder `/tmp/…` bzw. `/mnt/data/backup-staging/restore-probe/` — nicht Live. |
+| R4 | Shared-Code kommt aus **Deploy/Git**, nicht aus Backup (weder UI noch restic-Pflicht). |
+| R5 | Keine Secrets/Passphrasen/PIN in Git, Chat oder Log-Ausschnitten. |
+| R6 | Schicht A (UI-`BackupService`) und Schicht B (restic→Box) getrennt wählen — Quelle klar notieren. |
+
+### Vor dem Restore (immer)
+
+1. Ziel-`<fqdn>` und Schicht (A / B / Zert) schriftlich festhalten.  
+2. Snapshot-ID bzw. Backup-Ordnername notieren.  
+3. Bei Live-Absicht: Freigabe + Wartungsfenster; CRM-Schreiben stoppen (Wartungsmodus / Traffic).  
+4. Ist-Zustand sichern: aktueller Dump der Ziel-DB und/oder `restic snapshots` / UI-Backup-Liste.  
+5. Nach Probe: Staging-Ziel wieder löschen; Ergebnis + Uhrzeit in Betriebsnotiz.
+
+---
+
+### (A) Instanz aus UI- / Staging-Backup
+
+> Schicht A = `BackupService` → `storage/backups/<YYYY-MM-DD_HHMMSS>/`  
+> Host-Pfad GEX: `/var/www/dg-crm/instances/<fqdn>/storage/backups/…` (Symlink → `/mnt/data/crm-storage/<fqdn>/backups/…`).  
+> Alternativ Server-Staging: `/mnt/data/backup-staging/<YYYY-MM-DD>/<fqdn>/` (Dump + Locals-Nebenkopie laut CB3).
+
+#### A1 — Inhalt prüfen (ohne Live-Schreiben)
+
+| Check | Soll |
+|-------|------|
+| Ordner gewählt | genau **eine** Instanz / ein Timestamp |
+| Dump | `database.sql` vorhanden, Größe > 0 |
+| Dump-Header | erste Zeilen: MariaDB/`mysqldump`-Kommentar; kein Fremd-Dump (z. B. WordPress) |
+| Dateien | `files/config/*.local.php` · `files/storage/` (ohne verschachteltes `backups/`/`cache/` als Pflicht) |
+| Selftests optional | `php bin/backup-instance-data-selftest.php` · `php bin/backup-ui-render-selftest.php` (Offline/Dev) |
+
+#### A2 — Dateien-Restore (Staging oder Freigabe-Live)
+
+1. Zielverzeichnis festlegen: Staging unter `/tmp/dg-restore-<fqdn>/` **oder** (nur Freigabe) Instanzpfade.  
+2. `files/config/` → Ziel `…/instances/<fqdn>/config/` (gezielt `*.local.php`; nicht blind ganze Config-Welt).  
+3. `files/storage/` → Ziel `/mnt/data/crm-storage/<fqdn>/` (Symlink der Instanz bleibt; **nicht** `backups/`/`cache/` aus dem Archiv über Live-Backups drüberbügeln).  
+4. Rechte: Owner wie Ist (`deploy`/`www-data` laut Disk-Layout).  
+5. Stichprobe: eine Beleg-PDF / bekannte Datei unter `vouchers` o. ä. lesbar.
+
+#### A3 — DB-Restore (nur Test-DB oder Freigabe)
+
+1. **Default:** leere/Test-DB anlegen (Name ≠ Produktiv); Import: `mariadb … < database.sql` (bzw. `mysql`).  
+2. Header-Stichprobe vor Import: `head`/`Select-Object -First` auf Dump — Engine/Charset-Hinweis ok.  
+3. Nach Import: Tabellenanzahl grob prüfen; Login gegen Test-Host nur wenn so verdrahtet.  
+4. **Live-Overwrite:** nur mit Freigabe; vorher Ist-Dump; Wartungsfenster; danach Login + ein Beleg + `database.local.php` zeigt erwartete DB.  
+5. Historischer Dev-Nachweis Dateien+Dump-Inhalt: PA3b in [`BACKUP-RESTORE-TEST.md`](BACKUP-RESTORE-TEST.md) — Live-DB damals ❌.
+
+#### A4 — Kurz-Checkliste nach A
+
+| # | Check |
+|---|--------|
+| 1 | Quelle (UI-Ordner oder Staging-Pfad) + Timestamp notiert |
+| 2 | Dateien-Stichprobe OK oder Staging belassen |
+| 3 | DB nur Test **oder** Freigabe-Live mit Rollback-Dump |
+| 4 | Kein Mandanten-Mix |
+| 5 | Betriebsnotiz mit Datum/Uhrzeit |
+
+---
+
+### (B) Restore aus restic (Datei + Dump-Header-Stichprobe)
+
+> Schicht B laut CB3. **Voraussetzung:** Repo existiert (Live erst CB7). Wenn restic **noch nicht** init: Abschnitt B nur als Soll-Protokoll; Übung dann mit CB7.  
+> Env/Passphrase nur Server (`/etc/dg-crm/restic.env` o. ä.) — nie in Git/Chat.
+
+#### B1 — Snapshot wählen
+
+```text
+# Skizze (auf GEX, mit geladener Env) — keine Secrets hier
+restic snapshots
+restic snapshots --tag fqdn=<fqdn>
+# Snapshot-ID notieren
+```
+
+#### B2 — Dump-Header-Stichprobe (ohne Produktiv-Import)
+
+1. Restore **nur** der Dump-Datei in Staging, z. B.:  
+   `restic restore <snapshot-id> --target /mnt/data/backup-staging/restore-probe/ --include …/database.sql`  
+   (Include an CB3-Staging-Pfad anpassen: `/mnt/data/backup-staging/<datum>/<fqdn>/database.sql`).  
+2. Header lesen (erste ~20 Zeilen): MariaDB-Dump-Kennung, Datum, keine Fremd-DB.  
+3. Optional: Dateigröße / `CREATE TABLE`-Zählung wie PA3b.  
+4. **Kein** Import in Produktiv-DB in der Stichprobe.
+
+#### B3 — Datei-Stichprobe (Beleg / Storage)
+
+1. Eine bekannte relative Datei aus `crm-storage/<fqdn>/` wählen (z. B. ein Beleg-PDF).  
+2. `restic restore <snapshot-id> --target …/restore-probe/ --include …/crm-storage/<fqdn>/…`  
+3. Datei vorhanden, lesbar, plausibel (Größe/Endung).  
+4. Staging-Probe danach löschen oder klar kennzeichnen.
+
+#### B4 — Voll-Restore Instanz (nur Freigabe)
+
+Reihenfolge bei Disaster: (1) Shared aus Deploy falls nötig · (2) Locals aus Snapshot · (3) `crm-storage/<fqdn>/` · (4) DB in **vorbereitete** DB (Name aus Locals) · (5) Symlink/Rechte · (6) Smoke Login + Beleg.  
+Tags laut CB3 (`layer=db|storage|locals|certs`, `fqdn=…`) gezielt nutzen — nicht „alles blind“.
+
+#### B5 — Wenn restic fehlt
+
+| Zustand | Vorgehen |
+|---------|----------|
+| Box/restic nicht live | Schicht A (UI/Staging) nutzen; B-Protokoll bereithalten für CB7 |
+| Snapshot korrupt / Passphrase weg | Repo unbrauchbar → Neu-init nur Freigabe; Restore aus Schicht A falls vorhanden |
+| Falsche Instanz im Include | abbrechen; richtige `fqdn`-Tags; nie Querschnitt-Restore |
+
+---
+
+### (C) Zertifikatspfad (ELSTER / Org)
+
+| Punkt | Soll |
+|-------|------|
+| Ablage Ist | `DG_STORAGE/elster/` → auf GEX `/mnt/data/crm-storage/<fqdn>/elster/` · Datei typ. `software-certificate.pfx` (`ElsterCertificateStorage`) |
+| Meta/PIN | Zert-Passwort verschlüsselt in Settings/DB — **nicht** Klartext in Backup-Logs; PIN nie in Chat |
+| Locals | `config/elster.local.php` (falls vorhanden) mit Locals-Restore (A2/B), getrennt vom `.pfx` |
+| Backup-Schicht | CB3: eigener Include / Tag `layer=certs` |
+| Restore-Stichprobe | Datei `.pfx` (oder Verzeichnis) nach Staging restoren; **Existenz + Größe** prüfen — Zertifikat nicht in Git legen, nicht unverschlüsselt mailen |
+| Nach Live-Restore | Einstellungen → ELSTER: Meta/Ablauf prüfen; ERiC-Readiness erst wenn C1/Freigabe — hier nur Datei-Pfad |
+| Fehlt Zert im Snapshot | aus Secret-Store/Offline-Kopie laut Betriebsprozess; nie aus Shared-Code |
+
+**Payroll-ELSTER-Ablage** (`storage/payroll/elster/`) ist fachlich getrennt — bei Bedarf eigener Include; gleiches Vorsichtsprinzip (kein Klartext).
+
+---
+
+### Stichproben-Matrix (für CB7 / Betrieb)
+
+| Probe | Quelle | Ziel | Erfolgskriterium | Live-DB? |
+|-------|--------|------|------------------|----------|
+| Dump-Header | UI `database.sql` oder restic | Staging-Datei | Header MariaDB-Dump; Größe > 0 | nein |
+| Eine Storage-Datei | UI `files/storage/…` oder restic `crm-storage/<fqdn>/` | Staging | Datei lesbar | nein |
+| Zert-Datei | restic `…/elster/` oder UI-Storage | Staging | `.pfx` (o. ä.) vorhanden | nein |
+| DB-Import | Dump | **Test-DB** | Import Exit 0; grobe Tabellen-OK | nur Test |
+| Voll-Instanz | A oder B | Produktiv | Freigabe + Wartung + Smoke | **nur Freigabe** |
+
+---
+
+### Kurzfazit CB4
+
+Restore ist spezifiziert für **(A)** UI/Staging-Instanz, **(B)** restic Datei+Dump-Header, **(C)** ELSTER-Zert-Pfad — inkl. Staging-Default und Produktiv-Verbot ohne Freigabe. **Live-Probe = CB7.** Nächste Docs: **CB5** Retention-Matrix.
 
 ---
 
@@ -412,7 +562,7 @@ Ops-Pfad ist spezifiziert (Box → Env/Passphrase → Includes → Timer → Mon
 | [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) | Parent C2 |
 | [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) | SC6a Backup-Matrix |
 | [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) | Off-site-Skizze · Verweis Ops-Spec CB3 |
-| [`BACKUP-RESTORE-TEST.md`](BACKUP-RESTORE-TEST.md) | UI-/Dev-Restore-Notiz |
+| [`BACKUP-RESTORE-TEST.md`](BACKUP-RESTORE-TEST.md) | UI-/Dev-Restore-Notiz (PA3b) · GEX-Protokoll = **CB4** |
 | [`CRON-AUTOSTART.md`](CRON-AUTOSTART.md) | Tages-Backup + Purge-Trigger |
 | [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) | Staging-Pfade / Platten |
 | [`VOR-HETZNER-CHECK.md`](VOR-HETZNER-CHECK.md) | Aufbewahrung / Retention-Haken |

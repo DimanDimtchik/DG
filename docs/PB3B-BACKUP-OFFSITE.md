@@ -92,3 +92,4 @@ Bestellung + Zugangsdaten + erster `restic init` = **eigene Freigabe** (Ops), ni
 | [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) SC6a | Backup-Matrix Shared vs Instanz vs Storage |
 | [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) **CB2** | Verbindliches Backup-Konzept Hetzner (Verdichtung) |
 | [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) **CB3** | Ops-Spec Storage Box + restic (init/Includes/Timer/Monitoring) |
+| [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) **CB4** | Restore-Protokoll GEX (UI/Staging · restic-Stichprobe · Zertifikate) |
