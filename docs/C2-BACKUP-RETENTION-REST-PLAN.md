@@ -38,7 +38,7 @@ Stand: **2026-12-16**
 |----|--------|
 | CB0 | [x] 2026-12-16 Plan angelegt + Verweise TODOS / IQ-STROM |
 | CB1 | [x] 2026-12-16 Ist-Inventar Schichten (Docs) |
-| CB2 | [ ] Verbindliches Backup-Konzept Hetzner (Docs, verdichtet) |
+| CB2 | [x] 2026-12-16 Verbindliches Backup-Konzept Hetzner (Docs, verdichtet) |
 | CB3 | [ ] Ops-Spec Storage Box + restic (Docs; Live = Freigabe) |
 | CB4 | [ ] Restore-Protokoll GEX (Docs) |
 | CB5 | [ ] Retention-/Löschkonzepte-Übersicht (Docs) |
@@ -176,18 +176,87 @@ Kein PHP. Kein neues Live-Ops. PR ohne Merge.
 
 ---
 
-## CB2 Platzhalter — Konzept (füllt CB2)
+## CB2 — Backup-Konzept Hetzner (verbindlich)
 
-> Wird in CB2 aus SC6a + PB3b verdichtet. Bis dahin gilt SC6a als verbindliche Matrix.
+> Stand **2026-12-16**. Verdichtung aus SC6a ([`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md)) + PB3b ([`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md)) + CB1-Inventar.  
+> **Geltungsbereich:** GEX45 Shared Core (`/var/www/dg-crm/`). Live-Ops (Box/restic/Timer) erst **CB3 Spec → CB7 Freigabe** — dieses Kapitel ist Soll-Konzept, kein Install-Lauf.
 
-| Schicht | Quelle | Sicherung |
-|---------|--------|-----------|
-| Shared-Code | `/var/www/dg-crm/shared/` | Deploy/Git (selten optional restic) |
-| Locals | `instances/<fqdn>/config/*.local.php` | täglich → staging + off-site |
-| DB | MariaDB je Instanz | täglich Dump → staging + off-site |
-| Belege | `/mnt/data/crm-storage/<fqdn>/` | täglich inkrementell off-site |
-| ELSTER-Zert. | geschützter Instanzpfad | bei Änderung + regelmäßig, verschlüsselt |
-| UI-Backup | `BackupService` / max. 14 Ordner | Instanz-Hilfe, ersetzt Off-site **nicht** |
+### Zwei Schichten (nicht vermischen)
+
+| Schicht | Zweck | Ort | Ersetzt die andere? |
+|---------|-------|-----|---------------------|
+| **A — Instanz-Hilfe** | Schneller Dump + Dateien für Admin | `BackupService` → `storage/backups/` (max. **14** Ordner) | **Nein** |
+| **B — Server / Off-site** | Maschinenausfall, Platte, Standort | Staging NVMe → **restic → Hetzner Storage Box** | **Nein** |
+
+### Was / Wo / Rhythmus
+
+| Was | Quelle (Wo) | Rhythmus | Staging NVMe | Off-site (restic→Box) |
+|-----|-------------|----------|--------------|------------------------|
+| **Shared-Code** | `/var/www/dg-crm/shared/` | selten / bei Bedarf | nein | optional; meist **Deploy/Git** reicht |
+| **Instanz-Stub** | `…/instances/<fqdn>/public/` | selten | nein | mit Locals ok; Stub aus Deploy neu legbar |
+| **Locals / Secrets** | `…/instances/<fqdn>/config/*.local.php` (+ `users.php` / `license.php` falls vorhanden) | **täglich** (mit DB) | ja (Nebenkopie zum Dump) | **ja**, verschlüsselt |
+| **DB pro Instanz** | MariaDB eine DB je `<fqdn>` | **täglich** | ja → `/mnt/data/backup-staging/<datum>/` | **ja** (Dump-Dateien) |
+| **Belege / Medien** | `/mnt/data/crm-storage/<fqdn>/` (Symlink `instances/…/storage`) | **täglich**, inkrementell | **nein** (Quelle schon NVMe B) | **ja**, direkt restic |
+| **Instanz-Logs** | `…/instances/<fqdn>/logs/` | optional / selten | nein Pflicht | optional |
+| **ELSTER-/Org-Zertifikate** | geschützter Instanzpfad | bei Änderung **und** regelmäßig | getrennt / eigener Include | **ja**, eigener Pfad/Include — **nie** unverschlüsselt in Git |
+| **UI-Tagesbackup** | `BackupService` (Request-Trigger / Einstellungen) | erster CRM-Zugriff/Tag | n/a (schreibt in Instanz-`storage/backups/`) | ersetzt Schicht B **nicht** |
+
+### Staging (lokal, kurzlebig)
+
+- Pfad: **`/mnt/data/backup-staging/`** (NVMe B).
+- Inhalt: vor allem **DB-Dumps** (+ Locals-Nebenkopie); **kein** monatelanges Archiv auf den 2×512‑GB-NVMe.
+- Retention Staging: **1–3 Tage**, dann weg — Archiv = Off-site.
+- Bei **NVMe B > 85 %:** ältere Belegjahre auf Box archivieren (siehe [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md)), nicht „mehr Backup auf dieselbe Platte“.
+
+### Off-site
+
+| Punkt | Soll |
+|-------|------|
+| Ziel | **Hetzner Storage Box** (SFTP/REST); Robot Backup nur Zusatz; **SX65** später / Wachstum |
+| Werkzeug | **restic** (verschlüsselt, inkrementell) von GEX → Box |
+| Retention (Vorschlag) | täglich · **14** täglich · **8** wöchentlich · **6** monatlich (Justierung später in CB5/Ops) |
+| Secrets | Passphrase / Box-Zugang nur Server + Secret-Store — **nie** Git/Chat |
+| Live | Bestellung, `restic init`, Timer = **CB7 + ausdrückliche Freigabe** |
+
+### Zertifikate
+
+- ELSTER-/Organisationszertifikate: **eigener Include** bzw. klar getrennter Pfad in restic.
+- Nie Klartext in Git, nie in Shared-Code-Baum committen.
+- Restore-Pfad und Stichprobe: **CB4** (Protokoll) / **CB7** (Live-Probe).
+
+### Regeln (kurz)
+
+1. **Eine DB + ein Storage-Ordner pro Instanz** — Restore nie Mandanten in einem Dump vermischen.
+2. **Shared nicht N× sichern** — Fokus = Daten (DB + `crm-storage` + Locals + Zertifikate).
+3. Schicht A und B bleiben getrennt; UI-Backup ist Hilfe, kein Off-site-Ersatz.
+4. Keine Plan-Codes in Endnutzer-UI.
+
+### Nicht-Ziele (verbindlich)
+
+| Nicht | Warum |
+|-------|--------|
+| Ollama-/Comfy-Modelle als Pflicht-Backup | groß, neu ladbar |
+| Shared-Code als tägliches restic-Pflichtziel | Deploy/Git |
+| Storage-Box-Bestellung / restic-init in CB2 | Live erst CB7 + Freigabe |
+| SX65-HDD als Erst-Off-site | bewusst später |
+| KDV „Backup/Löschen nach Vertragsende“ | eigene Lücke (`KDV-TODO.md`); nur CB5-Zeile, nicht still bauen |
+| Neues CRM-Backup-Modul | C2 = Konzept + Retention-Übersicht (E1) |
+
+### Datenfluss (Soll)
+
+```text
+MariaDB (je Instanz)
+  → Dump → /mnt/data/backup-staging/<datum>/
+  → restic → Storage Box
+
+/mnt/data/crm-storage/<fqdn>/  +  Locals  +  Zert-Include
+  → restic → Storage Box   (Belege ohne Extra-Staging)
+
+Instanz-UI (BackupService)
+  → storage/backups/ (max. 14)   ← parallel, kein Ersatz
+```
+
+**Nächste Docs:** CB3 = Ops-Spec (Checkliste/Includes/Timer) · CB4 = Restore-Protokoll · CB5 = Retention-Matrix.
 
 ---
 
