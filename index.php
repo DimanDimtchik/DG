@@ -989,6 +989,10 @@ switch ($path) {
         SupportAccessApi::handleHubGrant();
         exit;
 
+    case '/api/kdv/instance-critical-errors':
+        KdvInstanceCriticalErrorsApi::handle();
+        exit;
+
     case '/api/kdv/account/login':
     case '/api/kdv/account/me':
     case '/api/kdv/account/logout':
@@ -12001,6 +12005,12 @@ switch ($path) {
                 if ($crmContactId > 0 && KdvCustomerRepository::contactIdColumnReady()) {
                     $kdvCrmContact = ContactRepository::findById($crmContactId);
                 }
+                $kdvReachabilityResult = null;
+                $kdvCriticalErrorsResult = null;
+                if ($action === 'edit' && is_array($customer) && !empty($customer['id'])) {
+                    $kdvReachabilityResult = KdvInstanceReachabilityClient::checkForCustomer($customer);
+                    $kdvCriticalErrorsResult = KdvInstanceCriticalErrorsClient::fetchForCustomer($customer);
+                }
                 $contentTemplate = 'modules/kdv-kunde-form';
                 $title = $action === 'edit' ? 'Kundenakte' : 'Neuer SaaS-Kunde';
                 $currentPage = 'kdv-kunden';
@@ -14207,6 +14217,8 @@ switch ($path) {
         $customers = $customers ?? [];
         $kdvOrgOptions = $kdvOrgOptions ?? [];
         $kdvFirmOptions = $kdvFirmOptions ?? [];
+        $kdvReachabilityResult = $kdvReachabilityResult ?? null;
+        $kdvCriticalErrorsResult = $kdvCriticalErrorsResult ?? null;
         $predecessor = $predecessor ?? null;
         $umfirmForm = $umfirmForm ?? [];
         $umfirmChecklist = $umfirmChecklist ?? [];
@@ -14626,6 +14638,8 @@ switch ($path) {
             'customers',
             'kdvOrgOptions',
             'kdvFirmOptions',
+            'kdvReachabilityResult',
+            'kdvCriticalErrorsResult',
             'predecessor',
             'umfirmForm',
             'umfirmChecklist',

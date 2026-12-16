@@ -313,6 +313,30 @@ $pageLead = $isEdit
   ?>
   <div class="dg-panel dg-mt-5 dg-kdv-provision-status" id="kdv-akte-instanz">
     <h2>Instanz</h2>
+    <?php
+      /** @var array{ok?: bool, reachable?: bool, label?: string, login_url?: string, status?: int, error?: string|null}|null $kdvReachabilityResult */
+      $reach = is_array($kdvReachabilityResult ?? null) ? $kdvReachabilityResult : null;
+      $reachLabel = is_array($reach) ? trim((string) ($reach['label'] ?? '')) : '';
+      $reachOk = is_array($reach) && !empty($reach['reachable']);
+      $reachError = is_array($reach) ? trim((string) ($reach['error'] ?? '')) : '';
+      $reachBadgeClass = $reachOk ? 'dg-badge dg-badge--ok' : 'dg-badge dg-badge--error';
+      if ($reachLabel === '') {
+          $reachLabel = 'Nicht erreichbar';
+      }
+
+      /** @var array{ok?: bool, errors?: list<array{at?: string, message?: string}>, error?: string|null}|null $kdvCriticalErrorsResult */
+      $crit = is_array($kdvCriticalErrorsResult ?? null) ? $kdvCriticalErrorsResult : null;
+      $critOk = is_array($crit) && !empty($crit['ok']);
+      $critList = $critOk && is_array($crit['errors'] ?? null) ? $crit['errors'] : [];
+      $critError = is_array($crit) ? trim((string) ($crit['error'] ?? '')) : '';
+    ?>
+    <p>
+      Erreichbarkeit:
+      <span class="<?= View::escape($reachBadgeClass) ?>"><?= View::escape($reachLabel) ?></span>
+      <?php if ($reachError !== '' && !$reachOk) : ?>
+        <span class="dg-muted"><?= View::escape($reachError) ?></span>
+      <?php endif; ?>
+    </p>
     <p>
       Status:
       <strong><?= View::escape($statusLabel) ?></strong>
@@ -320,6 +344,26 @@ $pageLead = $isEdit
         · DB <code><?= View::escape((string) $c['db_name']) ?></code>
       <?php endif; ?>
     </p>
+    <h3 class="dg-subsection-title">Kritische Fehlermeldungen</h3>
+    <?php if ($critError !== '' && !$critOk) : ?>
+      <p class="dg-muted"><?= View::escape($critError) ?></p>
+    <?php elseif ($critList === []) : ?>
+      <p class="dg-muted">Keine kritischen Fehlermeldungen.</p>
+    <?php else : ?>
+      <div class="dg-table-wrap">
+        <table class="dg-table">
+          <thead><tr><th>Zeit</th><th>Meldung</th></tr></thead>
+          <tbody>
+            <?php foreach ($critList as $errRow) : ?>
+              <tr>
+                <td><?= View::escape((string) ($errRow['at'] ?? '')) ?></td>
+                <td><?= View::escape((string) ($errRow['message'] ?? '')) ?></td>
+              </tr>
+            <?php endforeach; ?>
+          </tbody>
+        </table>
+      </div>
+    <?php endif; ?>
     <?php if ($provInstall !== null && in_array((string) ($c['status'] ?? ''), ['neu', 'dns_pending', 'installiert'], true)) : ?>
       <p>
         Install-URL:
