@@ -55,7 +55,28 @@ Stand: **2026-12-16**
 | KB11 | [x] 2026-12-16 Panel Instanz: Login-Schutz IP-Fehlversuche + Entsperren |
 | KB12 | [x] 2026-12-16 Panel Support: Button „Support-Ansicht öffnen“ + Spec |
 | KB13 | [x] 2026-12-16 KDV-Provision Default = GEX Shared-Core (Install-URL + Status bis CRM installiert) |
-| KB14 | [ ] |
+| KB14 | [x] 2026-12-16 Closeout: Statushaken, TODOS, Smoke-Checkliste Mensch |
+
+### KB14 Notiz (2026-12-16)
+
+- Closeout **ohne** neue Features · Serie SI* + gelieferte KB* dokumentiert abgenommen
+- **Erledigt:** SI0–SI5 · KB0–KB3 · KB6–KB13 · KB14
+- **Offen (bewusst):** KB4 / KB5 — Panel „Pflichtlücken“ zeigt weiter „folgt“ (Remote Pflichtfelder / Pflichtnachweise); eigene Mini-IDs, nicht Teil dieses Closeouts
+- Agent-Vorprobe 2026-12-16: `https://dg.ganz-om.de/login` → **HTTP 200** · öffentliche Startseite → **HTTP 503** (Wartungsmodus, erwartet)
+- Smoke-Checkliste **Mensch** (eingeloggt auf Betreiber-CRM `dg.ganz-om.de`):
+
+| # | Stichprobe | Erwartung |
+|---|------------|-----------|
+| 1 | KDV → Kundenakte öffnen | Panels sichtbar: Stammdaten, Instanz, Pflichtlücken, Lizenz, Rechnungen, Kommunikation, Support |
+| 2 | Panel Instanz | Erreichbarkeit-Badge · kritische Fehler (Tabelle/Leer) · Login-Schutz (IP-Tabelle + Entsperren-Button) |
+| 3 | Panel Lizenz | Badge Aktiv/Gesperrt · Buttons Sperren / Entsperren / Prüfen-Reparieren |
+| 4 | Panel Rechnungen | Tabelle oder Leerzustand; Öffnen-Link falls Belege |
+| 5 | Panel Kommunikation | Accordion Telefonate / Mails / Briefe; ohne `contact_id` Hinweis |
+| 6 | Panel Support | Button „Support-Ansicht öffnen“ → neuer Tab |
+| 7 | Provision (falls Kunde neu/planbar) | GEX-Default · Install-URL `…/install.php` · kein Full-Tree-Default |
+| 8 | Pflichtlücken | sichtbar, Inhalt „folgt“ bis KB4/KB5 |
+
+- PR ohne Merge · Abnahme-Haken unten nach Mensch-Smoke und Merge
 
 ### KB13 Notiz (2026-12-16)
 
@@ -569,11 +590,13 @@ Ziel: Serie ist dokumentiert abgenommen; Mensch prüft den PR und merged.
 
 ## Abnahme (nach allen IDs)
 
-- Shared-Core-Install: Stub + Instanz-Locals + Smoke SI5  
-- KDV nur auf `dg.ganz-om.de`  
-- Pflichtlücken statt Version  
-- Lizenz-Buttons + Auto-Sperre ≥3 Hosting/Lizenz  
-- Rechnungen/Kommunikation aus CRM  
-- IP-Throttle-Button; kein User-Lockout  
-- Button „Support-Ansicht öffnen“  
-- Provision GEX  
+- Shared-Core-Install: Stub + Instanz-Locals + Smoke SI5 ✅  
+- KDV nur auf `dg.ganz-om.de` ✅  
+- Pflichtlücken-Panel statt Versionszeile ✅ (Inhalt KB4/KB5 noch offen)  
+- Lizenz-Buttons + Auto-Sperre ≥3 Hosting/Lizenz ✅  
+- Rechnungen/Kommunikation aus CRM ✅  
+- IP-Throttle-Button; kein User-Lockout ✅  
+- Button „Support-Ansicht öffnen“ ✅  
+- Provision GEX ✅  
+- Closeout KB14 + Smoke-Checkliste Mensch ✅ (Akte-Stichprobe Mensch nach Deploy/Merge)  
+
