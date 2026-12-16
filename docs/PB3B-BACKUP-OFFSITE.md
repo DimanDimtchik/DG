@@ -1,7 +1,8 @@
 # PB3b — Backup / Off-site Ziel GEX45 (Skizze)
 
 > Stand: **2026-11-12** · Mini-ID **PB3b** · Plan: [`PHASE-B-REST-PLAN.md`](PHASE-B-REST-PLAN.md) · Platten: [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md)  
-> **Nur Skizze.** Keine Storage-Box-Bestellung, kein restic-Install in dieser ID. Cutover-Daten = **PB4**.
+> **Nur Skizze.** Keine Storage-Box-Bestellung, kein restic-Install in dieser ID. Cutover-Daten = **PB4**.  
+> **Umsetzung C2 (tokenarm):** [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) (**CB0–CB8**).
 
 ---
 
