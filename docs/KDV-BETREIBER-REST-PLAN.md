@@ -45,7 +45,7 @@ Stand: **2026-12-16**
 | KB1 | [x] 2026-12-15 Domänen: Betreiber inkl. KDV; keine `kdv.…`; Kern = `dg.ganz-soft.de` |
 | KB2 | [x] 2026-12-15 `contact_id` FK an `dg_kdv_customers` + Formular-Suche + Selftest |
 | KB3 | [x] 2026-12-15 Kundenakte mit Panels Stammdaten/Instanz/Pflichtlücken/Lizenz/Rechnungen/Kommunikation/Support |
-| KB4 | [ ] offen |
+| KB4 | [x] 2026-12-16 Panel Pflichtlücken: lesende Feld-Lücken der Kundeninstanz |
 | KB5 | [ ] offen |
 | KB6 | [x] 2026-12-16 Panel Instanz: Erreichbarkeit + kritische Fehler |
 | KB7 | [x] 2026-12-16 Panel Lizenz: Status + Sperren/Entsperren/Prüfen-Reparieren |
@@ -60,8 +60,8 @@ Stand: **2026-12-16**
 ### KB14 Notiz (2026-12-16)
 
 - Closeout **ohne** neue Features · Serie SI* + gelieferte KB* dokumentiert abgenommen
-- **Erledigt:** SI0–SI5 · KB0–KB3 · KB6–KB13 · KB14
-- **Offen (bewusst):** KB4 / KB5 — Panel „Pflichtlücken“ zeigt weiter „folgt“ (Remote Pflichtfelder / Pflichtnachweise); eigene Mini-IDs, nicht Teil dieses Closeouts
+- **Erledigt:** SI0–SI5 · KB0–KB3 · KB6–KB13 · KB14 · **KB4** nachgezogen (Restore auf `master`)
+- **Offen (bewusst):** KB5 — Pflichtnachweise/Dokumente im Lücken-Panel; eigene Mini-ID
 - Agent-Vorprobe 2026-12-16: `https://dg.ganz-om.de/login` → **HTTP 200** · öffentliche Startseite → **HTTP 503** (Wartungsmodus, erwartet)
 - Smoke-Checkliste **Mensch** (eingeloggt auf Betreiber-CRM `dg.ganz-om.de`):
 
@@ -74,7 +74,7 @@ Stand: **2026-12-16**
 | 5 | Panel Kommunikation | Accordion Telefonate / Mails / Briefe; ohne `contact_id` Hinweis |
 | 6 | Panel Support | Button „Support-Ansicht öffnen“ → neuer Tab |
 | 7 | Provision (falls Kunde neu/planbar) | GEX-Default · Install-URL `…/install.php` · kein Full-Tree-Default |
-| 8 | Pflichtlücken | sichtbar, Inhalt „folgt“ bis KB4/KB5 |
+| 8 | Pflichtlücken | Feld-Lücken-Liste (KB4) oder Hinweis bei unerreichbarer Instanz; Nachweise folgen mit KB5 |
 
 - PR ohne Merge · Abnahme-Haken unten nach Mensch-Smoke und Merge
 
@@ -154,6 +154,15 @@ Stand: **2026-12-16**
 - Betreiber: `KdvInstanceCriticalErrorsClient` → Panel `kdv-akte-instanz` Tabelle „Kritische Fehlermeldungen“
 - Selftest/Mock: `php bin/kdv-kb6-reachability-selftest.php`
 - **Keine** Versionsnummer · **Nicht** in KB6: Lizenz-Buttons (KB7), IP-Fehlversuche (KB11)
+
+### KB4 Notiz (2026-12-16)
+
+- Restore auf aktuellen `master` (geschlossener Draft PR #88; Commits wieder aufgenommen)
+- `KdvInstanceFieldGapService`: Snapshot/lokal → lesbare Zeilen (z. B. „Steuernummer fehlt“); Briefkopf-Pflicht + Kernfeld Steuernummer
+- Kundeninstanz: `GET /api/kdv/instance-field-gaps` (Bearer = Lizenzschlüssel) — **nur lesen**, kein Settings-Write
+- Betreiber: `KdvInstanceFieldGapsClient` → Panel `kdv-akte-pflichtluecken` (`dg-list`)
+- Selftest: `php bin/kdv-kb4-field-gaps-selftest.php` (Fixture „Steuernummer fehlt“)
+- **Nicht** in KB4: Pflichtnachweise (KB5), Erreichbarkeit (KB6), Versionsanzeige
 
 ### KB3 Notiz (2026-12-15)
 
@@ -592,7 +601,7 @@ Ziel: Serie ist dokumentiert abgenommen; Mensch prüft den PR und merged.
 
 - Shared-Core-Install: Stub + Instanz-Locals + Smoke SI5 ✅  
 - KDV nur auf `dg.ganz-om.de` ✅  
-- Pflichtlücken-Panel statt Versionszeile ✅ (Inhalt KB4/KB5 noch offen)  
+- Pflichtlücken-Panel statt Versionszeile ✅ · KB4 Feld-Lücken ✅ · KB5 Nachweise offen  
 - Lizenz-Buttons + Auto-Sperre ≥3 Hosting/Lizenz ✅  
 - Rechnungen/Kommunikation aus CRM ✅  
 - IP-Throttle-Button; kein User-Lockout ✅  

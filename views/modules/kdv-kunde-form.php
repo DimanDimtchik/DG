@@ -515,7 +515,36 @@ $pageLead = $isEdit
 
   <div class="dg-panel dg-mt-5" id="kdv-akte-pflichtluecken">
     <h2>Pflichtlücken</h2>
-    <p class="dg-muted">folgt</p>
+    <?php
+      /** @var array{ok?: bool, gaps?: list<array{key?: string, label?: string, message?: string}>, error?: string|null}|null $kdvFieldGapsResult */
+      $gapsResult = is_array($kdvFieldGapsResult ?? null) ? $kdvFieldGapsResult : null;
+      $gapsOk = is_array($gapsResult) && !empty($gapsResult['ok']);
+      $gapsList = $gapsOk && is_array($gapsResult['gaps'] ?? null) ? $gapsResult['gaps'] : [];
+      $gapsError = is_array($gapsResult) ? trim((string) ($gapsResult['error'] ?? '')) : '';
+    ?>
+    <?php if ($gapsResult === null) : ?>
+      <p class="dg-muted">Keine Prüfung gelaufen.</p>
+    <?php elseif (!$gapsOk) : ?>
+      <p class="dg-alert dg-alert--warning"><?= View::escape($gapsError !== '' ? $gapsError : 'Pflichtfelder der Kundeninstanz konnten nicht geladen werden.') ?></p>
+    <?php elseif ($gapsList === []) : ?>
+      <p class="dg-muted">Keine fehlenden Pflichtfelder.</p>
+    <?php else : ?>
+      <ul class="dg-list">
+        <?php foreach ($gapsList as $gapRow) : ?>
+          <?php
+            $gapMsg = trim((string) ($gapRow['message'] ?? ''));
+            if ($gapMsg === '') {
+                $gapLabel = trim((string) ($gapRow['label'] ?? ''));
+                $gapMsg = $gapLabel !== '' ? ($gapLabel . ' fehlt') : '';
+            }
+            if ($gapMsg === '') {
+                continue;
+            }
+          ?>
+          <li><?= View::escape($gapMsg) ?></li>
+        <?php endforeach; ?>
+      </ul>
+    <?php endif; ?>
   </div>
 
   <div class="dg-panel dg-mt-5" id="kdv-akte-lizenz">
