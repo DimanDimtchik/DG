@@ -48,7 +48,7 @@ Stand: **2026-12-16**
 | KB4 | [ ] offen (eigener PR) |
 | KB5 | [ ] offen (eigener PR) |
 | KB6 | [x] 2026-12-16 Panel Instanz: Erreichbarkeit + kritische Fehler |
-| KB7 | [ ] offen (eigener PR) |
+| KB7 | [x] 2026-12-16 Panel Lizenz: Status + Sperren/Entsperren/Prüfen-Reparieren |
 | KB8 | [x] 2026-12-16 Panel Rechnungen: Hosting-/Lizenz-Belege am CRM-Kontakt |
 | KB9–KB14 | [ ] |
 
@@ -59,6 +59,13 @@ Stand: **2026-12-16**
 - Kein Beleg-Flag „Hosting/Lizenz“ → Heuristik auf Nummer/Beschreibung/Notiz (Stichworte u. a. hosting, liz, lizenz, saas, abo, …)
 - Selftest: `php bin/kdv-kb8-hosting-invoices-selftest.php`
 - **Kein** neues Rechnungsmodul · **Kein** Buchen · **Keine** Auto-Sperre (KB9)
+
+### KB7 Notiz (2026-12-16)
+
+- Panel `kdv-akte-lizenz`: Badge Lizenzstatus **Aktiv** / **Gesperrt** + Sperrgrund
+- Aktionen: **Sperren**, **Entsperren**, **Lizenz prüfen/reparieren** (`KdvLicenseService::checkOrRepair` → Admin-Lookup + Status-Sync + öffentlicher `/check`)
+- Selftest: `php bin/kdv-kb7-license-panel-selftest.php`
+- **Keine** Rechnungs-Auto-Sperre (KB9) · **Keine** Secrets in Git
 
 ### KB6 Notiz (2026-12-16)
 
