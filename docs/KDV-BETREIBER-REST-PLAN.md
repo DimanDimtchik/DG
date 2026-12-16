@@ -48,7 +48,17 @@ Stand: **2026-12-16**
 | KB4 | [ ] offen (eigener PR) |
 | KB5 | [ ] offen (eigener PR) |
 | KB6 | [x] 2026-12-16 Panel Instanz: Erreichbarkeit + kritische Fehler |
-| KB7–KB14 | [ ] |
+| KB7 | [ ] offen (eigener PR) |
+| KB8 | [x] 2026-12-16 Panel Rechnungen: Hosting-/Lizenz-Belege am CRM-Kontakt |
+| KB9–KB14 | [ ] |
+
+### KB8 Notiz (2026-12-16)
+
+- Panel `kdv-akte-rechnungen`: Tabelle Datum / Nummer·Bezug / Betrag / Status (Offen · Teilweise bezahlt · Bezahlt) + Öffnen
+- Quelle: Betreiber-`dg_vouchers` am `contact_id` (Ausgangsrechnungen, kein Entwurf) — `KdvHostingInvoiceService`
+- Kein Beleg-Flag „Hosting/Lizenz“ → Heuristik auf Nummer/Beschreibung/Notiz (Stichworte u. a. hosting, liz, lizenz, saas, abo, …)
+- Selftest: `php bin/kdv-kb8-hosting-invoices-selftest.php`
+- **Kein** neues Rechnungsmodul · **Kein** Buchen · **Keine** Auto-Sperre (KB9)
 
 ### KB6 Notiz (2026-12-16)
 
