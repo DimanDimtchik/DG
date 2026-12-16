@@ -45,8 +45,8 @@ Stand: **2026-12-16**
 | KB1 | [x] 2026-12-15 Domänen: Betreiber inkl. KDV; keine `kdv.…`; Kern = `dg.ganz-soft.de` |
 | KB2 | [x] 2026-12-15 `contact_id` FK an `dg_kdv_customers` + Formular-Suche + Selftest |
 | KB3 | [x] 2026-12-15 Kundenakte mit Panels Stammdaten/Instanz/Pflichtlücken/Lizenz/Rechnungen/Kommunikation/Support |
-| KB4 | [ ] offen (eigener PR) |
-| KB5 | [ ] offen (eigener PR) |
+| KB4 | [ ] offen |
+| KB5 | [ ] offen |
 | KB6 | [x] 2026-12-16 Panel Instanz: Erreichbarkeit + kritische Fehler |
 | KB7 | [x] 2026-12-16 Panel Lizenz: Status + Sperren/Entsperren/Prüfen-Reparieren |
 | KB8 | [x] 2026-12-16 Panel Rechnungen: Hosting-/Lizenz-Belege am CRM-Kontakt |

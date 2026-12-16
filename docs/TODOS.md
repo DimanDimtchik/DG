@@ -4,7 +4,7 @@
 
 Stand: **2026-12-16** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)** (A→C FiBu/Hetzner · **D0 Lohn:** zuerst Lexware-Office-Niveau, dann SV-Automatik, dann Baulohn-Produkt · D1 Jahresblock). Lohn-Detailquelle: [`LOHNABRECHNUNG-ERWEITERUNG.md`](LOHNABRECHNUNG-ERWEITERUNG.md).
 
-**Nächste Session:** **KDV** [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) (**KB9+**; **KB8 ✅** Rechnungen · **KB7 ✅** Lizenz-Panel · **KB6 ✅** Erreichbarkeit · **KB1–KB3 ✅** · KB4/KB5 offene PRs · **SI0–SI5 ✅** Live-Smoke `99999.ganz-soft.de`) · parallel Phase **C ERiC/IQ** · optional License **L10** · LDAP Gerätetest Mensch LT9b–d. **Beleg-Massenimport Staging BM0–BM14 ✅** [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) (Dev-Smoke Mensch offen). LDAP **LT0–LT10 ✅** · DS0–DS8 ✅ · Shared-Core/PB ✅.
+**Nächste Session:** **KDV** [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) (**KB9+**; **KB8 ✅** Rechnungen · **KB7 ✅** Lizenz-Panel · **KB6 ✅** Erreichbarkeit · **KB1–KB3 ✅** · **SI0–SI5 ✅** Live-Smoke `99999.ganz-soft.de`) · parallel Phase **C ERiC/IQ** · optional License **L10** · LDAP Gerätetest Mensch LT9b–d. **Beleg-Massenimport Staging BM0–BM14 ✅** [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) (Dev-Smoke Mensch offen). LDAP **LT0–LT10 ✅** · DS0–DS8 ✅ · Shared-Core/PB ✅.
 
 **Ops-Merkposten (GEX45):** Ollama **SKB1 ✅** + CRM-Proxy **SKC1 ✅** (`llm.ganz-soft.de`) · SearXNG-Proxy **KW1c ✅** (`search.ganz-soft.de`) · OpenHands SearXNG-MCP **KW7 ✅** (`127.0.0.1:8811`). OpenHands **SKP0 ✅** · **SKP1a–e ✅** (`/superkihel` → `https://agent.ganz-soft.de/`, MCP ohne Basic Auth). Details: [`SUPERKICHEL-SKP-PLAN.md`](SUPERKICHEL-SKP-PLAN.md) · [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md).
 
