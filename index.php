@@ -993,6 +993,11 @@ switch ($path) {
         KdvInstanceCriticalErrorsApi::handle();
         exit;
 
+    case '/api/kdv/instance-login-attempts':
+    case '/api/kdv/instance-login-attempts/clear':
+        KdvInstanceLoginAttemptsApi::handle($path);
+        exit;
+
     case '/api/kdv/account/login':
     case '/api/kdv/account/me':
     case '/api/kdv/account/logout':
@@ -11927,6 +11932,7 @@ switch ($path) {
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && Csrf::verify($_POST['_csrf'] ?? null)) {
                 $editId = ($action === 'edit' && !empty($_GET['id'])) ? (int) $_GET['id'] : null;
                 $licenseAction = trim((string) ($_POST['kdv_license_action'] ?? ''));
+                $loginAttemptsAction = trim((string) ($_POST['kdv_login_attempts_action'] ?? ''));
 
                 if ($editId && $licenseAction !== '') {
                     try {
@@ -11973,6 +11979,28 @@ switch ($path) {
                     } catch (Throwable $e) {
                         $formError = $e->getMessage();
                     }
+                } elseif ($editId && $loginAttemptsAction === 'clear') {
+                    try {
+                        $customerForClear = KdvCustomerRepository::findById($editId);
+                        if ($customerForClear === null) {
+                            throw new RuntimeException('SaaS-Kunde nicht gefunden.');
+                        }
+                        $clearRes = KdvInstanceLoginAttemptsClient::clearForCustomer($customerForClear);
+                        if (empty($clearRes['ok'])) {
+                            throw new RuntimeException($clearRes['error'] ?? 'Fehlversuche konnten nicht gelöscht werden.');
+                        }
+                        $deleted = (int) ($clearRes['deleted'] ?? 0);
+                        Flash::set(
+                            'success',
+                            $deleted > 0
+                                ? ('Fehlversuche gelöscht / IP entsperrt (' . $deleted . ').')
+                                : 'Keine Fehlversuche zum Löschen gefunden.'
+                        );
+                        header('Location: /app?page=kdv-kunden&action=edit&id=' . $editId, true, 302);
+                        exit;
+                    } catch (Throwable $e) {
+                        $formError = $e->getMessage();
+                    }
                 } else {
                     try {
                         KdvCustomerRepository::save($_POST, $editId);
@@ -12013,6 +12041,7 @@ switch ($path) {
                 }
                 $kdvReachabilityResult = null;
                 $kdvCriticalErrorsResult = null;
+                $kdvLoginAttemptsResult = null;
                 $kdvHostingInvoices = [];
                 $kdvCommunication = [
                     'contact_id' => 0,
@@ -12027,6 +12056,7 @@ switch ($path) {
                 if ($action === 'edit' && is_array($customer) && !empty($customer['id'])) {
                     $kdvReachabilityResult = KdvInstanceReachabilityClient::checkForCustomer($customer);
                     $kdvCriticalErrorsResult = KdvInstanceCriticalErrorsClient::fetchForCustomer($customer);
+                    $kdvLoginAttemptsResult = KdvInstanceLoginAttemptsClient::fetchForCustomer($customer);
                     $kdvHostingInvoices = KdvHostingInvoiceService::listForCustomer($customer);
                     $kdvCommunication = KdvContactCommunicationService::buildForCustomer($customer, $user);
                     $kdvSupportView = KdvSupportViewService::buildForCustomer($customer);
@@ -14239,6 +14269,7 @@ switch ($path) {
         $kdvFirmOptions = $kdvFirmOptions ?? [];
         $kdvReachabilityResult = $kdvReachabilityResult ?? null;
         $kdvCriticalErrorsResult = $kdvCriticalErrorsResult ?? null;
+        $kdvLoginAttemptsResult = $kdvLoginAttemptsResult ?? null;
         $kdvHostingInvoices = $kdvHostingInvoices ?? [];
         $kdvCrmContact = $kdvCrmContact ?? null;
         $kdvCommunication = $kdvCommunication ?? [
@@ -14673,6 +14704,7 @@ switch ($path) {
             'kdvCrmContact',
             'kdvReachabilityResult',
             'kdvCriticalErrorsResult',
+            'kdvLoginAttemptsResult',
             'kdvHostingInvoices',
             'kdvCommunication',
             'kdvSupportView',

@@ -52,7 +52,7 @@ Stand: **2026-12-16**
 | KB8 | [x] 2026-12-16 Panel Rechnungen: Hosting-/Lizenz-Belege am CRM-Kontakt |
 | KB9 | [x] 2026-12-16 Auto-Sperre ≥3 unbezahlte Hosting-/Lizenz-Rechnungen |
 | KB10 | [x] 2026-12-16 Panel Kommunikation: Telefonate / Mails / Briefe am contact_id |
-| KB11 | [ ] offen |
+| KB11 | [x] 2026-12-16 Panel Instanz: Login-Schutz IP-Fehlversuche + Entsperren |
 | KB12 | [x] 2026-12-16 Panel Support: Button „Support-Ansicht öffnen“ + Spec |
 | KB13–KB14 | [ ] |
 
@@ -73,6 +73,14 @@ Stand: **2026-12-16**
 5. URL-Quellen: KDV-Einstellung `support_view_url`, optional Override in Kunden-`notes` (JSON), sonst App-Pfad `/app?page=support-zuschauen`.
 6. Keine Secrets/API-Keys in Git; keine Tenant-Firmendaten hardcodiert.
 7. Öffnen immer in neuem Tab; Betreiber bleibt in der Kundenakte.
+
+### KB11 Notiz (2026-12-16)
+
+- Panel `kdv-akte-instanz` Unterabschnitt **Login-Schutz**: Tabelle IP / 15 Min. / 24 Std. / Status / Zuletzt
+- Kundeninstanz: `GET /api/kdv/instance-login-attempts` · `POST …/clear` (Bearer = Lizenzschlüssel) → `LoginThrottle::listIpSummaries` / `clearFailures`
+- Betreiber: `KdvInstanceLoginAttemptsClient` · Button **„Fehlversuche löschen / IP entsperren“** mit `confirm()`
+- Selftest: `php bin/kdv-kb11-login-attempts-selftest.php`
+- **Keine** User-Konto-Sperre nach N Fehl-Logins · **Nicht** in KB11: Support-Button (KB12)
 
 ### KB10 Notiz (2026-12-16)
 

@@ -364,6 +364,71 @@ $pageLead = $isEdit
         </table>
       </div>
     <?php endif; ?>
+
+    <?php
+      /** @var array{ok?: bool, attempts?: list<array<string, mixed>>, error?: string|null}|null $kdvLoginAttemptsResult */
+      $loginAtt = is_array($kdvLoginAttemptsResult ?? null) ? $kdvLoginAttemptsResult : null;
+      $loginAttOk = is_array($loginAtt) && !empty($loginAtt['ok']);
+      $loginAttList = $loginAttOk && is_array($loginAtt['attempts'] ?? null) ? $loginAtt['attempts'] : [];
+      $loginAttError = is_array($loginAtt) ? trim((string) ($loginAtt['error'] ?? '')) : '';
+    ?>
+    <h3 class="dg-subsection-title">Login-Schutz</h3>
+    <p class="dg-field-hint">IP-Fehlversuche der Kundeninstanz (Sperre nur nach IP, nicht nach Benutzerkonto).</p>
+    <?php if ($loginAttError !== '' && !$loginAttOk) : ?>
+      <p class="dg-muted"><?= View::escape($loginAttError) ?></p>
+    <?php elseif ($loginAttList === []) : ?>
+      <p class="dg-muted">Keine IP-Fehlversuche.</p>
+    <?php else : ?>
+      <div class="dg-table-wrap">
+        <table class="dg-table">
+          <thead>
+            <tr>
+              <th>IP</th>
+              <th>15 Min.</th>
+              <th>24 Std.</th>
+              <th>Status</th>
+              <th>Zuletzt</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php foreach ($loginAttList as $attRow) : ?>
+              <tr>
+                <td><code><?= View::escape((string) ($attRow['ip'] ?? '')) ?></code></td>
+                <td><?= (int) ($attRow['failures_15m'] ?? 0) ?></td>
+                <td><?= (int) ($attRow['failures_24h'] ?? 0) ?></td>
+                <td>
+                  <?php
+                    $attBlocked = !empty($attRow['blocked']);
+                    $attBadge = $attBlocked ? 'dg-badge dg-badge--error' : 'dg-badge dg-badge--ok';
+                    $attLabel = trim((string) ($attRow['status_label'] ?? '')) ?: ($attBlocked ? 'Gesperrt' : 'OK');
+                  ?>
+                  <span class="<?= View::escape($attBadge) ?>"><?= View::escape($attLabel) ?></span>
+                </td>
+                <td><?= View::escape((string) ($attRow['last_at'] ?? '')) ?></td>
+              </tr>
+            <?php endforeach; ?>
+          </tbody>
+        </table>
+      </div>
+    <?php endif; ?>
+    <?php
+      $canClearLoginAttempts = trim((string) ($c['domain'] ?? '')) !== ''
+          && trim((string) ($c['license_key'] ?? '')) !== '';
+    ?>
+    <?php if ($canClearLoginAttempts) : ?>
+      <form method="post" action="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $c['id'] ?>" class="dg-form dg-mt-3">
+        <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+        <input type="hidden" name="kdv_login_attempts_action" value="clear">
+        <div class="dg-form-actions">
+          <button
+            class="dg-button"
+            type="submit"
+            onclick="return confirm('Alle IP-Fehlversuche der Kundeninstanz wirklich löschen und gesperrte IPs entsperren?')"
+          >Fehlversuche löschen / IP entsperren</button>
+        </div>
+      </form>
+    <?php endif; ?>
+
     <?php if ($provInstall !== null && in_array((string) ($c['status'] ?? ''), ['neu', 'dns_pending', 'installiert'], true)) : ?>
       <p>
         Install-URL:
