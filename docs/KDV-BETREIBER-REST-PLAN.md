@@ -50,7 +50,17 @@ Stand: **2026-12-16**
 | KB6 | [x] 2026-12-16 Panel Instanz: Erreichbarkeit + kritische Fehler |
 | KB7 | [x] 2026-12-16 Panel Lizenz: Status + Sperren/Entsperren/Prüfen-Reparieren |
 | KB8 | [x] 2026-12-16 Panel Rechnungen: Hosting-/Lizenz-Belege am CRM-Kontakt |
-| KB9–KB14 | [ ] |
+| KB9 | [x] 2026-12-16 Auto-Sperre ≥3 unbezahlte Hosting-/Lizenz-Rechnungen |
+| KB10–KB14 | [ ] |
+
+### KB9 Notiz (2026-12-16)
+
+- Service `KdvUnpaidInvoiceBlockService`: zählt unbezahlte Hosting-/Lizenz-Belege (KB8-Heuristik); bei **≥ 3** → `KdvLicenseService::suspend` mit `block_reason=unpaid_invoice`
+- Unter Schwelle + Sperrgrund `unpaid_invoice` → Auto-Entsperrung; andere Sperrgründe (manual/…) bleiben unberührt
+- Audit: `kdv_auto_block_unpaid_invoice` / `kdv_auto_unblock_unpaid_invoice`
+- Cron: `cron.php?job=kdv-unpaid-invoice-block&token=…`
+- Selftest: `php bin/kdv-kb9-unpaid-invoice-block-selftest.php` (2 offen = keine Sperre, 3 offen = Sperre)
+- Manuelle KB7-Buttons bleiben · **Kein** User-Login-Lockout
 
 ### KB8 Notiz (2026-12-16)
 
