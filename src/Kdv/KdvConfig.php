@@ -34,6 +34,15 @@ final class KdvConfig
         return $email !== '' ? $email : 'info@ganz-soft.de';
     }
 
+    /**
+     * URL der Support-Ansicht (Bildschirm zuschauen) im Betreiber-CRM.
+     * Leer = Platzhalter `/app?page=support-zuschauen` (siehe KdvSupportViewService).
+     */
+    public static function supportViewUrl(): string
+    {
+        return self::get('support_view_url', '');
+    }
+
     public static function licenseServerUrl(): string
     {
         $url = self::get('license_server_url', 'https://license-server.ganz-soft.de');
