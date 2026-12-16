@@ -4,7 +4,7 @@
 
 Stand: **2026-12-16** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)** (A→C FiBu/Hetzner · **D0 Lohn:** zuerst Lexware-Office-Niveau, dann SV-Automatik, dann Baulohn-Produkt · D1 Jahresblock). Lohn-Detailquelle: [`LOHNABRECHNUNG-ERWEITERUNG.md`](LOHNABRECHNUNG-ERWEITERUNG.md).
 
-**Nächste Session:** Phase **C ERiC/IQ** [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) · optional License **L10** · LDAP Gerätetest Mensch LT9b–d · optional KDV **KB5** Pflichtnachweise · **KDV KB4 ✅** (Restore) · **KDV KB14 ✅** Closeout [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md). **Beleg-Massenimport Staging BM0–BM14 ✅** (Dev-Smoke Mensch offen). LDAP **LT0–LT10 ✅** · DS0–DS8 ✅ · Shared-Core/PB ✅.
+**Nächste Session:** Phase **C ERiC/IQ** [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) · optional License **L10** · LDAP Gerätetest Mensch LT9b–d · **KDV KB4+KB5 ✅** (Restore) · **KDV KB14 ✅** Closeout [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md). **Beleg-Massenimport Staging BM0–BM14 ✅** (Dev-Smoke Mensch offen). LDAP **LT0–LT10 ✅** · DS0–DS8 ✅ · Shared-Core/PB ✅.
 
 **Ops-Merkposten (GEX45):** Ollama **SKB1 ✅** + CRM-Proxy **SKC1 ✅** (`llm.ganz-soft.de`) · SearXNG-Proxy **KW1c ✅** (`search.ganz-soft.de`) · OpenHands SearXNG-MCP **KW7 ✅** (`127.0.0.1:8811`). OpenHands **SKP0 ✅** · **SKP1a–e ✅** (`/superkihel` → `https://agent.ganz-soft.de/`, MCP ohne Basic Auth). Details: [`SUPERKICHEL-SKP-PLAN.md`](SUPERKICHEL-SKP-PLAN.md) · [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md).
 
@@ -28,9 +28,9 @@ Stand: **2026-12-16** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZN
 | Kichel Web-Recherche | [`KICHEL-WEB-RECHERCHE-PLAN.md`](KICHEL-WEB-RECHERCHE-PLAN.md) | **KW0–KW8 ✅** Web-RAG + Whitelist-Fetch + OpenHands MCP + `needs_web` |
 | Kunde ohne Domain | [`KUNDE-SUBDOMAIN-REST-PLAN.md`](KUNDE-SUBDOMAIN-REST-PLAN.md) | Auto-Host `{id}.ganz-soft.de` · **DS0–DS8 ✅** (Live-Smoke `99999` A→GEX + `/login` 200) |
 | LDAP | [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) · Spec [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) · Checkliste [`LDAP-OPENSTAGE-PC-CHECKLISTE.md`](LDAP-OPENSTAGE-PC-CHECKLISTE.md) | Ein Plan: Fehler/Korrektur · LP* ❌ FEHLERHAFT · **LT*** Telefonbuch · Login **lokal** · **LT0–LT10 ✅** · Gerätetest Mensch LT9b–d offen |
-| **KDV Betreiber + Install** | [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) · Legacy [`KDV-TODO.md`](KDV-TODO.md) | **SI0–SI5 ✅** · **KB0–KB4 · KB6–KB14 ✅** · **KB5 offen** (Pflichtnachweise Remote) · Betreiber **`dg.ganz-om.de`** |
+| **KDV Betreiber + Install** | [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) · Legacy [`KDV-TODO.md`](KDV-TODO.md) | **SI0–SI5 ✅** · **KB0–KB14 ✅** · Betreiber **`dg.ganz-om.de`** |
 
-**Nächster Block:** Phase **C ERiC/IQ** · optional License **L10** · LDAP Gerätetest Mensch LT9b–d · optional KDV **KB5**. **KDV KB4 ✅** Restore · **KDV KB14 ✅** Closeout [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md). **LDAP LT0–LT10 ✅** · **PB1–PB5 ✅** · Shared-Core **SC0–SC7 ✅** · **DS0–DS8 ✅**.
+**Nächster Block:** Phase **C ERiC/IQ** · optional License **L10** · LDAP Gerätetest Mensch LT9b–d · **KDV KB0–KB14 ✅** (KB4/KB5 Restore) [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md). **LDAP LT0–LT10 ✅** · **PB1–PB5 ✅** · Shared-Core **SC0–SC7 ✅** · **DS0–DS8 ✅**.
 
 **Ops 2026-12-04:** Lizenzserver `license-server.ganz-soft.de` All-Inkl → **GEX45 ✅** (DB `license_ganz_soft`, LE, Smoke `/check`+Admin) — [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md). All-Inkl-Quelle noch Rollback-fähig (L10 offen).  
 **Ops 2026-12-04 (neben CRM):** `shop.ganz-soft.de` → GEX45 Basis-Cutover ✅ — [`SHOP-GEX-CUTOVER.md`](SHOP-GEX-CUTOVER.md) · `kasse.ganz-soft.de` → GEX45 Basis-Cutover ✅ (DB+LE+503; WP-Plugin/Theme-Restore offen) — [`KASSE-GEX-CUTOVER.md`](KASSE-GEX-CUTOVER.md).
@@ -67,7 +67,7 @@ Deploy: `bash bin/deploy-via-rsync.sh` (Cloud) oder `deploy.bat` (PC) → `bash 
 
 ## Prioritäten (jetzt)
 
-> Offene Arbeitspakete: Phase **C ERiC** · [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) · optional KDV **KB5** · **KDV KB4 ✅** · **KDV KB14 ✅** Closeout [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md).
+> Offene Arbeitspakete: Phase **C ERiC** · [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) · **KDV KB0–KB14 ✅** Closeout [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md).
 > **Beleg-Massenimport Staging BM\* ✅** [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) (**BM0–BM14**); Dev-Smoke Mensch noch offen (Checkliste im Plan). CSV/Excel → Staging → Prüflisten → Entwürfe; kein Auto-Buchen. PDF-Welle BI* und DATEV BI9 bleiben eigene Wege — Abgrenzung: [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md).
 
 - [x] **Beleg-Massenimport Staging (tokenarm / Qwen-tauglich):** [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) — **BM0–BM14 ✅** 2026-12-15 · Offline-Suite BM2–BM12 grün · Dev-Smoke Mensch offen
@@ -236,7 +236,7 @@ Nur **1 Cloud-Chat** + **1 Lokal-Chat** behalten. Agent kann nicht archivieren �
 | `KICHEL-WEB-RECHERCHE-PLAN.md` | **KW0–KW8 ✅** Web-RAG + Whitelist-Fetch + OpenHands MCP + `needs_web` |
 | `KUNDE-SUBDOMAIN-REST-PLAN.md` | Kunde ohne Domain → `{id}.ganz-soft.de` · **DS0–DS8 ✅** |
 | `KUNDE-SUBDOMAIN-DS5-DNS-TLS.md` | DS5 Ops-Spec: Wildcard-A + LE pro Host (kein Live ohne Freigabe) |
-| `KDV-BETREIBER-REST-PLAN.md` | **SI0–SI5 ✅** · **KB0–KB4 · KB6–KB14 ✅** · **KB5 offen** · KDV-Akte `dg.ganz-om.de` |
+| `KDV-BETREIBER-REST-PLAN.md` | **SI0–SI5 ✅** · **KB0–KB14 ✅** · KDV-Akte `dg.ganz-om.de` |
 | `KDV-TODO.md` | Legacy-Phasen KDV · Umsetzung über `KDV-BETREIBER-REST-PLAN.md` |
 | `SHARED-CORE-REST-PLAN.md` | Shared Core SC0–SC7 · `/var/www/dg-crm/shared` (nach PB2) |
 | `SERVER-MIGRATION.md` | Hetzner-Zielserver GEX45-1 · B20261107-3544202 (bestellt) |

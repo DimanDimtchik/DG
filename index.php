@@ -993,6 +993,10 @@ switch ($path) {
         KdvInstanceFieldGapsApi::handle();
         exit;
 
+    case '/api/kdv/instance-proof-gaps':
+        KdvInstanceProofGapsApi::handle();
+        exit;
+
     case '/api/kdv/instance-critical-errors':
         KdvInstanceCriticalErrorsApi::handle();
         exit;
@@ -12062,6 +12066,7 @@ switch ($path) {
                     $kdvCrmContact = ContactRepository::findById($crmContactId);
                 }
                 $kdvFieldGapsResult = null;
+                $kdvProofGapsResult = null;
                 $kdvReachabilityResult = null;
                 $kdvCriticalErrorsResult = null;
                 $kdvLoginAttemptsResult = null;
@@ -12078,6 +12083,7 @@ switch ($path) {
                 ];
                 if ($action === 'edit' && is_array($customer) && !empty($customer['id'])) {
                     $kdvFieldGapsResult = KdvInstanceFieldGapsClient::fetchForCustomer($customer);
+                    $kdvProofGapsResult = KdvInstanceProofGapsClient::fetchForCustomer($customer);
                     $kdvReachabilityResult = KdvInstanceReachabilityClient::checkForCustomer($customer);
                     $kdvCriticalErrorsResult = KdvInstanceCriticalErrorsClient::fetchForCustomer($customer);
                     $kdvLoginAttemptsResult = KdvInstanceLoginAttemptsClient::fetchForCustomer($customer);
@@ -14300,6 +14306,7 @@ switch ($path) {
         $kdvHostingInvoices = $kdvHostingInvoices ?? [];
         $kdvCrmContact = $kdvCrmContact ?? null;
         $kdvFieldGapsResult = $kdvFieldGapsResult ?? null;
+        $kdvProofGapsResult = $kdvProofGapsResult ?? null;
         $kdvCommunication = $kdvCommunication ?? [
             'contact_id' => 0,
             'calls' => [],
@@ -14731,6 +14738,7 @@ switch ($path) {
             'kdvFirmOptions',
             'kdvCrmContact',
             'kdvFieldGapsResult',
+            'kdvProofGapsResult',
             'kdvReachabilityResult',
             'kdvCriticalErrorsResult',
             'kdvLoginAttemptsResult',
