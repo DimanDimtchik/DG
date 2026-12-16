@@ -579,6 +579,8 @@ spl_autoload_register(static function (string $class): void {
         'KdvInstanceCriticalErrorService' => '/src/Kdv/KdvInstanceCriticalErrorService.php',
         'KdvInstanceCriticalErrorsApi' => '/src/Kdv/KdvInstanceCriticalErrorsApi.php',
         'KdvInstanceCriticalErrorsClient' => '/src/Kdv/KdvInstanceCriticalErrorsClient.php',
+        'KdvInstanceLoginAttemptsApi' => '/src/Kdv/KdvInstanceLoginAttemptsApi.php',
+        'KdvInstanceLoginAttemptsClient' => '/src/Kdv/KdvInstanceLoginAttemptsClient.php',
         'KdvAccountApi' => '/src/Kdv/KdvAccountApi.php',
         'KdvShopPasswordReset' => '/src/Kdv/KdvShopPasswordReset.php',
         'KdvConfig' => '/src/Kdv/KdvConfig.php',
