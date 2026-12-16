@@ -521,7 +521,15 @@ $pageLead = $isEdit
       $gapsOk = is_array($gapsResult) && !empty($gapsResult['ok']);
       $gapsList = $gapsOk && is_array($gapsResult['gaps'] ?? null) ? $gapsResult['gaps'] : [];
       $gapsError = is_array($gapsResult) ? trim((string) ($gapsResult['error'] ?? '')) : '';
+
+      /** @var array{ok?: bool, gaps?: list<array{key?: string, label?: string, message?: string}>, error?: string|null}|null $kdvProofGapsResult */
+      $proofResult = is_array($kdvProofGapsResult ?? null) ? $kdvProofGapsResult : null;
+      $proofOk = is_array($proofResult) && !empty($proofResult['ok']);
+      $proofList = $proofOk && is_array($proofResult['gaps'] ?? null) ? $proofResult['gaps'] : [];
+      $proofError = is_array($proofResult) ? trim((string) ($proofResult['error'] ?? '')) : '';
     ?>
+
+    <h3 class="dg-subsection-title">Pflichtfelder</h3>
     <?php if ($gapsResult === null) : ?>
       <p class="dg-muted">Keine Prüfung gelaufen.</p>
     <?php elseif (!$gapsOk) : ?>
@@ -542,6 +550,31 @@ $pageLead = $isEdit
             }
           ?>
           <li><?= View::escape($gapMsg) ?></li>
+        <?php endforeach; ?>
+      </ul>
+    <?php endif; ?>
+
+    <h3 class="dg-subsection-title dg-mt-4">Pflichtnachweise</h3>
+    <?php if ($proofResult === null) : ?>
+      <p class="dg-muted">Keine Prüfung gelaufen.</p>
+    <?php elseif (!$proofOk) : ?>
+      <p class="dg-alert dg-alert--warning"><?= View::escape($proofError !== '' ? $proofError : 'Pflichtnachweise der Kundeninstanz konnten nicht geladen werden.') ?></p>
+    <?php elseif ($proofList === []) : ?>
+      <p class="dg-muted">Keine fehlenden Pflichtnachweise.</p>
+    <?php else : ?>
+      <ul class="dg-list">
+        <?php foreach ($proofList as $proofRow) : ?>
+          <?php
+            $proofMsg = trim((string) ($proofRow['message'] ?? ''));
+            if ($proofMsg === '') {
+                $proofLabel = trim((string) ($proofRow['label'] ?? ''));
+                $proofMsg = $proofLabel !== '' ? ($proofLabel . ' fehlt') : '';
+            }
+            if ($proofMsg === '') {
+                continue;
+            }
+          ?>
+          <li><?= View::escape($proofMsg) ?></li>
         <?php endforeach; ?>
       </ul>
     <?php endif; ?>
