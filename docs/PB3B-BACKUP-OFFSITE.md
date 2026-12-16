@@ -3,7 +3,8 @@
 > Stand: **2026-11-12** · Mini-ID **PB3b** · Plan: [`PHASE-B-REST-PLAN.md`](PHASE-B-REST-PLAN.md) · Platten: [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md)  
 > **Nur Skizze.** Keine Storage-Box-Bestellung, kein restic-Install in dieser ID. Cutover-Daten = **PB4**.  
 > **Umsetzung C2 (tokenarm):** [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) (**CB0–CB8**).  
-> **Verbindliches Konzept (Was/Wo/Rhythmus/Nicht-Ziele):** C2-Plan Abschnitt **CB2** — dieses Dokument bleibt die Off-site-Skizze; Soll-Verdichtung = CB2.
+> **Verbindliches Konzept (Was/Wo/Rhythmus/Nicht-Ziele):** C2-Plan Abschnitt **CB2**.  
+> **Ops-Spec (Checkliste/Includes/Timer/Monitoring):** C2-Plan Abschnitt **CB3** — Live-init/Timer erst **CB7 + Freigabe**.
 
 ---
 
@@ -70,6 +71,8 @@ Bestellung + Zugangsdaten + erster `restic init` = **eigene Freigabe** (Ops), ni
 
 ## Vor PB4 / Betrieb
 
+> Ausführliche Ops-Checkliste: C2 **CB3**. Haken unten = Live (**CB7 + Freigabe**), nicht CB3.
+
 - [ ] Storage Box (o. ä.) gebucht · Zugang nur auf Server/Secret-Store
 - [ ] `restic` auf GEX · Repo init · Verschlüsselungspassphrase offline notiert
 - [ ] Erster Lauf: eine Probe-Instanz (z. B. Dev-Daten auf GEX) · Restore-Stichprobe Datei + Dump-Header
@@ -88,3 +91,4 @@ Bestellung + Zugangsdaten + erster `restic init` = **eigene Freigabe** (Ops), ni
 | [`CRON-AUTOSTART.md`](CRON-AUTOSTART.md) | bisherige Kasserver-Backup-Idee |
 | [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) SC6a | Backup-Matrix Shared vs Instanz vs Storage |
 | [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) **CB2** | Verbindliches Backup-Konzept Hetzner (Verdichtung) |
+| [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) **CB3** | Ops-Spec Storage Box + restic (init/Includes/Timer/Monitoring) |
