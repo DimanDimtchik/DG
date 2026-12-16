@@ -129,6 +129,22 @@ kb4_ok(str_contains($autoSrc, 'KdvInstanceFieldGapService'), 'Autoload GapServic
 kb4_ok(str_contains($autoSrc, 'KdvInstanceFieldGapsApi'), 'Autoload GapsApi');
 kb4_ok(str_contains($autoSrc, 'KdvInstanceFieldGapsClient'), 'Autoload GapsClient');
 
+$clientSrc = (string) file_get_contents($root . '/src/Kdv/KdvInstanceFieldGapsClient.php');
+kb4_ok(str_contains($clientSrc, 'http_get_last_response_headers'), 'Client nutzt PHP-8.4-Header-API');
+kb4_ok(str_contains($clientSrc, '$http_response_header'), 'Client fällt auf PHP-8.3-Header zurück');
+kb4_ok(!str_contains($clientSrc, 'Body vorhanden = 200'), 'Kein Status-Raten bei fehlenden Headern');
+
+$httpGet = new ReflectionMethod(KdvInstanceFieldGapsClient::class, 'httpGet');
+$httpGet->setAccessible(true);
+/** @var array{ok: bool, status: int, raw: ?string, error?: string} $http404 */
+$http404 = $httpGet->invoke(null, 'https://httpbin.org/status/404', 'dummy');
+if (($http404['status'] ?? 0) === 0 && ($http404['raw'] ?? null) === null) {
+    echo "SKIP Live-HTTP 404 (Netz nicht erreichbar)\n";
+} else {
+    kb4_ok(($http404['ok'] ?? true) === false, 'HTTP 404 gilt nicht als Erfolg');
+    kb4_ok((int) ($http404['status'] ?? 0) === 404, 'HTTP 404-Status bleibt 404');
+}
+
 if ($fail > 0) {
     echo "KB4 Selftest FEHLER: {$fail}\n";
     exit(1);

@@ -134,19 +134,19 @@ final class KdvInstanceFieldGapsClient
 
         $raw = @file_get_contents($url, false, $ctx);
         $status = 0;
-        // PHP 8.5+: $http_response_header ist deprecated → http_get_last_response_headers()
-        $responseHeaders = function_exists('http_get_last_response_headers')
-            ? (http_get_last_response_headers() ?: [])
-            : [];
+        // PHP 8.4+: http_get_last_response_headers(); sonst lokale $http_response_header (PHP 8.3).
+        $responseHeaders = [];
+        if (function_exists('http_get_last_response_headers')) {
+            $got = http_get_last_response_headers();
+            $responseHeaders = is_array($got) ? $got : [];
+        } elseif (isset($http_response_header) && is_array($http_response_header)) {
+            $responseHeaders = $http_response_header;
+        }
         if (isset($responseHeaders[0]) && preg_match('/\s(\d{3})\s/', (string) $responseHeaders[0], $m)) {
             $status = (int) $m[1];
         }
         if ($raw === false) {
             return ['ok' => false, 'status' => $status, 'raw' => null, 'error' => 'Kundeninstanz nicht erreichbar.'];
-        }
-        // Ohne Header-Hilfe (ältere PHP ohne http_get_last_response_headers): Body vorhanden = 200.
-        if ($status === 0) {
-            $status = 200;
         }
 
         $ok = $status >= 200 && $status < 300;
