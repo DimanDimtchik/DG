@@ -11959,6 +11959,12 @@ switch ($path) {
                                 throw new RuntimeException($res['error'] ?? 'Entsperrung fehlgeschlagen.');
                             }
                             Flash::set('success', 'SaaS-Kunde und Lizenz entsperrt.');
+                        } elseif ($licenseAction === 'check') {
+                            $res = KdvLicenseService::checkOrRepair($editId);
+                            if (!$res['ok']) {
+                                throw new RuntimeException($res['error'] ?? 'Lizenzprüfung fehlgeschlagen.');
+                            }
+                            Flash::set('success', (string) ($res['message'] ?? 'Lizenz geprüft.'));
                         } else {
                             throw new InvalidArgumentException('Unbekannte Lizenz-Aktion.');
                         }

@@ -2,15 +2,24 @@
 declare(strict_types=1);
 
 /**
- * HTTP-Client für den Lizenzserver (Admin-API).
+ * HTTP-Client für den Lizenzserver (Admin-API + öffentlicher Check).
  */
 final class KdvLicenseClient
 {
     private const DEFAULT_BASE = 'https://license-server.ganz-soft.de';
 
+    /** @var callable|null fn(string $method, string $path, array $body, bool $admin): array{ok:bool,status:int,data:array,error?:string} */
+    private static $requestForTests = null;
+
+    public static function useRequestForTests(?callable $fn): void
+    {
+        self::$requestForTests = $fn;
+    }
+
     public static function baseUrl(): string
     {
-        return KdvConfig::licenseServerUrl();
+        $url = KdvConfig::licenseServerUrl();
+        return $url !== '' ? $url : self::DEFAULT_BASE;
     }
 
     public static function adminToken(): string
@@ -20,25 +29,32 @@ final class KdvLicenseClient
 
     public static function isConfigured(): bool
     {
-        return self::adminToken() !== '';
+        return self::$requestForTests !== null || self::adminToken() !== '';
     }
 
     /**
      * @param array<string, mixed> $body
      * @return array{ok: bool, status: int, data: array<string, mixed>, error?: string}
      */
-    public static function request(string $method, string $path, array $body = []): array
+    public static function request(string $method, string $path, array $body = [], bool $admin = true): array
     {
-        $token = self::adminToken();
-        if ($token === '') {
+        if (self::$requestForTests !== null) {
+            /** @var array{ok:bool,status:int,data:array<string,mixed>,error?:string} $mocked */
+            $mocked = (self::$requestForTests)($method, $path, $body, $admin);
+            return $mocked;
+        }
+
+        if ($admin && self::adminToken() === '') {
             return ['ok' => false, 'status' => 0, 'data' => [], 'error' => 'Lizenzserver-Admin-Token fehlt (KDV-Dashboard).'];
         }
 
         $url = self::baseUrl() . '/' . ltrim($path, '/');
         $headers = [
-            'Authorization: Bearer ' . $token,
             'Accept: application/json',
         ];
+        if ($admin) {
+            $headers[] = 'Authorization: Bearer ' . self::adminToken();
+        }
         $content = null;
         if ($method !== 'GET' && $method !== 'DELETE') {
             $headers[] = 'Content-Type: application/json';
@@ -60,7 +76,13 @@ final class KdvLicenseClient
 
         $raw = @file_get_contents($url, false, $ctx);
         $status = 0;
-        if (isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $m)) {
+        if (function_exists('http_get_last_response_headers')) {
+            $respHeaders = http_get_last_response_headers();
+        } else {
+            /** @var list<string>|null $http_response_header */
+            $respHeaders = $http_response_header ?? null;
+        }
+        if (is_array($respHeaders) && isset($respHeaders[0]) && preg_match('/\s(\d{3})\s/', (string) $respHeaders[0], $m)) {
             $status = (int) $m[1];
         }
         if ($raw === false) {
@@ -77,6 +99,39 @@ final class KdvLicenseClient
             'status' => $status,
             'data' => $data,
             'error' => $ok ? null : (string) ($data['error'] ?? ('HTTP ' . $status)),
+        ];
+    }
+
+    /**
+     * Öffentlicher Lizenzcheck (ohne Admin-Token): POST /check.
+     *
+     * @return array{ok: bool, valid: bool|null, plan?: string, error?: string, reason?: string}
+     */
+    public static function checkPublic(string $domain, string $licenseKey): array
+    {
+        $domain = strtolower(trim($domain));
+        $licenseKey = trim($licenseKey);
+        if ($domain === '' || $licenseKey === '') {
+            return ['ok' => false, 'valid' => null, 'error' => 'Domain und Lizenzschlüssel nötig.'];
+        }
+        $res = self::request('POST', 'check', [
+            'domain' => $domain,
+            'license_key' => $licenseKey,
+        ], false);
+        if (!$res['ok']) {
+            return [
+                'ok' => false,
+                'valid' => null,
+                'error' => $res['error'] ?? 'Check fehlgeschlagen',
+                'reason' => (string) ($res['data']['reason'] ?? ''),
+            ];
+        }
+        $valid = (bool) ($res['data']['valid'] ?? false);
+        return [
+            'ok' => true,
+            'valid' => $valid,
+            'plan' => (string) ($res['data']['plan'] ?? ''),
+            'reason' => (string) ($res['data']['reason'] ?? ''),
         ];
     }
 
