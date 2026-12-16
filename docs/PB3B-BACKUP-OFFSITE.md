@@ -33,7 +33,7 @@ MariaDB (/var/lib/mysql)
   + Instanz-Locals
   → restic backup → Storage Box (SFTP/REST)
 
-Retention (Vorschlag, später justieren):
+Retention (**CB5 bestätigt**; Live-Justierung nur Ops/Freigabe):
   staging lokal: 1–3 Tage
   restic: täglich · 14 täglich · 8 wöchentlich · 6 monatlich
 ```
@@ -93,3 +93,4 @@ Bestellung + Zugangsdaten + erster `restic init` = **eigene Freigabe** (Ops), ni
 | [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) **CB2** | Verbindliches Backup-Konzept Hetzner (Verdichtung) |
 | [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) **CB3** | Ops-Spec Storage Box + restic (init/Includes/Timer/Monitoring) |
 | [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) **CB4** | Restore-Protokoll GEX (UI/Staging · restic-Stichprobe · Zertifikate) |
+| [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) **CB5** | Retention-/Löschkonzepte-Matrix (Ist + Lücken; restic 14/8/6) |
