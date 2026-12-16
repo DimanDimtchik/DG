@@ -11,11 +11,14 @@ final class KdvCustomerRepository
     public const STATUSES = [
         'neu'          => 'Neu',
         'dns_pending'  => 'DNS ausstehend',
-        'installiert'  => 'Installiert',
+        'installiert'  => 'CRM installiert',
         'aktiv'        => 'Aktiv',
         'gesperrt'     => 'Gesperrt',
         'gekuendigt'   => 'Gekündigt',
     ];
+
+    /** Sichtbarer Ablauf bis „CRM installiert“ (KDV-Akte). */
+    public const STATUS_FLOW_UNTIL_INSTALLED = ['neu', 'dns_pending', 'installiert'];
 
     public const TARIFFS = [
         'basic'      => 'Basic',

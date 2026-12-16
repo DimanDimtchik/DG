@@ -344,6 +344,18 @@ $pageLead = $isEdit
         · DB <code><?= View::escape((string) $c['db_name']) ?></code>
       <?php endif; ?>
     </p>
+    <p class="dg-field-hint">
+      Ablauf:
+      <?php
+        $flowParts = [];
+        $curStatus = (string) ($c['status'] ?? '');
+        foreach (KdvCustomerRepository::STATUS_FLOW_UNTIL_INSTALLED as $flowKey) {
+            $lab = KdvCustomerRepository::STATUSES[$flowKey] ?? $flowKey;
+            $flowParts[] = $flowKey === $curStatus ? '[' . $lab . ']' : $lab;
+        }
+        echo View::escape(implode(' → ', $flowParts) . ' → Aktiv');
+      ?>
+    </p>
     <h3 class="dg-subsection-title">Kritische Fehlermeldungen</h3>
     <?php if ($critError !== '' && !$critOk) : ?>
       <p class="dg-muted"><?= View::escape($critError) ?></p>
@@ -471,6 +483,17 @@ $pageLead = $isEdit
       <p class="dg-mt-3">
         <a class="dg-button" href="/app?page=kdv-provision&amp;id=<?= (int) $c['id'] ?>">CRM bereitstellen…</a>
       </p>
+      <form method="post" action="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $c['id'] ?>" class="dg-form dg-mt-2">
+        <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+        <input type="hidden" name="kdv_provision_action" value="mark_installed">
+        <div class="dg-form-actions">
+          <button
+            class="dg-button"
+            type="submit"
+            onclick="return confirm('Status wirklich auf „CRM installiert“ setzen? (nach erfolgreichem Installations-Assistenten)')"
+          >Als CRM installiert markieren</button>
+        </div>
+      </form>
     <?php endif; ?>
 
     <?php if (!empty($c['mailbox_email']) || !empty($c['mailbox_password'])): ?>

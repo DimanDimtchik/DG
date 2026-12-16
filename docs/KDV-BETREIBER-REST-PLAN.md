@@ -54,7 +54,18 @@ Stand: **2026-12-16**
 | KB10 | [x] 2026-12-16 Panel Kommunikation: Telefonate / Mails / Briefe am contact_id |
 | KB11 | [x] 2026-12-16 Panel Instanz: Login-Schutz IP-Fehlversuche + Entsperren |
 | KB12 | [x] 2026-12-16 Panel Support: Button „Support-Ansicht öffnen“ + Spec |
-| KB13–KB14 | [ ] |
+| KB13 | [x] 2026-12-16 KDV-Provision Default = GEX Shared-Core (Install-URL + Status bis CRM installiert) |
+| KB14 | [ ] |
+
+### KB13 Notiz (2026-12-16)
+
+- Default-Engine **GEX** (`KdvProvisionGateService::ENGINE_GEX`) — Auto-Host immer GEX; Custom-FQDN ebenfalls GEX-Plan (`allow_custom_fqdn`)
+- All-Inkl-Full-Tree nur noch **Legacy** (`engine=kas`) in der Provision-UI
+- Install-URL `https://{fqdn}/install.php` in Plan/Result/Akte; Dry-Run Default (Live-Apply nur Freigabe / Skript)
+- Status-Ablauf sichtbar: Neu → DNS ausstehend → **CRM installiert** → Aktiv; Button „Als CRM installiert markieren“
+- Shop-API `/api/kdv/provision` nutzt GEX-Default (kein stilles Full-Tree)
+- Selftest: `php bin/kdv-kb13-gex-provision-selftest.php`
+- **Kein** IQ-Produktiv-Cutover ohne Freigabe · **Nicht** in KB13: Closeout KB14
 
 ### KB12 Notiz (2026-12-16)
 

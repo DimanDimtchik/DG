@@ -109,7 +109,17 @@ $gateFqdn = KdvProvisionGateService::evaluate($customerFqdn, [
 ]);
 ds4_ok(empty($gateFqdn['auto_subdomain']), 'fqdn not auto_subdomain');
 $codesFqdn = array_map(static fn (array $f): string => (string) ($f['code'] ?? ''), $gateFqdn['failures'] ?? []);
-ds4_ok(in_array('G7', $codesFqdn, true), 'fqdn still needs G7/KAS', $codesFqdn);
+// KB13: Default-Engine GEX — Custom-FQDN ohne KAS ok; G7 nur bei engine=kas
+ds4_ok(!in_array('G7', $codesFqdn, true), 'fqdn GEX-default skips G7', $codesFqdn);
+ds4_ok(($gateFqdn['engine'] ?? '') === 'gex', 'fqdn default engine gex');
+$gateFqdnKas = KdvProvisionGateService::evaluate($customerFqdn, [
+    'mode' => 'manual',
+    'engine' => 'kas',
+    'kas_login' => '',
+    'kas_pass' => '',
+]);
+$codesFqdnKas = array_map(static fn (array $f): string => (string) ($f['code'] ?? ''), $gateFqdnKas['failures'] ?? []);
+ds4_ok(in_array('G7', $codesFqdnKas, true), 'fqdn legacy kas needs G7', $codesFqdnKas);
 
 $customerAssigned = $customerAuto;
 $customerAssigned['domain'] = '42.ganz-soft.de';
@@ -125,7 +135,10 @@ ds4_ok(str_contains($formSrc, 'KdvKundeSubdomain'), 'kunde-form uses KdvKundeSub
 ds4_ok(!str_contains($formSrc, 'DS4'), 'no plan code in kunde-form');
 
 $provSrc = (string) file_get_contents(DG_ROOT . '/views/modules/kdv-provision.php');
-ds4_ok(str_contains($provSrc, 'Adresse zuweisen'), 'provision UI auto path');
+ds4_ok(
+    str_contains($provSrc, 'GEX-Bereitstellung planen') || str_contains($provSrc, 'Adresse zuweisen'),
+    'provision UI auto/GEX path'
+);
 ds4_ok(str_contains($provSrc, 'wantsAutoSubdomain'), 'provision UI detects auto');
 ds4_ok(!str_contains($provSrc, 'DS4'), 'no plan code in provision view');
 

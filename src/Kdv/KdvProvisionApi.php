@@ -164,66 +164,34 @@ final class KdvProvisionApi
             self::error($code, 'Kunde konnte nicht angelegt werden: ' . $e->getMessage());
         }
 
-        // Auto-Subdomain: kein KAS (GEX-Pfad DS6)
-        if ($autoSubdomain) {
-            echo json_encode([
-                'success'         => true,
-                'customer_id'     => $customerId,
-                'domain'          => $domain,
-                'login_url'       => $loginUrl,
-                'auto_subdomain'  => true,
-                'website_intent'  => false,
-                'install_url'     => null,
-                'message'         => 'CRM-Adresse wurde zugewiesen. Die technische Bereitstellung folgt.',
-                'steps'           => [],
-            ], JSON_UNESCAPED_UNICODE);
-            exit;
-        }
-
-        // 2. Read KAS credentials from settings
-        $kasLogin = KdvConfig::get('kas_login', '');
-        $kasPass  = KdvConfig::get('kas_pass', '');
-
-        if ($kasLogin === '' || $kasPass === '') {
-            echo json_encode([
-                'success'         => true,
-                'customer_id'     => $customerId,
-                'domain'          => $domain,
-                'login_url'       => $loginUrl,
-                'auto_subdomain'  => false,
-                'website_intent'  => $websiteIntent,
-                'install_url'     => null,
-                'message'         => 'Kunde angelegt, aber KAS-Zugangsdaten fehlen. Bereitstellung muss manuell über KDV erfolgen.',
-                'steps'           => [],
-            ], JSON_UNESCAPED_UNICODE);
-            exit;
-        }
-
-        // 3. Provision
-        $result = KdvDeployService::provision([
-            'customer_id'   => $customerId,
-            'kas_login'     => (string) $kasLogin,
-            'kas_pass'      => (string) $kasPass,
-            'domain'        => $domain,
-            'company_name'  => $companyName,
-            'contact_email' => $contactEmail,
-            'contact_name'  => $contactName,
-            'contact_phone' => $contactPhone,
-            'business_profile' => $businessProfile,
-            'business_kind' => $businessKind,
+        // Default: GEX Shared-Core (DS6 / KB13) — kein All-Inkl-Full-Tree
+        $prov = KdvProvisionGateService::run($customerId, [
+            'mode' => 'manual',
+            'engine' => KdvProvisionGateService::ENGINE_GEX,
         ]);
+        $provResult = is_array($prov['result'] ?? null) ? $prov['result'] : [];
+        $installUrl = isset($provResult['install_url']) ? (string) $provResult['install_url'] : null;
+        if ($installUrl === null || $installUrl === '') {
+            $installUrl = 'https://' . $domain . '/install.php';
+        }
+        if (!empty($provResult['domain'])) {
+            $domain = (string) $provResult['domain'];
+        }
+        if (!empty($provResult['login_url'])) {
+            $loginUrl = (string) $provResult['login_url'];
+        }
 
         echo json_encode([
-            'success'           => $result['success'],
-            'customer_id'       => $customerId,
-            'domain'            => $domain,
-            'login_url'         => $loginUrl,
-            'auto_subdomain'    => false,
-            'website_intent'    => $websiteIntent,
-            'install_url'       => $result['install_url'] ?? null,
-            'mailbox_email'     => $result['mailbox_email'] ?? null,
-            'mailbox_password'  => $result['mailbox_password'] ?? null,
-            'steps'             => $result['steps'],
+            'success'         => !empty($prov['ok']),
+            'customer_id'     => $customerId,
+            'domain'          => $domain,
+            'login_url'       => $loginUrl,
+            'auto_subdomain'  => $autoSubdomain || !empty($provResult['auto_subdomain']),
+            'engine'          => KdvProvisionGateService::ENGINE_GEX,
+            'website_intent'  => $autoSubdomain ? false : $websiteIntent,
+            'install_url'     => $installUrl,
+            'message'         => (string) ($prov['message'] ?? 'GEX-Provision geplant.'),
+            'steps'           => is_array($provResult['steps'] ?? null) ? $provResult['steps'] : [],
         ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
         exit;
     }
