@@ -4,7 +4,7 @@
 > Betreiber-CRM: **`dg.ganz-om.de`** · KDV = Modul dort · **keine** KDV-Subdomain.  
 > Verweise: [`KDV-TODO.md`](KDV-TODO.md) · [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) · [`KUNDE-SUBDOMAIN-REST-PLAN.md`](KUNDE-SUBDOMAIN-REST-PLAN.md) · [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md) · [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md)
 
-Stand: **2026-12-15**
+Stand: **2026-12-16**
 
 ---
 
@@ -45,7 +45,18 @@ Stand: **2026-12-15**
 | KB1 | [x] 2026-12-15 Domänen: Betreiber inkl. KDV; keine `kdv.…`; Kern = `dg.ganz-soft.de` |
 | KB2 | [x] 2026-12-15 `contact_id` FK an `dg_kdv_customers` + Formular-Suche + Selftest |
 | KB3 | [x] 2026-12-15 Kundenakte mit Panels Stammdaten/Instanz/Pflichtlücken/Lizenz/Rechnungen/Kommunikation/Support |
-| KB4–KB14 | [ ] |
+| KB4 | [ ] offen (eigener PR) |
+| KB5 | [ ] offen (eigener PR) |
+| KB6 | [x] 2026-12-16 Panel Instanz: Erreichbarkeit + kritische Fehler |
+| KB7–KB14 | [ ] |
+
+### KB6 Notiz (2026-12-16)
+
+- `KdvInstanceReachabilityClient`: HTTP-Check auf `https://{domain}/login` → Badge „Erreichbar“ / „Nicht erreichbar“
+- Kundeninstanz: `GET /api/kdv/instance-critical-errors` (Bearer = Lizenzschlüssel) — Ringpuffer unter Instanz-`storage/kdv-critical-errors.json`
+- Betreiber: `KdvInstanceCriticalErrorsClient` → Panel `kdv-akte-instanz` Tabelle „Kritische Fehlermeldungen“
+- Selftest/Mock: `php bin/kdv-kb6-reachability-selftest.php`
+- **Keine** Versionsnummer · **Nicht** in KB6: Lizenz-Buttons (KB7), IP-Fehlversuche (KB11)
 
 ### KB3 Notiz (2026-12-15)
 
