@@ -12013,9 +12013,11 @@ switch ($path) {
                 }
                 $kdvReachabilityResult = null;
                 $kdvCriticalErrorsResult = null;
+                $kdvHostingInvoices = [];
                 if ($action === 'edit' && is_array($customer) && !empty($customer['id'])) {
                     $kdvReachabilityResult = KdvInstanceReachabilityClient::checkForCustomer($customer);
                     $kdvCriticalErrorsResult = KdvInstanceCriticalErrorsClient::fetchForCustomer($customer);
+                    $kdvHostingInvoices = KdvHostingInvoiceService::listForCustomer($customer);
                 }
                 $contentTemplate = 'modules/kdv-kunde-form';
                 $title = $action === 'edit' ? 'Kundenakte' : 'Neuer SaaS-Kunde';

@@ -526,7 +526,54 @@ $pageLead = $isEdit
 
   <div class="dg-panel dg-mt-5" id="kdv-akte-rechnungen">
     <h2>Rechnungen</h2>
-    <p class="dg-muted">folgt</p>
+    <?php
+      $hostingInvoices = is_array($kdvHostingInvoices ?? null) ? $kdvHostingInvoices : [];
+      $crmContactIdForInvoices = (int) ($c['contact_id'] ?? 0);
+    ?>
+    <p class="dg-field-hint">
+      Hosting- und Lizenz-Rechnungen aus der Buchhaltung dieser Instanz zum verknüpften CRM-Kontakt
+      (Nummer, Beschreibung oder Notiz mit Hosting-/Lizenz-Bezug). Kein neues Rechnungsmodul.
+    </p>
+    <?php if ($crmContactIdForInvoices <= 0) : ?>
+      <p class="dg-muted">Kein CRM-Kontakt verknüpft — Rechnungen erscheinen erst nach Zuordnung im Panel Stammdaten.</p>
+    <?php elseif ($hostingInvoices === []) : ?>
+      <p class="dg-muted">Keine Hosting-/Lizenz-Rechnungen gefunden.</p>
+    <?php else : ?>
+      <div class="dg-table-wrap">
+        <table class="dg-table">
+          <thead>
+            <tr>
+              <th>Datum</th>
+              <th>Nummer / Bezug</th>
+              <th class="dg-table__num">Betrag</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php foreach ($hostingInvoices as $invRow) : ?>
+              <tr>
+                <td><?= View::escape((string) ($invRow['voucher_date'] ?? '')) ?></td>
+                <td><?= View::escape((string) ($invRow['reference'] ?? '—')) ?></td>
+                <td class="dg-table__num"><?= View::escape((string) ($invRow['amount_label'] ?? '')) ?></td>
+                <td>
+                  <span class="dg-badge <?= View::escape((string) ($invRow['payment_badge_class'] ?? 'dg-badge--muted')) ?>">
+                    <?= View::escape((string) ($invRow['payment_label'] ?? '')) ?>
+                  </span>
+                </td>
+                <td class="dg-table__actions">
+                  <?php if (!empty($invRow['open_url'])) : ?>
+                    <div class="dg-table__actions-group">
+                      <a class="dg-button dg-button--small" href="<?= View::escape((string) $invRow['open_url']) ?>">Öffnen</a>
+                    </div>
+                  <?php endif; ?>
+                </td>
+              </tr>
+            <?php endforeach; ?>
+          </tbody>
+        </table>
+      </div>
+    <?php endif; ?>
   </div>
 
   <div class="dg-panel dg-mt-5" id="kdv-akte-kommunikation">
