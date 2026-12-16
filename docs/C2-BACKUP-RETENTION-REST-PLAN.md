@@ -42,7 +42,7 @@ Stand: **2026-12-16**
 | CB3 | [x] 2026-12-16 Ops-Spec Storage Box + restic (Docs; Live = Freigabe) |
 | CB4 | [x] 2026-12-16 Restore-Protokoll GEX (Docs) |
 | CB5 | [x] 2026-12-16 Retention-/Löschkonzepte-Übersicht (Docs) |
-| CB6 | [ ] Lückenliste Ist vs Soll (Docs; ggf. Folge-IDs nur benennen) |
+| CB6 | [x] 2026-12-16 Lückenliste Ist vs Soll (Docs; Folge-IDs nur benannt) |
 | CB7 | [ ] Live-Ops erster Lauf + Restore-Stichprobe (🔴 Freigabe) |
 | CB8 | [ ] Closeout Statushaken Parent-Docs |
 
@@ -256,7 +256,7 @@ Instanz-UI (BackupService)
   → storage/backups/ (max. 14)   ← parallel, kein Ersatz
 ```
 
-**Nächste Docs:** CB4 = Restore-Protokoll ✅ · CB5 = Retention-Matrix ✅ · CB6 = Lückenliste · Live Box/restic = **CB7 + Freigabe**.
+**Nächste Docs:** CB4–CB6 ✅ · Live Box/restic = **CB7 + Freigabe** · Closeout = **CB8**.
 
 ---
 
@@ -560,10 +560,65 @@ Restore ist spezifiziert für **(A)** UI/Staging-Instanz, **(B)** restic Datei+D
 
 ### Kurzfazit CB5
 
-Lösch-/Aufbewahrungs-Ist ist kartiert: Personal **10 J.** (Januar-Fenster), Recruiting **6 Mon.** (konfigurierbar), UI-Backups **14**, Security-Kurzfristen (Login 7 Tage / Sessions / JTI), Staging **1–3 Tage**, restic **14/8/6**. Belege ohne Auto-Purge (GoBD). **Offene Zeile:** KDV nach Vertragsende. Nächste Docs: **CB6** Lückenliste.
+Lösch-/Aufbewahrungs-Ist ist kartiert: Personal **10 J.** (Januar-Fenster), Recruiting **6 Mon.** (konfigurierbar), UI-Backups **14**, Security-Kurzfristen (Login 7 Tage / Sessions / JTI), Staging **1–3 Tage**, restic **14/8/6**. Belege ohne Auto-Purge (GoBD). **Offene Zeile:** KDV nach Vertragsende. Lückenliste = **CB6** ✅ · Live = **CB7 + Freigabe**.
 
 ---
 
+## CB6 — Lückenliste (Ist vs Soll)
+
+> Stand **2026-12-16**. Verdichtung aus **CB1–CB5**. Nur Docs.  
+> **Kein** PHP, **kein** Live-Ops, **kein** neues Lösch-/Backup-Feature. Folge-IDs höchstens **benennen**.  
+> Live Box/restic/Timer/Restore-Probe = **CB7 + ausdrückliche Freigabe**. Closeout = **CB8**.
+
+### A — Spec ok (kein weiterer C2-Doc-Bedarf)
+
+| Thema | Quelle | Bewertung |
+|-------|--------|-----------|
+| Zwei Schichten getrennt (UI-Hilfe ≠ Off-site) | CB1, CB2 E1/E4 | klar; UI ersetzt restic **nicht** |
+| Was/Wo/Rhythmus (DB, Locals, `crm-storage`, Zert, Shared) | CB2 | verbindliches Soll-Konzept |
+| Staging 1–3 Tage · Archiv = Box | CB2, CB3, CB5 | Spec geschlossen |
+| restic-Retention **14/8/6** | CB2, CB3, CB5 | Vorschlag bestätigt; Live-Justierung nur Ops/Freigabe |
+| Ops-Checkliste Box → Env → Includes → Timer → Monitoring → Rollback | CB3 | Spec geschlossen; Umsetzung = CB7 |
+| Restore-Protokoll (A) UI/Staging · (B) restic Stichprobe · (C) Zert-Pfad | CB4 | Spec geschlossen; Live-Probe = CB7 |
+| Retention-Ist-Matrix (Personal, Recruiting, UI-14, Throttle, Sessions, JTI, Belege ohne Purge) | CB5 | kartiert |
+| Nicht-Ziele (Ollama/Comfy, Shared täglich, SX65 erst, kein neues CRM-Backup-Modul) | CB2 | verbindlich |
+| UI-`BackupService` + Selftests | CB1, Abgrenzung | Ist-Produkt; nicht neu erfinden |
+
+### B — Ops offen (nur Live / Freigabe — kein Code in C2)
+
+| Lücke | Ist | Soll | Nächste Aktion |
+|-------|-----|------|----------------|
+| Storage Box | nicht als bestellt dokumentiert | Hetzner Storage Box + Zugang nur Server/Secret-Store | **CB7** Freigabe |
+| `restic` + Repo | kein dokumentierter init | Paket · Env `0600` · Passphrase offline · `restic init` | **CB7** |
+| Täglicher Server-Dump → Staging | Staging-Ordnerbaum angelegt; **kein** Tages-Cron dokumentiert | Dump je Instanz → `/mnt/data/backup-staging/<datum>/` + Locals-Nebenkopie | **CB7** (Skript/Timer laut CB3) |
+| Off-site-Backup `crm-storage` + Zert-Include | Pfade Ist; **kein** restic-Lauf | täglich inkrementell + Tag `layer=certs` | **CB7** |
+| Timer / systemd oder Cron | nicht als aktiv dokumentiert | Berlin ~02:30 · Lockfile · Log | **CB7** |
+| Monitoring Exit + Quota + Snapshot-Alter | Spec in CB3 | Alarm bei Exit≠0; Quota; letzter Snapshot < ~36 h | **CB7** (Betriebsalarm Ops, nicht CRM-Feature) |
+| Restore-Stichprobe GEX | Protokoll CB4; Live fehlt | Dump-Header + eine Datei (+ optional Zert) nach Staging | **CB7** — **kein** Produktiv-DB-Overwrite ohne Extra-Freigabe |
+| ELSTER-Zert separat im Off-site | mit Storage möglich; kein eigener dokumentierter Lauf | eigener Include/Tag | **CB7** (Pfad laut CB3/CB4) |
+
+### C — Außerhalb C2 / Folge nur benennen (nicht bauen)
+
+| Lücke | Warum nicht C2 | Benannte Folge |
+|-------|----------------|----------------|
+| **KDV Backup/Löschen nach Vertragsende** | E6; Zeile in CB5 **offen** | weiter [`KDV-TODO.md`](KDV-TODO.md) — **kein** stilles Mitbauen; ggf. spätere KDV-Mini-IDs dort, nicht CB* |
+| **SX65 / Robot als Zusatz-Off-site** | bewusst später (CB2 Nicht-Ziel) | Ops/Wachstum nach stabilem restic→Box; keine CB-Code-ID |
+| **Payroll-ELSTER-Ablage** (`storage/payroll/elster/`) | fachlich getrennt; gleiches Vorsichtsprinzip | bei Bedarf **Ops-Include** in CB7-Notiz; kein neues CRM-Modul |
+| **Neues CRM-Backup-Modul / Auto-Purge neuer Datenklassen** | E1, E5, E7 | **nicht** beauftragen, solange Spec+Ops reichen |
+| **PHP/Feature-Code aus C2** | E7: nur wenn konkrete Lücke + **neue** Mini-ID beauftragt | derzeit **keine** PHP-Folge nötig — Spec ok, Engpass = Ops (**CB7**) |
+| Optional später (nur falls nach CB7 noch Produktlücke): z. B. CRM-seitige Backup-Alarm-UI | nicht aus CB1–CB5 abgeleitet als Muss | höchstens **später CB9…** nach Auftrag — **nicht** implementieren |
+
+### D — Empfohlene Reihenfolge ab hier
+
+1. **CB7** (🔴 Freigabe-Satz im Prompt): Box · restic init · Probe Dev-/Test-Instanz · Restore-Stichprobe laut CB4 · Timer · Ergebnisnotiz ohne Secrets.  
+2. **CB8**: Closeout-Haken Parent-Docs (`IQ-STROM` C2, `TODOS`, Verweiszeilen).  
+3. KDV-Vertragsende / SX65 / ggf. CB9… nur nach **eigenem** Auftrag.
+
+### Kurzfazit CB6
+
+Docs-Soll für C2 ist geschlossen (Konzept, Ops-Spec, Restore, Retention). **Offen ist Betrieb:** Storage Box + restic + Dump-Cron + Monitoring + Live-Restore-Probe → **CB7 mit Freigabe**. Code-Folge aus CB1–CB5 **nicht** nötig; KDV-Vertragsende bleibt eigene Serie. Nächste Mini-ID: **CB7** (nur mit Freigabe) bzw. ohne Freigabe nur **CB8** Closeout der Doc-Serie.
+
+---
 
 ## Abgrenzung
 
