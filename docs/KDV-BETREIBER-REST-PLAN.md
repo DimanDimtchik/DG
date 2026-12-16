@@ -4,7 +4,7 @@
 > Betreiber-CRM: **`dg.ganz-om.de`** · KDV = Modul dort · **keine** KDV-Subdomain.  
 > Verweise: [`KDV-TODO.md`](KDV-TODO.md) · [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) · [`KUNDE-SUBDOMAIN-REST-PLAN.md`](KUNDE-SUBDOMAIN-REST-PLAN.md) · [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md) · [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md)
 
-Stand: **2026-12-15**
+Stand: **2026-12-16**
 
 ---
 
@@ -46,7 +46,16 @@ Stand: **2026-12-15**
 | KB2 | [x] 2026-12-15 `contact_id` FK an `dg_kdv_customers` + Formular-Suche + Selftest |
 | KB3 | [x] 2026-12-15 Kundenakte mit Panels Stammdaten/Instanz/Pflichtlücken/Lizenz/Rechnungen/Kommunikation/Support |
 | KB4 | [x] 2026-12-15 Panel Pflichtlücken: lesende Feld-Lücken der Kundeninstanz |
-| KB5–KB14 | [ ] |
+| KB5 | [x] 2026-12-16 Panel Pflichtlücken: fehlende Pflichtnachweise der Kundeninstanz |
+| KB6–KB14 | [ ] |
+
+### KB5 Notiz (2026-12-16)
+
+- `KdvInstanceProofGapService`: Katalog (`CompanyProofStorage`) + aktive Keys → lesbare Zeilen (z. B. „Handelsregisterauszug fehlt“); optional ausgelassen; Ist ohne FA-Bescheid extra
+- Kundeninstanz: `GET /api/kdv/instance-proof-gaps` (Bearer = Lizenzschlüssel) — **nur lesen**, kein Upload
+- Betreiber: `KdvInstanceProofGapsClient` → Panel `kdv-akte-pflichtluecken` Unterabschnitt „Pflichtnachweise“
+- Selftest: `php bin/kdv-kb5-proof-gaps-selftest.php` (Fixture „Handelsregisterauszug fehlt“)
+- **Nicht** in KB5: Erreichbarkeit (KB6), Lizenz-Buttons (KB7), Upload von KDV zur Kundeninstanz
 
 ### KB4 Notiz (2026-12-15)
 
