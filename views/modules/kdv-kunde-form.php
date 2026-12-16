@@ -578,7 +578,143 @@ $pageLead = $isEdit
 
   <div class="dg-panel dg-mt-5" id="kdv-akte-kommunikation">
     <h2>Kommunikation</h2>
-    <p class="dg-muted">folgt</p>
+    <?php
+      $komm = is_array($kdvCommunication ?? null) ? $kdvCommunication : [];
+      $kommContactId = (int) ($komm['contact_id'] ?? $c['contact_id'] ?? 0);
+      $kommCalls = is_array($komm['calls'] ?? null) ? $komm['calls'] : [];
+      $kommMails = is_array($komm['mails'] ?? null) ? $komm['mails'] : [];
+      $kommDocs = is_array($komm['documents'] ?? null) ? $komm['documents'] : [];
+      $kommEmpty = class_exists('KdvContactCommunicationService')
+        ? KdvContactCommunicationService::EMPTY_LABEL
+        : 'Keine Einträge';
+    ?>
+    <p class="dg-field-hint">
+      Telefonate, Mails und Briefe/Dokumente zum verknüpften CRM-Kontakt. Kein separates Ticket-System —
+      Öffnen führt in die bestehende CRM-Ansicht.
+    </p>
+    <?php if ($kommContactId <= 0) : ?>
+      <p class="dg-muted">Kein CRM-Kontakt verknüpft — Kommunikation erscheint erst nach Zuordnung im Panel Stammdaten.</p>
+    <?php else : ?>
+      <details class="dg-form-accordion" open>
+        <summary class="dg-subsection-title">Telefonate</summary>
+        <div class="dg-form-accordion__body">
+          <?php if ($kommCalls === []) : ?>
+            <p class="dg-muted"><?= View::escape($kommEmpty) ?></p>
+          <?php else : ?>
+            <div class="dg-table-wrap">
+              <table class="dg-table dg-table--compact">
+                <thead>
+                  <tr>
+                    <th>Zeit</th>
+                    <th>Richtung</th>
+                    <th>Nummer</th>
+                    <th>Status</th>
+                    <th>Dauer</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <?php foreach ($kommCalls as $callRow) : ?>
+                    <tr>
+                      <td><?= View::escape((string) (($callRow['started_at'] ?? '') !== '' ? $callRow['started_at'] : '—')) ?></td>
+                      <td><?= View::escape((string) ($callRow['direction_label'] ?? '')) ?></td>
+                      <td><?= View::escape((string) ($callRow['phone'] ?? '—')) ?></td>
+                      <td><?= View::escape((string) ($callRow['status'] ?? '')) ?></td>
+                      <td><?= View::escape((string) ($callRow['duration_label'] ?? '—')) ?></td>
+                      <td class="dg-table__actions">
+                        <?php if (!empty($callRow['open_url'])) : ?>
+                          <div class="dg-table__actions-group">
+                            <a class="dg-button dg-button--small" href="<?= View::escape((string) $callRow['open_url']) ?>">Öffnen</a>
+                          </div>
+                        <?php endif; ?>
+                      </td>
+                    </tr>
+                  <?php endforeach; ?>
+                </tbody>
+              </table>
+            </div>
+          <?php endif; ?>
+        </div>
+      </details>
+
+      <details class="dg-form-accordion">
+        <summary class="dg-subsection-title">Mails</summary>
+        <div class="dg-form-accordion__body">
+          <?php if ($kommMails === []) : ?>
+            <p class="dg-muted"><?= View::escape($kommEmpty) ?></p>
+          <?php else : ?>
+            <div class="dg-table-wrap">
+              <table class="dg-table dg-table--compact">
+                <thead>
+                  <tr>
+                    <th>Datum</th>
+                    <th>Richtung</th>
+                    <th>Betreff</th>
+                    <th>Gegenstelle</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <?php foreach ($kommMails as $mailRow) : ?>
+                    <tr>
+                      <td><?= View::escape((string) (($mailRow['activity_at'] ?? '') !== '' ? $mailRow['activity_at'] : '—')) ?></td>
+                      <td><?= View::escape((string) ($mailRow['direction_label'] ?? '')) ?></td>
+                      <td><?= View::escape((string) ($mailRow['subject'] ?? '')) ?></td>
+                      <td><?= View::escape((string) ($mailRow['party'] ?? '—')) ?></td>
+                      <td class="dg-table__actions">
+                        <?php if (!empty($mailRow['open_url'])) : ?>
+                          <div class="dg-table__actions-group">
+                            <a class="dg-button dg-button--small" href="<?= View::escape((string) $mailRow['open_url']) ?>">Öffnen</a>
+                          </div>
+                        <?php endif; ?>
+                      </td>
+                    </tr>
+                  <?php endforeach; ?>
+                </tbody>
+              </table>
+            </div>
+          <?php endif; ?>
+        </div>
+      </details>
+
+      <details class="dg-form-accordion">
+        <summary class="dg-subsection-title">Briefe / Dokumente</summary>
+        <div class="dg-form-accordion__body">
+          <?php if ($kommDocs === []) : ?>
+            <p class="dg-muted"><?= View::escape($kommEmpty) ?></p>
+          <?php else : ?>
+            <div class="dg-table-wrap">
+              <table class="dg-table dg-table--compact">
+                <thead>
+                  <tr>
+                    <th>Datum</th>
+                    <th>Titel</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <?php foreach ($kommDocs as $docRow) : ?>
+                    <tr>
+                      <td><?= View::escape((string) (($docRow['date'] ?? '') !== '' ? $docRow['date'] : '—')) ?></td>
+                      <td><?= View::escape((string) ($docRow['title'] ?? '')) ?></td>
+                      <td><?= View::escape((string) (($docRow['status'] ?? '') !== '' ? $docRow['status'] : '—')) ?></td>
+                      <td class="dg-table__actions">
+                        <?php if (!empty($docRow['open_url'])) : ?>
+                          <div class="dg-table__actions-group">
+                            <a class="dg-button dg-button--small" href="<?= View::escape((string) $docRow['open_url']) ?>">Öffnen</a>
+                          </div>
+                        <?php endif; ?>
+                      </td>
+                    </tr>
+                  <?php endforeach; ?>
+                </tbody>
+              </table>
+            </div>
+          <?php endif; ?>
+        </div>
+      </details>
+    <?php endif; ?>
   </div>
 
   <div class="dg-panel dg-mt-5" id="kdv-akte-support">

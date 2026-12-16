@@ -51,7 +51,17 @@ Stand: **2026-12-16**
 | KB7 | [x] 2026-12-16 Panel Lizenz: Status + Sperren/Entsperren/Prüfen-Reparieren |
 | KB8 | [x] 2026-12-16 Panel Rechnungen: Hosting-/Lizenz-Belege am CRM-Kontakt |
 | KB9 | [x] 2026-12-16 Auto-Sperre ≥3 unbezahlte Hosting-/Lizenz-Rechnungen |
-| KB10–KB14 | [ ] |
+| KB10 | [x] 2026-12-16 Panel Kommunikation: Telefonate / Mails / Briefe am contact_id |
+| KB11–KB14 | [ ] |
+
+### KB10 Notiz (2026-12-16)
+
+- Panel `kdv-akte-kommunikation`: drei Accordion-Blöcke — Telefonate (`CallLogRepository::listForContact`), Mails (`MailLogRepository::listForContact`), Briefe/Dokumente (`WriterDocumentRepository`)
+- Service `KdvContactCommunicationService` · Öffnen → Telefon / Post / Dokumentenverfasser
+- Leerzustand: „Keine Einträge“ · ohne `contact_id`: Hinweis auf Stammdaten-Verknüpfung
+- Selftest: `php bin/kdv-kb10-communication-selftest.php`
+- Nebenbei: `kdvHostingInvoices` + `kdvCrmContact` in Layout-`compact()` (KB8-Nachzug)
+- **Kein** Ticket-System · **Nicht** in KB10: IP-Fehlversuche (KB11), Support-Button (KB12)
 
 ### KB9 Notiz (2026-12-16)
 

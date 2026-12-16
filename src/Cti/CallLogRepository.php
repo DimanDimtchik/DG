@@ -18,6 +18,32 @@ final class CallLogRepository
     }
 
     /**
+     * Anrufe eines Kontakts (neueste zuerst).
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function listForContact(int $contactId, int $limit = 50): array
+    {
+        self::ensureReady();
+        $contactId = max(0, $contactId);
+        $limit = max(1, min(200, $limit));
+        if ($contactId < 1 || !Database::isConfigured()) {
+            return [];
+        }
+        $stmt = Database::pdo()->prepare(
+            'SELECT c.*, ct.display_name AS contact_name
+             FROM dg_call_log c
+             LEFT JOIN dg_contacts ct ON ct.id = c.contact_id
+             WHERE c.contact_id = ?
+             ORDER BY c.started_at DESC, c.id DESC
+             LIMIT ' . $limit
+        );
+        $stmt->execute([$contactId]);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    }
+
+    /**
      * @return array{items: list<array<string, mixed>>, total: int, page: int, per_page: int, total_pages: int, per_page_key: string}
      */
     public static function paginate(int $page = 1, string $perPageKey = ListPagination::DEFAULT, int $hardCap = 2000): array
