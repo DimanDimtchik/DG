@@ -42,8 +42,8 @@ foreach ($panels as $label => $id) {
 kb3_ok(str_contains($src, 'Kundenakte'), 'Seitentitel Kundenakte');
 kb3_ok(!preg_match('/CRM-Version/u', $src), 'Keine CRM-Versionszeile in der Akte');
 kb3_ok(!str_contains($src, 'KB3'), 'View ohne Plan-Code KB3');
-// KB4 füllt Pflichtlücken — übrig: Rechnungen, Kommunikation, Support (mind. 3× „folgt“)
-kb3_ok(substr_count($src, '>folgt<') >= 3, 'Leerhinweise „folgt“ für noch leere Panels');
+// Panels sind nach KB4/KB6–KB12 befüllt — kein „folgt“-Leerhinweis mehr nötig
+kb3_ok(!str_contains($src, '>folgt<'), 'Keine veralteten Leerhinweise „folgt“ in der Akte');
 
 $indexSrc = (string) file_get_contents($root . '/index.php');
 kb3_ok(str_contains($indexSrc, "'Kundenakte'"), 'index.php Titel Kundenakte bei edit');

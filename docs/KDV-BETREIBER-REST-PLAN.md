@@ -601,7 +601,7 @@ Ziel: Serie ist dokumentiert abgenommen; Mensch prüft den PR und merged.
 
 - Shared-Core-Install: Stub + Instanz-Locals + Smoke SI5 ✅  
 - KDV nur auf `dg.ganz-om.de` ✅  
-- Pflichtlücken-Panel statt Versionszeile ✅ (Inhalt KB4/KB5 noch offen)  
+- Pflichtlücken-Panel statt Versionszeile ✅ · KB4 Feld-Lücken ✅ · KB5 Nachweise offen  
 - Lizenz-Buttons + Auto-Sperre ≥3 Hosting/Lizenz ✅  
 - Rechnungen/Kommunikation aus CRM ✅  
 - IP-Throttle-Button; kein User-Lockout ✅  

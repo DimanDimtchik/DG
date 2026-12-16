@@ -131,7 +131,7 @@ kb4_ok(str_contains($autoSrc, 'KdvInstanceFieldGapsClient'), 'Autoload GapsClien
 
 $clientSrc = (string) file_get_contents($root . '/src/Kdv/KdvInstanceFieldGapsClient.php');
 kb4_ok(str_contains($clientSrc, 'http_get_last_response_headers'), 'Client nutzt PHP-8.4-Header-API');
-kb4_ok(str_contains($clientSrc, '$http_response_header'), 'Client fällt auf PHP-8.3-Header zurück');
+kb4_ok(!str_contains($clientSrc, '$http_response_header'), 'Client ohne deprecated $http_response_header');
 kb4_ok(!str_contains($clientSrc, 'Body vorhanden = 200'), 'Kein Status-Raten bei fehlenden Headern');
 
 $httpGet = new ReflectionMethod(KdvInstanceFieldGapsClient::class, 'httpGet');

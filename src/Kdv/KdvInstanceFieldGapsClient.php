@@ -134,14 +134,10 @@ final class KdvInstanceFieldGapsClient
 
         $raw = @file_get_contents($url, false, $ctx);
         $status = 0;
-        // PHP 8.4+: http_get_last_response_headers(); sonst lokale $http_response_header (PHP 8.3).
-        $responseHeaders = [];
-        if (function_exists('http_get_last_response_headers')) {
-            $got = http_get_last_response_headers();
-            $responseHeaders = is_array($got) ? $got : [];
-        } elseif (isset($http_response_header) && is_array($http_response_header)) {
-            $responseHeaders = $http_response_header;
-        }
+        // Wie KB6/KB11: nur http_get_last_response_headers() (PHP 8.4+), keine deprecated Auto-Variable.
+        $responseHeaders = function_exists('http_get_last_response_headers')
+            ? (http_get_last_response_headers() ?: [])
+            : [];
         if (isset($responseHeaders[0]) && preg_match('/\s(\d{3})\s/', (string) $responseHeaders[0], $m)) {
             $status = (int) $m[1];
         }
