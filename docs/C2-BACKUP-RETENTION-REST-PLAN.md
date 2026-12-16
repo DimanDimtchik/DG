@@ -39,7 +39,7 @@ Stand: **2026-12-16**
 | CB0 | [x] 2026-12-16 Plan angelegt + Verweise TODOS / IQ-STROM |
 | CB1 | [x] 2026-12-16 Ist-Inventar Schichten (Docs) |
 | CB2 | [x] 2026-12-16 Verbindliches Backup-Konzept Hetzner (Docs, verdichtet) |
-| CB3 | [ ] Ops-Spec Storage Box + restic (Docs; Live = Freigabe) |
+| CB3 | [x] 2026-12-16 Ops-Spec Storage Box + restic (Docs; Live = Freigabe) |
 | CB4 | [ ] Restore-Protokoll GEX (Docs) |
 | CB5 | [ ] Retention-/Löschkonzepte-Übersicht (Docs) |
 | CB6 | [ ] Lückenliste Ist vs Soll (Docs; ggf. Folge-IDs nur benennen) |
@@ -256,7 +256,127 @@ Instanz-UI (BackupService)
   → storage/backups/ (max. 14)   ← parallel, kein Ersatz
 ```
 
-**Nächste Docs:** CB3 = Ops-Spec (Checkliste/Includes/Timer) · CB4 = Restore-Protokoll · CB5 = Retention-Matrix.
+**Nächste Docs:** CB4 = Restore-Protokoll · CB5 = Retention-Matrix · Live Box/restic = **CB7 + Freigabe**.
+
+---
+
+## CB3 — Ops-Spec Storage Box + restic
+
+> Stand **2026-12-16**. Ausführbare Ops-Checkliste für Schicht B (Server/Off-site) laut CB2.  
+> **Kein Live-Lauf in dieser Mini-ID.** Jeder Schritt mit 🔴 = erst nach ausdrücklicher Freigabe (Prompt wie CB7).  
+> Secrets nur **Platzhalter** — echte Passphrasen/Zugänge nur Server + Secret-Store, nie Git/Chat.
+
+### 0. Voraussetzungen (ohne Live-Schreiben)
+
+| # | Check | Hinweis |
+|---|--------|---------|
+| 0.1 | GEX45 erreichbar, Shared Core Ist | `/var/www/dg-crm/` · Platten [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) |
+| 0.2 | Staging-Pfad existiert | `/mnt/data/backup-staging/` (NVMe B) |
+| 0.3 | Instanz-Liste bekannt | `…/instances/<fqdn>/` · DB-Name je Instanz · `crm-storage/<fqdn>/` |
+| 0.4 | Konzept gelesen | CB2 + [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) + SC6a |
+| 0.5 | Freigabe für Live | nur CB7-Prompt mit Freigabe-Satz |
+
+### 1. Storage Box (Zugang) — 🔴 Freigabe nötig
+
+| Schritt | Soll | Platzhalter / Ort |
+|---------|------|-------------------|
+| Box bestellen | Hetzner Storage Box (SFTP/REST); Quota nach Datenvolumen + Puffer | Robot/Cloud-Console — **nicht** in Git |
+| User / Host | Box-Zugang nur auf Server | `uXXXXXX` · `uXXXXXX.your-storagebox.de` |
+| Auth | SSH-Key **oder** Passwort nur Secret-Store | Key: `/root/.ssh/…` oder deploy-User; **kein** Key-Material committen |
+| Zielordner auf Box | eigenes Repo-Verzeichnis | z. B. `/home/restic-dg-crm/` (Box-seitig) |
+| Firewall | nur GEX→Box nötig; kein öffentliches Repo | — |
+
+Robot Backup Space = optionaler Zusatz, ersetzt restic nicht. SX65 = später.
+
+### 2. restic auf GEX — 🔴 Freigabe nötig
+
+| Schritt | Soll | Platzhalter |
+|---------|------|-------------|
+| Paket | `restic` auf GEX installieren (Distro-Paket oder offizielles Binary) | Version notieren in CB7-Ergebnisnotiz |
+| Env-Datei | nur Server, mode `0600`, Owner root/deploy | z. B. `/etc/dg-crm/restic.env` (**nicht** unter `/var/www/`, **nicht** Git) |
+| Repo-URL | SFTP (oder REST) zur Box | `RESTIC_REPOSITORY=sftp:uXXXXXX@uXXXXXX.your-storagebox.de:restic-dg-crm` |
+| Passphrase | stark, einmalig; **offline** (Papier/Secret-Store) + Datei auf Server | `RESTIC_PASSWORD_FILE=/etc/dg-crm/restic-password` · Inhalt nie in Chat |
+| Init | `restic init` einmalig gegen leeres Repo | bei Verlust der Passphrase = Repo **unbrauchbar** |
+| Probe | `restic snapshots` nach init (leer ok) | Exit 0 |
+
+**Verboten:** Passphrase in Cron-Zeile, in Git, in Chat, in CRM-Locals, in Shared-Code.
+
+### 3. Include-Pfade (je Schicht)
+
+> Eine Instanz = eigene DB + eigener Storage-Ordner. Nie Mandanten in einem Dump vermischen.  
+> Tags empfohlen: `layer=db` · `layer=storage` · `layer=locals` · `layer=certs` · `fqdn=<host>`.
+
+| Schicht | Quelle (Host-Pfad) | Staging? | restic-Include / Befehlsskizze | Exclude |
+|---------|-------------------|----------|--------------------------------|---------|
+| **DB** | MariaDB je `<fqdn>` | **ja** → `/mnt/data/backup-staging/<YYYY-MM-DD>/<fqdn>/database.sql` (o. ä.) | Staging-Dump-Ordner des Tages | fremde DBs; Live-`/var/lib/mysql` nicht roh in restic |
+| **Locals** | `/var/www/dg-crm/instances/<fqdn>/config/*.local.php` (+ `users.php` / `license.php` falls da) | Nebenkopie zum Dump ok | dieselben Dateien / Staging-Nebenordner | `shared/config/` |
+| **Belege** | `/mnt/data/crm-storage/<fqdn>/` | **nein** (schon NVMe B) | direkt `restic backup …/crm-storage/<fqdn>` | `cache/`, transient temp; UI-`backups/` optional (Schicht A, max. 14 — kein Pflichtziel) |
+| **ELSTER-Zert.** | unter Storage: `…/crm-storage/<fqdn>/elster/` (`.pfx` via `ElsterCertificateStorage`) | getrennt behandeln | **eigener** Lauf oder `--tag layer=certs` / Pfad nur `…/elster/` | Klartext-PIN; nie unverschlüsselt außerhalb restic/Secret-Store |
+| **Shared-Code** | `/var/www/dg-crm/shared/` | nein | **kein** täglicher Pflicht-Include | Deploy/Git reicht |
+| **Stub** | `…/instances/<fqdn>/public/` | nein | optional selten | neu legbar aus Deploy |
+| **Logs** | `…/instances/<fqdn>/logs/` | nein | optional | kein Pflichtziel |
+| **Nicht** | Ollama/Comfy unter `/mnt/data/` | — | **kein** Include | neu ladbar |
+
+**Dump-Vorlauf (Skizze, Live = Freigabe):** vor restic je Instanz `mysqldump`/`mariadb-dump` → Staging; Locals daneben kopieren; danach restic auf Staging + `crm-storage` + Zert-Pfad.
+
+### 4. Repo-Ort & Retention (Soll)
+
+| Punkt | Soll |
+|-------|------|
+| Ein Repo | ein restic-Repo für CRM-GEX (alle Instanzen als getrennte Pfade/Tags) — **kein** Repo pro Kunde nötig |
+| Staging-Retention | lokal **1–3 Tage**, dann löschen (Archiv = Box) |
+| restic forget | Vorschlag: `--keep-daily 14 --keep-weekly 8 --keep-monthly 6` (Justierung CB5/Ops) |
+| prune | nach `forget`, nicht parallel zu laufendem Backup |
+
+### 5. Timer / Cron-Skizze — 🔴 Freigabe nötig zum Aktivieren
+
+| Variante | Skizze | Zeitzone |
+|----------|--------|----------|
+| **Bevorzugt** | systemd `dg-crm-restic.service` + `dg-crm-restic.timer` | `OnCalendar=*-*-* 02:30:00` · `Timezone=Europe/Berlin` |
+| Alternative | root-cron: `30 2 * * * /usr/local/sbin/dg-crm-restic-backup.sh` | Server auf Berlin oder `TZ=Europe/Berlin` |
+| Ablauf Skript | (1) Dumps→Staging · (2) `restic backup` Staging+storage+certs · (3) `forget`+`prune` (nicht jede Nacht zwingend prune) · (4) Staging >3 Tage löschen · (5) Exit-Code loggen | Log z. B. `/var/log/dg-crm/restic.log` |
+| Parallelität | ein Job zur Zeit; Lockfile/`flock` | kein zweites Backup gegen dasselbe Repo |
+
+Unit-/Skript-Dateien liegen **nur auf dem Server** (nicht Pflicht in Git). CRM-UI-`BackupService` bleibt unberührt (Schicht A).
+
+### 6. Monitoring
+
+| Signal | Soll | Aktion bei Fehler |
+|--------|------|-------------------|
+| Job-Exit | Exit ≠ 0 → Alarm (Mail/Monitoring) | Log lesen; Job nicht still ignorieren |
+| Letzter Snapshot | `restic snapshots --latest` / Alter < ~36 h | manuell nachziehen |
+| Box-Quota | freie Quota prüfen (SFTP/Robot-UI) | bei >80 %: forget/prune oder Quota erhöhen; keine stillen Full-Fails |
+| Staging-Füllstand | NVMe B; bei **>85 %** Belegjahre auf Box archivieren ([`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md)) | nicht „mehr Staging auf dieselbe Platte“ |
+| Zert-Lauf | mind. regelmäßig + nach Upload | eigener Tag/Pfad sichtbar in snapshots |
+
+### 7. Rollback / Abbruch-Hinweise
+
+| Situation | Vorgehen |
+|-----------|----------|
+| Fehlgeschlagener `backup`-Lauf | Staging belassen; Fehler beheben; Job erneut — **kein** `forget`/`prune` blind |
+| Falsche Passphrase / Repo korrupt | Repo gilt als verloren ohne Passphrase; Neu-`init` nur mit Freigabe; alte Box-Daten ggf. quarantänen |
+| Falsche Instanz gesichert | Snapshot-ID notieren; Restore nur gezielt (Protokoll **CB4**); Produktiv-DB nie überschreiben ohne Freigabe |
+| Timer zu aggressiv | Timer stoppen (`systemctl stop …timer`); Cron-Zeile auskommentieren; Staging-Retention prüfen |
+| Box voll | Upload stoppt; Quota/Retention; ältere Snapshots forget nach Policy |
+| Zurück zu nur Schicht A | UI-Backup läuft weiter; Schicht B deaktivieren ändert nichts an Instanz-`storage/backups/` |
+
+**Restore-Stichprobe** (Datei + Dump-Header): Spezifikation **CB4**; Live-Probe **CB7 + Freigabe** — nicht gegen Produktiv-DB ohne Freigabe.
+
+### 8. Live-Checkliste (nur CB7)
+
+Kurzübernahme für den Freigabe-Lauf (Details oben):
+
+1. 🔴 Box gebucht · Zugang nur Secret-Store/Server  
+2. 🔴 `restic` installiert · Env + Passphrase-Datei `0600` · offline-Kopie Passphrase  
+3. 🔴 `restic init` · leeres Repo bestätigt  
+4. 🔴 Probe: Dump einer **Dev-/Test-Instanz** → Staging → `restic backup` (Tags)  
+5. 🔴 Restore-Stichprobe laut CB4 (Datei + Dump-Header), nicht Produktiv-Overwrite  
+6. 🔴 Timer aktivieren · einen erfolgreichen Exit + Quota-Check dokumentieren  
+7. Ergebnis + Datum in Plan-Notiz (CB7) — **keine** Secrets
+
+### Kurzfazit CB3
+
+Ops-Pfad ist spezifiziert (Box → Env/Passphrase → Includes → Timer → Monitoring → Rollback). **Umsetzung auf GEX = CB7 mit Freigabe.** Nächste Docs: **CB4** Restore-Protokoll, dann CB5 Retention-Matrix.
 
 ---
 
@@ -291,7 +411,7 @@ Instanz-UI (BackupService)
 |-------|--------|
 | [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) | Parent C2 |
 | [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) | SC6a Backup-Matrix |
-| [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) | Off-site-Skizze |
+| [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) | Off-site-Skizze · Verweis Ops-Spec CB3 |
 | [`BACKUP-RESTORE-TEST.md`](BACKUP-RESTORE-TEST.md) | UI-/Dev-Restore-Notiz |
 | [`CRON-AUTOSTART.md`](CRON-AUTOSTART.md) | Tages-Backup + Purge-Trigger |
 | [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) | Staging-Pfade / Platten |
