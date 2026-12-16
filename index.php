@@ -12014,10 +12014,17 @@ switch ($path) {
                 $kdvReachabilityResult = null;
                 $kdvCriticalErrorsResult = null;
                 $kdvHostingInvoices = [];
+                $kdvCommunication = [
+                    'contact_id' => 0,
+                    'calls' => [],
+                    'mails' => [],
+                    'documents' => [],
+                ];
                 if ($action === 'edit' && is_array($customer) && !empty($customer['id'])) {
                     $kdvReachabilityResult = KdvInstanceReachabilityClient::checkForCustomer($customer);
                     $kdvCriticalErrorsResult = KdvInstanceCriticalErrorsClient::fetchForCustomer($customer);
                     $kdvHostingInvoices = KdvHostingInvoiceService::listForCustomer($customer);
+                    $kdvCommunication = KdvContactCommunicationService::buildForCustomer($customer, $user);
                 }
                 $contentTemplate = 'modules/kdv-kunde-form';
                 $title = $action === 'edit' ? 'Kundenakte' : 'Neuer SaaS-Kunde';
@@ -14227,6 +14234,14 @@ switch ($path) {
         $kdvFirmOptions = $kdvFirmOptions ?? [];
         $kdvReachabilityResult = $kdvReachabilityResult ?? null;
         $kdvCriticalErrorsResult = $kdvCriticalErrorsResult ?? null;
+        $kdvHostingInvoices = $kdvHostingInvoices ?? [];
+        $kdvCrmContact = $kdvCrmContact ?? null;
+        $kdvCommunication = $kdvCommunication ?? [
+            'contact_id' => 0,
+            'calls' => [],
+            'mails' => [],
+            'documents' => [],
+        ];
         $predecessor = $predecessor ?? null;
         $umfirmForm = $umfirmForm ?? [];
         $umfirmChecklist = $umfirmChecklist ?? [];
@@ -14646,8 +14661,11 @@ switch ($path) {
             'customers',
             'kdvOrgOptions',
             'kdvFirmOptions',
+            'kdvCrmContact',
             'kdvReachabilityResult',
             'kdvCriticalErrorsResult',
+            'kdvHostingInvoices',
+            'kdvCommunication',
             'predecessor',
             'umfirmForm',
             'umfirmChecklist',
