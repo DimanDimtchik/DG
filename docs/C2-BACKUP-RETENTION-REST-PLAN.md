@@ -41,7 +41,7 @@ Stand: **2026-12-16**
 | CB2 | [x] 2026-12-16 Verbindliches Backup-Konzept Hetzner (Docs, verdichtet) |
 | CB3 | [x] 2026-12-16 Ops-Spec Storage Box + restic (Docs; Live = Freigabe) |
 | CB4 | [x] 2026-12-16 Restore-Protokoll GEX (Docs) |
-| CB5 | [ ] Retention-/Löschkonzepte-Übersicht (Docs) |
+| CB5 | [x] 2026-12-16 Retention-/Löschkonzepte-Übersicht (Docs) |
 | CB6 | [ ] Lückenliste Ist vs Soll (Docs; ggf. Folge-IDs nur benennen) |
 | CB7 | [ ] Live-Ops erster Lauf + Restore-Stichprobe (🔴 Freigabe) |
 | CB8 | [ ] Closeout Statushaken Parent-Docs |
@@ -214,7 +214,7 @@ Kein PHP. Kein neues Live-Ops. PR ohne Merge.
 |-------|------|
 | Ziel | **Hetzner Storage Box** (SFTP/REST); Robot Backup nur Zusatz; **SX65** später / Wachstum |
 | Werkzeug | **restic** (verschlüsselt, inkrementell) von GEX → Box |
-| Retention (Vorschlag) | täglich · **14** täglich · **8** wöchentlich · **6** monatlich (Justierung später in CB5/Ops) |
+| Retention (Vorschlag) | täglich · **14** täglich · **8** wöchentlich · **6** monatlich (**CB5 bestätigt**; Live-Justierung nur Ops/Freigabe) |
 | Secrets | Passphrase / Box-Zugang nur Server + Secret-Store — **nie** Git/Chat |
 | Live | Bestellung, `restic init`, Timer = **CB7 + ausdrückliche Freigabe** |
 
@@ -256,7 +256,7 @@ Instanz-UI (BackupService)
   → storage/backups/ (max. 14)   ← parallel, kein Ersatz
 ```
 
-**Nächste Docs:** CB4 = Restore-Protokoll ✅ · CB5 = Retention-Matrix · Live Box/restic = **CB7 + Freigabe**.
+**Nächste Docs:** CB4 = Restore-Protokoll ✅ · CB5 = Retention-Matrix ✅ · CB6 = Lückenliste · Live Box/restic = **CB7 + Freigabe**.
 
 ---
 
@@ -325,7 +325,7 @@ Robot Backup Space = optionaler Zusatz, ersetzt restic nicht. SX65 = später.
 |-------|------|
 | Ein Repo | ein restic-Repo für CRM-GEX (alle Instanzen als getrennte Pfade/Tags) — **kein** Repo pro Kunde nötig |
 | Staging-Retention | lokal **1–3 Tage**, dann löschen (Archiv = Box) |
-| restic forget | Vorschlag: `--keep-daily 14 --keep-weekly 8 --keep-monthly 6` (Justierung CB5/Ops) |
+| restic forget | **CB5 bestätigt:** `--keep-daily 14 --keep-weekly 8 --keep-monthly 6` (Live-Justierung nur Ops/Freigabe) |
 | prune | nach `forget`, nicht parallel zu laufendem Backup |
 
 ### 5. Timer / Cron-Skizze — 🔴 Freigabe nötig zum Aktivieren
@@ -376,7 +376,7 @@ Kurzübernahme für den Freigabe-Lauf (Details oben):
 
 ### Kurzfazit CB3
 
-Ops-Pfad ist spezifiziert (Box → Env/Passphrase → Includes → Timer → Monitoring → Rollback). **Umsetzung auf GEX = CB7 mit Freigabe.** Restore-Protokoll = **CB4** ✅; nächste Docs: CB5 Retention-Matrix.
+Ops-Pfad ist spezifiziert (Box → Env/Passphrase → Includes → Timer → Monitoring → Rollback). **Umsetzung auf GEX = CB7 mit Freigabe.** Restore-Protokoll = **CB4** ✅; Retention-Matrix = **CB5** ✅.
 
 ---
 
@@ -526,22 +526,44 @@ Tags laut CB3 (`layer=db|storage|locals|certs`, `fqdn=…`) gezielt nutzen — n
 
 ### Kurzfazit CB4
 
-Restore ist spezifiziert für **(A)** UI/Staging-Instanz, **(B)** restic Datei+Dump-Header, **(C)** ELSTER-Zert-Pfad — inkl. Staging-Default und Produktiv-Verbot ohne Freigabe. **Live-Probe = CB7.** Nächste Docs: **CB5** Retention-Matrix.
+Restore ist spezifiziert für **(A)** UI/Staging-Instanz, **(B)** restic Datei+Dump-Header, **(C)** ELSTER-Zert-Pfad — inkl. Staging-Default und Produktiv-Verbot ohne Freigabe. **Live-Probe = CB7.** Retention-Matrix = **CB5** ✅.
 
 ---
 
-## CB5 Platzhalter — Retention-Matrix (füllt CB5)
+## CB5 — Retention- / Löschkonzepte-Übersicht
 
-| Thema | Service / Ort | Frist / Trigger | Status |
-|-------|---------------|-----------------|--------|
-| Mitarbeiter nach Austritt | `EmployeeRetentionService` | 10 Jahre · Jan 1.–14. bei CRM-Zugriff | Ist — Details CB5 |
-| Bewerber/Absage | `RecruitingRetentionService` | nach `retention_until` · täglich | Ist — Details CB5 |
-| UI-Backup-Ordner | `BackupService` | max. 14 Ordner | Ist — Details CB5 |
-| Server-Staging | `/mnt/data/backup-staging/` | Soll 1–3 Tage | Spec PB3b — Live CB7 |
-| Off-site restic | Storage Box | Soll 14/8/6 (PB3b) | Spec — Live CB7 |
-| KDV nach Vertragsende | — | — | **offen** (nicht still bauen) |
+> Stand **2026-12-16**. **Ist-Matrix** der vorhandenen Fristen/Trigger + klare Lücken.  
+> Kein neues Lösch-Feature (E5/E7). Keine Secrets. Live Box/`forget` = **CB7 + Freigabe**.  
+> Quellen: `EmployeeRetentionService` · `RecruitingRetentionService` · `BackupService` · `LoginThrottle` · CB2/CB3 · [`CRON-AUTOSTART.md`](CRON-AUTOSTART.md) · [`RECRUITING-DSGVO-DSB.md`](RECRUITING-DSGVO-DSB.md) · [`KDV-TODO.md`](KDV-TODO.md).
+
+### Matrix
+
+| Thema | Service / Ort | Frist | Trigger | GoBD / DSGVO-Hinweis | Status |
+|-------|---------------|-------|---------|----------------------|--------|
+| **Mitarbeiter nach Austritt** | `EmployeeRetentionService` · `EmployeeData::computeRetentionUntil` · Kontakt `employee_data` / Dateien | **10 Jahre** ab `exit_date` (`RETENTION_YEARS = 10`) | CRM `/app`: `runOnCrmAccess()` nur **1.–14. Januar**, max. 1×/Sitzung; optional `cron.php?job=employee-retention` / CLI `bin/db-purge-expired-employees.php`; zusätzlich `applyIfExpired` beim Kontakt-Lesen im Fenster | DSGVO: Personaldaten nach Zweckende löschen; **10 J.** übliche Personal-/Nachweis-Praxis (kein Ersatz für steuerliche Belegaufbewahrung). **Wirkung:** Mitarbeiterprofil + Dateien weg; Kontaktstamm bleibt, Rolle → Kunde. Log: `storage/logs/cron-purge.log` | **Ist** |
+| **Bewerber / Absage** | `RecruitingRetentionService` · `dg_job_applications.retention_until` · `RecruitingPrivacySettings` | Feld `retention_until`; Default **6 Monate** nach Absage/Zurückgezogen (Instanz **1–24** Monate) | Täglich 1× `runIfDue()` in `App::boot()`; optional `cron.php?job=recruiting-retention` | DSGVO / AGG-Rechtsverteidigung; **nicht** GoBD. Laufend/hired **nicht** auto-löschen. Löscht Bewerbung + Dateien + Events; Bewerber nur ohne weitere Akte. Fach: [`RECRUITING-DSGVO-DSB.md`](RECRUITING-DSGVO-DSB.md) | **Ist** |
+| **UI-Backup-Ordner** | `BackupService` → `storage/backups/` | max. **14** Ordner (`MAX_BACKUPS`) ≈ ~2 Wochen bei täglichem Lauf | `runIfDue()` erster Request/Tag; Cleanup nach erfolgreichem Backup | Hilfs-Dump inkl. personenbezogener Instanzdaten — **kein** Off-site-Ersatz, **kein** GoBD-Archiv. Ältere Ordner werden gelöscht | **Ist** |
+| **Server-Staging** | `/mnt/data/backup-staging/` (NVMe B) | **1–3 Tage**, dann weg | Timer/Skript laut CB3 (nach Backup); Archiv = Box | Kurzlebig; enthält Dumps/Locals — Zugriff nur Ops. Kein monatelanges Archiv auf NVMe | **Spec** (Live CB7) |
+| **Off-site restic** | Hetzner Storage Box · `restic forget`/`prune` | **bestätigt:** `--keep-daily 14 --keep-weekly 8 --keep-monthly 6` | Nacht-Job nach Backup (CB3); prune nicht jede Nacht zwingend | Disaster-Recovery. **GoBD-Aufbewahrung von Belegen** läuft über Live-`crm-storage`/DB (kein Auto-Löschen dort) — `forget` steuert nur Snapshot-Anzahl auf der Box, nicht die gesetzliche Belegpflicht in der Instanz | **Spec** (Live CB7) |
+| **Login-Throttle** | `LoginThrottle` · Tabelle `dg_login_attempts` | Einträge **älter als 7 Tage** löschen; Sperre **5**/15 Min bzw. **20**/24 h | `cleanup()` bei `check()` / Listen | Sicherheit / Missbrauchsschutz — **keine** Personalakte, kein GoBD-Thema | **Ist** |
+| **Stempeluhr-Sessions** | `TimeKioskPinRepository::purgeExpiredSessions` · `dg_time_kiosk_sessions` | bis `expires_at` | bei Kiosk-Zugriff | Session-Sicherheit; Stempel-/HR-Aufbewahrung folgt Mitarbeiter-/FiBu-Regeln, nicht diesem Purge | **Ist** |
+| **Firm-SSO JTI** | `FirmSsoService` (Settings-Store) | Ablauf `exp` (+ Puffer); Store-Cap ~500 | bei JTI-Prüfung | Replay-Schutz Multi-Firma — kurzlebig, kein Archiv | **Ist** |
+| **Belege / Buchhaltung / `crm-storage`** | Instanz-DB + `/mnt/data/crm-storage/<fqdn>/` | **kein Auto-Lösch-Job** im CRM | — | **GoBD / AO:** handels-/steuerliche Aufbewahrung (typ. **10** bzw. **8** Jahre je Unterlage) — bewusst **kein** stilles Löschen von Belegen/Journal. Backup (UI/restic) sichert, ersetzt die Frist nicht | **Ist** (kein Purge) |
+| **KDV nach Vertragsende** | Betreiber / Kundeninstanz | Frist **nicht** definiert | — | Eigene Lücke: Backup pro Kunde + Löschen nach Vertragsende — [`KDV-TODO.md`](KDV-TODO.md). **Nicht** C2-Code, nicht still mitbauen (E6) | **offen** |
+
+### Regeln (kurz)
+
+1. Retention-Doc = **Ist + Lücken** — keine neue Datenklasse ohne Freigabe löschen.  
+2. Schicht A (UI-14) ≠ Schicht B (Staging 1–3 Tage ≠ restic 14/8/6).  
+3. restic-Retention **14/8/6** ist der verbindliche Vorschlag für CB7; Abweichung nur mit Ops-Freigabe.  
+4. KDV-Vertragsende bleibt **offen** außerhalb dieser Serie.
+
+### Kurzfazit CB5
+
+Lösch-/Aufbewahrungs-Ist ist kartiert: Personal **10 J.** (Januar-Fenster), Recruiting **6 Mon.** (konfigurierbar), UI-Backups **14**, Security-Kurzfristen (Login 7 Tage / Sessions / JTI), Staging **1–3 Tage**, restic **14/8/6**. Belege ohne Auto-Purge (GoBD). **Offene Zeile:** KDV nach Vertragsende. Nächste Docs: **CB6** Lückenliste.
 
 ---
+
 
 ## Abgrenzung
 

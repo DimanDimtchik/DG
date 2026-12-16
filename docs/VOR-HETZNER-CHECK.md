@@ -114,7 +114,7 @@ Perspektive: GoBD · UStG · Belegpflicht · Datenschutz · Handelsregister-Anga
 | § 19 Kleinunternehmer-Hinweis | ✅ Firmendaten → Steuerliche Sonderfälle | Produktiv aktivieren wenn zutreffend |
 | Skonto / Mahnung / Teilzahlung | ✅ | Smoke-Test |
 | Unveränderbarkeit / Änderungsnachweis | ✅ Ausgang Revision; Eingang nach Buchung gesperrt; manuelle Buchung = Storno/Gegenbuchung | Smoke auf Instanz; siehe `FIBU-VERKAUFSREIFE.md` |
-| Aufbewahrung Belegdateien | ✅ Storage pro Instanz | C2 Backup-Konzept **CB2** [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) (Was/Wo/Off-site); Retention-Matrix **CB5** |
+| Aufbewahrung Belegdateien | ✅ Storage pro Instanz | C2 Backup-Konzept **CB2** [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) (Was/Wo/Off-site); Retention-Matrix **CB5 ✅** (kein Auto-Löschen Belege) |
 | DATEV / UStVA / ELSTER | ✅ / ELSTER live blockiert | Nach Hetzner ERiC |
 
 ### Datenschutz / Website
@@ -124,7 +124,7 @@ Perspektive: GoBD · UStG · Belegpflicht · Datenschutz · Handelsregister-Anga
 | Rechtstexte (Impressum, DSGVO, AGB …) | ✅ Mehrprodukt | Inhalte je Instanz prüfen |
 | Wartungsmodus + Kontakt | ✅ | — |
 | Auftragsverarbeitung / TOMs | 📄 Checkliste ✅ PA3d · Signatur ⬜ | [`HETZNER-AVV-TOM-CHECKLISTE.md`](HETZNER-AVV-TOM-CHECKLISTE.md) |
-| Löschkonzepte (Mitarbeiterdaten-Cron) | ✅ teilweise | C2 Retention-Übersicht **CB5** [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) |
+| Löschkonzepte (Mitarbeiterdaten-Cron) | ✅ Matrix | C2 Retention-Übersicht **CB5 ✅** [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) (KDV-Vertragsende weiter offen) |
 
 ### Sonstiges
 
