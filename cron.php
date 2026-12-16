@@ -158,5 +158,28 @@ if (($_GET['job'] ?? '') === 'tld-list-update') {
     exit;
 }
 
+if (($_GET['job'] ?? '') === 'kdv-unpaid-invoice-block') {
+    if (!CronSettings::isAuthorized($_GET['token'] ?? null)) {
+        http_response_code(403);
+        echo "Forbidden.\n";
+        exit;
+    }
+
+    if (!Database::isConfigured()) {
+        http_response_code(500);
+        echo "Datenbank nicht konfiguriert.\n";
+        exit;
+    }
+
+    $result = KdvUnpaidInvoiceBlockService::runAutomatic();
+    echo date('c') . ' kdv-unpaid-invoice-block: blocked=' . $result['blocked']
+        . ', unblocked=' . $result['unblocked']
+        . ', skipped=' . $result['skipped'] . "\n";
+    foreach ($result['errors'] as $error) {
+        echo 'FEHLER: ' . $error . "\n";
+    }
+    exit;
+}
+
 http_response_code(404);
 echo "Unbekannter Job.\n";

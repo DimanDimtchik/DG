@@ -215,4 +215,36 @@ final class KdvHostingInvoiceService
 
         return $bucket === 'open' || $bucket === 'partial';
     }
+
+    /**
+     * Anzahl noch nicht vollständig bezahlter Hosting-/Lizenz-Rechnungen.
+     *
+     * @param list<array<string, mixed>>|null $rows optional bereits geladene Panel-Zeilen
+     */
+    public static function countUnpaidForContact(int $contactId, ?array $rows = null): int
+    {
+        $list = $rows ?? self::listForContact($contactId);
+        $n = 0;
+        foreach ($list as $row) {
+            if (is_array($row) && self::isUnpaidRow($row)) {
+                $n++;
+            }
+        }
+
+        return $n;
+    }
+
+    /**
+     * @param array<string, mixed> $customer
+     * @param list<array<string, mixed>>|null $rows
+     */
+    public static function countUnpaidForCustomer(array $customer, ?array $rows = null): int
+    {
+        $contactId = (int) ($customer['contact_id'] ?? 0);
+        if ($contactId <= 0) {
+            return 0;
+        }
+
+        return self::countUnpaidForContact($contactId, $rows);
+    }
 }
