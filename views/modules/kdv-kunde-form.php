@@ -784,7 +784,27 @@ $pageLead = $isEdit
 
   <div class="dg-panel dg-mt-5" id="kdv-akte-support">
     <h2>Support</h2>
-    <p class="dg-muted">folgt</p>
+    <?php
+      /** @var array{url?: string, source?: string}|null $kdvSupportView */
+      $supportView = is_array($kdvSupportView ?? null) ? $kdvSupportView : null;
+      $supportViewUrl = is_array($supportView)
+          ? trim((string) ($supportView['url'] ?? ''))
+          : '';
+      if ($supportViewUrl === '') {
+          $supportViewUrl = KdvSupportViewService::DEFAULT_URL;
+      }
+    ?>
+    <div class="dg-btn-row">
+      <a class="dg-button dg-button--primary"
+         href="<?= View::escape($supportViewUrl) ?>"
+         target="_blank"
+         rel="noopener">Support-Ansicht öffnen</a>
+    </div>
+    <p class="dg-muted dg-mt-2">
+      Öffnet die Support-Ansicht zum Bildschirm zuschauen in einem neuen Tab.
+      Die Adresse kommt aus der Kundennotiz, der KDV-Einstellung oder dem Standard.
+      Live-Übertragung startet erst, wenn der Kunde die Freigabe erteilt hat.
+    </p>
   </div>
   <?php endif; ?>
 </div>

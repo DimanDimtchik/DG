@@ -53,7 +53,26 @@ Stand: **2026-12-16**
 | KB9 | [x] 2026-12-16 Auto-Sperre ≥3 unbezahlte Hosting-/Lizenz-Rechnungen |
 | KB10 | [x] 2026-12-16 Panel Kommunikation: Telefonate / Mails / Briefe am contact_id |
 | KB11 | [x] 2026-12-16 Panel Instanz: Login-Schutz IP-Fehlversuche + Entsperren |
-| KB12–KB14 | [ ] |
+| KB12 | [x] 2026-12-16 Panel Support: Button „Support-Ansicht öffnen“ + Spec |
+| KB13–KB14 | [ ] |
+
+### KB12 Notiz (2026-12-16)
+
+- Panel `kdv-akte-support`: Katalog-Button **„Support-Ansicht öffnen“** (`target=_blank`)
+- URL: `KdvSupportViewService` — Kunden-`notes` JSON `support_view_url` → `KdvConfig` `support_view_url` → Default `/app?page=support-zuschauen`
+- Hilfetext unter dem Button; Live-Stream **nicht** Pflicht
+- Selftest: `php bin/kdv-kb12-support-view-selftest.php`
+- Spec: Abschnitt **KB12 Spec** unten (nur self-host)
+
+### KB12 Spec (Support-Ansicht — Technik)
+
+1. Support-Ansicht läuft **self-host** im eigenen CRM bzw. auf eigener Infrastruktur.
+2. **Kein** Cloud-Key-SaaS und keine Fremd-API mit Pflicht-Konto (z. B. TeamViewer/AnyDesk-Cloud, bezahlte Relay-Dienste mit API-Key).
+3. Erlaubt: vorhandene CRM-Freigabe (`support-freigabe` / `support-zuschauen`), WebRTC peer-to-peer, self-host Signal-/TURN-Server ohne Cloud-Abo.
+4. Button + konfigurierbare URL (Setting/Platzhalter) reichen; **Live-Video-Stream ist optional**, nicht Lieferpflicht dieser Mini-ID.
+5. URL-Quellen: KDV-Einstellung `support_view_url`, optional Override in Kunden-`notes` (JSON), sonst App-Pfad `/app?page=support-zuschauen`.
+6. Keine Secrets/API-Keys in Git; keine Tenant-Firmendaten hardcodiert.
+7. Öffnen immer in neuem Tab; Betreiber bleibt in der Kundenakte.
 
 ### KB11 Notiz (2026-12-16)
 

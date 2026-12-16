@@ -12049,12 +12049,17 @@ switch ($path) {
                     'mails' => [],
                     'documents' => [],
                 ];
+                $kdvSupportView = [
+                    'url' => KdvSupportViewService::DEFAULT_URL,
+                    'source' => 'default',
+                ];
                 if ($action === 'edit' && is_array($customer) && !empty($customer['id'])) {
                     $kdvReachabilityResult = KdvInstanceReachabilityClient::checkForCustomer($customer);
                     $kdvCriticalErrorsResult = KdvInstanceCriticalErrorsClient::fetchForCustomer($customer);
                     $kdvLoginAttemptsResult = KdvInstanceLoginAttemptsClient::fetchForCustomer($customer);
                     $kdvHostingInvoices = KdvHostingInvoiceService::listForCustomer($customer);
                     $kdvCommunication = KdvContactCommunicationService::buildForCustomer($customer, $user);
+                    $kdvSupportView = KdvSupportViewService::buildForCustomer($customer);
                 }
                 $contentTemplate = 'modules/kdv-kunde-form';
                 $title = $action === 'edit' ? 'Kundenakte' : 'Neuer SaaS-Kunde';
@@ -14273,6 +14278,10 @@ switch ($path) {
             'mails' => [],
             'documents' => [],
         ];
+        $kdvSupportView = $kdvSupportView ?? [
+            'url' => KdvSupportViewService::DEFAULT_URL,
+            'source' => 'default',
+        ];
         $predecessor = $predecessor ?? null;
         $umfirmForm = $umfirmForm ?? [];
         $umfirmChecklist = $umfirmChecklist ?? [];
@@ -14698,6 +14707,7 @@ switch ($path) {
             'kdvLoginAttemptsResult',
             'kdvHostingInvoices',
             'kdvCommunication',
+            'kdvSupportView',
             'predecessor',
             'umfirmForm',
             'umfirmChecklist',

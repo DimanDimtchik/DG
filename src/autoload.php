@@ -575,6 +575,7 @@ spl_autoload_register(static function (string $class): void {
         'KdvHostingInvoiceService' => '/src/Kdv/KdvHostingInvoiceService.php',
         'KdvUnpaidInvoiceBlockService' => '/src/Kdv/KdvUnpaidInvoiceBlockService.php',
         'KdvContactCommunicationService' => '/src/Kdv/KdvContactCommunicationService.php',
+        'KdvSupportViewService' => '/src/Kdv/KdvSupportViewService.php',
         'KdvInstanceReachabilityClient' => '/src/Kdv/KdvInstanceReachabilityClient.php',
         'KdvInstanceCriticalErrorService' => '/src/Kdv/KdvInstanceCriticalErrorService.php',
         'KdvInstanceCriticalErrorsApi' => '/src/Kdv/KdvInstanceCriticalErrorsApi.php',
