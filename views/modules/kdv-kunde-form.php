@@ -432,41 +432,37 @@ $pageLead = $isEdit
 
   <div class="dg-panel dg-mt-5" id="kdv-akte-lizenz">
     <h2>Lizenz</h2>
+    <?php
+      $licBlocked = ((string) ($c['status'] ?? '')) === 'gesperrt';
+      $licStatusLabel = $licBlocked ? 'Gesperrt' : 'Aktiv';
+      $licBadgeClass = $licBlocked ? 'dg-badge dg-badge--error' : 'dg-badge dg-badge--ok';
+      $licBlockReason = trim((string) ($c['block_reason'] ?? ''));
+      $licBlockNote = trim((string) ($c['block_note'] ?? ''));
+    ?>
     <?php if (!$licenseConfigured): ?>
       <p class="dg-alert dg-alert--warning">Lizenzserver-Token fehlt. Bitte unter KDV-Übersicht hinterlegen. Zuweisen lokal ist möglich; Sperre am Server braucht den Token.</p>
     <?php endif; ?>
-    <p>Aktueller Key: <code><?= View::escape((string) ($c['license_key'] ?? '')) ?: '– noch keiner –' ?></code></p>
-    <?php if (($c['status'] ?? '') === 'gesperrt'): ?>
+    <p>
+      Lizenzstatus:
+      <span class="<?= View::escape($licBadgeClass) ?>"><?= View::escape($licStatusLabel) ?></span>
+    </p>
+    <?php if ($licBlocked): ?>
       <p class="dg-field-hint dg-field-hint--error">
-        Gesperrt: <?= View::escape(KdvBlockReasons::label((string) ($c['block_reason'] ?? ''))) ?>
-        <?php if (!empty($c['block_note'])): ?> — <?= View::escape((string) $c['block_note']) ?><?php endif; ?>
+        Sperrgrund: <?= View::escape(KdvBlockReasons::label($licBlockReason)) ?>
+        <?php if ($licBlockNote !== ''): ?> — <?= View::escape($licBlockNote) ?><?php endif; ?>
       </p>
-      <p class="dg-field-hint"><?= View::escape(KdvBlockReasons::customerMessage((string) ($c['block_reason'] ?? ''), (string) ($c['block_note'] ?? ''))) ?></p>
+      <p class="dg-field-hint"><?= View::escape(KdvBlockReasons::customerMessage($licBlockReason, $licBlockNote)) ?></p>
     <?php endif; ?>
+    <p>Aktueller Key: <code><?= View::escape((string) ($c['license_key'] ?? '')) ?: '– noch keiner –' ?></code></p>
 
     <form method="post" action="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $c['id'] ?>" class="dg-form dg-mt-3">
       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
-      <input type="hidden" name="kdv_license_action" value="issue">
-      <label class="dg-label">Gültig bis (optional)
-        <input class="dg-input" type="date" name="valid_to">
-      </label>
+      <input type="hidden" name="kdv_license_action" value="check">
       <div class="dg-form-actions">
-        <button class="dg-button dg-button--primary" type="submit" onclick="return confirm('Neuen Lizenzschlüssel am Server anlegen und zuweisen?')">Neuen Key erzeugen</button>
+        <button class="dg-button" type="submit">Lizenz prüfen/reparieren</button>
       </div>
     </form>
 
-    <form method="post" action="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $c['id'] ?>" class="dg-form dg-mt-4">
-      <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
-      <input type="hidden" name="kdv_license_action" value="assign">
-      <label class="dg-label">Bestehenden Key zuweisen
-        <input class="dg-input" type="text" name="license_key" placeholder="GS-XXXX-XXXX-XXXX-XXXX" value="<?= View::escape((string) ($c['license_key'] ?? '')) ?>">
-      </label>
-      <div class="dg-form-actions">
-        <button class="dg-button" type="submit">Key zuweisen</button>
-      </div>
-    </form>
-
-    <?php if (($c['status'] ?? '') !== 'gesperrt'): ?>
     <form method="post" action="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $c['id'] ?>" class="dg-form dg-mt-4">
       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
       <input type="hidden" name="kdv_license_action" value="suspend">
@@ -475,12 +471,12 @@ $pageLead = $isEdit
         <label class="dg-label">Sperrgrund *
           <select class="dg-input" name="block_reason" required>
             <?php foreach (KdvBlockReasons::all() as $code => $meta): ?>
-              <option value="<?= View::escape($code) ?>"><?= View::escape($meta['label']) ?><?= $meta['auto_reject'] ? ' (kein Entsperr-Mail)' : '' ?></option>
+              <option value="<?= View::escape($code) ?>"<?= $licBlockReason === $code ? ' selected' : '' ?>><?= View::escape($meta['label']) ?><?= $meta['auto_reject'] ? ' (kein Entsperr-Mail)' : '' ?></option>
             <?php endforeach; ?>
           </select>
         </label>
         <label class="dg-label">Interne Notiz (optional)
-          <input class="dg-input" type="text" name="block_note">
+          <input class="dg-input" type="text" name="block_note" value="<?= View::escape($licBlockNote) ?>">
         </label>
       </div>
       <label class="dg-field dg-field--checkbox dg-mt-2 dg-mb-2">
@@ -490,7 +486,7 @@ $pageLead = $isEdit
         <button class="dg-button dg-button--danger" type="submit" onclick="return confirm('SaaS-Kunde wirklich sperren?')">Sperren</button>
       </div>
     </form>
-    <?php else: ?>
+
     <form method="post" action="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $c['id'] ?>" class="dg-form dg-mt-4">
       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
       <input type="hidden" name="kdv_license_action" value="unsuspend">
@@ -502,7 +498,30 @@ $pageLead = $isEdit
         <button class="dg-button dg-button--primary" type="submit">Entsperren</button>
       </div>
     </form>
-    <?php endif; ?>
+
+    <form method="post" action="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $c['id'] ?>" class="dg-form dg-mt-4">
+      <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+      <input type="hidden" name="kdv_license_action" value="issue">
+      <h3 class="dg-subsection-title">Key erzeugen</h3>
+      <label class="dg-label">Gültig bis (optional)
+        <input class="dg-input" type="date" name="valid_to">
+      </label>
+      <div class="dg-form-actions">
+        <button class="dg-button" type="submit" onclick="return confirm('Neuen Lizenzschlüssel am Server anlegen und zuweisen?')">Neuen Key erzeugen</button>
+      </div>
+    </form>
+
+    <form method="post" action="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $c['id'] ?>" class="dg-form dg-mt-4">
+      <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+      <input type="hidden" name="kdv_license_action" value="assign">
+      <h3 class="dg-subsection-title">Key zuweisen</h3>
+      <label class="dg-label">Bestehenden Key zuweisen
+        <input class="dg-input" type="text" name="license_key" placeholder="GS-XXXX-XXXX-XXXX-XXXX" value="<?= View::escape((string) ($c['license_key'] ?? '')) ?>">
+      </label>
+      <div class="dg-form-actions">
+        <button class="dg-button" type="submit">Key zuweisen</button>
+      </div>
+    </form>
   </div>
 
   <div class="dg-panel dg-mt-5" id="kdv-akte-rechnungen">

@@ -48,7 +48,15 @@ Stand: **2026-12-16**
 | KB4 | [ ] offen (eigener PR) |
 | KB5 | [ ] offen (eigener PR) |
 | KB6 | [x] 2026-12-16 Panel Instanz: Erreichbarkeit + kritische Fehler |
-| KB7–KB14 | [ ] |
+| KB7 | [x] 2026-12-16 Panel Lizenz: Status + Sperren/Entsperren/Prüfen-Reparieren |
+| KB8–KB14 | [ ] |
+
+### KB7 Notiz (2026-12-16)
+
+- Panel `kdv-akte-lizenz`: Badge Lizenzstatus **Aktiv** / **Gesperrt** + Sperrgrund
+- Aktionen: **Sperren**, **Entsperren**, **Lizenz prüfen/reparieren** (`KdvLicenseService::checkOrRepair` → Admin-Lookup + Status-Sync + öffentlicher `/check`)
+- Selftest: `php bin/kdv-kb7-license-panel-selftest.php`
+- **Keine** Rechnungs-Auto-Sperre (KB9) · **Keine** Secrets in Git
 
 ### KB6 Notiz (2026-12-16)
 
