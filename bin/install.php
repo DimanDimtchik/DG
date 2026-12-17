@@ -1660,7 +1660,6 @@ $selectedSource = InstallImportSourcePresets::normalize($wizard['import']['sourc
         <?php endif; ?>
     </div>
     <div class="import-block__file" data-import-file="<?= htmlspecialchars($type) ?>" <?= $checked ? '' : 'hidden' ?>>
-        <?php if ($type !== InstallImportQueue::TYPE_VOUCHERS): ?>
         <div class="import-block__source">
             <label>Aus welchem Programm stammen die Daten?</label>
             <select name="import_source[<?= htmlspecialchars($type) ?>]" data-import-source="<?= htmlspecialchars($type) ?>">
@@ -1676,11 +1675,13 @@ $selectedSource = InstallImportSourcePresets::normalize($wizard['import']['sourc
                 <br><span style="color:#64748b">Unterstützt: <?= htmlspecialchars($importSources[$selectedSource]['formats']) ?></span>
             </div>
         </div>
-        <?php endif; ?>
         <?php if ($type === InstallImportQueue::TYPE_VOUCHERS): ?>
-        <label>Belegdateien (PDF, Bilder, XML — mehrere möglich)</label>
+        <label>Belegtabelle (CSV oder Excel) — optional</label>
+        <input type="file" name="file_vouchers_table" accept="<?= htmlspecialchars(VoucherTableImportService::acceptAttribute()) ?>">
+        <p class="hint">Offene Posten / Belegliste aus dem Altsystem. Wird nur zur Prüfung gespeichert — noch keine Belege angelegt. Nach dem Login unter Buchhaltung → Belege prüfen und übernehmen.</p>
+        <label style="margin-top:.75rem">Belegdateien (PDF, Bilder, XML — mehrere möglich) — optional</label>
         <input type="file" name="file_vouchers[]" accept="<?= htmlspecialchars(VoucherFileStorage::acceptAttribute()) ?>" multiple>
-        <p class="hint">Pro Datei entsteht ein Beleg-Entwurf mit Anhang — ohne automatische Buchung. Nach dem Login unter Buchhaltung → Belege: <?= htmlspecialchars(VoucherDraftImportService::userPhraseReviewDrafts()) ?> (Kontakt, Betrag, Konto ergänzen).</p>
+        <p class="hint">Pro Datei entsteht ein Beleg-Entwurf mit Anhang — ohne automatische Buchung. Nach dem Login unter Buchhaltung → Belege: <?= htmlspecialchars(VoucherDraftImportService::userPhraseReviewDrafts()) ?> (Kontakt, Betrag, Konto ergänzen). Mindestens Tabelle oder Dateien wählen.</p>
         <?php else: ?>
         <label>Datei hochladen</label>
         <input type="file" name="file_<?= htmlspecialchars($type) ?>" accept="<?= htmlspecialchars($type === InstallImportQueue::TYPE_ARTICLES ? $tabularAccept . ',.pdf' : $tabularAccept) ?>">

@@ -10,6 +10,9 @@ final class InstallImportQueue
     public const TYPE_ARTICLES = 'articles';
     public const TYPE_VOUCHERS = 'vouchers';
 
+    /** Job-Typ für CSV/xlsx → BM*-Staging (kein eigener Checkbox-Eintrag in TYPES). */
+    public const TYPE_VOUCHERS_TABLE = 'vouchers_table';
+
     /** @var array<string, array{label: string, description: string}> */
     public const TYPES = [
         self::TYPE_CONTACTS => [
@@ -30,7 +33,7 @@ final class InstallImportQueue
         ],
         self::TYPE_VOUCHERS => [
             'label' => 'Belege & Rechnungen',
-            'description' => 'PDF, Bilder oder XML — Entwürfe ohne Buchung; danach Importierte Entwürfe prüfen',
+            'description' => 'Tabelle (CSV/Excel) als Vorschläge und/oder PDF, Bilder, XML — ohne automatische Buchung',
         ],
     ];
 
@@ -75,9 +78,19 @@ final class InstallImportQueue
 
             $fileKey = $type === self::TYPE_VOUCHERS ? 'file_vouchers' : 'file_' . $type;
             if ($type === self::TYPE_VOUCHERS) {
-                $job = self::buildVoucherJob($uploads[$fileKey] ?? null);
-                if ($job !== null) {
-                    $jobs[] = $job;
+                $source = InstallImportSourcePresets::normalize($sources[$type] ?? 'other');
+                $tableJob = self::buildVoucherTableJob($uploads['file_vouchers_table'] ?? null, $source);
+                $fileJob = self::buildVoucherFileJob($uploads[$fileKey] ?? null);
+                if ($tableJob === null && $fileJob === null) {
+                    throw new InvalidArgumentException(
+                        'Bitte laden Sie eine Belegtabelle (CSV/Excel) und/oder Belegdateien (PDF, Bilder, XML) hoch.'
+                    );
+                }
+                if ($tableJob !== null) {
+                    $jobs[] = $tableJob;
+                }
+                if ($fileJob !== null) {
+                    $jobs[] = $fileJob;
                 }
                 continue;
             }
@@ -208,13 +221,74 @@ final class InstallImportQueue
     }
 
     /**
+     * CSV/xlsx → später BM*-Staging (kein Entwurf beim Install-Lauf).
+     *
      * @param array<string, mixed>|null $upload
-     * @return array<string, mixed>|null
+     * @return array<string, mixed>|null null = kein Tabellen-Upload
      */
-    private static function buildVoucherJob(?array $upload): ?array
+    private static function buildVoucherTableJob(?array $upload, string $source): ?array
     {
         if ($upload === null) {
-            throw new InvalidArgumentException('Bitte laden Sie mindestens eine Belegdatei hoch.');
+            return null;
+        }
+
+        $error = (int) ($upload['error'] ?? UPLOAD_ERR_NO_FILE);
+        if ($error === UPLOAD_ERR_NO_FILE) {
+            return null;
+        }
+        if ($error !== UPLOAD_ERR_OK) {
+            throw new InvalidArgumentException('Upload der Belegtabelle fehlgeschlagen.');
+        }
+
+        $originalName = (string) ($upload['name'] ?? 'belege.csv');
+        if (!VoucherTableImportService::isAllowedFilename($originalName)) {
+            throw new InvalidArgumentException('Belegtabelle: nur CSV oder Excel (.xlsx) erlaubt.');
+        }
+
+        $tmp = (string) ($upload['tmp_name'] ?? '');
+        $fromUpload = $tmp !== '' && is_uploaded_file($tmp);
+        $fromLocal = $tmp !== '' && is_readable($tmp) && is_file($tmp);
+        if (!$fromUpload && !$fromLocal) {
+            return null;
+        }
+
+        $safeName = self::safeFilename(self::TYPE_VOUCHERS_TABLE, $originalName);
+        $dest = self::storageDir() . '/' . $safeName;
+        if ($fromUpload) {
+            if (!move_uploaded_file($tmp, $dest)) {
+                throw new RuntimeException('Belegtabelle konnte nicht gespeichert werden.');
+            }
+        } elseif (!@copy($tmp, $dest)) {
+            // Selftest / CLI: lokale Fixture kopieren
+            throw new RuntimeException('Belegtabelle konnte nicht gespeichert werden.');
+        }
+
+        return [
+            'type' => self::TYPE_VOUCHERS_TABLE,
+            'label' => 'Belege aus Tabelle',
+            'file' => $safeName,
+            'original_name' => $originalName,
+            'source' => $source,
+            'status' => 'pending',
+            'progress' => 0,
+            'imported' => 0,
+            'skipped' => 0,
+            'offset' => -1,
+            'message' => '',
+            'errors' => [],
+        ];
+    }
+
+    /**
+     * PDF/Bilder/XML → Entwürfe über {@see InstallVoucherImporter}.
+     *
+     * @param array<string, mixed>|null $upload
+     * @return array<string, mixed>|null null = keine Dateien
+     */
+    private static function buildVoucherFileJob(?array $upload): ?array
+    {
+        if ($upload === null) {
+            return null;
         }
 
         $names = $upload['name'] ?? [];
@@ -224,6 +298,17 @@ final class InstallImportQueue
             $names = [$names];
             $tmpNames = [$tmpNames];
             $errors = [$errors];
+        }
+
+        $hasAttempt = false;
+        foreach ($errors as $err) {
+            if ((int) $err !== UPLOAD_ERR_NO_FILE) {
+                $hasAttempt = true;
+                break;
+            }
+        }
+        if (!$hasAttempt) {
+            return null;
         }
 
         $targetDir = self::storageDir() . '/vouchers';
@@ -238,11 +323,17 @@ final class InstallImportQueue
                 continue;
             }
             $tmp = (string) ($tmpNames[$i] ?? '');
-            if ($tmp === '' || !is_uploaded_file($tmp)) {
+            if ($tmp === '') {
                 continue;
             }
             $safeName = self::safeFilename('voucher', (string) $originalName);
-            if (move_uploaded_file($tmp, $targetDir . '/' . $safeName)) {
+            $dest = $targetDir . '/' . $safeName;
+            if (is_uploaded_file($tmp)) {
+                if (move_uploaded_file($tmp, $dest)) {
+                    $saved++;
+                }
+            } elseif (is_readable($tmp) && is_file($tmp) && @copy($tmp, $dest)) {
+                // Selftest / CLI
                 $saved++;
             }
         }

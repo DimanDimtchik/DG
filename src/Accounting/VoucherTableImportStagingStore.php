@@ -89,14 +89,32 @@ final class VoucherTableImportStagingStore
         }
     }
 
+    /**
+     * Storage-Wurzel: Instanz-`DG_STORAGE` (Shared Core), sonst `DG_ROOT/storage`.
+     */
+    public static function storageRoot(): string
+    {
+        if (defined('DG_STORAGE') && is_string(DG_STORAGE) && DG_STORAGE !== '') {
+            return rtrim(str_replace('\\', '/', DG_STORAGE), '/');
+        }
+
+        return rtrim(str_replace('\\', '/', DG_ROOT), '/') . '/storage';
+    }
+
     public static function directoryPath(): string
     {
-        return rtrim(str_replace('\\', '/', DG_ROOT), '/') . '/' . self::DIR_REL;
+        return self::storageRoot() . '/belege-import/staging';
     }
 
     public static function attachmentsRootPath(): string
     {
-        return rtrim(str_replace('\\', '/', DG_ROOT), '/') . '/' . self::ATTACHMENTS_DIR_REL;
+        return self::storageRoot() . '/belege-import/attachments';
+    }
+
+    /** Aktueller Staging-Dateiname (Token) für die Session — null wenn keiner. */
+    public static function currentToken(string $sessionKey): ?string
+    {
+        return self::pointerFromSession($sessionKey);
     }
 
     /**
