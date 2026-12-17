@@ -5,7 +5,7 @@
 > Vorhanden (nicht neu erfinden): Matrix [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) **SC6a** · Skizze [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) · Instanz-UI [`BACKUP-RESTORE-TEST.md`](BACKUP-RESTORE-TEST.md) · Cron-Hinweis [`CRON-AUTOSTART.md`](CRON-AUTOSTART.md) · Platten [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md).  
 > **Nicht** diese Serie: ERiC/C1 · LDAP-Gerätetest · License L10 · CRM-Feature-Code ohne beauftragte Lücke.
 
-Stand: **2026-12-17** (CB7/CB8-Ziel: Zwischen-Off-site **All-Inkl**; Storage Box später; CB3-Spec **behalten**)
+Stand: **2026-12-17** (**CB0–CB8 ✅** · Off-site-Ist = **All-Inkl**-Zwischenziel · Storage Box später; CB3-Spec **behalten**)
 
 ---
 
@@ -48,7 +48,7 @@ Stand: **2026-12-17** (CB7/CB8-Ziel: Zwischen-Off-site **All-Inkl**; Storage Box
 | CB5 | [x] 2026-12-16 Retention-/Löschkonzepte-Übersicht (Docs) |
 | CB6 | [x] 2026-12-16 Lückenliste Ist vs Soll (Docs; Folge-IDs nur benannt) |
 | CB7 | [x] 2026-12-17 Live Zwischenziel **All-Inkl** + Restore-Stichprobe + Hetzner-Backup geklärt (Freigabe) |
-| CB8 | [ ] Closeout Statushaken Parent-Docs (inkl. Zwischenziel / Box später) |
+| CB8 | [x] 2026-12-17 Closeout Statushaken Parent-Docs (Ist = All-Inkl-Zwischenziel · Box später) |
 
 Token: 🟢 Docs · 🔴 Ops/Mensch-Freigabe
 
@@ -267,7 +267,7 @@ Instanz-UI (BackupService)
   → storage/backups/ (max. 14)   ← parallel, kein Ersatz
 ```
 
-**Nächste Docs:** CB4–CB6 ✅ · Live Zwischenziel All-Inkl = **CB7 + Freigabe** · Closeout = **CB8** · Box = später.
+**Serie:** CB4–CB8 ✅ · Live Zwischenziel All-Inkl = **CB7 ✅** · Closeout = **CB8 ✅** · Box = später (CB3).
 
 ---
 
@@ -628,12 +628,12 @@ Lösch-/Aufbewahrungs-Ist ist kartiert: Personal **10 J.** (Januar-Fenster), Rec
 ### D — Empfohlene Reihenfolge ab hier
 
 1. **CB7 ✅** 2026-12-17: All-Inkl-Kapazität · restic init → All-Inkl · Probe · Restore-Stichprobe · Timer · Hetzner-Backup geklärt · **keine** Box-Bestellung · CB3 behalten.  
-2. **CB8**: Closeout Parent-Docs (Ist = All-Inkl-Zwischenziel; Box = später).  
+2. **CB8 ✅** 2026-12-17: Closeout Parent-Docs (Ist = All-Inkl-Zwischenziel; Box = später).  
 3. Box-Kauf / SX65 / KDV-Vertragsende / ggf. CB9… nur nach **eigenem** Auftrag.
 
 ### Kurzfazit CB6
 
-Docs-Soll für C2 ist geschlossen. **Betrieb Zwischenziel All-Inkl = CB7 ✅** (restic + Timer + Restore-Stichprobe + Hetzner-Provider-Backup geklärt). Closeout = **CB8**. Storage Box bleibt Spec (**CB3**), Kauf später. Code-Folge aus CB1–CB5 **nicht** nötig.
+Docs-Soll für C2 ist geschlossen. **Betrieb Zwischenziel All-Inkl = CB7 ✅**. **Closeout CB8 ✅**. Storage Box bleibt Spec (**CB3**), Kauf später. Code-Folge aus CB1–CB5 **nicht** nötig.
 
 ---
 
@@ -684,15 +684,27 @@ Docs-Soll für C2 ist geschlossen. **Betrieb Zwischenziel All-Inkl = CB7 ✅** (
 
 ## CB8 — Closeout
 
-> Nur Docs. Kein Live-Ops, keine Box-Bestellung, kein PHP.
+> Nur Docs. Kein Live-Ops, keine Box-Bestellung, kein PHP.  
+> **Erledigt 2026-12-17.**
 
 ### Checklist
 
-1. Alle CB0–CB7 Statushaken `[x]` (CB7 nur wenn Live wirklich erledigt).
-2. Parent C2 in [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md): Haken + Kurznotiz **Ist = All-Inkl-Zwischenziel · Box später**.
-3. [`TODOS.md`](TODOS.md): Next/Priorität — C2 geschlossen bzw. nächster Block; kein „CB7 Box“ mehr als Default.
-4. [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) + [`VOR-HETZNER-CHECK.md`](VOR-HETZNER-CHECK.md): Verweiszeile Ist/Zwischenziel vs. Langfrist-Box (CB3).
-5. Explizit festhalten: **CB3 Storage-Box-Vorbereitung bleibt**; Umschalten bei Kundenwachstum = eigener Ops-Schritt.
+1. [x] Alle CB0–CB8 Statushaken `[x]` (CB7 Live All-Inkl erledigt).
+2. [x] Parent C2 in [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md): Haken + Kurznotiz **Ist = All-Inkl-Zwischenziel · Box später**.
+3. [x] [`TODOS.md`](TODOS.md): C2 geschlossen; Next ohne CB* als Default.
+4. [x] [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) + [`VOR-HETZNER-CHECK.md`](VOR-HETZNER-CHECK.md): Verweiszeile Ist/Zwischenziel vs. Langfrist-Box (CB3).
+5. [x] **CB3 Storage-Box-Vorbereitung bleibt**; Umschalten bei Kundenwachstum = eigener Ops-Schritt (kein stilles Löschen der Spec).
+
+### Kurzfazit CB8
+
+| Feld | Wert |
+|------|------|
+| Serie | **CB0–CB8 ✅** (C2 Backup/Retention geschlossen) |
+| Off-site-Ist | **All-Inkl** Zwischenziel (restic + Timer + Restore-Stichprobe, CB7) |
+| Off-site-Soll Wachstum | **Hetzner Storage Box** — Spec **CB3 behalten**; Kauf/Migration eigener Ops-Schritt |
+| Hetzner-Provider-Backup | nicht eingerichtet · kein Ersatz für Schicht B |
+| PHP/Feature | keine Folge aus C2 nötig (E7) |
+| Offen außerhalb C2 | KDV Vertragsende-Löschung · Box-Kauf · SX65 · LDAP LT9b–d · ERiC/C1 · L10 |
 
 ---
 

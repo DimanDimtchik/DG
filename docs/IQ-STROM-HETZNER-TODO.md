@@ -181,7 +181,7 @@
 
 - [x] **LDAP Phase 2 Telefonbuch (Hetzner gex45-1):** Login-Abnahmen **LP0–LP10 ❌ FEHLERHAFT** · **LT0–LT10 ✅** · Login **local** · T1–T7 FINAL · Spec [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) · Checkliste [`LDAP-OPENSTAGE-PC-CHECKLISTE.md`](LDAP-OPENSTAGE-PC-CHECKLISTE.md) (Gerätetest Mensch LT9b–d offen)  
   → [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) · Fach [`LDAP-INTEGRATION.md`](LDAP-INTEGRATION.md)
-- [~] **Backup-Konzept Hetzner + Retention-Übersicht** — tokenarm **CB0–CB8** · [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) (**CB0–CB7 ✅** 2026-12-17: Off-site-Ist = **All-Inkl** + Timer + Restore-Stichprobe; Storage Box später/CB3 behalten · **CB8** Closeout)  
+- [x] **Backup-Konzept Hetzner + Retention-Übersicht** — tokenarm **CB0–CB8 ✅** 2026-12-17 · [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) (**Ist = All-Inkl**-Zwischenziel · restic + Timer + Restore-Stichprobe · Storage Box später/**CB3 Spec behalten**)  
   · Basis: SC6a · [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) · [`BACKUP-RESTORE-TEST.md`](BACKUP-RESTORE-TEST.md)
 
 ### C3 · IQ Strom Produktiv-Schnitt
