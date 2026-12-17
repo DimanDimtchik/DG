@@ -186,9 +186,12 @@
 
 ### C3 · IQ Strom Produktiv-Schnitt
 
+> **IM12-Notiz 2026-12-17:** Install-Migration **IM0–IM12 ✅**. Frisch-Install auf der **GEX-Hülle** `office.iqstrom.com` ist als **Testträger** für Interview/Staging möglich — **Cutover/DNS/Produktiv** bleibt eigener Auftrag hierunter (kein stiller Schritt aus IM*). Detail: [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) § IM12.
+
 - [ ] Parallelbetrieb beenden: Cutover-Datum, Lex nur noch Archiv/Leserecht
 - [ ] Erste echte UStVA aus DG (erst CSV oder schon ERiC — je nach C1)
 - [ ] Schulung 3 Nutzer (Akademie-Szenarien Belege / Bank / UStVA)
+- [ ] optional: Frisch-Install GEX als Testträger (vor/ohne Produktiv-Cutover; eigene Freigabe)
 
 ---
 
