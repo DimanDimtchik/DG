@@ -4,18 +4,19 @@ declare(strict_types=1);
 /**
  * Handles domain and email migration for new customers.
  *
- * Automated steps (via KAS-API):
- * - Create domain on All-Inkl
- * - Create mailboxes on All-Inkl
- * - Set DNS records
- * - Migrate emails via IMAP-to-IMAP
+ * Interview-Texte (IM4): hosting-neutral (DNS/Transfer).
+ * All-Inkl nur nennen, wenn der aktuelle Provider als All-Inkl erkannt wurde.
  *
- * Manual steps (instructions provided):
- * - Request Auth-Code from old provider (domain transfer)
- * - Update DNS nameservers at old provider (if keeping domain there)
+ * Technische Schritte (je Hosting unterschiedlich): DNS, Transfer, Postfächer, IMAP-Kopie.
  */
 final class DomainMigrationService
 {
+    /** True, wenn detectProvider All-Inkl geliefert hat. */
+    public static function isAllInklProvider(string $provider): bool
+    {
+        return trim($provider) === 'All-Inkl';
+    }
+
     /**
      * Prüft, ob die Domain per DNS (A/AAAA) erreichbar aufgelöst wird.
      */
@@ -72,7 +73,7 @@ final class DomainMigrationService
     }
 
     /**
-     * Get migration instructions based on the scenario.
+     * Get migration instructions based on the scenario (hosting-neutral Texte).
      *
      * @return list<array{step: int, title: string, description: string, automated: bool}>
      */
@@ -80,8 +81,17 @@ final class DomainMigrationService
     {
         $steps = [];
         $n = 1;
+        $allInkl = self::isAllInklProvider($currentProvider);
 
-        if ($transferDomain) {
+        if ($allInkl) {
+            $steps[] = [
+                'step' => $n++,
+                'title' => 'Domain bleibt bei All-Inkl',
+                'description' => 'Die Domain ist bereits bei All-Inkl. Ein Transfer ist nicht nötig — '
+                    . 'Webspace und DNS werden für Ihr CRM eingerichtet.',
+                'automated' => true,
+            ];
+        } elseif ($transferDomain) {
             $steps[] = [
                 'step' => $n++,
                 'title' => 'Auth-Code beim aktuellen Provider anfordern',
@@ -90,25 +100,27 @@ final class DomainMigrationService
             ];
             $steps[] = [
                 'step' => $n++,
-                'title' => 'Domain bei All-Inkl bestellen',
-                'description' => 'Wir bestellen die Domain mit dem Auth-Code über die KAS-API bei All-Inkl. '
-                    . 'Der Transfer dauert bei .de-Domains ca. 1–3 Tage, bei .com/.net ca. 5–7 Tage.',
-                'automated' => true,
+                'title' => 'Domain zum neuen Hosting transferieren',
+                'description' => 'Mit dem Auth-Code wird die Domain zum neuen Hosting übertragen. '
+                    . 'Der Transfer dauert bei .de-Domains ca. 1–3 Tage, bei .com/.net ca. 5–7 Tage. '
+                    . 'Die genauen nächsten Schritte erhalten Sie von Ihrem Betreiber.',
+                'automated' => false,
             ];
         } else {
             $steps[] = [
                 'step' => $n++,
-                'title' => 'DNS-Nameserver beim aktuellen Provider ändern',
-                'description' => 'Ändern Sie die Nameserver Ihrer Domain auf die All-Inkl Nameserver: '
-                    . 'ns5.kasserver.com, ns6.kasserver.com, ns7.kasserver.com. '
-                    . 'Die Änderung wird innerhalb von 24–48 Stunden wirksam.',
+                'title' => 'DNS beim aktuellen Provider anpassen',
+                'description' => 'Belassen Sie die Domain beim bisherigen Provider und ändern Sie Nameserver '
+                    . 'bzw. DNS-Einträge (A/AAAA, ggf. MX) so, dass sie auf das neue Hosting zeigen. '
+                    . 'Die genauen Zielwerte erhalten Sie nach der Installation bzw. von Ihrem Betreiber. '
+                    . 'Die Änderung wird oft innerhalb von 24–48 Stunden wirksam.',
                 'automated' => false,
             ];
         }
 
         $steps[] = [
             'step' => $n++,
-            'title' => 'Website-Daten werden automatisch eingerichtet',
+            'title' => 'Website-Daten werden eingerichtet',
             'description' => 'Das CRM und alle notwendigen Dateien werden auf dem neuen Webspace installiert.',
             'automated' => true,
         ];
@@ -116,7 +128,7 @@ final class DomainMigrationService
         $steps[] = [
             'step' => $n++,
             'title' => 'SSL-Zertifikat einrichten',
-            'description' => 'Ein kostenloses Let\'s-Encrypt-Zertifikat wird automatisch beantragt.',
+            'description' => 'Ein kostenloses Let\'s-Encrypt-Zertifikat wird beantragt.',
             'automated' => true,
         ];
 
@@ -124,39 +136,50 @@ final class DomainMigrationService
     }
 
     /**
+     * E-Mail-Umzugsschritte. All-Inkl-Server nur bei erkanntem All-Inkl-Provider.
+     *
      * @return list<array{step: int, title: string, description: string, automated: bool}>
      */
-    public static function emailMigrationSteps(bool $hasExistingMail): array
+    public static function emailMigrationSteps(bool $hasExistingMail, string $currentProvider = ''): array
     {
+        $allInkl = self::isAllInklProvider($currentProvider);
+
         if (!$hasExistingMail) {
             return [[
                 'step' => 1,
                 'title' => 'Neue E-Mail-Adressen einrichten',
-                'description' => 'Wir erstellen die gewünschten E-Mail-Adressen automatisch über die KAS-API.',
-                'automated' => true,
+                'description' => $allInkl
+                    ? 'Die gewünschten E-Mail-Adressen werden über die All-Inkl KAS-API angelegt.'
+                    : 'Die gewünschten E-Mail-Adressen werden auf dem neuen Mailserver eingerichtet '
+                        . '(Details hängen von Ihrem Hosting ab).',
+                'automated' => $allInkl,
             ]];
         }
 
         return [
             [
                 'step' => 1,
-                'title' => 'Neue Postfächer bei All-Inkl anlegen',
-                'description' => 'Wir erstellen die Postfächer automatisch über die KAS-API, damit während des Umzugs keine E-Mails verloren gehen.',
-                'automated' => true,
+                'title' => $allInkl ? 'Neue Postfächer bei All-Inkl anlegen' : 'Neue Postfächer anlegen',
+                'description' => $allInkl
+                    ? 'Die Postfächer werden über die All-Inkl KAS-API angelegt, damit während des Umzugs keine E-Mails verloren gehen.'
+                    : 'Auf dem neuen Hosting werden Postfächer angelegt, damit während des Umzugs keine E-Mails verloren gehen.',
+                'automated' => $allInkl,
             ],
             [
                 'step' => 2,
                 'title' => 'E-Mails per IMAP übertragen',
-                'description' => 'Bestehende E-Mails werden automatisch per IMAP vom alten Server auf den neuen kopiert. '
+                'description' => 'Bestehende E-Mails können per IMAP vom alten Server auf den neuen kopiert werden. '
                     . 'Dafür benötigen wir die IMAP-Zugangsdaten des alten Providers (Server, Benutzername, Passwort).',
                 'automated' => true,
             ],
             [
                 'step' => 3,
                 'title' => 'E-Mail-Programme umstellen',
-                'description' => 'Nach dem Umzug müssen die IMAP/SMTP-Einstellungen in Outlook, Thunderbird etc. '
-                    . 'auf die All-Inkl-Server geändert werden: IMAP: [login].kasserver.com:993 (SSL), '
-                    . 'SMTP: [login].kasserver.com:465 (SSL).',
+                'description' => $allInkl
+                    ? 'Nach dem Umzug IMAP/SMTP in Outlook, Thunderbird usw. auf die All-Inkl-Server setzen: '
+                        . 'IMAP: [login].kasserver.com:993 (SSL), SMTP: [login].kasserver.com:465 (SSL).'
+                    : 'Nach dem Umzug IMAP/SMTP in Outlook, Thunderbird usw. auf die Werte Ihres neuen Mailservers setzen '
+                        . '(Host, Ports und Verschlüsselung erhalten Sie von Ihrem Betreiber).',
                 'automated' => false,
             ],
         ];

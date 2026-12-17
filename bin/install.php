@@ -1370,16 +1370,17 @@ input:focus,select:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px 
 
     <label style="margin-top:8px;">
         <input type="checkbox" name="domain_transfer" value="1" <?= !empty($wizard['migration']['domain_transfer']) ? 'checked' : '' ?>>
-        Domain komplett zu uns transferieren (empfohlen)
+        Domain zum neuen Hosting transferieren
     </label>
-    <small>Alternativ können Sie die Domain beim bisherigen Provider belassen und nur die DNS-Einträge ändern.</small>
+    <small>Alternativ: Domain beim bisherigen Provider belassen und nur DNS/Nameserver anpassen.</small>
 
     <?php
     $mig = $wizard['migration'] ?? [];
-    if (!empty($mig['provider']) && $mig['provider'] !== 'unbekannt') {
+    $migProvider = trim((string) ($mig['provider'] ?? ''));
+    if ($migProvider !== '' && $migProvider !== 'unbekannt') {
         echo '<div class="alert" style="margin-top:8px;">';
-        echo '<strong>Erkannter Provider:</strong> ' . htmlspecialchars($mig['provider']);
-        if ($mig['provider'] === 'All-Inkl') {
+        echo '<strong>Erkannter Provider:</strong> ' . htmlspecialchars($migProvider);
+        if (DomainMigrationService::isAllInklProvider($migProvider)) {
             echo ' — Die Domain ist bereits bei All-Inkl, kein Transfer notwendig.';
         }
         echo '</div>';
@@ -1434,38 +1435,39 @@ input:focus,select:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px 
 
 <?php
 $mig = $wizard['migration'] ?? [];
-if (!empty($mig['provider']) && $mig['provider'] !== 'unbekannt') {
-    $hasDomain = !empty($mig['has_domain']);
-    $transfer = !empty($mig['domain_transfer']);
-    $hasEmail = !empty($mig['has_email']);
-    $emailMigrate = !empty($mig['email_migrate']);
+$hasDomain = !empty($mig['has_domain']);
+$transfer = !empty($mig['domain_transfer']);
+$hasEmail = !empty($mig['has_email']);
+$emailMigrate = !empty($mig['email_migrate']);
+$migProvider = trim((string) ($mig['provider'] ?? ''));
 
-    if ($hasDomain || $hasEmail) {
-        echo '<div style="margin-top:20px; padding:16px; background:#f0f7ff; border:1px solid #cde; border-radius:6px;">';
-        echo '<h3 style="margin:0 0 8px;">Umzugsplan</h3>';
+if ($hasDomain || $hasEmail) {
+    echo '<div style="margin-top:20px; padding:16px; background:#f0f7ff; border:1px solid #cde; border-radius:6px;">';
+    echo '<h3 style="margin:0 0 8px;">Umzugsplan</h3>';
+    echo '<p style="margin:0 0 12px;font-size:.9rem;color:#475569;">Schritte für DNS bzw. Domain-Transfer und E-Mail — abhängig von Ihrer bisherigen Domain und Ihrem Anbieter.</p>';
 
-        if ($hasDomain) {
-            $steps = DomainMigrationService::domainMigrationSteps($mig['provider'], $transfer);
-            echo '<h4>Domain</h4><ol>';
-            foreach ($steps as $s) {
-                $icon = $s['automated'] ? '⚙️' : '📋';
-                $tag = $s['automated'] ? '<span style="color:#090;font-size:0.85em;">(automatisch)</span>' : '<span style="color:#c60;font-size:0.85em;">(manuell erforderlich)</span>';
-                echo "<li><strong>{$s['title']}</strong> $tag<br><small>{$s['description']}</small></li>";
-            }
-            echo '</ol>';
+    if ($hasDomain) {
+        $steps = DomainMigrationService::domainMigrationSteps($migProvider, $transfer);
+        echo '<h4>Domain</h4><ol>';
+        foreach ($steps as $s) {
+            $tag = $s['automated'] ? '<span style="color:#090;font-size:0.85em;">(automatisch)</span>' : '<span style="color:#c60;font-size:0.85em;">(manuell erforderlich)</span>';
+            echo '<li><strong>' . htmlspecialchars((string) $s['title']) . '</strong> ' . $tag
+                . '<br><small>' . htmlspecialchars((string) $s['description']) . '</small></li>';
         }
-
-        if ($hasEmail) {
-            $emailSteps = DomainMigrationService::emailMigrationSteps($emailMigrate);
-            echo '<h4>E-Mail</h4><ol>';
-            foreach ($emailSteps as $s) {
-                $tag = $s['automated'] ? '<span style="color:#090;font-size:0.85em;">(automatisch)</span>' : '<span style="color:#c60;font-size:0.85em;">(manuell erforderlich)</span>';
-                echo "<li><strong>{$s['title']}</strong> $tag<br><small>{$s['description']}</small></li>";
-            }
-            echo '</ol>';
-        }
-        echo '</div>';
+        echo '</ol>';
     }
+
+    if ($hasEmail) {
+        $emailSteps = DomainMigrationService::emailMigrationSteps($emailMigrate, $migProvider);
+        echo '<h4>E-Mail</h4><ol>';
+        foreach ($emailSteps as $s) {
+            $tag = $s['automated'] ? '<span style="color:#090;font-size:0.85em;">(automatisch)</span>' : '<span style="color:#c60;font-size:0.85em;">(manuell erforderlich)</span>';
+            echo '<li><strong>' . htmlspecialchars((string) $s['title']) . '</strong> ' . $tag
+                . '<br><small>' . htmlspecialchars((string) $s['description']) . '</small></li>';
+        }
+        echo '</ol>';
+    }
+    echo '</div>';
 }
 ?>
 

@@ -46,7 +46,7 @@ Stand: **2026-12-17**
 | IM1 | [x] 2026-12-17 Docs: Interview-Modell + Abgrenzung Install↔CRM |
 | IM2 | [x] 2026-12-17 GEX-DB-Schritt im Installer (kein KAS-Zwang) |
 | IM3 | [x] 2026-12-17 SMTP hosting-neutral |
-| IM4 | [ ] Domain-/Provider-Texte hosting-neutral |
+| IM4 | [x] 2026-12-17 Domain-/Provider-Texte hosting-neutral |
 | IM5 | [ ] Presets Sage + Buhl |
 | IM6 | [ ] Install: Tabellen-Belege → Staging (BM*-Logik) |
 | IM7 | [ ] Nach-Login Freigabe-Hub / Attention für offene Import-Listen |
@@ -276,6 +276,6 @@ Nur Mini-ID IM12 laut docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md.
 ## Nächster Chat (Start)
 
 ```
-Nur Mini-ID IM4 laut docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md.
-Ganzen Plan lesen. Domain-Interview-Texte hosting-neutral; All-Inkl nur bei erkanntem Provider. Commit + PR, nicht mergen.
+Nur Mini-ID IM5 laut docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md.
+Ganzen Plan lesen. Presets Sage + Buhl in InstallImportSourcePresets + Aliasse; Demo-Fixtures; Selftest. Commit + PR, nicht mergen.
 ```
