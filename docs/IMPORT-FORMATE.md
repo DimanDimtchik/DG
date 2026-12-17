@@ -38,10 +38,13 @@ Skizze/Auftrag: [`BUCHHALTUNG-BELEG-IMPORT-PLAN.md`](BUCHHALTUNG-BELEG-IMPORT-PL
 - Excel / LibreOffice
 - Outlook, Google Kontakte
 - DATEV, Lexware, sevDesk/Lexoffice
+- Sage (50 / Office Line / 100), Buhl (WISO MeinBüro / Unternehmer)
 - ShiftBase
 - Anderes / unsicher
 
-Presets erweitern die Spalten-Erkennung (z. B. Outlook `Given Name` → Vorname).
+Presets erweitern die Spalten-Erkennung (z. B. Outlook `Given Name` → Vorname).  
+Demo-Fixtures (je 1 Zeile): `docs/testdata/import-fixtures/kontakte/kontakte-sage.csv`, `kontakte-buhl.csv`.  
+Selftest: `php bin/install-im5-source-presets-selftest.php`.
 
 ## Bewusst nicht im Installationsassistenten
 
