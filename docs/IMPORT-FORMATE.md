@@ -58,7 +58,7 @@ Selftest: `php bin/install-im5-source-presets-selftest.php`.
 
 ## Install-Interview vs. Freigabe nach Login
 
-Tokenarm: [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) (**IM0–IM12**).  
+Tokenarm: [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) (**IM0–IM12 ✅**).  
 Fach-Checkliste Lexoffice/Wechsler: [`LEXOFFICE-DG-MIGRATION.md`](LEXOFFICE-DG-MIGRATION.md).
 
 ### Abgrenzung
@@ -104,5 +104,5 @@ Importierte Belege behalten die **Quelldaten** (Nummer, Beträge, Status-Hinweis
 3. **BI8 Parser ✅:** Lexoffice/sevDesk-CSV nur **offene** Posten — Parser/Fixture/Smoke; **UX = BM\*** (Staging+Prüflisten; altes Direkt-Commit-Panel abgelöst)
 4. **BI9 ✅:** DATEV EXTF Buchungsstapel (eigener Weg); nicht im Install-Assistenten, nicht BM*
 5. **BM\* Tabellen-Massenimport:** Staging/Prüflisten/Persist/Attention/Fixtures/Anhänge **BM0–BM14 ✅** → [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) · Offline-Suite grün · Dev-Smoke Mensch Checkliste im Plan
-6. **Install-Migration IM\*:** GEX-Interview · Staging-Freigabe · Sage/Buhl · OPOS im Install · Website-Import → [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md)
+6. **Install-Migration IM\* ✅** 2026-12-17: GEX-Interview · Staging-Freigabe · Sage/Buhl · OPOS im Install · Website-Import (Staging+Freigabe) → [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) (**IM0–IM12**). Optionaler Testträger: IQ Frisch-Install auf GEX (Cutover = eigener Auftrag / C3).
 7. **Später:** API-Anbindungen (ShiftBase, sevDesk), optional „Wir importieren für Sie“ im Support

@@ -5,7 +5,7 @@
 > Verwandt: [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md) · [`LEXOFFICE-DG-MIGRATION.md`](LEXOFFICE-DG-MIGRATION.md) · Kontakt CI* · Belege BM* / BI* · Shared-Core SI* [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) · IQ-Träger [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)  
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md)
 
-Stand: **2026-12-17**
+Stand: **2026-12-17** — **IM0–IM12 ✅** (Closeout)
 
 ---
 
@@ -54,7 +54,7 @@ Stand: **2026-12-17**
 | IM9 | [x] 2026-12-17 Website-Import Staging (Upload/URL → Staging) |
 | IM10 | [x] 2026-12-17 Website-Import Freigabe-UI |
 | IM11 | [x] 2026-12-17 Fixtures + Offline-Selftests Welle |
-| IM12 | [ ] Closeout Docs + TODOS · optional IQ-Frisch-Notiz |
+| IM12 | [x] 2026-12-17 Closeout Docs + TODOS · IQ-Frisch-Notiz |
 
 ---
 
@@ -361,9 +361,40 @@ Kontakt auf der Wartungsseite weiter aus CRM (Wartungs-E-Mail → Firmen-E-Mail)
 
 ---
 
-## Nächster Chat (Start)
+## IM12 — Closeout
 
-```
-Nur Mini-ID IM12 laut docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md.
-Ganzen Plan lesen. Closeout Statushaken; TODOS; IMPORT-FORMATE; Kurznotiz IQ-Frisch-Install GEX. Commit + PR, nicht mergen.
-```
+> Nur Docs. Kein Feature-PHP.  
+> **Erledigt 2026-12-17.**
+
+### Checklist
+
+1. [x] Alle IM0–IM12 Statushaken `[x]`.
+2. [x] [`TODOS.md`](TODOS.md): Install-Migration geschlossen; Next ohne IM* als Default.
+3. [x] [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md): Roadmap-Zeile IM* als erledigt; Interview/Freigabe/Website-Ist unverändert gültig.
+4. [x] Kurznotiz IQ: Frisch-Install auf GEX als Testträger möglich — Cutover = eigener Auftrag (C3).
+
+### Kurzfazit IM12
+
+| Feld | Wert |
+|------|------|
+| Serie | **IM0–IM12 ✅** (Install-Interview / Staging / Freigabe geschlossen) |
+| Install | Interview + Staging bei `/install.php` (GEX-DB/SMTP hosting-neutral; Sage/Buhl; Belege→BM*-Staging; Website ZIP/URL) |
+| Freigabe | Nach Login: Hub + Attention; Kontakte/Belege Speichern/Übernehmen; Website → Entwürfe (`draft`), Wartung bleibt an |
+| Offline | Suite `php bin/install-im11-suite-selftest.php` + IM5/IM6/IM7/IM9/IM10-Selftests |
+| IQ-Testträger | Frisch-Install auf GEX-Hülle `office.iqstrom.com` **möglich** (SC5c Hülle schon da) — **kein** stiller Produktiv-Cutover; DNS/Daten = **C3 / eigener Auftrag** |
+| Offen außerhalb IM* | LDAP LT9b–d · ERiC/C1 · L10 · optional IQ Frisch-Install/Cutover · BM Dev-Smoke Mensch |
+
+### IQ — Frisch-Install GEX (Notiz, kein Auftrag)
+
+| Punkt | Soll |
+|-------|------|
+| Zweck | Install-Interview + Staging-Freigabe **ohne** Produktivdaten-Risiko testen |
+| Träger | GEX-Hülle `office.iqstrom.com` (Shared Core; eigene DB/Storage) — Frisch-`/install.php` nach bewusster Leer-/Neu-Hülle |
+| Nicht | All-Inkl-Produktiv still löschen; DNS-Cutover; Parallelbetrieb beenden — das bleibt **C3** ([`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)) |
+| All-Inkl | Laut Auftrag ohne Sicherungspflicht möglich — trotzdem **kein** automatischer Schritt aus IM12 |
+
+---
+
+## Serie geschlossen
+
+**IM0–IM12 ✅.** Weitere Arbeit = Parent-Prioritäten in [`TODOS.md`](TODOS.md) (LDAP LT9b–d, optional IQ Frisch-Install GEX, ERiC/C1, L10) — **kein** neuer IM*-Startprompt.
