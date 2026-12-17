@@ -174,9 +174,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $postedStep = (int) ($_POST['step'] ?? 1);
 
     if ($postedStep === 1) {
-        $kasCreds = installKasCredentials();
-        $kasLogin = $kasCreds['login'] ?? trim((string) ($_POST['kas_login'] ?? ''));
-        $kasPass = $kasCreds['pass'] ?? (string) ($_POST['kas_pass'] ?? '');
+        $dbMode = installDbHostingMode();
+        $kasCreds = $dbMode['allow_kas'] ? installKasCredentials() : null;
+        $kasLogin = $dbMode['allow_kas']
+            ? ($kasCreds['login'] ?? trim((string) ($_POST['kas_login'] ?? '')))
+            : '';
+        $kasPass = $dbMode['allow_kas']
+            ? ($kasCreds['pass'] ?? (string) ($_POST['kas_pass'] ?? ''))
+            : '';
 
         $wizard['db'] = [
             'kas_login' => $kasLogin,
@@ -191,31 +196,48 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'password' => trim($_POST['smtp_password'] ?? ''),
         ];
 
-        $wizard['db']['use_existing'] = ($_POST['use_existing_db'] ?? '') === '1';
+        // Shared Core (GEX): immer vorbereitete/bestehende DB — kein KAS-Create.
+        $useExisting = $dbMode['require_existing_db']
+            || ($_POST['use_existing_db'] ?? '') === '1'
+            || ($dbMode['default_use_existing'] && !array_key_exists('use_existing_db', $_POST));
+        $wizard['db']['use_existing'] = $useExisting;
         $wizard['db']['existing_db_name'] = trim($_POST['existing_db_name'] ?? '');
         $wizard['db']['existing_db_pass'] = trim($_POST['existing_db_pass'] ?? '');
 
         $db = $wizard['db'];
-        if ($db['kas_login'] === '') {
-            $errors[] = $kasCreds === null
-                ? 'Hosting-Zugang fehlt (Betreiber: config/kas.local.php hinterlegen).'
-                : 'KAS-Login ist erforderlich.';
+
+        if ($dbMode['allow_kas']) {
+            if ($db['kas_login'] === '') {
+                $errors[] = $kasCreds === null
+                    ? 'Hosting-Zugang fehlt (Betreiber: config/kas.local.php hinterlegen).'
+                    : 'KAS-Login ist erforderlich.';
+            }
+            if ($db['kas_pass'] === '') {
+                $errors[] = $kasCreds === null
+                    ? 'Hosting-Zugang unvollständig (Betreiber: config/kas.local.php).'
+                    : 'KAS-Passwort ist erforderlich.';
+            }
         }
-        if ($db['kas_pass'] === '') {
-            $errors[] = $kasCreds === null
-                ? 'Hosting-Zugang unvollständig (Betreiber: config/kas.local.php).'
-                : 'KAS-Passwort ist erforderlich.';
+
+        if ($dbMode['require_existing_db'] || !empty($db['use_existing'])) {
+            if ($db['existing_db_name'] === '') {
+                $errors[] = 'Datenbankname ist erforderlich (vorbereitete oder bestehende Datenbank).';
+            }
+            if ($db['existing_db_pass'] === '') {
+                $errors[] = 'Datenbank-Passwort ist erforderlich.';
+            }
         }
 
         if (empty($errors)) {
-            if (!empty($db['use_existing']) && $db['existing_db_name'] !== '') {
-                // Use existing database
+            if (!empty($db['use_existing']) || $dbMode['require_existing_db']) {
+                // Bestehende/vorbereitete Datenbank (GEX-Soll und Full-Tree-Option)
                 $wizard['db']['db_name'] = $db['existing_db_name'];
                 $wizard['db']['db_user'] = $db['existing_db_name'];
                 $wizard['db']['db_pass'] = $db['existing_db_pass'];
+                $wizard['db']['use_existing'] = true;
                 $db = $wizard['db'];
-            } else {
-                // Create new database via KAS-API
+            } elseif ($dbMode['allow_kas']) {
+                // Legacy Full-Tree: neue DB über KAS-API
                 $kasResult = kasCreateDatabase($db['kas_login'], $db['kas_pass']);
                 if ($kasResult === null) {
                     $errors[] = 'KAS-API: Datenbank konnte nicht erstellt werden. Bitte prüfen Sie Ihre KAS-Zugangsdaten.';
@@ -225,6 +247,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $wizard['db']['db_pass'] = $kasResult['password'];
                     $db = $wizard['db'];
                 }
+            } else {
+                $errors[] = 'Datenbankangaben unvollständig.';
             }
         }
 
@@ -844,7 +868,26 @@ function systemChecks(): array
 }
 
 /**
+ * Shared Core (GEX): Code unter DG_ROOT, Locals/Storage unter DG_INSTANCE_ROOT.
+ */
+function installIsSharedCore(): bool
+{
+    return InstallDbHosting::isSharedCore();
+}
+
+/**
+ * Datenbank-Schritt: GEX = vorbereitete DB ohne KAS; Full-Tree = Legacy-KAS möglich.
+ *
+ * @return array{allow_kas: bool, require_existing_db: bool, default_use_existing: bool}
+ */
+function installDbHostingMode(): array
+{
+    return InstallDbHosting::mode();
+}
+
+/**
  * Betreiber-KAS aus config/kas.local.php (Kunden sehen KAS nicht; Hosting wird vom Anbieter verwaltet).
+ * Nur Full-Tree/Legacy — Shared Core nutzt keinen KAS-Pfad.
  *
  * @return array{login: string, pass: string}|null
  */
@@ -872,8 +915,13 @@ function installKasCredentials(): ?array
     return null;
 }
 
-$kasManaged = installKasCredentials();
+$installDbMode = installDbHostingMode();
+$installSharedCore = installIsSharedCore();
+$kasManaged = $installDbMode['allow_kas'] ? installKasCredentials() : null;
 $kasHidden = $kasManaged !== null;
+$showKasUi = $installDbMode['allow_kas'] && !$kasHidden;
+$dbUseExistingDefault = $installDbMode['default_use_existing']
+    || !empty($wizard['db']['use_existing']);
 
 $checks = systemChecks();
 $allPassed = !in_array(false, $checks, true);
@@ -1144,12 +1192,44 @@ input:focus,select:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px 
 
 <form method="post" class="card">
 <input type="hidden" name="step" value="1">
-<?php if ($kasHidden): ?>
+<?php if ($installSharedCore): ?>
+<h2>Datenbank</h2>
+<p class="hint">Die Datenbank wird vom Hosting vorbereitet. Tragen Sie Name und Passwort der bestehenden Datenbank ein — es wird keine neue Datenbank über einen Hosting-API-Zugang angelegt.</p>
+<input type="hidden" name="use_existing_db" value="1">
+<div id="existing-db" style="margin-top:12px;">
+    <label for="existing_db_name">Datenbankname *</label>
+    <input type="text" id="existing_db_name" name="existing_db_name" placeholder="dg_beispiel_de" required
+           value="<?= htmlspecialchars($wizard['db']['existing_db_name'] ?? '') ?>">
+    <label for="existing_db_pass">Datenbank-Passwort *</label>
+    <input type="password" id="existing_db_pass" name="existing_db_pass" required
+           value="<?= htmlspecialchars($wizard['db']['existing_db_pass'] ?? '') ?>">
+    <p class="hint">Benutzername entspricht dem Datenbanknamen. Vorhandene CRM-Tabellen werden aktualisiert.</p>
+</div>
+<?php elseif ($kasHidden): ?>
 <h2>Datenbank</h2>
 <p class="hint">Die Datenbank wird im Hintergrund über Ihr Hosting eingerichtet. Sie brauchen keine Server-Zugangsdaten.</p>
+<label>
+    <input type="radio" name="use_existing_db" value="0" <?= !$dbUseExistingDefault ? 'checked' : '' ?>
+           onchange="document.getElementById('existing-db').style.display='none'">
+    Neue Datenbank automatisch erstellen
+</label>
+<label>
+    <input type="radio" name="use_existing_db" value="1" <?= $dbUseExistingDefault ? 'checked' : '' ?>
+           onchange="document.getElementById('existing-db').style.display='block'">
+    Bestehende Datenbank verwenden
+</label>
+<div id="existing-db" style="<?= $dbUseExistingDefault ? '' : 'display:none;' ?> margin-top:12px;">
+    <label for="existing_db_name">Datenbankname</label>
+    <input type="text" id="existing_db_name" name="existing_db_name" placeholder="d047f810"
+           value="<?= htmlspecialchars($wizard['db']['existing_db_name'] ?? '') ?>">
+    <label for="existing_db_pass">Datenbank-Passwort</label>
+    <input type="password" id="existing_db_pass" name="existing_db_pass"
+           value="<?= htmlspecialchars($wizard['db']['existing_db_pass'] ?? '') ?>">
+    <p class="hint">Die bestehende Datenbank wird weiterverwendet. Vorhandene CRM-Tabellen werden aktualisiert.</p>
+</div>
 <?php else: ?>
 <h2>Datenbank (KAS-API)</h2>
-<p class="hint">Die Datenbank wird automatisch über die All-Inkl KAS-API erstellt. Geben Sie Ihre KAS-Zugangsdaten ein.</p>
+<p class="hint">Legacy Full-Tree: Die Datenbank kann über die All-Inkl KAS-API erstellt werden. Neue Instanzen nutzen den Shared-Core-Weg mit vorbereiteter Datenbank.</p>
 
 <label for="kas_login">KAS-Login *</label>
 <input type="text" id="kas_login" name="kas_login" value="<?= htmlspecialchars($wizard['db']['kas_login'] ?? '') ?>" required>
@@ -1160,18 +1240,17 @@ input:focus,select:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px 
 <p class="hint">Für Kundeninstallationen hinterlegt der Anbieter <code>config/kas.local.php</code> — dann entfallen diese Felder.</p>
 
 <h2 style="margin-top:24px;">Datenbank</h2>
-<?php endif; ?>
 <label>
-    <input type="radio" name="use_existing_db" value="0" <?= empty($wizard['db']['use_existing']) ? 'checked' : '' ?>
+    <input type="radio" name="use_existing_db" value="0" <?= !$dbUseExistingDefault ? 'checked' : '' ?>
            onchange="document.getElementById('existing-db').style.display='none'">
     Neue Datenbank automatisch erstellen
 </label>
 <label>
-    <input type="radio" name="use_existing_db" value="1" <?= !empty($wizard['db']['use_existing']) ? 'checked' : '' ?>
+    <input type="radio" name="use_existing_db" value="1" <?= $dbUseExistingDefault ? 'checked' : '' ?>
            onchange="document.getElementById('existing-db').style.display='block'">
     Bestehende Datenbank verwenden
 </label>
-<div id="existing-db" style="<?= empty($wizard['db']['use_existing']) ? 'display:none;' : '' ?> margin-top:12px;">
+<div id="existing-db" style="<?= $dbUseExistingDefault ? '' : 'display:none;' ?> margin-top:12px;">
     <label for="existing_db_name">Datenbankname</label>
     <input type="text" id="existing_db_name" name="existing_db_name" placeholder="d047f810"
            value="<?= htmlspecialchars($wizard['db']['existing_db_name'] ?? '') ?>">
@@ -1180,6 +1259,7 @@ input:focus,select:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px 
            value="<?= htmlspecialchars($wizard['db']['existing_db_pass'] ?? '') ?>">
     <p class="hint">Die bestehende Datenbank wird weiterverwendet. Vorhandene CRM-Tabellen werden aktualisiert.</p>
 </div>
+<?php endif; ?>
 
 <h2 style="margin-top:24px;">E-Mail-Versand</h2>
 <p class="hint">Damit das CRM E-Mails senden kann (Aktivierung, Passwort-Reset, Benachrichtigungen).</p>
@@ -1190,7 +1270,7 @@ input:focus,select:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px 
 
 <label for="smtp_password">E-Mail-Passwort *</label>
 <input type="password" id="smtp_password" name="smtp_password" value="<?= htmlspecialchars($wizard['smtp']['password'] ?? '') ?>" required>
-<p class="hint">Das Passwort dieses E-Mail-Postfachs<?= $kasHidden ? '' : ' (nicht das KAS-Passwort)' ?>.</p>
+<p class="hint">Das Passwort dieses E-Mail-Postfachs<?= $showKasUi ? ' (nicht das KAS-Passwort)' : '' ?>.</p>
 
 <div class="nav-buttons">
     <button type="submit" class="btn" <?= $allPassed ? '' : 'disabled' ?>>Weiter →</button>
