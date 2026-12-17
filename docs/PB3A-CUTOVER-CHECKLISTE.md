@@ -26,7 +26,7 @@ Staffelung = weniger Blast-Radius. **Ein** Host pro Freigabe-Fenster, wenn unsic
 | 3 | `dg.ganz-om.de` | Firma Ganz OM | w0217246 | A → GEX · eigene DB |
 | 4 | `ganz-soft.de` | CRM (wie Kunde) | w0217246 | A → GEX · **nicht** mit Apex-Mail/SPF verwechseln |
 | 5 | `kontur-cosmetics.de` | Kunde | w0217246 | A → GEX |
-| 6 | `office.iqstrom.com` (+ `www`) | Kunde IQ | w01f1176 | A → GEX · eigene Freigabe |
+| 6 | `office.iqstrom.com` (+ `www`) | Kunde IQ | w01f1176 | A → GEX · **nicht PB4** — eigener Weg [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) (IC*; Checkliste IC2) |
 
 **Kein CRM-Host:** `www.<domain>` — All-Inkl/KAS legt oft automatisch `www` als **CNAME → `w0….kasserver.com`** an (Account-Host). Das ist **kein** Produkt-/CRM-Ziel, kein eigener Docroot, kein Cutover, kein LE, kein `home_url`. Gleiches für `www.ganz-om.de` / `www.kontur-cosmetics.de` / `www.ganz-soft.de`. nginx-`server_name` mit `www.` = Vorlage-Restmüll, keine echte Instanz. Ausnahme nur wenn **bewusst** eingerichtet (z. B. IQ `www.office.iqstrom.com`).
 
@@ -110,3 +110,4 @@ Rollback-Notiz festhalten: Host, Uhrzeit UTC/Berlin, wer, alter/neuer A, Symptom
 | [`SERVER-MIGRATION.md`](SERVER-MIGRATION.md) | Hardware GEX45 |
 | [`BACKUP-RESTORE-TEST.md`](BACKUP-RESTORE-TEST.md) | Dump/Restore-Übung |
 | [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) | shared + Instanz-Hüllen |
+| [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) | **IQ** `office.iqstrom.com` Cutover (IC0–IC11) — Detail-Checkliste IC2; nicht über PB4 |
