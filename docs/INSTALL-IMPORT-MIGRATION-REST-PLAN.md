@@ -45,7 +45,7 @@ Stand: **2026-12-17**
 | IM0 | [x] 2026-12-17 Plan + TODOS + IMPORT-FORMATE-Verweis |
 | IM1 | [x] 2026-12-17 Docs: Interview-Modell + Abgrenzung Install↔CRM |
 | IM2 | [x] 2026-12-17 GEX-DB-Schritt im Installer (kein KAS-Zwang) |
-| IM3 | [ ] SMTP hosting-neutral |
+| IM3 | [x] 2026-12-17 SMTP hosting-neutral |
 | IM4 | [ ] Domain-/Provider-Texte hosting-neutral |
 | IM5 | [ ] Presets Sage + Buhl |
 | IM6 | [ ] Install: Tabellen-Belege → Staging (BM*-Logik) |
@@ -276,6 +276,6 @@ Nur Mini-ID IM12 laut docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md.
 ## Nächster Chat (Start)
 
 ```
-Nur Mini-ID IM3 laut docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md.
-Ganzen Plan lesen. SMTP hosting-neutral (kein hartes kasserver auf GEX). Commit + PR, nicht mergen.
+Nur Mini-ID IM4 laut docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md.
+Ganzen Plan lesen. Domain-Interview-Texte hosting-neutral; All-Inkl nur bei erkanntem Provider. Commit + PR, nicht mergen.
 ```

@@ -191,10 +191,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'db_user'   => '',
             'db_pass'   => '',
         ];
-        $wizard['smtp'] = [
-            'email'    => trim($_POST['smtp_email'] ?? ''),
-            'password' => trim($_POST['smtp_password'] ?? ''),
-        ];
+        $smtpDefaults = InstallSmtpHosting::defaults(
+            $kasLogin,
+            InstallDbHosting::isSharedCore()
+        );
+        $wizard['smtp'] = InstallSmtpHosting::normalizeWizardInput($_POST, $smtpDefaults);
 
         // Shared Core (GEX): immer vorbereitete/bestehende DB — kein KAS-Create.
         $useExisting = $dbMode['require_existing_db']
@@ -226,6 +227,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($db['existing_db_pass'] === '') {
                 $errors[] = 'Datenbank-Passwort ist erforderlich.';
             }
+        }
+
+        foreach (InstallSmtpHosting::validateWizard($wizard['smtp']) as $smtpError) {
+            $errors[] = $smtpError;
         }
 
         if (empty($errors)) {
@@ -734,20 +739,12 @@ function performInstallation(array $wizard, bool $deferLock = false): array
             SettingsStore::set('install_hints', $existingHints);
         }
 
-        // Configure SMTP from KAS-Login
-        $smtp = $wizard['smtp'] ?? [];
-        $kasLogin = $wizard['db']['kas_login'] ?? '';
-        if (!empty($smtp['email']) && $kasLogin !== '') {
-            MailSettings::save([
-                'smtp_host'       => $kasLogin . '.kasserver.com',
-                'smtp_port'       => 465,
-                'smtp_encryption' => 'ssl',
-                'smtp_username'   => $smtp['email'],
-                'smtp_password'   => $smtp['password'],
-                'sender_name'     => $company['name'],
-                'sender_email'    => $smtp['email'],
-                'reply_to'        => $company['email'],
-            ]);
+        // SMTP hosting-neutral: Host aus Wizard (kein hartes *.kasserver.com auf GEX)
+        $smtpPayload = InstallSmtpHosting::mailSettingsPayload(
+            is_array($wizard['smtp'] ?? null) ? $wizard['smtp'] : []
+        );
+        if ($smtpPayload !== null) {
+            MailSettings::save($smtpPayload);
         }
 
         // Send invitation emails
@@ -922,6 +919,19 @@ $kasHidden = $kasManaged !== null;
 $showKasUi = $installDbMode['allow_kas'] && !$kasHidden;
 $dbUseExistingDefault = $installDbMode['default_use_existing']
     || !empty($wizard['db']['use_existing']);
+$smtpKasHint = $showKasUi
+    ? trim((string) ($wizard['db']['kas_login'] ?? ''))
+    : trim((string) ($kasManaged['login'] ?? ($wizard['db']['kas_login'] ?? '')));
+$smtpDefaults = InstallSmtpHosting::defaults($smtpKasHint !== '' ? $smtpKasHint : null, $installSharedCore);
+$smtpWizard = is_array($wizard['smtp'] ?? null) ? $wizard['smtp'] : [];
+$smtpLaterChecked = array_key_exists('later', $smtpWizard)
+    ? !empty($smtpWizard['later'])
+    : !empty($smtpDefaults['default_later']);
+$smtpHostValue = (string) ($smtpWizard['host'] ?? $smtpDefaults['smtp_host']);
+$smtpPortValue = (int) ($smtpWizard['port'] ?? $smtpDefaults['smtp_port']);
+$smtpEncValue = (string) ($smtpWizard['encryption'] ?? $smtpDefaults['smtp_encryption']);
+$smtpEmailValue = (string) ($smtpWizard['email'] ?? '');
+$smtpPasswordValue = (string) ($smtpWizard['password'] ?? '');
 
 $checks = systemChecks();
 $allPassed = !in_array(false, $checks, true);
@@ -1262,15 +1272,47 @@ input:focus,select:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px 
 <?php endif; ?>
 
 <h2 style="margin-top:24px;">E-Mail-Versand</h2>
-<p class="hint">Damit das CRM E-Mails senden kann (Aktivierung, Passwort-Reset, Benachrichtigungen).</p>
+<p class="hint">Damit das CRM E-Mails senden kann (Aktivierung, Passwort-Reset, Benachrichtigungen). Das Postfach muss bei Ihrem Hosting bereits existieren.</p>
 
-<label for="smtp_email">Absender-E-Mail *</label>
-<input type="email" id="smtp_email" name="smtp_email" placeholder="info@kundenname.de" value="<?= htmlspecialchars($wizard['smtp']['email'] ?? '') ?>" required>
-<p class="hint">Muss als Postfach bei Ihrem Hosting existieren (z. B. info@ihre-domain.de).</p>
+<label>
+    <input type="checkbox" name="smtp_later" id="smtp_later" value="1" <?= $smtpLaterChecked ? 'checked' : '' ?>
+           onchange="var box=document.getElementById('smtp-fields'); if(box){box.style.display=this.checked?'none':'block';} var req=box?box.querySelectorAll('[data-smtp-req]'):[]; for(var i=0;i&lt;req.length;i++){req[i].required=!this.checked;}">
+    E-Mail-Versand später einrichten
+</label>
+<p class="hint">Sie können SMTP auch nach der Installation unter Einstellungen → E-Mail hinterlegen.</p>
 
-<label for="smtp_password">E-Mail-Passwort *</label>
-<input type="password" id="smtp_password" name="smtp_password" value="<?= htmlspecialchars($wizard['smtp']['password'] ?? '') ?>" required>
-<p class="hint">Das Passwort dieses E-Mail-Postfachs<?= $showKasUi ? ' (nicht das KAS-Passwort)' : '' ?>.</p>
+<div id="smtp-fields" style="<?= $smtpLaterChecked ? 'display:none;' : '' ?> margin-top:12px;">
+    <label for="smtp_host">SMTP-Host *</label>
+    <input type="text" id="smtp_host" name="smtp_host" data-smtp-req
+           placeholder="<?= htmlspecialchars($smtpDefaults['host_placeholder']) ?>"
+           value="<?= htmlspecialchars($smtpHostValue) ?>"
+           <?= $smtpLaterChecked ? '' : 'required' ?> autocomplete="off" autocapitalize="off">
+    <p class="hint">Frei wählbar: SMTP-Server Ihres Hostings oder Mailservers<?= $installSharedCore ? '' : ' (bei All-Inkl oft Login.kasserver.com als Vorschlag)' ?>.</p>
+
+    <label for="smtp_port">Port</label>
+    <input type="number" id="smtp_port" name="smtp_port" min="1" max="65535"
+           value="<?= (int) $smtpPortValue ?>" autocomplete="off">
+
+    <label for="smtp_encryption">Verschlüsselung</label>
+    <select id="smtp_encryption" name="smtp_encryption" autocomplete="off">
+        <option value="tls" <?= $smtpEncValue === 'tls' ? 'selected' : '' ?>>STARTTLS (üblich Port 587)</option>
+        <option value="ssl" <?= $smtpEncValue === 'ssl' ? 'selected' : '' ?>>SSL (üblich Port 465)</option>
+        <option value="" <?= $smtpEncValue === '' ? 'selected' : '' ?>>Keine (nur intern)</option>
+    </select>
+
+    <label for="smtp_email">Absender-E-Mail *</label>
+    <input type="email" id="smtp_email" name="smtp_email" data-smtp-req
+           placeholder="info@kundenname.de"
+           value="<?= htmlspecialchars($smtpEmailValue) ?>"
+           <?= $smtpLaterChecked ? '' : 'required' ?>>
+    <p class="hint">Muss als Postfach bei Ihrem Hosting existieren (z. B. info@ihre-domain.de).</p>
+
+    <label for="smtp_password">E-Mail-Passwort *</label>
+    <input type="password" id="smtp_password" name="smtp_password" data-smtp-req
+           value="<?= htmlspecialchars($smtpPasswordValue) ?>"
+           <?= $smtpLaterChecked ? '' : 'required' ?>>
+    <p class="hint">Das Passwort dieses E-Mail-Postfachs<?= $showKasUi ? ' (nicht das KAS-Passwort)' : '' ?>.</p>
+</div>
 
 <div class="nav-buttons">
     <button type="submit" class="btn" <?= $allPassed ? '' : 'disabled' ?>>Weiter →</button>
