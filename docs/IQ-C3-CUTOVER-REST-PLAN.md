@@ -5,7 +5,7 @@
 > Muster: PB4 für **einen** Host — Checkliste [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md) · All-Inkl-Nachzug-Idee [`PB4C-ABSCHALTPLAN.md`](PB4C-ABSCHALTPLAN.md) · Domains [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md) · Hülle [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) SC5c · SSH [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md) (`IQ_ALLINKL_*` + Hetzner).  
 > **Nicht** diese Serie: ERiC/C1-Code · LDAP LT9b–d · License L10 · CRM-Feature-Bau · Massen-DNS anderer Hosts.
 
-Stand: **2026-12-17** — **IC0 ✅** · **IC1 ✅** · **IC2 ✅** · **IC3 ✅** · **IC4 ✅** (Dump+`storage/` Freigabe); **IC5–IC11** offen.
+Stand: **2026-12-17** — **IC0 ✅** · **IC1 ✅** · **IC2 ✅** · **IC3 ✅** · **IC4 ✅ korrigiert** (kein All-Inkl-Dump; Frisch+Import); **IC5–IC11** offen.
 
 ---
 
@@ -14,12 +14,12 @@ Stand: **2026-12-17** — **IC0 ✅** · **IC1 ✅** · **IC2 ✅** · **IC3 ✅
 1. Nur die **eine** Mini-ID aus dem Prompt **ausführen**.
 2. Den **ganzen** Plan lesen (Regeln, Entscheidungen, Tabelle, eigener Prompt). Andere IDs **nicht** bauen.
 3. Keine Secrets/DB-Passwörter/Keys in Git oder Chat. Locals nur unter Instanz-`config/` auf dem Server.
-4. **Produktiv-DNS erst nach** Dump + `storage/` + Locals + Pre-DNS-Smoke (IC4–IC6). Nie „nur A-Record“.
-5. **Frisch-Install ≠ Cutover.** Optionaler Testträger (IC3) nur mit Freigabe und **ohne** Produktiv-DNS-Dreh; darf Produktiv-All-Inkl nicht still zerstören.
+4. **Produktiv-DNS erst nach** Frisch-Install + Nutzdaten-Import + Locals + Pre-DNS-Smoke (IC3/IC4→IC6). Nie „nur A-Record“.
+5. **All-Inkl `office.iqstrom.com` = kein Nutzdaten-Quelle** (Spiel-/Müll-Stand). Datenweg = **Frisch-Install auf GEX** + Install-Import (Kontakte/Mitarbeiter/… laut IM*). **Kein** DB-/`storage/`-Dump All-Inkl→GEX.
 6. MX/TXT/SPF/DKIM am Apex oft **lassen** — nur **A** (und bewusst `www`) der Web-Hosts drehen, sonst Mailbruch.
 7. Keine Plan-Codes (`IC7`, `C3` …) in Endnutzer-UI. Kein Tenant-Hardcode in `src/`/`views/` — Hostnamen nur in Ops-Docs/Skripte.
 8. Reihenfolge: **IC0 → IC1 → …** (nicht springen). Live-Ops-IDs nur mit **ausdrücklicher Freigabe** im Prompt.
-9. All-Inkl-Quelle bis Monitoring grün **nicht** löschen (Rollback). Ob später abgeschaltet wird: IC9 + Auftrag — laut bisheriger Notiz ohne Sicherungspflicht möglich, trotzdem **kein** stiller Auto-Schritt.
+9. All-Inkl-Account bis IC9 **nicht** still löschen (DNS-Rollback-Hülle / Orphan). Inhalt dort ist **kein** Backup der GEX-Nutzdaten. IC9 + Auftrag für Nachzug/Abschalten.
 
 ### Entscheidungen
 
@@ -28,12 +28,12 @@ Stand: **2026-12-17** — **IC0 ✅** · **IC1 ✅** · **IC2 ✅** · **IC3 ✅
 | E1 | **Ein Host:** `office.iqstrom.com` (+ bewusstes `www.office.iqstrom.com`). Account All-Inkl **`w01f1176`**. |
 | E2 | **GEX-Soll:** Shared-Core-Hülle `instances/office.iqstrom.com` · Storage `crm-storage/office.iqstrom.com` · DB `dg_office_iqstrom_com` (SC5c Ist). Code = `/var/www/dg-crm/shared/` (kein Full-Tree-Sync). |
 | E3 | **DNS Ist:** A → All-Inkl IQ `85.13.136.84`. **Soll Cutover:** A → GEX `2.29.242.28` (AAAA nur wenn Stack IPv6 bedient). |
-| E4 | **Datenweg = PB4a-Muster:** kurz Schreibstopp → DB-Dump All-Inkl → `storage/` → Locals auf GEX → Import → nginx/LE → Smoke → **dann** DNS. |
-| E5 | **IC3 Frisch-Install** optional, vor oder parallel zu Prep — **eigene** Freigabe; kein Ersatz für IC4–IC7; kein Produktiv-Cutover. |
+| E4 | **Datenweg = Frisch-Install + Import:** GEX-Hülle neu installieren (`/install.php`) · Nutzdaten über Install-Migration (Kontakte, Mitarbeiter, …) · Locals/nginx/LE · Smoke · **dann** DNS. **Nicht** PB4a-Dump von All-Inkl (dort nur Spielmüll). |
+| E5 | **IC3 Frisch-Install** ist der Startträger; nach Fehl-Dump (IC4-Irrläufer) GEX wieder leer/Install-fähig. Erneuter Wizard + Import = **nächste Freigabe** (nicht still). |
 | E6 | **Betrieb nach Technik:** Lex nur Archiv/Leserecht, Schulung, erste UStVA = **IC10** (Docs/Checkliste) — kein ERiC-Bau in IC*; UStVA-Weg hängt an C1. |
 | E7 | Parallelbetrieb All-Inkl/GEX endet mit **IC7** (DNS) + stabilem **IC8**; Lex-Archiv-Datum in IC10 notieren. |
 | E8 | SMTP: hosting-neutral / Instanz-Locals (IM3-Geist); kein hartes `*.kasserver.com` als GEX-Pflicht. |
-| E9 | Agent: Commit + PR, **nicht** mergen. DNS/Dump/Import nur mit Freigabe-Satz im Prompt. |
+| E9 | Agent: Commit + PR, **nicht** mergen. DNS / Neu-Install+Import nur mit Freigabe-Satz im Prompt. **Kein** All-Inkl-Dump. |
 
 ### Status
 
@@ -43,7 +43,7 @@ Stand: **2026-12-17** — **IC0 ✅** · **IC1 ✅** · **IC2 ✅** · **IC3 ✅
 | IC1 | [x] 2026-12-17 Ist-Inventar All-Inkl vs GEX-Hülle (Tabelle unten) |
 | IC2 | [x] 2026-12-17 IQ-Cutover-Checkliste (TTL, DNS, Rollback, A–I) |
 | IC3 | [x] 2026-12-17 Frisch-Install Testträger GEX (Freigabe; Smoke unten) |
-| IC4 | [x] 2026-12-17 DB-Dump + `storage/` All-Inkl → GEX (Freigabe; Meta unten) |
+| IC4 | [x] 2026-12-17 **korrigiert:** Dump-Pfad verworfen (All-Inkl=Müll); GEX bereinigt; Datenweg Frisch+Import (Meta unten) |
 | IC5 | [ ] Locals / `home_url` / SMTP / nginx+LE vorbereiten |
 | IC6 | [ ] Pre-DNS-Smoke auf GEX |
 | IC7 | [ ] DNS A (+www) → GEX (Freigabe) |
@@ -74,7 +74,7 @@ Token: 🟢 Docs · 🔴 Ops/Mensch-Freigabe · 🟡 optional
 | **IC1** | **Ist-Inventar** (Tabelle): All-Inkl-Pfad/DB-Lock/TLS · GEX-Hülle/DB/Storage/nginx-Smoke · DNS A/www · was schon SC5c vs. was fehlt für Produktivdaten. Nur Docs (+ lesen ohne Secrets zu committen). | 🟢 | unten |
 | **IC2** | **IQ-Cutover-Checkliste** in diesem Plan verdichten: TTL-Senkung, DNS-Inventar (A/AAAA/CNAME/MX/TXT), Dump-Reihenfolge A–I analog PB3a §3, Rollback, Mail-Hinweis. Verweiszeile in `PB3A-CUTOVER-CHECKLISTE.md` (IQ → dieser Plan). Kein DNS drehen. | 🟢 | unten |
 | **IC3** | **Optional** Frisch-Install auf GEX-Hülle als Testträger (Interview/Staging) — nur mit Freigabe; **ohne** Produktiv-A-Dreh; All-Inkl-Produktiv unangetastet. Smoke-Notiz im Plan. Überspringbar → `[~]` + Begründung. | 🟡🔴 | ✅ 2026-12-17 |
-| **IC4** | **Live** (Freigabe): Schreibstopp kurz · DB-Dump All-Inkl · Import GEX-DB · `storage/` Sync → NVMe-Pfad. Größen/Zeiten notieren. Kein DNS. Keine Secrets in Git. | 🔴 | ✅ 2026-12-17 |
+| **IC4** | **Korrektur:** All-Inkl-Dump **abbrechen** (Spielmüll). Irrläufer-Import auf GEX verwerfen · Instanz wieder Install-fähig. Plan auf Frisch-Install + IM-Import umstellen. Kein DNS. | 🔴 | ✅ korrigiert 2026-12-17 |
 | **IC5** | Locals auf GEX (`database`/`app`/`mail` …) · `home_url` https · SMTP-Ist · nginx `server_name` + LE-Weg vorbereiten (HTTP-01 erst sinnvoll wenn A GEX oder DNS-01/kurz HTTP). Kein Produktiv-DNS außer explizit in IC7. | 🔴 | unten |
 | **IC6** | **Pre-DNS-Smoke:** `/login` 200 (Host-Header/Probe), eine Beleg-PDF oder Nummernkreis-Stichprobe, Wartung/Login wie erwartet. DNS bleibt All-Inkl. | 🔴 | unten |
 | **IC7** | **Live** (Freigabe): A (+www) → `2.29.242.28` · `dig` Auth+Resolver · HTTPS `/login` · LE finalisieren falls nötig. Rollback = A zurück `85.13.136.84`. | 🔴 | unten |
@@ -97,8 +97,8 @@ Token: 🟢 Docs · 🔴 Ops/Mensch-Freigabe · 🟡 optional
 |---------|--------|---------|
 | 0 | TTL senken (≥24–48 h vor DNS) | Prep **vor IC7** (Mensch/KAS) |
 | 1 | DNS-Inventar (A/AAAA/CNAME/MX/TXT) | IC1 ✅ / hier |
-| 2 | optional Frisch-Install-Testträger | IC3 ✅ 2026-12-17 |
-| 3 | Dump + `storage/` + Import | IC4 (🔴 Freigabe) |
+| 2 | Frisch-Install GEX (+ später Import) | IC3 ✅ · nach IC4-Korrektur erneut mit Import-Freigabe |
+| 3 | ~~All-Inkl-Dump~~ **entfällt** | IC4 korrigiert (Müll, kein Quelle) |
 | 4 | Locals / nginx+LE-Prep | IC5 |
 | 5 | Pre-DNS-Smoke | IC6 |
 | 6 | DNS A (+www) drehen | IC7 (🔴 Freigabe) |
@@ -130,50 +130,48 @@ Token: 🟢 Docs · 🔴 Ops/Mensch-Freigabe · 🟡 optional
 
 Vor IC7: Screenshot/Notiz KAS-DNS (A/AAAA/CNAME/MX/TXT) aktualisieren; Abweichungen zu IC1 dokumentieren.
 
-### 3 · Dump- / Sync-Reihenfolge A–I (nur dieser Host)
+### 3 · Technik-Reihenfolge A–I (nur dieser Host · **kein** All-Inkl-Dump)
 
-Pro Host **eigene** DB + `storage/` + `config/*.local.php` — nie fremde Instanz-DB. Code-Wahrheit = Shared Core, nicht Full-Tree All-Inkl.
+Pro Host **eigene** DB + `storage/` + `config/*.local.php` — nie fremde Instanz-DB. Code = Shared Core.
 
 | Schritt | Inhalt | Hinweis | Mini-ID |
 |---------|--------|---------|---------|
-| **A** | Wartung / Schreibstopp (kurz) | Nutzer raus; Cron auf All-Inkl pausieren | IC4 |
-| **B** | DB-Dump All-Inkl (`d048e711`) | wie [`BACKUP-RESTORE-TEST.md`](BACKUP-RESTORE-TEST.md); Größe/Zeit notieren (~11,6 MB Ist IC1) | IC4 |
-| **C** | `storage/` → GEX NVMe | Ziel `/mnt/data/crm-storage/office.iqstrom.com`; ohne `backups/`/`cache` wenn Pipeline so vorsieht (~32 MB Ist) | IC4 |
+| **A** | Frisch-Install GEX | `/install.php` auf Hülle; leere DB `dg_office_iqstrom_com` | IC3 ✅ · **erneut** nach IC4-Korrektur |
+| **B** | Install-Import Nutzdaten | Kontakte, Mitarbeiter, … über IM*-Pfad ([`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md)); **nicht** All-Inkl-Dump | nächste Freigabe |
+| **C** | ~~`storage/` von All-Inkl~~ | **entfällt** (All-Inkl = Spielmüll) | IC4 korrigiert |
 | **D** | Locals auf GEX | `database` / `app` (`home_url` https) / `users` / `mail` / `license` — Secrets nicht in Git | IC5 |
-| **E** | Import DB → `dg_office_iqstrom_com` | Ziel vorher leeren/ersetzen; Collation/User prüfen | IC4 |
+| **E** | ~~DB-Dump All-Inkl importieren~~ | **entfällt** | IC4 korrigiert |
 | **F** | nginx vHost + LE | `server_name` office + www; LE erst sinnvoll wenn A GEX oder DNS-01/kurz HTTP | IC5 / IC7 |
-| **G** | Pre-DNS-Smoke | Host-Header/Probe `/login` · Beleg-PDF oder Nummernkreis; DNS bleibt All-Inkl | IC6 |
+| **G** | Pre-DNS-Smoke | Host-Header/Probe `/login` · Stichprobe Import; DNS bleibt All-Inkl | IC6 |
 | **H** | DNS A (+www) drehen | erst wenn G grün · Freigabe-Satz | IC7 |
 | **I** | 48 h Monitoring | Erreichbarkeit, grobe Fehler, Mail-Stichprobe; TTL hoch | IC8 |
 
-Danach: All-Inkl-Nachzug (**IC9**) · Betrieb Lex/Schulung/UStVA (**IC10**) — nicht Teil von A–I-Technik, aber Cutover-Abschluss.
+Danach: All-Inkl-Nachzug (**IC9**, Orphan/503 — kein Daten-Rollback nötig) · Betrieb Lex/Schulung/UStVA (**IC10**).
 
-**Vor A (optional):** IC3 Frisch-Install-Testträger — **kein** Ersatz für B–H; All-Inkl-Produktiv unangetastet.
-
-**Vor A (empfohlen):** All-Inkl HTTP-404 / TLS-Drift (`*.kasserver.com`) aus IC1 klären — sonst Rollback-Smoke unsicher.
+**Hinweis IC1:** All-Inkl HTTP-404 / TLS-Drift bleibt Ops-Thema für den Orphan-Host, **kein** Dump-Voraussetzung.
 
 ### 4 · Rollback
 
 | Situation | Aktion |
 |-----------|--------|
 | DNS schon gedreht, GEX kaputt | A (+www) **zurück** auf `85.13.136.84`; TTL kurz → schnell wirksam |
-| Dump/Import fehlerhaft | GEX nicht als produktiv nutzen; All-Inkl bleibt Quelle bis neuer Dump |
+| Frisch-Install/Import fehlerhaft | GEX DB/Storage leeren und Install wiederholen; All-Inkl ist **kein** Nutzdaten-Fallback |
 | Nur TLS/nginx falsch | DNS lassen wenn A schon GEX und App ok; Cert/vHost reparieren |
 | Mail betroffen | MX/TXT Apex prüfen — Web-A allein zurückdrehen reicht oft; Apex-MX nicht mitdrehen |
 
-All-Inkl-Quelle (**`w01f1176`**) **nicht** löschen, bevor IC8 grün und IC9 mit Freigabe. Rollback-Notiz: Host, Uhrzeit Berlin, wer, alter/neuer A, Symptom.
+All-Inkl-Account (**`w01f1176`**) bis IC9 mit Freigabe nicht still killen (DNS-Rollback-Hülle). Inhalt dort = kein Produktiv-Backup. Rollback-Notiz: Host, Uhrzeit Berlin, wer, alter/neuer A, Symptom.
 
 **Rollback DNS (Kurz):** `office.iqstrom.com` + `www.office.iqstrom.com` → `85.13.136.84`.
 
-### 5 · Kurz-Check vor IC4/IC7-Freigabe
+### 5 · Kurz-Check vor Neu-Install+Import / IC7-Freigabe
 
-- [ ] IC1-Inventar gelesen · GEX-Hülle vs. Produktiv klar
+- [ ] Klar: All-Inkl = **kein** Nutzdaten-Dump (Spielmüll)
+- [ ] GEX Install-fähig (leere DB / kein falsches `.installed` aus Müll-Sync)
+- [ ] Import-Quellen bereit (Kontakte/MA-Dateien laut IM* / [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md))
 - [ ] TTL A (+www) gesenkt (≥24–48 h vor IC7)
 - [ ] DNS-Inventar Apex MX/TXT nochmals bestätigt (nicht drehen)
-- [ ] All-Inkl HTTP/TLS-Drift geklärt oder bewusst akzeptiert (Rollback-Risiko)
-- [ ] Dump-Pfad / Größenordnung (~12 MB DB · ~32 MB storage) verstanden
 - [ ] LE-Weg klar (HTTP-01 nach A-Dreh oder DNS-01)
-- [ ] Explizite Freigabe-Nachricht für **IC4** (Dump) bzw. **IC7** (DNS) im Prompt
+- [ ] Explizite Freigabe für **Neu-Install + Import** bzw. **IC7** (DNS) im Prompt
 
 ---
 
@@ -216,10 +214,12 @@ All-Inkl-Quelle (**`w01f1176`**) **nicht** löschen, bevor IC8 grün und IC9 mit
 ### Kurzfazit IC1
 
 1. **DNS** zeigt noch All-Inkl — Cutover-Soll unverändert E3.  
-2. **GEX = leere SC5c-Hülle** (Schema ohne Kontakte, Storage leer, Lizenz fehlt) — **kein** Ersatz für Produktiv.  
-3. **All-Inkl = Datenquelle** (DB + Storage + Locals); Code dort Full-Tree, veraltet ggü. Shared Core.  
-4. **HTTP-404 / TLS-Drift** auf All-Inkl vor Cutover klären (KAS SSL/Docroot) — sonst Dump ok, aber Ist-Zugang und Rollback-Smoke unsicher. Kein DNS/Dump in IC1.  
+2. **GEX = SC5c-Hülle** — Soll-Träger für Frisch-Install + Import (E4, nach IC4-Korrektur).  
+3. **All-Inkl = kein Nutzdaten-Quelle** (Spielmüll; Full-Tree veraltet). Locals dort irrelevant für GEX-Produktiv.  
+4. **HTTP-404 / TLS-Drift** auf All-Inkl = Orphan-Thema (IC9), kein Dump-Treiber.  
 5. Apex-**MX/SPF** bleiben All-Inkl — nur A (+www) der CRM-Hosts drehen.
+
+> **Nachtrag IC4-Korrektur 2026-12-17:** Zeile „Für Produktivdaten fehlt · IC4 Dump“ in der Inventar-Tabelle ist **obsolet** — ersetzt durch Frisch-Install + IM-Import.
 
 ---
 
@@ -262,8 +262,8 @@ Status IC3. PR ohne Merge.
 
 ```
 Nur Mini-ID IC4 laut docs/IQ-C3-CUTOVER-REST-PLAN.md.
-Ganzen Plan lesen. Live DB-Dump + storage Sync All-Inkl → GEX — ausdrücklich freigegeben im Prompt.
-Kein DNS. Keine Secrets in Git. Größen/Zeiten notieren. Status IC4 [x]. PR ohne Merge.
+Ganzen Plan lesen. Korrektur: All-Inkl ist Spielmüll — kein Dump. Irrläufer auf GEX verwerfen, Install-fähig machen.
+Plan E4/Checkliste auf Frisch-Install + IM-Import umstellen. Kein DNS. Status IC4 korrigiert. PR ohne Merge.
 ```
 
 ### IC5
@@ -338,27 +338,23 @@ Kein Live-Ops. Status IC11 [x]. PR ohne Merge.
 
 ## Serie
 
-**Start:** IC0–**IC4 ✅**. Nächster Prompt: **IC5** (Locals/`home_url`/SMTP/nginx+LE-Prep).  
-DNS erst **IC7** mit Freigabe-Satz.
+**Start:** IC0–**IC4 ✅ korrigiert**. Nächster Prompt: **Freigabe Neu-Install + Import** (Kontakte/MA auf GEX), danach **IC5**.  
+DNS erst **IC7** mit Freigabe-Satz. **Kein** All-Inkl-Dump mehr.
 
 ---
 
-## IC4 · Dump + `storage/` (2026-12-17, Freigabe)
+## IC4 · Korrektur (2026-12-17)
 
-> Produktivdaten All-Inkl → GEX. **Kein** DNS-Dreh. All-Inkl-Quelle belassen (Rollback). IC3-Testträger-DB überschrieben.
+> **Irrtum:** All-Inkl `office.iqstrom.com` wurde als Dump-Quelle behandelt. Ist-Stand dort = **Spielmüll**, keine brauchbaren Produktivdaten. Gewünscht war: **komplett neu** auf GEX (DB anlegen, Kontakte/Mitarbeiter importieren).
 
 | | |
 |--|--|
-| **Datum** | 2026-12-17 |
-| **Freigabe** | Prompt „IC4 freigegeben — Dump + storage All-Inkl → GEX“ |
-| **A Schreibstopp** | de-facto (HTTP Ist 404 / TLS-Drift); `cron.php` kurz pausiert, danach restored; KAS-Panel-Cron unbekannt (kein `crontab`-Binary) |
-| **B Dump** | Quelle `d048e711` · **2 152 631** Bytes · **174** `CREATE TABLE` · Dauer **unter 1 s** (14:38:21 CET) · Staging All-Inkl `storage/backups/ic4-cutover-staging/` + GEX `/mnt/data/backup-staging/ic4-office.iqstrom.com/` |
-| **C `storage/`** | Sync ohne `backups/`/`cache` → `/mnt/data/crm-storage/office.iqstrom.com` · **~204 KB** nach Sync (All-Inkl Ist ~32 MB inkl. backups) · Dauer **~1 s** |
-| **E Import** | Ziel `dg_office_iqstrom_com` DROP+CREATE · Import **10 s** · Tabellen **174** · `dg_contacts=3` · `dg_vouchers=0` · `dg_settings=8` · ~**11,5 MB** |
-| **Probe** | Host-Header `/login` → **HTTP 200** · `.installed` aus All-Inkl vorhanden |
-| **DNS** | A `office.iqstrom.com` / `www` = **`85.13.136.84`** (unverändert) |
-| **Locals** | IC4 nicht geändert (IC3-Locals auf GEX belassen; Angleich/`home_url`/SMTP = **IC5**) |
-| **Secrets** | keine in Git; Dump nur Server-Staging |
+| **Irrläufer** | Dump `d048e711` + `storage/` → GEX (Freigabe-Satz damals missverstanden) · IC3-Testträger überschrieben |
+| **Korrektur Ops** | GEX: DB `dg_office_iqstrom_com` geleert (0 Tabellen) · `crm-storage/office.iqstrom.com` gewischt · `.installed` weg · Locals (`database`/`app`/`users`/`license`) belassen · `/install.php` Host-Header **200** |
+| **DNS** | unverändert `85.13.136.84` |
+| **All-Inkl** | unverändert belassen (Orphan/Müll; kein Nutzdaten-Backup) |
+| **Plan-Änderung** | E4/Regel 5: Datenweg = Frisch-Install + IM-Import · Dump-Schritte B/C/E All-Inkl **entfallen** |
+| **Als Nächstes** | Freigabe: Neu-`/install.php` inkl. Import Kontakte/Mitarbeiter (IM*) · dann IC5 Locals/LE |
 
 ---
 
@@ -378,4 +374,4 @@ DNS erst **IC7** mit Freigabe-Satz.
 | **Login** | Host-Header `/login` → **HTTP 200** (Anmeldeformular) |
 | **DNS** | A `office.iqstrom.com` = `85.13.136.84` (unverändert) |
 | **All-Inkl** | `w01f1176` Docroot/Config unverändert (`ALLINKL_OK`) |
-| **Hinweis** | `home_url` vorerst `http://…` (kein LE auf GEX bis IC5/IC7). Testträger-DB wird bei **IC4**-Dump überschrieben — kein Produktiversatz. |
+| **Hinweis** | `home_url` vorerst `http://…` (kein LE auf GEX bis IC5/IC7). Testträger wurde durch IC4-Irrläufer-Dump überschrieben; **IC4-Korrektur** hat GEX wieder geleert/Install-fähig gemacht. Nutzdaten = erneuter Install + Import. |
