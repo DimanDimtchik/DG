@@ -5,7 +5,7 @@
 > Muster: PB4 für **einen** Host — Checkliste [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md) · All-Inkl-Nachzug-Idee [`PB4C-ABSCHALTPLAN.md`](PB4C-ABSCHALTPLAN.md) · Domains [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md) · Hülle [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) SC5c · SSH [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md) (`IQ_ALLINKL_*` + Hetzner).  
 > **Nicht** diese Serie: ERiC/C1-Code · LDAP LT9b–d · License L10 · CRM-Feature-Bau · Massen-DNS anderer Hosts.
 
-Stand: **2026-12-17** — **IC0 ✅** · **IC1 ✅** (Ist-Inventar); **IC2–IC11** offen.
+Stand: **2026-12-17** — **IC0 ✅** · **IC1 ✅** · **IC2 ✅** (Cutover-Checkliste); **IC3–IC11** offen.
 
 ---
 
@@ -41,7 +41,7 @@ Stand: **2026-12-17** — **IC0 ✅** · **IC1 ✅** (Ist-Inventar); **IC2–IC1
 |----|--------|
 | IC0 | [x] 2026-12-17 Plan + TODOS + Parent C3-Verweis |
 | IC1 | [x] 2026-12-17 Ist-Inventar All-Inkl vs GEX-Hülle (Tabelle unten) |
-| IC2 | [ ] IQ-Cutover-Checkliste (TTL, DNS, Rollback, Reihenfolge) |
+| IC2 | [x] 2026-12-17 IQ-Cutover-Checkliste (TTL, DNS, Rollback, A–I) |
 | IC3 | [ ] optional Frisch-Install Testträger (Freigabe) |
 | IC4 | [ ] DB-Dump + `storage/` All-Inkl → GEX (Freigabe) |
 | IC5 | [ ] Locals / `home_url` / SMTP / nginx+LE vorbereiten |
@@ -85,24 +85,95 @@ Token: 🟢 Docs · 🔴 Ops/Mensch-Freigabe · 🟡 optional
 
 ---
 
-## IQ-Cutover-Checkliste (Soll nach IC2)
+## IQ-Cutover-Checkliste (IC2 ✅ 2026-12-17)
 
-> Platzhalter — IC2 füllt/verbindlicht. Bis dahin gilt PB3a §2–4 sinngemäß für **nur** diesen Host.
+> Verbindlich für **einen** Host: `office.iqstrom.com` (+ bewusstes `www.office.iqstrom.com`).  
+> Muster PB3a §2–4 · Account All-Inkl **`w01f1176`** · GEX-Soll E2/E3.  
+> **Kein Cutover in IC2** — Ausführung = IC3–IC10 mit Freigabe. PB3a bleibt Multi-Host-Überblick; IQ-Detail = **dieser** Abschnitt.
+
+### 0 · Überblick → Mini-IDs
 
 | Schritt | Inhalt | Mini-ID |
 |---------|--------|---------|
-| 0 | TTL senken (≥24–48 h vorher) | IC2 Prep / vor IC7 |
-| 1 | DNS-Inventar notieren (A/www/MX/TXT) | IC1/IC2 |
-| 2 | optional Frisch-Install-Test | IC3 |
-| 3 | Dump + storage + Import | IC4 |
-| 4 | Locals / LE-Prep | IC5 |
+| 0 | TTL senken (≥24–48 h vor DNS) | Prep **vor IC7** (Mensch/KAS) |
+| 1 | DNS-Inventar (A/AAAA/CNAME/MX/TXT) | IC1 ✅ / hier |
+| 2 | optional Frisch-Install-Testträger | IC3 (🟡 Freigabe) |
+| 3 | Dump + `storage/` + Import | IC4 (🔴 Freigabe) |
+| 4 | Locals / nginx+LE-Prep | IC5 |
 | 5 | Pre-DNS-Smoke | IC6 |
-| 6 | DNS drehen | IC7 |
-| 7 | 48 h | IC8 |
-| 8 | All-Inkl nachziehen | IC9 |
+| 6 | DNS A (+www) drehen | IC7 (🔴 Freigabe) |
+| 7 | 48 h Monitoring · TTL wieder hoch | IC8 |
+| 8 | All-Inkl-Nachzug nur IQ-Account | IC9 (🔴 Freigabe) |
 | 9 | Lex/Schulung/UStVA-Notiz | IC10 |
 
-**Rollback DNS:** A `office.iqstrom.com` (+www) zurück auf `85.13.136.84`, solange All-Inkl-Quelle steht.
+### 1 · TTL
+
+| Schritt | Wann | Aktion |
+|---------|------|--------|
+| TTL senken | **≥ 24–48 h vor** IC7 | A-Records `office.iqstrom.com` + `www.office.iqstrom.com` auf **300 s** (oder KAS-Minimum) |
+| Cutover | IC7-Fenster | A → `2.29.242.28` (AAAA nur wenn Stack IPv6 bedient — Ist: kein AAAA) |
+| Prüfen | sofort + 1 h | `dig` Auth-NS + 8.8.8.8 / 1.1.1.1 · HTTPS `/login` |
+| TTL wieder hoch | nach **48 h** stabil (IC8) | z. B. 3600–86400 |
+
+### 2 · DNS-Inventar (Ist IC1 · Soll Cutover)
+
+| Name | Typ | Ist | Cutover-Soll | Drehen? |
+|------|-----|-----|--------------|---------|
+| `office.iqstrom.com` | A | `85.13.136.84` | `2.29.242.28` | **ja** (IC7) |
+| `www.office.iqstrom.com` | A | `85.13.136.84` | `2.29.242.28` | **ja** (IC7, E1) |
+| `office.iqstrom.com` | AAAA | — | — | nein (kein Ist) |
+| `iqstrom.com` (Apex) | MX | `w01f1176.kasserver.com` Pref 10 | unverändert | **nein** |
+| `iqstrom.com` (Apex) | TXT SPF | `v=spf1 a mx include:spf.kasserver.com ~all` | unverändert | **nein** |
+| Apex/weitere TXT/DKIM | TXT | (KAS-Inventar vor IC7 nochmals checken) | lassen | **nein** (Mail) |
+
+**Mail-Hinweis (E6 / Regel 6):** Nur **A** (und bewusstes `www`) der CRM-Hosts drehen. MX/TXT/SPF/DKIM am Apex **lassen** — sonst Mailbruch. SMTP der CRM-Instanz = Locals (E8), nicht Apex-MX.
+
+Vor IC7: Screenshot/Notiz KAS-DNS (A/AAAA/CNAME/MX/TXT) aktualisieren; Abweichungen zu IC1 dokumentieren.
+
+### 3 · Dump- / Sync-Reihenfolge A–I (nur dieser Host)
+
+Pro Host **eigene** DB + `storage/` + `config/*.local.php` — nie fremde Instanz-DB. Code-Wahrheit = Shared Core, nicht Full-Tree All-Inkl.
+
+| Schritt | Inhalt | Hinweis | Mini-ID |
+|---------|--------|---------|---------|
+| **A** | Wartung / Schreibstopp (kurz) | Nutzer raus; Cron auf All-Inkl pausieren | IC4 |
+| **B** | DB-Dump All-Inkl (`d048e711`) | wie [`BACKUP-RESTORE-TEST.md`](BACKUP-RESTORE-TEST.md); Größe/Zeit notieren (~11,6 MB Ist IC1) | IC4 |
+| **C** | `storage/` → GEX NVMe | Ziel `/mnt/data/crm-storage/office.iqstrom.com`; ohne `backups/`/`cache` wenn Pipeline so vorsieht (~32 MB Ist) | IC4 |
+| **D** | Locals auf GEX | `database` / `app` (`home_url` https) / `users` / `mail` / `license` — Secrets nicht in Git | IC5 |
+| **E** | Import DB → `dg_office_iqstrom_com` | Ziel vorher leeren/ersetzen; Collation/User prüfen | IC4 |
+| **F** | nginx vHost + LE | `server_name` office + www; LE erst sinnvoll wenn A GEX oder DNS-01/kurz HTTP | IC5 / IC7 |
+| **G** | Pre-DNS-Smoke | Host-Header/Probe `/login` · Beleg-PDF oder Nummernkreis; DNS bleibt All-Inkl | IC6 |
+| **H** | DNS A (+www) drehen | erst wenn G grün · Freigabe-Satz | IC7 |
+| **I** | 48 h Monitoring | Erreichbarkeit, grobe Fehler, Mail-Stichprobe; TTL hoch | IC8 |
+
+Danach: All-Inkl-Nachzug (**IC9**) · Betrieb Lex/Schulung/UStVA (**IC10**) — nicht Teil von A–I-Technik, aber Cutover-Abschluss.
+
+**Vor A (optional):** IC3 Frisch-Install-Testträger — **kein** Ersatz für B–H; All-Inkl-Produktiv unangetastet.
+
+**Vor A (empfohlen):** All-Inkl HTTP-404 / TLS-Drift (`*.kasserver.com`) aus IC1 klären — sonst Rollback-Smoke unsicher.
+
+### 4 · Rollback
+
+| Situation | Aktion |
+|-----------|--------|
+| DNS schon gedreht, GEX kaputt | A (+www) **zurück** auf `85.13.136.84`; TTL kurz → schnell wirksam |
+| Dump/Import fehlerhaft | GEX nicht als produktiv nutzen; All-Inkl bleibt Quelle bis neuer Dump |
+| Nur TLS/nginx falsch | DNS lassen wenn A schon GEX und App ok; Cert/vHost reparieren |
+| Mail betroffen | MX/TXT Apex prüfen — Web-A allein zurückdrehen reicht oft; Apex-MX nicht mitdrehen |
+
+All-Inkl-Quelle (**`w01f1176`**) **nicht** löschen, bevor IC8 grün und IC9 mit Freigabe. Rollback-Notiz: Host, Uhrzeit Berlin, wer, alter/neuer A, Symptom.
+
+**Rollback DNS (Kurz):** `office.iqstrom.com` + `www.office.iqstrom.com` → `85.13.136.84`.
+
+### 5 · Kurz-Check vor IC4/IC7-Freigabe
+
+- [ ] IC1-Inventar gelesen · GEX-Hülle vs. Produktiv klar
+- [ ] TTL A (+www) gesenkt (≥24–48 h vor IC7)
+- [ ] DNS-Inventar Apex MX/TXT nochmals bestätigt (nicht drehen)
+- [ ] All-Inkl HTTP/TLS-Drift geklärt oder bewusst akzeptiert (Rollback-Risiko)
+- [ ] Dump-Pfad / Größenordnung (~12 MB DB · ~32 MB storage) verstanden
+- [ ] LE-Weg klar (HTTP-01 nach A-Dreh oder DNS-01)
+- [ ] Explizite Freigabe-Nachricht für **IC4** (Dump) bzw. **IC7** (DNS) im Prompt
 
 ---
 
@@ -267,5 +338,5 @@ Kein Live-Ops. Status IC11 [x]. PR ohne Merge.
 
 ## Serie
 
-**Start:** IC0 ✅ · **IC1 ✅**. Nächster Prompt: **IC2**.  
+**Start:** IC0 ✅ · **IC1 ✅** · **IC2 ✅**. Nächster Prompt: **IC3** (optional) oder **IC4** (Freigabe).  
 Live-Dump/DNS erst ab **IC4** / **IC7** mit Freigabe-Satz.

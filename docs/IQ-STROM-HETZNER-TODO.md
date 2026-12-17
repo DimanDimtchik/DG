@@ -186,11 +186,12 @@
 
 ### C3 · IQ Strom Produktiv-Schnitt
 
-> **Tokenarm:** [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) — **IC0–IC1 ✅** · **IC2–IC11** offen (Technik Dump→DNS→48 h · optional Frisch-Install IC3 · Betrieb Lex/Schulung/UStVA = IC10).  
-> **IM12-Notiz 2026-12-17:** Install-Migration **IM0–IM12 ✅**. Frisch-Install GEX = optionaler Testträger (**IC3**); Produktiv-Cutover = **IC4–IC9** (kein stiller Schritt aus IM*).  
+> **Tokenarm:** [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) — **IC0–IC2 ✅** · **IC3–IC11** offen (Technik Dump→DNS→48 h · optional Frisch-Install IC3 · Betrieb Lex/Schulung/UStVA = IC10).
+> **IM12-Notiz 2026-12-17:** Install-Migration **IM0–IM12 ✅**. Frisch-Install GEX = optionaler Testträger (**IC3**); Produktiv-Cutover = **IC4–IC9** (kein stiller Schritt aus IM*).
 > **IC1-Notiz 2026-12-17:** DNS noch All-Inkl · GEX = leere SC5c-Hülle · All-Inkl HTTP/TLS-Drift (404 / `*.kasserver.com`) vor Cutover klären.
+> **IC2-Notiz 2026-12-17:** Cutover-Checkliste verdichtet (TTL · DNS-Inventar · A–I · Rollback · Mail); Verweis in [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md).
 
-- [ ] **IC\*** Cutover-Serie — Start [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) (**IC0–IC1 ✅**; weiter IC2)
+- [ ] **IC\*** Cutover-Serie — Start [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) (**IC0–IC2 ✅**; weiter IC3 optional / IC4 Freigabe)
 - [ ] Parallelbetrieb beenden: Cutover-Datum, Lex nur noch Archiv/Leserecht → **IC7/IC8 + IC10**
 - [ ] Erste echte UStVA aus DG (erst CSV oder schon ERiC — je nach C1) → Hinweis **IC10** / Technik C1
 - [ ] Schulung 3 Nutzer (Akademie-Szenarien Belege / Bank / UStVA) → **IC10**
