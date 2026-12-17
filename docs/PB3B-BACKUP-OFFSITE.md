@@ -1,10 +1,10 @@
 # PB3b — Backup / Off-site Ziel GEX45 (Skizze)
 
-> Stand: **2026-11-12** · Mini-ID **PB3b** · Plan: [`PHASE-B-REST-PLAN.md`](PHASE-B-REST-PLAN.md) · Platten: [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md)  
-> **Nur Skizze.** Keine Storage-Box-Bestellung, kein restic-Install in dieser ID. Cutover-Daten = **PB4**.  
+> Stand: **2026-12-17** (Zwischenziel All-Inkl) · Mini-ID **PB3b** · Plan: [`PHASE-B-REST-PLAN.md`](PHASE-B-REST-PLAN.md) · Platten: [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md)  
+> **Nur Skizze** (PB3b). Cutover-Daten = **PB4**.  
 > **Umsetzung C2 (tokenarm):** [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) (**CB0–CB8**).  
-> **Verbindliches Konzept (Was/Wo/Rhythmus/Nicht-Ziele):** C2-Plan Abschnitt **CB2**.  
-> **Ops-Spec (Checkliste/Includes/Timer/Monitoring):** C2-Plan Abschnitt **CB3** — Live-init/Timer erst **CB7 + Freigabe**.
+> **Verbindliches Konzept:** C2 **CB2**. **Box-Ops-Spec:** C2 **CB3** (**behalten**, Kauf später).  
+> **Live jetzt:** C2 **CB7** → Zwischen-Off-site **All-Inkl** (~250 GB) + Freigabe — **keine** Storage-Box-Bestellung in CB7.
 
 ---
 
@@ -13,10 +13,12 @@
 | Punkt | Soll |
 |-------|------|
 | **Lokal NVMe** | Kurzlebige Staging-Dumps unter `/mnt/data/backup-staging/` — **kein** monatelanges Backup-Archiv auf den 2×512‑GB-NVMe |
-| **Off-site** | **Hetzner Storage Box** (oder Robot Backup Space) als primäres externes Ziel — **nicht** SX65-HDD für den ersten Betrieb |
-| **Werkzeug** | **restic** (verschlüsselt, inkrementell) von GEX → Box; optional ergänzend Robot-Snapshots falls gebucht |
+| **Off-site jetzt** | **All-Inkl** (`w0217246`, ~250 GB) als restic-/SFTP-Ziel — bis Kundenstamm wächst |
+| **Off-site später** | **Hetzner Storage Box** (CB3 Spec **nicht löschen**); SX65/Robot nur Zusatz |
+| **Werkzeug** | **restic** (verschlüsselt, inkrementell) von GEX → aktuelles Off-site-Ziel |
+| **Hetzner-Provider-Backup** | Status bei CB7 klären — **kein Ersatz** für App-/restic-Schicht |
 | **Inhalt** | Pro Instanz: DB-Dump + `crm-storage/<host>/` + `config/*.local.php` — **kein** CRM-Code-Baum (kommt aus Deploy/Git) |
-| **Nicht** | Ollama-/Comfy-Modelle als Pflicht-Backup (groß, neu ladbar); Secrets nur verschlüsselt in restic, nie in Git |
+| **Nicht** | Ollama-/Comfy-Modelle als Pflicht-Backup (groß, neu ladbar); Secrets nur verschlüsselt in restic, nie in Git; Box jetzt bestellen |
 
 Begründung: GEX45 hat wenig freie NVMe-B-Reserve (~100 GB bei vollem Startbudget). Off-site entkoppelt Plattenausfall und Füllstand von der Wiederherstellung.
 
@@ -31,7 +33,9 @@ MariaDB (/var/lib/mysql)
 
 /mnt/data/crm-storage/<instanz>/
   + Instanz-Locals
-  → restic backup → Storage Box (SFTP/REST)
+  → restic backup → Off-site
+       jetzt: All-Inkl (~250 GB)
+       später: Hetzner Storage Box (CB3)
 
 Retention (**CB5 bestätigt**; Live-Justierung nur Ops/Freigabe):
   staging lokal: 1–3 Tage
@@ -44,8 +48,8 @@ CRM-UI-Backup ([`BACKUP-RESTORE-TEST.md`](BACKUP-RESTORE-TEST.md)) bleibt **Inst
 
 ## Was wohin
 
-| Was | Staging (NVMe B) | Off-site (Box) |
-|-----|------------------|----------------|
+| Was | Staging (NVMe B) | Off-site (All-Inkl jetzt / Box später) |
+|-----|------------------|----------------------------------------|
 | DB alle Instanzen | ja (Dump) | ja (restic) |
 | `crm-storage/*` | nein (Quelle ist schon NVMe B) | ja (direkt restic) |
 | Locals | mit Instanz-Backup / staging | ja |
@@ -53,31 +57,34 @@ CRM-UI-Backup ([`BACKUP-RESTORE-TEST.md`](BACKUP-RESTORE-TEST.md)) bleibt **Inst
 | ELSTER-Zertifikate | getrennt, verschlüsselt | ja, eigener restic-Pfad oder starkes Include |
 | Ollama/Comfy | nein Pflicht | nein Pflicht |
 
-Bei **NVMe B > 85 %**: ältere Belegjahre zuerst auf Box archivieren (Disk-Layout § Größenbudget), nicht „mehr Backup auf dieselbe Platte“.
+Bei **NVMe B > 85 %**: ältere Belegjahre zuerst off-site archivieren (Disk-Layout § Größenbudget), nicht „mehr Backup auf dieselbe Platte“.
 
 ---
 
-## Off-site-Produkt (noch nicht bestellt)
+## Off-site-Produkt
 
 | Option | Rolle |
 |--------|--------|
-| **Hetzner Storage Box** | Empfohlenes PB3b-Ziel: SFTP, Quota wählbar, restic-kompatibel |
-| Robot Backup | Zusatz/Snapshot-ähnlich; ersetzt restic-App-Backup nicht allein |
-| SX65 | bewusst **später** / Wachstum — nicht Voraussetzung für PB4 |
+| **All-Inkl (~250 GB)** | **Zwischenziel jetzt** (CB7) — freier Speicher vor Live messen; NC live auf GEX, All-Inkl-Quelle ggf. noch Platz |
+| **Hetzner Storage Box** | Langfrist bei Wachstum; Ops-Spec **CB3 behalten** — **jetzt nicht** bestellen |
+| Robot / Provider-Backup | Zusatz; Status bei CB7 klären; ersetzt restic **nicht** |
+| SX65 | bewusst **später** / Wachstum |
 
-Bestellung + Zugangsdaten + erster `restic init` = **eigene Freigabe** (Ops), nicht PB3b.
+All-Inkl-`restic init` / Timer = **CB7 + Freigabe**. Box-Kauf = eigener Ops-Schritt später.
 
 ---
 
-## Vor PB4 / Betrieb
+## Vor Betrieb (Live-Haken)
 
-> Ausführliche Ops-Checkliste: C2 **CB3**. Haken unten = Live (**CB7 + Freigabe**), nicht CB3.
+> Box-Checkliste: C2 **CB3** (später). Zwischenziel-Live: C2 **CB7 + Freigabe**.
 
-- [ ] Storage Box (o. ä.) gebucht · Zugang nur auf Server/Secret-Store
-- [ ] `restic` auf GEX · Repo init · Verschlüsselungspassphrase offline notiert
-- [ ] Erster Lauf: eine Probe-Instanz (z. B. Dev-Daten auf GEX) · Restore-Stichprobe Datei + Dump-Header
+- [ ] All-Inkl: freien Speicher gemessen · Backup-/restic-Ordner getrennt von App-Resten
+- [ ] `restic` auf GEX · Repo init → All-Inkl · Passphrase offline notiert
+- [ ] Erster Lauf: Probe-Instanz · Restore-Stichprobe Datei + Dump-Header
 - [ ] Cron/systemd-Timer täglich nach Berlin-Zeit
-- [ ] Monitoring: Job-Exit + freie Box-Quota
+- [ ] Monitoring: Job-Exit + freie All-Inkl-Quota
+- [ ] Hetzner-Provider-Backup-Status notiert (unklar → geklärt)
+- [ ] Storage Box: Spec CB3 bleibt; Kauf erst bei Wachstum
 
 ---
 
@@ -90,7 +97,9 @@ Bestellung + Zugangsdaten + erster `restic init` = **eigene Freigabe** (Ops), ni
 | [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md) | Dump-Reihenfolge Cutover |
 | [`CRON-AUTOSTART.md`](CRON-AUTOSTART.md) | bisherige Kasserver-Backup-Idee |
 | [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) SC6a | Backup-Matrix Shared vs Instanz vs Storage |
-| [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) **CB2** | Verbindliches Backup-Konzept Hetzner (Verdichtung) |
-| [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) **CB3** | Ops-Spec Storage Box + restic (init/Includes/Timer/Monitoring) |
+| [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) **CB2** | Verbindliches Backup-Konzept (Verdichtung; Zwischenziel All-Inkl) |
+| [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) **CB3** | Ops-Spec Storage Box + restic (**behalten**; Live Box später) |
 | [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) **CB4** | Restore-Protokoll GEX (UI/Staging · restic-Stichprobe · Zertifikate) |
 | [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) **CB5** | Retention-/Löschkonzepte-Matrix (Ist + Lücken; restic 14/8/6) |
+| [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) **CB7** | Live Zwischenziel All-Inkl + Hetzner-Backup-Klärung |
+| [`CLOUD-NEXTCLOUD-GEX-CUTOVER.md`](CLOUD-NEXTCLOUD-GEX-CUTOVER.md) | NC live GEX; All-Inkl-Quelle/Kapazität |
