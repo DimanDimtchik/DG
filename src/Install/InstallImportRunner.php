@@ -37,8 +37,12 @@ final class InstallImportRunner
             return self::processNext();
         }
 
-        $path = InstallImportQueue::storageDir() . '/' . ($job['file'] ?? '');
-        if (!is_readable($path)) {
+        $fileName = trim((string) ($job['file'] ?? ''));
+        $path = $fileName !== '' ? InstallImportQueue::storageDir() . '/' . $fileName : '';
+        $urlOnlyWebsite = ((string) ($job['type'] ?? '')) === InstallImportQueue::TYPE_WEBSITE
+            && $fileName === ''
+            && trim((string) ($job['start_url'] ?? '')) !== '';
+        if (!$urlOnlyWebsite && ($path === '' || !is_readable($path))) {
             $job['status'] = 'error';
             $job['message'] = 'Importdatei nicht gefunden.';
             $job['errors'][] = 'Datei fehlt: ' . ($job['file'] ?? '');
@@ -113,6 +117,7 @@ final class InstallImportRunner
             InstallImportQueue::TYPE_ARTICLES => self::importArticles($path),
             InstallImportQueue::TYPE_VOUCHERS => InstallVoucherImporter::importBatch($path, $offset),
             InstallImportQueue::TYPE_VOUCHERS_TABLE => InstallVoucherTableImporter::importBatch($path, $offset),
+            InstallImportQueue::TYPE_WEBSITE => InstallWebsiteImporter::importFromJob($job, $path),
             default => throw new InvalidArgumentException('Unbekannter Importtyp: ' . $type),
         };
     }

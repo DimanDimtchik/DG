@@ -423,7 +423,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     );
                 }
                 $wizard['import']['sources'] = $sources;
-                $jobs = InstallImportQueue::buildJobsFromUploads($wizard['import']['enabled'], $_FILES, $sources);
+                $jobs = InstallImportQueue::buildJobsFromUploads(
+                    $wizard['import']['enabled'],
+                    $_FILES,
+                    $sources,
+                    ['website_url' => trim((string) ($_POST['website_start_url'] ?? ''))]
+                );
                 InstallImportQueue::saveManifest($jobs);
                 InstallImportQueue::saveState([
                     'jobs' => $jobs,
@@ -1660,6 +1665,7 @@ $selectedSource = InstallImportSourcePresets::normalize($wizard['import']['sourc
         <?php endif; ?>
     </div>
     <div class="import-block__file" data-import-file="<?= htmlspecialchars($type) ?>" <?= $checked ? '' : 'hidden' ?>>
+        <?php if ($type !== InstallImportQueue::TYPE_WEBSITE): ?>
         <div class="import-block__source">
             <label>Aus welchem Programm stammen die Daten?</label>
             <select name="import_source[<?= htmlspecialchars($type) ?>]" data-import-source="<?= htmlspecialchars($type) ?>">
@@ -1675,6 +1681,7 @@ $selectedSource = InstallImportSourcePresets::normalize($wizard['import']['sourc
                 <br><span style="color:#64748b">Unterstützt: <?= htmlspecialchars($importSources[$selectedSource]['formats']) ?></span>
             </div>
         </div>
+        <?php endif; ?>
         <?php if ($type === InstallImportQueue::TYPE_VOUCHERS): ?>
         <label>Belegtabelle (CSV oder Excel) — optional</label>
         <input type="file" name="file_vouchers_table" accept="<?= htmlspecialchars(VoucherTableImportService::acceptAttribute()) ?>">
@@ -1682,6 +1689,13 @@ $selectedSource = InstallImportSourcePresets::normalize($wizard['import']['sourc
         <label style="margin-top:.75rem">Belegdateien (PDF, Bilder, XML — mehrere möglich) — optional</label>
         <input type="file" name="file_vouchers[]" accept="<?= htmlspecialchars(VoucherFileStorage::acceptAttribute()) ?>" multiple>
         <p class="hint">Pro Datei entsteht ein Beleg-Entwurf mit Anhang — ohne automatische Buchung. Nach dem Login unter Buchhaltung → Belege: <?= htmlspecialchars(VoucherDraftImportService::userPhraseReviewDrafts()) ?> (Kontakt, Betrag, Konto ergänzen). Mindestens Tabelle oder Dateien wählen.</p>
+        <?php elseif ($type === InstallImportQueue::TYPE_WEBSITE): ?>
+        <label>Website als ZIP (HTML + Bilder) — optional</label>
+        <input type="file" name="file_website" accept="<?= htmlspecialchars(WebsiteImportStagingService::acceptAttribute()) ?>">
+        <p class="hint">Export oder Kopie Ihrer alten Website mit .html-Dateien. Wir legen nur Vorschläge an — nichts wird veröffentlicht, der Wartungsmodus bleibt an.</p>
+        <label style="margin-top:.75rem">Oder Start-URL der öffentlichen Website — optional</label>
+        <input type="url" name="website_start_url" placeholder="https://www.beispiel.de/" value="<?= htmlspecialchars((string) ($wizard['import']['website_url'] ?? '')) ?>">
+        <p class="hint">Wir lesen die Startseite und wenige verknüpfte Seiten derselben Domain. Mindestens ZIP oder URL angeben. Nach dem Login unter Import-Freigabe prüfen.</p>
         <?php else: ?>
         <label>Datei hochladen</label>
         <input type="file" name="file_<?= htmlspecialchars($type) ?>" accept="<?= htmlspecialchars($type === InstallImportQueue::TYPE_ARTICLES ? $tabularAccept . ',.pdf' : $tabularAccept) ?>">

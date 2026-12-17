@@ -51,7 +51,7 @@ Stand: **2026-12-17**
 | IM6 | [x] 2026-12-17 Install: Tabellen-Belege → Staging (BM*-Logik) |
 | IM7 | [x] 2026-12-17 Nach-Login Freigabe-Hub / Attention für offene Import-Listen |
 | IM8 | [x] 2026-12-17 Website-Import Spec (nur Docs) |
-| IM9 | [ ] Website-Import Staging (Upload/URL → Entwürfe) |
+| IM9 | [x] 2026-12-17 Website-Import Staging (Upload/URL → Staging) |
 | IM10 | [ ] Website-Import Freigabe-UI |
 | IM11 | [ ] Fixtures + Offline-Selftests Welle |
 | IM12 | [ ] Closeout Docs + TODOS · optional IQ-Frisch-Notiz |
@@ -364,6 +364,6 @@ Kontakt auf der Wartungsseite weiter aus CRM (Wartungs-E-Mail → Firmen-E-Mail)
 ## Nächster Chat (Start)
 
 ```
-Nur Mini-ID IM9 laut docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md.
-Ganzen Plan lesen (inkl. IM8 Spec). Website-Import Staging laut Spec; Storage unter Instanz; Selftest Mini-HTML-Fixture. Keine Live-Publish. Commit + PR, nicht mergen.
+Nur Mini-ID IM10 laut docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md.
+Ganzen Plan lesen. Freigabe-UI Website-Import (Übernehmen/Verwerfen/Bearbeiten), Katalog-UI. Commit + PR, nicht mergen.
 ```

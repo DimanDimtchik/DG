@@ -10,6 +10,8 @@ final class InstallImportQueue
     public const TYPE_ARTICLES = 'articles';
     public const TYPE_VOUCHERS = 'vouchers';
 
+    public const TYPE_WEBSITE = 'website';
+
     /** Job-Typ für CSV/xlsx → BM*-Staging (kein eigener Checkbox-Eintrag in TYPES). */
     public const TYPE_VOUCHERS_TABLE = 'vouchers_table';
 
@@ -34,6 +36,10 @@ final class InstallImportQueue
         self::TYPE_VOUCHERS => [
             'label' => 'Belege & Rechnungen',
             'description' => 'Tabelle (CSV/Excel) als Vorschläge und/oder PDF, Bilder, XML — ohne automatische Buchung',
+        ],
+        self::TYPE_WEBSITE => [
+            'label' => 'Website',
+            'description' => 'Alte Firmenwebsite als ZIP (HTML) und/oder Start-URL — nur Vorschläge, keine Veröffentlichung',
         ],
     ];
 
@@ -64,9 +70,10 @@ final class InstallImportQueue
      * @param array<string, mixed> $selection
      * @param array<string, array{name?: string, tmp_name?: string, error?: int}> $uploads
      * @param array<string, string> $sources
+     * @param array{website_url?: string} $extras
      * @return list<array<string, mixed>>
      */
-    public static function buildJobsFromUploads(array $selection, array $uploads, array $sources = []): array
+    public static function buildJobsFromUploads(array $selection, array $uploads, array $sources = [], array $extras = []): array
     {
         self::ensureStorageDir();
         $jobs = [];
@@ -92,6 +99,20 @@ final class InstallImportQueue
                 if ($fileJob !== null) {
                     $jobs[] = $fileJob;
                 }
+                continue;
+            }
+
+            if ($type === self::TYPE_WEBSITE) {
+                $websiteJob = self::buildWebsiteJob(
+                    $uploads['file_website'] ?? null,
+                    trim((string) ($extras['website_url'] ?? ''))
+                );
+                if ($websiteJob === null) {
+                    throw new InvalidArgumentException(
+                        'Bitte laden Sie ein Website-ZIP (HTML) hoch und/oder geben Sie eine Start-URL an.'
+                    );
+                }
+                $jobs[] = $websiteJob;
                 continue;
             }
 
@@ -269,6 +290,75 @@ final class InstallImportQueue
             'file' => $safeName,
             'original_name' => $originalName,
             'source' => $source,
+            'status' => 'pending',
+            'progress' => 0,
+            'imported' => 0,
+            'skipped' => 0,
+            'offset' => -1,
+            'message' => '',
+            'errors' => [],
+        ];
+    }
+
+    /**
+     * Website ZIP und/oder Start-URL → Staging (kein Publish).
+     *
+     * @param array<string, mixed>|null $upload
+     * @return array<string, mixed>|null null = weder ZIP noch URL
+     */
+    private static function buildWebsiteJob(?array $upload, string $startUrl): ?array
+    {
+        $startUrl = trim($startUrl);
+        $hasUrl = $startUrl !== '';
+        if ($hasUrl && !preg_match('#^https?://#i', $startUrl)) {
+            throw new InvalidArgumentException('Website-Start-URL muss mit http:// oder https:// beginnen.');
+        }
+
+        $safeName = '';
+        $originalName = '';
+        $hasZip = false;
+
+        if ($upload !== null) {
+            $error = (int) ($upload['error'] ?? UPLOAD_ERR_NO_FILE);
+            if ($error !== UPLOAD_ERR_NO_FILE) {
+                if ($error !== UPLOAD_ERR_OK) {
+                    throw new InvalidArgumentException('Upload der Website-ZIP fehlgeschlagen.');
+                }
+                $originalName = (string) ($upload['name'] ?? 'website.zip');
+                $ext = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
+                if ($ext !== 'zip') {
+                    throw new InvalidArgumentException('Website-Import: bitte eine ZIP-Datei hochladen.');
+                }
+                $tmp = (string) ($upload['tmp_name'] ?? '');
+                $fromUpload = $tmp !== '' && is_uploaded_file($tmp);
+                $fromLocal = $tmp !== '' && is_readable($tmp) && is_file($tmp);
+                if (!$fromUpload && !$fromLocal) {
+                    throw new InvalidArgumentException('Website-ZIP konnte nicht gelesen werden.');
+                }
+                $safeName = self::safeFilename(self::TYPE_WEBSITE, $originalName);
+                $dest = self::storageDir() . '/' . $safeName;
+                if ($fromUpload) {
+                    if (!move_uploaded_file($tmp, $dest)) {
+                        throw new RuntimeException('Website-ZIP konnte nicht gespeichert werden.');
+                    }
+                } elseif (!@copy($tmp, $dest)) {
+                    throw new RuntimeException('Website-ZIP konnte nicht gespeichert werden.');
+                }
+                $hasZip = true;
+            }
+        }
+
+        if (!$hasZip && !$hasUrl) {
+            return null;
+        }
+
+        return [
+            'type' => self::TYPE_WEBSITE,
+            'label' => 'Website',
+            'file' => $safeName,
+            'original_name' => $originalName !== '' ? $originalName : ($hasUrl ? $startUrl : 'website'),
+            'start_url' => $hasUrl ? $startUrl : '',
+            'source' => 'other',
             'status' => 'pending',
             'progress' => 0,
             'imported' => 0,
