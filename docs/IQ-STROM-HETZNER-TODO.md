@@ -186,14 +186,15 @@
 
 ### C3 · IQ Strom Produktiv-Schnitt
 
-> **Tokenarm:** [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) — **IC0–IC4 ✅ korrigiert** · **IC5–IC11** offen (Frisch+Import→Locals→DNS→48 h · Betrieb = IC10).
+> **Tokenarm:** [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) — **IC0–IC5 ✅** · **IC6–IC11** offen (Import→Smoke→DNS→48 h · Betrieb = IC10).
 > **IM12-Notiz 2026-12-17:** Install-Migration **IM0–IM12 ✅**. Nutzdaten-Weg IQ = Frisch-Install + IM-Import auf GEX — **kein** All-Inkl-Dump.
 > **IC1-Notiz 2026-12-17:** DNS noch All-Inkl · GEX = SC5c-Hülle · All-Inkl HTTP/TLS-Drift = Orphan-Thema.
 > **IC2-Notiz 2026-12-17:** Cutover-Checkliste verdichtet; nach IC4-Korrektur A–I **ohne** All-Inkl-Dump.
 > **IC3-Notiz 2026-12-17:** Frisch-Install Testträger ✅; durch Irrläufer-Dump überschrieben, per IC4-Korrektur wieder leer/Install-fähig.
 > **IC4-Notiz 2026-12-17:** **korrigiert** — All-Inkl = Spielmüll; Dump verworfen; GEX DB/Storage gewischt; Datenweg = Neu-Install + Import (Freigabe).
+> **IC5-Notiz 2026-12-17:** `home_url` https · Locals da · SMTP-Ist ohne `mail.local` · nginx+LE-Prep · DNS unverändert.
 
-- [ ] **IC\*** Cutover-Serie — Start [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) (**IC0–IC4 ✅ korrigiert**; weiter **Neu-Install+Import** Freigabe → IC5)
+- [ ] **IC\*** Cutover-Serie — Start [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) (**IC0–IC5 ✅**; weiter **Neu-Install+Import** Freigabe → IC6)
 - [ ] Parallelbetrieb beenden: Cutover-Datum, Lex nur noch Archiv/Leserecht → **IC7/IC8 + IC10**
 - [ ] Erste echte UStVA aus DG (erst CSV oder schon ERiC — je nach C1) → Hinweis **IC10** / Technik C1
 - [ ] Schulung 3 Nutzer (Akademie-Szenarien Belege / Bank / UStVA) → **IC10**
