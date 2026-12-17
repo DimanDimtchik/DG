@@ -112,6 +112,7 @@ final class InstallImportRunner
             InstallImportQueue::TYPE_BOOKINGS => InstallBookingImporter::importBatch($path, $offset, $source),
             InstallImportQueue::TYPE_ARTICLES => self::importArticles($path),
             InstallImportQueue::TYPE_VOUCHERS => InstallVoucherImporter::importBatch($path, $offset),
+            InstallImportQueue::TYPE_VOUCHERS_TABLE => InstallVoucherTableImporter::importBatch($path, $offset),
             default => throw new InvalidArgumentException('Unbekannter Importtyp: ' . $type),
         };
     }

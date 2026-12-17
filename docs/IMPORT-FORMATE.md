@@ -52,7 +52,7 @@ Selftest: `php bin/install-im5-source-presets-selftest.php`.
 |--------|-------|-------------|
 | Direkte Datenbank-Verbindung | Zu fehleranfällig, Sicherheit, Kunde versteht es nicht | Datei-Export oder Support |
 | DATEV EXTF Buchungsstapel | Eigenes Format, Buchhaltungslogik; GoBD-Risiko bei stillem Journal-Import | Eigener CRM-Weg **BI9** — [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md); nicht Assistent, nicht BM* |
-| Lexoffice/sevDesk-Struktur-CSV (Belege) | Im Install nur **Staging** (gleiche Prüflogik wie BM*); Freigabe erst nach Login — nie stilles Buchen | Install-Interview + Tabellen-Massenimport **BM\*** — [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) |
+| Lexoffice/sevDesk-Struktur-CSV (Belege) | Im Install nur **Staging** (gleiche Prüflogik wie BM*, seit IM6); Freigabe erst nach Login — nie stilles Buchen; PDF/XML parallel als Entwürfe | Install-Interview + Tabellen-Massenimport **BM\*** — [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) · [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) |
 | ShiftBase API | OAuth, laufende Sync-Jobs | Export-Datei jetzt, API später |
 | Lexware proprietäre DB | Kein Zugang beim Kunden | Excel-Export aus Lexware |
 

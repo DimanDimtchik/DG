@@ -6,7 +6,8 @@ Firmen und Personen sind **erfunden**. Kein Auto-Buchen — nur Vorschläge / En
 Parser-Ist Welle 1: `assets/js/vendor/dg-einvoice-xml.mjs`, `assets/js/vendor/receipt-parse-core.mjs`, `assets/js/buchhaltung-import.mjs`.  
 OPOS (BI8): `VoucherOposCsvParser` / `VoucherOposCsvImportService`.  
 DATEV EXTF (BI9): `DatevExtfBookingParser` / `DatevExtfBookingImportService`.  
-Tabellen-Staging (BM*): `VoucherTableImportService` · Suite `php bin/beleg-massenimport-bm11-selftest.php` · Anhänge BM12 `php bin/beleg-massenimport-bm12-selftest.php`.
+Tabellen-Staging (BM*): `VoucherTableImportService` · Suite `php bin/beleg-massenimport-bm11-selftest.php` · Anhänge BM12 `php bin/beleg-massenimport-bm12-selftest.php`.  
+Install-Tabelle (IM6): gleicher Store — `php bin/install-im6-voucher-table-staging-selftest.php` (Fixture `opos-lexoffice-offen.csv`; kein Auto-Entwurf).
 
 ## Dateien
 
