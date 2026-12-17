@@ -64,6 +64,24 @@ Rolle in den Dateien: `mitarbeiter`. Domain jeweils `@demo-import.ganz-om.invali
 
 Sage/Buhl-Presets: `php bin/install-im5-source-presets-selftest.php`.
 
+### Install-Migration Offline-Suite (IM5–IM9)
+
+Ein Lauf prüft Fixtures + README und startet die gebauten Selftests (kein Netz, keine DB):
+
+```bash
+php bin/install-im11-suite-selftest.php
+```
+
+| Mini | Fixture / Ort | Selftest |
+|------|---------------|----------|
+| IM5 | `kontakte/kontakte-sage.csv`, `kontakte/kontakte-buhl.csv` | `install-im5-source-presets-selftest.php` |
+| IM6 | `belege/opos-lexoffice-offen.csv` (gleicher BM*-Store) | `install-im6-voucher-table-staging-selftest.php` |
+| IM7 | kein eigenes CSV — Freigabe-Hub / Attention | `install-im7-freigabe-hub-selftest.php` |
+| IM8 | nur Spec in Docs | — |
+| IM9 | `website/` (HTML + Asset; Suite baut ZIP) | `install-im9-website-import-staging-selftest.php` |
+
+Freigabe-UI Website (nach Staging): `php bin/install-im10-website-import-freigabe-selftest.php` — nicht Teil der IM11-Suite.
+
 ### Format-Pack (Excel-Roster)
 
 | Datei | Typ |
