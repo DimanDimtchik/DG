@@ -5,7 +5,7 @@
 > Muster: PB4 für **einen** Host — Checkliste [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md) · All-Inkl-Nachzug-Idee [`PB4C-ABSCHALTPLAN.md`](PB4C-ABSCHALTPLAN.md) · Domains [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md) · Hülle [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) SC5c · SSH [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md) (`IQ_ALLINKL_*` + Hetzner).  
 > **Nicht** diese Serie: ERiC/C1-Code · LDAP LT9b–d · License L10 · CRM-Feature-Bau · Massen-DNS anderer Hosts.
 
-Stand: **2026-12-17** — **IC0 ✅** (Plan angelegt); **IC1–IC11** offen.
+Stand: **2026-12-17** — **IC0 ✅** · **IC1 ✅** (Ist-Inventar); **IC2–IC11** offen.
 
 ---
 
@@ -40,7 +40,7 @@ Stand: **2026-12-17** — **IC0 ✅** (Plan angelegt); **IC1–IC11** offen.
 | ID | Status |
 |----|--------|
 | IC0 | [x] 2026-12-17 Plan + TODOS + Parent C3-Verweis |
-| IC1 | [ ] Ist-Inventar All-Inkl vs GEX-Hülle |
+| IC1 | [x] 2026-12-17 Ist-Inventar All-Inkl vs GEX-Hülle (Tabelle unten) |
 | IC2 | [ ] IQ-Cutover-Checkliste (TTL, DNS, Rollback, Reihenfolge) |
 | IC3 | [ ] optional Frisch-Install Testträger (Freigabe) |
 | IC4 | [ ] DB-Dump + `storage/` All-Inkl → GEX (Freigabe) |
@@ -103,6 +103,52 @@ Token: 🟢 Docs · 🔴 Ops/Mensch-Freigabe · 🟡 optional
 | 9 | Lex/Schulung/UStVA-Notiz | IC10 |
 
 **Rollback DNS:** A `office.iqstrom.com` (+www) zurück auf `85.13.136.84`, solange All-Inkl-Quelle steht.
+
+---
+
+## IC1 · Ist-Inventar (2026-12-17, read-only)
+
+> Keine Secrets/Passwörter. Live-Dump/DNS **nicht** in IC1. SSH: `allinkl-unfallbuch` (`w01f1176`) · `hetzner-gex45` (`deploy@2.29.242.28`).
+
+### DNS (Resolver Ist)
+
+| Name | Typ | Wert | Hinweis |
+|------|-----|------|---------|
+| `office.iqstrom.com` | A | `85.13.136.84` | All-Inkl IQ — **noch nicht** GEX |
+| `www.office.iqstrom.com` | A | `85.13.136.84` | bewusstes www (E1) |
+| `office.iqstrom.com` | AAAA | — | kein AAAA-Antwort (nur SOA) |
+| `iqstrom.com` (Apex) | MX | `w01f1176.kasserver.com` Pref 10 | **nicht** mit CRM-A drehen (E6/Regel 6) |
+| `iqstrom.com` (Apex) | TXT | `v=spf1 a mx include:spf.kasserver.com ~all` | Mail — lassen |
+| Soll Cutover | A (+www) | `2.29.242.28` | erst **IC7** mit Freigabe |
+
+### All-Inkl vs GEX-Hülle
+
+| Thema | All-Inkl (`w01f1176`) — DNS-Live | GEX45 SC5c-Hülle — **kein** DNS |
+|-------|----------------------------------|----------------------------------|
+| **Pfad Code** | Full-Tree `/www/htdocs/w01f1176/office.iqstrom.com/` (Stand Dateien ~2026-11-09) | Shared `/var/www/dg-crm/shared/` + Stub `instances/office.iqstrom.com/public/index.php` |
+| **Instanz-Root** | = Docroot Full-Tree | `/var/www/dg-crm/instances/office.iqstrom.com/` |
+| **Storage** | `…/office.iqstrom.com/storage/` **~32 MB** (davon `backups/` ~32 MB; media/mail klein) | Symlink → `/mnt/data/crm-storage/office.iqstrom.com` **~52 KB** (leere Hülle, kein Produktiv-Sync) |
+| **DB-Name** | KAS-DB `d048e711` | `dg_office_iqstrom_com` |
+| **DB-Größe / Tabellen** | ~11,6 MB · 174 Tabellen · `dg_contacts=3` · `dg_vouchers=0` · `dg_settings=8` | ~10,9 MB · 182 Tabellen · `dg_contacts=0` · Schema-Hülle, **nicht** All-Inkl-Dump |
+| **Locals vorhanden** | `app.local.php` · `database.local.php` · `users.php` | nur `database.local.php` |
+| **Locals fehlen (GEX)** | — | `app.local.php` (`home_url`) · `users.php` · `mail.local.php` · `license.php` |
+| **home_url** | `https://office.iqstrom.com` | fehlt |
+| **mail.local.php** | nein | nein |
+| **Install-Lock-Datei** | keine `install.lock` gefunden (Betrieb über `users.php`/DB) | keine |
+| **nginx / vHost** | Apache (KAS); Docroot-Zuordnung **auffällig** (s. TLS/HTTP) | `sites-enabled/office.iqstrom.com` · `server_name` office + www · root = `…/public` · PHP 8.5-FPM · nur **:80** |
+| **TLS / LE** | Zertifikat am Endpoint: **CN=`*.kasserver.com`** (Sectigo) — **nicht** LE `office.iqstrom.com` wie PA4h (bis 2027-01-30) dokumentiert; Drift | **kein** `/etc/letsencrypt/live/office.iqstrom.com` |
+| **HTTP(S) Smoke außen** | HTTPS → **301** auf `http://…` · HTTP `/` und `/login` → **404** (Stand IC1) — Dateien auf Disk vorhanden, Auslieferung gestört | mit `Host: office.iqstrom.com` auf `127.0.0.1`: App antwortet, Inhalt **Lizenzfehler** (kein `license.php`) |
+| **PHP CLI** | 7.4 (KAS-CLI; App-Ziel ≥8.1) | Shared-Core / FPM 8.5 |
+| **SC5c schon da** | — | Instanz-Dirs · Storage-Link · `database.local` · DB angelegt · nginx sites-enabled · Stub-Index |
+| **Für Produktivdaten fehlt** | — | IC4 Dump+`storage/` · IC5 Locals/`home_url`/SMTP/LE-Prep · IC6 Pre-DNS-Smoke · IC7 DNS · Lizenz/users wie Cutover-Muster |
+
+### Kurzfazit IC1
+
+1. **DNS** zeigt noch All-Inkl — Cutover-Soll unverändert E3.  
+2. **GEX = leere SC5c-Hülle** (Schema ohne Kontakte, Storage leer, Lizenz fehlt) — **kein** Ersatz für Produktiv.  
+3. **All-Inkl = Datenquelle** (DB + Storage + Locals); Code dort Full-Tree, veraltet ggü. Shared Core.  
+4. **HTTP-404 / TLS-Drift** auf All-Inkl vor Cutover klären (KAS SSL/Docroot) — sonst Dump ok, aber Ist-Zugang und Rollback-Smoke unsicher. Kein DNS/Dump in IC1.  
+5. Apex-**MX/SPF** bleiben All-Inkl — nur A (+www) der CRM-Hosts drehen.
 
 ---
 
@@ -221,5 +267,5 @@ Kein Live-Ops. Status IC11 [x]. PR ohne Merge.
 
 ## Serie
 
-**Start:** IC0 ✅. Nächster Prompt: **IC1**.  
+**Start:** IC0 ✅ · **IC1 ✅**. Nächster Prompt: **IC2**.  
 Live-Dump/DNS erst ab **IC4** / **IC7** mit Freigabe-Satz.
