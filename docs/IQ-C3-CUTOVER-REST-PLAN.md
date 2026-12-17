@@ -5,7 +5,7 @@
 > Muster: PB4 für **einen** Host — Checkliste [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md) · All-Inkl-Nachzug-Idee [`PB4C-ABSCHALTPLAN.md`](PB4C-ABSCHALTPLAN.md) · Domains [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md) · Hülle [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) SC5c · SSH [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md) (`IQ_ALLINKL_*` + Hetzner).  
 > **Nicht** diese Serie: ERiC/C1-Code · LDAP LT9b–d · License L10 · CRM-Feature-Bau · Massen-DNS anderer Hosts.
 
-Stand: **2026-12-17** — **IC0 ✅** · **IC1 ✅** · **IC2 ✅** · **IC3 ✅** · **IC4 ✅ korrigiert** (kein All-Inkl-Dump; Frisch+Import); **IC5–IC11** offen.
+Stand: **2026-12-17** — **IC0 ✅** · **IC1 ✅** · **IC2 ✅** · **IC3 ✅** · **IC4 ✅ korrigiert** · **IC5 ✅** (Locals/`home_url` https / SMTP-Ist / nginx+LE-Prep); **IC6–IC11** offen.
 
 ---
 
@@ -44,7 +44,7 @@ Stand: **2026-12-17** — **IC0 ✅** · **IC1 ✅** · **IC2 ✅** · **IC3 ✅
 | IC2 | [x] 2026-12-17 IQ-Cutover-Checkliste (TTL, DNS, Rollback, A–I) |
 | IC3 | [x] 2026-12-17 Frisch-Install Testträger GEX (Freigabe; Smoke unten) |
 | IC4 | [x] 2026-12-17 **korrigiert:** Dump-Pfad verworfen (All-Inkl=Müll); GEX bereinigt; Datenweg Frisch+Import (Meta unten) |
-| IC5 | [ ] Locals / `home_url` / SMTP / nginx+LE vorbereiten |
+| IC5 | [x] 2026-12-17 Locals / `home_url` https / SMTP-Ist / nginx+LE-Prep (Meta unten) |
 | IC6 | [ ] Pre-DNS-Smoke auf GEX |
 | IC7 | [ ] DNS A (+www) → GEX (Freigabe) |
 | IC8 | [ ] 48 h Monitoring |
@@ -75,7 +75,7 @@ Token: 🟢 Docs · 🔴 Ops/Mensch-Freigabe · 🟡 optional
 | **IC2** | **IQ-Cutover-Checkliste** in diesem Plan verdichten: TTL-Senkung, DNS-Inventar (A/AAAA/CNAME/MX/TXT), Dump-Reihenfolge A–I analog PB3a §3, Rollback, Mail-Hinweis. Verweiszeile in `PB3A-CUTOVER-CHECKLISTE.md` (IQ → dieser Plan). Kein DNS drehen. | 🟢 | unten |
 | **IC3** | **Optional** Frisch-Install auf GEX-Hülle als Testträger (Interview/Staging) — nur mit Freigabe; **ohne** Produktiv-A-Dreh; All-Inkl-Produktiv unangetastet. Smoke-Notiz im Plan. Überspringbar → `[~]` + Begründung. | 🟡🔴 | ✅ 2026-12-17 |
 | **IC4** | **Korrektur:** All-Inkl-Dump **abbrechen** (Spielmüll). Irrläufer-Import auf GEX verwerfen · Instanz wieder Install-fähig. Plan auf Frisch-Install + IM-Import umstellen. Kein DNS. | 🔴 | ✅ korrigiert 2026-12-17 |
-| **IC5** | Locals auf GEX (`database`/`app`/`mail` …) · `home_url` https · SMTP-Ist · nginx `server_name` + LE-Weg vorbereiten (HTTP-01 erst sinnvoll wenn A GEX oder DNS-01/kurz HTTP). Kein Produktiv-DNS außer explizit in IC7. | 🔴 | unten |
+| **IC5** | Locals auf GEX (`database`/`app`/`mail` …) · `home_url` https · SMTP-Ist · nginx `server_name` + LE-Weg vorbereiten (HTTP-01 erst sinnvoll wenn A GEX oder DNS-01/kurz HTTP). Kein Produktiv-DNS außer explizit in IC7. | 🔴 | ✅ 2026-12-17 |
 | **IC6** | **Pre-DNS-Smoke:** `/login` 200 (Host-Header/Probe), eine Beleg-PDF oder Nummernkreis-Stichprobe, Wartung/Login wie erwartet. DNS bleibt All-Inkl. | 🔴 | unten |
 | **IC7** | **Live** (Freigabe): A (+www) → `2.29.242.28` · `dig` Auth+Resolver · HTTPS `/login` · LE finalisieren falls nötig. Rollback = A zurück `85.13.136.84`. | 🔴 | unten |
 | **IC8** | 48 h Monitoring-Notiz (Erreichbarkeit, grobe Fehler, Mail-Stichprobe). TTL wieder hoch nach Stabilität. | 🔴 | unten |
@@ -209,7 +209,7 @@ All-Inkl-Account (**`w01f1176`**) bis IC9 mit Freigabe nicht still killen (DNS-R
 | **HTTP(S) Smoke außen** | HTTPS → **301** auf `http://…` · HTTP `/` und `/login` → **404** (Stand IC1) — Dateien auf Disk vorhanden, Auslieferung gestört | mit `Host: office.iqstrom.com` auf `127.0.0.1`: App antwortet, Inhalt **Lizenzfehler** (kein `license.php`) |
 | **PHP CLI** | 7.4 (KAS-CLI; App-Ziel ≥8.1) | Shared-Core / FPM 8.5 |
 | **SC5c schon da** | — | Instanz-Dirs · Storage-Link · `database.local` · DB angelegt · nginx sites-enabled · Stub-Index |
-| **Für Produktivdaten fehlt** | — | Neu-Frisch-Install + IM-Import (Kontakte/MA) · IC5 Locals/`home_url`/SMTP/LE · IC6 Smoke · IC7 DNS |
+| **Für Produktivdaten fehlt** | — | Neu-Frisch-Install + IM-Import (Kontakte/MA) · **IC5 ✅** Locals/`home_url`/SMTP/LE-Prep · IC6 Smoke · IC7 DNS |
 
 ### Kurzfazit IC1
 
@@ -338,8 +338,28 @@ Kein Live-Ops. Status IC11 [x]. PR ohne Merge.
 
 ## Serie
 
-**Start:** IC0–**IC4 ✅ korrigiert**. Nächster Prompt: **Freigabe Neu-Install + Import** (Kontakte/MA auf GEX), danach **IC5**.  
+**Start:** IC0–**IC5 ✅**. Nächster Prompt: **Freigabe Neu-Install + Import** (Kontakte/MA auf GEX) falls noch nicht, dann **IC6** Pre-DNS-Smoke.  
 DNS erst **IC7** mit Freigabe-Satz. **Kein** All-Inkl-Dump mehr.
+
+---
+
+## IC5 · Locals / home_url / SMTP / nginx+LE-Prep (2026-12-17)
+
+> Kein Produktiv-DNS. Kein certbot-Lauf (A noch All-Inkl). Secrets nicht in Git.
+
+| | |
+|--|--|
+| **Datum** | 2026-12-17 |
+| **Host** | GEX `instances/office.iqstrom.com` |
+| **Locals vorhanden** | `database.local.php` · `app.local.php` · `users.php` · `license.php` — nur Instanz-`config/` · **0** IQ-Locals in `shared/config/` |
+| **home_url** | `https://office.iqstrom.com` (vorher `http://…`; Backup `app.local.php.bak-ic5-*`) |
+| **SMTP-Ist** | kein `mail.local.php` (wie andere GEX-CRM-Instanzen) · Versand nach Neu-Install über CRM-Postfach-UI / `dg_settings` · Phase-1-All-Inkl-Mailbox weiter erlaubt (E8, [`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md)) · kein hartes `*.kasserver.com` |
+| **nginx** | `server_name` `office.iqstrom.com` + `www.office.iqstrom.com` · nur **:80** · Kommentar mit LE-Befehl · `nginx -t` + reload OK |
+| **LE-Weg** | nach **IC7** DNS A (+www) → `2.29.242.28`: `sudo certbot --nginx -d office.iqstrom.com -d www.office.iqstrom.com` (HTTP-01) · alternativ DNS-01 · **kein** `/etc/letsencrypt/live/office.iqstrom.com` vor DNS |
+| **DNS** | unverändert A `85.13.136.84` |
+| **Smoke Host-Header** | `/login` **200** · `/install.php` **200** (noch Install-fähig; kein `.installed`) |
+| **Nutzdaten** | noch leer (`dg_contacts=0`) — Neu-Install+Import weiter Freigabe nötig vor produktivem IC6/IC7 |
+| **Als Nächstes** | Neu-Install+Import (Freigabe) · **IC6** Pre-DNS-Smoke · LE final in IC7 |
 
 ---
 
@@ -354,7 +374,7 @@ DNS erst **IC7** mit Freigabe-Satz. **Kein** All-Inkl-Dump mehr.
 | **DNS** | unverändert `85.13.136.84` |
 | **All-Inkl** | unverändert belassen (Orphan/Müll; kein Nutzdaten-Backup) |
 | **Plan-Änderung** | E4/Regel 5: Datenweg = Frisch-Install + IM-Import · Dump-Schritte B/C/E All-Inkl **entfallen** |
-| **Als Nächstes** | Freigabe: Neu-`/install.php` inkl. Import Kontakte/Mitarbeiter (IM*) · dann IC5 Locals/LE |
+| **Als Nächstes** | Freigabe: Neu-`/install.php` inkl. Import Kontakte/Mitarbeiter (IM*) · **IC5 ✅** · dann IC6 |
 
 ---
 
