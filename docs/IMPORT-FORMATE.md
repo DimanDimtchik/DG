@@ -53,6 +53,20 @@ Presets erweitern die Spalten-Erkennung (z. B. Outlook `Given Name` → Vorname)
 | ShiftBase API | OAuth, laufende Sync-Jobs | Export-Datei jetzt, API später |
 | Lexware proprietäre DB | Kein Zugang beim Kunden | Excel-Export aus Lexware |
 
+## Install-Interview / Migration (Lex · Sage · Buhl · GEX)
+
+Tokenarm: [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) (**IM0–IM12**).
+
+| Phase | Soll |
+|-------|------|
+| **Installation** | Interview: Quellsystem + Dateien (Kontakte, Artikel, Belege/OPOS, Mitarbeiter, Termine, Bank, **Website**) → alles **Staging/Vorschlag** |
+| **Nach Login** | Freigabe: **Speichern** / **Übernehmen** (einzeln oder Massen); Rest mit Vorschlägen offen |
+| **Belege** | Daten aus Altsystem behalten; **kein** Auto-Buchen in DG |
+| **Hosting** | GEX Shared Core = Soll (vorbereitete DB, SMTP neutral); All-Inkl-KAS = Legacy |
+| **Website** | Import noch **nicht** umgesetzt — Spec/Code ab IM8–IM10 |
+
+Fach-Checkliste Lexoffice: [`LEXOFFICE-DG-MIGRATION.md`](LEXOFFICE-DG-MIGRATION.md).
+
 ## Roadmap
 
 1. **Jetzt:** Datei-Upload + Presets + Auto-Spalten (Installation)
@@ -60,4 +74,5 @@ Presets erweitern die Spalten-Erkennung (z. B. Outlook `Given Name` → Vorname)
 3. **BI8 Parser ✅:** Lexoffice/sevDesk-CSV nur **offene** Posten — Parser/Fixture/Smoke; **UX = BM\*** (Staging+Prüflisten; altes Direkt-Commit-Panel abgelöst)
 4. **BI9 ✅:** DATEV EXTF Buchungsstapel (eigener Weg); nicht im Install-Assistenten, nicht BM*
 5. **BM\* Tabellen-Massenimport:** Staging/Prüflisten/Persist/Attention/Fixtures/Anhänge **BM0–BM14 ✅** → [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) · Offline-Suite grün · Dev-Smoke Mensch Checkliste im Plan
-6. **Später:** API-Anbindungen (ShiftBase, sevDesk), optional „Wir importieren für Sie“ im Support
+6. **Install-Migration IM\*:** GEX-Interview · Staging-Freigabe · Sage/Buhl · OPOS im Install · Website-Import → [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md)
+7. **Später:** API-Anbindungen (ShiftBase, sevDesk), optional „Wir importieren für Sie“ im Support
