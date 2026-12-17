@@ -4,7 +4,7 @@
 
 Stand: **2026-12-17** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)** (A→C FiBu/Hetzner · **D0 Lohn:** zuerst Lexware-Office-Niveau, dann SV-Automatik, dann Baulohn-Produkt · D1 Jahresblock). Lohn-Detailquelle: [`LOHNABRECHNUNG-ERWEITERUNG.md`](LOHNABRECHNUNG-ERWEITERUNG.md).
 
-**Nächste Session:** **C3 IQ-Cutover IC3** optional oder **IC4** Freigabe ([`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md); **IC0–IC2 ✅**) · LDAP Gerätetest Mensch LT9b–d · Phase **C ERiC** später · License **L10** · **IM0–IM12 ✅** · **C2 CB0–CB8 ✅** · **KDV KB0–KB14 ✅** · **BM0–BM14 ✅** (Dev-Smoke Mensch offen).
+**Nächste Session:** **C3 IQ-Cutover IC4** Freigabe Dump ([`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md); **IC0–IC3 ✅**) · LDAP Gerätetest Mensch LT9b–d · Phase **C ERiC** später · License **L10** · **IM0–IM12 ✅** · **C2 CB0–CB8 ✅** · **KDV KB0–KB14 ✅** · **BM0–BM14 ✅** (Dev-Smoke Mensch offen).
 
 **Ops-Merkposten (GEX45):** Ollama **SKB1 ✅** + CRM-Proxy **SKC1 ✅** (`llm.ganz-soft.de`) · SearXNG-Proxy **KW1c ✅** (`search.ganz-soft.de`) · OpenHands SearXNG-MCP **KW7 ✅** (`127.0.0.1:8811`). OpenHands **SKP0 ✅** · **SKP1a–e ✅** (`/superkihel` → `https://agent.ganz-soft.de/`, MCP ohne Basic Auth). Details: [`SUPERKICHEL-SKP-PLAN.md`](SUPERKICHEL-SKP-PLAN.md) · [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md).
 
@@ -31,9 +31,9 @@ Stand: **2026-12-17** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZN
 | **KDV Betreiber + Install** | [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) · Legacy [`KDV-TODO.md`](KDV-TODO.md) | **SI0–SI5 ✅** · **KB0–KB14 ✅** · Betreiber **`dg.ganz-om.de`** |
 | **C2 Backup / Retention** | [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) · Parent [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) C2 | **CB0–CB8 ✅** · Off-site-Ist All-Inkl · Box später (CB3 Spec behalten) |
 | **Install-Migration** | [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) · Formate [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md) | **IM0–IM12 ✅** Interview/Staging bei `/install.php` · GEX-DB/SMTP · Sage/Buhl · OPOS+Website-Import · Freigabe nach Login |
-| **C3 IQ-Cutover** | [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) · Parent [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) C3 | **IC0–IC2 ✅** · **IC3–IC11** offen · `office.iqstrom.com` All-Inkl → GEX (Dump→DNS; optional Frisch-Install IC3) |
+| **C3 IQ-Cutover** | [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) · Parent [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) C3 | **IC0–IC3 ✅** · **IC4–IC11** offen · `office.iqstrom.com` All-Inkl → GEX (Dump→DNS; Frisch-Install IC3 Testträger ✅) |
 
-**Nächster Block:** **C3 IC3** (optional Frisch-Install) oder **IC4** (Dump, Freigabe) · LDAP LT9b–d · ERiC/C1 später · **L10** · **IM/C2/KDV/LDAP/PB/SC/DS ✅**.
+**Nächster Block:** **C3 IC4** (Dump + `storage/`, Freigabe) · LDAP LT9b–d · ERiC/C1 später · **L10** · **IM/C2/KDV/LDAP/PB/SC/DS ✅**.
 
 **Ops 2026-12-04:** Lizenzserver `license-server.ganz-soft.de` All-Inkl → **GEX45 ✅** (DB `license_ganz_soft`, LE, Smoke `/check`+Admin) — [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md). All-Inkl-Quelle noch Rollback-fähig (L10 offen).  
 **Ops 2026-12-04 (neben CRM):** `shop.ganz-soft.de` → GEX45 Basis-Cutover ✅ — [`SHOP-GEX-CUTOVER.md`](SHOP-GEX-CUTOVER.md) · `kasse.ganz-soft.de` → GEX45 Basis-Cutover ✅ (DB+LE+503; WP-Plugin/Theme-Restore offen) — [`KASSE-GEX-CUTOVER.md`](KASSE-GEX-CUTOVER.md).
@@ -70,11 +70,11 @@ Deploy: `bash bin/deploy-via-rsync.sh` (Cloud) oder `deploy.bat` (PC) → `bash 
 
 ## Prioritäten (jetzt)
 
-> Offene Arbeitspakete: **C3 IQ-Cutover IC3–IC11** · optional IC3 Frisch-Install · LDAP LT9b–d · ERiC/C1 später · optional **L10** · **IM0–IM12 ✅** · **C2 CB0–CB8 ✅** · **KDV KB0–KB14 ✅**.
+> Offene Arbeitspakete: **C3 IQ-Cutover IC4–IC11** · LDAP LT9b–d · ERiC/C1 später · optional **L10** · **IM0–IM12 ✅** · **C2 CB0–CB8 ✅** · **KDV KB0–KB14 ✅** · **IC3 ✅**.
 > **Beleg-Massenimport Staging BM\* ✅** [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) (**BM0–BM14**); Dev-Smoke Mensch noch offen (Checkliste im Plan). CSV/Excel → Staging → Prüflisten → Entwürfe; kein Auto-Buchen. PDF-Welle BI* und DATEV BI9 bleiben eigene Wege — Abgrenzung: [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md).
 
-- [ ] **C3 IQ-Cutover (tokenarm):** [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) — **IC0–IC2 ✅** 2026-12-17 · weiter **IC3** optional / **IC4** Freigabe; Live Dump/DNS erst IC4/IC7; All-Inkl HTTP/TLS-Drift in IC1 notiert
-- [x] **Install-Migration (tokenarm):** [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) — **IM0–IM12 ✅** 2026-12-17 (Closeout; IQ Frisch-Install = IC3 optional; Produktiv-Cutover = C3/IC*)
+- [ ] **C3 IQ-Cutover (tokenarm):** [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) — **IC0–IC3 ✅** 2026-12-17 · weiter **IC4** Freigabe Dump; Live DNS erst IC7; All-Inkl HTTP/TLS-Drift in IC1 notiert · IC3 Frisch-Install Testträger Smoke (Lock + `/login` 200, DNS All-Inkl)
+- [x] **Install-Migration (tokenarm):** [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) — **IM0–IM12 ✅** 2026-12-17 (Closeout; IQ Frisch-Install = IC3 ✅; Produktiv-Cutover = C3/IC*)
 - [x] **C2 Backup / Retention (tokenarm):** [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) — **CB0–CB8 ✅** 2026-12-17 (All-Inkl Off-site-Ist · Timer · Restore-Stichprobe · Closeout) · Storage Box später (CB3 Spec behalten)
 - [x] **Beleg-Massenimport Staging (tokenarm / Qwen-tauglich):** [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) — **BM0–BM14 ✅** 2026-12-15 · Offline-Suite BM2–BM12 grün · Dev-Smoke Mensch offen
 - [x] **Belege-Import Welle 1 (tokenarm):** [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) — **BI0–BI7 ✅** · **BI10 ✅** 2026-12-02
