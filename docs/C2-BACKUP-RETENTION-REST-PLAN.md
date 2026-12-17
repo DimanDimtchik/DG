@@ -34,7 +34,7 @@ Stand: **2026-12-17** (CB7/CB8-Ziel: Zwischen-Off-site **All-Inkl**; Storage Box
 | E7 | PHP/Code nur, wenn CB6 eine **konkrete** Lücke benennt und eine **neue** Mini-ID beauftragt wird — nicht in CB0–CB5/CB8. |
 | E8 | **Zwischen-Off-site (jetzt):** All-Inkl-Account (**~250 GB** Quota, `w0217246`) als restic-/SFTP-Ziel von GEX — bis Kundenstamm wächst und Storage Box gekauft wird. |
 | E9 | **Kapazität All-Inkl:** vor Live-Lauf freien Speicher **messen**. Hinweis: Nextcloud **live** auf GEX ([`CLOUD-NEXTCLOUD-GEX-CUTOVER.md`](CLOUD-NEXTCLOUD-GEX-CUTOVER.md)); All-Inkl-**Quelle**/Rollback-Daten können noch Platz belegen (Nutzer-Schätzung ~50 GB — Ist prüfen). CRM-Off-site und Rest-Daten nicht vermischen. |
-| E10 | **Hetzner-Provider-Backup:** **nicht eingerichtet** auf GEX45 (kein Backup-Space-Mount, kein Snapshot-Dienst sichtbar). **Kein Ersatz** für App-/restic-Off-site (Schicht B). Ops-Nebenfund: System-RAID1 (`md0`/`md1`/`md2`) aktuell **degraded** `[2/1]` — getrennt von C2. |
+| E10 | **Hetzner-Provider-Backup:** **nicht eingerichtet** auf GEX45 (kein Backup-Space-Mount, kein Snapshot-Dienst sichtbar). **Kein Ersatz** für App-/restic-Off-site (Schicht B). System-RAID1 (`md0`/`md1`/`md2`) **degraded** `[2/1]` = **erwarteter** Layout-Zustand (NVMe getrennt; siehe [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md)) — kein C2-Blocker. |
 
 ### Status
 
@@ -675,7 +675,7 @@ Docs-Soll für C2 ist geschlossen. **Betrieb Zwischenziel All-Inkl = CB7 ✅** (
 | Probe-Instanz (FQDN) | **`ganz-om.de`** (Dev) |
 | Restore-Stichprobe | **OK** — Dump-Header MariaDB `dg_ganz_om` (183× `CREATE TABLE`); Datei `backup-state.json`; Zert-Pfad `elster/` → Staging `restore-probe` (danach bereinigt). **Kein** Produktiv-DB-Overwrite |
 | Timer aktiv | **ja** — `dg-crm-restic.timer` enabled/active · `OnCalendar=02:30 Europe/Berlin` · Oneshot **Exit 0** 2026-12-17; `restic` **0.18.1** |
-| Hetzner-Provider-Backup | **geklärt: nicht eingerichtet** (kein Robot-Backup-Space-Mount, kein Snapshot-Dienst). Ersetzt Schicht B **nicht**. Nebenfund: System-RAID1 degraded `[2/1]` |
+| Hetzner-Provider-Backup | **geklärt: nicht eingerichtet** (kein Robot-Backup-Space-Mount, kein Snapshot-Dienst). Ersetzt Schicht B **nicht**. RAID1 degraded `[2/1]` = **erwartet** ([`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md)); kein Heal/`--add` |
 | Storage Box | **nicht** bestellt; CB3 Spec bleibt |
 | Secrets | Passphrase + SSH-Key nur Server (`/etc/dg-crm/…`, `/root/.ssh/…`) — **nie** Git/Chat; Passphrase **offline** beim Betreiber sichern |
 | Ops-Hinweis | `instances-db.map`: `dg.ganz-soft.de` ohne `database.local.php` → nicht im Dump-Map (kein Blocker) |

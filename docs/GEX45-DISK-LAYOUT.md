@@ -1,6 +1,6 @@
 # GEX45 — Plattenlayout (2× 512 GB NVMe)
 
-> Stand: **2026-11-09**  
+> Stand: **2026-12-17** (RAID-Hinweis bestätigt) · Layout-Kern seit **2026-11-09**  
 > Hardware: **GEX45-1** (Bestellnr. **B20261107-3544202**) · Standort **Finnland, HEL1** · OS **Ubuntu 26.04 LTS**  
 > Laut Hetzner: **keine** NVMe-/RAM-Upgrades am GEX45 → [GPU-Server-Doku](https://docs.hetzner.com/robot/dedicated-server/server-lines/gpu-server/)  
 > Speicher-Wachstum: **Hetzner-Backup/Storage Box** · später optional **SX65**  
@@ -12,10 +12,22 @@
 
 | Regel | Begründung |
 |--------|------------|
-| **Zwei NVMe getrennt** (kein RAID0) | Ein Plattenausfall zerstört nicht Code **und** Belege gleichzeitig |
+| **Zwei NVMe getrennt** (kein RAID0, kein gemeinsamer Spiegel) | Ein Plattenausfall zerstört nicht Code **und** Belege gleichzeitig |
 | **NVMe0 = System + DB** | MariaDB und OS auf schneller, kleiner Platte; Backup-Ziel extern |
 | **NVMe1 = Dateien + KI** | `storage/`, Ollama, Comfy — wächst mit Belegen/Modellen |
 | **Externes Backup** | Täglich DB + `storage/` (restic/rsync) — Plattenersatz, kein Ersatz für Offsite |
+
+### Ops: Software-RAID1 `md0`/`md1`/`md2` = **degraded `[2/1]` erwartet**
+
+Hetzner-Install legt oft RAID1 für zwei Platten an. Nach Separat-Mount steckt nur **NVMe A** (`nvme0n1`) in den Arrays; **NVMe B** ist bewusst `/mnt/data` (kein `mdadm --add`).
+
+| Signal | Bedeutung |
+|--------|-----------|
+| `mdadm --detail` → State **clean, degraded** · Slot 1 **removed** · Failed Devices **0** | **Kein** akuter Hardware-Ausfall; zweiter Spiegel fehlt by design |
+| SMART beider NVMe **PASSED** (Stichprobe 2026-12-17) | Platten gesund |
+| **Nicht** tun | `mdadm --add` mit `nvme1n1*` — würde `/mnt/data` zerstören |
+
+Absicherung bei Plattenverlust = **Off-site restic** ([`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md)), nicht lokaler RAID-Spiegel über beide NVMe. Optional später (Wartungsfenster): Arrays auf Single-Disk umbauen, damit Monitoring nicht warnt — kein Notfall.
 
 **Startgröße All-Inkl:** ~250 GB — Budget unten; Reserve ≥ 15 % frei pro Platte anstreben.
 
@@ -186,7 +198,7 @@ Eigener Account auf All-Inkl — eigener Ordner unter `crm-storage/office.iqstro
 | fstab | UUID → `/mnt/data` | Eintrag gesetzt · `mount -a` ok |
 | Baum | crm-storage / ollama / comfy / backup-staging / archive | angelegt · `crm-storage` Owner `deploy:www-data` |
 | Symlink SC3b | `instances/ganz-om.de/storage` → `crm-storage/…` | unverändert, Ziel auf Datenplatte · Schreibtest OK |
-| RAID | kein Add der Datenplatte | `md0/md1/md2` weiter degraded `[U_]` — **kein** `mdadm --add` |
+| RAID | kein Add der Datenplatte | `md0/md1/md2` weiter degraded `[U_]` — **kein** `mdadm --add` · **erwartet** (siehe Ops-Hinweis oben) |
 
 **Comfy ✅:** `/mnt/data/comfy` (~35G) · systemd dort · `/opt/comfy` → Symlink.  
 **Ollama ✅:** `OLLAMA_MODELS=/mnt/data/ollama` (~72G) in `override.conf` · Stub-Symlink unter `.ollama/models`.  
@@ -207,6 +219,7 @@ Inventar: **SKA0-3** in [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) —
 
 | Datum | Inhalt |
 |-------|--------|
+| 2026-12-17 | RAID-Nebenfund bestätigt: `md0`/`md1`/`md2` degraded `[2/1]` = **erwarteter** Zustand (Layout getrennt); SMART PASS; **kein** Heal/`--add` |
 | 2026-12-04 ~13:07 | Interim-Backups `/root/mnt-data-interim-backup` + `/mnt/data.root-interim` gelöscht |
 | 2026-12-04 ~13:05 | Ollama `OLLAMA_MODELS=/mnt/data/ollama` · ~72G · Root ~27G |
 | 2026-12-04 ~12:53 | Comfy → `/mnt/data/comfy` · systemd + `/opt/comfy` Symlink · Root −35G |
