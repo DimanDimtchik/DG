@@ -196,7 +196,7 @@ final class ImportFreigabeHub
     }
 
     /**
-     * Website-Import-Staging — offene Seiten-Vorschläge (Freigabe-UI folgt).
+     * Website-Import-Staging — offene Seiten-Vorschläge → Freigabe-UI.
      *
      * @return array{id: string, title: string, detail: string, href: string, action_label: string}|null
      */
@@ -219,7 +219,7 @@ final class ImportFreigabeHub
             'detail' => $count === 1
                 ? '1 Seiten-Vorschlag wartet auf Prüfung (noch nicht veröffentlicht).'
                 : $count . ' Seiten-Vorschläge warten auf Prüfung (noch nicht veröffentlicht).',
-            'href' => self::pageHref() . '#website',
+            'href' => WebsiteImportStagingService::pageHref(),
             'action_label' => 'Zur Prüfung',
         ];
     }

@@ -68,7 +68,7 @@ Fach-Checkliste Lexoffice/Wechsler: [`LEXOFFICE-DG-MIGRATION.md`](LEXOFFICE-DG-M
 | **`/install.php` (Interview)** | Quellsystem wählen, Dateien hochladen, Module anhaken → Daten landen als **Vorschlag / Staging** | Kein stilles Speichern in Stammdaten, kein Journal, kein Live-Publish der Website |
 | **Laufendes CRM (nach Login)** | Admin prüft Listen → **Speichern** (Stammdaten) bzw. **Übernehmen** (Belege/OPOS/Website-Seiten), einzeln oder Massen | Rest bleibt sichtbar mit Vorschlägen; nichts „verschwindet“ ohne Aktion |
 
-**Freigabe-Hub (nach Login):** Dashboard-Hinweis + Menüpunkt „Import-Freigabe“ und gelbes Attention-Quadrat, solange Staging offen ist — Links zu Kontakten / Belegen; Website-Eintrag sobald Website-Import-Staging existiert.
+**Freigabe-Hub (nach Login):** Dashboard-Hinweis + Menüpunkt „Import-Freigabe“ und gelbes Attention-Quadrat, solange Staging offen ist — Links zu Kontakten / Belegen / Website-Import-Freigabe (`/app?page=website-import-freigabe`).
 
 **Endnutzer-Klartext (Soll):**  
 „Wir übernehmen Ihre Dateien als Vorschläge. Gespeichert oder übernommen wird erst, wenn Sie auf Speichern bzw. Übernehmen klicken.“
@@ -83,7 +83,7 @@ Fach-Checkliste Lexoffice/Wechsler: [`LEXOFFICE-DG-MIGRATION.md`](LEXOFFICE-DG-M
 | 4 | Mitarbeiter | Upload | **Speichern** |
 | 5 | Bank (Stammdaten / später CAMT) | optional | Bankabgleich |
 | 6 | Termine / Stunden | optional | **Speichern** |
-| 7 | Website | ZIP und/oder Start-URL → Staging (IM9 ✅; Freigabe-UI IM10) | **Übernehmen** → Entwurfsseiten (`draft`); Wartung bleibt an |
+| 7 | Website | ZIP und/oder Start-URL → Staging (IM9 ✅) · Freigabe-UI (IM10 ✅) | **Übernehmen** → Entwurfsseiten (`draft`); Wartung bleibt an |
 | — | DATEV-Journal (EXTF) | **nicht** im Assistenten | eigener CRM-Weg BI9, manuell |
 
 ### GoBD — Belege aus dem Altsystem
@@ -95,7 +95,7 @@ Importierte Belege behalten die **Quelldaten** (Nummer, Beträge, Status-Hinweis
 | Thema | Soll |
 |-------|------|
 | **Hosting** | GEX Shared Core = Soll (vorbereitete DB, SMTP hosting-neutral); All-Inkl-KAS = Legacy |
-| **Website** | Staging ✅ (ZIP/URL → Instanz-`storage/`, Selftest `bin/install-im9-website-import-staging-selftest.php`); Freigabe-UI folgt IM10; kein stilles Publish, Wartung bleibt an — Details [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) § Website-Import |
+| **Website** | Staging ✅ (ZIP/URL → Instanz-`storage/`, Selftest `bin/install-im9-website-import-staging-selftest.php`) · Freigabe-UI ✅ (`/app?page=website-import-freigabe`, Selftest `bin/install-im10-website-import-freigabe-selftest.php`); kein stilles Publish, Wartung bleibt an — Details [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) § Website-Import |
 
 ## Roadmap
 

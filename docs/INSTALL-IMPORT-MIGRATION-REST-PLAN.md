@@ -52,7 +52,7 @@ Stand: **2026-12-17**
 | IM7 | [x] 2026-12-17 Nach-Login Freigabe-Hub / Attention für offene Import-Listen |
 | IM8 | [x] 2026-12-17 Website-Import Spec (nur Docs) |
 | IM9 | [x] 2026-12-17 Website-Import Staging (Upload/URL → Staging) |
-| IM10 | [ ] Website-Import Freigabe-UI |
+| IM10 | [x] 2026-12-17 Website-Import Freigabe-UI |
 | IM11 | [ ] Fixtures + Offline-Selftests Welle |
 | IM12 | [ ] Closeout Docs + TODOS · optional IQ-Frisch-Notiz |
 
@@ -325,12 +325,11 @@ Kontakt auf der Wartungsseite weiter aus CRM (Wartungs-E-Mail → Firmen-E-Mail)
 | Mehrsprachigkeit / Mega-Menüs | Welle 1: eine Sprache Best Effort; komplexe Nav weglassen oder flach. |
 | Schadcode | Scripts/Event-Handler/iframe-Fremdhosts strippen; nur sichere Tags/Attribute in Textblöcken. |
 
-### Freigabe-UI (Soll für IM10, hier nur Spec)
+### Freigabe-UI (IM10 ✅)
 
-- Liste Staging-Seiten: Vorschau Titel/Slug/Quelle, Aktionen **Übernehmen** / **Verwerfen** / **Bearbeiten** (Titel/Slug vor Übernehmen).
-- Massen-Übernehmen für markierte Einträge.
-- Nach Übernehmen: Link zur Website-Seitenliste (Entwürfe); Eintrag im Freigabe-Hub (Attention), solange Staging `pending` > 0.
-- Keine Plan-Codes in Labels.
+- Seite `/app?page=website-import-freigabe`: Liste Staging-Seiten mit Titel/Slug/Quelle, Aktionen **Übernehmen** / **Verwerfen** / **Speichern** (Titel/Slug vor Übernehmen); Massenaktionen für Markierte.
+- Nach Übernehmen: Redirect zu Website → Seiten (Entwürfe); Freigabe-Hub Attention, solange Staging `pending` > 0.
+- Selftest: `php bin/install-im10-website-import-freigabe-selftest.php`. Keine Plan-Codes in Labels.
 
 ### Abnahme / Fixtures (IM9/IM11)
 
@@ -364,6 +363,6 @@ Kontakt auf der Wartungsseite weiter aus CRM (Wartungs-E-Mail → Firmen-E-Mail)
 ## Nächster Chat (Start)
 
 ```
-Nur Mini-ID IM10 laut docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md.
-Ganzen Plan lesen. Freigabe-UI Website-Import (Übernehmen/Verwerfen/Bearbeiten), Katalog-UI. Commit + PR, nicht mergen.
+Nur Mini-ID IM11 laut docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md.
+Ganzen Plan lesen. Offline-Suite + Fixtures-README für gebaute IM5–IM9. Commit + PR, nicht mergen.
 ```

@@ -89,13 +89,20 @@ try {
     );
 
     $svcSrc = (string) file_get_contents($root . '/src/Website/WebsiteImportStagingService.php');
+    // Staging (IM9) persistiert keine CRM-Seiten; Accept (IM10) nur status=draft.
+    $hasAcceptSave = (bool) preg_match('/\bWebsitePageRepository::(save|create|update|upsert)\b/', $svcSrc);
     im9_ok(
-        !preg_match('/\bWebsitePageRepository::(save|create|update|upsert)\b/', $svcSrc),
-        'Service ohne Seiten-Persistenz'
+        !$hasAcceptSave
+        || (
+            str_contains($svcSrc, 'function acceptPages')
+            && str_contains($svcSrc, 'STATUS_DRAFT')
+            && !preg_match("/'status'\s*=>\s*WebsitePageRepository::STATUS_PUBLISHED/", $svcSrc)
+        ),
+        'Staging ohne Persistenz; Accept nur Draft'
     );
     im9_ok(
-        !preg_match('/\bSTATUS_PUBLISHED\b|\bpublished\b/', $svcSrc)
-        || str_contains($svcSrc, "STATUS_DRAFT"),
+        str_contains($svcSrc, 'STATUS_DRAFT')
+        || !preg_match('/\bSTATUS_PUBLISHED\b/', $svcSrc),
         'Zielstatus Entwurf (kein Publish-Pfad)'
     );
     im9_ok(
