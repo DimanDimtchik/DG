@@ -353,7 +353,7 @@ Kontakt auf der Wartungsseite weiter aus CRM (Wartungs-E-Mail → Firmen-E-Mail)
 
 | Thema | Wohin |
 |-------|--------|
-| IQ DNS-Cutover / frische Hülle live | eigener Auftrag / IQ-STROM C3 |
+| IQ DNS-Cutover / frische Hülle live | [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) (**IC\***) / Parent C3 |
 | LDAP LT9b–d Gerätetest | [`LDAP-OPENSTAGE-PC-CHECKLISTE.md`](LDAP-OPENSTAGE-PC-CHECKLISTE.md) |
 | CTI Fritzbox Aktivierung | [`CTI-FRITZBOX-STATUS.md`](CTI-FRITZBOX-STATUS.md) |
 | ERiC | [`ELSTER-ERIC-TODO.md`](ELSTER-ERIC-TODO.md) |
@@ -382,7 +382,7 @@ Kontakt auf der Wartungsseite weiter aus CRM (Wartungs-E-Mail → Firmen-E-Mail)
 | Freigabe | Nach Login: Hub + Attention; Kontakte/Belege Speichern/Übernehmen; Website → Entwürfe (`draft`), Wartung bleibt an |
 | Offline | Suite `php bin/install-im11-suite-selftest.php` + IM5/IM6/IM7/IM9/IM10-Selftests |
 | IQ-Testträger | Frisch-Install auf GEX-Hülle `office.iqstrom.com` **möglich** (SC5c Hülle schon da) — **kein** stiller Produktiv-Cutover; DNS/Daten = **C3 / eigener Auftrag** |
-| Offen außerhalb IM* | LDAP LT9b–d · ERiC/C1 · L10 · optional IQ Frisch-Install/Cutover · BM Dev-Smoke Mensch |
+| Offen außerhalb IM* | LDAP LT9b–d · ERiC/C1 · L10 · **C3 IC\*** ([`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md)) · BM Dev-Smoke Mensch |
 
 ### IQ — Frisch-Install GEX (Notiz, kein Auftrag)
 
@@ -397,4 +397,4 @@ Kontakt auf der Wartungsseite weiter aus CRM (Wartungs-E-Mail → Firmen-E-Mail)
 
 ## Serie geschlossen
 
-**IM0–IM12 ✅.** Weitere Arbeit = Parent-Prioritäten in [`TODOS.md`](TODOS.md) (LDAP LT9b–d, optional IQ Frisch-Install GEX, ERiC/C1, L10) — **kein** neuer IM*-Startprompt.
+**IM0–IM12 ✅.** Weitere Arbeit = Parent-Prioritäten in [`TODOS.md`](TODOS.md) (**C3 IC\*** / LDAP LT9b–d / ERiC/C1 / L10) — **kein** neuer IM*-Startprompt.
