@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * Nach-Login-Übersicht offener Install-/Import-Staging-Listen.
- * Keine Plan-Codes in Endnutzer-Texten. Website-Eintrag erst wenn Staging existiert (später).
+ * Keine Plan-Codes in Endnutzer-Texten. Website-Eintrag bei offenem Website-Import-Staging.
  */
 final class ImportFreigabeHub
 {
@@ -16,6 +16,9 @@ final class ImportFreigabeHub
     {
         if (class_exists('InstallVoucherTableImporter')) {
             InstallVoucherTableImporter::ensureSessionFromPending();
+        }
+        if (class_exists('InstallWebsiteImporter')) {
+            InstallWebsiteImporter::ensureSessionFromPending();
         }
     }
 
@@ -193,14 +196,32 @@ final class ImportFreigabeHub
     }
 
     /**
-     * Website-Import-Staging (IM9+) — hier nur Hook, solange kein Staging existiert.
+     * Website-Import-Staging — offene Seiten-Vorschläge (Freigabe-UI folgt).
      *
      * @return array{id: string, title: string, detail: string, href: string, action_label: string}|null
      */
     private static function websiteItem(): ?array
     {
-        // Bewusst leer bis Website-Import-Staging gebaut ist.
-        return null;
+        if (!class_exists('WebsiteImportStagingService')) {
+            return null;
+        }
+        if (!WebsiteImportStagingService::hasOpenImportAttention()) {
+            return null;
+        }
+        $count = WebsiteImportStagingService::pendingPageCount();
+        if ($count < 1) {
+            return null;
+        }
+
+        return [
+            'id' => 'website',
+            'title' => 'Website-Import',
+            'detail' => $count === 1
+                ? '1 Seiten-Vorschlag wartet auf Prüfung (noch nicht veröffentlicht).'
+                : $count . ' Seiten-Vorschläge warten auf Prüfung (noch nicht veröffentlicht).',
+            'href' => self::pageHref() . '#website',
+            'action_label' => 'Zur Prüfung',
+        ];
     }
 
     private static function pendingDraftVoucherCount(): int

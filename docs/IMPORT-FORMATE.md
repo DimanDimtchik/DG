@@ -83,7 +83,7 @@ Fach-Checkliste Lexoffice/Wechsler: [`LEXOFFICE-DG-MIGRATION.md`](LEXOFFICE-DG-M
 | 4 | Mitarbeiter | Upload | **Speichern** |
 | 5 | Bank (Stammdaten / später CAMT) | optional | Bankabgleich |
 | 6 | Termine / Stunden | optional | **Speichern** |
-| 7 | Website | ZIP und/oder Start-URL → Staging (Spec ✅, Code IM9+) | **Übernehmen** → Entwurfsseiten (`draft`); Wartung bleibt an |
+| 7 | Website | ZIP und/oder Start-URL → Staging (IM9 ✅; Freigabe-UI IM10) | **Übernehmen** → Entwurfsseiten (`draft`); Wartung bleibt an |
 | — | DATEV-Journal (EXTF) | **nicht** im Assistenten | eigener CRM-Weg BI9, manuell |
 
 ### GoBD — Belege aus dem Altsystem
@@ -95,7 +95,7 @@ Importierte Belege behalten die **Quelldaten** (Nummer, Beträge, Status-Hinweis
 | Thema | Soll |
 |-------|------|
 | **Hosting** | GEX Shared Core = Soll (vorbereitete DB, SMTP hosting-neutral); All-Inkl-KAS = Legacy |
-| **Website** | Spec: ZIP (HTML+Assets) und/oder Start-URL (same-origin, Limits) → Staging → **Übernehmen** als Entwürfe; kein stilles Publish, Wartung bleibt an, kein WP-Theme-1:1 — Details [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) § Website-Import |
+| **Website** | Staging ✅ (ZIP/URL → Instanz-`storage/`, Selftest `bin/install-im9-website-import-staging-selftest.php`); Freigabe-UI folgt IM10; kein stilles Publish, Wartung bleibt an — Details [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) § Website-Import |
 
 ## Roadmap
 

@@ -177,6 +177,19 @@ Neu erzeugen: `py -3 bin/generate-ot-demo-fixtures.py`
 
 ---
 
+## Website-Import (IM9 Staging)
+
+| Datei / Ordner | Zweck |
+|----------------|--------|
+| `website/index.html` | Startseite (Titel, Text, Bild, Nav) |
+| `website/ueber-uns.html` | Unterseite |
+| `website/terminkalender.html` | reservierter Slug → Alternativ-Vorschlag |
+| `website/assets/logo.svg` | relatives Bild-Asset |
+
+Offline: `php bin/install-im9-website-import-staging-selftest.php` (baut ZIP aus dem Ordner; URL-Pfad mit Mock-Fetch).
+
+---
+
 ## Abnahmeschritte (dg.ganz-om.de)
 
 Voraussetzung: eingeloggt als Admin/HR mit Kontakt-Import und Stunden-Import (`canViewTeam`).

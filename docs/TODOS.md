@@ -72,7 +72,7 @@ Deploy: `bash bin/deploy-via-rsync.sh` (Cloud) oder `deploy.bat` (PC) → `bash 
 > Offene Arbeitspakete: **Install-Migration IM\*** · LDAP LT9b–d · ERiC/C1 später · optional **L10** · **C2 CB0–CB8 ✅** · **KDV KB0–KB14 ✅**.
 > **Beleg-Massenimport Staging BM\* ✅** [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) (**BM0–BM14**); Dev-Smoke Mensch noch offen (Checkliste im Plan). CSV/Excel → Staging → Prüflisten → Entwürfe; kein Auto-Buchen. PDF-Welle BI* und DATEV BI9 bleiben eigene Wege — Abgrenzung: [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md).
 
-- [ ] **Install-Migration (tokenarm):** [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) — **IM0–IM12** (GEX-Installer-Interview · Staging-Freigabe · Sage/Buhl · OPOS im Install · Website-Import)
+- [ ] **Install-Migration (tokenarm):** [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) — **IM0–IM9 ✅** · offen **IM10–IM12** (Website-Freigabe-UI · Fixtures-Suite · Closeout)
 - [x] **C2 Backup / Retention (tokenarm):** [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) — **CB0–CB8 ✅** 2026-12-17 (All-Inkl Off-site-Ist · Timer · Restore-Stichprobe · Closeout) · Storage Box später (CB3 Spec behalten)
 - [x] **Beleg-Massenimport Staging (tokenarm / Qwen-tauglich):** [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) — **BM0–BM14 ✅** 2026-12-15 · Offline-Suite BM2–BM12 grün · Dev-Smoke Mensch offen
 - [x] **Belege-Import Welle 1 (tokenarm):** [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md) — **BI0–BI7 ✅** · **BI10 ✅** 2026-12-02
