@@ -49,23 +49,48 @@ Presets erweitern die Spalten-Erkennung (z. B. Outlook `Given Name` → Vorname)
 |--------|-------|-------------|
 | Direkte Datenbank-Verbindung | Zu fehleranfällig, Sicherheit, Kunde versteht es nicht | Datei-Export oder Support |
 | DATEV EXTF Buchungsstapel | Eigenes Format, Buchhaltungslogik; GoBD-Risiko bei stillem Journal-Import | Eigener CRM-Weg **BI9** — [`BELEGE-IMPORT-REST-PLAN.md`](BELEGE-IMPORT-REST-PLAN.md); nicht Assistent, nicht BM* |
-| Lexoffice/sevDesk-Struktur-CSV (Belege) | Prüflisten/Staging gehören ins laufende CRM, nicht in die Installation | Tabellen-Massenimport **BM\*** — [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) |
+| Lexoffice/sevDesk-Struktur-CSV (Belege) | Im Install nur **Staging** (gleiche Prüflogik wie BM*); Freigabe erst nach Login — nie stilles Buchen | Install-Interview + Tabellen-Massenimport **BM\*** — [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) |
 | ShiftBase API | OAuth, laufende Sync-Jobs | Export-Datei jetzt, API später |
 | Lexware proprietäre DB | Kein Zugang beim Kunden | Excel-Export aus Lexware |
 
-## Install-Interview / Migration (Lex · Sage · Buhl · GEX)
+## Install-Interview vs. Freigabe nach Login
 
-Tokenarm: [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) (**IM0–IM12**).
+Tokenarm: [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) (**IM0–IM12**).  
+Fach-Checkliste Lexoffice/Wechsler: [`LEXOFFICE-DG-MIGRATION.md`](LEXOFFICE-DG-MIGRATION.md).
 
-| Phase | Soll |
+### Abgrenzung
+
+| Ort | Was passiert | Was **nicht** passiert |
+|-----|--------------|------------------------|
+| **`/install.php` (Interview)** | Quellsystem wählen, Dateien hochladen, Module anhaken → Daten landen als **Vorschlag / Staging** | Kein stilles Speichern in Stammdaten, kein Journal, kein Live-Publish der Website |
+| **Laufendes CRM (nach Login)** | Admin prüft Listen → **Speichern** (Stammdaten) bzw. **Übernehmen** (Belege/OPOS/Website-Seiten), einzeln oder Massen | Rest bleibt sichtbar mit Vorschlägen; nichts „verschwindet“ ohne Aktion |
+
+**Endnutzer-Klartext (Soll):**  
+„Wir übernehmen Ihre Dateien als Vorschläge. Gespeichert oder übernommen wird erst, wenn Sie auf Speichern bzw. Übernehmen klicken.“
+
+### Module (Interview-Reihenfolge)
+
+| Prio | Modul | Im Install | Freigabe im CRM |
+|------|-------|------------|-----------------|
+| 1 | Kontakte | Upload + Preset | **Speichern** (Staging-Listen) |
+| 2 | Artikel & Leistungen | Upload | **Speichern** |
+| 3 | Belege / OPOS (Tabelle; optional PDF parallel) | Staging (gleiche Prüflogik wie BM*) | **Übernehmen** → höchstens Entwürfe |
+| 4 | Mitarbeiter | Upload | **Speichern** |
+| 5 | Bank (Stammdaten / später CAMT) | optional | Bankabgleich |
+| 6 | Termine / Stunden | optional | **Speichern** |
+| 7 | Website | Upload/URL (noch Spec/Code) | **Übernehmen** Entwurfsseiten; Wartung bleibt an |
+| — | DATEV-Journal (EXTF) | **nicht** im Assistenten | eigener CRM-Weg BI9, manuell |
+
+### GoBD — Belege aus dem Altsystem
+
+Importierte Belege behalten die **Quelldaten** (Nummer, Beträge, Status-Hinweis „aus Altsystem“), auch wenn sie im Altsystem schon festgeschrieben waren. In DG werden sie **nicht** still gebucht: höchstens Staging → Entwurf/Vorschlag; Wirksamkeit erst nach bewusstem **Übernehmen**. DATEV-Volljournal bleibt außerhalb des Installers (BI9).
+
+### Hosting & Website (Kurz)
+
+| Thema | Soll |
 |-------|------|
-| **Installation** | Interview: Quellsystem + Dateien (Kontakte, Artikel, Belege/OPOS, Mitarbeiter, Termine, Bank, **Website**) → alles **Staging/Vorschlag** |
-| **Nach Login** | Freigabe: **Speichern** / **Übernehmen** (einzeln oder Massen); Rest mit Vorschlägen offen |
-| **Belege** | Daten aus Altsystem behalten; **kein** Auto-Buchen in DG |
-| **Hosting** | GEX Shared Core = Soll (vorbereitete DB, SMTP neutral); All-Inkl-KAS = Legacy |
-| **Website** | Import noch **nicht** umgesetzt — Spec/Code ab IM8–IM10 |
-
-Fach-Checkliste Lexoffice: [`LEXOFFICE-DG-MIGRATION.md`](LEXOFFICE-DG-MIGRATION.md).
+| **Hosting** | GEX Shared Core = Soll (vorbereitete DB, SMTP hosting-neutral); All-Inkl-KAS = Legacy |
+| **Website** | Import noch nicht umgesetzt — Spec/Code später im Install-Migrationsplan |
 
 ## Roadmap
 

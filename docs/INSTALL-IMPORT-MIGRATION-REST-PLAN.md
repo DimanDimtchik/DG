@@ -43,7 +43,7 @@ Stand: **2026-12-17**
 | ID | Status |
 |----|--------|
 | IM0 | [x] 2026-12-17 Plan + TODOS + IMPORT-FORMATE-Verweis |
-| IM1 | [ ] Docs: Interview-Modell + Abgrenzung Install↔CRM |
+| IM1 | [x] 2026-12-17 Docs: Interview-Modell + Abgrenzung Install↔CRM |
 | IM2 | [ ] GEX-DB-Schritt im Installer (kein KAS-Zwang) |
 | IM3 | [ ] SMTP hosting-neutral |
 | IM4 | [ ] Domain-/Provider-Texte hosting-neutral |

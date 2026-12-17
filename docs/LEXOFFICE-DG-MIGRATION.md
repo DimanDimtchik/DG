@@ -3,7 +3,7 @@
 > Stand: **2026-11-08** · Mini-ID **PA4f** · Fach: [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) A4  
 > **Nur Checkliste / Konzept.** Kein Produktiv-Import in diesem Ticket. Keine Firmendaten im Code.
 
-Verwandt: Parallelbetrieb **PA4g** → [`LEXOFFICE-DG-PARALLELBETRIEB.md`](LEXOFFICE-DG-PARALLELBETRIEB.md) · Import-Fixtures [`testdata/import-fixtures/README.md`](testdata/import-fixtures/README.md) · Bank-Demo [`demo/bankabgleich/README.md`](demo/bankabgleich/README.md)
+Verwandt: Parallelbetrieb **PA4g** → [`LEXOFFICE-DG-PARALLELBETRIEB.md`](LEXOFFICE-DG-PARALLELBETRIEB.md) · Import-Fixtures [`testdata/import-fixtures/README.md`](testdata/import-fixtures/README.md) · Bank-Demo [`demo/bankabgleich/README.md`](demo/bankabgleich/README.md) · Install-Interview vs. Freigabe [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md#install-interview-vs-freigabe-nach-login) · Plan [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md)
 
 ---
 
