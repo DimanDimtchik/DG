@@ -57,6 +57,8 @@ Stand: **2026-12-16**
 | KB13 | [x] 2026-12-16 KDV-Provision Default = GEX Shared-Core (Install-URL + Status bis CRM installiert) |
 | KB14 | [x] 2026-12-16 Closeout: Statushaken, TODOS, Smoke-Checkliste Mensch |
 
+> **Folge nach KB***:** Live-Apply/DB/Shop-Sofort-Install → [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) (**NP***).
+
 ### KB14 Notiz (2026-12-16)
 
 - Closeout **ohne** neue Features · Serie SI* + gelieferte KB* dokumentiert abgenommen

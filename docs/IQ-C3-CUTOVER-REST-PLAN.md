@@ -338,8 +338,8 @@ Kein Live-Ops. Status IC11 [x]. PR ohne Merge.
 
 ## Serie
 
-**Start:** IC0–**IC5 ✅**. Nächster Prompt: **Freigabe Neu-Install + Import** (Kontakte/MA auf GEX) falls noch nicht, dann **IC6** Pre-DNS-Smoke.  
-DNS erst **IC7** mit Freigabe-Satz. **Kein** All-Inkl-Dump mehr.
+**Start:** IC0–**IC5 ✅**. Parallel/Alternative für **realistischen Neukunden-Wizard** ohne Tricks: [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) (**NP***, optional **NP10** All-Inkl-Aufräumen + DNS→GEX).  
+Klassisch IC*: Freigabe Neu-Install+Import → **IC6** → DNS **IC7**. **Kein** All-Inkl-Dump mehr.
 
 ---
 

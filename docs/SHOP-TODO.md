@@ -81,12 +81,14 @@ Anzeige wie Marketing-Seite: **zzgl. 19 % MwSt.** Stripe später mit Brutto (`
 
 ## Phase 3: Anbindung KDV (Provision)
 
-- [ ] Nach bezahltem Kauf: `POST …/api/kdv/provision` mit Bearer-API-Key
+> Tokenarm Sofort-Install: [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) (**NP6** Kauf→Provision, **NP*** Hülle/TLS).
+
+- [ ] Nach bezahltem Kauf: `POST …/api/kdv/provision` mit Bearer-API-Key → **NP6**
 - [ ] Payload abgleichen: `company_name`, `domain`, `contact_*`, `tariff`, `billing_cycle`, `monthly_price`
 - [ ] Fehlerbehandlung: Zahlung ok, Provision fehlgeschlagen → Alert an Admin + Retry-Queue
-- [ ] Erfolgsseite: Install-URL / „Sie erhalten eine E-Mail“
-- [ ] Idempotenz: doppelte Webhooks nicht doppelt provisionieren (z. B. Stripe `payment_intent` speichern)
-- [ ] Logging: Shop-Bestellung ↔ `customer_id` in KDV
+- [ ] Erfolgsseite: Install-URL / „Sie erhalten eine E-Mail“ → **NP6/NP8**
+- [ ] Idempotenz: doppelte Webhooks nicht doppelt provisionieren (z. B. Stripe `payment_intent` speichern) → **NP6**
+- [ ] Logging: Shop-Bestellung ↔ `customer_id` in KDV → **NP6**
 
 ---
 
