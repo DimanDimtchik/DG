@@ -5,7 +5,7 @@
 > Vorhanden (nicht neu erfinden): Matrix [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) **SC6a** · Skizze [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) · Instanz-UI [`BACKUP-RESTORE-TEST.md`](BACKUP-RESTORE-TEST.md) · Cron-Hinweis [`CRON-AUTOSTART.md`](CRON-AUTOSTART.md) · Platten [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md).  
 > **Nicht** diese Serie: ERiC/C1 · LDAP-Gerätetest · License L10 · CRM-Feature-Code ohne beauftragte Lücke.
 
-Stand: **2026-12-16**
+Stand: **2026-12-17** (CB7/CB8-Ziel: Zwischen-Off-site **All-Inkl**; Storage Box später; CB3-Spec **behalten**)
 
 ---
 
@@ -13,24 +13,28 @@ Stand: **2026-12-16**
 
 1. Nur die **eine** Mini-ID aus dem Prompt **ausführen**.
 2. Den **ganzen** Plan lesen (Regeln, Entscheidungen, Tabelle, eigener Prompt). Andere IDs **nicht** bauen.
-3. Keine Secrets/Passphrasen/Keys in Git oder Chat. Storage-Box-/restic-Zugänge nur Server/Secret-Store.
-4. **Zwei Schichten** bleiben getrennt: CRM-UI-`BackupService` (Instanz-Hilfe) ≠ Server-Off-site (restic → Box).
+3. Keine Secrets/Passphrasen/Keys in Git oder Chat. Off-site-/restic-Zugänge (All-Inkl **und** spätere Box) nur Server/Secret-Store.
+4. **Zwei Schichten** bleiben getrennt: CRM-UI-`BackupService` (Instanz-Hilfe) ≠ Server-Off-site (restic → externes Ziel).
 5. Shared-Code **nicht** N× sichern — kommt aus Deploy/Git. Fokus: DB + `crm-storage` + Locals + ELSTER-Zertifikate (verschlüsselt).
-6. Live-Ops (Box bestellen, `restic init`, Cron aktivieren) nur mit **ausdrücklicher Mensch-Freigabe** — Default = Spec/Docs.
+6. Live-Ops (`restic init`, Cron, Zielordner auf All-Inkl, später Box) nur mit **ausdrücklicher Mensch-Freigabe** — Default = Spec/Docs.
 7. Keine Plan-Codes (`CB3`, `SC6a` …) in Endnutzer-UI.
 8. Reihenfolge: **CB0 → CB1 → … → CB8** (nicht springen). CB7 erst nach CB3+CB4 und Freigabe.
+9. **CB3 Storage-Box-Vorbereitung nicht löschen** — bleibt Soll für Wachstum; Live-Erstziel ist All-Inkl (E8/E9).
 
 ### Entscheidungen
 
 | # | Fest |
 |---|------|
 | E1 | C2 = **Betriebskonzept + Retention-Übersicht**; kein neues CRM-Backup-Modul. |
-| E2 | Off-site-Soll bleibt **restic → Hetzner Storage Box** (PB3b); SX65/Robot nur Zusatz/später. |
+| E2 | **Langfrist-Soll** Off-site: **restic → Hetzner Storage Box** (PB3b/CB3). SX65/Robot nur Zusatz. **Jetzt nicht bestellen.** |
 | E3 | Staging lokal kurzlebig (`/mnt/data/backup-staging/`, 1–3 Tage); Archiv = Off-site. |
 | E4 | ELSTER-/Org-Zertifikate: eigener Include / eigener Pfad, **nie** unverschlüsselt in Git. |
 | E5 | Retention-Doc = **Ist-Matrix** (welche Services/Fristen existieren) + klare Lücken — kein stilles Löschen neuer Datenklassen ohne Freigabe. |
 | E6 | KDV „Backup pro Kunde / Löschen nach Vertragsende“ (`KDV-TODO.md`) = **eigene** Lücke; in CB5 nur als Zeile „offen / nicht C2-Code“, nicht still mitbauen. |
 | E7 | PHP/Code nur, wenn CB6 eine **konkrete** Lücke benennt und eine **neue** Mini-ID beauftragt wird — nicht in CB0–CB5/CB8. |
+| E8 | **Zwischen-Off-site (jetzt):** All-Inkl-Account (**~250 GB** Quota, `w0217246`) als restic-/SFTP-Ziel von GEX — bis Kundenstamm wächst und Storage Box gekauft wird. |
+| E9 | **Kapazität All-Inkl:** vor Live-Lauf freien Speicher **messen**. Hinweis: Nextcloud **live** auf GEX ([`CLOUD-NEXTCLOUD-GEX-CUTOVER.md`](CLOUD-NEXTCLOUD-GEX-CUTOVER.md)); All-Inkl-**Quelle**/Rollback-Daten können noch Platz belegen (Nutzer-Schätzung ~50 GB — Ist prüfen). CRM-Off-site und Rest-Daten nicht vermischen. |
+| E10 | **Hetzner-Provider-Backup** (Robot/Snapshots o. ä.): Status **unklar** — bei CB7 klären und notieren. **Kein Ersatz** für App-/restic-Off-site (Schicht B). |
 
 ### Status
 
@@ -39,12 +43,12 @@ Stand: **2026-12-16**
 | CB0 | [x] 2026-12-16 Plan angelegt + Verweise TODOS / IQ-STROM |
 | CB1 | [x] 2026-12-16 Ist-Inventar Schichten (Docs) |
 | CB2 | [x] 2026-12-16 Verbindliches Backup-Konzept Hetzner (Docs, verdichtet) |
-| CB3 | [x] 2026-12-16 Ops-Spec Storage Box + restic (Docs; Live = Freigabe) |
+| CB3 | [x] 2026-12-16 Ops-Spec Storage Box + restic (Docs; **Live Box später** — Spec behalten) |
 | CB4 | [x] 2026-12-16 Restore-Protokoll GEX (Docs) |
 | CB5 | [x] 2026-12-16 Retention-/Löschkonzepte-Übersicht (Docs) |
 | CB6 | [x] 2026-12-16 Lückenliste Ist vs Soll (Docs; Folge-IDs nur benannt) |
-| CB7 | [ ] Live-Ops erster Lauf + Restore-Stichprobe (🔴 Freigabe) |
-| CB8 | [ ] Closeout Statushaken Parent-Docs |
+| CB7 | [ ] Live-Ops Zwischenziel **All-Inkl** + Restore-Stichprobe + Hetzner-Backup-Klärung (🔴 Freigabe) |
+| CB8 | [ ] Closeout Statushaken Parent-Docs (inkl. Zwischenziel / Box später) |
 
 Token: 🟢 Docs · 🔴 Ops/Mensch-Freigabe
 
@@ -71,8 +75,8 @@ Token: 🟢 Docs · 🔴 Ops/Mensch-Freigabe
 | **CB4** | **Restore-Protokoll GEX**: (A) eine CRM-Instanz aus UI-/Staging-Backup; (B) aus restic (wenn vorhanden) Datei + Dump-Header-Stichprobe; (C) Zertifikatspfad. Kein Live-Restore gegen Produktiv-DB ohne Freigabe. | 🟢 | unten |
 | **CB5** | **Retention-/Lösch-Übersicht**: Matrix (Thema · Service/Ort · Frist · Trigger · GoBD/DSGVO-Hinweis · Status). Mind. Mitarbeiter-Purge, Recruiting, UI-Backup-Ordner (14), Server-Staging/restic-Vorschlag, Login-Throttle falls relevant; KDV-Vertragsende als offene Zeile. | 🟢 | unten |
 | **CB6** | **Lückenliste**: aus CB1–CB5 — was Spec ok / was Ops offen / was Code-Folge bräuchte (nur benennen, z. B. „später CB9…“, **nicht** implementieren). | 🟢 | unten |
-| **CB7** | **Live** (nur mit Freigabe-Satz im Prompt): Box/Zugang · restic init · Probe-Backup einer Dev-/Test-Instanz · Restore-Stichprobe · Timer. Ergebnis + Datum in Plan-Notiz. Keine Secrets in Git. | 🔴 | unten |
-| **CB8** | Closeout: alle erledigten CB* `[x]`; C2-Haken in `IQ-STROM-HETZNER-TODO.md`; `TODOS.md` Next/Priorität; kurze Verweise in `PB3B-BACKUP-OFFSITE.md` / `VOR-HETZNER-CHECK.md`. Kein Feature-PHP. | 🟢 | unten |
+| **CB7** | **Live** (nur mit Freigabe-Satz): Zwischen-Off-site **All-Inkl** (~250 GB) · freier Speicher messen · restic init gegen All-Inkl-Zielordner · Probe Dev-/Test-Instanz · Restore-Stichprobe · Timer · **Hetzner-Provider-Backup klären** (unklar → notieren). **Keine** Storage-Box-Bestellung. CB3-Box-Spec **nicht** löschen/ändern außer Verweis „später“. Keine Secrets in Git. | 🔴 | unten |
+| **CB8** | Closeout: CB* `[x]`; C2 in `IQ-STROM-HETZNER-TODO.md`; `TODOS.md` Next; Verweise `PB3B`/`VOR-HETZNER`: **Ist = All-Inkl-Zwischenziel**, **Soll-Wachstum = Storage Box (CB3)**. Kein Feature-PHP. Kein neues Live-Ops. | 🟢 | unten |
 
 ---
 
@@ -138,9 +142,10 @@ Status CB6 [x]. PR ohne Merge.
 
 ```
 Nur Mini-ID CB7 laut docs/C2-BACKUP-RETENTION-REST-PLAN.md.
-FREIGABE: Live Storage-Box/restic auf GEX45 wie CB3-Spec.
-Ganzen Plan lesen. Nur: init/erster Lauf/Restore-Stichprobe/Timer laut Spec. Keine Secrets in Git/Chat.
-Ergebnisnotiz + Status CB7 [x]. PR ohne Merge.
+FREIGABE: Live Zwischen-Off-site All-Inkl (w0217246, ~250 GB) + restic von GEX45 — NICHT Storage Box bestellen.
+Ganzen Plan lesen (E8–E10, CB7-Abschnitt). CB3 Storage-Box-Spec behalten/nicht löschen.
+Nur: freier Speicher All-Inkl messen · Zielordner · restic init · Probe Dev-/Test-Instanz · Restore-Stichprobe · Timer · Hetzner-Provider-Backup-Status klären und notieren.
+Keine Secrets in Git/Chat. Ergebnisnotiz + Status CB7 [x]. PR ohne Merge.
 ```
 
 ### CB8
@@ -148,7 +153,8 @@ Ergebnisnotiz + Status CB7 [x]. PR ohne Merge.
 ```
 Nur Mini-ID CB8 laut docs/C2-BACKUP-RETENTION-REST-PLAN.md.
 Ganzen Plan lesen. Nur Closeout: CB*-Haken, IQ-STROM C2, TODOS, Verweis-Zeilen PB3B/VOR-HETZNER.
-Kein PHP. Kein neues Live-Ops. PR ohne Merge.
+Festhalten: Off-site-Ist = All-Inkl-Zwischenziel; Storage Box = später bei Wachstum (CB3 Spec bleibt).
+Kein PHP. Kein neues Live-Ops. Keine Box-Bestellung. PR ohne Merge.
 ```
 
 ---
@@ -186,7 +192,7 @@ Kein PHP. Kein neues Live-Ops. PR ohne Merge.
 | Schicht | Zweck | Ort | Ersetzt die andere? |
 |---------|-------|-----|---------------------|
 | **A — Instanz-Hilfe** | Schneller Dump + Dateien für Admin | `BackupService` → `storage/backups/` (max. **14** Ordner) | **Nein** |
-| **B — Server / Off-site** | Maschinenausfall, Platte, Standort | Staging NVMe → **restic → Hetzner Storage Box** | **Nein** |
+| **B — Server / Off-site** | Maschinenausfall, Platte, Standort | Staging NVMe → **restic → Off-site** (jetzt All-Inkl · später Storage Box) | **Nein** |
 
 ### Was / Wo / Rhythmus
 
@@ -212,11 +218,13 @@ Kein PHP. Kein neues Live-Ops. PR ohne Merge.
 
 | Punkt | Soll |
 |-------|------|
-| Ziel | **Hetzner Storage Box** (SFTP/REST); Robot Backup nur Zusatz; **SX65** später / Wachstum |
-| Werkzeug | **restic** (verschlüsselt, inkrementell) von GEX → Box |
+| Ziel **jetzt (Zwischen)** | **All-Inkl** Account `w0217246` (~**250 GB** Quota) — eigener Backup-/restic-Ordner, getrennt von App-Resten (E8/E9) |
+| Ziel **später (Wachstum)** | **Hetzner Storage Box** (SFTP/REST) laut **CB3** — Spec **behalten**, **jetzt nicht** bestellen |
+| Werkzeug | **restic** (verschlüsselt, inkrementell) von GEX → aktuelles Off-site-Ziel |
 | Retention (Vorschlag) | täglich · **14** täglich · **8** wöchentlich · **6** monatlich (**CB5 bestätigt**; Live-Justierung nur Ops/Freigabe) |
-| Secrets | Passphrase / Box-Zugang nur Server + Secret-Store — **nie** Git/Chat |
-| Live | Bestellung, `restic init`, Timer = **CB7 + ausdrückliche Freigabe** |
+| Secrets | Passphrase / Off-site-Zugang nur Server + Secret-Store — **nie** Git/Chat |
+| Hetzner-Provider-Backup | Status **unklar** (E10) — bei CB7 klären; ersetzt Schicht B **nicht** |
+| Live | Zwischenziel All-Inkl: `restic init`/Timer = **CB7 + Freigabe** · Box-Kauf = eigener Ops-Schritt später |
 
 ### Zertifikate
 
@@ -237,7 +245,8 @@ Kein PHP. Kein neues Live-Ops. PR ohne Merge.
 |-------|--------|
 | Ollama-/Comfy-Modelle als Pflicht-Backup | groß, neu ladbar |
 | Shared-Code als tägliches restic-Pflichtziel | Deploy/Git |
-| Storage-Box-Bestellung / restic-init in CB2 | Live erst CB7 + Freigabe |
+| Storage-Box-Bestellung jetzt | bewusst später (Wachstum); CB3-Spec behalten |
+| restic-init / Timer ohne Freigabe | Live erst CB7 + Freigabe (Ziel = All-Inkl) |
 | SX65-HDD als Erst-Off-site | bewusst später |
 | KDV „Backup/Löschen nach Vertragsende“ | eigene Lücke (`KDV-TODO.md`); nur CB5-Zeile, nicht still bauen |
 | Neues CRM-Backup-Modul | C2 = Konzept + Retention-Übersicht (E1) |
@@ -247,23 +256,25 @@ Kein PHP. Kein neues Live-Ops. PR ohne Merge.
 ```text
 MariaDB (je Instanz)
   → Dump → /mnt/data/backup-staging/<datum>/
-  → restic → Storage Box
+  → restic → Off-site
+       jetzt: All-Inkl (~250 GB)
+       später: Hetzner Storage Box (CB3 Spec)
 
 /mnt/data/crm-storage/<fqdn>/  +  Locals  +  Zert-Include
-  → restic → Storage Box   (Belege ohne Extra-Staging)
+  → restic → gleiches Off-site   (Belege ohne Extra-Staging)
 
 Instanz-UI (BackupService)
   → storage/backups/ (max. 14)   ← parallel, kein Ersatz
 ```
 
-**Nächste Docs:** CB4–CB6 ✅ · Live Box/restic = **CB7 + Freigabe** · Closeout = **CB8**.
+**Nächste Docs:** CB4–CB6 ✅ · Live Zwischenziel All-Inkl = **CB7 + Freigabe** · Closeout = **CB8** · Box = später.
 
 ---
 
 ## CB3 — Ops-Spec Storage Box + restic
 
-> Stand **2026-12-16**. Ausführbare Ops-Checkliste für Schicht B (Server/Off-site) laut CB2.  
-> **Kein Live-Lauf in dieser Mini-ID.** Jeder Schritt mit 🔴 = erst nach ausdrücklicher Freigabe (Prompt wie CB7).  
+> Stand **2026-12-16** (gültig **behalten**). Ausführbare Ops-Checkliste für Schicht B → **Hetzner Storage Box** (Langfrist-Soll, E2).  
+> **Kein Live-Lauf in CB3.** **Box jetzt nicht bestellen** — Live-Erstziel = **All-Inkl** (CB7, E8). Diese Spec **nicht löschen**; Umschalten Box = später Ops bei Wachstum.  
 > Secrets nur **Platzhalter** — echte Passphrasen/Zugänge nur Server + Secret-Store, nie Git/Chat.
 
 ### 0. Voraussetzungen (ohne Live-Schreiben)
@@ -362,21 +373,22 @@ Unit-/Skript-Dateien liegen **nur auf dem Server** (nicht Pflicht in Git). CRM-U
 
 **Restore-Stichprobe** (Datei + Dump-Header): Spezifikation **CB4**; Live-Probe **CB7 + Freigabe** — nicht gegen Produktiv-DB ohne Freigabe.
 
-### 8. Live-Checkliste (nur CB7)
+### 8. Live-Checkliste Storage Box (später — nicht CB7-Jetzt)
 
-Kurzübernahme für den Freigabe-Lauf (Details oben):
+> **CB7** nutzt Zwischenziel **All-Inkl** (eigener Abschnitt). Box-Checkliste **behalten** für Wachstum:
 
 1. 🔴 Box gebucht · Zugang nur Secret-Store/Server  
-2. 🔴 `restic` installiert · Env + Passphrase-Datei `0600` · offline-Kopie Passphrase  
-3. 🔴 `restic init` · leeres Repo bestätigt  
-4. 🔴 Probe: Dump einer **Dev-/Test-Instanz** → Staging → `restic backup` (Tags)  
-5. 🔴 Restore-Stichprobe laut CB4 (Datei + Dump-Header), nicht Produktiv-Overwrite  
-6. 🔴 Timer aktivieren · einen erfolgreichen Exit + Quota-Check dokumentieren  
-7. Ergebnis + Datum in Plan-Notiz (CB7) — **keine** Secrets
+2. 🔴 `restic` / Env auf Box-URL (neues Repo oder Migration) · Passphrase-Policy  
+3. 🔴 `restic init` bzw. Migrationsschritt · Repo bestätigt  
+4. 🔴 Probe-Backup + Restore-Stichprobe laut CB4  
+5. 🔴 Timer/Monitoring umgestellt · All-Inkl-Zwischenziel ggf. einfrieren  
+6. Ergebnisnotiz — **keine** Secrets  
+
+Includes/Timer/Monitoring/Rollback oben gelten **analog** für jedes restic-Ziel.
 
 ### Kurzfazit CB3
 
-Ops-Pfad ist spezifiziert (Box → Env/Passphrase → Includes → Timer → Monitoring → Rollback). **Umsetzung auf GEX = CB7 mit Freigabe.** Restore-Protokoll = **CB4** ✅; Retention-Matrix = **CB5** ✅.
+Ops-Pfad **Storage Box** ist spezifiziert und **bleibt** (Langfrist-Soll). **Jetzt kein Box-Kauf.** Live-Erstumsetzung = **CB7 All-Inkl**. Restore = **CB4** ✅; Retention = **CB5** ✅.
 
 ---
 
@@ -568,7 +580,7 @@ Lösch-/Aufbewahrungs-Ist ist kartiert: Personal **10 J.** (Januar-Fenster), Rec
 
 > Stand **2026-12-16**. Verdichtung aus **CB1–CB5**. Nur Docs.  
 > **Kein** PHP, **kein** Live-Ops, **kein** neues Lösch-/Backup-Feature. Folge-IDs höchstens **benennen**.  
-> Live Box/restic/Timer/Restore-Probe = **CB7 + ausdrückliche Freigabe**. Closeout = **CB8**.
+> Live Zwischenziel All-Inkl / restic / Timer / Restore-Probe = **CB7 + ausdrückliche Freigabe**. Closeout = **CB8**. Storage Box = später (CB3 behalten).
 
 ### A — Spec ok (kein weiterer C2-Doc-Bedarf)
 
@@ -576,9 +588,10 @@ Lösch-/Aufbewahrungs-Ist ist kartiert: Personal **10 J.** (Januar-Fenster), Rec
 |-------|--------|-----------|
 | Zwei Schichten getrennt (UI-Hilfe ≠ Off-site) | CB1, CB2 E1/E4 | klar; UI ersetzt restic **nicht** |
 | Was/Wo/Rhythmus (DB, Locals, `crm-storage`, Zert, Shared) | CB2 | verbindliches Soll-Konzept |
-| Staging 1–3 Tage · Archiv = Box | CB2, CB3, CB5 | Spec geschlossen |
+| Staging 1–3 Tage · Archiv = Off-site | CB2, CB3, CB5 | Spec geschlossen; Ziel = All-Inkl jetzt / Box später |
 | restic-Retention **14/8/6** | CB2, CB3, CB5 | Vorschlag bestätigt; Live-Justierung nur Ops/Freigabe |
-| Ops-Checkliste Box → Env → Includes → Timer → Monitoring → Rollback | CB3 | Spec geschlossen; Umsetzung = CB7 |
+| Ops-Checkliste **Box** (Langfrist) | CB3 | Spec geschlossen + **behalten**; Live-Box = später |
+| Zwischenziel All-Inkl + Kapazität/NC-Hinweis | E8–E9, CB7 | Entscheidung 2026-12-17 |
 | Restore-Protokoll (A) UI/Staging · (B) restic Stichprobe · (C) Zert-Pfad | CB4 | Spec geschlossen; Live-Probe = CB7 |
 | Retention-Ist-Matrix (Personal, Recruiting, UI-14, Throttle, Sessions, JTI, Belege ohne Purge) | CB5 | kartiert |
 | Nicht-Ziele (Ollama/Comfy, Shared täglich, SX65 erst, kein neues CRM-Backup-Modul) | CB2 | verbindlich |
@@ -588,21 +601,25 @@ Lösch-/Aufbewahrungs-Ist ist kartiert: Personal **10 J.** (Januar-Fenster), Rec
 
 | Lücke | Ist | Soll | Nächste Aktion |
 |-------|-----|------|----------------|
-| Storage Box | nicht als bestellt dokumentiert | Hetzner Storage Box + Zugang nur Server/Secret-Store | **CB7** Freigabe |
-| `restic` + Repo | kein dokumentierter init | Paket · Env `0600` · Passphrase offline · `restic init` | **CB7** |
-| Täglicher Server-Dump → Staging | Staging-Ordnerbaum angelegt; **kein** Tages-Cron dokumentiert | Dump je Instanz → `/mnt/data/backup-staging/<datum>/` + Locals-Nebenkopie | **CB7** (Skript/Timer laut CB3) |
+| Off-site-Ziel **jetzt** | kein dokumentierter Off-site-Lauf | restic → **All-Inkl** (~250 GB), eigener Ordner | **CB7** Freigabe |
+| Freier Speicher All-Inkl | Quota ~250 GB; Belegung unklar (NC-Quelle/Rollback?) | vor Init messen; Puffer für CRM-Snapshots | **CB7** |
+| Hetzner-Provider-Backup | **unklar** (E10) | ja/nein + Produkt notieren; kein Ersatz für Schicht B | **CB7** klären |
+| Storage Box | Spec CB3; **nicht** bestellt | später bei Kundenwachstum | **nicht** CB7; Spec behalten |
+| `restic` + Repo | kein dokumentierter init | Paket · Env `0600` · Passphrase offline · `restic init` → All-Inkl | **CB7** |
+| Täglicher Server-Dump → Staging | Staging-Ordnerbaum angelegt; **kein** Tages-Cron dokumentiert | Dump je Instanz → Staging + Locals | **CB7** |
 | Off-site-Backup `crm-storage` + Zert-Include | Pfade Ist; **kein** restic-Lauf | täglich inkrementell + Tag `layer=certs` | **CB7** |
 | Timer / systemd oder Cron | nicht als aktiv dokumentiert | Berlin ~02:30 · Lockfile · Log | **CB7** |
-| Monitoring Exit + Quota + Snapshot-Alter | Spec in CB3 | Alarm bei Exit≠0; Quota; letzter Snapshot < ~36 h | **CB7** (Betriebsalarm Ops, nicht CRM-Feature) |
-| Restore-Stichprobe GEX | Protokoll CB4; Live fehlt | Dump-Header + eine Datei (+ optional Zert) nach Staging | **CB7** — **kein** Produktiv-DB-Overwrite ohne Extra-Freigabe |
-| ELSTER-Zert separat im Off-site | mit Storage möglich; kein eigener dokumentierter Lauf | eigener Include/Tag | **CB7** (Pfad laut CB3/CB4) |
+| Monitoring Exit + Quota + Snapshot-Alter | Spec in CB3 (analog) | Alarm Exit≠0; All-Inkl-Quota; Snapshot < ~36 h | **CB7** |
+| Restore-Stichprobe GEX | Protokoll CB4; Live fehlt | Dump-Header + eine Datei (+ optional Zert) | **CB7** — kein Produktiv-Overwrite ohne Extra-Freigabe |
+| ELSTER-Zert separat im Off-site | mit Storage möglich; kein eigener dokumentierter Lauf | eigener Include/Tag | **CB7** |
 
 ### C — Außerhalb C2 / Folge nur benennen (nicht bauen)
 
 | Lücke | Warum nicht C2 | Benannte Folge |
 |-------|----------------|----------------|
 | **KDV Backup/Löschen nach Vertragsende** | E6; Zeile in CB5 **offen** | weiter [`KDV-TODO.md`](KDV-TODO.md) — **kein** stilles Mitbauen; ggf. spätere KDV-Mini-IDs dort, nicht CB* |
-| **SX65 / Robot als Zusatz-Off-site** | bewusst später (CB2 Nicht-Ziel) | Ops/Wachstum nach stabilem restic→Box; keine CB-Code-ID |
+| **Storage Box Kauf / Migration All-Inkl→Box** | bewusst später (E2/E8) | Ops nach Wachstum; CB3-Checkliste §8; keine CB-Code-ID jetzt |
+| **SX65 / Robot als Zusatz-Off-site** | bewusst später (CB2 Nicht-Ziel) | Ops/Wachstum; keine CB-Code-ID |
 | **Payroll-ELSTER-Ablage** (`storage/payroll/elster/`) | fachlich getrennt; gleiches Vorsichtsprinzip | bei Bedarf **Ops-Include** in CB7-Notiz; kein neues CRM-Modul |
 | **Neues CRM-Backup-Modul / Auto-Purge neuer Datenklassen** | E1, E5, E7 | **nicht** beauftragen, solange Spec+Ops reichen |
 | **PHP/Feature-Code aus C2** | E7: nur wenn konkrete Lücke + **neue** Mini-ID beauftragt | derzeit **keine** PHP-Folge nötig — Spec ok, Engpass = Ops (**CB7**) |
@@ -610,13 +627,70 @@ Lösch-/Aufbewahrungs-Ist ist kartiert: Personal **10 J.** (Januar-Fenster), Rec
 
 ### D — Empfohlene Reihenfolge ab hier
 
-1. **CB7** (🔴 Freigabe-Satz im Prompt): Box · restic init · Probe Dev-/Test-Instanz · Restore-Stichprobe laut CB4 · Timer · Ergebnisnotiz ohne Secrets.  
-2. **CB8**: Closeout-Haken Parent-Docs (`IQ-STROM` C2, `TODOS`, Verweiszeilen).  
-3. KDV-Vertragsende / SX65 / ggf. CB9… nur nach **eigenem** Auftrag.
+1. **CB7** (🔴 Freigabe): All-Inkl-Kapazität · restic init → All-Inkl · Probe · Restore-Stichprobe · Timer · Hetzner-Backup-Status notieren · **keine** Box-Bestellung · CB3 behalten.  
+2. **CB8**: Closeout Parent-Docs (Ist = All-Inkl-Zwischenziel; Box = später).  
+3. Box-Kauf / SX65 / KDV-Vertragsende / ggf. CB9… nur nach **eigenem** Auftrag.
 
 ### Kurzfazit CB6
 
-Docs-Soll für C2 ist geschlossen (Konzept, Ops-Spec, Restore, Retention). **Offen ist Betrieb:** Storage Box + restic + Dump-Cron + Monitoring + Live-Restore-Probe → **CB7 mit Freigabe**. Code-Folge aus CB1–CB5 **nicht** nötig; KDV-Vertragsende bleibt eigene Serie. Nächste Mini-ID: **CB7** (nur mit Freigabe) bzw. ohne Freigabe nur **CB8** Closeout der Doc-Serie.
+Docs-Soll für C2 ist geschlossen. **Offen ist Betrieb:** Zwischen-Off-site **All-Inkl** + restic + Dump-Cron + Monitoring + Live-Restore-Probe + Klärung Hetzner-Provider-Backup → **CB7 mit Freigabe**. Storage Box bleibt Spec (**CB3**), Kauf später. Code-Folge aus CB1–CB5 **nicht** nötig.
+
+---
+
+## CB7 — Live Zwischen-Off-site All-Inkl (+ Klärung Hetzner-Backup)
+
+> Stand Plan **2026-12-17**. Ausführung nur mit **Freigabe-Satz** im Prompt.  
+> **Ziel jetzt:** Schicht B auf **All-Inkl** (`w0217246`, ~**250 GB**).  
+> **Nicht:** Storage Box bestellen · CB3-Docs löschen/umschreiben (nur Verweis „später“ ok) · Secrets in Git/Chat · Produktiv-DB-Overwrite ohne Extra-Freigabe.
+
+### Voraussetzungen
+
+| # | Check |
+|---|--------|
+| 1 | CB3–CB6 gelesen; Includes/Retention/Restore analog CB3/CB4/CB5 |
+| 2 | GEX45 SSH ok; Staging `/mnt/data/backup-staging/` |
+| 3 | All-Inkl SFTP/SSH-Zugang nur Server/Secret-Store ([`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md)) |
+| 4 | Freigabe-Satz im Prompt vorhanden |
+
+### Ablauf (Ops)
+
+1. **Kapazität All-Inkl messen** — belegter vs. freier Speicher (~250 GB Quota). Nextcloud: **live auf GEX**; All-Inkl-Quelle/Rollback ggf. noch vorhanden (Schätzung ~50 GB — **Ist** notieren). Genug Puffer für CRM-Snapshots?
+2. **Zielordner** auf All-Inkl anlegen (nur Backup/restic; nicht in App-DocumentRoots mischen). Pfad nur Ops-Notiz, nicht Git mit Secrets.
+3. **`restic` auf GEX** — Env `0600`, Passphrase offline + Server-Datei, Repo-URL = SFTP (o. ä.) → All-Inkl-Zielordner.
+4. **`restic init`** · `restic snapshots` (leer ok).
+5. **Probe:** Dump **einer** Dev-/Test-Instanz → Staging → `restic backup` (Tags wie CB3).
+6. **Restore-Stichprobe** laut CB4 (Dump-Header + eine Datei → Staging; kein Produktiv-Overwrite).
+7. **Timer** (systemd oder Cron, Berlin) · einen Exit-0-Lauf + Quota-Check dokumentieren.
+8. **Hetzner-Provider-Backup klären** (E10): Robot/Snapshots/Images — **ja/nein**, Produktname, was es abdeckt. Kurz in Ergebnisnotiz: ersetzt Schicht B **nicht**.
+9. Ergebnisnotiz unten (Datum, Ziel = All-Inkl, Probe-Instanz, Hetzner-Backup-Status, freier Speicher) — **keine** Secrets. Status CB7 `[x]`.
+
+### Ergebnisnotiz (ausfüllen in CB7-Lauf)
+
+| Feld | Wert |
+|------|------|
+| Datum | |
+| Off-site-Ziel | All-Inkl `w0217246` (Ordner nur Ops) |
+| Freier Speicher (ca.) | |
+| Rest All-Inkl (NC-Quelle o. ä.) | |
+| Probe-Instanz (FQDN) | |
+| Restore-Stichprobe | Dump-Header / Datei OK? |
+| Timer aktiv | ja/nein |
+| Hetzner-Provider-Backup | unklar → **geklärt:** … |
+| Storage Box | **nicht** bestellt; CB3 Spec bleibt |
+
+---
+
+## CB8 — Closeout
+
+> Nur Docs. Kein Live-Ops, keine Box-Bestellung, kein PHP.
+
+### Checklist
+
+1. Alle CB0–CB7 Statushaken `[x]` (CB7 nur wenn Live wirklich erledigt).
+2. Parent C2 in [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md): Haken + Kurznotiz **Ist = All-Inkl-Zwischenziel · Box später**.
+3. [`TODOS.md`](TODOS.md): Next/Priorität — C2 geschlossen bzw. nächster Block; kein „CB7 Box“ mehr als Default.
+4. [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) + [`VOR-HETZNER-CHECK.md`](VOR-HETZNER-CHECK.md): Verweiszeile Ist/Zwischenziel vs. Langfrist-Box (CB3).
+5. Explizit festhalten: **CB3 Storage-Box-Vorbereitung bleibt**; Umschalten bei Kundenwachstum = eigener Ops-Schritt.
 
 ---
 
@@ -629,6 +703,7 @@ Docs-Soll für C2 ist geschlossen (Konzept, Ops-Spec, Restore, Retention). **Off
 | License All-Inkl abschalten | L10 / `LICENSE-SERVER-GEX-CUTOVER.md` |
 | Shared-Core Cutover | SC* / PB* (erledigt) |
 | Instanz-Backup-Selftests | bereits `bin/backup-*-selftest.php` — nur nutzen, nicht neu erfinden |
+| Nextcloud Cutover | [`CLOUD-NEXTCLOUD-GEX-CUTOVER.md`](CLOUD-NEXTCLOUD-GEX-CUTOVER.md) (Kapazität All-Inkl-Quelle) |
 
 ---
 
@@ -638,9 +713,11 @@ Docs-Soll für C2 ist geschlossen (Konzept, Ops-Spec, Restore, Retention). **Off
 |-------|--------|
 | [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) | Parent C2 |
 | [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) | SC6a Backup-Matrix |
-| [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) | Off-site-Skizze · Verweis Ops-Spec CB3 |
+| [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md) | Off-site-Skizze · CB3 Box-Spec · CB7 All-Inkl-Zwischenziel |
 | [`BACKUP-RESTORE-TEST.md`](BACKUP-RESTORE-TEST.md) | UI-/Dev-Restore-Notiz (PA3b) · GEX-Protokoll = **CB4** |
 | [`CRON-AUTOSTART.md`](CRON-AUTOSTART.md) | Tages-Backup + Purge-Trigger |
 | [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) | Staging-Pfade / Platten |
 | [`VOR-HETZNER-CHECK.md`](VOR-HETZNER-CHECK.md) | Aufbewahrung / Retention-Haken |
 | [`KDV-TODO.md`](KDV-TODO.md) | Backup/Löschung nach Vertragsende (außerhalb CB-Code) |
+| [`CLOUD-NEXTCLOUD-GEX-CUTOVER.md`](CLOUD-NEXTCLOUD-GEX-CUTOVER.md) | NC live GEX; All-Inkl-Quelle/Platz |
+| [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md) | All-Inkl SSH/SFTP (Secrets) |

@@ -114,7 +114,7 @@ Perspektive: GoBD · UStG · Belegpflicht · Datenschutz · Handelsregister-Anga
 | § 19 Kleinunternehmer-Hinweis | ✅ Firmendaten → Steuerliche Sonderfälle | Produktiv aktivieren wenn zutreffend |
 | Skonto / Mahnung / Teilzahlung | ✅ | Smoke-Test |
 | Unveränderbarkeit / Änderungsnachweis | ✅ Ausgang Revision; Eingang nach Buchung gesperrt; manuelle Buchung = Storno/Gegenbuchung | Smoke auf Instanz; siehe `FIBU-VERKAUFSREIFE.md` |
-| Aufbewahrung Belegdateien | ✅ Storage pro Instanz | C2 Backup-Konzept **CB2** [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) (Was/Wo/Off-site); Retention-Matrix **CB5 ✅** (kein Auto-Löschen Belege) |
+| Aufbewahrung Belegdateien | ✅ Storage pro Instanz | C2 **CB2**/Off-site: Zwischenziel **All-Inkl** (CB7), Storage Box später (**CB3** behalten) · Retention **CB5 ✅** (kein Auto-Löschen Belege) · [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) |
 | DATEV / UStVA / ELSTER | ✅ / ELSTER live blockiert | Nach Hetzner ERiC |
 
 ### Datenschutz / Website
