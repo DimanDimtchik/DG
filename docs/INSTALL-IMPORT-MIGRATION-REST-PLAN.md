@@ -49,7 +49,7 @@ Stand: **2026-12-17**
 | IM4 | [x] 2026-12-17 Domain-/Provider-Texte hosting-neutral |
 | IM5 | [x] 2026-12-17 Presets Sage + Buhl |
 | IM6 | [x] 2026-12-17 Install: Tabellen-Belege → Staging (BM*-Logik) |
-| IM7 | [ ] Nach-Login Freigabe-Hub / Attention für offene Import-Listen |
+| IM7 | [x] 2026-12-17 Nach-Login Freigabe-Hub / Attention für offene Import-Listen |
 | IM8 | [ ] Website-Import Spec (nur Docs) |
 | IM9 | [ ] Website-Import Staging (Upload/URL → Entwürfe) |
 | IM10 | [ ] Website-Import Freigabe-UI |
@@ -276,6 +276,6 @@ Nur Mini-ID IM12 laut docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md.
 ## Nächster Chat (Start)
 
 ```
-Nur Mini-ID IM7 laut docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md.
-Ganzen Plan lesen. Nach-Login Freigabe-Einstieg für offene Import-Staging (Summary/Links/Attention). Katalog-UI. Keine Plan-Codes in Labels. Selftest wo sinnvoll. Commit + PR, nicht mergen.
+Nur Mini-ID IM8 laut docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md.
+Ganzen Plan lesen. Nur Docs: Website-Import Spec in diesem Plan (Eingabe/Ergebnis/Grenzen) + Kurz IMPORT-FORMATE.md. Kein PHP. Commit + PR, nicht mergen.
 ```

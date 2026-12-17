@@ -293,8 +293,17 @@ final class MenuRegistry
         }
 
         $items = [];
+        $hubOpen = class_exists('ImportFreigabeHub')
+            && ImportFreigabeHub::canAccess($user)
+            && ImportFreigabeHub::hasOpenItems();
+
         if (DepartmentAccess::canAccessModule($user, 'dashboard')) {
-            $items[] = ['slug' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'dashboard', 'href' => '/app'];
+            $dashboard = ['slug' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'dashboard', 'href' => '/app'];
+            if ($hubOpen) {
+                $dashboard['attention'] = true;
+                $dashboard['attention_label'] = ImportFreigabeHub::ATTENTION_LABEL;
+            }
+            $items[] = $dashboard;
         }
 
         foreach (self::modules($user) as $module) {
@@ -304,16 +313,36 @@ final class MenuRegistry
                 'icon' => $module['icon'],
                 'href' => (string) ($module['href'] ?? ('/app?page=' . $module['slug'])),
             ];
-            // CI7: gelbes Quadrat bei offenem Sonstiges-Import (ohne Anzahl).
+            // CI7 / Soft-Match: gelbes Quadrat bei offenem Kontakt-Import (ohne Anzahl).
             if (
                 $module['slug'] === 'kontakte'
-                && class_exists('ContactImportSonstigesNumbers')
-                && ContactImportSonstigesNumbers::hasOpenImportAttention()
+                && (
+                    (
+                        class_exists('ContactImportSonstigesNumbers')
+                        && ContactImportSonstigesNumbers::hasOpenImportAttention()
+                    )
+                    || (
+                        class_exists('ContactImportSoftMatch')
+                        && ContactImportSoftMatch::reviewRows() !== []
+                    )
+                )
             ) {
                 $item['attention'] = true;
-                $item['attention_label'] = 'Offene Import-Prüfungen';
+                $item['attention_label'] = ImportFreigabeHub::ATTENTION_LABEL;
             }
             $items[] = $item;
+        }
+
+        // Freigabe-Hub nur bei offenen Import-Listen (nach Login sichtbar).
+        if ($hubOpen) {
+            $items[] = [
+                'slug' => ImportFreigabeHub::PAGE_SLUG,
+                'label' => 'Import-Freigabe',
+                'icon' => 'document',
+                'href' => ImportFreigabeHub::pageHref(),
+                'attention' => true,
+                'attention_label' => ImportFreigabeHub::ATTENTION_LABEL,
+            ];
         }
 
         if (RoleResolver::isAdmin($user)) {
@@ -610,17 +639,29 @@ final class MenuRegistry
             ));
         }
 
-        // BM10: gelbes Quadrat bei offenem Beleg-Tabellenimport (ohne Anzahl).
-        if (
+        // BM10 / Install-Tabellenstaging: gelbes Quadrat bei offenem Beleg-Import (ohne Anzahl).
+        if (class_exists('ImportFreigabeHub')) {
+            ImportFreigabeHub::ensureVisible();
+        }
+        $belegeAttention = (
             class_exists('VoucherTableImportService')
             && VoucherTableImportService::hasOpenImportAttention()
-        ) {
+        );
+        if (!$belegeAttention && class_exists('ImportFreigabeHub')) {
+            foreach (ImportFreigabeHub::items() as $hubItem) {
+                if (($hubItem['id'] ?? '') === 'vouchers_drafts' || ($hubItem['id'] ?? '') === 'vouchers_table') {
+                    $belegeAttention = true;
+                    break;
+                }
+            }
+        }
+        if ($belegeAttention) {
             foreach ($section['items'] as $idx => $item) {
                 if (($item['slug'] ?? '') !== 'buchhaltung-belege') {
                     continue;
                 }
                 $section['items'][$idx]['attention'] = true;
-                $section['items'][$idx]['attention_label'] = 'Offene Import-Prüfungen';
+                $section['items'][$idx]['attention_label'] = ImportFreigabeHub::ATTENTION_LABEL;
                 break;
             }
         }
@@ -767,6 +808,7 @@ final class MenuRegistry
             'buchhaltung-bwa' => 'Betriebswirtschaftliche Auswertung — Monatsüberblick fürs Management.',
             'buchhaltung-susa' => 'Summen- und Saldenliste kompakt für Prüfung und Steuerberater.',
             'superkihel' => 'Längere Hilfe-Sitzungen mit dem CRM-Helfer — Verlauf und Eingabe auf einer Seite.',
+            'import-freigabe' => 'Offene Import-Vorschläge prüfen und speichern bzw. übernehmen.',
             'support-freigabe' => 'Zeitlich begrenzter CRM-Zugang für Ganz Soft, optional mit Zuschauen.',
             'support-zuschauen' => 'Bildschirm des Kunden während einer aktiven Support-Freigabe mitverfolgen.',
             'kdv-dashboard' => 'Übersicht über SaaS-Kunden und Lizenzstatus von Ganz Soft.',
@@ -1032,6 +1074,10 @@ final class MenuRegistry
 
         if ($slug === 'dashboard') {
             return DepartmentAccess::canAccessModule($user, 'dashboard');
+        }
+
+        if ($slug === ImportFreigabeHub::PAGE_SLUG || $slug === 'import-freigabe') {
+            return class_exists('ImportFreigabeHub') && ImportFreigabeHub::canAccess($user);
         }
 
         if ($slug === 'einstellungen') {

@@ -68,6 +68,8 @@ Fach-Checkliste Lexoffice/Wechsler: [`LEXOFFICE-DG-MIGRATION.md`](LEXOFFICE-DG-M
 | **`/install.php` (Interview)** | Quellsystem wählen, Dateien hochladen, Module anhaken → Daten landen als **Vorschlag / Staging** | Kein stilles Speichern in Stammdaten, kein Journal, kein Live-Publish der Website |
 | **Laufendes CRM (nach Login)** | Admin prüft Listen → **Speichern** (Stammdaten) bzw. **Übernehmen** (Belege/OPOS/Website-Seiten), einzeln oder Massen | Rest bleibt sichtbar mit Vorschlägen; nichts „verschwindet“ ohne Aktion |
 
+**Freigabe-Hub (nach Login):** Dashboard-Hinweis + Menüpunkt „Import-Freigabe“ und gelbes Attention-Quadrat, solange Staging offen ist — Links zu Kontakten / Belegen (Website-Eintrag folgt mit Website-Import).
+
 **Endnutzer-Klartext (Soll):**  
 „Wir übernehmen Ihre Dateien als Vorschläge. Gespeichert oder übernommen wird erst, wenn Sie auf Speichern bzw. Übernehmen klicken.“
 

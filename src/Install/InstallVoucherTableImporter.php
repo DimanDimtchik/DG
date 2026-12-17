@@ -114,6 +114,92 @@ final class InstallVoucherTableImporter
     }
 
     /**
+     * Settings-Zeiger nach Install (überlebt PHP-Session-Wechsel beim ersten Login).
+     *
+     * @return array{
+     *   status: string,
+     *   filename: string,
+     *   staging_token: ?string,
+     *   summary: array<string, mixed>,
+     *   note: string
+     * }|null
+     */
+    public static function loadPending(): ?array
+    {
+        try {
+            if (!class_exists('Database') || !Database::isConfigured() || !class_exists('SettingsStore')) {
+                return null;
+            }
+            $raw = SettingsStore::get(self::PENDING_KEY, null);
+        } catch (Throwable) {
+            return null;
+        }
+        if (!is_array($raw)) {
+            return null;
+        }
+        $status = trim((string) ($raw['status'] ?? ''));
+        if ($status !== 'staged' && $status !== 'error') {
+            return null;
+        }
+
+        return [
+            'status' => $status,
+            'filename' => (string) ($raw['filename'] ?? ''),
+            'staging_token' => isset($raw['staging_token']) && is_string($raw['staging_token'])
+                ? $raw['staging_token']
+                : null,
+            'summary' => is_array($raw['summary'] ?? null) ? $raw['summary'] : [],
+            'note' => (string) ($raw['note'] ?? ''),
+        ];
+    }
+
+    /** Pending-Hinweis entfernen (nach Übernehmen/Verwerfen oder fehlender Staging-Datei). */
+    public static function clearPending(): void
+    {
+        try {
+            if (!class_exists('Database') || !Database::isConfigured() || !class_exists('SettingsStore')) {
+                return;
+            }
+            SettingsStore::set(self::PENDING_KEY, [
+                'status' => 'cleared',
+                'cleared_at' => date('c'),
+            ]);
+        } catch (Throwable) {
+            // Offline/Selftest
+        }
+    }
+
+    /**
+     * Nach Login: Staging-Token aus Settings in die CRM-Session legen.
+     * Ohne gültige Staging-Datei wird der Pending-Eintrag verworfen.
+     */
+    public static function ensureSessionFromPending(): bool
+    {
+        $pending = self::loadPending();
+        if ($pending === null) {
+            return false;
+        }
+        $token = $pending['staging_token'];
+        if ($token === null || $token === '') {
+            self::clearPending();
+
+            return false;
+        }
+        $key = self::sessionKey();
+        $current = VoucherTableImportStagingStore::currentToken($key);
+        if ($current === $token && VoucherTableImportStagingStore::hasFile($key)) {
+            return true;
+        }
+        if (!VoucherTableImportStagingStore::adoptToken($key, $token)) {
+            self::clearPending();
+
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
      * @param array{
      *   status: string,
      *   filename: string,

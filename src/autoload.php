@@ -546,6 +546,7 @@ spl_autoload_register(static function (string $class): void {
         'InstallBookingImporter' => '/src/Install/InstallBookingImporter.php',
         'InstallVoucherImporter' => '/src/Install/InstallVoucherImporter.php',
         'InstallVoucherTableImporter' => '/src/Install/InstallVoucherTableImporter.php',
+        'ImportFreigabeHub' => '/src/Install/ImportFreigabeHub.php',
         'InstallDbHosting' => '/src/Install/InstallDbHosting.php',
         'InstallSmtpHosting' => '/src/Install/InstallSmtpHosting.php',
         'InstallImportQueue' => '/src/Install/InstallImportQueue.php',
