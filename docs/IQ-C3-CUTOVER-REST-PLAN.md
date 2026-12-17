@@ -209,7 +209,7 @@ All-Inkl-Account (**`w01f1176`**) bis IC9 mit Freigabe nicht still killen (DNS-R
 | **HTTP(S) Smoke außen** | HTTPS → **301** auf `http://…` · HTTP `/` und `/login` → **404** (Stand IC1) — Dateien auf Disk vorhanden, Auslieferung gestört | mit `Host: office.iqstrom.com` auf `127.0.0.1`: App antwortet, Inhalt **Lizenzfehler** (kein `license.php`) |
 | **PHP CLI** | 7.4 (KAS-CLI; App-Ziel ≥8.1) | Shared-Core / FPM 8.5 |
 | **SC5c schon da** | — | Instanz-Dirs · Storage-Link · `database.local` · DB angelegt · nginx sites-enabled · Stub-Index |
-| **Für Produktivdaten fehlt** | — | IC4 Dump+`storage/` · IC5 Locals/`home_url`/SMTP/LE-Prep · IC6 Pre-DNS-Smoke · IC7 DNS · Lizenz/users wie Cutover-Muster |
+| **Für Produktivdaten fehlt** | — | Neu-Frisch-Install + IM-Import (Kontakte/MA) · IC5 Locals/`home_url`/SMTP/LE · IC6 Smoke · IC7 DNS |
 
 ### Kurzfazit IC1
 
