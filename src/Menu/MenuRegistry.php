@@ -809,6 +809,7 @@ final class MenuRegistry
             'buchhaltung-susa' => 'Summen- und Saldenliste kompakt für Prüfung und Steuerberater.',
             'superkihel' => 'Längere Hilfe-Sitzungen mit dem CRM-Helfer — Verlauf und Eingabe auf einer Seite.',
             'import-freigabe' => 'Offene Import-Vorschläge prüfen und speichern bzw. übernehmen.',
+            'website-import-freigabe' => 'Website-Import-Vorschläge prüfen und als Entwürfe übernehmen.',
             'support-freigabe' => 'Zeitlich begrenzter CRM-Zugang für Ganz Soft, optional mit Zuschauen.',
             'support-zuschauen' => 'Bildschirm des Kunden während einer aktiven Support-Freigabe mitverfolgen.',
             'kdv-dashboard' => 'Übersicht über SaaS-Kunden und Lizenzstatus von Ganz Soft.',
@@ -1166,6 +1167,7 @@ final class MenuRegistry
             || $slug === 'website-menu'
             || $slug === 'website-chrome'
             || $slug === 'website-design'
+            || $slug === 'website-import-freigabe'
         ) {
             return self::canAccessWebsite($user);
         }

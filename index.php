@@ -7310,6 +7310,118 @@ switch ($path) {
             exit;
         }
 
+        // IM10: Website-Import Freigabe (Übernehmen / Verwerfen / Bearbeiten)
+        if (
+            $page === 'website-import-freigabe'
+            && $_SERVER['REQUEST_METHOD'] === 'POST'
+            && (
+                isset($_POST['crm_website_import_accept'])
+                || isset($_POST['crm_website_import_accept_one'])
+                || isset($_POST['crm_website_import_reject'])
+                || isset($_POST['crm_website_import_reject_one'])
+                || isset($_POST['crm_website_import_update'])
+                || isset($_POST['crm_website_import_update_one'])
+            )
+        ) {
+            $guardWebsitePost();
+            ImportFreigabeHub::ensureVisible();
+            $redirectFreigabe = WebsiteImportStagingService::pageHref();
+            $titlesRaw = is_array($_POST['titles'] ?? null) ? $_POST['titles'] : [];
+            $slugsRaw = is_array($_POST['slugs'] ?? null) ? $_POST['slugs'] : [];
+            $titles = [];
+            $slugs = [];
+            foreach ($titlesRaw as $tid => $tval) {
+                $titles[(string) $tid] = (string) $tval;
+            }
+            foreach ($slugsRaw as $sid => $sval) {
+                $slugs[(string) $sid] = (string) $sval;
+            }
+
+            $selectedIds = [];
+            if (isset($_POST['crm_website_import_accept_one']) || isset($_POST['crm_website_import_reject_one']) || isset($_POST['crm_website_import_update_one'])) {
+                $one = (string) (
+                    $_POST['crm_website_import_accept_one']
+                    ?? $_POST['crm_website_import_reject_one']
+                    ?? $_POST['crm_website_import_update_one']
+                    ?? ''
+                );
+                if (trim($one) !== '') {
+                    $selectedIds[] = trim($one);
+                }
+            } else {
+                $rawIds = is_array($_POST['website_import_ids'] ?? null) ? $_POST['website_import_ids'] : [];
+                foreach ($rawIds as $rid) {
+                    $rid = trim((string) $rid);
+                    if ($rid !== '') {
+                        $selectedIds[] = $rid;
+                    }
+                }
+            }
+
+            try {
+                if (isset($_POST['crm_website_import_update']) || isset($_POST['crm_website_import_update_one'])) {
+                    $ids = $selectedIds;
+                    if ($ids === [] && isset($_POST['crm_website_import_update'])) {
+                        $ids = array_values(array_unique(array_merge(array_keys($titles), array_keys($slugs))));
+                    }
+                    $updated = 0;
+                    foreach ($ids as $pid) {
+                        $fields = [];
+                        if (isset($titles[$pid])) {
+                            $fields['title'] = $titles[$pid];
+                        }
+                        if (isset($slugs[$pid])) {
+                            $fields['slug'] = $slugs[$pid];
+                        }
+                        if ($fields === []) {
+                            continue;
+                        }
+                        $upd = WebsiteImportStagingService::updatePageMeta($pid, $fields);
+                        if (!$upd['ok']) {
+                            throw new RuntimeException((string) ($upd['error'] ?? 'Speichern fehlgeschlagen.'));
+                        }
+                        $updated++;
+                    }
+                    Flash::set('success', $updated === 1
+                        ? 'Vorschlag gespeichert.'
+                        : $updated . ' Vorschläge gespeichert.');
+                } elseif (isset($_POST['crm_website_import_reject']) || isset($_POST['crm_website_import_reject_one'])) {
+                    $rej = WebsiteImportStagingService::rejectPages($selectedIds);
+                    if (!$rej['ok']) {
+                        throw new RuntimeException((string) ($rej['error'] ?? 'Verwerfen fehlgeschlagen.'));
+                    }
+                    $n = (int) ($rej['rejected'] ?? 0);
+                    Flash::set('success', $n === 1
+                        ? '1 Vorschlag verworfen.'
+                        : $n . ' Vorschläge verworfen.');
+                } else {
+                    $acc = WebsiteImportStagingService::acceptPages($selectedIds, [
+                        'user_id' => (int) ($user->id ?? 0),
+                        'titles' => $titles,
+                        'slugs' => $slugs,
+                    ]);
+                    if (!$acc['ok']) {
+                        throw new RuntimeException((string) ($acc['error'] ?? 'Übernehmen fehlgeschlagen.'));
+                    }
+                    $n = (int) ($acc['accepted'] ?? 0);
+                    Flash::set(
+                        'success',
+                        ($n === 1
+                            ? '1 Seite als Entwurf übernommen.'
+                            : $n . ' Seiten als Entwurf übernommen.')
+                        . ' Wartungsmodus unverändert — Veröffentlichung nur unter Website → Seiten.'
+                    );
+                    if ($n > 0) {
+                        $redirectFreigabe = '/app?page=website-seiten';
+                    }
+                }
+            } catch (Throwable $e) {
+                Flash::set('error', $e->getMessage());
+            }
+            header('Location: ' . $redirectFreigabe, true, 302);
+            exit;
+        }
+
         if ($page === 'support-freigabe' && $_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::isAdmin($user) || !RoleResolver::canEdit($user)) {
                 Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
@@ -8611,6 +8723,14 @@ switch ($path) {
             $contentTemplate = 'modules/import-freigabe';
             $title = 'Import-Freigabe';
             $currentPage = ImportFreigabeHub::PAGE_SLUG;
+        } elseif ($page === 'website-import-freigabe' && MenuRegistry::canAccess($user, 'website-import-freigabe')) {
+            ImportFreigabeHub::ensureVisible();
+            $websiteImportStaging = WebsiteImportStagingService::loadStaging();
+            $websiteImportPendingPages = WebsiteImportStagingService::pendingPages();
+            $canEdit = RoleResolver::canEdit($user);
+            $contentTemplate = 'modules/website-import-freigabe';
+            $title = 'Website-Import prüfen';
+            $currentPage = 'website-import-freigabe';
         } elseif ($page === 'artikel-leistungen' && MenuRegistry::canAccess($user, 'artikel-leistungen')) {
             if (MenuRegistry::isGutscheinEnabled()) {
                 GiftVoucherRepository::ensureReady();

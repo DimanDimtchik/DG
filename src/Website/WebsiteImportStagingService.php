@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 /**
- * Website-Import → Staging (ZIP und/oder Start-URL).
- * Nur Vorschläge unter Instanz-storage; kein Publish, kein Wartungsmodus, keine dg_website_pages-Schreibvorgänge.
+ * Website-Import → Staging (ZIP und/oder Start-URL) und Freigabe (Übernehmen → Entwurf).
+ * Staging unter Instanz-storage; Übernehmen schreibt nur status=draft; nie Publish, nie Wartungsmodus.
  *
- * @see docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md IM8 Spec / IM9
+ * @see docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md IM8 Spec / IM9 / IM10
  */
 final class WebsiteImportStagingService
 {
@@ -56,22 +56,377 @@ final class WebsiteImportStagingService
 
     public static function pendingPageCount(?string $sessionKey = null): int
     {
+        return count(self::pendingPages($sessionKey));
+    }
+
+    public static function pageHref(): string
+    {
+        return '/app?page=website-import-freigabe';
+    }
+
+    /**
+     * @return array<string, mixed>|null
+     */
+    public static function loadStaging(?string $sessionKey = null): ?array
+    {
         $key = $sessionKey !== null && $sessionKey !== '' ? $sessionKey : self::sessionKey();
-        $staging = WebsiteImportStagingStore::load($key);
+
+        return WebsiteImportStagingStore::load($key);
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    public static function pendingPages(?string $sessionKey = null): array
+    {
+        $staging = self::loadStaging($sessionKey);
         if (!is_array($staging)) {
-            return 0;
+            return [];
         }
-        $n = 0;
+        $out = [];
         foreach ($staging['pages'] ?? [] as $page) {
             if (!is_array($page)) {
                 continue;
             }
             if (trim((string) ($page['status'] ?? '')) === 'pending') {
-                $n++;
+                $out[] = $page;
             }
         }
 
-        return $n;
+        return $out;
+    }
+
+    /**
+     * Titel/Slug vor Übernehmen anpassen (nur Staging, kein CRM-Schreiben).
+     *
+     * @param array{title?: string, slug?: string} $fields
+     * @return array{ok: bool, error: string|null, staging: array<string, mixed>|null}
+     */
+    public static function updatePageMeta(string $pageId, array $fields, ?string $sessionKey = null): array
+    {
+        $key = $sessionKey !== null && $sessionKey !== '' ? $sessionKey : self::sessionKey();
+        $staging = WebsiteImportStagingStore::load($key);
+        if (!is_array($staging)) {
+            return ['ok' => false, 'error' => 'Kein Website-Import-Staging gefunden.', 'staging' => null];
+        }
+        $pageId = trim($pageId);
+        if ($pageId === '') {
+            return ['ok' => false, 'error' => 'Seiten-ID fehlt.', 'staging' => $staging];
+        }
+
+        $foundIdx = null;
+        $pages = is_array($staging['pages'] ?? null) ? $staging['pages'] : [];
+        foreach ($pages as $idx => $page) {
+            if (!is_array($page) || (string) ($page['id'] ?? '') !== $pageId) {
+                continue;
+            }
+            $foundIdx = $idx;
+            break;
+        }
+        if ($foundIdx === null) {
+            return ['ok' => false, 'error' => 'Seiten-Vorschlag nicht gefunden.', 'staging' => $staging];
+        }
+        $page = $pages[$foundIdx];
+        if (trim((string) ($page['status'] ?? '')) !== 'pending') {
+            return ['ok' => false, 'error' => 'Nur offene Vorschläge können bearbeitet werden.', 'staging' => $staging];
+        }
+        if (array_key_exists('title', $fields)) {
+            $title = trim((string) $fields['title']);
+            if ($title === '') {
+                return ['ok' => false, 'error' => 'Bitte einen Seitentitel angeben.', 'staging' => $staging];
+            }
+            $page['title'] = mb_substr($title, 0, 200);
+        }
+        if (array_key_exists('slug', $fields)) {
+            $slug = WebsitePageRepository::sanitizeSlug((string) $fields['slug']);
+            if ($slug === '') {
+                return ['ok' => false, 'error' => 'Bitte eine gültige URL (Slug) angeben.', 'staging' => $staging];
+            }
+            if (in_array($slug, self::RESERVED_SLUGS, true)) {
+                return [
+                    'ok' => false,
+                    'error' => 'System-Slug „' . $slug . '“ ist reserviert — bitte anderen wählen.',
+                    'staging' => $staging,
+                ];
+            }
+            foreach ($pages as $otherIdx => $other) {
+                if ($otherIdx === $foundIdx || !is_array($other)) {
+                    continue;
+                }
+                if (WebsitePageRepository::sanitizeSlug((string) ($other['slug'] ?? '')) === $slug) {
+                    return [
+                        'ok' => false,
+                        'error' => 'Slug „' . $slug . '“ ist bereits einem anderen Vorschlag zugeordnet.',
+                        'staging' => $staging,
+                    ];
+                }
+            }
+            $page['slug'] = $slug;
+            $page['slug_warning'] = null;
+        }
+        $pages[$foundIdx] = $page;
+        $staging['pages'] = $pages;
+        $staging['maintenance_untouched'] = true;
+        $staging['publish'] = false;
+        WebsiteImportStagingStore::store($key, $staging);
+
+        return ['ok' => true, 'error' => null, 'staging' => $staging];
+    }
+
+    /**
+     * @param list<string> $pageIds
+     * @return array{ok: bool, error: string|null, rejected: int, staging: array<string, mixed>|null}
+     */
+    public static function rejectPages(array $pageIds, ?string $sessionKey = null): array
+    {
+        $key = $sessionKey !== null && $sessionKey !== '' ? $sessionKey : self::sessionKey();
+        $staging = WebsiteImportStagingStore::load($key);
+        if (!is_array($staging)) {
+            return ['ok' => false, 'error' => 'Kein Website-Import-Staging gefunden.', 'rejected' => 0, 'staging' => null];
+        }
+        $want = [];
+        foreach ($pageIds as $id) {
+            $id = trim((string) $id);
+            if ($id !== '') {
+                $want[$id] = true;
+            }
+        }
+        if ($want === []) {
+            return ['ok' => false, 'error' => 'Bitte mindestens einen Vorschlag wählen.', 'rejected' => 0, 'staging' => $staging];
+        }
+
+        $rejected = 0;
+        $pages = is_array($staging['pages'] ?? null) ? $staging['pages'] : [];
+        foreach ($pages as &$page) {
+            if (!is_array($page)) {
+                continue;
+            }
+            $id = (string) ($page['id'] ?? '');
+            if ($id === '' || !isset($want[$id])) {
+                continue;
+            }
+            if (trim((string) ($page['status'] ?? '')) !== 'pending') {
+                continue;
+            }
+            $page['status'] = 'rejected';
+            $page['rejected_at'] = date('c');
+            $rejected++;
+        }
+        unset($page);
+
+        if ($rejected < 1) {
+            return ['ok' => false, 'error' => 'Keine offenen Vorschläge zum Verwerfen.', 'rejected' => 0, 'staging' => $staging];
+        }
+
+        $staging['pages'] = $pages;
+        $staging['summary'] = self::recountSummary($staging);
+        $staging['maintenance_untouched'] = true;
+        $staging['publish'] = false;
+        WebsiteImportStagingStore::store($key, $staging);
+
+        return ['ok' => true, 'error' => null, 'rejected' => $rejected, 'staging' => $staging];
+    }
+
+    /**
+     * Übernehmen → CRM-Website-Seiten mit status=draft. Nie published, nie Wartung.
+     *
+     * @param list<string> $pageIds
+     * @param array{
+     *   session_key?: string,
+     *   user_id?: int|null,
+     *   titles?: array<string, string>,
+     *   slugs?: array<string, string>,
+     *   page_saver?: callable(array<string, mixed>, ?int): int,
+     *   slug_exists?: callable(string): bool,
+     *   media_promoter?: callable(string, string, ?int): string|null
+     * } $options
+     * @return array{
+     *   ok: bool,
+     *   error: string|null,
+     *   accepted: int,
+     *   page_ids: list<int>,
+     *   staging: array<string, mixed>|null
+     * }
+     */
+    public static function acceptPages(array $pageIds, array $options = []): array
+    {
+        $key = trim((string) ($options['session_key'] ?? ''));
+        if ($key === '') {
+            $key = self::sessionKey();
+        }
+        $staging = WebsiteImportStagingStore::load($key);
+        if (!is_array($staging)) {
+            return [
+                'ok' => false,
+                'error' => 'Kein Website-Import-Staging gefunden.',
+                'accepted' => 0,
+                'page_ids' => [],
+                'staging' => null,
+            ];
+        }
+
+        $want = [];
+        foreach ($pageIds as $id) {
+            $id = trim((string) $id);
+            if ($id !== '') {
+                $want[$id] = true;
+            }
+        }
+        if ($want === []) {
+            return [
+                'ok' => false,
+                'error' => 'Bitte mindestens einen Vorschlag wählen.',
+                'accepted' => 0,
+                'page_ids' => [],
+                'staging' => $staging,
+            ];
+        }
+
+        $titles = is_array($options['titles'] ?? null) ? $options['titles'] : [];
+        $slugs = is_array($options['slugs'] ?? null) ? $options['slugs'] : [];
+        foreach ($want as $id => $_) {
+            $fields = [];
+            if (isset($titles[$id])) {
+                $fields['title'] = (string) $titles[$id];
+            }
+            if (isset($slugs[$id])) {
+                $fields['slug'] = (string) $slugs[$id];
+            }
+            if ($fields !== []) {
+                $upd = self::updatePageMeta($id, $fields, $key);
+                if (!$upd['ok']) {
+                    return [
+                        'ok' => false,
+                        'error' => (string) ($upd['error'] ?? 'Titel/Slug konnte nicht gespeichert werden.'),
+                        'accepted' => 0,
+                        'page_ids' => [],
+                        'staging' => $upd['staging'] ?? $staging,
+                    ];
+                }
+                $staging = $upd['staging'] ?? $staging;
+            }
+        }
+
+        /** @var callable(array<string, mixed>, ?int): int $saver */
+        $saver = $options['page_saver'] ?? null;
+        if (!is_callable($saver)) {
+            $saver = static function (array $data, ?int $userId): int {
+                return WebsitePageRepository::save($data, null, $userId);
+            };
+        }
+        /** @var callable(string): bool $slugExists */
+        $slugExists = $options['slug_exists'] ?? null;
+        if (!is_callable($slugExists)) {
+            $slugExists = static function (string $slug): bool {
+                return WebsitePageRepository::findBySlugAnyStatus($slug) !== null;
+            };
+        }
+        /** @var callable(string, string, ?int): (string|null)|null $mediaPromoter */
+        $mediaPromoter = $options['media_promoter'] ?? null;
+        if (!is_callable($mediaPromoter)) {
+            $mediaPromoter = static function (string $absolutePath, string $alt, ?int $userId): ?string {
+                return self::promoteStagingAssetToMedia($absolutePath, $alt, $userId);
+            };
+        }
+
+        $userId = isset($options['user_id']) ? (int) $options['user_id'] : null;
+        if ($userId !== null && $userId < 1) {
+            $userId = null;
+        }
+
+        $accepted = 0;
+        $crmIds = [];
+        $pages = is_array($staging['pages'] ?? null) ? $staging['pages'] : [];
+        $token = WebsiteImportStagingStore::currentToken($key);
+
+        foreach ($pages as &$page) {
+            if (!is_array($page)) {
+                continue;
+            }
+            $id = (string) ($page['id'] ?? '');
+            if ($id === '' || !isset($want[$id])) {
+                continue;
+            }
+            if (trim((string) ($page['status'] ?? '')) !== 'pending') {
+                continue;
+            }
+
+            $title = trim((string) ($page['title'] ?? ''));
+            $slug = WebsitePageRepository::sanitizeSlug((string) ($page['slug'] ?? ''));
+            if ($title === '' || $slug === '') {
+                return [
+                    'ok' => false,
+                    'error' => 'Titel und Slug sind Pflicht vor dem Übernehmen.',
+                    'accepted' => $accepted,
+                    'page_ids' => $crmIds,
+                    'staging' => $staging,
+                ];
+            }
+
+            $uniqueSlug = self::uniqueCrmSlug($slug, $slugExists);
+            $layout = is_array($page['layout'] ?? null) ? $page['layout'] : WebsitePageRepository::emptyLayout();
+            $layout = self::promoteAssetsInLayout($layout, $token, $mediaPromoter, $userId);
+
+            try {
+                $crmId = (int) $saver([
+                    'title' => $title,
+                    'slug' => $uniqueSlug,
+                    'status' => WebsitePageRepository::STATUS_DRAFT,
+                    'layout' => $layout,
+                ], $userId);
+            } catch (Throwable $e) {
+                return [
+                    'ok' => false,
+                    'error' => 'Übernehmen fehlgeschlagen: ' . $e->getMessage(),
+                    'accepted' => $accepted,
+                    'page_ids' => $crmIds,
+                    'staging' => $staging,
+                ];
+            }
+
+            if ($crmId < 1) {
+                return [
+                    'ok' => false,
+                    'error' => 'Übernehmen lieferte keine Seiten-ID.',
+                    'accepted' => $accepted,
+                    'page_ids' => $crmIds,
+                    'staging' => $staging,
+                ];
+            }
+
+            $page['status'] = 'accepted';
+            $page['accepted_at'] = date('c');
+            $page['crm_page_id'] = $crmId;
+            $page['crm_slug'] = $uniqueSlug;
+            $page['target_status'] = WebsitePageRepository::STATUS_DRAFT;
+            $accepted++;
+            $crmIds[] = $crmId;
+        }
+        unset($page);
+
+        if ($accepted < 1) {
+            return [
+                'ok' => false,
+                'error' => 'Keine offenen Vorschläge zum Übernehmen.',
+                'accepted' => 0,
+                'page_ids' => [],
+                'staging' => $staging,
+            ];
+        }
+
+        $staging['pages'] = $pages;
+        $staging['summary'] = self::recountSummary($staging);
+        $staging['publish'] = false;
+        $staging['maintenance_untouched'] = true;
+        WebsiteImportStagingStore::store($key, $staging);
+
+        return [
+            'ok' => true,
+            'error' => null,
+            'accepted' => $accepted,
+            'page_ids' => $crmIds,
+            'staging' => $staging,
+        ];
     }
 
     /**
@@ -1128,5 +1483,161 @@ final class WebsiteImportStagingService
             $file->isDir() ? @rmdir($path) : @unlink($path);
         }
         @rmdir($dir);
+    }
+
+    /**
+     * @param array<string, mixed> $staging
+     * @return array{pages: int, pending: int, accepted: int, rejected: int, assets: int, warnings: int}
+     */
+    private static function recountSummary(array $staging): array
+    {
+        $pages = is_array($staging['pages'] ?? null) ? $staging['pages'] : [];
+        $pending = 0;
+        $accepted = 0;
+        $rejected = 0;
+        foreach ($pages as $page) {
+            if (!is_array($page)) {
+                continue;
+            }
+            $status = trim((string) ($page['status'] ?? ''));
+            if ($status === 'pending') {
+                $pending++;
+            } elseif ($status === 'accepted') {
+                $accepted++;
+            } elseif ($status === 'rejected') {
+                $rejected++;
+            }
+        }
+        $assets = is_array($staging['assets'] ?? null) ? count($staging['assets']) : 0;
+        $warnings = is_array($staging['warnings'] ?? null) ? count($staging['warnings']) : 0;
+
+        return [
+            'pages' => count($pages),
+            'pending' => $pending,
+            'accepted' => $accepted,
+            'rejected' => $rejected,
+            'assets' => $assets,
+            'warnings' => $warnings,
+        ];
+    }
+
+    /**
+     * @param callable(string): bool $slugExists
+     */
+    private static function uniqueCrmSlug(string $slug, callable $slugExists): string
+    {
+        $slug = WebsitePageRepository::sanitizeSlug($slug);
+        if ($slug === '') {
+            $slug = 'seite';
+        }
+        if (!$slugExists($slug)) {
+            return $slug;
+        }
+        $base = $slug . '-import';
+        if (!$slugExists($base)) {
+            return $base;
+        }
+        $n = 2;
+        while ($slugExists($base . '-' . $n) && $n < 1000) {
+            $n++;
+        }
+
+        return $base . '-' . $n;
+    }
+
+    /**
+     * @param array<string, mixed> $layout
+     * @param callable(string, string, ?int): (string|null) $mediaPromoter
+     * @return array<string, mixed>
+     */
+    private static function promoteAssetsInLayout(
+        array $layout,
+        ?string $token,
+        callable $mediaPromoter,
+        ?int $userId
+    ): array {
+        if (!isset($layout['rows']) || !is_array($layout['rows'])) {
+            return $layout;
+        }
+        $assetRoot = null;
+        if (is_string($token) && $token !== '') {
+            $slug = preg_replace('/\.json$/', '', $token) ?? $token;
+            $assetRoot = WebsiteImportStagingStore::assetsRootPath() . '/' . $slug;
+        }
+
+        foreach ($layout['rows'] as &$row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            foreach (($row['columns'] ?? []) as &$col) {
+                if (!is_array($col)) {
+                    continue;
+                }
+                foreach (($col['blocks'] ?? []) as &$block) {
+                    if (!is_array($block) || (string) ($block['type'] ?? '') !== 'image') {
+                        continue;
+                    }
+                    $src = trim((string) ($block['src'] ?? ''));
+                    $alt = trim((string) ($block['alt'] ?? ''));
+                    $stored = trim((string) ($block['asset_stored'] ?? ''));
+                    if ($stored === '' && str_starts_with($src, 'staging://')) {
+                        $stored = substr($src, strlen('staging://'));
+                    }
+                    if ($stored === '' || $assetRoot === null || !is_dir($assetRoot)) {
+                        if (str_starts_with($src, 'staging://')) {
+                            $block['src'] = '';
+                        }
+                        unset($block['asset_stored'], $block['source_ref'], $block['source_file']);
+                        continue;
+                    }
+                    $abs = $assetRoot . '/' . ltrim(str_replace('\\', '/', $stored), '/');
+                    if (!is_file($abs) || str_contains($stored, '..')) {
+                        $block['src'] = '';
+                        unset($block['asset_stored'], $block['source_ref'], $block['source_file']);
+                        continue;
+                    }
+                    $url = $mediaPromoter($abs, $alt, $userId);
+                    $block['src'] = is_string($url) ? $url : '';
+                    unset($block['asset_stored'], $block['source_ref'], $block['source_file']);
+                }
+                unset($block);
+            }
+            unset($col);
+        }
+        unset($row);
+
+        return $layout;
+    }
+
+    private static function promoteStagingAssetToMedia(string $absolutePath, string $alt, ?int $userId): ?string
+    {
+        if (!is_file($absolutePath) || !class_exists('MediaId') || !class_exists('MediaStorage')) {
+            return null;
+        }
+        $ext = strtolower(pathinfo($absolutePath, PATHINFO_EXTENSION));
+        $mime = MediaStorage::mimeForExtension($ext);
+        if ($mime === null) {
+            return null;
+        }
+        $binary = file_get_contents($absolutePath);
+        if (!is_string($binary) || $binary === '') {
+            return null;
+        }
+        try {
+            $mediaId = MediaId::generate();
+            $stored = MediaStorage::storeBinary($mediaId, 'original.' . $ext, $binary, $mime);
+            $stored['original_name'] = basename($absolutePath);
+            $stored['source_note'] = 'Website-Import';
+            $stored['title'] = pathinfo(basename($absolutePath), PATHINFO_FILENAME);
+            $stored['alt_text'] = $alt;
+            if (class_exists('MediaRepository') && Database::isConfigured()) {
+                MediaRepository::ensureTables();
+                MediaRepository::insert($mediaId, $stored, $userId);
+            }
+
+            return MediaStorage::publicUrl($mediaId);
+        } catch (Throwable) {
+            return null;
+        }
     }
 }

@@ -177,7 +177,7 @@ Neu erzeugen: `py -3 bin/generate-ot-demo-fixtures.py`
 
 ---
 
-## Website-Import (IM9 Staging)
+## Website-Import (IM9 Staging · IM10 Freigabe)
 
 | Datei / Ordner | Zweck |
 |----------------|--------|
@@ -186,7 +186,8 @@ Neu erzeugen: `py -3 bin/generate-ot-demo-fixtures.py`
 | `website/terminkalender.html` | reservierter Slug → Alternativ-Vorschlag |
 | `website/assets/logo.svg` | relatives Bild-Asset |
 
-Offline: `php bin/install-im9-website-import-staging-selftest.php` (baut ZIP aus dem Ordner; URL-Pfad mit Mock-Fetch).
+Offline Staging: `php bin/install-im9-website-import-staging-selftest.php` (baut ZIP aus dem Ordner; URL-Pfad mit Mock-Fetch).  
+Offline Freigabe: `php bin/install-im10-website-import-freigabe-selftest.php` (Übernehmen/Verwerfen/Bearbeiten, kein Publish).
 
 ---
 
