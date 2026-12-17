@@ -57,8 +57,12 @@ Rolle in den Dateien: `mitarbeiter`. Domain jeweils `@demo-import.ganz-om.invali
 | `kontakte/kontakte-datev.csv` | DATEV |
 | `kontakte/kontakte-lexware.csv` | Lexware |
 | `kontakte/kontakte-sevdesk.csv` | sevDesk / Lexoffice |
+| `kontakte/kontakte-sage.csv` | Sage (1 Demo-Zeile, Aliasse Debitorenkonto/Telefon1/…) |
+| `kontakte/kontakte-buhl.csv` | Buhl / WISO MeinBüro (1 Demo-Zeile, Aliasse Kd-Nr./Anschrift/…) |
 | `kontakte/kontakte-shiftbase.csv` | ShiftBase |
 | `kontakte/kontakte-other.csv` | Anderes Programm |
+
+Sage/Buhl-Presets: `php bin/install-im5-source-presets-selftest.php`.
 
 ### Format-Pack (Excel-Roster)
 

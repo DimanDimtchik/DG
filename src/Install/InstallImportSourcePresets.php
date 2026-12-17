@@ -13,6 +13,8 @@ final class InstallImportSourcePresets
     public const SOURCE_DATEV = 'datev';
     public const SOURCE_LEXWARE = 'lexware';
     public const SOURCE_SEVDESK = 'sevdesk';
+    public const SOURCE_SAGE = 'sage';
+    public const SOURCE_BUHL = 'buhl';
     public const SOURCE_SHIFTBASE = 'shiftbase';
     public const SOURCE_OTHER = 'other';
 
@@ -48,6 +50,16 @@ final class InstallImportSourcePresets
             self::SOURCE_SEVDESK => [
                 'label' => 'sevDesk / Lexoffice',
                 'hint' => 'Kontakte oder Produkte exportieren (Einstellungen → Export) und die Excel- oder CSV-Datei hier hochladen.',
+                'formats' => 'Excel (.xlsx), CSV',
+            ],
+            self::SOURCE_SAGE => [
+                'label' => 'Sage (50 / Office Line / 100)',
+                'hint' => 'In Sage: Stammdaten → Adressen / Debitoren → Export / Liste als Excel oder CSV speichern. Die Datei hier hochladen.',
+                'formats' => 'Excel (.xlsx), CSV',
+            ],
+            self::SOURCE_BUHL => [
+                'label' => 'Buhl (WISO MeinBüro / Unternehmer)',
+                'hint' => 'In WISO MeinBüro / Buhl Unternehmer: Stammdaten → Kunden/Lieferanten → Exportieren (Excel oder CSV). Die Datei hier hochladen.',
                 'formats' => 'Excel (.xlsx), CSV',
             ],
             self::SOURCE_SHIFTBASE => [
@@ -120,6 +132,24 @@ final class InstallImportSourcePresets
                 'customer_number' => ['customer_number', 'kundennummer'],
                 'email' => ['email', 'e_mail'],
             ]),
+            self::SOURCE_SAGE => array_merge($base, [
+                'company_name' => ['name1', 'name_1', 'matchcode'],
+                'customer_number' => ['debitorenkonto', 'debitor_nr', 'kto_nr'],
+                'street' => ['strasse_nr'],
+                'phone_1' => ['telefon1', 'tel1'],
+                'email' => ['e_mail_1', 'email1'],
+                'vat_id' => ['ustidnr'],
+                'tax_number' => ['steuernummer_1'],
+            ]),
+            self::SOURCE_BUHL => array_merge($base, [
+                'company_name' => ['kunde_firma', 'firmen_name'],
+                'customer_number' => ['kd_nr', 'kunden_nr_'],
+                'last_name' => ['name', 'ansprechpartner_name'],
+                'street' => ['anschrift'],
+                'phone_1' => ['mobiltelefon', 'handy'],
+                'vat_id' => ['ust_identnr'],
+                'tax_number' => ['steuernr'],
+            ]),
             default => $base,
         };
     }
@@ -138,7 +168,7 @@ final class InstallImportSourcePresets
                 'email' => ['e_mail', 'mail', 'geschäftliche_e_mail'],
                 'active' => ['status', 'aktiv', 'active'],
             ],
-            self::SOURCE_DATEV, self::SOURCE_LEXWARE => [
+            self::SOURCE_DATEV, self::SOURCE_LEXWARE, self::SOURCE_SAGE, self::SOURCE_BUHL => [
                 'name' => ['name', 'mitarbeiter', 'nachname_vorname', 'ansprechpartner'],
                 'area' => ['kostenstelle', 'abteilung', 'bereich'],
             ],
@@ -187,6 +217,16 @@ final class InstallImportSourcePresets
             self::SOURCE_DATEV => [
                 'title' => ['bezeichnung', 'artikeltext'],
                 'article_number' => ['artikel_nr'],
+            ],
+            self::SOURCE_SAGE => [
+                'title' => ['artikelbezeichnung', 'bezeichnung_1'],
+                'article_number' => ['artikelkonto', 'art_nr'],
+                'price_gross' => ['vk_preis', 'verkaufspreis'],
+            ],
+            self::SOURCE_BUHL => [
+                'title' => ['artikelname', 'bezeichnung'],
+                'article_number' => ['artikel_nr', 'artnr'],
+                'price_gross' => ['bruttopreis', 'vk'],
             ],
             default => [],
         };
