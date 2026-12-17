@@ -50,7 +50,7 @@ Stand: **2026-12-17**
 | IM5 | [x] 2026-12-17 Presets Sage + Buhl |
 | IM6 | [x] 2026-12-17 Install: Tabellen-Belege → Staging (BM*-Logik) |
 | IM7 | [x] 2026-12-17 Nach-Login Freigabe-Hub / Attention für offene Import-Listen |
-| IM8 | [ ] Website-Import Spec (nur Docs) |
+| IM8 | [x] 2026-12-17 Website-Import Spec (nur Docs) |
 | IM9 | [ ] Website-Import Staging (Upload/URL → Entwürfe) |
 | IM10 | [ ] Website-Import Freigabe-UI |
 | IM11 | [ ] Fixtures + Offline-Selftests Welle |
@@ -248,16 +248,104 @@ Nur Mini-ID IM12 laut docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md.
 
 ---
 
-## Website-Import — Spec-Platz (IM8 füllt aus)
+## Website-Import — Spec (IM8)
 
-> Wird in **IM8** ausgeschrieben. Platzhalter-Soll:
+> Verbindlich für **IM9** (Staging) und **IM10** (Freigabe-UI). Kein PHP in IM8.  
+> Fachentscheidung **E10**. Wartungsmodus: ein Renderer, Kontakt aus CRM — [`AGENTS.md`](../AGENTS.md) §3.
+
+### Zweck
+
+Alte Firmenwebsite (statisches HTML / Export / öffentliche Startseite) als **Vorschläge** in die CRM-Website übernehmen — Inhalt prüfen, dann bewusst **Übernehmen**. Kein stilles Live-Schalten, kein Theme-Klon.
+
+### Ablauf (Install → CRM)
+
+| Schritt | Ort | Ergebnis |
+|---------|-----|----------|
+| 1. Modul „Website“ anhaken | `/install.php` Interview | optional; ohne Upload/URL = übersprungen |
+| 2. ZIP und/oder Start-URL | Install (oder später gleicher Service im CRM) | Rohdaten → **Staging** unter Instanz-`storage/` (nicht Git) |
+| 3. Parse / Mapping | Server (IM9) | Staging-Einträge: vorgeschlagene Seiten (Slug, Titel, grobe Blöcke, Asset-Refs) |
+| 4. Freigabe | nach Login (IM10 + Freigabe-Hub) | **Übernehmen** / Verwerfen / Bearbeiten — einzeln oder Mehrfach |
+| 5. Nach Übernehmen | `dg_website_pages` | Status **`draft`** (Entwurf); nie still `published` |
+| 6. Öffentlich sichtbar | Admin Website + Wartung | Wartung bleibt **an**, bis bewusst abgeschaltet; Übernehmen ≠ DNS/Domain |
+
+**Endnutzer-Klartext (Soll):**  
+„Wir legen Ihre alten Seiten als Entwürfe an. Veröffentlicht und öffentlich erreichbar werden sie erst, wenn Sie das in der Website-Verwaltung freigeben — und der Wartungsmodus aus ist.“
+
+### Eingaben
+
+| Quelle | Format / Regeln |
+|--------|-----------------|
+| **ZIP** | Enthält `.html`/`.htm` (und optional `.css`/Bilder/Fonts) mit **relativen** Pfaden. Index/`index.html` → Vorschlag Startseite. Unterordner → eigene Seiten-Vorschläge (Slug aus Dateiname/Pfad, sanitisieren wie CRM-Slugs). Maximale Archivgröße und Dateianzahl: Ops-Defaults im Code (IM9), sensible Obergrenze, keine Riesen-Media-Libraries. |
+| **Start-URL** | Eine HTTPS-URL (http nur wenn klar intern/Dev). Fetch der Startseite + **begrenzte** Folge-Links **nur same-origin** (Host der Start-URL). **Kein** blinder Voll-Crawl: feste Limits (max. Seiten, max. Tiefe, Timeout je Request, Gesamt-Timeout). Redirects begrenzt; keine Auth-Bypass, keine Login-Formulare ausfüllen. Robots/`nofollow` respektieren wo machbar; bei Fehler → Staging-Eintrag mit Hinweis, kein Abbruch der ganzen Installation. |
+| **Beide** | Erlaubt; Duplikate nach normalisiertem Slug zusammenführen (ZIP bevorzugt bei Konflikt, URL ergänzt fehlende). |
+
+**Nicht als Eingabe (Welle 1):** WordPress-XML/WXR, Theme-ZIP mit PHP, Datenbank-Dumps, FTP-Zugangsdaten, Sitemap-only ohne Start-URL.
+
+### Staging-Modell (IM9 baut)
+
+- Speicher: nur Instanz-`storage/` (z. B. Unterordner Website-Import), **eigene DB der Instanz**, kein Shared-Core-Schreiben fremder Instanzen.
+- Manifest/JSON (oder gleichwertig): Liste Vorschläge mit `source` (zip|url), Original-Pfad/URL, vorgeschlagenem `slug`/`title`, extrahiertem Text/HTML-Fragment, Asset-Zuordnung, Status (`pending` / `accepted` / `rejected`).
+- Assets: kopiert/referenziert unter Instanz-Storage; nach Übernehmen Einbindung über bestehende Media-/Website-Wege wo vorhanden — sonst relative Refs im Entwurf, Admin kann nachziehen.
+- Idempotenz: erneuter Upload ersetzt oder versioniert Staging derselben Install-Session klar; keine stillen Doppel-Seiten in `dg_website_pages` ohne Übernehmen.
+
+### Mapping → CRM-Website
+
+| Alt | Ziel in DG |
+|-----|------------|
+| HTML-Seite | Eine Entwurfsseite: `status = draft`, Layout = Builder (`rows` / `columns` / `blocks`) |
+| Überschriften / Absätze | Blöcke `heading` / `text` (Best Effort aus DOM) |
+| Bilder (relativ / same-origin) | Block `image` + Asset aus Staging, wenn Datei greifbar |
+| Sonstiger Inhalt | Grob als `text` (HTML gestrippt/entschärft); kein Roh-`<script>` |
+| Menü / Navigation | Nur Hinweis oder flache Linkliste im Staging — **kein** automatisches Überschreiben des CRM-Menüs ohne explizite spätere Aktion |
+| System-Slugs (`terminkalender`, Stempeluhr, …) | Nicht überschreiben; Konflikt → alternativer Slug-Vorschlag + Warnung |
+
+Kein 1:1-CSS-Theme, keine Pixel-Gleichheit. Ziel = **lesbarer Inhalt** im CRM-Builder.
+
+### Live / Wartung / DNS
+
+| Aktion | Darf |
+|--------|------|
+| Staging anlegen | ja |
+| Übernehmen → `draft` | ja (IM10) |
+| Still auf `published` setzen | **nein** |
+| Wartungsmodus ausschalten | **nein** (nur Admin bewusst unter Website/Wartung) |
+| Domain/DNS ändern | **nein** (nicht Teil Import) |
+| `/login` während Wartung | bleibt erreichbar (bestehende Regel) |
+
+Kontakt auf der Wartungsseite weiter aus CRM (Wartungs-E-Mail → Firmen-E-Mail), nichts hardcodieren.
+
+### Grenzen / Nicht-Ziele
+
+| Thema | Regel |
+|-------|--------|
+| WordPress / Shopify / … | Kein Theme-, Plugin- oder Shop-1:1. Höchstens Inhalt aus HTML-Export/öffentlicher Seite. |
+| JS-SPAs (React o. Ä.) | Best Effort: sichtbarer Server-HTML-Snapshot; dynamisch geladene Inhalte oft leer → Hinweis im Staging. |
+| Rechtstexte (Impressum, Datenschutz, AGB) | Als **Stichprobe/Entwurf** importierbar; keine automatische Ersetzung von Produkt-/Legal-Settings; Admin muss Rechtstexte fachlich prüfen (kein „rechtssicher durch Import“). |
+| Formulare / Tracking / Cookie-Banner | Nicht 1:1 übernehmen; Kontaktformular = bestehendes CRM-Formular später zuweisen. |
+| Mehrsprachigkeit / Mega-Menüs | Welle 1: eine Sprache Best Effort; komplexe Nav weglassen oder flach. |
+| Schadcode | Scripts/Event-Handler/iframe-Fremdhosts strippen; nur sichere Tags/Attribute in Textblöcken. |
+
+### Freigabe-UI (Soll für IM10, hier nur Spec)
+
+- Liste Staging-Seiten: Vorschau Titel/Slug/Quelle, Aktionen **Übernehmen** / **Verwerfen** / **Bearbeiten** (Titel/Slug vor Übernehmen).
+- Massen-Übernehmen für markierte Einträge.
+- Nach Übernehmen: Link zur Website-Seitenliste (Entwürfe); Eintrag im Freigabe-Hub (Attention), solange Staging `pending` > 0.
+- Keine Plan-Codes in Labels.
+
+### Abnahme / Fixtures (IM9/IM11)
+
+- Mini-Fixture: kleines ZIP mit `index.html` + Unterseite + einem Bild unter `docs/testdata/import-fixtures/` (kein Produktivinhalt).
+- Offline-Selftest: ZIP → Staging-Manifest mit ≥1 Seiten-Vorschlag; kein `published`; Wartungsflag unangetastet.
+- URL-Pfad: Selftest mit lokaler Fixture-HTML oder gemocktem Fetch — kein Live-Crawl in CI gegen Fremdseiten.
+
+### Kurzreferenz
 
 | Punkt | Soll |
 |-------|------|
-| Eingabe | ZIP (HTML + relative Assets) und/oder Start-URL (Whitelist/Timeout; kein blinder Voll-Crawl) |
-| Ergebnis | CRM-Website-**Entwürfe** (Seiten + grobe Blöcke), Staging bis Übernehmen |
-| Live | Wartungsmodus bleibt an; Übernehmen ≠ Domain-DNS |
-| Grenzen | kein 1:1 WordPress-Theme/Plugin; JS-App-Sites nur Best Effort; Rechtstexte Stichprobe |
+| Eingabe | ZIP (HTML + relative Assets) und/oder Start-URL (same-origin, Limits/Timeout; kein blinder Voll-Crawl) |
+| Ergebnis | Staging → nach Übernehmen CRM-Website-**Entwürfe** (Blöcke Best Effort) |
+| Live | Wartung bleibt an; Übernehmen ≠ Publish ≠ DNS |
+| Grenzen | kein WP-Theme/Plugin-1:1; SPA Best Effort; Rechtstexte nur Stichprobe/Prüfung |
 
 ---
 
@@ -276,6 +364,6 @@ Nur Mini-ID IM12 laut docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md.
 ## Nächster Chat (Start)
 
 ```
-Nur Mini-ID IM8 laut docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md.
-Ganzen Plan lesen. Nur Docs: Website-Import Spec in diesem Plan (Eingabe/Ergebnis/Grenzen) + Kurz IMPORT-FORMATE.md. Kein PHP. Commit + PR, nicht mergen.
+Nur Mini-ID IM9 laut docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md.
+Ganzen Plan lesen (inkl. IM8 Spec). Website-Import Staging laut Spec; Storage unter Instanz; Selftest Mini-HTML-Fixture. Keine Live-Publish. Commit + PR, nicht mergen.
 ```
