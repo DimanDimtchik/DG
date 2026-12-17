@@ -5,7 +5,7 @@
 > Muster: PB4 für **einen** Host — Checkliste [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md) · All-Inkl-Nachzug-Idee [`PB4C-ABSCHALTPLAN.md`](PB4C-ABSCHALTPLAN.md) · Domains [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md) · Hülle [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) SC5c · SSH [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md) (`IQ_ALLINKL_*` + Hetzner).  
 > **Nicht** diese Serie: ERiC/C1-Code · LDAP LT9b–d · License L10 · CRM-Feature-Bau · Massen-DNS anderer Hosts.
 
-Stand: **2026-12-17** — **IC0 ✅** · **IC1 ✅** · **IC2 ✅** · **IC3 ✅** (Frisch-Install Testträger); **IC4–IC11** offen.
+Stand: **2026-12-17** — **IC0 ✅** · **IC1 ✅** · **IC2 ✅** · **IC3 ✅** · **IC4 ✅** (Dump+`storage/` Freigabe); **IC5–IC11** offen.
 
 ---
 
@@ -43,7 +43,7 @@ Stand: **2026-12-17** — **IC0 ✅** · **IC1 ✅** · **IC2 ✅** · **IC3 ✅
 | IC1 | [x] 2026-12-17 Ist-Inventar All-Inkl vs GEX-Hülle (Tabelle unten) |
 | IC2 | [x] 2026-12-17 IQ-Cutover-Checkliste (TTL, DNS, Rollback, A–I) |
 | IC3 | [x] 2026-12-17 Frisch-Install Testträger GEX (Freigabe; Smoke unten) |
-| IC4 | [ ] DB-Dump + `storage/` All-Inkl → GEX (Freigabe) |
+| IC4 | [x] 2026-12-17 DB-Dump + `storage/` All-Inkl → GEX (Freigabe; Meta unten) |
 | IC5 | [ ] Locals / `home_url` / SMTP / nginx+LE vorbereiten |
 | IC6 | [ ] Pre-DNS-Smoke auf GEX |
 | IC7 | [ ] DNS A (+www) → GEX (Freigabe) |
@@ -74,7 +74,7 @@ Token: 🟢 Docs · 🔴 Ops/Mensch-Freigabe · 🟡 optional
 | **IC1** | **Ist-Inventar** (Tabelle): All-Inkl-Pfad/DB-Lock/TLS · GEX-Hülle/DB/Storage/nginx-Smoke · DNS A/www · was schon SC5c vs. was fehlt für Produktivdaten. Nur Docs (+ lesen ohne Secrets zu committen). | 🟢 | unten |
 | **IC2** | **IQ-Cutover-Checkliste** in diesem Plan verdichten: TTL-Senkung, DNS-Inventar (A/AAAA/CNAME/MX/TXT), Dump-Reihenfolge A–I analog PB3a §3, Rollback, Mail-Hinweis. Verweiszeile in `PB3A-CUTOVER-CHECKLISTE.md` (IQ → dieser Plan). Kein DNS drehen. | 🟢 | unten |
 | **IC3** | **Optional** Frisch-Install auf GEX-Hülle als Testträger (Interview/Staging) — nur mit Freigabe; **ohne** Produktiv-A-Dreh; All-Inkl-Produktiv unangetastet. Smoke-Notiz im Plan. Überspringbar → `[~]` + Begründung. | 🟡🔴 | ✅ 2026-12-17 |
-| **IC4** | **Live** (Freigabe): Schreibstopp kurz · DB-Dump All-Inkl · Import GEX-DB · `storage/` Sync → NVMe-Pfad. Größen/Zeiten notieren. Kein DNS. Keine Secrets in Git. | 🔴 | unten |
+| **IC4** | **Live** (Freigabe): Schreibstopp kurz · DB-Dump All-Inkl · Import GEX-DB · `storage/` Sync → NVMe-Pfad. Größen/Zeiten notieren. Kein DNS. Keine Secrets in Git. | 🔴 | ✅ 2026-12-17 |
 | **IC5** | Locals auf GEX (`database`/`app`/`mail` …) · `home_url` https · SMTP-Ist · nginx `server_name` + LE-Weg vorbereiten (HTTP-01 erst sinnvoll wenn A GEX oder DNS-01/kurz HTTP). Kein Produktiv-DNS außer explizit in IC7. | 🔴 | unten |
 | **IC6** | **Pre-DNS-Smoke:** `/login` 200 (Host-Header/Probe), eine Beleg-PDF oder Nummernkreis-Stichprobe, Wartung/Login wie erwartet. DNS bleibt All-Inkl. | 🔴 | unten |
 | **IC7** | **Live** (Freigabe): A (+www) → `2.29.242.28` · `dig` Auth+Resolver · HTTPS `/login` · LE finalisieren falls nötig. Rollback = A zurück `85.13.136.84`. | 🔴 | unten |
@@ -338,8 +338,27 @@ Kein Live-Ops. Status IC11 [x]. PR ohne Merge.
 
 ## Serie
 
-**Start:** IC0 ✅ · **IC1 ✅** · **IC2 ✅** · **IC3 ✅**. Nächster Prompt: **IC4** (Dump, Freigabe).  
-Live-Dump/DNS erst ab **IC4** / **IC7** mit Freigabe-Satz.
+**Start:** IC0–**IC4 ✅**. Nächster Prompt: **IC5** (Locals/`home_url`/SMTP/nginx+LE-Prep).  
+DNS erst **IC7** mit Freigabe-Satz.
+
+---
+
+## IC4 · Dump + `storage/` (2026-12-17, Freigabe)
+
+> Produktivdaten All-Inkl → GEX. **Kein** DNS-Dreh. All-Inkl-Quelle belassen (Rollback). IC3-Testträger-DB überschrieben.
+
+| | |
+|--|--|
+| **Datum** | 2026-12-17 |
+| **Freigabe** | Prompt „IC4 freigegeben — Dump + storage All-Inkl → GEX“ |
+| **A Schreibstopp** | de-facto (HTTP Ist 404 / TLS-Drift); `cron.php` kurz pausiert, danach restored; KAS-Panel-Cron unbekannt (kein `crontab`-Binary) |
+| **B Dump** | Quelle `d048e711` · **2 152 631** Bytes · **174** `CREATE TABLE` · Dauer **unter 1 s** (14:38:21 CET) · Staging All-Inkl `storage/backups/ic4-cutover-staging/` + GEX `/mnt/data/backup-staging/ic4-office.iqstrom.com/` |
+| **C `storage/`** | Sync ohne `backups/`/`cache` → `/mnt/data/crm-storage/office.iqstrom.com` · **~204 KB** nach Sync (All-Inkl Ist ~32 MB inkl. backups) · Dauer **~1 s** |
+| **E Import** | Ziel `dg_office_iqstrom_com` DROP+CREATE · Import **10 s** · Tabellen **174** · `dg_contacts=3` · `dg_vouchers=0` · `dg_settings=8` · ~**11,5 MB** |
+| **Probe** | Host-Header `/login` → **HTTP 200** · `.installed` aus All-Inkl vorhanden |
+| **DNS** | A `office.iqstrom.com` / `www` = **`85.13.136.84`** (unverändert) |
+| **Locals** | IC4 nicht geändert (IC3-Locals auf GEX belassen; Angleich/`home_url`/SMTP = **IC5**) |
+| **Secrets** | keine in Git; Dump nur Server-Staging |
 
 ---
 
