@@ -1,0 +1,253 @@
+# Neukunde Sofort-Provision — Mini-ID-Plan (tokenarm)
+
+> **Eine Chat-Session = eine Mini-ID.** Mensch prüft PR und merged. Agent merged **nicht**.  
+> Ziel: Nach **CRM-Bestellung** ist die Instanz so weit vorbereitet, dass der Kunde **sofort** (öffentliche URL, ohne Tricks) `/install.php` starten kann — ohne Warten auf manuelle Ops.  
+> Vorhanden (nicht neu erfinden): Auto-Host [`KUNDE-SUBDOMAIN-REST-PLAN.md`](KUNDE-SUBDOMAIN-REST-PLAN.md) **DS0–DS8 ✅** · DNS/TLS Spec [`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md) · KDV/GEX [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) **KB13/SI*** · Shared Core [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) · Shop [`SHOP-TODO.md`](SHOP-TODO.md) · Install-Interview [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) **IM*** ✅.  
+> **Nicht** diese Serie: IQ-Produktiv-Cutover-Ops als Selbstzweck ([`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) IC*) · ERiC · LDAP-Gerätetest · Domainverkauf/Registrar · On-Prem-SSH-Install auf Kundenrechnern · Cloud-ESP.
+
+Stand: **2026-12-17** — **NP0 ✅** · **NP1–NP11** offen.
+
+---
+
+## Fachziel (eine Story)
+
+1. Kunde bestellt CRM (Shop).  
+2. Bei Bestellung wählt er: **unsere Adresse** (`{id}.ganz-soft.de`) **oder** **eigene Domain/Subdomain**.  
+3. System richtet die **GEX-Hülle** ein (DB, Storage, nginx, TLS sobald DNS greift).  
+4. Kunde erhält die **Install-URL** und öffnet sie wie ein unerfahrener Nutzer im normalen Browser — **ohne** Hosts-Datei, Tunnel oder Host-Header-Tricks.  
+5. All-Inkl bleibt höchstens **Übergang** (Legacy-Engine); Soll = **GEX Shared Core**. Domainverkauf kommt später — nicht Blocker dieser Serie.
+
+### Zwei Wege (verbindlich)
+
+| Weg | Bestellwahl | Hosting | DNS | SSH vom Kunden? |
+|-----|-------------|---------|-----|-----------------|
+| **A · Unsere Adresse** | Domain leer / „bei euch“ | GEX · FQDN `{kdv_id}.ganz-soft.de` | einmalig Wildcard `*.ganz-soft.de` → GEX (DS5) | **nein** |
+| **B · Eigene Domain** | Kunde nennt FQDN (z. B. `crm.firma.de` oder `office.kunde.de`) | GEX · Instanz unter diesem FQDN | Kunde setzt **A** (+ bewusstes www) auf GEX-IP; MX/TXT Apex oft **lassen** | **nein** (nur DNS) |
+
+**Verworfen als Produkt-Default:** Kunde liefert SSH-Zugang, CRM wird auf *seinem* Server installiert. Das wäre On-Prem — eigene Serie, nicht NP*.
+
+---
+
+## Regeln (kurz)
+
+1. Nur die **eine** Mini-ID aus dem Prompt **ausführen**.  
+2. Den **ganzen** Plan lesen. Andere IDs **nicht** bauen.  
+3. Keine Secrets/KAS-Passwörter/DB-Passwörter/Keys in Git oder Chat.  
+4. **Kein Tenant im Kern:** keine Kundenfirmen/Personen in `src/`/`views/`/Defaults — nur Instanz-DB/Settings.  
+5. Live-DNS / Live-Apply / All-Inkl-Löschen nur mit **ausdrücklicher Freigabe** im Prompt.  
+6. Keine Plan-Codes (`NP3`, `DS5` …) in Endnutzer-UI.  
+7. Reihenfolge **NP0 → NP1 → …** (nicht springen).  
+8. Agent: Commit + PR, **nicht** mergen.  
+9. DS*/KB*/IM* nicht duplizieren — NP* schließt die **Lücke bis Sofort-Install live**.
+
+### Entscheidungen
+
+| # | Fest |
+|---|------|
+| E1 | Sofort-Install = öffentliche URL + Wizard; Tricks (Hosts/Tunnel) zählen **nicht** als Abnahme. |
+| E2 | Engine-Default = **GEX**; All-Inkl-Full-Tree = Legacy (`engine=kas`), kein Neukunden-Soll. |
+| E3 | Weg A: nach Bestellung/Provision **automatisch** Hülle + DB + vHost; TLS per HTTP-01 sobald Wildcard/DNS greift. |
+| E4 | Weg B: Provision plant/legt Hülle an; Install-URL erst „grün“, wenn DNS A auf GEX zeigt und LE ok (oder klarer Wartezustand + Anleitung). |
+| E5 | Kein SSH-On-Prem in NP*. |
+| E6 | Shop bezahlt → Provision **idempotent** (kein Doppel-Hülle). |
+| E7 | MariaDB-User/DB + minimale Locals gehören zur Provision (nicht erst manuell per SSH). |
+| E8 | Realistischer Smoke: entweder Weg A (`{id}.ganz-soft.de`) **oder** Weg B mit echter Kunden-FQDN nach All-Inkl-Aufräumen — ohne lokale Tricks. |
+| E9 | IQ/`office.iqstrom.com`: All-Inkl-Müll darf für Weg-B-Smoke weg (Freigabe); Apex-MX/Mail **nicht** killen; GEX-Hülle bleibt Träger. IC* Cutover-Serie ggf. auf „Neukunden-Weg B“ umbiegen — Details NP10. |
+
+### Status
+
+| ID | Status |
+|----|--------|
+| NP0 | [x] 2026-12-17 Plan + TODOS-Verweis |
+| NP1 | [ ] Ist-Lücke vs DS*/KB*/Shop (Tabelle) |
+| NP2 | [ ] Soll-Ablauf A/B + Abnahmekriterien (Docs) |
+| NP3 | [ ] Live Wildcard `*.ganz-soft.de` → GEX (Freigabe) |
+| NP4 | [ ] Auto-MariaDB + Instanz-Locals bei GEX-Provision |
+| NP5 | [ ] Live-Apply Default nach Kauf (nicht nur Dry-Run) |
+| NP6 | [ ] Shop: bezahlt → Provision idempotent + Install-URL |
+| NP7 | [ ] Weg B: DNS-Anleitung + Wartezustand + LE wenn grün |
+| NP8 | [ ] Endnutzer-Texte Shop/Mail/KDV (ohne Plan-Codes) |
+| NP9 | [ ] Smoke Weg A öffentlich `/install.php` (Freigabe) |
+| NP10 | [ ] Optional Smoke Weg B / All-Inkl-Aufräumen `office.iqstrom.com` (Freigabe) |
+| NP11 | [ ] Closeout Parent + TODOS |
+
+Token: 🟢 Docs · 🟡 Code · 🔴 Ops/Freigabe
+
+---
+
+## Ist vs Lücke (Kurz — NP1 verdichtet)
+
+| Baustein | Ist | Lücke für Sofort-Install |
+|----------|-----|---------------------------|
+| Auto-Host `{id}.ganz-soft.de` | DS0–DS8 ✅ · Probe `99999` | Wildcard **live** oft noch offen (DS5 D5-3) |
+| GEX-Hülle/nginx/certbot-Pfad | DS6/KB13 ✅ Dry-Run/Skript | **Auto-Apply** nach Bestellung; DB oft nur Hinweis |
+| Install-Wizard Interview | IM* ✅ · DS7 Texte ✅ | braucht erreichbare öffentliche URL |
+| Shop → `POST /api/kdv/provision` | API da · Shop-Todo: nach Kauf **offen** | Webhook/Idempotenz/Install-URL an Kunde |
+| Eigene Domain | Custom-FQDN in KDV planbar | DNS-Check, Warte-UI, LE-Trigger, keine SSH-Story |
+| All-Inkl KAS DNS/DB | Legacy/Ops-Skripte | nicht Neukunden-Default |
+
+---
+
+## Prompt-Aufbau (verbindlich)
+
+1. Git aktualisieren (`git fetch` / `git pull` auf `master`).  
+2. **Ganzen** Plan `docs/NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md` lesen. Danach **nur** die genannte Mini-ID.  
+3. Lieferobjekte laut Prompt; keine Secrets committen.  
+4. Plan-Statushaken `[x]` + nötige Doc-Verweise.  
+5. Commit, Push, Pull-Request. **Nicht mergen.**
+
+---
+
+## Mini-IDs — Tabelle
+
+| ID | Ziel | Token | Prompt |
+|----|------|-------|--------|
+| **NP0** | Dieser Plan existiert; `TODOS.md` (+ Kurzverweis KDV/Shop/DS) verweist darauf. Kein Live-Ops. | 🟢 | unten |
+| **NP1** | **Ist-Lücke** verdichten: Shop-Kauf → KDV → GEX-Apply → DNS/TLS → `/install.php` (Tabelle Ist/Soll/Lücke). Nur Docs. | 🟢 | unten |
+| **NP2** | **Soll-Ablauf** A/B + Abnahme: „Kunde klickt Install-URL im normalen Browser“. Checkliste ohne Tricks. | 🟢 | unten |
+| **NP3** | **Live** (Freigabe): Wildcard-A `*.ganz-soft.de` → GEX laut DS5; reserved Labels prüfen; Catch-all ohne Tenant-Leak. | 🔴 | unten |
+| **NP4** | **Code/Ops:** bei GEX-Provision automatisch MariaDB-DB/User + `database.local.php` (+ Storage-Rechte); Secrets nicht loggen. Selftest/Dry-Run. | 🟡🔴 | unten |
+| **NP5** | **Code:** nach erfolgreicher Bestellung/Gate Live-Apply Hülle+vHost (+ TLS wenn DNS ok); Dry-Run nur noch explizit. Idempotent. | 🟡🔴 | unten |
+| **NP6** | **Shop:** bezahlter Kauf → Provision einmal · Antwort/Mail mit Install-URL · Idempotenz Webhook. | 🟡 | unten |
+| **NP7** | **Weg B:** Anleitung A-Record · Status „DNS ausstehend“ · Poll/Check · LE + Install freigeben wenn A=GEX. Kein SSH. | 🟡 | unten |
+| **NP8** | Endnutzer-Texte (Shop-Bestätigung, KDV-Akte, optional Mail): kurze Sprache, Install-Link, DNS-Hilfe Weg B. | 🟡 | unten |
+| **NP9** | **Smoke Weg A** (Freigabe): neuer Testkunde / leere Domain → öffentliche `https://{id}.ganz-soft.de/install.php` öffnet Wizard. | 🔴 | unten |
+| **NP10** | **Optional Smoke Weg B** (Freigabe): All-Inkl `office.iqstrom.com` Aufräumen (Müll/Orphan) · DNS A(+www)→GEX · LE · öffentlicher Wizard — **oder** `[~]` + Begründung. Apex-Mail nicht anfassen. IC*-Hinweis. | 🔴 | unten |
+| **NP11** | Closeout: NP* Haken; TODOS Next; Kurzverweise Shop-Todo / KDV / DS5; IC* Statuszeile falls NP10 greift. Kein Live-Ops. | 🟢 | unten |
+
+---
+
+## Abnahme (für NP2/NP9/NP10)
+
+| # | Kriterium |
+|---|-----------|
+| A1 | Install-URL ist `https://…/install.php` (öffentliches DNS). |
+| A2 | Unerfahrener Nutzer braucht **kein** internes Wissen (kein Hosts, kein SSH, kein Host-Header). |
+| A3 | Nach Bestellung Weg A: Hülle+DB stehen; Wizard erreichbar (TTL/LE-Propagation kurz erlaubt). |
+| A4 | Weg B: klare DNS-Anleitung; solange DNS falsch → kein „Installation kaputt“, sondern Wartezustand. |
+| A5 | Doppelter Webhook legt keine zweite Instanz an. |
+
+---
+
+## NP10 · Hinweis All-Inkl `office.iqstrom.com` (nur mit Freigabe)
+
+> Du willst All-Inkl-Kram zu `office.iqstrom.com` löschen, damit eine **realistische Neukunden-Installation** (Weg B) möglich ist. Das ist **kein** Hosts-Trick — öffentliches DNS muss danach auf GEX zeigen.
+
+| Schritt | Inhalt | Vorsicht |
+|---------|--------|----------|
+| 1 | All-Inkl Docroot/DB/Müll zu `office` entfernen oder Orphan markieren | **Nicht** Apex `iqstrom.com` MX/TXT/SPF killen |
+| 2 | DNS A (+www) `office.iqstrom.com` → `2.29.242.28` (KAS → **DNS-Einstellungen**, nicht „Subdomains“-Liste) | Das ist Live-Cutover der Web-Hosts |
+| 3 | GEX: Hülle Install-fähig (leer / kein falsches `.installed`) · LE | IC5-Prep nutzen |
+| 4 | Browser: `https://office.iqstrom.com/install.php` | Interview wie Endnutzer |
+
+Ohne Schritt 2 bleibt die Domain tot oder auf Alt-Host — dann ist Aufräumen allein **kein** Install-Test.
+
+Beziehung IC*: Wenn NP10 so läuft, ist der sinnvolle Weg „Frisch-Install als Neukunde“, nicht All-Inkl-Dump. IC6–IC11 ggf. anpassen oder `[~]` — in NP10/NP11 dokumentieren.
+
+---
+
+## Prompts (1:1 kopieren)
+
+### NP0
+
+```
+Nur Mini-ID NP0 laut docs/NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md.
+Ganzen Plan lesen. Nur: Plan existiert, Status NP0 [x], Verweis in docs/TODOS.md (+ kurze Zeile KDV/Shop/DS falls nötig).
+Kein PHP. Kein Live-Ops. PR ohne Merge.
+```
+
+### NP1
+
+```
+Nur Mini-ID NP1 laut docs/NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md.
+Ganzen Plan lesen. Nur Ist-Lücke-Tabelle Shop→KDV→GEX→DNS/TLS→install.php verdichten.
+Kein Live-Ops. Status NP1 [x]. PR ohne Merge.
+```
+
+### NP2
+
+```
+Nur Mini-ID NP2 laut docs/NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md.
+Ganzen Plan lesen. Nur Soll-Ablauf Weg A/B + Abnahmekriterien (ohne Tricks).
+Kein Live-Ops. Status NP2 [x]. PR ohne Merge.
+```
+
+### NP3
+
+```
+Nur Mini-ID NP3 laut docs/NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md.
+Ganzen Plan lesen. Live Wildcard *.ganz-soft.de → GEX — ausdrücklich freigegeben im Prompt.
+reserved Labels / Catch-all prüfen. Keine Secrets in Git. Status NP3 [x]. PR ohne Merge.
+```
+
+### NP4
+
+```
+Nur Mini-ID NP4 laut docs/NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md.
+Ganzen Plan lesen. Auto MariaDB + database.local bei GEX-Provision. Secrets nicht committen/loggen.
+Selftest oder Dry-Run-Nachweis. Status NP4 [x]. PR ohne Merge.
+```
+
+### NP5
+
+```
+Nur Mini-ID NP5 laut docs/NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md.
+Ganzen Plan lesen. Live-Apply nach Kauf/Gate (Hülle+vHost, TLS wenn DNS ok), idempotent. Dry-Run nur explizit.
+Status NP5 [x]. PR ohne Merge.
+```
+
+### NP6
+
+```
+Nur Mini-ID NP6 laut docs/NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md.
+Ganzen Plan lesen. Shop bezahlt → einmal Provision + Install-URL; Webhook-Idempotenz.
+Status NP6 [x]. PR ohne Merge.
+```
+
+### NP7
+
+```
+Nur Mini-ID NP7 laut docs/NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md.
+Ganzen Plan lesen. Nur Weg B: DNS-Anleitung, Wartezustand, LE/Install wenn A=GEX. Kein SSH.
+Status NP7 [x]. PR ohne Merge.
+```
+
+### NP8
+
+```
+Nur Mini-ID NP8 laut docs/NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md.
+Ganzen Plan lesen. Nur Endnutzer-Texte Shop/KDV/Mail. Keine Plan-Codes in UI.
+Status NP8 [x]. PR ohne Merge.
+```
+
+### NP9
+
+```
+Nur Mini-ID NP9 laut docs/NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md.
+Ganzen Plan lesen. Smoke Weg A öffentlich /install.php — ausdrücklich freigegeben.
+Status NP9 [x]. PR ohne Merge.
+```
+
+### NP10
+
+```
+Nur Mini-ID NP10 laut docs/NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md.
+Ganzen Plan lesen. Optional Weg-B-Smoke office.iqstrom.com (All-Inkl aufräumen + DNS→GEX + LE + Wizard) — ausdrücklich freigegeben.
+Oder [~] + Begründung. Apex-Mail nicht anfassen. Status NP10. PR ohne Merge.
+```
+
+### NP11
+
+```
+Nur Mini-ID NP11 laut docs/NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md.
+Ganzen Plan lesen. Nur Closeout NP* + TODOS/Shop/KDV/DS-Verweise; IC*-Notiz falls NP10.
+Kein Live-Ops. Status NP11 [x]. PR ohne Merge.
+```
+
+---
+
+## Serie
+
+**Start:** NP0 ✅. Nächster Prompt: **NP1**.  
+Live-DNS/Apply/All-Inkl-Löschen nur mit Freigabe-Satz (NP3/NP9/NP10).  
+IQ-Cutover-Ops nicht mit NP* vermischen, außer NP10 bewusst als Weg-B-Smoke.
