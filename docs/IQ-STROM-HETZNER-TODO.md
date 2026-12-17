@@ -186,12 +186,14 @@
 
 ### C3 · IQ Strom Produktiv-Schnitt
 
-> **IM12-Notiz 2026-12-17:** Install-Migration **IM0–IM12 ✅**. Frisch-Install auf der **GEX-Hülle** `office.iqstrom.com` ist als **Testträger** für Interview/Staging möglich — **Cutover/DNS/Produktiv** bleibt eigener Auftrag hierunter (kein stiller Schritt aus IM*). Detail: [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) § IM12.
+> **Tokenarm:** [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) — **IC0 ✅** · **IC1–IC11** offen (Technik Dump→DNS→48 h · optional Frisch-Install IC3 · Betrieb Lex/Schulung/UStVA = IC10).  
+> **IM12-Notiz 2026-12-17:** Install-Migration **IM0–IM12 ✅**. Frisch-Install GEX = optionaler Testträger (**IC3**); Produktiv-Cutover = **IC4–IC9** (kein stiller Schritt aus IM*).
 
-- [ ] Parallelbetrieb beenden: Cutover-Datum, Lex nur noch Archiv/Leserecht
-- [ ] Erste echte UStVA aus DG (erst CSV oder schon ERiC — je nach C1)
-- [ ] Schulung 3 Nutzer (Akademie-Szenarien Belege / Bank / UStVA)
-- [ ] optional: Frisch-Install GEX als Testträger (vor/ohne Produktiv-Cutover; eigene Freigabe)
+- [ ] **IC\*** Cutover-Serie — Start [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) (**IC0 ✅**; weiter IC1)
+- [ ] Parallelbetrieb beenden: Cutover-Datum, Lex nur noch Archiv/Leserecht → **IC7/IC8 + IC10**
+- [ ] Erste echte UStVA aus DG (erst CSV oder schon ERiC — je nach C1) → Hinweis **IC10** / Technik C1
+- [ ] Schulung 3 Nutzer (Akademie-Szenarien Belege / Bank / UStVA) → **IC10**
+- [ ] optional: Frisch-Install GEX als Testträger (vor/ohne Produktiv-Cutover; eigene Freigabe) → **IC3**
 
 ---
 
