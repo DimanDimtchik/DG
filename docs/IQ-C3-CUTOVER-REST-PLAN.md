@@ -5,7 +5,7 @@
 > Muster: PB4 für **einen** Host — Checkliste [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md) · All-Inkl-Nachzug-Idee [`PB4C-ABSCHALTPLAN.md`](PB4C-ABSCHALTPLAN.md) · Domains [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md) · Hülle [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) SC5c · SSH [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md) (`IQ_ALLINKL_*` + Hetzner).  
 > **Nicht** diese Serie: ERiC/C1-Code · LDAP LT9b–d · License L10 · CRM-Feature-Bau · Massen-DNS anderer Hosts.
 
-Stand: **2026-12-17** — **IC0 ✅** · **IC1 ✅** · **IC2 ✅** (Cutover-Checkliste); **IC3–IC11** offen.
+Stand: **2026-12-17** — **IC0 ✅** · **IC1 ✅** · **IC2 ✅** · **IC3 ✅** (Frisch-Install Testträger); **IC4–IC11** offen.
 
 ---
 
@@ -42,7 +42,7 @@ Stand: **2026-12-17** — **IC0 ✅** · **IC1 ✅** · **IC2 ✅** (Cutover-Che
 | IC0 | [x] 2026-12-17 Plan + TODOS + Parent C3-Verweis |
 | IC1 | [x] 2026-12-17 Ist-Inventar All-Inkl vs GEX-Hülle (Tabelle unten) |
 | IC2 | [x] 2026-12-17 IQ-Cutover-Checkliste (TTL, DNS, Rollback, A–I) |
-| IC3 | [ ] optional Frisch-Install Testträger (Freigabe) |
+| IC3 | [x] 2026-12-17 Frisch-Install Testträger GEX (Freigabe; Smoke unten) |
 | IC4 | [ ] DB-Dump + `storage/` All-Inkl → GEX (Freigabe) |
 | IC5 | [ ] Locals / `home_url` / SMTP / nginx+LE vorbereiten |
 | IC6 | [ ] Pre-DNS-Smoke auf GEX |
@@ -73,7 +73,7 @@ Token: 🟢 Docs · 🔴 Ops/Mensch-Freigabe · 🟡 optional
 | **IC0** | Dieser Plan existiert; `TODOS.md` und C3 in `IQ-STROM-HETZNER-TODO.md` verweisen darauf. Kein Live-Ops. | 🟢 | unten |
 | **IC1** | **Ist-Inventar** (Tabelle): All-Inkl-Pfad/DB-Lock/TLS · GEX-Hülle/DB/Storage/nginx-Smoke · DNS A/www · was schon SC5c vs. was fehlt für Produktivdaten. Nur Docs (+ lesen ohne Secrets zu committen). | 🟢 | unten |
 | **IC2** | **IQ-Cutover-Checkliste** in diesem Plan verdichten: TTL-Senkung, DNS-Inventar (A/AAAA/CNAME/MX/TXT), Dump-Reihenfolge A–I analog PB3a §3, Rollback, Mail-Hinweis. Verweiszeile in `PB3A-CUTOVER-CHECKLISTE.md` (IQ → dieser Plan). Kein DNS drehen. | 🟢 | unten |
-| **IC3** | **Optional** Frisch-Install auf GEX-Hülle als Testträger (Interview/Staging) — nur mit Freigabe; **ohne** Produktiv-A-Dreh; All-Inkl-Produktiv unangetastet. Smoke-Notiz im Plan. Überspringbar → `[~]` + Begründung. | 🟡🔴 | unten |
+| **IC3** | **Optional** Frisch-Install auf GEX-Hülle als Testträger (Interview/Staging) — nur mit Freigabe; **ohne** Produktiv-A-Dreh; All-Inkl-Produktiv unangetastet. Smoke-Notiz im Plan. Überspringbar → `[~]` + Begründung. | 🟡🔴 | ✅ 2026-12-17 |
 | **IC4** | **Live** (Freigabe): Schreibstopp kurz · DB-Dump All-Inkl · Import GEX-DB · `storage/` Sync → NVMe-Pfad. Größen/Zeiten notieren. Kein DNS. Keine Secrets in Git. | 🔴 | unten |
 | **IC5** | Locals auf GEX (`database`/`app`/`mail` …) · `home_url` https · SMTP-Ist · nginx `server_name` + LE-Weg vorbereiten (HTTP-01 erst sinnvoll wenn A GEX oder DNS-01/kurz HTTP). Kein Produktiv-DNS außer explizit in IC7. | 🔴 | unten |
 | **IC6** | **Pre-DNS-Smoke:** `/login` 200 (Host-Header/Probe), eine Beleg-PDF oder Nummernkreis-Stichprobe, Wartung/Login wie erwartet. DNS bleibt All-Inkl. | 🔴 | unten |
@@ -97,7 +97,7 @@ Token: 🟢 Docs · 🔴 Ops/Mensch-Freigabe · 🟡 optional
 |---------|--------|---------|
 | 0 | TTL senken (≥24–48 h vor DNS) | Prep **vor IC7** (Mensch/KAS) |
 | 1 | DNS-Inventar (A/AAAA/CNAME/MX/TXT) | IC1 ✅ / hier |
-| 2 | optional Frisch-Install-Testträger | IC3 (🟡 Freigabe) |
+| 2 | optional Frisch-Install-Testträger | IC3 ✅ 2026-12-17 |
 | 3 | Dump + `storage/` + Import | IC4 (🔴 Freigabe) |
 | 4 | Locals / nginx+LE-Prep | IC5 |
 | 5 | Pre-DNS-Smoke | IC6 |
@@ -338,5 +338,25 @@ Kein Live-Ops. Status IC11 [x]. PR ohne Merge.
 
 ## Serie
 
-**Start:** IC0 ✅ · **IC1 ✅** · **IC2 ✅**. Nächster Prompt: **IC3** (optional) oder **IC4** (Freigabe).  
+**Start:** IC0 ✅ · **IC1 ✅** · **IC2 ✅** · **IC3 ✅**. Nächster Prompt: **IC4** (Dump, Freigabe).  
 Live-Dump/DNS erst ab **IC4** / **IC7** mit Freigabe-Satz.
+
+---
+
+## IC3 · Frisch-Install Smoke (2026-12-17, Freigabe)
+
+> Optionaler Testträger — **kein** Produktiv-Cutover. DNS blieb All-Inkl. All-Inkl-Produktiv unangetastet.
+
+| | |
+|--|--|
+| **Datum** | 2026-12-17 |
+| **Host** | GEX-Hülle `office.iqstrom.com` (Host-Header → `127.0.0.1`, DNS weiter `85.13.136.84`) |
+| **Freigabe** | Prompt „1“ / Frisch-Install freigegeben |
+| **Vorarbeit** | `public/install.php`-Stub · Config-Dir für www-data beschreibbar (`2770` deploy:www-data) · DB `dg_office_iqstrom_com` geleert (Schema-Hülle) · Probe-Lizenz `plan=probe` am License-Server + Instanz-`config/license.php` (Key nicht in Git) |
+| **Wizard** | `/install.php` Schritte 1–6: bestehende DB · Domain `office.iqstrom.com` · Testfirma · Import übersprungen · Admin-Einladung |
+| **Lock** | `storage/.installed` gesetzt · `/install.php` danach **403** |
+| **Locals** | nur unter `instances/office.iqstrom.com/config/` (`database.local.php`, `app.local.php`, `users.php`, `license.php`) · **0** IQ-Locals in `shared/config/` |
+| **Login** | Host-Header `/login` → **HTTP 200** (Anmeldeformular) |
+| **DNS** | A `office.iqstrom.com` = `85.13.136.84` (unverändert) |
+| **All-Inkl** | `w01f1176` Docroot/Config unverändert (`ALLINKL_OK`) |
+| **Hinweis** | `home_url` vorerst `http://…` (kein LE auf GEX bis IC5/IC7). Testträger-DB wird bei **IC4**-Dump überschrieben — kein Produktiversatz. |
