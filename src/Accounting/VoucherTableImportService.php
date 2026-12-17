@@ -1552,6 +1552,9 @@ final class VoucherTableImportService
         }
 
         VoucherTableImportStagingStore::clear($key);
+        if (class_exists('InstallVoucherTableImporter')) {
+            InstallVoucherTableImporter::clearPending();
+        }
 
         return [
             'imported' => $imported,

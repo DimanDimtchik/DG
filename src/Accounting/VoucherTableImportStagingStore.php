@@ -118,6 +118,24 @@ final class VoucherTableImportStagingStore
     }
 
     /**
+     * Bindet einen bestehenden Staging-Token an die Session (z. B. nach Install → Login).
+     * Datei muss unter storage/belege-import/staging/ liegen.
+     */
+    public static function adoptToken(string $sessionKey, string $token): bool
+    {
+        if (!self::isValidToken($token)) {
+            return false;
+        }
+        $path = self::directoryPath() . DIRECTORY_SEPARATOR . $token;
+        if (!is_file($path)) {
+            return false;
+        }
+        self::setPointer($sessionKey, $token);
+
+        return true;
+    }
+
+    /**
      * Ordner für Dateianhänge der aktuellen Staging-Session (Token muss existieren).
      */
     public static function attachmentsDirectoryForSession(string $sessionKey): ?string

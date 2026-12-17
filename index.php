@@ -1274,6 +1274,9 @@ switch ($path) {
         $belegeFormFocus = '';
         $flash = Flash::pull();
         $canEdit = RoleResolver::canEdit($user);
+        if (class_exists('ImportFreigabeHub')) {
+            ImportFreigabeHub::ensureVisible();
+        }
         $sidebarItems = MenuRegistry::sidebarItems($user);
 
         $page = isset($_GET['page']) ? preg_replace('/[^a-z0-9_-]/', '', (string) $_GET['page']) : 'dashboard';
@@ -6870,6 +6873,9 @@ switch ($path) {
                 exit;
             }
             VoucherTableImportStagingStore::clear(VoucherTableImportService::sessionKey());
+            if (class_exists('InstallVoucherTableImporter')) {
+                InstallVoucherTableImporter::clearPending();
+            }
             VoucherOposCsvImportService::clearPending(true);
             Flash::set('success', 'Tabellen-Prüfung verworfen.');
             header('Location: ' . $tableDiscardRedirect, true, 302);
@@ -8477,6 +8483,7 @@ switch ($path) {
         $contentTemplate = 'dashboard';
         $title = 'Dashboard';
         $currentPage = 'dashboard';
+        $importFreigabeItems = [];
         $dbConfig = DatabaseSettings::forForm();
         $dbConnected = false;
         if (Database::isConfigured()) {
@@ -8598,6 +8605,12 @@ switch ($path) {
             }
             header('Location: ' . SettingsRegistry::tabUrl('abteilungen'), true, 302);
             exit;
+        } elseif ($page === 'import-freigabe' && MenuRegistry::canAccess($user, 'import-freigabe')) {
+            ImportFreigabeHub::ensureVisible();
+            $importFreigabeItems = ImportFreigabeHub::items();
+            $contentTemplate = 'modules/import-freigabe';
+            $title = 'Import-Freigabe';
+            $currentPage = ImportFreigabeHub::PAGE_SLUG;
         } elseif ($page === 'artikel-leistungen' && MenuRegistry::canAccess($user, 'artikel-leistungen')) {
             if (MenuRegistry::isGutscheinEnabled()) {
                 GiftVoucherRepository::ensureReady();
@@ -9993,6 +10006,9 @@ switch ($path) {
             $voucherTableImportNeedsTreatAll = (string) ($_GET['table_treat'] ?? '') === '1'
                 || (string) ($_GET['opos_treat'] ?? '') === '1';
             if ($belegeFocus !== VoucherBelegeBoard::FOCUS_DIENSTLEISTUNGEN) {
+                if (class_exists('ImportFreigabeHub')) {
+                    ImportFreigabeHub::ensureVisible();
+                }
                 $voucherTableImportStaging = VoucherTableImportStagingStore::load(
                     VoucherTableImportService::sessionKey()
                 );
@@ -14586,6 +14602,7 @@ switch ($path) {
             'voucherImportReview',
             'voucherTableImportStaging',
             'voucherTableImportNeedsTreatAll',
+            'importFreigabeItems',
             'voucherYears',
             'voucherFileCounts',
             'voucherId',

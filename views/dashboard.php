@@ -4,12 +4,39 @@
 /** @var list<array{id: string, name: string, member_role: string}> $departments */
 
 $dashboardTiles = MenuRegistry::dashboardTiles($user);
+$importFreigabeItems = [];
+if (class_exists('ImportFreigabeHub') && ImportFreigabeHub::canAccess($user)) {
+    $importFreigabeItems = ImportFreigabeHub::items();
+}
 ?>
 <div class="dg-wrap">
   <header class="dg-page-header">
     <h1 class="dg-page-title">Willkommen, <?= View::escape($user->displayName) ?></h1>
     <p class="dg-lead">Wählen Sie im Menü links ein Modul oder starten Sie direkt über eine Kachel.</p>
   </header>
+
+  <?php if ($importFreigabeItems !== []) : ?>
+    <section class="dg-panel dg-panel--notice dg-mb-5">
+      <h2 class="dg-subsection-title">Import noch freigeben</h2>
+      <p>
+        Es liegen noch Vorschläge aus Installation oder Massenimport bereit.
+        Gespeichert oder übernommen wird erst nach Ihrer Prüfung.
+      </p>
+      <ul class="dg-list dg-mt-3">
+        <?php foreach ($importFreigabeItems as $hubItem) : ?>
+          <li>
+            <?= View::escape((string) ($hubItem['title'] ?? '')) ?>
+            — <?= View::escape((string) ($hubItem['detail'] ?? '')) ?>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+      <div class="dg-btn-row dg-mt-4">
+        <a class="dg-button dg-button--primary" href="<?= View::escape(ImportFreigabeHub::pageHref()) ?>">
+          Zur Import-Freigabe
+        </a>
+      </div>
+    </section>
+  <?php endif; ?>
 
   <?php if ($dashboardTiles !== []) : ?>
     <div class="dg-grid">
