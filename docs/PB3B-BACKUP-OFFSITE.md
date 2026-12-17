@@ -4,7 +4,7 @@
 > **Nur Skizze** (PB3b). Cutover-Daten = **PB4**.  
 > **Umsetzung C2 (tokenarm):** [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) (**CB0–CB8**).  
 > **Verbindliches Konzept:** C2 **CB2**. **Box-Ops-Spec:** C2 **CB3** (**behalten**, Kauf später).  
-> **Live jetzt:** C2 **CB7** → Zwischen-Off-site **All-Inkl** (~250 GB) + Freigabe — **keine** Storage-Box-Bestellung in CB7.
+> **Live-Ist:** C2 **CB7 ✅** 2026-12-17 — Zwischen-Off-site **All-Inkl** (~250 GB) · restic + Timer · **keine** Storage-Box-Bestellung (CB3 Spec bleibt).
 
 ---
 
@@ -16,7 +16,7 @@
 | **Off-site jetzt** | **All-Inkl** (`w0217246`, ~250 GB) als restic-/SFTP-Ziel — bis Kundenstamm wächst |
 | **Off-site später** | **Hetzner Storage Box** (CB3 Spec **nicht löschen**); SX65/Robot nur Zusatz |
 | **Werkzeug** | **restic** (verschlüsselt, inkrementell) von GEX → aktuelles Off-site-Ziel |
-| **Hetzner-Provider-Backup** | Status bei CB7 klären — **kein Ersatz** für App-/restic-Schicht |
+| **Hetzner-Provider-Backup** | **nicht eingerichtet** (CB7 2026-12-17) — **kein Ersatz** für App-/restic-Schicht |
 | **Inhalt** | Pro Instanz: DB-Dump + `crm-storage/<host>/` + `config/*.local.php` — **kein** CRM-Code-Baum (kommt aus Deploy/Git) |
 | **Nicht** | Ollama-/Comfy-Modelle als Pflicht-Backup (groß, neu ladbar); Secrets nur verschlüsselt in restic, nie in Git; Box jetzt bestellen |
 
@@ -76,15 +76,15 @@ All-Inkl-`restic init` / Timer = **CB7 + Freigabe**. Box-Kauf = eigener Ops-Schr
 
 ## Vor Betrieb (Live-Haken)
 
-> Box-Checkliste: C2 **CB3** (später). Zwischenziel-Live: C2 **CB7 + Freigabe**.
+> Box-Checkliste: C2 **CB3** (später). Zwischenziel-Live: C2 **CB7 ✅** 2026-12-17.
 
-- [ ] All-Inkl: freien Speicher gemessen · Backup-/restic-Ordner getrennt von App-Resten
-- [ ] `restic` auf GEX · Repo init → All-Inkl · Passphrase offline notiert
-- [ ] Erster Lauf: Probe-Instanz · Restore-Stichprobe Datei + Dump-Header
-- [ ] Cron/systemd-Timer täglich nach Berlin-Zeit
-- [ ] Monitoring: Job-Exit + freie All-Inkl-Quota
-- [ ] Hetzner-Provider-Backup-Status notiert (unklar → geklärt)
-- [ ] Storage Box: Spec CB3 bleibt; Kauf erst bei Wachstum
+- [x] All-Inkl: freien Speicher gemessen (~29 GB belegt / ~250 GB Quota) · Backup-/restic-Ordner getrennt von App-Resten
+- [x] `restic` auf GEX · Repo init → All-Inkl · Passphrase auf Server + **offline beim Betreiber sichern**
+- [x] Erster Lauf: Probe `ganz-om.de` · Restore-Stichprobe Datei + Dump-Header
+- [x] systemd-Timer täglich 02:30 Europe/Berlin · Oneshot Exit 0
+- [x] Monitoring: Job-Exit (Log) + freie All-Inkl-Quota notiert (~220 GB)
+- [x] Hetzner-Provider-Backup: **nicht eingerichtet** (kein Mount/Snapshot-Dienst)
+- [x] Storage Box: Spec CB3 bleibt; Kauf erst bei Wachstum
 
 ---
 
