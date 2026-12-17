@@ -186,13 +186,14 @@
 
 ### C3 · IQ Strom Produktiv-Schnitt
 
-> **Tokenarm:** [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) — **IC0–IC3 ✅** · **IC4–IC11** offen (Technik Dump→DNS→48 h · Betrieb Lex/Schulung/UStVA = IC10).
-> **IM12-Notiz 2026-12-17:** Install-Migration **IM0–IM12 ✅**. Frisch-Install GEX = optionaler Testträger (**IC3 ✅**); Produktiv-Cutover = **IC4–IC9** (kein stiller Schritt aus IM*).
-> **IC1-Notiz 2026-12-17:** DNS noch All-Inkl · GEX = leere SC5c-Hülle · All-Inkl HTTP/TLS-Drift (404 / `*.kasserver.com`) vor Cutover klären.
-> **IC2-Notiz 2026-12-17:** Cutover-Checkliste verdichtet (TTL · DNS-Inventar · A–I · Rollback · Mail); Verweis in [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md).
-> **IC3-Notiz 2026-12-17:** Frisch-Install Testträger auf GEX ✅ (Wizard + Lock + `/login` 200 · DNS All-Inkl · All-Inkl unangetastet). Kein Ersatz für IC4–IC7.
+> **Tokenarm:** [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) — **IC0–IC4 ✅ korrigiert** · **IC5–IC11** offen (Frisch+Import→Locals→DNS→48 h · Betrieb = IC10).
+> **IM12-Notiz 2026-12-17:** Install-Migration **IM0–IM12 ✅**. Nutzdaten-Weg IQ = Frisch-Install + IM-Import auf GEX — **kein** All-Inkl-Dump.
+> **IC1-Notiz 2026-12-17:** DNS noch All-Inkl · GEX = SC5c-Hülle · All-Inkl HTTP/TLS-Drift = Orphan-Thema.
+> **IC2-Notiz 2026-12-17:** Cutover-Checkliste verdichtet; nach IC4-Korrektur A–I **ohne** All-Inkl-Dump.
+> **IC3-Notiz 2026-12-17:** Frisch-Install Testträger ✅; durch Irrläufer-Dump überschrieben, per IC4-Korrektur wieder leer/Install-fähig.
+> **IC4-Notiz 2026-12-17:** **korrigiert** — All-Inkl = Spielmüll; Dump verworfen; GEX DB/Storage gewischt; Datenweg = Neu-Install + Import (Freigabe).
 
-- [ ] **IC\*** Cutover-Serie — Start [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) (**IC0–IC3 ✅**; weiter **IC4** Freigabe Dump)
+- [ ] **IC\*** Cutover-Serie — Start [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) (**IC0–IC4 ✅ korrigiert**; weiter **Neu-Install+Import** Freigabe → IC5)
 - [ ] Parallelbetrieb beenden: Cutover-Datum, Lex nur noch Archiv/Leserecht → **IC7/IC8 + IC10**
 - [ ] Erste echte UStVA aus DG (erst CSV oder schon ERiC — je nach C1) → Hinweis **IC10** / Technik C1
 - [ ] Schulung 3 Nutzer (Akademie-Szenarien Belege / Bank / UStVA) → **IC10**
