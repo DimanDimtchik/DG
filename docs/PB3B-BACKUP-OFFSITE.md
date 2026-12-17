@@ -1,10 +1,10 @@
 # PB3b — Backup / Off-site Ziel GEX45 (Skizze)
 
-> Stand: **2026-12-17** (Zwischenziel All-Inkl) · Mini-ID **PB3b** · Plan: [`PHASE-B-REST-PLAN.md`](PHASE-B-REST-PLAN.md) · Platten: [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md)  
+> Stand: **2026-12-17** (Zwischenziel All-Inkl · **C2 CB0–CB8 ✅**) · Mini-ID **PB3b** · Plan: [`PHASE-B-REST-PLAN.md`](PHASE-B-REST-PLAN.md) · Platten: [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md)  
 > **Nur Skizze** (PB3b). Cutover-Daten = **PB4**.  
-> **Umsetzung C2 (tokenarm):** [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) (**CB0–CB8**).  
-> **Verbindliches Konzept:** C2 **CB2**. **Box-Ops-Spec:** C2 **CB3** (**behalten**, Kauf später).  
-> **Live-Ist:** C2 **CB7 ✅** 2026-12-17 — Zwischen-Off-site **All-Inkl** (~250 GB) · restic + Timer · **keine** Storage-Box-Bestellung (CB3 Spec bleibt).
+> **Umsetzung C2 (tokenarm):** [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) (**CB0–CB8 ✅** Closeout).  
+> **Verbindliches Konzept:** C2 **CB2**. **Box-Ops-Spec:** C2 **CB3** (**behalten**, Kauf später bei Wachstum).  
+> **Live-Ist:** Zwischen-Off-site **All-Inkl** (~250 GB) · restic + Timer (**CB7**) · **keine** Storage-Box-Bestellung · Closeout **CB8 ✅**.
 
 ---
 
@@ -70,13 +70,13 @@ Bei **NVMe B > 85 %**: ältere Belegjahre zuerst off-site archivieren (Disk-Layo
 | Robot / Provider-Backup | Zusatz; Status bei CB7 klären; ersetzt restic **nicht** |
 | SX65 | bewusst **später** / Wachstum |
 
-All-Inkl-`restic init` / Timer = **CB7 + Freigabe**. Box-Kauf = eigener Ops-Schritt später.
+All-Inkl-`restic init` / Timer = **CB7 ✅**. Box-Kauf / Migration All-Inkl→Box = eigener Ops-Schritt später (**CB3 Spec behalten**).
 
 ---
 
 ## Vor Betrieb (Live-Haken)
 
-> Box-Checkliste: C2 **CB3** (später). Zwischenziel-Live: C2 **CB7 ✅** 2026-12-17.
+> Box-Checkliste: C2 **CB3** (später, Spec behalten). Zwischenziel-Live: C2 **CB7 ✅** · Serie **CB0–CB8 ✅** 2026-12-17.
 
 - [x] All-Inkl: freien Speicher gemessen (~29 GB belegt / ~250 GB Quota) · Backup-/restic-Ordner getrennt von App-Resten
 - [x] `restic` auf GEX · Repo init → All-Inkl · Passphrase auf Server + **offline beim Betreiber sichern**
@@ -102,4 +102,5 @@ All-Inkl-`restic init` / Timer = **CB7 + Freigabe**. Box-Kauf = eigener Ops-Schr
 | [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) **CB4** | Restore-Protokoll GEX (UI/Staging · restic-Stichprobe · Zertifikate) |
 | [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) **CB5** | Retention-/Löschkonzepte-Matrix (Ist + Lücken; restic 14/8/6) |
 | [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) **CB7** | Live Zwischenziel All-Inkl + Hetzner-Backup-Klärung |
+| [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) **CB8** | Closeout: Ist = All-Inkl · Soll-Wachstum = Storage Box (CB3) |
 | [`CLOUD-NEXTCLOUD-GEX-CUTOVER.md`](CLOUD-NEXTCLOUD-GEX-CUTOVER.md) | NC live GEX; All-Inkl-Quelle/Kapazität |
