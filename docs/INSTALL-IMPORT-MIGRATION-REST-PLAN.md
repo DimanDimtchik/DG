@@ -53,7 +53,7 @@ Stand: **2026-12-17**
 | IM8 | [x] 2026-12-17 Website-Import Spec (nur Docs) |
 | IM9 | [x] 2026-12-17 Website-Import Staging (Upload/URL → Staging) |
 | IM10 | [x] 2026-12-17 Website-Import Freigabe-UI |
-| IM11 | [ ] Fixtures + Offline-Selftests Welle |
+| IM11 | [x] 2026-12-17 Fixtures + Offline-Selftests Welle |
 | IM12 | [ ] Closeout Docs + TODOS · optional IQ-Frisch-Notiz |
 
 ---
@@ -336,6 +336,7 @@ Kontakt auf der Wartungsseite weiter aus CRM (Wartungs-E-Mail → Firmen-E-Mail)
 - Mini-Fixture: kleines ZIP mit `index.html` + Unterseite + einem Bild unter `docs/testdata/import-fixtures/` (kein Produktivinhalt).
 - Offline-Selftest: ZIP → Staging-Manifest mit ≥1 Seiten-Vorschlag; kein `published`; Wartungsflag unangetastet.
 - URL-Pfad: Selftest mit lokaler Fixture-HTML oder gemocktem Fetch — kein Live-Crawl in CI gegen Fremdseiten.
+- **IM11 ✅:** Suite `php bin/install-im11-suite-selftest.php` (Fixtures-Check + IM5/IM6/IM7/IM9); Übersicht in `docs/testdata/import-fixtures/README.md`.
 
 ### Kurzreferenz
 
@@ -363,6 +364,6 @@ Kontakt auf der Wartungsseite weiter aus CRM (Wartungs-E-Mail → Firmen-E-Mail)
 ## Nächster Chat (Start)
 
 ```
-Nur Mini-ID IM11 laut docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md.
-Ganzen Plan lesen. Offline-Suite + Fixtures-README für gebaute IM5–IM9. Commit + PR, nicht mergen.
+Nur Mini-ID IM12 laut docs/INSTALL-IMPORT-MIGRATION-REST-PLAN.md.
+Ganzen Plan lesen. Closeout Statushaken; TODOS; IMPORT-FORMATE; Kurznotiz IQ-Frisch-Install GEX. Commit + PR, nicht mergen.
 ```
