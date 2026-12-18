@@ -415,12 +415,16 @@ final class KdvProvisionGateService
                 'allow_custom_fqdn' => !$autoSubdomain,
                 'apply' => $gexApply,
                 'tls' => $gexTls,
+                'contact_email' => (string) ($customer['contact_email'] ?? ''),
+                'contact_name' => (string) ($customer['contact_name'] ?? ''),
+                'company_name' => (string) ($customer['company_name'] ?? ''),
             ]);
             if (empty($gexPlan['ok'])) {
                 throw new RuntimeException((string) ($gexPlan['error'] ?? 'GEX-Plan fehlgeschlagen.'));
             }
 
             $installUrl = (string) ($gexPlan['install_url'] ?? ('https://' . $domain . '/install.php'));
+            $activateUrl = trim((string) ($gexPlan['activate_url'] ?? ''));
             $steps = [];
             if ($autoSubdomain) {
                 $steps[] = [
@@ -493,6 +497,7 @@ final class KdvProvisionGateService
                 'domain' => $domain,
                 'login_url' => $loginUrl,
                 'install_url' => $installUrl,
+                'activate_url' => $activateUrl,
                 'steps' => $steps,
                 'message' => $message,
             ] + $dnsFields;

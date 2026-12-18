@@ -138,12 +138,14 @@ final class KdvNeukundeMail
             ? (string) $provResult['dns_wait_message']
             : null;
 
+        $activateUrl = trim((string) ($provResult['activate_url'] ?? ''));
         $subject = KdvNeukundeCopy::mailSubject((string) ($customer['company_name'] ?? ''));
         $html = KdvNeukundeCopy::mailHtml([
             'company' => (string) ($customer['company_name'] ?? ''),
             'name' => (string) ($customer['contact_name'] ?? ''),
             'domain' => $domain,
             'install_url' => $installUrl,
+            'activate_url' => $activateUrl,
             'login_url' => (string) ($provResult['login_url'] ?? ''),
             'install_ready' => $installReady,
             'dns_instructions' => $instructions,

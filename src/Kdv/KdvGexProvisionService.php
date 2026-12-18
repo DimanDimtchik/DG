@@ -478,12 +478,130 @@ final class KdvGexProvisionService
             ];
         }
 
+        $invite = self::maybeBootstrapOwnerInvite($plan, $opts);
+        if ($invite !== null) {
+            $steps[] = [
+                'step' => 'Inhaber-Einladung',
+                'ok' => !empty($invite['ok']),
+                'detail' => (string) ($invite['detail'] ?? ($invite['error'] ?? '')),
+            ];
+            if (!empty($invite['ok'])) {
+                $plan['activate_url'] = (string) ($invite['activate_url'] ?? '');
+                $plan['owner_email'] = (string) ($invite['email'] ?? '');
+            } elseif (!empty($opts['require_owner_invite'])) {
+                return array_merge($plan, [
+                    'ok' => false,
+                    'applied' => true,
+                    'steps' => $steps,
+                    'error' => (string) ($invite['error'] ?? 'Inhaber-Einladung fehlgeschlagen'),
+                    'activate_url' => '',
+                ]);
+            }
+        }
+
         return array_merge($plan, [
             'ok' => true,
             'applied' => true,
             'steps' => $steps,
             'error' => null,
+            'activate_url' => (string) ($plan['activate_url'] ?? ''),
         ]);
+    }
+
+    /**
+     * Prefill + Owner-Bootstrap auf der Ziel-Instanz (Subprozess — isoliert von Betreiber-DG_*).
+     *
+     * @param array<string, mixed> $plan
+     * @param array<string, mixed> $opts
+     * @return array<string, mixed>|null
+     */
+    private static function maybeBootstrapOwnerInvite(array $plan, array $opts): ?array
+    {
+        $email = trim((string) ($opts['contact_email'] ?? ''));
+        if ($email === '') {
+            return null;
+        }
+
+        $instanceRoot = self::normalizePath((string) ($plan['instance_root'] ?? ''));
+        $storagePath = self::normalizePath((string) ($plan['storage_path'] ?? ''));
+        if ($storagePath === '' && $instanceRoot !== '') {
+            $storagePath = $instanceRoot . '/storage';
+        }
+        $fqdn = (string) ($plan['fqdn'] ?? '');
+        $sharedRoot = self::normalizePath((string) ($opts['shared_root'] ?? self::DEFAULT_SHARED_ROOT));
+        $cli = $sharedRoot . '/bin/install-owner-invite.php';
+        if (!is_readable($cli)) {
+            return [
+                'ok' => false,
+                'error' => 'CLI install-owner-invite.php fehlt.',
+                'detail' => $cli,
+            ];
+        }
+
+        try {
+            if (!is_dir($storagePath) && !mkdir($storagePath, 0775, true) && !is_dir($storagePath)) {
+                throw new RuntimeException('Storage nicht anlegbar: ' . $storagePath);
+            }
+            $prefill = [
+                'company_name' => trim((string) ($opts['company_name'] ?? '')),
+                'contact_email' => $email,
+                'contact_name' => trim((string) ($opts['contact_name'] ?? '')),
+                'domain' => $fqdn,
+            ];
+            $json = json_encode($prefill, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+            if ($json === false || file_put_contents($storagePath . '/install-prefill.json', $json . "\n") === false) {
+                throw new RuntimeException('install-prefill.json schreiben fehlgeschlagen.');
+            }
+        } catch (Throwable $e) {
+            return [
+                'ok' => false,
+                'error' => 'Prefill: ' . $e->getMessage(),
+                'detail' => $e->getMessage(),
+            ];
+        }
+
+        $args = [
+            PHP_BINARY !== '' ? PHP_BINARY : 'php',
+            $cli,
+            '--email=' . $email,
+            '--instance-root=' . $instanceRoot,
+            '--shared-root=' . $sharedRoot,
+            '--storage=' . $storagePath,
+            '--json',
+        ];
+        $company = trim((string) ($opts['company_name'] ?? ''));
+        $name = trim((string) ($opts['contact_name'] ?? ''));
+        if ($company !== '') {
+            $args[] = '--company=' . $company;
+        }
+        if ($name !== '') {
+            $args[] = '--name=' . $name;
+        }
+        if ($fqdn !== '') {
+            $args[] = '--domain=' . $fqdn;
+        }
+        if (!empty($opts['force_owner_invite'])) {
+            $args[] = '--force';
+        }
+
+        $cmd = '';
+        foreach ($args as $arg) {
+            $cmd .= ($cmd === '' ? '' : ' ') . escapeshellarg($arg);
+        }
+        $out = [];
+        $code = 1;
+        exec($cmd . ' 2>&1', $out, $code);
+        $raw = trim(implode("\n", $out));
+        $decoded = json_decode($raw, true);
+        if (!is_array($decoded)) {
+            return [
+                'ok' => false,
+                'error' => 'Owner-Bootstrap CLI fehlgeschlagen (Exit ' . $code . ').',
+                'detail' => $raw !== '' ? $raw : 'keine Ausgabe',
+            ];
+        }
+
+        return $decoded;
     }
 
     /**

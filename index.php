@@ -760,7 +760,12 @@ switch ($path) {
 
         if (AuthService::check()) {
             $u = AuthService::user();
-            header('Location: ' . ($u ? RoleResolver::homePath($u) : '/app'), true, 302);
+            $continue = InstallAuthGate::sanitizeContinue((string) ($_GET['continue'] ?? ''));
+            header(
+                'Location: ' . ($u ? InstallAuthGate::postAuthRedirect($u, $continue) : '/app'),
+                true,
+                302
+            );
             exit;
         }
 
@@ -782,7 +787,13 @@ switch ($path) {
                 $result = AuthService::attempt($username, $password);
                 if ($result === true) {
                     $loggedIn = UserRepository::findByEmailOrUsername($username);
-                    header('Location: ' . ($loggedIn ? RoleResolver::homePath($loggedIn) : '/app'), true, 302);
+                    $continue = InstallAuthGate::sanitizeContinue(
+                        (string) ($_POST['continue'] ?? $_GET['continue'] ?? '')
+                    );
+                    $target = $loggedIn
+                        ? InstallAuthGate::postAuthRedirect($loggedIn, $continue)
+                        : '/app';
+                    header('Location: ' . $target, true, 302);
                     exit;
                 } elseif (is_string($result)) {
                     $error = $result;
@@ -870,7 +881,11 @@ switch ($path) {
     case '/konto-aktivieren':
         if (AuthService::check()) {
             $u = AuthService::user();
-            header('Location: ' . ($u ? RoleResolver::homePath($u) : '/app'), true, 302);
+            header(
+                'Location: ' . ($u ? InstallAuthGate::postAuthRedirect($u, InstallAuthGate::CONTINUE_PATH) : '/app'),
+                true,
+                302
+            );
             exit;
         }
 
@@ -886,9 +901,19 @@ switch ($path) {
                 $password = (string) ($_POST['password'] ?? '');
                 $confirm = (string) ($_POST['password_confirm'] ?? '');
                 try {
+                    $activateUser = PasswordResetService::validateToken($token);
                     PasswordResetService::resetPassword($token, $password, $confirm);
+                    if ($activateUser !== null && AuthService::loginUser($activateUser)) {
+                        Flash::set('success', 'Ihr Konto ist aktiv. Wir leiten Sie zur Einrichtung weiter.');
+                        header(
+                            'Location: ' . InstallAuthGate::postAuthRedirect($activateUser, InstallAuthGate::CONTINUE_PATH),
+                            true,
+                            302
+                        );
+                        exit;
+                    }
                     Flash::set('success', 'Ihr Konto ist jetzt aktiv. Sie können sich anmelden.');
-                    header('Location: /login', true, 302);
+                    header('Location: ' . InstallAuthGate::loginUrlWithContinue(), true, 302);
                     exit;
                 } catch (Throwable $e) {
                     $error = $e->getMessage();

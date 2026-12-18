@@ -94,13 +94,25 @@ $htmlReady = KdvNeukundeCopy::mailHtml([
     'name' => 'Max',
     'domain' => '42.ganz-soft.de',
     'install_url' => 'https://42.ganz-soft.de/install.php',
+    'activate_url' => 'https://42.ganz-soft.de/konto-aktivieren?token=demo',
     'login_url' => 'https://42.ganz-soft.de/login',
     'install_ready' => true,
 ]);
-np8_ok(str_contains($htmlReady, 'https://42.ganz-soft.de/install.php'), 'Mail ready enthält Install-URL');
-np8_ok(str_contains($htmlReady, KdvNeukundeCopy::labelInstallCta()), 'Mail ready enthält CTA');
-np8_ok(str_contains($htmlReady, 'install.php'), 'Mail ready: install.php');
+np8_ok(str_contains($htmlReady, 'konto-aktivieren?token=demo'), 'Mail ready enthält Aktivierungs-URL');
+np8_ok(str_contains($htmlReady, KdvNeukundeCopy::labelActivateCta()), 'Mail ready enthält Passwort-CTA');
+np8_ok(str_contains($htmlReady, 'ohne Anmeldung gesperrt'), 'Mail ready: Install ohne Login gesperrt');
 np8_ok(!KdvNeukundeCopy::containsPlanCode(strip_tags($htmlReady)), 'Mail ready ohne Plan-Code');
+
+$htmlReadyLegacy = KdvNeukundeCopy::mailHtml([
+    'company' => 'Demo GmbH',
+    'name' => 'Max',
+    'domain' => '42.ganz-soft.de',
+    'install_url' => 'https://42.ganz-soft.de/install.php',
+    'login_url' => 'https://42.ganz-soft.de/login',
+    'install_ready' => true,
+]);
+np8_ok(str_contains($htmlReadyLegacy, 'https://42.ganz-soft.de/install.php'), 'Mail legacy: Install-URL');
+np8_ok(str_contains($htmlReadyLegacy, KdvNeukundeCopy::labelInstallCta()), 'Mail legacy: Install-CTA');
 np8_ok(
     KdvNeukundeCopy::mailSubject('Demo GmbH') === 'Ihr CRM für Demo GmbH — nächste Schritte',
     'Mail-Betreff'

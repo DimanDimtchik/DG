@@ -162,5 +162,11 @@ final class InstallImportRunner
             'company' => $company['name'] ?? '',
             'import_completed_at' => date('Y-m-d H:i:s'),
         ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+        if (class_exists('InstallWizardState')) {
+            try {
+                InstallWizardState::clear();
+            } catch (Throwable) {
+            }
+        }
     }
 }
