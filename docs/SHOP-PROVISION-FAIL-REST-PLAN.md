@@ -5,7 +5,7 @@
 > Vorhanden (nicht neu erfinden): Shop-Provision + Idempotenz **NP6 ✅** · Endnutzer-Texte/Mail **NP8 ✅** · Sofort-Provision [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) **NP0–NP11 ✅** · KDV API [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md).  
 > **Nicht** diese Serie: Stripe **live** Keys/Webhook-Ops · Abo-Kundenportal · Willkommenstext · Bestellübersicht UI · ERiC · Baulohn · IQ-Install · Cloud-ESP (Brevo/…).
 
-Stand: **2026-12-18** — **SP0–SP4 ✅** · **SP5–SP6** offen.
+Stand: **2026-12-18** — **SP0–SP5 ✅** · **SP6** offen.
 
 ---
 
@@ -58,7 +58,7 @@ Dann darf das **nicht still** untergehen: Admin wird benachrichtigt, der Fall bl
 | SP2 | [x] 2026-12-18 Persist Fail + Queue-Schreiben |
 | SP3 | [x] 2026-12-18 Admin-Alert |
 | SP4 | [x] 2026-12-18 Retry-Worker + Limits |
-| SP5 | [ ] Offline-Selftest |
+| SP5 | [x] 2026-12-18 Offline-Selftest (`bin/shop-sp5-provision-fail-selftest.php`) |
 | SP6 | [ ] Closeout |
 
 Token: 🟢 Docs · 🟡 Code · 🔴 Ops optional
@@ -227,5 +227,5 @@ Kein Live-Stripe. Status SP6 [x]. PR ohne Merge.
 
 ## Serie
 
-**Start:** SP0–SP4 ✅. Nächster Prompt: **SP5** Offline-Selftest.  
+**Start:** SP0–SP5 ✅. Nächster Prompt: **SP6** Closeout.  
 Nach SP6: Phase-3-Checkbox in SHOP-TODO erledigt; Phase 4/5 bleiben eigene Aufträge.
