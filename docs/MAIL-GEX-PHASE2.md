@@ -4,7 +4,8 @@
 > **Plan + Mini-IDs.** Secrets nie committen.  
 > **Korrektur 2026-12-06:** Cloud-ESP (Brevo, Postmark u. Ä.) und fremde SMTP-Relay-SaaS sind **verworfen** — global dieselbe Fremdsoftware-Regel wie KI/Ops.  
 > **MG2 ✅ 2026-12-18:** SPF/DKIM/DMARC-Soll + Testcheckliste für Mailcow/self-host (kein Live-DNS).  
-> **MG3 ✅ 2026-12-18:** Spec + **P1–P10** (`mail.ganz-soft.de` Host-nginx/LE, UFW, A/PTR, Admin-UI + Domain, Smoke 587/993) — **kein** MX · **MG4** nach Freigabe.
+> **MG3 ✅ 2026-12-18:** Spec + **P1–P10** (`mail.ganz-soft.de` Host-nginx/LE, UFW, A/PTR, Admin-UI + Domain, Smoke 587/993) — **kein** MX.  
+> **MG4 ✅ 2026-12-18:** CRM-Probe Dev `ganz-om.de` → SMTP/IMAP `mail.ganz-soft.de` · Testmail · Rollback All-Inkl — **kein** MX · **kein** Live-SPF/DKIM.
 
 ---
 
@@ -61,11 +62,11 @@ Token: 🟢 Doc · 🟡 Config/Skript · 🔴 Ops/DNS
 | **MG1** | Stack-Entscheidung: **Mailcow self-host** (ESP verworfen) | 🟢 | [x] 2026-12-06 · Abschnitt unten |
 | **MG2** | SPF/DKIM/DMARC-Soll für **eigenen** Stack + Testcheckliste | 🟢 | [x] 2026-12-18 · Abschnitt unten |
 | **MG3** | Spec/Install-Prep Mailcow auf GEX (ohne MX-Drehen) | 🟡🔴 | [x] 2026-12-18 · Abschnitt unten |
-| **MG4** | CRM-Probe (`ganz-om.de`): SMTP/IMAP → eigener Stack · Testmail | 🟡🔴 | [ ] nach MG3 P10 |
+| **MG4** | CRM-Probe (`ganz-om.de`): SMTP/IMAP → eigener Stack · Testmail | 🟡🔴 | [x] 2026-12-18 · Abschnitt unten |
 | **MG5** | Optional: MX-Cutover All-Inkl → eigener Mailhost — eigene Freigabe, Rollback | 🔴 | [ ] nach MG4 grün |
 
 **Chat-Prompt (nächster Schritt):**  
-`MG4 CRM-Probe ganz-om.de: SMTP/IMAP auf mail.ganz-soft.de umstellen · Testmail · Rollback All-Inkl dokumentieren. Kein MX. Kein Live-SPF/DKIM ohne Freigabe.`
+`MG2 Live-SPF/DKIM/DMARC für ganz-om.de nach Freigabe (MG4-Probe grün, MX bleibt All-Inkl) — oder MG5 MX-Cutover nur mit eigener Freigabe.`
 
 ---
 
@@ -256,7 +257,7 @@ Internet
   ├─ :25 / :465 / :587 / :993  → Mailcow (Docker publish + UFW P7 ✅)
   │       (:143/:995/:4190 weiter localhost; MX bleibt All-Inkl bis MG5)
   │
-  └─ CRM PHP (nativ) ──SMTP/IMAP──→ mail.ganz-soft.de   erst MG4 Probe
+  └─ CRM PHP (nativ) ──SMTP/IMAP──→ mail.ganz-soft.de   MG4 Probe Dev ganz-om.de ✅
 ```
 
 ### Ports
@@ -374,7 +375,7 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | P8 | A/AAAA bereinigen → nur GEX · PTR setzen | [x] 2026-12-18 · Freigabe · Nachweis unten |
 | P9 | Admin-Login UI · Domain anlegen (noch ohne CRM-Umschalten) | [x] 2026-12-18 · Freigabe · Nachweis unten |
 | P10 | Smoke lokal: Submission 587 / IMAP 993 von GEX `127.0.0.1` oder Admin-UI | [x] 2026-12-18 · Freigabe · Nachweis unten |
-| P11 | CRM/SMTP umstellen **nicht** — wartet auf **MG4** | — |
+| P11 | CRM/SMTP umstellen **nicht** — warte auf **MG4** | [x] erledigt in **MG4** 2026-12-18 |
 | P12 | Rollback: Compose down · UFW-Regeln entfernen · nginx Site disable · A zurück — MX war nie gedreht | Prep |
 
 #### P1 — Nachweis (2026-12-18)
@@ -510,7 +511,75 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 
 ## MG4 — CRM-Probe auf eigenen Stack
 
-> Status: **offen**. Probe-Instanz Dev `ganz-om.de`: SMTP + IMAP auf eigenen Stack umstellen · Testmail · Rollback auf All-Inkl dokumentieren. Kein Kunden-Massen-Umschalten. Vorbedingung: **MG3 P1–P10 ✅** · MG2-Records laut Freigabe.
+> Status: **✅ 2026-12-18** — Dev-Instanz `ganz-om.de` SMTP + IMAP auf `mail.ganz-soft.de` · Testmail lokal zugestellt · Rollback All-Inkl dokumentiert.  
+> **Kein** Kunden-Massen-Umschalten · **kein** MX · **kein** Live-SPF/DKIM/DMARC (weiter All-Inkl-Records).  
+> Vorbedingung: **MG3 P1–P10 ✅**.
+
+### Entscheidungen (MG4)
+
+| # | Wert |
+|---|------|
+| **C1** | Nur **Dev** `ganz-om.de` — keine anderen CRM-Instanzen. |
+| **C2** | SMTP/IMAP-Host = **`mail.ganz-soft.de`** (587 STARTTLS · 993 IMAPS). |
+| **C3** | Probe-Mailbox Mailcow: **`mg4-probe@ganz-om.de`** (zusätzlich zu P10 `p10-smoke@…`). Creds nur Server. |
+| **C4** | CRM-From bleibt die Firmen-E-Mail (Einstellungen → Firma); Mailcow **Sender-ACL** + Alias → Probe-Mailbox (Send-as). |
+| **C5** | Testmail **nur lokal** auf denselben Mailcow-Posteingang — externe Zustellung ohne Live-SPF/DKIM **nicht** Ziel von MG4. |
+| **C6** | MX Apex + SPF/DKIM/DMARC-DNS **unverändert** (All-Inkl). |
+| **C7** | TLS Submission/IMAP: Host-LE-Cert (`mail.ganz-soft.de`) nach Mailcow `data/assets/ssl/` kopiert + Certbot-Renew-Hook (Self-Signed reichte CRM-SMTP nicht). |
+
+### Ist nach MG4 (2026-12-18)
+
+| Punkt | Ist |
+|-------|-----|
+| CRM `dg_settings.mail` | `enabled=1` · Host `mail.ganz-soft.de` · Port **587** · `tls` · User = Probe-Mailbox |
+| CRM `dg_mailboxes` | Zeile **MG4 Probe Mailcow** · IMAP/SMTP → `mail.ganz-soft.de` · aktiv |
+| All-Inkl-Backup | Instanz-Datei `config/mail-mg4-allinkl-rollback.json` (Host war `*.kasserver.com` / 465 ssl) — **nur Server**, nie Git |
+| Rollback-Skript | Server `~/mg4-probe/rollback-allinkl-smtp.php` — stellt `dg_settings.mail` wieder her, deaktiviert Probe-Postfach |
+| Testmail | CRM `MailService` → `dg_mail_log` **id=6 status=sent** · Betreff „MG4 CRM-Probe Testmail“ |
+| IMAP Nachweis | LOGIN 993 (LE-TLS) · INBOX enthält Testmail (Python/`openssl`; siehe php-imap-Hinweis) |
+| SMTP Diagnose | CRM `SmtpClient::diagnose` → **ok** (235 AUTH) |
+| LE → Mailcow | `fullchain`/`privkey` → `/opt/mailcow-dockerized/data/assets/ssl/{cert,key}.pem` · Certbot-Renew-Hook |
+| MX / SPF | Apex-MX All-Inkl · SPF weiter `include:spf.kasserver.com` — **unverändert** |
+
+### Nachweis (Freigabe Nutzerauftrag MG4)
+
+| # | Check | Ergebnis |
+|---|-------|----------|
+| M1 | Freigabe | Nutzer: „MG4 CRM-Probe … Kein MX. Kein Live-SPF/DKIM ohne Freigabe.“ |
+| M2 | SMTP CRM | `MailSettings::testConnectionReport` → Verbindung/TLS/AUTH **ok** |
+| M3 | Testmail | `MailService::send` → Log **sent** · lokale Zustellung an `mg4-probe@…` |
+| M4 | IMAP Host | 993 LOGIN + SELECT INBOX · Testmail gefunden |
+| M5 | CRM-Postfach | `dg_mailboxes` IMAP/SMTP-Felder auf `mail.ganz-soft.de` |
+| M6 | DNS-Auth | **kein** SPF/DKIM/DMARC-Schreiben |
+| M7 | MX | Apex `ganz-om.de` / `ganz-soft.de` weiter All-Inkl |
+| M8 | Rollback-Doku | Backup-JSON + Skript + Schritte unten |
+
+### Rollback All-Inkl (ohne MX)
+
+> MX war nie gedreht — Rollback betrifft **nur** CRM-SMTP/IMAP-Zugangsdaten der Dev-Instanz.
+
+1. Auf GEX: `php ~/mg4-probe/rollback-allinkl-smtp.php`  
+   — oder manuell `dg_settings.mail` aus `config/mail-mg4-allinkl-rollback.json` zurückschreiben.  
+2. Optional: CRM-Postfach `mg4-probe@…` deaktivieren (Skript setzt `is_active=0`).  
+3. Mailcow-Mailbox/Alias können liegen bleiben (kein Einfluss auf All-Inkl-MX).  
+4. **Nicht** nötig: A/PTR/`mail.ganz-soft.de` zurück · UFW · Compose down (Stack bleibt für weitere Probes).  
+5. Stichprobe: CRM SMTP-Test wieder gegen All-Inkl-Host aus dem Backup.
+
+### Hinweise / offen nach MG4
+
+| Thema | Status |
+|-------|--------|
+| **php-imap** auf GEX PHP **8.5** | Paket in Ubuntu-Resolute-Repos **nicht** verfügbar — CRM-UI-Ordnerliste fällt auf Fallback; Host-IMAP (993) trotzdem verifiziert. Nachzug wenn `php8.5-imap` erscheint. |
+| **Live-SPF/DKIM/DMARC** | weiter **Freigabe** nötig (MG2-Soll) — ohne sie externe Deliverability schwach |
+| **Andere Instanzen** | unverändert All-Inkl |
+| **MG5 MX** | eigene Freigabe |
+
+### Was MG4 bewusst nicht macht
+
+- Kein MX-Cutover (→ MG5)  
+- Kein Live-SPF/DKIM/DMARC am Apex  
+- Kein Umschalten anderer CRM-Instanzen / Kunden-Postfächer  
+- Kein Cloud-ESP  
 
 ---
 
@@ -527,6 +596,7 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | 2026-11-30 | Erstfassung: ESP-Relay (Brevo Default, Postmark Alt.) als Phase-2-Pfad |
 | **2026-12-06** | **ESP-Pfad entfernt.** Default = Mailcow/self-host. Fremdsoftware-Regel global. Alte Brevo-/Postmark-Runbooks ungültig. |
 | **2026-12-18** | **MG2 ✅** SPF/DKIM/DMARC-Soll + Testcheckliste (kein Live-DNS; `ip4` vor MX-Cutover; DMARC `p=none` + eigenes `rua`). |
+| **2026-12-18** | **MG4 ✅** CRM Dev `ganz-om.de` → `mail.ganz-soft.de` SMTP/IMAP · Testmail lokal · Rollback All-Inkl · LE-Cert in Mailcow · **kein** MX · **kein** Live-SPF/DKIM. |
 | **2026-12-18** | **MG3 P10 ✅** Smoke 587/993 AUTH + lokale Zustellung · Probe `p10-smoke@ganz-om.de` · **kein** CRM-SMTP · **kein** MX. |
 | **2026-12-18** | **MG3 P9 ✅** Admin-Login `/admin/` · Domain `ganz-om.de` (DKIM intern) · Credentials nur Server · **kein** CRM-SMTP · **kein** MX. |
 | **2026-12-18** | **MG3 P8 ✅** A `mail` nur GEX · PTR Robot → `mail.ganz-soft.de.` · Forward/Reverse OK · **kein** MX. |
