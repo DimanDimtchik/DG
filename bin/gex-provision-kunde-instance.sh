@@ -132,17 +132,19 @@ if [[ ! -e "${INSTANCE_ROOT}/storage" ]]; then
   ln -sfn "${STORAGE_PATH}" "${INSTANCE_ROOT}/storage"
 fi
 
-render_nginx > "${NGINX_AVAIL_FILE}"
+# nginx/sites-* und certbot brauchen root (deploy hat NOPASSWD auf GEX)
+render_nginx | sudo -n tee "${NGINX_AVAIL_FILE}" >/dev/null
 if [[ ! -e "${NGINX_EN_FILE}" ]]; then
-  ln -sfn "${NGINX_AVAIL_FILE}" "${NGINX_EN_FILE}"
+  sudo -n ln -sfn "${NGINX_AVAIL_FILE}" "${NGINX_EN_FILE}"
 fi
 
-nginx -t
-systemctl reload nginx
+sudo -n nginx -t
+sudo -n systemctl reload nginx
 
-# NP4: MariaDB + Locals über PHP (Secrets nicht echoen)
+# NP4: MariaDB + Locals über PHP (Secrets nicht echoen).
+# Socket-Root ohne Passwort braucht typisch root → sudo -n php (deploy NOPASSWD auf GEX).
 export DG_CRM_ROOT="${CRM_ROOT}"
-if ! "${PHP_BIN}" "${REPO_ROOT}/bin/gex-provision-mariadb-apply.php" \
+if ! sudo -n "${PHP_BIN}" "${REPO_ROOT}/bin/gex-provision-mariadb-apply.php" \
   --fqdn "${FQDN}" \
   --instance-root "${INSTANCE_ROOT}" \
   --storage-path "${STORAGE_PATH}" \
@@ -150,9 +152,18 @@ if ! "${PHP_BIN}" "${REPO_ROOT}/bin/gex-provision-mariadb-apply.php" \
   echo "Fehler: MariaDB/Locals-Apply fehlgeschlagen (Details ohne Passwort oben)." >&2
   exit 1
 fi
+# Locals/Hülle: php-fpm (www-data) muss config/ schreiben und Locals lesen können
+sudo -n chown -R deploy:www-data "${INSTANCE_ROOT}/config" "${INSTANCE_ROOT}/logs" "${INSTANCE_ROOT}/public" 2>/dev/null || true
+sudo -n chmod 2775 "${INSTANCE_ROOT}/config" "${INSTANCE_ROOT}/logs" 2>/dev/null || true
+if [[ -f "${INSTANCE_ROOT}/config/database.local.php" ]]; then
+  sudo -n chown deploy:www-data "${INSTANCE_ROOT}/config/database.local.php"
+  sudo -n chmod 640 "${INSTANCE_ROOT}/config/database.local.php"
+fi
+sudo -n chown -R deploy:www-data "${STORAGE_PATH}" 2>/dev/null || true
+sudo -n chmod -R g+rwX "${STORAGE_PATH}" 2>/dev/null || true
 
 if [[ $TLS -eq 1 ]]; then
-  ${CERTBOT_CMD}
+  sudo -n ${CERTBOT_CMD}
 else
   echo "TLS nicht angefordert. Nach DNS: ${CERTBOT_CMD}"
 fi

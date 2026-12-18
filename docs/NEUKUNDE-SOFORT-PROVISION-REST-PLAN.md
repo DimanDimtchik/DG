@@ -5,7 +5,7 @@
 > Vorhanden (nicht neu erfinden): Auto-Host [`KUNDE-SUBDOMAIN-REST-PLAN.md`](KUNDE-SUBDOMAIN-REST-PLAN.md) **DS0–DS8 ✅** · DNS/TLS Spec [`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md) · KDV/GEX [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) **KB13/SI*** · Shared Core [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) · Shop [`SHOP-TODO.md`](SHOP-TODO.md) · Install-Interview [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) **IM*** ✅.  
 > **Nicht** diese Serie: IQ-Produktiv-Cutover-Ops als Selbstzweck ([`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) IC*) · ERiC · LDAP-Gerätetest · Domainverkauf/Registrar · On-Prem-SSH-Install auf Kundenrechnern · Cloud-ESP.
 
-Stand: **2026-12-18** — **NP0 ✅** · **NP1 ✅** · **NP2 ✅** · **NP3 ✅** · **NP4 ✅** · **NP5 ✅** · **NP6 ✅** · **NP7 ✅** · **NP8 ✅** · **NP9–NP11** offen.
+Stand: **2026-12-18** — **NP0 ✅** · **NP1 ✅** · **NP2 ✅** · **NP3 ✅** · **NP4 ✅** · **NP5 ✅** · **NP6 ✅** · **NP7 ✅** · **NP8 ✅** · **NP9 ✅** · **NP10–NP11** offen.
 
 ---
 
@@ -67,7 +67,7 @@ Stand: **2026-12-18** — **NP0 ✅** · **NP1 ✅** · **NP2 ✅** · **NP3 ✅
 | NP6 | [x] 2026-12-18 Shop: bezahlt → Provision idempotent + Install-URL |
 | NP7 | [x] 2026-12-18 Weg B: DNS-Anleitung + Wartezustand + LE wenn grün |
 | NP8 | [x] Endnutzer-Texte Shop/Mail/KDV (ohne Plan-Codes) |
-| NP9 | [ ] Smoke Weg A öffentlich `/install.php` (Freigabe) |
+| NP9 | [x] 2026-12-18 Smoke Weg A öffentlich `/install.php` (Freigabe) |
 | NP10 | [ ] Optional Smoke Weg B / All-Inkl-Aufräumen `office.iqstrom.com` (Freigabe) |
 | NP11 | [ ] Closeout Parent + TODOS |
 
@@ -89,10 +89,10 @@ Token: 🟢 Docs · 🟡 Code · 🔴 Ops/Freigabe
 | **5 · DNS Weg A** | **NP3 ✅** Wildcard A/AAAA `*.ganz-soft.de` → GEX · reserved Mail/www explizit All-Inkl · neue IDs ohne Einzel-A | Zone-Wildcard live · neue `{id}` ohne Einzel-A erreichbar · reserved Labels explizit · Catch-all ohne Tenant-Leak | — | **NP3** |
 | **6 · DNS/TLS Weg B** | **NP7 ✅** Anleitung + Warte-UI · Poll `dns-check` · LE wenn A→GEX · Shop/KDV `install_ready` · **NP8 ✅** Mail-DNS-Hilfe | Kunde setzt A(+www) auf GEX · klare Anleitung · Poll/Check · LE + Install erst wenn A=GEX · kein SSH | öffentlicher Smoke | Smoke **NP10** |
 | **7 · TLS (LE)** | Pro Host HTTP-01 · **NP5 ✅** Auto-TLS wenn DNS→GEX · **NP7 ✅** Weg-B Nachzug per Check | TLS sobald DNS greift (A: nach Wildcard/Apply; B: nach grünem Check) | — | Smoke **NP9/10** |
-| **8 · `/install.php`** | Stub auf Hülle (SI*) · Wizard IM* + DS7-Texte ✅ · Lock `.installed` | Öffentliche `https://…/install.php` im normalen Browser ohne Tricks | Öffentliche Erreichbarkeit = DNS+Hülle+TLS; Smoke Weg A noch offen | **NP9** (A) · **NP10** (B opt.) |
+| **8 · `/install.php`** | Stub auf Hülle (SI*) · Wizard IM* + DS7-Texte ✅ · Lock `.installed` · **NP9 ✅** öffentlicher Smoke Weg A | Öffentliche `https://…/install.php` im normalen Browser ohne Tricks | Weg-B Smoke optional | **NP10** (B opt.) |
 | **All-Inkl KAS** | Legacy-Engine `kas` / Ops-Skripte | **nicht** Neukunden-Default | bewusst Legacy belassen | — |
 
-**Engpass-Kurzformel:** Wizard und API sind da — Wildcard **NP3 ✅** · Auto-DB **NP4 ✅** · Live-Apply **NP5 ✅** · Shop-Install-URL **NP6 ✅** · Weg-B DNS-Warte (**NP7 ✅**) · Texte (**NP8 ✅**) · **öffentliche Kette** noch Smoke Weg A (**NP9**); Weg B Smoke optional (**NP10**).
+**Engpass-Kurzformel:** Wizard und API sind da — Wildcard **NP3 ✅** · Auto-DB **NP4 ✅** · Live-Apply **NP5 ✅** · Shop-Install-URL **NP6 ✅** · Weg-B DNS-Warte (**NP7 ✅**) · Texte (**NP8 ✅**) · öffentlicher Smoke Weg A (**NP9 ✅**); Weg B Smoke optional (**NP10**).
 
 ---
 
@@ -119,7 +119,7 @@ Token: 🟢 Docs · 🟡 Code · 🔴 Ops/Freigabe
 | **NP6** | **Shop:** bezahlter Kauf → Provision einmal · Antwort/Mail mit Install-URL · Idempotenz Webhook. | 🟡 | ✅ 2026-12-18 |
 | **NP7** | **Weg B:** Anleitung A-Record · Status „DNS ausstehend“ · Poll/Check · LE + Install freigeben wenn A=GEX. Kein SSH. | 🟡 | ✅ 2026-12-18 |
 | **NP8** | Endnutzer-Texte (Shop-Bestätigung, KDV-Akte, optional Mail): kurze Sprache, Install-Link, DNS-Hilfe Weg B. | 🟡 | ✅ 2026-12-18 |
-| **NP9** | **Smoke Weg A** (Freigabe): neuer Testkunde / leere Domain → öffentliche `https://{id}.ganz-soft.de/install.php` öffnet Wizard. | 🔴 | unten |
+| **NP9** | **Smoke Weg A** (Freigabe): neuer Testkunde / leere Domain → öffentliche `https://{id}.ganz-soft.de/install.php` öffnet Wizard. | 🔴 | ✅ 2026-12-18 |
 | **NP10** | **Optional Smoke Weg B** (Freigabe): All-Inkl `office.iqstrom.com` Aufräumen (Müll/Orphan) · DNS A(+www)→GEX · LE · öffentlicher Wizard — **oder** `[~]` + Begründung. Apex-Mail nicht anfassen. IC*-Hinweis. | 🔴 | unten |
 | **NP11** | Closeout: NP* Haken; TODOS Next; Kurzverweise Shop-Todo / KDV / DS5; IC* Statuszeile falls NP10 greift. Kein Live-Ops. | 🟢 | unten |
 
@@ -292,9 +292,24 @@ Kein Live-Ops. Status NP11 [x]. PR ohne Merge.
 
 ## Serie
 
-**Start:** NP0–NP8 ✅. Nächster Prompt: **NP9** (Smoke Weg A, Freigabe).  
-Live-DNS/Apply/All-Inkl-Löschen nur mit Freigabe-Satz (NP9/NP10).  
+**Start:** NP0–NP9 ✅. Nächster Prompt: **NP10** (optional Weg-B-Smoke, Freigabe) oder **NP11** Closeout.  
+Live-DNS/Apply/All-Inkl-Löschen nur mit Freigabe-Satz (NP10).  
 IQ-Cutover-Ops nicht mit NP* vermischen, außer NP10 bewusst als Weg-B-Smoke.
+
+### NP9 — Ergebnis (2026-12-18)
+
+| Check | Nachweis |
+|-------|----------|
+| Probe | `99990.ganz-soft.de` — **neuer** Label nur über Zone-Wildcard (kein Einzel-A) |
+| Provision | `gex-provision-kunde-instance.sh --apply --tls` auf GEX · Hülle + MariaDB/Locals + LE |
+| Öffentlich | `https://99990.ganz-soft.de/install.php` → **200** · Wizard Schritt 1 · `use_prepared_db` · Systemprüfung grün |
+| Ohne Tricks | System-DNS + Browser/HTTPS — kein Hosts, kein Tunnel, kein Host-Header |
+| Deploy-Fix | `deploy-shared-core.sh` liefert `deploy/shared-core/` (nginx/install-Vorlagen) mit |
+| Shell-Fix | nginx/certbot/MariaDB-Apply per `sudo -n` · Locals/`config/` für www-data les-/schreibbar |
+| MariaDB | Fehlertexte per `array_merge` (nicht `$empty +`) |
+| Smoke | `php bin/np9-weg-a-install-smoke.php` (Default-Probe `99990`) |
+
+**Nicht** Teil von NP9: Weg-B-Smoke / All-Inkl `office.iqstrom.com` (**NP10**) · Closeout (**NP11**) · Stripe live Keys.
 
 ### NP8 — Ergebnis (2026-12-18)
 
