@@ -5,7 +5,7 @@
 > Muster: PB4 für **einen** Host — Checkliste [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md) · All-Inkl-Nachzug-Idee [`PB4C-ABSCHALTPLAN.md`](PB4C-ABSCHALTPLAN.md) · Domains [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md) · Hülle [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) SC5c · SSH [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md) (`IQ_ALLINKL_*` + Hetzner).  
 > **Nicht** diese Serie: ERiC/C1-Code · LDAP LT9b–d · License L10 · CRM-Feature-Bau · Massen-DNS anderer Hosts.
 
-Stand: **2026-12-17** — **IC0 ✅** · **IC1 ✅** · **IC2 ✅** · **IC3 ✅** · **IC4 ✅ korrigiert** · **IC5 ✅** (Locals/`home_url` https / SMTP-Ist / nginx+LE-Prep); **IC6–IC11** offen.
+Stand: **2026-12-18** — **IC0–IC5 ✅** · **IC6 [~]** · **IC7 ✅ via NP10** (DNS A+www → GEX + LE + öffentlicher `/install.php`); **IC8–IC11** offen.
 
 ---
 
@@ -45,8 +45,8 @@ Stand: **2026-12-17** — **IC0 ✅** · **IC1 ✅** · **IC2 ✅** · **IC3 ✅
 | IC3 | [x] 2026-12-17 Frisch-Install Testträger GEX (Freigabe; Smoke unten) |
 | IC4 | [x] 2026-12-17 **korrigiert:** Dump-Pfad verworfen (All-Inkl=Müll); GEX bereinigt; Datenweg Frisch+Import (Meta unten) |
 | IC5 | [x] 2026-12-17 Locals / `home_url` https / SMTP-Ist / nginx+LE-Prep (Meta unten) |
-| IC6 | [ ] Pre-DNS-Smoke auf GEX |
-| IC7 | [ ] DNS A (+www) → GEX (Freigabe) |
+| IC6 | [~] 2026-12-18 entfällt / ersetzt durch NP10 öffentlichen Smoke nach DNS |
+| IC7 | [x] 2026-12-18 DNS A (+www) → GEX + LE via **NP10** (Freigabe) |
 | IC8 | [ ] 48 h Monitoring |
 | IC9 | [ ] All-Inkl-Nachzug IQ-Account (read-only/503/Cron) |
 | IC10 | [ ] Betrieb: Lex-Archiv, Schulung, UStVA-Hinweis (Docs) |
@@ -338,8 +338,17 @@ Kein Live-Ops. Status IC11 [x]. PR ohne Merge.
 
 ## Serie
 
-**Start:** IC0–**IC5 ✅**. Parallel/Alternative für **realistischen Neukunden-Wizard** ohne Tricks: [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) (**NP***, optional **NP10** All-Inkl-Aufräumen + DNS→GEX).  
-Klassisch IC*: Freigabe Neu-Install+Import → **IC6** → DNS **IC7**. **Kein** All-Inkl-Dump mehr.
+**Start:** IC0–**IC5 ✅** · **IC7 via NP10 ✅** · **IC6 [~]**. Nächster: **IC8** (48 h) → IC9–IC11.  
+Weg B / Frisch-Install: [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) **NP10 ✅** (All-Inkl orphan + DNS→GEX + LE + öffentlicher Wizard). **Kein** All-Inkl-Dump.
+
+### NP10 / IC7 — Kurznotiz (2026-12-18)
+
+| | |
+|--|--|
+| DNS | A `office` + `www.office` → `2.29.242.28` · Apex MX belassen |
+| LE | `/etc/letsencrypt/live/office.iqstrom.com` |
+| Öffentlich | `https://office.iqstrom.com/install.php` 200 · Wizard Schritt 1 |
+| All-Inkl | Orphan 503 + `NP10-ORPHAN.txt` (IC9-Nachzug später vertiefen möglich) |
 
 ---
 
