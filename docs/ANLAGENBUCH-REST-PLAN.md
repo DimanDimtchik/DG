@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: PSD2 · neuer Kontenrahmen · E-Bilanz/KSt/GewSt · degressive/Sonder-AfA · Sammelposten · Anschaffungsrechner→Inventar.
 
-Stand: **2026-12-18** — **AF0–AF1 ✅** · weiter **AF2+**.
+Stand: **2026-12-18** — **AF0–AF2 ✅** · weiter **AF3+**.
 
 ---
 
@@ -41,7 +41,7 @@ Stand: **2026-12-18** — **AF0–AF1 ✅** · weiter **AF2+**.
 |----|--------|
 | AF0 | [x] 2026-12-18 Plan + Verweise TODOS / IQ-STROM D1 / ARTIKEL / buchhaltung-todo |
 | AF1 | [x] 2026-12-18 Datenmodell Spec + Migration `175_fixed_assets.sql` |
-| AF2 | [ ] Repository/Service CRUD Karte (ohne Ledger) |
+| AF2 | [x] 2026-12-18 Repository/Service CRUD Karte (ohne Ledger) |
 | AF3 | [ ] UI Liste + Formular Katalog |
 | AF4 | [ ] Artikel-Verknüpfung optional |
 | AF5 | [ ] Beleg-Vorschlag (Bestätigung → Karte) |
@@ -150,7 +150,7 @@ Keine degressive AfA, keine Sonder-AfA, kein Sammelposten in Welle 1.
 |----|------|-------|--------|
 | **AF0** | Dieser Plan existiert; Verweise in `TODOS.md`, D1 in `IQ-STROM-HETZNER-TODO.md`, ARTIKEL-Plan, `buchhaltung-todo.html`. Kein Feature-PHP. | 🟢 | unten |
 | **AF1** | ✅ Migration `175_fixed_assets.sql` + Spec final: `dg_fixed_assets` + `dg_fixed_asset_events`; `MigrationRunner`; Schema-Notiz hier. Kein UI, kein Ledger-Buchen. | 🟢🟡 | unten |
-| **AF2** | Repository/Service: anlegen, lesen, aktualisieren, listen (Filter status/Jahr); Validierung Pflichtfelder; Selftest ohne Ledger. | 🟡 | unten |
+| **AF2** | ✅ Repository/Service: anlegen, lesen, aktualisieren, listen (Filter status/Jahr); Validierung Pflichtfelder; Selftest ohne Ledger. | 🟡 | unten |
 | **AF3** | UI Liste + Formular unter `/app?page=buchhaltung-anlagenbuch` (+ Form-Aktion); Menü-Eintrag; Katalog-Klassen; Guard grün. Noch keine AfA-Buchung, kein Beleg-Vorschlag. | 🟡 | unten |
 | **AF4** | Optional `article_id`: Suche/Zuordnung; Prefill Preset/ND aus AP6 wenn gesetzt; Hinweis „noch keine Abschreibung allein durch Artikel“. Selftest. | 🟡 | unten |
 | **AF5** | Aus gebuchtem **Eingangsbeleg**: Vorschlagsliste / Panel → Nutzer bestätigt → Karte mit `source_voucher_id` + Kosten/Datum-Prefill. Kein Auto, kein Journal aus diesem Schritt. Selftest. | 🟡 | unten |
@@ -336,10 +336,11 @@ Ziel: Welle 1 Anlagenbuch ist dokumentiert und abnahmefähig.
 | `src/Menu/MenuRegistry.php` | Buchhaltung-Menü |
 | Migration `165_article_fixed_asset.sql` | Artikel-Flags |
 | Migration `175_fixed_assets.sql` | Anlagenkarte + Events (AF1) |
+| `FixedAssetRepository` / `FixedAssetService` | CRUD + Validierung (AF2); Selftest `bin/anlagenbuch-af2-selftest.php` |
 
 ---
 
 ## Serie
 
-**AF0–AF1 ✅.** Nächster Chat: **AF2** (Repository/Service CRUD).  
-Prompt AF2 oben 1:1 kopieren.
+**AF0–AF2 ✅.** Nächster Chat: **AF3** (UI Liste + Formular).  
+Prompt AF3 oben 1:1 kopieren.
