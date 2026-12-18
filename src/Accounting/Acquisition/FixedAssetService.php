@@ -4,9 +4,204 @@ declare(strict_types=1);
 /**
  * Anlagenkarte anlegen / lesen / aktualisieren / listen — ohne Ledger und ohne AfA-Berechnung.
  * Validierung der Stammdaten (Datum, Kosten, ND, Methode, Konten-Strings).
+ * Optional Artikel-Verknüpfung (article_id) mit Prefill aus Stamm-Hooks — ohne Abschreibungsbuchung.
  */
 final class FixedAssetService
 {
+    /** Endnutzer-Hinweis: Verknüpfung allein bucht nichts. */
+    public static function articleLinkNotice(): string
+    {
+        return 'Ein verknüpfter Artikel erzeugt noch keine Abschreibung. '
+            . 'Speichern legt nur die Anlagenkarte an — Freigabe der Abschreibung folgt später.';
+    }
+
+    /**
+     * Leichtgewichtiger Artikelstamm für Anlagen-Verknüpfung (ohne Lager-Enrichment).
+     *
+     * @return array{
+     *   id: int,
+     *   title: string,
+     *   article_number: string,
+     *   catalog_kind: string,
+     *   is_active: bool,
+     *   is_fixed_asset: bool,
+     *   fixed_asset_afa_preset: string,
+     *   fixed_asset_useful_life_years: int|null,
+     *   label: string
+     * }|null
+     */
+    public static function findArticleForLink(int $articleId): ?array
+    {
+        if ($articleId < 1 || !Database::isConfigured()) {
+            return null;
+        }
+        try {
+            $stmt = Database::pdo()->prepare(
+                'SELECT id, title, article_number, catalog_kind, is_active,
+                        is_fixed_asset, fixed_asset_afa_preset, fixed_asset_useful_life_years
+                 FROM dg_calendar_articles WHERE id = :id LIMIT 1'
+            );
+            $stmt->execute(['id' => $articleId]);
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        } catch (Throwable) {
+            return null;
+        }
+
+        return is_array($row) ? self::normalizeArticleLinkRow($row) : null;
+    }
+
+    /**
+     * Suche aktiver Artikel (Produkt) für Zuordnung — Anlagevermögen zuerst.
+     *
+     * @return list<array{
+     *   id: int,
+     *   title: string,
+     *   article_number: string,
+     *   catalog_kind: string,
+     *   is_active: bool,
+     *   is_fixed_asset: bool,
+     *   fixed_asset_afa_preset: string,
+     *   fixed_asset_useful_life_years: int|null,
+     *   label: string
+     * }>
+     */
+    public static function searchArticlesForLink(string $query, int $limit = 30): array
+    {
+        if (!Database::isConfigured()) {
+            return [];
+        }
+        $limit = max(1, min(50, $limit));
+        $query = trim($query);
+        $kind = CalendarArticleCatalog::KIND_PRODUCT;
+        try {
+            if ($query === '') {
+                $stmt = Database::pdo()->prepare(
+                    'SELECT id, title, article_number, catalog_kind, is_active,
+                            is_fixed_asset, fixed_asset_afa_preset, fixed_asset_useful_life_years
+                     FROM dg_calendar_articles
+                     WHERE is_active = 1 AND catalog_kind = :kind
+                     ORDER BY is_fixed_asset DESC, title ASC
+                     LIMIT ' . $limit
+                );
+                $stmt->execute(['kind' => $kind]);
+            } else {
+                $like = '%' . $query . '%';
+                $sql = 'SELECT id, title, article_number, catalog_kind, is_active,
+                            is_fixed_asset, fixed_asset_afa_preset, fixed_asset_useful_life_years
+                     FROM dg_calendar_articles
+                     WHERE is_active = 1 AND catalog_kind = :kind
+                       AND (title LIKE :q1 OR article_number LIKE :q2';
+                $params = [
+                    'kind' => $kind,
+                    'q1' => $like,
+                    'q2' => $like,
+                ];
+                if (ctype_digit($query)) {
+                    $sql .= ' OR id = :qid';
+                    $params['qid'] = (int) $query;
+                }
+                $sql .= ') ORDER BY is_fixed_asset DESC, title ASC LIMIT ' . $limit;
+                $stmt = Database::pdo()->prepare($sql);
+                $stmt->execute($params);
+            }
+        } catch (Throwable) {
+            return [];
+        }
+
+        $items = [];
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $items[] = self::normalizeArticleLinkRow($row);
+        }
+
+        return $items;
+    }
+
+    /**
+     * Prefill aus Artikelstamm (AP6-Hooks) — ohne Buchung.
+     *
+     * @return array{
+     *   article_id: int,
+     *   name: string,
+     *   afa_preset: string,
+     *   useful_life_years: int|null,
+     *   afa_method: string|null,
+     *   article_label: string,
+     *   is_fixed_asset: bool,
+     *   posts_depreciation: false,
+     *   hint: string
+     * }
+     */
+    public static function prefillFromArticleId(int $articleId): array
+    {
+        $article = self::findArticleForLink($articleId);
+        if ($article === null) {
+            throw new InvalidArgumentException('Artikel nicht gefunden.');
+        }
+
+        return self::prefillFromArticleRow($article);
+    }
+
+    /**
+     * @param array<string, mixed> $article
+     * @return array{
+     *   article_id: int,
+     *   name: string,
+     *   afa_preset: string,
+     *   useful_life_years: int|null,
+     *   afa_method: string|null,
+     *   article_label: string,
+     *   is_fixed_asset: bool,
+     *   posts_depreciation: false,
+     *   hint: string
+     * }
+     */
+    public static function prefillFromArticleRow(array $article): array
+    {
+        $id = (int) ($article['id'] ?? 0);
+        if ($id < 1) {
+            throw new InvalidArgumentException('Artikel nicht gefunden.');
+        }
+        $title = trim((string) ($article['title'] ?? ''));
+        $number = trim((string) ($article['article_number'] ?? ''));
+        $label = $number !== '' ? ($number . ' — ' . $title) : $title;
+        if ($label === '') {
+            $label = 'Artikel #' . $id;
+        }
+
+        $hint = ArticleFixedAssetHooks::resolveAfaHint($article);
+        $preset = '';
+        $years = null;
+        $method = null;
+        if (is_array($hint)) {
+            $preset = trim((string) ($hint['afa_preset'] ?? ''));
+            $yearsRaw = $hint['useful_life_years'] ?? null;
+            $years = ($yearsRaw !== null && $yearsRaw !== '') ? (int) $yearsRaw : null;
+            $area = (string) ($hint['afa_area'] ?? '');
+            if ($area === 'it') {
+                $method = FixedAssetRepository::METHOD_IT_IMMEDIATE;
+            } elseif ($area === 'gwg') {
+                $method = FixedAssetRepository::METHOD_GWG;
+            } elseif ($years !== null && $years > 0) {
+                $method = FixedAssetRepository::METHOD_LINEAR;
+            }
+        }
+
+        return [
+            'article_id' => $id,
+            'name' => $title,
+            'afa_preset' => $preset,
+            'useful_life_years' => $years,
+            'afa_method' => $method,
+            'article_label' => $label,
+            'is_fixed_asset' => !empty($article['is_fixed_asset']) || (is_array($hint) && !empty($hint['is_fixed_asset'])),
+            'posts_depreciation' => false,
+            'hint' => self::articleLinkNotice(),
+        ];
+    }
+
     /**
      * @param array<string, mixed> $input
      */
@@ -171,6 +366,9 @@ final class FixedAssetService
         $expenseAccount = self::requireAccountString($input['expense_account'] ?? '', 'AfA-Aufwandskonto');
 
         $articleId = self::nullablePositiveInt($input['article_id'] ?? null);
+        if ($articleId !== null && self::findArticleForLink($articleId) === null) {
+            throw new InvalidArgumentException('Verknüpfter Artikel existiert nicht.');
+        }
         $voucherId = self::nullablePositiveInt($input['source_voucher_id'] ?? null);
 
         return [
@@ -186,6 +384,45 @@ final class FixedAssetService
             'expense_account' => $expenseAccount,
             'article_id' => $articleId,
             'source_voucher_id' => $voucherId,
+        ];
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     * @return array{
+     *   id: int,
+     *   title: string,
+     *   article_number: string,
+     *   catalog_kind: string,
+     *   is_active: bool,
+     *   is_fixed_asset: bool,
+     *   fixed_asset_afa_preset: string,
+     *   fixed_asset_useful_life_years: int|null,
+     *   label: string
+     * }
+     */
+    private static function normalizeArticleLinkRow(array $row): array
+    {
+        $id = (int) ($row['id'] ?? 0);
+        $title = trim((string) ($row['title'] ?? ''));
+        $number = trim((string) ($row['article_number'] ?? ''));
+        $label = $number !== '' ? ($number . ' — ' . $title) : $title;
+        if ($label === '') {
+            $label = 'Artikel #' . $id;
+        }
+        $lifeRaw = $row['fixed_asset_useful_life_years'] ?? null;
+        $life = ($lifeRaw === null || $lifeRaw === '') ? null : (int) $lifeRaw;
+
+        return [
+            'id' => $id,
+            'title' => $title,
+            'article_number' => $number,
+            'catalog_kind' => (string) ($row['catalog_kind'] ?? ''),
+            'is_active' => !empty($row['is_active']),
+            'is_fixed_asset' => !empty($row['is_fixed_asset']),
+            'fixed_asset_afa_preset' => trim((string) ($row['fixed_asset_afa_preset'] ?? '')),
+            'fixed_asset_useful_life_years' => $life,
+            'label' => $label,
         ];
     }
 

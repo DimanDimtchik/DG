@@ -7768,6 +7768,7 @@ switch ($path) {
                 'afa_preset' => (string) ($_POST['afa_preset'] ?? ''),
                 'asset_account' => (string) ($_POST['asset_account'] ?? ''),
                 'expense_account' => (string) ($_POST['expense_account'] ?? ''),
+                'article_id' => $_POST['article_id'] ?? '',
             ];
             try {
                 if (isset($_POST['fixed_asset_create'])) {
@@ -10711,6 +10712,9 @@ switch ($path) {
                 $fixedAssetId = (int) ($_GET['id'] ?? 0);
                 $fixedAssetFormMode = (string) ($_GET['action'] ?? ($fixedAssetId > 0 ? 'edit' : 'new'));
                 $fixedAssetPresets = AfaCatalog::presets();
+                $fixedAssetArticleQuery = trim((string) ($_GET['article_q'] ?? ''));
+                $applyArticlePrefill = !empty($_GET['apply_article']);
+                $requestArticleId = (int) ($_GET['article_id'] ?? 0);
                 if ($fixedAssetFormMode === 'edit' && $fixedAssetId > 0) {
                     $fixedAssetForm = FixedAssetService::get($fixedAssetId);
                     if ($fixedAssetForm === null) {
@@ -10722,6 +10726,49 @@ switch ($path) {
                     $fixedAssetId = null;
                     $fixedAssetForm = [];
                     $fixedAssetFormMode = 'new';
+                    if ($requestArticleId > 0) {
+                        $fixedAssetForm['article_id'] = $requestArticleId;
+                    }
+                }
+                if ($applyArticlePrefill) {
+                    $prefillArticleId = $requestArticleId > 0
+                        ? $requestArticleId
+                        : (int) ($fixedAssetForm['article_id'] ?? 0);
+                    if ($prefillArticleId > 0) {
+                        try {
+                            $articlePrefill = FixedAssetService::prefillFromArticleId($prefillArticleId);
+                            $fixedAssetForm['article_id'] = $articlePrefill['article_id'];
+                            if (($articlePrefill['name'] ?? '') !== '') {
+                                $fixedAssetForm['name'] = $articlePrefill['name'];
+                            }
+                            if (($articlePrefill['afa_preset'] ?? '') !== '') {
+                                $fixedAssetForm['afa_preset'] = $articlePrefill['afa_preset'];
+                            }
+                            if (($articlePrefill['useful_life_years'] ?? null) !== null) {
+                                $fixedAssetForm['useful_life_years'] = $articlePrefill['useful_life_years'];
+                            }
+                            if (($articlePrefill['afa_method'] ?? null) !== null) {
+                                $fixedAssetForm['afa_method'] = $articlePrefill['afa_method'];
+                            }
+                        } catch (Throwable $e) {
+                            Flash::set('error', $e->getMessage());
+                        }
+                    }
+                }
+                $fixedAssetArticleOptions = FixedAssetService::searchArticlesForLink($fixedAssetArticleQuery, 40);
+                $linkedId = (int) ($fixedAssetForm['article_id'] ?? 0);
+                $fixedAssetLinkedArticle = $linkedId > 0 ? FixedAssetService::findArticleForLink($linkedId) : null;
+                if ($fixedAssetLinkedArticle !== null) {
+                    $already = false;
+                    foreach ($fixedAssetArticleOptions as $opt) {
+                        if ((int) ($opt['id'] ?? 0) === $linkedId) {
+                            $already = true;
+                            break;
+                        }
+                    }
+                    if (!$already) {
+                        array_unshift($fixedAssetArticleOptions, $fixedAssetLinkedArticle);
+                    }
                 }
                 $contentTemplate = 'modules/buchhaltung-anlagenbuch-form';
                 $title = $fixedAssetFormMode === 'edit' ? 'Anlage bearbeiten' : 'Anlage anlegen';

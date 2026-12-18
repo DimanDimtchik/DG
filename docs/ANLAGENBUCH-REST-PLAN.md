@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: PSD2 · neuer Kontenrahmen · E-Bilanz/KSt/GewSt · degressive/Sonder-AfA · Sammelposten · Anschaffungsrechner→Inventar.
 
-Stand: **2026-12-18** — **AF0–AF3 ✅** · weiter **AF4+**.
+Stand: **2026-12-18** — **AF0–AF4 ✅** · weiter **AF5+**.
 
 ---
 
@@ -43,7 +43,7 @@ Stand: **2026-12-18** — **AF0–AF3 ✅** · weiter **AF4+**.
 | AF1 | [x] 2026-12-18 Datenmodell Spec + Migration `175_fixed_assets.sql` |
 | AF2 | [x] 2026-12-18 Repository/Service CRUD Karte (ohne Ledger) |
 | AF3 | [x] 2026-12-18 UI Liste + Formular Katalog |
-| AF4 | [ ] Artikel-Verknüpfung optional |
+| AF4 | [x] 2026-12-18 Artikel-Verknüpfung optional |
 | AF5 | [ ] Beleg-Vorschlag (Bestätigung → Karte) |
 | AF6 | [ ] Lineare AfA + GWG/Sofort (Berechnung + Selftest) |
 | AF7 | [ ] AfA-Vorschau → Ledger buchen |
@@ -152,7 +152,7 @@ Keine degressive AfA, keine Sonder-AfA, kein Sammelposten in Welle 1.
 | **AF1** | ✅ Migration `175_fixed_assets.sql` + Spec final: `dg_fixed_assets` + `dg_fixed_asset_events`; `MigrationRunner`; Schema-Notiz hier. Kein UI, kein Ledger-Buchen. | 🟢🟡 | unten |
 | **AF2** | ✅ Repository/Service: anlegen, lesen, aktualisieren, listen (Filter status/Jahr); Validierung Pflichtfelder; Selftest ohne Ledger. | 🟡 | unten |
 | **AF3** | ✅ UI Liste + Formular unter `/app?page=buchhaltung-anlagenbuch` (+ `buchhaltung-anlagenbuch-form`); Menü-Eintrag; Katalog-Klassen; Guard grün. Noch keine AfA-Buchung, kein Beleg-Vorschlag. | 🟡 | unten |
-| **AF4** | Optional `article_id`: Suche/Zuordnung; Prefill Preset/ND aus AP6 wenn gesetzt; Hinweis „noch keine Abschreibung allein durch Artikel“. Selftest. | 🟡 | unten |
+| **AF4** | ✅ Optional `article_id`: Suche/Zuordnung; Prefill Preset/ND aus AP6 wenn gesetzt; Hinweis „noch keine Abschreibung allein durch Artikel“. Selftest. | 🟡 | unten |
 | **AF5** | Aus gebuchtem **Eingangsbeleg**: Vorschlagsliste / Panel → Nutzer bestätigt → Karte mit `source_voucher_id` + Kosten/Datum-Prefill. Kein Auto, kein Journal aus diesem Schritt. Selftest. | 🟡 | unten |
 | **AF6** | Reine Berechnung: linear / GWG / IT-Sofort für ein Jahr; Fixture-Selftest Cent-genau; noch **kein** Insert in Ledger. | 🟡 | unten |
 | **AF7** | AfA-Vorschau (Tabelle Beträge/Konten) → Button buchen → `source=depreciation`; Blockade wenn Jahr `closed`; Idempotenz je Anlage+Jahr. Selftest. | 🟡🔴 | unten |
@@ -336,13 +336,13 @@ Ziel: Welle 1 Anlagenbuch ist dokumentiert und abnahmefähig.
 | `src/Menu/MenuRegistry.php` | Buchhaltung-Menü |
 | Migration `165_article_fixed_asset.sql` | Artikel-Flags |
 | Migration `175_fixed_assets.sql` | Anlagenkarte + Events (AF1) |
-| `FixedAssetRepository` / `FixedAssetService` | CRUD + Validierung (AF2); Selftest `bin/anlagenbuch-af2-selftest.php` |
+| `FixedAssetRepository` / `FixedAssetService` | CRUD + Validierung (AF2); Artikel-Link/Prefill (AF4); Selftests `bin/anlagenbuch-af2-selftest.php` · `bin/anlagenbuch-af4-selftest.php` |
 | `views/modules/buchhaltung-anlagenbuch.php` | Liste + Filter (AF3) |
-| `views/modules/buchhaltung-anlagenbuch-form.php` | Anlegen / Bearbeiten Stammdaten (AF3) |
+| `views/modules/buchhaltung-anlagenbuch-form.php` | Anlegen / Bearbeiten Stammdaten (AF3) + Artikel-Verknüpfung (AF4) |
 
 ---
 
 ## Serie
 
-**AF0–AF3 ✅.** Nächster Chat: **AF4** (Artikel-Verknüpfung optional).  
-Prompt AF4 oben 1:1 kopieren.
+**AF0–AF4 ✅.** Nächster Chat: **AF5** (Beleg-Vorschlag → Karte).  
+Prompt AF5 oben 1:1 kopieren.

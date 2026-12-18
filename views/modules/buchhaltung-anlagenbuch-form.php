@@ -1,11 +1,15 @@
 <?php
 /**
- * Anlagenbuch — Anlagenkarte anlegen / bearbeiten (ohne AfA-Buchung, ohne Artikel-Widget).
+ * Anlagenbuch — Anlagenkarte anlegen / bearbeiten (ohne AfA-Buchung).
+ * Optional Artikel-Verknüpfung mit Prefill aus dem Artikelstamm.
  *
  * @var array<string, mixed> $fixedAssetForm
  * @var int|null $fixedAssetId
  * @var string $fixedAssetFormMode new|edit
  * @var list<array<string, mixed>> $fixedAssetPresets
+ * @var list<array<string, mixed>> $fixedAssetArticleOptions
+ * @var string $fixedAssetArticleQuery
+ * @var array<string, mixed>|null $fixedAssetLinkedArticle
  * @var bool $canEdit
  * @var bool $dbConnected
  * @var array{type: string, message: string}|null $flash
@@ -15,11 +19,20 @@ $mode = (string) ($fixedAssetFormMode ?? 'new');
 $isEdit = $mode === 'edit';
 $id = (int) ($fixedAssetId ?? 0);
 $presets = is_array($fixedAssetPresets ?? null) ? $fixedAssetPresets : AfaCatalog::presets();
+$articleOptions = is_array($fixedAssetArticleOptions ?? null) ? $fixedAssetArticleOptions : [];
+$articleQuery = trim((string) ($fixedAssetArticleQuery ?? ''));
+$linkedArticle = is_array($fixedAssetLinkedArticle ?? null) ? $fixedAssetLinkedArticle : null;
 $methodLabels = FixedAssetRepository::methodOptions();
 $statusLabels = FixedAssetRepository::statusOptions();
 $status = (string) ($form['status'] ?? FixedAssetRepository::STATUS_ACTIVE);
+$selectedArticleId = (int) ($form['article_id'] ?? 0);
 $disabled = !$dbConnected || !$canEdit;
 $fmtMoney = static fn (float $v): string => number_format($v, 2, ',', '.') . ' €';
+$articleSearchAction = '/app?page=buchhaltung-anlagenbuch-form&action=' . ($isEdit ? 'edit' : 'new');
+if ($isEdit && $id > 0) {
+    $articleSearchAction .= '&id=' . $id;
+}
+$applyPrefillHref = $articleSearchAction . '&apply_article=1&article_id=';
 ?>
 <div class="dg-wrap dg-buchhaltung-anlagenbuch-form">
   <?php View::render('partials/flash', compact('flash')); ?>
@@ -58,6 +71,46 @@ $fmtMoney = static fn (float $v): string => number_format($v, 2, ',', '.') . ' �
     </div>
   <?php endif; ?>
 
+  <div class="dg-panel">
+    <h2 class="dg-subsection-title">Artikel verknüpfen (optional)</h2>
+    <p class="dg-field-hint"><?= View::escape(FixedAssetService::articleLinkNotice()) ?></p>
+
+    <form class="dg-form dg-ledger-filters" method="get" action="/app">
+      <input type="hidden" name="page" value="buchhaltung-anlagenbuch-form">
+      <input type="hidden" name="action" value="<?= $isEdit ? 'edit' : 'new' ?>">
+      <?php if ($isEdit && $id > 0) : ?>
+        <input type="hidden" name="id" value="<?= $id ?>">
+      <?php endif; ?>
+      <label class="dg-field dg-field--wide">
+        <span>Artikel suchen</span>
+        <input type="search" name="article_q" value="<?= View::escape($articleQuery) ?>"
+               placeholder="Nummer oder Bezeichnung"
+               <?= !$dbConnected ? ' disabled' : '' ?>>
+      </label>
+      <button type="submit" class="dg-button"<?= !$dbConnected ? ' disabled' : '' ?>>Suchen</button>
+    </form>
+
+    <?php if ($linkedArticle !== null) : ?>
+      <p class="dg-field-hint">
+        Aktuell verknüpft:
+        <strong><?= View::escape((string) ($linkedArticle['label'] ?? '')) ?></strong>
+        <?php if (!empty($linkedArticle['is_fixed_asset'])) : ?>
+          · als Anlagevermögen im Stamm gekennzeichnet
+        <?php else : ?>
+          · im Stamm nicht als Anlagevermögen gekennzeichnet (Verknüpfung trotzdem möglich)
+        <?php endif; ?>
+      </p>
+      <?php if ($canEdit && $dbConnected && $selectedArticleId > 0) : ?>
+        <p class="dg-btn-row">
+          <a class="dg-button dg-button--small"
+             href="<?= View::escape($applyPrefillHref . $selectedArticleId . ($articleQuery !== '' ? '&article_q=' . rawurlencode($articleQuery) : '')) ?>">
+            Vorschläge aus Artikel übernehmen
+          </a>
+        </p>
+      <?php endif; ?>
+    <?php endif; ?>
+  </div>
+
   <form class="dg-form dg-panel" method="post" action="/app?page=buchhaltung-anlagenbuch-form">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
     <?php if ($isEdit) : ?>
@@ -68,6 +121,30 @@ $fmtMoney = static fn (float $v): string => number_format($v, 2, ',', '.') . ' �
     <?php endif; ?>
 
     <div class="dg-form-grid">
+      <label class="dg-field dg-field--wide">
+        <span>Artikel (optional)</span>
+        <select name="article_id"<?= $disabled ? ' disabled' : '' ?>>
+          <option value="">— keiner —</option>
+          <?php
+            $seenIds = [];
+            foreach ($articleOptions as $opt) :
+                $oid = (int) ($opt['id'] ?? 0);
+                if ($oid < 1 || isset($seenIds[$oid])) {
+                    continue;
+                }
+                $seenIds[$oid] = true;
+                $optLabel = (string) ($opt['label'] ?? ('#' . $oid));
+                if (!empty($opt['is_fixed_asset'])) {
+                    $optLabel .= ' (Anlagevermögen)';
+                }
+          ?>
+            <option value="<?= $oid ?>"<?= $selectedArticleId === $oid ? ' selected' : '' ?>>
+              <?= View::escape($optLabel) ?>
+            </option>
+          <?php endforeach; ?>
+        </select>
+        <span class="dg-field-hint">Auswahl speichern verknüpft den Stamm — ohne Abschreibungsbuchung.</span>
+      </label>
       <label class="dg-field">
         <span>Anlagennummer *</span>
         <input type="text" name="asset_number" maxlength="32" required
