@@ -5,7 +5,7 @@
 > Vorhanden (nicht neu erfinden): Shop-Provision + Idempotenz **NP6 ✅** · Endnutzer-Texte/Mail **NP8 ✅** · Sofort-Provision [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) **NP0–NP11 ✅** · KDV API [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md).  
 > **Nicht** diese Serie: Stripe **live** Keys/Webhook-Ops · Abo-Kundenportal · Willkommenstext · Bestellübersicht UI · ERiC · Baulohn · IQ-Install · Cloud-ESP (Brevo/…).
 
-Stand: **2026-12-18** — **SP0–SP1 ✅** · **SP2–SP6** offen.
+Stand: **2026-12-18** — **SP0–SP2 ✅** · **SP3–SP6** offen.
 
 ---
 
@@ -21,7 +21,7 @@ Dann darf das **nicht still** untergehen: Admin wird benachrichtigt, der Fall bl
 | Webhook `checkout.session.completed` | `provisionFromSession` · bei Fail → HTTP **500** + JSON-Fehler (Stripe kann selbst retryen) |
 | Success-Seite | Best-effort erneuter Provision-Versuch · sonst Hinweis „verzögert“ |
 | Erfolg | `markProvisioned` + Log `shop_kdv_link` in `storage/stripe-provisions.json` |
-| Fail | **kein** persistenter Fail-Datensatz · **kein** Admin-Alert · **keine** eigene Retry-Queue |
+| Fail | Persistenz **SP2 ✅** (`shop/storage/stripe-provision-fail-queue.json` via `enqueueProvisionFail`) · **kein** Admin-Alert (SP3) · **keine** Retry-Worker (SP4) |
 
 ---
 
@@ -55,7 +55,7 @@ Dann darf das **nicht still** untergehen: Admin wird benachrichtigt, der Fall bl
 |----|--------|
 | SP0 | [x] 2026-12-18 Plan + TODOS/SHOP-TODO-Verweis |
 | SP1 | [x] 2026-12-18 Soll Fail-Fall + Abnahme (Docs) |
-| SP2 | [ ] Persist Fail + Queue-Schreiben |
+| SP2 | [x] 2026-12-18 Persist Fail + Queue-Schreiben |
 | SP3 | [ ] Admin-Alert |
 | SP4 | [ ] Retry-Worker + Limits |
 | SP5 | [ ] Offline-Selftest |
@@ -87,8 +87,8 @@ Webhook darf weiterhin HTTP 500 bei Fail liefern (Stripe-Retry, E5). Das **erset
 
 ### Was speichern (Queue, MVP Datei)
 
-Persistenz unter `shop/storage/` (E2), eigene Datei neben `stripe-provisions.json` (Name in SP2 festlegen).  
-Schreiben aus **Webhook** und **Success-Seite** über denselben Weg (SP2).
+Persistenz unter `shop/storage/` (E2): **`stripe-provision-fail-queue.json`** neben `stripe-provisions.json`.  
+Schreiben aus **Webhook** und **Success-Seite** über denselben Weg: `provisionFromSession` → `enqueueProvisionFail` (**SP2 ✅**).
 
 | Feld (Soll) | Inhalt | Nicht speichern |
 |-------------|--------|-----------------|
@@ -227,5 +227,5 @@ Kein Live-Stripe. Status SP6 [x]. PR ohne Merge.
 
 ## Serie
 
-**Start:** SP0–SP1 ✅. Nächster Prompt: **SP2** Persist Fail + Queue.  
+**Start:** SP0–SP2 ✅. Nächster Prompt: **SP3** Admin-Alert.  
 Nach SP6: Phase-3-Checkbox in SHOP-TODO erledigt; Phase 4/5 bleiben eigene Aufträge.
