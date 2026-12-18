@@ -270,6 +270,8 @@ spl_autoload_register(static function (string $class): void {
         'AfaCatalog' => '/src/Accounting/Acquisition/AfaCatalog.php',
         'AcquisitionCompareService' => '/src/Accounting/Acquisition/AcquisitionCompareService.php',
         'ArticleFixedAssetHooks' => '/src/Accounting/Acquisition/ArticleFixedAssetHooks.php',
+        'FixedAssetRepository' => '/src/Accounting/Acquisition/FixedAssetRepository.php',
+        'FixedAssetService' => '/src/Accounting/Acquisition/FixedAssetService.php',
         'ChartAccountCatalogNameCorrections' => '/src/Accounting/ChartAccountCatalogNameCorrections.php',
         'ChartAccountNameRepair' => '/src/Accounting/ChartAccountNameRepair.php',
         'ChartAccountApi' => '/src/Accounting/ChartAccountApi.php',
