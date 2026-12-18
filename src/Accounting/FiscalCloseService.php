@@ -25,6 +25,7 @@ final class FiscalCloseService
         $items[] = self::itemBalanceSheet($year);
         $items[] = self::itemUnbalancedVouchers($year);
         $items[] = self::itemBankOpen($year);
+        $items[] = self::itemFixedAssetDepreciation($year);
         $items[] = self::itemVacationProvision($year);
 
         return $items;
@@ -248,6 +249,103 @@ final class FiscalCloseService
                 ? 'Keine offenen Bankumsätze aus ' . $year . '.'
                 : sprintf('%d Bankumsätze aus %d noch nicht zugeordnet.', $count, $year),
             'href' => '/app?page=buchhaltung-bankabgleich',
+        ];
+    }
+
+    /**
+     * AfA vor Jahressperre prüfen/freigeben — nur Hinweis (warn), kein Auto-Buchen beim Abschluss.
+     *
+     * @return array{id: string, label: string, status: string, detail: string, href: string}
+     */
+    private static function itemFixedAssetDepreciation(int $year): array
+    {
+        $href = '/app?page=buchhaltung-anlagenbuch&year=' . $year . '&afa_year=' . $year;
+        $label = 'AfA prüfen/freigeben';
+
+        if (!class_exists('FixedAssetRepository') || !class_exists('FixedAssetDepreciationPostingService')) {
+            return [
+                'id' => 'fixed_asset_afa',
+                'label' => $label,
+                'status' => 'ok',
+                'detail' => 'Anlagenbuch nicht verfügbar — nichts zu prüfen.',
+                'href' => $href,
+            ];
+        }
+
+        try {
+            FixedAssetRepository::ensureReady();
+        } catch (Throwable) {
+            // Checklist bleibt erreichbar; Deep-Link führt zur Anlagenbuch-Seite.
+        }
+
+        if (!FixedAssetRepository::tablesReady()) {
+            return [
+                'id' => 'fixed_asset_afa',
+                'label' => $label,
+                'status' => 'ok',
+                'detail' => 'Keine Anlagenbuch-Tabellen — nichts zu prüfen.',
+                'href' => $href,
+            ];
+        }
+
+        $assets = FixedAssetRepository::list(['limit' => 1]);
+        if ($assets === []) {
+            return [
+                'id' => 'fixed_asset_afa',
+                'label' => $label,
+                'status' => 'ok',
+                'detail' => 'Keine Anlagenkarten — nichts zu prüfen.',
+                'href' => $href,
+            ];
+        }
+
+        try {
+            $preview = FixedAssetDepreciationPostingService::previewYear($year);
+        } catch (Throwable $e) {
+            return [
+                'id' => 'fixed_asset_afa',
+                'label' => $label,
+                'status' => 'warn',
+                'detail' => 'Abschreibungen für '
+                    . $year
+                    . ' konnten nicht geprüft werden — bitte im Anlagenbuch nachsehen (Abschluss bucht AfA nicht automatisch).',
+                'href' => $href,
+            ];
+        }
+
+        $pending = 0;
+        $posted = 0;
+        foreach ($preview as $row) {
+            if (!empty($row['can_post'])) {
+                $pending++;
+            }
+            if (!empty($row['already_posted'])) {
+                $posted++;
+            }
+        }
+
+        if ($pending > 0) {
+            return [
+                'id' => 'fixed_asset_afa',
+                'label' => $label,
+                'status' => 'warn',
+                'detail' => sprintf(
+                    '%d Anlage(n) ohne freigegebene Abschreibung für %d — im Anlagenbuch prüfen und ggf. freigeben (Abschluss bucht AfA nicht automatisch).',
+                    $pending,
+                    $year
+                ),
+                'href' => $href,
+            ];
+        }
+
+        return [
+            'id' => 'fixed_asset_afa',
+            'label' => $label,
+            'status' => 'ok',
+            'detail' => $posted > 0
+                ? sprintf('Abschreibungen für %d freigegeben bzw. keine offenen Beträge.', $year)
+                : sprintf('Keine offenen Abschreibungsbeträge für %d.', $year),
+            'href' => $href,
         ];
     }
 

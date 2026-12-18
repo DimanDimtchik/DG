@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: PSD2 · neuer Kontenrahmen · E-Bilanz/KSt/GewSt · degressive/Sonder-AfA · Sammelposten · Anschaffungsrechner→Inventar.
 
-Stand: **2026-12-18** — **AF0–AF8 ✅** · weiter **AF9+**.
+Stand: **2026-12-18** — **AF0–AF9 ✅** · weiter **AF10**.
 
 ---
 
@@ -48,7 +48,7 @@ Stand: **2026-12-18** — **AF0–AF8 ✅** · weiter **AF9+**.
 | AF6 | [x] 2026-12-18 Lineare AfA + GWG/Sofort (Berechnung + Selftest) |
 | AF7 | [x] 2026-12-18 AfA-Vorschau → Ledger buchen |
 | AF8 | [x] 2026-12-18 Abgang/Verkauf → Ledger `source=asset_disposal` |
-| AF9 | [ ] Jahresabschluss-Checkliste / Deep-Link |
+| AF9 | [x] 2026-12-18 Jahresabschluss-Checkliste / Deep-Link |
 | AF10 | [ ] Closeout Docs + TODOS + Smoke-Checkliste Mensch |
 
 Token: 🟢 Docs · 🟡 Service/UI · 🔴 Ops/Ledger/Jahr
@@ -157,7 +157,7 @@ Keine degressive AfA, keine Sonder-AfA, kein Sammelposten in Welle 1.
 | **AF6** | ✅ Reine Berechnung: linear / GWG / IT-Sofort für ein Jahr; Fixture-Selftest Cent-genau; noch **kein** Insert in Ledger. | 🟡 | unten |
 | **AF7** | ✅ AfA-Vorschau (Tabelle Beträge/Konten) → Button buchen → `source=depreciation`; Blockade wenn Jahr `closed`; Idempotenz je Anlage+Jahr. Selftest. | 🟡🔴 | unten |
 | **AF8** | ✅ Abgang: Status `disposed`, Vorschau Restbuchwert/Buchungssätze → bestätigen → `source=asset_disposal`. Keine AfA nach Abgang. Selftest. | 🟡🔴 | unten |
-| **AF9** | `FiscalCloseService`-Checkliste: Punkt „AfA prüfen/freigeben“ mit Link zur Anlagenbuch-Seite (Jahr-Filter); `closeYear` unverändert ohne Auto-AfA. | 🟡 | unten |
+| **AF9** | ✅ `FiscalCloseService`-Checkliste: Punkt „AfA prüfen/freigeben“ mit Link zur Anlagenbuch-Seite (Jahr-Filter); `closeYear` unverändert ohne Auto-AfA. | 🟡 | unten |
 | **AF10** | Closeout: Statushaken; `TODOS.md` / D1 / ARTIKEL-Zeile; Smoke-Checkliste Mensch; keine Secrets. | 🟢 | unten |
 
 ---
@@ -340,6 +340,7 @@ Ziel: Welle 1 Anlagenbuch ist dokumentiert und abnahmefähig.
 | `FixedAssetDepreciationCalculator` | Jahres-AfA linear / GWG / IT-Sofort (AF6); Selftest `bin/anlagenbuch-af6-selftest.php` — kein Ledger |
 | `FixedAssetDepreciationPostingService` | AfA-Vorschau + Freigabe Ledger `source=depreciation` (AF7); Closed-Year-Sperre; Event+Cache; Selftest `bin/anlagenbuch-af7-selftest.php` |
 | `FixedAssetDisposalPostingService` | Abgang-Vorschau + Freigabe Ledger `source=asset_disposal` (AF8); Status `disposed`; keine AfA danach; Selftest `bin/anlagenbuch-af8-selftest.php` |
+| `FiscalCloseService::itemFixedAssetDepreciation` | Pre-Close-Punkt „AfA prüfen/freigeben“ + Deep-Link `buchhaltung-anlagenbuch&year=&afa_year=` (AF9); Selftest `bin/anlagenbuch-af9-selftest.php` — `closeYear` ohne Auto-AfA |
 | `views/modules/buchhaltung-anlagenbuch.php` | Liste + Filter (AF3) + Beleg-Vorschläge (AF5) + AfA-Vorschau/Buchen (AF7) |
 | `views/modules/buchhaltung-anlagenbuch-form.php` | Anlegen / Bearbeiten Stammdaten (AF3) + Artikel-Verknüpfung (AF4) + Herkunftsbeleg (AF5) + Abgang-Vorschau/Buchen (AF8) |
 
@@ -347,5 +348,5 @@ Ziel: Welle 1 Anlagenbuch ist dokumentiert und abnahmefähig.
 
 ## Serie
 
-**AF0–AF8 ✅.** Nächster Chat: **AF9** (FiscalCloseService-Checkliste + Deep-Link Anlagenbuch).  
-Prompt AF9 oben 1:1 kopieren.
+**AF0–AF9 ✅.** Nächster Chat: **AF10** (Closeout Docs + Smoke-Checkliste Mensch).  
+Prompt AF10 oben 1:1 kopieren.
