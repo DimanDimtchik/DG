@@ -5,15 +5,14 @@ declare(strict_types=1);
  * GEX Shared-Core Provision für Auto-Subdomains (DS6).
  *
  * Plant Instanz-Hülle + nginx-vHost + Cert-Befehl (kein KAS).
- * Live-Apply nur explizit (CLI-Skript / apply=true auf dem Server) —
- * Standard ist Plan/Dry-Run. DNS/TLS gemäß DS5.
+ * Low-Level: Apply nur mit apply=true (CLI/Gate). Kauf/Gate-Default = Live-Apply (NP5).
  * NP4: bei Apply automatisch MariaDB-DB/User + Instanz-`database.local.php`
  * (+ Storage-Rechte); Secrets nicht loggen.
  *
  * @see docs/KUNDE-SUBDOMAIN-REST-PLAN.md
  * @see docs/KUNDE-SUBDOMAIN-DS5-DNS-TLS.md
  * @see docs/SHARED-CORE-REST-PLAN.md SC5a
- * @see docs/NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md NP4
+ * @see docs/NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md NP4 · NP5
  */
 final class KdvGexProvisionService
 {
@@ -23,6 +22,10 @@ final class KdvGexProvisionService
     public const DEFAULT_PHP_FPM = 'unix:/run/php/php8.5-fpm.sock';
     public const DEFAULT_NGINX_AVAILABLE = '/etc/nginx/sites-available';
     public const DEFAULT_NGINX_ENABLED = '/etc/nginx/sites-enabled';
+    /** GEX45 IPv4 (DS5 / NP3 Wildcard-Ziel). */
+    public const DEFAULT_IPV4 = '2.29.242.28';
+    /** GEX45 IPv6. */
+    public const DEFAULT_IPV6 = '2a01:4f9:3120:23ae::2';
 
     /**
      * @param array{
@@ -36,6 +39,7 @@ final class KdvGexProvisionService
      *   allow_custom_fqdn?: bool,
      *   apply?: bool,
      *   tls?: bool,
+     *   skip_nginx_reload?: bool,
      *   mariadb_skip_server?: bool,
      *   mariadb_admin_pdo?: PDO
      * } $opts
@@ -171,6 +175,90 @@ final class KdvGexProvisionService
         return KdvGexMariaDbProvision::databaseNameForFqdn($fqdn);
     }
 
+    /**
+     * Erwartete Host-IPs für „DNS zeigt auf GEX“ (Env überschreibbar für Tests/Ops).
+     *
+     * @return list<string>
+     */
+    public static function expectedHostIps(): array
+    {
+        $v4 = trim((string) (getenv('DG_GEX_IPV4') ?: self::DEFAULT_IPV4));
+        $v6 = trim((string) (getenv('DG_GEX_IPV6') ?: self::DEFAULT_IPV6));
+        $out = [];
+        if ($v4 !== '') {
+            $out[] = $v4;
+        }
+        if ($v6 !== '') {
+            $out[] = $v6;
+        }
+
+        return $out;
+    }
+
+    /**
+     * A/AAAA des FQDN auflösen (ohne Secrets).
+     *
+     * @return list<string>
+     */
+    public static function resolveHostIps(string $fqdn): array
+    {
+        $fqdn = self::normalizeFqdn($fqdn);
+        if ($fqdn === '' || !function_exists('dns_get_record')) {
+            return [];
+        }
+        try {
+            $records = @dns_get_record($fqdn, DNS_A | DNS_AAAA);
+        } catch (Throwable) {
+            return [];
+        }
+        if (!is_array($records)) {
+            return [];
+        }
+        $ips = [];
+        foreach ($records as $rec) {
+            if (!is_array($rec)) {
+                continue;
+            }
+            if (!empty($rec['ip'])) {
+                $ips[] = (string) $rec['ip'];
+            }
+            if (!empty($rec['ipv6'])) {
+                $ips[] = (string) $rec['ipv6'];
+            }
+        }
+
+        return array_values(array_unique($ips));
+    }
+
+    /**
+     * True, wenn mindestens eine aufgelöste IP der GEX-Ziel-IP entspricht.
+     * $resolvedIps = Injektion für Offline-Tests (kein Live-DNS).
+     *
+     * @param list<string>|null $resolvedIps
+     */
+    public static function dnsPointsToGex(string $fqdn, ?array $resolvedIps = null): bool
+    {
+        $fqdn = self::normalizeFqdn($fqdn);
+        if ($fqdn === '') {
+            return false;
+        }
+        $expected = [];
+        foreach (self::expectedHostIps() as $ip) {
+            $expected[strtolower($ip)] = true;
+        }
+        if ($expected === []) {
+            return false;
+        }
+        $ips = $resolvedIps ?? self::resolveHostIps($fqdn);
+        foreach ($ips as $ip) {
+            if (isset($expected[strtolower(trim((string) $ip))])) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public static function nginxTemplatePath(): string
     {
         $root = defined('DG_ROOT') ? DG_ROOT : dirname(__DIR__, 2);
@@ -293,10 +381,11 @@ final class KdvGexProvisionService
                     throw new RuntimeException('sites-enabled Symlink fehlgeschlagen.');
                 }
             }
+            $reloadDetail = self::maybeReloadNginx($opts, $nginxAvailablePath);
             $steps[] = [
                 'step' => 'nginx-vHost',
                 'ok' => true,
-                'detail' => $nginxAvailablePath,
+                'detail' => $nginxAvailablePath . ($reloadDetail !== '' ? ' · ' . $reloadDetail : ''),
             ];
         } catch (Throwable $e) {
             $steps[] = [
@@ -395,6 +484,46 @@ final class KdvGexProvisionService
             'steps' => $steps,
             'error' => null,
         ]);
+    }
+
+    /**
+     * nginx -t + reload nach vHost-Schreiben (Live auf GEX).
+     * Temp-/Dev-Pfade und skip_nginx_reload überspringen den Reload.
+     *
+     * @param array<string, mixed> $opts
+     */
+    private static function maybeReloadNginx(array $opts, string $nginxAvailablePath): string
+    {
+        if (!empty($opts['skip_nginx_reload'])) {
+            return 'Reload übersprungen (skip_nginx_reload)';
+        }
+        $defaultAvail = self::normalizePath(self::DEFAULT_NGINX_AVAILABLE);
+        $usedAvail = self::normalizePath((string) ($opts['nginx_available'] ?? self::DEFAULT_NGINX_AVAILABLE));
+        if ($usedAvail !== $defaultAvail) {
+            return 'Reload übersprungen (kein Produktiv-nginx-Pfad)';
+        }
+        if (!is_dir($defaultAvail)) {
+            return 'Reload übersprungen (sites-available fehlt)';
+        }
+
+        $testOut = [];
+        $testCode = 1;
+        @exec('nginx -t 2>&1', $testOut, $testCode);
+        if ($testCode !== 0) {
+            throw new RuntimeException(
+                'nginx -t fehlgeschlagen: ' . trim(implode(' ', $testOut))
+            );
+        }
+        $reloadOut = [];
+        $reloadCode = 1;
+        @exec('systemctl reload nginx 2>&1', $reloadOut, $reloadCode);
+        if ($reloadCode !== 0) {
+            throw new RuntimeException(
+                'nginx reload fehlgeschlagen: ' . trim(implode(' ', $reloadOut))
+            );
+        }
+
+        return 'nginx getestet und neu geladen';
     }
 
     /**

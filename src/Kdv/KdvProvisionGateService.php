@@ -4,6 +4,7 @@ declare(strict_types=1);
 /**
  * Multi-Firma MF7b: Provision-Gates (Spec MF7a) vor KdvDeployService::provision.
  * Default-Engine: GEX Shared-Core-Hülle (DS6 / KB13) — All-Inkl-Full-Tree nur Legacy.
+ * NP5: nach Kauf/Gate Live-Apply Default; Dry-Run nur explizit; TLS wenn DNS→GEX.
  */
 final class KdvProvisionGateService
 {
@@ -257,8 +258,49 @@ final class KdvProvisionGateService
     }
 
     /**
-     * Führt Gates + Provision aus. Default: GEX Shared-Core (Dry-Run/Plan).
-     * Legacy All-Inkl-Full-Tree nur mit engine=kas.
+     * NP5: Live-Apply nach Kauf/Gate ist Default.
+     * Dry-Run nur mit gex_dry_run=true oder explizit gex_apply=false.
+     *
+     * @param array<string, mixed> $opts
+     */
+    public static function resolveGexApply(array $opts): bool
+    {
+        if (array_key_exists('gex_apply', $opts)) {
+            return !empty($opts['gex_apply']);
+        }
+        if (!empty($opts['gex_dry_run'])) {
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * TLS: explizit gex_tls, sonst bei Apply wenn DNS auf GEX zeigt.
+     * $resolvedIps = Injektion für Offline-Tests.
+     *
+     * @param array<string, mixed> $opts
+     * @param list<string>|null $resolvedIps
+     */
+    public static function resolveGexTls(
+        array $opts,
+        string $domain,
+        bool $apply,
+        ?array $resolvedIps = null
+    ): bool {
+        if (!$apply) {
+            return false;
+        }
+        if (array_key_exists('gex_tls', $opts)) {
+            return !empty($opts['gex_tls']);
+        }
+
+        return KdvGexProvisionService::dnsPointsToGex($domain, $resolvedIps);
+    }
+
+    /**
+     * Führt Gates + Provision aus. Default: GEX Shared-Core mit Live-Apply (NP5).
+     * Dry-Run nur explizit (gex_dry_run / gex_apply=false). Legacy All-Inkl nur engine=kas.
      *
      * @param array{
      *   mode?: 'auto'|'manual',
@@ -267,7 +309,9 @@ final class KdvProvisionGateService
      *   kas_pass?: string,
      *   confirm_dns?: bool,
      *   gex_apply?: bool,
-     *   gex_tls?: bool
+     *   gex_dry_run?: bool,
+     *   gex_tls?: bool,
+     *   gex_resolved_ips?: list<string>
      * } $opts
      * @return array{
      *   ok: bool,
@@ -360,8 +404,12 @@ final class KdvProvisionGateService
                 $loginUrl = 'https://' . $domain . '/login';
             }
 
-            $gexApply = !empty($opts['gex_apply']);
-            $gexTls = !empty($opts['gex_tls']);
+            $gexApply = self::resolveGexApply($opts);
+            $resolvedIps = null;
+            if (isset($opts['gex_resolved_ips']) && is_array($opts['gex_resolved_ips'])) {
+                $resolvedIps = array_values(array_map('strval', $opts['gex_resolved_ips']));
+            }
+            $gexTls = self::resolveGexTls($opts, $domain, $gexApply, $resolvedIps);
             $gexPlan = KdvGexProvisionService::buildPlan($domain, [
                 'customer_id' => $customerId,
                 'allow_custom_fqdn' => !$autoSubdomain,
@@ -397,13 +445,10 @@ final class KdvProvisionGateService
                 ];
             }
             if (empty($gexPlan['applied'])) {
-                $applyHint = $autoSubdomain
-                    ? 'bash bin/gex-provision-kunde-instance.sh --fqdn ' . $domain . ' --apply (TLS mit Freigabe)'
-                    : 'Hülle auf GEX anlegen (Ops) — Install-URL danach erreichbar';
                 $steps[] = [
                     'step' => 'GEX Apply',
                     'ok' => true,
-                    'detail' => 'Dry-Run / Plan — Live: ' . $applyHint,
+                    'detail' => 'Dry-Run / Plan — Live-Apply beim nächsten Lauf ohne „Nur planen“.',
                 ];
             }
             $steps[] = [
@@ -420,14 +465,19 @@ final class KdvProvisionGateService
             ];
 
             $message = !empty($gexPlan['applied'])
-                ? 'GEX-Hülle angelegt. Install-URL bereit — nach Wizard Status „CRM installiert“ setzen.'
-                : 'GEX-Hülle/vHost geplant (Dry-Run). Install-URL bereit — Live-Apply nur mit Freigabe.';
+                ? (
+                    $gexTls
+                        ? 'GEX-Hülle angelegt (TLS versucht). Install-URL bereit — nach Wizard Status „CRM installiert“ setzen.'
+                        : 'GEX-Hülle angelegt. Install-URL bereit — TLS sobald DNS auf den Server zeigt; nach Wizard Status „CRM installiert“ setzen.'
+                )
+                : 'GEX-Hülle/vHost geplant (Dry-Run). Für Live-Bereitstellung ohne „Nur planen“ erneut ausführen.';
             $result = [
                 'success' => true,
                 'auto_subdomain' => $autoSubdomain,
                 'engine' => self::ENGINE_GEX,
                 'gex_plan' => true,
                 'gex_applied' => !empty($gexPlan['applied']),
+                'gex_tls' => $gexTls,
                 'domain' => $domain,
                 'login_url' => $loginUrl,
                 'install_url' => $installUrl,

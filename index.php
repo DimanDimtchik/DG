@@ -12268,15 +12268,21 @@ switch ($path) {
                     header('Location: /app?page=kdv-provision&id=' . $provisionId, true, 302);
                     exit;
                 }
-                $prov = KdvProvisionGateService::run($provisionId, [
+                $provOpts = [
                     'mode' => ((string) ($customer['firm_relation'] ?? '') === 'nachfolger') ? 'auto' : 'manual',
                     'engine' => strtolower(trim((string) ($_POST['engine'] ?? 'gex'))) === 'kas' ? 'kas' : 'gex',
                     'kas_login' => trim((string) ($_POST['kas_login'] ?? '')),
                     'kas_pass' => (string) ($_POST['kas_pass'] ?? ''),
                     'confirm_dns' => !empty($_POST['confirm_dns']),
-                    'gex_apply' => !empty($_POST['gex_apply']),
-                    'gex_tls' => !empty($_POST['gex_tls']),
-                ]);
+                ];
+                // NP5: Live-Apply Default; Dry-Run nur mit Checkbox „Nur planen“
+                if (!empty($_POST['gex_dry_run'])) {
+                    $provOpts['gex_dry_run'] = true;
+                }
+                if (array_key_exists('gex_tls', $_POST)) {
+                    $provOpts['gex_tls'] = !empty($_POST['gex_tls']);
+                }
+                $prov = KdvProvisionGateService::run($provisionId, $provOpts);
                 if ($prov['result'] !== null) {
                     $result = $prov['result'];
                 } elseif (!$prov['ok']) {

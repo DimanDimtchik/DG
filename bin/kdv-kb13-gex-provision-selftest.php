@@ -187,10 +187,12 @@ kb13_ok(str_contains($gateSrc, 'ENGINE_GEX'), 'GateService ENGINE_GEX');
 kb13_ok(str_contains($gateSrc, 'markCrmInstalled'), 'GateService markCrmInstalled');
 kb13_ok(str_contains($gateSrc, 'runGex'), 'GateService runGex');
 kb13_ok(str_contains($gateSrc, 'runKasLegacy'), 'GateService runKasLegacy');
+kb13_ok(str_contains($gateSrc, 'resolveGexApply'), 'GateService resolveGexApply (NP5)');
 
 $apiSrc = (string) file_get_contents($root . '/src/Kdv/KdvProvisionApi.php');
 kb13_ok(str_contains($apiSrc, 'ENGINE_GEX'), 'API nutzt GEX-Default');
 kb13_ok(!str_contains($apiSrc, 'Die technische Bereitstellung folgt'), 'API ohne „folgt“-Text');
+kb13_ok(str_contains($apiSrc, 'gex_applied'), 'API meldet gex_applied');
 
 $script = $root . '/bin/gex-provision-kunde-instance.sh';
 kb13_ok(is_readable($script), 'gex-provision-kunde-instance.sh lesbar');

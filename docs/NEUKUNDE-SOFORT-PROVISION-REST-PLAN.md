@@ -5,7 +5,7 @@
 > Vorhanden (nicht neu erfinden): Auto-Host [`KUNDE-SUBDOMAIN-REST-PLAN.md`](KUNDE-SUBDOMAIN-REST-PLAN.md) **DS0–DS8 ✅** · DNS/TLS Spec [`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md) · KDV/GEX [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) **KB13/SI*** · Shared Core [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) · Shop [`SHOP-TODO.md`](SHOP-TODO.md) · Install-Interview [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) **IM*** ✅.  
 > **Nicht** diese Serie: IQ-Produktiv-Cutover-Ops als Selbstzweck ([`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) IC*) · ERiC · LDAP-Gerätetest · Domainverkauf/Registrar · On-Prem-SSH-Install auf Kundenrechnern · Cloud-ESP.
 
-Stand: **2026-12-18** — **NP0 ✅** · **NP1 ✅** · **NP2 ✅** · **NP3 ✅** · **NP4 ✅** · **NP5–NP11** offen.
+Stand: **2026-12-18** — **NP0 ✅** · **NP1 ✅** · **NP2 ✅** · **NP3 ✅** · **NP4 ✅** · **NP5 ✅** · **NP6–NP11** offen.
 
 ---
 
@@ -63,7 +63,7 @@ Stand: **2026-12-18** — **NP0 ✅** · **NP1 ✅** · **NP2 ✅** · **NP3 ✅
 | NP2 | [x] 2026-12-18 Soll-Ablauf A/B + Abnahmekriterien (Docs) |
 | NP3 | [x] 2026-12-18 Live Wildcard `*.ganz-soft.de` → GEX (Freigabe) |
 | NP4 | [x] 2026-12-18 Auto-MariaDB + Instanz-Locals bei GEX-Provision |
-| NP5 | [ ] Live-Apply Default nach Kauf (nicht nur Dry-Run) |
+| NP5 | [x] 2026-12-18 Live-Apply Default nach Kauf (nicht nur Dry-Run) |
 | NP6 | [ ] Shop: bezahlt → Provision idempotent + Install-URL |
 | NP7 | [ ] Weg B: DNS-Anleitung + Wartezustand + LE wenn grün |
 | NP8 | [ ] Endnutzer-Texte Shop/Mail/KDV (ohne Plan-Codes) |
@@ -83,16 +83,16 @@ Token: 🟢 Docs · 🟡 Code · 🔴 Ops/Freigabe
 | Schritt | Ist | Soll (Sofort-Install) | Lücke | NP* |
 |---------|-----|------------------------|-------|-----|
 | **1 · Shop-Kauf** | Checkout + Stripe-Webhook/`success` rufen `POST /api/kdv/provision` · Session-Idempotenz (`stripe-provisions.json`) · Success zeigt eher **Login**-URL/Domain | Bezahlt → **eine** Provision · Kunde sieht **Install-URL** (`…/install.php`) · Mail optional · Stripe live nur bewusst | Live-Keys/Webhook-Ops · Success/Mail priorisieren Install-URL · Retry/Alert bei Fail · Shop-Todo Phase 3 Abnahme | **NP6** · Texte **NP8** |
-| **2 · KDV API/Akte** | `KdvProvisionApi` legt Kunde an · Auto-Host bei leerer Domain (DS3/4) · Engine-Default **GEX** (KB13) · Antwort enthält `install_url` · Status → `dns_pending` | Idempotent · GEX-Default · Install-URL in API + Akte · kein Full-Tree | Live-Apply-Flag fehlt am API-Default (`gex_apply` aus) · Doppelkauf über Sessions abgedeckt, Kauf-Id über Shop noch härten | **NP5** · **NP6** |
-| **3 · GEX-Hülle** | `KdvGexProvisionService` + `gex-provision-kunde-instance.sh`: Plan/Dry-Run Default · `--apply` legt Hülle/`public/install.php`/nginx an (SI1/DS6) · Probe `99999` Apply+TLS ✅ | Nach Kauf **automatisch** Apply (idempotent) · Dry-Run nur noch explizit | Auto-Apply nach Bestellung fehlt (nur Plan/Hinweis-Schritt) | **NP5** |
+| **2 · KDV API/Akte** | `KdvProvisionApi` legt Kunde an · Auto-Host bei leerer Domain (DS3/4) · Engine-Default **GEX** (KB13) · Antwort enthält `install_url` · Status → `dns_pending` · **NP5 ✅** Live-Apply Default | Idempotent · GEX-Default · Install-URL in API + Akte · kein Full-Tree | Doppelkauf über Sessions abgedeckt, Kauf-Id über Shop noch härten · Success/Mail Install-URL | **NP6** |
+| **3 · GEX-Hülle** | `KdvGexProvisionService` + Gate/API: **NP5 ✅** Live-Apply Default · Dry-Run nur `gex_dry_run` · Shell CLI weiter `--apply` · Probe `99999` Apply+TLS ✅ | Nach Kauf **automatisch** Apply (idempotent) · Dry-Run nur noch explizit | — | **NP5** |
 | **4 · MariaDB + Locals** | **NP4 ✅** Apply: DB/User + Instanz-`database.local.php` (+ Storage) · Install nutzt vorbereitete Locals · Admin via Env/`mariadb-admin.local.php` | Bei GEX-Provision: DB/User + Locals automatisch · Secrets nicht loggen | Live-Admin-Datei auf GEX falls Socket-Root fehlt (Ops) | **NP4** |
 | **5 · DNS Weg A** | **NP3 ✅** Wildcard A/AAAA `*.ganz-soft.de` → GEX · reserved Mail/www explizit All-Inkl · neue IDs ohne Einzel-A | Zone-Wildcard live · neue `{id}` ohne Einzel-A erreichbar · reserved Labels explizit · Catch-all ohne Tenant-Leak | — | **NP3** |
 | **6 · DNS/TLS Weg B** | Custom-FQDN in KDV/`allow_custom_fqdn` planbar · Status „DNS ausstehend“ · `confirm_dns` vor allem Legacy-KAS | Kunde setzt A(+www) auf GEX · klare Anleitung · Poll/Check · LE + Install erst wenn A=GEX · kein SSH | DNS-Check/Warte-UI/LE-Trigger Produktpfad | **NP7** · Texte **NP8** · optional Smoke **NP10** |
-| **7 · TLS (LE)** | Pro Host HTTP-01 (`certbot --nginx`) · Skript `--tls` · an Probe OK | TLS sobald DNS greift (A: nach Wildcard/Apply; B: nach grünem Check) | An Kauf gekoppelter TLS-Lauf fehlt; hängt an Apply + DNS | **NP5** · **NP7** · Smoke **NP9/10** |
+| **7 · TLS (LE)** | Pro Host HTTP-01 · **NP5 ✅** Auto-TLS wenn DNS→GEX · Skript `--tls` · Probe OK | TLS sobald DNS greift (A: nach Wildcard/Apply; B: nach grünem Check) | Weg-B Poll/Warte-UI noch NP7 | **NP7** · Smoke **NP9/10** |
 | **8 · `/install.php`** | Stub auf Hülle (SI*) · Wizard IM* + DS7-Texte ✅ · Lock `.installed` | Öffentliche `https://…/install.php` im normalen Browser ohne Tricks | Öffentliche Erreichbarkeit = DNS+Hülle+TLS; Smoke Weg A noch offen | **NP9** (A) · **NP10** (B opt.) |
 | **All-Inkl KAS** | Legacy-Engine `kas` / Ops-Skripte | **nicht** Neukunden-Default | bewusst Legacy belassen | — |
 
-**Engpass-Kurzformel:** Wizard und API sind da — Wildcard **NP3 ✅** · Auto-DB **NP4 ✅** · **öffentliche Kette** bricht noch an Live-Apply (**NP5**) und Shop-Install-URL/Live (**NP6**); Weg B extra an DNS-Wartezustand (**NP7**).
+**Engpass-Kurzformel:** Wizard und API sind da — Wildcard **NP3 ✅** · Auto-DB **NP4 ✅** · Live-Apply **NP5 ✅** · **öffentliche Kette** bricht noch an Shop-Install-URL/Live (**NP6**); Weg B extra an DNS-Wartezustand (**NP7**).
 
 ---
 
@@ -292,9 +292,24 @@ Kein Live-Ops. Status NP11 [x]. PR ohne Merge.
 
 ## Serie
 
-**Start:** NP0–NP4 ✅. Nächster Prompt: **NP5** (Live-Apply Default nach Kauf).  
+**Start:** NP0–NP5 ✅. Nächster Prompt: **NP6** (Shop bezahlt → Provision + Install-URL).  
 Live-DNS/Apply/All-Inkl-Löschen nur mit Freigabe-Satz (NP9/NP10).  
 IQ-Cutover-Ops nicht mit NP* vermischen, außer NP10 bewusst als Weg-B-Smoke.
+
+### NP5 — Ergebnis (2026-12-18)
+
+| Check | Nachweis |
+|-------|----------|
+| Gate-Default | `resolveGexApply`: Apply an; Dry-Run nur `gex_dry_run` / `gex_apply=false` |
+| API/Kauf | `KdvProvisionApi` → Gate ohne Dry-Run → Live-Apply; Antwort `gex_applied` |
+| TLS | Auto wenn A/AAAA ∈ GEX-IPs (`dnsPointsToGex`); explizit `gex_tls` überschreibt |
+| nginx | Apply: `nginx -t` + reload (nicht bei Temp-Pfaden / `skip_nginx_reload`) |
+| UI | „GEX-Bereitstellung starten“ · Checkbox „Nur planen“ · ohne Plan-Codes |
+| Idempotenz | zweiter Apply ok (Stubs/vHost nur anlegen wenn fehlend) |
+| Selftest | `php bin/np5-live-apply-selftest.php` |
+| CLI-Shell | weiter Dry-Run Default + `--apply` (Ops-Werkzeug, nicht Kaufpfad) |
+
+**Nicht** Teil von NP5: Shop-Success/Mail Install-URL (**NP6**) · Weg-B DNS-Warte-UI (**NP7**) · öffentlicher Smoke (**NP9**).
 
 ### NP4 — Ergebnis (2026-12-18)
 
