@@ -496,6 +496,24 @@ final class KdvProvisionGateService
                 'steps' => $steps,
                 'message' => $message,
             ] + $dnsFields;
+            $result['customer_message'] = KdvNeukundeCopy::customerMessageFromProvision($result);
+
+            $mailStep = KdvNeukundeMail::sendAfterProvisionIfNeeded(
+                $customerId,
+                $customer,
+                $result,
+                [
+                    'skip_mail' => !empty($opts['skip_mail']),
+                ]
+            );
+            $steps[] = [
+                'step' => (string) $mailStep['step'],
+                'ok' => !empty($mailStep['ok']),
+                'detail' => (string) $mailStep['detail'],
+            ];
+            $result['steps'] = $steps;
+            $result['install_mail_sent'] = !empty($mailStep['sent']);
+
             self::remember($customerId, [
                 'ok' => true,
                 'message' => $message,

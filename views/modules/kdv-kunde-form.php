@@ -457,7 +457,7 @@ $pageLead = $isEdit
     <?php if ($dnsShowWait) : ?>
       <div class="dg-panel dg-mt-3" id="kdv-dns-warte">
         <h3 class="dg-subsection-title">
-          DNS
+          <?= View::escape(KdvNeukundeCopy::labelDnsPendingTitle()) ?>
           <?php if ($dnsInstallReady) : ?>
             <span class="dg-badge dg-badge--ok">bereit</span>
           <?php else : ?>
@@ -490,7 +490,7 @@ $pageLead = $isEdit
           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
           <input type="hidden" name="kdv_provision_action" value="dns_check">
           <div class="dg-form-actions">
-            <button class="dg-button dg-button--primary" type="submit">DNS prüfen</button>
+            <button class="dg-button dg-button--primary" type="submit"><?= View::escape(KdvNeukundeCopy::labelDnsCheck()) ?></button>
           </div>
         </form>
       </div>
@@ -498,12 +498,12 @@ $pageLead = $isEdit
 
     <?php if ($provInstall !== null && in_array((string) ($c['status'] ?? ''), ['neu', 'dns_pending', 'installiert'], true)) : ?>
       <p>
-        Install-URL:
+        <?= View::escape(KdvNeukundeCopy::labelInstallPage()) ?>:
         <?php if ($dnsShowWait && !$dnsInstallReady) : ?>
           <span class="dg-badge dg-badge--pending">warten auf DNS</span>
           <code><?= View::escape($provInstall) ?></code>
         <?php else : ?>
-          <a class="dg-button dg-button--small" href="<?= View::escape($provInstall) ?>" target="_blank" rel="noopener">Zur Installation</a>
+          <a class="dg-button dg-button--small" href="<?= View::escape($provInstall) ?>" target="_blank" rel="noopener"><?= View::escape(KdvNeukundeCopy::labelInstallCta()) ?></a>
           <span class="dg-muted"><?= View::escape($provInstall) ?></span>
         <?php endif; ?>
       </p>

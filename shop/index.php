@@ -278,11 +278,11 @@ switch ($path) {
             $sess = ShopStripe::retrieveSession($sessionId);
             if ($sess['ok'] && (($sess['data']['payment_status'] ?? '') === 'paid' || ($sess['data']['status'] ?? '') === 'complete')) {
                 $ok = true;
-                $message = 'Zahlung bestätigt. Die Einrichtung Ihres CRM startet automatisch.';
+                $message = ShopNeukundeCopy::paidStarting();
                 // Best-effort provision if webhook delayed (idempotent)
                 $prov = ShopStripe::provisionFromSession($sess['data'] ?? []);
                 if (!$prov['ok']) {
-                    $message .= ' Die Installationsseite folgt in Kürze – Support: ' . $contactEmail . '.';
+                    $message = ShopNeukundeCopy::provisionDelayed($contactEmail);
                 } else {
                     $provResp = ShopStripe::normalizeProvisionResponse(
                         is_array($prov['response'] ?? null) ? $prov['response'] : []
@@ -308,11 +308,11 @@ switch ($path) {
                         $crmDomain = null;
                     }
                     if ($installReady && $installUrl !== null) {
-                        $message = 'Zahlung bestätigt. Öffnen Sie die Installationsseite, um Ihr CRM einzurichten.';
+                        $message = ShopNeukundeCopy::paidInstallReady();
                     } elseif (!$installReady && $dnsStatus !== 'managed') {
-                        $message = 'Zahlung bestätigt. Bitte setzen Sie den DNS-Eintrag — danach die Installation freischalten.';
+                        $message = ShopNeukundeCopy::paidDnsPending();
                     } elseif ($loginUrl !== null) {
-                        $message = 'Zahlung bestätigt. Ihr CRM ist unter der zugewiesenen Adresse erreichbar.';
+                        $message = ShopNeukundeCopy::paidLoginOnly();
                     }
                 }
                 unset($_SESSION['shop_checkout_draft']);

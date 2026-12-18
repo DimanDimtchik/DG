@@ -602,6 +602,8 @@ spl_autoload_register(static function (string $class): void {
         'KdvGexProvisionService' => '/src/Kdv/KdvGexProvisionService.php',
         'KdvGexMariaDbProvision' => '/src/Kdv/KdvGexMariaDbProvision.php',
         'KdvWegBDnsService' => '/src/Kdv/KdvWegBDnsService.php',
+        'KdvNeukundeCopy' => '/src/Kdv/KdvNeukundeCopy.php',
+        'KdvNeukundeMail' => '/src/Kdv/KdvNeukundeMail.php',
         'BackupService' => '/src/Backup/BackupService.php',
         'LoginThrottle' => '/src/Security/LoginThrottle.php',
         'SecurityHeaders' => '/src/Security/SecurityHeaders.php',

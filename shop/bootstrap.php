@@ -15,5 +15,6 @@ require_once SHOP_ROOT . '/src/ShopCookieConsent.php';
 require_once SHOP_ROOT . '/src/ShopAccountApi.php';
 require_once SHOP_ROOT . '/src/ShopAccountSession.php';
 require_once SHOP_ROOT . '/src/ShopStripe.php';
+require_once SHOP_ROOT . '/src/ShopNeukundeCopy.php';
 
 ShopApp::boot();

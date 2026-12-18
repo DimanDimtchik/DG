@@ -40,11 +40,11 @@ $waitingDns = $ok && !$installReady && $dnsStatus !== 'managed' && ($installUrl 
 
     <?php if ($waitingDns) : ?>
       <div class="shop-alert" role="status">
-        <p><strong>DNS noch ausstehend</strong></p>
+        <p><strong><?= ShopView::escape(ShopNeukundeCopy::labelDnsPendingTitle()) ?></strong></p>
         <p><?= ShopView::escape(
             $dnsWaitMessage !== ''
                 ? $dnsWaitMessage
-                : 'Bitte setzen Sie den A-Record Ihrer Domain auf unseren Server. Solange das noch nicht wirkt, ist die Installation nicht kaputt — nur noch nicht erreichbar.'
+                : ShopNeukundeCopy::dnsWaitFallback()
         ) ?></p>
         <?php if ($dnsInstructions !== null) : ?>
           <p><?= ShopView::escape((string) ($dnsInstructions['summary'] ?? '')) ?></p>
@@ -64,7 +64,7 @@ $waitingDns = $ok && !$installReady && $dnsStatus !== 'managed' && ($installUrl 
           <?php endif; ?>
         <?php endif; ?>
         <?php if ($installUrl !== '') : ?>
-          <p class="shop-vat">Installationsadresse (nach DNS): <code><?= ShopView::escape($installUrl) ?></code></p>
+          <p class="shop-vat">Installationsseite (nach DNS): <code><?= ShopView::escape($installUrl) ?></code></p>
         <?php endif; ?>
       </div>
       <?php if ($dnsCheckError !== '') : ?>
@@ -76,10 +76,10 @@ $waitingDns = $ok && !$installReady && $dnsStatus !== 'managed' && ($installUrl 
       <?php if ($waitingDns && !empty($sessionId)) : ?>
         <form method="post" action="/checkout/dns-check" class="shop-inline-form">
           <input type="hidden" name="session_id" value="<?= ShopView::escape((string) $sessionId) ?>">
-          <button class="shop-btn shop-btn--primary" type="submit">DNS prüfen</button>
+          <button class="shop-btn shop-btn--primary" type="submit"><?= ShopView::escape(ShopNeukundeCopy::labelDnsCheck()) ?></button>
         </form>
       <?php elseif ($installUrl !== '' && $installReady) : ?>
-        <a class="shop-btn shop-btn--primary" href="<?= ShopView::escape($installUrl) ?>">Zur Installation</a>
+        <a class="shop-btn shop-btn--primary" href="<?= ShopView::escape($installUrl) ?>"><?= ShopView::escape(ShopNeukundeCopy::labelInstallCta()) ?></a>
       <?php endif; ?>
       <?php if ($loginUrl !== '') : ?>
         <a class="shop-btn <?= ($installUrl !== '' && $installReady) || $waitingDns ? 'shop-btn--ghost' : 'shop-btn--primary' ?>" href="<?= ShopView::escape($loginUrl) ?>">Zur CRM-Anmeldung</a>

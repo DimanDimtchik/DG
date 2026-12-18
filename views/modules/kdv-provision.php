@@ -75,9 +75,13 @@ $resultEngine = (string) ($result['engine'] ?? '');
     <?php if (!empty($result['install_url'])): ?>
     <div class="dg-panel dg-mt-4">
       <p>
-        <strong>Install-URL:</strong>
-        <a href="<?= View::escape($result['install_url']) ?>" target="_blank" rel="noopener"><?= View::escape($result['install_url']) ?></a>
+        <strong><?= View::escape(KdvNeukundeCopy::labelInstallPage()) ?>:</strong>
+        <a class="dg-button dg-button--small" href="<?= View::escape($result['install_url']) ?>" target="_blank" rel="noopener"><?= View::escape(KdvNeukundeCopy::labelInstallCta()) ?></a>
+        <span class="dg-muted"><?= View::escape($result['install_url']) ?></span>
       </p>
+      <?php if (!empty($result['customer_message'])) : ?>
+        <p class="dg-field-hint"><?= View::escape((string) $result['customer_message']) ?></p>
+      <?php endif; ?>
       <p class="dg-field-hint">Nach dem Installations-Assistenten in der Kundenakte „Als CRM installiert markieren“ setzen.</p>
     </div>
     <?php endif; ?>
