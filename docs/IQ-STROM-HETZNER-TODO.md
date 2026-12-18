@@ -253,7 +253,7 @@ Ohne diese Punkte ersetzt DG Lex **nicht** vollständig für eine bilanzierungsp
 - [ ] **Gewerbesteuererklärung** per ELSTER
 - [ ] **USt-Jahreserklärung** per ERiC (Phase 6)
 - [ ] Anhang / Offenlegung (verkürzte Bilanz) Workflow dokumentieren
-- [ ] Anlagenbuch / AfA an Abschluss anbinden — tokenarm **AF\*** [`ANLAGENBUCH-REST-PLAN.md`](ANLAGENBUCH-REST-PLAN.md) (**AF0–AF7 ✅** 2026-12-18 · Schema + CRUD + UI + Artikel + Beleg-Vorschlag + AfA-Berechnung + Ledger-AfA nach Vorschau · weiter AF8–AF10 Abgang/Checkliste/Closeout)
+- [ ] Anlagenbuch / AfA an Abschluss anbinden — tokenarm **AF\*** [`ANLAGENBUCH-REST-PLAN.md`](ANLAGENBUCH-REST-PLAN.md) (**AF0–AF8 ✅** 2026-12-18 · Schema + CRUD + UI + Artikel + Beleg-Vorschlag + AfA-Berechnung + Ledger-AfA + Abgang · weiter AF9–AF10 Checkliste/Closeout)
 
 ### D2 · E-Rechnung / Automatisierung
 

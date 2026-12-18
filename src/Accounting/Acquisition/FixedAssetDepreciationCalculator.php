@@ -59,8 +59,8 @@ final class FixedAssetDepreciationCalculator
             return self::withReason($base, false, 'Keine Anschaffungskosten — keine Abschreibung.');
         }
 
-        if (self::isDisposedBeforeYear($asset, $fiscalYear)) {
-            return self::withReason($base, false, 'Anlage war in diesem Jahr bereits abgegangen.');
+        if (self::isDisposedOnOrBeforeYear($asset, $fiscalYear)) {
+            return self::withReason($base, false, 'Anlage ist abgegangen — keine Abschreibung mehr.');
         }
 
         if ($fiscalYear < $acqYear) {
@@ -241,16 +241,18 @@ final class FixedAssetDepreciationCalculator
     }
 
     /**
+     * Abgang im gleichen oder früheren Geschäftsjahr → keine AfA mehr (nach Freigabe Abgang).
+     *
      * @param array<string, mixed> $asset
      */
-    private static function isDisposedBeforeYear(array $asset, int $fiscalYear): bool
+    private static function isDisposedOnOrBeforeYear(array $asset, int $fiscalYear): bool
     {
         $disposedAt = trim((string) ($asset['disposed_at'] ?? ''));
         if ($disposedAt !== '' && preg_match('/^(\d{4})-\d{2}-\d{2}$/', $disposedAt, $m) === 1) {
-            return (int) $m[1] < $fiscalYear;
+            return (int) $m[1] <= $fiscalYear;
         }
         $status = strtolower(trim((string) ($asset['status'] ?? FixedAssetRepository::STATUS_ACTIVE)));
-        if ($status === FixedAssetRepository::STATUS_DISPOSED && $disposedAt === '') {
+        if ($status === FixedAssetRepository::STATUS_DISPOSED) {
             // Abgang ohne Datum: keine AfA mehr berechnen.
             return true;
         }

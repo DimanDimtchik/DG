@@ -65,7 +65,7 @@ Ein **universeller Artikel- und Leistungsstamm** mit **maximalem Eigenschaftskat
 | Anlagevermögen-Rolle am Stamm | ✅ AP6 | `is_fixed_asset` + AfA-Hook-Felder; keine Buchung |
 | Merkmal-/Rollen-Historie (GoBD) | ✅ AP7 | `dg_article_property_history` append-only |
 | Chargen / Serien / MHD | ✅ AP9a–g | Flags + `dg_stock_lots` + Bewegungen/Belege/Inventur |
-| Anlagenbuch / AfA am Abschluss | ❌ → **AF\*** | Roadmap D1; Stamm-Hooks AP6 ✅; Umsetzung [`ANLAGENBUCH-REST-PLAN.md`](ANLAGENBUCH-REST-PLAN.md) (**AF0–AF7 ✅** · AF8–AF10); Anschaffungsrechner bleibt Orientierungs-Tool |
+| Anlagenbuch / AfA am Abschluss | ❌ → **AF\*** | Roadmap D1; Stamm-Hooks AP6 ✅; Umsetzung [`ANLAGENBUCH-REST-PLAN.md`](ANLAGENBUCH-REST-PLAN.md) (**AF0–AF8 ✅** · AF9–AF10); Anschaffungsrechner bleibt Orientierungs-Tool |
 | Varianten / Verpackungshierarchie | ✅ AP8 | SKU-Eltern + Pack-Einheiten; Disposition → AP11 |
 | Rezeptur-Material → Artikel | ✅ Teil | optional `article_id` — profitiert von reicherem Stamm |
 

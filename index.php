@@ -7807,6 +7807,50 @@ switch ($path) {
             exit;
         }
 
+        // POST: Anlagenbuch — Abgang/Verkauf freigeben (Ledger source=asset_disposal)
+        if (
+            $page === 'buchhaltung-anlagenbuch-form'
+            && $_SERVER['REQUEST_METHOD'] === 'POST'
+            && MenuRegistry::canAccess($user, 'buchhaltung-anlagenbuch-form')
+            && isset($_POST['fixed_asset_disposal_post'])
+        ) {
+            $disposalAssetId = (int) ($_POST['asset_id'] ?? 0);
+            $disposalRedirect = '/app?page=buchhaltung-anlagenbuch-form&action=edit&id=' . max(0, $disposalAssetId);
+            if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
+                Flash::set('error', 'Ungültiges Formular (CSRF) bzw. keine Berechtigung.');
+                header('Location: ' . ($disposalAssetId > 0 ? $disposalRedirect : '/app?page=buchhaltung-anlagenbuch'), true, 302);
+                exit;
+            }
+            try {
+                $posted = FixedAssetDisposalPostingService::post(
+                    $disposalAssetId,
+                    [
+                        'disposal_date' => (string) ($_POST['disposal_date'] ?? ''),
+                        'sale_proceeds' => $_POST['sale_proceeds'] ?? 0,
+                        'proceeds_account' => (string) ($_POST['proceeds_account'] ?? ''),
+                        'pnl_account' => (string) ($_POST['pnl_account'] ?? ''),
+                        'disposal_note' => (string) ($_POST['disposal_note'] ?? ''),
+                    ],
+                    (int) $user->id
+                );
+                $batchPart = isset($posted['manual_batch_id']) && (int) $posted['manual_batch_id'] > 0
+                    ? (', Stapel #' . (int) $posted['manual_batch_id'])
+                    : '';
+                Flash::set(
+                    'success',
+                    'Abgang gebucht (Restbuchwert '
+                    . number_format((float) ($posted['book_value'] ?? 0), 2, ',', '.')
+                    . ' €'
+                    . $batchPart
+                    . ').'
+                );
+            } catch (Throwable $e) {
+                Flash::set('error', $e->getMessage());
+            }
+            header('Location: ' . $disposalRedirect, true, 302);
+            exit;
+        }
+
         // POST: Anlagenbuch (Anlagenkarte anlegen / speichern — ohne Ledger)
         if (
             $page === 'buchhaltung-anlagenbuch-form'
@@ -10889,6 +10933,32 @@ switch ($path) {
                     }
                     if (!$already) {
                         array_unshift($fixedAssetArticleOptions, $fixedAssetLinkedArticle);
+                    }
+                }
+                $fixedAssetDisposalForm = [
+                    'disposal_date' => trim((string) ($_GET['disposal_date'] ?? date('Y-m-d'))),
+                    'sale_proceeds' => trim((string) ($_GET['sale_proceeds'] ?? '')),
+                    'proceeds_account' => trim((string) ($_GET['proceeds_account'] ?? '')),
+                    'pnl_account' => trim((string) ($_GET['pnl_account'] ?? '')),
+                    'disposal_note' => trim((string) ($_GET['disposal_note'] ?? '')),
+                ];
+                if ($fixedAssetDisposalForm['pnl_account'] === '' && is_array($fixedAssetForm)) {
+                    $fixedAssetDisposalForm['pnl_account'] = trim((string) ($fixedAssetForm['expense_account'] ?? ''));
+                }
+                $fixedAssetDisposalPreview = null;
+                if (
+                    $fixedAssetFormMode === 'edit'
+                    && (int) ($fixedAssetId ?? 0) > 0
+                    && !empty($_GET['dispose_preview'])
+                    && (string) ($fixedAssetForm['status'] ?? '') !== FixedAssetRepository::STATUS_DISPOSED
+                ) {
+                    try {
+                        $fixedAssetDisposalPreview = FixedAssetDisposalPostingService::preview(
+                            (int) $fixedAssetId,
+                            $fixedAssetDisposalForm
+                        );
+                    } catch (Throwable $e) {
+                        Flash::set('error', $e->getMessage());
                     }
                 }
                 $contentTemplate = 'modules/buchhaltung-anlagenbuch-form';
