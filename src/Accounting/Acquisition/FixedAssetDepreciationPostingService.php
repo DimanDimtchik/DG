@@ -274,9 +274,17 @@ final class FixedAssetDepreciationPostingService
             ];
         }
 
-        $eligible = !empty($calc['eligible']) && $amount > 0.0 && $lines !== [];
+        $status = strtolower(trim((string) ($asset['status'] ?? FixedAssetRepository::STATUS_ACTIVE)));
+        $disposed = $status === FixedAssetRepository::STATUS_DISPOSED
+            || FixedAssetRepository::hasDisposalEvent($assetId);
+
+        $eligible = !empty($calc['eligible']) && $amount > 0.0 && $lines !== [] && !$disposed;
         $reason = (string) ($calc['reason'] ?? '');
-        if ($alreadyPosted) {
+        if ($disposed) {
+            $eligible = false;
+            $reason = 'Anlage ist abgegangen — keine Abschreibung mehr.';
+            $lines = [];
+        } elseif ($alreadyPosted) {
             $reason = 'Abschreibung für dieses Jahr ist bereits freigegeben.';
         } elseif ($yearClosed && $eligible) {
             $reason = 'Geschäftsjahr ist abgeschlossen — keine neue Abschreibung möglich.';

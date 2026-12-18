@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 /**
  * Persistenz Anlagenkarten (dg_fixed_assets) und AfA-/Abgangs-Events (dg_fixed_asset_events).
- * Ledger-Buchungen selbst: FixedAssetDepreciationPostingService (source=depreciation).
+ * Ledger-Buchungen: FixedAssetDepreciationPostingService (source=depreciation),
+ * FixedAssetDisposalPostingService (source=asset_disposal).
  */
 final class FixedAssetRepository
 {
@@ -347,6 +348,76 @@ final class FixedAssetRepository
         $stmt->execute(['amt' => $amount, 'id' => $assetId]);
         if ($stmt->rowCount() < 1 && self::findById($assetId) === null) {
             throw new InvalidArgumentException('Anlage nicht gefunden.');
+        }
+    }
+
+    /**
+     * Ob bereits ein Abgangs-Event (beliebiges Jahr) existiert.
+     */
+    public static function hasDisposalEvent(int $assetId): bool
+    {
+        self::ensureReady();
+        if (!Database::isConfigured() || $assetId < 1) {
+            return false;
+        }
+        $stmt = Database::pdo()->prepare(
+            'SELECT id FROM dg_fixed_asset_events
+             WHERE asset_id = :aid AND kind = :kind
+             LIMIT 1'
+        );
+        $stmt->execute([
+            'aid' => $assetId,
+            'kind' => self::EVENT_DISPOSAL,
+        ]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC) !== false;
+    }
+
+    /**
+     * Abgang freigeben: Status disposed, Datum/Notiz, Restbuchwert in kumulierte AfA einrechnen.
+     * Restbuchwert wird dem AfA-Cache zugeschlagen, damit book_value_net = 0 ist.
+     */
+    public static function markDisposed(
+        int $assetId,
+        string $disposedAt,
+        string $disposalNote,
+        float $bookValueAtDisposal
+    ): void {
+        self::ensureReady();
+        self::requireDatabase();
+        if ($assetId < 1) {
+            throw new InvalidArgumentException('Ungültige Anlagen-ID.');
+        }
+        $disposedAt = trim($disposedAt);
+        if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $disposedAt) !== 1) {
+            throw new InvalidArgumentException('Abgangsdatum ist ungültig.');
+        }
+        $bookValueAtDisposal = round(max(0.0, $bookValueAtDisposal), 2);
+        $stmt = Database::pdo()->prepare(
+            'UPDATE dg_fixed_assets
+             SET status = :status,
+                 disposed_at = :disposed_at,
+                 disposal_note = :disposal_note,
+                 accumulated_depreciation = ROUND(accumulated_depreciation + :bv, 2)
+             WHERE id = :id AND status = :active'
+        );
+        $stmt->execute([
+            'status' => self::STATUS_DISPOSED,
+            'disposed_at' => $disposedAt,
+            'disposal_note' => mb_substr(trim($disposalNote), 0, 500),
+            'bv' => $bookValueAtDisposal,
+            'id' => $assetId,
+            'active' => self::STATUS_ACTIVE,
+        ]);
+        if ($stmt->rowCount() < 1) {
+            $existing = self::findById($assetId);
+            if ($existing === null) {
+                throw new InvalidArgumentException('Anlage nicht gefunden.');
+            }
+            if ((string) ($existing['status'] ?? '') === self::STATUS_DISPOSED) {
+                throw new InvalidArgumentException('Anlage ist bereits abgegangen.');
+            }
+            throw new RuntimeException('Abgang konnte nicht gespeichert werden.');
         }
     }
 

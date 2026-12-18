@@ -453,9 +453,12 @@ final class FixedAssetService
         if ($existing === null) {
             throw new InvalidArgumentException('Anlage nicht gefunden.');
         }
+        if ((string) ($existing['status'] ?? '') === FixedAssetRepository::STATUS_DISPOSED) {
+            throw new InvalidArgumentException('Abgegangene Anlagenkarte kann nicht mehr geändert werden.');
+        }
 
         $merged = array_merge($existing, $input);
-        // Status nur behalten wenn nicht explizit gesetzt — Abgang-Pfad bleibt AF8.
+        // Status nur behalten wenn nicht explizit gesetzt — Abgang nur über Disposal-Posting.
         if (!array_key_exists('status', $input)) {
             $merged['status'] = $existing['status'];
         }
@@ -468,7 +471,7 @@ final class FixedAssetService
             }
         }
 
-        // Abgang-Status nur über späteren Abgangs-Pfad setzen — hier ablehnen, wenn neu disposed.
+        // Abgang-Status nur über Abgangs-Vorgang setzen — hier ablehnen, wenn neu disposed.
         if (
             (string) $existing['status'] !== FixedAssetRepository::STATUS_DISPOSED
             && (string) $row['status'] === FixedAssetRepository::STATUS_DISPOSED
