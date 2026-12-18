@@ -405,6 +405,8 @@ final class MigrationRunner
             '171_mobile_push_devices.sql' => self::tableExists($pdo, 'dg_mobile_push_devices'),
             '173_units.sql' => self::tableExists($pdo, 'dg_units')
                 && self::hasUnitCatalogSeeds($pdo),
+            '175_fixed_assets.sql' => self::tableExists($pdo, 'dg_fixed_assets')
+                && self::tableExists($pdo, 'dg_fixed_asset_events'),
             default => false,
         };
     }
@@ -582,6 +584,7 @@ final class MigrationRunner
             '170_voucher_import_review.sql' => true,
             '171_mobile_push_devices.sql' => true,
             '173_units.sql' => true,
+            '175_fixed_assets.sql' => true,
         ];
     }
 
