@@ -89,11 +89,11 @@ final class AppearanceSettings
                     return MediaStorage::publicUrl($id);
                 }
             } catch (Throwable) {
-                // Fallback auf Standard-Logo
+                // Fallback auf Produkt-Logo (Vendor)
             }
         }
 
-        return Asset::url('/assets/img/logo.svg');
+        return Asset::url(self::fallbackLogoRelativePath());
     }
 
     /**
@@ -144,16 +144,51 @@ final class AppearanceSettings
             }
         }
 
-        $fallback = DG_ROOT . '/assets/img/logo.svg';
         if ($id !== '') {
             // Hochgeladenes Logo ohne Metadaten: eher Querformat (Wortmarke)
             return [320, 100];
         }
-        if (is_file($fallback)) {
-            return [48, 48];
+
+        $fallback = self::fallbackLogoAbsolutePath();
+        if ($fallback !== null) {
+            $size = @getimagesize($fallback);
+            if (is_array($size) && ($size[0] ?? 0) > 0 && ($size[1] ?? 0) > 0) {
+                return [(int) $size[0], (int) $size[1]];
+            }
+            // SVG / unbekannt: Vendor-Wortmarke → wide
+            if (str_ends_with(strtolower($fallback), '.svg')) {
+                return [48, 48];
+            }
+
+            return [640, 427];
         }
 
         return [0, 0];
+    }
+
+    /**
+     * Produkt-Fallback ohne Instanz-Logo: Vendor-Wortmarke (PNG), sonst Legacy-SVG.
+     * Relativer Asset-Pfad ab Document-Root (mit führendem Slash).
+     */
+    public static function fallbackLogoRelativePath(): string
+    {
+        $png = DG_ROOT . '/assets/img/logo.png';
+        if (is_file($png)) {
+            return '/assets/img/logo.png';
+        }
+
+        return '/assets/img/logo.svg';
+    }
+
+    /**
+     * Absoluter Pfad des Produkt-Fallback-Logos, oder null wenn keines vorhanden.
+     */
+    public static function fallbackLogoAbsolutePath(): ?string
+    {
+        $rel = self::fallbackLogoRelativePath();
+        $abs = DG_ROOT . $rel;
+
+        return is_file($abs) ? $abs : null;
     }
 
     /** CSS modifier class: dg-logo--square|wide|tall */

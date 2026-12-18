@@ -639,7 +639,13 @@ final class LetterheadSettings
             }
         }
 
-        return class_exists('AppearanceSettings') ? AppearanceSettings::logoUrl() : Asset::url('/assets/img/logo.svg');
+        if (class_exists('AppearanceSettings')) {
+            return AppearanceSettings::logoUrl();
+        }
+
+        $rel = is_file(DG_ROOT . '/assets/img/logo.png') ? '/assets/img/logo.png' : '/assets/img/logo.svg';
+
+        return Asset::url($rel);
     }
 
     /**
