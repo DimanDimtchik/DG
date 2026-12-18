@@ -7769,6 +7769,44 @@ switch ($path) {
             exit;
         }
 
+        // POST: Anlagenbuch — AfA-Vorschau freigeben (Ledger source=depreciation)
+        if (
+            $page === 'buchhaltung-anlagenbuch'
+            && $_SERVER['REQUEST_METHOD'] === 'POST'
+            && MenuRegistry::canAccess($user, 'buchhaltung-anlagenbuch')
+            && isset($_POST['fixed_asset_afa_post'])
+        ) {
+            $afaYearRedirect = (int) ($_POST['afa_year'] ?? date('Y'));
+            if ($afaYearRedirect < 1900 || $afaYearRedirect > 2100) {
+                $afaYearRedirect = (int) date('Y');
+            }
+            $afaRedirect = '/app?page=buchhaltung-anlagenbuch&afa_year=' . $afaYearRedirect;
+            if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
+                Flash::set('error', 'Ungültiges Formular (CSRF) bzw. keine Berechtigung.');
+                header('Location: ' . $afaRedirect, true, 302);
+                exit;
+            }
+            try {
+                $posted = FixedAssetDepreciationPostingService::postAsset(
+                    (int) ($_POST['asset_id'] ?? 0),
+                    $afaYearRedirect,
+                    (int) $user->id
+                );
+                Flash::set(
+                    'success',
+                    'Abschreibung gebucht ('
+                    . number_format((float) ($posted['amount'] ?? 0), 2, ',', '.')
+                    . ' €, Stapel #'
+                    . (int) ($posted['manual_batch_id'] ?? 0)
+                    . ').'
+                );
+            } catch (Throwable $e) {
+                Flash::set('error', $e->getMessage());
+            }
+            header('Location: ' . $afaRedirect, true, 302);
+            exit;
+        }
+
         // POST: Anlagenbuch (Anlagenkarte anlegen / speichern — ohne Ledger)
         if (
             $page === 'buchhaltung-anlagenbuch-form'
@@ -10874,6 +10912,12 @@ switch ($path) {
                 }
                 $fixedAssetList = FixedAssetService::list($listFilters);
                 $fixedAssetVoucherSuggestions = FixedAssetService::listVoucherSuggestions(25);
+                $fixedAssetAfaYear = (int) ($_GET['afa_year'] ?? date('Y'));
+                if ($fixedAssetAfaYear < 1900 || $fixedAssetAfaYear > 2100) {
+                    $fixedAssetAfaYear = (int) date('Y');
+                }
+                $fixedAssetAfaYearClosed = FiscalYearService::isClosed($fixedAssetAfaYear);
+                $fixedAssetAfaPreview = FixedAssetDepreciationPostingService::previewYear($fixedAssetAfaYear);
                 $contentTemplate = 'modules/buchhaltung-anlagenbuch';
                 $title = 'Anlagenbuch';
                 $currentPage = 'buchhaltung-anlagenbuch';

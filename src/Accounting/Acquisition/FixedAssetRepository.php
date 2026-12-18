@@ -2,8 +2,8 @@
 declare(strict_types=1);
 
 /**
- * Persistenz Anlagenkarten (dg_fixed_assets).
- * Keine Ledger-Buchung, keine AfA-Events — nur Stamm CRUD + Filter.
+ * Persistenz Anlagenkarten (dg_fixed_assets) und AfA-/Abgangs-Events (dg_fixed_asset_events).
+ * Ledger-Buchungen selbst: FixedAssetDepreciationPostingService (source=depreciation).
  */
 final class FixedAssetRepository
 {
@@ -13,6 +13,9 @@ final class FixedAssetRepository
     public const METHOD_LINEAR = 'linear';
     public const METHOD_GWG = 'gwg';
     public const METHOD_IT_IMMEDIATE = 'it_immediate';
+
+    public const EVENT_DEPRECIATION = 'depreciation';
+    public const EVENT_DISPOSAL = 'disposal';
 
     /** @return array<string, string> */
     public static function statusOptions(): array
@@ -251,6 +254,122 @@ final class FixedAssetRepository
         }
 
         return $out;
+    }
+
+    /**
+     * Event je Anlage + Art + Geschäftsjahr (Idempotenz-Schlüssel).
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function findEvent(int $assetId, string $kind, int $fiscalYear): ?array
+    {
+        self::ensureReady();
+        if (!Database::isConfigured() || $assetId < 1 || $fiscalYear < 1900 || $fiscalYear > 2100) {
+            return null;
+        }
+        $kind = trim($kind);
+        if ($kind === '') {
+            return null;
+        }
+        $stmt = Database::pdo()->prepare(
+            'SELECT * FROM dg_fixed_asset_events
+             WHERE asset_id = :aid AND kind = :kind AND fiscal_year = :y
+             LIMIT 1'
+        );
+        $stmt->execute([
+            'aid' => $assetId,
+            'kind' => $kind,
+            'y' => $fiscalYear,
+        ]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return is_array($row) ? self::normalizeEventRow($row) : null;
+    }
+
+    /**
+     * @param array{
+     *   asset_id: int,
+     *   kind: string,
+     *   fiscal_year: int,
+     *   event_date: string,
+     *   amount: float,
+     *   manual_batch_id?: int|null,
+     *   note?: string,
+     *   created_by?: int|null
+     * } $row
+     */
+    public static function insertEvent(array $row): int
+    {
+        self::ensureReady();
+        self::requireDatabase();
+        $stmt = Database::pdo()->prepare(
+            'INSERT INTO dg_fixed_asset_events (
+                asset_id, kind, fiscal_year, event_date, amount, manual_batch_id, note, created_by
+            ) VALUES (
+                :asset_id, :kind, :fiscal_year, :event_date, :amount, :manual_batch_id, :note, :created_by
+            )'
+        );
+        $stmt->execute([
+            'asset_id' => (int) $row['asset_id'],
+            'kind' => (string) $row['kind'],
+            'fiscal_year' => (int) $row['fiscal_year'],
+            'event_date' => (string) $row['event_date'],
+            'amount' => round((float) $row['amount'], 2),
+            'manual_batch_id' => isset($row['manual_batch_id']) && $row['manual_batch_id'] !== null && (int) $row['manual_batch_id'] > 0
+                ? (int) $row['manual_batch_id'] : null,
+            'note' => mb_substr(trim((string) ($row['note'] ?? '')), 0, 500),
+            'created_by' => isset($row['created_by']) && $row['created_by'] !== null && (int) $row['created_by'] > 0
+                ? (int) $row['created_by'] : null,
+        ]);
+
+        return (int) Database::pdo()->lastInsertId();
+    }
+
+    /**
+     * Cache kumulierte AfA erhöhen (nach freigegebener Jahres-AfA).
+     */
+    public static function addAccumulatedDepreciation(int $assetId, float $amount): void
+    {
+        self::ensureReady();
+        self::requireDatabase();
+        if ($assetId < 1) {
+            throw new InvalidArgumentException('Ungültige Anlagen-ID.');
+        }
+        $amount = round($amount, 2);
+        if ($amount <= 0.0) {
+            return;
+        }
+        $stmt = Database::pdo()->prepare(
+            'UPDATE dg_fixed_assets
+             SET accumulated_depreciation = ROUND(accumulated_depreciation + :amt, 2)
+             WHERE id = :id'
+        );
+        $stmt->execute(['amt' => $amount, 'id' => $assetId]);
+        if ($stmt->rowCount() < 1 && self::findById($assetId) === null) {
+            throw new InvalidArgumentException('Anlage nicht gefunden.');
+        }
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     * @return array<string, mixed>
+     */
+    public static function normalizeEventRow(array $row): array
+    {
+        return [
+            'id' => (int) ($row['id'] ?? 0),
+            'asset_id' => (int) ($row['asset_id'] ?? 0),
+            'kind' => (string) ($row['kind'] ?? ''),
+            'fiscal_year' => (int) ($row['fiscal_year'] ?? 0),
+            'event_date' => self::nullableDateString($row['event_date'] ?? null) ?? '',
+            'amount' => round((float) ($row['amount'] ?? 0), 2),
+            'manual_batch_id' => isset($row['manual_batch_id']) && $row['manual_batch_id'] !== null && $row['manual_batch_id'] !== ''
+                ? (int) $row['manual_batch_id'] : null,
+            'note' => (string) ($row['note'] ?? ''),
+            'created_at' => (string) ($row['created_at'] ?? ''),
+            'created_by' => isset($row['created_by']) && $row['created_by'] !== null && $row['created_by'] !== ''
+                ? (int) $row['created_by'] : null,
+        ];
     }
 
     /**

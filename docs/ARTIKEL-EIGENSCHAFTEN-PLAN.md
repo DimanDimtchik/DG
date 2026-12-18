@@ -65,7 +65,7 @@ Ein **universeller Artikel- und Leistungsstamm** mit **maximalem Eigenschaftskat
 | Anlagevermögen-Rolle am Stamm | ✅ AP6 | `is_fixed_asset` + AfA-Hook-Felder; keine Buchung |
 | Merkmal-/Rollen-Historie (GoBD) | ✅ AP7 | `dg_article_property_history` append-only |
 | Chargen / Serien / MHD | ✅ AP9a–g | Flags + `dg_stock_lots` + Bewegungen/Belege/Inventur |
-| Anlagenbuch / AfA am Abschluss | ❌ → **AF\*** | Roadmap D1; Stamm-Hooks AP6 ✅; Umsetzung [`ANLAGENBUCH-REST-PLAN.md`](ANLAGENBUCH-REST-PLAN.md) (**AF0–AF6 ✅** · AF7–AF10); Anschaffungsrechner bleibt Orientierungs-Tool |
+| Anlagenbuch / AfA am Abschluss | ❌ → **AF\*** | Roadmap D1; Stamm-Hooks AP6 ✅; Umsetzung [`ANLAGENBUCH-REST-PLAN.md`](ANLAGENBUCH-REST-PLAN.md) (**AF0–AF7 ✅** · AF8–AF10); Anschaffungsrechner bleibt Orientierungs-Tool |
 | Varianten / Verpackungshierarchie | ✅ AP8 | SKU-Eltern + Pack-Einheiten; Disposition → AP11 |
 | Rezeptur-Material → Artikel | ✅ Teil | optional `article_id` — profitiert von reicherem Stamm |
 
@@ -282,7 +282,7 @@ Siehe Parent-Tabelle; Standards-Import und Disposition nach stabilem AP9.
 - **USt / Erlöse:** Steuerart und Preise bleiben Kernfelder; Merkmale ersetzen keine Beleglogik.
 - **Bestand:** Bewegungen weiter GoBD-fähig über `dg_stock_movements`; Merkmale sind Stammdaten, keine stillen Bestandsbuchungen.
 - **Prüfer / Merkmal-Historie (AP7):** Änderungen an Merkmalen und Rollen (Lager/Anlage/AfA-Hooks) stehen append-only in `dg_article_property_history` (wer, wann, alt, neu). Das ist Stammdaten-Nachweis, kein Ersatz für Belege oder Bestandsbewegungen.
-- **AfA:** Anlage-Rolle allein erzeugt keine Abschreibung — Anlagenbuch-Modul = [`ANLAGENBUCH-REST-PLAN.md`](ANLAGENBUCH-REST-PLAN.md) (**AF\***); bis Ledger-Pfad (AF7) nur Stammdaten + Rechner-Hooks.
+- **AfA:** Anlage-Rolle allein erzeugt keine Abschreibung — Anlagenbuch-Modul = [`ANLAGENBUCH-REST-PLAN.md`](ANLAGENBUCH-REST-PLAN.md) (**AF\***); Ledger-AfA nur nach Vorschau/Freigabe im Anlagenbuch (`postsDepreciation()` am Artikel bleibt `false`).
 - **Branchenrecht** (Allergene, Medizinprodukte, Gefahrgut): Gruppen können Felder vorsehen; Haftung/Freigabe bleibt Instanz/Org — CRM speichert strukturiert.
 - **Mehrinstanz:** Seed-Kataloge im Code/Migration; Aktivierung und Werte nur Instanz-DB.
 
