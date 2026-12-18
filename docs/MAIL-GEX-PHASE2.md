@@ -357,7 +357,7 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | # | Schritt | Status |
 |---|---------|--------|
 | P1 | Hostname `mail.ganz-soft.de` + H2–H10 gelesen | [x] 2026-12-18 · Nachweis unten |
-| P2 | Freien localhost-HTTP-Port wählen (≠ 8080 SearXNG) | Soll: 8081 |
+| P2 | Freien localhost-HTTP-Port wählen (≠ 8080 SearXNG) | [x] 2026-12-18 · fest **8081** (Nachweis unten) |
 | P3 | Ordner `/mnt/data/mailcow/{vmail,mysql,redis,backup}` anlegen | Prep |
 | P4 | `git clone` Mailcow nach `/opt/mailcow-dockerized/` · `MAILCOW_HOSTNAME=mail.ganz-soft.de` | Live |
 | P5 | Volumes auf `/mnt/data/mailcow/…` mappen · Compose up | Live |
@@ -378,6 +378,14 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | Querverweise | [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) `/mnt/data/mailcow/` · Port-Soll **8081** (P2) |
 | DNS Ist (nur lesen) | `mail.ganz-soft.de` hat **Doppel-A** (All-Inkl + weiterer A) — Bereinigung = **P8** nach Freigabe; MX Apex unverändert All-Inkl (H8) |
 | Nicht in P1 | kein Clone, kein Compose, kein UFW, kein PTR-Schreiben |
+
+#### P2 — Nachweis (2026-12-18)
+
+| Check | Ergebnis |
+|-------|----------|
+| Konflikt | SearXNG = `127.0.0.1:8080` → Mailcow-HTTP **nicht** 8080 |
+| Festlegung | **`8081`** in nginx-Skizze (`proxy_pass`) und Live-Install (`mailcow.conf` / Compose `HTTP_PORT`) |
+| Nicht in P2 | kein Listener · kein Compose-up · kein Host-vHost |
 
 ### Was MG3 bewusst nicht macht
 
@@ -411,6 +419,7 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | **2026-12-18** | **MG2 ✅** SPF/DKIM/DMARC-Soll + Testcheckliste (kein Live-DNS; `ip4` vor MX-Cutover; DMARC `p=none` + eigenes `rua`). |
 | **2026-12-18** | **MG3 ✅** Mailcow Spec/Install-Prep: Host `mail.ganz-soft.de`, Reverse-Proxy, Ports, Storage `/mnt/data/mailcow/`, Backup, Checkliste — **kein** Live-Install, **kein** MX. |
 | **2026-12-18** | **Checkliste P1 ✅** Hostname + H2–H10 bestätigt (Nachweis im MG3-Abschnitt); weiter P2 Spec bzw. Live ab P3 mit Freigabe. |
+| **2026-12-18** | **Checkliste P2 ✅** localhost-HTTP **8081** (≠ SearXNG 8080); Live ab P3 mit Freigabe. |
 
 ---
 
