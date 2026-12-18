@@ -164,7 +164,7 @@ final class KdvProvisionApi
             self::error($code, 'Kunde konnte nicht angelegt werden: ' . $e->getMessage());
         }
 
-        // Default: GEX Shared-Core (DS6 / KB13) — kein All-Inkl-Full-Tree
+        // NP5: GEX Shared-Core Live-Apply Default (TLS wenn DNS→GEX) — kein All-Inkl-Full-Tree
         $prov = KdvProvisionGateService::run($customerId, [
             'mode' => 'manual',
             'engine' => KdvProvisionGateService::ENGINE_GEX,
@@ -188,9 +188,10 @@ final class KdvProvisionApi
             'login_url'       => $loginUrl,
             'auto_subdomain'  => $autoSubdomain || !empty($provResult['auto_subdomain']),
             'engine'          => KdvProvisionGateService::ENGINE_GEX,
+            'gex_applied'     => !empty($provResult['gex_applied']),
             'website_intent'  => $autoSubdomain ? false : $websiteIntent,
             'install_url'     => $installUrl,
-            'message'         => (string) ($prov['message'] ?? 'GEX-Provision geplant.'),
+            'message'         => (string) ($prov['message'] ?? 'GEX-Bereitstellung ausgeführt.'),
             'steps'           => is_array($provResult['steps'] ?? null) ? $provResult['steps'] : [],
         ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
         exit;

@@ -110,17 +110,21 @@ $resultEngine = (string) ($result['engine'] ?? '');
       <?php endif; ?>
     </ul>
     <p class="dg-field-hint">
-      Standardweg: Instanz-Hülle auf GEX planen (Dry-Run). Live-Apply nur mit Freigabe auf dem Server.
+      Standardweg: Instanz-Hülle auf GEX anlegen (inkl. Datenbank). TLS, sobald die Adresse auf den Server zeigt.
       KAS/Full-Tree entfällt. Ablauf: Neu → DNS ausstehend → CRM installiert.
     </p>
 
     <form method="post" action="/app?page=kdv-provision&amp;id=<?= (int) $c['id'] ?>" class="dg-form">
       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
       <input type="hidden" name="engine" value="gex">
+      <label class="dg-field dg-field--checkbox dg-field--wide">
+        <input type="checkbox" name="gex_dry_run" value="1">
+        <span>Nur planen (kein Anlegen auf dem Server)</span>
+      </label>
       <div class="dg-form-actions">
         <button class="dg-button dg-button--primary" type="submit"
-                onclick="return confirm('GEX-Hülle für <?= View::escape($previewHost !== '' ? $previewHost : '') ?> planen / Adresse zuweisen?')">
-          GEX-Bereitstellung planen
+                onclick="return confirm('GEX-Hülle für <?= View::escape($previewHost !== '' ? $previewHost : '') ?> bereitstellen / Adresse zuweisen?')">
+          GEX-Bereitstellung starten
         </button>
         <a class="dg-button" href="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $c['id'] ?>">Abbrechen</a>
       </div>
@@ -135,17 +139,22 @@ $resultEngine = (string) ($result['engine'] ?? '');
       <p>Install-URL: <a href="<?= View::escape($previewInstall) ?>" target="_blank" rel="noopener"><?= View::escape($previewInstall) ?></a></p>
     <?php endif; ?>
     <p class="dg-field-hint">
-      Dry-Run plant Hülle/vHost. Produktiv-Cutover (z. B. bestehende Kundenhosts) nur mit expliziter Freigabe.
+      Hülle/vHost werden angelegt. TLS, sobald die Domain auf den Server zeigt.
+      Bei bestehendem Produktiv-Host vorsichtig — bei Bedarf „Nur planen“ nutzen.
       Ablauf: Neu → DNS ausstehend → CRM installiert.
     </p>
 
     <form method="post" action="/app?page=kdv-provision&amp;id=<?= (int) $c['id'] ?>" class="dg-form">
       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
       <input type="hidden" name="engine" value="gex">
+      <label class="dg-field dg-field--checkbox dg-field--wide">
+        <input type="checkbox" name="gex_dry_run" value="1">
+        <span>Nur planen (kein Anlegen auf dem Server)</span>
+      </label>
       <div class="dg-form-actions">
         <button class="dg-button dg-button--primary" type="submit"
-                onclick="return confirm('GEX-Hülle für <?= View::escape($c['domain'] ?? '') ?> planen?')">
-          GEX-Bereitstellung planen
+                onclick="return confirm('GEX-Hülle für <?= View::escape($c['domain'] ?? '') ?> bereitstellen?')">
+          GEX-Bereitstellung starten
         </button>
         <a class="dg-button" href="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $c['id'] ?>">Abbrechen</a>
       </div>
