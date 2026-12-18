@@ -81,14 +81,14 @@ Anzeige wie Marketing-Seite: **zzgl. 19 % MwSt.** Stripe später mit Brutto (`
 
 ## Phase 3: Anbindung KDV (Provision)
 
-> Tokenarm Sofort-Install: [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) (**NP0–NP2** Docs ✅ · **NP6** Kauf→Provision/Install-URL · **NP*** Hülle/TLS).
+> Tokenarm Sofort-Install: [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) (**NP0–NP6 ✅** · weiter **NP7–NP11** · Hülle/TLS/Smoke).
 
-- [ ] Nach bezahltem Kauf: `POST …/api/kdv/provision` mit Bearer-API-Key → **NP6**
-- [ ] Payload abgleichen: `company_name`, `domain`, `contact_*`, `tariff`, `billing_cycle`, `monthly_price`
+- [x] Nach bezahltem Kauf: `POST …/api/kdv/provision` mit Bearer-API-Key → **NP6 ✅**
+- [x] Payload abgleichen: `company_name`, `domain`, `contact_*`, `tariff`, `billing_cycle`, `monthly_price` (+ Stripe-IDs)
 - [ ] Fehlerbehandlung: Zahlung ok, Provision fehlgeschlagen → Alert an Admin + Retry-Queue
-- [ ] Erfolgsseite: Install-URL / „Sie erhalten eine E-Mail“ → **NP6/NP8**
-- [ ] Idempotenz: doppelte Webhooks nicht doppelt provisionieren (z. B. Stripe `payment_intent` speichern) → **NP6**
-- [ ] Logging: Shop-Bestellung ↔ `customer_id` in KDV → **NP6**
+- [x] Erfolgsseite: Install-URL prominent (Login sekundär) → **NP6 ✅** · Mail-Texte → **NP8**
+- [x] Idempotenz: doppelte Webhooks nicht doppelt provisionieren (Session + PaymentIntent + Subscription) → **NP6 ✅**
+- [x] Logging: Shop-Bestellung ↔ `customer_id` in KDV (`shop_kdv_link`) → **NP6 ✅**
 
 ---
 

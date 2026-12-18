@@ -8,6 +8,9 @@ declare(strict_types=1);
  */
 final class ShopStripe
 {
+    /** @var string|null Override für Selftests (Temp-Pfad). */
+    private static ?string $provisionLogPathForTests = null;
+
     /** @return array<string, mixed> */
     public static function config(): array
     {
@@ -22,6 +25,12 @@ final class ShopStripe
         $cfg = array_merge(is_array($base) ? $base : [], is_array($override) ? $override : []);
 
         return $cfg;
+    }
+
+    /** Nur Selftests: Provision-Log auf Temp-Pfad umbiegen bzw. zurücksetzen. */
+    public static function useProvisionLogPathForTests(?string $path): void
+    {
+        self::$provisionLogPathForTests = $path;
     }
 
     public static function isConfigured(): bool
@@ -166,6 +175,84 @@ final class ShopStripe
     }
 
     /**
+     * Idempotenz-Schlüssel aus Stripe-Session (Session, PaymentIntent, Subscription).
+     *
+     * @param array<string, mixed> $session
+     * @return list<string>
+     */
+    public static function idempotencyKeysFromSession(array $session): array
+    {
+        $keys = [];
+        $sessionId = trim((string) ($session['id'] ?? ''));
+        if ($sessionId !== '' && preg_match('/^cs_[A-Za-z0-9_]+$/', $sessionId)) {
+            $keys[] = $sessionId;
+        }
+        $paymentIntent = trim((string) ($session['payment_intent'] ?? ''));
+        if ($paymentIntent !== '' && preg_match('/^pi_[A-Za-z0-9_]+$/', $paymentIntent)) {
+            $keys[] = $paymentIntent;
+        }
+        $subscription = trim((string) ($session['subscription'] ?? ''));
+        if ($subscription !== '' && preg_match('/^sub_[A-Za-z0-9_]+$/', $subscription)) {
+            $keys[] = $subscription;
+        }
+
+        return array_values(array_unique($keys));
+    }
+
+    /**
+     * Install-URL aus KDV-Antwort (oder Domain-Fallback).
+     *
+     * @param array<string, mixed> $response
+     */
+    public static function extractInstallUrl(array $response): string
+    {
+        $install = trim((string) ($response['install_url'] ?? ''));
+        if ($install !== '') {
+            return $install;
+        }
+        $domain = trim((string) ($response['domain'] ?? ''));
+        if ($domain === '') {
+            return '';
+        }
+        $domain = preg_replace('#^https?://#i', '', $domain) ?? $domain;
+        $domain = rtrim($domain, '/');
+        if ($domain === '') {
+            return '';
+        }
+
+        return 'https://' . $domain . '/install.php';
+    }
+
+    /**
+     * KDV-Antwort für Shop-UI/Log normalisieren (Install-URL prominent).
+     *
+     * @param array<string, mixed> $response
+     * @return array<string, mixed>
+     */
+    public static function normalizeProvisionResponse(array $response): array
+    {
+        $out = $response;
+        $install = self::extractInstallUrl($out);
+        if ($install !== '') {
+            $out['install_url'] = $install;
+        }
+        $customerId = (int) ($out['customer_id'] ?? 0);
+        if ($customerId > 0) {
+            $out['customer_id'] = $customerId;
+        }
+        $login = trim((string) ($out['login_url'] ?? ''));
+        if ($login !== '') {
+            $out['login_url'] = $login;
+        }
+        $domain = trim((string) ($out['domain'] ?? ''));
+        if ($domain !== '') {
+            $out['domain'] = $domain;
+        }
+
+        return $out;
+    }
+
+    /**
      * @param array<string, mixed> $session
      * @return array{ok: bool, error?: string, response?: array<string, mixed>}
      */
@@ -173,9 +260,15 @@ final class ShopStripe
     {
         $meta = is_array($session['metadata'] ?? null) ? $session['metadata'] : [];
         $sessionId = (string) ($session['id'] ?? '');
+        $keys = self::idempotencyKeysFromSession($session);
 
-        if ($sessionId !== '' && self::alreadyProvisioned($sessionId)) {
-            return ['ok' => true, 'response' => ['idempotent' => true]];
+        $existing = self::findProvisionedRecord($keys);
+        if ($existing !== null) {
+            $stored = is_array($existing['response'] ?? null) ? $existing['response'] : [];
+            $normalized = self::normalizeProvisionResponse($stored);
+            $normalized['idempotent'] = true;
+
+            return ['ok' => true, 'response' => $normalized];
         }
 
         $domain = (string) ($meta['domain'] ?? '');
@@ -187,6 +280,7 @@ final class ShopStripe
             || $websiteIntentMeta === 'true'
         );
 
+        $paymentIntent = trim((string) ($session['payment_intent'] ?? ''));
         $body = [
             'company_name' => (string) ($meta['company_name'] ?? ''),
             'domain' => $domain,
@@ -197,6 +291,7 @@ final class ShopStripe
             'billing_cycle' => (string) ($meta['billing_cycle'] ?? 'monatlich'),
             'monthly_price' => (float) ($meta['monthly_price'] ?? 0),
             'stripe_session_id' => $sessionId,
+            'stripe_payment_intent' => $paymentIntent,
             'stripe_customer' => (string) ($session['customer'] ?? ''),
             'stripe_subscription' => (string) ($session['subscription'] ?? ''),
             'business_profile' => (string) ($meta['business_profile'] ?? ''),
@@ -209,8 +304,15 @@ final class ShopStripe
         }
 
         $provision = self::callKdvProvision($body);
-        if ($provision['ok'] && $sessionId !== '') {
-            self::markProvisioned($sessionId, $provision['response'] ?? []);
+        if ($provision['ok']) {
+            $normalized = self::normalizeProvisionResponse(
+                is_array($provision['response'] ?? null) ? $provision['response'] : []
+            );
+            $provision['response'] = $normalized;
+            if ($keys !== []) {
+                self::markProvisioned($keys, $normalized);
+            }
+            self::logShopKdvLink($sessionId, $normalized);
         }
 
         return $provision;
@@ -261,42 +363,90 @@ final class ShopStripe
         return ['ok' => false, 'error' => 'KDV-API HTTP ' . $code . ': ' . $msg];
     }
 
-    private static function alreadyProvisioned(string $sessionId): bool
+    /**
+     * @param list<string> $keys
+     * @return array{at?: string, response?: array<string, mixed>}|null
+     */
+    private static function findProvisionedRecord(array $keys): ?array
     {
-        $path = self::provisionLogPath();
-        if (!is_readable($path)) {
-            return false;
+        if ($keys === []) {
+            return null;
         }
-        $data = json_decode((string) file_get_contents($path), true);
+        $data = self::readProvisionLog();
+        foreach ($keys as $key) {
+            if (isset($data[$key]) && is_array($data[$key])) {
+                return $data[$key];
+            }
+        }
 
-        return is_array($data) && isset($data[$sessionId]);
+        return null;
     }
 
-    /** @param array<string, mixed> $response */
-    private static function markProvisioned(string $sessionId, array $response): void
+    /**
+     * Speichert die KDV-Antwort unter Session-, PaymentIntent- und Subscription-Schlüssel.
+     *
+     * @param list<string> $keys
+     * @param array<string, mixed> $response
+     */
+    private static function markProvisioned(array $keys, array $response): void
     {
+        if ($keys === []) {
+            return;
+        }
         $path = self::provisionLogPath();
         $dir = dirname($path);
         if (!is_dir($dir)) {
             @mkdir($dir, 0750, true);
         }
-        $data = [];
-        if (is_readable($path)) {
-            $existing = json_decode((string) file_get_contents($path), true);
-            if (is_array($existing)) {
-                $data = $existing;
-            }
-        }
-        $data[$sessionId] = [
+        $data = self::readProvisionLog();
+        $record = [
             'at' => date('c'),
+            'keys' => $keys,
+            'customer_id' => (int) ($response['customer_id'] ?? 0),
+            'install_url' => (string) ($response['install_url'] ?? ''),
+            'domain' => (string) ($response['domain'] ?? ''),
             'response' => $response,
         ];
+        foreach ($keys as $key) {
+            $data[$key] = $record;
+        }
         file_put_contents($path, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    }
+
+    /** @return array<string, mixed> */
+    private static function readProvisionLog(): array
+    {
+        $path = self::provisionLogPath();
+        if (!is_readable($path)) {
+            return [];
+        }
+        $existing = json_decode((string) file_get_contents($path), true);
+
+        return is_array($existing) ? $existing : [];
     }
 
     private static function provisionLogPath(): string
     {
+        if (self::$provisionLogPathForTests !== null) {
+            return self::$provisionLogPathForTests;
+        }
+
         return SHOP_ROOT . '/storage/stripe-provisions.json';
+    }
+
+    /**
+     * Shop-Bestellung ↔ KDV customer_id (eine Zeile im Webhook-Log).
+     *
+     * @param array<string, mixed> $response
+     */
+    private static function logShopKdvLink(string $sessionId, array $response): void
+    {
+        self::logEvent('shop_kdv_link', $sessionId, [
+            'customer_id' => (int) ($response['customer_id'] ?? 0),
+            'domain' => (string) ($response['domain'] ?? ''),
+            'install_url' => (string) ($response['install_url'] ?? ''),
+            'login_url' => (string) ($response['login_url'] ?? ''),
+        ]);
     }
 
     /** @param array<string, mixed>|string $detail */
