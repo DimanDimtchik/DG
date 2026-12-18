@@ -11,6 +11,9 @@ final class ShopStripe
     /** @var string|null Override für Selftests (Temp-Pfad). */
     private static ?string $provisionLogPathForTests = null;
 
+    /** @var string|null Override Fail-Queue für Selftests (Temp-Pfad). */
+    private static ?string $failQueuePathForTests = null;
+
     /** @return array<string, mixed> */
     public static function config(): array
     {
@@ -31,6 +34,12 @@ final class ShopStripe
     public static function useProvisionLogPathForTests(?string $path): void
     {
         self::$provisionLogPathForTests = $path;
+    }
+
+    /** Nur Selftests: Fail-Queue-Datei auf Temp-Pfad umbiegen bzw. zurücksetzen. */
+    public static function useFailQueuePathForTests(?string $path): void
+    {
+        self::$failQueuePathForTests = $path;
     }
 
     public static function isConfigured(): bool
@@ -416,7 +425,10 @@ final class ShopStripe
         ];
 
         if ($body['company_name'] === '' || $body['contact_email'] === '') {
-            return ['ok' => false, 'error' => 'Unvollständige Metadaten für Provision.'];
+            $error = 'Unvollständige Metadaten für Provision.';
+            self::enqueueProvisionFail($session, $error);
+
+            return ['ok' => false, 'error' => $error];
         }
 
         $provision = self::callKdvProvision($body);
@@ -429,9 +441,89 @@ final class ShopStripe
                 self::markProvisioned($keys, $normalized);
             }
             self::logShopKdvLink($sessionId, $normalized);
+        } else {
+            self::enqueueProvisionFail($session, (string) ($provision['error'] ?? 'Provision fehlgeschlagen.'));
         }
 
         return $provision;
+    }
+
+    /**
+     * Persistiert einen bezahlten Provision-Fail in der Retry-Queue (Webhook + Success-Seite).
+     * Upsert je Idempotenz-Key: kein zweiter offener Eintrag. Schon provisionierte Keys: no-op.
+     *
+     * Datei: shop/storage/stripe-provision-fail-queue.json
+     *
+     * @param array<string, mixed> $session Stripe Checkout Session (oder kompatible Meta)
+     * @return array{ok: bool, queued?: bool, record?: array<string, mixed>, skipped?: string}
+     */
+    public static function enqueueProvisionFail(array $session, string $error): array
+    {
+        $keys = self::idempotencyKeysFromSession($session);
+        if ($keys === []) {
+            return ['ok' => false, 'queued' => false, 'skipped' => 'no_keys'];
+        }
+
+        if (self::findProvisionedRecord($keys) !== null) {
+            return ['ok' => true, 'queued' => false, 'skipped' => 'already_provisioned'];
+        }
+
+        $existing = self::findFailQueueRecord($keys);
+        $now = date('c');
+        $safeError = self::sanitizeFailQueueError($error);
+        $payload = self::failQueuePayloadFromSession($session);
+
+        if ($existing !== null) {
+            $status = (string) ($existing['status'] ?? 'pending');
+            if ($status === 'done') {
+                return ['ok' => true, 'queued' => false, 'skipped' => 'already_done', 'record' => $existing];
+            }
+            $record = $existing;
+            $record['error'] = $safeError;
+            $record['at'] = $now;
+            $record['payload'] = $payload;
+            $record['keys'] = array_values(array_unique(array_merge(
+                is_array($existing['keys'] ?? null) ? $existing['keys'] : [],
+                $keys
+            )));
+            // attempts / status / alerted bleiben (Worker/Alert später)
+            self::writeFailQueueRecord($record);
+
+            return ['ok' => true, 'queued' => true, 'record' => $record];
+        }
+
+        $record = [
+            'keys' => $keys,
+            'status' => 'pending',
+            'attempts' => 0,
+            'error' => $safeError,
+            'at' => $now,
+            'next_attempt' => $now,
+            'alerted' => false,
+            'payload' => $payload,
+        ];
+        self::writeFailQueueRecord($record);
+
+        return ['ok' => true, 'queued' => true, 'record' => $record];
+    }
+
+    /**
+     * @param list<string> $keys
+     * @return array<string, mixed>|null
+     */
+    public static function findFailQueueRecord(array $keys): ?array
+    {
+        if ($keys === []) {
+            return null;
+        }
+        $data = self::readFailQueue();
+        foreach ($keys as $key) {
+            if (isset($data[$key]) && is_array($data[$key])) {
+                return $data[$key];
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -548,6 +640,98 @@ final class ShopStripe
         }
 
         return SHOP_ROOT . '/storage/stripe-provisions.json';
+    }
+
+    /**
+     * @param array<string, mixed> $record
+     */
+    private static function writeFailQueueRecord(array $record): void
+    {
+        $keys = is_array($record['keys'] ?? null) ? $record['keys'] : [];
+        if ($keys === []) {
+            return;
+        }
+        $path = self::failQueuePath();
+        $dir = dirname($path);
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0750, true);
+        }
+        $data = self::readFailQueue();
+        foreach ($keys as $key) {
+            if (is_string($key) && $key !== '') {
+                $data[$key] = $record;
+            }
+        }
+        file_put_contents($path, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    }
+
+    /** @return array<string, mixed> */
+    private static function readFailQueue(): array
+    {
+        $path = self::failQueuePath();
+        if (!is_readable($path)) {
+            return [];
+        }
+        $existing = json_decode((string) file_get_contents($path), true);
+
+        return is_array($existing) ? $existing : [];
+    }
+
+    private static function failQueuePath(): string
+    {
+        if (self::$failQueuePathForTests !== null) {
+            return self::$failQueuePathForTests;
+        }
+
+        return SHOP_ROOT . '/storage/stripe-provision-fail-queue.json';
+    }
+
+    /**
+     * Payload-Meta für erneuten Provision-Versuch — ohne Secrets/API-Keys.
+     *
+     * @param array<string, mixed> $session
+     * @return array<string, mixed>
+     */
+    private static function failQueuePayloadFromSession(array $session): array
+    {
+        $meta = is_array($session['metadata'] ?? null) ? $session['metadata'] : [];
+        $domain = (string) ($meta['domain'] ?? '');
+        $websiteIntentMeta = $meta['website_intent'] ?? null;
+        $websiteIntent = $domain !== '' && (
+            $websiteIntentMeta === '1'
+            || $websiteIntentMeta === 1
+            || $websiteIntentMeta === true
+            || $websiteIntentMeta === 'true'
+        );
+
+        return [
+            'stripe_session_id' => (string) ($session['id'] ?? ''),
+            'stripe_payment_intent' => trim((string) ($session['payment_intent'] ?? '')),
+            'stripe_subscription' => trim((string) ($session['subscription'] ?? '')),
+            'stripe_customer' => (string) ($session['customer'] ?? ''),
+            'company_name' => (string) ($meta['company_name'] ?? ''),
+            'domain' => $domain,
+            'contact_name' => (string) ($meta['contact_name'] ?? ''),
+            'contact_email' => (string) ($meta['contact_email'] ?? ($session['customer_details']['email'] ?? $session['customer_email'] ?? '')),
+            'contact_phone' => (string) ($meta['contact_phone'] ?? ''),
+            'tariff' => (string) ($meta['tariff'] ?? 'basic'),
+            'billing_cycle' => (string) ($meta['billing_cycle'] ?? 'monatlich'),
+            'monthly_price' => (float) ($meta['monthly_price'] ?? 0),
+            'business_profile' => (string) ($meta['business_profile'] ?? ''),
+            'website_intent' => $websiteIntent,
+        ];
+    }
+
+    private static function sanitizeFailQueueError(string $error): string
+    {
+        $clean = preg_replace('/Bearer\s+\S+/i', 'Bearer [redacted]', $error) ?? $error;
+        $clean = preg_replace('/\b(sk_|whsec_|rk_)[A-Za-z0-9_]+/', '[redacted]', $clean) ?? $clean;
+        $clean = trim($clean);
+        if (strlen($clean) > 400) {
+            $clean = substr($clean, 0, 397) . '...';
+        }
+
+        return $clean !== '' ? $clean : 'Provision fehlgeschlagen.';
     }
 
     /**
