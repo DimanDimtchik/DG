@@ -81,7 +81,7 @@ Anzeige wie Marketing-Seite: **zzgl. 19 % MwSt.** Stripe später mit Brutto (`
 
 ## Phase 3: Anbindung KDV (Provision)
 
-> Tokenarm Sofort-Install: [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) (**NP0–NP6 ✅** · weiter **NP7–NP11** · Hülle/TLS/Smoke).
+> Tokenarm Sofort-Install: [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) (**NP0–NP7 ✅** · weiter **NP8–NP11** · Texte/Smoke).
 
 - [x] Nach bezahltem Kauf: `POST …/api/kdv/provision` mit Bearer-API-Key → **NP6 ✅**
 - [x] Payload abgleichen: `company_name`, `domain`, `contact_*`, `tariff`, `billing_cycle`, `monthly_price` (+ Stripe-IDs)

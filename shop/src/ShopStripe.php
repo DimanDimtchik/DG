@@ -249,7 +249,123 @@ final class ShopStripe
             $out['domain'] = $domain;
         }
 
+        $auto = !empty($out['auto_subdomain']);
+        if (!array_key_exists('install_ready', $out)) {
+            $out['install_ready'] = $auto || (!empty($out['dns_points_to_gex']));
+        } else {
+            $out['install_ready'] = !empty($out['install_ready']);
+        }
+        if (!isset($out['dns_status']) || $out['dns_status'] === '') {
+            $out['dns_status'] = $auto ? 'managed' : (
+                !empty($out['install_ready']) ? 'ready' : 'pending'
+            );
+        } else {
+            $out['dns_status'] = (string) $out['dns_status'];
+        }
+        if (array_key_exists('dns_points_to_gex', $out)) {
+            $out['dns_points_to_gex'] = !empty($out['dns_points_to_gex']);
+        }
+        if (isset($out['dns_instructions']) && !is_array($out['dns_instructions'])) {
+            $out['dns_instructions'] = null;
+        }
+
         return $out;
+    }
+
+    /**
+     * Weg B: DNS beim Betreiber erneut prüfen (Poll) und gespeicherte Shop-Antwort aktualisieren.
+     *
+     * @param array<string, mixed> $session Stripe Checkout Session
+     * @return array{ok: bool, error?: string, response?: array<string, mixed>}
+     */
+    public static function refreshDnsFromSession(array $session): array
+    {
+        $keys = self::idempotencyKeysFromSession($session);
+        $existing = self::findProvisionedRecord($keys);
+        if ($existing === null) {
+            return ['ok' => false, 'error' => 'Noch keine Bereitstellung gespeichert.'];
+        }
+        $stored = is_array($existing['response'] ?? null) ? $existing['response'] : [];
+        $customerId = (int) ($stored['customer_id'] ?? $existing['customer_id'] ?? 0);
+        if ($customerId < 1) {
+            return ['ok' => false, 'error' => 'Kundennummer fehlt für DNS-Prüfung.'];
+        }
+
+        $check = self::callKdvDnsCheck(['customer_id' => $customerId]);
+        if (!$check['ok']) {
+            return $check;
+        }
+        $merged = self::normalizeProvisionResponse(array_merge($stored, is_array($check['response'] ?? null) ? $check['response'] : []));
+        if ($keys !== []) {
+            self::markProvisioned($keys, $merged);
+        }
+
+        return ['ok' => true, 'response' => $merged];
+    }
+
+    /**
+     * @param array<string, mixed> $body
+     * @return array{ok: bool, error?: string, response?: array<string, mixed>}
+     */
+    public static function callKdvDnsCheck(array $body): array
+    {
+        $url = self::kdvDnsCheckUrl();
+        $apiKey = (string) (self::config()['kdv_api_key'] ?? ShopApp::config('kdv_api_key') ?? '');
+        if ($url === '') {
+            return ['ok' => false, 'error' => 'KDV DNS-Check-URL fehlt.'];
+        }
+        if ($apiKey === '' || str_contains($apiKey, 'CHANGE_ME')) {
+            return ['ok' => false, 'error' => 'KDV API-Key fehlt (stripe.local.php → kdv_api_key).'];
+        }
+
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_HTTPHEADER => [
+                'Content-Type: application/json',
+                'Authorization: Bearer ' . $apiKey,
+                'Accept: application/json',
+            ],
+            CURLOPT_POSTFIELDS => json_encode($body, JSON_UNESCAPED_UNICODE),
+            CURLOPT_TIMEOUT => 120,
+        ]);
+        $raw = curl_exec($ch);
+        $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $err = curl_error($ch);
+        curl_close($ch);
+
+        if ($raw === false) {
+            return ['ok' => false, 'error' => 'KDV-API: ' . $err];
+        }
+        $json = json_decode((string) $raw, true);
+        if ($code >= 200 && $code < 300) {
+            return ['ok' => true, 'response' => is_array($json) ? $json : ['raw' => $raw]];
+        }
+
+        $msg = is_array($json) ? (string) ($json['message'] ?? $json['error'] ?? $raw) : (string) $raw;
+
+        return ['ok' => false, 'error' => 'KDV-API HTTP ' . $code . ': ' . $msg];
+    }
+
+    public static function kdvDnsCheckUrl(): string
+    {
+        $explicit = trim((string) ShopApp::config('kdv_dns_check_url', ''));
+        if ($explicit !== '') {
+            return $explicit;
+        }
+        $provision = trim((string) ShopApp::config('kdv_provision_url', ''));
+        if ($provision === '') {
+            return '';
+        }
+        if (preg_match('#/api/kdv/provision/?$#i', $provision)) {
+            return (string) preg_replace('#/provision/?$#i', '/dns-check', $provision);
+        }
+        if (str_ends_with($provision, '/provision')) {
+            return substr($provision, 0, -strlen('/provision')) . '/dns-check';
+        }
+
+        return '';
     }
 
     /**
