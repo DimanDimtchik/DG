@@ -339,7 +339,7 @@ Kein Live-Ops. Status IC11 [x]. PR ohne Merge.
 ## Serie
 
 **Start:** IC0–**IC5 ✅** · **IC7 via NP10 ✅** · **IC6 [~]**. Nächster: **IC8** (48 h) → IC9–IC11.  
-Weg B / Frisch-Install: [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) **NP10 ✅** (All-Inkl orphan + DNS→GEX + LE + öffentlicher Wizard). **Kein** All-Inkl-Dump.
+Weg B / Frisch-Install: [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) **NP0–NP11 ✅** (Closeout; NP10 = All-Inkl orphan + DNS→GEX + LE + öffentlicher Wizard). **Kein** All-Inkl-Dump.
 
 ### NP10 / IC7 — Kurznotiz (2026-12-18)
 

@@ -82,7 +82,7 @@ Token: 🟢 Doc · 🟡 Code · 🔴 Ops/DNS/Mensch
 | **DS7** | Install-Wizard: Abfrage/Bestätigung + verständliche Info-Texte | 🟡 | [x] 2026-12-07 |
 | **DS8** | Smoke Dev: leerer Domainwunsch → Host lebt · `/login` · Kunde sieht URL | 🔴 | [x] 2026-12-07 |
 
-**Serie DS0–DS8 geschlossen.** Folge: Sofort-Provision live (Wildcard-Apply, Shop→Install-URL, Weg B) → [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) (**NP***).
+**Serie DS0–DS8 geschlossen.** Folge Sofort-Provision: [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) (**NP0–NP11 ✅**; Wildcard live NP3 · Weg A/B Smoke).
 
 **Empfohlene Reihenfolge:** DS0 ✅ → DS1 ✅ → DS2 ✅ → DS3 ✅ → DS4 ✅ → DS5 ✅ → DS6 ✅ → DS7 ✅ → DS8 ✅.
 

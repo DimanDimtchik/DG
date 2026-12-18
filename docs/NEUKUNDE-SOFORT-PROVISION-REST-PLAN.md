@@ -5,7 +5,7 @@
 > Vorhanden (nicht neu erfinden): Auto-Host [`KUNDE-SUBDOMAIN-REST-PLAN.md`](KUNDE-SUBDOMAIN-REST-PLAN.md) **DS0–DS8 ✅** · DNS/TLS Spec [`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md) · KDV/GEX [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) **KB13/SI*** · Shared Core [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) · Shop [`SHOP-TODO.md`](SHOP-TODO.md) · Install-Interview [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) **IM*** ✅.  
 > **Nicht** diese Serie: IQ-Produktiv-Cutover-Ops als Selbstzweck ([`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) IC*) · ERiC · LDAP-Gerätetest · Domainverkauf/Registrar · On-Prem-SSH-Install auf Kundenrechnern · Cloud-ESP.
 
-Stand: **2026-12-18** — **NP0 ✅** · **NP1 ✅** · **NP2 ✅** · **NP3 ✅** · **NP4 ✅** · **NP5 ✅** · **NP6 ✅** · **NP7 ✅** · **NP8 ✅** · **NP9 ✅** · **NP10 ✅** · **NP11** offen.
+Stand: **2026-12-18** — **NP0–NP11 ✅** (Closeout).
 
 ---
 
@@ -69,7 +69,7 @@ Stand: **2026-12-18** — **NP0 ✅** · **NP1 ✅** · **NP2 ✅** · **NP3 ✅
 | NP8 | [x] Endnutzer-Texte Shop/Mail/KDV (ohne Plan-Codes) |
 | NP9 | [x] 2026-12-18 Smoke Weg A öffentlich `/install.php` (Freigabe) |
 | NP10 | [x] 2026-12-18 Optional Smoke Weg B / All-Inkl-Aufräumen `office.iqstrom.com` (Freigabe) |
-| NP11 | [ ] Closeout Parent + TODOS |
+| NP11 | [x] 2026-12-18 Closeout Parent + TODOS |
 
 Token: 🟢 Docs · 🟡 Code · 🔴 Ops/Freigabe
 
@@ -121,7 +121,7 @@ Token: 🟢 Docs · 🟡 Code · 🔴 Ops/Freigabe
 | **NP8** | Endnutzer-Texte (Shop-Bestätigung, KDV-Akte, optional Mail): kurze Sprache, Install-Link, DNS-Hilfe Weg B. | 🟡 | ✅ 2026-12-18 |
 | **NP9** | **Smoke Weg A** (Freigabe): neuer Testkunde / leere Domain → öffentliche `https://{id}.ganz-soft.de/install.php` öffnet Wizard. | 🔴 | ✅ 2026-12-18 |
 | **NP10** | **Optional Smoke Weg B** (Freigabe): All-Inkl `office.iqstrom.com` Aufräumen (Müll/Orphan) · DNS A(+www)→GEX · LE · öffentlicher Wizard — **oder** `[~]` + Begründung. Apex-Mail nicht anfassen. IC*-Hinweis. | 🔴 | ✅ 2026-12-18 |
-| **NP11** | Closeout: NP* Haken; TODOS Next; Kurzverweise Shop-Todo / KDV / DS5; IC* Statuszeile falls NP10 greift. Kein Live-Ops. | 🟢 | unten |
+| **NP11** | Closeout: NP* Haken; TODOS Next; Kurzverweise Shop-Todo / KDV / DS5; IC* Statuszeile falls NP10 greift. Kein Live-Ops. | 🟢 | ✅ 2026-12-18 |
 
 ---
 
@@ -292,8 +292,31 @@ Kein Live-Ops. Status NP11 [x]. PR ohne Merge.
 
 ## Serie
 
-**Start:** NP0–NP10 ✅. Nächster Prompt: **NP11** Closeout.  
-IQ-Cutover: DNS A(+www) + LE + öffentlicher Wizard bereits über **NP10** — IC6/IC7 siehe IC*-Plan.
+**NP0–NP11 ✅ geschlossen.** Kein neuer NP*-Startprompt.  
+Weiter: **C3 / IC8–IC11** ([`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md)) · LDAP LT9b–d · ERiC/C1 · optional L10.  
+IQ: DNS A(+www) + LE + öffentlicher Wizard bereits über **NP10** — **IC7 ✅** · **IC6 [~]** · nächster IC*-Schritt **IC8** (48 h).
+
+## NP11 — Closeout
+
+> Nur Docs. Kein Live-Ops. Kein Feature-PHP.  
+> **Erledigt 2026-12-18.**
+
+### Checklist
+
+1. [x] Alle NP0–NP11 Statushaken `[x]`.
+2. [x] [`TODOS.md`](TODOS.md): Sofort-Provision geschlossen; Next = IC8–IC11 (kein NP* Default).
+3. [x] Kurzverweise: [`SHOP-TODO.md`](SHOP-TODO.md) · [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) · [`KUNDE-SUBDOMAIN-REST-PLAN.md`](KUNDE-SUBDOMAIN-REST-PLAN.md) / DS5.
+4. [x] IC*-Statuszeile: NP10 greift → IC7 via NP10; IC6 [~]; weiter IC8–IC11.
+
+### Kurzfazit NP11
+
+| Feld | Wert |
+|------|------|
+| Serie | **NP0–NP11 ✅** (Shop → GEX-Hülle/DB/TLS → öffentliches `/install.php`) |
+| Weg A | Wildcard live · Auto-DB · Live-Apply · Smoke `99990.ganz-soft.de/install.php` |
+| Weg B | DNS-Anleitung + Warte · Smoke `office.iqstrom.com/install.php` (NP10) |
+| IC* | Frisch-Install/Neukunde; **IC7** DNS+LE via NP10 · **IC6 [~]** · **IC8–IC11** offen |
+| Offen außerhalb NP* | Stripe live Keys/Ops · Shop Phase-3 Retry/Alert · Install-Interview mit Nutzdaten · C3 Rest |
 
 ### NP10 — Ergebnis (2026-12-18)
 
