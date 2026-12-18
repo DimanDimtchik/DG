@@ -76,7 +76,7 @@ Rollback Web-A (PB3a): Mail oft unberührt, weil MX nie mitgedreht wurde.
 
 ## Bewusst später (nicht PB3c / nicht PB4)
 
-- Phase-2-Versand (**MG1 ✅** Default Mailcow/self-host · **MG2–MG5** offen) — [`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md)  
+- Phase-2-Versand (**MG1 ✅** Default Mailcow/self-host · **MG2 ✅** SPF/DKIM/DMARC-Soll · **MG3–MG5** offen) — [`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md)  
 - Spamhaus/IP-Reputation der GEX-IP für **unauthentifiziertes** Senden (weiter vermeiden)  
 - Shop-/Kassen-Mail Sonderfälle (eigene Pläne)
 
