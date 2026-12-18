@@ -12,8 +12,8 @@ final class FixedAssetService
     /** Endnutzer-Hinweis: Verknüpfung allein bucht nichts. */
     public static function articleLinkNotice(): string
     {
-        return 'Ein verknüpfter Artikel erzeugt noch keine Abschreibung. '
-            . 'Speichern legt nur die Anlagenkarte an — Freigabe der Abschreibung folgt später.';
+        return 'Ein verknüpfter Artikel erzeugt allein keine Abschreibung. '
+            . 'Speichern legt nur die Anlagenkarte an — Abschreibung buchen Sie danach im Anlagenbuch (Vorschau).';
     }
 
     /** Endnutzer-Hinweis: Beleg-Vorschlag allein legt nichts an und bucht nichts. */

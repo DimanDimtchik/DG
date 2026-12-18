@@ -4,11 +4,14 @@ declare(strict_types=1);
 /**
  * AP6: Hook-Punkte Anlagevermögen am Artikelstamm.
  * Speichert Rolle + AfA-Stammdaten-Hinweise — erzeugt keine Abschreibungsbuchung.
- * Volles Anlagenbuch: Roadmap D1 (IQ-STROM-HETZNER-TODO § Jahresblock).
+ * Ledger-AfA nur über Anlagenbuch (Vorschau → Freigabe, source=depreciation).
  */
 final class ArticleFixedAssetHooks
 {
-    /** Explizit: AP6 bucht keine AfA. */
+    /**
+     * Explizit: Artikel-Flag allein bucht keine AfA (auch nach Ledger-Pfad).
+     * Freigabe nur im Anlagenbuch nach Vorschau.
+     */
     public static function postsDepreciation(): bool
     {
         return false;
@@ -36,7 +39,7 @@ final class ArticleFixedAssetHooks
     {
         return 'Lager führen und Anlagevermögen dürfen gleichzeitig gesetzt sein. '
             . 'Beispiel: Firmenwagen = Anlagevermögen; Ersatzrad = eigener lagergeführter Artikel. '
-            . 'Abschreibung folgt später im Anlagenbuch — hier nur Stammdaten.';
+            . 'Abschreibung buchen Sie im Anlagenbuch nach Vorschau — hier nur Stammdaten.';
     }
 
     /**
@@ -128,7 +131,7 @@ final class ArticleFixedAssetHooks
             'afa_area' => $preset !== null ? (string) ($preset['area'] ?? '') : '',
             'useful_life_years' => $years,
             'useful_life_source' => $source,
-            'hint' => 'Nur Stammdaten — keine AfA-Buchung (Anlagenbuch folgt).',
+            'hint' => 'Nur Stammdaten — AfA-Buchung nur im Anlagenbuch nach Freigabe.',
         ];
     }
 
