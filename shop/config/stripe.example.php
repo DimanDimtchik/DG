@@ -19,4 +19,6 @@ return [
     'kdv_api_key' => 'CHANGE_ME',
     // Admin-Alert bei Provision-Fail nach Zahlung (leer → app.php provision_fail_alert_email / contact_email)
     'provision_fail_alert_email' => '',
+    // Retry-Worker: Max-Versuche pro Fail-Queue-Eintrag (Default 5)
+    'provision_fail_max_attempts' => 5,
 ];

@@ -5,7 +5,7 @@
 > Vorhanden (nicht neu erfinden): Shop-Provision + Idempotenz **NP6 ✅** · Endnutzer-Texte/Mail **NP8 ✅** · Sofort-Provision [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) **NP0–NP11 ✅** · KDV API [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md).  
 > **Nicht** diese Serie: Stripe **live** Keys/Webhook-Ops · Abo-Kundenportal · Willkommenstext · Bestellübersicht UI · ERiC · Baulohn · IQ-Install · Cloud-ESP (Brevo/…).
 
-Stand: **2026-12-18** — **SP0–SP3 ✅** · **SP4–SP6** offen.
+Stand: **2026-12-18** — **SP0–SP4 ✅** · **SP5–SP6** offen.
 
 ---
 
@@ -21,7 +21,7 @@ Dann darf das **nicht still** untergehen: Admin wird benachrichtigt, der Fall bl
 | Webhook `checkout.session.completed` | `provisionFromSession` · bei Fail → HTTP **500** + JSON-Fehler (Stripe kann selbst retryen) |
 | Success-Seite | Best-effort erneuter Provision-Versuch · sonst Hinweis „verzögert“ |
 | Erfolg | `markProvisioned` + Log `shop_kdv_link` in `storage/stripe-provisions.json` |
-| Fail | Persistenz **SP2 ✅** (`shop/storage/stripe-provision-fail-queue.json` via `enqueueProvisionFail`) · Admin-Alert **SP3 ✅** (einmal je Keys: Log `provision_fail_alert` + `mail()` an Config-Adresse) · **keine** Retry-Worker (SP4) |
+| Fail | Persistenz **SP2 ✅** (`shop/storage/stripe-provision-fail-queue.json` via `enqueueProvisionFail`) · Admin-Alert **SP3 ✅** (einmal je Keys: Log `provision_fail_alert` + `mail()` an Config-Adresse) · Retry-Worker **SP4 ✅** (`bin/shop-provision-fail-retry.php` → `retryPendingProvisionFails`) |
 
 ---
 
@@ -57,7 +57,7 @@ Dann darf das **nicht still** untergehen: Admin wird benachrichtigt, der Fall bl
 | SP1 | [x] 2026-12-18 Soll Fail-Fall + Abnahme (Docs) |
 | SP2 | [x] 2026-12-18 Persist Fail + Queue-Schreiben |
 | SP3 | [x] 2026-12-18 Admin-Alert |
-| SP4 | [ ] Retry-Worker + Limits |
+| SP4 | [x] 2026-12-18 Retry-Worker + Limits |
 | SP5 | [ ] Offline-Selftest |
 | SP6 | [ ] Closeout |
 
@@ -227,5 +227,5 @@ Kein Live-Stripe. Status SP6 [x]. PR ohne Merge.
 
 ## Serie
 
-**Start:** SP0–SP3 ✅. Nächster Prompt: **SP4** Retry-Worker + Limits.  
+**Start:** SP0–SP4 ✅. Nächster Prompt: **SP5** Offline-Selftest.  
 Nach SP6: Phase-3-Checkbox in SHOP-TODO erledigt; Phase 4/5 bleiben eigene Aufträge.

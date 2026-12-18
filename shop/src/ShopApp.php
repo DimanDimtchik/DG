@@ -17,6 +17,10 @@ final class ShopApp
         self::$booted = true;
         self::$config = require SHOP_ROOT . '/config/app.php';
         date_default_timezone_set('Europe/Berlin');
+        // CLI (Retry-Cron o. Ä.): kein Wartungs-503, keine Session
+        if (PHP_SAPI === 'cli') {
+            return;
+        }
         ShopMaintenance::guard();
         if (session_status() !== PHP_SESSION_ACTIVE) {
             session_start();
