@@ -7747,6 +7747,28 @@ switch ($path) {
             exit;
         }
 
+        // POST: Anlagenbuch Liste — Beleg-Vorschlag ablehnen (legt nichts an)
+        if (
+            $page === 'buchhaltung-anlagenbuch'
+            && $_SERVER['REQUEST_METHOD'] === 'POST'
+            && MenuRegistry::canAccess($user, 'buchhaltung-anlagenbuch')
+            && isset($_POST['fixed_asset_voucher_reject'])
+        ) {
+            if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
+                Flash::set('error', 'Ungültiges Formular (CSRF) bzw. keine Berechtigung.');
+                header('Location: /app?page=buchhaltung-anlagenbuch', true, 302);
+                exit;
+            }
+            try {
+                FixedAssetService::rejectVoucherSuggestion((int) ($_POST['voucher_id'] ?? 0));
+                Flash::set('success', 'Vorschlag nicht übernommen — keine Anlagenkarte angelegt.');
+            } catch (Throwable $e) {
+                Flash::set('error', $e->getMessage());
+            }
+            header('Location: /app?page=buchhaltung-anlagenbuch', true, 302);
+            exit;
+        }
+
         // POST: Anlagenbuch (Anlagenkarte anlegen / speichern — ohne Ledger)
         if (
             $page === 'buchhaltung-anlagenbuch-form'
@@ -7769,10 +7791,20 @@ switch ($path) {
                 'asset_account' => (string) ($_POST['asset_account'] ?? ''),
                 'expense_account' => (string) ($_POST['expense_account'] ?? ''),
                 'article_id' => $_POST['article_id'] ?? '',
+                'source_voucher_id' => $_POST['source_voucher_id'] ?? '',
             ];
             try {
                 if (isset($_POST['fixed_asset_create'])) {
-                    $newAssetId = FixedAssetService::create($payload, (int) $user->id);
+                    $sourceVoucherId = (int) ($_POST['source_voucher_id'] ?? 0);
+                    if ($sourceVoucherId > 0) {
+                        $newAssetId = FixedAssetService::acceptVoucherSuggestion(
+                            $sourceVoucherId,
+                            $payload,
+                            (int) $user->id
+                        );
+                    } else {
+                        $newAssetId = FixedAssetService::create($payload, (int) $user->id);
+                    }
                     Flash::set('success', 'Anlagenkarte angelegt.');
                     header('Location: /app?page=buchhaltung-anlagenbuch-form&action=edit&id=' . $newAssetId, true, 302);
                     exit;
@@ -7793,7 +7825,17 @@ switch ($path) {
                 if (isset($_POST['fixed_asset_save']) && $backId > 0) {
                     header('Location: /app?page=buchhaltung-anlagenbuch-form&action=edit&id=' . $backId, true, 302);
                 } else {
-                    header('Location: /app?page=buchhaltung-anlagenbuch-form&action=new', true, 302);
+                    $backVoucher = (int) ($_POST['source_voucher_id'] ?? 0);
+                    if ($backVoucher > 0) {
+                        header(
+                            'Location: /app?page=buchhaltung-anlagenbuch-form&action=new&apply_voucher=1&voucher_id='
+                            . $backVoucher,
+                            true,
+                            302
+                        );
+                    } else {
+                        header('Location: /app?page=buchhaltung-anlagenbuch-form&action=new', true, 302);
+                    }
                 }
                 exit;
             }
@@ -10755,6 +10797,47 @@ switch ($path) {
                         }
                     }
                 }
+                $applyVoucherPrefill = !empty($_GET['apply_voucher']);
+                $requestVoucherId = (int) ($_GET['voucher_id'] ?? 0);
+                if ($fixedAssetFormMode === 'new' && $requestVoucherId > 0 && empty($fixedAssetForm['source_voucher_id'])) {
+                    $fixedAssetForm['source_voucher_id'] = $requestVoucherId;
+                }
+                if ($applyVoucherPrefill && $fixedAssetFormMode === 'new') {
+                    $prefillVoucherId = $requestVoucherId > 0
+                        ? $requestVoucherId
+                        : (int) ($fixedAssetForm['source_voucher_id'] ?? 0);
+                    if ($prefillVoucherId > 0) {
+                        try {
+                            $voucherPrefill = FixedAssetService::prefillFromVoucherId($prefillVoucherId);
+                            $fixedAssetForm['source_voucher_id'] = $voucherPrefill['source_voucher_id'];
+                            if (($voucherPrefill['name'] ?? '') !== '') {
+                                $fixedAssetForm['name'] = $voucherPrefill['name'];
+                            }
+                            if (($voucherPrefill['acquisition_date'] ?? '') !== '') {
+                                $fixedAssetForm['acquisition_date'] = $voucherPrefill['acquisition_date'];
+                            }
+                            if (array_key_exists('acquisition_cost_net', $voucherPrefill)) {
+                                $fixedAssetForm['acquisition_cost_net'] = $voucherPrefill['acquisition_cost_net'];
+                            }
+                            if (($voucherPrefill['useful_life_years'] ?? null) !== null) {
+                                $fixedAssetForm['useful_life_years'] = $voucherPrefill['useful_life_years'];
+                            }
+                            if (($voucherPrefill['afa_method'] ?? '') !== '') {
+                                $fixedAssetForm['afa_method'] = $voucherPrefill['afa_method'];
+                            }
+                            if (($voucherPrefill['afa_preset'] ?? '') !== '') {
+                                $fixedAssetForm['afa_preset'] = $voucherPrefill['afa_preset'];
+                            }
+                        } catch (Throwable $e) {
+                            Flash::set('error', $e->getMessage());
+                        }
+                    }
+                }
+                $fixedAssetSourceVoucher = null;
+                $sourceVoucherId = (int) ($fixedAssetForm['source_voucher_id'] ?? 0);
+                if ($sourceVoucherId > 0) {
+                    $fixedAssetSourceVoucher = FixedAssetService::findVoucherForSuggestion($sourceVoucherId);
+                }
                 $fixedAssetArticleOptions = FixedAssetService::searchArticlesForLink($fixedAssetArticleQuery, 40);
                 $linkedId = (int) ($fixedAssetForm['article_id'] ?? 0);
                 $fixedAssetLinkedArticle = $linkedId > 0 ? FixedAssetService::findArticleForLink($linkedId) : null;
@@ -10790,6 +10873,7 @@ switch ($path) {
                     $listFilters['year'] = $fixedAssetYearFilter;
                 }
                 $fixedAssetList = FixedAssetService::list($listFilters);
+                $fixedAssetVoucherSuggestions = FixedAssetService::listVoucherSuggestions(25);
                 $contentTemplate = 'modules/buchhaltung-anlagenbuch';
                 $title = 'Anlagenbuch';
                 $currentPage = 'buchhaltung-anlagenbuch';

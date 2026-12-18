@@ -1,8 +1,10 @@
 <?php
 /**
  * Anlagenbuch — Liste der Anlagenkarten (ohne AfA-Buchung).
+ * Optional Vorschläge aus gebuchten Eingangsbelegen (Bestätigung → Karte).
  *
  * @var list<array<string, mixed>> $fixedAssetList
+ * @var list<array<string, mixed>> $fixedAssetVoucherSuggestions
  * @var string $fixedAssetStatusFilter
  * @var int $fixedAssetYearFilter
  * @var bool $canEdit
@@ -10,6 +12,7 @@
  * @var array{type: string, message: string}|null $flash
  */
 $rows = is_array($fixedAssetList ?? null) ? $fixedAssetList : [];
+$suggestions = is_array($fixedAssetVoucherSuggestions ?? null) ? $fixedAssetVoucherSuggestions : [];
 $statusFilter = trim((string) ($fixedAssetStatusFilter ?? ''));
 $yearFilter = (int) ($fixedAssetYearFilter ?? 0);
 $statusLabels = FixedAssetRepository::statusOptions();
@@ -51,6 +54,62 @@ $yearOptions = range($currentYear, $currentYear - 15);
       <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a>
     </div>
   <?php else : ?>
+    <?php if ($suggestions !== []) : ?>
+      <section class="dg-panel">
+        <h2 class="dg-subsection-title">Vorschläge aus Eingangsbelegen</h2>
+        <p class="dg-field-hint"><?= View::escape(FixedAssetService::voucherSuggestionNotice()) ?></p>
+        <div class="dg-table-wrap">
+          <table class="dg-table">
+            <thead>
+              <tr>
+                <th>Datum</th>
+                <th>Beleg</th>
+                <th>Lieferant / Text</th>
+                <th class="dg-table__num">Netto</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php foreach ($suggestions as $sug) : ?>
+                <?php
+                  $vid = (int) ($sug['id'] ?? 0);
+                  $sugInvoice = trim((string) ($sug['invoice_number'] ?? ''));
+                  $sugText = trim((string) ($sug['supplier_name'] ?? ''));
+                  if ($sugText === '') {
+                      $sugText = trim((string) ($sug['description'] ?? ''));
+                  }
+                ?>
+                <tr>
+                  <td><?= View::escape($fmtDate((string) ($sug['voucher_date'] ?? ''))) ?></td>
+                  <td><?= View::escape($sugInvoice !== '' ? $sugInvoice : ('#' . $vid)) ?></td>
+                  <td><?= View::escape($sugText !== '' ? $sugText : '—') ?></td>
+                  <td class="dg-table__num"><?= View::escape($fmtMoney((float) ($sug['net_amount'] ?? 0))) ?></td>
+                  <td class="dg-table__actions">
+                    <div class="dg-table__actions-group">
+                      <?php if ($canEdit) : ?>
+                        <a class="dg-button dg-button--small dg-button--primary"
+                           href="/app?page=buchhaltung-anlagenbuch-form&amp;action=new&amp;apply_voucher=1&amp;voucher_id=<?= $vid ?>">
+                          Übernehmen
+                        </a>
+                        <form method="post" action="/app?page=buchhaltung-anlagenbuch" class="dg-inline-form">
+                          <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+                          <input type="hidden" name="fixed_asset_voucher_reject" value="1">
+                          <input type="hidden" name="voucher_id" value="<?= $vid ?>">
+                          <button type="submit" class="dg-button dg-button--small dg-button--ghost">Ablehnen</button>
+                        </form>
+                      <?php else : ?>
+                        <span class="dg-field-hint">Nur Anzeige</span>
+                      <?php endif; ?>
+                    </div>
+                  </td>
+                </tr>
+              <?php endforeach; ?>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    <?php endif; ?>
+
     <form class="dg-panel dg-ledger-filters" method="get" action="/app">
       <input type="hidden" name="page" value="buchhaltung-anlagenbuch">
       <label class="dg-field">

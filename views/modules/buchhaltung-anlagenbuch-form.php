@@ -2,6 +2,7 @@
 /**
  * Anlagenbuch — Anlagenkarte anlegen / bearbeiten (ohne AfA-Buchung).
  * Optional Artikel-Verknüpfung mit Prefill aus dem Artikelstamm.
+ * Optional Herkunft aus gebuchtem Eingangsbeleg (Vorschlag → Bestätigung).
  *
  * @var array<string, mixed> $fixedAssetForm
  * @var int|null $fixedAssetId
@@ -10,6 +11,7 @@
  * @var list<array<string, mixed>> $fixedAssetArticleOptions
  * @var string $fixedAssetArticleQuery
  * @var array<string, mixed>|null $fixedAssetLinkedArticle
+ * @var array<string, mixed>|null $fixedAssetSourceVoucher
  * @var bool $canEdit
  * @var bool $dbConnected
  * @var array{type: string, message: string}|null $flash
@@ -22,10 +24,12 @@ $presets = is_array($fixedAssetPresets ?? null) ? $fixedAssetPresets : AfaCatalo
 $articleOptions = is_array($fixedAssetArticleOptions ?? null) ? $fixedAssetArticleOptions : [];
 $articleQuery = trim((string) ($fixedAssetArticleQuery ?? ''));
 $linkedArticle = is_array($fixedAssetLinkedArticle ?? null) ? $fixedAssetLinkedArticle : null;
+$sourceVoucher = is_array($fixedAssetSourceVoucher ?? null) ? $fixedAssetSourceVoucher : null;
 $methodLabels = FixedAssetRepository::methodOptions();
 $statusLabels = FixedAssetRepository::statusOptions();
 $status = (string) ($form['status'] ?? FixedAssetRepository::STATUS_ACTIVE);
 $selectedArticleId = (int) ($form['article_id'] ?? 0);
+$sourceVoucherId = (int) ($form['source_voucher_id'] ?? 0);
 $disabled = !$dbConnected || !$canEdit;
 $fmtMoney = static fn (float $v): string => number_format($v, 2, ',', '.') . ' €';
 $articleSearchAction = '/app?page=buchhaltung-anlagenbuch-form&action=' . ($isEdit ? 'edit' : 'new');
@@ -50,6 +54,28 @@ $applyPrefillHref = $articleSearchAction . '&apply_article=1&article_id=';
     <div class="dg-flash dg-flash--warning">
       Datenbank nicht verbunden.
       <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a>
+    </div>
+  <?php endif; ?>
+
+  <?php if ($sourceVoucherId > 0) : ?>
+    <div class="dg-panel dg-panel--muted">
+      <h2 class="dg-subsection-title">Herkunftsbeleg</h2>
+      <p class="dg-field-hint"><?= View::escape(FixedAssetService::voucherSuggestionNotice()) ?></p>
+      <?php if ($sourceVoucher !== null) : ?>
+        <dl class="dg-dl dg-dl--compact">
+          <dt>Beleg</dt>
+          <dd><?= View::escape((string) ($sourceVoucher['label'] ?? ('#' . $sourceVoucherId))) ?></dd>
+          <dt>Netto</dt>
+          <dd><?= View::escape($fmtMoney((float) ($sourceVoucher['net_amount'] ?? 0))) ?></dd>
+        </dl>
+      <?php else : ?>
+        <p class="dg-field-hint">Beleg #<?= $sourceVoucherId ?></p>
+      <?php endif; ?>
+      <?php if (!$isEdit) : ?>
+        <p class="dg-btn-row">
+          <a class="dg-button dg-button--ghost" href="/app?page=buchhaltung-anlagenbuch">Abbrechen ohne Anlegen</a>
+        </p>
+      <?php endif; ?>
     </div>
   <?php endif; ?>
 
@@ -116,8 +142,14 @@ $applyPrefillHref = $articleSearchAction . '&apply_article=1&article_id=';
     <?php if ($isEdit) : ?>
       <input type="hidden" name="fixed_asset_id" value="<?= $id ?>">
       <input type="hidden" name="fixed_asset_save" value="1">
+      <?php if ($sourceVoucherId > 0) : ?>
+        <input type="hidden" name="source_voucher_id" value="<?= $sourceVoucherId ?>">
+      <?php endif; ?>
     <?php else : ?>
       <input type="hidden" name="fixed_asset_create" value="1">
+      <?php if ($sourceVoucherId > 0) : ?>
+        <input type="hidden" name="source_voucher_id" value="<?= $sourceVoucherId ?>">
+      <?php endif; ?>
     <?php endif; ?>
 
     <div class="dg-form-grid">
