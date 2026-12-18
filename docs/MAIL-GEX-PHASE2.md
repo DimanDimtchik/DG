@@ -4,7 +4,7 @@
 > **Plan + Mini-IDs.** Secrets nie committen.  
 > **Korrektur 2026-12-06:** Cloud-ESP (Brevo, Postmark u. Ä.) und fremde SMTP-Relay-SaaS sind **verworfen** — global dieselbe Fremdsoftware-Regel wie KI/Ops.  
 > **MG2 ✅ 2026-12-18:** SPF/DKIM/DMARC-Soll + Testcheckliste für Mailcow/self-host (kein Live-DNS).  
-> **MG3 ✅ 2026-12-18:** Spec + **P1–P6** (`mail.ganz-soft.de` Host-nginx/LE, Volumes, Compose) — weiter **P7** UFW-Mail · kein MX · **MG4** nach Freigabe.
+> **MG3 ✅ 2026-12-18:** Spec + **P1–P7** (`mail.ganz-soft.de` Host-nginx/LE, Volumes, Compose, UFW 25/465/587/993) — weiter **P8** DNS/PTR · kein MX · **MG4** nach Freigabe.
 
 ---
 
@@ -65,7 +65,7 @@ Token: 🟢 Doc · 🟡 Config/Skript · 🔴 Ops/DNS
 | **MG5** | Optional: MX-Cutover All-Inkl → eigener Mailhost — eigene Freigabe, Rollback | 🔴 | [ ] nach MG4 grün |
 
 **Chat-Prompt (nächster Checklisten-Schritt):**  
-`Install-Prep-Checkliste P7 aus dem MG3-Chat in docs/MAIL-GEX-PHASE2.md — UFW Mail-Ports (25/465/587/993). Kein PTR/DNS-Rest (P8). Kein MX. Kein CRM-SMTP.`
+`Install-Prep-Checkliste P8 aus dem MG3-Chat in docs/MAIL-GEX-PHASE2.md — A/AAAA mail.ganz-soft.de nur GEX · PTR → mail.ganz-soft.de. Kein MX. Kein CRM-SMTP. Kein SPF/DKIM live.`
 
 ---
 
@@ -207,9 +207,9 @@ Platzhalter `GEX-IPv4` / `GEX-IPv6` = Primär-IP von GEX45-1 aus Ops-Docs / Secr
 
 ## MG3 — Mailcow Spec / Install-Prep
 
-> Status: **✅ 2026-12-18** — Spec + Install-Prep; **P1–P6** mit Freigabe.  
-> Stack läuft auf GEX · Admin-UI öffentlich `https://mail.ganz-soft.de/` (Host-LE) · Mail-Ports nur `127.0.0.1` bis **P7**.  
-> **Kein** öffentliches UFW-Mail (→ P7) · **kein** PTR (→ P8) · **kein** MX · **kein** Live-SPF/DKIM (→ MG2 Soll / MG4) · **kein** CRM-SMTP (→ MG4).
+> Status: **✅ 2026-12-18** — Spec + Install-Prep; **P1–P7** mit Freigabe.  
+> Stack läuft auf GEX · Admin-UI öffentlich `https://mail.ganz-soft.de/` (Host-LE) · Mail-Ports **25/465/587/993** öffentlich (UFW + Docker-Publish).  
+> **Kein** PTR / Doppel-A-Bereinigung (→ P8) · **kein** MX · **kein** Live-SPF/DKIM (→ MG2 Soll / MG4) · **kein** CRM-SMTP (→ MG4).
 
 ### Entscheidungen (MG3)
 
@@ -233,8 +233,8 @@ Platzhalter `GEX-IPv4` / `GEX-IPv6` = Primär-IP von GEX45-1 aus Ops-Docs / Secr
 | Docker / Compose | **ja** · Compose 2.40.3 · Mailcow-Container **Up** (P5) |
 | Mailcow-Pfade | **Volumes P3/P5 ✅** `/mnt/data/mailcow/{vmail,vmail-index,mysql,redis,rspamd,crypt,backup}` · **Clone P4 ✅** `/opt/mailcow-dockerized/` · Override bind → NVMe B · `MAILCOW_HOSTNAME=mail.ganz-soft.de` |
 | Host-nginx 80/443 | **belegt** (CRM + Proxies) · **P6 ✅** Site `mail.ganz-soft.de` → `127.0.0.1:8082` + LE |
-| Mail-Ports | Listener nur **`127.0.0.1`**: 25/465/587/143/993/… + HTTP `8082` / HTTPS `8448` — öffentlich **nicht** (bis P7) |
-| UFW öffentlich | 22 · 80 · 443 · OpenHands 8443–8447 — **keine** Mail-Ports |
+| Mail-Ports | **P7 ✅** öffentlich: **25/465/587/993** · weiterhin localhost: 143/110/995/4190 · HTTP `8082` / HTTPS `8448` |
+| UFW öffentlich | 22 · 80 · 443 · OpenHands 8443–8447 · **Mail 25/465/587/993** (P7) |
 | Platte `/` | ~34 G / 436 G |
 | Platte `/mnt/data` | ~118 G+ / 469 G — Mailcow-DB bereits unter `mailcow/mysql/` |
 | DNS `mail.ganz-soft.de` A | **P6:** CNAME All-Inkl entfernt · **A → GEX** (LE-Voraussetzung) · PTR weiter **P8** |
@@ -250,8 +250,8 @@ Internet
   │                 ├─ CRM / Shop / Proxies (unverändert)
   │                 └─ mail.ganz-soft.de → 127.0.0.1:<mailcow-http>
   │
-  ├─ :25 / :465 / :587 / :993 / :995 / :4190  → Mailcow (Docker publish)
-  │       (UFW erst bei Live-Install; MX bleibt All-Inkl bis MG5)
+  ├─ :25 / :465 / :587 / :993  → Mailcow (Docker publish + UFW P7 ✅)
+  │       (:143/:995/:4190 weiter localhost; MX bleibt All-Inkl bis MG5)
   │
   └─ CRM PHP (nativ) ──SMTP/IMAP──→ mail.ganz-soft.de   erst MG4 Probe
 ```
@@ -269,16 +269,19 @@ Internet
 | **80/443** | Host-nginx | schon offen | Mailcow **nicht** publizieren |
 | Host-MariaDB 3306 | CRM | lokal | Mailcow unberührt |
 
-Firewall-Regel-Skizze (Live, nicht jetzt ausführen):
+Firewall-Regeln (**P7 ✅** ausgeführt):
 
 ```bash
-# nur nach Freigabe Live-Install
 sudo ufw allow 25/tcp comment 'Mailcow SMTP'
 sudo ufw allow 465/tcp comment 'Mailcow SMTPS'
 sudo ufw allow 587/tcp comment 'Mailcow Submission'
 sudo ufw allow 993/tcp comment 'Mailcow IMAPS'
-# optional: 995/tcp, 4190/tcp
+# optional später: 995/tcp, 4190/tcp — nicht P7
 ```
+
+Zusätzlich in `mailcow.conf` (sonst greift Docker an UFW vorbei nur localhost):  
+`SMTP_PORT=25` · `SMTPS_PORT=465` · `SUBMISSION_PORT=587` · `IMAPS_PORT=993` (ohne `127.0.0.1:`).  
+143/110/995/4190 bleiben `127.0.0.1:…`.
 
 ### TLS
 
@@ -364,7 +367,7 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | P4 | `git clone` Mailcow nach `/opt/mailcow-dockerized/` · `MAILCOW_HOSTNAME=mail.ganz-soft.de` | [x] 2026-12-18 · Freigabe · Nachweis unten |
 | P5 | Volumes auf `/mnt/data/mailcow/…` mappen · Compose up | [x] 2026-12-18 · Freigabe · Nachweis unten |
 | P6 | Host-nginx Site + LE für `mail.ganz-soft.de` | [x] 2026-12-18 · Freigabe · Nachweis unten |
-| P7 | UFW Mail-Ports (Tabelle oben) | Live |
+| P7 | UFW Mail-Ports (Tabelle oben) + Publish 25/465/587/993 | [x] 2026-12-18 · Freigabe · Nachweis unten |
 | P8 | A/AAAA bereinigen → nur GEX · PTR setzen | Live DNS (kein MX) |
 | P9 | Admin-Login UI · Domain anlegen (noch ohne CRM-Umschalten) | Live |
 | P10 | Smoke lokal: Submission 587 / IMAP 993 von GEX `127.0.0.1` oder Admin-UI | Live |
@@ -436,10 +439,22 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | Smoke | `https://mail.ganz-soft.de/` → **200** (Mailcow-UI, `MCSESSID`) · HTTP → **301** HTTPS |
 | Nicht in P6 | kein UFW-Mail (**P7**) · kein PTR (**P8**) · kein Admin-Domain/CRM-SMTP · **kein** MX |
 
+#### P7 — Nachweis (2026-12-18, Freigabe)
+
+| Check | Ergebnis |
+|-------|----------|
+| Freigabe | Nutzerauftrag: „Install-Prep-Checkliste P7 …“ |
+| `mailcow.conf` | `SMTP_PORT=25` · `SMTPS_PORT=465` · `SUBMISSION_PORT=587` · `IMAPS_PORT=993` (öffentlich) · 143/110/995/4190 weiter `127.0.0.1` |
+| Compose | `postfix-mailcow` + `dovecot-mailcow` recreate · Listener `0.0.0.0:25/465/587/993` |
+| UFW | `allow 25/465/587/993/tcp` (IPv4+v6) · Comments Mailcow SMTP/SMTPS/Submission/IMAPS |
+| Smoke | GEX-öffentlich: TCP 25/465/587/993 **OPEN** · Banner `220 mail.ganz-soft.de ESMTP Postcow` · IMAPS TLS CN=`mail.ganz-soft.de` · UI Host-nginx **200** |
+| Extern Agent | 465/587/993 **OPEN** · Port **25** vom Cloud-Agent oft outbound geblockt (kein GEX-Fehler) |
+| Nicht öffentlich | 143 · 995 · 4190 weiter localhost |
+| Nicht in P7 | kein PTR / Doppel-A (**P8**) · kein Admin-Domain/CRM-SMTP · **kein** MX · kein optional 995/4190 |
+
 ### Was MG3 bewusst nicht macht
 
-- Kein öffentliches Mail-Publish / UFW ohne **P7**-Freigabe (Mail-Ports weiter nur localhost)  
-- Kein PTR / rDNS ohne **P8**  
+- Kein PTR / rDNS / Doppel-A-Bereinigung ohne **P8**  
 - Kein MX-Drehen (→ MG5)  
 - Kein Live-SPF/DKIM/DMARC (→ MG2 Soll / MG4)  
 - Kein CRM-`mail.local.php` / Postfach-UI-Umschalten (→ MG4)  
@@ -467,6 +482,7 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | 2026-11-30 | Erstfassung: ESP-Relay (Brevo Default, Postmark Alt.) als Phase-2-Pfad |
 | **2026-12-06** | **ESP-Pfad entfernt.** Default = Mailcow/self-host. Fremdsoftware-Regel global. Alte Brevo-/Postmark-Runbooks ungültig. |
 | **2026-12-18** | **MG2 ✅** SPF/DKIM/DMARC-Soll + Testcheckliste (kein Live-DNS; `ip4` vor MX-Cutover; DMARC `p=none` + eigenes `rua`). |
+| **2026-12-18** | **MG3 P7 ✅** UFW + Publish 25/465/587/993 · 143/995/4190 localhost · **kein** PTR · **kein** MX. |
 | **2026-12-18** | **MG3 P6 ✅** Host-nginx + LE `mail.ganz-soft.de` → `127.0.0.1:8082` · A→GEX für LE · **kein** UFW-Mail · **kein** MX. |
 | **2026-12-18** | **MG3 P5 ✅** Volume-Binds `/mnt/data/mailcow/…` · `docker compose up -d` · Mail-Ports nur localhost bis P7. |
 | **2026-12-18** | **MG3 ✅** Mailcow Spec/Install-Prep: Host `mail.ganz-soft.de`, Reverse-Proxy, Ports, Storage `/mnt/data/mailcow/`, Backup, Checkliste — **kein** MX. |
