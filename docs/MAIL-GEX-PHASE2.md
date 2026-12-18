@@ -4,7 +4,7 @@
 > **Plan + Mini-IDs.** Secrets nie committen.  
 > **Korrektur 2026-12-06:** Cloud-ESP (Brevo, Postmark u. Ä.) und fremde SMTP-Relay-SaaS sind **verworfen** — global dieselbe Fremdsoftware-Regel wie KI/Ops.  
 > **MG2 ✅ 2026-12-18:** SPF/DKIM/DMARC-Soll + Testcheckliste für Mailcow/self-host (kein Live-DNS).  
-> **MG3 ✅ 2026-12-18:** Spec + **P1–P8** (`mail.ganz-soft.de` Host-nginx/LE, Volumes, Compose, UFW 25/465/587/993, A nur GEX, PTR) — weiter **P9–P10** · kein MX · **MG4** nach Freigabe.
+> **MG3 ✅ 2026-12-18:** Spec + **P1–P9** (`mail.ganz-soft.de` Host-nginx/LE, UFW, A/PTR, Admin-UI + Domain `ganz-om.de`) — weiter **P10** Smoke · kein MX · **MG4** nach Freigabe.
 
 ---
 
@@ -65,7 +65,7 @@ Token: 🟢 Doc · 🟡 Config/Skript · 🔴 Ops/DNS
 | **MG5** | Optional: MX-Cutover All-Inkl → eigener Mailhost — eigene Freigabe, Rollback | 🔴 | [ ] nach MG4 grün |
 
 **Chat-Prompt (nächster Checklisten-Schritt):**  
-`Install-Prep-Checkliste P9 aus dem MG3-Chat in docs/MAIL-GEX-PHASE2.md — Admin-Login UI · Domain anlegen (noch ohne CRM-Umschalten). Kein MX. Kein CRM-SMTP. Kein SPF/DKIM live.`
+`Install-Prep-Checkliste P10 aus dem MG3-Chat in docs/MAIL-GEX-PHASE2.md — Smoke Submission 587 / IMAP 993 von GEX. Kein MX. Kein CRM-SMTP. Kein SPF/DKIM live.`
 
 ---
 
@@ -207,9 +207,10 @@ Platzhalter `GEX-IPv4` / `GEX-IPv6` = Primär-IP von GEX45-1 aus Ops-Docs / Secr
 
 ## MG3 — Mailcow Spec / Install-Prep
 
-> Status: **✅ 2026-12-18** — Spec + Install-Prep; **P1–P8** mit Freigabe.  
+> Status: **✅ 2026-12-18** — Spec + Install-Prep; **P1–P9** mit Freigabe.  
 > Stack läuft auf GEX · Admin-UI öffentlich `https://mail.ganz-soft.de/` (Host-LE) · Mail-Ports **25/465/587/993** öffentlich (UFW + Docker-Publish) · A nur GEX · PTR `mail.ganz-soft.de.`.  
-> **Kein** MX · **kein** Live-SPF/DKIM (→ MG2 Soll / MG4) · **kein** CRM-SMTP (→ MG4) · weiter **P9–P10**.
+> **P9:** Admin-Login `/admin/` OK · Mail-Domain **`ganz-om.de`** (0 Mailboxen, DKIM intern) · **kein** CRM-SMTP.  
+> **Kein** MX · **kein** Live-SPF/DKIM-DNS (→ MG2 Soll / MG4) · **kein** CRM-SMTP (→ MG4) · weiter **P10**.
 
 ### Entscheidungen (MG3)
 
@@ -238,6 +239,7 @@ Platzhalter `GEX-IPv4` / `GEX-IPv6` = Primär-IP von GEX45-1 aus Ops-Docs / Secr
 | Platte `/` | ~34 G / 436 G |
 | Platte `/mnt/data` | ~118 G+ / 469 G — Mailcow-DB bereits unter `mailcow/mysql/` |
 | DNS `mail.ganz-soft.de` A | **P6/P8 ✅** genau **ein** A → GEX · kein AAAA · kein Doppel-A |
+| Mailcow-Domain | **P9 ✅** `ganz-om.de` aktiv · 0 Mailboxen · DKIM Selector `dkim` (nur Stack, kein Live-DNS) |
 | MX Apex `ganz-soft.de` / `ganz-om.de` | weiter All-Inkl — **unverändert** |
 | PTR GEX-IPv4 | **P8 ✅** `mail.ganz-soft.de.` (Robot) · Forward/Reverse OK |
 
@@ -369,7 +371,7 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | P6 | Host-nginx Site + LE für `mail.ganz-soft.de` | [x] 2026-12-18 · Freigabe · Nachweis unten |
 | P7 | UFW Mail-Ports (Tabelle oben) + Publish 25/465/587/993 | [x] 2026-12-18 · Freigabe · Nachweis unten |
 | P8 | A/AAAA bereinigen → nur GEX · PTR setzen | [x] 2026-12-18 · Freigabe · Nachweis unten |
-| P9 | Admin-Login UI · Domain anlegen (noch ohne CRM-Umschalten) | Live |
+| P9 | Admin-Login UI · Domain anlegen (noch ohne CRM-Umschalten) | [x] 2026-12-18 · Freigabe · Nachweis unten |
 | P10 | Smoke lokal: Submission 587 / IMAP 993 von GEX `127.0.0.1` oder Admin-UI | Live |
 | P11 | CRM/SMTP umstellen **nicht** — wartet auf **MG4** | — |
 | P12 | Rollback: Compose down · UFW-Regeln entfernen · nginx Site disable · A zurück — MX war nie gedreht | Prep |
@@ -463,14 +465,30 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | Smoke | `dig -x GEX-IPv4` → `mail.ganz-soft.de.` · Forward/Reverse **OK** (A von PTR-Host = GEX) |
 | Nicht in P8 | kein Admin-Domain (**P9**) · kein CRM-SMTP (**MG4**) · **kein** MX · kein Live-SPF/DKIM |
 
+#### P9 — Nachweis (2026-12-18, Freigabe)
+
+| Check | Ergebnis |
+|-------|----------|
+| Freigabe | Nutzerauftrag: „Install-Prep-Checkliste P9 …“ |
+| Admin-UI | Login `https://mail.ganz-soft.de/admin/` → **302** `/admin/dashboard` · Dashboard **200** (Logout sichtbar) |
+| Admin lokal | gleich über `https://127.0.0.1:8448/admin/` |
+| Credentials | nur Server: `/opt/mailcow-dockerized/.admin-credentials` (`600`) · Scheme **BLF-CRYPT** · **nie** Git/Chat (H10) |
+| API (Ops) | RW-Key lokal in derselben Datei · `skip_ip_check` · Beschreibung „P9 cloud-agent ops“ |
+| Domain | **`ganz-om.de`** aktiv · Beschreibung „MG3 P9 / MG4 Probe (kein MX)“ · Limits 20 Mailboxen / 50 Aliase |
+| Mailboxen | **0** — kein CRM-Postfach, kein Versand umgestellt |
+| DKIM (Stack) | Selector **`dkim`** · 2048 Bit · TXT nur im Stack (Live-DNS = MG2/MG4) |
+| MX / CRM | Apex-MX All-Inkl **unverändert** · kein `mail.local.php` · **kein** CRM-SMTP |
+| Re-Check nach P8 | 2026-12-18: Admin-Login erneut OK · Domain aktiv · PTR `mail.ganz-soft.de.` · **kein** MX |
+| Nicht in P9 | kein Submission/IMAP-Smoke (**P10**) · kein Live-SPF/DKIM-DNS · **kein** MX |
+
 ### Was MG3 bewusst nicht macht
 
 - Kein MX-Drehen (→ MG5)  
-- Kein Live-SPF/DKIM/DMARC (→ MG2 Soll / MG4)  
+- Kein Live-SPF/DKIM/DMARC-DNS (→ MG2 Soll / MG4; DKIM-Key nur im Stack ab P9)  
 - Kein CRM-`mail.local.php` / Postfach-UI-Umschalten (→ MG4)  
 - Kein Cloud-ESP, kein zweites SaaS-Webmail  
 - Kein Anfassen Host-MariaDB / CRM-vHosts  
-- Admin-Domain / lokaler Submission-Smoke erst **P9–P10**  
+- Lokaler Submission/IMAP-Smoke erst **P10**  
 
 ---
 
@@ -493,6 +511,7 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | 2026-11-30 | Erstfassung: ESP-Relay (Brevo Default, Postmark Alt.) als Phase-2-Pfad |
 | **2026-12-06** | **ESP-Pfad entfernt.** Default = Mailcow/self-host. Fremdsoftware-Regel global. Alte Brevo-/Postmark-Runbooks ungültig. |
 | **2026-12-18** | **MG2 ✅** SPF/DKIM/DMARC-Soll + Testcheckliste (kein Live-DNS; `ip4` vor MX-Cutover; DMARC `p=none` + eigenes `rua`). |
+| **2026-12-18** | **MG3 P9 ✅** Admin-Login `/admin/` · Domain `ganz-om.de` (0 Mailboxen, DKIM intern) · Credentials nur Server · **kein** CRM-SMTP · **kein** MX. |
 | **2026-12-18** | **MG3 P8 ✅** A `mail` nur GEX · PTR Robot → `mail.ganz-soft.de.` · Forward/Reverse OK · **kein** MX. |
 | **2026-12-18** | **MG3 P7 ✅** UFW + Publish 25/465/587/993 · 143/995/4190 localhost · **kein** PTR · **kein** MX. |
 | **2026-12-18** | **MG3 P6 ✅** Host-nginx + LE `mail.ganz-soft.de` → `127.0.0.1:8082` · A→GEX für LE · **kein** UFW-Mail · **kein** MX. |
