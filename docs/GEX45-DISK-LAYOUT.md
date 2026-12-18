@@ -86,11 +86,18 @@ UUID=…  /mnt/data      ext4  noatime                     0  2
 │   ├── dg.ganz-soft.de/  # Master: nur storage falls nötig
 │   ├── kontur-cosmetics.de/
 │   └── …
+├── mailcow/              # Mail-Stack Volumes (MG3 Spec) — getrennt von CRM
+│   ├── vmail/
+│   ├── mysql/
+│   ├── redis/
+│   └── backup/           # kurzlebige Mailcow-Exporte
 ├── ollama/               # OLLAMA_MODELS
 ├── comfy/                # ComfyUI repo + models/checkpoints (schlank halten)
 ├── backup-staging/       # kurzlebige Dumps vor restic (optional)
 └── archive/              # ältere PDFs von Box zurückkopiert (optional)
 ```
+
+Mailcow Compose/Code: `/opt/mailcow-dockerized/` (NVMe A). Spec: [`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md) **MG3**. CRM-Anhänge bleiben unter `crm-storage/<fqdn>/` — nicht mit Mailcow-Volumes mischen.
 
 **CRM-Code** bleibt auf NVMe A (klein, häufig deployt). Shared-Core-Plan: [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md).
 
@@ -219,6 +226,7 @@ Inventar: **SKA0-3** in [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) —
 
 | Datum | Inhalt |
 |-------|--------|
+| 2026-12-18 | Baum: `/mnt/data/mailcow/` (MG3 Spec) · Compose unter `/opt/mailcow-dockerized/` — Live-Install erst nach Freigabe |
 | 2026-12-17 | RAID-Nebenfund bestätigt: `md0`/`md1`/`md2` degraded `[2/1]` = **erwarteter** Zustand (Layout getrennt); SMART PASS; **kein** Heal/`--add` |
 | 2026-12-04 ~13:07 | Interim-Backups `/root/mnt-data-interim-backup` + `/mnt/data.root-interim` gelöscht |
 | 2026-12-04 ~13:05 | Ollama `OLLAMA_MODELS=/mnt/data/ollama` · ~72G · Root ~27G |
