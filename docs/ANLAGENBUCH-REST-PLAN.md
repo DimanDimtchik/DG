@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: PSD2 · neuer Kontenrahmen · E-Bilanz/KSt/GewSt · degressive/Sonder-AfA · Sammelposten · Anschaffungsrechner→Inventar.
 
-Stand: **2026-12-18** — **AF0 ✅** · weiter **AF1+**.
+Stand: **2026-12-18** — **AF0–AF1 ✅** · weiter **AF2+**.
 
 ---
 
@@ -40,7 +40,7 @@ Stand: **2026-12-18** — **AF0 ✅** · weiter **AF1+**.
 | ID | Status |
 |----|--------|
 | AF0 | [x] 2026-12-18 Plan + Verweise TODOS / IQ-STROM D1 / ARTIKEL / buchhaltung-todo |
-| AF1 | [ ] Datenmodell Spec + Migration |
+| AF1 | [x] 2026-12-18 Datenmodell Spec + Migration `175_fixed_assets.sql` |
 | AF2 | [ ] Repository/Service CRUD Karte (ohne Ledger) |
 | AF3 | [ ] UI Liste + Formular Katalog |
 | AF4 | [ ] Artikel-Verknüpfung optional |
@@ -66,36 +66,61 @@ Token: 🟢 Docs · 🟡 Service/UI · 🔴 Ops/Ledger/Jahr
 
 ---
 
-## Spec · Datenmodell (Skizze für AF1)
+## Spec · Datenmodell (Ist AF1 — Migration `175_fixed_assets.sql`)
 
-> Verbindliche Spalten erst in **AF1** als Migration; hier Zielbild.
+> Verbindlich in Code: `database/migrations/175_fixed_assets.sql` · Heuristik `MigrationRunner` (`dg_fixed_assets` + `dg_fixed_asset_events`).
+
+### Entscheidung Events vs. nur Posting-Meta
+
+| Option | AF1 |
+|--------|-----|
+| Nur Meta an `dg_ledger_postings` | ❌ — Idempotenz (Anlage+Jahr) und Prüfkette ohne Ledger-Schema-Erweiterung unsauber |
+| Hilfstabelle `dg_fixed_asset_events` + `manual_batch_id` als Posting-Ref | ✅ — GoBD-fähig, Unique `(asset_id, kind, fiscal_year)`, kein ALTER am Journal in AF1 |
+
+Ledger-Zeilen selbst kommen erst mit AF7/AF8 (`source` = `depreciation` / `asset_disposal`); Events speichern den Batch-Bezug, sobald gebucht.
 
 ### Tabelle `dg_fixed_assets` (Anlagenkarte)
 
 | Feld | Typ / Hinweis |
 |------|----------------|
+| `id` | PK `INT UNSIGNED` |
+| `asset_number` | `VARCHAR(32)` UNIQUE — Instanz-Nummer |
+| `name` | `VARCHAR(255)` |
+| `status` | `VARCHAR(16)` Default `active` — Welle 1: `active` · `disposed` |
+| `acquisition_date` | `DATE` Anschaffung/Inbetriebnahme |
+| `acquisition_cost_net` | `DECIMAL(12,2)` AK netto (AfA-Bemessung) |
+| `useful_life_years` | `SMALLINT UNSIGNED` Default 1 |
+| `afa_method` | `VARCHAR(24)` Default `linear` — `linear` · `gwg` · `it_immediate` |
+| `afa_preset` | `VARCHAR(64)` optional, aus `AfaCatalog` |
+| `asset_account` / `expense_account` | `VARCHAR(16)` Bestand / AfA-Aufwand (Chart) |
+| `article_id` | optional FK → `dg_calendar_articles` `ON DELETE SET NULL` |
+| `source_voucher_id` | optional FK → `dg_vouchers` `ON DELETE SET NULL` |
+| `accumulated_depreciation` | `DECIMAL(12,2)` **Cache** für Listen/Restbuchwert; maßgeblich Events + Ledger |
+| `disposed_at` / `disposal_note` | Abgang (`DATE` / `VARCHAR(500)`) |
+| `created_at` / `updated_at` / `created_by` | Audit; `created_by` → `dg_users` `ON DELETE SET NULL` |
+
+Restbuchwert (Ableitung, kein Spaltenzwang): `acquisition_cost_net − accumulated_depreciation` (≥ 0 in AF6/AF8).
+
+### Tabelle `dg_fixed_asset_events`
+
+| Feld | Typ / Hinweis |
+|------|----------------|
 | `id` | PK |
-| `asset_number` | Instanz-Nummer (eindeutig), anzeigbar |
-| `name` | Bezeichnung |
-| `status` | `active` · `disposed` (weitere nur mit Plan-Erweiterung) |
-| `acquisition_date` | Anschaffungs-/Inbetriebnahmedatum |
-| `acquisition_cost_net` | Anschaffungskosten netto (AfA-Bemessung) |
-| `useful_life_years` | Nutzungsdauer |
-| `afa_method` | `linear` · `gwg` · `it_immediate` (Welle 1) |
-| `afa_preset` | optional, aus `AfaCatalog` |
-| `asset_account` | Bestandskonto (SKR) |
-| `expense_account` | AfA-Aufwandskonto (SKR) |
-| `article_id` | optional FK Artikel |
-| `source_voucher_id` | optional FK Eingangsbeleg (Herkunft) |
-| `accumulated_depreciation` | kumulierte AfA (geführt oder aus Postings ableitbar — in AF1 festlegen) |
-| `disposed_at` / `disposal_note` | bei Abgang |
-| `created_at` / `updated_at` / `created_by` | Audit |
+| `asset_id` | FK → `dg_fixed_assets` `ON DELETE CASCADE` |
+| `kind` | `depreciation` · `disposal` |
+| `fiscal_year` | Geschäftsjahr der Freigabe |
+| `event_date` | Buchungs-/Ereignisdatum |
+| `amount` | Betrag (AfA-Jahresbetrag bzw. Abgangs-relevant) |
+| `manual_batch_id` | Posting-Ref → `dg_manual_journal_batches.id` (**ohne** FK) |
+| `note` | optional |
+| `created_at` / `created_by` | Audit |
 
-### Ereignisse / Ledger
+Unique `uq_fixed_asset_event_year (asset_id, kind, fiscal_year)` → höchstens **eine** freigegebene Jahres-AfA (und höchstens ein Abgangs-Event gleichen Jahres) je Anlage — Anwendung Idempotenz AF7/AF8.
 
-- AfA- und Abgangs-Buchungen in `dg_ledger_postings` mit `source` = `depreciation` bzw. `asset_disposal`.
-- Optional Hilfstabelle `dg_fixed_asset_events` (asset_id, kind, fiscal_year, amount, posting_batch_ref) — **AF1 entscheidet** ob nötig oder Posting-Meta reicht.
-- Eine Anlage: höchstens **eine** freigegebene Jahres-AfA pro Geschäftsjahr (Idempotenz in AF7).
+### Ledger (unverändert in AF1)
+
+- AfA-/Abgangs-Buchungen später in `dg_ledger_postings` mit `source` = `depreciation` bzw. `asset_disposal`.
+- Kein ALTER an `dg_ledger_postings` in AF1.
 
 ### Konten-Defaults (E8 — Orientierung, überschreibbar)
 
@@ -124,7 +149,7 @@ Keine degressive AfA, keine Sonder-AfA, kein Sammelposten in Welle 1.
 | ID | Ziel | Token | Prompt |
 |----|------|-------|--------|
 | **AF0** | Dieser Plan existiert; Verweise in `TODOS.md`, D1 in `IQ-STROM-HETZNER-TODO.md`, ARTIKEL-Plan, `buchhaltung-todo.html`. Kein Feature-PHP. | 🟢 | unten |
-| **AF1** | Migration + Spec final: Tabelle(n) `dg_fixed_assets` (± Events); `MigrationRunner`-Eintrag; Kurznotiz Schema in diesem Plan. Kein UI, kein Ledger-Buchen. | 🟢🟡 | unten |
+| **AF1** | ✅ Migration `175_fixed_assets.sql` + Spec final: `dg_fixed_assets` + `dg_fixed_asset_events`; `MigrationRunner`; Schema-Notiz hier. Kein UI, kein Ledger-Buchen. | 🟢🟡 | unten |
 | **AF2** | Repository/Service: anlegen, lesen, aktualisieren, listen (Filter status/Jahr); Validierung Pflichtfelder; Selftest ohne Ledger. | 🟡 | unten |
 | **AF3** | UI Liste + Formular unter `/app?page=buchhaltung-anlagenbuch` (+ Form-Aktion); Menü-Eintrag; Katalog-Klassen; Guard grün. Noch keine AfA-Buchung, kein Beleg-Vorschlag. | 🟡 | unten |
 | **AF4** | Optional `article_id`: Suche/Zuordnung; Prefill Preset/ND aus AP6 wenn gesetzt; Hinweis „noch keine Abschreibung allein durch Artikel“. Selftest. | 🟡 | unten |
@@ -310,10 +335,11 @@ Ziel: Welle 1 Anlagenbuch ist dokumentiert und abnahmefähig.
 | `src/Accounting/LedgerPostingService.php` | Vorbild Postings |
 | `src/Menu/MenuRegistry.php` | Buchhaltung-Menü |
 | Migration `165_article_fixed_asset.sql` | Artikel-Flags |
+| Migration `175_fixed_assets.sql` | Anlagenkarte + Events (AF1) |
 
 ---
 
 ## Serie
 
-**Start:** AF0 ✅. Nächster Chat: **AF1** (Migration/Schema).  
-Prompt AF1 oben 1:1 kopieren.
+**AF0–AF1 ✅.** Nächster Chat: **AF2** (Repository/Service CRUD).  
+Prompt AF2 oben 1:1 kopieren.
