@@ -5,7 +5,7 @@
 > Vorhanden (nicht neu erfinden): Auto-Host [`KUNDE-SUBDOMAIN-REST-PLAN.md`](KUNDE-SUBDOMAIN-REST-PLAN.md) **DS0–DS8 ✅** · DNS/TLS Spec [`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md) · KDV/GEX [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) **KB13/SI*** · Shared Core [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) · Shop [`SHOP-TODO.md`](SHOP-TODO.md) · Install-Interview [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) **IM*** ✅.  
 > **Nicht** diese Serie: IQ-Produktiv-Cutover-Ops als Selbstzweck ([`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) IC*) · ERiC · LDAP-Gerätetest · Domainverkauf/Registrar · On-Prem-SSH-Install auf Kundenrechnern · Cloud-ESP.
 
-Stand: **2026-12-18** — **NP0 ✅** · **NP1 ✅** · **NP2 ✅** · **NP3 ✅** · **NP4 ✅** · **NP5 ✅** · **NP6 ✅** · **NP7 ✅** · **NP8 ✅** · **NP9 ✅** · **NP10–NP11** offen.
+Stand: **2026-12-18** — **NP0 ✅** · **NP1 ✅** · **NP2 ✅** · **NP3 ✅** · **NP4 ✅** · **NP5 ✅** · **NP6 ✅** · **NP7 ✅** · **NP8 ✅** · **NP9 ✅** · **NP10 ✅** · **NP11** offen.
 
 ---
 
@@ -68,7 +68,7 @@ Stand: **2026-12-18** — **NP0 ✅** · **NP1 ✅** · **NP2 ✅** · **NP3 ✅
 | NP7 | [x] 2026-12-18 Weg B: DNS-Anleitung + Wartezustand + LE wenn grün |
 | NP8 | [x] Endnutzer-Texte Shop/Mail/KDV (ohne Plan-Codes) |
 | NP9 | [x] 2026-12-18 Smoke Weg A öffentlich `/install.php` (Freigabe) |
-| NP10 | [ ] Optional Smoke Weg B / All-Inkl-Aufräumen `office.iqstrom.com` (Freigabe) |
+| NP10 | [x] 2026-12-18 Optional Smoke Weg B / All-Inkl-Aufräumen `office.iqstrom.com` (Freigabe) |
 | NP11 | [ ] Closeout Parent + TODOS |
 
 Token: 🟢 Docs · 🟡 Code · 🔴 Ops/Freigabe
@@ -120,7 +120,7 @@ Token: 🟢 Docs · 🟡 Code · 🔴 Ops/Freigabe
 | **NP7** | **Weg B:** Anleitung A-Record · Status „DNS ausstehend“ · Poll/Check · LE + Install freigeben wenn A=GEX. Kein SSH. | 🟡 | ✅ 2026-12-18 |
 | **NP8** | Endnutzer-Texte (Shop-Bestätigung, KDV-Akte, optional Mail): kurze Sprache, Install-Link, DNS-Hilfe Weg B. | 🟡 | ✅ 2026-12-18 |
 | **NP9** | **Smoke Weg A** (Freigabe): neuer Testkunde / leere Domain → öffentliche `https://{id}.ganz-soft.de/install.php` öffnet Wizard. | 🔴 | ✅ 2026-12-18 |
-| **NP10** | **Optional Smoke Weg B** (Freigabe): All-Inkl `office.iqstrom.com` Aufräumen (Müll/Orphan) · DNS A(+www)→GEX · LE · öffentlicher Wizard — **oder** `[~]` + Begründung. Apex-Mail nicht anfassen. IC*-Hinweis. | 🔴 | unten |
+| **NP10** | **Optional Smoke Weg B** (Freigabe): All-Inkl `office.iqstrom.com` Aufräumen (Müll/Orphan) · DNS A(+www)→GEX · LE · öffentlicher Wizard — **oder** `[~]` + Begründung. Apex-Mail nicht anfassen. IC*-Hinweis. | 🔴 | ✅ 2026-12-18 |
 | **NP11** | Closeout: NP* Haken; TODOS Next; Kurzverweise Shop-Todo / KDV / DS5; IC* Statuszeile falls NP10 greift. Kein Live-Ops. | 🟢 | unten |
 
 ---
@@ -292,9 +292,22 @@ Kein Live-Ops. Status NP11 [x]. PR ohne Merge.
 
 ## Serie
 
-**Start:** NP0–NP9 ✅. Nächster Prompt: **NP10** (optional Weg-B-Smoke, Freigabe) oder **NP11** Closeout.  
-Live-DNS/Apply/All-Inkl-Löschen nur mit Freigabe-Satz (NP10).  
-IQ-Cutover-Ops nicht mit NP* vermischen, außer NP10 bewusst als Weg-B-Smoke.
+**Start:** NP0–NP10 ✅. Nächster Prompt: **NP11** Closeout.  
+IQ-Cutover: DNS A(+www) + LE + öffentlicher Wizard bereits über **NP10** — IC6/IC7 siehe IC*-Plan.
+
+### NP10 — Ergebnis (2026-12-18)
+
+| Check | Nachweis |
+|-------|----------|
+| All-Inkl | Orphan `office.iqstrom.com`: Marker `NP10-ORPHAN.txt` · `.htaccess` 503 · DB belassen (Rollback) |
+| DNS | Zone `iqstrom.com`: A `office` + `www.office` → `2.29.242.28` (explizit; vorher nur Wildcard `*`) · Apex MX/TXT **unangetastet** |
+| Resolver | 1.1.1.1: `office`/`www.office` → GEX · MX Apex weiter `w01f1176.kasserver.com` |
+| GEX | DB geleert (0 Tabellen) · kein `.installed` · Hülle IC5 |
+| LE | certbot `--nginx` `office.iqstrom.com` + `www.office.iqstrom.com` · gültig bis 2027-03-18 |
+| Öffentlich | `https://office.iqstrom.com/install.php` → **200** · Wizard Schritt 1 · `use_prepared_db` · ohne Tricks |
+| IC* | Weg = Frisch-Install/Neukunde; **IC7** DNS+LE erledigt über NP10 · **IC6** Pre-DNS entfällt/`[~]` · weiter IC8–IC11 |
+
+**Nicht** Teil von NP10: Closeout (**NP11**) · Install-Interview mit Nutzdaten-Import abschließen · Stripe live Keys.
 
 ### NP9 — Ergebnis (2026-12-18)
 
