@@ -192,7 +192,7 @@ Platzhalter `GEX-IPv4` / `GEX-IPv6` = Primär-IP von GEX45-1 aus Ops-Docs / Secr
 | T4 | CRM-/Stack-Testmail über Mailcow-SMTP | Annahme am Ziel; keine Softbounce wegen Auth | ✅ lokal zugestellt (Submission 587) |
 | T5 | Header der Testmail | DKIM-Signature / Auth-Results | ✅ `DKIM-Signature` `d=ganz-om.de` `s=dkim` (lokal); externe SPF/DKIM-pass = Stichprobe nach Warm-up |
 | T6 | From-Domain = DKIM-d= / SPF-Domain | Alignment ok (DMARC auswertbar) | ✅ `d=ganz-om.de` |
-| T7 | DMARC-Report-Postfach | Report **oder** bewusst leer dokumentiert | [~] `rua` gesetzt · Postfach `dmarc@` am All-Inkl-MX ggf. noch anlegen; Reports oft verzögert |
+| T7 | DMARC-Report-Postfach | Report **oder** bewusst leer dokumentiert | ✅ Mailcow `dmarc@ganz-om.de` (API, Creds nur Server) · bis MG5 landen externe Reports am **All-Inkl-MX** (dort ggf. Alias/Box) · Aggregate oft verzögert |
 | T8 | Negativ: Versand **ohne** Auth von GEX-IP | weiterhin **Nein** / geblockt — R6 bleibt | ✅ unverändert (nur auth. Submission) |
 | T9 | Rollback-Notiz | Alte Werte vor Änderung gesichert | ✅ KAS-Export Server `/opt/mailcow-dockerized/.mg-live-auth-dns-backup-*.json` (`600`) |
 
@@ -205,6 +205,7 @@ Platzhalter `GEX-IPv4` / `GEX-IPv6` = Primär-IP von GEX45-1 aus Ops-Docs / Secr
 | DKIM | TXT `dkim._domainkey.ganz-om.de` = Mailcow-Pubkey (Selector **`dkim`**, 2048 Bit) |
 | All-Inkl-DKIM | `kas202610040022._domainkey` **unverändert** (Phase-1-Parallel) |
 | DMARC | `v=DMARC1; p=none; rua=mailto:dmarc@ganz-om.de; fo=1` |
+| Postfach `dmarc@` | Mailcow API ✅ · Creds `/opt/mailcow-dockerized/.dmarc-mailbox` (`600`) · Empfang von außen erst mit **MG5** (MX) oder paralleler All-Inkl-Box |
 | MX | Apex **unverändert** All-Inkl (`10 w….kasserver.com.`) |
 | Rollback | Backup-JSON nur Server · alte SPF `v=spf1 a mx include:spf.kasserver.com ~all` · alte DMARC `v=DMARC1; p=none;` · DKIM-TXT entfernen (Wildcard-CNAME greift wieder) |
 | Nicht | kein MX · kein CRM-Umschalten (MG4 schon ✅) · kein anderer Apex |
@@ -708,6 +709,7 @@ Rollback-Notiz: Domain, Uhrzeit Berlin, wer, alter/neuer MX, Symptom, `dig` vor/
 | 2026-11-30 | Erstfassung: ESP-Relay (Brevo Default, Postmark Alt.) als Phase-2-Pfad |
 | **2026-12-06** | **ESP-Pfad entfernt.** Default = Mailcow/self-host. Fremdsoftware-Regel global. Alte Brevo-/Postmark-Runbooks ungültig. |
 | **2026-12-18** | **MG2 Live ✅** Apex `ganz-om.de`: SPF `ip4:GEX` + All-Inkl-`include` · DKIM Selector `dkim` · DMARC `p=none`+`rua` · **MX unverändert** · dig T1–T3 · DKIM-Signature Smoke · Backup nur Server. |
+| **2026-12-18** | Mailcow-Mailbox **`dmarc@ganz-om.de`** per API (rua-Ziel) · Creds nur Server · externe Reports bis MG5 weiter All-Inkl-MX. |
 | **2026-12-18** | **MG5 Spec ✅** MX-Cutover: X1–X10 · Ist-DNS · Checkliste C0–C10 · Rollback auf `w….kasserver.com` · **kein** Live-MX (MG4 ✅ · Live = Freigabe C3+; C5 Auth-DNS via MG2 Live). |
 | **2026-12-18** | **MG2 ✅** SPF/DKIM/DMARC-Soll + Testcheckliste (`ip4` vor MX-Cutover; DMARC `p=none` + eigenes `rua`). |
 | **2026-12-18** | **MG4 ✅** CRM Dev `ganz-om.de` → `mail.ganz-soft.de` SMTP/IMAP · Testmail lokal · Rollback All-Inkl · LE-Cert in Mailcow · **kein** MX. |
