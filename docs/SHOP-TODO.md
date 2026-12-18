@@ -81,11 +81,12 @@ Anzeige wie Marketing-Seite: **zzgl. 19 % MwSt.** Stripe später mit Brutto (`
 
 ## Phase 3: Anbindung KDV (Provision)
 
-> Tokenarm Sofort-Install: [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) (**NP0–NP11 ✅** geschlossen). Shop Phase-3 Rest (Retry/Alert, Stripe live Keys) bleibt hier.
+> Tokenarm Sofort-Install: [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) (**NP0–NP11 ✅** geschlossen).  
+> Phase-3 Rest (Alert + Retry-Queue): [`SHOP-PROVISION-FAIL-REST-PLAN.md`](SHOP-PROVISION-FAIL-REST-PLAN.md) (**SP0 ✅** · weiter **SP1–SP6**). Stripe live Keys = Ops parallel, nicht SP*.
 
 - [x] Nach bezahltem Kauf: `POST …/api/kdv/provision` mit Bearer-API-Key → **NP6 ✅**
 - [x] Payload abgleichen: `company_name`, `domain`, `contact_*`, `tariff`, `billing_cycle`, `monthly_price` (+ Stripe-IDs)
-- [ ] Fehlerbehandlung: Zahlung ok, Provision fehlgeschlagen → Alert an Admin + Retry-Queue
+- [ ] Fehlerbehandlung: Zahlung ok, Provision fehlgeschlagen → Alert an Admin + Retry-Queue → **SP*** ([`SHOP-PROVISION-FAIL-REST-PLAN.md`](SHOP-PROVISION-FAIL-REST-PLAN.md))
 - [x] Erfolgsseite: Install-URL prominent (Login sekundär) → **NP6 ✅** · Mail-Texte → **NP8 ✅**
 - [x] Idempotenz: doppelte Webhooks nicht doppelt provisionieren (Session + PaymentIntent + Subscription) → **NP6 ✅**
 - [x] Logging: Shop-Bestellung ↔ `customer_id` in KDV (`shop_kdv_link`) → **NP6 ✅**
