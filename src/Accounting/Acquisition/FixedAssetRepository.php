@@ -105,6 +105,26 @@ final class FixedAssetRepository
     }
 
     /**
+     * Anlagenkarte zu Herkunftsbeleg (höchstens eine sinnvoll; erste Treffer).
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function findBySourceVoucherId(int $voucherId): ?array
+    {
+        self::ensureReady();
+        if (!Database::isConfigured() || $voucherId < 1) {
+            return null;
+        }
+        $stmt = Database::pdo()->prepare(
+            'SELECT * FROM dg_fixed_assets WHERE source_voucher_id = :vid ORDER BY id ASC LIMIT 1'
+        );
+        $stmt->execute(['vid' => $voucherId]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return is_array($row) ? self::normalizeRow($row) : null;
+    }
+
+    /**
      * @param array<string, mixed> $row bereits normalisierte Spalten
      */
     public static function insert(array $row): int

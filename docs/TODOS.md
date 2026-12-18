@@ -4,7 +4,7 @@
 
 Stand: **2026-12-18** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)** (A→C FiBu/Hetzner · **D0 Lohn:** zuerst Lexware-Office-Niveau, dann SV-Automatik, dann Baulohn-Produkt · D1 Jahresblock). Lohn-Detailquelle: [`LOHNABRECHNUNG-ERWEITERUNG.md`](LOHNABRECHNUNG-ERWEITERUNG.md).
 
-**Nächste Session:** **Anlagenbuch AF5+** [`ANLAGENBUCH-REST-PLAN.md`](ANLAGENBUCH-REST-PLAN.md) (**AF0–AF4 ✅**) · **C3 / IC8–IC11** (Fritz-DNS/Install wartet) · LDAP LT9b–d · ERiC · **L10**. **NP0–NP11 ✅** · **SP0–SP6 ✅**.
+**Nächste Session:** **Anlagenbuch AF6+** [`ANLAGENBUCH-REST-PLAN.md`](ANLAGENBUCH-REST-PLAN.md) (**AF0–AF5 ✅**) · **C3 / IC8–IC11** (Fritz-DNS/Install wartet) · LDAP LT9b–d · ERiC · **L10**. **NP0–NP11 ✅** · **SP0–SP6 ✅**.
 
 **Ops-Merkposten (GEX45):** Ollama **SKB1 ✅** + CRM-Proxy **SKC1 ✅** (`llm.ganz-soft.de`) · SearXNG-Proxy **KW1c ✅** (`search.ganz-soft.de`) · OpenHands SearXNG-MCP **KW7 ✅** (`127.0.0.1:8811`). OpenHands **SKP0 ✅** · **SKP1a–e ✅** (`/superkihel` → `https://agent.ganz-soft.de/`, MCP ohne Basic Auth). Details: [`SUPERKICHEL-SKP-PLAN.md`](SUPERKICHEL-SKP-PLAN.md) · [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md).
 
@@ -34,9 +34,9 @@ Stand: **2026-12-18** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZN
 | **C2 Backup / Retention** | [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) · Parent [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) C2 | **CB0–CB8 ✅** · Off-site-Ist All-Inkl · Box später (CB3 Spec behalten) |
 | **Install-Migration** | [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) · Formate [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md) | **IM0–IM12 ✅** Interview/Staging bei `/install.php` · GEX-DB/SMTP · Sage/Buhl · OPOS+Website-Import · Freigabe nach Login |
 | **C3 IQ-Cutover** | [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) · Parent [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) C3 | **IC0–IC5 ✅** · **IC7 via NP10 ✅** · **IC6 [~]** · **IC8–IC11** offen |
-| **Anlagenbuch / AfA (D1)** | [`ANLAGENBUCH-REST-PLAN.md`](ANLAGENBUCH-REST-PLAN.md) · Parent [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) D1 | **AF0–AF4 ✅** · weiter **AF5–AF10** (Beleg-Vorschlag, lineare AfA, GWG/IT-Sofort, Abgang) |
+| **Anlagenbuch / AfA (D1)** | [`ANLAGENBUCH-REST-PLAN.md`](ANLAGENBUCH-REST-PLAN.md) · Parent [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) D1 | **AF0–AF5 ✅** · weiter **AF6–AF10** (lineare AfA, GWG/IT-Sofort, Ledger, Abgang) |
 
-**Nächster Block:** **Anlagenbuch AF5+** · **C3 / IC8–IC11** (Fritz-DNS/Install wartet) · LDAP LT9b–d · ERiC/C1 · **L10** · **SP0–SP6 ✅** · **NP0–NP11 ✅** · **IM/C2/KDV/DS ✅**.
+**Nächster Block:** **Anlagenbuch AF6+** · **C3 / IC8–IC11** (Fritz-DNS/Install wartet) · LDAP LT9b–d · ERiC/C1 · **L10** · **SP0–SP6 ✅** · **NP0–NP11 ✅** · **IM/C2/KDV/DS ✅**.
 
 **Ops 2026-12-04:** Lizenzserver `license-server.ganz-soft.de` All-Inkl → **GEX45 ✅** (DB `license_ganz_soft`, LE, Smoke `/check`+Admin) — [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md). All-Inkl-Quelle noch Rollback-fähig (L10 offen).  
 **Ops 2026-12-04 (neben CRM):** `shop.ganz-soft.de` → GEX45 Basis-Cutover ✅ — [`SHOP-GEX-CUTOVER.md`](SHOP-GEX-CUTOVER.md) · `kasse.ganz-soft.de` → GEX45 Basis-Cutover ✅ (DB+LE+503; WP-Plugin/Theme-Restore offen) — [`KASSE-GEX-CUTOVER.md`](KASSE-GEX-CUTOVER.md).
@@ -73,13 +73,13 @@ Deploy: `bash bin/deploy-via-rsync.sh` (Cloud) oder `deploy.bat` (PC) → `bash 
 
 ## Prioritäten (jetzt)
 
-> Offene Arbeitspakete: **Anlagenbuch AF5–AF10** · **IC8–IC11** · LDAP LT9b–d · ERiC/C1 später · optional **L10** · **SP0–SP6 ✅** · **NP0–NP11 ✅** · **IM/C2/KDV/DS ✅**.
+> Offene Arbeitspakete: **Anlagenbuch AF6–AF10** · **IC8–IC11** · LDAP LT9b–d · ERiC/C1 später · optional **L10** · **SP0–SP6 ✅** · **NP0–NP11 ✅** · **IM/C2/KDV/DS ✅**.
 > **Beleg-Massenimport Staging BM\* ✅** [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) (**BM0–BM14**); Dev-Smoke Mensch noch offen (Checkliste im Plan). CSV/Excel → Staging → Prüflisten → Entwürfe; kein Auto-Buchen. PDF-Welle BI* und DATEV BI9 bleiben eigene Wege — Abgrenzung: [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md).
 
 - [x] **Neukunde Sofort-Provision (tokenarm):** [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) — **NP0–NP11 ✅** 2026-12-18 (Weg A `99990` · Weg B `office.iqstrom.com/install.php` · Closeout)
 - [x] **Shop Provision-Fail (tokenarm):** [`SHOP-PROVISION-FAIL-REST-PLAN.md`](SHOP-PROVISION-FAIL-REST-PLAN.md) — **SP0–SP6 ✅** 2026-12-18 (Closeout; kein Stripe-live)
 - [ ] **C3 IQ-Cutover (tokenarm):** [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) — **IC0–IC5 ✅** · **IC7 via NP10 ✅** · **IC6 [~]** · weiter **IC8–IC11**
-- [ ] **Anlagenbuch / AfA Welle 1 (tokenarm):** [`ANLAGENBUCH-REST-PLAN.md`](ANLAGENBUCH-REST-PLAN.md) — **AF0–AF4 ✅** 2026-12-18 (Schema + CRUD + UI + optionale Artikel-Verknüpfung) · weiter **AF5+** (Beleg-Vorschlag, lineare Jahres-AfA, GWG/IT-Sofort, Abgang ohne Auto-Buchung)
+- [ ] **Anlagenbuch / AfA Welle 1 (tokenarm):** [`ANLAGENBUCH-REST-PLAN.md`](ANLAGENBUCH-REST-PLAN.md) — **AF0–AF5 ✅** 2026-12-18 (Schema + CRUD + UI + Artikel + Beleg-Vorschlag) · weiter **AF6+** (lineare Jahres-AfA, GWG/IT-Sofort, Ledger, Abgang ohne Auto-Buchung)
 - [x] **Install-Migration (tokenarm):** [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) — **IM0–IM12 ✅** 2026-12-17 (Closeout; IQ Frisch-Install = IC3 ✅; Produktiv-Cutover = C3/IC*)
 - [x] **C2 Backup / Retention (tokenarm):** [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) — **CB0–CB8 ✅** 2026-12-17 (All-Inkl Off-site-Ist · Timer · Restore-Stichprobe · Closeout) · Storage Box später (CB3 Spec behalten)
 - [x] **Beleg-Massenimport Staging (tokenarm / Qwen-tauglich):** [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) — **BM0–BM14 ✅** 2026-12-15 · Offline-Suite BM2–BM12 grün · Dev-Smoke Mensch offen

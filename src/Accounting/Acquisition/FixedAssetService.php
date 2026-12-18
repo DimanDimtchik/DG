@@ -5,6 +5,7 @@ declare(strict_types=1);
  * Anlagenkarte anlegen / lesen / aktualisieren / listen — ohne Ledger und ohne AfA-Berechnung.
  * Validierung der Stammdaten (Datum, Kosten, ND, Methode, Konten-Strings).
  * Optional Artikel-Verknüpfung (article_id) mit Prefill aus Stamm-Hooks — ohne Abschreibungsbuchung.
+ * Optional Vorschlag aus gebuchtem Eingangsbeleg — nur nach Bestätigung, ohne Journal.
  */
 final class FixedAssetService
 {
@@ -13,6 +14,13 @@ final class FixedAssetService
     {
         return 'Ein verknüpfter Artikel erzeugt noch keine Abschreibung. '
             . 'Speichern legt nur die Anlagenkarte an — Freigabe der Abschreibung folgt später.';
+    }
+
+    /** Endnutzer-Hinweis: Beleg-Vorschlag allein legt nichts an und bucht nichts. */
+    public static function voucherSuggestionNotice(): string
+    {
+        return 'Aus einem gebuchten Eingangsbeleg kann eine Anlagenkarte vorgeschlagen werden. '
+            . 'Erst nach Ihrer Bestätigung wird die Karte angelegt — ohne automatische Buchung.';
     }
 
     /**
@@ -203,6 +211,204 @@ final class FixedAssetService
     }
 
     /**
+     * Gebuchte Eingangsbelege ohne bestehende Anlagenkarte — nur Vorschlag, kein Anlegen.
+     *
+     * @return list<array{
+     *   id: int,
+     *   voucher_date: string,
+     *   invoice_number: string,
+     *   description: string,
+     *   supplier_name: string,
+     *   net_amount: float,
+     *   gross_amount: float,
+     *   account_number: string,
+     *   label: string
+     * }>
+     */
+    public static function listVoucherSuggestions(int $limit = 30): array
+    {
+        if (!Database::isConfigured() || !FixedAssetRepository::tablesReady()) {
+            return [];
+        }
+        $limit = max(1, min(100, $limit));
+        try {
+            $sql = 'SELECT v.id, v.voucher_date, v.invoice_number, v.description, v.supplier_name,
+                           v.net_amount, v.gross_amount, v.account_number
+                    FROM dg_vouchers v
+                    WHERE v.is_draft = 0
+                      AND v.voucher_type = \'expense\'
+                      AND NOT EXISTS (
+                          SELECT 1 FROM dg_fixed_assets a WHERE a.source_voucher_id = v.id
+                      )
+                    ORDER BY v.voucher_date DESC, v.id DESC
+                    LIMIT ' . $limit;
+            $stmt = Database::pdo()->query($sql);
+        } catch (Throwable) {
+            return [];
+        }
+        if ($stmt === false) {
+            return [];
+        }
+
+        $items = [];
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $normalized = self::normalizeVoucherSuggestionRow($row);
+            if ($normalized !== null) {
+                $items[] = $normalized;
+            }
+        }
+
+        return $items;
+    }
+
+    /**
+     * Leichtgewichtiger Beleg für Vorschlag (ohne Zahlungen/Positionen).
+     *
+     * @return array{
+     *   id: int,
+     *   voucher_date: string,
+     *   invoice_number: string,
+     *   description: string,
+     *   supplier_name: string,
+     *   net_amount: float,
+     *   gross_amount: float,
+     *   account_number: string,
+     *   voucher_type: string,
+     *   is_draft: bool,
+     *   label: string
+     * }|null
+     */
+    public static function findVoucherForSuggestion(int $voucherId): ?array
+    {
+        if ($voucherId < 1 || !Database::isConfigured()) {
+            return null;
+        }
+        try {
+            $stmt = Database::pdo()->prepare(
+                'SELECT id, voucher_date, invoice_number, description, supplier_name,
+                        net_amount, gross_amount, account_number, voucher_type, is_draft
+                 FROM dg_vouchers WHERE id = :id LIMIT 1'
+            );
+            $stmt->execute(['id' => $voucherId]);
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        } catch (Throwable) {
+            return null;
+        }
+        if (!is_array($row)) {
+            return null;
+        }
+        $normalized = self::normalizeVoucherSuggestionRow($row);
+        if ($normalized === null) {
+            return null;
+        }
+        $normalized['voucher_type'] = strtolower(trim((string) ($row['voucher_type'] ?? 'expense')));
+        $normalized['is_draft'] = !empty($row['is_draft']);
+
+        return $normalized;
+    }
+
+    /**
+     * Prefill aus gebuchtem Eingangsbeleg — ohne Anlegen und ohne Buchung.
+     *
+     * @return array{
+     *   source_voucher_id: int,
+     *   name: string,
+     *   acquisition_date: string,
+     *   acquisition_cost_net: float,
+     *   useful_life_years: int,
+     *   afa_method: string,
+     *   afa_preset: string,
+     *   asset_account: string,
+     *   expense_account: string,
+     *   voucher_label: string,
+     *   hint: string
+     * }
+     */
+    public static function prefillFromVoucherId(int $voucherId): array
+    {
+        $voucher = self::requireBookedExpenseVoucher($voucherId);
+        $existing = FixedAssetRepository::findBySourceVoucherId($voucherId);
+        if ($existing !== null) {
+            throw new InvalidArgumentException('Zu diesem Beleg gibt es bereits eine Anlagenkarte.');
+        }
+
+        $net = round((float) ($voucher['net_amount'] ?? 0), 2);
+        $name = trim((string) ($voucher['description'] ?? ''));
+        if ($name === '') {
+            $invoice = trim((string) ($voucher['invoice_number'] ?? ''));
+            $supplier = trim((string) ($voucher['supplier_name'] ?? ''));
+            if ($invoice !== '' && $supplier !== '') {
+                $name = $supplier . ' — ' . $invoice;
+            } elseif ($supplier !== '') {
+                $name = $supplier;
+            } elseif ($invoice !== '') {
+                $name = 'Eingangsbeleg ' . $invoice;
+            } else {
+                $name = 'Anlage aus Beleg #' . $voucherId;
+            }
+        }
+        if (mb_strlen($name) > 255) {
+            $name = mb_substr($name, 0, 255);
+        }
+
+        $method = FixedAssetRepository::METHOD_LINEAR;
+        $years = 3;
+        $preset = '';
+        if ($net > 0 && $net <= AfaCatalog::GWG_NETTO_LIMIT) {
+            $method = FixedAssetRepository::METHOD_GWG;
+            $years = 1;
+            $preset = 'gwg_sonstig';
+        }
+
+        return [
+            'source_voucher_id' => $voucherId,
+            'name' => $name,
+            'acquisition_date' => (string) ($voucher['voucher_date'] ?? ''),
+            'acquisition_cost_net' => $net,
+            'useful_life_years' => $years,
+            'afa_method' => $method,
+            'afa_preset' => $preset,
+            'asset_account' => '',
+            'expense_account' => '',
+            'voucher_label' => (string) ($voucher['label'] ?? ('Beleg #' . $voucherId)),
+            'hint' => self::voucherSuggestionNotice(),
+        ];
+    }
+
+    /**
+     * Bestätigung: legt Anlagenkarte aus Beleg-Vorschlag an (source_voucher_id + Prefill/Overrides).
+     * Kein Journal. Ohne diesen Aufruf (bzw. create mit Beleg) entsteht keine Karte.
+     *
+     * @param array<string, mixed> $input Pflicht u. a. asset_number, asset_account, expense_account
+     */
+    public static function acceptVoucherSuggestion(int $voucherId, array $input, ?int $createdBy = null): int
+    {
+        $prefill = self::prefillFromVoucherId($voucherId);
+        $merged = array_merge($prefill, $input);
+        $merged['source_voucher_id'] = $voucherId;
+
+        return self::create($merged, $createdBy);
+    }
+
+    /**
+     * Ablehnen: legt bewusst nichts an und bucht nichts.
+     */
+    public static function rejectVoucherSuggestion(int $voucherId): void
+    {
+        if ($voucherId < 1) {
+            throw new InvalidArgumentException('Beleg nicht gefunden.');
+        }
+        $voucher = self::findVoucherForSuggestion($voucherId);
+        if ($voucher === null) {
+            throw new InvalidArgumentException('Beleg nicht gefunden.');
+        }
+        // Absichtlich kein Insert, kein Update, kein Journal.
+    }
+
+    /**
      * @param array<string, mixed> $input
      */
     public static function create(array $input, ?int $createdBy = null): int
@@ -224,6 +430,15 @@ final class FixedAssetService
         $dup = FixedAssetRepository::findByNumber((string) $row['asset_number']);
         if ($dup !== null) {
             throw new InvalidArgumentException('Anlagennummer ist bereits vergeben.');
+        }
+
+        $voucherId = $row['source_voucher_id'] ?? null;
+        if ($voucherId !== null) {
+            self::requireBookedExpenseVoucher((int) $voucherId);
+            $linked = FixedAssetRepository::findBySourceVoucherId((int) $voucherId);
+            if ($linked !== null) {
+                throw new InvalidArgumentException('Zu diesem Beleg gibt es bereits eine Anlagenkarte.');
+            }
         }
 
         return FixedAssetRepository::insert($row);
@@ -259,6 +474,14 @@ final class FixedAssetService
             && (string) $row['status'] === FixedAssetRepository::STATUS_DISPOSED
         ) {
             throw new InvalidArgumentException('Abgang bitte über den Abgangs-Vorgang buchen, nicht über Stammdaten.');
+        }
+
+        $voucherId = $row['source_voucher_id'] ?? null;
+        if ($voucherId !== null) {
+            $linked = FixedAssetRepository::findBySourceVoucherId((int) $voucherId);
+            if ($linked !== null && (int) $linked['id'] !== $id) {
+                throw new InvalidArgumentException('Zu diesem Beleg gibt es bereits eine Anlagenkarte.');
+            }
         }
 
         FixedAssetRepository::update($id, [
@@ -370,6 +593,9 @@ final class FixedAssetService
             throw new InvalidArgumentException('Verknüpfter Artikel existiert nicht.');
         }
         $voucherId = self::nullablePositiveInt($input['source_voucher_id'] ?? null);
+        if ($voucherId !== null) {
+            self::requireBookedExpenseVoucher($voucherId);
+        }
 
         return [
             'asset_number' => $assetNumber,
@@ -384,6 +610,92 @@ final class FixedAssetService
             'expense_account' => $expenseAccount,
             'article_id' => $articleId,
             'source_voucher_id' => $voucherId,
+        ];
+    }
+
+    /**
+     * @return array{
+     *   id: int,
+     *   voucher_date: string,
+     *   invoice_number: string,
+     *   description: string,
+     *   supplier_name: string,
+     *   net_amount: float,
+     *   gross_amount: float,
+     *   account_number: string,
+     *   label: string
+     * }
+     */
+    private static function requireBookedExpenseVoucher(int $voucherId): array
+    {
+        $voucher = self::findVoucherForSuggestion($voucherId);
+        if ($voucher === null) {
+            throw new InvalidArgumentException('Herkunftsbeleg nicht gefunden.');
+        }
+        if (!empty($voucher['is_draft'])) {
+            throw new InvalidArgumentException('Nur gebuchte Eingangsbelege können als Anlage vorgeschlagen werden.');
+        }
+        $type = (string) ($voucher['voucher_type'] ?? '');
+        if ($type !== 'expense') {
+            throw new InvalidArgumentException('Nur Eingangsbelege (Ausgabe) können als Anlage vorgeschlagen werden.');
+        }
+
+        return $voucher;
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     * @return array{
+     *   id: int,
+     *   voucher_date: string,
+     *   invoice_number: string,
+     *   description: string,
+     *   supplier_name: string,
+     *   net_amount: float,
+     *   gross_amount: float,
+     *   account_number: string,
+     *   label: string
+     * }|null
+     */
+    private static function normalizeVoucherSuggestionRow(array $row): ?array
+    {
+        $id = (int) ($row['id'] ?? 0);
+        if ($id < 1) {
+            return null;
+        }
+        $date = trim((string) ($row['voucher_date'] ?? ''));
+        if (preg_match('/^\d{4}-\d{2}-\d{2}/', $date) === 1) {
+            $date = substr($date, 0, 10);
+        }
+        $invoice = trim((string) ($row['invoice_number'] ?? ''));
+        $desc = trim((string) ($row['description'] ?? ''));
+        $supplier = trim((string) ($row['supplier_name'] ?? ''));
+        $labelParts = [];
+        if ($date !== '') {
+            $labelParts[] = $date;
+        }
+        if ($invoice !== '') {
+            $labelParts[] = $invoice;
+        }
+        if ($supplier !== '') {
+            $labelParts[] = $supplier;
+        } elseif ($desc !== '') {
+            $labelParts[] = mb_strlen($desc) > 60 ? (mb_substr($desc, 0, 57) . '…') : $desc;
+        }
+        if ($labelParts === []) {
+            $labelParts[] = 'Beleg #' . $id;
+        }
+
+        return [
+            'id' => $id,
+            'voucher_date' => $date,
+            'invoice_number' => $invoice,
+            'description' => $desc,
+            'supplier_name' => $supplier,
+            'net_amount' => round((float) ($row['net_amount'] ?? 0), 2),
+            'gross_amount' => round((float) ($row['gross_amount'] ?? 0), 2),
+            'account_number' => trim((string) ($row['account_number'] ?? '')),
+            'label' => implode(' · ', $labelParts),
         ];
     }
 
