@@ -227,6 +227,7 @@ Inventar: **SKA0-3** in [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) —
 | Datum | Inhalt |
 |-------|--------|
 | 2026-12-18 | Baum: `/mnt/data/mailcow/` (MG3 Spec) · Compose unter `/opt/mailcow-dockerized/` — Live-Install erst nach Freigabe |
+| 2026-12-18 | **P3 ✅** Unterordner `vmail`/`mysql`/`redis`/`backup` auf GEX angelegt (Freigabe); Compose weiter P4 |
 | 2026-12-17 | RAID-Nebenfund bestätigt: `md0`/`md1`/`md2` degraded `[2/1]` = **erwarteter** Zustand (Layout getrennt); SMART PASS; **kein** Heal/`--add` |
 | 2026-12-04 ~13:07 | Interim-Backups `/root/mnt-data-interim-backup` + `/mnt/data.root-interim` gelöscht |
 | 2026-12-04 ~13:05 | Ollama `OLLAMA_MODELS=/mnt/data/ollama` · ~72G · Root ~27G |
