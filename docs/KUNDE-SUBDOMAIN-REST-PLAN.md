@@ -34,7 +34,7 @@ Stand: **2026-12-07** · Shop/API/Gates Auto-Host **DS0–DS4 ✅** · DNS/TLS-S
 | Auto-Hostname `{id}.ganz-soft.de` | ✅ DS2 `KdvKundeSubdomain` + Selftest |
 | Host-Stamm-Config (Beispiel) | ✅ DS1 `config/kunde-subdomain.local.example.php` |
 | KDV-UI/Gates ohne Kunden-FQDN | ✅ DS4 Form optional · Gate G4/G7 Auto-Pfad · Provision „Adresse zuweisen“ |
-| DNS/TLS Wildcard oder Auto-A + LE | ✅ Spec DS5 — Wildcard-A + LE pro Host ([`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md); Live-DNS erst mit Freigabe) |
+| DNS/TLS Wildcard oder Auto-A + LE | ✅ Spec DS5 + **Live-Wildcard NP3 ✅** — Wildcard-A + LE pro Host ([`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md)) |
 | Shared-Core-Hülle ohne Fremdhoster-Domain-API | ✅ DS6 Plan + Skript (Dry-Run Default; Live nur mit `--apply`) |
 | Install-Wizard Abfrage + Info | ✅ DS7 Bestätigung + Info/Abschluss-Texte |
 | Smoke Host/`/login`/URL sichtbar | ✅ DS8 2026-12-07 · Testlabel `99999` A→GEX + LE + `/login` 200 |
@@ -77,7 +77,7 @@ Token: 🟢 Doc · 🟡 Code · 🔴 Ops/DNS/Mensch
 | **DS2** | Generator + Uniqueness: `{id}.ganz-soft.de` · Selftest offline | 🟡 | [x] 2026-12-06 |
 | **DS3** | Shop/API: leere Domain → Auto-Host · `website_intent=false` · Response mit Login-URL | 🟡 | [x] 2026-12-06 |
 | **DS4** | KDV-Gates/UI: Auto-Host erlauben · Provision ohne Kunden-FQDN | 🟡 | [x] 2026-12-06 |
-| **DS5** | Ops-Spec DNS/TLS: Wildcard `*.ganz-soft.de` **oder** pro Host A+LE (GEX) | 🟢🔴 | [x] 2026-12-07 · Spec [`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md) (Live-DNS offen) |
+| **DS5** | Ops-Spec DNS/TLS: Wildcard `*.ganz-soft.de` **oder** pro Host A+LE (GEX) | 🟢 | [x] 2026-12-07 Spec · **Live-Wildcard NP3 ✅** 2026-12-18 [`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md) |
 | **DS6** | GEX-Provision-Pfad: Instanz-Hülle + vHost/Cert für Auto-Subdomain (kein KAS-Pflicht) | 🟡🔴 | [x] 2026-12-07 · Plan/Skript/Selftest; Live-Apply + Wildcard-DNS erst mit Freigabe |
 | **DS7** | Install-Wizard: Abfrage/Bestätigung + verständliche Info-Texte | 🟡 | [x] 2026-12-07 |
 | **DS8** | Smoke Dev: leerer Domainwunsch → Host lebt · `/login` · Kunde sieht URL | 🔴 | [x] 2026-12-07 |
@@ -138,7 +138,7 @@ php bin/kunde-subdomain-ds8-smoke.php --offline-only
 php bin/kunde-subdomain-ds8-smoke.php
 ```
 
-**Noch offen (nicht DS8):** Zone-weiter Wildcard D5-3 (Catch-all `*` noch All-Inkl) — neue IDs brauchen weiterhin explizites A oder später Wildcard.
+**D5-3 ✅ (NP3 2026-12-18):** Zone-Wildcard `*` A/AAAA → GEX; neue IDs ohne Einzel-A erreichbar (HTTP ohne Instanz-vHost → Default-vHost, kein Tenant-Leak).
 
 ---
 

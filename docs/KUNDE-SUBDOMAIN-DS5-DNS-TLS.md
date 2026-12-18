@@ -1,7 +1,7 @@
 # Kunde-Subdomain DS5 — DNS/TLS Ops-Spec (GEX)
 
-> Stand: **2026-12-07** · Mini-ID **DS5** · Plan: [`KUNDE-SUBDOMAIN-REST-PLAN.md`](KUNDE-SUBDOMAIN-REST-PLAN.md)  
-> **Nur Spec.** Kein Live-DNS, kein certbot, kein Cutover ohne explizite Freigabe.
+> Stand: **2026-12-18** · Mini-ID **DS5** · Plan: [`KUNDE-SUBDOMAIN-REST-PLAN.md`](KUNDE-SUBDOMAIN-REST-PLAN.md)  
+> Spec + **Live-Wildcard NP3 ✅** (2026-12-18). TLS weiter pro Host (kein Wildcard-Cert).
 
 Ziel: Hosts der Form **`{kdv_id}.ganz-soft.de`** erreichen GEX45 per DNS und bekommen Let’s Encrypt — passend zu Shared Core (ein vHost pro FQDN).
 
@@ -28,8 +28,8 @@ Zone: **`ganz-soft.de`** (Registrar/DNS-Panel der Domain — nicht KAS-Fremdacco
 
 | Record | Ziel | Pflicht |
 |--------|------|---------|
-| `*.ganz-soft.de` **A** | `2.29.242.28` | ja (T1) — **nach Freigabe** |
-| `*.ganz-soft.de` **AAAA** | `2a01:4f9:3120:23ae::2` | ja, wenn Zone IPv6 nutzt |
+| `*.ganz-soft.de` **A** | `2.29.242.28` | ja (T1) — **live NP3 ✅ 2026-12-18** |
+| `*.ganz-soft.de` **AAAA** | `2a01:4f9:3120:23ae::2` | ja — **live NP3 ✅** |
 | Apex `ganz-soft.de` | eigener CRM-Host (explizit, wie bisher) | bleibt Instanz, **kein** Kunden-Auto-Host |
 | Explizite Labels | `www`, `dg`, `shop`, `kasse`, `license-server`, `mail`, `smtp`, `imap`, `llm`, `search`, `agent`, `crm-gex`, `api`, `wg`, … | laut `config/kunde-subdomain.local.example.php` `reserved_labels` |
 
@@ -77,9 +77,9 @@ Live-vHost-Anlage + certbot-Lauf = **DS6**, nicht DS5.
 |---|---------|-------|
 | D5-1 | Zone prüfen: welche `*` / Catch-all-Records existieren (All-Inkl vs. Ziel-GEX) | nur Lesen ok |
 | D5-2 | Explizite A/AAAA für `reserved_labels` + Apex verifizieren | nur Lesen ok |
-| D5-3 | Freigabe: Wildcard A/AAAA → GEX setzen | **nein ohne Auftrag** (Catch-all `*` noch All-Inkl) |
-| D5-4 | Stichprobe: `dig +short 99999.ganz-soft.de` → GEX-IP | ✅ 2026-12-07 per **explizites** A (nicht Wildcard) · DS8 |
-| D5-5 | Default-vHost-Verhalten ohne Hülle dokumentieren/prüfen (kein Tenant-Leak) | nach D5-3 |
+| D5-3 | Freigabe: Wildcard A/AAAA → GEX setzen | ✅ **NP3** 2026-12-18 (`*` A+AAAA → GEX; alter `*` CNAME All-Inkl weg) |
+| D5-4 | Stichprobe: `dig +short 99999.ganz-soft.de` → GEX-IP | ✅ 2026-12-07 per **explizites** A · DS8 · plus NP3: neuer Label ohne Einzel-A → GEX |
+| D5-5 | Default-vHost-Verhalten ohne Hülle dokumentieren/prüfen (kein Tenant-Leak) | ✅ NP3: `default_server` → `/var/www/html` (kein `instances/`-Docroot) |
 | D5-6 | Erste echte Kunden-ID: vHost + certbot = **DS6** | nicht DS5 |
 
 ---
@@ -90,7 +90,7 @@ Live-vHost-Anlage + certbot-Lauf = **DS6**, nicht DS5.
 |-------|-----|
 | Instanz-Hülle, vHost-Template, Provision-Hook | **DS6 ✅** (`KdvGexProvisionService` · `bin/gex-provision-kunde-instance.sh`) |
 | Install-Wizard-Texte | **DS7 ✅** |
-| End-to-End Smoke Login-URL | **DS8 ✅** — Testlabel `99999` A→GEX + LE + Smoke OK · Zone-Wildcard D5-3 weiter offen |
+| End-to-End Smoke Login-URL | **DS8 ✅** — Testlabel `99999` A→GEX + LE + Smoke OK · Zone-Wildcard **D5-3 ✅** (NP3) |
 | Shared-Core-Checkliste allgemein | [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) SC5a |
 | Mail / MX | [`PB3C-SMTP-MAIL-PLAN.md`](PB3C-SMTP-MAIL-PLAN.md) · [`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md) |
 
@@ -98,4 +98,4 @@ Live-vHost-Anlage + certbot-Lauf = **DS6**, nicht DS5.
 
 ## 7. Kurzformel
 
-**DNS einmal Wildcard auf GEX · TLS weiter pro `{id}` per HTTP-01 · nginx weiter pro Instanz · kein Live ohne Freigabe.**
+**DNS einmal Wildcard auf GEX (live NP3) · TLS weiter pro `{id}` per HTTP-01 · nginx weiter pro Instanz · Wildcard-Cert optional später (T4).**
