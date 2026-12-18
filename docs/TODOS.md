@@ -4,7 +4,7 @@
 
 Stand: **2026-12-18** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)** (A→C FiBu/Hetzner · **D0 Lohn:** zuerst Lexware-Office-Niveau, dann SV-Automatik, dann Baulohn-Produkt · D1 Jahresblock). Lohn-Detailquelle: [`LOHNABRECHNUNG-ERWEITERUNG.md`](LOHNABRECHNUNG-ERWEITERUNG.md).
 
-**Nächste Session:** **C3 / IC8–IC11** (Fritz-DNS/Install wartet) · parallel **SP3** ([`SHOP-PROVISION-FAIL-REST-PLAN.md`](SHOP-PROVISION-FAIL-REST-PLAN.md); **SP0–SP2 ✅**) · LDAP LT9b–d · ERiC · **L10**. **NP0–NP11 ✅**.
+**Nächste Session:** **C3 / IC8–IC11** (Fritz-DNS/Install wartet) · parallel **SP4** ([`SHOP-PROVISION-FAIL-REST-PLAN.md`](SHOP-PROVISION-FAIL-REST-PLAN.md); **SP0–SP3 ✅**) · LDAP LT9b–d · ERiC · **L10**. **NP0–NP11 ✅**.
 
 **Ops-Merkposten (GEX45):** Ollama **SKB1 ✅** + CRM-Proxy **SKC1 ✅** (`llm.ganz-soft.de`) · SearXNG-Proxy **KW1c ✅** (`search.ganz-soft.de`) · OpenHands SearXNG-MCP **KW7 ✅** (`127.0.0.1:8811`). OpenHands **SKP0 ✅** · **SKP1a–e ✅** (`/superkihel` → `https://agent.ganz-soft.de/`, MCP ohne Basic Auth). Details: [`SUPERKICHEL-SKP-PLAN.md`](SUPERKICHEL-SKP-PLAN.md) · [`CLOUD-AGENT-ACCESS.md`](CLOUD-AGENT-ACCESS.md).
 
@@ -28,14 +28,14 @@ Stand: **2026-12-18** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZN
 | Kichel Web-Recherche | [`KICHEL-WEB-RECHERCHE-PLAN.md`](KICHEL-WEB-RECHERCHE-PLAN.md) | **KW0–KW8 ✅** Web-RAG + Whitelist-Fetch + OpenHands MCP + `needs_web` |
 | Kunde ohne Domain | [`KUNDE-SUBDOMAIN-REST-PLAN.md`](KUNDE-SUBDOMAIN-REST-PLAN.md) | Auto-Host `{id}.ganz-soft.de` · **DS0–DS8 ✅** (Live-Smoke `99999` A→GEX + `/login` 200) |
 | **Neukunde Sofort-Provision** | [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) · DS* · KDV · Shop | Bestellung → GEX-Hülle/DB/TLS → öffentliches `/install.php` · **NP0–NP11 ✅** · kein SSH-On-Prem |
-| **Shop Provision-Fail** | [`SHOP-PROVISION-FAIL-REST-PLAN.md`](SHOP-PROVISION-FAIL-REST-PLAN.md) · Parent [`SHOP-TODO.md`](SHOP-TODO.md) Phase 3 | Zahlung ok / Provision fail → Alert + Retry-Queue · **SP0–SP2 ✅** · **SP3–SP6** offen · kein Stripe-live in SP* |
+| **Shop Provision-Fail** | [`SHOP-PROVISION-FAIL-REST-PLAN.md`](SHOP-PROVISION-FAIL-REST-PLAN.md) · Parent [`SHOP-TODO.md`](SHOP-TODO.md) Phase 3 | Zahlung ok / Provision fail → Alert + Retry-Queue · **SP0–SP3 ✅** · **SP4–SP6** offen · kein Stripe-live in SP* |
 | LDAP | [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) · Spec [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) · Checkliste [`LDAP-OPENSTAGE-PC-CHECKLISTE.md`](LDAP-OPENSTAGE-PC-CHECKLISTE.md) | Ein Plan: Fehler/Korrektur · LP* ❌ FEHLERHAFT · **LT*** Telefonbuch · Login **lokal** · **LT0–LT10 ✅** · Gerätetest Mensch LT9b–d offen |
 | **KDV Betreiber + Install** | [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) · Legacy [`KDV-TODO.md`](KDV-TODO.md) | **SI0–SI5 ✅** · **KB0–KB14 ✅** · Betreiber **`dg.ganz-om.de`** · Sofort-Apply = **NP*** |
 | **C2 Backup / Retention** | [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) · Parent [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) C2 | **CB0–CB8 ✅** · Off-site-Ist All-Inkl · Box später (CB3 Spec behalten) |
 | **Install-Migration** | [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) · Formate [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md) | **IM0–IM12 ✅** Interview/Staging bei `/install.php` · GEX-DB/SMTP · Sage/Buhl · OPOS+Website-Import · Freigabe nach Login |
 | **C3 IQ-Cutover** | [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) · Parent [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) C3 | **IC0–IC5 ✅** · **IC7 via NP10 ✅** · **IC6 [~]** · **IC8–IC11** offen |
 
-**Nächster Block:** **C3 / IC8–IC11** · **SP3–SP6** · LDAP LT9b–d · ERiC/C1 · **L10** · **NP0–NP11 ✅** · **IM/C2/KDV/DS ✅**.
+**Nächster Block:** **C3 / IC8–IC11** · **SP4–SP6** · LDAP LT9b–d · ERiC/C1 · **L10** · **NP0–NP11 ✅** · **IM/C2/KDV/DS ✅**.
 
 **Ops 2026-12-04:** Lizenzserver `license-server.ganz-soft.de` All-Inkl → **GEX45 ✅** (DB `license_ganz_soft`, LE, Smoke `/check`+Admin) — [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md). All-Inkl-Quelle noch Rollback-fähig (L10 offen).  
 **Ops 2026-12-04 (neben CRM):** `shop.ganz-soft.de` → GEX45 Basis-Cutover ✅ — [`SHOP-GEX-CUTOVER.md`](SHOP-GEX-CUTOVER.md) · `kasse.ganz-soft.de` → GEX45 Basis-Cutover ✅ (DB+LE+503; WP-Plugin/Theme-Restore offen) — [`KASSE-GEX-CUTOVER.md`](KASSE-GEX-CUTOVER.md).
@@ -72,11 +72,11 @@ Deploy: `bash bin/deploy-via-rsync.sh` (Cloud) oder `deploy.bat` (PC) → `bash 
 
 ## Prioritäten (jetzt)
 
-> Offene Arbeitspakete: **IC8–IC11** · **SP3–SP6** (Shop Fail Alert/Retry) · LDAP LT9b–d · ERiC/C1 später · optional **L10** · **NP0–NP11 ✅** · **IM/C2/KDV/DS ✅**.
+> Offene Arbeitspakete: **IC8–IC11** · **SP4–SP6** (Shop Fail Retry/Selftest/Closeout) · LDAP LT9b–d · ERiC/C1 später · optional **L10** · **NP0–NP11 ✅** · **IM/C2/KDV/DS ✅**.
 > **Beleg-Massenimport Staging BM\* ✅** [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) (**BM0–BM14**); Dev-Smoke Mensch noch offen (Checkliste im Plan). CSV/Excel → Staging → Prüflisten → Entwürfe; kein Auto-Buchen. PDF-Welle BI* und DATEV BI9 bleiben eigene Wege — Abgrenzung: [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md).
 
 - [x] **Neukunde Sofort-Provision (tokenarm):** [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) — **NP0–NP11 ✅** 2026-12-18 (Weg A `99990` · Weg B `office.iqstrom.com/install.php` · Closeout)
-- [ ] **Shop Provision-Fail (tokenarm):** [`SHOP-PROVISION-FAIL-REST-PLAN.md`](SHOP-PROVISION-FAIL-REST-PLAN.md) — **SP0–SP2 ✅** · weiter **SP3–SP6** (Alert + Retry-Queue; kein Stripe-live)
+- [ ] **Shop Provision-Fail (tokenarm):** [`SHOP-PROVISION-FAIL-REST-PLAN.md`](SHOP-PROVISION-FAIL-REST-PLAN.md) — **SP0–SP3 ✅** · weiter **SP4–SP6** (Retry-Queue + Selftest; kein Stripe-live)
 - [ ] **C3 IQ-Cutover (tokenarm):** [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) — **IC0–IC5 ✅** · **IC7 via NP10 ✅** · **IC6 [~]** · weiter **IC8–IC11**
 - [x] **Install-Migration (tokenarm):** [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) — **IM0–IM12 ✅** 2026-12-17 (Closeout; IQ Frisch-Install = IC3 ✅; Produktiv-Cutover = C3/IC*)
 - [x] **C2 Backup / Retention (tokenarm):** [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) — **CB0–CB8 ✅** 2026-12-17 (All-Inkl Off-site-Ist · Timer · Restore-Stichprobe · Closeout) · Storage Box später (CB3 Spec behalten)
