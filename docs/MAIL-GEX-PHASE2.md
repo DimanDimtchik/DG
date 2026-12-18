@@ -1,4 +1,4 @@
-# Mail auf GEX45 — Phase 2 (geplant)
+# Mail auf GEX45 — Phase 2
 
 > Stand: **2026-12-18** · Folge zu [`PB3C-SMTP-MAIL-PLAN.md`](PB3C-SMTP-MAIL-PLAN.md) · Cutover-Web: [`PHASE-B-REST-PLAN.md`](PHASE-B-REST-PLAN.md)  
 > **Plan + Mini-IDs.** Secrets nie committen.  
@@ -36,7 +36,7 @@ Nur Software / Dienste, die **alle** erfüllen:
 | **Phase 2 (dieses Doc)** | **Eigener Mail-Stack auf GEX** (Default: **Mailcow** o. Ä. Open-Source, self-host) · SPF/DKIM/DMARC · CRM SMTP/IMAP dorthin |
 | **Phase 3** | MX / Posteingang auf den eigenen Stack — erst nach stabilem Versand/Abruf auf GEX |
 
-**Regel:** MX bleibt All-Inkl, **solange** Phase-2-Stack nicht freigegeben und nachweislich ok ist. Web-Cutover und Mail-Cutover sind **getrennte** Freigaben.
+**Regel:** MX bleibt All-Inkl, **solange** Phase-2-Stack nicht freigegeben und nachweislich ok ist. Web-Cutover und Mail-Cutover sind **getrennte** Freigaben. Ausnahme Probe: **`ganz-om.de` MX live → Mailcow** (MG5); andere Apex weiter Phase 1.
 
 ---
 
@@ -689,10 +689,11 @@ Internet
 | C5 Auth-DNS | unverändert MG2 Live (SPF `ip4:` + `a:mail.ganz-soft.de` · DKIM `dkim` · DMARC `rua`) |
 | C6 MX | Apex MX **`10 mail.ganz-soft.de.`** · dig `@8.8.8.8` / `@1.1.1.1` · alter All-Inkl-MX ersetzt (nicht parallel) |
 | C7 Inbound | STARTTLS Port **25** an MX-Host · Absender-Domain mit MX (kein nullMX) · erste Hits **451 Greylist** · Retry → **2.0.0 Saved** · IMAP **Junk** (Rspamd; Spoof-Probe) für Firmen-Alias + `d.ganz@` |
-| C8 Versand | CRM-DB weiter `smtp_host=mail.ganz-soft.de` `enabled=1` · Submission **587** AUTH `mg4-probe@` → Selfmail + `d.ganz@` INBOX · CLI-`MailService::sendTest` ohne volles Web-Bootstrap unzuverlässig (nicht als Fail gewertet) |
+| C8 Versand | CRM-DB weiter `smtp_host=mail.ganz-soft.de` `enabled=1` · Submission **587** AUTH `mg4-probe@` → Selfmail + `d.ganz@` INBOX |
 | State | `/opt/mailcow-dockerized/.mg5-live-state.json` (`600`) |
 | Offen | **C9** 48 h · **C10** TTL hoch + All-Inkl stilllegen nur mit Freigabe |
 | Nicht | kein anderer Apex · kein All-Inkl löschen · kein DMARC härten · kein Web-A |
+| Re-Verify (Freigabe Chat) | 2026-12-18: KAS/öffentlich MX weiter `10 mail.ganz-soft.de.` · :25 → `d.ganz`/`info`/`dmarc` INBOX · CRM `MailService::sendTest` → `dg_mail_log` **id=7 status=sent** · IMAP `mg4-probe` · Cloud-Agent outbound :25 Timeout (erwartet) |
 
 ### Rollback (wenn etwas hapert)
 
@@ -722,7 +723,7 @@ Rollback-Notiz: Domain, Uhrzeit Berlin, wer, alter/neuer MX, Symptom, `dig` vor/
 |-------|--------|
 | 2026-11-30 | Erstfassung: ESP-Relay (Brevo Default, Postmark Alt.) als Phase-2-Pfad |
 | **2026-12-06** | **ESP-Pfad entfernt.** Default = Mailcow/self-host. Fremdsoftware-Regel global. Alte Brevo-/Postmark-Runbooks ungültig. |
-| **2026-12-18** | **MG5 Live ✅** `ganz-om.de` MX → `mail.ganz-soft.de` · Parität `d.ganz@` · Inbound STARTTLS:25 (Greylist→Junk) · Submission 587 · C9/C10 offen · All-Inkl belassen. |
+| **2026-12-18** | **MG5 Live ✅** `ganz-om.de` MX → `mail.ganz-soft.de` · Parität `d.ganz@` · Inbound STARTTLS:25 (Greylist→Junk) · Submission 587 · C9/C10 offen · All-Inkl belassen · Re-Verify nach Freigabe (CRM log id=7, :25 INBOX). |
 | **2026-12-18** | **MG2 Live ✅** Apex `ganz-om.de`: SPF `ip4:GEX` + All-Inkl-`include` · DKIM Selector `dkim` · DMARC `p=none`+`rua` · dig T1–T3 · DKIM-Signature Smoke · Backup nur Server. |
 | **2026-12-18** | Mailcow-Mailbox **`dmarc@ganz-om.de`** per API (rua-Ziel) · Creds nur Server. |
 | **2026-12-18** | **MG5 Spec ✅** MX-Cutover: X1–X10 · Ist-DNS · Checkliste C0–C10 · Rollback auf `w….kasserver.com`. |
