@@ -1,7 +1,8 @@
 # Kunde-Subdomain DS5 — DNS/TLS Ops-Spec (GEX)
 
 > Stand: **2026-12-18** · Mini-ID **DS5** · Plan: [`KUNDE-SUBDOMAIN-REST-PLAN.md`](KUNDE-SUBDOMAIN-REST-PLAN.md)  
-> Spec + **Live-Wildcard NP3 ✅** (2026-12-18). TLS weiter pro Host (kein Wildcard-Cert).
+> Spec + **Live-Wildcard NP3 ✅** (2026-12-18). TLS weiter pro Host (kein Wildcard-Cert).  
+> Sofort-Provision-Serie: [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) **NP0–NP11 ✅**.
 
 Ziel: Hosts der Form **`{kdv_id}.ganz-soft.de`** erreichen GEX45 per DNS und bekommen Let’s Encrypt — passend zu Shared Core (ein vHost pro FQDN).
 
