@@ -101,7 +101,7 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
         <strong>Empfang:</strong> IMAP-Daten in den IMAP→Webhook-Dienst eintragen + Webhook-URL in der Übersicht.<br>
 
-        <strong>Versand:</strong> SMTP-Daten hier hinterlegen (z.&nbsp;B. Google, Legacy-Adresse, Kasserver).<br>
+        <strong>Versand:</strong> SMTP-Daten hier hinterlegen (Vorlage z.&nbsp;B. GEX/Mailcow, Google, Outlook, Kasserver).<br>
 
         <strong>Prüfung:</strong> Beim Speichern wird die Anmeldung am Mailserver (IMAP und SMTP) getestet. Falsche Benutzer/Passwörter werden nicht übernommen.
 
@@ -109,7 +109,7 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
 
 
-      <form class="dg-form" method="post" action="<?= View::escape(SettingsRegistry::tabUrl('postfaecher')) ?>">
+      <form class="dg-form" id="dg-postbox-form" method="post" action="<?= View::escape(SettingsRegistry::tabUrl('postfaecher')) ?>">
 
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
 
@@ -151,7 +151,7 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
             <span>Mail-Anbieter</span>
 
-            <select name="provider_preset">
+            <select name="provider_preset" id="dg-provider-preset">
 
               <?php foreach ($presetGroupLabels as $groupId => $groupLabel) : ?>
 
@@ -173,11 +173,7 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
             </select>
 
-            <?php if ($presetNote !== '') : ?>
-
-              <small class="dg-field-hint"><?= View::escape($presetNote) ?></small>
-
-            <?php endif; ?>
+            <small class="dg-field-hint" id="dg-provider-preset-note"<?= $presetNote === '' ? ' hidden' : '' ?>><?= View::escape($presetNote) ?></small>
 
           </label>
 
@@ -538,4 +534,12 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
   </details>
 
 </div>
+
+<script>
+  window.dgMailboxProviderPresets = <?= json_encode(
+      MailboxProviderPresets::clientTemplates(),
+      JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+  ) ?>;
+</script>
+<script src="<?= View::escape(Asset::url('/assets/js/settings-postbox-presets.js')) ?>" defer></script>
 

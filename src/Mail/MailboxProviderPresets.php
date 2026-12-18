@@ -14,6 +14,13 @@ final class MailboxProviderPresets
 
         return [
             'manual' => self::def('Manuell / anderer Anbieter', 'general', '', '', autoEmailUsername: false, note: 'Serverdaten manuell eintragen.'),
+            'gex_mailcow' => self::def(
+                'GEX / Mailcow (mail.ganz-soft.de)',
+                'hosting_de',
+                'mail.ganz-soft.de',
+                'mail.ganz-soft.de',
+                note: 'Eigener GEX-Mail-Stack (Mailcow). Benutzer = volle E-Mail-Adresse; Passwort = Mailcow-Postfach.',
+            ),
             'kasserver' => self::def(
                 'Kasserver / All-Inkl',
                 'hosting_de',
@@ -194,6 +201,43 @@ final class MailboxProviderPresets
         }
 
         return self::definitions()[$preset]['note'];
+    }
+
+    /**
+     * Statische Host-/Port-Vorlagen für die Postfach-UI (ohne Domain-Auflösung).
+     *
+     * @return array<string, array{
+     *   imap_host: string,
+     *   imap_port: int,
+     *   imap_encryption: string,
+     *   smtp_host: string,
+     *   smtp_port: int,
+     *   smtp_encryption: string,
+     *   imap_username_hint: string,
+     *   smtp_username_hint: string,
+     *   auto_email_username: bool,
+     *   note: string
+     * }>
+     */
+    public static function clientTemplates(): array
+    {
+        $out = [];
+        foreach (self::definitions() as $id => $def) {
+            $out[$id] = [
+                'imap_host' => (string) $def['imap_host'],
+                'imap_port' => (int) $def['imap_port'],
+                'imap_encryption' => (string) $def['imap_encryption'],
+                'smtp_host' => (string) $def['smtp_host'],
+                'smtp_port' => (int) $def['smtp_port'],
+                'smtp_encryption' => (string) $def['smtp_encryption'],
+                'imap_username_hint' => (string) $def['imap_username_hint'],
+                'smtp_username_hint' => (string) $def['smtp_username_hint'],
+                'auto_email_username' => !empty($def['auto_email_username']),
+                'note' => (string) $def['note'],
+            ];
+        }
+
+        return $out;
     }
 
     /**
