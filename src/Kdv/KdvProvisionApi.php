@@ -195,6 +195,14 @@ final class KdvProvisionApi
             'dns_ready_message' => $provResult['dns_ready_message'] ?? null,
         ];
 
+        $customerMessage = isset($provResult['customer_message'])
+            ? (string) $provResult['customer_message']
+            : KdvNeukundeCopy::customerMessageFromProvision([
+                'domain' => $domain,
+                'install_ready' => $dnsFields['install_ready'],
+                'dns_status' => $dnsFields['dns_status'],
+            ]);
+
         echo json_encode([
             'success'         => !empty($prov['ok']),
             'customer_id'     => $customerId,
@@ -206,6 +214,8 @@ final class KdvProvisionApi
             'website_intent'  => $autoSubdomain ? false : $websiteIntent,
             'install_url'     => $installUrl,
             'message'         => (string) ($prov['message'] ?? 'GEX-Bereitstellung ausgeführt.'),
+            'customer_message'=> $customerMessage,
+            'install_mail_sent' => !empty($provResult['install_mail_sent']),
             'steps'           => is_array($provResult['steps'] ?? null) ? $provResult['steps'] : [],
         ] + $dnsFields, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
         exit;

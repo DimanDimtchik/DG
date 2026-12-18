@@ -81,12 +81,12 @@ Anzeige wie Marketing-Seite: **zzgl. 19 % MwSt.** Stripe später mit Brutto (`
 
 ## Phase 3: Anbindung KDV (Provision)
 
-> Tokenarm Sofort-Install: [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) (**NP0–NP7 ✅** · weiter **NP8–NP11** · Texte/Smoke).
+> Tokenarm Sofort-Install: [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) (**NP0–NP8 ✅** · weiter **NP9–NP11** · Smoke).
 
 - [x] Nach bezahltem Kauf: `POST …/api/kdv/provision` mit Bearer-API-Key → **NP6 ✅**
 - [x] Payload abgleichen: `company_name`, `domain`, `contact_*`, `tariff`, `billing_cycle`, `monthly_price` (+ Stripe-IDs)
 - [ ] Fehlerbehandlung: Zahlung ok, Provision fehlgeschlagen → Alert an Admin + Retry-Queue
-- [x] Erfolgsseite: Install-URL prominent (Login sekundär) → **NP6 ✅** · Mail-Texte → **NP8**
+- [x] Erfolgsseite: Install-URL prominent (Login sekundär) → **NP6 ✅** · Mail-Texte → **NP8 ✅**
 - [x] Idempotenz: doppelte Webhooks nicht doppelt provisionieren (Session + PaymentIntent + Subscription) → **NP6 ✅**
 - [x] Logging: Shop-Bestellung ↔ `customer_id` in KDV (`shop_kdv_link`) → **NP6 ✅**
 
@@ -94,8 +94,7 @@ Anzeige wie Marketing-Seite: **zzgl. 19 % MwSt.** Stripe später mit Brutto (`
 
 ## Phase 4: Kundenkommunikation + SaaS-Konto
 
-- [ ] Bestellbestätigung per E-Mail
-- [ ] Provisionierungs-Mail mit Install-Link (falls nicht schon aus KDV)
+- [x] Bestellbestätigung / Provisionierungs-Mail mit Install-Link (+ DNS-Hilfe Weg B) → **NP8 ✅** (`KdvNeukundeMail`)
 - [ ] Willkommens-/Onboarding-Text (Login, erste Schritte)
 - [x] **SaaS-Konto** `/konto` – Login gegen KDV-API, nur eigene Akte / Status / Sperrhinweis
 - [x] Entsperr-Bitte mit Auto-Ablehnung (z. B. unbezahlte Rechnung → kein Mail)

@@ -304,7 +304,7 @@ final class KdvDeployService
 
     // ── E-Mail ──────────────────────────────────────────────────────
 
-    /** Sendet Installationslink und optional Postfach-Zugangsdaten. */
+    /** Sendet Installationslink und optional Postfach-Zugangsdaten (NP8-Texte). */
     private static function sendInstallEmail(
         string $email,
         string $name,
@@ -313,60 +313,25 @@ final class KdvDeployService
         string $mailboxEmail = '',
         string $mailboxPassword = ''
     ): void {
-        $subject = "CRM-Installation für $company";
-        $html = '<div style="font-family:system-ui,sans-serif;max-width:560px;margin:0 auto;padding:2rem">'
-            . '<h2 style="color:#1e293b">Ihr CRM ist bereit</h2>'
-            . '<p>Hallo ' . htmlspecialchars($name !== '' ? $name : 'Kunde') . ',</p>'
-            . '<p>Ihr CRM-System für <strong>' . htmlspecialchars($company) . '</strong> wurde auf dem Server eingerichtet. '
-            . 'Bitte schließen Sie die Installation ab:</p>'
-            . '<p style="margin:24px 0"><a href="' . htmlspecialchars($installUrl) . '" '
-            . 'style="display:inline-block;padding:12px 24px;background:#6e6258;color:#fff;text-decoration:none;border-radius:6px;font-weight:600">'
-            . 'Installation starten</a></p>'
-            . '<p style="font-size:13px;color:#64748b">Sie werden durch einen Assistenten geführt. '
-            . 'Für Ihr CRM-Benutzerkonto wählen Sie später selbst ein Passwort (Link per E-Mail).</p>'
-            . '<p style="font-size:13px;color:#64748b;margin-top:16px"><strong>Öffentliche Website:</strong> '
-            . 'Nach der Installation legt das CRM automatisch Impressum, Datenschutz, eine Startseite und ein Kontaktformular an. '
-            . 'Die Website startet im <strong>Wartungsmodus</strong> (Besucher sehen eine Aufbau-Seite). '
-            . 'Wenn Sie bereit sind, schalten Sie den Wartungsmodus im CRM unter <em>Website → Seiten</em> aus.</p>';
-
-        if ($mailboxEmail !== '' && $mailboxPassword !== '') {
-            $html .= '<hr style="border:none;border-top:1px solid #e2e8f0;margin:28px 0">'
-                . '<h3 style="color:#1e293b;font-size:1.05rem">Ihr E-Mail-Postfach</h3>'
-                . '<p>Wir haben ein Postfach für Sie angelegt. Bitte bewahren Sie diese Daten sicher auf '
-                . 'und ändern Sie das Passwort bei Gelegenheit im Webmail.</p>'
-                . '<table style="border-collapse:collapse;width:100%;font-size:14px">'
-                . '<tr><td style="padding:6px 8px;border:1px solid #e2e8f0;background:#f8fafc">E-Mail</td>'
-                . '<td style="padding:6px 8px;border:1px solid #e2e8f0"><strong>' . htmlspecialchars($mailboxEmail) . '</strong></td></tr>'
-                . '<tr><td style="padding:6px 8px;border:1px solid #e2e8f0;background:#f8fafc">Passwort</td>'
-                . '<td style="padding:6px 8px;border:1px solid #e2e8f0"><code style="font-size:13px">' . htmlspecialchars($mailboxPassword) . '</code></td></tr>'
-                . '<tr><td style="padding:6px 8px;border:1px solid #e2e8f0;background:#f8fafc">Webmail</td>'
-                . '<td style="padding:6px 8px;border:1px solid #e2e8f0"><a href="https://webmail.kasserver.com">https://webmail.kasserver.com</a></td></tr>'
-                . '<tr><td style="padding:6px 8px;border:1px solid #e2e8f0;background:#f8fafc">IMAP / SMTP</td>'
-                . '<td style="padding:6px 8px;border:1px solid #e2e8f0">w0217246.kasserver.com · IMAP 993 SSL · SMTP 465 SSL</td></tr>'
-                . '</table>'
-                . '<p style="font-size:12px;color:#64748b;margin-top:12px">Benutzername ist immer die vollständige E-Mail-Adresse.</p>';
-        }
-
         $attachments = self::installGuideAttachments();
-        if ($attachments !== []) {
-            $html .= '<p style="font-size:13px;color:#64748b;margin-top:24px">Als Anhang finden Sie die '
-                . '<strong>Installationsanleitung</strong> (PDF) – Schritt für Schritt, auch zum Ausdrucken.</p>';
-        }
+        $subject = KdvNeukundeCopy::mailSubject($company);
+        $html = KdvNeukundeCopy::mailHtml([
+            'company' => $company,
+            'name' => $name,
+            'install_url' => $installUrl,
+            'install_ready' => true,
+            'mailbox_email' => $mailboxEmail,
+            'mailbox_password' => $mailboxPassword,
+            'mailbox_webmail' => ($mailboxEmail !== '' && $mailboxPassword !== '')
+                ? 'https://webmail.kasserver.com'
+                : '',
+            'mailbox_imap_hint' => ($mailboxEmail !== '' && $mailboxPassword !== '')
+                ? 'w0217246.kasserver.com · IMAP 993 SSL · SMTP 465 SSL'
+                : '',
+            'include_guide_note' => $attachments !== [],
+        ]);
 
-        $html .= '</div>';
-
-        if (class_exists('MailService') && class_exists('MailSettings') && MailSettings::isConfigured()) {
-            MailService::send(new MailMessage(
-                subject: $subject,
-                htmlBody: $html,
-                to: [$email],
-                attachments: $attachments,
-            ));
-        } else {
-            $headers = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n"
-                . "From: noreply@" . ($_SERVER['HTTP_HOST'] ?? 'dg.ganz-om.de') . "\r\n";
-            @mail($email, $subject, $html, $headers);
-        }
+        KdvNeukundeMail::dispatch($email, $subject, $html, $attachments);
     }
 
     /**

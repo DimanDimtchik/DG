@@ -136,13 +136,28 @@ np7_ok(str_contains($idxSrc, "dns_check"), 'KDV UI Action dns_check');
 
 $viewSrc = (string) file_get_contents($root . '/views/modules/kdv-kunde-form.php');
 np7_ok(str_contains($viewSrc, 'kdv-dns-warte'), 'KDV Warte-Panel');
-np7_ok(str_contains($viewSrc, 'DNS prüfen'), 'KDV Button DNS prüfen');
+np7_ok(
+    str_contains($viewSrc, 'labelDnsCheck') || str_contains($viewSrc, 'DNS prüfen'),
+    'KDV Button DNS prüfen'
+);
 np7_ok(!str_contains($viewSrc, 'NP7'), 'keine Plan-Codes in KDV-View');
 
 $shopView = (string) file_get_contents($root . '/shop/views/checkout-success.php');
-np7_ok(str_contains($shopView, 'DNS noch ausstehend'), 'Shop Wartezustand');
-np7_ok(str_contains($shopView, 'DNS prüfen'), 'Shop DNS prüfen');
-np7_ok(str_contains($shopView, 'nicht kaputt'), 'Shop: nicht kaputt');
+np7_ok(
+    str_contains($shopView, 'labelDnsPendingTitle')
+        || str_contains($shopView, 'DNS noch ausstehend')
+        || str_contains($shopView, 'Domain noch nicht verbunden'),
+    'Shop Wartezustand'
+);
+np7_ok(
+    str_contains($shopView, 'labelDnsCheck') || str_contains($shopView, 'DNS prüfen'),
+    'Shop DNS prüfen'
+);
+$shopCopy = (string) file_get_contents($root . '/shop/src/ShopNeukundeCopy.php');
+np7_ok(
+    str_contains($shopView, 'nicht kaputt') || str_contains($shopCopy, 'nicht kaputt'),
+    'Shop: nicht kaputt'
+);
 np7_ok(!str_contains($shopView, 'NP7'), 'keine Plan-Codes in Shop-Success');
 
 $shopIdx = (string) file_get_contents($root . '/shop/index.php');

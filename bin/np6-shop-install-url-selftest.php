@@ -139,9 +139,17 @@ np6_ok(
 // Success-View: Install-CTA vor Login (Quelltext-Check)
 $view = (string) file_get_contents(SHOP_ROOT . '/views/checkout-success.php');
 np6_ok(str_contains($view, 'installUrl'), 'Success-View kennt installUrl');
-np6_ok(str_contains($view, 'Zur Installation'), 'Success-View CTA Installation');
 np6_ok(
-    strpos($view, 'Zur Installation') < strpos($view, 'Zur CRM-Anmeldung'),
+    str_contains($view, 'Zur Installation') || str_contains($view, 'labelInstallCta'),
+    'Success-View CTA Installation'
+);
+$ctaPos = strpos($view, 'labelInstallCta');
+if ($ctaPos === false) {
+    $ctaPos = strpos($view, 'Zur Installation');
+}
+$loginPos = strpos($view, 'Zur CRM-Anmeldung');
+np6_ok(
+    $ctaPos !== false && $loginPos !== false && $ctaPos < $loginPos,
     'Install-CTA vor Login-CTA'
 );
 
