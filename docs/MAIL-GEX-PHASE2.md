@@ -231,7 +231,7 @@ Platzhalter `GEX-IPv4` / `GEX-IPv6` = Primär-IP von GEX45-1 aus Ops-Docs / Secr
 | Punkt | Ist |
 |-------|-----|
 | Docker / Compose | **ja** · `docker.io` 29.1.3 · Compose 2.40.3 · Dienst active (SKB2a) |
-| Mailcow-Pfade | **Volumes P3 ✅** `/mnt/data/mailcow/{vmail,mysql,redis,backup}` · Compose **`/opt/mailcow*` noch fehlt** (P4) |
+| Mailcow-Pfade | **Volumes P3 ✅** `/mnt/data/mailcow/{vmail,mysql,redis,backup}` · **Clone P4 ✅** `/opt/mailcow-dockerized/` · `MAILCOW_HOSTNAME=mail.ganz-soft.de` · **kein** Compose-up (P5) |
 | Host-nginx 80/443 | **belegt** (CRM + Proxies) → H4 Reverse-Proxy zwingend |
 | Mail-Ports 25/465/587/993/995/4190 | **frei** (kein Listener) |
 | UFW öffentlich | 22 · 80 · 443 · OpenHands 8443–8447 — **keine** Mail-Ports |
@@ -298,7 +298,7 @@ server {
     server_name mail.ganz-soft.de;
     # ssl_certificate … (certbot)
     location / {
-        proxy_pass http://127.0.0.1:8081;   # Mailcow HTTP_PORT — bei Install festlegen, Konflikt mit SearXNG :8080 vermeiden
+        proxy_pass http://127.0.0.1:8082;   # Mailcow HTTP_PORT — 8080=SearXNG; 8081 von Mailcow intern reserviert → 8082 (P4)
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -313,7 +313,7 @@ server {
 }
 ```
 
-**Port-Konflikt:** SearXNG belegt bereits `127.0.0.1:8080`. Mailcow-HTTP daher z. B. **`8081`** (oder anderer freier localhost-Port) in `mailcow.conf` / Compose.
+**Port-Konflikt:** SearXNG belegt bereits `127.0.0.1:8080`. Mailcow-Doku verbietet u. a. **`8081`** (intern reserviert). Fest: **`HTTP_PORT=8082`** + `HTTP_BIND=127.0.0.1` (P4 `mailcow.conf`; HTTPS lokal `8448`, Host-LE = P6).
 
 ### Storage / Pfade
 
@@ -357,9 +357,9 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | # | Schritt | Status |
 |---|---------|--------|
 | P1 | Hostname `mail.ganz-soft.de` + H2–H10 gelesen | [x] 2026-12-18 · Nachweis unten |
-| P2 | Freien localhost-HTTP-Port wählen (≠ 8080 SearXNG) | [x] 2026-12-18 · fest **8081** (Nachweis unten) |
+| P2 | Freien localhost-HTTP-Port wählen (≠ 8080 SearXNG) | [x] 2026-12-18 · zunächst 8081 · **korrigiert P4 → 8082** |
 | P3 | Ordner `/mnt/data/mailcow/{vmail,mysql,redis,backup}` anlegen | [x] 2026-12-18 · Freigabe · Nachweis unten |
-| P4 | `git clone` Mailcow nach `/opt/mailcow-dockerized/` · `MAILCOW_HOSTNAME=mail.ganz-soft.de` | Live |
+| P4 | `git clone` Mailcow nach `/opt/mailcow-dockerized/` · `MAILCOW_HOSTNAME=mail.ganz-soft.de` | [x] 2026-12-18 · Freigabe · Nachweis unten |
 | P5 | Volumes auf `/mnt/data/mailcow/…` mappen · Compose up | Live |
 | P6 | Host-nginx Site + LE für `mail.ganz-soft.de` | Live |
 | P7 | UFW Mail-Ports (Tabelle oben) | Live |
@@ -375,7 +375,7 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 |-------|----------|
 | **H1** Hostname | fest `mail.ganz-soft.de` · Zeile in [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md) |
 | **H2–H10** | gelesen; kein Widerspruch zu Reverse-Proxy, NVMe-B-Volumes, eigener DB, All-Inkl bis MG4/MG5, PTR-Soll, Secrets-Regel |
-| Querverweise | [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) `/mnt/data/mailcow/` · Port-Soll **8081** (P2) |
+| Querverweise | [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) `/mnt/data/mailcow/` · Port-Soll **8082** (P4-Korrektur) |
 | DNS Ist (nur lesen) | `mail.ganz-soft.de` hat **Doppel-A** (All-Inkl + weiterer A) — Bereinigung = **P8** nach Freigabe; MX Apex unverändert All-Inkl (H8) |
 | Nicht in P1 | kein Clone, kein Compose, kein UFW, kein PTR-Schreiben |
 
@@ -384,7 +384,7 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | Check | Ergebnis |
 |-------|----------|
 | Konflikt | SearXNG = `127.0.0.1:8080` → Mailcow-HTTP **nicht** 8080 |
-| Festlegung | **`8081`** in nginx-Skizze (`proxy_pass`) und Live-Install (`mailcow.conf` / Compose `HTTP_PORT`) |
+| Festlegung | zunächst **`8081`** — **ungültig**: Mailcow reserviert 8081 intern → **P4 korrigiert auf 8082** |
 | Nicht in P2 | kein Listener · kein Compose-up · kein Host-vHost |
 
 #### P3 — Nachweis (2026-12-18, Freigabe)
@@ -395,6 +395,19 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | Angelegt | `/mnt/data/mailcow/vmail` · `mysql` · `redis` · `backup` |
 | Rechte Prep | Parent `755 root:root` · Unterordner `750 root:root` (Compose-User = P4/P5) |
 | Nicht in P3 | kein `git clone` · kein Compose · kein UFW · kein DNS |
+
+#### P4 — Nachweis (2026-12-18, Freigabe)
+
+| Check | Ergebnis |
+|-------|----------|
+| Freigabe | Nutzerauftrag: „Install-Prep-Checkliste P4 …“ |
+| Clone | `/opt/mailcow-dockerized/` · Upstream `mailcow/mailcow-dockerized` · Branch `master` · HEAD `2dbcac6c` |
+| Hostname | `MAILCOW_HOSTNAME=mail.ganz-soft.de` in `mailcow.conf` (via `generate_config.sh`) |
+| TZ / IPv6 Prep | `TZ=Europe/Berlin` · `ENABLE_IPV6=false` (IPv6 später; H2) |
+| HTTP hinter Proxy | `HTTP_PORT=8082` · `HTTP_BIND=127.0.0.1` · `HTTPS_PORT=8448` · `HTTPS_BIND=127.0.0.1` · `SKIP_LETS_ENCRYPT=y` (Host-LE = P6) |
+| Port-Korrektur | P2-`8081` verworfen (Mailcow-Reservierung) → **8082** |
+| Host-Tool | `jq` installiert (Voraussetzung `generate_config.sh`) |
+| Nicht in P4 | **kein** `docker compose up` · keine Volume-Overrides (P5) · kein nginx/UFW/DNS · kein CRM-SMTP · Secrets nur auf Server |
 
 ### Was MG3 bewusst nicht macht
 
@@ -428,8 +441,9 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | **2026-12-18** | **MG2 ✅** SPF/DKIM/DMARC-Soll + Testcheckliste (kein Live-DNS; `ip4` vor MX-Cutover; DMARC `p=none` + eigenes `rua`). |
 | **2026-12-18** | **MG3 ✅** Mailcow Spec/Install-Prep: Host `mail.ganz-soft.de`, Reverse-Proxy, Ports, Storage `/mnt/data/mailcow/`, Backup, Checkliste — **kein** Live-Install, **kein** MX. |
 | **2026-12-18** | **Checkliste P1 ✅** Hostname + H2–H10 bestätigt (Nachweis im MG3-Abschnitt); weiter P2 Spec bzw. Live ab P3 mit Freigabe. |
-| **2026-12-18** | **Checkliste P2 ✅** localhost-HTTP **8081** (≠ SearXNG 8080); Live ab P3 mit Freigabe. |
+| **2026-12-18** | **Checkliste P2 ✅** localhost-HTTP zunächst **8081** (≠ SearXNG 8080); später P4 → **8082**. |
 | **2026-12-18** | **Checkliste P3 ✅** Volumes unter `/mnt/data/mailcow/{vmail,mysql,redis,backup}` auf GEX (Freigabe); weiter P4 Clone mit Freigabe. |
+| **2026-12-18** | **Checkliste P4 ✅** Clone `/opt/mailcow-dockerized/` · `MAILCOW_HOSTNAME=mail.ganz-soft.de` · HTTP **8082**/Bind localhost · **kein** Compose-up; weiter P5 mit Freigabe. |
 
 ---
 
