@@ -536,7 +536,7 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | All-Inkl-Backup | Instanz-Datei `config/mail-mg4-allinkl-rollback.json` (Host war `*.kasserver.com` / 465 ssl) — **nur Server**, nie Git |
 | Rollback-Skript | Server `~/mg4-probe/rollback-allinkl-smtp.php` — stellt `dg_settings.mail` wieder her, deaktiviert Probe-Postfach |
 | Testmail | CRM `MailService` → `dg_mail_log` **id=6 status=sent** · Betreff „MG4 CRM-Probe Testmail“ |
-| IMAP Nachweis | LOGIN 993 (LE-TLS) · INBOX enthält Testmail (Python/`openssl`; siehe php-imap-Hinweis) |
+| IMAP Nachweis | LOGIN 993 (LE-TLS) · INBOX enthält Testmail · CRM `ImapMailboxClient` nach php-imap (PECL) ✅ |
 | SMTP Diagnose | CRM `SmtpClient::diagnose` → **ok** (235 AUTH) |
 | LE → Mailcow | `fullchain`/`privkey` → `/opt/mailcow-dockerized/data/assets/ssl/{cert,key}.pem` · Certbot-Renew-Hook |
 | MX / SPF | Apex-MX All-Inkl · SPF weiter `include:spf.kasserver.com` — **unverändert** |
@@ -569,7 +569,7 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 
 | Thema | Status |
 |-------|--------|
-| **php-imap** auf GEX PHP **8.5** | Paket in Ubuntu-Resolute-Repos **nicht** verfügbar — CRM-UI-Ordnerliste fällt auf Fallback; Host-IMAP (993) trotzdem verifiziert. Nachzug wenn `php8.5-imap` erscheint. |
+| **php-imap** auf GEX PHP **8.5** | ✅ 2026-12-18: Ubuntu-Paket fehlt weiter; **PECL `imap-1.0.3`** gebaut (`libc-client2007e-dev`) · `extension=imap` für CLI+FPM · CRM `probeInbox`/`listFolders`/`assertCanConnect` auf MG4-Postfach **OK** |
 | **Live-SPF/DKIM/DMARC** | weiter **Freigabe** nötig (MG2-Soll) — ohne sie externe Deliverability schwach |
 | **Andere Instanzen** | unverändert All-Inkl |
 | **MG5 MX** | eigene Freigabe |
@@ -597,6 +597,7 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | **2026-12-06** | **ESP-Pfad entfernt.** Default = Mailcow/self-host. Fremdsoftware-Regel global. Alte Brevo-/Postmark-Runbooks ungültig. |
 | **2026-12-18** | **MG2 ✅** SPF/DKIM/DMARC-Soll + Testcheckliste (kein Live-DNS; `ip4` vor MX-Cutover; DMARC `p=none` + eigenes `rua`). |
 | **2026-12-18** | **MG4 ✅** CRM Dev `ganz-om.de` → `mail.ganz-soft.de` SMTP/IMAP · Testmail lokal · Rollback All-Inkl · LE-Cert in Mailcow · **kein** MX · **kein** Live-SPF/DKIM. |
+| **2026-12-18** | **php-imap GEX** PECL `imap-1.0.3` für PHP 8.5 CLI+FPM (kein Distro-Paket) · CRM-IMAP-Probe MG4 **OK**. |
 | **2026-12-18** | **MG3 P10 ✅** Smoke 587/993 AUTH + lokale Zustellung · Probe `p10-smoke@ganz-om.de` · **kein** CRM-SMTP · **kein** MX. |
 | **2026-12-18** | **MG3 P9 ✅** Admin-Login `/admin/` · Domain `ganz-om.de` (DKIM intern) · Credentials nur Server · **kein** CRM-SMTP · **kein** MX. |
 | **2026-12-18** | **MG3 P8 ✅** A `mail` nur GEX · PTR Robot → `mail.ganz-soft.de.` · Forward/Reverse OK · **kein** MX. |
