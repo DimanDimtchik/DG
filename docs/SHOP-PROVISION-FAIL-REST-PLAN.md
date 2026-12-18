@@ -5,7 +5,7 @@
 > Vorhanden (nicht neu erfinden): Shop-Provision + Idempotenz **NP6 ✅** · Endnutzer-Texte/Mail **NP8 ✅** · Sofort-Provision [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) **NP0–NP11 ✅** · KDV API [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md).  
 > **Nicht** diese Serie: Stripe **live** Keys/Webhook-Ops · Abo-Kundenportal · Willkommenstext · Bestellübersicht UI · ERiC · Baulohn · IQ-Install · Cloud-ESP (Brevo/…).
 
-Stand: **2026-12-18** — **SP0–SP5 ✅** · **SP6** offen.
+Stand: **2026-12-18** — **SP0–SP6 ✅** (Closeout).
 
 ---
 
@@ -59,7 +59,7 @@ Dann darf das **nicht still** untergehen: Admin wird benachrichtigt, der Fall bl
 | SP3 | [x] 2026-12-18 Admin-Alert |
 | SP4 | [x] 2026-12-18 Retry-Worker + Limits |
 | SP5 | [x] 2026-12-18 Offline-Selftest (`bin/shop-sp5-provision-fail-selftest.php`) |
-| SP6 | [ ] Closeout |
+| SP6 | [x] 2026-12-18 Closeout |
 
 Token: 🟢 Docs · 🟡 Code · 🔴 Ops optional
 
@@ -161,7 +161,7 @@ Kein PHP, keine Queue-Datei, kein Mail-Versand, kein Cron, kein Live-Stripe. Nur
 | **SP3** | Admin-Alert einmal pro neuem Fail (idempotent je Session-Key): Mail + Log. Config-Adresse; kein Cloud-ESP. | 🟡 | unten |
 | **SP4** | Retry-CLI/Cron: offene Queue-Einträge erneut `provisionFromSession`/`callKdvProvision`; Max-Versuche; bei Erfolg markProvisioned + Queue erledigt; bei Dauerfail Status `failed` + optional Zweit-Alert. | 🟡 | unten |
 | **SP5** | Offline-Selftest (`bin/…` oder `shop/bin/…`): Fake-Fail → Queue → Alert-Hook mock → Retry-Erfolg/Idempotenz. | 🟡 | unten |
-| **SP6** | Closeout: SP* Haken; SHOP-TODO Phase-3-Zeile `[x]`; TODOS Next. Kein Live-Stripe. | 🟢 | unten |
+| **SP6** | Closeout: SP* Haken; SHOP-TODO Phase-3-Zeile `[x]`; TODOS Next. Kein Live-Stripe. | 🟢 | ✅ 2026-12-18 |
 
 ---
 
@@ -227,5 +227,29 @@ Kein Live-Stripe. Status SP6 [x]. PR ohne Merge.
 
 ## Serie
 
-**Start:** SP0–SP5 ✅. Nächster Prompt: **SP6** Closeout.  
-Nach SP6: Phase-3-Checkbox in SHOP-TODO erledigt; Phase 4/5 bleiben eigene Aufträge.
+**SP0–SP6 ✅ geschlossen.** Kein neuer SP*-Startprompt.  
+Weiter: **C3 / IC8–IC11** · LDAP LT9b–d · ERiC/C1 · optional L10.  
+Shop Phase 4/5 (Willkommenstext, Bestellübersicht, manueller Re-Provision) bleiben eigene Aufträge. Stripe live Keys = Ops parallel (E7), nicht SP*.
+
+## SP6 — Closeout
+
+> Nur Docs. Kein Live-Stripe. Kein Feature-PHP.  
+> **Erledigt 2026-12-18.**
+
+### Checklist
+
+1. [x] Alle SP0–SP6 Statushaken `[x]`.
+2. [x] [`SHOP-TODO.md`](SHOP-TODO.md) Phase-3 Fehlerbehandlung `[x]` · Verweis **SP0–SP6 ✅**.
+3. [x] [`TODOS.md`](TODOS.md): Shop Provision-Fail geschlossen; Next ohne SP*-Default.
+4. [x] Kein Stripe-live in SP* (E7); kein Cloud-ESP; Phase 5 Re-Provision-Button nicht Teil von SP*.
+
+### Kurzfazit SP6
+
+| Feld | Wert |
+|------|------|
+| Serie | **SP0–SP6 ✅** (Zahlung ok / Provision fail → Queue + Alert + Retry) |
+| Persistenz | `shop/storage/stripe-provision-fail-queue.json` (SP2) |
+| Alert | einmal je Keys · `mail()` + Log `provision_fail_alert` (SP3) |
+| Retry | `bin/shop-provision-fail-retry.php` · Limits/Backoff · `done`/`failed` (SP4) |
+| Selftest | `bin/shop-sp5-provision-fail-selftest.php` (SP5) |
+| Offen außerhalb SP* | Stripe live Keys/Ops · Shop Phase 4/5 · manueller Re-Provision (E6) |
