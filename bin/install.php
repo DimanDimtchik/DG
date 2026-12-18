@@ -57,14 +57,34 @@ if (!function_exists('dg_storage_path')) {
     }
 }
 
-session_start();
 require_once DG_ROOT . '/src/autoload.php';
+
+// Session-Name wie Login (app.local), sonst Standard — sonst greift AuthService nicht.
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_name(InstallAuthGate::resolveSessionName());
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/',
+        'secure' => (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'),
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+    session_start();
+}
+
+InstallAuthGate::bootConfigOnly();
 
 // ── API (Import-Fortschritt, Vorlagen) ──────────────────────────
 
 $apiAction = (string) ($_GET['action'] ?? '');
 if ($apiAction !== '') {
     if ($apiAction === 'import-template') {
+        if (InstallOwnerBootstrap::requiresAuthGate() && InstallAuthGate::currentAdmin() === null) {
+            http_response_code(403);
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode(['ok' => false, 'error' => 'Anmeldung erforderlich.']);
+            exit;
+        }
         $type = (string) ($_GET['type'] ?? '');
         $csv = InstallImportQueue::templateDownload($type);
         if ($csv === null) {
@@ -80,6 +100,11 @@ if ($apiAction !== '') {
     }
 
     header('Content-Type: application/json; charset=utf-8');
+    if (InstallOwnerBootstrap::requiresAuthGate() && InstallAuthGate::currentAdmin() === null) {
+        http_response_code(403);
+        echo json_encode(['ok' => false, 'error' => 'Anmeldung erforderlich.']);
+        exit;
+    }
     $wizardSession = $_SESSION['install_wizard'] ?? [];
     if (empty($wizardSession['install_ready'])) {
         http_response_code(403);
@@ -123,6 +148,20 @@ if (is_file($lockFile)) {
     exit;
 }
 
+// Auth-Gate: GEX/vorbereitete Hülle oder vorhandener Owner — kein öffentlicher Wizard
+if (InstallOwnerBootstrap::requiresAuthGate()) {
+    $installAdmin = InstallAuthGate::currentAdmin();
+    if ($installAdmin === null) {
+        $gateReason = InstallOwnerBootstrap::hasOwnerUser()
+            ? 'Für die Einrichtung ist eine Anmeldung erforderlich. Nutzen Sie den Link aus Ihrer Einladungs-E-Mail, um ein Passwort zu vergeben.'
+            : 'Die Einladung für Ihren Zugang wird vorbereitet bzw. wurde per E-Mail versendet. Ohne Anmeldung ist die Installationsseite gesperrt.';
+        http_response_code(401);
+        header('Content-Type: text/html; charset=UTF-8');
+        echo InstallAuthGate::renderGateHtml($gateReason);
+        exit;
+    }
+}
+
 // Vorausfüllung aus Shop/KDV (storage/install-prefill.json)
 $installPrefillFile = DG_STORAGE . '/install-prefill.json';
 $installPrefillRaw = [];
@@ -161,9 +200,56 @@ if (is_readable($installPrefillFile)) {
     }
 }
 
+// Persistierter Stand (Abbruch/Resume) mit Session mergen
+$_SESSION['install_wizard'] = InstallWizardState::mergeWithSession(
+    is_array($_SESSION['install_wizard'] ?? null) ? $_SESSION['install_wizard'] : []
+);
+
+// Bootstrap-Owner als Vorschlag für Schritt 6
+$ownerMarker = InstallOwnerBootstrap::readMarker();
+if (is_array($ownerMarker) && !empty($ownerMarker['email'])) {
+    $wizardPrefillUsers = $_SESSION['install_wizard'] ?? [];
+    if (empty($wizardPrefillUsers['users']) || !is_array($wizardPrefillUsers['users'])) {
+        $wizardPrefillUsers['users'] = [[
+            'email' => (string) $ownerMarker['email'],
+            'display_name' => (string) ($ownerMarker['display_name'] ?? ''),
+            'role' => 'administrator',
+            'bootstrapped' => true,
+        ]];
+        $_SESSION['install_wizard'] = $wizardPrefillUsers;
+    }
+}
+
 // ── Wizard state ────────────────────────────────────────────────
 
 $wizard = $_SESSION['install_wizard'] ?? [];
+// GEX-Resume: DB-Zugangsdaten aus Local nachladen (State speichert kein Passwort)
+$preparedDbResume = InstallDbHosting::preparedDatabase();
+if ($preparedDbResume !== null) {
+    if (!isset($wizard['db']) || !is_array($wizard['db'])) {
+        $wizard['db'] = [];
+    }
+    if (($wizard['db']['db_name'] ?? '') === '' && ($wizard['db']['existing_db_name'] ?? '') === '') {
+        $wizard['db']['use_existing'] = true;
+        $wizard['db']['use_prepared_db'] = true;
+        $wizard['db']['db_host'] = $preparedDbResume['host'] !== '' ? $preparedDbResume['host'] : 'localhost';
+        $wizard['db']['db_name'] = $preparedDbResume['database'];
+        $wizard['db']['db_user'] = $preparedDbResume['username'];
+        $wizard['db']['db_pass'] = $preparedDbResume['password'];
+        $wizard['db']['existing_db_name'] = $preparedDbResume['database'];
+        $wizard['db']['existing_db_pass'] = $preparedDbResume['password'];
+    } elseif (($wizard['db']['db_pass'] ?? '') === '' || ($wizard['db']['existing_db_pass'] ?? '') === '') {
+        $wizard['db']['db_pass'] = $preparedDbResume['password'];
+        $wizard['db']['existing_db_pass'] = $preparedDbResume['password'];
+        if (($wizard['db']['db_name'] ?? '') === '') {
+            $wizard['db']['db_name'] = $preparedDbResume['database'];
+        }
+        if (($wizard['db']['db_user'] ?? '') === '') {
+            $wizard['db']['db_user'] = $preparedDbResume['username'];
+        }
+    }
+    $_SESSION['install_wizard'] = $wizard;
+}
 $step = max(1, min(6, (int) ($_POST['step'] ?? $_GET['step'] ?? $wizard['current_step'] ?? 1)));
 $errors = [];
 $hints = [];
@@ -515,6 +601,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $wizard['current_step'] = $step;
     $_SESSION['install_wizard'] = $wizard;
+    try {
+        InstallWizardState::save($wizard);
+    } catch (Throwable $stateErr) {
+        $errors[] = 'Zwischenstand konnte nicht gespeichert werden: ' . $stateErr->getMessage();
+    }
 }
 
 // ── Installation logic ──────────────────────────────────────────
@@ -605,7 +696,7 @@ function performInstallation(array $wizard, bool $deferLock = false): array
             'vat_id'     => $legal['vat_id'],
         ]);
 
-        // Create users with email verification tokens (zuerst dg_users, dann Token wegen FK)
+        // Benutzer: Bootstrap-Owner wiederverwenden; weitere neu einladen
         $invited = [];
         $usersConfig = [];
         $pdo = Database::pdo();
@@ -617,14 +708,34 @@ function performInstallation(array $wizard, bool $deferLock = false): array
             'INSERT INTO dg_users (username, password_hash, email, display_name, role, employee_active)
              VALUES (:username, :password_hash, :email, :display_name, :role, 1)'
         );
-        $insertToken = $pdo->prepare(
-            'INSERT INTO dg_password_reset_tokens (user_id, token_hash, expires_at)
-             VALUES (:uid, :hash, DATE_ADD(NOW(), INTERVAL 7 DAY))'
-        );
 
         foreach ($users as $u) {
-            $email = (string) $u['email'];
+            $email = strtolower(trim((string) $u['email']));
+            if ($email === '') {
+                continue;
+            }
             $displayName = (string) ($u['display_name'] ?: explode('@', $email)[0]);
+            $roles = $roleMap[$u['role']] ?? ['administrator'];
+            $role = (string) ($roles[0] ?? 'administrator');
+
+            $existingUser = UserRepository::findByEmail($email);
+            if ($existingUser !== null) {
+                $hashStmt = $pdo->prepare('SELECT password_hash FROM dg_users WHERE id = :id LIMIT 1');
+                $hashStmt->execute(['id' => $existingUser->id]);
+                $existingHash = (string) ($hashStmt->fetchColumn() ?: '');
+                $usersConfig[$existingUser->id] = [
+                    'id' => $existingUser->id,
+                    'username' => $existingUser->username,
+                    'display_name' => $existingUser->displayName !== '' ? $existingUser->displayName : $displayName,
+                    'email' => $existingUser->email,
+                    'password_hash' => $existingHash,
+                    'roles' => $roles,
+                    'employee_active' => true,
+                ];
+                // Keine zweite Einladung an den bereits aktivierten Bootstrap-Owner
+                continue;
+            }
+
             $usernameBase = strtolower((string) (explode('@', $email)[0] ?? 'user'));
             $usernameBase = preg_replace('/[^a-z0-9._-]/', '', $usernameBase) ?: 'user';
             $username = $usernameBase;
@@ -638,8 +749,6 @@ function performInstallation(array $wizard, bool $deferLock = false): array
                 }
             }
 
-            $roles = $roleMap[$u['role']] ?? ['administrator'];
-            $role = (string) ($roles[0] ?? 'administrator');
             // Zufallshash — Passwort setzt der Nutzer über den Einladungslink
             $passwordHash = password_hash(bin2hex(random_bytes(32)), PASSWORD_DEFAULT);
 
@@ -655,11 +764,7 @@ function performInstallation(array $wizard, bool $deferLock = false): array
                 throw new RuntimeException('Benutzer konnte nicht angelegt werden: ' . $email);
             }
 
-            $token = bin2hex(random_bytes(32));
-            $insertToken->execute([
-                'uid'  => $userId,
-                'hash' => hash('sha256', $token),
-            ]);
+            $token = PasswordResetService::issueInviteToken($userId, 604800);
 
             $usersConfig[$userId] = [
                 'id'              => $userId,
@@ -677,6 +782,10 @@ function performInstallation(array $wizard, bool $deferLock = false): array
                 'token' => $token,
                 'role'  => $u['role'],
             ];
+        }
+
+        if ($usersConfig === []) {
+            throw new RuntimeException('Mindestens ein Administrator ist erforderlich.');
         }
 
         // Write users.php
@@ -807,6 +916,10 @@ function performInstallation(array $wizard, bool $deferLock = false): array
         // Lock installer (nach Datenimport, falls vorhanden)
         if (!$deferLock) {
             InstallImportRunner::finalizeInstallation($wizard);
+            try {
+                InstallWizardState::clear();
+            } catch (Throwable) {
+            }
         }
 
         return ['success' => true, 'invited' => $invited];
@@ -1111,6 +1224,10 @@ input:focus,select:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px 
 <div class="card" style="padding:1.25rem 2rem">
 <h1>CRM Installation</h1>
 <p style="color:#64748b;font-size:.85rem">Version <?= htmlspecialchars($version) ?></p>
+<?php if (!$done && !$importRunning): ?>
+<p style="color:#64748b;font-size:.85rem;margin-top:.5rem">Sie können jederzeit abbrechen und später nach der Anmeldung weitermachen.
+Ein Abbruch hinterlässt keine kaputte Installation — Ihr Zwischenstand wird gespeichert.</p>
+<?php endif; ?>
 </div>
 
 <?php if (!$done && !$importRunning): ?>
@@ -1784,12 +1901,23 @@ document.querySelectorAll('[data-import-source]').forEach(function (select) {
 <form method="post" class="card">
 <input type="hidden" name="step" value="6">
 
-<h2>Hauptbenutzer anlegen (Pflicht)</h2>
-<p class="hint">Dieser Benutzer erhält vollen Administratorzugang. Eine Einladungs-E-Mail mit Bestätigungslink wird gesendet. Gleichzeitig wird ein Mitarbeiter-Kontakt angelegt (gleicher Name = gleiche Person wie beim Inhaber).</p>
-
 <?php
 $primaryUser = $wizard['users'][0] ?? ['email' => '', 'display_name' => '', 'role' => 'administrator'];
+$ownerAlreadyActive = is_array($ownerMarker ?? null) && !empty($ownerMarker['email']);
 ?>
+<?php if ($ownerAlreadyActive): ?>
+<h2>Hauptbenutzer</h2>
+<p class="hint">Ihr Administrator-Zugang ist bereits eingerichtet (Einladung / Passwort). Beim Abschluss wird dieser Benutzer übernommen — keine zweite Einladung.</p>
+<div style="margin-bottom:1.5rem">
+    <label>E-Mail des Hauptbenutzers *</label>
+    <input type="email" name="user_email[]" value="<?= htmlspecialchars((string) ($primaryUser['email'] ?: ($ownerMarker['email'] ?? ''))) ?>" required readonly>
+    <label>Name *</label>
+    <input type="text" name="user_display_name[]" value="<?= htmlspecialchars((string) ($primaryUser['display_name'] ?: ($ownerMarker['display_name'] ?? ''))) ?>" placeholder="Vor- und Nachname" required>
+    <input type="hidden" name="user_role[]" value="administrator">
+</div>
+<?php else: ?>
+<h2>Hauptbenutzer anlegen (Pflicht)</h2>
+<p class="hint">Dieser Benutzer erhält vollen Administratorzugang. Eine Einladungs-E-Mail mit Bestätigungslink wird gesendet. Gleichzeitig wird ein Mitarbeiter-Kontakt angelegt (gleicher Name = gleiche Person wie beim Inhaber).</p>
 <div style="margin-bottom:1.5rem">
     <label>E-Mail des Hauptbenutzers *</label>
     <input type="email" name="user_email[]" value="<?= htmlspecialchars($primaryUser['email']) ?>" required>
@@ -1797,6 +1925,7 @@ $primaryUser = $wizard['users'][0] ?? ['email' => '', 'display_name' => '', 'rol
     <input type="text" name="user_display_name[]" value="<?= htmlspecialchars($primaryUser['display_name']) ?>" placeholder="Vor- und Nachname" required>
     <input type="hidden" name="user_role[]" value="administrator">
 </div>
+<?php endif; ?>
 
 <h2>Weitere Benutzer (optional)</h2>
 <p class="hint">Weitere Mitarbeiter können hier eingeladen oder später im CRM angelegt werden.</p>

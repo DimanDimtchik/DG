@@ -33,10 +33,11 @@ Stand: **2026-12-18** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZN
 | **KDV Betreiber + Install** | [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) · Legacy [`KDV-TODO.md`](KDV-TODO.md) | **SI0–SI5 ✅** · **KB0–KB14 ✅** · Betreiber **`dg.ganz-om.de`** · Sofort-Apply = **NP*** |
 | **C2 Backup / Retention** | [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) · Parent [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) C2 | **CB0–CB8 ✅** · Off-site-Ist All-Inkl · Box später (CB3 Spec behalten) |
 | **Install-Migration** | [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) · Formate [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md) | **IM0–IM12 ✅** Interview/Staging bei `/install.php` · GEX-DB/SMTP · Sage/Buhl · OPOS+Website-Import · Freigabe nach Login |
+| **Install-Auth / Einladung** | [`INSTALL-AUTH-REST-PLAN.md`](INSTALL-AUTH-REST-PLAN.md) | **IA0–IA6 ✅** — Einladung → Passwort → geschützter `/install.php` · Fortsetzen nach Abbruch · Ops-CLI |
 | **C3 IQ-Cutover** | [`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) · Parent [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) C3 | **IC0–IC5 ✅** · **IC7 via NP10 ✅** · **IC6 [~]** · **IC8–IC11** offen |
 | **Anlagenbuch / AfA (D1)** | [`ANLAGENBUCH-REST-PLAN.md`](ANLAGENBUCH-REST-PLAN.md) · Parent [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) D1 | **AF0–AF10 ✅** 2026-12-18 (Closeout; Welle 1) |
 
-**Nächster Block:** **C3 / IC8–IC11** (Fritz-DNS/Install wartet) · LDAP LT9b–d · ERiC/C1 · **L10** · **AF0–AF10 ✅** · **SP0–SP6 ✅** · **NP0–NP11 ✅** · **IM/C2/KDV/DS ✅**.
+**Nächster Block:** **C3 / IC8–IC11** (Fritz-DNS/Install wartet) · LDAP LT9b–d · ERiC/C1 · **L10** · **IA0–IA6 ✅** · **AF0–AF10 ✅** · **SP0–SP6 ✅** · **NP0–NP11 ✅** · **IM/C2/KDV/DS ✅**.
 
 **Ops 2026-12-04:** Lizenzserver `license-server.ganz-soft.de` All-Inkl → **GEX45 ✅** (DB `license_ganz_soft`, LE, Smoke `/check`+Admin) — [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md). All-Inkl-Quelle noch Rollback-fähig (L10 offen).  
 **Ops 2026-12-04 (neben CRM):** `shop.ganz-soft.de` → GEX45 Basis-Cutover ✅ — [`SHOP-GEX-CUTOVER.md`](SHOP-GEX-CUTOVER.md) · `kasse.ganz-soft.de` → GEX45 Basis-Cutover ✅ (DB+LE+503; WP-Plugin/Theme-Restore offen) — [`KASSE-GEX-CUTOVER.md`](KASSE-GEX-CUTOVER.md).

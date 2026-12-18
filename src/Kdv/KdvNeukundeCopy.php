@@ -34,6 +34,11 @@ final class KdvNeukundeCopy
         return 'Zur Installation';
     }
 
+    public static function labelActivateCta(): string
+    {
+        return 'Passwort festlegen';
+    }
+
     public static function labelInstallPage(): string
     {
         return 'Installationsseite';
@@ -140,6 +145,7 @@ final class KdvNeukundeCopy
      *   name?: string,
      *   domain?: string,
      *   install_url: string,
+     *   activate_url?: string,
      *   login_url?: string,
      *   install_ready?: bool,
      *   dns_instructions?: array<string, mixed>|null,
@@ -157,6 +163,7 @@ final class KdvNeukundeCopy
         $name = trim((string) ($ctx['name'] ?? ''));
         $domain = trim((string) ($ctx['domain'] ?? ''));
         $installUrl = trim((string) ($ctx['install_url'] ?? ''));
+        $activateUrl = trim((string) ($ctx['activate_url'] ?? ''));
         $loginUrl = trim((string) ($ctx['login_url'] ?? ''));
         $installReady = array_key_exists('install_ready', $ctx) ? !empty($ctx['install_ready']) : true;
         $instructions = isset($ctx['dns_instructions']) && is_array($ctx['dns_instructions'])
@@ -171,7 +178,8 @@ final class KdvNeukundeCopy
 
         $hello = $name !== '' ? $name : 'Kunde';
         $companyHtml = $company !== '' ? htmlspecialchars($company, ENT_QUOTES, 'UTF-8') : 'Ihr Unternehmen';
-        $cta = self::labelInstallCta();
+        $primaryUrl = $activateUrl !== '' ? $activateUrl : $installUrl;
+        $cta = $activateUrl !== '' ? self::labelActivateCta() : self::labelInstallCta();
 
         $html = '<div style="font-family:system-ui,sans-serif;max-width:560px;margin:0 auto;padding:2rem">'
             . '<h2 style="color:#1e293b;margin-top:0">Vielen Dank für Ihre Bestellung</h2>'
@@ -183,12 +191,17 @@ final class KdvNeukundeCopy
         }
 
         if ($installReady) {
-            $html .= '<p>Öffnen Sie die Installationsseite und folgen Sie dem Assistenten:</p>';
-            if ($installUrl !== '') {
-                $html .= self::mailCtaButton($installUrl, $cta)
+            if ($activateUrl !== '') {
+                $html .= '<p>Legen Sie zuerst Ihr Passwort fest. Danach führen wir Sie durch die Einrichtung '
+                    . '(Sie können jederzeit abbrechen und später weitermachen):</p>';
+            } else {
+                $html .= '<p>Öffnen Sie die Installationsseite und folgen Sie dem Assistenten:</p>';
+            }
+            if ($primaryUrl !== '') {
+                $html .= self::mailCtaButton($primaryUrl, $cta)
                     . '<p style="font-size:13px;color:#64748b">Direktlink: '
-                    . '<a href="' . htmlspecialchars($installUrl, ENT_QUOTES, 'UTF-8') . '">'
-                    . htmlspecialchars($installUrl, ENT_QUOTES, 'UTF-8') . '</a></p>';
+                    . '<a href="' . htmlspecialchars($primaryUrl, ENT_QUOTES, 'UTF-8') . '">'
+                    . htmlspecialchars($primaryUrl, ENT_QUOTES, 'UTF-8') . '</a></p>';
             }
         } else {
             $html .= '<p><strong>' . htmlspecialchars(self::labelDnsPendingTitle(), ENT_QUOTES, 'UTF-8') . '</strong></p>';
@@ -217,17 +230,25 @@ final class KdvNeukundeCopy
                     $html .= '</p>';
                 }
             }
-            if ($installUrl !== '') {
-                $html .= '<p>Sobald der DNS-Eintrag wirkt, öffnen Sie diese Installationsseite:</p>'
-                    . self::mailCtaButton($installUrl, $cta)
+            if ($primaryUrl !== '') {
+                $afterDns = $activateUrl !== ''
+                    ? 'Sobald der DNS-Eintrag wirkt, legen Sie Ihr Passwort fest und setzen die Einrichtung fort:'
+                    : 'Sobald der DNS-Eintrag wirkt, öffnen Sie diese Installationsseite:';
+                $html .= '<p>' . $afterDns . '</p>'
+                    . self::mailCtaButton($primaryUrl, $cta)
                     . '<p style="font-size:13px;color:#64748b">Direktlink: '
-                    . '<a href="' . htmlspecialchars($installUrl, ENT_QUOTES, 'UTF-8') . '">'
-                    . htmlspecialchars($installUrl, ENT_QUOTES, 'UTF-8') . '</a></p>';
+                    . '<a href="' . htmlspecialchars($primaryUrl, ENT_QUOTES, 'UTF-8') . '">'
+                    . htmlspecialchars($primaryUrl, ENT_QUOTES, 'UTF-8') . '</a></p>';
             }
         }
 
-        $html .= '<p style="font-size:13px;color:#64748b">Im Assistenten richten Sie Firma und Zugang ein. '
-            . 'Ein Passwort für Ihr Benutzerkonto wählen Sie dort selbst.</p>';
+        if ($activateUrl !== '') {
+            $html .= '<p style="font-size:13px;color:#64748b">Nach dem Passwort gelangen Sie zur Einrichtung. '
+                . 'Die Installationsseite ist ohne Anmeldung gesperrt.</p>';
+        } else {
+            $html .= '<p style="font-size:13px;color:#64748b">Im Assistenten richten Sie Firma und Zugang ein. '
+                . 'Ein Passwort für Ihr Benutzerkonto wählen Sie dort selbst.</p>';
+        }
 
         $html .= '<p style="font-size:13px;color:#64748b;margin-top:16px"><strong>Öffentliche Website:</strong> '
             . 'Nach der Installation gibt es Impressum, Datenschutz, Startseite und Kontaktformular. '
@@ -235,9 +256,11 @@ final class KdvNeukundeCopy
             . 'Freischalten später im CRM unter <em>Website → Seiten</em>.</p>';
 
         if ($loginUrl !== '') {
-            $html .= '<p style="font-size:13px;color:#64748b">Anmeldung (nach Installation): '
+            $html .= '<p style="font-size:13px;color:#64748b">Anmeldung: '
                 . '<a href="' . htmlspecialchars($loginUrl, ENT_QUOTES, 'UTF-8') . '">'
-                . htmlspecialchars($loginUrl, ENT_QUOTES, 'UTF-8') . '</a></p>';
+                . htmlspecialchars($loginUrl, ENT_QUOTES, 'UTF-8') . '</a>'
+                . ($activateUrl !== '' ? ' — unfertige Einrichtung wird fortgesetzt.' : ' (nach Installation).')
+                . '</p>';
         }
 
         if ($mailboxEmail !== '' && $mailboxPassword !== '') {

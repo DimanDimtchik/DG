@@ -33,7 +33,18 @@ $pageTitle = 'Anmelden &ndash; ' . App::config('crm_name');
         <div class="<?= View::escape($flashClass) ?>" role="<?= View::escape($flashRole) ?>"><?= View::escape($flash['message']) ?></div>
       <?php endif; ?>
 
+      <?php
+        $loginContinue = '';
+        if (class_exists('InstallAuthGate')) {
+            $loginContinue = (string) (InstallAuthGate::sanitizeContinue(
+                (string) ($_GET['continue'] ?? $_POST['continue'] ?? '')
+            ) ?? '');
+        }
+      ?>
       <form method="post" action="/login" class="dg-login__form">
+        <?php if ($loginContinue !== ''): ?>
+          <input type="hidden" name="continue" value="<?= View::escape($loginContinue) ?>">
+        <?php endif; ?>
         <label>
           <span class="dg-login__label">Benutzername oder E-Mail</span>
           <input type="text" name="username" autocomplete="username email" required autofocus>
