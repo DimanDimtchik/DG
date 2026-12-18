@@ -441,10 +441,71 @@ $pageLead = $isEdit
       </form>
     <?php endif; ?>
 
+    <?php
+      $dnsDomain = FirmSwitcherService::normalizeHost((string) ($c['domain'] ?? ''));
+      $dnsIsManaged = $dnsDomain !== '' && KdvKundeSubdomain::isManagedAutoHost($dnsDomain, (int) $c['id']);
+      $dnsShowWait = !$dnsIsManaged
+          && $dnsDomain !== ''
+          && !KdvKundeSubdomain::isPendingPlaceholder($dnsDomain)
+          && in_array((string) ($c['status'] ?? ''), ['neu', 'dns_pending'], true);
+      $dnsInstallReady = $provLast !== null && array_key_exists('install_ready', $provLast)
+          ? !empty($provLast['install_ready'])
+          : $dnsIsManaged;
+      $dnsStatusKey = $provLast['dns_status'] ?? ($dnsIsManaged ? 'managed' : 'pending');
+      $dnsInstructions = $dnsShowWait ? KdvWegBDnsService::buildInstructions($dnsDomain) : null;
+    ?>
+    <?php if ($dnsShowWait) : ?>
+      <div class="dg-panel dg-mt-3" id="kdv-dns-warte">
+        <h3 class="dg-subsection-title">
+          DNS
+          <?php if ($dnsInstallReady) : ?>
+            <span class="dg-badge dg-badge--ok">bereit</span>
+          <?php else : ?>
+            <span class="dg-badge dg-badge--pending">ausstehend</span>
+          <?php endif; ?>
+        </h3>
+        <?php if ($dnsInstallReady) : ?>
+          <p>Die Domain zeigt auf unseren Server. Die Installationsseite kann geöffnet werden.</p>
+        <?php else : ?>
+          <p>
+            Solange der A-Record noch nicht auf unseren Server zeigt, bleibt die Installation in einem
+            Wartezustand — das ist kein Fehler.
+          </p>
+          <?php if (is_array($dnsInstructions)) : ?>
+            <p class="dg-field-hint"><?= View::escape((string) ($dnsInstructions['summary'] ?? '')) ?></p>
+            <ul class="dg-list">
+              <?php foreach (($dnsInstructions['steps'] ?? []) as $dnsStep) : ?>
+                <li><?= View::escape((string) $dnsStep) ?></li>
+              <?php endforeach; ?>
+            </ul>
+            <p>
+              Ziel-IPv4: <code><?= View::escape((string) ($dnsInstructions['ipv4'] ?? '')) ?></code>
+              <?php if (!empty($dnsInstructions['ipv6'])) : ?>
+                · IPv6: <code><?= View::escape((string) $dnsInstructions['ipv6']) ?></code>
+              <?php endif; ?>
+            </p>
+          <?php endif; ?>
+        <?php endif; ?>
+        <form method="post" action="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $c['id'] ?>" class="dg-form dg-mt-2">
+          <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+          <input type="hidden" name="kdv_provision_action" value="dns_check">
+          <div class="dg-form-actions">
+            <button class="dg-button dg-button--primary" type="submit">DNS prüfen</button>
+          </div>
+        </form>
+      </div>
+    <?php endif; ?>
+
     <?php if ($provInstall !== null && in_array((string) ($c['status'] ?? ''), ['neu', 'dns_pending', 'installiert'], true)) : ?>
       <p>
         Install-URL:
-        <a href="<?= View::escape($provInstall) ?>" target="_blank" rel="noopener"><?= View::escape($provInstall) ?></a>
+        <?php if ($dnsShowWait && !$dnsInstallReady) : ?>
+          <span class="dg-badge dg-badge--pending">warten auf DNS</span>
+          <code><?= View::escape($provInstall) ?></code>
+        <?php else : ?>
+          <a class="dg-button dg-button--small" href="<?= View::escape($provInstall) ?>" target="_blank" rel="noopener">Zur Installation</a>
+          <span class="dg-muted"><?= View::escape($provInstall) ?></span>
+        <?php endif; ?>
       </p>
     <?php endif; ?>
     <?php if ($provLast !== null) : ?>
@@ -452,6 +513,9 @@ $pageLead = $isEdit
         Letzter Lauf<?= $provLast['at'] !== '' ? ' (' . View::escape($provLast['at']) . ')' : '' ?>:
         <?= !empty($provLast['ok']) ? 'erfolgreich' : 'mit Fehlern / abgelehnt' ?>
         — <?= View::escape($provLast['message']) ?>
+        <?php if (!empty($dnsStatusKey) && $dnsStatusKey !== 'managed') : ?>
+          · DNS: <?= View::escape($dnsStatusKey === 'ready' ? 'bereit' : 'ausstehend') ?>
+        <?php endif; ?>
       </p>
       <?php if ($provLast['gate_failures'] !== []) : ?>
         <ul class="dg-list dg-muted">

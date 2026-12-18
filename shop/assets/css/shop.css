@@ -272,6 +272,18 @@ a:hover {
   color: var(--shop-fg);
 }
 
+.shop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.shop-inline-form {
+  display: inline;
+  margin: 0;
+}
+
 .shop-billing-toggle {
   display: inline-flex;
   gap: 0.35rem;

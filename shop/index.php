@@ -263,6 +263,17 @@ switch ($path) {
         $sessionId = trim((string) ($_GET['session_id'] ?? ''));
         $ok = false;
         $message = 'Wir prüfen Ihre Zahlung …';
+        $installUrl = null;
+        $loginUrl = null;
+        $crmDomain = null;
+        $installReady = false;
+        $dnsStatus = null;
+        $dnsWaitMessage = null;
+        $dnsInstructions = null;
+        $dnsCheckError = isset($_SESSION['shop_dns_check_error'])
+            ? (string) $_SESSION['shop_dns_check_error']
+            : null;
+        unset($_SESSION['shop_dns_check_error']);
         if ($sessionId !== '') {
             $sess = ShopStripe::retrieveSession($sessionId);
             if ($sess['ok'] && (($sess['data']['payment_status'] ?? '') === 'paid' || ($sess['data']['status'] ?? '') === 'complete')) {
@@ -270,9 +281,6 @@ switch ($path) {
                 $message = 'Zahlung bestätigt. Die Einrichtung Ihres CRM startet automatisch.';
                 // Best-effort provision if webhook delayed (idempotent)
                 $prov = ShopStripe::provisionFromSession($sess['data'] ?? []);
-                $installUrl = null;
-                $loginUrl = null;
-                $crmDomain = null;
                 if (!$prov['ok']) {
                     $message .= ' Die Installationsseite folgt in Kürze – Support: ' . $contactEmail . '.';
                 } else {
@@ -282,6 +290,14 @@ switch ($path) {
                     $installUrl = ShopStripe::extractInstallUrl($provResp);
                     $loginUrl = trim((string) ($provResp['login_url'] ?? ''));
                     $crmDomain = trim((string) ($provResp['domain'] ?? ''));
+                    $installReady = !empty($provResp['install_ready']);
+                    $dnsStatus = trim((string) ($provResp['dns_status'] ?? ''));
+                    $dnsWaitMessage = isset($provResp['dns_wait_message'])
+                        ? trim((string) $provResp['dns_wait_message'])
+                        : '';
+                    $dnsInstructions = is_array($provResp['dns_instructions'] ?? null)
+                        ? $provResp['dns_instructions']
+                        : null;
                     if ($installUrl === '') {
                         $installUrl = null;
                     }
@@ -291,8 +307,10 @@ switch ($path) {
                     if ($crmDomain === '') {
                         $crmDomain = null;
                     }
-                    if ($installUrl !== null) {
+                    if ($installReady && $installUrl !== null) {
                         $message = 'Zahlung bestätigt. Öffnen Sie die Installationsseite, um Ihr CRM einzurichten.';
+                    } elseif (!$installReady && $dnsStatus !== 'managed') {
+                        $message = 'Zahlung bestätigt. Bitte setzen Sie den DNS-Eintrag — danach die Installation freischalten.';
                     } elseif ($loginUrl !== null) {
                         $message = 'Zahlung bestätigt. Ihr CRM ist unter der zugewiesenen Adresse erreichbar.';
                     }
@@ -300,27 +318,48 @@ switch ($path) {
                 unset($_SESSION['shop_checkout_draft']);
             } else {
                 $message = $sess['error'] ?? 'Zahlung noch nicht bestätigt. Bitte Seite in einer Minute neu laden.';
-                $installUrl = null;
-                $loginUrl = null;
-                $crmDomain = null;
             }
-        } else {
-            $installUrl = null;
-            $loginUrl = null;
-            $crmDomain = null;
         }
         ShopView::render('checkout-success', [
             'title' => ($ok ? 'Erfolg' : 'Zahlung') . ' – ' . $appName,
             'ok' => $ok,
             'message' => $message,
             'sessionId' => $sessionId,
-            'installUrl' => $installUrl ?? null,
-            'loginUrl' => $loginUrl ?? null,
-            'crmDomain' => $crmDomain ?? null,
+            'installUrl' => $installUrl,
+            'loginUrl' => $loginUrl,
+            'crmDomain' => $crmDomain,
+            'installReady' => $installReady,
+            'dnsStatus' => $dnsStatus,
+            'dnsWaitMessage' => $dnsWaitMessage !== '' ? $dnsWaitMessage : null,
+            'dnsInstructions' => $dnsInstructions,
+            'dnsCheckError' => $dnsCheckError,
             'marketingUrl' => $marketingUrl,
             'contactEmail' => $contactEmail,
         ]);
         break;
+
+    case '/checkout/dns-check':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header('Location: /checkout/success', true, 302);
+            exit;
+        }
+        $sessionId = trim((string) ($_POST['session_id'] ?? ''));
+        if ($sessionId === '') {
+            header('Location: /checkout/success', true, 302);
+            exit;
+        }
+        $sess = ShopStripe::retrieveSession($sessionId);
+        if (!$sess['ok'] || !(($sess['data']['payment_status'] ?? '') === 'paid' || ($sess['data']['status'] ?? '') === 'complete')) {
+            $_SESSION['shop_dns_check_error'] = 'Zahlung noch nicht bestätigt.';
+            header('Location: /checkout/success?session_id=' . rawurlencode($sessionId), true, 302);
+            exit;
+        }
+        $dns = ShopStripe::refreshDnsFromSession($sess['data'] ?? []);
+        if (!$dns['ok']) {
+            $_SESSION['shop_dns_check_error'] = (string) ($dns['error'] ?? 'DNS-Prüfung fehlgeschlagen.');
+        }
+        header('Location: /checkout/success?session_id=' . rawurlencode($sessionId), true, 302);
+        exit;
 
     case '/checkout/cancel':
         ShopView::render('checkout-cancel', [

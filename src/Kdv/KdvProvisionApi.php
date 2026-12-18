@@ -7,10 +7,11 @@ declare(strict_types=1);
  * Called by shop.ganz-soft.de after a purchase is completed.
  *
  * POST /api/kdv/provision
+ * POST /api/kdv/dns-check   — Weg B: DNS prüfen + LE wenn A→GEX (NP7)
  * Authorization: Bearer <API_KEY>
  * Content-Type: application/json
  *
- * Request body:
+ * Request body (provision):
  * {
  *   "company_name": "Firma GmbH",
  *   "domain": "firma.de",          // optional — leer → Auto-Host {id}.ganz-soft.de (DS3)
@@ -23,7 +24,8 @@ declare(strict_types=1);
  *   "website_intent": false
  * }
  *
- * Response: { "success": true, "customer_id": 1, "domain": "...", "login_url": "...", ... }
+ * Response: { "success": true, "customer_id": 1, "domain": "...", "login_url": "...",
+ *   "install_ready": true|false, "dns_status": "managed|pending|ready", ... }
  */
 final class KdvProvisionApi
 {
@@ -42,17 +44,7 @@ final class KdvProvisionApi
             self::error(405, 'Nur POST erlaubt.');
         }
 
-        // Authenticate
-        $authHeader = $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
-        $token = '';
-        if (preg_match('/^Bearer\s+(.+)$/i', $authHeader, $m)) {
-            $token = trim($m[1]);
-        }
-
-        $apiKey = self::getApiKey();
-        if ($apiKey === '' || !hash_equals($apiKey, $token)) {
-            self::error(401, 'Ungültiger API-Schlüssel.');
-        }
+        self::requireBearer();
 
         // Parse body
         $body = json_decode(file_get_contents('php://input') ?: '{}', true);
@@ -181,6 +173,28 @@ final class KdvProvisionApi
             $loginUrl = (string) $provResult['login_url'];
         }
 
+        $dnsFields = [
+            'dns_status' => (string) ($provResult['dns_status'] ?? (
+                ($autoSubdomain || !empty($provResult['auto_subdomain']))
+                    ? KdvWegBDnsService::STATUS_MANAGED
+                    : KdvWegBDnsService::STATUS_PENDING
+            )),
+            'dns_points_to_gex' => array_key_exists('dns_points_to_gex', $provResult)
+                ? !empty($provResult['dns_points_to_gex'])
+                : ($autoSubdomain || !empty($provResult['auto_subdomain'])),
+            'install_ready' => array_key_exists('install_ready', $provResult)
+                ? !empty($provResult['install_ready'])
+                : ($autoSubdomain || !empty($provResult['auto_subdomain'])),
+            'dns_path' => (string) ($provResult['dns_path'] ?? (
+                ($autoSubdomain || !empty($provResult['auto_subdomain'])) ? 'a' : 'b'
+            )),
+            'dns_instructions' => is_array($provResult['dns_instructions'] ?? null)
+                ? $provResult['dns_instructions']
+                : null,
+            'dns_wait_message' => $provResult['dns_wait_message'] ?? null,
+            'dns_ready_message' => $provResult['dns_ready_message'] ?? null,
+        ];
+
         echo json_encode([
             'success'         => !empty($prov['ok']),
             'customer_id'     => $customerId,
@@ -193,8 +207,82 @@ final class KdvProvisionApi
             'install_url'     => $installUrl,
             'message'         => (string) ($prov['message'] ?? 'GEX-Bereitstellung ausgeführt.'),
             'steps'           => is_array($provResult['steps'] ?? null) ? $provResult['steps'] : [],
+        ] + $dnsFields, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+        exit;
+    }
+
+    /**
+     * HTTP-Handler für POST /api/kdv/dns-check (Weg B Poll/Check + LE).
+     *
+     * Body: { "customer_id": 123 }
+     *
+     * @return never
+     */
+    public static function handleDnsCheck(): void
+    {
+        header('Content-Type: application/json; charset=utf-8');
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            self::error(405, 'Nur POST erlaubt.');
+        }
+
+        self::requireBearer();
+
+        $body = json_decode(file_get_contents('php://input') ?: '{}', true);
+        if (!is_array($body)) {
+            self::error(400, 'Ungültiger JSON-Body.');
+        }
+
+        $customerId = (int) ($body['customer_id'] ?? 0);
+        if ($customerId < 1) {
+            self::error(422, 'customer_id fehlt oder ungültig.');
+        }
+
+        $opts = [];
+        if (isset($body['gex_resolved_ips']) && is_array($body['gex_resolved_ips'])) {
+            $opts['gex_resolved_ips'] = array_values(array_map('strval', $body['gex_resolved_ips']));
+        }
+        if (array_key_exists('apply_tls', $body)) {
+            $opts['apply_tls'] = !empty($body['apply_tls']);
+        }
+
+        $check = KdvWegBDnsService::checkAndAdvance($customerId, $opts);
+        $code = !empty($check['ok']) ? 200 : 422;
+        http_response_code($code);
+        echo json_encode([
+            'success' => !empty($check['ok']),
+            'customer_id' => $customerId,
+            'domain' => (string) ($check['domain'] ?? ''),
+            'login_url' => (string) ($check['login_url'] ?? ''),
+            'install_url' => (string) ($check['install_url'] ?? ''),
+            'dns_status' => (string) ($check['dns_status'] ?? KdvWegBDnsService::STATUS_PENDING),
+            'dns_points_to_gex' => !empty($check['dns_points_to_gex']),
+            'install_ready' => !empty($check['install_ready']),
+            'dns_path' => (string) ($check['path'] ?? 'b'),
+            'dns_instructions' => is_array($check['instructions'] ?? null) ? $check['instructions'] : null,
+            'dns_wait_message' => $check['wait_message'] ?? null,
+            'dns_ready_message' => $check['ready_message'] ?? null,
+            'tls_attempted' => !empty($check['tls_attempted']),
+            'tls_ok' => $check['tls_ok'],
+            'message' => (string) ($check['message'] ?? ''),
+            'steps' => is_array($check['steps'] ?? null) ? $check['steps'] : [],
         ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
         exit;
+    }
+
+    /** @return never */
+    private static function requireBearer(): void
+    {
+        $authHeader = $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
+        $token = '';
+        if (preg_match('/^Bearer\s+(.+)$/i', $authHeader, $m)) {
+            $token = trim($m[1]);
+        }
+
+        $apiKey = self::getApiKey();
+        if ($apiKey === '' || !hash_equals($apiKey, $token)) {
+            self::error(401, 'Ungültiger API-Schlüssel.');
+        }
     }
 
     /**

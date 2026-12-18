@@ -985,6 +985,10 @@ switch ($path) {
         KdvProvisionApi::handle();
         exit;
 
+    case '/api/kdv/dns-check':
+        KdvProvisionApi::handleDnsCheck();
+        exit;
+
     case '/api/kdv/support-grant':
         SupportAccessApi::handleHubGrant();
         exit;
@@ -12093,6 +12097,24 @@ switch ($path) {
                         Flash::set('error', $e->getMessage());
                     }
                     header('Location: /app?page=kdv-kunden&action=edit&id=' . $editId, true, 302);
+                    exit;
+                }
+
+                if ($editId && $provisionAction === 'dns_check') {
+                    try {
+                        if (!RoleResolver::canEdit($user)) {
+                            throw new RuntimeException('Keine Berechtigung.');
+                        }
+                        $dnsCheck = KdvWegBDnsService::checkAndAdvance($editId);
+                        if (!empty($dnsCheck['install_ready'])) {
+                            Flash::set('success', (string) ($dnsCheck['message'] ?? 'DNS OK — Installation freigegeben.'));
+                        } else {
+                            Flash::set('info', (string) ($dnsCheck['message'] ?? 'DNS noch ausstehend.'));
+                        }
+                    } catch (Throwable $e) {
+                        Flash::set('error', $e->getMessage());
+                    }
+                    header('Location: /app?page=kdv-kunden&action=edit&id=' . $editId . '#kdv-dns-warte', true, 302);
                     exit;
                 }
 

@@ -464,13 +464,25 @@ final class KdvProvisionGateService
                 'detail' => 'Status → DNS ausstehend (nächster Schritt: Wizard → CRM installiert)',
             ];
 
-            $message = !empty($gexPlan['applied'])
-                ? (
-                    $gexTls
-                        ? 'GEX-Hülle angelegt (TLS versucht). Install-URL bereit — nach Wizard Status „CRM installiert“ setzen.'
-                        : 'GEX-Hülle angelegt. Install-URL bereit — TLS sobald DNS auf den Server zeigt; nach Wizard Status „CRM installiert“ setzen.'
-                )
-                : 'GEX-Hülle/vHost geplant (Dry-Run). Für Live-Bereitstellung ohne „Nur planen“ erneut ausführen.';
+            $dnsEval = KdvWegBDnsService::evaluate($domain, $autoSubdomain, $resolvedIps);
+            $dnsFields = KdvWegBDnsService::responseFields($dnsEval);
+            if ($autoSubdomain) {
+                $message = !empty($gexPlan['applied'])
+                    ? (
+                        $gexTls
+                            ? 'GEX-Hülle angelegt (TLS versucht). Install-URL bereit — nach Wizard Status „CRM installiert“ setzen.'
+                            : 'GEX-Hülle angelegt. Install-URL bereit — TLS sobald DNS auf den Server zeigt; nach Wizard Status „CRM installiert“ setzen.'
+                    )
+                    : 'GEX-Hülle/vHost geplant (Dry-Run). Für Live-Bereitstellung ohne „Nur planen“ erneut ausführen.';
+            } elseif (!empty($dnsEval['install_ready'])) {
+                $message = !empty($gexPlan['applied'])
+                    ? 'Domain zeigt auf den Server. Installationsseite freigegeben — nach Wizard Status „CRM installiert“ setzen.'
+                    : 'Domain zeigt auf den Server (Plan/Dry-Run). Für Live-Bereitstellung ohne „Nur planen“ erneut ausführen.';
+            } else {
+                $message = !empty($gexPlan['applied'])
+                    ? 'Hülle angelegt. DNS noch ausstehend — bitte A-Record setzen und prüfen (kein Installationsfehler).'
+                    : 'Hülle geplant (Dry-Run). DNS-Anleitung bereithalten; Live-Apply ohne „Nur planen“.';
+            }
             $result = [
                 'success' => true,
                 'auto_subdomain' => $autoSubdomain,
@@ -483,13 +495,16 @@ final class KdvProvisionGateService
                 'install_url' => $installUrl,
                 'steps' => $steps,
                 'message' => $message,
-            ];
+            ] + $dnsFields;
             self::remember($customerId, [
                 'ok' => true,
                 'message' => $message,
                 'install_url' => $installUrl,
                 'steps' => $result['steps'],
                 'gate_failures' => [],
+                'dns_status' => (string) ($dnsFields['dns_status'] ?? ''),
+                'install_ready' => !empty($dnsFields['install_ready']),
+                'dns_points_to_gex' => !empty($dnsFields['dns_points_to_gex']),
             ]);
 
             return [
@@ -689,7 +704,10 @@ final class KdvProvisionGateService
      *   message: string,
      *   install_url: string|null,
      *   steps: list<array{step: string, ok: bool, detail: string}>,
-     *   gate_failures: list<array{code: string, message: string}>
+     *   gate_failures: list<array{code: string, message: string}>,
+     *   dns_status: string|null,
+     *   install_ready: bool|null,
+     *   dns_points_to_gex: bool|null
      * }|null
      */
     public static function lastResult(int $customerId): ?array
@@ -712,6 +730,13 @@ final class KdvProvisionGateService
                 : null,
             'steps' => is_array($row['steps'] ?? null) ? $row['steps'] : [],
             'gate_failures' => is_array($row['gate_failures'] ?? null) ? $row['gate_failures'] : [],
+            'dns_status' => isset($row['dns_status']) && $row['dns_status'] !== ''
+                ? (string) $row['dns_status']
+                : null,
+            'install_ready' => array_key_exists('install_ready', $row) ? !empty($row['install_ready']) : null,
+            'dns_points_to_gex' => array_key_exists('dns_points_to_gex', $row)
+                ? !empty($row['dns_points_to_gex'])
+                : null,
         ];
     }
 
@@ -721,7 +746,10 @@ final class KdvProvisionGateService
      *   message: string,
      *   install_url?: string|null,
      *   steps?: list<array{step: string, ok: bool, detail: string}>,
-     *   gate_failures?: list<array{code: string, message: string}>
+     *   gate_failures?: list<array{code: string, message: string}>,
+     *   dns_status?: string|null,
+     *   install_ready?: bool|null,
+     *   dns_points_to_gex?: bool|null
      * } $payload
      */
     public static function remember(int $customerId, array $payload): void
@@ -731,7 +759,7 @@ final class KdvProvisionGateService
         }
         $store = SettingsStore::get(self::RESULT_KEY, ['by_id' => []]);
         $byId = is_array($store['by_id'] ?? null) ? $store['by_id'] : [];
-        $byId[(string) $customerId] = [
+        $row = [
             'at' => date('c'),
             'ok' => !empty($payload['ok']),
             'message' => (string) ($payload['message'] ?? ''),
@@ -741,6 +769,18 @@ final class KdvProvisionGateService
             'steps' => is_array($payload['steps'] ?? null) ? array_values($payload['steps']) : [],
             'gate_failures' => is_array($payload['gate_failures'] ?? null) ? array_values($payload['gate_failures']) : [],
         ];
+        if (array_key_exists('dns_status', $payload)) {
+            $row['dns_status'] = $payload['dns_status'] !== null && $payload['dns_status'] !== ''
+                ? (string) $payload['dns_status']
+                : null;
+        }
+        if (array_key_exists('install_ready', $payload)) {
+            $row['install_ready'] = !empty($payload['install_ready']);
+        }
+        if (array_key_exists('dns_points_to_gex', $payload)) {
+            $row['dns_points_to_gex'] = !empty($payload['dns_points_to_gex']);
+        }
+        $byId[(string) $customerId] = $row;
         if (count($byId) > self::RESULT_MAX) {
             $byId = array_slice($byId, -self::RESULT_MAX, null, true);
         }
