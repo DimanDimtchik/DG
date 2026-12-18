@@ -86,10 +86,13 @@ UUID=…  /mnt/data      ext4  noatime                     0  2
 │   ├── dg.ganz-soft.de/  # Master: nur storage falls nötig
 │   ├── kontur-cosmetics.de/
 │   └── …
-├── mailcow/              # Mail-Stack Volumes (MG3 Spec) — getrennt von CRM
+├── mailcow/              # Mail-Stack Volumes (MG3 / P5 bind) — getrennt von CRM
 │   ├── vmail/
+│   ├── vmail-index/
 │   ├── mysql/
 │   ├── redis/
+│   ├── rspamd/
+│   ├── crypt/
 │   └── backup/           # kurzlebige Mailcow-Exporte
 ├── ollama/               # OLLAMA_MODELS
 ├── comfy/                # ComfyUI repo + models/checkpoints (schlank halten)
@@ -229,6 +232,7 @@ Inventar: **SKA0-3** in [`SUPERKICHEL-GEX-PLAN.md`](SUPERKICHEL-GEX-PLAN.md) —
 | 2026-12-18 | Baum: `/mnt/data/mailcow/` (MG3 Spec) · Compose unter `/opt/mailcow-dockerized/` — Live-Install erst nach Freigabe |
 | 2026-12-18 | **P3 ✅** Unterordner `vmail`/`mysql`/`redis`/`backup` auf GEX angelegt (Freigabe); Compose weiter P4 |
 | 2026-12-18 | **P4 ✅** `/opt/mailcow-dockerized/` geklont · `MAILCOW_HOSTNAME=mail.ganz-soft.de` · HTTP 8082 localhost; Compose-up = P5 |
+| 2026-12-18 | **P5 ✅** Override-Binds → `/mnt/data/mailcow/…` · Compose up · Ports nur `127.0.0.1` bis P7 |
 | 2026-12-17 | RAID-Nebenfund bestätigt: `md0`/`md1`/`md2` degraded `[2/1]` = **erwarteter** Zustand (Layout getrennt); SMART PASS; **kein** Heal/`--add` |
 | 2026-12-04 ~13:07 | Interim-Backups `/root/mnt-data-interim-backup` + `/mnt/data.root-interim` gelöscht |
 | 2026-12-04 ~13:05 | Ollama `OLLAMA_MODELS=/mnt/data/ollama` · ~72G · Root ~27G |
