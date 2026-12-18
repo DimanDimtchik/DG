@@ -29,7 +29,9 @@ $legal = is_array($cfg['legal_overrides'] ?? null) ? $cfg['legal_overrides'] : [
 $infoFields = LetterheadSettings::infoFieldsSorted($cfg, false);
 $logoUrl = LetterheadSettings::logoUrl($cfg);
 $logoMediaId = trim((string) ($header['logo_media_id'] ?? ''));
-$crmLogoUrl = class_exists('AppearanceSettings') ? AppearanceSettings::logoUrl() : Asset::url('/assets/img/logo.svg');
+$crmLogoUrl = class_exists('AppearanceSettings')
+    ? AppearanceSettings::logoUrl()
+    : Asset::url(is_file(DG_ROOT . '/assets/img/logo.png') ? '/assets/img/logo.png' : '/assets/img/logo.svg');
 $wm = is_array($cfg['watermark'] ?? null) ? $cfg['watermark'] : [];
 $bgMediaId = trim((string) ($bg['media_id'] ?? ''));
 $wmMediaId = trim((string) ($wm['media_id'] ?? ''));
