@@ -5,7 +5,7 @@
 > Vorhanden (nicht neu erfinden): Shop-Provision + Idempotenz **NP6 ✅** · Endnutzer-Texte/Mail **NP8 ✅** · Sofort-Provision [`NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md`](NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md) **NP0–NP11 ✅** · KDV API [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md).  
 > **Nicht** diese Serie: Stripe **live** Keys/Webhook-Ops · Abo-Kundenportal · Willkommenstext · Bestellübersicht UI · ERiC · Baulohn · IQ-Install · Cloud-ESP (Brevo/…).
 
-Stand: **2026-12-18** — **SP0 ✅** · **SP1–SP6** offen.
+Stand: **2026-12-18** — **SP0–SP1 ✅** · **SP2–SP6** offen.
 
 ---
 
@@ -54,7 +54,7 @@ Dann darf das **nicht still** untergehen: Admin wird benachrichtigt, der Fall bl
 | ID | Status |
 |----|--------|
 | SP0 | [x] 2026-12-18 Plan + TODOS/SHOP-TODO-Verweis |
-| SP1 | [ ] Soll Fail-Fall + Abnahme (Docs) |
+| SP1 | [x] 2026-12-18 Soll Fail-Fall + Abnahme (Docs) |
 | SP2 | [ ] Persist Fail + Queue-Schreiben |
 | SP3 | [ ] Admin-Alert |
 | SP4 | [ ] Retry-Worker + Limits |
@@ -62,6 +62,82 @@ Dann darf das **nicht still** untergehen: Admin wird benachrichtigt, der Fall bl
 | SP6 | [ ] Closeout |
 
 Token: 🟢 Docs · 🟡 Code · 🔴 Ops optional
+
+---
+
+## Soll Fail-Fall + Abnahme (SP1)
+
+> Verdichtung **2026-12-18**. Messlatte für SP2–SP5.  
+> **Goldstandard:** Zahlung ist ok, Provision scheitert → Fall ist **sichtbar** (Alert), **persistiert** (Queue) und **wiederholbar** — ohne zweiten KDV-Kunden bei späterem Erfolg (NP6).
+
+### Wann ist Fail
+
+Fail gilt nur, wenn Checkout **bezahlt** ist (`checkout.session.completed` bzw. Success-Seite mit gültiger Session) und `provisionFromSession` **nicht** erfolgreich ist.
+
+| Fall | Fail? | Begründung |
+|------|-------|------------|
+| KDV-API unerreichbar / Timeout / HTTP ≠ 2xx | Ja | Provision fehlt trotz Zahlung |
+| Shop-Config: `kdv_provision_url` oder API-Key fehlt | Ja | System kann nicht provisionieren |
+| Unvollständige Session-Metadaten (Firma/E-Mail) | Ja | Aufruf bricht ab; Fall darf nicht still bleiben |
+| Bereits in `stripe-provisions.json` (Idempotenz-Treffer) | Nein | `ok: true` · kein Queue-Eintrag · kein Alert |
+| Ungültige Webhook-Signatur / kein bezahltes Checkout | Nein | Außerhalb Scope (kein bezahlter Fail-Fall) |
+| Stripe live Keys fehlen / Testmodus | Ops parallel (E7) | Keine SP*-Abnahme |
+
+Webhook darf weiterhin HTTP 500 bei Fail liefern (Stripe-Retry, E5). Das **ersetzt** Queue/Alert nicht.
+
+### Was speichern (Queue, MVP Datei)
+
+Persistenz unter `shop/storage/` (E2), eigene Datei neben `stripe-provisions.json` (Name in SP2 festlegen).  
+Schreiben aus **Webhook** und **Success-Seite** über denselben Weg (SP2).
+
+| Feld (Soll) | Inhalt | Nicht speichern |
+|-------------|--------|-----------------|
+| Keys | Idempotenz-Keys wie NP6 (`cs_…` / `pi_…` / `sub_…`) | Stripe-Secrets, Webhook-Secret, KDV-API-Key |
+| Status | `pending` → später `done` / `failed` | — |
+| attempts | Start `0`; Worker erhöht (SP4) | — |
+| error | Kurzer Fehlertext aus Provision-Ergebnis | Rohe Responses mit Tokens |
+| at / next_attempt | Zeitstempel; optional Backoff-Ziel (SP4) | — |
+| Payload-Meta | Nur was für erneuten `provisionFromSession`/`callKdvProvision` nötig ist (Session-IDs, Tarif-Meta ohne Secrets) | Passwörter, Bearer-Keys, vollständige Stripe-Payloads |
+
+Doppelter Fail derselben Keys: **kein** zweiter offener Queue-Eintrag (upsert / already-pending).  
+Erfolg später: wie NP6 `markProvisioned` + Queue-Eintrag erledigt — Keys bleiben „schon provisioniert“.
+
+### Wann Alert
+
+| Ereignis | Alert? | Hinweis |
+|----------|--------|---------|
+| Neuer Fail (Keys noch nie alertet) | Ja, **einmal** | E-Mail an konfigurierbare Admin-Adresse + Logzeile (E3, SP3) |
+| Erneuter Fail derselben Keys (Webhook-/Success-Retry) | Nein (kein Spam) | Queue-Update reicht; Alert bleibt einmalig |
+| Retry-Worker Erfolg | Nein (Erfolgspfad) | optional Log |
+| Dauerfail nach Max-Versuchen (`failed`) | Optional Zweit-Alert | SP4; Inhalt weiter ohne Secrets |
+
+Alert-Inhalt: Stripe-Session-ID (bzw. Primär-Key), Fehlerkurztext, Hinweis auf Queue — **keine** Secrets, keine Plan-Codes in Endnutzer-Texten (Admin-Mail zählt als Betriebsmail, trotzdem keine Keys).  
+Kanal: bestehendes Hosting-Mail / `mail()` / Shop-SMTP — **kein** Cloud-ESP (E3, Regel 8).
+
+### Retry (Soll für SP4)
+
+1. Worker/CLI/Cron liest `pending`-Einträge.  
+2. Begrenzte Versuche + Backoff.  
+3. Erneut provisionieren; bei Erfolg → `markProvisioned` + Status `done`.  
+4. Bei Exhaustion → Status `failed` (+ optional Zweit-Alert).  
+5. Stripe-Webhook-Retry bleibt parallel (E5); Queue greift auch, wenn Success-Seite scheitert.
+
+### Abnahmekriterien (Checkliste)
+
+| # | Kriterium | Prüfen in |
+|---|-----------|-----------|
+| A1 | Nach bezahltem Checkout und Provision-Fail existiert ein persistenter Queue-Eintrag (Datei). | SP2 · SP5 |
+| A2 | Webhook-Fail und Success-Seiten-Fail schreiben denselben Queue-Weg. | SP2 |
+| A3 | Admin erhält genau **einen** Alert pro neuem Session-Key-Fail (kein Alert-Sturm bei Stripe-Retries). | SP3 · SP5 |
+| A4 | Alert/Log ohne Secrets; mit Session-ID + Fehlerkurztext. | SP3 · SP5 |
+| A5 | Retry bringt offenen Fall zum Erfolg → `markProvisioned`; doppelter Lauf legt keinen zweiten KDV-Kunden an. | SP4 · SP5 |
+| A6 | Nach Max-Versuchen Status `failed`; Fall bleibt nachvollziehbar (nicht still gelöscht). | SP4 · SP5 |
+| A7 | Schon provisionierte Keys: kein Fail-Queue, kein Alert. | SP2 · SP5 |
+| A8 | Kein Stripe-live in SP*; kein Cloud-ESP; kein manueller Re-Provision-Button (Phase 5 / E6). | SP1–SP6 Docs/Code |
+
+### Was SP1 bewusst nicht liefert
+
+Kein PHP, keine Queue-Datei, kein Mail-Versand, kein Cron, kein Live-Stripe. Nur Soll und Messlatte — Umsetzung SP2–SP5, Closeout SP6.
 
 ---
 
@@ -151,5 +227,5 @@ Kein Live-Stripe. Status SP6 [x]. PR ohne Merge.
 
 ## Serie
 
-**Start:** SP0 ✅. Nächster Prompt: **SP1** Soll Fail-Fall.  
+**Start:** SP0–SP1 ✅. Nächster Prompt: **SP2** Persist Fail + Queue.  
 Nach SP6: Phase-3-Checkbox in SHOP-TODO erledigt; Phase 4/5 bleiben eigene Aufträge.
