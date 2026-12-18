@@ -589,7 +589,7 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 
 > Status: **Spec ✅ 2026-12-18** · Live-Cutover **offen**.  
 > **Kein** Live-MX in dieser Spec · **kein** Kunden-Massen-Cutover · **kein** ESP.  
-> Vorbedingung Live: **MG4 grün** (CRM-Probe SMTP/IMAP + Testmail) · danach **eigene Freigabe-Satz**.
+> Vorbedingung Live: **MG4 ✅** (CRM-Probe SMTP/IMAP + Testmail) · danach **eigene Freigabe-Satz**.
 
 ### Entscheidungen (MG5)
 
@@ -695,7 +695,7 @@ Rollback-Notiz: Domain, Uhrzeit Berlin, wer, alter/neuer MX, Symptom, `dig` vor/
 |-------|--------|
 | 2026-11-30 | Erstfassung: ESP-Relay (Brevo Default, Postmark Alt.) als Phase-2-Pfad |
 | **2026-12-06** | **ESP-Pfad entfernt.** Default = Mailcow/self-host. Fremdsoftware-Regel global. Alte Brevo-/Postmark-Runbooks ungültig. |
-| **2026-12-18** | **MG5 Spec ✅** MX-Cutover: X1–X10 · Ist-DNS · Checkliste C0–C10 · Rollback auf `w….kasserver.com` · **kein** Live-MX (Gate = MG4 + Freigabe). |
+| **2026-12-18** | **MG5 Spec ✅** MX-Cutover: X1–X10 · Ist-DNS · Checkliste C0–C10 · Rollback auf `w….kasserver.com` · **kein** Live-MX (MG4 ✅ · Live = Freigabe C3+). |
 | **2026-12-18** | **MG2 ✅** SPF/DKIM/DMARC-Soll + Testcheckliste (kein Live-DNS; `ip4` vor MX-Cutover; DMARC `p=none` + eigenes `rua`). |
 | **2026-12-18** | **MG4 ✅** CRM Dev `ganz-om.de` → `mail.ganz-soft.de` SMTP/IMAP · Testmail lokal · Rollback All-Inkl · LE-Cert in Mailcow · **kein** MX · **kein** Live-SPF/DKIM. |
 | **2026-12-18** | **php-imap GEX** PECL `imap-1.0.3` für PHP 8.5 CLI+FPM (kein Distro-Paket) · CRM-IMAP-Probe MG4 **OK**. |
