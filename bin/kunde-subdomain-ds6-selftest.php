@@ -126,6 +126,8 @@ $applied = KdvGexProvisionService::buildPlan('42.ganz-soft.de', [
     'nginx_enabled' => $nginxE,
     'apply' => true,
     'tls' => false,
+    // Offline: Locals schreiben ohne echten MariaDB-Admin (NP4 Server-Pfad = Live)
+    'mariadb_skip_server' => true,
 ]);
 ds6_ok(!empty($applied['ok']), 'Temp apply ok', $applied['error'] ?? null);
 ds6_ok(!empty($applied['applied']), 'Temp applied flag');

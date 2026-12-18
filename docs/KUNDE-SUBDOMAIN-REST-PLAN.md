@@ -106,7 +106,7 @@ Volltext + Checkliste: [`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DN
 | `KdvProvisionGateService` | Auto-Subdomain: Domain zuweisen + GEX-Plan-Schritte (kein KAS) |
 | Selftest | `php bin/kunde-subdomain-ds6-selftest.php` |
 
-**Live:** Wildcard-DNS (DS5) + `bash bin/gex-provision-kunde-instance.sh --fqdn {id}.ganz-soft.de --apply` · TLS erst mit Freigabe (`--tls`). MariaDB/Locals bleiben Instanz-seitig (SC5a), nicht auto.
+**Live:** Wildcard-DNS (DS5) + `bash bin/gex-provision-kunde-instance.sh --fqdn {id}.ganz-soft.de --apply` · TLS erst mit Freigabe (`--tls`). **NP4:** Apply legt MariaDB-DB/User + Instanz-`database.local.php` (+ Storage-Rechte) automatisch an — Secrets nicht loggen.
 
 ---
 

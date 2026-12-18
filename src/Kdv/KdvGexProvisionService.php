@@ -7,10 +7,13 @@ declare(strict_types=1);
  * Plant Instanz-Hülle + nginx-vHost + Cert-Befehl (kein KAS).
  * Live-Apply nur explizit (CLI-Skript / apply=true auf dem Server) —
  * Standard ist Plan/Dry-Run. DNS/TLS gemäß DS5.
+ * NP4: bei Apply automatisch MariaDB-DB/User + Instanz-`database.local.php`
+ * (+ Storage-Rechte); Secrets nicht loggen.
  *
  * @see docs/KUNDE-SUBDOMAIN-REST-PLAN.md
  * @see docs/KUNDE-SUBDOMAIN-DS5-DNS-TLS.md
  * @see docs/SHARED-CORE-REST-PLAN.md SC5a
+ * @see docs/NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md NP4
  */
 final class KdvGexProvisionService
 {
@@ -32,7 +35,9 @@ final class KdvGexProvisionService
      *   customer_id?: int,
      *   allow_custom_fqdn?: bool,
      *   apply?: bool,
-     *   tls?: bool
+     *   tls?: bool,
+     *   mariadb_skip_server?: bool,
+     *   mariadb_admin_pdo?: PDO
      * } $opts
      * @return array{
      *   ok: bool,
@@ -104,9 +109,9 @@ final class KdvGexProvisionService
                 'detail' => $nginxAvailablePath . ' → sites-enabled · root …/public',
             ],
             [
-                'step' => 'MariaDB (Hinweis)',
+                'step' => 'MariaDB + Locals',
                 'ok' => true,
-                'detail' => 'eine DB/User pro Instanz, Name-Hinweis: ' . $dbNameHint . ' — Locals nur unter Instanz-config/',
+                'detail' => KdvGexMariaDbProvision::planForInstance($fqdn, $instanceRoot)['detail'],
             ],
             [
                 'step' => 'TLS (certbot)',
@@ -138,7 +143,7 @@ final class KdvGexProvisionService
             return $result;
         }
 
-        return self::applyLocally($result, $tls);
+        return self::applyLocally($result, $tls, $opts);
     }
 
     /**
@@ -163,15 +168,7 @@ final class KdvGexProvisionService
 
     public static function databaseNameForFqdn(string $fqdn): string
     {
-        $fqdn = self::normalizeFqdn($fqdn);
-        $slug = strtolower(str_replace(['.', '-'], '_', $fqdn));
-        $slug = preg_replace('/[^a-z0-9_]/', '', $slug) ?? '';
-        $slug = trim($slug, '_');
-        if ($slug === '') {
-            return 'dg_instance';
-        }
-
-        return 'dg_' . $slug;
+        return KdvGexMariaDbProvision::databaseNameForFqdn($fqdn);
     }
 
     public static function nginxTemplatePath(): string
@@ -210,7 +207,10 @@ final class KdvGexProvisionService
      * } $plan
      * @return array<string, mixed>
      */
-    private static function applyLocally(array $plan, bool $tls): array
+    /**
+     * @param array<string, mixed> $opts
+     */
+    private static function applyLocally(array $plan, bool $tls, array $opts = []): array
     {
         $steps = [];
         $instanceRoot = (string) $plan['instance_root'];
@@ -218,6 +218,7 @@ final class KdvGexProvisionService
         $nginxAvailablePath = (string) $plan['nginx_available_path'];
         $nginxEnabledPath = (string) $plan['nginx_enabled_path'];
         $nginxConf = (string) $plan['nginx_conf'];
+        $crmRoot = self::normalizePath((string) ($opts['crm_root'] ?? self::DEFAULT_CRM_ROOT));
 
         try {
             self::ensureDir($instanceRoot . '/public');
@@ -309,9 +310,9 @@ final class KdvGexProvisionService
                 'applied' => false,
                 'steps' => array_merge($steps, [
                     [
-                        'step' => 'MariaDB (Hinweis)',
-                        'ok' => true,
-                        'detail' => 'Name-Hinweis: ' . $plan['db_name_hint'] . ' — manuell',
+                        'step' => 'MariaDB + Locals',
+                        'ok' => false,
+                        'detail' => 'übersprungen (nginx fehlgeschlagen)',
                     ],
                     [
                         'step' => 'TLS (certbot)',
@@ -323,11 +324,44 @@ final class KdvGexProvisionService
             ]);
         }
 
-        $steps[] = [
-            'step' => 'MariaDB (Hinweis)',
-            'ok' => true,
-            'detail' => 'Name-Hinweis: ' . $plan['db_name_hint'] . ' — Locals nur unter Instanz-config/ (nicht auto)',
+        $mariadbOpts = [
+            'crm_root' => $crmRoot,
+            'skip_server' => !empty($opts['mariadb_skip_server']),
         ];
+        if (isset($opts['mariadb_admin_pdo']) && $opts['mariadb_admin_pdo'] instanceof PDO) {
+            $mariadbOpts['admin_pdo'] = $opts['mariadb_admin_pdo'];
+        }
+        foreach (['admin_user', 'admin_password', 'admin_host', 'admin_unix_socket', 'db_host', 'unix_socket'] as $key) {
+            if (array_key_exists($key, $opts)) {
+                $mariadbOpts[$key] = $opts[$key];
+            }
+        }
+        $mariadb = KdvGexMariaDbProvision::ensureForInstance(
+            (string) $plan['fqdn'],
+            $instanceRoot,
+            $storagePath,
+            $mariadbOpts
+        );
+        $steps[] = [
+            'step' => 'MariaDB + Locals',
+            'ok' => !empty($mariadb['ok']),
+            'detail' => (string) ($mariadb['detail'] ?? ($mariadb['error'] ?? 'unbekannt')),
+        ];
+        if (empty($mariadb['ok'])) {
+            return array_merge($plan, [
+                'ok' => false,
+                'applied' => true,
+                'steps' => array_merge($steps, [
+                    [
+                        'step' => 'TLS (certbot)',
+                        'ok' => false,
+                        'detail' => 'übersprungen (MariaDB fehlgeschlagen)',
+                    ],
+                ]),
+                'error' => (string) ($mariadb['error'] ?? 'MariaDB/Locals fehlgeschlagen'),
+                'db_name_hint' => (string) ($mariadb['db_name'] ?? $plan['db_name_hint']),
+            ]);
+        }
 
         if ($tls) {
             $cmd = (string) $plan['certbot_cmd'];
