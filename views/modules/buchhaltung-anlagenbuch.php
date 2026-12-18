@@ -1,0 +1,134 @@
+<?php
+/**
+ * Anlagenbuch — Liste der Anlagenkarten (ohne AfA-Buchung).
+ *
+ * @var list<array<string, mixed>> $fixedAssetList
+ * @var string $fixedAssetStatusFilter
+ * @var int $fixedAssetYearFilter
+ * @var bool $canEdit
+ * @var bool $dbConnected
+ * @var array{type: string, message: string}|null $flash
+ */
+$rows = is_array($fixedAssetList ?? null) ? $fixedAssetList : [];
+$statusFilter = trim((string) ($fixedAssetStatusFilter ?? ''));
+$yearFilter = (int) ($fixedAssetYearFilter ?? 0);
+$statusLabels = FixedAssetRepository::statusOptions();
+$methodLabels = FixedAssetRepository::methodOptions();
+$fmtMoney = static fn (float $v): string => number_format($v, 2, ',', '.') . ' €';
+$fmtDate = static function (string $iso): string {
+    if (preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $iso, $m) !== 1) {
+        return $iso !== '' ? $iso : '—';
+    }
+
+    return $m[3] . '.' . $m[2] . '.' . $m[1];
+};
+$currentYear = (int) date('Y');
+$yearOptions = range($currentYear, $currentYear - 15);
+?>
+<div class="dg-wrap dg-buchhaltung-anlagenbuch">
+  <?php View::render('partials/flash', compact('flash')); ?>
+
+  <header class="dg-page-header dg-page-header--toolbar">
+    <div>
+      <h1 class="dg-page-title">Anlagenbuch</h1>
+      <p class="dg-lead">Anlagenkarten erfassen und pflegen. Abschreibungen und Abgänge folgen in eigenen Schritten — hier nur Stammdaten.</p>
+    </div>
+    <?php if ($canEdit && $dbConnected) : ?>
+      <div class="dg-page-header__actions">
+        <a class="dg-button dg-button--primary" href="/app?page=buchhaltung-anlagenbuch-form&amp;action=new">Anlage anlegen</a>
+      </div>
+    <?php endif; ?>
+  </header>
+
+  <div class="dg-flash dg-flash--info">
+    Orientierung: Nutzungsdauer und AfA-Typen wie im Anschaffungsrechner.
+    Eine Anlagenkarte allein bucht noch nichts — Freigabe der Abschreibung erfolgt später.
+  </div>
+
+  <?php if (!$dbConnected) : ?>
+    <div class="dg-flash dg-flash--warning">
+      Datenbank nicht verbunden.
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a>
+    </div>
+  <?php else : ?>
+    <form class="dg-panel dg-ledger-filters" method="get" action="/app">
+      <input type="hidden" name="page" value="buchhaltung-anlagenbuch">
+      <label class="dg-field">
+        <span>Status</span>
+        <select name="status">
+          <option value="">Alle</option>
+          <?php foreach ($statusLabels as $statusKey => $statusLabel) : ?>
+            <option value="<?= View::escape($statusKey) ?>"<?= $statusFilter === $statusKey ? ' selected' : '' ?>>
+              <?= View::escape($statusLabel) ?>
+            </option>
+          <?php endforeach; ?>
+        </select>
+      </label>
+      <label class="dg-field">
+        <span>Anschaffungsjahr</span>
+        <select name="year">
+          <option value="">Alle</option>
+          <?php foreach ($yearOptions as $y) : ?>
+            <option value="<?= (int) $y ?>"<?= $yearFilter === (int) $y ? ' selected' : '' ?>><?= (int) $y ?></option>
+          <?php endforeach; ?>
+        </select>
+      </label>
+      <button type="submit" class="dg-button">Filtern</button>
+    </form>
+
+    <section class="dg-panel">
+      <h2 class="dg-subsection-title">Anlagen</h2>
+      <div class="dg-table-wrap">
+        <table class="dg-table">
+          <thead>
+            <tr>
+              <th>Nummer</th>
+              <th>Bezeichnung</th>
+              <th>Anschaffung</th>
+              <th class="dg-table__num">AK netto</th>
+              <th class="dg-table__num">Restbuchwert</th>
+              <th>Methode</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php if ($rows === []) : ?>
+              <tr>
+                <td colspan="8" class="dg-table__empty">Noch keine Anlagenkarten.</td>
+              </tr>
+            <?php else : ?>
+              <?php foreach ($rows as $row) : ?>
+                <?php
+                  $aid = (int) ($row['id'] ?? 0);
+                  $status = (string) ($row['status'] ?? '');
+                  $method = (string) ($row['afa_method'] ?? '');
+                ?>
+                <tr>
+                  <td><strong><?= View::escape((string) ($row['asset_number'] ?? '')) ?></strong></td>
+                  <td><?= View::escape((string) ($row['name'] ?? '')) ?></td>
+                  <td><?= View::escape($fmtDate((string) ($row['acquisition_date'] ?? ''))) ?></td>
+                  <td class="dg-table__num"><?= View::escape($fmtMoney((float) ($row['acquisition_cost_net'] ?? 0))) ?></td>
+                  <td class="dg-table__num"><?= View::escape($fmtMoney((float) ($row['book_value_net'] ?? 0))) ?></td>
+                  <td><?= View::escape($methodLabels[$method] ?? $method) ?></td>
+                  <td>
+                    <span class="dg-badge <?= $status === FixedAssetRepository::STATUS_ACTIVE ? 'dg-badge--ok' : 'dg-badge--muted' ?>">
+                      <?= View::escape($statusLabels[$status] ?? $status) ?>
+                    </span>
+                  </td>
+                  <td class="dg-table__actions">
+                    <div class="dg-table__actions-group">
+                      <a class="dg-button dg-button--small" href="/app?page=buchhaltung-anlagenbuch-form&amp;action=edit&amp;id=<?= $aid ?>">
+                        <?= $canEdit ? 'Bearbeiten' : 'Anzeigen' ?>
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              <?php endforeach; ?>
+            <?php endif; ?>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  <?php endif; ?>
+</div>

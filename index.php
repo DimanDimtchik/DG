@@ -7747,6 +7747,57 @@ switch ($path) {
             exit;
         }
 
+        // POST: Anlagenbuch (Anlagenkarte anlegen / speichern — ohne Ledger)
+        if (
+            $page === 'buchhaltung-anlagenbuch-form'
+            && $_SERVER['REQUEST_METHOD'] === 'POST'
+            && MenuRegistry::canAccess($user, 'buchhaltung-anlagenbuch-form')
+        ) {
+            if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
+                Flash::set('error', 'Ungültiges Formular (CSRF) bzw. keine Berechtigung.');
+                header('Location: /app?page=buchhaltung-anlagenbuch', true, 302);
+                exit;
+            }
+            $payload = [
+                'asset_number' => (string) ($_POST['asset_number'] ?? ''),
+                'name' => (string) ($_POST['name'] ?? ''),
+                'acquisition_date' => (string) ($_POST['acquisition_date'] ?? ''),
+                'acquisition_cost_net' => $_POST['acquisition_cost_net'] ?? '',
+                'useful_life_years' => $_POST['useful_life_years'] ?? '',
+                'afa_method' => (string) ($_POST['afa_method'] ?? ''),
+                'afa_preset' => (string) ($_POST['afa_preset'] ?? ''),
+                'asset_account' => (string) ($_POST['asset_account'] ?? ''),
+                'expense_account' => (string) ($_POST['expense_account'] ?? ''),
+            ];
+            try {
+                if (isset($_POST['fixed_asset_create'])) {
+                    $newAssetId = FixedAssetService::create($payload, (int) $user->id);
+                    Flash::set('success', 'Anlagenkarte angelegt.');
+                    header('Location: /app?page=buchhaltung-anlagenbuch-form&action=edit&id=' . $newAssetId, true, 302);
+                    exit;
+                }
+                if (isset($_POST['fixed_asset_save'])) {
+                    $editAssetId = (int) ($_POST['fixed_asset_id'] ?? 0);
+                    FixedAssetService::update($editAssetId, $payload);
+                    Flash::set('success', 'Anlagenkarte gespeichert.');
+                    header('Location: /app?page=buchhaltung-anlagenbuch-form&action=edit&id=' . $editAssetId, true, 302);
+                    exit;
+                }
+                Flash::set('error', 'Unbekannte Aktion.');
+                header('Location: /app?page=buchhaltung-anlagenbuch', true, 302);
+                exit;
+            } catch (Throwable $e) {
+                Flash::set('error', $e->getMessage());
+                $backId = (int) ($_POST['fixed_asset_id'] ?? 0);
+                if (isset($_POST['fixed_asset_save']) && $backId > 0) {
+                    header('Location: /app?page=buchhaltung-anlagenbuch-form&action=edit&id=' . $backId, true, 302);
+                } else {
+                    header('Location: /app?page=buchhaltung-anlagenbuch-form&action=new', true, 302);
+                }
+                exit;
+            }
+        }
+
         // POST: Manuelle Buchung
         if (
             $page === 'buchhaltung-manuelle-buchung'
@@ -10649,6 +10700,54 @@ switch ($path) {
             $title = 'Anschaffungsrechner';
             $currentPage = 'buchhaltung-anschaffungsrechner';
         } elseif ($page === 'buchhaltung-anschaffungsrechner') {
+            header('Location: /app', true, 302);
+            exit;
+        } elseif (
+            ($page === 'buchhaltung-anlagenbuch' || $page === 'buchhaltung-anlagenbuch-form')
+            && MenuRegistry::canAccess($user, $page)
+        ) {
+            FixedAssetRepository::ensureReady();
+            if ($page === 'buchhaltung-anlagenbuch-form') {
+                $fixedAssetId = (int) ($_GET['id'] ?? 0);
+                $fixedAssetFormMode = (string) ($_GET['action'] ?? ($fixedAssetId > 0 ? 'edit' : 'new'));
+                $fixedAssetPresets = AfaCatalog::presets();
+                if ($fixedAssetFormMode === 'edit' && $fixedAssetId > 0) {
+                    $fixedAssetForm = FixedAssetService::get($fixedAssetId);
+                    if ($fixedAssetForm === null) {
+                        Flash::set('error', 'Anlage nicht gefunden.');
+                        header('Location: /app?page=buchhaltung-anlagenbuch', true, 302);
+                        exit;
+                    }
+                } else {
+                    $fixedAssetId = null;
+                    $fixedAssetForm = [];
+                    $fixedAssetFormMode = 'new';
+                }
+                $contentTemplate = 'modules/buchhaltung-anlagenbuch-form';
+                $title = $fixedAssetFormMode === 'edit' ? 'Anlage bearbeiten' : 'Anlage anlegen';
+                $currentPage = 'buchhaltung-anlagenbuch';
+            } else {
+                $fixedAssetStatusFilter = trim((string) ($_GET['status'] ?? ''));
+                if ($fixedAssetStatusFilter !== '' && !isset(FixedAssetRepository::statusOptions()[$fixedAssetStatusFilter])) {
+                    $fixedAssetStatusFilter = '';
+                }
+                $fixedAssetYearFilter = (int) ($_GET['year'] ?? 0);
+                if ($fixedAssetYearFilter < 1900 || $fixedAssetYearFilter > 2100) {
+                    $fixedAssetYearFilter = 0;
+                }
+                $listFilters = [];
+                if ($fixedAssetStatusFilter !== '') {
+                    $listFilters['status'] = $fixedAssetStatusFilter;
+                }
+                if ($fixedAssetYearFilter > 0) {
+                    $listFilters['year'] = $fixedAssetYearFilter;
+                }
+                $fixedAssetList = FixedAssetService::list($listFilters);
+                $contentTemplate = 'modules/buchhaltung-anlagenbuch';
+                $title = 'Anlagenbuch';
+                $currentPage = 'buchhaltung-anlagenbuch';
+            }
+        } elseif ($page === 'buchhaltung-anlagenbuch' || $page === 'buchhaltung-anlagenbuch-form') {
             header('Location: /app', true, 302);
             exit;
         } elseif ($page === 'buchhaltung-ustva' && MenuRegistry::canAccess($user, 'buchhaltung-ustva')) {

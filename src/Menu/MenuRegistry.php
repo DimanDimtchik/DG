@@ -629,6 +629,12 @@ final class MenuRegistry
                     'icon' => 'document',
                     'href' => '/app?page=buchhaltung-anschaffungsrechner',
                 ],
+                [
+                    'slug' => 'buchhaltung-anlagenbuch',
+                    'label' => 'Anlagenbuch',
+                    'icon' => 'document',
+                    'href' => '/app?page=buchhaltung-anlagenbuch',
+                ],
             ],
         ];
 
@@ -805,6 +811,8 @@ final class MenuRegistry
             'buchhaltung-ustva' => 'Umsatzsteuer-Voranmeldung und ELSTER-CSV vorbereiten.',
             'buchhaltung-jahresabschluss' => 'Checkliste, GuV-Abschluss und Saldenvortrag — DIY-Assistent.',
             'buchhaltung-anschaffungsrechner' => 'Barkauf, Leasing, Rate und Miete mit AfA- und Steuerorientierung vergleichen.',
+            'buchhaltung-anlagenbuch' => 'Anlagenkarten erfassen und pflegen — Abschreibung später freigeben.',
+            'buchhaltung-anlagenbuch-form' => 'Einzelne Anlagenkarte anlegen oder Stammdaten ändern.',
             'buchhaltung-bwa' => 'Betriebswirtschaftliche Auswertung — Monatsüberblick fürs Management.',
             'buchhaltung-susa' => 'Summen- und Saldenliste kompakt für Prüfung und Steuerberater.',
             'superkihel' => 'Längere Hilfe-Sitzungen mit dem CRM-Helfer — Verlauf und Eingabe auf einer Seite.',
@@ -888,6 +896,9 @@ final class MenuRegistry
             ],
             'buchhaltung-anschaffungsrechner' => [
                 'anschaffung', 'anschaffungsrechner', 'leasing', 'barkauf', 'ratenkauf', 'afa', 'af a', 'mietkauf',
+            ],
+            'buchhaltung-anlagenbuch' => [
+                'anlagenbuch', 'anlage', 'anlagenkarte', 'abschreibung', 'afa liste', 'inventar anlage',
             ],
             'lager' => [
                 'bestand', 'wareneingang', 'warenausgang', 'inventur', 'lagerbewegung',
@@ -1129,6 +1140,8 @@ final class MenuRegistry
             || $slug === 'buchhaltung-ustva'
             || $slug === 'buchhaltung-jahresabschluss'
             || $slug === 'buchhaltung-anschaffungsrechner'
+            || $slug === 'buchhaltung-anlagenbuch'
+            || $slug === 'buchhaltung-anlagenbuch-form'
         ) {
             return self::canAccessBuchhaltung($user);
         }
