@@ -231,7 +231,7 @@ Platzhalter `GEX-IPv4` / `GEX-IPv6` = Primär-IP von GEX45-1 aus Ops-Docs / Secr
 | Punkt | Ist |
 |-------|-----|
 | Docker / Compose | **ja** · `docker.io` 29.1.3 · Compose 2.40.3 · Dienst active (SKB2a) |
-| Mailcow-Pfade | **fehlen** (`/opt/mailcow*`, `/mnt/data/mailcow*` nicht vorhanden) |
+| Mailcow-Pfade | **Volumes P3 ✅** `/mnt/data/mailcow/{vmail,mysql,redis,backup}` · Compose **`/opt/mailcow*` noch fehlt** (P4) |
 | Host-nginx 80/443 | **belegt** (CRM + Proxies) → H4 Reverse-Proxy zwingend |
 | Mail-Ports 25/465/587/993/995/4190 | **frei** (kein Listener) |
 | UFW öffentlich | 22 · 80 · 443 · OpenHands 8443–8447 — **keine** Mail-Ports |
@@ -358,7 +358,7 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 |---|---------|--------|
 | P1 | Hostname `mail.ganz-soft.de` + H2–H10 gelesen | [x] 2026-12-18 · Nachweis unten |
 | P2 | Freien localhost-HTTP-Port wählen (≠ 8080 SearXNG) | [x] 2026-12-18 · fest **8081** (Nachweis unten) |
-| P3 | Ordner `/mnt/data/mailcow/{vmail,mysql,redis,backup}` anlegen | Prep |
+| P3 | Ordner `/mnt/data/mailcow/{vmail,mysql,redis,backup}` anlegen | [x] 2026-12-18 · Freigabe · Nachweis unten |
 | P4 | `git clone` Mailcow nach `/opt/mailcow-dockerized/` · `MAILCOW_HOSTNAME=mail.ganz-soft.de` | Live |
 | P5 | Volumes auf `/mnt/data/mailcow/…` mappen · Compose up | Live |
 | P6 | Host-nginx Site + LE für `mail.ganz-soft.de` | Live |
@@ -386,6 +386,15 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | Konflikt | SearXNG = `127.0.0.1:8080` → Mailcow-HTTP **nicht** 8080 |
 | Festlegung | **`8081`** in nginx-Skizze (`proxy_pass`) und Live-Install (`mailcow.conf` / Compose `HTTP_PORT`) |
 | Nicht in P2 | kein Listener · kein Compose-up · kein Host-vHost |
+
+#### P3 — Nachweis (2026-12-18, Freigabe)
+
+| Check | Ergebnis |
+|-------|----------|
+| Freigabe | Nutzer: „P3 mit meiner freigabe“ |
+| Angelegt | `/mnt/data/mailcow/vmail` · `mysql` · `redis` · `backup` |
+| Rechte Prep | Parent `755 root:root` · Unterordner `750 root:root` (Compose-User = P4/P5) |
+| Nicht in P3 | kein `git clone` · kein Compose · kein UFW · kein DNS |
 
 ### Was MG3 bewusst nicht macht
 
@@ -420,6 +429,7 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | **2026-12-18** | **MG3 ✅** Mailcow Spec/Install-Prep: Host `mail.ganz-soft.de`, Reverse-Proxy, Ports, Storage `/mnt/data/mailcow/`, Backup, Checkliste — **kein** Live-Install, **kein** MX. |
 | **2026-12-18** | **Checkliste P1 ✅** Hostname + H2–H10 bestätigt (Nachweis im MG3-Abschnitt); weiter P2 Spec bzw. Live ab P3 mit Freigabe. |
 | **2026-12-18** | **Checkliste P2 ✅** localhost-HTTP **8081** (≠ SearXNG 8080); Live ab P3 mit Freigabe. |
+| **2026-12-18** | **Checkliste P3 ✅** Volumes unter `/mnt/data/mailcow/{vmail,mysql,redis,backup}` auf GEX (Freigabe); weiter P4 Clone mit Freigabe. |
 
 ---
 
