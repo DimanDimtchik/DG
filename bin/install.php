@@ -204,6 +204,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $wizard['db']['use_existing'] = $useExisting;
         $wizard['db']['existing_db_name'] = trim($_POST['existing_db_name'] ?? '');
         $wizard['db']['existing_db_pass'] = trim($_POST['existing_db_pass'] ?? '');
+        $preparedDb = InstallDbHosting::preparedDatabase();
+        $usePreparedDb = $dbMode['require_existing_db']
+            && $preparedDb !== null
+            && (($_POST['use_prepared_db'] ?? '') === '1' || !array_key_exists('existing_db_name', $_POST));
+        if ($usePreparedDb && $preparedDb !== null) {
+            $wizard['db']['use_prepared_db'] = true;
+            $wizard['db']['existing_db_name'] = $preparedDb['database'];
+            $wizard['db']['existing_db_pass'] = $preparedDb['password'];
+            $wizard['db']['db_host'] = $preparedDb['host'] !== '' ? $preparedDb['host'] : 'localhost';
+        }
 
         $db = $wizard['db'];
 
@@ -221,11 +231,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if ($dbMode['require_existing_db'] || !empty($db['use_existing'])) {
-            if ($db['existing_db_name'] === '') {
-                $errors[] = 'Datenbankname ist erforderlich (vorbereitete oder bestehende Datenbank).';
-            }
-            if ($db['existing_db_pass'] === '') {
-                $errors[] = 'Datenbank-Passwort ist erforderlich.';
+            if (empty($wizard['db']['use_prepared_db'])) {
+                if ($db['existing_db_name'] === '') {
+                    $errors[] = 'Datenbankname ist erforderlich (vorbereitete oder bestehende Datenbank).';
+                }
+                if ($db['existing_db_pass'] === '') {
+                    $errors[] = 'Datenbank-Passwort ist erforderlich.';
+                }
             }
         }
 
@@ -236,9 +248,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (empty($errors)) {
             if (!empty($db['use_existing']) || $dbMode['require_existing_db']) {
                 // Bestehende/vorbereitete Datenbank (GEX-Soll und Full-Tree-Option)
-                $wizard['db']['db_name'] = $db['existing_db_name'];
-                $wizard['db']['db_user'] = $db['existing_db_name'];
-                $wizard['db']['db_pass'] = $db['existing_db_pass'];
+                if (!empty($wizard['db']['use_prepared_db']) && $preparedDb !== null) {
+                    $wizard['db']['db_name'] = $preparedDb['database'];
+                    $wizard['db']['db_user'] = $preparedDb['username'];
+                    $wizard['db']['db_pass'] = $preparedDb['password'];
+                    $wizard['db']['db_host'] = $preparedDb['host'] !== '' ? $preparedDb['host'] : 'localhost';
+                } else {
+                    $wizard['db']['db_name'] = $db['existing_db_name'];
+                    $wizard['db']['db_user'] = $db['existing_db_name'];
+                    $wizard['db']['db_pass'] = $db['existing_db_pass'];
+                }
                 $wizard['db']['use_existing'] = true;
                 $db = $wizard['db'];
             } elseif ($dbMode['allow_kas']) {
@@ -523,13 +542,14 @@ function performInstallation(array $wizard, bool $deferLock = false): array
             mkdir($configDir, 0755, true);
         }
 
-        // database.local.php
-        file_put_contents($configDir . '/database.local.php', sprintf(
-            "<?php\ndeclare(strict_types=1);\n\nreturn [\n    'database' => %s,\n    'username' => %s,\n    'password' => %s,\n];\n",
-            var_export($db['db_name'], true),
-            var_export($db['db_user'], true),
-            var_export($db['db_pass'], true)
-        ));
+        // database.local.php (volle Keys wie DatabaseSettings / GEX-Provision)
+        KdvGexMariaDbProvision::writeDatabaseLocal(
+            $configDir . '/database.local.php',
+            (string) $db['db_name'],
+            (string) ($db['db_user'] !== '' ? $db['db_user'] : $db['db_name']),
+            (string) $db['db_pass'],
+            (string) ($db['db_host'] ?? 'localhost')
+        );
 
         // app.local.php
         $host = trim((string) ($_SERVER['HTTP_HOST'] ?? 'localhost'));
@@ -922,6 +942,7 @@ $installSharedCore = installIsSharedCore();
 $kasManaged = $installDbMode['allow_kas'] ? installKasCredentials() : null;
 $kasHidden = $kasManaged !== null;
 $showKasUi = $installDbMode['allow_kas'] && !$kasHidden;
+$preparedDbUi = $installSharedCore ? InstallDbHosting::preparedDatabase() : null;
 $dbUseExistingDefault = $installDbMode['default_use_existing']
     || !empty($wizard['db']['use_existing']);
 $smtpKasHint = $showKasUi
@@ -1209,8 +1230,13 @@ input:focus,select:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px 
 <input type="hidden" name="step" value="1">
 <?php if ($installSharedCore): ?>
 <h2>Datenbank</h2>
-<p class="hint">Die Datenbank wird vom Hosting vorbereitet. Tragen Sie Name und Passwort der bestehenden Datenbank ein — es wird keine neue Datenbank über einen Hosting-API-Zugang angelegt.</p>
 <input type="hidden" name="use_existing_db" value="1">
+<?php if ($preparedDbUi !== null): ?>
+<input type="hidden" name="use_prepared_db" value="1">
+<p class="hint">Die Datenbank ist bereits vorbereitet. Sie müssen keine Zugangsdaten eingeben — vorhandene CRM-Tabellen werden bei Bedarf aktualisiert.</p>
+<p class="hint">Datenbank: <code><?= htmlspecialchars($preparedDbUi['database']) ?></code></p>
+<?php else: ?>
+<p class="hint">Die Datenbank wird vom Hosting vorbereitet. Tragen Sie Name und Passwort der bestehenden Datenbank ein — es wird keine neue Datenbank über einen Hosting-API-Zugang angelegt.</p>
 <div id="existing-db" style="margin-top:12px;">
     <label for="existing_db_name">Datenbankname *</label>
     <input type="text" id="existing_db_name" name="existing_db_name" placeholder="dg_beispiel_de" required
@@ -1220,6 +1246,7 @@ input:focus,select:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px 
            value="<?= htmlspecialchars($wizard['db']['existing_db_pass'] ?? '') ?>">
     <p class="hint">Benutzername entspricht dem Datenbanknamen. Vorhandene CRM-Tabellen werden aktualisiert.</p>
 </div>
+<?php endif; ?>
 <?php elseif ($kasHidden): ?>
 <h2>Datenbank</h2>
 <p class="hint">Die Datenbank wird im Hintergrund über Ihr Hosting eingerichtet. Sie brauchen keine Server-Zugangsdaten.</p>

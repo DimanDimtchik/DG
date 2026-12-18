@@ -6,6 +6,7 @@ declare(strict_types=1);
  *
  * Shared Core (GEX): vorbereitete/bestehende DB, kein KAS.
  * Full-Tree: Legacy All-Inkl-KAS möglich.
+ * NP4: vorbereitete `database.local.php` aus GEX-Provision nutzen.
  */
 final class InstallDbHosting
 {
@@ -35,5 +36,15 @@ final class InstallDbHosting
             'require_existing_db' => false,
             'default_use_existing' => false,
         ];
+    }
+
+    /**
+     * Vorbereitete Locals aus GEX-Provision (keine Secrets in HTML).
+     *
+     * @return array{host: string, database: string, username: string, password: string, unix_socket: string}|null
+     */
+    public static function preparedDatabase(?string $instanceRoot = null): ?array
+    {
+        return KdvGexMariaDbProvision::readPreparedLocal($instanceRoot);
     }
 }

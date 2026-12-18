@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# DS6 — GEX Shared-Core Provision für Auto-Subdomain {id}.ganz-soft.de
+# DS6/NP4 — GEX Shared-Core Provision für Auto-Subdomain {id}.ganz-soft.de
 #
 #   bash bin/gex-provision-kunde-instance.sh --fqdn 42.ganz-soft.de
 #   bash bin/gex-provision-kunde-instance.sh --fqdn 42.ganz-soft.de --apply
 #   bash bin/gex-provision-kunde-instance.sh --fqdn 42.ganz-soft.de --apply --tls
 #
-# Default: Dry-Run (kein mkdir, kein nginx, kein certbot).
-# Spec: docs/KUNDE-SUBDOMAIN-REST-PLAN.md · DNS/TLS: docs/KUNDE-SUBDOMAIN-DS5-DNS-TLS.md
+# Default: Dry-Run (kein mkdir, kein nginx, kein certbot, kein MariaDB).
+# Apply: Hülle + nginx + Auto-MariaDB/Locals (+ Storage-Rechte). Secrets nicht echoen.
+# Spec: docs/KUNDE-SUBDOMAIN-REST-PLAN.md · NP4: docs/NEUKUNDE-SOFORT-PROVISION-REST-PLAN.md
 # Kein Live ohne Freigabe. Kein KAS.
 set -euo pipefail
 
@@ -24,9 +25,10 @@ REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 NGINX_TPL="${REPO_ROOT}/deploy/shared-core/nginx-instance.conf.example"
 PUBLIC_TPL="${REPO_ROOT}/deploy/shared-core/public-index.php.example"
 INSTALL_TPL="$(dirname "$PUBLIC_TPL")/public-install.php.example"
+PHP_BIN="${DG_PHP_BIN:-php}"
 
 usage() {
-  sed -n '2,12p' "$0" | sed 's/^# \?//'
+  sed -n '2,14p' "$0" | sed 's/^# \?//'
   exit "${1:-0}"
 }
 
@@ -61,12 +63,12 @@ NGINX_EN_FILE="${NGINX_ENABLED}/${FQDN}"
 DB_HINT="dg_$(echo -n "$FQDN" | tr '.-' '_' | tr '[:upper:]' '[:lower:]')"
 CERTBOT_CMD="certbot --nginx -d ${FQDN}"
 
-echo "=== DS6 GEX Provision ==="
+echo "=== DS6/NP4 GEX Provision ==="
 echo "FQDN:            ${FQDN}"
 echo "Instance:        ${INSTANCE_ROOT}"
 echo "Storage:         ${STORAGE_PATH}"
 echo "nginx available: ${NGINX_AVAIL_FILE}"
-echo "DB-Hinweis:      ${DB_HINT}"
+echo "DB/User:         ${DB_HINT}"
 echo "Login:           https://${FQDN}/login"
 echo "Install:         https://${FQDN}/install.php"
 echo "Mode:            $([[ $APPLY -eq 1 ]] && echo APPLY || echo DRY-RUN)$([[ $TLS -eq 1 ]] && echo ' +TLS' || true)"
@@ -103,7 +105,7 @@ if [[ $APPLY -eq 0 ]]; then
   echo "[dry-run] write ${NGINX_AVAIL_FILE}"
   echo "[dry-run] ln -sfn ${NGINX_AVAIL_FILE} ${NGINX_EN_FILE}"
   echo "[dry-run] nginx -t && systemctl reload nginx"
-  echo "[dry-run] MariaDB: DB/User ${DB_HINT} (manuell / Locals)"
+  echo "[dry-run] MariaDB: DB/User ${DB_HINT} + ${INSTANCE_ROOT}/config/database.local.php (+ Storage-Rechte) — Passwort nicht loggen"
   if [[ $TLS -eq 1 ]]; then
     echo "[dry-run] ${CERTBOT_CMD}"
   else
@@ -138,7 +140,16 @@ fi
 nginx -t
 systemctl reload nginx
 
-echo "MariaDB: bitte DB/User ${DB_HINT} anlegen und ${INSTANCE_ROOT}/config/database.local.php setzen (nicht in Shared)."
+# NP4: MariaDB + Locals über PHP (Secrets nicht echoen)
+export DG_CRM_ROOT="${CRM_ROOT}"
+if ! "${PHP_BIN}" "${REPO_ROOT}/bin/gex-provision-mariadb-apply.php" \
+  --fqdn "${FQDN}" \
+  --instance-root "${INSTANCE_ROOT}" \
+  --storage-path "${STORAGE_PATH}" \
+  --crm-root "${CRM_ROOT}"; then
+  echo "Fehler: MariaDB/Locals-Apply fehlgeschlagen (Details ohne Passwort oben)." >&2
+  exit 1
+fi
 
 if [[ $TLS -eq 1 ]]; then
   ${CERTBOT_CMD}
@@ -146,4 +157,4 @@ else
   echo "TLS nicht angefordert. Nach DNS: ${CERTBOT_CMD}"
 fi
 
-echo "OK apply: https://${FQDN}/login"
+echo "OK apply: https://${FQDN}/login · Install: https://${FQDN}/install.php"

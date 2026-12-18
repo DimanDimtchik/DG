@@ -157,6 +157,7 @@ $applied = KdvGexProvisionService::buildPlan('42.ganz-soft.de', [
     'nginx_enabled' => $nginxE,
     'apply' => true,
     'tls' => false,
+    'mariadb_skip_server' => true,
 ]);
 kb13_ok(!empty($applied['ok']) && !empty($applied['applied']), 'Temp Apply ok');
 $inst = (string) ($applied['instance_root'] ?? '');

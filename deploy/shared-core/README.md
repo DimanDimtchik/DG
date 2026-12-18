@@ -12,10 +12,11 @@ Spec: [`docs/SHARED-CORE-REST-PLAN.md`](../../docs/SHARED-CORE-REST-PLAN.md) · 
 
 Auf GEX45 ist **kein** Full-Tree-Copy mehr der Sollweg. Eine neue Kundeninstanz besteht aus:
 
-1. **Hülle** unter `/var/www/dg-crm/instances/<fqdn>/` (`public/`, `config/`, `logs/`, Symlink `storage/` → NVMe) — angelegt per `bash bin/gex-provision-kunde-instance.sh --fqdn <fqdn>` (Checkliste SC5a).
+1. **Hülle** unter `/var/www/dg-crm/instances/<fqdn>/` (`public/`, `config/`, `logs/`, Symlink `storage/` → NVMe) — angelegt per `bash bin/gex-provision-kunde-instance.sh --fqdn <fqdn> --apply` (Checkliste SC5a).
 2. **Stubs** in `public/`: `index.php` + `install.php` (aus den `.example`-Vorlagen hier). Kein App-Code in der Hülle.
-3. **Browser-Install:** `https://<fqdn>/install.php` startet den Shared-Installer (`shared/install.php` → `bin/install.php`). Locals (`database.local.php`, `app.local.php`, …) und Lock `storage/.installed` landen **nur** in der Instanz-Hülle — nie in `shared/config/`.
-4. Danach `/login` auf derselben Domain.
+3. **MariaDB + Locals (NP4):** bei `--apply` automatisch DB/User + Instanz-`config/database.local.php` (+ Storage-Rechte). Admin: Env `DG_MARIADB_ADMIN_*` oder Datei `/var/www/dg-crm/config/mariadb-admin.local.php` (nicht in Git). Secrets nicht loggen.
+4. **Browser-Install:** `https://<fqdn>/install.php` — bei vorbereiteter Local entfällt die manuelle DB-Eingabe. Weitere Locals/`storage/.installed` nur in der Instanz-Hülle — nie in `shared/config/`.
+5. Danach `/login` auf derselben Domain.
 
 **Nicht Soll:** CRM-Baum per SCP/rsync in den Kunden-Webspace kopieren (All-Inkl-Übergang bleibt als Legacy bestehen, ist aber nicht der GEX-Default). Details: SC5a in [`SHARED-CORE-REST-PLAN.md`](../../docs/SHARED-CORE-REST-PLAN.md) · Live-Smoke **SI5**.
 
