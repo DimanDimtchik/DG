@@ -15,11 +15,11 @@ final class MailboxProviderPresets
         return [
             'manual' => self::def('Manuell / anderer Anbieter', 'general', '', '', autoEmailUsername: false, note: 'Serverdaten manuell eintragen.'),
             'gex_mailcow' => self::def(
-                'GEX / Mailcow (mail.ganz-soft.de)',
+                'DG CRM Mailserver',
                 'hosting_de',
                 'mail.ganz-soft.de',
                 'mail.ganz-soft.de',
-                note: 'Eigener GEX-Mail-Stack (Mailcow). Benutzer = volle E-Mail-Adresse; Passwort = Mailcow-Postfach.',
+                note: 'IMAP/SMTP über den Mailserver von DG CRM. Benutzer = volle E-Mail-Adresse; Passwort = Postfach-Passwort.',
             ),
             'kasserver' => self::def(
                 'Kasserver / All-Inkl',

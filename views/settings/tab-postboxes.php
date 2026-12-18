@@ -101,7 +101,7 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
         <strong>Empfang:</strong> IMAP-Daten in den IMAP→Webhook-Dienst eintragen + Webhook-URL in der Übersicht.<br>
 
-        <strong>Versand:</strong> SMTP-Daten hier hinterlegen (Vorlage z.&nbsp;B. GEX/Mailcow, Google, Outlook, Kasserver).<br>
+        <strong>Versand:</strong> SMTP-Daten hier hinterlegen (Vorlage z.&nbsp;B. DG CRM Mailserver, Google, Outlook, Kasserver).<br>
 
         <strong>Prüfung:</strong> Beim Speichern wird die Anmeldung am Mailserver (IMAP und SMTP) getestet. Falsche Benutzer/Passwörter werden nicht übernommen.
 
