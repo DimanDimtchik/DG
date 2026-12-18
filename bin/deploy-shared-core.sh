@@ -115,7 +115,6 @@ RSYNC_EXCLUDES=(
   --exclude 'probe*.txt'
   --exclude '*.bak'
   --exclude 'instances/'
-  --exclude 'deploy/shared-core/'
   --exclude 'node_modules/'
   --exclude 'docs/'
   --exclude 'tests/'
@@ -142,12 +141,13 @@ else
   fi
   echo "=== tar|ssh fallback (no rsync) ==="
   # Core trees only — mirrors PB2b probe; never Locals/Storage
+  # deploy/shared-core: nginx/public-install Vorlagen für GEX-Provision (NP4/NP5/NP9)
   tar -czf - \
     --exclude='config/*.local.php' \
     --exclude='config/users.php' \
     --exclude='config/license.php' \
     index.php bootstrap.php .htaccess cron.php composer.json composer.lock \
-    assets config src views database bin downloads vendor 2>/dev/null \
+    assets config src views database bin downloads vendor deploy/shared-core 2>/dev/null \
     | "${SSH_BASE[@]}" "${USER_NAME}@${HOST_NAME}" \
       "mkdir -p '${REMOTE_PATH}' && tar -xzf - -C '${REMOTE_PATH}'"
 fi

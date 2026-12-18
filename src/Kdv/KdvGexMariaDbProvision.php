@@ -70,7 +70,7 @@ final class KdvGexMariaDbProvision
         ];
 
         if ($fqdn === '' || $dbName === '' || $dbUser === '') {
-            return $empty + ['error' => 'FQDN/DB-Name ungültig.'];
+            return array_merge($empty, ['error' => 'FQDN/DB-Name ungültig.']);
         }
 
         try {
@@ -132,10 +132,11 @@ final class KdvGexMariaDbProvision
                 'error' => null,
             ];
         } catch (Throwable $e) {
-            return $empty + [
+            // array_merge (nicht +): error/detail müssen die leeren Defaults überschreiben
+            return array_merge($empty, [
                 'error' => $e->getMessage(),
                 'detail' => $e->getMessage(),
-            ];
+            ]);
         }
     }
 
