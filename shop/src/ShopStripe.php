@@ -21,6 +21,19 @@ final class ShopStripe
      */
     private static $mailSenderForTests = null;
 
+    /**
+     * Nur Selftests: KDV-Provision ersetzen (kein HTTP).
+     *
+     * @var (callable(array<string, mixed>): array{ok: bool, error?: string, response?: array<string, mixed>})|null
+     */
+    private static $kdvProvisionCallerForTests = null;
+
+    /** Default Max-Versuche für Fail-Queue-Worker (überschreibbar per Config). */
+    private const PROVISION_FAIL_MAX_ATTEMPTS_DEFAULT = 5;
+
+    /** Basis-Backoff in Sekunden (exponentiell: base * 2^(attempts-1), Cap 24h). */
+    private const PROVISION_FAIL_BACKOFF_BASE_SECONDS = 300;
+
     /** @return array<string, mixed> */
     public static function config(): array
     {
@@ -57,6 +70,16 @@ final class ShopStripe
     public static function useMailSenderForTests(?callable $sender): void
     {
         self::$mailSenderForTests = $sender;
+    }
+
+    /**
+     * Nur Selftests: KDV-Provision-Aufruf ersetzen bzw. zurücksetzen.
+     *
+     * @param (callable(array<string, mixed>): array{ok: bool, error?: string, response?: array<string, mixed>})|null $caller
+     */
+    public static function useKdvProvisionCallerForTests(?callable $caller): void
+    {
+        self::$kdvProvisionCallerForTests = $caller;
     }
 
     public static function isConfigured(): bool
@@ -647,11 +670,401 @@ final class ShopStripe
     }
 
     /**
+     * Retry-Worker: offene Fail-Queue-Einträge erneut provisionieren.
+     * Begrenzte Versuche + Backoff; Erfolg → markProvisioned + status done;
+     * Exhaustion → status failed + optional Zweit-Alert.
+     *
+     * @return array{
+     *   ok: bool,
+     *   dry_run: bool,
+     *   scanned: int,
+     *   due: int,
+     *   processed: int,
+     *   done: int,
+     *   failed: int,
+     *   deferred: int,
+     *   results: list<array<string, mixed>>
+     * }
+     */
+    public static function retryPendingProvisionFails(int $limit = 50, bool $dryRun = false): array
+    {
+        $limit = max(1, min(500, $limit));
+        $now = time();
+        $results = [];
+        $done = 0;
+        $failed = 0;
+        $deferred = 0;
+        $processed = 0;
+        $due = 0;
+
+        $records = self::uniqueFailQueueRecords();
+        $scanned = count($records);
+
+        foreach ($records as $record) {
+            if ($processed >= $limit) {
+                break;
+            }
+            $status = (string) ($record['status'] ?? 'pending');
+            if ($status !== 'pending') {
+                continue;
+            }
+            $nextRaw = (string) ($record['next_attempt'] ?? '');
+            $nextTs = $nextRaw !== '' ? strtotime($nextRaw) : false;
+            if ($nextTs !== false && $nextTs > $now) {
+                $deferred++;
+                continue;
+            }
+            $due++;
+
+            if ($dryRun) {
+                $keys = is_array($record['keys'] ?? null) ? $record['keys'] : [];
+                $results[] = [
+                    'action' => 'would_retry',
+                    'keys' => $keys,
+                    'attempts' => (int) ($record['attempts'] ?? 0),
+                    'error' => (string) ($record['error'] ?? ''),
+                ];
+                $processed++;
+                continue;
+            }
+
+            $outcome = self::retryOneFailQueueRecord($record);
+            $results[] = $outcome;
+            $processed++;
+            $action = (string) ($outcome['action'] ?? '');
+            if ($action === 'done' || $action === 'already_provisioned') {
+                $done++;
+            } elseif ($action === 'failed') {
+                $failed++;
+            } elseif ($action === 'retry_scheduled') {
+                $deferred++;
+            }
+        }
+
+        return [
+            'ok' => true,
+            'dry_run' => $dryRun,
+            'scanned' => $scanned,
+            'due' => $due,
+            'processed' => $processed,
+            'done' => $done,
+            'failed' => $failed,
+            'deferred' => $deferred,
+            'results' => $results,
+        ];
+    }
+
+    /**
+     * Ein Queue-Eintrag: Idempotenz prüfen, KDV erneut aufrufen, Status setzen.
+     *
+     * @param array<string, mixed> $record
+     * @return array<string, mixed>
+     */
+    public static function retryOneFailQueueRecord(array $record): array
+    {
+        $keys = [];
+        foreach (is_array($record['keys'] ?? null) ? $record['keys'] : [] as $key) {
+            if (is_string($key) && $key !== '') {
+                $keys[] = $key;
+            }
+        }
+        if ($keys === []) {
+            return ['action' => 'skipped', 'reason' => 'no_keys'];
+        }
+
+        $existing = self::findProvisionedRecord($keys);
+        if ($existing !== null) {
+            $record['status'] = 'done';
+            $record['at'] = date('c');
+            $record['error'] = '';
+            $record['done_reason'] = 'already_provisioned';
+            self::writeFailQueueRecord($record);
+            self::logEvent('provision_fail_retry', $keys[0], [
+                'action' => 'already_provisioned',
+                'keys' => $keys,
+            ]);
+
+            return ['action' => 'already_provisioned', 'keys' => $keys, 'record' => $record];
+        }
+
+        $payload = is_array($record['payload'] ?? null) ? $record['payload'] : [];
+        $body = self::kdvBodyFromFailQueuePayload($payload);
+        if ($body['company_name'] === '' || $body['contact_email'] === '') {
+            return self::applyFailQueueAttemptFailure(
+                $record,
+                $keys,
+                'Unvollständige Metadaten für Provision.'
+            );
+        }
+
+        $provision = self::callKdvProvision($body);
+        if (!empty($provision['ok'])) {
+            $normalized = self::normalizeProvisionResponse(
+                is_array($provision['response'] ?? null) ? $provision['response'] : []
+            );
+            self::markProvisioned($keys, $normalized);
+            $sessionId = (string) ($payload['stripe_session_id'] ?? $keys[0]);
+            self::logShopKdvLink($sessionId, $normalized);
+
+            $record['status'] = 'done';
+            $record['at'] = date('c');
+            $record['error'] = '';
+            $record['done_reason'] = 'retry_ok';
+            $record['attempts'] = (int) ($record['attempts'] ?? 0) + 1;
+            self::writeFailQueueRecord($record);
+            self::logEvent('provision_fail_retry', $sessionId !== '' ? $sessionId : $keys[0], [
+                'action' => 'done',
+                'keys' => $keys,
+                'attempts' => (int) $record['attempts'],
+                'customer_id' => (int) ($normalized['customer_id'] ?? 0),
+            ]);
+
+            return ['action' => 'done', 'keys' => $keys, 'record' => $record, 'response' => $normalized];
+        }
+
+        return self::applyFailQueueAttemptFailure(
+            $record,
+            $keys,
+            (string) ($provision['error'] ?? 'Provision fehlgeschlagen.')
+        );
+    }
+
+    /**
+     * @param array<string, mixed> $record
+     * @param list<string> $keys
+     * @return array<string, mixed>
+     */
+    private static function applyFailQueueAttemptFailure(array $record, array $keys, string $error): array
+    {
+        $attempts = (int) ($record['attempts'] ?? 0) + 1;
+        $max = self::provisionFailMaxAttempts();
+        $safeError = self::sanitizeFailQueueError($error);
+        $now = date('c');
+
+        $record['attempts'] = $attempts;
+        $record['error'] = $safeError;
+        $record['at'] = $now;
+
+        $primary = $keys[0] ?? 'unknown';
+        if ($attempts >= $max) {
+            $record['status'] = 'failed';
+            $record['next_attempt'] = $now;
+            self::writeFailQueueRecord($record);
+            $record = self::alertProvisionFailExhaustedOnce($record);
+            self::logEvent('provision_fail_retry', $primary, [
+                'action' => 'failed',
+                'keys' => $keys,
+                'attempts' => $attempts,
+                'max_attempts' => $max,
+                'error' => $safeError,
+            ]);
+
+            return ['action' => 'failed', 'keys' => $keys, 'record' => $record];
+        }
+
+        $backoff = self::provisionFailBackoffSeconds($attempts);
+        $record['status'] = 'pending';
+        $record['next_attempt'] = date('c', time() + $backoff);
+        self::writeFailQueueRecord($record);
+        self::logEvent('provision_fail_retry', $primary, [
+            'action' => 'retry_scheduled',
+            'keys' => $keys,
+            'attempts' => $attempts,
+            'max_attempts' => $max,
+            'next_attempt' => $record['next_attempt'],
+            'error' => $safeError,
+        ]);
+
+        return ['action' => 'retry_scheduled', 'keys' => $keys, 'record' => $record];
+    }
+
+    /**
+     * Optionaler Zweit-Alert nach Max-Versuchen (einmal je Keys).
+     *
+     * @param array<string, mixed> $record
+     * @return array<string, mixed>
+     */
+    public static function alertProvisionFailExhaustedOnce(array $record): array
+    {
+        if (!empty($record['exhausted_alerted'])) {
+            return $record;
+        }
+
+        $keys = [];
+        foreach (is_array($record['keys'] ?? null) ? $record['keys'] : [] as $key) {
+            if (is_string($key) && $key !== '') {
+                $keys[] = $key;
+            }
+        }
+        $payload = is_array($record['payload'] ?? null) ? $record['payload'] : [];
+        $sessionId = trim((string) ($payload['stripe_session_id'] ?? ''));
+        if ($sessionId === '' && $keys !== []) {
+            $sessionId = $keys[0];
+        }
+        $error = self::sanitizeFailQueueError((string) ($record['error'] ?? ''));
+        $attempts = (int) ($record['attempts'] ?? 0);
+        $to = self::provisionFailAlertEmail();
+        $mailSent = false;
+        $mailSkipped = $to === '';
+
+        if (!$mailSkipped) {
+            $mailSent = self::sendProvisionFailExhaustedMail($to, $sessionId, $error, $keys, $attempts);
+        }
+
+        self::logEvent('provision_fail_exhausted', $sessionId !== '' ? $sessionId : 'unknown', [
+            'keys' => $keys,
+            'error' => $error,
+            'attempts' => $attempts,
+            'mail_to' => $mailSkipped ? null : $to,
+            'mail_sent' => $mailSent,
+            'mail_skipped' => $mailSkipped,
+            'queue' => 'stripe-provision-fail-queue',
+        ]);
+
+        $record['exhausted_alerted'] = true;
+        $record['exhausted_alerted_at'] = date('c');
+        $record['exhausted_alert_mail_sent'] = $mailSent;
+        if ($mailSkipped) {
+            $record['exhausted_alert_mail_skipped'] = true;
+        }
+        self::writeFailQueueRecord($record);
+
+        return $record;
+    }
+
+    public static function provisionFailMaxAttempts(): int
+    {
+        $fromStripe = (int) (self::config()['provision_fail_max_attempts'] ?? 0);
+        if ($fromStripe > 0) {
+            return min(50, $fromStripe);
+        }
+        $fromApp = (int) ShopApp::config('provision_fail_max_attempts', 0);
+        if ($fromApp > 0) {
+            return min(50, $fromApp);
+        }
+
+        return self::PROVISION_FAIL_MAX_ATTEMPTS_DEFAULT;
+    }
+
+    /** Backoff nach dem n-ten fehlgeschlagenen Worker-Versuch (Sekunden). */
+    public static function provisionFailBackoffSeconds(int $attemptsAfterFail): int
+    {
+        $n = max(1, $attemptsAfterFail);
+        $base = self::PROVISION_FAIL_BACKOFF_BASE_SECONDS;
+        $seconds = $base * (2 ** ($n - 1));
+
+        return min(86400, $seconds);
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    public static function uniqueFailQueueRecords(): array
+    {
+        $data = self::readFailQueue();
+        $seen = [];
+        $out = [];
+        foreach ($data as $record) {
+            if (!is_array($record)) {
+                continue;
+            }
+            $keys = [];
+            foreach (is_array($record['keys'] ?? null) ? $record['keys'] : [] as $key) {
+                if (is_string($key) && $key !== '') {
+                    $keys[] = $key;
+                }
+            }
+            if ($keys === []) {
+                continue;
+            }
+            $sorted = $keys;
+            sort($sorted);
+            $sig = implode("\n", $sorted);
+            if (isset($seen[$sig])) {
+                continue;
+            }
+            $seen[$sig] = true;
+            $out[] = $record;
+        }
+
+        return $out;
+    }
+
+    /**
+     * @param array<string, mixed> $payload
+     * @return array<string, mixed>
+     */
+    private static function kdvBodyFromFailQueuePayload(array $payload): array
+    {
+        $domain = (string) ($payload['domain'] ?? '');
+        $websiteIntent = !empty($payload['website_intent']) && $domain !== '';
+
+        return [
+            'company_name' => (string) ($payload['company_name'] ?? ''),
+            'domain' => $domain,
+            'contact_name' => (string) ($payload['contact_name'] ?? ''),
+            'contact_email' => (string) ($payload['contact_email'] ?? ''),
+            'contact_phone' => (string) ($payload['contact_phone'] ?? ''),
+            'tariff' => (string) ($payload['tariff'] ?? 'basic'),
+            'billing_cycle' => (string) ($payload['billing_cycle'] ?? 'monatlich'),
+            'monthly_price' => (float) ($payload['monthly_price'] ?? 0),
+            'stripe_session_id' => (string) ($payload['stripe_session_id'] ?? ''),
+            'stripe_payment_intent' => (string) ($payload['stripe_payment_intent'] ?? ''),
+            'stripe_customer' => (string) ($payload['stripe_customer'] ?? ''),
+            'stripe_subscription' => (string) ($payload['stripe_subscription'] ?? ''),
+            'business_profile' => (string) ($payload['business_profile'] ?? ''),
+            'website_intent' => $websiteIntent,
+        ];
+    }
+
+    /**
+     * @param list<string> $keys
+     */
+    private static function sendProvisionFailExhaustedMail(
+        string $to,
+        string $sessionId,
+        string $error,
+        array $keys,
+        int $attempts
+    ): bool {
+        $subject = 'Shop: CRM-Einrichtung nach Zahlung dauerhaft fehlgeschlagen';
+        $primary = $sessionId !== '' ? $sessionId : ($keys[0] ?? 'unbekannt');
+        $body = "Zahlung war erfolgreich, die CRM-Einrichtung ist nach mehreren Versuchen weiterhin fehlgeschlagen.\n\n"
+            . 'Session: ' . $primary . "\n"
+            . 'Versuche: ' . $attempts . "\n"
+            . 'Fehler: ' . $error . "\n\n"
+            . "Der Fall bleibt in der Warteschlange mit Status „fehlgeschlagen“ (shop/storage).\n";
+
+        $from = trim((string) ShopApp::config('contact_email', ''));
+        if ($from === '' || !filter_var($from, FILTER_VALIDATE_EMAIL)) {
+            $host = parse_url((string) (self::config()['public_base_url'] ?? ''), PHP_URL_HOST);
+            $from = 'noreply@' . (is_string($host) && $host !== '' ? $host : 'ganz-soft.de');
+        }
+        $headers = 'MIME-Version: 1.0' . "\r\n"
+            . 'Content-Type: text/plain; charset=UTF-8' . "\r\n"
+            . 'From: ' . $from . "\r\n"
+            . 'X-Mailer: DG-Shop';
+
+        if (self::$mailSenderForTests !== null) {
+            return (bool) (self::$mailSenderForTests)($to, $subject, $body, $headers);
+        }
+
+        return @mail($to, $subject, $body, $headers);
+    }
+
+    /**
      * @param array<string, mixed> $body
      * @return array{ok: bool, error?: string, response?: array<string, mixed>}
      */
     private static function callKdvProvision(array $body): array
     {
+        if (self::$kdvProvisionCallerForTests !== null) {
+            /** @var array{ok: bool, error?: string, response?: array<string, mixed>} $testResult */
+            $testResult = (self::$kdvProvisionCallerForTests)($body);
+
+            return $testResult;
+        }
+
         $url = (string) ShopApp::config('kdv_provision_url');
         $apiKey = (string) (self::config()['kdv_api_key'] ?? ShopApp::config('kdv_api_key') ?? '');
         if ($url === '') {
