@@ -352,11 +352,11 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 
 ### Install-Prep-Checkliste (Live = Freigabe nötig)
 
-> In MG3 nur Spec. Abhaken bei Live-Lauf (eigene Session / Freigabe-Satz).
+> Spec-Zeilen (P1–P2) ohne Server-Änderung abhakbar. Live-Zeilen (P3–P10, P12 Prep auf Server) nur mit **Freigabe-Satz**.
 
-| # | Schritt | Status Spec |
-|---|---------|-------------|
-| P1 | Hostname `mail.ganz-soft.de` + H2–H10 gelesen | Soll fest |
+| # | Schritt | Status |
+|---|---------|--------|
+| P1 | Hostname `mail.ganz-soft.de` + H2–H10 gelesen | [x] 2026-12-18 · Nachweis unten |
 | P2 | Freien localhost-HTTP-Port wählen (≠ 8080 SearXNG) | Soll: 8081 |
 | P3 | Ordner `/mnt/data/mailcow/{vmail,mysql,redis,backup}` anlegen | Prep |
 | P4 | `git clone` Mailcow nach `/opt/mailcow-dockerized/` · `MAILCOW_HOSTNAME=mail.ganz-soft.de` | Live |
@@ -368,6 +368,16 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | P10 | Smoke lokal: Submission 587 / IMAP 993 von GEX `127.0.0.1` oder Admin-UI | Live |
 | P11 | CRM/SMTP umstellen **nicht** — wartet auf **MG4** | — |
 | P12 | Rollback: Compose down · UFW-Regeln entfernen · nginx Site disable · A zurück — MX war nie gedreht | Prep |
+
+#### P1 — Nachweis (2026-12-18)
+
+| Check | Ergebnis |
+|-------|----------|
+| **H1** Hostname | fest `mail.ganz-soft.de` · Zeile in [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md) |
+| **H2–H10** | gelesen; kein Widerspruch zu Reverse-Proxy, NVMe-B-Volumes, eigener DB, All-Inkl bis MG4/MG5, PTR-Soll, Secrets-Regel |
+| Querverweise | [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) `/mnt/data/mailcow/` · Port-Soll **8081** (P2) |
+| DNS Ist (nur lesen) | `mail.ganz-soft.de` hat **Doppel-A** (All-Inkl + weiterer A) — Bereinigung = **P8** nach Freigabe; MX Apex unverändert All-Inkl (H8) |
+| Nicht in P1 | kein Clone, kein Compose, kein UFW, kein PTR-Schreiben |
 
 ### Was MG3 bewusst nicht macht
 
@@ -400,6 +410,7 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | **2026-12-06** | **ESP-Pfad entfernt.** Default = Mailcow/self-host. Fremdsoftware-Regel global. Alte Brevo-/Postmark-Runbooks ungültig. |
 | **2026-12-18** | **MG2 ✅** SPF/DKIM/DMARC-Soll + Testcheckliste (kein Live-DNS; `ip4` vor MX-Cutover; DMARC `p=none` + eigenes `rua`). |
 | **2026-12-18** | **MG3 ✅** Mailcow Spec/Install-Prep: Host `mail.ganz-soft.de`, Reverse-Proxy, Ports, Storage `/mnt/data/mailcow/`, Backup, Checkliste — **kein** Live-Install, **kein** MX. |
+| **2026-12-18** | **Checkliste P1 ✅** Hostname + H2–H10 bestätigt (Nachweis im MG3-Abschnitt); weiter P2 Spec bzw. Live ab P3 mit Freigabe. |
 
 ---
 
