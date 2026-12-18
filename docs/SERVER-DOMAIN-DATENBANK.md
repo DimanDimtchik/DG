@@ -37,7 +37,7 @@ Instanzen: **gleicher Code** · **eigene DB** · **eigene Instanz-Dateien** (`co
 | **kasse.ganz-soft.de** | w0217246 → **GEX45** (Cutover 2026-12-04) | All-Inkl alt `d0472650` · GEX `kasse_ganz_soft` | Kasse (WordPress Laden-Kasse) | A→GEX · LE bis 2027-03-04 · öffentlich 503 Wartung · DB importiert · WP-Dateien/Plugin fehlen auf Quelle · Cutover: [`KASSE-GEX-CUTOVER.md`](KASSE-GEX-CUTOVER.md) |
 | **license-server.ganz-soft.de** | **GEX45** (Alt: w0217246) | **`license_ganz_soft`** (Alt: `d048ba6c`) | Lizenzserver | LicenseGuard + KDV · Cutover [`LICENSE-SERVER-GEX-CUTOVER.md`](LICENSE-SERVER-GEX-CUTOVER.md) ✅ 2026-12-04 |
 | **wg.ganz-soft.de** | w0217246 | — | WG-Tool | Experiment |
-| **`{id}.ganz-soft.de`** | **GEX45** (Soll DS5) | eigene Instanz-DB | CRM Auto-Subdomain | Kunde ohne eigene Domain · Spec [`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md) · Wildcard-A → GEX · LE pro Host · **kein** Live ohne Freigabe |
+| **`{id}.ganz-soft.de`** | **GEX45** (Wildcard live NP3 ✅) | eigene Instanz-DB | CRM Auto-Subdomain | Kunde ohne eigene Domain · Spec [`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md) · Wildcard-A/AAAA → GEX · LE pro Host |
 
 ---
 
