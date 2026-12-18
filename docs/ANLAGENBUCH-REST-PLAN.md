@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: PSD2 · neuer Kontenrahmen · E-Bilanz/KSt/GewSt · degressive/Sonder-AfA · Sammelposten · Anschaffungsrechner→Inventar.
 
-Stand: **2026-12-18** — **AF0–AF9 ✅** · weiter **AF10**.
+Stand: **2026-12-18** — **AF0–AF10 ✅** (Closeout).
 
 ---
 
@@ -49,7 +49,7 @@ Stand: **2026-12-18** — **AF0–AF9 ✅** · weiter **AF10**.
 | AF7 | [x] 2026-12-18 AfA-Vorschau → Ledger buchen |
 | AF8 | [x] 2026-12-18 Abgang/Verkauf → Ledger `source=asset_disposal` |
 | AF9 | [x] 2026-12-18 Jahresabschluss-Checkliste / Deep-Link |
-| AF10 | [ ] Closeout Docs + TODOS + Smoke-Checkliste Mensch |
+| AF10 | [x] 2026-12-18 Closeout Docs + TODOS + Smoke-Checkliste Mensch |
 
 Token: 🟢 Docs · 🟡 Service/UI · 🔴 Ops/Ledger/Jahr
 
@@ -158,7 +158,7 @@ Keine degressive AfA, keine Sonder-AfA, kein Sammelposten in Welle 1.
 | **AF7** | ✅ AfA-Vorschau (Tabelle Beträge/Konten) → Button buchen → `source=depreciation`; Blockade wenn Jahr `closed`; Idempotenz je Anlage+Jahr. Selftest. | 🟡🔴 | unten |
 | **AF8** | ✅ Abgang: Status `disposed`, Vorschau Restbuchwert/Buchungssätze → bestätigen → `source=asset_disposal`. Keine AfA nach Abgang. Selftest. | 🟡🔴 | unten |
 | **AF9** | ✅ `FiscalCloseService`-Checkliste: Punkt „AfA prüfen/freigeben“ mit Link zur Anlagenbuch-Seite (Jahr-Filter); `closeYear` unverändert ohne Auto-AfA. | 🟡 | unten |
-| **AF10** | Closeout: Statushaken; `TODOS.md` / D1 / ARTIKEL-Zeile; Smoke-Checkliste Mensch; keine Secrets. | 🟢 | unten |
+| **AF10** | ✅ Closeout: Statushaken; `TODOS.md` / D1 / ARTIKEL-Zeile; Smoke-Checkliste Mensch; keine Secrets. | 🟢 | ✅ 2026-12-18 |
 
 ---
 
@@ -348,5 +348,46 @@ Ziel: Welle 1 Anlagenbuch ist dokumentiert und abnahmefähig.
 
 ## Serie
 
-**AF0–AF9 ✅.** Nächster Chat: **AF10** (Closeout Docs + Smoke-Checkliste Mensch).  
-Prompt AF10 oben 1:1 kopieren.
+**AF0–AF10 ✅ geschlossen.** Kein neuer AF*-Startprompt.  
+Weiter: **C3 / IC8–IC11** · LDAP LT9b–d · ERiC/C1 · optional L10.  
+Außerhalb Welle 1: degressive/Sonder-AfA/Sammelposten · E-Bilanz/KSt/GewSt (D1 Rest) — eigener Auftrag.
+
+## AF10 — Closeout
+
+> Nur Docs. Kein Feature-PHP. Keine Secrets.  
+> **Erledigt 2026-12-18.**
+
+### Checklist
+
+1. [x] Alle AF0–AF10 Statushaken `[x]`.
+2. [x] [`TODOS.md`](TODOS.md): Anlagenbuch-Welle 1 geschlossen; Next ohne AF*-Default.
+3. [x] [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md) D1-Zeile Anlagenbuch **AF0–AF10 ✅**.
+4. [x] [`ARTIKEL-EIGENSCHAFTEN-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-PLAN.md) Anlagenbuch-Zeile **AF0–AF10 ✅**.
+5. [x] `docs/buchhaltung-todo.html` §9 Anlagenbuch auf erledigt.
+6. [x] Smoke-Checkliste Mensch (unten) notiert; Abnahme nach Deploy/Merge.
+
+### Smoke-Checkliste Mensch (Dev `ganz-om.de`)
+
+Eingeloggt unter Buchhaltung → Anlagenbuch. Stichprobe nach Deploy von AF0–AF9-Code:
+
+| # | Stichprobe | Erwartung |
+|---|------------|-----------|
+| 1 | Seite `/app?page=buchhaltung-anlagenbuch` | Liste lädt; Katalog-UI (Header/Panel/Tabelle); Filter Status/Jahr bedienbar |
+| 2 | Neue Anlagenkarte anlegen (manuell) | Formular speichert; Karte in Liste; kein Ledger allein durch Speichern |
+| 3 | Optional: Artikel zuordnen | Prefill Preset/ND möglich; Hinweis ohne Plan-Codes; keine Auto-AfA |
+| 4 | Optional: Vorschlag aus gebuchtem Eingangsbeleg | Bestätigung legt Karte mit Herkunftsbeleg an; Ablehnen legt nichts an |
+| 5 | AfA-Vorschau für ein offenes Jahr → freigeben | Vorschau zeigt Beträge/Konten; nach Bestätigung Postings `source=depreciation`; zweite Freigabe gleiches Jahr blockiert/idempotent |
+| 6 | Geschlossenes Geschäftsjahr | Keine neue AfA-Freigabe |
+| 7 | Abgang/Verkauf Stichprobe | Vorschau Restbuchwert → bestätigen → Status abgegangen + Ledger `source=asset_disposal`; danach keine weitere AfA |
+| 8 | Jahresabschluss-Checkliste | Punkt „AfA prüfen/freigeben“ mit Link zum Anlagenbuch (Jahr); `closeYear` bucht AfA nicht still |
+
+Offline-Selftests (Agent/CI, kein Ersatz für UI-Smoke): `bin/anlagenbuch-af2-selftest.php` … `bin/anlagenbuch-af9-selftest.php`.
+
+### Kurzfazit AF10
+
+| Feld | Wert |
+|------|------|
+| Serie | **AF0–AF10 ✅** (Karte · lineare AfA/GWG/IT · Beleg-Vorschlag · Ledger-AfA · Abgang · Abschluss-Checkliste) |
+| Persistenz | Migration `175_fixed_assets.sql` · Events + Unique Anlage+Jahr |
+| GoBD | Keine stille Karte · keine Auto-AfA · Vorschau → Freigabe → Ledger |
+| Offen außerhalb AF* | Degressive/Sonder-AfA/Sammelposten · E-Bilanz/KSt/GewSt · PSD2 |
