@@ -14,6 +14,13 @@ final class ShopStripe
     /** @var string|null Override Fail-Queue für Selftests (Temp-Pfad). */
     private static ?string $failQueuePathForTests = null;
 
+    /**
+     * Nur Selftests: Mail-Versand ersetzen (kein echtes mail()).
+     *
+     * @var (callable(string, string, string, string): bool)|null
+     */
+    private static $mailSenderForTests = null;
+
     /** @return array<string, mixed> */
     public static function config(): array
     {
@@ -40,6 +47,16 @@ final class ShopStripe
     public static function useFailQueuePathForTests(?string $path): void
     {
         self::$failQueuePathForTests = $path;
+    }
+
+    /**
+     * Nur Selftests: Mail-Sender setzen bzw. zurücksetzen.
+     *
+     * @param (callable(string, string, string, string): bool)|null $sender to, subject, body, headers → ok
+     */
+    public static function useMailSenderForTests(?callable $sender): void
+    {
+        self::$mailSenderForTests = $sender;
     }
 
     public static function isConfigured(): bool
@@ -486,8 +503,9 @@ final class ShopStripe
                 is_array($existing['keys'] ?? null) ? $existing['keys'] : [],
                 $keys
             )));
-            // attempts / status / alerted bleiben (Worker/Alert später)
+            // attempts / status bleiben (Worker SP4); Alert nur wenn noch nicht alerted
             self::writeFailQueueRecord($record);
+            $record = self::alertProvisionFailOnce($record);
 
             return ['ok' => true, 'queued' => true, 'record' => $record];
         }
@@ -503,8 +521,110 @@ final class ShopStripe
             'payload' => $payload,
         ];
         self::writeFailQueueRecord($record);
+        $record = self::alertProvisionFailOnce($record);
 
         return ['ok' => true, 'queued' => true, 'record' => $record];
+    }
+
+    /**
+     * Einmaliger Admin-Alert je Fail-Keys: Log + Mail (kein Cloud-ESP).
+     * Idempotent über record.alerted — Stripe-Retries erzeugen keinen Alert-Sturm.
+     *
+     * @param array<string, mixed> $record
+     * @return array<string, mixed>
+     */
+    public static function alertProvisionFailOnce(array $record): array
+    {
+        if (!empty($record['alerted'])) {
+            return $record;
+        }
+
+        $keys = [];
+        foreach (is_array($record['keys'] ?? null) ? $record['keys'] : [] as $key) {
+            if (is_string($key) && $key !== '') {
+                $keys[] = $key;
+            }
+        }
+        $payload = is_array($record['payload'] ?? null) ? $record['payload'] : [];
+        $sessionId = trim((string) ($payload['stripe_session_id'] ?? ''));
+        if ($sessionId === '' && $keys !== []) {
+            $sessionId = $keys[0];
+        }
+        $error = self::sanitizeFailQueueError((string) ($record['error'] ?? ''));
+        $to = self::provisionFailAlertEmail();
+        $mailSent = false;
+        $mailSkipped = $to === '';
+
+        if (!$mailSkipped) {
+            $mailSent = self::sendProvisionFailAlertMail($to, $sessionId, $error, $keys);
+        }
+
+        self::logEvent('provision_fail_alert', $sessionId !== '' ? $sessionId : 'unknown', [
+            'keys' => $keys,
+            'error' => $error,
+            'mail_to' => $mailSkipped ? null : $to,
+            'mail_sent' => $mailSent,
+            'mail_skipped' => $mailSkipped,
+            'queue' => 'stripe-provision-fail-queue',
+        ]);
+
+        $record['alerted'] = true;
+        $record['alerted_at'] = date('c');
+        $record['alert_mail_sent'] = $mailSent;
+        if ($mailSkipped) {
+            $record['alert_mail_skipped'] = true;
+        }
+        self::writeFailQueueRecord($record);
+
+        return $record;
+    }
+
+    /** Konfigurierbare Admin-Adresse (stripe.local → app provision_fail_alert_email → contact_email). */
+    public static function provisionFailAlertEmail(): string
+    {
+        $fromStripe = trim((string) (self::config()['provision_fail_alert_email'] ?? ''));
+        if ($fromStripe !== '' && filter_var($fromStripe, FILTER_VALIDATE_EMAIL)) {
+            return $fromStripe;
+        }
+        $fromApp = trim((string) ShopApp::config('provision_fail_alert_email', ''));
+        if ($fromApp !== '' && filter_var($fromApp, FILTER_VALIDATE_EMAIL)) {
+            return $fromApp;
+        }
+        $contact = trim((string) ShopApp::config('contact_email', ''));
+        if ($contact !== '' && filter_var($contact, FILTER_VALIDATE_EMAIL)) {
+            return $contact;
+        }
+
+        return '';
+    }
+
+    /**
+     * @param list<string> $keys
+     */
+    private static function sendProvisionFailAlertMail(string $to, string $sessionId, string $error, array $keys): bool
+    {
+        $subject = 'Shop: CRM-Einrichtung nach Zahlung fehlgeschlagen';
+        $primary = $sessionId !== '' ? $sessionId : ($keys[0] ?? 'unbekannt');
+        $body = "Zahlung war erfolgreich, die CRM-Einrichtung ist fehlgeschlagen.\n\n"
+            . 'Session: ' . $primary . "\n"
+            . 'Fehler: ' . $error . "\n\n"
+            . "Der Fall liegt in der Wiederholungs-Warteschlange (shop/storage).\n";
+
+        $from = trim((string) ShopApp::config('contact_email', ''));
+        if ($from === '' || !filter_var($from, FILTER_VALIDATE_EMAIL)) {
+            $host = parse_url((string) (self::config()['public_base_url'] ?? ''), PHP_URL_HOST);
+            $from = 'noreply@' . (is_string($host) && $host !== '' ? $host : 'ganz-soft.de');
+        }
+        $headers = 'MIME-Version: 1.0' . "\r\n"
+            . 'Content-Type: text/plain; charset=UTF-8' . "\r\n"
+            . 'From: ' . $from . "\r\n"
+            . 'X-Mailer: DG-Shop';
+
+        if (self::$mailSenderForTests !== null) {
+            return (bool) (self::$mailSenderForTests)($to, $subject, $body, $headers);
+        }
+
+        return @mail($to, $subject, $body, $headers);
     }
 
     /**

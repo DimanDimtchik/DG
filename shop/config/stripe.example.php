@@ -17,4 +17,6 @@ return [
     'public_base_url' => 'https://shop.ganz-soft.de',
     // Bearer-Key für POST dg.ganz-om.de/api/kdv/provision
     'kdv_api_key' => 'CHANGE_ME',
+    // Admin-Alert bei Provision-Fail nach Zahlung (leer → app.php provision_fail_alert_email / contact_email)
+    'provision_fail_alert_email' => '',
 ];
