@@ -267,34 +267,45 @@ switch ($path) {
             $sess = ShopStripe::retrieveSession($sessionId);
             if ($sess['ok'] && (($sess['data']['payment_status'] ?? '') === 'paid' || ($sess['data']['status'] ?? '') === 'complete')) {
                 $ok = true;
-                $message = 'Zahlung bestätigt. Die Einrichtung Ihres CRM startet automatisch; Sie erhalten eine E-Mail.';
-                // Best-effort provision if webhook delayed
+                $message = 'Zahlung bestätigt. Die Einrichtung Ihres CRM startet automatisch.';
+                // Best-effort provision if webhook delayed (idempotent)
                 $prov = ShopStripe::provisionFromSession($sess['data'] ?? []);
+                $installUrl = null;
                 $loginUrl = null;
                 $crmDomain = null;
                 if (!$prov['ok']) {
-                    $message .= ' (Hinweis: Einrichtung folgt in Kürze – Support: ' . $contactEmail . ')';
+                    $message .= ' Die Installationsseite folgt in Kürze – Support: ' . $contactEmail . '.';
                 } else {
-                    $provResp = is_array($prov['response'] ?? null) ? $prov['response'] : [];
+                    $provResp = ShopStripe::normalizeProvisionResponse(
+                        is_array($prov['response'] ?? null) ? $prov['response'] : []
+                    );
+                    $installUrl = ShopStripe::extractInstallUrl($provResp);
                     $loginUrl = trim((string) ($provResp['login_url'] ?? ''));
                     $crmDomain = trim((string) ($provResp['domain'] ?? ''));
+                    if ($installUrl === '') {
+                        $installUrl = null;
+                    }
                     if ($loginUrl === '') {
                         $loginUrl = null;
                     }
                     if ($crmDomain === '') {
                         $crmDomain = null;
                     }
-                    if ($loginUrl !== null) {
-                        $message = 'Zahlung bestätigt. Ihr CRM ist unter der zugewiesenen Adresse erreichbar (Anmeldung siehe unten).';
+                    if ($installUrl !== null) {
+                        $message = 'Zahlung bestätigt. Öffnen Sie die Installationsseite, um Ihr CRM einzurichten.';
+                    } elseif ($loginUrl !== null) {
+                        $message = 'Zahlung bestätigt. Ihr CRM ist unter der zugewiesenen Adresse erreichbar.';
                     }
                 }
                 unset($_SESSION['shop_checkout_draft']);
             } else {
                 $message = $sess['error'] ?? 'Zahlung noch nicht bestätigt. Bitte Seite in einer Minute neu laden.';
+                $installUrl = null;
                 $loginUrl = null;
                 $crmDomain = null;
             }
         } else {
+            $installUrl = null;
             $loginUrl = null;
             $crmDomain = null;
         }
@@ -303,6 +314,7 @@ switch ($path) {
             'ok' => $ok,
             'message' => $message,
             'sessionId' => $sessionId,
+            'installUrl' => $installUrl ?? null,
             'loginUrl' => $loginUrl ?? null,
             'crmDomain' => $crmDomain ?? null,
             'marketingUrl' => $marketingUrl,
