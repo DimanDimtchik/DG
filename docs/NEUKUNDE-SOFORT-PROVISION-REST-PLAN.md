@@ -5,7 +5,7 @@
 > Vorhanden (nicht neu erfinden): Auto-Host [`KUNDE-SUBDOMAIN-REST-PLAN.md`](KUNDE-SUBDOMAIN-REST-PLAN.md) **DS0–DS8 ✅** · DNS/TLS Spec [`KUNDE-SUBDOMAIN-DS5-DNS-TLS.md`](KUNDE-SUBDOMAIN-DS5-DNS-TLS.md) · KDV/GEX [`KDV-BETREIBER-REST-PLAN.md`](KDV-BETREIBER-REST-PLAN.md) **KB13/SI*** · Shared Core [`SHARED-CORE-REST-PLAN.md`](SHARED-CORE-REST-PLAN.md) · Shop [`SHOP-TODO.md`](SHOP-TODO.md) · Install-Interview [`INSTALL-IMPORT-MIGRATION-REST-PLAN.md`](INSTALL-IMPORT-MIGRATION-REST-PLAN.md) **IM*** ✅.  
 > **Nicht** diese Serie: IQ-Produktiv-Cutover-Ops als Selbstzweck ([`IQ-C3-CUTOVER-REST-PLAN.md`](IQ-C3-CUTOVER-REST-PLAN.md) IC*) · ERiC · LDAP-Gerätetest · Domainverkauf/Registrar · On-Prem-SSH-Install auf Kundenrechnern · Cloud-ESP.
 
-Stand: **2026-12-18** — **NP0 ✅** · **NP1 ✅** · **NP2–NP11** offen.
+Stand: **2026-12-18** — **NP0 ✅** · **NP1 ✅** · **NP2 ✅** · **NP3–NP11** offen.
 
 ---
 
@@ -60,7 +60,7 @@ Stand: **2026-12-18** — **NP0 ✅** · **NP1 ✅** · **NP2–NP11** offen.
 |----|--------|
 | NP0 | [x] 2026-12-17 Plan + TODOS-Verweis |
 | NP1 | [x] 2026-12-18 Ist-Lücke Shop→KDV→GEX→DNS/TLS→install.php |
-| NP2 | [ ] Soll-Ablauf A/B + Abnahmekriterien (Docs) |
+| NP2 | [x] 2026-12-18 Soll-Ablauf A/B + Abnahmekriterien (Docs) |
 | NP3 | [ ] Live Wildcard `*.ganz-soft.de` → GEX (Freigabe) |
 | NP4 | [ ] Auto-MariaDB + Instanz-Locals bei GEX-Provision |
 | NP5 | [ ] Live-Apply Default nach Kauf (nicht nur Dry-Run) |
@@ -125,15 +125,51 @@ Token: 🟢 Docs · 🟡 Code · 🔴 Ops/Freigabe
 
 ---
 
-## Abnahme (für NP2/NP9/NP10)
+## Soll-Ablauf + Abnahme (NP2)
 
-| # | Kriterium |
-|---|-----------|
-| A1 | Install-URL ist `https://…/install.php` (öffentliches DNS). |
-| A2 | Unerfahrener Nutzer braucht **kein** internes Wissen (kein Hosts, kein SSH, kein Host-Header). |
-| A3 | Nach Bestellung Weg A: Hülle+DB stehen; Wizard erreichbar (TTL/LE-Propagation kurz erlaubt). |
-| A4 | Weg B: klare DNS-Anleitung; solange DNS falsch → kein „Installation kaputt“, sondern Wartezustand. |
-| A5 | Doppelter Webhook legt keine zweite Instanz an. |
+> Verdichtung **2026-12-18**. Messlatte für NP9/NP10 und für Code ab NP3–NP8.  
+> **Goldstandard:** Kunde klickt die Install-URL im normalen Browser — ohne Hosts-Datei, Tunnel, Host-Header, SSH oder internes Wissen.
+
+### Weg A · Unsere Adresse (`{id}.ganz-soft.de`)
+
+| # | Wer | Soll-Schritt | Ergebnis für den Kunden |
+|---|-----|--------------|-------------------------|
+| A-1 | Kunde | Bestellt CRM im Shop; Domain leer / „bei euch“ | Bestellung bezahlt |
+| A-2 | System | Eine Provision (idempotent) · GEX-Hülle · MariaDB+Locals · vHost · TLS sobald Wildcard greift | Instanz vorbereitet |
+| A-3 | System | Shop-Success / Mail / KDV-Akte zeigen **Install-URL** `https://{id}.ganz-soft.de/install.php` | Link sichtbar |
+| A-4 | Kunde | Öffnet den Link im normalen Browser (TTL/LE kurz erlaubt, Minuten) | Wizard `/install.php` ohne Fehlerseite |
+| A-5 | Kunde | Führt Install-Interview durch · danach Login | CRM nutzbar |
+
+**Voraussetzung Infrastruktur (Ops, nicht Kundenschritt):** Live-Wildcard `*.ganz-soft.de` → GEX (NP3). Ohne Wildcard greift Weg A öffentlich nicht — dann ist Abnahme A **nicht** erfüllt.
+
+### Weg B · Eigene Domain/Subdomain
+
+| # | Wer | Soll-Schritt | Ergebnis für den Kunden |
+|---|-----|--------------|-------------------------|
+| B-1 | Kunde | Bestellt CRM; nennt FQDN (z. B. `crm.firma.de`) | Bestellung bezahlt |
+| B-2 | System | Provision plant/legt GEX-Hülle unter diesem FQDN an · Status **DNS ausstehend** · klare Anleitung: A (+ bewusstes www) auf GEX-IP; MX/TXT Apex oft lassen | Kunde weiß, was zu setzen ist |
+| B-3 | Kunde | Setzt DNS beim eigenen Registrar/Provider (nur DNS, **kein** SSH) | A-Record zeigt auf GEX |
+| B-4 | System | Poll/Check: A = GEX → LE · Install freigeben · Status grün | Kein „kaputt“, solange DNS falsch |
+| B-5 | System | Install-URL `https://{fqdn}/install.php` in Success/Mail/Akte | Link sichtbar |
+| B-6 | Kunde | Öffnet Link im normalen Browser · Wizard · Login | CRM nutzbar |
+
+**Nicht erlaubt als Abnahme:** Hosts-Datei, SSH-Tunnel, `curl -H Host:…`, interne Test-IPs als „fertig“. Das ist Ops-Debug, kein Produktnachweis.
+
+### Abnahmekriterien (Checkliste)
+
+| # | Kriterium | Prüfen in |
+|---|-----------|-----------|
+| A1 | Install-URL ist `https://…/install.php` über **öffentliches** DNS. | NP9 / NP10 |
+| A2 | Unerfahrener Nutzer braucht **kein** internes Wissen (kein Hosts, kein SSH, kein Host-Header, kein Tunnel). | NP9 / NP10 |
+| A3 | Nach Bestellung Weg A: Hülle+DB stehen; Wizard erreichbar (TTL/LE-Propagation kurz erlaubt). | NP9 (nach NP3–NP6) |
+| A4 | Weg B: klare DNS-Anleitung; solange DNS falsch → Wartezustand, nicht „Installation kaputt“. | NP7 / NP8 · Smoke NP10 |
+| A5 | Doppelter Webhook / Retry legt **keine** zweite Instanz an. | NP6 |
+| A6 | Weg A ohne Wildcard live = Abnahme **offen** (nicht mit Einzel-A-Probe kaschieren). | NP3 · NP9 |
+| A7 | Endnutzer-Texte ohne Plan-Codes; Install-Link prominent (nicht nur Login-URL). | NP8 · NP6 |
+
+### Was NP2 bewusst nicht liefert
+
+Kein Live-Ops, kein PHP, kein Wildcard, kein Shop-Code. Nur Soll-Ablauf und Messlatte — Umsetzung NP3–NP10.
 
 ---
 
@@ -256,6 +292,6 @@ Kein Live-Ops. Status NP11 [x]. PR ohne Merge.
 
 ## Serie
 
-**Start:** NP0 ✅ · **NP1 ✅**. Nächster Prompt: **NP2**.  
+**Start:** NP0–NP2 ✅. Nächster Prompt: **NP3** (Live-Wildcard — nur mit Freigabe).  
 Live-DNS/Apply/All-Inkl-Löschen nur mit Freigabe-Satz (NP3/NP9/NP10).  
 IQ-Cutover-Ops nicht mit NP* vermischen, außer NP10 bewusst als Weg-B-Smoke.
