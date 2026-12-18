@@ -272,6 +272,7 @@ spl_autoload_register(static function (string $class): void {
         'ArticleFixedAssetHooks' => '/src/Accounting/Acquisition/ArticleFixedAssetHooks.php',
         'FixedAssetRepository' => '/src/Accounting/Acquisition/FixedAssetRepository.php',
         'FixedAssetService' => '/src/Accounting/Acquisition/FixedAssetService.php',
+        'FixedAssetDepreciationCalculator' => '/src/Accounting/Acquisition/FixedAssetDepreciationCalculator.php',
         'ChartAccountCatalogNameCorrections' => '/src/Accounting/ChartAccountCatalogNameCorrections.php',
         'ChartAccountNameRepair' => '/src/Accounting/ChartAccountNameRepair.php',
         'ChartAccountApi' => '/src/Accounting/ChartAccountApi.php',
