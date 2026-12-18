@@ -76,7 +76,7 @@ Rollback Web-A (PB3a): Mail oft unberührt, weil MX nie mitgedreht wurde.
 
 ## Bewusst später (nicht PB3c / nicht PB4)
 
-- Phase-2-Versand (**MG1 ✅** Default Mailcow/self-host · **MG2 ✅** Auth-Soll + Live `ganz-om.de` · **MG3 ✅** Spec/Install-Prep · **MG4 ✅** CRM-Probe Dev · **MG5 Spec ✅** · MG5-Live offen) — [`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md)  
+- Phase-2-Versand (**MG1–MG4 ✅** · **MG5 Live ✅** MX `ganz-om.de` → `mail.ganz-soft.de` · C9/C10 offen) — [`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md)  
 - Spamhaus/IP-Reputation der GEX-IP für **unauthentifiziertes** Senden (weiter vermeiden)  
 - Shop-/Kassen-Mail Sonderfälle (eigene Pläne)
 

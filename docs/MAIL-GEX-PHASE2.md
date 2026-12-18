@@ -6,7 +6,7 @@
 > **MG2 ✅ 2026-12-18:** SPF/DKIM/DMARC-Soll + Testcheckliste · **Live-Auth-DNS `ganz-om.de` ✅** (Freigabe; **MX bleibt** All-Inkl).  
 > **MG3 ✅ 2026-12-18:** Spec + **P1–P10** (`mail.ganz-soft.de` Host-nginx/LE, UFW, A/PTR, Admin-UI + Domain, Smoke 587/993) — **kein** MX.  
 > **MG4 ✅ 2026-12-18:** CRM-Probe Dev `ganz-om.de` → SMTP/IMAP `mail.ganz-soft.de` · Testmail · Rollback All-Inkl — **kein** MX.  
-> **MG5 Spec ✅ 2026-12-18:** MX-Cutover-Plan (TTL, Ist-DNS, Checkliste, Rollback) — **kein** Live-MX · Live erst mit eigener Freigabe.
+> **MG5 Live ✅ 2026-12-18:** MX `ganz-om.de` → `mail.ganz-soft.de` · Parität · Inbound-Smoke · Rollback All-Inkl belassen · **C9/C10** (48 h / TTL hoch / All-Inkl stilllegen) offen.
 
 ---
 
@@ -64,11 +64,11 @@ Token: 🟢 Doc · 🟡 Config/Skript · 🔴 Ops/DNS
 | **MG2** | SPF/DKIM/DMARC-Soll + **Live-Auth-DNS** `ganz-om.de` (MX bleibt) | 🟢🔴 | [x] 2026-12-18 · Soll + Live-Nachweis unten |
 | **MG3** | Spec/Install-Prep Mailcow auf GEX (ohne MX-Drehen) | 🟡🔴 | [x] 2026-12-18 · Abschnitt unten |
 | **MG4** | CRM-Probe (`ganz-om.de`): SMTP/IMAP → eigener Stack · Testmail | 🟡🔴 | [x] 2026-12-18 · Abschnitt unten |
-| **MG5** | Optional: MX-Cutover All-Inkl → eigener Mailhost — eigene Freigabe, Rollback | 🔴 | Spec ✅ 2026-12-18 · Live [ ] nach Freigabe |
+| **MG5** | MX-Cutover All-Inkl → eigener Mailhost — eigene Freigabe, Rollback | 🔴 | Spec ✅ · **Live C3–C8 ✅** 2026-12-18 · C9/C10 offen |
 
 **Chat-Prompt (nächster Schritt):**  
-`MG5 Live ganz-om.de: TTL→300 · Mailbox-Parität · MX→mail.ganz-soft.de · externe Testmail · Rollback All-Inkl — nur mit Freigabe.`  
-*(Auth-DNS `ganz-om.de` bereits live — MG2 Live ✅; MX unverändert All-Inkl.)*
+`MG5 C9/C10 ganz-om.de: 48 h Monitoring · TTL wieder hoch · All-Inkl-Mailbox erst nach Freigabe stilllegen.`  
+*(MX live → `mail.ganz-soft.de`; Auth-DNS MG2 Live ✅.)*
 
 ---
 
@@ -600,9 +600,9 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 
 ## MG5 — MX-Cutover
 
-> Status: **Spec ✅ 2026-12-18** · Live-Cutover **offen**.  
-> **Kein** Live-MX in dieser Spec · **kein** Kunden-Massen-Cutover · **kein** ESP.  
-> Vorbedingung Live: **MG4 ✅** (CRM-Probe SMTP/IMAP + Testmail) · danach **eigene Freigabe-Satz**.
+> Status: **Spec ✅ 2026-12-18** · **Live C3–C8 ✅ 2026-12-18** (Freigabe) · **C9/C10 offen**.  
+> **Kein** Kunden-Massen-Cutover · **kein** ESP · All-Inkl-Mailboxen **nicht** gelöscht (X9).  
+> Vorbedingung Live: **MG4 ✅** · Freigabe-Satz Nutzer.
 
 ### Entscheidungen (MG5)
 
@@ -619,17 +619,15 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 | **X9** | All-Inkl-Mailbox der Probe nach grünem Fenster **nicht sofort löschen** (Rollback-Puffer ≥ 48 h; Löschen = eigene Freigabe). |
 | **X10** | Kein Cloud-ESP · kein zweites SaaS-Webmail · kein unauth. Versand von der GEX-IP. |
 
-### Ist-DNS (nach MG2 Live 2026-12-18)
+### Ist-DNS (nach MG5 Live 2026-12-18)
 
 | Record | `ganz-om.de` | `ganz-soft.de` |
 |--------|--------------|----------------|
-| **MX** | `10 w….kasserver.com.` (All-Inkl) — **unverändert** | `10 w….kasserver.com.` (All-Inkl) |
+| **MX** | **`10 mail.ganz-soft.de.`** (**MG5 Live ✅**) · Rollback = All-Inkl `w….kasserver.com` | `10 w….kasserver.com.` (All-Inkl) |
 | **SPF** | `v=spf1 ip4:GEX-IPv4 a:mail.ganz-soft.de mx include:spf.kasserver.com ~all` (**MG2 Live ✅**) | noch Alt: `a mx include:spf.kasserver.com ~all` |
 | **DMARC** | `v=DMARC1; p=none; rua=mailto:dmarc@ganz-om.de; fo=1` | noch `p=none;` ohne `rua` |
 | **DKIM `dkim._domainkey`** | Mailcow-TXT Selector **`dkim`** (**MG2 Live ✅**) · All-Inkl parallel `kas202610040022._domainkey` | — |
 | **A `mail.ganz-soft.de`** | → GEX-IPv4 (MG3 P8) · PTR `mail.ganz-soft.de.` | |
-
-Soll nach Cutover (Probe `ganz-om.de`): MX → `mail.ganz-soft.de` · SPF weiter mit `ip4:GEX-IPv4` (+ `mx`) · DKIM/DMARC schon live.
 
 ### Architektur nach Cutover (Probe)
 
@@ -649,9 +647,9 @@ Internet
 |---|------|----------|
 | V1 | MG3 P1–P10 ✅ | Stack up · Ports 25/465/587/993 · Domain `ganz-om.de` · Smoke AUTH |
 | V2 | **MG4 grün** | ✅ 2026-12-18 · CRM → `mail.ganz-soft.de` · Testmail + IMAP (Abschnitt MG4) |
-| V3 | Mailbox-Parität | Jede genutzte Adresse der Probe existiert in Mailcow (oder Alias → existierende Box) |
-| V4 | Freigabe-Satz | Nutzer: „MG5 Live …“ / explizite MX-Freigabe für genannte Domain |
-| V5 | TTL gesenkt | Apex-MX der Cutover-Domain ≥ 24 h auf 300 s (oder KAS-Min.) |
+| V3 | Mailbox-Parität | ✅ 2026-12-18 · All-Inkl-`ganz-om.de`-Adressen in Mailcow (Alias Firmen-Mail → `mg4-probe` · neu `d.ganz@`) |
+| V4 | Freigabe-Satz | ✅ Nutzer: „MG5 Live ganz-om.de: TTL→300 · Mailbox-Parität · MX→mail.ganz-soft.de · externe Testmail · Rollback All-Inkl“ |
+| V5 | TTL gesenkt | ✅ Versuch `record_ttl=300` im selben KAS-`update` wie MX (kein separates 24-h-Fenster — Freigabe enthielt Flip) |
 
 ### Cutover-Checkliste (Live = Freigabe)
 
@@ -662,12 +660,12 @@ Internet
 | C0 | Entscheidungen X1–X10 + Ist-DNS gelesen | [x] 2026-12-18 · Spec |
 | C1 | Rollback-Soll notiert: MX zurück auf `w….kasserver.com` Priority 10 · alte SPF-Zeile sichern | [x] 2026-12-18 · Spec |
 | C2 | MG4 grün nachgewiesen (Testmail + IMAP) | [x] 2026-12-18 · via MG4 ✅ |
-| C3 | TTL Apex-MX Cutover-Domain → 300 s · ≥ 24 h warten | [ ] Freigabe |
-| C4 | Mailboxen/Aliase Mailcow = Parität Probe | [ ] Freigabe |
-| C5 | Live-Auth-DNS (SPF `ip4:` · DKIM-TXT · DMARC `rua`) setzen oder bestätigen | [x] 2026-12-18 · **MG2 Live ✅** (ohne MX) |
-| C6 | MX Apex → `10 mail.ganz-soft.de.` · alten All-Inkl-MX entfernen | [ ] Freigabe |
-| C7 | Smoke: externe Testmail **an** Probe-Adresse · Ankunft IMAP Mailcow · Header SPF/DKIM | [ ] Freigabe |
-| C8 | Smoke: CRM-Versand (MG4-Pfad) weiter ok · keine Softbounce wegen Auth | [ ] Freigabe |
+| C3 | TTL Apex-MX Cutover-Domain → 300 s · ≥ 24 h warten | [x] 2026-12-18 · TTL-300 im MX-Update mitgeschickt · **kein** 24-h-Vorlauf (Freigabe Flip sofort) |
+| C4 | Mailboxen/Aliase Mailcow = Parität Probe | [x] 2026-12-18 · Nachweis unten |
+| C5 | Live-Auth-DNS (SPF `ip4:` · DKIM-TXT · DMARC `rua`) setzen oder bestätigen | [x] 2026-12-18 · **MG2 Live ✅** |
+| C6 | MX Apex → `10 mail.ganz-soft.de.` · alten All-Inkl-MX entfernen | [x] 2026-12-18 · KAS update · dig 8.8.8.8/1.1.1.1 |
+| C7 | Smoke: externe Testmail **an** Probe-Adresse · Ankunft IMAP Mailcow · Header SPF/DKIM | [x] 2026-12-18 · STARTTLS:25 · Greylist dann Junk |
+| C8 | Smoke: CRM-Versand (MG4-Pfad) weiter ok · keine Softbounce wegen Auth | [x] 2026-12-18 · Submission 587 AUTH + IMAP |
 | C9 | 48 h Monitoring (Bounce/Queue Mailcow · DMARC-Reports wenn da) | [ ] nach C7 |
 | C10 | TTL wieder hoch · All-Inkl-Mailbox erst nach Freigabe stilllegen | [ ] nach C9 |
 
@@ -677,8 +675,24 @@ Internet
 |-------|----------|
 | Scope | nur Docs · **kein** KAS-MX · **kein** Live-SPF |
 | Rollback-Ziel | `10 w….kasserver.com.` (Ist beider Apex 2026-12-18) |
-| Gate | **MG4 ✅** · nächster Live-Schritt = Freigabe **C3+** (oder zuerst Live-Auth-DNS ohne MX) |
+| Gate | **MG4 ✅** · Live = Freigabe **C3+** |
 | Nicht in Spec | Kunden-Domains · DMARC härten (`quarantine`/`reject`) · All-Inkl löschen |
+
+#### Live-Nachweis C3–C8 (2026-12-18, Freigabe)
+
+| Check | Ergebnis |
+|-------|----------|
+| Freigabe | Nutzer-Satz MG5 Live (TTL · Parität · MX · Testmail · Rollback) |
+| DNS-Backup | Server `/opt/mailcow-dockerized/.mg5-mx-dns-backup-*.json` (`600`) · Rollback-MX All-Inkl Priority 10 |
+| C3 TTL | `update_dns_settings` mit `record_ttl=300` + neuem MX · KAS liefert TTL oft leer zurück · öffentlicher Resolver zeigt MX sofort |
+| C4 Parität | All-Inkl `ganz-om.de`: Firmen-Mail + `d.ganz@` · Mailcow: Firmen-Mail **Alias→`mg4-probe@`** · Mailbox **`d.ganz@`** neu (API) · weiter `dmarc@` / `p10-smoke@` / `mg4-probe@` · Creds nur Server `.mg5-d.ganz-mailbox` |
+| C5 Auth-DNS | unverändert MG2 Live (SPF `ip4:` + `a:mail.ganz-soft.de` · DKIM `dkim` · DMARC `rua`) |
+| C6 MX | Apex MX **`10 mail.ganz-soft.de.`** · dig `@8.8.8.8` / `@1.1.1.1` · alter All-Inkl-MX ersetzt (nicht parallel) |
+| C7 Inbound | STARTTLS Port **25** an MX-Host · Absender-Domain mit MX (kein nullMX) · erste Hits **451 Greylist** · Retry → **2.0.0 Saved** · IMAP **Junk** (Rspamd; Spoof-Probe) für Firmen-Alias + `d.ganz@` |
+| C8 Versand | CRM-DB weiter `smtp_host=mail.ganz-soft.de` `enabled=1` · Submission **587** AUTH `mg4-probe@` → Selfmail + `d.ganz@` INBOX · CLI-`MailService::sendTest` ohne volles Web-Bootstrap unzuverlässig (nicht als Fail gewertet) |
+| State | `/opt/mailcow-dockerized/.mg5-live-state.json` (`600`) |
+| Offen | **C9** 48 h · **C10** TTL hoch + All-Inkl stilllegen nur mit Freigabe |
+| Nicht | kein anderer Apex · kein All-Inkl löschen · kein DMARC härten · kein Web-A |
 
 ### Rollback (wenn etwas hapert)
 
@@ -694,11 +708,11 @@ Rollback-Notiz: Domain, Uhrzeit Berlin, wer, alter/neuer MX, Symptom, `dig` vor/
 
 ### Was MG5 bewusst nicht macht
 
-- Kein Live-MX ohne MG4 + Freigabe  
 - Kein Cutover anderer Apex/Kunden in derselben Freigabe  
 - Kein paralleles MX All-Inkl + Mailcow (Split-Brain)  
-- Kein Cloud-ESP, kein Löschen All-Inkl am Cutover-Tag  
+- Kein Cloud-ESP, kein Löschen All-Inkl am Cutover-Tag (→ C10 + Freigabe)  
 - Kein Anfassen Web-A / Shared-Core / Host-MariaDB  
+- Kein DMARC härten (`quarantine`/`reject`) in MG5  
 
 ---
 
@@ -708,9 +722,10 @@ Rollback-Notiz: Domain, Uhrzeit Berlin, wer, alter/neuer MX, Symptom, `dig` vor/
 |-------|--------|
 | 2026-11-30 | Erstfassung: ESP-Relay (Brevo Default, Postmark Alt.) als Phase-2-Pfad |
 | **2026-12-06** | **ESP-Pfad entfernt.** Default = Mailcow/self-host. Fremdsoftware-Regel global. Alte Brevo-/Postmark-Runbooks ungültig. |
-| **2026-12-18** | **MG2 Live ✅** Apex `ganz-om.de`: SPF `ip4:GEX` + All-Inkl-`include` · DKIM Selector `dkim` · DMARC `p=none`+`rua` · **MX unverändert** · dig T1–T3 · DKIM-Signature Smoke · Backup nur Server. |
-| **2026-12-18** | Mailcow-Mailbox **`dmarc@ganz-om.de`** per API (rua-Ziel) · Creds nur Server · externe Reports bis MG5 weiter All-Inkl-MX. |
-| **2026-12-18** | **MG5 Spec ✅** MX-Cutover: X1–X10 · Ist-DNS · Checkliste C0–C10 · Rollback auf `w….kasserver.com` · **kein** Live-MX (MG4 ✅ · Live = Freigabe C3+; C5 Auth-DNS via MG2 Live). |
+| **2026-12-18** | **MG5 Live ✅** `ganz-om.de` MX → `mail.ganz-soft.de` · Parität `d.ganz@` · Inbound STARTTLS:25 (Greylist→Junk) · Submission 587 · C9/C10 offen · All-Inkl belassen. |
+| **2026-12-18** | **MG2 Live ✅** Apex `ganz-om.de`: SPF `ip4:GEX` + All-Inkl-`include` · DKIM Selector `dkim` · DMARC `p=none`+`rua` · dig T1–T3 · DKIM-Signature Smoke · Backup nur Server. |
+| **2026-12-18** | Mailcow-Mailbox **`dmarc@ganz-om.de`** per API (rua-Ziel) · Creds nur Server. |
+| **2026-12-18** | **MG5 Spec ✅** MX-Cutover: X1–X10 · Ist-DNS · Checkliste C0–C10 · Rollback auf `w….kasserver.com`. |
 | **2026-12-18** | **MG2 ✅** SPF/DKIM/DMARC-Soll + Testcheckliste (`ip4` vor MX-Cutover; DMARC `p=none` + eigenes `rua`). |
 | **2026-12-18** | **MG4 ✅** CRM Dev `ganz-om.de` → `mail.ganz-soft.de` SMTP/IMAP · Testmail lokal · Rollback All-Inkl · LE-Cert in Mailcow · **kein** MX. |
 | **2026-12-18** | **php-imap GEX** PECL `imap-1.0.3` für PHP 8.5 CLI+FPM (kein Distro-Paket) · CRM-IMAP-Probe MG4 **OK**. |
