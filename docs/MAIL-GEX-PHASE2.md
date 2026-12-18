@@ -4,7 +4,8 @@
 > **Plan + Mini-IDs.** Secrets nie committen.  
 > **Korrektur 2026-12-06:** Cloud-ESP (Brevo, Postmark u. Ä.) und fremde SMTP-Relay-SaaS sind **verworfen** — global dieselbe Fremdsoftware-Regel wie KI/Ops.  
 > **MG2 ✅ 2026-12-18:** SPF/DKIM/DMARC-Soll + Testcheckliste für Mailcow/self-host (kein Live-DNS).  
-> **MG3 ✅ 2026-12-18:** Spec + **P1–P10** (`mail.ganz-soft.de` Host-nginx/LE, UFW, A/PTR, Admin-UI + Domain, Smoke 587/993) — **kein** MX · **MG4** nach Freigabe.
+> **MG3 ✅ 2026-12-18:** Spec + **P1–P10** (`mail.ganz-soft.de` Host-nginx/LE, UFW, A/PTR, Admin-UI + Domain, Smoke 587/993) — **kein** MX · **MG4** nach Freigabe.  
+> **MG5 Spec ✅ 2026-12-18:** MX-Cutover-Plan (TTL, Ist-DNS, Checkliste, Rollback) — **kein** Live-MX · Cutover erst nach **MG4 grün** + eigener Freigabe.
 
 ---
 
@@ -62,10 +63,11 @@ Token: 🟢 Doc · 🟡 Config/Skript · 🔴 Ops/DNS
 | **MG2** | SPF/DKIM/DMARC-Soll für **eigenen** Stack + Testcheckliste | 🟢 | [x] 2026-12-18 · Abschnitt unten |
 | **MG3** | Spec/Install-Prep Mailcow auf GEX (ohne MX-Drehen) | 🟡🔴 | [x] 2026-12-18 · Abschnitt unten |
 | **MG4** | CRM-Probe (`ganz-om.de`): SMTP/IMAP → eigener Stack · Testmail | 🟡🔴 | [ ] nach MG3 P10 |
-| **MG5** | Optional: MX-Cutover All-Inkl → eigener Mailhost — eigene Freigabe, Rollback | 🔴 | [ ] nach MG4 grün |
+| **MG5** | Optional: MX-Cutover All-Inkl → eigener Mailhost — eigene Freigabe, Rollback | 🔴 | Spec ✅ 2026-12-18 · Live [ ] nach MG4 grün + Freigabe |
 
 **Chat-Prompt (nächster Schritt):**  
-`MG4 CRM-Probe ganz-om.de: SMTP/IMAP auf mail.ganz-soft.de umstellen · Testmail · Rollback All-Inkl dokumentieren. Kein MX. Kein Live-SPF/DKIM ohne Freigabe.`
+`MG4 CRM-Probe ganz-om.de: SMTP/IMAP auf mail.ganz-soft.de umstellen · Testmail · Rollback All-Inkl dokumentieren. Kein MX. Kein Live-SPF/DKIM ohne Freigabe.`  
+*(MG5 Spec steht; Live-MX erst nach MG4.)*
 
 ---
 
@@ -516,7 +518,105 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 
 ## MG5 — MX-Cutover
 
-> Status: **offen**. Eigene Freigabe, Rollback-Plan, TTL — erst nach MG4 grün.
+> Status: **Spec ✅ 2026-12-18** · Live-Cutover **offen**.  
+> **Kein** Live-MX in dieser Spec · **kein** Kunden-Massen-Cutover · **kein** ESP.  
+> Vorbedingung Live: **MG4 grün** (CRM-Probe SMTP/IMAP + Testmail) · danach **eigene Freigabe-Satz**.
+
+### Entscheidungen (MG5)
+
+| # | Wert |
+|---|------|
+| **X1** | Erste Cutover-Domain = **`ganz-om.de`** (gleiche Probe wie MG3/MG4). Andere Apex (`ganz-soft.de`, Kunden) = **eigene** Freigabe-Fenster. |
+| **X2** | Neuer MX = **`mail.ganz-soft.de`** Priority **10** (ein MX, kein Backup-MX All-Inkl parallel — Doppelzustellung vermeiden). |
+| **X3** | Posteingang landet nur auf Mailcow, wenn Mailboxen/Aliase dort **vorher** existieren (Parität zur All-Inkl-Nutzung der Probe). |
+| **X4** | TTL Apex-MX **≥ 24–48 h vor** Cutover auf **300 s** (oder KAS-Minimum); nach **48 h** stabil wieder hoch (3600–86400). |
+| **X5** | Vor Flip: Ist-MX / SPF / DKIM / DMARC **sichern** (Screenshot KAS + `dig`-Export). Rollback = alter MX zurück. |
+| **X6** | SPF nach MX-Flip: `mx` **plus** explizit `ip4:GEX-IPv4` (MG2 D3 bleibt) · Start weiter `~all` · `-all` erst nach stabiler Zustellung + Monitoring (eigene Freigabe). |
+| **X7** | Live-DKIM-TXT (`dkim._domainkey.…`) und DMARC `rua` laut MG2 — wenn in MG4 noch nicht gesetzt, **vor oder mit** MX-Fenster setzen (nicht erst Tage danach). |
+| **X8** | Web-A / CRM-vHosts / All-Inkl-Docroot **nicht** anfassen — nur Mail-DNS + ggf. Auth-TXT. |
+| **X9** | All-Inkl-Mailbox der Probe nach grünem Fenster **nicht sofort löschen** (Rollback-Puffer ≥ 48 h; Löschen = eigene Freigabe). |
+| **X10** | Kein Cloud-ESP · kein zweites SaaS-Webmail · kein unauth. Versand von der GEX-IP. |
+
+### Ist-DNS (Stichprobe 2026-12-18, nur lesen)
+
+| Record | `ganz-om.de` | `ganz-soft.de` |
+|--------|--------------|----------------|
+| **MX** | `10 w….kasserver.com.` (All-Inkl) | `10 w….kasserver.com.` (All-Inkl) |
+| **SPF** | `v=spf1 a mx include:spf.kasserver.com ~all` | gleich |
+| **DMARC** | `v=DMARC1; p=none;` (ohne `rua`) | gleich |
+| **DKIM `dkim._domainkey`** | noch **kein** Live-TXT aus Mailcow (Key nur Stack, MG3 P9) | — |
+| **A `mail.ganz-soft.de`** | → GEX-IPv4 (MG3 P8) · PTR `mail.ganz-soft.de.` | |
+
+Soll nach Cutover (Probe `ganz-om.de`): MX → `mail.ganz-soft.de` · SPF mit `ip4:GEX-IPv4` (+ `mx`) · DKIM-TXT aus Mailcow · DMARC `p=none` + eigenes `rua`.
+
+### Architektur nach Cutover (Probe)
+
+```text
+Internet
+  │
+  ├─ MX ganz-om.de → mail.ganz-soft.de (GEX / Mailcow :25)
+  │
+  ├─ CRM ganz-om.de ──SMTP/IMAP──→ mail.ganz-soft.de   (MG4 bereits umgestellt)
+  │
+  └─ All-Inkl MX nur noch Rollback-Ziel (nicht parallel produktiv)
+```
+
+### Vorbedingungen (Live-Gate)
+
+| # | Muss | Nachweis |
+|---|------|----------|
+| V1 | MG3 P1–P10 ✅ | Stack up · Ports 25/465/587/993 · Domain `ganz-om.de` · Smoke AUTH |
+| V2 | **MG4 grün** | CRM `mail.local.php` / Postfach → `mail.ganz-soft.de` · Testmail raus + IMAP rein |
+| V3 | Mailbox-Parität | Jede genutzte Adresse der Probe existiert in Mailcow (oder Alias → existierende Box) |
+| V4 | Freigabe-Satz | Nutzer: „MG5 Live …“ / explizite MX-Freigabe für genannte Domain |
+| V5 | TTL gesenkt | Apex-MX der Cutover-Domain ≥ 24 h auf 300 s (oder KAS-Min.) |
+
+### Cutover-Checkliste (Live = Freigabe)
+
+> Spec-Zeilen (C0–C1) ohne DNS-Änderung abhakbar. Live-Zeilen (C2–C10) nur mit **Freigabe-Satz** nach MG4.
+
+| # | Schritt | Status |
+|---|---------|--------|
+| C0 | Entscheidungen X1–X10 + Ist-DNS gelesen | [x] 2026-12-18 · Spec |
+| C1 | Rollback-Soll notiert: MX zurück auf `w….kasserver.com` Priority 10 · alte SPF-Zeile sichern | [x] 2026-12-18 · Spec |
+| C2 | MG4 grün nachgewiesen (Testmail + IMAP) | [ ] Gate |
+| C3 | TTL Apex-MX Cutover-Domain → 300 s · ≥ 24 h warten | [ ] Freigabe |
+| C4 | Mailboxen/Aliase Mailcow = Parität Probe | [ ] Freigabe |
+| C5 | Live-Auth-DNS (SPF `ip4:` · DKIM-TXT · DMARC `rua`) setzen oder bestätigen | [ ] Freigabe |
+| C6 | MX Apex → `10 mail.ganz-soft.de.` · alten All-Inkl-MX entfernen | [ ] Freigabe |
+| C7 | Smoke: externe Testmail **an** Probe-Adresse · Ankunft IMAP Mailcow · Header SPF/DKIM | [ ] Freigabe |
+| C8 | Smoke: CRM-Versand (MG4-Pfad) weiter ok · keine Softbounce wegen Auth | [ ] Freigabe |
+| C9 | 48 h Monitoring (Bounce/Queue Mailcow · DMARC-Reports wenn da) | [ ] nach C7 |
+| C10 | TTL wieder hoch · All-Inkl-Mailbox erst nach Freigabe stilllegen | [ ] nach C9 |
+
+#### C0 / C1 — Spec-Nachweis (2026-12-18)
+
+| Check | Ergebnis |
+|-------|----------|
+| Scope | nur Docs · **kein** KAS-MX · **kein** Live-SPF |
+| Rollback-Ziel | `10 w….kasserver.com.` (Ist beider Apex 2026-12-18) |
+| Nächster Live-Schritt | **MG4**, dann Freigabe C2+ |
+| Nicht in Spec | Kunden-Domains · DMARC härten (`quarantine`/`reject`) · All-Inkl löschen |
+
+### Rollback (wenn etwas hapert)
+
+| Situation | Aktion |
+|-----------|--------|
+| MX schon gedreht, Posteingang fehlt / Queue voll | MX **sofort** zurück auf `10 w….kasserver.com.` · TTL kurz → schnell wirksam |
+| Auth-Fail nach SPF/DKIM-Änderung | alte SPF-Zeile / DKIM-TXT zurück · MX ggf. mit zurück wenn Empfang kaputt |
+| Nur eine Adresse betroffen | Alias/Mailbox in Mailcow reparieren; MX nicht blind zurück, wenn Rest ok |
+| CRM-Versand ok, Empfang tot | typisch MX oder fehlende Mailbox — zuerst Parität (C4), dann MX-Rollback |
+| Web/CRM-Login | **nicht** über MX lösen — Web-A unberührt lassen |
+
+Rollback-Notiz: Domain, Uhrzeit Berlin, wer, alter/neuer MX, Symptom, `dig` vor/nach.
+
+### Was MG5 bewusst nicht macht
+
+- Kein Live-MX ohne MG4 + Freigabe  
+- Kein Cutover anderer Apex/Kunden in derselben Freigabe  
+- Kein paralleles MX All-Inkl + Mailcow (Split-Brain)  
+- Kein Cloud-ESP, kein Löschen All-Inkl am Cutover-Tag  
+- Kein Anfassen Web-A / Shared-Core / Host-MariaDB  
 
 ---
 
@@ -526,6 +626,7 @@ Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) 
 |-------|--------|
 | 2026-11-30 | Erstfassung: ESP-Relay (Brevo Default, Postmark Alt.) als Phase-2-Pfad |
 | **2026-12-06** | **ESP-Pfad entfernt.** Default = Mailcow/self-host. Fremdsoftware-Regel global. Alte Brevo-/Postmark-Runbooks ungültig. |
+| **2026-12-18** | **MG5 Spec ✅** MX-Cutover: X1–X10 · Ist-DNS · Checkliste C0–C10 · Rollback auf `w….kasserver.com` · **kein** Live-MX (Gate = MG4 + Freigabe). |
 | **2026-12-18** | **MG2 ✅** SPF/DKIM/DMARC-Soll + Testcheckliste (kein Live-DNS; `ip4` vor MX-Cutover; DMARC `p=none` + eigenes `rua`). |
 | **2026-12-18** | **MG3 P10 ✅** Smoke 587/993 AUTH + lokale Zustellung · Probe `p10-smoke@ganz-om.de` · **kein** CRM-SMTP · **kein** MX. |
 | **2026-12-18** | **MG3 P9 ✅** Admin-Login `/admin/` · Domain `ganz-om.de` (DKIM intern) · Credentials nur Server · **kein** CRM-SMTP · **kein** MX. |
