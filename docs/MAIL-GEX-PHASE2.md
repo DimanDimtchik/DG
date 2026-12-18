@@ -3,7 +3,8 @@
 > Stand: **2026-12-18** · Folge zu [`PB3C-SMTP-MAIL-PLAN.md`](PB3C-SMTP-MAIL-PLAN.md) · Cutover-Web: [`PHASE-B-REST-PLAN.md`](PHASE-B-REST-PLAN.md)  
 > **Plan + Mini-IDs.** Secrets nie committen.  
 > **Korrektur 2026-12-06:** Cloud-ESP (Brevo, Postmark u. Ä.) und fremde SMTP-Relay-SaaS sind **verworfen** — global dieselbe Fremdsoftware-Regel wie KI/Ops.  
-> **MG2 ✅ 2026-12-18:** SPF/DKIM/DMARC-Soll + Testcheckliste für Mailcow/self-host (kein Live-DNS).
+> **MG2 ✅ 2026-12-18:** SPF/DKIM/DMARC-Soll + Testcheckliste für Mailcow/self-host (kein Live-DNS).  
+> **MG3 ✅ 2026-12-18:** Spec/Install-Prep (`mail.ganz-soft.de`) — kein Live-Install, kein MX · weiter **MG4** nach Freigabe.
 
 ---
 
@@ -59,12 +60,12 @@ Token: 🟢 Doc · 🟡 Config/Skript · 🔴 Ops/DNS
 | **MG0** | Dieser Plan + Verweis in PB3c / Phase B | 🟢 | [x] 2026-11-30 · Korrektur ESP-raus 2026-12-06 |
 | **MG1** | Stack-Entscheidung: **Mailcow self-host** (ESP verworfen) | 🟢 | [x] 2026-12-06 · Abschnitt unten |
 | **MG2** | SPF/DKIM/DMARC-Soll für **eigenen** Stack + Testcheckliste | 🟢 | [x] 2026-12-18 · Abschnitt unten |
-| **MG3** | Spec/Install-Prep Mailcow auf GEX (ohne MX-Drehen) | 🟡🔴 | [ ] |
+| **MG3** | Spec/Install-Prep Mailcow auf GEX (ohne MX-Drehen) | 🟡🔴 | [x] 2026-12-18 · Abschnitt unten |
 | **MG4** | CRM-Probe (`ganz-om.de`): SMTP/IMAP → eigener Stack · Testmail | 🟡🔴 | [ ] nach MG3 |
 | **MG5** | Optional: MX-Cutover All-Inkl → eigener Mailhost — eigene Freigabe, Rollback | 🔴 | [ ] nach MG4 grün |
 
 **Chat-Prompt (nächste Mini-ID):**  
-`Nur Mini-ID MG3 laut docs/MAIL-GEX-PHASE2.md — Mailcow Spec/Install-Prep auf GEX. Kein MX. Kein Live-SPF/DKIM. Kein CRM-SMTP-Umschalten.`
+`Nur Mini-ID MG4 laut docs/MAIL-GEX-PHASE2.md — CRM-Probe ganz-om.de SMTP/IMAP → Mailcow. Testmail + Rollback All-Inkl. Kein MX. Kein Kunden-Massen-Umschalten.`
 
 ---
 
@@ -206,13 +207,182 @@ Platzhalter `GEX-IPv4` / `GEX-IPv6` = Primär-IP von GEX45-1 aus Ops-Docs / Secr
 
 ## MG3 — Mailcow Spec / Install-Prep
 
-> Status: **offen**. Scope später: Host `mail.…`, Docker nur für Mail-Stack (CRM bleibt nativ), TLS, Backup, Ports, Abgrenzung Storage. **Kein** MX in MG3.
+> Status: **✅ 2026-12-18** — Spec + Install-Prep (Docs).  
+> **Kein** Live-Mailcow-Install · **kein** MX · **kein** Live-SPF/DKIM (→ MG2 Soll / MG4 Live) · **kein** CRM-SMTP-Umschalten (→ MG4).  
+> Live-Install nur mit **ausdrücklicher Freigabe** (Checkliste unten).
+
+### Entscheidungen (MG3)
+
+| # | Wert |
+|---|------|
+| **H1** | Mail-Hostname fest: **`mail.ganz-soft.de`** (wie `llm.` / `search.` / `agent.` — Ops-Host unter `ganz-soft.de`). |
+| **H2** | **Eine** Mail-IP = **Primär-IPv4 von GEX45-1** (gleiche IP wie Web). Keine zweite Hetzner-IP als Default. IPv6 optional später (`AAAA` + SPF `ip6:`). |
+| **H3** | Stack = **Mailcow Docker Compose** (offiziell `mailcow/mailcow-dockerized`). CRM bleibt **nativ** (nginx/PHP/MariaDB) — Docker **nur** für den Mail-Stack. |
+| **H4** | **Reverse-Proxy-Modus:** Host-nginx behält **80/443**. Mailcow-HTTP nur `127.0.0.1` (kein zweites öffentliches ACME auf denselben Ports). |
+| **H5** | UI/API erreichbar nur über Host-nginx → `https://mail.ganz-soft.de/` (LE-Cert am Host, Muster wie `llm.` / `search.`). |
+| **H6** | Daten auf **NVMe B**: `/mnt/data/mailcow/` (Volumes), Code/Compose unter `/opt/mailcow-dockerized/` — **getrennt** von `crm-storage/`, Ollama, Comfy, Nextcloud. |
+| **H7** | Host-MariaDB (`127.0.0.1:3306`) **nicht** für Mailcow mitnutzen — Mailcow bringt eigene DB-Container. |
+| **H8** | Phase 1 (All-Inkl) bleibt produktiv bis MG4/MG5. MG3 ändert **keinen** CRM-Versand und **keinen** MX. |
+| **H9** | PTR/rDNS der GEX-IPv4 Soll: **`mail.ganz-soft.de.`** (Hetzner Robot) — vor produktivem Versand (MG4); Ist 2026-12-18 noch OS-Hostname (Deliverability-Risiko). |
+| **H10** | Secrets (Mailcow-Admin, DB, SOGo, …) nur Server/Secret-Store — **nie** Git/Chat. |
+
+### Ist-GEX (Stichprobe 2026-12-18, nur lesen)
+
+| Punkt | Ist |
+|-------|-----|
+| Docker / Compose | **ja** · `docker.io` 29.1.3 · Compose 2.40.3 · Dienst active (SKB2a) |
+| Mailcow-Pfade | **fehlen** (`/opt/mailcow*`, `/mnt/data/mailcow*` nicht vorhanden) |
+| Host-nginx 80/443 | **belegt** (CRM + Proxies) → H4 Reverse-Proxy zwingend |
+| Mail-Ports 25/465/587/993/995/4190 | **frei** (kein Listener) |
+| UFW öffentlich | 22 · 80 · 443 · OpenHands 8443–8447 — **keine** Mail-Ports |
+| Platte `/` | ~34 G / 436 G |
+| Platte `/mnt/data` | ~118 G / 469 G (~327 G frei) — Platz für Mail-Volumes ok |
+| DNS `mail.ganz-soft.de` A | **vorhanden** (mind. ein All-Inkl-A sichtbar) — vor Live-UI: **nur** GEX-A/AAAA, Doppel-A bereinigen |
+| MX Apex `ganz-soft.de` / `ganz-om.de` | weiter All-Inkl — **unverändert lassen** |
+| PTR GEX-IPv4 | noch OS-Hostname — H9 |
+
+### Architektur (Soll)
+
+```text
+Internet
+  │
+  ├─ :80/:443  → Host-nginx
+  │                 ├─ CRM / Shop / Proxies (unverändert)
+  │                 └─ mail.ganz-soft.de → 127.0.0.1:<mailcow-http>
+  │
+  ├─ :25 / :465 / :587 / :993 / :995 / :4190  → Mailcow (Docker publish)
+  │       (UFW erst bei Live-Install; MX bleibt All-Inkl bis MG5)
+  │
+  └─ CRM PHP (nativ) ──SMTP/IMAP──→ mail.ganz-soft.de   erst MG4 Probe
+```
+
+### Ports
+
+| Port | Rolle | UFW bei Live-Install | Hinweis |
+|------|--------|----------------------|---------|
+| **25** | SMTP MTA (Ein-/Ausgang) | ALLOW | Ohne MX-Drehen kommt **kein** Kunden-Posteingang; Port trotzdem für Relay/Outbound üblich |
+| **465** | SMTPS Submission | ALLOW | CRM/Clients |
+| **587** | STARTTLS Submission | ALLOW | CRM-Default (`mail.local.php.example`) |
+| **993** | IMAPS | ALLOW | CRM-Abruf |
+| **995** | POP3S | optional ALLOW | nur wenn nötig |
+| **4190** | ManageSieve | optional ALLOW | Webmail/Filter |
+| **80/443** | Host-nginx | schon offen | Mailcow **nicht** publizieren |
+| Host-MariaDB 3306 | CRM | lokal | Mailcow unberührt |
+
+Firewall-Regel-Skizze (Live, nicht jetzt ausführen):
+
+```bash
+# nur nach Freigabe Live-Install
+sudo ufw allow 25/tcp comment 'Mailcow SMTP'
+sudo ufw allow 465/tcp comment 'Mailcow SMTPS'
+sudo ufw allow 587/tcp comment 'Mailcow Submission'
+sudo ufw allow 993/tcp comment 'Mailcow IMAPS'
+# optional: 995/tcp, 4190/tcp
+```
+
+### TLS
+
+| Schicht | Soll |
+|---------|------|
+| **Öffentlich** | Let's Encrypt am **Host-nginx** für `mail.ganz-soft.de` (certbot / bestehendes LE-Muster der anderen Proxies) |
+| **Mailcow HTTP** | Bind `127.0.0.1` · HTTP-only hinter Proxy · kein paralleles ACME auf 80/443 |
+| **SMTP/IMAP** | Mailcow-eigene Zertifikate für Submission/IMAP (Stack-Default / acme-companion laut Mailcow-Doku) — von CRM-Clients als Host `mail.ganz-soft.de` ansprechen |
+| **Admin-UI** | nur HTTPS über Host-Proxy; Basic Auth / starkes Admin-Passwort; nicht ungeschützt im Internet ohne TLS |
+
+nginx-Skizze (Install-Prep, Live = Freigabe):
+
+```nginx
+# /etc/nginx/sites-available/mail.ganz-soft.de
+server {
+    listen 443 ssl http2;
+    server_name mail.ganz-soft.de;
+    # ssl_certificate … (certbot)
+    location / {
+        proxy_pass http://127.0.0.1:8081;   # Mailcow HTTP_PORT — bei Install festlegen, Konflikt mit SearXNG :8080 vermeiden
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        client_max_body_size 50m;
+    }
+}
+server {
+    listen 80;
+    server_name mail.ganz-soft.de;
+    return 301 https://$host$request_uri;
+}
+```
+
+**Port-Konflikt:** SearXNG belegt bereits `127.0.0.1:8080`. Mailcow-HTTP daher z. B. **`8081`** (oder anderer freier localhost-Port) in `mailcow.conf` / Compose.
+
+### Storage / Pfade
+
+| Pfad | Inhalt |
+|------|--------|
+| `/opt/mailcow-dockerized/` | Git-Clone Compose, `mailcow.conf`, Helper-Skripte |
+| `/mnt/data/mailcow/vmail/` | Postfachdaten (groß) |
+| `/mnt/data/mailcow/mysql/` | Mailcow-DB-Volume |
+| `/mnt/data/mailcow/redis/` | Redis-Volume |
+| `/mnt/data/mailcow/rspamd/` | Spam-Filter-State (falls als Volume gemappt) |
+| `/mnt/data/mailcow/backup/` | lokale Mailcow-Backup-Exporte (kurzlebig) |
+
+Rechte: Owner passend zu Compose-User; **kein** Share mit `crm-storage/<fqdn>/`. CRM-Mail-Anhänge bleiben Instanz-`storage/` — das ist **kein** Mailcow-Volume.
+
+Plattenbaum-Ergänzung: [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md).
+
+### Backup
+
+| Schicht | Soll |
+|---------|------|
+| **Lokal** | Mailcow-eigene Backup-Routine → `/mnt/data/mailcow/backup/` (kurz, 1–3 Tage) |
+| **Off-site** | restic-Include für `/mnt/data/mailcow/` (ohne flüchtige Caches) — gleiche Off-site-Schicht wie C2 (All-Inkl jetzt / Box später) |
+| **Nicht** | Mailcow-DB in Host-`mysqldump` der CRM-Instanzen vermischen · Ollama/Comfy als Pflicht |
+| **Secrets** | Admin-/DB-Passwörter nur Secret-Store; Restore-Probe = eigene Freigabe nach Live-Install |
+
+Verweis: [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) · [`PB3B-BACKUP-OFFSITE.md`](PB3B-BACKUP-OFFSITE.md).
+
+### DNS bei Live-Install (ohne MX)
+
+| Record | Aktion | Nicht |
+|--------|--------|-------|
+| **A/AAAA `mail.ganz-soft.de`** | auf GEX-IPv4 (und optional IPv6); Doppel-A zu All-Inkl entfernen | MX anfassen |
+| **PTR** | Robot → `mail.ganz-soft.de.` | — |
+| **MX Apex** | **unverändert All-Inkl** | MG5 |
+| **SPF/DKIM/DMARC** | Soll bleibt MG2; Live setzen mit Probe | MG3 Live-Auth-DNS |
+
+### Install-Prep-Checkliste (Live = Freigabe nötig)
+
+> In MG3 nur Spec. Abhaken bei Live-Lauf (eigene Session / Freigabe-Satz).
+
+| # | Schritt | Status Spec |
+|---|---------|-------------|
+| P1 | Hostname `mail.ganz-soft.de` + H2–H10 gelesen | Soll fest |
+| P2 | Freien localhost-HTTP-Port wählen (≠ 8080 SearXNG) | Soll: 8081 |
+| P3 | Ordner `/mnt/data/mailcow/{vmail,mysql,redis,backup}` anlegen | Prep |
+| P4 | `git clone` Mailcow nach `/opt/mailcow-dockerized/` · `MAILCOW_HOSTNAME=mail.ganz-soft.de` | Live |
+| P5 | Volumes auf `/mnt/data/mailcow/…` mappen · Compose up | Live |
+| P6 | Host-nginx Site + LE für `mail.ganz-soft.de` | Live |
+| P7 | UFW Mail-Ports (Tabelle oben) | Live |
+| P8 | A/AAAA bereinigen → nur GEX · PTR setzen | Live DNS (kein MX) |
+| P9 | Admin-Login UI · Domain anlegen (noch ohne CRM-Umschalten) | Live |
+| P10 | Smoke lokal: Submission 587 / IMAP 993 von GEX `127.0.0.1` oder Admin-UI | Live |
+| P11 | CRM/SMTP umstellen **nicht** — wartet auf **MG4** | — |
+| P12 | Rollback: Compose down · UFW-Regeln entfernen · nginx Site disable · A zurück — MX war nie gedreht | Prep |
+
+### Was MG3 bewusst nicht macht
+
+- Kein Live-`docker compose up` ohne Freigabe  
+- Kein MX-Drehen (→ MG5)  
+- Kein Live-SPF/DKIM/DMARC (→ MG2 Soll / MG4)  
+- Kein CRM-`mail.local.php` / Postfach-UI-Umschalten (→ MG4)  
+- Kein Cloud-ESP, kein zweites SaaS-Webmail  
+- Kein Anfassen Host-MariaDB / CRM-vHosts  
 
 ---
 
 ## MG4 — CRM-Probe auf eigenen Stack
 
-> Status: **offen**. Probe-Instanz Dev `ganz-om.de`: SMTP + IMAP auf eigenen Stack umstellen · Testmail · Rollback auf All-Inkl dokumentieren. Kein Kunden-Massen-Umschalten.
+> Status: **offen**. Probe-Instanz Dev `ganz-om.de`: SMTP + IMAP auf eigenen Stack umstellen · Testmail · Rollback auf All-Inkl dokumentieren. Kein Kunden-Massen-Umschalten. Vorbedingung: MG3-Spec ✅ · Live-Mailcow nach Freigabe + MG2-Records laut Freigabe.
 
 ---
 
@@ -229,6 +399,7 @@ Platzhalter `GEX-IPv4` / `GEX-IPv6` = Primär-IP von GEX45-1 aus Ops-Docs / Secr
 | 2026-11-30 | Erstfassung: ESP-Relay (Brevo Default, Postmark Alt.) als Phase-2-Pfad |
 | **2026-12-06** | **ESP-Pfad entfernt.** Default = Mailcow/self-host. Fremdsoftware-Regel global. Alte Brevo-/Postmark-Runbooks ungültig. |
 | **2026-12-18** | **MG2 ✅** SPF/DKIM/DMARC-Soll + Testcheckliste (kein Live-DNS; `ip4` vor MX-Cutover; DMARC `p=none` + eigenes `rua`). |
+| **2026-12-18** | **MG3 ✅** Mailcow Spec/Install-Prep: Host `mail.ganz-soft.de`, Reverse-Proxy, Ports, Storage `/mnt/data/mailcow/`, Backup, Checkliste — **kein** Live-Install, **kein** MX. |
 
 ---
 
@@ -256,4 +427,7 @@ Belege und Mahnungen brauchen zuverlässige Zustellung. Das lösen wir mit **eig
 |-------|--------|
 | [`PB3C-SMTP-MAIL-PLAN.md`](PB3C-SMTP-MAIL-PLAN.md) | Phase 1 (Web-Cutover) |
 | [`PB3A-CUTOVER-CHECKLISTE.md`](PB3A-CUTOVER-CHECKLISTE.md) | MX beim Web-Cutover stehen lassen |
+| [`GEX45-DISK-LAYOUT.md`](GEX45-DISK-LAYOUT.md) | NVMe-B-Pfad `mailcow/` |
+| [`C2-BACKUP-RETENTION-REST-PLAN.md`](C2-BACKUP-RETENTION-REST-PLAN.md) | Off-site-Schicht (Include Mailcow nach Live) |
+| [`SERVER-DOMAIN-DATENBANK.md`](SERVER-DOMAIN-DATENBANK.md) | Host-Zeile `mail.ganz-soft.de` |
 | [`config/mail.local.php.example`](../config/mail.local.php.example) | SMTP-Felder |
