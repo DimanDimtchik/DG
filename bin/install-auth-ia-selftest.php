@@ -100,6 +100,35 @@ ia_ok(
     'loginUrlWithContinue'
 );
 
+if (!function_exists('dg_instance_path')) {
+    function dg_instance_path(string $rel = ''): string
+    {
+        $rel = ltrim(str_replace('\\', '/', $rel), '/');
+
+        return $rel === '' ? DG_INSTANCE_ROOT : DG_INSTANCE_ROOT . '/' . $rel;
+    }
+}
+$appLocalDir = DG_INSTANCE_ROOT . '/config';
+@mkdir($appLocalDir, 0755, true);
+$appLocalFile = $appLocalDir . '/app.local.php';
+file_put_contents(
+    $appLocalFile,
+    "<?php\ndeclare(strict_types=1);\nreturn ['session_name' => 'probe_other_session'];\n"
+);
+require_once $root . '/src/App.php';
+$loginSession = trim((string) App::config('session_name', 'dg_crm_session'));
+ia_ok($loginSession !== '', 'Login-Session-Name vorhanden');
+ia_ok(
+    InstallAuthGate::resolveSessionName() === $loginSession,
+    'Installer nutzt denselben Session-Namen wie Login'
+);
+ia_ok(
+    InstallAuthGate::resolveSessionName() !== 'probe_other_session',
+    'abweichender app.local-Session-Name trennt Installer nicht vom Login'
+);
+@unlink($appLocalFile);
+@rmdir($appLocalDir);
+
 $html = KdvNeukundeCopy::mailHtml([
     'company' => 'Test',
     'install_url' => 'https://x.test/install.php',
