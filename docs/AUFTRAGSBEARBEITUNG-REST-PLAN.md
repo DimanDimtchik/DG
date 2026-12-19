@@ -4,7 +4,7 @@
 > Ziel: operative Bearbeitung **auf der bestehenden Belegkette**, schaltbare Bausteine, am Ende **Auftragsergebnis**.  
 > Belegkette: [`BUCHHALTUNG-BELEGKETTE.md`](BUCHHALTUNG-BELEGKETTE.md) · Lager: [`LAGER-EINKAUF-RESERVIERUNG-PLAN.md`](LAGER-EINKAUF-RESERVIERUNG-PLAN.md) · Rezeptur: [`REZEPTUR-MODUL.md`](REZEPTUR-MODUL.md) · Fließlinie: [`FLIESSLINIE-REST-PLAN.md`](FLIESSLINIE-REST-PLAN.md).  
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
-> **Nicht** diese Serie: neues zweites Auftragsprodukt · stilles Buchen · MES/SPS · Scrum · voller Gantt · Kundenlogin · Branchen-Sondercode · DATEV/ELSTER ändern.
+> **Nicht** diese Serie: neues zweites Auftragsprodukt · stilles Buchen · MES/SPS · Scrum · Gantt (eigener Plan [`GANTT-REST-PLAN.md`](GANTT-REST-PLAN.md)) · Kundenlogin · Branchen-Sondercode · DATEV/ELSTER ändern.
 
 Stand: **2026-12-19** — **AB0 ✅** (Plan). Nächste ID: **AB1**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
 
@@ -67,7 +67,7 @@ Instanzen schalten Bausteine unter **Einstellungen → Organisation → Auftrags
 | E15 | **Abschluss:** Bearbeitungsstand `abgeschlossen` schreibt den Snapshot. Korrektur danach nur mit neuem Stand und neuem Snapshot-Ereignis; der alte Snapshot bleibt lesbar. |
 | E16 | **Baustein aus:** vorhandene Daten bleiben in der Datenbank, die Oberfläche zeigt sie nicht. Wiedereinschalten zeigt den alten Stand. Kein stilles Löschen. |
 | E17 | **Kundenstand** ist ein später Baustein: Link mit Token, nur freigegebener Stand und Termin. Keine internen Notizen, keine Kosten, kein Login. |
-| E18 | **Nicht in dieser Serie:** Scrum-Sprints, vollständiger Gantt, MES/SPS, automatische Disposition, Gehalt je Mitarbeiter in der Maske, stilles Buchen, eigener Shop-Auftrag. |
+| E18 | **Nicht in dieser Serie:** Scrum-Sprints, Gantt (eigener Plan [`GANTT-REST-PLAN.md`](GANTT-REST-PLAN.md)), MES/SPS, automatische Disposition, Gehalt je Mitarbeiter in der Maske, stilles Buchen, eigener Shop-Auftrag. |
 
 ### Status
 
@@ -155,7 +155,7 @@ Abhängigkeit: Zeit und Material, Checkliste, Einsatz, Fertigung, Meilensteine u
 | Kapazität, Maschine, Linie | Fertigung | AB18, nur lesen und verknüpfen |
 | Kundenstand | Kundenstand | AB19 |
 | Statistik und Auftragsergebnis | Auswertung | AB9–AB10, mit Kosten AB13 |
-| Gantt | — | später, eigener Auftrag |
+| Gantt | Zeitplan | eigener Plan [`GANTT-REST-PLAN.md`](GANTT-REST-PLAN.md), Serie GT* |
 | Scrum | — | nicht vorgesehen |
 | Pull über die ganze Fabrik | — | bleibt die bestehende Fließlinie; AB18 zeigt nur den Bezug |
 
