@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues zweites Auftragsprodukt · stilles Buchen · MES/SPS · Scrum · Gantt (eigener Plan [`GANTT-REST-PLAN.md`](GANTT-REST-PLAN.md)) · Kundenlogin · Branchen-Sondercode · DATEV/ELSTER ändern.
 
-Stand: **2026-12-19** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. Nächste ID: **AB1a**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
+Stand: **2026-12-19** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB1a ✅** Schalter und Bausteine. Nächste ID: **AB1b**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
 
 ---
 
@@ -109,7 +109,7 @@ Bausteine der Welle 6 sind untereinander unabhängig. AB15b braucht AB15a. AB19b
 |----|--------|-------|----------|
 | AB0 | [x] 2026-12-19 Plan + Verweis `TODOS.md` | 🟢 | — |
 | AB0b | [x] 2026-12-19 Dateigrenze, Prompt, Selftest, Teil-IDs | 🟢 | — |
-| AB1a | [ ] Schalter und Bausteine | 🟡 | `bin/auftragsbearbeitung-ab1a-selftest.php` |
+| AB1a | [x] 2026-12-19 Schalter und Bausteine | 🟡 | `bin/auftragsbearbeitung-ab1a-selftest.php` |
 | AB1b | [ ] Recht `auftragsbearbeitung` | 🔴 | `bin/auftragsbearbeitung-ab1b-selftest.php` |
 | AB1c | [ ] Menü und Zugang | 🟡 | `bin/auftragsbearbeitung-ab1c-selftest.php` |
 | AB2 | [ ] Schema Kopf + Ereignisse | 🟡 | `bin/auftragsbearbeitung-ab2-selftest.php` |
@@ -141,7 +141,7 @@ Bausteine der Welle 6 sind untereinander unabhängig. AB15b braucht AB15a. AB19b
 | AB19b | [ ] Öffentliche Seite Kundenstand | 🔴 | `bin/auftragsbearbeitung-ab19b-selftest.php` |
 | AB20 | [ ] Closeout Docs + Smoke-Checkliste Mensch | 🟢 | — |
 
-Nächste freie ID: **AB1a**.
+Nächste freie ID: **AB1b**.
 
 ---
 

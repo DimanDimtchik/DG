@@ -88,6 +88,14 @@ final class SettingsRegistry
                             'angebotsnummer', 'rechnungsnummer', 'belegnummer', 'nummernkreis', 'nummernkreise',
                         ],
                     ],
+                    'auftragsbearbeitung' => [
+                        'label' => 'Auftragsbearbeitung',
+                        'lead' => 'Schalter und Bausteine für die Bearbeitung auf der Belegkette. Standard aus.',
+                        'template' => 'order-fulfillment',
+                        'kichel_aliases' => [
+                            'auftragsbearbeitung', 'auftrag bearbeitung', 'bausteine auftrag', 'auftraege schalter',
+                        ],
+                    ],
                 ],
             ],
             'termine' => [
@@ -502,6 +510,9 @@ final class SettingsRegistry
             }
             if (isset($_POST['payroll_lohn_save']) || isset($_POST['time_tracking_save'])) {
                 return isset($_POST['payroll_lohn_save']) ? 'lohn' : 'zeiterfassung';
+            }
+            if (isset($_POST['order_fulfillment_save'])) {
+                return 'auftragsbearbeitung';
             }
             if (isset($_POST['youtube_publish_save']) || isset($_POST['youtube_oauth_disconnect'])) {
                 return 'youtube-publish';
