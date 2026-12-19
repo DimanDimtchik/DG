@@ -39,7 +39,7 @@ final class CalendarEmailLayout
             . $footerBlock
             . self::renderClosingSignature($context)
             . '</td></tr>'
-            . '<tr><td style="' . self::siteFooterBarStyle($footerTheme) . '">'
+            . '<tr><td class="dg-email-footer" style="' . self::siteFooterBarStyle($footerTheme) . '">'
             . self::renderSiteFooter($context)
             . '</td></tr>'
             . '</table>';
@@ -102,7 +102,7 @@ final class CalendarEmailLayout
 
         return '<div class="dg-email-layout-preview__card">'
             . '<div style="padding:20px 24px;background-color:' . self::esc((string) $footer['surface_color']) . ';font-family:Arial,Helvetica,sans-serif;">' . $closing . '</div>'
-            . '<div style="' . self::siteFooterBarStyle($footer) . '">' . $site . '</div>'
+            . '<div class="dg-email-footer" style="' . self::siteFooterBarStyle($footer) . '">' . $site . '</div>'
             . '</div>';
     }
 
@@ -165,7 +165,7 @@ final class CalendarEmailLayout
             . '<div style="' . $bodyStyle . '">' . $openingBlock . $innerHtml . '</div>'
             . self::renderClosingSignatureResolved($footer)
             . '</td></tr>'
-            . '<tr><td style="' . self::siteFooterBarStyle($footer) . '">'
+            . '<tr><td class="dg-email-footer" style="' . self::siteFooterBarStyle($footer) . '">'
             . self::renderSiteFooterResolved($footer)
             . '</td></tr>'
             . '</table>';
@@ -249,11 +249,12 @@ final class CalendarEmailLayout
                 $lines[] = '<strong style="color:' . $textColor . ';">' . htmlspecialchars((string) $footer['company_name'], ENT_QUOTES, 'UTF-8') . '</strong>';
             }
             if ($footer['street'] !== '') {
-                $lines[] = htmlspecialchars((string) $footer['street'], ENT_QUOTES, 'UTF-8');
+                $lines[] = self::footerPlainLine((string) $footer['street'], $textColor);
             }
             $cityLine = trim((string) $footer['postal'] . ' ' . (string) $footer['city']);
             if ($cityLine !== '') {
-                $lines[] = htmlspecialchars($cityLine, ENT_QUOTES, 'UTF-8');
+                // Eine Farbe inkl. schließender Klammer, z. B. „Ort (Region)“.
+                $lines[] = self::footerPlainLine($cityLine, $textColor);
             }
         }
 
@@ -273,7 +274,7 @@ final class CalendarEmailLayout
             : '';
 
         $extraHtml = $footer['extra_text'] !== ''
-            ? '<p style="margin:12px 0 0;">' . nl2br(htmlspecialchars((string) $footer['extra_text'], ENT_QUOTES, 'UTF-8')) . '</p>'
+            ? '<p style="margin:12px 0 0;color:' . $textColor . ';">' . nl2br(htmlspecialchars((string) $footer['extra_text'], ENT_QUOTES, 'UTF-8')) . '</p>'
             : '';
 
         if ($lines === [] && $websiteHtml === '' && $socialHtml === '' && $legalHtml === '' && $extraHtml === '') {
@@ -281,7 +282,7 @@ final class CalendarEmailLayout
         }
 
         $companyBlock = $lines !== []
-            ? '<p style="margin:0;">' . implode('<br>', $lines) . '</p>'
+            ? '<p style="margin:0;color:' . $textColor . ';">' . implode('<br>', $lines) . '</p>'
             : '';
 
         return $companyBlock . $websiteHtml . $socialHtml . $legalHtml . $extraHtml;
@@ -417,18 +418,25 @@ final class CalendarEmailLayout
     /**
      * Methode email head block.
      * @param array $header
+     * @param string $footerTextColor
      * @return string
      */
-    private static function emailHeadBlock(array $header): string
+    private static function emailHeadBlock(array $header, string $footerTextColor): string
     {
         $bg = self::esc((string) $header['background_color']);
         $titleColor = self::esc((string) $header['text_color']);
         $sublineColor = self::esc((string) $header['subline_color']);
+        $footerColor = self::esc($footerTextColor);
 
         return '<meta name="color-scheme" content="light only">'
             . '<meta name="supported-color-schemes" content="light">'
+            . '<meta name="format-detection" content="address=no">'
             . '<style type="text/css">'
             . ':root{color-scheme:light only;supported-color-schemes:light;}'
+            // Mail-Clients erkennen Adressen und färben sie blau; die schließende Klammer bleibt oft außen.
+            . 'a[x-apple-data-detectors],a[x-apple-data-detectors-type]{color:inherit !important;text-decoration:none !important;font-size:inherit !important;font-family:inherit !important;font-weight:inherit !important;line-height:inherit !important;}'
+            . '.dg-email-footer,.dg-email-footer p,.dg-email-footer span,.dg-email-footer strong{color:' . $footerColor . ' !important;}'
+            . '.dg-email-footer a[x-apple-data-detectors],.dg-email-footer a[x-apple-data-detectors-type]{color:' . $footerColor . ' !important;text-decoration:none !important;}'
             . '.dg-email-header{background-color:' . $bg . ' !important;background-image:linear-gradient(' . $bg . ',' . $bg . ') !important;}'
             . '.dg-email-header__title{color:' . $titleColor . ' !important;}'
             . '.dg-email-header__subline{color:' . $sublineColor . ' !important;}'
@@ -459,11 +467,12 @@ final class CalendarEmailLayout
     {
         $titleEsc = htmlspecialchars($title, ENT_QUOTES, 'UTF-8');
         $header = EmailLayoutSettings::resolvedHeader($context);
+        $footer = EmailLayoutSettings::resolvedFooter($context);
         $emailTheme = EmailLayoutSettings::emailTheme();
         $brandHeader = self::renderBrandHeader($context);
 
         return '<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">'
-            . self::emailHeadBlock($header)
+            . self::emailHeadBlock($header, (string) ($footer['bar_text_color'] ?? '#ffffff'))
             . '<title>' . $titleEsc . '</title></head>'
             . '<body style="margin:0;padding:0;background-color:' . self::esc($emailTheme['body_bg']) . ';">'
             . '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:' . self::esc($emailTheme['body_bg']) . ';">'
@@ -505,5 +514,15 @@ final class CalendarEmailLayout
     private static function esc(string $value): string
     {
         return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+    }
+
+    /**
+     * Fußzeilen-Klartext in der Balkenfarbe, damit Klammern nicht anders gefärbt werden.
+     */
+    private static function footerPlainLine(string $text, string $textColor): string
+    {
+        return '<span style="color:' . $textColor . ';text-decoration:none;">'
+            . htmlspecialchars($text, ENT_QUOTES, 'UTF-8')
+            . '</span>';
     }
 }
