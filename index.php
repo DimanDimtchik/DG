@@ -2260,6 +2260,28 @@ switch ($path) {
             }
         }
 
+        // POST: Einstellungen Auftragsbearbeitung
+        if (
+            $page === 'einstellungen'
+            && $_SERVER['REQUEST_METHOD'] === 'POST'
+            && RoleResolver::isAdmin($user)
+            && isset($_POST['order_fulfillment_save'])
+        ) {
+            $redirect = SettingsRegistry::tabUrl('auftragsbearbeitung');
+            if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                Flash::set('error', 'Ungültiges Formular (CSRF).');
+            } else {
+                try {
+                    OrderFulfillmentSettings::saveFromPost($_POST);
+                    Flash::set('success', 'Auftragsbearbeitung gespeichert.');
+                } catch (Throwable $e) {
+                    Flash::set('error', $e->getMessage());
+                }
+            }
+            header('Location: ' . $redirect, true, 302);
+            exit;
+        }
+
         // POST: Einstellungen Zeiterfassung
         if (
             $page === 'einstellungen'
@@ -8884,6 +8906,7 @@ switch ($path) {
         $letterheadMissingMandatory = LetterheadSettings::missingMandatoryFields($letterheadSettings);
         $letterheadCompliance = LetterheadSettings::complianceReport($letterheadSettings);
         $timeTrackingSettings = TimeTrackingSettings::forForm();
+        $orderFulfillmentSettings = OrderFulfillmentSettings::forForm();
         $payrollEmployerForm = PayrollEmployerSettings::forForm();
         $chartOfAccountsConfig = ChartOfAccountsSettings::forForm();
         if (Database::isConfigured()) {
@@ -14562,6 +14585,7 @@ switch ($path) {
         $letterheadMissingMandatory = $letterheadMissingMandatory ?? LetterheadSettings::missingMandatoryFields($letterheadSettings);
         $letterheadCompliance = $letterheadCompliance ?? LetterheadSettings::complianceReport($letterheadSettings);
         $timeTrackingSettings = $timeTrackingSettings ?? TimeTrackingSettings::forForm();
+        $orderFulfillmentSettings = $orderFulfillmentSettings ?? OrderFulfillmentSettings::forForm();
         $payrollEmployerForm = $payrollEmployerForm ?? PayrollEmployerSettings::forForm();
         $recruitingPrivacyForm = $recruitingPrivacyForm ?? RecruitingPrivacySettings::forForm();
         $recruitingMailForm = $recruitingMailForm ?? RecruitingMailSettings::forForm();
@@ -15114,6 +15138,7 @@ switch ($path) {
             'letterheadMissingMandatory',
             'letterheadCompliance',
             'timeTrackingSettings',
+            'orderFulfillmentSettings',
             'payrollEmployerForm',
             'chartOfAccountsConfig',
             'chartAccountCount',

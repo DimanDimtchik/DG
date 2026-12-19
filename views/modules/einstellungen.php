@@ -120,6 +120,8 @@
           <?php View::render('settings/tab-einheiten', compact('dbConnected', 'catalogUnits')); ?>
         <?php elseif ($settingsSelection['template'] === 'legal-products') : ?>
           <?php View::render('settings/tab-legal-products', compact('legalProductsConfig', 'dbConnected')); ?>
+        <?php elseif ($settingsSelection['template'] === 'order-fulfillment') : ?>
+          <?php View::render('settings/tab-order-fulfillment', compact('orderFulfillmentSettings', 'dbConnected')); ?>
         <?php else : ?>
           <?php View::render('settings/tab-placeholder', [
               'tabLabel' => $settingsSelection['tabLabel'],
