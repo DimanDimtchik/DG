@@ -11,23 +11,30 @@ final class InstallAuthGate
     public const CONTINUE_PATH = '/install.php';
 
     /**
-     * Session-Name aus app.local.php lesen (vor session_start), Fallback Standard.
+     * Session-Name wie Login/App::boot.
+     *
+     * App::config liest shared config/app.php. Instanz-app.local.php wird dort
+     * derzeit nicht gemerged — ein abweichender Name in der Local darf den
+     * Installer deshalb nicht von der Login-Session trennen.
      */
     public static function resolveSessionName(): string
     {
         $default = 'dg_crm_session';
-        $path = function_exists('dg_instance_path')
-            ? dg_instance_path('config/app.local.php')
-            : (defined('DG_INSTANCE_ROOT')
-                ? rtrim((string) DG_INSTANCE_ROOT, '/') . '/config/app.local.php'
-                : '');
-        if ($path === '' || !is_readable($path)) {
-            return $default;
+        if (!class_exists('App', false) && defined('DG_ROOT')) {
+            $appFile = DG_ROOT . '/src/App.php';
+            if (is_readable($appFile)) {
+                require_once $appFile;
+            }
         }
-        /** @var mixed $cfg */
-        $cfg = require $path;
-        if (is_array($cfg) && trim((string) ($cfg['session_name'] ?? '')) !== '') {
-            return (string) $cfg['session_name'];
+        if (class_exists('App', false)) {
+            try {
+                $name = trim((string) App::config('session_name', $default));
+                if ($name !== '') {
+                    return $name;
+                }
+            } catch (Throwable) {
+                // Fallback: gleicher Standard wie App::boot.
+            }
         }
 
         return $default;

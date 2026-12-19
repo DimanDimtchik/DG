@@ -59,7 +59,7 @@ if (!function_exists('dg_storage_path')) {
 
 require_once DG_ROOT . '/src/autoload.php';
 
-// Session-Name wie Login (app.local), sonst Standard — sonst greift AuthService nicht.
+// Session-Name wie Login/App::boot — sonst sieht /install.php die Anmeldung nicht.
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_name(InstallAuthGate::resolveSessionName());
     session_set_cookie_params([
