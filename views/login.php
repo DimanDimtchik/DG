@@ -80,6 +80,5 @@ $pageTitle = 'Anmelden &ndash; ' . App::config('crm_name');
       </p>
     </div>
   </div>
-  <script src="<?= View::escape(Asset::url('/assets/js/password-reveal.js')) ?>" defer></script>
 </body>
 </html>
