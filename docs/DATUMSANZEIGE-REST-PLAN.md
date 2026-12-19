@@ -3,9 +3,10 @@
 > **Eine Chat-Session = eine Mini-ID.** Mensch prüft PR und merged. Agent merged **nicht**.  
 > Ziel: sichtbare Daten **deutsch und eindeutig**. Speicherung bleibt **unverändert**.  
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md).  
-> **Nicht** diese Serie: DATEV/EXTF-Maschinenformat · ELSTER-XML · DB-Spaltentypen · API-Payloads · Mobile-App · CRM-Mehrsprachigkeit / Sprach-Widget.
+> **Nicht** diese Serie: DATEV/EXTF-Maschinenformat · ELSTER-XML · DB-Spaltentypen · API-Payloads · Mobile-App · CRM-Mehrsprachigkeit / Sprach-Widget / Dokumentsprache.  
+> Mehrsprachigkeit inkl. Dokumentsprache: [`MEHRSPRACHIGKEIT-REST-PLAN.md`](MEHRSPRACHIGKEIT-REST-PLAN.md).
 
-Stand: **2026-12-19** — **DF0 ✅** (Plan). Nächste ID: **DF1**. Abschnitt **Zeitzone und Sprache** festgehalten; Umsetzung der Mehrsprachigkeit ist ein eigenes Vorhaben.
+Stand: **2026-12-19** — **DF0 ✅** (Plan). Nächste ID: **DF1**. Abschnitt **Zeitzone und Sprache** festgehalten. Mehrsprachigkeit und Dokumentsprache stehen im eigenen Plan.
 
 ---
 
@@ -50,9 +51,9 @@ Heute gibt es **keine** globale Anzeigefunktion. `View` escaped nur. Viele Stell
 | E7 | Maschinenformate bleiben: DATEV, ELSTER, EXTF, ISO in URLs/Filtern intern nach Parse. |
 | E8 | Import darf weiter mehrere Quellformate **lesen**; die **Anzeige** der Prüfliste bleibt deutsch. |
 | E9 | **Sprache**, **Zeitzone** und **Datumsformat** sind drei getrennte Einstellungen. Details: Abschnitt unten. |
-| E10 | FiBu-Anzeige bleibt `TT.MM.JJJJ`, auch wenn die Oberfläche später eine andere Sprache hat. Kein `MM/TT` und kein `TT/MM`. |
+| E10 | FiBu-Anzeige und Belegdatum bleiben `TT.MM.JJJJ`, auch wenn Oberfläche oder Dokumentsprache später wechseln. Kein `MM/TT` und kein `TT/MM`. |
 | E11 | Reines Datum (Beleg-, Buchungs-, Fälligkeitstag) ist ein Kalendertag. Die Zeitzone verschiebt ihn nicht. Zeitstempel (Mail, Protokoll) nutzen die Anzeige-Zeitzone. |
-| E12 | DF2 baut den deutschen Helfer so, dass Locale und Zeitzone später andocken können. DF1–DF7 übersetzen die Oberfläche nicht. |
+| E12 | DF2 baut den deutschen Helfer so, dass Locale und Zeitzone später andocken können. DF1–DF7 übersetzen weder Oberfläche noch Belege. |
 
 ### Status
 
@@ -134,35 +135,25 @@ Drei Einstellungen, eine Anzeige. Sie hängen zusammen und bleiben getrennt.
 ### Fest für diese Serie
 
 - Standard bleibt Deutsch und `Europe/Berlin`. Sichtbar: `03.04.2026` und `03.04.2026 11:40`.
-- FiBu, Belegdruck und PDF bleiben `TT.MM.JJJJ` (E4, E10). Eine spätere Oberflächensprache ändert das nicht.
+- FiBu, Belegdruck und PDF bleiben `TT.MM.JJJJ` (E4, E10). Eine spätere Oberflächensprache oder Dokumentsprache ändert das Datum nicht.
 - `type="date"` folgt der Browser-Sprache. Die sichtbare Eingabe kommt deshalb aus dem CRM-Helfer, nicht aus der Browser-Locale (E6).
 - DF6 darf Datums- und Uhrzeitformat mit Vorschau anbieten, nur eindeutige Varianten. Eine wählbare Zeitzone gilt nur für Zeitstempel. Sprache und Sprach-Widget gehören nicht zu DF6.
 - DF2 trennt reines Datum und Zeitstempel, damit eine spätere Zeitzone den Belegtag nicht auf den Vortag schiebt.
 
-### Mehrsprachigkeit — eigenes Vorhaben
+### Mehrsprachigkeit und Dokumentsprache — eigener Plan
 
-Das Mehrsprachen-Widget ist die Sprachwahl in der CRM-Leiste, neben dem Benutzermenü. Es schaltet die Oberflächensprache. Es übersetzt keine Belege, Mails oder Kontaktnotizen von selbst.
+Oberflächensprache, Dokumentsprache, Zeitzone und Datumsformat bleiben getrennt.
 
-Texte liegen als eigene Kataloge im Produkt, analog zur Akademie ([`akademie/locales/README.md`](akademie/locales/README.md)). PHP `gettext` oder eine kleine Katalogfunktion reicht. Optional kann die PHP-Erweiterung `intl` später Locale-Formate liefern; das ist Teil von PHP.
+| Sprache | Gilt für |
+|---------|----------|
+| **Oberfläche** | Menü, Masken, Buttons. Wahl über das Sprach-Widget. |
+| **Dokument** | Kundenbeleg, PDF und Begleitmail. Eigene Wahl am Kontakt und am Beleg. |
 
-Zwei Fremdwerkzeuge gehören in den späteren Mehrsprachigkeits-Plan:
+Die Bildschirmsprache des Bearbeiters ändert die Dokumentsprache nicht. Ein englischer Bildschirm kann eine deutsche Rechnung drucken, und umgekehrt.
 
-| Werkzeug | Rolle | Regel |
-|----------|--------|--------|
-| **Poedit**, freie Ausgabe | Kataloge `.po` / `.pot` / `.mo` und JSON am Arbeitsplatz pflegen. Übersetzungsspeicher lokal. | Legal, kostenlos, ohne Konto. MIT-Quellcode der freien Ausgabe. |
-| **Browser-Übersetzung** | Seite für die eingebaute Übersetzung des Browsers vorbereiten: `lang` setzen, geschützte Werte mit `translate="no"`. | Kein eingebettetes Cloud-Widget. Firefox übersetzt auf dem Gerät. |
+Umsetzung, Widget, Poedit, Browser-Vorbereitung und Dokumentsprache: [`MEHRSPRACHIGKEIT-REST-PLAN.md`](MEHRSPRACHIGKEIT-REST-PLAN.md). DF1–DF7 bleiben die deutsche, eindeutige Datumsanzeige.
 
-Poedit Pro und Pro+ gehören nicht dazu: kostenpflichtig, Maschinenvorübersetzung über Microsoft, DeepL, Google oder GPT, optional eigener API-Key.
-
-Die eingebaute Seitenübersetzung von Chrome, Edge und Safari schickt den Seitentext an den jeweiligen Cloud-Dienst. Für CRM-Seiten mit Kundendaten, Belegen und Mails ist das kein Produktweg. Ein Google-Translate-Skript im CRM ebenfalls nicht.
-
-Browser- und Maschinenübersetzung bleibt Lesehilfe. Menüs, FiBu-Begriffe und gedruckte Belege brauchen geprüfte Katalogtexte. Daten, Beträge, Namen, IBAN, Belegnummern und Steuernummern bleiben mit `translate="no"` unverändert. FiBu-Datum bleibt `TT.MM.JJJJ`.
-
-LanguageTool bleibt die optionale Rechtschreibhilfe im Dokumentenverfasser, bevorzugt self-host. Es übersetzt die Oberfläche nicht.
-
-Eigener Plan und Mini-IDs erst nach Auftrag. Bis dahin gilt in DF1–DF7 nur die deutsche, eindeutige Datumsanzeige. Die Akademie bleibt vorbereitet: sobald die CRM-Oberfläche übersetzt ist, brauchen die Schulungsvideos neue Screenshots je Sprache.
-
-Gedruckte Belege können später eine eigene Dokumentsprache haben, getrennt von der Bildschirmsprache. Das ist ebenfalls nicht Teil von DF1–DF7.
+Auch in einer anderen Dokumentsprache bleibt das Belegdatum `TT.MM.JJJJ`. DATEV, ELSTER, UStVA, SuSa, BWA und Kassenbuch bleiben deutsch bzw. maschinell.
 
 ---
 
@@ -175,4 +166,4 @@ Gedruckte Belege können später eine eigene Dokumentsprache haben, getrennt von
 5. DATEV-/ELSTER-Export unverändert maschinell.
 6. Optional DF6: Vorschau wechselt nur eindeutige Varianten; FiBu bleibt `TT.MM.JJJJ`.
 7. Ein reines Belegdatum bleibt derselbe Kalendertag. Ein Zeitstempel darf die Uhrzeit der Anzeige-Zeitzone zeigen.
-8. Eine spätere Sprachwahl ändert die FiBu-Schreibweise `TT.MM.JJJJ` nicht.
+8. Eine spätere Wahl der Oberflächen- oder Dokumentsprache ändert die FiBu-Schreibweise `TT.MM.JJJJ` nicht.
