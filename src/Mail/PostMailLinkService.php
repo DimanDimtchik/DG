@@ -41,7 +41,8 @@ final class PostMailLinkService
      *   contact: ?Contact,
      *   suggested: ?Contact,
      *   voucher: ?array<string, mixed>,
-     *   party_email: string
+     *   party_email: string,
+     *   party_name: string
      * }
      */
     public static function contextForMessage(array $message): array
@@ -61,7 +62,120 @@ final class PostMailLinkService
             'suggested' => $suggested,
             'voucher' => $voucher,
             'party_email' => self::partyEmail($message),
+            'party_name' => self::partyName($message),
         ];
+    }
+
+    /**
+     * Name und E-Mail der Gegenpartei für Vorbefüllung.
+     *
+     * @param array<string, mixed> $message
+     * @return array{email: string, name: string}
+     */
+    public static function partyPrefill(array $message): array
+    {
+        return [
+            'email' => self::partyEmail($message),
+            'name' => self::partyName($message),
+        ];
+    }
+
+    /**
+     * @return array{first_name: string, last_name: string, display_name: string}
+     */
+    public static function splitPersonName(string $name): array
+    {
+        $name = trim(preg_replace('/\s+/u', ' ', $name) ?? $name);
+        if ($name === '') {
+            return ['first_name' => '', 'last_name' => '', 'display_name' => ''];
+        }
+        $parts = explode(' ', $name);
+        if (count($parts) === 1) {
+            return ['first_name' => '', 'last_name' => '', 'display_name' => $name];
+        }
+        $first = (string) array_shift($parts);
+
+        return [
+            'first_name' => $first,
+            'last_name' => implode(' ', $parts),
+            'display_name' => $name,
+        ];
+    }
+
+    /**
+     * Neuen Kunden-Kontakt aus der Mail anlegen oder bestehenden E-Mail-Treffer verknüpfen.
+     *
+     * @param array{name?: string, email?: string} $input
+     * @return array{contact_id: int, created: bool}
+     */
+    public static function createAndLinkContact(User $actor, int $mailId, array $input): array
+    {
+        if (!ContactAccessResolver::canEditContact($actor)) {
+            throw new RuntimeException('Keine Berechtigung zum Anlegen von Kontakten.');
+        }
+
+        $message = self::loadMail($actor, $mailId);
+        if ((int) ($message['contact_id'] ?? 0) > 0) {
+            throw new InvalidArgumentException('Nachricht ist bereits mit einem Kontakt verknüpft.');
+        }
+
+        $email = EmailNormalizer::normalize((string) ($input['email'] ?? ''));
+        if ($email === '') {
+            $email = self::partyEmail($message);
+        }
+        if ($email !== '' && !EmailNormalizer::isValidSyntax($email)) {
+            throw new InvalidArgumentException('E-Mail-Adresse ist ungültig.');
+        }
+
+        $name = trim((string) ($input['name'] ?? ''));
+        if ($name === '') {
+            $name = self::partyName($message);
+        }
+        if ($name === '' && $email !== '') {
+            $name = (string) strstr($email, '@', true);
+            if ($name === '') {
+                $name = $email;
+            }
+        }
+        if ($name === '' && $email === '') {
+            throw new InvalidArgumentException('Bitte Name oder E-Mail angeben.');
+        }
+
+        if ($email !== '') {
+            $existingId = MailLogRepository::guessContactId($email);
+            if ($existingId !== null) {
+                self::linkContact($actor, $mailId, $existingId);
+
+                return ['contact_id' => $existingId, 'created' => false];
+            }
+        }
+
+        $parts = self::splitPersonName($name);
+        $loginBase = $email !== '' ? $email : $name;
+        $login = InstallCsvHelper::uniqueLogin(
+            $loginBase,
+            static fn (string $candidate): bool => ContactRepository::loginExists($candidate)
+        );
+
+        $contactId = ContactRepository::save([
+            'login' => $login,
+            'first_name' => $parts['first_name'],
+            'last_name' => $parts['last_name'],
+            'display_name' => $parts['display_name'],
+            'email' => $email,
+            'contact_role' => 'dg_kunde',
+            'address1_country' => 'DE',
+            'contact_note' => 'Angelegt aus E-Mail #' . $mailId . '.',
+        ]);
+
+        self::audit($actor, 'mail_create_contact', [
+            'mail_log_id' => $mailId,
+            'contact_id' => $contactId,
+            'email' => $email,
+        ]);
+        self::linkContact($actor, $mailId, $contactId);
+
+        return ['contact_id' => $contactId, 'created' => true];
     }
 
     public static function linkContact(User $actor, int $mailId, int $contactId): void
@@ -224,6 +338,23 @@ final class PostMailLinkService
         }
 
         return EmailNormalizer::normalize((string) ($message['from_address'] ?? ''));
+    }
+
+    /**
+     * @param array<string, mixed> $message
+     */
+    private static function partyName(array $message): string
+    {
+        if (($message['direction'] ?? '') === 'out') {
+            return '';
+        }
+        $name = trim((string) ($message['from_name'] ?? ''));
+        $email = self::partyEmail($message);
+        if ($name === '' || ($email !== '' && strcasecmp($name, $email) === 0)) {
+            return '';
+        }
+
+        return $name;
     }
 
     /**
