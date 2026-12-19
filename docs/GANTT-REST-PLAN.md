@@ -50,7 +50,7 @@ Der Zeitplan bucht nicht, ändert keinen Belegstatus und schreibt weder Lieferda
 | E6 | **Schritte** gehören dem Zeitplan, Tabelle `dg_order_job_steps`. Die Checkliste bleibt eine eigene Hakenliste und wird in dieser Welle nicht zum Balken. |
 | E7 | **Abhängigkeit** nur **Ende vor Anfang**, nur zwischen Schritten **desselben** Vorgangs, Abstand 0 Tage. Der Nachfolger beginnt am Folgetag nach dem Ende des Vorgängers oder später. Kreis wird abgelehnt. |
 | E8 | **Meilenstein** erscheint als Marke, nur wenn Baustein Meilensteine an ist und AB17 die Stände liefert. Sonst fehlt die Marke. |
-| E9 | **Einsatz** erscheint als Marke am Kalendertag von `dg_bookings.slot_datetime`, nur wenn Baustein Einsatz an ist und AB15 den Bezug zum Kopf liefert. Der Kalender bleibt die Quelle. Kein zweiter Terminbestand. |
+| E9 | **Einsatz** erscheint als Marke am Kalendertag von `dg_bookings.slot_datetime`, nur wenn Baustein Einsatz an ist und AB15a den Bezug zum Kopf liefert. Der Kalender bleibt die Quelle. Kein zweiter Terminbestand. |
 | E10 | **Verschieben** eines Vorgangsbalkens ändert nur `start_date` und `due_date` am Kopf, nach sichtbarer Bestätigung. Schrittbalken ändern nur den Schritt. Beides schreibt ein Kopf-Ereignis. `delivery_date` bleibt. |
 | E11 | **Achse:** Tag oder Woche. Standard ist der laufende Monat. Keine Stundenachse; die Uhrzeit bleibt im Kalender. |
 | E12 | **Überfällig:** Frist vor heute und Bearbeitungsstand weder `done`, `accepted`, `closed` noch `cancelled`. Kennzeichnung am Balken, keine Mail. |
@@ -101,17 +101,17 @@ Bei GT0 ist von AB nur der Plan da. Der Zeitplan setzt auf gebautem Bestand auf.
 
 | GT-ID | Darf starten, wenn auf `master` |
 |-------|----------------------------------|
-| GT1 | AB1 — Schalter, Recht, Tab Auftragsbearbeitung |
+| GT1 | AB1a–AB1c — Schalter, Recht, Tab Auftragsbearbeitung |
 | GT2 | AB2 — Kopf und Ereignisse |
 | GT3 | AB3 — Kopf anlegen und lesen |
-| GT4 | AB4 und AB8 — Liste und Fristregel |
+| GT4 | AB4 und AB8a — Liste und Fristregel |
 | GT5 | GT2 und GT3 |
 | GT6 | GT5 |
-| GT7 | GT4. Marken nur, soweit AB17 bzw. AB15 schon Daten liefern |
+| GT7 | GT4. Marken nur, soweit AB17 bzw. AB15a schon Daten liefern |
 | GT8 | AB6 und GT4. Schritt verschieben erst nach GT5 |
 | GT9 | GT1–GT8 |
 
-Fehlt AB15 oder AB17, hakt GT7 trotzdem ab und vermerkt, welche Marke noch fehlt. GT7 baut AB15 und AB17 nicht nach.
+Fehlt AB15a oder AB17, hakt GT7 trotzdem ab und vermerkt, welche Marke noch fehlt. GT7 baut AB15a und AB17 nicht nach.
 
 ---
 
@@ -123,7 +123,7 @@ Fehlt AB15 oder AB17, hakt GT7 trotzdem ab und vermerkt, welche Marke noch fehlt
 | `delivery_date` am Beleg | ✅ | Frist, solange der Kopf keine eigene hat |
 | Bearbeitungskopf, `due_date`, Stand | Plan AB2, noch kein Code | Zeile und Vorgangsbalken |
 | Meilenstein am Vorgang | Plan AB17 | Marke in GT7 |
-| Terminkalender `dg_bookings.slot_datetime` | ✅ | Einsatzmarke, sobald AB15 verknüpft |
+| Terminkalender `dg_bookings.slot_datetime` | ✅ | Einsatzmarke, sobald AB15a verknüpft |
 | Abwesenheit, Arbeitszeit | ✅ | GT8 darf einen Hinweis zeigen, nichts überschreiben |
 | Maschinenfenster | ✅ | diese Welle nicht zeichnen |
 | Fließlinie | ✅ | unverändert |

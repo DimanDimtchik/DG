@@ -6,7 +6,22 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues zweites Auftragsprodukt · stilles Buchen · MES/SPS · Scrum · Gantt (eigener Plan [`GANTT-REST-PLAN.md`](GANTT-REST-PLAN.md)) · Kundenlogin · Branchen-Sondercode · DATEV/ELSTER ändern.
 
-Stand: **2026-12-19** — **AB0 ✅** (Plan). Nächste ID: **AB1**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
+Stand: **2026-12-19** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. Nächste ID: **AB1a**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
+
+---
+
+## Warum tokenarm
+
+| Regel | Bedeutung |
+|-------|-----------|
+| **Eine ID** | Ein Chat baut nur die Mini-ID aus dem Prompt. |
+| **Ganzen Plan lesen** | Fachziel, Regeln, Entscheidungen, Welle, eigene ID. Andere Prompts nicht ausführen. |
+| **Nur genannte Dateien** | Öffnen und ändern nur die Dateien der Mini-ID. Kein Durchsuchen aller Views. |
+| **Benannter Selftest** | Jede Code-ID nennt `php bin/auftragsbearbeitung-<id>-selftest.php`. UI zusätzlich den Guard. |
+| **Kein Vorgriff** | Keine Tabelle, Seite oder Baustein einer späteren ID. |
+| **Eltern-ID** | `AB1`, `AB7`, `AB8`, `AB10`, `AB11`, `AB13`, `AB15`, `AB18`, `AB19` sind fertig, wenn alle Teil-IDs `[x]` sind. Der Chat führt die Teil-ID aus. |
+
+Token: 🟢 Docs · 🟡 Service/UI · 🔴 Rechte, Snapshot, Export, öffentliche Seite
 
 ---
 
@@ -33,7 +48,7 @@ Instanzen schalten Bausteine unter **Einstellungen → Organisation → Auftrags
 ## Regeln (kurz)
 
 1. Nur die **eine** Mini-ID aus dem Prompt ausführen.
-2. Den **ganzen** Plan lesen. Andere IDs nicht bauen.
+2. Den **ganzen** Plan lesen. Andere IDs nicht bauen. Nur die Dateien der eigenen Mini-ID öffnen.
 3. Anker bleibt `dg_vouchers` und die Kette über `parent_voucher_id`. Kein paralleles Auftragsprodukt.
 4. `document_status` und Bearbeitungsstand sind **zwei** Felder. Ein Kartenwechsel ändert keinen Belegstatus und keine Buchung.
 5. Angebot, Auftragsbestätigung und Lieferschein buchen weiter nicht. Rechnung, Abschlag, Schlussrechnung und Gutschrift buchen wie heute.
@@ -43,8 +58,10 @@ Instanzen schalten Bausteine unter **Einstellungen → Organisation → Auftrags
 9. Kalkulationssatz Personal ist ein **Instanzsatz** in den Einstellungen. Einzelgehälter aus der Lohnabrechnung erscheinen nicht in der Auftragsmaske.
 10. Kein Tenant-Hardcode, keine Secrets, keine Plan-Codes in der Endnutzer-UI. Texte kurz und deutsch.
 11. UI nur Katalog-Klassen. Schalter und neue Seiten: Guard grün.
-12. Reihenfolge **AB0 → AB1 → …** innerhalb der begonnenen Welle. Eine spätere Welle startet erst, wenn die Kernwelle steht.
-13. Agent: Commit + PR, **nicht** mergen. Migration erst in der Mini-ID, die sie nennt. Nummer = nächste freie auf `master` (bei AB0 war `175` die letzte).
+12. Reihenfolge innerhalb der Welle. Die nächste Welle startet erst, wenn die genannte Vorgänger-Welle steht.
+13. Agent: Commit + PR, **nicht** mergen. Migration erst in der Mini-ID, die sie nennt. Nummer = nächste freie auf `master` (bei AB0b war `175` die letzte).
+14. Neue Klasse in `src/autoload.php` eintragen, und nur in der Mini-ID, die die Klasse anlegt.
+15. Seiten-Slug der Bearbeitung: `auftraege` Liste, `auftrag` Akte. Bestehender Einstieg `dienstleistungen-auftraege` bleibt die Belegliste.
 
 ### Entscheidungen
 
@@ -68,50 +85,79 @@ Instanzen schalten Bausteine unter **Einstellungen → Organisation → Auftrags
 | E16 | **Baustein aus:** vorhandene Daten bleiben in der Datenbank, die Oberfläche zeigt sie nicht. Wiedereinschalten zeigt den alten Stand. Kein stilles Löschen. |
 | E17 | **Kundenstand** ist ein später Baustein: Link mit Token, nur freigegebener Stand und Termin. Keine internen Notizen, keine Kosten, kein Login. |
 | E18 | **Nicht in dieser Serie:** Scrum-Sprints, Gantt (eigener Plan [`GANTT-REST-PLAN.md`](GANTT-REST-PLAN.md)), MES/SPS, automatische Disposition, Gehalt je Mitarbeiter in der Maske, stilles Buchen, eigener Shop-Auftrag. |
+| E19 | **Zeitraum der Übersicht:** abgeschlossene Vorgänge nach `closed_at`. Offene Vorgänge zählen nicht in der Zeitraumsumme. Das Belegdatum bleibt die Buchhaltung. CSV folgt derselben Regel. Datum in der Datei ISO. |
+| E20 | **Foto an der Checkliste** bleibt außerhalb dieser Serie. `VoucherFileStorage` hängt am Beleg, nicht am Bearbeitungskopf. AB16 speichert nur Haken. |
+
+### Wellen
+
+| Welle | IDs | Startet nach |
+|-------|-----|----------------|
+| 0 Plan | AB0, AB0b | — |
+| 1 Zugang | AB1a, AB1b, AB1c, AB2, AB3 | AB0b |
+| 2 Kernsicht | AB4, AB5, AB6, AB8a, AB8b | Welle 1 |
+| 3 Board | AB7a, AB7b | AB6 |
+| 4 Auswertung | AB9, AB10a, AB10b | AB5 |
+| 5 Kosten | AB11a, AB11b, AB12, AB13a, AB13b | AB9 |
+| 6 Bausteine | AB14, AB15a, AB15b, AB16, AB17, AB18a, AB18b, AB18c, AB19a, AB19b | Welle 2 |
+| 7 Closeout | AB20 | AB19b |
+
+Bausteine der Welle 6 sind untereinander unabhängig. AB15b braucht AB15a. AB19b braucht AB19a. AB18a–c brauchen den Baustein Fertigung, nicht einander.
 
 ### Status
 
-| ID | Status |
-|----|--------|
-| AB0 | [x] 2026-12-19 Plan + Verweis `TODOS.md` |
-| AB1 | [ ] Schalter, Bausteine, Rechte, Menü — noch ohne neue Bearbeitungsmaske |
-| AB2 | [ ] Schema Kopf + Ereignisse |
-| AB3 | [ ] Kopf aus Kette anlegen und lesen |
-| AB4 | [ ] Liste |
-| AB5 | [ ] Akte |
-| AB6 | [ ] Standwechsel + Historie |
-| AB7 | [ ] Board |
-| AB8 | [ ] Fristen im Handlungsbedarf |
-| AB9 | [ ] Ergebnis je Vorgang (zuerst Umsatz; Kosten „nicht erfasst“) |
-| AB10 | [ ] Übersicht Auswertung + CSV |
-| AB11 | [ ] Kalkulationssatz + Stunden |
-| AB12 | [ ] Material zuordnen |
-| AB13 | [ ] Ergebnis mit Kosten + Snapshot bei Abschluss |
-| AB14 | [ ] Pipeline Angebote |
-| AB15 | [ ] Einsatz am Terminkalender |
-| AB16 | [ ] Checkliste |
-| AB17 | [ ] Meilensteine, nur Anzeige zur Belegkette |
-| AB18 | [ ] Fertigung lesen (Maschine, Rezeptur, Linie) |
-| AB19 | [ ] Kundenstand per Token |
-| AB20 | [ ] Closeout Docs + Smoke-Checkliste Mensch |
+| ID | Status | Token | Selftest |
+|----|--------|-------|----------|
+| AB0 | [x] 2026-12-19 Plan + Verweis `TODOS.md` | 🟢 | — |
+| AB0b | [x] 2026-12-19 Dateigrenze, Prompt, Selftest, Teil-IDs | 🟢 | — |
+| AB1a | [ ] Schalter und Bausteine | 🟡 | `bin/auftragsbearbeitung-ab1a-selftest.php` |
+| AB1b | [ ] Recht `auftragsbearbeitung` | 🔴 | `bin/auftragsbearbeitung-ab1b-selftest.php` |
+| AB1c | [ ] Menü und Zugang | 🟡 | `bin/auftragsbearbeitung-ab1c-selftest.php` |
+| AB2 | [ ] Schema Kopf + Ereignisse | 🟡 | `bin/auftragsbearbeitung-ab2-selftest.php` |
+| AB3 | [ ] Kopf aus Kette anlegen und lesen | 🟡 | `bin/auftragsbearbeitung-ab3-selftest.php` |
+| AB4 | [ ] Liste | 🟡 | `bin/auftragsbearbeitung-ab4-selftest.php` |
+| AB5 | [ ] Akte | 🟡 | `bin/auftragsbearbeitung-ab5-selftest.php` |
+| AB6 | [ ] Standwechsel + Historie | 🟡 | `bin/auftragsbearbeitung-ab6-selftest.php` |
+| AB7a | [ ] Board-Seite und Spalten | 🟡 | `bin/auftragsbearbeitung-ab7a-selftest.php` |
+| AB7b | [ ] Standwechsel an der Karte | 🟡 | `bin/auftragsbearbeitung-ab7b-selftest.php` |
+| AB8a | [ ] Überfällig in der Liste | 🟡 | `bin/auftragsbearbeitung-ab8a-selftest.php` |
+| AB8b | [ ] Hinweis im Handlungsbedarf | 🟡 | `bin/auftragsbearbeitung-ab8b-selftest.php` |
+| AB9 | [ ] Ergebnis je Vorgang, zuerst Umsatz | 🟡 | `bin/auftragsbearbeitung-ab9-selftest.php` |
+| AB10a | [ ] Übersicht Auswertung | 🟡 | `bin/auftragsbearbeitung-ab10a-selftest.php` |
+| AB10b | [ ] CSV | 🔴 | `bin/auftragsbearbeitung-ab10b-selftest.php` |
+| AB11a | [ ] Kalkulationssatz | 🟡 | `bin/auftragsbearbeitung-ab11a-selftest.php` |
+| AB11b | [ ] Stunden am Vorgang | 🟡 | `bin/auftragsbearbeitung-ab11b-selftest.php` |
+| AB12 | [ ] Material zuordnen | 🟡 | `bin/auftragsbearbeitung-ab12-selftest.php` |
+| AB13a | [ ] Ergebnis mit Kosten | 🟡 | `bin/auftragsbearbeitung-ab13a-selftest.php` |
+| AB13b | [ ] Snapshot bei Abschluss | 🔴 | `bin/auftragsbearbeitung-ab13b-selftest.php` |
+| AB14 | [ ] Pipeline Angebote | 🟡 | `bin/auftragsbearbeitung-ab14-selftest.php` |
+| AB15a | [ ] Einsatz am Terminkalender | 🟡 | `bin/auftragsbearbeitung-ab15a-selftest.php` |
+| AB15b | [ ] Abwesenheitshinweis | 🟡 | `bin/auftragsbearbeitung-ab15b-selftest.php` |
+| AB16 | [ ] Checkliste, nur Haken | 🟡 | `bin/auftragsbearbeitung-ab16-selftest.php` |
+| AB17 | [ ] Meilensteine, nur Anzeige | 🟡 | `bin/auftragsbearbeitung-ab17-selftest.php` |
+| AB18a | [ ] Arbeitsplatz und Belegung lesen | 🟡 | `bin/auftragsbearbeitung-ab18a-selftest.php` |
+| AB18b | [ ] Rezeptur-Snapshot lesen | 🟡 | `bin/auftragsbearbeitung-ab18b-selftest.php` |
+| AB18c | [ ] Linienstatus lesen | 🟡 | `bin/auftragsbearbeitung-ab18c-selftest.php` |
+| AB19a | [ ] Token anlegen, Ablauf, Widerruf | 🔴 | `bin/auftragsbearbeitung-ab19a-selftest.php` |
+| AB19b | [ ] Öffentliche Seite Kundenstand | 🔴 | `bin/auftragsbearbeitung-ab19b-selftest.php` |
+| AB20 | [ ] Closeout Docs + Smoke-Checkliste Mensch | 🟢 | — |
 
-Token: 🟢 Docs · 🟡 Service/UI · 🔴 Rechte, Snapshot, Export
+Nächste freie ID: **AB1a**.
 
 ---
 
 ## Prompt-Aufbau (verbindlich)
 
 1. Git aktualisieren (`git fetch` / `git pull` auf `master`).
-2. **Ganzen** Plan `docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md` lesen. Danach **nur** die genannte Mini-ID.
-3. Nur diese Mini-ID implementieren.
+2. Plan `docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md` lesen: Fachziel, Regeln, Entscheidungen, eigene Welle, eigene Mini-ID. Danach **nur** diese Mini-ID.
+3. Nur die Dateien dieser Mini-ID ändern.
 4. Testen: genannter Selftest und, bei UI, Guard `php bin/ui-form-spacing-selftest.php`.
-5. Plan-Statushaken `[x]` setzen.
+5. Plan-Statushaken `[x]` setzen. Eltern-ID in `TODOS.md` nur nachziehen, wenn alle Teil-IDs fertig sind.
 6. Commit, Push, Pull-Request. **Nicht mergen.**
 
 Chat-Vorlage:
 
 ```text
-Auftragsbearbeitung AB1 laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md. Nur diese Mini-ID.
+Auftragsbearbeitung AB1a laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md. Nur diese Mini-ID.
 ```
 
 ---
@@ -128,7 +174,7 @@ Hauptswitch aus: kein Menü, keine neue Seite, Belegkette unverändert.
 | Vertrieb | `pipeline` | aus | Angebote vor dem Auftrag: offen, nachfassen, angenommen, abgelaufen |
 | Einsatz | `dispatch` | aus | Termin, Person, Bezug zum Kopf; Kalender bleibt Quelle der Termine |
 | Zeit und Material | `time_material` | aus | Stunden und Verbrauch am Kopf |
-| Checkliste | `checklist` | aus | Schritte, Haken, optional Foto |
+| Checkliste | `checklist` | aus | Schritte und Haken |
 | Meilensteine | `milestones` | aus | Leistungsstand neben Abschlag und Schlussrechnung, ohne neue Belegart |
 | Fertigung | `production` | aus | Lesen von Arbeitsplatz, Rezeptur-Snapshot, Linienstatus; kein MES |
 | Kundenstand | `customer_status` | aus | Token-Link, nur freigegebene Felder |
@@ -145,19 +191,19 @@ Abhängigkeit: Zeit und Material, Checkliste, Einsatz, Fertigung, Meilensteine u
 |---------|----------|-------|
 | Liste und Filter | Kern | AB4 |
 | Auftragstasche | Kern | AB5 |
-| Fristen und Überfälligkeit | Kern | AB8 |
-| Kanban / Board | Board | AB7 |
+| Fristen und Überfälligkeit | Kern | AB8a, AB8b |
+| Kanban / Board | Board | AB7a, AB7b |
 | Pipeline | Vertrieb | AB14 |
-| Dispositionskalender | Einsatz | AB15 |
-| Zeit und Material | Zeit und Material | AB11–AB12 |
+| Dispositionskalender | Einsatz | AB15a, AB15b |
+| Zeit und Material | Zeit und Material | AB11a, AB11b, AB12 |
 | Checkliste und Abnahme | Checkliste | AB16 |
 | Meilensteine | Meilensteine | AB17 |
-| Kapazität, Maschine, Linie | Fertigung | AB18, nur lesen und verknüpfen |
-| Kundenstand | Kundenstand | AB19 |
-| Statistik und Auftragsergebnis | Auswertung | AB9–AB10, mit Kosten AB13 |
+| Kapazität, Maschine, Linie | Fertigung | AB18a, AB18b, AB18c, nur lesen und verknüpfen |
+| Kundenstand | Kundenstand | AB19a, AB19b |
+| Statistik und Auftragsergebnis | Auswertung | AB9, AB10a, AB10b, mit Kosten AB13a, AB13b |
 | Gantt | Zeitplan | eigener Plan [`GANTT-REST-PLAN.md`](GANTT-REST-PLAN.md), Serie GT* |
 | Scrum | — | nicht vorgesehen |
-| Pull über die ganze Fabrik | — | bleibt die bestehende Fließlinie; AB18 zeigt nur den Bezug |
+| Pull über die ganze Fabrik | — | bleibt die bestehende Fließlinie; AB18c zeigt nur den Bezug |
 
 ---
 
@@ -195,22 +241,23 @@ Die Instanz darf Spalten für das Board ausblenden. Ausgeblendet heißt nicht ge
 | Liefer- oder Leistungsdatum `delivery_date` | ✅ | Frist, solange kein eigenes Fälligkeitsdatum gesetzt ist |
 | Preferred-EK | ✅ `DepositMaterialCostService` / Einkaufsquellen | Materialbewertung |
 | Lager, Reservierung, Lieferschein | ✅ | Bestand lesen; Abgang bleibt am Lieferschein |
-| Zeiterfassung | ✅ Stempel, kein Auftragsbezug | AB11 ordnet Stunden dem Kopf zu, Stempel-Log bleibt |
-| Terminkalender, Arbeitsplan, Abwesenheiten | ✅ | AB15 verknüpft, baut keinen zweiten Kalender |
-| Rezeptur, Maschinen, Snapshots | ✅ | AB18 liest |
-| Fließlinie | ✅ | AB18 zeigt Bezug, ändert keine Linienregeln |
+| Zeiterfassung | ✅ Stempel, kein Auftragsbezug | AB11b ordnet Stunden dem Kopf zu, Stempel-Log bleibt |
+| Terminkalender, Arbeitsplan, Abwesenheiten | ✅ `BookingRepository` | AB15a verknüpft, baut keinen zweiten Kalender |
+| Rezeptur, Maschinen, Snapshots | ✅ `MachinePlanningRepository`, `RecipeSnapshotRepository` | AB18a und AB18b lesen |
+| Fließlinie | ✅ `ProductionLineStatusService` | AB18c zeigt Bezug, ändert keine Linienregeln |
 | Reklamation mit Belegbezug | ✅ | Akte verlinkt, baut die Reklamation nicht neu |
 | Kontakt-Akte | ✅ | Vorgang verlinkt Kontakt, Mails, Belege |
 | Einstellungen, `SettingsStore`, `SettingsRegistry` | ✅ | Schalter |
-| Abteilungsrechte `DepartmentAccess` | ✅ | neues Modulrecht in AB1 |
+| Abteilungsrechte `DepartmentAccess` | ✅ | neues Modulrecht in AB1b |
+| Letzte Migration auf `master` bei AB0b | ✅ `175_fixed_assets.sql` | nächste Nummer in der bauenden ID prüfen |
 
 ---
 
 ## Speichermodell (für AB2, noch keine Migration)
 
-Namen sind Vorgabe für die Migration. Spalten dürfen in AB2 nur enger werden, wenn der Plan das in AB2 nachzieht.
+Namen sind Vorgabe für die Migration. Spalten dürfen in der bauenden Mini-ID nur enger werden, wenn der Plan das dort nachzieht.
 
-**`dg_order_jobs`**
+**`dg_order_jobs`** — AB2
 
 | Feld | Zweck |
 |------|--------|
@@ -224,32 +271,42 @@ Namen sind Vorgabe für die Migration. Spalten dürfen in AB2 nur enger werden, 
 | `closed_at` | Abschlusszeitpunkt |
 | `created_at` / `updated_at` / `created_by` | Anlage |
 
-**`dg_order_job_events`**
+**`dg_order_job_events`** — AB2
 
 Standwechsel, Zuweisung, Frist, Notiz. Unveränderlich. Kein DELETE aus der UI.
 
-**`dg_order_job_time`** (erst AB11)
+**`dg_order_job_time`** — AB11b
 
 Kopf, Person (`contact_id` der Zeiterfassung), Datum, Minuten, Notiz, optional Bezug auf Stempelereignis. Bewertung nicht in dieser Zeile speichern; der Snapshot hält den Satz.
 
-**`dg_order_job_material`** (erst AB12)
+**`dg_order_job_material`** — AB12
 
 Kopf, Artikel, Menge, EK zum Zeitpunkt, Quelle (`stock` oder `manual`), optional Lagerbewegung. Kein zweiter Bestand.
 
-**`dg_order_job_snapshots`** (erst AB13)
+**`dg_order_job_snapshots`** — AB13b
 
 Kopf, Zeitpunkt, Umsatz netto, Material, Stunden, Personalkosten, Maschinenkosten, Ergebnis, Satz, JSON der Zeilen. Nur anhängen.
 
-Checkliste, Meilenstein, Kunden-Token: eigene kleine Tabellen in der jeweiligen Mini-ID.
+**`dg_order_job_checklist_items`** — AB16
+
+Vorlage bleibt in den Einstellungen. Haken am Kopf: Punkt, erledigt, Person, Zeit.
+
+**`dg_order_job_milestones`** — AB17
+
+Kopf, Bezeichnung, erreicht ja/nein, Zeitpunkt. Kein Beleg.
+
+**`dg_order_job_customer_tokens`** — AB19a
+
+Kopf, Token-Hash, Ablauf, widerrufen. Klartext-Token nur einmal anzeigen, nicht in Logs.
 
 Einstellungen `order_fulfillment`:
 
 ```text
 enabled, modules{board, stats, pipeline, dispatch, time_material, checklist, milestones, production, customer_status},
-labor_rate, board_columns[]
+labor_rate, board_columns[], checklist_template[]
 ```
 
-`labor_rate` erst ab AB11 in der Maske. Vorher darf der Schlüssel fehlen.
+`labor_rate` erst ab AB11a in der Maske. `board_columns` erst ab AB7a. `checklist_template` erst ab AB16. Vorher darf der Schlüssel fehlen.
 
 ---
 
@@ -261,7 +318,7 @@ labor_rate, board_columns[]
 4. Stunden: Summe Minuten / 60. Personalkosten: Stunden × Satz, Satz aus Einstellung zum Zeitpunkt der Auswertung; im Snapshot der damals gültige Satz.
 5. Maschine: nur Fertigung, Summe zugeordneter Stunden × vorhandener Maschinensatz. Keine Zuordnung: Position fehlt, Ergebnis trotzdem möglich, wenn Material und Personal erfasst sind. Sobald eine Maschinenzuordnung ohne Satz existiert: Maschinenkosten nicht erfasst.
 6. Ergebnis nur bilden, wenn Umsatz bestimmbar ist **und** jede angezeigte Kostenart erfasst ist. Sonst Umsatz zeigen und Ergebnis „nicht vollständig“.
-7. Übersicht: Zeitraum nach Abschluss- oder Belegdatum (AB10 legt das eine Datum fest und schreibt es in den Selftest), Kunde, Verantwortlicher. Dieselben Regeln wie die Einzelkarte.
+7. Übersicht: Zeitraum nach `closed_at` (E19), Kunde, Verantwortlicher. Dieselben Regeln wie die Einzelkarte.
 8. CSV: eine Zeile je Vorgang, dieselben Spalten, ISO-Datum in der Datei. Sichtbare Liste folgt der späteren Datumsanzeige, sobald die gilt; bis dahin bestehendes CRM-Format.
 
 Prüfpfad: von der Ergebniszeile zu Belegnummer, Materialzeile und Stundenzeile. Keine Zahl ohne Herkunft.
@@ -270,129 +327,592 @@ Prüfpfad: von der Ergebniszeile zu Belegnummer, Materialzeile und Stundenzeile.
 
 ## Mini-IDs
 
+Jede Code-ID legt ihren Selftest an. Der Selftest läuft ohne fremde Instanz-DB: Schema im Test oder reine Regelprüfung. UI-IDs prüfen zusätzlich Katalog-Klassen in der eigenen View.
+
 ### AB0 — Plan
 
-Dieser Text. Kein Code.
+Dieser Text. Kein Code. Erledigt.
 
-### AB1 — Schalter und Zugang
+### AB0b — Plan tokenarm
 
-- `SettingsStore` `order_fulfillment`, Tab Organisation → Auftragsbearbeitung.
-- Hauptswitch Standard aus. Baustein-Haken. Kern folgt dem Hauptswitch.
-- `DepartmentAccess`: Modul `auftragsbearbeitung`, Standard `none` außer Admin.
-- Menü nur bei Switch + Recht. Seitenaufruf ohne Switch: zurück, keine Teilmaske.
-- Noch keine Tabelle, keine Liste der Vorgänge.
-- Selftest: Switch aus = Menü fehlt; Switch an ohne Recht = kein Zugriff.
+Dateigrenze, Prompt, Selftest und Teil-IDs. Kein Feature-PHP. Erledigt mit diesem Nachzug.
+
+### AB1a — Schalter und Bausteine
+
+- Neu: `src/Settings/OrderFulfillmentSettings.php`, `views/settings/tab-order-fulfillment.php`, Selftest.
+- Ändern: `src/Settings/SettingsRegistry.php`, `src/autoload.php`, `views/modules/einstellungen.php`, `index.php` nur POST `order_fulfillment_save` und Formulardaten.
+- Tab Organisation → Auftragsbearbeitung. Hauptswitch Standard aus. Baustein-Haken. Kern folgt dem Hauptswitch.
+- Noch kein Recht, kein Menü, keine Tabelle, keine Liste.
+- Selftest: fehlender Schlüssel = aus; Speichern hält Bausteine; `labor_rate` fehlt.
+
+### AB1b — Recht
+
+- Ändern: `src/Department/DepartmentAccess.php` (`MODULE_LABELS`, `defaultModules`).
+- `views/settings/tab-departments.php` liest `MODULE_LABELS` und braucht keine eigene Maske.
+- Modul `auftragsbearbeitung`, Standard `none`. Admin bleibt `full` über `moduleLevel`.
+- Noch kein Menü.
+- Selftest: Standard `none`; unbekannter Schlüssel bleibt `none`; Admin `full`.
+
+### AB1c — Menü und Zugang
+
+- Ändern: `src/Menu/MenuRegistry.php` (`dienstleistungenSection`, `canAccess`, Kurztext), `index.php` Routing, `views/layout/app.php` nur wenn der aktive Menüpunkt es braucht.
+- Neu: `views/modules/auftraege.php` als Zugangseite ohne Vorgangsliste. Satz: die Liste folgt.
+- Menü **Aufträge** nur bei Switch und Recht. Ohne Switch oder ohne Recht: zurück, keine Teilmaske.
+- Slug `dienstleistungen-auftraege` bleibt Auftrag/Angebot.
+- Selftest: Switch aus = Menü fehlt; Switch an ohne Recht = kein Zugriff; Beleg-Einstieg unverändert.
 
 ### AB2 — Schema
 
-- Migration Kopf + Ereignisse.
-- Unique auf `root_voucher_id`.
-- Kein Backfill aller Altbelege. Köpfe entstehen in AB3 bei Öffnen oder bewusster Anlage.
+- Neu: nächste freie Migration für `dg_order_jobs` und `dg_order_job_events`, Selftest.
+- Ändern: `src/Database/MigrationRunner.php` Heuristik und bekannte Migration.
+- Unique auf `root_voucher_id`. Kein Backfill. Keine UI.
 
 ### AB3 — Kopf aus der Kette
 
-- Service: Kette finden, Kopf anlegen oder lesen.
-- Nur `work_order` oder `order_confirmation` als Wurzel.
-- Beleg ohne diese Art: kein Kopf.
-- Selftest mit zwei Ketten, ohne UI-Pflicht.
+- Neu: `src/Order/OrderJobRepository.php`, `src/Order/OrderJobService.php`, Selftest.
+- Ändern: `src/autoload.php`.
+- Kette finden, Kopf anlegen oder lesen. Wurzel nur `work_order` oder `order_confirmation`.
+- Selftest mit zwei Ketten. Keine UI.
 
 ### AB4 — Liste
 
-- Seite Aufträge: Nummer, Kunde, Stand, Frist, verantwortlich.
-- Filter Stand, überfällig, eigene.
-- UI-Katalog, Guard.
+- Ändern: `views/modules/auftraege.php`, `index.php` nur Listendaten, `src/Order/OrderJobService.php` Liste.
+- Spalten: Nummer, Kunde, Stand, Frist, verantwortlich. Filter Stand, eigene.
+- Überfällig-Filter erst AB8a.
+- UI-Katalog, Guard, Selftest.
 
 ### AB5 — Akte
 
-- Ein Vorgang: Kopf, Kette, Kontakt, Frist, verantwortlich.
-- Links auf bestehende Belege. Kein zweites Belegformular.
+- Neu: `views/modules/auftrag.php`, Selftest.
+- Ändern: `index.php` Routing `auftrag`, `MenuRegistry::canAccess` für `auftrag`, Liste verlinkt die Akte.
+- Kopf, Kette, Kontakt, Frist, verantwortlich. Links auf bestehende Belege. Kein zweites Belegformular.
 
 ### AB6 — Stand und Historie
 
+- Ändern: `src/Order/OrderJobService.php`, `views/modules/auftrag.php`.
 - Erlaubte Wechsel, Ereigniszeile, Anzeige der Historie.
-- `document_status` unverändert. Selftest: Standwechsel bucht nicht und ändert den Belegstatus nicht.
+- Selftest: Standwechsel bucht nicht und ändert `document_status` nicht. `closed` nur aus `done` oder `accepted`.
 
-### AB7 — Board
+### AB7a — Board-Seite
 
-- Nur wenn Baustein Board an.
-- Spalten aus Einstellungen. Wechsel per Aktion an der Karte (Button), Ziehen darf ergänzen, ist aber nicht der einzige Weg.
-- Gleicher Service wie AB6.
+- Neu: `views/modules/auftraege-board.php`, Selftest.
+- Ändern: Menü oder Listenlink nur bei Baustein Board, `index.php`, Einstellungen `board_columns` im bestehenden Tab aus AB1a.
+- Spalten aus Einstellungen. Noch kein Standwechsel.
 
-### AB8 — Fristen
+### AB7b — Karte verschieben
 
-- Überfällig in der Liste und als Hinweis im bestehenden Handlungsbedarf, nur bei Kern an.
-- Keine automatische Mahnung, keine Mail in dieser ID.
+- Ändern: Board-View, `OrderJobService` derselbe Wechsel wie AB6.
+- Wechsel per Button. Ziehen darf ergänzen, ist aber nicht der einzige Weg.
+- Selftest: Kartenwechsel schreibt dasselbe Ereignis wie AB6 und lässt den Belegstatus.
+
+### AB8a — Überfällig in der Liste
+
+- Ändern: `OrderJobService` Fristregel, `views/modules/auftraege.php`.
+- Wirksame Frist = `due_date`, sonst `delivery_date` des Kopfbelegs.
+- Überfällig: Frist vor heute und Stand weder `done`, `accepted`, `closed` noch `cancelled`.
+- Selftest mit festem Heute. Keine Mail.
+
+### AB8b — Handlungsbedarf
+
+- Ändern: `src/Accounting/VoucherBelegeBoard.php`, `views/modules/buchhaltung-belege.php` nur den Hinweis.
+- Hinweis nur bei Kern an. Keine automatische Mahnung.
+- Selftest: Kern aus = kein neuer Hinweis.
 
 ### AB9 — Ergebnis Umsatz
 
-- Karte am Vorgang, nur Baustein Auswertung und volles Recht.
+- Neu: `src/Order/OrderJobResultService.php`, Selftest.
+- Ändern: `src/autoload.php`, `views/modules/auftrag.php`.
+- Karte nur Baustein Auswertung und volles Recht oder Buchhaltung/Admin.
 - Umsatz nach E8. Kostenzeilen „nicht erfasst“.
 - Selftest: Entwurf zählt nicht; Gutschrift mindert; Lieferschein zählt nicht.
 
-### AB10 — Übersicht und CSV
+### AB10a — Übersicht
 
-- Zeitraum, Summen, CSV.
-- Nur volles Recht.
-- Selftest: Summe der Zeilen = Übersicht.
+- Neu: `views/modules/auftraege-auswertung.php`, Selftest.
+- Ändern: Menü oder Link, `index.php`, `OrderJobResultService` Zeitraum nach E19.
+- Nur volles Recht. Noch kein CSV.
+- Selftest: offener Vorgang fehlt in der Summe; Summe der Zeilen = Übersicht.
 
-### AB11 — Satz und Stunden
+### AB10b — CSV
 
-- Einstellungsfeld Kalkulationssatz.
-- Stunden am Vorgang, Baustein Zeit und Material.
-- Satz leer: Stunden sichtbar, Personalkosten nicht erfasst.
-- Stempeluhr bleibt unverändert; Zuordnung ist eine eigene Zeile.
+- Ändern: Auswertungsseite, `index.php` Download, Selftest.
+- Eine Zeile je Vorgang, ISO-Datum, dieselben Spalten wie die Übersicht.
+- Nur volles Recht. Partial sieht keinen CSV-Knopf.
+
+### AB11a — Kalkulationssatz
+
+- Ändern: `OrderFulfillmentSettings`, Tab Auftragsbearbeitung, Selftest.
+- Feld Kalkulationssatz. Leer erlaubt.
+- Noch keine Stundenzeile.
+
+### AB11b — Stunden
+
+- Neu: Migration `dg_order_job_time`, Selftest.
+- Ändern: `MigrationRunner`, `OrderJobService` oder eigener kleiner Service, `views/modules/auftrag.php`.
+- Baustein Zeit und Material. Satz leer: Stunden sichtbar, Personalkosten nicht erfasst.
+- Stempeluhr bleibt unverändert. Zuordnung ist eine eigene Zeile.
 
 ### AB12 — Material
 
-- Zeile am Vorgang, EK wird beim Speichern festgehalten.
-- Preferred-EK fehlt: speichern erlaubt, Bewertung nicht erfasst.
-- Kein Lagerabgang aus dieser Maske. Lieferschein bleibt der Abgang.
+- Neu: Migration `dg_order_job_material`, Selftest.
+- Ändern: `MigrationRunner`, Akte, Preferred-EK über `DepositMaterialCostService`.
+- EK wird beim Speichern festgehalten. Fehlt der EK: speichern erlaubt, Bewertung nicht erfasst.
+- Kein Lagerabgang aus dieser Maske.
 
-### AB13 — Ergebnis mit Kosten und Snapshot
+### AB13a — Ergebnis mit Kosten
 
-- Ergebnis nach E12.
-- `closed` schreibt Snapshot.
-- Selftest: fehlende Kosten → kein Ergebnisbetrag; nach Abschluss Satz ändern → Snapshot gleich.
+- Ändern: `OrderJobResultService`, Akte, Selftest.
+- Ergebnis nach E12. Maschinenkosten nur nach E11, sonst Position ausblenden.
+- Selftest: fehlende Kosten → kein Ergebnisbetrag.
+
+### AB13b — Snapshot
+
+- Neu: Migration `dg_order_job_snapshots`, Selftest.
+- Ändern: `MigrationRunner`, Abschluss in `OrderJobService`.
+- `closed` schreibt Snapshot. Korrektur: neuer Stand, neues Snapshot-Ereignis, alter Snapshot bleibt.
+- Selftest: nach Abschluss Satz ändern → Snapshot gleich.
 
 ### AB14 — Pipeline
 
-- Baustein Vertrieb. Angebote nach Belegstatus: Entwurf, versendet, angenommen, abgelaufen.
-- Nachfassen = Filter „versendet, noch nicht angenommen“.
-- Kein neuer Angebotsstatus.
+- Neu: `views/modules/auftraege-pipeline.php`, Selftest.
+- Ändern: Menü nur bei Baustein Vertrieb, `index.php`.
+- Angebote nach Belegstatus: Entwurf, versendet, angenommen, abgelaufen.
+- Nachfassen = Filter „versendet, noch nicht angenommen“. Kein neuer Angebotsstatus. Kein Bearbeitungskopf für ein bloßes Angebot.
 
-### AB15 — Einsatz
+### AB15a — Einsatz
 
-- Baustein Einsatz. Am Vorgang Termin und Person, Anzeige im bestehenden Kalender.
+- Ändern: Akte, `BookingRepository` nur lesen oder bestehenden Terminbezug, `index.php` falls der Kalender den Bezug zeigt.
+- Baustein Einsatz. Am Vorgang Termin und Person. Kalender bleibt Quelle.
+- Kein zweiter Kalender. Noch kein Abwesenheitshinweis.
+
+### AB15b — Abwesenheit
+
+- Ändern: dieselbe Einsatzanzeige, bestehende Abwesenheitsquelle, Selftest.
 - Abwesenheit derselben Person am Tag: Hinweis, kein stilles Überschreiben.
-- Kein zweiter Kalender.
 
 ### AB16 — Checkliste
 
-- Vorlage in den Einstellungen, Punkte am Vorgang.
-- Abhaken mit Person und Zeit.
-- Foto optional über bestehenden Dateiweg, nur wenn der Weg ohne neues Speichersystem geht; sonst Foto in einer Folge-ID nachziehen und hier nur Haken.
+- Neu: Migration `dg_order_job_checklist_items`, Selftest.
+- Ändern: `MigrationRunner`, Einstellungen `checklist_template`, Akte.
+- Abhaken mit Person und Zeit. Kein Foto (E20).
 
 ### AB17 — Meilensteine
 
-- Benannte Stände am Vorgang, Anzeige ob Abschlag oder Schlussrechnung in der Kette existiert.
+- Neu: Migration `dg_order_job_milestones`, Selftest.
+- Ändern: `MigrationRunner`, Akte.
+- Benannte Stände. Anzeige, ob Abschlag oder Schlussrechnung in der Kette existiert.
 - Erzeugt keinen Beleg und keine Buchung. Knopf „Beleg öffnen“ führt in die bestehende Kette.
 
-### AB18 — Fertigung lesen
+### AB18a — Arbeitsplatz lesen
 
-- Nur wenn Rezeptur bzw. Maschinen in der Instanz nutzbar sind.
-- Am Vorgang: Arbeitsplatz, geplante Belegung lesen, Snapshot-Bezug, Linienstatus lesen.
-- Keine neue Kapazitätsrechnung, kein SPS, keine Änderung an Fließlinien-Regeln.
+- Ändern: Akte, `MachinePlanningRepository` nur lesen, Selftest.
+- Nur wenn Baustein Fertigung an und Maschinen in der Instanz nutzbar sind.
+- Keine neue Kapazitätsrechnung.
 
-### AB19 — Kundenstand
+### AB18b — Rezeptur-Snapshot lesen
 
-- Token, Ablaufdatum, Widerruf.
-- Öffentliche Seite: Stand, Termin, Bezeichnung. Keine Beträge, keine Namen von Mitarbeitenden, keine internen Notizen.
-- Wartungsmodus der Website: Seite bleibt zu, bis die Instanz den Kundenstand ausdrücklich freigibt. Standard: Baustein aus.
+- Ändern: Akte, `RecipeSnapshotRepository` nur lesen, Selftest.
+- Zeigt den vorhandenen Snapshot-Bezug. Schreibt keinen Snapshot.
+
+### AB18c — Linie lesen
+
+- Ändern: Akte, `ProductionLineStatusService` nur lesen, Selftest.
+- Keine Änderung an Fließlinien-Regeln, kein SPS.
+
+### AB19a — Token
+
+- Neu: Migration `dg_order_job_customer_tokens`, Selftest.
+- Ändern: `MigrationRunner`, Akte nur für volles Recht.
+- Token, Ablaufdatum, Widerruf. Hash speichern. Baustein Kundenstand.
+
+### AB19b — Öffentliche Seite
+
+- Neu: öffentliche View Kundenstand, Selftest.
+- Ändern: öffentliches Routing in `index.php`, Wartungsmodus: Seite bleibt zu, bis die Instanz den Kundenstand ausdrücklich freigibt.
+- Sichtbar: Stand, Termin, Bezeichnung. Keine Beträge, keine Namen von Mitarbeitenden, keine internen Notizen, kein Login.
+- Standard: Baustein aus.
 
 ### AB20 — Closeout
 
-- Plan-Haken, `TODOS.md`, kurze Smoke-Liste für den Menschen auf Dev.
+- Plan-Haken, `TODOS.md`, kurze Smoke-Liste bleibt in diesem Plan.
 - Kein Ausrollen in dieser ID, außer der Mensch das Ausrollen gesondert verlangt.
+- Kein Feature-PHP.
+
+---
+
+## Prompts (nummeriert — 1:1 kopieren)
+
+### AB1a
+
+```text
+Nur Mini-ID AB1a laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB1a.
+3. Nur AB1a: OrderFulfillmentSettings, Tab Organisation → Auftragsbearbeitung, Hauptswitch Standard aus, Baustein-Haken. Dateien laut AB1a. Kein Recht, kein Menü, keine Tabelle.
+4. Test: php bin/auftragsbearbeitung-ab1a-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB1a [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB1b
+
+```text
+Nur Mini-ID AB1b laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB1b.
+3. Nur AB1b: DepartmentAccess Modul auftragsbearbeitung, Standard none. Kein Menü.
+4. Test: php bin/auftragsbearbeitung-ab1b-selftest.php.
+5. Dokumentation: AB1b [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB1c
+
+```text
+Nur Mini-ID AB1c laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB1c.
+3. Nur AB1c: Menü Aufträge, Zugangseite ohne Liste, Zugriff nur bei Switch und Recht. Beleg-Einstieg Auftrag/Angebot bleibt.
+4. Test: php bin/auftragsbearbeitung-ab1c-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB1c [x]. Wenn AB1a–AB1c fertig: TODOS Eltern-ID AB1.
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB2
+
+```text
+Nur Mini-ID AB2 laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB2.
+3. Nur AB2: nächste freie Migration dg_order_jobs und dg_order_job_events, MigrationRunner. Kein Backfill, keine UI.
+4. Test: php bin/auftragsbearbeitung-ab2-selftest.php.
+5. Dokumentation: AB2 [x], Migrationsname im Plan.
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB3
+
+```text
+Nur Mini-ID AB3 laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB3.
+3. Nur AB3: OrderJobRepository und OrderJobService, Kopf anlegen oder lesen. Wurzel nur work_order oder order_confirmation. Keine UI.
+4. Test: php bin/auftragsbearbeitung-ab3-selftest.php.
+5. Dokumentation: AB3 [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB4
+
+```text
+Nur Mini-ID AB4 laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB4.
+3. Nur AB4: Liste auf views/modules/auftraege.php, Filter Stand und eigene. Kein Überfällig-Filter.
+4. Test: php bin/auftragsbearbeitung-ab4-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB4 [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB5
+
+```text
+Nur Mini-ID AB5 laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB5.
+3. Nur AB5: Akte views/modules/auftrag.php, Links auf bestehende Belege. Kein Standwechsel.
+4. Test: php bin/auftragsbearbeitung-ab5-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB5 [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB6
+
+```text
+Nur Mini-ID AB6 laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB6.
+3. Nur AB6: erlaubte Standwechsel, Ereignis, Historie an der Akte. document_status unverändert.
+4. Test: php bin/auftragsbearbeitung-ab6-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB6 [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB7a
+
+```text
+Nur Mini-ID AB7a laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB7a.
+3. Nur AB7a: Board-Seite und board_columns. Nur bei Baustein Board. Noch kein Standwechsel.
+4. Test: php bin/auftragsbearbeitung-ab7a-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB7a [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB7b
+
+```text
+Nur Mini-ID AB7b laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB7b.
+3. Nur AB7b: Standwechsel an der Karte per Button, derselbe Service wie AB6.
+4. Test: php bin/auftragsbearbeitung-ab7b-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB7b [x]. Wenn AB7a und AB7b fertig: TODOS Eltern-ID AB7.
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB8a
+
+```text
+Nur Mini-ID AB8a laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB8a.
+3. Nur AB8a: Überfällig in der Auftragsliste. Wirksame Frist laut Plan. Keine Mail.
+4. Test: php bin/auftragsbearbeitung-ab8a-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB8a [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB8b
+
+```text
+Nur Mini-ID AB8b laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB8b.
+3. Nur AB8b: Hinweis im bestehenden Handlungsbedarf, nur bei Kern an.
+4. Test: php bin/auftragsbearbeitung-ab8b-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB8b [x]. Wenn AB8a und AB8b fertig: TODOS Eltern-ID AB8.
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB9
+
+```text
+Nur Mini-ID AB9 laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB9.
+3. Nur AB9: OrderJobResultService, Umsatzkarte am Vorgang, Kosten nicht erfasst.
+4. Test: php bin/auftragsbearbeitung-ab9-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB9 [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB10a
+
+```text
+Nur Mini-ID AB10a laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB10a.
+3. Nur AB10a: Übersicht, Zeitraum nach closed_at laut E19. Kein CSV.
+4. Test: php bin/auftragsbearbeitung-ab10a-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB10a [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB10b
+
+```text
+Nur Mini-ID AB10b laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB10b.
+3. Nur AB10b: CSV derselben Übersicht, ISO-Datum, nur volles Recht.
+4. Test: php bin/auftragsbearbeitung-ab10b-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB10b [x]. Wenn AB10a und AB10b fertig: TODOS Eltern-ID AB10.
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB11a
+
+```text
+Nur Mini-ID AB11a laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB11a.
+3. Nur AB11a: Kalkulationssatz im Tab Auftragsbearbeitung. Keine Stundenzeile.
+4. Test: php bin/auftragsbearbeitung-ab11a-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB11a [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB11b
+
+```text
+Nur Mini-ID AB11b laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB11b.
+3. Nur AB11b: Migration dg_order_job_time, Stunden am Vorgang. Stempeluhr unverändert.
+4. Test: php bin/auftragsbearbeitung-ab11b-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB11b [x], Migrationsname im Plan. Wenn AB11a und AB11b fertig: TODOS Eltern-ID AB11.
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB12
+
+```text
+Nur Mini-ID AB12 laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB12.
+3. Nur AB12: Migration dg_order_job_material, Zeile am Vorgang, EK beim Speichern. Kein Lagerabgang.
+4. Test: php bin/auftragsbearbeitung-ab12-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB12 [x], Migrationsname im Plan.
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB13a
+
+```text
+Nur Mini-ID AB13a laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB13a.
+3. Nur AB13a: Ergebnis mit Kosten nach E12. Noch kein Snapshot.
+4. Test: php bin/auftragsbearbeitung-ab13a-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB13a [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB13b
+
+```text
+Nur Mini-ID AB13b laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB13b.
+3. Nur AB13b: Migration dg_order_job_snapshots, closed schreibt Snapshot.
+4. Test: php bin/auftragsbearbeitung-ab13b-selftest.php.
+5. Dokumentation: AB13b [x], Migrationsname im Plan. Wenn AB13a und AB13b fertig: TODOS Eltern-ID AB13.
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB14
+
+```text
+Nur Mini-ID AB14 laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB14.
+3. Nur AB14: Pipeline der Angebote nach bestehendem Belegstatus. Kein Bearbeitungskopf für ein bloßes Angebot.
+4. Test: php bin/auftragsbearbeitung-ab14-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB14 [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB15a
+
+```text
+Nur Mini-ID AB15a laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB15a.
+3. Nur AB15a: Termin und Person am Vorgang, Kalender bleibt Quelle. Kein Abwesenheitshinweis.
+4. Test: php bin/auftragsbearbeitung-ab15a-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB15a [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB15b
+
+```text
+Nur Mini-ID AB15b laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB15b.
+3. Nur AB15b: Abwesenheitshinweis am Einsatztag. Kein stilles Überschreiben.
+4. Test: php bin/auftragsbearbeitung-ab15b-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB15b [x]. Wenn AB15a und AB15b fertig: TODOS Eltern-ID AB15.
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB16
+
+```text
+Nur Mini-ID AB16 laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB16.
+3. Nur AB16: Checklisten-Vorlage und Haken mit Person und Zeit. Kein Foto.
+4. Test: php bin/auftragsbearbeitung-ab16-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB16 [x], Migrationsname im Plan.
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB17
+
+```text
+Nur Mini-ID AB17 laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB17.
+3. Nur AB17: Meilensteine am Vorgang, Anzeige ob Abschlag oder Schlussrechnung existiert. Kein neuer Beleg.
+4. Test: php bin/auftragsbearbeitung-ab17-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB17 [x], Migrationsname im Plan.
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB18a
+
+```text
+Nur Mini-ID AB18a laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB18a.
+3. Nur AB18a: Arbeitsplatz und Belegung am Vorgang lesen. Keine Kapazitätsrechnung.
+4. Test: php bin/auftragsbearbeitung-ab18a-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB18a [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB18b
+
+```text
+Nur Mini-ID AB18b laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB18b.
+3. Nur AB18b: vorhandenen Rezeptur-Snapshot am Vorgang lesen. Kein neuer Snapshot.
+4. Test: php bin/auftragsbearbeitung-ab18b-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB18b [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB18c
+
+```text
+Nur Mini-ID AB18c laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB18c.
+3. Nur AB18c: Linienstatus am Vorgang lesen. Keine Änderung der Fließlinien-Regeln.
+4. Test: php bin/auftragsbearbeitung-ab18c-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB18c [x]. Wenn AB18a–AB18c fertig: TODOS Eltern-ID AB18.
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB19a
+
+```text
+Nur Mini-ID AB19a laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB19a.
+3. Nur AB19a: Token anlegen, Ablauf, Widerruf, Hash speichern. Noch keine öffentliche Seite.
+4. Test: php bin/auftragsbearbeitung-ab19a-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB19a [x], Migrationsname im Plan.
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB19b
+
+```text
+Nur Mini-ID AB19b laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB19b.
+3. Nur AB19b: öffentliche Seite Kundenstand. Nur freigegebene Felder. Wartungsmodus hält die Seite zu, bis die Instanz freigibt.
+4. Test: php bin/auftragsbearbeitung-ab19b-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB19b [x]. Wenn AB19a und AB19b fertig: TODOS Eltern-ID AB19.
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB20
+
+```text
+Nur Mini-ID AB20 laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB20.
+3. Nur AB20: Statushaken, TODOS.md, Smoke-Liste bleibt im Plan. Kein Feature-PHP, kein Ausrollen.
+4. Test: Links und Haken stimmen.
+5. Dokumentation: AB20 [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
 
 ---
 
@@ -419,3 +939,4 @@ Dieser Text. Kein Code.
 | Was bei fehlendem EK? | Nicht erfasst, kein stiller Nullwert. |
 | Was bei § 19 UStG? | Belegnetto übernehmen. |
 | Lohndaten? | Nur Instanz-Kalkulationssatz, nicht die Abrechnung der Person. |
+| Welches Datum filtert die Übersicht? | `closed_at` der abgeschlossenen Vorgänge. |
