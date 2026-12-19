@@ -3,9 +3,9 @@
 > **Eine Chat-Session = eine Mini-ID.** Mensch prüft PR und merged. Agent merged **nicht**.  
 > Ziel: sichtbare Daten **deutsch und eindeutig**. Speicherung bleibt **unverändert**.  
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md).  
-> **Nicht** diese Serie: DATEV/EXTF-Maschinenformat · ELSTER-XML · DB-Spaltentypen · API-Payloads · Mobile-App.
+> **Nicht** diese Serie: DATEV/EXTF-Maschinenformat · ELSTER-XML · DB-Spaltentypen · API-Payloads · Mobile-App · CRM-Mehrsprachigkeit / Sprach-Widget.
 
-Stand: **2026-12-19** — **DF0 ✅** (Plan). Nächste ID: **DF1**.
+Stand: **2026-12-19** — **DF0 ✅** (Plan). Nächste ID: **DF1**. Abschnitt **Zeitzone und Sprache** festgehalten; Umsetzung der Mehrsprachigkeit ist ein eigenes Vorhaben.
 
 ---
 
@@ -49,6 +49,10 @@ Heute gibt es **keine** globale Anzeigefunktion. `View` escaped nur. Viele Stell
 | E6 | Formular: sichtbar deutsch + Kalender erlaubt; Submit/Hidden weiter ISO **oder** Parse `TT.MM.JJJJ` → ISO vor Validierung. `type="date"` allein reicht nicht (Browser-Locale). |
 | E7 | Maschinenformate bleiben: DATEV, ELSTER, EXTF, ISO in URLs/Filtern intern nach Parse. |
 | E8 | Import darf weiter mehrere Quellformate **lesen**; die **Anzeige** der Prüfliste bleibt deutsch. |
+| E9 | **Sprache**, **Zeitzone** und **Datumsformat** sind drei getrennte Einstellungen. Details: Abschnitt unten. |
+| E10 | FiBu-Anzeige bleibt `TT.MM.JJJJ`, auch wenn die Oberfläche später eine andere Sprache hat. Kein `MM/TT` und kein `TT/MM`. |
+| E11 | Reines Datum (Beleg-, Buchungs-, Fälligkeitstag) ist ein Kalendertag. Die Zeitzone verschiebt ihn nicht. Zeitstempel (Mail, Protokoll) nutzen die Anzeige-Zeitzone. |
+| E12 | DF2 baut den deutschen Helfer so, dass Locale und Zeitzone später andocken können. DF1–DF7 übersetzen die Oberfläche nicht. |
 
 ### Status
 
@@ -84,11 +88,11 @@ Token: 🟢 Docs · 🟡 PHP/UI · 🔴 FiBu/Druck
 |----|------|
 | **DF0** | Dieser Plan existiert; `TODOS.md` verweist darauf. |
 | **DF1** | Inventar sichtbarer Daten: FiBu → Mails → Rest. Roh / deutsch / Eingabe / Export. Kein UI-Umbau. |
-| **DF2** | `formatDateDe` / `formatDateTimeDe` / `parseDateDe` (Namen im Code festlegen). ISO bleibt intern. Selftest. |
+| **DF2** | `formatDateDe` / `formatDateTimeDe` / `parseDateDe` (Namen im Code festlegen). ISO bleibt intern. Datum und Zeitstempel getrennt halten (E11). Selftest. |
 | **DF3** | FiBu-Oberfläche + Belegdruck/PDF auf DF2. Eingabe und Vorschlag deutsch, Speichern ISO. |
 | **DF4** | `post.php`, Postfach-Karte, `contact-akte`, Beleg-Mails, KDV-Akte, `tab-email`, Antwortzitat, Sync falls Liste clientseitig. |
 | **DF5** | Restliche Rohanzeigen (`created_at` & Co.) auf DF2. |
-| **DF6** | Einstellungen: Datums-/Uhrzeitformat + Vorschau. Nur E5-Varianten. FiBu ignoriert Abweichung (E4). |
+| **DF6** | Einstellungen: Datums-/Uhrzeitformat + Vorschau. Nur E5-Varianten. FiBu ignoriert Abweichung (E4). Zeitzone höchstens als Anzeige für Zeitstempel, Standard `Europe/Berlin`. Sprache gehört nicht in DF6. |
 | **DF7** | Guard/Selftest + Status/TODOS. Closeout. |
 
 ---
@@ -97,7 +101,8 @@ Token: 🟢 Docs · 🟡 PHP/UI · 🔴 FiBu/Druck
 
 | Ort | Stand |
 |-----|--------|
-| Speicherung / TZ | ISO · `Europe/Berlin` |
+| Speicherung / TZ | ISO · `Europe/Berlin` (`config/app.php`, `App::boot`) |
+| Sprache | Oberfläche fest Deutsch (`html lang="de"`). Keine Sprachwahl, keine Textkataloge im CRM. |
 | `View` | kein Datumshelfer |
 | Belegliste | oft schon `d.m.Y` lokal |
 | Mails `page=post` | Rohwert `received_at` |
@@ -116,6 +121,38 @@ Token: 🟢 Docs · 🟡 PHP/UI · 🔴 FiBu/Druck
 
 ---
 
+## Zeitzone und Sprache
+
+Drei Einstellungen, eine Anzeige. Sie hängen zusammen und bleiben getrennt.
+
+| Einstellung | Steuert | Steuert nicht |
+|-------------|---------|----------------|
+| **Sprache** | Menüs, Buttons, Hilfetexte, `lang` der Seite | FiBu-Datumsform, DATEV, ELSTER, ISO-Speicherung |
+| **Zeitzone** | Uhrzeit bei Zeitstempeln | Kalendertag eines reinen Datums |
+| **Datumsformat** | Schreibweise des sichtbaren Tags | gespeicherten ISO-Wert |
+
+### Fest für diese Serie
+
+- Standard bleibt Deutsch und `Europe/Berlin`. Sichtbar: `03.04.2026` und `03.04.2026 11:40`.
+- FiBu, Belegdruck und PDF bleiben `TT.MM.JJJJ` (E4, E10). Eine spätere Oberflächensprache ändert das nicht.
+- `type="date"` folgt der Browser-Sprache. Die sichtbare Eingabe kommt deshalb aus dem CRM-Helfer, nicht aus der Browser-Locale (E6).
+- DF6 darf Datums- und Uhrzeitformat mit Vorschau anbieten, nur eindeutige Varianten. Eine wählbare Zeitzone gilt nur für Zeitstempel. Sprache und Sprach-Widget gehören nicht zu DF6.
+- DF2 trennt reines Datum und Zeitstempel, damit eine spätere Zeitzone den Belegtag nicht auf den Vortag schiebt.
+
+### Mehrsprachigkeit — eigenes Vorhaben
+
+Das Mehrsprachen-Widget ist die Sprachwahl in der CRM-Leiste, neben dem Benutzermenü. Es schaltet die Oberflächensprache. Es übersetzt keine Belege, Mails oder Kontaktnotizen von selbst.
+
+Dafür braucht es **keine** Fremdsoftware mit Konto, Cloud-Key oder Übersetzungsdienst. Texte liegen als eigene Kataloge im Produkt, analog zur Akademie ([`akademie/locales/README.md`](akademie/locales/README.md)). PHP `gettext` oder eine kleine Katalogfunktion reicht. Optional kann die PHP-Erweiterung `intl` später Locale-Formate liefern; das ist Teil von PHP, kein Cloud-Dienst.
+
+Cloud-Übersetzer und Widget-Dienste mit Konto oder Key gehören nicht dazu: CRM-Seiten enthalten Kundendaten, Belege und Mails. LanguageTool bleibt die optionale Rechtschreibhilfe im Dokumentenverfasser, bevorzugt self-host. Es übersetzt die Oberfläche nicht.
+
+Eigener Plan und Mini-IDs erst nach Auftrag. Bis dahin gilt in DF1–DF7 nur die deutsche, eindeutige Datumsanzeige. Die Akademie bleibt vorbereitet: sobald die CRM-Oberfläche übersetzt ist, brauchen die Schulungsvideos neue Screenshots je Sprache.
+
+Gedruckte Belege können später eine eigene Dokumentsprache haben, getrennt von der Bildschirmsprache. Das ist ebenfalls nicht Teil von DF1–DF7.
+
+---
+
 ## Abnahme (Mensch)
 
 1. FiBu-Liste und Belegmaske: `03.04.2026`, nicht `2026-04-03` und nicht `04/03/2026`.
@@ -124,3 +161,5 @@ Token: 🟢 Docs · 🟡 PHP/UI · 🔴 FiBu/Druck
 4. Mail-Liste und Mail-Detail deutsch.
 5. DATEV-/ELSTER-Export unverändert maschinell.
 6. Optional DF6: Vorschau wechselt nur eindeutige Varianten; FiBu bleibt `TT.MM.JJJJ`.
+7. Ein reines Belegdatum bleibt derselbe Kalendertag. Ein Zeitstempel darf die Uhrzeit der Anzeige-Zeitzone zeigen.
+8. Eine spätere Sprachwahl ändert die FiBu-Schreibweise `TT.MM.JJJJ` nicht.
