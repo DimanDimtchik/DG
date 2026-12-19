@@ -5258,6 +5258,7 @@ switch ($path) {
             && (
                 isset($_POST['post_link_contact'])
                 || isset($_POST['post_unlink_contact'])
+                || isset($_POST['post_create_contact'])
                 || isset($_POST['post_link_voucher'])
                 || isset($_POST['post_unlink_voucher'])
             )
@@ -5287,6 +5288,17 @@ switch ($path) {
                     }
                     PostMailLinkService::linkContact($user, $mailId, $contact->id);
                     Flash::set('success', 'Kontakt verknüpft.');
+                } elseif (isset($_POST['post_create_contact'])) {
+                    $result = PostMailLinkService::createAndLinkContact($user, $mailId, [
+                        'name' => (string) ($_POST['new_contact_name'] ?? ''),
+                        'email' => (string) ($_POST['new_contact_email'] ?? ''),
+                    ]);
+                    Flash::set(
+                        'success',
+                        !empty($result['created'])
+                            ? 'Kontakt angelegt und verknüpft.'
+                            : 'Bestehender Kontakt mit dieser E-Mail verknüpft.'
+                    );
                 } elseif (isset($_POST['post_unlink_voucher'])) {
                     PostMailLinkService::unlinkVoucher($user, $mailId);
                     Flash::set('success', 'Belegverknüpfung entfernt.');
@@ -13839,6 +13851,7 @@ switch ($path) {
                 'suggested' => null,
                 'voucher' => null,
                 'party_email' => '',
+                'party_name' => '',
             ];
             $postMailboxCards = $postListMode ? MailboxListService::cardsForUser($user) : [];
             $postFolders = $postListMode ? [] : MailFolderCatalog::foldersForView($postMailboxes, $postMailboxFilter);
@@ -14393,6 +14406,7 @@ switch ($path) {
             'suggested' => null,
             'voucher' => null,
             'party_email' => '',
+            'party_name' => '',
         ];
         $voucherLinkedMails = $voucherLinkedMails ?? [];
         $buchhaltungSection = $buchhaltungSection ?? MenuRegistry::buchhaltungSection($user);

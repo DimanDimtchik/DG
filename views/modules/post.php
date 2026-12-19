@@ -15,7 +15,7 @@
 /** @var bool $postListMode */
 /** @var list<array<string, mixed>> $postMailboxCards */
 /** @var array<string, string> $postComposeForm */
-/** @var array{contact: ?Contact, suggested: ?Contact, voucher: ?array<string, mixed>, party_email: string} $postLinkContext */
+/** @var array{contact: ?Contact, suggested: ?Contact, voucher: ?array<string, mixed>, party_email: string, party_name: string} $postLinkContext */
 
 $postMailboxes = $postMailboxes ?? [];
 $postSendableMailboxes = $postSendableMailboxes ?? [];
@@ -45,7 +45,9 @@ $postLinkContext = $postLinkContext ?? [
     'suggested' => null,
     'voucher' => null,
     'party_email' => '',
+    'party_name' => '',
 ];
+$postCanCreateContact = ContactAccessResolver::canEditContact($user);
 $postComposeForm = array_merge([
     'mailbox_id' => '',
     'to' => '',
@@ -86,6 +88,7 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
 };
 ?>
 <div class="dg-wrap">
+  <?php View::render('partials/flash', ['flash' => $flash ?? null]); ?>
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
       <h1 class="dg-page-title">E-Mail-Postfächer</h1>
@@ -389,6 +392,7 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
         $suggestedContact = $postLinkContext['suggested'] ?? null;
         $linkedVoucher = $postLinkContext['voucher'] ?? null;
         $partyEmail = (string) ($postLinkContext['party_email'] ?? '');
+        $partyName = (string) ($postLinkContext['party_name'] ?? '');
       ?>
       <section class="dg-panel dg-post-crm-links dg-mt-4">
         <h2 class="dg-subsection-title">CRM-Verknüpfung</h2>
@@ -426,7 +430,7 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
                 <button type="submit" name="post_link_contact" value="1" class="dg-button dg-button--primary">Vorschlag übernehmen</button>
               </form>
             <?php elseif ($partyEmail !== '') : ?>
-              <p class="dg-field-hint">Kein Kontakt zu <?= View::escape($partyEmail) ?> — manuell verknüpfen oder in Kontakten anlegen.</p>
+              <p class="dg-field-hint">Kein Kontakt zu <?= View::escape($partyEmail) ?> — vorhandenen Kontakt suchen oder neu anlegen.</p>
             <?php endif; ?>
             <form method="post" action="/app?page=post" class="dg-form" id="dg-post-link-contact-form">
               <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -452,6 +456,27 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
               window.dgPostLinkContact = { api: '/api/post-compose' };
             </script>
             <script src="<?= View::escape(Asset::url('/assets/js/post-link-contact.js')) ?>" defer></script>
+            <?php if ($postCanCreateContact && !($suggestedContact instanceof Contact)) : ?>
+              <form method="post" action="/app?page=post" class="dg-form dg-mt-4">
+                <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+                <input type="hidden" name="mail_id" value="<?= (int) $postMessage['id'] ?>">
+                <h3 class="dg-subsection-title">Neuen Kontakt anlegen</h3>
+                <div class="dg-form-grid">
+                  <label class="dg-field">
+                    <span>Name</span>
+                    <input type="text" name="new_contact_name" value="<?= View::escape($partyName) ?>" autocomplete="name">
+                  </label>
+                  <label class="dg-field">
+                    <span>E-Mail</span>
+                    <input type="email" name="new_contact_email" value="<?= View::escape($partyEmail) ?>" autocomplete="email">
+                  </label>
+                </div>
+                <p class="dg-field-hint">Legt einen Kunden-Kontakt an und verknüpft ihn. Weitere Angaben später unter Kontakte.</p>
+                <div class="dg-form-actions">
+                  <button type="submit" name="post_create_contact" value="1" class="dg-button">Kontakt anlegen und verknüpfen</button>
+                </div>
+              </form>
+            <?php endif; ?>
           <?php endif; ?>
         </div>
 
