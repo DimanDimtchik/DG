@@ -70,3 +70,4 @@ Wenn CRM-UI mehrsprachig wird:
 - Keine deutschen Labels als Schlüssel in Code oder JSON.
 - Optional später: Texte aus CRM-Übersetzungstabelle exportieren — JSON-Struktur bleibt gleich.
 - FiBu-Datum bleibt `TT.MM.JJJJ`, auch bei anderer Oberflächensprache. Siehe [`../../DATUMSANZEIGE-REST-PLAN.md`](../../DATUMSANZEIGE-REST-PLAN.md) Abschnitt Zeitzone und Sprache.
+- Katalogpflege später mit freiem Poedit; Browser-Übersetzung nur als Lesehilfe, geschützte Werte bleiben unübersetzt.

@@ -143,9 +143,22 @@ Drei Einstellungen, eine Anzeige. Sie hängen zusammen und bleiben getrennt.
 
 Das Mehrsprachen-Widget ist die Sprachwahl in der CRM-Leiste, neben dem Benutzermenü. Es schaltet die Oberflächensprache. Es übersetzt keine Belege, Mails oder Kontaktnotizen von selbst.
 
-Dafür braucht es **keine** Fremdsoftware mit Konto, Cloud-Key oder Übersetzungsdienst. Texte liegen als eigene Kataloge im Produkt, analog zur Akademie ([`akademie/locales/README.md`](akademie/locales/README.md)). PHP `gettext` oder eine kleine Katalogfunktion reicht. Optional kann die PHP-Erweiterung `intl` später Locale-Formate liefern; das ist Teil von PHP, kein Cloud-Dienst.
+Texte liegen als eigene Kataloge im Produkt, analog zur Akademie ([`akademie/locales/README.md`](akademie/locales/README.md)). PHP `gettext` oder eine kleine Katalogfunktion reicht. Optional kann die PHP-Erweiterung `intl` später Locale-Formate liefern; das ist Teil von PHP.
 
-Cloud-Übersetzer und Widget-Dienste mit Konto oder Key gehören nicht dazu: CRM-Seiten enthalten Kundendaten, Belege und Mails. LanguageTool bleibt die optionale Rechtschreibhilfe im Dokumentenverfasser, bevorzugt self-host. Es übersetzt die Oberfläche nicht.
+Zwei Fremdwerkzeuge gehören in den späteren Mehrsprachigkeits-Plan:
+
+| Werkzeug | Rolle | Regel |
+|----------|--------|--------|
+| **Poedit**, freie Ausgabe | Kataloge `.po` / `.pot` / `.mo` und JSON am Arbeitsplatz pflegen. Übersetzungsspeicher lokal. | Legal, kostenlos, ohne Konto. MIT-Quellcode der freien Ausgabe. |
+| **Browser-Übersetzung** | Seite für die eingebaute Übersetzung des Browsers vorbereiten: `lang` setzen, geschützte Werte mit `translate="no"`. | Kein eingebettetes Cloud-Widget. Firefox übersetzt auf dem Gerät. |
+
+Poedit Pro und Pro+ gehören nicht dazu: kostenpflichtig, Maschinenvorübersetzung über Microsoft, DeepL, Google oder GPT, optional eigener API-Key.
+
+Die eingebaute Seitenübersetzung von Chrome, Edge und Safari schickt den Seitentext an den jeweiligen Cloud-Dienst. Für CRM-Seiten mit Kundendaten, Belegen und Mails ist das kein Produktweg. Ein Google-Translate-Skript im CRM ebenfalls nicht.
+
+Browser- und Maschinenübersetzung bleibt Lesehilfe. Menüs, FiBu-Begriffe und gedruckte Belege brauchen geprüfte Katalogtexte. Daten, Beträge, Namen, IBAN, Belegnummern und Steuernummern bleiben mit `translate="no"` unverändert. FiBu-Datum bleibt `TT.MM.JJJJ`.
+
+LanguageTool bleibt die optionale Rechtschreibhilfe im Dokumentenverfasser, bevorzugt self-host. Es übersetzt die Oberfläche nicht.
 
 Eigener Plan und Mini-IDs erst nach Auftrag. Bis dahin gilt in DF1–DF7 nur die deutsche, eindeutige Datumsanzeige. Die Akademie bleibt vorbereitet: sobald die CRM-Oberfläche übersetzt ist, brauchen die Schulungsvideos neue Screenshots je Sprache.
 
