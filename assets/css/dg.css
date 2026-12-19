@@ -2242,9 +2242,13 @@ body.dg-login-page {
 .dg-password-field {
   position: relative;
   display: block;
+  width: 100%;
 }
 
-.dg-password-field input {
+.dg-password-field input,
+.dg-field .dg-password-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.dg-login__form .dg-password-field input {
+  width: 100%;
   padding-right: 2.85rem;
 }
 

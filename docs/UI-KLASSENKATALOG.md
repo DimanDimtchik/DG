@@ -197,7 +197,7 @@ Guard: `php bin/ui-app-screen-selftest.php`.
 | Baustein | Klasse |
 |----------|--------|
 | Sidebar | `.dg-sidebar` + `__section` `__heading` `__toggle` `__chevron` `__list` `__link` `__icon` (Bereiche als Akkordeon: `__section--collapsible` / `.is-open`); Hinweis ohne Zähler: `__attention` (gelbes Quadrat) |
-| Passwort-Feld | `.dg-password-field` + `__toggle` `__icon` (Anzeigen/Verbergen via `data-password-toggle`) |
+| Passwort-Feld | `.dg-password-field` + `__toggle` `__icon` (Anzeigen/Verbergen via `data-password-toggle`; `password-reveal.js` setzt das Auge an CRM-Passwortfeldern, PIN-Felder ausgenommen) |
 | Admin-Leiste | `.dg-adminbar` (+ BEM-Kinder) |
 | Unter-Tabs | `.dg-subtabs` / `__link` / `__group` |
 | Pagination | `.dg-pagination` |

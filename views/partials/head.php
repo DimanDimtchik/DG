@@ -21,3 +21,4 @@
   <?php endif; ?>
   <link rel="stylesheet" href="<?= View::escape(Asset::crmStylesheetUrl()) ?>">
   <style>:root { --dg-font: <?= htmlspecialchars($uiFontFamily, ENT_QUOTES, 'UTF-8') ?>; <?= CrmFrontendTheme::rootDeclarations() ?> }</style>
+  <script src="<?= View::escape(Asset::url('/assets/js/password-reveal.js')) ?>" defer></script>
