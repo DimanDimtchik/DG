@@ -1,6 +1,6 @@
 <?php
 /**
- * Akte der Auftragsbearbeitung. Standwechsel, Historie, Stunden, Material und Umsatz. Kein Belegformular.
+ * Akte der Auftragsbearbeitung. Standwechsel, Historie, Stunden, Material, Einsatzmittel und Umsatz. Kein Belegformular.
  *
  * @var array<string, mixed>|null $orderJobFile
  * @var bool $orderJobCanOpenVoucher
@@ -41,6 +41,9 @@ $orderJobMaterialRows = $showMaterial ? OrderJobMaterialService::listForJob($job
 $orderJobMaterialTotal = $showMaterial ? OrderJobMaterialService::totalLabel($jobId) : OrderJobMaterialService::NOT_RECORDED;
 $orderJobMaterialArticles = $showMaterial ? OrderJobMaterialService::articleOptions() : [];
 $orderJobMaterialMovements = $showMaterial ? OrderJobMaterialService::recentMovementOptions() : [];
+$showEquipment = $file !== [] && $jobId > 0 && OrderJobEquipmentService::moduleOn();
+$orderJobEquipmentRows = $showEquipment ? OrderJobEquipmentService::listForJob($jobId) : [];
+$orderJobEquipmentOptions = $showEquipment ? OrderJobEquipmentService::assetOptions() : [];
 $orderJobResult = $showResult && $jobId > 0 ? OrderJobResultService::forJob($jobId) : null;
 $fmtMoney = static function (float $amount): string {
     return VoucherRepository::formatMoney($amount) . ' €';
@@ -453,6 +456,112 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
               <p class="dg-field-hint">Der Bezug ist optional und nur bei Quelle Lager. Er ändert den Bestand nicht.</p>
               <div class="dg-form-actions">
                 <button type="submit" class="dg-button dg-button--primary">Material speichern</button>
+              </div>
+            </form>
+          <?php endif; ?>
+        </section>
+      <?php endif; ?>
+
+      <?php if ($showEquipment) : ?>
+        <section class="dg-panel">
+          <h2 class="dg-subsection-title">Einsatzmittel</h2>
+          <p class="dg-field-hint">Fahrzeug, Gerät und Sonstiges kommen aus dem Team-Inventar. Die Zuordnung bucht nicht und ändert keinen Bestand.</p>
+          <?php
+            $equipmentJobId = $jobId;
+            CrmDataTable::make(
+                [
+                    [
+                        'key' => 'label',
+                        'label' => 'Mittel',
+                        'cell' => static function (array $row): string {
+                            $label = trim((string) ($row['label'] ?? ''));
+
+                            return View::escape($label !== '' ? $label : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'start_date',
+                        'label' => 'Beginn',
+                        'cell' => static function (array $row) use ($fmtDate): string {
+                            return View::escape($fmtDate((string) ($row['start_date'] ?? '')));
+                        },
+                    ],
+                    [
+                        'key' => 'end_date',
+                        'label' => 'Ende',
+                        'cell' => static function (array $row) use ($fmtDate): string {
+                            $end = trim((string) ($row['end_date'] ?? ''));
+
+                            return View::escape($end !== '' ? $fmtDate($end) : 'zugeordnet');
+                        },
+                    ],
+                    [
+                        'key' => 'note',
+                        'label' => 'Notiz',
+                        'cell' => static function (array $row): string {
+                            $note = trim((string) ($row['note'] ?? ''));
+                            $hint = trim((string) ($row['overlap_hint'] ?? ''));
+                            $text = $note !== '' ? $note : '—';
+                            if ($hint !== '') {
+                                $text .= ' · ' . $hint;
+                            }
+
+                            return View::escape($text);
+                        },
+                    ],
+                ],
+                $orderJobEquipmentRows,
+                null,
+                'Noch kein Einsatzmittel an diesem Auftrag.',
+                false,
+                static function (array $row) use ($equipmentJobId): string {
+                    if (empty($row['open'])) {
+                        return '<span class="dg-muted">Freigegeben</span>';
+                    }
+
+                    return '<form class="dg-form" method="post" action="/app?page=auftrag&amp;id=' . $equipmentJobId . '">'
+                        . '<input type="hidden" name="_csrf" value="' . View::escape(Csrf::token()) . '">'
+                        . '<input type="hidden" name="id" value="' . $equipmentJobId . '">'
+                        . '<input type="hidden" name="equipment_id" value="' . (int) ($row['id'] ?? 0) . '">'
+                        . '<input type="hidden" name="order_job_equipment_release" value="1">'
+                        . '<button type="submit" class="dg-button dg-button--small">Freigeben</button>'
+                        . '</form>';
+                }
+            )->render();
+          ?>
+          <?php if ($orderJobEquipmentOptions === []) : ?>
+            <p class="dg-field-hint">Kein Mittel im Team-Inventar gefunden. Einsatzmittel lassen sich erst zuordnen, wenn ein Team ein Fahrzeug, Gerät oder Sonstiges hat.</p>
+          <?php else : ?>
+            <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>">
+              <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+              <input type="hidden" name="id" value="<?= $jobId ?>">
+              <input type="hidden" name="order_job_equipment_save" value="1">
+              <div class="dg-form-grid">
+                <label class="dg-field dg-field--wide">
+                  <span>Mittel</span>
+                  <select name="team_asset_id" required>
+                    <option value="">Bitte wählen</option>
+                    <?php foreach ($orderJobEquipmentOptions as $option) : ?>
+                      <option value="<?= (int) ($option['id'] ?? 0) ?>"><?= View::escape((string) ($option['label'] ?? '')) ?></option>
+                    <?php endforeach; ?>
+                  </select>
+                </label>
+                <label class="dg-field">
+                  <span>Beginn</span>
+                  <input type="date" name="start_date" value="<?= View::escape(date('Y-m-d')) ?>" required>
+                </label>
+                <label class="dg-field">
+                  <span>Ende</span>
+                  <input type="date" name="end_date" value="">
+                </label>
+                <label class="dg-field dg-field--wide">
+                  <span>Notiz</span>
+                  <input type="text" name="note" maxlength="500">
+                </label>
+              </div>
+              <p class="dg-field-hint">Das Ende bleibt leer, solange das Mittel zugeordnet ist. Freigeben setzt das Ende. Die Zeile bleibt lesbar.</p>
+              <div class="dg-form-actions">
+                <button type="submit" class="dg-button dg-button--primary">Einsatzmittel speichern</button>
               </div>
             </form>
           <?php endif; ?>

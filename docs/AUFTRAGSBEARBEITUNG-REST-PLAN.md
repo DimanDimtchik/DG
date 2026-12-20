@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues zweites Auftragsprodukt · stilles Buchen · MES/SPS · Scrum · Gantt (eigener Plan [`GANTT-REST-PLAN.md`](GANTT-REST-PLAN.md)) · Kundenlogin · Branchen-Sondercode · DATEV/ELSTER ändern.
 
-Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB0c ✅** Katalog der Bearbeitungsstände geplant. **AB0d ✅** Abnahmekriterien je Durchgang geplant. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. **AB6 ✅** Stand und Historie. **AB7a ✅** Board-Seite und Spalten. **AB7b ✅** Standwechsel an der Karte. **AB7c ✅** Katalog der Stände in den Einstellungen. **AB7d ✅** Liste, Akte und Board lesen den Katalog. **AB7e ✅** Wechsel und Abschluss über die Rolle. **AB8a ✅** Überfällig in der Liste. **AB8b ✅** Hinweis im Handlungsbedarf. **AB9 ✅** Umsatz am Vorgang. **AB10a ✅** Übersicht der Auswertung. **AB10b ✅** CSV der Auswertung. **AB10 ✅**. **AB11a ✅** Kalkulationssatz. **AB11b ✅** Stunden am Vorgang, Migration `177_order_job_time.sql`. **AB11 ✅**. **AB0e ✅** Einsatzmittel aus dem Team-Inventar geplant. **AB12 ✅** Material am Vorgang, Migration `178_order_job_material.sql`. Nächste ID: **AB12b**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
+Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB0c ✅** Katalog der Bearbeitungsstände geplant. **AB0d ✅** Abnahmekriterien je Durchgang geplant. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. **AB6 ✅** Stand und Historie. **AB7a ✅** Board-Seite und Spalten. **AB7b ✅** Standwechsel an der Karte. **AB7c ✅** Katalog der Stände in den Einstellungen. **AB7d ✅** Liste, Akte und Board lesen den Katalog. **AB7e ✅** Wechsel und Abschluss über die Rolle. **AB8a ✅** Überfällig in der Liste. **AB8b ✅** Hinweis im Handlungsbedarf. **AB9 ✅** Umsatz am Vorgang. **AB10a ✅** Übersicht der Auswertung. **AB10b ✅** CSV der Auswertung. **AB10 ✅**. **AB11a ✅** Kalkulationssatz. **AB11b ✅** Stunden am Vorgang, Migration `177_order_job_time.sql`. **AB11 ✅**. **AB0e ✅** Einsatzmittel aus dem Team-Inventar geplant. **AB12 ✅** Material am Vorgang, Migration `178_order_job_material.sql`. **AB12b ✅** Einsatzmittel am Vorgang, Migration `179_order_job_equipment.sql`. Nächste ID: **AB13a**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
 
 ---
 
@@ -139,7 +139,7 @@ Die Bausteine der Welle 6 sind untereinander unabhängig, soweit unten nichts an
 | AB11a | [x] 2026-12-20 Kalkulationssatz | 🟡 | `bin/auftragsbearbeitung-ab11a-selftest.php` |
 | AB11b | [x] 2026-12-20 Stunden am Vorgang, Migration `177_order_job_time.sql` | 🟡 | `bin/auftragsbearbeitung-ab11b-selftest.php` |
 | AB12 | [x] 2026-12-20 Material am Vorgang, Migration `178_order_job_material.sql` | 🟡 | `bin/auftragsbearbeitung-ab12-selftest.php` |
-| AB12b | [ ] Einsatzmittel zuordnen | 🟡 | `bin/auftragsbearbeitung-ab12b-selftest.php` |
+| AB12b | [x] 2026-12-20 Einsatzmittel am Vorgang, Migration `179_order_job_equipment.sql` | 🟡 | `bin/auftragsbearbeitung-ab12b-selftest.php` |
 | AB13a | [ ] Ergebnis mit Kosten | 🟡 | `bin/auftragsbearbeitung-ab13a-selftest.php` |
 | AB13b | [ ] Snapshot bei Abschluss | 🔴 | `bin/auftragsbearbeitung-ab13b-selftest.php` |
 | AB14 | [ ] Pipeline Angebote | 🟡 | `bin/auftragsbearbeitung-ab14-selftest.php` |
@@ -158,7 +158,7 @@ Die Bausteine der Welle 6 sind untereinander unabhängig, soweit unten nichts an
 | AB19b | [ ] Öffentliche Seite Kundenstand | 🔴 | `bin/auftragsbearbeitung-ab19b-selftest.php` |
 | AB20 | [ ] Closeout Docs + Smoke-Checkliste Mensch | 🟢 | — |
 
-Nächste freie ID: **AB12b**.
+Nächste freie ID: **AB13a**.
 
 ---
 
@@ -367,9 +367,19 @@ Bewertung nicht in dieser Zeile speichern; der Snapshot hält den Satz. Kein Bac
 
 Kein zweiter Bestand. Kein Backfill. Kein Lagerabgang aus der Maske.
 
-**`dg_order_job_equipment`** — AB12b
+**`dg_order_job_equipment`** — AB12b, Migration `179_order_job_equipment.sql`
 
-Kopf, Team-Inventar `team_asset_id`, Beginn, Ende leer solange zugeordnet, Notiz. Kein zweiter Bestand. Keine Bewertung in der Zeile. Ein Inventareintrag, der an einem Vorgang hängt, behält seine Nummer.
+| Feld | Zweck |
+|------|--------|
+| `id` | PK |
+| `job_id` | Kopf. Löschen des Kopfes ist gesperrt, solange eine Einsatzmittelzeile existiert |
+| `team_asset_id` | Eintrag im Team-Inventar. Die Inventarnummer bleibt, solange eine Auftragszeile darauf zeigt |
+| `start_date` | Beginn |
+| `end_date` | Ende. Leer, solange zugeordnet. Freigeben setzt das Ende |
+| `note` | freier Text, leer erlaubt |
+| `created_at` / `created_by` | wer und wann |
+
+Kein zweiter Bestand. Keine Bewertung in der Zeile. Kein Backfill.
 
 **`dg_order_job_snapshots`** — AB13b
 
@@ -610,15 +620,15 @@ Am Vorgang die benötigten Mittel aus dem Team-Inventar: Fahrzeug, Gerät, Sonst
 
 ### AB12b — Einsatzmittel
 
-- Neu: Migration `dg_order_job_equipment`, Selftest.
-- Ändern: `MigrationRunner`, Baustein `equipment` in den Einstellungen, Akte, `index.php` nur Speichern und Freigeben.
+- Neu: Migration `179_order_job_equipment.sql` für `dg_order_job_equipment`, `OrderJobEquipmentService`, Selftest.
+- Ändern: `MigrationRunner`, `src/autoload.php`, Baustein `equipment` in den Einstellungen, Akte, `index.php` nur Speichern und Freigeben, `TeamRepository` hält die Inventarnummer.
 - Quelle: Team-Inventar `dg_team_assets`, Arten Fahrzeug, Gerät, Sonstiges. Auswahl zeigt Team, Art, Name und Inventarnummer. Auch Werkzeug ohne Anlagenkarte. Anlagenbuch und Artikel bleiben unverändert. Kein neuer Stamm.
-- `TeamRepository` liest nur. Speichern eines Teams darf die Nummer eines Inventareintrags nicht neu vergeben, solange eine Auftragszeile darauf zeigt.
+- Speichern eines Teams vergibt die Nummer eines Inventareintrags nicht neu, solange eine Auftragszeile darauf zeigt.
 - Am Vorgang: Mittel, Beginn, optional Ende, Notiz. Freigeben setzt das Ende. Die Zeile bleibt lesbar. Das Mittel bleibt am Team.
 - Derselbe Inventareintrag an einem zweiten offenen Vorgang mit überschneidendem Zeitraum: Hinweis. Die andere Zuordnung bleibt.
 - Kein Lagerabgang, keine AfA, keine Buchung, keine Kostenzeile im Auftragsergebnis.
 - Baustein aus: gespeicherte Zeilen bleiben, die Maske fehlt.
-- Nummer der Migration = nächste freie auf `master`.
+- Erledigt.
 
 ### AB13a — Ergebnis mit Kosten
 
