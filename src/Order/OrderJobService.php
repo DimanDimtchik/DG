@@ -529,6 +529,121 @@ final class OrderJobService
     }
 
     /**
+     * Filter der Vertriebssicht. Nachfassen ist versendet und noch nicht angenommen.
+     * Kein neuer Angebotsstatus.
+     *
+     * @return array<string, string>
+     */
+    public static function pipelineFilterOptions(): array
+    {
+        return [
+            VoucherDocumentStatus::DRAFT => 'Entwurf',
+            'nachfassen' => 'Nachfassen',
+            VoucherDocumentStatus::SENT => 'Versendet',
+            VoucherDocumentStatus::ACCEPTED => 'Angenommen',
+            VoucherDocumentStatus::EXPIRED => 'Abgelaufen',
+            VoucherDocumentStatus::CANCELLED => 'Storniert',
+        ];
+    }
+
+    public static function normalizePipelineFilter(string $filter): string
+    {
+        $filter = strtolower(trim($filter));
+        if ($filter === '' || $filter === 'alle') {
+            return '';
+        }
+
+        return isset(self::pipelineFilterOptions()[$filter]) ? $filter : '';
+    }
+
+    /**
+     * Nachfassen liest den bestehenden Stand Versendet.
+     */
+    public static function pipelineDocumentStatus(string $filter): string
+    {
+        $filter = self::normalizePipelineFilter($filter);
+        if ($filter === 'nachfassen') {
+            return VoucherDocumentStatus::SENT;
+        }
+
+        return $filter;
+    }
+
+    /**
+     * Angebote der Belegkette nach dem bestehenden Belegstatus.
+     * Legt keinen Bearbeitungskopf an und ändert keinen Belegstatus.
+     *
+     * @param array{status?: string} $filter
+     * @return list<array<string, mixed>>
+     */
+    public static function listPipelineOffers(array $filter = []): array
+    {
+        if (!Database::isConfigured()) {
+            return [];
+        }
+
+        $status = self::pipelineDocumentStatus((string) ($filter['status'] ?? ''));
+        $sql = 'SELECT
+                v.id,
+                v.invoice_number,
+                v.description,
+                v.document_status,
+                v.voucher_date,
+                v.contact_id,
+                c.company_name,
+                c.display_name AS contact_display_name,
+                c.first_name,
+                c.last_name
+             FROM dg_vouchers v
+             LEFT JOIN dg_contacts c ON c.id = v.contact_id
+             WHERE v.document_kind = :kind';
+        $params = ['kind' => VoucherDocumentKind::OFFER];
+        if ($status !== '') {
+            $sql .= ' AND v.document_status = :status';
+            $params['status'] = $status;
+        }
+        $sql .= ' ORDER BY v.voucher_date DESC, v.id DESC';
+
+        try {
+            $stmt = Database::pdo()->prepare($sql);
+            $stmt->execute($params);
+        } catch (Throwable) {
+            return [];
+        }
+
+        $rows = [];
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $voucherId = (int) ($row['id'] ?? 0);
+            if ($voucherId < 1) {
+                continue;
+            }
+            $documentStatus = VoucherDocumentStatus::sanitize((string) ($row['document_status'] ?? ''));
+            if ($documentStatus === '') {
+                $documentStatus = VoucherDocumentStatus::DRAFT;
+            }
+            $number = trim((string) ($row['invoice_number'] ?? ''));
+            if ($number === '') {
+                $number = (string) $voucherId;
+            }
+            $rows[] = [
+                'id' => $voucherId,
+                'number' => $number,
+                'customer' => self::contactLabel($row),
+                'document_status' => $documentStatus,
+                'status_label' => VoucherDocumentStatus::label($documentStatus),
+                'voucher_date' => trim((string) ($row['voucher_date'] ?? '')),
+                'description' => trim((string) ($row['description'] ?? '')),
+                'follow_up' => $documentStatus === VoucherDocumentStatus::SENT,
+            ];
+        }
+
+        return $rows;
+    }
+
+    /**
      * Vorgänge auf die sichtbaren Board-Spalten legen.
      * Ein Stand außerhalb der Spalten fehlt auf dem Board und bleibt in der Liste.
      * Legt keinen Kopf an und ändert keinen Stand.

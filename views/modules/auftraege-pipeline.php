@@ -1,0 +1,210 @@
+<?php
+/**
+ * Vertriebssicht der Angebote vor dem Auftrag.
+ * Liest den bestehenden Belegstatus. Legt keinen Bearbeitungskopf an.
+ *
+ * @var list<array<string, mixed>> $orderPipelineList
+ * @var string $orderPipelineFilter
+ * @var bool $orderPipelineCanOpenVoucher
+ * @var array{type: string, message: string}|null $flash
+ * @var bool $dbConnected
+ */
+$rows = is_array($orderPipelineList ?? null) ? $orderPipelineList : [];
+$statusFilter = OrderJobService::normalizePipelineFilter((string) ($orderPipelineFilter ?? ''));
+$followUpOnly = $statusFilter === 'nachfassen';
+$filterOptions = OrderJobService::pipelineFilterOptions();
+$canOpenVoucher = !empty($orderPipelineCanOpenVoucher);
+$sortColumns = ['number', 'customer', 'status_label', 'voucher_date'];
+$perPageKey = ListPagination::parsePerPageKey(isset($_GET['per_page']) ? (string) $_GET['per_page'] : null);
+$tableSort = TableSort::fromRequest(
+    $sortColumns,
+    '/app?page=auftraege-pipeline',
+    array_filter([
+        'stand' => $statusFilter !== '' && !$followUpOnly ? $statusFilter : null,
+        'nachfassen' => $followUpOnly ? '1' : null,
+        'per_page' => $perPageKey !== ListPagination::DEFAULT ? $perPageKey : null,
+    ], static fn ($v) => $v !== null && $v !== '')
+);
+$rows = $tableSort->sortRows($rows, [
+    'number' => 'natural',
+    'customer' => 'string',
+    'status_label' => 'string',
+    'voucher_date' => 'string',
+]);
+$paged = ListPagination::paginateArray(
+    $rows,
+    ListPagination::parsePage(isset($_GET['paged']) ? (string) $_GET['paged'] : null),
+    $perPageKey
+);
+$pageRows = $paged['items'];
+$total = (int) $paged['total'];
+$pageNum = (int) $paged['page'];
+$totalPages = (int) $paged['total_pages'];
+$listExtraQuery = $tableSort->queryParams();
+$fmtDate = static function (string $iso): string {
+    if (preg_match('/^(\d{4})-(\d{2})-(\d{2})/', $iso, $m) !== 1) {
+        return $iso !== '' ? $iso : '—';
+    }
+
+    return $m[3] . '.' . $m[2] . '.' . $m[1];
+};
+$toolbar = [
+    [
+        'label' => 'Zur Liste',
+        'href' => '/app?page=auftraege',
+    ],
+];
+
+CrmAppScreen::make(
+    'auftraege-pipeline',
+    'Angebote',
+    'Angebote vor dem Auftrag. Nachfassen zeigt versendete Angebote, die noch nicht angenommen sind.',
+    [
+        CrmAppSection::make('dg-auftraege-pipeline', 'Angebote', static function () use (
+            $pageRows,
+            $total,
+            $pageNum,
+            $totalPages,
+            $perPageKey,
+            $listExtraQuery,
+            $tableSort,
+            $statusFilter,
+            $followUpOnly,
+            $filterOptions,
+            $canOpenVoucher,
+            $fmtDate,
+            $dbConnected
+        ): void {
+            if (empty($dbConnected)) {
+                echo '<div class="dg-flash dg-flash--warning">Datenbank nicht verbunden. '
+                    . '<a href="' . View::escape(SettingsRegistry::tabUrl('datenbank')) . '">Einstellungen → Datenbank</a></div>';
+                return;
+            }
+            ?>
+      <form class="dg-form dg-mb-4" method="get" action="/app">
+        <input type="hidden" name="page" value="auftraege-pipeline">
+        <?php if ($tableSort->column() !== '') : ?>
+          <input type="hidden" name="sort" value="<?= View::escape($tableSort->column()) ?>">
+          <input type="hidden" name="dir" value="<?= View::escape($tableSort->dir()) ?>">
+        <?php endif; ?>
+        <?php if ($perPageKey !== ListPagination::DEFAULT) : ?>
+          <input type="hidden" name="per_page" value="<?= View::escape($perPageKey) ?>">
+        <?php endif; ?>
+        <div class="dg-form-grid">
+          <label class="dg-field">
+            <span>Stand</span>
+            <select name="stand">
+              <option value="">Alle</option>
+              <?php foreach ($filterOptions as $key => $label) : ?>
+                <?php if ($key === 'nachfassen') : ?>
+                  <?php continue; ?>
+                <?php endif; ?>
+                <option value="<?= View::escape($key) ?>"<?= !$followUpOnly && $statusFilter === $key ? ' selected' : '' ?>><?= View::escape($label) ?></option>
+              <?php endforeach; ?>
+            </select>
+          </label>
+          <label class="dg-field dg-field--checkbox">
+            <span>
+              <input
+                type="checkbox"
+                name="nachfassen"
+                value="1"
+                <?= $followUpOnly ? ' checked' : '' ?>
+              >
+              Nachfassen
+            </span>
+          </label>
+        </div>
+        <p class="dg-field-hint">Nachfassen zeigt versendete Angebote, die noch nicht angenommen sind.</p>
+        <div class="dg-form-actions">
+          <button type="submit" class="dg-button dg-button--primary">Filtern</button>
+        </div>
+      </form>
+
+            <?php
+            View::partial('partials/list-per-page', [
+                'total' => $total,
+                'perPageKey' => $perPageKey,
+                'listPage' => 'auftraege-pipeline',
+                'extraQuery' => $listExtraQuery,
+            ]);
+            ?>
+      <div class="dg-mt-4">
+            <?php
+            CrmDataTable::make(
+                [
+                    [
+                        'key' => 'number',
+                        'label' => 'Nummer',
+                        'sortable' => true,
+                        'cell' => static function (array $row): string {
+                            $number = trim((string) ($row['number'] ?? ''));
+
+                            return View::escape($number !== '' ? $number : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'customer',
+                        'label' => 'Kunde',
+                        'sortable' => true,
+                        'cell' => static function (array $row): string {
+                            $customer = trim((string) ($row['customer'] ?? ''));
+
+                            return View::escape($customer !== '' ? $customer : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'status_label',
+                        'label' => 'Stand',
+                        'sortable' => true,
+                        'cell' => static function (array $row): string {
+                            $statusLabel = trim((string) ($row['status_label'] ?? ''));
+                            $label = View::escape($statusLabel !== '' ? $statusLabel : '—');
+                            if (empty($row['follow_up'])) {
+                                return $label;
+                            }
+
+                            return $label . ' <span class="dg-badge dg-badge--pending">Nachfassen</span>';
+                        },
+                    ],
+                    [
+                        'key' => 'voucher_date',
+                        'label' => 'Datum',
+                        'sortable' => true,
+                        'cell' => static function (array $row) use ($fmtDate): string {
+                            return View::escape($fmtDate((string) ($row['voucher_date'] ?? '')));
+                        },
+                    ],
+                ],
+                $pageRows,
+                $tableSort,
+                'Keine Angebote.',
+                false,
+                static function (array $row) use ($canOpenVoucher): string {
+                    $voucherId = (int) ($row['id'] ?? 0);
+                    if ($voucherId < 1 || !$canOpenVoucher) {
+                        return '—';
+                    }
+
+                    return CrmDataTable::actionButton(
+                        'Öffnen',
+                        '/app?page=buchhaltung-beleg-form&action=edit&id=' . $voucherId
+                    );
+                }
+            )->render();
+            ?>
+      </div>
+            <?php
+            View::partial('partials/list-pagination-nav', [
+                'total' => $total,
+                'page' => $pageNum,
+                'totalPages' => $totalPages,
+                'perPageKey' => $perPageKey,
+                'listPage' => 'auftraege-pipeline',
+                'extraQuery' => $listExtraQuery,
+            ]);
+        }, $total, true),
+    ],
+    $toolbar,
+    $flash ?? null
+)->render();

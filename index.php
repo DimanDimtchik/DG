@@ -9198,6 +9198,21 @@ switch ($path) {
         } elseif ($page === 'auftraege-auswertung') {
             header('Location: /app', true, 302);
             exit;
+        } elseif ($page === 'auftraege-pipeline' && MenuRegistry::canAccess($user, 'auftraege-pipeline')) {
+            $orderPipelineFilter = OrderJobService::normalizePipelineFilter((string) ($_GET['stand'] ?? ''));
+            if ((string) ($_GET['nachfassen'] ?? '') === '1') {
+                $orderPipelineFilter = 'nachfassen';
+            }
+            $orderPipelineList = OrderJobService::listPipelineOffers([
+                'status' => $orderPipelineFilter,
+            ]);
+            $orderPipelineCanOpenVoucher = MenuRegistry::canAccess($user, 'buchhaltung-beleg-form');
+            $contentTemplate = 'modules/auftraege-pipeline';
+            $title = 'Angebote';
+            $currentPage = 'auftraege-pipeline';
+        } elseif ($page === 'auftraege-pipeline') {
+            header('Location: /app', true, 302);
+            exit;
         } elseif ($page === 'artikel-leistungen' && MenuRegistry::canAccess($user, 'artikel-leistungen')) {
             if (MenuRegistry::isGutscheinEnabled()) {
                 GiftVoucherRepository::ensureReady();
@@ -14832,6 +14847,9 @@ switch ($path) {
         $orderJobOwnOnly = $orderJobOwnOnly ?? false;
         $orderJobOwnLocked = $orderJobOwnLocked ?? false;
         $orderJobBoardColumns = $orderJobBoardColumns ?? OrderFulfillmentSettings::BOARD_COLUMN_KEYS;
+        $orderPipelineList = $orderPipelineList ?? [];
+        $orderPipelineFilter = $orderPipelineFilter ?? '';
+        $orderPipelineCanOpenVoucher = $orderPipelineCanOpenVoucher ?? false;
         $payrollEmployerForm = $payrollEmployerForm ?? PayrollEmployerSettings::forForm();
         $recruitingPrivacyForm = $recruitingPrivacyForm ?? RecruitingPrivacySettings::forForm();
         $recruitingMailForm = $recruitingMailForm ?? RecruitingMailSettings::forForm();
