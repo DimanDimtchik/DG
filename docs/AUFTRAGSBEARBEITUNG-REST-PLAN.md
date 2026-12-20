@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues zweites Auftragsprodukt · stilles Buchen · MES/SPS · Scrum · Gantt (eigener Plan [`GANTT-REST-PLAN.md`](GANTT-REST-PLAN.md)) · Kundenlogin · Branchen-Sondercode · DATEV/ELSTER ändern.
 
-Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB0c ✅** Katalog der Bearbeitungsstände geplant. **AB0d ✅** Abnahmekriterien je Durchgang geplant. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. **AB6 ✅** Stand und Historie. **AB7a ✅** Board-Seite und Spalten. **AB7b ✅** Standwechsel an der Karte. **AB7c ✅** Katalog der Stände in den Einstellungen. **AB7d ✅** Liste, Akte und Board lesen den Katalog. **AB7e ✅** Wechsel und Abschluss über die Rolle. **AB8a ✅** Überfällig in der Liste. **AB8b ✅** Hinweis im Handlungsbedarf. **AB9 ✅** Umsatz am Vorgang. **AB10a ✅** Übersicht der Auswertung. **AB10b ✅** CSV der Auswertung. **AB10 ✅**. **AB11a ✅** Kalkulationssatz. **AB11b ✅** Stunden am Vorgang, Migration `177_order_job_time.sql`. **AB11 ✅**. **AB0e ✅** Einsatzmittel aus dem Team-Inventar geplant. **AB12 ✅** Material am Vorgang, Migration `178_order_job_material.sql`. **AB12b ✅** Einsatzmittel am Vorgang, Migration `179_order_job_equipment.sql`. **AB13a ✅** Ergebnis mit Kosten. **AB13b ✅** Snapshot bei Abschluss, Migration `180_order_job_snapshots.sql`. **AB13 ✅**. **AB14 ✅** Pipeline der Angebote. **AB15a ✅** Einsatz am Terminkalender. **AB15b ✅** Abwesenheitshinweis. **AB16a ✅** Pflichtkriterien je Stand in den Einstellungen. Nächste ID: **AB16b**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
+Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB0c ✅** Katalog der Bearbeitungsstände geplant. **AB0d ✅** Abnahmekriterien je Durchgang geplant. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. **AB6 ✅** Stand und Historie. **AB7a ✅** Board-Seite und Spalten. **AB7b ✅** Standwechsel an der Karte. **AB7c ✅** Katalog der Stände in den Einstellungen. **AB7d ✅** Liste, Akte und Board lesen den Katalog. **AB7e ✅** Wechsel und Abschluss über die Rolle. **AB8a ✅** Überfällig in der Liste. **AB8b ✅** Hinweis im Handlungsbedarf. **AB9 ✅** Umsatz am Vorgang. **AB10a ✅** Übersicht der Auswertung. **AB10b ✅** CSV der Auswertung. **AB10 ✅**. **AB11a ✅** Kalkulationssatz. **AB11b ✅** Stunden am Vorgang, Migration `177_order_job_time.sql`. **AB11 ✅**. **AB0e ✅** Einsatzmittel aus dem Team-Inventar geplant. **AB12 ✅** Material am Vorgang, Migration `178_order_job_material.sql`. **AB12b ✅** Einsatzmittel am Vorgang, Migration `179_order_job_equipment.sql`. **AB13a ✅** Ergebnis mit Kosten. **AB13b ✅** Snapshot bei Abschluss, Migration `180_order_job_snapshots.sql`. **AB13 ✅**. **AB14 ✅** Pipeline der Angebote. **AB15a ✅** Einsatz am Terminkalender. **AB15b ✅** Abwesenheitshinweis. **AB16a ✅** Pflichtkriterien je Stand in den Einstellungen. **AB16b ✅** Schema `181_order_job_acceptance.sql`. Nächste ID: **AB16c**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
 
 ---
 
@@ -146,7 +146,7 @@ Die Bausteine der Welle 6 sind untereinander unabhängig, soweit unten nichts an
 | AB15a | [x] 2026-12-20 Einsatz am Terminkalender | 🟡 | `bin/auftragsbearbeitung-ab15a-selftest.php` |
 | AB15b | [x] 2026-12-20 Abwesenheitshinweis | 🟡 | `bin/auftragsbearbeitung-ab15b-selftest.php` |
 | AB16a | [x] 2026-12-20 Pflichtkriterien je Stand in den Einstellungen | 🟡 | `bin/auftragsbearbeitung-ab16a-selftest.php` |
-| AB16b | [ ] Schema Durchgang, Kriterium, Foto | 🟡 | `bin/auftragsbearbeitung-ab16b-selftest.php` |
+| AB16b | [x] 2026-12-20 Schema Durchgang, Kriterium, Foto, Migration `181_order_job_acceptance.sql` | 🟡 | `bin/auftragsbearbeitung-ab16b-selftest.php` |
 | AB16c | [ ] Kriterien am Durchgang, Pflicht und Zusatz | 🟡 | `bin/auftragsbearbeitung-ab16c-selftest.php` |
 | AB16d | [ ] Fotonachweis und Erfüllung | 🔴 | `bin/auftragsbearbeitung-ab16d-selftest.php` |
 | AB16e | [ ] Wechsel gesperrt bei offener Pflicht | 🟡 | `bin/auftragsbearbeitung-ab16e-selftest.php` |
@@ -158,7 +158,7 @@ Die Bausteine der Welle 6 sind untereinander unabhängig, soweit unten nichts an
 | AB19b | [ ] Öffentliche Seite Kundenstand | 🔴 | `bin/auftragsbearbeitung-ab19b-selftest.php` |
 | AB20 | [ ] Closeout Docs + Smoke-Checkliste Mensch | 🟢 | — |
 
-Nächste freie ID: **AB16b**.
+Nächste freie ID: **AB16c**.
 
 ---
 
@@ -399,17 +399,45 @@ Kein zweiter Bestand. Keine Bewertung in der Zeile. Kein Backfill.
 
 Nur anhängen. Kein `updated_at`. Kein Backfill. Fehlende Kosten bleiben leer und zählen nicht als 0.
 
-**`dg_order_job_passages`** — AB16b
+**`dg_order_job_passages`** — AB16b, Migration `181_order_job_acceptance.sql`
 
-Kopf, Bearbeitungsstand, Beginn, Ende leer solange aktuell. Ein neuer Eintritt in denselben Stand ist ein neuer Durchgang. Der alte Durchgang bleibt.
+| Feld | Zweck |
+|------|--------|
+| `id` | PK |
+| `job_id` | Kopf. Löschen des Kopfes ist gesperrt, solange ein Durchgang existiert |
+| `fulfillment_status` | Bearbeitungsstand des Eintritts |
+| `started_at` | Beginn |
+| `ended_at` | Ende. Leer, solange der Durchgang aktuell ist |
+| `created_at` / `created_by` | wer und wann |
 
-**`dg_order_job_acceptance_items`** — AB16b
+Ein neuer Eintritt in denselben Stand ist ein neuer Durchgang. Der alte Durchgang bleibt. Kein Backfill.
 
-Durchgang, Bezeichnung, Pflicht ja/nein, Herkunft `template` oder `manual`, erfüllt ja/nein, Person, Zeitpunkt. Pflichtzeilen sind die Abschrift der Vorlage zum Eintritt.
+**`dg_order_job_acceptance_items`** — AB16b, dieselbe Migration
 
-**`dg_order_job_acceptance_photos`** — AB16b
+| Feld | Zweck |
+|------|--------|
+| `id` | PK |
+| `passage_id` | Durchgang. Löschen des Durchgangs ist gesperrt, solange ein Kriterium existiert |
+| `label` | Bezeichnung, Abschrift oder Zusatz |
+| `is_required` | Pflicht ja/nein |
+| `origin` | `template` oder `manual` |
+| `is_fulfilled` | erfüllt ja/nein |
+| `fulfilled_by` / `fulfilled_at` | Person und Zeitpunkt. Leer, solange offen |
+| `created_at` / `created_by` | wer und wann |
 
-Kriterium, Dateiname, gespeicherter Pfad, Person, Zeitpunkt. Nur anhängen. Kein DELETE aus der UI.
+Pflichtzeilen sind die Abschrift der Vorlage zum Eintritt. Kein Backfill.
+
+**`dg_order_job_acceptance_photos`** — AB16b, dieselbe Migration
+
+| Feld | Zweck |
+|------|--------|
+| `id` | PK |
+| `item_id` | Kriterium. Löschen des Kriteriums ist gesperrt, solange ein Foto existiert |
+| `original_name` | Dateiname |
+| `stored_path` | gespeicherter Pfad am Kopf, nicht in der Belegablage |
+| `created_at` / `created_by` | Person und Zeitpunkt |
+
+Nur anhängen. Kein `updated_at`. Kein DELETE aus der UI. Kein Backfill.
 
 **`dg_order_job_milestones`** — AB17
 
@@ -694,6 +722,7 @@ Am Vorgang die benötigten Mittel aus dem Team-Inventar: Fahrzeug, Gerät, Sonst
 - Neu: Migration für `dg_order_job_passages`, `dg_order_job_acceptance_items`, `dg_order_job_acceptance_photos`, Selftest.
 - Ändern: `src/Database/MigrationRunner.php`.
 - Nummer = nächste freie auf `master`. Kein Backfill. Keine UI. Kein Upload.
+- Erledigt. Migration `181_order_job_acceptance.sql`.
 
 ### AB16c — Kriterien am Durchgang
 

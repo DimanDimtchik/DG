@@ -248,15 +248,10 @@ assertAb16a(!str_contains($akte, 'acceptance_new_label'), 'Akte legt noch kein A
 $index = (string) file_get_contents($root . '/index.php');
 assertAb16a(str_contains($index, 'OrderFulfillmentSettings::saveFromPost'), 'Speichern läuft weiter über den bestehenden Aufruf');
 
-$migrationHit = false;
-foreach (glob($root . '/database/migrations/*.sql') ?: [] as $migrationFile) {
-    $sql = (string) file_get_contents($migrationFile);
-    if (str_contains($sql, 'dg_order_job_acceptance') || str_contains($sql, 'dg_order_job_passages')) {
-        $migrationHit = true;
-        break;
-    }
-}
-assertAb16a(!$migrationHit, 'Keine Migration für Durchgang, Kriterium oder Foto');
+$settingsPhp = (string) file_get_contents($root . '/src/Settings/OrderFulfillmentSettings.php');
+assertAb16a(!str_contains($settingsPhp, 'dg_order_job_passages'), 'Einstellungen legen keinen Durchgang an');
+assertAb16a(!str_contains($settingsPhp, 'dg_order_job_acceptance'), 'Einstellungen legen keine Abnahmetabelle an');
+assertAb16a(!str_contains($view, 'dg_order_job_passages'), 'Einstellungen zeigen keinen Durchgang');
 
 $dbConnected = true;
 $orderFulfillmentSettings = OrderFulfillmentSettings::normalize([
