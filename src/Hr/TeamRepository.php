@@ -152,6 +152,79 @@ final class TeamRepository
     }
 
     /**
+     * Inventar aller Teams zur Auftragszuordnung. Liest nur.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function listAssetsForAssignment(): array
+    {
+        if (!self::tableReady()) {
+            return [];
+        }
+
+        $stmt = Database::pdo()->query(
+            'SELECT a.id, a.team_id, a.kind, a.name, a.inventory_no, t.name AS team_name
+             FROM dg_team_assets a
+             INNER JOIN dg_teams t ON t.id = a.team_id
+             ORDER BY t.name ASC, a.sort_order ASC, a.id ASC'
+        );
+        if ($stmt === false) {
+            return [];
+        }
+
+        $out = [];
+        while ($row = $stmt->fetch()) {
+            $kind = self::sanitizeAssetKind((string) ($row['kind'] ?? 'other'));
+            $out[] = [
+                'id' => (int) ($row['id'] ?? 0),
+                'team_id' => (int) ($row['team_id'] ?? 0),
+                'team_name' => (string) ($row['team_name'] ?? ''),
+                'kind' => $kind,
+                'kind_label' => self::ASSET_KINDS[$kind] ?? $kind,
+                'name' => (string) ($row['name'] ?? ''),
+                'inventory_no' => (string) ($row['inventory_no'] ?? ''),
+            ];
+        }
+
+        return $out;
+    }
+
+    /**
+     * @return array<string, mixed>|null
+     */
+    public static function findAssetById(int $id): ?array
+    {
+        if ($id < 1 || !self::tableReady()) {
+            return null;
+        }
+
+        $stmt = Database::pdo()->prepare(
+            'SELECT a.id, a.team_id, a.kind, a.name, a.inventory_no, t.name AS team_name
+             FROM dg_team_assets a
+             INNER JOIN dg_teams t ON t.id = a.team_id
+             WHERE a.id = :id
+             LIMIT 1'
+        );
+        $stmt->execute(['id' => $id]);
+        $row = $stmt->fetch();
+        if ($row === false) {
+            return null;
+        }
+
+        $kind = self::sanitizeAssetKind((string) ($row['kind'] ?? 'other'));
+
+        return [
+            'id' => (int) ($row['id'] ?? 0),
+            'team_id' => (int) ($row['team_id'] ?? 0),
+            'team_name' => (string) ($row['team_name'] ?? ''),
+            'kind' => $kind,
+            'kind_label' => self::ASSET_KINDS[$kind] ?? $kind,
+            'name' => (string) ($row['name'] ?? ''),
+            'inventory_no' => (string) ($row['inventory_no'] ?? ''),
+        ];
+    }
+
+    /**
      * Teams eines Kontakts (für Kontaktformular).
      *
      * @return list<array<string, mixed>>
@@ -238,6 +311,7 @@ final class TeamRepository
             if ($existing === null) {
                 throw new InvalidArgumentException('Team nicht gefunden.');
             }
+            self::assertAssignedAssetsKept($id, is_array($data['assets'] ?? null) ? $data['assets'] : []);
             $pdo->prepare(
                 'UPDATE dg_teams
                  SET department_id = :department_id, name = :name, description = :description,
@@ -277,6 +351,11 @@ final class TeamRepository
     {
         if ($id < 1 || !self::tableReady()) {
             return;
+        }
+        foreach (self::assetsForTeam($id) as $asset) {
+            if (self::assetAssignedToOrder((int) ($asset['id'] ?? 0))) {
+                throw new InvalidArgumentException('Das Team kann nicht gelöscht werden, solange ein Inventareintrag einem Auftrag zugeordnet ist.');
+            }
         }
         Database::pdo()->prepare('DELETE FROM dg_teams WHERE id = :id')->execute(['id' => $id]);
     }
@@ -320,19 +399,49 @@ final class TeamRepository
     private static function replaceAssets(int $teamId, array $assets): void
     {
         $pdo = Database::pdo();
-        // Kinder zuerst lösen, dann alles löschen (FK parent)
-        $pdo->prepare('UPDATE dg_team_assets SET parent_asset_id = NULL WHERE team_id = :team_id')
-            ->execute(['team_id' => $teamId]);
-        $pdo->prepare('DELETE FROM dg_team_assets WHERE team_id = :team_id')->execute(['team_id' => $teamId]);
+        $existingIds = [];
+        $existingStmt = $pdo->prepare('SELECT id FROM dg_team_assets WHERE team_id = :team_id');
+        $existingStmt->execute(['team_id' => $teamId]);
+        while ($existingRow = $existingStmt->fetch()) {
+            $existingIds[(int) ($existingRow['id'] ?? 0)] = true;
+        }
+        unset($existingIds[0]);
 
         $ins = $pdo->prepare(
             'INSERT INTO dg_team_assets (team_id, parent_asset_id, kind, name, inventory_no, notes, sort_order)
              VALUES (:team_id, :parent_asset_id, :kind, :name, :inventory_no, :notes, :sort_order)'
         );
+        $upd = $pdo->prepare(
+            'UPDATE dg_team_assets
+             SET kind = :kind, name = :name, inventory_no = :inventory_no, notes = :notes, sort_order = :sort_order
+             WHERE id = :id AND team_id = :team_id'
+        );
 
-        // Zwei Durchläufe: zuerst Wurzeln (Fahrzeuge), dann Geräte mit temp-Index → echte IDs
+        $postedKeep = [];
+        foreach ($assets as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            if (trim((string) ($row['name'] ?? '')) === '') {
+                continue;
+            }
+            $postedId = (int) ($row['id'] ?? 0);
+            if ($postedId > 0 && isset($existingIds[$postedId])) {
+                $postedKeep[$postedId] = true;
+            }
+        }
+        foreach (array_keys($existingIds) as $existingId) {
+            if (isset($postedKeep[$existingId])) {
+                continue;
+            }
+            if (self::assetAssignedToOrder($existingId)) {
+                throw new InvalidArgumentException('Ein Inventareintrag ist einem Auftrag zugeordnet und kann nicht entfernt werden.');
+            }
+        }
+
         $indexToId = [];
-        $pendingChildren = [];
+        $keptIds = [];
+        $pendingParents = [];
 
         foreach (array_values($assets) as $index => $row) {
             if (!is_array($row)) {
@@ -343,65 +452,117 @@ final class TeamRepository
                 continue;
             }
             $kind = self::sanitizeAssetKind((string) ($row['kind'] ?? 'other'));
-            $parentTemp = trim((string) ($row['parent_temp'] ?? ''));
-            $parentIdRaw = (int) ($row['parent_asset_id'] ?? 0);
             $inventoryNo = mb_substr(trim((string) ($row['inventory_no'] ?? '')), 0, 64);
             $notes = trim((string) ($row['notes'] ?? ''));
             $sortOrder = (int) ($row['sort_order'] ?? $index);
+            $postedId = (int) ($row['id'] ?? 0);
+            $assetId = 0;
 
-            if ($parentTemp !== '' || $parentIdRaw > 0) {
-                $pendingChildren[] = [
-                    'temp_index' => $index,
-                    'parent_temp' => $parentTemp,
-                    'parent_asset_id' => $parentIdRaw,
+            if ($postedId > 0 && isset($existingIds[$postedId]) && !isset($keptIds[$postedId])) {
+                $upd->execute([
                     'kind' => $kind,
-                    'name' => $name,
+                    'name' => mb_substr($name, 0, 191),
                     'inventory_no' => $inventoryNo,
-                    'notes' => $notes,
+                    'notes' => $notes !== '' ? $notes : null,
                     'sort_order' => $sortOrder,
-                ];
-                continue;
+                    'id' => $postedId,
+                    'team_id' => $teamId,
+                ]);
+                $assetId = $postedId;
+            } else {
+                $ins->execute([
+                    'team_id' => $teamId,
+                    'parent_asset_id' => null,
+                    'kind' => $kind,
+                    'name' => mb_substr($name, 0, 191),
+                    'inventory_no' => $inventoryNo,
+                    'notes' => $notes !== '' ? $notes : null,
+                    'sort_order' => $sortOrder,
+                ]);
+                $assetId = (int) $pdo->lastInsertId();
             }
 
-            $ins->execute([
-                'team_id' => $teamId,
-                'parent_asset_id' => null,
-                'kind' => $kind,
-                'name' => mb_substr($name, 0, 191),
-                'inventory_no' => $inventoryNo,
-                'notes' => $notes !== '' ? $notes : null,
-                'sort_order' => $sortOrder,
-            ]);
-            $indexToId[(string) $index] = (int) $pdo->lastInsertId();
+            $keptIds[$assetId] = true;
+            $indexToId[(string) $index] = $assetId;
             $tempKey = trim((string) ($row['temp_key'] ?? ''));
             if ($tempKey !== '') {
-                $indexToId[$tempKey] = $indexToId[(string) $index];
+                $indexToId[$tempKey] = $assetId;
             }
+            $pendingParents[] = [
+                'id' => $assetId,
+                'parent_temp' => trim((string) ($row['parent_temp'] ?? '')),
+                'parent_asset_id' => (int) ($row['parent_asset_id'] ?? 0),
+            ];
         }
 
-        foreach ($pendingChildren as $child) {
+        $parentUpd = $pdo->prepare(
+            'UPDATE dg_team_assets SET parent_asset_id = :parent WHERE id = :id AND team_id = :team_id'
+        );
+        $pdo->prepare('UPDATE dg_team_assets SET parent_asset_id = NULL WHERE team_id = :team_id')
+            ->execute(['team_id' => $teamId]);
+        foreach ($pendingParents as $pending) {
             $parentId = null;
-            if ($child['parent_temp'] !== '' && isset($indexToId[$child['parent_temp']])) {
-                $parentId = $indexToId[$child['parent_temp']];
-            } elseif ($child['parent_asset_id'] > 0 && in_array($child['parent_asset_id'], $indexToId, true)) {
-                $parentId = $child['parent_asset_id'];
-            } elseif ($child['parent_temp'] !== '' && isset($indexToId[$child['parent_temp']])) {
-                $parentId = $indexToId[$child['parent_temp']];
+            if ($pending['parent_temp'] !== '' && isset($indexToId[$pending['parent_temp']])) {
+                $parentId = $indexToId[$pending['parent_temp']];
+            } elseif ($pending['parent_asset_id'] > 0 && isset($keptIds[$pending['parent_asset_id']])) {
+                $parentId = $pending['parent_asset_id'];
             }
-            // Falls Parent-Temp auf Index zeigt
-            if ($parentId === null && $child['parent_temp'] !== '' && ctype_digit($child['parent_temp'])) {
-                $parentId = $indexToId[$child['parent_temp']] ?? null;
+            if ($parentId === $pending['id']) {
+                $parentId = null;
             }
-
-            $ins->execute([
+            $parentUpd->execute([
+                'parent' => $parentId,
+                'id' => $pending['id'],
                 'team_id' => $teamId,
-                'parent_asset_id' => $parentId,
-                'kind' => $child['kind'],
-                'name' => mb_substr($child['name'], 0, 191),
-                'inventory_no' => $child['inventory_no'],
-                'notes' => $child['notes'] !== '' ? $child['notes'] : null,
-                'sort_order' => $child['sort_order'],
             ]);
+        }
+
+        $del = $pdo->prepare('DELETE FROM dg_team_assets WHERE id = :id AND team_id = :team_id');
+        foreach (array_keys($existingIds) as $existingId) {
+            if (isset($keptIds[$existingId])) {
+                continue;
+            }
+            $del->execute(['id' => $existingId, 'team_id' => $teamId]);
+        }
+    }
+
+    /**
+     * @param list<array<string, mixed>>|array<string, mixed> $assets
+     */
+    private static function assertAssignedAssetsKept(int $teamId, array $assets): void
+    {
+        $kept = [];
+        foreach ($assets as $row) {
+            if (!is_array($row) || trim((string) ($row['name'] ?? '')) === '') {
+                continue;
+            }
+            $assetId = (int) ($row['id'] ?? 0);
+            if ($assetId > 0) {
+                $kept[$assetId] = true;
+            }
+        }
+        foreach (self::assetsForTeam($teamId) as $asset) {
+            $assetId = (int) ($asset['id'] ?? 0);
+            if ($assetId > 0 && !isset($kept[$assetId]) && self::assetAssignedToOrder($assetId)) {
+                throw new InvalidArgumentException('Ein Inventareintrag ist einem Auftrag zugeordnet und kann nicht entfernt werden.');
+            }
+        }
+    }
+
+    private static function assetAssignedToOrder(int $assetId): bool
+    {
+        if ($assetId < 1) {
+            return false;
+        }
+        try {
+            $stmt = Database::pdo()->prepare(
+                'SELECT 1 FROM dg_order_job_equipment WHERE team_asset_id = :id LIMIT 1'
+            );
+            $stmt->execute(['id' => $assetId]);
+
+            return $stmt->fetchColumn() !== false;
+        } catch (Throwable) {
+            return false;
         }
     }
 

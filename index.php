@@ -9065,6 +9065,55 @@ switch ($path) {
                 header('Location: ' . $redirect, true, 302);
                 exit;
             }
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_equipment_save'])) {
+                $redirect = '/app?page=auftrag&id=' . $orderJobId;
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                } else {
+                    try {
+                        $savedEquipment = OrderJobEquipmentService::add(
+                            $orderJobId,
+                            [
+                                'team_asset_id' => (int) ($_POST['team_asset_id'] ?? 0),
+                                'start_date' => (string) ($_POST['start_date'] ?? ''),
+                                'end_date' => (string) ($_POST['end_date'] ?? ''),
+                                'note' => (string) ($_POST['note'] ?? ''),
+                            ],
+                            (int) $user->id
+                        );
+                        $equipmentHint = trim((string) ($savedEquipment['overlap_hint'] ?? ''));
+                        Flash::set(
+                            'success',
+                            $equipmentHint !== ''
+                                ? 'Einsatzmittel gespeichert. ' . $equipmentHint
+                                : 'Einsatzmittel gespeichert.'
+                        );
+                    } catch (Throwable $e) {
+                        Flash::set('error', $e->getMessage());
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
+                exit;
+            }
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_equipment_release'])) {
+                $redirect = '/app?page=auftrag&id=' . $orderJobId;
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                } else {
+                    try {
+                        OrderJobEquipmentService::release(
+                            $orderJobId,
+                            (int) ($_POST['equipment_id'] ?? 0),
+                            (int) $user->id
+                        );
+                        Flash::set('success', 'Einsatzmittel freigegeben.');
+                    } catch (Throwable $e) {
+                        Flash::set('error', $e->getMessage());
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
+                exit;
+            }
             $orderJobCanOpenVoucher = MenuRegistry::canAccess($user, 'buchhaltung-beleg-form');
             $orderJobCanOpenContact = MenuRegistry::canAccess($user, 'kontakte');
             $contentTemplate = 'modules/auftrag';

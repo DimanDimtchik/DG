@@ -161,6 +161,7 @@ foreach ($assets as $i => $asset) {
               <tr>
                 <td>
                   <input type="hidden" name="assets[<?= (int) $ai ?>][temp_key]" value="<?= View::escape($tempKey) ?>">
+                  <input type="hidden" name="assets[<?= (int) $ai ?>][id]" value="<?= (int) ($asset['id'] ?? 0) ?>">
                   <select name="assets[<?= (int) $ai ?>][kind]"<?= $readOnly ? ' disabled' : '' ?>>
                     <?php foreach (TeamRepository::ASSET_KINDS as $kind => $kindLabel) : ?>
                       <option value="<?= View::escape($kind) ?>"<?= (string) ($asset['kind'] ?? '') === $kind ? ' selected' : '' ?>><?= View::escape($kindLabel) ?></option>
