@@ -120,7 +120,6 @@ assertAb11a(!str_contains($view, 'name="minutes"'), 'Einstellungen haben keine S
 
 $akte = (string) file_get_contents($root . '/views/modules/auftrag.php');
 assertAb11a(!str_contains($akte, 'name="labor_rate"'), 'Akte zeigt den Satz noch nicht');
-assertAb11a(!str_contains($akte, 'dg_order_job_time'), 'Akte hat noch keine Stundenzeile');
 
 $index = (string) file_get_contents($root . '/index.php');
 assertAb11a(str_contains($index, 'OrderFulfillmentSettings::saveFromPost'), 'Speichern läuft weiter über den bestehenden Aufruf');

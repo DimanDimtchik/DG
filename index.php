@@ -9016,6 +9016,31 @@ switch ($path) {
                 header('Location: ' . $redirect, true, 302);
                 exit;
             }
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_time_save'])) {
+                $redirect = '/app?page=auftrag&id=' . $orderJobId;
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                } else {
+                    try {
+                        OrderJobTimeService::add(
+                            $orderJobId,
+                            [
+                                'contact_id' => (int) ($_POST['contact_id'] ?? 0),
+                                'work_date' => (string) ($_POST['work_date'] ?? ''),
+                                'minutes' => (string) ($_POST['minutes'] ?? ''),
+                                'note' => (string) ($_POST['note'] ?? ''),
+                                'time_clock_event_id' => (int) ($_POST['time_clock_event_id'] ?? 0),
+                            ],
+                            (int) $user->id
+                        );
+                        Flash::set('success', 'Stunden gespeichert.');
+                    } catch (Throwable $e) {
+                        Flash::set('error', $e->getMessage());
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
+                exit;
+            }
             $orderJobCanOpenVoucher = MenuRegistry::canAccess($user, 'buchhaltung-beleg-form');
             $orderJobCanOpenContact = MenuRegistry::canAccess($user, 'kontakte');
             $contentTemplate = 'modules/auftrag';
