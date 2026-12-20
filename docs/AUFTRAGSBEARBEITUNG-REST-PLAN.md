@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues zweites Auftragsprodukt · stilles Buchen · MES/SPS · Scrum · Gantt (eigener Plan [`GANTT-REST-PLAN.md`](GANTT-REST-PLAN.md)) · Kundenlogin · Branchen-Sondercode · DATEV/ELSTER ändern.
 
-Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB0c ✅** Katalog der Bearbeitungsstände geplant. **AB0d ✅** Abnahmekriterien je Durchgang geplant. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. **AB6 ✅** Stand und Historie. **AB7a ✅** Board-Seite und Spalten. **AB7b ✅** Standwechsel an der Karte. **AB7c ✅** Katalog der Stände in den Einstellungen. **AB7d ✅** Liste, Akte und Board lesen den Katalog. **AB7e ✅** Wechsel und Abschluss über die Rolle. **AB8a ✅** Überfällig in der Liste. **AB8b ✅** Hinweis im Handlungsbedarf. **AB9 ✅** Umsatz am Vorgang. **AB10a ✅** Übersicht der Auswertung. **AB10b ✅** CSV der Auswertung. **AB10 ✅**. **AB11a ✅** Kalkulationssatz. **AB11b ✅** Stunden am Vorgang, Migration `177_order_job_time.sql`. **AB11 ✅**. Nächste ID: **AB12**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
+Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB0c ✅** Katalog der Bearbeitungsstände geplant. **AB0d ✅** Abnahmekriterien je Durchgang geplant. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. **AB6 ✅** Stand und Historie. **AB7a ✅** Board-Seite und Spalten. **AB7b ✅** Standwechsel an der Karte. **AB7c ✅** Katalog der Stände in den Einstellungen. **AB7d ✅** Liste, Akte und Board lesen den Katalog. **AB7e ✅** Wechsel und Abschluss über die Rolle. **AB8a ✅** Überfällig in der Liste. **AB8b ✅** Hinweis im Handlungsbedarf. **AB9 ✅** Umsatz am Vorgang. **AB10a ✅** Übersicht der Auswertung. **AB10b ✅** CSV der Auswertung. **AB10 ✅**. **AB11a ✅** Kalkulationssatz. **AB11b ✅** Stunden am Vorgang, Migration `177_order_job_time.sql`. **AB11 ✅**. **AB0e ✅** Einsatzmittel geplant. Nächste ID: **AB12**. Danach **AB12b**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
 
 ---
 
@@ -92,17 +92,18 @@ Instanzen schalten Bausteine unter **Einstellungen → Organisation → Auftrags
 | E23 | **Fotonachweis.** Jedes Abnahmekriterium, Pflicht oder Zusatz, gilt erst als erfüllt, wenn mindestens ein Foto daran hängt. Person und Zeitpunkt stehen am Kriterium. Ein erfülltes Kriterium ohne Foto wird abgelehnt. Fotos liegen am Kopf, nicht in `VoucherFileStorage`. Erlaubt sind JPEG, PNG und WebP. Kein stilles Löschen. Eine Korrektur hängt ein weiteres Foto an; das alte bleibt lesbar. |
 | E24 | **Wechsel und Pflicht.** Solange ein Pflichtkriterium des aktuellen Durchgangs offen ist oder ohne Foto bleibt, ist der Wechsel in einen anderen Stand gesperrt, außer zum Abbruch. Ein offenes Zusatzkriterium sperrt den Wechsel nicht. Board und Akte nutzen dieselbe Sperre. Der Wechsel ändert weiter keinen Belegstatus und bucht nicht. |
 | E25 | **Sichtbarkeit.** Abnahmekriterien und Fotos sind intern. Der Kundenstand zeigt sie nicht. Baustein aus: gespeicherte Kriterien und Fotos bleiben, die Oberfläche zeigt sie nicht. |
+| E26 | **Einsatzmittel.** Am Vorgang stehen die Mittel, die der Auftrag braucht und die danach wieder frei werden: Fahrzeug, Gerät, Werkzeug. Die Zeile verweist auf den vorhandenen Stamm. Kein zweiter Fahrzeug- oder Werkzeugbestand. Verbrauch bleibt Material (E9). Die Zuordnung bucht nicht, ändert keinen Bestand und keine AfA. Überschneidung derselben Anlage zeigt einen Hinweis und überschreibt die andere Zuordnung nicht. |
 
 ### Wellen
 
 | Welle | IDs | Startet nach |
 |-------|-----|----------------|
-| 0 Plan | AB0, AB0b, AB0c, AB0d | — |
+| 0 Plan | AB0, AB0b, AB0c, AB0d, AB0e | — |
 | 1 Zugang | AB1a, AB1b, AB1c, AB2, AB3 | AB0b |
 | 2 Kernsicht | AB4, AB5, AB6, AB8a, AB8b | Welle 1 |
 | 3 Board | AB7a, AB7b, AB7c, AB7d, AB7e | AB6 |
 | 4 Auswertung | AB9, AB10a, AB10b | AB5 |
-| 5 Kosten | AB11a, AB11b, AB12, AB13a, AB13b | AB9 |
+| 5 Kosten | AB11a, AB11b, AB12, AB12b, AB13a, AB13b | AB9 |
 | 6 Bausteine | AB14, AB15a, AB15b, AB16a, AB16b, AB16c, AB16d, AB16e, AB17, AB18a, AB18b, AB18c, AB19a, AB19b | Welle 2 |
 | 7 Closeout | AB20 | AB19b |
 
@@ -116,6 +117,7 @@ Die Bausteine der Welle 6 sind untereinander unabhängig, soweit unten nichts an
 | AB0b | [x] 2026-12-19 Dateigrenze, Prompt, Selftest, Teil-IDs | 🟢 | — |
 | AB0c | [x] 2026-12-20 Katalog der Bearbeitungsstände geplant | 🟢 | — |
 | AB0d | [x] 2026-12-20 Abnahmekriterien je Durchgang geplant | 🟢 | — |
+| AB0e | [x] 2026-12-20 Einsatzmittel am Vorgang geplant | 🟢 | — |
 | AB1a | [x] 2026-12-19 Schalter und Bausteine | 🟡 | `bin/auftragsbearbeitung-ab1a-selftest.php` |
 | AB1b | [x] 2026-12-20 Recht `auftragsbearbeitung` | 🔴 | `bin/auftragsbearbeitung-ab1b-selftest.php` |
 | AB1c | [x] 2026-12-20 Menü und Zugang | 🟡 | `bin/auftragsbearbeitung-ab1c-selftest.php` |
@@ -137,6 +139,7 @@ Die Bausteine der Welle 6 sind untereinander unabhängig, soweit unten nichts an
 | AB11a | [x] 2026-12-20 Kalkulationssatz | 🟡 | `bin/auftragsbearbeitung-ab11a-selftest.php` |
 | AB11b | [x] 2026-12-20 Stunden am Vorgang, Migration `177_order_job_time.sql` | 🟡 | `bin/auftragsbearbeitung-ab11b-selftest.php` |
 | AB12 | [ ] Material zuordnen | 🟡 | `bin/auftragsbearbeitung-ab12-selftest.php` |
+| AB12b | [ ] Einsatzmittel zuordnen | 🟡 | `bin/auftragsbearbeitung-ab12b-selftest.php` |
 | AB13a | [ ] Ergebnis mit Kosten | 🟡 | `bin/auftragsbearbeitung-ab13a-selftest.php` |
 | AB13b | [ ] Snapshot bei Abschluss | 🔴 | `bin/auftragsbearbeitung-ab13b-selftest.php` |
 | AB14 | [ ] Pipeline Angebote | 🟡 | `bin/auftragsbearbeitung-ab14-selftest.php` |
@@ -188,6 +191,7 @@ Hauptswitch aus: kein Menü, keine neue Seite, Belegkette unverändert.
 | Vertrieb | `pipeline` | aus | Angebote vor dem Auftrag: offen, nachfassen, angenommen, abgelaufen |
 | Einsatz | `dispatch` | aus | Termin, Person, Bezug zum Kopf; Kalender bleibt Quelle der Termine |
 | Zeit und Material | `time_material` | aus | Stunden und Verbrauch am Kopf |
+| Einsatzmittel | `equipment` | aus | Fahrzeug, Gerät und Werkzeug am Kopf, aus dem vorhandenen Stamm |
 | Checkliste | `checklist` | aus | Abnahmekriterien je Durchgang, Pflicht aus den Einstellungen, Zusatz am Vorgang, Fotonachweis |
 | Meilensteine | `milestones` | aus | Leistungsstand neben Abschlag und Schlussrechnung, ohne neue Belegart |
 | Fertigung | `production` | aus | Lesen von Arbeitsplatz, Rezeptur-Snapshot, Linienstatus; kein MES |
@@ -195,7 +199,7 @@ Hauptswitch aus: kein Menü, keine neue Seite, Belegkette unverändert.
 
 Hinweistexte in den Einstellungen beschreiben den Nutzen, nicht eine Branche. Beispiel: „Board, wenn mehrere Aufträge parallel laufen.“
 
-Abhängigkeit: Zeit und Material, Checkliste, Einsatz, Fertigung, Meilensteine und Kundenstand brauchen den Kern. Auswertung braucht den Kern. Volle Kostenzeilen brauchen Zeit und Material; ohne diesen Baustein zeigt die Auswertung Umsatz und „Kosten nicht erfasst“.
+Abhängigkeit: Zeit und Material, Einsatzmittel, Checkliste, Einsatz, Fertigung, Meilensteine und Kundenstand brauchen den Kern. Auswertung braucht den Kern. Volle Kostenzeilen brauchen Zeit und Material; ohne diesen Baustein zeigt die Auswertung Umsatz und „Kosten nicht erfasst“. Einsatzmittel sind keine Kostenzeile.
 
 ---
 
@@ -210,6 +214,7 @@ Abhängigkeit: Zeit und Material, Checkliste, Einsatz, Fertigung, Meilensteine u
 | Pipeline | Vertrieb | AB14 |
 | Dispositionskalender | Einsatz | AB15a, AB15b |
 | Zeit und Material | Zeit und Material | AB11a, AB11b, AB12 |
+| Einsatzmittel | Einsatzmittel | AB12b |
 | Checkliste und Abnahme | Checkliste | AB16a, AB16b, AB16c, AB16d, AB16e |
 | Meilensteine | Meilensteine | AB17 |
 | Kapazität, Maschine, Linie | Fertigung | AB18a, AB18b, AB18c, nur lesen und verknüpfen |
@@ -288,6 +293,7 @@ Regeln:
 | Liefer- oder Leistungsdatum `delivery_date` | ✅ | Frist, solange kein eigenes Fälligkeitsdatum gesetzt ist |
 | Preferred-EK | ✅ `DepositMaterialCostService` / Einkaufsquellen | Materialbewertung |
 | Lager, Reservierung, Lieferschein | ✅ | Bestand lesen; Abgang bleibt am Lieferschein |
+| Anlagenbuch, Artikel mit Anlagenrolle | ✅ `dg_fixed_assets`, `is_fixed_asset` | AB12b ordnet vorhandene Mittel dem Kopf zu, legt keinen zweiten Stamm an |
 | Zeiterfassung | ✅ Stempel, kein Auftragsbezug | AB11b ordnet Stunden dem Kopf zu, Stempel-Log bleibt |
 | Terminkalender, Arbeitsplan, Abwesenheiten | ✅ `BookingRepository` | AB15a verknüpft, baut keinen zweiten Kalender |
 | Rezeptur, Maschinen, Snapshots | ✅ `MachinePlanningRepository`, `RecipeSnapshotRepository` | AB18a und AB18b lesen |
@@ -350,6 +356,10 @@ Bewertung nicht in dieser Zeile speichern; der Snapshot hält den Satz. Kein Bac
 
 Kopf, Artikel, Menge, EK zum Zeitpunkt, Quelle (`stock` oder `manual`), optional Lagerbewegung. Kein zweiter Bestand.
 
+**`dg_order_job_equipment`** — AB12b
+
+Kopf, Anlagenkarte und optional derselbe Artikel, Beginn, Ende leer solange zugeordnet, Notiz. Kein zweiter Bestand. Keine Bewertung in der Zeile.
+
 **`dg_order_job_snapshots`** — AB13b
 
 Kopf, Zeitpunkt, Umsatz netto, Material, Stunden, Personalkosten, Maschinenkosten, Ergebnis, Satz, JSON der Zeilen. Nur anhängen.
@@ -377,11 +387,11 @@ Kopf, Token-Hash, Ablauf, widerrufen. Klartext-Token nur einmal anzeigen, nicht 
 Einstellungen `order_fulfillment`:
 
 ```text
-enabled, modules{board, stats, pipeline, dispatch, time_material, checklist, milestones, production, customer_status},
+enabled, modules{board, stats, pipeline, dispatch, time_material, equipment, checklist, milestones, production, customer_status},
 labor_rate, board_columns[], status_catalog[], acceptance_templates[]
 ```
 
-`labor_rate` erst ab AB11a in der Maske. `board_columns` erst ab AB7a. `status_catalog` erst ab AB7c. `acceptance_templates` erst ab AB16a. Vorher darf der Schlüssel fehlen.
+`labor_rate` erst ab AB11a in der Maske. `board_columns` erst ab AB7a. `status_catalog` erst ab AB7c. `acceptance_templates` erst ab AB16a. `equipment` erst ab AB12b. Vorher darf der Schlüssel fehlen.
 
 Ein Eintrag in `acceptance_templates`: Schlüssel des Bearbeitungsstands, Bezeichnung des Kriteriums, Reihenfolge. Jeder Eintrag ist Pflicht für diesen Stand. Zusatzkriterien stehen nicht in den Einstellungen.
 
@@ -423,6 +433,10 @@ Bearbeitungsstände sind in den Einstellungen pflegbar. Mini-IDs AB7c, AB7d, AB7
 ### AB0d — Plan Abnahme
 
 Abnahmekriterien je Durchgang, Pflichtvorlage in den Einstellungen, Zusatz am Vorgang, Fotonachweis. Mini-IDs AB16a bis AB16e. Kein Feature-PHP. Erledigt mit diesem Nachzug.
+
+### AB0e — Plan Einsatzmittel
+
+Am Vorgang die benötigten Mittel: Fahrzeug, Gerät, Werkzeug. Stamm bleibt Anlagenbuch und Artikel. Mini-ID AB12b. Kein Feature-PHP. Erledigt mit diesem Nachzug.
 
 ### AB1a — Schalter und Bausteine
 
@@ -581,6 +595,17 @@ Abnahmekriterien je Durchgang, Pflichtvorlage in den Einstellungen, Zusatz am Vo
 - Ändern: `MigrationRunner`, Akte, Preferred-EK über `DepositMaterialCostService`.
 - EK wird beim Speichern festgehalten. Fehlt der EK: speichern erlaubt, Bewertung nicht erfasst.
 - Kein Lagerabgang aus dieser Maske.
+
+### AB12b — Einsatzmittel
+
+- Neu: Migration `dg_order_job_equipment`, Selftest.
+- Ändern: `MigrationRunner`, Baustein `equipment` in den Einstellungen, Akte, `index.php` nur Speichern und Freigeben.
+- Quelle: aktive Anlagenkarte aus `dg_fixed_assets`. Hängt die Anlage an einem Artikel, bleibt dieser Artikel der Stammsatz. Fehlt die Anlagenkarte, darf ein Artikel mit `is_fixed_asset` gewählt werden. Kein neuer Stamm.
+- Am Vorgang: Mittel, Beginn, optional Ende, Notiz. Freigeben setzt das Ende. Die Zeile bleibt lesbar.
+- Dieselbe Anlage an einem zweiten offenen Vorgang mit überschneidendem Zeitraum: Hinweis. Die andere Zuordnung bleibt.
+- Kein Lagerabgang, keine AfA, keine Buchung, keine Kostenzeile im Auftragsergebnis.
+- Baustein aus: gespeicherte Zeilen bleiben, die Maske fehlt.
+- Nummer der Migration = nächste freie auf `master`.
 
 ### AB13a — Ergebnis mit Kosten
 
@@ -954,6 +979,18 @@ Nur Mini-ID AB12 laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
 6. Commit, Push, Pull-Request. Nicht mergen.
 ```
 
+### AB12b
+
+```text
+Nur Mini-ID AB12b laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB12b.
+3. Nur AB12b: Migration dg_order_job_equipment, Einsatzmittel am Vorgang aus Anlagenbuch oder Anlagenartikel. Kein Lagerabgang, keine AfA, keine Kostenzeile.
+4. Test: php bin/auftragsbearbeitung-ab12b-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB12b [x], Migrationsname im Plan.
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
 ### AB13a
 
 ```text
@@ -1169,6 +1206,7 @@ Nur Mini-ID AB20 laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
 5. Rechnung buchen: Umsatz erscheint; Lieferschein allein nicht.
 6. Ohne Stundensatz: Ergebnis „nicht vollständig“.
 7. Mit Stunden, Material und Satz: Ergebnis nachvollziehbar, Snapshot nach Abschluss unverändert.
+7a. Einsatzmittel an: Fahrzeug oder Werkzeug dem Auftrag zuordnen. Dieselbe Anlage am zweiten Vorgang zeigt den Hinweis. Freigeben lässt die Zeile lesbar. Bestand und AfA bleiben.
 8. Nutzer ohne Ergebnisrecht sieht keine Marge und keinen CSV-Knopf.
 9. Baustein aus und wieder an: alter Stand ist wieder da.
 10. Checkliste an, Stand ohne Vorlage: Durchgang ohne Kriterium, Wechsel möglich.
@@ -1192,4 +1230,5 @@ Nur Mini-ID AB20 laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
 | Darf die Instanz eigene Bearbeitungsstände führen? | Ja, im Katalog der Einstellungen. Das bleibt Bearbeitung. Abrechnung, Reklamation oder Versandweg buchen nicht und ersetzen weder Rechnung noch Reklamationsakte noch Lieferschein. |
 | Ist die Abnahme ein Beleg? | Nein. Kriterien und Fotos hängen am Bearbeitungsdurchgang. Buchung und `document_status` bleiben die Belegkette. |
 | Wann gilt ein Kriterium als erfüllt? | Mit Person, Zeitpunkt und mindestens einem Foto. Ohne Foto bleibt es offen. |
+| Ist ein Einsatzmittel Material? | Nein. Fahrzeug, Gerät und Werkzeug werden zugeordnet und wieder frei. Verbrauch bleibt die Materialzeile. Die Zuordnung bucht nicht und ändert weder Bestand noch AfA. |
 | Was sperrt den Standwechsel? | Ein offenes Pflichtkriterium des aktuellen Durchgangs. Zusatzkriterien und der Abbruch sperren nicht. |
