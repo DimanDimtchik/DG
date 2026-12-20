@@ -288,6 +288,96 @@ final class BookingRepository
     }
 
     /**
+     * Liest Buchungen zu Kunden-E-Mails und Buchungen ohne E-Mail.
+     * Schreibt nicht und vergibt keinen Buchungscode.
+     *
+     * @param list<string> $emails
+     * @return list<Booking>
+     */
+    public static function listForCustomerLookup(array $emails, int $limit = 100): array
+    {
+        if (!Database::isConfigured()) {
+            return [];
+        }
+
+        $normalized = [];
+        foreach ($emails as $email) {
+            $email = strtolower(trim((string) $email));
+            if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || isset($normalized[$email])) {
+                continue;
+            }
+            $normalized[$email] = $email;
+        }
+        $emails = array_values($normalized);
+        $limit = max(1, min(100, $limit));
+
+        $params = [];
+        $emailSql = '0';
+        if ($emails !== []) {
+            $placeholders = [];
+            foreach ($emails as $index => $email) {
+                $key = 'email' . $index;
+                $placeholders[] = ':' . $key;
+                $params[$key] = $email;
+            }
+            $emailSql = 'LOWER(TRIM(customer_email)) IN (' . implode(', ', $placeholders) . ')';
+        }
+
+        $out = [];
+        $seen = [];
+        if ($emails !== []) {
+            $stmt = Database::pdo()->prepare(
+                'SELECT * FROM dg_bookings
+                 WHERE ' . $emailSql . '
+                 ORDER BY slot_datetime ASC, id ASC
+                 LIMIT ' . $limit
+            );
+            $stmt->execute($params);
+            while ($row = $stmt->fetch()) {
+                if (!is_array($row)) {
+                    continue;
+                }
+                $booking = self::map($row);
+                $seen[$booking->id] = true;
+                $out[] = $booking;
+            }
+        }
+
+        $empty = Database::pdo()->query(
+            'SELECT * FROM dg_bookings
+             WHERE TRIM(COALESCE(customer_email, \'\')) = \'\'
+             ORDER BY slot_datetime ASC, id ASC
+             LIMIT ' . $limit
+        );
+        if ($empty !== false) {
+            while ($row = $empty->fetch()) {
+                if (!is_array($row)) {
+                    continue;
+                }
+                $booking = self::map($row);
+                if (isset($seen[$booking->id])) {
+                    continue;
+                }
+                $out[] = $booking;
+            }
+        }
+
+        usort(
+            $out,
+            static function (Booking $left, Booking $right): int {
+                $bySlot = strcmp($left->slotDatetime, $right->slotDatetime);
+                if ($bySlot !== 0) {
+                    return $bySlot;
+                }
+
+                return $left->id <=> $right->id;
+            }
+        );
+
+        return $out;
+    }
+
+    /**
      * Methode save.
      * @param array $data
      * @param int|null $id

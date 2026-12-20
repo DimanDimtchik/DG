@@ -1,6 +1,6 @@
 <?php
 /**
- * Akte der Auftragsbearbeitung. Standwechsel, Historie, Stunden, Material, Einsatzmittel und Umsatz. Kein Belegformular.
+ * Akte der Auftragsbearbeitung. Standwechsel, Historie, Einsatz, Stunden, Material, Einsatzmittel und Umsatz. Kein Belegformular.
  *
  * @var array<string, mixed>|null $orderJobFile
  * @var bool $orderJobCanOpenVoucher
@@ -41,6 +41,9 @@ $orderJobMaterialRows = $showMaterial ? OrderJobMaterialService::listForJob($job
 $orderJobMaterialTotal = $showMaterial ? OrderJobMaterialService::totalLabel($jobId) : OrderJobMaterialService::NOT_RECORDED;
 $orderJobMaterialArticles = $showMaterial ? OrderJobMaterialService::articleOptions() : [];
 $orderJobMaterialMovements = $showMaterial ? OrderJobMaterialService::recentMovementOptions() : [];
+$showDispatch = $file !== [] && $jobId > 0 && OrderJobDispatchService::moduleOn();
+$orderJobDispatchRows = $showDispatch ? OrderJobDispatchService::listForJob($jobId) : [];
+$orderJobCanOpenCalendar = $orderJobUser instanceof User && MenuRegistry::canAccess($orderJobUser, 'terminkalender');
 $showEquipment = $file !== [] && $jobId > 0 && OrderJobEquipmentService::moduleOn();
 $orderJobEquipmentRows = $showEquipment ? OrderJobEquipmentService::listForJob($jobId) : [];
 $orderJobEquipmentOptions = $showEquipment ? OrderJobEquipmentService::assetOptions() : [];
@@ -106,6 +109,62 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
           <dd><?= View::escape($owner !== '' ? $owner : '—') ?></dd>
         </dl>
       </section>
+
+      <?php if ($showDispatch) : ?>
+        <section class="dg-panel">
+          <h2 class="dg-subsection-title">Einsatz</h2>
+          <p class="dg-field-hint">Termin und Person kommen aus dem Terminkalender. Der Kalender bleibt die Quelle.</p>
+          <?php
+            $dispatchCanOpen = $orderJobCanOpenCalendar;
+            CrmDataTable::make(
+                [
+                    [
+                        'key' => 'slot_label',
+                        'label' => 'Termin',
+                        'cell' => static function (array $row): string {
+                            $label = trim((string) ($row['slot_label'] ?? ''));
+
+                            return View::escape($label !== '' ? $label : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'person',
+                        'label' => 'Person',
+                        'cell' => static function (array $row): string {
+                            $person = trim((string) ($row['person'] ?? ''));
+
+                            return View::escape($person !== '' ? $person : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'status_label',
+                        'label' => 'Stand',
+                        'cell' => static function (array $row): string {
+                            $label = trim((string) ($row['status_label'] ?? ''));
+
+                            return View::escape($label !== '' ? $label : '—');
+                        },
+                    ],
+                ],
+                $orderJobDispatchRows,
+                null,
+                'Noch kein Termin zu diesem Kunden im Kalender.',
+                false,
+                static function (array $row) use ($dispatchCanOpen): string {
+                    $bookingId = (int) ($row['id'] ?? 0);
+                    if (!$dispatchCanOpen || $bookingId < 1) {
+                        return '—';
+                    }
+
+                    return CrmDataTable::actionButton(
+                        'Termin öffnen',
+                        '/app?page=terminkalender&action=view&id=' . $bookingId
+                    );
+                }
+            )->render();
+          ?>
+        </section>
+      <?php endif; ?>
 
       <?php if ($showResult && is_array($orderJobResult)) : ?>
         <?php
