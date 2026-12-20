@@ -6,6 +6,7 @@
  * @var array<string, mixed> $orderJobOverview
  * @var array{type: string, message: string}|null $flash
  * @var bool $dbConnected
+ * @var bool $orderJobCanExportCsv
  */
 $overview = is_array($orderJobOverview ?? null) ? $orderJobOverview : [];
 $rows = is_array($overview['rows'] ?? null) ? $overview['rows'] : [];
@@ -37,6 +38,36 @@ $fmtDate = static function (string $iso): string {
 
     return $m[3] . '.' . $m[2] . '.' . $m[1];
 };
+$canExportCsv = !empty($orderJobCanExportCsv);
+if (!$canExportCsv) {
+    $overviewUser = class_exists('AuthService') ? AuthService::user() : null;
+    $canExportCsv = OrderJobResultService::canSeeOverview($overviewUser instanceof User ? $overviewUser : null);
+}
+$csvQuery = ['page' => 'auftraege-auswertung', 'download' => 'csv'];
+if ($from !== '') {
+    $csvQuery['von'] = $from;
+}
+if ($to !== '') {
+    $csvQuery['bis'] = $to;
+}
+if ($contactId > 0) {
+    $csvQuery['kunde'] = (string) $contactId;
+}
+if ($ownerUserId > 0) {
+    $csvQuery['verantwortlich'] = (string) $ownerUserId;
+}
+$overviewToolbar = [
+    [
+        'label' => 'Zur Liste',
+        'href' => '/app?page=auftraege',
+    ],
+];
+if ($canExportCsv) {
+    $overviewToolbar[] = [
+        'label' => 'CSV herunterladen',
+        'href' => '/app?' . http_build_query($csvQuery),
+    ];
+}
 $sortColumns = ['number', 'customer', 'owner', 'closed_day', 'revenue'];
 $perPageKey = ListPagination::parsePerPageKey(isset($_GET['per_page']) ? (string) $_GET['per_page'] : null);
 $tableSort = TableSort::fromRequest(
@@ -283,11 +314,6 @@ CrmAppScreen::make(
             ]);
         }, $total, true),
     ],
-    [
-        [
-            'label' => 'Zur Liste',
-            'href' => '/app?page=auftraege',
-        ],
-    ],
+    $overviewToolbar,
     $flash ?? null
 )->render();
