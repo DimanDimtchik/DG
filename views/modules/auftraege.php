@@ -13,6 +13,7 @@ $rows = is_array($orderJobList ?? null) ? $orderJobList : [];
 $statusFilter = OrderJobService::normalizeStatusFilter((string) ($orderJobStatusFilter ?? ''));
 $ownOnly = !empty($orderJobOwnOnly);
 $ownLocked = !empty($orderJobOwnLocked);
+$overdueOnly = (string) ($_GET['ueberfaellig'] ?? '') === '1';
 $statusLabels = OrderJobService::catalogStatusLabels();
 $sortColumns = ['number', 'customer', 'status_label', 'due_date', 'owner'];
 $perPageKey = ListPagination::parsePerPageKey(isset($_GET['per_page']) ? (string) $_GET['per_page'] : null);
@@ -22,9 +23,16 @@ $orderTableSort = TableSort::fromRequest(
     array_filter([
         'status' => $statusFilter !== '' ? $statusFilter : null,
         'eigene' => $ownOnly ? '1' : null,
+        'ueberfaellig' => $overdueOnly ? '1' : null,
         'per_page' => $perPageKey !== ListPagination::DEFAULT ? $perPageKey : null,
     ], static fn ($v) => $v !== null && $v !== '')
 );
+if ($overdueOnly) {
+    $rows = array_values(array_filter(
+        $rows,
+        static fn (array $row): bool => !empty($row['overdue'])
+    ));
+}
 $rows = $orderTableSort->sortRows($rows, [
     'number' => 'natural',
     'customer' => 'string',
@@ -73,6 +81,7 @@ CrmAppScreen::make(
             $statusFilter,
             $ownOnly,
             $ownLocked,
+            $overdueOnly,
             $statusLabels,
             $fmtDate,
             $dbConnected
@@ -115,6 +124,17 @@ CrmAppScreen::make(
                 <?= $ownLocked ? ' disabled' : '' ?>
               >
               Eigene
+            </span>
+          </label>
+          <label class="dg-field dg-field--checkbox">
+            <span>
+              <input
+                type="checkbox"
+                name="ueberfaellig"
+                value="1"
+                <?= $overdueOnly ? ' checked' : '' ?>
+              >
+              Überfällig
             </span>
           </label>
         </div>
@@ -173,7 +193,12 @@ CrmAppScreen::make(
                         'label' => 'Frist',
                         'sortable' => true,
                         'cell' => static function (array $row) use ($fmtDate): string {
-                            return View::escape($fmtDate((string) ($row['due_date'] ?? '')));
+                            $date = View::escape($fmtDate((string) ($row['due_date'] ?? '')));
+                            if (empty($row['overdue'])) {
+                                return $date;
+                            }
+
+                            return $date . ' <span class="dg-badge dg-badge--error">Überfällig</span>';
                         },
                     ],
                     [

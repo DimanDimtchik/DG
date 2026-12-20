@@ -352,10 +352,84 @@ final class OrderJobService
     }
 
     /**
+     * Kalendertag aus einem Datum. Ungültige Werte bleiben leer.
+     */
+    public static function calendarDay(string $value): string
+    {
+        $value = trim($value);
+        if (preg_match('/^(\d{4}-\d{2}-\d{2})/', $value, $match) !== 1) {
+            return '';
+        }
+        $day = $match[1];
+        $parsed = DateTimeImmutable::createFromFormat('Y-m-d', $day);
+        if ($parsed === false || $parsed->format('Y-m-d') !== $day) {
+            return '';
+        }
+
+        return $day;
+    }
+
+    /**
+     * Wirksame Frist: eigene Frist, sonst Liefer- oder Leistungsdatum des Kopfbelegs.
+     */
+    public static function effectiveDueDate(string $dueDate, string $deliveryDate): string
+    {
+        $due = self::calendarDay($dueDate);
+        if ($due !== '') {
+            return $due;
+        }
+        $delivery = self::calendarDay($deliveryDate);
+        if ($delivery !== '') {
+            return $delivery;
+        }
+
+        $raw = trim($dueDate);
+
+        return $raw !== '' ? $raw : trim($deliveryDate);
+    }
+
+    /**
+     * Überfällig, wenn die Frist vor dem Tag liegt und der Stand noch offen ist.
+     * Abschlussfähig, Abschluss und Abbruch zählen nicht. Ohne gültige Frist: nein.
+     */
+    public static function isOverdue(string $dueDate, string $status, ?string $today = null): bool
+    {
+        $due = self::calendarDay($dueDate);
+        if ($due === '') {
+            return false;
+        }
+        $day = self::calendarDay((string) $today);
+        if ($day === '') {
+            $day = date('Y-m-d');
+        }
+        if ($due >= $day) {
+            return false;
+        }
+
+        return self::statusAllowsOverdue($status);
+    }
+
+    /**
+     * Offen für die Frist: weder abschlussfähig noch Abschluss noch Abbruch.
+     * Unbekannter Stand bleibt offen, damit die Frist sichtbar bleibt.
+     */
+    private static function statusAllowsOverdue(string $status): bool
+    {
+        $role = self::statusRole($status);
+        if ($role === '') {
+            return true;
+        }
+
+        return $role !== OrderFulfillmentSettings::ROLE_CLOSABLE
+            && $role !== OrderFulfillmentSettings::ROLE_CLOSE
+            && $role !== OrderFulfillmentSettings::ROLE_CANCEL;
+    }
+
+    /**
      * Vorgänge für die Liste. Legt keinen Kopf an und ändert keinen Beleg.
      * Frist ist die eigene Frist, sonst das Liefer- oder Leistungsdatum des Kopfbelegs.
      *
-     * @param array{status?: string, own?: bool, user_id?: int} $filter
+     * @param array{status?: string, own?: bool, user_id?: int, overdue?: bool, today?: string} $filter
      * @return list<array<string, mixed>>
      */
     public static function listJobs(array $filter = []): array
@@ -368,6 +442,11 @@ final class OrderJobService
         $status = self::normalizeStatusFilter((string) ($filter['status'] ?? ''));
         $own = !empty($filter['own']);
         $userId = (int) ($filter['user_id'] ?? 0);
+        $overdueOnly = !empty($filter['overdue']);
+        $today = self::calendarDay((string) ($filter['today'] ?? ''));
+        if ($today === '') {
+            $today = date('Y-m-d');
+        }
         if ($own && $userId < 1) {
             return [];
         }
@@ -418,9 +497,13 @@ final class OrderJobService
                 continue;
             }
             $jobStatus = (string) ($row['fulfillment_status'] ?? self::STATUS_NEW);
-            $due = trim((string) ($row['due_date'] ?? ''));
-            if ($due === '') {
-                $due = trim((string) ($row['delivery_date'] ?? ''));
+            $due = self::effectiveDueDate(
+                (string) ($row['due_date'] ?? ''),
+                (string) ($row['delivery_date'] ?? '')
+            );
+            $overdue = self::isOverdue($due, $jobStatus, $today);
+            if ($overdueOnly && !$overdue) {
+                continue;
             }
             $number = trim((string) ($row['invoice_number'] ?? ''));
             if ($number === '') {
@@ -435,6 +518,7 @@ final class OrderJobService
                 'fulfillment_status' => $jobStatus,
                 'status_label' => self::catalogStatusLabel($jobStatus),
                 'due_date' => $due,
+                'overdue' => $overdue,
                 'owner_user_id' => (int) ($row['owner_user_id'] ?? 0),
                 'owner' => self::ownerLabel($row),
                 'title' => trim((string) ($row['title'] ?? '')),
@@ -548,10 +632,10 @@ final class OrderJobService
         $rootId = (int) ($job['root_voucher_id'] ?? 0);
         $root = $rootId > 0 ? OrderJobRepository::findVoucher($rootId) : null;
         $status = (string) ($job['fulfillment_status'] ?? self::STATUS_NEW);
-        $due = trim((string) ($job['due_date'] ?? ''));
-        if ($due === '' && is_array($root)) {
-            $due = trim((string) ($root['delivery_date'] ?? ''));
-        }
+        $due = self::effectiveDueDate(
+            (string) ($job['due_date'] ?? ''),
+            is_array($root) ? (string) ($root['delivery_date'] ?? '') : ''
+        );
 
         $number = is_array($root) ? trim((string) ($root['invoice_number'] ?? '')) : '';
         if ($number === '' && $rootId > 0) {

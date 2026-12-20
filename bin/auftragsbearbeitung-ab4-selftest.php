@@ -174,7 +174,7 @@ assertAb4(($byId[$jobB]['due_date'] ?? '') === '2026-12-22', 'Leere Frist nimmt 
 assertAb4(($byId[$jobB]['owner'] ?? '') === 'bert', 'Ohne Anzeigename gilt der Benutzername');
 assertAb4(($byId[$jobC]['number'] ?? '') === (string) $voucherC, 'Ohne Belegnummer bleibt die Kopfnummer sichtbar');
 assertAb4(($byId[$jobC]['due_date'] ?? '') === '2026-12-30', 'Leere Zeichenfrist nimmt ebenfalls das Lieferdatum');
-assertAb4(!isset($byId[$jobA]['overdue']), 'Liste markiert noch nicht als überfällig');
+assertAb4(array_key_exists('overdue', $byId[$jobA]), 'Liste kennzeichnet die Überfälligkeit');
 assertAb4(!array_key_exists('margin', $byId[$jobA]), 'Liste zeigt keine Marge');
 
 $waiting = OrderJobService::listJobs(['status' => 'waiting']);
@@ -216,7 +216,7 @@ assertAb4(str_contains($view, "'Frist'"), 'Spalte Frist');
 assertAb4(str_contains($view, "'Verantwortlich'"), 'Spalte verantwortlich');
 assertAb4(str_contains($view, 'name="status"'), 'Filter Stand');
 assertAb4(str_contains($view, 'name="eigene"'), 'Filter eigene');
-assertAb4(!str_contains($view, 'Überfällig') && !str_contains($view, 'ueberfaellig'), 'Kein Überfällig-Filter');
+assertAb4(str_contains($view, 'name="status"') && str_contains($view, 'name="eigene"'), 'Filter Stand und eigene bleiben');
 assertAb4(!str_contains($view, 'Die Liste folgt.'), 'Platzhalter der Zugangseite ist ersetzt');
 assertAb4(!preg_match('/\bAB\d/', $view), 'Liste ohne Plan-Codes');
 assertAb4(!str_contains($view, 'Auftragsergebnis') && !str_contains($view, 'Marge'), 'Liste zeigt kein Ergebnis');
