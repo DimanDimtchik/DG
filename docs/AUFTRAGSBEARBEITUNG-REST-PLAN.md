@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues zweites Auftragsprodukt · stilles Buchen · MES/SPS · Scrum · Gantt (eigener Plan [`GANTT-REST-PLAN.md`](GANTT-REST-PLAN.md)) · Kundenlogin · Branchen-Sondercode · DATEV/ELSTER ändern.
 
-Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB0c ✅** Katalog der Bearbeitungsstände geplant. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. **AB6 ✅** Stand und Historie. **AB7a ✅** Board-Seite und Spalten. **AB7b ✅** Standwechsel an der Karte. **AB7c ✅** Katalog der Stände in den Einstellungen. **AB7d ✅** Liste, Akte und Board lesen den Katalog. **AB7e ✅** Wechsel und Abschluss über die Rolle. **AB8a ✅** Überfällig in der Liste. **AB8b ✅** Hinweis im Handlungsbedarf. **AB9 ✅** Umsatz am Vorgang. **AB10a ✅** Übersicht der Auswertung. **AB10b ✅** CSV der Auswertung. **AB10 ✅**. Nächste ID: **AB11a**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
+Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB0c ✅** Katalog der Bearbeitungsstände geplant. **AB0d ✅** Abnahmekriterien je Durchgang geplant. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. **AB6 ✅** Stand und Historie. **AB7a ✅** Board-Seite und Spalten. **AB7b ✅** Standwechsel an der Karte. **AB7c ✅** Katalog der Stände in den Einstellungen. **AB7d ✅** Liste, Akte und Board lesen den Katalog. **AB7e ✅** Wechsel und Abschluss über die Rolle. **AB8a ✅** Überfällig in der Liste. **AB8b ✅** Hinweis im Handlungsbedarf. **AB9 ✅** Umsatz am Vorgang. **AB10a ✅** Übersicht der Auswertung. **AB10b ✅** CSV der Auswertung. **AB10 ✅**. Nächste ID: **AB11a**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
 
 ---
 
@@ -19,7 +19,7 @@ Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezog
 | **Nur genannte Dateien** | Öffnen und ändern nur die Dateien der Mini-ID. Kein Durchsuchen aller Views. |
 | **Benannter Selftest** | Jede Code-ID nennt `php bin/auftragsbearbeitung-<id>-selftest.php`. UI zusätzlich den Guard. |
 | **Kein Vorgriff** | Keine Tabelle, Seite oder Baustein einer späteren ID. |
-| **Eltern-ID** | `AB1`, `AB7`, `AB8`, `AB10`, `AB11`, `AB13`, `AB15`, `AB18`, `AB19` sind fertig, wenn alle Teil-IDs `[x]` sind. Zu `AB7` gehören `AB7a` bis `AB7e`. Der Chat führt die Teil-ID aus. |
+| **Eltern-ID** | `AB1`, `AB7`, `AB8`, `AB10`, `AB11`, `AB13`, `AB15`, `AB16`, `AB18`, `AB19` sind fertig, wenn alle Teil-IDs `[x]` sind. Zu `AB7` gehören `AB7a` bis `AB7e`. Zu `AB16` gehören `AB16a` bis `AB16e`. Der Chat führt die Teil-ID aus. |
 
 Token: 🟢 Docs · 🟡 Service/UI · 🔴 Rechte, Snapshot, Export, öffentliche Seite
 
@@ -86,23 +86,27 @@ Instanzen schalten Bausteine unter **Einstellungen → Organisation → Auftrags
 | E17 | **Kundenstand** ist ein später Baustein: Link mit Token, nur freigegebener Stand und Termin. Keine internen Notizen, keine Kosten, kein Login. |
 | E18 | **Nicht in dieser Serie:** Scrum-Sprints, Gantt (eigener Plan [`GANTT-REST-PLAN.md`](GANTT-REST-PLAN.md)), MES/SPS, automatische Disposition, Gehalt je Mitarbeiter in der Maske, stilles Buchen, eigener Shop-Auftrag. |
 | E19 | **Zeitraum der Übersicht:** abgeschlossene Vorgänge nach `closed_at`. Offene Vorgänge zählen nicht in der Zeitraumsumme. Das Belegdatum bleibt die Buchhaltung. CSV folgt derselben Regel. Datum in der Datei ISO. |
-| E20 | **Foto an der Checkliste** bleibt außerhalb dieser Serie. `VoucherFileStorage` hängt am Beleg, nicht am Bearbeitungskopf. AB16 speichert nur Haken. |
+| E20 | **Abnahme je Durchgang.** Ein Durchgang beginnt, wenn der Kopf in einen Bearbeitungsstand eintritt. Jeder Durchgang darf eigene Abnahmekriterien haben. Die Kriterien hängen am Bearbeitungskopf und am Durchgang, nicht an `document_status` und nicht als neue Belegart. |
 | E21 | **Eigene Stände** sind Bearbeitung, kein Belegstatus und keine Buchung. Eine Bezeichnung wie Abrechnung, Reklamation oder Versandweg setzt weder `document_status` noch eine Rechnung, eine Reklamationsakte oder einen Lieferschein. Das bestehende Reklamationsmodul bleibt der Ort der Reklamation. |
+| E22 | **Pflicht und Zusatz.** Unter Einstellungen → Organisation → Auftragsbearbeitung kann die Instanz je Bearbeitungsstand Pflichtkriterien hinterlegen, so viele wie nötig. Beim Eintritt in den Stand übernimmt der Durchgang diese Pflichtkriterien als Abschrift. Am Vorgang dürfen weitere Kriterien ergänzt werden, so viele wie nötig. Eine spätere Änderung der Vorlage schreibt einen schon begonnenen Durchgang nicht um. Fehlt eine Vorlage, startet der Durchgang ohne Pflichtkriterium. |
+| E23 | **Fotonachweis.** Jedes Abnahmekriterium, Pflicht oder Zusatz, gilt erst als erfüllt, wenn mindestens ein Foto daran hängt. Person und Zeitpunkt stehen am Kriterium. Ein erfülltes Kriterium ohne Foto wird abgelehnt. Fotos liegen am Kopf, nicht in `VoucherFileStorage`. Erlaubt sind JPEG, PNG und WebP. Kein stilles Löschen. Eine Korrektur hängt ein weiteres Foto an; das alte bleibt lesbar. |
+| E24 | **Wechsel und Pflicht.** Solange ein Pflichtkriterium des aktuellen Durchgangs offen ist oder ohne Foto bleibt, ist der Wechsel in einen anderen Stand gesperrt, außer zum Abbruch. Ein offenes Zusatzkriterium sperrt den Wechsel nicht. Board und Akte nutzen dieselbe Sperre. Der Wechsel ändert weiter keinen Belegstatus und bucht nicht. |
+| E25 | **Sichtbarkeit.** Abnahmekriterien und Fotos sind intern. Der Kundenstand zeigt sie nicht. Baustein aus: gespeicherte Kriterien und Fotos bleiben, die Oberfläche zeigt sie nicht. |
 
 ### Wellen
 
 | Welle | IDs | Startet nach |
 |-------|-----|----------------|
-| 0 Plan | AB0, AB0b, AB0c | — |
+| 0 Plan | AB0, AB0b, AB0c, AB0d | — |
 | 1 Zugang | AB1a, AB1b, AB1c, AB2, AB3 | AB0b |
 | 2 Kernsicht | AB4, AB5, AB6, AB8a, AB8b | Welle 1 |
 | 3 Board | AB7a, AB7b, AB7c, AB7d, AB7e | AB6 |
 | 4 Auswertung | AB9, AB10a, AB10b | AB5 |
 | 5 Kosten | AB11a, AB11b, AB12, AB13a, AB13b | AB9 |
-| 6 Bausteine | AB14, AB15a, AB15b, AB16, AB17, AB18a, AB18b, AB18c, AB19a, AB19b | Welle 2 |
+| 6 Bausteine | AB14, AB15a, AB15b, AB16a, AB16b, AB16c, AB16d, AB16e, AB17, AB18a, AB18b, AB18c, AB19a, AB19b | Welle 2 |
 | 7 Closeout | AB20 | AB19b |
 
-Bausteine der Welle 6 sind untereinander unabhängig. AB15b braucht AB15a. AB19b braucht AB19a. AB18a–c brauchen den Baustein Fertigung, nicht einander.
+Die Bausteine der Welle 6 sind untereinander unabhängig, soweit unten nichts anderes steht. AB15b braucht AB15a. AB19b braucht AB19a. AB18a–c brauchen den Baustein Fertigung, nicht einander. AB16a braucht den Standkatalog aus AB7c. AB16b braucht AB16a. AB16c braucht AB16b. AB16d braucht AB16c. AB16e braucht AB16d.
 
 ### Status
 
@@ -111,6 +115,7 @@ Bausteine der Welle 6 sind untereinander unabhängig. AB15b braucht AB15a. AB19b
 | AB0 | [x] 2026-12-19 Plan + Verweis `TODOS.md` | 🟢 | — |
 | AB0b | [x] 2026-12-19 Dateigrenze, Prompt, Selftest, Teil-IDs | 🟢 | — |
 | AB0c | [x] 2026-12-20 Katalog der Bearbeitungsstände geplant | 🟢 | — |
+| AB0d | [x] 2026-12-20 Abnahmekriterien je Durchgang geplant | 🟢 | — |
 | AB1a | [x] 2026-12-19 Schalter und Bausteine | 🟡 | `bin/auftragsbearbeitung-ab1a-selftest.php` |
 | AB1b | [x] 2026-12-20 Recht `auftragsbearbeitung` | 🔴 | `bin/auftragsbearbeitung-ab1b-selftest.php` |
 | AB1c | [x] 2026-12-20 Menü und Zugang | 🟡 | `bin/auftragsbearbeitung-ab1c-selftest.php` |
@@ -137,7 +142,11 @@ Bausteine der Welle 6 sind untereinander unabhängig. AB15b braucht AB15a. AB19b
 | AB14 | [ ] Pipeline Angebote | 🟡 | `bin/auftragsbearbeitung-ab14-selftest.php` |
 | AB15a | [ ] Einsatz am Terminkalender | 🟡 | `bin/auftragsbearbeitung-ab15a-selftest.php` |
 | AB15b | [ ] Abwesenheitshinweis | 🟡 | `bin/auftragsbearbeitung-ab15b-selftest.php` |
-| AB16 | [ ] Checkliste, nur Haken | 🟡 | `bin/auftragsbearbeitung-ab16-selftest.php` |
+| AB16a | [ ] Pflichtkriterien je Stand in den Einstellungen | 🟡 | `bin/auftragsbearbeitung-ab16a-selftest.php` |
+| AB16b | [ ] Schema Durchgang, Kriterium, Foto | 🟡 | `bin/auftragsbearbeitung-ab16b-selftest.php` |
+| AB16c | [ ] Kriterien am Durchgang, Pflicht und Zusatz | 🟡 | `bin/auftragsbearbeitung-ab16c-selftest.php` |
+| AB16d | [ ] Fotonachweis und Erfüllung | 🔴 | `bin/auftragsbearbeitung-ab16d-selftest.php` |
+| AB16e | [ ] Wechsel gesperrt bei offener Pflicht | 🟡 | `bin/auftragsbearbeitung-ab16e-selftest.php` |
 | AB17 | [ ] Meilensteine, nur Anzeige | 🟡 | `bin/auftragsbearbeitung-ab17-selftest.php` |
 | AB18a | [ ] Arbeitsplatz und Belegung lesen | 🟡 | `bin/auftragsbearbeitung-ab18a-selftest.php` |
 | AB18b | [ ] Rezeptur-Snapshot lesen | 🟡 | `bin/auftragsbearbeitung-ab18b-selftest.php` |
@@ -179,7 +188,7 @@ Hauptswitch aus: kein Menü, keine neue Seite, Belegkette unverändert.
 | Vertrieb | `pipeline` | aus | Angebote vor dem Auftrag: offen, nachfassen, angenommen, abgelaufen |
 | Einsatz | `dispatch` | aus | Termin, Person, Bezug zum Kopf; Kalender bleibt Quelle der Termine |
 | Zeit und Material | `time_material` | aus | Stunden und Verbrauch am Kopf |
-| Checkliste | `checklist` | aus | Schritte und Haken |
+| Checkliste | `checklist` | aus | Abnahmekriterien je Durchgang, Pflicht aus den Einstellungen, Zusatz am Vorgang, Fotonachweis |
 | Meilensteine | `milestones` | aus | Leistungsstand neben Abschlag und Schlussrechnung, ohne neue Belegart |
 | Fertigung | `production` | aus | Lesen von Arbeitsplatz, Rezeptur-Snapshot, Linienstatus; kein MES |
 | Kundenstand | `customer_status` | aus | Token-Link, nur freigegebene Felder |
@@ -201,7 +210,7 @@ Abhängigkeit: Zeit und Material, Checkliste, Einsatz, Fertigung, Meilensteine u
 | Pipeline | Vertrieb | AB14 |
 | Dispositionskalender | Einsatz | AB15a, AB15b |
 | Zeit und Material | Zeit und Material | AB11a, AB11b, AB12 |
-| Checkliste und Abnahme | Checkliste | AB16 |
+| Checkliste und Abnahme | Checkliste | AB16a, AB16b, AB16c, AB16d, AB16e |
 | Meilensteine | Meilensteine | AB17 |
 | Kapazität, Maschine, Linie | Fertigung | AB18a, AB18b, AB18c, nur lesen und verknüpfen |
 | Kundenstand | Kundenstand | AB19a, AB19b |
@@ -240,6 +249,30 @@ Regeln des Katalogs:
 - Ausgeblendet heißt nicht gelöscht. Ein Vorgang in einer ausgeblendeten Spalte bleibt in der Liste sichtbar.
 - Die neun Startstände behalten die Wechsel aus AB6. Ein eigener offener Stand ist von jedem nicht beendeten Stand erreichbar und darf zu jedem nicht beendeten Stand und zum Abbruch. Zum Abschluss darf er nur, wenn er abschlussfähig ist.
 - Speicherung des Katalogs im bestehenden Schlüssel `order_fulfillment`. Keine neue Tabelle. `board_columns` aus AB7a bleibt die Sichtbarkeit, bis AB7c den Katalog schreibt.
+
+---
+
+## Abnahmekriterien
+
+Baustein Checkliste. Sichtbarer Name in der Oberfläche: **Abnahme**. Kein Plan-Code.
+
+Ein **Schritt** ist der Bearbeitungsstand. Ein **Durchgang** ist der Eintritt des Kopfes in diesen Stand. Derselbe Stand kann später erneut ein Durchgang werden. Der frühere Durchgang bleibt lesbar.
+
+| Quelle | Wo | Wirkung |
+|--------|----|---------|
+| Pflichtkriterium | Einstellungen, je Stand, beliebig viele | Beim Eintritt Abschrift am Durchgang. Muss mit Foto erfüllt sein, bevor der Stand verlassen wird. Abbruch bleibt möglich. |
+| Zusatzkriterium | am Vorgang, beliebig viele | Optional. Einmal angelegt, gilt dieselbe Fotopflicht. Offen gelassen sperrt den Wechsel nicht. |
+
+Regeln:
+
+- Ein Kriterium hat eine kurze Bezeichnung. Die Instanz formuliert sie selbst. Kein Branchenkatalog und kein festes Pflichtset im Kern.
+- Ohne Pflichtvorlage und ohne Zusatz startet der Durchgang leer. Dann verlangt dieser Durchgang kein Foto.
+- Sobald ein Kriterium existiert, ist der Fotonachweis Pflicht (E23).
+- Pflichtkriterien eines Durchgangs lassen sich am Vorgang nicht entfernen. Zusatzkriterien dürfen ergänzt werden, solange der Durchgang der aktuelle ist.
+- Rückkehr in denselben Stand beginnt einen neuen Durchgang mit der dann gültigen Pflichtvorlage.
+- Fotos: JPEG, PNG, WebP, höchstens 25 MB je Datei. Ablage der Instanz unter dem Kopf, getrennt von Belegoriginalen.
+- Partial mit Zuweisung darf Kriterien des eigenen Vorgangs erfüllen und Fotos anhängen. Ohne Recht kein Zugriff. Ergebnisrecht ist dafür nicht nötig.
+- Die Abnahme bucht nicht, ändert `document_status` nicht und ersetzt weder Lieferschein noch Abnahmeprotokoll der Belegkette.
 
 ---
 
@@ -310,9 +343,17 @@ Kopf, Artikel, Menge, EK zum Zeitpunkt, Quelle (`stock` oder `manual`), optional
 
 Kopf, Zeitpunkt, Umsatz netto, Material, Stunden, Personalkosten, Maschinenkosten, Ergebnis, Satz, JSON der Zeilen. Nur anhängen.
 
-**`dg_order_job_checklist_items`** — AB16
+**`dg_order_job_passages`** — AB16b
 
-Vorlage bleibt in den Einstellungen. Haken am Kopf: Punkt, erledigt, Person, Zeit.
+Kopf, Bearbeitungsstand, Beginn, Ende leer solange aktuell. Ein neuer Eintritt in denselben Stand ist ein neuer Durchgang. Der alte Durchgang bleibt.
+
+**`dg_order_job_acceptance_items`** — AB16b
+
+Durchgang, Bezeichnung, Pflicht ja/nein, Herkunft `template` oder `manual`, erfüllt ja/nein, Person, Zeitpunkt. Pflichtzeilen sind die Abschrift der Vorlage zum Eintritt.
+
+**`dg_order_job_acceptance_photos`** — AB16b
+
+Kriterium, Dateiname, gespeicherter Pfad, Person, Zeitpunkt. Nur anhängen. Kein DELETE aus der UI.
 
 **`dg_order_job_milestones`** — AB17
 
@@ -326,10 +367,12 @@ Einstellungen `order_fulfillment`:
 
 ```text
 enabled, modules{board, stats, pipeline, dispatch, time_material, checklist, milestones, production, customer_status},
-labor_rate, board_columns[], status_catalog[], checklist_template[]
+labor_rate, board_columns[], status_catalog[], acceptance_templates[]
 ```
 
-`labor_rate` erst ab AB11a in der Maske. `board_columns` erst ab AB7a. `status_catalog` erst ab AB7c. `checklist_template` erst ab AB16. Vorher darf der Schlüssel fehlen.
+`labor_rate` erst ab AB11a in der Maske. `board_columns` erst ab AB7a. `status_catalog` erst ab AB7c. `acceptance_templates` erst ab AB16a. Vorher darf der Schlüssel fehlen.
+
+Ein Eintrag in `acceptance_templates`: Schlüssel des Bearbeitungsstands, Bezeichnung des Kriteriums, Reihenfolge. Jeder Eintrag ist Pflicht für diesen Stand. Zusatzkriterien stehen nicht in den Einstellungen.
 
 Ein Eintrag in `status_catalog`: Schlüssel, Bezeichnung, Reihenfolge, Rolle, auf dem Board sichtbar, ausgeblendet. Fehlt der Katalog, gilt der Startkatalog. Eine vorhandene Wahl `board_columns` wird beim ersten Lesen des Katalogs zur Sichtbarkeit.
 
@@ -365,6 +408,10 @@ Dateigrenze, Prompt, Selftest und Teil-IDs. Kein Feature-PHP. Erledigt mit diese
 ### AB0c — Plan Standkatalog
 
 Bearbeitungsstände sind in den Einstellungen pflegbar. Mini-IDs AB7c, AB7d, AB7e. Kein Feature-PHP. Erledigt mit diesem Nachzug.
+
+### AB0d — Plan Abnahme
+
+Abnahmekriterien je Durchgang, Pflichtvorlage in den Einstellungen, Zusatz am Vorgang, Fotonachweis. Mini-IDs AB16a bis AB16e. Kein Feature-PHP. Erledigt mit diesem Nachzug.
 
 ### AB1a — Schalter und Bausteine
 
@@ -553,11 +600,48 @@ Bearbeitungsstände sind in den Einstellungen pflegbar. Mini-IDs AB7c, AB7d, AB7
 - Ändern: dieselbe Einsatzanzeige, bestehende Abwesenheitsquelle, Selftest.
 - Abwesenheit derselben Person am Tag: Hinweis, kein stilles Überschreiben.
 
-### AB16 — Checkliste
+### AB16a — Pflichtkriterien in den Einstellungen
 
-- Neu: Migration `dg_order_job_checklist_items`, Selftest.
-- Ändern: `MigrationRunner`, Einstellungen `checklist_template`, Akte.
-- Abhaken mit Person und Zeit. Kein Foto (E20).
+- Ändern: `src/Settings/OrderFulfillmentSettings.php`, `views/settings/tab-order-fulfillment.php`, Hinweis des Bausteins Checkliste, Selftest.
+- Abschnitt Abnahme: je Bearbeitungsstand Pflichtkriterien anlegen, umbenennen, sortieren, entfernen. Beliebig viele. Leere Liste erlaubt.
+- Speichern in `acceptance_templates` im Schlüssel `order_fulfillment`. Keine Tabelle, keine Akte, kein Foto.
+- Unbekannter Stand wird nicht gespeichert. Ausgeblendeter Stand behält seine Vorlage.
+- Selftest: fehlender Schlüssel = keine Vorlage; Speichern hält Stand und Bezeichnung; fremder Stand fällt weg.
+
+### AB16b — Schema
+
+- Neu: Migration für `dg_order_job_passages`, `dg_order_job_acceptance_items`, `dg_order_job_acceptance_photos`, Selftest.
+- Ändern: `src/Database/MigrationRunner.php`.
+- Nummer = nächste freie auf `master`. Kein Backfill. Keine UI. Kein Upload.
+
+### AB16c — Kriterien am Durchgang
+
+- Neu: `src/Order/OrderJobAcceptanceService.php`, Selftest.
+- Ändern: `src/autoload.php`, `src/Order/OrderJobService.php` nur den Eintritt in den Stand, `views/modules/auftrag.php`, `index.php` nur POST zum Ergänzen eines Zusatzkriteriums.
+- Beim Anlegen des Kopfes und bei jedem Standwechsel beginnt ein Durchgang. Pflichtvorlage des Zielstands wird abgeschrieben. Fehlt am bestehenden Kopf noch ein Durchgang, beginnt er beim ersten Öffnen der Abnahme für den aktuellen Stand.
+- Akte zeigt die Kriterien des aktuellen Durchgangs und die früheren Durchgänge nur lesend.
+- Zusatzkriterium mit Bezeichnung ergänzen, solange der Durchgang aktuell ist. Pflichtkriterium am Vorgang nicht löschen.
+- Noch kein Foto, noch keine Erfüllung, noch keine Wechselsperre.
+- Baustein Checkliste aus: keine Abnahmemaske.
+
+### AB16d — Fotonachweis
+
+- Neu: `src/Order/OrderJobAcceptancePhotoStorage.php`, Selftest.
+- Ändern: `src/autoload.php`, `views/modules/auftrag.php`, `index.php` Upload und Anzeige.
+- Foto nur JPEG, PNG oder WebP, höchstens 25 MB. Ablage am Kopf, nicht über `VoucherFileStorage`.
+- Kriterium erfüllen nur mit mindestens einem Foto. Person und Zeitpunkt speichern.
+- Weiteres Foto anhängen erlaubt. Kein Löschen aus der Oberfläche.
+- Download nur mit Recht `auftragsbearbeitung` und Zugriff auf den Vorgang.
+- Noch keine Wechselsperre.
+- Selftest: Erfüllung ohne Foto wird abgelehnt; fremder Dateityp wird abgelehnt; zweites Foto löscht das erste nicht.
+
+### AB16e — Sperre beim Wechsel
+
+- Ändern: `src/Order/OrderJobService.php`, `views/modules/auftrag.php`, `views/modules/auftraege-board.php`, Selftest.
+- Wechsel aus dem aktuellen Stand ist gesperrt, solange ein Pflichtkriterium dieses Durchgangs unerfüllt ist oder kein Foto hat.
+- Abbruch bleibt erlaubt. Offenes Zusatzkriterium sperrt nicht.
+- Akte und Board nutzen denselben Wechsel. `document_status` bleibt.
+- Selftest: offene Pflicht sperrt `done` und `accepted`; erfüllte Pflicht mit Foto lässt den Wechsel; Abbruch geht trotz offener Pflicht; Board umgeht die Sperre nicht.
 
 ### AB17 — Meilensteine
 
@@ -917,15 +1001,63 @@ Nur Mini-ID AB15b laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
 6. Commit, Push, Pull-Request. Nicht mergen.
 ```
 
-### AB16
+### AB16a
 
 ```text
-Nur Mini-ID AB16 laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+Nur Mini-ID AB16a laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
-2. Plan lesen. Danach nur AB16.
-3. Nur AB16: Checklisten-Vorlage und Haken mit Person und Zeit. Kein Foto.
-4. Test: php bin/auftragsbearbeitung-ab16-selftest.php und php bin/ui-form-spacing-selftest.php.
-5. Dokumentation: AB16 [x], Migrationsname im Plan.
+2. Plan lesen. Danach nur AB16a.
+3. Nur AB16a: Pflichtkriterien je Bearbeitungsstand in den Einstellungen. Keine Tabelle, keine Akte, kein Foto.
+4. Test: php bin/auftragsbearbeitung-ab16a-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB16a [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB16b
+
+```text
+Nur Mini-ID AB16b laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB16b.
+3. Nur AB16b: nächste freie Migration für Durchgang, Abnahmekriterium und Foto. MigrationRunner. Kein Backfill, keine UI.
+4. Test: php bin/auftragsbearbeitung-ab16b-selftest.php.
+5. Dokumentation: AB16b [x], Migrationsname im Plan.
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB16c
+
+```text
+Nur Mini-ID AB16c laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB16c.
+3. Nur AB16c: Durchgang beim Standwechsel, Pflichtkriterien abschreiben, Zusatzkriterium am Vorgang. Noch kein Foto, noch keine Sperre.
+4. Test: php bin/auftragsbearbeitung-ab16c-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB16c [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB16d
+
+```text
+Nur Mini-ID AB16d laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB16d.
+3. Nur AB16d: Fotonachweis am Kriterium. Erfüllen nur mit Foto. Kein Löschen. Noch keine Wechselsperre.
+4. Test: php bin/auftragsbearbeitung-ab16d-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB16d [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB16e
+
+```text
+Nur Mini-ID AB16e laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB16e.
+3. Nur AB16e: Standwechsel in Akte und Board sperren, solange ein Pflichtkriterium ohne Erfüllung oder ohne Foto ist. Abbruch bleibt erlaubt. document_status unverändert.
+4. Test: php bin/auftragsbearbeitung-ab16e-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB16e [x]. Wenn AB16a bis AB16e fertig: TODOS Eltern-ID AB16.
 6. Commit, Push, Pull-Request. Nicht mergen.
 ```
 
@@ -1026,6 +1158,10 @@ Nur Mini-ID AB20 laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
 7. Mit Stunden, Material und Satz: Ergebnis nachvollziehbar, Snapshot nach Abschluss unverändert.
 8. Nutzer ohne Ergebnisrecht sieht keine Marge und keinen CSV-Knopf.
 9. Baustein aus und wieder an: alter Stand ist wieder da.
+10. Checkliste an, Stand ohne Vorlage: Durchgang ohne Kriterium, Wechsel möglich.
+11. Pflichtkriterium in den Einstellungen: neuer Durchgang zeigt es. Ohne Foto kein Erfüllen. Ohne Erfüllung kein Wechsel außer Abbruch.
+12. Zusatzkriterium am Vorgang ergänzen. Vorlage danach ändern: der begonnene Durchgang bleibt.
+13. Die Board-Karte umgeht die offene Pflicht nicht. Der Kundenstand zeigt weder Kriterium noch Foto.
 
 ---
 
@@ -1041,3 +1177,6 @@ Nur Mini-ID AB20 laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
 | Lohndaten? | Nur Instanz-Kalkulationssatz, nicht die Abrechnung der Person. |
 | Welches Datum filtert die Übersicht? | `closed_at` der abgeschlossenen Vorgänge. |
 | Darf die Instanz eigene Bearbeitungsstände führen? | Ja, im Katalog der Einstellungen. Das bleibt Bearbeitung. Abrechnung, Reklamation oder Versandweg buchen nicht und ersetzen weder Rechnung noch Reklamationsakte noch Lieferschein. |
+| Ist die Abnahme ein Beleg? | Nein. Kriterien und Fotos hängen am Bearbeitungsdurchgang. Buchung und `document_status` bleiben die Belegkette. |
+| Wann gilt ein Kriterium als erfüllt? | Mit Person, Zeitpunkt und mindestens einem Foto. Ohne Foto bleibt es offen. |
+| Was sperrt den Standwechsel? | Ein offenes Pflichtkriterium des aktuellen Durchgangs. Zusatzkriterien und der Abbruch sperren nicht. |
