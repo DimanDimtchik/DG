@@ -413,6 +413,12 @@ final class MigrationRunner
                 && self::columnExists($pdo, 'dg_order_jobs', 'fulfillment_status')
                 && self::columnExists($pdo, 'dg_order_job_events', 'job_id')
                 && self::columnExists($pdo, 'dg_order_job_events', 'kind'),
+            '177_order_job_time.sql' => self::tableExists($pdo, 'dg_order_job_time')
+                && self::columnExists($pdo, 'dg_order_job_time', 'job_id')
+                && self::columnExists($pdo, 'dg_order_job_time', 'contact_id')
+                && self::columnExists($pdo, 'dg_order_job_time', 'work_date')
+                && self::columnExists($pdo, 'dg_order_job_time', 'minutes')
+                && self::columnExists($pdo, 'dg_order_job_time', 'time_clock_event_id'),
             default => false,
         };
     }
@@ -592,6 +598,7 @@ final class MigrationRunner
             '173_units.sql' => true,
             '175_fixed_assets.sql' => true,
             '176_order_jobs.sql' => true,
+            '177_order_job_time.sql' => true,
         ];
     }
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Akte der Auftragsbearbeitung. Standwechsel, Historie und Umsatz. Kein Belegformular.
+ * Akte der Auftragsbearbeitung. Standwechsel, Historie, Stunden und Umsatz. Kein Belegformular.
  *
  * @var array<string, mixed>|null $orderJobFile
  * @var bool $orderJobCanOpenVoucher
@@ -30,6 +30,12 @@ $orderJobUser = ($user ?? null) instanceof User
     ? $user
     : (class_exists('AuthService') ? AuthService::user() : null);
 $showResult = $file !== [] && OrderJobResultService::canSeeCard($orderJobUser);
+$showTime = $file !== [] && $jobId > 0 && OrderJobTimeService::moduleOn();
+$orderJobTimeRows = $showTime ? OrderJobTimeService::listForJob($jobId) : [];
+$orderJobTimeMinutes = $showTime ? OrderJobTimeService::totalMinutes($jobId) : 0;
+$orderJobTimeStaff = $showTime ? OrderJobTimeService::staffOptions() : [];
+$orderJobTimeStamps = $showTime ? OrderJobTimeService::recentStampOptions() : [];
+$orderJobLaborLabel = $showTime ? OrderJobTimeService::laborLabel($orderJobTimeMinutes) : OrderJobTimeService::NOT_RECORDED;
 $orderJobResult = $showResult && $jobId > 0 ? OrderJobResultService::forJob($jobId) : null;
 $fmtMoney = static function (float $amount): string {
     return VoucherRepository::formatMoney($amount) . ' €';
@@ -238,6 +244,111 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
           )->render();
         ?>
       </section>
+
+      <?php if ($showTime) : ?>
+        <section class="dg-panel">
+          <h2 class="dg-subsection-title">Stunden</h2>
+          <p class="dg-field-hint">Die Stempeluhr bleibt unverändert. Die Zuordnung ist eine eigene Zeile am Auftrag.</p>
+          <dl class="dg-dl">
+            <dt>Stunden</dt>
+            <dd><?= View::escape($orderJobTimeMinutes > 0 ? OrderJobTimeService::hoursLabel($orderJobTimeMinutes) : '—') ?></dd>
+            <dt>Personalkosten</dt>
+            <dd><?= View::escape($orderJobLaborLabel) ?></dd>
+          </dl>
+          <?php if ($orderJobLaborLabel === OrderJobTimeService::NOT_RECORDED) : ?>
+            <p class="dg-field-hint">Ohne Kalkulationssatz oder ohne Stunden bleiben die Personalkosten nicht erfasst. Fehlende Kosten zählen nicht als null.</p>
+          <?php endif; ?>
+          <?php
+            CrmDataTable::make(
+                [
+                    [
+                        'key' => 'work_date',
+                        'label' => 'Datum',
+                        'cell' => static function (array $row) use ($fmtDate): string {
+                            return View::escape($fmtDate((string) ($row['work_date'] ?? '')));
+                        },
+                    ],
+                    [
+                        'key' => 'person',
+                        'label' => 'Person',
+                        'cell' => static function (array $row): string {
+                            $person = trim((string) ($row['person'] ?? ''));
+
+                            return View::escape($person !== '' ? $person : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'hours_label',
+                        'label' => 'Dauer',
+                        'cell' => static function (array $row): string {
+                            $minutes = (int) ($row['minutes'] ?? 0);
+
+                            return View::escape($minutes > 0 ? $minutes . ' Min. · ' . (string) ($row['hours_label'] ?? '') : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'note',
+                        'label' => 'Notiz',
+                        'cell' => static function (array $row): string {
+                            $note = trim((string) ($row['note'] ?? ''));
+
+                            return View::escape($note !== '' ? $note : '—');
+                        },
+                    ],
+                ],
+                $orderJobTimeRows,
+                null,
+                'Noch keine Stunden an diesem Auftrag.',
+                false
+            )->render();
+          ?>
+          <?php if ($orderJobTimeStaff === []) : ?>
+            <p class="dg-field-hint">Keine Person der Zeiterfassung gefunden. Stunden lassen sich erst zuordnen, wenn ein Mitarbeiterkontakt vorhanden ist.</p>
+          <?php else : ?>
+            <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>">
+              <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+              <input type="hidden" name="id" value="<?= $jobId ?>">
+              <input type="hidden" name="order_job_time_save" value="1">
+              <div class="dg-form-grid">
+                <label class="dg-field">
+                  <span>Person</span>
+                  <select name="contact_id" required>
+                    <option value="">Bitte wählen</option>
+                    <?php foreach ($orderJobTimeStaff as $staff) : ?>
+                      <option value="<?= (int) ($staff['id'] ?? 0) ?>"><?= View::escape((string) ($staff['label'] ?? '')) ?></option>
+                    <?php endforeach; ?>
+                  </select>
+                </label>
+                <label class="dg-field">
+                  <span>Datum</span>
+                  <input type="date" name="work_date" value="<?= View::escape(date('Y-m-d')) ?>" required>
+                </label>
+                <label class="dg-field">
+                  <span>Minuten</span>
+                  <input class="dg-input--sm" type="number" name="minutes" min="1" max="1440" step="1" required>
+                </label>
+                <label class="dg-field dg-field--wide">
+                  <span>Notiz</span>
+                  <input type="text" name="note" maxlength="500">
+                </label>
+                <label class="dg-field dg-field--wide">
+                  <span>Stempelereignis</span>
+                  <select name="time_clock_event_id">
+                    <option value="0">Kein Bezug</option>
+                    <?php foreach ($orderJobTimeStamps as $stamp) : ?>
+                      <option value="<?= (int) ($stamp['id'] ?? 0) ?>"><?= View::escape((string) ($stamp['label'] ?? '')) ?></option>
+                    <?php endforeach; ?>
+                  </select>
+                </label>
+              </div>
+              <p class="dg-field-hint">Der Bezug ist optional. Er ändert den Stempel nicht.</p>
+              <div class="dg-form-actions">
+                <button type="submit" class="dg-button dg-button--primary">Stunden speichern</button>
+              </div>
+            </form>
+          <?php endif; ?>
+        </section>
+      <?php endif; ?>
 
       <section class="dg-panel">
         <h2 class="dg-subsection-title">Belegkette</h2>

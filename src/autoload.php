@@ -480,6 +480,7 @@ spl_autoload_register(static function (string $class): void {
         'OrderJobRepository' => '/src/Order/OrderJobRepository.php',
         'OrderJobService' => '/src/Order/OrderJobService.php',
         'OrderJobResultService' => '/src/Order/OrderJobResultService.php',
+        'OrderJobTimeService' => '/src/Order/OrderJobTimeService.php',
         'AmazonBusinessSettings' => '/src/Settings/AmazonBusinessSettings.php',
         'AmazonBusinessAuth' => '/src/Inventory/AmazonBusinessAuth.php',
         'AmazonBusinessClient' => '/src/Inventory/AmazonBusinessClient.php',
