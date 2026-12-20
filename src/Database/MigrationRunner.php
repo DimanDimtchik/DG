@@ -442,6 +442,23 @@ final class MigrationRunner
                 && self::columnExists($pdo, 'dg_order_job_snapshots', 'result_amount')
                 && self::columnExists($pdo, 'dg_order_job_snapshots', 'labor_rate')
                 && self::columnExists($pdo, 'dg_order_job_snapshots', 'lines_json'),
+            '181_order_job_acceptance.sql' => self::tableExists($pdo, 'dg_order_job_passages')
+                && self::tableExists($pdo, 'dg_order_job_acceptance_items')
+                && self::tableExists($pdo, 'dg_order_job_acceptance_photos')
+                && self::columnExists($pdo, 'dg_order_job_passages', 'job_id')
+                && self::columnExists($pdo, 'dg_order_job_passages', 'fulfillment_status')
+                && self::columnExists($pdo, 'dg_order_job_passages', 'started_at')
+                && self::columnExists($pdo, 'dg_order_job_passages', 'ended_at')
+                && self::columnExists($pdo, 'dg_order_job_acceptance_items', 'passage_id')
+                && self::columnExists($pdo, 'dg_order_job_acceptance_items', 'label')
+                && self::columnExists($pdo, 'dg_order_job_acceptance_items', 'is_required')
+                && self::columnExists($pdo, 'dg_order_job_acceptance_items', 'origin')
+                && self::columnExists($pdo, 'dg_order_job_acceptance_items', 'is_fulfilled')
+                && self::columnExists($pdo, 'dg_order_job_acceptance_items', 'fulfilled_by')
+                && self::columnExists($pdo, 'dg_order_job_acceptance_items', 'fulfilled_at')
+                && self::columnExists($pdo, 'dg_order_job_acceptance_photos', 'item_id')
+                && self::columnExists($pdo, 'dg_order_job_acceptance_photos', 'original_name')
+                && self::columnExists($pdo, 'dg_order_job_acceptance_photos', 'stored_path'),
             default => false,
         };
     }
@@ -625,6 +642,7 @@ final class MigrationRunner
             '178_order_job_material.sql' => true,
             '179_order_job_equipment.sql' => true,
             '180_order_job_snapshots.sql' => true,
+            '181_order_job_acceptance.sql' => true,
         ];
     }
 
