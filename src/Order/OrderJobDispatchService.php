@@ -4,7 +4,8 @@ declare(strict_types=1);
 /**
  * Einsatz am Bearbeitungskopf.
  * Termin und Person kommen aus dem Terminkalender. Der Kalender bleibt die Quelle.
- * Dieser Dienst legt keinen Termin an und ändert keine Buchung.
+ * Abwesenheit derselben Person am Einsatztag ist ein Hinweis.
+ * Dieser Dienst legt keinen Termin an, ändert keine Buchung und schreibt keine Abwesenheit um.
  */
 final class OrderJobDispatchService
 {
@@ -20,8 +21,11 @@ final class OrderJobDispatchService
         }
     }
 
+    public const ABSENCE_HINT = 'Person ist an diesem Tag abwesend. Der Termin bleibt.';
+
     /**
      * Termine des Kunden am Vorgang. Ohne Kundenkontakt keine Zeile.
+     * Abwesenheit derselben Person am Tag bleibt ein Hinweis. Der Termin bleibt.
      *
      * @return list<array{
      *   id: int,
@@ -31,7 +35,8 @@ final class OrderJobDispatchService
      *   person: string,
      *   status: string,
      *   status_label: string,
-     *   customer_name: string
+     *   customer_name: string,
+     *   absence_hint: string
      * }>
      */
     public static function listForJob(int $jobId): array
@@ -67,6 +72,7 @@ final class OrderJobDispatchService
                 'status' => $booking->status,
                 'status_label' => $booking->statusLabel(),
                 'customer_name' => $booking->customerName,
+                'absence_hint' => self::absenceHint($booking->employeeId, $booking->slotDatetime),
             ];
         }
 
@@ -181,6 +187,28 @@ final class OrderJobDispatchService
     private static function isCancelled(string $status): bool
     {
         return in_array(strtolower(trim($status)), self::CANCELLED, true);
+    }
+
+    /**
+     * Hinweis, wenn dieselbe Person am Kalendertag des Termins abwesend ist.
+     * Liest die bestehende Kalenderprüfung. Schreibt weder Termin noch Abwesenheit.
+     */
+    public static function absenceHint(int $employeeId, string $slotDatetime): string
+    {
+        if ($employeeId < 1 || !preg_match('/^(\d{4}-\d{2}-\d{2})/', $slotDatetime, $match)) {
+            return '';
+        }
+        if (!class_exists('CalendarStaffRepository')) {
+            return '';
+        }
+
+        try {
+            $absent = CalendarStaffRepository::isEmployeeAbsentOnDate($employeeId, $match[1]);
+        } catch (Throwable) {
+            return '';
+        }
+
+        return $absent ? self::ABSENCE_HINT : '';
     }
 
     private static function employeeName(int $employeeId): string

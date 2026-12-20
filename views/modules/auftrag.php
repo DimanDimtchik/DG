@@ -1,6 +1,6 @@
 <?php
 /**
- * Akte der Auftragsbearbeitung. Standwechsel, Historie, Einsatz, Stunden, Material, Einsatzmittel und Umsatz. Kein Belegformular.
+ * Akte der Auftragsbearbeitung. Standwechsel, Historie, Einsatz, Stunden, Material, Einsatzmittel und Umsatz. Kein Belegformular. Abwesenheit am Einsatztag ist ein Hinweis.
  *
  * @var array<string, mixed>|null $orderJobFile
  * @var bool $orderJobCanOpenVoucher
@@ -115,6 +115,18 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
           <h2 class="dg-subsection-title">Einsatz</h2>
           <p class="dg-field-hint">Termin und Person kommen aus dem Terminkalender. Der Kalender bleibt die Quelle.</p>
           <?php
+            $dispatchAbsence = false;
+            foreach ($orderJobDispatchRows as $dispatchRow) {
+                if (trim((string) ($dispatchRow['absence_hint'] ?? '')) !== '') {
+                    $dispatchAbsence = true;
+                    break;
+                }
+            }
+          ?>
+          <?php if ($dispatchAbsence) : ?>
+            <p class="dg-field-hint dg-field-hint--warn">Eine Person ist am Einsatztag abwesend. Der Termin bleibt, bis er im Kalender geändert wird.</p>
+          <?php endif; ?>
+          <?php
             $dispatchCanOpen = $orderJobCanOpenCalendar;
             CrmDataTable::make(
                 [
@@ -143,6 +155,15 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
                             $label = trim((string) ($row['status_label'] ?? ''));
 
                             return View::escape($label !== '' ? $label : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'absence_hint',
+                        'label' => 'Hinweis',
+                        'cell' => static function (array $row): string {
+                            $hint = trim((string) ($row['absence_hint'] ?? ''));
+
+                            return View::escape($hint !== '' ? $hint : '—');
                         },
                     ],
                 ],

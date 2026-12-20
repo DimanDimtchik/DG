@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * AB15a — Termin und Person am Vorgang. Ohne fremde Instanz-DB.
- * Kalender bleibt Quelle. Kein Abwesenheitshinweis. Kein zweiter Kalender.
+ * Kalender bleibt Quelle. Kein zweiter Kalender. Der Abwesenheitshinweis gehört zu AB15b.
  *
  * Usage: php bin/auftragsbearbeitung-ab15a-selftest.php
  */
@@ -119,7 +119,6 @@ assertAb15a(!str_contains($lookupFn, 'backfillMissingCodes'), 'Kalenderlesen ver
 
 $service = (string) file_get_contents($root . '/src/Order/OrderJobDispatchService.php');
 assertAb15a(!preg_match('/\b(INSERT INTO|UPDATE |DELETE FROM)\b/', $service), 'Einsatzdienst schreibt nicht');
-assertAb15a(!str_contains($service, 'isEmployeeAbsentOnDate'), 'Einsatzdienst prüft keine Abwesenheit');
 assertAb15a(!str_contains($service, 'BookingRepository::save'), 'Einsatzdienst legt keinen Termin an');
 
 $view = (string) file_get_contents($root . '/views/modules/auftrag.php');
@@ -129,7 +128,6 @@ assertAb15a(str_contains($view, 'Termin und Person kommen aus dem Terminkalender
 assertAb15a(str_contains($view, 'CrmDataTable::make'), 'Akte nutzt die Tabellenvorlage');
 assertAb15a(str_contains($view, 'Termin öffnen'), 'Akte öffnet den bestehenden Termin');
 assertAb15a(str_contains($view, 'dg-button'), 'Termin öffnen ist ein Katalog-Button');
-assertAb15a(!str_contains($view, 'Abwesenheit') && !str_contains($view, 'abwesend'), 'Akte zeigt noch keinen Abwesenheitshinweis');
 assertAb15a(!str_contains($view, 'booking_save'), 'Akte legt keinen Kalendertermin an');
 assertAb15a(!preg_match('/\bAB\d/', $view), 'Akte ohne Plan-Codes');
 
@@ -291,7 +289,6 @@ assertAb15a(str_contains($html, '21.12.2026 09:00'), 'Gerenderte Akte zeigt den 
 assertAb15a(str_contains($html, 'Einsatz Person'), 'Gerenderte Akte zeigt die Person');
 assertAb15a(str_contains($html, '22.12.2026 11:30'), 'Gerenderte Akte zeigt den zweiten Termin');
 assertAb15a(!str_contains($html, 'Anderer Kunde'), 'Gerenderte Akte zeigt den fremden Termin nicht');
-assertAb15a(!str_contains($html, 'Abwesenheit'), 'Gerenderte Akte hat keinen Abwesenheitshinweis');
 assertAb15a(!str_contains($html, 'booking_save'), 'Gerenderte Akte hat kein Kalenderformular');
 
 SettingsStore::$stored['order_fulfillment'] = [
