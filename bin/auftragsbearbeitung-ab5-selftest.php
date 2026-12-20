@@ -217,10 +217,9 @@ assertAb5(str_contains($view, 'dg-page-title'), 'Akte nutzt dg-page-title');
 assertAb5(str_contains($view, 'dg-back-nav') || str_contains($view, 'partials/back-nav'), 'Akte hat Zurück zur Liste');
 assertAb5(str_contains($view, 'dg-dl'), 'Kopf nutzt dg-dl');
 assertAb5(str_contains($view, 'dg-panel'), 'Akte nutzt dg-panel');
-assertAb5(str_contains($view, 'dg-table'), 'Kette nutzt dg-table');
-assertAb5(str_contains($view, 'dg-table__actions-group'), 'Beleglink steht in der Aktionsgruppe');
-assertAb5(str_contains($view, 'dg-button dg-button--small'), 'Beleg öffnen ist ein kleiner Button');
-assertAb5(str_contains($view, 'page=buchhaltung-beleg-form&amp;action=edit&amp;id='), 'Link führt zum bestehenden Beleg');
+assertAb5(str_contains($view, 'CrmDataTable::make'), 'Kette nutzt die Tabellenvorlage');
+assertAb5(str_contains($view, 'CrmDataTable::actionButton'), 'Beleg öffnen ist ein kleiner Button');
+assertAb5(str_contains($view, 'page=buchhaltung-beleg-form&action=edit&id='), 'Link führt zum bestehenden Beleg');
 assertAb5(str_contains($view, 'page=kontakte&amp;action=view&amp;id='), 'Kontakt bleibt der bestehende Kontakt');
 assertAb5(str_contains($view, '>Nummer<'), 'Kopf zeigt die Nummer');
 assertAb5(str_contains($view, '>Kunde<'), 'Kopf zeigt den Kunden');
@@ -235,9 +234,10 @@ assertAb5(!str_contains($view, 'Auftragsergebnis') && !str_contains($view, 'Marg
 assertAb5(!preg_match('/\bAB\d/', $view), 'Akte ohne Plan-Codes');
 
 $list = (string) file_get_contents($root . '/views/modules/auftraege.php');
-assertAb5(str_contains($list, 'page=auftrag&amp;id='), 'Liste verlinkt die Akte');
-assertAb5(str_contains($list, 'dg-table__actions-group'), 'Listenaktion steht in der Aktionsgruppe');
-assertAb5(str_contains($list, '>Öffnen<'), 'Liste öffnet die Akte');
+assertAb5(str_contains($list, 'CrmAppScreen::make'), 'Liste nutzt die Listen-Schale');
+assertAb5(str_contains($list, 'page=auftrag&id='), 'Liste verlinkt die Akte');
+assertAb5(str_contains($list, 'CrmDataTable::actionButton'), 'Listenaktion ist ein kleiner Button');
+assertAb5(str_contains($list, "'Öffnen'"), 'Liste öffnet die Akte');
 
 $index = (string) file_get_contents($root . '/index.php');
 assertAb5(

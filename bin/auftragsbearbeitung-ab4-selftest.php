@@ -204,17 +204,16 @@ $statusA = (string) Database::pdo()->query(
 assertAb4($statusA === 'sent', 'Liste ändert den Belegstatus nicht');
 
 $view = (string) file_get_contents($root . '/views/modules/auftraege.php');
-assertAb4(str_contains($view, 'class="dg-wrap"'), 'Liste nutzt dg-wrap');
-assertAb4(str_contains($view, 'dg-page-title'), 'Liste nutzt dg-page-title');
-assertAb4(str_contains($view, 'dg-table'), 'Liste nutzt dg-table');
-assertAb4(str_contains($view, 'dg-table-wrap'), 'Liste nutzt dg-table-wrap');
+assertAb4(str_contains($view, 'CrmAppScreen::make'), 'Liste nutzt die Listen-Schale');
+assertAb4(str_contains($view, 'CrmDataTable::make'), 'Liste nutzt die Tabellenvorlage');
+assertAb4(str_contains($view, 'TableSort::fromRequest'), 'Liste sortiert Spalten');
 assertAb4(str_contains($view, 'dg-form'), 'Filter nutzt dg-form');
 assertAb4(str_contains($view, 'dg-form-actions'), 'Filter-Submit steht in dg-form-actions');
-assertAb4(str_contains($view, '>Nummer<'), 'Spalte Nummer');
-assertAb4(str_contains($view, '>Kunde<'), 'Spalte Kunde');
-assertAb4(str_contains($view, '>Stand<'), 'Spalte Stand');
-assertAb4(str_contains($view, '>Frist<'), 'Spalte Frist');
-assertAb4(str_contains($view, '>Verantwortlich<'), 'Spalte verantwortlich');
+assertAb4(str_contains($view, "'Nummer'"), 'Spalte Nummer');
+assertAb4(str_contains($view, "'Kunde'"), 'Spalte Kunde');
+assertAb4(str_contains($view, "'Stand'"), 'Spalte Stand');
+assertAb4(str_contains($view, "'Frist'"), 'Spalte Frist');
+assertAb4(str_contains($view, "'Verantwortlich'"), 'Spalte verantwortlich');
 assertAb4(str_contains($view, 'name="status"'), 'Filter Stand');
 assertAb4(str_contains($view, 'name="eigene"'), 'Filter eigene');
 assertAb4(!str_contains($view, 'Überfällig') && !str_contains($view, 'ueberfaellig'), 'Kein Überfällig-Filter');

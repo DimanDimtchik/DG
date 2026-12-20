@@ -74,53 +74,58 @@ $fmtDate = static function (string $iso): string {
       <section class="dg-panel">
         <h2 class="dg-subsection-title">Belegkette</h2>
         <p class="dg-field-hint">Die Belege bleiben in der Buchhaltung. Hier nur der Bezug.</p>
-        <div class="dg-table-wrap">
-          <table class="dg-table">
-            <thead>
-              <tr>
-                <th>Beleg</th>
-                <th>Nummer</th>
-                <th>Belegstatus</th>
-                <th>Aktion</th>
-              </tr>
-            </thead>
-            <tbody>
-              <?php if ($chain === []) : ?>
-                <tr>
-                  <td colspan="4" class="dg-table__empty">Keine Belege in der Kette.</td>
-                </tr>
-              <?php else : ?>
-                <?php foreach ($chain as $doc) : ?>
-                  <?php
-                    $voucherId = (int) ($doc['id'] ?? 0);
-                    $kindLabel = trim((string) ($doc['kind_label'] ?? ''));
-                    $docNumber = trim((string) ($doc['number'] ?? ''));
-                    $docStatus = trim((string) ($doc['status_label'] ?? ''));
-                  ?>
-                  <tr>
-                    <td>
-                      <?= View::escape($kindLabel !== '' ? $kindLabel : 'Beleg') ?>
-                      <?php if (!empty($doc['is_root'])) : ?>
-                        <span class="dg-badge dg-badge--muted">Kopf</span>
-                      <?php endif; ?>
-                    </td>
-                    <td><?= View::escape($docNumber !== '' ? $docNumber : '—') ?></td>
-                    <td><?= View::escape($docStatus !== '' ? $docStatus : '—') ?></td>
-                    <td class="dg-table__actions">
-                      <div class="dg-table__actions-group">
-                        <?php if ($canOpenVoucher && $voucherId > 0) : ?>
-                          <a class="dg-button dg-button--small" href="/app?page=buchhaltung-beleg-form&amp;action=edit&amp;id=<?= $voucherId ?>">Öffnen</a>
-                        <?php else : ?>
-                          —
-                        <?php endif; ?>
-                      </div>
-                    </td>
-                  </tr>
-                <?php endforeach; ?>
-              <?php endif; ?>
-            </tbody>
-          </table>
-        </div>
+        <?php
+          CrmDataTable::make(
+              [
+                  [
+                      'key' => 'kind_label',
+                      'label' => 'Beleg',
+                      'cell' => static function (array $doc): string {
+                          $kindLabel = trim((string) ($doc['kind_label'] ?? ''));
+                          $html = View::escape($kindLabel !== '' ? $kindLabel : 'Beleg');
+                          if (!empty($doc['is_root'])) {
+                              $html .= ' <span class="dg-badge dg-badge--muted">Kopf</span>';
+                          }
+
+                          return $html;
+                      },
+                  ],
+                  [
+                      'key' => 'number',
+                      'label' => 'Nummer',
+                      'cell' => static function (array $doc): string {
+                          $docNumber = trim((string) ($doc['number'] ?? ''));
+
+                          return View::escape($docNumber !== '' ? $docNumber : '—');
+                      },
+                  ],
+                  [
+                      'key' => 'status_label',
+                      'label' => 'Belegstatus',
+                      'cell' => static function (array $doc): string {
+                          $docStatus = trim((string) ($doc['status_label'] ?? ''));
+
+                          return View::escape($docStatus !== '' ? $docStatus : '—');
+                      },
+                  ],
+              ],
+              $chain,
+              null,
+              'Keine Belege in der Kette.',
+              false,
+              static function (array $doc) use ($canOpenVoucher): string {
+                  $voucherId = (int) ($doc['id'] ?? 0);
+                  if (!$canOpenVoucher || $voucherId < 1) {
+                      return '—';
+                  }
+
+                  return CrmDataTable::actionButton(
+                      'Öffnen',
+                      '/app?page=buchhaltung-beleg-form&action=edit&id=' . $voucherId
+                  );
+              }
+          )->render();
+        ?>
       </section>
     </div>
   <?php endif; ?>
