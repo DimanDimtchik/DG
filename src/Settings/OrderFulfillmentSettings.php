@@ -89,7 +89,7 @@ final class OrderFulfillmentSettings
     private const STATUS_CATALOG_MAX = 40;
 
     /**
-     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>}
+     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, labor_rate: string}
      */
     public static function defaults(): array
     {
@@ -107,6 +107,7 @@ final class OrderFulfillmentSettings
                 'customer_status' => false,
             ],
             'board_columns' => self::BOARD_COLUMN_KEYS,
+            'labor_rate' => '',
         ];
     }
 
@@ -207,7 +208,7 @@ final class OrderFulfillmentSettings
      * Fehlender Katalog gilt als Startkatalog. Eine vorhandene Spaltenwahl wird zur Sichtbarkeit.
      *
      * @param array<string, mixed> $stored
-     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, status_catalog: list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>}
+     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, status_catalog: list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>, labor_rate: string}
      */
     public static function normalize(array $stored): array
     {
@@ -242,7 +243,85 @@ final class OrderFulfillmentSettings
             'modules' => $modules,
             'board_columns' => $boardColumns,
             'status_catalog' => $catalog,
+            'labor_rate' => self::laborRateFromStored($stored['labor_rate'] ?? ''),
         ];
+    }
+
+    /**
+     * Gespeicherter Satz für die Maske. Unlesbarer Altstand gilt als leer.
+     */
+    public static function laborRateFromStored(mixed $raw): string
+    {
+        try {
+            return self::normalizeLaborRate($raw);
+        } catch (InvalidArgumentException) {
+            return '';
+        }
+    }
+
+    /**
+     * Leerer Satz bleibt leer. 0 ist erlaubt und später „nicht erfasst“.
+     * Komma und Punkt sind beide Dezimalzeichen, zwei Nachkommastellen.
+     */
+    public static function normalizeLaborRate(mixed $raw): string
+    {
+        if (is_int($raw) || is_float($raw)) {
+            if (!is_finite((float) $raw) || (float) $raw < 0) {
+                throw new InvalidArgumentException('Der Kalkulationssatz ist ungültig. Bitte einen Betrag ab 0 eintragen oder das Feld leer lassen.');
+            }
+
+            return number_format(round((float) $raw, 2), 2, '.', '');
+        }
+        if ($raw !== null && !is_string($raw)) {
+            throw new InvalidArgumentException('Der Kalkulationssatz ist ungültig. Bitte einen Betrag ab 0 eintragen oder das Feld leer lassen.');
+        }
+
+        $str = trim((string) $raw);
+        $str = str_replace(["\xc2\xa0", ' ', '€'], '', $str);
+        if ($str === '') {
+            return '';
+        }
+        if (str_starts_with($str, '-')) {
+            throw new InvalidArgumentException('Der Kalkulationssatz ist ungültig. Bitte einen Betrag ab 0 eintragen oder das Feld leer lassen.');
+        }
+
+        if (str_contains($str, ',')) {
+            if (preg_match('/^\d{1,3}(\.\d{3})*(,\d{1,2})?$/', $str) !== 1 && preg_match('/^\d+(,\d{1,2})?$/', $str) !== 1) {
+                throw new InvalidArgumentException('Der Kalkulationssatz ist ungültig. Bitte einen Betrag ab 0 eintragen oder das Feld leer lassen.');
+            }
+            $str = str_replace('.', '', $str);
+            $str = str_replace(',', '.', $str);
+        } elseif (preg_match('/^\d{1,3}(\.\d{3})+$/', $str) === 1) {
+            $str = str_replace('.', '', $str);
+        } elseif (preg_match('/^\d+(\.\d{1,2})?$/', $str) !== 1) {
+            throw new InvalidArgumentException('Der Kalkulationssatz ist ungültig. Bitte einen Betrag ab 0 eintragen oder das Feld leer lassen.');
+        }
+
+        if (!is_numeric($str)) {
+            throw new InvalidArgumentException('Der Kalkulationssatz ist ungültig. Bitte einen Betrag ab 0 eintragen oder das Feld leer lassen.');
+        }
+
+        return number_format(round((float) $str, 2), 2, '.', '');
+    }
+
+    /**
+     * Anzeige in der Maske. Leer bleibt leer.
+     */
+    public static function laborRateDisplay(string $rate): string
+    {
+        if ($rate === '') {
+            return '';
+        }
+
+        return number_format((float) $rate, 2, ',', '');
+    }
+
+    /**
+     * Instanzsatz. Leer, wenn keiner gesetzt ist.
+     */
+    public static function laborRate(): string
+    {
+        return self::config()['labor_rate'];
     }
 
     /**
@@ -333,7 +412,7 @@ final class OrderFulfillmentSettings
 
     /**
      * Speichern aus dem Formular. Unbekannte spätere Schlüssel bleiben erhalten.
-     * Der Kalkulationssatz wird hier weder angelegt noch überschrieben, außer er steht schon im Speicher.
+     * Fehlt das Satzfeld im Aufruf, bleibt ein vorhandener Kalkulationssatz stehen.
      *
      * @param array<string, mixed> $input
      * @param array<string, mixed> $previous
@@ -366,6 +445,12 @@ final class OrderFulfillmentSettings
             }
         } elseif (array_key_exists('board_columns', $previous)) {
             $out['board_columns'] = self::normalizeBoardColumns($previous['board_columns']);
+        }
+
+        if (array_key_exists('labor_rate', $input)) {
+            $out['labor_rate'] = self::normalizeLaborRate($input['labor_rate']);
+        } elseif (array_key_exists('labor_rate', $previous)) {
+            $out['labor_rate'] = $previous['labor_rate'];
         }
 
         return $out;
@@ -526,7 +611,7 @@ final class OrderFulfillmentSettings
     }
 
     /**
-     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>}
+     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, labor_rate: string}
      */
     public static function forForm(): array
     {
@@ -538,7 +623,7 @@ final class OrderFulfillmentSettings
     }
 
     /**
-     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, status_catalog: list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>}
+     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, status_catalog: list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>, labor_rate: string}
      */
     public static function config(): array
     {

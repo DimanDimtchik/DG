@@ -94,7 +94,7 @@ $saved = OrderFulfillmentSettings::storedFromPost([
 ]);
 assertAb7a(($saved['board_columns'] ?? null) === ['in_progress', 'done'], 'Speichern hält die gewählten Spalten');
 assertAb7a(($saved['modules']['board'] ?? false) === true, 'Speichern hält den Baustein Board');
-assertAb7a(!array_key_exists('labor_rate', $saved), 'Speichern legt keinen Kalkulationssatz an');
+assertAb7a(($saved['labor_rate'] ?? '') === '42.00', 'Speichern hält den Kalkulationssatz');
 
 $kept = OrderFulfillmentSettings::storedFromPost(
     ['enabled' => '1', 'modules' => ['stats' => '1']],
@@ -285,7 +285,7 @@ assertAb7a(str_contains($tab, 'name="board_columns[]"'), 'Einstellungen wählen 
 assertAb7a(str_contains($tab, 'name="board_columns_set"'), 'Einstellungen senden die Spaltenwahl');
 assertAb7a(str_contains($tab, 'Board-Spalten'), 'Einstellungen nennen die Board-Spalten');
 assertAb7a(str_contains($tab, 'bleibt in der Liste sichtbar'), 'Hinweis: ausgeblendete Spalte bleibt in der Liste');
-assertAb7a(!str_contains($tab, 'labor_rate'), 'Einstellungen zeigen noch keinen Kalkulationssatz');
+assertAb7a(str_contains($tab, 'name="labor_rate"'), 'Einstellungen zeigen den Kalkulationssatz');
 assertAb7a(!preg_match('/\bAB\d/', $tab), 'Einstellungen ohne Plan-Codes');
 
 $index = (string) file_get_contents($root . '/index.php');

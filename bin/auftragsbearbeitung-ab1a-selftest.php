@@ -23,13 +23,13 @@ function assertAb1a(bool $ok, string $msg): void
 
 $defaults = OrderFulfillmentSettings::defaults();
 assertAb1a($defaults['enabled'] === false, 'Hauptswitch Standard aus');
-assertAb1a(!array_key_exists('labor_rate', $defaults), 'Defaults ohne Kalkulationssatz');
+assertAb1a(($defaults['labor_rate'] ?? null) === '', 'Standard ohne Kalkulationssatz bleibt leer');
 assertAb1a(($defaults['modules']['stats'] ?? false) === true, 'Auswertung Standard an');
 assertAb1a(($defaults['modules']['board'] ?? true) === false, 'Board Standard aus');
 
 $missing = OrderFulfillmentSettings::normalize([]);
 assertAb1a($missing['enabled'] === false, 'Fehlender Schlüssel = aus');
-assertAb1a(!array_key_exists('labor_rate', $missing), 'Normalisierung ohne Kalkulationssatz');
+assertAb1a(($missing['labor_rate'] ?? null) === '', 'Fehlender Kalkulationssatz bleibt leer');
 
 $saved = OrderFulfillmentSettings::storedFromPost([
     'enabled' => '1',
@@ -45,7 +45,7 @@ assertAb1a(($saved['modules']['board'] ?? false) === true, 'Speichern hält Boar
 assertAb1a(($saved['modules']['stats'] ?? false) === true, 'Speichern hält Auswertung');
 assertAb1a(($saved['modules']['pipeline'] ?? false) === true, 'Speichern hält Vertrieb');
 assertAb1a(($saved['modules']['dispatch'] ?? true) === false, 'Nicht gesetzter Baustein bleibt aus');
-assertAb1a(!array_key_exists('labor_rate', $saved), 'Speichern legt keinen Kalkulationssatz an');
+assertAb1a(($saved['labor_rate'] ?? '') === '42.00', 'Speichern hält den Kalkulationssatz');
 
 $kept = OrderFulfillmentSettings::storedFromPost(
     ['enabled' => '1', 'modules' => ['stats' => '1']],
@@ -57,7 +57,7 @@ assertAb1a(($kept['board_columns'] ?? []) === ['new'], 'Vorhandene Board-Spalten
 $roundtrip = OrderFulfillmentSettings::normalize($saved);
 assertAb1a($roundtrip['enabled'] === true, 'Gespeicherter Schalter bleibt an');
 assertAb1a($roundtrip['modules']['board'] === true, 'Gespeichertes Board bleibt an');
-assertAb1a(!array_key_exists('labor_rate', $roundtrip), 'Gelesener Stand ohne Kalkulationssatz');
+assertAb1a(($roundtrip['labor_rate'] ?? '') === '42.00', 'Gelesener Stand hält den Kalkulationssatz');
 
 $off = OrderFulfillmentSettings::storedFromPost(['modules' => ['board' => '1', 'stats' => '1']]);
 assertAb1a($off['enabled'] === false, 'Ohne Haken bleibt der Schalter aus');
@@ -73,7 +73,7 @@ assertAb1a(str_contains($view, 'class="dg-form"'), 'View nutzt dg-form');
 assertAb1a(str_contains($view, 'dg-form-actions'), 'Speichern steht in dg-form-actions');
 assertAb1a(str_contains($view, 'order_fulfillment_save'), 'View sendet order_fulfillment_save');
 assertAb1a(str_contains($view, 'name="enabled"'), 'View hat den Hauptswitch');
-assertAb1a(!str_contains($view, 'labor_rate'), 'View zeigt keinen Kalkulationssatz');
+assertAb1a(str_contains($view, 'name="labor_rate"'), 'View zeigt den Kalkulationssatz');
 assertAb1a(!preg_match('/\bAB1[a-c]?\b/', $view), 'View ohne Plan-Codes');
 
 $shell = (string) file_get_contents($root . '/views/modules/einstellungen.php');
