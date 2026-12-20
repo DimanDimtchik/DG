@@ -186,6 +186,155 @@ final class OrderJobService
     }
 
     /**
+     * Akte eines vorhandenen Vorgangs. Legt keinen Kopf an und ändert keinen Beleg.
+     * Frist ist die eigene Frist, sonst das Liefer- oder Leistungsdatum des Kopfbelegs.
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function fileById(int $jobId): ?array
+    {
+        $job = self::findById($jobId);
+        if ($job === null || (int) ($job['id'] ?? 0) < 1) {
+            return null;
+        }
+
+        $rootId = (int) ($job['root_voucher_id'] ?? 0);
+        $root = $rootId > 0 ? OrderJobRepository::findVoucher($rootId) : null;
+        $labels = self::statusLabels();
+        $status = (string) ($job['fulfillment_status'] ?? self::STATUS_NEW);
+        $due = trim((string) ($job['due_date'] ?? ''));
+        if ($due === '' && is_array($root)) {
+            $due = trim((string) ($root['delivery_date'] ?? ''));
+        }
+
+        $number = is_array($root) ? trim((string) ($root['invoice_number'] ?? '')) : '';
+        if ($number === '' && $rootId > 0) {
+            $number = (string) $rootId;
+        }
+
+        $title = trim((string) ($job['title'] ?? ''));
+        if ($title === '' && is_array($root)) {
+            $title = trim((string) ($root['description'] ?? ''));
+        }
+
+        $display = self::displayLabels(
+            (int) ($job['contact_id'] ?? 0),
+            (int) ($job['owner_user_id'] ?? 0)
+        );
+
+        $chain = [];
+        if ($rootId > 0) {
+            foreach (self::chainVouchers($rootId) as $voucher) {
+                $voucherId = (int) ($voucher['id'] ?? 0);
+                if ($voucherId < 1) {
+                    continue;
+                }
+                $kind = (string) ($voucher['document_kind'] ?? '');
+                $kindLabel = VoucherDocumentKind::label($kind);
+                $docStatus = (string) ($voucher['document_status'] ?? '');
+                $docStatusLabel = VoucherDocumentStatus::label($docStatus);
+                $voucherNumber = trim((string) ($voucher['invoice_number'] ?? ''));
+                if ($voucherNumber === '') {
+                    $voucherNumber = (string) $voucherId;
+                }
+                $chain[] = [
+                    'id' => $voucherId,
+                    'document_kind' => $kind,
+                    'kind_label' => $kindLabel !== '' ? $kindLabel : 'Beleg',
+                    'number' => $voucherNumber,
+                    'document_status' => $docStatus,
+                    'status_label' => $docStatusLabel !== '' ? $docStatusLabel : '—',
+                    'is_root' => $voucherId === $rootId,
+                    'sort' => VoucherDocumentKind::sortOrder($kind),
+                ];
+            }
+            usort(
+                $chain,
+                static function (array $left, array $right): int {
+                    $byKind = ((int) $left['sort']) <=> ((int) $right['sort']);
+                    if ($byKind !== 0) {
+                        return $byKind;
+                    }
+
+                    return ((int) $left['id']) <=> ((int) $right['id']);
+                }
+            );
+            foreach ($chain as &$item) {
+                unset($item['sort']);
+            }
+            unset($item);
+        }
+
+        return [
+            'id' => (int) $job['id'],
+            'root_voucher_id' => $rootId,
+            'contact_id' => (int) ($job['contact_id'] ?? 0),
+            'number' => $number,
+            'title' => $title,
+            'customer' => $display['customer'],
+            'fulfillment_status' => $status,
+            'status_label' => $labels[$status] ?? $status,
+            'due_date' => $due,
+            'owner_user_id' => (int) ($job['owner_user_id'] ?? 0),
+            'owner' => $display['owner'],
+            'chain' => $chain,
+        ];
+    }
+
+    /**
+     * @return array{customer: string, owner: string}
+     */
+    private static function displayLabels(int $contactId, int $ownerUserId): array
+    {
+        $customer = '';
+        $owner = '';
+        if (!OrderJobRepository::tablesReady()) {
+            return ['customer' => $customer, 'owner' => $owner];
+        }
+
+        try {
+            if ($contactId > 0) {
+                $stmt = Database::pdo()->prepare(
+                    'SELECT company_name, display_name, first_name, last_name
+                     FROM dg_contacts
+                     WHERE id = :id
+                     LIMIT 1'
+                );
+                $stmt->execute(['id' => $contactId]);
+                $row = $stmt->fetch(PDO::FETCH_ASSOC);
+                if (is_array($row)) {
+                    $customer = self::contactLabel([
+                        'company_name' => $row['company_name'] ?? '',
+                        'contact_display_name' => $row['display_name'] ?? '',
+                        'first_name' => $row['first_name'] ?? '',
+                        'last_name' => $row['last_name'] ?? '',
+                    ]);
+                }
+            }
+            if ($ownerUserId > 0) {
+                $stmt = Database::pdo()->prepare(
+                    'SELECT display_name, username
+                     FROM dg_users
+                     WHERE id = :id
+                     LIMIT 1'
+                );
+                $stmt->execute(['id' => $ownerUserId]);
+                $row = $stmt->fetch(PDO::FETCH_ASSOC);
+                if (is_array($row)) {
+                    $owner = self::ownerLabel([
+                        'owner_display_name' => $row['display_name'] ?? '',
+                        'owner_username' => $row['username'] ?? '',
+                    ]);
+                }
+            }
+        } catch (Throwable) {
+            return ['customer' => $customer, 'owner' => $owner];
+        }
+
+        return ['customer' => $customer, 'owner' => $owner];
+    }
+
+    /**
      * Kopf der Kette anlegen oder den vorhandenen lesen.
      * Ohne Auftrag und ohne Auftragsbestätigung entsteht kein Kopf.
      *

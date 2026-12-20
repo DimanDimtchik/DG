@@ -133,7 +133,7 @@ assertAb1c(
 
 $layout = (string) file_get_contents(DG_ROOT . '/views/layout/app.php');
 assertAb1c(
-    str_contains($layout, "\$item['slug'] === 'auftraege' && \$page === 'auftraege'"),
+    str_contains($layout, "\$item['slug'] === 'auftraege' && (\$page === 'auftraege' || \$page === 'auftrag')"),
     'Menüpunkt Aufträge wird aktiv markiert'
 );
 assertAb1c(

@@ -1217,7 +1217,7 @@ final class MenuRegistry
             return TeamAccess::canView($user);
         }
 
-        if ($slug === 'auftraege') {
+        if ($slug === 'auftraege' || $slug === 'auftrag') {
             return self::auftraegeAccessAllowed(OrderFulfillmentSettings::isEnabled(), $user);
         }
 

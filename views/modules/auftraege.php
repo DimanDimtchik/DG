@@ -84,16 +84,18 @@ $fmtDate = static function (string $iso): string {
               <th>Stand</th>
               <th>Frist</th>
               <th>Verantwortlich</th>
+              <th>Aktion</th>
             </tr>
           </thead>
           <tbody>
             <?php if ($rows === []) : ?>
               <tr>
-                <td colspan="5" class="dg-table__empty">Keine Aufträge.</td>
+                <td colspan="6" class="dg-table__empty">Keine Aufträge.</td>
               </tr>
             <?php else : ?>
               <?php foreach ($rows as $row) : ?>
                 <?php
+                  $jobId = (int) ($row['id'] ?? 0);
                   $number = trim((string) ($row['number'] ?? ''));
                   $customer = trim((string) ($row['customer'] ?? ''));
                   $owner = trim((string) ($row['owner'] ?? ''));
@@ -105,6 +107,13 @@ $fmtDate = static function (string $iso): string {
                   <td><?= View::escape($statusLabel !== '' ? $statusLabel : '—') ?></td>
                   <td><?= View::escape($fmtDate((string) ($row['due_date'] ?? ''))) ?></td>
                   <td><?= View::escape($owner !== '' ? $owner : '—') ?></td>
+                  <td class="dg-table__actions">
+                    <div class="dg-table__actions-group">
+                      <?php if ($jobId > 0) : ?>
+                        <a class="dg-button dg-button--small" href="/app?page=auftrag&amp;id=<?= $jobId ?>">Öffnen</a>
+                      <?php endif; ?>
+                    </div>
+                  </td>
                 </tr>
               <?php endforeach; ?>
             <?php endif; ?>
