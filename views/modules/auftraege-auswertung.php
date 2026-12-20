@@ -18,16 +18,20 @@ $customers = is_array($overview['customers'] ?? null) ? $overview['customers'] :
 $owners = is_array($overview['owners'] ?? null) ? $overview['owners'] : [];
 $revenue = round((float) ($overview['revenue'] ?? 0), 2);
 $count = (int) ($overview['count'] ?? count($rows));
-$machineVisible = false;
-foreach ($rows as $row) {
-    if (!empty($row['machine_visible'])) {
-        $machineVisible = true;
-        break;
+$machineVisible = !empty($overview['machine_visible']);
+if (!$machineVisible) {
+    foreach ($rows as $row) {
+        if (!empty($row['machine_visible'])) {
+            $machineVisible = true;
+            break;
+        }
     }
 }
-if (!$machineVisible) {
-    $machineVisible = OrderFulfillmentSettings::moduleEnabled('production');
-}
+$materialTotal = (string) ($overview['material_label'] ?? OrderJobResultService::NOT_RECORDED);
+$laborTotal = (string) ($overview['labor_label'] ?? OrderJobResultService::NOT_RECORDED);
+$machineTotal = (string) ($overview['machine_label'] ?? OrderJobResultService::NOT_RECORDED);
+$resultTotal = (string) ($overview['result_label'] ?? OrderJobResultService::INCOMPLETE);
+$resultComplete = array_key_exists('result_amount', $overview) && $overview['result_amount'] !== null;
 $fmtMoney = static function (float $amount): string {
     return VoucherRepository::formatMoney($amount) . ' €';
 };
@@ -121,6 +125,11 @@ CrmAppScreen::make(
             $revenue,
             $count,
             $machineVisible,
+            $materialTotal,
+            $laborTotal,
+            $machineTotal,
+            $resultTotal,
+            $resultComplete,
             $fmtMoney,
             $fmtDate,
             $dbConnected
@@ -184,17 +193,19 @@ CrmAppScreen::make(
           <dt>Umsatz netto</dt>
           <dd><?= View::escape($fmtMoney($revenue)) ?></dd>
           <dt>Material</dt>
-          <dd><?= View::escape(OrderJobResultService::NOT_RECORDED) ?></dd>
+          <dd><?= View::escape($materialTotal !== '' ? $materialTotal : OrderJobResultService::NOT_RECORDED) ?></dd>
           <dt>Personalkosten</dt>
-          <dd><?= View::escape(OrderJobResultService::NOT_RECORDED) ?></dd>
+          <dd><?= View::escape($laborTotal !== '' ? $laborTotal : OrderJobResultService::NOT_RECORDED) ?></dd>
           <?php if ($machineVisible) : ?>
             <dt>Maschinenkosten</dt>
-            <dd><?= View::escape(OrderJobResultService::NOT_RECORDED) ?></dd>
+            <dd><?= View::escape($machineTotal !== '' ? $machineTotal : OrderJobResultService::NOT_RECORDED) ?></dd>
           <?php endif; ?>
-          <dt>Ergebnis</dt>
-          <dd><?= View::escape(OrderJobResultService::INCOMPLETE) ?></dd>
+          <dt>Auftragsergebnis</dt>
+          <dd><?= View::escape($resultTotal !== '' ? $resultTotal : OrderJobResultService::INCOMPLETE) ?></dd>
         </dl>
-        <p class="dg-field-hint">Kosten sind noch nicht erfasst. Fehlende Kosten zählen nicht als null.</p>
+        <?php if (!$resultComplete) : ?>
+          <p class="dg-field-hint">Fehlende Kosten zählen nicht als null. Das Ergebnis bleibt offen, solange eine angezeigte Kostenart nicht erfasst ist.</p>
+        <?php endif; ?>
       </section>
 
             <?php

@@ -108,9 +108,15 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
       </section>
 
       <?php if ($showResult && is_array($orderJobResult)) : ?>
-        <?php $revenueLines = is_array($orderJobResult['revenue_lines'] ?? null) ? $orderJobResult['revenue_lines'] : []; ?>
+        <?php
+          $revenueLines = is_array($orderJobResult['revenue_lines'] ?? null) ? $orderJobResult['revenue_lines'] : [];
+          $materialLines = is_array($orderJobResult['material_lines'] ?? null) ? $orderJobResult['material_lines'] : [];
+          $laborLines = is_array($orderJobResult['labor_lines'] ?? null) ? $orderJobResult['labor_lines'] : [];
+          $machineLines = is_array($orderJobResult['machine_lines'] ?? null) ? $orderJobResult['machine_lines'] : [];
+          $resultComplete = array_key_exists('result_amount', $orderJobResult) && $orderJobResult['result_amount'] !== null;
+        ?>
         <section class="dg-panel">
-          <h2 class="dg-subsection-title">Umsatz</h2>
+          <h2 class="dg-subsection-title">Auftragsergebnis</h2>
           <p class="dg-field-hint">Nachkalkulation, keine Buchung. Betriebswirtschaftlich, nicht die Umsatzsteuer-Voranmeldung.</p>
           <dl class="dg-dl">
             <dt>Umsatz netto</dt>
@@ -123,10 +129,12 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
               <dt>Maschinenkosten</dt>
               <dd><?= View::escape((string) ($orderJobResult['machine_label'] ?? OrderJobResultService::NOT_RECORDED)) ?></dd>
             <?php endif; ?>
-            <dt>Ergebnis</dt>
+            <dt>Auftragsergebnis</dt>
             <dd><?= View::escape((string) ($orderJobResult['result_label'] ?? OrderJobResultService::INCOMPLETE)) ?></dd>
           </dl>
-          <p class="dg-field-hint">Kosten sind noch nicht erfasst. Fehlende Kosten zählen nicht als null.</p>
+          <?php if (!$resultComplete) : ?>
+            <p class="dg-field-hint">Fehlende Kosten zählen nicht als null. Das Ergebnis bleibt offen, solange eine angezeigte Kostenart nicht erfasst ist.</p>
+          <?php endif; ?>
           <?php
             CrmDataTable::make(
                 [
@@ -174,6 +182,108 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
                 }
             )->render();
           ?>
+          <?php if ($materialLines !== []) : ?>
+            <h3 class="dg-subsection-title">Material</h3>
+            <?php
+              CrmDataTable::make(
+                  [
+                      [
+                          'key' => 'article',
+                          'label' => 'Artikel',
+                          'cell' => static function (array $line): string {
+                              $article = trim((string) ($line['article'] ?? ''));
+
+                              return View::escape($article !== '' ? $article : 'Artikel');
+                          },
+                      ],
+                      [
+                          'key' => 'quantity_label',
+                          'label' => 'Menge',
+                          'cell' => static function (array $line): string {
+                              return View::escape((string) ($line['quantity_label'] ?? '—'));
+                          },
+                      ],
+                      [
+                          'key' => 'valuation_label',
+                          'label' => 'Bewertung',
+                          'num' => true,
+                          'cell' => static function (array $line): string {
+                              return View::escape((string) ($line['valuation_label'] ?? OrderJobResultService::NOT_RECORDED));
+                          },
+                      ],
+                  ],
+                  $materialLines,
+                  null,
+                  'Kein Material zugeordnet.',
+                  false
+              )->render();
+            ?>
+          <?php endif; ?>
+          <?php if ($laborLines !== []) : ?>
+            <h3 class="dg-subsection-title">Stunden</h3>
+            <?php
+              CrmDataTable::make(
+                  [
+                      [
+                          'key' => 'person',
+                          'label' => 'Person',
+                          'cell' => static function (array $line): string {
+                              $person = trim((string) ($line['person'] ?? ''));
+
+                              return View::escape($person !== '' ? $person : '—');
+                          },
+                      ],
+                      [
+                          'key' => 'work_date',
+                          'label' => 'Datum',
+                          'cell' => static function (array $line) use ($fmtDate): string {
+                              return View::escape($fmtDate((string) ($line['work_date'] ?? '')));
+                          },
+                      ],
+                      [
+                          'key' => 'hours_label',
+                          'label' => 'Stunden',
+                          'cell' => static function (array $line): string {
+                              return View::escape((string) ($line['hours_label'] ?? '—'));
+                          },
+                      ],
+                  ],
+                  $laborLines,
+                  null,
+                  'Keine Stunden zugeordnet.',
+                  false
+              )->render();
+            ?>
+          <?php endif; ?>
+          <?php if (!empty($orderJobResult['machine_visible']) && $machineLines !== []) : ?>
+            <h3 class="dg-subsection-title">Maschinenkosten</h3>
+            <?php
+              CrmDataTable::make(
+                  [
+                      [
+                          'key' => 'label',
+                          'label' => 'Maschine',
+                          'cell' => static function (array $line): string {
+                              $label = trim((string) ($line['label'] ?? ''));
+
+                              return View::escape($label !== '' ? $label : 'Maschine');
+                          },
+                      ],
+                      [
+                          'key' => 'hours',
+                          'label' => 'Stunden',
+                          'cell' => static function (array $line): string {
+                              return View::escape((string) ($line['hours'] ?? '—'));
+                          },
+                      ],
+                  ],
+                  $machineLines,
+                  null,
+                  'Keine Maschine zugeordnet.',
+                  false
+              )->render();
+            ?>
+          <?php endif; ?>
         </section>
       <?php endif; ?>
 

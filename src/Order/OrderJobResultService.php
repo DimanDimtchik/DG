@@ -93,19 +93,11 @@ final class OrderJobResultService
     }
 
     /**
-     * Ergebnis eines Vorgangs. Kosten bleiben in dieser Stufe nicht erfasst.
+     * Ergebnis eines Vorgangs.
+     * Umsatz netto minus erfasste Kosten. Fehlende Kosten zählen nicht als null.
+     * Schreibt nicht und legt keinen Snapshot an.
      *
-     * @return array{
-     *   job_id: int,
-     *   revenue: float,
-     *   revenue_lines: list<array<string, mixed>>,
-     *   material_label: string,
-     *   labor_label: string,
-     *   machine_visible: bool,
-     *   machine_label: string,
-     *   result_label: string,
-     *   result_amount: null
-     * }|null
+     * @return array<string, mixed>|null
      */
     public static function forJob(int $jobId): ?array
     {
@@ -122,19 +114,282 @@ final class OrderJobResultService
         $rootId = (int) ($job['root_voucher_id'] ?? 0);
         $rows = $rootId > 0 ? self::chainAmountRows($rootId) : [];
         $computed = self::revenueFromRows($rows);
-        $machineVisible = OrderFulfillmentSettings::moduleEnabled('production');
+        $costsOn = self::timeMaterialOn();
+        $materialRows = $costsOn ? self::materialRows($jobId) : [];
+        $laborRows = $costsOn ? self::laborRows($jobId) : [];
+        $minutes = 0;
+        foreach ($laborRows as $laborRow) {
+            $minutes += (int) ($laborRow['minutes'] ?? 0);
+        }
+        $material = self::materialFromRows($costsOn, $materialRows);
+        $labor = self::laborFromMinutes($costsOn, $minutes, self::currentLaborRate());
+        $machine = self::machineFromAssignments(
+            self::productionOn(),
+            self::machineAssignmentsForJob($jobId)
+        );
+        $result = self::resultFromParts((float) $computed['revenue'], $material, $labor, $machine);
 
         return [
             'job_id' => $jobId,
             'revenue' => $computed['revenue'],
             'revenue_lines' => $computed['lines'],
-            'material_label' => self::NOT_RECORDED,
-            'labor_label' => self::NOT_RECORDED,
-            'machine_visible' => $machineVisible,
-            'machine_label' => self::NOT_RECORDED,
-            'result_label' => self::INCOMPLETE,
-            'result_amount' => null,
+            'material_recorded' => $material['recorded'],
+            'material_amount' => $material['amount'],
+            'material_label' => $material['label'],
+            'material_lines' => $materialRows,
+            'labor_recorded' => $labor['recorded'],
+            'labor_amount' => $labor['amount'],
+            'labor_label' => $labor['label'],
+            'labor_lines' => $laborRows,
+            'labor_minutes' => $minutes,
+            'machine_visible' => $machine['visible'],
+            'machine_recorded' => $machine['recorded'],
+            'machine_amount' => $machine['amount'],
+            'machine_label' => $machine['label'],
+            'machine_lines' => $machine['lines'],
+            'result_label' => $result['label'],
+            'result_amount' => $result['amount'],
         ];
+    }
+
+    /**
+     * Material Ist aus gespeicherten Zeilen. Ohne Baustein oder ohne Zeilen: nicht erfasst.
+     * Eine Zeile ohne Einkaufspreis lässt die Summe nicht erfasst.
+     *
+     * @param list<array<string, mixed>> $rows
+     * @return array{recorded: bool, amount: ?float, label: string}
+     */
+    public static function materialFromRows(bool $moduleOn, array $rows): array
+    {
+        if (!$moduleOn || $rows === []) {
+            return self::missingCost();
+        }
+
+        $sum = 0.0;
+        foreach ($rows as $row) {
+            if (!is_array($row)) {
+                return self::missingCost();
+            }
+            $unitCost = self::nullableAmount($row['unit_cost'] ?? null);
+            $quantity = (float) ($row['quantity'] ?? 0);
+            if ($unitCost === null || $quantity <= 0) {
+                return self::missingCost();
+            }
+            $sum += round($quantity * $unitCost, 2);
+        }
+
+        $amount = round($sum, 2);
+
+        return [
+            'recorded' => true,
+            'amount' => $amount,
+            'label' => self::moneyLabel($amount),
+        ];
+    }
+
+    /**
+     * Personalkosten = Stunden × Instanzsatz.
+     * Ohne Baustein, ohne Stunden, leerer Satz oder Satz 0: nicht erfasst.
+     *
+     * @return array{recorded: bool, amount: ?float, label: string}
+     */
+    public static function laborFromMinutes(bool $moduleOn, int $minutes, string $rate): array
+    {
+        if (!$moduleOn || $minutes < 1) {
+            return self::missingCost();
+        }
+        $rate = trim($rate);
+        if ($rate === '' || !is_numeric($rate) || (float) $rate == 0.0) {
+            return self::missingCost();
+        }
+
+        $amount = round(($minutes / 60) * (float) $rate, 2);
+
+        return [
+            'recorded' => true,
+            'amount' => $amount,
+            'label' => self::moneyLabel($amount),
+        ];
+    }
+
+    /**
+     * Maschinenkosten nur bei Fertigung und vorhandener Zuordnung.
+     * Ohne Zuordnung fehlt die Position. Zuordnung ohne Satz: nicht erfasst.
+     *
+     * @param list<array<string, mixed>> $assignments
+     * @return array{visible: bool, recorded: bool, amount: ?float, label: string, lines: list<array<string, mixed>>}
+     */
+    public static function machineFromAssignments(bool $productionOn, array $assignments): array
+    {
+        $lines = [];
+        foreach ($assignments as $assignment) {
+            if (is_array($assignment)) {
+                $lines[] = $assignment;
+            }
+        }
+        if (!$productionOn || $lines === []) {
+            return [
+                'visible' => false,
+                'recorded' => false,
+                'amount' => null,
+                'label' => '',
+                'lines' => [],
+            ];
+        }
+
+        $sum = 0.0;
+        foreach ($lines as $line) {
+            $rate = self::nullableAmount($line['rate'] ?? null);
+            $hours = (float) ($line['hours'] ?? 0);
+            if ($rate === null || $hours <= 0) {
+                return [
+                    'visible' => true,
+                    'recorded' => false,
+                    'amount' => null,
+                    'label' => self::NOT_RECORDED,
+                    'lines' => $lines,
+                ];
+            }
+            $sum += round($hours * $rate, 2);
+        }
+
+        $amount = round($sum, 2);
+
+        return [
+            'visible' => true,
+            'recorded' => true,
+            'amount' => $amount,
+            'label' => self::moneyLabel($amount),
+            'lines' => $lines,
+        ];
+    }
+
+    /**
+     * Ergebnis nur, wenn jede angezeigte Kostenart erfasst ist.
+     *
+     * @param array{recorded: bool, amount: ?float, label: string} $material
+     * @param array{recorded: bool, amount: ?float, label: string} $labor
+     * @param array{visible: bool, recorded: bool, amount: ?float, label: string} $machine
+     * @return array{amount: ?float, label: string}
+     */
+    public static function resultFromParts(float $revenue, array $material, array $labor, array $machine): array
+    {
+        if (empty($material['recorded']) || empty($labor['recorded'])) {
+            return ['amount' => null, 'label' => self::INCOMPLETE];
+        }
+        if (!empty($machine['visible']) && empty($machine['recorded'])) {
+            return ['amount' => null, 'label' => self::INCOMPLETE];
+        }
+
+        $amount = round(
+            $revenue
+            - (float) $material['amount']
+            - (float) $labor['amount']
+            - (!empty($machine['visible']) ? (float) $machine['amount'] : 0.0),
+            2
+        );
+
+        return [
+            'amount' => $amount,
+            'label' => self::moneyLabel($amount),
+        ];
+    }
+
+    public static function moneyLabel(float $amount): string
+    {
+        return VoucherRepository::formatMoney($amount) . ' €';
+    }
+
+    /**
+     * @return array{recorded: bool, amount: null, label: string}
+     */
+    private static function missingCost(): array
+    {
+        return [
+            'recorded' => false,
+            'amount' => null,
+            'label' => self::NOT_RECORDED,
+        ];
+    }
+
+    private static function nullableAmount(mixed $raw): ?float
+    {
+        if ($raw === null || $raw === '') {
+            return null;
+        }
+        if (!is_numeric($raw)) {
+            return null;
+        }
+        $amount = round((float) $raw, 4);
+        if ($amount <= 0) {
+            return null;
+        }
+
+        return $amount;
+    }
+
+    private static function timeMaterialOn(): bool
+    {
+        try {
+            return OrderFulfillmentSettings::moduleEnabled('time_material');
+        } catch (Throwable) {
+            return false;
+        }
+    }
+
+    private static function productionOn(): bool
+    {
+        try {
+            return OrderFulfillmentSettings::moduleEnabled('production');
+        } catch (Throwable) {
+            return false;
+        }
+    }
+
+    private static function currentLaborRate(): string
+    {
+        try {
+            return OrderFulfillmentSettings::laborRate();
+        } catch (Throwable) {
+            return '';
+        }
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    private static function materialRows(int $jobId): array
+    {
+        try {
+            return OrderJobMaterialService::listForJob($jobId);
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    private static function laborRows(int $jobId): array
+    {
+        try {
+            return OrderJobTimeService::listForJob($jobId);
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
+    /**
+     * Maschinenzuordnung am Vorgang. Ohne eigene Zuordnung bleibt die Liste leer.
+     * Die Position erscheint dann nicht, auch wenn der Baustein Fertigung an ist.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function machineAssignmentsForJob(int $jobId): array
+    {
+        unset($jobId);
+
+        return [];
     }
 
     /**
@@ -314,6 +569,12 @@ final class OrderJobResultService
             'count' => 0,
             'customers' => [],
             'owners' => [],
+            'material_label' => self::NOT_RECORDED,
+            'labor_label' => self::NOT_RECORDED,
+            'machine_visible' => false,
+            'machine_label' => self::NOT_RECORDED,
+            'result_label' => self::INCOMPLETE,
+            'result_amount' => null,
         ];
 
         OrderJobRepository::ensureReady();
@@ -351,7 +612,6 @@ final class OrderJobResultService
 
         $rows = [];
         $revenue = 0.0;
-        $machineVisible = OrderFulfillmentSettings::moduleEnabled('production');
         foreach ($periodRows as $job) {
             $jobContact = (int) ($job['contact_id'] ?? 0);
             $jobOwner = (int) ($job['owner_user_id'] ?? 0);
@@ -366,6 +626,7 @@ final class OrderJobResultService
             $jobRevenue = is_array($result) ? round((float) ($result['revenue'] ?? 0), 2) : 0.0;
             $revenue = round($revenue + $jobRevenue, 2);
             $closedAt = (string) ($job['closed_at'] ?? '');
+            $machineVisible = is_array($result) && !empty($result['machine_visible']);
             $rows[] = [
                 'id' => $jobId,
                 'number' => (string) ($job['number'] ?? ''),
@@ -376,13 +637,30 @@ final class OrderJobResultService
                 'closed_at' => $closedAt,
                 'closed_day' => OrderJobService::calendarDay($closedAt),
                 'revenue' => $jobRevenue,
-                'material_label' => self::NOT_RECORDED,
-                'labor_label' => self::NOT_RECORDED,
+                'material_recorded' => is_array($result) && !empty($result['material_recorded']),
+                'material_amount' => is_array($result) ? ($result['material_amount'] ?? null) : null,
+                'material_label' => is_array($result)
+                    ? (string) ($result['material_label'] ?? self::NOT_RECORDED)
+                    : self::NOT_RECORDED,
+                'labor_recorded' => is_array($result) && !empty($result['labor_recorded']),
+                'labor_amount' => is_array($result) ? ($result['labor_amount'] ?? null) : null,
+                'labor_label' => is_array($result)
+                    ? (string) ($result['labor_label'] ?? self::NOT_RECORDED)
+                    : self::NOT_RECORDED,
                 'machine_visible' => $machineVisible,
-                'machine_label' => self::NOT_RECORDED,
-                'result_label' => self::INCOMPLETE,
+                'machine_recorded' => $machineVisible && is_array($result) && !empty($result['machine_recorded']),
+                'machine_amount' => $machineVisible && is_array($result) ? ($result['machine_amount'] ?? null) : null,
+                'machine_label' => $machineVisible && is_array($result)
+                    ? (string) ($result['machine_label'] ?? self::NOT_RECORDED)
+                    : '—',
+                'result_amount' => is_array($result) ? ($result['result_amount'] ?? null) : null,
+                'result_label' => is_array($result)
+                    ? (string) ($result['result_label'] ?? self::INCOMPLETE)
+                    : self::INCOMPLETE,
             ];
         }
+
+        $totals = self::overviewTotals($rows);
 
         return [
             'from' => $from,
@@ -394,7 +672,107 @@ final class OrderJobResultService
             'count' => count($rows),
             'customers' => $customerList,
             'owners' => $ownerList,
+            'material_label' => $totals['material_label'],
+            'labor_label' => $totals['labor_label'],
+            'machine_visible' => $totals['machine_visible'],
+            'machine_label' => $totals['machine_label'],
+            'result_label' => $totals['result_label'],
+            'result_amount' => $totals['result_amount'],
         ];
+    }
+
+    /**
+     * Summe der Übersicht. Eine fehlende Kostenart bleibt nicht erfasst und zählt nicht als null.
+     *
+     * @param list<array<string, mixed>> $rows
+     * @return array{
+     *   material_label: string,
+     *   labor_label: string,
+     *   machine_visible: bool,
+     *   machine_label: string,
+     *   result_label: string,
+     *   result_amount: ?float
+     * }
+     */
+    public static function overviewTotals(array $rows): array
+    {
+        $machineVisible = self::overviewShowsMachine($rows);
+        if ($rows === []) {
+            return [
+                'material_label' => self::NOT_RECORDED,
+                'labor_label' => self::NOT_RECORDED,
+                'machine_visible' => false,
+                'machine_label' => self::NOT_RECORDED,
+                'result_label' => self::INCOMPLETE,
+                'result_amount' => null,
+            ];
+        }
+
+        $material = self::sumRecorded($rows, 'material_recorded', 'material_amount');
+        $labor = self::sumRecorded($rows, 'labor_recorded', 'labor_amount');
+        $machineLabel = self::NOT_RECORDED;
+        $machineRecorded = false;
+        if ($machineVisible) {
+            $machineSum = 0.0;
+            $machineRecorded = true;
+            foreach ($rows as $row) {
+                if (empty($row['machine_visible'])) {
+                    continue;
+                }
+                if (empty($row['machine_recorded']) || !is_numeric($row['machine_amount'] ?? null)) {
+                    $machineRecorded = false;
+                    break;
+                }
+                $machineSum += (float) $row['machine_amount'];
+            }
+            if ($machineRecorded) {
+                $machineLabel = self::moneyLabel(round($machineSum, 2));
+            }
+        }
+
+        $resultAmount = null;
+        $resultLabel = self::INCOMPLETE;
+        if ($material['recorded'] && $labor['recorded'] && (!$machineVisible || $machineRecorded)) {
+            $sum = 0.0;
+            $complete = true;
+            foreach ($rows as $row) {
+                if (!is_numeric($row['result_amount'] ?? null)) {
+                    $complete = false;
+                    break;
+                }
+                $sum += (float) $row['result_amount'];
+            }
+            if ($complete) {
+                $resultAmount = round($sum, 2);
+                $resultLabel = self::moneyLabel($resultAmount);
+            }
+        }
+
+        return [
+            'material_label' => $material['label'],
+            'labor_label' => $labor['label'],
+            'machine_visible' => $machineVisible,
+            'machine_label' => $machineVisible ? $machineLabel : '',
+            'result_label' => $resultLabel,
+            'result_amount' => $resultAmount,
+        ];
+    }
+
+    /**
+     * @param list<array<string, mixed>> $rows
+     * @return array{recorded: bool, label: string}
+     */
+    private static function sumRecorded(array $rows, string $recordedKey, string $amountKey): array
+    {
+        $sum = 0.0;
+        foreach ($rows as $row) {
+            if (empty($row[$recordedKey]) || !is_numeric($row[$amountKey] ?? null)) {
+                return ['recorded' => false, 'label' => self::NOT_RECORDED];
+            }
+            $sum += (float) $row[$amountKey];
+        }
+
+        return ['recorded' => true, 'label' => self::moneyLabel(round($sum, 2))];
     }
 
     /**
@@ -464,7 +842,7 @@ final class OrderJobResultService
             }
         }
 
-        return OrderFulfillmentSettings::moduleEnabled('production');
+        return false;
     }
 
     /**

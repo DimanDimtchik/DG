@@ -350,9 +350,9 @@ $withMachine = OrderJobResultService::overview([
     'to' => '2026-12-31',
 ]);
 $machineCsv = ab10bParseCsv(OrderJobResultService::overviewCsv($withMachine));
-assertAb10b(($machineCsv[0] ?? []) === $machineColumns, 'Mit Fertigung hat das CSV die Maschinenspalte');
-assertAb10b(($machineCsv[1][7] ?? '') === 'nicht erfasst', 'Maschinenkosten bleiben nicht erfasst');
-assertAb10b(($machineCsv[1][8] ?? '') === 'nicht vollständig', 'Ergebnis bleibt hinter den Maschinenkosten');
+assertAb10b(($machineCsv[0] ?? []) === $plainColumns, 'Fertigung ohne Maschinenzuordnung lässt die Maschinenspalte weg');
+assertAb10b(($machineCsv[1][7] ?? '') === 'nicht vollständig', 'Ergebnis bleibt ohne erfasste Kosten unvollständig');
+assertAb10b(in_array('Maschinenkosten', $machineColumns, true), 'Die Maschinenspalte bleibt für eine spätere Zuordnung vorgesehen');
 
 SettingsStore::$stored['order_fulfillment'] = [
     'enabled' => true,
