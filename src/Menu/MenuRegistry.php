@@ -239,6 +239,14 @@ final class MenuRegistry
                 'href' => '/app?page=auftraege-auswertung',
             ];
         }
+        if (self::canAccess($user, 'auftraege-pipeline')) {
+            $items[] = [
+                'slug' => 'auftraege-pipeline',
+                'label' => 'Vertrieb',
+                'icon' => 'receipt',
+                'href' => '/app?page=auftraege-pipeline',
+            ];
+        }
         if (DepartmentAccess::userCanManageArticleCatalog($user) && RoleResolver::canEdit($user)) {
             $items[] = [
                 'slug' => 'artikel-leistungen',
@@ -805,6 +813,7 @@ final class MenuRegistry
             'auftraege' => 'Aufträge bearbeiten: Stand, Frist und Zuständigkeit.',
             'auftraege-board' => 'Aufträge nach Bearbeitungsstand in Spalten sehen.',
             'auftraege-auswertung' => 'Abgeschlossene Aufträge im Zeitraum auswerten. Nachkalkulation, keine Buchung.',
+            'auftraege-pipeline' => 'Angebote vor dem Auftrag: Entwurf, Nachfassen, angenommen, abgelaufen.',
             'lager' => 'Bestände, Orte und Bewegungen — von Wareneingang bis Inventur.',
             'rezeptur' => 'Stücklisten und Fertigungszeit — Vorkalkulation wächst schrittweise nach.',
             'bilder' => 'Media-Bibliothek für Logos, Fotos und Grafiken im System.',
@@ -891,6 +900,9 @@ final class MenuRegistry
             ],
             'auftraege-auswertung' => [
                 'auswertung', 'auftragsergebnis', 'nachkalkulation auftrag',
+            ],
+            'auftraege-pipeline' => [
+                'vertrieb', 'pipeline', 'angebot nachfassen', 'angebote offen',
             ],
             'website-design' => [
                 'website farbe', 'website farben', 'webseitenfarbe', 'webseitenfarben', 'website design',
@@ -1260,6 +1272,14 @@ final class MenuRegistry
             );
         }
 
+        if ($slug === 'auftraege-pipeline') {
+            return self::auftraegePipelineAccessAllowed(
+                OrderFulfillmentSettings::isEnabled(),
+                OrderFulfillmentSettings::moduleEnabled('pipeline'),
+                $user
+            );
+        }
+
         if ($slug === 'artikel-leistungen' || $slug === 'lager') {
             if (!DepartmentAccess::userCanManageArticleCatalog($user) || !RoleResolver::canEdit($user)) {
                 return false;
@@ -1399,6 +1419,18 @@ final class MenuRegistry
     public static function auftraegeBoardAccessAllowed(bool $coreEnabled, bool $boardEnabled, User $user): bool
     {
         if (!$boardEnabled) {
+            return false;
+        }
+
+        return self::auftraegeAccessAllowed($coreEnabled, $user);
+    }
+
+    /**
+     * Vertrieb nur bei Kern, Baustein Vertrieb und demselben Abteilungsrecht.
+     */
+    public static function auftraegePipelineAccessAllowed(bool $coreEnabled, bool $pipelineEnabled, User $user): bool
+    {
+        if (!$pipelineEnabled) {
             return false;
         }
 
