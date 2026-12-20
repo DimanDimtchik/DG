@@ -432,6 +432,16 @@ final class MigrationRunner
                 && self::columnExists($pdo, 'dg_order_job_equipment', 'start_date')
                 && self::columnExists($pdo, 'dg_order_job_equipment', 'end_date')
                 && self::columnExists($pdo, 'dg_order_job_equipment', 'note'),
+            '180_order_job_snapshots.sql' => self::tableExists($pdo, 'dg_order_job_snapshots')
+                && self::columnExists($pdo, 'dg_order_job_snapshots', 'job_id')
+                && self::columnExists($pdo, 'dg_order_job_snapshots', 'revenue_net')
+                && self::columnExists($pdo, 'dg_order_job_snapshots', 'material_amount')
+                && self::columnExists($pdo, 'dg_order_job_snapshots', 'hours')
+                && self::columnExists($pdo, 'dg_order_job_snapshots', 'labor_amount')
+                && self::columnExists($pdo, 'dg_order_job_snapshots', 'machine_amount')
+                && self::columnExists($pdo, 'dg_order_job_snapshots', 'result_amount')
+                && self::columnExists($pdo, 'dg_order_job_snapshots', 'labor_rate')
+                && self::columnExists($pdo, 'dg_order_job_snapshots', 'lines_json'),
             default => false,
         };
     }
@@ -614,6 +624,7 @@ final class MigrationRunner
             '177_order_job_time.sql' => true,
             '178_order_job_material.sql' => true,
             '179_order_job_equipment.sql' => true,
+            '180_order_job_snapshots.sql' => true,
         ];
     }
 

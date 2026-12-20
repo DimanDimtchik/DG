@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues zweites Auftragsprodukt · stilles Buchen · MES/SPS · Scrum · Gantt (eigener Plan [`GANTT-REST-PLAN.md`](GANTT-REST-PLAN.md)) · Kundenlogin · Branchen-Sondercode · DATEV/ELSTER ändern.
 
-Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB0c ✅** Katalog der Bearbeitungsstände geplant. **AB0d ✅** Abnahmekriterien je Durchgang geplant. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. **AB6 ✅** Stand und Historie. **AB7a ✅** Board-Seite und Spalten. **AB7b ✅** Standwechsel an der Karte. **AB7c ✅** Katalog der Stände in den Einstellungen. **AB7d ✅** Liste, Akte und Board lesen den Katalog. **AB7e ✅** Wechsel und Abschluss über die Rolle. **AB8a ✅** Überfällig in der Liste. **AB8b ✅** Hinweis im Handlungsbedarf. **AB9 ✅** Umsatz am Vorgang. **AB10a ✅** Übersicht der Auswertung. **AB10b ✅** CSV der Auswertung. **AB10 ✅**. **AB11a ✅** Kalkulationssatz. **AB11b ✅** Stunden am Vorgang, Migration `177_order_job_time.sql`. **AB11 ✅**. **AB0e ✅** Einsatzmittel aus dem Team-Inventar geplant. **AB12 ✅** Material am Vorgang, Migration `178_order_job_material.sql`. **AB12b ✅** Einsatzmittel am Vorgang, Migration `179_order_job_equipment.sql`. **AB13a ✅** Ergebnis mit Kosten. Nächste ID: **AB13b**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
+Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB0c ✅** Katalog der Bearbeitungsstände geplant. **AB0d ✅** Abnahmekriterien je Durchgang geplant. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. **AB6 ✅** Stand und Historie. **AB7a ✅** Board-Seite und Spalten. **AB7b ✅** Standwechsel an der Karte. **AB7c ✅** Katalog der Stände in den Einstellungen. **AB7d ✅** Liste, Akte und Board lesen den Katalog. **AB7e ✅** Wechsel und Abschluss über die Rolle. **AB8a ✅** Überfällig in der Liste. **AB8b ✅** Hinweis im Handlungsbedarf. **AB9 ✅** Umsatz am Vorgang. **AB10a ✅** Übersicht der Auswertung. **AB10b ✅** CSV der Auswertung. **AB10 ✅**. **AB11a ✅** Kalkulationssatz. **AB11b ✅** Stunden am Vorgang, Migration `177_order_job_time.sql`. **AB11 ✅**. **AB0e ✅** Einsatzmittel aus dem Team-Inventar geplant. **AB12 ✅** Material am Vorgang, Migration `178_order_job_material.sql`. **AB12b ✅** Einsatzmittel am Vorgang, Migration `179_order_job_equipment.sql`. **AB13a ✅** Ergebnis mit Kosten. **AB13b ✅** Snapshot bei Abschluss, Migration `180_order_job_snapshots.sql`. **AB13 ✅**. Nächste ID: **AB14**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
 
 ---
 
@@ -141,7 +141,7 @@ Die Bausteine der Welle 6 sind untereinander unabhängig, soweit unten nichts an
 | AB12 | [x] 2026-12-20 Material am Vorgang, Migration `178_order_job_material.sql` | 🟡 | `bin/auftragsbearbeitung-ab12-selftest.php` |
 | AB12b | [x] 2026-12-20 Einsatzmittel am Vorgang, Migration `179_order_job_equipment.sql` | 🟡 | `bin/auftragsbearbeitung-ab12b-selftest.php` |
 | AB13a | [x] 2026-12-20 Ergebnis mit Kosten | 🟡 | `bin/auftragsbearbeitung-ab13a-selftest.php` |
-| AB13b | [ ] Snapshot bei Abschluss | 🔴 | `bin/auftragsbearbeitung-ab13b-selftest.php` |
+| AB13b | [x] 2026-12-20 Snapshot bei Abschluss, Migration `180_order_job_snapshots.sql` | 🔴 | `bin/auftragsbearbeitung-ab13b-selftest.php` |
 | AB14 | [ ] Pipeline Angebote | 🟡 | `bin/auftragsbearbeitung-ab14-selftest.php` |
 | AB15a | [ ] Einsatz am Terminkalender | 🟡 | `bin/auftragsbearbeitung-ab15a-selftest.php` |
 | AB15b | [ ] Abwesenheitshinweis | 🟡 | `bin/auftragsbearbeitung-ab15b-selftest.php` |
@@ -158,7 +158,7 @@ Die Bausteine der Welle 6 sind untereinander unabhängig, soweit unten nichts an
 | AB19b | [ ] Öffentliche Seite Kundenstand | 🔴 | `bin/auftragsbearbeitung-ab19b-selftest.php` |
 | AB20 | [ ] Closeout Docs + Smoke-Checkliste Mensch | 🟢 | — |
 
-Nächste freie ID: **AB13b**.
+Nächste freie ID: **AB14**.
 
 ---
 
@@ -381,9 +381,23 @@ Kein zweiter Bestand. Kein Backfill. Kein Lagerabgang aus der Maske.
 
 Kein zweiter Bestand. Keine Bewertung in der Zeile. Kein Backfill.
 
-**`dg_order_job_snapshots`** — AB13b
+**`dg_order_job_snapshots`** — AB13b, Migration `180_order_job_snapshots.sql`
 
-Kopf, Zeitpunkt, Umsatz netto, Material, Stunden, Personalkosten, Maschinenkosten, Ergebnis, Satz, JSON der Zeilen. Nur anhängen.
+| Feld | Zweck |
+|------|--------|
+| `id` | PK |
+| `job_id` | Kopf. Löschen des Kopfes ist gesperrt, solange ein Snapshot existiert |
+| `revenue_net` | Umsatz netto zum Abschluss |
+| `material_amount` | Material. Leer, wenn nicht erfasst |
+| `hours` | Stunden |
+| `labor_amount` | Personalkosten. Leer, wenn nicht erfasst |
+| `machine_amount` | Maschinenkosten. Leer, wenn die Position fehlt oder nicht erfasst ist |
+| `result_amount` | Auftragsergebnis. Leer, wenn nicht vollständig |
+| `labor_rate` | Kalkulationssatz zum Abschluss. Leer, wenn keiner galt |
+| `lines_json` | JSON der Beleg-, Material-, Stunden- und Maschinzeilen |
+| `created_at` / `created_by` | Zeitpunkt und Person |
+
+Nur anhängen. Kein `updated_at`. Kein Backfill. Fehlende Kosten bleiben leer und zählen nicht als 0.
 
 **`dg_order_job_passages`** — AB16b
 
@@ -639,10 +653,11 @@ Am Vorgang die benötigten Mittel aus dem Team-Inventar: Fahrzeug, Gerät, Sonst
 
 ### AB13b — Snapshot
 
-- Neu: Migration `dg_order_job_snapshots`, Selftest.
+- Neu: Migration `180_order_job_snapshots.sql` für `dg_order_job_snapshots`, Selftest.
 - Ändern: `MigrationRunner`, Abschluss in `OrderJobService`.
 - `closed` schreibt Snapshot. Korrektur: neuer Stand, neues Snapshot-Ereignis, alter Snapshot bleibt.
 - Selftest: nach Abschluss Satz ändern → Snapshot gleich.
+- Erledigt.
 
 ### AB14 — Pipeline
 

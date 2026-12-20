@@ -720,6 +720,7 @@ final class OrderJobService
      * Standwechsel am Bearbeitungskopf. Schreibt ein Ereignis.
      * Akte und Board nutzen denselben Wechsel.
      * Ändert keinen Belegstatus und bucht nicht.
+     * Ein Stand mit der Rolle Abschluss hängt einen Snapshot an.
      *
      * @return array<string, mixed>
      */
@@ -774,6 +775,9 @@ final class OrderJobService
                 'note' => '',
                 'created_by' => $userId !== null ? $userId : 0,
             ]);
+            if (self::statusRole($toStatus) === OrderFulfillmentSettings::ROLE_CLOSE) {
+                self::appendResultSnapshot($jobId, $userId);
+            }
             $pdo->commit();
         } catch (Throwable $e) {
             if ($pdo->inTransaction()) {
@@ -1036,6 +1040,112 @@ final class OrderJobService
         }
 
         return $ids;
+    }
+
+    /**
+     * Hängt den Ergebnisstand zum Abschluss an. Eine vorhandene Zeile bleibt unverändert.
+     * Fehlt die Tabelle noch, bleibt der Abschluss ohne Snapshot.
+     */
+    private static function appendResultSnapshot(int $jobId, ?int $userId): void
+    {
+        if (!self::snapshotsReady()) {
+            return;
+        }
+
+        $result = OrderJobResultService::forJob($jobId);
+        if ($result === null) {
+            throw new RuntimeException('Ergebnis für den Snapshot ist nicht lesbar.');
+        }
+
+        $minutes = (int) ($result['labor_minutes'] ?? 0);
+        $hours = round($minutes / 60, 2);
+        $rate = '';
+        try {
+            $rate = trim(OrderFulfillmentSettings::laborRate());
+        } catch (Throwable) {
+            $rate = '';
+        }
+        $rateValue = ($rate !== '' && is_numeric($rate)) ? round((float) $rate, 4) : null;
+
+        $materialAmount = !empty($result['material_recorded'])
+            ? round((float) ($result['material_amount'] ?? 0), 2)
+            : null;
+        $laborAmount = !empty($result['labor_recorded'])
+            ? round((float) ($result['labor_amount'] ?? 0), 2)
+            : null;
+        $machineAmount = (!empty($result['machine_visible']) && !empty($result['machine_recorded']))
+            ? round((float) ($result['machine_amount'] ?? 0), 2)
+            : null;
+        $resultAmount = array_key_exists('result_amount', $result) && $result['result_amount'] !== null
+            ? round((float) $result['result_amount'], 2)
+            : null;
+
+        $lines = [
+            'material_recorded' => !empty($result['material_recorded']),
+            'labor_recorded' => !empty($result['labor_recorded']),
+            'machine_visible' => !empty($result['machine_visible']),
+            'machine_recorded' => !empty($result['machine_recorded']),
+            'labor_minutes' => $minutes,
+            'result_label' => (string) ($result['result_label'] ?? ''),
+            'revenue_lines' => is_array($result['revenue_lines'] ?? null) ? $result['revenue_lines'] : [],
+            'material_lines' => is_array($result['material_lines'] ?? null) ? $result['material_lines'] : [],
+            'labor_lines' => is_array($result['labor_lines'] ?? null) ? $result['labor_lines'] : [],
+            'machine_lines' => is_array($result['machine_lines'] ?? null) ? $result['machine_lines'] : [],
+        ];
+        $json = json_encode($lines, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+
+        $stmt = Database::pdo()->prepare(
+            'INSERT INTO dg_order_job_snapshots (
+                job_id, revenue_net, material_amount, hours, labor_amount,
+                machine_amount, result_amount, labor_rate, lines_json, created_by
+            ) VALUES (
+                :job_id, :revenue_net, :material_amount, :hours, :labor_amount,
+                :machine_amount, :result_amount, :labor_rate, :lines_json, :created_by
+            )'
+        );
+        $stmt->bindValue('job_id', $jobId, PDO::PARAM_INT);
+        $stmt->bindValue('revenue_net', number_format(round((float) ($result['revenue'] ?? 0), 2), 2, '.', ''));
+        self::bindNullableDecimal($stmt, 'material_amount', $materialAmount);
+        $stmt->bindValue('hours', number_format($hours, 2, '.', ''));
+        self::bindNullableDecimal($stmt, 'labor_amount', $laborAmount);
+        self::bindNullableDecimal($stmt, 'machine_amount', $machineAmount);
+        self::bindNullableDecimal($stmt, 'result_amount', $resultAmount);
+        if ($rateValue === null) {
+            $stmt->bindValue('labor_rate', null, PDO::PARAM_NULL);
+        } else {
+            $stmt->bindValue('labor_rate', number_format($rateValue, 4, '.', ''));
+        }
+        $stmt->bindValue('lines_json', $json);
+        if ($userId !== null && $userId > 0) {
+            $stmt->bindValue('created_by', $userId, PDO::PARAM_INT);
+        } else {
+            $stmt->bindValue('created_by', null, PDO::PARAM_NULL);
+        }
+        $stmt->execute();
+    }
+
+    private static function snapshotsReady(): bool
+    {
+        if (!Database::isConfigured()) {
+            return false;
+        }
+        try {
+            Database::pdo()->query('SELECT 1 FROM dg_order_job_snapshots LIMIT 1');
+
+            return true;
+        } catch (Throwable) {
+            return false;
+        }
+    }
+
+    private static function bindNullableDecimal(PDOStatement $stmt, string $name, ?float $value): void
+    {
+        if ($value === null) {
+            $stmt->bindValue($name, null, PDO::PARAM_NULL);
+
+            return;
+        }
+        $stmt->bindValue($name, number_format($value, 2, '.', ''));
     }
 
     /**
