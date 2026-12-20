@@ -377,6 +377,7 @@ final class OrderJobService
 
     /**
      * Standwechsel am Bearbeitungskopf. Schreibt ein Ereignis.
+     * Akte und Board nutzen denselben Wechsel.
      * Ändert keinen Belegstatus und bucht nicht.
      *
      * @return array<string, mixed>

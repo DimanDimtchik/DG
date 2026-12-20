@@ -9026,6 +9026,34 @@ switch ($path) {
             exit;
         } elseif ($page === 'auftraege-board' && MenuRegistry::canAccess($user, 'auftraege-board')) {
             $orderJobOwnLocked = DepartmentAccess::moduleLevel($user, 'auftragsbearbeitung') === 'partial';
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_status_save'])) {
+                $orderJobId = (int) ($_POST['id'] ?? 0);
+                $redirect = '/app?page=auftraege-board';
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                } else {
+                    $orderJobRow = $orderJobId > 0 ? OrderJobService::findById($orderJobId) : null;
+                    if (
+                        $orderJobRow === null
+                        || ($orderJobOwnLocked && (int) ($orderJobRow['owner_user_id'] ?? 0) !== (int) $user->id)
+                    ) {
+                        Flash::set('error', 'Auftrag nicht gefunden.');
+                    } else {
+                        try {
+                            OrderJobService::changeStatus(
+                                $orderJobId,
+                                (string) ($_POST['fulfillment_status'] ?? ''),
+                                (int) $user->id
+                            );
+                            Flash::set('success', 'Stand gespeichert.');
+                        } catch (Throwable $e) {
+                            Flash::set('error', $e->getMessage());
+                        }
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
+                exit;
+            }
             $orderJobOwnOnly = $orderJobOwnLocked;
             $orderJobList = OrderJobService::listJobs([
                 'own' => $orderJobOwnOnly,
