@@ -8971,6 +8971,13 @@ switch ($path) {
             $contentTemplate = 'modules/website-import-freigabe';
             $title = 'Website-Import prüfen';
             $currentPage = 'website-import-freigabe';
+        } elseif ($page === 'auftraege' && MenuRegistry::canAccess($user, 'auftraege')) {
+            $contentTemplate = 'modules/auftraege';
+            $title = 'Aufträge';
+            $currentPage = 'auftraege';
+        } elseif ($page === 'auftraege') {
+            header('Location: /app', true, 302);
+            exit;
         } elseif ($page === 'artikel-leistungen' && MenuRegistry::canAccess($user, 'artikel-leistungen')) {
             if (MenuRegistry::isGutscheinEnabled()) {
                 GiftVoucherRepository::ensureReady();

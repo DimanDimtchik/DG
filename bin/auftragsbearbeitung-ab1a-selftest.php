@@ -84,6 +84,6 @@ assertAb1a(str_contains($index, "isset(\$_POST['order_fulfillment_save'])"), 'in
 assertAb1a(str_contains($index, 'OrderFulfillmentSettings::saveFromPost'), 'index.php ruft das Speichern auf');
 
 $menu = (string) file_get_contents($root . '/src/Menu/MenuRegistry.php');
-assertAb1a(!str_contains($menu, 'auftragsbearbeitung'), 'Menü bleibt in dieser ID unverändert');
+assertAb1a(str_contains($menu, 'dienstleistungen-auftraege'), 'Beleg-Einstieg Auftrag/Angebot bleibt');
 
 echo "AB1a Selftest bestanden.\n";
