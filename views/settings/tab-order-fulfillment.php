@@ -9,6 +9,10 @@ $settings = $orderFulfillmentSettings ?? OrderFulfillmentSettings::forForm();
 $modules = is_array($settings['modules'] ?? null) ? $settings['modules'] : OrderFulfillmentSettings::defaults()['modules'];
 $labels = OrderFulfillmentSettings::moduleLabels();
 $hints = OrderFulfillmentSettings::moduleHints();
+$boardColumns = OrderFulfillmentSettings::normalizeBoardColumns(
+    array_key_exists('board_columns', $settings) ? $settings['board_columns'] : null
+);
+$boardColumnLabels = OrderJobService::statusLabels();
 ?>
 <form class="dg-form" method="post" action="<?= View::escape(SettingsRegistry::tabUrl('auftragsbearbeitung')) ?>">
   <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -56,6 +60,28 @@ $hints = OrderFulfillmentSettings::moduleHints();
       <?php if (($hints[$key] ?? '') !== '') : ?>
         <p class="dg-field-hint"><?= View::escape($hints[$key]) ?></p>
       <?php endif; ?>
+    <?php endforeach; ?>
+  </section>
+
+  <section class="dg-form-section">
+    <h3 class="dg-subsection-title">Board-Spalten</h3>
+    <p class="dg-field-hint">
+      Sichtbare Spalten für das Board. Eine ausgeblendete Spalte bleibt in der Liste sichtbar.
+      Die Wahl wirkt, wenn der Baustein Board eingeschaltet ist.
+    </p>
+    <input type="hidden" name="board_columns_set" value="1">
+    <?php foreach (OrderFulfillmentSettings::BOARD_COLUMN_KEYS as $columnKey) : ?>
+      <label class="dg-field dg-field--checkbox">
+        <span>
+          <input
+            type="checkbox"
+            name="board_columns[]"
+            value="<?= View::escape($columnKey) ?>"
+            <?= in_array($columnKey, $boardColumns, true) ? ' checked' : '' ?>
+          >
+          <?= View::escape($boardColumnLabels[$columnKey] ?? $columnKey) ?>
+        </span>
+      </label>
     <?php endforeach; ?>
   </section>
 

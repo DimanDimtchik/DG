@@ -190,6 +190,40 @@ final class OrderJobService
     }
 
     /**
+     * Vorgänge auf die sichtbaren Board-Spalten legen.
+     * Ein Stand außerhalb der Spalten fehlt auf dem Board und bleibt in der Liste.
+     * Legt keinen Kopf an und ändert keinen Stand.
+     *
+     * @param list<array<string, mixed>> $jobs
+     * @param list<string> $columns
+     * @return array<string, list<array<string, mixed>>>
+     */
+    public static function groupJobsForBoard(array $jobs, array $columns): array
+    {
+        $grouped = [];
+        foreach ($columns as $column) {
+            $status = self::normalizeStatusFilter((string) $column);
+            if ($status === '' || isset($grouped[$status])) {
+                continue;
+            }
+            $grouped[$status] = [];
+        }
+
+        foreach ($jobs as $job) {
+            if (!is_array($job)) {
+                continue;
+            }
+            $status = self::normalizeStatusFilter((string) ($job['fulfillment_status'] ?? ''));
+            if ($status === '' || !array_key_exists($status, $grouped)) {
+                continue;
+            }
+            $grouped[$status][] = $job;
+        }
+
+        return $grouped;
+    }
+
+    /**
      * @param array<string, mixed> $row
      */
     private static function contactLabel(array $row): string
