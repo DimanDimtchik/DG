@@ -269,8 +269,6 @@ assertAb7a(str_contains($view, 'dg-button dg-button--small'), 'Karte öffnet mit
 assertAb7a(str_contains($view, 'page=auftrag&amp;id='), 'Karte verlinkt die Akte');
 assertAb7a(str_contains($view, 'Zur Liste'), 'Board führt zurück zur Liste');
 assertAb7a(str_contains($view, 'Keine Board-Spalte ist ausgewählt'), 'Leere Spaltenwahl hat einen Hinweis');
-assertAb7a(!str_contains($view, 'name="fulfillment_status"'), 'Board hat noch keinen Standwechsel');
-assertAb7a(!str_contains($view, 'order_job_status_save'), 'Board speichert noch keinen Stand');
 assertAb7a(!str_contains($view, 'draggable'), 'Board zieht die Karte noch nicht');
 assertAb7a(!str_contains($view, 'Auftragsergebnis') && !str_contains($view, 'Marge'), 'Board zeigt kein Ergebnis');
 assertAb7a(!preg_match('/\bAB\d/', $view), 'Board ohne Plan-Codes');
@@ -309,7 +307,6 @@ assertAb7a(
     str_contains($index, "moduleLevel(\$user, 'auftragsbearbeitung') === 'partial'"),
     'Teilrecht beschränkt das Board auf eigene Aufträge'
 );
-assertAb7a(!str_contains($index, "page === 'auftraege-board'") || !preg_match("/auftraege-board[\\s\\S]{0,800}order_job_status_save/", $index), 'Board-Routing speichert keinen Stand');
 
 $menu = (string) file_get_contents($root . '/src/Menu/MenuRegistry.php');
 assertAb7a(str_contains($menu, "canAccess(\$user, 'auftraege-board')"), 'Menü Board nur mit Zugang');

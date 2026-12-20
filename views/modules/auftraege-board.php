@@ -1,7 +1,7 @@
 <?php
 /**
  * Board der Auftragsbearbeitung. Spalten sind Bearbeitungsstände.
- * Noch kein Standwechsel an der Karte.
+ * Standwechsel an der Karte per Button. Derselbe Wechsel wie an der Akte.
  *
  * @var list<array<string, mixed>> $orderJobList
  * @var list<string> $orderJobBoardColumns
@@ -27,7 +27,7 @@ $fmtDate = static function (string $iso): string {
 CrmAppScreen::make(
     'auftraege-board',
     'Board',
-    'Aufträge nach Bearbeitungsstand. Der Belegstatus bleibt unverändert.',
+    'Aufträge nach Bearbeitungsstand. Der Stand wechselt per Button. Der Belegstatus bleibt unverändert.',
     [
         CrmAppSection::make('dg-auftraege-board', 'Board', static function () use (
             $grouped,
@@ -46,6 +46,7 @@ CrmAppScreen::make(
             if ($ownLocked || $ownOnly) {
                 echo '<p class="dg-field-hint">Es werden nur eigene Aufträge angezeigt.</p>';
             }
+            echo '<p class="dg-field-hint">Der Belegstatus in der Buchhaltung bleibt unverändert. Der Wechsel bucht nicht.</p>';
             if ($columns === []) {
                 echo '<div class="dg-flash dg-flash--info">Keine Board-Spalte ist ausgewählt. '
                     . 'Die Spalten stehen in den Einstellungen unter Auftragsbearbeitung.</div>';
@@ -71,6 +72,9 @@ CrmAppScreen::make(
                     $customer = trim((string) ($row['customer'] ?? ''));
                     $owner = trim((string) ($row['owner'] ?? ''));
                     $title = trim((string) ($row['title'] ?? ''));
+                    $nextStatuses = $jobId > 0
+                        ? OrderJobService::nextStatusLabels((string) ($row['fulfillment_status'] ?? ''))
+                        : [];
                   ?>
             <article class="dg-panel dg-panel--nested">
               <p><strong><?= View::escape($number !== '' ? $number : '—') ?></strong></p>
@@ -86,6 +90,18 @@ CrmAppScreen::make(
               <div class="dg-btn-row">
                 <a class="dg-button dg-button--small" href="/app?page=auftrag&amp;id=<?= $jobId ?>">Öffnen</a>
               </div>
+                  <?php endif; ?>
+                  <?php if ($jobId > 0 && $nextStatuses !== []) : ?>
+              <form class="dg-form" method="post" action="/app?page=auftraege-board">
+                <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+                <input type="hidden" name="id" value="<?= $jobId ?>">
+                <input type="hidden" name="order_job_status_save" value="1">
+                <div class="dg-form-actions">
+                    <?php foreach ($nextStatuses as $nextKey => $nextLabel) : ?>
+                  <button type="submit" class="dg-button dg-button--small" name="fulfillment_status" value="<?= View::escape((string) $nextKey) ?>"><?= View::escape((string) $nextLabel) ?></button>
+                    <?php endforeach; ?>
+                </div>
+              </form>
                   <?php endif; ?>
             </article>
                 <?php endforeach; ?>
