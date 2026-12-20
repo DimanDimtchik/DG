@@ -25,6 +25,11 @@ CrmPageRegistry::register('auftrag', [
     'module' => 'auftragsbearbeitung',
 ]);
 
+CrmPageRegistry::register('auftraege-board', [
+    'title' => 'Board',
+    'module' => 'auftragsbearbeitung',
+]);
+
 CrmPageRegistry::register('terminkalender', [
     'title' => 'Terminkalender',
     'module' => 'terminkalender',

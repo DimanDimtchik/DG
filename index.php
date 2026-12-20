@@ -9024,6 +9024,20 @@ switch ($path) {
         } elseif ($page === 'auftrag') {
             header('Location: /app', true, 302);
             exit;
+        } elseif ($page === 'auftraege-board' && MenuRegistry::canAccess($user, 'auftraege-board')) {
+            $orderJobOwnLocked = DepartmentAccess::moduleLevel($user, 'auftragsbearbeitung') === 'partial';
+            $orderJobOwnOnly = $orderJobOwnLocked;
+            $orderJobList = OrderJobService::listJobs([
+                'own' => $orderJobOwnOnly,
+                'user_id' => $user->id,
+            ]);
+            $orderJobBoardColumns = OrderFulfillmentSettings::boardColumns();
+            $contentTemplate = 'modules/auftraege-board';
+            $title = 'Board';
+            $currentPage = 'auftraege-board';
+        } elseif ($page === 'auftraege-board') {
+            header('Location: /app', true, 302);
+            exit;
         } elseif ($page === 'artikel-leistungen' && MenuRegistry::canAccess($user, 'artikel-leistungen')) {
             if (MenuRegistry::isGutscheinEnabled()) {
                 GiftVoucherRepository::ensureReady();
@@ -14643,6 +14657,7 @@ switch ($path) {
         $orderJobStatusFilter = $orderJobStatusFilter ?? '';
         $orderJobOwnOnly = $orderJobOwnOnly ?? false;
         $orderJobOwnLocked = $orderJobOwnLocked ?? false;
+        $orderJobBoardColumns = $orderJobBoardColumns ?? OrderFulfillmentSettings::BOARD_COLUMN_KEYS;
         $payrollEmployerForm = $payrollEmployerForm ?? PayrollEmployerSettings::forForm();
         $recruitingPrivacyForm = $recruitingPrivacyForm ?? RecruitingPrivacySettings::forForm();
         $recruitingMailForm = $recruitingMailForm ?? RecruitingMailSettings::forForm();
@@ -15200,6 +15215,7 @@ switch ($path) {
             'orderJobStatusFilter',
             'orderJobOwnOnly',
             'orderJobOwnLocked',
+            'orderJobBoardColumns',
             'payrollEmployerForm',
             'chartOfAccountsConfig',
             'chartAccountCount',

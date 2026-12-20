@@ -223,6 +223,14 @@ final class MenuRegistry
                 'href' => '/app?page=auftraege',
             ];
         }
+        if (self::canAccess($user, 'auftraege-board')) {
+            $items[] = [
+                'slug' => 'auftraege-board',
+                'label' => 'Board',
+                'icon' => 'dashboard',
+                'href' => '/app?page=auftraege-board',
+            ];
+        }
         if (DepartmentAccess::userCanManageArticleCatalog($user) && RoleResolver::canEdit($user)) {
             $items[] = [
                 'slug' => 'artikel-leistungen',
@@ -787,6 +795,7 @@ final class MenuRegistry
             'artikel-leistungen' => 'Artikel- und Leistungskatalog — Basis für Angebote, Belege und Lager.',
             'dienstleistungen-auftraege' => 'Angebote und Aufträge für Dienstleistungen erfassen und verfolgen.',
             'auftraege' => 'Aufträge bearbeiten: Stand, Frist und Zuständigkeit.',
+            'auftraege-board' => 'Aufträge nach Bearbeitungsstand in Spalten sehen.',
             'lager' => 'Bestände, Orte und Bewegungen — von Wareneingang bis Inventur.',
             'rezeptur' => 'Stücklisten und Fertigungszeit — Vorkalkulation wächst schrittweise nach.',
             'bilder' => 'Media-Bibliothek für Logos, Fotos und Grafiken im System.',
@@ -867,6 +876,9 @@ final class MenuRegistry
             ],
             'auftraege' => [
                 'auftragsbearbeitung', 'auftrag bearbeiten', 'bearbeitungsstand',
+            ],
+            'auftraege-board' => [
+                'board', 'auftrag board', 'bearbeitungsstand spalten',
             ],
             'website-design' => [
                 'website farbe', 'website farben', 'webseitenfarbe', 'webseitenfarben', 'website design',
@@ -1221,6 +1233,14 @@ final class MenuRegistry
             return self::auftraegeAccessAllowed(OrderFulfillmentSettings::isEnabled(), $user);
         }
 
+        if ($slug === 'auftraege-board') {
+            return self::auftraegeBoardAccessAllowed(
+                OrderFulfillmentSettings::isEnabled(),
+                OrderFulfillmentSettings::moduleEnabled('board'),
+                $user
+            );
+        }
+
         if ($slug === 'artikel-leistungen' || $slug === 'lager') {
             if (!DepartmentAccess::userCanManageArticleCatalog($user) || !RoleResolver::canEdit($user)) {
                 return false;
@@ -1352,6 +1372,18 @@ final class MenuRegistry
         }
 
         return DepartmentAccess::canAccessModule($user, 'auftragsbearbeitung');
+    }
+
+    /**
+     * Board nur bei Kern, Baustein Board und demselben Abteilungsrecht.
+     */
+    public static function auftraegeBoardAccessAllowed(bool $coreEnabled, bool $boardEnabled, User $user): bool
+    {
+        if (!$boardEnabled) {
+            return false;
+        }
+
+        return self::auftraegeAccessAllowed($coreEnabled, $user);
     }
 
     /**

@@ -23,6 +23,23 @@ final class OrderFulfillmentSettings
     ];
 
     /**
+     * Bearbeitungsstände in Board-Reihenfolge. Ausblenden löscht den Stand nicht.
+     *
+     * @var list<string>
+     */
+    public const BOARD_COLUMN_KEYS = [
+        'new',
+        'planned',
+        'ready',
+        'in_progress',
+        'waiting',
+        'done',
+        'accepted',
+        'closed',
+        'cancelled',
+    ];
+
+    /**
      * @return array<string, string>
      */
     public static function moduleLabels(): array
@@ -59,7 +76,7 @@ final class OrderFulfillmentSettings
     }
 
     /**
-     * @return array{enabled: bool, modules: array<string, bool>}
+     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>}
      */
     public static function defaults(): array
     {
@@ -76,14 +93,48 @@ final class OrderFulfillmentSettings
                 'production' => false,
                 'customer_status' => false,
             ],
+            'board_columns' => self::BOARD_COLUMN_KEYS,
         ];
+    }
+
+    /**
+     * Fehlende Spaltenwahl zeigt alle Stände. Eine leere Wahl bleibt leer.
+     * Unbekannte Schlüssel fallen weg. Die Reihenfolge bleibt die der Stände.
+     *
+     * @return list<string>
+     */
+    public static function normalizeBoardColumns(mixed $raw): array
+    {
+        if (!is_array($raw)) {
+            return self::BOARD_COLUMN_KEYS;
+        }
+
+        $wanted = [];
+        foreach ($raw as $key) {
+            if (!is_string($key) && !is_int($key)) {
+                continue;
+            }
+            $key = strtolower(trim((string) $key));
+            if (in_array($key, self::BOARD_COLUMN_KEYS, true)) {
+                $wanted[$key] = true;
+            }
+        }
+
+        $columns = [];
+        foreach (self::BOARD_COLUMN_KEYS as $key) {
+            if (isset($wanted[$key])) {
+                $columns[] = $key;
+            }
+        }
+
+        return $columns;
     }
 
     /**
      * Fehlender oder leerer Speicherstand gilt als aus.
      *
      * @param array<string, mixed> $stored
-     * @return array{enabled: bool, modules: array<string, bool>}
+     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>}
      */
     public static function normalize(array $stored): array
     {
@@ -103,6 +154,9 @@ final class OrderFulfillmentSettings
                 ? self::toBool($stored['enabled'])
                 : false,
             'modules' => $modules,
+            'board_columns' => array_key_exists('board_columns', $stored)
+                ? self::normalizeBoardColumns($stored['board_columns'])
+                : self::BOARD_COLUMN_KEYS,
         ];
     }
 
@@ -126,12 +180,18 @@ final class OrderFulfillmentSettings
         unset($out['enabled'], $out['modules']);
         $out['enabled'] = !empty($input['enabled']);
         $out['modules'] = $modules;
+        if (!empty($input['board_columns_set'])) {
+            $postedColumns = $input['board_columns'] ?? [];
+            $out['board_columns'] = self::normalizeBoardColumns(is_array($postedColumns) ? $postedColumns : []);
+        } elseif (array_key_exists('board_columns', $previous)) {
+            $out['board_columns'] = self::normalizeBoardColumns($previous['board_columns']);
+        }
 
         return $out;
     }
 
     /**
-     * @return array{enabled: bool, modules: array<string, bool>}
+     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>}
      */
     public static function forForm(): array
     {
@@ -141,11 +201,21 @@ final class OrderFulfillmentSettings
     }
 
     /**
-     * @return array{enabled: bool, modules: array<string, bool>}
+     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>}
      */
     public static function config(): array
     {
         return self::forForm();
+    }
+
+    /**
+     * Sichtbare Board-Spalten. Fehlender Schlüssel zeigt alle Stände.
+     *
+     * @return list<string>
+     */
+    public static function boardColumns(): array
+    {
+        return self::config()['board_columns'];
     }
 
     public static function isEnabled(): bool

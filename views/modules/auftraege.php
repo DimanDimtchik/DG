@@ -49,6 +49,13 @@ $fmtDate = static function (string $iso): string {
 
     return $m[3] . '.' . $m[2] . '.' . $m[1];
 };
+$orderToolbar = [];
+if (OrderFulfillmentSettings::moduleEnabled('board')) {
+    $orderToolbar[] = [
+        'label' => 'Board',
+        'href' => '/app?page=auftraege-board',
+    ];
+}
 
 CrmAppScreen::make(
     'auftraege',
@@ -206,6 +213,6 @@ CrmAppScreen::make(
             ]);
         }, $orderTotal, true),
     ],
-    [],
+    $orderToolbar,
     $flash ?? null
 )->render();
