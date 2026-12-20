@@ -38,6 +38,64 @@ final class OrderJobService
     }
 
     /**
+     * Erlaubte Folgestände. Abgeschlossen nur aus Fertig oder Abgenommen.
+     * Abgebrochen und Abgeschlossen beenden den Wechsel in dieser Stufe.
+     *
+     * @return array<string, list<string>>
+     */
+    public static function allowedTransitions(): array
+    {
+        return [
+            'new' => ['planned', 'ready', 'in_progress', 'cancelled'],
+            'planned' => ['new', 'ready', 'in_progress', 'waiting', 'cancelled'],
+            'ready' => ['planned', 'in_progress', 'waiting', 'cancelled'],
+            'in_progress' => ['waiting', 'done', 'cancelled'],
+            'waiting' => ['ready', 'in_progress', 'cancelled'],
+            'done' => ['in_progress', 'accepted', 'closed', 'cancelled'],
+            'accepted' => ['done', 'closed', 'cancelled'],
+            'closed' => [],
+            'cancelled' => [],
+        ];
+    }
+
+    /**
+     * @return list<string>
+     */
+    public static function nextStatuses(string $fromStatus): array
+    {
+        $fromStatus = self::normalizeStatusFilter($fromStatus);
+        if ($fromStatus === '') {
+            return [];
+        }
+
+        return self::allowedTransitions()[$fromStatus] ?? [];
+    }
+
+    public static function canTransition(string $fromStatus, string $toStatus): bool
+    {
+        $toStatus = self::normalizeStatusFilter($toStatus);
+        if ($toStatus === '') {
+            return false;
+        }
+
+        return in_array($toStatus, self::nextStatuses($fromStatus), true);
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function nextStatusLabels(string $fromStatus): array
+    {
+        $labels = self::statusLabels();
+        $next = [];
+        foreach (self::nextStatuses($fromStatus) as $status) {
+            $next[$status] = $labels[$status] ?? $status;
+        }
+
+        return $next;
+    }
+
+    /**
      * Vorgänge für die Liste. Legt keinen Kopf an und ändert keinen Beleg.
      * Frist ist die eigene Frist, sonst das Liefer- oder Leistungsdatum des Kopfbelegs.
      *
@@ -278,7 +336,114 @@ final class OrderJobService
             'owner_user_id' => (int) ($job['owner_user_id'] ?? 0),
             'owner' => $display['owner'],
             'chain' => $chain,
+            'history' => self::historyForJob((int) $job['id']),
+            'next_statuses' => self::nextStatusLabels($status),
         ];
+    }
+
+    /**
+     * Standwechsel am Bearbeitungskopf. Schreibt ein Ereignis.
+     * Ändert keinen Belegstatus und bucht nicht.
+     *
+     * @return array<string, mixed>
+     */
+    public static function changeStatus(int $jobId, string $toStatus, ?int $userId = null): array
+    {
+        $job = self::findById($jobId);
+        if ($job === null || (int) ($job['id'] ?? 0) < 1) {
+            throw new InvalidArgumentException('Auftrag nicht gefunden.');
+        }
+
+        $fromStatus = self::normalizeStatusFilter((string) ($job['fulfillment_status'] ?? self::STATUS_NEW));
+        $toStatus = self::normalizeStatusFilter($toStatus);
+        if ($fromStatus === '') {
+            throw new InvalidArgumentException('Der bisherige Stand ist unbekannt.');
+        }
+        if ($toStatus === '') {
+            throw new InvalidArgumentException('Bitte einen gültigen Stand wählen.');
+        }
+        if ($toStatus === $fromStatus) {
+            throw new InvalidArgumentException('Der Stand ist unverändert.');
+        }
+        if ($toStatus === 'closed' && $fromStatus !== 'done' && $fromStatus !== 'accepted') {
+            throw new InvalidArgumentException('Abgeschlossen ist nur aus Fertig oder Abgenommen möglich.');
+        }
+        if (!self::canTransition($fromStatus, $toStatus)) {
+            throw new InvalidArgumentException('Dieser Standwechsel ist nicht erlaubt.');
+        }
+        if (!OrderJobRepository::eventsReady()) {
+            throw new RuntimeException('Historie ist noch nicht angelegt.');
+        }
+
+        $pdo = Database::pdo();
+        $pdo->beginTransaction();
+        try {
+            $updated = OrderJobRepository::updateFulfillmentStatus(
+                $jobId,
+                $fromStatus,
+                $toStatus,
+                $toStatus === 'closed'
+            );
+            if (!$updated) {
+                throw new RuntimeException('Der Stand hat sich inzwischen geändert.');
+            }
+            OrderJobRepository::insertEvent([
+                'job_id' => $jobId,
+                'kind' => 'status',
+                'from_value' => $fromStatus,
+                'to_value' => $toStatus,
+                'note' => '',
+                'created_by' => $userId !== null ? $userId : 0,
+            ]);
+            $pdo->commit();
+        } catch (Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $e;
+        }
+
+        $fresh = self::fileById($jobId);
+        if ($fresh === null) {
+            throw new RuntimeException('Auftrag nach dem Standwechsel nicht lesbar.');
+        }
+
+        return $fresh;
+    }
+
+    /**
+     * Historie eines Vorgangs. Standwechsel erscheinen mit deutschem Stand.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function historyForJob(int $jobId): array
+    {
+        $labels = self::statusLabels();
+        $rows = [];
+        foreach (OrderJobRepository::listEvents($jobId) as $event) {
+            $kind = (string) ($event['kind'] ?? '');
+            $from = (string) ($event['from_value'] ?? '');
+            $to = (string) ($event['to_value'] ?? '');
+            $actor = trim((string) ($event['actor_display_name'] ?? ''));
+            if ($actor === '') {
+                $actor = trim((string) ($event['actor_username'] ?? ''));
+            }
+            $rows[] = [
+                'id' => (int) ($event['id'] ?? 0),
+                'kind' => $kind,
+                'kind_label' => $kind === 'status' ? 'Stand' : 'Änderung',
+                'from_value' => $from,
+                'to_value' => $to,
+                'from_label' => $kind === 'status' ? ($labels[$from] ?? ($from !== '' ? $from : '—')) : ($from !== '' ? $from : '—'),
+                'to_label' => $kind === 'status' ? ($labels[$to] ?? ($to !== '' ? $to : '—')) : ($to !== '' ? $to : '—'),
+                'note' => (string) ($event['note'] ?? ''),
+                'created_at' => (string) ($event['created_at'] ?? ''),
+                'created_by' => (int) ($event['created_by'] ?? 0),
+                'actor' => $actor,
+            ];
+        }
+
+        return $rows;
     }
 
     /**

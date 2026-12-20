@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues zweites Auftragsprodukt · stilles Buchen · MES/SPS · Scrum · Gantt (eigener Plan [`GANTT-REST-PLAN.md`](GANTT-REST-PLAN.md)) · Kundenlogin · Branchen-Sondercode · DATEV/ELSTER ändern.
 
-Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. Nächste ID: **AB6**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
+Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. **AB6 ✅** Stand und Historie. Nächste ID: **AB7a**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
 
 ---
 
@@ -116,7 +116,7 @@ Bausteine der Welle 6 sind untereinander unabhängig. AB15b braucht AB15a. AB19b
 | AB3 | [x] 2026-12-20 Kopf aus Kette anlegen und lesen | 🟡 | `bin/auftragsbearbeitung-ab3-selftest.php` |
 | AB4 | [x] 2026-12-20 Liste | 🟡 | `bin/auftragsbearbeitung-ab4-selftest.php` |
 | AB5 | [x] 2026-12-20 Akte | 🟡 | `bin/auftragsbearbeitung-ab5-selftest.php` |
-| AB6 | [ ] Standwechsel + Historie | 🟡 | `bin/auftragsbearbeitung-ab6-selftest.php` |
+| AB6 | [x] 2026-12-20 Standwechsel + Historie | 🟡 | `bin/auftragsbearbeitung-ab6-selftest.php` |
 | AB7a | [ ] Board-Seite und Spalten | 🟡 | `bin/auftragsbearbeitung-ab7a-selftest.php` |
 | AB7b | [ ] Standwechsel an der Karte | 🟡 | `bin/auftragsbearbeitung-ab7b-selftest.php` |
 | AB8a | [ ] Überfällig in der Liste | 🟡 | `bin/auftragsbearbeitung-ab8a-selftest.php` |
@@ -141,7 +141,7 @@ Bausteine der Welle 6 sind untereinander unabhängig. AB15b braucht AB15a. AB19b
 | AB19b | [ ] Öffentliche Seite Kundenstand | 🔴 | `bin/auftragsbearbeitung-ab19b-selftest.php` |
 | AB20 | [ ] Closeout Docs + Smoke-Checkliste Mensch | 🟢 | — |
 
-Nächste freie ID: **AB6**.
+Nächste freie ID: **AB7a**.
 
 ---
 
@@ -401,6 +401,7 @@ Dateigrenze, Prompt, Selftest und Teil-IDs. Kein Feature-PHP. Erledigt mit diese
 - Ändern: `src/Order/OrderJobService.php`, `views/modules/auftrag.php`.
 - Erlaubte Wechsel, Ereigniszeile, Anzeige der Historie.
 - Selftest: Standwechsel bucht nicht und ändert `document_status` nicht. `closed` nur aus `done` oder `accepted`.
+- Erledigt.
 
 ### AB7a — Board-Seite
 

@@ -2,8 +2,8 @@
 declare(strict_types=1);
 
 /**
- * Persistenz des Bearbeitungskopfs (dg_order_jobs).
- * Ereignisse schreibt erst der Standwechsel. Kein Löschen.
+ * Persistenz des Bearbeitungskopfs (dg_order_jobs) und der Ereignisse.
+ * Historie wird nur angehängt. Kein Löschen.
  */
 final class OrderJobRepository
 {
@@ -25,6 +25,20 @@ final class OrderJobRepository
         try {
             Database::pdo()->query('SELECT 1 FROM dg_order_jobs LIMIT 1');
             Database::pdo()->query('SELECT 1 FROM dg_vouchers LIMIT 1');
+
+            return true;
+        } catch (Throwable) {
+            return false;
+        }
+    }
+
+    public static function eventsReady(): bool
+    {
+        if (!self::tablesReady()) {
+            return false;
+        }
+        try {
+            Database::pdo()->query('SELECT 1 FROM dg_order_job_events LIMIT 1');
 
             return true;
         } catch (Throwable) {
@@ -147,6 +161,124 @@ final class OrderJobRepository
         ]);
 
         return (int) Database::pdo()->lastInsertId();
+    }
+
+    /**
+     * Stand nur setzen, wenn der bisherige Stand noch gilt.
+     * closed_at wird beim Abschluss gesetzt und sonst nicht geleert.
+     */
+    public static function updateFulfillmentStatus(
+        int $jobId,
+        string $fromStatus,
+        string $toStatus,
+        bool $markClosed
+    ): bool {
+        self::ensureReady();
+        if (!self::tablesReady() || $jobId < 1 || $fromStatus === '' || $toStatus === '') {
+            return false;
+        }
+
+        $stmt = Database::pdo()->prepare(
+            'UPDATE dg_order_jobs
+             SET fulfillment_status = :to_status,
+                 closed_at = CASE WHEN :mark_closed = 1 THEN CURRENT_TIMESTAMP ELSE closed_at END
+             WHERE id = :id AND fulfillment_status = :from_status'
+        );
+        $stmt->bindValue('to_status', $toStatus);
+        $stmt->bindValue('mark_closed', $markClosed ? 1 : 0, PDO::PARAM_INT);
+        $stmt->bindValue('id', $jobId, PDO::PARAM_INT);
+        $stmt->bindValue('from_status', $fromStatus);
+        $stmt->execute();
+
+        return $stmt->rowCount() === 1;
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     */
+    public static function insertEvent(array $row): int
+    {
+        self::ensureReady();
+        if (!self::eventsReady()) {
+            throw new RuntimeException('Historie ist noch nicht angelegt.');
+        }
+
+        $jobId = (int) ($row['job_id'] ?? 0);
+        if ($jobId < 1) {
+            throw new InvalidArgumentException('Vorgang fehlt.');
+        }
+
+        $createdBy = (int) ($row['created_by'] ?? 0);
+        $stmt = Database::pdo()->prepare(
+            'INSERT INTO dg_order_job_events (
+                job_id, kind, from_value, to_value, note, created_by
+            ) VALUES (
+                :job_id, :kind, :from_value, :to_value, :note, :created_by
+            )'
+        );
+        $stmt->execute([
+            'job_id' => $jobId,
+            'kind' => trim((string) ($row['kind'] ?? '')),
+            'from_value' => trim((string) ($row['from_value'] ?? '')),
+            'to_value' => trim((string) ($row['to_value'] ?? '')),
+            'note' => trim((string) ($row['note'] ?? '')),
+            'created_by' => $createdBy > 0 ? $createdBy : null,
+        ]);
+
+        return (int) Database::pdo()->lastInsertId();
+    }
+
+    /**
+     * Ereignisse eines Vorgangs, älteste zuerst. Kein Löschen.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function listEvents(int $jobId): array
+    {
+        self::ensureReady();
+        if (!self::eventsReady() || $jobId < 1) {
+            return [];
+        }
+
+        $stmt = Database::pdo()->prepare(
+            'SELECT
+                e.id,
+                e.job_id,
+                e.kind,
+                e.from_value,
+                e.to_value,
+                e.note,
+                e.created_at,
+                e.created_by,
+                u.display_name AS actor_display_name,
+                u.username AS actor_username
+             FROM dg_order_job_events e
+             LEFT JOIN dg_users u ON u.id = e.created_by
+             WHERE e.job_id = :job_id
+             ORDER BY e.created_at ASC, e.id ASC'
+        );
+        $stmt->execute(['job_id' => $jobId]);
+
+        $rows = [];
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $rows[] = [
+                'id' => (int) ($row['id'] ?? 0),
+                'job_id' => (int) ($row['job_id'] ?? 0),
+                'kind' => (string) ($row['kind'] ?? ''),
+                'from_value' => (string) ($row['from_value'] ?? ''),
+                'to_value' => (string) ($row['to_value'] ?? ''),
+                'note' => (string) ($row['note'] ?? ''),
+                'created_at' => (string) ($row['created_at'] ?? ''),
+                'created_by' => (int) ($row['created_by'] ?? 0),
+                'actor_display_name' => (string) ($row['actor_display_name'] ?? ''),
+                'actor_username' => (string) ($row['actor_username'] ?? ''),
+            ];
+        }
+
+        return $rows;
     }
 
     /**

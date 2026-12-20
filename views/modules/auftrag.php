@@ -1,6 +1,6 @@
 <?php
 /**
- * Akte der Auftragsbearbeitung. Nur Anzeige. Kein Standwechsel.
+ * Akte der Auftragsbearbeitung. Standwechsel und Historie. Kein Belegformular.
  *
  * @var array<string, mixed>|null $orderJobFile
  * @var bool $orderJobCanOpenVoucher
@@ -10,6 +10,8 @@
  */
 $file = is_array($orderJobFile ?? null) ? $orderJobFile : [];
 $chain = is_array($file['chain'] ?? null) ? $file['chain'] : [];
+$history = is_array($file['history'] ?? null) ? $file['history'] : [];
+$nextStatuses = is_array($file['next_statuses'] ?? null) ? $file['next_statuses'] : [];
 $canOpenVoucher = !empty($orderJobCanOpenVoucher);
 $canOpenContact = !empty($orderJobCanOpenContact);
 $number = trim((string) ($file['number'] ?? ''));
@@ -18,6 +20,7 @@ $customer = trim((string) ($file['customer'] ?? ''));
 $owner = trim((string) ($file['owner'] ?? ''));
 $statusLabel = trim((string) ($file['status_label'] ?? ''));
 $contactId = (int) ($file['contact_id'] ?? 0);
+$jobId = (int) ($file['id'] ?? 0);
 $heading = $title !== '' ? $title : ($number !== '' ? $number : 'Auftrag');
 $fmtDate = static function (string $iso): string {
     if (preg_match('/^(\d{4})-(\d{2})-(\d{2})/', $iso, $m) !== 1) {
@@ -25,6 +28,13 @@ $fmtDate = static function (string $iso): string {
     }
 
     return $m[3] . '.' . $m[2] . '.' . $m[1];
+};
+$fmtDateTime = static function (string $iso) use ($fmtDate): string {
+    if (preg_match('/^(\d{4}-\d{2}-\d{2})[ T](\d{2}):(\d{2})/', $iso, $m) === 1) {
+        return $fmtDate($m[1]) . ' ' . $m[2] . ':' . $m[3];
+    }
+
+    return $fmtDate($iso);
 };
 ?>
 <div class="dg-wrap">
@@ -37,7 +47,7 @@ $fmtDate = static function (string $iso): string {
           'label' => 'Zurück zu Aufträgen',
       ]); ?>
       <h1 class="dg-page-title"><?= View::escape($heading) ?></h1>
-      <p class="dg-lead">Kopf, Kunde, Frist und Belege dieses Auftrags.</p>
+      <p class="dg-lead">Kopf, Kunde, Frist, Stand und Belege dieses Auftrags.</p>
     </div>
     <?php if ($canOpenContact && $contactId > 0 && $file !== []) : ?>
       <div class="dg-toolbar">
@@ -69,6 +79,82 @@ $fmtDate = static function (string $iso): string {
           <dt>Verantwortlich</dt>
           <dd><?= View::escape($owner !== '' ? $owner : '—') ?></dd>
         </dl>
+      </section>
+
+      <section class="dg-panel">
+        <h2 class="dg-subsection-title">Stand ändern</h2>
+        <p class="dg-field-hint">Der Belegstatus in der Buchhaltung bleibt unverändert. Der Wechsel bucht nicht.</p>
+        <?php if ($nextStatuses === []) : ?>
+          <p class="dg-field-hint">Für diesen Stand gibt es keinen weiteren Wechsel.</p>
+        <?php else : ?>
+          <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>">
+            <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+            <input type="hidden" name="id" value="<?= $jobId ?>">
+            <input type="hidden" name="order_job_status_save" value="1">
+            <div class="dg-form-grid">
+              <label class="dg-field">
+                <span>Neuer Stand</span>
+                <select name="fulfillment_status" required>
+                  <?php foreach ($nextStatuses as $key => $label) : ?>
+                    <option value="<?= View::escape((string) $key) ?>"><?= View::escape((string) $label) ?></option>
+                  <?php endforeach; ?>
+                </select>
+              </label>
+            </div>
+            <div class="dg-form-actions">
+              <button type="submit" class="dg-button dg-button--primary">Stand speichern</button>
+            </div>
+          </form>
+        <?php endif; ?>
+      </section>
+
+      <section class="dg-panel">
+        <h2 class="dg-subsection-title">Historie</h2>
+        <p class="dg-field-hint">Jeder Standwechsel bleibt mit Person und Zeitpunkt lesbar.</p>
+        <?php
+          CrmDataTable::make(
+              [
+                  [
+                      'key' => 'created_at',
+                      'label' => 'Wann',
+                      'cell' => static function (array $row) use ($fmtDateTime): string {
+                          return View::escape($fmtDateTime((string) ($row['created_at'] ?? '')));
+                      },
+                  ],
+                  [
+                      'key' => 'actor',
+                      'label' => 'Wer',
+                      'cell' => static function (array $row): string {
+                          $actor = trim((string) ($row['actor'] ?? ''));
+
+                          return View::escape($actor !== '' ? $actor : '—');
+                      },
+                  ],
+                  [
+                      'key' => 'from_label',
+                      'label' => 'Von',
+                      'cell' => static function (array $row): string {
+                          $from = trim((string) ($row['from_label'] ?? ''));
+
+                          return View::escape($from !== '' ? $from : '—');
+                      },
+                  ],
+                  [
+                      'key' => 'to_label',
+                      'label' => 'Nach',
+                      'cell' => static function (array $row): string {
+                          $to = trim((string) ($row['to_label'] ?? ''));
+
+                          return View::escape($to !== '' ? $to : '—');
+                      },
+                  ],
+              ],
+              $history,
+              null,
+              'Noch keine Änderung.',
+              false
+          )->render();
+        ?>
       </section>
 
       <section class="dg-panel">
