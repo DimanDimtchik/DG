@@ -1,12 +1,13 @@
 <?php
 /**
- * Akte der Auftragsbearbeitung. Standwechsel und Historie. Kein Belegformular.
+ * Akte der Auftragsbearbeitung. Standwechsel, Historie und Umsatz. Kein Belegformular.
  *
  * @var array<string, mixed>|null $orderJobFile
  * @var bool $orderJobCanOpenVoucher
  * @var bool $orderJobCanOpenContact
  * @var array{type: string, message: string}|null $flash
  * @var bool $dbConnected
+ * @var User|null $user
  */
 $file = is_array($orderJobFile ?? null) ? $orderJobFile : [];
 $chain = is_array($file['chain'] ?? null) ? $file['chain'] : [];
@@ -25,6 +26,14 @@ $statusLabel = $statusKey !== ''
 $contactId = (int) ($file['contact_id'] ?? 0);
 $jobId = (int) ($file['id'] ?? 0);
 $heading = $title !== '' ? $title : ($number !== '' ? $number : 'Auftrag');
+$orderJobUser = ($user ?? null) instanceof User
+    ? $user
+    : (class_exists('AuthService') ? AuthService::user() : null);
+$showResult = $file !== [] && OrderJobResultService::canSeeCard($orderJobUser);
+$orderJobResult = $showResult && $jobId > 0 ? OrderJobResultService::forJob($jobId) : null;
+$fmtMoney = static function (float $amount): string {
+    return VoucherRepository::formatMoney($amount) . ' €';
+};
 $fmtDate = static function (string $iso): string {
     if (preg_match('/^(\d{4})-(\d{2})-(\d{2})/', $iso, $m) !== 1) {
         return $iso !== '' ? $iso : '—';
@@ -83,6 +92,76 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
           <dd><?= View::escape($owner !== '' ? $owner : '—') ?></dd>
         </dl>
       </section>
+
+      <?php if ($showResult && is_array($orderJobResult)) : ?>
+        <?php $revenueLines = is_array($orderJobResult['revenue_lines'] ?? null) ? $orderJobResult['revenue_lines'] : []; ?>
+        <section class="dg-panel">
+          <h2 class="dg-subsection-title">Umsatz</h2>
+          <p class="dg-field-hint">Nachkalkulation, keine Buchung. Betriebswirtschaftlich, nicht die Umsatzsteuer-Voranmeldung.</p>
+          <dl class="dg-dl">
+            <dt>Umsatz netto</dt>
+            <dd><?= View::escape($fmtMoney((float) ($orderJobResult['revenue'] ?? 0))) ?></dd>
+            <dt>Material</dt>
+            <dd><?= View::escape((string) ($orderJobResult['material_label'] ?? OrderJobResultService::NOT_RECORDED)) ?></dd>
+            <dt>Personalkosten</dt>
+            <dd><?= View::escape((string) ($orderJobResult['labor_label'] ?? OrderJobResultService::NOT_RECORDED)) ?></dd>
+            <?php if (!empty($orderJobResult['machine_visible'])) : ?>
+              <dt>Maschinenkosten</dt>
+              <dd><?= View::escape((string) ($orderJobResult['machine_label'] ?? OrderJobResultService::NOT_RECORDED)) ?></dd>
+            <?php endif; ?>
+            <dt>Ergebnis</dt>
+            <dd><?= View::escape((string) ($orderJobResult['result_label'] ?? OrderJobResultService::INCOMPLETE)) ?></dd>
+          </dl>
+          <p class="dg-field-hint">Kosten sind noch nicht erfasst. Fehlende Kosten zählen nicht als null.</p>
+          <?php
+            CrmDataTable::make(
+                [
+                    [
+                        'key' => 'kind_label',
+                        'label' => 'Beleg',
+                        'cell' => static function (array $line): string {
+                            $kindLabel = trim((string) ($line['kind_label'] ?? ''));
+
+                            return View::escape($kindLabel !== '' ? $kindLabel : 'Beleg');
+                        },
+                    ],
+                    [
+                        'key' => 'number',
+                        'label' => 'Nummer',
+                        'cell' => static function (array $line): string {
+                            $lineNumber = trim((string) ($line['number'] ?? ''));
+
+                            return View::escape($lineNumber !== '' ? $lineNumber : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'signed_net',
+                        'label' => 'Netto',
+                        'num' => true,
+                        'cell' => static function (array $line) use ($fmtMoney): string {
+                            return View::escape($fmtMoney((float) ($line['signed_net'] ?? 0)));
+                        },
+                    ],
+                ],
+                $revenueLines,
+                null,
+                'Noch kein gebuchter Umsatz.',
+                false,
+                static function (array $line) use ($canOpenVoucher): string {
+                    $voucherId = (int) ($line['id'] ?? 0);
+                    if (!$canOpenVoucher || $voucherId < 1) {
+                        return '—';
+                    }
+
+                    return CrmDataTable::actionButton(
+                        'Öffnen',
+                        '/app?page=buchhaltung-beleg-form&action=edit&id=' . $voucherId
+                    );
+                }
+            )->render();
+          ?>
+        </section>
+      <?php endif; ?>
 
       <section class="dg-panel">
         <h2 class="dg-subsection-title">Stand ändern</h2>
