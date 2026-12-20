@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues zweites Auftragsprodukt · stilles Buchen · MES/SPS · Scrum · Gantt (eigener Plan [`GANTT-REST-PLAN.md`](GANTT-REST-PLAN.md)) · Kundenlogin · Branchen-Sondercode · DATEV/ELSTER ändern.
 
-Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB0c ✅** Katalog der Bearbeitungsstände geplant. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. **AB6 ✅** Stand und Historie. **AB7a ✅** Board-Seite und Spalten. **AB7b ✅** Standwechsel an der Karte. **AB7c ✅** Katalog der Stände in den Einstellungen. Nächste ID: **AB7d**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
+Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB0c ✅** Katalog der Bearbeitungsstände geplant. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. **AB6 ✅** Stand und Historie. **AB7a ✅** Board-Seite und Spalten. **AB7b ✅** Standwechsel an der Karte. **AB7c ✅** Katalog der Stände in den Einstellungen. **AB7d ✅** Liste, Akte und Board lesen den Katalog. Nächste ID: **AB7e**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
 
 ---
 
@@ -122,7 +122,7 @@ Bausteine der Welle 6 sind untereinander unabhängig. AB15b braucht AB15a. AB19b
 | AB7a | [x] 2026-12-20 Board-Seite und Spalten | 🟡 | `bin/auftragsbearbeitung-ab7a-selftest.php` |
 | AB7b | [x] 2026-12-20 Standwechsel an der Karte | 🟡 | `bin/auftragsbearbeitung-ab7b-selftest.php` |
 | AB7c | [x] 2026-12-20 Katalog der Stände in den Einstellungen | 🟡 | `bin/auftragsbearbeitung-ab7c-selftest.php` |
-| AB7d | [ ] Liste, Akte und Board lesen den Katalog | 🟡 | `bin/auftragsbearbeitung-ab7d-selftest.php` |
+| AB7d | [x] 2026-12-20 Liste, Akte und Board lesen den Katalog | 🟡 | `bin/auftragsbearbeitung-ab7d-selftest.php` |
 | AB7e | [ ] Wechsel und Abschluss über die Rolle des Standes | 🟡 | `bin/auftragsbearbeitung-ab7e-selftest.php` |
 | AB8a | [ ] Überfällig in der Liste | 🟡 | `bin/auftragsbearbeitung-ab8a-selftest.php` |
 | AB8b | [ ] Hinweis im Handlungsbedarf | 🟡 | `bin/auftragsbearbeitung-ab8b-selftest.php` |
@@ -146,7 +146,7 @@ Bausteine der Welle 6 sind untereinander unabhängig. AB15b braucht AB15a. AB19b
 | AB19b | [ ] Öffentliche Seite Kundenstand | 🔴 | `bin/auftragsbearbeitung-ab19b-selftest.php` |
 | AB20 | [ ] Closeout Docs + Smoke-Checkliste Mensch | 🟢 | — |
 
-Nächste freie ID: **AB7d**.
+Nächste freie ID: **AB7e**.
 
 ---
 
@@ -454,6 +454,7 @@ Bearbeitungsstände sind in den Einstellungen pflegbar. Mini-IDs AB7c, AB7d, AB7
 - Ausgeblendeter Stand bleibt in der Liste und in der Historie lesbar. Auf dem Board fehlt seine Spalte.
 - Unbekannter gespeicherter Schlüssel bleibt sichtbar als unbekannter Stand. Kein stilles Umschreiben.
 - Wechselregeln der eigenen Stände erst AB7e. AB7d zeigt den Stand. AB7e erlaubt den Wechsel.
+- Erledigt.
 
 ### AB7e — Wechsel nach Rolle
 

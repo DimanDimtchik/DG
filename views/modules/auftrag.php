@@ -18,7 +18,10 @@ $number = trim((string) ($file['number'] ?? ''));
 $title = trim((string) ($file['title'] ?? ''));
 $customer = trim((string) ($file['customer'] ?? ''));
 $owner = trim((string) ($file['owner'] ?? ''));
-$statusLabel = trim((string) ($file['status_label'] ?? ''));
+$statusKey = trim((string) ($file['fulfillment_status'] ?? ''));
+$statusLabel = $statusKey !== ''
+    ? OrderJobService::catalogStatusLabel($statusKey)
+    : trim((string) ($file['status_label'] ?? ''));
 $contactId = (int) ($file['contact_id'] ?? 0);
 $jobId = (int) ($file['id'] ?? 0);
 $heading = $title !== '' ? $title : ($number !== '' ? $number : 'Auftrag');

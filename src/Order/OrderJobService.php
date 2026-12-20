@@ -33,8 +33,112 @@ final class OrderJobService
     public static function normalizeStatusFilter(string $status): string
     {
         $status = strtolower(trim($status));
+        if ($status === '') {
+            return '';
+        }
 
-        return isset(self::statusLabels()[$status]) ? $status : '';
+        return isset(self::catalogStatusLabels()[$status]) ? $status : '';
+    }
+
+    /**
+     * Katalog der Instanz. Fehlen lesbare Einstellungen, gilt der Startkatalog.
+     * Liest nur. Schreibt keinen gespeicherten Stand um.
+     *
+     * @return list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>
+     */
+    public static function statusCatalog(): array
+    {
+        try {
+            $config = OrderFulfillmentSettings::config();
+            $catalog = $config['status_catalog'] ?? null;
+            if (is_array($catalog) && $catalog !== []) {
+                return $catalog;
+            }
+        } catch (Throwable) {
+            // Ohne lesbare Einstellungen bleibt der Startkatalog.
+        }
+
+        return OrderFulfillmentSettings::startCatalog();
+    }
+
+    /**
+     * Bezeichnungen in Katalogreihenfolge. Ausgeblendete Stände bleiben lesbar.
+     *
+     * @return array<string, string>
+     */
+    public static function catalogStatusLabels(): array
+    {
+        $labels = [];
+        foreach (self::statusCatalog() as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $key = strtolower(trim((string) ($row['key'] ?? '')));
+            if ($key === '' || isset($labels[$key])) {
+                continue;
+            }
+            $label = trim((string) ($row['label'] ?? ''));
+            $labels[$key] = $label !== '' ? $label : $key;
+        }
+
+        return $labels !== [] ? $labels : self::statusLabels();
+    }
+
+    /**
+     * Sichtbare Board-Spalten in Katalogreihenfolge.
+     * Ausgeblendet oder auf dem Board abgewählt: keine Spalte.
+     *
+     * @return list<string>
+     */
+    public static function boardCatalogColumns(): array
+    {
+        $columns = [];
+        foreach (self::statusCatalog() as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            if (!empty($row['hidden']) || empty($row['board_visible'])) {
+                continue;
+            }
+            $key = strtolower(trim((string) ($row['key'] ?? '')));
+            if ($key === '' || in_array($key, $columns, true)) {
+                continue;
+            }
+            $columns[] = $key;
+        }
+
+        return $columns;
+    }
+
+    /**
+     * Anzeige eines gespeicherten Standes. Unbekannter Schlüssel heißt unbekannter Stand.
+     * Der gespeicherte Schlüssel bleibt unverändert.
+     */
+    public static function catalogStatusLabel(string $status): string
+    {
+        $status = strtolower(trim($status));
+        if ($status === '') {
+            return '';
+        }
+        $labels = self::catalogStatusLabels();
+        if (isset($labels[$status])) {
+            return $labels[$status];
+        }
+
+        return 'Unbekannter Stand';
+    }
+
+    /**
+     * Schlüssel für die Board-Gruppierung. Kein stilles Umschreiben auf einen Katalogstand.
+     */
+    private static function boardStatusKey(string $status): string
+    {
+        $status = strtolower(trim($status));
+        if ($status === '' || !preg_match('/^[a-z][a-z0-9_]{0,39}$/', $status)) {
+            return '';
+        }
+
+        return $status;
     }
 
     /**
@@ -86,10 +190,10 @@ final class OrderJobService
      */
     public static function nextStatusLabels(string $fromStatus): array
     {
-        $labels = self::statusLabels();
         $next = [];
         foreach (self::nextStatuses($fromStatus) as $status) {
-            $next[$status] = $labels[$status] ?? $status;
+            $label = self::catalogStatusLabel($status);
+            $next[$status] = $label !== '' ? $label : $status;
         }
 
         return $next;
@@ -156,7 +260,6 @@ final class OrderJobService
             return [];
         }
 
-        $labels = self::statusLabels();
         $rows = [];
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
             if (!is_array($row)) {
@@ -178,7 +281,7 @@ final class OrderJobService
                 'number' => $number,
                 'customer' => self::contactLabel($row),
                 'fulfillment_status' => $jobStatus,
-                'status_label' => $labels[$jobStatus] ?? $jobStatus,
+                'status_label' => self::catalogStatusLabel($jobStatus),
                 'due_date' => $due,
                 'owner_user_id' => (int) ($row['owner_user_id'] ?? 0),
                 'owner' => self::ownerLabel($row),
@@ -202,7 +305,7 @@ final class OrderJobService
     {
         $grouped = [];
         foreach ($columns as $column) {
-            $status = self::normalizeStatusFilter((string) $column);
+            $status = self::boardStatusKey((string) $column);
             if ($status === '' || isset($grouped[$status])) {
                 continue;
             }
@@ -213,7 +316,7 @@ final class OrderJobService
             if (!is_array($job)) {
                 continue;
             }
-            $status = self::normalizeStatusFilter((string) ($job['fulfillment_status'] ?? ''));
+            $status = self::boardStatusKey((string) ($job['fulfillment_status'] ?? ''));
             if ($status === '' || !array_key_exists($status, $grouped)) {
                 continue;
             }
@@ -292,7 +395,6 @@ final class OrderJobService
 
         $rootId = (int) ($job['root_voucher_id'] ?? 0);
         $root = $rootId > 0 ? OrderJobRepository::findVoucher($rootId) : null;
-        $labels = self::statusLabels();
         $status = (string) ($job['fulfillment_status'] ?? self::STATUS_NEW);
         $due = trim((string) ($job['due_date'] ?? ''));
         if ($due === '' && is_array($root)) {
@@ -365,7 +467,7 @@ final class OrderJobService
             'title' => $title,
             'customer' => $display['customer'],
             'fulfillment_status' => $status,
-            'status_label' => $labels[$status] ?? $status,
+            'status_label' => self::catalogStatusLabel($status),
             'due_date' => $due,
             'owner_user_id' => (int) ($job['owner_user_id'] ?? 0),
             'owner' => $display['owner'],
@@ -453,12 +555,17 @@ final class OrderJobService
      */
     public static function historyForJob(int $jobId): array
     {
-        $labels = self::statusLabels();
         $rows = [];
         foreach (OrderJobRepository::listEvents($jobId) as $event) {
             $kind = (string) ($event['kind'] ?? '');
             $from = (string) ($event['from_value'] ?? '');
             $to = (string) ($event['to_value'] ?? '');
+            $fromLabel = $from !== '' ? $from : '—';
+            $toLabel = $to !== '' ? $to : '—';
+            if ($kind === 'status') {
+                $fromLabel = $from !== '' ? self::catalogStatusLabel($from) : '—';
+                $toLabel = $to !== '' ? self::catalogStatusLabel($to) : '—';
+            }
             $actor = trim((string) ($event['actor_display_name'] ?? ''));
             if ($actor === '') {
                 $actor = trim((string) ($event['actor_username'] ?? ''));
@@ -469,8 +576,8 @@ final class OrderJobService
                 'kind_label' => $kind === 'status' ? 'Stand' : 'Änderung',
                 'from_value' => $from,
                 'to_value' => $to,
-                'from_label' => $kind === 'status' ? ($labels[$from] ?? ($from !== '' ? $from : '—')) : ($from !== '' ? $from : '—'),
-                'to_label' => $kind === 'status' ? ($labels[$to] ?? ($to !== '' ? $to : '—')) : ($to !== '' ? $to : '—'),
+                'from_label' => $fromLabel,
+                'to_label' => $toLabel,
                 'note' => (string) ($event['note'] ?? ''),
                 'created_at' => (string) ($event['created_at'] ?? ''),
                 'created_by' => (int) ($event['created_by'] ?? 0),
