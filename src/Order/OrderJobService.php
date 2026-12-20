@@ -11,6 +11,158 @@ final class OrderJobService
     public const STATUS_NEW = 'new';
 
     /**
+     * Sichtbare Bearbeitungsstände. Getrennt vom Belegstatus.
+     *
+     * @return array<string, string>
+     */
+    public static function statusLabels(): array
+    {
+        return [
+            'new' => 'Neu',
+            'planned' => 'Geplant',
+            'ready' => 'Bereit',
+            'in_progress' => 'In Arbeit',
+            'waiting' => 'Wartet',
+            'done' => 'Fertig',
+            'accepted' => 'Abgenommen',
+            'closed' => 'Abgeschlossen',
+            'cancelled' => 'Abgebrochen',
+        ];
+    }
+
+    public static function normalizeStatusFilter(string $status): string
+    {
+        $status = strtolower(trim($status));
+
+        return isset(self::statusLabels()[$status]) ? $status : '';
+    }
+
+    /**
+     * Vorgänge für die Liste. Legt keinen Kopf an und ändert keinen Beleg.
+     * Frist ist die eigene Frist, sonst das Liefer- oder Leistungsdatum des Kopfbelegs.
+     *
+     * @param array{status?: string, own?: bool, user_id?: int} $filter
+     * @return list<array<string, mixed>>
+     */
+    public static function listJobs(array $filter = []): array
+    {
+        OrderJobRepository::ensureReady();
+        if (!OrderJobRepository::tablesReady()) {
+            return [];
+        }
+
+        $status = self::normalizeStatusFilter((string) ($filter['status'] ?? ''));
+        $own = !empty($filter['own']);
+        $userId = (int) ($filter['user_id'] ?? 0);
+        if ($own && $userId < 1) {
+            return [];
+        }
+
+        $sql = 'SELECT
+                j.id,
+                j.root_voucher_id,
+                j.contact_id,
+                j.fulfillment_status,
+                j.owner_user_id,
+                j.due_date,
+                j.title,
+                v.invoice_number,
+                v.delivery_date,
+                v.description,
+                c.company_name,
+                c.display_name AS contact_display_name,
+                c.first_name,
+                c.last_name,
+                u.display_name AS owner_display_name,
+                u.username AS owner_username
+             FROM dg_order_jobs j
+             LEFT JOIN dg_vouchers v ON v.id = j.root_voucher_id
+             LEFT JOIN dg_contacts c ON c.id = j.contact_id
+             LEFT JOIN dg_users u ON u.id = j.owner_user_id
+             WHERE 1 = 1';
+        $params = [];
+        if ($status !== '') {
+            $sql .= ' AND j.fulfillment_status = :status';
+            $params['status'] = $status;
+        }
+        if ($own) {
+            $sql .= ' AND j.owner_user_id = :owner';
+            $params['owner'] = $userId;
+        }
+        $sql .= ' ORDER BY j.id DESC';
+
+        try {
+            $stmt = Database::pdo()->prepare($sql);
+            $stmt->execute($params);
+        } catch (Throwable) {
+            return [];
+        }
+
+        $labels = self::statusLabels();
+        $rows = [];
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $jobStatus = (string) ($row['fulfillment_status'] ?? self::STATUS_NEW);
+            $due = trim((string) ($row['due_date'] ?? ''));
+            if ($due === '') {
+                $due = trim((string) ($row['delivery_date'] ?? ''));
+            }
+            $number = trim((string) ($row['invoice_number'] ?? ''));
+            if ($number === '') {
+                $rootId = (int) ($row['root_voucher_id'] ?? 0);
+                $number = $rootId > 0 ? (string) $rootId : '';
+            }
+            $rows[] = [
+                'id' => (int) ($row['id'] ?? 0),
+                'root_voucher_id' => (int) ($row['root_voucher_id'] ?? 0),
+                'number' => $number,
+                'customer' => self::contactLabel($row),
+                'fulfillment_status' => $jobStatus,
+                'status_label' => $labels[$jobStatus] ?? $jobStatus,
+                'due_date' => $due,
+                'owner_user_id' => (int) ($row['owner_user_id'] ?? 0),
+                'owner' => self::ownerLabel($row),
+                'title' => trim((string) ($row['title'] ?? '')),
+            ];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     */
+    private static function contactLabel(array $row): string
+    {
+        $company = trim((string) ($row['company_name'] ?? ''));
+        if ($company !== '') {
+            return $company;
+        }
+        $display = trim((string) ($row['contact_display_name'] ?? ''));
+        if ($display !== '') {
+            return $display;
+        }
+        $person = trim((string) ($row['first_name'] ?? '') . ' ' . (string) ($row['last_name'] ?? ''));
+
+        return $person;
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     */
+    private static function ownerLabel(array $row): string
+    {
+        $display = trim((string) ($row['owner_display_name'] ?? ''));
+        if ($display !== '') {
+            return $display;
+        }
+
+        return trim((string) ($row['owner_username'] ?? ''));
+    }
+
+    /**
      * Vorhandenen Kopf der Kette lesen. Legt nichts an.
      *
      * @return array<string, mixed>|null

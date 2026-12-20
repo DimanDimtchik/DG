@@ -115,8 +115,6 @@ assertAb1c(
 $view = (string) file_get_contents(DG_ROOT . '/views/modules/auftraege.php');
 assertAb1c(str_contains($view, 'class="dg-wrap"'), 'Zugangseite nutzt dg-wrap');
 assertAb1c(str_contains($view, 'dg-page-title'), 'Zugangseite nutzt dg-page-title');
-assertAb1c(str_contains($view, 'Die Liste folgt.'), 'Zugangseite sagt, dass die Liste folgt');
-assertAb1c(!str_contains($view, 'dg-table'), 'Zugangseite zeigt keine Vorgangsliste');
 assertAb1c(!preg_match('/\bAB1[a-c]?\b/', $view), 'Zugangseite ohne Plan-Codes');
 
 $index = (string) file_get_contents(DG_ROOT . '/index.php');
