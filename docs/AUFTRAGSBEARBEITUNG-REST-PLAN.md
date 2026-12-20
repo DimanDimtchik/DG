@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues zweites Auftragsprodukt · stilles Buchen · MES/SPS · Scrum · Gantt (eigener Plan [`GANTT-REST-PLAN.md`](GANTT-REST-PLAN.md)) · Kundenlogin · Branchen-Sondercode · DATEV/ELSTER ändern.
 
-Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. Nächste ID: **AB2**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
+Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. Nächste ID: **AB3**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
 
 ---
 
@@ -112,7 +112,7 @@ Bausteine der Welle 6 sind untereinander unabhängig. AB15b braucht AB15a. AB19b
 | AB1a | [x] 2026-12-19 Schalter und Bausteine | 🟡 | `bin/auftragsbearbeitung-ab1a-selftest.php` |
 | AB1b | [x] 2026-12-20 Recht `auftragsbearbeitung` | 🔴 | `bin/auftragsbearbeitung-ab1b-selftest.php` |
 | AB1c | [x] 2026-12-20 Menü und Zugang | 🟡 | `bin/auftragsbearbeitung-ab1c-selftest.php` |
-| AB2 | [ ] Schema Kopf + Ereignisse | 🟡 | `bin/auftragsbearbeitung-ab2-selftest.php` |
+| AB2 | [x] 2026-12-20 Schema Kopf + Ereignisse, Migration `176_order_jobs.sql` | 🟡 | `bin/auftragsbearbeitung-ab2-selftest.php` |
 | AB3 | [ ] Kopf aus Kette anlegen und lesen | 🟡 | `bin/auftragsbearbeitung-ab3-selftest.php` |
 | AB4 | [ ] Liste | 🟡 | `bin/auftragsbearbeitung-ab4-selftest.php` |
 | AB5 | [ ] Akte | 🟡 | `bin/auftragsbearbeitung-ab5-selftest.php` |
@@ -141,7 +141,7 @@ Bausteine der Welle 6 sind untereinander unabhängig. AB15b braucht AB15a. AB19b
 | AB19b | [ ] Öffentliche Seite Kundenstand | 🔴 | `bin/auftragsbearbeitung-ab19b-selftest.php` |
 | AB20 | [ ] Closeout Docs + Smoke-Checkliste Mensch | 🟢 | — |
 
-Nächste freie ID: **AB2**.
+Nächste freie ID: **AB3**.
 
 ---
 
@@ -253,27 +253,36 @@ Die Instanz darf Spalten für das Board ausblenden. Ausgeblendet heißt nicht ge
 
 ---
 
-## Speichermodell (für AB2, noch keine Migration)
+## Speichermodell (AB2 — Migration `176_order_jobs.sql`)
 
-Namen sind Vorgabe für die Migration. Spalten dürfen in der bauenden Mini-ID nur enger werden, wenn der Plan das dort nachzieht.
+Namen sind Vorgabe. Spalten der späteren Tabellen dürfen in der bauenden Mini-ID nur enger werden, wenn der Plan das dort nachzieht.
 
-**`dg_order_jobs`** — AB2
+**`dg_order_jobs`** — AB2, Migration `176_order_jobs.sql`
 
 | Feld | Zweck |
 |------|--------|
 | `id` | PK |
-| `root_voucher_id` | Kopf der Kette, unique |
-| `contact_id` | Kunde, aus dem Beleg |
-| `fulfillment_status` | Bearbeitungsstand |
+| `root_voucher_id` | Kopf der Kette, unique. Löschen des Belegs ist gesperrt, solange der Kopf existiert |
+| `contact_id` | Kunde, aus dem Beleg, optional |
+| `fulfillment_status` | Bearbeitungsstand, Start `new` |
 | `owner_user_id` | verantwortlich, optional |
 | `due_date` | Frist, optional; leer = `delivery_date` des Kopfbelegs |
 | `title` | kurze Bezeichnung, leer = Belegbeschreibung |
 | `closed_at` | Abschlusszeitpunkt |
 | `created_at` / `updated_at` / `created_by` | Anlage |
 
-**`dg_order_job_events`** — AB2
+**`dg_order_job_events`** — AB2, dieselbe Migration
 
-Standwechsel, Zuweisung, Frist, Notiz. Unveränderlich. Kein DELETE aus der UI.
+| Feld | Zweck |
+|------|--------|
+| `id` | PK |
+| `job_id` | Kopf. Löschen des Kopfes ist gesperrt, solange eine Ereigniszeile existiert |
+| `kind` | `status`, `assignment`, `due_date`, `title`, `note`. Später `schedule` und `step` |
+| `from_value` / `to_value` | vorher und nachher, leer erlaubt |
+| `note` | freier Text, leer erlaubt |
+| `created_at` / `created_by` | wer und wann |
+
+Unveränderlich: kein `updated_at`. Kein DELETE aus der UI. Kein Backfill.
 
 **`dg_order_job_time`** — AB11b
 
@@ -363,9 +372,9 @@ Dateigrenze, Prompt, Selftest und Teil-IDs. Kein Feature-PHP. Erledigt mit diese
 
 ### AB2 — Schema
 
-- Neu: nächste freie Migration für `dg_order_jobs` und `dg_order_job_events`, Selftest.
+- Neu: Migration `176_order_jobs.sql` für `dg_order_jobs` und `dg_order_job_events`, Selftest.
 - Ändern: `src/Database/MigrationRunner.php` Heuristik und bekannte Migration.
-- Unique auf `root_voucher_id`. Kein Backfill. Keine UI.
+- Unique auf `root_voucher_id`. Kein Backfill. Keine UI. Erledigt.
 
 ### AB3 — Kopf aus der Kette
 

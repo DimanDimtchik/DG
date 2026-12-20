@@ -407,6 +407,12 @@ final class MigrationRunner
                 && self::hasUnitCatalogSeeds($pdo),
             '175_fixed_assets.sql' => self::tableExists($pdo, 'dg_fixed_assets')
                 && self::tableExists($pdo, 'dg_fixed_asset_events'),
+            '176_order_jobs.sql' => self::tableExists($pdo, 'dg_order_jobs')
+                && self::tableExists($pdo, 'dg_order_job_events')
+                && self::columnExists($pdo, 'dg_order_jobs', 'root_voucher_id')
+                && self::columnExists($pdo, 'dg_order_jobs', 'fulfillment_status')
+                && self::columnExists($pdo, 'dg_order_job_events', 'job_id')
+                && self::columnExists($pdo, 'dg_order_job_events', 'kind'),
             default => false,
         };
     }
@@ -585,6 +591,7 @@ final class MigrationRunner
             '171_mobile_push_devices.sql' => true,
             '173_units.sql' => true,
             '175_fixed_assets.sql' => true,
+            '176_order_jobs.sql' => true,
         ];
     }
 
