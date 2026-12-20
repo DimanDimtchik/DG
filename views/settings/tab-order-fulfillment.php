@@ -20,6 +20,8 @@ foreach ($usedStatusKeys as $usedKey) {
     $usedLookup[(string) $usedKey] = true;
 }
 $roleLabels = OrderFulfillmentSettings::roleLabels();
+$laborRate = OrderFulfillmentSettings::laborRateFromStored($settings['labor_rate'] ?? '');
+$laborRateDisplay = OrderFulfillmentSettings::laborRateDisplay($laborRate);
 ?>
 <form class="dg-form" method="post" action="<?= View::escape(SettingsRegistry::tabUrl('auftragsbearbeitung')) ?>">
   <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -68,6 +70,27 @@ $roleLabels = OrderFulfillmentSettings::roleLabels();
         <p class="dg-field-hint"><?= View::escape($hints[$key]) ?></p>
       <?php endif; ?>
     <?php endforeach; ?>
+  </section>
+
+  <section class="dg-form-section">
+    <h3 class="dg-subsection-title">Kalkulationssatz</h3>
+    <p class="dg-field-hint">
+      Satz je Stunde für die Personalkosten der Nachkalkulation.
+      Leer oder 0 bedeutet: Personalkosten nicht erfasst.
+      Einzelgehälter aus der Lohnabrechnung gehören nicht hierher.
+    </p>
+    <label class="dg-field">
+      <span>Kalkulationssatz je Stunde</span>
+      <input
+        type="text"
+        name="labor_rate"
+        class="dg-input--mid"
+        inputmode="decimal"
+        value="<?= View::escape($laborRateDisplay) ?>"
+        placeholder="leer"
+        autocomplete="off"
+      >
+    </label>
   </section>
 
   <section class="dg-form-section">

@@ -106,7 +106,7 @@ assertAb7c(isset($renamedByKey['versandweg']), 'Eigener Stand bekommt den Schlü
 assertAb7c(($renamedByKey['versandweg']['label'] ?? '') === 'Versandweg', 'Eigener Stand behält die Bezeichnung');
 assertAb7c(($renamedByKey['versandweg']['role'] ?? '') === 'open', 'Eigener Stand startet als offen');
 assertAb7c(!empty($renamedByKey['versandweg']['board_visible']), 'Eigener Stand kann auf dem Board sichtbar sein');
-assertAb7c(!array_key_exists('labor_rate', $renamed), 'Speichern legt keinen Kalkulationssatz an');
+assertAb7c(($renamed['labor_rate'] ?? '') === '42.00', 'Speichern hält den Kalkulationssatz');
 
 $again = OrderFulfillmentSettings::storedFromPost(
     [
@@ -257,7 +257,7 @@ assertAb7c(str_contains($tab, 'name="status_remove['), 'Einstellungen entfernen 
 assertAb7c(str_contains($tab, 'name="status_hidden['), 'Einstellungen blenden einen benutzten Stand aus');
 assertAb7c(str_contains($tab, 'bleibt in der Liste sichtbar'), 'Hinweis: ausgeblendete Spalte bleibt in der Liste');
 assertAb7c(str_contains($tab, 'dg-table'), 'Katalog steht in einer Tabelle');
-assertAb7c(!str_contains($tab, 'labor_rate'), 'Einstellungen zeigen noch keinen Kalkulationssatz');
+assertAb7c(str_contains($tab, 'name="labor_rate"'), 'Einstellungen zeigen den Kalkulationssatz');
 assertAb7c(!preg_match('/\bAB\d/', $tab), 'Einstellungen ohne Plan-Codes');
 assertAb7c(!str_contains($tab, 'document_status'), 'Einstellungen ändern den Belegstatus nicht');
 
