@@ -316,24 +316,13 @@ assertAb7d(!in_array($jobUnknown, $boardIds, true), 'Unbekannter Stand bekommt k
 $listIds = array_map(static fn (array $row): int => (int) $row['id'], OrderJobService::listJobs());
 assertAb7d(in_array($jobHidden, $listIds, true) && in_array($jobUnknown, $listIds, true), 'Board-Ausblendung lässt die Liste vollständig');
 
-assertAb7d(!OrderJobService::canTransition('new', 'versandweg'), 'Eigener Stand ist noch kein neuer Wechsel');
-assertAb7d(!OrderJobService::canTransition('versandweg', 'done'), 'Wechsel aus dem eigenen Stand folgt erst der späteren Regel');
+assertAb7d(OrderJobService::canTransition('new', 'versandweg'), 'Eigener offener Stand ist von Neu erreichbar');
+assertAb7d(OrderJobService::canTransition('versandweg', 'done'), 'Eigener offener Stand darf zu einem nicht beendeten Stand');
+assertAb7d(!OrderJobService::canTransition('versandweg', 'closed'), 'Eigener offener Stand darf nicht zum Abschluss');
 assertAb7d(OrderJobService::canTransition('new', 'planned'), 'Startkatalog behält den bisherigen Wechsel');
 $next = OrderJobService::nextStatusLabels('in_progress');
 assertAb7d(($next['waiting'] ?? '') === 'Rückfrage', 'Folgestand zeigt die Katalogbezeichnung');
-assertAb7d(!isset($next['versandweg']), 'Folgestände bleiben die bisherigen Wechsel');
-
-$failed = false;
-try {
-    OrderJobService::changeStatus($jobMontage, 'versandweg', 7);
-} catch (InvalidArgumentException) {
-    $failed = true;
-}
-assertAb7d($failed, 'Wechsel auf den eigenen Stand wird noch abgelehnt');
-$stillMontage = (string) Database::pdo()->query(
-    'SELECT fulfillment_status FROM dg_order_jobs WHERE id = ' . $jobMontage
-)->fetchColumn();
-assertAb7d($stillMontage === 'in_progress', 'Abgelehnter Wechsel lässt den Stand');
+assertAb7d(($next['versandweg'] ?? '') === 'Versandweg', 'Folgestände enthalten den eigenen Stand');
 
 $changed = OrderJobService::changeStatus($jobMontage, 'done', 7);
 assertAb7d(($changed['fulfillment_status'] ?? '') === 'done', 'Bisheriger Wechsel bleibt möglich');
@@ -401,7 +390,7 @@ $boardHtml = (string) ob_get_clean();
 assertAb7d(str_contains($boardHtml, 'Montage'), 'Gerendertes Board zeigt die Katalogbezeichnung');
 assertAb7d(str_contains($boardHtml, 'Versandweg'), 'Gerendertes Board zeigt den eigenen Stand');
 assertAb7d(str_contains($boardHtml, 'AU-300'), 'Gerendertes Board zeigt den Vorgang im eigenen Stand');
-assertAb7d(!str_contains($boardHtml, 'Rückfrage'), 'Gerendertes Board lässt die ausgeblendete Spalte weg');
+assertAb7d(!str_contains($boardHtml, 'Rückfrage ('), 'Gerendertes Board lässt die ausgeblendete Spalte weg');
 assertAb7d(!str_contains($boardHtml, 'AU-200'), 'Vorgang im ausgeblendeten Stand fehlt auf dem gerenderten Board');
 assertAb7d(!str_contains($boardHtml, 'AU-400'), 'Unbekannter Stand fehlt auf dem gerenderten Board');
 assertAb7d(!str_contains($boardHtml, 'name="document_status"'), 'Gerendertes Board ändert den Belegstatus nicht');

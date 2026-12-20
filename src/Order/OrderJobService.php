@@ -142,12 +142,12 @@ final class OrderJobService
     }
 
     /**
-     * Erlaubte Folgestände. Abgeschlossen nur aus Fertig oder Abgenommen.
-     * Abgebrochen und Abgeschlossen beenden den Wechsel in dieser Stufe.
+     * Wechsel des Startkatalogs aus der Stufe vor dem eigenen Stand.
+     * Die neun Startschlüssel behalten diese Ziele untereinander.
      *
      * @return array<string, list<string>>
      */
-    public static function allowedTransitions(): array
+    private static function startTransitions(): array
     {
         return [
             'new' => ['planned', 'ready', 'in_progress', 'cancelled'],
@@ -160,6 +160,158 @@ final class OrderJobService
             'closed' => [],
             'cancelled' => [],
         ];
+    }
+
+    /**
+     * Erlaubte Folgestände. Startstände behalten die bisherigen Wechsel.
+     * Eigener Stand folgt der Rolle. Abschluss nur aus einem abschlussfähigen Stand.
+     * Abschluss und Abbruch beenden den Wechsel.
+     *
+     * @return array<string, list<string>>
+     */
+    public static function allowedTransitions(): array
+    {
+        $roles = [];
+        $order = [];
+        foreach (self::statusCatalog() as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $key = strtolower(trim((string) ($row['key'] ?? '')));
+            if ($key === '' || isset($roles[$key])) {
+                continue;
+            }
+            $roles[$key] = (string) ($row['role'] ?? OrderFulfillmentSettings::ROLE_OPEN);
+            $order[] = $key;
+        }
+        if ($roles === []) {
+            return self::startTransitions();
+        }
+
+        $custom = [];
+        foreach ($order as $key) {
+            if (!OrderFulfillmentSettings::isStartStatusKey($key)) {
+                $custom[] = $key;
+            }
+        }
+
+        $start = self::startTransitions();
+        $map = [];
+        foreach ($order as $key) {
+            $role = $roles[$key];
+            if ($role === OrderFulfillmentSettings::ROLE_CLOSE || $role === OrderFulfillmentSettings::ROLE_CANCEL) {
+                $map[$key] = [];
+                continue;
+            }
+
+            if (OrderFulfillmentSettings::isStartStatusKey($key)) {
+                $next = [];
+                foreach ($start[$key] ?? [] as $target) {
+                    if (isset($roles[$target]) && $target !== $key) {
+                        $next[] = $target;
+                    }
+                }
+                foreach ($custom as $customKey) {
+                    $customRole = $roles[$customKey];
+                    if (
+                        $customRole === OrderFulfillmentSettings::ROLE_CLOSE
+                        || $customRole === OrderFulfillmentSettings::ROLE_CANCEL
+                    ) {
+                        continue;
+                    }
+                    if (!in_array($customKey, $next, true)) {
+                        $next[] = $customKey;
+                    }
+                }
+                $map[$key] = $next;
+                continue;
+            }
+
+            $next = [];
+            foreach ($order as $target) {
+                if ($target === $key) {
+                    continue;
+                }
+                $targetRole = $roles[$target];
+                if ($targetRole === OrderFulfillmentSettings::ROLE_CLOSE) {
+                    if ($role === OrderFulfillmentSettings::ROLE_CLOSABLE) {
+                        $next[] = $target;
+                    }
+                    continue;
+                }
+                if ($targetRole === OrderFulfillmentSettings::ROLE_CANCEL) {
+                    $next[] = $target;
+                    continue;
+                }
+                $next[] = $target;
+            }
+            $map[$key] = $next;
+        }
+
+        return $map;
+    }
+
+    private static function statusRole(string $status): string
+    {
+        $status = strtolower(trim($status));
+        if ($status === '') {
+            return '';
+        }
+        foreach (self::statusCatalog() as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $key = strtolower(trim((string) ($row['key'] ?? '')));
+            if ($key === $status) {
+                return (string) ($row['role'] ?? '');
+            }
+        }
+
+        return '';
+    }
+
+    private static function closeStatusKey(): string
+    {
+        foreach (self::statusCatalog() as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            if ((string) ($row['role'] ?? '') === OrderFulfillmentSettings::ROLE_CLOSE) {
+                $key = strtolower(trim((string) ($row['key'] ?? '')));
+                if ($key !== '') {
+                    return $key;
+                }
+            }
+        }
+
+        return OrderFulfillmentSettings::STATUS_KEY_CLOSE;
+    }
+
+    private static function closeRejectedMessage(): string
+    {
+        $closeKey = self::closeStatusKey();
+        $closeLabel = self::catalogStatusLabel($closeKey);
+        $customClosable = false;
+        foreach (self::statusCatalog() as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $key = strtolower(trim((string) ($row['key'] ?? '')));
+            if (
+                $key !== ''
+                && !OrderFulfillmentSettings::isStartStatusKey($key)
+                && (string) ($row['role'] ?? '') === OrderFulfillmentSettings::ROLE_CLOSABLE
+            ) {
+                $customClosable = true;
+                break;
+            }
+        }
+        if (!$customClosable && $closeLabel === 'Abgeschlossen') {
+            return 'Abgeschlossen ist nur aus Fertig oder Abgenommen möglich.';
+        }
+
+        return ($closeLabel !== '' ? $closeLabel : 'Abschluss')
+            . ' ist nur aus einem abschlussfähigen Stand möglich.';
     }
 
     /**
@@ -502,8 +654,11 @@ final class OrderJobService
         if ($toStatus === $fromStatus) {
             throw new InvalidArgumentException('Der Stand ist unverändert.');
         }
-        if ($toStatus === 'closed' && $fromStatus !== 'done' && $fromStatus !== 'accepted') {
-            throw new InvalidArgumentException('Abgeschlossen ist nur aus Fertig oder Abgenommen möglich.');
+        if (
+            self::statusRole($toStatus) === OrderFulfillmentSettings::ROLE_CLOSE
+            && self::statusRole($fromStatus) !== OrderFulfillmentSettings::ROLE_CLOSABLE
+        ) {
+            throw new InvalidArgumentException(self::closeRejectedMessage());
         }
         if (!self::canTransition($fromStatus, $toStatus)) {
             throw new InvalidArgumentException('Dieser Standwechsel ist nicht erlaubt.');
@@ -519,7 +674,7 @@ final class OrderJobService
                 $jobId,
                 $fromStatus,
                 $toStatus,
-                $toStatus === 'closed'
+                self::statusRole($toStatus) === OrderFulfillmentSettings::ROLE_CLOSE
             );
             if (!$updated) {
                 throw new RuntimeException('Der Stand hat sich inzwischen geändert.');
