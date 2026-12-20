@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues zweites Auftragsprodukt · stilles Buchen · MES/SPS · Scrum · Gantt (eigener Plan [`GANTT-REST-PLAN.md`](GANTT-REST-PLAN.md)) · Kundenlogin · Branchen-Sondercode · DATEV/ELSTER ändern.
 
-Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. **AB6 ✅** Stand und Historie. **AB7a ✅** Board-Seite und Spalten. Nächste ID: **AB7b**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
+Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB0c ✅** Katalog der Bearbeitungsstände geplant. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. **AB6 ✅** Stand und Historie. **AB7a ✅** Board-Seite und Spalten. Nächste ID: **AB7b**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
 
 ---
 
@@ -19,7 +19,7 @@ Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezog
 | **Nur genannte Dateien** | Öffnen und ändern nur die Dateien der Mini-ID. Kein Durchsuchen aller Views. |
 | **Benannter Selftest** | Jede Code-ID nennt `php bin/auftragsbearbeitung-<id>-selftest.php`. UI zusätzlich den Guard. |
 | **Kein Vorgriff** | Keine Tabelle, Seite oder Baustein einer späteren ID. |
-| **Eltern-ID** | `AB1`, `AB7`, `AB8`, `AB10`, `AB11`, `AB13`, `AB15`, `AB18`, `AB19` sind fertig, wenn alle Teil-IDs `[x]` sind. Der Chat führt die Teil-ID aus. |
+| **Eltern-ID** | `AB1`, `AB7`, `AB8`, `AB10`, `AB11`, `AB13`, `AB15`, `AB18`, `AB19` sind fertig, wenn alle Teil-IDs `[x]` sind. Zu `AB7` gehören `AB7a` bis `AB7e`. Der Chat führt die Teil-ID aus. |
 
 Token: 🟢 Docs · 🟡 Service/UI · 🔴 Rechte, Snapshot, Export, öffentliche Seite
 
@@ -71,7 +71,7 @@ Instanzen schalten Bausteine unter **Einstellungen → Organisation → Auftrags
 | E2 | **Ein Kopf je Kette.** Folgebelege derselben Kette teilen denselben Kopf. Kein zweiter Kopf an Abschlag oder Rechnung. |
 | E3 | **Schalter:** `SettingsStore`-Schlüssel `order_fulfillment`. Hauptswitch Standard **aus**. Bestehende Instanzen sehen nach dem Update keine neue Pflichtmaske. |
 | E4 | **Kern** geht mit dem Hauptswitch an: Kopf, Liste, Akte, Bearbeitungsstand, Frist, Historie, Ergebnis-Grundlage. Weitere Bausteine einzeln dazu. |
-| E5 | **Board** ist eine Sicht, kein zweiter Datenbestand. Spalten = Bearbeitungsstand. Sichtbare Spalten wählt die Instanz. |
+| E5 | **Board** ist eine Sicht, kein zweiter Datenbestand. Spalten = Bearbeitungsstand. Die Instanz pflegt den Katalog der Stände unter Einstellungen → Organisation → Auftragsbearbeitung: Bezeichnung, Reihenfolge, sichtbar auf dem Board, eigener Stand dazu. Der Schlüssel bleibt nach dem Anlegen fest, damit Historie und Kopf denselben Stand behalten. |
 | E6 | **Rechte:** neues Abteilungsmodul `auftragsbearbeitung` (none / partial / full). Ergebnis und Export nur mit vollem Recht oder Buchhaltung/Admin. Partial sieht Stand, eigene Zuweisung, Stunden; keine Marge. |
 | E7 | **Menü:** bei eingeschaltetem Kern unter **Dienstleistungen** der Eintrag **Aufträge** auf die Bearbeitungsliste. Der bestehende Einstieg **Auftrag/Angebot** auf die Belegliste bleibt. |
 | E8 | **Umsatz** im Ergebnis = Netto der **gebuchten** Verkaufsbelege der Kette (Abschlag, Rechnung, Schlussrechnung) minus gebuchte Kundengutschriften. Entwürfe, Angebote, Auftragsbestätigungen und Lieferscheine zählen nicht als Umsatz. |
@@ -81,21 +81,22 @@ Instanzen schalten Bausteine unter **Einstellungen → Organisation → Auftrags
 | E12 | **Auftragsergebnis** = Umsatz netto − Material Ist − Personalkosten − Maschinenkosten, und nur wenn jede einbezogene Kostenart erfasst ist. Anzeige-Name in der UI: **Auftragsergebnis**. Unterzeile: Nachkalkulation, keine Buchung. |
 | E13 | **Kleinunternehmer / 0 % USt:** Netto wie auf dem Beleg. Die Statistik rechnet nicht selbst eine Steuer heraus. |
 | E14 | **Soll- und Ist-Versteuerung** ändern die Auftragsstatistik nicht. Maßgeblich ist der gebuchte Belegnettobetrag. Hinweis in der Auswertung: betriebswirtschaftlich, nicht UStVA. |
-| E15 | **Abschluss:** Bearbeitungsstand `abgeschlossen` schreibt den Snapshot. Korrektur danach nur mit neuem Stand und neuem Snapshot-Ereignis; der alte Snapshot bleibt lesbar. |
+| E15 | **Abschluss:** Bearbeitungsstand mit der Rolle Abschluss schreibt den Snapshot. Im Startkatalog ist das `closed`, und nur aus `done` oder `accepted`. Korrektur danach nur mit neuem Stand und neuem Snapshot-Ereignis; der alte Snapshot bleibt lesbar. |
 | E16 | **Baustein aus:** vorhandene Daten bleiben in der Datenbank, die Oberfläche zeigt sie nicht. Wiedereinschalten zeigt den alten Stand. Kein stilles Löschen. |
 | E17 | **Kundenstand** ist ein später Baustein: Link mit Token, nur freigegebener Stand und Termin. Keine internen Notizen, keine Kosten, kein Login. |
 | E18 | **Nicht in dieser Serie:** Scrum-Sprints, Gantt (eigener Plan [`GANTT-REST-PLAN.md`](GANTT-REST-PLAN.md)), MES/SPS, automatische Disposition, Gehalt je Mitarbeiter in der Maske, stilles Buchen, eigener Shop-Auftrag. |
 | E19 | **Zeitraum der Übersicht:** abgeschlossene Vorgänge nach `closed_at`. Offene Vorgänge zählen nicht in der Zeitraumsumme. Das Belegdatum bleibt die Buchhaltung. CSV folgt derselben Regel. Datum in der Datei ISO. |
 | E20 | **Foto an der Checkliste** bleibt außerhalb dieser Serie. `VoucherFileStorage` hängt am Beleg, nicht am Bearbeitungskopf. AB16 speichert nur Haken. |
+| E21 | **Eigene Stände** sind Bearbeitung, kein Belegstatus und keine Buchung. Eine Bezeichnung wie Abrechnung, Reklamation oder Versandweg setzt weder `document_status` noch eine Rechnung, eine Reklamationsakte oder einen Lieferschein. Das bestehende Reklamationsmodul bleibt der Ort der Reklamation. |
 
 ### Wellen
 
 | Welle | IDs | Startet nach |
 |-------|-----|----------------|
-| 0 Plan | AB0, AB0b | — |
+| 0 Plan | AB0, AB0b, AB0c | — |
 | 1 Zugang | AB1a, AB1b, AB1c, AB2, AB3 | AB0b |
 | 2 Kernsicht | AB4, AB5, AB6, AB8a, AB8b | Welle 1 |
-| 3 Board | AB7a, AB7b | AB6 |
+| 3 Board | AB7a, AB7b, AB7c, AB7d, AB7e | AB6 |
 | 4 Auswertung | AB9, AB10a, AB10b | AB5 |
 | 5 Kosten | AB11a, AB11b, AB12, AB13a, AB13b | AB9 |
 | 6 Bausteine | AB14, AB15a, AB15b, AB16, AB17, AB18a, AB18b, AB18c, AB19a, AB19b | Welle 2 |
@@ -109,6 +110,7 @@ Bausteine der Welle 6 sind untereinander unabhängig. AB15b braucht AB15a. AB19b
 |----|--------|-------|----------|
 | AB0 | [x] 2026-12-19 Plan + Verweis `TODOS.md` | 🟢 | — |
 | AB0b | [x] 2026-12-19 Dateigrenze, Prompt, Selftest, Teil-IDs | 🟢 | — |
+| AB0c | [x] 2026-12-20 Katalog der Bearbeitungsstände geplant | 🟢 | — |
 | AB1a | [x] 2026-12-19 Schalter und Bausteine | 🟡 | `bin/auftragsbearbeitung-ab1a-selftest.php` |
 | AB1b | [x] 2026-12-20 Recht `auftragsbearbeitung` | 🔴 | `bin/auftragsbearbeitung-ab1b-selftest.php` |
 | AB1c | [x] 2026-12-20 Menü und Zugang | 🟡 | `bin/auftragsbearbeitung-ab1c-selftest.php` |
@@ -119,6 +121,9 @@ Bausteine der Welle 6 sind untereinander unabhängig. AB15b braucht AB15a. AB19b
 | AB6 | [x] 2026-12-20 Standwechsel + Historie | 🟡 | `bin/auftragsbearbeitung-ab6-selftest.php` |
 | AB7a | [x] 2026-12-20 Board-Seite und Spalten | 🟡 | `bin/auftragsbearbeitung-ab7a-selftest.php` |
 | AB7b | [ ] Standwechsel an der Karte | 🟡 | `bin/auftragsbearbeitung-ab7b-selftest.php` |
+| AB7c | [ ] Katalog der Stände in den Einstellungen | 🟡 | `bin/auftragsbearbeitung-ab7c-selftest.php` |
+| AB7d | [ ] Liste, Akte und Board lesen den Katalog | 🟡 | `bin/auftragsbearbeitung-ab7d-selftest.php` |
+| AB7e | [ ] Wechsel und Abschluss über die Rolle des Standes | 🟡 | `bin/auftragsbearbeitung-ab7e-selftest.php` |
 | AB8a | [ ] Überfällig in der Liste | 🟡 | `bin/auftragsbearbeitung-ab8a-selftest.php` |
 | AB8b | [ ] Hinweis im Handlungsbedarf | 🟡 | `bin/auftragsbearbeitung-ab8b-selftest.php` |
 | AB9 | [ ] Ergebnis je Vorgang, zuerst Umsatz | 🟡 | `bin/auftragsbearbeitung-ab9-selftest.php` |
@@ -169,7 +174,7 @@ Hauptswitch aus: kein Menü, keine neue Seite, Belegkette unverändert.
 | Baustein | Schlüssel | Standard wenn Kern an | Inhalt |
 |----------|-----------|------------------------|--------|
 | Kern | `core` | an, mit dem Hauptswitch | Liste, Akte, Stand, Frist, Historie |
-| Board | `board` | aus | Spalten, Karte, sichtbare Spalten |
+| Board | `board` | aus | Spalten aus dem Standkatalog, Karte, sichtbare Spalten |
 | Auswertung | `stats` | an | Ergebnis am Vorgang, Übersicht, CSV |
 | Vertrieb | `pipeline` | aus | Angebote vor dem Auftrag: offen, nachfassen, angenommen, abgelaufen |
 | Einsatz | `dispatch` | aus | Termin, Person, Bezug zum Kopf; Kalender bleibt Quelle der Termine |
@@ -192,7 +197,7 @@ Abhängigkeit: Zeit und Material, Checkliste, Einsatz, Fertigung, Meilensteine u
 | Liste und Filter | Kern | AB4 |
 | Auftragstasche | Kern | AB5 |
 | Fristen und Überfälligkeit | Kern | AB8a, AB8b |
-| Kanban / Board | Board | AB7a, AB7b |
+| Kanban / Board | Board | AB7a, AB7b, AB7c, AB7d, AB7e |
 | Pipeline | Vertrieb | AB14 |
 | Dispositionskalender | Einsatz | AB15a, AB15b |
 | Zeit und Material | Zeit und Material | AB11a, AB11b, AB12 |
@@ -209,23 +214,32 @@ Abhängigkeit: Zeit und Material, Checkliste, Einsatz, Fertigung, Meilensteine u
 
 ## Bearbeitungsstand
 
-Getrennt von `document_status`.
+Getrennt von `document_status`. Der Startkatalog ist die Vorgabe, bis die Instanz ihn pflegt:
 
-| Schlüssel | Sichtbar |
-|-----------|----------|
-| `new` | Neu |
-| `planned` | Geplant |
-| `ready` | Bereit |
-| `in_progress` | In Arbeit |
-| `waiting` | Wartet |
-| `done` | Fertig |
-| `accepted` | Abgenommen |
-| `closed` | Abgeschlossen |
-| `cancelled` | Abgebrochen |
+| Schlüssel | Sichtbar | Rolle |
+|-----------|----------|-------|
+| `new` | Neu | Start |
+| `planned` | Geplant | Offen |
+| `ready` | Bereit | Offen |
+| `in_progress` | In Arbeit | Offen |
+| `waiting` | Wartet | Offen |
+| `done` | Fertig | Abschlussfähig |
+| `accepted` | Abgenommen | Abschlussfähig |
+| `closed` | Abgeschlossen | Abschluss |
+| `cancelled` | Abgebrochen | Abbruch |
 
-Wechsel schreibt ein Ereignis: wer, wann, von, nach. Kein Löschen der Historie. `closed` nur aus `done` oder `accepted`. `cancelled` beendet die Bearbeitung; der Belegstatus bleibt Sache der Belegkette.
+Wechsel schreibt ein Ereignis: wer, wann, von, nach. Kein Löschen der Historie. Abschluss nur aus einem abschlussfähigen Stand. Im Startkatalog heißt das `closed` nur aus `done` oder `accepted`. Abbruch beendet die Bearbeitung; der Belegstatus bleibt Sache der Belegkette.
 
-Die Instanz darf Spalten für das Board ausblenden. Ausgeblendet heißt nicht gelöscht. Ein Vorgang in einer ausgeblendeten Spalte bleibt in der Liste sichtbar.
+Die Instanz pflegt den Katalog unter **Einstellungen → Organisation → Auftragsbearbeitung**. Pflege heißt: Bezeichnung ändern, Reihenfolge ändern, auf dem Board ein- oder ausblenden, eigenen Stand anlegen. Beispiele für eigene Stände sind Abrechnung, Reklamation oder Versandweg. Sie sind keine Vorgabe und kein Branchenkatalog.
+
+Regeln des Katalogs:
+
+- Genau ein Start, ein Abschluss und ein Abbruch. Diese drei Schlüssel bleiben. Ihre Bezeichnung darf sich ändern.
+- Ein eigener Stand bekommt einen Schlüssel aus der Bezeichnung. Nach dem Speichern bleibt der Schlüssel.
+- Ein Stand, der an einem Kopf oder in der Historie vorkommt, wird ausgeblendet und nicht gelöscht. Der Schlüssel wird nicht neu vergeben.
+- Ausgeblendet heißt nicht gelöscht. Ein Vorgang in einer ausgeblendeten Spalte bleibt in der Liste sichtbar.
+- Die neun Startstände behalten die Wechsel aus AB6. Ein eigener offener Stand ist von jedem nicht beendeten Stand erreichbar und darf zu jedem nicht beendeten Stand und zum Abbruch. Zum Abschluss darf er nur, wenn er abschlussfähig ist.
+- Speicherung des Katalogs im bestehenden Schlüssel `order_fulfillment`. Keine neue Tabelle. `board_columns` aus AB7a bleibt die Sichtbarkeit, bis AB7c den Katalog schreibt.
 
 ---
 
@@ -312,10 +326,12 @@ Einstellungen `order_fulfillment`:
 
 ```text
 enabled, modules{board, stats, pipeline, dispatch, time_material, checklist, milestones, production, customer_status},
-labor_rate, board_columns[], checklist_template[]
+labor_rate, board_columns[], status_catalog[], checklist_template[]
 ```
 
-`labor_rate` erst ab AB11a in der Maske. `board_columns` erst ab AB7a. `checklist_template` erst ab AB16. Vorher darf der Schlüssel fehlen.
+`labor_rate` erst ab AB11a in der Maske. `board_columns` erst ab AB7a. `status_catalog` erst ab AB7c. `checklist_template` erst ab AB16. Vorher darf der Schlüssel fehlen.
+
+Ein Eintrag in `status_catalog`: Schlüssel, Bezeichnung, Reihenfolge, Rolle, auf dem Board sichtbar, ausgeblendet. Fehlt der Katalog, gilt der Startkatalog. Eine vorhandene Wahl `board_columns` wird beim ersten Lesen des Katalogs zur Sichtbarkeit.
 
 ---
 
@@ -345,6 +361,10 @@ Dieser Text. Kein Code. Erledigt.
 ### AB0b — Plan tokenarm
 
 Dateigrenze, Prompt, Selftest und Teil-IDs. Kein Feature-PHP. Erledigt mit diesem Nachzug.
+
+### AB0c — Plan Standkatalog
+
+Bearbeitungsstände sind in den Einstellungen pflegbar. Mini-IDs AB7c, AB7d, AB7e. Kein Feature-PHP. Erledigt mit diesem Nachzug.
 
 ### AB1a — Schalter und Bausteine
 
@@ -408,18 +428,44 @@ Dateigrenze, Prompt, Selftest und Teil-IDs. Kein Feature-PHP. Erledigt mit diese
 - Neu: `views/modules/auftraege-board.php`, Selftest.
 - Ändern: Menü oder Listenlink nur bei Baustein Board, `index.php`, Einstellungen `board_columns` im bestehenden Tab aus AB1a.
 - Spalten aus Einstellungen. Noch kein Standwechsel.
+- Die Schlüssel bleiben der Startkatalog. Pflege eigener Stände erst AB7c.
 
 ### AB7b — Karte verschieben
 
 - Ändern: Board-View, `OrderJobService` derselbe Wechsel wie AB6.
 - Wechsel per Button. Ziehen darf ergänzen, ist aber nicht der einzige Weg.
 - Selftest: Kartenwechsel schreibt dasselbe Ereignis wie AB6 und lässt den Belegstatus.
+- Noch der Startkatalog. Eigene Stände erst AB7c bis AB7e.
+
+### AB7c — Katalog in den Einstellungen
+
+- Ändern: `OrderFulfillmentSettings`, `views/settings/tab-order-fulfillment.php`, Selftest.
+- Abschnitt Bearbeitungsstände: Bezeichnung, Reihenfolge, Board sichtbar, eigenen Stand anlegen, unbenutzten eigenen Stand entfernen, benutzten Stand nur ausblenden.
+- Start, Abschluss und Abbruch bleiben. Schlüssel nach dem Anlegen fest.
+- Fehlt `status_catalog`, Startkatalog. Vorhandenes `board_columns` wird zur Sichtbarkeit.
+- Liste, Akte und Board lesen den Katalog erst ab AB7d. Noch kein neuer Wechsel.
+
+### AB7d — Oberflächen lesen den Katalog
+
+- Ändern: `OrderJobService` für die Bezeichnung, `views/modules/auftraege.php`, `views/modules/auftrag.php`, `views/modules/auftraege-board.php`.
+- Liste, Filter, Akte, Historie und Board zeigen die Bezeichnung aus dem Katalog.
+- Ausgeblendeter Stand bleibt in der Liste und in der Historie lesbar. Auf dem Board fehlt seine Spalte.
+- Unbekannter gespeicherter Schlüssel bleibt sichtbar als unbekannter Stand. Kein stilles Umschreiben.
+- Wechselregeln der eigenen Stände erst AB7e. AB7d zeigt den Stand. AB7e erlaubt den Wechsel.
+
+### AB7e — Wechsel nach Rolle
+
+- Ändern: `OrderJobService` Wechselregeln, Akte und Board nutzen denselben Wechsel wie AB6.
+- Startkatalog behält die Wechsel aus AB6. Eigener Stand nach den Katalogregeln.
+- Abschluss nur aus abschlussfähig. Abschluss setzt weiter `closed_at`. Snapshot bleibt AB13b.
+- Überfällig, falls AB8a schon steht: offen ist jeder Stand, der weder abschlussfähig noch Abschluss noch Abbruch ist. Steht AB8a noch aus, schreibt AB8a dieselbe Regel.
+- Selftest: eigener Stand wechselt und lässt `document_status`. Abschluss aus einem nicht abschlussfähigen Stand wird abgelehnt. Bezeichnung Abrechnung bucht nicht.
 
 ### AB8a — Überfällig in der Liste
 
 - Ändern: `OrderJobService` Fristregel, `views/modules/auftraege.php`.
 - Wirksame Frist = `due_date`, sonst `delivery_date` des Kopfbelegs.
-- Überfällig: Frist vor heute und Stand weder `done`, `accepted`, `closed` noch `cancelled`.
+- Überfällig: Frist vor heute und Stand weder abschlussfähig noch Abschluss noch Abbruch. Im Startkatalog sind das `done`, `accepted`, `closed` und `cancelled`. Steht der Katalog aus AB7c noch nicht, gelten diese vier Schlüssel.
 - Selftest mit festem Heute. Keine Mail.
 
 ### AB8b — Handlungsbedarf
@@ -668,7 +714,43 @@ Nur Mini-ID AB7b laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
 2. Plan lesen. Danach nur AB7b.
 3. Nur AB7b: Standwechsel an der Karte per Button, derselbe Service wie AB6.
 4. Test: php bin/auftragsbearbeitung-ab7b-selftest.php und php bin/ui-form-spacing-selftest.php.
-5. Dokumentation: AB7b [x]. Wenn AB7a und AB7b fertig: TODOS Eltern-ID AB7.
+5. Dokumentation: AB7b [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB7c
+
+```text
+Nur Mini-ID AB7c laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB7c.
+3. Nur AB7c: Katalog der Bearbeitungsstände in den Einstellungen. Bezeichnung, Reihenfolge, sichtbar, eigener Stand. Liste, Akte und Board noch nicht umstellen.
+4. Test: php bin/auftragsbearbeitung-ab7c-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB7c [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB7d
+
+```text
+Nur Mini-ID AB7d laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB7d.
+3. Nur AB7d: Liste, Akte, Historie und Board lesen den Katalog. Noch keine neuen Wechselregeln.
+4. Test: php bin/auftragsbearbeitung-ab7d-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB7d [x].
+6. Commit, Push, Pull-Request. Nicht mergen.
+```
+
+### AB7e
+
+```text
+Nur Mini-ID AB7e laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
+1. Git aktualisieren (fetch/pull master).
+2. Plan lesen. Danach nur AB7e.
+3. Nur AB7e: Wechsel und Abschluss nach der Rolle des Standes. Startkatalog behält die Wechsel aus AB6. document_status unverändert.
+4. Test: php bin/auftragsbearbeitung-ab7e-selftest.php und php bin/ui-form-spacing-selftest.php.
+5. Dokumentation: AB7e [x]. Wenn AB7a bis AB7e fertig: TODOS Eltern-ID AB7.
 6. Commit, Push, Pull-Request. Nicht mergen.
 ```
 
@@ -931,11 +1013,12 @@ Nur Mini-ID AB20 laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
 1. Schalter aus: Menü Aufträge fehlt, Belege wie bisher.
 2. Schalter an, nur Kern: Liste und Akte, Board fehlt.
 3. Board an: Stand wechseln, Belegstatus bleibt.
-4. Rechnung buchen: Umsatz erscheint; Lieferschein allein nicht.
-5. Ohne Stundensatz: Ergebnis „nicht vollständig“.
-6. Mit Stunden, Material und Satz: Ergebnis nachvollziehbar, Snapshot nach Abschluss unverändert.
-7. Nutzer ohne Ergebnisrecht sieht keine Marge und keinen CSV-Knopf.
-8. Baustein aus und wieder an: alter Stand ist wieder da.
+4. Eigenen Stand anlegen, Bezeichnung ändern, Spalte ausblenden: Liste zeigt den Vorgang weiter, Board blendet die Spalte aus, Belegstatus bleibt.
+5. Rechnung buchen: Umsatz erscheint; Lieferschein allein nicht.
+6. Ohne Stundensatz: Ergebnis „nicht vollständig“.
+7. Mit Stunden, Material und Satz: Ergebnis nachvollziehbar, Snapshot nach Abschluss unverändert.
+8. Nutzer ohne Ergebnisrecht sieht keine Marge und keinen CSV-Knopf.
+9. Baustein aus und wieder an: alter Stand ist wieder da.
 
 ---
 
@@ -950,3 +1033,4 @@ Nur Mini-ID AB20 laut docs/AUFTRAGSBEARBEITUNG-REST-PLAN.md.
 | Was bei § 19 UStG? | Belegnetto übernehmen. |
 | Lohndaten? | Nur Instanz-Kalkulationssatz, nicht die Abrechnung der Person. |
 | Welches Datum filtert die Übersicht? | `closed_at` der abgeschlossenen Vorgänge. |
+| Darf die Instanz eigene Bearbeitungsstände führen? | Ja, im Katalog der Einstellungen. Das bleibt Bearbeitung. Abrechnung, Reklamation oder Versandweg buchen nicht und ersetzen weder Rechnung noch Reklamationsakte noch Lieferschein. |
