@@ -14,6 +14,7 @@ final class DepartmentAccess
         'zeiterfassung' => 'Zeiterfassung',
         'lohn' => 'Lohn & Gehalt',
         'buchhaltung' => 'Buchhaltung',
+        'auftragsbearbeitung' => 'Auftragsbearbeitung',
     ];
 
     /** @var array<string, int> */
@@ -42,6 +43,7 @@ final class DepartmentAccess
             'zeiterfassung' => 'full',
             'lohn' => 'none',
             'buchhaltung' => 'none',
+            'auftragsbearbeitung' => 'none',
         ];
     }
 
