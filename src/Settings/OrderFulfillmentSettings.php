@@ -75,6 +75,19 @@ final class OrderFulfillmentSettings
         ];
     }
 
+    public const ROLE_START = 'start';
+    public const ROLE_OPEN = 'open';
+    public const ROLE_CLOSABLE = 'closable';
+    public const ROLE_CLOSE = 'close';
+    public const ROLE_CANCEL = 'cancel';
+
+    public const STATUS_KEY_START = 'new';
+    public const STATUS_KEY_CLOSE = 'closed';
+    public const STATUS_KEY_CANCEL = 'cancelled';
+
+    private const STATUS_LABEL_MAX = 80;
+    private const STATUS_CATALOG_MAX = 40;
+
     /**
      * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>}
      */
@@ -95,6 +108,65 @@ final class OrderFulfillmentSettings
             ],
             'board_columns' => self::BOARD_COLUMN_KEYS,
         ];
+    }
+
+    /**
+     * Startkatalog. Die neun Schlüssel bleiben, bis die Instanz den Katalog speichert.
+     *
+     * @return list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>
+     */
+    public static function startCatalog(): array
+    {
+        $rows = [
+            ['new', 'Neu', self::ROLE_START],
+            ['planned', 'Geplant', self::ROLE_OPEN],
+            ['ready', 'Bereit', self::ROLE_OPEN],
+            ['in_progress', 'In Arbeit', self::ROLE_OPEN],
+            ['waiting', 'Wartet', self::ROLE_OPEN],
+            ['done', 'Fertig', self::ROLE_CLOSABLE],
+            ['accepted', 'Abgenommen', self::ROLE_CLOSABLE],
+            ['closed', 'Abgeschlossen', self::ROLE_CLOSE],
+            ['cancelled', 'Abgebrochen', self::ROLE_CANCEL],
+        ];
+        $catalog = [];
+        $sort = 1;
+        foreach ($rows as $row) {
+            $catalog[] = [
+                'key' => $row[0],
+                'label' => $row[1],
+                'sort' => $sort,
+                'role' => $row[2],
+                'board_visible' => true,
+                'hidden' => false,
+            ];
+            $sort++;
+        }
+
+        return $catalog;
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function roleLabels(): array
+    {
+        return [
+            self::ROLE_START => 'Start',
+            self::ROLE_OPEN => 'Offen',
+            self::ROLE_CLOSABLE => 'Abschlussfähig',
+            self::ROLE_CLOSE => 'Abschluss',
+            self::ROLE_CANCEL => 'Abbruch',
+        ];
+    }
+
+    public static function isLockedStatusKey(string $key): bool
+    {
+        return in_array($key, [self::STATUS_KEY_START, self::STATUS_KEY_CLOSE, self::STATUS_KEY_CANCEL], true);
+    }
+
+    public static function isStartStatusKey(string $key): bool
+    {
+        return in_array($key, self::BOARD_COLUMN_KEYS, true);
     }
 
     /**
@@ -132,9 +204,10 @@ final class OrderFulfillmentSettings
 
     /**
      * Fehlender oder leerer Speicherstand gilt als aus.
+     * Fehlender Katalog gilt als Startkatalog. Eine vorhandene Spaltenwahl wird zur Sichtbarkeit.
      *
      * @param array<string, mixed> $stored
-     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>}
+     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, status_catalog: list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>}
      */
     public static function normalize(array $stored): array
     {
@@ -149,15 +222,113 @@ final class OrderFulfillmentSettings
             }
         }
 
+        $boardColumns = array_key_exists('board_columns', $stored)
+            ? self::normalizeBoardColumns($stored['board_columns'])
+            : self::BOARD_COLUMN_KEYS;
+        $hasCatalog = array_key_exists('status_catalog', $stored)
+            && is_array($stored['status_catalog'])
+            && $stored['status_catalog'] !== [];
+        $catalog = $hasCatalog
+            ? self::normalizeStatusCatalog($stored['status_catalog'], null)
+            : self::normalizeStatusCatalog(self::startCatalog(), $boardColumns);
+        if ($hasCatalog) {
+            $boardColumns = self::boardColumnsFromCatalog($catalog);
+        }
+
         return [
             'enabled' => array_key_exists('enabled', $stored)
                 ? self::toBool($stored['enabled'])
                 : false,
             'modules' => $modules,
-            'board_columns' => array_key_exists('board_columns', $stored)
-                ? self::normalizeBoardColumns($stored['board_columns'])
-                : self::BOARD_COLUMN_KEYS,
+            'board_columns' => $boardColumns,
+            'status_catalog' => $catalog,
         ];
+    }
+
+    /**
+     * @param list<string>|null $boardColumns
+     * @return list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>
+     */
+    public static function normalizeStatusCatalog(mixed $raw, ?array $boardColumns = null): array
+    {
+        $startByKey = [];
+        foreach (self::startCatalog() as $row) {
+            $startByKey[$row['key']] = $row;
+        }
+
+        $incoming = is_array($raw) ? $raw : [];
+        $seen = [];
+        $catalog = [];
+        foreach ($incoming as $entry) {
+            if (!is_array($entry)) {
+                continue;
+            }
+            $key = self::normalizeStatusKey((string) ($entry['key'] ?? ''));
+            if ($key === '' || isset($seen[$key])) {
+                continue;
+            }
+            $seen[$key] = true;
+            $start = $startByKey[$key] ?? null;
+            $label = self::normalizeStatusLabel((string) ($entry['label'] ?? ''), $start['label'] ?? $key);
+            $role = $start !== null
+                ? $start['role']
+                : self::normalizeOwnRole((string) ($entry['role'] ?? self::ROLE_OPEN));
+            $hidden = $start !== null && self::isLockedStatusKey($key)
+                ? false
+                : self::toBool($entry['hidden'] ?? false);
+            $visible = $hidden ? false : self::toBool($entry['board_visible'] ?? true);
+            if ($boardColumns !== null && $start !== null) {
+                $visible = in_array($key, $boardColumns, true);
+                $hidden = false;
+            }
+            $sort = (int) ($entry['sort'] ?? 0);
+            $catalog[] = [
+                'key' => $key,
+                'label' => $label,
+                'sort' => $sort > 0 ? $sort : (count($catalog) + 1),
+                'role' => $role,
+                'board_visible' => $visible,
+                'hidden' => $hidden,
+            ];
+        }
+
+        foreach ($startByKey as $key => $start) {
+            if (isset($seen[$key])) {
+                continue;
+            }
+            $visible = $boardColumns === null || in_array($key, $boardColumns, true);
+            $start['board_visible'] = $visible;
+            $start['sort'] = count($catalog) + 1;
+            $catalog[] = $start;
+        }
+
+        return self::reindexCatalog($catalog);
+    }
+
+    /**
+     * @param list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}> $catalog
+     * @return list<string>
+     */
+    public static function boardColumnsFromCatalog(array $catalog): array
+    {
+        $visible = [];
+        foreach ($catalog as $row) {
+            if (!empty($row['hidden']) || empty($row['board_visible'])) {
+                continue;
+            }
+            $key = (string) ($row['key'] ?? '');
+            if (in_array($key, self::BOARD_COLUMN_KEYS, true)) {
+                $visible[$key] = true;
+            }
+        }
+        $columns = [];
+        foreach (self::BOARD_COLUMN_KEYS as $key) {
+            if (isset($visible[$key])) {
+                $columns[] = $key;
+            }
+        }
+
+        return $columns;
     }
 
     /**
@@ -168,7 +339,7 @@ final class OrderFulfillmentSettings
      * @param array<string, mixed> $previous
      * @return array<string, mixed>
      */
-    public static function storedFromPost(array $input, array $previous = []): array
+    public static function storedFromPost(array $input, array $previous = [], ?array $usedStatusKeys = null): array
     {
         $postedModules = is_array($input['modules'] ?? null) ? $input['modules'] : [];
         $modules = [];
@@ -180,9 +351,19 @@ final class OrderFulfillmentSettings
         unset($out['enabled'], $out['modules']);
         $out['enabled'] = !empty($input['enabled']);
         $out['modules'] = $modules;
-        if (!empty($input['board_columns_set'])) {
+
+        $previousCatalog = self::catalogFromStored($previous);
+        if (!empty($input['status_catalog_set'])) {
+            $used = $usedStatusKeys ?? self::usedStatusKeys();
+            $catalog = self::catalogFromPost($input, $previousCatalog, $used);
+            $out['status_catalog'] = $catalog;
+            $out['board_columns'] = self::boardColumnsFromCatalog($catalog);
+        } elseif (!empty($input['board_columns_set'])) {
             $postedColumns = $input['board_columns'] ?? [];
             $out['board_columns'] = self::normalizeBoardColumns(is_array($postedColumns) ? $postedColumns : []);
+            if (array_key_exists('status_catalog', $previous)) {
+                $out['status_catalog'] = self::normalizeStatusCatalog($previousCatalog, $out['board_columns']);
+            }
         } elseif (array_key_exists('board_columns', $previous)) {
             $out['board_columns'] = self::normalizeBoardColumns($previous['board_columns']);
         }
@@ -191,21 +372,179 @@ final class OrderFulfillmentSettings
     }
 
     /**
-     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>}
+     * @param array<string, mixed> $stored
+     * @return list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>
      */
-    public static function forForm(): array
+    public static function catalogFromStored(array $stored): array
     {
-        $stored = SettingsStore::get(self::STORE_KEY, self::defaults());
+        $boardColumns = array_key_exists('board_columns', $stored)
+            ? self::normalizeBoardColumns($stored['board_columns'])
+            : self::BOARD_COLUMN_KEYS;
+        if (array_key_exists('status_catalog', $stored) && is_array($stored['status_catalog']) && $stored['status_catalog'] !== []) {
+            return self::normalizeStatusCatalog($stored['status_catalog'], null);
+        }
 
-        return self::normalize(is_array($stored) ? $stored : []);
+        return self::normalizeStatusCatalog(self::startCatalog(), $boardColumns);
+    }
+
+    /**
+     * @param array<string, mixed> $input
+     * @param list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}> $previous
+     * @param list<string> $usedStatusKeys
+     * @return list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>
+     */
+    public static function catalogFromPost(array $input, array $previous, array $usedStatusKeys): array
+    {
+        $used = [];
+        foreach ($usedStatusKeys as $usedKey) {
+            $normalized = self::normalizeStatusKey((string) $usedKey);
+            if ($normalized !== '') {
+                $used[$normalized] = true;
+            }
+        }
+
+        $labels = is_array($input['status_label'] ?? null) ? $input['status_label'] : [];
+        $sorts = is_array($input['status_sort'] ?? null) ? $input['status_sort'] : [];
+        $roles = is_array($input['status_role'] ?? null) ? $input['status_role'] : [];
+        $hiddenIn = is_array($input['status_hidden'] ?? null) ? $input['status_hidden'] : [];
+        $removeIn = is_array($input['status_remove'] ?? null) ? $input['status_remove'] : [];
+        $boardIn = is_array($input['board_columns'] ?? null) ? $input['board_columns'] : [];
+        $boardWanted = [];
+        foreach ($boardIn as $boardKey) {
+            $normalized = self::normalizeStatusKey((string) $boardKey);
+            if ($normalized !== '') {
+                $boardWanted[$normalized] = true;
+            }
+        }
+        $ownBoard = is_array($input['status_board'] ?? null) ? $input['status_board'] : [];
+
+        $catalog = [];
+        $taken = [];
+        foreach ($previous as $row) {
+            $key = $row['key'];
+            $taken[$key] = true;
+            $remove = !empty($removeIn[$key]);
+            $inUse = isset($used[$key]);
+            if ($remove && !self::isStartStatusKey($key) && !$inUse) {
+                continue;
+            }
+
+            $label = self::normalizeStatusLabel((string) ($labels[$key] ?? $row['label']), $row['label']);
+            $role = self::isStartStatusKey($key)
+                ? $row['role']
+                : self::normalizeOwnRole((string) ($roles[$key] ?? $row['role']));
+            $hidden = !empty($hiddenIn[$key]) || ($remove && $inUse);
+            if (self::isLockedStatusKey($key)) {
+                $hidden = false;
+            }
+            if (self::isStartStatusKey($key)) {
+                $visible = isset($boardWanted[$key]);
+            } else {
+                $visible = !empty($ownBoard[$key]);
+            }
+            if ($hidden) {
+                $visible = false;
+            }
+            $sort = (int) ($sorts[$key] ?? $row['sort']);
+            $catalog[] = [
+                'key' => $key,
+                'label' => $label,
+                'sort' => $sort > 0 ? $sort : $row['sort'],
+                'role' => $role,
+                'board_visible' => $visible,
+                'hidden' => $hidden,
+            ];
+        }
+
+        $newLabel = self::normalizeStatusLabel((string) ($input['status_new_label'] ?? ''), '');
+        if ($newLabel !== '' && count($catalog) < self::STATUS_CATALOG_MAX) {
+            $newKey = self::uniqueStatusKey($newLabel, $taken);
+            $newRole = self::normalizeOwnRole((string) ($input['status_new_role'] ?? self::ROLE_OPEN));
+            $newSort = (int) ($input['status_new_sort'] ?? 0);
+            $catalog[] = [
+                'key' => $newKey,
+                'label' => $newLabel,
+                'sort' => $newSort > 0 ? $newSort : (count($catalog) + 1),
+                'role' => $newRole,
+                'board_visible' => !empty($input['status_new_board']),
+                'hidden' => false,
+            ];
+        }
+
+        return self::normalizeStatusCatalog($catalog, null);
+    }
+
+    /**
+     * Schlüssel, die an einem Kopf oder in der Stand-Historie vorkommen.
+     *
+     * @return list<string>
+     */
+    public static function usedStatusKeys(): array
+    {
+        if (!class_exists('Database') || !Database::isConfigured()) {
+            return [];
+        }
+
+        $keys = [];
+        try {
+            $pdo = Database::pdo();
+        } catch (Throwable) {
+            return [];
+        }
+
+        try {
+            $stmt = $pdo->query('SELECT DISTINCT fulfillment_status FROM dg_order_jobs');
+            if ($stmt !== false) {
+                foreach ($stmt->fetchAll() as $row) {
+                    $key = self::normalizeStatusKey((string) ($row['fulfillment_status'] ?? ''));
+                    if ($key !== '') {
+                        $keys[$key] = true;
+                    }
+                }
+            }
+        } catch (Throwable) {
+            // Tabelle fehlt, bis die Migration gelaufen ist.
+        }
+
+        try {
+            $stmt = $pdo->query("SELECT from_value, to_value FROM dg_order_job_events WHERE kind = 'status'");
+            if ($stmt !== false) {
+                foreach ($stmt->fetchAll() as $row) {
+                    foreach (['from_value', 'to_value'] as $field) {
+                        $key = self::normalizeStatusKey((string) ($row[$field] ?? ''));
+                        if ($key !== '') {
+                            $keys[$key] = true;
+                        }
+                    }
+                }
+            }
+        } catch (Throwable) {
+            // Historie fehlt, bis die Migration gelaufen ist.
+        }
+
+        return array_keys($keys);
     }
 
     /**
      * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>}
      */
+    public static function forForm(): array
+    {
+        $stored = SettingsStore::get(self::STORE_KEY, self::defaults());
+        $form = self::normalize(is_array($stored) ? $stored : []);
+        $form['used_status_keys'] = self::usedStatusKeys();
+
+        return $form;
+    }
+
+    /**
+     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, status_catalog: list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>}
+     */
     public static function config(): array
     {
-        return self::forForm();
+        $stored = SettingsStore::get(self::STORE_KEY, self::defaults());
+
+        return self::normalize(is_array($stored) ? $stored : []);
     }
 
     /**
@@ -248,7 +587,97 @@ final class OrderFulfillmentSettings
         if (!is_array($previous)) {
             $previous = [];
         }
-        SettingsStore::set(self::STORE_KEY, self::storedFromPost($input, $previous));
+        SettingsStore::set(self::STORE_KEY, self::storedFromPost($input, $previous, self::usedStatusKeys()));
+    }
+
+    /**
+     * @param list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}> $catalog
+     * @return list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>
+     */
+    private static function reindexCatalog(array $catalog): array
+    {
+        usort(
+            $catalog,
+            static function (array $left, array $right): int {
+                $cmp = $left['sort'] <=> $right['sort'];
+                if ($cmp !== 0) {
+                    return $cmp;
+                }
+
+                return strcmp($left['key'], $right['key']);
+            }
+        );
+        $sort = 1;
+        foreach ($catalog as $index => $row) {
+            $catalog[$index]['sort'] = $sort;
+            $sort++;
+        }
+
+        return array_values($catalog);
+    }
+
+    private static function normalizeStatusKey(string $key): string
+    {
+        $key = strtolower(trim($key));
+        if ($key === '' || !preg_match('/^[a-z][a-z0-9_]{0,39}$/', $key)) {
+            return '';
+        }
+
+        return $key;
+    }
+
+    private static function normalizeStatusLabel(string $label, string $fallback): string
+    {
+        $label = trim(preg_replace('/\s+/u', ' ', $label) ?? '');
+        if ($label === '') {
+            return $fallback;
+        }
+        if (function_exists('mb_substr')) {
+            return mb_substr($label, 0, self::STATUS_LABEL_MAX);
+        }
+
+        return substr($label, 0, self::STATUS_LABEL_MAX);
+    }
+
+    private static function normalizeOwnRole(string $role): string
+    {
+        $role = strtolower(trim($role));
+
+        return $role === self::ROLE_CLOSABLE ? self::ROLE_CLOSABLE : self::ROLE_OPEN;
+    }
+
+    /**
+     * @param array<string, true> $taken
+     */
+    private static function uniqueStatusKey(string $label, array $taken): string
+    {
+        $base = self::slugFromLabel($label);
+        $key = $base;
+        $n = 2;
+        while (isset($taken[$key]) || self::isStartStatusKey($key)) {
+            $suffix = '_' . $n;
+            $key = substr($base, 0, 40 - strlen($suffix)) . $suffix;
+            $n++;
+        }
+
+        return $key;
+    }
+
+    private static function slugFromLabel(string $label): string
+    {
+        $map = [
+            'ä' => 'ae', 'ö' => 'oe', 'ü' => 'ue', 'ß' => 'ss',
+            'Ä' => 'ae', 'Ö' => 'oe', 'Ü' => 'ue',
+        ];
+        $slug = strtr($label, $map);
+        $slug = strtolower($slug);
+        $slug = preg_replace('/[^a-z0-9]+/', '_', $slug) ?? '';
+        $slug = trim($slug, '_');
+        if ($slug === '' || !preg_match('/^[a-z]/', $slug)) {
+            $slug = 'stand' . ($slug !== '' ? '_' . $slug : '');
+        }
+
+        return substr($slug, 0, 40);
     }
 
     private static function toBool(mixed $value): bool
