@@ -269,7 +269,7 @@ assertAb7b(!str_contains($view, 'name="document_status"'), 'Karte ändert den Be
 assertAb7b(!str_contains($view, 'draggable'), 'Ziehen ist nicht der einzige Weg');
 assertAb7b(!str_contains($view, 'Auftragsergebnis') && !str_contains($view, 'Marge'), 'Board zeigt kein Ergebnis');
 assertAb7b(!preg_match('/\bAB\d/', $view), 'Board ohne Plan-Codes');
-assertAb7b(!str_contains($view, 'status_catalog'), 'Board bleibt beim Startkatalog');
+assertAb7b(str_contains($view, 'OrderJobService::boardCatalogColumns'), 'Board liest die Spalten aus dem Katalog');
 
 $index = (string) file_get_contents($root . '/index.php');
 assertAb7b(

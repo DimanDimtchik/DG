@@ -11,9 +11,9 @@
  * @var bool $dbConnected
  */
 $rows = is_array($orderJobList ?? null) ? $orderJobList : [];
-$columns = OrderFulfillmentSettings::normalizeBoardColumns($orderJobBoardColumns ?? null);
+$columns = OrderJobService::boardCatalogColumns();
 $grouped = OrderJobService::groupJobsForBoard($rows, $columns);
-$statusLabels = OrderJobService::statusLabels();
+$statusLabels = OrderJobService::catalogStatusLabels();
 $ownOnly = !empty($orderJobOwnOnly);
 $ownLocked = !empty($orderJobOwnLocked);
 $fmtDate = static function (string $iso): string {
@@ -57,7 +57,7 @@ CrmAppScreen::make(
             <?php foreach ($columns as $columnKey) : ?>
               <?php
                 $columnRows = is_array($grouped[$columnKey] ?? null) ? $grouped[$columnKey] : [];
-                $columnLabel = (string) ($statusLabels[$columnKey] ?? $columnKey);
+                $columnLabel = (string) ($statusLabels[$columnKey] ?? OrderJobService::catalogStatusLabel((string) $columnKey));
               ?>
         <section class="dg-panel">
           <h2 class="dg-subsection-title"><?= View::escape($columnLabel) ?> (<?= count($columnRows) ?>)</h2>

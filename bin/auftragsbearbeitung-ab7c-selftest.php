@@ -264,13 +264,13 @@ assertAb7c(!str_contains($tab, 'document_status'), 'Einstellungen ändern den Be
 $list = (string) file_get_contents($root . '/views/modules/auftraege.php');
 $akte = (string) file_get_contents($root . '/views/modules/auftrag.php');
 $board = (string) file_get_contents($root . '/views/modules/auftraege-board.php');
-assertAb7c(!str_contains($list, 'status_catalog'), 'Liste liest den Katalog noch nicht');
-assertAb7c(!str_contains($akte, 'status_catalog'), 'Akte liest den Katalog noch nicht');
-assertAb7c(!str_contains($board, 'status_catalog'), 'Board liest den Katalog noch nicht');
+assertAb7c(str_contains($list, 'catalogStatusLabels'), 'Liste liest die Katalogbezeichnung');
+assertAb7c(str_contains($akte, 'catalogStatusLabel'), 'Akte liest die Katalogbezeichnung');
+assertAb7c(str_contains($board, 'boardCatalogColumns'), 'Board liest die Katalogspalten');
 
 $service = (string) file_get_contents($root . '/src/Order/OrderJobService.php');
 assertAb7c(str_contains($service, "'new' => 'Neu'"), 'Wechselregeln bleiben beim Startkatalog');
-assertAb7c(!str_contains($service, 'status_catalog'), 'Standwechsel liest den Katalog noch nicht');
+assertAb7c(str_contains($service, 'catalogStatusLabel'), 'Bezeichnung kommt aus dem Katalog');
 
 echo "AB7c Selftest bestanden.\n";
 exit(0);
