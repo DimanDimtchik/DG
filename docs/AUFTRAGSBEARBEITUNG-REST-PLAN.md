@@ -338,7 +338,7 @@ Ein Eintrag in `status_catalog`: Schlüssel, Bezeichnung, Reihenfolge, Rolle, au
 ## Ergebnis — Rechenweg
 
 1. Kette vom Kopf über `parent_voucher_id` und Kinder sammeln.
-2. Umsatz: gebuchte Belege der Arten Abschlag, Rechnung, Schlussrechnung, netto, minus gebuchte Kundengutschrift derselben Kette.
+2. Umsatz: gebuchte Belege der Arten Abschlag, Rechnung, Schlussrechnung, netto, minus gebuchte Kundengutschrift derselben Kette. Die Gutschrift hängt über `parent_voucher_id` am Verkaufsbeleg. Speichern lässt diesen Bezug stehen.
 3. Material Ist: Summe `dg_order_job_material`. Ohne Baustein oder ohne Zeilen: nicht erfasst.
 4. Stunden: Summe Minuten / 60. Personalkosten: Stunden × Satz, Satz aus Einstellung zum Zeitpunkt der Auswertung; im Snapshot der damals gültige Satz.
 5. Maschine: nur Fertigung, Summe zugeordneter Stunden × vorhandener Maschinensatz. Keine Zuordnung: Position fehlt, Ergebnis trotzdem möglich, wenn Material und Personal erfasst sind. Sobald eine Maschinenzuordnung ohne Satz existiert: Maschinenkosten nicht erfasst.

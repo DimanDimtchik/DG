@@ -295,6 +295,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
         'canEdit' => !($readOnly ?? false),
         'voucherMailCanSend' => (bool) ($voucherMailCanSend ?? false),
         'canReanimateOffer' => (bool) ($canReanimateOffer ?? false),
+        'canCreateCreditNote' => (bool) ($canCreateCreditNote ?? false),
     ]);
   ?>
 

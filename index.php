@@ -10720,6 +10720,7 @@ switch ($path) {
             $voucherId = isset($_GET['id']) ? (int) $_GET['id'] : 0;
             $voucherChain = ['documents' => [], 'current_id' => 0];
             $followUpKinds = [];
+            $canCreateCreditNote = false;
             $chainSummary = null;
             $voucherMailConfigured = MailSettings::isConfigured();
             $voucherMailCanSend = false;
@@ -10764,8 +10765,17 @@ switch ($path) {
                 $ledgerPostings = [];
                 $followFromId = (int) ($_GET['follow_from'] ?? 0);
                 $followDocumentKind = VoucherDocumentKind::sanitize((string) ($_GET['document_kind'] ?? ''));
+                $followCreditNote = VoucherRepository::normalizeVoucherType((string) ($_GET['voucher_type'] ?? '')) === 'credit';
                 $reanimate = trim((string) ($_GET['reanimate'] ?? '')) === '1';
-                if ($followFromId > 0 && $followDocumentKind !== '') {
+                if ($followFromId > 0 && $followCreditNote) {
+                    try {
+                        $form = VoucherDocumentChain::prefillCreditNote($followFromId);
+                        $title = 'Kundengutschrift';
+                        $voucherChain = VoucherDocumentChain::chainView($followFromId);
+                    } catch (Throwable $e) {
+                        $formError = $e->getMessage();
+                    }
+                } elseif ($followFromId > 0 && $followDocumentKind !== '') {
                     try {
                         if ($reanimate && $followDocumentKind === VoucherDocumentKind::OFFER) {
                             $form = VoucherDocumentChain::prefillReanimatedOffer($followFromId);
@@ -10833,6 +10843,9 @@ switch ($path) {
                 ) {
                     $followUpKinds = VoucherDocumentKind::followUpKinds($documentKind);
                 }
+                $canCreateCreditNote = $canEdit
+                    && !$isDraftVoucher
+                    && VoucherDocumentChain::creditNoteParentAllowed($voucher);
                 $canReanimateOffer = $canEdit
                     && !$isDraftVoucher
                     && $documentKind === VoucherDocumentKind::OFFER
@@ -14656,6 +14669,7 @@ switch ($path) {
         $voucherChain = $voucherChain ?? ['documents' => [], 'current_id' => 0];
         $followUpKinds = $followUpKinds ?? [];
         $canReanimateOffer = $canReanimateOffer ?? false;
+        $canCreateCreditNote = $canCreateCreditNote ?? false;
         $chainSummary = $chainSummary ?? null;
         $voucherMailConfigured = $voucherMailConfigured ?? MailSettings::isConfigured();
         $voucherMailCanSend = $voucherMailCanSend ?? false;
@@ -15282,6 +15296,7 @@ switch ($path) {
             'voucherChain',
             'followUpKinds',
             'canReanimateOffer',
+            'canCreateCreditNote',
             'chainSummary',
             'voucherMailConfigured',
             'voucherMailCanSend',
