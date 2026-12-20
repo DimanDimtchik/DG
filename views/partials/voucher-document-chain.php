@@ -7,11 +7,13 @@
  * @var bool $canEdit
  * @var bool $voucherMailCanSend
  * @var bool $canReanimateOffer
+ * @var bool $canCreateCreditNote
  */
 $documents = $voucherChain['documents'] ?? [];
 $followUps = $followUpKinds ?? [];
 $mailCanSend = (bool) ($voucherMailCanSend ?? false);
 $canReanimate = (bool) ($canReanimateOffer ?? false);
+$canCreditNote = (bool) ($canCreateCreditNote ?? false);
 $depositGate = ((int) ($voucherId ?? 0) > 0)
     ? VoucherDocumentChain::followUpDepositGate((int) $voucherId, $followUps)
     : ['blocked' => [], 'reason' => ''];
@@ -196,7 +198,7 @@ $unabsorbedPayments = ((int) ($voucherId ?? 0) > 0)
   </section>
 <?php endif; ?>
 
-<?php if ($canEdit && $voucherId > 0 && ($followUps !== [] || $canReanimate)) : ?>
+<?php if ($canEdit && $voucherId > 0 && ($followUps !== [] || $canReanimate || $canCreditNote)) : ?>
   <section class="dg-panel dg-voucher-chain-actions dg-mb-5">
     <h2 class="dg-subsection-title">Folgebeleg erstellen</h2>
     <?php if ($canReanimate) : ?>
@@ -238,6 +240,12 @@ $unabsorbedPayments = ((int) ($voucherId ?? 0) > 0)
             ><?= View::escape($label) ?></a>
           <?php endif; ?>
         <?php endforeach; ?>
+        <?php if ($canCreditNote) : ?>
+          <a
+            class="dg-button"
+            href="/app?page=buchhaltung-beleg-form&amp;action=new&amp;follow_from=<?= (int) $voucherId ?>&amp;voucher_type=credit"
+          >Kundengutschrift</a>
+        <?php endif; ?>
       </p>
     <?php endif; ?>
   </section>

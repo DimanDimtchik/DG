@@ -661,6 +661,9 @@ final class OrderJobService
                 }
                 $kind = (string) ($voucher['document_kind'] ?? '');
                 $kindLabel = VoucherDocumentKind::label($kind);
+                if ($kindLabel === '') {
+                    $kindLabel = self::chainVoucherTypeLabel($voucherId);
+                }
                 $docStatus = (string) ($voucher['document_status'] ?? '');
                 $docStatusLabel = VoucherDocumentStatus::label($docStatus);
                 $voucherNumber = trim((string) ($voucher['invoice_number'] ?? ''));
@@ -825,6 +828,30 @@ final class OrderJobService
         }
 
         return $rows;
+    }
+
+    /**
+     * Belegart ohne Dokumentart, etwa Kundengutschrift. Fehlt die Spalte, bleibt die Bezeichnung leer.
+     */
+    private static function chainVoucherTypeLabel(int $voucherId): string
+    {
+        if ($voucherId < 1 || !OrderJobRepository::tablesReady()) {
+            return '';
+        }
+        try {
+            $stmt = Database::pdo()->prepare(
+                'SELECT voucher_type FROM dg_vouchers WHERE id = :id LIMIT 1'
+            );
+            $stmt->execute(['id' => $voucherId]);
+            $type = VoucherRepository::normalizeVoucherType((string) $stmt->fetchColumn());
+            if ($type === 'credit') {
+                return 'Kundengutschrift';
+            }
+        } catch (Throwable) {
+            return '';
+        }
+
+        return '';
     }
 
     /**

@@ -121,6 +121,78 @@ final class VoucherDocumentChain
     }
 
     /**
+     * Kundengutschrift darf an einem gebuchten Verkaufsbeleg der Kette hängen.
+     *
+     * @param array<string, mixed> $parent
+     */
+    public static function creditNoteParentAllowed(array $parent): bool
+    {
+        if (VoucherRepository::normalizeVoucherType((string) ($parent['voucher_type'] ?? '')) !== 'income') {
+            return false;
+        }
+        if (!empty($parent['is_draft']) || !empty($parent['voided_at'])) {
+            return false;
+        }
+        $status = VoucherDocumentStatus::sanitize((string) ($parent['document_status'] ?? ''));
+        if ($status === VoucherDocumentStatus::DRAFT || $status === VoucherDocumentStatus::CANCELLED) {
+            return false;
+        }
+
+        $kind = VoucherDocumentKind::sanitize((string) ($parent['document_kind'] ?? ''));
+        if ($kind === '') {
+            return true;
+        }
+
+        return VoucherDocumentKind::isBookable($kind, 'income');
+    }
+
+    /**
+     * Formular für eine Kundengutschrift zum gebuchten Verkaufsbeleg.
+     * Positionen und Kunde kommen vom Vorgänger. Die Gutschrift bleibt Belegart credit.
+     *
+     * @return array<string, mixed>
+     */
+    public static function prefillCreditNote(int $parentId): array
+    {
+        $parent = VoucherRepository::findById($parentId);
+        if ($parent === null) {
+            throw new InvalidArgumentException('Vorgänger-Beleg nicht gefunden.');
+        }
+        if (!self::creditNoteParentAllowed($parent)) {
+            throw new InvalidArgumentException(
+                'Kundengutschrift nur zu einem gebuchten Abschlag, einer Rechnung oder einer Schlussrechnung.'
+            );
+        }
+
+        $form = VoucherRepository::toForm($parent);
+        $form['id'] = '';
+        $form['voucher_type'] = 'credit';
+        $form['document_kind'] = '';
+        $form['document_status'] = '';
+        $form['parent_voucher_id'] = (string) $parentId;
+        $form['voucher_date'] = date('Y-m-d');
+        $form['delivery_date'] = date('Y-m-d');
+        $form['payment_status'] = VoucherPaymentStatus::OPEN;
+        $form['paid_amount'] = '';
+        $form['paid_at'] = '';
+        $form['arap_enabled'] = '0';
+        $form['invoice_number'] = '';
+        $form['discount_percent'] = '0';
+        $form['discount_amount'] = '';
+        $form['absorb_payment_id'] = '';
+        $number = trim((string) ($parent['invoice_number'] ?? ''));
+        $form['notes'] = 'Kundengutschrift zu ' . ($number !== '' ? $number : ('Beleg #' . $parentId)) . '.';
+
+        try {
+            $form['invoice_number'] = VoucherRepository::peekDocumentNumber('credit');
+        } catch (Throwable) {
+            $form['invoice_number'] = '';
+        }
+
+        return $form;
+    }
+
+    /**
      * Formular-Vorlage für Folgebeleg.
      *
      * @param int|null $paymentId Bei Abschlag: genau diese Vorstufen-Zahlung (eine RE pro Zahlung)

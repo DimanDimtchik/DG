@@ -872,10 +872,11 @@ final class VoucherRepository
                 throw new InvalidArgumentException('Ungültiges Fälligkeitsdatum.');
             }
         }
-        $parentVoucherId = max(0, (int) ($data['parent_voucher_id'] ?? 0));
-        if ($voucherType !== 'income') {
-            $parentVoucherId = 0;
-        }
+        $parentVoucherId = self::resolveChainParentId(
+            $voucherType,
+            max(0, (int) ($data['parent_voucher_id'] ?? 0)),
+            $id !== null ? (int) $id : 0
+        );
         if (
             ($id === null || $id < 1)
             && $parentVoucherId > 0
@@ -1708,6 +1709,37 @@ final class VoucherRepository
     public static function normalizeVoucherType(string $type): string
     {
         return self::sanitizeVoucherType($type);
+    }
+
+    /**
+     * Kettenbezug beim Speichern.
+     * Einnahmen behalten den übergebenen Vorgänger. Kundengutschrift behält ihn nur
+     * zu einem gebuchten Verkaufsbeleg. Andere Belegarten bleiben ohne Kette.
+     */
+    public static function resolveChainParentId(string $voucherType, int $parentId, int $voucherId = 0): int
+    {
+        $voucherType = self::normalizeVoucherType($voucherType);
+        if ($parentId < 1) {
+            return 0;
+        }
+        if ($voucherType === 'income') {
+            return $parentId;
+        }
+        if ($voucherType !== 'credit') {
+            return 0;
+        }
+        if ($voucherId > 0 && $parentId === $voucherId) {
+            throw new InvalidArgumentException('Eine Kundengutschrift kann nicht auf sich selbst verweisen.');
+        }
+
+        $parent = self::findById($parentId);
+        if ($parent === null || !VoucherDocumentChain::creditNoteParentAllowed($parent)) {
+            throw new InvalidArgumentException(
+                'Kundengutschrift nur zu einem gebuchten Abschlag, einer Rechnung oder einer Schlussrechnung.'
+            );
+        }
+
+        return $parentId;
     }
 
         /**
