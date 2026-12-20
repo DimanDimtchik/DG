@@ -85,6 +85,14 @@ final class OrderJobResultService
     }
 
     /**
+     * CSV derselben Übersicht. Nur volles Recht, Admin gilt als voll.
+     */
+    public static function csvAllowed(bool $statsOn, string $orderLevel, bool $admin): bool
+    {
+        return self::overviewAllowed($statsOn, $orderLevel, $admin);
+    }
+
+    /**
      * Ergebnis eines Vorgangs. Kosten bleiben in dieser Stufe nicht erfasst.
      *
      * @return array{
@@ -387,6 +395,118 @@ final class OrderJobResultService
             'customers' => $customerList,
             'owners' => $ownerList,
         ];
+    }
+
+    /**
+     * Spalten der Übersicht. Maschinenkosten nur, wenn die Übersicht sie zeigt.
+     *
+     * @return list<string>
+     */
+    public static function overviewColumnLabels(bool $machineVisible): array
+    {
+        $columns = [
+            'Nummer',
+            'Kunde',
+            'Verantwortlich',
+            'Abschluss',
+            'Umsatz netto',
+            'Material',
+            'Personalkosten',
+        ];
+        if ($machineVisible) {
+            $columns[] = 'Maschinenkosten';
+        }
+        $columns[] = 'Ergebnis';
+
+        return $columns;
+    }
+
+    /**
+     * CSV derselben Übersicht. Eine Zeile je Vorgang. Abschluss als ISO-Datum.
+     * Schreibt nicht und paginiert nicht.
+     *
+     * @param array<string, mixed> $overview
+     */
+    public static function overviewCsv(array $overview): string
+    {
+        $rows = [];
+        foreach (is_array($overview['rows'] ?? null) ? $overview['rows'] : [] as $row) {
+            if (is_array($row)) {
+                $rows[] = $row;
+            }
+        }
+        $machineVisible = self::overviewShowsMachine($rows);
+
+        $fh = fopen('php://temp', 'r+');
+        if ($fh === false) {
+            return '';
+        }
+        fwrite($fh, "\xEF\xBB\xBF");
+        fputcsv($fh, self::overviewColumnLabels($machineVisible), ';', '"', '\\');
+        foreach ($rows as $row) {
+            fputcsv($fh, self::overviewCsvRow($row, $machineVisible), ';', '"', '\\');
+        }
+        rewind($fh);
+        $csv = stream_get_contents($fh);
+        fclose($fh);
+
+        return is_string($csv) ? $csv : '';
+    }
+
+    /**
+     * @param list<array<string, mixed>> $rows
+     */
+    public static function overviewShowsMachine(array $rows): bool
+    {
+        foreach ($rows as $row) {
+            if (!empty($row['machine_visible'])) {
+                return true;
+            }
+        }
+
+        return OrderFulfillmentSettings::moduleEnabled('production');
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     * @return list<string>
+     */
+    public static function overviewCsvRow(array $row, bool $machineVisible): array
+    {
+        $closed = OrderJobService::calendarDay((string) ($row['closed_day'] ?? ''));
+        if ($closed === '') {
+            $closed = OrderJobService::calendarDay((string) ($row['closed_at'] ?? ''));
+        }
+        $cells = [
+            self::csvCell((string) ($row['number'] ?? '')),
+            self::csvCell((string) ($row['customer'] ?? '')),
+            self::csvCell((string) ($row['owner'] ?? '')),
+            $closed,
+            self::csvMoney((float) ($row['revenue'] ?? 0)),
+            self::csvCell((string) ($row['material_label'] ?? self::NOT_RECORDED)),
+            self::csvCell((string) ($row['labor_label'] ?? self::NOT_RECORDED)),
+        ];
+        if ($machineVisible) {
+            $cells[] = self::csvCell((string) ($row['machine_label'] ?? self::NOT_RECORDED));
+        }
+        $cells[] = self::csvCell((string) ($row['result_label'] ?? self::INCOMPLETE));
+
+        return $cells;
+    }
+
+    public static function csvMoney(float $amount): string
+    {
+        return number_format(round($amount, 2), 2, ',', '');
+    }
+
+    public static function csvCell(string $value): string
+    {
+        $trimmed = ltrim($value);
+        if ($trimmed !== '' && in_array($trimmed[0], ['=', '+', '-', '@'], true)) {
+            return "'" . $value;
+        }
+
+        return $value;
     }
 
     /**

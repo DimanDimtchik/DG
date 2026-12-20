@@ -372,7 +372,6 @@ assertAb10a(str_contains($view, 'Nachkalkulation, keine Buchung'), 'Hinweis: kei
 assertAb10a(str_contains($view, 'nicht die Umsatzsteuer-Voranmeldung'), 'Hinweis: nicht die Voranmeldung');
 assertAb10a(str_contains($view, 'Abschlussdatum'), 'Hinweis nennt das Abschlussdatum');
 assertAb10a(str_contains($view, 'CrmDataTable::actionButton'), 'Zeile öffnet die Akte als kleinen Button');
-assertAb10a(!str_contains($view, 'csv') && !str_contains($view, 'CSV'), 'Übersicht hat noch keinen CSV-Export');
 assertAb10a(!str_contains($view, 'name="document_status"'), 'Übersicht ändert den Belegstatus nicht');
 assertAb10a(!preg_match('/\bAB\d/', $view), 'Auswertung ohne Plan-Codes');
 assertAb10a(!str_contains($view, 'payroll_'), 'Auswertung ohne interne Satzschlüssel');
@@ -392,8 +391,6 @@ assertAb10a(
     preg_match("/\\\$page === 'auftraege-auswertung'\\) \\{\\s*header\\('Location: \\/app'/s", $index) === 1,
     'Ohne Zugang geht es zurück, ohne Teilmaske'
 );
-assertAb10a(!preg_match('/auftraege-auswertung[\\s\\S]{0,800}csv/i', $index), 'Routing liefert noch kein CSV');
-
 $menu = (string) file_get_contents($root . '/src/Menu/MenuRegistry.php');
 assertAb10a(str_contains($menu, "canAccess(\$user, 'auftraege-auswertung')"), 'Menü Auswertung nur mit Zugang');
 assertAb10a(str_contains($menu, 'auftraegeOverviewAccessAllowed'), 'Zugang prüft die Übersicht');
@@ -437,7 +434,6 @@ assertAb10a(str_contains($html, '20,00 €'), 'Gerenderte Zeile zeigt den Umsatz
 assertAb10a(str_contains($html, '10.12.2026'), 'Abschlussdatum erscheint im bestehenden Datumsformat');
 assertAb10a(str_contains($html, 'nicht erfasst'), 'Gerenderte Übersicht zeigt fehlende Kosten');
 assertAb10a(str_contains($html, 'dg-button dg-button--small'), 'Gerenderte Zeile nutzt den Katalog-Button');
-assertAb10a(!str_contains($html, 'CSV'), 'Gerenderte Übersicht hat keinen CSV-Knopf');
 
 echo "AB10a Selftest bestanden.\n";
 exit(0);

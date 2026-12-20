@@ -9073,6 +9073,27 @@ switch ($path) {
                 'contact_id' => (int) ($_GET['kunde'] ?? 0),
                 'owner_user_id' => (int) ($_GET['verantwortlich'] ?? 0),
             ]);
+            if (trim((string) ($_GET['download'] ?? '')) === 'csv') {
+                if (!OrderJobResultService::canSeeOverview($user)) {
+                    header('Location: /app', true, 302);
+                    exit;
+                }
+                $csvFrom = (string) ($orderJobOverview['from'] ?? '');
+                $csvTo = (string) ($orderJobOverview['to'] ?? '');
+                $csvName = 'auftragsauswertung';
+                if ($csvFrom !== '') {
+                    $csvName .= '-' . $csvFrom;
+                }
+                if ($csvTo !== '') {
+                    $csvName .= '-' . $csvTo;
+                }
+                $csvName .= '.csv';
+                header('Content-Type: text/csv; charset=utf-8');
+                header('Content-Disposition: attachment; filename="' . $csvName . '"');
+                echo OrderJobResultService::overviewCsv($orderJobOverview);
+                exit;
+            }
+            $orderJobCanExportCsv = OrderJobResultService::canSeeOverview($user);
             $contentTemplate = 'modules/auftraege-auswertung';
             $title = 'Auswertung';
             $currentPage = 'auftraege-auswertung';
