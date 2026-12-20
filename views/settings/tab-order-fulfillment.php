@@ -9,10 +9,17 @@ $settings = $orderFulfillmentSettings ?? OrderFulfillmentSettings::forForm();
 $modules = is_array($settings['modules'] ?? null) ? $settings['modules'] : OrderFulfillmentSettings::defaults()['modules'];
 $labels = OrderFulfillmentSettings::moduleLabels();
 $hints = OrderFulfillmentSettings::moduleHints();
-$boardColumns = OrderFulfillmentSettings::normalizeBoardColumns(
-    array_key_exists('board_columns', $settings) ? $settings['board_columns'] : null
-);
-$boardColumnLabels = OrderJobService::statusLabels();
+$statusCatalog = is_array($settings['status_catalog'] ?? null)
+    ? $settings['status_catalog']
+    : OrderFulfillmentSettings::normalize($settings)['status_catalog'];
+$usedStatusKeys = is_array($settings['used_status_keys'] ?? null)
+    ? $settings['used_status_keys']
+    : OrderFulfillmentSettings::usedStatusKeys();
+$usedLookup = [];
+foreach ($usedStatusKeys as $usedKey) {
+    $usedLookup[(string) $usedKey] = true;
+}
+$roleLabels = OrderFulfillmentSettings::roleLabels();
 ?>
 <form class="dg-form" method="post" action="<?= View::escape(SettingsRegistry::tabUrl('auftragsbearbeitung')) ?>">
   <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -64,25 +71,163 @@ $boardColumnLabels = OrderJobService::statusLabels();
   </section>
 
   <section class="dg-form-section">
-    <h3 class="dg-subsection-title">Board-Spalten</h3>
+    <h3 class="dg-subsection-title">Bearbeitungsstände</h3>
     <p class="dg-field-hint">
-      Sichtbare Spalten für das Board. Eine ausgeblendete Spalte bleibt in der Liste sichtbar.
-      Die Wahl wirkt, wenn der Baustein Board eingeschaltet ist.
+      Bezeichnung, Reihenfolge und Sichtbarkeit der Board-Spalten.
+      Eine ausgeblendete Spalte bleibt in der Liste sichtbar.
+      Start, Abschluss und Abbruch bleiben. Ein benutzter Stand wird ausgeblendet und nicht gelöscht.
+      Ein eigener Stand ist nur Bearbeitung. Er setzt weder den Belegstatus noch eine Buchung.
     </p>
+    <input type="hidden" name="status_catalog_set" value="1">
     <input type="hidden" name="board_columns_set" value="1">
-    <?php foreach (OrderFulfillmentSettings::BOARD_COLUMN_KEYS as $columnKey) : ?>
+    <div class="dg-table-wrap">
+      <table class="dg-table dg-table--compact">
+        <thead>
+          <tr>
+            <th>Bezeichnung</th>
+            <th>Reihenfolge</th>
+            <th>Board</th>
+            <th>Rolle</th>
+            <th class="dg-table__actions">Aktion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php foreach ($statusCatalog as $statusRow) : ?>
+            <?php
+              $statusKey = (string) ($statusRow['key'] ?? '');
+              $statusLabel = (string) ($statusRow['label'] ?? '');
+              $statusRole = (string) ($statusRow['role'] ?? OrderFulfillmentSettings::ROLE_OPEN);
+              $statusSort = (int) ($statusRow['sort'] ?? 0);
+              $statusHidden = !empty($statusRow['hidden']);
+              $statusVisible = !empty($statusRow['board_visible']) && !$statusHidden;
+              $statusLocked = OrderFulfillmentSettings::isLockedStatusKey($statusKey);
+              $statusStart = OrderFulfillmentSettings::isStartStatusKey($statusKey);
+              $statusUsed = isset($usedLookup[$statusKey]);
+            ?>
+            <tr>
+              <td>
+                <label class="dg-field">
+                  <span class="dg-sr-only">Bezeichnung</span>
+                  <input
+                    type="text"
+                    name="status_label[<?= View::escape($statusKey) ?>]"
+                    value="<?= View::escape($statusLabel) ?>"
+                    maxlength="80"
+                  >
+                </label>
+                <?php if ($statusHidden) : ?>
+                  <p class="dg-field-hint">Ausgeblendet</p>
+                <?php endif; ?>
+              </td>
+              <td>
+                <label class="dg-field">
+                  <span class="dg-sr-only">Reihenfolge</span>
+                  <input
+                    type="number"
+                    name="status_sort[<?= View::escape($statusKey) ?>]"
+                    value="<?= $statusSort ?>"
+                    min="1"
+                    max="99"
+                  >
+                </label>
+              </td>
+              <td>
+                <label class="dg-field dg-field--checkbox">
+                  <span>
+                    <?php if ($statusStart) : ?>
+                      <input
+                        type="checkbox"
+                        name="board_columns[]"
+                        value="<?= View::escape($statusKey) ?>"
+                        <?= $statusVisible ? ' checked' : '' ?>
+                        <?= $statusHidden ? ' disabled' : '' ?>
+                      >
+                    <?php else : ?>
+                      <input
+                        type="checkbox"
+                        name="status_board[<?= View::escape($statusKey) ?>]"
+                        value="1"
+                        <?= $statusVisible ? ' checked' : '' ?>
+                        <?= $statusHidden ? ' disabled' : '' ?>
+                      >
+                    <?php endif; ?>
+                    Sichtbar
+                  </span>
+                </label>
+              </td>
+              <td>
+                <?php if ($statusStart) : ?>
+                  <?= View::escape($roleLabels[$statusRole] ?? $statusRole) ?>
+                <?php else : ?>
+                  <label class="dg-field">
+                    <span class="dg-sr-only">Rolle</span>
+                    <select name="status_role[<?= View::escape($statusKey) ?>]">
+                      <option value="<?= View::escape(OrderFulfillmentSettings::ROLE_OPEN) ?>"<?= $statusRole === OrderFulfillmentSettings::ROLE_OPEN ? ' selected' : '' ?>>Offen</option>
+                      <option value="<?= View::escape(OrderFulfillmentSettings::ROLE_CLOSABLE) ?>"<?= $statusRole === OrderFulfillmentSettings::ROLE_CLOSABLE ? ' selected' : '' ?>>Abschlussfähig</option>
+                    </select>
+                  </label>
+                <?php endif; ?>
+              </td>
+              <td class="dg-table__actions">
+                <div class="dg-table__actions-group">
+                  <?php if ($statusLocked) : ?>
+                    <span class="dg-muted">Bleibt</span>
+                  <?php elseif ($statusUsed || $statusStart) : ?>
+                    <label class="dg-field dg-field--checkbox">
+                      <span>
+                        <input
+                          type="checkbox"
+                          name="status_hidden[<?= View::escape($statusKey) ?>]"
+                          value="1"
+                          <?= $statusHidden ? ' checked' : '' ?>
+                        >
+                        Ausblenden
+                      </span>
+                    </label>
+                  <?php else : ?>
+                    <label class="dg-field dg-field--checkbox">
+                      <span>
+                        <input
+                          type="checkbox"
+                          name="status_remove[<?= View::escape($statusKey) ?>]"
+                          value="1"
+                        >
+                        Entfernen
+                      </span>
+                    </label>
+                  <?php endif; ?>
+                </div>
+              </td>
+            </tr>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="dg-form-grid">
+      <label class="dg-field">
+        <span>Eigener Stand</span>
+        <input type="text" name="status_new_label" value="" maxlength="80" placeholder="Bezeichnung">
+      </label>
+      <label class="dg-field">
+        <span>Reihenfolge</span>
+        <input type="number" name="status_new_sort" value="" min="1" max="99">
+      </label>
+      <label class="dg-field">
+        <span>Rolle</span>
+        <select name="status_new_role">
+          <option value="<?= View::escape(OrderFulfillmentSettings::ROLE_OPEN) ?>">Offen</option>
+          <option value="<?= View::escape(OrderFulfillmentSettings::ROLE_CLOSABLE) ?>">Abschlussfähig</option>
+        </select>
+      </label>
       <label class="dg-field dg-field--checkbox">
         <span>
-          <input
-            type="checkbox"
-            name="board_columns[]"
-            value="<?= View::escape($columnKey) ?>"
-            <?= in_array($columnKey, $boardColumns, true) ? ' checked' : '' ?>
-          >
-          <?= View::escape($boardColumnLabels[$columnKey] ?? $columnKey) ?>
+          <input type="checkbox" name="status_new_board" value="1" checked>
+          Auf dem Board sichtbar
         </span>
       </label>
-    <?php endforeach; ?>
+    </div>
+    <p class="dg-field-hint">Leer lassen, wenn kein neuer Stand angelegt werden soll. Der Schlüssel bleibt nach dem Speichern fest.</p>
   </section>
 
   <div class="dg-form-actions">
