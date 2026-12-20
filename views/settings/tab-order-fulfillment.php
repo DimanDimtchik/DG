@@ -22,6 +22,13 @@ foreach ($usedStatusKeys as $usedKey) {
 $roleLabels = OrderFulfillmentSettings::roleLabels();
 $laborRate = OrderFulfillmentSettings::laborRateFromStored($settings['labor_rate'] ?? '');
 $laborRateDisplay = OrderFulfillmentSettings::laborRateDisplay($laborRate);
+$acceptanceTemplates = is_array($settings['acceptance_templates'] ?? null)
+    ? $settings['acceptance_templates']
+    : OrderFulfillmentSettings::normalize($settings)['acceptance_templates'];
+$statusLabelByKey = [];
+foreach ($statusCatalog as $statusRow) {
+    $statusLabelByKey[(string) ($statusRow['key'] ?? '')] = (string) ($statusRow['label'] ?? '');
+}
 ?>
 <form class="dg-form" method="post" action="<?= View::escape(SettingsRegistry::tabUrl('auftragsbearbeitung')) ?>">
   <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -251,6 +258,123 @@ $laborRateDisplay = OrderFulfillmentSettings::laborRateDisplay($laborRate);
       </label>
     </div>
     <p class="dg-field-hint">Leer lassen, wenn kein neuer Stand angelegt werden soll. Der Schlüssel bleibt nach dem Speichern fest.</p>
+  </section>
+
+  <section class="dg-form-section">
+    <h3 class="dg-subsection-title">Abnahme</h3>
+    <p class="dg-field-hint">
+      Pflichtkriterien je Bearbeitungsstand. Beliebig viele, eine leere Liste ist erlaubt.
+      Beim Eintritt in den Stand übernimmt der Vorgang diese Liste. Eine spätere Änderung schreibt einen schon begonnenen Durchgang nicht um.
+      Zusatzkriterien ergänzt der Vorgang selbst. Die Abnahme wirkt, wenn der Baustein Checkliste eingeschaltet ist.
+      Ein ausgeblendeter Stand behält seine Vorlage.
+    </p>
+    <input type="hidden" name="acceptance_templates_set" value="1">
+    <?php if ($acceptanceTemplates === []) : ?>
+      <p class="dg-field-hint">Noch keine Pflichtkriterien hinterlegt.</p>
+    <?php else : ?>
+      <div class="dg-table-wrap">
+        <table class="dg-table dg-table--compact">
+          <thead>
+            <tr>
+              <th>Stand</th>
+              <th>Bezeichnung</th>
+              <th>Reihenfolge</th>
+              <th class="dg-table__actions">Aktion</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php foreach ($acceptanceTemplates as $acceptanceIndex => $acceptanceRow) : ?>
+              <?php
+                $acceptanceStatus = (string) ($acceptanceRow['status_key'] ?? '');
+                $acceptanceLabel = (string) ($acceptanceRow['label'] ?? '');
+                $acceptanceSort = (int) ($acceptanceRow['sort'] ?? 0);
+                $acceptanceStatusLabel = $statusLabelByKey[$acceptanceStatus] ?? $acceptanceStatus;
+                $acceptanceHidden = false;
+                foreach ($statusCatalog as $statusRow) {
+                    if ((string) ($statusRow['key'] ?? '') === $acceptanceStatus) {
+                        $acceptanceHidden = !empty($statusRow['hidden']);
+                        break;
+                    }
+                }
+              ?>
+              <tr>
+                <td>
+                  <?= View::escape($acceptanceStatusLabel) ?>
+                  <?php if ($acceptanceHidden) : ?>
+                    <p class="dg-field-hint">Ausgeblendet</p>
+                  <?php endif; ?>
+                  <input type="hidden" name="acceptance_status[<?= (int) $acceptanceIndex ?>]" value="<?= View::escape($acceptanceStatus) ?>">
+                </td>
+                <td>
+                  <label class="dg-field">
+                    <span class="dg-sr-only">Bezeichnung</span>
+                    <input
+                      type="text"
+                      name="acceptance_label[<?= (int) $acceptanceIndex ?>]"
+                      value="<?= View::escape($acceptanceLabel) ?>"
+                      maxlength="120"
+                    >
+                  </label>
+                </td>
+                <td>
+                  <label class="dg-field">
+                    <span class="dg-sr-only">Reihenfolge</span>
+                    <input
+                      type="number"
+                      name="acceptance_sort[<?= (int) $acceptanceIndex ?>]"
+                      value="<?= $acceptanceSort ?>"
+                      min="1"
+                      max="99"
+                    >
+                  </label>
+                </td>
+                <td class="dg-table__actions">
+                  <div class="dg-table__actions-group">
+                    <label class="dg-field dg-field--checkbox">
+                      <span>
+                        <input
+                          type="checkbox"
+                          name="acceptance_remove[<?= (int) $acceptanceIndex ?>]"
+                          value="1"
+                        >
+                        Entfernen
+                      </span>
+                    </label>
+                  </div>
+                </td>
+              </tr>
+            <?php endforeach; ?>
+          </tbody>
+        </table>
+      </div>
+    <?php endif; ?>
+
+    <div class="dg-form-grid">
+      <label class="dg-field">
+        <span>Stand</span>
+        <select name="acceptance_new_status">
+          <?php foreach ($statusCatalog as $statusRow) : ?>
+            <?php
+              $newStatusKey = (string) ($statusRow['key'] ?? '');
+              $newStatusLabel = (string) ($statusRow['label'] ?? $newStatusKey);
+              if (!empty($statusRow['hidden'])) {
+                  $newStatusLabel .= ' (ausgeblendet)';
+              }
+            ?>
+            <option value="<?= View::escape($newStatusKey) ?>"><?= View::escape($newStatusLabel) ?></option>
+          <?php endforeach; ?>
+        </select>
+      </label>
+      <label class="dg-field">
+        <span>Pflichtkriterium</span>
+        <input type="text" name="acceptance_new_label" value="" maxlength="120" placeholder="Bezeichnung">
+      </label>
+      <label class="dg-field">
+        <span>Reihenfolge</span>
+        <input type="number" name="acceptance_new_sort" value="" min="1" max="99">
+      </label>
+    </div>
+    <p class="dg-field-hint">Leer lassen, wenn kein neues Pflichtkriterium angelegt werden soll.</p>
   </section>
 
   <div class="dg-form-actions">
