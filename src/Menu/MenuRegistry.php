@@ -215,6 +215,14 @@ final class MenuRegistry
                 'href' => '/app?page=buchhaltung-belege&focus=dienstleistungen',
             ];
         }
+        if (self::canAccess($user, 'auftraege')) {
+            $items[] = [
+                'slug' => 'auftraege',
+                'label' => 'Aufträge',
+                'icon' => 'document',
+                'href' => '/app?page=auftraege',
+            ];
+        }
         if (DepartmentAccess::userCanManageArticleCatalog($user) && RoleResolver::canEdit($user)) {
             $items[] = [
                 'slug' => 'artikel-leistungen',
@@ -778,6 +786,7 @@ final class MenuRegistry
             'videos' => 'Social-Videos speichern und auf YouTube, LinkedIn, Instagram oder TikTok veröffentlichen.',
             'artikel-leistungen' => 'Artikel- und Leistungskatalog — Basis für Angebote, Belege und Lager.',
             'dienstleistungen-auftraege' => 'Angebote und Aufträge für Dienstleistungen erfassen und verfolgen.',
+            'auftraege' => 'Aufträge bearbeiten: Stand, Frist und Zuständigkeit. Die Liste folgt.',
             'lager' => 'Bestände, Orte und Bewegungen — von Wareneingang bis Inventur.',
             'rezeptur' => 'Stücklisten und Fertigungszeit — Vorkalkulation wächst schrittweise nach.',
             'bilder' => 'Media-Bibliothek für Logos, Fotos und Grafiken im System.',
@@ -855,6 +864,9 @@ final class MenuRegistry
             'buchhaltung-belege' => [
                 'angebot erstellen', 'angebot anlegen', 'neues angebot', 'auftragsbestätigung', 'auftragsbestaetigung',
                 'lieferschein', 'belegkette', 'folgebeleg',
+            ],
+            'auftraege' => [
+                'auftragsbearbeitung', 'auftrag bearbeiten', 'bearbeitungsstand',
             ],
             'website-design' => [
                 'website farbe', 'website farben', 'webseitenfarbe', 'webseitenfarben', 'website design',
@@ -1205,6 +1217,10 @@ final class MenuRegistry
             return TeamAccess::canView($user);
         }
 
+        if ($slug === 'auftraege') {
+            return self::auftraegeAccessAllowed(OrderFulfillmentSettings::isEnabled(), $user);
+        }
+
         if ($slug === 'artikel-leistungen' || $slug === 'lager') {
             if (!DepartmentAccess::userCanManageArticleCatalog($user) || !RoleResolver::canEdit($user)) {
                 return false;
@@ -1323,6 +1339,19 @@ final class MenuRegistry
         }
 
         return false;
+    }
+
+    /**
+     * Bearbeitung nur bei eingeschaltetem Kern und Abteilungsrecht.
+     * Ohne Datenbank gilt der fehlende Schalter als aus.
+     */
+    public static function auftraegeAccessAllowed(bool $coreEnabled, User $user): bool
+    {
+        if (!$coreEnabled || RoleResolver::isCustomer($user)) {
+            return false;
+        }
+
+        return DepartmentAccess::canAccessModule($user, 'auftragsbearbeitung');
     }
 
     /**

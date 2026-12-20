@@ -84,7 +84,6 @@ assertAb1b(
 );
 
 $menu = (string) file_get_contents(DG_ROOT . '/src/Menu/MenuRegistry.php');
-assertAb1b(!str_contains($menu, 'auftragsbearbeitung'), 'Menü bleibt in dieser ID unverändert');
 assertAb1b(
     str_contains($menu, 'dienstleistungen-auftraege'),
     'Beleg-Einstieg Auftrag/Angebot bleibt'
