@@ -15,6 +15,16 @@ CrmPageRegistry::register('kontakte', [
     'module' => 'kontakte',
 ]);
 
+CrmPageRegistry::register('auftraege', [
+    'title' => 'Aufträge',
+    'module' => 'auftragsbearbeitung',
+]);
+
+CrmPageRegistry::register('auftrag', [
+    'title' => 'Auftrag',
+    'module' => 'auftragsbearbeitung',
+]);
+
 CrmPageRegistry::register('terminkalender', [
     'title' => 'Terminkalender',
     'module' => 'terminkalender',

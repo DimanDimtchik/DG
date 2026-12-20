@@ -14,6 +14,34 @@ $statusFilter = OrderJobService::normalizeStatusFilter((string) ($orderJobStatus
 $ownOnly = !empty($orderJobOwnOnly);
 $ownLocked = !empty($orderJobOwnLocked);
 $statusLabels = OrderJobService::statusLabels();
+$sortColumns = ['number', 'customer', 'status_label', 'due_date', 'owner'];
+$perPageKey = ListPagination::parsePerPageKey(isset($_GET['per_page']) ? (string) $_GET['per_page'] : null);
+$orderTableSort = TableSort::fromRequest(
+    $sortColumns,
+    '/app?page=auftraege',
+    array_filter([
+        'status' => $statusFilter !== '' ? $statusFilter : null,
+        'eigene' => $ownOnly ? '1' : null,
+        'per_page' => $perPageKey !== ListPagination::DEFAULT ? $perPageKey : null,
+    ], static fn ($v) => $v !== null && $v !== '')
+);
+$rows = $orderTableSort->sortRows($rows, [
+    'number' => 'natural',
+    'customer' => 'string',
+    'status_label' => 'string',
+    'due_date' => 'string',
+    'owner' => 'string',
+]);
+$paged = ListPagination::paginateArray(
+    $rows,
+    ListPagination::parsePage(isset($_GET['paged']) ? (string) $_GET['paged'] : null),
+    $perPageKey
+);
+$pageRows = $paged['items'];
+$orderTotal = (int) $paged['total'];
+$orderPageNum = (int) $paged['page'];
+$orderTotalPages = (int) $paged['total_pages'];
+$listExtraQuery = $orderTableSort->queryParams();
 $fmtDate = static function (string $iso): string {
     if (preg_match('/^(\d{4})-(\d{2})-(\d{2})/', $iso, $m) !== 1) {
         return $iso !== '' ? $iso : '—';
@@ -21,28 +49,44 @@ $fmtDate = static function (string $iso): string {
 
     return $m[3] . '.' . $m[2] . '.' . $m[1];
 };
-?>
-<div class="dg-wrap">
-  <?php View::render('partials/flash', compact('flash')); ?>
 
-  <header class="dg-page-header">
-    <div>
-      <h1 class="dg-page-title">Aufträge</h1>
-      <p class="dg-lead">Bearbeitungsstand, Frist und Zuständigkeit der Aufträge.</p>
-    </div>
-  </header>
-
-  <?php if (empty($dbConnected)) : ?>
-    <div class="dg-flash dg-flash--warning">
-      Datenbank nicht verbunden.
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a>
-    </div>
-  <?php else : ?>
-    <section class="dg-panel">
-      <form class="dg-form" method="get" action="/app">
+CrmAppScreen::make(
+    'auftraege',
+    'Aufträge',
+    'Bearbeitungsstand, Frist und Zuständigkeit der Aufträge.',
+    [
+        CrmAppSection::make('dg-auftraege-list', 'Aufträge', static function () use (
+            $pageRows,
+            $orderTotal,
+            $orderPageNum,
+            $orderTotalPages,
+            $perPageKey,
+            $listExtraQuery,
+            $orderTableSort,
+            $statusFilter,
+            $ownOnly,
+            $ownLocked,
+            $statusLabels,
+            $fmtDate,
+            $dbConnected
+        ): void {
+            if (empty($dbConnected)) {
+                echo '<div class="dg-flash dg-flash--warning">Datenbank nicht verbunden. '
+                    . '<a href="' . View::escape(SettingsRegistry::tabUrl('datenbank')) . '">Einstellungen → Datenbank</a></div>';
+                return;
+            }
+            ?>
+      <form class="dg-form dg-mb-4" method="get" action="/app">
         <input type="hidden" name="page" value="auftraege">
         <?php if ($ownLocked) : ?>
           <input type="hidden" name="eigene" value="1">
+        <?php endif; ?>
+        <?php if ($orderTableSort->column() !== '') : ?>
+          <input type="hidden" name="sort" value="<?= View::escape($orderTableSort->column()) ?>">
+          <input type="hidden" name="dir" value="<?= View::escape($orderTableSort->dir()) ?>">
+        <?php endif; ?>
+        <?php if ($perPageKey !== ListPagination::DEFAULT) : ?>
+          <input type="hidden" name="per_page" value="<?= View::escape($perPageKey) ?>">
         <?php endif; ?>
         <div class="dg-form-grid">
           <label class="dg-field">
@@ -75,51 +119,93 @@ $fmtDate = static function (string $iso): string {
         </div>
       </form>
 
-      <div class="dg-table-wrap dg-mt-4">
-        <table class="dg-table">
-          <thead>
-            <tr>
-              <th>Nummer</th>
-              <th>Kunde</th>
-              <th>Stand</th>
-              <th>Frist</th>
-              <th>Verantwortlich</th>
-              <th>Aktion</th>
-            </tr>
-          </thead>
-          <tbody>
-            <?php if ($rows === []) : ?>
-              <tr>
-                <td colspan="6" class="dg-table__empty">Keine Aufträge.</td>
-              </tr>
-            <?php else : ?>
-              <?php foreach ($rows as $row) : ?>
-                <?php
-                  $jobId = (int) ($row['id'] ?? 0);
-                  $number = trim((string) ($row['number'] ?? ''));
-                  $customer = trim((string) ($row['customer'] ?? ''));
-                  $owner = trim((string) ($row['owner'] ?? ''));
-                  $statusLabel = trim((string) ($row['status_label'] ?? ''));
-                ?>
-                <tr>
-                  <td><?= View::escape($number !== '' ? $number : '—') ?></td>
-                  <td><?= View::escape($customer !== '' ? $customer : '—') ?></td>
-                  <td><?= View::escape($statusLabel !== '' ? $statusLabel : '—') ?></td>
-                  <td><?= View::escape($fmtDate((string) ($row['due_date'] ?? ''))) ?></td>
-                  <td><?= View::escape($owner !== '' ? $owner : '—') ?></td>
-                  <td class="dg-table__actions">
-                    <div class="dg-table__actions-group">
-                      <?php if ($jobId > 0) : ?>
-                        <a class="dg-button dg-button--small" href="/app?page=auftrag&amp;id=<?= $jobId ?>">Öffnen</a>
-                      <?php endif; ?>
-                    </div>
-                  </td>
-                </tr>
-              <?php endforeach; ?>
-            <?php endif; ?>
-          </tbody>
-        </table>
+            <?php
+            View::partial('partials/list-per-page', [
+                'total' => $orderTotal,
+                'perPageKey' => $perPageKey,
+                'listPage' => 'auftraege',
+                'extraQuery' => $listExtraQuery,
+            ]);
+            ?>
+      <div class="dg-mt-4">
+            <?php
+            CrmDataTable::make(
+                [
+                    [
+                        'key' => 'number',
+                        'label' => 'Nummer',
+                        'sortable' => true,
+                        'cell' => static function (array $row): string {
+                            $number = trim((string) ($row['number'] ?? ''));
+
+                            return View::escape($number !== '' ? $number : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'customer',
+                        'label' => 'Kunde',
+                        'sortable' => true,
+                        'cell' => static function (array $row): string {
+                            $customer = trim((string) ($row['customer'] ?? ''));
+
+                            return View::escape($customer !== '' ? $customer : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'status_label',
+                        'label' => 'Stand',
+                        'sortable' => true,
+                        'cell' => static function (array $row): string {
+                            $statusLabel = trim((string) ($row['status_label'] ?? ''));
+
+                            return View::escape($statusLabel !== '' ? $statusLabel : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'due_date',
+                        'label' => 'Frist',
+                        'sortable' => true,
+                        'cell' => static function (array $row) use ($fmtDate): string {
+                            return View::escape($fmtDate((string) ($row['due_date'] ?? '')));
+                        },
+                    ],
+                    [
+                        'key' => 'owner',
+                        'label' => 'Verantwortlich',
+                        'sortable' => true,
+                        'cell' => static function (array $row): string {
+                            $owner = trim((string) ($row['owner'] ?? ''));
+
+                            return View::escape($owner !== '' ? $owner : '—');
+                        },
+                    ],
+                ],
+                $pageRows,
+                $orderTableSort,
+                'Keine Aufträge.',
+                false,
+                static function (array $row): string {
+                    $jobId = (int) ($row['id'] ?? 0);
+                    if ($jobId < 1) {
+                        return '—';
+                    }
+
+                    return CrmDataTable::actionButton('Öffnen', '/app?page=auftrag&id=' . $jobId);
+                }
+            )->render();
+            ?>
       </div>
-    </section>
-  <?php endif; ?>
-</div>
+            <?php
+            View::partial('partials/list-pagination-nav', [
+                'total' => $orderTotal,
+                'page' => $orderPageNum,
+                'totalPages' => $orderTotalPages,
+                'perPageKey' => $perPageKey,
+                'listPage' => 'auftraege',
+                'extraQuery' => $listExtraQuery,
+            ]);
+        }, $orderTotal, true),
+    ],
+    [],
+    $flash ?? null
+)->render();

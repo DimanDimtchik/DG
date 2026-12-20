@@ -90,7 +90,7 @@ final class CrmDataTable
             <th<?= $thClass ?><?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
               <a
                 class="dg-table__sort<?= $active ? ' is-active' : '' ?>"
-                href="<?= View::escape($this->sort->columnUrl($key)) ?>"
+                href="<?= View::escape($this->sort->columnUrl($key, ['paged' => null])) ?>"
                 title="Sortierung umschalten"
               ><?= View::escape($label) ?></a>
             </th>
