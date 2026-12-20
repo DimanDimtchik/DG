@@ -45,7 +45,7 @@ final class VoucherBelegeBoard
         return [
             self::SECTION_ACTION => [
                 'label' => 'Handlungsbedarf',
-                'meta' => 'Entwürfe, abgelaufene Angebote, angenommene ohne AB, überfällige Rechnungen',
+                'meta' => self::actionSectionMeta(),
             ],
             self::SECTION_WORK_ORDERS => [
                 'label' => 'Aufträge',
@@ -86,6 +86,54 @@ final class VoucherBelegeBoard
     }
 
     /**
+     * Hinweis auf überfällige Aufträge für den Handlungsbedarf.
+     * Nur bei eingeschaltetem Kern und mindestens einem überfälligen Vorgang.
+     * Keine Mahnung und keine Mail. Der Belegstatus bleibt unverändert.
+     *
+     * @return array{count: int, text: string, href: string}|null
+     */
+    public static function overdueOrderHint(?string $today = null): ?array
+    {
+        if (!class_exists('OrderFulfillmentSettings') || !OrderFulfillmentSettings::moduleEnabled('core')) {
+            return null;
+        }
+        if (!class_exists('OrderJobService')) {
+            return null;
+        }
+
+        $filter = ['overdue' => true];
+        $day = trim((string) $today);
+        if ($day !== '') {
+            $filter['today'] = $day;
+        }
+
+        $count = count(OrderJobService::listJobs($filter));
+        if ($count < 1) {
+            return null;
+        }
+
+        $text = $count === 1
+            ? '1 Auftrag ist überfällig.'
+            : $count . ' Aufträge sind überfällig.';
+
+        return [
+            'count' => $count,
+            'text' => $text,
+            'href' => '/app?page=auftraege&ueberfaellig=1',
+        ];
+    }
+
+    private static function actionSectionMeta(): string
+    {
+        $meta = 'Entwürfe, abgelaufene Angebote, angenommene ohne AB, überfällige Rechnungen';
+        if (class_exists('OrderFulfillmentSettings') && OrderFulfillmentSettings::moduleEnabled('core')) {
+            $meta .= ', überfällige Aufträge';
+        }
+
+        return $meta;
+    }
+
+    /**
      * @param array{
      *   date_from?: string,
      *   date_to?: string,
@@ -118,7 +166,8 @@ final class VoucherBelegeBoard
      *   pay_chips: list<array<string, mixed>>,
      *   list: array{items: list<array<string, mixed>>, total: int, page: int, per_page: int, total_pages: int, gross_sum: float},
      *   contacts: list<array{id: int, label: string}>,
-     *   action_total: int
+     *   action_total: int,
+     *   order_overdue_hint: array{count: int, text: string, href: string}|null
      * }
      */
     public static function build(array $input): array
@@ -296,6 +345,9 @@ final class VoucherBelegeBoard
             'list' => $list,
             'contacts' => self::contactOptions($baseFilters),
             'action_total' => $actionTotal,
+            'order_overdue_hint' => self::overdueOrderHint(
+                isset($input['today']) ? (string) $input['today'] : null
+            ),
         ];
     }
 

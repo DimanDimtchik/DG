@@ -42,6 +42,18 @@ $amountMin = (string) ($board['amount_min'] ?? '');
 $amountMax = (string) ($board['amount_max'] ?? '');
 $actionableOnly = !empty($board['actionable_only']);
 $actionTotal = (int) ($board['action_total'] ?? 0);
+$orderOverdueHint = is_array($board['order_overdue_hint'] ?? null) ? $board['order_overdue_hint'] : null;
+$orderOverdueUser = ($user ?? null) instanceof User
+    ? $user
+    : (class_exists('AuthService') ? AuthService::user() : null);
+if (
+    $orderOverdueHint !== null
+    && $orderOverdueUser instanceof User
+    && class_exists('MenuRegistry')
+    && !MenuRegistry::canAccess($orderOverdueUser, 'auftraege')
+) {
+    $orderOverdueHint = null;
+}
 $belegeFocus = VoucherBelegeBoard::sanitizeFocus((string) ($board['focus'] ?? ($belegeFocus ?? '')));
 $isDienstleistungenFocus = $belegeFocus === VoucherBelegeBoard::FOCUS_DIENSTLEISTUNGEN;
 $baseUrl = '/app?page=buchhaltung-belege' . ($isDienstleistungenFocus ? '&focus=dienstleistungen' : '');
@@ -302,6 +314,12 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
 
         <?php if ($isOpen) : ?>
           <div class="dg-dept-accordion__panel dg-belege-board__panel">
+            <?php if ($secId === VoucherBelegeBoard::SECTION_ACTION && is_array($orderOverdueHint)) : ?>
+              <div class="dg-flash dg-flash--warning">
+                <?= View::escape((string) ($orderOverdueHint['text'] ?? '')) ?>
+                <a class="dg-button dg-button--small" href="<?= View::escape((string) ($orderOverdueHint['href'] ?? '/app?page=auftraege&ueberfaellig=1')) ?>">Überfällige Aufträge</a>
+              </div>
+            <?php endif; ?>
             <?php if ($chips !== []) : ?>
               <div class="dg-belege-board__chips" role="tablist" aria-label="Statusfilter">
                 <?php foreach ($chips as $chip) : ?>
