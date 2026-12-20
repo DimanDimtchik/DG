@@ -54,6 +54,37 @@ final class OrderJobResultService
     }
 
     /**
+     * Übersicht nur bei Baustein Auswertung und vollem Recht. Admin gilt als voll.
+     */
+    public static function canSeeOverview(?User $user): bool
+    {
+        if ($user === null) {
+            return false;
+        }
+        if (!OrderFulfillmentSettings::moduleEnabled('stats')) {
+            return false;
+        }
+
+        return self::overviewAllowed(
+            true,
+            DepartmentAccess::moduleLevel($user, 'auftragsbearbeitung'),
+            RoleResolver::isAdmin($user)
+        );
+    }
+
+    /**
+     * Reine Sichtregel der Übersicht. Teilrecht und Buchhaltung ohne volles Recht sehen sie nicht.
+     */
+    public static function overviewAllowed(bool $statsOn, string $orderLevel, bool $admin): bool
+    {
+        if (!$statsOn) {
+            return false;
+        }
+
+        return $admin || $orderLevel === 'full';
+    }
+
+    /**
      * Ergebnis eines Vorgangs. Kosten bleiben in dieser Stufe nicht erfasst.
      *
      * @return array{
@@ -233,5 +264,241 @@ final class OrderJobResultService
         }
 
         return $rows;
+    }
+
+    /**
+     * Übersicht abgeschlossener Vorgänge.
+     * Zeitraum nach closed_at. Offene Vorgänge fehlen in Zeilen und Summe.
+     * Dieselben Ergebnisregeln wie die Karte. Schreibt nicht.
+     *
+     * @param array{from?: string, to?: string, contact_id?: int, owner_user_id?: int} $filter
+     * @return array{
+     *   from: string,
+     *   to: string,
+     *   contact_id: int,
+     *   owner_user_id: int,
+     *   rows: list<array<string, mixed>>,
+     *   revenue: float,
+     *   count: int,
+     *   customers: list<array{id: int, label: string}>,
+     *   owners: list<array{id: int, label: string}>
+     * }
+     */
+    public static function overview(array $filter = []): array
+    {
+        $from = OrderJobService::calendarDay((string) ($filter['from'] ?? ''));
+        $to = OrderJobService::calendarDay((string) ($filter['to'] ?? ''));
+        if ($from !== '' && $to !== '' && $from > $to) {
+            $swap = $from;
+            $from = $to;
+            $to = $swap;
+        }
+        $contactId = max(0, (int) ($filter['contact_id'] ?? 0));
+        $ownerUserId = max(0, (int) ($filter['owner_user_id'] ?? 0));
+
+        $empty = [
+            'from' => $from,
+            'to' => $to,
+            'contact_id' => $contactId,
+            'owner_user_id' => $ownerUserId,
+            'rows' => [],
+            'revenue' => 0.0,
+            'count' => 0,
+            'customers' => [],
+            'owners' => [],
+        ];
+
+        OrderJobRepository::ensureReady();
+        if (!OrderJobRepository::tablesReady()) {
+            return $empty;
+        }
+
+        $periodRows = [];
+        foreach (self::closedJobRows() as $job) {
+            $closedDay = OrderJobService::calendarDay((string) ($job['closed_at'] ?? ''));
+            if (!self::closedInPeriod($closedDay, $from, $to)) {
+                continue;
+            }
+            $periodRows[] = $job;
+        }
+
+        $customers = [];
+        $owners = [];
+        foreach ($periodRows as $job) {
+            $jobContact = (int) ($job['contact_id'] ?? 0);
+            $jobOwner = (int) ($job['owner_user_id'] ?? 0);
+            $customer = trim((string) ($job['customer'] ?? ''));
+            $owner = trim((string) ($job['owner'] ?? ''));
+            if ($jobContact > 0 && $customer !== '' && !isset($customers[$jobContact])) {
+                $customers[$jobContact] = ['id' => $jobContact, 'label' => $customer];
+            }
+            if ($jobOwner > 0 && $owner !== '' && !isset($owners[$jobOwner])) {
+                $owners[$jobOwner] = ['id' => $jobOwner, 'label' => $owner];
+            }
+        }
+        $customerList = array_values($customers);
+        $ownerList = array_values($owners);
+        usort($customerList, static fn (array $a, array $b): int => strcasecmp($a['label'], $b['label']));
+        usort($ownerList, static fn (array $a, array $b): int => strcasecmp($a['label'], $b['label']));
+
+        $rows = [];
+        $revenue = 0.0;
+        $machineVisible = OrderFulfillmentSettings::moduleEnabled('production');
+        foreach ($periodRows as $job) {
+            $jobContact = (int) ($job['contact_id'] ?? 0);
+            $jobOwner = (int) ($job['owner_user_id'] ?? 0);
+            if ($contactId > 0 && $jobContact !== $contactId) {
+                continue;
+            }
+            if ($ownerUserId > 0 && $jobOwner !== $ownerUserId) {
+                continue;
+            }
+            $jobId = (int) ($job['id'] ?? 0);
+            $result = $jobId > 0 ? self::forJob($jobId) : null;
+            $jobRevenue = is_array($result) ? round((float) ($result['revenue'] ?? 0), 2) : 0.0;
+            $revenue = round($revenue + $jobRevenue, 2);
+            $closedAt = (string) ($job['closed_at'] ?? '');
+            $rows[] = [
+                'id' => $jobId,
+                'number' => (string) ($job['number'] ?? ''),
+                'customer' => (string) ($job['customer'] ?? ''),
+                'owner' => (string) ($job['owner'] ?? ''),
+                'contact_id' => $jobContact,
+                'owner_user_id' => $jobOwner,
+                'closed_at' => $closedAt,
+                'closed_day' => OrderJobService::calendarDay($closedAt),
+                'revenue' => $jobRevenue,
+                'material_label' => self::NOT_RECORDED,
+                'labor_label' => self::NOT_RECORDED,
+                'machine_visible' => $machineVisible,
+                'machine_label' => self::NOT_RECORDED,
+                'result_label' => self::INCOMPLETE,
+            ];
+        }
+
+        return [
+            'from' => $from,
+            'to' => $to,
+            'contact_id' => $contactId,
+            'owner_user_id' => $ownerUserId,
+            'rows' => $rows,
+            'revenue' => $revenue,
+            'count' => count($rows),
+            'customers' => $customerList,
+            'owners' => $ownerList,
+        ];
+    }
+
+    /**
+     * Abgeschlossener Kalendertag liegt im Zeitraum. Leere Grenze lässt die Seite offen.
+     * Ohne Abschlusstag ist der Vorgang offen und fehlt.
+     */
+    public static function closedInPeriod(string $closedDay, string $from, string $to): bool
+    {
+        $closedDay = OrderJobService::calendarDay($closedDay);
+        if ($closedDay === '') {
+            return false;
+        }
+        $from = OrderJobService::calendarDay($from);
+        $to = OrderJobService::calendarDay($to);
+        if ($from !== '' && $closedDay < $from) {
+            return false;
+        }
+        if ($to !== '' && $closedDay > $to) {
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Köpfe mit Abschlusszeitpunkt. Offene und abgebrochene ohne closed_at fehlen.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function closedJobRows(): array
+    {
+        try {
+            $stmt = Database::pdo()->query(
+                'SELECT
+                    j.id,
+                    j.root_voucher_id,
+                    j.contact_id,
+                    j.owner_user_id,
+                    j.closed_at,
+                    j.title,
+                    v.invoice_number,
+                    c.company_name,
+                    c.display_name AS contact_display_name,
+                    c.first_name,
+                    c.last_name,
+                    u.display_name AS owner_display_name,
+                    u.username AS owner_username
+                 FROM dg_order_jobs j
+                 LEFT JOIN dg_vouchers v ON v.id = j.root_voucher_id
+                 LEFT JOIN dg_contacts c ON c.id = j.contact_id
+                 LEFT JOIN dg_users u ON u.id = j.owner_user_id
+                 WHERE j.closed_at IS NOT NULL AND j.closed_at <> \'\'
+                 ORDER BY j.closed_at DESC, j.id DESC'
+            );
+        } catch (Throwable) {
+            return [];
+        }
+        if ($stmt === false) {
+            return [];
+        }
+
+        $rows = [];
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $number = trim((string) ($row['invoice_number'] ?? ''));
+            if ($number === '') {
+                $rootId = (int) ($row['root_voucher_id'] ?? 0);
+                $number = $rootId > 0 ? (string) $rootId : '';
+            }
+            $rows[] = [
+                'id' => (int) ($row['id'] ?? 0),
+                'contact_id' => (int) ($row['contact_id'] ?? 0),
+                'owner_user_id' => (int) ($row['owner_user_id'] ?? 0),
+                'closed_at' => (string) ($row['closed_at'] ?? ''),
+                'number' => $number,
+                'customer' => self::contactLabel($row),
+                'owner' => self::ownerLabel($row),
+            ];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     */
+    private static function contactLabel(array $row): string
+    {
+        $company = trim((string) ($row['company_name'] ?? ''));
+        if ($company !== '') {
+            return $company;
+        }
+        $display = trim((string) ($row['contact_display_name'] ?? ''));
+        if ($display !== '') {
+            return $display;
+        }
+
+        return trim((string) ($row['first_name'] ?? '') . ' ' . (string) ($row['last_name'] ?? ''));
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     */
+    private static function ownerLabel(array $row): string
+    {
+        $display = trim((string) ($row['owner_display_name'] ?? ''));
+        if ($display !== '') {
+            return $display;
+        }
+
+        return trim((string) ($row['owner_username'] ?? ''));
     }
 }

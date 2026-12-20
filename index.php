@@ -9066,6 +9066,19 @@ switch ($path) {
         } elseif ($page === 'auftraege-board') {
             header('Location: /app', true, 302);
             exit;
+        } elseif ($page === 'auftraege-auswertung' && MenuRegistry::canAccess($user, 'auftraege-auswertung')) {
+            $orderJobOverview = OrderJobResultService::overview([
+                'from' => (string) ($_GET['von'] ?? ''),
+                'to' => (string) ($_GET['bis'] ?? ''),
+                'contact_id' => (int) ($_GET['kunde'] ?? 0),
+                'owner_user_id' => (int) ($_GET['verantwortlich'] ?? 0),
+            ]);
+            $contentTemplate = 'modules/auftraege-auswertung';
+            $title = 'Auswertung';
+            $currentPage = 'auftraege-auswertung';
+        } elseif ($page === 'auftraege-auswertung') {
+            header('Location: /app', true, 302);
+            exit;
         } elseif ($page === 'artikel-leistungen' && MenuRegistry::canAccess($user, 'artikel-leistungen')) {
             if (MenuRegistry::isGutscheinEnabled()) {
                 GiftVoucherRepository::ensureReady();

@@ -231,6 +231,14 @@ final class MenuRegistry
                 'href' => '/app?page=auftraege-board',
             ];
         }
+        if (self::canAccess($user, 'auftraege-auswertung')) {
+            $items[] = [
+                'slug' => 'auftraege-auswertung',
+                'label' => 'Auswertung',
+                'icon' => 'ledger',
+                'href' => '/app?page=auftraege-auswertung',
+            ];
+        }
         if (DepartmentAccess::userCanManageArticleCatalog($user) && RoleResolver::canEdit($user)) {
             $items[] = [
                 'slug' => 'artikel-leistungen',
@@ -796,6 +804,7 @@ final class MenuRegistry
             'dienstleistungen-auftraege' => 'Angebote und Aufträge für Dienstleistungen erfassen und verfolgen.',
             'auftraege' => 'Aufträge bearbeiten: Stand, Frist und Zuständigkeit.',
             'auftraege-board' => 'Aufträge nach Bearbeitungsstand in Spalten sehen.',
+            'auftraege-auswertung' => 'Abgeschlossene Aufträge im Zeitraum auswerten. Nachkalkulation, keine Buchung.',
             'lager' => 'Bestände, Orte und Bewegungen — von Wareneingang bis Inventur.',
             'rezeptur' => 'Stücklisten und Fertigungszeit — Vorkalkulation wächst schrittweise nach.',
             'bilder' => 'Media-Bibliothek für Logos, Fotos und Grafiken im System.',
@@ -879,6 +888,9 @@ final class MenuRegistry
             ],
             'auftraege-board' => [
                 'board', 'auftrag board', 'bearbeitungsstand spalten',
+            ],
+            'auftraege-auswertung' => [
+                'auswertung', 'auftragsergebnis', 'nachkalkulation auftrag',
             ],
             'website-design' => [
                 'website farbe', 'website farben', 'webseitenfarbe', 'webseitenfarben', 'website design',
@@ -1241,6 +1253,13 @@ final class MenuRegistry
             );
         }
 
+        if ($slug === 'auftraege-auswertung') {
+            return self::auftraegeOverviewAccessAllowed(
+                OrderFulfillmentSettings::moduleEnabled('stats'),
+                $user
+            );
+        }
+
         if ($slug === 'artikel-leistungen' || $slug === 'lager') {
             if (!DepartmentAccess::userCanManageArticleCatalog($user) || !RoleResolver::canEdit($user)) {
                 return false;
@@ -1384,6 +1403,22 @@ final class MenuRegistry
         }
 
         return self::auftraegeAccessAllowed($coreEnabled, $user);
+    }
+
+    /**
+     * Übersicht nur bei Baustein Auswertung und vollem Recht.
+     */
+    public static function auftraegeOverviewAccessAllowed(bool $statsEnabled, User $user): bool
+    {
+        if (!$statsEnabled || RoleResolver::isCustomer($user)) {
+            return false;
+        }
+
+        return OrderJobResultService::overviewAllowed(
+            true,
+            DepartmentAccess::moduleLevel($user, 'auftragsbearbeitung'),
+            RoleResolver::isAdmin($user)
+        );
     }
 
     /**

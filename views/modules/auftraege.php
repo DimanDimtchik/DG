@@ -64,6 +64,13 @@ if (OrderFulfillmentSettings::moduleEnabled('board')) {
         'href' => '/app?page=auftraege-board',
     ];
 }
+$orderListUser = class_exists('AuthService') ? AuthService::user() : null;
+if (OrderJobResultService::canSeeOverview($orderListUser instanceof User ? $orderListUser : null)) {
+    $orderToolbar[] = [
+        'label' => 'Auswertung',
+        'href' => '/app?page=auftraege-auswertung',
+    ];
+}
 
 CrmAppScreen::make(
     'auftraege',
