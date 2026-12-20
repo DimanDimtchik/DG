@@ -419,6 +419,13 @@ final class MigrationRunner
                 && self::columnExists($pdo, 'dg_order_job_time', 'work_date')
                 && self::columnExists($pdo, 'dg_order_job_time', 'minutes')
                 && self::columnExists($pdo, 'dg_order_job_time', 'time_clock_event_id'),
+            '178_order_job_material.sql' => self::tableExists($pdo, 'dg_order_job_material')
+                && self::columnExists($pdo, 'dg_order_job_material', 'job_id')
+                && self::columnExists($pdo, 'dg_order_job_material', 'article_id')
+                && self::columnExists($pdo, 'dg_order_job_material', 'quantity')
+                && self::columnExists($pdo, 'dg_order_job_material', 'unit_cost')
+                && self::columnExists($pdo, 'dg_order_job_material', 'source')
+                && self::columnExists($pdo, 'dg_order_job_material', 'stock_movement_id'),
             default => false,
         };
     }
@@ -599,6 +606,7 @@ final class MigrationRunner
             '175_fixed_assets.sql' => true,
             '176_order_jobs.sql' => true,
             '177_order_job_time.sql' => true,
+            '178_order_job_material.sql' => true,
         ];
     }
 

@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues zweites Auftragsprodukt · stilles Buchen · MES/SPS · Scrum · Gantt (eigener Plan [`GANTT-REST-PLAN.md`](GANTT-REST-PLAN.md)) · Kundenlogin · Branchen-Sondercode · DATEV/ELSTER ändern.
 
-Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB0c ✅** Katalog der Bearbeitungsstände geplant. **AB0d ✅** Abnahmekriterien je Durchgang geplant. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. **AB6 ✅** Stand und Historie. **AB7a ✅** Board-Seite und Spalten. **AB7b ✅** Standwechsel an der Karte. **AB7c ✅** Katalog der Stände in den Einstellungen. **AB7d ✅** Liste, Akte und Board lesen den Katalog. **AB7e ✅** Wechsel und Abschluss über die Rolle. **AB8a ✅** Überfällig in der Liste. **AB8b ✅** Hinweis im Handlungsbedarf. **AB9 ✅** Umsatz am Vorgang. **AB10a ✅** Übersicht der Auswertung. **AB10b ✅** CSV der Auswertung. **AB10 ✅**. **AB11a ✅** Kalkulationssatz. **AB11b ✅** Stunden am Vorgang, Migration `177_order_job_time.sql`. **AB11 ✅**. **AB0e ✅** Einsatzmittel aus dem Team-Inventar geplant. Nächste ID: **AB12**. Danach **AB12b**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
+Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB0c ✅** Katalog der Bearbeitungsstände geplant. **AB0d ✅** Abnahmekriterien je Durchgang geplant. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. **AB6 ✅** Stand und Historie. **AB7a ✅** Board-Seite und Spalten. **AB7b ✅** Standwechsel an der Karte. **AB7c ✅** Katalog der Stände in den Einstellungen. **AB7d ✅** Liste, Akte und Board lesen den Katalog. **AB7e ✅** Wechsel und Abschluss über die Rolle. **AB8a ✅** Überfällig in der Liste. **AB8b ✅** Hinweis im Handlungsbedarf. **AB9 ✅** Umsatz am Vorgang. **AB10a ✅** Übersicht der Auswertung. **AB10b ✅** CSV der Auswertung. **AB10 ✅**. **AB11a ✅** Kalkulationssatz. **AB11b ✅** Stunden am Vorgang, Migration `177_order_job_time.sql`. **AB11 ✅**. **AB0e ✅** Einsatzmittel aus dem Team-Inventar geplant. **AB12 ✅** Material am Vorgang, Migration `178_order_job_material.sql`. Nächste ID: **AB12b**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
 
 ---
 
@@ -138,7 +138,7 @@ Die Bausteine der Welle 6 sind untereinander unabhängig, soweit unten nichts an
 | AB10b | [x] 2026-12-20 CSV | 🔴 | `bin/auftragsbearbeitung-ab10b-selftest.php` |
 | AB11a | [x] 2026-12-20 Kalkulationssatz | 🟡 | `bin/auftragsbearbeitung-ab11a-selftest.php` |
 | AB11b | [x] 2026-12-20 Stunden am Vorgang, Migration `177_order_job_time.sql` | 🟡 | `bin/auftragsbearbeitung-ab11b-selftest.php` |
-| AB12 | [ ] Material zuordnen | 🟡 | `bin/auftragsbearbeitung-ab12-selftest.php` |
+| AB12 | [x] 2026-12-20 Material am Vorgang, Migration `178_order_job_material.sql` | 🟡 | `bin/auftragsbearbeitung-ab12-selftest.php` |
 | AB12b | [ ] Einsatzmittel zuordnen | 🟡 | `bin/auftragsbearbeitung-ab12b-selftest.php` |
 | AB13a | [ ] Ergebnis mit Kosten | 🟡 | `bin/auftragsbearbeitung-ab13a-selftest.php` |
 | AB13b | [ ] Snapshot bei Abschluss | 🔴 | `bin/auftragsbearbeitung-ab13b-selftest.php` |
@@ -158,7 +158,7 @@ Die Bausteine der Welle 6 sind untereinander unabhängig, soweit unten nichts an
 | AB19b | [ ] Öffentliche Seite Kundenstand | 🔴 | `bin/auftragsbearbeitung-ab19b-selftest.php` |
 | AB20 | [ ] Closeout Docs + Smoke-Checkliste Mensch | 🟢 | — |
 
-Nächste freie ID: **AB12**.
+Nächste freie ID: **AB12b**.
 
 ---
 
@@ -352,9 +352,20 @@ Unveränderlich: kein `updated_at`. Kein DELETE aus der UI. Kein Backfill.
 
 Bewertung nicht in dieser Zeile speichern; der Snapshot hält den Satz. Kein Backfill.
 
-**`dg_order_job_material`** — AB12
+**`dg_order_job_material`** — AB12, Migration `178_order_job_material.sql`
 
-Kopf, Artikel, Menge, EK zum Zeitpunkt, Quelle (`stock` oder `manual`), optional Lagerbewegung. Kein zweiter Bestand.
+| Feld | Zweck |
+|------|--------|
+| `id` | PK |
+| `job_id` | Kopf. Löschen des Kopfes ist gesperrt, solange eine Materialzeile existiert |
+| `article_id` | Artikel |
+| `quantity` | Menge |
+| `unit_cost` | Preferred-EK zum Speichern. Leer, wenn kein EK da ist |
+| `source` | `stock` oder `manual` |
+| `stock_movement_id` | optionaler Bezug auf eine vorhandene Lagerbewegung. Die Bewegung selbst bleibt unverändert |
+| `created_at` / `created_by` | wer und wann |
+
+Kein zweiter Bestand. Kein Backfill. Kein Lagerabgang aus der Maske.
 
 **`dg_order_job_equipment`** — AB12b
 
@@ -591,10 +602,11 @@ Am Vorgang die benötigten Mittel aus dem Team-Inventar: Fahrzeug, Gerät, Sonst
 
 ### AB12 — Material
 
-- Neu: Migration `dg_order_job_material`, Selftest.
-- Ändern: `MigrationRunner`, Akte, Preferred-EK über `DepositMaterialCostService`.
+- Neu: Migration `178_order_job_material.sql` für `dg_order_job_material`, `OrderJobMaterialService`, Selftest.
+- Ändern: `MigrationRunner`, `src/autoload.php`, `index.php` Speichern, Akte, Preferred-EK über `DepositMaterialCostService`.
 - EK wird beim Speichern festgehalten. Fehlt der EK: speichern erlaubt, Bewertung nicht erfasst.
 - Kein Lagerabgang aus dieser Maske.
+- Erledigt.
 
 ### AB12b — Einsatzmittel
 

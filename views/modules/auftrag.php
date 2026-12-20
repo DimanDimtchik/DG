@@ -1,6 +1,6 @@
 <?php
 /**
- * Akte der Auftragsbearbeitung. Standwechsel, Historie, Stunden und Umsatz. Kein Belegformular.
+ * Akte der Auftragsbearbeitung. Standwechsel, Historie, Stunden, Material und Umsatz. Kein Belegformular.
  *
  * @var array<string, mixed>|null $orderJobFile
  * @var bool $orderJobCanOpenVoucher
@@ -36,6 +36,11 @@ $orderJobTimeMinutes = $showTime ? OrderJobTimeService::totalMinutes($jobId) : 0
 $orderJobTimeStaff = $showTime ? OrderJobTimeService::staffOptions() : [];
 $orderJobTimeStamps = $showTime ? OrderJobTimeService::recentStampOptions() : [];
 $orderJobLaborLabel = $showTime ? OrderJobTimeService::laborLabel($orderJobTimeMinutes) : OrderJobTimeService::NOT_RECORDED;
+$showMaterial = $file !== [] && $jobId > 0 && OrderJobMaterialService::moduleOn();
+$orderJobMaterialRows = $showMaterial ? OrderJobMaterialService::listForJob($jobId) : [];
+$orderJobMaterialTotal = $showMaterial ? OrderJobMaterialService::totalLabel($jobId) : OrderJobMaterialService::NOT_RECORDED;
+$orderJobMaterialArticles = $showMaterial ? OrderJobMaterialService::articleOptions() : [];
+$orderJobMaterialMovements = $showMaterial ? OrderJobMaterialService::recentMovementOptions() : [];
 $orderJobResult = $showResult && $jobId > 0 ? OrderJobResultService::forJob($jobId) : null;
 $fmtMoney = static function (float $amount): string {
     return VoucherRepository::formatMoney($amount) . ' €';
@@ -344,6 +349,110 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
               <p class="dg-field-hint">Der Bezug ist optional. Er ändert den Stempel nicht.</p>
               <div class="dg-form-actions">
                 <button type="submit" class="dg-button dg-button--primary">Stunden speichern</button>
+              </div>
+            </form>
+          <?php endif; ?>
+        </section>
+      <?php endif; ?>
+
+      <?php if ($showMaterial) : ?>
+        <section class="dg-panel">
+          <h2 class="dg-subsection-title">Material</h2>
+          <p class="dg-field-hint">Die Zuordnung hält den Einkaufspreis zum Speichern fest. Diese Maske bucht keinen Lagerabgang.</p>
+          <dl class="dg-dl">
+            <dt>Material</dt>
+            <dd><?= View::escape($orderJobMaterialTotal) ?></dd>
+          </dl>
+          <?php if ($orderJobMaterialTotal === OrderJobMaterialService::NOT_RECORDED) : ?>
+            <p class="dg-field-hint">Fehlt ein Einkaufspreis, bleibt die Bewertung nicht erfasst. Fehlende Kosten zählen nicht als null.</p>
+          <?php endif; ?>
+          <?php
+            CrmDataTable::make(
+                [
+                    [
+                        'key' => 'article',
+                        'label' => 'Artikel',
+                        'cell' => static function (array $row): string {
+                            $article = trim((string) ($row['article'] ?? ''));
+
+                            return View::escape($article !== '' ? $article : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'quantity_label',
+                        'label' => 'Menge',
+                        'cell' => static function (array $row): string {
+                            $qty = trim((string) ($row['quantity_label'] ?? ''));
+
+                            return View::escape($qty !== '' ? $qty : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'source_label',
+                        'label' => 'Quelle',
+                        'cell' => static function (array $row): string {
+                            $source = trim((string) ($row['source_label'] ?? ''));
+
+                            return View::escape($source !== '' ? $source : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'valuation_label',
+                        'label' => 'Bewertung',
+                        'cell' => static function (array $row): string {
+                            $valuation = trim((string) ($row['valuation_label'] ?? ''));
+
+                            return View::escape($valuation !== '' ? $valuation : OrderJobMaterialService::NOT_RECORDED);
+                        },
+                    ],
+                ],
+                $orderJobMaterialRows,
+                null,
+                'Noch kein Material an diesem Auftrag.',
+                false
+            )->render();
+          ?>
+          <?php if ($orderJobMaterialArticles === []) : ?>
+            <p class="dg-field-hint">Kein Artikel gefunden. Material lässt sich erst zuordnen, wenn ein Artikel vorhanden ist.</p>
+          <?php else : ?>
+            <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>">
+              <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+              <input type="hidden" name="id" value="<?= $jobId ?>">
+              <input type="hidden" name="order_job_material_save" value="1">
+              <div class="dg-form-grid">
+                <label class="dg-field dg-field--wide">
+                  <span>Artikel</span>
+                  <select name="article_id" required>
+                    <option value="">Bitte wählen</option>
+                    <?php foreach ($orderJobMaterialArticles as $article) : ?>
+                      <option value="<?= (int) ($article['id'] ?? 0) ?>"><?= View::escape((string) ($article['label'] ?? '')) ?></option>
+                    <?php endforeach; ?>
+                  </select>
+                </label>
+                <label class="dg-field">
+                  <span>Menge</span>
+                  <input class="dg-input--sm" type="text" name="quantity" inputmode="decimal" required>
+                </label>
+                <label class="dg-field">
+                  <span>Quelle</span>
+                  <select name="source" required>
+                    <option value="manual">Manuell</option>
+                    <option value="stock">Lager</option>
+                  </select>
+                </label>
+                <label class="dg-field dg-field--wide">
+                  <span>Lagerbewegung</span>
+                  <select name="stock_movement_id">
+                    <option value="0">Kein Bezug</option>
+                    <?php foreach ($orderJobMaterialMovements as $movement) : ?>
+                      <option value="<?= (int) ($movement['id'] ?? 0) ?>"><?= View::escape((string) ($movement['label'] ?? '')) ?></option>
+                    <?php endforeach; ?>
+                  </select>
+                </label>
+              </div>
+              <p class="dg-field-hint">Der Bezug ist optional und nur bei Quelle Lager. Er ändert den Bestand nicht.</p>
+              <div class="dg-form-actions">
+                <button type="submit" class="dg-button dg-button--primary">Material speichern</button>
               </div>
             </form>
           <?php endif; ?>
