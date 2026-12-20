@@ -50,7 +50,6 @@ assertAb3(str_contains($autoload, "'OrderJobRepository' => '/src/Order/OrderJobR
 assertAb3(str_contains($autoload, "'OrderJobService' => '/src/Order/OrderJobService.php'"), 'Autoload kennt OrderJobService');
 assertAb3(is_file($root . '/src/Order/OrderJobRepository.php'), 'OrderJobRepository ist vorhanden');
 assertAb3(is_file($root . '/src/Order/OrderJobService.php'), 'OrderJobService ist vorhanden');
-assertAb3(!is_file($root . '/views/modules/auftrag.php'), 'AB3 legt keine Akte an');
 
 Database::$pdo = new PDO('sqlite::memory:');
 Database::$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -64,7 +63,8 @@ Database::pdo()->exec(
         document_status TEXT NOT NULL DEFAULT \'\',
         contact_id INTEGER NULL,
         description TEXT NOT NULL DEFAULT \'\',
-        delivery_date TEXT NULL
+        delivery_date TEXT NULL,
+        invoice_number TEXT NOT NULL DEFAULT \'\'
     )'
 );
 Database::pdo()->exec(

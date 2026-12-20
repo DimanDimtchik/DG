@@ -160,7 +160,7 @@ final class OrderJobRepository
         }
 
         $stmt = Database::pdo()->prepare(
-            'SELECT id, parent_voucher_id, document_kind, document_status, contact_id, description, delivery_date
+            'SELECT id, parent_voucher_id, document_kind, document_status, contact_id, description, delivery_date, invoice_number
              FROM dg_vouchers
              WHERE id = :id
              LIMIT 1'
@@ -179,6 +179,7 @@ final class OrderJobRepository
             'contact_id' => (int) ($row['contact_id'] ?? 0),
             'description' => (string) ($row['description'] ?? ''),
             'delivery_date' => $row['delivery_date'] !== null ? (string) $row['delivery_date'] : '',
+            'invoice_number' => (string) ($row['invoice_number'] ?? ''),
         ];
     }
 

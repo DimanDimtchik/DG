@@ -8986,6 +8986,25 @@ switch ($path) {
         } elseif ($page === 'auftraege') {
             header('Location: /app', true, 302);
             exit;
+        } elseif ($page === 'auftrag' && MenuRegistry::canAccess($user, 'auftrag')) {
+            $orderJobId = (int) ($_GET['id'] ?? 0);
+            $orderJobFile = $orderJobId > 0 ? OrderJobService::fileById($orderJobId) : null;
+            $orderJobOwnLocked = DepartmentAccess::moduleLevel($user, 'auftragsbearbeitung') === 'partial';
+            if (
+                $orderJobFile === null
+                || ($orderJobOwnLocked && (int) ($orderJobFile['owner_user_id'] ?? 0) !== (int) $user->id)
+            ) {
+                header('Location: /app?page=auftraege', true, 302);
+                exit;
+            }
+            $orderJobCanOpenVoucher = MenuRegistry::canAccess($user, 'buchhaltung-beleg-form');
+            $orderJobCanOpenContact = MenuRegistry::canAccess($user, 'kontakte');
+            $contentTemplate = 'modules/auftrag';
+            $title = 'Auftrag';
+            $currentPage = 'auftrag';
+        } elseif ($page === 'auftrag') {
+            header('Location: /app', true, 302);
+            exit;
         } elseif ($page === 'artikel-leistungen' && MenuRegistry::canAccess($user, 'artikel-leistungen')) {
             if (MenuRegistry::isGutscheinEnabled()) {
                 GiftVoucherRepository::ensureReady();

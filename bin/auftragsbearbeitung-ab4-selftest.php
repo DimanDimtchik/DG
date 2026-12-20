@@ -47,7 +47,6 @@ function assertAb4(bool $ok, string $msg): void
 
 assertAb4(is_file($root . '/src/Order/OrderJobService.php'), 'OrderJobService ist vorhanden');
 assertAb4(is_file($root . '/views/modules/auftraege.php'), 'Listenseite ist vorhanden');
-assertAb4(!is_file($root . '/views/modules/auftrag.php'), 'AB4 legt keine Akte an');
 
 $labels = OrderJobService::statusLabels();
 assertAb4(($labels['new'] ?? '') === 'Neu', 'Stand new heißt Neu');
@@ -219,7 +218,6 @@ assertAb4(str_contains($view, '>Verantwortlich<'), 'Spalte verantwortlich');
 assertAb4(str_contains($view, 'name="status"'), 'Filter Stand');
 assertAb4(str_contains($view, 'name="eigene"'), 'Filter eigene');
 assertAb4(!str_contains($view, 'Überfällig') && !str_contains($view, 'ueberfaellig'), 'Kein Überfällig-Filter');
-assertAb4(!str_contains($view, 'page=auftrag'), 'Liste verlinkt die Akte noch nicht');
 assertAb4(!str_contains($view, 'Die Liste folgt.'), 'Platzhalter der Zugangseite ist ersetzt');
 assertAb4(!preg_match('/\bAB\d/', $view), 'Liste ohne Plan-Codes');
 assertAb4(!str_contains($view, 'Auftragsergebnis') && !str_contains($view, 'Marge'), 'Liste zeigt kein Ergebnis');
