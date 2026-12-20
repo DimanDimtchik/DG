@@ -8987,7 +8987,7 @@ switch ($path) {
             header('Location: /app', true, 302);
             exit;
         } elseif ($page === 'auftrag' && MenuRegistry::canAccess($user, 'auftrag')) {
-            $orderJobId = (int) ($_GET['id'] ?? 0);
+            $orderJobId = (int) ($_GET['id'] ?? $_POST['id'] ?? 0);
             $orderJobFile = $orderJobId > 0 ? OrderJobService::fileById($orderJobId) : null;
             $orderJobOwnLocked = DepartmentAccess::moduleLevel($user, 'auftragsbearbeitung') === 'partial';
             if (
@@ -8995,6 +8995,25 @@ switch ($path) {
                 || ($orderJobOwnLocked && (int) ($orderJobFile['owner_user_id'] ?? 0) !== (int) $user->id)
             ) {
                 header('Location: /app?page=auftraege', true, 302);
+                exit;
+            }
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_status_save'])) {
+                $redirect = '/app?page=auftrag&id=' . $orderJobId;
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                } else {
+                    try {
+                        OrderJobService::changeStatus(
+                            $orderJobId,
+                            (string) ($_POST['fulfillment_status'] ?? ''),
+                            (int) $user->id
+                        );
+                        Flash::set('success', 'Stand gespeichert.');
+                    } catch (Throwable $e) {
+                        Flash::set('error', $e->getMessage());
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
                 exit;
             }
             $orderJobCanOpenVoucher = MenuRegistry::canAccess($user, 'buchhaltung-beleg-form');

@@ -227,9 +227,7 @@ assertAb5(str_contains($view, '>Stand<'), 'Kopf zeigt den Stand');
 assertAb5(str_contains($view, '>Frist<'), 'Kopf zeigt die Frist');
 assertAb5(str_contains($view, '>Verantwortlich<'), 'Kopf zeigt die Zuständigkeit');
 assertAb5(str_contains($view, 'Belegkette'), 'Akte zeigt die Kette');
-assertAb5(!str_contains($view, '<form'), 'Akte hat kein zweites Belegformular');
-assertAb5(!str_contains($view, 'name="fulfillment_status"') && !str_contains($view, 'Stand ändern'), 'Akte wechselt den Stand noch nicht');
-assertAb5(!str_contains($view, 'Historie'), 'Historie folgt später');
+assertAb5(!str_contains($view, 'name="document_status"'), 'Akte hat kein zweites Belegformular');
 assertAb5(!str_contains($view, 'Auftragsergebnis') && !str_contains($view, 'Marge'), 'Akte zeigt kein Ergebnis');
 assertAb5(!preg_match('/\bAB\d/', $view), 'Akte ohne Plan-Codes');
 
