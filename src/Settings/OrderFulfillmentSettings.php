@@ -71,7 +71,7 @@ final class OrderFulfillmentSettings
             'dispatch' => 'Termin und Person am Vorgang. Der Kalender bleibt die Quelle der Termine.',
             'time_material' => 'Stunden und Materialverbrauch am Vorgang.',
             'equipment' => 'Fahrzeug, Gerät und Sonstiges aus dem Team-Inventar am Vorgang.',
-            'checklist' => 'Schritte und Haken am Vorgang.',
+            'checklist' => 'Abnahme je Bearbeitungsstand. Pflichtkriterien stehen in den Einstellungen, Zusatz am Vorgang. Nachweis mit Foto.',
             'milestones' => 'Leistungsstand neben Abschlag und Schlussrechnung, ohne neue Belegart.',
             'production' => 'Arbeitsplatz, Rezeptur und Linienstand lesen. Keine Maschinensteuerung.',
             'customer_status' => 'Freigegebener Stand und Termin per Link, ohne Login.',
@@ -90,6 +90,8 @@ final class OrderFulfillmentSettings
 
     private const STATUS_LABEL_MAX = 80;
     private const STATUS_CATALOG_MAX = 40;
+    private const ACCEPTANCE_LABEL_MAX = 120;
+    private const ACCEPTANCE_PER_STATUS_MAX = 50;
 
     /**
      * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, labor_rate: string}
@@ -212,7 +214,7 @@ final class OrderFulfillmentSettings
      * Fehlender Katalog gilt als Startkatalog. Eine vorhandene Spaltenwahl wird zur Sichtbarkeit.
      *
      * @param array<string, mixed> $stored
-     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, status_catalog: list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>, labor_rate: string}
+     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, status_catalog: list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>, labor_rate: string, acceptance_templates: list<array{status_key: string, label: string, sort: int}>}
      */
     public static function normalize(array $stored): array
     {
@@ -248,6 +250,10 @@ final class OrderFulfillmentSettings
             'board_columns' => $boardColumns,
             'status_catalog' => $catalog,
             'labor_rate' => self::laborRateFromStored($stored['labor_rate'] ?? ''),
+            'acceptance_templates' => self::normalizeAcceptanceTemplates(
+                $stored['acceptance_templates'] ?? [],
+                $catalog
+            ),
         ];
     }
 
@@ -457,6 +463,16 @@ final class OrderFulfillmentSettings
             $out['labor_rate'] = $previous['labor_rate'];
         }
 
+        $catalogForTemplates = self::catalogFromStored($out);
+        if (!empty($input['acceptance_templates_set'])) {
+            $out['acceptance_templates'] = self::acceptanceFromPost($input, $catalogForTemplates);
+        } elseif (array_key_exists('acceptance_templates', $previous)) {
+            $out['acceptance_templates'] = self::normalizeAcceptanceTemplates(
+                $previous['acceptance_templates'],
+                $catalogForTemplates
+            );
+        }
+
         return $out;
     }
 
@@ -615,7 +631,7 @@ final class OrderFulfillmentSettings
     }
 
     /**
-     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, labor_rate: string}
+     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, status_catalog: list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>, labor_rate: string, acceptance_templates: list<array{status_key: string, label: string, sort: int}>, used_status_keys: list<string>}
      */
     public static function forForm(): array
     {
@@ -627,7 +643,7 @@ final class OrderFulfillmentSettings
     }
 
     /**
-     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, status_catalog: list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>, labor_rate: string}
+     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, status_catalog: list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>, labor_rate: string, acceptance_templates: list<array{status_key: string, label: string, sort: int}>}
      */
     public static function config(): array
     {
@@ -677,6 +693,128 @@ final class OrderFulfillmentSettings
             $previous = [];
         }
         SettingsStore::set(self::STORE_KEY, self::storedFromPost($input, $previous, self::usedStatusKeys()));
+    }
+
+    /**
+     * Pflichtvorlagen je Bearbeitungsstand. Fehlender Schlüssel ist eine leere Liste.
+     * Unbekannter Stand fällt weg. Ausgeblendeter Stand behält seine Vorlage.
+     *
+     * @param list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}> $catalog
+     * @return list<array{status_key: string, label: string, sort: int}>
+     */
+    public static function normalizeAcceptanceTemplates(mixed $raw, array $catalog): array
+    {
+        $order = [];
+        foreach ($catalog as $index => $row) {
+            $key = self::normalizeStatusKey((string) ($row['key'] ?? ''));
+            if ($key !== '' && !isset($order[$key])) {
+                $order[$key] = $index;
+            }
+        }
+
+        $items = [];
+        $incoming = is_array($raw) ? $raw : [];
+        foreach ($incoming as $entry) {
+            if (!is_array($entry)) {
+                continue;
+            }
+            $statusKey = self::normalizeStatusKey((string) ($entry['status_key'] ?? $entry['status'] ?? ''));
+            if ($statusKey === '' || !isset($order[$statusKey])) {
+                continue;
+            }
+            $label = self::normalizeAcceptanceLabel((string) ($entry['label'] ?? ''));
+            if ($label === '') {
+                continue;
+            }
+            $sort = (int) ($entry['sort'] ?? 0);
+            $items[] = [
+                'status_key' => $statusKey,
+                'label' => $label,
+                'sort' => $sort > 0 ? $sort : (count($items) + 1),
+            ];
+        }
+
+        usort(
+            $items,
+            static function (array $left, array $right) use ($order): int {
+                $statusCmp = ($order[$left['status_key']] ?? 0) <=> ($order[$right['status_key']] ?? 0);
+                if ($statusCmp !== 0) {
+                    return $statusCmp;
+                }
+                $sortCmp = $left['sort'] <=> $right['sort'];
+                if ($sortCmp !== 0) {
+                    return $sortCmp;
+                }
+
+                return strcmp($left['label'], $right['label']);
+            }
+        );
+
+        $counts = [];
+        $normalized = [];
+        foreach ($items as $item) {
+            $statusKey = $item['status_key'];
+            $counts[$statusKey] = ($counts[$statusKey] ?? 0) + 1;
+            if ($counts[$statusKey] > self::ACCEPTANCE_PER_STATUS_MAX) {
+                continue;
+            }
+            $normalized[] = [
+                'status_key' => $statusKey,
+                'label' => $item['label'],
+                'sort' => $counts[$statusKey],
+            ];
+        }
+
+        return $normalized;
+    }
+
+    /**
+     * @param array<string, mixed> $input
+     * @param list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}> $catalog
+     * @return list<array{status_key: string, label: string, sort: int}>
+     */
+    public static function acceptanceFromPost(array $input, array $catalog): array
+    {
+        $statuses = is_array($input['acceptance_status'] ?? null) ? $input['acceptance_status'] : [];
+        $labels = is_array($input['acceptance_label'] ?? null) ? $input['acceptance_label'] : [];
+        $sorts = is_array($input['acceptance_sort'] ?? null) ? $input['acceptance_sort'] : [];
+        $removeIn = is_array($input['acceptance_remove'] ?? null) ? $input['acceptance_remove'] : [];
+
+        $rows = [];
+        foreach ($labels as $index => $label) {
+            if (!empty($removeIn[$index])) {
+                continue;
+            }
+            $rows[] = [
+                'status_key' => (string) ($statuses[$index] ?? ''),
+                'label' => (string) $label,
+                'sort' => (int) ($sorts[$index] ?? 0),
+            ];
+        }
+
+        $newLabel = self::normalizeAcceptanceLabel((string) ($input['acceptance_new_label'] ?? ''));
+        if ($newLabel !== '') {
+            $rows[] = [
+                'status_key' => (string) ($input['acceptance_new_status'] ?? ''),
+                'label' => $newLabel,
+                'sort' => (int) ($input['acceptance_new_sort'] ?? 0),
+            ];
+        }
+
+        return self::normalizeAcceptanceTemplates($rows, $catalog);
+    }
+
+    private static function normalizeAcceptanceLabel(string $label): string
+    {
+        $label = trim(preg_replace('/\s+/u', ' ', $label) ?? '');
+        if ($label === '') {
+            return '';
+        }
+        if (function_exists('mb_substr')) {
+            return mb_substr($label, 0, self::ACCEPTANCE_LABEL_MAX);
+        }
+
+        return substr($label, 0, self::ACCEPTANCE_LABEL_MAX);
     }
 
     /**
