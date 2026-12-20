@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues zweites Auftragsprodukt · stilles Buchen · MES/SPS · Scrum · Gantt (eigener Plan [`GANTT-REST-PLAN.md`](GANTT-REST-PLAN.md)) · Kundenlogin · Branchen-Sondercode · DATEV/ELSTER ändern.
 
-Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB0c ✅** Katalog der Bearbeitungsstände geplant. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. **AB6 ✅** Stand und Historie. **AB7a ✅** Board-Seite und Spalten. **AB7b ✅** Standwechsel an der Karte. **AB7c ✅** Katalog der Stände in den Einstellungen. **AB7d ✅** Liste, Akte und Board lesen den Katalog. **AB7e ✅** Wechsel und Abschluss über die Rolle. **AB8a ✅** Überfällig in der Liste. **AB8b ✅** Hinweis im Handlungsbedarf. Nächste ID: **AB9**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
+Stand: **2026-12-20** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB0c ✅** Katalog der Bearbeitungsstände geplant. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. **AB6 ✅** Stand und Historie. **AB7a ✅** Board-Seite und Spalten. **AB7b ✅** Standwechsel an der Karte. **AB7c ✅** Katalog der Stände in den Einstellungen. **AB7d ✅** Liste, Akte und Board lesen den Katalog. **AB7e ✅** Wechsel und Abschluss über die Rolle. **AB8a ✅** Überfällig in der Liste. **AB8b ✅** Hinweis im Handlungsbedarf. **AB9 ✅** Umsatz am Vorgang. Nächste ID: **AB10a**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
 
 ---
 
@@ -126,7 +126,7 @@ Bausteine der Welle 6 sind untereinander unabhängig. AB15b braucht AB15a. AB19b
 | AB7e | [x] 2026-12-20 Wechsel und Abschluss über die Rolle des Standes | 🟡 | `bin/auftragsbearbeitung-ab7e-selftest.php` |
 | AB8a | [x] 2026-12-20 Überfällig in der Liste | 🟡 | `bin/auftragsbearbeitung-ab8a-selftest.php` |
 | AB8b | [x] 2026-12-20 Hinweis im Handlungsbedarf | 🟡 | `bin/auftragsbearbeitung-ab8b-selftest.php` |
-| AB9 | [ ] Ergebnis je Vorgang, zuerst Umsatz | 🟡 | `bin/auftragsbearbeitung-ab9-selftest.php` |
+| AB9 | [x] 2026-12-20 Ergebnis je Vorgang, zuerst Umsatz | 🟡 | `bin/auftragsbearbeitung-ab9-selftest.php` |
 | AB10a | [ ] Übersicht Auswertung | 🟡 | `bin/auftragsbearbeitung-ab10a-selftest.php` |
 | AB10b | [ ] CSV | 🔴 | `bin/auftragsbearbeitung-ab10b-selftest.php` |
 | AB11a | [ ] Kalkulationssatz | 🟡 | `bin/auftragsbearbeitung-ab11a-selftest.php` |
@@ -146,7 +146,7 @@ Bausteine der Welle 6 sind untereinander unabhängig. AB15b braucht AB15a. AB19b
 | AB19b | [ ] Öffentliche Seite Kundenstand | 🔴 | `bin/auftragsbearbeitung-ab19b-selftest.php` |
 | AB20 | [ ] Closeout Docs + Smoke-Checkliste Mensch | 🟢 | — |
 
-Nächste freie ID: **AB9**.
+Nächste freie ID: **AB10a**.
 
 ---
 
@@ -486,6 +486,7 @@ Bearbeitungsstände sind in den Einstellungen pflegbar. Mini-IDs AB7c, AB7d, AB7
 - Karte nur Baustein Auswertung und volles Recht oder Buchhaltung/Admin.
 - Umsatz nach E8. Kostenzeilen „nicht erfasst“.
 - Selftest: Entwurf zählt nicht; Gutschrift mindert; Lieferschein zählt nicht.
+- Erledigt.
 
 ### AB10a — Übersicht
 
