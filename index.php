@@ -8972,6 +8972,14 @@ switch ($path) {
             $title = 'Website-Import prüfen';
             $currentPage = 'website-import-freigabe';
         } elseif ($page === 'auftraege' && MenuRegistry::canAccess($user, 'auftraege')) {
+            $orderJobStatusFilter = OrderJobService::normalizeStatusFilter((string) ($_GET['status'] ?? ''));
+            $orderJobOwnLocked = DepartmentAccess::moduleLevel($user, 'auftragsbearbeitung') === 'partial';
+            $orderJobOwnOnly = $orderJobOwnLocked || (string) ($_GET['eigene'] ?? '') === '1';
+            $orderJobList = OrderJobService::listJobs([
+                'status' => $orderJobStatusFilter,
+                'own' => $orderJobOwnOnly,
+                'user_id' => $user->id,
+            ]);
             $contentTemplate = 'modules/auftraege';
             $title = 'Aufträge';
             $currentPage = 'auftraege';
@@ -14593,6 +14601,10 @@ switch ($path) {
         $letterheadCompliance = $letterheadCompliance ?? LetterheadSettings::complianceReport($letterheadSettings);
         $timeTrackingSettings = $timeTrackingSettings ?? TimeTrackingSettings::forForm();
         $orderFulfillmentSettings = $orderFulfillmentSettings ?? OrderFulfillmentSettings::forForm();
+        $orderJobList = $orderJobList ?? [];
+        $orderJobStatusFilter = $orderJobStatusFilter ?? '';
+        $orderJobOwnOnly = $orderJobOwnOnly ?? false;
+        $orderJobOwnLocked = $orderJobOwnLocked ?? false;
         $payrollEmployerForm = $payrollEmployerForm ?? PayrollEmployerSettings::forForm();
         $recruitingPrivacyForm = $recruitingPrivacyForm ?? RecruitingPrivacySettings::forForm();
         $recruitingMailForm = $recruitingMailForm ?? RecruitingMailSettings::forForm();
@@ -15146,6 +15158,10 @@ switch ($path) {
             'letterheadCompliance',
             'timeTrackingSettings',
             'orderFulfillmentSettings',
+            'orderJobList',
+            'orderJobStatusFilter',
+            'orderJobOwnOnly',
+            'orderJobOwnLocked',
             'payrollEmployerForm',
             'chartOfAccountsConfig',
             'chartAccountCount',

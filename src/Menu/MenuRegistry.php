@@ -786,7 +786,7 @@ final class MenuRegistry
             'videos' => 'Social-Videos speichern und auf YouTube, LinkedIn, Instagram oder TikTok veröffentlichen.',
             'artikel-leistungen' => 'Artikel- und Leistungskatalog — Basis für Angebote, Belege und Lager.',
             'dienstleistungen-auftraege' => 'Angebote und Aufträge für Dienstleistungen erfassen und verfolgen.',
-            'auftraege' => 'Aufträge bearbeiten: Stand, Frist und Zuständigkeit. Die Liste folgt.',
+            'auftraege' => 'Aufträge bearbeiten: Stand, Frist und Zuständigkeit.',
             'lager' => 'Bestände, Orte und Bewegungen — von Wareneingang bis Inventur.',
             'rezeptur' => 'Stücklisten und Fertigungszeit — Vorkalkulation wächst schrittweise nach.',
             'bilder' => 'Media-Bibliothek für Logos, Fotos und Grafiken im System.',
