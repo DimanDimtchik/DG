@@ -363,8 +363,8 @@ SettingsStore::$stored['order_fulfillment'] = [
     'modules' => ['stats' => true, 'production' => true],
 ];
 $withMachine = OrderJobResultService::forJob(1);
-assertAb9(!empty($withMachine['machine_visible']), 'Fertigung zeigt die Maschinenzeile');
-assertAb9(($withMachine['machine_label'] ?? '') === 'nicht erfasst', 'Maschinenkosten ohne Satz bleiben nicht erfasst');
+assertAb9(empty($withMachine['machine_visible']), 'Fertigung ohne Maschinenzuordnung blendet die Maschinenzeile aus');
+assertAb9(($withMachine['result_amount'] ?? null) === null, 'Ohne erfasste Kosten bleibt der Ergebnisbetrag leer');
 
 SettingsStore::$stored['order_fulfillment'] = [
     'enabled' => true,
