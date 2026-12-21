@@ -12,28 +12,28 @@ $violations = $overtimeReminders['violations'] ?? [];
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Team heute</h1>
+      <h1 class="dg-page-title"><?= HrUiText::e('Team heute') ?></h1>
       <p class="dg-lead">Wer ist eingestempelt — <?= View::escape(View::formatDate(date('Y-m-d'))) ?></p>
     </div>
     <div class="dg-toolbar">
-      <a class="dg-button" href="/app?page=zeiterfassung">Meine Zeiterfassung</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-monat">Monatsblatt</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-konto">Korrektur / Konto</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-schicht-vorlagen">Schicht-Vorlagen</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-schichten">Schichtplan</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-urlaub">Urlaub</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-lohnexport">Lohn-Export</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-stundenimport">Stunden-Import</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-kiosk">Stempel-PIN</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-rueckstellung">Rückstellungen</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-abwesenheit">Abwesenheit</a>
+      <a class="dg-button" href="/app?page=zeiterfassung"><?= HrUiText::e('Meine Zeiterfassung') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-monat"><?= HrUiText::e('Monatsblatt') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-konto"><?= HrUiText::e('Korrektur / Konto') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-schicht-vorlagen"><?= HrUiText::e('Schicht-Vorlagen') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-schichten"><?= HrUiText::e('Schichtplan') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-urlaub"><?= HrUiText::e('Urlaub') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-lohnexport"><?= HrUiText::e('Lohn-Export') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-stundenimport"><?= HrUiText::e('Stunden-Import') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-kiosk"><?= HrUiText::e('Stempel-PIN') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-rueckstellung"><?= HrUiText::e('Rückstellungen') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-abwesenheit"><?= HrUiText::e('Abwesenheit') ?></a>
     </div>
   </header>
 
   <?php if ($violations !== []) : ?>
     <section class="dg-panel dg-panel--warning">
-      <h2 class="dg-subsection-title">ArbZG: Wochendurchschnitt über 48 h (6 Monate)</h2>
-      <p class="dg-field-hint">Prüfung nach §3 ArbZG / Bundestag-WD 6/097/19 — Erinnerung per E-Mail am 1. des Monats nach abgeschlossenem 6-Monats-Zeitraum.</p>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('ArbZG: Wochendurchschnitt über 48 h (6 Monate)') ?></h2>
+      <p class="dg-field-hint"><?= HrUiText::e('Prüfung nach §3 ArbZG / Bundestag-WD 6/097/19 — Erinnerung per E-Mail am 1. des Monats nach abgeschlossenem 6-Monats-Zeitraum.') ?></p>
       <ul class="dg-list">
         <?php foreach ($violations as $violation) : ?>
           <li>
@@ -49,17 +49,17 @@ $violations = $overtimeReminders['violations'] ?? [];
 
   <section class="dg-panel">
     <?php if ($team === []) : ?>
-      <p class="dg-muted">Keine Mitarbeiter-Kontakte gefunden.</p>
+      <p class="dg-muted"><?= HrUiText::e('Keine Mitarbeiter-Kontakte gefunden.') ?></p>
     <?php else : ?>
       <div class="dg-table-wrap">
         <table class="dg-table">
           <thead>
             <tr>
-              <th>Mitarbeiter</th>
-              <th>Status</th>
-              <th>Seit</th>
-              <th class="dg-table__num">Ist</th>
-              <th class="dg-table__num">Soll</th>
+              <th><?= HrUiText::e('Mitarbeiter') ?></th>
+              <th><?= HrUiText::e('Status') ?></th>
+              <th><?= HrUiText::e('Seit') ?></th>
+              <th class="dg-table__num"><?= HrUiText::e('Ist') ?></th>
+              <th class="dg-table__num"><?= HrUiText::e('Soll') ?></th>
             </tr>
           </thead>
           <tbody>

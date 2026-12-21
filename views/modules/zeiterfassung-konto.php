@@ -23,14 +23,14 @@ $staffOptions = is_array($timeKontoStaffOptions ?? null) ? $timeKontoStaffOption
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
       <h1 class="dg-page-title">Korrektur &amp; Überstundenkonto</h1>
-      <p class="dg-lead">Stempel-Originale unverändert · nur HR/Admin</p>
+      <p class="dg-lead"><?= HrUiText::e('Stempel-Originale unverändert · nur HR/Admin') ?></p>
     </div>
     <div class="dg-toolbar">
-      <a class="dg-button" href="/app?page=zeiterfassung">Stempeluhr</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-monat">Monatsblatt</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-team">Team heute</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-schichten">Schichtplan</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-lohnexport">Lohn-Export</a>
+      <a class="dg-button" href="/app?page=zeiterfassung"><?= HrUiText::e('Stempeluhr') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-monat"><?= HrUiText::e('Monatsblatt') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-team"><?= HrUiText::e('Team heute') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-schichten"><?= HrUiText::e('Schichtplan') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-lohnexport"><?= HrUiText::e('Lohn-Export') ?></a>
     </div>
   </header>
 
@@ -38,9 +38,9 @@ $staffOptions = is_array($timeKontoStaffOptions ?? null) ? $timeKontoStaffOption
     <form method="get" action="/app" class="dg-form dg-form--inline">
       <input type="hidden" name="page" value="zeiterfassung-konto">
       <label class="dg-field">
-        <span class="dg-field-label">Mitarbeiter</span>
+        <span class="dg-field-label"><?= HrUiText::e('Mitarbeiter') ?></span>
         <select name="contact_id" required>
-          <option value="">— bitte wählen —</option>
+          <option value=""><?= HrUiText::e('— bitte wählen —') ?></option>
           <?php foreach ($staffOptions as $opt) : ?>
             <option value="<?= (int) $opt['id'] ?>"<?= (int) $opt['id'] === $contactId ? ' selected' : '' ?>>
               <?= View::escape((string) $opt['label']) ?>
@@ -48,24 +48,24 @@ $staffOptions = is_array($timeKontoStaffOptions ?? null) ? $timeKontoStaffOption
           <?php endforeach; ?>
         </select>
       </label>
-      <button type="submit" class="dg-button">Anzeigen</button>
+      <button type="submit" class="dg-button"><?= HrUiText::e('Anzeigen') ?></button>
     </form>
   </section>
 
   <?php if ($contactId < 1) : ?>
-    <div class="dg-flash dg-flash--warning">Bitte Mitarbeiter wählen.</div>
+    <div class="dg-flash dg-flash--warning"><?= HrUiText::e('Bitte Mitarbeiter wählen.') ?></div>
   <?php else : ?>
     <section class="dg-panel">
       <h2 class="dg-subsection-title"><?= View::escape($label) ?></h2>
       <p class="dg-zeiterfassung-konto__balance">
-        <strong>Überstunden-Saldo:</strong>
+        <strong><?= HrUiText::e('Überstunden-Saldo:') ?></strong>
         <?= View::escape(TimeClockService::formatMinutes($balance)) ?> h
       </p>
     </section>
 
     <div class="dg-zeiterfassung-konto__actions">
       <section class="dg-panel">
-        <h2 class="dg-subsection-title">Stempel-Korrektur</h2>
+        <h2 class="dg-subsection-title"><?= HrUiText::e('Stempel-Korrektur') ?></h2>
         <p class="dg-field-hint">
           Passt nur die Ist-Minuten an (±). Originale Stempel bleiben; Audit-Eintrag + Begründung Pflicht.
           Nachweis empfohlen: WhatsApp-Screenshot (Bild) und/oder E-Mail als PDF.
@@ -76,48 +76,48 @@ $staffOptions = is_array($timeKontoStaffOptions ?? null) ? $timeKontoStaffOption
           <input type="hidden" name="contact_id" value="<?= $contactId ?>">
           <div class="dg-form-grid">
             <label class="dg-field">
-              <span class="dg-field-label">Datum</span>
+              <span class="dg-field-label"><?= HrUiText::e('Datum') ?></span>
               <input type="date" name="work_date" value="<?= View::escape(date('Y-m-d')) ?>" required>
             </label>
             <label class="dg-field">
-              <span class="dg-field-label">Delta Minuten (+/−)</span>
-              <input type="number" name="delta_minutes" required step="1" min="-960" max="960" placeholder="z. B. 15 oder -30">
+              <span class="dg-field-label"><?= HrUiText::e('Delta Minuten (+/−)') ?></span>
+              <input type="number" name="delta_minutes" required step="1" min="-960" max="960" placeholder="<?= HrUiText::e('z. B. 15 oder -30') ?>">
             </label>
             <label class="dg-field dg-field--wide">
-              <span class="dg-field-label">Begründung</span>
-              <input type="text" name="reason" required maxlength="500" minlength="5" placeholder="z. B. vergessen auszustempeln, Nachweis …">
+              <span class="dg-field-label"><?= HrUiText::e('Begründung') ?></span>
+              <input type="text" name="reason" required maxlength="500" minlength="5" placeholder="<?= HrUiText::e('z. B. vergessen auszustempeln, Nachweis …') ?>">
             </label>
             <label class="dg-field dg-field--wide">
-              <span class="dg-field-label">Nachweis (Bilder / PDF, max. 5 × 10 MB)</span>
+              <span class="dg-field-label"><?= HrUiText::e('Nachweis (Bilder / PDF, max. 5 × 10 MB)') ?></span>
               <input type="file" name="evidence[]" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" multiple>
-              <span class="dg-field-hint">JPG/PNG/WebP oder PDF — z. B. WhatsApp-Screenshot oder gespeicherte E-Mail.</span>
+              <span class="dg-field-hint"><?= HrUiText::e('JPG/PNG/WebP oder PDF — z. B. WhatsApp-Screenshot oder gespeicherte E-Mail.') ?></span>
             </label>
           </div>
           <p class="dg-toolbar dg-mt-3">
-            <button type="submit" class="dg-button dg-button--primary">Korrektur buchen</button>
+            <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Korrektur buchen') ?></button>
           </p>
         </form>
       </section>
 
       <section class="dg-panel">
-        <h2 class="dg-subsection-title">Überstunden abbauen</h2>
-        <p class="dg-field-hint">FIFO nach Ausgleichsfrist. Minijob / ohne overtime_allowed: gesperrt.</p>
+        <h2 class="dg-subsection-title"><?= HrUiText::e('Überstunden abbauen') ?></h2>
+        <p class="dg-field-hint"><?= HrUiText::e('FIFO nach Ausgleichsfrist. Minijob / ohne overtime_allowed: gesperrt.') ?></p>
         <form method="post" action="/app?page=zeiterfassung-konto" class="dg-form">
           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
           <input type="hidden" name="time_konto_action" value="reduce">
           <input type="hidden" name="contact_id" value="<?= $contactId ?>">
           <div class="dg-form-grid">
             <label class="dg-field">
-              <span class="dg-field-label">Minuten abbauen</span>
+              <span class="dg-field-label"><?= HrUiText::e('Minuten abbauen') ?></span>
               <input type="number" name="minutes" required min="1" max="6000" step="1">
             </label>
             <label class="dg-field dg-field--wide">
-              <span class="dg-field-label">Begründung</span>
+              <span class="dg-field-label"><?= HrUiText::e('Begründung') ?></span>
               <input type="text" name="reason" required maxlength="500" minlength="5">
             </label>
           </div>
           <p class="dg-toolbar dg-mt-3">
-            <button type="submit" class="dg-button dg-button--primary">Abbau buchen</button>
+            <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Abbau buchen') ?></button>
           </p>
         </form>
       </section>
@@ -125,14 +125,14 @@ $staffOptions = is_array($timeKontoStaffOptions ?? null) ? $timeKontoStaffOption
 
     <?php if ($lots !== []) : ?>
       <section class="dg-panel">
-        <h2 class="dg-subsection-title">Offene Lots</h2>
+        <h2 class="dg-subsection-title"><?= HrUiText::e('Offene Lots') ?></h2>
         <div class="dg-table-wrap">
           <table class="dg-table">
             <thead>
               <tr>
-                <th>Angesammelt</th>
-                <th class="dg-table__num">Rest</th>
-                <th>Frist</th>
+                <th><?= HrUiText::e('Angesammelt') ?></th>
+                <th class="dg-table__num"><?= HrUiText::e('Rest') ?></th>
+                <th><?= HrUiText::e('Frist') ?></th>
               </tr>
             </thead>
             <tbody>
@@ -151,7 +151,7 @@ $staffOptions = is_array($timeKontoStaffOptions ?? null) ? $timeKontoStaffOption
 
     <?php if ($corrections !== []) : ?>
       <section class="dg-panel">
-        <h2 class="dg-subsection-title">Letzte Korrekturen</h2>
+        <h2 class="dg-subsection-title"><?= HrUiText::e('Letzte Korrekturen') ?></h2>
         <ul class="dg-list">
           <?php foreach ($corrections as $c) : ?>
             <?php
@@ -178,7 +178,7 @@ $staffOptions = is_array($timeKontoStaffOptions ?? null) ? $timeKontoStaffOption
                   <?php endforeach; ?>
                 </ul>
               <?php elseif ($corrId > 0) : ?>
-                <span class="dg-muted"> — kein Nachweis hinterlegt</span>
+                <span class="dg-muted"> <?= HrUiText::e('— kein Nachweis hinterlegt') ?></span>
               <?php endif; ?>
             </li>
           <?php endforeach; ?>
@@ -188,7 +188,7 @@ $staffOptions = is_array($timeKontoStaffOptions ?? null) ? $timeKontoStaffOption
 
     <?php if ($reductions !== []) : ?>
       <section class="dg-panel">
-        <h2 class="dg-subsection-title">Letzte Abbau-Buchungen</h2>
+        <h2 class="dg-subsection-title"><?= HrUiText::e('Letzte Abbau-Buchungen') ?></h2>
         <ul class="dg-list">
           <?php foreach ($reductions as $r) : ?>
             <li>

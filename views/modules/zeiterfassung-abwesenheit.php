@@ -120,14 +120,14 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Abwesenheit</h1>
+      <h1 class="dg-page-title"><?= HrUiText::e('Abwesenheit') ?></h1>
       <p class="dg-lead">Urlaub / Krankheit / Sonstiges<?= $canTeam ? ' · Team-Kalender' : '' ?></p>
     </div>
     <div class="dg-toolbar">
-      <a class="dg-button" href="/app?page=zeiterfassung-urlaub">Urlaub</a>
-      <a class="dg-button" href="/app?page=zeiterfassung">Stempeluhr</a>
+      <a class="dg-button" href="/app?page=zeiterfassung-urlaub"><?= HrUiText::e('Urlaub') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung"><?= HrUiText::e('Stempeluhr') ?></a>
       <?php if ($canTeam) : ?>
-        <a class="dg-button" href="/app?page=zeiterfassung-team">Team heute</a>
+        <a class="dg-button" href="/app?page=zeiterfassung-team"><?= HrUiText::e('Team heute') ?></a>
       <?php endif; ?>
     </div>
   </header>
@@ -140,25 +140,25 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
         <input type="hidden" name="absence_action" value="request_sick">
         <div class="dg-form-row">
           <label class="dg-field">
-            <span class="dg-field-label">Von</span>
+            <span class="dg-field-label"><?= HrUiText::e('Von') ?></span>
             <input type="date" name="date_from" required>
           </label>
           <label class="dg-field">
-            <span class="dg-field-label">Bis</span>
+            <span class="dg-field-label"><?= HrUiText::e('Bis') ?></span>
             <input type="date" name="date_to" required>
           </label>
         </div>
         <label class="dg-field">
-          <span class="dg-field-label">Grund</span>
-          <textarea name="reason" rows="2" required maxlength="500" placeholder="z. B. Erkrankung"></textarea>
+          <span class="dg-field-label"><?= HrUiText::e('Grund') ?></span>
+          <textarea name="reason" rows="2" required maxlength="500" placeholder="<?= HrUiText::e('z. B. Erkrankung') ?>"></textarea>
         </label>
         <label class="dg-field">
-          <span class="dg-field-label">Nachweis (optional) — Foto/Scan/PDF</span>
+          <span class="dg-field-label"><?= HrUiText::e('Nachweis (optional) — Foto/Scan/PDF') ?></span>
           <input type="file" name="evidence[]" accept=".jpg,.jpeg,.png,.webp,.pdf,image/*,application/pdf" multiple>
         </label>
         <label class="dg-field">
-          <span class="dg-field-label">Attest-Hinweis (optional)</span>
-          <input type="text" name="document_ref" maxlength="255" placeholder="z. B. medical_certificates:0 oder Aktennotiz">
+          <span class="dg-field-label"><?= HrUiText::e('Attest-Hinweis (optional)') ?></span>
+          <input type="text" name="document_ref" maxlength="255" placeholder="<?= HrUiText::e('z. B. medical_certificates:0 oder Aktennotiz') ?>">
         </label>
         <p class="dg-field-hint">
           Status zunächst „beantragt“ — HR bestätigt. JPG/PNG/WebP/PDF, max. 5 Dateien à 10&nbsp;MB.
@@ -167,14 +167,14 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
           <input type="checkbox" name="acknowledge" value="1" required class="dg-mt-1">
           <span><?= View::escape(TimeAbsenceService::requestAcknowledgeText('sick') ?? '') ?></span>
         </label>
-        <button type="submit" class="dg-button dg-button--primary">Krankmeldung senden</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Krankmeldung senden') ?></button>
       </form>
     </section>
 
     <section class="dg-panel">
-      <h2 class="dg-subsection-title">Meine Abwesenheiten (ohne Urlaub)</h2>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('Meine Abwesenheiten (ohne Urlaub)') ?></h2>
       <?php if ($ownNonVac === []) : ?>
-        <p class="dg-muted">Keine Einträge.</p>
+        <p class="dg-muted"><?= HrUiText::e('Keine Einträge.') ?></p>
       <?php else : ?>
         <?php
           View::partial('partials/list-per-page', [
@@ -188,12 +188,12 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
           <table class="dg-table">
             <thead>
               <tr>
-                <th>Typ</th>
-                <th>Zeitraum</th>
-                <th class="dg-table__num">Tage</th>
-                <th>Status</th>
-                <th>Begründung</th>
-                <th>Nachweis</th>
+                <th><?= HrUiText::e('Typ') ?></th>
+                <th><?= HrUiText::e('Zeitraum') ?></th>
+                <th class="dg-table__num"><?= HrUiText::e('Tage') ?></th>
+                <th><?= HrUiText::e('Status') ?></th>
+                <th><?= HrUiText::e('Begründung') ?></th>
+                <th><?= HrUiText::e('Nachweis') ?></th>
                 <th></th>
               </tr>
             </thead>
@@ -224,7 +224,7 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
                         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                         <input type="hidden" name="absence_action" value="cancel">
                         <input type="hidden" name="absence_id" value="<?= $rowId ?>">
-                        <button type="submit" class="dg-button dg-button--small">Zurückziehen</button>
+                        <button type="submit" class="dg-button dg-button--small"><?= HrUiText::e('Zurückziehen') ?></button>
                       </form>
                     <?php endif; ?>
                   </td>
@@ -247,8 +247,8 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
     </section>
   <?php else : ?>
     <div class="dg-flash dg-flash--warning">
-      <strong>Kein eigener Mitarbeiter-Kontakt verknüpft</strong> — deshalb ist hier keine eigene Krankmeldung möglich.
-      Das betrifft nicht die erfassten Kollegen, sondern <em>Ihr</em> Benutzerkonto:
+      <strong><?= HrUiText::e('Kein eigener Mitarbeiter-Kontakt verknüpft') ?></strong> — deshalb ist hier keine eigene Krankmeldung möglich.
+      Das betrifft nicht die erfassten Kollegen, sondern <em><?= HrUiText::e('Ihr') ?></em> Benutzerkonto:
       Im Kontakt (Rolle Mitarbeiter) müssen dieselbe E-Mail oder derselbe Login wie bei Ihrem CRM-Benutzer hinterlegt sein.
       <?php if ($canTeam) : ?>
         Als HR können Sie unten weiterhin Abwesenheit für andere Mitarbeiter erfassen.
@@ -258,59 +258,59 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
 
   <?php if ($canTeam) : ?>
     <section class="dg-panel">
-      <h2 class="dg-subsection-title">HR: Abwesenheit für Mitarbeiter erfassen</h2>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('HR: Abwesenheit für Mitarbeiter erfassen') ?></h2>
       <form method="post" action="/app?page=zeiterfassung-abwesenheit" class="dg-form" enctype="multipart/form-data">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="absence_action" value="record">
         <label class="dg-field">
-          <span class="dg-field-label">Mitarbeiter</span>
+          <span class="dg-field-label"><?= HrUiText::e('Mitarbeiter') ?></span>
           <select name="contact_id" required>
-            <option value="">— wählen —</option>
+            <option value=""><?= HrUiText::e('— wählen —') ?></option>
             <?php foreach ($staff as $opt) : ?>
               <option value="<?= (int) ($opt['id'] ?? 0) ?>"><?= View::escape((string) ($opt['label'] ?? '')) ?></option>
             <?php endforeach; ?>
           </select>
         </label>
         <label class="dg-field">
-          <span class="dg-field-label">Typ</span>
+          <span class="dg-field-label"><?= HrUiText::e('Typ') ?></span>
           <select name="type" id="abs-hr-type" required>
-            <option value="vacation">Urlaub</option>
-            <option value="sick">Krankheit</option>
-            <option value="ot_comp">Überstundenabbau</option>
-            <option value="unpaid_leave">Unbezahlter Urlaub</option>
-            <option value="special_leave">Sonderurlaub</option>
-            <option value="other">Sonstiges</option>
+            <option value="vacation"><?= HrUiText::e('Urlaub') ?></option>
+            <option value="sick"><?= HrUiText::e('Krankheit') ?></option>
+            <option value="ot_comp"><?= HrUiText::e('Überstundenabbau') ?></option>
+            <option value="unpaid_leave"><?= HrUiText::e('Unbezahlter Urlaub') ?></option>
+            <option value="special_leave"><?= HrUiText::e('Sonderurlaub') ?></option>
+            <option value="other"><?= HrUiText::e('Sonstiges') ?></option>
           </select>
         </label>
         <div class="dg-form-row">
           <label class="dg-field">
-            <span class="dg-field-label">Von</span>
+            <span class="dg-field-label"><?= HrUiText::e('Von') ?></span>
             <input type="date" name="date_from" required>
           </label>
           <label class="dg-field">
-            <span class="dg-field-label">Bis</span>
+            <span class="dg-field-label"><?= HrUiText::e('Bis') ?></span>
             <input type="date" name="date_to" required>
           </label>
         </div>
         <label class="dg-field dg-field--checkbox" id="abs-hr-halfday-wrap">
           <span class="dg-field-label">
-            <input type="checkbox" name="half_day" value="1"> Halber Tag (nur Urlaub, gleiches Von/Bis)
+            <input type="checkbox" name="half_day" value="1"> <?= HrUiText::e('Halber Tag (nur Urlaub, gleiches Von/Bis)') ?>
           </span>
         </label>
         <label class="dg-field">
-          <span class="dg-field-label">Grund</span>
+          <span class="dg-field-label"><?= HrUiText::e('Grund') ?></span>
           <textarea name="reason" rows="2" required maxlength="500"></textarea>
         </label>
         <label class="dg-field" id="abs-hr-evidence-wrap">
-          <span class="dg-field-label">Nachweis (optional) — Foto/Scan/PDF</span>
+          <span class="dg-field-label"><?= HrUiText::e('Nachweis (optional) — Foto/Scan/PDF') ?></span>
           <input type="file" name="evidence[]" accept=".jpg,.jpeg,.png,.webp,.pdf,image/*,application/pdf" multiple>
         </label>
         <label class="dg-field" id="abs-hr-doc-wrap">
-          <span class="dg-field-label">Attest-Ref (optional, Textnotiz)</span>
-          <input type="text" name="document_ref" maxlength="255" placeholder="Kontaktakte medical_certificates:Index oder Notiz">
+          <span class="dg-field-label"><?= HrUiText::e('Attest-Ref (optional, Textnotiz)') ?></span>
+          <input type="text" name="document_ref" maxlength="255" placeholder="<?= HrUiText::e('Kontaktakte medical_certificates:Index oder Notiz') ?>">
         </label>
-        <p class="dg-field-hint">Wird sofort als genehmigt gespeichert (HR-Erfassung). Nachweis-Upload bei Krankheit und Sonderurlaub. Überstundenabbau schreibt Soll-Stunden vom Zeitkonto ab und gutschreibt sie als Ist.</p>
-        <button type="submit" class="dg-button dg-button--primary">Erfassen</button>
+        <p class="dg-field-hint"><?= HrUiText::e('Wird sofort als genehmigt gespeichert (HR-Erfassung). Nachweis-Upload bei Krankheit und Sonderurlaub. Überstundenabbau schreibt Soll-Stunden vom Zeitkonto ab und gutschreibt sie als Ist.') ?></p>
+        <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Erfassen') ?></button>
       </form>
       <script>
         (function () {
@@ -345,9 +345,9 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
 
   <?php if ($canApprove) : ?>
     <section class="dg-panel">
-      <h2 class="dg-subsection-title">Offene Abwesenheits-Bestätigungen</h2>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('Offene Abwesenheits-Bestätigungen') ?></h2>
       <?php if ($pending === []) : ?>
-        <p class="dg-muted">Keine offenen Meldungen.</p>
+        <p class="dg-muted"><?= HrUiText::e('Keine offenen Meldungen.') ?></p>
       <?php else : ?>
         <?php
           View::partial('partials/list-per-page', [
@@ -361,11 +361,11 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
           <table class="dg-table">
             <thead>
               <tr>
-                <th>Mitarbeiter</th>
-                <th>Typ</th>
-                <th>Zeitraum</th>
-                <th>Begründung</th>
-                <th>Nachweis</th>
+                <th><?= HrUiText::e('Mitarbeiter') ?></th>
+                <th><?= HrUiText::e('Typ') ?></th>
+                <th><?= HrUiText::e('Zeitraum') ?></th>
+                <th><?= HrUiText::e('Begründung') ?></th>
+                <th><?= HrUiText::e('Nachweis') ?></th>
                 <th></th>
               </tr>
             </thead>
@@ -380,7 +380,7 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
                   <td>
                     <?= View::escape($staffLabel($cid)) ?>
                     <?php if ($cid > 0) : ?>
-                      <a class="dg-muted" href="/app?page=kontakte&amp;id=<?= $cid ?>">Akte</a>
+                      <a class="dg-muted" href="/app?page=kontakte&amp;id=<?= $cid ?>"><?= HrUiText::e('Akte') ?></a>
                     <?php endif; ?>
                   </td>
                   <td><?= View::escape(TimeAbsenceService::typeLabel((string) ($row['type'] ?? ''))) ?></td>
@@ -400,14 +400,14 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
                       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                       <input type="hidden" name="absence_action" value="approve">
                       <input type="hidden" name="absence_id" value="<?= $rowId ?>">
-                      <button type="submit" class="dg-button dg-button--small dg-button--primary">Bestätigen</button>
+                      <button type="submit" class="dg-button dg-button--small dg-button--primary"><?= HrUiText::e('Bestätigen') ?></button>
                     </form>
                     <form method="post" action="/app?page=zeiterfassung-abwesenheit" class="dg-mt-1" style="display:inline-block">
                       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                       <input type="hidden" name="absence_action" value="reject">
                       <input type="hidden" name="absence_id" value="<?= $rowId ?>">
-                      <input type="text" name="reason" required maxlength="500" placeholder="Ablehnungsgrund">
-                      <button type="submit" class="dg-button dg-button--small">Ablehnen</button>
+                      <input type="text" name="reason" required maxlength="500" placeholder="<?= HrUiText::e('Ablehnungsgrund') ?>">
+                      <button type="submit" class="dg-button dg-button--small"><?= HrUiText::e('Ablehnen') ?></button>
                     </form>
                   </td>
                 </tr>
@@ -431,7 +431,7 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
 
   <?php if ($hrCanEdit) : ?>
     <section class="dg-panel" id="hr-abwesenheiten">
-      <h2 class="dg-subsection-title">Abwesenheiten bearbeiten (HR)</h2>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('Abwesenheiten bearbeiten (HR)') ?></h2>
       <p class="dg-field-hint">
         Alle Typen und Status. Genehmigte Krankheit oder Sonderurlaub kürzen automatisch überlappenden Urlaub
         (Resturlaub steigt). Bei Storno/Ablehnung wird der Urlaub wiederhergestellt.
@@ -439,13 +439,13 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
       <form method="get" action="/app" class="dg-form dg-form--inline dg-mb-4">
         <input type="hidden" name="page" value="zeiterfassung-abwesenheit">
         <label class="dg-field">
-          <span class="dg-field-label">Monat</span>
+          <span class="dg-field-label"><?= HrUiText::e('Monat') ?></span>
           <input type="month" name="month" value="<?= View::escape($ym) ?>">
         </label>
         <label class="dg-field">
-          <span class="dg-field-label">Mitarbeiter</span>
+          <span class="dg-field-label"><?= HrUiText::e('Mitarbeiter') ?></span>
           <select name="hr_contact">
-            <option value="0">— alle —</option>
+            <option value="0"><?= HrUiText::e('— alle —') ?></option>
             <?php foreach ($staff as $opt) : ?>
               <option value="<?= (int) ($opt['id'] ?? 0) ?>"<?= $hrFilterContact === (int) ($opt['id'] ?? 0) ? ' selected' : '' ?>>
                 <?= View::escape((string) ($opt['label'] ?? '')) ?>
@@ -454,9 +454,9 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
           </select>
         </label>
         <label class="dg-field">
-          <span class="dg-field-label">Typ</span>
+          <span class="dg-field-label"><?= HrUiText::e('Typ') ?></span>
           <select name="hr_type">
-            <option value="">— alle —</option>
+            <option value=""><?= HrUiText::e('— alle —') ?></option>
             <?php foreach (TimeAbsenceRepository::TYPES as $t) : ?>
               <option value="<?= View::escape($t) ?>"<?= $hrFilterType === $t ? ' selected' : '' ?>>
                 <?= View::escape(TimeAbsenceService::typeLabel($t)) ?>
@@ -465,9 +465,9 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
           </select>
         </label>
         <label class="dg-field">
-          <span class="dg-field-label">Status</span>
+          <span class="dg-field-label"><?= HrUiText::e('Status') ?></span>
           <select name="hr_status">
-            <option value="">— alle —</option>
+            <option value=""><?= HrUiText::e('— alle —') ?></option>
             <?php foreach (TimeAbsenceRepository::STATUSES as $st) : ?>
               <option value="<?= View::escape($st) ?>"<?= $hrFilterStatus === $st ? ' selected' : '' ?>>
                 <?= View::escape(TimeVacationService::statusLabel($st)) ?>
@@ -475,7 +475,7 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
             <?php endforeach; ?>
           </select>
         </label>
-        <button type="submit" class="dg-button">Filtern</button>
+        <button type="submit" class="dg-button"><?= HrUiText::e('Filtern') ?></button>
       </form>
 
       <?php if ($hrEdit !== null) : ?>
@@ -490,15 +490,15 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
           <h3 class="dg-subsection-title">Eintrag #<?= (int) ($hrEdit['id'] ?? 0) ?> — <?= View::escape($staffLabel((int) ($hrEdit['contact_id'] ?? 0))) ?></h3>
           <div class="dg-form-row">
             <label class="dg-field">
-              <span class="dg-field-label">Von</span>
+              <span class="dg-field-label"><?= HrUiText::e('Von') ?></span>
               <input type="date" name="date_from" required value="<?= View::escape((string) ($hrEdit['date_from'] ?? '')) ?>">
             </label>
             <label class="dg-field">
-              <span class="dg-field-label">Bis</span>
+              <span class="dg-field-label"><?= HrUiText::e('Bis') ?></span>
               <input type="date" name="date_to" required value="<?= View::escape((string) ($hrEdit['date_to'] ?? '')) ?>">
             </label>
             <label class="dg-field">
-              <span class="dg-field-label">Typ</span>
+              <span class="dg-field-label"><?= HrUiText::e('Typ') ?></span>
               <select name="type" required>
                 <?php foreach (TimeAbsenceRepository::TYPES as $t) : ?>
                   <option value="<?= View::escape($t) ?>"<?= (string) ($hrEdit['type'] ?? '') === $t ? ' selected' : '' ?>>
@@ -508,7 +508,7 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
               </select>
             </label>
             <label class="dg-field">
-              <span class="dg-field-label">Status</span>
+              <span class="dg-field-label"><?= HrUiText::e('Status') ?></span>
               <select name="status" required>
                 <?php foreach (TimeAbsenceRepository::STATUSES as $st) : ?>
                   <option value="<?= View::escape($st) ?>"<?= (string) ($hrEdit['status'] ?? '') === $st ? ' selected' : '' ?>>
@@ -519,18 +519,18 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
             </label>
           </div>
           <label class="dg-field">
-            <span class="dg-field-label">Begründung</span>
+            <span class="dg-field-label"><?= HrUiText::e('Begründung') ?></span>
             <textarea name="reason" rows="2" required maxlength="500"><?= View::escape((string) ($hrEdit['reason'] ?? '')) ?></textarea>
           </label>
           <div class="dg-form-actions">
-            <button type="submit" class="dg-button dg-button--primary">Speichern</button>
-            <a class="dg-button" href="/app?page=zeiterfassung-abwesenheit&amp;month=<?= View::escape(rawurlencode($ym)) ?>&amp;hr_contact=<?= $hrFilterContact ?>&amp;hr_type=<?= View::escape(rawurlencode($hrFilterType)) ?>&amp;hr_status=<?= View::escape(rawurlencode($hrFilterStatus)) ?>#hr-abwesenheiten">Abbrechen</a>
+            <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Speichern') ?></button>
+            <a class="dg-button" href="/app?page=zeiterfassung-abwesenheit&amp;month=<?= View::escape(rawurlencode($ym)) ?>&amp;hr_contact=<?= $hrFilterContact ?>&amp;hr_type=<?= View::escape(rawurlencode($hrFilterType)) ?>&amp;hr_status=<?= View::escape(rawurlencode($hrFilterStatus)) ?>#hr-abwesenheiten"><?= HrUiText::e('Abbrechen') ?></a>
           </div>
         </form>
       <?php endif; ?>
 
       <?php if ($hrList === []) : ?>
-        <p class="dg-muted">Keine Einträge für diesen Filter.</p>
+        <p class="dg-muted"><?= HrUiText::e('Keine Einträge für diesen Filter.') ?></p>
       <?php else : ?>
         <?php
           View::partial('partials/list-per-page', [
@@ -544,13 +544,13 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
           <table class="dg-table">
             <thead>
               <tr>
-                <th>Mitarbeiter</th>
-                <th>Typ</th>
-                <th>Zeitraum</th>
-                <th>Tage</th>
-                <th>Status</th>
-                <th>Begründung</th>
-                <th>Nachweis</th>
+                <th><?= HrUiText::e('Mitarbeiter') ?></th>
+                <th><?= HrUiText::e('Typ') ?></th>
+                <th><?= HrUiText::e('Zeitraum') ?></th>
+                <th><?= HrUiText::e('Tage') ?></th>
+                <th><?= HrUiText::e('Status') ?></th>
+                <th><?= HrUiText::e('Begründung') ?></th>
+                <th><?= HrUiText::e('Nachweis') ?></th>
                 <th></th>
               </tr>
             </thead>
@@ -572,7 +572,7 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
                   <td><?= trim((string) ($row['reason'] ?? '')) !== '' ? View::escape((string) $row['reason']) : '—' ?></td>
                   <td><?php $renderAtts($rowId); ?></td>
                   <td>
-                    <a class="dg-button dg-button--small" href="/app?page=zeiterfassung-abwesenheit&amp;month=<?= View::escape(rawurlencode($ym)) ?>&amp;hr_contact=<?= $hrFilterContact ?>&amp;hr_type=<?= View::escape(rawurlencode($hrFilterType)) ?>&amp;hr_status=<?= View::escape(rawurlencode($hrFilterStatus)) ?>&amp;edit_id=<?= $rowId ?>#hr-abwesenheiten">Bearbeiten</a>
+                    <a class="dg-button dg-button--small" href="/app?page=zeiterfassung-abwesenheit&amp;month=<?= View::escape(rawurlencode($ym)) ?>&amp;hr_contact=<?= $hrFilterContact ?>&amp;hr_type=<?= View::escape(rawurlencode($hrFilterType)) ?>&amp;hr_status=<?= View::escape(rawurlencode($hrFilterStatus)) ?>&amp;edit_id=<?= $rowId ?>#hr-abwesenheiten"><?= HrUiText::e('Bearbeiten') ?></a>
                   </td>
                 </tr>
               <?php endforeach; ?>
@@ -595,27 +595,27 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
 
   <?php if ($canTeam) : ?>
     <section class="dg-panel">
-      <h2 class="dg-subsection-title">Team-Kalender (genehmigt)</h2>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('Team-Kalender (genehmigt)') ?></h2>
       <form method="get" action="/app" class="dg-form dg-form--inline">
         <input type="hidden" name="page" value="zeiterfassung-abwesenheit">
         <label class="dg-field">
-          <span class="dg-field-label">Monat</span>
+          <span class="dg-field-label"><?= HrUiText::e('Monat') ?></span>
           <input type="month" name="month" value="<?= View::escape($ym) ?>">
         </label>
-        <button type="submit" class="dg-button">Anzeigen</button>
+        <button type="submit" class="dg-button"><?= HrUiText::e('Anzeigen') ?></button>
         <a class="dg-button" href="/app?page=zeiterfassung-abwesenheit&amp;month=<?= View::escape($prev) ?>">←</a>
         <a class="dg-button" href="/app?page=zeiterfassung-abwesenheit&amp;month=<?= View::escape($next) ?>">→</a>
       </form>
       <p class="dg-field-hint">U = Urlaub · K = Krankheit · Ü = Überstundenabbau · N = Unbezahlt · So = Sonderurlaub · S = Sonstiges</p>
       <?php if ($cal === null || ($cal['days'] ?? []) === []) : ?>
-        <p class="dg-muted">Kein Kalender.</p>
+        <p class="dg-muted"><?= HrUiText::e('Kein Kalender.') ?></p>
       <?php else : ?>
         <div class="dg-table-wrap">
           <table class="dg-table">
             <thead>
               <tr>
-                <th>Tag</th>
-                <th>Abwesend</th>
+                <th><?= HrUiText::e('Tag') ?></th>
+                <th><?= HrUiText::e('Abwesend') ?></th>
               </tr>
             </thead>
             <tbody>

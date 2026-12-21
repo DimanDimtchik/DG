@@ -83,17 +83,17 @@ $staffLabel = static function (int $cid) use ($staff): string {
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Urlaub</h1>
+      <h1 class="dg-page-title"><?= HrUiText::e('Urlaub') ?></h1>
       <p class="dg-lead">Antrag, Restanspruch<?= $canTeam ? ', Freigabe' : '' ?></p>
     </div>
     <div class="dg-toolbar">
-      <a class="dg-button" href="/app?page=zeiterfassung">Stempeluhr</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-monat">Monatsblatt</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-abwesenheit">Abwesenheit</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-rueckstellung">Rückstellungen</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-lohnexport">Lohn-Export</a>
+      <a class="dg-button" href="/app?page=zeiterfassung"><?= HrUiText::e('Stempeluhr') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-monat"><?= HrUiText::e('Monatsblatt') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-abwesenheit"><?= HrUiText::e('Abwesenheit') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-rueckstellung"><?= HrUiText::e('Rückstellungen') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-lohnexport"><?= HrUiText::e('Lohn-Export') ?></a>
       <?php if ($canTeam) : ?>
-        <a class="dg-button" href="/app?page=zeiterfassung-team">Team heute</a>
+        <a class="dg-button" href="/app?page=zeiterfassung-team"><?= HrUiText::e('Team heute') ?></a>
       <?php endif; ?>
     </div>
   </header>
@@ -101,7 +101,7 @@ $staffLabel = static function (int $cid) use ($staff): string {
   <?php if ($contactId < 1) : ?>
     <div class="dg-flash dg-flash--warning">
       Kein Mitarbeiter-Kontakt verknüpft — Antrag nicht möglich.
-      Bitte in <a href="/app?page=kontakte">Kontakte</a> Rolle Mitarbeiter und Login abstimmen.
+      Bitte in <a href="/app?page=kontakte"><?= HrUiText::e('Kontakte') ?></a> Rolle Mitarbeiter und Login abstimmen.
     </div>
   <?php else : ?>
     <section class="dg-panel">
@@ -112,44 +112,44 @@ $staffLabel = static function (int $cid) use ($staff): string {
         · Genommen: <strong><?= View::escape(number_format((float) ($balance['days_used'] ?? 0), 1, ',', '')) ?></strong>
         · Rest: <strong><?= View::escape(number_format((float) ($balance['days_rest'] ?? 0), 1, ',', '')) ?></strong>
       </p>
-      <p class="dg-field-hint">Werktage Mo–Fr (ohne Feiertage). Halbe Tage möglich.</p>
+      <p class="dg-field-hint"><?= HrUiText::e('Werktage Mo–Fr (ohne Feiertage). Halbe Tage möglich.') ?></p>
     </section>
 
     <section class="dg-panel">
-      <h2 class="dg-subsection-title">Urlaub beantragen</h2>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('Urlaub beantragen') ?></h2>
       <form method="post" action="/app?page=zeiterfassung-urlaub" class="dg-form">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="vacation_action" value="request">
         <div class="dg-form-row">
           <label class="dg-field">
-            <span class="dg-field-label">Von</span>
+            <span class="dg-field-label"><?= HrUiText::e('Von') ?></span>
             <input type="date" name="date_from" required>
           </label>
           <label class="dg-field">
-            <span class="dg-field-label">Bis</span>
+            <span class="dg-field-label"><?= HrUiText::e('Bis') ?></span>
             <input type="date" name="date_to" required>
           </label>
           <label class="dg-field dg-field--checkbox">
-            <span class="dg-field-label">Halber Tag</span>
+            <span class="dg-field-label"><?= HrUiText::e('Halber Tag') ?></span>
             <input type="checkbox" name="half_day" value="1">
           </label>
         </div>
         <label class="dg-field">
-          <span class="dg-field-label">Begründung</span>
-          <textarea name="reason" rows="2" required maxlength="500" placeholder="z. B. Erholung / Familienurlaub"></textarea>
+          <span class="dg-field-label"><?= HrUiText::e('Begründung') ?></span>
+          <textarea name="reason" rows="2" required maxlength="500" placeholder="<?= HrUiText::e('z. B. Erholung / Familienurlaub') ?>"></textarea>
         </label>
         <label class="dg-field dg-field--checkbox" style="display:flex;gap:0.5rem;align-items:flex-start">
           <input type="checkbox" name="acknowledge" value="1" required class="dg-mt-1">
           <span><?= View::escape(TimeAbsenceService::requestAcknowledgeText('vacation') ?? '') ?></span>
         </label>
-        <button type="submit" class="dg-button dg-button--primary">Antrag senden</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Antrag senden') ?></button>
       </form>
     </section>
 
     <section class="dg-panel">
-      <h2 class="dg-subsection-title">Meine Anträge</h2>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('Meine Anträge') ?></h2>
       <?php if ($ownList === []) : ?>
-        <p class="dg-muted">Noch keine Urlaubseinträge.</p>
+        <p class="dg-muted"><?= HrUiText::e('Noch keine Urlaubseinträge.') ?></p>
       <?php else : ?>
         <?php
           View::partial('partials/list-per-page', [
@@ -163,10 +163,10 @@ $staffLabel = static function (int $cid) use ($staff): string {
           <table class="dg-table">
             <thead>
               <tr>
-                <th>Zeitraum</th>
-                <th class="dg-table__num">Tage</th>
-                <th>Status</th>
-                <th>Grund</th>
+                <th><?= HrUiText::e('Zeitraum') ?></th>
+                <th class="dg-table__num"><?= HrUiText::e('Tage') ?></th>
+                <th><?= HrUiText::e('Status') ?></th>
+                <th><?= HrUiText::e('Grund') ?></th>
                 <th></th>
               </tr>
             </thead>
@@ -186,7 +186,7 @@ $staffLabel = static function (int $cid) use ($staff): string {
                         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                         <input type="hidden" name="vacation_action" value="cancel">
                         <input type="hidden" name="absence_id" value="<?= (int) ($row['id'] ?? 0) ?>">
-                        <button type="submit" class="dg-button dg-button--small">Zurückziehen</button>
+                        <button type="submit" class="dg-button dg-button--small"><?= HrUiText::e('Zurückziehen') ?></button>
                       </form>
                     <?php endif; ?>
                   </td>
@@ -211,9 +211,9 @@ $staffLabel = static function (int $cid) use ($staff): string {
 
   <?php if ($canApprove) : ?>
     <section class="dg-panel">
-      <h2 class="dg-subsection-title">Offene Freigaben</h2>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('Offene Freigaben') ?></h2>
       <?php if ($pending === []) : ?>
-        <p class="dg-muted">Keine offenen Urlaubsanträge.</p>
+        <p class="dg-muted"><?= HrUiText::e('Keine offenen Urlaubsanträge.') ?></p>
       <?php else : ?>
         <?php
           View::partial('partials/list-per-page', [
@@ -227,10 +227,10 @@ $staffLabel = static function (int $cid) use ($staff): string {
           <table class="dg-table">
             <thead>
               <tr>
-                <th>Mitarbeiter</th>
-                <th>Zeitraum</th>
-                <th class="dg-table__num">Tage</th>
-                <th>Grund</th>
+                <th><?= HrUiText::e('Mitarbeiter') ?></th>
+                <th><?= HrUiText::e('Zeitraum') ?></th>
+                <th class="dg-table__num"><?= HrUiText::e('Tage') ?></th>
+                <th><?= HrUiText::e('Grund') ?></th>
                 <th></th>
               </tr>
             </thead>
@@ -250,14 +250,14 @@ $staffLabel = static function (int $cid) use ($staff): string {
                       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                       <input type="hidden" name="vacation_action" value="approve">
                       <input type="hidden" name="absence_id" value="<?= (int) ($row['id'] ?? 0) ?>">
-                      <button type="submit" class="dg-button dg-button--small dg-button--primary">Genehmigen</button>
+                      <button type="submit" class="dg-button dg-button--small dg-button--primary"><?= HrUiText::e('Genehmigen') ?></button>
                     </form>
                     <form method="post" action="/app?page=zeiterfassung-urlaub" class="dg-form dg-mt-1" style="display:inline-block">
                       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                       <input type="hidden" name="vacation_action" value="reject">
                       <input type="hidden" name="absence_id" value="<?= (int) ($row['id'] ?? 0) ?>">
-                      <input type="text" name="reason" required maxlength="500" placeholder="Ablehnungsgrund" style="min-width:10rem">
-                      <button type="submit" class="dg-button dg-button--small">Ablehnen</button>
+                      <input type="text" name="reason" required maxlength="500" placeholder="<?= HrUiText::e('Ablehnungsgrund') ?>" style="min-width:10rem">
+                      <button type="submit" class="dg-button dg-button--small"><?= HrUiText::e('Ablehnen') ?></button>
                     </form>
                   </td>
                 </tr>
@@ -291,7 +291,7 @@ $staffLabel = static function (int $cid) use ($staff): string {
         <?php endif; ?>
       </p>
       <?php if ($planningStats === []) : ?>
-        <p class="dg-muted">Keine Mitarbeiter-Kontakte.</p>
+        <p class="dg-muted"><?= HrUiText::e('Keine Mitarbeiter-Kontakte.') ?></p>
       <?php else : ?>
         <form method="post" action="/app?page=zeiterfassung-urlaub" class="dg-form dg-form--inline dg-mb-4">
           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -306,12 +306,12 @@ $staffLabel = static function (int $cid) use ($staff): string {
           <table class="dg-table">
             <thead>
               <tr>
-                <th>Mitarbeiter</th>
-                <th class="dg-table__num">Anspruch</th>
-                <th class="dg-table__num">Geplant</th>
-                <th class="dg-table__num">Davon genehmigt</th>
+                <th><?= HrUiText::e('Mitarbeiter') ?></th>
+                <th class="dg-table__num"><?= HrUiText::e('Anspruch') ?></th>
+                <th class="dg-table__num"><?= HrUiText::e('Geplant') ?></th>
+                <th class="dg-table__num"><?= HrUiText::e('Davon genehmigt') ?></th>
                 <th class="dg-table__num">%</th>
-                <th>Status</th>
+                <th><?= HrUiText::e('Status') ?></th>
                 <th></th>
               </tr>
             </thead>
@@ -327,7 +327,7 @@ $staffLabel = static function (int $cid) use ($staff): string {
                   <td>
                     <?= View::escape((string) ($row['label'] ?? '')) ?>
                     <?php if ($cid > 0) : ?>
-                      <a class="dg-muted" href="/app?page=kontakte&amp;id=<?= $cid ?>">Akte</a>
+                      <a class="dg-muted" href="/app?page=kontakte&amp;id=<?= $cid ?>"><?= HrUiText::e('Akte') ?></a>
                     <?php endif; ?>
                   </td>
                   <td class="dg-table__num"><?= View::escape(number_format($budget, 1, ',', '')) ?></td>
@@ -340,9 +340,9 @@ $staffLabel = static function (int $cid) use ($staff): string {
                   </td>
                   <td>
                     <?php if ($budget <= 0) : ?>
-                      <span class="dg-muted">Kein Anspruch</span>
+                      <span class="dg-muted"><?= HrUiText::e('Kein Anspruch') ?></span>
                     <?php elseif ($below) : ?>
-                      <span class="dg-badge dg-badge--pending">unter Schwelle</span>
+                      <span class="dg-badge dg-badge--pending"><?= HrUiText::e('unter Schwelle') ?></span>
                     <?php else : ?>
                       <span class="dg-badge">ok</span>
                     <?php endif; ?>
@@ -359,7 +359,7 @@ $staffLabel = static function (int $cid) use ($staff): string {
                         <input type="hidden" name="vacation_action" value="send_planning_reminder">
                         <input type="hidden" name="year" value="<?= (int) $year ?>">
                         <input type="hidden" name="reminder_contact_id" value="<?= $cid ?>">
-                        <button type="submit" class="dg-button dg-button--small">Erinnern</button>
+                        <button type="submit" class="dg-button dg-button--small"><?= HrUiText::e('Erinnern') ?></button>
                       </form>
                     <?php endif; ?>
                   </td>
@@ -372,13 +372,13 @@ $staffLabel = static function (int $cid) use ($staff): string {
     </section>
 
     <section class="dg-panel">
-      <h2 class="dg-subsection-title">Jahresanspruch pflegen</h2>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('Jahresanspruch pflegen') ?></h2>
       <form method="get" action="/app" class="dg-form dg-form--inline">
         <input type="hidden" name="page" value="zeiterfassung-urlaub">
         <label class="dg-field">
-          <span class="dg-field-label">Mitarbeiter</span>
+          <span class="dg-field-label"><?= HrUiText::e('Mitarbeiter') ?></span>
           <select name="ent_contact_id" onchange="this.form.submit()">
-            <option value="">— wählen —</option>
+            <option value=""><?= HrUiText::e('— wählen —') ?></option>
             <?php foreach ($staff as $opt) : ?>
               <option value="<?= (int) ($opt['id'] ?? 0) ?>"<?= (int) ($opt['id'] ?? 0) === $entCid ? ' selected' : '' ?>>
                 <?= View::escape((string) ($opt['label'] ?? '')) ?>
@@ -387,7 +387,7 @@ $staffLabel = static function (int $cid) use ($staff): string {
           </select>
         </label>
         <label class="dg-field">
-          <span class="dg-field-label">Jahr</span>
+          <span class="dg-field-label"><?= HrUiText::e('Jahr') ?></span>
           <input type="number" name="year" value="<?= (int) $year ?>" min="2000" max="2100" onchange="this.form.submit()">
         </label>
       </form>
@@ -399,18 +399,18 @@ $staffLabel = static function (int $cid) use ($staff): string {
           <input type="hidden" name="year" value="<?= (int) $year ?>">
           <div class="dg-form-row">
             <label class="dg-field">
-              <span class="dg-field-label">Anspruchstage</span>
+              <span class="dg-field-label"><?= HrUiText::e('Anspruchstage') ?></span>
               <input type="number" name="days_entitled" step="0.5" min="0" max="366"
                      value="<?= View::escape((string) ($entBal['days_entitled'] ?? '0')) ?>" required>
             </label>
             <label class="dg-field">
-              <span class="dg-field-label">Übertrag</span>
+              <span class="dg-field-label"><?= HrUiText::e('Übertrag') ?></span>
               <input type="number" name="days_carried" step="0.5" min="0" max="366"
                      value="<?= View::escape((string) ($entBal['days_carried'] ?? '0')) ?>" required>
             </label>
           </div>
           <label class="dg-field">
-            <span class="dg-field-label">Notiz</span>
+            <span class="dg-field-label"><?= HrUiText::e('Notiz') ?></span>
             <input type="text" name="note" maxlength="255" value="<?= View::escape((string) ($entBal['note'] ?? '')) ?>">
           </label>
           <p class="dg-field-hint">
@@ -418,7 +418,7 @@ $staffLabel = static function (int $cid) use ($staff): string {
             · Rest nach Speichern: <?= View::escape(number_format((float) ($entBal['days_rest'] ?? 0), 1, ',', '')) ?>
             (Rest aktualisiert sich nach Speichern neu)
           </p>
-          <button type="submit" class="dg-button dg-button--primary">Anspruch speichern</button>
+          <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Anspruch speichern') ?></button>
         </form>
       <?php endif; ?>
     </section>

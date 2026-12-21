@@ -36,20 +36,20 @@ $hm = static function (string $t): string {
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Arbeitsplan</h1>
+      <h1 class="dg-page-title"><?= HrUiText::e('Arbeitsplan') ?></h1>
       <p class="dg-lead">
         Geplante Zeiten öffnen buchbare Termine. Stempelzeiten bleiben getrennt.
         Mit Planfenster an einem Tag gilt nur der Plan — sonst das Wochenraster unter Termine → Mitarbeiter.
       </p>
     </div>
     <div class="dg-page-header__actions">
-      <a class="dg-button" href="/app?page=zeiterfassung-schichten">Schichtplan</a>
-      <a class="dg-button" href="/app?page=zeiterfassung">Zeiterfassung</a>
+      <a class="dg-button" href="/app?page=zeiterfassung-schichten"><?= HrUiText::e('Schichtplan') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung"><?= HrUiText::e('Zeiterfassung') ?></a>
     </div>
   </header>
 
   <?php if (!$tableReady) : ?>
-    <div class="dg-flash dg-flash--warning">Arbeitsplan-Tabelle fehlt — Migration 141 ausführen.</div>
+    <div class="dg-flash dg-flash--warning"><?= HrUiText::e('Arbeitsplan-Tabelle fehlt — Migration 141 ausführen.') ?></div>
   <?php elseif ($employeeId < 1) : ?>
     <div class="dg-flash dg-flash--warning">
       Kein Kalender-Mitarbeiter verknüpft. Unter Einstellungen → Termine → Bereiche und Mitglieder
@@ -60,12 +60,12 @@ $hm = static function (string $t): string {
       <form method="get" action="/app" class="dg-form dg-form-grid">
         <input type="hidden" name="page" value="zeiterfassung-arbeitsplan">
         <label class="dg-field">
-          <span>Woche (beliebiges Datum)</span>
+          <span><?= HrUiText::e('Woche (beliebiges Datum)') ?></span>
           <input type="date" name="week" value="<?= View::escape($monday) ?>" required>
         </label>
         <?php if ($canPick && $options !== []) : ?>
           <label class="dg-field">
-            <span>Mitarbeiter</span>
+            <span><?= HrUiText::e('Mitarbeiter') ?></span>
             <select name="employee_id">
               <?php foreach ($options as $opt) : ?>
                 <option value="<?= (int) ($opt['id'] ?? 0) ?>"<?= (int) ($opt['id'] ?? 0) === $employeeId ? ' selected' : '' ?>>
@@ -76,7 +76,7 @@ $hm = static function (string $t): string {
           </label>
         <?php endif; ?>
         <div class="dg-field dg-field--actions">
-          <button type="submit" class="dg-button">Anzeigen</button>
+          <button type="submit" class="dg-button"><?= HrUiText::e('Anzeigen') ?></button>
           <a class="dg-button" href="/app?page=zeiterfassung-arbeitsplan&amp;week=<?= View::escape($prev) ?>&amp;employee_id=<?= $employeeId ?>">←</a>
           <a class="dg-button" href="/app?page=zeiterfassung-arbeitsplan&amp;week=<?= View::escape($next) ?>&amp;employee_id=<?= $employeeId ?>">→</a>
         </div>
@@ -139,7 +139,7 @@ $hm = static function (string $t): string {
           <?php endforeach; ?>
         </div>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary">Woche speichern</button>
+          <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Woche speichern') ?></button>
         </div>
       </form>
     </section>

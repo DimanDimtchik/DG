@@ -30,7 +30,7 @@ $baseQs = 'page=lohn-lohnkonto&year=' . $year
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Lohnkonto</h1>
+      <h1 class="dg-page-title"><?= HrUiText::e('Lohnkonto') ?></h1>
       <p class="dg-lead">
         Chronologische Abrechnungsübersicht je Mitarbeiter und Kalenderjahr.
         Final-PDF aus gesperrten Läufen; fremde <code>payroll_slip</code>-Uploads bleiben am Kontakt.
@@ -38,10 +38,10 @@ $baseQs = 'page=lohn-lohnkonto&year=' . $year
       </p>
     </div>
     <div class="dg-toolbar">
-      <a class="dg-button" href="/app?page=lohn-monatslauf">Monatslauf</a>
+      <a class="dg-button" href="/app?page=lohn-monatslauf"><?= HrUiText::e('Monatslauf') ?></a>
       <?php if ($contactId > 0) : ?>
-        <a class="dg-button" href="/app?page=kontakte&amp;action=view&amp;id=<?= $contactId ?>">Kontakt</a>
-        <a class="dg-button dg-button--primary" href="/app?<?= View::escape($baseQs) ?>&amp;download=csv">Kontroll-CSV</a>
+        <a class="dg-button" href="/app?page=kontakte&amp;action=view&amp;id=<?= $contactId ?>"><?= HrUiText::e('Kontakt') ?></a>
+        <a class="dg-button dg-button--primary" href="/app?<?= View::escape($baseQs) ?>&amp;download=csv"><?= HrUiText::e('Kontroll-CSV') ?></a>
       <?php endif; ?>
     </div>
   </header>
@@ -50,9 +50,9 @@ $baseQs = 'page=lohn-lohnkonto&year=' . $year
     <form method="get" action="/app" class="dg-form dg-btn-row">
       <input type="hidden" name="page" value="lohn-lohnkonto">
       <label class="dg-field">
-        <span>Mitarbeiter</span>
+        <span><?= HrUiText::e('Mitarbeiter') ?></span>
         <select name="contact_id" required>
-          <option value="">— wählen —</option>
+          <option value=""><?= HrUiText::e('— wählen —') ?></option>
           <?php foreach ($staffOptions as $opt) : ?>
             <option value="<?= (int) $opt['id'] ?>"<?= $contactId === (int) $opt['id'] ? ' selected' : '' ?>>
               <?= View::escape((string) $opt['label']) ?>
@@ -61,21 +61,21 @@ $baseQs = 'page=lohn-lohnkonto&year=' . $year
         </select>
       </label>
       <label class="dg-field">
-        <span>Jahr</span>
+        <span><?= HrUiText::e('Jahr') ?></span>
         <input type="number" name="year" min="2000" max="2100" value="<?= $year ?>" required>
       </label>
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="drafts" value="1"<?= $includeDrafts ? ' checked' : '' ?>>
-          Entwürfe (calculated) anzeigen
+          <?= HrUiText::e('Entwürfe (calculated) anzeigen') ?>
         </span>
       </label>
-      <button type="submit" class="dg-button dg-button--primary">Anzeigen</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Anzeigen') ?></button>
     </form>
   </section>
 
   <?php if ($contactId <= 0) : ?>
-    <p class="dg-lead">Bitte Mitarbeiter und Jahr wählen.</p>
+    <p class="dg-lead"><?= HrUiText::e('Bitte Mitarbeiter und Jahr wählen.') ?></p>
   <?php else : ?>
     <section class="dg-panel dg-panel--wide">
       <h2><?= View::escape($contactLabel !== '' ? $contactLabel : ('Mitarbeiter #' . $contactId)) ?> — <?= $year ?></h2>
@@ -83,7 +83,7 @@ $baseQs = 'page=lohn-lohnkonto&year=' . $year
         <p class="dg-lead">
           Keine Einträge<?= $includeDrafts ? '' : ' (verbindlich approved/locked)' ?>.
           <?php if (!$includeDrafts) : ?>
-            Optional Entwürfe aktivieren oder zuerst im <a href="/app?page=lohn-monatslauf">Monatslauf</a> freigeben.
+            Optional Entwürfe aktivieren oder zuerst im <a href="/app?page=lohn-monatslauf"><?= HrUiText::e('Monatslauf') ?></a> freigeben.
           <?php endif; ?>
         </p>
       <?php else : ?>
@@ -91,16 +91,16 @@ $baseQs = 'page=lohn-lohnkonto&year=' . $year
           <table class="dg-table dg-table--compact">
             <thead>
               <tr>
-                <th>Monat</th>
-                <th>Run</th>
-                <th>Art</th>
-                <th>Status</th>
-                <th class="dg-table__num">Brutto</th>
-                <th class="dg-table__num">LSt</th>
-                <th class="dg-table__num">SV-AN</th>
-                <th class="dg-table__num">Netto</th>
-                <th>PDF</th>
-                <th>Hinweis</th>
+                <th><?= HrUiText::e('Monat') ?></th>
+                <th><?= HrUiText::e('Run') ?></th>
+                <th><?= HrUiText::e('Art') ?></th>
+                <th><?= HrUiText::e('Status') ?></th>
+                <th class="dg-table__num"><?= HrUiText::e('Brutto') ?></th>
+                <th class="dg-table__num"><?= HrUiText::e('LSt') ?></th>
+                <th class="dg-table__num"><?= HrUiText::e('SV-AN') ?></th>
+                <th class="dg-table__num"><?= HrUiText::e('Netto') ?></th>
+                <th><?= HrUiText::e('PDF') ?></th>
+                <th><?= HrUiText::e('Hinweis') ?></th>
               </tr>
             </thead>
             <tbody>
@@ -134,7 +134,7 @@ $baseQs = 'page=lohn-lohnkonto&year=' . $year
                   <td class="dg-table__num"><?= View::escape($money((float) ($row['net_pay'] ?? 0))) ?></td>
                   <td>
                     <?php if ($docId > 0) : ?>
-                      <a href="/app?page=lohn-lohnkonto&amp;download=pdf&amp;doc=<?= $docId ?>">PDF</a>
+                      <a href="/app?page=lohn-lohnkonto&amp;download=pdf&amp;doc=<?= $docId ?>"><?= HrUiText::e('PDF') ?></a>
                     <?php else : ?>
                       —
                     <?php endif; ?>

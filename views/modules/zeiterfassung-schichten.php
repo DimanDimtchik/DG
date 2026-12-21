@@ -22,7 +22,7 @@ $weekEnd = $dates !== [] ? $dates[count($dates) - 1] : $monday;
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Schichtplan</h1>
+      <h1 class="dg-page-title"><?= HrUiText::e('Schichtplan') ?></h1>
       <p class="dg-lead">
         Zuordnung Mitarbeiter × Tag · öffnet auch Buchungsfenster im Terminkalender (bei Kalender-Mitarbeiter).
         · <?= View::escape(
@@ -31,9 +31,9 @@ $weekEnd = $dates !== [] ? $dates[count($dates) - 1] : $monday;
       </p>
     </div>
     <div class="dg-toolbar">
-      <a class="dg-button" href="/app?page=zeiterfassung-schicht-vorlagen">Vorlagen</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-arbeitsplan">Arbeitsplan</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-team">Team heute</a>
+      <a class="dg-button" href="/app?page=zeiterfassung-schicht-vorlagen"><?= HrUiText::e('Vorlagen') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-arbeitsplan"><?= HrUiText::e('Arbeitsplan') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-team"><?= HrUiText::e('Team heute') ?></a>
     </div>
   </header>
 
@@ -41,21 +41,21 @@ $weekEnd = $dates !== [] ? $dates[count($dates) - 1] : $monday;
     <form method="get" action="/app" class="dg-form dg-form--inline">
       <input type="hidden" name="page" value="zeiterfassung-schichten">
       <label class="dg-field">
-        <span class="dg-field-label">Woche (beliebiges Datum)</span>
+        <span class="dg-field-label"><?= HrUiText::e('Woche (beliebiges Datum)') ?></span>
         <input type="date" name="week" value="<?= View::escape($monday) ?>" required>
       </label>
-      <button type="submit" class="dg-button">Anzeigen</button>
+      <button type="submit" class="dg-button"><?= HrUiText::e('Anzeigen') ?></button>
       <a class="dg-button" href="/app?page=zeiterfassung-schichten&amp;week=<?= View::escape($prev) ?>">←</a>
       <a class="dg-button" href="/app?page=zeiterfassung-schichten&amp;week=<?= View::escape($next) ?>">→</a>
     </form>
   </section>
 
   <?php if ($staff === []) : ?>
-    <div class="dg-flash dg-flash--warning">Keine Mitarbeiter-Kontakte gefunden.</div>
+    <div class="dg-flash dg-flash--warning"><?= HrUiText::e('Keine Mitarbeiter-Kontakte gefunden.') ?></div>
   <?php elseif ($templates === []) : ?>
     <div class="dg-flash dg-flash--warning">
       Keine aktiven Schicht-Vorlagen.
-      <a href="/app?page=zeiterfassung-schicht-vorlagen">Vorlagen anlegen</a>
+      <a href="/app?page=zeiterfassung-schicht-vorlagen"><?= HrUiText::e('Vorlagen anlegen') ?></a>
     </div>
   <?php else : ?>
     <section class="dg-panel">
@@ -67,7 +67,7 @@ $weekEnd = $dates !== [] ? $dates[count($dates) - 1] : $monday;
           <table class="dg-table">
             <thead>
               <tr>
-                <th>Mitarbeiter</th>
+                <th><?= HrUiText::e('Mitarbeiter') ?></th>
                 <?php foreach ($dates as $i => $d) : ?>
                   <th>
                     <?= View::escape($weekdayLabels[$i] ?? '') ?><br>
@@ -103,7 +103,7 @@ $weekEnd = $dates !== [] ? $dates[count($dates) - 1] : $monday;
           </table>
         </div>
         <p class="dg-field-hint">Leer = keine Schicht. Speichern überschreibt die Woche für die sichtbaren Zellen.</p>
-        <button type="submit" class="dg-button dg-button--primary">Woche speichern</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Woche speichern') ?></button>
       </form>
     </section>
   <?php endif; ?>

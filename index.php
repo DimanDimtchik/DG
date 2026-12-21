@@ -719,7 +719,7 @@ switch ($path) {
             exit;
         }
         if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-            Flash::set('error', 'Ungültiges Formular (CSRF).');
+            Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             header('Location: /app', true, 302);
             exit;
         }
@@ -1362,7 +1362,7 @@ switch ($path) {
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST' && !RoleResolver::canEdit($user)) {
-            Flash::set('error', 'Keine Berechtigung zum Bearbeiten.');
+            Flash::set('error', HrUiText::message('Keine Berechtigung zum Bearbeiten.'));
             header('Location: ' . RoleResolver::homePath($user), true, 302);
             exit;
         }
@@ -1431,7 +1431,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('datenbank');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'UngÃ¼ltiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('UngÃ¼ltiges Formular (CSRF).'));
             } else {
                 $dbAction = (string) ($_POST['db_action'] ?? 'save');
                 try {
@@ -1486,7 +1486,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('firmendaten');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'UngÃ¼ltiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('UngÃ¼ltiges Formular (CSRF).'));
             } else {
                 try {
                     CompanySettings::save($_POST);
@@ -1509,7 +1509,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('firmendaten');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     $key = trim((string) ($_POST['proof_key'] ?? ''));
@@ -1554,7 +1554,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('firmendaten');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     $input = is_array($_POST['vat_taxation'] ?? null) ? $_POST['vat_taxation'] : [];
@@ -1607,7 +1607,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('steuerkanzlei');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'UngÃ¼ltiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('UngÃ¼ltiges Formular (CSRF).'));
             } else {
                 try {
                     TaxAdvisorSettings::saveFromPost($_POST);
@@ -1629,7 +1629,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('elster');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     ElsterSettings::saveFromPost($_POST);
@@ -1651,7 +1651,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('registerkasse-fibu');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     CashRegisterFiBuSettings::saveFromPost($_POST);
@@ -1673,7 +1673,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('tse');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } elseif (isset($_POST['tse_save'])) {
                 try {
                     TseSettings::saveFromPost($_POST);
@@ -1718,7 +1718,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('elster');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     ElsterCertificateStorage::saveFromPost(
@@ -1745,7 +1745,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('agb');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     LegalProductSettings::saveFromPost($_POST);
@@ -1768,7 +1768,7 @@ switch ($path) {
             $redirect = '/app?page=website-recht&slug=' . rawurlencode((string) ($_POST['slug'] ?? ''))
                 . '&product=' . rawurlencode((string) ($_POST['product'] ?? ''));
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     $slug = LegalProductSettings::sanitizeSlug((string) ($_POST['slug'] ?? ''));
@@ -1810,7 +1810,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('ldap');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     LdapSettings::saveFromPost($_POST);
@@ -1832,7 +1832,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('xing-recruiting');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     XingRecruitingSettings::saveFromPost($_POST);
@@ -1854,7 +1854,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('linkedin-recruiting');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     LinkedInRecruitingSettings::saveFromPost($_POST);
@@ -1876,7 +1876,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('youtube-publish');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } elseif (isset($_POST['youtube_oauth_disconnect'])) {
                 YouTubeTokenService::disconnect();
                 Flash::set('success', 'YouTube-Verbindung getrennt.');
@@ -1901,7 +1901,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('linkedin-publish');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } elseif (isset($_POST['linkedin_oauth_disconnect'])) {
                 LinkedInTokenService::disconnect();
                 Flash::set('success', 'LinkedIn-Verbindung getrennt.');
@@ -1926,7 +1926,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('instagram-publish');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } elseif (isset($_POST['instagram_oauth_disconnect'])) {
                 InstagramTokenService::disconnect();
                 Flash::set('success', 'Instagram-Verbindung getrennt.');
@@ -1951,7 +1951,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('tiktok-publish');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } elseif (isset($_POST['tiktok_oauth_disconnect'])) {
                 TikTokTokenService::disconnect();
                 Flash::set('success', 'TikTok-Verbindung getrennt.');
@@ -1976,7 +1976,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('recruiting-mail');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     RecruitingMailSettings::saveFromPost($_POST);
@@ -1998,7 +1998,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('recruiting-privacy');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     RecruitingPrivacySettings::saveFromPost($_POST);
@@ -2020,7 +2020,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('chart-of-accounts');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'UngÃ¼ltiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('UngÃ¼ltiges Formular (CSRF).'));
             } else {
                 try {
                     ChartOfAccountsSettings::saveFromPost($_POST);
@@ -2043,7 +2043,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('payment-terms');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     AccountingPaymentSettings::saveFromPost($_POST);
@@ -2065,7 +2065,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('belegdarstellung');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     DocumentPresentationSettings::saveFromPost($_POST);
@@ -2112,7 +2112,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('briefpapier');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     if (isset($_POST['writer_assist_save'])) {
@@ -2204,7 +2204,7 @@ switch ($path) {
                 ? '/app?page=dokumentenverfasser-form&action=edit&id=' . $linkDocId
                 : '/app?page=dokumentenverfasser';
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: ' . $redirect, true, 302);
                 exit;
             }
@@ -2251,7 +2251,7 @@ switch ($path) {
         ) {
             $editId = (int) ($_POST['id'] ?? 0);
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: /app?page=dokumentenverfasser', true, 302);
                 exit;
             }
@@ -2309,7 +2309,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('auftragsbearbeitung');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     OrderFulfillmentSettings::saveFromPost($_POST);
@@ -2331,7 +2331,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('zeiterfassung');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     TimeTrackingSettings::saveFromPost($_POST);
@@ -2353,7 +2353,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('lohn');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     $changes = PayrollEmployerSettings::saveFromPost($_POST, $user->id);
@@ -2378,18 +2378,18 @@ switch ($path) {
         ) {
             $redirect = '/app?page=lohn-lohnarten';
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 $actionWt = trim((string) ($_POST['wage_type_action'] ?? ''));
                 try {
                     if ($actionWt === 'save') {
                         $editId = (int) ($_POST['id'] ?? 0);
                         $newId = PayrollWageTypeRepository::save($_POST, $editId > 0 ? $editId : null);
-                        Flash::set('success', 'Lohnart gespeichert.');
+                        Flash::set('success', HrUiText::message('Lohnart gespeichert.'));
                         $redirect = '/app?page=lohn-lohnarten&edit=' . $newId;
                     } elseif ($actionWt === 'deactivate') {
                         PayrollWageTypeRepository::deactivateOrDelete((int) ($_POST['id'] ?? 0));
-                        Flash::set('success', 'Lohnart deaktiviert bzw. gelöscht.');
+                        Flash::set('success', HrUiText::message('Lohnart deaktiviert bzw. gelöscht.'));
                     }
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
@@ -2411,9 +2411,9 @@ switch ($path) {
             }
             $redirect = '/app?page=lohn-elster&month=' . rawurlencode($monthPost) . '&tab=lsta';
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } elseif (!PayrollRunAccess::canSubmitLstaTest($user)) {
-                Flash::set('error', 'Keine Berechtigung für LStA-Test (lohn full).');
+                Flash::set('error', HrUiText::message('Keine Berechtigung für LStA-Test (lohn full).'));
             } else {
                 try {
                     $action = trim((string) ($_POST['elster_action'] ?? ''));
@@ -2459,7 +2459,7 @@ switch ($path) {
             $redirect = '/app?page=lohn-monatslauf&month=' . rawurlencode($monthPost)
                 . ($runIdPost > 0 ? '&run=' . $runIdPost : '');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 $runAction = trim((string) ($_POST['run_action'] ?? ''));
                 $needsApprove = in_array($runAction, ['approve', 'lock', 'storno', 'correction'], true);
@@ -2485,7 +2485,7 @@ switch ($path) {
                     if ($runAction === 'create') {
                         [$yy, $mm] = array_map('intval', explode('-', $monthPost));
                         $created = PayrollRunRepository::createRegular($yy, $mm, (int) $user->id);
-                        Flash::set('success', 'Monatslauf angelegt.');
+                        Flash::set('success', HrUiText::message('Monatslauf angelegt.'));
                         $redirect = '/app?page=lohn-monatslauf&month=' . rawurlencode($monthPost)
                             . '&run=' . (int) $created['id'];
                     } elseif ($runAction === 'add_employee') {
@@ -2494,16 +2494,16 @@ switch ($path) {
                         if (!empty($_POST['seed_assignments'])) {
                             PayrollRunRepository::seedLinesFromAssignments($runIdPost, $cid);
                         }
-                        Flash::set('success', 'Mitarbeiter hinzugefügt.');
+                        Flash::set('success', HrUiText::message('Mitarbeiter hinzugefügt.'));
                     } elseif ($runAction === 'remove_employee') {
                         PayrollRunRepository::removeEmployee($runIdPost, (int) ($_POST['contact_id'] ?? 0));
-                        Flash::set('success', 'Mitarbeiter entfernt.');
+                        Flash::set('success', HrUiText::message('Mitarbeiter entfernt.'));
                     } elseif ($runAction === 'seed_assignments') {
                         $n = PayrollRunRepository::seedLinesFromAssignments(
                             $runIdPost,
                             (int) ($_POST['contact_id'] ?? 0)
                         );
-                        Flash::set('success', $n . ' Lohnart-Position(en) aus Stamm übernommen.');
+                        Flash::set('success', HrUiText::message($n . ' Lohnart-Position(en) aus Stamm übernommen.'));
                     } elseif ($runAction === 'calculate') {
                         $stats = PayrollRunRepository::calculate($runIdPost, (int) $user->id);
                         Flash::set(
@@ -2517,21 +2517,21 @@ switch ($path) {
                         );
                     } elseif ($runAction === 'reopen') {
                         PayrollRunRepository::reopen($runIdPost, (int) $user->id, 'UI reopen');
-                        Flash::set('success', 'Lauf zurück auf Entwurf.');
+                        Flash::set('success', HrUiText::message('Lauf zurück auf Entwurf.'));
                     } elseif ($runAction === 'approve') {
                         PayrollRunRepository::approve(
                             $runIdPost,
                             (int) $user->id,
                             (string) ($_POST['reason'] ?? '')
                         );
-                        Flash::set('success', 'Lauf freigegeben.');
+                        Flash::set('success', HrUiText::message('Lauf freigegeben.'));
                     } elseif ($runAction === 'lock') {
                         PayrollRunRepository::lock(
                             $runIdPost,
                             (int) $user->id,
                             (string) ($_POST['reason'] ?? '')
                         );
-                        Flash::set('success', 'Lauf gesperrt.');
+                        Flash::set('success', HrUiText::message('Lauf gesperrt.'));
                     } elseif ($runAction === 'storno' || $runAction === 'correction') {
                         $kind = $runAction === 'storno'
                             ? PayrollRunRepository::KIND_STORNO
@@ -2542,12 +2542,12 @@ switch ($path) {
                             (int) $user->id,
                             (string) ($_POST['reason'] ?? '')
                         );
-                        Flash::set('success', ($runAction === 'storno' ? 'Storno' : 'Korrektur') . '-Lauf angelegt.');
+                        Flash::set('success', HrUiText::message(($runAction === 'storno' ? 'Storno' : 'Korrektur') . '-Lauf angelegt.'));
                         $redirect = '/app?page=lohn-monatslauf&month=' . rawurlencode($monthPost)
                             . '&run=' . (int) $newRun['id'];
                     } elseif ($runAction === 'delete') {
                         PayrollRunRepository::deleteDraft($runIdPost);
-                        Flash::set('success', 'Entwurf gelöscht.');
+                        Flash::set('success', HrUiText::message('Entwurf gelöscht.'));
                         $redirect = '/app?page=lohn-monatslauf&month=' . rawurlencode($monthPost);
                     } elseif ($runAction === 'fibu_book') {
                         $forceProbe = !empty($_POST['force_probe']) && RoleResolver::isAdmin($user);
@@ -2616,7 +2616,7 @@ switch ($path) {
         ) {
             $redirect = '/app?page=lohn-beitragstabellen';
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 $rateAction = trim((string) ($_POST['rate_action'] ?? ''));
                 try {
@@ -2639,11 +2639,11 @@ switch ($path) {
                             throw new InvalidArgumentException('Bitte CSV-Datei oder Text angeben.');
                         }
                         $newSetId = PayrollRateTableRepository::importFromText($text, (int) $user->id);
-                        Flash::set('success', 'Beitragstabelle importiert.');
+                        Flash::set('success', HrUiText::message('Beitragstabelle importiert.'));
                         $redirect = '/app?page=lohn-beitragstabellen&view=' . $newSetId;
                     } elseif ($rateAction === 'supersede') {
                         PayrollRateTableRepository::supersede((int) ($_POST['id'] ?? 0), (int) $user->id);
-                        Flash::set('success', 'Tabellensatz abgelöst (deaktiviert).');
+                        Flash::set('success', HrUiText::message('Tabellensatz abgelöst (deaktiviert).'));
                     } elseif ($rateAction === 'patch') {
                         $sid = (int) ($_POST['rate_set_id'] ?? 0);
                         PayrollRateTableRepository::patchParam(
@@ -2652,7 +2652,7 @@ switch ($path) {
                             (string) ($_POST['param_value'] ?? ''),
                             (int) $user->id
                         );
-                        Flash::set('success', 'Parameter korrigiert (Audit).');
+                        Flash::set('success', HrUiText::message('Parameter korrigiert (Audit).'));
                         $redirect = '/app?page=lohn-beitragstabellen&view=' . $sid;
                     }
                 } catch (Throwable $e) {
@@ -2672,7 +2672,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('schriften');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'UngÃ¼ltiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('UngÃ¼ltiges Formular (CSRF).'));
             } else {
                 try {
                     AppearanceSettings::save($_POST);
@@ -2694,12 +2694,12 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('abteilungen');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'UngÃ¼ltiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('UngÃ¼ltiges Formular (CSRF).'));
             } else {
                 try {
                     DepartmentRepository::saveFromPost($_POST);
                     NotificationTemplateSettings::saveDepartmentNotificationFromPost($_POST);
-                    Flash::set('success', 'Abteilungen gespeichert.');
+                    Flash::set('success', HrUiText::message('Abteilungen gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -2742,7 +2742,7 @@ switch ($path) {
             }
             $redirect = SettingsRegistry::tabUrl('lager-struktur') . '&lager_tab=' . rawurlencode($lagerTab);
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     if (isset($_POST['stock_purchase_save'])) {
@@ -2807,7 +2807,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('einheiten');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     if (isset($_POST['units_save_active'])) {
@@ -3050,7 +3050,7 @@ switch ($path) {
                 exit;
             }
             if (!Database::isConfigured()) {
-                Flash::set('error', 'Datenbank nicht verbunden.');
+                Flash::set('error', HrUiText::message('Datenbank nicht verbunden.'));
                 header('Location: ' . $back, true, 302);
                 exit;
             }
@@ -3109,7 +3109,7 @@ switch ($path) {
                 exit;
             }
             if (!Database::isConfigured()) {
-                Flash::set('error', 'Datenbank nicht verbunden.');
+                Flash::set('error', HrUiText::message('Datenbank nicht verbunden.'));
                 header('Location: ' . $back, true, 302);
                 exit;
             }
@@ -3176,7 +3176,7 @@ switch ($path) {
                 exit;
             }
             if (!Database::isConfigured()) {
-                Flash::set('error', 'Datenbank nicht verbunden.');
+                Flash::set('error', HrUiText::message('Datenbank nicht verbunden.'));
                 header('Location: ' . $backOpen, true, 302);
                 exit;
             }
@@ -3213,7 +3213,7 @@ switch ($path) {
                 exit;
             }
             if (!Database::isConfigured()) {
-                Flash::set('error', 'Datenbank nicht verbunden.');
+                Flash::set('error', HrUiText::message('Datenbank nicht verbunden.'));
                 header('Location: ' . $backClose, true, 302);
                 exit;
             }
@@ -3253,7 +3253,7 @@ switch ($path) {
                 exit;
             }
             if (!Database::isConfigured()) {
-                Flash::set('error', 'Datenbank nicht verbunden.');
+                Flash::set('error', HrUiText::message('Datenbank nicht verbunden.'));
                 header('Location: ' . $backCloseDay, true, 302);
                 exit;
             }
@@ -3289,7 +3289,7 @@ switch ($path) {
                 exit;
             }
             if (!Database::isConfigured()) {
-                Flash::set('error', 'Datenbank nicht verbunden.');
+                Flash::set('error', HrUiText::message('Datenbank nicht verbunden.'));
                 header('Location: ' . $backList, true, 302);
                 exit;
             }
@@ -3340,7 +3340,7 @@ switch ($path) {
                 exit;
             }
             if (!Database::isConfigured()) {
-                Flash::set('error', 'Datenbank nicht verbunden.');
+                Flash::set('error', HrUiText::message('Datenbank nicht verbunden.'));
                 header('Location: ' . $backBon, true, 302);
                 exit;
             }
@@ -3410,7 +3410,7 @@ switch ($path) {
                 exit;
             }
             if (!Database::isConfigured()) {
-                Flash::set('error', 'Datenbank nicht verbunden.');
+                Flash::set('error', HrUiText::message('Datenbank nicht verbunden.'));
                 header('Location: ' . $back, true, 302);
                 exit;
             }
@@ -4020,7 +4020,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('benachrichtigungen');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'UngÃ¼ltiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('UngÃ¼ltiges Formular (CSRF).'));
             } else {
                 try {
                     NotificationTemplateSettings::saveAllTemplatesFromPost($_POST);
@@ -4048,7 +4048,7 @@ switch ($path) {
             }
             $redirect = SettingsRegistry::tabUrl('nummernkreise') . '&ntype=' . rawurlencode($type);
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'UngÃ¼ltiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('UngÃ¼ltiges Formular (CSRF).'));
             } else {
                 try {
                     NumberRangeSettings::saveFromPost($type, $_POST);
@@ -4092,7 +4092,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('crm-darstellung');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'UngÃ¼ltiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('UngÃ¼ltiges Formular (CSRF).'));
             } else {
                 try {
                     CrmThemeSettings::save($_POST);
@@ -4136,7 +4136,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('kalender-darstellung');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'UngÃ¼ltiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('UngÃ¼ltiges Formular (CSRF).'));
             } else {
                 try {
                     CalendarAppearanceSettings::save($_POST);
@@ -4158,7 +4158,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('arbeitszeiten');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'UngÃ¼ltiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('UngÃ¼ltiges Formular (CSRF).'));
             } else {
                 try {
                     if (isset($_POST['working_hours_delete'])) {
@@ -4445,7 +4445,7 @@ switch ($path) {
                             (string) ($course['version'] ?? '1.0'),
                             (string) ($_SERVER['REMOTE_ADDR'] ?? '')
                         );
-                        Flash::set('success', 'Schulungsregeln bestätigt.');
+                        Flash::set('success', HrUiText::message('Schulungsregeln bestätigt.'));
                         $openModule = (int) ($_POST['open_module'] ?? 0);
                         if ($openModule > 0) {
                             $allowed = AcademyRepository::moduleIdsForCourse($courseId);
@@ -4464,10 +4464,10 @@ switch ($path) {
                     } elseif (isset($_POST['academy_enroll']) && RoleResolver::isAdmin($user)) {
                         $courseId = (int) ($_POST['course_id'] ?? 0);
                         AcademyRepository::ensureAssignment((int) $user->id, $courseId, (int) $user->id);
-                        Flash::set('success', 'Kurs zu „Meine Schulungen“ hinzugefügt.');
+                        Flash::set('success', HrUiText::message('Kurs zu „Meine Schulungen“ hinzugefügt.'));
                     } elseif (isset($_POST['academy_upload_video']) && RoleResolver::isAdmin($user)) {
                         $moduleId = AcademyVideoService::saveFromUpload($_POST, $_FILES);
-                        Flash::set('success', 'Video in Bibliothek gespeichert.');
+                        Flash::set('success', HrUiText::message('Video in Bibliothek gespeichert.'));
                         $dept = trim((string) ($_POST['department_id'] ?? ''));
                         $redirect = '/app?page=akademie&view=admin&admin_tab=videos';
                         if ($dept !== '') {
@@ -4483,12 +4483,12 @@ switch ($path) {
                             $moduleIds = array_map('intval', $_POST['module_ids']);
                         }
                         AcademyRepository::saveCourseModules($courseId, $moduleIds);
-                        Flash::set('success', 'Kurs gespeichert.');
+                        Flash::set('success', HrUiText::message('Kurs gespeichert.'));
                         $redirect = '/app?page=akademie&view=admin&course_id=' . $courseId;
                     } elseif (isset($_POST['academy_delete_course']) && RoleResolver::isAdmin($user)) {
                         $courseId = (int) ($_POST['course_id'] ?? $_POST['id'] ?? 0);
                         AcademyRepository::deleteCourse($courseId);
-                        Flash::set('success', 'Kurs gelöscht.');
+                        Flash::set('success', HrUiText::message('Kurs gelöscht.'));
                         $redirect = '/app?page=akademie&view=admin&admin_tab=kurse';
                     } elseif (isset($_POST['academy_assign']) && RoleResolver::isAdmin($user)) {
                         AcademyRepository::assignUser(
@@ -4497,7 +4497,7 @@ switch ($path) {
                             (int) $user->id,
                             (string) ($_POST['access_mode'] ?? AcademyAccessMode::COMPARE)
                         );
-                        Flash::set('success', 'Schulung zugewiesen.');
+                        Flash::set('success', HrUiText::message('Schulung zugewiesen.'));
                         $redirect = '/app?page=akademie&view=admin&course_id=' . (int) ($_POST['course_id'] ?? 0);
                     } elseif (isset($_POST['academy_set_gate']) && RoleResolver::isAdmin($user)) {
                         AcademyRepository::setGate(
@@ -4505,15 +4505,15 @@ switch ($path) {
                             (int) ($_POST['course_id'] ?? 0),
                             !empty($_POST['gate_active'])
                         );
-                        Flash::set('success', 'Modul-Sperre aktualisiert.');
+                        Flash::set('success', HrUiText::message('Modul-Sperre aktualisiert.'));
                         $redirect = '/app?page=akademie&view=admin&course_id=' . (int) ($_POST['course_id'] ?? 0);
                     } elseif (isset($_POST['academy_hr_approve']) && RoleResolver::isAdmin($user)) {
                         AcademyHrService::approve((int) ($_POST['assignment_id'] ?? 0), (int) $user->id, (string) ($_POST['review_note'] ?? ''));
-                        Flash::set('success', 'Schulung freigegeben — E-Mail an Mitarbeiter gesendet (falls Mail konfiguriert).');
+                        Flash::set('success', HrUiText::message('Schulung freigegeben — E-Mail an Mitarbeiter gesendet (falls Mail konfiguriert).'));
                         $redirect = '/app?page=akademie&view=hr';
                     } elseif (isset($_POST['academy_hr_reject']) && RoleResolver::isAdmin($user)) {
                         AcademyHrService::reject((int) ($_POST['assignment_id'] ?? 0), (int) $user->id, (string) ($_POST['review_note'] ?? ''));
-                        Flash::set('success', 'Schulung abgelehnt — E-Mail an Mitarbeiter gesendet (falls Mail konfiguriert).');
+                        Flash::set('success', HrUiText::message('Schulung abgelehnt — E-Mail an Mitarbeiter gesendet (falls Mail konfiguriert).'));
                         $redirect = '/app?page=akademie&view=hr';
                     }
                 } catch (Throwable $e) {
@@ -4583,7 +4583,7 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'hr-vertragsvorlage-form')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Ungültiges Formular.'));
                 header('Location: /app?page=hr-vertragsvorlagen', true, 302);
                 exit;
             }
@@ -4606,7 +4606,7 @@ switch ($path) {
                 }
             }
             if (!RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung.'));
                 header('Location: /app?page=hr-vertragsvorlagen', true, 302);
                 exit;
             }
@@ -4640,7 +4640,7 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'hr-team-form')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Ungültiges Formular.'));
                 header('Location: /app?page=hr-teams', true, 302);
                 exit;
             }
@@ -4650,13 +4650,13 @@ switch ($path) {
 
             if (isset($_POST['team_delete'])) {
                 if ($existingTeam === null || !TeamAccess::canManageTeam($user, $existingTeam)) {
-                    Flash::set('error', 'Keine Berechtigung zum Löschen.');
+                    Flash::set('error', HrUiText::message('Keine Berechtigung zum Löschen.'));
                     header('Location: /app?page=hr-teams', true, 302);
                     exit;
                 }
                 try {
                     TeamRepository::delete($editTeamId);
-                    Flash::set('success', 'Team gelöscht.');
+                    Flash::set('success', HrUiText::message('Team gelöscht.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -4667,18 +4667,18 @@ switch ($path) {
             if (isset($_POST['team_save'])) {
                 if ($editTeamId > 0) {
                     if ($existingTeam === null || !TeamAccess::canManageTeam($user, $existingTeam)) {
-                        Flash::set('error', 'Keine Berechtigung zum Bearbeiten.');
+                        Flash::set('error', HrUiText::message('Keine Berechtigung zum Bearbeiten.'));
                         header('Location: /app?page=hr-teams', true, 302);
                         exit;
                     }
                 } elseif (!TeamAccess::canManageDepartment($user, $departmentIdPost)) {
-                    Flash::set('error', 'Keine Berechtigung, Teams in dieser Abteilung anzulegen (Admin, HR oder Abteilungsleiter/Planner).');
+                    Flash::set('error', HrUiText::message('Keine Berechtigung, Teams in dieser Abteilung anzulegen (Admin, HR oder Abteilungsleiter/Planner).'));
                     header('Location: /app?page=hr-team-form&action=new', true, 302);
                     exit;
                 }
                 try {
                     $saved = TeamRepository::save($_POST, $editTeamId > 0 ? $editTeamId : null, $user->id);
-                    Flash::set('success', 'Team gespeichert. Mitglieder sind am Kontakt verknüpft.');
+                    Flash::set('success', HrUiText::message('Team gespeichert. Mitglieder sind am Kontakt verknüpft.'));
                     header('Location: /app?page=hr-team-form&action=edit&id=' . (int) $saved['id'], true, 302);
                     exit;
                 } catch (Throwable $e) {
@@ -4701,7 +4701,7 @@ switch ($path) {
             && isset($_POST['job_posting_save'])
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Ungültiges Formular.'));
                 header('Location: /app?page=hr-stellen', true, 302);
                 exit;
             }
@@ -4763,7 +4763,7 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'hr-bewerber-form')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Ungültiges Formular.'));
                 header('Location: /app?page=hr-bewerber', true, 302);
                 exit;
             }
@@ -4771,7 +4771,7 @@ switch ($path) {
             if (isset($_POST['recruiting_file_delete']) && $editAppId > 0) {
                 try {
                     RecruitingFileStorage::delete((int) $_POST['recruiting_file_delete'], $user->id);
-                    Flash::set('success', 'Datei gelöscht.');
+                    Flash::set('success', HrUiText::message('Datei gelöscht.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -4835,7 +4835,7 @@ switch ($path) {
                 try {
                     $meta = VideoAssetStorage::storeUpload($_FILES['video_file'] ?? []);
                     $id = VideoAssetRepository::create($meta, $user->id);
-                    Flash::set('success', 'Video hochgeladen.');
+                    Flash::set('success', HrUiText::message('Video hochgeladen.'));
                     header('Location: /app?page=videos-form&id=' . $id, true, 302);
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
@@ -4847,7 +4847,7 @@ switch ($path) {
             if (isset($_POST['video_asset_delete']) && $assetId > 0) {
                 try {
                     VideoAssetRepository::delete($assetId);
-                    Flash::set('success', 'Video lokal gelöscht.');
+                    Flash::set('success', HrUiText::message('Video lokal gelöscht.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -4886,7 +4886,7 @@ switch ($path) {
             if (isset($_POST['video_youtube_update']) && $assetId > 0) {
                 try {
                     YouTubeResumableUploadService::updatePublished((int) ($_POST['job_id'] ?? 0), $_POST);
-                    Flash::set('success', 'YouTube-Metadaten aktualisiert.');
+                    Flash::set('success', HrUiText::message('YouTube-Metadaten aktualisiert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -4896,7 +4896,7 @@ switch ($path) {
             if (isset($_POST['video_youtube_delete']) && $assetId > 0) {
                 try {
                     YouTubeResumableUploadService::deletePublished((int) ($_POST['job_id'] ?? 0));
-                    Flash::set('success', 'Video auf YouTube gelöscht.');
+                    Flash::set('success', HrUiText::message('Video auf YouTube gelöscht.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -5110,7 +5110,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('email');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'UngÃ¼ltiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('UngÃ¼ltiges Formular (CSRF).'));
             } else {
                 $mailAction = (string) $_POST['mail_action'];
                 try {
@@ -5160,7 +5160,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('email');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'UngÃ¼ltiges Formular (CSRF).');
+                Flash::set('error', HrUiText::message('UngÃ¼ltiges Formular (CSRF).'));
             } else {
                 try {
                     MailAddressSettings::save([
@@ -6479,12 +6479,12 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'buchhaltung-belege')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: /app?page=buchhaltung-belege', true, 302);
                 exit;
             }
             if (!Database::isConfigured()) {
-                Flash::set('error', 'Datenbank nicht verbunden.');
+                Flash::set('error', HrUiText::message('Datenbank nicht verbunden.'));
                 header('Location: /app?page=buchhaltung-belege', true, 302);
                 exit;
             }
@@ -6519,12 +6519,12 @@ switch ($path) {
             $extfRedirect = '/app?page=buchhaltung-steuerberater-export&year=' . $extfYear
                 . '#dg-datev-extf-booking-import';
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: ' . $extfRedirect, true, 302);
                 exit;
             }
             if (!Database::isConfigured()) {
-                Flash::set('error', 'Datenbank nicht verbunden.');
+                Flash::set('error', HrUiText::message('Datenbank nicht verbunden.'));
                 header('Location: ' . $extfRedirect, true, 302);
                 exit;
             }
@@ -6567,12 +6567,12 @@ switch ($path) {
             $extfRedirect = '/app?page=buchhaltung-steuerberater-export&year=' . $extfYear
                 . '#dg-datev-extf-booking-import';
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: ' . $extfRedirect, true, 302);
                 exit;
             }
             if (!Database::isConfigured()) {
-                Flash::set('error', 'Datenbank nicht verbunden.');
+                Flash::set('error', HrUiText::message('Datenbank nicht verbunden.'));
                 header('Location: ' . $extfRedirect, true, 302);
                 exit;
             }
@@ -6631,12 +6631,12 @@ switch ($path) {
         ) {
             $tableRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import';
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: ' . $tableRedirect, true, 302);
                 exit;
             }
             if (!Database::isConfigured()) {
-                Flash::set('error', 'Datenbank nicht verbunden.');
+                Flash::set('error', HrUiText::message('Datenbank nicht verbunden.'));
                 header('Location: ' . $tableRedirect, true, 302);
                 exit;
             }
@@ -6698,7 +6698,7 @@ switch ($path) {
         ) {
             $gapsRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import-gaps';
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: ' . $gapsRedirect, true, 302);
                 exit;
             }
@@ -6760,7 +6760,7 @@ switch ($path) {
         ) {
             $conflictRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import-conflicts';
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: ' . $conflictRedirect, true, 302);
                 exit;
             }
@@ -6823,7 +6823,7 @@ switch ($path) {
         ) {
             $contactRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import-contacts';
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: ' . $contactRedirect, true, 302);
                 exit;
             }
@@ -6886,7 +6886,7 @@ switch ($path) {
         ) {
             $skippedRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import-skipped';
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: ' . $skippedRedirect, true, 302);
                 exit;
             }
@@ -6947,7 +6947,7 @@ switch ($path) {
         ) {
             $attachRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import-attachments';
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: ' . $attachRedirect, true, 302);
                 exit;
             }
@@ -7007,7 +7007,7 @@ switch ($path) {
         ) {
             $tableDiscardRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import';
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: ' . $tableDiscardRedirect, true, 302);
                 exit;
             }
@@ -7053,7 +7053,7 @@ switch ($path) {
         ) {
             $reviewRedirect = '/app?page=buchhaltung-belege#dg-belege-import-review';
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: ' . $reviewRedirect, true, 302);
                 exit;
             }
@@ -7150,13 +7150,13 @@ switch ($path) {
             $fileId = (int) ($_POST['file_id'] ?? 0);
             $backVoucherId = (int) ($_POST['id'] ?? 0);
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
             } else {
                 $fileMeta = VoucherFileStorage::resolveForDownload($fileId);
                 if ($fileMeta !== null) {
                     $backVoucherId = $fileMeta['voucher_id'];
                     VoucherFileStorage::deleteFile($fileId);
-                    Flash::set('success', 'Datei gelöscht.');
+                    Flash::set('success', HrUiText::message('Datei gelöscht.'));
                 }
             }
             header('Location: /app?page=buchhaltung-beleg-form&action=edit&id=' . $backVoucherId, true, 302);
@@ -7171,12 +7171,12 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'buchhaltung-beleg-form')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Ungültiges Formular.'));
                 header('Location: /app?page=buchhaltung-belege', true, 302);
                 exit;
             }
             if (!RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung zum Bearbeiten.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung zum Bearbeiten.'));
                 header('Location: /app?page=buchhaltung-belege', true, 302);
                 exit;
             }
@@ -7311,12 +7311,12 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Ungültiges Formular.'));
                 header('Location: /app?page=' . $page, true, 302);
                 exit;
             }
             if (!RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung zum Bearbeiten.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung zum Bearbeiten.'));
                 header('Location: /app?page=' . $page, true, 302);
                 exit;
             }
@@ -7563,7 +7563,7 @@ switch ($path) {
 
         if ($page === 'support-freigabe' && $_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::isAdmin($user) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: /app?page=support-freigabe', true, 302);
                 exit;
             }
@@ -7672,7 +7672,7 @@ switch ($path) {
         ) {
             $voucherId = (int) ($_POST['id'] ?? 0);
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
             } else {
                 try {
                     VoucherDocumentMailService::send(
@@ -7702,7 +7702,7 @@ switch ($path) {
         ) {
             $voucherId = (int) ($_POST['id'] ?? 0);
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
             } else {
                 try {
                     $amount = round((float) str_replace(',', '.', (string) ($_POST['payment_new_amount'] ?? '0')), 2);
@@ -7736,7 +7736,7 @@ switch ($path) {
             $voucherId = (int) ($_POST['id'] ?? 0);
             $paymentId = (int) ($_POST['payment_id'] ?? 0);
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
             } else {
                 try {
                     VoucherPaymentRepository::deletePayment($paymentId, $voucherId);
@@ -7759,7 +7759,7 @@ switch ($path) {
             $voucherId = (int) ($_POST['id'] ?? 0);
             $level = max(1, (int) ($_POST['dunning_level'] ?? 0));
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
             } else {
                 try {
                     DunningService::sendLevel($voucherId, $level, $user);
@@ -7781,7 +7781,7 @@ switch ($path) {
         ) {
             $voucherId = (int) ($_POST['id'] ?? 0);
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: /app?page=buchhaltung-beleg-form&action=edit&id=' . $voucherId, true, 302);
                 exit;
             }
@@ -7834,7 +7834,7 @@ switch ($path) {
         ) {
             $voucherId = (int) ($_POST['id'] ?? 0);
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: /app?page=buchhaltung-beleg-form&action=edit&id=' . $voucherId, true, 302);
                 exit;
             }
@@ -7863,7 +7863,7 @@ switch ($path) {
         ) {
             $transferId = (int) ($_POST['transfer_id'] ?? 0);
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
             } elseif (isset($_POST['transfer_mark_executed'])) {
                 try {
                     VoucherSettlementService::settleFromTransfer($transferId);
@@ -8067,7 +8067,7 @@ switch ($path) {
             $manualYear = max(2000, (int) ($_GET['year'] ?? $_POST['year'] ?? (int) date('Y')));
             $redirect = '/app?page=buchhaltung-manuelle-buchung&year=' . $manualYear;
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
             } elseif (isset($_POST['manual_journal_delete']) || isset($_POST['manual_journal_void'])) {
                 try {
                     ManualLedgerService::voidBatch(
@@ -8105,7 +8105,7 @@ switch ($path) {
         ) {
             $redirect = '/app?page=buchhaltung-bankabgleich';
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
             } elseif (isset($_POST['camt_import'])) {
                 try {
                     $file = $_FILES['camt_file'] ?? null;
@@ -8194,7 +8194,7 @@ switch ($path) {
         ) {
             $redirect = '/app?page=buchhaltung-kassenbuch&year=' . max(2000, (int) ($_POST['year'] ?? date('Y')));
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
             } elseif (isset($_POST['cash_day_close'])) {
                 try {
                     CashDayCloseService::closeDay(
@@ -8221,10 +8221,10 @@ switch ($path) {
             $closeYear = max(2000, (int) ($_POST['year'] ?? 0));
             $redirect = '/app?page=buchhaltung-jahresabschluss&year=' . $closeYear;
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
             } elseif (isset($_POST['fiscal_year_close'])) {
                 if (!RoleResolver::isAdmin($user)) {
-                    Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                    Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 } else {
                 try {
                     $res = FiscalYearService::closeYear($closeYear, (int) $user->id);
@@ -8240,7 +8240,7 @@ switch ($path) {
                 }
             } elseif (isset($_POST['fiscal_year_reopen'])) {
                 if (!RoleResolver::isAdmin($user)) {
-                    Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                    Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 } else {
                 try {
                     FiscalYearService::reopenYear($closeYear);
@@ -8308,7 +8308,7 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'zeiterfassung')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
             } else {
                 try {
                     $contactId = ContactRepository::findStaffContactIdForUser($user);
@@ -8316,7 +8316,7 @@ switch ($path) {
                         throw new InvalidArgumentException('Kein Mitarbeiter-Kontakt verknüpft.');
                     }
                     TimeClockService::recordEvent($contactId, (string) ($_POST['time_clock_action'] ?? ''), $user);
-                    Flash::set('success', 'Stempelung erfasst.');
+                    Flash::set('success', HrUiText::message('Stempelung erfasst.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -8333,7 +8333,7 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'zeiterfassung')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
             } else {
                 try {
                     $contactId = ContactRepository::findStaffContactIdForUser($user);
@@ -8346,7 +8346,7 @@ switch ($path) {
                         throw new InvalidArgumentException('PINs stimmen nicht überein.');
                     }
                     TimeKioskService::setPin($contactId, $pin, $user);
-                    Flash::set('success', 'Stempeluhr-PIN gespeichert.');
+                    Flash::set('success', HrUiText::message('Stempeluhr-PIN gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -8362,7 +8362,7 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'zeiterfassung-kiosk')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !TimeKioskService::canManagePins($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: /app?page=zeiterfassung-kiosk', true, 302);
                 exit;
             }
@@ -8373,7 +8373,7 @@ switch ($path) {
                         (string) ($_POST['decision'] ?? ''),
                         $user
                     );
-                    Flash::set('success', 'Anfrage bearbeitet.');
+                    Flash::set('success', HrUiText::message('Anfrage bearbeitet.'));
                 } elseif (isset($_POST['kiosk_set_pin'])) {
                     $pin = (string) ($_POST['pin'] ?? '');
                     $pin2 = (string) ($_POST['pin_confirm'] ?? '');
@@ -8381,7 +8381,7 @@ switch ($path) {
                         throw new InvalidArgumentException('PINs stimmen nicht überein.');
                     }
                     TimeKioskService::setPin((int) ($_POST['contact_id'] ?? 0), $pin, $user);
-                    Flash::set('success', 'PIN für Mitarbeiter gespeichert.');
+                    Flash::set('success', HrUiText::message('PIN für Mitarbeiter gespeichert.'));
                 }
             } catch (Throwable $e) {
                 Flash::set('error', CashRegisterUiText::message($e->getMessage()));
@@ -8442,7 +8442,7 @@ switch ($path) {
                 isset($_POST['month']) ? (string) $_POST['month'] : (isset($_GET['month']) ? (string) $_GET['month'] : null)
             );
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Ungültiges Formular.'));
                 header('Location: /app?page=zeiterfassung-lohnexport&month=' . rawurlencode($ymPost), true, 302);
                 exit;
             }
@@ -8478,7 +8478,7 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'zeiterfassung-konto')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Ungültiges Formular.'));
                 header('Location: /app?page=zeiterfassung-konto', true, 302);
                 exit;
             }
@@ -8525,7 +8525,7 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'zeiterfassung-schicht-vorlagen')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Ungültiges Formular.'));
                 header('Location: /app?page=zeiterfassung-schicht-vorlagen', true, 302);
                 exit;
             }
@@ -8540,10 +8540,10 @@ switch ($path) {
                 }
                 if ($tplAction === 'toggle') {
                     TimeShiftTemplateRepository::setActive($tplId, !empty($_POST['active']));
-                    Flash::set('success', 'Status aktualisiert.');
+                    Flash::set('success', HrUiText::message('Status aktualisiert.'));
                 } elseif ($tplAction === 'delete') {
                     TimeShiftTemplateRepository::delete($tplId);
-                    Flash::set('success', 'Vorlage gelöscht.');
+                    Flash::set('success', HrUiText::message('Vorlage gelöscht.'));
                 } else {
                     Flash::set('error', 'Unbekannte Aktion.');
                 }
@@ -8562,7 +8562,7 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'zeiterfassung-arbeitsplan')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Ungültiges Formular.'));
                 header('Location: /app?page=zeiterfassung-arbeitsplan', true, 302);
                 exit;
             }
@@ -8629,7 +8629,7 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'zeiterfassung-schichten')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Ungültiges Formular.'));
                 header('Location: /app?page=zeiterfassung-schichten', true, 302);
                 exit;
             }
@@ -8659,7 +8659,7 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'zeiterfassung-urlaub')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Ungültiges Formular.'));
                 header('Location: /app?page=zeiterfassung-urlaub', true, 302);
                 exit;
             }
@@ -8684,7 +8684,7 @@ switch ($path) {
                     Flash::set('success', $res['message']);
                 } elseif ($vacAction === 'cancel') {
                     TimeVacationService::cancelOwn($user, (int) ($_POST['absence_id'] ?? 0));
-                    Flash::set('success', 'Antrag zurückgezogen.');
+                    Flash::set('success', HrUiText::message('Antrag zurückgezogen.'));
                 } elseif ($vacAction === 'approve') {
                     $res = TimeVacationService::approve($user, (int) ($_POST['absence_id'] ?? 0));
                     Flash::set('success', $res['message']);
@@ -8694,7 +8694,7 @@ switch ($path) {
                         (int) ($_POST['absence_id'] ?? 0),
                         (string) ($_POST['reason'] ?? '')
                     );
-                    Flash::set('success', 'Antrag abgelehnt.');
+                    Flash::set('success', HrUiText::message('Antrag abgelehnt.'));
                 } elseif ($vacAction === 'save_entitlement') {
                     TimeVacationService::saveEntitlement(
                         $user,
@@ -8706,7 +8706,7 @@ switch ($path) {
                             'note' => $_POST['note'] ?? null,
                         ]
                     );
-                    Flash::set('success', 'Urlaubsanspruch gespeichert.');
+                    Flash::set('success', HrUiText::message('Urlaubsanspruch gespeichert.'));
                 } elseif ($vacAction === 'send_planning_reminder') {
                     $onlyCid = isset($_POST['reminder_contact_id']) ? (int) $_POST['reminder_contact_id'] : 0;
                     $res = VacationPlanningReminderService::sendManual(
@@ -8745,7 +8745,7 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'zeiterfassung-abwesenheit')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Ungültiges Formular.'));
                 header('Location: /app?page=zeiterfassung-abwesenheit', true, 302);
                 exit;
             }
@@ -8771,7 +8771,7 @@ switch ($path) {
                     Flash::set('success', $res['message']);
                 } elseif ($absAction === 'cancel') {
                     TimeAbsenceService::cancelOwn($user, (int) ($_POST['absence_id'] ?? 0));
-                    Flash::set('success', 'Meldung zurückgezogen.');
+                    Flash::set('success', HrUiText::message('Meldung zurückgezogen.'));
                 } elseif ($absAction === 'record') {
                     $res = TimeAbsenceService::recordApproved(
                         $user,
@@ -8796,7 +8796,7 @@ switch ($path) {
                         (int) ($_POST['absence_id'] ?? 0),
                         (string) ($_POST['reason'] ?? '')
                     );
-                    Flash::set('success', 'Meldung abgelehnt.');
+                    Flash::set('success', HrUiText::message('Meldung abgelehnt.'));
                 } elseif ($absAction === 'hr_update') {
                     $res = TimeAbsenceService::updateByHr(
                         $user,
@@ -8839,7 +8839,7 @@ switch ($path) {
             $provYear = max(2000, min(2100, (int) ($_POST['year'] ?? date('Y'))));
             $loc = '/app?page=zeiterfassung-rueckstellung&year=' . $provYear;
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular.');
+                Flash::set('error', HrUiText::message('Ungültiges Formular.'));
                 header('Location: ' . $loc, true, 302);
                 exit;
             }
@@ -8866,7 +8866,7 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'UngÃ¼ltiges Formular.');
+                Flash::set('error', HrUiText::message('UngÃ¼ltiges Formular.'));
                 header('Location: /app?page=terminkalender', true, 302);
                 exit;
             }
@@ -8878,12 +8878,12 @@ switch ($path) {
                 if ($savedBooking !== null) {
                     BookingEmailNotifier::afterSave($previousBooking, $savedBooking, $user);
                 }
-                Flash::set('success', 'Termin gespeichert.');
+                Flash::set('success', HrUiText::message('Termin gespeichert.'));
                 header('Location: /app?page=terminkalender', true, 302);
                 exit;
             } catch (Throwable $e) {
                 $contentTemplate = 'modules/terminkalender-form';
-                $title = $editId ? 'Termin bearbeiten' : 'Neuer Termin';
+                $title = $editId ? HrUiText::shown('Termin bearbeiten') : HrUiText::shown('Neuer Termin');
                 $currentPage = 'terminkalender';
                 $bookingId = $editId ?: null;
                 $form = array_merge(BookingRepository::emptyForm(), $_POST);
@@ -10490,7 +10490,7 @@ switch ($path) {
                     ? '/app?page=akademie&view=kurs&slug=' . rawurlencode($academyCourseSlug)
                     : '/app?page=akademie&view=katalog';
                 if ($academyCourse === null || $academyModule === null) {
-                    Flash::set('error', 'Video oder Kurs nicht gefunden.');
+                    Flash::set('error', HrUiText::message('Video oder Kurs nicht gefunden.'));
                     header('Location: ' . $kursRedirect, true, 302);
                     exit;
                 }
@@ -10513,14 +10513,14 @@ switch ($path) {
                     exit;
                 }
                 if ($academyAssignment === null) {
-                    Flash::set('error', 'Kurszuweisung fehlt.');
+                    Flash::set('error', HrUiText::message('Kurszuweisung fehlt.'));
                     header('Location: ' . $kursRedirect, true, 302);
                     exit;
                 }
             }
             if ($academyView === 'video-vorschau') {
                 if ($academyModule === null) {
-                    Flash::set('error', 'Video nicht gefunden.');
+                    Flash::set('error', HrUiText::message('Video nicht gefunden.'));
                     header('Location: /app?page=akademie&view=admin&admin_tab=videos', true, 302);
                     exit;
                 }
@@ -10584,7 +10584,7 @@ switch ($path) {
                 $academyAllCoursesPaged = ListPagination::paginateArray($academyAllCourses, $academyListPage, $academyListPerPage);
             }
             $contentTemplate = 'modules/akademie';
-            $title = 'Akademie';
+            $title = HrUiText::shown('Akademie');
             $currentPage = 'akademie';
         } elseif ($page === 'akademie') {
             header('Location: /app', true, 302);
@@ -10594,7 +10594,7 @@ switch ($path) {
             $hrDepartments = HrDepartmentBoard::build();
             $canManageTeams = TeamAccess::canManageAny($user);
             $contentTemplate = 'modules/hr-abteilungen';
-            $title = 'Abteilungen';
+            $title = HrUiText::shown('Abteilungen');
             $currentPage = 'hr-abteilungen';
         } elseif ($page === 'hr-abteilungen') {
             header('Location: /app', true, 302);
@@ -10604,7 +10604,7 @@ switch ($path) {
             $hrTeams = TeamRepository::list();
             $canManageTeams = TeamAccess::canManageAny($user);
             $contentTemplate = 'modules/hr-teams';
-            $title = 'Teams';
+            $title = HrUiText::shown('Teams');
             $currentPage = 'hr-teams';
         } elseif ($page === 'hr-teams') {
             header('Location: /app', true, 302);
@@ -10625,7 +10625,7 @@ switch ($path) {
             if ($action === 'edit' && $teamId > 0) {
                 $team = TeamRepository::findById($teamId);
                 if ($team === null) {
-                    Flash::set('error', 'Team nicht gefunden.');
+                    Flash::set('error', HrUiText::message('Team nicht gefunden.'));
                     header('Location: /app?page=hr-teams', true, 302);
                     exit;
                 }
@@ -10646,9 +10646,9 @@ switch ($path) {
                 $teamId = null;
                 $canEditTeam = TeamAccess::canManageAny($user);
                 $readOnly = !$canEditTeam;
-                $title = 'Neues Team';
+                $title = HrUiText::shown('Neues Team');
                 if (!$canEditTeam) {
-                    Flash::set('error', 'Keine Berechtigung, Teams anzulegen.');
+                    Flash::set('error', HrUiText::message('Keine Berechtigung, Teams anzulegen.'));
                     header('Location: /app?page=hr-teams', true, 302);
                     exit;
                 }
@@ -10690,7 +10690,7 @@ switch ($path) {
             }
             $dbConnected = Database::isConfigured();
             $contentTemplate = 'modules/hr-stellen';
-            $title = 'Stellen';
+            $title = HrUiText::shown('Stellen');
             $currentPage = 'hr-stellen';
         } elseif ($page === 'hr-stellen') {
             header('Location: /app', true, 302);
@@ -10704,17 +10704,17 @@ switch ($path) {
             $publishEvents = [];
             if ($action === 'edit' && $jobPostingId > 0) {
                 if (JobPostingRepository::find($jobPostingId) === null) {
-                    Flash::set('error', 'Stelle nicht gefunden.');
+                    Flash::set('error', HrUiText::message('Stelle nicht gefunden.'));
                     header('Location: /app?page=hr-stellen', true, 302);
                     exit;
                 }
                 $jobForm = JobPostingRepository::formForId($jobPostingId);
                 $publishEvents = JobPostingRepository::publishEvents($jobPostingId);
-                $title = 'Stelle bearbeiten';
+                $title = HrUiText::shown('Stelle bearbeiten');
             } else {
                 $jobPostingId = null;
                 $jobForm = JobPostingRepository::emptyForm();
-                $title = 'Neue Stelle';
+                $title = HrUiText::shown('Neue Stelle');
             }
             $contentTemplate = 'modules/hr-stelle-form';
             $currentPage = 'hr-stellen';
@@ -10740,7 +10740,7 @@ switch ($path) {
             $jobApplications = $jobApplicationsPaged['items'];
             $dbConnected = Database::isConfigured();
             $contentTemplate = 'modules/hr-bewerber';
-            $title = 'Bewerber';
+            $title = HrUiText::shown('Bewerber');
             $currentPage = 'hr-bewerber';
         } elseif ($page === 'hr-bewerber') {
             header('Location: /app', true, 302);
@@ -10753,7 +10753,7 @@ switch ($path) {
             }
             $contractTemplates = $dbConnected ? ContractTemplateRepository::allTemplates() : [];
             $contentTemplate = 'modules/hr-vertragsvorlagen';
-            $title = 'Vertragsvorlagen';
+            $title = HrUiText::shown('Vertragsvorlagen');
             $currentPage = 'hr-vertragsvorlagen';
         } elseif ($page === 'hr-vertragsvorlagen') {
             header('Location: /app', true, 302);
@@ -10767,7 +10767,7 @@ switch ($path) {
             $tplId = (int) ($_GET['id'] ?? 0);
             $contractTemplate = $tplId > 0 ? ContractTemplateRepository::findById($tplId) : null;
             if ($contractTemplate === null) {
-                Flash::set('error', 'Vorlage nicht gefunden.');
+                Flash::set('error', HrUiText::message('Vorlage nicht gefunden.'));
                 header('Location: /app?page=hr-vertragsvorlagen', true, 302);
                 exit;
             }
@@ -10790,7 +10790,7 @@ switch ($path) {
             $canEdit = RoleResolver::canEdit($user);
             $formError = $formError ?? null;
             $contentTemplate = 'modules/hr-vertragsvorlage-form';
-            $title = 'Vertragsvorlage';
+            $title = HrUiText::shown('Vertragsvorlage');
             $currentPage = 'hr-vertragsvorlagen';
         } elseif ($page === 'hr-vertragsvorlage-form') {
             header('Location: /app', true, 302);
@@ -10819,7 +10819,7 @@ switch ($path) {
             $tiktokConnected = OAuthConnectionRepository::isConnected(OAuthConnectionRepository::PLATFORM_TIKTOK);
             $dbConnected = Database::isConfigured();
             $contentTemplate = 'modules/videos';
-            $title = 'Social-Video';
+            $title = HrUiText::shown('Social-Video');
             $currentPage = 'videos';
         } elseif ($page === 'videos') {
             header('Location: /app', true, 302);
@@ -10830,7 +10830,7 @@ switch ($path) {
             $assetId = (int) ($_GET['id'] ?? 0);
             $videoAsset = VideoAssetRepository::find($assetId);
             if ($videoAsset === null) {
-                Flash::set('error', 'Video nicht gefunden.');
+                Flash::set('error', HrUiText::message('Video nicht gefunden.'));
                 header('Location: /app?page=videos', true, 302);
                 exit;
             }
@@ -10980,14 +10980,14 @@ switch ($path) {
             $formError = $formError ?? null;
             if ($action === 'edit' && $applicationId > 0) {
                 if (JobApplicationRepository::find($applicationId) === null) {
-                    Flash::set('error', 'Bewerbung nicht gefunden.');
+                    Flash::set('error', HrUiText::message('Bewerbung nicht gefunden.'));
                     header('Location: /app?page=hr-bewerber', true, 302);
                     exit;
                 }
                 $applicationForm = JobApplicationRepository::formForId($applicationId);
                 $applicationEvents = JobApplicationRepository::events($applicationId);
                 $applicationFiles = RecruitingFileStorage::listForApplication($applicationId);
-                $title = 'Bewerbung bearbeiten';
+                $title = HrUiText::shown('Bewerbung bearbeiten');
             } else {
                 $applicationId = null;
                 $applicationForm = JobApplicationRepository::emptyForm();
@@ -10995,7 +10995,7 @@ switch ($path) {
                 if ($prefillJob > 0) {
                     $applicationForm['job_posting_id'] = (string) $prefillJob;
                 }
-                $title = 'Neue Bewerbung';
+                $title = HrUiText::shown('Neue Bewerbung');
             }
             $contentTemplate = 'modules/hr-bewerber-form';
             $currentPage = 'hr-bewerber';
@@ -11212,7 +11212,7 @@ switch ($path) {
             } elseif ($flyerTemplateAction === 'edit' && $flyerTemplateId > 0) {
                 $flyerTemplateForm = FlyerService::findTemplate($flyerTemplateId);
                 if ($flyerTemplateForm === null || (string) ($flyerTemplateForm['purpose'] ?? '') !== FlyerService::PURPOSE_GIFT_FORM) {
-                    Flash::set('error', 'Vorlage nicht gefunden.');
+                    Flash::set('error', HrUiText::message('Vorlage nicht gefunden.'));
                     header('Location: /app?page=gutscheine-flyer-vorlagen', true, 302);
                     exit;
                 }
@@ -13453,7 +13453,7 @@ switch ($path) {
 
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && Csrf::verify($_POST['_csrf'] ?? null)) {
                 if (!RoleResolver::canEdit($user)) {
-                    Flash::set('error', 'Keine Berechtigung.');
+                    Flash::set('error', HrUiText::message('Keine Berechtigung.'));
                     header('Location: /app?page=kdv-provision&id=' . $provisionId, true, 302);
                     exit;
                 }
@@ -13581,7 +13581,7 @@ switch ($path) {
             $timeVacOwnPaged = ListPagination::paginateArray($timeVacOwnForPage, $timeVacListPage, $timeVacListPerPage);
             $timeVacPendingPaged = ListPagination::paginateArray($timeVacPending, $timeVacListPage, $timeVacListPerPage);
             $contentTemplate = 'modules/zeiterfassung-urlaub';
-            $title = 'Urlaub';
+            $title = HrUiText::shown('Urlaub');
             $currentPage = 'zeiterfassung';
         } elseif ($page === 'zeiterfassung-abwesenheit' && MenuRegistry::canAccess($user, 'zeiterfassung-abwesenheit')) {
             MigrationRunner::runPending();
@@ -13694,7 +13694,7 @@ switch ($path) {
             $timeAbsPendingPaged = ListPagination::paginateArray($timeAbsPending, $timeAbsListPage, $timeAbsListPerPage);
             $timeAbsHrPaged = ListPagination::paginateArray($timeAbsHrList, $timeAbsListPage, $timeAbsListPerPage);
             $contentTemplate = 'modules/zeiterfassung-abwesenheit';
-            $title = 'Abwesenheit';
+            $title = HrUiText::shown('Abwesenheit');
             $currentPage = 'zeiterfassung';
         } elseif ($page === 'zeiterfassung-rueckstellung' && MenuRegistry::canAccess($user, 'zeiterfassung-rueckstellung')) {
             MigrationRunner::runPending();
@@ -13725,7 +13725,7 @@ switch ($path) {
             $timeProvisionRowsPaged = ListPagination::paginateArray($timeProvisionRows, $timeProvListPage, $timeProvListPerPage);
             $timeProvisionPreview['rows'] = $timeProvisionRowsPaged['items'];
             $contentTemplate = 'modules/zeiterfassung-rueckstellung';
-            $title = 'Rückstellungen';
+            $title = HrUiText::shown('Rückstellungen');
             $currentPage = 'zeiterfassung';
         } elseif ($page === 'lohn-lohnarten' && MenuRegistry::canAccess($user, 'lohn-lohnarten')) {
             MigrationRunner::runPending();
@@ -13735,7 +13735,7 @@ switch ($path) {
             $payrollWageTypeEdit = $editWageId > 0 ? PayrollWageTypeRepository::find($editWageId) : null;
             $payrollWageCanEdit = PayrollEmployeeAccess::canEdit($user);
             $contentTemplate = 'modules/lohn-lohnarten';
-            $title = 'Lohnarten';
+            $title = HrUiText::shown('Lohnarten');
             $currentPage = 'lohn-lohnarten';
         } elseif ($page === 'lohn-beitragstabellen' && MenuRegistry::canAccess($user, 'lohn-beitragstabellen')) {
             MigrationRunner::runPending();
@@ -13755,7 +13755,7 @@ switch ($path) {
                 : [];
             $payrollRateCanEdit = PayrollEmployeeAccess::canEdit($user);
             $contentTemplate = 'modules/lohn-beitragstabellen';
-            $title = 'Beitragstabellen';
+            $title = HrUiText::shown('Beitragstabellen');
             $currentPage = 'lohn-beitragstabellen';
         } elseif ($page === 'lohn-monatslauf' && MenuRegistry::canAccess($user, 'lohn-monatslauf')) {
             MigrationRunner::runPending();
@@ -13891,7 +13891,7 @@ switch ($path) {
             }
 
             $contentTemplate = 'modules/lohn-monatslauf';
-            $title = 'Monatslauf';
+            $title = HrUiText::shown('Monatslauf');
             $currentPage = 'lohn-monatslauf';
         } elseif ($page === 'lohn-lohnkonto' && MenuRegistry::canAccess($user, 'lohn-lohnkonto')) {
             MigrationRunner::runPending();
@@ -13970,7 +13970,7 @@ switch ($path) {
                 : [];
             $lohnkontoTotals = PayrollLohnkontoService::yearTotals($lohnkontoRows);
             $contentTemplate = 'modules/lohn-lohnkonto';
-            $title = 'Lohnkonto';
+            $title = HrUiText::shown('Lohnkonto');
             $currentPage = 'lohn-lohnkonto';
         } elseif ($page === 'lohn-auswertungen' && MenuRegistry::canAccess($user, 'lohn-auswertungen')) {
             MigrationRunner::runPending();
@@ -14070,7 +14070,7 @@ switch ($path) {
             }
 
             $contentTemplate = 'modules/lohn-auswertungen';
-            $title = 'SV-Portal / Auswertungen';
+            $title = HrUiText::shown('SV-Portal / Auswertungen');
             $currentPage = 'lohn-auswertungen';
         } elseif ($page === 'lohn-elster' && MenuRegistry::canAccess($user, 'lohn-elster')) {
             MigrationRunner::runPending();
@@ -14131,7 +14131,7 @@ switch ($path) {
             }
 
             $contentTemplate = 'modules/lohn-elster';
-            $title = 'Lohnsteuer ELSTER';
+            $title = HrUiText::shown('Lohnsteuer ELSTER');
             $currentPage = 'lohn-elster';
         } elseif ($page === 'zeiterfassung-lohnexport' && MenuRegistry::canAccess($user, 'zeiterfassung-lohnexport')) {
             MigrationRunner::runPending();
@@ -14229,7 +14229,7 @@ switch ($path) {
             $timePayrollAutoDownload = trim((string) ($_GET['autodl'] ?? '')) === '1'
                 && isset($_SESSION['dg_payroll_pending_download']);
             $contentTemplate = 'modules/zeiterfassung-lohnexport';
-            $title = 'Lohn-Export';
+            $title = HrUiText::shown('Lohn-Export');
             $currentPage = 'zeiterfassung';
         } elseif ($page === 'zeiterfassung-stundenimport' && MenuRegistry::canAccess($user, 'zeiterfassung-stundenimport')) {
             MigrationRunner::runPending();
@@ -14242,7 +14242,7 @@ switch ($path) {
                 unset($_SESSION['dg_time_hours_import_errors']);
             }
             $contentTemplate = 'modules/zeiterfassung-stundenimport';
-            $title = 'Stunden-Import';
+            $title = HrUiText::shown('Stunden-Import');
             $currentPage = 'zeiterfassung';
         } elseif ($page === 'zeiterfassung-schichten' && MenuRegistry::canAccess($user, 'zeiterfassung-schichten')) {
             MigrationRunner::runPending();
@@ -14254,7 +14254,7 @@ switch ($path) {
             $sunday = $timeShiftWeekDates[6] ?? $timeShiftWeekMonday;
             $timeShiftAssignmentMap = TimeShiftAssignmentRepository::mapForRange($timeShiftWeekMonday, $sunday);
             $contentTemplate = 'modules/zeiterfassung-schichten';
-            $title = 'Schichtplan';
+            $title = HrUiText::shown('Schichtplan');
             $currentPage = 'zeiterfassung';
         } elseif ($page === 'zeiterfassung-arbeitsplan' && MenuRegistry::canAccess($user, 'zeiterfassung-arbeitsplan')) {
             MigrationRunner::runPending();
@@ -14316,7 +14316,7 @@ switch ($path) {
                 }
             }
             $contentTemplate = 'modules/zeiterfassung-arbeitsplan';
-            $title = 'Arbeitsplan';
+            $title = HrUiText::shown('Arbeitsplan');
             $currentPage = 'zeiterfassung';
         } elseif ($page === 'zeiterfassung-schicht-vorlagen' && MenuRegistry::canAccess($user, 'zeiterfassung-schicht-vorlagen')) {
             MigrationRunner::runPending();
@@ -14324,7 +14324,7 @@ switch ($path) {
             $timeShiftTemplateEdit = $editId > 0 ? TimeShiftTemplateRepository::findById($editId) : null;
             $timeShiftTemplates = TimeShiftTemplateRepository::all(false);
             $contentTemplate = 'modules/zeiterfassung-schicht-vorlagen';
-            $title = 'Schicht-Vorlagen';
+            $title = HrUiText::shown('Schicht-Vorlagen');
             $currentPage = 'zeiterfassung';
         } elseif ($page === 'zeiterfassung-konto' && MenuRegistry::canAccess($user, 'zeiterfassung-konto')) {
             MigrationRunner::runPending();
@@ -14381,7 +14381,7 @@ switch ($path) {
                 $timeKontoReductions = OvertimeLotRepository::listReductions($timeKontoContactId);
             }
             $contentTemplate = 'modules/zeiterfassung-konto';
-            $title = 'Korrektur & Überstundenkonto';
+            $title = HrUiText::shown('Korrektur & Überstundenkonto');
             $currentPage = 'zeiterfassung';
         } elseif ($page === 'zeiterfassung-monat' && MenuRegistry::canAccess($user, 'zeiterfassung-monat')) {
             $timeMonthYearMonth = TimeMonthReportService::normalizeYearMonth(
@@ -14419,11 +14419,11 @@ switch ($path) {
                 exit;
             }
             $contentTemplate = 'modules/zeiterfassung-monat';
-            $title = 'Monatsblatt';
+            $title = HrUiText::shown('Monatsblatt');
             $currentPage = 'zeiterfassung';
         } elseif ($page === 'zeiterfassung-team' && MenuRegistry::canAccess($user, 'zeiterfassung-team')) {
             $contentTemplate = 'modules/zeiterfassung-team';
-            $title = 'Team heute';
+            $title = HrUiText::shown('Team heute');
             $currentPage = 'zeiterfassung';
             $timeClockTeam = TimeClockService::teamToday();
             $overtimeReminders = OvertimeReminderService::pendingForUi();
@@ -14448,7 +14448,7 @@ switch ($path) {
             $timeClockCanTeam = TimeClockService::canViewTeam($user);
             $timeClockHasKioskPin = $timeClockContactId !== null && TimeKioskPinRepository::hasPin($timeClockContactId);
             $contentTemplate = 'modules/zeiterfassung';
-            $title = 'Zeiterfassung';
+            $title = HrUiText::shown('Zeiterfassung');
             $currentPage = 'zeiterfassung';
         } elseif ($page === 'zeiterfassung-kiosk' && MenuRegistry::canAccess($user, 'zeiterfassung-kiosk')) {
             MigrationRunner::runPending();
@@ -14456,7 +14456,7 @@ switch ($path) {
             $kioskPendingResets = TimeKioskPinRepository::listPending(50);
             $kioskStaffOptions = TimeMonthReportService::staffOptions();
             $contentTemplate = 'modules/zeiterfassung-kiosk';
-            $title = 'Stempeluhr-PIN';
+            $title = HrUiText::shown('Stempeluhr-PIN');
             $currentPage = 'zeiterfassung';
         } elseif ($page === 'terminkalender' && MenuRegistry::canAccess($user, 'terminkalender')) {
             $bookingId = isset($_GET['id']) ? (int) $_GET['id'] : 0;
@@ -14479,7 +14479,7 @@ switch ($path) {
                     exit;
                 }
                 $contentTemplate = 'modules/terminkalender-form';
-                $title = 'Neuer Termin';
+                $title = HrUiText::shown('Neuer Termin');
                 $currentPage = 'terminkalender';
                 $form = BookingRepository::emptyForm();
                 $formError = null;
@@ -14494,7 +14494,7 @@ switch ($path) {
                     exit;
                 }
                 $contentTemplate = 'modules/terminkalender-form';
-                $title = 'Termin bearbeiten';
+                $title = HrUiText::shown('Termin bearbeiten');
                 $currentPage = 'terminkalender';
                 $form = BookingRepository::toForm($booking);
                 $formError = null;
@@ -14531,7 +14531,7 @@ switch ($path) {
                     $bookingSortDir
                 );
                 $contentTemplate = 'modules/terminkalender';
-                $title = 'Terminkalender';
+                $title = HrUiText::shown('Terminkalender');
                 $currentPage = 'terminkalender';
             }
         } elseif ($page === 'post') {
@@ -14899,7 +14899,7 @@ switch ($path) {
                 && isset($_POST['cti_save'])
             ) {
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                    Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
                 } else {
                     try {
                         CtiSettings::saveFromPost($_POST);
