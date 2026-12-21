@@ -47,7 +47,7 @@ $formError = isset($formError) ? (string) $formError : '';
         </label>
         <label class="dg-field">
           <span>Gültig bis</span>
-          <input type="date" name="valid_until" value="<?= View::escape((string) ($giftForm['valid_until'] ?? '')) ?>">
+          <?= View::dateInputDe('valid_until', (string) ($giftForm['valid_until'] ?? '')) ?>
         </label>
         <label class="dg-field dg-field--wide">
           <span>Notiz</span>
@@ -87,7 +87,7 @@ $formError = isset($formError) ? (string) $formError : '';
                 <td><?= View::escape(number_format((float) ($gv['face_value_gross'] ?? 0), 2, ',', '.')) ?> €</td>
                 <td><?= View::escape(number_format((float) ($gv['remaining_gross'] ?? 0), 2, ',', '.')) ?> €</td>
                 <td><?= View::escape((string) ($gv['status'] ?? '')) ?></td>
-                <td><?= View::escape((string) ($gv['valid_until'] ?? '—')) ?></td>
+                <td><?= View::escape(View::formatDateDeLabel((string) ($gv['valid_until'] ?? ''))) ?></td>
               </tr>
             <?php endforeach; ?>
           </tbody>

@@ -339,8 +339,11 @@ final class ManualLedgerService
 
     private static function sanitizeDate(string $date): string
     {
-        $ts = strtotime(trim($date));
+        $parsed = DateDisplay::parseDateDe(trim($date));
+        if ($parsed === null) {
+            throw new InvalidArgumentException('Buchungsdatum bitte als TT.MM.JJJJ eingeben.');
+        }
 
-        return $ts !== false ? date('Y-m-d', $ts) : date('Y-m-d');
+        return $parsed;
     }
 }

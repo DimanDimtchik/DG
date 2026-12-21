@@ -114,7 +114,7 @@ $accountLink = static fn (string $acc): string => $period->appendToUrl($baseUrl 
             <?php else : ?>
               <?php foreach ($st['rows'] as $row) : ?>
                 <tr>
-                  <td><?= View::escape(date('d.m.Y', strtotime((string) $row['date']))) ?></td>
+                  <td><?= View::escape(View::formatDateDeLabel((string) ($row['date'] ?? ''))) ?></td>
                   <td>
                     <?php if ($row['voucher_id'] !== null) : ?>
                       <a href="/app?page=buchhaltung-beleg-form&amp;action=edit&amp;id=<?= (int) $row['voucher_id'] ?>"><?= View::escape((string) ($row['invoice_number'] ?? '') ?: ('#' . (int) $row['voucher_id'])) ?></a>

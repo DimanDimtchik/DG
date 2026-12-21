@@ -92,7 +92,7 @@ $fmt = static fn (float $v): string => number_format($v, 2, ',', '.');
       </label>
       <label class="dg-field">
         <span>Geschäftstag *</span>
-        <input type="date" name="business_date" required value="<?= View::escape($businessDate) ?>">
+        <?= View::dateInputDe('business_date', (string) $businessDate, ['required' => true]) ?>
       </label>
       <div class="dg-field dg-field--actions">
         <button type="submit" class="dg-button dg-button--primary">Anzeigen</button>
@@ -294,7 +294,7 @@ $fmt = static fn (float $v): string => number_format($v, 2, ',', '.');
                 }
               ?>
               <tr>
-                <td><?= View::escape((string) ($row['business_date'] ?? '')) ?></td>
+                <td><?= View::escape(View::formatDateDeLabel((string) ($row['business_date'] ?? ''))) ?></td>
                 <td><?= View::escape($rLabel !== '' ? $rLabel : '#' . (int) ($row['register_id'] ?? 0)) ?></td>
                 <td class="dg-table__num"><?= View::escape($fmt((float) ($row['total_cash'] ?? 0))) ?></td>
                 <td class="dg-table__num"><?= View::escape($fmt((float) ($row['total_ec'] ?? 0))) ?></td>

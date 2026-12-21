@@ -111,7 +111,7 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
         <dd><?= View::escape($fmtMoney((float) ($form['book_value_net'] ?? 0))) ?></dd>
         <?php if ($isDisposed) : ?>
           <dt>Abgangsdatum</dt>
-          <dd><?= View::escape((string) ($form['disposed_at'] ?? '—')) ?></dd>
+          <dd><?= View::escape(View::formatDateDeLabel((string) ($form['disposed_at'] ?? ''))) ?></dd>
           <?php if (trim((string) ($form['disposal_note'] ?? '')) !== '') : ?>
             <dt>Abgangshinweis</dt>
             <dd><?= View::escape((string) $form['disposal_note']) ?></dd>
@@ -136,9 +136,10 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
         <input type="hidden" name="dispose_preview" value="1">
         <label class="dg-field">
           <span>Abgangsdatum *</span>
-          <input type="date" name="disposal_date" required
-                 value="<?= View::escape($disposalDateValue) ?>"
-                 <?= !$dbConnected || !$canEdit ? ' disabled' : '' ?>>
+          <?= View::dateInputDe('disposal_date', (string) $disposalDateValue, [
+              'required' => true,
+              'disabled' => !$dbConnected || !$canEdit,
+          ]) ?>
         </label>
         <label class="dg-field">
           <span>Verkaufserlös netto (€)</span>
@@ -342,9 +343,10 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
       </label>
       <label class="dg-field">
         <span>Anschaffungsdatum *</span>
-        <input type="date" name="acquisition_date" required
-               value="<?= View::escape((string) ($form['acquisition_date'] ?? date('Y-m-d'))) ?>"
-               <?= $disabled ? ' disabled' : '' ?>>
+        <?= View::dateInputDe('acquisition_date', (string) ($form['acquisition_date'] ?? date('Y-m-d')), [
+            'required' => true,
+            'disabled' => $disabled,
+        ]) ?>
       </label>
       <label class="dg-field">
         <span>Anschaffungskosten netto (€) *</span>

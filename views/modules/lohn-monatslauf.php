@@ -372,7 +372,7 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
           <div class="dg-flash dg-flash--success">
             Bereits gebucht: Meta #<?= (int) ($fibuMeta['id'] ?? 0) ?>,
             Journal-Batch #<?= (int) ($fibuMeta['manual_batch_id'] ?? 0) ?>,
-            Datum <?= View::escape((string) ($fibuMeta['posting_date'] ?? '')) ?>,
+            Datum <?= View::escape(View::formatDateDeLabel((string) ($fibuMeta['posting_date'] ?? ''))) ?>,
             Art <?= View::escape((string) ($fibuMeta['kind'] ?? '')) ?>.
             Erneutes Buchen ist idempotent (keine Doppelbuchung).
           </div>
@@ -401,7 +401,7 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
             <?php endif; ?>
             <div class="dg-table-wrap">
               <p class="dg-field-hint">
-                Geplantes Datum: <?= View::escape((string) ($fibuPreview['posting_date'] ?? '')) ?>
+                Geplantes Datum: <?= View::escape(View::formatDateDeLabel((string) ($fibuPreview['posting_date'] ?? ''))) ?>
                 · <?= View::escape((string) ($fibuPreview['description'] ?? '')) ?>
                 · Art <?= View::escape((string) ($fibuPreview['fibu_kind'] ?? '')) ?>
               </p>
@@ -462,7 +462,7 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
               <input type="hidden" name="month" value="<?= View::escape($month) ?>">
               <label class="dg-field">
                 <span>Buchungsdatum</span>
-                <input type="date" name="posting_date" value="<?= View::escape((string) ($fibuPreview['posting_date'] ?? '')) ?>">
+                <?= View::dateInputDe('posting_date', (string) ($fibuPreview['posting_date'] ?? '')) ?>
               </label>
               <label class="dg-field">
                 <span>Begründung (≥10)</span>
@@ -545,7 +545,7 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
               Absender <?= View::escape(PayrollSepaService::maskIban((string) ($sepaPreview['debtor_iban'] ?? ''))) ?>
               · <?= (int) ($sepaPreview['tx_count'] ?? 0) ?> Tx
               · CtrlSum <?= View::escape($money((float) ($sepaPreview['ctrl_sum'] ?? 0))) ?> €
-              · Ausführung <?= View::escape((string) ($sepaPreview['reqd_exec_date'] ?? '')) ?>
+              · Ausführung <?= View::escape(View::formatDateDeLabel((string) ($sepaPreview['reqd_exec_date'] ?? ''))) ?>
               <?php if (!empty($sepaPreview['probe']) || !$sepaLive) : ?>
                 · <strong>Test</strong>
               <?php endif; ?>
@@ -588,7 +588,7 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
               <input type="hidden" name="month" value="<?= View::escape($month) ?>">
               <label class="dg-field">
                 <span>Ausführungsdatum</span>
-                <input type="date" name="exec_date" value="<?= View::escape((string) ($sepaPreview['reqd_exec_date'] ?? PayrollSepaService::nextBusinessDay())) ?>" required>
+                <?= View::dateInputDe('exec_date', (string) ($sepaPreview['reqd_exec_date'] ?? PayrollSepaService::nextBusinessDay()), ['required' => true]) ?>
               </label>
               <label class="dg-field">
                 <span>Begründung (≥10)</span>

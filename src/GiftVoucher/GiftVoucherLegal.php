@@ -38,7 +38,7 @@ final class GiftVoucherLegal
             return trim($validUntil);
         }
 
-        return $dt->format('d.m.Y');
+        return DateDisplay::formatDateDe($validUntil);
     }
 
     public static function taxHint(): string

@@ -12024,7 +12024,7 @@ switch ($path) {
             $cashEntriesAll = CashJournalRepository::listForPeriod($cashPeriod);
             $cashTotals = CashJournalRepository::totalsForPeriod($cashPeriod);
             $cashClosings = CashDayCloseService::listClosings($cashYear);
-            $cashCloseDate = trim((string) ($_GET['close_date'] ?? date('Y-m-d')));
+            $cashCloseDate = DateDisplay::parseDateDe(trim((string) ($_GET['close_date'] ?? ''))) ?? date('Y-m-d');
             $cashDaySummary = CashDayCloseService::daySummary($cashCloseDate);
             $download = trim((string) ($_GET['download'] ?? ''));
             if ($download === 'print' && Database::isConfigured()) {

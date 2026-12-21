@@ -33,11 +33,11 @@ $month = $period->month;
   </label>
   <label class="dg-field">
     <span>Von</span>
-    <input type="date" name="date_from" value="<?= View::escape($period->isFullYear() && $month === null ? '' : $period->dateFrom) ?>">
+    <?= View::dateInputDe('date_from', $period->isFullYear() && $month === null ? '' : $period->dateFrom) ?>
   </label>
   <label class="dg-field">
     <span>Bis</span>
-    <input type="date" name="date_to" value="<?= View::escape($period->isFullYear() && $month === null ? '' : $period->dateTo) ?>">
+    <?= View::dateInputDe('date_to', $period->isFullYear() && $month === null ? '' : $period->dateTo) ?>
   </label>
   <?php foreach ($extraHidden as $name => $value) : ?>
     <input type="hidden" name="<?= View::escape((string) $name) ?>" value="<?= View::escape((string) $value) ?>">

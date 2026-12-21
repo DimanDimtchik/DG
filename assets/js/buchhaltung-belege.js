@@ -406,7 +406,8 @@
       }
     });
     if (dueDate) {
-      lines.push('Fälligkeitsdatum: ' + dueDate.split('-').reverse().join('.'));
+      var dueLabel = window.dgDateDe ? window.dgDateDe.formatValue(dueDate) : '';
+      lines.push('Fälligkeitsdatum: ' + (dueLabel || dueDate));
     }
     return lines.join('\n');
   }
@@ -422,22 +423,17 @@
   }
 
   function addDaysIso(dateStr, days) {
-    var parts = dateStr.split('-');
-    if (parts.length !== 3) {
-      return dateStr;
+    if (window.dgDateDe) {
+      return window.dgDateDe.addDays(dateStr, days) || dateStr;
     }
-    var date = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-    date.setDate(date.getDate() + days);
-    return date.toISOString().slice(0, 10);
+    return dateStr;
   }
 
   function daysBetweenDates(fromDate, toDate) {
-    var from = new Date(fromDate);
-    var to = new Date(toDate);
-    if (isNaN(from.getTime()) || isNaN(to.getTime())) {
-      return 0;
+    if (window.dgDateDe) {
+      return window.dgDateDe.daysBetween(fromDate, toDate);
     }
-    return Math.max(0, Math.floor((to - from) / 86400000));
+    return 0;
   }
 
   function tierForPaymentDate(voucherDate, paymentDate, tiers) {
@@ -2138,22 +2134,18 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
   var arapNextLabel = document.getElementById('dg-voucher-arap-next-label');
   var arapHint = document.getElementById('dg-voucher-arap-hint');
   var deliveryDateInput = document.getElementById('dg-voucher-delivery-date');
+  var deliveryDateMeta = document.getElementById('dg-voucher-delivery-date-meta');
   var accrualConfig = config.accrual || {};
-  var offerValidDays = parseInt(String(config.offerValidDays || (deliveryDateInput && deliveryDateInput.getAttribute('data-offer-valid-days')) || '14'), 10);
+  var offerValidDays = parseInt(String(config.offerValidDays || (deliveryDateMeta && deliveryDateMeta.getAttribute('data-offer-valid-days')) || '14'), 10);
   if (isNaN(offerValidDays) || offerValidDays < 1) {
     offerValidDays = 14;
   }
 
   function addDaysYmd(ymd, days) {
-    if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) {
-      return '';
+    if (window.dgDateDe) {
+      return window.dgDateDe.addDays(ymd, days);
     }
-    var parts = ymd.split('-');
-    var d = new Date(Date.UTC(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10)));
-    d.setUTCDate(d.getUTCDate() + days);
-    var mm = String(d.getUTCMonth() + 1).padStart(2, '0');
-    var dd = String(d.getUTCDate()).padStart(2, '0');
-    return d.getUTCFullYear() + '-' + mm + '-' + dd;
+    return '';
   }
 
   function syncOfferValidUntil(force) {
@@ -2161,25 +2153,31 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
       return;
     }
     if (getDocumentKind() !== 'offer') {
-      deliveryDateInput.removeAttribute('data-offer-valid-auto');
+      if (deliveryDateMeta) {
+        deliveryDateMeta.removeAttribute('data-offer-valid-auto');
+      }
       return;
     }
     var base = voucherDateInput.value || '';
     var current = deliveryDateInput.value || '';
-    var isAuto = deliveryDateInput.getAttribute('data-offer-valid-auto') === '1';
+    var isAuto = deliveryDateMeta && deliveryDateMeta.getAttribute('data-offer-valid-auto') === '1';
     // force nur leeren/gleichen Wert füllen — manuell gesetztes Datum nie überschreiben
     if (isAuto || current === '' || current === base) {
       var next = addDaysYmd(base, offerValidDays);
       if (next) {
         deliveryDateInput.value = next;
-        deliveryDateInput.setAttribute('data-offer-valid-auto', '1');
+        if (deliveryDateMeta) {
+          deliveryDateMeta.setAttribute('data-offer-valid-auto', '1');
+        }
       }
     }
   }
 
   if (deliveryDateInput) {
     deliveryDateInput.addEventListener('change', function () {
-      deliveryDateInput.removeAttribute('data-offer-valid-auto');
+      if (deliveryDateMeta) {
+        deliveryDateMeta.removeAttribute('data-offer-valid-auto');
+      }
     });
   }
   if (voucherDateInput) {
@@ -2203,12 +2201,9 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
     if (!value) {
       return new Date().getFullYear();
     }
-    var parts = String(value).split('-');
-    if (parts.length >= 1) {
-      var year = parseInt(parts[0], 10);
-      if (!isNaN(year) && year > 1900) {
-        return year;
-      }
+    var parsed = window.dgDateDe ? window.dgDateDe.parse(value) : null;
+    if (parsed && parsed.y > 1900) {
+      return parsed.y;
     }
     return new Date().getFullYear();
   }
@@ -2257,16 +2252,13 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
     if (!raw) {
       return null;
     }
-    var parts = String(raw).split('-');
-    if (parts.length < 3) {
+    var parsed = window.dgDateDe ? window.dgDateDe.parse(raw) : null;
+    if (!parsed) {
       return null;
     }
-    var year = parseInt(parts[0], 10);
-    var month = parseInt(parts[1], 10);
-    var day = parseInt(parts[2], 10);
-    if (isNaN(year) || isNaN(month) || isNaN(day)) {
-      return null;
-    }
+    var year = parsed.y;
+    var month = parsed.m;
+    var day = parsed.d;
     var base = new Date(year, month - 1, day);
     var endOfYear = new Date(year, 11, 31);
     var msPerDay = 86400000;

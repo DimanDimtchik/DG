@@ -183,7 +183,7 @@ $statusLabels = [
                 <td><strong><?= View::escape($display) ?></strong></td>
                 <td><?= View::escape($regLabel !== '' ? $regLabel : '—') ?></td>
                 <td><span class="dg-badge <?= $badge ?>"><?= View::escape($statusLabel) ?></span></td>
-                <td class="dg-cash-bon__col-started"><?= View::escape((string) ($row['started_at'] ?? '—')) ?></td>
+                <td class="dg-cash-bon__col-started"><?= View::escape(View::formatDateTimeDeLabel((string) ($row['started_at'] ?? ''))) ?></td>
                 <td class="dg-table__num"><?= View::escape(number_format((float) ($row['total_gross'] ?? 0), 2, ',', '.')) ?> €</td>
                 <td class="dg-table__actions">
                   <div class="dg-table__actions-group">

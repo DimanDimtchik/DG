@@ -313,7 +313,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
         }
         if ($createdAtRaw !== '' || $createdByLabel !== '') {
             $provenanceHint = 'Erstellt'
-                . ($createdAtRaw !== '' ? ' am ' . date('d.m.Y H:i', strtotime($createdAtRaw) ?: time()) : '')
+                . ($createdAtRaw !== '' ? ' am ' . View::formatDateTimeDeLabel($createdAtRaw) : '')
                 . ($createdByLabel !== '' ? ' von ' . $createdByLabel : '')
                 . '.';
         }
@@ -359,7 +359,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                   <?php endif; ?>
                 </td>
                 <td><?= View::escape($party !== '' ? $party : $addr) ?></td>
-                <td><?= View::escape((string) ($mailRow['activity_at'] ?? $mailRow['received_at'] ?? $mailRow['sent_at'] ?? $mailRow['created_at'] ?? '')) ?></td>
+                <td><?= View::escape(View::formatDateTimeDeLabel((string) ($mailRow['activity_at'] ?? $mailRow['received_at'] ?? $mailRow['sent_at'] ?? $mailRow['created_at'] ?? ''))) ?></td>
               </tr>
             <?php endforeach; ?>
           </tbody>
@@ -585,15 +585,21 @@ $paymentTermsPreview = PaymentTermsService::composeText(
         </label>
         <label class="dg-field">
           <span>Belegdatum *</span>
-          <input type="date" name="voucher_date" id="dg-voucher-date" value="<?= View::escape($form['voucher_date'] ?? '') ?>" required<?= $readOnly ? ' readonly' : '' ?>>
+          <?= View::dateInputDe('voucher_date', (string) ($form['voucher_date'] ?? ''), [
+              'id' => 'dg-voucher-date',
+              'required' => true,
+              'readonly' => $readOnly,
+          ]) ?>
         </label>
         <label class="dg-field">
           <span><?= $selectedDocumentKind === VoucherDocumentKind::OFFER ? 'Gültig bis' : 'Lieferdatum' ?></span>
-          <input type="date" name="delivery_date" id="dg-voucher-delivery-date"
-            value="<?= View::escape($form['delivery_date'] ?? '') ?>"
+          <?= View::dateInputDe('delivery_date', (string) ($form['delivery_date'] ?? ''), [
+              'id' => 'dg-voucher-delivery-date',
+              'readonly' => $readOnly,
+          ]) ?>
+          <input type="hidden" id="dg-voucher-delivery-date-meta"
             data-offer-valid-days="<?= (int) DocumentPresentationSettings::offerValidDays() ?>"
-            <?= !$isEdit && $selectedDocumentKind === VoucherDocumentKind::OFFER ? ' data-offer-valid-auto="1"' : '' ?>
-            <?= $readOnly ? ' readonly' : '' ?>>
+            <?= !$isEdit && $selectedDocumentKind === VoucherDocumentKind::OFFER ? ' data-offer-valid-auto="1"' : '' ?>>
           <small class="dg-field-hint"><?= $selectedDocumentKind === VoucherDocumentKind::OFFER
             ? 'Standard: Belegdatum + ' . (int) DocumentPresentationSettings::offerValidDays() . ' Tage (Belegdarstellung). Auch im Footer als {valid_until}.'
             : 'Leistungs- oder Lieferdatum — z. B. auf der Ausgangsrechnung.' ?></small>
@@ -680,7 +686,10 @@ $paymentTermsPreview = PaymentTermsService::composeText(
         </label>
         <label class="dg-field">
           <span>Zahlungsdatum</span>
-          <input type="date" name="paid_at" id="dg-voucher-paid-at" value="<?= View::escape((string) ($form['paid_at'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>>
+          <?= View::dateInputDe('paid_at', (string) ($form['paid_at'] ?? ''), [
+              'id' => 'dg-voucher-paid-at',
+              'readonly' => $readOnly,
+          ]) ?>
         </label>
       </div>
       <input type="hidden" name="discount_manual" id="dg-voucher-discount-manual" value="0">
@@ -723,7 +732,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                       $payRegLabel = $payRegId > 0 ? ($cashRegisterLabels[$payRegId] ?? ('#' . $payRegId)) : '—';
                     ?>
                     <tr>
-                      <td><?= View::escape((string) ($payment['payment_date'] ?? '')) ?></td>
+                      <td><?= View::escape(View::formatDateDeLabel((string) ($payment['payment_date'] ?? ''))) ?></td>
                       <td><?= View::escape((string) ($payment['payment_method_label'] ?? '')) ?></td>
                       <td><?= View::escape($payRegLabel) ?></td>
                       <td class="dg-table__num"><?= View::escape((string) ($payment['amount_display'] ?? '')) ?> €</td>
@@ -772,7 +781,10 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                   </label>
                   <label class="dg-field">
                     <span>Datum</span>
-                    <input type="date" name="payment_new_date" form="dg-voucher-payment-add" value="<?= View::escape(date('Y-m-d')) ?>" required>
+                    <?= View::dateInputDe('payment_new_date', date('Y-m-d'), [
+                        'form' => 'dg-voucher-payment-add',
+                        'required' => true,
+                    ]) ?>
                   </label>
                   <label class="dg-field">
                     <span>Zahlungsart</span>
@@ -846,7 +858,10 @@ $paymentTermsPreview = PaymentTermsService::composeText(
         <div class="dg-form-grid dg-mt-3">
           <label class="dg-field">
             <span>Fälligkeitsdatum</span>
-            <input type="date" name="payment_due_date" id="dg-voucher-payment-due-date" value="<?= View::escape((string) ($form['payment_due_date'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>>
+            <?= View::dateInputDe('payment_due_date', (string) ($form['payment_due_date'] ?? ''), [
+                'id' => 'dg-voucher-payment-due-date',
+                'readonly' => $readOnly,
+            ]) ?>
           </label>
           <?php if ($isEdit && (int) ($form['dunning_level'] ?? 0) > 0) : ?>
             <label class="dg-field">
@@ -983,12 +998,15 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                   <?php if ($readOnly) : ?>
                     <?= View::escape((string) (($item['lot_code'] ?? '') !== '' ? $item['lot_code'] : '—')) ?>
                     <?php if (!empty($item['expiry_date'])) : ?>
-                      <small class="dg-muted">MHD <?= View::escape((string) $item['expiry_date']) ?></small>
+                      <small class="dg-muted">MHD <?= View::escape(View::formatDateDeLabel((string) $item['expiry_date'])) ?></small>
                     <?php endif; ?>
                   <?php else : ?>
                     <input type="hidden" class="dg-voucher-items-lot-id" name="items[<?= (int) $index ?>][lot_id]" value="<?= View::escape((string) ($item['lot_id'] ?? '')) ?>">
                     <input type="text" class="dg-voucher-items-lot-code" name="items[<?= (int) $index ?>][lot_code]" value="<?= View::escape((string) ($item['lot_code'] ?? '')) ?>" placeholder="Charge/Serie" maxlength="64">
-                    <input type="date" class="dg-voucher-items-expiry" name="items[<?= (int) $index ?>][expiry_date]" value="<?= View::escape((string) ($item['expiry_date'] ?? '')) ?>" title="MHD">
+                    <?= View::dateInputDe('items[' . (int) $index . '][expiry_date]', (string) ($item['expiry_date'] ?? ''), [
+                        'class' => 'dg-voucher-items-expiry',
+                        'title' => 'MHD',
+                    ]) ?>
                   <?php endif; ?>
                 </td>
                 <td class="dg-voucher-items-area-cell" data-label="Leistungsbereich">
@@ -1873,7 +1891,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
       <td class="dg-voucher-items-lot-cell" data-label="Charge / Serie">
         <input type="hidden" class="dg-voucher-items-lot-id">
         <input type="text" class="dg-voucher-items-lot-code" placeholder="Charge/Serie" maxlength="64">
-        <input type="date" class="dg-voucher-items-expiry" title="MHD">
+        <?= View::dateInputDe('', '', ['class' => 'dg-voucher-items-expiry', 'title' => 'MHD']) ?>
       </td>
       <td class="dg-voucher-items-area-cell" data-label="Leistungsbereich">
         <select class="dg-voucher-items-area">

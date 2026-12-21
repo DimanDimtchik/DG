@@ -66,11 +66,11 @@ if ($register !== null) {
         <dt>Kasse</dt>
         <dd><?= View::escape($regLabel !== '' ? $regLabel : '#' . $registerId) ?></dd>
         <dt>Geschäftstag</dt>
-        <dd><?= View::escape((string) ($openSession['business_date'] ?? '')) ?></dd>
+        <dd><?= View::escape(View::formatDateDeLabel((string) ($openSession['business_date'] ?? ''))) ?></dd>
         <dt>Anfangsbestand</dt>
         <dd><?= View::escape(number_format((float) ($openSession['opening_balance'] ?? 0), 2, ',', '.')) ?> €</dd>
         <dt>Geöffnet</dt>
-        <dd><?= View::escape((string) ($openSession['opened_at'] ?? '')) ?></dd>
+        <dd><?= View::escape(View::formatDateTimeDeLabel((string) ($openSession['opened_at'] ?? ''))) ?></dd>
       </dl>
     </div>
 

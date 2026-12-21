@@ -56,7 +56,7 @@ $csrf = Csrf::token();
       <div class="dg-form-grid">
         <label class="dg-field">
           <span>Datum</span>
-          <input type="date" name="batch_date" value="<?= View::escape(date('Y-m-d')) ?>" required>
+          <?= View::dateInputDe('batch_date', date('Y-m-d'), ['required' => true]) ?>
         </label>
         <label class="dg-field dg-field--wide">
           <span>Beschreibung</span>
@@ -122,7 +122,7 @@ $csrf = Csrf::token();
           <tbody>
             <?php foreach ($batches as $batch) : ?>
               <tr>
-                <td><?= View::escape((string) ($batch['batch_date'] ?? '')) ?></td>
+                <td><?= View::escape(View::formatDateDeLabel((string) ($batch['batch_date'] ?? ''))) ?></td>
                 <td><?= View::escape((string) ($batch['description'] ?? '')) ?></td>
                 <td><?= (int) ($batch['line_count'] ?? 0) ?></td>
                 <td class="dg-table__num"><?= number_format((float) ($batch['total_debit'] ?? 0), 2, ',', '.') ?> €</td>

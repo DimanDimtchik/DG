@@ -98,14 +98,14 @@ $gapLabels = [
                     <input
                       type="text"
                       name="gap_row[<?= $line ?>][voucher_date]"
-                      value="<?= View::escape($dateVal) ?>"
-                      class="dg-input dg-input--mid"
+                      value="<?= View::escape(DateDisplay::inputValue($dateVal)) ?>"
+                      class="dg-input dg-input--mid dg-date-de"
                       placeholder="TT.MM.JJJJ"
                       autocomplete="off"
                     >
                   </label>
                 <?php else : ?>
-                  <?= $dateVal !== '' ? View::escape($dateVal) : '—' ?>
+                  <?= View::escape(View::formatDateDeLabel($dateVal)) ?>
                 <?php endif; ?>
               </td>
               <td>

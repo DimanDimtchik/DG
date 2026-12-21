@@ -101,14 +101,11 @@ $csrf = Csrf::token();
       <input type="hidden" name="year" value="<?= (int) $year ?>">
       <label class="dg-field">
         <span>Datum</span>
-        <input
-          type="date"
-          name="closing_date"
-          id="dg-cash-closing-date"
-          value="<?= View::escape($closeDate) ?>"
-          required
-          data-reload-base="<?= View::escape($period->appendToUrl('/app?page=buchhaltung-kassenbuch') . '&close_date=') ?>"
-        >
+        <?= View::dateInputDe('closing_date', $closeDate, [
+            'id' => 'dg-cash-closing-date',
+            'required' => true,
+        ]) ?>
+        <input type="hidden" id="dg-cash-closing-date-base" value="<?= View::escape($period->appendToUrl('/app?page=buchhaltung-kassenbuch') . '&close_date=') ?>">
       </label>
       <label class="dg-field">
         <span>Soll-Bestand</span>
@@ -129,9 +126,10 @@ $csrf = Csrf::token();
     <script>
       (function () {
         var dateInput = document.getElementById('dg-cash-closing-date');
+        var dateBase = document.getElementById('dg-cash-closing-date-base');
         if (!dateInput) return;
         dateInput.addEventListener('change', function () {
-          var base = dateInput.getAttribute('data-reload-base') || '';
+          var base = dateBase ? dateBase.value : '';
           if (!base || !dateInput.value) return;
           window.location.href = base + encodeURIComponent(dateInput.value);
         });
@@ -144,7 +142,7 @@ $csrf = Csrf::token();
         <tbody>
           <?php foreach ($closings as $closing) : ?>
             <tr>
-              <td><?= View::escape((string) ($closing['closing_date'] ?? '')) ?></td>
+              <td><?= View::escape(View::formatDateDeLabel((string) ($closing['closing_date'] ?? ''))) ?></td>
               <td class="dg-table__num"><?= $fmt((float) ($closing['expected_balance'] ?? 0)) ?> €</td>
               <td class="dg-table__num"><?= $fmt((float) ($closing['counted_balance'] ?? 0)) ?> €</td>
               <td class="dg-table__num"><?= $fmt((float) ($closing['difference'] ?? 0)) ?> €</td>
@@ -186,7 +184,7 @@ $csrf = Csrf::token();
           <tbody>
             <?php foreach ($entries as $entry) : ?>
               <tr>
-                <td><?= View::escape((string) ($entry['entry_date'] ?? '')) ?></td>
+                <td><?= View::escape(View::formatDateDeLabel((string) ($entry['entry_date'] ?? ''))) ?></td>
                 <td><?= View::escape((string) ($entry['side_label'] ?? '')) ?></td>
                 <td><?= View::escape((string) ($entry['account_number'] ?? '')) ?></td>
                 <td><?= View::escape((string) ($entry['description'] ?? '')) ?></td>

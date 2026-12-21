@@ -12,7 +12,7 @@ $st = $statement ?? ['account' => [], 'opening' => 0.0, 'rows' => [], 'closing' 
     <tr><td colspan="4">Anfangssaldo</td><td class="num"><?= $fmt((float) ($st['opening'] ?? 0)) ?> €</td></tr>
     <?php foreach ($st['rows'] ?? [] as $row) : ?>
       <tr>
-        <td><?= View::escape((string) ($row['date'] ?? '')) ?></td>
+        <td><?= View::escape(View::formatDateDeLabel((string) ($row['date'] ?? ''))) ?></td>
         <td><?= View::escape((string) ($row['description'] ?? '')) ?></td>
         <td class="num"><?= $fmt((float) ($row['debit'] ?? 0)) ?> €</td>
         <td class="num"><?= $fmt((float) ($row['credit'] ?? 0)) ?> €</td>

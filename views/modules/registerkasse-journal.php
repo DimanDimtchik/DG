@@ -95,7 +95,7 @@ $methodLabels = CashPaymentRepository::methodLabels();
       </label>
       <label class="dg-field">
         <span>Geschäftstag</span>
-        <input type="date" name="business_date" value="<?= View::escape($filterDate) ?>">
+        <?= View::dateInputDe('business_date', (string) $filterDate) ?>
       </label>
       <div class="dg-field dg-field--actions">
         <button type="submit" class="dg-button dg-button--primary">Anzeigen</button>
@@ -123,11 +123,11 @@ $methodLabels = CashPaymentRepository::methodLabels();
       </label>
       <label class="dg-field">
         <span>Von</span>
-        <input type="date" name="date_from" value="<?= View::escape($dateFrom) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
+        <?= View::dateInputDe('date_from', (string) $dateFrom, ['disabled' => !$dbConnected]) ?>
       </label>
       <label class="dg-field">
         <span>Bis</span>
-        <input type="date" name="date_to" value="<?= View::escape($dateTo) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
+        <?= View::dateInputDe('date_to', (string) $dateTo, ['disabled' => !$dbConnected]) ?>
       </label>
       <div class="dg-field dg-field--actions">
         <button type="submit" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>CSV herunterladen</button>
@@ -144,11 +144,11 @@ $methodLabels = CashPaymentRepository::methodLabels();
     <div class="dg-form-grid">
       <label class="dg-field">
         <span>Von</span>
-        <input type="date" name="date_from" value="<?= View::escape($dateFrom) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
+        <?= View::dateInputDe('date_from', (string) $dateFrom, ['disabled' => !$dbConnected]) ?>
       </label>
       <label class="dg-field">
         <span>Bis</span>
-        <input type="date" name="date_to" value="<?= View::escape($dateTo) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
+        <?= View::dateInputDe('date_to', (string) $dateTo, ['disabled' => !$dbConnected]) ?>
       </label>
       <div class="dg-field dg-field--actions">
         <button type="submit" class="dg-button"<?= !$dbConnected ? ' disabled' : '' ?>>ZIP herunterladen</button>
@@ -180,11 +180,11 @@ $methodLabels = CashPaymentRepository::methodLabels();
       </label>
       <label class="dg-field">
         <span>Von</span>
-        <input type="date" name="date_from" value="<?= View::escape($dateFrom) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
+        <?= View::dateInputDe('date_from', (string) $dateFrom, ['disabled' => !$dbConnected]) ?>
       </label>
       <label class="dg-field">
         <span>Bis</span>
-        <input type="date" name="date_to" value="<?= View::escape($dateTo) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
+        <?= View::dateInputDe('date_to', (string) $dateTo, ['disabled' => !$dbConnected]) ?>
       </label>
       <div class="dg-field dg-field--actions">
         <button type="submit" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Prüferpaket herunterladen</button>
@@ -262,8 +262,8 @@ $methodLabels = CashPaymentRepository::methodLabels();
                 </td>
                 <td><span class="dg-badge <?= $typeBadge ?>"><?= View::escape($typeLabels[$type] ?? $type) ?></span></td>
                 <td><?= View::escape($regLabel !== '' ? $regLabel : '—') ?></td>
-                <td><?= View::escape((string) ($row['business_date'] ?? '—')) ?></td>
-                <td><?= View::escape((string) ($row['finished_at'] ?? '—')) ?></td>
+                <td><?= View::escape(View::formatDateDeLabel((string) ($row['business_date'] ?? ''))) ?></td>
+                <td><?= View::escape(View::formatDateTimeDeLabel((string) ($row['finished_at'] ?? ''))) ?></td>
                 <td><?= View::escape($payParts !== [] ? implode(' · ', $payParts) : '—') ?></td>
                 <td class="dg-table__num"><?= View::escape(number_format((float) ($row['total_gross'] ?? 0), 2, ',', '.')) ?> €</td>
                 <td class="dg-table__actions">

@@ -104,8 +104,8 @@ $formatMoney = static function ($value): string {
           · Mandant <?= View::escape((string) ($meta['client_number'] ?? '')) ?: '—' ?>
           (<?= View::escape($matchLabel(isset($preview['client_match']) ? (bool) $preview['client_match'] : null)) ?>)
           <?php if (!empty($meta['period_from']) || !empty($meta['period_to'])) : ?>
-            · Zeitraum <?= View::escape((string) ($meta['period_from'] ?? '—')) ?>
-            bis <?= View::escape((string) ($meta['period_to'] ?? '—')) ?>
+            · Zeitraum <?= View::escape(View::formatDateDeLabel((string) ($meta['period_from'] ?? ''))) ?>
+            bis <?= View::escape(View::formatDateDeLabel((string) ($meta['period_to'] ?? ''))) ?>
           <?php endif; ?>
           <?php if ((int) ($stats['account_gaps'] ?? 0) > 0 || (int) ($stats['contra_gaps'] ?? 0) > 0) : ?>
             · Kontenlücken: Konto <?= (int) ($stats['account_gaps'] ?? 0) ?>,
@@ -176,7 +176,7 @@ $formatMoney = static function ($value): string {
                   <tr>
                     <td><?= (int) ($row['line'] ?? 0) ?></td>
                     <td><?= View::escape((string) ($row['preview_status'] ?? '—')) ?></td>
-                    <td><?= View::escape((string) ($row['posting_date'] ?? '—')) ?></td>
+                    <td><?= View::escape(View::formatDateDeLabel((string) ($row['posting_date'] ?? ''))) ?></td>
                     <td><?= View::escape($sideCode !== '' ? $sideCode : '—') ?></td>
                     <td><?= View::escape($amountLabel) ?></td>
                     <td><?= View::escape($accountLabel) ?></td>

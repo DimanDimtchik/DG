@@ -27,6 +27,7 @@ final class MigrationRunner
     }
 }
 
+require dirname(__DIR__) . '/src/Ui/DateDisplay.php';
 require dirname(__DIR__) . '/src/Accounting/Acquisition/AfaCatalog.php';
 require dirname(__DIR__) . '/src/Accounting/Acquisition/FixedAssetRepository.php';
 require dirname(__DIR__) . '/src/Accounting/Acquisition/FixedAssetService.php';
@@ -146,12 +147,25 @@ try {
 }
 assertAf2($failed, 'GWG über Limit abgelehnt');
 
+$germanId = FixedAssetService::create([
+    'asset_number' => 'AN-DEDATE',
+    'name' => 'Deutsches Datum',
+    'acquisition_date' => '15.03.2026',
+    'acquisition_cost_net' => 100,
+    'useful_life_years' => 5,
+    'afa_method' => 'linear',
+    'asset_account' => '0320',
+    'expense_account' => '6000',
+]);
+$german = FixedAssetService::get($germanId);
+assertAf2(($german['acquisition_date'] ?? '') === '2026-03-15', 'Deutsches Anschaffungsdatum wird ISO gespeichert');
+
 $failed = false;
 try {
     FixedAssetService::create([
-        'asset_number' => 'AN-NODATE',
-        'name' => 'Ohne Datum',
-        'acquisition_date' => '15.03.2026',
+        'asset_number' => 'AN-SLASH',
+        'name' => 'Schrägstrich',
+        'acquisition_date' => '03/15/2026',
         'acquisition_cost_net' => 100,
         'useful_life_years' => 5,
         'afa_method' => 'linear',
@@ -161,7 +175,7 @@ try {
 } catch (InvalidArgumentException $e) {
     $failed = str_contains($e->getMessage(), 'Anschaffungsdatum');
 }
-assertAf2($failed, 'Ungültiges Datum abgelehnt');
+assertAf2($failed, 'Schrägstrich-Datum abgelehnt');
 
 $failed = false;
 try {

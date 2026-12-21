@@ -95,30 +95,22 @@ $complete = CashErsClientRepository::isCoreComplete($form);
 
       <label class="dg-field">
         <span>Anschaffung</span>
-        <input type="date" name="date_acquisition"
-               value="<?= View::escape((string) ($form['date_acquisition'] ?? '')) ?>"
-               <?= $disabled ? ' disabled' : '' ?>>
+        <?= View::dateInputDe('date_acquisition', (string) ($form['date_acquisition'] ?? ''), ['disabled' => $disabled]) ?>
       </label>
 
       <label class="dg-field">
         <span>Inbetriebnahme Kasse</span>
-        <input type="date" name="date_commissioning"
-               value="<?= View::escape((string) ($form['date_commissioning'] ?? '')) ?>"
-               <?= $disabled ? ' disabled' : '' ?>>
+        <?= View::dateInputDe('date_commissioning', (string) ($form['date_commissioning'] ?? ''), ['disabled' => $disabled]) ?>
       </label>
 
       <label class="dg-field">
         <span>Inbetriebnahme TSE an dieser Kasse</span>
-        <input type="date" name="date_tss_commissioning"
-               value="<?= View::escape((string) ($form['date_tss_commissioning'] ?? '')) ?>"
-               <?= $disabled ? ' disabled' : '' ?>>
+        <?= View::dateInputDe('date_tss_commissioning', (string) ($form['date_tss_commissioning'] ?? ''), ['disabled' => $disabled]) ?>
       </label>
 
       <label class="dg-field">
         <span>Außerbetriebnahme</span>
-        <input type="date" name="date_decommissioning"
-               value="<?= View::escape((string) ($form['date_decommissioning'] ?? '')) ?>"
-               <?= $disabled ? ' disabled' : '' ?>>
+        <?= View::dateInputDe('date_decommissioning', (string) ($form['date_decommissioning'] ?? ''), ['disabled' => $disabled]) ?>
       </label>
 
       <label class="dg-field">

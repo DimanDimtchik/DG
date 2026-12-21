@@ -27,6 +27,7 @@ final class MigrationRunner
     }
 }
 
+require dirname(__DIR__) . '/src/Ui/DateDisplay.php';
 require dirname(__DIR__) . '/src/Calendar/CalendarArticleCatalog.php';
 require dirname(__DIR__) . '/src/Accounting/Acquisition/AfaCatalog.php';
 require dirname(__DIR__) . '/src/Accounting/Acquisition/ArticleFixedAssetHooks.php';

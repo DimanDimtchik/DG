@@ -767,7 +767,7 @@ $pageLead = $isEdit
           <tbody>
             <?php foreach ($hostingInvoices as $invRow) : ?>
               <tr>
-                <td><?= View::escape((string) ($invRow['voucher_date'] ?? '')) ?></td>
+                <td><?= View::escape(View::formatDateDeLabel((string) ($invRow['voucher_date'] ?? ''))) ?></td>
                 <td><?= View::escape((string) ($invRow['reference'] ?? '—')) ?></td>
                 <td class="dg-table__num"><?= View::escape((string) ($invRow['amount_label'] ?? '')) ?></td>
                 <td>

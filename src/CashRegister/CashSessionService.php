@@ -51,9 +51,11 @@ final class CashSessionService
         if ($date === '') {
             $date = date('Y-m-d');
         }
-        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
-            throw new RuntimeException('Geschäftstag ungültig.');
+        $parsedDate = DateDisplay::parseDateDe($date);
+        if ($parsedDate === null) {
+            throw new RuntimeException('Geschäftstag bitte als TT.MM.JJJJ eingeben.');
         }
+        $date = $parsedDate;
 
         if (CashRegisterDayClosingService::isClosed($registerId, $date)) {
             throw new RuntimeException(

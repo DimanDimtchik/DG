@@ -105,13 +105,13 @@ $fmt = static fn (float $v): string => number_format($v, 2, ',', '.');
           <tbody>
             <?php foreach ($items as $item) : ?>
               <tr>
-                <td><?= View::escape((string) ($item['voucher_date'] ?? '')) ?></td>
+                <td><?= View::escape(View::formatDateDeLabel((string) ($item['voucher_date'] ?? ''))) ?></td>
                 <td>
                   <?php
                     $due = (string) ($item['payment_due_date'] ?? '');
                     $overdue = (int) ($item['days_overdue'] ?? 0);
                   ?>
-                  <?= $due !== '' ? View::escape($due) : '—' ?>
+                  <?= View::escape(View::formatDateDeLabel($due)) ?>
                   <?php if ($overdue > 0) : ?>
                     <span class="dg-badge dg-badge--pending"><?= $overdue ?> T. überf.</span>
                   <?php endif; ?>

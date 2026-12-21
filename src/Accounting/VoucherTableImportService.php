@@ -340,7 +340,7 @@ final class VoucherTableImportService
             }
             if (in_array('voucher_date', $pflicht, true) || array_key_exists('voucher_date', $posted)) {
                 $rawDate = trim((string) ($posted['voucher_date'] ?? $row['voucher_date'] ?? ''));
-                $parsedDate = $rawDate !== '' ? VoucherOposCsvParser::parseDate($rawDate) : null;
+                $parsedDate = $rawDate !== '' ? DateDisplay::parseDateDe($rawDate) : null;
                 $row['voucher_date'] = $parsedDate;
                 if (is_array($row['raw'] ?? null)) {
                     $row['raw']['voucher_date'] = $rawDate;

@@ -81,9 +81,11 @@ final class CashDayCloseService
         }
         MigrationRunner::runPending();
 
-        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
-            throw new InvalidArgumentException('Ungültiges Datum.');
+        $parsed = DateDisplay::parseDateDe($date);
+        if ($parsed === null) {
+            throw new InvalidArgumentException('Datum bitte als TT.MM.JJJJ eingeben.');
         }
+        $date = $parsed;
         if (self::isClosed($date)) {
             throw new RuntimeException('Tag bereits abgeschlossen.');
         }

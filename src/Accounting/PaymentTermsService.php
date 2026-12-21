@@ -230,8 +230,8 @@ final class PaymentTermsService
 
     private static function formatDateGerman(string $date): string
     {
-        $ts = strtotime($date);
+        $formatted = DateDisplay::formatDateDe($date);
 
-        return $ts !== false ? date('d.m.Y', $ts) : $date;
+        return $formatted !== '' ? $formatted : $date;
     }
 }

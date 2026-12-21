@@ -52,4 +52,65 @@ final class View
     {
         return DateDisplay::parseDateDe($value);
     }
+
+    /** Kalendertag oder Strich. */
+    public static function formatDateDeLabel(?string $value): string
+    {
+        return DateDisplay::formatDateDeLabel($value);
+    }
+
+    /** Zeitstempel oder Strich. */
+    public static function formatDateTimeDeLabel(?string $value): string
+    {
+        return DateDisplay::formatDateTimeDeLabel($value);
+    }
+
+    /**
+     * Sichtbares Datumsfeld TT.MM.JJJJ. Der Browser-Kalender von type="date" entfällt,
+     * weil dessen Reihenfolge der Browser-Sprache folgt.
+     *
+     * @param array{
+     *   id?: string,
+     *   required?: bool,
+     *   readonly?: bool,
+     *   disabled?: bool,
+     *   class?: string,
+     *   form?: string,
+     *   title?: string
+     * } $options
+     */
+    public static function dateInputDe(string $name, ?string $value, array $options = []): string
+    {
+        $attrs = [
+            'type' => 'text',
+            'class' => trim('dg-date-de ' . (string) ($options['class'] ?? '')),
+            'value' => DateDisplay::inputValue($value),
+            'placeholder' => 'TT.MM.JJJJ',
+            'autocomplete' => 'off',
+            'inputmode' => 'numeric',
+            'maxlength' => '10',
+        ];
+        if ($name !== '') {
+            $attrs['name'] = $name;
+        }
+        foreach (['id', 'form', 'title'] as $key) {
+            $extra = trim((string) ($options[$key] ?? ''));
+            if ($extra !== '') {
+                $attrs[$key] = $extra;
+            }
+        }
+
+        $html = '<input';
+        foreach ($attrs as $attr => $attrValue) {
+            $html .= ' ' . $attr . '="' . self::escape((string) $attrValue) . '"';
+        }
+        foreach (['required', 'readonly', 'disabled'] as $flag) {
+            if (!empty($options[$flag])) {
+                $html .= ' ' . $flag;
+            }
+        }
+        $html .= '>';
+
+        return $html;
+    }
 }
