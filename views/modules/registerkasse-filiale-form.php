@@ -17,17 +17,17 @@ $csrf = Csrf::token();
 <div class="dg-wrap">
   <?php View::render('partials/flash', compact('flash')); ?>
 
-  <a class="dg-button dg-button--back" href="/app?page=registerkasse-filialen">← Zurück zur Liste</a>
+  <a class="dg-button dg-button--back" href="/app?page=registerkasse-filialen"><?= CashRegisterUiText::e('← Zurück zur Liste') ?></a>
 
   <header class="dg-page-header">
-    <h1 class="dg-page-title"><?= $isEdit ? 'Filiale bearbeiten' : 'Filiale anlegen' ?></h1>
-    <p class="dg-lead">Betriebsstätte mit Adresse — Grundlage für Kassen und TSE.</p>
+    <h1 class="dg-page-title"><?= $isEdit ? CashRegisterUiText::shown('Filiale bearbeiten') : CashRegisterUiText::shown('Filiale anlegen') ?></h1>
+    <p class="dg-lead"><?= CashRegisterUiText::e('Betriebsstätte mit Adresse — Grundlage für Kassen und TSE.') ?></p>
   </header>
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Datenbank nicht verbunden.
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a>
+      <?= CashRegisterUiText::e('Datenbank nicht verbunden.') ?>
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= CashRegisterUiText::e('Einstellungen → Datenbank') ?></a>
     </div>
   <?php endif; ?>
 
@@ -40,47 +40,47 @@ $csrf = Csrf::token();
 
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Kürzel *</span>
+        <span><?= CashRegisterUiText::e('Kürzel *') ?></span>
         <input type="text" name="code" maxlength="32" required
                value="<?= View::escape((string) ($form['code'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?><?= $isEdit ? ' readonly' : '' ?>
                placeholder="HAUPT">
         <?php if ($isEdit) : ?>
-          <small class="dg-field-hint">Kürzel bleibt nach dem Anlegen fest.</small>
+          <small class="dg-field-hint"><?= CashRegisterUiText::e('Kürzel bleibt nach dem Anlegen fest.') ?></small>
         <?php endif; ?>
       </label>
 
       <label class="dg-field">
-        <span>Name *</span>
+        <span><?= CashRegisterUiText::e('Name *') ?></span>
         <input type="text" name="name" maxlength="255" required
                value="<?= View::escape((string) ($form['name'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>
-               placeholder="Hauptfiliale">
+               placeholder="<?= CashRegisterUiText::e('Hauptfiliale') ?>">
       </label>
 
       <label class="dg-field dg-field--full">
-        <span>Straße und Nr.</span>
+        <span><?= CashRegisterUiText::e('Straße und Nr.') ?></span>
         <input type="text" name="street" maxlength="255"
                value="<?= View::escape((string) ($form['street'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
 
       <label class="dg-field">
-        <span>PLZ</span>
+        <span><?= CashRegisterUiText::e('PLZ') ?></span>
         <input type="text" name="zip" maxlength="16"
                value="<?= View::escape((string) ($form['zip'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
 
       <label class="dg-field">
-        <span>Ort</span>
+        <span><?= CashRegisterUiText::e('Ort') ?></span>
         <input type="text" name="city" maxlength="128"
                value="<?= View::escape((string) ($form['city'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
 
       <label class="dg-field">
-        <span>Land</span>
+        <span><?= CashRegisterUiText::e('Land') ?></span>
         <input type="text" name="country" maxlength="2"
                value="<?= View::escape((string) ($form['country'] ?? 'DE')) ?>"
                <?= $disabled ? ' disabled' : '' ?>
@@ -88,7 +88,7 @@ $csrf = Csrf::token();
       </label>
 
       <label class="dg-field dg-field--full">
-        <span>Notiz</span>
+        <span><?= CashRegisterUiText::e('Notiz') ?></span>
         <textarea name="notes" rows="3" maxlength="500" <?= $disabled ? ' disabled' : '' ?>><?= View::escape((string) ($form['notes'] ?? '')) ?></textarea>
       </label>
 
@@ -96,14 +96,14 @@ $csrf = Csrf::token();
         <input type="checkbox" name="is_active" value="1"
                <?= !empty($form['is_active']) || (!$isEdit && !array_key_exists('is_active', $form)) ? ' checked' : '' ?>
                <?= $disabled ? ' disabled' : '' ?>>
-        <span>Aktiv (für neue Kassen nutzbar)</span>
+        <span><?= CashRegisterUiText::e('Aktiv (für neue Kassen nutzbar)') ?></span>
       </label>
     </div>
 
     <?php if ($canEdit && $dbConnected) : ?>
       <div class="dg-form-actions">
-        <button type="submit" class="dg-button dg-button--primary">Speichern</button>
-        <a class="dg-button" href="/app?page=registerkasse-filialen">Abbrechen</a>
+        <button type="submit" class="dg-button dg-button--primary"><?= CashRegisterUiText::e('Speichern') ?></button>
+        <a class="dg-button" href="/app?page=registerkasse-filialen"><?= CashRegisterUiText::e('Abbrechen') ?></a>
       </div>
     <?php endif; ?>
   </form>

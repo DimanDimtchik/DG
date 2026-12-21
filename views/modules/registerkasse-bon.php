@@ -66,7 +66,7 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
 <div class="dg-wrap dg-cash-bon">
   <?php View::render('partials/flash', compact('flash')); ?>
 
-  <a class="dg-button dg-button--back" href="/app?page=registerkasse-bons">← Zurück zur Bon-Liste</a>
+  <a class="dg-button dg-button--back" href="/app?page=registerkasse-bons"><?= CashRegisterUiText::e('← Zurück zur Bon-Liste') ?></a>
 
   <?php
     $cashTseOutages = $cashTseOutages ?? [];
@@ -74,7 +74,7 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
     if (!empty($receipt['tse_outage'])) :
   ?>
     <div class="dg-flash dg-flash--warning" role="status">
-      Dieser Bon ist mit TSE-Ausfall gekennzeichnet (historisches Flag).
+      <?= CashRegisterUiText::e('Dieser Bon ist mit TSE-Ausfall gekennzeichnet (historisches Flag).') ?>
     </div>
   <?php endif; ?>
 
@@ -89,7 +89,7 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
     <div class="dg-btn-row">
       <a class="dg-button dg-button--small"
          href="<?= $bonUrl ?>&amp;download=html"
-         target="_blank" rel="noopener">Beleg anzeigen</a>
+         target="_blank" rel="noopener"><?= CashRegisterUiText::e('Beleg anzeigen') ?></a>
       <?php if (class_exists('CashReceiptPdfService') && CashReceiptPdfService::isAvailable()) : ?>
         <a class="dg-button dg-button--small"
            href="<?= $bonUrl ?>&amp;download=pdf"
@@ -100,7 +100,7 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
 
   <?php if ($canStorno) : ?>
     <div class="dg-panel">
-      <h2 class="dg-subsection-title">Storno</h2>
+      <h2 class="dg-subsection-title"><?= CashRegisterUiText::e('Storno') ?></h2>
       <p class="dg-field-hint">
         Der Originalbon bleibt unverändert. Es wird ein neuer Storno-Bon mit Bezug angelegt und über die TSE abgeschlossen.
       </p>
@@ -108,12 +108,12 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
         <input type="hidden" name="_csrf" value="<?= View::escape($csrf) ?>">
         <input type="hidden" name="cash_receipt_storno" value="1">
         <label class="dg-field">
-          <span>Bemerkung (optional)</span>
-          <input type="text" name="storno_notes" maxlength="500" placeholder="Grund / Hinweis">
+          <span><?= CashRegisterUiText::e('Bemerkung (optional)') ?></span>
+          <input type="text" name="storno_notes" maxlength="500" placeholder="<?= CashRegisterUiText::e('Grund / Hinweis') ?>">
         </label>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--danger"
-                  onclick="return confirm('Bon wirklich stornieren?');">Storno erzeugen</button>
+                  onclick="return confirm('Bon wirklich stornieren?');"><?= CashRegisterUiText::e('Storno erzeugen') ?></button>
         </div>
       </form>
     </div>
@@ -121,7 +121,7 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
     <div class="dg-flash dg-flash--warning" role="status">
       Zu diesem Bon existiert bereits ein Storno
       <?php if (!empty($cashReceiptStornoId)) : ?>
-        — <a class="dg-button dg-button--small" href="/app?page=registerkasse-bon&amp;id=<?= (int) $cashReceiptStornoId ?>">Storno anzeigen</a>
+        — <a class="dg-button dg-button--small" href="/app?page=registerkasse-bon&amp;id=<?= (int) $cashReceiptStornoId ?>"><?= CashRegisterUiText::e('Storno anzeigen') ?></a>
       <?php endif; ?>.
     </div>
   <?php endif; ?>
@@ -129,31 +129,31 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
   <div class="dg-cash-bon__totals dg-panel" aria-live="polite">
     <div class="dg-btn-row">
       <span>Brutto <strong><?= View::escape(number_format($totalGross, 2, ',', '.')) ?> €</strong></span>
-      <span>Bezahlt <strong><?= View::escape(number_format($paidTotal, 2, ',', '.')) ?> €</strong></span>
+      <span><?= CashRegisterUiText::e('Bezahlt') ?> <strong><?= View::escape(number_format($paidTotal, 2, ',', '.')) ?> €</strong></span>
       <span>Offen <strong><?= View::escape(number_format($openAmount, 2, ',', '.')) ?> €</strong></span>
     </div>
   </div>
 
   <div class="dg-panel">
-    <h2 class="dg-subsection-title">Kopf</h2>
+    <h2 class="dg-subsection-title"><?= CashRegisterUiText::e('Kopf') ?></h2>
     <dl class="dg-dl">
-      <dt>Bonnummer</dt>
+      <dt><?= CashRegisterUiText::e('Bonnummer') ?></dt>
       <dd><?= View::escape($display !== '' ? $display : '—') ?></dd>
-      <dt>Typ</dt>
+      <dt><?= CashRegisterUiText::e('Typ') ?></dt>
       <dd><?= View::escape((string) ($receipt['receipt_type'] ?? 'sale')) ?></dd>
-      <dt>Bediener-ID</dt>
+      <dt><?= CashRegisterUiText::e('Bediener-ID') ?></dt>
       <dd><?= View::escape((string) ((int) ($receipt['operator_id'] ?? 0) ?: '—')) ?></dd>
-      <dt>Sitzung</dt>
+      <dt><?= CashRegisterUiText::e('Sitzung') ?></dt>
       <dd><?= View::escape((string) ((int) ($receipt['session_id'] ?? 0) ?: '—')) ?></dd>
-      <dt>Gestartet</dt>
+      <dt><?= CashRegisterUiText::e('Gestartet') ?></dt>
       <dd><?= View::escape(View::formatDateTimeDeLabel((string) ($receipt['started_at'] ?? ''))) ?></dd>
-      <dt>Brutto / Netto</dt>
+      <dt><?= CashRegisterUiText::e('Brutto / Netto') ?></dt>
       <dd>
         <?= View::escape(number_format($totalGross, 2, ',', '.')) ?> €
         /
         <?= View::escape(number_format((float) ($receipt['total_net'] ?? 0), 2, ',', '.')) ?> €
       </dd>
-      <dt>Bezahlt / Offen</dt>
+      <dt><?= CashRegisterUiText::e('Bezahlt / Offen') ?></dt>
       <dd>
         <?= View::escape(number_format($paidTotal, 2, ',', '.')) ?> €
         /
@@ -161,31 +161,31 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
       </dd>
     </dl>
     <?php if ($isPaying) : ?>
-      <p class="dg-field-hint">Zahlung läuft — Positionen sind gesperrt. Ohne Zahlungen wird der Bon wieder zum Entwurf.</p>
+      <p class="dg-field-hint"><?= CashRegisterUiText::e('Zahlung läuft — Positionen sind gesperrt. Ohne Zahlungen wird der Bon wieder zum Entwurf.') ?></p>
     <?php elseif (!$isDraft) : ?>
-      <p class="dg-field-hint">Festgeschrieben oder abgebrochen — keine Änderungen mehr.</p>
+      <p class="dg-field-hint"><?= CashRegisterUiText::e('Festgeschrieben oder abgebrochen — keine Änderungen mehr.') ?></p>
     <?php endif; ?>
   </div>
 
   <div class="dg-panel">
-    <h2 class="dg-subsection-title">Positionen</h2>
+    <h2 class="dg-subsection-title"><?= CashRegisterUiText::e('Positionen') ?></h2>
     <div class="dg-table-wrap">
       <table class="dg-table">
         <thead>
           <tr>
             <th>#</th>
-            <th>Artikel</th>
-            <th class="dg-table__num">Menge</th>
-            <th class="dg-table__num dg-cash-bon__col-unit">Einzel</th>
-            <th class="dg-table__num">Summe</th>
-            <th class="dg-table__num dg-cash-bon__col-tax">USt</th>
+            <th><?= CashRegisterUiText::e('Artikel') ?></th>
+            <th class="dg-table__num"><?= CashRegisterUiText::e('Menge') ?></th>
+            <th class="dg-table__num dg-cash-bon__col-unit"><?= CashRegisterUiText::e('Einzel') ?></th>
+            <th class="dg-table__num"><?= CashRegisterUiText::e('Summe') ?></th>
+            <th class="dg-table__num dg-cash-bon__col-tax"><?= CashRegisterUiText::e('USt') ?></th>
             <?php if ($canChange) : ?><th></th><?php endif; ?>
           </tr>
         </thead>
         <tbody>
           <?php if ($lines === []) : ?>
             <tr>
-              <td colspan="<?= $canChange ? 7 : 6 ?>" class="dg-table__empty">Noch keine Positionen.</td>
+              <td colspan="<?= $canChange ? 7 : 6 ?>" class="dg-table__empty"><?= CashRegisterUiText::e('Noch keine Positionen.') ?></td>
             </tr>
           <?php else : ?>
             <?php foreach ($lines as $line) : ?>
@@ -206,12 +206,12 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
                 <?php if ($canChange) : ?>
                   <td class="dg-table__actions">
                     <div class="dg-table__actions-group">
-                      <a class="dg-button dg-button--small" href="<?= $bonUrl ?>&amp;line_id=<?= $lid ?>">Ändern</a>
+                      <a class="dg-button dg-button--small" href="<?= $bonUrl ?>&amp;line_id=<?= $lid ?>"><?= CashRegisterUiText::e('Ändern') ?></a>
                       <form method="post" action="<?= $bonUrl ?>" class="dg-inline-form">
                         <input type="hidden" name="_csrf" value="<?= View::escape($csrf) ?>">
                         <input type="hidden" name="cash_receipt_line_delete" value="1">
                         <input type="hidden" name="line_id" value="<?= $lid ?>">
-                        <button type="submit" class="dg-button dg-button--small">Entfernen</button>
+                        <button type="submit" class="dg-button dg-button--small"><?= CashRegisterUiText::e('Entfernen') ?></button>
                       </form>
                     </div>
                   </td>
@@ -230,41 +230,41 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
       <?php if ($editing) : ?>
         <input type="hidden" name="cash_receipt_line_save" value="1">
         <input type="hidden" name="line_id" value="<?= (int) $editLine['id'] ?>">
-        <h2 class="dg-subsection-title">Position ändern</h2>
+        <h2 class="dg-subsection-title"><?= CashRegisterUiText::e('Position ändern') ?></h2>
       <?php else : ?>
         <input type="hidden" name="cash_receipt_line_add" value="1">
-        <h2 class="dg-subsection-title">Position hinzufügen</h2>
+        <h2 class="dg-subsection-title"><?= CashRegisterUiText::e('Position hinzufügen') ?></h2>
       <?php endif; ?>
       <div class="dg-form-grid">
         <label class="dg-field dg-field--full">
-          <span>Bezeichnung *</span>
+          <span><?= CashRegisterUiText::e('Bezeichnung *') ?></span>
           <input type="text" name="title" maxlength="255" required
                  value="<?= View::escape($formTitle) ?>"
-                 placeholder="z. B. Kaffee">
+                 placeholder="<?= CashRegisterUiText::e('z. B. Kaffee') ?>">
         </label>
         <label class="dg-field">
-          <span>Artikelnummer</span>
+          <span><?= CashRegisterUiText::e('Artikelnummer') ?></span>
           <input type="text" name="article_number" maxlength="64"
                  value="<?= View::escape($formArticleNo) ?>">
         </label>
         <label class="dg-field">
-          <span>Einheit</span>
+          <span><?= CashRegisterUiText::e('Einheit') ?></span>
           <input type="text" name="unit" maxlength="64"
                  value="<?= View::escape($formUnit) ?>">
         </label>
         <label class="dg-field">
-          <span>Menge *</span>
+          <span><?= CashRegisterUiText::e('Menge *') ?></span>
           <input type="text" name="quantity" required inputmode="decimal"
                  value="<?= View::escape($formQty) ?>">
         </label>
         <label class="dg-field">
-          <span>Einzelpreis brutto *</span>
+          <span><?= CashRegisterUiText::e('Einzelpreis brutto *') ?></span>
           <input type="text" name="unit_price_gross" required inputmode="decimal"
                  value="<?= View::escape($formPrice) ?>"
                  placeholder="0,00">
         </label>
         <label class="dg-field">
-          <span>USt %</span>
+          <span><?= CashRegisterUiText::e('USt %') ?></span>
           <select name="tax_rate">
             <option value="19"<?= $formTax === 19 ? ' selected' : '' ?>>19</option>
             <option value="7"<?= $formTax === 7 ? ' selected' : '' ?>>7</option>
@@ -274,32 +274,32 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
       </div>
       <div class="dg-form-actions">
         <button type="submit" class="dg-button dg-button--primary">
-          <?= $editing ? 'Position speichern' : 'Position hinzufügen' ?>
+          <?= $editing ? CashRegisterUiText::shown('Position speichern') : CashRegisterUiText::shown('Position hinzufügen') ?>
         </button>
         <?php if ($editing) : ?>
-          <a class="dg-button" href="<?= $bonUrl ?>">Abbrechen</a>
+          <a class="dg-button" href="<?= $bonUrl ?>"><?= CashRegisterUiText::e('Abbrechen') ?></a>
         <?php endif; ?>
       </div>
     </form>
   <?php endif; ?>
 
   <div class="dg-panel">
-    <h2 class="dg-subsection-title">Zahlungen</h2>
+    <h2 class="dg-subsection-title"><?= CashRegisterUiText::e('Zahlungen') ?></h2>
     <div class="dg-table-wrap">
       <table class="dg-table">
         <thead>
           <tr>
             <th>#</th>
-            <th>Art</th>
-            <th>Betrag</th>
-            <th>Referenz</th>
+            <th><?= CashRegisterUiText::e('Art') ?></th>
+            <th><?= CashRegisterUiText::e('Betrag') ?></th>
+            <th><?= CashRegisterUiText::e('Referenz') ?></th>
             <?php if ($canPay) : ?><th></th><?php endif; ?>
           </tr>
         </thead>
         <tbody>
           <?php if ($payments === []) : ?>
             <tr>
-              <td colspan="<?= $canPay ? 5 : 4 ?>" class="dg-table__empty">Noch keine Zahlungen.</td>
+              <td colspan="<?= $canPay ? 5 : 4 ?>" class="dg-table__empty"><?= CashRegisterUiText::e('Noch keine Zahlungen.') ?></td>
             </tr>
           <?php else : ?>
             <?php foreach ($payments as $pay) : ?>
@@ -319,7 +319,7 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
                         <input type="hidden" name="_csrf" value="<?= View::escape($csrf) ?>">
                         <input type="hidden" name="cash_receipt_payment_delete" value="1">
                         <input type="hidden" name="payment_id" value="<?= $pid ?>">
-                        <button type="submit" class="dg-button dg-button--small">Entfernen</button>
+                        <button type="submit" class="dg-button dg-button--small"><?= CashRegisterUiText::e('Entfernen') ?></button>
                       </form>
                     </div>
                   </td>
@@ -343,7 +343,7 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
       </div>
     <?php endif; ?>
     <div class="dg-panel">
-      <h2 class="dg-subsection-title">Schnell: Restbetrag</h2>
+      <h2 class="dg-subsection-title"><?= CashRegisterUiText::e('Schnell: Restbetrag') ?></h2>
       <p class="dg-field-hint">
         Offen <?= View::escape($openLabel) ?> € — Bar, EC oder Karte in einem Schritt.
         EC/Karte ohne Terminal-Anbindung: nur Betrag und Art (Referenz optional im Formular darunter).
@@ -376,11 +376,11 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
     <form class="dg-form dg-panel" method="post" action="<?= $bonUrl ?>">
       <input type="hidden" name="_csrf" value="<?= View::escape($csrf) ?>">
       <input type="hidden" name="cash_receipt_payment_add" value="1">
-      <h2 class="dg-subsection-title">Zahlung erfassen</h2>
+      <h2 class="dg-subsection-title"><?= CashRegisterUiText::e('Zahlung erfassen') ?></h2>
       <p class="dg-field-hint">Erste Zahlung setzt den Bon auf „Zahlend“ (Positionen gesperrt). Offen: <?= View::escape($openLabel) ?> €. Bar ist vorausgewählt.</p>
       <div class="dg-form-grid">
         <label class="dg-field">
-          <span>Zahlungsart *</span>
+          <span><?= CashRegisterUiText::e('Zahlungsart *') ?></span>
           <select name="payment_method" required>
             <?php foreach ($methodLabels as $code => $label) : ?>
               <option value="<?= View::escape($code) ?>"<?= $code === 'cash' ? ' selected' : '' ?>><?= View::escape($label) ?></option>
@@ -389,33 +389,33 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
           <small class="dg-field-hint"><?= View::escape((string) ($methodHints['ec'] ?? '')) ?></small>
         </label>
         <label class="dg-field">
-          <span>Betrag *</span>
+          <span><?= CashRegisterUiText::e('Betrag *') ?></span>
           <input type="text" name="amount" required inputmode="decimal"
                  value="<?= View::escape($defaultPayAmount) ?>">
         </label>
         <label class="dg-field">
-          <span>Gutschein-Code</span>
+          <span><?= CashRegisterUiText::e('Gutschein-Code') ?></span>
           <input type="text" name="gift_code" maxlength="64"
-                 placeholder="bei Zahlart Gutschein"
+                 placeholder="<?= CashRegisterUiText::e('bei Zahlart Gutschein') ?>"
                  autocomplete="off">
           <small class="dg-field-hint"><?= View::escape((string) ($methodHints['voucher'] ?? '')) ?></small>
         </label>
         <label class="dg-field dg-field--full">
-          <span>Referenz (optional)</span>
+          <span><?= CashRegisterUiText::e('Referenz (optional)') ?></span>
           <input type="text" name="external_ref" maxlength="128"
-                 placeholder="z. B. Trace-/Belegnr. Terminal">
-          <small class="dg-field-hint">Bei EC/Karte: manuelle Notiz vom Terminal — keine automatische Terminal-Anbindung. Bei Gutschein leer = Code.</small>
+                 placeholder="<?= CashRegisterUiText::e('z. B. Trace-/Belegnr. Terminal') ?>">
+          <small class="dg-field-hint"><?= CashRegisterUiText::e('Bei EC/Karte: manuelle Notiz vom Terminal — keine automatische Terminal-Anbindung. Bei Gutschein leer = Code.') ?></small>
         </label>
       </div>
       <div class="dg-form-actions">
-        <button type="submit" class="dg-button dg-button--primary">Zahlung speichern</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= CashRegisterUiText::e('Zahlung speichern') ?></button>
       </div>
     </form>
   <?php elseif ($canPay && $lines === []) : ?>
-    <div class="dg-flash dg-flash--warning">Zuerst Positionen erfassen, dann zahlen.</div>
+    <div class="dg-flash dg-flash--warning"><?= CashRegisterUiText::e('Zuerst Positionen erfassen, dann zahlen.') ?></div>
   <?php elseif ($canPay && $openAmount <= 0 && $payments !== []) : ?>
     <div class="dg-panel">
-      <h2 class="dg-subsection-title">Festschreiben</h2>
+      <h2 class="dg-subsection-title"><?= CashRegisterUiText::e('Festschreiben') ?></h2>
       <p class="dg-field-hint">
         Summe der Zahlungen entspricht dem Bon-Brutto (gemischt = mehrere Zeilen).
         Festschreiben signiert über die TSE der Kasse (Mock oder zugewiesener Anbieter).
@@ -424,7 +424,7 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
         <input type="hidden" name="_csrf" value="<?= View::escape($csrf) ?>">
         <input type="hidden" name="cash_receipt_finalize" value="1">
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary">Bon festschreiben</button>
+          <button type="submit" class="dg-button dg-button--primary"><?= CashRegisterUiText::e('Bon festschreiben') ?></button>
         </div>
       </form>
     </div>

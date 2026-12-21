@@ -31,17 +31,17 @@ $backHref = '/app?page=registerkasse-kassen';
 <div class="dg-wrap">
   <?php View::render('partials/flash', compact('flash')); ?>
 
-  <a class="dg-button dg-button--back" href="<?= View::escape($backHref) ?>">← Zurück zu den Kassen</a>
+  <a class="dg-button dg-button--back" href="<?= View::escape($backHref) ?>"><?= CashRegisterUiText::e('← Zurück zu den Kassen') ?></a>
 
   <header class="dg-page-header">
-    <h1 class="dg-page-title">Kasse öffnen</h1>
-    <p class="dg-lead">Kassensitzung mit Bediener und Anfangsbestand (Wechselgeld) starten.</p>
+    <h1 class="dg-page-title"><?= CashRegisterUiText::e('Kasse öffnen') ?></h1>
+    <p class="dg-lead"><?= CashRegisterUiText::e('Kassensitzung mit Bediener und Anfangsbestand (Wechselgeld) starten.') ?></p>
   </header>
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Datenbank nicht verbunden.
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a>
+      <?= CashRegisterUiText::e('Datenbank nicht verbunden.') ?>
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= CashRegisterUiText::e('Einstellungen → Datenbank') ?></a>
     </div>
   <?php endif; ?>
 
@@ -50,7 +50,7 @@ $backHref = '/app?page=registerkasse-kassen';
       Diese Kasse hat bereits eine offene Sitzung
       (Geschäftstag <?= View::escape(View::formatDateDeLabel((string) ($openSession['business_date'] ?? ''))) ?>,
       Anfang <?= View::escape(number_format((float) ($openSession['opening_balance'] ?? 0), 2, ',', '.')) ?> €).
-      <a class="dg-button dg-button--small" href="/app?page=registerkasse-sitzung-schliessen&amp;register_id=<?= (int) $registerId ?>">Schließen</a>
+      <a class="dg-button dg-button--small" href="/app?page=registerkasse-sitzung-schliessen&amp;register_id=<?= (int) $registerId ?>"><?= CashRegisterUiText::e('Schließen') ?></a>
     </div>
   <?php endif; ?>
 
@@ -60,9 +60,9 @@ $backHref = '/app?page=registerkasse-kassen';
 
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Kasse *</span>
+        <span><?= CashRegisterUiText::e('Kasse *') ?></span>
         <select name="register_id" required <?= $disabled || $registers === [] ? ' disabled' : '' ?>>
-          <option value="">— bitte wählen —</option>
+          <option value=""><?= CashRegisterUiText::e('— bitte wählen —') ?></option>
           <?php foreach ($registers as $reg) : ?>
             <?php
               $rid = (int) ($reg['id'] ?? 0);
@@ -94,9 +94,9 @@ $backHref = '/app?page=registerkasse-kassen';
       </label>
 
       <label class="dg-field">
-        <span>Bediener *</span>
+        <span><?= CashRegisterUiText::e('Bediener *') ?></span>
         <select name="opened_by" required <?= $disabled ? ' disabled' : '' ?>>
-          <option value="">— bitte wählen —</option>
+          <option value=""><?= CashRegisterUiText::e('— bitte wählen —') ?></option>
           <?php foreach ($operators as $op) : ?>
             <?php
               $oid = (int) $op->id;
@@ -113,7 +113,7 @@ $backHref = '/app?page=registerkasse-kassen';
       </label>
 
       <label class="dg-field">
-        <span>Anfangsbestand (EUR) *</span>
+        <span><?= CashRegisterUiText::e('Anfangsbestand (EUR) *') ?></span>
         <input type="text" name="opening_balance" required inputmode="decimal"
                value="<?= View::escape($openingBalance) ?>"
                <?= $disabled ? ' disabled' : '' ?>
@@ -122,7 +122,7 @@ $backHref = '/app?page=registerkasse-kassen';
       </label>
 
       <label class="dg-field">
-        <span>Geschäftstag *</span>
+        <span><?= CashRegisterUiText::e('Geschäftstag *') ?></span>
         <?= View::dateInputDe('business_date', (string) $businessDate, [
             'required' => true,
             'disabled' => $disabled,
@@ -130,7 +130,7 @@ $backHref = '/app?page=registerkasse-kassen';
       </label>
 
       <label class="dg-field dg-field--full">
-        <span>Notiz</span>
+        <span><?= CashRegisterUiText::e('Notiz') ?></span>
         <input type="text" name="notes" maxlength="500"
                value="<?= View::escape($notes) ?>"
                <?= $disabled ? ' disabled' : '' ?>
@@ -140,9 +140,9 @@ $backHref = '/app?page=registerkasse-kassen';
 
     <div class="dg-form-actions">
       <?php if ($canEdit && $dbConnected && $openSession === null) : ?>
-        <button type="submit" class="dg-button dg-button--primary">Kasse öffnen</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= CashRegisterUiText::e('Kasse öffnen') ?></button>
       <?php endif; ?>
-      <a class="dg-button" href="<?= View::escape($backHref) ?>">Abbrechen</a>
+      <a class="dg-button" href="<?= View::escape($backHref) ?>"><?= CashRegisterUiText::e('Abbrechen') ?></a>
     </div>
   </form>
 </div>

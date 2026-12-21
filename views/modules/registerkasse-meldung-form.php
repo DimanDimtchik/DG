@@ -21,15 +21,15 @@ $complete = CashErsClientRepository::isCoreComplete($form);
 <div class="dg-wrap">
   <?php View::render('partials/flash', compact('flash')); ?>
 
-  <a class="dg-button dg-button--back" href="/app?page=registerkasse-meldung">← Zurück zur Übersicht</a>
+  <a class="dg-button dg-button--back" href="/app?page=registerkasse-meldung"><?= CashRegisterUiText::e('← Zurück zur Übersicht') ?></a>
 
   <header class="dg-page-header">
-    <h1 class="dg-page-title">Meldefelder Kasse</h1>
+    <h1 class="dg-page-title"><?= CashRegisterUiText::e('Meldefelder Kasse') ?></h1>
     <p class="dg-lead"><?= View::escape($regLabel !== ' — ' ? $regLabel : '#' . $registerId) ?></p>
   </header>
 
   <?php if (!$dbConnected) : ?>
-    <div class="dg-flash dg-flash--warning">Datenbank nicht verbunden.</div>
+    <div class="dg-flash dg-flash--warning"><?= CashRegisterUiText::e('Datenbank nicht verbunden.') ?></div>
   <?php endif; ?>
 
   <div class="dg-flash dg-flash--info">
@@ -48,7 +48,7 @@ $complete = CashErsClientRepository::isCoreComplete($form);
 
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Systemtyp *</span>
+        <span><?= CashRegisterUiText::e('Systemtyp *') ?></span>
         <select name="ers_type" required <?= $disabled ? ' disabled' : '' ?>>
           <?php foreach ($typeLabels as $key => $label) : ?>
             <option value="<?= View::escape($key) ?>"<?= ((string) ($form['ers_type'] ?? '1') === $key) ? ' selected' : '' ?>>
@@ -59,76 +59,76 @@ $complete = CashErsClientRepository::isCoreComplete($form);
       </label>
 
       <label class="dg-field">
-        <span>Hersteller</span>
+        <span><?= CashRegisterUiText::e('Hersteller') ?></span>
         <input type="text" name="manufacturer" maxlength="120"
                value="<?= View::escape((string) ($form['manufacturer'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
 
       <label class="dg-field">
-        <span>Modell</span>
+        <span><?= CashRegisterUiText::e('Modell') ?></span>
         <input type="text" name="model" maxlength="120"
                value="<?= View::escape((string) ($form['model'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
 
       <label class="dg-field">
-        <span>Seriennummer (Aufzeichnungssystem)</span>
+        <span><?= CashRegisterUiText::e('Seriennummer (Aufzeichnungssystem)') ?></span>
         <input type="text" name="serial_number" maxlength="120"
                value="<?= View::escape((string) ($form['serial_number'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
 
       <label class="dg-field">
-        <span>Software</span>
+        <span><?= CashRegisterUiText::e('Software') ?></span>
         <input type="text" name="software" maxlength="120"
                value="<?= View::escape((string) ($form['software'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
 
       <label class="dg-field">
-        <span>Software-Version</span>
+        <span><?= CashRegisterUiText::e('Software-Version') ?></span>
         <input type="text" name="software_version" maxlength="64"
                value="<?= View::escape((string) ($form['software_version'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
 
       <label class="dg-field">
-        <span>Anschaffung</span>
+        <span><?= CashRegisterUiText::e('Anschaffung') ?></span>
         <?= View::dateInputDe('date_acquisition', (string) ($form['date_acquisition'] ?? ''), ['disabled' => $disabled]) ?>
       </label>
 
       <label class="dg-field">
-        <span>Inbetriebnahme Kasse</span>
+        <span><?= CashRegisterUiText::e('Inbetriebnahme Kasse') ?></span>
         <?= View::dateInputDe('date_commissioning', (string) ($form['date_commissioning'] ?? ''), ['disabled' => $disabled]) ?>
       </label>
 
       <label class="dg-field">
-        <span>Inbetriebnahme TSE an dieser Kasse</span>
+        <span><?= CashRegisterUiText::e('Inbetriebnahme TSE an dieser Kasse') ?></span>
         <?= View::dateInputDe('date_tss_commissioning', (string) ($form['date_tss_commissioning'] ?? ''), ['disabled' => $disabled]) ?>
       </label>
 
       <label class="dg-field">
-        <span>Außerbetriebnahme</span>
+        <span><?= CashRegisterUiText::e('Außerbetriebnahme') ?></span>
         <?= View::dateInputDe('date_decommissioning', (string) ($form['date_decommissioning'] ?? ''), ['disabled' => $disabled]) ?>
       </label>
 
       <label class="dg-field">
-        <span>Grund Außerbetriebnahme</span>
+        <span><?= CashRegisterUiText::e('Grund Außerbetriebnahme') ?></span>
         <input type="text" name="decommissioning_reason" maxlength="255"
                value="<?= View::escape((string) ($form['decommissioning_reason'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
 
       <label class="dg-field">
-        <span>Bemerkung (Meldung)</span>
+        <span><?= CashRegisterUiText::e('Bemerkung (Meldung)') ?></span>
         <input type="text" name="remarks" maxlength="500"
                value="<?= View::escape((string) ($form['remarks'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
 
       <label class="dg-field">
-        <span>Interne Notiz</span>
+        <span><?= CashRegisterUiText::e('Interne Notiz') ?></span>
         <input type="text" name="notes" maxlength="500"
                value="<?= View::escape((string) ($form['notes'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
@@ -136,8 +136,8 @@ $complete = CashErsClientRepository::isCoreComplete($form);
     </div>
 
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button dg-button--primary"<?= $disabled ? ' disabled' : '' ?>>Speichern</button>
-      <a class="dg-button" href="/app?page=registerkasse-meldung">Abbrechen</a>
+      <button type="submit" class="dg-button dg-button--primary"<?= $disabled ? ' disabled' : '' ?>><?= CashRegisterUiText::e('Speichern') ?></button>
+      <a class="dg-button" href="/app?page=registerkasse-meldung"><?= CashRegisterUiText::e('Abbrechen') ?></a>
     </div>
   </form>
 </div>
