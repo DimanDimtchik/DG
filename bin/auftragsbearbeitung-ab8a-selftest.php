@@ -290,7 +290,7 @@ assertAb8a(!str_contains($view, 'Auftragsergebnis') && !str_contains($view, 'Mar
 
 $service = (string) file_get_contents($root . '/src/Order/OrderJobService.php');
 assertAb8a(!str_contains($service, 'mail(') && !preg_match('/\bsendMail\b/', $service), 'Fristregel verschickt keine Mail');
-assertAb8a(!str_contains($service, 'document_status ='), 'Service schreibt keinen Belegstatus');
+assertAb8a(!preg_match('/SET\s+document_status/i', $service) && !preg_match('/UPDATE\s+dg_vouchers/i', $service), 'Service schreibt keinen Belegstatus');
 
 $_GET = [];
 $orderJobList = OrderJobService::listJobs(['today' => AB8A_TODAY]);

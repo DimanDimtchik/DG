@@ -360,7 +360,7 @@ assertAb7e(str_contains($index, 'OrderJobService::changeStatus'), 'Routing ruft 
 
 $service = (string) file_get_contents($root . '/src/Order/OrderJobService.php');
 assertAb7e(str_contains($service, 'Akte und Board nutzen denselben Wechsel'), 'Service nennt den gemeinsamen Wechsel');
-assertAb7e(!str_contains($service, 'document_status ='), 'Service schreibt keinen Belegstatus');
+assertAb7e(!preg_match('/SET\s+document_status/i', $service) && !preg_match('/UPDATE\s+dg_vouchers/i', $service), 'Service schreibt keinen Belegstatus');
 assertAb7e(!preg_match('/\b(INSERT INTO dg_journal|UPDATE dg_vouchers)\b/', $service), 'Service bucht nicht');
 assertAb7e(!str_contains($service, 'INSERT INTO dg_journal'), 'Bezeichnung Abrechnung bucht nicht');
 

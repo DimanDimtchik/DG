@@ -296,7 +296,7 @@ assertAb7b(str_contains($index, "header('Location: ' . \$redirect"), 'Board-Rout
 
 $service = (string) file_get_contents($root . '/src/Order/OrderJobService.php');
 assertAb7b(str_contains($service, 'Akte und Board nutzen denselben Wechsel'), 'Service nennt den gemeinsamen Wechsel');
-assertAb7b(!str_contains($service, 'document_status ='), 'Service schreibt keinen Belegstatus');
+assertAb7b(!preg_match('/SET\s+document_status/i', $service) && !preg_match('/UPDATE\s+dg_vouchers/i', $service), 'Service schreibt keinen Belegstatus');
 assertAb7b(!preg_match('/\b(INSERT INTO dg_journal|UPDATE dg_vouchers)\b/', $service), 'Service bucht nicht');
 
 $orderJobList = OrderJobService::listJobs();

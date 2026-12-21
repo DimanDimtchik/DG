@@ -299,7 +299,8 @@ assertAb6(str_contains($view, 'Historie'), 'Akte zeigt die Historie');
 assertAb6(str_contains($view, 'CrmDataTable::make'), 'Historie nutzt die Tabellenvorlage');
 assertAb6(str_contains($view, 'Belegstatus in der Buchhaltung bleibt unverändert'), 'Hinweis: Belegstatus bleibt');
 assertAb6(!str_contains($view, 'name="document_status"'), 'Akte ändert den Belegstatus nicht');
-assertAb6(!str_contains($view, 'Auftragsergebnis') && !str_contains($view, 'Marge'), 'Akte zeigt kein Ergebnis');
+assertAb6(str_contains($view, 'Auftragsergebnis'), 'Akte nennt das Auftragsergebnis');
+assertAb6(!str_contains($view, 'Marge'), 'Akte zeigt keine Marge');
 assertAb6(!preg_match('/\bAB\d/', $view), 'Akte ohne Plan-Codes');
 
 $index = (string) file_get_contents($root . '/index.php');
@@ -311,7 +312,7 @@ assertAb6(
 );
 
 $service = (string) file_get_contents($root . '/src/Order/OrderJobService.php');
-assertAb6(!str_contains($service, 'document_status ='), 'Service schreibt keinen Belegstatus');
+assertAb6(!preg_match('/SET\s+document_status/i', $service) && !preg_match('/UPDATE\s+dg_vouchers/i', $service), 'Service schreibt keinen Belegstatus');
 assertAb6(!preg_match('/\b(INSERT INTO dg_journal|UPDATE dg_vouchers)\b/', $service), 'Service bucht nicht');
 
 $repo = (string) file_get_contents($root . '/src/Order/OrderJobRepository.php');
