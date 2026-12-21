@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues Artikelprodukt · parallele Tabelle `articles` · Shop-Sync · Live-Lizenz ETIM/eCl@ss · Cloud-Katalog-API · stilles Buchen · automatische Bestellung · SKR-Bestandskonten · mehrere Filiallager · PIM-Matrix · MES/SPS · Amazon-Katalog · DATEV/ELSTER ändern · Anlagenbuch neu bauen.
 
-Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkaufsfelder · **AP17 ✅** optionale Gruppen Logistik, Qualität und Recht, Nachhaltigkeit · **AP10a ✅** Spec Import · **AP10b ✅** Schema Importlauf und Prüfliste · **AP10c ✅** CSV/JSON lesen und Prüfliste · **AP10d ✅** Übernahme nach Bestätigung · **AP10 ✅** · **AP11a ✅** Spec Vorschläge · **AP11b ✅** Vorschlag Verpackung · **AP11c ✅** Vorschlag Lagerplatz. Nächste ID: **AP11d**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
+Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkaufsfelder · **AP17 ✅** optionale Gruppen Logistik, Qualität und Recht, Nachhaltigkeit · **AP10a ✅** Spec Import · **AP10b ✅** Schema Importlauf und Prüfliste · **AP10c ✅** CSV/JSON lesen und Prüfliste · **AP10d ✅** Übernahme nach Bestätigung · **AP10 ✅** · **AP11a ✅** Spec Vorschläge · **AP11b ✅** Vorschlag Verpackung · **AP11c ✅** Vorschlag Lagerplatz · **AP11d ✅** Vorschlag Nachbestellung · **AP11 ✅**. Nächste ID: **AP18**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
 
 ---
 
@@ -111,8 +111,8 @@ Eine inaktive Gruppe erscheint weder in Suche, Filter noch Importvorschlag.
 | AP11a | [x] 2026-12-21 Spec Vorschläge ohne Buchung |
 | AP11b | [x] 2026-12-21 Vorschlag Verpackung |
 | AP11c | [x] 2026-12-21 Vorschlag Lagerplatz |
-| AP11d | [ ] Vorschlag Nachbestellung |
-| AP11 | [ ] Eltern-ID Vorschläge |
+| AP11d | [x] 2026-12-21 Vorschlag Nachbestellung |
+| AP11 | [x] 2026-12-21 Eltern-ID Vorschläge |
 | AP18 | [ ] Closeout Docs + Smoke-Checkliste Mensch |
 
 ---
@@ -174,9 +174,9 @@ AP17 darf parallel zu AP13–AP16 laufen. AP10 startet erst nach AP14b. AP11 sta
 | Merkmal-Historie | ✅ AP7 | AP14b und spätere Stammfelder schreiben mit |
 | Varianten, Pack-Einheiten, Umrechnung | ✅ AP8, flach | AP15 macht die Kette |
 | Chargen, Serien, MHD | ✅ AP9 | AP11 ändert die Lot-Pflicht nicht |
-| Einkaufsquellen und Einkaufsliste | ✅ Lager Phase 2–3 | AP16 ergänzt Menge und Lieferzeit; AP11d schlägt vor |
+| Einkaufsquellen und Einkaufsliste | ✅ Lager Phase 2–3 | AP16 ergänzt Menge und Lieferzeit; AP11d schlägt die Nachbestellung vor |
 | Katalog-Import Kernspalten | ✅ | AP10 ist ein eigener Lauf für Klassifikation und Merkmale |
-| Klassifikation, Zoll, Pack-Kette, Standard-Import | ✅ AP10 · AP14 · AP15 | Vorschlag Verpackung ✅ AP11b · Vorschlag Lagerplatz ✅ AP11c · Nachbestellung fehlt noch (AP11d) |
+| Klassifikation, Zoll, Pack-Kette, Standard-Import, Vorschläge | ✅ AP10 · AP11 · AP14 · AP15 | Vorschlag Verpackung, Lagerplatz und Nachbestellung buchen nicht |
 | Platzstruktur | ✅ Ort, Halle, Regal, Platz | Art, fest/flexibel und Belegung. Keine Maße, kein Höchstgewicht, keine Temperatur- oder Gefahrstoffzone am Platz |
 
 `ArticleUnitConversion::hint()` darf bis AP15b den Satz zur späteren Disposition behalten. AP15b und AP11 ersetzen den Satz, sobald die Kette bzw. der Vorschlag steht.
@@ -566,16 +566,16 @@ Dateien: neue Klasse `src/Inventory/StockPlaceSuggestion.php`, `src/autoload.php
 - [x] Gefahrstoff ohne passenden Platz: Hinweis, kein stilles Einlagern.
 - [x] Selftest: Vorschlag bucht nicht; ohne Maße bleibt der Hinweis „Maß fehlt“. Ein fehlendes Platzkriterium heißt „nicht erfasst“.
 
-### AP11d — Vorschlag Nachbestellung
+### AP11d — Vorschlag Nachbestellung — **erledigt 2026-12-21**
 
 Dateien: `src/Inventory/PurchaseListService.php`, Einkaufsliste in `views/settings/tab-calendar-articles.php`, Link **Nachbestellen** in `views/modules/lager.php`, Selftest `bin/article-properties-ap11d-selftest.php`. Guard.
 
-- Vorschlagsmenge nach E13. Bestehender Link **Nachbestellen** bleibt der Bestellweg.
-- Mindestmenge der Quelle hebt den Vorschlag an, wenn sie größer als die Fehlmenge ist.
-- Lieferzeit nur anzeigen. Kein Bestelldatum erzwingen.
-- Selftest: Vorschlag legt keine Bestellung und keine Bewegung an; fehlende Quelle lässt die Menge beim Mindestbestand und zeigt Mindestmenge, Lieferzeit und Bestelleinheit als „nicht erfasst“.
+- [x] Vorschlagsmenge nach E13. Bestehender Link **Nachbestellen** bleibt der Bestellweg.
+- [x] Mindestmenge der Quelle hebt den Vorschlag an, wenn sie größer als die Fehlmenge ist.
+- [x] Lieferzeit nur anzeigen. Kein Bestelldatum erzwingen.
+- [x] Selftest: Vorschlag legt keine Bestellung und keine Bewegung an; fehlende Quelle lässt die Menge beim Mindestbestand und zeigt Mindestmenge, Lieferzeit und Bestelleinheit als „nicht erfasst“.
 
-Wenn AP11a–AP11d `[x]` sind: **AP11** `[x]`.
+Wenn AP11a–AP11d `[x]` sind: **AP11** `[x]`. **AP11 ✅** 2026-12-21.
 
 ### AP18 — Closeout
 

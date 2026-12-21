@@ -1,6 +1,6 @@
 # DG CRM — Artikel & Leistungen: dynamische Eigenschaften (Zukunft)
 
-> **Status:** Plan · **AP0–AP9 ✅** · Chargen/Serien/MHD Vollintegration (AP9a–g). Rest tokenarm: [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md) (**AP12 ✅** · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkauf · **AP17 ✅** Gruppen Logistik, Qualität und Recht, Nachhaltigkeit · **AP10a ✅** Spec Import · **AP10b ✅** Schema Import · **AP10c ✅** Datei lesen · **AP10d ✅** Übernahme · **AP10 ✅** · **AP11a ✅** Spec Vorschläge · **AP11b ✅** Vorschlag Verpackung · **AP11c ✅** Vorschlag Lagerplatz).  
+> **Status:** Plan · **AP0–AP9 ✅** · Chargen/Serien/MHD Vollintegration (AP9a–g). Rest tokenarm: [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md) (**AP12 ✅** · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkauf · **AP17 ✅** Gruppen Logistik, Qualität und Recht, Nachhaltigkeit · **AP10a ✅** Spec Import · **AP10b ✅** Schema Import · **AP10c ✅** Datei lesen · **AP10d ✅** Übernahme · **AP10 ✅** · **AP11a ✅** Spec Vorschläge · **AP11b ✅** Vorschlag Verpackung · **AP11c ✅** Vorschlag Lagerplatz · **AP11d ✅** Vorschlag Nachbestellung · **AP11 ✅**).  
 > **Issue:** [#1 Artikel Eigenschaften](https://github.com/DimanDimtchik/DG/issues/1)  
 > **Anker heute:** `dg_calendar_articles` · Lager [`LAGER-WIRTSCHAFT.md`](LAGER-WIRTSCHAFT.md) · FiBu-Anlagenbuch [`ANLAGENBUCH-REST-PLAN.md`](ANLAGENBUCH-REST-PLAN.md) (**AF\***) · Parent D1 [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)  
 > **Agent-Regel:** Pro Chat **eine** Mini-ID. AP0–AP9 stehen in diesem Plan. Ab AP12 gilt der Restplan: Spec nur dort + genannte Dateien.
@@ -126,7 +126,7 @@ Nicht jeder Artikel braucht alle Bereiche. **Aktivierung der Gruppe** steuert Si
 | **AP8** | Varianten / Einheiten-Umrechnung | 8 | [x] 2026-11-30 | 🟡 |
 | **AP9** | Chargen / Serien / MHD (mit Lager) | — | [x] AP9a–g ✅ 2026-11-30 | 🟡 |
 | **AP10** | Standards-Import (GS1/ETIM/…) | später | [x] AP10a–AP10d in [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md) | 🔴 |
-| **AP11** | Automatik: Verpackung / Lagerplatz / Disposition (Services) | Vision | [ ] zerlegt im Restplan AP11a–AP11d | 🔴 |
+| **AP11** | Automatik: Verpackung / Lagerplatz / Disposition (Services) | Vision | [x] AP11a–AP11d, Vorschläge ohne Buchung | 🔴 |
 | **AP12** | Restplan Mini-IDs | — | [x] 2026-12-21 | 🟢 |
 
 Token: 🟢 Doc/Seed/Guard · 🟡 Service+UI · 🔴 Gate / Lizenz / großer Querschnitt.
@@ -305,4 +305,4 @@ Standards-Import und Vorschläge stehen tokenarm in [`ARTIKEL-EIGENSCHAFTEN-REST
 
 ## Nächster Schritt
 
-**AP0–AP9 ✅.** **AP12 ✅** Restplan. **AP13 ✅** Katalogsuche und Katalogfilter. **AP14 ✅** Kennung. **AP15 ✅** Verpackungskette. **AP16 ✅** Einkauf. **AP17 ✅** Gruppen Logistik, Qualität und Recht, Nachhaltigkeit. **AP10a ✅** Spec Import. **AP10b ✅** Schema Import. **AP10c ✅** Datei lesen. **AP10d ✅** Übernahme. **AP10 ✅**. **AP11a ✅** Spec Vorschläge. **AP11b ✅** Vorschlag Verpackung. **AP11c ✅** Vorschlag Lagerplatz. Nächste ID **AP11d** laut [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md) — nur nach Auftrag. AP11 bleibt der Elternblock und ist dort in Teil-IDs zerlegt.
+**AP0–AP9 ✅.** **AP12 ✅** Restplan. **AP13 ✅** Katalogsuche und Katalogfilter. **AP14 ✅** Kennung. **AP15 ✅** Verpackungskette. **AP16 ✅** Einkauf. **AP17 ✅** Gruppen Logistik, Qualität und Recht, Nachhaltigkeit. **AP10a ✅** Spec Import. **AP10b ✅** Schema Import. **AP10c ✅** Datei lesen. **AP10d ✅** Übernahme. **AP10 ✅**. **AP11a ✅** Spec Vorschläge. **AP11b ✅** Vorschlag Verpackung. **AP11c ✅** Vorschlag Lagerplatz. **AP11d ✅** Vorschlag Nachbestellung. **AP11 ✅**. Nächste ID **AP18** laut [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md) — nur nach Auftrag.
