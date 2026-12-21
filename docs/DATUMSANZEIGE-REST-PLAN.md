@@ -6,7 +6,7 @@
 > **Nicht** diese Serie: DATEV/EXTF-Maschinenformat · ELSTER-XML · DB-Spaltentypen · API-Payloads · Mobile-App · CRM-Mehrsprachigkeit / Sprach-Widget / Dokumentsprache.  
 > Mehrsprachigkeit inkl. Dokumentsprache: [`MEHRSPRACHIGKEIT-REST-PLAN.md`](MEHRSPRACHIGKEIT-REST-PLAN.md).
 
-Stand: **2026-12-21** — **DF0 ✅** · **DF1 ✅** (Bestand). Nächste ID: **DF2**. Abschnitt **Zeitzone und Sprache** festgehalten. Mehrsprachigkeit und Dokumentsprache stehen im eigenen Plan.
+Stand: **2026-12-21** — **DF0 ✅** · **DF1 ✅** · **DF2 ✅** (Helfer). Nächste ID: **DF3**. Abschnitt **Zeitzone und Sprache** festgehalten. Mehrsprachigkeit und Dokumentsprache stehen im eigenen Plan.
 
 ---
 
@@ -22,7 +22,7 @@ Sichtbar für Menschen — gespeichert, eingetippt, vorgeschlagen — gilt:
 
 Tag und Monat dürfen **nicht** vertauschbar sein. In der **FiBu** ist die Gefahr am größten (Beleg-, Buchungs-, Fälligkeitsdatum).
 
-Heute gibt es **keine** globale Anzeigefunktion. `View` escaped nur. Viele Stellen formatieren lokal `d.m.Y`; Mails und mehrere Listen zeigen den DB-Rohwert. Formulare nutzen oft `type="date"` (sichtbare Reihenfolge hängt vom Browser).
+Die globale Hilfe steht in `DateDisplay` (`formatDateDe`, `formatDateTimeDe`, `parseDateDe`). `View` reicht dieselben Aufrufe durch. Die Masken nutzen sie noch nicht: viele Stellen formatieren lokal `d.m.Y`; Mails und mehrere Listen zeigen den DB-Rohwert. Formulare nutzen oft `type="date"` (sichtbare Reihenfolge hängt vom Browser).
 
 ---
 
@@ -61,7 +61,7 @@ Heute gibt es **keine** globale Anzeigefunktion. `View` escaped nur. Viele Stell
 |----|--------|
 | DF0 | [x] 2026-12-19 Plan + TODOS-Verweis |
 | DF1 | [x] 2026-12-21 Bestand: FiBu zuerst, dann Mails/Rest (Liste roh vs. schon deutsch) |
-| DF2 | [ ] Zentrale Anzeige + Parse + Selftest |
+| DF2 | [x] 2026-12-21 Zentrale Anzeige + Parse + Selftest |
 | DF3 | [ ] FiBu: Listen, Formulare, Vorschläge, Druck/PDF |
 | DF4 | [ ] Mails: Post, Karte, Akte, Beleg-Mails, Zitat, Einstellungen |
 | DF5 | [ ] Übriges CRM (Protokolle, HR, Zeit, DMS, …) |
@@ -226,6 +226,19 @@ Roh, sichtbar:
 Eingabe im Rest: überwiegend `type="date"` (Auftrag, Zeitplan, Kalender, Lager-Inventur, HR-Ereignis, Lohnzuordnung, Zeiterfassung, KDV, Recruiting, Website-Kiosk). `type="datetime-local"`: `videos-form.php`, `rezeptur-maschinen.php`. `type="month"`: Lohn und Zeiterfassungs-Monat. `type="time"`: Arbeitsplan und Schichtvorlagen.
 
 Öffentliches Termin-Widget: Demo-Beschriftung schon `d.m.Y`; das Buchungsfeld selbst ist `type="date"`. Verfasser und Briefkopf setzen `d.m.Y` für das Tagesdatum.
+
+## DF2 · Helfer (2026-12-21)
+
+`src/Ui/DateDisplay.php`, Durchreichung in `View`. Selftest: `php bin/datumsanzeige-df2-selftest.php`. Kein UI-Umbau.
+
+| Aufruf | Wirkung |
+|--------|---------|
+| `formatDateDe` | Kalendertag `TT.MM.JJJJ`. Zeitzone verschiebt ihn nicht. Leer oder unlesbar bleibt leer, nicht der heutige Tag. |
+| `formatDateTimeDe` | Zeitstempel `TT.MM.JJJJ HH:MM` in der Anzeige-Zeitzone, ohne Sekunden. Reines Datum bleibt ohne Uhrzeit. |
+| `parseDateDe` | `TT.MM.JJJJ` oder ISO nach `Y-m-d`. `04/03/2026` und zweistelliges Jahr werden abgelehnt. |
+| `parseDateTimeDe` | Deutsche oder ISO-Uhrzeit nach `Y-m-d H:i:s`. |
+
+Anzeige-Zeitzone andockbar über `DateDisplay::setDisplayTimezone`. Standard `Europe/Berlin`. FiBu-Schreibweise bleibt `TT.MM.JJJJ`, auch wenn Locale später andockt. Bestehende lokale Helfer zieht DF3–DF5 nach.
 
 ### Nicht in DF1–DF7
 

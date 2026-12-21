@@ -34,4 +34,22 @@ final class View
     {
         return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
+
+    /** Kalendertag als TT.MM.JJJJ. Siehe {@see DateDisplay::formatDateDe()}. */
+    public static function formatDateDe(?string $value): string
+    {
+        return DateDisplay::formatDateDe($value);
+    }
+
+    /** Zeitstempel als TT.MM.JJJJ HH:MM. Siehe {@see DateDisplay::formatDateTimeDe()}. */
+    public static function formatDateTimeDe(?string $value): string
+    {
+        return DateDisplay::formatDateTimeDe($value);
+    }
+
+    /** Eindeutige Datumseingabe nach ISO. Siehe {@see DateDisplay::parseDateDe()}. */
+    public static function parseDateDe(?string $value): ?string
+    {
+        return DateDisplay::parseDateDe($value);
+    }
 }
