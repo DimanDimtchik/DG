@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues Artikelprodukt · parallele Tabelle `articles` · Shop-Sync · Live-Lizenz ETIM/eCl@ss · Cloud-Katalog-API · stilles Buchen · automatische Bestellung · SKR-Bestandskonten · mehrere Filiallager · PIM-Matrix · MES/SPS · Amazon-Katalog · DATEV/ELSTER ändern · Anlagenbuch neu bauen.
 
-Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung. Nächste ID: **AP15a**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
+Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15a ✅** Schema Verpackungskette. Nächste ID: **AP15b**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
 
 ---
 
@@ -93,7 +93,7 @@ Eine inaktive Gruppe erscheint weder in Suche, Filter noch Importvorschlag.
 | AP14a | [x] 2026-12-21 Schema Klassifikation, Zoll, Ursprung, Herstellernummer |
 | AP14b | [x] 2026-12-21 Felder am Artikel, optional, Historie |
 | AP14 | [x] 2026-12-21 Kennung |
-| AP15a | [ ] Schema Verpackungskette |
+| AP15a | [x] 2026-12-21 Schema Verpackungskette |
 | AP15b | [ ] Kette am Artikel, Umrechnung ohne Buchung |
 | AP16a | [ ] Schema Einkauf: Mindestmenge, Lieferzeit, Bestelleinheit |
 | AP16b | [ ] Felder an der Einkaufsquelle |
@@ -278,13 +278,13 @@ Dateien: `views/settings/tab-calendar-articles.php`, `src/Calendar/CalendarArtic
 
 Wenn AP14a und AP14b `[x]` sind: Eltern-ID **AP14** nachziehen. **AP14 ✅** 2026-12-21.
 
-### AP15a — Schema Verpackungskette
+### AP15a — Schema Verpackungskette — **erledigt 2026-12-21**
 
 Dateien: neue Migration, `MigrationRunner`, Selftest `bin/article-properties-ap15a-selftest.php`.
 
-- `parent_pack_unit_id` laut Speichermodell. Bestehende Pack-Zeilen bleiben ohne Eltern.
-- Noch keine Maske.
-- Selftest: Spalte da, alte Zeile ohne Eltern gültig.
+- [x] `parent_pack_unit_id` laut Speichermodell. Bestehende Pack-Zeilen bleiben ohne Eltern.
+- [x] Noch keine Maske.
+- [x] Selftest: Spalte da, alte Zeile ohne Eltern gültig.
 
 ### AP15b — Kette am Artikel
 
