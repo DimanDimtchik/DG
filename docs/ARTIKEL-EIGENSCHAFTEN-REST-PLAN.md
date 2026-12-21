@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues Artikelprodukt · parallele Tabelle `articles` · Shop-Sync · Live-Lizenz ETIM/eCl@ss · Cloud-Katalog-API · stilles Buchen · automatische Bestellung · SKR-Bestandskonten · mehrere Filiallager · PIM-Matrix · MES/SPS · Amazon-Katalog · DATEV/ELSTER ändern · Anlagenbuch neu bauen.
 
-Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkaufsfelder · **AP17a ✅** Gruppe Logistik · **AP17b ✅** Gruppe Qualität und Recht. Nächste ID: **AP17c**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
+Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkaufsfelder · **AP17 ✅** optionale Gruppen Logistik, Qualität und Recht, Nachhaltigkeit. Nächste ID: **AP10a**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
 
 ---
 
@@ -101,7 +101,8 @@ Eine inaktive Gruppe erscheint weder in Suche, Filter noch Importvorschlag.
 | AP16 | [x] 2026-12-21 Einkauf |
 | AP17a | [x] 2026-12-21 Seed Gruppe Logistik |
 | AP17b | [x] 2026-12-21 Seed Gruppe Qualität und Recht |
-| AP17c | [ ] Seed Gruppe Nachhaltigkeit |
+| AP17c | [x] 2026-12-21 Seed Gruppe Nachhaltigkeit |
+| AP17 | [x] 2026-12-21 Optionale Gruppen Logistik, Qualität und Recht, Nachhaltigkeit |
 | AP10a | [ ] Spec Import: Datei, Staging, Lizenzgrenze |
 | AP10b | [ ] Schema Importlauf und Prüfliste |
 | AP10c | [ ] CSV/JSON lesen und Prüfliste füllen |
@@ -334,15 +335,15 @@ Dateien: neue Seed-Migration, `MigrationRunner`, Selftest `bin/article-propertie
 - [x] Wenige Merkmale: CE-Hinweis, Norm, Warnhinweis, Sicherheitsdatenblatt als Text oder Ja/Nein. Kein Datei-Upload in dieser ID.
 - [x] Selftest: Gruppe da, inaktiv.
 
-### AP17c — Gruppe Nachhaltigkeit
+### AP17c — Gruppe Nachhaltigkeit — **erledigt 2026-12-21**
 
 Dateien: neue Seed-Migration, `MigrationRunner`, Selftest `bin/article-properties-ap17c-selftest.php`.
 
-- Gruppe `nachhaltigkeit`, Standard inaktiv.
-- Wenige Merkmale: Recyclinganteil, Herkunft der Rohstoffe, Entsorgungshinweis.
-- Selftest: Gruppe da, inaktiv.
+- [x] Gruppe `nachhaltigkeit`, Standard inaktiv.
+- [x] Wenige Merkmale: Recyclinganteil, Herkunft der Rohstoffe, Entsorgungshinweis.
+- [x] Selftest: Gruppe da, inaktiv.
 
-Wenn AP17a, AP17b und AP17c `[x]` sind: Eltern-ID **AP17** nachziehen.
+Wenn AP17a, AP17b und AP17c `[x]` sind: Eltern-ID **AP17** nachziehen. **AP17 ✅** 2026-12-21.
 
 ### AP10a — Spec Import
 
