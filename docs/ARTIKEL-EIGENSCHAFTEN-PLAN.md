@@ -1,11 +1,11 @@
 # DG CRM — Artikel & Leistungen: dynamische Eigenschaften (Zukunft)
 
-> **Status:** Plan · **AP0–AP9 ✅** · Chargen/Serien/MHD Vollintegration (AP9a–g). Rest tokenarm: [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md) (**AP12 ✅** · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkauf · **AP17 ✅** Gruppen Logistik, Qualität und Recht, Nachhaltigkeit · **AP10a ✅** Spec Import · **AP10b ✅** Schema Import · **AP10c ✅** Datei lesen · **AP10d ✅** Übernahme · **AP10 ✅** · **AP11a ✅** Spec Vorschläge · **AP11b ✅** Vorschlag Verpackung · **AP11c ✅** Vorschlag Lagerplatz · **AP11d ✅** Vorschlag Nachbestellung · **AP11 ✅**).  
+> **Status:** **AP0–AP9 ✅** · Chargen/Serien/MHD Vollintegration (AP9a–g). Rest tokenarm: [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md) (**AP12 ✅** · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkauf · **AP17 ✅** Gruppen Logistik, Qualität und Recht, Nachhaltigkeit · **AP10 ✅** · **AP11 ✅** · **AP18 ✅** Closeout). Serie Rest **AP12–AP18 ✅**. Smoke Mensch auf Dev nach dem Hochladen, Liste im Restplan.  
 > **Issue:** [#1 Artikel Eigenschaften](https://github.com/DimanDimtchik/DG/issues/1)  
 > **Anker heute:** `dg_calendar_articles` · Lager [`LAGER-WIRTSCHAFT.md`](LAGER-WIRTSCHAFT.md) · FiBu-Anlagenbuch [`ANLAGENBUCH-REST-PLAN.md`](ANLAGENBUCH-REST-PLAN.md) (**AF\***) · Parent D1 [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)  
 > **Agent-Regel:** Pro Chat **eine** Mini-ID. AP0–AP9 stehen in diesem Plan. Ab AP12 gilt der Restplan: Spec nur dort + genannte Dateien.
 
-Stand: **2026-12-21** · Restplan AP12 · gebauter Stand AP0–AP9 vom 2026-11-30
+Stand: **2026-12-21** · Restplan **AP12–AP18 ✅** · gebauter Stand AP0–AP9 vom 2026-11-30
 
 ---
 
@@ -66,7 +66,7 @@ Ein **universeller Artikel- und Leistungsstamm** mit **maximalem Eigenschaftskat
 | Merkmal-/Rollen-Historie (GoBD) | ✅ AP7 | `dg_article_property_history` append-only |
 | Chargen / Serien / MHD | ✅ AP9a–g | Flags + `dg_stock_lots` + Bewegungen/Belege/Inventur |
 | Anlagenbuch / AfA am Abschluss | ✅ **AF0–AF10** | Roadmap D1; Stamm-Hooks AP6 ✅; Umsetzung [`ANLAGENBUCH-REST-PLAN.md`](ANLAGENBUCH-REST-PLAN.md) (**AF0–AF10 ✅** 2026-12-18); Anschaffungsrechner bleibt Orientierungs-Tool |
-| Varianten / Verpackungshierarchie | ✅ AP8 | SKU-Eltern + Pack-Einheiten; Disposition → AP11 |
+| Varianten / Verpackungshierarchie | ✅ AP8 · Kette AP15 · Vorschlag AP11 | SKU-Eltern + Pack-Einheiten; Vorschlag ohne Buchung und ohne Bestellung |
 | Rezeptur-Material → Artikel | ✅ Teil | optional `article_id` — profitiert von reicherem Stamm |
 
 ---
@@ -128,6 +128,7 @@ Nicht jeder Artikel braucht alle Bereiche. **Aktivierung der Gruppe** steuert Si
 | **AP10** | Standards-Import (GS1/ETIM/…) | später | [x] AP10a–AP10d in [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md) | 🔴 |
 | **AP11** | Automatik: Verpackung / Lagerplatz / Disposition (Services) | Vision | [x] AP11a–AP11d, Vorschläge ohne Buchung | 🔴 |
 | **AP12** | Restplan Mini-IDs | — | [x] 2026-12-21 | 🟢 |
+| **AP18** | Closeout Restplan | — | [x] 2026-12-21 Docs + Smoke-Checkliste Mensch | 🟢 |
 
 Token: 🟢 Doc/Seed/Guard · 🟡 Service+UI · 🔴 Gate / Lizenz / großer Querschnitt.
 
@@ -274,7 +275,7 @@ Hinweis: Branchenrecht (Allergene, Rezeptpflicht, …) speichert strukturierte H
 
 ### AP10–AP11 — später, zerlegt
 
-Standards-Import und Vorschläge stehen tokenarm in [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md). AP10 und AP11 bleiben die Eltern-Namen. Umsetzung erst nach eigenem Auftrag, eine Mini-ID je Chat.
+Standards-Import und Vorschläge stehen tokenarm in [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md). AP10 und AP11 bleiben die Eltern-Namen. **AP10 ✅** · **AP11 ✅** · Closeout **AP18 ✅**. Smoke Mensch bleibt die Liste im Restplan.
 
 ---
 
@@ -305,4 +306,4 @@ Standards-Import und Vorschläge stehen tokenarm in [`ARTIKEL-EIGENSCHAFTEN-REST
 
 ## Nächster Schritt
 
-**AP0–AP9 ✅.** **AP12 ✅** Restplan. **AP13 ✅** Katalogsuche und Katalogfilter. **AP14 ✅** Kennung. **AP15 ✅** Verpackungskette. **AP16 ✅** Einkauf. **AP17 ✅** Gruppen Logistik, Qualität und Recht, Nachhaltigkeit. **AP10a ✅** Spec Import. **AP10b ✅** Schema Import. **AP10c ✅** Datei lesen. **AP10d ✅** Übernahme. **AP10 ✅**. **AP11a ✅** Spec Vorschläge. **AP11b ✅** Vorschlag Verpackung. **AP11c ✅** Vorschlag Lagerplatz. **AP11d ✅** Vorschlag Nachbestellung. **AP11 ✅**. Nächste ID **AP18** laut [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md) — nur nach Auftrag.
+**AP0–AP9 ✅.** **AP12–AP18 ✅** laut [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md): Suche und Filter, Kennung, Verpackungskette, Einkauf, optionale Gruppen, Standards-Import, Vorschläge ohne Buchung, Closeout. Smoke Mensch auf Dev `ganz-om.de` nach dem Hochladen, Liste im Restplan. Kein Ausrollen in AP18.
