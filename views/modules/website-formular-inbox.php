@@ -27,24 +27,24 @@ $inboxExtraQuery = ['id' => $formId];
   <?php
     View::partial('partials/back-nav', [
         'href' => '/app?page=website-formulare',
-        'label' => 'Zurück zu den Formularen',
+        'label' => WebsiteUiText::shown('Zurück zu den Formularen'),
     ]);
   ?>
   <?php View::render('partials/flash', compact('flash')); ?>
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Eingänge: <?= View::escape((string) ($formRow['title'] ?? 'Formular')) ?></h1>
+      <h1 class="dg-page-title"><?= WebsiteUiText::e('Eingänge:') ?><?= View::escape((string) ($formRow['title'] ?? 'Formular')) ?></h1>
       <p class="dg-lead"><?= $inboxTotal ?> Einträge</p>
     </div>
     <div class="dg-toolbar">
-      <a class="dg-button" href="/app?page=website-formular-form&amp;action=edit&amp;id=<?= $formId ?>">Formular bearbeiten</a>
+      <a class="dg-button" href="/app?page=website-formular-form&amp;action=edit&amp;id=<?= $formId ?>"><?= WebsiteUiText::e('Formular bearbeiten') ?></a>
     </div>
   </header>
 
   <?php if ($detail !== null) : ?>
     <section class="dg-panel dg-mb-5">
-      <h2>Einsendung #<?= (int) $detail['id'] ?></h2>
+      <h2><?= WebsiteUiText::e('Einsendung #') ?><?= (int) $detail['id'] ?></h2>
       <p class="dg-muted"><?= View::escape(View::formatDateTimeLabel((string) ($detail['created_at'] ?? ''))) ?>
         · IP <?= View::escape((string) ($detail['ip'] ?? '')) ?></p>
       <dl class="dg-media-meta-dl">
@@ -64,7 +64,7 @@ $inboxExtraQuery = ['id' => $formId];
         <?php endforeach; ?>
       </dl>
       <?php if (!empty($detail['files'])) : ?>
-        <h3>Dateien</h3>
+        <h3><?= WebsiteUiText::e('Dateien') ?></h3>
         <ul>
           <?php foreach ((array) $detail['files'] as $file) : ?>
             <?php if (!is_array($file)) continue; ?>
@@ -78,12 +78,12 @@ $inboxExtraQuery = ['id' => $formId];
         </ul>
       <?php endif; ?>
       <?php if ($canEdit) : ?>
-        <form method="post" action="/app?page=website-formular-inbox&amp;id=<?= $formId ?>" class="dg-mt-3" onsubmit="return confirm('Einsendung löschen?');">
+        <form method="post" action="/app?page=website-formular-inbox&amp;id=<?= $formId ?>" class="dg-mt-3" onsubmit="return confirm(<?= json_encode(WebsiteUiText::shown('Einsendung löschen?'), JSON_UNESCAPED_UNICODE) ?>);">
           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
           <input type="hidden" name="website_form_submission_delete" value="1">
           <input type="hidden" name="submission_id" value="<?= (int) $detail['id'] ?>">
-          <button type="submit" class="dg-button dg-button--danger">Löschen</button>
-          <a class="dg-button" href="/app?page=website-formular-inbox&amp;id=<?= $formId ?>">Zur Liste</a>
+          <button type="submit" class="dg-button dg-button--danger"><?= WebsiteUiText::e('Löschen') ?></button>
+          <a class="dg-button" href="/app?page=website-formular-inbox&amp;id=<?= $formId ?>"><?= WebsiteUiText::e('Zur Liste') ?></a>
         </form>
       <?php endif; ?>
     </section>
@@ -102,14 +102,14 @@ $inboxExtraQuery = ['id' => $formId];
       <thead>
         <tr>
           <th></th>
-          <th>Datum</th>
-          <th>Vorschau</th>
+          <th><?= WebsiteUiText::e('Datum') ?></th>
+          <th><?= WebsiteUiText::e('Vorschau') ?></th>
           <th></th>
         </tr>
       </thead>
       <tbody>
         <?php if ($subs === []) : ?>
-          <tr><td colspan="4" class="dg-table__empty">Noch keine Eingänge.</td></tr>
+          <tr><td colspan="4" class="dg-table__empty"><?= WebsiteUiText::e('Noch keine Eingänge.') ?></td></tr>
         <?php else : ?>
           <?php foreach ($subs as $sub) : ?>
             <?php
@@ -127,11 +127,11 @@ $inboxExtraQuery = ['id' => $formId];
               $created = (string) ($sub['created_at'] ?? '');
             ?>
             <tr class="<?= empty($sub['is_read']) ? 'is-unread' : '' ?>">
-              <td><?= empty($sub['is_read']) ? '<span class="dg-badge dg-badge--ok">Neu</span>' : '' ?></td>
+              <td><?= empty($sub['is_read']) ? '<span class="dg-badge dg-badge--ok">' . WebsiteUiText::e('Neu') . '</span>' : '' ?></td>
               <td><?= View::escape(View::formatDateTimeLabel($created)) ?></td>
               <td><?= View::escape($preview !== '' ? $preview : '—') ?></td>
               <td class="dg-table__actions">
-                <a class="dg-button dg-button--small" href="/app?page=website-formular-inbox&amp;id=<?= $formId ?>&amp;submission=<?= (int) ($sub['id'] ?? 0) ?>">Öffnen</a>
+                <a class="dg-button dg-button--small" href="/app?page=website-formular-inbox&amp;id=<?= $formId ?>&amp;submission=<?= (int) ($sub['id'] ?? 0) ?>"><?= WebsiteUiText::e('Öffnen') ?></a>
               </td>
             </tr>
           <?php endforeach; ?>

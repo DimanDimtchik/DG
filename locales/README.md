@@ -13,6 +13,7 @@ Laufzeit: JSON unter `locales/{sprache}/`. `UiLocale` führt alle `*.json` einer
 | `cash.json` | Registerkasse: Filialen, Kassen, Bons, Journal, Sitzung, Tagesabschluss, TSE, Meldung |
 | `hr.json` | HR / Zeit / Lohn: Akademie, Abteilung, Team, Stellen, Bewerber, Vertragsvorlagen, Zeiterfassung, Lohnmasken |
 | `communication.json` | Kommunikation: Post, Telefon, Dokumentenverfasser, Videos, Social-Publish |
+| `website.json` | Website-Verwaltung: Seiten, Formulare, Menü, Kopf & Fuß, Design, Statistik, Gutschein-Flyer |
 
 Welle 1: `de` und `en`. Fehlt ein englischer Text, zeigt die Oberfläche den deutschen Text. Der Schlüssel erscheint nicht.
 

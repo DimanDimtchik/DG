@@ -44,14 +44,14 @@ $pageSizeCss = (float) $pageMm['w'] . 'mm ' . (float) $pageMm['h'] . 'mm';
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Gutschein-Flyer</h1>
-      <p class="dg-lead">Formular-Flyer mit Gutscheinnummer — Format und Layout aus der Vorlage. (Terminkalender-QR separat unter Einstellungen.)</p>
+      <h1 class="dg-page-title"><?= WebsiteUiText::e('Gutschein-Flyer') ?></h1>
+      <p class="dg-lead"><?= WebsiteUiText::e('Formular-Flyer mit Gutscheinnummer — Format und Layout aus der Vorlage. (Terminkalender-QR separat unter Einstellungen.)') ?></p>
     </div>
     <div class="dg-toolbar">
-      <a class="dg-button" href="/app?page=gutscheine">Gutscheine</a>
-      <a class="dg-button" href="/app?page=gutscheine-flyer-vorlagen">Vorlagen</a>
+      <a class="dg-button" href="/app?page=gutscheine"><?= WebsiteUiText::e('Gutscheine') ?></a>
+      <a class="dg-button" href="/app?page=gutscheine-flyer-vorlagen"><?= WebsiteUiText::e('Vorlagen') ?></a>
       <?php if (is_array($gift)) : ?>
-        <button type="button" class="dg-button dg-button--primary" onclick="window.dgPrintGiftFlyer && window.dgPrintGiftFlyer()">Drucken</button>
+        <button type="button" class="dg-button dg-button--primary" onclick="window.dgPrintGiftFlyer && window.dgPrintGiftFlyer()"><?= WebsiteUiText::e('Drucken') ?></button>
       <?php endif; ?>
     </div>
   </header>
@@ -60,17 +60,15 @@ $pageSizeCss = (float) $pageMm['w'] . 'mm ' . (float) $pageMm['h'] . 'mm';
     $isPreview = is_array($gift) && (int) ($gift['id'] ?? 0) === 0 && (string) ($gift['code'] ?? '') === 'VORSCHAU-DEMO';
   ?>
   <?php if ($isPreview) : ?>
-    <div class="dg-flash dg-flash--warning dg-print-hide">
-      Vorschau mit Demo-Code — kein echter Gutschein. Zum Druck bitte einen ausgestellten Gutschein wählen.
-    </div>
+    <div class="dg-flash dg-flash--warning dg-print-hide"><?= WebsiteUiText::e('Vorschau mit Demo-Code — kein echter Gutschein. Zum Druck bitte einen ausgestellten Gutschein wählen.') ?></div>
   <?php endif; ?>
 
   <form class="dg-form dg-panel dg-print-hide" method="get" action="/app">
     <input type="hidden" name="page" value="website-gutschein-flyer">
     <label class="dg-field">
-      <span>Gutschein wählen</span>
+      <span><?= WebsiteUiText::e('Gutschein wählen') ?></span>
       <select name="id" onchange="this.form.submit()">
-        <option value="">— bitte wählen —</option>
+        <option value=""><?= WebsiteUiText::e('— bitte wählen —') ?></option>
         <?php foreach ($list as $row) : ?>
           <?php if ((string) ($row['status'] ?? '') !== 'active') { continue; } ?>
           <option value="<?= (int) ($row['id'] ?? 0) ?>"<?= is_array($gift) && (int) ($gift['id'] ?? 0) === (int) ($row['id'] ?? 0) ? ' selected' : '' ?>>
@@ -392,7 +390,7 @@ $pageSizeCss = (float) $pageMm['w'] . 'mm ' . (float) $pageMm['h'] . 'mm';
             <?php if ($hasBookingQr) : ?>
               <div class="dg-gift-flyer-sheet__qr">
                 <div data-dg-gift-qr="booking" aria-hidden="true"></div>
-                <span class="dg-gift-flyer-sheet__qr-label">Termin</span>
+                <span class="dg-gift-flyer-sheet__qr-label"><?= WebsiteUiText::e('Termin') ?></span>
               </div>
             <?php endif; ?>
             <?php foreach ($socialQrs as $qi => $sqr) : ?>

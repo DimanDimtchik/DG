@@ -13,12 +13,12 @@ $readOnly = !($canEdit ?? false);
 <div class="dg-wrap">
   <?php View::partial('partials/back-nav', [
       'href' => SettingsRegistry::tabUrl('agb'),
-      'label' => 'Zurück zu Rechtliches',
+      'label' => WebsiteUiText::shown('Zurück zu Rechtliches'),
   ]); ?>
 
   <header class="dg-page-header">
-    <h1 class="dg-page-title"><?= View::escape($legalPageTitle) ?></h1>
-    <p class="dg-lead">Produkt/Gruppe: <strong><?= View::escape($legalProductLabel) ?></strong> · URL: <code>/<?= View::escape($legalSlug) ?><?= $legalProductKey !== LegalProductSettings::DEFAULT_PRODUCT_KEY ? '?produkt=' . View::escape($legalProductKey) : '' ?></code></p>
+    <h1 class="dg-page-title"><?= WebsiteUiText::e((string) $legalPageTitle) ?></h1>
+    <p class="dg-lead"><?= WebsiteUiText::e('Produkt/Gruppe:') ?><strong><?= View::escape($legalProductLabel) ?></strong><?= WebsiteUiText::e('· URL:') ?><code>/<?= View::escape($legalSlug) ?><?= $legalProductKey !== LegalProductSettings::DEFAULT_PRODUCT_KEY ? '?produkt=' . View::escape($legalProductKey) : '' ?></code></p>
   </header>
 
   <?php if (!empty($formError)) : ?>
@@ -32,26 +32,26 @@ $readOnly = !($canEdit ?? false);
 
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Status (Tab)</span>
+        <span><?= WebsiteUiText::e('Status (Tab)') ?></span>
         <select name="status"<?= $readOnly ? ' disabled' : '' ?>>
           <?php foreach ($statusOptions as $value => $label) : ?>
-            <option value="<?= View::escape($value) ?>"<?= $legalStatus === $value ? ' selected' : '' ?>><?= View::escape($label) ?></option>
+            <option value="<?= View::escape($value) ?>"<?= $legalStatus === $value ? ' selected' : '' ?>><?= WebsiteUiText::e((string) $label) ?></option>
           <?php endforeach; ?>
         </select>
-        <small class="dg-field-hint">Online = öffentlich sichtbar · Entwurf/Offline = Tab ausgeblendet (Vorschau mit Login).</small>
+        <small class="dg-field-hint"><?= WebsiteUiText::e('Online = öffentlich sichtbar · Entwurf/Offline = Tab ausgeblendet (Vorschau mit Login).') ?></small>
       </label>
     </div>
 
     <label class="dg-field dg-field--wide">
-      <span>Inhalt (HTML)</span>
+      <span><?= WebsiteUiText::e('Inhalt (HTML)') ?></span>
       <textarea name="html" rows="24" style="font-family:monospace"<?= $readOnly ? ' readonly' : '' ?>><?= View::escape($legalHtml) ?></textarea>
     </label>
 
     <p class="dg-form-actions">
       <?php if (!$readOnly) : ?>
-        <button type="submit" name="legal_variant_save" value="1" class="dg-button dg-button--primary">Speichern</button>
+        <button type="submit" name="legal_variant_save" value="1" class="dg-button dg-button--primary"><?= WebsiteUiText::e('Speichern') ?></button>
       <?php endif; ?>
-      <a class="dg-button" href="<?= View::escape('/vorschau/' . $legalSlug . ($legalProductKey !== LegalProductSettings::DEFAULT_PRODUCT_KEY ? '?produkt=' . rawurlencode($legalProductKey) : '')) ?>" target="_blank" rel="noopener">Vorschau</a>
+      <a class="dg-button" href="<?= View::escape('/vorschau/' . $legalSlug . ($legalProductKey !== LegalProductSettings::DEFAULT_PRODUCT_KEY ? '?produkt=' . rawurlencode($legalProductKey) : '')) ?>" target="_blank" rel="noopener"><?= WebsiteUiText::e('Vorschau') ?></a>
     </p>
   </form>
 </div>

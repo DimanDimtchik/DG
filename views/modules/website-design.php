@@ -13,12 +13,12 @@ $text = (string) ($form['text'] ?? '#1d2327');
   <?php View::render('partials/flash', compact('flash')); ?>
 
   <header class="dg-page-header">
-    <h1 class="dg-page-title">Design</h1>
-    <p class="dg-lead">Farben der öffentlichen Website. Die CRM-Oberfläche bleibt unverändert (Einstellungen → Software Design).</p>
+    <h1 class="dg-page-title"><?= WebsiteUiText::e('Design') ?></h1>
+    <p class="dg-lead"><?= WebsiteUiText::e('Farben der öffentlichen Website. Die CRM-Oberfläche bleibt unverändert (Einstellungen → Software Design).') ?></p>
   </header>
 
   <?php if (!$dbConnected) : ?>
-    <div class="dg-flash dg-flash--warning">Zum Speichern ist eine Datenbankverbindung erforderlich.</div>
+    <div class="dg-flash dg-flash--warning"><?= WebsiteUiText::e('Zum Speichern ist eine Datenbankverbindung erforderlich.') ?></div>
   <?php endif; ?>
 
   <div class="dg-cal-appearance-layout">
@@ -26,49 +26,49 @@ $text = (string) ($form['text'] ?? '#1d2327');
       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
       <input type="hidden" name="website_design_save" value="1">
 
-      <h2>Farben</h2>
+      <h2><?= WebsiteUiText::e('Farben') ?></h2>
       <div class="dg-form-grid dg-cal-appearance-fields">
         <label class="dg-field">
-          <span>Hauptfarbe</span>
+          <span><?= WebsiteUiText::e('Hauptfarbe') ?></span>
           <input type="color" name="primary" id="dg-website-color-primary" value="<?= View::escape($primary) ?>"<?= $readOnly ? ' disabled' : '' ?>>
-          <small class="dg-field-hint">Buttons, Links und Kopfzeile</small>
+          <small class="dg-field-hint"><?= WebsiteUiText::e('Buttons, Links und Kopfzeile') ?></small>
         </label>
         <label class="dg-field">
-          <span>Hintergrund</span>
+          <span><?= WebsiteUiText::e('Hintergrund') ?></span>
           <input type="color" name="background" id="dg-website-color-background" value="<?= View::escape($background) ?>"<?= $readOnly ? ' disabled' : '' ?>>
-          <small class="dg-field-hint">Seitenfläche hinter dem Text</small>
+          <small class="dg-field-hint"><?= WebsiteUiText::e('Seitenfläche hinter dem Text') ?></small>
         </label>
         <label class="dg-field">
-          <span>Text</span>
+          <span><?= WebsiteUiText::e('Text') ?></span>
           <input type="color" name="text" id="dg-website-color-text" value="<?= View::escape($text) ?>"<?= $readOnly ? ' disabled' : '' ?>>
-          <small class="dg-field-hint">Überschriften und Fließtext</small>
+          <small class="dg-field-hint"><?= WebsiteUiText::e('Überschriften und Fließtext') ?></small>
         </label>
       </div>
 
       <?php if (!$readOnly) : ?>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Design speichern</button>
+          <button type="submit" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= WebsiteUiText::e('Design speichern') ?></button>
         </div>
       <?php endif; ?>
     </form>
 
-    <aside class="dg-cal-appearance-preview-wrap" aria-label="Website-Vorschau">
-      <h3 class="dg-subsection-title">Vorschau</h3>
+    <aside class="dg-cal-appearance-preview-wrap" aria-label="<?= WebsiteUiText::e('Website-Vorschau') ?>">
+      <h3 class="dg-subsection-title"><?= WebsiteUiText::e('Vorschau') ?></h3>
       <div
         class="dg-website-design-preview"
         id="dg-website-design-preview"
         style="--website-preview-primary: <?= View::escape($primary) ?>; --website-preview-bg: <?= View::escape($background) ?>; --website-preview-text: <?= View::escape($text) ?>;"
       >
         <header class="dg-website-design-preview__bar">
-          <strong>Firmenname</strong>
-          <span>Start · Kontakt</span>
+          <strong><?= WebsiteUiText::e('Firmenname') ?></strong>
+          <span><?= WebsiteUiText::e('Start · Kontakt') ?></span>
         </header>
         <div class="dg-website-design-preview__body">
-          <h4>Überschrift</h4>
-          <p>Beispieltext auf der öffentlichen Seite. Die Farben gelten nach dem Speichern für Kopf, Text und Buttons.</p>
-          <span class="dg-website-design-preview__btn">Button</span>
+          <h4><?= WebsiteUiText::e('Überschrift') ?></h4>
+          <p><?= WebsiteUiText::e('Beispieltext auf der öffentlichen Seite. Die Farben gelten nach dem Speichern für Kopf, Text und Buttons.') ?></p>
+          <span class="dg-website-design-preview__btn"><?= WebsiteUiText::e('Button') ?></span>
         </div>
-        <footer class="dg-website-design-preview__foot">© Firma · Impressum</footer>
+        <footer class="dg-website-design-preview__foot"><?= WebsiteUiText::e('© Firma · Impressum') ?></footer>
       </div>
     </aside>
   </div>

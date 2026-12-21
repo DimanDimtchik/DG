@@ -37,18 +37,18 @@ if (Database::isConfigured()) {
   <?php
     View::partial('partials/back-nav', [
         'href' => '/app?page=website-formulare',
-        'label' => 'Zurück zu den Formularen',
+        'label' => WebsiteUiText::shown('Zurück zu den Formularen'),
     ]);
   ?>
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
       <h1 class="dg-page-title"><?= $isEdit ? 'Formular bearbeiten' : 'Neues Formular' ?></h1>
-      <p class="dg-lead">Felder links wählen, in der Vorschau anordnen, rechts konfigurieren — wie beim Seiten-Editor.</p>
+      <p class="dg-lead"><?= WebsiteUiText::e('Felder links wählen, in der Vorschau anordnen, rechts konfigurieren — wie beim Seiten-Editor.') ?></p>
     </div>
     <?php if ($isEdit) : ?>
       <div class="dg-page-header__actions">
-        <a class="dg-button" href="/app?page=website-formular-inbox&amp;id=<?= (int) $websiteFormId ?>">Eingänge</a>
+        <a class="dg-button" href="/app?page=website-formular-inbox&amp;id=<?= (int) $websiteFormId ?>"><?= WebsiteUiText::e('Eingänge') ?></a>
       </div>
     <?php endif; ?>
   </header>
@@ -65,23 +65,23 @@ if (Database::isConfigured()) {
     <textarea name="definition" id="dg-website-form-definition" hidden><?= View::escape($definitionJson) ?></textarea>
 
     <section class="dg-panel dg-website-editor__meta">
-      <h2>Formular</h2>
+      <h2><?= WebsiteUiText::e('Formular') ?></h2>
       <div class="dg-form-grid">
         <label class="dg-field">
-          <span>Titel *</span>
+          <span><?= WebsiteUiText::e('Titel *') ?></span>
           <input name="title" value="<?= View::escape((string) ($form['title'] ?? '')) ?>" required<?= $readOnly ? ' readonly' : '' ?>>
         </label>
         <label class="dg-field">
-          <span>Status</span>
+          <span><?= WebsiteUiText::e('Status') ?></span>
           <select name="status"<?= $readOnly ? ' disabled' : '' ?>>
             <?php foreach ($statusOptions as $value => $label) : ?>
-              <option value="<?= View::escape($value) ?>"<?= ($form['status'] ?? '') === $value ? ' selected' : '' ?>><?= View::escape($label) ?></option>
+              <option value="<?= View::escape($value) ?>"<?= ($form['status'] ?? '') === $value ? ' selected' : '' ?>><?= WebsiteUiText::e((string) $label) ?></option>
             <?php endforeach; ?>
           </select>
         </label>
       </div>
       <?php if ($isEdit) : ?>
-        <p class="dg-field-hint">Einbinden: Seiten-Block „Formular“ oder Shortcode <code>[dg-form id="<?= (int) $websiteFormId ?>"]</code></p>
+        <p class="dg-field-hint"><?= WebsiteUiText::e('Einbinden: Seiten-Block „Formular“ oder Shortcode') ?><code>[dg-form id="<?= (int) $websiteFormId ?>"]</code></p>
       <?php endif; ?>
     </section>
 
@@ -89,38 +89,38 @@ if (Database::isConfigured()) {
          data-user-emails="<?= View::escape(json_encode($formUserEmails, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)) ?>"
          data-articles="<?= View::escape(json_encode($formArticles, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)) ?>">
       <?php if (!$readOnly) : ?>
-        <aside class="dg-panel dg-website-builder__palette" aria-label="Felder">
-          <h2>Felder</h2>
-          <p class="dg-field-hint">Klicken zum Anhängen. Markiertes Feld: Plus darüber/darunter.</p>
+        <aside class="dg-panel dg-website-builder__palette" aria-label="<?= WebsiteUiText::e('Felder') ?>">
+          <h2><?= WebsiteUiText::e('Felder') ?></h2>
+          <p class="dg-field-hint"><?= WebsiteUiText::e('Klicken zum Anhängen. Markiertes Feld: Plus darüber/darunter.') ?></p>
           <div class="dg-website-builder__palette-list">
-            <button type="button" class="dg-website-tool" data-add-field="text">Text</button>
-            <button type="button" class="dg-website-tool" data-add-field="email">E-Mail</button>
-            <button type="button" class="dg-website-tool" data-add-field="tel">Telefon</button>
-            <button type="button" class="dg-website-tool" data-add-field="textarea">Textarea</button>
-            <button type="button" class="dg-website-tool" data-add-field="select">Dropdown</button>
-            <button type="button" class="dg-website-tool" data-add-field="intent">Anliegen (Termin/Artikel)</button>
-            <button type="button" class="dg-website-tool" data-add-field="article">Artikel / DL</button>
-            <button type="button" class="dg-website-tool" data-add-field="appointment">Buchungsnummer</button>
-            <button type="button" class="dg-website-tool" data-add-field="checkbox">Checkboxen</button>
-            <button type="button" class="dg-website-tool" data-add-field="radio">Radio</button>
-            <button type="button" class="dg-website-tool" data-add-field="file">Datei-Upload</button>
-            <button type="button" class="dg-website-tool" data-add-field="consent">Datenschutz</button>
-            <button type="button" class="dg-website-tool" data-add-field="heading">Überschrift</button>
-            <button type="button" class="dg-website-tool" data-add-field="paragraph">Hinweistext</button>
-            <button type="button" class="dg-website-tool" data-add-field="submit">Absenden-Button</button>
+            <button type="button" class="dg-website-tool" data-add-field="text"><?= WebsiteUiText::e('Text') ?></button>
+            <button type="button" class="dg-website-tool" data-add-field="email"><?= WebsiteUiText::e('E-Mail') ?></button>
+            <button type="button" class="dg-website-tool" data-add-field="tel"><?= WebsiteUiText::e('Telefon') ?></button>
+            <button type="button" class="dg-website-tool" data-add-field="textarea"><?= WebsiteUiText::e('Textarea') ?></button>
+            <button type="button" class="dg-website-tool" data-add-field="select"><?= WebsiteUiText::e('Dropdown') ?></button>
+            <button type="button" class="dg-website-tool" data-add-field="intent"><?= WebsiteUiText::e('Anliegen (Termin/Artikel)') ?></button>
+            <button type="button" class="dg-website-tool" data-add-field="article"><?= WebsiteUiText::e('Artikel / DL') ?></button>
+            <button type="button" class="dg-website-tool" data-add-field="appointment"><?= WebsiteUiText::e('Buchungsnummer') ?></button>
+            <button type="button" class="dg-website-tool" data-add-field="checkbox"><?= WebsiteUiText::e('Checkboxen') ?></button>
+            <button type="button" class="dg-website-tool" data-add-field="radio"><?= WebsiteUiText::e('Radio') ?></button>
+            <button type="button" class="dg-website-tool" data-add-field="file"><?= WebsiteUiText::e('Datei-Upload') ?></button>
+            <button type="button" class="dg-website-tool" data-add-field="consent"><?= WebsiteUiText::e('Datenschutz') ?></button>
+            <button type="button" class="dg-website-tool" data-add-field="heading"><?= WebsiteUiText::e('Überschrift') ?></button>
+            <button type="button" class="dg-website-tool" data-add-field="paragraph"><?= WebsiteUiText::e('Hinweistext') ?></button>
+            <button type="button" class="dg-website-tool" data-add-field="submit"><?= WebsiteUiText::e('Absenden-Button') ?></button>
           </div>
         </aside>
       <?php endif; ?>
 
-      <section class="dg-website-builder__canvas-wrap" aria-label="Formularvorschau">
+      <section class="dg-website-builder__canvas-wrap" aria-label="<?= WebsiteUiText::e('Formularvorschau') ?>">
         <div class="dg-website-builder__canvas" id="dg-website-form-canvas"></div>
       </section>
 
       <?php if (!$readOnly) : ?>
-        <aside class="dg-panel dg-website-builder__inspector" aria-label="Einstellungen">
-          <h2>Einstellungen</h2>
+        <aside class="dg-panel dg-website-builder__inspector" aria-label="<?= WebsiteUiText::e('Einstellungen') ?>">
+          <h2><?= WebsiteUiText::e('Einstellungen') ?></h2>
           <div id="dg-website-form-inspector">
-            <p class="dg-field-hint">Feld anklicken oder Formular-Einstellungen bearbeiten.</p>
+            <p class="dg-field-hint"><?= WebsiteUiText::e('Feld anklicken oder Formular-Einstellungen bearbeiten.') ?></p>
           </div>
         </aside>
       <?php endif; ?>
@@ -128,10 +128,10 @@ if (Database::isConfigured()) {
 
     <?php if (!$readOnly) : ?>
       <div class="dg-form-actions">
-        <button type="submit" class="dg-button dg-button--primary">Formular speichern</button>
-        <a class="dg-button" href="/app?page=website-formulare">Abbrechen</a>
+        <button type="submit" class="dg-button dg-button--primary"><?= WebsiteUiText::e('Formular speichern') ?></button>
+        <a class="dg-button" href="/app?page=website-formulare"><?= WebsiteUiText::e('Abbrechen') ?></a>
         <?php if ($isEdit) : ?>
-          <button type="submit" name="website_form_delete" value="1" class="dg-button dg-button--danger" onclick="return confirm('Dieses Formular und alle Eingänge wirklich löschen?');">Löschen</button>
+          <button type="submit" name="website_form_delete" value="1" class="dg-button dg-button--danger" onclick="return confirm(<?= json_encode(WebsiteUiText::shown('Dieses Formular und alle Eingänge wirklich löschen?'), JSON_UNESCAPED_UNICODE) ?>);"><?= WebsiteUiText::e('Löschen') ?></button>
         <?php endif; ?>
       </div>
     <?php endif; ?>
