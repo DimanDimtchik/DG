@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md).  
 > **Nicht** diese Serie: DATEV/EXTF · ELSTER-XML · Mobile-App · Cloud-Übersetzer · freie Notizen und Mailtexte automatisch übersetzen.
 
-Stand: **2026-12-21** — **ML0 ✅** · **ML1 ✅** (Bestand). Nächste ID: **ML2**. Datumshelfer DF2 und Serie DF0–DF7 stehen.
+Stand: **2026-12-21** — **ML0 ✅** · **ML1 ✅** · **ML2 ✅** (Katalog, Sprache, Fallback). Nächste ID: **ML3**. Datumshelfer DF2 und Serie DF0–DF7 stehen.
 
 ---
 
@@ -59,7 +59,7 @@ Sichtbar geschützt, auch in anderer Sprache: Name, Betrag, IBAN, Belegnummer, S
 |----|--------|
 | ML0 | [x] 2026-12-19 Plan + TODOS-Verweis |
 | ML1 | [x] 2026-12-21 Bestand: UI-Texte, Druck, Mails, geschützte Werte |
-| ML2 | [ ] Katalog laden, Sprache ermitteln, Fallback Deutsch |
+| ML2 | [x] 2026-12-21 Katalog laden, Sprache ermitteln, Fallback Deutsch |
 | ML3 | [ ] Widget, Login, Profil, Speichern je Benutzer |
 | ML4 | [ ] Rahmen übersetzen: Menü, Buttons, Login, Profil · Kataloge `de` + `en` |
 | ML5 | [ ] `lang` und `translate="no"` |
@@ -125,8 +125,8 @@ Poedit Pro und die Seitenübersetzung von Chrome, Edge und Safari gehören nicht
 | Ort | Stand |
 |-----|--------|
 | Oberfläche | fest Deutsch, `html lang="de"` in Rahmen, Login und den übrigen eigenen HTML-Seiten |
-| Sprachwahl | keine. `dg_users` und `dg_contacts` ohne Sprachfeld |
-| Kataloge CRM | keine. Kein Ordner `locales/` im CRM-Kern. Akademie hat `docs/akademie/locales/de/` |
+| Sprachwahl | Ermittlung nach E2. Spalte `dg_users.ui_locale` vorbereitet. Widget und Speichern folgen in ML3. `dg_contacts` ohne Dokumentsprache |
+| Kataloge CRM | `locales/de/` und `locales/en/`. Laden über `UiLocale`. Oberfläche noch fest Deutsch, Rahmen folgt in ML4 |
 | Profil | `views/modules/profile.php` ohne Sprache |
 | Belegdruck | `views/print/voucher-document.php`, feste deutsche Texte in `VoucherDocumentPrintService` |
 | Briefpapier | `LetterheadRenderer` mit `lang="de"` |
@@ -257,7 +257,22 @@ Heute ohne `translate="no"`. Der Wert selbst darf sich bei Sprachwechsel nicht �
 
 ### Nicht in ML1–ML9
 
-DATEV/EXTF, ELSTER-XML, DSFinV-K-Nutzdaten, Mobile-App, Shop, automatische Übersetzung von Notizen und eingehenden Mails, Website-Seiteninhalt der Instanz, Akademie-Videoinhalt. ML2 beginnt beim Katalogladen. ML4 zieht den Rahmen. ML6 die Blöcke oben. ML8 den Kundenbeleg.
+DATEV/EXTF, ELSTER-XML, DSFinV-K-Nutzdaten, Mobile-App, Shop, automatische Übersetzung von Notizen und eingehenden Mails, Website-Seiteninhalt der Instanz, Akademie-Videoinhalt. ML2 lädt den Katalog. ML4 zieht den Rahmen. ML6 die Blöcke oben. ML8 den Kundenbeleg.
+
+---
+
+## ML2 · Katalog und Sprache (2026-12-21)
+
+`src/Ui/UiLocale.php`, Durchreichung in `View::t`. Selftest: `php bin/mehrsprachigkeit-ml2-selftest.php`. Kein Widget, kein UI-Umbau.
+
+| Aufruf | Wirkung |
+|--------|---------|
+| Katalog | JSON unter `locales/{sprache}/`. Mehrere Dateien werden zusammengeführt. Verschachtelte Schlüssel werden mit Punkt gelesen. |
+| Sprache | Angemeldet: `dg_users.ui_locale`. Sonst Cookie `dg_ui_locale` vor dem Login. Sonst Instanzstandard `de`. |
+| `t` | Text der aktuellen Sprache. Fehlt er, gilt Deutsch. Fehlt auch Deutsch, bleibt die Ausgabe leer. Der Schlüssel erscheint nicht. |
+| Welle 1 | `de` und `en`. Andere Codes fallen durch. |
+
+Migration `192_user_ui_locale.sql` legt die Spalte an. Speichern der Wahl ist ML3. Die sichtbaren Masken bleiben deutsch, bis ML4 den Rahmen auf den Katalog zieht.
 
 ---
 

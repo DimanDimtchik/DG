@@ -43,6 +43,12 @@ final class App
 
         SecurityHeaders::send();
 
+        try {
+            UiLocale::boot();
+        } catch (Throwable) {
+            UiLocale::use(UiLocale::DEFAULT);
+        }
+
         // Instanz ohne DB (Platzhalter): nur öffentliche Wartungsseite — kein CRM/Lizenz-Stack.
         if (!Database::isConfigured()) {
             return;
