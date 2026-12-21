@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues Artikelprodukt · parallele Tabelle `articles` · Shop-Sync · Live-Lizenz ETIM/eCl@ss · Cloud-Katalog-API · stilles Buchen · automatische Bestellung · SKR-Bestandskonten · mehrere Filiallager · PIM-Matrix · MES/SPS · Amazon-Katalog · DATEV/ELSTER ändern · Anlagenbuch neu bauen.
 
-Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette. Nächste ID: **AP16a**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
+Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16a ✅** Schema Einkauf. Nächste ID: **AP16b**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
 
 ---
 
@@ -96,7 +96,7 @@ Eine inaktive Gruppe erscheint weder in Suche, Filter noch Importvorschlag.
 | AP15a | [x] 2026-12-21 Schema Verpackungskette |
 | AP15b | [x] 2026-12-21 Kette am Artikel, Umrechnung ohne Buchung |
 | AP15 | [x] 2026-12-21 Verpackungskette |
-| AP16a | [ ] Schema Einkauf: Mindestmenge, Lieferzeit, Bestelleinheit |
+| AP16a | [x] 2026-12-21 Schema Einkauf: Mindestmenge, Lieferzeit, Bestelleinheit |
 | AP16b | [ ] Felder an der Einkaufsquelle |
 | AP17a | [ ] Seed Gruppe Logistik |
 | AP17b | [ ] Seed Gruppe Qualität und Recht |
@@ -298,13 +298,13 @@ Dateien: `views/settings/tab-calendar-articles.php`, `src/Catalog/ArticleUnitCon
 
 Wenn AP15a und AP15b `[x]` sind: Eltern-ID **AP15** nachziehen. **AP15 ✅** 2026-12-21.
 
-### AP16a — Schema Einkauf
+### AP16a — Schema Einkauf — **erledigt 2026-12-21**
 
 Dateien: neue Migration, `MigrationRunner`, Selftest `bin/article-properties-ap16a-selftest.php`.
 
-- Drei Felder an `dg_article_purchase_sources`. Leer bleibt leer.
-- Noch keine Maske. Einkaufsliste unverändert.
-- Selftest: Spalten da, alte Quelle ohne Mindestmenge gültig.
+- [x] Drei Felder an `dg_article_purchase_sources`. Leer bleibt leer.
+- [x] Noch keine Maske. Einkaufsliste unverändert.
+- [x] Selftest: Spalten da, alte Quelle ohne Mindestmenge gültig.
 
 ### AP16b — Einkaufsfelder
 

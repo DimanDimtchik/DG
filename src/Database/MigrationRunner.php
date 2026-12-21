@@ -478,6 +478,9 @@ final class MigrationRunner
                 && self::columnExists($pdo, 'dg_calendar_articles', 'origin_country')
                 && self::columnExists($pdo, 'dg_calendar_articles', 'manufacturer_sku'),
             '185_article_pack_chain.sql' => self::columnExists($pdo, 'dg_article_pack_units', 'parent_pack_unit_id'),
+            '186_article_purchase_order_fields.sql' => self::columnExists($pdo, 'dg_article_purchase_sources', 'min_order_qty')
+                && self::columnExists($pdo, 'dg_article_purchase_sources', 'lead_time_days')
+                && self::columnExists($pdo, 'dg_article_purchase_sources', 'order_unit_code'),
             default => false,
         };
     }
@@ -666,6 +669,7 @@ final class MigrationRunner
             '183_order_job_customer_tokens.sql' => true,
             '184_article_classification.sql' => true,
             '185_article_pack_chain.sql' => true,
+            '186_article_purchase_order_fields.sql' => true,
         ];
     }
 
