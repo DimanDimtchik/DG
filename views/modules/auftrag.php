@@ -77,11 +77,29 @@ $customerTokenOnce = $showCustomerStatus ? trim((string) ($orderJobCustomerToken
 $customerTokenDefaultExpiry = date('Y-m-d', strtotime('+30 days') ?: time());
 $showSchedule = $file !== [] && $jobId > 0 && OrderJobScheduleService::moduleOn();
 $orderJobSchedule = null;
+$orderJobStepRows = [];
+$orderJobStepChart = null;
+$orderJobStepEdit = null;
 if ($showSchedule) {
     try {
         $orderJobSchedule = OrderJobScheduleService::readForJob($jobId);
     } catch (Throwable) {
         $orderJobSchedule = null;
+    }
+    try {
+        $orderJobStepRows = OrderJobStepService::listForJob($jobId);
+        $orderJobStepChart = OrderJobStepService::chartForJob(
+            $jobId,
+            (string) ($_GET['massstab'] ?? '')
+        );
+        $editStepId = (int) ($_GET['schritt'] ?? 0);
+        if ($editStepId > 0) {
+            $orderJobStepEdit = OrderJobStepService::findForJob($jobId, $editStepId);
+        }
+    } catch (Throwable) {
+        $orderJobStepRows = [];
+        $orderJobStepChart = null;
+        $orderJobStepEdit = null;
     }
 }
 $showMilestones = $file !== [] && $jobId > 0 && OrderJobMilestoneService::moduleOn();
@@ -204,6 +222,13 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
             </form>
           <?php endif; ?>
         </section>
+        <?php View::partial('partials/auftrag-zeitplan-schritte', [
+            'jobId' => $jobId,
+            'orderJobStepChart' => $orderJobStepChart,
+            'orderJobStepRows' => $orderJobStepRows,
+            'orderJobStepEdit' => $orderJobStepEdit,
+            'fmtDate' => $fmtDate,
+        ]); ?>
       <?php endif; ?>
 
       <?php if ($showDispatch) : ?>

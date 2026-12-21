@@ -9076,6 +9076,10 @@ body.dg-login-page {
   border-radius: 50%;
 }
 
+.dg-gantt__bar--done {
+  background: var(--dg-text-muted);
+}
+
 .dg-gantt__bar--overdue {
   background: var(--dg-danger);
 }
