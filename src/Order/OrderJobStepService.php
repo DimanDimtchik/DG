@@ -163,6 +163,7 @@ final class OrderJobStepService
         $scale = OrderJobScheduleService::normalizeScale($scale);
         $jobBar = OrderJobScheduleService::readForJob($jobId, $day);
         $steps = self::listForJob($jobId, $day);
+        $marks = OrderJobScheduleMarkService::listForJob($jobId);
 
         $dates = [];
         if (is_array($jobBar)) {
@@ -179,6 +180,12 @@ final class OrderJobStepService
                 if ($value !== '') {
                     $dates[] = $value;
                 }
+            }
+        }
+        foreach ($marks as $mark) {
+            $value = OrderJobService::calendarDay((string) ($mark['marker_date'] ?? ''));
+            if ($value !== '') {
+                $dates[] = $value;
             }
         }
 
@@ -225,6 +232,34 @@ final class OrderJobStepService
             $step['offset'] = $place['offset'];
             $step['span'] = $place['span'];
             $rows[] = $step;
+        }
+        foreach ($marks as $mark) {
+            if ((string) ($mark['shape'] ?? '') !== 'marker') {
+                continue;
+            }
+            $placeBar = [
+                'shape' => 'marker',
+                'start_date' => '',
+                'due_date' => '',
+                'marker_date' => (string) ($mark['marker_date'] ?? ''),
+            ];
+            $place = OrderJobScheduleService::placeOnAxis($placeBar, $columns);
+            $rows[] = [
+                'kind' => (string) ($mark['kind'] ?? ''),
+                'id' => (int) ($mark['id'] ?? 0),
+                'label' => (string) ($mark['label'] ?? ''),
+                'start_date' => '',
+                'end_date' => '',
+                'shape' => 'marker',
+                'marker_date' => (string) ($mark['marker_date'] ?? ''),
+                'hint' => (string) ($mark['hint'] ?? ''),
+                'overdue' => false,
+                'overdue_label' => '',
+                'done' => false,
+                'status_label' => (string) ($mark['status_label'] ?? ''),
+                'offset' => $place['offset'],
+                'span' => $place['span'],
+            ];
         }
 
         return [

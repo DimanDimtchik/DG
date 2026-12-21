@@ -81,6 +81,7 @@ $orderJobStepRows = [];
 $orderJobStepChart = null;
 $orderJobStepEdit = null;
 $orderJobStepLinks = [];
+$orderJobScheduleMarks = [];
 if ($showSchedule) {
     try {
         $orderJobSchedule = OrderJobScheduleService::readForJob($jobId);
@@ -94,6 +95,7 @@ if ($showSchedule) {
             $jobId,
             (string) ($_GET['massstab'] ?? '')
         );
+        $orderJobScheduleMarks = OrderJobScheduleMarkService::listForJob($jobId);
         $editStepId = (int) ($_GET['schritt'] ?? 0);
         if ($editStepId > 0) {
             $orderJobStepEdit = OrderJobStepService::findForJob($jobId, $editStepId);
@@ -103,6 +105,7 @@ if ($showSchedule) {
         $orderJobStepChart = null;
         $orderJobStepEdit = null;
         $orderJobStepLinks = [];
+        $orderJobScheduleMarks = [];
     }
 }
 $showMilestones = $file !== [] && $jobId > 0 && OrderJobMilestoneService::moduleOn();
@@ -231,6 +234,8 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
             'orderJobStepRows' => $orderJobStepRows,
             'orderJobStepLinks' => $orderJobStepLinks,
             'orderJobStepEdit' => $orderJobStepEdit,
+            'orderJobScheduleMarks' => $orderJobScheduleMarks,
+            'orderJobCanOpenCalendar' => $orderJobCanOpenCalendar,
             'fmtDate' => $fmtDate,
         ]); ?>
       <?php endif; ?>
@@ -1075,7 +1080,7 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
           }
           $milestoneJobId = $jobId;
         ?>
-        <section class="dg-panel">
+        <section class="dg-panel" id="meilensteine">
           <h2 class="dg-subsection-title">Meilensteine</h2>
           <p class="dg-field-hint">Benannte Leistungsstände. Die Anzeige zeigt, ob Abschlag oder Schlussrechnung in der Kette liegt. Es entsteht kein neuer Beleg.</p>
           <dl class="dg-dl">
@@ -1142,8 +1147,13 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
                         'label' => 'Bezeichnung',
                         'cell' => static function (array $row): string {
                             $label = trim((string) ($row['label'] ?? ''));
+                            $id = (int) ($row['id'] ?? 0);
+                            $text = View::escape($label !== '' ? $label : '—');
+                            if ($id < 1) {
+                                return $text;
+                            }
 
-                            return View::escape($label !== '' ? $label : '—');
+                            return '<span id="meilenstein-' . $id . '">' . $text . '</span>';
                         },
                     ],
                     [

@@ -1,12 +1,15 @@
 <?php
 /**
  * Schritte am einzelnen Vorgang. Tabelle, Balken und Abhängigkeit Ende vor Anfang.
+ * Meilenstein und Einsatz erscheinen nur als Marke. Der Zeitplan legt keinen Termin an.
  *
  * @var int $jobId
  * @var array<string, mixed>|null $orderJobStepChart
  * @var list<array<string, mixed>> $orderJobStepRows
  * @var list<array<string, mixed>> $orderJobStepLinks
  * @var array<string, mixed>|null $orderJobStepEdit
+ * @var list<array<string, mixed>> $orderJobScheduleMarks
+ * @var bool $orderJobCanOpenCalendar
  * @var callable $fmtDate
  */
 $jobId = (int) ($jobId ?? 0);
@@ -14,6 +17,9 @@ $chart = is_array($orderJobStepChart ?? null) ? $orderJobStepChart : [];
 $stepRows = is_array($orderJobStepRows ?? null) ? $orderJobStepRows : [];
 $linkRows = is_array($orderJobStepLinks ?? null) ? $orderJobStepLinks : [];
 $edit = is_array($orderJobStepEdit ?? null) ? $orderJobStepEdit : null;
+$markRows = is_array($orderJobScheduleMarks ?? null) ? $orderJobScheduleMarks : [];
+$canOpenCalendar = !empty($orderJobCanOpenCalendar);
+$showMarks = OrderJobScheduleMarkService::milestonesOn() || OrderJobScheduleMarkService::dispatchOn();
 $columns = is_array($chart['columns'] ?? null) ? $chart['columns'] : [];
 $chartRows = is_array($chart['rows'] ?? null) ? $chart['rows'] : [];
 $scale = OrderJobScheduleService::normalizeScale((string) ($chart['scale'] ?? ''));
@@ -55,6 +61,8 @@ $colCount = count($columns);
       </div>
       <?php foreach ($chartRows as $row) :
           $shape = (string) ($row['shape'] ?? '');
+          $kind = (string) ($row['kind'] ?? '');
+          $markId = (int) ($row['id'] ?? 0);
           $offset = (int) ($row['offset'] ?? 0);
           $span = (int) ($row['span'] ?? 0);
           $hint = trim((string) ($row['hint'] ?? ''));
@@ -83,6 +91,11 @@ $colCount = count($columns);
             <?php endif; ?>
             <?php if ($done) : ?>
               <span class="dg-gantt__hint">fertig</span>
+            <?php endif; ?>
+            <?php if ($kind === 'milestone' && $markId > 0) : ?>
+              <span class="dg-gantt__open"><?= CrmDataTable::actionButton('Meilenstein öffnen', '/app?page=auftrag&id=' . $jobId . '#meilenstein-' . $markId) ?></span>
+            <?php elseif ($kind === 'dispatch' && $markId > 0 && $canOpenCalendar) : ?>
+              <span class="dg-gantt__open"><?= CrmDataTable::actionButton('Termin öffnen', '/app?page=terminkalender&action=view&id=' . $markId) ?></span>
             <?php endif; ?>
           </div>
           <div class="dg-gantt__track">
@@ -326,3 +339,85 @@ $colCount = count($columns);
     <p class="dg-field-hint">Mindestens zwei Schritte sind nötig, bevor eine Abhängigkeit gesetzt werden kann.</p>
   <?php endif; ?>
 </section>
+
+<?php if ($showMarks) : ?>
+<section class="dg-panel">
+  <h2 class="dg-subsection-title">Marken</h2>
+  <p class="dg-field-hint">Meilenstein und Einsatz werden nur gelesen. Ein offener Meilenstein hat keinen eigenen Tag. Der Zeitplan legt keinen Termin an.</p>
+  <?php
+    $markJobId = $jobId;
+    $markCanOpenCalendar = $canOpenCalendar;
+    CrmDataTable::make(
+        [
+            [
+                'key' => 'label',
+                'label' => 'Bezeichnung',
+                'cell' => static function (array $row): string {
+                    $label = trim((string) ($row['label'] ?? ''));
+                    $html = View::escape($label !== '' ? $label : '—');
+                    $hint = trim((string) ($row['hint'] ?? ''));
+                    if ($hint !== '') {
+                        $html .= ' <span class="dg-field-hint">' . View::escape($hint) . '</span>';
+                    }
+
+                    return $html;
+                },
+            ],
+            [
+                'key' => 'kind',
+                'label' => 'Art',
+                'cell' => static function (array $row): string {
+                    $kind = (string) ($row['kind'] ?? '');
+                    if ($kind === 'milestone') {
+                        return 'Meilenstein';
+                    }
+                    if ($kind === 'dispatch') {
+                        return 'Einsatz';
+                    }
+
+                    return '—';
+                },
+            ],
+            [
+                'key' => 'marker_date',
+                'label' => 'Tag',
+                'cell' => static function (array $row) use ($fmtDate): string {
+                    return View::escape($fmtDate((string) ($row['marker_date'] ?? '')));
+                },
+            ],
+            [
+                'key' => 'status_label',
+                'label' => 'Stand',
+                'cell' => static function (array $row): string {
+                    $status = trim((string) ($row['status_label'] ?? ''));
+
+                    return View::escape($status !== '' ? $status : '—');
+                },
+            ],
+        ],
+        $markRows,
+        null,
+        'Keine Marke an diesem Auftrag.',
+        false,
+        static function (array $row) use ($markJobId, $markCanOpenCalendar): string {
+            $id = (int) ($row['id'] ?? 0);
+            $kind = (string) ($row['kind'] ?? '');
+            if ($kind === 'milestone' && $id > 0) {
+                return CrmDataTable::actionButton(
+                    'Meilenstein öffnen',
+                    '/app?page=auftrag&id=' . $markJobId . '#meilenstein-' . $id
+                );
+            }
+            if ($kind === 'dispatch' && $id > 0 && $markCanOpenCalendar) {
+                return CrmDataTable::actionButton(
+                    'Termin öffnen',
+                    '/app?page=terminkalender&action=view&id=' . $id
+                );
+            }
+
+            return '—';
+        }
+    )->render();
+  ?>
+</section>
+<?php endif; ?>
