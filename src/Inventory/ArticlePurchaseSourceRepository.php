@@ -114,6 +114,9 @@ final class ArticlePurchaseSourceRepository
                 'external_sku' => (string) ($row['external_sku'] ?? ''),
                 'is_preferred' => !empty($row['is_preferred']) ? 1 : 0,
                 'note' => (string) ($row['note'] ?? ''),
+                'min_order_qty' => $row['min_order_qty'] ?? null,
+                'lead_time_days' => $row['lead_time_days'] ?? null,
+                'order_unit_code' => (string) ($row['order_unit_code'] ?? ''),
             ];
             $sameContact = $contactId !== null
                 && (int) ($payload['supplier_contact_id'] ?? 0) === (int) $contactId;
@@ -165,6 +168,25 @@ final class ArticlePurchaseSourceRepository
     }
 
     /**
+     * Prüft Einkaufsfelder, bevor der Artikel gespeichert wird.
+     *
+     * @param array<string, mixed> $input
+     */
+    public static function validateFromInput(array $input): void
+    {
+        $raw = $input['purchase_sources'] ?? null;
+        if (!is_array($raw)) {
+            return;
+        }
+        foreach ($raw as $entry) {
+            if (!is_array($entry)) {
+                continue;
+            }
+            self::normalizeInputRow($entry);
+        }
+    }
+
+    /**
      * Ersetzt alle Quellen eines Artikels aus POST-Daten.
      *
      * @param array<string, mixed> $input
@@ -208,33 +230,53 @@ final class ArticlePurchaseSourceRepository
             $rows[0]['is_preferred'] = 1;
         }
 
+        $before = self::orderSnapshot($articleId);
+        $orderReady = self::orderFieldsReady();
         $pdo = Database::pdo();
         $pdo->prepare('DELETE FROM dg_article_purchase_sources WHERE article_id = :aid')
             ->execute(['aid' => $articleId]);
 
-        if ($rows === []) {
-            return;
+        if ($rows !== []) {
+            $stmt = $pdo->prepare(
+                $orderReady
+                    ? 'INSERT INTO dg_article_purchase_sources
+                       (article_id, supplier_contact_id, supplier_name, purchase_price, currency, order_url, external_sku, is_preferred, sort_order, note, min_order_qty, lead_time_days, order_unit_code)
+                       VALUES
+                       (:article_id, :supplier_contact_id, :supplier_name, :purchase_price, :currency, :order_url, :external_sku, :is_preferred, :sort_order, :note, :min_order_qty, :lead_time_days, :order_unit_code)'
+                    : 'INSERT INTO dg_article_purchase_sources
+                       (article_id, supplier_contact_id, supplier_name, purchase_price, currency, order_url, external_sku, is_preferred, sort_order, note)
+                       VALUES
+                       (:article_id, :supplier_contact_id, :supplier_name, :purchase_price, :currency, :order_url, :external_sku, :is_preferred, :sort_order, :note)'
+            );
+            foreach ($rows as $index => $row) {
+                $params = [
+                    'article_id' => $articleId,
+                    'supplier_contact_id' => $row['supplier_contact_id'],
+                    'supplier_name' => $row['supplier_name'],
+                    'purchase_price' => $row['purchase_price'],
+                    'currency' => $row['currency'],
+                    'order_url' => $row['order_url'],
+                    'external_sku' => $row['external_sku'],
+                    'is_preferred' => $row['is_preferred'],
+                    'sort_order' => $index,
+                    'note' => $row['note'],
+                ];
+                if ($orderReady) {
+                    $params['min_order_qty'] = $row['min_order_qty'];
+                    $params['lead_time_days'] = $row['lead_time_days'];
+                    $params['order_unit_code'] = $row['order_unit_code'];
+                }
+                $stmt->execute($params);
+            }
         }
 
-        $stmt = $pdo->prepare(
-            'INSERT INTO dg_article_purchase_sources
-             (article_id, supplier_contact_id, supplier_name, purchase_price, currency, order_url, external_sku, is_preferred, sort_order, note)
-             VALUES
-             (:article_id, :supplier_contact_id, :supplier_name, :purchase_price, :currency, :order_url, :external_sku, :is_preferred, :sort_order, :note)'
-        );
-        foreach ($rows as $index => $row) {
-            $stmt->execute([
-                'article_id' => $articleId,
-                'supplier_contact_id' => $row['supplier_contact_id'],
-                'supplier_name' => $row['supplier_name'],
-                'purchase_price' => $row['purchase_price'],
-                'currency' => $row['currency'],
-                'order_url' => $row['order_url'],
-                'external_sku' => $row['external_sku'],
-                'is_preferred' => $row['is_preferred'],
-                'sort_order' => $index,
-                'note' => $row['note'],
-            ]);
+        $after = self::orderSnapshot($articleId);
+        if ($before !== $after) {
+            ArticlePropertyHistoryRepository::recordRoleChanges(
+                $articleId,
+                ['purchase_order' => $before],
+                ['purchase_order' => $after]
+            );
         }
     }
 
@@ -324,6 +366,9 @@ final class ArticlePurchaseSourceRepository
         if (!preg_match('/^[A-Z]{3}$/', $currency)) {
             $currency = 'EUR';
         }
+        $minOrderQty = self::parseOptionalQty($entry['min_order_qty'] ?? null);
+        $leadTimeDays = self::parseOptionalDays($entry['lead_time_days'] ?? null);
+        $orderUnitCode = self::parseOrderUnitCode($entry['order_unit_code'] ?? null);
 
         // Leere Zeile überspringen
         if ($supplierContactId === null && $supplierName === '' && $orderUrl === '' && $externalSku === '' && $price < 0.00005) {
@@ -339,7 +384,93 @@ final class ArticlePurchaseSourceRepository
             'external_sku' => $externalSku,
             'is_preferred' => !empty($entry['is_preferred']) ? 1 : 0,
             'note' => $note,
+            'min_order_qty' => $minOrderQty,
+            'lead_time_days' => $leadTimeDays,
+            'order_unit_code' => $orderUnitCode,
         ];
+    }
+
+    private static function parseOptionalQty(mixed $raw): ?float
+    {
+        if ($raw === null) {
+            return null;
+        }
+        $text = trim((string) $raw);
+        if ($text === '') {
+            return null;
+        }
+        $normalized = str_replace(',', '.', $text);
+        if (!is_numeric($normalized)) {
+            throw new InvalidArgumentException('Mindestmenge muss eine Zahl sein.');
+        }
+        $qty = round((float) $normalized, 6);
+        if ($qty < 0) {
+            throw new InvalidArgumentException('Mindestmenge darf nicht negativ sein.');
+        }
+
+        return $qty;
+    }
+
+    private static function parseOptionalDays(mixed $raw): ?int
+    {
+        if ($raw === null) {
+            return null;
+        }
+        $text = trim((string) $raw);
+        if ($text === '') {
+            return null;
+        }
+        if (!preg_match('/^-?\d+$/', $text)) {
+            throw new InvalidArgumentException('Lieferzeit muss eine ganze Zahl in Tagen sein.');
+        }
+        $days = (int) $text;
+        if ($days < 0) {
+            throw new InvalidArgumentException('Lieferzeit darf nicht negativ sein.');
+        }
+
+        return $days;
+    }
+
+    private static function parseOrderUnitCode(mixed $raw): string
+    {
+        $code = trim((string) ($raw ?? ''));
+        if (mb_strlen($code) > 32) {
+            throw new InvalidArgumentException('Bestelleinheit ist zu lang.');
+        }
+
+        return $code;
+    }
+
+    /** Kurzer Stand der Einkaufsfelder für die Historie. */
+    public static function orderSnapshot(int $articleId): string
+    {
+        if ($articleId < 1 || !self::orderFieldsReady()) {
+            return '';
+        }
+        $parts = [];
+        foreach (self::forArticle($articleId) as $row) {
+            $qty = $row['min_order_qty'] ?? null;
+            $qtyText = $qty === null || $qty === ''
+                ? ''
+                : rtrim(rtrim(number_format((float) $qty, 6, '.', ''), '0'), '.');
+            $days = $row['lead_time_days'] ?? null;
+            $daysText = $days === null || $days === '' ? '' : (string) (int) $days;
+            $unit = trim((string) ($row['order_unit_code'] ?? ''));
+            if ($qtyText === '' && $daysText === '' && $unit === '') {
+                continue;
+            }
+            $who = trim((string) ($row['supplier_name'] ?? ''));
+            if ($who === '') {
+                $who = trim((string) ($row['external_sku'] ?? ''));
+            }
+            if ($who === '') {
+                $who = 'quelle';
+            }
+            $parts[] = $who . ':' . $qtyText . '/' . $daysText . '/' . $unit;
+        }
+        sort($parts);
+
+        return implode(';', $parts);
     }
 
     private static function sanitizeUrl(string $url): string
@@ -377,6 +508,13 @@ final class ArticlePurchaseSourceRepository
             'is_preferred' => !empty($row['is_preferred']),
             'sort_order' => (int) ($row['sort_order'] ?? 0),
             'note' => (string) ($row['note'] ?? ''),
+            'min_order_qty' => array_key_exists('min_order_qty', $row) && $row['min_order_qty'] !== null && $row['min_order_qty'] !== ''
+                ? round((float) $row['min_order_qty'], 6)
+                : null,
+            'lead_time_days' => array_key_exists('lead_time_days', $row) && $row['lead_time_days'] !== null && $row['lead_time_days'] !== ''
+                ? (int) $row['lead_time_days']
+                : null,
+            'order_unit_code' => (string) ($row['order_unit_code'] ?? ''),
             'label' => self::displayLabel($row),
         ];
     }
@@ -410,6 +548,32 @@ final class ArticlePurchaseSourceRepository
         }
         try {
             $ready = Database::pdo()->query("SHOW TABLES LIKE 'dg_article_purchase_sources'")->fetchColumn() !== false;
+        } catch (Throwable) {
+            $ready = false;
+        }
+
+        return $ready;
+    }
+
+    private static function orderFieldsReady(): bool
+    {
+        static $ready = null;
+        if ($ready !== null) {
+            return $ready;
+        }
+        if (!self::tableReady()) {
+            $ready = false;
+
+            return false;
+        }
+        try {
+            $pdo = Database::pdo();
+            $qty = $pdo->query("SHOW COLUMNS FROM `dg_article_purchase_sources` LIKE 'min_order_qty'");
+            $days = $pdo->query("SHOW COLUMNS FROM `dg_article_purchase_sources` LIKE 'lead_time_days'");
+            $unit = $pdo->query("SHOW COLUMNS FROM `dg_article_purchase_sources` LIKE 'order_unit_code'");
+            $ready = $qty !== false && $qty->fetchColumn() !== false
+                && $days !== false && $days->fetchColumn() !== false
+                && $unit !== false && $unit->fetchColumn() !== false;
         } catch (Throwable) {
             $ready = false;
         }

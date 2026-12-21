@@ -200,9 +200,10 @@ final class CalendarArticleRepository
         if ($trackStock === 1) {
             $stockPosition = StockPlaceService::resolveArticlePositionFromInput($input, $id);
         }
-        // Merkmale, Kennung und Verpackungskette vor dem Speichern prüfen, damit Kernfelder nicht halb gespeichert werden.
+        // Merkmale, Kennung, Verpackungskette und Einkaufsfelder vor dem Speichern prüfen, damit Kernfelder nicht halb gespeichert werden.
         ArticlePropertyRepository::validateValuesFromInput($input);
         ArticlePackUnitRepository::validateFromInput($id, $input);
+        ArticlePurchaseSourceRepository::validateFromInput($input);
         $existingForKennung = $id > 0 ? self::findById($id) : null;
         $kennung = self::normalizeKennungFromInput($input, is_array($existingForKennung) ? $existingForKennung : null);
 

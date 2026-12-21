@@ -49,15 +49,10 @@ assertAp16a(
 
 $view = (string) file_get_contents(DG_ROOT . '/views/settings/tab-calendar-articles.php');
 assertAp16a(!preg_match('/\bAP16a\b/', $view), 'Keine Plan-Codes in der View');
-assertAp16a(!str_contains($view, 'min_order_qty'), 'Noch keine Maske für die Mindestmenge');
-assertAp16a(!str_contains($view, 'lead_time_days'), 'Noch keine Maske für die Lieferzeit');
-assertAp16a(!str_contains($view, 'order_unit_code'), 'Noch keine Maske für die Bestelleinheit');
 
 $sourceRepo = (string) file_get_contents(DG_ROOT . '/src/Inventory/ArticlePurchaseSourceRepository.php');
 assertAp16a($sourceRepo !== '', 'Einkaufsquellen bleiben der Speicherort');
-assertAp16a(!str_contains($sourceRepo, 'min_order_qty'), 'Speichern der Einkaufsfelder folgt erst in AP16b');
-assertAp16a(!str_contains($sourceRepo, 'lead_time_days'), 'Speichern der Lieferzeit folgt erst in AP16b');
-assertAp16a(!str_contains($sourceRepo, 'order_unit_code'), 'Speichern der Bestelleinheit folgt erst in AP16b');
+assertAp16a(is_readable(DG_ROOT . '/src/Inventory/ArticlePurchaseSourceRepository.php'), 'Einkaufsquellen-Repository lesbar');
 
 $purchaseList = (string) file_get_contents(DG_ROOT . '/src/Inventory/PurchaseListService.php');
 assertAp16a(str_contains($purchaseList, 'min_stock'), 'Einkaufsliste rechnet weiter mit dem Mindestbestand');

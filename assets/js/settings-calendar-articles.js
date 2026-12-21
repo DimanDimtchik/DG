@@ -463,6 +463,13 @@
     const price = source.purchase_price != null && source.purchase_price !== ''
       ? formatPriceForInput(source.purchase_price)
       : '';
+    const minOrderQty = source.min_order_qty != null && source.min_order_qty !== ''
+      ? String(source.min_order_qty).replace('.', ',')
+      : '';
+    const leadTimeDays = source.lead_time_days != null && source.lead_time_days !== ''
+      ? String(source.lead_time_days)
+      : '';
+    const orderUnitCode = source.order_unit_code != null ? String(source.order_unit_code) : '';
 
     wrap.innerHTML =
       '<label class="dg-field dg-field--wide"><span>Firma / Lieferant (Kontakt)</span>' +
@@ -481,6 +488,15 @@
       '<span class="dg-field-hint">Bei Amazon Business: ASIN hier eintragen (10 Zeichen).</span></label>' +
       '<label class="dg-field"><span>Notiz</span>' +
       '<input type="text" name="purchase_sources[' + index + '][note]" value="' + escapeHtml(source.note || '') + '" maxlength="500"></label>' +
+      '<label class="dg-field"><span>Mindestmenge</span>' +
+      '<input type="text" name="purchase_sources[' + index + '][min_order_qty]" inputmode="decimal" value="' + escapeHtml(minOrderQty) + '" placeholder="leer = keine Angabe">' +
+      '<span class="dg-field-hint">Optional. Leer bleibt leer.</span></label>' +
+      '<label class="dg-field"><span>Lieferzeit (Tage)</span>' +
+      '<input type="text" name="purchase_sources[' + index + '][lead_time_days]" inputmode="numeric" value="' + escapeHtml(leadTimeDays) + '" placeholder="leer = keine Angabe">' +
+      '<span class="dg-field-hint">Optional. Leer bleibt leer.</span></label>' +
+      '<label class="dg-field"><span>Bestelleinheit</span>' +
+      '<input type="text" name="purchase_sources[' + index + '][order_unit_code]" value="' + escapeHtml(orderUnitCode) + '" maxlength="32" placeholder="leer = Lagereinheit">' +
+      '<span class="dg-field-hint">Leer = Lagereinheit.</span></label>' +
       '<label class="dg-field"><span><input type="checkbox" name="purchase_sources[' + index + '][is_preferred]" value="1"' + preferredChecked + '> Bevorzugt (Nachbestellen)</span></label>' +
       '<div class="dg-field dg-field--actions"><button type="button" class="dg-button dg-button--small dg-purchase-source-remove">Entfernen</button></div>';
 
