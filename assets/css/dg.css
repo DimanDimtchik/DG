@@ -8986,3 +8986,103 @@ body.dg-login-page {
     grid-template-columns: minmax(100px, 40%) 1fr;
   }
 }
+
+/* Zeitplan — Zeitachse. Tabelle und Filter bleiben Katalog-Primitive. */
+
+.dg-gantt {
+  overflow-x: auto;
+  border: 1px solid var(--dg-border);
+  border-radius: var(--dg-radius-sm);
+  background: var(--dg-surface);
+}
+
+.dg-gantt__head,
+.dg-gantt__row {
+  display: grid;
+  grid-template-columns: minmax(12rem, 16rem) minmax(16rem, 1fr);
+  min-width: 36rem;
+  border-bottom: 1px solid var(--dg-border);
+}
+
+.dg-gantt__row:last-child {
+  border-bottom: 0;
+}
+
+.dg-gantt__label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dg-space-1);
+  padding: var(--dg-space-2) var(--dg-space-3);
+  border-right: 1px solid var(--dg-border);
+  background: var(--dg-surface-muted);
+}
+
+.dg-gantt__name {
+  font-weight: 600;
+}
+
+.dg-gantt__status,
+.dg-gantt__hint {
+  color: var(--dg-text-secondary);
+  font-size: 0.875rem;
+}
+
+.dg-gantt__open {
+  margin-top: var(--dg-space-1);
+}
+
+.dg-gantt__axis,
+.dg-gantt__track {
+  display: grid;
+  grid-template-columns: repeat(var(--dg-gantt-cols, 1), minmax(1.75rem, 1fr));
+  min-height: var(--dg-control-h-sm);
+}
+
+.dg-gantt__tick {
+  padding: var(--dg-space-2) 0;
+  border-right: 1px solid var(--dg-border);
+  color: var(--dg-text-muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.dg-gantt__tick:last-child {
+  border-right: 0;
+}
+
+.dg-gantt__track {
+  align-items: center;
+  padding: var(--dg-space-2) 0;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc(100% / var(--dg-gantt-cols, 1) - 1px),
+    var(--dg-border) calc(100% / var(--dg-gantt-cols, 1) - 1px),
+    var(--dg-border) calc(100% / var(--dg-gantt-cols, 1))
+  );
+}
+
+.dg-gantt__bar {
+  grid-column: var(--dg-gantt-offset, 1) / span var(--dg-gantt-span, 1);
+  height: var(--dg-space-3);
+  margin: 0 var(--dg-space-1);
+  border-radius: var(--dg-radius-sm);
+  background: var(--dg-primary);
+}
+
+.dg-gantt__bar--marker {
+  width: var(--dg-space-3);
+  justify-self: center;
+  border-radius: 50%;
+}
+
+.dg-gantt__bar--overdue {
+  background: var(--dg-danger);
+}
+
+@media (max-width: 720px) {
+  .dg-gantt__head,
+  .dg-gantt__row {
+    grid-template-columns: minmax(10rem, 12rem) minmax(20rem, 1fr);
+  }
+}

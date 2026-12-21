@@ -177,6 +177,391 @@ final class OrderJobScheduleService
         return $saved;
     }
 
+    public const VIEW_LIMIT = 200;
+
+    /**
+     * Übersicht mehrerer Vorgänge. Liest nur.
+     * Partial filtert über own. Über der Grenze bleiben die Zeilen leer, die Zahl steht dabei.
+     *
+     * @param array{
+     *   status?: string,
+     *   own?: bool,
+     *   user_id?: int,
+     *   owner_user_id?: int,
+     *   overdue?: bool,
+     *   from?: string,
+     *   to?: string,
+     *   scale?: string,
+     *   today?: string
+     * } $filter
+     * @return array{
+     *   from: string,
+     *   to: string,
+     *   scale: string,
+     *   status: string,
+     *   owner_user_id: int,
+     *   own: bool,
+     *   overdue: bool,
+     *   today: string,
+     *   total: int,
+     *   limited: bool,
+     *   limit: int,
+     *   columns: list<array{key: string, label: string, start: string, end: string}>,
+     *   rows: list<array<string, mixed>>,
+     *   owners: list<array{id: int, label: string}>
+     * }
+     */
+    public static function overview(array $filter = []): array
+    {
+        $today = OrderJobService::calendarDay((string) ($filter['today'] ?? ''));
+        if ($today === '') {
+            $today = date('Y-m-d');
+        }
+        [$from, $to] = self::periodBounds(
+            (string) ($filter['from'] ?? ''),
+            (string) ($filter['to'] ?? ''),
+            $today
+        );
+        $scale = self::normalizeScale((string) ($filter['scale'] ?? ''));
+        $status = OrderJobService::normalizeStatusFilter((string) ($filter['status'] ?? ''));
+        $own = !empty($filter['own']);
+        $userId = (int) ($filter['user_id'] ?? 0);
+        $ownerUserId = max(0, (int) ($filter['owner_user_id'] ?? 0));
+        if ($own) {
+            $ownerUserId = $userId > 0 ? $userId : 0;
+        }
+        $overdueOnly = !empty($filter['overdue']);
+
+        $empty = [
+            'from' => $from,
+            'to' => $to,
+            'scale' => $scale,
+            'status' => $status,
+            'owner_user_id' => $ownerUserId,
+            'own' => $own,
+            'overdue' => $overdueOnly,
+            'today' => $today,
+            'total' => 0,
+            'limited' => false,
+            'limit' => self::VIEW_LIMIT,
+            'columns' => self::axisColumns($from, $to, $scale),
+            'rows' => [],
+            'owners' => [],
+        ];
+
+        $jobs = OrderJobService::listJobs([
+            'own' => $own,
+            'user_id' => $userId,
+            'today' => $today,
+        ]);
+        $owners = self::ownerChoices($jobs);
+        $starts = self::startDates(array_map(
+            static fn (array $job): int => (int) ($job['id'] ?? 0),
+            $jobs
+        ));
+
+        $matched = [];
+        foreach ($jobs as $job) {
+            if (!is_array($job)) {
+                continue;
+            }
+            $jobId = (int) ($job['id'] ?? 0);
+            if ($jobId < 1) {
+                continue;
+            }
+            $jobStatus = (string) ($job['fulfillment_status'] ?? '');
+            if ($status !== '' && $jobStatus !== $status) {
+                continue;
+            }
+            $jobOwner = (int) ($job['owner_user_id'] ?? 0);
+            if ($ownerUserId > 0 && $jobOwner !== $ownerUserId) {
+                continue;
+            }
+            if ($overdueOnly && empty($job['overdue'])) {
+                continue;
+            }
+
+            $start = $starts[$jobId] ?? '';
+            $due = OrderJobService::calendarDay((string) ($job['due_date'] ?? ''));
+            $bar = self::barFromDates($start, $due, '', $jobStatus, $today);
+            if (!self::visibleInPeriod($bar, $from, $to)) {
+                continue;
+            }
+
+            $title = trim((string) ($job['title'] ?? ''));
+            $number = trim((string) ($job['number'] ?? ''));
+            $label = $title !== '' ? $title : ($number !== '' ? $number : 'Auftrag');
+            $place = self::placeOnAxis($bar, $empty['columns']);
+            $matched[] = [
+                'id' => $jobId,
+                'label' => $label,
+                'number' => $number,
+                'title' => $title,
+                'start_date' => $bar['start_date'],
+                'due_date' => $bar['due_date'],
+                'fulfillment_status' => $jobStatus,
+                'status_label' => (string) ($job['status_label'] ?? ''),
+                'owner_user_id' => $jobOwner,
+                'owner' => (string) ($job['owner'] ?? ''),
+                'shape' => $bar['shape'],
+                'marker_date' => $bar['marker_date'],
+                'hint' => $bar['hint'],
+                'overdue' => $bar['overdue'],
+                'overdue_label' => $bar['overdue_label'],
+                'offset' => $place['offset'],
+                'span' => $place['span'],
+            ];
+        }
+
+        usort($matched, static function (array $left, array $right): int {
+            $leftDue = (string) ($left['due_date'] ?? '');
+            $rightDue = (string) ($right['due_date'] ?? '');
+            if ($leftDue === '' && $rightDue !== '') {
+                return 1;
+            }
+            if ($rightDue === '' && $leftDue !== '') {
+                return -1;
+            }
+            $byDue = $leftDue <=> $rightDue;
+            if ($byDue !== 0) {
+                return $byDue;
+            }
+
+            return ((int) ($left['id'] ?? 0)) <=> ((int) ($right['id'] ?? 0));
+        });
+
+        $total = count($matched);
+        $limited = $total > self::VIEW_LIMIT;
+
+        return [
+            'from' => $from,
+            'to' => $to,
+            'scale' => $scale,
+            'status' => $status,
+            'owner_user_id' => $ownerUserId,
+            'own' => $own,
+            'overdue' => $overdueOnly,
+            'today' => $today,
+            'total' => $total,
+            'limited' => $limited,
+            'limit' => self::VIEW_LIMIT,
+            'columns' => $empty['columns'],
+            'rows' => $limited ? [] : $matched,
+            'owners' => $owners,
+        ];
+    }
+
+    public static function normalizeScale(string $scale): string
+    {
+        return strtolower(trim($scale)) === 'woche' ? 'woche' : 'tag';
+    }
+
+    /**
+     * @return array{0: string, 1: string}
+     */
+    public static function periodBounds(string $from, string $to, string $today): array
+    {
+        $day = OrderJobService::calendarDay($today);
+        if ($day === '') {
+            $day = date('Y-m-d');
+        }
+        $monthStart = substr($day, 0, 7) . '-01';
+        $monthEnd = (new DateTimeImmutable($monthStart))->modify('last day of this month')->format('Y-m-d');
+        $start = OrderJobService::calendarDay($from);
+        $end = OrderJobService::calendarDay($to);
+        if ($start === '' && $end === '') {
+            return [$monthStart, $monthEnd];
+        }
+        if ($start === '') {
+            $start = $end;
+        }
+        if ($end === '') {
+            $end = $start;
+        }
+        if ($start > $end) {
+            return [$end, $start];
+        }
+
+        return [$start, $end];
+    }
+
+    /**
+     * @return list<array{key: string, label: string, start: string, end: string}>
+     */
+    public static function axisColumns(string $from, string $to, string $scale): array
+    {
+        $start = OrderJobService::calendarDay($from);
+        $end = OrderJobService::calendarDay($to);
+        if ($start === '' || $end === '' || $start > $end) {
+            return [];
+        }
+        $scale = self::normalizeScale($scale);
+        $columns = [];
+        if ($scale === 'woche') {
+            $cursor = new DateTimeImmutable($start);
+            $isoDow = (int) $cursor->format('N');
+            if ($isoDow > 1) {
+                $cursor = $cursor->modify('-' . ($isoDow - 1) . ' days');
+            }
+            $limit = new DateTimeImmutable($end);
+            while ($cursor <= $limit) {
+                $weekStart = $cursor->format('Y-m-d');
+                $weekEnd = $cursor->modify('+6 days')->format('Y-m-d');
+                $columns[] = [
+                    'key' => $weekStart,
+                    'label' => 'KW ' . $cursor->format('W'),
+                    'start' => $weekStart,
+                    'end' => $weekEnd,
+                ];
+                $cursor = $cursor->modify('+7 days');
+            }
+
+            return $columns;
+        }
+
+        $sameMonth = substr($start, 0, 7) === substr($end, 0, 7);
+        $cursor = new DateTimeImmutable($start);
+        $limit = new DateTimeImmutable($end);
+        while ($cursor <= $limit) {
+            $day = $cursor->format('Y-m-d');
+            $columns[] = [
+                'key' => $day,
+                'label' => $sameMonth ? (string) ((int) $cursor->format('j')) : $cursor->format('d.m.'),
+                'start' => $day,
+                'end' => $day,
+            ];
+            $cursor = $cursor->modify('+1 day');
+        }
+
+        return $columns;
+    }
+
+    /**
+     * @param array{shape?: string, start_date?: string, due_date?: string, marker_date?: string} $bar
+     */
+    private static function visibleInPeriod(array $bar, string $from, string $to): bool
+    {
+        $shape = (string) ($bar['shape'] ?? '');
+        if ($shape === 'none') {
+            return true;
+        }
+        if ($shape === 'marker') {
+            $marker = OrderJobService::calendarDay((string) ($bar['marker_date'] ?? ''));
+
+            return $marker !== '' && $marker >= $from && $marker <= $to;
+        }
+        $start = OrderJobService::calendarDay((string) ($bar['start_date'] ?? ''));
+        $due = OrderJobService::calendarDay((string) ($bar['due_date'] ?? ''));
+        if ($start === '' || $due === '') {
+            return false;
+        }
+
+        return $start <= $to && $due >= $from;
+    }
+
+    /**
+     * @param array{shape?: string, start_date?: string, due_date?: string, marker_date?: string} $bar
+     * @param list<array{key: string, label: string, start: string, end: string}> $columns
+     * @return array{offset: int, span: int}
+     */
+    private static function placeOnAxis(array $bar, array $columns): array
+    {
+        $shape = (string) ($bar['shape'] ?? '');
+        if ($shape === 'marker') {
+            $rangeStart = OrderJobService::calendarDay((string) ($bar['marker_date'] ?? ''));
+            $rangeEnd = $rangeStart;
+        } elseif ($shape === 'bar') {
+            $rangeStart = OrderJobService::calendarDay((string) ($bar['start_date'] ?? ''));
+            $rangeEnd = OrderJobService::calendarDay((string) ($bar['due_date'] ?? ''));
+        } else {
+            return ['offset' => 0, 'span' => 0];
+        }
+        if ($rangeStart === '' || $rangeEnd === '' || $columns === []) {
+            return ['offset' => 0, 'span' => 0];
+        }
+
+        $offset = 0;
+        $span = 0;
+        foreach ($columns as $index => $column) {
+            $colStart = (string) ($column['start'] ?? '');
+            $colEnd = (string) ($column['end'] ?? '');
+            if ($colStart === '' || $colEnd === '') {
+                continue;
+            }
+            if ($rangeStart <= $colEnd && $rangeEnd >= $colStart) {
+                if ($offset === 0) {
+                    $offset = $index + 1;
+                }
+                $span++;
+            }
+        }
+
+        return ['offset' => $offset, 'span' => $span];
+    }
+
+    /**
+     * @param list<array<string, mixed>> $jobs
+     * @return list<array{id: int, label: string}>
+     */
+    private static function ownerChoices(array $jobs): array
+    {
+        $owners = [];
+        foreach ($jobs as $job) {
+            if (!is_array($job)) {
+                continue;
+            }
+            $id = (int) ($job['owner_user_id'] ?? 0);
+            $label = trim((string) ($job['owner'] ?? ''));
+            if ($id < 1 || $label === '' || isset($owners[$id])) {
+                continue;
+            }
+            $owners[$id] = ['id' => $id, 'label' => $label];
+        }
+        $list = array_values($owners);
+        usort($list, static fn (array $a, array $b): int => strcasecmp($a['label'], $b['label']));
+
+        return $list;
+    }
+
+    /**
+     * @param list<int> $ids
+     * @return array<int, string>
+     */
+    private static function startDates(array $ids): array
+    {
+        $ids = array_values(array_unique(array_filter(
+            array_map(static fn (int $id): int => $id, $ids),
+            static fn (int $id): bool => $id > 0
+        )));
+        if ($ids === [] || !OrderJobRepository::scheduleReady()) {
+            return [];
+        }
+
+        $placeholders = implode(',', array_fill(0, count($ids), '?'));
+        try {
+            $stmt = Database::pdo()->prepare(
+                'SELECT id, start_date FROM dg_order_jobs WHERE id IN (' . $placeholders . ')'
+            );
+            $stmt->execute($ids);
+        } catch (Throwable) {
+            return [];
+        }
+
+        $starts = [];
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $id = (int) ($row['id'] ?? 0);
+            if ($id < 1) {
+                continue;
+            }
+            $starts[$id] = OrderJobService::calendarDay((string) ($row['start_date'] ?? ''));
+        }
+
+        return $starts;
+    }
+
     private static function postedDay(string $value, string $label): string
     {
         $value = trim($value);

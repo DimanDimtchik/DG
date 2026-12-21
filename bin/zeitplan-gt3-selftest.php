@@ -85,8 +85,8 @@ assertGt3(str_contains($view, 'dg-form-actions'), 'Speichern steht in der Aktion
 assertGt3(!preg_match('/\bGT\d/', $view), 'Akte ohne Plan-Codes');
 
 $zeitplan = (string) file_get_contents($root . '/views/modules/auftraege-zeitplan.php');
-assertGt3(!str_contains($zeitplan, 'dg-gantt'), 'Übersicht zeichnet noch kein Diagramm');
-assertGt3(!str_contains($zeitplan, 'listJobs'), 'Übersicht liest noch keine Vorgänge');
+assertGt3(str_contains($zeitplan, 'Beginn'), 'Übersicht zeigt den Beginn');
+assertGt3(!str_contains($zeitplan, 'dg_order_job_steps'), 'Übersicht liest noch keine Schritte');
 
 $index = (string) file_get_contents($root . '/index.php');
 assertGt3(str_contains($index, 'order_job_schedule_save'), 'Routing speichert den Zeitraum');

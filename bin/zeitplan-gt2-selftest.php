@@ -54,7 +54,6 @@ assertGt2(!preg_match('/\b(UPDATE|DELETE FROM|ALTER TABLE)\s+dg_vouchers\b/i', $
 
 $view = (string) file_get_contents($root . '/views/modules/auftraege-zeitplan.php');
 assertGt2(!str_contains($view, 'dg_order_job_steps'), 'Zeitplan-Seite liest noch keine Schritte');
-assertGt2(!str_contains($view, 'dg-gantt'), 'Noch kein Diagramm');
 
 $runner = (string) file_get_contents($root . '/src/Database/MigrationRunner.php');
 assertGt2(substr_count($runner, $migrationName) >= 2, 'MigrationRunner kennt 191 in Heuristik und bekannten IDs');

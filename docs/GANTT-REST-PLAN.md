@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: zweites Auftragsprodukt · Scrum · MES/SPS · automatische Disposition · Ressourcenausgleich · kritischer Pfad · Basisplan · Druck/PDF · Kunden-Zeitplan · Abhängigkeit über zwei Aufträge · stilles Buchen · DATEV/ELSTER ändern.
 
-Stand: **2026-12-21** — **GT0 ✅** (Plan). **GT1 ✅** Schalter, Menü, Recht. **GT2 ✅** Schema Beginn, Schritte, Abhängigkeiten (`191_order_job_schedule.sql`). **GT3 ✅** Balken lesen und Vorgangsbalken setzen. Nächste ID: **GT4**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. Die Serie AB baut den Gantt nicht.
+Stand: **2026-12-21** — **GT0 ✅** (Plan). **GT1 ✅** Schalter, Menü, Recht. **GT2 ✅** Schema Beginn, Schritte, Abhängigkeiten (`191_order_job_schedule.sql`). **GT3 ✅** Balken lesen und Vorgangsbalken setzen. **GT4 ✅** Übersicht mehrerer Vorgänge. Nächste ID: **GT5**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. Die Serie AB baut den Gantt nicht.
 
 ---
 
@@ -66,7 +66,7 @@ Der Zeitplan bucht nicht, ändert keinen Belegstatus und schreibt weder Lieferda
 | GT1 | [x] 2026-12-21 Schalter, Menü, Recht — noch ohne Diagramm |
 | GT2 | [x] 2026-12-21 Schema Beginn, Schritte, Abhängigkeiten, Migration `191_order_job_schedule.sql` |
 | GT3 | [x] 2026-12-21 Balken lesen und Vorgangsbalken setzen |
-| GT4 | [ ] Übersicht mehrerer Vorgänge |
+| GT4 | [x] 2026-12-21 Übersicht mehrerer Vorgänge |
 | GT5 | [ ] Schritte am Vorgang pflegen und als Balken zeigen |
 | GT6 | [ ] Abhängigkeit Ende vor Anfang, Kreis ablehnen |
 | GT7 | [ ] Meilenstein- und Einsatzmarken, nur lesen |
