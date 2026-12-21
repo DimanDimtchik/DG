@@ -12,6 +12,18 @@ $pageTitle = 'Anmelden &ndash; ' . App::config('crm_name');
 <body class="dg-login-page">
   <div class="dg-login">
     <div class="dg-login__card">
+      <?php
+        $localeReturn = '/login';
+        $loginContinueQuery = trim((string) ($_GET['continue'] ?? ''));
+        if ($loginContinueQuery !== '') {
+            $localeReturn .= '?continue=' . rawurlencode($loginContinueQuery);
+        }
+        View::partial('partials/ui-locale-form', [
+            'localeFormVariant' => 'login',
+            'localeReturn' => $localeReturn,
+        ]);
+      ?>
+
       <div class="dg-login__brand">
         <img class="dg-login__logo <?= View::escape(AppearanceSettings::logoShapeClass()) ?>" src="<?= View::escape(AppearanceSettings::logoUrl()) ?>" alt="<?= View::escape(AppearanceSettings::logoAlt()) ?>">
         <div>

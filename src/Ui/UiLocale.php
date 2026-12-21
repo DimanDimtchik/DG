@@ -6,13 +6,16 @@ declare(strict_types=1);
  *
  * Reihenfolge: Benutzer, sonst Cookie vor dem Login, sonst Instanzstandard.
  * Fehlende Übersetzung zeigt den deutschen Text. Der Schlüssel erscheint nicht.
- * Speichern der Wahl folgt später. Datum bleibt unberührt.
+ * Speichern der Wahl: Cookie immer, Benutzerkonto wenn angemeldet.
+ * Datum bleibt unberührt.
  */
 final class UiLocale
 {
     public const DEFAULT = 'de';
 
     public const COOKIE = 'dg_ui_locale';
+
+    public const SESSION_CHOICE = 'dg_ui_locale_choice';
 
     /** @var list<string> */
     public const SUPPORTED = ['de', 'en'];
@@ -77,6 +80,9 @@ final class UiLocale
             if ($user !== null) {
                 $loggedIn = true;
                 $userLocale = self::storedUserLocale($user->id);
+                if ($userLocale === null && ($user->id < 1 || !Database::isConfigured())) {
+                    $userLocale = self::sessionChoice();
+                }
             }
         } catch (Throwable) {
             $loggedIn = false;
@@ -147,6 +153,84 @@ final class UiLocale
         return $locale;
     }
 
+    /**
+     * Speichert die Oberflächensprache. Cookie gilt vor dem Login.
+     * Angemeldet zusätzlich am Benutzer, bei Datei-Login und Support in der Session.
+     */
+    public static function saveChoice(?string $locale): bool
+    {
+        $normalized = self::normalize($locale);
+        if ($normalized === null) {
+            return false;
+        }
+
+        self::rememberCookie($normalized);
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            $_SESSION[self::SESSION_CHOICE] = $normalized;
+        }
+
+        try {
+            $support = class_exists('SupportSession') && SupportSession::isActive();
+            $user = AuthService::user();
+            if (!$support && $user !== null && $user->id > 0) {
+                self::persistUserLocale($user->id, $normalized);
+            }
+        } catch (Throwable) {
+            // Cookie und Session halten die Wahl, auch wenn das Konto gerade nicht schreibbar ist.
+        }
+
+        self::use($normalized);
+
+        return true;
+    }
+
+    public static function rememberCookie(string $locale): void
+    {
+        $normalized = self::normalize($locale) ?? self::DEFAULT;
+        $secure = class_exists('App') ? App::isHttpsRequest() : (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+        if (!headers_sent()) {
+            setcookie(self::COOKIE, $normalized, [
+                'expires' => time() + 365 * 86400,
+                'path' => '/',
+                'secure' => $secure,
+                'httponly' => true,
+                'samesite' => 'Lax',
+            ]);
+        }
+        $_COOKIE[self::COOKIE] = $normalized;
+    }
+
+    public static function forgetSessionChoice(): void
+    {
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            unset($_SESSION[self::SESSION_CHOICE]);
+        }
+    }
+
+    /**
+     * Nur eigene Pfade. Sonst Login oder App.
+     */
+    public static function safeReturnPath(?string $candidate, bool $loggedIn): string
+    {
+        $fallback = $loggedIn ? '/app' : '/login';
+        if ($candidate === null) {
+            return $fallback;
+        }
+        $candidate = trim($candidate);
+        if ($candidate === '' || !str_starts_with($candidate, '/') || str_starts_with($candidate, '//')) {
+            return $fallback;
+        }
+        if (str_contains($candidate, '\\') || preg_match('/[\x00-\x1f]/', $candidate) === 1) {
+            return $fallback;
+        }
+        $path = parse_url($candidate, PHP_URL_PATH);
+        if (!is_string($path) || $path === '' || !str_starts_with($path, '/') || str_starts_with($path, '//')) {
+            return $fallback;
+        }
+
+        return $candidate;
+    }
+
     public static function storedUserLocale(int $userId): ?string
     {
         if ($userId < 1) {
@@ -182,6 +266,31 @@ final class UiLocale
         }
 
         return self::normalize(isset($record['ui_locale']) ? (string) $record['ui_locale'] : null);
+    }
+
+    private static function sessionChoice(): ?string
+    {
+        if (session_status() !== PHP_SESSION_ACTIVE || !isset($_SESSION[self::SESSION_CHOICE])) {
+            return null;
+        }
+
+        return self::normalize((string) $_SESSION[self::SESSION_CHOICE]);
+    }
+
+    private static function persistUserLocale(int $userId, string $locale): void
+    {
+        if ($userId < 1 || !Database::isConfigured()) {
+            return;
+        }
+
+        MigrationRunner::runPending();
+        $stmt = Database::pdo()->prepare(
+            'UPDATE dg_users SET ui_locale = :ui_locale WHERE id = :id'
+        );
+        $stmt->execute([
+            'ui_locale' => $locale,
+            'id' => $userId,
+        ]);
     }
 
     private static function lookup(string $locale, string $key): ?string

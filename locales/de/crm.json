@@ -1,4 +1,11 @@
 {
   "crm.catalog.ready": "Katalog geladen",
-  "crm.catalog.fallback": "Deutsch"
+  "crm.catalog.fallback": "Deutsch",
+  "crm.locale.label": "Sprache",
+  "crm.locale.de": "Deutsch",
+  "crm.locale.en": "English",
+  "crm.locale.apply": "Übernehmen",
+  "crm.locale.saved": "Sprache gespeichert.",
+  "crm.locale.invalid": "Diese Sprache ist nicht verfügbar.",
+  "crm.locale.csrf": "Sitzung abgelaufen. Bitte erneut versuchen."
 }

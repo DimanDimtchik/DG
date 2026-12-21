@@ -21,6 +21,8 @@ $readOnly = RoleResolver::isCustomer($user);
     <div class="dg-flash dg-flash--warning">Als Kunde sehen Sie nur Ihr Profil. Änderungen an Geschäftsdaten bitte an uns richten.</div>
   <?php endif; ?>
 
+  <?php View::render('partials/flash', ['flash' => $flash ?? null]); ?>
+
   <div class="dg-panel">
     <dl class="dg-dl">
       <dt>Benutzername</dt>
@@ -32,5 +34,12 @@ $readOnly = RoleResolver::isCustomer($user);
       <dt>Rolle</dt>
       <dd><?= View::escape(RoleResolver::roleLabel($user)) ?></dd>
     </dl>
+  </div>
+
+  <div class="dg-panel dg-mt-4">
+    <?php View::partial('partials/ui-locale-form', [
+        'localeFormVariant' => 'profile',
+        'localeReturn' => '/app?area=profile',
+    ]); ?>
   </div>
 </div>
