@@ -94,7 +94,7 @@ final class OrderFulfillmentSettings
     private const ACCEPTANCE_PER_STATUS_MAX = 50;
 
     /**
-     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, labor_rate: string}
+     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, labor_rate: string, status_catalog: list<array<string, mixed>>, acceptance_templates: list<array<string, mixed>>}
      */
     public static function defaults(): array
     {
@@ -114,6 +114,8 @@ final class OrderFulfillmentSettings
             ],
             'board_columns' => self::BOARD_COLUMN_KEYS,
             'labor_rate' => '',
+            'status_catalog' => [],
+            'acceptance_templates' => [],
         ];
     }
 
