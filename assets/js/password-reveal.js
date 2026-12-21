@@ -46,6 +46,14 @@
     return svg;
   }
 
+  function passwordLabel(show) {
+    const texts = window.dgUiText || {};
+    if (show) {
+      return texts.passwordHide || 'Passwort verbergen';
+    }
+    return texts.passwordShow || 'Passwort anzeigen';
+  }
+
   function createToggle(id) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -53,8 +61,8 @@
     button.setAttribute('data-password-toggle', '');
     button.setAttribute('aria-controls', id);
     button.setAttribute('aria-pressed', 'false');
-    button.setAttribute('aria-label', 'Passwort anzeigen');
-    button.setAttribute('title', 'Passwort anzeigen');
+    button.setAttribute('aria-label', passwordLabel(false));
+    button.setAttribute('title', passwordLabel(false));
     button.appendChild(iconSvg('show', false));
     button.appendChild(iconSvg('hide', true));
     return button;
@@ -106,7 +114,7 @@
   function setVisible(input, toggle, show) {
     input.type = show ? 'text' : 'password';
     toggle.setAttribute('aria-pressed', show ? 'true' : 'false');
-    const label = show ? 'Passwort verbergen' : 'Passwort anzeigen';
+    const label = passwordLabel(show);
     toggle.setAttribute('aria-label', label);
     toggle.setAttribute('title', label);
 

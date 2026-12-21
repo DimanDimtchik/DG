@@ -7,31 +7,31 @@ $readOnly = RoleResolver::isCustomer($user);
     <?php if (!$readOnly) : ?>
       <?php View::partial('partials/back-nav', [
           'href' => '/app',
-          'label' => 'Zurück zum Dashboard',
+          'label' => UiLocale::text('crm.profile.back', 'Zurück zum Dashboard'),
       ]); ?>
     <?php endif; ?>
-    <h1 class="dg-page-title">Mein Profil</h1>
+    <h1 class="dg-page-title"><?= View::escape(UiLocale::text('crm.profile.title', 'Mein Profil')) ?></h1>
     <p class="dg-lead">
       <?= View::escape($user->displayName) ?> · <?= View::escape(RoleResolver::roleLabel($user)) ?>
-      <?php if ($readOnly) : ?> · Nur Lesezugriff<?php endif; ?>
+      <?php if ($readOnly) : ?> · <?= View::escape(UiLocale::text('crm.profile.readonly', 'Nur Lesezugriff')) ?><?php endif; ?>
     </p>
   </header>
 
   <?php if ($readOnly) : ?>
-    <div class="dg-flash dg-flash--warning">Als Kunde sehen Sie nur Ihr Profil. Änderungen an Geschäftsdaten bitte an uns richten.</div>
+    <div class="dg-flash dg-flash--warning"><?= View::escape(UiLocale::text('crm.profile.readonly_note', 'Als Kunde sehen Sie nur Ihr Profil. Änderungen an Geschäftsdaten bitte an uns richten.')) ?></div>
   <?php endif; ?>
 
   <?php View::render('partials/flash', ['flash' => $flash ?? null]); ?>
 
   <div class="dg-panel">
     <dl class="dg-dl">
-      <dt>Benutzername</dt>
+      <dt><?= View::escape(UiLocale::text('crm.profile.username', 'Benutzername')) ?></dt>
       <dd><?= View::escape($user->username) ?></dd>
-      <dt>Anzeigename</dt>
+      <dt><?= View::escape(UiLocale::text('crm.profile.display_name', 'Anzeigename')) ?></dt>
       <dd><?= View::escape($user->displayName) ?></dd>
-      <dt>E-Mail</dt>
+      <dt><?= View::escape(UiLocale::text('crm.profile.email', 'E-Mail')) ?></dt>
       <dd><?= View::escape($user->email !== '' ? $user->email : '—') ?></dd>
-      <dt>Rolle</dt>
+      <dt><?= View::escape(UiLocale::text('crm.profile.role', 'Rolle')) ?></dt>
       <dd><?= View::escape(RoleResolver::roleLabel($user)) ?></dd>
     </dl>
   </div>

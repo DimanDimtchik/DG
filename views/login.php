@@ -1,7 +1,7 @@
 <?php
 /** @var string|null $error */
 /** @var array{type: string, message: string}|null $flash */
-$pageTitle = 'Anmelden &ndash; ' . App::config('crm_name');
+$pageTitle = UiLocale::text('crm.login.title', 'Anmelden') . ' – ' . App::config('crm_name');
 ?>
 <!DOCTYPE html>
 <html lang="de">
@@ -28,7 +28,7 @@ $pageTitle = 'Anmelden &ndash; ' . App::config('crm_name');
         <img class="dg-login__logo <?= View::escape(AppearanceSettings::logoShapeClass()) ?>" src="<?= View::escape(AppearanceSettings::logoUrl()) ?>" alt="<?= View::escape(AppearanceSettings::logoAlt()) ?>">
         <div>
           <h1><?= View::escape((string) App::config('crm_name')) ?></h1>
-          <span>CRM-Anmeldung</span>
+          <span><?= View::escape(UiLocale::text('crm.login.subtitle', 'CRM-Anmeldung')) ?></span>
         </div>
       </div>
 
@@ -58,11 +58,11 @@ $pageTitle = 'Anmelden &ndash; ' . App::config('crm_name');
           <input type="hidden" name="continue" value="<?= View::escape($loginContinue) ?>">
         <?php endif; ?>
         <label>
-          <span class="dg-login__label">Benutzername oder E-Mail</span>
+          <span class="dg-login__label"><?= View::escape(UiLocale::text('crm.login.user', 'Benutzername oder E-Mail')) ?></span>
           <input type="text" name="username" autocomplete="username email" required autofocus>
         </label>
         <label>
-          <span class="dg-login__label">Passwort</span>
+          <span class="dg-login__label"><?= View::escape(UiLocale::text('crm.login.password', 'Passwort')) ?></span>
           <div class="dg-password-field">
             <input id="dg-login-password" type="password" name="password" autocomplete="current-password" required>
             <button
@@ -71,8 +71,8 @@ $pageTitle = 'Anmelden &ndash; ' . App::config('crm_name');
               data-password-toggle
               aria-controls="dg-login-password"
               aria-pressed="false"
-              aria-label="Passwort anzeigen"
-              title="Passwort anzeigen"
+              aria-label="<?= View::escape(UiLocale::text('crm.password.show', 'Passwort anzeigen')) ?>"
+              title="<?= View::escape(UiLocale::text('crm.password.show', 'Passwort anzeigen')) ?>"
             >
               <svg class="dg-password-field__icon dg-password-field__icon--show" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path fill="currentColor" d="M12 5c-5.05 0-9.09 3.11-10.7 7.5C2.91 16.89 6.95 20 12 20s9.09-3.11 10.7-7.5C21.09 8.11 17.05 5 12 5zm0 12.5A5 5 0 1 1 12 7.5a5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
@@ -83,12 +83,12 @@ $pageTitle = 'Anmelden &ndash; ' . App::config('crm_name');
             </button>
           </div>
         </label>
-        <button type="submit" class="dg-button dg-button--primary">Anmelden</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= View::escape(UiLocale::text('crm.login.submit', 'Anmelden')) ?></button>
       </form>
       <p class="dg-login__footer">
-        <a href="/passwort-vergessen">Passwort vergessen?</a>
+        <a href="/passwort-vergessen"><?= View::escape(UiLocale::text('crm.login.forgot', 'Passwort vergessen?')) ?></a>
         &middot;
-        <a href="/register">Als Kunde registrieren</a>
+        <a href="/register"><?= View::escape(UiLocale::text('crm.login.register', 'Als Kunde registrieren')) ?></a>
       </p>
     </div>
   </div>

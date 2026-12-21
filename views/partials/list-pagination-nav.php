@@ -41,12 +41,12 @@ $buildUrl = static function (int $paged) use ($listPage, $perPageKey, $extraQuer
     return '/app?' . http_build_query($params);
 };
 ?>
-<nav class="dg-pagination" aria-label="Seiten">
+<nav class="dg-pagination" aria-label="<?= View::escape(UiLocale::text('crm.nav.pages', 'Seiten')) ?>">
   <?php if ($pageNum > 1) : ?>
-    <a href="<?= View::escape($buildUrl($pageNum - 1)) ?>">&laquo; Zurück</a>
+    <a href="<?= View::escape($buildUrl($pageNum - 1)) ?>">&laquo; <?= View::escape(UiLocale::text('crm.action.back', 'Zurück')) ?></a>
   <?php endif; ?>
-  <span>Seite <?= $pageNum ?> von <?= $totalPages ?></span>
+  <span><?= View::escape(UiLocale::tf('crm.nav.page_of', ['page' => (string) $pageNum, 'pages' => (string) $totalPages], 'Seite ' . $pageNum . ' von ' . $totalPages)) ?></span>
   <?php if ($pageNum < $totalPages) : ?>
-    <a href="<?= View::escape($buildUrl($pageNum + 1)) ?>">Weiter &raquo;</a>
+    <a href="<?= View::escape($buildUrl($pageNum + 1)) ?>"><?= View::escape(UiLocale::text('crm.action.next', 'Weiter')) ?> &raquo;</a>
   <?php endif; ?>
 </nav>

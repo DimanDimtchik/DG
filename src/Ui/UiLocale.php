@@ -140,6 +140,99 @@ final class UiLocale
         return '';
     }
 
+    /**
+     * Katalogtext mit deutschem Rückfall aus dem Aufrufer.
+     * Fehlt der Schlüssel, erscheint der übergebene deutsche Text, nie der Schlüssel.
+     */
+    public static function text(string $key, string $german = ''): string
+    {
+        $shown = self::t($key);
+        if ($shown !== '') {
+            return $shown;
+        }
+
+        return $german;
+    }
+
+    /**
+     * Katalogtext mit Platzhaltern `{name}`.
+     *
+     * @param array<string, scalar|null> $vars
+     */
+    public static function tf(string $key, array $vars, string $german = ''): string
+    {
+        $text = self::text($key, $german);
+        foreach ($vars as $name => $value) {
+            if (!is_string($name) || $name === '') {
+                continue;
+            }
+            $text = str_replace('{' . $name . '}', (string) $value, $text);
+        }
+
+        return $text;
+    }
+
+    /** Katalogtext einer Sprache, ohne Oberflächenwahl. */
+    public static function catalogText(string $locale, string $key): string
+    {
+        $locale = self::normalize($locale) ?? self::DEFAULT;
+        $text = self::lookup($locale, trim($key));
+
+        return $text ?? '';
+    }
+
+    /**
+     * Seitentitel des Rahmens. Stimmt der deutsche Titel mit einem Menü- oder Rahmentitel überein,
+     * folgt er der Oberflächensprache. Andere Titel bleiben, bis die Masken folgen.
+     */
+    public static function frameTitle(string $title, string $pageSlug = ''): string
+    {
+        $keys = [];
+        if ($pageSlug !== '') {
+            $keys[] = 'crm.menu.' . $pageSlug;
+        }
+        $keys[] = 'crm.menu.dashboard';
+        $keys[] = 'crm.menu.artikel';
+        $keys[] = 'crm.profile.title';
+        $keys[] = 'crm.settings.title';
+        $keys[] = 'crm.title.articles';
+
+        foreach ($keys as $key) {
+            $german = self::catalogText(self::DEFAULT, $key);
+            if ($german !== '' && $title === $german) {
+                return self::text($key, $title);
+            }
+        }
+
+        return $title;
+    }
+
+    /**
+     * Menüwort. Der Slug gilt, wenn der deutsche Katalogtext zum sichtbaren Wort passt.
+     * Sonst zählt das deutsche Wort, falls ein eigener Schlüssel denselben Wortlaut hat.
+     */
+    public static function menuLabel(string $slug, string $german): string
+    {
+        $slug = trim($slug);
+        $bySlug = $slug !== '' ? 'crm.menu.' . $slug : '';
+        if ($bySlug !== '') {
+            $catalogGerman = self::catalogText(self::DEFAULT, $bySlug);
+            if ($catalogGerman !== '' && ($german === '' || $catalogGerman === $german)) {
+                return self::text($bySlug, $german !== '' ? $german : $catalogGerman);
+            }
+        }
+
+        if ($german !== '' && $german === self::catalogText(self::DEFAULT, 'crm.menu.artikel')) {
+            return self::text('crm.menu.artikel', $german);
+        }
+
+        if ($bySlug !== '' && self::catalogText(self::DEFAULT, $bySlug) !== '') {
+            return self::text($bySlug, $german);
+        }
+
+        return $german;
+    }
+
     public static function normalize(?string $locale): ?string
     {
         if ($locale === null) {

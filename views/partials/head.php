@@ -21,6 +21,12 @@
   <?php endif; ?>
   <link rel="stylesheet" href="<?= View::escape(Asset::crmStylesheetUrl()) ?>">
   <style>:root { --dg-font: <?= htmlspecialchars($uiFontFamily, ENT_QUOTES, 'UTF-8') ?>; <?= CrmFrontendTheme::rootDeclarations() ?> }</style>
+  <script>
+    window.dgUiText = {
+      passwordShow: <?= json_encode(View::text('crm.password.show', 'Passwort anzeigen'), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) ?>,
+      passwordHide: <?= json_encode(View::text('crm.password.hide', 'Passwort verbergen'), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) ?>
+    };
+  </script>
   <script src="<?= View::escape(Asset::url('/assets/js/password-reveal.js')) ?>" defer></script>
   <script src="<?= View::escape(Asset::url('/assets/js/date-de.js')) ?>"></script>
   <script src="<?= View::escape(Asset::url('/assets/js/ui-locale.js')) ?>" defer></script>

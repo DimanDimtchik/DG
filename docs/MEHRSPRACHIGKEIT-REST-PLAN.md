@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md).  
 > **Nicht** diese Serie: DATEV/EXTF · ELSTER-XML · Mobile-App · Cloud-Übersetzer · freie Notizen und Mailtexte automatisch übersetzen.
 
-Stand: **2026-12-21** — **ML0 ✅** · **ML1 ✅** · **ML2 ✅** · **ML3 ✅** (Widget, Login, Profil, Speichern). Nächste ID: **ML4**. Datumshelfer DF2 und Serie DF0–DF7 stehen.
+Stand: **2026-12-21** — **ML0 ✅** · **ML1 ✅** · **ML2 ✅** · **ML3 ✅** · **ML4 ✅** (Rahmen auf Kataloge). Nächste ID: **ML5**. Datumshelfer DF2 und Serie DF0–DF7 stehen.
 
 ---
 
@@ -61,7 +61,7 @@ Sichtbar geschützt, auch in anderer Sprache: Name, Betrag, IBAN, Belegnummer, S
 | ML1 | [x] 2026-12-21 Bestand: UI-Texte, Druck, Mails, geschützte Werte |
 | ML2 | [x] 2026-12-21 Katalog laden, Sprache ermitteln, Fallback Deutsch |
 | ML3 | [x] 2026-12-21 Widget, Login, Profil, Speichern je Benutzer |
-| ML4 | [ ] Rahmen übersetzen: Menü, Buttons, Login, Profil · Kataloge `de` + `en` |
+| ML4 | [x] 2026-12-21 Rahmen übersetzen: Menü, Buttons, Login, Profil · Kataloge `de` + `en` |
 | ML5 | [ ] `lang` und `translate="no"` |
 | ML6 | [ ] Übrige CRM-Masken |
 | ML7 | [ ] Dokumentsprache: Instanz, Kontakt, Beleg |
@@ -126,7 +126,7 @@ Poedit Pro und die Seitenübersetzung von Chrome, Edge und Safari gehören nicht
 |-----|--------|
 | Oberfläche | fest Deutsch, `html lang="de"` in Rahmen, Login und den übrigen eigenen HTML-Seiten |
 | Sprachwahl | Widget in der Leiste, auf der Login-Seite und unter Mein Profil. Speichern mit CSRF, danach Seite neu laden. `dg_contacts` ohne Dokumentsprache |
-| Kataloge CRM | `locales/de/` und `locales/en/`. Laden über `UiLocale`. Oberfläche noch fest Deutsch, Rahmen folgt in ML4 |
+| Kataloge CRM | `locales/de/` und `locales/en/`, Rahmen in `frame.json`. Menü, Login, Profil und Dashboard-Kacheln folgen der Oberflächensprache. Übrige Masken bleiben deutsch bis ML6 |
 | Profil | `views/modules/profile.php` mit Sprachwahl |
 | Belegdruck | `views/print/voucher-document.php`, feste deutsche Texte in `VoucherDocumentPrintService` |
 | Briefpapier | `LetterheadRenderer` mit `lang="de"` |
@@ -288,6 +288,22 @@ Widget links neben dem Benutzermenü, dieselbe Wahl auf der Login-Seite und unte
 | Schutz | POST `/ui-locale` mit CSRF. Rücksprung nur auf eigene Pfade. |
 
 Die Wahl wird gespeichert. Menü, Buttons und die übrigen Masken bleiben deutsch, bis ML4 den Rahmen auf den Katalog zieht. Fehlende Texte bleiben deutsch. `html lang` folgt in ML5.
+
+---
+
+## ML4 · Rahmen (2026-12-21)
+
+Menü, Einstellungsnavigation, Leiste, Dashboard, Login, Kontoseiten und Profil lesen `locales/{sprache}/frame.json`. Selftest: `php bin/mehrsprachigkeit-ml4-selftest.php`. Pflege mit freiem Poedit: `locales/README.md`.
+
+| Ort | Wirkung |
+|-----|---------|
+| Seitenleiste und Kacheln | Bezeichnung und Kacheltext aus dem Katalog. Die Menüquelle bleibt deutsch, damit Suche und Prüfungen gleich bleiben. |
+| Einstellungen | Bereich, Reiter und Hinweistext folgen der Oberflächensprache. Die Maske selbst folgt in ML6. |
+| Login und Kontoseiten | Anmeldung, Passwort, Registrierung, Aktivierung, Postfach-Passwort, App-Verbinden, Support-Zugang. |
+| Profil und Leiste | Mein Profil, Abmelden, Firmenwechsel, Support-Hinweis. |
+| Rückfall | Fehlt Englisch, bleibt der deutsche Text. Der Schlüssel erscheint nicht. |
+
+Maskentitel wie „Kontakt bearbeiten“ und die Felder der Fachmasken bleiben deutsch bis ML6. Speichern in diesen Masken ebenfalls. `html lang` und `translate="no"` folgen in ML5. Datum bleibt `TT.MM.JJJJ`.
 
 ---
 

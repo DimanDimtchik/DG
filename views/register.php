@@ -1,8 +1,9 @@
 <?php
 /** @var string|null $error */
 /** @var array<string, string>|null $form */
-$pageTitle = 'Registrieren – ' . App::config('crm_name');
+$pageTitle = UiLocale::text('crm.register.title', 'Registrieren') . ' – ' . App::config('crm_name');
 $values = $form ?? ['username' => '', 'email' => '', 'display_name' => ''];
+$crmName = (string) App::config('crm_name');
 ?>
 <!DOCTYPE html>
 <html lang="de">
@@ -15,8 +16,8 @@ $values = $form ?? ['username' => '', 'email' => '', 'display_name' => ''];
       <div class="dg-login__brand">
         <img class="dg-login__logo <?= View::escape(AppearanceSettings::logoShapeClass()) ?>" src="<?= View::escape(AppearanceSettings::logoUrl()) ?>" alt="<?= View::escape(AppearanceSettings::logoAlt()) ?>">
         <div>
-          <h1>Kundenkonto</h1>
-          <span>Registrierung für <?= View::escape((string) App::config('crm_name')) ?></span>
+          <h1><?= View::escape(UiLocale::text('crm.register.heading', 'Kundenkonto')) ?></h1>
+          <span><?= View::escape(UiLocale::tf('crm.register.subtitle', ['name' => $crmName], 'Registrierung für ' . $crmName)) ?></span>
         </div>
       </div>
 
@@ -26,31 +27,31 @@ $values = $form ?? ['username' => '', 'email' => '', 'display_name' => ''];
 
       <form method="post" action="/register" class="dg-login__form">
         <label>
-          <span>Benutzername</span>
+          <span><?= View::escape(UiLocale::text('crm.profile.username', 'Benutzername')) ?></span>
           <input type="text" name="username" value="<?= View::escape($values['username']) ?>" autocomplete="username" required autofocus>
         </label>
         <label>
-          <span>Anzeigename</span>
+          <span><?= View::escape(UiLocale::text('crm.profile.display_name', 'Anzeigename')) ?></span>
           <input type="text" name="display_name" value="<?= View::escape($values['display_name']) ?>" required>
         </label>
         <label>
-          <span>E-Mail</span>
+          <span><?= View::escape(UiLocale::text('crm.profile.email', 'E-Mail')) ?></span>
           <input type="email" name="email" value="<?= View::escape($values['email']) ?>" autocomplete="email" required>
-          <small class="dg-login__hint">Die Domain muss per DNS erreichbar sein (MX/A).</small>
+          <small class="dg-login__hint"><?= View::escape(UiLocale::text('crm.register.email_hint', 'Die Domain muss per DNS erreichbar sein (MX/A).')) ?></small>
         </label>
         <label>
-          <span>Passwort</span>
+          <span><?= View::escape(UiLocale::text('crm.login.password', 'Passwort')) ?></span>
           <input type="password" name="password" autocomplete="new-password" required minlength="<?= (int) PasswordPolicy::MIN_LENGTH ?>">
           <small class="dg-login__hint"><?= View::escape(PasswordPolicy::hint()) ?></small>
         </label>
         <label>
-          <span>Passwort wiederholen</span>
+          <span><?= View::escape(UiLocale::text('crm.password.repeat', 'Passwort wiederholen')) ?></span>
           <input type="password" name="password_confirm" autocomplete="new-password" required minlength="<?= (int) PasswordPolicy::MIN_LENGTH ?>">
         </label>
-        <button type="submit" class="dg-button dg-button--primary">Registrieren</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= View::escape(UiLocale::text('crm.register.submit', 'Registrieren')) ?></button>
       </form>
 
-      <p class="dg-login__footer"><a href="/login">Bereits ein Konto? Anmelden</a></p>
+      <p class="dg-login__footer"><a href="/login"><?= View::escape(UiLocale::text('crm.register.have_account', 'Bereits ein Konto? Anmelden')) ?></a></p>
     </div>
   </div>
 </body>
