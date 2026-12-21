@@ -217,6 +217,7 @@ Erlaubt für **modulspezifische** Layouts (Kalender-Raster, Lager-Scan, Akademie
 | Modul | Feature-Prefix | Beispiel |
 |-------|----------------|----------|
 | Registerkasse Bon | `.dg-cash-bon` | Sticky-Summen / Spalten ausblenden auf schmalen Screens (K10c) |
+| Zeitplan | `.dg-gantt` | Zeitachse mit Balken und Marken. Filter und Tabelle bleiben Katalog-Primitive |
 
 ---
 

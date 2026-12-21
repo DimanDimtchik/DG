@@ -135,9 +135,8 @@ $view = (string) file_get_contents(DG_ROOT . '/views/modules/auftraege-zeitplan.
 assertGt1(str_contains($view, 'CrmAppScreen::make'), 'Seite nutzt die Seiten-Schale');
 assertGt1(str_contains($view, ')->render();'), 'Seite zeichnet die Schale');
 assertGt1(str_contains($view, 'Zeitplan'), 'Seite trägt den Namen Zeitplan');
-assertGt1(!str_contains($view, 'dg-gantt'), 'Noch kein Diagramm');
 assertGt1(!preg_match('/\bGT\d/', $view), 'Seite ohne Plan-Codes');
-assertGt1(!str_contains($view, 'ensureForVoucher') && !str_contains($view, 'listJobs'), 'Seite liest und schreibt keine Vorgänge');
+assertGt1(!str_contains($view, 'ensureForVoucher'), 'Seite legt keinen Kopf selbst an');
 
 $settingsView = (string) file_get_contents(DG_ROOT . '/views/settings/tab-order-fulfillment.php');
 assertGt1(str_contains($settingsView, 'moduleLabels()'), 'Einstellungen lesen die Bausteinnamen');
@@ -154,8 +153,8 @@ assertGt1(
     'Ohne Zugang geht es zurück, ohne Teilmaske'
 );
 assertGt1(
-    !preg_match("/auftraege-zeitplan[\\s\\S]{0,500}(ensureMissingHeads|listJobs|ensureForVoucher)/", $index),
-    'Routing lädt für den Zeitplan noch keine Vorgänge'
+    str_contains($index, 'OrderJobScheduleService::overview'),
+    'Routing liest die Übersicht nur mit Zugang'
 );
 
 $menu = (string) file_get_contents(DG_ROOT . '/src/Menu/MenuRegistry.php');

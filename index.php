@@ -9434,6 +9434,18 @@ switch ($path) {
             header('Location: /app', true, 302);
             exit;
         } elseif ($page === 'auftraege-zeitplan' && MenuRegistry::canAccess($user, 'auftraege-zeitplan')) {
+            $orderScheduleOwnLocked = DepartmentAccess::moduleLevel($user, 'auftragsbearbeitung') === 'partial';
+            OrderJobService::ensureMissingHeads((int) $user->id);
+            $orderScheduleOverview = OrderJobScheduleService::overview([
+                'status' => (string) ($_GET['status'] ?? ''),
+                'own' => $orderScheduleOwnLocked,
+                'user_id' => (int) $user->id,
+                'owner_user_id' => $orderScheduleOwnLocked ? (int) $user->id : (int) ($_GET['verantwortlich'] ?? 0),
+                'overdue' => (string) ($_GET['ueberfaellig'] ?? '') === '1',
+                'from' => (string) ($_GET['von'] ?? ''),
+                'to' => (string) ($_GET['bis'] ?? ''),
+                'scale' => (string) ($_GET['massstab'] ?? ''),
+            ]);
             $contentTemplate = 'modules/auftraege-zeitplan';
             $title = 'Zeitplan';
             $currentPage = 'auftraege-zeitplan';
