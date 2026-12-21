@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: zweites Auftragsprodukt · Scrum · MES/SPS · automatische Disposition · Ressourcenausgleich · kritischer Pfad · Basisplan · Druck/PDF · Kunden-Zeitplan · Abhängigkeit über zwei Aufträge · stilles Buchen · DATEV/ELSTER ändern.
 
-Stand: **2026-12-19** — **GT0 ✅** (Plan). Nächste ID: **GT1**, erst nach eigenem Auftrag und nach dem Gate unten. Produktvorrang bleibt Cutover. Die Serie AB baut den Gantt nicht.
+Stand: **2026-12-21** — **GT0 ✅** (Plan). **GT1 ✅** Schalter, Menü, Recht. Nächste ID: **GT2**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. Die Serie AB baut den Gantt nicht.
 
 ---
 
@@ -63,7 +63,7 @@ Der Zeitplan bucht nicht, ändert keinen Belegstatus und schreibt weder Lieferda
 | ID | Status |
 |----|--------|
 | GT0 | [x] 2026-12-19 Plan + Verweis `TODOS.md` und AB-Plan |
-| GT1 | [ ] Schalter, Menü, Recht — noch ohne Diagramm |
+| GT1 | [x] 2026-12-21 Schalter, Menü, Recht — noch ohne Diagramm |
 | GT2 | [ ] Schema Beginn, Schritte, Abhängigkeiten |
 | GT3 | [ ] Balken lesen und Vorgangsbalken setzen |
 | GT4 | [ ] Übersicht mehrerer Vorgänge |
@@ -196,7 +196,8 @@ Dieser Text. Kein Code.
 - Baustein `gantt` im bestehenden Tab Auftragsbearbeitung. Standard aus.
 - Menü **Zeitplan** nur bei Hauptswitch, Baustein und Recht.
 - Noch keine neue Tabelle, noch kein Balken.
-- Selftest: Baustein aus = Menü fehlt; an ohne Recht = kein Zugriff.
+- Selftest: `php bin/zeitplan-gt1-selftest.php`. Baustein aus = Menü fehlt; an ohne Recht = kein Zugriff.
+- Erledigt. Noch keine Übersicht.
 
 ### GT2 — Schema
 
