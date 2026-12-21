@@ -484,6 +484,22 @@ final class MigrationRunner
             '187_article_property_logistics_seed.sql' => self::hasArticlePropertyLogisticsSeed($pdo),
             '188_article_property_quality_seed.sql' => self::hasArticlePropertyQualitySeed($pdo),
             '189_article_property_sustainability_seed.sql' => self::hasArticlePropertySustainabilitySeed($pdo),
+            '190_article_standard_import.sql' => self::tableExists($pdo, 'dg_article_standard_imports')
+                && self::tableExists($pdo, 'dg_article_standard_import_rows')
+                && self::columnExists($pdo, 'dg_article_standard_imports', 'source_system')
+                && self::columnExists($pdo, 'dg_article_standard_imports', 'file_name')
+                && self::columnExists($pdo, 'dg_article_standard_imports', 'status')
+                && self::columnExists($pdo, 'dg_article_standard_imports', 'created_at')
+                && self::columnExists($pdo, 'dg_article_standard_imports', 'created_by')
+                && self::columnExists($pdo, 'dg_article_standard_import_rows', 'import_id')
+                && self::columnExists($pdo, 'dg_article_standard_import_rows', 'article_id')
+                && self::columnExists($pdo, 'dg_article_standard_import_rows', 'match_key')
+                && self::columnExists($pdo, 'dg_article_standard_import_rows', 'field_key')
+                && self::columnExists($pdo, 'dg_article_standard_import_rows', 'group_code')
+                && self::columnExists($pdo, 'dg_article_standard_import_rows', 'old_value')
+                && self::columnExists($pdo, 'dg_article_standard_import_rows', 'new_value')
+                && self::columnExists($pdo, 'dg_article_standard_import_rows', 'row_status')
+                && self::columnExists($pdo, 'dg_article_standard_import_rows', 'reject_reason'),
             default => false,
         };
     }
@@ -676,6 +692,7 @@ final class MigrationRunner
             '187_article_property_logistics_seed.sql' => true,
             '188_article_property_quality_seed.sql' => true,
             '189_article_property_sustainability_seed.sql' => true,
+            '190_article_standard_import.sql' => true,
         ];
     }
 

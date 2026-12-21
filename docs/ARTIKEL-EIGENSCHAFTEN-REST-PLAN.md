@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues Artikelprodukt · parallele Tabelle `articles` · Shop-Sync · Live-Lizenz ETIM/eCl@ss · Cloud-Katalog-API · stilles Buchen · automatische Bestellung · SKR-Bestandskonten · mehrere Filiallager · PIM-Matrix · MES/SPS · Amazon-Katalog · DATEV/ELSTER ändern · Anlagenbuch neu bauen.
 
-Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkaufsfelder · **AP17 ✅** optionale Gruppen Logistik, Qualität und Recht, Nachhaltigkeit · **AP10a ✅** Spec Import. Nächste ID: **AP10b**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
+Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkaufsfelder · **AP17 ✅** optionale Gruppen Logistik, Qualität und Recht, Nachhaltigkeit · **AP10a ✅** Spec Import · **AP10b ✅** Schema Importlauf und Prüfliste. Nächste ID: **AP10c**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
 
 ---
 
@@ -104,7 +104,7 @@ Eine inaktive Gruppe erscheint weder in Suche, Filter noch Importvorschlag.
 | AP17c | [x] 2026-12-21 Seed Gruppe Nachhaltigkeit |
 | AP17 | [x] 2026-12-21 Optionale Gruppen Logistik, Qualität und Recht, Nachhaltigkeit |
 | AP10a | [x] 2026-12-21 Spec Import: Datei, Staging, Lizenzgrenze |
-| AP10b | [ ] Schema Importlauf und Prüfliste |
+| AP10b | [x] 2026-12-21 Schema Importlauf und Prüfliste |
 | AP10c | [ ] CSV/JSON lesen und Prüfliste füllen |
 | AP10d | [ ] Übernahme nach Bestätigung |
 | AP10 | [ ] Eltern-ID Standards-Import |
@@ -211,7 +211,7 @@ Namen sind Vorgabe. Spalten dürfen in der Schema-ID nur enger werden, wenn der 
 | `lead_time_days` | `INT` NULL |
 | `order_unit_code` | `VARCHAR(32)` leer = Lagereinheit |
 
-**`dg_article_standard_imports`** — festgelegt AP10a, Migration erst AP10b:
+**`dg_article_standard_imports`** — festgelegt AP10a, Schema AP10b:
 
 | Feld | Zweck |
 |------|--------|
@@ -221,7 +221,7 @@ Namen sind Vorgabe. Spalten dürfen in der Schema-ID nur enger werden, wenn der 
 | `status` | `preview`, `applied`, `discarded` |
 | `created_at` / `created_by` | Anlage. `created_by` ist die Benutzer-ID |
 
-**`dg_article_standard_import_rows`** — festgelegt AP10a, Migration erst AP10b:
+**`dg_article_standard_import_rows`** — festgelegt AP10a, Schema AP10b:
 
 | Feld | Zweck |
 |------|--------|
@@ -446,12 +446,12 @@ ETIM und eCl@ss dürfen nur aus einer Datei kommen, die die Instanz selbst besit
 
 `gpc`, `unspsc`, `schema` und `eigen` folgen derselben Dateiregel: nur die lokale Datei, kein Abruf.
 
-### AP10b — Schema Import
+### AP10b — Schema Import — **erledigt 2026-12-21**
 
 Dateien: neue Migration, `MigrationRunner`, Selftest `bin/article-properties-ap10b-selftest.php`.
 
-- Tabellen Lauf und Prüfliste. Noch kein Leser, noch keine Maske.
-- Selftest: Tabellen da, kein Artikel geändert.
+- [x] Tabellen Lauf und Prüfliste. Noch kein Leser, noch keine Maske.
+- [x] Selftest: Tabellen da, kein Artikel geändert.
 
 ### AP10c — Datei lesen
 
