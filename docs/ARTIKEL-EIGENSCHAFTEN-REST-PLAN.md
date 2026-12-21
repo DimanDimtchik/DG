@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues Artikelprodukt · parallele Tabelle `articles` · Shop-Sync · Live-Lizenz ETIM/eCl@ss · Cloud-Katalog-API · stilles Buchen · automatische Bestellung · SKR-Bestandskonten · mehrere Filiallager · PIM-Matrix · MES/SPS · Amazon-Katalog · DATEV/ELSTER ändern · Anlagenbuch neu bauen.
 
-Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkaufsfelder · **AP17 ✅** optionale Gruppen Logistik, Qualität und Recht, Nachhaltigkeit. Nächste ID: **AP10a**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
+Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkaufsfelder · **AP17 ✅** optionale Gruppen Logistik, Qualität und Recht, Nachhaltigkeit · **AP10a ✅** Spec Import. Nächste ID: **AP10b**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
 
 ---
 
@@ -103,7 +103,7 @@ Eine inaktive Gruppe erscheint weder in Suche, Filter noch Importvorschlag.
 | AP17b | [x] 2026-12-21 Seed Gruppe Qualität und Recht |
 | AP17c | [x] 2026-12-21 Seed Gruppe Nachhaltigkeit |
 | AP17 | [x] 2026-12-21 Optionale Gruppen Logistik, Qualität und Recht, Nachhaltigkeit |
-| AP10a | [ ] Spec Import: Datei, Staging, Lizenzgrenze |
+| AP10a | [x] 2026-12-21 Spec Import: Datei, Staging, Lizenzgrenze |
 | AP10b | [ ] Schema Importlauf und Prüfliste |
 | AP10c | [ ] CSV/JSON lesen und Prüfliste füllen |
 | AP10d | [ ] Übernahme nach Bestätigung |
@@ -211,29 +211,31 @@ Namen sind Vorgabe. Spalten dürfen in der Schema-ID nur enger werden, wenn der 
 | `lead_time_days` | `INT` NULL |
 | `order_unit_code` | `VARCHAR(32)` leer = Lagereinheit |
 
-**`dg_article_standard_imports`**
+**`dg_article_standard_imports`** — festgelegt AP10a, Migration erst AP10b:
 
 | Feld | Zweck |
 |------|--------|
 | `id` | PK |
-| `source_system` | eines aus E3, ohne `eigen` als Pflicht |
-| `file_name` | ursprünglicher Dateiname |
+| `source_system` | `VARCHAR(16)` leer oder eines aus E3 (`gpc`, `unspsc`, `etim`, `eclass`, `schema`, `eigen`). Leer erlaubt. `eigen` ist erlaubt und keine Pflicht |
+| `file_name` | `VARCHAR(191)` ursprünglicher Dateiname, ohne Pfad |
 | `status` | `preview`, `applied`, `discarded` |
-| `created_at` / `created_by` | Anlage |
+| `created_at` / `created_by` | Anlage. `created_by` ist die Benutzer-ID |
 
-**`dg_article_standard_import_rows`**
+**`dg_article_standard_import_rows`** — festgelegt AP10a, Migration erst AP10b:
 
 | Feld | Zweck |
 |------|--------|
 | `id` | PK |
 | `import_id` | Lauf |
-| `article_id` | Treffer oder NULL |
-| `match_key` | Nummer oder GTIN aus der Datei |
-| `field_key` | Klassifikation oder Merkmal-Code |
+| `article_id` | `INT UNSIGNED` NULL. Treffer oder leer |
+| `match_key` | `VARCHAR(64)` Nummer oder GTIN aus der Datei |
+| `field_key` | `VARCHAR(64)` eines aus `class_system`, `class_code`, `class_label` oder der Merkmal-Code |
+| `group_code` | `VARCHAR(64)` leer bei Klassifikation. Bei einem Merkmal der Gruppencode der getroffenen Definition |
 | `old_value` / `new_value` | Text der Prüfliste |
-| `row_status` | `new`, `same`, `conflict`, `unmatched`, `applied`, `kept` |
+| `row_status` | `new`, `same`, `conflict`, `unmatched`, `rejected`, `applied`, `kept` |
+| `reject_reason` | `VARCHAR(191)` leer, außer bei `rejected`. Nennt die Spalte oder den Grund |
 
-Kein Löschen eines übernommenen Laufs. Verwerfen nur, solange `status = preview`.
+Kein Löschen eines übernommenen Laufs. Verwerfen nur, solange `status = preview`. Die Regeln dazu stehen unter AP10a.
 
 ---
 
@@ -345,13 +347,104 @@ Dateien: neue Seed-Migration, `MigrationRunner`, Selftest `bin/article-propertie
 
 Wenn AP17a, AP17b und AP17c `[x]` sind: Eltern-ID **AP17** nachziehen. **AP17 ✅** 2026-12-21.
 
-### AP10a — Spec Import
+### AP10a — Spec Import — **erledigt 2026-12-21**
 
 Dateien: nur dieser Plan, Abschnitt Speichermodell falls eine Spalte enger wird. Kein PHP.
 
-- Datei, Staging, Konfliktregel, Lizenzgrenze E8–E10 festhalten.
-- Ein Musterkopf für CSV und JSON in den Plan schreiben: `article_number` oder `gtin`, `class_system`, `class_code`, optional Merkmal-Code und Wert.
-- Keine Migration.
+- [x] Datei, Staging, Konfliktregel, Lizenzgrenze E8–E10 festhalten.
+- [x] Ein Musterkopf für CSV und JSON in den Plan schreiben: `article_number` oder `gtin`, `class_system`, `class_code`, optional Merkmal-Code und Wert.
+- [x] Keine Migration.
+
+Dieser Lauf schlägt Klassifikation und Merkmalwerte vor. Er legt keinen Artikel an, ändert weder Preis, Steuer, Bestand noch Beleg und ersetzt den bestehenden Katalog-Import der Kernspalten nicht. Zolltarifnummer, Ursprung und Herstellernummer bleiben die Maske aus AP14b und sind in dieser Welle keine Importspalten.
+
+#### Datei (E8)
+
+Gelesen wird nur eine Datei, die die Instanz hochlädt oder die bereits unter dem Speicher dieser Instanz liegt. Ein Pfad außerhalb dieses Speichers und jede Adresse `http` oder `https` werden abgelehnt. Formate dieser Welle: CSV und JSON, UTF-8. Andere Endungen, auch die des Katalog-Imports, gehören nicht zu diesem Lauf.
+
+Es gibt keinen Abruf bei GS1, ETIM, eCl@ss, UNSPSC oder einem anderen Katalog und keinen Netzaufruf.
+
+CSV: erste Zeile ist der Kopf. Trenner Komma oder Semikolon. Optionales UTF-8-BOM wird entfernt. Leere Zeilen fallen weg.
+
+JSON: ein Array von Objekten. Dieselben Schlüssel wie der CSV-Kopf. Ein Objekt mit unbekanntem Schlüssel wird abgelehnt, der Schlüssel wird genannt.
+
+#### Musterkopf
+
+Pflicht ist `article_number` oder `gtin`, mindestens eine der beiden Spalten. Die übrigen Spalten sind optional. Eine Zeile darf Klassifikation, ein Merkmal oder beides tragen. Mehrere Merkmale desselben Artikels stehen in mehreren Zeilen.
+
+| Spalte | Inhalt |
+|--------|--------|
+| `article_number` | Artikelnummer, genau wie am Stamm. Hat Vorrang vor der GTIN |
+| `gtin` | GTIN, nur wenn die Nummer leer ist oder zur Gegenprobe |
+| `class_system` | leer oder eines aus E3, Großschreibung wird kleingeschrieben |
+| `class_code` | Klassifikationscode, höchstens 64 Zeichen |
+| `class_label` | Bezeichnung, höchstens 191 Zeichen |
+| `group_code` | Gruppencode des Merkmals. Pflicht, sobald derselbe Merkmal-Code in mehr als einer aktiven Gruppe vorkommt |
+| `property_code` | Merkmal-Code einer schon vorhandenen Definition |
+| `property_value` | Wert in der Schreibweise des Merkmaltyps |
+
+CSV-Kopf:
+
+```csv
+article_number,gtin,class_system,class_code,class_label,group_code,property_code,property_value
+A-100,4006381333931,gpc,10001234,Getränk,allgemein,material,Glas
+```
+
+JSON:
+
+```json
+[
+  {
+    "article_number": "A-100",
+    "gtin": "4006381333931",
+    "class_system": "gpc",
+    "class_code": "10001234",
+    "class_label": "Getränk",
+    "group_code": "allgemein",
+    "property_code": "material",
+    "property_value": "Glas"
+  }
+]
+```
+
+Die Beispielwerte sind erfunden. Leere Zelle und fehlender Schlüssel sind kein Vorschlag und leeren den gespeicherten Wert nicht.
+
+#### Zuordnung
+
+- Ist `article_number` gefüllt, gilt die genaue Artikelnummer. Sie ist am Stamm eindeutig.
+- Ist die Nummer leer, gilt die GTIN nur, wenn genau ein Artikel diese GTIN trägt. Mehrere Treffer: Zeile `rejected`, der Grund nennt die GTIN.
+- Sind Nummer und GTIN gefüllt und zeigen auf verschiedene Artikel, wird die Zeile `rejected`.
+- Kein Treffer: `unmatched`, `article_id` leer. Der Lauf legt keinen Artikel an.
+- Unbekannte Spalte, ungültiges System, zu langer Code, Wert passt nicht zum Merkmaltyp, unbekannter Merkmal-Code: `rejected`, der Grund nennt die Spalte. Eine neue Merkmal-Definition entsteht dabei nicht.
+- Merkmal einer inaktiven Gruppe: `rejected`. Die Gruppe erscheint nicht im Vorschlag, und es entsteht kein Wert.
+- `class_code` oder `class_label` ohne System in der Zeile und ohne `source_system` am Lauf: `rejected`.
+
+`source_system` am Lauf ist das gemeinsame System der Datei, wenn alle gefüllten `class_system` gleich sind. Sonst bleibt es leer. Eine Datei darf mehrere Systeme enthalten; dann steht das System in der Zeile.
+
+#### Staging und Konflikt (E10)
+
+Das Lesen schreibt einen Lauf mit `status = preview` und die Prüfliste. Artikel und Merkmalwerte bleiben dabei unverändert.
+
+Je Artikel und Feld entsteht höchstens eine Prüflistzeile:
+
+| Lage | `row_status` |
+|------|----------------|
+| Stamm leer, Datei hat einen Wert | `new` |
+| Stamm und Datei gleich | `same` |
+| Stamm hat einen anderen Wert | `conflict`, alt und neu sichtbar |
+| kein Artikel | `unmatched` |
+| Zeile ungültig | `rejected` |
+
+Ein bestehender Wert wird nicht still überschrieben. Die Konfliktzeile bleibt offen, bis der Mensch **Übernehmen** oder **Behalten** wählt. Ohne Wahl bleibt sie `conflict`.
+
+Übernahme erst nach sichtbarer Bestätigung, und nur für markierte Zeilen. `new` darf nach der Bestätigung `applied` werden. `same`, `unmatched` und `rejected` ändern den Stamm nicht. **Behalten** setzt `kept` und lässt den alten Wert. **Übernehmen** bei Konflikt setzt `applied`, schreibt den neuen Wert und die Merkmal-Historie. Gleicher Wert erzeugt keinen Historieneintrag.
+
+Der Lauf bleibt `preview`, solange eine Konfliktzeile ohne Wahl ist oder eine markierte Übernahme noch aussteht. Er wird `applied`, wenn der Mensch den Lauf abschließt und keine Konfliktzeile mehr offen ist. Nicht markierte Zeilen `new` bleiben dann unübernommen. Verwerfen geht nur bei `preview` und ändert keinen Artikel. Ein übernommener Lauf wird nicht gelöscht.
+
+#### Lizenzgrenze (E9)
+
+ETIM und eCl@ss dürfen nur aus einer Datei kommen, die die Instanz selbst besitzt. Das CRM lädt keinen Katalog herunter, fragt keinen Lizenzschlüssel ab und speichert keinen. Am Einlesen steht ein kurzer Satz: ETIM und eCl@ss nur aus einer eigenen Datei. Eine technische Lizenzprüfung gegen einen fremden Dienst findet nicht statt. Gespeichert wird der Dateiname, kein Schlüssel.
+
+`gpc`, `unspsc`, `schema` und `eigen` folgen derselben Dateiregel: nur die lokale Datei, kein Abruf.
 
 ### AP10b — Schema Import
 
