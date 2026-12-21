@@ -1,6 +1,6 @@
 <?php
 /**
- * Akte der Auftragsbearbeitung. Standwechsel, Historie, Einsatz, Stunden, Material, Einsatzmittel, Abnahme, Meilensteine und Umsatz. Kein Belegformular. Abwesenheit am Einsatztag ist ein Hinweis.
+ * Akte der Auftragsbearbeitung. Standwechsel, Historie, Einsatz, Stunden, Material, Einsatzmittel, Abnahme, Meilensteine, Arbeitsplatz und Umsatz. Kein Belegformular. Abwesenheit am Einsatztag ist ein Hinweis.
  *
  * @var array<string, mixed>|null $orderJobFile
  * @var bool $orderJobCanOpenVoucher
@@ -60,6 +60,10 @@ $orderJobAcceptance = $showAcceptance
     : ['current' => null, 'earlier' => []];
 $orderJobAcceptanceCurrent = is_array($orderJobAcceptance['current'] ?? null) ? $orderJobAcceptance['current'] : null;
 $orderJobAcceptanceEarlier = is_array($orderJobAcceptance['earlier'] ?? null) ? $orderJobAcceptance['earlier'] : [];
+$showProduction = $file !== [] && $jobId > 0 && OrderJobProductionService::visible();
+$orderJobWorkplaceRows = $showProduction ? OrderJobProductionService::listWorkplacesForJob($jobId) : [];
+$orderJobBookingRows = $showProduction ? OrderJobProductionService::listBookingsForJob($jobId) : [];
+$orderJobCanOpenMachines = $orderJobUser instanceof User && MenuRegistry::canAccess($orderJobUser, 'rezeptur-maschinen');
 $showMilestones = $file !== [] && $jobId > 0 && OrderJobMilestoneService::moduleOn();
 $orderJobMilestoneRows = $showMilestones ? OrderJobMilestoneService::listForJob($jobId) : [];
 $orderJobMilestoneBilling = $showMilestones
@@ -1093,6 +1097,129 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
               <button type="submit" class="dg-button dg-button--primary">Meilenstein speichern</button>
             </div>
           </form>
+        </section>
+      <?php endif; ?>
+
+      <?php if ($showProduction) : ?>
+        <?php $productionCanOpen = $orderJobCanOpenMachines; ?>
+        <section class="dg-panel">
+          <h2 class="dg-subsection-title">Arbeitsplatz</h2>
+          <p class="dg-field-hint">Arbeitsplatz und Belegung kommen aus der Maschinenplanung. Die Planung bleibt die Quelle.</p>
+          <?php
+            CrmDataTable::make(
+                [
+                    [
+                        'key' => 'name',
+                        'label' => 'Arbeitsplatz',
+                        'cell' => static function (array $row): string {
+                            $name = trim((string) ($row['name'] ?? ''));
+
+                            return View::escape($name !== '' ? $name : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'step_label',
+                        'label' => 'Schritt',
+                        'cell' => static function (array $row): string {
+                            $label = trim((string) ($row['step_label'] ?? ''));
+
+                            return View::escape($label !== '' ? $label : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'active_label',
+                        'label' => 'Stand',
+                        'cell' => static function (array $row): string {
+                            $label = trim((string) ($row['active_label'] ?? ''));
+
+                            return View::escape($label !== '' ? $label : '—');
+                        },
+                    ],
+                ],
+                $orderJobWorkplaceRows,
+                null,
+                'Kein Arbeitsplatz zu den Artikeln dieses Auftrags.',
+                false,
+                static function (array $row) use ($productionCanOpen): string {
+                    $workCenterId = (int) ($row['id'] ?? 0);
+                    if (!$productionCanOpen || $workCenterId < 1) {
+                        return '—';
+                    }
+
+                    return CrmDataTable::actionButton(
+                        'Maschinen öffnen',
+                        '/app?page=rezeptur-maschinen&booking_work_center_id=' . $workCenterId
+                    );
+                }
+            )->render();
+          ?>
+          <h3 class="dg-subsection-title dg-mt-4">Belegung</h3>
+          <?php
+            CrmDataTable::make(
+                [
+                    [
+                        'key' => 'workplace',
+                        'label' => 'Arbeitsplatz',
+                        'cell' => static function (array $row): string {
+                            $name = trim((string) ($row['workplace'] ?? ''));
+
+                            return View::escape($name !== '' ? $name : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'title',
+                        'label' => 'Belegung',
+                        'cell' => static function (array $row): string {
+                            $title = trim((string) ($row['title'] ?? ''));
+
+                            return View::escape($title !== '' ? $title : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'type_label',
+                        'label' => 'Art',
+                        'cell' => static function (array $row): string {
+                            $label = trim((string) ($row['type_label'] ?? ''));
+
+                            return View::escape($label !== '' ? $label : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'period_label',
+                        'label' => 'Zeitraum',
+                        'cell' => static function (array $row): string {
+                            $label = trim((string) ($row['period_label'] ?? ''));
+
+                            return View::escape($label !== '' ? $label : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'status_label',
+                        'label' => 'Stand',
+                        'cell' => static function (array $row): string {
+                            $label = trim((string) ($row['status_label'] ?? ''));
+
+                            return View::escape($label !== '' ? $label : '—');
+                        },
+                    ],
+                ],
+                $orderJobBookingRows,
+                null,
+                'Noch keine Belegung zu diesem Auftrag.',
+                false,
+                static function (array $row) use ($productionCanOpen): string {
+                    $workCenterId = (int) ($row['work_center_id'] ?? 0);
+                    if (!$productionCanOpen || $workCenterId < 1) {
+                        return '—';
+                    }
+
+                    return CrmDataTable::actionButton(
+                        'Maschinen öffnen',
+                        '/app?page=rezeptur-maschinen&booking_work_center_id=' . $workCenterId
+                    );
+                }
+            )->render();
+          ?>
         </section>
       <?php endif; ?>
 
