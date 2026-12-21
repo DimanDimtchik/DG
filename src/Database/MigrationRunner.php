@@ -483,6 +483,7 @@ final class MigrationRunner
                 && self::columnExists($pdo, 'dg_article_purchase_sources', 'order_unit_code'),
             '187_article_property_logistics_seed.sql' => self::hasArticlePropertyLogisticsSeed($pdo),
             '188_article_property_quality_seed.sql' => self::hasArticlePropertyQualitySeed($pdo),
+            '189_article_property_sustainability_seed.sql' => self::hasArticlePropertySustainabilitySeed($pdo),
             default => false,
         };
     }
@@ -674,6 +675,7 @@ final class MigrationRunner
             '186_article_purchase_order_fields.sql' => true,
             '187_article_property_logistics_seed.sql' => true,
             '188_article_property_quality_seed.sql' => true,
+            '189_article_property_sustainability_seed.sql' => true,
         ];
     }
 
@@ -800,6 +802,29 @@ final class MigrationRunner
         );
 
         return $prop !== false && (int) $prop->fetchColumn() >= 4;
+    }
+
+    /** AP17c: Gruppe nachhaltigkeit mit Recycling, Herkunft und Entsorgung, ohne Artikelwerte. */
+    private static function hasArticlePropertySustainabilitySeed(PDO $pdo): bool
+    {
+        if (!self::tableExists($pdo, 'dg_article_property_groups')
+            || !self::tableExists($pdo, 'dg_article_properties')) {
+            return false;
+        }
+        $stmt = $pdo->query(
+            "SELECT COUNT(*) FROM dg_article_property_groups WHERE code = 'nachhaltigkeit'"
+        );
+        if ($stmt === false || (int) $stmt->fetchColumn() < 1) {
+            return false;
+        }
+        $prop = $pdo->query(
+            "SELECT COUNT(*) FROM dg_article_properties p
+             INNER JOIN dg_article_property_groups g ON g.id = p.group_id
+             WHERE g.code = 'nachhaltigkeit'
+               AND p.code IN ('recyclinganteil','rohstoff_herkunft','entsorgungshinweis')"
+        );
+
+        return $prop !== false && (int) $prop->fetchColumn() >= 3;
     }
 
     /** 095: keine aktiven Kalender-Mitarbeiter ohne Kontakt. */
