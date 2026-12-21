@@ -217,6 +217,7 @@ $belegeFocus = (string) ($belegeFocus ?? '');
                         || ($item['slug'] === 'auftraege-board' && $page === 'auftraege-board')
                         || ($item['slug'] === 'auftraege-auswertung' && $page === 'auftraege-auswertung')
                         || ($item['slug'] === 'auftraege-pipeline' && $page === 'auftraege-pipeline')
+                        || ($item['slug'] === 'auftraege-zeitplan' && $page === 'auftraege-zeitplan')
                         || ($item['slug'] === 'artikel-leistungen'
                             && ($page === 'artikel-leistungen' || str_starts_with($page, 'artikel')));
                 }

@@ -247,6 +247,14 @@ final class MenuRegistry
                 'href' => '/app?page=auftraege-pipeline',
             ];
         }
+        if (self::canAccess($user, 'auftraege-zeitplan')) {
+            $items[] = [
+                'slug' => 'auftraege-zeitplan',
+                'label' => 'Zeitplan',
+                'icon' => 'calendar',
+                'href' => '/app?page=auftraege-zeitplan',
+            ];
+        }
         if (DepartmentAccess::userCanManageArticleCatalog($user) && RoleResolver::canEdit($user)) {
             $items[] = [
                 'slug' => 'artikel-leistungen',
@@ -814,6 +822,7 @@ final class MenuRegistry
             'auftraege-board' => 'Aufträge nach Bearbeitungsstand in Spalten sehen.',
             'auftraege-auswertung' => 'Abgeschlossene Aufträge im Zeitraum auswerten. Nachkalkulation, keine Buchung.',
             'auftraege-pipeline' => 'Angebote vor dem Auftrag: Entwurf, Nachfassen, angenommen, abgelaufen.',
+            'auftraege-zeitplan' => 'Aufträge auf einer Zeitachse sehen. Der Zeitplan bucht nicht.',
             'lager' => 'Bestände, Orte und Bewegungen — von Wareneingang bis Inventur.',
             'rezeptur' => 'Stücklisten und Fertigungszeit — Vorkalkulation wächst schrittweise nach.',
             'bilder' => 'Media-Bibliothek für Logos, Fotos und Grafiken im System.',
@@ -903,6 +912,9 @@ final class MenuRegistry
             ],
             'auftraege-pipeline' => [
                 'vertrieb', 'pipeline', 'angebot nachfassen', 'angebote offen',
+            ],
+            'auftraege-zeitplan' => [
+                'zeitplan', 'auftrag zeitplan', 'balken zeitachse',
             ],
             'website-design' => [
                 'website farbe', 'website farben', 'webseitenfarbe', 'webseitenfarben', 'website design',
@@ -1280,6 +1292,14 @@ final class MenuRegistry
             );
         }
 
+        if ($slug === 'auftraege-zeitplan') {
+            return self::auftraegeZeitplanAccessAllowed(
+                OrderFulfillmentSettings::isEnabled(),
+                OrderFulfillmentSettings::moduleEnabled('gantt'),
+                $user
+            );
+        }
+
         if ($slug === 'artikel-leistungen' || $slug === 'lager') {
             if (!DepartmentAccess::userCanManageArticleCatalog($user) || !RoleResolver::canEdit($user)) {
                 return false;
@@ -1431,6 +1451,19 @@ final class MenuRegistry
     public static function auftraegePipelineAccessAllowed(bool $coreEnabled, bool $pipelineEnabled, User $user): bool
     {
         if (!$pipelineEnabled) {
+            return false;
+        }
+
+        return self::auftraegeAccessAllowed($coreEnabled, $user);
+    }
+
+    /**
+     * Zeitplan nur bei Kern, Baustein Zeitplan und demselben Abteilungsrecht.
+     * Teilrecht sieht später nur eigene Vorgänge. Die Übersicht folgt.
+     */
+    public static function auftraegeZeitplanAccessAllowed(bool $coreEnabled, bool $ganttEnabled, User $user): bool
+    {
+        if (!$ganttEnabled) {
             return false;
         }
 

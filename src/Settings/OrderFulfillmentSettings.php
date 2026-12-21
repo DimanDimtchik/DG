@@ -21,6 +21,7 @@ final class OrderFulfillmentSettings
         'milestones',
         'production',
         'customer_status',
+        'gantt',
     ];
 
     /**
@@ -56,6 +57,7 @@ final class OrderFulfillmentSettings
             'milestones' => 'Meilensteine',
             'production' => 'Fertigung',
             'customer_status' => 'Kundenstand',
+            'gantt' => 'Zeitplan',
         ];
     }
 
@@ -75,6 +77,7 @@ final class OrderFulfillmentSettings
             'milestones' => 'Leistungsstand neben Abschlag und Schlussrechnung, ohne neue Belegart.',
             'production' => 'Arbeitsplatz, Rezeptur und Linienstand lesen. Keine Maschinensteuerung.',
             'customer_status' => 'Freigegebener Stand und Termin per Link, ohne Login.',
+            'gantt' => 'Aufträge als Balken auf einer Zeitachse. Der Zeitplan bucht nicht und ändert keinen Beleg.',
         ];
     }
 
@@ -111,6 +114,7 @@ final class OrderFulfillmentSettings
                 'milestones' => false,
                 'production' => false,
                 'customer_status' => false,
+                'gantt' => false,
             ],
             'board_columns' => self::BOARD_COLUMN_KEYS,
             'labor_rate' => '',

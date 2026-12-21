@@ -9411,6 +9411,13 @@ switch ($path) {
         } elseif ($page === 'auftraege-pipeline') {
             header('Location: /app', true, 302);
             exit;
+        } elseif ($page === 'auftraege-zeitplan' && MenuRegistry::canAccess($user, 'auftraege-zeitplan')) {
+            $contentTemplate = 'modules/auftraege-zeitplan';
+            $title = 'Zeitplan';
+            $currentPage = 'auftraege-zeitplan';
+        } elseif ($page === 'auftraege-zeitplan') {
+            header('Location: /app', true, 302);
+            exit;
         } elseif ($page === 'artikel-leistungen' && MenuRegistry::canAccess($user, 'artikel-leistungen')) {
             if (MenuRegistry::isGutscheinEnabled()) {
                 GiftVoucherRepository::ensureReady();
