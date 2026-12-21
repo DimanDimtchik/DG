@@ -109,7 +109,8 @@ $service = (string) file_get_contents($root . '/src/Order/OrderJobProductionServ
 assertAb18b(!preg_match('/\b(INSERT INTO|UPDATE |DELETE FROM)\b/', $service), 'Fertigungsdienst schreibt nicht');
 assertAb18b(str_contains($service, 'RecipeSnapshotRepository::listForRecipe'), 'Dienst liest den vorhandenen Snapshot');
 assertAb18b(!str_contains($service, 'RecipeSnapshotRepository::create'), 'Dienst legt keinen Snapshot an');
-assertAb18b(!str_contains($service, 'ProductionLineStatusService'), 'Dienst liest noch keinen Linienstatus');
+assertAb18b(!str_contains($service, 'ProductionLineStore::saveLine'), 'Dienst speichert keine Linie');
+assertAb18b(!str_contains($service, 'ProductionLineStore::setBufferCurrentQty'), 'Dienst schreibt keinen Puffer');
 
 $view = (string) file_get_contents($root . '/views/modules/auftrag.php');
 assertAb18b(str_contains($view, 'OrderJobProductionService::snapshotsVisible'), 'Akte zeigt den Snapshot nur bei Fertigung und lesbarer Rezeptur');

@@ -2,9 +2,10 @@
 declare(strict_types=1);
 
 /**
- * Arbeitsplatz, Belegung und Rezeptur-Snapshot am Bearbeitungskopf.
- * Liest Maschinenplanung und vorhandene Snapshots. Schreibt kein Fenster,
- * legt keinen Snapshot an und rechnet keine Kapazität.
+ * Arbeitsplatz, Belegung, Rezeptur-Snapshot und Linienstatus am Bearbeitungskopf.
+ * Liest Maschinenplanung, vorhandene Snapshots und den Status der Fließlinie.
+ * Schreibt kein Fenster, legt keinen Snapshot an, ändert keine Linienregeln
+ * und rechnet keine Kapazität.
  */
 final class OrderJobProductionService
 {
@@ -72,6 +73,28 @@ final class OrderJobProductionService
 
         return self::tableReady('dg_recipes')
             && self::tableReady('dg_recipe_run_snapshots');
+    }
+
+    /**
+     * Linienstatus ist lesbar, wenn die Rezeptur an ist und die Linientabellen da sind.
+     * Maschinenfenster sind dafür nicht nötig.
+     */
+    public static function linesVisible(): bool
+    {
+        if (!self::moduleOn()) {
+            return false;
+        }
+        try {
+            if (!class_exists('MenuRegistry') || !MenuRegistry::isRezepturEnabled()) {
+                return false;
+            }
+        } catch (Throwable) {
+            return false;
+        }
+
+        return self::tableReady('dg_production_lines')
+            && self::tableReady('dg_production_line_stations')
+            && self::tableReady('dg_production_line_buffers');
     }
 
     /**
@@ -259,6 +282,125 @@ final class OrderJobProductionService
         }
 
         return $trimmed;
+    }
+
+    /**
+     * Linien mit Bezug zu den Artikeln am Vorgang. Liest den vorhandenen Status.
+     * Ändert keine Linienregel und schreibt keinen Puffer.
+     *
+     * @return list<array{
+     *   id: int,
+     *   name: string,
+     *   active_label: string,
+     *   relation_label: string,
+     *   status_code: string,
+     *   status_label: string
+     * }>
+     */
+    public static function listLinesForJob(int $jobId): array
+    {
+        if ($jobId < 1 || !self::linesVisible()) {
+            return [];
+        }
+
+        $articleIds = self::articleIdsForJob($jobId);
+        if ($articleIds === []) {
+            return [];
+        }
+
+        $recipeIds = self::recipeIdsForArticles($articleIds);
+        $workplaceIds = array_map('intval', array_keys(self::workplaceLinks($jobId)));
+
+        try {
+            $lines = ProductionLineStore::listLines(false);
+        } catch (Throwable) {
+            return [];
+        }
+
+        $out = [];
+        foreach ($lines as $line) {
+            if (!is_array($line)) {
+                continue;
+            }
+            $lineId = (int) ($line['id'] ?? 0);
+            if ($lineId < 1) {
+                continue;
+            }
+
+            try {
+                $bundle = ProductionLineStore::getLineWithStations($lineId);
+            } catch (Throwable) {
+                continue;
+            }
+            if ($bundle === null) {
+                continue;
+            }
+
+            $recipeId = (int) ($line['recipe_id'] ?? 0);
+            $recipeHit = $recipeId > 0 && in_array($recipeId, $recipeIds, true);
+            $stationHit = false;
+            $stations = is_array($bundle['stations'] ?? null) ? $bundle['stations'] : [];
+            foreach ($stations as $station) {
+                if (!is_array($station)) {
+                    continue;
+                }
+                $workCenterId = (int) ($station['work_center_id'] ?? 0);
+                if ($workCenterId > 0 && in_array($workCenterId, $workplaceIds, true)) {
+                    $stationHit = true;
+                    break;
+                }
+            }
+            if (!$recipeHit && !$stationHit) {
+                continue;
+            }
+
+            $statusCode = '';
+            try {
+                $options = [];
+                if (class_exists('ProductionLineStationDownGate')) {
+                    $merged = ProductionLineStationDownGate::mergeIntoEvaluateOptions($stations, []);
+                    $options = is_array($merged['options'] ?? null) ? $merged['options'] : [];
+                }
+                $eval = ProductionLineStatusService::evaluate($lineId, $options);
+                if (is_array($eval)) {
+                    $statusCode = (string) ($eval['line_status'] ?? '');
+                }
+            } catch (Throwable) {
+                $statusCode = '';
+            }
+
+            $name = trim((string) ($line['name'] ?? ''));
+            $active = (int) ($line['is_active'] ?? 0) === 1;
+            $relation = 'Arbeitsplatz';
+            if ($recipeHit && $stationHit) {
+                $relation = 'Rezept und Arbeitsplatz';
+            } elseif ($recipeHit) {
+                $relation = 'Rezept';
+            }
+
+            $out[] = [
+                'id' => $lineId,
+                'name' => $name !== '' ? $name : 'Linie',
+                'active_label' => $active ? 'aktiv' : 'nicht aktiv',
+                'relation_label' => $relation,
+                'status_code' => $statusCode,
+                'status_label' => ProductionLineStatusService::lineStatusLabel($statusCode),
+            ];
+        }
+
+        usort(
+            $out,
+            static function (array $left, array $right): int {
+                $byName = strcasecmp((string) $left['name'], (string) $right['name']);
+                if ($byName !== 0) {
+                    return $byName;
+                }
+
+                return ((int) $left['id']) <=> ((int) $right['id']);
+            }
+        );
+
+        return $out;
     }
 
     /**
