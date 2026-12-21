@@ -69,7 +69,7 @@ $opts = $kdvOrgOptions ?? [];
               $v = $pair['vorgaenger'];
               $n = $pair['nachfolger'];
               $st = (string) ($pair['stichtag'] ?? '');
-              $stLabel = $st !== '' ? date('d.m.Y', strtotime($st)) : '—';
+              $stLabel = View::formatDateDeLabel($st);
             ?>
             <li class="dg-mb-3">
               Stichtag <strong><?= View::escape($stLabel) ?></strong>:

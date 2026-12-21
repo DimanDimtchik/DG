@@ -216,9 +216,9 @@ final class EmploymentContractContext
         if ($ymd === '') {
             return '';
         }
-        $dt = date_create($ymd);
+        $formatted = DateDisplay::formatDateDe($ymd);
 
-        return $dt instanceof DateTimeInterface ? $dt->format('d.m.Y') : $ymd;
+        return $formatted !== '' ? $formatted : $ymd;
     }
 
     /**

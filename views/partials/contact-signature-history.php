@@ -25,13 +25,7 @@ $sourceLabels = [
 ];
 
 $formatDt = static function (string $raw): string {
-    $raw = trim($raw);
-    if ($raw === '') {
-        return '—';
-    }
-    $ts = strtotime($raw);
-
-    return $ts !== false ? date('d.m.Y H:i', $ts) : $raw;
+    return View::formatDateTimeDeLabel($raw);
 };
 ?>
 <section class="<?= $inAccordion ? 'dg-stack' : 'dg-panel dg-panel--wide dg-mt-4' ?>" id="contact-signatures">

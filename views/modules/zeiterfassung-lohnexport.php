@@ -218,7 +218,7 @@ foreach ($rows as $r) {
           <tbody>
             <?php foreach ($exports as $ex) : ?>
               <tr>
-                <td><?= View::escape((string) ($ex['created_at'] ?? '')) ?></td>
+                <td><?= View::escape(View::formatDateTimeDeLabel((string) ($ex['created_at'] ?? ''))) ?></td>
                 <td><?= View::escape((string) ($ex['year_month'] ?? '')) ?></td>
                 <td><?= View::escape((string) ($ex['format'] ?? '')) ?></td>
                 <td><?= View::escape((string) ($ex['filename'] ?? '')) ?></td>

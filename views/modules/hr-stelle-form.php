@@ -195,7 +195,7 @@ $applyUrl = (string) ($jobForm['slug'] ?? '') !== ''
                 $kind = (string) ($event['event_kind'] ?? '');
               ?>
               <tr>
-                <td><?= View::escape((string) ($event['created_at'] ?? '')) ?></td>
+                <td><?= View::escape(View::formatDateTimeDeLabel((string) ($event['created_at'] ?? ''))) ?></td>
                 <td><?= View::escape($channelLabels[$ch] ?? $ch) ?></td>
                 <td><?= View::escape(JobPostingRepository::publishEventKindLabel($kind)) ?></td>
                 <td><?= View::escape((string) ($event['body'] ?? '')) ?></td>

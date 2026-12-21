@@ -138,7 +138,7 @@ $staffOptions = is_array($timeKontoStaffOptions ?? null) ? $timeKontoStaffOption
             <tbody>
               <?php foreach ($lots as $lot) : ?>
                 <tr>
-                  <td><?= View::escape((string) ($lot['accrued_date'] ?? '')) ?></td>
+                  <td><?= View::escape(View::formatDateDeLabel((string) ($lot['accrued_date'] ?? ''))) ?></td>
                   <td class="dg-table__num"><?= View::escape((string) ($lot['remaining_display'] ?? '')) ?></td>
                   <td><?= View::escape((string) ($lot['expires_display'] ?? '')) ?><?= !empty($lot['is_overdue']) ? ' (überfällig)' : '' ?></td>
                 </tr>
@@ -159,10 +159,10 @@ $staffOptions = is_array($timeKontoStaffOptions ?? null) ? $timeKontoStaffOption
               $corrId = (int) ($c['id'] ?? 0);
             ?>
             <li>
-              <?= View::escape((string) ($c['work_date'] ?? '')) ?>:
+              <?= View::escape(View::formatDateDeLabel((string) ($c['work_date'] ?? ''))) ?>:
               <?= View::escape(TimeClockService::formatSignedCorrection((int) ($c['delta_worked_minutes'] ?? 0))) ?> min
               — <?= View::escape((string) ($c['reason'] ?? '')) ?>
-              <span class="dg-muted">(<?= View::escape((string) ($c['created_at'] ?? '')) ?>)</span>
+              <span class="dg-muted">(<?= View::escape(View::formatDateTimeDeLabel((string) ($c['created_at'] ?? ''))) ?>)</span>
               <?php if ($atts !== []) : ?>
                 <ul class="dg-list dg-zeiterfassung-konto__atts">
                   <?php foreach ($atts as $att) : ?>
@@ -194,7 +194,7 @@ $staffOptions = is_array($timeKontoStaffOptions ?? null) ? $timeKontoStaffOption
             <li>
               <?= View::escape(TimeClockService::formatMinutes((int) ($r['minutes'] ?? 0))) ?> h
               — <?= View::escape((string) ($r['reason'] ?? '')) ?>
-              <span class="dg-muted">(<?= View::escape((string) ($r['created_at'] ?? '')) ?>)</span>
+              <span class="dg-muted">(<?= View::escape(View::formatDateTimeDeLabel((string) ($r['created_at'] ?? ''))) ?>)</span>
             </li>
           <?php endforeach; ?>
         </ul>

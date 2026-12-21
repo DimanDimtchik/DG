@@ -530,7 +530,7 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
           <tbody>
             <?php foreach ($stockMovements as $mov) : ?>
               <tr>
-                <td><?= View::escape((string) ($mov['movement_date'] ?? '')) ?></td>
+                <td><?= View::escape(View::formatDateDeLabel((string) ($mov['movement_date'] ?? ''))) ?></td>
                 <td><?= View::escape((string) ($mov['article_number'] ?? '')) ?> — <?= View::escape((string) ($mov['title'] ?? '')) ?></td>
                 <td><?= View::escape($fmtQty((float) ($mov['quantity'] ?? 0))) ?> <?= View::escape((string) ($mov['unit'] ?? '')) ?></td>
                 <td><?= View::escape(StockMovementRepository::reasonLabel((string) ($mov['reason'] ?? ''))) ?></td>
@@ -588,7 +588,7 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
     <?php else : ?>
       <p class="dg-field-hint">
         Offene Inventur #<?= (int) ($activeInventory['id'] ?? 0) ?>
-        · Stichtag <?= View::escape((string) ($activeInventory['inventory_date'] ?? '')) ?>
+        · Stichtag <?= View::escape(View::formatDateDeLabel((string) ($activeInventory['inventory_date'] ?? ''))) ?>
         <?php if (($activeInventory['note'] ?? '') !== '') : ?>
           · <?= View::escape((string) $activeInventory['note']) ?>
         <?php endif; ?>
@@ -635,7 +635,7 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
                     <?php endif; ?>
                   </td>
                   <td><?= View::escape($lotCode !== '' ? (($lotKind === 'serial' ? 'Serie ' : '') . $lotCode) : '—') ?></td>
-                  <td><?= View::escape($lotExpiry !== '' ? $lotExpiry : '—') ?></td>
+                  <td><?= View::escape($lotExpiry !== '' ? View::formatDateDeLabel($lotExpiry) : '—') ?></td>
                   <td><?= View::escape($fmtQty($book)) ?> <?= View::escape((string) ($line['unit'] ?? '')) ?></td>
                   <td>
                     <input type="text" name="counted[<?= $lineId > 0 ? $lineId : $lineAid ?>]"
@@ -675,8 +675,8 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
           <?php $closedId = (int) ($inv['id'] ?? 0); ?>
           <tr>
             <td><?= $closedId ?></td>
-            <td><?= View::escape((string) ($inv['inventory_date'] ?? '')) ?></td>
-            <td><?= View::escape((string) ($inv['closed_at'] ?? '')) ?></td>
+            <td><?= View::escape(View::formatDateDeLabel((string) ($inv['inventory_date'] ?? ''))) ?></td>
+            <td><?= View::escape(View::formatDateTimeDeLabel((string) ($inv['closed_at'] ?? ''))) ?></td>
             <td><?= View::escape((string) ($inv['note'] ?? '')) ?></td>
             <td>
               <a class="dg-button dg-button--small" target="_blank" rel="noopener"

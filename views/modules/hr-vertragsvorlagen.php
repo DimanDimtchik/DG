@@ -46,11 +46,7 @@ $statusLabels = ContractTemplateRepository::statusLabels();
               $id = (int) ($row['id'] ?? 0);
               $status = (string) ($row['status'] ?? '');
               $updated = (string) ($row['updated_at'] ?? '');
-              try {
-                  $updatedLabel = $updated !== '' ? (new DateTimeImmutable($updated))->format('d.m.Y H:i') : '—';
-              } catch (Throwable) {
-                  $updatedLabel = $updated !== '' ? $updated : '—';
-              }
+              $updatedLabel = View::formatDateTimeDeLabel($updated);
             ?>
             <tr>
               <td><strong><?= View::escape((string) ($row['title'] ?? '')) ?></strong></td>

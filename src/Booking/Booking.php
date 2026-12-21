@@ -63,8 +63,8 @@ final class Booking
      */
     public function slotFormatted(): string
     {
-        $ts = strtotime($this->slotDatetime);
+        $formatted = DateDisplay::formatDateTimeDe($this->slotDatetime);
 
-        return $ts ? date('d.m.Y H:i', $ts) : $this->slotDatetime;
+        return $formatted !== '' ? $formatted : $this->slotDatetime;
     }
 }

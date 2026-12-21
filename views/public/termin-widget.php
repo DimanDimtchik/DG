@@ -15,7 +15,7 @@ $demoArticleTitle = $demoArticle !== null ? (string) ($demoArticle['title'] ?? '
 $demoArticleId = $demoArticle !== null ? (int) ($demoArticle['id'] ?? 0) : 0;
 $demoDate = date('Y-m-d', strtotime('+3 days'));
 $demoTime = '10:45';
-$demoSlotLabel = $demoArticleTitle . ' — ' . date('d.m.Y', strtotime($demoDate)) . ', ' . $demoTime . ' Uhr';
+$demoSlotLabel = $demoArticleTitle . ' — ' . DateDisplay::formatDateDe($demoDate) . ', ' . $demoTime . ' Uhr';
 $demoCustomerName = 'Maria Beispiel';
 $demoCustomerEmail = 'maria.beispiel@example.de';
 $demoCustomerPhone = '+49 170 1234567';

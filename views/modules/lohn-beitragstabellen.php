@@ -62,10 +62,10 @@ $canEditRates = !empty($payrollRateCanEdit);
     <section class="dg-panel">
       <h2 class="dg-subsection-title">Satz #<?= $viewId ?> — <?= View::escape((string) ($view['label'] ?? '')) ?></h2>
       <dl class="dg-dl">
-        <dt>gültig ab</dt><dd><?= View::escape((string) ($view['valid_from'] ?? '')) ?></dd>
+        <dt>gültig ab</dt><dd><?= View::escape(View::formatDateDeLabel((string) ($view['valid_from'] ?? ''))) ?></dd>
         <dt>gültig bis</dt><dd><?php
           $vt = $view['valid_to'] ?? null;
-          echo View::escape($vt !== null && (string) $vt !== '' ? (string) $vt : 'offen');
+          echo View::escape($vt !== null && (string) $vt !== '' ? View::formatDateDeLabel((string) $vt) : 'offen');
         ?></dd>
         <dt>Quelle</dt><dd><?= View::escape((string) ($view['source_note'] ?? '')) ?></dd>
         <dt>Checksum</dt><dd><code><?= View::escape((string) ($view['checksum'] ?? '')) ?></code></dd>
@@ -120,8 +120,8 @@ $canEditRates = !empty($payrollRateCanEdit);
             <?php foreach ($sets as $row) : ?>
               <tr>
                 <td><?= View::escape((string) ($row['label'] ?? '')) ?></td>
-                <td><?= View::escape((string) ($row['valid_from'] ?? '')) ?></td>
-                <td><?= View::escape((string) (($row['valid_to'] ?? '') ?: '—')) ?></td>
+                <td><?= View::escape(View::formatDateDeLabel((string) ($row['valid_from'] ?? ''))) ?></td>
+                <td><?= View::escape((string) ($row['valid_to'] ?? '') !== '' ? View::formatDateDeLabel((string) $row['valid_to']) : '—') ?></td>
                 <td><?= !empty($row['is_active']) ? 'ja' : 'nein' ?></td>
                 <td class="dg-table__actions">
                   <div class="dg-table__actions-group">

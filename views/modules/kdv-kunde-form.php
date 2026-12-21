@@ -368,7 +368,7 @@ $pageLead = $isEdit
           <tbody>
             <?php foreach ($critList as $errRow) : ?>
               <tr>
-                <td><?= View::escape((string) ($errRow['at'] ?? '')) ?></td>
+                <td><?= View::escape(View::formatDateTimeDeLabel((string) ($errRow['at'] ?? ''))) ?></td>
                 <td><?= View::escape((string) ($errRow['message'] ?? '')) ?></td>
               </tr>
             <?php endforeach; ?>

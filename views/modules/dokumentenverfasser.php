@@ -178,7 +178,7 @@ $writerListUrl = static function (?string $status = null, ?int $contact = null, 
                 </span>
               </td>
               <td>v<?= (int) ($row['version'] ?? 1) ?></td>
-              <td><?= View::escape((string) ($row['updated_at'] ?? '')) ?></td>
+              <td><?= View::escape(View::formatDateTimeDeLabel((string) ($row['updated_at'] ?? ''))) ?></td>
               <td class="dg-table__actions">
                 <div class="dg-table__actions-group">
                   <a class="dg-button dg-button--small" href="/app?page=dokumentenverfasser-form&amp;action=edit&amp;id=<?= $did ?>">

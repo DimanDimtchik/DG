@@ -113,7 +113,7 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
         Verbunden: <?= View::escape((string) ($form['account_label'] ?? '')) ?>
         (<?= View::escape((string) ($form['account_id'] ?? '')) ?>)
         <?php if (!empty($form['connected_at'])) : ?>
-          · seit <?= View::escape((string) $form['connected_at']) ?>
+          · seit <?= View::escape(View::formatDateTimeDeLabel((string) $form['connected_at'])) ?>
         <?php endif; ?>
       </p>
       <div class="dg-btn-row">

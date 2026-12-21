@@ -101,7 +101,7 @@ CrmAppScreen::make(
                 <td><?= View::escape((string) ($row['applicant_email'] ?? '')) ?></td>
                 <td><?= View::escape((string) ($row['job_title'] ?? '')) ?></td>
                 <td><?= View::escape($statusLabels[$status] ?? $status) ?></td>
-                <td><?= View::escape((string) ($row['updated_at'] ?? '')) ?></td>
+                <td><?= View::escape(View::formatDateTimeDeLabel((string) ($row['updated_at'] ?? ''))) ?></td>
                 <td class="dg-table__actions">
                   <div class="dg-table__actions-group">
                     <a class="dg-button dg-button--small" href="/app?page=hr-bewerber-form&amp;action=edit&amp;id=<?= $id ?>">Bearbeiten</a>

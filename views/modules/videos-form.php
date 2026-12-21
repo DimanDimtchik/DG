@@ -770,7 +770,7 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
                 ?></td>
                 <td><?= (int) $prog ?> %</td>
                 <td><?= View::escape((string) ($job['last_error'] ?? '') !== '' ? (string) $job['last_error'] : '—') ?></td>
-                <td><?= View::escape((string) ($job['updated_at'] ?? '')) ?></td>
+                <td><?= View::escape(View::formatDateTimeDeLabel((string) ($job['updated_at'] ?? ''))) ?></td>
               </tr>
             <?php endforeach; ?>
           <?php endif; ?>

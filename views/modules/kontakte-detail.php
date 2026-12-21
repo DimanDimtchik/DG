@@ -135,11 +135,7 @@
           <p><strong>SV-Anmeldung (Entwurf):</strong> <?= View::escape(SocialSecurityRegistrationDraft::draftStatusLabel($svDraftStatus)) ?></p>
           <?php if ($svDraftAt !== '') : ?>
             <?php
-              try {
-                  $draftLabel = (new DateTimeImmutable($svDraftAt))->format('d.m.Y H:i');
-              } catch (Throwable) {
-                  $draftLabel = $svDraftAt;
-              }
+              $draftLabel = View::formatDateTimeDeLabel($svDraftAt);
             ?>
             <p>Vorbereitet am <?= View::escape($draftLabel) ?> — <strong>nicht versendet</strong>.</p>
           <?php endif; ?>
@@ -279,11 +275,11 @@
                       $from = trim((string) ($da['valid_from'] ?? ''));
                       $to = trim((string) ($da['valid_to'] ?? ''));
                       if ($from !== '' && $to !== '') {
-                          $validity = $from . ' – ' . $to;
+                          $validity = View::formatDateDeLabel($from) . ' – ' . View::formatDateDeLabel($to);
                       } elseif ($from !== '') {
-                          $validity = 'ab ' . $from;
+                          $validity = 'ab ' . View::formatDateDeLabel($from);
                       } elseif ($to !== '') {
-                          $validity = 'bis ' . $to;
+                          $validity = 'bis ' . View::formatDateDeLabel($to);
                       } else {
                           $validity = 'unbefristet';
                       }

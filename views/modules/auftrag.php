@@ -141,18 +141,10 @@ $fmtMoney = static function (float $amount): string {
     return VoucherRepository::formatMoney($amount) . ' €';
 };
 $fmtDate = static function (string $iso): string {
-    if (preg_match('/^(\d{4})-(\d{2})-(\d{2})/', $iso, $m) !== 1) {
-        return $iso !== '' ? $iso : '—';
-    }
-
-    return $m[3] . '.' . $m[2] . '.' . $m[1];
+    return View::formatDateDeLabel($iso);
 };
-$fmtDateTime = static function (string $iso) use ($fmtDate): string {
-    if (preg_match('/^(\d{4}-\d{2}-\d{2})[ T](\d{2}):(\d{2})/', $iso, $m) === 1) {
-        return $fmtDate($m[1]) . ' ' . $m[2] . ':' . $m[3];
-    }
-
-    return $fmtDate($iso);
+$fmtDateTime = static function (string $iso): string {
+    return View::formatDateTimeDeLabel($iso);
 };
 ?>
 <div class="dg-wrap">

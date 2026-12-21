@@ -784,9 +784,9 @@ final class TimeClockService
 
     private static function formatDateTimeGerman(string $value): string
     {
-        $ts = strtotime($value);
+        $formatted = DateDisplay::formatDateTimeDe($value);
 
-        return $ts !== false ? date('d.m.Y H:i', $ts) : $value;
+        return $formatted !== '' ? $formatted : $value;
     }
 
     private static function parseDateTime(string $value): ?DateTimeImmutable

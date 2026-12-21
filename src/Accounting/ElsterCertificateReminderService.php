@@ -330,9 +330,9 @@ final class ElsterCertificateReminderService
 
     private static function formatDe(string $ymd): string
     {
-        $dt = DateTimeImmutable::createFromFormat('Y-m-d', $ymd);
+        $formatted = DateDisplay::formatDateDe($ymd);
 
-        return $dt !== false ? $dt->format('d.m.Y') : $ymd;
+        return $formatted !== '' ? $formatted : $ymd;
     }
 
     private static function log(string $line): void

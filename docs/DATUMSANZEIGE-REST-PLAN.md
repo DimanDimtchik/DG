@@ -6,7 +6,7 @@
 > **Nicht** diese Serie: DATEV/EXTF-Maschinenformat · ELSTER-XML · DB-Spaltentypen · API-Payloads · Mobile-App · CRM-Mehrsprachigkeit / Sprach-Widget / Dokumentsprache.  
 > Mehrsprachigkeit inkl. Dokumentsprache: [`MEHRSPRACHIGKEIT-REST-PLAN.md`](MEHRSPRACHIGKEIT-REST-PLAN.md).
 
-Stand: **2026-12-21** — **DF0 ✅** · **DF1 ✅** · **DF2 ✅** · **DF3 ✅** · **DF4 ✅** (Mails). Nächste ID: **DF5**. Abschnitt **Zeitzone und Sprache** festgehalten. Mehrsprachigkeit und Dokumentsprache stehen im eigenen Plan.
+Stand: **2026-12-21** — **DF0 ✅** · **DF1 ✅** · **DF2 ✅** · **DF3 ✅** · **DF4 ✅** · **DF5 ✅** (übriges CRM). Nächste ID: **DF6**. Abschnitt **Zeitzone und Sprache** festgehalten. Mehrsprachigkeit und Dokumentsprache stehen im eigenen Plan.
 
 ---
 
@@ -64,7 +64,7 @@ Die globale Hilfe steht in `DateDisplay` (`formatDateDe`, `formatDateTimeDe`, `p
 | DF2 | [x] 2026-12-21 Zentrale Anzeige + Parse + Selftest |
 | DF3 | [x] 2026-12-21 FiBu: Listen, Formulare, Vorschläge, Druck/PDF |
 | DF4 | [x] 2026-12-21 Mails: Post, Karte, Akte, Beleg-Mails, Zitat, Einstellungen |
-| DF5 | [ ] Übriges CRM (Protokolle, HR, Zeit, DMS, …) |
+| DF5 | [x] 2026-12-21 Übriges CRM (Protokolle, HR, Zeit, DMS, …) |
 | DF6 | [ ] Einstellung mit Vorschau, nur eindeutige Varianten |
 | DF7 | [ ] Guard gegen Roh-/US-Anzeige in FiBu-Views + Closeout |
 
@@ -253,6 +253,14 @@ Post-Liste, Mail-Detail, Postfach-Karte, Kontakt-Akte, KDV-Akte und die Mail-Lis
 Gespeichert bleibt `Y-m-d H:i:s`. `PostSyncApi` liefert `date` weiter roh; nach dem Abruf lädt die Seite neu und die Liste kommt aus der View. Die Belegsuche filtert weiter über ISO und schreibt nur die sichtbare `meta`-Zeile deutsch.
 
 Selftest: `php bin/datumsanzeige-df4-selftest.php`. Übrige Rohanzeigen bleiben DF5.
+
+## DF5 · Übriges CRM (2026-12-21)
+
+Protokolle, HR, Zeit, Lager, DMS, Maschinen, Medien und die übrigen Rohanzeigen aus dem Bestand zeigen `TT.MM.JJJJ` bzw. `TT.MM.JJJJ HH:MM`. Lokale Anzeigehelfer im übrigen CRM lesen `DateDisplay`. Leere oder unlesbare Zeitstempel werden zum Strich und nicht zum heutigen Tag.
+
+Gespeichert bleibt ISO. Sichtbare Eingaben außerhalb der FiBu bleiben in diesem Schritt `type="date"`, `type="datetime-local"` und `type="month"`; die Browser-Reihenfolge folgt weiter der Browser-Sprache. Die FiBu-Eingabe bleibt deutsch aus DF3. CSV-Import der Beitragstabellen bleibt `JJJJ-MM-TT`.
+
+Selftest: `php bin/datumsanzeige-df5-selftest.php`. Einstellung mit Vorschau bleibt DF6.
 
 ### Nicht in DF1–DF7
 

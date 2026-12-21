@@ -26,11 +26,7 @@ $limit = (int) ($overview['limit'] ?? OrderJobScheduleService::VIEW_LIMIT);
 $scheduleMove = is_array($orderScheduleMove ?? null) ? $orderScheduleMove : null;
 $statusLabels = OrderJobService::catalogStatusLabels();
 $fmtDate = static function (string $iso): string {
-    if (preg_match('/^(\d{4})-(\d{2})-(\d{2})/', $iso, $m) !== 1) {
-        return $iso !== '' ? $iso : '—';
-    }
-
-    return $m[3] . '.' . $m[2] . '.' . $m[1];
+    return View::formatDateDeLabel($iso);
 };
 $toolbar = [
     [

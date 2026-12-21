@@ -83,9 +83,9 @@ $clientSerial = trim((string) ($form['client_serial_number'] ?? ''));
         <?php endif; ?>
       </dd>
       <dt>Zuletzt geprüft</dt>
-      <dd><?= View::escape($lastChecked !== '' ? $lastChecked : '—') ?></dd>
+      <dd><?= View::escape($lastChecked !== '' ? View::formatDateTimeDeLabel($lastChecked) : '—') ?></dd>
       <dt>Zertifikat gültig bis</dt>
-      <dd><?= View::escape($certUntil !== '' ? $certUntil : '—') ?></dd>
+      <dd><?= View::escape($certUntil !== '' ? View::formatDateDeLabel($certUntil) : '—') ?></dd>
       <dt>TSE-Seriennummer</dt>
       <dd><?= View::escape($tssSerial !== '' ? $tssSerial : '—') ?></dd>
       <dt>Client-Seriennummer</dt>

@@ -139,7 +139,7 @@ final class TimeMonthReportService
 
             $days[] = [
                 'date' => $date,
-                'date_display' => $dt !== false ? $dt->format('d.m.Y') : $date,
+                'date_display' => DateDisplay::formatDateDeLabel($date),
                 'weekday' => $weekdayLabels[$wd] ?? '',
                 'scheduled_minutes' => $scheduled,
                 'worked_minutes' => $worked,

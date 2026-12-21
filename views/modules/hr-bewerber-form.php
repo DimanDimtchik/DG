@@ -212,7 +212,7 @@ $isHired = (string) ($applicationForm['status'] ?? '') === JobApplicationReposit
           <tbody>
             <?php foreach ($applicationEvents as $event) : ?>
               <tr>
-                <td><?= View::escape((string) ($event['created_at'] ?? '')) ?></td>
+                <td><?= View::escape(View::formatDateTimeDeLabel((string) ($event['created_at'] ?? ''))) ?></td>
                 <td><?= View::escape(JobApplicationRepository::eventKindLabel((string) ($event['event_kind'] ?? ''))) ?></td>
                 <td><?= View::escape((string) ($event['body'] ?? '')) ?></td>
               </tr>
