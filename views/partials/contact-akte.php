@@ -50,7 +50,7 @@ $inAccordion = !empty($inAccordion);
                 $mailId = (int) ($mail['id'] ?? 0);
               ?>
               <tr>
-                <td><?= View::escape(View::formatDateTimeDeLabel($when)) ?></td>
+                <td><?= View::escape(View::formatDateTimeLabel($when)) ?></td>
                 <td><?= View::escape($dirLabel) ?><?= !empty($mail['linked']) ? ' · verknüpft' : '' ?></td>
                 <td><?= View::escape((string) ($mail['subject'] ?? '')) ?></td>
                 <td><?= View::escape($party !== '' ? $party : '—') ?></td>

@@ -398,8 +398,8 @@ $csrf = Csrf::token();
                   <tr>
                     <td><?= View::escape((string) $absence['employee_name']) ?></td>
                     <td><?= View::escape(CalendarStaffRepository::absenceTypeLabel((string) $absence['absence_type'])) ?></td>
-                    <td><?= View::escape(View::formatDateDeLabel((string) $absence['start_date'])) ?></td>
-                    <td><?= View::escape(View::formatDateDeLabel((string) $absence['end_date'])) ?></td>
+                    <td><?= View::escape(View::formatDateLabel((string) $absence['start_date'])) ?></td>
+                    <td><?= View::escape(View::formatDateLabel((string) $absence['end_date'])) ?></td>
                     <td><?= View::escape((string) ($absence['note'] ?? '')) ?: '—' ?></td>
                     <?php if (!$calendarAbsencesFromZ4) : ?>
                       <td>

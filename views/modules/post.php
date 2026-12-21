@@ -156,7 +156,7 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
               <?= View::escape((string) $card['status_label']) ?>
             </span>
             <?php if (!empty($card['last_activity'])) : ?>
-              <span class="dg-mailbox-card__activity">Zuletzt: <?= View::escape(View::formatDateTimeDeLabel((string) $card['last_activity'])) ?></span>
+              <span class="dg-mailbox-card__activity">Zuletzt: <?= View::escape(View::formatDateTimeLabel((string) $card['last_activity'])) ?></span>
             <?php endif; ?>
           </div>
           <span class="dg-mailbox-card__cta">Öffnen</span>
@@ -324,7 +324,7 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
             $fromEmail = (string) ($postMessage['from_address'] ?? '');
             echo View::escape($fromLabel !== '' ? $fromLabel . ' <' . $fromEmail . '>' : $fromEmail);
           ?><br>
-          <?= View::escape(View::formatDateTimeDeLabel((string) ($postMessage['received_at'] ?? $postMessage['created_at'] ?? ''))) ?>
+          <?= View::escape(View::formatDateTimeLabel((string) ($postMessage['received_at'] ?? $postMessage['created_at'] ?? ''))) ?>
         </p>
       </header>
       <div class="dg-post-message__body">
@@ -629,7 +629,7 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
                       <?= View::escape((string) ($row['subject'] ?? '')) ?>
                     <?php endif; ?>
                   </td>
-                  <td><?= View::escape(View::formatDateTimeDeLabel((string) ($row['received_at'] ?? $row['created_at'] ?? ''))) ?></td>
+                  <td><?= View::escape(View::formatDateTimeLabel((string) ($row['received_at'] ?? $row['created_at'] ?? ''))) ?></td>
                 </tr>
               <?php endforeach; ?>
             </tbody>

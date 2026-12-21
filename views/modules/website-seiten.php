@@ -270,7 +270,7 @@ $websiteExtraQuery = $websiteTableSort->queryParams();
             <?php
               $status = (string) ($pageRow['status'] ?? 'draft');
               $updated = (string) ($pageRow['updated_at'] ?? '');
-              $updatedLabel = View::formatDateTimeDeLabel($updated);
+              $updatedLabel = View::formatDateTimeLabel($updated);
             ?>
             <tr>
               <td><strong><?= View::escape((string) ($pageRow['title'] ?? '')) ?></strong></td>

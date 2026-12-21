@@ -431,7 +431,7 @@ $plannedPreview = ($calc !== null)
             <?php
               $kind = (string) ($snap['kind'] ?? 'save');
               $when = (string) ($snap['created_at'] ?? '');
-              $whenLabel = View::formatDateTimeDeLabel($when);
+              $whenLabel = View::formatDateTimeLabel($when);
               $res = is_array($snap['result'] ?? null) ? $snap['result'] : [];
               $snapId = (int) ($snap['id'] ?? 0);
               $act = $actualsMap[$snapId] ?? null;

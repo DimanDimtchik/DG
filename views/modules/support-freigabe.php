@@ -36,7 +36,7 @@ $hoursDefault = SupportAccessService::DEFAULT_HOURS;
       <h2>Freigabe aktiv</h2>
       <p>
         Läuft noch ca. <strong><?= View::escape(SupportAccessService::remainingLabel($grant)) ?></strong>
-        (bis <?= View::escape(View::formatDateTimeDeLabel((string) $grant['expires_at'])) ?> Uhr).
+        (bis <?= View::escape(View::formatDateTimeLabel((string) $grant['expires_at'])) ?> Uhr).
       </p>
       <p class="dg-muted">Bildschirmfreigabe: <?= !empty($grant['screen_share_enabled']) ? 'erlaubt' : 'aus' ?></p>
 

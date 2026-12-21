@@ -784,7 +784,7 @@ final class TimeClockService
 
     private static function formatDateTimeGerman(string $value): string
     {
-        $formatted = DateDisplay::formatDateTimeDe($value);
+        $formatted = DateDisplay::formatDateTime($value);
 
         return $formatted !== '' ? $formatted : $value;
     }

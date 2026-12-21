@@ -17,7 +17,7 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
     </p>
     <p><strong>Status:</strong> <?= View::escape((string) ($form['status_label'] ?? '')) ?>
       <?php if (!empty($form['dsb_signed_off_at'])) : ?>
-        (<?= View::escape(View::formatDateTimeDeLabel((string) $form['dsb_signed_off_at'])) ?>)
+        (<?= View::escape(View::formatDateTimeLabel((string) $form['dsb_signed_off_at'])) ?>)
       <?php endif; ?>
     </p>
   </div>

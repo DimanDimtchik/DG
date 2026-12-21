@@ -113,7 +113,7 @@ $buildProtokollUrl = static function (array $extra = []) use ($kichelQualityFilt
               $editHref = $buildProtokollUrl(['edit' => $rowId]);
             ?>
             <tr>
-              <td><?= View::escape(View::formatDateTimeDeLabel((string) ($row['created_at'] ?? ''))) ?></td>
+              <td><?= View::escape(View::formatDateTimeLabel((string) ($row['created_at'] ?? ''))) ?></td>
               <td><?= View::escape((string) ($row['display_name'] ?? $row['username'] ?? '—')) ?></td>
               <td><?= View::escape((string) ($row['query_text'] ?? '')) ?></td>
               <td><?= $protoMeta['rag_used'] ? 'ja' : 'nein' ?></td>

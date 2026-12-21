@@ -26,7 +26,7 @@ $limit = (int) ($overview['limit'] ?? OrderJobScheduleService::VIEW_LIMIT);
 $scheduleMove = is_array($orderScheduleMove ?? null) ? $orderScheduleMove : null;
 $statusLabels = OrderJobService::catalogStatusLabels();
 $fmtDate = static function (string $iso): string {
-    return View::formatDateDeLabel($iso);
+    return View::formatDateLabel($iso);
 };
 $toolbar = [
     [

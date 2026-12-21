@@ -368,7 +368,7 @@ $pageLead = $isEdit
           <tbody>
             <?php foreach ($critList as $errRow) : ?>
               <tr>
-                <td><?= View::escape(View::formatDateTimeDeLabel((string) ($errRow['at'] ?? ''))) ?></td>
+                <td><?= View::escape(View::formatDateTimeLabel((string) ($errRow['at'] ?? ''))) ?></td>
                 <td><?= View::escape((string) ($errRow['message'] ?? '')) ?></td>
               </tr>
             <?php endforeach; ?>
@@ -416,7 +416,7 @@ $pageLead = $isEdit
                   ?>
                   <span class="<?= View::escape($attBadge) ?>"><?= View::escape($attLabel) ?></span>
                 </td>
-                <td><?= View::escape(View::formatDateTimeDeLabel((string) ($attRow['last_at'] ?? ''))) ?></td>
+                <td><?= View::escape(View::formatDateTimeLabel((string) ($attRow['last_at'] ?? ''))) ?></td>
               </tr>
             <?php endforeach; ?>
           </tbody>
@@ -572,7 +572,7 @@ $pageLead = $isEdit
         </label>
       </div>
       <?php if (!empty($c['mailbox_created_at'])): ?>
-        <p class="dg-field-hint">Angelegt: <?= View::escape(View::formatDateTimeDeLabel((string) $c['mailbox_created_at'])) ?></p>
+        <p class="dg-field-hint">Angelegt: <?= View::escape(View::formatDateTimeLabel((string) $c['mailbox_created_at'])) ?></p>
       <?php endif; ?>
     <?php endif; ?>
   </div>
@@ -830,7 +830,7 @@ $pageLead = $isEdit
                 <tbody>
                   <?php foreach ($kommCalls as $callRow) : ?>
                     <tr>
-                      <td><?= View::escape(View::formatDateTimeDeLabel((string) ($callRow['started_at'] ?? ''))) ?></td>
+                      <td><?= View::escape(View::formatDateTimeLabel((string) ($callRow['started_at'] ?? ''))) ?></td>
                       <td><?= View::escape((string) ($callRow['direction_label'] ?? '')) ?></td>
                       <td><?= View::escape((string) ($callRow['phone'] ?? '—')) ?></td>
                       <td><?= View::escape((string) ($callRow['status'] ?? '')) ?></td>
@@ -871,7 +871,7 @@ $pageLead = $isEdit
                 <tbody>
                   <?php foreach ($kommMails as $mailRow) : ?>
                     <tr>
-                      <td><?= View::escape(View::formatDateTimeDeLabel((string) ($mailRow['activity_at'] ?? ''))) ?></td>
+                      <td><?= View::escape(View::formatDateTimeLabel((string) ($mailRow['activity_at'] ?? ''))) ?></td>
                       <td><?= View::escape((string) ($mailRow['direction_label'] ?? '')) ?></td>
                       <td><?= View::escape((string) ($mailRow['subject'] ?? '')) ?></td>
                       <td><?= View::escape((string) ($mailRow['party'] ?? '—')) ?></td>

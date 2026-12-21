@@ -946,7 +946,7 @@ final class EmployeeData
     {
         $stored = trim($data['retention_until'] ?? '');
         if ($stored !== '') {
-            $formatted = DateDisplay::formatDateDe($stored);
+            $formatted = DateDisplay::formatDate($stored);
             if ($formatted !== '') {
                 return $formatted;
             }
@@ -961,7 +961,7 @@ final class EmployeeData
         } catch (Throwable) {
             return null;
         }
-        $formatted = DateDisplay::formatDateDe($until);
+        $formatted = DateDisplay::formatDate($until);
 
         return $formatted !== '' ? $formatted : null;
     }
@@ -1006,7 +1006,7 @@ final class EmployeeData
 
             return [
                 'status' => 'active',
-                'label' => 'Aufbewahrung bis ' . DateDisplay::formatDateDe($until->format('Y-m-d')),
+                'label' => 'Aufbewahrung bis ' . DateDisplay::formatDate($until->format('Y-m-d')),
                 'days' => $diffDays,
             ];
         } catch (Throwable) {
@@ -1040,7 +1040,7 @@ final class EmployeeData
                 $value = $value === '1' ? 'Ja' : 'Nein';
             }
             if ($meta['type'] === 'date') {
-                $formatted = DateDisplay::formatDateDe($value);
+                $formatted = DateDisplay::formatDate($value);
                 if ($formatted !== '') {
                     $value = $formatted;
                 }

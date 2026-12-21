@@ -6,7 +6,7 @@
 > **Nicht** diese Serie: DATEV/EXTF-Maschinenformat · ELSTER-XML · DB-Spaltentypen · API-Payloads · Mobile-App · CRM-Mehrsprachigkeit / Sprach-Widget / Dokumentsprache.  
 > Mehrsprachigkeit inkl. Dokumentsprache: [`MEHRSPRACHIGKEIT-REST-PLAN.md`](MEHRSPRACHIGKEIT-REST-PLAN.md).
 
-Stand: **2026-12-21** — **DF0 ✅** · **DF1 ✅** · **DF2 ✅** · **DF3 ✅** · **DF4 ✅** · **DF5 ✅** (übriges CRM). Nächste ID: **DF6**. Abschnitt **Zeitzone und Sprache** festgehalten. Mehrsprachigkeit und Dokumentsprache stehen im eigenen Plan.
+Stand: **2026-12-21** — **DF0 ✅** · **DF1 ✅** · **DF2 ✅** · **DF3 ✅** · **DF4 ✅** · **DF5 ✅** · **DF6 ✅** (Einstellung mit Vorschau). Nächste ID: **DF7**. Abschnitt **Zeitzone und Sprache** festgehalten. Mehrsprachigkeit und Dokumentsprache stehen im eigenen Plan.
 
 ---
 
@@ -65,7 +65,7 @@ Die globale Hilfe steht in `DateDisplay` (`formatDateDe`, `formatDateTimeDe`, `p
 | DF3 | [x] 2026-12-21 FiBu: Listen, Formulare, Vorschläge, Druck/PDF |
 | DF4 | [x] 2026-12-21 Mails: Post, Karte, Akte, Beleg-Mails, Zitat, Einstellungen |
 | DF5 | [x] 2026-12-21 Übriges CRM (Protokolle, HR, Zeit, DMS, …) |
-| DF6 | [ ] Einstellung mit Vorschau, nur eindeutige Varianten |
+| DF6 | [x] 2026-12-21 Einstellung mit Vorschau, nur eindeutige Varianten |
 | DF7 | [ ] Guard gegen Roh-/US-Anzeige in FiBu-Views + Closeout |
 
 Token: 🟢 Docs · 🟡 PHP/UI · 🔴 FiBu/Druck
@@ -261,6 +261,14 @@ Protokolle, HR, Zeit, Lager, DMS, Maschinen, Medien und die übrigen Rohanzeigen
 Gespeichert bleibt ISO. Sichtbare Eingaben außerhalb der FiBu bleiben in diesem Schritt `type="date"`, `type="datetime-local"` und `type="month"`; die Browser-Reihenfolge folgt weiter der Browser-Sprache. Die FiBu-Eingabe bleibt deutsch aus DF3. CSV-Import der Beitragstabellen bleibt `JJJJ-MM-TT`.
 
 Selftest: `php bin/datumsanzeige-df5-selftest.php`. Einstellung mit Vorschau bleibt DF6.
+
+## DF6 · Einstellung (2026-12-21)
+
+Unter Einstellungen → Grundlagen → Datum und Uhrzeit gibt es Datumsformat, Uhrzeit und Zeitzone mit Vorschau. Wählbar sind nur eindeutige Schreibweisen: `03.04.2026`, `3.4.2026`, `3. April 2026`, `03. April 2026`, Uhrzeit mit oder ohne Sekunden. `MM/TT`, `TT/MM` und freie Formatzeichen fehlen.
+
+Die Oberfläche außerhalb der Buchhaltung liest diese Wahl. FiBu, Belegdatum, Belegdruck und PDF bleiben `TT.MM.JJJJ`. Die Zeitzone gilt nur für Uhrzeiten, Standard `Europe/Berlin`. Ein Kalendertag wird nicht verschoben. Sprache und Sprach-Widget gehören nicht dazu. Gespeichert bleibt ISO.
+
+Selftest: `php bin/datumsanzeige-df6-selftest.php`. Guard und Closeout bleiben DF7.
 
 ### Nicht in DF1–DF7
 

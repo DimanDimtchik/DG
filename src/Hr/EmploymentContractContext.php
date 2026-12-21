@@ -216,7 +216,7 @@ final class EmploymentContractContext
         if ($ymd === '') {
             return '';
         }
-        $formatted = DateDisplay::formatDateDe($ymd);
+        $formatted = DateDisplay::formatDate($ymd);
 
         return $formatted !== '' ? $formatted : $ymd;
     }

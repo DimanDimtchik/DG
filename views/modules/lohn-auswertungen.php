@@ -242,7 +242,7 @@ $base = '/app?page=lohn-auswertungen&month=' . rawurlencode($month)
             <?php foreach ($exports as $ex) : ?>
               <tr>
                 <td>#<?= (int) ($ex['id'] ?? 0) ?></td>
-                <td><?= View::escape(View::formatDateTimeDeLabel((string) ($ex['created_at'] ?? ''))) ?></td>
+                <td><?= View::escape(View::formatDateTimeLabel((string) ($ex['created_at'] ?? ''))) ?></td>
                 <td><?= View::escape((string) ($kindLabels[(string) ($ex['kind'] ?? '')] ?? $ex['kind'] ?? '')) ?></td>
                 <td>
                   <a href="<?= View::escape($base) ?>&amp;sv_dl=<?= (int) ($ex['id'] ?? 0) ?>">

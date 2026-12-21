@@ -18,7 +18,33 @@ final class DateDisplay
 
     public const DATETIME_PATTERN = 'd.m.Y H:i';
 
+    /** @var list<string> */
+    public const DATE_FORMATS = ['d.m.Y', 'j.n.Y', 'j. F Y', 'd. F Y'];
+
+    /** @var list<string> */
+    public const TIME_FORMATS = ['H:i', 'H:i:s'];
+
+    /** @var array<int, string> */
+    private const MONTHS = [
+        1 => 'Januar',
+        2 => 'Februar',
+        3 => 'März',
+        4 => 'April',
+        5 => 'Mai',
+        6 => 'Juni',
+        7 => 'Juli',
+        8 => 'August',
+        9 => 'September',
+        10 => 'Oktober',
+        11 => 'November',
+        12 => 'Dezember',
+    ];
+
     private static ?string $displayTimezone = null;
+
+    private static string $dateFormat = self::DATE_PATTERN;
+
+    private static string $timeFormat = 'H:i';
 
     /**
      * Sichtbare FiBu-Felder. Nach der Rückwandlung steht dort ISO.
@@ -90,6 +116,55 @@ final class DateDisplay
     }
 
     /**
+     * Optionales Datumsformat der Oberfläche. Unbekannte Werte werden abgelehnt.
+     * Null setzt den Standard TT.MM.JJJJ zurück. FiBu liest dieses Format nicht.
+     */
+    public static function setDateFormat(?string $format): void
+    {
+        if ($format === null || trim($format) === '') {
+            self::$dateFormat = self::DATE_PATTERN;
+
+            return;
+        }
+
+        $format = trim($format);
+        if (!in_array($format, self::DATE_FORMATS, true)) {
+            throw new InvalidArgumentException('Dieses Datumsformat ist nicht eindeutig.');
+        }
+
+        self::$dateFormat = $format;
+    }
+
+    public static function dateFormat(): string
+    {
+        return self::$dateFormat;
+    }
+
+    /**
+     * Optionales Uhrzeitformat. Null setzt HH:MM zurück.
+     */
+    public static function setTimeFormat(?string $format): void
+    {
+        if ($format === null || trim($format) === '') {
+            self::$timeFormat = 'H:i';
+
+            return;
+        }
+
+        $format = trim($format);
+        if (!in_array($format, self::TIME_FORMATS, true)) {
+            throw new InvalidArgumentException('Dieses Uhrzeitformat ist nicht erlaubt.');
+        }
+
+        self::$timeFormat = $format;
+    }
+
+    public static function timeFormat(): string
+    {
+        return self::$timeFormat;
+    }
+
+    /**
      * Kalendertag als TT.MM.JJJJ. Leer oder unlesbar bleibt leer.
      */
     public static function formatDateDe(?string $value): string
@@ -127,6 +202,61 @@ final class DateDisplay
         $zone = self::resolveTimezone($displayTimezone);
 
         return $instant->setTimezone($zone)->format(self::DATETIME_PATTERN);
+    }
+
+    /**
+     * Kalendertag im eingestellten Oberflächenformat. Die Zeitzone verschiebt ihn nicht.
+     * FiBu bleibt bei formatDateDe.
+     */
+    public static function formatDate(?string $value): string
+    {
+        $iso = self::calendarDate($value);
+        if ($iso === null) {
+            return '';
+        }
+
+        return self::formatIsoDate($iso, self::$dateFormat);
+    }
+
+    /**
+     * Zeitstempel im eingestellten Format und in der Anzeige-Zeitzone.
+     * Ein reines Datum bleibt der Kalendertag, ohne Uhrzeit.
+     */
+    public static function formatDateTime(?string $value, ?string $displayTimezone = null): string
+    {
+        $raw = trim((string) $value);
+        if ($raw === '' || self::isZeroDate($raw)) {
+            return '';
+        }
+
+        if (self::isDateOnly($raw)) {
+            return self::formatDate($raw);
+        }
+
+        $instant = self::parseStoredTimestamp($raw);
+        if ($instant === null) {
+            return '';
+        }
+
+        $local = $instant->setTimezone(self::resolveTimezone($displayTimezone));
+        $date = self::formatIsoDate($local->format('Y-m-d'), self::$dateFormat);
+        $time = $local->format(self::$timeFormat);
+
+        return $date . ' ' . $time;
+    }
+
+    public static function formatDateLabel(?string $value): string
+    {
+        $formatted = self::formatDate($value);
+
+        return $formatted !== '' ? $formatted : '—';
+    }
+
+    public static function formatDateTimeLabel(?string $value): string
+    {
+        $formatted = self::formatDateTime($value);
+
+        return $formatted !== '' ? $formatted : '—';
     }
 
     /**
@@ -175,9 +305,22 @@ final class DateDisplay
      */
     public static function formatDateTimeDeLabel(?string $value): string
     {
-        $formatted = self::formatDateTimeDe($value);
+        $formatted = self::formatDateTimeDe($value, self::DEFAULT_TIMEZONE);
 
         return $formatted !== '' ? $formatted : '—';
+    }
+
+    private static function formatIsoDate(string $iso, string $pattern): string
+    {
+        [$year, $month, $day] = array_map('intval', explode('-', $iso));
+        $monthName = self::MONTHS[$month] ?? '';
+
+        return match ($pattern) {
+            'j.n.Y' => sprintf('%d.%d.%04d', $day, $month, $year),
+            'j. F Y' => sprintf('%d. %s %04d', $day, $monthName, $year),
+            'd. F Y' => sprintf('%02d. %s %04d', $day, $monthName, $year),
+            default => sprintf('%02d.%02d.%04d', $day, $month, $year),
+        };
     }
 
     /**

@@ -23,7 +23,7 @@ $statusLabel = static function (string $kind) use ($status): string {
         return 'Noch offen';
     }
     $ch = ($row['channel'] ?? '') === 'manual' ? 'manuell' : 'Link';
-    $at = View::formatDateTimeDeLabel((string) $row['created_at']);
+    $at = View::formatDateTimeLabel((string) $row['created_at']);
 
     return $ch . ' · ' . $at;
 };

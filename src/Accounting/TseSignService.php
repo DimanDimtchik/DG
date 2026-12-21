@@ -366,6 +366,6 @@ final class TseSignService
             ->setTimezone(new DateTimeZone(DateDisplay::DEFAULT_TIMEZONE))
             ->format('Y-m-d H:i:s');
 
-        return DateDisplay::formatDateTimeDe($stamp);
+        return DateDisplay::formatDateTimeDe($stamp, DateDisplay::DEFAULT_TIMEZONE);
     }
 }

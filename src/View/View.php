@@ -59,10 +59,34 @@ final class View
         return DateDisplay::formatDateDeLabel($value);
     }
 
-    /** Zeitstempel oder Strich. */
+    /** Zeitstempel oder Strich. FiBu: TT.MM.JJJJ HH:MM in Europe/Berlin. */
     public static function formatDateTimeDeLabel(?string $value): string
     {
         return DateDisplay::formatDateTimeDeLabel($value);
+    }
+
+    /** Kalendertag im eingestellten Oberflächenformat. */
+    public static function formatDate(?string $value): string
+    {
+        return DateDisplay::formatDate($value);
+    }
+
+    /** Zeitstempel im eingestellten Oberflächenformat. */
+    public static function formatDateTime(?string $value): string
+    {
+        return DateDisplay::formatDateTime($value);
+    }
+
+    /** Kalendertag im Oberflächenformat oder Strich. */
+    public static function formatDateLabel(?string $value): string
+    {
+        return DateDisplay::formatDateLabel($value);
+    }
+
+    /** Zeitstempel im Oberflächenformat oder Strich. */
+    public static function formatDateTimeLabel(?string $value): string
+    {
+        return DateDisplay::formatDateTimeLabel($value);
     }
 
     /**
