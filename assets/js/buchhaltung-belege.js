@@ -407,7 +407,9 @@
     });
     if (dueDate) {
       var dueLabel = window.dgDateDe ? window.dgDateDe.formatValue(dueDate) : '';
-      lines.push('Fälligkeitsdatum: ' + (dueLabel || dueDate));
+      if (dueLabel) {
+        lines.push('Fälligkeitsdatum: ' + dueLabel);
+      }
     }
     return lines.join('\n');
   }

@@ -872,7 +872,8 @@ $vatMethod = (string) ($vatCurrent['method'] ?? VatTaxationSettings::METHOD_SOLL
             <td><?= View::escape($levelLabel) ?></td>
             <td>
               <?php if ($hasFile) : ?>
-                <?= View::escape(trim((string) ($cur['document_date'] ?? '')) !== '' ? (string) $cur['document_date'] : 'hinterlegt') ?>
+                <?php $proofDate = trim((string) ($cur['document_date'] ?? '')); ?>
+                <?= View::escape($proofDate !== '' ? View::formatDateDeLabel($proofDate) : 'hinterlegt') ?>
               <?php else : ?>
                 <span class="dg-muted">fehlt</span>
               <?php endif; ?>
