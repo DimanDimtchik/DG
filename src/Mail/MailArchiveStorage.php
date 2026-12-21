@@ -57,11 +57,17 @@ final class MailArchiveStorage
     public static function absolutePath(string $relativePath): string
     {
         $relativePath = ltrim(str_replace('\\', '/', $relativePath), '/');
-        if (!str_starts_with($relativePath, 'storage/mail/')) {
+        if (!str_starts_with($relativePath, 'storage/mail/') || str_contains($relativePath, '..')) {
             throw new InvalidArgumentException('Ungültiger Archivpfad.');
         }
 
-        return DG_ROOT . '/' . $relativePath;
+        // Relative Pfade bleiben storage/mail/…; auf Shared Core liegt der
+        // beschreibbare Ordner unter der Instanz (DG_STORAGE), nicht unter DG_ROOT.
+        $storageRoot = defined('DG_STORAGE') && is_string(DG_STORAGE) && DG_STORAGE !== ''
+            ? rtrim(str_replace('\\', '/', DG_STORAGE), '/')
+            : DG_ROOT . '/storage';
+
+        return $storageRoot . '/' . substr($relativePath, strlen('storage/'));
     }
 
     /**
