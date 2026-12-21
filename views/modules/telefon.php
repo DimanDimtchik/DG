@@ -25,38 +25,38 @@ $ctiOn = CtiSettings::isEnabled();
 ?>
 <div class="dg-wrap">
   <header class="dg-page-header">
-    <h1 class="dg-page-title">Telefon</h1>
-    <p class="dg-lead">Click-to-Call über Softphone (z.&nbsp;B. Linphone) an der Fritzbox — eingehende Anrufe als Popup, wenn die lokale Bridge läuft.</p>
+    <h1 class="dg-page-title"><?= CommunicationUiText::e('Telefon') ?></h1>
+    <p class="dg-lead"><?= CommunicationUiText::e('Click-to-Call über Softphone (z.&nbsp;B. Linphone) an der Fritzbox — eingehende Anrufe als Popup, wenn die lokale Bridge läuft.') ?></p>
   </header>
 
   <?php if (!$ctiOn) : ?>
-    <p class="dg-field-hint">CTI ist noch aus.<?= $isAdmin ? ' Unten aktivieren.' : ' Bitte Admin: Einstellungen auf dieser Seite.' ?></p>
+    <p class="dg-field-hint"><?= CommunicationUiText::e('CTI ist noch aus.') ?><?= $isAdmin ? CommunicationUiText::e(' Unten aktivieren.') : CommunicationUiText::e(' Bitte Admin: Einstellungen auf dieser Seite.') ?></p>
   <?php endif; ?>
 
   <div class="dg-panel dg-accordion-panel">
     <details class="dg-form-accordion" open>
-      <summary>Anrufen</summary>
+      <summary><?= CommunicationUiText::e('Anrufen') ?></summary>
       <div class="dg-form-accordion__body">
         <form class="dg-form dg-telefon-dial" method="get" action="/app" id="dg-telefon-dial-form">
           <input type="hidden" name="page" value="telefon">
           <div class="dg-form-grid">
             <label class="dg-field dg-field--wide">
-              <span>Nummer wählen</span>
+              <span><?= CommunicationUiText::e('Nummer wählen') ?></span>
               <input type="tel" name="dial" id="dg-telefon-number" value="<?= View::escape($telefonDial) ?>" placeholder="+49 …" autocomplete="tel">
             </label>
           </div>
           <div class="dg-form-actions">
-            <button type="button" class="dg-button dg-button--primary" id="dg-telefon-call-btn"<?= $ctiOn ? '' : ' disabled' ?>>Anrufen</button>
+            <button type="button" class="dg-button dg-button--primary" id="dg-telefon-call-btn"<?= $ctiOn ? '' : ' disabled' ?>><?= CommunicationUiText::e('Anrufen') ?></button>
           </div>
         </form>
       </div>
     </details>
 
     <details class="dg-form-accordion">
-      <summary>Letzte Anrufe</summary>
+      <summary><?= CommunicationUiText::e('Letzte Anrufe') ?></summary>
       <div class="dg-form-accordion__body">
         <?php if ($callLogTotal === 0) : ?>
-          <p class="dg-muted">Noch keine Einträge.</p>
+          <p class="dg-muted"><?= CommunicationUiText::e('Noch keine Einträge.') ?></p>
         <?php else : ?>
           <?php
             View::partial('partials/list-per-page', [
@@ -70,12 +70,12 @@ $ctiOn = CtiSettings::isEnabled();
             <table class="dg-table">
               <thead>
                 <tr>
-                  <th>Zeit</th>
-                  <th>Richtung</th>
-                  <th>Nummer</th>
-                  <th>Kontakt</th>
-                  <th>Status</th>
-                  <th>Dauer</th>
+                  <th><?= CommunicationUiText::e('Zeit') ?></th>
+                  <th><?= CommunicationUiText::e('Richtung') ?></th>
+                  <th><?= CommunicationUiText::e('Nummer') ?></th>
+                  <th><?= CommunicationUiText::e('Kontakt') ?></th>
+                  <th><?= CommunicationUiText::e('Status') ?></th>
+                  <th><?= CommunicationUiText::e('Dauer') ?></th>
                 </tr>
               </thead>
               <tbody>
@@ -85,7 +85,7 @@ $ctiOn = CtiSettings::isEnabled();
                     $cname = trim((string) ($row['contact_name'] ?? ''));
                     $phone = (string) ($row['phone_e164'] ?? $row['phone_raw'] ?? '');
                     $dur = (int) ($row['duration_sec'] ?? 0);
-                    $dir = ($row['direction'] ?? '') === 'out' ? 'Ausgehend' : 'Eingehend';
+                    $dir = ($row['direction'] ?? '') === 'out' ? CommunicationUiText::shown('Ausgehend') : CommunicationUiText::shown('Eingehend');
                   ?>
                   <tr>
                     <td><?= View::escape(View::formatDateTimeLabel((string) ($row['started_at'] ?? ''))) ?></td>
@@ -121,41 +121,41 @@ $ctiOn = CtiSettings::isEnabled();
 
     <?php if ($isAdmin) : ?>
       <details class="dg-form-accordion">
-        <summary>CTI-Einstellungen</summary>
+        <summary><?= CommunicationUiText::e('CTI-Einstellungen') ?></summary>
         <div class="dg-form-accordion__body">
-          <p class="dg-field-hint">Anbieter derzeit: <strong>Fritzbox</strong> (CallMonitor). Andere Router nur mit eigener Anbindung.</p>
+          <p class="dg-field-hint"><?= CommunicationUiText::e('Anbieter derzeit:') ?> <strong><?= CommunicationUiText::e('Fritzbox') ?></strong> <?= CommunicationUiText::e('(CallMonitor). Andere Router nur mit eigener Anbindung.') ?></p>
           <form class="dg-form" method="post" action="/app?page=telefon">
             <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
             <div class="dg-form-grid">
               <label class="dg-field dg-field--checkbox">
-                <span><input type="checkbox" name="enabled" value="1"<?= !empty($ctiConfig['enabled']) ? ' checked' : '' ?>> CTI aktiv</span>
+                <span><input type="checkbox" name="enabled" value="1"<?= !empty($ctiConfig['enabled']) ? ' checked' : '' ?>> <?= CommunicationUiText::e('CTI aktiv') ?></span>
               </label>
               <label class="dg-field">
-                <span>Anbieter</span>
+                <span><?= CommunicationUiText::e('Anbieter') ?></span>
                 <select name="provider">
-                  <option value="fritz"<?= ($ctiConfig['provider'] ?? '') === 'fritz' ? ' selected' : '' ?>>Fritzbox</option>
-                  <option value="none"<?= ($ctiConfig['provider'] ?? '') === 'none' ? ' selected' : '' ?>>Kein / aus</option>
+                  <option value="fritz"<?= ($ctiConfig['provider'] ?? '') === 'fritz' ? ' selected' : '' ?>><?= CommunicationUiText::e('Fritzbox') ?></option>
+                  <option value="none"<?= ($ctiConfig['provider'] ?? '') === 'none' ? ' selected' : '' ?>><?= CommunicationUiText::e('Kein / aus') ?></option>
                 </select>
               </label>
               <label class="dg-field">
-                <span>Wahl-Schema (Softphone)</span>
+                <span><?= CommunicationUiText::e('Wahl-Schema (Softphone)') ?></span>
                 <select name="dial_scheme">
-                  <option value="sip"<?= ($ctiConfig['dial_scheme'] ?? '') === 'sip' ? ' selected' : '' ?>>sip: (Linphone)</option>
-                  <option value="tel"<?= ($ctiConfig['dial_scheme'] ?? '') === 'tel' ? ' selected' : '' ?>>tel:</option>
+                  <option value="sip"<?= ($ctiConfig['dial_scheme'] ?? '') === 'sip' ? ' selected' : '' ?>><?= CommunicationUiText::e('sip: (Linphone)') ?></option>
+                  <option value="tel"<?= ($ctiConfig['dial_scheme'] ?? '') === 'tel' ? ' selected' : '' ?>><?= CommunicationUiText::e('tel:') ?></option>
                 </select>
               </label>
               <label class="dg-field">
-                <span>Fritz-Host (für Bridge)</span>
+                <span><?= CommunicationUiText::e('Fritz-Host (für Bridge)') ?></span>
                 <input type="text" name="fritz_host" value="<?= View::escape((string) ($ctiConfig['fritz_host'] ?? 'fritz.box')) ?>">
               </label>
               <label class="dg-field dg-field--checkbox dg-field--wide">
-                <span>Bridge-Token</span>
+                <span><?= CommunicationUiText::e('Bridge-Token') ?></span>
                 <input type="text" name="bridge_token" value="<?= View::escape((string) ($ctiConfig['bridge_token'] ?? '')) ?>" readonly>
-                <span class="dg-field-hint"><label><input type="checkbox" name="bridge_token_rotate" value="1"> neues Token erzeugen</label></span>
+                <span class="dg-field-hint"><label><input type="checkbox" name="bridge_token_rotate" value="1"> <?= CommunicationUiText::e('neues Token erzeugen') ?></label></span>
               </label>
             </div>
             <div class="dg-form-actions">
-              <button type="submit" name="cti_save" value="1" class="dg-button dg-button--primary">Speichern</button>
+              <button type="submit" name="cti_save" value="1" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Speichern') ?></button>
             </div>
           </form>
           <?php if (($ctiConfig['bridge_token'] ?? '') !== '') : ?>

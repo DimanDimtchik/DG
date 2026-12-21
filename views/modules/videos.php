@@ -43,7 +43,7 @@ $sections = [];
 if ($dbConnected) {
     $sections[] = CrmAppSection::make(
         'dg-videos-upload',
-        'Video hochladen',
+        CommunicationUiText::shown('Video hochladen'),
         static function (): void {
             ?>
       <form method="post" action="/app?page=videos" class="dg-form" enctype="multipart/form-data">
@@ -51,13 +51,13 @@ if ($dbConnected) {
         <input type="hidden" name="video_asset_upload" value="1">
         <div class="dg-form-grid">
           <label class="dg-field dg-field--wide">
-            <span>Datei (MP4, WebM, MOV)</span>
+            <span><?= CommunicationUiText::e('Datei (MP4, WebM, MOV)') ?></span>
             <input type="file" name="video_file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" required>
-            <span class="dg-field-hint">Maximal 100 MB auf dem aktuellen Hosting.</span>
+            <span class="dg-field-hint"><?= CommunicationUiText::e('Maximal 100 MB auf dem aktuellen Hosting.') ?></span>
           </label>
         </div>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary">Hochladen</button>
+          <button type="submit" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Hochladen') ?></button>
         </div>
       </form>
             <?php
@@ -65,7 +65,7 @@ if ($dbConnected) {
     );
     $sections[] = CrmAppSection::make(
         'dg-videos-list',
-        'Videos',
+        CommunicationUiText::shown('Videos'),
         static function () use (
             $videoAssets,
             $videoTotal,
@@ -82,10 +82,10 @@ if ($dbConnected) {
                 'extraQuery' => $listExtraQuery,
             ]);
             $headers = [
-                'file' => 'Datei',
-                'type' => 'Typ',
-                'size' => 'Größe',
-                'uploaded' => 'Hochgeladen',
+                'file' => CommunicationUiText::shown('Datei'),
+                'type' => CommunicationUiText::shown('Typ'),
+                'size' => CommunicationUiText::shown('Größe'),
+                'uploaded' => CommunicationUiText::shown('Hochgeladen'),
             ];
             ?>
     <div class="dg-table-wrap">
@@ -97,7 +97,7 @@ if ($dbConnected) {
               <th<?= $key === 'size' ? ' class="dg-table__num"' : '' ?><?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
                 <a class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
                    href="<?= View::escape($videoTableSort->columnUrl($key, ['paged' => null])) ?>"
-                   title="Sortierung umschalten"><?= View::escape($label) ?></a>
+                   title="<?= CommunicationUiText::e('Sortierung umschalten') ?>"><?= View::escape($label) ?></a>
               </th>
             <?php endforeach; ?>
             <th></th>
@@ -105,7 +105,7 @@ if ($dbConnected) {
         </thead>
         <tbody>
           <?php if ($videoAssets === []) : ?>
-            <tr><td colspan="5" class="dg-table__empty">Noch keine Social-Videos.</td></tr>
+            <tr><td colspan="5" class="dg-table__empty"><?= CommunicationUiText::e('Noch keine Social-Videos.') ?></td></tr>
           <?php else : ?>
             <?php foreach ($videoAssets as $row) : ?>
               <?php $id = (int) ($row['id'] ?? 0); ?>
@@ -116,7 +116,7 @@ if ($dbConnected) {
                 <td><?= View::escape(View::formatDateTimeLabel((string) ($row['created_at'] ?? ''))) ?></td>
                 <td class="dg-table__actions">
                   <div class="dg-table__actions-group">
-                    <a class="dg-button dg-button--small" href="/app?page=videos-form&amp;id=<?= $id ?>">Öffnen</a>
+                    <a class="dg-button dg-button--small" href="/app?page=videos-form&amp;id=<?= $id ?>"><?= CommunicationUiText::e('Öffnen') ?></a>
                   </div>
                 </td>
               </tr>
@@ -142,14 +142,14 @@ if ($dbConnected) {
 
 CrmAppScreen::make(
     'videos',
-    'Social-Video',
-    'Clips speichern und auf YouTube, LinkedIn, Instagram oder TikTok veröffentlichen (max. 100 MB).',
+    CommunicationUiText::shown('Social-Video'),
+    CommunicationUiText::shown('Clips speichern und auf YouTube, LinkedIn, Instagram oder TikTok veröffentlichen (max. 100 MB).'),
     $sections,
     [
-        ['label' => 'YouTube', 'href' => SettingsRegistry::tabUrl('youtube-publish')],
-        ['label' => 'LinkedIn', 'href' => SettingsRegistry::tabUrl('linkedin-publish')],
-        ['label' => 'Instagram', 'href' => SettingsRegistry::tabUrl('instagram-publish')],
-        ['label' => 'TikTok', 'href' => SettingsRegistry::tabUrl('tiktok-publish')],
+        ['label' => CommunicationUiText::shown('YouTube'), 'href' => SettingsRegistry::tabUrl('youtube-publish')],
+        ['label' => CommunicationUiText::shown('LinkedIn'), 'href' => SettingsRegistry::tabUrl('linkedin-publish')],
+        ['label' => CommunicationUiText::shown('Instagram'), 'href' => SettingsRegistry::tabUrl('instagram-publish')],
+        ['label' => CommunicationUiText::shown('TikTok'), 'href' => SettingsRegistry::tabUrl('tiktok-publish')],
     ],
     $flash ?? null,
     'dg-wrap',
@@ -157,16 +157,16 @@ CrmAppScreen::make(
         if (!$anyPlatform) {
             ?>
     <div class="dg-flash dg-flash--warning">
-      Noch keine Plattform verbunden.
-      <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('youtube-publish')) ?>">YouTube</a>
-      <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('linkedin-publish')) ?>">LinkedIn</a>
-      <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('instagram-publish')) ?>">Instagram</a>
-      <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('tiktok-publish')) ?>">TikTok</a>
+      <?= CommunicationUiText::e('Noch keine Plattform verbunden.') ?>
+      <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('youtube-publish')) ?>"><?= CommunicationUiText::e('YouTube') ?></a>
+      <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('linkedin-publish')) ?>"><?= CommunicationUiText::e('LinkedIn') ?></a>
+      <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('instagram-publish')) ?>"><?= CommunicationUiText::e('Instagram') ?></a>
+      <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('tiktok-publish')) ?>"><?= CommunicationUiText::e('TikTok') ?></a>
     </div>
             <?php
         }
         if (!$dbConnected) {
-            echo '<div class="dg-flash dg-flash--warning">Datenbank nicht verbunden.</div>';
+            echo '<div class="dg-flash dg-flash--warning">' . CommunicationUiText::e('Datenbank nicht verbunden.') . '</div>';
         }
     }
 )->render();

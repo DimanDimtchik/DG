@@ -127,7 +127,7 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
     <?php
       View::partial('partials/back-nav', [
           'href' => '/app?page=videos',
-          'label' => 'Zurück zu Social-Video',
+          'label' => CommunicationUiText::shown('Zurück zu Social-Video'),
       ]);
     ?>
     <h1 class="dg-page-title"><?= View::escape((string) ($asset['original_name'] ?? 'Video')) ?></h1>
@@ -142,11 +142,11 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
   <?php endif; ?>
 
   <section class="dg-panel dg-mb-4">
-    <h2 class="dg-subsection-title">Auf YouTube veröffentlichen</h2>
+    <h2 class="dg-subsection-title"><?= CommunicationUiText::e('Auf YouTube veröffentlichen') ?></h2>
     <?php if (!$youtubeConnected) : ?>
-      <p class="dg-muted">Zuerst YouTube in den Einstellungen verbinden.</p>
+      <p class="dg-muted"><?= CommunicationUiText::e('Zuerst YouTube in den Einstellungen verbinden.') ?></p>
       <div class="dg-btn-row">
-        <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('youtube-publish')) ?>">YouTube-Einstellungen</a>
+        <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('youtube-publish')) ?>"><?= CommunicationUiText::e('YouTube-Einstellungen') ?></a>
       </div>
     <?php else : ?>
       <form method="post" action="/app?page=videos-form&amp;id=<?= $assetId ?>" class="dg-form">
@@ -154,33 +154,33 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
         <input type="hidden" name="video_youtube_publish" value="1">
         <div class="dg-form-grid">
           <label class="dg-field dg-field--wide">
-            <span>Titel *</span>
+            <span><?= CommunicationUiText::e('Titel *') ?></span>
             <input type="text" name="title" required maxlength="100" value="<?= View::escape((string) ($_POST['title'] ?? $defaultTitle)) ?>">
           </label>
           <label class="dg-field dg-field--wide">
-            <span>Beschreibung</span>
+            <span><?= CommunicationUiText::e('Beschreibung') ?></span>
             <textarea name="description" rows="5"><?= View::escape((string) ($_POST['description'] ?? '')) ?></textarea>
           </label>
           <label class="dg-field">
-            <span>Sichtbarkeit</span>
+            <span><?= CommunicationUiText::e('Sichtbarkeit') ?></span>
             <select name="privacy">
-              <?php foreach (['private' => 'Privat', 'unlisted' => 'Nicht gelistet', 'public' => 'Öffentlich'] as $val => $label) : ?>
+              <?php foreach (['private' => CommunicationUiText::shown('Privat'), 'unlisted' => CommunicationUiText::shown('Nicht gelistet'), 'public' => CommunicationUiText::shown('Öffentlich')] as $val => $label) : ?>
                 <option value="<?= $val ?>"<?= (string) ($_POST['privacy'] ?? 'private') === $val ? ' selected' : '' ?>><?= View::escape($label) ?></option>
               <?php endforeach; ?>
             </select>
           </label>
           <label class="dg-field">
-            <span>Geplant (optional, nur privat)</span>
+            <span><?= CommunicationUiText::e('Geplant (optional, nur privat)') ?></span>
             <input type="datetime-local" name="publishAt" value="<?= View::escape((string) ($_POST['publishAt'] ?? '')) ?>">
-            <span class="dg-field-hint">YouTube: nur vor Erstveröffentlichung, Video bleibt bis dahin privat.</span>
+            <span class="dg-field-hint"><?= CommunicationUiText::e('YouTube: nur vor Erstveröffentlichung, Video bleibt bis dahin privat.') ?></span>
           </label>
           <label class="dg-field dg-field--wide">
-            <span>Tags (Komma-getrennt, optional)</span>
+            <span><?= CommunicationUiText::e('Tags (Komma-getrennt, optional)') ?></span>
             <input type="text" name="tags" value="<?= View::escape((string) ($_POST['tags'] ?? '')) ?>">
           </label>
         </div>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary">Auf YouTube veröffentlichen</button>
+          <button type="submit" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Auf YouTube veröffentlichen') ?></button>
         </div>
       </form>
     <?php endif; ?>
@@ -188,53 +188,53 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
 
   <?php if ($publishedYoutubeJob !== null) : ?>
     <section class="dg-panel dg-mb-4">
-      <h2 class="dg-subsection-title">YouTube bearbeiten</h2>
-      <p class="dg-muted">YouTube-ID: <?= View::escape((string) ($publishedYoutubeJob['external_id'] ?? '')) ?></p>
+      <h2 class="dg-subsection-title"><?= CommunicationUiText::e('YouTube bearbeiten') ?></h2>
+      <p class="dg-muted"><?= CommunicationUiText::e('YouTube-ID:') ?> <?= View::escape((string) ($publishedYoutubeJob['external_id'] ?? '')) ?></p>
       <form method="post" action="/app?page=videos-form&amp;id=<?= $assetId ?>" class="dg-form">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="video_youtube_update" value="1">
         <input type="hidden" name="job_id" value="<?= (int) ($publishedYoutubeJob['id'] ?? 0) ?>">
         <div class="dg-form-grid">
           <label class="dg-field dg-field--wide">
-            <span>Titel</span>
+            <span><?= CommunicationUiText::e('Titel') ?></span>
             <input type="text" name="title" maxlength="100" value="<?= View::escape((string) ($latestYoutubePost['title'] ?? PublishJobRepository::payload($publishedYoutubeJob)['title'] ?? '')) ?>">
           </label>
           <label class="dg-field dg-field--wide">
-            <span>Beschreibung</span>
+            <span><?= CommunicationUiText::e('Beschreibung') ?></span>
             <textarea name="description" rows="4"><?= View::escape((string) ($latestYoutubePost['description'] ?? PublishJobRepository::payload($publishedYoutubeJob)['description'] ?? '')) ?></textarea>
           </label>
           <label class="dg-field">
-            <span>Sichtbarkeit</span>
+            <span><?= CommunicationUiText::e('Sichtbarkeit') ?></span>
             <?php $curPrivacy = (string) ($latestYoutubePost['privacy'] ?? PublishJobRepository::payload($publishedYoutubeJob)['privacy'] ?? 'private'); ?>
             <select name="privacy">
-              <?php foreach (['private' => 'Privat', 'unlisted' => 'Nicht gelistet', 'public' => 'Öffentlich'] as $val => $label) : ?>
+              <?php foreach (['private' => CommunicationUiText::shown('Privat'), 'unlisted' => CommunicationUiText::shown('Nicht gelistet'), 'public' => CommunicationUiText::shown('Öffentlich')] as $val => $label) : ?>
                 <option value="<?= $val ?>"<?= $curPrivacy === $val ? ' selected' : '' ?>><?= View::escape($label) ?></option>
               <?php endforeach; ?>
             </select>
           </label>
         </div>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary">Auf YouTube speichern</button>
+          <button type="submit" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Auf YouTube speichern') ?></button>
         </div>
       </form>
-      <form method="post" action="/app?page=videos-form&amp;id=<?= $assetId ?>" class="dg-form dg-mt-3" onsubmit="return confirm('Video wirklich auf YouTube löschen?');">
+      <form method="post" action="/app?page=videos-form&amp;id=<?= $assetId ?>" class="dg-form dg-mt-3" onsubmit="return confirm(<?= json_encode(CommunicationUiText::shown('Video wirklich auf YouTube löschen?'), JSON_UNESCAPED_UNICODE) ?>);">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="video_youtube_delete" value="1">
         <input type="hidden" name="job_id" value="<?= (int) ($publishedYoutubeJob['id'] ?? 0) ?>">
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--danger">Auf YouTube löschen</button>
+          <button type="submit" class="dg-button dg-button--danger"><?= CommunicationUiText::e('Auf YouTube löschen') ?></button>
         </div>
       </form>
     </section>
   <?php endif; ?>
 
   <section class="dg-panel dg-mb-4">
-    <h2 class="dg-subsection-title">Auf LinkedIn veröffentlichen</h2>
-    <p class="dg-muted">Unternehmensseite · nur MP4 · min. 75 KB. Planung erfolgt im CRM (kein natives LinkedIn-Schedule).</p>
+    <h2 class="dg-subsection-title"><?= CommunicationUiText::e('Auf LinkedIn veröffentlichen') ?></h2>
+    <p class="dg-muted"><?= CommunicationUiText::e('Unternehmensseite · nur MP4 · min. 75 KB. Planung erfolgt im CRM (kein natives LinkedIn-Schedule).') ?></p>
     <?php if (!$linkedinConnected) : ?>
-      <p class="dg-muted">Zuerst LinkedIn in den Einstellungen verbinden.</p>
+      <p class="dg-muted"><?= CommunicationUiText::e('Zuerst LinkedIn in den Einstellungen verbinden.') ?></p>
       <div class="dg-btn-row">
-        <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('linkedin-publish')) ?>">LinkedIn-Einstellungen</a>
+        <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('linkedin-publish')) ?>"><?= CommunicationUiText::e('LinkedIn-Einstellungen') ?></a>
       </div>
     <?php else : ?>
       <form method="post" action="/app?page=videos-form&amp;id=<?= $assetId ?>" class="dg-form">
@@ -242,36 +242,36 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
         <input type="hidden" name="video_linkedin_publish" value="1">
         <div class="dg-form-grid">
           <label class="dg-field dg-field--wide">
-            <span>Videotitel *</span>
+            <span><?= CommunicationUiText::e('Videotitel *') ?></span>
             <input type="text" name="li_title" required maxlength="200" value="<?= View::escape((string) ($_POST['li_title'] ?? $defaultTitle)) ?>">
           </label>
           <label class="dg-field dg-field--wide">
-            <span>Beitragstext</span>
+            <span><?= CommunicationUiText::e('Beitragstext') ?></span>
             <textarea name="li_commentary" rows="5"><?= View::escape((string) ($_POST['li_commentary'] ?? '')) ?></textarea>
           </label>
           <label class="dg-field">
-            <span>Geplant (optional)</span>
+            <span><?= CommunicationUiText::e('Geplant (optional)') ?></span>
             <input type="datetime-local" name="scheduled_at" value="<?= View::escape((string) ($_POST['scheduled_at'] ?? '')) ?>">
-            <span class="dg-field-hint">CRM startet Upload/Post zum Termin.</span>
+            <span class="dg-field-hint"><?= CommunicationUiText::e('CRM startet Upload/Post zum Termin.') ?></span>
           </label>
         </div>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary">Auf LinkedIn veröffentlichen</button>
+          <button type="submit" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Auf LinkedIn veröffentlichen') ?></button>
         </div>
       </form>
     <?php endif; ?>
   </section>
 
   <section class="dg-panel dg-mb-4">
-    <h2 class="dg-subsection-title">Auf Instagram veröffentlichen</h2>
+    <h2 class="dg-subsection-title"><?= CommunicationUiText::e('Auf Instagram veröffentlichen') ?></h2>
     <p class="dg-muted">
       Reels (MP4/MOV). Caption nach Publish nicht mehr änderbar.
       Facebook-Login: Resume-Upload; Instagram-Login: kurzlebige öffentliche Datei-URL.
     </p>
     <?php if (!$instagramConnected) : ?>
-      <p class="dg-muted">Zuerst Instagram in den Einstellungen verbinden.</p>
+      <p class="dg-muted"><?= CommunicationUiText::e('Zuerst Instagram in den Einstellungen verbinden.') ?></p>
       <div class="dg-btn-row">
-        <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('instagram-publish')) ?>">Instagram-Einstellungen</a>
+        <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('instagram-publish')) ?>"><?= CommunicationUiText::e('Instagram-Einstellungen') ?></a>
       </div>
     <?php else : ?>
       <form method="post" action="/app?page=videos-form&amp;id=<?= $assetId ?>" class="dg-form">
@@ -279,35 +279,35 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
         <input type="hidden" name="video_instagram_publish" value="1">
         <div class="dg-form-grid">
           <label class="dg-field dg-field--wide">
-            <span>Interner Titel</span>
+            <span><?= CommunicationUiText::e('Interner Titel') ?></span>
             <input type="text" name="ig_title" maxlength="200" value="<?= View::escape((string) ($_POST['ig_title'] ?? $defaultTitle)) ?>">
           </label>
           <label class="dg-field dg-field--wide">
-            <span>Caption</span>
+            <span><?= CommunicationUiText::e('Caption') ?></span>
             <textarea name="ig_caption" rows="5" maxlength="2200"><?= View::escape((string) ($_POST['ig_caption'] ?? '')) ?></textarea>
-            <span class="dg-field-hint">Max. ca. 2200 Zeichen. Nach dem Posten nicht mehr editierbar.</span>
+            <span class="dg-field-hint"><?= CommunicationUiText::e('Max. ca. 2200 Zeichen. Nach dem Posten nicht mehr editierbar.') ?></span>
           </label>
           <label class="dg-field dg-field--checkbox">
             <span class="dg-checkbox">
               <input type="checkbox" name="ig_share_to_feed" value="1"<?= !isset($_POST['ig_share_to_feed']) || !empty($_POST['ig_share_to_feed']) ? ' checked' : '' ?>>
-              <span>Auch im Feed zeigen</span>
+              <span><?= CommunicationUiText::e('Auch im Feed zeigen') ?></span>
             </span>
           </label>
           <label class="dg-field">
-            <span>Geplant (optional)</span>
+            <span><?= CommunicationUiText::e('Geplant (optional)') ?></span>
             <input type="datetime-local" name="ig_scheduled_at" value="<?= View::escape((string) ($_POST['ig_scheduled_at'] ?? '')) ?>">
-            <span class="dg-field-hint">CRM startet Container/Publish zum Termin.</span>
+            <span class="dg-field-hint"><?= CommunicationUiText::e('CRM startet Container/Publish zum Termin.') ?></span>
           </label>
         </div>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary">Als Reel veröffentlichen</button>
+          <button type="submit" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Als Reel veröffentlichen') ?></button>
         </div>
       </form>
     <?php endif; ?>
   </section>
 
   <section class="dg-panel dg-mb-4">
-    <h2 class="dg-subsection-title">Auf TikTok veröffentlichen</h2>
+    <h2 class="dg-subsection-title"><?= CommunicationUiText::e('Auf TikTok veröffentlichen') ?></h2>
     <?php
       $ttIsDirect = $tiktokPostingMode === TikTokPublishSettings::MODE_DIRECT;
       $ttPrivacyOpts = is_array($tiktokCreatorInfo['privacy_level_options'] ?? null)
@@ -328,29 +328,29 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
       <?php endif; ?>
     </p>
     <?php if (!$tiktokConnected) : ?>
-      <p class="dg-muted">Zuerst TikTok in den Einstellungen verbinden.</p>
+      <p class="dg-muted"><?= CommunicationUiText::e('Zuerst TikTok in den Einstellungen verbinden.') ?></p>
       <div class="dg-btn-row">
-        <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('tiktok-publish')) ?>">TikTok-Einstellungen</a>
+        <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('tiktok-publish')) ?>"><?= CommunicationUiText::e('TikTok-Einstellungen') ?></a>
       </div>
     <?php elseif (($tiktokCreatorInfo['error'] ?? '') !== '') : ?>
       <div class="dg-flash dg-flash--warning"><?= View::escape((string) $tiktokCreatorInfo['error']) ?></div>
-      <p class="dg-muted">Creator-Info konnte nicht geladen werden — erneut verbinden oder später versuchen.</p>
+      <p class="dg-muted"><?= CommunicationUiText::e('Creator-Info konnte nicht geladen werden — erneut verbinden oder später versuchen.') ?></p>
     <?php else : ?>
       <form method="post" action="/app?page=videos-form&amp;id=<?= $assetId ?>" class="dg-form">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="video_tiktok_publish" value="1">
         <div class="dg-form-grid">
           <label class="dg-field dg-field--wide">
-            <span>Titel / Caption</span>
+            <span><?= CommunicationUiText::e('Titel / Caption') ?></span>
             <textarea name="tt_caption" rows="4" maxlength="2200"><?= View::escape((string) ($_POST['tt_caption'] ?? $defaultTitle)) ?></textarea>
-            <span class="dg-field-hint">Max. 2200 Zeichen (UTF-16). Bei Inbox oft in der App nachbearbeitet.</span>
+            <span class="dg-field-hint"><?= CommunicationUiText::e('Max. 2200 Zeichen (UTF-16). Bei Inbox oft in der App nachbearbeitet.') ?></span>
           </label>
           <input type="hidden" name="tt_title" value="<?= View::escape((string) ($_POST['tt_title'] ?? $defaultTitle)) ?>">
           <?php if ($ttIsDirect) : ?>
             <label class="dg-field">
-              <span>Sichtbarkeit</span>
+              <span><?= CommunicationUiText::e('Sichtbarkeit') ?></span>
               <select name="tt_privacy_level" required>
-                <option value="">— bitte wählen —</option>
+                <option value=""><?= CommunicationUiText::e('— bitte wählen —') ?></option>
                 <?php foreach ($ttPrivacyOpts as $opt) : ?>
                   <?php
                     $opt = (string) $opt;
@@ -361,54 +361,54 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
                   </option>
                 <?php endforeach; ?>
               </select>
-              <span class="dg-field-hint">Nur Stufen, die TikTok für dieses Konto erlaubt.</span>
+              <span class="dg-field-hint"><?= CommunicationUiText::e('Nur Stufen, die TikTok für dieses Konto erlaubt.') ?></span>
             </label>
             <label class="dg-field dg-field--checkbox">
               <span class="dg-checkbox">
                 <input type="checkbox" name="tt_brand_content" value="1"<?= !empty($_POST['tt_brand_content']) ? ' checked' : '' ?>>
-                <span>Bezahlte Partnerschaft (Drittanbieter)</span>
+                <span><?= CommunicationUiText::e('Bezahlte Partnerschaft (Drittanbieter)') ?></span>
               </span>
             </label>
             <label class="dg-field dg-field--checkbox">
               <span class="dg-checkbox">
                 <input type="checkbox" name="tt_brand_organic" value="1"<?= !empty($_POST['tt_brand_organic']) ? ' checked' : '' ?>>
-                <span>Eigenes Business bewerben</span>
+                <span><?= CommunicationUiText::e('Eigenes Business bewerben') ?></span>
               </span>
             </label>
             <label class="dg-field dg-field--checkbox">
               <span class="dg-checkbox">
                 <input type="checkbox" name="tt_is_aigc" value="1"<?= !empty($_POST['tt_is_aigc']) ? ' checked' : '' ?>>
-                <span>KI-generierter Inhalt</span>
+                <span><?= CommunicationUiText::e('KI-generierter Inhalt') ?></span>
               </span>
             </label>
             <label class="dg-field dg-field--checkbox">
               <span class="dg-checkbox">
                 <input type="checkbox" name="tt_disable_comment" value="1"<?= !empty($_POST['tt_disable_comment']) ? ' checked' : '' ?>>
-                <span>Kommentare aus</span>
+                <span><?= CommunicationUiText::e('Kommentare aus') ?></span>
               </span>
             </label>
             <label class="dg-field dg-field--checkbox">
               <span class="dg-checkbox">
                 <input type="checkbox" name="tt_disable_duet" value="1"<?= !empty($_POST['tt_disable_duet']) ? ' checked' : '' ?>>
-                <span>Duet aus</span>
+                <span><?= CommunicationUiText::e('Duet aus') ?></span>
               </span>
             </label>
             <label class="dg-field dg-field--checkbox">
               <span class="dg-checkbox">
                 <input type="checkbox" name="tt_disable_stitch" value="1"<?= !empty($_POST['tt_disable_stitch']) ? ' checked' : '' ?>>
-                <span>Stitch aus</span>
+                <span><?= CommunicationUiText::e('Stitch aus') ?></span>
               </span>
             </label>
           <?php endif; ?>
           <label class="dg-field">
-            <span>Geplant (optional)</span>
+            <span><?= CommunicationUiText::e('Geplant (optional)') ?></span>
             <input type="datetime-local" name="tt_scheduled_at" value="<?= View::escape((string) ($_POST['tt_scheduled_at'] ?? '')) ?>">
-            <span class="dg-field-hint">CRM startet Upload zum Termin (TikTok plant nicht).</span>
+            <span class="dg-field-hint"><?= CommunicationUiText::e('CRM startet Upload zum Termin (TikTok plant nicht).') ?></span>
           </label>
         </div>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--primary">
-            <?= $ttIsDirect ? 'Auf TikTok posten' : 'Als Draft an TikTok senden' ?>
+            <?= $ttIsDirect ? CommunicationUiText::shown('Auf TikTok posten') : CommunicationUiText::shown('Als Draft an TikTok senden') ?>
           </button>
         </div>
       </form>
@@ -417,18 +417,18 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
 
   <?php if ($publishedTiktokJob !== null) : ?>
     <section class="dg-panel dg-mb-4">
-      <h2 class="dg-subsection-title">TikTok</h2>
+      <h2 class="dg-subsection-title"><?= CommunicationUiText::e('TikTok') ?></h2>
       <p class="dg-muted">
-        ID: <?= View::escape((string) ($publishedTiktokJob['external_id'] ?? '')) ?>
+        <?= CommunicationUiText::e('ID:') ?> <?= View::escape((string) ($publishedTiktokJob['external_id'] ?? '')) ?>
         · Nach Publish keine Caption-Änderung / kein Löschen über die Posting-API.
       </p>
     </section>
 
     <section class="dg-panel dg-mb-4" id="tiktok-engagement">
-      <h2 class="dg-subsection-title">TikTok: Insights</h2>
+      <h2 class="dg-subsection-title"><?= CommunicationUiText::e('TikTok: Insights') ?></h2>
       <?php if (($tiktokEngagement['error'] ?? '') !== '') : ?>
         <div class="dg-flash dg-flash--warning"><?= View::escape((string) $tiktokEngagement['error']) ?></div>
-        <p class="dg-muted">Falls neu: TikTok erneut verbinden (Video-Listen-Scope). Inbox-Drafts ohne Item-ID haben noch keine Insights.</p>
+        <p class="dg-muted"><?= CommunicationUiText::e('Falls neu: TikTok erneut verbinden (Video-Listen-Scope). Inbox-Drafts ohne Item-ID haben noch keine Insights.') ?></p>
       <?php else : ?>
         <?php
           $ttIns = is_array($tiktokEngagement['insights'] ?? null) ? $tiktokEngagement['insights'] : [];
@@ -438,7 +438,7 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
           <p class="dg-muted dg-mb-3">
             <?= View::escape((string) ($tiktokEngagement['title'] ?? '')) ?>
             <?php if (($tiktokEngagement['share_url'] ?? '') !== '') : ?>
-              · <a href="<?= View::escape((string) $tiktokEngagement['share_url']) ?>" target="_blank" rel="noopener">Auf TikTok öffnen</a>
+              · <a href="<?= View::escape((string) $tiktokEngagement['share_url']) ?>" target="_blank" rel="noopener"><?= CommunicationUiText::e('Auf TikTok öffnen') ?></a>
             <?php endif; ?>
           </p>
         <?php endif; ?>
@@ -446,11 +446,11 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
           <table class="dg-table dg-table--compact">
             <thead>
               <tr>
-                <th>Views</th>
-                <th>Likes</th>
-                <th>Kommentare (Anzahl)</th>
-                <th>Shares</th>
-                <th>Dauer (s)</th>
+                <th><?= CommunicationUiText::e('Views') ?></th>
+                <th><?= CommunicationUiText::e('Likes') ?></th>
+                <th><?= CommunicationUiText::e('Kommentare (Anzahl)') ?></th>
+                <th><?= CommunicationUiText::e('Shares') ?></th>
+                <th><?= CommunicationUiText::e('Dauer (s)') ?></th>
               </tr>
             </thead>
             <tbody>
@@ -466,7 +466,7 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
         </div>
         <?php if ((int) ($ttAcc['follower_count'] ?? 0) > 0 || (string) ($ttAcc['display_name'] ?? '') !== '') : ?>
           <p class="dg-muted dg-mb-3">
-            Konto<?= ($ttAcc['display_name'] ?? '') !== '' ? ': ' . View::escape((string) $ttAcc['display_name']) : '' ?>
+            <?= CommunicationUiText::e('Konto') ?><?= ($ttAcc['display_name'] ?? '') !== '' ? ': ' . View::escape((string) $ttAcc['display_name']) : '' ?>
             · Follower <?= (int) ($ttAcc['follower_count'] ?? 0) ?>
             · Videos <?= (int) ($ttAcc['video_count'] ?? 0) ?>
             · Likes gesamt <?= (int) ($ttAcc['likes_count'] ?? 0) ?>
@@ -479,30 +479,30 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
 
   <?php if ($publishedInstagramJob !== null) : ?>
     <section class="dg-panel dg-mb-4">
-      <h2 class="dg-subsection-title">Instagram</h2>
+      <h2 class="dg-subsection-title"><?= CommunicationUiText::e('Instagram') ?></h2>
       <p class="dg-muted">
-        Media-ID: <?= View::escape((string) ($publishedInstagramJob['external_id'] ?? '')) ?>
+        <?= CommunicationUiText::e('Media-ID:') ?> <?= View::escape((string) ($publishedInstagramJob['external_id'] ?? '')) ?>
         · Caption ist nach Publish fest (API).
       </p>
       <?php if ($instagramCanDelete) : ?>
-        <form method="post" action="/app?page=videos-form&amp;id=<?= $assetId ?>" class="dg-form" onsubmit="return confirm('Beitrag wirklich auf Instagram löschen?');">
+        <form method="post" action="/app?page=videos-form&amp;id=<?= $assetId ?>" class="dg-form" onsubmit="return confirm(<?= json_encode(CommunicationUiText::shown('Beitrag wirklich auf Instagram löschen?'), JSON_UNESCAPED_UNICODE) ?>);">
           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
           <input type="hidden" name="video_instagram_delete" value="1">
           <input type="hidden" name="job_id" value="<?= (int) ($publishedInstagramJob['id'] ?? 0) ?>">
           <div class="dg-form-actions">
-            <button type="submit" class="dg-button dg-button--danger">Auf Instagram löschen</button>
+            <button type="submit" class="dg-button dg-button--danger"><?= CommunicationUiText::e('Auf Instagram löschen') ?></button>
           </div>
         </form>
       <?php else : ?>
-        <p class="dg-muted">Löschen aus dem CRM nur mit Facebook-Login-Pfad.</p>
+        <p class="dg-muted"><?= CommunicationUiText::e('Löschen aus dem CRM nur mit Facebook-Login-Pfad.') ?></p>
       <?php endif; ?>
     </section>
 
     <section class="dg-panel dg-mb-4" id="instagram-engagement">
-      <h2 class="dg-subsection-title">Instagram: Insights &amp; Kommentare</h2>
+      <h2 class="dg-subsection-title"><?= CommunicationUiText::e('Instagram: Insights &amp; Kommentare') ?></h2>
       <?php if (($instagramEngagement['error'] ?? '') !== '') : ?>
         <div class="dg-flash dg-flash--warning"><?= View::escape((string) $instagramEngagement['error']) ?></div>
-        <p class="dg-muted">Falls neu: Instagram erneut verbinden (Kommentar-/Insights-Scopes).</p>
+        <p class="dg-muted"><?= CommunicationUiText::e('Falls neu: Instagram erneut verbinden (Kommentar-/Insights-Scopes).') ?></p>
       <?php else : ?>
         <?php
           $igIns = is_array($instagramEngagement['insights'] ?? null) ? $instagramEngagement['insights'] : [];
@@ -512,13 +512,13 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
           <table class="dg-table dg-table--compact">
             <thead>
               <tr>
-                <th>Plays</th>
-                <th>Reichweite</th>
-                <th>Likes</th>
-                <th>Kommentare</th>
-                <th>Shares</th>
-                <th>Gespeichert</th>
-                <th>Interaktionen</th>
+                <th><?= CommunicationUiText::e('Plays') ?></th>
+                <th><?= CommunicationUiText::e('Reichweite') ?></th>
+                <th><?= CommunicationUiText::e('Likes') ?></th>
+                <th><?= CommunicationUiText::e('Kommentare') ?></th>
+                <th><?= CommunicationUiText::e('Shares') ?></th>
+                <th><?= CommunicationUiText::e('Gespeichert') ?></th>
+                <th><?= CommunicationUiText::e('Interaktionen') ?></th>
               </tr>
             </thead>
             <tbody>
@@ -534,7 +534,7 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
             </tbody>
           </table>
         </div>
-        <p class="dg-muted dg-mb-3">Metriken hängen von Meta-Freigabe und Medientyp ab; manche Werte können 0 bleiben.</p>
+        <p class="dg-muted dg-mb-3"><?= CommunicationUiText::e('Metriken hängen von Meta-Freigabe und Medientyp ab; manche Werte können 0 bleiben.') ?></p>
 
         <form method="post" action="/app?page=videos-form&amp;id=<?= $assetId ?>#instagram-engagement" class="dg-form dg-mb-4">
           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -542,12 +542,12 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
           <input type="hidden" name="job_id" value="<?= (int) ($publishedInstagramJob['id'] ?? 0) ?>">
           <div class="dg-form-grid">
             <label class="dg-field dg-field--wide">
-              <span>Antwort als Instagram-Konto</span>
+              <span><?= CommunicationUiText::e('Antwort als Instagram-Konto') ?></span>
               <textarea name="comment_text" rows="3" required></textarea>
             </label>
           </div>
           <div class="dg-form-actions">
-            <button type="submit" class="dg-button dg-button--primary">Kommentar senden</button>
+            <button type="submit" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Kommentar senden') ?></button>
           </div>
         </form>
 
@@ -555,16 +555,16 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
           <table class="dg-table">
             <thead>
               <tr>
-                <th>Zeit</th>
-                <th>Autor</th>
-                <th>Text</th>
-                <th class="dg-table__num">Likes</th>
+                <th><?= CommunicationUiText::e('Zeit') ?></th>
+                <th><?= CommunicationUiText::e('Autor') ?></th>
+                <th><?= CommunicationUiText::e('Text') ?></th>
+                <th class="dg-table__num"><?= CommunicationUiText::e('Likes') ?></th>
                 <th></th>
               </tr>
             </thead>
             <tbody>
               <?php if ($igComments === []) : ?>
-                <tr><td colspan="5" class="dg-table__empty">Noch keine Kommentare.</td></tr>
+                <tr><td colspan="5" class="dg-table__empty"><?= CommunicationUiText::e('Noch keine Kommentare.') ?></td></tr>
               <?php else : ?>
                 <?php foreach ($igComments as $c) : ?>
                   <?php if (!is_array($c)) {
@@ -582,14 +582,14 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
                           <input type="hidden" name="video_instagram_comment_hide" value="1">
                           <input type="hidden" name="job_id" value="<?= (int) ($publishedInstagramJob['id'] ?? 0) ?>">
                           <input type="hidden" name="comment_id" value="<?= View::escape((string) ($c['id'] ?? '')) ?>">
-                          <button type="submit" class="dg-button dg-button--small">Ausblenden</button>
+                          <button type="submit" class="dg-button dg-button--small"><?= CommunicationUiText::e('Ausblenden') ?></button>
                         </form>
-                        <form method="post" action="/app?page=videos-form&amp;id=<?= $assetId ?>#instagram-engagement" class="dg-form" onsubmit="return confirm('Kommentar löschen?');">
+                        <form method="post" action="/app?page=videos-form&amp;id=<?= $assetId ?>#instagram-engagement" class="dg-form" onsubmit="return confirm(<?= json_encode(CommunicationUiText::shown('Kommentar löschen?'), JSON_UNESCAPED_UNICODE) ?>);">
                           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                           <input type="hidden" name="video_instagram_comment_delete" value="1">
                           <input type="hidden" name="job_id" value="<?= (int) ($publishedInstagramJob['id'] ?? 0) ?>">
                           <input type="hidden" name="comment_id" value="<?= View::escape((string) ($c['id'] ?? '')) ?>">
-                          <button type="submit" class="dg-button dg-button--small dg-button--danger">Löschen</button>
+                          <button type="submit" class="dg-button dg-button--small dg-button--danger"><?= CommunicationUiText::e('Löschen') ?></button>
                         </form>
                       </div>
                     </td>
@@ -605,37 +605,37 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
 
   <?php if ($publishedLinkedinJob !== null) : ?>
     <section class="dg-panel dg-mb-4">
-      <h2 class="dg-subsection-title">LinkedIn bearbeiten</h2>
-      <p class="dg-muted">Post: <?= View::escape((string) ($publishedLinkedinJob['external_id'] ?? '')) ?></p>
+      <h2 class="dg-subsection-title"><?= CommunicationUiText::e('LinkedIn bearbeiten') ?></h2>
+      <p class="dg-muted"><?= CommunicationUiText::e('Post:') ?> <?= View::escape((string) ($publishedLinkedinJob['external_id'] ?? '')) ?></p>
       <form method="post" action="/app?page=videos-form&amp;id=<?= $assetId ?>" class="dg-form">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="video_linkedin_update" value="1">
         <input type="hidden" name="job_id" value="<?= (int) ($publishedLinkedinJob['id'] ?? 0) ?>">
         <div class="dg-form-grid">
           <label class="dg-field dg-field--wide">
-            <span>Beitragstext</span>
+            <span><?= CommunicationUiText::e('Beitragstext') ?></span>
             <textarea name="commentary" rows="4"><?= View::escape((string) ($latestLinkedinPost['description'] ?? PublishJobRepository::payload($publishedLinkedinJob)['commentary'] ?? '')) ?></textarea>
           </label>
         </div>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary">Auf LinkedIn speichern</button>
+          <button type="submit" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Auf LinkedIn speichern') ?></button>
         </div>
       </form>
-      <form method="post" action="/app?page=videos-form&amp;id=<?= $assetId ?>" class="dg-form dg-mt-3" onsubmit="return confirm('Beitrag wirklich auf LinkedIn löschen?');">
+      <form method="post" action="/app?page=videos-form&amp;id=<?= $assetId ?>" class="dg-form dg-mt-3" onsubmit="return confirm(<?= json_encode(CommunicationUiText::shown('Beitrag wirklich auf LinkedIn löschen?'), JSON_UNESCAPED_UNICODE) ?>);">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="video_linkedin_delete" value="1">
         <input type="hidden" name="job_id" value="<?= (int) ($publishedLinkedinJob['id'] ?? 0) ?>">
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--danger">Auf LinkedIn löschen</button>
+          <button type="submit" class="dg-button dg-button--danger"><?= CommunicationUiText::e('Auf LinkedIn löschen') ?></button>
         </div>
       </form>
     </section>
 
     <section class="dg-panel dg-mb-4" id="linkedin-engagement">
-      <h2 class="dg-subsection-title">LinkedIn: Insights &amp; Kommentare</h2>
+      <h2 class="dg-subsection-title"><?= CommunicationUiText::e('LinkedIn: Insights &amp; Kommentare') ?></h2>
       <?php if (($linkedinEngagement['error'] ?? '') !== '') : ?>
         <div class="dg-flash dg-flash--warning"><?= View::escape((string) $linkedinEngagement['error']) ?></div>
-        <p class="dg-muted">Falls neu: LinkedIn erneut verbinden (zusätzliche Feed-Scopes für Kommentare).</p>
+        <p class="dg-muted"><?= CommunicationUiText::e('Falls neu: LinkedIn erneut verbinden (zusätzliche Feed-Scopes für Kommentare).') ?></p>
       <?php else : ?>
         <?php
           $sum = is_array($linkedinEngagement['summary'] ?? null) ? $linkedinEngagement['summary'] : [];
@@ -646,11 +646,11 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
           <table class="dg-table dg-table--compact">
             <thead>
               <tr>
-                <th>Likes</th>
-                <th>Kommentare</th>
-                <th>Video-Views</th>
-                <th>Zuschauer</th>
-                <th>Watch-Time</th>
+                <th><?= CommunicationUiText::e('Likes') ?></th>
+                <th><?= CommunicationUiText::e('Kommentare') ?></th>
+                <th><?= CommunicationUiText::e('Video-Views') ?></th>
+                <th><?= CommunicationUiText::e('Zuschauer') ?></th>
+                <th><?= CommunicationUiText::e('Watch-Time') ?></th>
               </tr>
             </thead>
             <tbody>
@@ -664,7 +664,7 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
             </tbody>
           </table>
         </div>
-        <p class="dg-muted dg-mb-3">Video-Views nur bei ugcPost-URN und Daten &lt; 6 Monate. Likes/Kommentare über Social Actions.</p>
+        <p class="dg-muted dg-mb-3"><?= CommunicationUiText::e('Video-Views nur bei ugcPost-URN und Daten &lt; 6 Monate. Likes/Kommentare über Social Actions.') ?></p>
 
         <form method="post" action="/app?page=videos-form&amp;id=<?= $assetId ?>#linkedin-engagement" class="dg-form dg-mb-4">
           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -672,12 +672,12 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
           <input type="hidden" name="job_id" value="<?= (int) ($publishedLinkedinJob['id'] ?? 0) ?>">
           <div class="dg-form-grid">
             <label class="dg-field dg-field--wide">
-              <span>Antwort als Unternehmensseite</span>
+              <span><?= CommunicationUiText::e('Antwort als Unternehmensseite') ?></span>
               <textarea name="comment_text" rows="3" required></textarea>
             </label>
           </div>
           <div class="dg-form-actions">
-            <button type="submit" class="dg-button dg-button--primary">Kommentar senden</button>
+            <button type="submit" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Kommentar senden') ?></button>
           </div>
         </form>
 
@@ -685,16 +685,16 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
           <table class="dg-table">
             <thead>
               <tr>
-                <th>Zeit</th>
-                <th>Autor</th>
-                <th>Text</th>
-                <th class="dg-table__num">Likes</th>
+                <th><?= CommunicationUiText::e('Zeit') ?></th>
+                <th><?= CommunicationUiText::e('Autor') ?></th>
+                <th><?= CommunicationUiText::e('Text') ?></th>
+                <th class="dg-table__num"><?= CommunicationUiText::e('Likes') ?></th>
                 <th></th>
               </tr>
             </thead>
             <tbody>
               <?php if ($comments === []) : ?>
-                <tr><td colspan="5" class="dg-table__empty">Noch keine Kommentare.</td></tr>
+                <tr><td colspan="5" class="dg-table__empty"><?= CommunicationUiText::e('Noch keine Kommentare.') ?></td></tr>
               <?php else : ?>
                 <?php foreach ($comments as $c) : ?>
                   <?php if (!is_array($c)) {
@@ -707,12 +707,12 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
                     <td class="dg-table__num"><?= (int) ($c['likes'] ?? 0) ?></td>
                     <td class="dg-table__actions">
                       <div class="dg-table__actions-group">
-                        <form method="post" action="/app?page=videos-form&amp;id=<?= $assetId ?>#linkedin-engagement" class="dg-form" onsubmit="return confirm('Kommentar löschen?');">
+                        <form method="post" action="/app?page=videos-form&amp;id=<?= $assetId ?>#linkedin-engagement" class="dg-form" onsubmit="return confirm(<?= json_encode(CommunicationUiText::shown('Kommentar löschen?'), JSON_UNESCAPED_UNICODE) ?>);">
                           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                           <input type="hidden" name="video_linkedin_comment_delete" value="1">
                           <input type="hidden" name="job_id" value="<?= (int) ($publishedLinkedinJob['id'] ?? 0) ?>">
                           <input type="hidden" name="comment_id" value="<?= View::escape((string) ($c['id'] ?? '')) ?>">
-                          <button type="submit" class="dg-button dg-button--small dg-button--danger">Löschen</button>
+                          <button type="submit" class="dg-button dg-button--small dg-button--danger"><?= CommunicationUiText::e('Löschen') ?></button>
                         </form>
                       </div>
                     </td>
@@ -727,23 +727,23 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
   <?php endif; ?>
 
   <section class="dg-panel">
-    <h2 class="dg-subsection-title">Publish-Jobs</h2>
+    <h2 class="dg-subsection-title"><?= CommunicationUiText::e('Publish-Jobs') ?></h2>
     <div class="dg-table-wrap">
       <table class="dg-table dg-table--compact">
         <thead>
           <tr>
-            <th>ID</th>
-            <th>Plattform</th>
-            <th>Status</th>
-            <th>Externe ID</th>
-            <th>Fortschritt</th>
-            <th>Fehler</th>
-            <th>Aktualisiert</th>
+            <th><?= CommunicationUiText::e('ID') ?></th>
+            <th><?= CommunicationUiText::e('Plattform') ?></th>
+            <th><?= CommunicationUiText::e('Status') ?></th>
+            <th><?= CommunicationUiText::e('Externe ID') ?></th>
+            <th><?= CommunicationUiText::e('Fortschritt') ?></th>
+            <th><?= CommunicationUiText::e('Fehler') ?></th>
+            <th><?= CommunicationUiText::e('Aktualisiert') ?></th>
           </tr>
         </thead>
         <tbody>
           <?php if ($publishJobs === []) : ?>
-            <tr><td colspan="7" class="dg-table__empty">Noch keine Jobs.</td></tr>
+            <tr><td colspan="7" class="dg-table__empty"><?= CommunicationUiText::e('Noch keine Jobs.') ?></td></tr>
           <?php else : ?>
             <?php foreach ($publishJobs as $job) : ?>
               <?php
@@ -779,12 +779,12 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
     </div>
   </section>
 
-  <form method="post" action="/app?page=videos-form&amp;id=<?= $assetId ?>" class="dg-form dg-mt-4" onsubmit="return confirm('Video lokal löschen?');">
+  <form method="post" action="/app?page=videos-form&amp;id=<?= $assetId ?>" class="dg-form dg-mt-4" onsubmit="return confirm(<?= json_encode(CommunicationUiText::shown('Video lokal löschen?'), JSON_UNESCAPED_UNICODE) ?>);">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
     <input type="hidden" name="video_asset_delete" value="1">
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button dg-button--danger">Lokal löschen</button>
-      <a class="dg-button" href="/app?page=videos">Abbrechen</a>
+      <button type="submit" class="dg-button dg-button--danger"><?= CommunicationUiText::e('Lokal löschen') ?></button>
+      <a class="dg-button" href="/app?page=videos"><?= CommunicationUiText::e('Abbrechen') ?></a>
     </div>
   </form>
 </div>

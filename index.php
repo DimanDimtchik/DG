@@ -100,7 +100,7 @@ if ($path === '/oauth/youtube/start' || $path === '/oauth/youtube/callback') {
     unset($_SESSION['youtube_oauth_state']);
     $stateGot = (string) ($_GET['state'] ?? '');
     if ($stateExpected === '' || !hash_equals($stateExpected, $stateGot)) {
-        Flash::set('error', 'Ungültiger OAuth-State. Bitte erneut verbinden.');
+        Flash::set('error', CommunicationUiText::message('Ungültiger OAuth-State. Bitte erneut verbinden.'));
         header('Location: ' . SettingsRegistry::tabUrl('youtube-publish'), true, 302);
         exit;
     }
@@ -111,7 +111,7 @@ if ($path === '/oauth/youtube/start' || $path === '/oauth/youtube/callback') {
     }
     try {
         YouTubeTokenService::completeOAuth((string) ($_GET['code'] ?? ''));
-        Flash::set('success', 'YouTube-Kanal verbunden.');
+        Flash::set('success', CommunicationUiText::message('YouTube-Kanal verbunden.'));
     } catch (Throwable $e) {
         Flash::set('error', $e->getMessage());
     }
@@ -141,7 +141,7 @@ if ($path === '/oauth/linkedin/start' || $path === '/oauth/linkedin/callback') {
     unset($_SESSION['linkedin_oauth_state']);
     $stateGot = (string) ($_GET['state'] ?? '');
     if ($stateExpected === '' || !hash_equals($stateExpected, $stateGot)) {
-        Flash::set('error', 'Ungültiger OAuth-State. Bitte erneut verbinden.');
+        Flash::set('error', CommunicationUiText::message('Ungültiger OAuth-State. Bitte erneut verbinden.'));
         header('Location: ' . SettingsRegistry::tabUrl('linkedin-publish'), true, 302);
         exit;
     }
@@ -219,7 +219,7 @@ if ($path === '/oauth/instagram/start' || $path === '/oauth/instagram/callback')
     unset($_SESSION['instagram_oauth_state']);
     $stateGot = (string) ($_GET['state'] ?? '');
     if ($stateExpected === '' || !hash_equals($stateExpected, $stateGot)) {
-        Flash::set('error', 'Ungültiger OAuth-State. Bitte erneut verbinden.');
+        Flash::set('error', CommunicationUiText::message('Ungültiger OAuth-State. Bitte erneut verbinden.'));
         header('Location: ' . SettingsRegistry::tabUrl('instagram-publish'), true, 302);
         exit;
     }
@@ -260,7 +260,7 @@ if ($path === '/oauth/tiktok/start' || $path === '/oauth/tiktok/callback') {
     unset($_SESSION['tiktok_oauth_state']);
     $stateGot = (string) ($_GET['state'] ?? '');
     if ($stateExpected === '' || !hash_equals($stateExpected, $stateGot)) {
-        Flash::set('error', 'Ungültiger OAuth-State. Bitte erneut verbinden.');
+        Flash::set('error', CommunicationUiText::message('Ungültiger OAuth-State. Bitte erneut verbinden.'));
         header('Location: ' . SettingsRegistry::tabUrl('tiktok-publish'), true, 302);
         exit;
     }
@@ -306,7 +306,7 @@ if ($path === '/postfach-passwort') {
                     (string) ($_POST['password'] ?? ''),
                     (string) ($_POST['password_confirm'] ?? '')
                 );
-                Flash::set('success', 'Postfach-Passwort gespeichert. Sie können diese Seite schließen.');
+                Flash::set('success', CommunicationUiText::message('Postfach-Passwort gespeichert. Sie können diese Seite schließen.'));
                 header('Location: /login', true, 302);
                 exit;
             } catch (Throwable $e) {
@@ -1879,11 +1879,11 @@ switch ($path) {
                 Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } elseif (isset($_POST['youtube_oauth_disconnect'])) {
                 YouTubeTokenService::disconnect();
-                Flash::set('success', 'YouTube-Verbindung getrennt.');
+                Flash::set('success', CommunicationUiText::message('YouTube-Verbindung getrennt.'));
             } else {
                 try {
                     YouTubePublishSettings::saveFromPost($_POST);
-                    Flash::set('success', 'YouTube-Publish-Einstellungen gespeichert.');
+                    Flash::set('success', CommunicationUiText::message('YouTube-Publish-Einstellungen gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -1904,11 +1904,11 @@ switch ($path) {
                 Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } elseif (isset($_POST['linkedin_oauth_disconnect'])) {
                 LinkedInTokenService::disconnect();
-                Flash::set('success', 'LinkedIn-Verbindung getrennt.');
+                Flash::set('success', CommunicationUiText::message('LinkedIn-Verbindung getrennt.'));
             } else {
                 try {
                     LinkedInPublishSettings::saveFromPost($_POST);
-                    Flash::set('success', 'LinkedIn-Publish-Einstellungen gespeichert.');
+                    Flash::set('success', CommunicationUiText::message('LinkedIn-Publish-Einstellungen gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -1929,11 +1929,11 @@ switch ($path) {
                 Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } elseif (isset($_POST['instagram_oauth_disconnect'])) {
                 InstagramTokenService::disconnect();
-                Flash::set('success', 'Instagram-Verbindung getrennt.');
+                Flash::set('success', CommunicationUiText::message('Instagram-Verbindung getrennt.'));
             } else {
                 try {
                     InstagramPublishSettings::saveFromPost($_POST);
-                    Flash::set('success', 'Instagram-Publish-Einstellungen gespeichert.');
+                    Flash::set('success', CommunicationUiText::message('Instagram-Publish-Einstellungen gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -1954,11 +1954,11 @@ switch ($path) {
                 Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
             } elseif (isset($_POST['tiktok_oauth_disconnect'])) {
                 TikTokTokenService::disconnect();
-                Flash::set('success', 'TikTok-Verbindung getrennt.');
+                Flash::set('success', CommunicationUiText::message('TikTok-Verbindung getrennt.'));
             } else {
                 try {
                     TikTokPublishSettings::saveFromPost($_POST);
-                    Flash::set('success', 'TikTok-Publish-Einstellungen gespeichert.');
+                    Flash::set('success', CommunicationUiText::message('TikTok-Publish-Einstellungen gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -2117,17 +2117,17 @@ switch ($path) {
                 try {
                     if (isset($_POST['writer_assist_save'])) {
                         WriterAssistSettings::saveFromPost($_POST);
-                        Flash::set('success', 'Text-Assist-Einstellungen gespeichert.');
+                        Flash::set('success', CommunicationUiText::message('Text-Assist-Einstellungen gespeichert.'));
                     } elseif (isset($_POST['letterhead_reset_din'])) {
                         LetterheadSettings::resetDinLayoutFromStore();
-                        Flash::set('success', 'DIN-Standardlayout wiederhergestellt (Zonen, Ränder, empfohlene Fuß-Schalter).');
+                        Flash::set('success', CommunicationUiText::message('DIN-Standardlayout wiederhergestellt (Zonen, Ränder, empfohlene Fuß-Schalter).'));
                     } else {
                         LetterheadSettings::saveFromPost($_POST);
                         $report = LetterheadSettings::complianceReport();
                         if (!$report['ok']) {
-                            Flash::set('success', 'Briefpapier gespeichert. ' . $report['summary'] . ' — Speichern war erlaubt (Soft-Check).');
+                            Flash::set('success', CommunicationUiText::message('Briefpapier gespeichert. ' . $report['summary'] . ' — Speichern war erlaubt (Soft-Check).'));
                         } else {
-                            Flash::set('success', 'Briefpapier gespeichert. ' . $report['summary'] . '.');
+                            Flash::set('success', CommunicationUiText::message('Briefpapier gespeichert. ' . $report['summary'] . '.'));
                         }
                     }
                 } catch (Throwable $e) {
@@ -2212,7 +2212,7 @@ switch ($path) {
                 WriterDocumentRepository::ensureReady();
                 if (isset($_POST['writer_unlink_contact'])) {
                     WriterDocumentLinkService::unlinkContact($user, $linkDocId);
-                    Flash::set('success', 'Kontaktverknüpfung entfernt.');
+                    Flash::set('success', CommunicationUiText::message('Kontaktverknüpfung entfernt.'));
                 } elseif (isset($_POST['writer_link_contact'])) {
                     $ref = trim((string) ($_POST['contact_ref'] ?? ''));
                     $contact = PostMailLinkService::resolveContactRef($ref, $user);
@@ -2222,13 +2222,13 @@ switch ($path) {
                         );
                     }
                     WriterDocumentLinkService::linkContact($user, $linkDocId, $contact->id, true);
-                    Flash::set('success', 'Kontakt verknüpft.');
+                    Flash::set('success', CommunicationUiText::message('Kontakt verknüpft.'));
                 } elseif (isset($_POST['writer_unlink_voucher'])) {
                     WriterDocumentLinkService::unlinkVoucher($user, $linkDocId);
-                    Flash::set('success', 'Belegverknüpfung entfernt.');
+                    Flash::set('success', CommunicationUiText::message('Belegverknüpfung entfernt.'));
                 } else {
                     WriterDocumentLinkService::linkVoucher($user, $linkDocId, (string) ($_POST['voucher_ref'] ?? ''));
-                    Flash::set('success', 'Beleg verknüpft.');
+                    Flash::set('success', CommunicationUiText::message('Beleg verknüpft.'));
                 }
             } catch (Throwable $e) {
                 Flash::set('error', $e->getMessage());
@@ -2260,19 +2260,19 @@ switch ($path) {
                 if (isset($_POST['writer_finalize']) && $editId > 0) {
                     WriterDocumentRepository::saveDraft($_POST, $editId, $user->id);
                     WriterDocumentRepository::finalize($editId, $user->id);
-                    Flash::set('success', 'Dokument finalisiert (Version gesichert).');
+                    Flash::set('success', CommunicationUiText::message('Dokument finalisiert (Version gesichert).'));
                     header('Location: /app?page=dokumentenverfasser-form&action=edit&id=' . $editId, true, 302);
                     exit;
                 }
                 if (isset($_POST['writer_reopen']) && $editId > 0) {
                     WriterDocumentRepository::reopenAsDraft($editId, $user->id);
-                    Flash::set('success', 'Dokument erneut als Entwurf geöffnet (Version erhöht).');
+                    Flash::set('success', CommunicationUiText::message('Dokument erneut als Entwurf geöffnet (Version erhöht).'));
                     header('Location: /app?page=dokumentenverfasser-form&action=edit&id=' . $editId, true, 302);
                     exit;
                 }
                 if (isset($_POST['writer_archive']) && $editId > 0) {
                     WriterDocumentRepository::archive($editId, $user->id);
-                    Flash::set('success', 'Dokument archiviert.');
+                    Flash::set('success', CommunicationUiText::message('Dokument archiviert.'));
                     header('Location: /app?page=dokumentenverfasser', true, 302);
                     exit;
                 }
@@ -4467,7 +4467,7 @@ switch ($path) {
                         Flash::set('success', HrUiText::message('Kurs zu „Meine Schulungen“ hinzugefügt.'));
                     } elseif (isset($_POST['academy_upload_video']) && RoleResolver::isAdmin($user)) {
                         $moduleId = AcademyVideoService::saveFromUpload($_POST, $_FILES);
-                        Flash::set('success', HrUiText::message('Video in Bibliothek gespeichert.'));
+                        Flash::set('success', CommunicationUiText::message('Video in Bibliothek gespeichert.'));
                         $dept = trim((string) ($_POST['department_id'] ?? ''));
                         $redirect = '/app?page=akademie&view=admin&admin_tab=videos';
                         if ($dept !== '') {
@@ -4835,7 +4835,7 @@ switch ($path) {
                 try {
                     $meta = VideoAssetStorage::storeUpload($_FILES['video_file'] ?? []);
                     $id = VideoAssetRepository::create($meta, $user->id);
-                    Flash::set('success', HrUiText::message('Video hochgeladen.'));
+                    Flash::set('success', CommunicationUiText::message('Video hochgeladen.'));
                     header('Location: /app?page=videos-form&id=' . $id, true, 302);
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
@@ -4847,7 +4847,7 @@ switch ($path) {
             if (isset($_POST['video_asset_delete']) && $assetId > 0) {
                 try {
                     VideoAssetRepository::delete($assetId);
-                    Flash::set('success', HrUiText::message('Video lokal gelöscht.'));
+                    Flash::set('success', CommunicationUiText::message('Video lokal gelöscht.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -4886,7 +4886,7 @@ switch ($path) {
             if (isset($_POST['video_youtube_update']) && $assetId > 0) {
                 try {
                     YouTubeResumableUploadService::updatePublished((int) ($_POST['job_id'] ?? 0), $_POST);
-                    Flash::set('success', HrUiText::message('YouTube-Metadaten aktualisiert.'));
+                    Flash::set('success', CommunicationUiText::message('YouTube-Metadaten aktualisiert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -4896,7 +4896,7 @@ switch ($path) {
             if (isset($_POST['video_youtube_delete']) && $assetId > 0) {
                 try {
                     YouTubeResumableUploadService::deletePublished((int) ($_POST['job_id'] ?? 0));
-                    Flash::set('success', HrUiText::message('Video auf YouTube gelöscht.'));
+                    Flash::set('success', CommunicationUiText::message('Video auf YouTube gelöscht.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -4938,7 +4938,7 @@ switch ($path) {
             if (isset($_POST['video_linkedin_update']) && $assetId > 0) {
                 try {
                     LinkedInResumableUploadService::updatePublished((int) ($_POST['job_id'] ?? 0), $_POST);
-                    Flash::set('success', 'LinkedIn-Beitrag aktualisiert.');
+                    Flash::set('success', CommunicationUiText::message('LinkedIn-Beitrag aktualisiert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -4948,7 +4948,7 @@ switch ($path) {
             if (isset($_POST['video_linkedin_delete']) && $assetId > 0) {
                 try {
                     LinkedInResumableUploadService::deletePublished((int) ($_POST['job_id'] ?? 0));
-                    Flash::set('success', 'Beitrag auf LinkedIn gelöscht.');
+                    Flash::set('success', CommunicationUiText::message('Beitrag auf LinkedIn gelöscht.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -5039,7 +5039,7 @@ switch ($path) {
             if (isset($_POST['video_instagram_delete']) && $assetId > 0) {
                 try {
                     InstagramReelsPublishService::deletePublished((int) ($_POST['job_id'] ?? 0));
-                    Flash::set('success', 'Beitrag auf Instagram gelöscht.');
+                    Flash::set('success', CommunicationUiText::message('Beitrag auf Instagram gelöscht.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -5052,7 +5052,7 @@ switch ($path) {
                         (int) ($_POST['job_id'] ?? 0),
                         (string) ($_POST['comment_text'] ?? '')
                     );
-                    Flash::set('success', 'Kommentar auf Instagram gesendet.');
+                    Flash::set('success', CommunicationUiText::message('Kommentar auf Instagram gesendet.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -5245,7 +5245,7 @@ switch ($path) {
                     }
                     $email = (string) ($existing['email_address'] ?? '');
                     MailboxRepository::deleteById($mailboxId);
-                    Flash::set('success', 'Postfach gelöscht' . ($email !== '' ? ': ' . $email : '') . '.');
+                    Flash::set('success', CommunicationUiText::message('Postfach gelöscht' . ($email !== '' ? ': ' . $email : '') . '.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -5267,7 +5267,7 @@ switch ($path) {
             } else {
                 try {
                     PostUiSettings::saveFromPost($_POST);
-                    Flash::set('success', 'Post-Darstellung gespeichert.');
+                    Flash::set('success', CommunicationUiText::message('Post-Darstellung gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -5301,15 +5301,15 @@ switch ($path) {
                         $data = MailboxProvisioner::normalizePostInput($_POST, $existing);
                         $data['type'] = $existing['type'];
                         MailboxRepository::save($data, $mailboxId, ($existing['type'] ?? '') === 'shared' ? $members : []);
-                        Flash::set('success', 'Postfach gespeichert. IMAP/SMTP-Anmeldung geprüft.');
+                        Flash::set('success', CommunicationUiText::message('Postfach gespeichert. IMAP/SMTP-Anmeldung geprüft.'));
                         $redirect = SettingsRegistry::tabUrl('postfaecher');
                     } elseif (!empty($_POST['provision_kas']) && KasSettings::isConfigured()) {
                         MailboxProvisioner::createSharedFromForm($_POST, $members);
-                        Flash::set('success', 'Postfach angelegt (KAS). IMAP/SMTP-Anmeldung geprüft.');
+                        Flash::set('success', CommunicationUiText::message('Postfach angelegt (KAS). IMAP/SMTP-Anmeldung geprüft.'));
                     } else {
                         $data = MailboxProvisioner::normalizePostInput($_POST);
                         MailboxRepository::save($data, null, $members);
-                        Flash::set('success', 'Postfach angelegt. IMAP/SMTP-Anmeldung geprüft.');
+                        Flash::set('success', CommunicationUiText::message('Postfach angelegt. IMAP/SMTP-Anmeldung geprüft.'));
                     }
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
@@ -5380,7 +5380,7 @@ switch ($path) {
             try {
                 if (isset($_POST['post_unlink_contact'])) {
                     PostMailLinkService::unlinkContact($user, $mailId);
-                    Flash::set('success', 'Kontaktverknüpfung entfernt.');
+                    Flash::set('success', CommunicationUiText::message('Kontaktverknüpfung entfernt.'));
                 } elseif (isset($_POST['post_link_contact'])) {
                     $ref = trim((string) ($_POST['contact_ref'] ?? ''));
                     if ($ref === '' && !empty($_POST['suggested_contact_id'])) {
@@ -5393,7 +5393,7 @@ switch ($path) {
                         );
                     }
                     PostMailLinkService::linkContact($user, $mailId, $contact->id);
-                    Flash::set('success', 'Kontakt verknüpft.');
+                    Flash::set('success', CommunicationUiText::message('Kontakt verknüpft.'));
                 } elseif (isset($_POST['post_create_contact'])) {
                     $result = PostMailLinkService::createAndLinkContact($user, $mailId, [
                         'name' => (string) ($_POST['new_contact_name'] ?? ''),
@@ -5407,10 +5407,10 @@ switch ($path) {
                     );
                 } elseif (isset($_POST['post_unlink_voucher'])) {
                     PostMailLinkService::unlinkVoucher($user, $mailId);
-                    Flash::set('success', 'Belegverknüpfung entfernt.');
+                    Flash::set('success', CommunicationUiText::message('Belegverknüpfung entfernt.'));
                 } else {
                     PostMailLinkService::linkVoucher($user, $mailId, (string) ($_POST['voucher_ref'] ?? ''));
-                    Flash::set('success', 'Beleg verknüpft.');
+                    Flash::set('success', CommunicationUiText::message('Beleg verknüpft.'));
                 }
             } catch (Throwable $e) {
                 Flash::set('error', CashRegisterUiText::message($e->getMessage()));
@@ -7684,7 +7684,7 @@ switch ($path) {
                         !empty($_POST['email_mark_sent']),
                         !empty($_POST['email_attach_document']),
                     );
-                    Flash::set('success', 'Dokument per E-Mail versendet.');
+                    Flash::set('success', CommunicationUiText::message('Dokument per E-Mail versendet.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -10520,7 +10520,7 @@ switch ($path) {
             }
             if ($academyView === 'video-vorschau') {
                 if ($academyModule === null) {
-                    Flash::set('error', HrUiText::message('Video nicht gefunden.'));
+                    Flash::set('error', CommunicationUiText::message('Video nicht gefunden.'));
                     header('Location: /app?page=akademie&view=admin&admin_tab=videos', true, 302);
                     exit;
                 }
@@ -10819,7 +10819,7 @@ switch ($path) {
             $tiktokConnected = OAuthConnectionRepository::isConnected(OAuthConnectionRepository::PLATFORM_TIKTOK);
             $dbConnected = Database::isConfigured();
             $contentTemplate = 'modules/videos';
-            $title = HrUiText::shown('Social-Video');
+            $title = CommunicationUiText::shown('Social-Video');
             $currentPage = 'videos';
         } elseif ($page === 'videos') {
             header('Location: /app', true, 302);
@@ -10830,7 +10830,7 @@ switch ($path) {
             $assetId = (int) ($_GET['id'] ?? 0);
             $videoAsset = VideoAssetRepository::find($assetId);
             if ($videoAsset === null) {
-                Flash::set('error', HrUiText::message('Video nicht gefunden.'));
+                Flash::set('error', CommunicationUiText::message('Video nicht gefunden.'));
                 header('Location: /app?page=videos', true, 302);
                 exit;
             }
@@ -14603,7 +14603,7 @@ switch ($path) {
             }
 
             $contentTemplate = 'modules/post';
-            $title = 'E-Mail-Postfächer';
+            $title = CommunicationUiText::shown('E-Mail-Postfächer');
             $currentPage = 'post';
             $postMailboxes = MailboxRepository::accessibleForUser($user);
             $postSendableMailboxes = MailboxRepository::sendableForUser($user);
@@ -14613,7 +14613,7 @@ switch ($path) {
             )));
             $postMailboxFilter = max(0, (int) ($_GET['mailbox'] ?? 0));
             if ($postMailboxFilter > 0 && !MailboxRepository::userCanAccess($user, $postMailboxFilter)) {
-                Flash::set('error', 'Kein Zugriff auf dieses Postfach.');
+                Flash::set('error', CommunicationUiText::message('Kein Zugriff auf dieses Postfach.'));
                 header('Location: /app?page=post', true, 302);
                 exit;
             }
@@ -14899,11 +14899,11 @@ switch ($path) {
                 && isset($_POST['cti_save'])
             ) {
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                    Flash::set('error', HrUiText::message('Ungültiges Formular (CSRF).'));
+                    Flash::set('error', CommunicationUiText::message('Ungültiges Formular (CSRF).'));
                 } else {
                     try {
                         CtiSettings::saveFromPost($_POST);
-                        Flash::set('success', 'CTI-Einstellungen gespeichert.');
+                        Flash::set('success', CommunicationUiText::message('CTI-Einstellungen gespeichert.'));
                     } catch (Throwable $e) {
                         Flash::set('error', $e->getMessage());
                     }
@@ -14919,7 +14919,7 @@ switch ($path) {
             $callLog = $callLogList['items'];
             $telefonDial = trim((string) ($_GET['dial'] ?? ''));
             $contentTemplate = 'modules/telefon';
-            $title = 'Telefon';
+            $title = CommunicationUiText::shown('Telefon');
             $currentPage = 'telefon';
         } elseif (
             ($page === 'dokumentenverfasser' || $page === 'dokumentenverfasser-form')
@@ -14936,7 +14936,7 @@ switch ($path) {
                     if ($action === 'edit' && $writerDocumentId > 0) {
                         $writerForm = WriterDocumentRepository::findDocument($writerDocumentId);
                         if ($writerForm === null) {
-                            Flash::set('error', 'Dokument nicht gefunden.');
+                            Flash::set('error', CommunicationUiText::message('Dokument nicht gefunden.'));
                             header('Location: /app?page=dokumentenverfasser', true, 302);
                             exit;
                         }
@@ -14991,7 +14991,7 @@ switch ($path) {
                 $writerCanLinkVoucher = MenuRegistry::canAccess($user, 'buchhaltung-belege')
                     || MenuRegistry::canAccess($user, 'buchhaltung-beleg-form');
                 $contentTemplate = 'modules/dokumentenverfasser-form';
-                $title = (($writerDocumentId ?? 0) > 0) ? 'Dokument bearbeiten' : 'Neues Dokument';
+                $title = (($writerDocumentId ?? 0) > 0) ? CommunicationUiText::shown('Dokument bearbeiten') : CommunicationUiText::shown('Neues Dokument');
                 $currentPage = 'dokumentenverfasser';
             } else {
                 $writerStatusFilter = trim((string) ($_GET['status'] ?? ''));
@@ -15033,7 +15033,7 @@ switch ($path) {
                     ? ContactRepository::findById($writerContactFilter)
                     : null;
                 $contentTemplate = 'modules/dokumentenverfasser';
-                $title = 'Dokumentenverfasser';
+                $title = CommunicationUiText::shown('Dokumentenverfasser');
                 $currentPage = 'dokumentenverfasser';
             }
         } elseif ($page !== 'dashboard' && MenuRegistry::canAccess($user, $page)) {

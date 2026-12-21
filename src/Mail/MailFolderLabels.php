@@ -42,12 +42,12 @@ final class MailFolderLabels
         $name = self::baseName($imapPath);
         $upper = mb_strtoupper($name, 'UTF-8');
         if (isset(self::LABELS[$upper])) {
-            return self::LABELS[$upper];
+            return CommunicationUiText::shown(self::LABELS[$upper]);
         }
         // IMAP liefert oft Umlaute; Lookup auch ohne Umlaute (ENTWÜRFE → ENTWUERFE)
         $ascii = self::foldUmlauts($upper);
         if ($ascii !== $upper && isset(self::LABELS[$ascii])) {
-            return self::LABELS[$ascii];
+            return CommunicationUiText::shown(self::LABELS[$ascii]);
         }
 
         return $name;
