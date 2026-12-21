@@ -6,7 +6,7 @@ declare(strict_types=1);
  * Design, Statistik und Gutschein-Flyer.
  * Die Fachklassen bleiben deutsch. Die Oberfläche übersetzt bekannten Wortlaut
  * und fällt sonst auf Deutsch zurück. Seiteninhalt, Formularfelder-Inhalt und
- * Instanztexte bleiben unverändert. Öffentliche Website und Kiosk bleiben deutsch.
+ * Instanztexte bleiben unverändert. Öffentliche Website und Kiosk: Block Öffentlich (`PublicUiText`).
  */
 final class WebsiteUiText
 {

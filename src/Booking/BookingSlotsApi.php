@@ -17,13 +17,13 @@ final class BookingSlotsApi
 
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
             http_response_code(405);
-            echo json_encode(['success' => false, 'message' => 'Nur GET erlaubt.'], JSON_UNESCAPED_UNICODE);
+            echo json_encode(['success' => false, 'message' => PublicUiText::message('Nur GET erlaubt.')], JSON_UNESCAPED_UNICODE);
             return;
         }
 
         if (!Database::isConfigured()) {
             http_response_code(503);
-            echo json_encode(['success' => false, 'message' => 'Datenbank nicht konfiguriert.'], JSON_UNESCAPED_UNICODE);
+            echo json_encode(['success' => false, 'message' => PublicUiText::message('Datenbank nicht konfiguriert.')], JSON_UNESCAPED_UNICODE);
             return;
         }
 
@@ -80,7 +80,7 @@ final class BookingSlotsApi
             ], JSON_UNESCAPED_UNICODE);
         } catch (Throwable $e) {
             http_response_code(400);
-            echo json_encode(['success' => false, 'message' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+            echo json_encode(['success' => false, 'message' => PublicUiText::message($e->getMessage())], JSON_UNESCAPED_UNICODE);
         }
     }
 
@@ -92,7 +92,7 @@ final class BookingSlotsApi
             || (!MenuRegistry::canAccess($user, 'terminkalender') && !MenuRegistry::canAccess($user, 'kontakte'))
         ) {
             http_response_code(403);
-            echo json_encode(['success' => false, 'message' => 'Keine Berechtigung.'], JSON_UNESCAPED_UNICODE);
+            echo json_encode(['success' => false, 'message' => PublicUiText::message('Keine Berechtigung.')], JSON_UNESCAPED_UNICODE);
             return;
         }
 

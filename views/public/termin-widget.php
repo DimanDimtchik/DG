@@ -51,14 +51,14 @@ $panelVisible = static function (string $panel) use ($activeDemoStep, $isAcademy
 <div class="tk-book-wrap<?= $embedded ? ' tk-book-wrap--embedded' : '' ?>">
 <?php if ($previewMode && !$embedded) : ?>
 <div class="tk-book__preview-banner">
-  Vorschau · Online-Terminbuchung
+  <?= PublicUiText::e('Vorschau · Online-Terminbuchung') ?>
   <?php if (!$onlineBookingEnabled) : ?>
-    · <strong>Öffentlich deaktiviert</strong> (nur hier sichtbar)
+    · <strong><?= PublicUiText::e('Öffentlich deaktiviert') ?></strong> (<?= PublicUiText::e('nur hier sichtbar') ?>)
   <?php endif; ?>
-  · <a href="/app?page=website-seiten">Zurück zu Website → Seiten</a>
+  · <a href="/app?page=website-seiten"><?= PublicUiText::e('Zurück zu Website → Seiten') ?></a>
 </div>
 <?php elseif ($previewMode && $embedded && !$onlineBookingEnabled) : ?>
-<p class="ws-booking-preview-hint">Vorschau: Das Formular sehen Sie hier trotzdem — für Besucher ist die Online-Buchung derzeit deaktiviert (Einstellungen → Kalender-Einbindung).</p>
+<p class="ws-booking-preview-hint"><?= PublicUiText::e('Vorschau: Das Formular sehen Sie hier trotzdem — für Besucher ist die Online-Buchung derzeit deaktiviert (Einstellungen → Kalender-Einbindung).') ?></p>
 <?php endif; ?>
   <div class="tk-book" id="tk-public-booking"<?= CalendarFrontendTheme::wrapperStyleAttribute() ?>>
     <?php if (!$embedded) : ?>
@@ -79,10 +79,10 @@ $panelVisible = static function (string $panel) use ($activeDemoStep, $isAcademy
     <?php endif; ?>
     <?php endif; ?>
 
-    <ol class="tk-book__steps" aria-label="Buchungsschritte">
-      <li class="tk-book__step <?= $stepIndicatorClass(1) ?>" data-step-indicator="1"><span>1</span> Leistung</li>
-      <li class="tk-book__step <?= $stepIndicatorClass(2) ?>" data-step-indicator="2"><span>2</span> Termin</li>
-      <li class="tk-book__step <?= $stepIndicatorClass(3) ?>" data-step-indicator="3"><span>3</span> Kontakt</li>
+    <ol class="tk-book__steps" aria-label="<?= PublicUiText::e('Buchungsschritte') ?>">
+      <li class="tk-book__step <?= $stepIndicatorClass(1) ?>" data-step-indicator="1"><span>1</span> <?= PublicUiText::e('Leistung') ?></li>
+      <li class="tk-book__step <?= $stepIndicatorClass(2) ?>" data-step-indicator="2"><span>2</span> <?= PublicUiText::e('Termin') ?></li>
+      <li class="tk-book__step <?= $stepIndicatorClass(3) ?>" data-step-indicator="3"><span>3</span> <?= PublicUiText::e('Kontakt') ?></li>
     </ol>
 
     <div class="tk-book__card" id="tk-book-panel">
@@ -96,7 +96,8 @@ $panelVisible = static function (string $panel) use ($activeDemoStep, $isAcademy
       apiSlots: '/api/booking-slots',
       apiBook: '/api/public-booking',
       articles: <?= json_encode($bookingArticles, JSON_UNESCAPED_UNICODE) ?>,
-      employees: <?= json_encode($bookingEmployees, JSON_UNESCAPED_UNICODE) ?>
+      employees: <?= json_encode($bookingEmployees, JSON_UNESCAPED_UNICODE) ?>,
+      i18n: <?= json_encode(PublicUiText::bookingJsStrings(), JSON_UNESCAPED_UNICODE) ?>
     };
   </script>
   <script src="<?= View::escape(Asset::url('/assets/js/public-booking.js')) ?>" defer></script>

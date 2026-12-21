@@ -22,19 +22,21 @@ $title = (string) ($job['title'] ?? 'Stelle');
 $privacyUrl = RecruitingPublicService::privacyPageUrl();
 $retentionHint = RecruitingPublicService::publicRetentionHint();
 $consentLabel = RecruitingPublicService::publicConsentLabel();
+$defaultConsent = 'Ich willige ein, dass meine Bewerbungsdaten für dieses Bewerbungsverfahren gespeichert und verarbeitet werden. *';
+$typeShown = PublicUiText::shown($typeLabels[$type] ?? $type);
 ?>
 <div class="dg-wrap ws-rekrut">
   <header class="dg-page-header">
     <?php
       View::partial('partials/back-nav', [
           'href' => JobPostingRepository::publicUrl(),
-          'label' => 'Alle Stellen',
+          'label' => PublicUiText::shown('Alle Stellen'),
       ]);
     ?>
     <p class="dg-muted"><?= View::escape($company) ?></p>
     <h1 class="dg-page-title"><?= View::escape($title) ?></h1>
     <p class="dg-lead">
-      <?= View::escape($typeLabels[$type] ?? $type) ?>
+      <?= View::escape($typeShown) ?>
       <?php if ($loc !== '') : ?>
         · <?= View::escape($loc) ?>
       <?php endif; ?>
@@ -49,29 +51,29 @@ $consentLabel = RecruitingPublicService::publicConsentLabel();
 
   <?php if (trim((string) ($job['body'] ?? '')) !== '') : ?>
     <section class="dg-panel dg-mb-4">
-      <h2 class="dg-subsection-title">Beschreibung</h2>
+      <h2 class="dg-subsection-title"><?= PublicUiText::e('Beschreibung') ?></h2>
       <div class="dg-stack"><?= nl2br(View::escape((string) $job['body'])) ?></div>
     </section>
   <?php endif; ?>
 
   <section class="dg-panel" id="bewerben">
-    <h2 class="dg-subsection-title">Jetzt bewerben</h2>
+    <h2 class="dg-subsection-title"><?= PublicUiText::e('Jetzt bewerben') ?></h2>
 
     <?php if ($success) : ?>
       <div class="dg-flash dg-flash--success">
-        Vielen Dank — Ihre Bewerbung ist eingegangen. Wir melden uns bei Ihnen.
+        <?= PublicUiText::e('Vielen Dank — Ihre Bewerbung ist eingegangen. Wir melden uns bei Ihnen.') ?>
       </div>
       <div class="dg-btn-row dg-mt-3">
-        <a class="dg-button" href="<?= View::escape(JobPostingRepository::publicUrl()) ?>">Zu allen Stellen</a>
+        <a class="dg-button" href="<?= View::escape(JobPostingRepository::publicUrl()) ?>"><?= PublicUiText::e('Zu allen Stellen') ?></a>
       </div>
     <?php else : ?>
       <?php if ($error !== '') : ?>
-        <div class="dg-flash dg-flash--error"><?= View::escape($error) ?></div>
+        <div class="dg-flash dg-flash--error"><?= View::escape(PublicUiText::message($error)) ?></div>
       <?php endif; ?>
 
       <p class="dg-muted">
-        <?= View::escape($retentionHint) ?>
-        Details: <a href="<?= View::escape($privacyUrl) ?>">Datenschutz</a>.
+        <?= View::escape(PublicUiText::message($retentionHint)) ?>
+        <?= PublicUiText::e('Details:') ?> <a href="<?= View::escape($privacyUrl) ?>"><?= PublicUiText::e('Datenschutz') ?></a>.
       </p>
 
       <form method="post" action="<?= View::escape(JobPostingRepository::publicUrl($slug)) ?>#bewerben" class="dg-form" enctype="multipart/form-data">
@@ -82,47 +84,47 @@ $consentLabel = RecruitingPublicService::publicConsentLabel();
         <section class="dg-form-section">
           <div class="dg-form-grid">
             <label class="dg-field">
-              <span>Vorname *</span>
+              <span><?= PublicUiText::e('Vorname *') ?></span>
               <input type="text" name="first_name" required maxlength="120" value="<?= View::escape((string) ($form['first_name'] ?? '')) ?>">
             </label>
             <label class="dg-field">
-              <span>Nachname *</span>
+              <span><?= PublicUiText::e('Nachname *') ?></span>
               <input type="text" name="last_name" required maxlength="120" value="<?= View::escape((string) ($form['last_name'] ?? '')) ?>">
             </label>
             <label class="dg-field">
-              <span>E-Mail *</span>
+              <span><?= PublicUiText::e('E-Mail *') ?></span>
               <input type="email" name="email" required maxlength="191" value="<?= View::escape((string) ($form['email'] ?? '')) ?>">
             </label>
             <label class="dg-field">
-              <span>Telefon</span>
+              <span><?= PublicUiText::e('Telefon') ?></span>
               <input type="text" name="phone" maxlength="64" value="<?= View::escape((string) ($form['phone'] ?? '')) ?>">
             </label>
             <label class="dg-field">
-              <span>Ort</span>
+              <span><?= PublicUiText::e('Ort') ?></span>
               <input type="text" name="city" maxlength="120" value="<?= View::escape((string) ($form['city'] ?? '')) ?>">
             </label>
             <label class="dg-field dg-field--wide">
-              <span>Anschreiben / Nachricht</span>
+              <span><?= PublicUiText::e('Anschreiben / Nachricht') ?></span>
               <textarea name="cover_letter" rows="6"><?= View::escape((string) ($form['cover_letter'] ?? '')) ?></textarea>
             </label>
             <label class="dg-field dg-field--wide">
-              <span>Lebenslauf / Unterlagen (optional)</span>
+              <span><?= PublicUiText::e('Lebenslauf / Unterlagen (optional)') ?></span>
               <input type="hidden" name="file_kind" value="cv">
               <input type="file" name="recruiting_files[]" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,application/pdf">
-              <span class="dg-field-hint">PDF, Bild oder Word — max. 10 Dateien à 10 MB.</span>
+              <span class="dg-field-hint"><?= PublicUiText::e('PDF, Bild oder Word — max. 10 Dateien à 10 MB.') ?></span>
             </label>
             <label class="dg-field dg-field--checkbox dg-field--wide">
               <span class="dg-checkbox">
                 <input type="checkbox" name="privacy_consent" value="1" required<?= !empty($form['privacy_consent']) ? ' checked' : '' ?>>
-                <span><?= View::escape($consentLabel) ?></span>
+                <span><?= View::escape(PublicUiText::defaultOrStored($consentLabel, $defaultConsent)) ?></span>
               </span>
             </label>
           </div>
         </section>
 
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary">Bewerbung absenden</button>
-          <a class="dg-button" href="<?= View::escape(JobPostingRepository::publicUrl()) ?>">Abbrechen</a>
+          <button type="submit" class="dg-button dg-button--primary"><?= PublicUiText::e('Bewerbung absenden') ?></button>
+          <a class="dg-button" href="<?= View::escape(JobPostingRepository::publicUrl()) ?>"><?= PublicUiText::e('Abbrechen') ?></a>
         </div>
       </form>
     <?php endif; ?>

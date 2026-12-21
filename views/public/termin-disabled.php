@@ -1,11 +1,11 @@
 <?php
 /** @var string $disabledReason */
 $disabledReason = $disabledReason ?? 'Die Online-Terminbuchung ist derzeit nicht verfügbar.';
-$pageTitle = 'Terminbuchung – ' . CompanySettings::displayName();
+$pageTitle = PublicUiText::shown('Terminbuchung') . ' – ' . CompanySettings::displayName();
 $companyName = CompanySettings::displayName();
 ?>
 <!DOCTYPE html>
-<html lang="de">
+<html lang="<?= View::escape(UiLocale::htmlLang()) ?>">
 <head>
 <?php View::render('partials/head', compact('pageTitle')); ?>
 <style><?= CalendarFrontendTheme::inlineCss() ?></style>
@@ -18,13 +18,13 @@ $companyName = CompanySettings::displayName();
       <?php endif; ?>
       <div>
         <h1 class="tk-book__title"><?= View::escape($companyName !== '' ? $companyName : (string) App::config('crm_name')) ?></h1>
-        <p class="tk-book__subtitle">Online-Terminbuchung</p>
+        <p class="tk-book__subtitle"><?= PublicUiText::e('Online-Terminbuchung') ?></p>
       </div>
     </header>
     <main class="tk-book__card tk-book__card--center">
-      <p class="tk-book__lead"><?= View::escape($disabledReason) ?></p>
+      <p class="tk-book__lead"><?= View::escape(PublicUiText::message($disabledReason)) ?></p>
       <?php if ($companyName !== '' && CompanySettings::config()['phone'] !== '') : ?>
-        <p class="tk-book__muted">Telefon: <?= View::escape(CompanySettings::config()['phone']) ?></p>
+        <p class="tk-book__muted"><?= PublicUiText::e('Telefon:') ?> <?= View::escape(CompanySettings::config()['phone']) ?></p>
       <?php endif; ?>
     </main>
   </div>

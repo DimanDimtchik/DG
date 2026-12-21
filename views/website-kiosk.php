@@ -21,14 +21,15 @@ $state = (string) ($status['state'] ?? 'off');
 $siteName = (string) (App::config('crm_name') ?: 'DG CRM');
 $absenceTypes = is_array($kioskAbsenceTypes ?? null) ? $kioskAbsenceTypes : TimeTrackingSettings::enabledAbsenceTypesForKiosk();
 $absenceType = (string) ($kioskAbsenceType ?? '');
+$statusLabel = PublicUiText::shown((string) ($status['label'] ?? 'Nicht eingestempelt'));
 ?>
 <!DOCTYPE html>
-<html lang="de">
+<html lang="<?= View::escape(UiLocale::htmlLang()) ?>">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
-  <title>Stempeluhr – <?= View::escape($siteName) ?></title>
+  <title><?= PublicUiText::e('Stempeluhr') ?> – <?= View::escape($siteName) ?></title>
   <style>
     :root { --k-bg: #0f172a; --k-card: #1e293b; --k-text: #f8fafc; --k-muted: #94a3b8; --k-accent: #38bdf8; --k-ok: #22c55e; --k-warn: #f59e0b; --k-danger: #ef4444; }
     * { box-sizing: border-box; }
@@ -59,70 +60,70 @@ $absenceType = (string) ($kioskAbsenceType ?? '');
 </head>
 <body>
   <main class="kiosk">
-    <h1>Stempeluhr</h1>
-    <p class="lead"><?= View::escape($siteName) ?> — ohne CRM-Anmeldung</p>
+    <h1><?= PublicUiText::e('Stempeluhr') ?></h1>
+    <p class="lead"><?= View::escape($siteName) ?> — <?= PublicUiText::e('ohne CRM-Anmeldung') ?></p>
 
     <?php if ($flash !== '') : ?>
       <div class="flash <?= $flashType === 'error' ? 'err' : ($flashType === 'success' ? 'ok' : '') ?>">
-        <?= View::escape($flash) ?>
+        <?= View::escape(PublicUiText::message($flash)) ?>
       </div>
     <?php endif; ?>
 
     <?php if ($view === 'forgot') : ?>
       <form method="post" action="/stempeluhr">
         <input type="hidden" name="kiosk_action" value="forgot">
-        <label for="ident">Login, E-Mail, Nachname oder Mitarbeiternummer</label>
+        <label for="ident"><?= PublicUiText::e('Login, E-Mail, Nachname oder Mitarbeiternummer') ?></label>
         <input id="ident" name="identifier" required autocomplete="username" inputmode="email">
-        <p class="hint dg-mt-1 dg-mb-3" style="font-size:.9rem;opacity:.85">Auch nur Nachname möglich, wenn eindeutig.</p>
+        <p class="hint dg-mt-1 dg-mb-3" style="font-size:.9rem;opacity:.85"><?= PublicUiText::e('Auch nur Nachname möglich, wenn eindeutig.') ?></p>
         <div class="actions">
-          <button type="submit">PIN-Hilfe anfordern</button>
-          <a class="btn secondary" href="/stempeluhr">Zurück</a>
+          <button type="submit"><?= PublicUiText::e('PIN-Hilfe anfordern') ?></button>
+          <a class="btn secondary" href="/stempeluhr"><?= PublicUiText::e('Zurück') ?></a>
         </div>
       </form>
-      <p class="muted">HR erhält eine E-Mail und kann die Anfrage erlauben oder blockieren. Danach bekommen Sie einen Link zur neuen PIN.</p>
+      <p class="muted"><?= PublicUiText::e('HR erhält eine E-Mail und kann die Anfrage erlauben oder blockieren. Danach bekommen Sie einen Link zur neuen PIN.') ?></p>
 
     <?php elseif ($session && $view === 'absence') : ?>
-      <p class="status"><?= View::escape((string) ($session['label'] ?? '')) ?> — Abwesenheit</p>
-      <p class="muted">Bitte Art wählen:</p>
+      <p class="status"><?= View::escape((string) ($session['label'] ?? '')) ?> — <?= PublicUiText::e('Abwesenheit') ?></p>
+      <p class="muted"><?= PublicUiText::e('Bitte Art wählen:') ?></p>
       <div class="actions">
         <?php foreach ($absenceTypes as $t) : ?>
           <a class="btn" href="/stempeluhr?view=absence_form&amp;type=<?= rawurlencode((string) $t) ?>">
-            <?= View::escape(TimeAbsenceService::typeLabel((string) $t)) ?>
+            <?= PublicUiText::e(TimeAbsenceService::typeLabel((string) $t)) ?>
           </a>
         <?php endforeach; ?>
-        <a class="btn secondary" href="/stempeluhr">Zurück</a>
+        <a class="btn secondary" href="/stempeluhr"><?= PublicUiText::e('Zurück') ?></a>
       </div>
 
     <?php elseif ($session && $view === 'absence_form') : ?>
       <p class="status">
         <?= View::escape((string) ($session['label'] ?? '')) ?> —
-        <?= View::escape(TimeAbsenceService::typeLabel($absenceType)) ?>
+        <?= PublicUiText::e(TimeAbsenceService::typeLabel($absenceType)) ?>
       </p>
       <form method="post" action="/stempeluhr" enctype="multipart/form-data">
         <input type="hidden" name="kiosk_action" value="absence_request">
         <input type="hidden" name="type" value="<?= View::escape($absenceType) ?>">
         <div class="form-row">
           <label>
-            Von
+            <?= PublicUiText::e('Von') ?>
             <input type="date" name="date_from" required>
           </label>
           <label>
-            Bis
+            <?= PublicUiText::e('Bis') ?>
             <input type="date" name="date_to" required>
           </label>
         </div>
-        <label for="reason">Grund</label>
-        <textarea id="reason" name="reason" required maxlength="500" placeholder="Kurz begründen"></textarea>
+        <label for="reason"><?= PublicUiText::e('Grund') ?></label>
+        <textarea id="reason" name="reason" required maxlength="500" placeholder="<?= PublicUiText::e('Kurz begründen') ?>"></textarea>
         <?php if ($absenceType === 'vacation') : ?>
           <label class="dg-checkbox dg-mt-3" style="display:flex;align-items:center;gap:.5rem;color:var(--k-text)">
             <input type="checkbox" name="half_day" value="1">
-            Halber Tag (gleiches Von/Bis)
+            <?= PublicUiText::e('Halber Tag (gleiches Von/Bis)') ?>
           </label>
         <?php endif; ?>
         <?php if (TimeAbsenceEvidenceStorage::allowsEvidence($absenceType)) : ?>
-          <label for="evidence">Nachweis (optional) — Foto/Scan/PDF</label>
+          <label for="evidence"><?= PublicUiText::e('Nachweis (optional) — Foto/Scan/PDF') ?></label>
           <input id="evidence" type="file" name="evidence[]" accept=".jpg,.jpeg,.png,.webp,.pdf,image/*,application/pdf" multiple>
-          <p class="muted dg-mt-1">z. B. Attest fotografieren. JPG/PNG/WebP/PDF, max. 5 Dateien à 10&nbsp;MB.</p>
+          <p class="muted dg-mt-1"><?= PublicUiText::e('z. B. Attest fotografieren. JPG/PNG/WebP/PDF, max. 5 Dateien à 10 MB.') ?></p>
         <?php endif; ?>
         <?php
           $ackText = TimeAbsenceService::requestAcknowledgeText($absenceType);
@@ -130,72 +131,74 @@ $absenceType = (string) ($kioskAbsenceType ?? '');
         <?php if ($ackText !== null) : ?>
           <label class="dg-checkbox dg-mt-3" style="display:flex;align-items:flex-start;gap:.5rem;color:var(--k-text)">
             <input type="checkbox" name="acknowledge" value="1" required>
-            <span><?= View::escape($ackText) ?></span>
+            <span><?= PublicUiText::e($ackText) ?></span>
           </label>
         <?php endif; ?>
         <div class="actions">
-          <button type="submit" class="ok">Beantragen</button>
-          <a class="btn secondary" href="/stempeluhr?view=absence">Zurück</a>
+          <button type="submit" class="ok"><?= PublicUiText::e('Beantragen') ?></button>
+          <a class="btn secondary" href="/stempeluhr?view=absence"><?= PublicUiText::e('Zurück') ?></a>
         </div>
       </form>
-      <p class="muted">Antrag geht an HR zur Bestätigung<?= $absenceType === 'ot_comp' ? '. Bei Freigabe: Abbuchung vom Zeitkonto → Ist-Stunden.' : '.' ?></p>
+      <p class="muted"><?= PublicUiText::e($absenceType === 'ot_comp'
+          ? 'Antrag geht an HR zur Bestätigung. Bei Freigabe: Abbuchung vom Zeitkonto → Ist-Stunden.'
+          : 'Antrag geht an HR zur Bestätigung.') ?></p>
 
     <?php elseif ($session) : ?>
       <p class="status">
         <?= View::escape((string) ($session['label'] ?? '')) ?> —
-        <strong><?= View::escape((string) ($status['label'] ?? '')) ?></strong>
+        <strong><?= View::escape($statusLabel) ?></strong>
         <?php if (!empty($status['since_display'])) : ?>
-          <span class="muted">seit <?= View::escape((string) $status['since_display']) ?></span>
+          <span class="muted"><?= PublicUiText::e('seit') ?> <?= View::escape((string) $status['since_display']) ?></span>
         <?php endif; ?>
       </p>
       <p class="muted">
-        Heute: <?= View::escape((string) ($summary['worked_display'] ?? '0:00')) ?> h
-        (Pause <?= View::escape((string) ($summary['break_display'] ?? '0:00')) ?> h)
+        <?= PublicUiText::e('Heute:') ?> <?= View::escape((string) ($summary['worked_display'] ?? '0:00')) ?> <?= PublicUiText::e('h') ?>
+        <?= PublicUiText::e('(Pause') ?> <?= View::escape((string) ($summary['break_display'] ?? '0:00')) ?> <?= PublicUiText::e('h') ?>)
       </p>
       <div class="actions">
         <?php if ($state === 'off') : ?>
           <form method="post" action="/stempeluhr">
             <input type="hidden" name="kiosk_action" value="clock">
             <input type="hidden" name="event_type" value="clock_in">
-            <button type="submit" class="ok">Einstempeln</button>
+            <button type="submit" class="ok"><?= PublicUiText::e('Einstempeln') ?></button>
           </form>
         <?php elseif ($state === 'working') : ?>
           <form method="post" action="/stempeluhr">
             <input type="hidden" name="kiosk_action" value="clock">
             <input type="hidden" name="event_type" value="break_start">
-            <button type="submit" class="warn">Pause starten</button>
+            <button type="submit" class="warn"><?= PublicUiText::e('Pause starten') ?></button>
           </form>
           <form method="post" action="/stempeluhr">
             <input type="hidden" name="kiosk_action" value="clock">
             <input type="hidden" name="event_type" value="clock_out">
-            <button type="submit" class="danger">Ausstempeln</button>
+            <button type="submit" class="danger"><?= PublicUiText::e('Ausstempeln') ?></button>
           </form>
         <?php elseif ($state === 'break') : ?>
           <form method="post" action="/stempeluhr">
             <input type="hidden" name="kiosk_action" value="clock">
             <input type="hidden" name="event_type" value="break_end">
-            <button type="submit" class="ok">Pause beenden</button>
+            <button type="submit" class="ok"><?= PublicUiText::e('Pause beenden') ?></button>
           </form>
         <?php endif; ?>
-        <a class="btn secondary" href="/stempeluhr?view=absence">Abwesenheit</a>
+        <a class="btn secondary" href="/stempeluhr?view=absence"><?= PublicUiText::e('Abwesenheit') ?></a>
         <form method="post" action="/stempeluhr">
           <input type="hidden" name="kiosk_action" value="logout">
-          <button type="submit" class="secondary">Abmelden</button>
+          <button type="submit" class="secondary"><?= PublicUiText::e('Abmelden') ?></button>
         </form>
       </div>
 
     <?php else : ?>
       <form method="post" action="/stempeluhr">
         <input type="hidden" name="kiosk_action" value="login">
-        <label for="ident">Login, E-Mail, Nachname oder Mitarbeiternummer</label>
+        <label for="ident"><?= PublicUiText::e('Login, E-Mail, Nachname oder Mitarbeiternummer') ?></label>
         <input id="ident" name="identifier" required autocomplete="username">
-        <label for="pin">PIN</label>
+        <label for="pin"><?= PublicUiText::e('PIN') ?></label>
         <input id="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" minlength="4" maxlength="8" required autocomplete="current-password">
         <div class="actions">
-          <button type="submit">Anmelden</button>
+          <button type="submit"><?= PublicUiText::e('Anmelden') ?></button>
         </div>
       </form>
-      <p class="links"><a href="/stempeluhr?view=forgot">PIN vergessen?</a></p>
+      <p class="links"><a href="/stempeluhr?view=forgot"><?= PublicUiText::e('PIN vergessen?') ?></a></p>
     <?php endif; ?>
   </main>
 </body>

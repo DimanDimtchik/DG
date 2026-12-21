@@ -55,7 +55,7 @@ if (!empty($_GET['form_err']) && $flashFormId > 0) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="de">
+<html lang="<?= View::escape(UiLocale::htmlLang()) ?>">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">

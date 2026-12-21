@@ -347,7 +347,7 @@ if ($path === '/rekrut' || str_starts_with($path, '/rekrut/')) {
     }
     if (!Database::isConfigured()) {
         http_response_code(503);
-        echo 'Bewerbungsseite nicht verfügbar (keine Datenbank).';
+        echo PublicUiText::shown('Bewerbungsseite nicht verfügbar (keine Datenbank).');
         exit;
     }
     MigrationRunner::runPending();
@@ -360,7 +360,7 @@ if ($path === '/rekrut' || str_starts_with($path, '/rekrut/')) {
         RecruitingPublicService::renderWithWebsiteChrome(
             'public/rekrut-list',
             compact('rekrutJobs', 'rekrutCompany'),
-            'Stellenangebote – ' . $rekrutCompany,
+            PublicUiText::shown('Stellenangebote') . ' – ' . $rekrutCompany,
             RecruitingPublicService::PAGE_SLUG
         );
         exit;
@@ -368,14 +368,14 @@ if ($path === '/rekrut' || str_starts_with($path, '/rekrut/')) {
 
     if (str_contains($rekrutRest, '/')) {
         http_response_code(404);
-        echo 'Nicht gefunden.';
+        echo PublicUiText::shown('Nicht gefunden.');
         exit;
     }
 
     $rekrutJob = RecruitingPublicService::publishedJobBySlug(rawurldecode($rekrutRest));
     if ($rekrutJob === null) {
         http_response_code(404);
-        echo 'Stelle nicht gefunden oder nicht veröffentlicht.';
+        echo PublicUiText::shown('Stelle nicht gefunden oder nicht veröffentlicht.');
         exit;
     }
 
@@ -448,7 +448,7 @@ if ($path === '/rekrut' || str_starts_with($path, '/rekrut/')) {
 if ($path === '/stempeluhr' || str_starts_with($path, '/stempeluhr/')) {
     if (!Database::isConfigured()) {
         http_response_code(503);
-        echo 'Stempeluhr nicht verfügbar (keine Datenbank).';
+        echo PublicUiText::shown('Stempeluhr nicht verfügbar (keine Datenbank).');
         exit;
     }
     MigrationRunner::runPending();
@@ -519,7 +519,7 @@ if ($path === '/stempeluhr' || str_starts_with($path, '/stempeluhr/')) {
 
     if ($path !== '/stempeluhr') {
         http_response_code(404);
-        echo 'Nicht gefunden.';
+        echo PublicUiText::shown('Nicht gefunden.');
         exit;
     }
 
