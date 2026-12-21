@@ -1,0 +1,461 @@
+# Artikel-Eigenschaften — Rest Mini-ID-Plan (tokenarm)
+
+> **Eine Chat-Session = eine Mini-ID.** Mensch prüft PR und merged. Agent merged **nicht**.  
+> Ziel: die offenen Restblöcke nach AP0–AP9 in kleine IDs zerlegen. Merkmale werden findbar. Klassifikation und Verpackungskette kommen an den bestehenden Stamm. Standards kommen nur aus einer lokalen Datei. Vorschläge zu Verpackung, Lagerplatz und Nachbestellung buchen nicht.  
+> Parent: [`ARTIKEL-EIGENSCHAFTEN-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-PLAN.md) · Issue [#1](https://github.com/DimanDimtchik/DG/issues/1) · Lager: [`LAGER-WIRTSCHAFT.md`](LAGER-WIRTSCHAFT.md) · Anlagenbuch: [`ANLAGENBUCH-REST-PLAN.md`](ANLAGENBUCH-REST-PLAN.md).  
+> UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
+> **Nicht** diese Serie: neues Artikelprodukt · parallele Tabelle `articles` · Shop-Sync · Live-Lizenz ETIM/eCl@ss · Cloud-Katalog-API · stilles Buchen · automatische Bestellung · SKR-Bestandskonten · mehrere Filiallager · PIM-Matrix · MES/SPS · Amazon-Katalog · DATEV/ELSTER ändern · Anlagenbuch neu bauen.
+
+Stand: **2026-12-21** — **AP12 ✅** (Restplan). Nächste ID: **AP13a**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
+
+---
+
+## Warum tokenarm
+
+| Regel | Bedeutung |
+|-------|-----------|
+| **Eine ID** | Ein Chat baut nur die Mini-ID aus dem Prompt. |
+| **Ganzen Plan lesen** | Fachziel, Regeln, Entscheidungen, Ist, eigene ID. Andere Prompts nicht ausführen. |
+| **Nur genannte Dateien** | Öffnen und ändern nur die Dateien der Mini-ID. Kein Durchsuchen aller Views. |
+| **Benannter Selftest** | Jede Code-ID nennt `php bin/article-properties-<id>-selftest.php`. UI zusätzlich den Guard. |
+| **Kein Vorgriff** | Keine Tabelle, Seite, Gruppe oder Vorschlag einer späteren ID. |
+| **Eltern-ID** | `AP10`, `AP11`, `AP13`, `AP14`, `AP15`, `AP16`, `AP17` sind fertig, wenn alle Teil-IDs `[x]` sind. Der Chat führt die Teil-ID aus. |
+
+Token: 🟢 Docs/Seed/Guard · 🟡 Service/UI · 🔴 Schema, Import, Vorschlag ohne Buchung
+
+---
+
+## Fachziel (eine Story)
+
+Der Stamm bleibt `dg_calendar_articles`. Gruppen, Merkmale, Werte, Varianten, Pack-Einheiten und Chargen aus AP1–AP9 bleiben.
+
+Danach gilt:
+
+| Rest | Wirkung |
+|------|---------|
+| Finden | Die Katalogliste sucht und filtert nur Merkmale aktiver Gruppen, und nur wenn das Merkmal suchbar bzw. filterbar ist. |
+| Kennung | Klassifikationscode, Zolltarifnummer, Ursprung und Herstellernummer stehen optional am Stamm. |
+| Verpackung | Pack-Einheiten dürfen eine Kette bilden. Bestand bleibt die Lagereinheit. |
+| Einkauf | Mindestmenge, Lieferzeit und Bestelleinheit stehen an der Einkaufsquelle. |
+| Pakete | Logistik, Qualität/Recht und Nachhaltigkeit sind optionale Gruppen, Standard aus. |
+| Standards | Eine lokale Datei darf Klassifikation und Merkmale vorschlagen. Übernahme erst nach Bestätigung. |
+| Vorschlag | Verpackung, Lagerplatz und Nachbestellung erscheinen als Hinweis. Der Mensch bestätigt. Nichts bucht und nichts bestellt von selbst. |
+
+Eine inaktive Gruppe erscheint weder in Suche, Filter noch Importvorschlag.
+
+---
+
+## Regeln (kurz)
+
+1. Nur die **eine** Mini-ID aus dem Prompt ausführen.
+2. Den **ganzen** Plan lesen. Andere IDs nicht bauen. Den Parent nur lesen, soweit Ist und Entscheidungen D1–D10 es verlangen.
+3. Anker bleibt `dg_calendar_articles`. Kein paralleles Artikelprodukt.
+4. `track_stock`, Bestand, Bewegungen, Belegstatus und Buchung bleiben Lager und Belegkette.
+5. Merkmale, Klassifikation und Vorschläge schreiben keine `dg_stock_movements`.
+6. Gruppe aus: Werte bleiben. Suche, Filter, Formular und Import zeigen die Gruppe nicht.
+7. Kein Tenant-Hardcode, keine Secrets, keine Plan-Codes in der Endnutzer-UI. Texte kurz und deutsch.
+8. UI: Katalog für Seite, Panel, Form, Tabelle, Button. Guard grün.
+9. Kein Cloud-Dienst und kein API-Schlüssel für Klassifikation. Die Instanz legt die Datei lokal ab.
+10. Reihenfolge innerhalb der Welle. Die nächste Welle startet erst, wenn die genannte Vorgänger-Welle steht.
+11. Agent: Commit + PR, **nicht** mergen. Migration erst in der Mini-ID, die sie nennt. Nummer = nächste freie auf `master` (bei AP12 war `183` die letzte).
+12. Neue Klasse in `src/autoload.php` eintragen, und nur in der Mini-ID, die die Klasse anlegt.
+13. Änderung an Klassifikation, Herstellernummer, Ursprung, Zolltarif, Pack-Kette und Einkaufsfeldern schreibt die bestehende Merkmal-Historie, Art `role` oder ein neuer kurzer Schlüssel. Identischer Wert erzeugt keinen Eintrag.
+
+### Entscheidungen
+
+| # | Fest |
+|---|------|
+| E1 | **Suche** trifft Nummer, Bezeichnung und GTIN wie bisher, plus Werte suchbarer Merkmale aktiver Gruppen. Höchstens 200 Treffer. Darüber den Suchtext verlangen und die Zahl nennen. Nichts still abschneiden. |
+| E2 | **Filter** nur für filterbare Merkmale aktiver Gruppen. Ein Filter ohne Wert ändert die Liste nicht. Inaktive Gruppe: Filter fehlt. |
+| E3 | **Klassifikation** ist ein optionales Kernfeld am Stamm: System (`gpc`, `unspsc`, `etim`, `eclass`, `schema`, `eigen`), Code, Bezeichnung. Leer bleibt erlaubt. Kein Pflichtfeld. |
+| E4 | **Zoll und Herkunft** optional: `hs_code`, `origin_country` (ISO-2), `manufacturer_sku`. Sie ersetzen weder GTIN noch Lieferantennummer. |
+| E5 | **Pack-Kette:** eine Pack-Einheit darf genau eine übergeordnete Pack-Einheit desselben Artikels haben. `factor_to_stock` bleibt die Menge in der Lagereinheit. Kreis, fremder Artikel und Faktor ≤ 0 werden abgelehnt. |
+| E6 | **Einkaufsquelle** darf `min_order_qty`, `lead_time_days` und `order_unit_code` tragen. Fehlt die Angabe, bleibt die heutige Einkaufsliste bei `min_stock`. |
+| E7 | **Neue Gruppen** `logistik`, `qualitaet`, `nachhaltigkeit` sind System-Seeds, Standard **inaktiv**. Kein Zwang zur Aktivierung. |
+| E8 | **Import** liest nur eine Datei, die die Instanz hochlädt oder unter dem Instanz-Speicher ablegt. Formate dieser Welle: CSV und JSON. Kein Abruf bei GS1, ETIM, eCl@ss oder UNSPSC. |
+| E9 | **Lizenz:** ETIM und eCl@ss dürfen nur importiert werden, wenn die Instanz die Datei selbst besitzt. Das CRM lädt keinen Katalog herunter und speichert keinen Lizenzschlüssel. |
+| E10 | **Staging:** Import schreibt zuerst eine Prüfliste. Übernahme nur nach sichtbarer Bestätigung. Bestehender Wert wird nicht still überschrieben; die Zeile bleibt Konflikt, bis der Mensch Übernehmen oder Behalten wählt. |
+| E11 | **Vorschlag Verpackung** nennt Pack-Einheit, Anzahl und Summe aus Maßen und Gewicht, soweit die Werte da sind. Fehlt ein Maß, heißt die Zeile „Maß fehlt“. Kein Karton wird angelegt. |
+| E12 | **Vorschlag Lagerplatz** nennt geeignete Plätze aus Maßen, Gewicht, Temperatur und Gefahrstoff, soweit Hinweise und Platzdaten da sind. Einlagerung bleibt der bestehende Wareneingang. |
+| E13 | **Vorschlag Nachbestellung** nutzt Bestand, `min_stock`, Reservierung, offene Einkaufsliste, bevorzugte Quelle, Mindestmenge und Lieferzeit. Die Menge ist ein Vorschlag. Bestellt wird weiter über den bestehenden Link **Nachbestellen**. |
+| E14 | Fehlt eine Grundlage, heißt der Hinweis „nicht erfasst“. Er zählt nicht als 0 und erzeugt keinen scheinbaren Vorschlag. |
+| E15 | Jede neue Übersicht hat dieselben Zeilen als Tabelle. Der Hinweis ist nicht der einzige Weg. |
+| E16 | Endnutzer-Texte nennen die Sache: „Merkmal suchen“, „Klassifikation“, „Verpackungskette“, „Vorschlag“. Keine Mini-ID und kein Setting-Schlüssel. |
+
+### Status
+
+| ID | Status |
+|----|--------|
+| AP12 | [x] 2026-12-21 Restplan + Verweis Parent und `TODOS.md` |
+| AP13a | [ ] Katalogsuche über suchbare Merkmale |
+| AP13b | [ ] Katalogfilter über filterbare Merkmale |
+| AP14a | [ ] Schema Klassifikation, Zoll, Ursprung, Herstellernummer |
+| AP14b | [ ] Felder am Artikel, optional, Historie |
+| AP15a | [ ] Schema Verpackungskette |
+| AP15b | [ ] Kette am Artikel, Umrechnung ohne Buchung |
+| AP16a | [ ] Schema Einkauf: Mindestmenge, Lieferzeit, Bestelleinheit |
+| AP16b | [ ] Felder an der Einkaufsquelle |
+| AP17a | [ ] Seed Gruppe Logistik |
+| AP17b | [ ] Seed Gruppe Qualität und Recht |
+| AP17c | [ ] Seed Gruppe Nachhaltigkeit |
+| AP10a | [ ] Spec Import: Datei, Staging, Lizenzgrenze |
+| AP10b | [ ] Schema Importlauf und Prüfliste |
+| AP10c | [ ] CSV/JSON lesen und Prüfliste füllen |
+| AP10d | [ ] Übernahme nach Bestätigung |
+| AP10 | [ ] Eltern-ID Standards-Import |
+| AP11a | [ ] Spec Vorschläge ohne Buchung |
+| AP11b | [ ] Vorschlag Verpackung |
+| AP11c | [ ] Vorschlag Lagerplatz |
+| AP11d | [ ] Vorschlag Nachbestellung |
+| AP11 | [ ] Eltern-ID Vorschläge |
+| AP18 | [ ] Closeout Docs + Smoke-Checkliste Mensch |
+
+---
+
+## Prompt-Aufbau (verbindlich)
+
+1. Git aktualisieren (`git fetch` / `git pull` auf `master`).
+2. **Ganzen** Plan `docs/ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md` lesen. Danach **nur** die genannte Mini-ID.
+3. Gate prüfen. Fehlt die genannte Vorgänger-ID auf `master`, diese ID nicht bauen und den fehlenden Stand melden.
+4. Nur diese Mini-ID implementieren. Nur die genannten Dateien öffnen.
+5. Testen: genannter Selftest und, bei UI, Guard `php bin/ui-form-spacing-selftest.php`.
+6. Plan-Statushaken `[x]` setzen. Eltern-ID erst, wenn alle Teil-IDs stehen.
+7. Commit, Push, Pull-Request. **Nicht mergen.**
+
+Chat-Vorlage:
+
+```text
+Artikel-Eigenschaften AP13a laut docs/ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md. Nur diese Mini-ID.
+```
+
+---
+
+## Gate
+
+| ID | Darf starten, wenn auf `master` |
+|----|----------------------------------|
+| AP13a | AP12 und Parent AP2c |
+| AP13b | AP13a |
+| AP14a | AP12 |
+| AP14b | AP14a und Parent AP7 |
+| AP15a | AP12 und Parent AP8 |
+| AP15b | AP15a |
+| AP16a | AP12 |
+| AP16b | AP16a |
+| AP17a–c | AP12 und Parent AP4. Untereinander unabhängig |
+| AP10a | AP14b |
+| AP10b | AP10a |
+| AP10c | AP10b |
+| AP10d | AP10c |
+| AP11a | AP15b, AP16b, Parent AP5, Parent AP9 |
+| AP11b | AP11a |
+| AP11c | AP11a |
+| AP11d | AP11a und AP16b |
+| AP18 | AP13b, AP14b, AP15b, AP16b, AP17a–c, AP10, AP11 |
+
+AP17 darf parallel zu AP13–AP16 laufen. AP10 startet erst nach AP14b. AP11 startet erst nach AP15b und AP16b.
+
+---
+
+## Ist (Anker — nicht neu bauen)
+
+| Baustein | Stand bei AP12 | Nutzen für den Rest |
+|----------|----------------|---------------------|
+| `dg_calendar_articles`, GTIN, `min_stock`, `track_stock` | ✅ | Stamm und Nachbestellgrenze |
+| Gruppen, Merkmale, typisierte Werte, Aktivierung | ✅ AP1–AP4 | Suche und Filter lesen `is_searchable` / `is_filterable` |
+| Flags `is_searchable` / `is_filterable` | gespeichert, Katalogliste nutzt sie nicht | AP13 |
+| Lager-Hinweise Maße/Gewicht/Gefahr | ✅ AP5 | AP11c liest dieselben Hinweise |
+| Anlage-Rolle und Anlagenbuch | ✅ AP6 · AF0–AF10 | diese Serie ändert sie nicht |
+| Merkmal-Historie | ✅ AP7 | AP14b und spätere Stammfelder schreiben mit |
+| Varianten, Pack-Einheiten, Umrechnung | ✅ AP8, flach | AP15 macht die Kette |
+| Chargen, Serien, MHD | ✅ AP9 | AP11 ändert die Lot-Pflicht nicht |
+| Einkaufsquellen und Einkaufsliste | ✅ Lager Phase 2–3 | AP16 ergänzt Menge und Lieferzeit; AP11d schlägt vor |
+| Katalog-Import Kernspalten | ✅ | AP10 ist ein eigener Lauf für Klassifikation und Merkmale |
+| Klassifikation, Zoll, Pack-Kette, Standard-Import, Vorschlagsservices | fehlt | diese Serie |
+
+`ArticleUnitConversion::hint()` darf bis AP15b den Satz zur späteren Disposition behalten. AP15b und AP11 ersetzen den Satz, sobald die Kette bzw. der Vorschlag steht.
+
+---
+
+## Speichermodell (noch keine Migration)
+
+Namen sind Vorgabe. Spalten dürfen in der Schema-ID nur enger werden, wenn der Plan das dort nachzieht.
+
+**`dg_calendar_articles`** — nur ergänzen:
+
+| Feld | Zweck |
+|------|--------|
+| `class_system` | `VARCHAR(16)` leer oder eines aus E3 |
+| `class_code` | `VARCHAR(64)` leer erlaubt |
+| `class_label` | `VARCHAR(191)` leer erlaubt |
+| `hs_code` | `VARCHAR(16)` leer erlaubt |
+| `origin_country` | `CHAR(2)` leer erlaubt |
+| `manufacturer_sku` | `VARCHAR(64)` leer erlaubt |
+
+**`dg_article_pack_units`** — nur ergänzen:
+
+| Feld | Zweck |
+|------|--------|
+| `parent_pack_unit_id` | `INT UNSIGNED` NULL. Leer = hängt direkt an der Lagereinheit |
+
+**`dg_article_purchase_sources`** — nur ergänzen:
+
+| Feld | Zweck |
+|------|--------|
+| `min_order_qty` | `DECIMAL(18,6)` NULL |
+| `lead_time_days` | `INT` NULL |
+| `order_unit_code` | `VARCHAR(32)` leer = Lagereinheit |
+
+**`dg_article_standard_imports`**
+
+| Feld | Zweck |
+|------|--------|
+| `id` | PK |
+| `source_system` | eines aus E3, ohne `eigen` als Pflicht |
+| `file_name` | ursprünglicher Dateiname |
+| `status` | `preview`, `applied`, `discarded` |
+| `created_at` / `created_by` | Anlage |
+
+**`dg_article_standard_import_rows`**
+
+| Feld | Zweck |
+|------|--------|
+| `id` | PK |
+| `import_id` | Lauf |
+| `article_id` | Treffer oder NULL |
+| `match_key` | Nummer oder GTIN aus der Datei |
+| `field_key` | Klassifikation oder Merkmal-Code |
+| `old_value` / `new_value` | Text der Prüfliste |
+| `row_status` | `new`, `same`, `conflict`, `unmatched`, `applied`, `kept` |
+
+Kein Löschen eines übernommenen Laufs. Verwerfen nur, solange `status = preview`.
+
+---
+
+## Mini-IDs
+
+### AP12 — Restplan
+
+Dieser Text. Kein Code. Parent und `TODOS.md` verweisen hierher. AP10 und AP11 bleiben die Eltern-Namen aus dem Parent.
+
+### AP13a — Katalogsuche
+
+Dateien: `src/Catalog/ArticlePropertyRepository.php`, `views/settings/tab-calendar-articles.php`, `index.php` nur der Katalog-Zweig, Selftest `bin/article-properties-ap13a-selftest.php`.
+
+- Suchfeld an der Katalogliste. Treffer nach E1.
+- Nur aktive Gruppe und `is_searchable = 1`.
+- Kein Filter, keine neue Spalte.
+- Selftest: inaktive Gruppe liefert keinen Treffer über ihr Merkmal; suchbares Merkmal findet den Artikel.
+
+### AP13b — Katalogfilter
+
+Dateien: dieselben Views plus `ArticlePropertyRepository`, Selftest `bin/article-properties-ap13b-selftest.php`. Guard.
+
+- Filter nur für `is_filterable = 1` aktiver Gruppen, nach E2.
+- Auswahl, Ja/Nein und Text als einfache Felder. Keine neue Filter-Seite.
+- Selftest: Filter einer inaktiven Gruppe fehlt; leerer Filter lässt die Liste.
+
+Wenn AP13a und AP13b `[x]` sind: Eltern-ID **AP13** im Status nachziehen. AP13 hat keinen eigenen Chat.
+
+### AP14a — Schema Kennung
+
+Dateien: neue Migration, `src/Database/MigrationRunner.php`, Selftest `bin/article-properties-ap14a-selftest.php`.
+
+- Spalten aus dem Speichermodell am Stamm. Kein Backfill. Leer bleibt leer.
+- Noch keine Maske.
+- Selftest: Spalten da, alter Artikel bleibt ohne Klassifikation gültig.
+
+### AP14b — Kennung am Artikel
+
+Dateien: `views/settings/tab-calendar-articles.php`, `src/Calendar/CalendarArticleRepository.php`, `src/Catalog/ArticlePropertyHistoryRepository.php`, ggf. `assets/js/settings-calendar-articles.js`, `src/autoload.php` nur wenn eine neue Klasse entsteht, Selftest `bin/article-properties-ap14b-selftest.php`. Guard.
+
+- Optionale Felder, Texte nach E16.
+- Ungültiges System, Land nicht ISO-2 oder zu langer Code: ablehnen, nichts speichern.
+- Historie bei Änderung. Gleicher Wert: kein Eintrag.
+- Selftest: leere Felder bleiben erlaubt; Änderung steht in der Historie; Bestand unverändert.
+
+Wenn AP14a und AP14b `[x]` sind: Eltern-ID **AP14** nachziehen.
+
+### AP15a — Schema Verpackungskette
+
+Dateien: neue Migration, `MigrationRunner`, Selftest `bin/article-properties-ap15a-selftest.php`.
+
+- `parent_pack_unit_id` laut Speichermodell. Bestehende Pack-Zeilen bleiben ohne Eltern.
+- Noch keine Maske.
+- Selftest: Spalte da, alte Zeile ohne Eltern gültig.
+
+### AP15b — Kette am Artikel
+
+Dateien: `views/settings/tab-calendar-articles.php`, `src/Catalog/ArticleUnitConversion.php`, Pack-Speichern im bestehenden Artikel-Pfad, Selftest `bin/article-properties-ap15b-selftest.php`. Guard.
+
+- Elternwahl am Artikel. Kreis, fremder Artikel, Faktor ≤ 0 ablehnen.
+- Umrechnung weiter ohne Bestandsbuchung. `postsStockMovement()` bleibt `false`.
+- Hinweistext darf die Kette nennen. Noch kein Verpackungsvorschlag.
+- Selftest: Stück → Karton → Palette rechnet auf die Lagereinheit; Kreis wird abgelehnt; Bestand unverändert.
+
+Wenn AP15a und AP15b `[x]` sind: Eltern-ID **AP15** nachziehen.
+
+### AP16a — Schema Einkauf
+
+Dateien: neue Migration, `MigrationRunner`, Selftest `bin/article-properties-ap16a-selftest.php`.
+
+- Drei Felder an `dg_article_purchase_sources`. Leer bleibt leer.
+- Noch keine Maske. Einkaufsliste unverändert.
+- Selftest: Spalten da, alte Quelle ohne Mindestmenge gültig.
+
+### AP16b — Einkaufsfelder
+
+Dateien: `src/Inventory/ArticlePurchaseSourceRepository.php`, `views/settings/tab-calendar-articles.php`, Selftest `bin/article-properties-ap16b-selftest.php`. Guard.
+
+- Mindestmenge, Lieferzeit in Tagen, Bestelleinheit. Leer erlaubt.
+- Negative Menge oder negative Tage ablehnen.
+- Einkaufsliste rechnet in dieser ID noch mit `min_stock`. AP11d liest die neuen Felder.
+- Selftest: leere Felder speichern; negative Werte abgelehnt; Bestand unverändert.
+
+Wenn AP16a und AP16b `[x]` sind: Eltern-ID **AP16** nachziehen.
+
+### AP17a — Gruppe Logistik
+
+Dateien: neue Seed-Migration, `MigrationRunner`, Selftest `bin/article-properties-ap17a-selftest.php`.
+
+- Gruppe `logistik`, Standard inaktiv.
+- Wenige Merkmale: Versandgewicht, Sperrgut, zerbrechlich, Kühltransport. Gefahrstoff bleibt in der Gruppe Lagerung, kein zweites Feld.
+- Selftest: Gruppe da, inaktiv, kein Artikelwert angelegt.
+
+### AP17b — Gruppe Qualität und Recht
+
+Dateien: neue Seed-Migration, `MigrationRunner`, Selftest `bin/article-properties-ap17b-selftest.php`.
+
+- Gruppe `qualitaet`, Standard inaktiv.
+- Wenige Merkmale: CE-Hinweis, Norm, Warnhinweis, Sicherheitsdatenblatt als Text oder Ja/Nein. Kein Datei-Upload in dieser ID.
+- Selftest: Gruppe da, inaktiv.
+
+### AP17c — Gruppe Nachhaltigkeit
+
+Dateien: neue Seed-Migration, `MigrationRunner`, Selftest `bin/article-properties-ap17c-selftest.php`.
+
+- Gruppe `nachhaltigkeit`, Standard inaktiv.
+- Wenige Merkmale: Recyclinganteil, Herkunft der Rohstoffe, Entsorgungshinweis.
+- Selftest: Gruppe da, inaktiv.
+
+Wenn AP17a, AP17b und AP17c `[x]` sind: Eltern-ID **AP17** nachziehen.
+
+### AP10a — Spec Import
+
+Dateien: nur dieser Plan, Abschnitt Speichermodell falls eine Spalte enger wird. Kein PHP.
+
+- Datei, Staging, Konfliktregel, Lizenzgrenze E8–E10 festhalten.
+- Ein Musterkopf für CSV und JSON in den Plan schreiben: `article_number` oder `gtin`, `class_system`, `class_code`, optional Merkmal-Code und Wert.
+- Keine Migration.
+
+### AP10b — Schema Import
+
+Dateien: neue Migration, `MigrationRunner`, Selftest `bin/article-properties-ap10b-selftest.php`.
+
+- Tabellen Lauf und Prüfliste. Noch kein Leser, noch keine Maske.
+- Selftest: Tabellen da, kein Artikel geändert.
+
+### AP10c — Datei lesen
+
+Dateien: neue Klasse `src/Catalog/ArticleStandardImportService.php`, `src/autoload.php`, Upload im Katalog unter dem bestehenden Import-Bereich oder ein eigener Block „Klassifikation einlesen“, Selftest `bin/article-properties-ap10c-selftest.php`. Guard.
+
+- CSV und JSON nach dem Muster aus AP10a.
+- Prüfliste: neu, gleich, Konflikt, ohne Treffer.
+- Artikel und Merkmale bleiben unverändert.
+- Unbekannte Spalte: Zeile ablehnen und die Spalte nennen.
+- Selftest: Konflikt überschreibt nichts; inaktive Gruppe legt kein Merkmal an.
+
+### AP10d — Übernahme
+
+Dateien: `ArticleStandardImportService`, dieselbe View, `CalendarArticleRepository`, `ArticlePropertyRepository`, Historie, Selftest `bin/article-properties-ap10d-selftest.php`. Guard.
+
+- Übernehmen nur markierte Zeilen nach Bestätigung.
+- Konflikt: Übernehmen oder Behalten. Ohne Wahl bleibt die Zeile offen.
+- Historie für geänderte Klassifikation und Merkmale.
+- Selftest: Behalten lässt den alten Wert; Übernehmen schreibt Historie; Bestand und Beleg unverändert.
+
+Wenn AP10a–AP10d `[x]` sind: **AP10** `[x]`.
+
+### AP11a — Spec Vorschläge
+
+Dateien: nur dieser Plan. Kein PHP.
+
+- E11–E14 gegen den gebauten Stand AP5, AP8, AP9, AP15, AP16 und die Einkaufsliste prüfen.
+- Abweichung nur hier nachziehen. Keine Tabelle, wenn die Spec mit dem Ist auskommt.
+
+### AP11b — Vorschlag Verpackung
+
+Dateien: neue Klasse `src/Catalog/ArticlePackSuggestion.php`, `src/autoload.php`, Anzeige am Artikel oder im Lager-Platz-Check nur lesend, Selftest `bin/article-properties-ap11b-selftest.php`. Guard.
+
+- Vorschlag nach E11. Fehlendes Maß: „Maß fehlt“.
+- Kein Karton, keine Bewegung, kein Beleg.
+- Selftest: bekannte Kette ergibt Anzahl; fehlendes Maß ergibt keinen erfundenen Karton; `postsStockMovement` bleibt falsch.
+
+### AP11c — Vorschlag Lagerplatz
+
+Dateien: neue Klasse `src/Inventory/StockPlaceSuggestion.php`, `src/autoload.php`, `src/Inventory/StockArticlePropertyHints.php` nur lesen, Anzeige im Platz-Check oder Wareneingang als Hinweis, Selftest `bin/article-properties-ap11c-selftest.php`. Guard.
+
+- Vorschlag nach E12. Einlagerung bleibt der bestehende Weg.
+- Gefahrstoff ohne passenden Platz: Hinweis, kein stilles Einlagern.
+- Selftest: Vorschlag bucht nicht; ohne Maße bleibt der Hinweis „nicht erfasst“.
+
+### AP11d — Vorschlag Nachbestellung
+
+Dateien: `src/Inventory/PurchaseListService.php`, Einkaufslisten-View in `views/modules/lager.php`, Selftest `bin/article-properties-ap11d-selftest.php`. Guard.
+
+- Vorschlagsmenge nach E13. Bestehender Link **Nachbestellen** bleibt der Bestellweg.
+- Mindestmenge der Quelle hebt den Vorschlag an, wenn sie größer als die Fehlmenge ist.
+- Lieferzeit nur anzeigen. Kein Bestelldatum erzwingen.
+- Selftest: Vorschlag legt keine Bestellung und keine Bewegung an; fehlende Quelle zeigt „nicht erfasst“ statt Menge 0.
+
+Wenn AP11a–AP11d `[x]` sind: **AP11** `[x]`.
+
+### AP18 — Closeout
+
+Dateien: dieser Plan, `docs/ARTIKEL-EIGENSCHAFTEN-PLAN.md`, `docs/TODOS.md`, `docs/LAGER-WIRTSCHAFT.md` nur die Rest-Zeilen zu Suche, Kette, Import und Vorschlag.
+
+- Haken, Verweise, Smoke-Liste bleibt in diesem Plan.
+- Kein Feature-PHP, kein Ausrollen.
+
+---
+
+## Smoke Mensch (nach AP18, Dev)
+
+Dev ist `ganz-om.de`. Die Abnahme macht der Mensch nach dem Hochladen. Offline-Selftests ersetzen diese Stichprobe nicht.
+
+1. Gruppe Maße aus: Suche nach Gewicht findet den Artikel nicht über dieses Merkmal.
+2. Gruppe Maße an, Merkmal suchbar: die Katalogsuche findet den Artikel.
+3. Filter ohne Wert lässt die Liste. Filter einer inaktiven Gruppe fehlt.
+4. Klassifikation leer speichern: Artikel bleibt gültig. Code setzen: Historie zeigt alt und neu.
+5. Pack-Kette Stück, Karton, Palette: Umrechnung stimmt, Bestand bleibt.
+6. Kreis in der Pack-Kette wird abgelehnt.
+7. Einkaufsquelle ohne Mindestmenge: Einkaufsliste wie zuvor über Mindestbestand.
+8. Neue Gruppen Logistik, Qualität, Nachhaltigkeit sind aus. Einschalten zeigt die Felder, Ausschalten blendet sie aus, Werte bleiben.
+9. Importdatei mit Konflikt: Prüfliste zeigt alt und neu. Ohne Bestätigung ändert sich der Artikel nicht.
+10. Behalten lässt den alten Wert. Übernehmen schreibt die Historie.
+11. Verpackungsvorschlag ohne Maß sagt „Maß fehlt“ und legt keinen Karton an.
+12. Lagerplatzvorschlag ändert die Belegung nicht.
+13. Nachbestellvorschlag öffnet keine Bestellung. Der Link Nachbestellen bleibt.
+
+---
+
+## Abgrenzung Steuer und Prüfung
+
+| Frage | Antwort in diesem Plan |
+|-------|-------------------------|
+| Ändert ein Merkmal die Buchführung? | Nein. Steuerart und Preis bleiben Kernfelder. |
+| Ist die Klassifikation eine Zollanmeldung? | Nein. Sie ist ein Stammdatum. Die Anmeldung bleibt außerhalb. |
+| Bucht der Verpackungsvorschlag Bestand? | Nein. |
+| Legt der Lagerplatzvorschlag ein? | Nein. Der Wareneingang bleibt die Buchung. |
+| Bestellt der Nachbestellvorschlag? | Nein. Er schlägt eine Menge vor. |
+| Darf ein Prüfer die Änderung sehen? | Ja, über die Merkmal-Historie und den Importlauf. |
+| Was bei fehlendem Maß oder fehlender Quelle? | „nicht erfasst“ bzw. „Maß fehlt“. Kein stiller Nullwert. |
+| Was bei ETIM oder eCl@ss? | Nur eine Datei, die die Instanz besitzt. Kein Download, kein Schlüssel. |
+
+---
+
+## Später, nicht diese Welle
+
+Ein Folgeauftrag darf einen eigenen Plan beginnen für: Datei- und Bildmerkmal, Zahlenbereich, Artikelverweis, Merkmal auf dem Beleg, Shop-Darstellung, PIM-Matrix, mehrere Lagerorte je Artikel, automatische Bestandskonten, Live-Katalogabruf, Stückliste über die bestehende Rezeptur hinaus, Mehrsprachigkeit der Artikeltexte.
+
+Diese Serie endet mit AP18.
