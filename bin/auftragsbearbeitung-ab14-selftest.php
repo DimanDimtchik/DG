@@ -284,6 +284,9 @@ assertAb14(
 );
 assertAb14(str_contains($index, 'modules/auftraege-pipeline'), 'Routing bindet den Vertrieb ein');
 assertAb14(str_contains($index, 'OrderJobService::listPipelineOffers'), 'Routing lädt die Angebote');
+assertAb14(str_contains($index, "'orderPipelineList'"), 'Angebotsliste erreicht die Seite');
+assertAb14(str_contains($index, "'orderPipelineFilter'"), 'Filter erreicht die Seite');
+assertAb14(str_contains($index, "'orderPipelineCanOpenVoucher'"), 'Belegzugang erreicht die Seite');
 assertAb14(
     preg_match("/\\\$page === 'auftraege-pipeline'\\) \\{\\s*header\\('Location: \\/app'/s", $index) === 1,
     'Ohne Zugang geht es zurück, ohne Teilmaske'
