@@ -228,7 +228,8 @@ assertAb5(str_contains($view, '>Frist<'), 'Kopf zeigt die Frist');
 assertAb5(str_contains($view, '>Verantwortlich<'), 'Kopf zeigt die Zuständigkeit');
 assertAb5(str_contains($view, 'Belegkette'), 'Akte zeigt die Kette');
 assertAb5(!str_contains($view, 'name="document_status"'), 'Akte hat kein zweites Belegformular');
-assertAb5(!str_contains($view, 'Auftragsergebnis') && !str_contains($view, 'Marge'), 'Akte zeigt kein Ergebnis');
+assertAb5(str_contains($view, 'Auftragsergebnis'), 'Akte nennt das Auftragsergebnis');
+assertAb5(!str_contains($view, 'Marge'), 'Akte zeigt keine Marge');
 assertAb5(!preg_match('/\bAB\d/', $view), 'Akte ohne Plan-Codes');
 
 $list = (string) file_get_contents($root . '/views/modules/auftraege.php');

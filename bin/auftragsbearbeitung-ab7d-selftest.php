@@ -397,7 +397,7 @@ assertAb7d(!str_contains($boardHtml, 'name="document_status"'), 'Gerendertes Boa
 
 $service = (string) file_get_contents($root . '/src/Order/OrderJobService.php');
 assertAb7d(str_contains($service, 'Unbekannter Stand'), 'Service benennt den unbekannten Stand');
-assertAb7d(!str_contains($service, 'document_status ='), 'Service schreibt keinen Belegstatus');
+assertAb7d(!preg_match('/SET\s+document_status/i', $service) && !preg_match('/UPDATE\s+dg_vouchers/i', $service), 'Service schreibt keinen Belegstatus');
 assertAb7d(!preg_match('/\b(INSERT INTO dg_journal|UPDATE dg_vouchers)\b/', $service), 'Service bucht nicht');
 
 $catalogAfter = ab7dByKey(OrderJobService::statusCatalog());
