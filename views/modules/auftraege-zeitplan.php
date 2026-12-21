@@ -1,10 +1,11 @@
 <?php
 /**
- * Übersicht des Zeitplans. Tabelle und Balken. Liest Vorgänge, schreibt nichts.
+ * Übersicht des Zeitplans. Tabelle und Balken. Vorgangsbalken erst nach Bestätigung verschieben.
  * Keine Schritte, keine Marge, kein Ergebnis, kein CSV.
  *
  * @var array<string, mixed> $orderScheduleOverview
  * @var bool $orderScheduleOwnLocked
+ * @var array<string, mixed>|null $orderScheduleMove
  * @var array{type: string, message: string}|null $flash
  * @var bool $dbConnected
  */
@@ -22,6 +23,7 @@ $overdueOnly = !empty($overview['overdue']);
 $total = (int) ($overview['total'] ?? 0);
 $limited = !empty($overview['limited']);
 $limit = (int) ($overview['limit'] ?? OrderJobScheduleService::VIEW_LIMIT);
+$scheduleMove = is_array($orderScheduleMove ?? null) ? $orderScheduleMove : null;
 $statusLabels = OrderJobService::catalogStatusLabels();
 $fmtDate = static function (string $iso): string {
     if (preg_match('/^(\d{4})-(\d{2})-(\d{2})/', $iso, $m) !== 1) {
@@ -58,7 +60,8 @@ CrmAppScreen::make(
             $limit,
             $statusLabels,
             $fmtDate,
-            $dbConnected
+            $dbConnected,
+            $scheduleMove
         ): void {
             if (empty($dbConnected)) {
                 echo '<div class="dg-flash dg-flash--warning">Datenbank nicht verbunden. '
@@ -129,12 +132,9 @@ CrmAppScreen::make(
             if ($limited) {
                 echo '<div class="dg-flash dg-flash--warning">Es sind ' . $total
                     . ' Aufträge. Bitte den Filter enger setzen, höchstens ' . $limit . '.</div>';
-                return;
-            }
-            if ($rows === []) {
+            } elseif ($rows === []) {
                 echo '<p class="dg-field-hint">Keine Aufträge in diesem Zeitraum.</p>';
-                return;
-            }
+            } else {
             $colCount = count($columns);
             ?>
       <div class="dg-gantt dg-mb-4" style="--dg-gantt-cols: <?= $colCount ?>;">
@@ -173,6 +173,9 @@ CrmAppScreen::make(
             <?php endif; ?>
             <?php if ($jobId > 0) : ?>
               <span class="dg-gantt__open"><?= CrmDataTable::actionButton('Öffnen', '/app?page=auftrag&id=' . $jobId) ?></span>
+              <?php if ($shape === 'bar' || $shape === 'marker') : ?>
+                <span class="dg-gantt__open"><?= CrmDataTable::actionButton('Verschieben', '/app?page=auftraege-zeitplan&verschieben=' . $jobId . '&von=' . rawurlencode($from) . '&bis=' . rawurlencode($to) . '&massstab=' . rawurlencode($scale)) ?></span>
+              <?php endif; ?>
             <?php endif; ?>
           </div>
           <div class="dg-gantt__track">
@@ -234,15 +237,52 @@ CrmAppScreen::make(
                 null,
                 'Keine Aufträge in diesem Zeitraum.',
                 false,
-                static function (array $row): string {
+                static function (array $row) use ($from, $to, $scale): string {
                     $jobId = (int) ($row['id'] ?? 0);
                     if ($jobId < 1) {
                         return '—';
                     }
 
-                    return CrmDataTable::actionButton('Öffnen', '/app?page=auftrag&id=' . $jobId);
+                    $html = CrmDataTable::actionButton('Öffnen', '/app?page=auftrag&id=' . $jobId);
+                    $shape = (string) ($row['shape'] ?? '');
+                    if ($shape === 'bar' || $shape === 'marker') {
+                        $html .= CrmDataTable::actionButton(
+                            'Verschieben',
+                            '/app?page=auftraege-zeitplan&verschieben=' . $jobId
+                                . '&von=' . rawurlencode($from)
+                                . '&bis=' . rawurlencode($to)
+                                . '&massstab=' . rawurlencode($scale)
+                        );
+                    }
+
+                    return $html;
                 }
             )->render();
+            }
+
+            if (is_array($scheduleMove)) {
+                $moveQuery = 'von=' . rawurlencode($from)
+                    . '&bis=' . rawurlencode($to)
+                    . '&massstab=' . rawurlencode($scale)
+                    . '&status=' . rawurlencode($statusFilter)
+                    . '&verantwortlich=' . ($ownerUserId > 0 ? (string) $ownerUserId : '')
+                    . '&ueberfaellig=' . ($overdueOnly ? '1' : '');
+                $moveHidden = [
+                    ['name' => 'von', 'value' => $from],
+                    ['name' => 'bis', 'value' => $to],
+                    ['name' => 'massstab', 'value' => $scale],
+                    ['name' => 'status', 'value' => $statusFilter],
+                    ['name' => 'verantwortlich', 'value' => $ownerUserId > 0 ? (string) $ownerUserId : ''],
+                    ['name' => 'ueberfaellig', 'value' => $overdueOnly ? '1' : ''],
+                ];
+                View::partial('partials/auftrag-zeitplan-verschieben', [
+                    'scheduleMove' => $scheduleMove,
+                    'scheduleMoveAction' => '/app?page=auftraege-zeitplan&' . $moveQuery,
+                    'scheduleMoveCancel' => '/app?page=auftraege-zeitplan&' . $moveQuery,
+                    'scheduleMoveHidden' => $moveHidden,
+                    'fmtDate' => $fmtDate,
+                ]);
+            }
         }, $limited ? $total : count($rows), true),
     ],
     $toolbar,
