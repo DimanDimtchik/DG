@@ -23,7 +23,7 @@ $staffOptions = is_array($timeKontoStaffOptions ?? null) ? $timeKontoStaffOption
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
       <h1 class="dg-page-title">Korrektur &amp; Überstundenkonto</h1>
-      <p class="dg-lead">Z2e — Stempel-Originale unverändert · nur HR/Admin</p>
+      <p class="dg-lead">Stempel-Originale unverändert · nur HR/Admin</p>
     </div>
     <div class="dg-toolbar">
       <a class="dg-button" href="/app?page=zeiterfassung">Stempeluhr</a>

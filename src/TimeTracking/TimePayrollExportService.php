@@ -221,7 +221,7 @@ final class TimePayrollExportService
         $lines[] = self::csvLine([
             '#',
             'Hinweis',
-            'CSV-Standard Z6b/Z6e — Auszahlung vom Ueberstundenkonto (FIFO); keine Netto-Lohnberechnung.',
+            'CSV-Standard — Auszahlung vom Ueberstundenkonto (FIFO); keine Netto-Lohnberechnung.',
         ]);
 
         return "\xEF\xBB\xBF" . implode("\r\n", $lines) . "\r\n";

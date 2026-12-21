@@ -189,7 +189,7 @@ final class TimeProvisionService
             'Konten_Urlaub',
             (string) ($cfg['account_vacation_expense'] ?? '') . ' / ' . (string) ($cfg['account_vacation_liability'] ?? ''),
         ]);
-        $lines[] = self::csvLine(['#', 'Hinweis', 'Vorschlag — mit Steuerberater prüfen. Buchung nur nach Bestätigung (Z5c).']);
+        $lines[] = self::csvLine(['#', 'Hinweis', 'Vorschlag — mit Steuerberater prüfen. Buchung nur nach Bestätigung.']);
 
         return "\xEF\xBB\xBF" . implode("\r\n", $lines) . "\r\n";
     }

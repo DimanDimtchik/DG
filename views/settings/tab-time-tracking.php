@@ -218,7 +218,7 @@ $settings = $timeTrackingSettings ?? TimeTrackingSettings::forForm();
   </section>
 
   <section class="dg-form-section">
-    <h3 class="dg-subsection-title">Rückstellungen (Z5b) — Vorschlag mit Steuerberater prüfen</h3>
+    <h3 class="dg-subsection-title">Rückstellungen — Vorschlag mit Steuerberater prüfen</h3>
     <p class="dg-field-hint">
       Konten und Faktoren für die Preview unter
       <a href="/app?page=zeiterfassung-rueckstellung">Zeiterfassung → Rückstellungen</a>.

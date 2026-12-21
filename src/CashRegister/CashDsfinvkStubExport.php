@@ -293,7 +293,7 @@ final class CashDsfinvkStubExport
             . "  <DataSupplier>\n"
             . "    <Name>DG CRM Registerkasse</Name>\n"
             . "    <Location>DSFinV-K Stub " . self::SPEC_VERSION . "</Location>\n"
-            . "    <Comment>Leerstruktur K17b — Befüllung folgt in K17c</Comment>\n"
+            . "    <Comment>Leerstruktur — Befüllung aus den Kassendaten folgt</Comment>\n"
             . "  </DataSupplier>\n"
             . "  <Media>\n"
             . "    <Name>DSFinV-K</Name>\n"
@@ -306,7 +306,7 @@ final class CashDsfinvkStubExport
     {
         // Minimal-Platzhalter, damit das Paket eine DTD mitliefert (volle amtliche DTD später möglich).
         return <<<'DTD'
-<!-- DG CRM K17b: Minimal-DTD-Platzhalter für DSFinV-K-Stub. Amtliche GDPDU-DTD bei Bedarf ersetzen. -->
+<!-- DG CRM: Minimal-DTD-Platzhalter für den DSFinV-K-Export. Amtliche GDPDU-DTD bei Bedarf ersetzen. -->
 <!ELEMENT DataSet (Version, DataSupplier?, Media+)>
 <!ELEMENT Version (#PCDATA)>
 <!ELEMENT DataSupplier (Name, Location?, Comment?)>
@@ -336,12 +336,12 @@ DTD;
 
     private static function readme(): string
     {
-        return "DG CRM — DSFinV-K Export-Stub (K17b)\n"
+        return "DG CRM — DSFinV-K Export-Platzhalter\n"
             . "Spec-Version: " . self::SPEC_VERSION . "\n"
             . "Stand: " . date('c') . "\n\n"
             . "Dieses ZIP enthält die Pflicht-CSV-Dateien nur mit Kopfzeilen (keine Bon-Daten),\n"
             . "plus index.xml und DTD-Platzhalter.\n"
-            . "Befüllung aus dg_cash_* = K17c.\n"
+            . "Die Befüllung aus den Kassendaten folgt im vollständigen Export.\n"
             . "Dokumentation: docs/DSFINVK-SPEC.md\n";
     }
 

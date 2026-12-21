@@ -89,7 +89,7 @@ final class TimePayrollDatevExporter
         $lines[] = self::csvLine([
             '#',
             'Hinweis',
-            'DATEV Lohn Zeitenuebergabe Z6c/Z6e — Auszahlung vom Ueberstundenkonto; Import laut Kanzlei/DATEV-Assistent.',
+            'DATEV Lohn Zeitenuebergabe — Auszahlung vom Ueberstundenkonto; Import laut Kanzlei/DATEV-Assistent.',
         ]);
 
         $host = (string) ($_SERVER['HTTP_HOST'] ?? 'crm');

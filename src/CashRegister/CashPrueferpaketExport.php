@@ -8,7 +8,7 @@ declare(strict_types=1);
 final class CashPrueferpaketExport
 {
     public const EXPORT_TYPE = 'pruefer';
-    public const SPEC_ID = 'CASH-PRUEFERPAKET-SPEC K18a';
+    public const SPEC_ID = 'CASH-PRUEFERPAKET-SPEC';
 
     /**
      * Erwartete ZIP-Einträge (flach mit Slash-Pfaden).
@@ -269,7 +269,7 @@ final class CashPrueferpaketExport
             . "date_from={$from}\n"
             . "date_to={$to}\n"
             . 'outage_receipts_present=' . ($outagePresent ? 'yes' : 'no') . "\n"
-            . "note=Echter TSE-TAR folgt mit K18b (TseProviderInterface::exportData).\n"
+            . "note=Der echte TSE-TAR folgt spaeter ueber den TSE-Anbieter.\n"
             . "note2=DSFinV-K Signaturfelder siehe dsfinvk/transactions_tse.csv (derzeit Stub-Köpfe).\n"
             . 'generated_at=' . date('c') . "\n";
     }
@@ -282,7 +282,7 @@ final class CashPrueferpaketExport
         int $journalRows
     ): string {
         $lines = [
-            'DG CRM — Kassen-Prüferpaket (K18c)',
+            'DG CRM — Kassen-Prüferpaket',
             'Spec: ' . self::SPEC_ID,
             'Erzeugt: ' . date('c'),
             'Zeitraum: ' . $from . ' bis ' . $to,
@@ -290,8 +290,8 @@ final class CashPrueferpaketExport
             'Firma (Instanz): ' . self::companyLabel(),
             '',
             'Inhalt:',
-            '- dsfinvk/  DSFinV-K Pflichtstruktur (derzeit Stub ohne Bon-Daten, K17b/c)',
-            '- tse/      EXPORT_STATUS.txt — noch kein Provider-TAR (K18b)',
+            '- dsfinvk/  DSFinV-K Pflichtstruktur (derzeit ohne Bon-Daten, falls nur der Platzhalter erzeugt wurde)',
+            '- tse/      EXPORT_STATUS.txt — noch kein Anbieter-TAR',
             '- journal/  Bon-Journal CSV (festgeschriebene Bons)',
             '- manifest.json  Dateiliste + SHA-256',
             '',

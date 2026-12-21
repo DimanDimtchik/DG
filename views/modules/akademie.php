@@ -734,7 +734,7 @@ $riskClass = static function (?string $level): string {
         <span>Lager-Modul sperren bis Schulung abgeschlossen (hart, wenn Modus „hart“)</span>
       </label>
       <div class="dg-field dg-field--actions">
-        <button type="submit" name="academy_set_gate" value="1" class="dg-button">Gate speichern</button>
+        <button type="submit" name="academy_set_gate" value="1" class="dg-button">Sperre speichern</button>
       </div>
     </form>
   </section>

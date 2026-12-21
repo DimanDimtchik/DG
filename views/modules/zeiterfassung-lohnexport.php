@@ -45,7 +45,7 @@ foreach ($rows as $r) {
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
       <h1 class="dg-page-title">Lohn-Export</h1>
-      <p class="dg-lead">Z6f — CSV / DATEV / Lexoffice · Auszahlungsvorschlag aus Zeitkontoregelung</p>
+      <p class="dg-lead">CSV / DATEV / Lexoffice · Auszahlungsvorschlag aus Zeitkontoregelung</p>
     </div>
     <div class="dg-toolbar">
       <a class="dg-button" href="/app?page=zeiterfassung-monat">Monatsblatt</a>

@@ -40,7 +40,7 @@ $otOn = !empty($cfg['ot_enabled']);
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
       <h1 class="dg-page-title">Rückstellungen</h1>
-      <p class="dg-lead">Z5c — Preview Urlaub<?= $otOn ? '/Überstunden' : '' ?> · Buchung nur nach Bestätigung</p>
+      <p class="dg-lead">Vorschau Urlaub<?= $otOn ? '/Überstunden' : '' ?> · Buchung nur nach Bestätigung</p>
     </div>
     <div class="dg-toolbar">
       <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('zeiterfassung')) ?>">Einstellungen</a>
