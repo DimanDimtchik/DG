@@ -477,6 +477,7 @@ final class MigrationRunner
                 && self::columnExists($pdo, 'dg_calendar_articles', 'hs_code')
                 && self::columnExists($pdo, 'dg_calendar_articles', 'origin_country')
                 && self::columnExists($pdo, 'dg_calendar_articles', 'manufacturer_sku'),
+            '185_article_pack_chain.sql' => self::columnExists($pdo, 'dg_article_pack_units', 'parent_pack_unit_id'),
             default => false,
         };
     }
@@ -664,6 +665,7 @@ final class MigrationRunner
             '182_order_job_milestones.sql' => true,
             '183_order_job_customer_tokens.sql' => true,
             '184_article_classification.sql' => true,
+            '185_article_pack_chain.sql' => true,
         ];
     }
 
