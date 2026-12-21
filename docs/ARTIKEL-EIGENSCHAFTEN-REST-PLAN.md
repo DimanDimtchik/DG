@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues Artikelprodukt · parallele Tabelle `articles` · Shop-Sync · Live-Lizenz ETIM/eCl@ss · Cloud-Katalog-API · stilles Buchen · automatische Bestellung · SKR-Bestandskonten · mehrere Filiallager · PIM-Matrix · MES/SPS · Amazon-Katalog · DATEV/ELSTER ändern · Anlagenbuch neu bauen.
 
-Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkaufsfelder · **AP17a ✅** Gruppe Logistik. Nächste ID: **AP17b**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
+Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkaufsfelder · **AP17a ✅** Gruppe Logistik · **AP17b ✅** Gruppe Qualität und Recht. Nächste ID: **AP17c**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
 
 ---
 
@@ -100,7 +100,7 @@ Eine inaktive Gruppe erscheint weder in Suche, Filter noch Importvorschlag.
 | AP16b | [x] 2026-12-21 Felder an der Einkaufsquelle |
 | AP16 | [x] 2026-12-21 Einkauf |
 | AP17a | [x] 2026-12-21 Seed Gruppe Logistik |
-| AP17b | [ ] Seed Gruppe Qualität und Recht |
+| AP17b | [x] 2026-12-21 Seed Gruppe Qualität und Recht |
 | AP17c | [ ] Seed Gruppe Nachhaltigkeit |
 | AP10a | [ ] Spec Import: Datei, Staging, Lizenzgrenze |
 | AP10b | [ ] Schema Importlauf und Prüfliste |
@@ -326,13 +326,13 @@ Dateien: neue Seed-Migration, `MigrationRunner`, Selftest `bin/article-propertie
 - [x] Wenige Merkmale: Versandgewicht, Sperrgut, zerbrechlich, Kühltransport. Gefahrstoff bleibt in der Gruppe Lagerung, kein zweites Feld.
 - [x] Selftest: Gruppe da, inaktiv, kein Artikelwert angelegt.
 
-### AP17b — Gruppe Qualität und Recht
+### AP17b — Gruppe Qualität und Recht — **erledigt 2026-12-21**
 
 Dateien: neue Seed-Migration, `MigrationRunner`, Selftest `bin/article-properties-ap17b-selftest.php`.
 
-- Gruppe `qualitaet`, Standard inaktiv.
-- Wenige Merkmale: CE-Hinweis, Norm, Warnhinweis, Sicherheitsdatenblatt als Text oder Ja/Nein. Kein Datei-Upload in dieser ID.
-- Selftest: Gruppe da, inaktiv.
+- [x] Gruppe `qualitaet`, Standard inaktiv.
+- [x] Wenige Merkmale: CE-Hinweis, Norm, Warnhinweis, Sicherheitsdatenblatt als Text oder Ja/Nein. Kein Datei-Upload in dieser ID.
+- [x] Selftest: Gruppe da, inaktiv.
 
 ### AP17c — Gruppe Nachhaltigkeit
 
