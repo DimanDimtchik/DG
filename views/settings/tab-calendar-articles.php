@@ -1311,7 +1311,7 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
         <input type="hidden" name="list_kind" value="<?= View::escape($catalogFilter) ?>">
         <p class="dg-field-hint">
           CSV oder JSON mit Artikelnummer oder GTIN, Klassifikation und Merkmalen.
-          Das Einlesen schreibt nur die Prüfliste. Artikel und Merkmale bleiben unverändert.
+          Das Einlesen schreibt nur die Prüfliste. Übernahme erst nach Bestätigung.
           ETIM und eCl@ss nur aus einer eigenen Datei.
         </p>
         <div class="dg-form-grid">
@@ -1331,52 +1331,92 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
         ?>
         <p class="dg-field-hint">
           Prüfliste zu <?= View::escape((string) ($previewImport['file_name'] ?? '')) ?>.
-          Alt und neu stehen nebeneinander. Ohne Übernahme ändert sich kein Artikel.
+          Alt und neu stehen nebeneinander. Ohne Bestätigung ändert sich kein Artikel.
+          Ein Konflikt bleibt offen, bis Übernehmen oder Behalten gewählt ist.
         </p>
-        <div class="dg-table-wrap">
-          <table class="dg-table dg-table--compact">
-            <thead>
-              <tr>
-                <th>Zuordnung</th>
-                <th>Feld</th>
-                <th>Bisher</th>
-                <th>Datei</th>
-                <th>Stand</th>
-              </tr>
-            </thead>
-            <tbody>
-              <?php if ($previewRows === []) : ?>
+        <form class="dg-form" method="post" action="<?= View::escape($catalogBaseUrl) ?>">
+          <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+          <input type="hidden" name="list_kind" value="<?= View::escape($catalogFilter) ?>">
+          <input type="hidden" name="standard_import_id" value="<?= (int) ($previewImport['id'] ?? 0) ?>">
+          <div class="dg-table-wrap">
+            <table class="dg-table dg-table--compact">
+              <thead>
                 <tr>
-                  <td class="dg-table__empty" colspan="5">Keine Zeilen in der Prüfliste.</td>
+                  <th>Übernahme</th>
+                  <th>Zuordnung</th>
+                  <th>Feld</th>
+                  <th>Bisher</th>
+                  <th>Datei</th>
+                  <th>Stand</th>
                 </tr>
-              <?php else : ?>
-                <?php foreach ($previewRows as $previewRow) : ?>
-                  <?php
-                    $previewStatus = (string) ($previewRow['row_status'] ?? '');
-                    $previewField = (string) ($previewRow['field_key'] ?? '');
-                    $previewGroup = trim((string) ($previewRow['group_code'] ?? ''));
-                    if ($previewGroup !== '' && $previewField !== '') {
-                        $previewField = $previewGroup . ' · ' . $previewField;
-                    }
-                    $previewReason = trim((string) ($previewRow['reject_reason'] ?? ''));
-                  ?>
+              </thead>
+              <tbody>
+                <?php if ($previewRows === []) : ?>
                   <tr>
-                    <td><?= View::escape((string) ($previewRow['match_key'] ?? '')) ?></td>
-                    <td><?= View::escape($previewField !== '' ? $previewField : '—') ?></td>
-                    <td><?= View::escape((string) ($previewRow['old_value'] ?? '')) ?></td>
-                    <td><?= View::escape((string) ($previewRow['new_value'] ?? '')) ?></td>
-                    <td>
-                      <?= View::escape(ArticleStandardImportService::statusLabel($previewStatus)) ?>
-                      <?php if ($previewReason !== '') : ?>
-                        <span class="dg-field-hint"><?= View::escape($previewReason) ?></span>
-                      <?php endif; ?>
-                    </td>
+                    <td class="dg-table__empty" colspan="6">Keine Zeilen in der Prüfliste.</td>
                   </tr>
-                <?php endforeach; ?>
-              <?php endif; ?>
-            </tbody>
-          </table>
-        </div>
+                <?php else : ?>
+                  <?php foreach ($previewRows as $previewRow) : ?>
+                    <?php
+                      $previewRowId = (int) ($previewRow['id'] ?? 0);
+                      $previewStatus = (string) ($previewRow['row_status'] ?? '');
+                      $previewField = (string) ($previewRow['field_key'] ?? '');
+                      $previewGroup = trim((string) ($previewRow['group_code'] ?? ''));
+                      if ($previewGroup !== '' && $previewField !== '') {
+                          $previewField = $previewGroup . ' · ' . $previewField;
+                      }
+                      $previewReason = trim((string) ($previewRow['reject_reason'] ?? ''));
+                    ?>
+                    <tr>
+                      <td>
+                        <?php if ($previewStatus === 'new') : ?>
+                          <label class="dg-field dg-field--checkbox">
+                            <span class="dg-checkbox">
+                              <input type="checkbox" name="standard_import_apply[]" value="<?= $previewRowId ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
+                              <span>Übernehmen</span>
+                            </span>
+                          </label>
+                        <?php elseif ($previewStatus === 'conflict') : ?>
+                          <label class="dg-field">
+                            <span>Wahl</span>
+                            <select name="standard_import_conflict[<?= $previewRowId ?>]"<?= !$dbConnected ? ' disabled' : '' ?>>
+                              <option value="">Offen</option>
+                              <option value="apply">Übernehmen</option>
+                              <option value="keep">Behalten</option>
+                            </select>
+                          </label>
+                        <?php else : ?>
+                          —
+                        <?php endif; ?>
+                      </td>
+                      <td><?= View::escape((string) ($previewRow['match_key'] ?? '')) ?></td>
+                      <td><?= View::escape($previewField !== '' ? $previewField : '—') ?></td>
+                      <td><?= View::escape((string) ($previewRow['old_value'] ?? '')) ?></td>
+                      <td><?= View::escape((string) ($previewRow['new_value'] ?? '')) ?></td>
+                      <td>
+                        <?= View::escape(ArticleStandardImportService::statusLabel($previewStatus)) ?>
+                        <?php if ($previewReason !== '') : ?>
+                          <span class="dg-field-hint"><?= View::escape($previewReason) ?></span>
+                        <?php endif; ?>
+                      </td>
+                    </tr>
+                  <?php endforeach; ?>
+                <?php endif; ?>
+              </tbody>
+            </table>
+          </div>
+          <label class="dg-field dg-field--checkbox">
+            <span class="dg-checkbox">
+              <input type="checkbox" name="standard_import_confirm" value="1"<?= !$dbConnected ? ' disabled' : '' ?>>
+              <span>Übernahme bestätigen</span>
+            </span>
+          </label>
+          <div class="dg-form-actions dg-form-actions--split">
+            <button type="submit" name="articles_standard_apply" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Markierte Zeilen übernehmen</button>
+            <button type="submit" name="articles_standard_close" value="1" class="dg-button"<?= !$dbConnected ? ' disabled' : '' ?>>Lauf abschließen</button>
+            <button type="submit" name="articles_standard_discard" value="1" class="dg-button dg-button--danger"<?= !$dbConnected ? ' disabled' : '' ?>>Lauf verwerfen</button>
+          </div>
+        </form>
       <?php endif; ?>
     </div>
   </details>
