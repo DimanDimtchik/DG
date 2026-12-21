@@ -109,8 +109,11 @@ function uiCrmScan(string $root): array
             if ($trim === '' || str_starts_with($trim, '//') || str_starts_with($trim, '*') || str_starts_with($trim, '/*')) {
                 continue;
             }
-            if (preg_match('/Stufe\s+[A-D0-9]+\b|Gate\s+G?\d+|\((?:L\d{1,2}[a-c]?|M\d[a-z]?)(?:\s*\/[^)]*)?\)|Live-Flag|nur Flag\b|payroll_[a-z0-9_]+\s*[—–-]/u', $line)) {
-                if (preg_match('/name=["\'][^"\']*payroll_[^"\']*["\']/', $line) && !preg_match('/payroll_[a-z0-9_]+\s*[—–-]|Stufe|Gate|Live-Flag|\(L|\(M|nur Flag/u', $line)) {
+            if (preg_match('/^<\?php\s+\/\*.*\*\/\s*\?>\s*$/', $trim)) {
+                continue;
+            }
+            if (preg_match('/Stufe\s+[A-D0-9]+\b|Gate\s+G?\d+|\((?:L\d{1,2}[a-c]?|M\d[a-z]?)(?:\s*\/[^)]*)?\)|Live-Flag|nur Flag\b|payroll_[a-z0-9_]+\s*[—–-]|\b(?:Z|MF|PA|FL|KR|AB)\d{1,2}[a-z]?\b|\((?:B|D|K|Z|MF)\d{1,2}[a-z]?\)|\bK\d{1,2}[a-z]\b|Gates?\s+G?\d|\bGate speichern\b/u', $line)) {
+                if (preg_match('/name=["\'][^"\']*payroll_[^"\']*["\']/', $line) && !preg_match('/payroll_[a-z0-9_]+\s*[—–-]|Stufe|Gate|Live-Flag|\(L|\(M|nur Flag|\b(?:Z|MF|PA|FL|KR|AB|K)\d/u', $line)) {
                     continue;
                 }
                 $results['plan_jargon_in_views'][] = $rel;

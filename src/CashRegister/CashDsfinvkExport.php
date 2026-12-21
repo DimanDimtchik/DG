@@ -809,7 +809,7 @@ final class CashDsfinvkExport
             . "  <DataSupplier>\n"
             . "    <Name>DG CRM Registerkasse</Name>\n"
             . "    <Location>DSFinV-K " . CashDsfinvkStubExport::SPEC_VERSION . "</Location>\n"
-            . "    <Comment>Befüllt K17c · Zeitraum {$period}</Comment>\n"
+            . "    <Comment>Befüllt aus den Kassendaten · Zeitraum {$period}</Comment>\n"
             . "  </DataSupplier>\n"
             . "  <Media>\n"
             . "    <Name>DSFinV-K</Name>\n"
@@ -826,7 +826,7 @@ final class CashDsfinvkExport
 
     private static function readme(string $from, string $to): string
     {
-        return "DG CRM — DSFinV-K Export (K17c)\n"
+        return "DG CRM — DSFinV-K Export\n"
             . "Spec-Version: " . CashDsfinvkStubExport::SPEC_VERSION . "\n"
             . "Zeitraum: {$from} – {$to}\n"
             . "Stand: " . date('c') . "\n\n"

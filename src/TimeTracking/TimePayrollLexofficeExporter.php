@@ -74,7 +74,7 @@ final class TimePayrollLexofficeExporter
         $lines[] = self::csvLine([
             '#',
             'Hinweis',
-            'Lexoffice Lohn Zeitenuebergabe Z6d/Z6e — Auszahlung vom Ueberstundenkonto; PDF-Abrechnung separat als payroll_slip.',
+            'Lexoffice Lohn Zeitenuebergabe — Auszahlung vom Ueberstundenkonto; PDF-Abrechnung separat als Lohnabrechnung.',
         ]);
 
         $host = (string) ($_SERVER['HTTP_HOST'] ?? 'crm');

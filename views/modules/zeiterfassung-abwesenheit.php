@@ -121,7 +121,7 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
       <h1 class="dg-page-title">Abwesenheit</h1>
-      <p class="dg-lead">Z4d — Urlaub / Krankheit / Sonstiges<?= $canTeam ? ' · Team-Kalender' : '' ?></p>
+      <p class="dg-lead">Urlaub / Krankheit / Sonstiges<?= $canTeam ? ' · Team-Kalender' : '' ?></p>
     </div>
     <div class="dg-toolbar">
       <a class="dg-button" href="/app?page=zeiterfassung-urlaub">Urlaub</a>

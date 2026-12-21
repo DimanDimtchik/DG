@@ -232,10 +232,14 @@ function uiPlanJargonHits(string $html, string $rel): array
         'plan_M' => '/\((?:M\d[a-z]?)(?:\s*\/[^)]*)?\)/u',
         'live_flag' => '/Live-Flag|nur Flag\b/u',
         'payroll_label' => '/payroll_[a-z0-9_]+\s*[—–-]/u',
+        'mini_id' => '/\b(?:Z|MF|PA|FL|KR|AB)\d{1,2}[a-z]?\b|\((?:B|D|K|Z|MF|L)\d{1,2}[a-z]?\)|\bK\d{1,2}[a-z]\b|Gates?\s+G?\d|\bGate speichern\b/u',
     ];
     foreach ($lines as $n => $line) {
         $trim = ltrim($line);
         if ($trim === '' || str_starts_with($trim, '//') || str_starts_with($trim, '*') || str_starts_with($trim, '/*') || str_starts_with($trim, '/**')) {
+            continue;
+        }
+        if (preg_match('/^<\?php\s+\/\*.*\*\/\s*\?>\s*$/', $trim)) {
             continue;
         }
         $lineForKeys = $line;

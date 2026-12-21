@@ -189,7 +189,7 @@ final class FiskalyTseProvider implements TseProviderInterface
             'file_bytes' => null,
             'download_ref' => null,
             'checksum' => '',
-            'message' => 'fiskaly TAR-Export folgt in K18b.',
+            'message' => 'Der fiskaly TAR-Export folgt später.',
         ];
     }
 

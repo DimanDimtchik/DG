@@ -14,7 +14,7 @@ $editId = (int) ($edit['id'] ?? 0);
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
       <h1 class="dg-page-title">Schicht-Vorlagen</h1>
-      <p class="dg-lead">Z3b — Früh/Spät/Nacht oder frei; Zuordnung folgt in Z3c</p>
+      <p class="dg-lead">Früh/Spät/Nacht oder frei; die Zuordnung folgt im Schichtplan</p>
     </div>
     <div class="dg-toolbar">
       <a class="dg-button" href="/app?page=zeiterfassung-schichten">Schichtplan</a>

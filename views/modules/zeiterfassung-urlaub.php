@@ -84,7 +84,7 @@ $staffLabel = static function (int $cid) use ($staff): string {
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
       <h1 class="dg-page-title">Urlaub</h1>
-      <p class="dg-lead">Z4c — Antrag, Restanspruch<?= $canTeam ? ', Freigabe' : '' ?></p>
+      <p class="dg-lead">Antrag, Restanspruch<?= $canTeam ? ', Freigabe' : '' ?></p>
     </div>
     <div class="dg-toolbar">
       <a class="dg-button" href="/app?page=zeiterfassung">Stempeluhr</a>

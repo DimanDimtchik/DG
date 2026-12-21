@@ -47,7 +47,7 @@ $opts = $kdvOrgOptions ?? [];
         <p class="dg-field-hint">
           Shared Contacts:
           <strong><?= !empty($org['share_contacts']) ? 'gewünscht' : 'aus' ?></strong>
-          (kein Cross-DB-Sync in MF4 — nur Kennzeichnung).
+          (kein Abgleich über Datenbanken hinweg — nur Kennzeichnung).
         </p>
         <form method="post" action="/app?page=kdv-rumpf-wj&amp;org_id=<?= $orgId ?>" class="dg-form dg-mb-3">
           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">

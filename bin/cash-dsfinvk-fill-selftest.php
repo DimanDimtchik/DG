@@ -21,7 +21,8 @@ $expect(class_exists('CashDsfinvkExport'), 'CashDsfinvkExport');
 $map = CashDsfinvkExport::buildFileMap('2026-01-01', '2026-01-31');
 $expect(isset($map['transactions.csv']), 'transactions.csv');
 $expect(isset($map['index.xml']), 'index.xml');
-$expect(str_contains($map['README.txt'] ?? '', 'K17c'), 'README K17c');
+$expect(str_contains($map['README.txt'] ?? '', 'DSFinV-K Export'), 'README ohne Plan-Code');
+$expect(!preg_match('/\bK17[a-z]?\b/', $map['README.txt'] ?? ''), 'README ohne Mini-ID');
 
 foreach (array_keys(CashDsfinvkStubExport::csvCatalog()) as $name) {
     $expect(isset($map[$name]), 'Datei ' . $name);

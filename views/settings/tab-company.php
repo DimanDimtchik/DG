@@ -255,7 +255,7 @@ $bankSummary = $filledBanks > 0
       <button type="button" class="dg-dept-accordion__trigger" data-dept-toggle aria-expanded="false">
         <span class="dg-dept-accordion__icon" aria-hidden="true"></span>
         <span class="dg-dept-accordion__label">
-          <strong class="dg-dept-accordion__title">Firmendaten-Historie (MF4)</strong>
+          <strong class="dg-dept-accordion__title">Firmendaten-Historie</strong>
           <span class="dg-dept-accordion__meta"><?= count($companyHistory) ?> Einträge</span>
         </span>
       </button>

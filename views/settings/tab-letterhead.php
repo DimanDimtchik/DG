@@ -78,7 +78,7 @@ $mandatoryDefs = LetterheadSettings::mandatoryFieldsForType((string) ($party['co
   </p>
 
   <section class="dg-panel dg-mb-4">
-    <h2 class="dg-subsection-title">Prüfstatus (B3)</h2>
+    <h2 class="dg-subsection-title">Prüfstatus</h2>
     <p class="dg-field-hint">
       Rechtsform: <strong><?= View::escape((string) ($compliance['legal_form_label'] ?? '—')) ?></strong>
       · <?= View::escape((string) ($compliance['summary'] ?? '')) ?>
@@ -263,7 +263,7 @@ $mandatoryDefs = LetterheadSettings::mandatoryFieldsForType((string) ($party['co
         </label>
         <label class="dg-field dg-field--checkbox">
           <input type="checkbox" name="page[show_din_guides]" value="1"<?= !empty($page['show_din_guides']) ? ' checked' : '' ?><?= $disabled ?>>
-          DIN-Hilfslinien in Vorschau (B4)
+          DIN-Hilfslinien in der Vorschau
         </label>
         <label class="dg-field dg-field--checkbox">
           <input type="checkbox" name="page[show_fold_marks]" value="1"<?= !empty($page['show_fold_marks'] ?? true) ? ' checked' : '' ?><?= $disabled ?>>
@@ -640,7 +640,7 @@ $mandatoryDefs = LetterheadSettings::mandatoryFieldsForType((string) ($party['co
 <form method="post" action="<?= View::escape(SettingsRegistry::tabUrl('briefpapier')) ?>" class="dg-form dg-mt-5">
   <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
   <details class="dg-collapsible-form" open>
-    <summary class="dg-subsection-title dg-collapsible-form__summary">Text-Assist (D4)</summary>
+    <summary class="dg-subsection-title dg-collapsible-form__summary">Text-Assist</summary>
     <div class="dg-collapsible-form__body">
       <p class="dg-field-hint">
         Browser-Rechtschreibung ist Standard. Klartext-Hinweise laufen lokal im CRM.
@@ -682,7 +682,7 @@ $mandatoryDefs = LetterheadSettings::mandatoryFieldsForType((string) ($party['co
   $previewUrlGuidesOff = SettingsRegistry::tabUrl('briefpapier') . '&letterhead_preview=1&guides=0';
 ?>
 <section class="dg-panel dg-letterhead-preview dg-mt-5">
-  <h2 class="dg-subsection-title">A4-Vorschau (B4)</h2>
+  <h2 class="dg-subsection-title">A4-Vorschau</h2>
   <p class="dg-field-hint">
     Maße in Millimetern (DIN&nbsp;A4). Nach dem Speichern neu laden. Hilfslinien folgen der Checkbox „DIN-Hilfslinien“ oben — oder hier umschalten.
   </p>
