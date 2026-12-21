@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues Artikelprodukt · parallele Tabelle `articles` · Shop-Sync · Live-Lizenz ETIM/eCl@ss · Cloud-Katalog-API · stilles Buchen · automatische Bestellung · SKR-Bestandskonten · mehrere Filiallager · PIM-Matrix · MES/SPS · Amazon-Katalog · DATEV/ELSTER ändern · Anlagenbuch neu bauen.
 
-Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkaufsfelder · **AP17 ✅** optionale Gruppen Logistik, Qualität und Recht, Nachhaltigkeit · **AP10a ✅** Spec Import · **AP10b ✅** Schema Importlauf und Prüfliste. Nächste ID: **AP10c**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
+Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkaufsfelder · **AP17 ✅** optionale Gruppen Logistik, Qualität und Recht, Nachhaltigkeit · **AP10a ✅** Spec Import · **AP10b ✅** Schema Importlauf und Prüfliste · **AP10c ✅** CSV/JSON lesen und Prüfliste. Nächste ID: **AP10d**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
 
 ---
 
@@ -105,7 +105,7 @@ Eine inaktive Gruppe erscheint weder in Suche, Filter noch Importvorschlag.
 | AP17 | [x] 2026-12-21 Optionale Gruppen Logistik, Qualität und Recht, Nachhaltigkeit |
 | AP10a | [x] 2026-12-21 Spec Import: Datei, Staging, Lizenzgrenze |
 | AP10b | [x] 2026-12-21 Schema Importlauf und Prüfliste |
-| AP10c | [ ] CSV/JSON lesen und Prüfliste füllen |
+| AP10c | [x] 2026-12-21 CSV/JSON lesen und Prüfliste füllen |
 | AP10d | [ ] Übernahme nach Bestätigung |
 | AP10 | [ ] Eltern-ID Standards-Import |
 | AP11a | [ ] Spec Vorschläge ohne Buchung |
@@ -453,15 +453,15 @@ Dateien: neue Migration, `MigrationRunner`, Selftest `bin/article-properties-ap1
 - [x] Tabellen Lauf und Prüfliste. Noch kein Leser, noch keine Maske.
 - [x] Selftest: Tabellen da, kein Artikel geändert.
 
-### AP10c — Datei lesen
+### AP10c — Datei lesen — **erledigt 2026-12-21**
 
 Dateien: neue Klasse `src/Catalog/ArticleStandardImportService.php`, `src/autoload.php`, Upload im Katalog unter dem bestehenden Import-Bereich oder ein eigener Block „Klassifikation einlesen“, Selftest `bin/article-properties-ap10c-selftest.php`. Guard.
 
-- CSV und JSON nach dem Muster aus AP10a.
-- Prüfliste: neu, gleich, Konflikt, ohne Treffer.
-- Artikel und Merkmale bleiben unverändert.
-- Unbekannte Spalte: Zeile ablehnen und die Spalte nennen.
-- Selftest: Konflikt überschreibt nichts; inaktive Gruppe legt kein Merkmal an.
+- [x] CSV und JSON nach dem Muster aus AP10a.
+- [x] Prüfliste: neu, gleich, Konflikt, ohne Treffer.
+- [x] Artikel und Merkmale bleiben unverändert.
+- [x] Unbekannte Spalte: Zeile ablehnen und die Spalte nennen.
+- [x] Selftest: Konflikt überschreibt nichts; inaktive Gruppe legt kein Merkmal an.
 
 ### AP10d — Übernahme
 
