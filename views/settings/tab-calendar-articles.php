@@ -19,9 +19,25 @@ $catalogSearchQuery = trim((string) ($catalogSearchQuery ?? ''));
 $catalogSearchNeedsQuery = !empty($catalogSearchNeedsQuery);
 $catalogSearchMatchCount = (int) ($catalogSearchMatchCount ?? count($calendarArticles));
 $catalogSearchLimit = (int) ($catalogSearchLimit ?? ArticlePropertyRepository::CATALOG_SEARCH_LIMIT);
+$catalogFilterFields = is_array($catalogFilterFields ?? null) ? $catalogFilterFields : [];
+if ($catalogFilterFields === [] && class_exists('ArticlePropertyRepository') && ArticlePropertyRepository::tablesReady()) {
+    $catalogFilterFields = ArticlePropertyRepository::catalogFilterFields();
+}
+$catalogFilterValues = is_array($catalogFilterValues ?? null) ? $catalogFilterValues : [];
+if ($catalogFilterValues === [] && $catalogFilterFields !== []) {
+    $catalogFilterValues = ArticlePropertyRepository::catalogFilterValuesFromRequest($_GET, $catalogFilterFields);
+}
+$catalogFiltersActive = $catalogFilterValues !== [];
 $catalogPreserved = $catalogFilter !== 'all' ? ['kind' => $catalogFilter] : [];
 if ($catalogSearchQuery !== '') {
     $catalogPreserved['q'] = $catalogSearchQuery;
+}
+foreach ($catalogFilterValues as $filterPropertyId => $filterValue) {
+    $filterKey = ArticlePropertyRepository::catalogFilterQueryKey((int) $filterPropertyId);
+    $filterText = trim((string) $filterValue);
+    if ($filterText !== '') {
+        $catalogPreserved[$filterKey] = $filterText;
+    }
 }
 $catalogTableSort = CalendarArticleCatalogSorter::tableSort(
     $catalogBaseUrl,
@@ -482,6 +498,23 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
     if ($catalogSort !== '') {
         $catalogSearchReset .= '&sort=' . rawurlencode($catalogSort) . '&dir=' . rawurlencode($catalogSortDir);
     }
+    foreach ($catalogFilterValues as $filterPropertyId => $filterValue) {
+        $filterText = trim((string) $filterValue);
+        if ($filterText !== '') {
+            $catalogSearchReset .= '&' . rawurlencode(ArticlePropertyRepository::catalogFilterQueryKey((int) $filterPropertyId))
+                . '=' . rawurlencode($filterText);
+        }
+    }
+    $catalogFilterReset = $catalogBaseUrl;
+    if ($catalogFilter !== 'all') {
+        $catalogFilterReset .= '&kind=' . rawurlencode($catalogFilter);
+    }
+    if ($catalogSort !== '') {
+        $catalogFilterReset .= '&sort=' . rawurlencode($catalogSort) . '&dir=' . rawurlencode($catalogSortDir);
+    }
+    if ($catalogSearchQuery !== '') {
+        $catalogFilterReset .= '&q=' . rawurlencode($catalogSearchQuery);
+    }
   ?>
 
   <details class="dg-collapsible-form" open id="dg-article-catalog-list">
@@ -507,11 +540,83 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
           value="<?= View::escape($catalogSearchQuery) ?>"
           placeholder="Nummer, Bezeichnung, GTIN oder Merkmal"
         >
+        <?php foreach ($catalogFilterValues as $filterPropertyId => $filterValue) : ?>
+          <?php $filterText = trim((string) $filterValue); ?>
+          <?php if ($filterText !== '') : ?>
+            <input type="hidden" name="<?= View::escape(ArticlePropertyRepository::catalogFilterQueryKey((int) $filterPropertyId)) ?>" value="<?= View::escape($filterText) ?>">
+          <?php endif; ?>
+        <?php endforeach; ?>
         <button class="dg-button dg-button--primary" type="submit">Suchen</button>
         <?php if ($catalogSearchQuery !== '') : ?>
           <a class="dg-button" href="<?= View::escape($catalogSearchReset) ?>">Zurücksetzen</a>
         <?php endif; ?>
       </form>
+      <?php if ($catalogFilterFields !== []) : ?>
+        <form class="dg-form dg-mb-4" method="get" action="/app">
+          <input type="hidden" name="page" value="artikel-leistungen">
+          <?php if ($catalogFilter !== 'all') : ?>
+            <input type="hidden" name="kind" value="<?= View::escape($catalogFilter) ?>">
+          <?php endif; ?>
+          <?php if ($catalogSort !== '') : ?>
+            <input type="hidden" name="sort" value="<?= View::escape($catalogSort) ?>">
+            <input type="hidden" name="dir" value="<?= View::escape($catalogSortDir) ?>">
+          <?php endif; ?>
+          <?php if ($catalogSearchQuery !== '') : ?>
+            <input type="hidden" name="q" value="<?= View::escape($catalogSearchQuery) ?>">
+          <?php endif; ?>
+          <div class="dg-form-grid dg-form-grid--compact">
+            <?php foreach ($catalogFilterFields as $filterField) : ?>
+              <?php
+                $filterPid = (int) ($filterField['id'] ?? 0);
+                if ($filterPid < 1) {
+                    continue;
+                }
+                $filterType = (string) ($filterField['data_type'] ?? 'text');
+                $filterLabel = (string) ($filterField['label'] ?? 'Merkmal');
+                $filterUnit = trim((string) ($filterField['unit'] ?? ''));
+                if ($filterUnit !== '') {
+                    $filterLabel .= ' (' . $filterUnit . ')';
+                }
+                $filterName = ArticlePropertyRepository::catalogFilterQueryKey($filterPid);
+                $filterCurrent = trim((string) ($catalogFilterValues[$filterPid] ?? ''));
+                $filterAllowed = is_array($filterField['allowed_values'] ?? null) ? $filterField['allowed_values'] : [];
+              ?>
+              <label class="dg-field">
+                <span><?= View::escape($filterLabel) ?></span>
+                <?php if ($filterType === 'boolean') : ?>
+                  <select name="<?= View::escape($filterName) ?>">
+                    <option value="">— alle —</option>
+                    <option value="1"<?= $filterCurrent === '1' ? ' selected' : '' ?>>Ja</option>
+                    <option value="0"<?= $filterCurrent === '0' ? ' selected' : '' ?>>Nein</option>
+                  </select>
+                <?php elseif (($filterType === 'select' || $filterType === 'multi_select') && $filterAllowed !== []) : ?>
+                  <select name="<?= View::escape($filterName) ?>">
+                    <option value="">— alle —</option>
+                    <?php foreach ($filterAllowed as $filterOption) : ?>
+                      <?php $filterOptionText = (string) $filterOption; ?>
+                      <option value="<?= View::escape($filterOptionText) ?>"<?= $filterCurrent === $filterOptionText ? ' selected' : '' ?>><?= View::escape($filterOptionText) ?></option>
+                    <?php endforeach; ?>
+                  </select>
+                <?php elseif ($filterType === 'date') : ?>
+                  <input type="date" name="<?= View::escape($filterName) ?>" value="<?= View::escape($filterCurrent) ?>">
+                <?php elseif ($filterType === 'integer') : ?>
+                  <input type="number" step="1" name="<?= View::escape($filterName) ?>" value="<?= View::escape($filterCurrent) ?>">
+                <?php elseif ($filterType === 'decimal') : ?>
+                  <input type="text" inputmode="decimal" name="<?= View::escape($filterName) ?>" value="<?= View::escape($filterCurrent) ?>">
+                <?php else : ?>
+                  <input type="text" name="<?= View::escape($filterName) ?>" value="<?= View::escape($filterCurrent) ?>">
+                <?php endif; ?>
+              </label>
+            <?php endforeach; ?>
+          </div>
+          <div class="dg-form-actions">
+            <button class="dg-button dg-button--primary" type="submit">Merkmal filtern</button>
+            <?php if ($catalogFiltersActive) : ?>
+              <a class="dg-button" href="<?= View::escape($catalogFilterReset) ?>">Filter zurücksetzen</a>
+            <?php endif; ?>
+          </div>
+        </form>
+      <?php endif; ?>
       <?php if ($catalogSearchNeedsQuery) : ?>
         <p class="dg-flash dg-flash--warning"><?= View::escape(ArticlePropertyRepository::catalogSearchLimitMessage($catalogSearchMatchCount, $catalogSearchQuery)) ?></p>
       <?php endif; ?>
@@ -566,7 +671,7 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
               <tr><td colspan="12" class="dg-muted"><?php
                 if ($catalogSearchNeedsQuery) {
                     echo View::escape(ArticlePropertyRepository::catalogSearchLimitMessage($catalogSearchMatchCount, $catalogSearchQuery));
-                } elseif ($catalogSearchQuery !== '') {
+                } elseif ($catalogSearchQuery !== '' || $catalogFiltersActive) {
                     echo 'Keine Treffer.';
                 } else {
                     echo 'Noch keine Einträge angelegt.';

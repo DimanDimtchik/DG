@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues Artikelprodukt · parallele Tabelle `articles` · Shop-Sync · Live-Lizenz ETIM/eCl@ss · Cloud-Katalog-API · stilles Buchen · automatische Bestellung · SKR-Bestandskonten · mehrere Filiallager · PIM-Matrix · MES/SPS · Amazon-Katalog · DATEV/ELSTER ändern · Anlagenbuch neu bauen.
 
-Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13a ✅** Katalogsuche. Nächste ID: **AP13b**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
+Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13a ✅** Katalogsuche · **AP13b ✅** Katalogfilter · Eltern-ID **AP13 ✅**. Nächste ID: **AP14a**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
 
 ---
 
@@ -88,7 +88,8 @@ Eine inaktive Gruppe erscheint weder in Suche, Filter noch Importvorschlag.
 |----|--------|
 | AP12 | [x] 2026-12-21 Restplan + Verweis Parent und `TODOS.md` |
 | AP13a | [x] 2026-12-21 Katalogsuche über suchbare Merkmale |
-| AP13b | [ ] Katalogfilter über filterbare Merkmale |
+| AP13b | [x] 2026-12-21 Katalogfilter über filterbare Merkmale |
+| AP13 | [x] 2026-12-21 Suche und Filter |
 | AP14a | [ ] Schema Klassifikation, Zoll, Ursprung, Herstellernummer |
 | AP14b | [ ] Felder am Artikel, optional, Historie |
 | AP15a | [ ] Schema Verpackungskette |
@@ -125,7 +126,7 @@ Eine inaktive Gruppe erscheint weder in Suche, Filter noch Importvorschlag.
 Chat-Vorlage:
 
 ```text
-Artikel-Eigenschaften AP13a laut docs/ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md. Nur diese Mini-ID.
+Artikel-Eigenschaften AP14a laut docs/ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md. Nur diese Mini-ID.
 ```
 
 ---
@@ -163,7 +164,7 @@ AP17 darf parallel zu AP13–AP16 laufen. AP10 startet erst nach AP14b. AP11 sta
 |----------|----------------|---------------------|
 | `dg_calendar_articles`, GTIN, `min_stock`, `track_stock` | ✅ | Stamm und Nachbestellgrenze |
 | Gruppen, Merkmale, typisierte Werte, Aktivierung | ✅ AP1–AP4 | Suche und Filter lesen `is_searchable` / `is_filterable` |
-| Flags `is_searchable` / `is_filterable` | gespeichert, Katalogliste nutzt sie nicht | AP13 |
+| Flags `is_searchable` / `is_filterable` | ✅ AP13a Suche · ✅ AP13b Filter | Katalogliste |
 | Lager-Hinweise Maße/Gewicht/Gefahr | ✅ AP5 | AP11c liest dieselben Hinweise |
 | Anlage-Rolle und Anlagenbuch | ✅ AP6 · AF0–AF10 | diese Serie ändert sie nicht |
 | Merkmal-Historie | ✅ AP7 | AP14b und spätere Stammfelder schreiben mit |
@@ -247,15 +248,15 @@ Dateien: `src/Catalog/ArticlePropertyRepository.php`, `views/settings/tab-calend
 - [x] Kein Filter, keine neue Spalte.
 - [x] Selftest: inaktive Gruppe liefert keinen Treffer über ihr Merkmal; suchbares Merkmal findet den Artikel.
 
-### AP13b — Katalogfilter
+### AP13b — Katalogfilter — **erledigt 2026-12-21**
 
 Dateien: dieselben Views plus `ArticlePropertyRepository`, Selftest `bin/article-properties-ap13b-selftest.php`. Guard.
 
-- Filter nur für `is_filterable = 1` aktiver Gruppen, nach E2.
-- Auswahl, Ja/Nein und Text als einfache Felder. Keine neue Filter-Seite.
-- Selftest: Filter einer inaktiven Gruppe fehlt; leerer Filter lässt die Liste.
+- [x] Filter nur für `is_filterable = 1` aktiver Gruppen, nach E2.
+- [x] Auswahl, Ja/Nein und Text als einfache Felder. Keine neue Filter-Seite.
+- [x] Selftest: Filter einer inaktiven Gruppe fehlt; leerer Filter lässt die Liste.
 
-Wenn AP13a und AP13b `[x]` sind: Eltern-ID **AP13** im Status nachziehen. AP13 hat keinen eigenen Chat.
+Wenn AP13a und AP13b `[x]` sind: Eltern-ID **AP13** im Status nachziehen. AP13 hat keinen eigenen Chat. **AP13 ✅** 2026-12-21.
 
 ### AP14a — Schema Kennung
 
