@@ -75,12 +75,9 @@ assertAp10b(
 
 $view = (string) file_get_contents(DG_ROOT . '/views/settings/tab-calendar-articles.php');
 assertAp10b(!preg_match('/\bAP10b\b/', $view), 'Keine Plan-Codes in der View');
-assertAp10b(!str_contains($view, 'dg_article_standard_imports'), 'Noch keine Maske für den Importlauf');
-assertAp10b(!str_contains($view, 'Klassifikation einlesen'), 'Noch keine Maske zum Einlesen');
-
 assertAp10b(
-    !is_readable(DG_ROOT . '/src/Catalog/ArticleStandardImportService.php'),
-    'Noch kein Leser für den Standards-Import'
+    !preg_match('/UPDATE\s+dg_calendar_articles/i', (string) file_get_contents(DG_ROOT . '/src/Catalog/ArticleStandardImportService.php')),
+    'Leser ändert den Artikelstamm nicht'
 );
 
 if (!Database::isConfigured()) {

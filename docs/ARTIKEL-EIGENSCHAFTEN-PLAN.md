@@ -305,4 +305,4 @@ Standards-Import und Vorschläge stehen tokenarm in [`ARTIKEL-EIGENSCHAFTEN-REST
 
 ## Nächster Schritt
 
-**AP0–AP9 ✅.** **AP12 ✅** Restplan. **AP13 ✅** Katalogsuche und Katalogfilter. **AP14 ✅** Kennung. **AP15 ✅** Verpackungskette. **AP16 ✅** Einkauf. **AP17 ✅** Gruppen Logistik, Qualität und Recht, Nachhaltigkeit. **AP10a ✅** Spec Import. **AP10b ✅** Schema Import. Nächste ID **AP10c** laut [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md) — nur nach Auftrag. AP10 und AP11 bleiben die Elternblöcke und sind dort in Teil-IDs zerlegt.
+**AP0–AP9 ✅.** **AP12 ✅** Restplan. **AP13 ✅** Katalogsuche und Katalogfilter. **AP14 ✅** Kennung. **AP15 ✅** Verpackungskette. **AP16 ✅** Einkauf. **AP17 ✅** Gruppen Logistik, Qualität und Recht, Nachhaltigkeit. **AP10a ✅** Spec Import. **AP10b ✅** Schema Import. **AP10c ✅** Datei lesen. Nächste ID **AP10d** laut [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md) — nur nach Auftrag. AP10 und AP11 bleiben die Elternblöcke und sind dort in Teil-IDs zerlegt.

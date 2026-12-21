@@ -4138,6 +4138,7 @@ switch ($path) {
                 isset($_POST['articles_save'])
                 || isset($_POST['articles_delete'])
                 || isset($_POST['articles_import'])
+                || isset($_POST['articles_standard_import'])
                 || isset($_POST['article_property_group_activate'])
                 || isset($_POST['article_property_group_deactivate'])
                 || isset($_POST['purchase_list_ignore'])
@@ -4262,6 +4263,13 @@ switch ($path) {
                             (int) ($_POST['import_area_id'] ?? 0)
                         );
                         Flash::set($result['errors'] === [] ? 'success' : 'warning', $result['message']);
+                    } elseif (isset($_POST['articles_standard_import'])) {
+                        $result = ArticleStandardImportService::importUploadedFile(
+                            $_FILES['standard_import_file'] ?? [],
+                            $user->id
+                        );
+                        Flash::set('success', $result['message']);
+                        $redirect .= '#dg-article-standard-import';
                     } else {
                         CalendarArticleRepository::save($_POST);
                         Flash::set('success', 'Eintrag gespeichert.');

@@ -1297,5 +1297,88 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
       </form>
     </div>
   </details>
+
+  <?php
+    $standardImportPreview = ($dbConnected && class_exists('ArticleStandardImportService'))
+        ? ArticleStandardImportService::latestPreview()
+        : null;
+  ?>
+  <details class="dg-collapsible-form" id="dg-article-standard-import"<?= $standardImportPreview !== null ? ' open' : '' ?>>
+    <summary class="dg-subsection-title dg-collapsible-form__summary">Klassifikation einlesen</summary>
+    <div class="dg-collapsible-form__body">
+      <form class="dg-form" method="post" action="<?= View::escape($catalogBaseUrl) ?>" enctype="multipart/form-data">
+        <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+        <input type="hidden" name="list_kind" value="<?= View::escape($catalogFilter) ?>">
+        <p class="dg-field-hint">
+          CSV oder JSON mit Artikelnummer oder GTIN, Klassifikation und Merkmalen.
+          Das Einlesen schreibt nur die Prüfliste. Artikel und Merkmale bleiben unverändert.
+          ETIM und eCl@ss nur aus einer eigenen Datei.
+        </p>
+        <div class="dg-form-grid">
+          <label class="dg-field">
+            <span>Datei *</span>
+            <input type="file" name="standard_import_file" accept=".csv,.json,text/csv,application/json" required<?= !$dbConnected ? ' disabled' : '' ?>>
+          </label>
+        </div>
+        <div class="dg-form-actions">
+          <button type="submit" name="articles_standard_import" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Datei einlesen</button>
+        </div>
+      </form>
+      <?php if (is_array($standardImportPreview)) : ?>
+        <?php
+          $previewImport = is_array($standardImportPreview['import'] ?? null) ? $standardImportPreview['import'] : [];
+          $previewRows = is_array($standardImportPreview['rows'] ?? null) ? $standardImportPreview['rows'] : [];
+        ?>
+        <p class="dg-field-hint">
+          Prüfliste zu <?= View::escape((string) ($previewImport['file_name'] ?? '')) ?>.
+          Alt und neu stehen nebeneinander. Ohne Übernahme ändert sich kein Artikel.
+        </p>
+        <div class="dg-table-wrap">
+          <table class="dg-table dg-table--compact">
+            <thead>
+              <tr>
+                <th>Zuordnung</th>
+                <th>Feld</th>
+                <th>Bisher</th>
+                <th>Datei</th>
+                <th>Stand</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php if ($previewRows === []) : ?>
+                <tr>
+                  <td class="dg-table__empty" colspan="5">Keine Zeilen in der Prüfliste.</td>
+                </tr>
+              <?php else : ?>
+                <?php foreach ($previewRows as $previewRow) : ?>
+                  <?php
+                    $previewStatus = (string) ($previewRow['row_status'] ?? '');
+                    $previewField = (string) ($previewRow['field_key'] ?? '');
+                    $previewGroup = trim((string) ($previewRow['group_code'] ?? ''));
+                    if ($previewGroup !== '' && $previewField !== '') {
+                        $previewField = $previewGroup . ' · ' . $previewField;
+                    }
+                    $previewReason = trim((string) ($previewRow['reject_reason'] ?? ''));
+                  ?>
+                  <tr>
+                    <td><?= View::escape((string) ($previewRow['match_key'] ?? '')) ?></td>
+                    <td><?= View::escape($previewField !== '' ? $previewField : '—') ?></td>
+                    <td><?= View::escape((string) ($previewRow['old_value'] ?? '')) ?></td>
+                    <td><?= View::escape((string) ($previewRow['new_value'] ?? '')) ?></td>
+                    <td>
+                      <?= View::escape(ArticleStandardImportService::statusLabel($previewStatus)) ?>
+                      <?php if ($previewReason !== '') : ?>
+                        <span class="dg-field-hint"><?= View::escape($previewReason) ?></span>
+                      <?php endif; ?>
+                    </td>
+                  </tr>
+                <?php endforeach; ?>
+              <?php endif; ?>
+            </tbody>
+          </table>
+        </div>
+      <?php endif; ?>
+    </div>
+  </details>
 <?php endif; ?>
 </div>

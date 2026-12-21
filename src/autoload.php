@@ -470,6 +470,7 @@ spl_autoload_register(static function (string $class): void {
         'ArticlePropertyHistoryRepository' => '/src/Catalog/ArticlePropertyHistoryRepository.php',
         'ArticlePackUnitRepository' => '/src/Catalog/ArticlePackUnitRepository.php',
         'ArticleUnitConversion' => '/src/Catalog/ArticleUnitConversion.php',
+        'ArticleStandardImportService' => '/src/Catalog/ArticleStandardImportService.php',
         'UnitCatalogRepository' => '/src/Catalog/UnitCatalogRepository.php',
         'ArticleVariantHooks' => '/src/Catalog/ArticleVariantHooks.php',
         'ArticlePurchaseSourceRepository' => '/src/Inventory/ArticlePurchaseSourceRepository.php',
