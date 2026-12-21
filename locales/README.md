@@ -8,6 +8,7 @@ Laufzeit: JSON unter `locales/{sprache}/`. `UiLocale` führt alle `*.json` einer
 | `frame.json` | Rahmen: Menü, Einstellungsnavigation, Login, Kontoseiten, Profil, Dashboard, Kichel-Rahmen |
 | `contacts.json` | Kontaktmasken: Liste, Formular, Detail, Import, Unterschrift, Akte, Mitarbeiterdaten am Kontakt |
 | `orders.json` | Dienstleistungen und Auftrag: Belegliste mit Fokus, Auftragsliste, Akte, Board, Auswertung, Pipeline, Zeitplan, Kundenstand |
+| `warehouse.json` | Warenwirtschaft: Artikel, Lager, Rezeptur, Fließlinie, Maschinen, Reklamation |
 
 Welle 1: `de` und `en`. Fehlt ein englischer Text, zeigt die Oberfläche den deutschen Text. Der Schlüssel erscheint nicht.
 

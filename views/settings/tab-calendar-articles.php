@@ -112,59 +112,56 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
 <div class="dg-form">
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Zum Speichern ist eine funktionierende <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Datenbankverbindung</a> erforderlich.
+      <?= WarehouseUiText::e('Zum Speichern ist eine funktionierende') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= WarehouseUiText::e('Datenbankverbindung') ?></a> <?= WarehouseUiText::e('erforderlich.') ?>
     </div>
   <?php endif; ?>
 
   <p class="dg-lead">
-    Artikel (Waren/Material) und Leistungen (buchbar im Kalender) mit Preis, Steuer und Dauer.
-    Leistungen können einem <a href="<?= View::escape(SettingsRegistry::tabUrl('kalender-team')) ?>">Kalender-Bereich</a> zugeordnet werden.
-    Nummern kommen aus den <a href="<?= View::escape(SettingsRegistry::tabUrl('nummernkreise')) ?>">Nummernkreisen</a> (Artikel / Leistung).
-    Import: <?= View::escape($importFormats) ?>.
+    <?= WarehouseUiText::e('Artikel (Waren/Material) und Leistungen (buchbar im Kalender) mit Preis, Steuer und Dauer. Leistungen können einem') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('kalender-team')) ?>"><?= WarehouseUiText::e('Kalender-Bereich') ?></a> <?= WarehouseUiText::e('zugeordnet werden. Nummern kommen aus den') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('nummernkreise')) ?>"><?= WarehouseUiText::e('Nummernkreisen') ?></a> <?= WarehouseUiText::e('(Artikel / Leistung). Import:') ?> <?= View::escape($importFormats) ?>.
   </p>
 
-  <nav class="dg-subtabs" aria-label="Artikel-Bereiche">
+  <nav class="dg-subtabs" aria-label="<?= WarehouseUiText::e('Artikel-Bereiche') ?>">
     <a
       href="<?= View::escape($catalogSortQuerySuffix()) ?>"
       class="dg-subtabs__link<?= $catalogView === 'catalog' ? ' is-active' : '' ?>"
       <?= $catalogView === 'catalog' ? 'aria-current="page"' : '' ?>
-    >Katalog</a>
+    ><?= WarehouseUiText::e('Katalog') ?></a>
     <a
       href="<?= View::escape($catalogBaseUrl . '&list=purchase') ?>"
       class="dg-subtabs__link<?= $catalogView === 'purchase' ? ' is-active' : '' ?>"
       <?= $catalogView === 'purchase' ? 'aria-current="page"' : '' ?>
-    >Einkaufsliste</a>
+    ><?= WarehouseUiText::e('Einkaufsliste') ?></a>
     <a
       href="<?= View::escape($catalogBaseUrl . '&list=ordered') ?>"
       class="dg-subtabs__link<?= $catalogView === 'ordered' ? ' is-active' : '' ?>"
       <?= $catalogView === 'ordered' ? 'aria-current="page"' : '' ?>
-    >Nachbestellt</a>
+    ><?= WarehouseUiText::e('Nachbestellt') ?></a>
     <a
       href="<?= View::escape($catalogBaseUrl . '&list=ignored') ?>"
       class="dg-subtabs__link<?= $catalogView === 'ignored' ? ' is-active' : '' ?>"
       <?= $catalogView === 'ignored' ? 'aria-current="page"' : '' ?>
-    >Ignoriert</a>
+    ><?= WarehouseUiText::e('Ignoriert') ?></a>
   </nav>
 
   <?php $propertyGroupCount = count($articlePropertyGroups ?? []); ?>
   <details class="dg-collapsible-form" id="dg-article-property-groups">
     <summary class="dg-subsection-title dg-collapsible-form__summary">
-      Eigenschaftsgruppen<?= $propertyGroupCount > 0 ? ' (' . $propertyGroupCount . ')' : '' ?>
+      <?= WarehouseUiText::e('Eigenschaftsgruppen') ?><?= $propertyGroupCount > 0 ? ' (' . $propertyGroupCount . ')' : '' ?>
     </summary>
     <div class="dg-collapsible-form__body">
-      <p class="dg-muted">Hier legst du fest, welche Merkmal-Gruppen in der Artikelmaske sichtbar sind. Deaktivierte Gruppen bleiben gespeichert, erscheinen aber nicht beim Bearbeiten.</p>
+      <p class="dg-muted"><?= WarehouseUiText::e('Hier legst du fest, welche Merkmal-Gruppen in der Artikelmaske sichtbar sind. Deaktivierte Gruppen bleiben gespeichert, erscheinen aber nicht beim Bearbeiten.') ?></p>
       <?php if ($propertyGroupCount === 0) : ?>
-        <p class="dg-muted">Noch keine Merkmal-Gruppen vorhanden. Sobald Gruppen angelegt sind, kannst du sie hier aktivieren.</p>
+        <p class="dg-muted"><?= WarehouseUiText::e('Noch keine Merkmal-Gruppen vorhanden. Sobald Gruppen angelegt sind, kannst du sie hier aktivieren.') ?></p>
       <?php else : ?>
         <div class="dg-table-wrap">
           <table class="dg-table dg-table--compact">
             <thead>
               <tr>
-                <th>Gruppe</th>
-                <th>Kurzname</th>
-                <th>Merkmale</th>
-                <th>Status</th>
-                <th class="dg-table__actions">Aktion</th>
+                <th><?= WarehouseUiText::e('Gruppe') ?></th>
+                <th><?= WarehouseUiText::e('Kurzname') ?></th>
+                <th><?= WarehouseUiText::e('Merkmale') ?></th>
+                <th><?= WarehouseUiText::e('Status') ?></th>
+                <th class="dg-table__actions"><?= WarehouseUiText::e('Aktion') ?></th>
               </tr>
             </thead>
             <tbody>
@@ -184,7 +181,7 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                   <td><?= $propertyCount ?></td>
                   <td>
                     <span class="dg-badge <?= $isActiveGroup ? 'dg-badge--ok' : 'dg-badge--muted' ?>">
-                      <?= $isActiveGroup ? 'Aktiv' : 'Inaktiv' ?>
+                      <?= $isActiveGroup ? WarehouseUiText::e('Aktiv') : WarehouseUiText::e('Inaktiv') ?>
                     </span>
                   </td>
                   <td class="dg-table__actions">
@@ -194,9 +191,9 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                         <input type="hidden" name="group_id" value="<?= (int) ($group['id'] ?? 0) ?>">
                         <input type="hidden" name="list_kind" value="<?= View::escape($catalogFilter) ?>">
                         <?php if ($isActiveGroup) : ?>
-                          <button type="submit" name="article_property_group_deactivate" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Deaktivieren</button>
+                          <button type="submit" name="article_property_group_deactivate" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Deaktivieren') ?></button>
                         <?php else : ?>
-                          <button type="submit" name="article_property_group_activate" value="1" class="dg-button dg-button--small dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Aktivieren</button>
+                          <button type="submit" name="article_property_group_activate" value="1" class="dg-button dg-button--small dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Aktivieren') ?></button>
                         <?php endif; ?>
                       </form>
                     </div>
@@ -214,10 +211,10 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
   <?php $purchaseOpenCount = count($purchaseListOpen); ?>
   <details class="dg-collapsible-form" open id="dg-article-purchase-list">
     <summary class="dg-subsection-title dg-collapsible-form__summary">
-      Offene Einkaufsliste (<?= $purchaseOpenCount ?>)
+      <?= WarehouseUiText::e('Offene Einkaufsliste (') ?><?= $purchaseOpenCount ?>)
     </summary>
     <div class="dg-collapsible-form__body">
-      <p class="dg-lead">Artikel mit Nachbestellbedarf (Ziel: Mindestbestand + 1, sonst 1 Stück im Lager). Die Mindestmenge der Einkaufsquelle hebt den Vorschlag an, wenn sie größer als die Fehlmenge ist. Lieferzeit, Mindestmenge und Bestelleinheit stehen nur daneben. Fehlt die Quelle, bleibt die Menge beim Mindestbestand und diese Angaben heißen nicht erfasst. „Bestellen“ öffnet den Shop, wenn eine URL hinterlegt ist; sonst erscheint ein Hinweis mit Lieferant und Menge. Der Vorschlag bestellt nicht. Nachbestellte Mengen zählen unterwegs, bis „Erledigt“.</p>
+      <p class="dg-lead"><?= WarehouseUiText::e('Artikel mit Nachbestellbedarf (Ziel: Mindestbestand + 1, sonst 1 Stück im Lager). Die Mindestmenge der Einkaufsquelle hebt den Vorschlag an, wenn sie größer als die Fehlmenge ist. Lieferzeit, Mindestmenge und Bestelleinheit stehen nur daneben. Fehlt die Quelle, bleibt die Menge beim Mindestbestand und diese Angaben heißen nicht erfasst. „Bestellen“ öffnet den Shop, wenn eine URL hinterlegt ist; sonst erscheint ein Hinweis mit Lieferant und Menge. Der Vorschlag bestellt nicht. Nachbestellte Mengen zählen unterwegs, bis „Erledigt“.') ?></p>
       <?php if ($openOrderUrl !== '') : ?>
         <script>
           (function () {
@@ -230,35 +227,35 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
       <?php endif; ?>
       <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=purchase') ?>" class="dg-inline-form dg-mb-4">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
-        <button type="submit" name="purchase_list_rebuild" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Liste aus Bestand aktualisieren</button>
+        <button type="submit" name="purchase_list_rebuild" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Liste aus Bestand aktualisieren') ?></button>
       </form>
       <div class="dg-table-wrap">
         <table class="dg-table dg-table--compact">
           <thead>
             <tr>
-              <th>Artikel</th>
-              <th>Bestand / Verfügbar / Min</th>
-              <th>Vorschlag</th>
-              <th>Mindestmenge</th>
-              <th>Lieferzeit</th>
-              <th>Bestelleinheit</th>
-              <th>Menge</th>
-              <th>Grund</th>
-              <th>Nachbestellen</th>
+              <th><?= WarehouseUiText::e('Artikel') ?></th>
+              <th><?= WarehouseUiText::e('Bestand / Verfügbar / Min') ?></th>
+              <th><?= WarehouseUiText::e('Vorschlag') ?></th>
+              <th><?= WarehouseUiText::e('Mindestmenge') ?></th>
+              <th><?= WarehouseUiText::e('Lieferzeit') ?></th>
+              <th><?= WarehouseUiText::e('Bestelleinheit') ?></th>
+              <th><?= WarehouseUiText::e('Menge') ?></th>
+              <th><?= WarehouseUiText::e('Grund') ?></th>
+              <th><?= WarehouseUiText::e('Nachbestellen') ?></th>
               <th></th>
             </tr>
           </thead>
           <tbody>
             <?php if ($purchaseListOpen === []) : ?>
-              <tr><td colspan="10" class="dg-muted">Keine offenen Einträge.</td></tr>
+              <tr><td colspan="10" class="dg-muted"><?= WarehouseUiText::e('Keine offenen Einträge.') ?></td></tr>
             <?php else : ?>
               <?php foreach ($purchaseListOpen as $pli) : ?>
                 <?php
                   $ru = trim((string) ($pli['reorder_url'] ?? ''));
                   $hint = (string) ($pli['manual_order_hint'] ?? '');
                   $orderTitle = $ru !== ''
-                    ? ('Shop öffnen und als bestellt markieren' . (($pli['reorder_label'] ?? '') !== '' ? ': ' . $pli['reorder_label'] : ''))
-                    : $hint;
+                    ? (WarehouseUiText::shown('Shop öffnen und als bestellt markieren') . (($pli['reorder_label'] ?? '') !== '' ? ': ' . $pli['reorder_label'] : ''))
+                    : WarehouseUiText::message($hint);
                   $qtyDisplay = rtrim(rtrim(number_format((float) ($pli['suggested_qty'] ?? 0), 3, ',', '.'), '0'), ',');
                 ?>
                 <tr>
@@ -277,9 +274,9 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                       <br><small class="dg-muted"><?= View::escape((string) $pli['order_qty_label']) ?></small>
                     <?php endif; ?>
                   </td>
-                  <td><?= View::escape((string) ($pli['min_order_label'] ?? 'nicht erfasst')) ?></td>
-                  <td><?= View::escape((string) ($pli['lead_time_label'] ?? 'nicht erfasst')) ?></td>
-                  <td><?= View::escape((string) ($pli['order_unit_label'] ?? 'nicht erfasst')) ?></td>
+                  <td><?= View::escape((string) ($pli['min_order_label'] ?? WarehouseUiText::shown('nicht erfasst'))) ?></td>
+                  <td><?= View::escape((string) ($pli['lead_time_label'] ?? WarehouseUiText::shown('nicht erfasst'))) ?></td>
+                  <td><?= View::escape((string) ($pli['order_unit_label'] ?? WarehouseUiText::shown('nicht erfasst'))) ?></td>
                   <td>
                     <?php $amazonCanOrder = AmazonBusinessOrderService::canOrderItem($pli); ?>
                     <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=ordered') ?>" class="dg-inline-form">
@@ -287,12 +284,12 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                       <input type="hidden" name="list" value="ordered">
                       <input type="hidden" name="purchase_list_id" value="<?= (int) ($pli['id'] ?? 0) ?>">
                       <label class="dg-field dg-field--compact">
-                        <span class="dg-visually-hidden">Bestellmenge</span>
+                        <span class="dg-visually-hidden"><?= WarehouseUiText::e('Bestellmenge') ?></span>
                         <input type="text" name="suggested_qty" inputmode="decimal" value="<?= View::escape($qtyDisplay) ?>" style="width:5.5rem" title="<?= View::escape($orderTitle) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
                       </label>
-                      <button type="submit" name="purchase_list_ordered" value="1" class="dg-button dg-button--small" title="<?= View::escape($orderTitle) ?>"<?= !$dbConnected ? ' disabled' : '' ?><?= $ru !== '' ? ' data-order-url="' . View::escape($ru) . '" onclick="var u=this.getAttribute(\'data-order-url\'); if(u){window.open(u,\'_blank\',\'noopener\');}"' : '' ?>>Bestellen</button>
+                      <button type="submit" name="purchase_list_ordered" value="1" class="dg-button dg-button--small" title="<?= View::escape($orderTitle) ?>"<?= !$dbConnected ? ' disabled' : '' ?><?= $ru !== '' ? ' data-order-url="' . View::escape($ru) . '" onclick="var u=this.getAttribute(\'data-order-url\'); if(u){window.open(u,\'_blank\',\'noopener\');}"' : '' ?>><?= WarehouseUiText::e('Bestellen') ?></button>
                       <?php if ($amazonCanOrder) : ?>
-                        <button type="submit" name="purchase_list_amazon_order" value="1" class="dg-button dg-button--small dg-button--secondary" title="Über Amazon Business Ordering API bestellen (ASIN der bevorzugten Einkaufsquelle)"<?= !$dbConnected ? ' disabled' : '' ?>>Bei Amazon Business bestellen</button>
+                        <button type="submit" name="purchase_list_amazon_order" value="1" class="dg-button dg-button--small dg-button--secondary" title="<?= WarehouseUiText::e('Über Amazon Business Ordering API bestellen (ASIN der bevorzugten Einkaufsquelle)') ?>"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Bei Amazon Business bestellen') ?></button>
                       <?php endif; ?>
                     </form>
                   </td>
@@ -309,13 +306,13 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                       <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=purchase') ?>" class="dg-inline-form">
                         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                         <input type="hidden" name="purchase_list_id" value="<?= (int) ($pli['id'] ?? 0) ?>">
-                        <button type="submit" name="purchase_list_ignore" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Ignorieren</button>
+                        <button type="submit" name="purchase_list_ignore" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Ignorieren') ?></button>
                       </form>
                       <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=purchase') ?>" class="dg-inline-form">
                         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                         <input type="hidden" name="list" value="purchase">
                         <input type="hidden" name="purchase_list_id" value="<?= (int) ($pli['id'] ?? 0) ?>">
-                        <button type="submit" name="purchase_list_done" value="1" class="dg-button dg-button--small" title="Ware eingetroffen — aus Nachbestellt entfernen"<?= !$dbConnected ? ' disabled' : '' ?>>Erledigt</button>
+                        <button type="submit" name="purchase_list_done" value="1" class="dg-button dg-button--small" title="<?= WarehouseUiText::e('Ware eingetroffen — aus Nachbestellt entfernen') ?>"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Erledigt') ?></button>
                       </form>
                     </div>
                   </td>
@@ -329,7 +326,7 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
   </details>
 <?php elseif ($catalogView === 'ordered') : ?>
   <?php $purchaseOrderedCount = count($purchaseListOrdered); ?>
-  <p class="dg-lead">Bereits bestellt, Ware noch nicht eingetroffen — auch manuell erfassbar (z. B. Jahresvorrat / Sonderangebot), ohne dass der Artikel auf der Einkaufsliste stand. Zählt im Bestand als „Nachbestellt“, bis „Erledigt“.</p>
+  <p class="dg-lead"><?= WarehouseUiText::e('Bereits bestellt, Ware noch nicht eingetroffen — auch manuell erfassbar (z. B. Jahresvorrat / Sonderangebot), ohne dass der Artikel auf der Einkaufsliste stand. Zählt im Bestand als „Nachbestellt“, bis „Erledigt“.') ?></p>
   <?php if ($openOrderUrl !== '') : ?>
     <script>
       (function () {
@@ -342,57 +339,57 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
   <?php endif; ?>
 
   <details class="dg-collapsible-form" id="dg-article-manual-order">
-    <summary class="dg-subsection-title dg-collapsible-form__summary">Nachbestellung manuell eintragen</summary>
+    <summary class="dg-subsection-title dg-collapsible-form__summary"><?= WarehouseUiText::e('Nachbestellung manuell eintragen') ?></summary>
     <div class="dg-collapsible-form__body">
       <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=ordered') ?>" class="dg-form dg-form-grid dg-form-grid--compact">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="list" value="ordered">
         <label class="dg-field dg-field--wide">
-          <span>Artikel (mit Lagerführung)</span>
+          <span><?= WarehouseUiText::e('Artikel (mit Lagerführung)') ?></span>
           <select name="manual_order_article_id" required<?= !$dbConnected || $purchaseOrderArticleOptions === [] ? ' disabled' : '' ?>>
-            <option value="">— bitte wählen —</option>
+            <option value=""><?= WarehouseUiText::e('— bitte wählen —') ?></option>
             <?php foreach ($purchaseOrderArticleOptions as $opt) : ?>
               <option value="<?= (int) ($opt['id'] ?? 0) ?>"><?= View::escape((string) ($opt['label'] ?? '')) ?></option>
             <?php endforeach; ?>
           </select>
         </label>
         <label class="dg-field">
-          <span>Bestellmenge</span>
-          <input type="text" name="manual_order_qty" inputmode="decimal" required placeholder="z. B. 120"<?= !$dbConnected ? ' disabled' : '' ?>>
+          <span><?= WarehouseUiText::e('Bestellmenge') ?></span>
+          <input type="text" name="manual_order_qty" inputmode="decimal" required placeholder="<?= WarehouseUiText::e('z. B. 120') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
         </label>
         <label class="dg-field dg-field--wide">
-          <span>Notiz (optional)</span>
-          <input type="text" name="manual_order_note" maxlength="500" placeholder="z. B. Jahresvorrat Sonderangebot"<?= !$dbConnected ? ' disabled' : '' ?>>
+          <span><?= WarehouseUiText::e('Notiz (optional)') ?></span>
+          <input type="text" name="manual_order_note" maxlength="500" placeholder="<?= WarehouseUiText::e('z. B. Jahresvorrat Sonderangebot') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
         </label>
         <div class="dg-field dg-field--actions">
-          <button type="submit" name="purchase_list_manual_order" value="1" class="dg-button dg-button--primary"<?= !$dbConnected || $purchaseOrderArticleOptions === [] ? ' disabled' : '' ?>>Als nachbestellt speichern</button>
+          <button type="submit" name="purchase_list_manual_order" value="1" class="dg-button dg-button--primary"<?= !$dbConnected || $purchaseOrderArticleOptions === [] ? ' disabled' : '' ?>><?= WarehouseUiText::e('Als nachbestellt speichern') ?></button>
         </div>
       </form>
       <?php if ($purchaseOrderArticleOptions === []) : ?>
-        <p class="dg-muted">Keine Artikel mit Lagerführung — zuerst unter Katalog anlegen und „Lager führen“ aktivieren.</p>
+        <p class="dg-muted"><?= WarehouseUiText::e('Keine Artikel mit Lagerführung — zuerst unter Katalog anlegen und „Lager führen“ aktivieren.') ?></p>
       <?php endif; ?>
     </div>
   </details>
 
   <details class="dg-collapsible-form" open id="dg-article-ordered-list">
     <summary class="dg-subsection-title dg-collapsible-form__summary">
-      Nachbestellt (<?= $purchaseOrderedCount ?>)
+      <?= WarehouseUiText::e('Nachbestellt (') ?><?= $purchaseOrderedCount ?>)
     </summary>
     <div class="dg-collapsible-form__body">
       <div class="dg-table-wrap">
         <table class="dg-table dg-table--compact">
           <thead>
             <tr>
-              <th>Artikel</th>
-              <th>Bestand / Verfügbar / Min</th>
-              <th>Nachbestellt</th>
-              <th>Shop</th>
+              <th><?= WarehouseUiText::e('Artikel') ?></th>
+              <th><?= WarehouseUiText::e('Bestand / Verfügbar / Min') ?></th>
+              <th><?= WarehouseUiText::e('Nachbestellt') ?></th>
+              <th><?= WarehouseUiText::e('Shop') ?></th>
               <th></th>
             </tr>
           </thead>
           <tbody>
             <?php if ($purchaseListOrdered === []) : ?>
-              <tr><td colspan="5" class="dg-muted">Keine nachbestellten Einträge.</td></tr>
+              <tr><td colspan="5" class="dg-muted"><?= WarehouseUiText::e('Keine nachbestellten Einträge.') ?></td></tr>
             <?php else : ?>
               <?php foreach ($purchaseListOrdered as $pli) : ?>
                 <?php
@@ -410,7 +407,7 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                       <br><small class="dg-muted"><?= View::escape($note) ?></small>
                     <?php endif; ?>
                     <?php if ($extOrderId !== '') : ?>
-                      <br><small class="dg-muted" title="<?= View::escape($extOrderChannel !== '' ? $extOrderChannel : 'externe Bestellreferenz') ?>">Bestellnr.<?= $extOrderChannel === PurchaseListRepository::CHANNEL_AMAZON_BUSINESS ? ' Amazon Business' : '' ?>: <?= View::escape($extOrderId) ?></small>
+                      <br><small class="dg-muted" title="<?= View::escape($extOrderChannel !== '' ? $extOrderChannel : WarehouseUiText::shown('externe Bestellreferenz')) ?>"><?= WarehouseUiText::e('Bestellnr.') ?><?= $extOrderChannel === PurchaseListRepository::CHANNEL_AMAZON_BUSINESS ? WarehouseUiText::e('Amazon Business') : View::escape('') ?>: <?= View::escape($extOrderId) ?></small>
                     <?php endif; ?>
                   </td>
                   <td>
@@ -424,11 +421,11 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                       <input type="hidden" name="list" value="ordered">
                       <input type="hidden" name="purchase_list_id" value="<?= (int) ($pli['id'] ?? 0) ?>">
                       <label class="dg-field dg-field--compact">
-                        <span class="dg-visually-hidden">Nachbestellte Menge</span>
+                        <span class="dg-visually-hidden"><?= WarehouseUiText::e('Nachbestellte Menge') ?></span>
                         <input type="text" name="suggested_qty" inputmode="decimal" value="<?= View::escape($qtyDisplay) ?>" style="width:5.5rem"<?= !$dbConnected ? ' disabled' : '' ?>>
                         <span class="dg-muted"><?= View::escape((string) ($pli['unit'] ?? '')) ?></span>
                       </label>
-                      <button type="submit" name="purchase_list_qty" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Speichern</button>
+                      <button type="submit" name="purchase_list_qty" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Speichern') ?></button>
                     </form>
                   </td>
                   <td>
@@ -443,7 +440,7 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                       <input type="hidden" name="list" value="ordered">
                       <input type="hidden" name="purchase_list_id" value="<?= (int) ($pli['id'] ?? 0) ?>">
-                      <button type="submit" name="purchase_list_done" value="1" class="dg-button dg-button--small" title="Ware eingetroffen"<?= !$dbConnected ? ' disabled' : '' ?>>Erledigt</button>
+                      <button type="submit" name="purchase_list_done" value="1" class="dg-button dg-button--small" title="<?= WarehouseUiText::e('Ware eingetroffen') ?>"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Erledigt') ?></button>
                     </form>
                   </td>
                 </tr>
@@ -458,23 +455,23 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
   <?php $purchaseIgnoredCount = count($purchaseListIgnored); ?>
   <details class="dg-collapsible-form" open id="dg-article-ignored-list">
     <summary class="dg-subsection-title dg-collapsible-form__summary">
-      Ignoriert (<?= $purchaseIgnoredCount ?>)
+      <?= WarehouseUiText::e('Ignoriert (') ?><?= $purchaseIgnoredCount ?>)
     </summary>
     <div class="dg-collapsible-form__body">
-      <p class="dg-lead">Ignorierte Artikel erscheinen nicht wieder auf der Einkaufsliste, bis sie reaktiviert werden.</p>
+      <p class="dg-lead"><?= WarehouseUiText::e('Ignorierte Artikel erscheinen nicht wieder auf der Einkaufsliste, bis sie reaktiviert werden.') ?></p>
       <div class="dg-table-wrap">
         <table class="dg-table dg-table--compact">
           <thead>
             <tr>
-              <th>Artikel</th>
-              <th>Bestand / Verfügbar / Min</th>
-              <th>Grund</th>
+              <th><?= WarehouseUiText::e('Artikel') ?></th>
+              <th><?= WarehouseUiText::e('Bestand / Verfügbar / Min') ?></th>
+              <th><?= WarehouseUiText::e('Grund') ?></th>
               <th></th>
             </tr>
           </thead>
           <tbody>
             <?php if ($purchaseListIgnored === []) : ?>
-              <tr><td colspan="4" class="dg-muted">Keine ignorierten Einträge.</td></tr>
+              <tr><td colspan="4" class="dg-muted"><?= WarehouseUiText::e('Keine ignorierten Einträge.') ?></td></tr>
             <?php else : ?>
               <?php foreach ($purchaseListIgnored as $pli) : ?>
                 <tr>
@@ -492,7 +489,7 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                     <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=ignored') ?>" class="dg-inline-form">
                       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                       <input type="hidden" name="purchase_list_id" value="<?= (int) ($pli['id'] ?? 0) ?>">
-                      <button type="submit" name="purchase_list_restore" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Wieder aktivieren</button>
+                      <button type="submit" name="purchase_list_restore" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Wieder aktivieren') ?></button>
                     </form>
                   </td>
                 </tr>
@@ -534,7 +531,7 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
 
   <details class="dg-collapsible-form" open id="dg-article-catalog-list">
     <summary class="dg-subsection-title dg-collapsible-form__summary">
-      Katalog (<?= $catalogArticleCount ?>)
+      <?= WarehouseUiText::e('Katalog (') ?><?= $catalogArticleCount ?>)
     </summary>
     <div class="dg-collapsible-form__body">
       <form class="dg-search" method="get" action="/app">
@@ -546,14 +543,14 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
           <input type="hidden" name="sort" value="<?= View::escape($catalogSort) ?>">
           <input type="hidden" name="dir" value="<?= View::escape($catalogSortDir) ?>">
         <?php endif; ?>
-        <label class="dg-search__label" for="dg-article-catalog-search">Merkmal suchen</label>
+        <label class="dg-search__label" for="dg-article-catalog-search"><?= WarehouseUiText::e('Merkmal suchen') ?></label>
         <input
           class="dg-search__input"
           type="search"
           id="dg-article-catalog-search"
           name="q"
           value="<?= View::escape($catalogSearchQuery) ?>"
-          placeholder="Nummer, Bezeichnung, GTIN oder Merkmal"
+          placeholder="<?= WarehouseUiText::e('Nummer, Bezeichnung, GTIN oder Merkmal') ?>"
         >
         <?php foreach ($catalogFilterValues as $filterPropertyId => $filterValue) : ?>
           <?php $filterText = trim((string) $filterValue); ?>
@@ -561,9 +558,9 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
             <input type="hidden" name="<?= View::escape(ArticlePropertyRepository::catalogFilterQueryKey((int) $filterPropertyId)) ?>" value="<?= View::escape($filterText) ?>">
           <?php endif; ?>
         <?php endforeach; ?>
-        <button class="dg-button dg-button--primary" type="submit">Suchen</button>
+        <button class="dg-button dg-button--primary" type="submit"><?= WarehouseUiText::e('Suchen') ?></button>
         <?php if ($catalogSearchQuery !== '') : ?>
-          <a class="dg-button" href="<?= View::escape($catalogSearchReset) ?>">Zurücksetzen</a>
+          <a class="dg-button" href="<?= View::escape($catalogSearchReset) ?>"><?= WarehouseUiText::e('Zurücksetzen') ?></a>
         <?php endif; ?>
       </form>
       <?php if ($catalogFilterFields !== []) : ?>
@@ -587,7 +584,7 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                     continue;
                 }
                 $filterType = (string) ($filterField['data_type'] ?? 'text');
-                $filterLabel = (string) ($filterField['label'] ?? 'Merkmal');
+                $filterLabel = (string) ($filterField['label'] ?? WarehouseUiText::shown('Merkmal'));
                 $filterUnit = trim((string) ($filterField['unit'] ?? ''));
                 if ($filterUnit !== '') {
                     $filterLabel .= ' (' . $filterUnit . ')';
@@ -600,13 +597,13 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                 <span><?= View::escape($filterLabel) ?></span>
                 <?php if ($filterType === 'boolean') : ?>
                   <select name="<?= View::escape($filterName) ?>">
-                    <option value="">— alle —</option>
-                    <option value="1"<?= $filterCurrent === '1' ? ' selected' : '' ?>>Ja</option>
-                    <option value="0"<?= $filterCurrent === '0' ? ' selected' : '' ?>>Nein</option>
+                    <option value=""><?= WarehouseUiText::e('— alle —') ?></option>
+                    <option value="1"<?= $filterCurrent === '1' ? ' selected' : '' ?>><?= WarehouseUiText::e('Ja') ?></option>
+                    <option value="0"<?= $filterCurrent === '0' ? ' selected' : '' ?>><?= WarehouseUiText::e('Nein') ?></option>
                   </select>
                 <?php elseif (($filterType === 'select' || $filterType === 'multi_select') && $filterAllowed !== []) : ?>
                   <select name="<?= View::escape($filterName) ?>">
-                    <option value="">— alle —</option>
+                    <option value=""><?= WarehouseUiText::e('— alle —') ?></option>
                     <?php foreach ($filterAllowed as $filterOption) : ?>
                       <?php $filterOptionText = (string) $filterOption; ?>
                       <option value="<?= View::escape($filterOptionText) ?>"<?= $filterCurrent === $filterOptionText ? ' selected' : '' ?>><?= View::escape($filterOptionText) ?></option>
@@ -625,23 +622,23 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
             <?php endforeach; ?>
           </div>
           <div class="dg-form-actions">
-            <button class="dg-button dg-button--primary" type="submit">Merkmal filtern</button>
+            <button class="dg-button dg-button--primary" type="submit"><?= WarehouseUiText::e('Merkmal filtern') ?></button>
             <?php if ($catalogFiltersActive) : ?>
-              <a class="dg-button" href="<?= View::escape($catalogFilterReset) ?>">Filter zurücksetzen</a>
+              <a class="dg-button" href="<?= View::escape($catalogFilterReset) ?>"><?= WarehouseUiText::e('Filter zurücksetzen') ?></a>
             <?php endif; ?>
           </div>
         </form>
       <?php endif; ?>
       <?php if ($catalogSearchNeedsQuery) : ?>
-        <p class="dg-flash dg-flash--warning"><?= View::escape(ArticlePropertyRepository::catalogSearchLimitMessage($catalogSearchMatchCount, $catalogSearchQuery)) ?></p>
+        <p class="dg-flash dg-flash--warning"><?= View::escape(WarehouseUiText::message(ArticlePropertyRepository::catalogSearchLimitMessage($catalogSearchMatchCount, $catalogSearchQuery))) ?></p>
       <?php endif; ?>
-      <nav class="dg-subtabs" aria-label="Katalogfilter">
+      <nav class="dg-subtabs" aria-label="<?= WarehouseUiText::e('Katalogfilter') ?>">
         <?php foreach (['all' => 'Alle', 'service' => 'Leistungen', 'product' => 'Artikel'] as $kindKey => $kindLabel) : ?>
           <a
             href="<?= View::escape($catalogSortQuerySuffix($kindKey)) ?>"
             class="dg-subtabs__link<?= $catalogFilter === $kindKey ? ' is-active' : '' ?>"
             <?= $catalogFilter === $kindKey ? 'aria-current="page"' : '' ?>
-          ><?= View::escape($kindLabel) ?></a>
+          ><?= View::escape(WarehouseUiText::shown($kindLabel)) ?></a>
         <?php endforeach; ?>
       </nav>
 
@@ -666,15 +663,15 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
               ?>
               <?php foreach ($catalogSortHeaders as $sortKey => $sortLabel) : ?>
                 <?php if ($sortKey === '') : ?>
-                  <th><?= View::escape($sortLabel) ?></th>
+                  <th><?= View::escape(WarehouseUiText::shown($sortLabel)) ?></th>
                 <?php else : ?>
                   <?php $ariaSort = $catalogSortAria($sortKey); ?>
                   <th<?= $ariaSort !== null ? ' aria-sort="' . View::escape($ariaSort) . '"' : '' ?>>
                     <a
                       class="dg-table__sort<?= $ariaSort !== null ? ' is-active' : '' ?>"
                       href="<?= View::escape($catalogColumnSortUrl($sortKey)) ?>"
-                      title="Sortierung umschalten"
-                    ><?= View::escape($sortLabel) ?></a>
+                      title="<?= WarehouseUiText::e('Sortierung umschalten') ?>"
+                    ><?= View::escape(WarehouseUiText::shown($sortLabel)) ?></a>
                   </th>
                 <?php endif; ?>
               <?php endforeach; ?>
@@ -685,11 +682,11 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
             <?php if ($calendarArticles === []) : ?>
               <tr><td colspan="12" class="dg-muted"><?php
                 if ($catalogSearchNeedsQuery) {
-                    echo View::escape(ArticlePropertyRepository::catalogSearchLimitMessage($catalogSearchMatchCount, $catalogSearchQuery));
+                    echo View::escape(WarehouseUiText::message(ArticlePropertyRepository::catalogSearchLimitMessage($catalogSearchMatchCount, $catalogSearchQuery)));
                 } elseif ($catalogSearchQuery !== '' || $catalogFiltersActive) {
-                    echo 'Keine Treffer.';
+                    echo WarehouseUiText::e('Keine Treffer.');
                 } else {
-                    echo 'Noch keine Einträge angelegt.';
+                    echo WarehouseUiText::e('Noch keine Einträge angelegt.');
                 }
               ?></td></tr>
             <?php else : ?>
@@ -707,17 +704,17 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                     $showStock = !empty($article['track_stock']);
                   ?>
                   <?php if ($showFixed) : ?>
-                    <span class="dg-badge">Anlage</span><?php if ($showStock) : ?><br><?php endif; ?>
+                    <span class="dg-badge"><?= WarehouseUiText::e('Anlage') ?></span><?php if ($showStock) : ?><br><?php endif; ?>
                   <?php endif; ?>
                   <?php if ($showStock) : ?>
                     <?= View::escape((string) ($article['stock_label'] ?? '')) ?>
                     <?php if ((float) ($article['reserved_qty'] ?? 0) > 0 || (float) ($article['in_transit_qty'] ?? 0) > 0 || (float) ($article['on_order_qty'] ?? 0) > 0) : ?>
-                      <br><small class="dg-muted">Res. <?= View::escape((string) ($article['reserved_label'] ?? '0')) ?>
-                      · Auslief. <?= View::escape((string) ($article['in_transit_label'] ?? '0')) ?>
-                      · Nachbest. <?= View::escape((string) ($article['on_order_label'] ?? '0')) ?>
-                      · Verf. <?= View::escape((string) ($article['available_label'] ?? '')) ?></small>
+                      <br><small class="dg-muted"><?= WarehouseUiText::e('Res.') ?> <?= View::escape((string) ($article['reserved_label'] ?? '0')) ?>
+                      <?= WarehouseUiText::e('· Auslief.') ?> <?= View::escape((string) ($article['in_transit_label'] ?? '0')) ?>
+                      <?= WarehouseUiText::e('· Nachbest.') ?> <?= View::escape((string) ($article['on_order_label'] ?? '0')) ?>
+                      <?= WarehouseUiText::e('· Verf.') ?> <?= View::escape((string) ($article['available_label'] ?? '')) ?></small>
                     <?php endif; ?>
-                    <?php if (!empty($article['is_low_stock'])) : ?> <span class="dg-badge dg-badge--warning">Min.</span><?php endif; ?>
+                    <?php if (!empty($article['is_low_stock'])) : ?> <span class="dg-badge dg-badge--warning"><?= WarehouseUiText::e('Min.') ?></span><?php endif; ?>
                     <?php
                       $reorderUrl = trim((string) ($article['reorder_url'] ?? ''));
                       $reorderLabel = trim((string) ($article['reorder_label'] ?? ''));
@@ -726,13 +723,13 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                       $isLowStock = !empty($article['is_low_stock']);
                     ?>
                     <?php if ($onOrderQty > 0.0005) : ?>
-                      <br><a class="dg-button dg-button--small dg-button--secondary" href="<?= View::escape($catalogBaseUrl . '&list=ordered') ?>" title="Unterwegs — Menge unter Nachbestellt anpassen">Nachbestellt</a>
+                      <br><a class="dg-button dg-button--small dg-button--secondary" href="<?= View::escape($catalogBaseUrl . '&list=ordered') ?>" title="<?= WarehouseUiText::e('Unterwegs — Menge unter Nachbestellt anpassen') ?>"><?= WarehouseUiText::e('Nachbestellt') ?></a>
                     <?php elseif ($isLowStock && $reorderUrl !== '') : ?>
-                      <br><a class="dg-button dg-button--small" href="<?= View::escape($reorderUrl) ?>" target="_blank" rel="noopener" title="<?= View::escape($reorderLabel !== '' ? $reorderLabel : 'Shop') ?>">Nachbestellen</a>
+                      <br><a class="dg-button dg-button--small" href="<?= View::escape($reorderUrl) ?>" target="_blank" rel="noopener" title="<?= View::escape($reorderLabel !== '' ? $reorderLabel : 'Shop') ?>"><?= WarehouseUiText::e('Nachbestellen') ?></a>
                     <?php elseif ($isLowStock && $hasSource) : ?>
-                      <br><small class="dg-muted" title="Shop-URL optional — Chef recherchiert und bestellt manuell">Nachbestellen<?= $reorderLabel !== '' ? ': ' . View::escape($reorderLabel) : '' ?></small>
+                      <br><small class="dg-muted" title="<?= WarehouseUiText::e('Shop-URL optional — Chef recherchiert und bestellt manuell') ?>"><?= WarehouseUiText::e('Nachbestellen') ?><?= $reorderLabel !== '' ? ': ' . View::escape($reorderLabel) : '' ?></small>
                     <?php elseif ($isLowStock) : ?>
-                      <br><small class="dg-muted">Nachbestellen (manuell)</small>
+                      <br><small class="dg-muted"><?= WarehouseUiText::e('Nachbestellen (manuell)') ?></small>
                     <?php endif; ?>
                   <?php elseif (!$showFixed) : ?>—<?php endif; ?></td>
                   <td><?= !empty($article['stock_position_code']) ? View::escape((string) $article['stock_position_code']) : '—' ?></td>
@@ -795,12 +792,12 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                           'property_values' => $article['property_values'] ?? [],
                           'reorder_url' => (string) ($article['reorder_url'] ?? ''),
                       ], JSON_THROW_ON_ERROR)) ?>"
-                    >Bearbeiten</button>
+                    ><?= WarehouseUiText::e('Bearbeiten') ?></button>
                     <form method="post" action="<?= View::escape($catalogBaseUrl) ?>" class="dg-inline-form">
                       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                       <input type="hidden" name="list_kind" value="<?= View::escape($catalogFilter) ?>">
                       <input type="hidden" name="article_id" value="<?= (int) $article['id'] ?>">
-                      <button type="submit" name="articles_delete" value="1" class="dg-button dg-button--danger dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Löschen</button>
+                      <button type="submit" name="articles_delete" value="1" class="dg-button dg-button--danger dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Löschen') ?></button>
                     </form>
                     </div>
                   </td>
@@ -814,7 +811,7 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
   </details>
 
   <details class="dg-collapsible-form" id="dg-article-form-panel">
-    <summary class="dg-subsection-title dg-collapsible-form__summary" id="dg-article-form-title">Neu anlegen</summary>
+    <summary class="dg-subsection-title dg-collapsible-form__summary" id="dg-article-form-title"><?= WarehouseUiText::e('Neu anlegen') ?></summary>
     <div class="dg-collapsible-form__body">
   <form class="dg-form" method="post" action="<?= View::escape($catalogBaseUrl) ?>" id="dg-calendar-article-form">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -823,64 +820,64 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
 
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Art *</span>
+        <span><?= WarehouseUiText::e('Art *') ?></span>
         <select name="catalog_kind" id="dg_article_catalog_kind" required<?= !$dbConnected ? ' disabled' : '' ?>>
           <?php foreach ($catalogKinds as $kindKey => $kindLabel) : ?>
-            <option value="<?= View::escape($kindKey) ?>"<?= $kindKey === $suggestedKind ? ' selected' : '' ?>><?= View::escape($kindLabel) ?></option>
+            <option value="<?= View::escape($kindKey) ?>"<?= $kindKey === $suggestedKind ? ' selected' : '' ?>><?= View::escape(WarehouseUiText::shown($kindLabel)) ?></option>
           <?php endforeach; ?>
         </select>
       </label>
       <label class="dg-field">
-        <span>Artikelnummer *</span>
+        <span><?= WarehouseUiText::e('Artikelnummer *') ?></span>
         <input type="text" name="article_number" id="dg_article_number" value="<?= View::escape($suggestedNumber) ?>" required<?= !$dbConnected ? ' disabled' : '' ?>>
       </label>
       <label class="dg-field">
-        <span>EAN / Strichcode (GTIN)</span>
+        <span><?= WarehouseUiText::e('EAN / Strichcode (GTIN)') ?></span>
         <input type="text" name="gtin" id="dg_article_gtin" inputmode="numeric"<?= !$dbConnected ? ' disabled' : '' ?>>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Bezeichnung *</span>
+        <span><?= WarehouseUiText::e('Bezeichnung *') ?></span>
         <input type="text" name="title" id="dg_article_title" required<?= !$dbConnected ? ' disabled' : '' ?>>
       </label>
       <label class="dg-field">
-        <span>Einheit *</span>
+        <span><?= WarehouseUiText::e('Einheit *') ?></span>
         <select name="unit" id="dg_article_unit" required<?= !$dbConnected ? ' disabled' : '' ?>>
           <?php foreach ($units as $unit) : ?>
-            <option value="<?= View::escape($unit) ?>"<?= $unit === 'Stück' ? ' selected' : '' ?>><?= View::escape($unit) ?></option>
+            <option value="<?= View::escape($unit) ?>"<?= $unit === 'Stück' ? ' selected' : '' ?>><?= View::escape(WarehouseUiText::shown($unit)) ?></option>
           <?php endforeach; ?>
         </select>
-        <small class="dg-field-hint">Liste unter <a href="<?= View::escape(SettingsRegistry::tabUrl('einheiten')) ?>">Einstellungen → Einheiten</a>.</small>
+        <small class="dg-field-hint"><?= WarehouseUiText::e('Liste unter') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('einheiten')) ?>"><?= WarehouseUiText::e('Einstellungen → Einheiten') ?></a>.</small>
       </label>
       <label class="dg-field">
-        <span>Steuer *</span>
+        <span><?= WarehouseUiText::e('Steuer *') ?></span>
         <select name="tax_type" id="dg_article_tax_type" required<?= !$dbConnected ? ' disabled' : '' ?>>
           <?php foreach ($taxTypes as $key => $label) : ?>
-            <option value="<?= View::escape($key) ?>"<?= $key === 'ust19' ? ' selected' : '' ?>><?= View::escape($label) ?></option>
+            <option value="<?= View::escape($key) ?>"<?= $key === 'ust19' ? ' selected' : '' ?>><?= View::escape(WarehouseUiText::shown($label)) ?></option>
           <?php endforeach; ?>
         </select>
       </label>
       <label class="dg-field">
-        <span>Preis (brutto) *</span>
+        <span><?= WarehouseUiText::e('Preis (brutto) *') ?></span>
         <input type="text" name="price_gross" id="dg_article_price" inputmode="decimal" placeholder="0,00" required<?= !$dbConnected ? ' disabled' : '' ?>>
       </label>
       <label class="dg-field">
-        <span id="dg_article_work_label">Arbeitszeit<?= $suggestedKind === CalendarArticleCatalog::KIND_SERVICE ? ' *' : '' ?></span>
+        <span id="dg_article_work_label"><?= WarehouseUiText::e('Arbeitszeit') ?><?= $suggestedKind === CalendarArticleCatalog::KIND_SERVICE ? ' *' : '' ?></span>
         <select name="work_minutes" id="dg_article_work_minutes"<?= $suggestedKind === CalendarArticleCatalog::KIND_SERVICE ? ' required' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
-          <option value="0"<?= $suggestedKind === CalendarArticleCatalog::KIND_PRODUCT ? ' selected' : '' ?>>— keine —</option>
+          <option value="0"<?= $suggestedKind === CalendarArticleCatalog::KIND_PRODUCT ? ' selected' : '' ?>><?= WarehouseUiText::e('— keine —') ?></option>
           <?php foreach ($presets as $minutes) : ?>
-            <option value="<?= (int) $minutes ?>"<?= $suggestedKind === CalendarArticleCatalog::KIND_SERVICE && $minutes === 30 ? ' selected' : '' ?>><?= View::escape(CalendarArticleRepository::formatDuration($minutes)) ?></option>
+            <option value="<?= (int) $minutes ?>"<?= $suggestedKind === CalendarArticleCatalog::KIND_SERVICE && $minutes === 30 ? ' selected' : '' ?>><?= View::escape(WarehouseUiText::message(CalendarArticleRepository::formatDuration($minutes))) ?></option>
           <?php endforeach; ?>
-          <option value="__custom__">— Eigene Dauer —</option>
+          <option value="__custom__"><?= WarehouseUiText::e('— Eigene Dauer —') ?></option>
         </select>
       </label>
       <label class="dg-field" id="dg_article_custom_minutes_wrap" hidden>
-        <span>Eigene Dauer (Minuten)</span>
+        <span><?= WarehouseUiText::e('Eigene Dauer (Minuten)') ?></span>
         <input type="number" name="custom_work_minutes" id="dg_article_custom_minutes" min="1" max="1440" step="1"<?= !$dbConnected ? ' disabled' : '' ?>>
       </label>
       <label class="dg-field">
-        <span id="dg_article_area_label">Bereich<?= $staffMode && $suggestedKind === CalendarArticleCatalog::KIND_SERVICE ? ' *' : '' ?></span>
+        <span id="dg_article_area_label"><?= WarehouseUiText::e('Bereich') ?><?= $staffMode && $suggestedKind === CalendarArticleCatalog::KIND_SERVICE ? ' *' : '' ?></span>
         <select name="area_id" id="dg_article_area"<?= $staffMode && $suggestedKind === CalendarArticleCatalog::KIND_SERVICE ? ' required' : '' ?><?= $staffMode ? ' data-staff-required="1"' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
-          <option value="0">— Kein Bereich —</option>
+          <option value="0"><?= WarehouseUiText::e('— Kein Bereich —') ?></option>
           <?php foreach ($calendarAreas as $area) : ?>
             <?php if (empty($area['is_active'])) { continue; } ?>
             <option value="<?= (int) $area['id'] ?>"><?= View::escape((string) $area['name']) ?></option>
@@ -888,166 +885,164 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
         </select>
       </label>
       <label class="dg-field">
-        <span>Reihenfolge</span>
+        <span><?= WarehouseUiText::e('Reihenfolge') ?></span>
         <input type="number" name="sort_order" id="dg_article_sort" min="0" value="0"<?= !$dbConnected ? ' disabled' : '' ?>>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Beschreibung</span>
+        <span><?= WarehouseUiText::e('Beschreibung') ?></span>
         <textarea name="description" id="dg_article_description" rows="2"<?= !$dbConnected ? ' disabled' : '' ?>></textarea>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Interne Notiz</span>
+        <span><?= WarehouseUiText::e('Interne Notiz') ?></span>
         <textarea name="note" id="dg_article_note" rows="2"<?= !$dbConnected ? ' disabled' : '' ?>></textarea>
       </label>
       <label class="dg-field">
-        <span>Garantie / Gewährleistung</span>
+        <span><?= WarehouseUiText::e('Garantie / Gewährleistung') ?></span>
         <select name="warranty_kind" id="dg_article_warranty_kind"<?= !$dbConnected ? ' disabled' : '' ?>>
           <?php foreach (ArticleWarranty::kindOptions() as $wKey => $wLabel) : ?>
-            <option value="<?= View::escape($wKey) ?>"<?= $wKey === ArticleWarranty::KIND_NONE ? ' selected' : '' ?>><?= View::escape($wLabel) ?></option>
+            <option value="<?= View::escape($wKey) ?>"<?= $wKey === ArticleWarranty::KIND_NONE ? ' selected' : '' ?>><?= View::escape(WarehouseUiText::shown($wLabel)) ?></option>
           <?php endforeach; ?>
         </select>
-        <small class="dg-field-hint"><?= View::escape(ArticleWarranty::hint()) ?></small>
+        <small class="dg-field-hint"><?= View::escape(WarehouseUiText::shown(ArticleWarranty::hint())) ?></small>
       </label>
       <label class="dg-field">
-        <span>Dauer (Monate)</span>
+        <span><?= WarehouseUiText::e('Dauer (Monate)') ?></span>
         <input type="number" name="warranty_months" id="dg_article_warranty_months" min="0" max="1200" value="0"<?= !$dbConnected ? ' disabled' : '' ?>>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Garantie-/Gewährleistungsbeschreibung</span>
-        <textarea name="warranty_text" id="dg_article_warranty_text" rows="2" placeholder="Was und wie lange gilt — für Reklamation sofort sichtbar"<?= !$dbConnected ? ' disabled' : '' ?>></textarea>
+        <span><?= WarehouseUiText::e('Garantie-/Gewährleistungsbeschreibung') ?></span>
+        <textarea name="warranty_text" id="dg_article_warranty_text" rows="2" placeholder="<?= WarehouseUiText::e('Was und wie lange gilt — für Reklamation sofort sichtbar') ?>"<?= !$dbConnected ? ' disabled' : '' ?>></textarea>
       </label>
       <div class="dg-field dg-field--wide" id="dg_article_kennung_fields">
         <fieldset class="dg-fieldset">
-          <legend>Klassifikation</legend>
-          <p class="dg-field-hint">Optional. Stammdaten, keine Zollanmeldung. Ersetzt weder GTIN noch Lieferantennummer.</p>
+          <legend><?= WarehouseUiText::e('Klassifikation') ?></legend>
+          <p class="dg-field-hint"><?= WarehouseUiText::e('Optional. Stammdaten, keine Zollanmeldung. Ersetzt weder GTIN noch Lieferantennummer.') ?></p>
           <div class="dg-form-grid">
             <label class="dg-field">
-              <span>Klassifikationssystem</span>
+              <span><?= WarehouseUiText::e('Klassifikationssystem') ?></span>
               <select name="class_system" id="dg_article_class_system"<?= !$dbConnected ? ' disabled' : '' ?>>
-                <option value="">— keine —</option>
-                <option value="gpc">GS1 GPC</option>
-                <option value="unspsc">UNSPSC</option>
-                <option value="etim">ETIM</option>
-                <option value="eclass">eCl@ss</option>
-                <option value="schema">Schema.org</option>
-                <option value="eigen">Eigene Klassifikation</option>
+                <option value=""><?= WarehouseUiText::e('— keine —') ?></option>
+                <option value="gpc"><?= WarehouseUiText::e('GS1 GPC') ?></option>
+                <option value="unspsc"><?= WarehouseUiText::e('UNSPSC') ?></option>
+                <option value="etim"><?= WarehouseUiText::e('ETIM') ?></option>
+                <option value="eclass"><?= WarehouseUiText::e('eCl@ss') ?></option>
+                <option value="schema"><?= WarehouseUiText::e('Schema.org') ?></option>
+                <option value="eigen"><?= WarehouseUiText::e('Eigene Klassifikation') ?></option>
               </select>
             </label>
             <label class="dg-field">
-              <span>Klassifikationscode</span>
+              <span><?= WarehouseUiText::e('Klassifikationscode') ?></span>
               <input type="text" name="class_code" id="dg_article_class_code" maxlength="64"<?= !$dbConnected ? ' disabled' : '' ?>>
             </label>
             <label class="dg-field dg-field--wide">
-              <span>Klassifikationsbezeichnung</span>
+              <span><?= WarehouseUiText::e('Klassifikationsbezeichnung') ?></span>
               <input type="text" name="class_label" id="dg_article_class_label" maxlength="191"<?= !$dbConnected ? ' disabled' : '' ?>>
             </label>
             <label class="dg-field">
-              <span>Zolltarifnummer</span>
+              <span><?= WarehouseUiText::e('Zolltarifnummer') ?></span>
               <input type="text" name="hs_code" id="dg_article_hs_code" maxlength="16"<?= !$dbConnected ? ' disabled' : '' ?>>
             </label>
             <label class="dg-field">
-              <span>Ursprungsland</span>
-              <input type="text" name="origin_country" id="dg_article_origin_country" maxlength="2" placeholder="z. B. DE"<?= !$dbConnected ? ' disabled' : '' ?>>
-              <small class="dg-field-hint">Zwei Buchstaben, leer erlaubt.</small>
+              <span><?= WarehouseUiText::e('Ursprungsland') ?></span>
+              <input type="text" name="origin_country" id="dg_article_origin_country" maxlength="2" placeholder="<?= WarehouseUiText::e('z. B. DE') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
+              <small class="dg-field-hint"><?= WarehouseUiText::e('Zwei Buchstaben, leer erlaubt.') ?></small>
             </label>
             <label class="dg-field">
-              <span>Herstellernummer</span>
+              <span><?= WarehouseUiText::e('Herstellernummer') ?></span>
               <input type="text" name="manufacturer_sku" id="dg_article_manufacturer_sku" maxlength="64"<?= !$dbConnected ? ' disabled' : '' ?>>
             </label>
           </div>
         </fieldset>
       </div>
       <label class="dg-field dg-field--checkbox">
-        <span><input type="checkbox" name="is_active" id="dg_article_active" value="1" checked<?= !$dbConnected ? ' disabled' : '' ?>> Eintrag ist aktiv</span>
+        <span><input type="checkbox" name="is_active" id="dg_article_active" value="1" checked<?= !$dbConnected ? ' disabled' : '' ?>> <?= WarehouseUiText::e('Eintrag ist aktiv') ?></span>
       </label>
       <label class="dg-field dg-field--checkbox">
-        <span><input type="checkbox" name="price_list_online" id="dg_article_price_list_online" value="1" checked<?= !$dbConnected ? ' disabled' : '' ?>> Preisliste Online</span>
-        <small class="dg-field-hint">Wenn nicht gesetzt, erscheint der Eintrag nicht in der Preisliste auf der Website.</small>
+        <span><input type="checkbox" name="price_list_online" id="dg_article_price_list_online" value="1" checked<?= !$dbConnected ? ' disabled' : '' ?>> <?= WarehouseUiText::e('Preisliste Online') ?></span>
+        <small class="dg-field-hint"><?= WarehouseUiText::e('Wenn nicht gesetzt, erscheint der Eintrag nicht in der Preisliste auf der Website.') ?></small>
       </label>
       <div class="dg-field dg-field--wide" id="dg_article_stock_fields" hidden>
         <fieldset class="dg-fieldset">
-          <legend>Lager (nur Artikel)</legend>
+          <legend><?= WarehouseUiText::e('Lager (nur Artikel)') ?></legend>
           <label class="dg-field dg-field--checkbox">
-            <span><input type="checkbox" name="track_stock" id="dg_article_track_stock" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> Lager führen</span>
+            <span><input type="checkbox" name="track_stock" id="dg_article_track_stock" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> <?= WarehouseUiText::e('Lager führen') ?></span>
           </label>
           <label class="dg-field" id="dg_article_initial_stock_wrap">
-            <span>Anfangsbestand (nur neu)</span>
+            <span><?= WarehouseUiText::e('Anfangsbestand (nur neu)') ?></span>
             <input type="text" name="initial_stock" id="dg_article_initial_stock" inputmode="decimal" placeholder="0"<?= !$dbConnected ? ' disabled' : '' ?>>
           </label>
           <label class="dg-field">
-            <span>Mindestbestand</span>
+            <span><?= WarehouseUiText::e('Mindestbestand') ?></span>
             <input type="text" name="min_stock" id="dg_article_min_stock" inputmode="decimal" placeholder="0"<?= !$dbConnected ? ' disabled' : '' ?>>
           </label>
           <p class="dg-field-hint dg-field--wide" id="dg_article_stock_availability" hidden>
-            Bestand / Reserviert / In Auslieferung / Nachbestellt / Verfügbar erscheinen nach dem Speichern in der Liste.
-            Angebot &amp; AB reservieren ab Status <strong>Versendet</strong> oder <strong>Angenommen</strong> (ohne Bestand abzubuchen).
-            „Bestellen“ auf der Einkaufsliste markiert Nachbestellt (unterwegs), bis die Ware mit „Erledigt“ bzw. Wareneingang ankommt.
+            <?= WarehouseUiText::e('Bestand / Reserviert / In Auslieferung / Nachbestellt / Verfügbar erscheinen nach dem Speichern in der Liste. Angebot & AB reservieren ab Status') ?> <strong><?= WarehouseUiText::e('Versendet') ?></strong> <?= WarehouseUiText::e('oder') ?> <strong><?= WarehouseUiText::e('Angenommen') ?></strong> <?= WarehouseUiText::e('(ohne Bestand abzubuchen). „Bestellen“ auf der Einkaufsliste markiert Nachbestellt (unterwegs), bis die Ware mit „Erledigt“ bzw. Wareneingang ankommt.') ?>
           </p>
-          <p class="dg-field-hint dg-field--wide">Stammdaten unter <a href="<?= View::escape(SettingsRegistry::tabUrl('lager-struktur')) ?>">Einstellungen → Lagerstruktur</a>.</p>
+          <p class="dg-field-hint dg-field--wide"><?= WarehouseUiText::e('Stammdaten unter') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('lager-struktur')) ?>"><?= WarehouseUiText::e('Einstellungen → Lagerstruktur') ?></a>.</p>
           <label class="dg-field">
-            <span>Lagerort</span>
+            <span><?= WarehouseUiText::e('Lagerort') ?></span>
             <select name="stock_location_id" id="dg_article_stock_location"<?= !$dbConnected ? ' disabled' : '' ?>>
-              <option value="">— optional —</option>
+              <option value=""><?= WarehouseUiText::e('— optional —') ?></option>
               <?php foreach ($stockLocationOptions as $opt) : ?>
                 <option value="<?= (int) $opt['id'] ?>"><?= View::escape($opt['label']) ?></option>
               <?php endforeach; ?>
             </select>
           </label>
           <label class="dg-field">
-            <span>Halle</span>
+            <span><?= WarehouseUiText::e('Halle') ?></span>
             <select name="stock_hall_id" id="dg_article_stock_hall"<?= !$dbConnected ? ' disabled' : '' ?>>
-              <option value="">— optional —</option>
+              <option value=""><?= WarehouseUiText::e('— optional —') ?></option>
             </select>
           </label>
           <label class="dg-field">
-            <span>Regal / Stellplätze</span>
+            <span><?= WarehouseUiText::e('Regal / Stellplätze') ?></span>
             <select name="stock_shelf_id" id="dg_article_stock_shelf"<?= !$dbConnected ? ' disabled' : '' ?>>
-              <option value="">— optional —</option>
+              <option value=""><?= WarehouseUiText::e('— optional —') ?></option>
             </select>
           </label>
           <label class="dg-field">
-            <span>Platz</span>
+            <span><?= WarehouseUiText::e('Platz') ?></span>
             <select name="stock_place_id" id="dg_article_stock_place"<?= !$dbConnected ? ' disabled' : '' ?>>
-              <option value="">— optional —</option>
+              <option value=""><?= WarehouseUiText::e('— optional —') ?></option>
             </select>
           </label>
           <label class="dg-field">
-            <span>Platz-Modus</span>
+            <span><?= WarehouseUiText::e('Platz-Modus') ?></span>
             <select name="stock_place_mode" id="dg_article_stock_place_mode"<?= !$dbConnected ? ' disabled' : '' ?>>
-              <option value="flexible">flexibel (Platz bei Einnahme)</option>
-              <option value="fixed">fest (Ein-/Ausgang nur hier)</option>
+              <option value="flexible"><?= WarehouseUiText::e('flexibel (Platz bei Einnahme)') ?></option>
+              <option value="fixed"><?= WarehouseUiText::e('fest (Ein-/Ausgang nur hier)') ?></option>
             </select>
           </label>
           <p class="dg-field dg-field--wide dg-field-hint" id="dg_article_stock_position_preview" hidden>
-            Positionscode: <strong id="dg_article_stock_position_code">—</strong>
+            <?= WarehouseUiText::e('Positionscode:') ?> <strong id="dg_article_stock_position_code">—</strong>
           </p>
-          <p class="dg-field-hint">Positionscode = Ort-Halle-Regal-Platz. Feste Plätze erfordern einen konkreten Stellplatz. Bestandsänderungen aus Belegen unter <a href="/app?page=lager">Lager</a>.</p>
+          <p class="dg-field-hint"><?= WarehouseUiText::e('Positionscode = Ort-Halle-Regal-Platz. Feste Plätze erfordern einen konkreten Stellplatz. Bestandsänderungen aus Belegen unter') ?> <a href="/app?page=lager"><?= WarehouseUiText::e('Lager') ?></a>.</p>
           <div id="dg_article_lot_flags" class="dg-field dg-field--wide">
             <label class="dg-field dg-field--checkbox">
-              <span><input type="checkbox" name="track_lot" id="dg_article_track_lot" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> Charge führen</span>
+              <span><input type="checkbox" name="track_lot" id="dg_article_track_lot" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> <?= WarehouseUiText::e('Charge führen') ?></span>
             </label>
             <label class="dg-field dg-field--checkbox">
-              <span><input type="checkbox" name="track_serial" id="dg_article_track_serial" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> Seriennummer führen</span>
+              <span><input type="checkbox" name="track_serial" id="dg_article_track_serial" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> <?= WarehouseUiText::e('Seriennummer führen') ?></span>
             </label>
             <label class="dg-field dg-field--checkbox">
-              <span><input type="checkbox" name="track_expiry" id="dg_article_track_expiry" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> Mindesthaltbarkeit (MHD) beachten</span>
+              <span><input type="checkbox" name="track_expiry" id="dg_article_track_expiry" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> <?= WarehouseUiText::e('Mindesthaltbarkeit (MHD) beachten') ?></span>
             </label>
             <p class="dg-field-hint dg-field--wide"><?= View::escape(StockLotService::flagsHint()) ?></p>
           </div>
           <div id="dg_article_stock_lots_wrap" class="dg-field dg-field--wide" hidden>
-            <p class="dg-field-hint">Vorhandene Chargen / Serien (nur Anzeige — buchen unter Lager):</p>
+            <p class="dg-field-hint"><?= WarehouseUiText::e('Vorhandene Chargen / Serien (nur Anzeige — buchen unter Lager):') ?></p>
             <div class="dg-table-wrap">
               <table class="dg-table dg-table--compact" id="dg_article_stock_lots_table">
                 <thead>
                   <tr>
-                    <th>Art</th>
-                    <th>Nummer</th>
-                    <th>MHD</th>
-                    <th>Bestand</th>
+                    <th><?= WarehouseUiText::e('Art') ?></th>
+                    <th><?= WarehouseUiText::e('Nummer') ?></th>
+                    <th><?= WarehouseUiText::e('MHD') ?></th>
+                    <th><?= WarehouseUiText::e('Bestand') ?></th>
                   </tr>
                 </thead>
                 <tbody id="dg_article_stock_lots_body">
-                  <tr><td colspan="4" class="dg-muted">Keine Einträge.</td></tr>
+                  <tr><td colspan="4" class="dg-muted"><?= WarehouseUiText::e('Keine Einträge.') ?></td></tr>
                 </tbody>
               </table>
             </div>
@@ -1058,47 +1053,47 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
 
       <div class="dg-field dg-field--wide" id="dg_article_fixed_asset_fields" hidden>
         <fieldset class="dg-fieldset">
-          <legend>Anlagevermögen</legend>
+          <legend><?= WarehouseUiText::e('Anlagevermögen') ?></legend>
           <label class="dg-field dg-field--checkbox">
-            <span><input type="checkbox" name="is_fixed_asset" id="dg_article_is_fixed_asset" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> Als Anlagevermögen führen</span>
+            <span><input type="checkbox" name="is_fixed_asset" id="dg_article_is_fixed_asset" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> <?= WarehouseUiText::e('Als Anlagevermögen führen') ?></span>
             <small class="dg-field-hint"><?= View::escape($fixedAssetRoleHint) ?></small>
           </label>
           <label class="dg-field">
-            <span>AfA-Typ (Vorschlag)</span>
+            <span><?= WarehouseUiText::e('AfA-Typ (Vorschlag)') ?></span>
             <select name="fixed_asset_afa_preset" id="dg_article_afa_preset"<?= !$dbConnected ? ' disabled' : '' ?>>
-              <option value="">— optional —</option>
+              <option value=""><?= WarehouseUiText::e('— optional —') ?></option>
               <?php foreach ($afaPresets as $preset) : ?>
                 <option
                   value="<?= View::escape((string) ($preset['id'] ?? '')) ?>"
                   data-useful-life="<?= (int) ($preset['useful_life_years'] ?? 0) ?>"
-                ><?= View::escape((string) ($preset['label'] ?? '')) ?> (<?= (int) ($preset['useful_life_years'] ?? 0) ?> J.)</option>
+                ><?= View::escape((string) ($preset['label'] ?? '')) ?> (<?= (int) ($preset['useful_life_years'] ?? 0) ?> <?= WarehouseUiText::e('J.)') ?></option>
               <?php endforeach; ?>
             </select>
           </label>
           <label class="dg-field">
-            <span>Nutzungsdauer (Jahre)</span>
-            <input type="number" name="fixed_asset_useful_life_years" id="dg_article_useful_life" min="1" max="100" placeholder="optional"<?= !$dbConnected ? ' disabled' : '' ?>>
-            <small class="dg-field-hint">Leer = Vorschlag aus AfA-Typ. Noch keine Abschreibungsbuchung — nur Stammdaten für späteres Anlagenbuch.</small>
+            <span><?= WarehouseUiText::e('Nutzungsdauer (Jahre)') ?></span>
+            <input type="number" name="fixed_asset_useful_life_years" id="dg_article_useful_life" min="1" max="100" placeholder="<?= WarehouseUiText::e('optional') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
+            <small class="dg-field-hint"><?= WarehouseUiText::e('Leer = Vorschlag aus AfA-Typ. Noch keine Abschreibungsbuchung — nur Stammdaten für späteres Anlagenbuch.') ?></small>
           </label>
         </fieldset>
       </div>
 
       <div class="dg-field dg-field--wide" id="dg_article_variant_fields" hidden>
         <fieldset class="dg-fieldset">
-          <legend>Variante</legend>
+          <legend><?= WarehouseUiText::e('Variante') ?></legend>
           <p class="dg-field-hint"><?= View::escape($variantHint) ?></p>
           <label class="dg-field">
-            <span>Eltern-Artikel</span>
+            <span><?= WarehouseUiText::e('Eltern-Artikel') ?></span>
             <select name="variant_parent_id" id="dg_article_variant_parent"<?= !$dbConnected ? ' disabled' : '' ?>>
-              <option value="">— kein Eltern-Artikel —</option>
+              <option value=""><?= WarehouseUiText::e('— kein Eltern-Artikel —') ?></option>
               <?php foreach ($variantParentOptions as $parentOpt) : ?>
                 <option value="<?= (int) ($parentOpt['id'] ?? 0) ?>"><?= View::escape((string) ($parentOpt['label'] ?? '')) ?></option>
               <?php endforeach; ?>
             </select>
           </label>
           <label class="dg-field">
-            <span>Varianten-Bezeichnung</span>
-            <input type="text" name="variant_label" id="dg_article_variant_label" maxlength="80" placeholder="z. B. Größe M / blau"<?= !$dbConnected ? ' disabled' : '' ?>>
+            <span><?= WarehouseUiText::e('Varianten-Bezeichnung') ?></span>
+            <input type="text" name="variant_label" id="dg_article_variant_label" maxlength="80" placeholder="<?= WarehouseUiText::e('z. B. Größe M / blau') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
           </label>
           <script type="application/json" id="dg-variant-parent-options"><?= $variantParentOptionsJson ?></script>
         </fieldset>
@@ -1106,26 +1101,26 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
 
       <div class="dg-field dg-field--wide" id="dg_article_pack_unit_fields" hidden>
         <fieldset class="dg-fieldset">
-          <legend>Verpackungskette / Verkaufseinheiten</legend>
+          <legend><?= WarehouseUiText::e('Verpackungskette / Verkaufseinheiten') ?></legend>
           <input type="hidden" name="pack_units_present" value="1">
           <p class="dg-field-hint"><?= View::escape($packUnitHint) ?></p>
           <div id="dg-pack-units-list" class="dg-pack-units"></div>
           <div class="dg-btn-row dg-mt-2">
-            <button type="button" class="dg-button dg-button--small" id="dg-pack-unit-add"<?= !$dbConnected ? ' disabled' : '' ?>>+ Einheit</button>
+            <button type="button" class="dg-button dg-button--small" id="dg-pack-unit-add"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('+ Einheit') ?></button>
           </div>
           <div class="dg-mt-3" id="dg_article_pack_suggestion">
-            <p class="dg-field-hint">Vorschlag aus der gespeicherten Verpackungskette. Er legt keine Einheit an und bucht keinen Bestand.</p>
-            <p class="dg-muted" id="dg-pack-suggestion-empty">Nur die Lagereinheit ist da.</p>
+            <p class="dg-field-hint"><?= WarehouseUiText::e('Vorschlag aus der gespeicherten Verpackungskette. Er legt keine Einheit an und bucht keinen Bestand.') ?></p>
+            <p class="dg-muted" id="dg-pack-suggestion-empty"><?= WarehouseUiText::e('Nur die Lagereinheit ist da.') ?></p>
             <p class="dg-field-hint" id="dg-pack-suggestion-shipping" hidden></p>
             <div class="dg-table-wrap" id="dg-pack-suggestion-table-wrap" hidden>
               <table class="dg-table dg-table--compact">
                 <thead>
                   <tr>
-                    <th>Pack-Einheit</th>
-                    <th>Anzahl</th>
-                    <th>Kette</th>
-                    <th>Gewicht</th>
-                    <th>Maße</th>
+                    <th><?= WarehouseUiText::e('Pack-Einheit') ?></th>
+                    <th><?= WarehouseUiText::e('Anzahl') ?></th>
+                    <th><?= WarehouseUiText::e('Kette') ?></th>
+                    <th><?= WarehouseUiText::e('Gewicht') ?></th>
+                    <th><?= WarehouseUiText::e('Maße') ?></th>
                   </tr>
                 </thead>
                 <tbody id="dg-pack-suggestion-body"></tbody>
@@ -1137,10 +1132,10 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
 
       <div class="dg-field dg-field--wide" id="dg_article_purchase_fields" hidden>
         <fieldset class="dg-fieldset">
-          <legend>Einkaufsquellen (Lieferant / Shop)</legend>
-          <p class="dg-field-hint">Mehrere Quellen möglich. Unter <strong>Firma / Lieferant</strong> erscheinen Kontakte mit Anrede „Firma“ bzw. Firmennamen (CRM-Rolle ist meist „Kunde“). Shop-URL ist optional — Chef kann recherchieren und manuell bestellen. Bei Amazon Business die ASIN unter Lieferanten-Artikelnr. eintragen (bevorzugte Quelle). Mindestmenge, Lieferzeit und Bestelleinheit sind optional. Leer bleibt leer. Die Einkaufsliste beginnt beim Mindestbestand. Die Mindestmenge der Quelle hebt den Vorschlag an, wenn sie größer ist. Die Lieferzeit wird nur angezeigt.</p>
+          <legend><?= WarehouseUiText::e('Einkaufsquellen (Lieferant / Shop)') ?></legend>
+          <p class="dg-field-hint"><?= WarehouseUiText::e('Mehrere Quellen möglich. Unter') ?> <strong><?= WarehouseUiText::e('Firma / Lieferant') ?></strong> <?= WarehouseUiText::e('erscheinen Kontakte mit Anrede „Firma“ bzw. Firmennamen (CRM-Rolle ist meist „Kunde“). Shop-URL ist optional — Chef kann recherchieren und manuell bestellen. Bei Amazon Business die ASIN unter Lieferanten-Artikelnr. eintragen (bevorzugte Quelle). Mindestmenge, Lieferzeit und Bestelleinheit sind optional. Leer bleibt leer. Die Einkaufsliste beginnt beim Mindestbestand. Die Mindestmenge der Quelle hebt den Vorschlag an, wenn sie größer ist. Die Lieferzeit wird nur angezeigt.') ?></p>
           <div id="dg-purchase-sources-list" class="dg-purchase-sources"></div>
-          <button type="button" class="dg-button dg-button--small" id="dg-purchase-source-add"<?= !$dbConnected ? ' disabled' : '' ?>>+ Einkaufsquelle</button>
+          <button type="button" class="dg-button dg-button--small" id="dg-purchase-source-add"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('+ Einkaufsquelle') ?></button>
           <script type="application/json" id="dg-supplier-options"><?= $supplierOptionsJson ?></script>
         </fieldset>
       </div>
@@ -1148,9 +1143,9 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
       <div class="dg-field dg-field--wide" id="dg_article_property_fields">
         <input type="hidden" name="property_values_present" value="1">
         <?php if ($articlePropertyFormGroups === []) : ?>
-          <p class="dg-muted" id="dg-article-property-empty">Keine aktiven Merkmal-Gruppen. Aktiviere oben eine Gruppe, damit die Felder hier erscheinen.</p>
+          <p class="dg-muted" id="dg-article-property-empty"><?= WarehouseUiText::e('Keine aktiven Merkmal-Gruppen. Aktiviere oben eine Gruppe, damit die Felder hier erscheinen.') ?></p>
         <?php else : ?>
-          <p class="dg-field-hint dg-mb-3" id="dg-article-property-hint">Felder mit * müssen ausgefüllt werden.</p>
+          <p class="dg-field-hint dg-mb-3" id="dg-article-property-hint"><?= WarehouseUiText::e('Felder mit * müssen ausgefüllt werden.') ?></p>
           <?php foreach ($articlePropertyFormGroups as $formGroup) : ?>
             <fieldset class="dg-fieldset dg-mb-4" data-property-group="<?= (int) ($formGroup['id'] ?? 0) ?>">
               <legend><?= View::escape((string) ($formGroup['label'] ?? 'Merkmale')) ?></legend>
@@ -1218,7 +1213,7 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                         <?= $requiredAttr ?>
                         <?= !$dbConnected ? ' disabled' : '' ?>
                       >
-                        <option value="">— bitte wählen —</option>
+                        <option value=""><?= WarehouseUiText::e('— bitte wählen —') ?></option>
                         <?php foreach ($allowed as $option) : ?>
                           <option value="<?= View::escape((string) $option) ?>"><?= View::escape((string) $option) ?></option>
                         <?php endforeach; ?>
@@ -1286,48 +1281,45 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
     </div>
 
     <div class="dg-form-actions">
-      <button type="submit" name="articles_save" value="1" class="dg-button dg-button--primary" id="dg-article-submit"<?= !$dbConnected ? ' disabled' : '' ?>>Speichern</button>
-      <button type="button" class="dg-button" id="dg-article-cancel" hidden>Abbrechen</button>
+      <button type="submit" name="articles_save" value="1" class="dg-button dg-button--primary" id="dg-article-submit"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Speichern') ?></button>
+      <button type="button" class="dg-button" id="dg-article-cancel" hidden><?= WarehouseUiText::e('Abbrechen') ?></button>
     </div>
   </form>
     </div>
   </details>
 
   <details class="dg-collapsible-form" id="dg-article-import-panel">
-    <summary class="dg-subsection-title dg-collapsible-form__summary">Import aus Datei</summary>
+    <summary class="dg-subsection-title dg-collapsible-form__summary"><?= WarehouseUiText::e('Import aus Datei') ?></summary>
     <div class="dg-collapsible-form__body">
       <form class="dg-form" method="post" action="<?= View::escape($catalogBaseUrl) ?>" enctype="multipart/form-data">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="list_kind" value="<?= View::escape($catalogFilter) ?>">
         <p class="dg-field-hint">
-          Leistungskatalog importieren: <?= View::escape($importFormats) ?>. Spalten werden flexibel erkannt
-          (Artikelnummer, Bezeichnung, Einheit, Steuerart, VK brutto/netto, optional Arbeitszeit).
-          Mit Artikelnummer: Aktualisierung bestehender Einträge. Ohne Nummer: Vergabe aus dem Nummernkreis (Artikel/Leistung).
-          Bei PDF muss der Text tabellarisch lesbar sein — sonst bitte Excel oder CSV exportieren.
-          <a href="/api/calendar-articles-template.csv">CSV-Vorlage</a> ·
-          <a href="/api/calendar-articles-template.json">JSON-Vorlage</a>
+          <?= WarehouseUiText::e('Leistungskatalog importieren:') ?> <?= View::escape($importFormats) ?><?= WarehouseUiText::e('. Spalten werden flexibel erkannt (Artikelnummer, Bezeichnung, Einheit, Steuerart, VK brutto/netto, optional Arbeitszeit). Mit Artikelnummer: Aktualisierung bestehender Einträge. Ohne Nummer: Vergabe aus dem Nummernkreis (Artikel/Leistung). Bei PDF muss der Text tabellarisch lesbar sein — sonst bitte Excel oder CSV exportieren.') ?>
+          <a href="/api/calendar-articles-template.csv"><?= WarehouseUiText::e('CSV-Vorlage') ?></a> ·
+          <a href="/api/calendar-articles-template.json"><?= WarehouseUiText::e('JSON-Vorlage') ?></a>
         </p>
         <div class="dg-form-grid">
           <label class="dg-field">
-            <span>Datei *</span>
+            <span><?= WarehouseUiText::e('Datei *') ?></span>
             <input type="file" name="import_file" accept=".csv,.txt,.xlsx,.xls,.xml,.json,.pdf,text/csv,application/json,application/xml,text/xml,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required<?= !$dbConnected ? ' disabled' : '' ?>>
           </label>
           <?php if ($staffMode && $calendarAreas !== []) : ?>
             <label class="dg-field">
-              <span>Standard-Bereich (optional)</span>
+              <span><?= WarehouseUiText::e('Standard-Bereich (optional)') ?></span>
               <select name="import_area_id"<?= !$dbConnected ? ' disabled' : '' ?>>
-                <option value="0">— Kein Bereich —</option>
+                <option value="0"><?= WarehouseUiText::e('— Kein Bereich —') ?></option>
                 <?php foreach ($calendarAreas as $area) : ?>
                   <?php if (empty($area['is_active'])) { continue; } ?>
                   <option value="<?= (int) $area['id'] ?>"><?= View::escape((string) $area['name']) ?></option>
                 <?php endforeach; ?>
               </select>
-              <small class="dg-field-hint">Wird gesetzt, wenn in der Datei kein Bereich enthalten ist.</small>
+              <small class="dg-field-hint"><?= WarehouseUiText::e('Wird gesetzt, wenn in der Datei kein Bereich enthalten ist.') ?></small>
             </label>
           <?php endif; ?>
         </div>
         <div class="dg-form-actions">
-          <button type="submit" name="articles_import" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Import starten</button>
+          <button type="submit" name="articles_import" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Import starten') ?></button>
         </div>
       </form>
     </div>
@@ -1339,24 +1331,22 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
         : null;
   ?>
   <details class="dg-collapsible-form" id="dg-article-standard-import"<?= $standardImportPreview !== null ? ' open' : '' ?>>
-    <summary class="dg-subsection-title dg-collapsible-form__summary">Klassifikation einlesen</summary>
+    <summary class="dg-subsection-title dg-collapsible-form__summary"><?= WarehouseUiText::e('Klassifikation einlesen') ?></summary>
     <div class="dg-collapsible-form__body">
       <form class="dg-form" method="post" action="<?= View::escape($catalogBaseUrl) ?>" enctype="multipart/form-data">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="list_kind" value="<?= View::escape($catalogFilter) ?>">
         <p class="dg-field-hint">
-          CSV oder JSON mit Artikelnummer oder GTIN, Klassifikation und Merkmalen.
-          Das Einlesen schreibt nur die Prüfliste. Übernahme erst nach Bestätigung.
-          ETIM und eCl@ss nur aus einer eigenen Datei.
+          <?= WarehouseUiText::e('CSV oder JSON mit Artikelnummer oder GTIN, Klassifikation und Merkmalen. Das Einlesen schreibt nur die Prüfliste. Übernahme erst nach Bestätigung. ETIM und eCl@ss nur aus einer eigenen Datei.') ?>
         </p>
         <div class="dg-form-grid">
           <label class="dg-field">
-            <span>Datei *</span>
+            <span><?= WarehouseUiText::e('Datei *') ?></span>
             <input type="file" name="standard_import_file" accept=".csv,.json,text/csv,application/json" required<?= !$dbConnected ? ' disabled' : '' ?>>
           </label>
         </div>
         <div class="dg-form-actions">
-          <button type="submit" name="articles_standard_import" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Datei einlesen</button>
+          <button type="submit" name="articles_standard_import" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Datei einlesen') ?></button>
         </div>
       </form>
       <?php if (is_array($standardImportPreview)) : ?>
@@ -1365,9 +1355,7 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
           $previewRows = is_array($standardImportPreview['rows'] ?? null) ? $standardImportPreview['rows'] : [];
         ?>
         <p class="dg-field-hint">
-          Prüfliste zu <?= View::escape((string) ($previewImport['file_name'] ?? '')) ?>.
-          Alt und neu stehen nebeneinander. Ohne Bestätigung ändert sich kein Artikel.
-          Ein Konflikt bleibt offen, bis Übernehmen oder Behalten gewählt ist.
+          <?= WarehouseUiText::e('Prüfliste zu') ?> <?= View::escape((string) ($previewImport['file_name'] ?? '')) ?><?= WarehouseUiText::e('. Alt und neu stehen nebeneinander. Ohne Bestätigung ändert sich kein Artikel. Ein Konflikt bleibt offen, bis Übernehmen oder Behalten gewählt ist.') ?>
         </p>
         <form class="dg-form" method="post" action="<?= View::escape($catalogBaseUrl) ?>">
           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -1377,18 +1365,18 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
             <table class="dg-table dg-table--compact">
               <thead>
                 <tr>
-                  <th>Übernahme</th>
-                  <th>Zuordnung</th>
-                  <th>Feld</th>
-                  <th>Bisher</th>
-                  <th>Datei</th>
-                  <th>Stand</th>
+                  <th><?= WarehouseUiText::e('Übernahme') ?></th>
+                  <th><?= WarehouseUiText::e('Zuordnung') ?></th>
+                  <th><?= WarehouseUiText::e('Feld') ?></th>
+                  <th><?= WarehouseUiText::e('Bisher') ?></th>
+                  <th><?= WarehouseUiText::e('Datei') ?></th>
+                  <th><?= WarehouseUiText::e('Stand') ?></th>
                 </tr>
               </thead>
               <tbody>
                 <?php if ($previewRows === []) : ?>
                   <tr>
-                    <td class="dg-table__empty" colspan="6">Keine Zeilen in der Prüfliste.</td>
+                    <td class="dg-table__empty" colspan="6"><?= WarehouseUiText::e('Keine Zeilen in der Prüfliste.') ?></td>
                   </tr>
                 <?php else : ?>
                   <?php foreach ($previewRows as $previewRow) : ?>
@@ -1408,16 +1396,16 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                           <label class="dg-field dg-field--checkbox">
                             <span class="dg-checkbox">
                               <input type="checkbox" name="standard_import_apply[]" value="<?= $previewRowId ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-                              <span>Übernehmen</span>
+                              <span><?= WarehouseUiText::e('Übernehmen') ?></span>
                             </span>
                           </label>
                         <?php elseif ($previewStatus === 'conflict') : ?>
                           <label class="dg-field">
-                            <span>Wahl</span>
+                            <span><?= WarehouseUiText::e('Wahl') ?></span>
                             <select name="standard_import_conflict[<?= $previewRowId ?>]"<?= !$dbConnected ? ' disabled' : '' ?>>
-                              <option value="">Offen</option>
-                              <option value="apply">Übernehmen</option>
-                              <option value="keep">Behalten</option>
+                              <option value=""><?= WarehouseUiText::e('Offen') ?></option>
+                              <option value="apply"><?= WarehouseUiText::e('Übernehmen') ?></option>
+                              <option value="keep"><?= WarehouseUiText::e('Behalten') ?></option>
                             </select>
                           </label>
                         <?php else : ?>
@@ -1443,13 +1431,13 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
           <label class="dg-field dg-field--checkbox">
             <span class="dg-checkbox">
               <input type="checkbox" name="standard_import_confirm" value="1"<?= !$dbConnected ? ' disabled' : '' ?>>
-              <span>Übernahme bestätigen</span>
+              <span><?= WarehouseUiText::e('Übernahme bestätigen') ?></span>
             </span>
           </label>
           <div class="dg-form-actions dg-form-actions--split">
-            <button type="submit" name="articles_standard_apply" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Markierte Zeilen übernehmen</button>
-            <button type="submit" name="articles_standard_close" value="1" class="dg-button"<?= !$dbConnected ? ' disabled' : '' ?>>Lauf abschließen</button>
-            <button type="submit" name="articles_standard_discard" value="1" class="dg-button dg-button--danger"<?= !$dbConnected ? ' disabled' : '' ?>>Lauf verwerfen</button>
+            <button type="submit" name="articles_standard_apply" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Markierte Zeilen übernehmen') ?></button>
+            <button type="submit" name="articles_standard_close" value="1" class="dg-button"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Lauf abschließen') ?></button>
+            <button type="submit" name="articles_standard_discard" value="1" class="dg-button dg-button--danger"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Lauf verwerfen') ?></button>
           </div>
         </form>
       <?php endif; ?>

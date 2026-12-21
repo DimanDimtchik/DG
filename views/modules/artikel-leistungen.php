@@ -13,7 +13,7 @@ $catalogFilter = $catalogFilter ?? 'all';
   <?php View::render('partials/flash', compact('flash')); ?>
 
   <header class="dg-page-header">
-    <h1 class="dg-page-title">Artikel &amp; Leistungen</h1>
+    <h1 class="dg-page-title"><?= WarehouseUiText::e('Artikel & Leistungen') ?></h1>
   </header>
 
   <?php require DG_ROOT . '/views/settings/tab-calendar-articles.php'; ?>

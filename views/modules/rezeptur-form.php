@@ -38,23 +38,23 @@ $plannedPreview = ($calc !== null)
   <?php
     View::partial('partials/back-nav', [
         'href' => '/app?page=rezeptur',
-        'label' => 'Zurück zur Rezeptur',
+        'label' => WarehouseUiText::shown('Zurück zur Rezeptur'),
     ]);
   ?>
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title"><?= $isEdit ? 'Rezept bearbeiten' : 'Neues Rezept' ?></h1>
-      <p class="dg-lead">Stückliste, Arbeitsplan, Vorkalkulation und Soll/Ist-Protokoll — Snapshot beim Speichern und beim Produktionslauf.</p>
+      <h1 class="dg-page-title"><?= $isEdit ? WarehouseUiText::e('Rezept bearbeiten') : WarehouseUiText::e('Neues Rezept') ?></h1>
+      <p class="dg-lead"><?= WarehouseUiText::e('Stückliste, Arbeitsplan, Vorkalkulation und Soll/Ist-Protokoll — Snapshot beim Speichern und beim Produktionslauf.') ?></p>
     </div>
     <div class="dg-toolbar">
-      <a class="dg-button" href="/app?page=rezeptur-maschinen">Maschinen</a>
+      <a class="dg-button" href="/app?page=rezeptur-maschinen"><?= WarehouseUiText::e('Maschinen') ?></a>
     </div>
   </header>
 
   <?php View::render('partials/flash', compact('flash')); ?>
   <?php if (!empty($formError)) : ?>
-    <div class="dg-flash dg-flash--error"><?= View::escape($formError) ?></div>
+    <div class="dg-flash dg-flash--error"><?= View::escape(WarehouseUiText::message($formError)) ?></div>
   <?php endif; ?>
 
   <div style="display:grid;gap:20px;grid-template-columns:minmax(0,1.5fr) minmax(260px,0.9fr);align-items:start;">
@@ -65,64 +65,64 @@ $plannedPreview = ($calc !== null)
     <?php endif; ?>
 
     <fieldset class="dg-fieldset" <?= $readOnly ? 'disabled' : '' ?>>
-      <legend>Stammdaten</legend>
+      <legend><?= WarehouseUiText::e('Stammdaten') ?></legend>
       <label class="dg-field">
-        <span>Titel</span>
+        <span><?= WarehouseUiText::e('Titel') ?></span>
         <input name="title" required maxlength="191" value="<?= View::escape((string) ($form['title'] ?? '')) ?>">
       </label>
       <label class="dg-field">
-        <span>Zielmenge</span>
+        <span><?= WarehouseUiText::e('Zielmenge') ?></span>
         <input name="target_qty" inputmode="decimal" value="<?= View::escape((string) ($form['target_qty'] ?? '1')) ?>">
       </label>
       <label class="dg-field">
-        <span>Zusatzzeit ohne Maschine (Min.)</span>
+        <span><?= WarehouseUiText::e('Zusatzzeit ohne Maschine (Min.)') ?></span>
         <input name="labor_minutes" inputmode="decimal" value="<?= View::escape((string) ($form['labor_minutes'] ?? '0')) ?>">
       </label>
       <label class="dg-field">
-        <span>Wunsch-Marge (%)</span>
+        <span><?= WarehouseUiText::e('Wunsch-Marge (%)') ?></span>
         <input name="margin_pct" inputmode="decimal" value="<?= View::escape((string) ($form['margin_pct'] ?? '0')) ?>">
       </label>
       <label class="dg-field">
-        <span>Status</span>
+        <span><?= WarehouseUiText::e('Status') ?></span>
         <select name="status">
           <?php foreach ($statusOptions as $value => $label) : ?>
-            <option value="<?= View::escape($value) ?>"<?= (($form['status'] ?? '') === $value) ? ' selected' : '' ?>><?= View::escape($label) ?></option>
+            <option value="<?= View::escape($value) ?>"<?= (($form['status'] ?? '') === $value) ? ' selected' : '' ?>><?= View::escape(WarehouseUiText::shown($label)) ?></option>
           <?php endforeach; ?>
         </select>
       </label>
       <label class="dg-field">
-        <span>Version</span>
+        <span><?= WarehouseUiText::e('Version') ?></span>
         <input name="version" type="number" min="1" step="1" value="<?= (int) ($form['version'] ?? 1) ?>">
       </label>
       <label class="dg-field">
-        <span>Notizen</span>
+        <span><?= WarehouseUiText::e('Notizen') ?></span>
         <textarea name="notes" rows="3" maxlength="1000"><?= View::escape((string) ($form['notes'] ?? '')) ?></textarea>
       </label>
     </fieldset>
 
     <fieldset class="dg-fieldset" <?= $readOnly ? 'disabled' : '' ?>>
-      <legend>Stückliste (BOM)</legend>
-      <p class="dg-field-hint">EK: Preferred-Einkaufspreis des Artikels, oder manueller EK/Einheit.</p>
+      <legend><?= WarehouseUiText::e('Stückliste (BOM)') ?></legend>
+      <p class="dg-field-hint"><?= WarehouseUiText::e('EK: Preferred-Einkaufspreis des Artikels, oder manueller EK/Einheit.') ?></p>
       <div class="dg-table-wrap">
         <table class="dg-table" id="dg-recipe-bom">
           <thead>
             <tr>
-              <th>Material</th>
-              <th>Artikel</th>
-              <th>Menge</th>
-              <th>Verschnitt %</th>
-              <th>Einheit</th>
-              <th>EK/Einh. (opt.)</th>
+              <th><?= WarehouseUiText::e('Material') ?></th>
+              <th><?= WarehouseUiText::e('Artikel') ?></th>
+              <th><?= WarehouseUiText::e('Menge') ?></th>
+              <th><?= WarehouseUiText::e('Verschnitt %') ?></th>
+              <th><?= WarehouseUiText::e('Einheit') ?></th>
+              <th><?= WarehouseUiText::e('EK/Einh. (opt.)') ?></th>
               <th></th>
             </tr>
           </thead>
           <tbody>
             <?php foreach ($bom as $i => $line) : ?>
               <tr class="dg-recipe-bom-row">
-                <td><input name="bom[<?= (int) $i ?>][material_label]" value="<?= View::escape((string) ($line['material_label'] ?? '')) ?>" placeholder="Grundstoff"></td>
+                <td><input name="bom[<?= (int) $i ?>][material_label]" value="<?= View::escape((string) ($line['material_label'] ?? '')) ?>" placeholder="<?= WarehouseUiText::e('Grundstoff') ?>"></td>
                 <td>
                   <select name="bom[<?= (int) $i ?>][article_id]">
-                    <option value="0">— keiner —</option>
+                    <option value="0"><?= WarehouseUiText::e('— keiner —') ?></option>
                     <?php foreach ($articles as $art) : ?>
                       <option value="<?= (int) $art['id'] ?>"<?= ((int) ($line['article_id'] ?? 0) === (int) $art['id']) ? ' selected' : '' ?>><?= View::escape((string) $art['title']) ?></option>
                     <?php endforeach; ?>
@@ -131,7 +131,7 @@ $plannedPreview = ($calc !== null)
                 <td><input name="bom[<?= (int) $i ?>][qty]" inputmode="decimal" value="<?= View::escape((string) ($line['qty'] ?? '1')) ?>"></td>
                 <td><input name="bom[<?= (int) $i ?>][scrap_pct]" inputmode="decimal" value="<?= View::escape((string) ($line['scrap_pct'] ?? '0')) ?>"></td>
                 <td><input name="bom[<?= (int) $i ?>][unit]" value="<?= View::escape((string) ($line['unit'] ?? 'Stk')) ?>" maxlength="32"></td>
-                <td><input name="bom[<?= (int) $i ?>][unit_cost]" inputmode="decimal" value="<?= View::escape((string) ($line['unit_cost'] ?? '')) ?>" placeholder="auto"></td>
+                <td><input name="bom[<?= (int) $i ?>][unit_cost]" inputmode="decimal" value="<?= View::escape((string) ($line['unit_cost'] ?? '')) ?>" placeholder="<?= WarehouseUiText::e('auto') ?>"></td>
                 <td><?php if (!$readOnly) : ?><button type="button" class="dg-button dg-button--danger" data-bom-remove>×</button><?php endif; ?></td>
               </tr>
             <?php endforeach; ?>
@@ -139,51 +139,51 @@ $plannedPreview = ($calc !== null)
         </table>
       </div>
       <?php if (!$readOnly) : ?>
-        <button type="button" class="dg-button dg-mt-2" id="dg-recipe-bom-add">Material hinzufügen</button>
+        <button type="button" class="dg-button dg-mt-2" id="dg-recipe-bom-add"><?= WarehouseUiText::e('Material hinzufügen') ?></button>
       <?php endif; ?>
     </fieldset>
 
     <fieldset class="dg-fieldset" id="auxiliary" <?= $readOnly ? 'disabled' : '' ?>>
-      <legend>Zusatz- und Verpackungsmaterial</legend>
-      <p class="dg-field-hint">Material je Ausgabeeinheit, z. B. Flasche, Etikett, Umkarton oder Prozesshilfsstoff. Aktive Positionen fließen in K<sub>mat</sub> ein.</p>
+      <legend><?= WarehouseUiText::e('Zusatz- und Verpackungsmaterial') ?></legend>
+      <p class="dg-field-hint"><?= WarehouseUiText::e('Material je Ausgabeeinheit, z. B. Flasche, Etikett, Umkarton oder Prozesshilfsstoff. Aktive Positionen fließen in K') ?><sub>mat</sub> <?= WarehouseUiText::e('ein.') ?></p>
       <?php if (!$isEdit) : ?>
-        <p class="dg-field-hint">Rezept zuerst speichern, danach Zusatz-/Verpackungsmaterial erfassen.</p>
+        <p class="dg-field-hint"><?= WarehouseUiText::e('Rezept zuerst speichern, danach Zusatz-/Verpackungsmaterial erfassen.') ?></p>
       <?php elseif (!$readOnly) : ?>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;">
           <label class="dg-field">
-            <span>Material</span>
-            <input name="material_label" maxlength="191" placeholder="z. B. Etikett">
+            <span><?= WarehouseUiText::e('Material') ?></span>
+            <input name="material_label" maxlength="191" placeholder="<?= WarehouseUiText::e('z. B. Etikett') ?>">
           </label>
           <label class="dg-field">
-            <span>Artikel</span>
+            <span><?= WarehouseUiText::e('Artikel') ?></span>
             <select name="article_id">
-              <option value="0">— keiner —</option>
+              <option value="0"><?= WarehouseUiText::e('— keiner —') ?></option>
               <?php foreach ($articles as $art) : ?>
                 <option value="<?= (int) $art['id'] ?>"><?= View::escape((string) $art['title']) ?></option>
               <?php endforeach; ?>
             </select>
           </label>
           <label class="dg-field">
-            <span>Rolle</span>
+            <span><?= WarehouseUiText::e('Rolle') ?></span>
             <select name="role">
               <?php foreach ($auxiliaryRoleLabels as $value => $label) : ?>
-                <option value="<?= View::escape($value) ?>"><?= View::escape($label) ?></option>
+                <option value="<?= View::escape($value) ?>"><?= View::escape(WarehouseUiText::shown($label)) ?></option>
               <?php endforeach; ?>
             </select>
           </label>
           <label class="dg-field">
-            <span>Menge je Einheit</span>
+            <span><?= WarehouseUiText::e('Menge je Einheit') ?></span>
             <input name="qty_per_output_unit" inputmode="decimal" value="1">
           </label>
           <label class="dg-field">
-            <span>Einheit</span>
+            <span><?= WarehouseUiText::e('Einheit') ?></span>
             <input name="unit" maxlength="50" value="Stk">
           </label>
           <label class="dg-field">
-            <span>EK/Einh.</span>
+            <span><?= WarehouseUiText::e('EK/Einh.') ?></span>
             <input name="cost_per_unit" inputmode="decimal" value="0">
           </label>
-          <button type="submit" class="dg-button" name="recipe_auxiliary_save" value="1">Zusatzmaterial speichern</button>
+          <button type="submit" class="dg-button" name="recipe_auxiliary_save" value="1"><?= WarehouseUiText::e('Zusatzmaterial speichern') ?></button>
         </div>
       <?php endif; ?>
 
@@ -191,28 +191,28 @@ $plannedPreview = ($calc !== null)
         <table class="dg-table">
           <thead>
             <tr>
-              <th>Material</th>
-              <th>Rolle</th>
-              <th>Menge je Einheit</th>
-              <th>EK/Einh.</th>
-              <th>Status</th>
+              <th><?= WarehouseUiText::e('Material') ?></th>
+              <th><?= WarehouseUiText::e('Rolle') ?></th>
+              <th><?= WarehouseUiText::e('Menge je Einheit') ?></th>
+              <th><?= WarehouseUiText::e('EK/Einh.') ?></th>
+              <th><?= WarehouseUiText::e('Status') ?></th>
               <th></th>
             </tr>
           </thead>
           <tbody>
             <?php if ($auxiliaryMaterials === []) : ?>
-              <tr><td colspan="6" class="dg-muted">Noch keine Zusatz-/Verpackungsmaterialien erfasst.</td></tr>
+              <tr><td colspan="6" class="dg-muted"><?= WarehouseUiText::e('Noch keine Zusatz-/Verpackungsmaterialien erfasst.') ?></td></tr>
             <?php else : ?>
               <?php foreach ($auxiliaryMaterials as $aux) : ?>
                 <tr>
                   <td><?= View::escape((string) ($aux['material_label'] ?? '')) ?></td>
-                  <td><?= View::escape($auxiliaryRoleLabels[(string) ($aux['role'] ?? 'other')] ?? 'Sonstiges') ?></td>
+                  <td><?= View::escape(WarehouseUiText::shown($auxiliaryRoleLabels[(string) ($aux['role'] ?? 'other')] ?? 'Sonstiges')) ?></td>
                   <td><?= View::escape(number_format((float) ($aux['qty_per_output_unit'] ?? 0), 4, ',', '.')) ?> <?= View::escape((string) ($aux['unit'] ?? '')) ?></td>
                   <td><?= View::escape(RecipeCostService::formatEur((float) ($aux['cost_per_unit'] ?? 0), 4)) ?></td>
                   <td><?= !empty($aux['is_active']) ? 'aktiv' : 'inaktiv' ?></td>
                   <td>
                     <?php if (!$readOnly && !empty($aux['is_active'])) : ?>
-                      <button type="submit" class="dg-button dg-button--danger" name="recipe_auxiliary_deactivate" value="<?= (int) ($aux['id'] ?? 0) ?>">Deaktivieren</button>
+                      <button type="submit" class="dg-button dg-button--danger" name="recipe_auxiliary_deactivate" value="<?= (int) ($aux['id'] ?? 0) ?>"><?= WarehouseUiText::e('Deaktivieren') ?></button>
                     <?php endif; ?>
                   </td>
                 </tr>
@@ -224,26 +224,26 @@ $plannedPreview = ($calc !== null)
     </fieldset>
 
     <fieldset class="dg-fieldset" <?= $readOnly ? 'disabled' : '' ?>>
-      <legend>Arbeitsplan (Routing)</legend>
-      <p class="dg-field-hint">Schritte mit Maschine, Rüst- und Laufzeit. Stundensatz aus Maschinen-Stammdaten.</p>
+      <legend><?= WarehouseUiText::e('Arbeitsplan (Routing)') ?></legend>
+      <p class="dg-field-hint"><?= WarehouseUiText::e('Schritte mit Maschine, Rüst- und Laufzeit. Stundensatz aus Maschinen-Stammdaten.') ?></p>
       <div class="dg-table-wrap">
         <table class="dg-table" id="dg-recipe-routing">
           <thead>
             <tr>
-              <th>Schritt</th>
-              <th>Maschine / Platz</th>
-              <th>Rüst (Min.)</th>
-              <th>Lauf (Min.)</th>
+              <th><?= WarehouseUiText::e('Schritt') ?></th>
+              <th><?= WarehouseUiText::e('Maschine / Platz') ?></th>
+              <th><?= WarehouseUiText::e('Rüst (Min.)') ?></th>
+              <th><?= WarehouseUiText::e('Lauf (Min.)') ?></th>
               <th></th>
             </tr>
           </thead>
           <tbody>
             <?php foreach ($routing as $i => $step) : ?>
               <tr class="dg-recipe-routing-row">
-                <td><input name="routing[<?= (int) $i ?>][label]" value="<?= View::escape((string) ($step['label'] ?? '')) ?>" placeholder="z. B. Mischen"></td>
+                <td><input name="routing[<?= (int) $i ?>][label]" value="<?= View::escape((string) ($step['label'] ?? '')) ?>" placeholder="<?= WarehouseUiText::e('z. B. Mischen') ?>"></td>
                 <td>
                   <select name="routing[<?= (int) $i ?>][work_center_id]">
-                    <option value="0">— wählen —</option>
+                    <option value="0"><?= WarehouseUiText::e('— wählen —') ?></option>
                     <?php foreach ($workCenters as $wc) : ?>
                       <option value="<?= (int) $wc['id'] ?>"<?= ((int) ($step['work_center_id'] ?? 0) === (int) $wc['id']) ? ' selected' : '' ?>><?= View::escape((string) $wc['name']) ?></option>
                     <?php endforeach; ?>
@@ -258,20 +258,20 @@ $plannedPreview = ($calc !== null)
         </table>
       </div>
       <?php if (!$readOnly) : ?>
-        <button type="button" class="dg-button dg-mt-2" id="dg-recipe-routing-add">Schritt hinzufügen</button>
+        <button type="button" class="dg-button dg-mt-2" id="dg-recipe-routing-add"><?= WarehouseUiText::e('Schritt hinzufügen') ?></button>
       <?php endif; ?>
       <?php if ($workCenters === []) : ?>
-        <p class="dg-field-hint">Noch keine Maschinen — zuerst unter <a href="/app?page=rezeptur-maschinen">Maschinen &amp; Stundensatz</a> anlegen.</p>
+        <p class="dg-field-hint"><?= WarehouseUiText::e('Noch keine Maschinen — zuerst unter') ?> <a href="/app?page=rezeptur-maschinen"><?= WarehouseUiText::e('Maschinen & Stundensatz') ?></a> <?= WarehouseUiText::e('anlegen.') ?></p>
       <?php else : ?>
-        <p class="dg-field-hint">Laufzeit 0 Min. wird aus dem Kapazitätsprofil der Maschine berechnet (Zielmenge ÷ Ausgabe/h × Ausbeute). Abweichung &gt; 15&nbsp;% zur manuellen Laufzeit erscheint als Hinweis.</p>
+        <p class="dg-field-hint"><?= WarehouseUiText::e('Laufzeit 0 Min. wird aus dem Kapazitätsprofil der Maschine berechnet (Zielmenge ÷ Ausgabe/h × Ausbeute). Abweichung > 15 % zur manuellen Laufzeit erscheint als Hinweis.') ?></p>
       <?php endif; ?>
     </fieldset>
 
     <?php if (!$readOnly) : ?>
       <div class="dg-form-actions">
-        <button type="submit" class="dg-button dg-button--primary" name="recipe_save" value="1">Speichern</button>
+        <button type="submit" class="dg-button dg-button--primary" name="recipe_save" value="1"><?= WarehouseUiText::e('Speichern') ?></button>
         <?php if ($isEdit) : ?>
-          <button type="submit" class="dg-button dg-button--danger" name="recipe_delete" value="1">Löschen</button>
+          <button type="submit" class="dg-button dg-button--danger" name="recipe_delete" value="1"><?= WarehouseUiText::e('Löschen') ?></button>
         <?php endif; ?>
       </div>
     <?php endif; ?>
@@ -279,9 +279,9 @@ $plannedPreview = ($calc !== null)
 
   <aside>
     <div class="dg-card dg-mb-4" style="padding:16px;">
-      <h2 class="dg-subsection-title dg-mt-0">Vorkalkulation</h2>
+      <h2 class="dg-subsection-title dg-mt-0"><?= WarehouseUiText::e('Vorkalkulation') ?></h2>
       <?php if ($calc === null) : ?>
-        <p class="dg-field-hint">Nach dem Speichern erscheint die Kalkulation. Speichern legt zusätzlich einen Snapshot an.</p>
+        <p class="dg-field-hint"><?= WarehouseUiText::e('Nach dem Speichern erscheint die Kalkulation. Speichern legt zusätzlich einen Snapshot an.') ?></p>
       <?php else : ?>
         <?php if (!empty($calc['warnings']) && is_array($calc['warnings'])) : ?>
           <div class="dg-flash dg-flash--warning dg-mb-3" id="dg-recipe-calc-warnings">
@@ -295,15 +295,15 @@ $plannedPreview = ($calc !== null)
         <dl class="dg-mt-0 dg-mb-0" style="display:grid;gap:6px;font-size:0.95rem;" id="dg-recipe-calc-dl">
           <div class="dg-gap-2" style="display:flex;justify-content:space-between;"><dt>K<sub>mat</sub></dt><dd class="dg-mt-0 dg-mb-0" style="font-weight:600;" data-calc="k_mat"><?= View::escape(RecipeCostService::formatEur((float) ($calc['k_mat'] ?? 0), 2)) ?></dd></div>
           <div class="dg-gap-2" style="display:flex;justify-content:space-between;"><dt>K<sub>fert</sub></dt><dd class="dg-mt-0 dg-mb-0" style="font-weight:600;" data-calc="k_fert"><?= View::escape(RecipeCostService::formatEur((float) ($calc['k_fert'] ?? 0), 2)) ?></dd></div>
-          <div class="dg-gap-2" style="display:flex;justify-content:space-between;border-top:1px solid var(--dg-border,#ddd);padding-top:6px;"><dt>Selbstkosten</dt><dd class="dg-mt-0 dg-mb-0" style="font-weight:700;" data-calc="self_cost"><?= View::escape(RecipeCostService::formatEur((float) ($calc['self_cost'] ?? 0), 2)) ?></dd></div>
-          <div class="dg-gap-2" style="display:flex;justify-content:space-between;"><dt>VK (mit Marge)</dt><dd class="dg-mt-0 dg-mb-0" style="font-weight:700;" data-calc="vk"><?= View::escape(RecipeCostService::formatEur((float) ($calc['vk'] ?? 0), 2)) ?></dd></div>
-          <div class="dg-gap-2" style="display:flex;justify-content:space-between;"><dt>je Einheit (SK)</dt><dd class="dg-mt-0 dg-mb-0" data-calc="unit_self_cost"><?= View::escape(RecipeCostService::formatEur((float) ($calc['unit_self_cost'] ?? 0), 4)) ?></dd></div>
-          <div class="dg-gap-2" style="display:flex;justify-content:space-between;"><dt>je Einheit (VK)</dt><dd class="dg-mt-0 dg-mb-0" data-calc="unit_vk"><?= View::escape(RecipeCostService::formatEur((float) ($calc['unit_vk'] ?? 0), 4)) ?></dd></div>
-          <div class="dg-gap-2" style="display:flex;justify-content:space-between;border-top:1px dashed var(--dg-border,#ddd);padding-top:6px;"><dt>Δ Selbstkosten</dt><dd class="dg-mt-0 dg-mb-0" data-calc="delta_self_cost">0,00 €</dd></div>
-          <div class="dg-gap-2" style="display:flex;justify-content:space-between;"><dt>Δ VK</dt><dd class="dg-mt-0 dg-mb-0" data-calc="delta_vk">0,00 €</dd></div>
+          <div class="dg-gap-2" style="display:flex;justify-content:space-between;border-top:1px solid var(--dg-border,#ddd);padding-top:6px;"><dt><?= WarehouseUiText::e('Selbstkosten') ?></dt><dd class="dg-mt-0 dg-mb-0" style="font-weight:700;" data-calc="self_cost"><?= View::escape(RecipeCostService::formatEur((float) ($calc['self_cost'] ?? 0), 2)) ?></dd></div>
+          <div class="dg-gap-2" style="display:flex;justify-content:space-between;"><dt><?= WarehouseUiText::e('VK (mit Marge)') ?></dt><dd class="dg-mt-0 dg-mb-0" style="font-weight:700;" data-calc="vk"><?= View::escape(RecipeCostService::formatEur((float) ($calc['vk'] ?? 0), 2)) ?></dd></div>
+          <div class="dg-gap-2" style="display:flex;justify-content:space-between;"><dt><?= WarehouseUiText::e('je Einheit (SK)') ?></dt><dd class="dg-mt-0 dg-mb-0" data-calc="unit_self_cost"><?= View::escape(RecipeCostService::formatEur((float) ($calc['unit_self_cost'] ?? 0), 4)) ?></dd></div>
+          <div class="dg-gap-2" style="display:flex;justify-content:space-between;"><dt><?= WarehouseUiText::e('je Einheit (VK)') ?></dt><dd class="dg-mt-0 dg-mb-0" data-calc="unit_vk"><?= View::escape(RecipeCostService::formatEur((float) ($calc['unit_vk'] ?? 0), 4)) ?></dd></div>
+          <div class="dg-gap-2" style="display:flex;justify-content:space-between;border-top:1px dashed var(--dg-border,#ddd);padding-top:6px;"><dt><?= WarehouseUiText::e('Δ Selbstkosten') ?></dt><dd class="dg-mt-0 dg-mb-0" data-calc="delta_self_cost">0,00 €</dd></div>
+          <div class="dg-gap-2" style="display:flex;justify-content:space-between;"><dt><?= WarehouseUiText::e('Δ VK') ?></dt><dd class="dg-mt-0 dg-mb-0" data-calc="delta_vk">0,00 €</dd></div>
         </dl>
         <div class="dg-field-hint dg-mt-3" style="<?= empty($calc['auxiliary_lines']) ? 'display:none;' : '' ?>" id="dg-recipe-aux-hint">
-          Zusatzmaterial in K<sub>mat</sub>:
+          <?= WarehouseUiText::e('Zusatzmaterial in K') ?><sub>mat</sub>:
           <span id="dg-recipe-aux-hint-body">
             <?php if (!empty($calc['auxiliary_lines']) && is_array($calc['auxiliary_lines'])) : ?>
               <?php foreach ($calc['auxiliary_lines'] as $auxLine) : ?>
@@ -317,11 +317,11 @@ $plannedPreview = ($calc !== null)
           $capUsed = array_values(array_filter($capLinesUi, static fn ($row): bool => is_array($row) && (($row['run_source'] ?? '') === 'capacity')));
         ?>
         <div class="dg-field-hint dg-mt-2" style="<?= $capUsed === [] ? 'display:none;' : '' ?>" id="dg-recipe-cap-hint">
-          Laufzeit aus Kapazität:
+          <?= WarehouseUiText::e('Laufzeit aus Kapazität:') ?>
           <span id="dg-recipe-cap-hint-body">
             <?php foreach ($capUsed as $capLine) : ?>
               <span><?= View::escape((string) ($capLine['work_center_name'] ?? ('WP #' . (int) ($capLine['work_center_id'] ?? 0)))) ?>
-                <?= View::escape(number_format((float) ($capLine['run_min_used'] ?? 0), 1, ',', '.')) ?> Min.</span>
+                <?= View::escape(number_format((float) ($capLine['run_min_used'] ?? 0), 1, ',', '.')) ?> <?= WarehouseUiText::e('Min.') ?></span>
             <?php endforeach; ?>
           </span>
         </div>
@@ -330,7 +330,7 @@ $plannedPreview = ($calc !== null)
           $kMaintUi = (float) ($calc['k_maint_suggested'] ?? 0);
         ?>
         <div class="dg-field-hint dg-mt-2" style="<?= $maintLinesUi === [] ? 'display:none;' : '' ?>" id="dg-recipe-maint-hint">
-          Wartung Vorschlag (nicht in SK/VK, keine FiBu):
+          <?= WarehouseUiText::e('Wartung Vorschlag (nicht in SK/VK, keine FiBu):') ?>
           <strong data-calc="k_maint_suggested"><?= View::escape(RecipeCostService::formatEur($kMaintUi, 2)) ?></strong>
           <span id="dg-recipe-maint-hint-body">
             <?php foreach ($maintLinesUi as $maintLine) : ?>
@@ -347,9 +347,9 @@ $plannedPreview = ($calc !== null)
           $ohShow = $ohRateUi !== null || $kOhUi > 0.0005;
         ?>
         <div class="dg-field-hint dg-mt-2" style="<?= $ohShow ? '' : 'display:none;' ?>" id="dg-recipe-overhead-hint">
-          Gemeinkosten Vorschlag (nicht in SK/VK, keine FiBu):
+          <?= WarehouseUiText::e('Gemeinkosten Vorschlag (nicht in SK/VK, keine FiBu):') ?>
           <strong data-calc="overhead_per_machine_hour"><?= $ohRateUi !== null ? View::escape(RecipeCostService::formatEur((float) $ohRateUi, 4)) . '/h' : '—' ?></strong>
-          · Anteil
+          <?= WarehouseUiText::e('· Anteil') ?>
           <strong data-calc="k_overhead_suggested"><?= View::escape(RecipeCostService::formatEur($kOhUi, 2)) ?></strong>
         </div>
       <?php endif; ?>
@@ -360,23 +360,23 @@ $plannedPreview = ($calc !== null)
           data-csrf="<?= View::escape(Csrf::token()) ?>"
           data-recipe-id="<?= (int) ($recipeId ?? 0) ?>"
           data-base-elec="<?= View::escape((string) $baseElec) ?>">
-          <h3 class="dg-subsection-title dg-mb-2" style="font-size:1rem;">Was wäre wenn…</h3>
-          <p class="dg-field-hint dg-mt-0">Slider ändern nur die Anzeige. „Übernehmen“ schreibt in die Formularfelder (Strom zusätzlich in die Kostensätze).</p>
+          <h3 class="dg-subsection-title dg-mb-2" style="font-size:1rem;"><?= WarehouseUiText::e('Was wäre wenn…') ?></h3>
+          <p class="dg-field-hint dg-mt-0"><?= WarehouseUiText::e('Slider ändern nur die Anzeige. „Übernehmen“ schreibt in die Formularfelder (Strom zusätzlich in die Kostensätze).') ?></p>
           <label class="dg-field">
-            <span>Strompreis: <strong data-whatif-label="elec"><?= View::escape(number_format($baseElec, 2, ',', '.')) ?></strong> €/kWh</span>
+            <span><?= WarehouseUiText::e('Strompreis:') ?> <strong data-whatif-label="elec"><?= View::escape(number_format($baseElec, 2, ',', '.')) ?></strong> <?= WarehouseUiText::e('€/kWh') ?></span>
             <input type="range" min="0.05" max="1.00" step="0.01" value="<?= View::escape((string) round($baseElec, 2)) ?>" data-whatif="elec">
           </label>
           <label class="dg-field">
-            <span>Charge: <strong data-whatif-label="charge">1,00</strong>× (Menge &amp; Laufzeit)</span>
+            <span><?= WarehouseUiText::e('Charge:') ?> <strong data-whatif-label="charge">1,00</strong><?= WarehouseUiText::e('× (Menge & Laufzeit)') ?></span>
             <input type="range" min="0.25" max="4" step="0.05" value="1" data-whatif="charge">
           </label>
           <label class="dg-field">
-            <span>Rüstzeit: <strong data-whatif-label="setup">1,00</strong>×</span>
+            <span><?= WarehouseUiText::e('Rüstzeit:') ?> <strong data-whatif-label="setup">1,00</strong>×</span>
             <input type="range" min="0.25" max="4" step="0.05" value="1" data-whatif="setup">
           </label>
           <div class="dg-toolbar dg-mt-2">
-            <button type="button" class="dg-button" data-whatif-reset>Zurücksetzen</button>
-            <button type="button" class="dg-button dg-button--primary" data-whatif-apply>Übernehmen</button>
+            <button type="button" class="dg-button" data-whatif-reset><?= WarehouseUiText::e('Zurücksetzen') ?></button>
+            <button type="button" class="dg-button dg-button--primary" data-whatif-apply><?= WarehouseUiText::e('Übernehmen') ?></button>
           </div>
           <p class="dg-field-hint dg-mb-0" id="dg-whatif-status"></p>
         </div>
@@ -386,46 +386,46 @@ $plannedPreview = ($calc !== null)
         <form method="post" action="/app?page=rezeptur-form&amp;action=edit&amp;id=<?= (int) $recipeId ?>" class="dg-form dg-mt-4" id="dg-recipe-run-form">
           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
           <input type="hidden" name="id" value="<?= (int) $recipeId ?>">
-          <h3 class="dg-subsection-title dg-mb-2" style="font-size:1rem;">Produktionsdurchlauf</h3>
-          <p class="dg-field-hint dg-mt-0">Speichert unveränderlichen Soll-Snapshot und Ist-Werte. Keine Buchung.</p>
+          <h3 class="dg-subsection-title dg-mb-2" style="font-size:1rem;"><?= WarehouseUiText::e('Produktionsdurchlauf') ?></h3>
+          <p class="dg-field-hint dg-mt-0"><?= WarehouseUiText::e('Speichert unveränderlichen Soll-Snapshot und Ist-Werte. Keine Buchung.') ?></p>
           <div class="dg-mb-3 dg-gap-2" style="display:grid;font-size:0.9rem;">
-            <div class="dg-gap-2" style="display:flex;justify-content:space-between;"><span>Soll Menge</span><strong><?= View::escape(number_format((float) $plannedPreview['planned_qty'], 3, ',', '.')) ?></strong></div>
-            <div class="dg-gap-2" style="display:flex;justify-content:space-between;"><span>Soll Rüst (Min.)</span><strong><?= View::escape(number_format((float) $plannedPreview['planned_setup_min'], 2, ',', '.')) ?></strong></div>
-            <div class="dg-gap-2" style="display:flex;justify-content:space-between;"><span>Soll Lauf (Min.)</span><strong><?= View::escape(number_format((float) $plannedPreview['planned_run_min'], 2, ',', '.')) ?></strong></div>
-            <div class="dg-gap-2" style="display:flex;justify-content:space-between;"><span>Soll SK</span><strong><?= View::escape(RecipeCostService::formatEur((float) $plannedPreview['planned_self_cost'], 2)) ?></strong></div>
+            <div class="dg-gap-2" style="display:flex;justify-content:space-between;"><span><?= WarehouseUiText::e('Soll Menge') ?></span><strong><?= View::escape(number_format((float) $plannedPreview['planned_qty'], 3, ',', '.')) ?></strong></div>
+            <div class="dg-gap-2" style="display:flex;justify-content:space-between;"><span><?= WarehouseUiText::e('Soll Rüst (Min.)') ?></span><strong><?= View::escape(number_format((float) $plannedPreview['planned_setup_min'], 2, ',', '.')) ?></strong></div>
+            <div class="dg-gap-2" style="display:flex;justify-content:space-between;"><span><?= WarehouseUiText::e('Soll Lauf (Min.)') ?></span><strong><?= View::escape(number_format((float) $plannedPreview['planned_run_min'], 2, ',', '.')) ?></strong></div>
+            <div class="dg-gap-2" style="display:flex;justify-content:space-between;"><span><?= WarehouseUiText::e('Soll SK') ?></span><strong><?= View::escape(RecipeCostService::formatEur((float) $plannedPreview['planned_self_cost'], 2)) ?></strong></div>
           </div>
           <label class="dg-field">
-            <span>Ist Menge</span>
+            <span><?= WarehouseUiText::e('Ist Menge') ?></span>
             <input name="actual_qty" inputmode="decimal" value="<?= View::escape((string) $plannedPreview['planned_qty']) ?>">
           </label>
           <label class="dg-field">
-            <span>Ist Rüstzeit (Min.)</span>
+            <span><?= WarehouseUiText::e('Ist Rüstzeit (Min.)') ?></span>
             <input name="actual_setup_min" inputmode="decimal" value="<?= View::escape((string) $plannedPreview['planned_setup_min']) ?>">
           </label>
           <label class="dg-field">
-            <span>Ist Laufzeit (Min.)</span>
+            <span><?= WarehouseUiText::e('Ist Laufzeit (Min.)') ?></span>
             <input name="actual_run_min" inputmode="decimal" value="<?= View::escape((string) $plannedPreview['planned_run_min']) ?>">
           </label>
           <label class="dg-field">
-            <span>Ist Selbstkosten (€, optional)</span>
-            <input name="actual_self_cost" inputmode="decimal" placeholder="leer = ohne">
+            <span><?= WarehouseUiText::e('Ist Selbstkosten (€, optional)') ?></span>
+            <input name="actual_self_cost" inputmode="decimal" placeholder="<?= WarehouseUiText::e('leer = ohne') ?>">
           </label>
           <label class="dg-field">
-            <span>Notiz</span>
+            <span><?= WarehouseUiText::e('Notiz') ?></span>
             <textarea name="actual_note" rows="2" maxlength="1000"></textarea>
           </label>
           <div class="dg-form-actions">
-            <button type="submit" class="dg-button dg-button--primary" name="recipe_run_snapshot" value="1">Produktionsdurchlauf protokollieren</button>
+            <button type="submit" class="dg-button dg-button--primary" name="recipe_run_snapshot" value="1"><?= WarehouseUiText::e('Produktionsdurchlauf protokollieren') ?></button>
           </div>
         </form>
       <?php elseif ($isEdit && $canEdit) : ?>
-        <p class="dg-field-hint dg-mt-4">Nach Speichern / Kalkulation kann ein Produktionsdurchlauf protokolliert werden.</p>
+        <p class="dg-field-hint dg-mt-4"><?= WarehouseUiText::e('Nach Speichern / Kalkulation kann ein Produktionsdurchlauf protokolliert werden.') ?></p>
       <?php endif; ?>
     </div>
 
     <?php if ($snapshots !== []) : ?>
       <div class="dg-card" style="padding:16px;">
-        <h2 class="dg-subsection-title dg-mt-0">Snapshots &amp; Soll/Ist</h2>
+        <h2 class="dg-subsection-title dg-mt-0"><?= WarehouseUiText::e('Snapshots & Soll/Ist') ?></h2>
         <ul class="dg-mt-0 dg-mb-0" style="padding-left:0;list-style:none;font-size:0.9rem;">
           <?php foreach ($snapshots as $snap) : ?>
             <?php
@@ -438,10 +438,10 @@ $plannedPreview = ($calc !== null)
             ?>
             <li class="dg-mb-3" style="padding-bottom:10px;border-bottom:1px solid var(--dg-border,#eee);">
               <div>
-                <strong><?= $kind === 'run' ? 'Lauf' : 'Speichern' ?></strong>
+                <strong><?= $kind === 'run' ? WarehouseUiText::e('Lauf') : WarehouseUiText::e('Speichern') ?></strong>
                 · <?= View::escape($whenLabel) ?>
-                · SK <?= View::escape(RecipeCostService::formatEur((float) ($res['self_cost'] ?? 0), 2)) ?>
-                · VK <?= View::escape(RecipeCostService::formatEur((float) ($res['vk'] ?? 0), 2)) ?>
+                <?= WarehouseUiText::e('· SK') ?> <?= View::escape(RecipeCostService::formatEur((float) ($res['self_cost'] ?? 0), 2)) ?>
+                <?= WarehouseUiText::e('· VK') ?> <?= View::escape(RecipeCostService::formatEur((float) ($res['vk'] ?? 0), 2)) ?>
                 <?php
                   $snapAuxLines = is_array($res['auxiliary_lines'] ?? null) ? $res['auxiliary_lines'] : [];
                   $snapAuxCost = 0.0;
@@ -461,7 +461,7 @@ $plannedPreview = ($calc !== null)
                   }
                 ?>
                 <?php if ($snapAuxLines !== []) : ?>
-                  · Zusatz <?= View::escape(RecipeCostService::formatEur($snapAuxCost, 2)) ?>
+                  <?= WarehouseUiText::e('· Zusatz') ?> <?= View::escape(RecipeCostService::formatEur($snapAuxCost, 2)) ?>
                   (<?= count($snapAuxLines) ?>)
                 <?php endif; ?>
                 <?php
@@ -469,15 +469,15 @@ $plannedPreview = ($calc !== null)
                   $snapMaintSuggested = (float) ($res['k_maint_suggested'] ?? 0);
                 ?>
                 <?php if ($snapCapUsed > 0) : ?>
-                  · Kapazität <?= (int) $snapCapUsed ?>
+                  <?= WarehouseUiText::e('· Kapazität') ?> <?= (int) $snapCapUsed ?>
                 <?php endif; ?>
                 <?php if ($snapMaintLines !== [] || $snapMaintSuggested > 0) : ?>
-                  · Wartung <?= View::escape(RecipeCostService::formatEur($snapMaintSuggested, 2)) ?>
+                  <?= WarehouseUiText::e('· Wartung') ?> <?= View::escape(RecipeCostService::formatEur($snapMaintSuggested, 2)) ?>
                 <?php endif; ?>
               </div>
               <?php if ($snapAuxLines !== []) : ?>
                 <div class="dg-field-hint dg-mt-1">
-                  Zusatzmaterial im Snapshot:
+                  <?= WarehouseUiText::e('Zusatzmaterial im Snapshot:') ?>
                   <?php foreach ($snapAuxLines as $snapAuxLine) : ?>
                     <?php if (!is_array($snapAuxLine)) { continue; } ?>
                     <span><?= View::escape((string) ($snapAuxLine['material_label'] ?? 'Material')) ?>
@@ -487,17 +487,17 @@ $plannedPreview = ($calc !== null)
               <?php endif; ?>
               <?php if ($snapCapUsed > 0) : ?>
                 <div class="dg-field-hint dg-mt-1">
-                  Kapazität im Snapshot:
+                  <?= WarehouseUiText::e('Kapazität im Snapshot:') ?>
                   <?php foreach ($snapCapLines as $snapCapLine) : ?>
                     <?php if (!is_array($snapCapLine) || (($snapCapLine['run_source'] ?? '') !== 'capacity')) { continue; } ?>
                     <span><?= View::escape((string) ($snapCapLine['work_center_name'] ?? ('WP #' . (int) ($snapCapLine['work_center_id'] ?? 0)))) ?>
-                      <?= View::escape(number_format((float) ($snapCapLine['run_min_used'] ?? 0), 1, ',', '.')) ?> Min.</span>
+                      <?= View::escape(number_format((float) ($snapCapLine['run_min_used'] ?? 0), 1, ',', '.')) ?> <?= WarehouseUiText::e('Min.') ?></span>
                   <?php endforeach; ?>
                 </div>
               <?php endif; ?>
               <?php if ($snapMaintLines !== []) : ?>
                 <div class="dg-field-hint dg-mt-1">
-                  Wartung Vorschlag im Snapshot:
+                  <?= WarehouseUiText::e('Wartung Vorschlag im Snapshot:') ?>
                   <?php foreach ($snapMaintLines as $snapMaintLine) : ?>
                     <?php if (!is_array($snapMaintLine)) { continue; } ?>
                     <span><?= View::escape((string) ($snapMaintLine['title'] ?? 'Plan')) ?>
@@ -516,39 +516,37 @@ $plannedPreview = ($calc !== null)
                   };
                 ?>
                 <div class="dg-field-hint dg-mt-2 dg-mb-2">
-                  Soll/Ist Menge <?= View::escape(number_format((float) ($act['planned_qty'] ?? 0), 3, ',', '.')) ?>
+                  <?= WarehouseUiText::e('Soll/Ist Menge') ?> <?= View::escape(number_format((float) ($act['planned_qty'] ?? 0), 3, ',', '.')) ?>
                   → <?= View::escape(number_format((float) ($act['actual_qty'] ?? 0), 3, ',', '.')) ?>
-                  (Δ <?= View::escape($fmtDelta($dQty, 3)) ?>)
-                  · Rüst Δ <?= View::escape($fmtDelta($dSetup)) ?> Min
-                  · Lauf Δ <?= View::escape($fmtDelta($dRun)) ?> Min
+                  (Δ <?= View::escape($fmtDelta($dQty, 3)) ?><?= WarehouseUiText::e(') · Rüst Δ') ?> <?= View::escape($fmtDelta($dSetup)) ?> <?= WarehouseUiText::e('Min · Lauf Δ') ?> <?= View::escape($fmtDelta($dRun)) ?> <?= WarehouseUiText::e('Min') ?>
                   <?php if (($act['note'] ?? '') !== '') : ?>
                     · <?= View::escape((string) $act['note']) ?>
                   <?php endif; ?>
                 </div>
                 <?php if ($canEdit) : ?>
                   <details class="dg-mt-1">
-                    <summary style="cursor:pointer;">Ist anpassen</summary>
+                    <summary style="cursor:pointer;"><?= WarehouseUiText::e('Ist anpassen') ?></summary>
                     <form method="post" action="/app?page=rezeptur-form&amp;action=edit&amp;id=<?= (int) $recipeId ?>" class="dg-form dg-mt-2">
                       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                       <input type="hidden" name="id" value="<?= (int) $recipeId ?>">
                       <input type="hidden" name="actual_id" value="<?= (int) ($act['id'] ?? 0) ?>">
-                      <label class="dg-field"><span>Ist Menge</span>
+                      <label class="dg-field"><span><?= WarehouseUiText::e('Ist Menge') ?></span>
                         <input name="actual_qty" inputmode="decimal" value="<?= View::escape((string) ($act['actual_qty'] ?? '')) ?>">
                       </label>
-                      <label class="dg-field"><span>Ist Rüst (Min.)</span>
+                      <label class="dg-field"><span><?= WarehouseUiText::e('Ist Rüst (Min.)') ?></span>
                         <input name="actual_setup_min" inputmode="decimal" value="<?= View::escape((string) ($act['actual_setup_min'] ?? '')) ?>">
                       </label>
-                      <label class="dg-field"><span>Ist Lauf (Min.)</span>
+                      <label class="dg-field"><span><?= WarehouseUiText::e('Ist Lauf (Min.)') ?></span>
                         <input name="actual_run_min" inputmode="decimal" value="<?= View::escape((string) ($act['actual_run_min'] ?? '')) ?>">
                       </label>
-                      <label class="dg-field"><span>Ist SK (€)</span>
+                      <label class="dg-field"><span><?= WarehouseUiText::e('Ist SK (€)') ?></span>
                         <input name="actual_self_cost" inputmode="decimal" value="<?= View::escape($act['actual_self_cost'] !== null && $act['actual_self_cost'] !== '' ? (string) $act['actual_self_cost'] : '') ?>">
                       </label>
-                      <label class="dg-field"><span>Notiz</span>
+                      <label class="dg-field"><span><?= WarehouseUiText::e('Notiz') ?></span>
                         <textarea name="note" rows="2" maxlength="1000"><?= View::escape((string) ($act['note'] ?? '')) ?></textarea>
                       </label>
                       <div class="dg-form-actions">
-                        <button type="submit" class="dg-button" name="recipe_actual_update" value="1">Ist speichern</button>
+                        <button type="submit" class="dg-button" name="recipe_actual_update" value="1"><?= WarehouseUiText::e('Ist speichern') ?></button>
                       </div>
                     </form>
                   </details>
@@ -567,9 +565,9 @@ $plannedPreview = ($calc !== null)
         $acc[(string) (int) ($w['id'] ?? 0)] = (string) ($w['name'] ?? '');
         return $acc;
     }, []), JSON_UNESCAPED_UNICODE) ?: '{}') ?>">
-    <h2 class="dg-recipe-flow__title">Ablaufgraph</h2>
-    <p class="dg-field-hint dg-recipe-flow__hint">Live aus Stückliste und Arbeitsplan — nur Anzeige, keine Bearbeitung im Graphen.</p>
-    <p class="dg-recipe-flow__empty" data-rf-empty>Material oder Arbeitsschritte eintragen, dann erscheint der Ablauf.</p>
+    <h2 class="dg-recipe-flow__title"><?= WarehouseUiText::e('Ablaufgraph') ?></h2>
+    <p class="dg-field-hint dg-recipe-flow__hint"><?= WarehouseUiText::e('Live aus Stückliste und Arbeitsplan — nur Anzeige, keine Bearbeitung im Graphen.') ?></p>
+    <p class="dg-recipe-flow__empty" data-rf-empty><?= WarehouseUiText::e('Material oder Arbeitsschritte eintragen, dann erscheint der Ablauf.') ?></p>
     <div class="dg-recipe-flow__canvas" data-rf-canvas></div>
   </section>
 </div>

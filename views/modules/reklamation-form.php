@@ -32,10 +32,10 @@ if ($voucherLabel === '' && $voucherIdVal > 0) {
 <div class="dg-wrap">
   <?php View::render('partials/flash', compact('flash')); ?>
 
-  <a class="dg-button dg-button--back" href="/app?page=reklamation">← Zurück</a>
+  <a class="dg-button dg-button--back" href="/app?page=reklamation"><?= WarehouseUiText::e('← Zurück') ?></a>
 
   <header class="dg-page-header">
-    <h1 class="dg-page-title"><?= $id > 0 ? 'Reklamation bearbeiten' : 'Neue Reklamation' ?></h1>
+    <h1 class="dg-page-title"><?= $id > 0 ? WarehouseUiText::e('Reklamation bearbeiten') : WarehouseUiText::e('Neue Reklamation') ?></h1>
     <?php if (!empty($form['complaint_number'])) : ?>
       <p class="dg-lead"><?= View::escape((string) $form['complaint_number']) ?></p>
     <?php endif; ?>
@@ -47,31 +47,31 @@ if ($voucherLabel === '' && $voucherIdVal > 0) {
 
     <div class="dg-form-grid">
       <label class="dg-field dg-field--wide">
-        <span>Betreff *</span>
+        <span><?= WarehouseUiText::e('Betreff *') ?></span>
         <input type="text" name="subject" required maxlength="255" value="<?= View::escape((string) ($form['subject'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>>
       </label>
       <label class="dg-field">
-        <span>Status</span>
+        <span><?= WarehouseUiText::e('Status') ?></span>
         <select name="status"<?= $readOnly ? ' disabled' : '' ?>>
           <?php foreach ($statusLabels as $k => $lab) : ?>
-            <option value="<?= View::escape($k) ?>"<?= ((string) ($form['status'] ?? '') === $k) ? ' selected' : '' ?>><?= View::escape($lab) ?></option>
+            <option value="<?= View::escape($k) ?>"<?= ((string) ($form['status'] ?? '') === $k) ? ' selected' : '' ?>><?= View::escape(WarehouseUiText::shown($lab)) ?></option>
           <?php endforeach; ?>
         </select>
       </label>
       <label class="dg-field">
-        <span>Schuld</span>
+        <span><?= WarehouseUiText::e('Schuld') ?></span>
         <select name="fault"<?= $readOnly ? ' disabled' : '' ?>>
           <?php foreach ($faultLabels as $k => $lab) : ?>
-            <option value="<?= View::escape($k) ?>"<?= ((string) ($form['fault'] ?? '') === $k) ? ' selected' : '' ?>><?= View::escape($lab) ?></option>
+            <option value="<?= View::escape($k) ?>"<?= ((string) ($form['fault'] ?? '') === $k) ? ' selected' : '' ?>><?= View::escape(WarehouseUiText::shown($lab)) ?></option>
           <?php endforeach; ?>
         </select>
       </label>
     </div>
 
-    <h2 class="dg-subsection-title">Kunde &amp; Beleg</h2>
+    <h2 class="dg-subsection-title"><?= WarehouseUiText::e('Kunde & Beleg') ?></h2>
     <div class="dg-form-grid">
       <div class="dg-field dg-field--wide">
-        <span>Kunde / Kontakt</span>
+        <span><?= WarehouseUiText::e('Kunde / Kontakt') ?></span>
         <input type="hidden" name="contact_id" id="dg-complaint-contact-id" value="<?= $contactIdVal ?>">
         <input type="hidden" name="contact_name" id="dg-complaint-contact-name" value="<?= View::escape((string) ($form['contact_name'] ?? $contactLabel)) ?>">
         <div class="dg-btn-row">
@@ -80,25 +80,25 @@ if ($voucherLabel === '' && $voucherIdVal > 0) {
             id="dg-complaint-contact-search"
             class="dg-field-grow"
             value="<?= View::escape($contactLabel !== '' ? $contactLabel : (string) ($form['contact_name'] ?? '')) ?>"
-            placeholder="Name, Firma oder E-Mail …"
+            placeholder="<?= WarehouseUiText::e('Name, Firma oder E-Mail …') ?>"
             autocomplete="off"
             <?= $readOnly ? ' disabled' : '' ?>
           >
           <?php if (!$readOnly) : ?>
-            <button type="button" class="dg-button" id="dg-complaint-contact-clear"<?= $contactIdVal < 1 ? ' hidden' : '' ?>>Löschen</button>
+            <button type="button" class="dg-button" id="dg-complaint-contact-clear"<?= $contactIdVal < 1 ? ' hidden' : '' ?>><?= WarehouseUiText::e('Löschen') ?></button>
           <?php endif; ?>
         </div>
         <div id="dg-complaint-contact-results" class="dg-voucher-contact-results" hidden></div>
-        <span class="dg-field-hint">Kontakt aus dem CRM wählen — Name wird übernommen.</span>
+        <span class="dg-field-hint"><?= WarehouseUiText::e('Kontakt aus dem CRM wählen — Name wird übernommen.') ?></span>
       </div>
 
       <div class="dg-field dg-field--wide">
-        <span>Auftrag / Angebot / Rechnung</span>
+        <span><?= WarehouseUiText::e('Auftrag / Angebot / Rechnung') ?></span>
         <input type="hidden" name="source_voucher_id" id="dg-complaint-voucher-id" value="<?= $voucherIdVal ?>">
         <label class="dg-field dg-mt-0 dg-mb-0">
-          <span class="dg-field-hint">Belege des Kunden (letzte 24 Monate)</span>
+          <span class="dg-field-hint"><?= WarehouseUiText::e('Belege des Kunden (letzte 24 Monate)') ?></span>
           <select id="dg-complaint-voucher-recent"<?= $readOnly ? ' disabled' : '' ?>>
-            <option value=""><?= $contactIdVal > 0 ? '— Beleg wählen —' : 'Zuerst Kunde wählen …' ?></option>
+            <option value=""><?= $contactIdVal > 0 ? WarehouseUiText::e('— Beleg wählen —') : WarehouseUiText::e('Zuerst Kunde wählen …') ?></option>
           </select>
         </label>
         <div class="dg-btn-row dg-mt-2">
@@ -107,70 +107,70 @@ if ($voucherLabel === '' && $voucherIdVal > 0) {
             id="dg-complaint-voucher-search"
             class="dg-field-grow"
             value="<?= View::escape($voucherLabel) ?>"
-            placeholder="Belegnummer, Name, Stichwort …"
+            placeholder="<?= WarehouseUiText::e('Belegnummer, Name, Stichwort …') ?>"
             autocomplete="off"
             <?= $readOnly ? ' disabled' : '' ?>
           >
           <?php if (!$readOnly) : ?>
-            <button type="button" class="dg-button" id="dg-complaint-voucher-clear"<?= $voucherIdVal < 1 ? ' hidden' : '' ?>>Löschen</button>
+            <button type="button" class="dg-button" id="dg-complaint-voucher-clear"<?= $voucherIdVal < 1 ? ' hidden' : '' ?>><?= WarehouseUiText::e('Löschen') ?></button>
           <?php endif; ?>
         </div>
         <div id="dg-complaint-voucher-results" class="dg-voucher-contact-results" hidden></div>
-        <span class="dg-field-hint">Angebot, Auftrag, AB, Lieferschein, Rechnung oder Gutschrift verknüpfen. Ohne Kundenwahl auch freie Suche möglich.</span>
+        <span class="dg-field-hint"><?= WarehouseUiText::e('Angebot, Auftrag, AB, Lieferschein, Rechnung oder Gutschrift verknüpfen. Ohne Kundenwahl auch freie Suche möglich.') ?></span>
         <?php if ($voucherIdVal > 0) : ?>
           <p class="dg-mt-2">
-            <a class="dg-button dg-button--small" href="/app?page=buchhaltung-beleg-form&amp;action=edit&amp;id=<?= $voucherIdVal ?>">Beleg öffnen</a>
+            <a class="dg-button dg-button--small" href="/app?page=buchhaltung-beleg-form&amp;action=edit&amp;id=<?= $voucherIdVal ?>"><?= WarehouseUiText::e('Beleg öffnen') ?></a>
           </p>
         <?php endif; ?>
       </div>
 
       <label class="dg-field">
-        <span>Artikel-ID</span>
+        <span><?= WarehouseUiText::e('Artikel-ID') ?></span>
         <input type="number" name="article_id" min="0" value="<?= View::escape((string) ($form['article_id'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>>
-        <small class="dg-field-hint">Beim Speichern werden Garantie/Gewährleistung aus dem Artikel übernommen.</small>
+        <small class="dg-field-hint"><?= WarehouseUiText::e('Beim Speichern werden Garantie/Gewährleistung aus dem Artikel übernommen.') ?></small>
       </label>
       <label class="dg-field">
-        <span>Artikel / Leistung</span>
+        <span><?= WarehouseUiText::e('Artikel / Leistung') ?></span>
         <input type="text" name="article_title" value="<?= View::escape((string) ($form['article_title'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>>
       </label>
     </div>
 
     <?php if ($id > 0 && ((string) ($form['warranty_kind'] ?? 'none') !== 'none' || trim((string) ($form['warranty_text'] ?? '')) !== '')) : ?>
       <div class="dg-panel dg-panel--nested">
-        <h2 class="dg-subsection-title">Garantie / Gewährleistung</h2>
+        <h2 class="dg-subsection-title"><?= WarehouseUiText::e('Garantie / Gewährleistung') ?></h2>
         <p><strong><?= View::escape(ArticleWarranty::label((string) ($form['warranty_kind'] ?? 'none'))) ?></strong>
           <?php if ((int) ($form['warranty_months'] ?? 0) > 0) : ?>
-            · <?= (int) $form['warranty_months'] ?> Monate
+            · <?= (int) $form['warranty_months'] ?> <?= WarehouseUiText::e('Monate') ?>
           <?php endif; ?>
         </p>
         <?php if (trim((string) ($form['warranty_text'] ?? '')) !== '') : ?>
           <p><?= nl2br(View::escape((string) $form['warranty_text'])) ?></p>
         <?php endif; ?>
-        <p class="dg-field-hint"><?= View::escape(ArticleWarranty::hint()) ?></p>
+        <p class="dg-field-hint"><?= View::escape(WarehouseUiText::shown(ArticleWarranty::hint())) ?></p>
       </div>
     <?php endif; ?>
 
-    <h2 class="dg-subsection-title">Sachverhalt</h2>
+    <h2 class="dg-subsection-title"><?= WarehouseUiText::e('Sachverhalt') ?></h2>
     <div class="dg-form-grid">
       <label class="dg-field dg-field--wide">
-        <span>1. Annahme</span>
+        <span><?= WarehouseUiText::e('1. Annahme') ?></span>
         <textarea name="intake_text" rows="3"<?= $readOnly ? ' readonly' : '' ?>><?= View::escape((string) ($form['intake_text'] ?? '')) ?></textarea>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>2. Beurteilung</span>
+        <span><?= WarehouseUiText::e('2. Beurteilung') ?></span>
         <textarea name="assessment_text" rows="3"<?= $readOnly ? ' readonly' : '' ?>><?= View::escape((string) ($form['assessment_text'] ?? '')) ?></textarea>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>3. Stellungnahme</span>
+        <span><?= WarehouseUiText::e('3. Stellungnahme') ?></span>
         <textarea name="statement_text" rows="3"<?= $readOnly ? ' readonly' : '' ?>><?= View::escape((string) ($form['statement_text'] ?? '')) ?></textarea>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>4. Maßnahmen</span>
+        <span><?= WarehouseUiText::e('4. Maßnahmen') ?></span>
         <textarea name="measures_text" rows="3"<?= $readOnly ? ' readonly' : '' ?>><?= View::escape((string) ($form['measures_text'] ?? '')) ?></textarea>
       </label>
     </div>
 
-    <h2 class="dg-subsection-title">Dateien</h2>
+    <h2 class="dg-subsection-title"><?= WarehouseUiText::e('Dateien') ?></h2>
     <?php if ($attachments !== []) : ?>
       <ul class="dg-list dg-mb-3">
         <?php foreach ($attachments as $file) : ?>
@@ -180,49 +180,48 @@ if ($voucherLabel === '' && $voucherIdVal > 0) {
               <?= View::escape((string) ($file['original_name'] ?? 'Datei')) ?>
             </a>
             <span class="dg-muted">
-              · <?= number_format(((int) ($file['size_bytes'] ?? 0)) / 1024, 1, ',', '.') ?> KB
-              · <?= View::escape(View::formatDateTimeLabel((string) ($file['created_at'] ?? ''))) ?>
+              · <?= number_format(((int) ($file['size_bytes'] ?? 0)) / 1024, 1, ',', '.') ?> <?= WarehouseUiText::e('KB ·') ?> <?= View::escape(View::formatDateTimeLabel((string) ($file['created_at'] ?? ''))) ?>
             </span>
             <?php if (!$readOnly && $fid > 0) : ?>
-              <button type="submit" name="complaint_delete_attachment" value="<?= $fid ?>" class="dg-button dg-button--small" formnovalidate onclick="return confirm('Anhang wirklich löschen?');">Löschen</button>
+              <button type="submit" name="complaint_delete_attachment" value="<?= $fid ?>" class="dg-button dg-button--small" formnovalidate onclick="return confirm('Anhang wirklich löschen?');"><?= WarehouseUiText::e('Löschen') ?></button>
             <?php endif; ?>
           </li>
         <?php endforeach; ?>
       </ul>
     <?php elseif ($id > 0) : ?>
-      <p class="dg-muted">Noch keine Dateien.</p>
+      <p class="dg-muted"><?= WarehouseUiText::e('Noch keine Dateien.') ?></p>
     <?php endif; ?>
     <?php if (!$readOnly) : ?>
       <label class="dg-field dg-field--wide">
-        <span>Dateien hochladen</span>
+        <span><?= WarehouseUiText::e('Dateien hochladen') ?></span>
         <input type="file" name="complaint_files[]" accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,application/pdf,image/*" multiple>
-        <span class="dg-field-hint">PDF oder Bilder, max. 10 Dateien à 10 MB. Speichern lädt die Dateien mit hoch<?= $id < 1 ? ' (auch bei neuer Reklamation)' : '' ?>.</span>
+        <span class="dg-field-hint"><?= WarehouseUiText::e('PDF oder Bilder, max. 10 Dateien à 10 MB. Speichern lädt die Dateien mit hoch') ?><?= $id < 1 ? WarehouseUiText::e('(auch bei neuer Reklamation)') : View::escape('') ?>.</span>
       </label>
     <?php endif; ?>
 
     <?php if (!$readOnly) : ?>
       <div class="dg-form-actions">
-        <button type="submit" name="complaint_save" value="1" class="dg-button dg-button--primary">Speichern</button>
+        <button type="submit" name="complaint_save" value="1" class="dg-button dg-button--primary"><?= WarehouseUiText::e('Speichern') ?></button>
       </div>
     <?php endif; ?>
   </form>
 
   <?php if ($id > 0 && $canEdit && (string) ($form['fault'] ?? '') === ComplaintRepository::FAULT_COMPANY) : ?>
     <div class="dg-panel">
-      <h2 class="dg-subsection-title">Entschuldigungs-Gutschein</h2>
+      <h2 class="dg-subsection-title"><?= WarehouseUiText::e('Entschuldigungs-Gutschein') ?></h2>
       <?php if ($apologyId > 0) : ?>
-        <p>Bereits ausgestellt:
-          <a href="/app?page=gutscheine-form&amp;action=view&amp;id=<?= $apologyId ?>">Gutschein #<?= $apologyId ?></a>
+        <p><?= WarehouseUiText::e('Bereits ausgestellt:') ?>
+          <a href="/app?page=gutscheine-form&amp;action=view&amp;id=<?= $apologyId ?>"><?= WarehouseUiText::e('Gutschein #') ?><?= $apologyId ?></a>
         </p>
       <?php else : ?>
         <form class="dg-form" method="post" action="/app?page=reklamation-form">
           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
           <input type="hidden" name="complaint_id" value="<?= $id ?>">
           <label class="dg-field">
-            <span>Betrag (€)</span>
+            <span><?= WarehouseUiText::e('Betrag (€)') ?></span>
             <input type="text" name="apology_amount" inputmode="decimal" required placeholder="25,00">
           </label>
-          <button type="submit" name="complaint_apology" value="1" class="dg-button dg-button--primary">Als Garantieleistung ausstellen</button>
+          <button type="submit" name="complaint_apology" value="1" class="dg-button dg-button--primary"><?= WarehouseUiText::e('Als Garantieleistung ausstellen') ?></button>
         </form>
       <?php endif; ?>
     </div>
@@ -230,7 +229,7 @@ if ($voucherLabel === '' && $voucherIdVal > 0) {
 
   <?php if ($events !== []) : ?>
     <div class="dg-panel">
-      <h2 class="dg-subsection-title">Protokoll</h2>
+      <h2 class="dg-subsection-title"><?= WarehouseUiText::e('Protokoll') ?></h2>
       <ul class="dg-list">
         <?php foreach ($events as $ev) : ?>
           <li>

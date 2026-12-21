@@ -37,44 +37,44 @@ foreach ($wcOptions as $wc) {
   <?php
     View::partial('partials/back-nav', [
         'href' => '/app?page=rezeptur-maschinen',
-        'label' => 'Zurück zu Maschinen',
+        'label' => WarehouseUiText::shown('Zurück zu Maschinen'),
     ]);
   ?>
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Fließlinien</h1>
-      <p class="dg-lead">Maschinen hintereinander mit Zwischenpuffern. Status aus Pufferständen und Störungen — keine Fernsteuerung der Maschinen.</p>
+      <h1 class="dg-page-title"><?= WarehouseUiText::e('Fließlinien') ?></h1>
+      <p class="dg-lead"><?= WarehouseUiText::e('Maschinen hintereinander mit Zwischenpuffern. Status aus Pufferständen und Störungen — keine Fernsteuerung der Maschinen.') ?></p>
     </div>
   </header>
 
   <?php if ($formError !== '') : ?>
-    <div class="dg-flash dg-flash--error"><?= View::escape($formError) ?></div>
+    <div class="dg-flash dg-flash--error"><?= View::escape(WarehouseUiText::message($formError)) ?></div>
   <?php endif; ?>
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Datenbank nicht verbunden.
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a>
+      <?= WarehouseUiText::e('Datenbank nicht verbunden.') ?>
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= WarehouseUiText::e('Einstellungen → Datenbank') ?></a>
     </div>
   <?php endif; ?>
 
   <section class="dg-panel dg-mb-4">
-    <h2 class="dg-subsection-title">Linien</h2>
+    <h2 class="dg-subsection-title"><?= WarehouseUiText::e('Linien') ?></h2>
     <div class="dg-table-wrap">
       <table class="dg-table">
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Code</th>
-            <th>Status</th>
+            <th><?= WarehouseUiText::e('Name') ?></th>
+            <th><?= WarehouseUiText::e('Code') ?></th>
+            <th><?= WarehouseUiText::e('Status') ?></th>
             <th></th>
           </tr>
         </thead>
         <tbody>
           <?php if ($lines === []) : ?>
             <tr>
-              <td colspan="4" class="dg-muted">Noch keine Fließlinie angelegt.</td>
+              <td colspan="4" class="dg-muted"><?= WarehouseUiText::e('Noch keine Fließlinie angelegt.') ?></td>
             </tr>
           <?php else : ?>
             <?php foreach ($lines as $row) :
@@ -86,12 +86,12 @@ foreach ($wcOptions as $wc) {
                 <td><?= View::escape((string) ($row['code'] ?? '')) ?></td>
                 <td>
                   <span class="dg-badge <?= $active ? 'dg-badge--ok' : 'dg-badge--muted' ?>">
-                    <?= $active ? 'aktiv' : 'inaktiv' ?>
+                    <?= $active ? View::escape('aktiv') : WarehouseUiText::e('inaktiv') ?>
                   </span>
                 </td>
                 <td class="dg-table__actions">
                   <div class="dg-table__actions-group">
-                    <a class="dg-button dg-button--small" href="/app?page=rezeptur-fliesslinien&amp;id=<?= $lid ?>">Öffnen</a>
+                    <a class="dg-button dg-button--small" href="/app?page=rezeptur-fliesslinien&amp;id=<?= $lid ?>"><?= WarehouseUiText::e('Öffnen') ?></a>
                   </div>
                 </td>
               </tr>
@@ -104,25 +104,25 @@ foreach ($wcOptions as $wc) {
 
   <?php if ($canEdit && $dbConnected) : ?>
     <section class="dg-panel dg-mb-4">
-      <h2 class="dg-subsection-title">Neue Linie</h2>
+      <h2 class="dg-subsection-title"><?= WarehouseUiText::e('Neue Linie') ?></h2>
       <form method="post" action="/app?page=rezeptur-fliesslinien" class="dg-form">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <div class="dg-form-grid">
           <label class="dg-field">
-            <span>Name</span>
+            <span><?= WarehouseUiText::e('Name') ?></span>
             <input type="text" name="name" required maxlength="191" value="">
           </label>
           <label class="dg-field">
-            <span>Kurzcode</span>
+            <span><?= WarehouseUiText::e('Kurzcode') ?></span>
             <input type="text" name="code" maxlength="64" value="">
           </label>
           <label class="dg-field">
-            <span>Notiz</span>
+            <span><?= WarehouseUiText::e('Notiz') ?></span>
             <input type="text" name="notes" maxlength="1000" value="">
           </label>
         </div>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary" name="production_line_save" value="1">Linie anlegen</button>
+          <button type="submit" class="dg-button dg-button--primary" name="production_line_save" value="1"><?= WarehouseUiText::e('Linie anlegen') ?></button>
         </div>
       </form>
     </section>
@@ -132,32 +132,32 @@ foreach ($wcOptions as $wc) {
       $line = $detail['line'];
       ?>
     <section class="dg-panel dg-mb-4">
-      <h2 class="dg-subsection-title">Linie bearbeiten</h2>
+      <h2 class="dg-subsection-title"><?= WarehouseUiText::e('Linie bearbeiten') ?></h2>
       <?php if ($canEdit && $dbConnected) : ?>
         <form method="post" action="/app?page=rezeptur-fliesslinien&amp;id=<?= $detailId ?>" class="dg-form">
           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
           <input type="hidden" name="id" value="<?= $detailId ?>">
           <div class="dg-form-grid">
             <label class="dg-field">
-              <span>Name</span>
+              <span><?= WarehouseUiText::e('Name') ?></span>
               <input type="text" name="name" required maxlength="191" value="<?= View::escape((string) ($line['name'] ?? '')) ?>">
             </label>
             <label class="dg-field">
-              <span>Kurzcode</span>
+              <span><?= WarehouseUiText::e('Kurzcode') ?></span>
               <input type="text" name="code" maxlength="64" value="<?= View::escape((string) ($line['code'] ?? '')) ?>">
             </label>
             <label class="dg-field dg-field--checkbox">
               <input type="checkbox" name="is_active" value="1" <?= !empty($line['is_active']) ? 'checked' : '' ?>>
-              <span>Aktiv</span>
+              <span><?= WarehouseUiText::e('Aktiv') ?></span>
             </label>
             <label class="dg-field">
-              <span>Notiz</span>
+              <span><?= WarehouseUiText::e('Notiz') ?></span>
               <input type="text" name="notes" maxlength="1000" value="<?= View::escape((string) ($line['notes'] ?? '')) ?>">
             </label>
           </div>
-          <p class="dg-field-hint">Deaktivieren statt Löschen — Historie und Nachvollziehbarkeit bleiben erhalten.</p>
+          <p class="dg-field-hint"><?= WarehouseUiText::e('Deaktivieren statt Löschen — Historie und Nachvollziehbarkeit bleiben erhalten.') ?></p>
           <div class="dg-form-actions">
-            <button type="submit" class="dg-button dg-button--primary" name="production_line_save" value="1">Linie speichern</button>
+            <button type="submit" class="dg-button dg-button--primary" name="production_line_save" value="1"><?= WarehouseUiText::e('Linie speichern') ?></button>
           </div>
         </form>
       <?php else : ?>
@@ -174,27 +174,27 @@ foreach ($wcOptions as $wc) {
         $tp = is_array($lineStatusEval['line_throughput'] ?? null) ? $lineStatusEval['line_throughput'] : null;
         ?>
       <section class="dg-panel dg-mb-4">
-        <h2 class="dg-subsection-title">Aktueller Status</h2>
-        <p class="dg-field-hint">Kurz: „steht (Puffer voll)“ = Ausgang voll · „steht (kein Material vom Vorgänger)“ = Eingang leer · „außer Betrieb“ = Störung oder Wartung.</p>
+        <h2 class="dg-subsection-title"><?= WarehouseUiText::e('Aktueller Status') ?></h2>
+        <p class="dg-field-hint"><?= WarehouseUiText::e('Kurz: „steht (Puffer voll)“ = Ausgang voll · „steht (kein Material vom Vorgänger)“ = Eingang leer · „außer Betrieb“ = Störung oder Wartung.') ?></p>
         <p>
           <span class="dg-badge <?= View::escape(ProductionLineStatusService::lineStatusBadgeClass($lsCode)) ?>">
-            <?= View::escape(ProductionLineStatusService::lineStatusLabel($lsCode)) ?>
+            <?= View::escape(WarehouseUiText::shown(ProductionLineStatusService::lineStatusLabel($lsCode))) ?>
           </span>
         </p>
         <?php if ($rawHint !== '' && empty($lineStatusEval['raw_material']['ok'])) : ?>
-          <p class="dg-muted"><?= View::escape($rawHint) ?></p>
+          <p class="dg-muted"><?= View::escape(WarehouseUiText::message($rawHint)) ?></p>
         <?php endif; ?>
         <?php if ($auxHint !== '' && empty($lineStatusEval['auxiliary_material']['ok'])) : ?>
-          <p class="dg-muted"><?= View::escape($auxHint) ?></p>
+          <p class="dg-muted"><?= View::escape(WarehouseUiText::message($auxHint)) ?></p>
         <?php endif; ?>
         <div class="dg-table-wrap">
           <table class="dg-table">
             <thead>
               <tr>
                 <th>#</th>
-                <th>Maschine</th>
-                <th>Status</th>
-                <th>Hinweise</th>
+                <th><?= WarehouseUiText::e('Maschine') ?></th>
+                <th><?= WarehouseUiText::e('Status') ?></th>
+                <th><?= WarehouseUiText::e('Hinweise') ?></th>
               </tr>
             </thead>
             <tbody>
@@ -206,7 +206,7 @@ foreach ($wcOptions as $wc) {
                       is_array($sst['reasons'] ?? null) ? $sst['reasons'] : []
                   );
                   if (!empty($sst['block_risk']) && !in_array('Risiko: Nachfolger außer Betrieb', $hints, true)) {
-                      $hints[] = 'Risiko: Nachfolger außer Betrieb';
+                      $hints[] = WarehouseUiText::shown('Risiko: Nachfolger außer Betrieb');
                   }
                   ?>
                 <tr>
@@ -214,27 +214,27 @@ foreach ($wcOptions as $wc) {
                   <td><?= View::escape($name) ?></td>
                   <td>
                     <span class="dg-badge <?= View::escape(ProductionLineStatusService::stationStatusBadgeClass($stCode)) ?>">
-                      <?= View::escape(ProductionLineStatusService::stationStatusLabel($stCode)) ?>
+                      <?= View::escape(WarehouseUiText::shown(ProductionLineStatusService::stationStatusLabel($stCode))) ?>
                     </span>
                   </td>
-                  <td class="dg-muted"><?= View::escape($hints === [] ? '—' : implode('; ', $hints)) ?></td>
+                  <td class="dg-muted"><?= View::escape($hints === [] ? '—' : implode('; ', array_map(static fn ($hint) => WarehouseUiText::shown((string) $hint), $hints))) ?></td>
                 </tr>
               <?php endforeach; ?>
             </tbody>
           </table>
         </div>
         <?php if (is_array($bn) && trim((string) ($bn['hint'] ?? '')) !== '') : ?>
-          <p class="dg-field-hint dg-mt-3"><?= View::escape((string) $bn['hint']) ?></p>
+          <p class="dg-field-hint dg-mt-3"><?= View::escape(WarehouseUiText::message((string) $bn['hint'])) ?></p>
         <?php endif; ?>
         <?php if (is_array($tp) && trim((string) ($tp['hint'] ?? '')) !== '') : ?>
-          <p class="dg-field-hint"><?= View::escape((string) $tp['hint']) ?></p>
+          <p class="dg-field-hint"><?= View::escape(WarehouseUiText::message((string) $tp['hint'])) ?></p>
         <?php endif; ?>
       </section>
     <?php endif; ?>
 
     <section class="dg-panel dg-mb-4">
-      <h2 class="dg-subsection-title">Stationen (Reihenfolge)</h2>
-      <p class="dg-field-hint">Jede Maschine nur einmal. Reihenfolge von oben nach unten = 1…n.</p>
+      <h2 class="dg-subsection-title"><?= WarehouseUiText::e('Stationen (Reihenfolge)') ?></h2>
+      <p class="dg-field-hint"><?= WarehouseUiText::e('Jede Maschine nur einmal. Reihenfolge von oben nach unten = 1…n.') ?></p>
       <?php if ($canEdit && $dbConnected) : ?>
         <form method="post" action="/app?page=rezeptur-fliesslinien&amp;id=<?= $detailId ?>" class="dg-form">
           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -248,9 +248,9 @@ foreach ($wcOptions as $wc) {
                 ?>
             <div class="dg-form-grid">
               <label class="dg-field">
-                <span>Station <?= (int) $i + 1 ?> — Maschine</span>
+                <span><?= WarehouseUiText::e('Station') ?> <?= (int) $i + 1 ?> <?= WarehouseUiText::e('— Maschine') ?></span>
                 <select name="work_center_id[]">
-                  <option value="0">— optional leer —</option>
+                  <option value="0"><?= WarehouseUiText::e('— optional leer —') ?></option>
                   <?php foreach ($wcOptions as $wc) :
                       $wid = (int) ($wc['id'] ?? 0);
                       $sel = $wid === (int) ($st['work_center_id'] ?? 0);
@@ -262,20 +262,20 @@ foreach ($wcOptions as $wc) {
                 </select>
               </label>
               <label class="dg-field">
-                <span>Bezeichnung</span>
+                <span><?= WarehouseUiText::e('Bezeichnung') ?></span>
                 <input type="text" name="station_label[]" maxlength="191" value="<?= View::escape((string) ($st['label'] ?? '')) ?>">
               </label>
             </div>
           <?php endforeach; ?>
           <div class="dg-form-actions">
-            <button type="submit" class="dg-button dg-button--primary" name="production_line_stations_save" value="1">Stationen speichern</button>
+            <button type="submit" class="dg-button dg-button--primary" name="production_line_stations_save" value="1"><?= WarehouseUiText::e('Stationen speichern') ?></button>
           </div>
         </form>
       <?php else : ?>
         <div class="dg-table-wrap">
           <table class="dg-table">
             <thead>
-              <tr><th>#</th><th>Maschine</th><th>Label</th></tr>
+              <tr><th>#</th><th><?= WarehouseUiText::e('Maschine') ?></th><th><?= WarehouseUiText::e('Label') ?></th></tr>
             </thead>
             <tbody>
               <?php foreach ($stations as $st) : ?>
@@ -293,8 +293,8 @@ foreach ($wcOptions as $wc) {
 
     <?php if (count($stations) >= 2) : ?>
       <section class="dg-panel">
-        <h2 class="dg-subsection-title">Zwischenpuffer</h2>
-        <p class="dg-field-hint">Puffer nach jeder Station außer der letzten. Kapazität muss größer als 0 sein.</p>
+        <h2 class="dg-subsection-title"><?= WarehouseUiText::e('Zwischenpuffer') ?></h2>
+        <p class="dg-field-hint"><?= WarehouseUiText::e('Puffer nach jeder Station außer der letzten. Kapazität muss größer als 0 sein.') ?></p>
         <?php if ($canEdit && $dbConnected) : ?>
           <form method="post" action="/app?page=rezeptur-fliesslinien&amp;id=<?= $detailId ?>" class="dg-form">
             <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -306,27 +306,27 @@ foreach ($wcOptions as $wc) {
                 ?>
               <input type="hidden" name="after_station_order[]" value="<?= $o ?>">
               <div class="dg-form-grid">
-                <p class="dg-muted">Nach Station <?= $o ?></p>
+                <p class="dg-muted"><?= WarehouseUiText::e('Nach Station') ?> <?= $o ?></p>
                 <label class="dg-field">
-                  <span>Kapazität</span>
+                  <span><?= WarehouseUiText::e('Kapazität') ?></span>
                   <input type="text" name="capacity_qty[]" inputmode="decimal" required value="<?= View::escape((string) ($b['capacity_qty'] ?? '1')) ?>">
                 </label>
                 <label class="dg-field">
-                  <span>Mindestmenge</span>
+                  <span><?= WarehouseUiText::e('Mindestmenge') ?></span>
                   <input type="text" name="min_qty[]" inputmode="decimal" value="<?= View::escape((string) ($b['min_qty'] ?? '0')) ?>">
                 </label>
                 <label class="dg-field">
-                  <span>Ist-Menge</span>
+                  <span><?= WarehouseUiText::e('Ist-Menge') ?></span>
                   <input type="text" name="current_qty[]" inputmode="decimal" value="<?= View::escape((string) ($b['current_qty'] ?? '0')) ?>">
                 </label>
                 <label class="dg-field">
-                  <span>Einheit</span>
+                  <span><?= WarehouseUiText::e('Einheit') ?></span>
                   <input type="text" name="unit[]" maxlength="32" value="<?= View::escape((string) ($b['unit'] ?? 'Stk')) ?>">
                 </label>
               </div>
             <?php endfor; ?>
             <div class="dg-form-actions">
-              <button type="submit" class="dg-button dg-button--primary" name="production_line_buffers_save" value="1">Puffer speichern</button>
+              <button type="submit" class="dg-button dg-button--primary" name="production_line_buffers_save" value="1"><?= WarehouseUiText::e('Puffer speichern') ?></button>
             </div>
           </form>
         <?php endif; ?>

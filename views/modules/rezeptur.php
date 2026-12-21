@@ -38,22 +38,22 @@ $recipeExtra = $recipeTableSort->queryParams();
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Rezeptur</h1>
-      <p class="dg-lead">Stücklisten und Fertigungszeit — Vorkalkulation folgt in späteren Phasen.</p>
+      <h1 class="dg-page-title"><?= WarehouseUiText::e('Rezeptur') ?></h1>
+      <p class="dg-lead"><?= WarehouseUiText::e('Stücklisten und Fertigungszeit — Vorkalkulation folgt in späteren Phasen.') ?></p>
     </div>
     <div class="dg-toolbar">
       <?php if ($canEdit && $dbConnected) : ?>
-        <a class="dg-button dg-button--primary" href="/app?page=rezeptur-form&amp;action=new">Neues Rezept</a>
-        <a class="dg-button" href="/app?page=rezeptur-maschinen">Maschinen &amp; Stundensatz</a>
-        <a class="dg-button" href="/app?page=rezeptur-fliesslinien">Fließlinien</a>
+        <a class="dg-button dg-button--primary" href="/app?page=rezeptur-form&amp;action=new"><?= WarehouseUiText::e('Neues Rezept') ?></a>
+        <a class="dg-button" href="/app?page=rezeptur-maschinen"><?= WarehouseUiText::e('Maschinen & Stundensatz') ?></a>
+        <a class="dg-button" href="/app?page=rezeptur-fliesslinien"><?= WarehouseUiText::e('Fließlinien') ?></a>
       <?php endif; ?>
     </div>
   </header>
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Datenbank nicht verbunden. Rezeptur benötigt
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a>.
+      <?= WarehouseUiText::e('Datenbank nicht verbunden. Rezeptur benötigt') ?>
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= WarehouseUiText::e('Einstellungen → Datenbank') ?></a>.
     </div>
   <?php endif; ?>
 
@@ -75,16 +75,16 @@ $recipeExtra = $recipeTableSort->queryParams();
           <th<?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
             <a class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
                href="<?= View::escape($recipeTableSort->columnUrl($rk, ['paged' => null])) ?>"
-               title="Sortierung umschalten"><?= View::escape($rl) ?></a>
+               title="<?= WarehouseUiText::e('Sortierung umschalten') ?>"><?= View::escape(WarehouseUiText::shown($rl)) ?></a>
           </th>
           <?php endforeach; ?>
-          <th>Stückliste</th>
-          <th>Routing</th>
+          <th><?= WarehouseUiText::e('Stückliste') ?></th>
+          <th><?= WarehouseUiText::e('Routing') ?></th>
           <?php $ariaVer = $recipeTableSort->ariaSort('version'); ?>
           <th<?= $ariaVer !== null ? ' aria-sort="' . View::escape($ariaVer) . '"' : '' ?>>
             <a class="dg-table__sort<?= $ariaVer !== null ? ' is-active' : '' ?>"
                href="<?= View::escape($recipeTableSort->columnUrl('version', ['paged' => null])) ?>"
-               title="Sortierung umschalten">Version</a>
+               title="<?= WarehouseUiText::e('Sortierung umschalten') ?>"><?= WarehouseUiText::e('Version') ?></a>
           </th>
           <th></th>
         </tr>
@@ -92,7 +92,7 @@ $recipeExtra = $recipeTableSort->queryParams();
       <tbody>
         <?php if ($recipes === []) : ?>
           <tr>
-            <td colspan="8" class="dg-table__empty">Noch keine Rezepte. Legen Sie ein Rezept mit Materialien und Fertigungszeit an.</td>
+            <td colspan="8" class="dg-table__empty"><?= WarehouseUiText::e('Noch keine Rezepte. Legen Sie ein Rezept mit Materialien und Fertigungszeit an.') ?></td>
           </tr>
         <?php else : ?>
           <?php foreach ($recipes as $row) : ?>
@@ -104,7 +104,7 @@ $recipeExtra = $recipeTableSort->queryParams();
               <td><strong><?= View::escape((string) ($row['title'] ?? '')) ?></strong></td>
               <td>
                 <span class="dg-badge <?= $status === 'active' ? 'dg-badge--ok' : 'dg-badge--muted' ?>">
-                  <?= View::escape($statusLabels[$status] ?? $status) ?>
+                  <?= View::escape(WarehouseUiText::shown($statusLabels[$status] ?? $status)) ?>
                 </span>
               </td>
               <td><?= View::escape((string) ($row['target_qty'] ?? '')) ?></td>
@@ -114,7 +114,7 @@ $recipeExtra = $recipeTableSort->queryParams();
               <td>v<?= (int) ($row['version'] ?? 1) ?></td>
               <td class="dg-table__actions">
                 <div class="dg-table__actions-group">
-                  <a class="dg-button dg-button--small" href="/app?page=rezeptur-form&amp;action=edit&amp;id=<?= $rid ?>"><?= $canEdit ? 'Bearbeiten' : 'Anzeigen' ?></a>
+                  <a class="dg-button dg-button--small" href="/app?page=rezeptur-form&amp;action=edit&amp;id=<?= $rid ?>"><?= $canEdit ? WarehouseUiText::e('Bearbeiten') : WarehouseUiText::e('Anzeigen') ?></a>
                 </div>
               </td>
             </tr>
