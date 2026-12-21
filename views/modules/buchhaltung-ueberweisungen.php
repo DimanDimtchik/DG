@@ -45,7 +45,7 @@ $renderItem = static function (array $t) use ($openId, $csrf, $canEdit, $formatD
         <div class="dg-transfer__details">
           <dl class="dg-transfer__dl">
             <dt>Empfänger</dt><dd><?= View::escape((string) ($t['recipient_name'] ?? '')) ?: '—' ?></dd>
-            <dt>IBAN</dt><dd><?= View::escape((string) ($t['iban_display'] ?? '')) ?: '<span class="dg-muted">fehlt</span>' ?></dd>
+            <dt>IBAN</dt><dd><?= trim((string) ($t['iban_display'] ?? '')) !== '' ? View::keep((string) $t['iban_display']) : '<span class="dg-muted">fehlt</span>' ?></dd>
             <dt>BIC</dt><dd><?= View::escape((string) ($t['recipient_bic'] ?? '')) ?: '<span class="dg-muted">—</span>' ?></dd>
             <dt>Betrag</dt><dd><strong><?= View::escape((string) ($t['amount_display'] ?? '')) ?></strong></dd>
             <dt>Verwendungszweck</dt><dd><?= View::escape((string) ($t['purpose'] ?? '')) ?: '—' ?></dd>

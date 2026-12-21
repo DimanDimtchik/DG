@@ -9,7 +9,7 @@
           'href' => '/app?page=kontakte',
           'label' => 'Zurück zu Kontakten',
       ]); ?>
-      <h1 class="dg-page-title"><?= View::escape($contact->listLabel()) ?></h1>
+      <h1 class="dg-page-title"><?= View::keep($contact->listLabel()) ?></h1>
       <p class="dg-lead">
         <?= View::escape($contact->salutation !== '' ? $contact->salutation : 'Kontakt') ?>
         · <?= View::escape($contact->roleLabel()) ?>
@@ -28,17 +28,17 @@
       <h2>Stamm / Firma</h2>
       <dl class="dg-dl">
         <dt>Firmenname</dt>
-        <dd><?= View::escape($contact->companyName !== '' ? $contact->companyName : '—') ?></dd>
+        <dd><?= View::keep($contact->companyName !== '' ? $contact->companyName : '—') ?></dd>
         <dt>Anrede</dt>
         <dd><?= View::escape($contact->salutation !== '' ? $contact->salutation : '—') ?></dd>
         <dt>Vorname</dt>
-        <dd><?= View::escape($contact->firstName !== '' ? $contact->firstName : '—') ?></dd>
+        <dd><?= View::keep($contact->firstName !== '' ? $contact->firstName : '—') ?></dd>
         <dt>Nachname</dt>
-        <dd><?= View::escape($contact->lastName !== '' ? $contact->lastName : '—') ?></dd>
+        <dd><?= View::keep($contact->lastName !== '' ? $contact->lastName : '—') ?></dd>
         <dt>Steuernummer</dt>
-        <dd><?= View::escape($contact->taxNumber !== '' ? $contact->taxNumber : '—') ?></dd>
+        <dd><?= View::keep($contact->taxNumber !== '' ? $contact->taxNumber : '—') ?></dd>
         <dt>USt-IdNr.</dt>
-        <dd><?= View::escape($contact->vatId !== '' ? $contact->vatId : '—') ?></dd>
+        <dd><?= View::keep($contact->vatId !== '' ? $contact->vatId : '—') ?></dd>
       </dl>
     </section>
 

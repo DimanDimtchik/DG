@@ -12,7 +12,7 @@ $readOnly = RoleResolver::isCustomer($user);
     <?php endif; ?>
     <h1 class="dg-page-title"><?= View::escape(UiLocale::text('crm.profile.title', 'Mein Profil')) ?></h1>
     <p class="dg-lead">
-      <?= View::escape($user->displayName) ?> · <?= View::escape(RoleResolver::roleLabel($user)) ?>
+      <?= View::keep($user->displayName) ?> · <?= View::escape(RoleResolver::roleLabel($user)) ?>
       <?php if ($readOnly) : ?> · <?= View::escape(UiLocale::text('crm.profile.readonly', 'Nur Lesezugriff')) ?><?php endif; ?>
     </p>
   </header>
@@ -26,9 +26,9 @@ $readOnly = RoleResolver::isCustomer($user);
   <div class="dg-panel">
     <dl class="dg-dl">
       <dt><?= View::escape(UiLocale::text('crm.profile.username', 'Benutzername')) ?></dt>
-      <dd><?= View::escape($user->username) ?></dd>
+      <dd><?= View::keep($user->username) ?></dd>
       <dt><?= View::escape(UiLocale::text('crm.profile.display_name', 'Anzeigename')) ?></dt>
-      <dd><?= View::escape($user->displayName) ?></dd>
+      <dd><?= View::keep($user->displayName) ?></dd>
       <dt><?= View::escape(UiLocale::text('crm.profile.email', 'E-Mail')) ?></dt>
       <dd><?= View::escape($user->email !== '' ? $user->email : '—') ?></dd>
       <dt><?= View::escape(UiLocale::text('crm.profile.role', 'Rolle')) ?></dt>

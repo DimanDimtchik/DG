@@ -5,7 +5,7 @@
 $pageTitle = UiLocale::text('crm.mailbox.title', 'Postfach-Passwort') . ' – ' . App::config('crm_name');
 ?>
 <!DOCTYPE html>
-<html lang="de">
+<html lang="<?= View::escape(UiLocale::htmlLang()) ?>">
 <head>
 <?php View::render('partials/head', compact('pageTitle')); ?>
 </head>

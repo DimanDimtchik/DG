@@ -149,7 +149,7 @@ $bankSummary = $filledBanks > 0
     <div class="dg-form-grid">
       <label class="dg-field dg-field--wide">
         <span>Firmenname *</span>
-        <input type="text" name="name" value="<?= View::escape($companyConfig['name']) ?>" required>
+        <input type="text" name="name" value="<?= View::escape($companyConfig['name']) ?>" required translate="no">
       </label>
       <label class="dg-field">
         <span>Firmen-ID (Kürzel)</span>
@@ -377,30 +377,30 @@ $bankSummary = $filledBanks > 0
       <div class="dg-field dg-field--wide">
         <span>ESt-Steuernummer (Finanzamt-Zuordnung)</span>
         <div class="dg-input-with-action">
-          <input type="text" name="tax_numbers[est]" id="dg-tax-number-est" value="<?= View::escape((string) ($taxNumbers['est'] ?? $companyConfig['tax_number'])) ?>" data-tax-est>
+          <input type="text" name="tax_numbers[est]" id="dg-tax-number-est" value="<?= View::escape((string) ($taxNumbers['est'] ?? $companyConfig['tax_number'])) ?>" data-tax-est translate="no">
           <button type="button" class="dg-button dg-button--secondary" id="dg-lookup-finanzamt">Finanzamt ermitteln</button>
         </div>
         <small class="dg-field-hint">Format z. B. 127/219/40770 oder 13-stelliges ELSTER-Format — nicht die 11-stellige Steuer-ID.</small>
       </div>
       <label class="dg-field">
         <span>USt-IdNr.</span>
-        <input type="text" name="tax_numbers[ust]" value="<?= View::escape((string) ($taxNumbers['ust'] ?? $companyConfig['vat_id'])) ?>">
+        <input type="text" name="tax_numbers[ust]" value="<?= View::escape((string) ($taxNumbers['ust'] ?? $companyConfig['vat_id'])) ?>" translate="no">
       </label>
       <label class="dg-field">
         <span>Gewerbesteuer</span>
-        <input type="text" name="tax_numbers[gst]" value="<?= View::escape((string) ($taxNumbers['gst'] ?? '')) ?>">
+        <input type="text" name="tax_numbers[gst]" value="<?= View::escape((string) ($taxNumbers['gst'] ?? '')) ?>" translate="no">
       </label>
       <label class="dg-field">
         <span>Körperschaftsteuer</span>
-        <input type="text" name="tax_numbers[kst]" value="<?= View::escape((string) ($taxNumbers['kst'] ?? '')) ?>">
+        <input type="text" name="tax_numbers[kst]" value="<?= View::escape((string) ($taxNumbers['kst'] ?? '')) ?>" translate="no">
       </label>
       <label class="dg-field">
         <span>Steuer-ID (11-stellig)</span>
-        <input type="text" name="tax_numbers[steuer_id]" value="<?= View::escape((string) ($taxNumbers['steuer_id'] ?? '')) ?>">
+        <input type="text" name="tax_numbers[steuer_id]" value="<?= View::escape((string) ($taxNumbers['steuer_id'] ?? '')) ?>" translate="no">
       </label>
       <label class="dg-field">
         <span>Wirtschafts-ID</span>
-        <input type="text" name="tax_numbers[wirtschafts_id]" value="<?= View::escape((string) ($taxNumbers['wirtschafts_id'] ?? '')) ?>">
+        <input type="text" name="tax_numbers[wirtschafts_id]" value="<?= View::escape((string) ($taxNumbers['wirtschafts_id'] ?? '')) ?>" translate="no">
       </label>
       <label class="dg-field">
         <span>GewSt-Hebesatz (%)</span>

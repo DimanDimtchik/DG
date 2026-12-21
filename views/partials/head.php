@@ -30,3 +30,4 @@
   <script src="<?= View::escape(Asset::url('/assets/js/password-reveal.js')) ?>" defer></script>
   <script src="<?= View::escape(Asset::url('/assets/js/date-de.js')) ?>"></script>
   <script src="<?= View::escape(Asset::url('/assets/js/ui-locale.js')) ?>" defer></script>
+  <script src="<?= View::escape(Asset::url('/assets/js/ui-translate-guard.js')) ?>" defer></script>

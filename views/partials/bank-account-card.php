@@ -22,16 +22,16 @@
       <input type="checkbox" name="bank_accounts[<?= (int) $i ?>][is_primary]" value="1"<?= !empty($account['is_primary']) ? ' checked' : '' ?>>
       <span>Hauptkonto auf Dokumenten (Rechnung)</span>
     </label>
-    <label class="dg-field" data-bank-field="account_holder"><span>Kontoinhaber</span><input name="bank_accounts[<?= (int) $i ?>][account_holder]" value="<?= View::escape((string) ($account['account_holder'] ?? '')) ?>"></label>
+    <label class="dg-field" data-bank-field="account_holder"><span>Kontoinhaber</span><input name="bank_accounts[<?= (int) $i ?>][account_holder]" value="<?= View::escape((string) ($account['account_holder'] ?? '')) ?>" translate="no"></label>
     <label class="dg-field dg-field--wide" data-bank-field="iban">
       <span>IBAN</span>
-      <input class="dg-bank-iban" name="bank_accounts[<?= (int) $i ?>][iban]" value="<?= View::escape((string) ($account['iban'] ?? '')) ?>" autocomplete="off">
+      <input class="dg-bank-iban" name="bank_accounts[<?= (int) $i ?>][iban]" value="<?= View::escape((string) ($account['iban'] ?? '')) ?>" autocomplete="off" translate="no">
       <div class="dg-bank-suggest dg-bank-iban-suggest" hidden></div>
       <small class="dg-field-hint" data-bank-hint="card-iban">Viele Kreditkarten haben eine eigene IBAN für SEPA — Bank/BIC werden daraus vorgeschlagen. Für Rechnungen und Daueraufträge ist die IBAN maßgeblich.</small>
     </label>
     <label class="dg-field" data-bank-field="bic">
       <span>BIC</span>
-      <input class="dg-bank-bic" name="bank_accounts[<?= (int) $i ?>][bic]" value="<?= View::escape((string) ($account['bic'] ?? '')) ?>" autocomplete="off">
+      <input class="dg-bank-bic" name="bank_accounts[<?= (int) $i ?>][bic]" value="<?= View::escape((string) ($account['bic'] ?? '')) ?>" autocomplete="off" translate="no">
       <div class="dg-bank-suggest dg-bank-bic-suggest" hidden></div>
     </label>
     <label class="dg-field dg-field--wide" data-bank-field="bank_name">
