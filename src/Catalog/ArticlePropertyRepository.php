@@ -999,6 +999,70 @@ final class ArticlePropertyRepository
         return mb_substr($code, 0, 64);
     }
 
+    /** Höchstzahl Treffer der Katalogsuche. Darüber Suchtext verlangen. */
+    public const CATALOG_SEARCH_LIMIT = 200;
+
+    /**
+     * Katalogsuche: Nummer, Bezeichnung, GTIN und suchbare Merkmale aktiver Gruppen.
+     * Über der Grenze bleibt die Trefferliste leer; die Zahl steht in match_count.
+     *
+     * @param list<array<string, mixed>> $articles
+     * @return array{
+     *   articles: list<array<string, mixed>>,
+     *   query: string,
+     *   match_count: int,
+     *   needs_query: bool,
+     *   limit: int
+     * }
+     */
+    public static function searchCatalog(array $articles, string $query): array
+    {
+        $query = mb_substr(trim($query), 0, 191);
+        $limit = self::CATALOG_SEARCH_LIMIT;
+        $matched = [];
+        if ($query === '') {
+            $matched = array_values($articles);
+        } else {
+            $articleIds = [];
+            foreach ($articles as $article) {
+                $aid = (int) ($article['id'] ?? 0);
+                if ($aid > 0) {
+                    $articleIds[] = $aid;
+                }
+            }
+            $haystacks = self::searchableCatalogHaystacks($articleIds);
+            foreach ($articles as $article) {
+                $aid = (int) ($article['id'] ?? 0);
+                if (self::catalogArticleMatchesSearch($article, $query, $haystacks[$aid] ?? [])) {
+                    $matched[] = $article;
+                }
+            }
+        }
+        $count = count($matched);
+        $needsQuery = $count > $limit;
+
+        return [
+            'articles' => $needsQuery ? [] : $matched,
+            'query' => $query,
+            'match_count' => $count,
+            'needs_query' => $needsQuery,
+            'limit' => $limit,
+        ];
+    }
+
+    /**
+     * Suchtext für die Katalogliste, wenn die Trefferzahl über der Grenze liegt.
+     */
+    public static function catalogSearchLimitMessage(int $matchCount, string $query): string
+    {
+        $count = max(0, $matchCount);
+        if (trim($query) === '') {
+            return 'Es sind ' . $count . ' Einträge. Bitte einen Suchtext eingeben.';
+        }
+
+        return 'Es sind ' . $count . ' Treffer. Bitte den Suchtext eingrenzen.';
+    }
+
     // ——— private helpers ———
 
     /**
@@ -1233,6 +1297,114 @@ final class ArticlePropertyRepository
     private static function formatBoundDisplay(mixed $raw): string
     {
         return self::formatDecimalDisplay((string) $raw);
+    }
+
+    /**
+     * @param list<int> $articleIds
+     * @return array<int, list<string>>
+     */
+    private static function searchableCatalogHaystacks(array $articleIds): array
+    {
+        $articleIds = array_values(array_unique(array_filter(array_map('intval', $articleIds))));
+        $out = [];
+        foreach ($articleIds as $aid) {
+            $out[$aid] = [];
+        }
+        if ($articleIds === [] || !self::tablesReady()) {
+            return $out;
+        }
+        $placeholders = implode(',', array_fill(0, count($articleIds), '?'));
+        $sql = "SELECT v.*, p.data_type
+                FROM dg_article_property_values v
+                INNER JOIN dg_article_properties p ON p.id = v.property_id
+                INNER JOIN dg_instance_property_groups i ON i.group_id = p.group_id
+                WHERE v.article_id IN ({$placeholders})
+                  AND i.is_active = 1
+                  AND p.is_searchable = 1";
+        $stmt = Database::pdo()->prepare($sql);
+        $stmt->execute($articleIds);
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $normalized = self::normalizeValue($row);
+            $aid = (int) ($normalized['article_id'] ?? 0);
+            if ($aid < 1) {
+                continue;
+            }
+            $text = self::catalogSearchValueText(
+                $normalized['value'] ?? null,
+                (string) ($normalized['data_type'] ?? self::TYPE_TEXT)
+            );
+            if ($text !== '') {
+                $out[$aid][] = $text;
+            }
+        }
+
+        return $out;
+    }
+
+    /**
+     * @param array<string, mixed> $article
+     * @param list<string> $propertyTexts
+     */
+    private static function catalogArticleMatchesSearch(array $article, string $query, array $propertyTexts): bool
+    {
+        $fields = [
+            (string) ($article['article_number'] ?? ''),
+            (string) ($article['title'] ?? ''),
+            (string) ($article['gtin'] ?? ''),
+        ];
+        foreach ($fields as $field) {
+            if ($field !== '' && mb_stripos($field, $query) !== false) {
+                return true;
+            }
+        }
+        foreach ($propertyTexts as $text) {
+            if ($text !== '' && mb_stripos($text, $query) !== false) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static function catalogSearchValueText(mixed $value, string $dataType): string
+    {
+        if ($value === null || $value === '') {
+            return '';
+        }
+        if ($dataType === self::TYPE_BOOLEAN) {
+            $yes = $value === true || $value === 1 || $value === '1';
+
+            return $yes ? 'ja 1 true yes' : 'nein 0 false no';
+        }
+        if ($dataType === self::TYPE_MULTI_SELECT) {
+            if (!is_array($value)) {
+                return trim((string) $value);
+            }
+            $parts = [];
+            foreach ($value as $item) {
+                $part = trim((string) $item);
+                if ($part !== '') {
+                    $parts[] = $part;
+                }
+            }
+
+            return implode(' ', $parts);
+        }
+        if ($dataType === self::TYPE_DECIMAL) {
+            $text = trim((string) $value);
+
+            return $text . ' ' . str_replace('.', ',', $text);
+        }
+        if ($dataType === self::TYPE_DATE) {
+            $iso = trim((string) $value);
+            if (preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $iso, $m) === 1) {
+                return $iso . ' ' . $m[3] . '.' . $m[2] . '.' . $m[1];
+            }
+
+            return $iso;
+        }
+
+        return trim((string) $value);
     }
 
     private static function isRawValueEmpty(string $dataType, mixed $raw): bool

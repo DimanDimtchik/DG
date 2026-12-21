@@ -9403,6 +9403,18 @@ switch ($path) {
                 $catalogFilter = 'all';
             }
             $calendarArticles = CalendarArticleRepository::all(false, $catalogFilter === 'all' ? null : $catalogFilter);
+            $catalogSearchQuery = trim((string) ($_GET['q'] ?? ''));
+            $catalogSearchNeedsQuery = false;
+            $catalogSearchMatchCount = count($calendarArticles);
+            $catalogSearchLimit = ArticlePropertyRepository::CATALOG_SEARCH_LIMIT;
+            if ($catalogView === 'catalog') {
+                $catalogSearch = ArticlePropertyRepository::searchCatalog($calendarArticles, $catalogSearchQuery);
+                $calendarArticles = $catalogSearch['articles'];
+                $catalogSearchQuery = $catalogSearch['query'];
+                $catalogSearchNeedsQuery = $catalogSearch['needs_query'];
+                $catalogSearchMatchCount = $catalogSearch['match_count'];
+                $catalogSearchLimit = $catalogSearch['limit'];
+            }
             $catalogSort = CalendarArticleCatalogSorter::normalizeColumn(
                 isset($_GET['sort']) ? (string) $_GET['sort'] : ''
             );
@@ -15209,6 +15221,10 @@ switch ($path) {
         $catalogSort = $catalogSort ?? '';
         $catalogSortDir = $catalogSortDir ?? 'asc';
         $catalogView = $catalogView ?? 'catalog';
+        $catalogSearchQuery = $catalogSearchQuery ?? '';
+        $catalogSearchNeedsQuery = $catalogSearchNeedsQuery ?? false;
+        $catalogSearchMatchCount = $catalogSearchMatchCount ?? 0;
+        $catalogSearchLimit = $catalogSearchLimit ?? ArticlePropertyRepository::CATALOG_SEARCH_LIMIT;
         $purchaseListOpen = $purchaseListOpen ?? [];
         $purchaseListOrdered = $purchaseListOrdered ?? [];
         $purchaseListIgnored = $purchaseListIgnored ?? [];
@@ -15517,6 +15533,10 @@ switch ($path) {
             'catalogSort',
             'catalogSortDir',
             'catalogView',
+            'catalogSearchQuery',
+            'catalogSearchNeedsQuery',
+            'catalogSearchMatchCount',
+            'catalogSearchLimit',
             'purchaseListOpen',
             'purchaseListOrdered',
             'purchaseListIgnored',
