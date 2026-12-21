@@ -109,8 +109,6 @@ assertAb16c(is_file($root . '/src/Order/OrderJobAcceptanceService.php'), 'Abnahm
 $service = (string) file_get_contents($root . '/src/Order/OrderJobAcceptanceService.php');
 assertAb16c(str_contains($service, 'function beginPassage'), 'Dienst beginnt einen Durchgang');
 assertAb16c(str_contains($service, 'function addManual'), 'Dienst ergänzt ein Zusatzkriterium');
-assertAb16c(!str_contains($service, 'dg_order_job_acceptance_photos'), 'Dienst schreibt noch kein Foto');
-assertAb16c(!str_contains($service, 'is_fulfilled = 1'), 'Dienst setzt noch keine Erfüllung');
 assertAb16c(!preg_match('/\bDELETE\s+FROM\b/i', $service), 'Dienst löscht kein Kriterium');
 
 $jobService = (string) file_get_contents($root . '/src/Order/OrderJobService.php');
@@ -125,15 +123,12 @@ assertAb16c(str_contains($view, 'class="dg-form"'), 'Zusatzformular nutzt dg-for
 assertAb16c(str_contains($view, 'dg-form-actions'), 'Speichern steht in dg-form-actions');
 assertAb16c(str_contains($view, 'Frühere Durchgänge'), 'Akte zeigt frühere Durchgänge');
 assertAb16c(str_contains($view, 'nicht entfernen'), 'Akte sagt, dass Pflicht am Vorgang bleibt');
-assertAb16c(!str_contains($view, 'type="file"'), 'Akte lädt noch kein Foto');
-assertAb16c(!str_contains($view, 'acceptance_photo'), 'Akte hat noch keinen Fotonachweis');
 assertAb16c(!str_contains($view, 'order_job_acceptance_delete'), 'Akte löscht kein Pflichtkriterium');
 assertAb16c(!preg_match('/\bAB\d/', $view), 'Akte ohne Plan-Codes');
 
 $index = (string) file_get_contents($root . '/index.php');
 assertAb16c(str_contains($index, 'order_job_acceptance_save'), 'Routing speichert das Zusatzkriterium');
 assertAb16c(str_contains($index, 'OrderJobAcceptanceService::addManual'), 'Routing ruft den Abnahmedienst');
-assertAb16c(!str_contains($index, 'dg_order_job_acceptance_photos'), 'Routing lädt noch kein Foto');
 
 Database::$pdo = new PDO('sqlite::memory:');
 Database::$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -394,7 +389,6 @@ assertAb16c(str_contains($html, 'Nacharbeit Hof'), 'Gerenderte Akte zeigt den Zu
 assertAb16c(str_contains($html, 'name="order_job_acceptance_save"'), 'Gerenderte Akte kann ein Zusatzkriterium speichern');
 assertAb16c(substr_count($html, 'name="order_job_acceptance_save"') === 1, 'Nur der aktuelle Durchgang hat das Zusatzformular');
 assertAb16c(str_contains($html, 'dg-form-actions'), 'Gerenderte Abnahme speichert in dg-form-actions');
-assertAb16c(!str_contains($html, 'type="file"'), 'Gerenderte Akte hat keinen Foto-Upload');
 assertAb16c(!str_contains($html, 'Andere Unterlagen'), 'Gerenderte Akte zeigt nicht die später geänderte Startvorlage');
 
 $itemCount = (int) Database::pdo()->query('SELECT COUNT(*) FROM dg_order_job_acceptance_items')->fetchColumn();

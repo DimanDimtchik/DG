@@ -766,9 +766,65 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
       <?php endif; ?>
 
       <?php if ($showAcceptance) : ?>
+        <?php
+          $acceptancePhotoAccept = OrderJobAcceptancePhotoStorage::acceptAttribute();
+          $acceptancePhotoActions = static function (array $row) use ($jobId): string {
+              $photos = is_array($row['photos'] ?? null) ? $row['photos'] : [];
+              if ($photos === []) {
+                  return '<span class="dg-muted">Kein Foto</span>';
+              }
+              $html = '';
+              foreach ($photos as $photo) {
+                  if (!is_array($photo)) {
+                      continue;
+                  }
+                  $photoId = (int) ($photo['id'] ?? 0);
+                  if ($photoId < 1) {
+                      continue;
+                  }
+                  $name = trim((string) ($photo['original_name'] ?? ''));
+                  $label = $name !== '' ? $name : 'Foto';
+                  $html .= CrmDataTable::actionButton(
+                      $label,
+                      '/app?page=auftrag&id=' . $jobId . '&download_acceptance_photo=' . $photoId
+                  );
+              }
+
+              return $html !== '' ? $html : '<span class="dg-muted">Kein Foto</span>';
+          };
+          $acceptanceColumns = [
+              [
+                  'key' => 'label',
+                  'label' => 'Bezeichnung',
+                  'cell' => static function (array $row): string {
+                      $label = trim((string) ($row['label'] ?? ''));
+
+                      return View::escape($label !== '' ? $label : '—');
+                  },
+              ],
+              [
+                  'key' => 'kind_label',
+                  'label' => 'Art',
+                  'cell' => static function (array $row): string {
+                      $kind = trim((string) ($row['kind_label'] ?? ''));
+
+                      return View::escape($kind !== '' ? $kind : '—');
+                  },
+              ],
+              [
+                  'key' => 'status_label',
+                  'label' => 'Stand',
+                  'cell' => static function (array $row): string {
+                      $status = trim((string) ($row['status_label'] ?? ''));
+
+                      return View::escape($status !== '' ? $status : '—');
+                  },
+              ],
+          ];
+        ?>
         <section class="dg-panel">
           <h2 class="dg-subsection-title">Abnahme</h2>
-          <p class="dg-field-hint">Kriterien dieses Durchgangs. Pflicht kommt aus den Einstellungen und bleibt am Durchgang. Zusatz gilt nur hier. Die Abnahme bucht nicht.</p>
+          <p class="dg-field-hint">Kriterien dieses Durchgangs. Pflicht kommt aus den Einstellungen und bleibt am Durchgang. Zusatz gilt nur hier. Erfüllung braucht mindestens ein Foto. Die Abnahme bucht nicht.</p>
           <?php if ($orderJobAcceptanceCurrent === null) : ?>
             <p class="dg-field-hint">Für diesen Auftrag ist noch kein Durchgang angelegt.</p>
           <?php else : ?>
@@ -782,32 +838,62 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
             <p class="dg-field-hint">Aktueller Durchgang: <?= View::escape($acceptanceCurrentStatus !== '' ? $acceptanceCurrentStatus : '—') ?><?php if ($acceptanceCurrentStarted !== '') : ?> · Beginn <?= View::escape($fmtDateTime($acceptanceCurrentStarted)) ?><?php endif; ?></p>
             <?php
               CrmDataTable::make(
-                  [
-                      [
-                          'key' => 'label',
-                          'label' => 'Bezeichnung',
-                          'cell' => static function (array $row): string {
-                              $label = trim((string) ($row['label'] ?? ''));
-
-                              return View::escape($label !== '' ? $label : '—');
-                          },
-                      ],
-                      [
-                          'key' => 'kind_label',
-                          'label' => 'Art',
-                          'cell' => static function (array $row): string {
-                              $kind = trim((string) ($row['kind_label'] ?? ''));
-
-                              return View::escape($kind !== '' ? $kind : '—');
-                          },
-                      ],
-                  ],
+                  $acceptanceColumns,
                   $acceptanceCurrentItems,
                   null,
                   'Noch kein Kriterium in diesem Durchgang.',
-                  false
+                  false,
+                  $acceptancePhotoActions
               )->render();
             ?>
+            <?php foreach ($acceptanceCurrentItems as $acceptanceItem) : ?>
+              <?php
+                if (!is_array($acceptanceItem)) {
+                    continue;
+                }
+                $acceptanceItemId = (int) ($acceptanceItem['id'] ?? 0);
+                if ($acceptanceItemId < 1) {
+                    continue;
+                }
+                $acceptanceItemLabel = trim((string) ($acceptanceItem['label'] ?? ''));
+                $acceptanceItemFulfilled = !empty($acceptanceItem['is_fulfilled']);
+              ?>
+              <?php if ($acceptanceItemFulfilled) : ?>
+                <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>" enctype="multipart/form-data">
+                  <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+                  <input type="hidden" name="id" value="<?= $jobId ?>">
+                  <input type="hidden" name="acceptance_item_id" value="<?= $acceptanceItemId ?>">
+                  <input type="hidden" name="order_job_acceptance_photo_save" value="1">
+                  <div class="dg-form-grid">
+                    <label class="dg-field dg-field--wide">
+                      <span>Weiteres Foto · <?= View::escape($acceptanceItemLabel !== '' ? $acceptanceItemLabel : 'Kriterium') ?></span>
+                      <input type="file" name="acceptance_photo" accept="<?= View::escape($acceptancePhotoAccept) ?>" required>
+                    </label>
+                  </div>
+                  <p class="dg-field-hint">JPEG, PNG oder WebP, höchstens 25 MB. Frühere Fotos bleiben lesbar.</p>
+                  <div class="dg-form-actions">
+                    <button type="submit" class="dg-button dg-button--primary">Foto anhängen</button>
+                  </div>
+                </form>
+              <?php else : ?>
+                <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>" enctype="multipart/form-data">
+                  <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+                  <input type="hidden" name="id" value="<?= $jobId ?>">
+                  <input type="hidden" name="acceptance_item_id" value="<?= $acceptanceItemId ?>">
+                  <input type="hidden" name="order_job_acceptance_fulfill" value="1">
+                  <div class="dg-form-grid">
+                    <label class="dg-field dg-field--wide">
+                      <span>Foto zur Erfüllung · <?= View::escape($acceptanceItemLabel !== '' ? $acceptanceItemLabel : 'Kriterium') ?></span>
+                      <input type="file" name="acceptance_photo" accept="<?= View::escape($acceptancePhotoAccept) ?>" required>
+                    </label>
+                  </div>
+                  <p class="dg-field-hint">JPEG, PNG oder WebP, höchstens 25 MB. Ohne Foto bleibt das Kriterium offen.</p>
+                  <div class="dg-form-actions">
+                    <button type="submit" class="dg-button dg-button--primary">Mit Foto erfüllen</button>
+                  </div>
+                </form>
+              <?php endif; ?>
+            <?php endforeach; ?>
             <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>">
               <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
               <input type="hidden" name="id" value="<?= $jobId ?>">
@@ -840,30 +926,12 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
               <p class="dg-field-hint"><?= View::escape($earlierStatus !== '' ? $earlierStatus : '—') ?><?php if ($earlierStarted !== '') : ?> · Beginn <?= View::escape($fmtDateTime($earlierStarted)) ?><?php endif; ?><?php if ($earlierEnded !== '') : ?> · Ende <?= View::escape($fmtDateTime($earlierEnded)) ?><?php endif; ?></p>
               <?php
                 CrmDataTable::make(
-                    [
-                        [
-                            'key' => 'label',
-                            'label' => 'Bezeichnung',
-                            'cell' => static function (array $row): string {
-                                $label = trim((string) ($row['label'] ?? ''));
-
-                                return View::escape($label !== '' ? $label : '—');
-                            },
-                        ],
-                        [
-                            'key' => 'kind_label',
-                            'label' => 'Art',
-                            'cell' => static function (array $row): string {
-                                $kind = trim((string) ($row['kind_label'] ?? ''));
-
-                                return View::escape($kind !== '' ? $kind : '—');
-                            },
-                        ],
-                    ],
+                    $acceptanceColumns,
                     $earlierItems,
                     null,
                     'In diesem Durchgang kein Kriterium.',
-                    false
+                    false,
+                    $acceptancePhotoActions
                 )->render();
               ?>
             <?php endforeach; ?>

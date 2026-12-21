@@ -8997,6 +8997,16 @@ switch ($path) {
                 header('Location: /app?page=auftraege', true, 302);
                 exit;
             }
+            $downloadAcceptancePhoto = (int) ($_GET['download_acceptance_photo'] ?? 0);
+            if ($downloadAcceptancePhoto > 0) {
+                try {
+                    OrderJobAcceptancePhotoStorage::sendDownload($orderJobId, $downloadAcceptancePhoto);
+                } catch (Throwable $e) {
+                    Flash::set('error', $e->getMessage());
+                    header('Location: /app?page=auftrag&id=' . $orderJobId, true, 302);
+                    exit;
+                }
+            }
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_status_save'])) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
@@ -9126,6 +9136,46 @@ switch ($path) {
                             (int) $user->id
                         );
                         Flash::set('success', 'Zusatzkriterium gespeichert.');
+                    } catch (Throwable $e) {
+                        Flash::set('error', $e->getMessage());
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
+                exit;
+            }
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_acceptance_fulfill'])) {
+                $redirect = '/app?page=auftrag&id=' . $orderJobId;
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                } else {
+                    try {
+                        OrderJobAcceptanceService::fulfill(
+                            $orderJobId,
+                            (int) ($_POST['acceptance_item_id'] ?? 0),
+                            is_array($_FILES['acceptance_photo'] ?? null) ? $_FILES['acceptance_photo'] : [],
+                            (int) $user->id
+                        );
+                        Flash::set('success', 'Kriterium erfüllt.');
+                    } catch (Throwable $e) {
+                        Flash::set('error', $e->getMessage());
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
+                exit;
+            }
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_acceptance_photo_save'])) {
+                $redirect = '/app?page=auftrag&id=' . $orderJobId;
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                } else {
+                    try {
+                        OrderJobAcceptanceService::attachPhoto(
+                            $orderJobId,
+                            (int) ($_POST['acceptance_item_id'] ?? 0),
+                            is_array($_FILES['acceptance_photo'] ?? null) ? $_FILES['acceptance_photo'] : [],
+                            (int) $user->id
+                        );
+                        Flash::set('success', 'Foto gespeichert.');
                     } catch (Throwable $e) {
                         Flash::set('error', $e->getMessage());
                     }
