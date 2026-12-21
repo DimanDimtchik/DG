@@ -1063,6 +1063,131 @@ final class ArticlePropertyRepository
         return 'Es sind ' . $count . ' Treffer. Bitte den Suchtext eingrenzen.';
     }
 
+    /**
+     * GET-Schlüssel eines Katalogfilters. Nur Ziffern der Merkmal-ID.
+     */
+    public static function catalogFilterQueryKey(int $propertyId): string
+    {
+        return 'pf' . max(0, $propertyId);
+    }
+
+    /**
+     * Filterfelder: nur filterbare Merkmale aktiver Gruppen.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function catalogFilterFields(): array
+    {
+        $fields = [];
+        foreach (self::listActiveDefinitions() as $prop) {
+            if (empty($prop['is_filterable'])) {
+                continue;
+            }
+            $pid = (int) ($prop['id'] ?? 0);
+            if ($pid < 1) {
+                continue;
+            }
+            $fields[] = $prop;
+        }
+
+        return $fields;
+    }
+
+    /**
+     * Liest gesetzte Katalogfilter. Leere Werte und unbekannte Merkmale fallen weg.
+     *
+     * @param array<string, mixed> $request
+     * @param list<array<string, mixed>>|null $fields
+     * @return array<int, string>
+     */
+    public static function catalogFilterValuesFromRequest(array $request, ?array $fields = null): array
+    {
+        $fields ??= self::catalogFilterFields();
+        $values = [];
+        foreach ($fields as $field) {
+            $pid = (int) ($field['id'] ?? 0);
+            if ($pid < 1) {
+                continue;
+            }
+            $key = self::catalogFilterQueryKey($pid);
+            if (!array_key_exists($key, $request)) {
+                continue;
+            }
+            $raw = $request[$key];
+            if (is_array($raw)) {
+                continue;
+            }
+            $value = mb_substr(trim((string) $raw), 0, 191);
+            if ($value === '') {
+                continue;
+            }
+            $values[$pid] = $value;
+        }
+
+        return $values;
+    }
+
+    /**
+     * Katalogfilter nach E2. Ein Filter ohne Wert ändert die Liste nicht.
+     * Unbekannte oder inaktive Merkmale werden ignoriert.
+     *
+     * @param list<array<string, mixed>> $articles
+     * @param array<int|string, mixed> $filters
+     * @return list<array<string, mixed>>
+     */
+    public static function filterCatalog(array $articles, array $filters): array
+    {
+        $fieldsById = [];
+        foreach (self::catalogFilterFields() as $field) {
+            $fieldsById[(int) ($field['id'] ?? 0)] = $field;
+        }
+        $active = [];
+        foreach ($filters as $pidRaw => $raw) {
+            $pid = (int) $pidRaw;
+            if ($pid < 1 || !isset($fieldsById[$pid]) || is_array($raw)) {
+                continue;
+            }
+            $value = mb_substr(trim((string) $raw), 0, 191);
+            if ($value === '') {
+                continue;
+            }
+            $active[$pid] = [
+                'field' => $fieldsById[$pid],
+                'value' => $value,
+            ];
+        }
+        if ($active === []) {
+            return array_values($articles);
+        }
+
+        $articleIds = [];
+        foreach ($articles as $article) {
+            $aid = (int) ($article['id'] ?? 0);
+            if ($aid > 0) {
+                $articleIds[] = $aid;
+            }
+        }
+        $stored = self::filterableCatalogValues($articleIds, array_keys($active));
+        $matched = [];
+        foreach ($articles as $article) {
+            $aid = (int) ($article['id'] ?? 0);
+            $ok = true;
+            foreach ($active as $pid => $spec) {
+                $type = (string) ($spec['field']['data_type'] ?? self::TYPE_TEXT);
+                $current = $stored[$aid][$pid] ?? null;
+                if (!self::catalogFilterValueMatches($current, $type, (string) $spec['value'])) {
+                    $ok = false;
+                    break;
+                }
+            }
+            if ($ok) {
+                $matched[] = $article;
+            }
+        }
+
+        return $matched;
+    }
+
     // ——— private helpers ———
 
     /**
@@ -1405,6 +1530,125 @@ final class ArticlePropertyRepository
         }
 
         return trim((string) $value);
+    }
+
+    /**
+     * @param list<int> $articleIds
+     * @param list<int> $propertyIds
+     * @return array<int, array<int, mixed>>
+     */
+    private static function filterableCatalogValues(array $articleIds, array $propertyIds): array
+    {
+        $articleIds = array_values(array_unique(array_filter(array_map('intval', $articleIds))));
+        $propertyIds = array_values(array_unique(array_filter(array_map('intval', $propertyIds))));
+        $out = [];
+        foreach ($articleIds as $aid) {
+            $out[$aid] = [];
+        }
+        if ($articleIds === [] || $propertyIds === [] || !self::tablesReady()) {
+            return $out;
+        }
+        $articlePlaceholders = implode(',', array_fill(0, count($articleIds), '?'));
+        $propertyPlaceholders = implode(',', array_fill(0, count($propertyIds), '?'));
+        $sql = "SELECT v.*, p.data_type
+                FROM dg_article_property_values v
+                INNER JOIN dg_article_properties p ON p.id = v.property_id
+                INNER JOIN dg_instance_property_groups i ON i.group_id = p.group_id
+                WHERE v.article_id IN ({$articlePlaceholders})
+                  AND v.property_id IN ({$propertyPlaceholders})
+                  AND i.is_active = 1
+                  AND p.is_filterable = 1";
+        $stmt = Database::pdo()->prepare($sql);
+        $stmt->execute([...$articleIds, ...$propertyIds]);
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
+            $normalized = self::normalizeValue($row);
+            $aid = (int) ($normalized['article_id'] ?? 0);
+            $pid = (int) ($normalized['property_id'] ?? 0);
+            if ($aid > 0 && $pid > 0) {
+                $out[$aid][$pid] = $normalized['value'] ?? null;
+            }
+        }
+
+        return $out;
+    }
+
+    private static function catalogFilterValueMatches(mixed $stored, string $dataType, string $filter): bool
+    {
+        if ($stored === null || $stored === '') {
+            return false;
+        }
+        if ($dataType === self::TYPE_BOOLEAN) {
+            $want = self::catalogFilterBoolean($filter);
+            if ($want === null) {
+                return false;
+            }
+            $have = $stored === true || $stored === 1 || $stored === '1';
+
+            return $have === $want;
+        }
+        if ($dataType === self::TYPE_INTEGER) {
+            if (!preg_match('/^-?\d+$/', $filter)) {
+                return false;
+            }
+
+            return (int) $stored === (int) $filter;
+        }
+        if ($dataType === self::TYPE_DECIMAL) {
+            $want = str_replace(',', '.', $filter);
+            $have = str_replace(',', '.', trim((string) $stored));
+            if (!is_numeric($want) || !is_numeric($have)) {
+                return false;
+            }
+
+            return abs((float) $have - (float) $want) < 0.0000005;
+        }
+        if ($dataType === self::TYPE_DATE) {
+            $want = self::catalogFilterDate($filter);
+            $have = self::catalogFilterDate(trim((string) $stored));
+
+            return $want !== '' && $have !== '' && $want === $have;
+        }
+        if ($dataType === self::TYPE_SELECT) {
+            return mb_strtolower(trim((string) $stored)) === mb_strtolower($filter);
+        }
+        if ($dataType === self::TYPE_MULTI_SELECT) {
+            $list = is_array($stored) ? $stored : [trim((string) $stored)];
+            foreach ($list as $item) {
+                if (mb_strtolower(trim((string) $item)) === mb_strtolower($filter)) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        return mb_stripos(trim((string) $stored), $filter) !== false;
+    }
+
+    private static function catalogFilterBoolean(string $filter): ?bool
+    {
+        $normalized = mb_strtolower(trim($filter));
+        if (in_array($normalized, ['1', 'ja', 'true', 'yes', 'on'], true)) {
+            return true;
+        }
+        if (in_array($normalized, ['0', 'nein', 'false', 'no', 'off'], true)) {
+            return false;
+        }
+
+        return null;
+    }
+
+    private static function catalogFilterDate(string $raw): string
+    {
+        $text = trim($raw);
+        if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $text) === 1) {
+            return $text;
+        }
+        if (preg_match('/^(\d{2})\.(\d{2})\.(\d{4})$/', $text, $m) === 1) {
+            return $m[3] . '-' . $m[2] . '-' . $m[1];
+        }
+
+        return '';
     }
 
     private static function isRawValueEmpty(string $dataType, mixed $raw): bool

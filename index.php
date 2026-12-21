@@ -9407,7 +9407,10 @@ switch ($path) {
             $catalogSearchNeedsQuery = false;
             $catalogSearchMatchCount = count($calendarArticles);
             $catalogSearchLimit = ArticlePropertyRepository::CATALOG_SEARCH_LIMIT;
+            $catalogFilterFields = ArticlePropertyRepository::catalogFilterFields();
+            $catalogFilterValues = ArticlePropertyRepository::catalogFilterValuesFromRequest($_GET, $catalogFilterFields);
             if ($catalogView === 'catalog') {
+                $calendarArticles = ArticlePropertyRepository::filterCatalog($calendarArticles, $catalogFilterValues);
                 $catalogSearch = ArticlePropertyRepository::searchCatalog($calendarArticles, $catalogSearchQuery);
                 $calendarArticles = $catalogSearch['articles'];
                 $catalogSearchQuery = $catalogSearch['query'];
@@ -15225,6 +15228,8 @@ switch ($path) {
         $catalogSearchNeedsQuery = $catalogSearchNeedsQuery ?? false;
         $catalogSearchMatchCount = $catalogSearchMatchCount ?? 0;
         $catalogSearchLimit = $catalogSearchLimit ?? ArticlePropertyRepository::CATALOG_SEARCH_LIMIT;
+        $catalogFilterFields = $catalogFilterFields ?? [];
+        $catalogFilterValues = $catalogFilterValues ?? [];
         $purchaseListOpen = $purchaseListOpen ?? [];
         $purchaseListOrdered = $purchaseListOrdered ?? [];
         $purchaseListIgnored = $purchaseListIgnored ?? [];
@@ -15537,6 +15542,8 @@ switch ($path) {
             'catalogSearchNeedsQuery',
             'catalogSearchMatchCount',
             'catalogSearchLimit',
+            'catalogFilterFields',
+            'catalogFilterValues',
             'purchaseListOpen',
             'purchaseListOrdered',
             'purchaseListIgnored',

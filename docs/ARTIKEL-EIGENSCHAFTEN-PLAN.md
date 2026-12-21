@@ -1,6 +1,6 @@
 # DG CRM — Artikel & Leistungen: dynamische Eigenschaften (Zukunft)
 
-> **Status:** Plan · **AP0–AP9 ✅** · Chargen/Serien/MHD Vollintegration (AP9a–g). Rest tokenarm: [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md) (**AP12 ✅** · **AP13a ✅**).  
+> **Status:** Plan · **AP0–AP9 ✅** · Chargen/Serien/MHD Vollintegration (AP9a–g). Rest tokenarm: [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md) (**AP12 ✅** · **AP13 ✅** Suche und Filter).  
 > **Issue:** [#1 Artikel Eigenschaften](https://github.com/DimanDimtchik/DG/issues/1)  
 > **Anker heute:** `dg_calendar_articles` · Lager [`LAGER-WIRTSCHAFT.md`](LAGER-WIRTSCHAFT.md) · FiBu-Anlagenbuch [`ANLAGENBUCH-REST-PLAN.md`](ANLAGENBUCH-REST-PLAN.md) (**AF\***) · Parent D1 [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)  
 > **Agent-Regel:** Pro Chat **eine** Mini-ID. AP0–AP9 stehen in diesem Plan. Ab AP12 gilt der Restplan: Spec nur dort + genannte Dateien.
@@ -132,7 +132,7 @@ Nicht jeder Artikel braucht alle Bereiche. **Aktivierung der Gruppe** steuert Si
 Token: 🟢 Doc/Seed/Guard · 🟡 Service+UI · 🔴 Gate / Lizenz / großer Querschnitt.
 
 **Chat-Prompt-Vorlage Rest:**  
-`Artikel-Eigenschaften AP13a laut docs/ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md. Nur diese Mini-ID.`
+`Artikel-Eigenschaften AP14a laut docs/ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md. Nur diese Mini-ID.`
 
 ---
 
@@ -305,4 +305,4 @@ Standards-Import und Vorschläge stehen tokenarm in [`ARTIKEL-EIGENSCHAFTEN-REST
 
 ## Nächster Schritt
 
-**AP0–AP9 ✅.** **AP12 ✅** Restplan. **AP13a ✅** Katalogsuche. Nächste ID **AP13b** laut [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md) — nur nach Auftrag. AP10 und AP11 bleiben die Elternblöcke und sind dort in Teil-IDs zerlegt.
+**AP0–AP9 ✅.** **AP12 ✅** Restplan. **AP13 ✅** Katalogsuche und Katalogfilter. Nächste ID **AP14a** laut [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md) — nur nach Auftrag. AP10 und AP11 bleiben die Elternblöcke und sind dort in Teil-IDs zerlegt.
