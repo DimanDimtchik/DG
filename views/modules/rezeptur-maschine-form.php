@@ -41,18 +41,18 @@ $steps = [
   <?php
     View::partial('partials/back-nav', [
         'href' => '/app?page=rezeptur-maschinen',
-        'label' => 'Zurück zu Maschinen',
+        'label' => WarehouseUiText::shown('Zurück zu Maschinen'),
     ]);
   ?>
 
   <header class="dg-page-header">
-    <h1 class="dg-page-title"><?= $isEdit ? 'Maschine bearbeiten' : 'Maschine hinzufügen' ?></h1>
-    <p class="dg-lead">Schritt für Schritt — ohne Fachchinesisch. Den Stundensatz sehen Sie rechts mit.</p>
+    <h1 class="dg-page-title"><?= $isEdit ? WarehouseUiText::e('Maschine bearbeiten') : WarehouseUiText::e('Maschine hinzufügen') ?></h1>
+    <p class="dg-lead"><?= WarehouseUiText::e('Schritt für Schritt — ohne Fachchinesisch. Den Stundensatz sehen Sie rechts mit.') ?></p>
   </header>
 
   <?php View::render('partials/flash', compact('flash')); ?>
   <?php if (!empty($formError)) : ?>
-    <div class="dg-flash dg-flash--error"><?= View::escape($formError) ?></div>
+    <div class="dg-flash dg-flash--error"><?= View::escape(WarehouseUiText::message($formError)) ?></div>
   <?php endif; ?>
 
   <div style="display:grid;gap:20px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);">
@@ -63,107 +63,107 @@ $steps = [
       <?php endif; ?>
 
       <?php if (!$readOnly) : ?>
-        <nav class="dg-wc-wizard-steps dg-toolbar dg-mb-4" aria-label="Schritte">
+        <nav class="dg-wc-wizard-steps dg-toolbar dg-mb-4" aria-label="<?= WarehouseUiText::e('Schritte') ?>">
           <?php foreach ($steps as $num => $meta) : ?>
             <button type="button" class="dg-button<?= $num === 1 ? ' dg-button--primary' : '' ?>" data-wizard-goto="<?= (int) $num ?>" style="font-size:0.85rem;">
-              <?= (int) $num ?>. <?= View::escape($meta['title']) ?>
+              <?= (int) $num ?>. <?= View::escape(WarehouseUiText::shown($meta['title'])) ?>
             </button>
           <?php endforeach; ?>
         </nav>
       <?php endif; ?>
 
       <div class="dg-wc-wizard-panel" data-wizard-step="1" <?= $readOnly ? '' : '' ?>>
-        <h2 class="dg-subsection-title dg-mt-0"><?= View::escape($steps[1]['title']) ?></h2>
-        <p class="dg-field-hint"><?= View::escape($steps[1]['hint']) ?></p>
+        <h2 class="dg-subsection-title dg-mt-0"><?= View::escape(WarehouseUiText::shown($steps[1]['title'])) ?></h2>
+        <p class="dg-field-hint"><?= View::escape(WarehouseUiText::shown($steps[1]['hint'])) ?></p>
         <label class="dg-field">
-          <span>Name der Maschine</span>
-          <input name="name" required maxlength="191" value="<?= View::escape((string) ($form['name'] ?? '')) ?>" placeholder="z. B. Rührwerk in der Backstube" <?= $readOnly ? 'readonly' : '' ?>>
+          <span><?= WarehouseUiText::e('Name der Maschine') ?></span>
+          <input name="name" required maxlength="191" value="<?= View::escape((string) ($form['name'] ?? '')) ?>" placeholder="<?= WarehouseUiText::e('z. B. Rührwerk in der Backstube') ?>" <?= $readOnly ? 'readonly' : '' ?>>
         </label>
         <label class="dg-field">
-          <span>Notiz (optional)</span>
+          <span><?= WarehouseUiText::e('Notiz (optional)') ?></span>
           <textarea name="notes" rows="2" maxlength="1000" <?= $readOnly ? 'readonly' : '' ?>><?= View::escape((string) ($form['notes'] ?? '')) ?></textarea>
         </label>
       </div>
 
       <div class="dg-wc-wizard-panel" data-wizard-step="2" <?= $readOnly ? '' : 'hidden' ?>>
-        <h2 class="dg-subsection-title dg-mt-0"><?= View::escape($steps[2]['title']) ?></h2>
-        <p class="dg-field-hint"><?= View::escape($steps[2]['hint']) ?></p>
+        <h2 class="dg-subsection-title dg-mt-0"><?= View::escape(WarehouseUiText::shown($steps[2]['title'])) ?></h2>
+        <p class="dg-field-hint"><?= View::escape(WarehouseUiText::shown($steps[2]['hint'])) ?></p>
         <label class="dg-field">
-          <span>Kaufpreis (€)</span>
+          <span><?= WarehouseUiText::e('Kaufpreis (€)') ?></span>
           <input name="purchase_price" inputmode="decimal" value="<?= View::escape((string) ($form['purchase_price'] ?? '0')) ?>" data-wc-input <?= $readOnly ? 'readonly' : '' ?>>
         </label>
         <label class="dg-field">
-          <span>Geplante Laufzeit insgesamt (Stunden)</span>
+          <span><?= WarehouseUiText::e('Geplante Laufzeit insgesamt (Stunden)') ?></span>
           <input name="life_hours" id="dg-wc-life-hours" inputmode="decimal" value="<?= View::escape((string) ($form['life_hours'] ?? '10000')) ?>" data-wc-input <?= $readOnly ? 'readonly' : '' ?>>
         </label>
         <?php if (!$readOnly) : ?>
           <div class="dg-card dg-mt-2 dg-mb-3" style="padding:12px;background:color-mix(in srgb, var(--dg-primary, #336) 6%, #fff);">
-            <p class="dg-field-hint dg-mt-0 dg-mb-2">Hilfe: lieber in Jahren denken?</p>
+            <p class="dg-field-hint dg-mt-0 dg-mb-2"><?= WarehouseUiText::e('Hilfe: lieber in Jahren denken?') ?></p>
             <label class="dg-field">
-              <span>Nutzungsdauer in Jahren</span>
+              <span><?= WarehouseUiText::e('Nutzungsdauer in Jahren') ?></span>
               <input type="number" min="0.5" step="0.5" id="dg-wc-life-years" value="5" inputmode="decimal">
             </label>
             <label class="dg-field">
-              <span>Stunden pro Jahr (Betrieb)</span>
+              <span><?= WarehouseUiText::e('Stunden pro Jahr (Betrieb)') ?></span>
               <input type="number" min="1" step="1" id="dg-wc-hours-per-year" value="2000" inputmode="decimal">
             </label>
-            <button type="button" class="dg-button" id="dg-wc-apply-years">Stunden aus Jahren übernehmen</button>
-            <p class="dg-field-hint dg-mt-2">Beispiel: 5 Jahre × 2.000 h = 10.000 Stunden.</p>
+            <button type="button" class="dg-button" id="dg-wc-apply-years"><?= WarehouseUiText::e('Stunden aus Jahren übernehmen') ?></button>
+            <p class="dg-field-hint dg-mt-2"><?= WarehouseUiText::e('Beispiel: 5 Jahre × 2.000 h = 10.000 Stunden.') ?></p>
           </div>
         <?php endif; ?>
       </div>
 
       <div class="dg-wc-wizard-panel" data-wizard-step="3" <?= $readOnly ? '' : 'hidden' ?>>
-        <h2 class="dg-subsection-title dg-mt-0"><?= View::escape($steps[3]['title']) ?></h2>
-        <p class="dg-field-hint"><?= View::escape($steps[3]['hint']) ?> Typenschild oft in Watt — wir rechnen intern in kW.</p>
+        <h2 class="dg-subsection-title dg-mt-0"><?= View::escape(WarehouseUiText::shown($steps[3]['title'])) ?></h2>
+        <p class="dg-field-hint"><?= View::escape(WarehouseUiText::shown($steps[3]['hint'])) ?> <?= WarehouseUiText::e('Typenschild oft in Watt — wir rechnen intern in kW.') ?></p>
         <label class="dg-field">
-          <span>Leistung in Watt</span>
+          <span><?= WarehouseUiText::e('Leistung in Watt') ?></span>
           <input type="number" min="0" step="1" id="dg-wc-watt" value="<?= View::escape($wattDisplay) ?>" inputmode="decimal" <?= $readOnly ? 'readonly' : '' ?>>
         </label>
         <input type="hidden" name="kw" id="dg-wc-kw" value="<?= View::escape((string) ($form['kw'] ?? '0')) ?>" data-wc-input>
-        <p class="dg-field-hint" id="dg-wc-kw-hint">= <?= View::escape((string) ($form['kw'] ?? '0')) ?> kW</p>
+        <p class="dg-field-hint" id="dg-wc-kw-hint">= <?= View::escape((string) ($form['kw'] ?? '0')) ?> <?= WarehouseUiText::e('kW') ?></p>
       </div>
 
       <div class="dg-wc-wizard-panel" data-wizard-step="4" <?= $readOnly ? '' : 'hidden' ?>>
-        <h2 class="dg-subsection-title dg-mt-0"><?= View::escape($steps[4]['title']) ?></h2>
-        <p class="dg-field-hint"><?= View::escape($steps[4]['hint']) ?></p>
+        <h2 class="dg-subsection-title dg-mt-0"><?= View::escape(WarehouseUiText::shown($steps[4]['title'])) ?></h2>
+        <p class="dg-field-hint"><?= View::escape(WarehouseUiText::shown($steps[4]['hint'])) ?></p>
         <label class="dg-field">
-          <span>Stellfläche (Quadratmeter)</span>
+          <span><?= WarehouseUiText::e('Stellfläche (Quadratmeter)') ?></span>
           <input name="space_m2" inputmode="decimal" value="<?= View::escape((string) ($form['space_m2'] ?? '0')) ?>" data-wc-input <?= $readOnly ? 'readonly' : '' ?>>
         </label>
         <label class="dg-field">
-          <span>Wie viele Personen bedienen die Maschine?</span>
+          <span><?= WarehouseUiText::e('Wie viele Personen bedienen die Maschine?') ?></span>
           <input name="operators" inputmode="decimal" value="<?= View::escape((string) ($form['operators'] ?? '1')) ?>" data-wc-input <?= $readOnly ? 'readonly' : '' ?>>
         </label>
         <label class="dg-field dg-field--checkbox dg-field--inline">
           <span>
-            <input type="checkbox" name="is_active" value="1"<?= !empty($form['is_active']) ? ' checked' : '' ?> <?= $readOnly ? 'disabled' : '' ?>> In der Auswahl aktiv (für Rezepte nutzbar)
+            <input type="checkbox" name="is_active" value="1"<?= !empty($form['is_active']) ? ' checked' : '' ?> <?= $readOnly ? 'disabled' : '' ?>> <?= WarehouseUiText::e('In der Auswahl aktiv (für Rezepte nutzbar)') ?>
           </span>
         </label>
       </div>
 
       <div class="dg-wc-wizard-panel" data-wizard-step="5" <?= $readOnly ? '' : 'hidden' ?>>
-        <h2 class="dg-subsection-title dg-mt-0"><?= View::escape($steps[5]['title']) ?></h2>
-        <p class="dg-field-hint"><?= View::escape($steps[5]['hint']) ?></p>
+        <h2 class="dg-subsection-title dg-mt-0"><?= View::escape(WarehouseUiText::shown($steps[5]['title'])) ?></h2>
+        <p class="dg-field-hint"><?= View::escape(WarehouseUiText::shown($steps[5]['hint'])) ?></p>
         <dl id="dg-wc-summary" class="dg-mt-0 dg-mb-0 dg-gap-2" style="display:grid;">
-          <div><dt style="font-size:12px;color:#666;">Name</dt><dd data-sum="name" class="dg-mt-0 dg-mb-0" style="font-weight:600;">—</dd></div>
-          <div><dt style="font-size:12px;color:#666;">Kaufpreis</dt><dd data-sum="price" class="dg-mt-0 dg-mb-0">—</dd></div>
-          <div><dt style="font-size:12px;color:#666;">Laufzeit</dt><dd data-sum="life" class="dg-mt-0 dg-mb-0">—</dd></div>
-          <div><dt style="font-size:12px;color:#666;">Leistung</dt><dd data-sum="power" class="dg-mt-0 dg-mb-0">—</dd></div>
-          <div><dt style="font-size:12px;color:#666;">Fläche / Personal</dt><dd data-sum="space" class="dg-mt-0 dg-mb-0">—</dd></div>
+          <div><dt style="font-size:12px;color:#666;"><?= WarehouseUiText::e('Name') ?></dt><dd data-sum="name" class="dg-mt-0 dg-mb-0" style="font-weight:600;">—</dd></div>
+          <div><dt style="font-size:12px;color:#666;"><?= WarehouseUiText::e('Kaufpreis') ?></dt><dd data-sum="price" class="dg-mt-0 dg-mb-0">—</dd></div>
+          <div><dt style="font-size:12px;color:#666;"><?= WarehouseUiText::e('Laufzeit') ?></dt><dd data-sum="life" class="dg-mt-0 dg-mb-0">—</dd></div>
+          <div><dt style="font-size:12px;color:#666;"><?= WarehouseUiText::e('Leistung') ?></dt><dd data-sum="power" class="dg-mt-0 dg-mb-0">—</dd></div>
+          <div><dt style="font-size:12px;color:#666;"><?= WarehouseUiText::e('Fläche / Personal') ?></dt><dd data-sum="space" class="dg-mt-0 dg-mb-0">—</dd></div>
         </dl>
         <?php if ($readOnly) : ?>
-          <p class="dg-field-hint dg-mt-3">Nur Ansicht — keine Bearbeitung.</p>
+          <p class="dg-field-hint dg-mt-3"><?= WarehouseUiText::e('Nur Ansicht — keine Bearbeitung.') ?></p>
         <?php endif; ?>
       </div>
 
       <?php if (!$readOnly) : ?>
         <div class="dg-form-actions">
-          <button type="button" class="dg-button" data-wizard-prev hidden>Zurück</button>
-          <button type="button" class="dg-button dg-button--primary" data-wizard-next>Weiter</button>
-          <button type="submit" class="dg-button dg-button--primary" name="work_center_save" value="1" data-wizard-save hidden>Maschine speichern</button>
+          <button type="button" class="dg-button" data-wizard-prev hidden><?= WarehouseUiText::e('Zurück') ?></button>
+          <button type="button" class="dg-button dg-button--primary" data-wizard-next><?= WarehouseUiText::e('Weiter') ?></button>
+          <button type="submit" class="dg-button dg-button--primary" name="work_center_save" value="1" data-wizard-save hidden><?= WarehouseUiText::e('Maschine speichern') ?></button>
           <?php if ($isEdit) : ?>
-            <button type="submit" class="dg-button dg-button--danger" name="work_center_delete" value="1">Löschen</button>
+            <button type="submit" class="dg-button dg-button--danger" name="work_center_delete" value="1"><?= WarehouseUiText::e('Löschen') ?></button>
           <?php endif; ?>
         </div>
       <?php endif; ?>
@@ -173,26 +173,24 @@ $steps = [
       data-elec="<?= View::escape((string) $rates['electricity_eur_per_kwh']) ?>"
       data-room="<?= View::escape((string) $rates['room_eur_per_m2_h']) ?>"
       data-wage="<?= View::escape((string) $rates['wage_eur_per_h']) ?>">
-      <h2 class="dg-subsection-title dg-mt-0">Ihr Stundensatz</h2>
-      <p class="dg-field-hint">Wird live mitgerechnet — Speichern erst am Schluss nötig.</p>
+      <h2 class="dg-subsection-title dg-mt-0"><?= WarehouseUiText::e('Ihr Stundensatz') ?></h2>
+      <p class="dg-field-hint"><?= WarehouseUiText::e('Wird live mitgerechnet — Speichern erst am Schluss nötig.') ?></p>
       <dl class="dg-mt-0 dg-mb-0 dg-gap-2" style="display:grid;">
-        <div><dt style="font-size:12px;color:#666;">Abnutzung / Stunde</dt><dd id="dg-wc-dep" class="dg-mt-0 dg-mb-0" style="font-weight:600;"><?= View::escape(RecipeCostService::formatEur($breakdown['depreciation_per_h'])) ?></dd></div>
-        <div><dt style="font-size:12px;color:#666;">Strom / Stunde</dt><dd id="dg-wc-energy" class="dg-mt-0 dg-mb-0" style="font-weight:600;"><?= View::escape(RecipeCostService::formatEur($breakdown['energy_per_h'])) ?></dd></div>
-        <div><dt style="font-size:12px;color:#666;">Raum / Stunde</dt><dd id="dg-wc-room" class="dg-mt-0 dg-mb-0" style="font-weight:600;"><?= View::escape(RecipeCostService::formatEur($breakdown['room_per_h'])) ?></dd></div>
-        <div style="border-top:1px solid var(--dg-border,#ddd);padding-top:8px;"><dt style="font-size:12px;color:#666;">Maschinenstunde</dt><dd id="dg-wc-machine" class="dg-mt-0 dg-mb-0" style="font-size:1.25rem;font-weight:700;"><?= View::escape(RecipeCostService::formatEur($breakdown['machine_per_h'])) ?></dd></div>
-        <div><dt style="font-size:12px;color:#666;">Personal / Stunde</dt><dd id="dg-wc-labor" class="dg-mt-0 dg-mb-0" style="font-weight:600;"><?= View::escape(RecipeCostService::formatEur($breakdown['labor_per_h'])) ?></dd></div>
-        <div><dt style="font-size:12px;color:#666;">Maschine + Personal</dt><dd id="dg-wc-loaded" class="dg-mt-0 dg-mb-0" style="font-weight:700;"><?= View::escape(RecipeCostService::formatEur($breakdown['loaded_per_h'])) ?></dd></div>
+        <div><dt style="font-size:12px;color:#666;"><?= WarehouseUiText::e('Abnutzung / Stunde') ?></dt><dd id="dg-wc-dep" class="dg-mt-0 dg-mb-0" style="font-weight:600;"><?= View::escape(RecipeCostService::formatEur($breakdown['depreciation_per_h'])) ?></dd></div>
+        <div><dt style="font-size:12px;color:#666;"><?= WarehouseUiText::e('Strom / Stunde') ?></dt><dd id="dg-wc-energy" class="dg-mt-0 dg-mb-0" style="font-weight:600;"><?= View::escape(RecipeCostService::formatEur($breakdown['energy_per_h'])) ?></dd></div>
+        <div><dt style="font-size:12px;color:#666;"><?= WarehouseUiText::e('Raum / Stunde') ?></dt><dd id="dg-wc-room" class="dg-mt-0 dg-mb-0" style="font-weight:600;"><?= View::escape(RecipeCostService::formatEur($breakdown['room_per_h'])) ?></dd></div>
+        <div style="border-top:1px solid var(--dg-border,#ddd);padding-top:8px;"><dt style="font-size:12px;color:#666;"><?= WarehouseUiText::e('Maschinenstunde') ?></dt><dd id="dg-wc-machine" class="dg-mt-0 dg-mb-0" style="font-size:1.25rem;font-weight:700;"><?= View::escape(RecipeCostService::formatEur($breakdown['machine_per_h'])) ?></dd></div>
+        <div><dt style="font-size:12px;color:#666;"><?= WarehouseUiText::e('Personal / Stunde') ?></dt><dd id="dg-wc-labor" class="dg-mt-0 dg-mb-0" style="font-weight:600;"><?= View::escape(RecipeCostService::formatEur($breakdown['labor_per_h'])) ?></dd></div>
+        <div><dt style="font-size:12px;color:#666;"><?= WarehouseUiText::e('Maschine + Personal') ?></dt><dd id="dg-wc-loaded" class="dg-mt-0 dg-mb-0" style="font-weight:700;"><?= View::escape(RecipeCostService::formatEur($breakdown['loaded_per_h'])) ?></dd></div>
       </dl>
     </aside>
   </div>
 
   <?php if ($isEdit) : ?>
     <section class="dg-panel dg-mt-5" id="dg-machine-knowledge">
-      <h2 class="dg-subsection-title dg-mt-0">Wissen & Störungen</h2>
+      <h2 class="dg-subsection-title dg-mt-0"><?= WarehouseUiText::e('Wissen & Störungen') ?></h2>
       <p class="dg-field-hint">
-        Handbuch, kurzes Akademie-Video oder Link zu einer Störung.
-        PDF nur unter <code>storage/</code>. Akademie-Clips: kurz (wenige Minuten), echte CRM-Screens, Untertitel (VTT), einfache Sprache.
-        Zentrale Schnellsuche: <a href="/app?page=rezeptur-maschinen#dg-machine-knowledge-search">Maschinen-Übersicht</a>.
+        <?= WarehouseUiText::e('Handbuch, kurzes Akademie-Video oder Link zu einer Störung. PDF nur unter') ?> <code><?= WarehouseUiText::e('storage/') ?></code><?= WarehouseUiText::e('. Akademie-Clips: kurz (wenige Minuten), echte CRM-Screens, Untertitel (VTT), einfache Sprache. Zentrale Schnellsuche:') ?> <a href="/app?page=rezeptur-maschinen#dg-machine-knowledge-search"><?= WarehouseUiText::e('Maschinen-Übersicht') ?></a>.
       </p>
 
       <form method="get" action="/app" class="dg-form dg-mb-4">
@@ -200,13 +198,13 @@ $steps = [
         <input type="hidden" name="action" value="edit">
         <input type="hidden" name="id" value="<?= (int) $workCenterId ?>">
         <label class="dg-field">
-          <span>Fehlercode suchen</span>
-          <input type="text" name="knowledge_error" value="<?= View::escape($knowledgeErrorFilter) ?>" placeholder="z. B. ERR_HYDRAULIK_404">
+          <span><?= WarehouseUiText::e('Fehlercode suchen') ?></span>
+          <input type="text" name="knowledge_error" value="<?= View::escape($knowledgeErrorFilter) ?>" placeholder="<?= WarehouseUiText::e('z. B. ERR_HYDRAULIK_404') ?>">
         </label>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--small">Suchen</button>
+          <button type="submit" class="dg-button dg-button--small"><?= WarehouseUiText::e('Suchen') ?></button>
           <?php if ($knowledgeErrorFilter !== '') : ?>
-            <a class="dg-button dg-button--small dg-button--secondary" href="/app?page=rezeptur-maschine-form&amp;action=edit&amp;id=<?= (int) $workCenterId ?>#dg-machine-knowledge">Zurücksetzen</a>
+            <a class="dg-button dg-button--small dg-button--secondary" href="/app?page=rezeptur-maschine-form&amp;action=edit&amp;id=<?= (int) $workCenterId ?>#dg-machine-knowledge"><?= WarehouseUiText::e('Zurücksetzen') ?></a>
           <?php endif; ?>
         </div>
       </form>
@@ -215,16 +213,16 @@ $steps = [
         <table class="dg-table dg-table--compact">
           <thead>
             <tr>
-              <th>Titel</th>
-              <th>Art</th>
-              <th>Fehlercodes</th>
-              <th>Aktiv</th>
+              <th><?= WarehouseUiText::e('Titel') ?></th>
+              <th><?= WarehouseUiText::e('Art') ?></th>
+              <th><?= WarehouseUiText::e('Fehlercodes') ?></th>
+              <th><?= WarehouseUiText::e('Aktiv') ?></th>
               <th></th>
             </tr>
           </thead>
           <tbody>
             <?php if ($knowledgeList === []) : ?>
-              <tr><td colspan="5" class="dg-muted"><?= $knowledgeErrorFilter !== '' ? 'Keine Treffer für diesen Fehlercode.' : 'Noch keine Einträge.' ?></td></tr>
+              <tr><td colspan="5" class="dg-muted"><?= $knowledgeErrorFilter !== '' ? WarehouseUiText::e('Keine Treffer für diesen Fehlercode.') : WarehouseUiText::e('Noch keine Einträge.') ?></td></tr>
             <?php else : ?>
               <?php foreach ($knowledgeList as $kRow) : ?>
                 <?php
@@ -239,10 +237,10 @@ $steps = [
                       <br><small class="dg-muted"><?= View::escape($kPath) ?></small>
                     <?php endif; ?>
                     <?php if (!empty($kRow['academy_module_id'])) : ?>
-                      <br><small class="dg-muted">Modul #<?= (int) $kRow['academy_module_id'] ?></small>
+                      <br><small class="dg-muted"><?= WarehouseUiText::e('Modul #') ?><?= (int) $kRow['academy_module_id'] ?></small>
                     <?php endif; ?>
                   </td>
-                  <td><?= View::escape($typeLabels[$kType] ?? $kType) ?></td>
+                  <td><?= View::escape(WarehouseUiText::shown($typeLabels[$kType] ?? $kType)) ?></td>
                   <td><?= View::escape($kCodes === [] ? '—' : implode(', ', $kCodes)) ?></td>
                   <td><?= !empty($kRow['is_active']) ? 'ja' : 'nein' ?></td>
                   <td class="dg-table__actions">
@@ -252,7 +250,7 @@ $steps = [
                           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                           <input type="hidden" name="work_center_id" value="<?= (int) $workCenterId ?>">
                           <input type="hidden" name="machine_knowledge_id" value="<?= (int) ($kRow['id'] ?? 0) ?>">
-                          <button type="submit" name="machine_knowledge_deactivate" value="1" class="dg-button dg-button--small">Deaktivieren</button>
+                          <button type="submit" name="machine_knowledge_deactivate" value="1" class="dg-button dg-button--small"><?= WarehouseUiText::e('Deaktivieren') ?></button>
                         </form>
                       </div>
                     <?php endif; ?>
@@ -265,42 +263,42 @@ $steps = [
       </div>
 
       <?php if (!$readOnly) : ?>
-        <h3 class="dg-subsection-title">Eintrag hinzufügen</h3>
+        <h3 class="dg-subsection-title"><?= WarehouseUiText::e('Eintrag hinzufügen') ?></h3>
         <form method="post" action="/app?page=rezeptur-maschine-form" class="dg-form" id="dg-machine-knowledge-form">
           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
           <input type="hidden" name="work_center_id" value="<?= (int) $workCenterId ?>">
           <input type="hidden" name="is_active" value="1">
           <label class="dg-field dg-field--wide">
-            <span>Titel</span>
-            <input type="text" name="title" required maxlength="191" placeholder="z. B. Hydraulik-Druckabfall">
+            <span><?= WarehouseUiText::e('Titel') ?></span>
+            <input type="text" name="title" required maxlength="191" placeholder="<?= WarehouseUiText::e('z. B. Hydraulik-Druckabfall') ?>">
           </label>
           <label class="dg-field">
-            <span>Art</span>
+            <span><?= WarehouseUiText::e('Art') ?></span>
             <select name="content_type" id="dg-knowledge-content-type" required>
               <?php foreach ($knowledgeTypes as $typeKey) : ?>
-                <option value="<?= View::escape($typeKey) ?>"><?= View::escape($typeLabels[$typeKey] ?? $typeKey) ?></option>
+                <option value="<?= View::escape($typeKey) ?>"><?= View::escape(WarehouseUiText::shown($typeLabels[$typeKey] ?? $typeKey)) ?></option>
               <?php endforeach; ?>
             </select>
           </label>
           <label class="dg-field dg-field--wide" data-knowledge-field="path">
-            <span>PDF-Pfad oder URL</span>
-            <input type="text" name="storage_path" maxlength="500" placeholder="storage/… oder https://…">
-            <span class="dg-field-hint">Handbuch: Pfad muss mit <code>storage/</code> beginnen.</span>
+            <span><?= WarehouseUiText::e('PDF-Pfad oder URL') ?></span>
+            <input type="text" name="storage_path" maxlength="500" placeholder="<?= WarehouseUiText::e('storage/… oder https://…') ?>">
+            <span class="dg-field-hint"><?= WarehouseUiText::e('Handbuch: Pfad muss mit') ?> <code><?= WarehouseUiText::e('storage/') ?></code> <?= WarehouseUiText::e('beginnen.') ?></span>
           </label>
           <label class="dg-field" data-knowledge-field="academy">
-            <span>Akademie-Modul-ID</span>
-            <input type="number" name="academy_module_id" min="1" step="1" placeholder="ID">
+            <span><?= WarehouseUiText::e('Akademie-Modul-ID') ?></span>
+            <input type="number" name="academy_module_id" min="1" step="1" placeholder="<?= WarehouseUiText::e('ID') ?>">
           </label>
           <label class="dg-field">
-            <span>Videolänge (Sekunden, optional)</span>
-            <input type="number" name="video_duration_seconds" min="0" step="1" placeholder="z. B. 180">
+            <span><?= WarehouseUiText::e('Videolänge (Sekunden, optional)') ?></span>
+            <input type="number" name="video_duration_seconds" min="0" step="1" placeholder="<?= WarehouseUiText::e('z. B. 180') ?>">
           </label>
           <label class="dg-field dg-field--wide">
-            <span>Fehlercodes (Komma getrennt)</span>
-            <input type="text" name="error_codes" placeholder="ERR_HYDRAULIK_404, E42">
+            <span><?= WarehouseUiText::e('Fehlercodes (Komma getrennt)') ?></span>
+            <input type="text" name="error_codes" placeholder="<?= WarehouseUiText::e('ERR_HYDRAULIK_404, E42') ?>">
           </label>
           <div class="dg-form-actions">
-            <button type="submit" class="dg-button dg-button--primary" name="machine_knowledge_save" value="1">Wissen speichern</button>
+            <button type="submit" class="dg-button dg-button--primary" name="machine_knowledge_save" value="1"><?= WarehouseUiText::e('Wissen speichern') ?></button>
           </div>
         </form>
       <?php endif; ?>

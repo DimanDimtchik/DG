@@ -8940,3 +8940,5483 @@ msgstr "Enter planned working hours — they open bookable slots in the calendar
 msgctxt "crm.title.articles"
 msgid "Artikel & Leistungen"
 msgstr "Items & services"
+
+#. crm.warehouse.1_annahme
+msgctxt "crm.warehouse.1_annahme"
+msgid "1. Annahme"
+msgstr "1. Intake"
+
+#. crm.warehouse.2_beurteilung
+msgctxt "crm.warehouse.2_beurteilung"
+msgid "2. Beurteilung"
+msgstr "2. Assessment"
+
+#. crm.warehouse.3_stellungnahme
+msgctxt "crm.warehouse.3_stellungnahme"
+msgid "3. Stellungnahme"
+msgstr "3. Statement"
+
+#. crm.warehouse.4_massnahmen
+msgctxt "crm.warehouse.4_massnahmen"
+msgid "4. Maßnahmen"
+msgstr "4. Measures"
+
+#. crm.warehouse.abbrechen
+msgctxt "crm.warehouse.abbrechen"
+msgid "Abbrechen"
+msgstr "Cancel"
+
+#. crm.warehouse.abgeschlossen
+msgctxt "crm.warehouse.abgeschlossen"
+msgid "Abgeschlossen"
+msgstr "Closed"
+
+#. crm.warehouse.abgeschlossene_inventuren
+msgctxt "crm.warehouse.abgeschlossene_inventuren"
+msgid "Abgeschlossene Inventuren"
+msgstr "Closed stock counts"
+
+#. crm.warehouse.ablaufgraph
+msgctxt "crm.warehouse.ablaufgraph"
+msgid "Ablaufgraph"
+msgstr "Flow graph"
+
+#. crm.warehouse.abnutzung_stunde
+msgctxt "crm.warehouse.abnutzung_stunde"
+msgid "Abnutzung / Stunde"
+msgstr "Wear / hour"
+
+#. crm.warehouse.aenderungen_speichern
+msgctxt "crm.warehouse.aenderungen_speichern"
+msgid "Änderungen speichern"
+msgstr "Save changes"
+
+#. crm.warehouse.afa_typ_vorschlag
+msgctxt "crm.warehouse.afa_typ_vorschlag"
+msgid "AfA-Typ (Vorschlag)"
+msgstr "Depreciation type (suggestion)"
+
+#. crm.warehouse.akademie_clips_kurz_wenige_minuten_echte_crm_screens_untertitel_vtt_einf
+msgctxt "crm.warehouse.akademie_clips_kurz_wenige_minuten_echte_crm_screens_untertitel_vtt_einf"
+msgid ". Akademie-Clips: kurz (wenige Minuten), echte CRM-Screens, Untertitel (VTT), einfache Sprache. Zentrale Schnellsuche:"
+msgstr ". Academy clips: short (a few minutes), real CRM screens, captions (VTT), plain language. Central quick search:"
+
+#. crm.warehouse.akademie_modul_id
+msgctxt "crm.warehouse.akademie_modul_id"
+msgid "Akademie-Modul-ID"
+msgstr "Academy module ID"
+
+#. crm.warehouse.akademie_modul_ist_erforderlich
+msgctxt "crm.warehouse.akademie_modul_ist_erforderlich"
+msgid "Akademie-Modul ist erforderlich."
+msgstr "Academy module is required."
+
+#. crm.warehouse.akademie_video
+msgctxt "crm.warehouse.akademie_video"
+msgid "Akademie-Video"
+msgstr "Academy video"
+
+#. crm.warehouse.aktion
+msgctxt "crm.warehouse.aktion"
+msgid "Aktion"
+msgstr "Action"
+
+#. crm.warehouse.aktiv
+msgctxt "crm.warehouse.aktiv"
+msgid "Aktiv"
+msgstr "Active"
+
+#. crm.warehouse.aktivieren
+msgctxt "crm.warehouse.aktivieren"
+msgid "Aktivieren"
+msgstr "Activate"
+
+#. crm.warehouse.aktuell
+msgctxt "crm.warehouse.aktuell"
+msgid "Aktuell:"
+msgstr "Current:"
+
+#. crm.warehouse.aktueller_status
+msgctxt "crm.warehouse.aktueller_status"
+msgid "Aktueller Status"
+msgstr "Current status"
+
+#. crm.warehouse.alle
+msgctxt "crm.warehouse.alle"
+msgid "Alle"
+msgstr "All"
+
+#. crm.warehouse.alle_2
+msgctxt "crm.warehouse.alle_2"
+msgid "— alle —"
+msgstr "— all —"
+
+#. crm.warehouse.alle_maschinen
+msgctxt "crm.warehouse.alle_maschinen"
+msgid "Alle Maschinen"
+msgstr "All machines"
+
+#. crm.warehouse.als_anlagevermoegen_fuehren
+msgctxt "crm.warehouse.als_anlagevermoegen_fuehren"
+msgid "Als Anlagevermögen führen"
+msgstr "Treat as fixed asset"
+
+#. crm.warehouse.als_bestellt_markiert_menge_ggf_unter_nachbestellt_korrigieren
+msgctxt "crm.warehouse.als_bestellt_markiert_menge_ggf_unter_nachbestellt_korrigieren"
+msgid "Als bestellt markiert. Menge ggf. unter „Nachbestellt“ korrigieren."
+msgstr "Marked as ordered. Adjust the quantity under “On order” if needed."
+
+#. crm.warehouse.als_bestellt_markiert_shop_wird_geoeffnet_menge_ggf_unter_nachbestellt_k
+msgctxt "crm.warehouse.als_bestellt_markiert_shop_wird_geoeffnet_menge_ggf_unter_nachbestellt_k"
+msgid "Als bestellt markiert — Shop wird geöffnet. Menge ggf. unter „Nachbestellt“ korrigieren."
+msgstr "Marked as ordered — the shop opens. Adjust the quantity under “On order” if needed."
+
+#. crm.warehouse.als_erledigt_markiert_wareneingang_verbuchen_nicht_vergessen
+msgctxt "crm.warehouse.als_erledigt_markiert_wareneingang_verbuchen_nicht_vergessen"
+msgid "Als erledigt markiert (Wareneingang verbuchen nicht vergessen)."
+msgstr "Marked as done (do not forget to post the goods receipt)."
+
+#. crm.warehouse.als_garantieleistung_ausstellen
+msgctxt "crm.warehouse.als_garantieleistung_ausstellen"
+msgid "Als Garantieleistung ausstellen"
+msgstr "Issue as warranty service"
+
+#. crm.warehouse.als_nachbestellt_speichern
+msgctxt "crm.warehouse.als_nachbestellt_speichern"
+msgid "Als nachbestellt speichern"
+msgstr "Save as on order"
+
+#. crm.warehouse.alt_und_neu_stehen_nebeneinander_ohne_bestaetigung_aendert_sich_kein_art
+msgctxt "crm.warehouse.alt_und_neu_stehen_nebeneinander_ohne_bestaetigung_aendert_sich_kein_art"
+msgid ". Alt und neu stehen nebeneinander. Ohne Bestätigung ändert sich kein Artikel. Ein Konflikt bleibt offen, bis Übernehmen oder Behalten gewählt ist."
+msgstr ". Old and new sit side by side. No item changes without confirmation. A conflict stays open until Apply or Keep is chosen."
+
+#. crm.warehouse.amazon_bestellung_fehlgeschlagen
+msgctxt "crm.warehouse.amazon_bestellung_fehlgeschlagen"
+msgid "Amazon-Bestellung fehlgeschlagen."
+msgstr "Amazon order failed."
+
+#. crm.warehouse.amazon_business
+msgctxt "crm.warehouse.amazon_business"
+msgid "Amazon Business"
+msgstr "Amazon Business"
+
+#. crm.warehouse.amazon_business_ist_nicht_konfiguriert
+msgctxt "crm.warehouse.amazon_business_ist_nicht_konfiguriert"
+msgid "Amazon Business ist nicht konfiguriert."
+msgstr "Amazon Business is not configured."
+
+#. crm.warehouse.amazon_business_ist_nicht_konfiguriert_client_id_secret_refresh_token
+msgctxt "crm.warehouse.amazon_business_ist_nicht_konfiguriert_client_id_secret_refresh_token"
+msgid "Amazon Business ist nicht konfiguriert (Client-ID, Secret, Refresh-Token)."
+msgstr "Amazon Business is not configured (client ID, secret, refresh token)."
+
+#. crm.warehouse.anfangsbestand
+msgctxt "crm.warehouse.anfangsbestand"
+msgid "Anfangsbestand"
+msgstr "Opening stock"
+
+#. crm.warehouse.anfangsbestand_nur_neu
+msgctxt "crm.warehouse.anfangsbestand_nur_neu"
+msgid "Anfangsbestand (nur neu)"
+msgstr "Opening stock (new only)"
+
+#. crm.warehouse.angebot_auftrag_ab_lieferschein_rechnung_oder_gutschrift_verknuepfen_ohn
+msgctxt "crm.warehouse.angebot_auftrag_ab_lieferschein_rechnung_oder_gutschrift_verknuepfen_ohn"
+msgid "Angebot, Auftrag, AB, Lieferschein, Rechnung oder Gutschrift verknüpfen. Ohne Kundenwahl auch freie Suche möglich."
+msgstr "Link an offer, order, order confirmation, delivery note, invoice or credit note. Free search is also possible without choosing a customer."
+
+#. crm.warehouse.angenommen
+msgctxt "crm.warehouse.angenommen"
+msgid "Angenommen"
+msgstr "Accepted"
+
+#. crm.warehouse.anhang_geloescht
+msgctxt "crm.warehouse.anhang_geloescht"
+msgid "Anhang gelöscht."
+msgstr "Attachment deleted."
+
+#. crm.warehouse.anhang_nicht_gefunden
+msgctxt "crm.warehouse.anhang_nicht_gefunden"
+msgid "Anhang nicht gefunden."
+msgstr "Attachment not found."
+
+#. crm.warehouse.anhang_tabelle_fehlt_migration_120_ausfuehren
+msgctxt "crm.warehouse.anhang_tabelle_fehlt_migration_120_ausfuehren"
+msgid "Anhang-Tabelle fehlt — Migration 120 ausführen."
+msgstr "Attachment table is missing — run migration 120."
+
+#. crm.warehouse.anlage
+msgctxt "crm.warehouse.anlage"
+msgid "Anlage"
+msgstr "Asset"
+
+#. crm.warehouse.anlagevermoegen
+msgctxt "crm.warehouse.anlagevermoegen"
+msgid "Anlagevermögen"
+msgstr "Fixed assets"
+
+#. crm.warehouse.anlegen
+msgctxt "crm.warehouse.anlegen"
+msgid "anlegen."
+msgstr "create."
+
+#. crm.warehouse.annahme
+msgctxt "crm.warehouse.annahme"
+msgid "Annahme"
+msgstr "Intake"
+
+#. crm.warehouse.annahme_beurteilung_stellungnahme_massnahmen
+msgctxt "crm.warehouse.annahme_beurteilung_stellungnahme_massnahmen"
+msgid "Annahme, Beurteilung, Stellungnahme, Maßnahmen."
+msgstr "Intake, assessment, statement, measures."
+
+#. crm.warehouse.anschaffung
+msgctxt "crm.warehouse.anschaffung"
+msgid "Anschaffung"
+msgstr "Acquisition"
+
+#. crm.warehouse.anschaffung_nutzungsdauer_kw_strom_m_raum_inkl_lohn_k
+msgctxt "crm.warehouse.anschaffung_nutzungsdauer_kw_strom_m_raum_inkl_lohn_k"
+msgid "= (Anschaffung ÷ Nutzungsdauer) + (kW × Strom) + (m² × Raum). „inkl. Lohn“ = K"
+msgstr "= (purchase ÷ useful life) + (kW × power) + (m² × room). “incl. wage” = K"
+
+#. crm.warehouse.anteil
+msgctxt "crm.warehouse.anteil"
+msgid "· Anteil"
+msgstr "· share"
+
+#. crm.warehouse.anzahl
+msgctxt "crm.warehouse.anzahl"
+msgid "Anzahl"
+msgstr "Count"
+
+#. crm.warehouse.anzeigen
+msgctxt "crm.warehouse.anzeigen"
+msgid "Anzeigen"
+msgstr "View"
+
+#. crm.warehouse.arbeitsplan_routing
+msgctxt "crm.warehouse.arbeitsplan_routing"
+msgid "Arbeitsplan (Routing)"
+msgstr "Routing"
+
+#. crm.warehouse.arbeitsplatz
+msgctxt "crm.warehouse.arbeitsplatz"
+msgid "Arbeitsplatz #"
+msgstr "Work centre #"
+
+#. crm.warehouse.arbeitsplatz_nicht_gefunden
+msgctxt "crm.warehouse.arbeitsplatz_nicht_gefunden"
+msgid "Arbeitsplatz nicht gefunden."
+msgstr "Work centre not found."
+
+#. crm.warehouse.arbeitszeit
+msgctxt "crm.warehouse.arbeitszeit"
+msgid "Arbeitszeit"
+msgstr "Work time"
+
+#. crm.warehouse.archiviert
+msgctxt "crm.warehouse.archiviert"
+msgid "Archiviert"
+msgstr "Archived"
+
+#. crm.warehouse.art
+msgctxt "crm.warehouse.art"
+msgid "Art"
+msgstr "Type"
+
+#. crm.warehouse.art_2
+msgctxt "crm.warehouse.art_2"
+msgid "Art *"
+msgstr "Type *"
+
+#. crm.warehouse.artikel
+msgctxt "crm.warehouse.artikel"
+msgid "Artikel"
+msgstr "Item"
+
+#. crm.warehouse.artikel_2
+msgctxt "crm.warehouse.artikel_2"
+msgid "Artikel #"
+msgstr "Item #"
+
+#. crm.warehouse.artikel_anlegen_lager_fuehren
+msgctxt "crm.warehouse.artikel_anlegen_lager_fuehren"
+msgid "Artikel anlegen — Lager führen"
+msgstr "Create item — track stock"
+
+#. crm.warehouse.artikel_bereiche
+msgctxt "crm.warehouse.artikel_bereiche"
+msgid "Artikel-Bereiche"
+msgstr "Item sections"
+
+#. crm.warehouse.artikel_fehlt
+msgctxt "crm.warehouse.artikel_fehlt"
+msgid "Artikel fehlt."
+msgstr "Item is missing."
+
+#. crm.warehouse.artikel_id
+msgctxt "crm.warehouse.artikel_id"
+msgid "Artikel-ID"
+msgstr "Item ID"
+
+#. crm.warehouse.artikel_karton_oder_palette
+msgctxt "crm.warehouse.artikel_karton_oder_palette"
+msgid "Artikel, Karton oder Palette"
+msgstr "Item, carton or pallet"
+
+#. crm.warehouse.artikel_leistung
+msgctxt "crm.warehouse.artikel_leistung"
+msgid "Artikel / Leistung"
+msgstr "Item / service"
+
+#. crm.warehouse.artikel_leistung_import
+msgctxt "crm.warehouse.artikel_leistung_import"
+msgid "(Artikel / Leistung). Import:"
+msgstr "(item / service). Import:"
+
+#. crm.warehouse.artikel_leistungen
+msgctxt "crm.warehouse.artikel_leistungen"
+msgid "Artikel & Leistungen"
+msgstr "Items & services"
+
+#. crm.warehouse.artikel_mit_lagerfuehrung
+msgctxt "crm.warehouse.artikel_mit_lagerfuehrung"
+msgid "Artikel (mit Lagerführung)"
+msgstr "Item (stock-tracked)"
+
+#. crm.warehouse.artikel_mit_lagerfuehrung_2
+msgctxt "crm.warehouse.artikel_mit_lagerfuehrung_2"
+msgid "Artikel mit Lagerführung"
+msgstr "Items with stock tracking"
+
+#. crm.warehouse.artikel_mit_nachbestellbedarf_ziel_mindestbestand_1_sonst_1_stueck_im_la
+msgctxt "crm.warehouse.artikel_mit_nachbestellbedarf_ziel_mindestbestand_1_sonst_1_stueck_im_la"
+msgid "Artikel mit Nachbestellbedarf (Ziel: Mindestbestand + 1, sonst 1 Stück im Lager). Die Mindestmenge der Einkaufsquelle hebt den Vorschlag an, wenn sie größer als die Fehlmenge ist. Lieferzeit, Mindestmenge und Bestelleinheit stehen nur daneben. Fehlt die Quelle, bleibt die Menge beim Mindestbestand und diese Angaben heißen nicht erfasst. „Bestellen“ öffnet den Shop, wenn eine URL hinterlegt ist; sonst erscheint ein Hinweis mit Lieferant und Menge. Der Vorschlag bestellt nicht. Nachbestellte Mengen zählen unterwegs, bis „Erledigt“."
+msgstr "Items that need reordering (target: minimum stock + 1, otherwise 1 piece in stock). The purchase source minimum raises the suggestion when it is larger than the shortfall. Lead time, minimum quantity and order unit are shown beside it only. If the source is missing, the quantity stays at the minimum stock and these fields read not recorded. “Order” opens the shop when a URL is stored; otherwise a note shows supplier and quantity. The suggestion does not place an order. Quantities on order count as in transit until “Done”."
+
+#. crm.warehouse.artikel_nicht_gefunden
+msgctxt "crm.warehouse.artikel_nicht_gefunden"
+msgid "Artikel nicht gefunden."
+msgstr "Item not found."
+
+#. crm.warehouse.artikel_nicht_gefunden_oder_ohne_lagerfuehrung
+msgctxt "crm.warehouse.artikel_nicht_gefunden_oder_ohne_lagerfuehrung"
+msgid "Artikel nicht gefunden oder ohne Lagerführung."
+msgstr "Item not found or not stock-tracked."
+
+#. crm.warehouse.artikel_oder_eigenschaft_ungueltig
+msgctxt "crm.warehouse.artikel_oder_eigenschaft_ungueltig"
+msgid "Artikel oder Eigenschaft ungültig."
+msgstr "Item or property is invalid."
+
+#. crm.warehouse.artikel_waren_material_und_leistungen_buchbar_im_kalender_mit_preis_steu
+msgctxt "crm.warehouse.artikel_waren_material_und_leistungen_buchbar_im_kalender_mit_preis_steu"
+msgid "Artikel (Waren/Material) und Leistungen (buchbar im Kalender) mit Preis, Steuer und Dauer. Leistungen können einem"
+msgstr "Items (goods/material) and services (bookable in the calendar) with price, tax and duration. Services can be assigned to a"
+
+#. crm.warehouse.artikeleigenschaften_tabellen_sind_nicht_bereit
+msgctxt "crm.warehouse.artikeleigenschaften_tabellen_sind_nicht_bereit"
+msgid "Artikeleigenschaften-Tabellen sind nicht bereit."
+msgstr "Item property tables are not ready."
+
+#. crm.warehouse.artikelnummer
+msgctxt "crm.warehouse.artikelnummer"
+msgid "Artikelnummer *"
+msgstr "Item number *"
+
+#. crm.warehouse.artikelnummer_darf_nur_buchstaben_ziffern_sowie_und_enthalten
+msgctxt "crm.warehouse.artikelnummer_darf_nur_buchstaben_ziffern_sowie_und_enthalten"
+msgid "Artikelnummer darf nur Buchstaben, Ziffern sowie + und - enthalten."
+msgstr "Item number may contain only letters, digits, + and -."
+
+#. crm.warehouse.artikelnummer_ist_erforderlich
+msgctxt "crm.warehouse.artikelnummer_ist_erforderlich"
+msgid "Artikelnummer ist erforderlich."
+msgstr "Item number is required."
+
+#. crm.warehouse.auch_bei_neuer_reklamation
+msgctxt "crm.warehouse.auch_bei_neuer_reklamation"
+msgid "(auch bei neuer Reklamation)"
+msgstr "(also for a new complaint)"
+
+#. crm.warehouse.auftrag_angebot_rechnung
+msgctxt "crm.warehouse.auftrag_angebot_rechnung"
+msgid "Auftrag / Angebot / Rechnung"
+msgstr "Order / offer / invoice"
+
+#. crm.warehouse.ausbeute
+msgctxt "crm.warehouse.ausbeute"
+msgid "Ausbeute"
+msgstr "Yield"
+
+#. crm.warehouse.ausbeute_2
+msgctxt "crm.warehouse.ausbeute_2"
+msgid "Ausbeute %"
+msgstr "Yield %"
+
+#. crm.warehouse.ausfall
+msgctxt "crm.warehouse.ausfall"
+msgid "Ausfall"
+msgstr "Downtime"
+
+#. crm.warehouse.ausfallzeit_min
+msgctxt "crm.warehouse.ausfallzeit_min"
+msgid "Ausfallzeit (Min.)"
+msgstr "Downtime (min.)"
+
+#. crm.warehouse.ausgangspuffer_voll
+msgctxt "crm.warehouse.ausgangspuffer_voll"
+msgid "Ausgangspuffer voll"
+msgstr "Output buffer full"
+
+#. crm.warehouse.auslastung_belegt
+msgctxt "crm.warehouse.auslastung_belegt"
+msgid "Auslastung belegt"
+msgstr "Occupied utilisation"
+
+#. crm.warehouse.auslastung_produktion
+msgctxt "crm.warehouse.auslastung_produktion"
+msgid "Auslastung Produktion"
+msgstr "Production utilisation"
+
+#. crm.warehouse.auslief
+msgctxt "crm.warehouse.auslief"
+msgid "· Auslief."
+msgstr "· deliv."
+
+#. crm.warehouse.ausser_betrieb
+msgctxt "crm.warehouse.ausser_betrieb"
+msgid "außer Betrieb"
+msgstr "out of service"
+
+#. crm.warehouse.auto
+msgctxt "crm.warehouse.auto"
+msgid "auto"
+msgstr "auto"
+
+#. crm.warehouse.bearbeiten
+msgctxt "crm.warehouse.bearbeiten"
+msgid "Bearbeiten"
+msgstr "Edit"
+
+#. crm.warehouse.bearbeitung_von_belegungsfenster
+msgctxt "crm.warehouse.bearbeitung_von_belegungsfenster"
+msgid "Bearbeitung von Belegungsfenster #"
+msgstr "Editing booking window #"
+
+#. crm.warehouse.bediener
+msgctxt "crm.warehouse.bediener"
+msgid "Bediener"
+msgstr "Operators"
+
+#. crm.warehouse.bediener_lohn
+msgctxt "crm.warehouse.bediener_lohn"
+msgid "+ Bediener × Lohn."
+msgstr "+ operators × wage."
+
+#. crm.warehouse.beginnen
+msgctxt "crm.warehouse.beginnen"
+msgid "beginnen."
+msgstr "start."
+
+#. crm.warehouse.behalten
+msgctxt "crm.warehouse.behalten"
+msgid "Behalten"
+msgstr "Keep"
+
+#. crm.warehouse.bei_amazon_business_bestellen
+msgctxt "crm.warehouse.bei_amazon_business_bestellen"
+msgid "Bei Amazon Business bestellen"
+msgstr "Order with Amazon Business"
+
+#. crm.warehouse.bei_amazon_business_bestellt
+msgctxt "crm.warehouse.bei_amazon_business_bestellt"
+msgid "Bei Amazon Business bestellt."
+msgstr "Ordered with Amazon Business."
+
+#. crm.warehouse.bei_uns
+msgctxt "crm.warehouse.bei_uns"
+msgid "Bei uns"
+msgstr "With us"
+
+#. crm.warehouse.beim_kunden
+msgctxt "crm.warehouse.beim_kunden"
+msgid "Beim Kunden"
+msgstr "With the customer"
+
+#. crm.warehouse.beim_speichern_werden_garantie_gewaehrleistung_aus_dem_artikel_uebernomm
+msgctxt "crm.warehouse.beim_speichern_werden_garantie_gewaehrleistung_aus_dem_artikel_uebernomm"
+msgid "Beim Speichern werden Garantie/Gewährleistung aus dem Artikel übernommen."
+msgstr "Saving copies warranty/guarantee from the item."
+
+#. crm.warehouse.beispiel_5_jahre_2_000_h_10_000_stunden
+msgctxt "crm.warehouse.beispiel_5_jahre_2_000_h_10_000_stunden"
+msgid "Beispiel: 5 Jahre × 2.000 h = 10.000 Stunden."
+msgstr "Example: 5 years × 2,000 h = 10,000 hours."
+
+#. crm.warehouse.beleg_lieferschein_auftrag
+msgctxt "crm.warehouse.beleg_lieferschein_auftrag"
+msgid "Beleg (Lieferschein / Auftrag)"
+msgstr "Document (delivery note / order)"
+
+#. crm.warehouse.beleg_oeffnen
+msgctxt "crm.warehouse.beleg_oeffnen"
+msgid "Beleg öffnen"
+msgstr "Open document"
+
+#. crm.warehouse.beleg_waehlen
+msgctxt "crm.warehouse.beleg_waehlen"
+msgid "— Beleg wählen —"
+msgstr "— Choose document —"
+
+#. crm.warehouse.beleg_zuerst_speichern_dann_wareneingang_buchen
+msgctxt "crm.warehouse.beleg_zuerst_speichern_dann_wareneingang_buchen"
+msgid "Beleg zuerst speichern — dann Wareneingang buchen."
+msgstr "Save the document first — then post the goods receipt."
+
+#. crm.warehouse.belege_des_kunden_letzte_24_monate
+msgctxt "crm.warehouse.belege_des_kunden_letzte_24_monate"
+msgid "Belege des Kunden (letzte 24 Monate)"
+msgstr "Customer documents (last 24 months)"
+
+#. crm.warehouse.belegnummer_name_stichwort
+msgctxt "crm.warehouse.belegnummer_name_stichwort"
+msgid "Belegnummer, Name, Stichwort …"
+msgstr "Document number, name, keyword …"
+
+#. crm.warehouse.belegung
+msgctxt "crm.warehouse.belegung"
+msgid "Belegung"
+msgstr "Booking"
+
+#. crm.warehouse.belegung_filtern
+msgctxt "crm.warehouse.belegung_filtern"
+msgid "Belegung filtern"
+msgstr "Filter bookings"
+
+#. crm.warehouse.belegungsfenster_braucht_ein_ende_nach_dem_start
+msgctxt "crm.warehouse.belegungsfenster_braucht_ein_ende_nach_dem_start"
+msgid "Belegungsfenster braucht ein Ende nach dem Start."
+msgstr "A booking window needs an end after the start."
+
+#. crm.warehouse.belegungsfenster_kalender
+msgctxt "crm.warehouse.belegungsfenster_kalender"
+msgid "Belegungsfenster (Kalender)"
+msgstr "Booking windows (calendar)"
+
+#. crm.warehouse.belegungsfenster_nicht_gefunden
+msgctxt "crm.warehouse.belegungsfenster_nicht_gefunden"
+msgid "Belegungsfenster nicht gefunden."
+msgstr "Booking window not found."
+
+#. crm.warehouse.belegungsfenster_speichern
+msgctxt "crm.warehouse.belegungsfenster_speichern"
+msgid "Belegungsfenster speichern"
+msgstr "Save booking window"
+
+#. crm.warehouse.bereich
+msgctxt "crm.warehouse.bereich"
+msgid "Bereich"
+msgstr "Area"
+
+#. crm.warehouse.bereits_ausgestellt
+msgctxt "crm.warehouse.bereits_ausgestellt"
+msgid "Bereits ausgestellt:"
+msgstr "Already issued:"
+
+#. crm.warehouse.bereits_bestellt_ware_noch_nicht_eingetroffen_auch_manuell_erfassbar_z_b
+msgctxt "crm.warehouse.bereits_bestellt_ware_noch_nicht_eingetroffen_auch_manuell_erfassbar_z_b"
+msgid "Bereits bestellt, Ware noch nicht eingetroffen — auch manuell erfassbar (z. B. Jahresvorrat / Sonderangebot), ohne dass der Artikel auf der Einkaufsliste stand. Zählt im Bestand als „Nachbestellt“, bis „Erledigt“."
+msgstr "Already ordered, goods not yet arrived — can also be entered by hand (e.g. annual stock / special offer) even if the item was not on the purchase list. Counts in stock as “On order” until “Done”."
+
+#. crm.warehouse.beschreibung
+msgctxt "crm.warehouse.beschreibung"
+msgid "Beschreibung"
+msgstr "Description"
+
+#. crm.warehouse.bestaende_bewegungen_und_inventur_artikel_mit_aktivierter_lagerfuehrung_
+msgctxt "crm.warehouse.bestaende_bewegungen_und_inventur_artikel_mit_aktivierter_lagerfuehrung_"
+msgid "Bestände, Bewegungen und Inventur — Artikel mit aktivierter Lagerführung und Positionscode aus der Lagerstruktur."
+msgstr "Stock, movements and stock count — items with stock tracking and a position code from the warehouse structure."
+
+#. crm.warehouse.bestand
+msgctxt "crm.warehouse.bestand"
+msgid "Bestand"
+msgstr "Stock"
+
+#. crm.warehouse.bestand_csv
+msgctxt "crm.warehouse.bestand_csv"
+msgid "Bestand CSV"
+msgstr "Stock CSV"
+
+#. crm.warehouse.bestand_reserviert_in_auslieferung_nachbestellt_verfuegbar_erscheinen_na
+msgctxt "crm.warehouse.bestand_reserviert_in_auslieferung_nachbestellt_verfuegbar_erscheinen_na"
+msgid "Bestand / Reserviert / In Auslieferung / Nachbestellt / Verfügbar erscheinen nach dem Speichern in der Liste. Angebot & AB reservieren ab Status"
+msgstr "Stock / Reserved / In delivery / On order / Available appear in the list after saving. Offer and order confirmation reserve from status"
+
+#. crm.warehouse.bestand_verfuegbar_min
+msgctxt "crm.warehouse.bestand_verfuegbar_min"
+msgid "Bestand / Verfügbar / Min"
+msgstr "Stock / Available / Min"
+
+#. crm.warehouse.bestandsuebersicht
+msgctxt "crm.warehouse.bestandsuebersicht"
+msgid "Bestandsübersicht"
+msgstr "Stock overview"
+
+#. crm.warehouse.bestelleinheit
+msgctxt "crm.warehouse.bestelleinheit"
+msgid "Bestelleinheit"
+msgstr "Order unit"
+
+#. crm.warehouse.bestelleinheit_2
+msgctxt "crm.warehouse.bestelleinheit_2"
+msgid "· Bestelleinheit:"
+msgstr "· order unit:"
+
+#. crm.warehouse.bestelleinheit_ist_zu_lang
+msgctxt "crm.warehouse.bestelleinheit_ist_zu_lang"
+msgid "Bestelleinheit ist zu lang."
+msgstr "Order unit is too long."
+
+#. crm.warehouse.bestellen
+msgctxt "crm.warehouse.bestellen"
+msgid "Bestellen"
+msgstr "Order"
+
+#. crm.warehouse.bestellmenge
+msgctxt "crm.warehouse.bestellmenge"
+msgid "Bestellmenge"
+msgstr "Order quantity"
+
+#. crm.warehouse.bestellnr
+msgctxt "crm.warehouse.bestellnr"
+msgid "Bestellnr."
+msgstr "Order no."
+
+#. crm.warehouse.bestellnr_ref
+msgctxt "crm.warehouse.bestellnr_ref"
+msgid "Bestellnr.: {ref}"
+msgstr "Order no.: {ref}"
+
+#. crm.warehouse.betrag
+msgctxt "crm.warehouse.betrag"
+msgid "Betrag (€)"
+msgstr "Amount (€)"
+
+#. crm.warehouse.betreff
+msgctxt "crm.warehouse.betreff"
+msgid "Betreff"
+msgstr "Subject"
+
+#. crm.warehouse.betreff_2
+msgctxt "crm.warehouse.betreff_2"
+msgid "Betreff *"
+msgstr "Subject *"
+
+#. crm.warehouse.betreff_ist_erforderlich
+msgctxt "crm.warehouse.betreff_ist_erforderlich"
+msgid "Betreff ist erforderlich."
+msgstr "Subject is required."
+
+#. crm.warehouse.beurteilung
+msgctxt "crm.warehouse.beurteilung"
+msgid "Beurteilung"
+msgstr "Assessment"
+
+#. crm.warehouse.bewegung
+msgctxt "crm.warehouse.bewegung"
+msgid "Bewegung"
+msgstr "Movement"
+
+#. crm.warehouse.bewegungen
+msgctxt "crm.warehouse.bewegungen"
+msgid "Bewegungen"
+msgstr "Movements"
+
+#. crm.warehouse.bezeichnung
+msgctxt "crm.warehouse.bezeichnung"
+msgid "Bezeichnung"
+msgstr "Name"
+
+#. crm.warehouse.bezeichnung_2
+msgctxt "crm.warehouse.bezeichnung_2"
+msgid "Bezeichnung *"
+msgstr "Name *"
+
+#. crm.warehouse.bezeichnung_der_einheit_ist_erforderlich
+msgctxt "crm.warehouse.bezeichnung_der_einheit_ist_erforderlich"
+msgid "Bezeichnung der Einheit ist erforderlich."
+msgstr "Unit name is required."
+
+#. crm.warehouse.bezeichnung_fehlt
+msgctxt "crm.warehouse.bezeichnung_fehlt"
+msgid "Bezeichnung fehlt."
+msgstr "Name is missing."
+
+#. crm.warehouse.bezeichnung_optional
+msgctxt "crm.warehouse.bezeichnung_optional"
+msgid "Bezeichnung (optional)"
+msgstr "Name (optional)"
+
+#. crm.warehouse.bezug
+msgctxt "crm.warehouse.bezug"
+msgid "Bezug"
+msgstr "Reference"
+
+#. crm.warehouse.bis
+msgctxt "crm.warehouse.bis"
+msgid "Bis"
+msgstr "To"
+
+#. crm.warehouse.bis_2
+msgctxt "crm.warehouse.bis_2"
+msgid "bis"
+msgstr "to"
+
+#. crm.warehouse.bis_bei_datumsbereich
+msgctxt "crm.warehouse.bis_bei_datumsbereich"
+msgid "Bis (bei Datumsbereich)"
+msgstr "To (for a date range)"
+
+#. crm.warehouse.bisher
+msgctxt "crm.warehouse.bisher"
+msgid "Bisher"
+msgstr "So far"
+
+#. crm.warehouse.bitte_bei_einem_konflikt_uebernehmen_oder_behalten_waehlen
+msgctxt "crm.warehouse.bitte_bei_einem_konflikt_uebernehmen_oder_behalten_waehlen"
+msgid "Bitte bei einem Konflikt Übernehmen oder Behalten wählen."
+msgstr "Please choose Apply or Keep for a conflict."
+
+#. crm.warehouse.bitte_die_uebernahme_bestaetigen
+msgctxt "crm.warehouse.bitte_die_uebernahme_bestaetigen"
+msgid "Bitte die Übernahme bestätigen."
+msgstr "Please confirm the transfer."
+
+#. crm.warehouse.bitte_ein_gueltiges_datum_waehlen
+msgctxt "crm.warehouse.bitte_ein_gueltiges_datum_waehlen"
+msgid "Bitte ein gültiges Datum wählen."
+msgstr "Please choose a valid date."
+
+#. crm.warehouse.bitte_eine_ganze_zahl_eingeben
+msgctxt "crm.warehouse.bitte_eine_ganze_zahl_eingeben"
+msgid "Bitte eine ganze Zahl eingeben."
+msgstr "Please enter a whole number."
+
+#. crm.warehouse.bitte_eine_gueltige_bestellmenge_eingeben_groesser_0
+msgctxt "crm.warehouse.bitte_eine_gueltige_bestellmenge_eingeben_groesser_0"
+msgid "Bitte eine gültige Bestellmenge eingeben (größer 0)."
+msgstr "Please enter a valid order quantity (greater than 0)."
+
+#. crm.warehouse.bitte_eine_gueltige_halle_waehlen
+msgctxt "crm.warehouse.bitte_eine_gueltige_halle_waehlen"
+msgid "Bitte eine gültige Halle wählen."
+msgstr "Please choose a valid hall."
+
+#. crm.warehouse.bitte_eine_gueltige_menge_eingeben_groesser_0
+msgctxt "crm.warehouse.bitte_eine_gueltige_menge_eingeben_groesser_0"
+msgid "Bitte eine gültige Menge eingeben (größer 0)."
+msgstr "Please enter a valid quantity (greater than 0)."
+
+#. crm.warehouse.bitte_eine_zahl_eingeben_auch_mit_komma
+msgctxt "crm.warehouse.bitte_eine_zahl_eingeben_auch_mit_komma"
+msgid "Bitte eine Zahl eingeben (auch mit Komma)."
+msgstr "Please enter a number (comma allowed)."
+
+#. crm.warehouse.bitte_einen_artikel_waehlen
+msgctxt "crm.warehouse.bitte_einen_artikel_waehlen"
+msgid "Bitte einen Artikel wählen."
+msgstr "Please choose an item."
+
+#. crm.warehouse.bitte_einen_eintrag_auswaehlen
+msgctxt "crm.warehouse.bitte_einen_eintrag_auswaehlen"
+msgid "Bitte einen Eintrag auswählen."
+msgstr "Please select an entry."
+
+#. crm.warehouse.bitte_einen_gueltigen_lagerort_waehlen
+msgctxt "crm.warehouse.bitte_einen_gueltigen_lagerort_waehlen"
+msgid "Bitte einen gültigen Lagerort wählen."
+msgstr "Please choose a valid warehouse location."
+
+#. crm.warehouse.bitte_einen_namen_fuer_die_linie_angeben
+msgctxt "crm.warehouse.bitte_einen_namen_fuer_die_linie_angeben"
+msgid "Bitte einen Namen für die Linie angeben."
+msgstr "Please enter a name for the line."
+
+#. crm.warehouse.bitte_einen_namen_fuer_die_maschine_den_arbeitsplatz_angeben
+msgctxt "crm.warehouse.bitte_einen_namen_fuer_die_maschine_den_arbeitsplatz_angeben"
+msgid "Bitte einen Namen für die Maschine / den Arbeitsplatz angeben."
+msgstr "Please enter a name for the machine / work centre."
+
+#. crm.warehouse.bitte_einen_rezept_titel_angeben
+msgctxt "crm.warehouse.bitte_einen_rezept_titel_angeben"
+msgid "Bitte einen Rezept-Titel angeben."
+msgstr "Please enter a recipe title."
+
+#. crm.warehouse.bitte_ja_oder_nein_waehlen
+msgctxt "crm.warehouse.bitte_ja_oder_nein_waehlen"
+msgid "Bitte Ja oder Nein wählen."
+msgstr "Please choose Yes or No."
+
+#. crm.warehouse.bitte_waehlen
+msgctxt "crm.warehouse.bitte_waehlen"
+msgid "— bitte wählen —"
+msgstr "— please choose —"
+
+#. crm.warehouse.bitte_zeilen_markieren_oder_bei_einem_konflikt_waehlen
+msgctxt "crm.warehouse.bitte_zeilen_markieren_oder_bei_einem_konflikt_waehlen"
+msgid "Bitte Zeilen markieren oder bei einem Konflikt wählen."
+msgstr "Please mark rows or choose for a conflict."
+
+#. crm.warehouse.buchbestand
+msgctxt "crm.warehouse.buchbestand"
+msgid "Buchbestand"
+msgstr "Book stock"
+
+#. crm.warehouse.buchen
+msgctxt "crm.warehouse.buchen"
+msgid "Buchen"
+msgstr "Post"
+
+#. crm.warehouse.charge
+msgctxt "crm.warehouse.charge"
+msgid "Charge:"
+msgstr "Lot:"
+
+#. crm.warehouse.charge_fuehren
+msgctxt "crm.warehouse.charge_fuehren"
+msgid "Charge führen"
+msgstr "Track lot"
+
+#. crm.warehouse.charge_serie
+msgctxt "crm.warehouse.charge_serie"
+msgid "Charge/Serie"
+msgstr "Lot/serial"
+
+#. crm.warehouse.charge_serie_gehoert_nicht_zu_diesem_artikel
+msgctxt "crm.warehouse.charge_serie_gehoert_nicht_zu_diesem_artikel"
+msgid "Charge/Serie gehört nicht zu diesem Artikel."
+msgstr "Lot/serial does not belong to this item."
+
+#. crm.warehouse.charge_serie_nicht_gefunden
+msgctxt "crm.warehouse.charge_serie_nicht_gefunden"
+msgid "Charge/Serie nicht gefunden."
+msgstr "Lot/serial not found."
+
+#. crm.warehouse.chargen_seriennummer_fehlt
+msgctxt "crm.warehouse.chargen_seriennummer_fehlt"
+msgid "Chargen-/Seriennummer fehlt."
+msgstr "Lot/serial number is missing."
+
+#. crm.warehouse.chargen_tabelle_nicht_bereit
+msgctxt "crm.warehouse.chargen_tabelle_nicht_bereit"
+msgid "Chargen-Tabelle nicht bereit."
+msgstr "Lot table is not ready."
+
+#. crm.warehouse.code
+msgctxt "crm.warehouse.code"
+msgid "Code"
+msgstr "Code"
+
+#. crm.warehouse.codes
+msgctxt "crm.warehouse.codes"
+msgid "Codes"
+msgstr "Codes"
+
+#. crm.warehouse.count_position_en_als_warenausgang_gebucht
+msgctxt "crm.warehouse.count_position_en_als_warenausgang_gebucht"
+msgid "{count} Position(en) als Warenausgang gebucht."
+msgstr "{count} line(s) posted as goods issue."
+
+#. crm.warehouse.count_position_en_als_wareneingang_gebucht
+msgctxt "crm.warehouse.count_position_en_als_wareneingang_gebucht"
+msgid "{count} Position(en) als Wareneingang gebucht."
+msgstr "{count} line(s) posted as goods receipt."
+
+#. crm.warehouse.csv
+msgctxt "crm.warehouse.csv"
+msgid "CSV"
+msgstr "CSV"
+
+#. crm.warehouse.csv_exportieren
+msgctxt "crm.warehouse.csv_exportieren"
+msgid "CSV exportieren"
+msgstr "Export CSV"
+
+#. crm.warehouse.csv_oder_json_mit_artikelnummer_oder_gtin_klassifikation_und_merkmalen_d
+msgctxt "crm.warehouse.csv_oder_json_mit_artikelnummer_oder_gtin_klassifikation_und_merkmalen_d"
+msgid "CSV oder JSON mit Artikelnummer oder GTIN, Klassifikation und Merkmalen. Das Einlesen schreibt nur die Prüfliste. Übernahme erst nach Bestätigung. ETIM und eCl@ss nur aus einer eigenen Datei."
+msgstr "CSV or JSON with item number or GTIN, classification and properties. Reading writes only the review list. Transfer happens only after confirmation. ETIM and eCl@ss only from your own file."
+
+#. crm.warehouse.csv_vorlage
+msgctxt "crm.warehouse.csv_vorlage"
+msgid "CSV-Vorlage"
+msgstr "CSV template"
+
+#. crm.warehouse.curl_init_fehlgeschlagen
+msgctxt "crm.warehouse.curl_init_fehlgeschlagen"
+msgid "cURL-Init fehlgeschlagen."
+msgstr "cURL init failed."
+
+#. crm.warehouse.curl_ist_auf_dem_server_nicht_verfuegbar
+msgctxt "crm.warehouse.curl_ist_auf_dem_server_nicht_verfuegbar"
+msgid "cURL ist auf dem Server nicht verfügbar."
+msgstr "cURL is not available on the server."
+
+#. crm.warehouse.das_merkmal_gehoert_zu_keiner_aktiven_gruppe
+msgctxt "crm.warehouse.das_merkmal_gehoert_zu_keiner_aktiven_gruppe"
+msgid "Das Merkmal gehört zu keiner aktiven Gruppe."
+msgstr "The property does not belong to an active group."
+
+#. crm.warehouse.datei
+msgctxt "crm.warehouse.datei"
+msgid "Datei"
+msgstr "File"
+
+#. crm.warehouse.datei_2
+msgctxt "crm.warehouse.datei_2"
+msgid "Datei *"
+msgstr "File *"
+
+#. crm.warehouse.datei_einlesen
+msgctxt "crm.warehouse.datei_einlesen"
+msgid "Datei einlesen"
+msgstr "Read file"
+
+#. crm.warehouse.dateien
+msgctxt "crm.warehouse.dateien"
+msgid "Dateien"
+msgstr "Files"
+
+#. crm.warehouse.dateien_hochladen
+msgctxt "crm.warehouse.dateien_hochladen"
+msgid "Dateien hochladen"
+msgstr "Upload files"
+
+#. crm.warehouse.datenbank_nicht_konfiguriert
+msgctxt "crm.warehouse.datenbank_nicht_konfiguriert"
+msgid "Datenbank nicht konfiguriert."
+msgstr "Database is not configured."
+
+#. crm.warehouse.datenbank_nicht_verbunden
+msgctxt "crm.warehouse.datenbank_nicht_verbunden"
+msgid "Datenbank nicht verbunden."
+msgstr "Database is not connected."
+
+#. crm.warehouse.datenbank_nicht_verbunden_rezeptur_benoetigt
+msgctxt "crm.warehouse.datenbank_nicht_verbunden_rezeptur_benoetigt"
+msgid "Datenbank nicht verbunden. Rezeptur benötigt"
+msgstr "Database is not connected. Recipes need"
+
+#. crm.warehouse.datenbankverbindung
+msgctxt "crm.warehouse.datenbankverbindung"
+msgid "Datenbankverbindung"
+msgstr "database connection"
+
+#. crm.warehouse.datum
+msgctxt "crm.warehouse.datum"
+msgid "Datum"
+msgstr "Date"
+
+#. crm.warehouse.datumsbereich
+msgctxt "crm.warehouse.datumsbereich"
+msgid "Datumsbereich"
+msgstr "Date range"
+
+#. crm.warehouse.dauer
+msgctxt "crm.warehouse.dauer"
+msgid "Dauer"
+msgstr "Duration"
+
+#. crm.warehouse.dauer_monate
+msgctxt "crm.warehouse.dauer_monate"
+msgid "Dauer (Monate)"
+msgstr "Duration (months)"
+
+#. crm.warehouse.deaktivieren
+msgctxt "crm.warehouse.deaktivieren"
+msgid "Deaktivieren"
+msgstr "Deactivate"
+
+#. crm.warehouse.deaktivieren_statt_loeschen_historie_und_nachvollziehbarkeit_bleiben_erh
+msgctxt "crm.warehouse.deaktivieren_statt_loeschen_historie_und_nachvollziehbarkeit_bleiben_erh"
+msgid "Deaktivieren statt Löschen — Historie und Nachvollziehbarkeit bleiben erhalten."
+msgstr "Deactivate instead of delete — history and traceability stay."
+
+#. crm.warehouse.der_artikel_hat_sich_seit_der_pruefliste_geaendert_bitte_die_datei_erneu
+msgctxt "crm.warehouse.der_artikel_hat_sich_seit_der_pruefliste_geaendert_bitte_die_datei_erneu"
+msgid "Der Artikel hat sich seit der Prüfliste geändert. Bitte die Datei erneut einlesen."
+msgstr "The item changed since the review list. Please read the file again."
+
+#. crm.warehouse.der_dateiname_fehlt
+msgctxt "crm.warehouse.der_dateiname_fehlt"
+msgid "Der Dateiname fehlt."
+msgstr "The file name is missing."
+
+#. crm.warehouse.der_importlauf_fehlt
+msgctxt "crm.warehouse.der_importlauf_fehlt"
+msgid "Der Importlauf fehlt."
+msgstr "The import run is missing."
+
+#. crm.warehouse.der_preis_darf_nicht_negativ_sein
+msgctxt "crm.warehouse.der_preis_darf_nicht_negativ_sein"
+msgid "Der Preis darf nicht negativ sein."
+msgstr "The price must not be negative."
+
+#. crm.warehouse.der_vorschlag_nennt_die_nachbestellmenge_bestellt_wird_weiter_ueber_nach
+msgctxt "crm.warehouse.der_vorschlag_nennt_die_nachbestellmenge_bestellt_wird_weiter_ueber_nach"
+msgid "Der Vorschlag nennt die Nachbestellmenge. Bestellt wird weiter über Nachbestellen. Die Lieferzeit steht nur daneben."
+msgstr "The suggestion names the reorder quantity. Ordering still happens through Reorder. The lead time is shown beside it only."
+
+#. crm.warehouse.der_vorschlag_nennt_freie_plaetze_und_feste_plaetze_dieses_artikels_mass
+msgctxt "crm.warehouse.der_vorschlag_nennt_freie_plaetze_und_feste_plaetze_dieses_artikels_mass"
+msgid "Der Vorschlag nennt freie Plätze und feste Plätze dieses Artikels. Maße, Gewicht, Temperatur und Gefahrstoff stehen daneben. Fehlt die Angabe am Platz, heißt das Kriterium nicht erfasst und der Platz gilt nicht als geeignet. Die Einlagerung bleibt der Wareneingang."
+msgstr "The suggestion names free places and fixed places for this item. Size, weight, temperature and hazardous goods are shown beside them. If a place lacks the value, the criterion reads not recorded and the place is not suitable. Put-away remains the goods receipt."
+
+#. crm.warehouse.dichtung
+msgctxt "crm.warehouse.dichtung"
+msgid "Dichtung"
+msgstr "Seal"
+
+#. crm.warehouse.die_csv_datei_hat_keinen_kopf
+msgctxt "crm.warehouse.die_csv_datei_hat_keinen_kopf"
+msgid "Die CSV-Datei hat keinen Kopf."
+msgstr "The CSV file has no header."
+
+#. crm.warehouse.die_datei_braucht_die_spalte_article_number_oder_gtin
+msgctxt "crm.warehouse.die_datei_braucht_die_spalte_article_number_oder_gtin"
+msgid "Die Datei braucht die Spalte article_number oder gtin."
+msgstr "The file needs the column article_number or gtin."
+
+#. crm.warehouse.die_datei_enthaelt_keine_datenzeilen
+msgctxt "crm.warehouse.die_datei_enthaelt_keine_datenzeilen"
+msgid "Die Datei enthält keine Datenzeilen."
+msgstr "The file contains no data rows."
+
+#. crm.warehouse.die_datei_enthaelt_keine_zeilen
+msgctxt "crm.warehouse.die_datei_enthaelt_keine_zeilen"
+msgid "Die Datei enthält keine Zeilen."
+msgstr "The file contains no rows."
+
+#. crm.warehouse.die_datei_konnte_nicht_gelesen_werden
+msgctxt "crm.warehouse.die_datei_konnte_nicht_gelesen_werden"
+msgid "Die Datei konnte nicht gelesen werden."
+msgstr "The file could not be read."
+
+#. crm.warehouse.die_datei_konnte_nicht_hochgeladen_werden
+msgctxt "crm.warehouse.die_datei_konnte_nicht_hochgeladen_werden"
+msgid "Die Datei konnte nicht hochgeladen werden."
+msgstr "The file could not be uploaded."
+
+#. crm.warehouse.die_datei_liegt_ausserhalb_des_instanz_speichers
+msgctxt "crm.warehouse.die_datei_liegt_ausserhalb_des_instanz_speichers"
+msgid "Die Datei liegt außerhalb des Instanz-Speichers."
+msgstr "The file is outside the instance storage."
+
+#. crm.warehouse.die_datei_muss_utf_8_sein
+msgctxt "crm.warehouse.die_datei_muss_utf_8_sein"
+msgid "Die Datei muss UTF-8 sein."
+msgstr "The file must be UTF-8."
+
+#. crm.warehouse.die_einlagerung_bleibt_der_wareneingang
+msgctxt "crm.warehouse.die_einlagerung_bleibt_der_wareneingang"
+msgid "Die Einlagerung bleibt der Wareneingang."
+msgstr "Put-away remains the goods receipt."
+
+#. crm.warehouse.die_gtin_ean_pruefziffer_ist_ungueltig
+msgctxt "crm.warehouse.die_gtin_ean_pruefziffer_ist_ungueltig"
+msgid "Die GTIN/EAN-Prüfziffer ist ungültig."
+msgstr "The GTIN/EAN check digit is invalid."
+
+#. crm.warehouse.die_konfliktwahl_gehoert_nicht_zu_dieser_pruefliste
+msgctxt "crm.warehouse.die_konfliktwahl_gehoert_nicht_zu_dieser_pruefliste"
+msgid "Die Konfliktwahl gehört nicht zu dieser Prüfliste."
+msgstr "The conflict choice does not belong to this review list."
+
+#. crm.warehouse.die_lagereinheit_steht_bereits_am_artikel_bitte_nicht_als_pack_einheit_a
+msgctxt "crm.warehouse.die_lagereinheit_steht_bereits_am_artikel_bitte_nicht_als_pack_einheit_a"
+msgid "Die Lagereinheit steht bereits am Artikel — bitte nicht als Pack-Einheit anlegen."
+msgstr "The stock unit is already on the item — do not add it as a packing unit."
+
+#. crm.warehouse.die_pruefliste_ist_noch_nicht_bereit
+msgctxt "crm.warehouse.die_pruefliste_ist_noch_nicht_bereit"
+msgid "Die Prüfliste ist noch nicht bereit."
+msgstr "The review list is not ready yet."
+
+#. crm.warehouse.die_verpackungskette_darf_keinen_kreis_bilden
+msgctxt "crm.warehouse.die_verpackungskette_darf_keinen_kreis_bilden"
+msgid "Die Verpackungskette darf keinen Kreis bilden."
+msgstr "The packing chain must not form a loop."
+
+#. crm.warehouse.die_zeile_kann_nicht_uebernommen_werden
+msgctxt "crm.warehouse.die_zeile_kann_nicht_uebernommen_werden"
+msgid "Die Zeile kann nicht übernommen werden."
+msgstr "The row cannot be transferred."
+
+#. crm.warehouse.diese_einheit_gibt_es_bereits
+msgctxt "crm.warehouse.diese_einheit_gibt_es_bereits"
+msgid "Diese Einheit gibt es bereits."
+msgstr "This unit already exists."
+
+#. crm.warehouse.diese_zeile_kann_nicht_uebernommen_werden
+msgctxt "crm.warehouse.diese_zeile_kann_nicht_uebernommen_werden"
+msgid "Diese Zeile kann nicht übernommen werden."
+msgstr "This row cannot be transferred."
+
+#. crm.warehouse.dieser_lauf_ist_nicht_mehr_offen
+msgctxt "crm.warehouse.dieser_lauf_ist_nicht_mehr_offen"
+msgid "Dieser Lauf ist nicht mehr offen."
+msgstr "This run is no longer open."
+
+#. crm.warehouse.dieser_monat
+msgctxt "crm.warehouse.dieser_monat"
+msgid "Dieser Monat"
+msgstr "This month"
+
+#. crm.warehouse.dieser_platz_ist_fest_einem_anderen_artikel_zugeordnet
+msgctxt "crm.warehouse.dieser_platz_ist_fest_einem_anderen_artikel_zugeordnet"
+msgid "Dieser Platz ist fest einem anderen Artikel zugeordnet."
+msgstr "This place is fixed to another item."
+
+#. crm.warehouse.differenz
+msgctxt "crm.warehouse.differenz"
+msgid "Differenz"
+msgstr "Difference"
+
+#. crm.warehouse.dokumentiert_ist_zeitpunkt_laufstundenstand_und_ist_kosten_keine_automat
+msgctxt "crm.warehouse.dokumentiert_ist_zeitpunkt_laufstundenstand_und_ist_kosten_keine_automat"
+msgid "Dokumentiert Ist-Zeitpunkt, Laufstundenstand und Ist-Kosten. Keine automatische Buchung."
+msgstr "Records actual time, hour-meter reading and actual cost. No automatic posting."
+
+#. crm.warehouse.doppelte_verpackungseinheit_name
+msgctxt "crm.warehouse.doppelte_verpackungseinheit_name"
+msgid "Doppelte Verpackungseinheit: {name}"
+msgstr "Duplicate packing unit: {name}"
+
+#. crm.warehouse.duration.hour_one
+msgctxt "crm.warehouse.duration.hour_one"
+msgid "1 Stunde"
+msgstr "1 hour"
+
+#. crm.warehouse.duration.hours
+msgctxt "crm.warehouse.duration.hours"
+msgid "{count} Stunden"
+msgstr "{count} hours"
+
+#. crm.warehouse.duration.hours_minutes
+msgctxt "crm.warehouse.duration.hours_minutes"
+msgid "{hours} Std. {minutes} Min."
+msgstr "{hours} h {minutes} min."
+
+#. crm.warehouse.duration.minutes
+msgctxt "crm.warehouse.duration.minutes"
+msgid "{count} Min."
+msgstr "{count} min."
+
+#. crm.warehouse.durchgefuehrt
+msgctxt "crm.warehouse.durchgefuehrt"
+msgid "Durchgeführt"
+msgstr "Completed"
+
+#. crm.warehouse.durchgefuehrt_am
+msgctxt "crm.warehouse.durchgefuehrt_am"
+msgid "Durchgeführt am"
+msgstr "Completed on"
+
+#. crm.warehouse.durchgefuehrte_wartung_protokollieren
+msgctxt "crm.warehouse.durchgefuehrte_wartung_protokollieren"
+msgid "Durchgeführte Wartung protokollieren"
+msgstr "Log completed maintenance"
+
+#. crm.warehouse.ean_strichcode_gtin
+msgctxt "crm.warehouse.ean_strichcode_gtin"
+msgid "EAN / Strichcode (GTIN)"
+msgstr "EAN / barcode (GTIN)"
+
+#. crm.warehouse.ebene
+msgctxt "crm.warehouse.ebene"
+msgid "Ebene"
+msgstr "Level"
+
+#. crm.warehouse.ebene_nicht_fuer_platz_check_unterstuetzt
+msgctxt "crm.warehouse.ebene_nicht_fuer_platz_check_unterstuetzt"
+msgid "Ebene nicht für Platz-Check unterstützt."
+msgstr "Level is not supported for the place check."
+
+#. crm.warehouse.ecl_ss
+msgctxt "crm.warehouse.ecl_ss"
+msgid "eCl@ss"
+msgstr "eCl@ss"
+
+#. crm.warehouse.eigene_dauer
+msgctxt "crm.warehouse.eigene_dauer"
+msgid "— Eigene Dauer —"
+msgstr "— Custom duration —"
+
+#. crm.warehouse.eigene_dauer_minuten
+msgctxt "crm.warehouse.eigene_dauer_minuten"
+msgid "Eigene Dauer (Minuten)"
+msgstr "Custom duration (minutes)"
+
+#. crm.warehouse.eigene_klassifikation
+msgctxt "crm.warehouse.eigene_klassifikation"
+msgid "Eigene Klassifikation"
+msgstr "Own classification"
+
+#. crm.warehouse.eigenschaft_nicht_gefunden
+msgctxt "crm.warehouse.eigenschaft_nicht_gefunden"
+msgid "Eigenschaft nicht gefunden."
+msgstr "Property not found."
+
+#. crm.warehouse.eigenschafts_code_und_bezeichnung_sind_erforderlich
+msgctxt "crm.warehouse.eigenschafts_code_und_bezeichnung_sind_erforderlich"
+msgid "Eigenschafts-Code und Bezeichnung sind erforderlich."
+msgstr "Property code and name are required."
+
+#. crm.warehouse.eigenschaftsgruppen
+msgctxt "crm.warehouse.eigenschaftsgruppen"
+msgid "Eigenschaftsgruppen"
+msgstr "Property groups"
+
+#. crm.warehouse.eignung
+msgctxt "crm.warehouse.eignung"
+msgid "Eignung"
+msgstr "Suitability"
+
+#. crm.warehouse.ein
+msgctxt "crm.warehouse.ein"
+msgid "ein."
+msgstr "on."
+
+#. crm.warehouse.ein_artikel_kann_nicht_variante_von_sich_selbst_sein
+msgctxt "crm.warehouse.ein_artikel_kann_nicht_variante_von_sich_selbst_sein"
+msgid "Ein Artikel kann nicht Variante von sich selbst sein."
+msgstr "An item cannot be a variant of itself."
+
+#. crm.warehouse.ein_eintrag_pro_zeile_schmiermittel_dichtung
+msgctxt "crm.warehouse.ein_eintrag_pro_zeile_schmiermittel_dichtung"
+msgid "Ein Eintrag pro Zeile, z. B. Schmiermittel\nDichtung"
+msgstr "One entry per line, e.g. lubricant\nSeal"
+
+#. crm.warehouse.ein_eintrag_pro_zeile_z_b_schmiermittel
+msgctxt "crm.warehouse.ein_eintrag_pro_zeile_z_b_schmiermittel"
+msgid "Ein Eintrag pro Zeile, z. B. Schmiermittel"
+msgstr "One entry per line, e.g. lubricant"
+
+#. crm.warehouse.ein_konflikt_braucht_die_wahl_uebernehmen_oder_behalten
+msgctxt "crm.warehouse.ein_konflikt_braucht_die_wahl_uebernehmen_oder_behalten"
+msgid "Ein Konflikt braucht die Wahl Übernehmen oder Behalten."
+msgstr "A conflict needs the choice Apply or Keep."
+
+#. crm.warehouse.ein_konflikt_kann_nicht_zugleich_uebernommen_und_behalten_werden
+msgctxt "crm.warehouse.ein_konflikt_kann_nicht_zugleich_uebernommen_und_behalten_werden"
+msgid "Ein Konflikt kann nicht zugleich übernommen und behalten werden."
+msgstr "A conflict cannot be applied and kept at the same time."
+
+#. crm.warehouse.ein_offener_konflikt_muss_zuerst_uebernommen_oder_behalten_werden
+msgctxt "crm.warehouse.ein_offener_konflikt_muss_zuerst_uebernommen_oder_behalten_werden"
+msgid "Ein offener Konflikt muss zuerst übernommen oder behalten werden."
+msgstr "An open conflict must first be applied or kept."
+
+#. crm.warehouse.eine_markierte_zeile_gehoert_nicht_zu_dieser_pruefliste
+msgctxt "crm.warehouse.eine_markierte_zeile_gehoert_nicht_zu_dieser_pruefliste"
+msgid "Eine markierte Zeile gehört nicht zu dieser Prüfliste."
+msgstr "A marked row does not belong to this review list."
+
+#. crm.warehouse.eingangspuffer_leer
+msgctxt "crm.warehouse.eingangspuffer_leer"
+msgid "Eingangspuffer leer"
+msgstr "Input buffer empty"
+
+#. crm.warehouse.einheit
+msgctxt "crm.warehouse.einheit"
+msgid "+ Einheit"
+msgstr "+ Unit"
+
+#. crm.warehouse.einheit_2
+msgctxt "crm.warehouse.einheit_2"
+msgid "Einheit"
+msgstr "Unit"
+
+#. crm.warehouse.einheit_3
+msgctxt "crm.warehouse.einheit_3"
+msgid "Einheit *"
+msgstr "Unit *"
+
+#. crm.warehouse.einheit_nicht_gefunden
+msgctxt "crm.warehouse.einheit_nicht_gefunden"
+msgid "Einheit nicht gefunden."
+msgstr "Unit not found."
+
+#. crm.warehouse.einheiten_tabelle_ist_nicht_bereit
+msgctxt "crm.warehouse.einheiten_tabelle_ist_nicht_bereit"
+msgid "Einheiten-Tabelle ist nicht bereit."
+msgstr "Unit table is not ready."
+
+#. crm.warehouse.einkauf
+msgctxt "crm.warehouse.einkauf"
+msgid "Einkauf"
+msgstr "Purchasing"
+
+#. crm.warehouse.einkaufsliste
+msgctxt "crm.warehouse.einkaufsliste"
+msgid "Einkaufsliste"
+msgstr "Purchase list"
+
+#. crm.warehouse.einkaufsliste_aktualisiert_count_eintraege
+msgctxt "crm.warehouse.einkaufsliste_aktualisiert_count_eintraege"
+msgid "Einkaufsliste aktualisiert ({count} Einträge)."
+msgstr "Purchase list updated ({count} entries)."
+
+#. crm.warehouse.einkaufsquelle
+msgctxt "crm.warehouse.einkaufsquelle"
+msgid "+ Einkaufsquelle"
+msgstr "+ Purchase source"
+
+#. crm.warehouse.einkaufsquellen_lieferant_shop
+msgctxt "crm.warehouse.einkaufsquellen_lieferant_shop"
+msgid "Einkaufsquellen (Lieferant / Shop)"
+msgstr "Purchase sources (supplier / shop)"
+
+#. crm.warehouse.einkaufsquellen_nicht_verfuegbar
+msgctxt "crm.warehouse.einkaufsquellen_nicht_verfuegbar"
+msgid "Einkaufsquellen nicht verfügbar."
+msgstr "Purchase sources are not available."
+
+#. crm.warehouse.einstellungen_datenbank
+msgctxt "crm.warehouse.einstellungen_datenbank"
+msgid "Einstellungen → Datenbank"
+msgstr "Settings → Database"
+
+#. crm.warehouse.einstellungen_einheiten
+msgctxt "crm.warehouse.einstellungen_einheiten"
+msgid "Einstellungen → Einheiten"
+msgstr "Settings → Units"
+
+#. crm.warehouse.einstellungen_lagerstruktur
+msgctxt "crm.warehouse.einstellungen_lagerstruktur"
+msgid "Einstellungen → Lagerstruktur"
+msgstr "Settings → Warehouse structure"
+
+#. crm.warehouse.eintrag_geloescht
+msgctxt "crm.warehouse.eintrag_geloescht"
+msgid "Eintrag gelöscht."
+msgstr "Entry deleted."
+
+#. crm.warehouse.eintrag_gespeichert
+msgctxt "crm.warehouse.eintrag_gespeichert"
+msgid "Eintrag gespeichert."
+msgstr "Entry saved."
+
+#. crm.warehouse.eintrag_hinzufuegen
+msgctxt "crm.warehouse.eintrag_hinzufuegen"
+msgid "Eintrag hinzufügen"
+msgstr "Add entry"
+
+#. crm.warehouse.eintrag_ignoriert
+msgctxt "crm.warehouse.eintrag_ignoriert"
+msgid "Eintrag ignoriert."
+msgstr "Entry ignored."
+
+#. crm.warehouse.eintrag_ist_aktiv
+msgctxt "crm.warehouse.eintrag_ist_aktiv"
+msgid "Eintrag ist aktiv"
+msgstr "Entry is active"
+
+#. crm.warehouse.eintrag_nicht_gefunden
+msgctxt "crm.warehouse.eintrag_nicht_gefunden"
+msgid "Eintrag nicht gefunden."
+msgstr "Entry not found."
+
+#. crm.warehouse.eintrag_wieder_aktiv
+msgctxt "crm.warehouse.eintrag_wieder_aktiv"
+msgid "Eintrag wieder aktiv."
+msgstr "Entry active again."
+
+#. crm.warehouse.ek_einh
+msgctxt "crm.warehouse.ek_einh"
+msgid "EK/Einh."
+msgstr "Cost/unit"
+
+#. crm.warehouse.ek_einh_opt
+msgctxt "crm.warehouse.ek_einh_opt"
+msgid "EK/Einh. (opt.)"
+msgstr "Cost/unit (opt.)"
+
+#. crm.warehouse.ek_einheit_darf_nicht_negativ_sein
+msgctxt "crm.warehouse.ek_einheit_darf_nicht_negativ_sein"
+msgid "EK/Einheit darf nicht negativ sein."
+msgstr "Cost per unit must not be negative."
+
+#. crm.warehouse.ek_einheit_ungueltig
+msgctxt "crm.warehouse.ek_einheit_ungueltig"
+msgid "EK/Einheit ungültig."
+msgstr "Cost per unit is invalid."
+
+#. crm.warehouse.ek_preferred_einkaufspreis_des_artikels_oder_manueller_ek_einheit
+msgctxt "crm.warehouse.ek_preferred_einkaufspreis_des_artikels_oder_manueller_ek_einheit"
+msgid "EK: Preferred-Einkaufspreis des Artikels, oder manueller EK/Einheit."
+msgstr "Cost: preferred purchase price of the item, or a manual cost per unit."
+
+#. crm.warehouse.eltern_artikel
+msgctxt "crm.warehouse.eltern_artikel"
+msgid "Eltern-Artikel"
+msgstr "Parent item"
+
+#. crm.warehouse.eltern_artikel_fuer_variante_nicht_gefunden
+msgctxt "crm.warehouse.eltern_artikel_fuer_variante_nicht_gefunden"
+msgid "Eltern-Artikel für Variante nicht gefunden."
+msgstr "Parent item for the variant was not found."
+
+#. crm.warehouse.eltern_artikel_muss_ein_artikel_ware_sein
+msgctxt "crm.warehouse.eltern_artikel_muss_ein_artikel_ware_sein"
+msgid "Eltern-Artikel muss ein Artikel (Ware) sein."
+msgstr "Parent item must be an item (goods)."
+
+#. crm.warehouse.ende
+msgctxt "crm.warehouse.ende"
+msgid "Ende"
+msgstr "End"
+
+#. crm.warehouse.entschuldigungs_gutschein
+msgctxt "crm.warehouse.entschuldigungs_gutschein"
+msgid "Entschuldigungs-Gutschein"
+msgstr "Apology voucher"
+
+#. crm.warehouse.entschuldigungs_gutschein_ausgestellt
+msgctxt "crm.warehouse.entschuldigungs_gutschein_ausgestellt"
+msgid "Entschuldigungs-Gutschein ausgestellt."
+msgstr "Apology voucher issued."
+
+#. crm.warehouse.entwurf
+msgctxt "crm.warehouse.entwurf"
+msgid "Entwurf"
+msgstr "Draft"
+
+#. crm.warehouse.erfasst_den_geplanten_turnus_erwartete_ausfallzeit_hilfsmittel_und_koste
+msgctxt "crm.warehouse.erfasst_den_geplanten_turnus_erwartete_ausfallzeit_hilfsmittel_und_koste"
+msgid "Erfasst den geplanten Turnus, erwartete Ausfallzeit, Hilfsmittel und Kosten. Keine Wartungsprotokolle, keine Kalenderbelegung und keine FiBu-Buchung."
+msgstr "Records the planned interval, expected downtime, tools and cost. No maintenance logs, no calendar booking and no ledger posting."
+
+#. crm.warehouse.erfasst_nur_technische_leistung_rohstoff_input_pro_stunde_produkt_output
+msgctxt "crm.warehouse.erfasst_nur_technische_leistung_rohstoff_input_pro_stunde_produkt_output"
+msgid "Erfasst nur technische Leistung: Rohstoff-Input pro Stunde, Produkt-Output pro Stunde und Ausbeute. Keine Belegung, keine Wartung, keine Buchung."
+msgstr "Records technical capacity only: raw input per hour, product output per hour and yield. No booking, no maintenance, no posting."
+
+#. crm.warehouse.erforderlich
+msgctxt "crm.warehouse.erforderlich"
+msgid "erforderlich."
+msgstr "required."
+
+#. crm.warehouse.erlaubt_sind_nur_csv_und_json
+msgctxt "crm.warehouse.erlaubt_sind_nur_csv_und_json"
+msgid "Erlaubt sind nur CSV und JSON."
+msgstr "Only CSV and JSON are allowed."
+
+#. crm.warehouse.erledigt
+msgctxt "crm.warehouse.erledigt"
+msgid "Erledigt"
+msgstr "Done"
+
+#. crm.warehouse.erledigt_2
+msgctxt "crm.warehouse.erledigt_2"
+msgid "erledigt"
+msgstr "done"
+
+#. crm.warehouse.err_hydraulik_404_e42
+msgctxt "crm.warehouse.err_hydraulik_404_e42"
+msgid "ERR_HYDRAULIK_404, E42"
+msgstr "ERR_HYDRAULIK_404, E42"
+
+#. crm.warehouse.erscheinen_kontakte_mit_anrede_firma_bzw_firmennamen_crm_rolle_ist_meist
+msgctxt "crm.warehouse.erscheinen_kontakte_mit_anrede_firma_bzw_firmennamen_crm_rolle_ist_meist"
+msgid "erscheinen Kontakte mit Anrede „Firma“ bzw. Firmennamen (CRM-Rolle ist meist „Kunde“). Shop-URL ist optional — Chef kann recherchieren und manuell bestellen. Bei Amazon Business die ASIN unter Lieferanten-Artikelnr. eintragen (bevorzugte Quelle). Mindestmenge, Lieferzeit und Bestelleinheit sind optional. Leer bleibt leer. Die Einkaufsliste beginnt beim Mindestbestand. Die Mindestmenge der Quelle hebt den Vorschlag an, wenn sie größer ist. Die Lieferzeit wird nur angezeigt."
+msgstr "contacts with salutation “Company” or a company name appear (CRM role is usually “Customer”). Shop URL is optional — the manager can research and order by hand. For Amazon Business enter the ASIN under supplier item no. (preferred source). Minimum quantity, lead time and order unit are optional. Empty stays empty. The purchase list starts at minimum stock. The source minimum raises the suggestion when it is larger. Lead time is display only."
+
+#. crm.warehouse.erst_eine_maschine_anlegen_dann_belegungsfenster_erfassen
+msgctxt "crm.warehouse.erst_eine_maschine_anlegen_dann_belegungsfenster_erfassen"
+msgid "Erst eine Maschine anlegen, dann Belegungsfenster erfassen."
+msgstr "Create a machine first, then enter booking windows."
+
+#. crm.warehouse.erst_eine_maschine_anlegen_dann_kapazitaetsprofile_erfassen
+msgctxt "crm.warehouse.erst_eine_maschine_anlegen_dann_kapazitaetsprofile_erfassen"
+msgid "Erst eine Maschine anlegen, dann Kapazitätsprofile erfassen."
+msgstr "Create a machine first, then enter capacity profiles."
+
+#. crm.warehouse.erst_eine_maschine_anlegen_dann_wartungsplaene_erfassen
+msgctxt "crm.warehouse.erst_eine_maschine_anlegen_dann_wartungsplaene_erfassen"
+msgid "Erst eine Maschine anlegen, dann Wartungspläne erfassen."
+msgstr "Create a machine first, then enter maintenance plans."
+
+#. crm.warehouse.es_gibt_bereits_eine_offene_inventur_bitte_zuerst_abschliessen
+msgctxt "crm.warehouse.es_gibt_bereits_eine_offene_inventur_bitte_zuerst_abschliessen"
+msgid "Es gibt bereits eine offene Inventur. Bitte zuerst abschließen."
+msgstr "An open stock count already exists. Please close it first."
+
+#. crm.warehouse.es_gibt_ueberlappende_belegungsfenster_betroffene_zeilen_sind_mit_konfli
+msgctxt "crm.warehouse.es_gibt_ueberlappende_belegungsfenster_betroffene_zeilen_sind_mit_konfli"
+msgid "Es gibt überlappende Belegungsfenster. Betroffene Zeilen sind mit „Konflikt“ markiert."
+msgstr "Booking windows overlap. Affected rows are marked “Conflict”."
+
+#. crm.warehouse.es_kann_jeweils_nur_eine_offene_inventur_existieren_alle_artikel_mit_lag
+msgctxt "crm.warehouse.es_kann_jeweils_nur_eine_offene_inventur_existieren_alle_artikel_mit_lag"
+msgid "Es kann jeweils nur eine offene Inventur existieren. Alle Artikel mit Lagerführung werden übernommen."
+msgstr "Only one open stock count can exist. All stock-tracked items are included."
+
+#. crm.warehouse.es_wird_nur_eine_lokale_datei_gelesen
+msgctxt "crm.warehouse.es_wird_nur_eine_lokale_datei_gelesen"
+msgid "Es wird nur eine lokale Datei gelesen."
+msgstr "Only a local file is read."
+
+#. crm.warehouse.etim
+msgctxt "crm.warehouse.etim"
+msgid "ETIM"
+msgstr "ETIM"
+
+#. crm.warehouse.externalorderid_fehlt
+msgctxt "crm.warehouse.externalorderid_fehlt"
+msgid "externalOrderId fehlt."
+msgstr "externalOrderId is missing."
+
+#. crm.warehouse.externe_bestellreferenz
+msgctxt "crm.warehouse.externe_bestellreferenz"
+msgid "externe Bestellreferenz"
+msgstr "external order reference"
+
+#. crm.warehouse.externe_url
+msgctxt "crm.warehouse.externe_url"
+msgid "Externe URL"
+msgstr "External URL"
+
+#. crm.warehouse.fehlercode
+msgctxt "crm.warehouse.fehlercode"
+msgid "Fehlercode"
+msgstr "Error code"
+
+#. crm.warehouse.fehlercode_suchen
+msgctxt "crm.warehouse.fehlercode_suchen"
+msgid "Fehlercode suchen"
+msgstr "Search error code"
+
+#. crm.warehouse.fehlercodes
+msgctxt "crm.warehouse.fehlercodes"
+msgid "Fehlercodes"
+msgstr "Error codes"
+
+#. crm.warehouse.fehlercodes_komma_getrennt
+msgctxt "crm.warehouse.fehlercodes_komma_getrennt"
+msgid "Fehlercodes (Komma getrennt)"
+msgstr "Error codes (comma separated)"
+
+#. crm.warehouse.fehlercodes_konnten_nicht_gespeichert_werden
+msgctxt "crm.warehouse.fehlercodes_konnten_nicht_gespeichert_werden"
+msgid "Fehlercodes konnten nicht gespeichert werden."
+msgstr "Error codes could not be saved."
+
+#. crm.warehouse.feld
+msgctxt "crm.warehouse.feld"
+msgid "Feld"
+msgstr "Field"
+
+#. crm.warehouse.felder_mit_muessen_ausgefuellt_werden
+msgctxt "crm.warehouse.felder_mit_muessen_ausgefuellt_werden"
+msgid "Felder mit * müssen ausgefüllt werden."
+msgstr "Fields marked * must be filled in."
+
+#. crm.warehouse.fertig
+msgctxt "crm.warehouse.fertig"
+msgid "Fertig"
+msgstr "Done"
+
+#. crm.warehouse.fest
+msgctxt "crm.warehouse.fest"
+msgid "fest"
+msgstr "fixed"
+
+#. crm.warehouse.fest_ein_ausgang_nur_hier
+msgctxt "crm.warehouse.fest_ein_ausgang_nur_hier"
+msgid "fest (Ein-/Ausgang nur hier)"
+msgstr "fixed (receipt/issue only here)"
+
+#. crm.warehouse.fester_lagerplatz_bitte_ort_halle_regal_und_platz_vollstaendig_waehlen
+msgctxt "crm.warehouse.fester_lagerplatz_bitte_ort_halle_regal_und_platz_vollstaendig_waehlen"
+msgid "Fester Lagerplatz: bitte Ort, Halle, Regal und Platz vollständig wählen."
+msgstr "Fixed stock place: please choose location, hall, shelf and place in full."
+
+#. crm.warehouse.fester_platz_benoetigt_einen_zugeordneten_artikel
+msgctxt "crm.warehouse.fester_platz_benoetigt_einen_zugeordneten_artikel"
+msgid "Fester Platz benötigt einen zugeordneten Artikel."
+msgstr "A fixed place needs an assigned item."
+
+#. crm.warehouse.fester_platz_erfordert_die_auswahl_eines_konkreten_stellplatzes
+msgctxt "crm.warehouse.fester_platz_erfordert_die_auswahl_eines_konkreten_stellplatzes"
+msgid "Fester Platz erfordert die Auswahl eines konkreten Stellplatzes."
+msgstr "A fixed place requires choosing a specific bin."
+
+#. crm.warehouse.filter_zuruecksetzen
+msgctxt "crm.warehouse.filter_zuruecksetzen"
+msgid "Filter zurücksetzen"
+msgstr "Reset filter"
+
+#. crm.warehouse.firma_lieferant
+msgctxt "crm.warehouse.firma_lieferant"
+msgid "Firma / Lieferant"
+msgstr "Company / supplier"
+
+#. crm.warehouse.flaeche_personal
+msgctxt "crm.warehouse.flaeche_personal"
+msgid "Fläche / Personal"
+msgstr "Area / staff"
+
+#. crm.warehouse.flash.booking_saved_overlap
+msgctxt "crm.warehouse.flash.booking_saved_overlap"
+msgid "Belegungsfenster gespeichert, aber es gibt {count} Überschneidung(en) für diese Maschine."
+msgstr "Booking window saved, but there are {count} overlap(s) for this machine."
+
+#. crm.warehouse.flash.booking_updated_overlap
+msgctxt "crm.warehouse.flash.booking_updated_overlap"
+msgid "Belegungsfenster aktualisiert, aber es gibt {count} Überschneidung(en) für diese Maschine."
+msgstr "Booking window updated, but there are {count} overlap(s) for this machine."
+
+#. crm.warehouse.flash.complaint_saved_many
+msgctxt "crm.warehouse.flash.complaint_saved_many"
+msgid "Reklamation gespeichert ({count} Dateien)."
+msgstr "Complaint saved ({count} files)."
+
+#. crm.warehouse.flash.complaint_saved_one
+msgctxt "crm.warehouse.flash.complaint_saved_one"
+msgid "Reklamation gespeichert ({count} Datei)."
+msgstr "Complaint saved ({count} file)."
+
+#. crm.warehouse.flash.inventory_closed
+msgctxt "crm.warehouse.flash.inventory_closed"
+msgid "Inventur abgeschlossen — {count} Differenz(en) gebucht."
+msgstr "Stock count closed — {count} difference(s) posted."
+
+#. crm.warehouse.flash.inventory_started
+msgctxt "crm.warehouse.flash.inventory_started"
+msgid "Inventur #{id} gestartet."
+msgstr "Stock count #{id} started."
+
+#. crm.warehouse.flash.issue_posted
+msgctxt "crm.warehouse.flash.issue_posted"
+msgid "{count} Position(en) als Warenausgang gebucht."
+msgstr "{count} line(s) posted as goods issue."
+
+#. crm.warehouse.flash.order_ref
+msgctxt "crm.warehouse.flash.order_ref"
+msgid "Bestellnr.: {ref}"
+msgstr "Order no.: {ref}"
+
+#. crm.warehouse.flash.purchase_updated
+msgctxt "crm.warehouse.flash.purchase_updated"
+msgid "Einkaufsliste aktualisiert ({count} Einträge)."
+msgstr "Purchase list updated ({count} entries)."
+
+#. crm.warehouse.flash.receipt_posted
+msgctxt "crm.warehouse.flash.receipt_posted"
+msgid "{count} Position(en) als Wareneingang gebucht."
+msgstr "{count} line(s) posted as goods receipt."
+
+#. crm.warehouse.flexibel
+msgctxt "crm.warehouse.flexibel"
+msgid "flexibel"
+msgstr "flexible"
+
+#. crm.warehouse.flexibel_platz_bei_einnahme
+msgctxt "crm.warehouse.flexibel_platz_bei_einnahme"
+msgid "flexibel (Platz bei Einnahme)"
+msgstr "flexible (place on receipt)"
+
+#. crm.warehouse.fliessen_in_den_stundensatz_strom_kwh_raum_m_h_lohn_h_je_bediener
+msgctxt "crm.warehouse.fliessen_in_den_stundensatz_strom_kwh_raum_m_h_lohn_h_je_bediener"
+msgid "Fließen in den Stundensatz: Strom €/kWh, Raum €/m²·h, Lohn €/h je Bediener."
+msgstr "Included in the hourly rate: power €/kWh, room €/m²·h, wage €/h per operator."
+
+#. crm.warehouse.fliesslinien
+msgctxt "crm.warehouse.fliesslinien"
+msgid "Fließlinien"
+msgstr "Flow lines"
+
+#. crm.warehouse.formel_k
+msgctxt "crm.warehouse.formel_k"
+msgid "Formel: K"
+msgstr "Formula: K"
+
+#. crm.warehouse.fuer_auslastung_zeitraum_filtern_oder_belegungen_anlegen
+msgctxt "crm.warehouse.fuer_auslastung_zeitraum_filtern_oder_belegungen_anlegen"
+msgid "Für Auslastung Zeitraum filtern oder Belegungen anlegen."
+msgstr "For utilisation, filter a period or create bookings."
+
+#. crm.warehouse.fuer_diese_reklamation_existiert_bereits_ein_entschuldigungs_gutschein
+msgctxt "crm.warehouse.fuer_diese_reklamation_existiert_bereits_ein_entschuldigungs_gutschein"
+msgid "Für diese Reklamation existiert bereits ein Entschuldigungs-Gutschein."
+msgstr "An apology voucher already exists for this complaint."
+
+#. crm.warehouse.fuer_diesen_artikel_ist_keine_lagerfuehrung_aktiviert
+msgctxt "crm.warehouse.fuer_diesen_artikel_ist_keine_lagerfuehrung_aktiviert"
+msgid "Für diesen Artikel ist keine Lagerführung aktiviert."
+msgstr "Stock tracking is not enabled for this item."
+
+#. crm.warehouse.fuer_diesen_beleg_ist_bereits_ein_wareneingang_gebucht
+msgctxt "crm.warehouse.fuer_diesen_beleg_ist_bereits_ein_wareneingang_gebucht"
+msgid "Für diesen Beleg ist bereits ein Wareneingang gebucht."
+msgstr "A goods receipt is already posted for this document."
+
+#. crm.warehouse.garantie_gewaehrleistung
+msgctxt "crm.warehouse.garantie_gewaehrleistung"
+msgid "Garantie / Gewährleistung"
+msgstr "Guarantee / warranty"
+
+#. crm.warehouse.garantie_gewaehrleistungsbeschreibung
+msgctxt "crm.warehouse.garantie_gewaehrleistungsbeschreibung"
+msgid "Garantie-/Gewährleistungsbeschreibung"
+msgstr "Guarantee/warranty description"
+
+#. crm.warehouse.garantie_zusaetzliche_zusage
+msgctxt "crm.warehouse.garantie_zusaetzliche_zusage"
+msgid "Garantie (zusätzliche Zusage)"
+msgstr "Guarantee (additional promise)"
+
+#. crm.warehouse.geeignet
+msgctxt "crm.warehouse.geeignet"
+msgid "geeignet"
+msgstr "suitable"
+
+#. crm.warehouse.gefahrstoff
+msgctxt "crm.warehouse.gefahrstoff"
+msgid "Gefahrstoff"
+msgstr "Hazardous goods"
+
+#. crm.warehouse.gefahrstoff_am_platz_ist_keine_gefahrstoffzone_erfasst_nicht_einlagern_b
+msgctxt "crm.warehouse.gefahrstoff_am_platz_ist_keine_gefahrstoffzone_erfasst_nicht_einlagern_b"
+msgid "Gefahrstoff — am Platz ist keine Gefahrstoffzone erfasst. Nicht einlagern, bevor ein passender Platz geprüft ist."
+msgstr "Hazardous goods — no hazardous zone is recorded at the place. Do not put away until a suitable place has been checked."
+
+#. crm.warehouse.gemeinkosten_einstellungen_gespeichert_nur_kalkulationsvorschlag
+msgctxt "crm.warehouse.gemeinkosten_einstellungen_gespeichert_nur_kalkulationsvorschlag"
+msgid "Gemeinkosten-Einstellungen gespeichert (nur Kalkulationsvorschlag)."
+msgstr "Overhead settings saved (costing suggestion only)."
+
+#. crm.warehouse.gemeinkosten_je_maschinenstunde
+msgctxt "crm.warehouse.gemeinkosten_je_maschinenstunde"
+msgid "Gemeinkosten je Maschinenstunde"
+msgstr "Overhead per machine hour"
+
+#. crm.warehouse.gemeinkosten_speichern
+msgctxt "crm.warehouse.gemeinkosten_speichern"
+msgid "Gemeinkosten speichern"
+msgstr "Save overhead"
+
+#. crm.warehouse.gemeinkosten_vorschlag_nicht_in_sk_vk_keine_fibu
+msgctxt "crm.warehouse.gemeinkosten_vorschlag_nicht_in_sk_vk_keine_fibu"
+msgid "Gemeinkosten Vorschlag (nicht in SK/VK, keine FiBu):"
+msgstr "Overhead suggestion (not in cost/sales price, no ledger):"
+
+#. crm.warehouse.geplant
+msgctxt "crm.warehouse.geplant"
+msgid "geplant"
+msgstr "planned"
+
+#. crm.warehouse.geplante_laufzeit_insgesamt_stunden
+msgctxt "crm.warehouse.geplante_laufzeit_insgesamt_stunden"
+msgid "Geplante Laufzeit insgesamt (Stunden)"
+msgstr "Planned total runtime (hours)"
+
+#. crm.warehouse.geplanter_output
+msgctxt "crm.warehouse.geplanter_output"
+msgid "Geplanter Output"
+msgstr "Planned output"
+
+#. crm.warehouse.gesamt
+msgctxt "crm.warehouse.gesamt"
+msgid "Gesamt"
+msgstr "Total"
+
+#. crm.warehouse.geschaeftsjahr
+msgctxt "crm.warehouse.geschaeftsjahr"
+msgid "Geschäftsjahr"
+msgstr "Financial year"
+
+#. crm.warehouse.gewaehlte_halle_existiert_nicht
+msgctxt "crm.warehouse.gewaehlte_halle_existiert_nicht"
+msgid "Gewählte Halle existiert nicht."
+msgstr "Selected hall does not exist."
+
+#. crm.warehouse.gewaehlter_lagerort_existiert_nicht
+msgctxt "crm.warehouse.gewaehlter_lagerort_existiert_nicht"
+msgid "Gewählter Lagerort existiert nicht."
+msgstr "Selected warehouse location does not exist."
+
+#. crm.warehouse.gewaehlter_lagerplatz_existiert_nicht
+msgctxt "crm.warehouse.gewaehlter_lagerplatz_existiert_nicht"
+msgid "Gewählter Lagerplatz existiert nicht."
+msgstr "Selected stock place does not exist."
+
+#. crm.warehouse.gewaehltes_regal_existiert_nicht
+msgctxt "crm.warehouse.gewaehltes_regal_existiert_nicht"
+msgid "Gewähltes Regal existiert nicht."
+msgstr "Selected shelf does not exist."
+
+#. crm.warehouse.gewaehrleistung_gesetzlich
+msgctxt "crm.warehouse.gewaehrleistung_gesetzlich"
+msgid "Gewährleistung (gesetzlich)"
+msgstr "Warranty (statutory)"
+
+#. crm.warehouse.gewaehrleistung_gesetzliche_rechte_bei_maengeln_garantie_zusaetzliche_fr
+msgctxt "crm.warehouse.gewaehrleistung_gesetzliche_rechte_bei_maengeln_garantie_zusaetzliche_fr"
+msgid "Gewährleistung = gesetzliche Rechte bei Mängeln. Garantie = zusätzliche, freiwillige Zusage des Verkäufers/Herstellers (Dauer und Umfang im Freitext)."
+msgstr "Warranty = statutory rights for defects. Guarantee = additional voluntary promise by the seller/manufacturer (duration and scope in free text)."
+
+#. crm.warehouse.gewaehrleistung_und_garantie
+msgctxt "crm.warehouse.gewaehrleistung_und_garantie"
+msgid "Gewährleistung und Garantie"
+msgstr "Warranty and guarantee"
+
+#. crm.warehouse.gewicht
+msgctxt "crm.warehouse.gewicht"
+msgid "Gewicht"
+msgstr "Weight"
+
+#. crm.warehouse.gezaehlt
+msgctxt "crm.warehouse.gezaehlt"
+msgid "Gezählt"
+msgstr "Counted"
+
+#. crm.warehouse.grund
+msgctxt "crm.warehouse.grund"
+msgid "Grund"
+msgstr "Reason"
+
+#. crm.warehouse.grund_2
+msgctxt "crm.warehouse.grund_2"
+msgid "Grund *"
+msgstr "Reason *"
+
+#. crm.warehouse.grundstoff
+msgctxt "crm.warehouse.grundstoff"
+msgid "Grundstoff"
+msgstr "Base material"
+
+#. crm.warehouse.gruppe
+msgctxt "crm.warehouse.gruppe"
+msgid "Gruppe"
+msgstr "Group"
+
+#. crm.warehouse.gruppe_aktiviert
+msgctxt "crm.warehouse.gruppe_aktiviert"
+msgid "Gruppe aktiviert."
+msgstr "Group activated."
+
+#. crm.warehouse.gruppe_deaktiviert
+msgctxt "crm.warehouse.gruppe_deaktiviert"
+msgid "Gruppe deaktiviert."
+msgstr "Group deactivated."
+
+#. crm.warehouse.gruppe_nicht_gefunden
+msgctxt "crm.warehouse.gruppe_nicht_gefunden"
+msgid "Gruppe nicht gefunden."
+msgstr "Group not found."
+
+#. crm.warehouse.gruppen_code_und_bezeichnung_sind_erforderlich
+msgctxt "crm.warehouse.gruppen_code_und_bezeichnung_sind_erforderlich"
+msgid "Gruppen-Code und Bezeichnung sind erforderlich."
+msgstr "Group code and name are required."
+
+#. crm.warehouse.gs1_gpc
+msgctxt "crm.warehouse.gs1_gpc"
+msgid "GS1 GPC"
+msgstr "GS1 GPC"
+
+#. crm.warehouse.gtin_ean_darf_nur_ziffern_enthalten
+msgctxt "crm.warehouse.gtin_ean_darf_nur_ziffern_enthalten"
+msgid "GTIN/EAN darf nur Ziffern enthalten."
+msgstr "GTIN/EAN may contain digits only."
+
+#. crm.warehouse.gtin_ean_muss_8_12_13_oder_14_ziffern_haben
+msgctxt "crm.warehouse.gtin_ean_muss_8_12_13_oder_14_ziffern_haben"
+msgid "GTIN/EAN muss 8, 12, 13 oder 14 Ziffern haben."
+msgstr "GTIN/EAN must have 8, 12, 13 or 14 digits."
+
+#. crm.warehouse.gueltig_ab
+msgctxt "crm.warehouse.gueltig_ab"
+msgid "Gültig ab"
+msgstr "Valid from"
+
+#. crm.warehouse.gueltiger_bruttopreis_erforderlich
+msgctxt "crm.warehouse.gueltiger_bruttopreis_erforderlich"
+msgid "Gültiger Bruttopreis erforderlich."
+msgstr "A valid gross price is required."
+
+#. crm.warehouse.gutschein
+msgctxt "crm.warehouse.gutschein"
+msgid "Gutschein #"
+msgstr "Voucher #"
+
+#. crm.warehouse.h
+msgctxt "crm.warehouse.h"
+msgid "/ h"
+msgstr "/ h"
+
+#. crm.warehouse.h_2
+msgctxt "crm.warehouse.h_2"
+msgid "/h"
+msgstr "/h"
+
+#. crm.warehouse.halle
+msgctxt "crm.warehouse.halle"
+msgid "Halle"
+msgstr "Hall"
+
+#. crm.warehouse.halle_gehoert_nicht_zum_gewaehlten_lagerort
+msgctxt "crm.warehouse.halle_gehoert_nicht_zum_gewaehlten_lagerort"
+msgid "Halle gehört nicht zum gewählten Lagerort."
+msgstr "Hall does not belong to the selected warehouse location."
+
+#. crm.warehouse.halle_nicht_gefunden
+msgctxt "crm.warehouse.halle_nicht_gefunden"
+msgid "Halle nicht gefunden."
+msgstr "Hall not found."
+
+#. crm.warehouse.halle_wird_noch_von_artikeln_verwendet_und_kann_nicht_geloescht_werden
+msgctxt "crm.warehouse.halle_wird_noch_von_artikeln_verwendet_und_kann_nicht_geloescht_werden"
+msgid "Halle wird noch von Artikeln verwendet und kann nicht gelöscht werden."
+msgstr "Hall is still used by items and cannot be deleted."
+
+#. crm.warehouse.hallenkode_ist_erforderlich
+msgctxt "crm.warehouse.hallenkode_ist_erforderlich"
+msgid "Hallenkode ist erforderlich."
+msgstr "Hall code is required."
+
+#. crm.warehouse.handbuch_kurzes_akademie_video_oder_link_zu_einer_stoerung_pdf_nur_unter
+msgctxt "crm.warehouse.handbuch_kurzes_akademie_video_oder_link_zu_einer_stoerung_pdf_nur_unter"
+msgid "Handbuch, kurzes Akademie-Video oder Link zu einer Störung. PDF nur unter"
+msgstr "Manual, short academy video or link to a fault. PDF only under"
+
+#. crm.warehouse.handbuch_pdf
+msgctxt "crm.warehouse.handbuch_pdf"
+msgid "Handbuch (PDF)"
+msgstr "Manual (PDF)"
+
+#. crm.warehouse.handbuch_pfad_muss_mit
+msgctxt "crm.warehouse.handbuch_pfad_muss_mit"
+msgid "Handbuch: Pfad muss mit"
+msgstr "Manual: path must start with"
+
+#. crm.warehouse.herstellernummer
+msgctxt "crm.warehouse.herstellernummer"
+msgid "Herstellernummer"
+msgstr "Manufacturer number"
+
+#. crm.warehouse.heute
+msgctxt "crm.warehouse.heute"
+msgid "Heute"
+msgstr "Today"
+
+#. crm.warehouse.hier_legst_du_fest_welche_merkmal_gruppen_in_der_artikelmaske_sichtbar_s
+msgctxt "crm.warehouse.hier_legst_du_fest_welche_merkmal_gruppen_in_der_artikelmaske_sichtbar_s"
+msgid "Hier legst du fest, welche Merkmal-Gruppen in der Artikelmaske sichtbar sind. Deaktivierte Gruppen bleiben gespeichert, erscheinen aber nicht beim Bearbeiten."
+msgstr "Here you choose which property groups are visible on the item form. Deactivated groups stay stored but do not appear when editing."
+
+#. crm.warehouse.hilfe_lieber_in_jahren_denken
+msgctxt "crm.warehouse.hilfe_lieber_in_jahren_denken"
+msgid "Hilfe: lieber in Jahren denken?"
+msgstr "Help: prefer to think in years?"
+
+#. crm.warehouse.hilfs_verbrauchsmaterial
+msgctxt "crm.warehouse.hilfs_verbrauchsmaterial"
+msgid "Hilfs-/Verbrauchsmaterial"
+msgstr "Auxiliary/consumable material"
+
+#. crm.warehouse.hilfsmittel
+msgctxt "crm.warehouse.hilfsmittel"
+msgid "Hilfsmittel"
+msgstr "Tools"
+
+#. crm.warehouse.hilfsmittel_ersatzteile
+msgctxt "crm.warehouse.hilfsmittel_ersatzteile"
+msgid "Hilfsmittel / Ersatzteile"
+msgstr "Tools / spare parts"
+
+#. crm.warehouse.hilfsstoff_fehlt
+msgctxt "crm.warehouse.hilfsstoff_fehlt"
+msgid "Hilfsstoff fehlt"
+msgstr "Auxiliary material missing"
+
+#. crm.warehouse.hinweis
+msgctxt "crm.warehouse.hinweis"
+msgid "Hinweis"
+msgstr "Note"
+
+#. crm.warehouse.hinweise
+msgctxt "crm.warehouse.hinweise"
+msgid "Hinweise"
+msgstr "Notes"
+
+#. crm.warehouse.id
+msgctxt "crm.warehouse.id"
+msgid "ID"
+msgstr "ID"
+
+#. crm.warehouse.ignorieren
+msgctxt "crm.warehouse.ignorieren"
+msgid "Ignorieren"
+msgstr "Ignore"
+
+#. crm.warehouse.ignoriert
+msgctxt "crm.warehouse.ignoriert"
+msgid "Ignoriert"
+msgstr "Ignored"
+
+#. crm.warehouse.ignoriert_2
+msgctxt "crm.warehouse.ignoriert_2"
+msgid "Ignoriert ("
+msgstr "Ignored ("
+
+#. crm.warehouse.ignorierte_artikel_erscheinen_nicht_wieder_auf_der_einkaufsliste_bis_sie
+msgctxt "crm.warehouse.ignorierte_artikel_erscheinen_nicht_wieder_auf_der_einkaufsliste_bis_sie"
+msgid "Ignorierte Artikel erscheinen nicht wieder auf der Einkaufsliste, bis sie reaktiviert werden."
+msgstr "Ignored items do not return to the purchase list until they are reactivated."
+
+#. crm.warehouse.ihr_stundensatz
+msgctxt "crm.warehouse.ihr_stundensatz"
+msgid "Ihr Stundensatz"
+msgstr "Your hourly rate"
+
+#. crm.warehouse.import_aus_datei
+msgctxt "crm.warehouse.import_aus_datei"
+msgid "Import aus Datei"
+msgstr "Import from file"
+
+#. crm.warehouse.import_starten
+msgctxt "crm.warehouse.import_starten"
+msgid "Import starten"
+msgstr "Start import"
+
+#. crm.warehouse.in_auslief
+msgctxt "crm.warehouse.in_auslief"
+msgid "In Auslief."
+msgstr "In deliv."
+
+#. crm.warehouse.in_der_auswahl_aktiv_fuer_rezepte_nutzbar
+msgctxt "crm.warehouse.in_der_auswahl_aktiv_fuer_rezepte_nutzbar"
+msgid "In der Auswahl aktiv (für Rezepte nutzbar)"
+msgstr "Active in the selection (usable for recipes)"
+
+#. crm.warehouse.in_kalkulation_nutzen
+msgctxt "crm.warehouse.in_kalkulation_nutzen"
+msgid "In Kalkulation nutzen"
+msgstr "Use in costing"
+
+#. crm.warehouse.inaktiv
+msgctxt "crm.warehouse.inaktiv"
+msgid "Inaktiv"
+msgstr "Inactive"
+
+#. crm.warehouse.inaktiv_2
+msgctxt "crm.warehouse.inaktiv_2"
+msgid "inaktiv"
+msgstr "inactive"
+
+#. crm.warehouse.inkl_lohn_h
+msgctxt "crm.warehouse.inkl_lohn_h"
+msgid "inkl. Lohn / h"
+msgstr "incl. wage / h"
+
+#. crm.warehouse.inkl_lohn_vorschlag
+msgctxt "crm.warehouse.inkl_lohn_vorschlag"
+msgid "inkl. Lohn Vorschlag"
+msgstr "incl. wage suggestion"
+
+#. crm.warehouse.input_h
+msgctxt "crm.warehouse.input_h"
+msgid "Input / h"
+msgstr "Input / h"
+
+#. crm.warehouse.input_pro_stunde
+msgctxt "crm.warehouse.input_pro_stunde"
+msgid "Input pro Stunde"
+msgstr "Input per hour"
+
+#. crm.warehouse.interne_notiz
+msgctxt "crm.warehouse.interne_notiz"
+msgid "Interne Notiz"
+msgstr "Internal note"
+
+#. crm.warehouse.intervallwert
+msgctxt "crm.warehouse.intervallwert"
+msgid "Intervallwert"
+msgstr "Interval value"
+
+#. crm.warehouse.inventur
+msgctxt "crm.warehouse.inventur"
+msgid "Inventur"
+msgstr "Stock count"
+
+#. crm.warehouse.inventur_abgeschlossen_count_differenz_en_gebucht
+msgctxt "crm.warehouse.inventur_abgeschlossen_count_differenz_en_gebucht"
+msgid "Inventur abgeschlossen — {count} Differenz(en) gebucht."
+msgstr "Stock count closed — {count} difference(s) posted."
+
+#. crm.warehouse.inventur_abschliessen
+msgctxt "crm.warehouse.inventur_abschliessen"
+msgid "Inventur abschließen"
+msgstr "Close stock count"
+
+#. crm.warehouse.inventur_csv
+msgctxt "crm.warehouse.inventur_csv"
+msgid "Inventur CSV"
+msgstr "Stock count CSV"
+
+#. crm.warehouse.inventur_id_gestartet
+msgctxt "crm.warehouse.inventur_id_gestartet"
+msgid "Inventur #{id} gestartet."
+msgstr "Stock count #{id} started."
+
+#. crm.warehouse.inventur_nicht_gefunden
+msgctxt "crm.warehouse.inventur_nicht_gefunden"
+msgid "Inventur nicht gefunden."
+msgstr "Stock count not found."
+
+#. crm.warehouse.inventur_nicht_gefunden_oder_bereits_abgeschlossen
+msgctxt "crm.warehouse.inventur_nicht_gefunden_oder_bereits_abgeschlossen"
+msgid "Inventur nicht gefunden oder bereits abgeschlossen."
+msgstr "Stock count not found or already closed."
+
+#. crm.warehouse.inventur_starten
+msgctxt "crm.warehouse.inventur_starten"
+msgid "Inventur starten"
+msgstr "Start stock count"
+
+#. crm.warehouse.ist_anpassen
+msgctxt "crm.warehouse.ist_anpassen"
+msgid "Ist anpassen"
+msgstr "Adjust actual"
+
+#. crm.warehouse.ist_kosten
+msgctxt "crm.warehouse.ist_kosten"
+msgid "Ist-Kosten"
+msgstr "Actual cost"
+
+#. crm.warehouse.ist_lauf_min
+msgctxt "crm.warehouse.ist_lauf_min"
+msgid "Ist Lauf (Min.)"
+msgstr "Actual run (min.)"
+
+#. crm.warehouse.ist_laufzeit_min
+msgctxt "crm.warehouse.ist_laufzeit_min"
+msgid "Ist Laufzeit (Min.)"
+msgstr "Actual runtime (min.)"
+
+#. crm.warehouse.ist_menge
+msgctxt "crm.warehouse.ist_menge"
+msgid "Ist Menge"
+msgstr "Actual quantity"
+
+#. crm.warehouse.ist_menge_2
+msgctxt "crm.warehouse.ist_menge_2"
+msgid "Ist-Menge"
+msgstr "Actual quantity"
+
+#. crm.warehouse.ist_menge_darf_die_kapazitaet_nicht_ueberschreiten
+msgctxt "crm.warehouse.ist_menge_darf_die_kapazitaet_nicht_ueberschreiten"
+msgid "Ist-Menge darf die Kapazität nicht überschreiten."
+msgstr "Actual quantity must not exceed capacity."
+
+#. crm.warehouse.ist_menge_darf_nicht_negativ_sein
+msgctxt "crm.warehouse.ist_menge_darf_nicht_negativ_sein"
+msgid "Ist-Menge darf nicht negativ sein."
+msgstr "Actual quantity must not be negative."
+
+#. crm.warehouse.ist_ruest_min
+msgctxt "crm.warehouse.ist_ruest_min"
+msgid "Ist Rüst (Min.)"
+msgstr "Actual setup (min.)"
+
+#. crm.warehouse.ist_ruestzeit_min
+msgctxt "crm.warehouse.ist_ruestzeit_min"
+msgid "Ist Rüstzeit (Min.)"
+msgstr "Actual setup time (min.)"
+
+#. crm.warehouse.ist_selbstkosten_optional
+msgctxt "crm.warehouse.ist_selbstkosten_optional"
+msgid "Ist Selbstkosten (€, optional)"
+msgstr "Actual cost (€, optional)"
+
+#. crm.warehouse.ist_sk
+msgctxt "crm.warehouse.ist_sk"
+msgid "Ist SK (€)"
+msgstr "Actual cost (€)"
+
+#. crm.warehouse.ist_speichern
+msgctxt "crm.warehouse.ist_speichern"
+msgid "Ist speichern"
+msgstr "Save actual"
+
+#. crm.warehouse.j
+msgctxt "crm.warehouse.j"
+msgid "J.)"
+msgstr "yrs)"
+
+#. crm.warehouse.ja
+msgctxt "crm.warehouse.ja"
+msgid "Ja"
+msgstr "Yes"
+
+#. crm.warehouse.je_einheit_sk
+msgctxt "crm.warehouse.je_einheit_sk"
+msgid "je Einheit (SK)"
+msgstr "per unit (cost)"
+
+#. crm.warehouse.je_einheit_vk
+msgctxt "crm.warehouse.je_einheit_vk"
+msgid "je Einheit (VK)"
+msgstr "per unit (sales)"
+
+#. crm.warehouse.jede_maschine_nur_einmal_reihenfolge_von_oben_nach_unten_1_n
+msgctxt "crm.warehouse.jede_maschine_nur_einmal_reihenfolge_von_oben_nach_unten_1_n"
+msgid "Jede Maschine nur einmal. Reihenfolge von oben nach unten = 1…n."
+msgstr "Each machine only once. Order from top to bottom = 1…n."
+
+#. crm.warehouse.jede_position_braucht_asin_und_menge_1
+msgctxt "crm.warehouse.jede_position_braucht_asin_und_menge_1"
+msgid "Jede Position braucht ASIN und Menge ≥ 1."
+msgstr "Each line needs an ASIN and quantity ≥ 1."
+
+#. crm.warehouse.jeder_arbeitsplatz_darf_nur_einmal_in_der_linie_vorkommen
+msgctxt "crm.warehouse.jeder_arbeitsplatz_darf_nur_einmal_in_der_linie_vorkommen"
+msgid "Jeder Arbeitsplatz darf nur einmal in der Linie vorkommen."
+msgstr "Each work centre may appear only once on the line."
+
+#. crm.warehouse.json_muss_ein_array_von_objekten_sein
+msgctxt "crm.warehouse.json_muss_ein_array_von_objekten_sein"
+msgid "JSON muss ein Array von Objekten sein."
+msgstr "JSON must be an array of objects."
+
+#. crm.warehouse.json_vorlage
+msgctxt "crm.warehouse.json_vorlage"
+msgid "JSON-Vorlage"
+msgstr "JSON template"
+
+#. crm.warehouse.kalender_bereich
+msgctxt "crm.warehouse.kalender_bereich"
+msgid "Kalender-Bereich"
+msgstr "calendar area"
+
+#. crm.warehouse.kalkulationsgrundlage_aus_aktueller_belegung
+msgctxt "crm.warehouse.kalkulationsgrundlage_aus_aktueller_belegung"
+msgid "Kalkulationsgrundlage aus aktueller Belegung"
+msgstr "Costing basis from current bookings"
+
+#. crm.warehouse.kamera
+msgctxt "crm.warehouse.kamera"
+msgid "Kamera"
+msgstr "Camera"
+
+#. crm.warehouse.kapazitaet
+msgctxt "crm.warehouse.kapazitaet"
+msgid "Kapazität"
+msgstr "Capacity"
+
+#. crm.warehouse.kapazitaet_2
+msgctxt "crm.warehouse.kapazitaet_2"
+msgid "· Kapazität"
+msgstr "· capacity"
+
+#. crm.warehouse.kapazitaet_im_snapshot
+msgctxt "crm.warehouse.kapazitaet_im_snapshot"
+msgid "Kapazität im Snapshot:"
+msgstr "Capacity in the snapshot:"
+
+#. crm.warehouse.kapazitaet_muss_groesser_als_0_sein
+msgctxt "crm.warehouse.kapazitaet_muss_groesser_als_0_sein"
+msgid "Kapazität muss größer als 0 sein."
+msgstr "Capacity must be greater than 0."
+
+#. crm.warehouse.kapazitaetsprofil_speichern
+msgctxt "crm.warehouse.kapazitaetsprofil_speichern"
+msgid "Kapazitätsprofil speichern"
+msgstr "Save capacity profile"
+
+#. crm.warehouse.kapazitaetsprofile
+msgctxt "crm.warehouse.kapazitaetsprofile"
+msgid "Kapazitätsprofile"
+msgstr "Capacity profiles"
+
+#. crm.warehouse.karton
+msgctxt "crm.warehouse.karton"
+msgid "Karton"
+msgstr "Carton"
+
+#. crm.warehouse.karton_code
+msgctxt "crm.warehouse.karton_code"
+msgid "Karton-Code"
+msgstr "Carton code"
+
+#. crm.warehouse.karton_ist_nicht_mehr_im_bestand
+msgctxt "crm.warehouse.karton_ist_nicht_mehr_im_bestand"
+msgid "Karton ist nicht mehr im Bestand."
+msgstr "Carton is no longer in stock."
+
+#. crm.warehouse.karton_nicht_gefunden
+msgctxt "crm.warehouse.karton_nicht_gefunden"
+msgid "Karton nicht gefunden."
+msgstr "Carton not found."
+
+#. crm.warehouse.karton_scan
+msgctxt "crm.warehouse.karton_scan"
+msgid "Karton-Scan"
+msgstr "Carton scan"
+
+#. crm.warehouse.karton_strichcode_existiert_bereits
+msgctxt "crm.warehouse.karton_strichcode_existiert_bereits"
+msgid "Karton-Strichcode existiert bereits."
+msgstr "Carton barcode already exists."
+
+#. crm.warehouse.karton_strichcode_ist_bereits_vergeben
+msgctxt "crm.warehouse.karton_strichcode_ist_bereits_vergeben"
+msgid "Karton-Strichcode ist bereits vergeben."
+msgstr "Carton barcode is already assigned."
+
+#. crm.warehouse.karton_strichcode_nicht_gefunden
+msgctxt "crm.warehouse.karton_strichcode_nicht_gefunden"
+msgid "Karton-Strichcode nicht gefunden."
+msgstr "Carton barcode not found."
+
+#. crm.warehouse.katalog
+msgctxt "crm.warehouse.katalog"
+msgid "Katalog"
+msgstr "Catalogue"
+
+#. crm.warehouse.katalog_2
+msgctxt "crm.warehouse.katalog_2"
+msgid "Katalog ("
+msgstr "Catalogue ("
+
+#. crm.warehouse.katalogfilter
+msgctxt "crm.warehouse.katalogfilter"
+msgid "Katalogfilter"
+msgstr "Catalogue filter"
+
+#. crm.warehouse.kaufpreis
+msgctxt "crm.warehouse.kaufpreis"
+msgid "Kaufpreis"
+msgstr "Purchase price"
+
+#. crm.warehouse.kaufpreis_2
+msgctxt "crm.warehouse.kaufpreis_2"
+msgid "Kaufpreis (€)"
+msgstr "Purchase price (€)"
+
+#. crm.warehouse.kb
+msgctxt "crm.warehouse.kb"
+msgid "KB ·"
+msgstr "KB ·"
+
+#. crm.warehouse.kein_aktiver_eintrag_zu_diesem_fehlercode
+msgctxt "crm.warehouse.kein_aktiver_eintrag_zu_diesem_fehlercode"
+msgid "Kein aktiver Eintrag zu diesem Fehlercode."
+msgstr "No active entry for this error code."
+
+#. crm.warehouse.kein_bereich
+msgctxt "crm.warehouse.kein_bereich"
+msgid "— Kein Bereich —"
+msgstr "— No area —"
+
+#. crm.warehouse.kein_eltern_artikel
+msgctxt "crm.warehouse.kein_eltern_artikel"
+msgid "— kein Eltern-Artikel —"
+msgstr "— no parent item —"
+
+#. crm.warehouse.kein_freier_platz_und_kein_fester_platz_fuer_diesen_artikel
+msgctxt "crm.warehouse.kein_freier_platz_und_kein_fester_platz_fuer_diesen_artikel"
+msgid "Kein freier Platz und kein fester Platz für diesen Artikel."
+msgstr "No free place and no fixed place for this item."
+
+#. crm.warehouse.kein_satz_berechenbar
+msgctxt "crm.warehouse.kein_satz_berechenbar"
+msgid "kein Satz berechenbar"
+msgstr "no rate can be calculated"
+
+#. crm.warehouse.keine
+msgctxt "crm.warehouse.keine"
+msgid "— keine —"
+msgstr "— none —"
+
+#. crm.warehouse.keine_aktiven_merkmal_gruppen_aktiviere_oben_eine_gruppe_damit_die_felde
+msgctxt "crm.warehouse.keine_aktiven_merkmal_gruppen_aktiviere_oben_eine_gruppe_damit_die_felde"
+msgid "Keine aktiven Merkmal-Gruppen. Aktiviere oben eine Gruppe, damit die Felder hier erscheinen."
+msgstr "No active property groups. Activate a group above so the fields appear here."
+
+#. crm.warehouse.keine_angabe
+msgctxt "crm.warehouse.keine_angabe"
+msgid "Keine Angabe"
+msgstr "No entry"
+
+#. crm.warehouse.keine_artikel_mit_lagerfuehrung_zuerst_unter_katalog_anlegen_und_lager_f
+msgctxt "crm.warehouse.keine_artikel_mit_lagerfuehrung_zuerst_unter_katalog_anlegen_und_lager_f"
+msgid "Keine Artikel mit Lagerführung — zuerst unter Katalog anlegen und „Lager führen“ aktivieren."
+msgstr "No stock-tracked items — first create them in the catalogue and enable “Track stock”."
+
+#. crm.warehouse.keine_automatische_buchung_wird_in_der_rezeptur_kalkulation_als_aufschla
+msgctxt "crm.warehouse.keine_automatische_buchung_wird_in_der_rezeptur_kalkulation_als_aufschla"
+msgid ", keine automatische Buchung. Wird in der Rezeptur-Kalkulation als Aufschlag ausgewiesen, wenn aktiv."
+msgstr ", no automatic posting. Shown as a surcharge in recipe costing when active."
+
+#. crm.warehouse.keine_berechtigung_bzw_ungueltiges_formular
+msgctxt "crm.warehouse.keine_berechtigung_bzw_ungueltiges_formular"
+msgid "Keine Berechtigung bzw. ungültiges Formular."
+msgstr "No permission or invalid form."
+
+#. crm.warehouse.keine_berechtigung_zum_buchen
+msgctxt "crm.warehouse.keine_berechtigung_zum_buchen"
+msgid "Keine Berechtigung zum Buchen."
+msgstr "No permission to post."
+
+#. crm.warehouse.keine_einkaufsquelle_hinterlegt_manuell_recherchieren_und_bestellen
+msgctxt "crm.warehouse.keine_einkaufsquelle_hinterlegt_manuell_recherchieren_und_bestellen"
+msgid "Keine Einkaufsquelle hinterlegt — manuell recherchieren und bestellen"
+msgstr "No purchase source stored — research and order by hand"
+
+#. crm.warehouse.keine_eintraege
+msgctxt "crm.warehouse.keine_eintraege"
+msgid "Keine Einträge."
+msgstr "No entries."
+
+#. crm.warehouse.keine_gueltige_importdatei_hochgeladen
+msgctxt "crm.warehouse.keine_gueltige_importdatei_hochgeladen"
+msgid "Keine gültige Importdatei hochgeladen."
+msgstr "No valid import file uploaded."
+
+#. crm.warehouse.keine_gueltigen_positionen
+msgctxt "crm.warehouse.keine_gueltigen_positionen"
+msgid "Keine gültigen Positionen."
+msgstr "No valid lines."
+
+#. crm.warehouse.keine_ignorierten_eintraege
+msgctxt "crm.warehouse.keine_ignorierten_eintraege"
+msgid "Keine ignorierten Einträge."
+msgstr "No ignored entries."
+
+#. crm.warehouse.keine_lagergefuehrten_artikel_zum_buchen
+msgctxt "crm.warehouse.keine_lagergefuehrten_artikel_zum_buchen"
+msgid "Keine lagergeführten Artikel zum Buchen."
+msgstr "No stock-tracked items to post."
+
+#. crm.warehouse.keine_nachbestellten_eintraege
+msgctxt "crm.warehouse.keine_nachbestellten_eintraege"
+msgid "Keine nachbestellten Einträge."
+msgstr "No on-order entries."
+
+#. crm.warehouse.keine_offene_inventur
+msgctxt "crm.warehouse.keine_offene_inventur"
+msgid "Keine offene Inventur."
+msgstr "No open stock count."
+
+#. crm.warehouse.keine_offenen_eintraege
+msgctxt "crm.warehouse.keine_offenen_eintraege"
+msgid "Keine offenen Einträge."
+msgstr "No open entries."
+
+#. crm.warehouse.keine_positionen_fuer_amazon_bestellung
+msgctxt "crm.warehouse.keine_positionen_fuer_amazon_bestellung"
+msgid "Keine Positionen für Amazon-Bestellung."
+msgstr "No lines for the Amazon order."
+
+#. crm.warehouse.keine_positionen_fuer_warenausgang
+msgctxt "crm.warehouse.keine_positionen_fuer_warenausgang"
+msgid "Keine Positionen für Warenausgang."
+msgstr "No lines for the goods issue."
+
+#. crm.warehouse.keine_positionen_fuer_wareneingang
+msgctxt "crm.warehouse.keine_positionen_fuer_wareneingang"
+msgid "Keine Positionen für Wareneingang."
+msgstr "No lines for the goods receipt."
+
+#. crm.warehouse.keine_treffer
+msgctxt "crm.warehouse.keine_treffer"
+msgid "Keine Treffer."
+msgstr "No matches."
+
+#. crm.warehouse.keine_treffer_fuer_diesen_fehlercode
+msgctxt "crm.warehouse.keine_treffer_fuer_diesen_fehlercode"
+msgid "Keine Treffer für diesen Fehlercode."
+msgstr "No matches for this error code."
+
+#. crm.warehouse.keine_zeilen_in_der_pruefliste
+msgctxt "crm.warehouse.keine_zeilen_in_der_pruefliste"
+msgid "Keine Zeilen in der Prüfliste."
+msgstr "No rows in the review list."
+
+#. crm.warehouse.keiner
+msgctxt "crm.warehouse.keiner"
+msgid "— keiner —"
+msgstr "— none —"
+
+#. crm.warehouse.kette
+msgctxt "crm.warehouse.kette"
+msgid "Kette"
+msgstr "Chain"
+
+#. crm.warehouse.kg_stk_l
+msgctxt "crm.warehouse.kg_stk_l"
+msgid "kg, Stk, l"
+msgstr "kg, pcs, l"
+
+#. crm.warehouse.klassifikation
+msgctxt "crm.warehouse.klassifikation"
+msgid "Klassifikation"
+msgstr "Classification"
+
+#. crm.warehouse.klassifikation_einlesen
+msgctxt "crm.warehouse.klassifikation_einlesen"
+msgid "Klassifikation einlesen"
+msgstr "Read classification"
+
+#. crm.warehouse.klassifikationsbezeichnung
+msgctxt "crm.warehouse.klassifikationsbezeichnung"
+msgid "Klassifikationsbezeichnung"
+msgstr "Classification name"
+
+#. crm.warehouse.klassifikationscode
+msgctxt "crm.warehouse.klassifikationscode"
+msgid "Klassifikationscode"
+msgstr "Classification code"
+
+#. crm.warehouse.klassifikationssystem
+msgctxt "crm.warehouse.klassifikationssystem"
+msgid "Klassifikationssystem"
+msgstr "Classification system"
+
+#. crm.warehouse.konflikt
+msgctxt "crm.warehouse.konflikt"
+msgid "Konflikt"
+msgstr "Conflict"
+
+#. crm.warehouse.kontakt
+msgctxt "crm.warehouse.kontakt"
+msgid "Kontakt"
+msgstr "Contact"
+
+#. crm.warehouse.kontakt_aus_dem_crm_waehlen_name_wird_uebernommen
+msgctxt "crm.warehouse.kontakt_aus_dem_crm_waehlen_name_wird_uebernommen"
+msgid "Kontakt aus dem CRM wählen — Name wird übernommen."
+msgstr "Choose a contact from the CRM — the name is copied."
+
+#. crm.warehouse.kontonummern_komma_getrennt
+msgctxt "crm.warehouse.kontonummern_komma_getrennt"
+msgid "Kontonummern (Komma getrennt)"
+msgstr "Account numbers (comma separated)"
+
+#. crm.warehouse.korrigieren
+msgctxt "crm.warehouse.korrigieren"
+msgid "Korrigieren"
+msgstr "Correct"
+
+#. crm.warehouse.kosten
+msgctxt "crm.warehouse.kosten"
+msgid "Kosten"
+msgstr "Cost"
+
+#. crm.warehouse.kosten_2
+msgctxt "crm.warehouse.kosten_2"
+msgid "· Kosten"
+msgstr "· cost"
+
+#. crm.warehouse.kosten_produktion
+msgctxt "crm.warehouse.kosten_produktion"
+msgid "Kosten Produktion"
+msgstr "Production cost"
+
+#. crm.warehouse.kosten_sonstiges
+msgctxt "crm.warehouse.kosten_sonstiges"
+msgid "Kosten Sonstiges"
+msgstr "Other cost"
+
+#. crm.warehouse.kosten_sperrzeit
+msgctxt "crm.warehouse.kosten_sperrzeit"
+msgid "Kosten Sperrzeit"
+msgstr "Downtime cost"
+
+#. crm.warehouse.kosten_wartung
+msgctxt "crm.warehouse.kosten_wartung"
+msgid "Kosten Wartung"
+msgstr "Maintenance cost"
+
+#. crm.warehouse.kostensaetze_gespeichert
+msgctxt "crm.warehouse.kostensaetze_gespeichert"
+msgid "Kostensätze gespeichert."
+msgstr "Cost rates saved."
+
+#. crm.warehouse.kostensaetze_global
+msgctxt "crm.warehouse.kostensaetze_global"
+msgid "Kostensätze (global)"
+msgstr "Cost rates (global)"
+
+#. crm.warehouse.kostensaetze_speichern
+msgctxt "crm.warehouse.kostensaetze_speichern"
+msgid "Kostensätze speichern"
+msgstr "Save cost rates"
+
+#. crm.warehouse.kuehltransport
+msgctxt "crm.warehouse.kuehltransport"
+msgid "Kühltransport"
+msgstr "Cold transport"
+
+#. crm.warehouse.kunde_beleg
+msgctxt "crm.warehouse.kunde_beleg"
+msgid "Kunde & Beleg"
+msgstr "Customer & document"
+
+#. crm.warehouse.kunde_kontakt
+msgctxt "crm.warehouse.kunde_kontakt"
+msgid "Kunde / Kontakt"
+msgstr "Customer / contact"
+
+#. crm.warehouse.kurz_pruefen_der_stundensatz_ist_schon_berechnet
+msgctxt "crm.warehouse.kurz_pruefen_der_stundensatz_ist_schon_berechnet"
+msgid "Kurz prüfen — der Stundensatz ist schon berechnet."
+msgstr "Quick check — the hourly rate is already calculated."
+
+#. crm.warehouse.kurz_steht_puffer_voll_ausgang_voll_steht_kein_material_vom_vorgaenger_e
+msgctxt "crm.warehouse.kurz_steht_puffer_voll_ausgang_voll_steht_kein_material_vom_vorgaenger_e"
+msgid "Kurz: „steht (Puffer voll)“ = Ausgang voll · „steht (kein Material vom Vorgänger)“ = Eingang leer · „außer Betrieb“ = Störung oder Wartung."
+msgstr "Short: “stopped (buffer full)” = output full · “stopped (no material from predecessor)” = input empty · “out of service” = fault or maintenance."
+
+#. crm.warehouse.kurzcode
+msgctxt "crm.warehouse.kurzcode"
+msgid "Kurzcode"
+msgstr "Short code"
+
+#. crm.warehouse.kurzname
+msgctxt "crm.warehouse.kurzname"
+msgid "Kurzname"
+msgstr "Short name"
+
+#. crm.warehouse.kw
+msgctxt "crm.warehouse.kw"
+msgid "kW"
+msgstr "kW"
+
+#. crm.warehouse.kwh
+msgctxt "crm.warehouse.kwh"
+msgid "€/kWh"
+msgstr "€/kWh"
+
+#. crm.warehouse.kwh_raum
+msgctxt "crm.warehouse.kwh_raum"
+msgid "/kWh · Raum"
+msgstr "/kWh · room"
+
+#. crm.warehouse.label
+msgctxt "crm.warehouse.label"
+msgid "Label"
+msgstr "Label"
+
+#. crm.warehouse.laeuft
+msgctxt "crm.warehouse.laeuft"
+msgid "läuft"
+msgstr "running"
+
+#. crm.warehouse.lager
+msgctxt "crm.warehouse.lager"
+msgid "Lager"
+msgstr "Warehouse"
+
+#. crm.warehouse.lager_bereiche
+msgctxt "crm.warehouse.lager_bereiche"
+msgid "Lager-Bereiche"
+msgstr "Warehouse sections"
+
+#. crm.warehouse.lager_fuehren
+msgctxt "crm.warehouse.lager_fuehren"
+msgid "Lager führen"
+msgstr "Track stock"
+
+#. crm.warehouse.lager_fuehren_und_anlagevermoegen_duerfen_gleichzeitig_gesetzt_sein_beis
+msgctxt "crm.warehouse.lager_fuehren_und_anlagevermoegen_duerfen_gleichzeitig_gesetzt_sein_beis"
+msgid "Lager führen und Anlagevermögen dürfen gleichzeitig gesetzt sein. Beispiel: Firmenwagen = Anlagevermögen; Ersatzrad = eigener lagergeführter Artikel. Abschreibung buchen Sie im Anlagenbuch nach Vorschau — hier nur Stammdaten."
+msgstr "Track stock and fixed asset may both be set. Example: company car = fixed asset; spare wheel = its own stock-tracked item. Post depreciation in the asset register after preview — here only master data."
+
+#. crm.warehouse.lager_nur_artikel
+msgctxt "crm.warehouse.lager_nur_artikel"
+msgid "Lager (nur Artikel)"
+msgstr "Warehouse (items only)"
+
+#. crm.warehouse.lagerfuehrung_gilt_nur_fuer_artikel_keine_leistungen
+msgctxt "crm.warehouse.lagerfuehrung_gilt_nur_fuer_artikel_keine_leistungen"
+msgid "Lagerführung gilt nur für Artikel (keine Leistungen)."
+msgstr "Stock tracking applies only to items (not services)."
+
+#. crm.warehouse.lagerkorrektur_gebucht
+msgctxt "crm.warehouse.lagerkorrektur_gebucht"
+msgid "Lagerkorrektur gebucht."
+msgstr "Stock adjustment posted."
+
+#. crm.warehouse.lagerort
+msgctxt "crm.warehouse.lagerort"
+msgid "Lagerort"
+msgstr "Warehouse location"
+
+#. crm.warehouse.lagerort_nicht_gefunden
+msgctxt "crm.warehouse.lagerort_nicht_gefunden"
+msgid "Lagerort nicht gefunden."
+msgstr "Warehouse location not found."
+
+#. crm.warehouse.lagerort_wird_noch_von_artikeln_verwendet_und_kann_nicht_geloescht_werde
+msgctxt "crm.warehouse.lagerort_wird_noch_von_artikeln_verwendet_und_kann_nicht_geloescht_werde"
+msgid "Lagerort wird noch von Artikeln verwendet und kann nicht gelöscht werden."
+msgstr "Warehouse location is still used by items and cannot be deleted."
+
+#. crm.warehouse.lagerplatz
+msgctxt "crm.warehouse.lagerplatz"
+msgid "Lagerplatz"
+msgstr "Stock place"
+
+#. crm.warehouse.lagerplatz_ist_bereits_belegt
+msgctxt "crm.warehouse.lagerplatz_ist_bereits_belegt"
+msgid "Lagerplatz ist bereits belegt."
+msgstr "Stock place is already occupied."
+
+#. crm.warehouse.lagerstruktur
+msgctxt "crm.warehouse.lagerstruktur"
+msgid "Lagerstruktur"
+msgstr "Warehouse structure"
+
+#. crm.warehouse.lagerstruktur_manuell_waehlen_anzeige_von_belegung_reservierung_fest_fle
+msgctxt "crm.warehouse.lagerstruktur_manuell_waehlen_anzeige_von_belegung_reservierung_fest_fle"
+msgid "Lagerstruktur manuell wählen — Anzeige von Belegung, Reservierung (fest/flexibel) und letzten Bewegungen. Scan per Handscanner, Tastatureingabe oder"
+msgstr "Choose warehouse structure by hand — shows occupancy, reservation (fixed/flexible) and recent movements. Scan with a handheld scanner, keyboard entry or"
+
+#. crm.warehouse.lauf
+msgctxt "crm.warehouse.lauf"
+msgid "Lauf"
+msgstr "Run"
+
+#. crm.warehouse.lauf_abschliessen
+msgctxt "crm.warehouse.lauf_abschliessen"
+msgid "Lauf abschließen"
+msgstr "Close run"
+
+#. crm.warehouse.lauf_min
+msgctxt "crm.warehouse.lauf_min"
+msgid "Lauf (Min.)"
+msgstr "Run (min.)"
+
+#. crm.warehouse.lauf_verwerfen
+msgctxt "crm.warehouse.lauf_verwerfen"
+msgid "Lauf verwerfen"
+msgstr "Discard run"
+
+#. crm.warehouse.laufstunden
+msgctxt "crm.warehouse.laufstunden"
+msgid "Laufstunden"
+msgstr "Operating hours"
+
+#. crm.warehouse.laufstundenstand
+msgctxt "crm.warehouse.laufstundenstand"
+msgid "Laufstundenstand"
+msgstr "Hour-meter reading"
+
+#. crm.warehouse.laufzeit
+msgctxt "crm.warehouse.laufzeit"
+msgid "Laufzeit"
+msgstr "Runtime"
+
+#. crm.warehouse.laufzeit_0_min_wird_aus_dem_kapazitaetsprofil_der_maschine_berechnet_zie
+msgctxt "crm.warehouse.laufzeit_0_min_wird_aus_dem_kapazitaetsprofil_der_maschine_berechnet_zie"
+msgid "Laufzeit 0 Min. wird aus dem Kapazitätsprofil der Maschine berechnet (Zielmenge ÷ Ausgabe/h × Ausbeute). Abweichung > 15 % zur manuellen Laufzeit erscheint als Hinweis."
+msgstr "Runtime 0 min. is calculated from the machine capacity profile (target quantity ÷ output/h × yield). A difference of more than 15% from the manual runtime appears as a note."
+
+#. crm.warehouse.laufzeit_aus_kapazitaet
+msgctxt "crm.warehouse.laufzeit_aus_kapazitaet"
+msgid "Laufzeit aus Kapazität:"
+msgstr "Runtime from capacity:"
+
+#. crm.warehouse.leer_ohne
+msgctxt "crm.warehouse.leer_ohne"
+msgid "leer = ohne"
+msgstr "empty = none"
+
+#. crm.warehouse.leer_vorschlag_aus_afa_typ_noch_keine_abschreibungsbuchung_nur_stammdate
+msgctxt "crm.warehouse.leer_vorschlag_aus_afa_typ_noch_keine_abschreibungsbuchung_nur_stammdate"
+msgid "Leer = Vorschlag aus AfA-Typ. Noch keine Abschreibungsbuchung — nur Stammdaten für späteres Anlagenbuch."
+msgstr "Empty = suggestion from depreciation type. No depreciation posting yet — master data only for the later asset register."
+
+#. crm.warehouse.leistung
+msgctxt "crm.warehouse.leistung"
+msgid "Leistung"
+msgstr "Service"
+
+#. crm.warehouse.leistung_in_watt
+msgctxt "crm.warehouse.leistung_in_watt"
+msgid "Leistung in Watt"
+msgstr "Power in watts"
+
+#. crm.warehouse.leistungen
+msgctxt "crm.warehouse.leistungen"
+msgid "Leistungen"
+msgstr "Services"
+
+#. crm.warehouse.leistungskatalog_importieren
+msgctxt "crm.warehouse.leistungskatalog_importieren"
+msgid "Leistungskatalog importieren:"
+msgstr "Import service catalogue:"
+
+#. crm.warehouse.letzte_bewegungen
+msgctxt "crm.warehouse.letzte_bewegungen"
+msgid "Letzte Bewegungen"
+msgstr "Recent movements"
+
+#. crm.warehouse.lieferant_oder_einkaufspreis_fehlt
+msgctxt "crm.warehouse.lieferant_oder_einkaufspreis_fehlt"
+msgid "Lieferant oder Einkaufspreis fehlt."
+msgstr "Supplier or purchase price is missing."
+
+#. crm.warehouse.lieferzeit
+msgctxt "crm.warehouse.lieferzeit"
+msgid "Lieferzeit"
+msgstr "Lead time"
+
+#. crm.warehouse.lieferzeit_2
+msgctxt "crm.warehouse.lieferzeit_2"
+msgid "· Lieferzeit:"
+msgstr "· lead time:"
+
+#. crm.warehouse.lieferzeit_darf_nicht_negativ_sein
+msgctxt "crm.warehouse.lieferzeit_darf_nicht_negativ_sein"
+msgid "Lieferzeit darf nicht negativ sein."
+msgstr "Lead time must not be negative."
+
+#. crm.warehouse.lieferzeit_muss_eine_ganze_zahl_in_tagen_sein
+msgctxt "crm.warehouse.lieferzeit_muss_eine_ganze_zahl_in_tagen_sein"
+msgid "Lieferzeit muss eine ganze Zahl in Tagen sein."
+msgstr "Lead time must be a whole number of days."
+
+#. crm.warehouse.linie_anlegen
+msgctxt "crm.warehouse.linie_anlegen"
+msgid "Linie anlegen"
+msgstr "Create line"
+
+#. crm.warehouse.linie_bearbeiten
+msgctxt "crm.warehouse.linie_bearbeiten"
+msgid "Linie bearbeiten"
+msgstr "Edit line"
+
+#. crm.warehouse.linie_eingeschraenkt_stoerung
+msgctxt "crm.warehouse.linie_eingeschraenkt_stoerung"
+msgid "Linie eingeschränkt (Störung)"
+msgstr "Line restricted (fault)"
+
+#. crm.warehouse.linie_fehlt
+msgctxt "crm.warehouse.linie_fehlt"
+msgid "Linie fehlt."
+msgstr "Line is missing."
+
+#. crm.warehouse.linie_gespeichert
+msgctxt "crm.warehouse.linie_gespeichert"
+msgid "Linie gespeichert."
+msgstr "Line saved."
+
+#. crm.warehouse.linie_laeuft
+msgctxt "crm.warehouse.linie_laeuft"
+msgid "Linie läuft"
+msgstr "Line running"
+
+#. crm.warehouse.linie_nicht_gefunden
+msgctxt "crm.warehouse.linie_nicht_gefunden"
+msgid "Linie nicht gefunden."
+msgstr "Line not found."
+
+#. crm.warehouse.linie_speichern
+msgctxt "crm.warehouse.linie_speichern"
+msgid "Linie speichern"
+msgstr "Save line"
+
+#. crm.warehouse.linie_steht
+msgctxt "crm.warehouse.linie_steht"
+msgid "Linie steht"
+msgstr "Line stopped"
+
+#. crm.warehouse.linie_steht_material_fehlt
+msgctxt "crm.warehouse.linie_steht_material_fehlt"
+msgid "Linie steht (Material fehlt)"
+msgstr "Line stopped (material missing)"
+
+#. crm.warehouse.linie_ungleichmaessig_stau_oder_wartezeit
+msgctxt "crm.warehouse.linie_ungleichmaessig_stau_oder_wartezeit"
+msgid "Linie ungleichmäßig (Stau oder Wartezeit)"
+msgstr "Line uneven (jam or wait)"
+
+#. crm.warehouse.linien
+msgctxt "crm.warehouse.linien"
+msgid "Linien"
+msgstr "Lines"
+
+#. crm.warehouse.linienleistung_derzeit_0_linie_steht_material_fehlt_oder_keine_station_l
+msgctxt "crm.warehouse.linienleistung_derzeit_0_linie_steht_material_fehlt_oder_keine_station_l"
+msgid "Linienleistung derzeit 0 — Linie steht (Material fehlt oder keine Station läuft)."
+msgstr "Line output currently 0 — line stopped (material missing or no station running)."
+
+#. crm.warehouse.linienstatus_unklar
+msgctxt "crm.warehouse.linienstatus_unklar"
+msgid "Linienstatus unklar"
+msgstr "Line status unclear"
+
+#. crm.warehouse.liste_aus_bestand_aktualisieren
+msgctxt "crm.warehouse.liste_aus_bestand_aktualisieren"
+msgid "Liste aus Bestand aktualisieren"
+msgstr "Refresh list from stock"
+
+#. crm.warehouse.liste_unter
+msgctxt "crm.warehouse.liste_unter"
+msgid "Liste unter"
+msgstr "List under"
+
+#. crm.warehouse.live_aus_stueckliste_und_arbeitsplan_nur_anzeige_keine_bearbeitung_im_gr
+msgctxt "crm.warehouse.live_aus_stueckliste_und_arbeitsplan_nur_anzeige_keine_bearbeitung_im_gr"
+msgid "Live aus Stückliste und Arbeitsplan — nur Anzeige, keine Bearbeitung im Graphen."
+msgstr "Live from bill of materials and routing — display only, no editing in the graph."
+
+#. crm.warehouse.loeschen
+msgctxt "crm.warehouse.loeschen"
+msgid "Löschen"
+msgstr "Delete"
+
+#. crm.warehouse.lohn_stunde_bediener
+msgctxt "crm.warehouse.lohn_stunde_bediener"
+msgid "Lohn (€ / Stunde · Bediener)"
+msgstr "Wage (€ / hour · operator)"
+
+#. crm.warehouse.m
+msgctxt "crm.warehouse.m"
+msgid "m²"
+msgstr "m²"
+
+#. crm.warehouse.m_h_lohn
+msgctxt "crm.warehouse.m_h_lohn"
+msgid "/m²·h · Lohn"
+msgstr "/m²·h · wage"
+
+#. crm.warehouse.manuell_auswaehlen
+msgctxt "crm.warehouse.manuell_auswaehlen"
+msgid "Manuell auswählen"
+msgstr "Choose manually"
+
+#. crm.warehouse.manuell_scan
+msgctxt "crm.warehouse.manuell_scan"
+msgid "— manuell / Scan —"
+msgstr "— manual / scan —"
+
+#. crm.warehouse.manuelle_korrektur
+msgctxt "crm.warehouse.manuelle_korrektur"
+msgid "Manuelle Korrektur"
+msgstr "Manual adjustment"
+
+#. crm.warehouse.marge_muss_zwischen_0_und_999_liegen
+msgctxt "crm.warehouse.marge_muss_zwischen_0_und_999_liegen"
+msgid "Marge muss zwischen 0 und 999 % liegen."
+msgstr "Margin must be between 0 and 999%."
+
+#. crm.warehouse.markierte_zeilen_uebernehmen
+msgctxt "crm.warehouse.markierte_zeilen_uebernehmen"
+msgid "Markierte Zeilen übernehmen"
+msgstr "Transfer marked rows"
+
+#. crm.warehouse.maschine
+msgctxt "crm.warehouse.maschine"
+msgid "Maschine"
+msgstr "Machine"
+
+#. crm.warehouse.maschine_2
+msgctxt "crm.warehouse.maschine_2"
+msgid "— Maschine"
+msgstr "— Machine"
+
+#. crm.warehouse.maschine_arbeitsplatz_geloescht
+msgctxt "crm.warehouse.maschine_arbeitsplatz_geloescht"
+msgid "Maschine / Arbeitsplatz gelöscht."
+msgstr "Machine / work centre deleted."
+
+#. crm.warehouse.maschine_arbeitsplatz_gespeichert
+msgctxt "crm.warehouse.maschine_arbeitsplatz_gespeichert"
+msgid "Maschine / Arbeitsplatz gespeichert."
+msgstr "Machine / work centre saved."
+
+#. crm.warehouse.maschine_arbeitsplatz_nicht_gefunden
+msgctxt "crm.warehouse.maschine_arbeitsplatz_nicht_gefunden"
+msgid "Maschine / Arbeitsplatz nicht gefunden."
+msgstr "Machine / work centre not found."
+
+#. crm.warehouse.maschine_bearbeiten
+msgctxt "crm.warehouse.maschine_bearbeiten"
+msgid "Maschine bearbeiten"
+msgstr "Edit machine"
+
+#. crm.warehouse.maschine_filtern
+msgctxt "crm.warehouse.maschine_filtern"
+msgid "Maschine filtern"
+msgstr "Filter machine"
+
+#. crm.warehouse.maschine_hinzufuegen
+msgctxt "crm.warehouse.maschine_hinzufuegen"
+msgid "Maschine hinzufügen"
+msgstr "Add machine"
+
+#. crm.warehouse.maschine_n
+msgctxt "crm.warehouse.maschine_n"
+msgid "Maschine(n)"
+msgstr "Machine(s)"
+
+#. crm.warehouse.maschine_personal
+msgctxt "crm.warehouse.maschine_personal"
+msgid "Maschine + Personal"
+msgstr "Machine + staff"
+
+#. crm.warehouse.maschine_platz
+msgctxt "crm.warehouse.maschine_platz"
+msgid "Maschine / Platz"
+msgstr "Machine / place"
+
+#. crm.warehouse.maschine_speichern
+msgctxt "crm.warehouse.maschine_speichern"
+msgid "Maschine speichern"
+msgstr "Save machine"
+
+#. crm.warehouse.maschinen
+msgctxt "crm.warehouse.maschinen"
+msgid "Maschinen"
+msgstr "Machines"
+
+#. crm.warehouse.maschinen_arbeitsplaetze
+msgctxt "crm.warehouse.maschinen_arbeitsplaetze"
+msgid "Maschinen & Arbeitsplätze"
+msgstr "Machines & work centres"
+
+#. crm.warehouse.maschinen_hintereinander_mit_zwischenpuffern_status_aus_pufferstaenden_u
+msgctxt "crm.warehouse.maschinen_hintereinander_mit_zwischenpuffern_status_aus_pufferstaenden_u"
+msgid "Maschinen hintereinander mit Zwischenpuffern. Status aus Pufferständen und Störungen — keine Fernsteuerung der Maschinen."
+msgstr "Machines in sequence with intermediate buffers. Status from buffer levels and faults — no remote control of the machines."
+
+#. crm.warehouse.maschinen_stundensatz
+msgctxt "crm.warehouse.maschinen_stundensatz"
+msgid "Maschinen & Stundensatz"
+msgstr "Machines & hourly rate"
+
+#. crm.warehouse.maschinen_uebersicht
+msgctxt "crm.warehouse.maschinen_uebersicht"
+msgid "Maschinen-Übersicht"
+msgstr "Machine overview"
+
+#. crm.warehouse.maschinenbelegung_kalender
+msgctxt "crm.warehouse.maschinenbelegung_kalender"
+msgid "Maschinenbelegung Kalender"
+msgstr "Machine booking calendar"
+
+#. crm.warehouse.maschinenkosten_vorschlag
+msgctxt "crm.warehouse.maschinenkosten_vorschlag"
+msgid "Maschinenkosten Vorschlag"
+msgstr "Machine cost suggestion"
+
+#. crm.warehouse.maschinenstunde
+msgctxt "crm.warehouse.maschinenstunde"
+msgid "Maschinenstunde"
+msgstr "Machine hour"
+
+#. crm.warehouse.maschinenstunden_manuell_fallback
+msgctxt "crm.warehouse.maschinenstunden_manuell_fallback"
+msgid "Maschinenstunden manuell (Fallback)"
+msgstr "Machine hours manual (fallback)"
+
+#. crm.warehouse.mass_fehlt
+msgctxt "crm.warehouse.mass_fehlt"
+msgid "Maß fehlt"
+msgstr "Size missing"
+
+#. crm.warehouse.masse
+msgctxt "crm.warehouse.masse"
+msgid "Maße"
+msgstr "Size"
+
+#. crm.warehouse.massnahmen
+msgctxt "crm.warehouse.massnahmen"
+msgid "Maßnahmen"
+msgstr "Measures"
+
+#. crm.warehouse.material
+msgctxt "crm.warehouse.material"
+msgid "Material"
+msgstr "Material"
+
+#. crm.warehouse.material_hinzufuegen
+msgctxt "crm.warehouse.material_hinzufuegen"
+msgid "Material hinzufügen"
+msgstr "Add material"
+
+#. crm.warehouse.material_je_ausgabeeinheit_z_b_flasche_etikett_umkarton_oder_prozesshilf
+msgctxt "crm.warehouse.material_je_ausgabeeinheit_z_b_flasche_etikett_umkarton_oder_prozesshilf"
+msgid "Material je Ausgabeeinheit, z. B. Flasche, Etikett, Umkarton oder Prozesshilfsstoff. Aktive Positionen fließen in K"
+msgstr "Material per output unit, e.g. bottle, label, outer carton or process aid. Active lines flow into K"
+
+#. crm.warehouse.material_oder_arbeitsschritte_eintragen_dann_erscheint_der_ablauf
+msgctxt "crm.warehouse.material_oder_arbeitsschritte_eintragen_dann_erscheint_der_ablauf"
+msgid "Material oder Arbeitsschritte eintragen, dann erscheint der Ablauf."
+msgstr "Enter material or work steps, then the flow appears."
+
+#. crm.warehouse.materialkosten_geschaetzt
+msgctxt "crm.warehouse.materialkosten_geschaetzt"
+msgid "Materialkosten geschätzt"
+msgstr "Estimated material cost"
+
+#. crm.warehouse.materialkosten_ist
+msgctxt "crm.warehouse.materialkosten_ist"
+msgid "Materialkosten Ist"
+msgstr "Actual material cost"
+
+#. crm.warehouse.mehrere_quellen_moeglich_unter
+msgctxt "crm.warehouse.mehrere_quellen_moeglich_unter"
+msgid "Mehrere Quellen möglich. Unter"
+msgstr "Several sources possible. Under"
+
+#. crm.warehouse.menge
+msgctxt "crm.warehouse.menge"
+msgid "Menge"
+msgstr "Quantity"
+
+#. crm.warehouse.menge_darf_nicht_0_sein
+msgctxt "crm.warehouse.menge_darf_nicht_0_sein"
+msgid "Menge darf nicht 0 sein."
+msgstr "Quantity must not be 0."
+
+#. crm.warehouse.menge_je_einheit
+msgctxt "crm.warehouse.menge_je_einheit"
+msgid "Menge je Einheit"
+msgstr "Quantity per unit"
+
+#. crm.warehouse.menge_konnte_nicht_gespeichert_werden
+msgctxt "crm.warehouse.menge_konnte_nicht_gespeichert_werden"
+msgid "Menge konnte nicht gespeichert werden."
+msgstr "Quantity could not be saved."
+
+#. crm.warehouse.menge_laufzeit
+msgctxt "crm.warehouse.menge_laufzeit"
+msgid "× (Menge & Laufzeit)"
+msgstr "× (quantity & runtime)"
+
+#. crm.warehouse.menge_muss_groesser_als_0_sein
+msgctxt "crm.warehouse.menge_muss_groesser_als_0_sein"
+msgid "Menge muss größer als 0 sein."
+msgstr "Quantity must be greater than 0."
+
+#. crm.warehouse.menge_zugang_abgang
+msgctxt "crm.warehouse.menge_zugang_abgang"
+msgid "Menge (+ Zugang / − Abgang) *"
+msgstr "Quantity (+ receipt / − issue) *"
+
+#. crm.warehouse.merkmal
+msgctxt "crm.warehouse.merkmal"
+msgid "Merkmal"
+msgstr "Property"
+
+#. crm.warehouse.merkmal_filtern
+msgctxt "crm.warehouse.merkmal_filtern"
+msgid "Merkmal filtern"
+msgstr "Filter property"
+
+#. crm.warehouse.merkmal_suchen
+msgctxt "crm.warehouse.merkmal_suchen"
+msgid "Merkmal suchen"
+msgstr "Search property"
+
+#. crm.warehouse.merkmale
+msgctxt "crm.warehouse.merkmale"
+msgid "Merkmale"
+msgstr "Properties"
+
+#. crm.warehouse.mhd
+msgctxt "crm.warehouse.mhd"
+msgid "MHD"
+msgstr "Best before"
+
+#. crm.warehouse.mhd_bitte_als_tt_mm_jjjj_eingeben
+msgctxt "crm.warehouse.mhd_bitte_als_tt_mm_jjjj_eingeben"
+msgid "MHD bitte als TT.MM.JJJJ eingeben."
+msgstr "Please enter best-before as DD.MM.YYYY."
+
+#. crm.warehouse.min
+msgctxt "crm.warehouse.min"
+msgid "Min"
+msgstr "Min"
+
+#. crm.warehouse.min_2
+msgctxt "crm.warehouse.min_2"
+msgid "Min."
+msgstr "Min."
+
+#. crm.warehouse.min_lauf
+msgctxt "crm.warehouse.min_lauf"
+msgid "Min · Lauf Δ"
+msgstr "Min · run Δ"
+
+#. crm.warehouse.mindest
+msgctxt "crm.warehouse.mindest"
+msgid "Mindest"
+msgstr "Minimum"
+
+#. crm.warehouse.mindestbestand
+msgctxt "crm.warehouse.mindestbestand"
+msgid "Mindestbestand"
+msgstr "Minimum stock"
+
+#. crm.warehouse.mindestens_ein_stellplatz_palette_karton_oder_einheit_erforderlich
+msgctxt "crm.warehouse.mindestens_ein_stellplatz_palette_karton_oder_einheit_erforderlich"
+msgid "Mindestens ein Stellplatz (Palette, Karton oder Einheit) erforderlich."
+msgstr "At least one bin (pallet, carton or unit) is required."
+
+#. crm.warehouse.mindestens_eine_station_angeben
+msgctxt "crm.warehouse.mindestens_eine_station_angeben"
+msgid "Mindestens eine Station angeben."
+msgstr "Enter at least one station."
+
+#. crm.warehouse.mindestens_einen_puffer_angeben
+msgctxt "crm.warehouse.mindestens_einen_puffer_angeben"
+msgid "Mindestens einen Puffer angeben."
+msgstr "Enter at least one buffer."
+
+#. crm.warehouse.mindesthaltbarkeit_mhd_beachten
+msgctxt "crm.warehouse.mindesthaltbarkeit_mhd_beachten"
+msgid "Mindesthaltbarkeit (MHD) beachten"
+msgstr "Observe best-before date"
+
+#. crm.warehouse.mindesthaltbarkeitsdatum_mhd_ist_erforderlich
+msgctxt "crm.warehouse.mindesthaltbarkeitsdatum_mhd_ist_erforderlich"
+msgid "Mindesthaltbarkeitsdatum (MHD) ist erforderlich."
+msgstr "Best-before date is required."
+
+#. crm.warehouse.mindestmenge
+msgctxt "crm.warehouse.mindestmenge"
+msgid "Mindestmenge"
+msgstr "Minimum quantity"
+
+#. crm.warehouse.mindestmenge_2
+msgctxt "crm.warehouse.mindestmenge_2"
+msgid "Mindestmenge:"
+msgstr "Minimum quantity:"
+
+#. crm.warehouse.mindestmenge_darf_die_kapazitaet_nicht_ueberschreiten
+msgctxt "crm.warehouse.mindestmenge_darf_die_kapazitaet_nicht_ueberschreiten"
+msgid "Mindestmenge darf die Kapazität nicht überschreiten."
+msgstr "Minimum quantity must not exceed capacity."
+
+#. crm.warehouse.mindestmenge_darf_nicht_negativ_sein
+msgctxt "crm.warehouse.mindestmenge_darf_nicht_negativ_sein"
+msgid "Mindestmenge darf nicht negativ sein."
+msgstr "Minimum quantity must not be negative."
+
+#. crm.warehouse.mindestmenge_muss_eine_zahl_sein
+msgctxt "crm.warehouse.mindestmenge_muss_eine_zahl_sein"
+msgid "Mindestmenge muss eine Zahl sein."
+msgstr "Minimum quantity must be a number."
+
+#. crm.warehouse.modul
+msgctxt "crm.warehouse.modul"
+msgid "Modul #"
+msgstr "Module #"
+
+#. crm.warehouse.modus
+msgctxt "crm.warehouse.modus"
+msgid "Modus"
+msgstr "Mode"
+
+#. crm.warehouse.monat
+msgctxt "crm.warehouse.monat"
+msgid "Monat"
+msgstr "Month"
+
+#. crm.warehouse.monat_2
+msgctxt "crm.warehouse.monat_2"
+msgid "Monat →"
+msgstr "Month →"
+
+#. crm.warehouse.monat_3
+msgctxt "crm.warehouse.monat_3"
+msgid "← Monat"
+msgstr "← Month"
+
+#. crm.warehouse.monate
+msgctxt "crm.warehouse.monate"
+msgid "Monate"
+msgstr "Months"
+
+#. crm.warehouse.msg.barcode_missing
+msgctxt "crm.warehouse.msg.barcode_missing"
+msgid "Strichcode nicht gefunden: {code}"
+msgstr "Barcode not found: {code}"
+
+#. crm.warehouse.msg.duplicate_pack
+msgctxt "crm.warehouse.msg.duplicate_pack"
+msgid "Doppelte Verpackungseinheit: {name}"
+msgstr "Duplicate packing unit: {name}"
+
+#. crm.warehouse.msg.invalid_number
+msgctxt "crm.warehouse.msg.invalid_number"
+msgid "Ungültige Zahl: {value}"
+msgstr "Invalid number: {value}"
+
+#. crm.warehouse.msg.search_need_query
+msgctxt "crm.warehouse.msg.search_need_query"
+msgid "Es sind {count} Einträge. Bitte einen Suchtext eingeben."
+msgstr "There are {count} entries. Please enter a search text."
+
+#. crm.warehouse.msg.search_too_many
+msgctxt "crm.warehouse.msg.search_too_many"
+msgid "Es sind {count} Treffer. Bitte den Suchtext eingrenzen."
+msgstr "There are {count} matches. Please narrow the search text."
+
+#. crm.warehouse.msg.unknown_pack
+msgctxt "crm.warehouse.msg.unknown_pack"
+msgid "Unbekannte Verpackungseinheit: {name}"
+msgstr "Unknown packing unit: {name}"
+
+#. crm.warehouse.msg.unknown_tax
+msgctxt "crm.warehouse.msg.unknown_tax"
+msgid "Unbekannte Steuerart: {tax}"
+msgstr "Unknown tax type: {tax}"
+
+#. crm.warehouse.msg.upload_named
+msgctxt "crm.warehouse.msg.upload_named"
+msgid "Upload von „{name}“ fehlgeschlagen."
+msgstr "Upload of “{name}” failed."
+
+#. crm.warehouse.nach_dem_speichern_erscheint_die_kalkulation_speichern_legt_zusaetzlich_
+msgctxt "crm.warehouse.nach_dem_speichern_erscheint_die_kalkulation_speichern_legt_zusaetzlich_"
+msgid "Nach dem Speichern erscheint die Kalkulation. Speichern legt zusätzlich einen Snapshot an."
+msgstr "After saving, the costing appears. Saving also creates a snapshot."
+
+#. crm.warehouse.nach_speichern_kalkulation_kann_ein_produktionsdurchlauf_protokolliert_w
+msgctxt "crm.warehouse.nach_speichern_kalkulation_kann_ein_produktionsdurchlauf_protokolliert_w"
+msgid "Nach Speichern / Kalkulation kann ein Produktionsdurchlauf protokolliert werden."
+msgstr "After save / costing, a production run can be logged."
+
+#. crm.warehouse.nach_station
+msgctxt "crm.warehouse.nach_station"
+msgid "Nach Station"
+msgstr "After station"
+
+#. crm.warehouse.nachbest
+msgctxt "crm.warehouse.nachbest"
+msgid "· Nachbest."
+msgstr "· on order"
+
+#. crm.warehouse.nachbestellen
+msgctxt "crm.warehouse.nachbestellen"
+msgid "Nachbestellen"
+msgstr "Reorder"
+
+#. crm.warehouse.nachbestellen_manuell
+msgctxt "crm.warehouse.nachbestellen_manuell"
+msgid "Nachbestellen (manuell)"
+msgstr "Reorder (manual)"
+
+#. crm.warehouse.nachbestellt
+msgctxt "crm.warehouse.nachbestellt"
+msgid "Nachbestellt"
+msgstr "On order"
+
+#. crm.warehouse.nachbestellt_2
+msgctxt "crm.warehouse.nachbestellt_2"
+msgid "Nachbestellt ("
+msgstr "On order ("
+
+#. crm.warehouse.nachbestellte_menge
+msgctxt "crm.warehouse.nachbestellte_menge"
+msgid "Nachbestellte Menge"
+msgstr "Quantity on order"
+
+#. crm.warehouse.nachbestellte_menge_aktualisiert
+msgctxt "crm.warehouse.nachbestellte_menge_aktualisiert"
+msgid "Nachbestellte Menge aktualisiert."
+msgstr "Quantity on order updated."
+
+#. crm.warehouse.nachbestellung_eingetragen_erscheint_unter_nachbestellt_und_im_bestand
+msgctxt "crm.warehouse.nachbestellung_eingetragen_erscheint_unter_nachbestellt_und_im_bestand"
+msgid "Nachbestellung eingetragen — erscheint unter „Nachbestellt“ und im Bestand."
+msgstr "Reorder entered — appears under “On order” and in stock."
+
+#. crm.warehouse.nachbestellung_konnte_nicht_gespeichert_werden_artikel_mit_lagerfuehrung
+msgctxt "crm.warehouse.nachbestellung_konnte_nicht_gespeichert_werden_artikel_mit_lagerfuehrung"
+msgid "Nachbestellung konnte nicht gespeichert werden (Artikel mit Lagerführung nötig)."
+msgstr "Reorder could not be saved (stock-tracked item required)."
+
+#. crm.warehouse.nachbestellung_manuell_eintragen
+msgctxt "crm.warehouse.nachbestellung_manuell_eintragen"
+msgid "Nachbestellung manuell eintragen"
+msgstr "Enter reorder manually"
+
+#. crm.warehouse.naechste_7_tage
+msgctxt "crm.warehouse.naechste_7_tage"
+msgid "Nächste 7 Tage"
+msgstr "Next 7 days"
+
+#. crm.warehouse.naechster_termin
+msgctxt "crm.warehouse.naechster_termin"
+msgid "Nächster Termin"
+msgstr "Next date"
+
+#. crm.warehouse.name
+msgctxt "crm.warehouse.name"
+msgid "Name"
+msgstr "Name"
+
+#. crm.warehouse.name_der_maschine
+msgctxt "crm.warehouse.name_der_maschine"
+msgid "Name der Maschine"
+msgstr "Machine name"
+
+#. crm.warehouse.name_firma_oder_e_mail
+msgctxt "crm.warehouse.name_firma_oder_e_mail"
+msgid "Name, Firma oder E-Mail …"
+msgstr "Name, company or email …"
+
+#. crm.warehouse.name_ist_zu_lang_max_191_zeichen
+msgctxt "crm.warehouse.name_ist_zu_lang_max_191_zeichen"
+msgid "Name ist zu lang (max. 191 Zeichen)."
+msgstr "Name is too long (max. 191 characters)."
+
+#. crm.warehouse.negative_zahl_abgang_positive_zugang
+msgctxt "crm.warehouse.negative_zahl_abgang_positive_zugang"
+msgid "Negative Zahl = Abgang, positive = Zugang."
+msgstr "Negative number = issue, positive = receipt."
+
+#. crm.warehouse.nein
+msgctxt "crm.warehouse.nein"
+msgid "Nein"
+msgstr "No"
+
+#. crm.warehouse.neu_anlegen
+msgctxt "crm.warehouse.neu_anlegen"
+msgid "Neu anlegen"
+msgstr "Create new"
+
+#. crm.warehouse.neue_linie
+msgctxt "crm.warehouse.neue_linie"
+msgid "Neue Linie"
+msgstr "New line"
+
+#. crm.warehouse.neue_reklamation
+msgctxt "crm.warehouse.neue_reklamation"
+msgid "Neue Reklamation"
+msgstr "New complaint"
+
+#. crm.warehouse.neues_rezept
+msgctxt "crm.warehouse.neues_rezept"
+msgid "Neues Rezept"
+msgstr "New recipe"
+
+#. crm.warehouse.nicht_buchungswirksam
+msgctxt "crm.warehouse.nicht_buchungswirksam"
+msgid "nicht buchungswirksam"
+msgstr "not posting-relevant"
+
+#. crm.warehouse.nicht_erfasst
+msgctxt "crm.warehouse.nicht_erfasst"
+msgid "nicht erfasst"
+msgstr "not recorded"
+
+#. crm.warehouse.nicht_geeignet
+msgctxt "crm.warehouse.nicht_geeignet"
+msgid "nicht geeignet"
+msgstr "not suitable"
+
+#. crm.warehouse.noch_keine_artikel_mit_lagerfuehrung
+msgctxt "crm.warehouse.noch_keine_artikel_mit_lagerfuehrung"
+msgid "Noch keine Artikel mit Lagerführung."
+msgstr "No stock-tracked items yet."
+
+#. crm.warehouse.noch_keine_belegungsfenster
+msgctxt "crm.warehouse.noch_keine_belegungsfenster"
+msgid "Noch keine Belegungsfenster."
+msgstr "No booking windows yet."
+
+#. crm.warehouse.noch_keine_dateien
+msgctxt "crm.warehouse.noch_keine_dateien"
+msgid "Noch keine Dateien."
+msgstr "No files yet."
+
+#. crm.warehouse.noch_keine_eintraege
+msgctxt "crm.warehouse.noch_keine_eintraege"
+msgid "Noch keine Einträge."
+msgstr "No entries yet."
+
+#. crm.warehouse.noch_keine_eintraege_angelegt
+msgctxt "crm.warehouse.noch_keine_eintraege_angelegt"
+msgid "Noch keine Einträge angelegt."
+msgstr "No entries created yet."
+
+#. crm.warehouse.noch_keine_fliesslinie_angelegt
+msgctxt "crm.warehouse.noch_keine_fliesslinie_angelegt"
+msgid "Noch keine Fließlinie angelegt."
+msgstr "No flow line created yet."
+
+#. crm.warehouse.noch_keine_kapazitaetsprofile
+msgctxt "crm.warehouse.noch_keine_kapazitaetsprofile"
+msgid "Noch keine Kapazitätsprofile."
+msgstr "No capacity profiles yet."
+
+#. crm.warehouse.noch_keine_lagerbewegungen
+msgctxt "crm.warehouse.noch_keine_lagerbewegungen"
+msgid "Noch keine Lagerbewegungen."
+msgstr "No stock movements yet."
+
+#. crm.warehouse.noch_keine_maschinen_legen_sie_einen_arbeitsplatz_an_um_den_stundensatz_
+msgctxt "crm.warehouse.noch_keine_maschinen_legen_sie_einen_arbeitsplatz_an_um_den_stundensatz_"
+msgid "Noch keine Maschinen. Legen Sie einen Arbeitsplatz an, um den Stundensatz zu sehen."
+msgstr "No machines yet. Create a work centre to see the hourly rate."
+
+#. crm.warehouse.noch_keine_maschinen_zuerst_unter
+msgctxt "crm.warehouse.noch_keine_maschinen_zuerst_unter"
+msgid "Noch keine Maschinen — zuerst unter"
+msgstr "No machines yet — first under"
+
+#. crm.warehouse.noch_keine_merkmal_gruppen_vorhanden_sobald_gruppen_angelegt_sind_kannst
+msgctxt "crm.warehouse.noch_keine_merkmal_gruppen_vorhanden_sobald_gruppen_angelegt_sind_kannst"
+msgid "Noch keine Merkmal-Gruppen vorhanden. Sobald Gruppen angelegt sind, kannst du sie hier aktivieren."
+msgstr "No property groups yet. Once groups exist, you can activate them here."
+
+#. crm.warehouse.noch_keine_reklamationen
+msgctxt "crm.warehouse.noch_keine_reklamationen"
+msgid "Noch keine Reklamationen."
+msgstr "No complaints yet."
+
+#. crm.warehouse.noch_keine_rezepte_legen_sie_ein_rezept_mit_materialien_und_fertigungsze
+msgctxt "crm.warehouse.noch_keine_rezepte_legen_sie_ein_rezept_mit_materialien_und_fertigungsze"
+msgid "Noch keine Rezepte. Legen Sie ein Rezept mit Materialien und Fertigungszeit an."
+msgstr "No recipes yet. Create a recipe with materials and production time."
+
+#. crm.warehouse.noch_keine_wartungen_protokolliert
+msgctxt "crm.warehouse.noch_keine_wartungen_protokolliert"
+msgid "Noch keine Wartungen protokolliert."
+msgstr "No maintenance logged yet."
+
+#. crm.warehouse.noch_keine_wartungsplaene
+msgctxt "crm.warehouse.noch_keine_wartungsplaene"
+msgid "Noch keine Wartungspläne."
+msgstr "No maintenance plans yet."
+
+#. crm.warehouse.noch_keine_zusatz_verpackungsmaterialien_erfasst
+msgctxt "crm.warehouse.noch_keine_zusatz_verpackungsmaterialien_erfasst"
+msgid "Noch keine Zusatz-/Verpackungsmaterialien erfasst."
+msgstr "No auxiliary/packing materials recorded yet."
+
+#. crm.warehouse.noch_unklar
+msgctxt "crm.warehouse.noch_unklar"
+msgid "Noch unklar"
+msgstr "Still unclear"
+
+#. crm.warehouse.notiz
+msgctxt "crm.warehouse.notiz"
+msgid "Notiz"
+msgstr "Note"
+
+#. crm.warehouse.notiz_fefo
+msgctxt "crm.warehouse.notiz_fefo"
+msgid "Notiz (FEFO)"
+msgstr "Note (FEFO)"
+
+#. crm.warehouse.notiz_optional
+msgctxt "crm.warehouse.notiz_optional"
+msgid "Notiz (optional)"
+msgstr "Note (optional)"
+
+#. crm.warehouse.notizen
+msgctxt "crm.warehouse.notizen"
+msgid "Notizen"
+msgstr "Notes"
+
+#. crm.warehouse.nr
+msgctxt "crm.warehouse.nr"
+msgid "Nr."
+msgstr "No."
+
+#. crm.warehouse.nummer
+msgctxt "crm.warehouse.nummer"
+msgid "Nummer"
+msgstr "Number"
+
+#. crm.warehouse.nummer_bezeichnung_gtin_oder_merkmal
+msgctxt "crm.warehouse.nummer_bezeichnung_gtin_oder_merkmal"
+msgid "Nummer, Bezeichnung, GTIN oder Merkmal"
+msgstr "Number, name, GTIN or property"
+
+#. crm.warehouse.nummernkreisen
+msgctxt "crm.warehouse.nummernkreisen"
+msgid "Nummernkreisen"
+msgstr "number ranges"
+
+#. crm.warehouse.nur_ansicht_keine_bearbeitung
+msgctxt "crm.warehouse.nur_ansicht_keine_bearbeitung"
+msgid "Nur Ansicht — keine Bearbeitung."
+msgstr "View only — no editing."
+
+#. crm.warehouse.nur_die_lagereinheit_ist_da
+msgctxt "crm.warehouse.nur_die_lagereinheit_ist_da"
+msgid "Nur die Lagereinheit ist da."
+msgstr "Only the stock unit is present."
+
+#. crm.warehouse.nur_eine_varianten_ebene_der_gewaehlte_eltern_artikel_ist_selbst_eine_va
+msgctxt "crm.warehouse.nur_eine_varianten_ebene_der_gewaehlte_eltern_artikel_ist_selbst_eine_va"
+msgid "Nur eine Varianten-Ebene: der gewählte Eltern-Artikel ist selbst eine Variante."
+msgstr "Only one variant level: the selected parent item is itself a variant."
+
+#. crm.warehouse.nur_flexible_plaetze_koennen_bei_einnahme_zugewiesen_werden
+msgctxt "crm.warehouse.nur_flexible_plaetze_koennen_bei_einnahme_zugewiesen_werden"
+msgid "Nur flexible Plätze können bei Einnahme zugewiesen werden."
+msgstr "Only flexible places can be assigned on receipt."
+
+#. crm.warehouse.nur_hinweiswerte_aus_der_gefilterten_liste_keine_fibu_buchung_und_keine_
+msgctxt "crm.warehouse.nur_hinweiswerte_aus_der_gefilterten_liste_keine_fibu_buchung_und_keine_"
+msgid "Nur Hinweiswerte aus der gefilterten Liste; keine FiBu-Buchung und keine automatische Umlage. Auslastung = belegte Stunden ÷ (Kalenderstunden im Zeitraum × Maschinenanzahl). Überlappungen können > 100 % ergeben."
+msgstr "Note values from the filtered list only; no ledger posting and no automatic allocation. Utilisation = booked hours ÷ (calendar hours in the period × machine count). Overlaps can exceed 100%."
+
+#. crm.warehouse.nutzung_h
+msgctxt "crm.warehouse.nutzung_h"
+msgid "Nutzung (h)"
+msgstr "Use (h)"
+
+#. crm.warehouse.nutzungsdauer_in_jahren
+msgctxt "crm.warehouse.nutzungsdauer_in_jahren"
+msgid "Nutzungsdauer in Jahren"
+msgstr "Useful life in years"
+
+#. crm.warehouse.nutzungsdauer_jahre
+msgctxt "crm.warehouse.nutzungsdauer_jahre"
+msgid "Nutzungsdauer (Jahre)"
+msgstr "Useful life (years)"
+
+#. crm.warehouse.oder
+msgctxt "crm.warehouse.oder"
+msgid "oder"
+msgstr "or"
+
+#. crm.warehouse.oeffnen
+msgctxt "crm.warehouse.oeffnen"
+msgid "Öffnen"
+msgstr "Open"
+
+#. crm.warehouse.offen
+msgctxt "crm.warehouse.offen"
+msgid "Offen"
+msgstr "Open"
+
+#. crm.warehouse.offene_einkaufsliste
+msgctxt "crm.warehouse.offene_einkaufsliste"
+msgid "Offene Einkaufsliste ("
+msgstr "Open purchase list ("
+
+#. crm.warehouse.offene_inventur
+msgctxt "crm.warehouse.offene_inventur"
+msgid "Offene Inventur #"
+msgstr "Open stock count #"
+
+#. crm.warehouse.ohne_bestand_abzubuchen_bestellen_auf_der_einkaufsliste_markiert_nachbes
+msgctxt "crm.warehouse.ohne_bestand_abzubuchen_bestellen_auf_der_einkaufsliste_markiert_nachbes"
+msgid "(ohne Bestand abzubuchen). „Bestellen“ auf der Einkaufsliste markiert Nachbestellt (unterwegs), bis die Ware mit „Erledigt“ bzw. Wareneingang ankommt."
+msgstr "(without posting stock). “Order” on the purchase list marks On order (in transit) until the goods arrive with “Done” or a goods receipt."
+
+#. crm.warehouse.ohne_plan
+msgctxt "crm.warehouse.ohne_plan"
+msgid "— ohne Plan —"
+msgstr "— no plan —"
+
+#. crm.warehouse.online
+msgctxt "crm.warehouse.online"
+msgid "Online"
+msgstr "Online"
+
+#. crm.warehouse.optional
+msgctxt "crm.warehouse.optional"
+msgid "Optional"
+msgstr "Optional"
+
+#. crm.warehouse.optional_2
+msgctxt "crm.warehouse.optional_2"
+msgid "optional"
+msgstr "optional"
+
+#. crm.warehouse.optional_3
+msgctxt "crm.warehouse.optional_3"
+msgid "— optional —"
+msgstr "— optional —"
+
+#. crm.warehouse.optional_leer
+msgctxt "crm.warehouse.optional_leer"
+msgid "— optional leer —"
+msgstr "— optional empty —"
+
+#. crm.warehouse.optional_stammdaten_keine_zollanmeldung_ersetzt_weder_gtin_noch_lieferan
+msgctxt "crm.warehouse.optional_stammdaten_keine_zollanmeldung_ersetzt_weder_gtin_noch_lieferan"
+msgid "Optional. Stammdaten, keine Zollanmeldung. Ersetzt weder GTIN noch Lieferantennummer."
+msgstr "Optional. Master data, not a customs declaration. Replaces neither GTIN nor supplier number."
+
+#. crm.warehouse.ortkode_ist_erforderlich
+msgctxt "crm.warehouse.ortkode_ist_erforderlich"
+msgid "Ortkode ist erforderlich."
+msgstr "Location code is required."
+
+#. crm.warehouse.output
+msgctxt "crm.warehouse.output"
+msgid "Output"
+msgstr "Output"
+
+#. crm.warehouse.output_h
+msgctxt "crm.warehouse.output_h"
+msgid "Output / h"
+msgstr "Output / h"
+
+#. crm.warehouse.output_pro_stunde
+msgctxt "crm.warehouse.output_pro_stunde"
+msgid "Output pro Stunde"
+msgstr "Output per hour"
+
+#. crm.warehouse.pack_einheit
+msgctxt "crm.warehouse.pack_einheit"
+msgid "Pack-Einheit"
+msgstr "Packing unit"
+
+#. crm.warehouse.palette
+msgctxt "crm.warehouse.palette"
+msgid "Palette"
+msgstr "Pallet"
+
+#. crm.warehouse.pdf
+msgctxt "crm.warehouse.pdf"
+msgid "PDF"
+msgstr "PDF"
+
+#. crm.warehouse.pdf_oder_bilder_max_10_dateien_10_mb_speichern_laedt_die_dateien_mit_hoc
+msgctxt "crm.warehouse.pdf_oder_bilder_max_10_dateien_10_mb_speichern_laedt_die_dateien_mit_hoc"
+msgid "PDF oder Bilder, max. 10 Dateien à 10 MB. Speichern lädt die Dateien mit hoch"
+msgstr "PDF or images, max. 10 files of 10 MB. Saving uploads the files as well"
+
+#. crm.warehouse.pdf_pfad_muss_unter_storage_liegen
+msgctxt "crm.warehouse.pdf_pfad_muss_unter_storage_liegen"
+msgid "PDF-Pfad muss unter storage/ liegen."
+msgstr "PDF path must be under storage/."
+
+#. crm.warehouse.pdf_pfad_oder_url
+msgctxt "crm.warehouse.pdf_pfad_oder_url"
+msgid "PDF-Pfad oder URL"
+msgstr "PDF path or URL"
+
+#. crm.warehouse.pdf_zaehlliste_leer_blindzaehlung
+msgctxt "crm.warehouse.pdf_zaehlliste_leer_blindzaehlung"
+msgid "PDF: Zählliste leer (Blindzählung)"
+msgstr "PDF: blank count sheet"
+
+#. crm.warehouse.pdf_zaehlliste_mit_sollbestand
+msgctxt "crm.warehouse.pdf_zaehlliste_mit_sollbestand"
+msgid "PDF: Zählliste mit Sollbestand"
+msgstr "PDF: count sheet with book stock"
+
+#. crm.warehouse.personal_stunde
+msgctxt "crm.warehouse.personal_stunde"
+msgid "Personal / Stunde"
+msgstr "Staff / hour"
+
+#. crm.warehouse.pfad_zur_pdf_datei_ist_erforderlich
+msgctxt "crm.warehouse.pfad_zur_pdf_datei_ist_erforderlich"
+msgid "Pfad zur PDF-Datei ist erforderlich."
+msgstr "Path to the PDF file is required."
+
+#. crm.warehouse.plan
+msgctxt "crm.warehouse.plan"
+msgid "Plan"
+msgstr "Plan"
+
+#. crm.warehouse.platz
+msgctxt "crm.warehouse.platz"
+msgid "Platz"
+msgstr "Place"
+
+#. crm.warehouse.platz_check
+msgctxt "crm.warehouse.platz_check"
+msgid "Platz-Check"
+msgstr "Place check"
+
+#. crm.warehouse.platz_check_mini_audit
+msgctxt "crm.warehouse.platz_check_mini_audit"
+msgid "Platz-Check (Mini-Audit)"
+msgstr "Place check (mini audit)"
+
+#. crm.warehouse.platz_modus
+msgctxt "crm.warehouse.platz_modus"
+msgid "Platz-Modus"
+msgstr "Place mode"
+
+#. crm.warehouse.platz_nicht_gefunden
+msgctxt "crm.warehouse.platz_nicht_gefunden"
+msgid "Platz nicht gefunden."
+msgstr "Place not found."
+
+#. crm.warehouse.platz_personal
+msgctxt "crm.warehouse.platz_personal"
+msgid "Platz & Personal"
+msgstr "Space & staff"
+
+#. crm.warehouse.platz_regal_halle_karton_oder_artikel
+msgctxt "crm.warehouse.platz_regal_halle_karton_oder_artikel"
+msgid "Platz, Regal, Halle, Karton oder Artikel"
+msgstr "Place, shelf, hall, carton or item"
+
+#. crm.warehouse.pos
+msgctxt "crm.warehouse.pos"
+msgid "Pos."
+msgstr "Pos."
+
+#. crm.warehouse.positionscode
+msgctxt "crm.warehouse.positionscode"
+msgid "Positionscode"
+msgstr "Position code"
+
+#. crm.warehouse.positionscode_2
+msgctxt "crm.warehouse.positionscode_2"
+msgid "Positionscode:"
+msgstr "Position code:"
+
+#. crm.warehouse.positionscode_ort_halle_regal_platz_feste_plaetze_erfordern_einen_konkre
+msgctxt "crm.warehouse.positionscode_ort_halle_regal_platz_feste_plaetze_erfordern_einen_konkre"
+msgid "Positionscode = Ort-Halle-Regal-Platz. Feste Plätze erfordern einen konkreten Stellplatz. Bestandsänderungen aus Belegen unter"
+msgstr "Position code = location-hall-shelf-place. Fixed places require a specific bin. Stock changes from documents under"
+
+#. crm.warehouse.preis_brutto
+msgctxt "crm.warehouse.preis_brutto"
+msgid "Preis (brutto)"
+msgstr "Price (gross)"
+
+#. crm.warehouse.preis_brutto_2
+msgctxt "crm.warehouse.preis_brutto_2"
+msgid "Preis (brutto) *"
+msgstr "Price (gross) *"
+
+#. crm.warehouse.preis_lebensdauer
+msgctxt "crm.warehouse.preis_lebensdauer"
+msgid "Preis & Lebensdauer"
+msgstr "Price & lifetime"
+
+#. crm.warehouse.preisliste_online
+msgctxt "crm.warehouse.preisliste_online"
+msgid "Preisliste Online"
+msgstr "Online price list"
+
+#. crm.warehouse.produkt_output
+msgctxt "crm.warehouse.produkt_output"
+msgid "Produkt / Output"
+msgstr "Product / output"
+
+#. crm.warehouse.produktion
+msgctxt "crm.warehouse.produktion"
+msgid "Produktion"
+msgstr "Production"
+
+#. crm.warehouse.produktionsdurchlauf
+msgctxt "crm.warehouse.produktionsdurchlauf"
+msgid "Produktionsdurchlauf"
+msgstr "Production run"
+
+#. crm.warehouse.produktionsdurchlauf_protokollieren
+msgctxt "crm.warehouse.produktionsdurchlauf_protokollieren"
+msgid "Produktionsdurchlauf protokollieren"
+msgstr "Log production run"
+
+#. crm.warehouse.produktionsdurchlauf_protokolliert_soll_ist_ohne_buchung
+msgctxt "crm.warehouse.produktionsdurchlauf_protokolliert_soll_ist_ohne_buchung"
+msgid "Produktionsdurchlauf protokolliert (Soll/Ist, ohne Buchung)."
+msgstr "Production run logged (plan/actual, no posting)."
+
+#. crm.warehouse.protokoll
+msgctxt "crm.warehouse.protokoll"
+msgid "Protokoll"
+msgstr "Log"
+
+#. crm.warehouse.pruefen
+msgctxt "crm.warehouse.pruefen"
+msgid "Prüfen"
+msgstr "Check"
+
+#. crm.warehouse.pruefliste_zu
+msgctxt "crm.warehouse.pruefliste_zu"
+msgid "Prüfliste zu"
+msgstr "Review list for"
+
+#. crm.warehouse.puffer
+msgctxt "crm.warehouse.puffer"
+msgid "Puffer #"
+msgstr "Buffer #"
+
+#. crm.warehouse.puffer_brauchen_mindestens_zwei_stationen
+msgctxt "crm.warehouse.puffer_brauchen_mindestens_zwei_stationen"
+msgid "Puffer brauchen mindestens zwei Stationen."
+msgstr "Buffers need at least two stations."
+
+#. crm.warehouse.puffer_gespeichert
+msgctxt "crm.warehouse.puffer_gespeichert"
+msgid "Puffer gespeichert."
+msgstr "Buffers saved."
+
+#. crm.warehouse.puffer_nach_jeder_station_ausser_der_letzten_kapazitaet_muss_groesser_al
+msgctxt "crm.warehouse.puffer_nach_jeder_station_ausser_der_letzten_kapazitaet_muss_groesser_al"
+msgid "Puffer nach jeder Station außer der letzten. Kapazität muss größer als 0 sein."
+msgstr "Buffer after every station except the last. Capacity must be greater than 0."
+
+#. crm.warehouse.puffer_nicht_gefunden
+msgctxt "crm.warehouse.puffer_nicht_gefunden"
+msgid "Puffer nicht gefunden."
+msgstr "Buffer not found."
+
+#. crm.warehouse.puffer_speichern
+msgctxt "crm.warehouse.puffer_speichern"
+msgid "Puffer speichern"
+msgstr "Save buffers"
+
+#. crm.warehouse.raum_m_stunde
+msgctxt "crm.warehouse.raum_m_stunde"
+msgid "Raum (€ / m² · Stunde)"
+msgstr "Room (€ / m² · hour)"
+
+#. crm.warehouse.raum_stunde
+msgctxt "crm.warehouse.raum_stunde"
+msgid "Raum / Stunde"
+msgstr "Room / hour"
+
+#. crm.warehouse.regal
+msgctxt "crm.warehouse.regal"
+msgid "Regal"
+msgstr "Shelf"
+
+#. crm.warehouse.regal_nicht_gefunden
+msgctxt "crm.warehouse.regal_nicht_gefunden"
+msgid "Regal nicht gefunden."
+msgstr "Shelf not found."
+
+#. crm.warehouse.regal_stellplaetze
+msgctxt "crm.warehouse.regal_stellplaetze"
+msgid "Regal / Stellplätze"
+msgstr "Shelf / bins"
+
+#. crm.warehouse.regal_wird_noch_von_artikeln_verwendet_und_kann_nicht_geloescht_werden
+msgctxt "crm.warehouse.regal_wird_noch_von_artikeln_verwendet_und_kann_nicht_geloescht_werden"
+msgid "Regal wird noch von Artikeln verwendet und kann nicht gelöscht werden."
+msgstr "Shelf is still used by items and cannot be deleted."
+
+#. crm.warehouse.regalkode_ist_erforderlich
+msgctxt "crm.warehouse.regalkode_ist_erforderlich"
+msgid "Regalkode ist erforderlich."
+msgstr "Shelf code is required."
+
+#. crm.warehouse.reihenfolge
+msgctxt "crm.warehouse.reihenfolge"
+msgid "Reihenfolge"
+msgstr "Order"
+
+#. crm.warehouse.reklamation
+msgctxt "crm.warehouse.reklamation"
+msgid "Reklamation"
+msgstr "Complaint"
+
+#. crm.warehouse.reklamation_bearbeiten
+msgctxt "crm.warehouse.reklamation_bearbeiten"
+msgid "Reklamation bearbeiten"
+msgstr "Edit complaint"
+
+#. crm.warehouse.reklamation_gespeichert
+msgctxt "crm.warehouse.reklamation_gespeichert"
+msgid "Reklamation gespeichert."
+msgstr "Complaint saved."
+
+#. crm.warehouse.reklamation_gespeichert_count_datei
+msgctxt "crm.warehouse.reklamation_gespeichert_count_datei"
+msgid "Reklamation gespeichert ({count} Datei)."
+msgstr "Complaint saved ({count} file)."
+
+#. crm.warehouse.reklamation_gespeichert_count_dateien
+msgctxt "crm.warehouse.reklamation_gespeichert_count_dateien"
+msgid "Reklamation gespeichert ({count} Dateien)."
+msgstr "Complaint saved ({count} files)."
+
+#. crm.warehouse.reklamation_nicht_gefunden
+msgctxt "crm.warehouse.reklamation_nicht_gefunden"
+msgid "Reklamation nicht gefunden."
+msgstr "Complaint not found."
+
+#. crm.warehouse.res
+msgctxt "crm.warehouse.res"
+msgid "Res."
+msgstr "Res."
+
+#. crm.warehouse.reserviert
+msgctxt "crm.warehouse.reserviert"
+msgid "Reserviert"
+msgstr "Reserved"
+
+#. crm.warehouse.rezept
+msgctxt "crm.warehouse.rezept"
+msgid "Rezept:"
+msgstr "Recipe:"
+
+#. crm.warehouse.rezept_bearbeiten
+msgctxt "crm.warehouse.rezept_bearbeiten"
+msgid "Rezept bearbeiten"
+msgstr "Edit recipe"
+
+#. crm.warehouse.rezept_geloescht
+msgctxt "crm.warehouse.rezept_geloescht"
+msgid "Rezept gelöscht."
+msgstr "Recipe deleted."
+
+#. crm.warehouse.rezept_gespeichert_kalkulations_snapshot_angelegt
+msgctxt "crm.warehouse.rezept_gespeichert_kalkulations_snapshot_angelegt"
+msgid "Rezept gespeichert (Kalkulations-Snapshot angelegt)."
+msgstr "Recipe saved (costing snapshot created)."
+
+#. crm.warehouse.rezept_nicht_gefunden
+msgctxt "crm.warehouse.rezept_nicht_gefunden"
+msgid "Rezept nicht gefunden."
+msgstr "Recipe not found."
+
+#. crm.warehouse.rezept_oder_payload_erforderlich
+msgctxt "crm.warehouse.rezept_oder_payload_erforderlich"
+msgid "Rezept oder Payload erforderlich."
+msgstr "Recipe or payload is required."
+
+#. crm.warehouse.rezept_zuerst_speichern_danach_zusatz_verpackungsmaterial_erfassen
+msgctxt "crm.warehouse.rezept_zuerst_speichern_danach_zusatz_verpackungsmaterial_erfassen"
+msgid "Rezept zuerst speichern, danach Zusatz-/Verpackungsmaterial erfassen."
+msgstr "Save the recipe first, then record auxiliary/packing material."
+
+#. crm.warehouse.rezeptur
+msgctxt "crm.warehouse.rezeptur"
+msgid "Rezeptur"
+msgstr "Recipes"
+
+#. crm.warehouse.rezeptur_optional
+msgctxt "crm.warehouse.rezeptur_optional"
+msgid "Rezeptur (optional)"
+msgstr "Recipe (optional)"
+
+#. crm.warehouse.risiko_nachfolger_ausser_betrieb
+msgctxt "crm.warehouse.risiko_nachfolger_ausser_betrieb"
+msgid "Risiko: Nachfolger außer Betrieb"
+msgstr "Risk: successor out of service"
+
+#. crm.warehouse.rohstoff_input
+msgctxt "crm.warehouse.rohstoff_input"
+msgid "Rohstoff / Input"
+msgstr "Raw material / input"
+
+#. crm.warehouse.rohware_am_eingang_fehlt
+msgctxt "crm.warehouse.rohware_am_eingang_fehlt"
+msgid "Rohware am Eingang fehlt"
+msgstr "Raw material missing at input"
+
+#. crm.warehouse.rohware_am_linieneingang_fehlt_linie_gestoppt_erste_station_steht
+msgctxt "crm.warehouse.rohware_am_linieneingang_fehlt_linie_gestoppt_erste_station_steht"
+msgid "Rohware am Linieneingang fehlt — Linie gestoppt, erste Station steht."
+msgstr "Raw material missing at line input — line stopped, first station idle."
+
+#. crm.warehouse.rolle
+msgctxt "crm.warehouse.rolle"
+msgid "Rolle"
+msgstr "Role"
+
+#. crm.warehouse.routing
+msgctxt "crm.warehouse.routing"
+msgid "Routing"
+msgstr "Routing"
+
+#. crm.warehouse.ruest
+msgctxt "crm.warehouse.ruest"
+msgid ") · Rüst Δ"
+msgstr ") · setup Δ"
+
+#. crm.warehouse.ruest_min
+msgctxt "crm.warehouse.ruest_min"
+msgid "Rüst (Min.)"
+msgstr "Setup (min.)"
+
+#. crm.warehouse.ruestzeit
+msgctxt "crm.warehouse.ruestzeit"
+msgid "Rüstzeit:"
+msgstr "Setup time:"
+
+#. crm.warehouse.sachverhalt
+msgctxt "crm.warehouse.sachverhalt"
+msgid "Sachverhalt"
+msgstr "Facts"
+
+#. crm.warehouse.scan_typ_nicht_fuer_platz_check_unterstuetzt
+msgctxt "crm.warehouse.scan_typ_nicht_fuer_platz_check_unterstuetzt"
+msgid "Scan-Typ nicht für Platz-Check unterstützt."
+msgstr "Scan type is not supported for the place check."
+
+#. crm.warehouse.scanner_oder_eingabe_enter
+msgctxt "crm.warehouse.scanner_oder_eingabe_enter"
+msgid "Scanner oder Eingabe + Enter"
+msgstr "Scanner or entry + Enter"
+
+#. crm.warehouse.schema_org
+msgctxt "crm.warehouse.schema_org"
+msgid "Schema.org"
+msgstr "Schema.org"
+
+#. crm.warehouse.schnellsuche_ueber_alle_maschinen_akademie_clips_kurz_halten_wenige_minu
+msgctxt "crm.warehouse.schnellsuche_ueber_alle_maschinen_akademie_clips_kurz_halten_wenige_minu"
+msgid "Schnellsuche über alle Maschinen. Akademie-Clips kurz halten (wenige Minuten), echte Screenshots, Untertitel (VTT), einfache Sprache — Pflege am jeweiligen Maschinen-Eintrag unter „Wissen & Störungen“."
+msgstr "Quick search across all machines. Keep academy clips short (a few minutes), real screenshots, captions (VTT), plain language — maintain them on each machine under “Knowledge & faults”."
+
+#. crm.warehouse.schritt
+msgctxt "crm.warehouse.schritt"
+msgid "Schritt"
+msgstr "Step"
+
+#. crm.warehouse.schritt_fuer_schritt_ohne_fachchinesisch_den_stundensatz_sehen_sie_recht
+msgctxt "crm.warehouse.schritt_fuer_schritt_ohne_fachchinesisch_den_stundensatz_sehen_sie_recht"
+msgid "Schritt für Schritt — ohne Fachchinesisch. Den Stundensatz sehen Sie rechts mit."
+msgstr "Step by step — in plain language. You can see the hourly rate on the right."
+
+#. crm.warehouse.schritt_hinzufuegen
+msgctxt "crm.warehouse.schritt_hinzufuegen"
+msgid "Schritt hinzufügen"
+msgstr "Add step"
+
+#. crm.warehouse.schritte
+msgctxt "crm.warehouse.schritte"
+msgid "Schritte"
+msgstr "Steps"
+
+#. crm.warehouse.schritte_mit_maschine_ruest_und_laufzeit_stundensatz_aus_maschinen_stamm
+msgctxt "crm.warehouse.schritte_mit_maschine_ruest_und_laufzeit_stundensatz_aus_maschinen_stamm"
+msgid "Schritte mit Maschine, Rüst- und Laufzeit. Stundensatz aus Maschinen-Stammdaten."
+msgstr "Steps with machine, setup and run time. Hourly rate from machine master data."
+
+#. crm.warehouse.schuld
+msgctxt "crm.warehouse.schuld"
+msgid "Schuld"
+msgstr "Fault"
+
+#. crm.warehouse.selbstkosten
+msgctxt "crm.warehouse.selbstkosten"
+msgid "Selbstkosten"
+msgstr "Cost price"
+
+#. crm.warehouse.selbstkosten_2
+msgctxt "crm.warehouse.selbstkosten_2"
+msgid "Δ Selbstkosten"
+msgstr "Δ cost price"
+
+#. crm.warehouse.serie
+msgctxt "crm.warehouse.serie"
+msgid "Serie"
+msgstr "Serial"
+
+#. crm.warehouse.seriennummer_bestand_darf_nur_0_oder_1_sein
+msgctxt "crm.warehouse.seriennummer_bestand_darf_nur_0_oder_1_sein"
+msgid "Seriennummer-Bestand darf nur 0 oder 1 sein."
+msgstr "Serial stock may only be 0 or 1."
+
+#. crm.warehouse.seriennummer_erlaubt_nur_menge_1
+msgctxt "crm.warehouse.seriennummer_erlaubt_nur_menge_1"
+msgid "Seriennummer erlaubt nur Menge 1."
+msgstr "A serial number allows quantity 1 only."
+
+#. crm.warehouse.seriennummer_fuehren
+msgctxt "crm.warehouse.seriennummer_fuehren"
+msgid "Seriennummer führen"
+msgstr "Track serial number"
+
+#. crm.warehouse.servicekosten_geschaetzt
+msgctxt "crm.warehouse.servicekosten_geschaetzt"
+msgid "Servicekosten geschätzt"
+msgstr "Estimated service cost"
+
+#. crm.warehouse.servicekosten_ist
+msgctxt "crm.warehouse.servicekosten_ist"
+msgid "Servicekosten Ist"
+msgstr "Actual service cost"
+
+#. crm.warehouse.shop
+msgctxt "crm.warehouse.shop"
+msgid "Shop"
+msgstr "Shop"
+
+#. crm.warehouse.shop_oeffnen_und_als_bestellt_markieren
+msgctxt "crm.warehouse.shop_oeffnen_und_als_bestellt_markieren"
+msgid "Shop öffnen und als bestellt markieren"
+msgstr "Open the shop and mark as ordered"
+
+#. crm.warehouse.shop_url_optional_chef_recherchiert_und_bestellt_manuell
+msgctxt "crm.warehouse.shop_url_optional_chef_recherchiert_und_bestellt_manuell"
+msgid "Shop-URL optional — Chef recherchiert und bestellt manuell"
+msgstr "Shop URL optional — the manager researches and orders by hand"
+
+#. crm.warehouse.shop_url_optional_manuell_recherchieren_bestellen
+msgctxt "crm.warehouse.shop_url_optional_manuell_recherchieren_bestellen"
+msgid "— Shop-URL optional, manuell recherchieren/bestellen"
+msgstr "— Shop URL optional, research and order by hand"
+
+#. crm.warehouse.sk
+msgctxt "crm.warehouse.sk"
+msgid "· SK"
+msgstr "· cost"
+
+#. crm.warehouse.slider_aendern_nur_die_anzeige_uebernehmen_schreibt_in_die_formularfelde
+msgctxt "crm.warehouse.slider_aendern_nur_die_anzeige_uebernehmen_schreibt_in_die_formularfelde"
+msgid "Slider ändern nur die Anzeige. „Übernehmen“ schreibt in die Formularfelder (Strom zusätzlich in die Kostensätze)."
+msgstr "Sliders change the display only. “Apply” writes into the form fields (power also into the cost rates)."
+
+#. crm.warehouse.snapshots_soll_ist
+msgctxt "crm.warehouse.snapshots_soll_ist"
+msgid "Snapshots & Soll/Ist"
+msgstr "Snapshots & plan/actual"
+
+#. crm.warehouse.soll_haben_im_zeitraum_ohne_saldenvortrag
+msgctxt "crm.warehouse.soll_haben_im_zeitraum_ohne_saldenvortrag"
+msgid "Soll − Haben im Zeitraum, ohne Saldenvortrag."
+msgstr "Debit − credit in the period, without opening balance."
+
+#. crm.warehouse.soll_ist_menge
+msgctxt "crm.warehouse.soll_ist_menge"
+msgid "Soll/Ist Menge"
+msgstr "Plan/actual quantity"
+
+#. crm.warehouse.soll_lauf_min
+msgctxt "crm.warehouse.soll_lauf_min"
+msgid "Soll Lauf (Min.)"
+msgstr "Plan run (min.)"
+
+#. crm.warehouse.soll_menge
+msgctxt "crm.warehouse.soll_menge"
+msgid "Soll Menge"
+msgstr "Plan quantity"
+
+#. crm.warehouse.soll_ruest_min
+msgctxt "crm.warehouse.soll_ruest_min"
+msgid "Soll Rüst (Min.)"
+msgstr "Plan setup (min.)"
+
+#. crm.warehouse.soll_sk
+msgctxt "crm.warehouse.soll_sk"
+msgid "Soll SK"
+msgstr "Plan cost"
+
+#. crm.warehouse.sonstiges
+msgctxt "crm.warehouse.sonstiges"
+msgid "Sonstiges"
+msgstr "Other"
+
+#. crm.warehouse.sortierung_umschalten
+msgctxt "crm.warehouse.sortierung_umschalten"
+msgid "Sortierung umschalten"
+msgstr "Toggle sorting"
+
+#. crm.warehouse.spalten_werden_flexibel_erkannt_artikelnummer_bezeichnung_einheit_steuer
+msgctxt "crm.warehouse.spalten_werden_flexibel_erkannt_artikelnummer_bezeichnung_einheit_steuer"
+msgid ". Spalten werden flexibel erkannt (Artikelnummer, Bezeichnung, Einheit, Steuerart, VK brutto/netto, optional Arbeitszeit). Mit Artikelnummer: Aktualisierung bestehender Einträge. Ohne Nummer: Vergabe aus dem Nummernkreis (Artikel/Leistung). Bei PDF muss der Text tabellarisch lesbar sein — sonst bitte Excel oder CSV exportieren."
+msgstr ". Columns are recognised flexibly (item number, name, unit, tax type, gross/net sales price, optional work time). With an item number: existing entries are updated. Without a number: assigned from the number range (item/service). For PDF the text must be readable as a table — otherwise export Excel or CSV."
+
+#. crm.warehouse.speichern
+msgctxt "crm.warehouse.speichern"
+msgid "Speichern"
+msgstr "Save"
+
+#. crm.warehouse.speichert_unveraenderlichen_soll_snapshot_und_ist_werte_keine_buchung
+msgctxt "crm.warehouse.speichert_unveraenderlichen_soll_snapshot_und_ist_werte_keine_buchung"
+msgid "Speichert unveränderlichen Soll-Snapshot und Ist-Werte. Keine Buchung."
+msgstr "Saves an immutable plan snapshot and actual values. No posting."
+
+#. crm.warehouse.sperrgut
+msgctxt "crm.warehouse.sperrgut"
+msgid "Sperrgut"
+msgstr "Bulky goods"
+
+#. crm.warehouse.sperrzeit
+msgctxt "crm.warehouse.sperrzeit"
+msgid "Sperrzeit"
+msgstr "Downtime"
+
+#. crm.warehouse.stammdaten
+msgctxt "crm.warehouse.stammdaten"
+msgid "Stammdaten"
+msgstr "Master data"
+
+#. crm.warehouse.stammdaten_und_berechneter_maschinenstundensatz_neue_maschinen_gefuehrte
+msgctxt "crm.warehouse.stammdaten_und_berechneter_maschinenstundensatz_neue_maschinen_gefuehrte"
+msgid "Stammdaten und berechneter Maschinenstundensatz. Neue Maschinen: geführter Assistent (Preis, Lebensdauer, Watt)."
+msgstr "Master data and calculated machine hourly rate. New machines: guided wizard (price, lifetime, watts)."
+
+#. crm.warehouse.stammdaten_unter
+msgctxt "crm.warehouse.stammdaten_unter"
+msgid "Stammdaten unter"
+msgstr "Master data under"
+
+#. crm.warehouse.stand
+msgctxt "crm.warehouse.stand"
+msgid "Stand"
+msgstr "Status"
+
+#. crm.warehouse.standard_bereich_optional
+msgctxt "crm.warehouse.standard_bereich_optional"
+msgid "Standard-Bereich (optional)"
+msgstr "Default area (optional)"
+
+#. crm.warehouse.start
+msgctxt "crm.warehouse.start"
+msgid "Start"
+msgstr "Start"
+
+#. crm.warehouse.station
+msgctxt "crm.warehouse.station"
+msgid "Station"
+msgstr "Station"
+
+#. crm.warehouse.station_2
+msgctxt "crm.warehouse.station_2"
+msgid "Station #"
+msgstr "Station #"
+
+#. crm.warehouse.stationen_gespeichert
+msgctxt "crm.warehouse.stationen_gespeichert"
+msgid "Stationen gespeichert."
+msgstr "Stations saved."
+
+#. crm.warehouse.stationen_reihenfolge
+msgctxt "crm.warehouse.stationen_reihenfolge"
+msgid "Stationen (Reihenfolge)"
+msgstr "Stations (order)"
+
+#. crm.warehouse.stationen_speichern
+msgctxt "crm.warehouse.stationen_speichern"
+msgid "Stationen speichern"
+msgstr "Save stations"
+
+#. crm.warehouse.status
+msgctxt "crm.warehouse.status"
+msgid "Status"
+msgstr "Status"
+
+#. crm.warehouse.steht_kein_material_vom_vorgaenger
+msgctxt "crm.warehouse.steht_kein_material_vom_vorgaenger"
+msgid "steht (kein Material vom Vorgänger)"
+msgstr "stopped (no material from predecessor)"
+
+#. crm.warehouse.steht_puffer_voll
+msgctxt "crm.warehouse.steht_puffer_voll"
+msgid "steht (Puffer voll)"
+msgstr "stopped (buffer full)"
+
+#. crm.warehouse.stellflaeche_quadratmeter
+msgctxt "crm.warehouse.stellflaeche_quadratmeter"
+msgid "Stellfläche (Quadratmeter)"
+msgstr "Footprint (square metres)"
+
+#. crm.warehouse.stellplatz
+msgctxt "crm.warehouse.stellplatz"
+msgid "Stellplatz"
+msgstr "Bin"
+
+#. crm.warehouse.stellungnahme
+msgctxt "crm.warehouse.stellungnahme"
+msgid "Stellungnahme"
+msgstr "Statement"
+
+#. crm.warehouse.steuer
+msgctxt "crm.warehouse.steuer"
+msgid "Steuer"
+msgstr "Tax"
+
+#. crm.warehouse.steuer_2
+msgctxt "crm.warehouse.steuer_2"
+msgid "Steuer *"
+msgstr "Tax *"
+
+#. crm.warehouse.stichtag
+msgctxt "crm.warehouse.stichtag"
+msgid "Stichtag"
+msgstr "As-of date"
+
+#. crm.warehouse.stichtag_2
+msgctxt "crm.warehouse.stichtag_2"
+msgid "Stichtag *"
+msgstr "As-of date *"
+
+#. crm.warehouse.stichtag_3
+msgctxt "crm.warehouse.stichtag_3"
+msgid "· Stichtag"
+msgstr "· as-of date"
+
+#. crm.warehouse.stk
+msgctxt "crm.warehouse.stk"
+msgid "Stk"
+msgstr "pcs"
+
+#. crm.warehouse.stoerung_oder_wartung
+msgctxt "crm.warehouse.stoerung_oder_wartung"
+msgid "Störung oder Wartung"
+msgstr "Fault or maintenance"
+
+#. crm.warehouse.storage
+msgctxt "crm.warehouse.storage"
+msgid "storage/"
+msgstr "storage/"
+
+#. crm.warehouse.storage_oder_https
+msgctxt "crm.warehouse.storage_oder_https"
+msgid "storage/… oder https://…"
+msgstr "storage/… or https://…"
+
+#. crm.warehouse.stornieren
+msgctxt "crm.warehouse.stornieren"
+msgid "Stornieren"
+msgstr "Cancel"
+
+#. crm.warehouse.stornierte_belegungsfenster_koennen_nicht_bearbeitet_werden
+msgctxt "crm.warehouse.stornierte_belegungsfenster_koennen_nicht_bearbeitet_werden"
+msgid "Stornierte Belegungsfenster können nicht bearbeitet werden."
+msgstr "Cancelled booking windows cannot be edited."
+
+#. crm.warehouse.storno_beleg_geloescht
+msgctxt "crm.warehouse.storno_beleg_geloescht"
+msgid "Storno / Beleg gelöscht"
+msgstr "Reversal / document deleted"
+
+#. crm.warehouse.strichcode_ist_leer
+msgctxt "crm.warehouse.strichcode_ist_leer"
+msgid "Strichcode ist leer."
+msgstr "Barcode is empty."
+
+#. crm.warehouse.strichcode_nicht_gefunden_code
+msgctxt "crm.warehouse.strichcode_nicht_gefunden_code"
+msgid "Strichcode nicht gefunden: {code}"
+msgstr "Barcode not found: {code}"
+
+#. crm.warehouse.strichcode_scannen
+msgctxt "crm.warehouse.strichcode_scannen"
+msgid "Strichcode scannen"
+msgstr "Scan barcode"
+
+#. crm.warehouse.strichcode_scannen_palette_platz_karton_oder_artikel_ean_gtin_optional_k
+msgctxt "crm.warehouse.strichcode_scannen_palette_platz_karton_oder_artikel_ean_gtin_optional_k"
+msgid "Strichcode scannen: Palette/Platz, Karton oder Artikel (EAN/GTIN). Optional Karton mit eigenem Code anlegen."
+msgstr "Scan barcode: pallet/place, carton or item (EAN/GTIN). Optionally create a carton with its own code."
+
+#. crm.warehouse.strom
+msgctxt "crm.warehouse.strom"
+msgid "Strom"
+msgstr "Power"
+
+#. crm.warehouse.strom_kwh
+msgctxt "crm.warehouse.strom_kwh"
+msgid "Strom (€ / kWh)"
+msgstr "Power (€ / kWh)"
+
+#. crm.warehouse.strom_stunde
+msgctxt "crm.warehouse.strom_stunde"
+msgid "Strom / Stunde"
+msgstr "Power / hour"
+
+#. crm.warehouse.strompreis
+msgctxt "crm.warehouse.strompreis"
+msgid "Strompreis:"
+msgstr "Power price:"
+
+#. crm.warehouse.stueck
+msgctxt "crm.warehouse.stueck"
+msgid "Stück"
+msgstr "Piece"
+
+#. crm.warehouse.stueckliste
+msgctxt "crm.warehouse.stueckliste"
+msgid "Stückliste"
+msgstr "Bill of materials"
+
+#. crm.warehouse.stueckliste_arbeitsplan_vorkalkulation_und_soll_ist_protokoll_snapshot_b
+msgctxt "crm.warehouse.stueckliste_arbeitsplan_vorkalkulation_und_soll_ist_protokoll_snapshot_b"
+msgid "Stückliste, Arbeitsplan, Vorkalkulation und Soll/Ist-Protokoll — Snapshot beim Speichern und beim Produktionslauf."
+msgstr "Bill of materials, routing, pre-costing and plan/actual log — snapshot on save and on the production run."
+
+#. crm.warehouse.stueckliste_bom
+msgctxt "crm.warehouse.stueckliste_bom"
+msgid "Stückliste (BOM)"
+msgstr "Bill of materials (BOM)"
+
+#. crm.warehouse.stuecklisten_und_fertigungszeit_vorkalkulation_folgt_in_spaeteren_phasen
+msgctxt "crm.warehouse.stuecklisten_und_fertigungszeit_vorkalkulation_folgt_in_spaeteren_phasen"
+msgid "Stücklisten und Fertigungszeit — Vorkalkulation folgt in späteren Phasen."
+msgstr "Bills of materials and production time — pre-costing follows in later steps."
+
+#. crm.warehouse.stunden
+msgctxt "crm.warehouse.stunden"
+msgid "· Stunden"
+msgstr "· hours"
+
+#. crm.warehouse.stunden_aus_jahren_uebernehmen
+msgctxt "crm.warehouse.stunden_aus_jahren_uebernehmen"
+msgid "Stunden aus Jahren übernehmen"
+msgstr "Apply hours from years"
+
+#. crm.warehouse.stunden_pro_jahr_betrieb
+msgctxt "crm.warehouse.stunden_pro_jahr_betrieb"
+msgid "Stunden pro Jahr (Betrieb)"
+msgstr "Hours per year (operation)"
+
+#. crm.warehouse.suchen
+msgctxt "crm.warehouse.suchen"
+msgid "Suchen"
+msgstr "Search"
+
+#. crm.warehouse.system_einheiten_koennen_nicht_geloescht_werden_nur_abwaehlen
+msgctxt "crm.warehouse.system_einheiten_koennen_nicht_geloescht_werden_nur_abwaehlen"
+msgid "System-Einheiten können nicht gelöscht werden — nur abwählen."
+msgstr "System units cannot be deleted — only deselected."
+
+#. crm.warehouse.tabelle_fuer_maschinenwissen_ist_nicht_bereit
+msgctxt "crm.warehouse.tabelle_fuer_maschinenwissen_ist_nicht_bereit"
+msgid "Tabelle für Maschinenwissen ist nicht bereit."
+msgstr "Machine knowledge table is not ready."
+
+#. crm.warehouse.tablet_smartphone_https
+msgctxt "crm.warehouse.tablet_smartphone_https"
+msgid "(Tablet/Smartphone, HTTPS)."
+msgstr "(tablet/smartphone, HTTPS)."
+
+#. crm.warehouse.tage
+msgctxt "crm.warehouse.tage"
+msgid "Tage"
+msgstr "Days"
+
+#. crm.warehouse.temperatur
+msgctxt "crm.warehouse.temperatur"
+msgid "Temperatur"
+msgstr "Temperature"
+
+#. crm.warehouse.titel
+msgctxt "crm.warehouse.titel"
+msgid "Titel"
+msgstr "Title"
+
+#. crm.warehouse.titel_fehlt
+msgctxt "crm.warehouse.titel_fehlt"
+msgid "Titel fehlt."
+msgstr "Title is missing."
+
+#. crm.warehouse.titel_ist_erforderlich
+msgctxt "crm.warehouse.titel_ist_erforderlich"
+msgid "Titel ist erforderlich."
+msgstr "Title is required."
+
+#. crm.warehouse.titel_ist_zu_lang_max_191_zeichen
+msgctxt "crm.warehouse.titel_ist_zu_lang_max_191_zeichen"
+msgid "Titel ist zu lang (max. 191 Zeichen)."
+msgstr "Title is too long (max. 191 characters)."
+
+#. crm.warehouse.turnus
+msgctxt "crm.warehouse.turnus"
+msgid "Turnus"
+msgstr "Interval"
+
+#. crm.warehouse.turnus_nach
+msgctxt "crm.warehouse.turnus_nach"
+msgid "Turnus nach"
+msgstr "Interval after"
+
+#. crm.warehouse.typ
+msgctxt "crm.warehouse.typ"
+msgid "Typ"
+msgstr "Type"
+
+#. crm.warehouse.typenschild_oft_in_watt_wir_rechnen_intern_in_kw
+msgctxt "crm.warehouse.typenschild_oft_in_watt_wir_rechnen_intern_in_kw"
+msgid "Typenschild oft in Watt — wir rechnen intern in kW."
+msgstr "Nameplate often in watts — we calculate internally in kW."
+
+#. crm.warehouse.ueber_amazon_business_ordering_api_bestellen_asin_der_bevorzugten_einkau
+msgctxt "crm.warehouse.ueber_amazon_business_ordering_api_bestellen_asin_der_bevorzugten_einkau"
+msgid "Über Amazon Business Ordering API bestellen (ASIN der bevorzugten Einkaufsquelle)"
+msgstr "Order via Amazon Business Ordering API (ASIN of the preferred purchase source)"
+
+#. crm.warehouse.uebergeordnete_pack_einheit_fehlt_am_artikel
+msgctxt "crm.warehouse.uebergeordnete_pack_einheit_fehlt_am_artikel"
+msgid "Übergeordnete Pack-Einheit fehlt am Artikel."
+msgstr "Parent packing unit is missing on the item."
+
+#. crm.warehouse.uebergeordnete_pack_einheit_gehoert_zu_einem_anderen_artikel
+msgctxt "crm.warehouse.uebergeordnete_pack_einheit_gehoert_zu_einem_anderen_artikel"
+msgid "Übergeordnete Pack-Einheit gehört zu einem anderen Artikel."
+msgstr "Parent packing unit belongs to another item."
+
+#. crm.warehouse.uebernahme
+msgctxt "crm.warehouse.uebernahme"
+msgid "Übernahme"
+msgstr "Transfer"
+
+#. crm.warehouse.uebernahme_bestaetigen
+msgctxt "crm.warehouse.uebernahme_bestaetigen"
+msgid "Übernahme bestätigen"
+msgstr "Confirm transfer"
+
+#. crm.warehouse.uebernehmen
+msgctxt "crm.warehouse.uebernehmen"
+msgid "Übernehmen"
+msgstr "Apply"
+
+#. crm.warehouse.umrechnungsfaktor_ist_zu_gross
+msgctxt "crm.warehouse.umrechnungsfaktor_ist_zu_gross"
+msgid "Umrechnungsfaktor ist zu groß."
+msgstr "Conversion factor is too large."
+
+#. crm.warehouse.umrechnungsfaktor_muss_groesser_als_0_sein
+msgctxt "crm.warehouse.umrechnungsfaktor_muss_groesser_als_0_sein"
+msgid "Umrechnungsfaktor muss größer als 0 sein."
+msgstr "Conversion factor must be greater than 0."
+
+#. crm.warehouse.umrechnungsfaktor_muss_groesser_als_0_sein_1_einheit_x_lagermengen
+msgctxt "crm.warehouse.umrechnungsfaktor_muss_groesser_als_0_sein_1_einheit_x_lagermengen"
+msgid "Umrechnungsfaktor muss größer als 0 sein (1 Einheit = x Lagermengen)."
+msgstr "Conversion factor must be greater than 0 (1 unit = x stock quantities)."
+
+#. crm.warehouse.unbekannt
+msgctxt "crm.warehouse.unbekannt"
+msgid "unbekannt"
+msgstr "unknown"
+
+#. crm.warehouse.unbekannte_charge_serie_zuerst_wareneingang_buchen
+msgctxt "crm.warehouse.unbekannte_charge_serie_zuerst_wareneingang_buchen"
+msgid "Unbekannte Charge/Serie — zuerst Wareneingang buchen."
+msgstr "Unknown lot/serial — post a goods receipt first."
+
+#. crm.warehouse.unbekannte_steuerart_tax
+msgctxt "crm.warehouse.unbekannte_steuerart_tax"
+msgid "Unbekannte Steuerart: {tax}"
+msgstr "Unknown tax type: {tax}"
+
+#. crm.warehouse.unbekannte_tabelle
+msgctxt "crm.warehouse.unbekannte_tabelle"
+msgid "Unbekannte Tabelle."
+msgstr "Unknown table."
+
+#. crm.warehouse.unbekannte_verpackungseinheit_name
+msgctxt "crm.warehouse.unbekannte_verpackungseinheit_name"
+msgid "Unbekannte Verpackungseinheit: {name}"
+msgstr "Unknown packing unit: {name}"
+
+#. crm.warehouse.ungueltige_charge_serie_fuer_diesen_artikel
+msgctxt "crm.warehouse.ungueltige_charge_serie_fuer_diesen_artikel"
+msgid "Ungültige Charge/Serie für diesen Artikel."
+msgstr "Invalid lot/serial for this item."
+
+#. crm.warehouse.ungueltige_eigenschaftsgruppe
+msgctxt "crm.warehouse.ungueltige_eigenschaftsgruppe"
+msgid "Ungültige Eigenschaftsgruppe."
+msgstr "Invalid property group."
+
+#. crm.warehouse.ungueltige_gruppe
+msgctxt "crm.warehouse.ungueltige_gruppe"
+msgid "Ungültige Gruppe."
+msgstr "Invalid group."
+
+#. crm.warehouse.ungueltige_halle
+msgctxt "crm.warehouse.ungueltige_halle"
+msgid "Ungültige Halle."
+msgstr "Invalid hall."
+
+#. crm.warehouse.ungueltige_payload
+msgctxt "crm.warehouse.ungueltige_payload"
+msgid "Ungültige Payload."
+msgstr "Invalid payload."
+
+#. crm.warehouse.ungueltige_steuerart
+msgctxt "crm.warehouse.ungueltige_steuerart"
+msgid "Ungültige Steuerart."
+msgstr "Invalid tax type."
+
+#. crm.warehouse.ungueltige_zahl_value
+msgctxt "crm.warehouse.ungueltige_zahl_value"
+msgid "Ungültige Zahl: {value}"
+msgstr "Invalid number: {value}"
+
+#. crm.warehouse.ungueltiger_datentyp
+msgctxt "crm.warehouse.ungueltiger_datentyp"
+msgid "Ungültiger Datentyp."
+msgstr "Invalid data type."
+
+#. crm.warehouse.ungueltiger_inhaltstyp
+msgctxt "crm.warehouse.ungueltiger_inhaltstyp"
+msgid "Ungültiger Inhaltstyp."
+msgstr "Invalid content type."
+
+#. crm.warehouse.ungueltiger_lagerort
+msgctxt "crm.warehouse.ungueltiger_lagerort"
+msgid "Ungültiger Lagerort."
+msgstr "Invalid warehouse location."
+
+#. crm.warehouse.ungueltiger_snapshot_fuer_soll_ist
+msgctxt "crm.warehouse.ungueltiger_snapshot_fuer_soll_ist"
+msgid "Ungültiger Snapshot für Soll/Ist."
+msgstr "Invalid snapshot for plan/actual."
+
+#. crm.warehouse.ungueltiger_soll_ist_eintrag
+msgctxt "crm.warehouse.ungueltiger_soll_ist_eintrag"
+msgid "Ungültiger Soll/Ist-Eintrag."
+msgstr "Invalid plan/actual entry."
+
+#. crm.warehouse.ungueltiger_status
+msgctxt "crm.warehouse.ungueltiger_status"
+msgid "Ungültiger Status."
+msgstr "Invalid status."
+
+#. crm.warehouse.ungueltiger_stellplatz
+msgctxt "crm.warehouse.ungueltiger_stellplatz"
+msgid "Ungültiger Stellplatz."
+msgstr "Invalid bin."
+
+#. crm.warehouse.ungueltiger_umrechnungsfaktor
+msgctxt "crm.warehouse.ungueltiger_umrechnungsfaktor"
+msgid "Ungültiger Umrechnungsfaktor."
+msgstr "Invalid conversion factor."
+
+#. crm.warehouse.ungueltiges_formular_csrf
+msgctxt "crm.warehouse.ungueltiges_formular_csrf"
+msgid "Ungültiges Formular (CSRF)."
+msgstr "Invalid form (CSRF)."
+
+#. crm.warehouse.ungueltiges_formular_csrf_bzw_keine_berechtigung
+msgctxt "crm.warehouse.ungueltiges_formular_csrf_bzw_keine_berechtigung"
+msgid "Ungültiges Formular (CSRF) bzw. keine Berechtigung."
+msgstr "Invalid form (CSRF) or no permission."
+
+#. crm.warehouse.ungueltiges_inventurdatum
+msgctxt "crm.warehouse.ungueltiges_inventurdatum"
+msgid "Ungültiges Inventurdatum."
+msgstr "Invalid stock-count date."
+
+#. crm.warehouse.ungueltiges_regal
+msgctxt "crm.warehouse.ungueltiges_regal"
+msgid "Ungültiges Regal."
+msgstr "Invalid shelf."
+
+#. crm.warehouse.ungueltiges_rezept_fuer_snapshot
+msgctxt "crm.warehouse.ungueltiges_rezept_fuer_snapshot"
+msgid "Ungültiges Rezept für Snapshot."
+msgstr "Invalid recipe for snapshot."
+
+#. crm.warehouse.unspsc
+msgctxt "crm.warehouse.unspsc"
+msgid "UNSPSC"
+msgstr "UNSPSC"
+
+#. crm.warehouse.unterwegs_menge_unter_nachbestellt_anpassen
+msgctxt "crm.warehouse.unterwegs_menge_unter_nachbestellt_anpassen"
+msgid "Unterwegs — Menge unter Nachbestellt anpassen"
+msgstr "In transit — adjust quantity under On order"
+
+#. crm.warehouse.upload_fehlgeschlagen
+msgctxt "crm.warehouse.upload_fehlgeschlagen"
+msgid "Upload fehlgeschlagen."
+msgstr "Upload failed."
+
+#. crm.warehouse.upload_verzeichnis_konnte_nicht_erstellt_werden
+msgctxt "crm.warehouse.upload_verzeichnis_konnte_nicht_erstellt_werden"
+msgid "Upload-Verzeichnis konnte nicht erstellt werden."
+msgstr "Upload folder could not be created."
+
+#. crm.warehouse.upload_von_name_fehlgeschlagen
+msgctxt "crm.warehouse.upload_von_name_fehlgeschlagen"
+msgid "Upload von „{name}“ fehlgeschlagen."
+msgstr "Upload of “{name}” failed."
+
+#. crm.warehouse.url_ist_erforderlich
+msgctxt "crm.warehouse.url_ist_erforderlich"
+msgid "URL ist erforderlich."
+msgstr "URL is required."
+
+#. crm.warehouse.ursprungsland
+msgctxt "crm.warehouse.ursprungsland"
+msgid "Ursprungsland"
+msgstr "Country of origin"
+
+#. crm.warehouse.ust_0
+msgctxt "crm.warehouse.ust_0"
+msgid "USt 0%"
+msgstr "VAT 0%"
+
+#. crm.warehouse.ust_0_13b_z_b_photovoltaik
+msgctxt "crm.warehouse.ust_0_13b_z_b_photovoltaik"
+msgid "USt 0% §13b (z. B. Photovoltaik)"
+msgstr "VAT 0% §13b (e.g. photovoltaics)"
+
+#. crm.warehouse.ust_0_19_ustg
+msgctxt "crm.warehouse.ust_0_19_ustg"
+msgid "USt 0% § 19 UStG"
+msgstr "VAT 0% § 19 UStG"
+
+#. crm.warehouse.ust_0_4_ustg
+msgctxt "crm.warehouse.ust_0_4_ustg"
+msgid "USt 0% § 4 UStG"
+msgstr "VAT 0% § 4 UStG"
+
+#. crm.warehouse.ust_19
+msgctxt "crm.warehouse.ust_19"
+msgid "USt 19%"
+msgstr "VAT 19%"
+
+#. crm.warehouse.ust_7
+msgctxt "crm.warehouse.ust_7"
+msgid "USt 7%"
+msgstr "VAT 7%"
+
+#. crm.warehouse.variante
+msgctxt "crm.warehouse.variante"
+msgid "Variante"
+msgstr "Variant"
+
+#. crm.warehouse.variante_eigener_artikel_eigene_nummer_eigener_bestand_optional_einem_el
+msgctxt "crm.warehouse.variante_eigener_artikel_eigene_nummer_eigener_bestand_optional_einem_el"
+msgid "Variante = eigener Artikel (eigene Nummer, eigener Bestand), optional einem Eltern-Artikel zugeordnet. Beispiel: T-Shirt Blau M als Variante von T-Shirt. Nur eine Ebene — Eltern selbst keine Variante."
+msgstr "Variant = its own item (own number, own stock), optionally assigned to a parent item. Example: T-shirt blue M as a variant of T-shirt. Only one level — the parent itself is not a variant."
+
+#. crm.warehouse.varianten_bezeichnung
+msgctxt "crm.warehouse.varianten_bezeichnung"
+msgid "Varianten-Bezeichnung"
+msgstr "Variant name"
+
+#. crm.warehouse.verf
+msgctxt "crm.warehouse.verf"
+msgid "· Verf."
+msgstr "· avail."
+
+#. crm.warehouse.verfuegbar
+msgctxt "crm.warehouse.verfuegbar"
+msgid "Verfügbar"
+msgstr "Available"
+
+#. crm.warehouse.verfuegbar_zeitraum
+msgctxt "crm.warehouse.verfuegbar_zeitraum"
+msgid "Verfügbar (Zeitraum)"
+msgstr "Available (period)"
+
+#. crm.warehouse.verknuepfung_mit_lieferschein_oder_auftrag_oder_manuell_per_strichcode_a
+msgctxt "crm.warehouse.verknuepfung_mit_lieferschein_oder_auftrag_oder_manuell_per_strichcode_a"
+msgid "Verknüpfung mit Lieferschein oder Auftrag — oder manuell per Strichcode (Artikel/Karton)."
+msgstr "Link to a delivery note or order — or manually by barcode (item/carton)."
+
+#. crm.warehouse.verpackung
+msgctxt "crm.warehouse.verpackung"
+msgid "Verpackung"
+msgstr "Packaging"
+
+#. crm.warehouse.verpackungseinheit_braucht_bezeichnung_oder_code
+msgctxt "crm.warehouse.verpackungseinheit_braucht_bezeichnung_oder_code"
+msgid "Verpackungseinheit braucht Bezeichnung oder Code."
+msgstr "Packing unit needs a name or code."
+
+#. crm.warehouse.verpackungskette_eine_einheit_darf_an_genau_einer_uebergeordneten_einhei
+msgctxt "crm.warehouse.verpackungskette_eine_einheit_darf_an_genau_einer_uebergeordneten_einhei"
+msgid "Verpackungskette: eine Einheit darf an genau einer übergeordneten Einheit desselben Artikels hängen. Der Faktor bleibt die Menge in der Lagereinheit. Lagerbestand und Bewegungen bleiben in der Einheit am Artikel. Die Umrechnung bucht keinen Bestand."
+msgstr "Packing chain: a unit may hang from exactly one parent unit of the same item. The factor stays the quantity in the stock unit. Stock and movements stay in the item unit. Conversion posts no stock."
+
+#. crm.warehouse.verpackungskette_verkaufseinheiten
+msgctxt "crm.warehouse.verpackungskette_verkaufseinheiten"
+msgid "Verpackungskette / Verkaufseinheiten"
+msgstr "Packing chain / sales units"
+
+#. crm.warehouse.verschnitt
+msgctxt "crm.warehouse.verschnitt"
+msgid "Verschnitt %"
+msgstr "Scrap %"
+
+#. crm.warehouse.verschnitt_muss_zwischen_0_und_100_liegen
+msgctxt "crm.warehouse.verschnitt_muss_zwischen_0_und_100_liegen"
+msgid "Verschnitt muss zwischen 0 und 100 % liegen."
+msgstr "Scrap must be between 0 and 100%."
+
+#. crm.warehouse.versendet
+msgctxt "crm.warehouse.versendet"
+msgid "Versendet"
+msgstr "Sent"
+
+#. crm.warehouse.version
+msgctxt "crm.warehouse.version"
+msgid "Version"
+msgstr "Version"
+
+#. crm.warehouse.videolaenge_sekunden_optional
+msgctxt "crm.warehouse.videolaenge_sekunden_optional"
+msgid "Videolänge (Sekunden, optional)"
+msgstr "Video length (seconds, optional)"
+
+#. crm.warehouse.vk
+msgctxt "crm.warehouse.vk"
+msgid "· VK"
+msgstr "· sales"
+
+#. crm.warehouse.vk_2
+msgctxt "crm.warehouse.vk_2"
+msgid "Δ VK"
+msgstr "Δ sales price"
+
+#. crm.warehouse.vk_mit_marge
+msgctxt "crm.warehouse.vk_mit_marge"
+msgid "VK (mit Marge)"
+msgstr "Sales price (with margin)"
+
+#. crm.warehouse.von
+msgctxt "crm.warehouse.von"
+msgid "Von"
+msgstr "From"
+
+#. crm.warehouse.von_bei_datumsbereich
+msgctxt "crm.warehouse.von_bei_datumsbereich"
+msgid "Von (bei Datumsbereich)"
+msgstr "From (for a date range)"
+
+#. crm.warehouse.vorgaenger_ausser_betrieb
+msgctxt "crm.warehouse.vorgaenger_ausser_betrieb"
+msgid "Vorgänger außer Betrieb"
+msgstr "Predecessor out of service"
+
+#. crm.warehouse.vorhandene_chargen_serien_nur_anzeige_buchen_unter_lager
+msgctxt "crm.warehouse.vorhandene_chargen_serien_nur_anzeige_buchen_unter_lager"
+msgid "Vorhandene Chargen / Serien (nur Anzeige — buchen unter Lager):"
+msgstr "Existing lots / serials (display only — post under Warehouse):"
+
+#. crm.warehouse.vorkalkulation
+msgctxt "crm.warehouse.vorkalkulation"
+msgid "Vorkalkulation"
+msgstr "Pre-costing"
+
+#. crm.warehouse.vorschlag
+msgctxt "crm.warehouse.vorschlag"
+msgid "Vorschlag"
+msgstr "Suggestion"
+
+#. crm.warehouse.vorschlag_2
+msgctxt "crm.warehouse.vorschlag_2"
+msgid "Vorschlag:"
+msgstr "Suggestion:"
+
+#. crm.warehouse.vorschlag_anzeigen
+msgctxt "crm.warehouse.vorschlag_anzeigen"
+msgid "Vorschlag anzeigen"
+msgstr "Show suggestion"
+
+#. crm.warehouse.vorschlag_aus_der_gespeicherten_verpackungskette_er_legt_keine_einheit_a
+msgctxt "crm.warehouse.vorschlag_aus_der_gespeicherten_verpackungskette_er_legt_keine_einheit_a"
+msgid "Vorschlag aus der gespeicherten Verpackungskette. Er legt keine Einheit an und bucht keinen Bestand."
+msgstr "Suggestion from the saved packing chain. It creates no unit and posts no stock."
+
+#. crm.warehouse.vorschlag_aus_fibu_konten_maschinenlaufzeit
+msgctxt "crm.warehouse.vorschlag_aus_fibu_konten_maschinenlaufzeit"
+msgid "Vorschlag aus FiBu-Konten ÷ Maschinenlaufzeit —"
+msgstr "Suggestion from ledger accounts ÷ machine runtime —"
+
+#. crm.warehouse.vorschlag_lagerplatz
+msgctxt "crm.warehouse.vorschlag_lagerplatz"
+msgid "Vorschlag Lagerplatz"
+msgstr "Stock-place suggestion"
+
+#. crm.warehouse.waehlen
+msgctxt "crm.warehouse.waehlen"
+msgid "— wählen —"
+msgstr "— choose —"
+
+#. crm.warehouse.wahl
+msgctxt "crm.warehouse.wahl"
+msgid "Wahl"
+msgstr "Choice"
+
+#. crm.warehouse.ware_eingetroffen
+msgctxt "crm.warehouse.ware_eingetroffen"
+msgid "Ware eingetroffen"
+msgstr "Goods arrived"
+
+#. crm.warehouse.ware_eingetroffen_aus_nachbestellt_entfernen
+msgctxt "crm.warehouse.ware_eingetroffen_aus_nachbestellt_entfernen"
+msgid "Ware eingetroffen — aus Nachbestellt entfernen"
+msgstr "Goods arrived — remove from On order"
+
+#. crm.warehouse.warenausgang
+msgctxt "crm.warehouse.warenausgang"
+msgid "Warenausgang"
+msgstr "Goods issue"
+
+#. crm.warehouse.warenausgang_buchen
+msgctxt "crm.warehouse.warenausgang_buchen"
+msgid "Warenausgang buchen"
+msgstr "Post goods issue"
+
+#. crm.warehouse.warenausgang_verkauf
+msgctxt "crm.warehouse.warenausgang_verkauf"
+msgid "Warenausgang (Verkauf)"
+msgstr "Goods issue (sale)"
+
+#. crm.warehouse.wareneingang
+msgctxt "crm.warehouse.wareneingang"
+msgid "Wareneingang"
+msgstr "Goods receipt"
+
+#. crm.warehouse.wareneingang_buchen
+msgctxt "crm.warehouse.wareneingang_buchen"
+msgid "Wareneingang buchen"
+msgstr "Post goods receipt"
+
+#. crm.warehouse.wareneingang_einkauf
+msgctxt "crm.warehouse.wareneingang_einkauf"
+msgid "Wareneingang (Einkauf)"
+msgstr "Goods receipt (purchase)"
+
+#. crm.warehouse.wartung
+msgctxt "crm.warehouse.wartung"
+msgid "Wartung"
+msgstr "Maintenance"
+
+#. crm.warehouse.wartung_2
+msgctxt "crm.warehouse.wartung_2"
+msgid "Wartung:"
+msgstr "Maintenance:"
+
+#. crm.warehouse.wartung_3
+msgctxt "crm.warehouse.wartung_3"
+msgid "· Wartung"
+msgstr "· maintenance"
+
+#. crm.warehouse.wartung_protokollieren
+msgctxt "crm.warehouse.wartung_protokollieren"
+msgid "Wartung protokollieren"
+msgstr "Log maintenance"
+
+#. crm.warehouse.wartung_vorschlag_im_snapshot
+msgctxt "crm.warehouse.wartung_vorschlag_im_snapshot"
+msgid "Wartung Vorschlag im Snapshot:"
+msgstr "Maintenance suggestion in the snapshot:"
+
+#. crm.warehouse.wartung_vorschlag_nicht_in_sk_vk_keine_fibu
+msgctxt "crm.warehouse.wartung_vorschlag_nicht_in_sk_vk_keine_fibu"
+msgid "Wartung Vorschlag (nicht in SK/VK, keine FiBu):"
+msgstr "Maintenance suggestion (not in cost/sales price, no ledger):"
+
+#. crm.warehouse.wartungskosten_geschaetzt
+msgctxt "crm.warehouse.wartungskosten_geschaetzt"
+msgid "Wartungskosten geschätzt"
+msgstr "Estimated maintenance cost"
+
+#. crm.warehouse.wartungsplaene
+msgctxt "crm.warehouse.wartungsplaene"
+msgid "Wartungspläne"
+msgstr "Maintenance plans"
+
+#. crm.warehouse.wartungsplan_braucht_einen_titel
+msgctxt "crm.warehouse.wartungsplan_braucht_einen_titel"
+msgid "Wartungsplan braucht einen Titel."
+msgstr "Maintenance plan needs a title."
+
+#. crm.warehouse.wartungsplan_optional
+msgctxt "crm.warehouse.wartungsplan_optional"
+msgid "Wartungsplan (optional)"
+msgstr "Maintenance plan (optional)"
+
+#. crm.warehouse.wartungsplan_speichern
+msgctxt "crm.warehouse.wartungsplan_speichern"
+msgid "Wartungsplan speichern"
+msgstr "Save maintenance plan"
+
+#. crm.warehouse.was_hat_sie_gekostet_und_wie_lange_nutzen_sie_sie
+msgctxt "crm.warehouse.was_hat_sie_gekostet_und_wie_lange_nutzen_sie_sie"
+msgid "Was hat sie gekostet — und wie lange nutzen Sie sie?"
+msgstr "What did it cost — and how long will you use it?"
+
+#. crm.warehouse.was_und_wie_lange_gilt_fuer_reklamation_sofort_sichtbar
+msgctxt "crm.warehouse.was_und_wie_lange_gilt_fuer_reklamation_sofort_sichtbar"
+msgid "Was und wie lange gilt — für Reklamation sofort sichtbar"
+msgstr "What applies and for how long — visible at once for a complaint"
+
+#. crm.warehouse.was_waere_wenn
+msgctxt "crm.warehouse.was_waere_wenn"
+msgid "Was wäre wenn…"
+msgstr "What if…"
+
+#. crm.warehouse.weiter
+msgctxt "crm.warehouse.weiter"
+msgid "Weiter"
+msgstr "Next"
+
+#. crm.warehouse.wenn_keine_belegung
+msgctxt "crm.warehouse.wenn_keine_belegung"
+msgid "wenn keine Belegung"
+msgstr "if no booking"
+
+#. crm.warehouse.wenn_nicht_gesetzt_erscheint_der_eintrag_nicht_in_der_preisliste_auf_der
+msgctxt "crm.warehouse.wenn_nicht_gesetzt_erscheint_der_eintrag_nicht_in_der_preisliste_auf_der"
+msgid "Wenn nicht gesetzt, erscheint der Eintrag nicht in der Preisliste auf der Website."
+msgstr "If not set, the entry does not appear in the website price list."
+
+#. crm.warehouse.wie_heisst_die_maschine_oder_der_arbeitsplatz
+msgctxt "crm.warehouse.wie_heisst_die_maschine_oder_der_arbeitsplatz"
+msgid "Wie heißt die Maschine oder der Arbeitsplatz?"
+msgstr "What is the machine or work centre called?"
+
+#. crm.warehouse.wie_viel_flaeche_und_wie_viele_personen
+msgctxt "crm.warehouse.wie_viel_flaeche_und_wie_viele_personen"
+msgid "Wie viel Fläche und wie viele Personen?"
+msgstr "How much space and how many people?"
+
+#. crm.warehouse.wie_viel_leistung_braucht_sie_ungefaehr
+msgctxt "crm.warehouse.wie_viel_leistung_braucht_sie_ungefaehr"
+msgid "Wie viel Leistung braucht sie ungefähr?"
+msgstr "About how much power does it need?"
+
+#. crm.warehouse.wie_viele_personen_bedienen_die_maschine
+msgctxt "crm.warehouse.wie_viele_personen_bedienen_die_maschine"
+msgid "Wie viele Personen bedienen die Maschine?"
+msgstr "How many people operate the machine?"
+
+#. crm.warehouse.wieder_aktivieren
+msgctxt "crm.warehouse.wieder_aktivieren"
+msgid "Wieder aktivieren"
+msgstr "Activate again"
+
+#. crm.warehouse.wieder_geplant
+msgctxt "crm.warehouse.wieder_geplant"
+msgid "Wieder geplant"
+msgstr "Planned again"
+
+#. crm.warehouse.wird_gesetzt_wenn_in_der_datei_kein_bereich_enthalten_ist
+msgctxt "crm.warehouse.wird_gesetzt_wenn_in_der_datei_kein_bereich_enthalten_ist"
+msgid "Wird gesetzt, wenn in der Datei kein Bereich enthalten ist."
+msgstr "Used when the file contains no area."
+
+#. crm.warehouse.wird_live_mitgerechnet_speichern_erst_am_schluss_noetig
+msgctxt "crm.warehouse.wird_live_mitgerechnet_speichern_erst_am_schluss_noetig"
+msgid "Wird live mitgerechnet — Speichern erst am Schluss nötig."
+msgstr "Calculated live — saving is only needed at the end."
+
+#. crm.warehouse.wissen_speichern
+msgctxt "crm.warehouse.wissen_speichern"
+msgid "Wissen speichern"
+msgstr "Save knowledge"
+
+#. crm.warehouse.wissen_stoerungen
+msgctxt "crm.warehouse.wissen_stoerungen"
+msgid "Wissen & Störungen"
+msgstr "Knowledge & faults"
+
+#. crm.warehouse.woche
+msgctxt "crm.warehouse.woche"
+msgid "Woche"
+msgstr "Week"
+
+#. crm.warehouse.woche_2
+msgctxt "crm.warehouse.woche_2"
+msgid "Woche →"
+msgstr "Week →"
+
+#. crm.warehouse.woche_3
+msgctxt "crm.warehouse.woche_3"
+msgid "← Woche"
+msgstr "← Week"
+
+#. crm.warehouse.wochen_monatsansicht_plus_liste_fuer_geplante_produktion_wartung_und_spe
+msgctxt "crm.warehouse.wochen_monatsansicht_plus_liste_fuer_geplante_produktion_wartung_und_spe"
+msgid "Wochen-/Monatsansicht plus Liste fuer geplante Produktion, Wartung und Sperrzeiten. Bearbeiten und Status (geplant/erledigt) sind möglich; Storno bleibt getrennt. Kein Drag-and-drop; Konflikt nur markieren, nicht automatisch entscheiden."
+msgstr "Week/month view plus a list for planned production, maintenance and downtime. Editing and status (planned/done) are possible; cancellation stays separate. No drag and drop; conflicts are marked only, not decided automatically."
+
+#. crm.warehouse.wunsch_marge
+msgctxt "crm.warehouse.wunsch_marge"
+msgid "Wunsch-Marge (%)"
+msgstr "Target margin (%)"
+
+#. crm.warehouse.z_b_120
+msgctxt "crm.warehouse.z_b_120"
+msgid "z. B. 120"
+msgstr "e.g. 120"
+
+#. crm.warehouse.z_b_180
+msgctxt "crm.warehouse.z_b_180"
+msgid "z. B. 180"
+msgstr "e.g. 180"
+
+#. crm.warehouse.z_b_2_oder_5_5
+msgctxt "crm.warehouse.z_b_2_oder_5_5"
+msgid "z. B. -2 oder 5,5"
+msgstr "e.g. -2 or 5.5"
+
+#. crm.warehouse.z_b_6300_6400
+msgctxt "crm.warehouse.z_b_6300_6400"
+msgid "z. B. 6300, 6400"
+msgstr "e.g. 6300, 6400"
+
+#. crm.warehouse.z_b_abhaengig_von_rohstofffeuchte_oder_verpackungsgroesse
+msgctxt "crm.warehouse.z_b_abhaengig_von_rohstofffeuchte_oder_verpackungsgroesse"
+msgid "z. B. abhängig von Rohstofffeuchte oder Verpackungsgröße"
+msgstr "e.g. depends on raw-material moisture or pack size"
+
+#. crm.warehouse.z_b_charge_creme_a
+msgctxt "crm.warehouse.z_b_charge_creme_a"
+msgid "z. B. Charge Creme A"
+msgstr "e.g. lot cream A"
+
+#. crm.warehouse.z_b_de
+msgctxt "crm.warehouse.z_b_de"
+msgid "z. B. DE"
+msgstr "e.g. DE"
+
+#. crm.warehouse.z_b_err_hydraulik_404
+msgctxt "crm.warehouse.z_b_err_hydraulik_404"
+msgid "z. B. ERR_HYDRAULIK_404"
+msgstr "e.g. ERR_HYDRAULIK_404"
+
+#. crm.warehouse.z_b_etikett
+msgctxt "crm.warehouse.z_b_etikett"
+msgid "z. B. Etikett"
+msgstr "e.g. label"
+
+#. crm.warehouse.z_b_fertige_stuecke_kg_produkt
+msgctxt "crm.warehouse.z_b_fertige_stuecke_kg_produkt"
+msgid "z. B. fertige Stücke, kg Produkt"
+msgstr "e.g. finished pieces, kg product"
+
+#. crm.warehouse.z_b_filter_gewechselt_dichtung_geprueft
+msgctxt "crm.warehouse.z_b_filter_gewechselt_dichtung_geprueft"
+msgid "z. B. Filter gewechselt, Dichtung geprüft"
+msgstr "e.g. filter changed, seal checked"
+
+#. crm.warehouse.z_b_groesse_m_blau
+msgctxt "crm.warehouse.z_b_groesse_m_blau"
+msgid "z. B. Größe M / blau"
+msgstr "e.g. size M / blue"
+
+#. crm.warehouse.z_b_hydraulik_druckabfall
+msgctxt "crm.warehouse.z_b_hydraulik_druckabfall"
+msgid "z. B. Hydraulik-Druckabfall"
+msgstr "e.g. hydraulic pressure drop"
+
+#. crm.warehouse.z_b_jahresvorrat_sonderangebot
+msgctxt "crm.warehouse.z_b_jahresvorrat_sonderangebot"
+msgid "z. B. Jahresvorrat Sonderangebot"
+msgstr "e.g. annual stock special offer"
+
+#. crm.warehouse.z_b_mischen
+msgctxt "crm.warehouse.z_b_mischen"
+msgid "z. B. Mischen"
+msgstr "e.g. mixing"
+
+#. crm.warehouse.z_b_monatswartung_mischer
+msgctxt "crm.warehouse.z_b_monatswartung_mischer"
+msgid "z. B. Monatswartung Mischer"
+msgstr "e.g. monthly mixer service"
+
+#. crm.warehouse.z_b_rohmasse_granulat_teig
+msgctxt "crm.warehouse.z_b_rohmasse_granulat_teig"
+msgid "z. B. Rohmasse, Granulat, Teig"
+msgstr "e.g. raw mass, granules, dough"
+
+#. crm.warehouse.z_b_rohstoff_bereitstellen_reinigung_vorher_einplanen
+msgctxt "crm.warehouse.z_b_rohstoff_bereitstellen_reinigung_vorher_einplanen"
+msgid "z. B. Rohstoff bereitstellen, Reinigung vorher einplanen"
+msgstr "e.g. prepare raw material, plan cleaning beforehand"
+
+#. crm.warehouse.z_b_ruehrwerk_in_der_backstube
+msgctxt "crm.warehouse.z_b_ruehrwerk_in_der_backstube"
+msgid "z. B. Rührwerk in der Backstube"
+msgstr "e.g. mixer in the bakery"
+
+#. crm.warehouse.z_b_schwund_retoure_ohne_beleg
+msgctxt "crm.warehouse.z_b_schwund_retoure_ohne_beleg"
+msgid "z. B. Schwund, Retoure ohne Beleg"
+msgstr "e.g. shrinkage, return without document"
+
+#. crm.warehouse.zaehlliste_leer
+msgctxt "crm.warehouse.zaehlliste_leer"
+msgid "Zählliste leer"
+msgstr "Blank count sheet"
+
+#. crm.warehouse.zaehlliste_mit_soll
+msgctxt "crm.warehouse.zaehlliste_mit_soll"
+msgid "Zählliste mit Soll"
+msgstr "Count sheet with book stock"
+
+#. crm.warehouse.zaehllisten_oeffnen_im_browser_dort_drucken_pdf_speichern_gruppiert_nach
+msgctxt "crm.warehouse.zaehllisten_oeffnen_im_browser_dort_drucken_pdf_speichern_gruppiert_nach"
+msgid "Zähllisten öffnen im Browser — dort „Drucken / PDF speichern“. Gruppiert nach Ort · Halle · Regal mit Unterschriftsfeld."
+msgstr "Count sheets open in the browser — there “Print / save PDF”. Grouped by location · hall · shelf with a signature field."
+
+#. crm.warehouse.zaehlung_gespeichert
+msgctxt "crm.warehouse.zaehlung_gespeichert"
+msgid "Zählung gespeichert."
+msgstr "Count saved."
+
+#. crm.warehouse.zaehlung_speichern
+msgctxt "crm.warehouse.zaehlung_speichern"
+msgid "Zählung speichern"
+msgstr "Save count"
+
+#. crm.warehouse.zeit_min
+msgctxt "crm.warehouse.zeit_min"
+msgid "Zeit (Min.)"
+msgstr "Time (min.)"
+
+#. crm.warehouse.zeitraum
+msgctxt "crm.warehouse.zeitraum"
+msgid "Zeitraum"
+msgstr "Period"
+
+#. crm.warehouse.zeitraum_derzeit_aus_den_sichtbaren_fenstern_abgeleitet_fuer_feste_ausla
+msgctxt "crm.warehouse.zeitraum_derzeit_aus_den_sichtbaren_fenstern_abgeleitet_fuer_feste_ausla"
+msgid "Zeitraum derzeit aus den sichtbaren Fenstern abgeleitet — für feste Auslastung bitte Von/Bis filtern."
+msgstr "Period currently derived from the visible windows — for fixed utilisation please filter From/To."
+
+#. crm.warehouse.zeitraum_von_datum_darf_nicht_nach_bis_datum_liegen
+msgctxt "crm.warehouse.zeitraum_von_datum_darf_nicht_nach_bis_datum_liegen"
+msgid "Zeitraum: Von-Datum darf nicht nach Bis-Datum liegen."
+msgstr "Period: from date must not be after to date."
+
+#. crm.warehouse.zeitraum_von_und_bis_datum_erforderlich
+msgctxt "crm.warehouse.zeitraum_von_und_bis_datum_erforderlich"
+msgid "Zeitraum: Von- und Bis-Datum erforderlich."
+msgstr "Period: from and to dates are required."
+
+#. crm.warehouse.zerbrechlich
+msgctxt "crm.warehouse.zerbrechlich"
+msgid "Zerbrechlich"
+msgstr "Fragile"
+
+#. crm.warehouse.zielmenge
+msgctxt "crm.warehouse.zielmenge"
+msgid "Zielmenge"
+msgstr "Target quantity"
+
+#. crm.warehouse.zolltarifnummer
+msgctxt "crm.warehouse.zolltarifnummer"
+msgid "Zolltarifnummer"
+msgstr "Customs tariff number"
+
+#. crm.warehouse.zuerst_kunde_waehlen
+msgctxt "crm.warehouse.zuerst_kunde_waehlen"
+msgid "Zuerst Kunde wählen …"
+msgstr "Choose customer first …"
+
+#. crm.warehouse.zugeordnet_werden_nummern_kommen_aus_den
+msgctxt "crm.warehouse.zugeordnet_werden_nummern_kommen_aus_den"
+msgid "zugeordnet werden. Nummern kommen aus den"
+msgstr "be assigned. Numbers come from the"
+
+#. crm.warehouse.zum_speichern_ist_eine_funktionierende
+msgctxt "crm.warehouse.zum_speichern_ist_eine_funktionierende"
+msgid "Zum Speichern ist eine funktionierende"
+msgstr "Saving needs a working"
+
+#. crm.warehouse.zum_wareneingang
+msgctxt "crm.warehouse.zum_wareneingang"
+msgid "Zum Wareneingang"
+msgstr "Go to goods receipt"
+
+#. crm.warehouse.zuordnung
+msgctxt "crm.warehouse.zuordnung"
+msgid "Zuordnung"
+msgstr "Assignment"
+
+#. crm.warehouse.zur_maschine
+msgctxt "crm.warehouse.zur_maschine"
+msgid "Zur Maschine"
+msgstr "To the machine"
+
+#. crm.warehouse.zurueck
+msgctxt "crm.warehouse.zurueck"
+msgid "Zurück"
+msgstr "Back"
+
+#. crm.warehouse.zurueck_2
+msgctxt "crm.warehouse.zurueck_2"
+msgid "← Zurück"
+msgstr "← Back"
+
+#. crm.warehouse.zurueck_zu_maschinen
+msgctxt "crm.warehouse.zurueck_zu_maschinen"
+msgid "Zurück zu Maschinen"
+msgstr "Back to machines"
+
+#. crm.warehouse.zurueck_zur_rezeptur
+msgctxt "crm.warehouse.zurueck_zur_rezeptur"
+msgid "Zurück zur Rezeptur"
+msgstr "Back to recipes"
+
+#. crm.warehouse.zuruecksetzen
+msgctxt "crm.warehouse.zuruecksetzen"
+msgid "Zurücksetzen"
+msgstr "Reset"
+
+#. crm.warehouse.zusatz
+msgctxt "crm.warehouse.zusatz"
+msgid "· Zusatz"
+msgstr "· extra"
+
+#. crm.warehouse.zusatz_und_verpackungsmaterial
+msgctxt "crm.warehouse.zusatz_und_verpackungsmaterial"
+msgid "Zusatz- und Verpackungsmaterial"
+msgstr "Auxiliary and packing material"
+
+#. crm.warehouse.zusatz_verpackungsmaterial_gespeichert
+msgctxt "crm.warehouse.zusatz_verpackungsmaterial_gespeichert"
+msgid "Zusatz-/Verpackungsmaterial gespeichert."
+msgstr "Auxiliary/packing material saved."
+
+#. crm.warehouse.zusatzmaterial_deaktiviert
+msgctxt "crm.warehouse.zusatzmaterial_deaktiviert"
+msgid "Zusatzmaterial deaktiviert."
+msgstr "Auxiliary material deactivated."
+
+#. crm.warehouse.zusatzmaterial_im_snapshot
+msgctxt "crm.warehouse.zusatzmaterial_im_snapshot"
+msgid "Zusatzmaterial im Snapshot:"
+msgstr "Auxiliary material in the snapshot:"
+
+#. crm.warehouse.zusatzmaterial_in_k
+msgctxt "crm.warehouse.zusatzmaterial_in_k"
+msgid "Zusatzmaterial in K"
+msgstr "Auxiliary material in K"
+
+#. crm.warehouse.zusatzmaterial_speichern
+msgctxt "crm.warehouse.zusatzmaterial_speichern"
+msgid "Zusatzmaterial speichern"
+msgstr "Save auxiliary material"
+
+#. crm.warehouse.zusatzstoff
+msgctxt "crm.warehouse.zusatzstoff"
+msgid "Zusatzstoff"
+msgstr "Additive"
+
+#. crm.warehouse.zusatzzeit_ohne_maschine_min
+msgctxt "crm.warehouse.zusatzzeit_ohne_maschine_min"
+msgid "Zusatzzeit ohne Maschine (Min.)"
+msgstr "Extra time without machine (min.)"
+
+#. crm.warehouse.zwei_buchstaben_leer_erlaubt
+msgctxt "crm.warehouse.zwei_buchstaben_leer_erlaubt"
+msgid "Zwei Buchstaben, leer erlaubt."
+msgstr "Two letters, empty allowed."
+
+#. crm.warehouse.zwischenpuffer
+msgctxt "crm.warehouse.zwischenpuffer"
+msgid "Zwischenpuffer"
+msgstr "Intermediate buffer"
+
+#. crm.warehouse.zyklen
+msgctxt "crm.warehouse.zyklen"
+msgid "Zyklen"
+msgstr "Cycles"
+
+#. crm.warehouse.zyklus_in_der_varianten_zuordnung_nicht_erlaubt
+msgctxt "crm.warehouse.zyklus_in_der_varianten_zuordnung_nicht_erlaubt"
+msgid "Zyklus in der Varianten-Zuordnung nicht erlaubt."
+msgstr "A cycle in the variant assignment is not allowed."

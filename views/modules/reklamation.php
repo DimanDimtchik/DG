@@ -39,12 +39,12 @@ $complaintExtra = $complaintTableSort->queryParams();
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Reklamation</h1>
-      <p class="dg-lead">Annahme, Beurteilung, Stellungnahme, Maßnahmen.</p>
+      <h1 class="dg-page-title"><?= WarehouseUiText::e('Reklamation') ?></h1>
+      <p class="dg-lead"><?= WarehouseUiText::e('Annahme, Beurteilung, Stellungnahme, Maßnahmen.') ?></p>
     </div>
     <div class="dg-toolbar">
       <?php if ($canEdit && $dbConnected) : ?>
-        <a class="dg-button dg-button--primary" href="/app?page=reklamation-form&amp;action=new">Neue Reklamation</a>
+        <a class="dg-button dg-button--primary" href="/app?page=reklamation-form&amp;action=new"><?= WarehouseUiText::e('Neue Reklamation') ?></a>
       <?php endif; ?>
     </div>
   </header>
@@ -67,16 +67,16 @@ $complaintExtra = $complaintTableSort->queryParams();
           <th<?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
             <a class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
                href="<?= View::escape($complaintTableSort->columnUrl($ck, ['paged' => null])) ?>"
-               title="Sortierung umschalten"><?= View::escape($cl) ?></a>
+               title="<?= WarehouseUiText::e('Sortierung umschalten') ?>"><?= View::escape(WarehouseUiText::shown($cl)) ?></a>
           </th>
           <?php endforeach; ?>
-          <th>Kontakt</th>
+          <th><?= WarehouseUiText::e('Kontakt') ?></th>
           <th></th>
         </tr>
       </thead>
       <tbody>
         <?php if ($rows === []) : ?>
-          <tr><td colspan="6" class="dg-table__empty">Noch keine Reklamationen.</td></tr>
+          <tr><td colspan="6" class="dg-table__empty"><?= WarehouseUiText::e('Noch keine Reklamationen.') ?></td></tr>
         <?php else : ?>
           <?php foreach ($rows as $row) : ?>
             <?php
@@ -87,12 +87,12 @@ $complaintExtra = $complaintTableSort->queryParams();
             <tr>
               <td><?= View::escape((string) ($row['complaint_number'] ?? '')) ?></td>
               <td><strong><?= View::escape((string) ($row['subject'] ?? '')) ?></strong></td>
-              <td><?= View::escape($statusLabels[$status] ?? $status) ?></td>
-              <td><?= View::escape($faultLabels[$fault] ?? $fault) ?></td>
+              <td><?= View::escape(WarehouseUiText::shown($statusLabels[$status] ?? $status)) ?></td>
+              <td><?= View::escape(WarehouseUiText::shown($faultLabels[$fault] ?? $fault)) ?></td>
               <td><?= View::escape((string) ($row['contact_name'] ?? '—')) ?></td>
               <td class="dg-table__actions">
                 <div class="dg-table__actions-group">
-                  <a class="dg-button dg-button--small" href="/app?page=reklamation-form&amp;action=edit&amp;id=<?= $cid ?>"><?= $canEdit ? 'Bearbeiten' : 'Anzeigen' ?></a>
+                  <a class="dg-button dg-button--small" href="/app?page=reklamation-form&amp;action=edit&amp;id=<?= $cid ?>"><?= $canEdit ? WarehouseUiText::e('Bearbeiten') : WarehouseUiText::e('Anzeigen') ?></a>
                 </div>
               </td>
             </tr>

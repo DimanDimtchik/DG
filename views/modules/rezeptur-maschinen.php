@@ -84,17 +84,17 @@ if ($bookingFilterWorkCenterId > 0) {
 $bookingToday = new DateTimeImmutable('today');
 $bookingQuickRanges = [
     [
-        'label' => 'Heute',
+        'label' => WarehouseUiText::shown('Heute'),
         'from' => $bookingToday->format('Y-m-d'),
         'to' => $bookingToday->format('Y-m-d'),
     ],
     [
-        'label' => 'Nächste 7 Tage',
+        'label' => WarehouseUiText::shown('Nächste 7 Tage'),
         'from' => $bookingToday->format('Y-m-d'),
         'to' => $bookingToday->modify('+6 days')->format('Y-m-d'),
     ],
     [
-        'label' => 'Dieser Monat',
+        'label' => WarehouseUiText::shown('Dieser Monat'),
         'from' => $bookingToday->modify('first day of this month')->format('Y-m-d'),
         'to' => $bookingToday->modify('last day of this month')->format('Y-m-d'),
     ],
@@ -293,45 +293,45 @@ $formatHelperMaterials = static function (mixed $json): string {
   <?php
     View::partial('partials/back-nav', [
         'href' => '/app?page=rezeptur',
-        'label' => 'Zurück zur Rezeptur',
+        'label' => WarehouseUiText::shown('Zurück zur Rezeptur'),
     ]);
   ?>
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Maschinen &amp; Arbeitsplätze</h1>
-      <p class="dg-lead">Stammdaten und berechneter Maschinenstundensatz. Neue Maschinen: geführter Assistent (Preis, Lebensdauer, Watt).</p>
+      <h1 class="dg-page-title"><?= WarehouseUiText::e('Maschinen & Arbeitsplätze') ?></h1>
+      <p class="dg-lead"><?= WarehouseUiText::e('Stammdaten und berechneter Maschinenstundensatz. Neue Maschinen: geführter Assistent (Preis, Lebensdauer, Watt).') ?></p>
     </div>
     <div class="dg-toolbar">
       <?php if ($canEdit && $dbConnected) : ?>
-        <a class="dg-button dg-button--primary" href="/app?page=rezeptur-maschine-form&amp;action=new">Maschine hinzufügen</a>
-        <a class="dg-button" href="/app?page=rezeptur-fliesslinien">Fließlinien</a>
+        <a class="dg-button dg-button--primary" href="/app?page=rezeptur-maschine-form&amp;action=new"><?= WarehouseUiText::e('Maschine hinzufügen') ?></a>
+        <a class="dg-button" href="/app?page=rezeptur-fliesslinien"><?= WarehouseUiText::e('Fließlinien') ?></a>
       <?php endif; ?>
     </div>
   </header>
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Datenbank nicht verbunden.
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a>
+      <?= WarehouseUiText::e('Datenbank nicht verbunden.') ?>
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= WarehouseUiText::e('Einstellungen → Datenbank') ?></a>
     </div>
   <?php endif; ?>
 
   <section class="dg-panel dg-mb-5" id="dg-machine-knowledge-search">
-    <h2 class="dg-subsection-title dg-mt-0">Fehlercode suchen</h2>
+    <h2 class="dg-subsection-title dg-mt-0"><?= WarehouseUiText::e('Fehlercode suchen') ?></h2>
     <p class="dg-field-hint">
-      Schnellsuche über alle Maschinen. Akademie-Clips kurz halten (wenige Minuten), echte Screenshots, Untertitel (VTT), einfache Sprache — Pflege am jeweiligen Maschinen-Eintrag unter „Wissen & Störungen“.
+      <?= WarehouseUiText::e('Schnellsuche über alle Maschinen. Akademie-Clips kurz halten (wenige Minuten), echte Screenshots, Untertitel (VTT), einfache Sprache — Pflege am jeweiligen Maschinen-Eintrag unter „Wissen & Störungen“.') ?>
     </p>
     <form method="get" action="/app" class="dg-form">
       <input type="hidden" name="page" value="rezeptur-maschinen">
       <label class="dg-field">
-        <span>Fehlercode</span>
-        <input type="text" name="knowledge_error" value="<?= View::escape($knowledgeErrorFilter) ?>" placeholder="z. B. ERR_HYDRAULIK_404"<?= !$dbConnected ? ' disabled' : '' ?>>
+        <span><?= WarehouseUiText::e('Fehlercode') ?></span>
+        <input type="text" name="knowledge_error" value="<?= View::escape($knowledgeErrorFilter) ?>" placeholder="<?= WarehouseUiText::e('z. B. ERR_HYDRAULIK_404') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
       </label>
       <div class="dg-form-actions">
-        <button type="submit" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Suchen</button>
+        <button type="submit" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Suchen') ?></button>
         <?php if ($knowledgeErrorFilter !== '') : ?>
-          <a class="dg-button dg-button--small dg-button--secondary" href="/app?page=rezeptur-maschinen#dg-machine-knowledge-search">Zurücksetzen</a>
+          <a class="dg-button dg-button--small dg-button--secondary" href="/app?page=rezeptur-maschinen#dg-machine-knowledge-search"><?= WarehouseUiText::e('Zurücksetzen') ?></a>
         <?php endif; ?>
       </div>
     </form>
@@ -340,16 +340,16 @@ $formatHelperMaterials = static function (mixed $json): string {
         <table class="dg-table dg-table--compact">
           <thead>
             <tr>
-              <th>Maschine</th>
-              <th>Titel</th>
-              <th>Art</th>
-              <th>Codes</th>
+              <th><?= WarehouseUiText::e('Maschine') ?></th>
+              <th><?= WarehouseUiText::e('Titel') ?></th>
+              <th><?= WarehouseUiText::e('Art') ?></th>
+              <th><?= WarehouseUiText::e('Codes') ?></th>
               <th></th>
             </tr>
           </thead>
           <tbody>
             <?php if ($knowledgeHits === []) : ?>
-              <tr><td colspan="5" class="dg-muted">Kein aktiver Eintrag zu diesem Fehlercode.</td></tr>
+              <tr><td colspan="5" class="dg-muted"><?= WarehouseUiText::e('Kein aktiver Eintrag zu diesem Fehlercode.') ?></td></tr>
             <?php else : ?>
               <?php foreach ($knowledgeHits as $hit) : ?>
                 <?php
@@ -360,12 +360,12 @@ $formatHelperMaterials = static function (mixed $json): string {
                 <tr>
                   <td><?= View::escape($hitWc > 0 ? ($workCenterNameById[$hitWc] ?? ('#' . $hitWc)) : '—') ?></td>
                   <td><?= View::escape((string) ($hit['title'] ?? '')) ?></td>
-                  <td><?= View::escape($knowledgeTypeLabels[$hitType] ?? $hitType) ?></td>
+                  <td><?= View::escape(WarehouseUiText::shown($knowledgeTypeLabels[$hitType] ?? $hitType)) ?></td>
                   <td><?= View::escape($hitCodes === [] ? '—' : implode(', ', $hitCodes)) ?></td>
                   <td class="dg-table__actions">
                     <?php if ($hitWc > 0) : ?>
                       <div class="dg-table__actions-group">
-                        <a class="dg-button dg-button--small" href="/app?page=rezeptur-maschine-form&amp;action=edit&amp;id=<?= $hitWc ?>#dg-machine-knowledge">Zur Maschine</a>
+                        <a class="dg-button dg-button--small" href="/app?page=rezeptur-maschine-form&amp;action=edit&amp;id=<?= $hitWc ?>#dg-machine-knowledge"><?= WarehouseUiText::e('Zur Maschine') ?></a>
                       </div>
                     <?php endif; ?>
                   </td>
@@ -379,55 +379,52 @@ $formatHelperMaterials = static function (mixed $json): string {
   </section>
 
   <section class="dg-card dg-mb-5" style="padding:16px;">
-    <h2 class="dg-subsection-title dg-mt-0">Kostensätze (global)</h2>
-    <p class="dg-field-hint">Fließen in den Stundensatz: Strom €/kWh, Raum €/m²·h, Lohn €/h je Bediener.</p>
+    <h2 class="dg-subsection-title dg-mt-0"><?= WarehouseUiText::e('Kostensätze (global)') ?></h2>
+    <p class="dg-field-hint"><?= WarehouseUiText::e('Fließen in den Stundensatz: Strom €/kWh, Raum €/m²·h, Lohn €/h je Bediener.') ?></p>
     <?php if ($canEdit && $dbConnected) : ?>
       <form method="post" action="/app?page=rezeptur-maschinen" class="dg-form">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <label class="dg-field">
-          <span>Strom (€ / kWh)</span>
+          <span><?= WarehouseUiText::e('Strom (€ / kWh)') ?></span>
           <input name="electricity_eur_per_kwh" inputmode="decimal" value="<?= View::escape($ratesForm['electricity_eur_per_kwh']) ?>">
         </label>
         <label class="dg-field">
-          <span>Raum (€ / m² · Stunde)</span>
+          <span><?= WarehouseUiText::e('Raum (€ / m² · Stunde)') ?></span>
           <input name="room_eur_per_m2_h" inputmode="decimal" value="<?= View::escape($ratesForm['room_eur_per_m2_h']) ?>">
         </label>
         <label class="dg-field">
-          <span>Lohn (€ / Stunde · Bediener)</span>
+          <span><?= WarehouseUiText::e('Lohn (€ / Stunde · Bediener)') ?></span>
           <input name="wage_eur_per_h" inputmode="decimal" value="<?= View::escape($ratesForm['wage_eur_per_h']) ?>">
         </label>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary" name="recipe_cost_rates_save" value="1">Kostensätze speichern</button>
+          <button type="submit" class="dg-button dg-button--primary" name="recipe_cost_rates_save" value="1"><?= WarehouseUiText::e('Kostensätze speichern') ?></button>
         </div>
       </form>
     <?php else : ?>
       <p>
-        Strom <?= View::escape(RecipeCostService::formatEur($rates['electricity_eur_per_kwh'])) ?>/kWh ·
-        Raum <?= View::escape(RecipeCostService::formatEur($rates['room_eur_per_m2_h'])) ?>/m²·h ·
-        Lohn <?= View::escape(RecipeCostService::formatEur($rates['wage_eur_per_h'], 2)) ?>/h
+        <?= WarehouseUiText::e('Strom') ?> <?= View::escape(RecipeCostService::formatEur($rates['electricity_eur_per_kwh'])) ?><?= WarehouseUiText::e('/kWh · Raum') ?> <?= View::escape(RecipeCostService::formatEur($rates['room_eur_per_m2_h'])) ?><?= WarehouseUiText::e('/m²·h · Lohn') ?> <?= View::escape(RecipeCostService::formatEur($rates['wage_eur_per_h'], 2)) ?><?= WarehouseUiText::e('/h') ?>
       </p>
     <?php endif; ?>
   </section>
 
   <section class="dg-panel dg-mb-5" id="dg-machine-overhead">
-    <h2 class="dg-subsection-title dg-mt-0">Gemeinkosten je Maschinenstunde</h2>
+    <h2 class="dg-subsection-title dg-mt-0"><?= WarehouseUiText::e('Gemeinkosten je Maschinenstunde') ?></h2>
     <p class="dg-field-hint">
-      Vorschlag aus FiBu-Konten ÷ Maschinenlaufzeit — <strong>nicht buchungswirksam</strong>, keine automatische Buchung.
-      Wird in der Rezeptur-Kalkulation als Aufschlag ausgewiesen, wenn aktiv.
+      <?= WarehouseUiText::e('Vorschlag aus FiBu-Konten ÷ Maschinenlaufzeit —') ?> <strong><?= WarehouseUiText::e('nicht buchungswirksam') ?></strong><?= WarehouseUiText::e(', keine automatische Buchung. Wird in der Rezeptur-Kalkulation als Aufschlag ausgewiesen, wenn aktiv.') ?>
     </p>
     <?php
       $ohRate = $overheadPreview['overhead_per_machine_hour'] ?? null;
       $ohWarnings = is_array($overheadPreview['warnings'] ?? null) ? $overheadPreview['warnings'] : [];
     ?>
     <p class="dg-lead">
-      Aktuell:
+      <?= WarehouseUiText::e('Aktuell:') ?>
       <?php if ($ohRate !== null) : ?>
-        <strong><?= View::escape(RecipeCostService::formatEur((float) $ohRate, 4)) ?>/h</strong>
-        · Kosten <?= View::escape(RecipeCostService::formatEur((float) ($overheadPreview['total_overhead_cost'] ?? 0), 2)) ?>
-        · Stunden <?= View::escape(number_format((float) ($overheadPreview['machine_hours'] ?? 0), 2, ',', '.')) ?>
+        <strong><?= View::escape(RecipeCostService::formatEur((float) $ohRate, 4)) ?><?= WarehouseUiText::e('/h') ?></strong>
+        <?= WarehouseUiText::e('· Kosten') ?> <?= View::escape(RecipeCostService::formatEur((float) ($overheadPreview['total_overhead_cost'] ?? 0), 2)) ?>
+        <?= WarehouseUiText::e('· Stunden') ?> <?= View::escape(number_format((float) ($overheadPreview['machine_hours'] ?? 0), 2, ',', '.')) ?>
         (<?= View::escape((string) ($overheadPreview['machine_hours_source'] ?? 'none')) ?>)
       <?php else : ?>
-        <span class="dg-muted">kein Satz berechenbar</span>
+        <span class="dg-muted"><?= WarehouseUiText::e('kein Satz berechenbar') ?></span>
       <?php endif; ?>
     </p>
     <?php if ($ohWarnings !== []) : ?>
@@ -441,42 +438,42 @@ $formatHelperMaterials = static function (mixed $json): string {
       <form method="post" action="/app?page=rezeptur-maschinen#dg-machine-overhead" class="dg-form">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <label class="dg-field">
-          <span><input type="checkbox" name="enabled" value="1"<?= !empty($overheadForm['enabled']) ? ' checked' : '' ?>> In Kalkulation nutzen</span>
+          <span><input type="checkbox" name="enabled" value="1"<?= !empty($overheadForm['enabled']) ? ' checked' : '' ?>> <?= WarehouseUiText::e('In Kalkulation nutzen') ?></span>
         </label>
         <label class="dg-field">
-          <span>Bezeichnung (optional)</span>
+          <span><?= WarehouseUiText::e('Bezeichnung (optional)') ?></span>
           <input type="text" name="label" maxlength="191" value="<?= View::escape((string) ($overheadForm['label'] ?? '')) ?>">
         </label>
         <label class="dg-field">
-          <span>Zeitraum</span>
+          <span><?= WarehouseUiText::e('Zeitraum') ?></span>
           <select name="period_mode">
-            <option value="fiscal_year"<?= (($overheadForm['period_mode'] ?? '') === 'fiscal_year') ? ' selected' : '' ?>>Geschäftsjahr</option>
-            <option value="date_range"<?= (($overheadForm['period_mode'] ?? '') === 'date_range') ? ' selected' : '' ?>>Datumsbereich</option>
+            <option value="fiscal_year"<?= (($overheadForm['period_mode'] ?? '') === 'fiscal_year') ? ' selected' : '' ?>><?= WarehouseUiText::e('Geschäftsjahr') ?></option>
+            <option value="date_range"<?= (($overheadForm['period_mode'] ?? '') === 'date_range') ? ' selected' : '' ?>><?= WarehouseUiText::e('Datumsbereich') ?></option>
           </select>
         </label>
         <label class="dg-field">
-          <span>Geschäftsjahr</span>
+          <span><?= WarehouseUiText::e('Geschäftsjahr') ?></span>
           <input type="number" name="fiscal_year" min="2000" max="2100" value="<?= View::escape((string) ($overheadForm['fiscal_year'] ?? date('Y'))) ?>">
         </label>
         <label class="dg-field">
-          <span>Von (bei Datumsbereich)</span>
+          <span><?= WarehouseUiText::e('Von (bei Datumsbereich)') ?></span>
           <input type="date" name="date_from" value="<?= View::escape((string) ($overheadForm['date_from'] ?? '')) ?>">
         </label>
         <label class="dg-field">
-          <span>Bis (bei Datumsbereich)</span>
+          <span><?= WarehouseUiText::e('Bis (bei Datumsbereich)') ?></span>
           <input type="date" name="date_to" value="<?= View::escape((string) ($overheadForm['date_to'] ?? '')) ?>">
         </label>
         <label class="dg-field dg-field--wide">
-          <span>Kontonummern (Komma getrennt)</span>
-          <input type="text" name="account_numbers" value="<?= View::escape((string) ($overheadForm['account_numbers'] ?? '')) ?>" placeholder="z. B. 6300, 6400">
-          <span class="dg-field-hint">Soll − Haben im Zeitraum, ohne Saldenvortrag.</span>
+          <span><?= WarehouseUiText::e('Kontonummern (Komma getrennt)') ?></span>
+          <input type="text" name="account_numbers" value="<?= View::escape((string) ($overheadForm['account_numbers'] ?? '')) ?>" placeholder="<?= WarehouseUiText::e('z. B. 6300, 6400') ?>">
+          <span class="dg-field-hint"><?= WarehouseUiText::e('Soll − Haben im Zeitraum, ohne Saldenvortrag.') ?></span>
         </label>
         <label class="dg-field">
-          <span>Maschinenstunden manuell (Fallback)</span>
-          <input type="text" name="manual_machine_hours" inputmode="decimal" value="<?= View::escape((string) ($overheadForm['manual_machine_hours'] ?? '')) ?>" placeholder="wenn keine Belegung">
+          <span><?= WarehouseUiText::e('Maschinenstunden manuell (Fallback)') ?></span>
+          <input type="text" name="manual_machine_hours" inputmode="decimal" value="<?= View::escape((string) ($overheadForm['manual_machine_hours'] ?? '')) ?>" placeholder="<?= WarehouseUiText::e('wenn keine Belegung') ?>">
         </label>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary" name="machine_overhead_save" value="1">Gemeinkosten speichern</button>
+          <button type="submit" class="dg-button dg-button--primary" name="machine_overhead_save" value="1"><?= WarehouseUiText::e('Gemeinkosten speichern') ?></button>
         </div>
       </form>
     <?php endif; ?>
@@ -486,21 +483,21 @@ $formatHelperMaterials = static function (mixed $json): string {
     <table class="dg-table">
       <thead>
         <tr>
-          <th>Name</th>
-          <th>Anschaffung</th>
-          <th>Nutzung (h)</th>
-          <th>kW</th>
-          <th>m²</th>
-          <th>Bediener</th>
-          <th>K<sub>masch</sub> / h</th>
-          <th>inkl. Lohn / h</th>
+          <th><?= WarehouseUiText::e('Name') ?></th>
+          <th><?= WarehouseUiText::e('Anschaffung') ?></th>
+          <th><?= WarehouseUiText::e('Nutzung (h)') ?></th>
+          <th><?= WarehouseUiText::e('kW') ?></th>
+          <th><?= WarehouseUiText::e('m²') ?></th>
+          <th><?= WarehouseUiText::e('Bediener') ?></th>
+          <th>K<sub>masch</sub> <?= WarehouseUiText::e('/ h') ?></th>
+          <th><?= WarehouseUiText::e('inkl. Lohn / h') ?></th>
           <th></th>
         </tr>
       </thead>
       <tbody>
         <?php if ($centers === []) : ?>
           <tr>
-            <td colspan="9" class="dg-table__empty">Noch keine Maschinen. Legen Sie einen Arbeitsplatz an, um den Stundensatz zu sehen.</td>
+            <td colspan="9" class="dg-table__empty"><?= WarehouseUiText::e('Noch keine Maschinen. Legen Sie einen Arbeitsplatz an, um den Stundensatz zu sehen.') ?></td>
           </tr>
         <?php else : ?>
           <?php foreach ($centers as $row) : ?>
@@ -513,7 +510,7 @@ $formatHelperMaterials = static function (mixed $json): string {
               <td>
                 <strong><?= View::escape((string) ($row['name'] ?? '')) ?></strong>
                 <?php if (!$active) : ?>
-                  <span class="dg-badge dg-badge--muted">inaktiv</span>
+                  <span class="dg-badge dg-badge--muted"><?= WarehouseUiText::e('inaktiv') ?></span>
                 <?php endif; ?>
               </td>
               <td><?= View::escape(RecipeCostService::formatEur((float) ($row['purchase_price'] ?? 0), 2)) ?></td>
@@ -524,7 +521,7 @@ $formatHelperMaterials = static function (mixed $json): string {
               <td><strong><?= View::escape(RecipeCostService::formatEur($bd['machine_per_h'])) ?></strong></td>
               <td><?= View::escape(RecipeCostService::formatEur($bd['loaded_per_h'])) ?></td>
               <td class="dg-table__actions">
-                <a href="/app?page=rezeptur-maschine-form&amp;action=edit&amp;id=<?= $wid ?>"><?= $canEdit ? 'Bearbeiten' : 'Anzeigen' ?></a>
+                <a href="/app?page=rezeptur-maschine-form&amp;action=edit&amp;id=<?= $wid ?>"><?= $canEdit ? WarehouseUiText::e('Bearbeiten') : WarehouseUiText::e('Anzeigen') ?></a>
               </td>
             </tr>
           <?php endforeach; ?>
@@ -534,15 +531,13 @@ $formatHelperMaterials = static function (mixed $json): string {
   </div>
 
   <p class="dg-field-hint dg-mt-3">
-    Formel: K<sub>masch</sub> = (Anschaffung ÷ Nutzungsdauer) + (kW × Strom) + (m² × Raum).
-    „inkl. Lohn“ = K<sub>masch</sub> + Bediener × Lohn.
+    <?= WarehouseUiText::e('Formel: K') ?><sub>masch</sub> <?= WarehouseUiText::e('= (Anschaffung ÷ Nutzungsdauer) + (kW × Strom) + (m² × Raum). „inkl. Lohn“ = K') ?><sub>masch</sub> <?= WarehouseUiText::e('+ Bediener × Lohn.') ?>
   </p>
 
   <section class="dg-card dg-mt-5" id="capacity" style="padding:16px;">
-    <h2 class="dg-subsection-title dg-mt-0">Kapazitätsprofile</h2>
+    <h2 class="dg-subsection-title dg-mt-0"><?= WarehouseUiText::e('Kapazitätsprofile') ?></h2>
     <p class="dg-field-hint">
-      Erfasst nur technische Leistung: Rohstoff-Input pro Stunde, Produkt-Output pro Stunde und Ausbeute.
-      Keine Belegung, keine Wartung, keine Buchung.
+      <?= WarehouseUiText::e('Erfasst nur technische Leistung: Rohstoff-Input pro Stunde, Produkt-Output pro Stunde und Ausbeute. Keine Belegung, keine Wartung, keine Buchung.') ?>
     </p>
 
     <?php if ($canEdit && $dbConnected && $centers !== []) : ?>
@@ -550,7 +545,7 @@ $formatHelperMaterials = static function (mixed $json): string {
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <div class="dg-form-grid">
           <label class="dg-field">
-            <span>Maschine</span>
+            <span><?= WarehouseUiText::e('Maschine') ?></span>
             <select name="work_center_id" required>
               <?php foreach ($centers as $center) : ?>
                 <?php $cid = (int) ($center['id'] ?? 0); ?>
@@ -559,64 +554,64 @@ $formatHelperMaterials = static function (mixed $json): string {
             </select>
           </label>
           <label class="dg-field">
-            <span>Rohstoff / Input</span>
-            <input name="input_material_label" maxlength="191" placeholder="z. B. Rohmasse, Granulat, Teig">
+            <span><?= WarehouseUiText::e('Rohstoff / Input') ?></span>
+            <input name="input_material_label" maxlength="191" placeholder="<?= WarehouseUiText::e('z. B. Rohmasse, Granulat, Teig') ?>">
           </label>
           <label class="dg-field">
-            <span>Input pro Stunde</span>
+            <span><?= WarehouseUiText::e('Input pro Stunde') ?></span>
             <input name="input_qty_per_hour" inputmode="decimal" value="0">
           </label>
           <label class="dg-field">
-            <span>Produkt / Output</span>
-            <input name="output_product_label" maxlength="191" placeholder="z. B. fertige Stücke, kg Produkt">
+            <span><?= WarehouseUiText::e('Produkt / Output') ?></span>
+            <input name="output_product_label" maxlength="191" placeholder="<?= WarehouseUiText::e('z. B. fertige Stücke, kg Produkt') ?>">
           </label>
           <label class="dg-field">
-            <span>Output pro Stunde</span>
+            <span><?= WarehouseUiText::e('Output pro Stunde') ?></span>
             <input name="output_qty_per_hour" inputmode="decimal" value="0">
           </label>
           <label class="dg-field">
-            <span>Einheit</span>
-            <input name="unit" maxlength="50" placeholder="kg, Stk, l">
+            <span><?= WarehouseUiText::e('Einheit') ?></span>
+            <input name="unit" maxlength="50" placeholder="<?= WarehouseUiText::e('kg, Stk, l') ?>">
           </label>
           <label class="dg-field">
-            <span>Ausbeute %</span>
+            <span><?= WarehouseUiText::e('Ausbeute %') ?></span>
             <input name="yield_percent" inputmode="decimal" value="100">
           </label>
           <label class="dg-field">
-            <span>Gültig ab</span>
+            <span><?= WarehouseUiText::e('Gültig ab') ?></span>
             <input type="date" name="valid_from" value="<?= View::escape(date('Y-m-d')) ?>">
           </label>
           <label class="dg-field dg-field--wide">
-            <span>Notiz</span>
-            <textarea name="notes" rows="2" maxlength="1000" placeholder="z. B. abhängig von Rohstofffeuchte oder Verpackungsgröße"></textarea>
+            <span><?= WarehouseUiText::e('Notiz') ?></span>
+            <textarea name="notes" rows="2" maxlength="1000" placeholder="<?= WarehouseUiText::e('z. B. abhängig von Rohstofffeuchte oder Verpackungsgröße') ?>"></textarea>
           </label>
         </div>
         <input type="hidden" name="is_active" value="1">
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary" name="machine_capacity_save" value="1">Kapazitätsprofil speichern</button>
+          <button type="submit" class="dg-button dg-button--primary" name="machine_capacity_save" value="1"><?= WarehouseUiText::e('Kapazitätsprofil speichern') ?></button>
         </div>
       </form>
     <?php elseif ($centers === []) : ?>
-      <p class="dg-muted">Erst eine Maschine anlegen, dann Kapazitätsprofile erfassen.</p>
+      <p class="dg-muted"><?= WarehouseUiText::e('Erst eine Maschine anlegen, dann Kapazitätsprofile erfassen.') ?></p>
     <?php endif; ?>
 
     <div class="dg-table-wrap">
       <table class="dg-table">
         <thead>
           <tr>
-            <th>Maschine</th>
-            <th>Input / h</th>
-            <th>Output / h</th>
-            <th>Ausbeute</th>
-            <th>Gültig ab</th>
-            <th>Status</th>
+            <th><?= WarehouseUiText::e('Maschine') ?></th>
+            <th><?= WarehouseUiText::e('Input / h') ?></th>
+            <th><?= WarehouseUiText::e('Output / h') ?></th>
+            <th><?= WarehouseUiText::e('Ausbeute') ?></th>
+            <th><?= WarehouseUiText::e('Gültig ab') ?></th>
+            <th><?= WarehouseUiText::e('Status') ?></th>
             <th></th>
           </tr>
         </thead>
         <tbody>
           <?php if ($capacityProfiles === []) : ?>
             <tr>
-              <td colspan="7" class="dg-table__empty">Noch keine Kapazitätsprofile.</td>
+              <td colspan="7" class="dg-table__empty"><?= WarehouseUiText::e('Noch keine Kapazitätsprofile.') ?></td>
             </tr>
           <?php else : ?>
             <?php foreach ($capacityProfiles as $profile) : ?>
@@ -646,7 +641,7 @@ $formatHelperMaterials = static function (mixed $json): string {
                 <td><?= View::escape(View::formatDateLabel((string) ($profile['valid_from'] ?? ''))) ?></td>
                 <td>
                   <span class="dg-badge <?= $profileActive ? 'dg-badge--ok' : 'dg-badge--muted' ?>">
-                    <?= $profileActive ? 'aktiv' : 'inaktiv' ?>
+                    <?= $profileActive ? View::escape('aktiv') : WarehouseUiText::e('inaktiv') ?>
                   </span>
                 </td>
                 <td class="dg-table__actions">
@@ -654,7 +649,7 @@ $formatHelperMaterials = static function (mixed $json): string {
                     <form method="post" action="/app?page=rezeptur-maschinen#capacity" class="dg-toolbar__inline-form">
                       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                       <input type="hidden" name="capacity_profile_id" value="<?= $profileId ?>">
-                      <button type="submit" class="dg-button dg-button--small" name="machine_capacity_deactivate" value="1">Deaktivieren</button>
+                      <button type="submit" class="dg-button dg-button--small" name="machine_capacity_deactivate" value="1"><?= WarehouseUiText::e('Deaktivieren') ?></button>
                     </form>
                   <?php endif; ?>
                 </td>
@@ -667,15 +662,13 @@ $formatHelperMaterials = static function (mixed $json): string {
   </section>
 
   <section class="dg-card dg-mt-5" id="booking" style="padding:16px;">
-    <h2 class="dg-subsection-title dg-mt-0">Belegungsfenster (Kalender)</h2>
+    <h2 class="dg-subsection-title dg-mt-0"><?= WarehouseUiText::e('Belegungsfenster (Kalender)') ?></h2>
     <p class="dg-field-hint">
-      Wochen-/Monatsansicht plus Liste fuer geplante Produktion, Wartung und Sperrzeiten.
-      Bearbeiten und Status (geplant/erledigt) sind möglich; Storno bleibt getrennt.
-      Kein Drag-and-drop; Konflikt nur markieren, nicht automatisch entscheiden.
+      <?= WarehouseUiText::e('Wochen-/Monatsansicht plus Liste fuer geplante Produktion, Wartung und Sperrzeiten. Bearbeiten und Status (geplant/erledigt) sind möglich; Storno bleibt getrennt. Kein Drag-and-drop; Konflikt nur markieren, nicht automatisch entscheiden.') ?>
     </p>
     <?php if ($bookingConflictIds !== []) : ?>
       <div class="dg-flash dg-flash--warning dg-mb-3">
-        Es gibt überlappende Belegungsfenster. Betroffene Zeilen sind mit „Konflikt“ markiert.
+        <?= WarehouseUiText::e('Es gibt überlappende Belegungsfenster. Betroffene Zeilen sind mit „Konflikt“ markiert.') ?>
       </div>
     <?php endif; ?>
 
@@ -686,9 +679,9 @@ $formatHelperMaterials = static function (mixed $json): string {
       <input type="hidden" name="booking_cal_week" value="<?= View::escape($bookingCalWeek) ?>">
       <div class="dg-form-grid">
         <label class="dg-field">
-          <span>Maschine filtern</span>
+          <span><?= WarehouseUiText::e('Maschine filtern') ?></span>
           <select name="booking_work_center_id">
-            <option value="0">Alle Maschinen</option>
+            <option value="0"><?= WarehouseUiText::e('Alle Maschinen') ?></option>
             <?php foreach ($centers as $center) : ?>
               <?php $cid = (int) ($center['id'] ?? 0); ?>
               <option value="<?= $cid ?>"<?= $bookingFilterWorkCenterId === $cid ? ' selected' : '' ?>><?= View::escape((string) ($center['name'] ?? '')) ?></option>
@@ -696,18 +689,18 @@ $formatHelperMaterials = static function (mixed $json): string {
           </select>
         </label>
         <label class="dg-field">
-          <span>Von</span>
+          <span><?= WarehouseUiText::e('Von') ?></span>
           <input type="date" name="booking_from" value="<?= View::escape($bookingFilterFrom) ?>">
         </label>
         <label class="dg-field">
-          <span>Bis</span>
+          <span><?= WarehouseUiText::e('Bis') ?></span>
           <input type="date" name="booking_to" value="<?= View::escape($bookingFilterTo) ?>">
         </label>
       </div>
       <div class="dg-form-actions">
-        <button type="submit" class="dg-button">Belegung filtern</button>
-        <a class="dg-button" href="/app?page=rezeptur-maschinen#booking">Filter zurücksetzen</a>
-        <a class="dg-button" href="<?= View::escape($bookingExportHref) ?>">CSV exportieren</a>
+        <button type="submit" class="dg-button"><?= WarehouseUiText::e('Belegung filtern') ?></button>
+        <a class="dg-button" href="/app?page=rezeptur-maschinen#booking"><?= WarehouseUiText::e('Filter zurücksetzen') ?></a>
+        <a class="dg-button" href="<?= View::escape($bookingExportHref) ?>"><?= WarehouseUiText::e('CSV exportieren') ?></a>
         <?php foreach ($bookingQuickRanges as $range) : ?>
           <a class="dg-button" href="<?= View::escape($bookingQuickHref($range)) ?>"><?= View::escape((string) $range['label']) ?></a>
         <?php endforeach; ?>
@@ -813,16 +806,16 @@ $formatHelperMaterials = static function (mixed $json): string {
         <div class="dg-machine-cal__nav">
           <div class="dg-machine-cal__title"><?= View::escape((string) ($bookingCalendar['title'] ?? '')) ?></div>
           <?php if ($bookingCalMode === 'week') : ?>
-            <a class="dg-button dg-button--small" href="<?= View::escape($bookingCalHref(['booking_cal_mode' => 'week', 'booking_cal_week' => (string) ($bookingCalendar['prev_week'] ?? $bookingCalWeek), 'booking_cal_ym' => (string) ($bookingCalendar['prev_ym'] ?? $bookingCalYm)])) ?>">← Woche</a>
-            <a class="dg-button dg-button--small" href="<?= View::escape($bookingCalHref(['booking_cal_mode' => 'week', 'booking_cal_week' => (string) ($bookingCalendar['next_week'] ?? $bookingCalWeek), 'booking_cal_ym' => (string) ($bookingCalendar['next_ym'] ?? $bookingCalYm)])) ?>">Woche →</a>
+            <a class="dg-button dg-button--small" href="<?= View::escape($bookingCalHref(['booking_cal_mode' => 'week', 'booking_cal_week' => (string) ($bookingCalendar['prev_week'] ?? $bookingCalWeek), 'booking_cal_ym' => (string) ($bookingCalendar['prev_ym'] ?? $bookingCalYm)])) ?>"><?= WarehouseUiText::e('← Woche') ?></a>
+            <a class="dg-button dg-button--small" href="<?= View::escape($bookingCalHref(['booking_cal_mode' => 'week', 'booking_cal_week' => (string) ($bookingCalendar['next_week'] ?? $bookingCalWeek), 'booking_cal_ym' => (string) ($bookingCalendar['next_ym'] ?? $bookingCalYm)])) ?>"><?= WarehouseUiText::e('Woche →') ?></a>
           <?php else : ?>
-            <a class="dg-button dg-button--small" href="<?= View::escape($bookingCalHref(['booking_cal_mode' => 'month', 'booking_cal_ym' => (string) ($bookingCalendar['prev_ym'] ?? $bookingCalYm), 'booking_cal_week' => (string) ($bookingCalendar['prev_ym'] ?? $bookingCalYm) . '-01'])) ?>">← Monat</a>
-            <a class="dg-button dg-button--small" href="<?= View::escape($bookingCalHref(['booking_cal_mode' => 'month', 'booking_cal_ym' => (string) ($bookingCalendar['next_ym'] ?? $bookingCalYm), 'booking_cal_week' => (string) ($bookingCalendar['next_ym'] ?? $bookingCalYm) . '-01'])) ?>">Monat →</a>
+            <a class="dg-button dg-button--small" href="<?= View::escape($bookingCalHref(['booking_cal_mode' => 'month', 'booking_cal_ym' => (string) ($bookingCalendar['prev_ym'] ?? $bookingCalYm), 'booking_cal_week' => (string) ($bookingCalendar['prev_ym'] ?? $bookingCalYm) . '-01'])) ?>"><?= WarehouseUiText::e('← Monat') ?></a>
+            <a class="dg-button dg-button--small" href="<?= View::escape($bookingCalHref(['booking_cal_mode' => 'month', 'booking_cal_ym' => (string) ($bookingCalendar['next_ym'] ?? $bookingCalYm), 'booking_cal_week' => (string) ($bookingCalendar['next_ym'] ?? $bookingCalYm) . '-01'])) ?>"><?= WarehouseUiText::e('Monat →') ?></a>
           <?php endif; ?>
-          <a class="dg-button dg-button--small<?= $bookingCalMode === 'month' ? ' dg-button--primary' : '' ?>" href="<?= View::escape($bookingCalHref(['booking_cal_mode' => 'month', 'booking_cal_ym' => $bookingCalYm, 'booking_cal_week' => $bookingCalYm . '-01'])) ?>">Monat</a>
-          <a class="dg-button dg-button--small<?= $bookingCalMode === 'week' ? ' dg-button--primary' : '' ?>" href="<?= View::escape($bookingCalHref(['booking_cal_mode' => 'week', 'booking_cal_week' => $bookingCalWeek, 'booking_cal_ym' => $bookingCalYm])) ?>">Woche</a>
+          <a class="dg-button dg-button--small<?= $bookingCalMode === 'month' ? ' dg-button--primary' : '' ?>" href="<?= View::escape($bookingCalHref(['booking_cal_mode' => 'month', 'booking_cal_ym' => $bookingCalYm, 'booking_cal_week' => $bookingCalYm . '-01'])) ?>"><?= WarehouseUiText::e('Monat') ?></a>
+          <a class="dg-button dg-button--small<?= $bookingCalMode === 'week' ? ' dg-button--primary' : '' ?>" href="<?= View::escape($bookingCalHref(['booking_cal_mode' => 'week', 'booking_cal_week' => $bookingCalWeek, 'booking_cal_ym' => $bookingCalYm])) ?>"><?= WarehouseUiText::e('Woche') ?></a>
         </div>
-        <div class="dg-machine-cal__grid" role="grid" aria-label="Maschinenbelegung Kalender">
+        <div class="dg-machine-cal__grid" role="grid" aria-label="<?= WarehouseUiText::e('Maschinenbelegung Kalender') ?>">
           <?php foreach (($bookingCalendar['weekday_labels'] ?? []) as $weekdayLabel) : ?>
             <div class="dg-machine-cal__head"><?= View::escape((string) $weekdayLabel) ?></div>
           <?php endforeach; ?>
@@ -885,50 +878,49 @@ $formatHelperMaterials = static function (mixed $json): string {
     <?php endif; ?>
 
     <div class="dg-card dg-mb-4" style="padding:12px;background:color-mix(in srgb, var(--dg-primary,#336) 5%, #fff);">
-      <h3 class="dg-subsection-title dg-mb-2" style="font-size:1rem;">Kalkulationsgrundlage aus aktueller Belegung</h3>
+      <h3 class="dg-subsection-title dg-mb-2" style="font-size:1rem;"><?= WarehouseUiText::e('Kalkulationsgrundlage aus aktueller Belegung') ?></h3>
       <p class="dg-field-hint dg-mt-0">
-        Nur Hinweiswerte aus der gefilterten Liste; keine FiBu-Buchung und keine automatische Umlage.
-        Auslastung = belegte Stunden ÷ (Kalenderstunden im Zeitraum × Maschinenanzahl). Überlappungen können &gt;&nbsp;100 % ergeben.
+        <?= WarehouseUiText::e('Nur Hinweiswerte aus der gefilterten Liste; keine FiBu-Buchung und keine automatische Umlage. Auslastung = belegte Stunden ÷ (Kalenderstunden im Zeitraum × Maschinenanzahl). Überlappungen können > 100 % ergeben.') ?>
         <?php if ($bookingPeriod !== null && ($bookingPeriod['source'] ?? '') === 'bookings') : ?>
-          Zeitraum derzeit aus den sichtbaren Fenstern abgeleitet — für feste Auslastung bitte Von/Bis filtern.
+          <?= WarehouseUiText::e('Zeitraum derzeit aus den sichtbaren Fenstern abgeleitet — für feste Auslastung bitte Von/Bis filtern.') ?>
         <?php elseif ($bookingUtilizationPct === null) : ?>
-          Für Auslastung Zeitraum filtern oder Belegungen anlegen.
+          <?= WarehouseUiText::e('Für Auslastung Zeitraum filtern oder Belegungen anlegen.') ?>
         <?php endif; ?>
       </p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;font-size:0.95rem;">
-        <div><span class="dg-muted">Gesamt</span><br><strong><?= View::escape(number_format($bookingSummary['total_hours'], 2, ',', '.')) ?> h</strong></div>
-        <div><span class="dg-muted">Produktion</span><br><strong><?= View::escape(number_format($bookingSummary['production_hours'], 2, ',', '.')) ?> h</strong></div>
-        <div><span class="dg-muted">Wartung</span><br><strong><?= View::escape(number_format($bookingSummary['maintenance_hours'], 2, ',', '.')) ?> h</strong></div>
-        <div><span class="dg-muted">Sperrzeit</span><br><strong><?= View::escape(number_format($bookingSummary['blocked_hours'], 2, ',', '.')) ?> h</strong></div>
-        <div><span class="dg-muted">Sonstiges</span><br><strong><?= View::escape(number_format($bookingSummary['other_hours'], 2, ',', '.')) ?> h</strong></div>
+        <div><span class="dg-muted"><?= WarehouseUiText::e('Gesamt') ?></span><br><strong><?= View::escape(number_format($bookingSummary['total_hours'], 2, ',', '.')) ?> h</strong></div>
+        <div><span class="dg-muted"><?= WarehouseUiText::e('Produktion') ?></span><br><strong><?= View::escape(number_format($bookingSummary['production_hours'], 2, ',', '.')) ?> h</strong></div>
+        <div><span class="dg-muted"><?= WarehouseUiText::e('Wartung') ?></span><br><strong><?= View::escape(number_format($bookingSummary['maintenance_hours'], 2, ',', '.')) ?> h</strong></div>
+        <div><span class="dg-muted"><?= WarehouseUiText::e('Sperrzeit') ?></span><br><strong><?= View::escape(number_format($bookingSummary['blocked_hours'], 2, ',', '.')) ?> h</strong></div>
+        <div><span class="dg-muted"><?= WarehouseUiText::e('Sonstiges') ?></span><br><strong><?= View::escape(number_format($bookingSummary['other_hours'], 2, ',', '.')) ?> h</strong></div>
         <div>
-          <span class="dg-muted">Verfügbar (Zeitraum)</span><br>
+          <span class="dg-muted"><?= WarehouseUiText::e('Verfügbar (Zeitraum)') ?></span><br>
           <strong>
             <?php if ($bookingAvailableHours !== null) : ?>
               <?= View::escape(number_format($bookingAvailableHours, 2, ',', '.')) ?> h
-              <span class="dg-muted" style="font-weight:normal;">· <?= (int) $bookingMachineCount ?> Maschine(n)</span>
+              <span class="dg-muted" style="font-weight:normal;">· <?= (int) $bookingMachineCount ?> <?= WarehouseUiText::e('Maschine(n)') ?></span>
             <?php else : ?>
               —
             <?php endif; ?>
           </strong>
         </div>
         <div>
-          <span class="dg-muted">Auslastung belegt</span><br>
+          <span class="dg-muted"><?= WarehouseUiText::e('Auslastung belegt') ?></span><br>
           <strong><?= $bookingUtilizationPct !== null ? View::escape(number_format($bookingUtilizationPct, 1, ',', '.')) . ' %' : '—' ?></strong>
         </div>
         <div>
-          <span class="dg-muted">Auslastung Produktion</span><br>
+          <span class="dg-muted"><?= WarehouseUiText::e('Auslastung Produktion') ?></span><br>
           <strong><?= $bookingProductionUtilizationPct !== null ? View::escape(number_format($bookingProductionUtilizationPct, 1, ',', '.')) . ' %' : '—' ?></strong>
         </div>
-        <div><span class="dg-muted">Wartungskosten geschätzt</span><br><strong><?= View::escape(RecipeCostService::formatEur($bookingSummary['estimated_maintenance_cost'], 2)) ?></strong></div>
-        <div><span class="dg-muted">Maschinenkosten Vorschlag</span><br><strong><?= View::escape(RecipeCostService::formatEur($bookingSummary['machine_cost'], 2)) ?></strong></div>
-        <div><span class="dg-muted">inkl. Lohn Vorschlag</span><br><strong><?= View::escape(RecipeCostService::formatEur($bookingSummary['loaded_cost'], 2)) ?></strong></div>
+        <div><span class="dg-muted"><?= WarehouseUiText::e('Wartungskosten geschätzt') ?></span><br><strong><?= View::escape(RecipeCostService::formatEur($bookingSummary['estimated_maintenance_cost'], 2)) ?></strong></div>
+        <div><span class="dg-muted"><?= WarehouseUiText::e('Maschinenkosten Vorschlag') ?></span><br><strong><?= View::escape(RecipeCostService::formatEur($bookingSummary['machine_cost'], 2)) ?></strong></div>
+        <div><span class="dg-muted"><?= WarehouseUiText::e('inkl. Lohn Vorschlag') ?></span><br><strong><?= View::escape(RecipeCostService::formatEur($bookingSummary['loaded_cost'], 2)) ?></strong></div>
       </div>
       <div class="dg-mt-3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;font-size:0.9rem;border-top:1px dashed var(--dg-border,#ddd);padding-top:10px;">
-        <div><span class="dg-muted">Kosten Produktion</span><br><strong><?= View::escape(RecipeCostService::formatEur($bookingSummary['production_machine_cost'], 2)) ?></strong></div>
-        <div><span class="dg-muted">Kosten Wartung</span><br><strong><?= View::escape(RecipeCostService::formatEur($bookingSummary['maintenance_machine_cost'], 2)) ?></strong></div>
-        <div><span class="dg-muted">Kosten Sperrzeit</span><br><strong><?= View::escape(RecipeCostService::formatEur($bookingSummary['blocked_machine_cost'], 2)) ?></strong></div>
-        <div><span class="dg-muted">Kosten Sonstiges</span><br><strong><?= View::escape(RecipeCostService::formatEur($bookingSummary['other_machine_cost'], 2)) ?></strong></div>
+        <div><span class="dg-muted"><?= WarehouseUiText::e('Kosten Produktion') ?></span><br><strong><?= View::escape(RecipeCostService::formatEur($bookingSummary['production_machine_cost'], 2)) ?></strong></div>
+        <div><span class="dg-muted"><?= WarehouseUiText::e('Kosten Wartung') ?></span><br><strong><?= View::escape(RecipeCostService::formatEur($bookingSummary['maintenance_machine_cost'], 2)) ?></strong></div>
+        <div><span class="dg-muted"><?= WarehouseUiText::e('Kosten Sperrzeit') ?></span><br><strong><?= View::escape(RecipeCostService::formatEur($bookingSummary['blocked_machine_cost'], 2)) ?></strong></div>
+        <div><span class="dg-muted"><?= WarehouseUiText::e('Kosten Sonstiges') ?></span><br><strong><?= View::escape(RecipeCostService::formatEur($bookingSummary['other_machine_cost'], 2)) ?></strong></div>
       </div>
     </div>
 
@@ -944,11 +936,11 @@ $formatHelperMaterials = static function (mixed $json): string {
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <?php if ($bookingEditId > 0) : ?>
           <input type="hidden" name="booking_window_id" value="<?= $bookingEditId ?>">
-          <p class="dg-field-hint dg-mt-0">Bearbeitung von Belegungsfenster #<?= $bookingEditId ?>.</p>
+          <p class="dg-field-hint dg-mt-0"><?= WarehouseUiText::e('Bearbeitung von Belegungsfenster #') ?><?= $bookingEditId ?>.</p>
         <?php endif; ?>
         <div class="dg-form-grid">
           <label class="dg-field">
-            <span>Maschine</span>
+            <span><?= WarehouseUiText::e('Maschine') ?></span>
             <select name="work_center_id" required>
               <?php foreach ($centers as $center) : ?>
                 <?php $cid = (int) ($center['id'] ?? 0); ?>
@@ -957,21 +949,21 @@ $formatHelperMaterials = static function (mixed $json): string {
             </select>
           </label>
           <label class="dg-field">
-            <span>Typ</span>
+            <span><?= WarehouseUiText::e('Typ') ?></span>
             <select name="booking_type">
               <?php foreach ($bookingTypeLabels as $value => $label) : ?>
-                <option value="<?= View::escape($value) ?>"<?= $editType === $value ? ' selected' : '' ?>><?= View::escape($label) ?></option>
+                <option value="<?= View::escape($value) ?>"<?= $editType === $value ? ' selected' : '' ?>><?= View::escape(WarehouseUiText::shown($label)) ?></option>
               <?php endforeach; ?>
             </select>
           </label>
           <label class="dg-field">
-            <span>Titel</span>
-            <input name="title" required maxlength="191" placeholder="z. B. Charge Creme A" value="<?= View::escape((string) ($bookingEdit['title'] ?? '')) ?>">
+            <span><?= WarehouseUiText::e('Titel') ?></span>
+            <input name="title" required maxlength="191" placeholder="<?= WarehouseUiText::e('z. B. Charge Creme A') ?>" value="<?= View::escape((string) ($bookingEdit['title'] ?? '')) ?>">
           </label>
           <label class="dg-field">
-            <span>Rezeptur (optional)</span>
+            <span><?= WarehouseUiText::e('Rezeptur (optional)') ?></span>
             <select name="recipe_id">
-              <option value="0">— keine —</option>
+              <option value="0"><?= WarehouseUiText::e('— keine —') ?></option>
               <?php foreach ($recipeOptions as $recipe) : ?>
                 <?php $rid = (int) ($recipe['id'] ?? 0); ?>
                 <option value="<?= $rid ?>"<?= $editRecipe === $rid ? ' selected' : '' ?>><?= View::escape((string) ($recipe['title'] ?? '')) ?></option>
@@ -979,9 +971,9 @@ $formatHelperMaterials = static function (mixed $json): string {
             </select>
           </label>
           <label class="dg-field">
-            <span>Wartungsplan (optional)</span>
+            <span><?= WarehouseUiText::e('Wartungsplan (optional)') ?></span>
             <select name="maintenance_plan_id">
-              <option value="0">— keiner —</option>
+              <option value="0"><?= WarehouseUiText::e('— keiner —') ?></option>
               <?php foreach ($maintenancePlans as $plan) : ?>
                 <?php if (empty($plan['is_active'])) { continue; } ?>
                 <?php $pid = (int) ($plan['id'] ?? 0); ?>
@@ -992,64 +984,64 @@ $formatHelperMaterials = static function (mixed $json): string {
             </select>
           </label>
           <label class="dg-field">
-            <span>Start</span>
+            <span><?= WarehouseUiText::e('Start') ?></span>
             <input type="datetime-local" name="starts_at" required value="<?= View::escape($bookingToLocal($bookingEdit['starts_at'] ?? '')) ?>">
           </label>
           <label class="dg-field">
-            <span>Ende</span>
+            <span><?= WarehouseUiText::e('Ende') ?></span>
             <input type="datetime-local" name="ends_at" required value="<?= View::escape($bookingToLocal($bookingEdit['ends_at'] ?? '')) ?>">
           </label>
           <label class="dg-field">
-            <span>Geplanter Output</span>
+            <span><?= WarehouseUiText::e('Geplanter Output') ?></span>
             <input name="planned_output_qty" inputmode="decimal" value="<?= View::escape((string) ($bookingEdit['planned_output_qty'] ?? '0')) ?>">
           </label>
           <label class="dg-field">
-            <span>Einheit</span>
-            <input name="unit" maxlength="50" placeholder="kg, Stk, l" value="<?= View::escape((string) ($bookingEdit['unit'] ?? '')) ?>">
+            <span><?= WarehouseUiText::e('Einheit') ?></span>
+            <input name="unit" maxlength="50" placeholder="<?= WarehouseUiText::e('kg, Stk, l') ?>" value="<?= View::escape((string) ($bookingEdit['unit'] ?? '')) ?>">
           </label>
           <label class="dg-field">
-            <span>Status</span>
+            <span><?= WarehouseUiText::e('Status') ?></span>
             <select name="booking_status">
-              <option value="planned"<?= $editStatus === 'planned' || $editStatus === '' ? ' selected' : '' ?>>geplant</option>
-              <option value="done"<?= $editStatus === 'done' ? ' selected' : '' ?>>erledigt</option>
+              <option value="planned"<?= $editStatus === 'planned' || $editStatus === '' ? ' selected' : '' ?>><?= WarehouseUiText::e('geplant') ?></option>
+              <option value="done"<?= $editStatus === 'done' ? ' selected' : '' ?>><?= WarehouseUiText::e('erledigt') ?></option>
             </select>
           </label>
           <label class="dg-field dg-field--wide">
-            <span>Notiz</span>
-            <textarea name="notes" rows="2" maxlength="1000" placeholder="z. B. Rohstoff bereitstellen, Reinigung vorher einplanen"><?= View::escape((string) ($bookingEdit['notes'] ?? '')) ?></textarea>
+            <span><?= WarehouseUiText::e('Notiz') ?></span>
+            <textarea name="notes" rows="2" maxlength="1000" placeholder="<?= WarehouseUiText::e('z. B. Rohstoff bereitstellen, Reinigung vorher einplanen') ?>"><?= View::escape((string) ($bookingEdit['notes'] ?? '')) ?></textarea>
           </label>
         </div>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--primary" name="machine_booking_save" value="1">
-            <?= $bookingEditId > 0 ? 'Änderungen speichern' : 'Belegungsfenster speichern' ?>
+            <?= $bookingEditId > 0 ? WarehouseUiText::e('Änderungen speichern') : WarehouseUiText::e('Belegungsfenster speichern') ?>
           </button>
           <?php if ($bookingEditId > 0) : ?>
-            <a class="dg-button" href="/app?page=rezeptur-maschinen#booking">Abbrechen</a>
+            <a class="dg-button" href="/app?page=rezeptur-maschinen#booking"><?= WarehouseUiText::e('Abbrechen') ?></a>
           <?php endif; ?>
         </div>
       </form>
     <?php elseif ($centers === []) : ?>
-      <p class="dg-muted">Erst eine Maschine anlegen, dann Belegungsfenster erfassen.</p>
+      <p class="dg-muted"><?= WarehouseUiText::e('Erst eine Maschine anlegen, dann Belegungsfenster erfassen.') ?></p>
     <?php endif; ?>
 
     <div class="dg-table-wrap">
       <table class="dg-table">
         <thead>
           <tr>
-            <th>Maschine</th>
-            <th>Typ</th>
-            <th>Titel</th>
-            <th>Zeitraum</th>
-            <th>Bezug</th>
-            <th>Output</th>
-            <th>Status</th>
+            <th><?= WarehouseUiText::e('Maschine') ?></th>
+            <th><?= WarehouseUiText::e('Typ') ?></th>
+            <th><?= WarehouseUiText::e('Titel') ?></th>
+            <th><?= WarehouseUiText::e('Zeitraum') ?></th>
+            <th><?= WarehouseUiText::e('Bezug') ?></th>
+            <th><?= WarehouseUiText::e('Output') ?></th>
+            <th><?= WarehouseUiText::e('Status') ?></th>
             <th></th>
           </tr>
         </thead>
         <tbody>
           <?php if ($bookingWindows === []) : ?>
             <tr>
-              <td colspan="8" class="dg-table__empty">Noch keine Belegungsfenster.</td>
+              <td colspan="8" class="dg-table__empty"><?= WarehouseUiText::e('Noch keine Belegungsfenster.') ?></td>
             </tr>
           <?php else : ?>
             <?php foreach ($bookingWindows as $booking) : ?>
@@ -1065,23 +1057,23 @@ $formatHelperMaterials = static function (mixed $json): string {
               ?>
               <tr<?= $bookingStatus === 'cancelled' ? ' style="opacity:0.55;"' : '' ?>>
                 <td><?= View::escape($centerNames[$bookingWcId] ?? ('#' . $bookingWcId)) ?></td>
-                <td><?= View::escape($bookingTypeLabels[$bookingType] ?? 'Sonstiges') ?></td>
+                <td><?= View::escape(WarehouseUiText::shown($bookingTypeLabels[$bookingType] ?? 'Sonstiges')) ?></td>
                 <td>
                   <strong><?= View::escape((string) ($booking['title'] ?? '')) ?></strong>
                   <?php if ($hasBookingConflict) : ?>
-                    <div class="dg-mt-1"><span class="dg-badge dg-badge--warning">Konflikt</span></div>
+                    <div class="dg-mt-1"><span class="dg-badge dg-badge--warning"><?= WarehouseUiText::e('Konflikt') ?></span></div>
                   <?php endif; ?>
                 </td>
                 <td>
                   <?= View::escape(View::formatDateTimeLabel((string) ($booking['starts_at'] ?? ''))) ?><br>
-                  <span class="dg-muted">bis <?= View::escape(View::formatDateTimeLabel((string) ($booking['ends_at'] ?? ''))) ?></span>
+                  <span class="dg-muted"><?= WarehouseUiText::e('bis') ?> <?= View::escape(View::formatDateTimeLabel((string) ($booking['ends_at'] ?? ''))) ?></span>
                 </td>
                 <td>
                   <?php if ($bookingRecipeId > 0) : ?>
-                    <div>Rezept: <?= View::escape($recipeNames[$bookingRecipeId] ?? ('#' . $bookingRecipeId)) ?></div>
+                    <div><?= WarehouseUiText::e('Rezept:') ?> <?= View::escape($recipeNames[$bookingRecipeId] ?? ('#' . $bookingRecipeId)) ?></div>
                   <?php endif; ?>
                   <?php if ($bookingPlanId > 0) : ?>
-                    <div>Wartung: <?= View::escape($maintenancePlanNames[$bookingPlanId] ?? ('#' . $bookingPlanId)) ?></div>
+                    <div><?= WarehouseUiText::e('Wartung:') ?> <?= View::escape($maintenancePlanNames[$bookingPlanId] ?? ('#' . $bookingPlanId)) ?></div>
                   <?php endif; ?>
                   <?php if ($bookingRecipeId <= 0 && $bookingPlanId <= 0) : ?>
                     <span class="dg-muted">—</span>
@@ -1093,31 +1085,31 @@ $formatHelperMaterials = static function (mixed $json): string {
                 </td>
                 <td>
                   <span class="dg-badge <?= $bookingStatus === 'cancelled' ? 'dg-badge--muted' : 'dg-badge--ok' ?>">
-                    <?= View::escape($bookingStatusLabels[$bookingStatus] ?? $bookingStatus) ?>
+                    <?= View::escape(WarehouseUiText::shown($bookingStatusLabels[$bookingStatus] ?? $bookingStatus)) ?>
                   </span>
                 </td>
                 <td class="dg-table__actions">
                   <?php if ($canEdit && $dbConnected && $bookingStatus !== 'cancelled') : ?>
-                    <a class="dg-button dg-button--small" href="<?= View::escape($bookingEditHref($bookingId)) ?>">Bearbeiten</a>
+                    <a class="dg-button dg-button--small" href="<?= View::escape($bookingEditHref($bookingId)) ?>"><?= WarehouseUiText::e('Bearbeiten') ?></a>
                     <?php if ($bookingStatus === 'planned') : ?>
                       <form method="post" action="/app?page=rezeptur-maschinen#booking" class="dg-toolbar__inline-form">
                         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                         <input type="hidden" name="booking_window_id" value="<?= $bookingId ?>">
                         <input type="hidden" name="booking_status" value="done">
-                        <button type="submit" class="dg-button dg-button--small" name="machine_booking_status" value="1">Erledigt</button>
+                        <button type="submit" class="dg-button dg-button--small" name="machine_booking_status" value="1"><?= WarehouseUiText::e('Erledigt') ?></button>
                       </form>
                     <?php elseif ($bookingStatus === 'done') : ?>
                       <form method="post" action="/app?page=rezeptur-maschinen#booking" class="dg-toolbar__inline-form">
                         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                         <input type="hidden" name="booking_window_id" value="<?= $bookingId ?>">
                         <input type="hidden" name="booking_status" value="planned">
-                        <button type="submit" class="dg-button dg-button--small" name="machine_booking_status" value="1">Wieder geplant</button>
+                        <button type="submit" class="dg-button dg-button--small" name="machine_booking_status" value="1"><?= WarehouseUiText::e('Wieder geplant') ?></button>
                       </form>
                     <?php endif; ?>
                     <form method="post" action="/app?page=rezeptur-maschinen#booking" class="dg-toolbar__inline-form">
                       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                       <input type="hidden" name="booking_window_id" value="<?= $bookingId ?>">
-                      <button type="submit" class="dg-button dg-button--small" name="machine_booking_cancel" value="1">Stornieren</button>
+                      <button type="submit" class="dg-button dg-button--small" name="machine_booking_cancel" value="1"><?= WarehouseUiText::e('Stornieren') ?></button>
                     </form>
                   <?php endif; ?>
                 </td>
@@ -1130,10 +1122,9 @@ $formatHelperMaterials = static function (mixed $json): string {
   </section>
 
   <section class="dg-card dg-mt-5" id="maintenance" style="padding:16px;">
-    <h2 class="dg-subsection-title dg-mt-0">Wartungspläne</h2>
+    <h2 class="dg-subsection-title dg-mt-0"><?= WarehouseUiText::e('Wartungspläne') ?></h2>
     <p class="dg-field-hint">
-      Erfasst den geplanten Turnus, erwartete Ausfallzeit, Hilfsmittel und Kosten.
-      Keine Wartungsprotokolle, keine Kalenderbelegung und keine FiBu-Buchung.
+      <?= WarehouseUiText::e('Erfasst den geplanten Turnus, erwartete Ausfallzeit, Hilfsmittel und Kosten. Keine Wartungsprotokolle, keine Kalenderbelegung und keine FiBu-Buchung.') ?>
     </p>
 
     <?php if ($canEdit && $dbConnected && $centers !== []) : ?>
@@ -1141,7 +1132,7 @@ $formatHelperMaterials = static function (mixed $json): string {
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <div class="dg-form-grid">
           <label class="dg-field">
-            <span>Maschine</span>
+            <span><?= WarehouseUiText::e('Maschine') ?></span>
             <select name="work_center_id" required>
               <?php foreach ($centers as $center) : ?>
                 <?php $cid = (int) ($center['id'] ?? 0); ?>
@@ -1150,69 +1141,69 @@ $formatHelperMaterials = static function (mixed $json): string {
             </select>
           </label>
           <label class="dg-field">
-            <span>Titel</span>
-            <input name="title" required maxlength="191" placeholder="z. B. Monatswartung Mischer">
+            <span><?= WarehouseUiText::e('Titel') ?></span>
+            <input name="title" required maxlength="191" placeholder="<?= WarehouseUiText::e('z. B. Monatswartung Mischer') ?>">
           </label>
           <label class="dg-field">
-            <span>Turnus nach</span>
+            <span><?= WarehouseUiText::e('Turnus nach') ?></span>
             <select name="interval_type">
               <?php foreach ($intervalLabels as $value => $label) : ?>
-                <option value="<?= View::escape($value) ?>"><?= View::escape($label) ?></option>
+                <option value="<?= View::escape($value) ?>"><?= View::escape(WarehouseUiText::shown($label)) ?></option>
               <?php endforeach; ?>
             </select>
           </label>
           <label class="dg-field">
-            <span>Intervallwert</span>
+            <span><?= WarehouseUiText::e('Intervallwert') ?></span>
             <input name="interval_value" inputmode="decimal" value="30">
           </label>
           <label class="dg-field">
-            <span>Ausfallzeit (Min.)</span>
+            <span><?= WarehouseUiText::e('Ausfallzeit (Min.)') ?></span>
             <input name="planned_downtime_minutes" type="number" min="0" step="1" value="0">
           </label>
           <label class="dg-field">
-            <span>Materialkosten geschätzt</span>
+            <span><?= WarehouseUiText::e('Materialkosten geschätzt') ?></span>
             <input name="estimated_material_cost" inputmode="decimal" value="0">
           </label>
           <label class="dg-field">
-            <span>Servicekosten geschätzt</span>
+            <span><?= WarehouseUiText::e('Servicekosten geschätzt') ?></span>
             <input name="estimated_service_cost" inputmode="decimal" value="0">
           </label>
           <label class="dg-field">
-            <span>Nächster Termin</span>
+            <span><?= WarehouseUiText::e('Nächster Termin') ?></span>
             <input type="date" name="next_due_date">
           </label>
           <label class="dg-field dg-field--wide">
-            <span>Hilfsmittel / Ersatzteile</span>
-            <textarea name="helper_materials_text" rows="2" maxlength="1000" placeholder="Ein Eintrag pro Zeile, z. B. Schmiermittel&#10;Dichtung"></textarea>
+            <span><?= WarehouseUiText::e('Hilfsmittel / Ersatzteile') ?></span>
+            <textarea name="helper_materials_text" rows="2" maxlength="1000" placeholder="<?= WarehouseUiText::e("Ein Eintrag pro Zeile, z. B. Schmiermittel\nDichtung") ?>"></textarea>
           </label>
         </div>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary" name="machine_maintenance_plan_save" value="1">Wartungsplan speichern</button>
+          <button type="submit" class="dg-button dg-button--primary" name="machine_maintenance_plan_save" value="1"><?= WarehouseUiText::e('Wartungsplan speichern') ?></button>
         </div>
       </form>
     <?php elseif ($centers === []) : ?>
-      <p class="dg-muted">Erst eine Maschine anlegen, dann Wartungspläne erfassen.</p>
+      <p class="dg-muted"><?= WarehouseUiText::e('Erst eine Maschine anlegen, dann Wartungspläne erfassen.') ?></p>
     <?php endif; ?>
 
     <div class="dg-table-wrap">
       <table class="dg-table">
         <thead>
           <tr>
-            <th>Maschine</th>
-            <th>Wartung</th>
-            <th>Turnus</th>
-            <th>Nächster Termin</th>
-            <th>Ausfall</th>
-            <th>Kosten</th>
-            <th>Hilfsmittel</th>
-            <th>Status</th>
+            <th><?= WarehouseUiText::e('Maschine') ?></th>
+            <th><?= WarehouseUiText::e('Wartung') ?></th>
+            <th><?= WarehouseUiText::e('Turnus') ?></th>
+            <th><?= WarehouseUiText::e('Nächster Termin') ?></th>
+            <th><?= WarehouseUiText::e('Ausfall') ?></th>
+            <th><?= WarehouseUiText::e('Kosten') ?></th>
+            <th><?= WarehouseUiText::e('Hilfsmittel') ?></th>
+            <th><?= WarehouseUiText::e('Status') ?></th>
             <th></th>
           </tr>
         </thead>
         <tbody>
           <?php if ($maintenancePlans === []) : ?>
             <tr>
-              <td colspan="9" class="dg-table__empty">Noch keine Wartungspläne.</td>
+              <td colspan="9" class="dg-table__empty"><?= WarehouseUiText::e('Noch keine Wartungspläne.') ?></td>
             </tr>
           <?php else : ?>
             <?php foreach ($maintenancePlans as $plan) : ?>
@@ -1229,15 +1220,15 @@ $formatHelperMaterials = static function (mixed $json): string {
                 <td><strong><?= View::escape((string) ($plan['title'] ?? '')) ?></strong></td>
                 <td>
                   <?= View::escape((string) ($plan['interval_value'] ?? '0')) ?>
-                  <?= View::escape($intervalLabels[$intervalType] ?? $intervalType) ?>
+                  <?= View::escape(WarehouseUiText::shown($intervalLabels[$intervalType] ?? $intervalType)) ?>
                 </td>
                 <td><?= View::escape(View::formatDateLabel((string) ($plan['next_due_date'] ?? ''))) ?></td>
-                <td><?= (int) ($plan['planned_downtime_minutes'] ?? 0) ?> Min.</td>
+                <td><?= (int) ($plan['planned_downtime_minutes'] ?? 0) ?> <?= WarehouseUiText::e('Min.') ?></td>
                 <td><?= View::escape(RecipeCostService::formatEur($estimatedCost, 2)) ?></td>
                 <td><?= $helpers !== '' ? View::escape($helpers) : '<span class="dg-muted">—</span>' ?></td>
                 <td>
                   <span class="dg-badge <?= $planActive ? 'dg-badge--ok' : 'dg-badge--muted' ?>">
-                    <?= $planActive ? 'aktiv' : 'inaktiv' ?>
+                    <?= $planActive ? View::escape('aktiv') : WarehouseUiText::e('inaktiv') ?>
                   </span>
                 </td>
                 <td class="dg-table__actions">
@@ -1245,7 +1236,7 @@ $formatHelperMaterials = static function (mixed $json): string {
                     <form method="post" action="/app?page=rezeptur-maschinen#maintenance" class="dg-toolbar__inline-form">
                       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                       <input type="hidden" name="maintenance_plan_id" value="<?= $planId ?>">
-                      <button type="submit" class="dg-button dg-button--small" name="machine_maintenance_plan_deactivate" value="1">Deaktivieren</button>
+                      <button type="submit" class="dg-button dg-button--small" name="machine_maintenance_plan_deactivate" value="1"><?= WarehouseUiText::e('Deaktivieren') ?></button>
                     </form>
                   <?php endif; ?>
                 </td>
@@ -1257,15 +1248,15 @@ $formatHelperMaterials = static function (mixed $json): string {
     </div>
 
     <div id="maintenance-log" class="dg-mt-5" style="border-top:1px solid var(--dg-border,#ddd);padding-top:16px;">
-      <h3 class="dg-subsection-title dg-mt-0">Durchgeführte Wartung protokollieren</h3>
-      <p class="dg-field-hint">Dokumentiert Ist-Zeitpunkt, Laufstundenstand und Ist-Kosten. Keine automatische Buchung.</p>
+      <h3 class="dg-subsection-title dg-mt-0"><?= WarehouseUiText::e('Durchgeführte Wartung protokollieren') ?></h3>
+      <p class="dg-field-hint"><?= WarehouseUiText::e('Dokumentiert Ist-Zeitpunkt, Laufstundenstand und Ist-Kosten. Keine automatische Buchung.') ?></p>
 
       <?php if ($canEdit && $dbConnected && $centers !== []) : ?>
         <form method="post" action="/app?page=rezeptur-maschinen#maintenance-log" class="dg-form dg-mb-4">
           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
           <div class="dg-form-grid">
             <label class="dg-field">
-              <span>Maschine</span>
+              <span><?= WarehouseUiText::e('Maschine') ?></span>
               <select name="work_center_id" required>
                 <?php foreach ($centers as $center) : ?>
                   <?php $cid = (int) ($center['id'] ?? 0); ?>
@@ -1274,9 +1265,9 @@ $formatHelperMaterials = static function (mixed $json): string {
               </select>
             </label>
             <label class="dg-field">
-              <span>Wartungsplan (optional)</span>
+              <span><?= WarehouseUiText::e('Wartungsplan (optional)') ?></span>
               <select name="maintenance_plan_id">
-                <option value="0">— ohne Plan —</option>
+                <option value="0"><?= WarehouseUiText::e('— ohne Plan —') ?></option>
                 <?php foreach ($maintenancePlans as $plan) : ?>
                   <?php if (empty($plan['is_active'])) { continue; } ?>
                   <?php $pid = (int) ($plan['id'] ?? 0); ?>
@@ -1287,28 +1278,28 @@ $formatHelperMaterials = static function (mixed $json): string {
               </select>
             </label>
             <label class="dg-field">
-              <span>Durchgeführt am</span>
+              <span><?= WarehouseUiText::e('Durchgeführt am') ?></span>
               <input type="datetime-local" name="performed_at">
             </label>
             <label class="dg-field">
-              <span>Laufstundenstand</span>
-              <input name="runtime_hours_at_service" inputmode="decimal" placeholder="optional">
+              <span><?= WarehouseUiText::e('Laufstundenstand') ?></span>
+              <input name="runtime_hours_at_service" inputmode="decimal" placeholder="<?= WarehouseUiText::e('optional') ?>">
             </label>
             <label class="dg-field">
-              <span>Materialkosten Ist</span>
+              <span><?= WarehouseUiText::e('Materialkosten Ist') ?></span>
               <input name="actual_material_cost" inputmode="decimal" value="0">
             </label>
             <label class="dg-field">
-              <span>Servicekosten Ist</span>
+              <span><?= WarehouseUiText::e('Servicekosten Ist') ?></span>
               <input name="actual_service_cost" inputmode="decimal" value="0">
             </label>
             <label class="dg-field dg-field--wide">
-              <span>Notiz</span>
-              <textarea name="notes" rows="2" maxlength="1000" placeholder="z. B. Filter gewechselt, Dichtung geprüft"></textarea>
+              <span><?= WarehouseUiText::e('Notiz') ?></span>
+              <textarea name="notes" rows="2" maxlength="1000" placeholder="<?= WarehouseUiText::e('z. B. Filter gewechselt, Dichtung geprüft') ?>"></textarea>
             </label>
           </div>
           <div class="dg-form-actions">
-            <button type="submit" class="dg-button dg-button--primary" name="machine_maintenance_log_save" value="1">Wartung protokollieren</button>
+            <button type="submit" class="dg-button dg-button--primary" name="machine_maintenance_log_save" value="1"><?= WarehouseUiText::e('Wartung protokollieren') ?></button>
           </div>
         </form>
       <?php endif; ?>
@@ -1317,18 +1308,18 @@ $formatHelperMaterials = static function (mixed $json): string {
         <table class="dg-table">
           <thead>
             <tr>
-              <th>Maschine</th>
-              <th>Plan</th>
-              <th>Durchgeführt</th>
-              <th>Laufstunden</th>
-              <th>Ist-Kosten</th>
-              <th>Notiz</th>
+              <th><?= WarehouseUiText::e('Maschine') ?></th>
+              <th><?= WarehouseUiText::e('Plan') ?></th>
+              <th><?= WarehouseUiText::e('Durchgeführt') ?></th>
+              <th><?= WarehouseUiText::e('Laufstunden') ?></th>
+              <th><?= WarehouseUiText::e('Ist-Kosten') ?></th>
+              <th><?= WarehouseUiText::e('Notiz') ?></th>
             </tr>
           </thead>
           <tbody>
             <?php if ($maintenanceLogs === []) : ?>
               <tr>
-                <td colspan="6" class="dg-table__empty">Noch keine Wartungen protokolliert.</td>
+                <td colspan="6" class="dg-table__empty"><?= WarehouseUiText::e('Noch keine Wartungen protokolliert.') ?></td>
               </tr>
             <?php else : ?>
               <?php foreach ($maintenanceLogs as $log) : ?>

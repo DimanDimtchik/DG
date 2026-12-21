@@ -2839,7 +2839,7 @@ switch ($path) {
         ) {
             $editRecipeId = (int) ($_POST['id'] ?? 0);
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', WarehouseUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: /app?page=rezeptur', true, 302);
                 exit;
             }
@@ -2847,12 +2847,12 @@ switch ($path) {
                 RecipeRepository::ensureReady();
                 if (isset($_POST['recipe_delete']) && $editRecipeId > 0) {
                     RecipeRepository::delete($editRecipeId);
-                    Flash::set('success', 'Rezept gelöscht.');
+                    Flash::set('success', WarehouseUiText::message('Rezept gelöscht.'));
                     header('Location: /app?page=rezeptur', true, 302);
                     exit;
                 }
                 $newRecipeId = RecipeRepository::save($_POST, $editRecipeId > 0 ? $editRecipeId : null, $user->id);
-                Flash::set('success', 'Rezept gespeichert (Kalkulations-Snapshot angelegt).');
+                Flash::set('success', WarehouseUiText::message('Rezept gespeichert (Kalkulations-Snapshot angelegt).'));
                 header('Location: /app?page=rezeptur-form&action=edit&id=' . $newRecipeId, true, 302);
                 exit;
             } catch (Throwable $e) {
@@ -2917,7 +2917,7 @@ switch ($path) {
         ) {
             $editRecipeId = (int) ($_POST['id'] ?? 0);
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user) || $editRecipeId <= 0) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', WarehouseUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: /app?page=rezeptur', true, 302);
                 exit;
             }
@@ -2927,16 +2927,16 @@ switch ($path) {
                 }
                 if (isset($_POST['recipe_auxiliary_deactivate'])) {
                     MachinePlanningRepository::deactivateAuxiliaryMaterial((int) ($_POST['auxiliary_material_id'] ?? $_POST['recipe_auxiliary_deactivate'] ?? 0));
-                    Flash::set('success', 'Zusatzmaterial deaktiviert.');
+                    Flash::set('success', WarehouseUiText::message('Zusatzmaterial deaktiviert.'));
                 } else {
                     $data = $_POST;
                     $data['recipe_id'] = $editRecipeId;
                     $data['is_active'] = 1;
                     MachinePlanningRepository::createAuxiliaryMaterial($data);
-                    Flash::set('success', 'Zusatz-/Verpackungsmaterial gespeichert.');
+                    Flash::set('success', WarehouseUiText::message('Zusatz-/Verpackungsmaterial gespeichert.'));
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', WarehouseUiText::message($e->getMessage()));
             }
             header('Location: /app?page=rezeptur-form&action=edit&id=' . $editRecipeId . '#auxiliary', true, 302);
             exit;
@@ -2951,7 +2951,7 @@ switch ($path) {
         ) {
             $runId = (int) ($_POST['id'] ?? 0);
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user) || $runId <= 0) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', WarehouseUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: /app?page=rezeptur', true, 302);
                 exit;
             }
@@ -2987,9 +2987,9 @@ switch ($path) {
                     'actual_self_cost' => $_POST['actual_self_cost'] ?? null,
                     'note' => (string) ($_POST['actual_note'] ?? ''),
                 ], $user->id);
-                Flash::set('success', 'Produktionsdurchlauf protokolliert (Soll/Ist, ohne Buchung).');
+                Flash::set('success', WarehouseUiText::message('Produktionsdurchlauf protokolliert (Soll/Ist, ohne Buchung).'));
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', WarehouseUiText::message($e->getMessage()));
             }
             header('Location: /app?page=rezeptur-form&action=edit&id=' . $runId, true, 302);
             exit;
@@ -3005,7 +3005,7 @@ switch ($path) {
             $runId = (int) ($_POST['id'] ?? 0);
             $actualId = (int) ($_POST['actual_id'] ?? 0);
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user) || $runId <= 0 || $actualId <= 0) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', WarehouseUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: /app?page=rezeptur', true, 302);
                 exit;
             }
@@ -3025,9 +3025,9 @@ switch ($path) {
                     throw new InvalidArgumentException('Soll/Ist gehört nicht zu diesem Rezept.');
                 }
                 RecipeActualRepository::updateFromPost($actualId, $_POST);
-                Flash::set('success', 'Soll/Ist aktualisiert (ohne Buchung).');
+                Flash::set('success', WarehouseUiText::message('Soll/Ist aktualisiert (ohne Buchung).'));
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', WarehouseUiText::message($e->getMessage()));
             }
             header('Location: /app?page=rezeptur-form&action=edit&id=' . $runId, true, 302);
             exit;
@@ -3598,7 +3598,7 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'reklamation-form')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF) bzw. keine Berechtigung.');
+                Flash::set('error', WarehouseUiText::message('Ungültiges Formular (CSRF) bzw. keine Berechtigung.'));
                 header('Location: /app?page=reklamation', true, 302);
                 exit;
             }
@@ -3610,7 +3610,7 @@ switch ($path) {
                         (float) str_replace(',', '.', (string) ($_POST['apology_amount'] ?? 0)),
                         $user->id
                     );
-                    Flash::set('success', 'Entschuldigungs-Gutschein ausgestellt.');
+                    Flash::set('success', WarehouseUiText::message('Entschuldigungs-Gutschein ausgestellt.'));
                     header('Location: /app?page=gutscheine-form&action=view&id=' . $giftId, true, 302);
                     exit;
                 }
@@ -3622,7 +3622,7 @@ switch ($path) {
                     }
                     ComplaintFileStorage::delete($attId);
                     ComplaintRepository::addEvent($editComplaintId, 'file', 'Anhang gelöscht: ' . (string) ($att['original_name'] ?? ''), $user->id);
-                    Flash::set('success', 'Anhang gelöscht.');
+                    Flash::set('success', WarehouseUiText::message('Anhang gelöscht.'));
                     header('Location: /app?page=reklamation-form&action=edit&id=' . $editComplaintId, true, 302);
                     exit;
                 }
@@ -3646,15 +3646,14 @@ switch ($path) {
                     }
                     Flash::set(
                         'success',
-                        $uploadCount > 0
+                        WarehouseUiText::message($uploadCount > 0
                             ? 'Reklamation gespeichert (' . $uploadCount . ' Datei' . ($uploadCount === 1 ? '' : 'en') . ').'
-                            : 'Reklamation gespeichert.'
-                    );
+                            : 'Reklamation gespeichert.'));
                     header('Location: /app?page=reklamation-form&action=edit&id=' . $savedId, true, 302);
                     exit;
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', WarehouseUiText::message($e->getMessage()));
                 $redir = $editComplaintId > 0
                     ? '/app?page=reklamation-form&action=edit&id=' . $editComplaintId
                     : '/app?page=reklamation-form&action=new';
@@ -3671,13 +3670,13 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'rezeptur-maschinen')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', WarehouseUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
             } else {
                 try {
                     RecipeCostSettings::saveFromPost($_POST);
-                    Flash::set('success', 'Kostensätze gespeichert.');
+                    Flash::set('success', WarehouseUiText::message('Kostensätze gespeichert.'));
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', WarehouseUiText::message($e->getMessage()));
                 }
             }
             header('Location: /app?page=rezeptur-maschinen', true, 302);
@@ -3692,13 +3691,13 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'rezeptur-maschinen')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', WarehouseUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
             } else {
                 try {
                     MachineOverheadSettings::saveFromPost($_POST);
-                    Flash::set('success', 'Gemeinkosten-Einstellungen gespeichert (nur Kalkulationsvorschlag).');
+                    Flash::set('success', WarehouseUiText::message('Gemeinkosten-Einstellungen gespeichert (nur Kalkulationsvorschlag).'));
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', WarehouseUiText::message($e->getMessage()));
                 }
             }
             header('Location: /app?page=rezeptur-maschinen#dg-machine-overhead', true, 302);
@@ -3713,18 +3712,18 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'rezeptur-maschinen')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', WarehouseUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
             } else {
                 try {
                     if (isset($_POST['machine_capacity_deactivate'])) {
                         MachinePlanningRepository::deactivateCapacityProfile((int) ($_POST['capacity_profile_id'] ?? 0));
-                        Flash::set('success', 'Kapazitätsprofil deaktiviert.');
+                        Flash::set('success', WarehouseUiText::message('Kapazitätsprofil deaktiviert.'));
                     } else {
                         MachinePlanningRepository::createCapacityProfile($_POST);
-                        Flash::set('success', 'Kapazitätsprofil gespeichert.');
+                        Flash::set('success', WarehouseUiText::message('Kapazitätsprofil gespeichert.'));
                     }
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', WarehouseUiText::message($e->getMessage()));
                 }
             }
             header('Location: /app?page=rezeptur-maschinen#capacity', true, 302);
@@ -3739,12 +3738,12 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'rezeptur-maschinen')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', WarehouseUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
             } else {
                 try {
                     if (isset($_POST['machine_maintenance_plan_deactivate'])) {
                         MachinePlanningRepository::deactivateMaintenancePlan((int) ($_POST['maintenance_plan_id'] ?? 0));
-                        Flash::set('success', 'Wartungsplan deaktiviert.');
+                        Flash::set('success', WarehouseUiText::message('Wartungsplan deaktiviert.'));
                     } else {
                         $data = $_POST;
                         $helperLines = array_values(array_filter(array_map(
@@ -3754,10 +3753,10 @@ switch ($path) {
                         $data['helper_materials_json'] = $helperLines === [] ? null : $helperLines;
                         $data['is_active'] = 1;
                         MachinePlanningRepository::createMaintenancePlan($data);
-                        Flash::set('success', 'Wartungsplan gespeichert.');
+                        Flash::set('success', WarehouseUiText::message('Wartungsplan gespeichert.'));
                     }
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', WarehouseUiText::message($e->getMessage()));
                 }
             }
             header('Location: /app?page=rezeptur-maschinen#maintenance', true, 302);
@@ -3772,13 +3771,13 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'rezeptur-maschinen')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', WarehouseUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
             } else {
                 try {
                     MachinePlanningRepository::createMaintenanceLog($_POST);
-                    Flash::set('success', 'Wartung protokolliert.');
+                    Flash::set('success', WarehouseUiText::message('Wartung protokolliert.'));
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', WarehouseUiText::message($e->getMessage()));
                 }
             }
             header('Location: /app?page=rezeptur-maschinen#maintenance-log', true, 302);
@@ -3797,19 +3796,19 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'rezeptur-maschinen')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', WarehouseUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
             } else {
                 try {
                     $bookingWindowId = (int) ($_POST['booking_window_id'] ?? 0);
                     if (isset($_POST['machine_booking_cancel'])) {
                         MachinePlanningRepository::cancelBookingWindow($bookingWindowId);
-                        Flash::set('success', 'Belegungsfenster storniert.');
+                        Flash::set('success', WarehouseUiText::message('Belegungsfenster storniert.'));
                     } elseif (isset($_POST['machine_booking_status'])) {
                         MachinePlanningRepository::setBookingWindowStatus(
                             $bookingWindowId,
                             (string) ($_POST['booking_status'] ?? '')
                         );
-                        Flash::set('success', 'Status aktualisiert.');
+                        Flash::set('success', WarehouseUiText::message('Status aktualisiert.'));
                     } else {
                         $bookingConflicts = MachinePlanningRepository::listBookingConflicts(
                             (int) ($_POST['work_center_id'] ?? 0),
@@ -3821,22 +3820,20 @@ switch ($path) {
                             MachinePlanningRepository::updateBookingWindow($bookingWindowId, $_POST);
                             Flash::set(
                                 $bookingConflicts !== [] ? 'warning' : 'success',
-                                $bookingConflicts !== []
+                                WarehouseUiText::message($bookingConflicts !== []
                                     ? 'Belegungsfenster aktualisiert, aber es gibt ' . count($bookingConflicts) . ' Überschneidung(en) für diese Maschine.'
-                                    : 'Belegungsfenster aktualisiert.'
-                            );
+                                    : 'Belegungsfenster aktualisiert.'));
                         } else {
                             MachinePlanningRepository::createBookingWindow($_POST);
                             Flash::set(
                                 $bookingConflicts !== [] ? 'warning' : 'success',
-                                $bookingConflicts !== []
+                                WarehouseUiText::message($bookingConflicts !== []
                                     ? 'Belegungsfenster gespeichert, aber es gibt ' . count($bookingConflicts) . ' Überschneidung(en) für diese Maschine.'
-                                    : 'Belegungsfenster gespeichert.'
-                            );
+                                    : 'Belegungsfenster gespeichert.'));
                         }
                     }
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', WarehouseUiText::message($e->getMessage()));
                 }
             }
             header('Location: /app?page=rezeptur-maschinen#booking', true, 302);
@@ -3856,7 +3853,7 @@ switch ($path) {
         ) {
             $lineIdPost = (int) ($_POST['id'] ?? 0);
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', WarehouseUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: /app?page=rezeptur-fliesslinien' . ($lineIdPost > 0 ? '&id=' . $lineIdPost : ''), true, 302);
                 exit;
             }
@@ -3870,7 +3867,7 @@ switch ($path) {
                         'is_active' => !empty($_POST['is_active']) || $lineIdPost <= 0,
                         'recipe_id' => $_POST['recipe_id'] ?? null,
                     ], $lineIdPost > 0 ? $lineIdPost : null);
-                    Flash::set('success', 'Linie gespeichert.');
+                    Flash::set('success', WarehouseUiText::message('Linie gespeichert.'));
                     header('Location: /app?page=rezeptur-fliesslinien&id=' . $savedId, true, 302);
                     exit;
                 }
@@ -3898,7 +3895,7 @@ switch ($path) {
                         ];
                     }
                     ProductionLineStore::saveStations($lineIdPost, $stationPayload);
-                    Flash::set('success', 'Stationen gespeichert.');
+                    Flash::set('success', WarehouseUiText::message('Stationen gespeichert.'));
                     header('Location: /app?page=rezeptur-fliesslinien&id=' . $lineIdPost, true, 302);
                     exit;
                 }
@@ -3925,12 +3922,12 @@ switch ($path) {
                         ];
                     }
                     ProductionLineStore::saveBuffers($lineIdPost, $bufPayload);
-                    Flash::set('success', 'Puffer gespeichert.');
+                    Flash::set('success', WarehouseUiText::message('Puffer gespeichert.'));
                     header('Location: /app?page=rezeptur-fliesslinien&id=' . $lineIdPost, true, 302);
                     exit;
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', WarehouseUiText::message($e->getMessage()));
                 header('Location: /app?page=rezeptur-fliesslinien' . ($lineIdPost > 0 ? '&id=' . $lineIdPost : ''), true, 302);
                 exit;
             }
@@ -3945,7 +3942,7 @@ switch ($path) {
         ) {
             $editWcId = (int) ($_POST['id'] ?? 0);
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', WarehouseUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: /app?page=rezeptur-maschinen', true, 302);
                 exit;
             }
@@ -3953,12 +3950,12 @@ switch ($path) {
                 WorkCenterRepository::ensureReady();
                 if (isset($_POST['work_center_delete']) && $editWcId > 0) {
                     WorkCenterRepository::delete($editWcId);
-                    Flash::set('success', 'Maschine / Arbeitsplatz gelöscht.');
+                    Flash::set('success', WarehouseUiText::message('Maschine / Arbeitsplatz gelöscht.'));
                     header('Location: /app?page=rezeptur-maschinen', true, 302);
                     exit;
                 }
                 $newWcId = WorkCenterRepository::save($_POST, $editWcId > 0 ? $editWcId : null);
-                Flash::set('success', 'Maschine / Arbeitsplatz gespeichert.');
+                Flash::set('success', WarehouseUiText::message('Maschine / Arbeitsplatz gespeichert.'));
                 header('Location: /app?page=rezeptur-maschine-form&action=edit&id=' . $newWcId, true, 302);
                 exit;
             } catch (Throwable $e) {
@@ -3989,24 +3986,24 @@ switch ($path) {
                 ? '/app?page=rezeptur-maschine-form&action=edit&id=' . $knowledgeWcId . '#dg-machine-knowledge'
                 : '/app?page=rezeptur-maschinen';
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Keine Berechtigung bzw. ungültiges Formular.');
+                Flash::set('error', WarehouseUiText::message('Keine Berechtigung bzw. ungültiges Formular.'));
                 header('Location: ' . $knowledgeRedirect, true, 302);
                 exit;
             }
             try {
                 if (isset($_POST['machine_knowledge_deactivate'])) {
                     MachineKnowledgeRepository::deactivate((int) ($_POST['machine_knowledge_id'] ?? 0));
-                    Flash::set('success', 'Wissenseintrag deaktiviert.');
+                    Flash::set('success', WarehouseUiText::message('Wissenseintrag deaktiviert.'));
                 } else {
                     $payload = $_POST;
                     if ($knowledgeWcId > 0) {
                         $payload['work_center_id'] = $knowledgeWcId;
                     }
                     MachineKnowledgeRepository::save($payload);
-                    Flash::set('success', 'Wissenseintrag gespeichert.');
+                    Flash::set('success', WarehouseUiText::message('Wissenseintrag gespeichert.'));
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', WarehouseUiText::message($e->getMessage()));
             }
             header('Location: ' . $knowledgeRedirect, true, 302);
             exit;
@@ -4213,7 +4210,7 @@ switch ($path) {
                 $redirect .= '&list=' . rawurlencode($listView);
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', WarehouseUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     if (isset($_POST['article_property_group_activate']) || isset($_POST['article_property_group_deactivate'])) {
@@ -4222,29 +4219,28 @@ switch ($path) {
                         ArticlePropertyRepository::setGroupActive($groupId, $active);
                         Flash::set(
                             'success',
-                            $active ? 'Gruppe aktiviert.' : 'Gruppe deaktiviert.'
-                        );
+                            WarehouseUiText::message($active ? 'Gruppe aktiviert.' : 'Gruppe deaktiviert.'));
                         $redirect .= $groupAnchor;
                     } elseif (isset($_POST['purchase_list_rebuild'])) {
                         $n = PurchaseListService::rebuildFromStock();
-                        Flash::set('success', 'Einkaufsliste aktualisiert (' . $n . ' Einträge).');
+                        Flash::set('success', WarehouseUiText::message('Einkaufsliste aktualisiert (' . $n . ' Einträge).'));
                         $redirect = '/app?page=artikel-leistungen&list=purchase';
                     } elseif (isset($_POST['purchase_list_ignore'])) {
                         PurchaseListService::ignore((int) ($_POST['purchase_list_id'] ?? 0), $user->id);
-                        Flash::set('success', 'Eintrag ignoriert.');
+                        Flash::set('success', WarehouseUiText::message('Eintrag ignoriert.'));
                         $redirect = '/app?page=artikel-leistungen&list=purchase';
                     } elseif (isset($_POST['purchase_list_restore'])) {
                         PurchaseListService::restore((int) ($_POST['purchase_list_id'] ?? 0));
-                        Flash::set('success', 'Eintrag wieder aktiv.');
+                        Flash::set('success', WarehouseUiText::message('Eintrag wieder aktiv.'));
                         $redirect = '/app?page=artikel-leistungen&list=ignored';
                     } elseif (isset($_POST['purchase_list_qty'])) {
                         $qty = PurchaseListService::parseQtyInput($_POST['suggested_qty'] ?? '');
                         if ($qty === null) {
-                            Flash::set('error', 'Bitte eine gültige Menge eingeben (größer 0).');
+                            Flash::set('error', WarehouseUiText::message('Bitte eine gültige Menge eingeben (größer 0).'));
                         } elseif (PurchaseListService::updateQty((int) ($_POST['purchase_list_id'] ?? 0), $qty)) {
-                            Flash::set('success', 'Nachbestellte Menge aktualisiert.');
+                            Flash::set('success', WarehouseUiText::message('Nachbestellte Menge aktualisiert.'));
                         } else {
-                            Flash::set('error', 'Menge konnte nicht gespeichert werden.');
+                            Flash::set('error', WarehouseUiText::message('Menge konnte nicht gespeichert werden.'));
                         }
                         $redirect = '/app?page=artikel-leistungen&list=ordered';
                     } elseif (isset($_POST['purchase_list_manual_order'])) {
@@ -4252,13 +4248,13 @@ switch ($path) {
                         $qty = PurchaseListService::parseQtyInput($_POST['manual_order_qty'] ?? '');
                         $note = trim((string) ($_POST['manual_order_note'] ?? ''));
                         if ($articleId < 1) {
-                            Flash::set('error', 'Bitte einen Artikel wählen.');
+                            Flash::set('error', WarehouseUiText::message('Bitte einen Artikel wählen.'));
                         } elseif ($qty === null) {
-                            Flash::set('error', 'Bitte eine gültige Bestellmenge eingeben (größer 0).');
+                            Flash::set('error', WarehouseUiText::message('Bitte eine gültige Bestellmenge eingeben (größer 0).'));
                         } elseif (PurchaseListService::registerManualOrder($articleId, $qty, $note)) {
-                            Flash::set('success', 'Nachbestellung eingetragen — erscheint unter „Nachbestellt“ und im Bestand.');
+                            Flash::set('success', WarehouseUiText::message('Nachbestellung eingetragen — erscheint unter „Nachbestellt“ und im Bestand.'));
                         } else {
-                            Flash::set('error', 'Nachbestellung konnte nicht gespeichert werden (Artikel mit Lagerführung nötig).');
+                            Flash::set('error', WarehouseUiText::message('Nachbestellung konnte nicht gespeichert werden (Artikel mit Lagerführung nötig).'));
                         }
                         $redirect = '/app?page=artikel-leistungen&list=ordered';
                     } elseif (isset($_POST['purchase_list_ordered'])) {
@@ -4269,13 +4265,12 @@ switch ($path) {
                         );
                         $redirect = '/app?page=artikel-leistungen&list=ordered';
                         if ($orderUrl !== '' && preg_match('#^https?://#i', $orderUrl)) {
-                            Flash::set('success', 'Als bestellt markiert — Shop wird geöffnet. Menge ggf. unter „Nachbestellt“ korrigieren.');
+                            Flash::set('success', WarehouseUiText::message('Als bestellt markiert — Shop wird geöffnet. Menge ggf. unter „Nachbestellt“ korrigieren.'));
                             $redirect .= '&open_order_url=' . rawurlencode($orderUrl);
                         } else {
                             Flash::set(
                                 'success',
-                                'Als bestellt markiert. Menge ggf. unter „Nachbestellt“ korrigieren.'
-                            );
+                                WarehouseUiText::message('Als bestellt markiert. Menge ggf. unter „Nachbestellt“ korrigieren.'));
                         }
                     } elseif (isset($_POST['purchase_list_amazon_order'])) {
                         // Rechte/CSRF: gleicher Block-Gate wie purchase_list_* (userCanManageArticleCatalog + Csrf::verify oben).
@@ -4288,38 +4283,36 @@ switch ($path) {
                             $ref = trim((string) ($amazonResult['external_order_id'] ?? ''));
                             Flash::set(
                                 'success',
-                                (string) ($amazonResult['message'] ?? 'Bei Amazon Business bestellt.')
-                                . ($ref !== '' ? ' Bestellnr.: ' . $ref : '')
-                            );
+                                WarehouseUiText::message((string) ($amazonResult['message'] ?? 'Bei Amazon Business bestellt.')
+                                . ($ref !== '' ? ' Bestellnr.: ' . $ref : '')));
                             $redirect = '/app?page=artikel-leistungen&list=ordered';
                         } else {
                             Flash::set(
                                 'error',
-                                (string) ($amazonResult['message'] ?? 'Amazon-Bestellung fehlgeschlagen.')
-                            );
+                                WarehouseUiText::message((string) ($amazonResult['message'] ?? 'Amazon-Bestellung fehlgeschlagen.')));
                             $redirect = '/app?page=artikel-leistungen&list=purchase';
                         }
                     } elseif (isset($_POST['purchase_list_done'])) {
                         PurchaseListService::markDone((int) ($_POST['purchase_list_id'] ?? 0));
-                        Flash::set('success', 'Als erledigt markiert (Wareneingang verbuchen nicht vergessen).');
+                        Flash::set('success', WarehouseUiText::message('Als erledigt markiert (Wareneingang verbuchen nicht vergessen).'));
                         $fromList = trim((string) ($_POST['list'] ?? 'ordered'));
                         $redirect = '/app?page=artikel-leistungen&list='
                             . ($fromList === 'purchase' ? 'purchase' : 'ordered');
                     } elseif (isset($_POST['articles_delete'])) {
                         CalendarArticleRepository::delete((int) ($_POST['article_id'] ?? 0));
-                        Flash::set('success', 'Eintrag gelöscht.');
+                        Flash::set('success', WarehouseUiText::message('Eintrag gelöscht.'));
                     } elseif (isset($_POST['articles_import'])) {
                         $result = CalendarArticleImporter::importUploadedFile(
                             $_FILES['import_file'] ?? [],
                             (int) ($_POST['import_area_id'] ?? 0)
                         );
-                        Flash::set($result['errors'] === [] ? 'success' : 'warning', $result['message']);
+                        Flash::set($result['errors'] === [] ? 'success' : 'warning', WarehouseUiText::message($result['message']));
                     } elseif (isset($_POST['articles_standard_import'])) {
                         $result = ArticleStandardImportService::importUploadedFile(
                             $_FILES['standard_import_file'] ?? [],
                             $user->id
                         );
-                        Flash::set('success', $result['message']);
+                        Flash::set('success', WarehouseUiText::message($result['message']));
                         $redirect .= '#dg-article-standard-import';
                     } elseif (isset($_POST['articles_standard_apply'])) {
                         $applyIds = $_POST['standard_import_apply'] ?? [];
@@ -4331,20 +4324,20 @@ switch ($path) {
                             !empty($_POST['standard_import_confirm']),
                             $user->id
                         );
-                        Flash::set('success', $result['message']);
+                        Flash::set('success', WarehouseUiText::message($result['message']));
                         $redirect .= '#dg-article-standard-import';
                     } elseif (isset($_POST['articles_standard_close'])) {
-                        Flash::set('success', ArticleStandardImportService::closeRun((int) ($_POST['standard_import_id'] ?? 0)));
+                        Flash::set('success', WarehouseUiText::message(ArticleStandardImportService::closeRun((int) ($_POST['standard_import_id'] ?? 0))));
                         $redirect .= '#dg-article-standard-import';
                     } elseif (isset($_POST['articles_standard_discard'])) {
-                        Flash::set('success', ArticleStandardImportService::discardRun((int) ($_POST['standard_import_id'] ?? 0)));
+                        Flash::set('success', WarehouseUiText::message(ArticleStandardImportService::discardRun((int) ($_POST['standard_import_id'] ?? 0))));
                         $redirect .= '#dg-article-standard-import';
                     } else {
                         CalendarArticleRepository::save($_POST);
-                        Flash::set('success', 'Eintrag gespeichert.');
+                        Flash::set('success', WarehouseUiText::message('Eintrag gespeichert.'));
                     }
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', WarehouseUiText::message($e->getMessage()));
                     if (isset($_POST['articles_save'])) {
                         $editArticleId = (int) ($_POST['article_id'] ?? 0);
                         if ($editArticleId > 0) {
@@ -4372,7 +4365,7 @@ switch ($path) {
                 $redirect .= '&view=' . rawurlencode($view);
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', WarehouseUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     if (isset($_POST['stock_adjust'])) {
@@ -4382,37 +4375,37 @@ switch ($path) {
                             trim((string) ($_POST['adjust_note'] ?? '')),
                             $user->id,
                         );
-                        Flash::set('success', 'Lagerkorrektur gebucht.');
+                        Flash::set('success', WarehouseUiText::message('Lagerkorrektur gebucht.'));
                     } elseif (isset($_POST['inventory_start'])) {
                         $invId = StockInventoryService::start(
                             (string) ($_POST['inventory_date'] ?? date('Y-m-d')),
                             (string) ($_POST['inventory_note'] ?? ''),
                             $user->id,
                         );
-                        Flash::set('success', 'Inventur #' . $invId . ' gestartet.');
+                        Flash::set('success', WarehouseUiText::message('Inventur #' . $invId . ' gestartet.'));
                         $redirect = '/app?page=lager&view=inventur';
                     } elseif (isset($_POST['inventory_save'])) {
                         $invId = (int) ($_POST['inventory_id'] ?? 0);
                         $counted = is_array($_POST['counted'] ?? null) ? $_POST['counted'] : [];
                         StockInventoryService::saveCounts($invId, $counted);
-                        Flash::set('success', 'Zählung gespeichert.');
+                        Flash::set('success', WarehouseUiText::message('Zählung gespeichert.'));
                         $redirect = '/app?page=lager&view=inventur';
                     } elseif (isset($_POST['inventory_close'])) {
                         $invId = (int) ($_POST['inventory_id'] ?? 0);
                         $applied = StockInventoryService::close($invId, $user->id);
-                        Flash::set('success', 'Inventur abgeschlossen — ' . $applied . ' Differenz(en) gebucht.');
+                        Flash::set('success', WarehouseUiText::message('Inventur abgeschlossen — ' . $applied . ' Differenz(en) gebucht.'));
                         $redirect = '/app?page=lager&view=inventur';
                     } elseif (isset($_POST['stock_receipt'])) {
                         $count = StockReceiptIssueService::receiptFromPost($_POST, $user->id);
-                        Flash::set('success', $count . ' Position(en) als Wareneingang gebucht.');
+                        Flash::set('success', WarehouseUiText::message($count . ' Position(en) als Wareneingang gebucht.'));
                         $redirect = '/app?page=lager&view=wareneingang';
                     } elseif (isset($_POST['stock_issue'])) {
                         $count = StockReceiptIssueService::issueFromPost($_POST, $user->id);
-                        Flash::set('success', $count . ' Position(en) als Warenausgang gebucht.');
+                        Flash::set('success', WarehouseUiText::message($count . ' Position(en) als Warenausgang gebucht.'));
                         $redirect = '/app?page=lager&view=warenausgang';
                     }
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', WarehouseUiText::message($e->getMessage()));
                 }
             }
             header('Location: ' . $redirect, true, 302);
@@ -9822,7 +9815,7 @@ switch ($path) {
                 $openOrderUrl = $rawOpenOrder;
             }
             $contentTemplate = 'modules/artikel-leistungen';
-            $title = 'Artikel & Leistungen';
+            $title = WarehouseUiText::shown('Artikel & Leistungen');
             $currentPage = 'artikel-leistungen';
         } elseif ($page === 'artikel-leistungen') {
             header('Location: /app', true, 302);
@@ -9909,7 +9902,7 @@ switch ($path) {
                         $regal
                     );
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', WarehouseUiText::message($e->getMessage()));
                     header('Location: /app?page=lager&view=inventur', true, 302);
                 }
                 exit;
@@ -9992,7 +9985,7 @@ switch ($path) {
                 $stockPlaces = StockStructureRepository::allPlaces();
             }
             $contentTemplate = 'modules/lager';
-            $title = 'Lager';
+            $title = WarehouseUiText::shown('Lager');
             $currentPage = 'lager';
         } elseif ($page === 'lager') {
             header('Location: /app', true, 302);
@@ -10019,7 +10012,7 @@ switch ($path) {
                 if ($lineViewId > 0) {
                     $productionLineDetail = ProductionLineStore::getLineWithStations($lineViewId);
                     if ($productionLineDetail === null) {
-                        Flash::set('error', 'Linie nicht gefunden.');
+                        Flash::set('error', WarehouseUiText::message('Linie nicht gefunden.'));
                         header('Location: /app?page=rezeptur-fliesslinien', true, 302);
                         exit;
                     }
@@ -10038,7 +10031,7 @@ switch ($path) {
                 $canEdit = RoleResolver::canEdit($user);
                 $dbConnected = Database::isConfigured();
                 $contentTemplate = 'modules/rezeptur-fliesslinien';
-                $title = 'Fließlinien';
+                $title = WarehouseUiText::shown('Fließlinien');
                 $currentPage = 'rezeptur';
             } elseif ($page === 'rezeptur-form') {
                 if (empty($formError)) {
@@ -10046,7 +10039,7 @@ switch ($path) {
                     $action = (string) ($_GET['action'] ?? ($recipeId > 0 ? 'edit' : 'new'));
                     if ($action === 'edit' && $recipeId > 0) {
                         if (RecipeRepository::find($recipeId) === null) {
-                            Flash::set('error', 'Rezept nicht gefunden.');
+                            Flash::set('error', WarehouseUiText::message('Rezept nicht gefunden.'));
                             header('Location: /app?page=rezeptur', true, 302);
                             exit;
                         }
@@ -10120,7 +10113,7 @@ switch ($path) {
                     }
                 }
                 $contentTemplate = 'modules/rezeptur-form';
-                $title = (($recipeId ?? 0) > 0) ? 'Rezept bearbeiten' : 'Neues Rezept';
+                $title = WarehouseUiText::shown((($recipeId ?? 0) > 0) ? 'Rezept bearbeiten' : 'Neues Rezept');
                 $currentPage = 'rezeptur';
             } elseif ($page === 'rezeptur-maschinen') {
                 $workCenterList = WorkCenterRepository::listAll(false);
@@ -10184,7 +10177,7 @@ switch ($path) {
                     ? MachinePlanningRepository::findBookingWindow($machineBookingEditId)
                     : null;
                 if ($machineBookingEditId > 0 && $machineBookingEdit === null) {
-                    Flash::set('error', 'Belegungsfenster zum Bearbeiten nicht gefunden.');
+                    Flash::set('error', WarehouseUiText::message('Belegungsfenster zum Bearbeiten nicht gefunden.'));
                     header('Location: /app?page=rezeptur-maschinen#booking', true, 302);
                     exit;
                 }
@@ -10192,7 +10185,7 @@ switch ($path) {
                     is_array($machineBookingEdit)
                     && (string) ($machineBookingEdit['booking_status'] ?? '') === 'cancelled'
                 ) {
-                    Flash::set('error', 'Stornierte Belegungsfenster können nicht bearbeitet werden.');
+                    Flash::set('error', WarehouseUiText::message('Stornierte Belegungsfenster können nicht bearbeitet werden.'));
                     header('Location: /app?page=rezeptur-maschinen#booking', true, 302);
                     exit;
                 }
@@ -10348,7 +10341,7 @@ switch ($path) {
                     ? MachineKnowledgeRepository::searchByErrorCode($machineKnowledgeErrorFilter, null, true)
                     : [];
                 $contentTemplate = 'modules/rezeptur-maschinen';
-                $title = 'Maschinen & Arbeitsplätze';
+                $title = WarehouseUiText::shown('Maschinen & Arbeitsplätze');
                 $currentPage = 'rezeptur';
             } elseif ($page === 'rezeptur-maschine-form') {
                 if (empty($formError)) {
@@ -10356,7 +10349,7 @@ switch ($path) {
                     $action = (string) ($_GET['action'] ?? ($workCenterId > 0 ? 'edit' : 'new'));
                     if ($action === 'edit' && $workCenterId > 0) {
                         if (WorkCenterRepository::find($workCenterId) === null) {
-                            Flash::set('error', 'Maschine / Arbeitsplatz nicht gefunden.');
+                            Flash::set('error', WarehouseUiText::message('Maschine / Arbeitsplatz nicht gefunden.'));
                             header('Location: /app?page=rezeptur-maschinen', true, 302);
                             exit;
                         }
@@ -10384,7 +10377,7 @@ switch ($path) {
                     }
                 }
                 $contentTemplate = 'modules/rezeptur-maschine-form';
-                $title = (($workCenterId ?? 0) > 0) ? 'Maschine bearbeiten' : 'Maschine hinzufügen';
+                $title = WarehouseUiText::shown((($workCenterId ?? 0) > 0) ? 'Maschine bearbeiten' : 'Maschine hinzufügen');
                 $currentPage = 'rezeptur';
             } else {
                 $recipePage = ListPagination::parsePage($_GET['paged'] ?? null);
@@ -10403,7 +10396,7 @@ switch ($path) {
                 );
                 $recipeList = $recipePaged['items'];
                 $contentTemplate = 'modules/rezeptur';
-                $title = 'Rezeptur';
+                $title = WarehouseUiText::shown('Rezeptur');
                 $currentPage = 'rezeptur';
             }
         } elseif (
@@ -11243,13 +11236,13 @@ switch ($path) {
                 if ($downloadAtt > 0 && $complaintId > 0) {
                     $att = ComplaintFileStorage::find($downloadAtt);
                     if ($att === null || (int) ($att['complaint_id'] ?? 0) !== $complaintId) {
-                        Flash::set('error', 'Anhang nicht gefunden.');
+                        Flash::set('error', WarehouseUiText::message('Anhang nicht gefunden.'));
                         header('Location: /app?page=reklamation-form&action=edit&id=' . $complaintId, true, 302);
                         exit;
                     }
                     $abs = ComplaintFileStorage::absolutePath($att);
                     if (!is_file($abs)) {
-                        Flash::set('error', 'Datei fehlt auf dem Server.');
+                        Flash::set('error', WarehouseUiText::message('Datei fehlt auf dem Server.'));
                         header('Location: /app?page=reklamation-form&action=edit&id=' . $complaintId, true, 302);
                         exit;
                     }
@@ -11262,7 +11255,7 @@ switch ($path) {
                 }
                 if ($action === 'edit' && $complaintId > 0) {
                     if (ComplaintRepository::find($complaintId) === null) {
-                        Flash::set('error', 'Reklamation nicht gefunden.');
+                        Flash::set('error', WarehouseUiText::message('Reklamation nicht gefunden.'));
                         header('Location: /app?page=reklamation', true, 302);
                         exit;
                     }
@@ -11280,7 +11273,7 @@ switch ($path) {
                     $complaintVoucherLabel = '';
                 }
                 $contentTemplate = 'modules/reklamation-form';
-                $title = ($complaintId ?? 0) > 0 ? 'Reklamation bearbeiten' : 'Neue Reklamation';
+                $title = ($complaintId ?? 0) > 0 ? WarehouseUiText::shown('Reklamation bearbeiten') : WarehouseUiText::shown('Neue Reklamation');
                 $currentPage = 'reklamation';
             } else {
                 $complaintPage = ListPagination::parsePage($_GET['paged'] ?? null);
@@ -11299,7 +11292,7 @@ switch ($path) {
                 );
                 $complaintList = $complaintPaged['items'];
                 $contentTemplate = 'modules/reklamation';
-                $title = 'Reklamation';
+                $title = WarehouseUiText::shown('Reklamation');
                 $currentPage = 'reklamation';
             }
         } elseif ($page === 'reklamation' || $page === 'reklamation-form') {
