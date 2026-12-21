@@ -194,6 +194,46 @@ final class OrderJobRepository
     }
 
     /**
+     * Beginn am Kopf ist da, sobald die Zeitplan-Migration gelaufen ist.
+     */
+    public static function scheduleReady(): bool
+    {
+        if (!self::tablesReady()) {
+            return false;
+        }
+        try {
+            Database::pdo()->query('SELECT start_date FROM dg_order_jobs LIMIT 1');
+
+            return true;
+        } catch (Throwable) {
+            return false;
+        }
+    }
+
+    /**
+     * Beginn und eigene Frist am Kopf. Leere Werte bleiben leer.
+     * Schreibt weder Lieferdatum noch Belegstatus.
+     */
+    public static function updateSchedule(int $jobId, string $startDate, string $dueDate): void
+    {
+        self::ensureReady();
+        if (!self::scheduleReady() || $jobId < 1) {
+            throw new RuntimeException('Der Beginn am Auftrag ist noch nicht angelegt.');
+        }
+
+        $stmt = Database::pdo()->prepare(
+            'UPDATE dg_order_jobs
+             SET start_date = :start_date,
+                 due_date = :due_date
+             WHERE id = :id'
+        );
+        $stmt->bindValue('start_date', $startDate !== '' ? $startDate : null, $startDate !== '' ? PDO::PARAM_STR : PDO::PARAM_NULL);
+        $stmt->bindValue('due_date', $dueDate !== '' ? $dueDate : null, $dueDate !== '' ? PDO::PARAM_STR : PDO::PARAM_NULL);
+        $stmt->bindValue('id', $jobId, PDO::PARAM_INT);
+        $stmt->execute();
+    }
+
+    /**
      * @param array<string, mixed> $row
      */
     public static function insertEvent(array $row): int
@@ -354,6 +394,9 @@ final class OrderJobRepository
             'fulfillment_status' => (string) ($row['fulfillment_status'] ?? 'new'),
             'owner_user_id' => (int) ($row['owner_user_id'] ?? 0),
             'due_date' => $row['due_date'] !== null && $row['due_date'] !== '' ? (string) $row['due_date'] : '',
+            'start_date' => isset($row['start_date']) && $row['start_date'] !== null && $row['start_date'] !== ''
+                ? (string) $row['start_date']
+                : '',
             'title' => (string) ($row['title'] ?? ''),
             'closed_at' => $row['closed_at'] !== null && $row['closed_at'] !== '' ? (string) $row['closed_at'] : '',
             'created_at' => (string) ($row['created_at'] ?? ''),
