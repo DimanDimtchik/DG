@@ -68,6 +68,10 @@
   const packUnitFieldsWrap = document.getElementById('dg_article_pack_unit_fields');
   const packUnitsList = document.getElementById('dg-pack-units-list');
   const packUnitAddBtn = document.getElementById('dg-pack-unit-add');
+  const packSuggestionEmpty = document.getElementById('dg-pack-suggestion-empty');
+  const packSuggestionShipping = document.getElementById('dg-pack-suggestion-shipping');
+  const packSuggestionTableWrap = document.getElementById('dg-pack-suggestion-table-wrap');
+  const packSuggestionBody = document.getElementById('dg-pack-suggestion-body');
   const supplierOptionsEl = document.getElementById('dg-supplier-options');
   let supplierOptions = [];
   if (supplierOptionsEl) {
@@ -328,6 +332,37 @@
       packUnitsList.appendChild(buildPackUnitRow(unit || {}, index));
     });
     refreshPackParentOptions();
+  }
+
+  function renderPackSuggestion(suggestion) {
+    const data = suggestion && typeof suggestion === 'object' ? suggestion : {};
+    const rows = Array.isArray(data.rows) ? data.rows : [];
+    const emptyNote = data.empty_note ? String(data.empty_note) : 'Nur die Lagereinheit ist da.';
+    if (packSuggestionEmpty) {
+      packSuggestionEmpty.hidden = rows.length > 0;
+      packSuggestionEmpty.textContent = rows.length > 0 ? '' : emptyNote;
+    }
+    if (packSuggestionShipping) {
+      const shipping = data.shipping_weight_label ? String(data.shipping_weight_label) : '';
+      packSuggestionShipping.hidden = shipping === '';
+      packSuggestionShipping.textContent = shipping;
+    }
+    if (packSuggestionTableWrap) {
+      packSuggestionTableWrap.hidden = rows.length === 0;
+    }
+    if (!packSuggestionBody) {
+      return;
+    }
+    packSuggestionBody.innerHTML = rows.map(function (row) {
+      const item = row && typeof row === 'object' ? row : {};
+      return '<tr>'
+        + '<td>' + escapeHtml(item.pack_label || '') + '</td>'
+        + '<td>' + escapeHtml(item.count_label || '') + '</td>'
+        + '<td>' + escapeHtml(item.chain_label || '') + '</td>'
+        + '<td>' + escapeHtml(item.weight_label || '') + '</td>'
+        + '<td>' + escapeHtml(item.measures_label || '') + '</td>'
+        + '</tr>';
+    }).join('');
   }
 
   function packCodeFromRow(row) {
@@ -686,6 +721,7 @@
     refreshStockCascade({ hall: false, shelf: false, place: false });
     renderPurchaseSources([{}]);
     renderPackUnits([]);
+    renderPackSuggestion(null);
     clearPropertyValues();
   }
 
@@ -830,6 +866,7 @@
       updatePositionPreview();
       renderPurchaseSources(data.purchase_sources || [{}]);
       renderPackUnits(data.pack_units || []);
+      renderPackSuggestion(data.pack_suggestion || null);
       fillPropertyValues(data.property_values || {});
       if (formTitle) {
         formTitle.textContent = kindLabel(kind) + ' bearbeiten';
@@ -901,6 +938,7 @@
   refreshStockCascade({ hall: false, shelf: false, place: false });
   renderPurchaseSources([{}]);
   renderPackUnits([]);
+  renderPackSuggestion(null);
 
   const urlParams = new URLSearchParams(window.location.search);
   if (urlParams.get('focus') === 'stock') {

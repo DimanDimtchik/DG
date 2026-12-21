@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues Artikelprodukt · parallele Tabelle `articles` · Shop-Sync · Live-Lizenz ETIM/eCl@ss · Cloud-Katalog-API · stilles Buchen · automatische Bestellung · SKR-Bestandskonten · mehrere Filiallager · PIM-Matrix · MES/SPS · Amazon-Katalog · DATEV/ELSTER ändern · Anlagenbuch neu bauen.
 
-Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkaufsfelder · **AP17 ✅** optionale Gruppen Logistik, Qualität und Recht, Nachhaltigkeit · **AP10a ✅** Spec Import · **AP10b ✅** Schema Importlauf und Prüfliste · **AP10c ✅** CSV/JSON lesen und Prüfliste · **AP10d ✅** Übernahme nach Bestätigung · **AP10 ✅** · **AP11a ✅** Spec Vorschläge. Nächste ID: **AP11b**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
+Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkaufsfelder · **AP17 ✅** optionale Gruppen Logistik, Qualität und Recht, Nachhaltigkeit · **AP10a ✅** Spec Import · **AP10b ✅** Schema Importlauf und Prüfliste · **AP10c ✅** CSV/JSON lesen und Prüfliste · **AP10d ✅** Übernahme nach Bestätigung · **AP10 ✅** · **AP11a ✅** Spec Vorschläge · **AP11b ✅** Vorschlag Verpackung. Nächste ID: **AP11c**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
 
 ---
 
@@ -109,7 +109,7 @@ Eine inaktive Gruppe erscheint weder in Suche, Filter noch Importvorschlag.
 | AP10d | [x] 2026-12-21 Übernahme nach Bestätigung |
 | AP10 | [x] 2026-12-21 Eltern-ID Standards-Import |
 | AP11a | [x] 2026-12-21 Spec Vorschläge ohne Buchung |
-| AP11b | [ ] Vorschlag Verpackung |
+| AP11b | [x] 2026-12-21 Vorschlag Verpackung |
 | AP11c | [ ] Vorschlag Lagerplatz |
 | AP11d | [ ] Vorschlag Nachbestellung |
 | AP11 | [ ] Eltern-ID Vorschläge |
@@ -550,13 +550,13 @@ Lieferzeit nur anzeigen. Fehlt sie, „nicht erfasst“. Kein Bestelldatum und k
 
 Bestellt wird weiter über **Nachbestellen** auf der Bestandsliste und über **Bestellen** auf der Einkaufsliste. Der Vorschlag öffnet keine Bestellung.
 
-### AP11b — Vorschlag Verpackung
+### AP11b — Vorschlag Verpackung — **erledigt 2026-12-21**
 
 Dateien: neue Klasse `src/Catalog/ArticlePackSuggestion.php`, `src/autoload.php`, Anzeige am Artikel oder im Lager-Platz-Check nur lesend, Selftest `bin/article-properties-ap11b-selftest.php`. Guard.
 
-- Vorschlag nach E11. Fehlendes Maß: „Maß fehlt“.
-- Kein Karton, keine Bewegung, kein Beleg.
-- Selftest: bekannte Kette ergibt Anzahl; fehlendes Maß ergibt keinen erfundenen Karton; `postsStockMovement` bleibt falsch.
+- [x] Vorschlag nach E11. Fehlendes Maß: „Maß fehlt“.
+- [x] Kein Karton, keine Bewegung, kein Beleg.
+- [x] Selftest: bekannte Kette ergibt Anzahl; fehlendes Maß ergibt keinen erfundenen Karton; `postsStockMovement` bleibt falsch.
 
 ### AP11c — Vorschlag Lagerplatz
 
