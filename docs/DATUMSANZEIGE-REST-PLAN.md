@@ -6,7 +6,7 @@
 > **Nicht** diese Serie: DATEV/EXTF-Maschinenformat · ELSTER-XML · DB-Spaltentypen · API-Payloads · Mobile-App · CRM-Mehrsprachigkeit / Sprach-Widget / Dokumentsprache.  
 > Mehrsprachigkeit inkl. Dokumentsprache: [`MEHRSPRACHIGKEIT-REST-PLAN.md`](MEHRSPRACHIGKEIT-REST-PLAN.md).
 
-Stand: **2026-12-21** — **DF0 ✅** · **DF1 ✅** · **DF2 ✅** · **DF3 ✅** · **DF4 ✅** · **DF5 ✅** · **DF6 ✅** (Einstellung mit Vorschau). Nächste ID: **DF7**. Abschnitt **Zeitzone und Sprache** festgehalten. Mehrsprachigkeit und Dokumentsprache stehen im eigenen Plan.
+Stand: **2026-12-21** — **DF0–DF7 ✅** Closeout. Serie **DF0–DF7 ✅**. Smoke Mensch auf Dev nach dem Hochladen, Liste in diesem Plan. Abschnitt **Zeitzone und Sprache** festgehalten. Mehrsprachigkeit und Dokumentsprache stehen im eigenen Plan.
 
 ---
 
@@ -22,7 +22,7 @@ Sichtbar für Menschen — gespeichert, eingetippt, vorgeschlagen — gilt:
 
 Tag und Monat dürfen **nicht** vertauschbar sein. In der **FiBu** ist die Gefahr am größten (Beleg-, Buchungs-, Fälligkeitsdatum).
 
-Die globale Hilfe steht in `DateDisplay` (`formatDateDe`, `formatDateTimeDe`, `parseDateDe`). `View` reicht dieselben Aufrufe durch. Die Masken nutzen sie noch nicht: viele Stellen formatieren lokal `d.m.Y`; Mails und mehrere Listen zeigen den DB-Rohwert. Formulare nutzen oft `type="date"` (sichtbare Reihenfolge hängt vom Browser).
+Die globale Hilfe steht in `DateDisplay` (`formatDateDe`, `formatDateTimeDe`, `parseDateDe`). `View` reicht dieselben Aufrufe durch. FiBu, Mails und die übrige Oberfläche zeigen das Datum deutsch. FiBu bleibt fest `TT.MM.JJJJ`. Der Guard `php bin/datumsanzeige-df7-selftest.php` hält Roh- und US-Anzeige in den FiBu-Views fern. Speicherung bleibt ISO.
 
 ---
 
@@ -66,7 +66,7 @@ Die globale Hilfe steht in `DateDisplay` (`formatDateDe`, `formatDateTimeDe`, `p
 | DF4 | [x] 2026-12-21 Mails: Post, Karte, Akte, Beleg-Mails, Zitat, Einstellungen |
 | DF5 | [x] 2026-12-21 Übriges CRM (Protokolle, HR, Zeit, DMS, …) |
 | DF6 | [x] 2026-12-21 Einstellung mit Vorschau, nur eindeutige Varianten |
-| DF7 | [ ] Guard gegen Roh-/US-Anzeige in FiBu-Views + Closeout |
+| DF7 | [x] 2026-12-21 Guard gegen Roh-/US-Anzeige in FiBu-Views + Closeout |
 
 Token: 🟢 Docs · 🟡 PHP/UI · 🔴 FiBu/Druck
 
@@ -268,7 +268,15 @@ Unter Einstellungen → Grundlagen → Datum und Uhrzeit gibt es Datumsformat, U
 
 Die Oberfläche außerhalb der Buchhaltung liest diese Wahl. FiBu, Belegdatum, Belegdruck und PDF bleiben `TT.MM.JJJJ`. Die Zeitzone gilt nur für Uhrzeiten, Standard `Europe/Berlin`. Ein Kalendertag wird nicht verschoben. Sprache und Sprach-Widget gehören nicht dazu. Gespeichert bleibt ISO.
 
-Selftest: `php bin/datumsanzeige-df6-selftest.php`. Guard und Closeout bleiben DF7.
+Selftest: `php bin/datumsanzeige-df6-selftest.php`. Guard und Closeout: DF7.
+
+## DF7 · Guard und Closeout (2026-12-21)
+
+`php bin/datumsanzeige-df7-selftest.php` prüft die FiBu-Views, den Belegdruck, die Registerkasse, die Firmendaten und die FiBu-Skripte. Verboten sichtbar: Browser-Datumsfeld, `MM/TT`, `TT/MM`, `JJJJ-MM-TT`, Oberflächenformat statt festem `TT.MM.JJJJ`, Rohdatum ohne deutschen Helfer. `04/03/2026` bleibt abgelehnt. DATEV bleibt `Ymd`, ELSTER speichert weiter ISO.
+
+Dabei wurde das Nachweisdatum in den Firmendaten auf `TT.MM.JJJJ` gezogen. Bank-Treffer und die Fälligkeitsvorschau zeigen das Belegdatum nur noch deutsch und fallen nicht auf den ISO-Rohwert zurück.
+
+Kein Ausrollen in dieser ID, außer der Mensch das Ausrollen gesondert verlangt. Smoke Mensch bleibt die Liste unten; Abnahme nach dem Hochladen auf Dev `ganz-om.de`.
 
 ### Nicht in DF1–DF7
 
@@ -321,3 +329,18 @@ Auch in einer anderen Dokumentsprache bleibt das Belegdatum `TT.MM.JJJJ`. DATEV,
 6. Optional DF6: Vorschau wechselt nur eindeutige Varianten; FiBu bleibt `TT.MM.JJJJ`.
 7. Ein reines Belegdatum bleibt derselbe Kalendertag. Ein Zeitstempel darf die Uhrzeit der Anzeige-Zeitzone zeigen.
 8. Eine spätere Wahl der Oberflächen- oder Dokumentsprache ändert die FiBu-Schreibweise `TT.MM.JJJJ` nicht.
+
+---
+
+## Smoke Mensch (nach DF7, Dev)
+
+Dev ist `ganz-om.de`. Die Abnahme macht der Mensch nach dem Hochladen. Offline-Selftests ersetzen diese Stichprobe nicht.
+
+1. FiBu-Liste und Belegmaske: `03.04.2026`, nicht `2026-04-03` und nicht `04/03/2026`.
+2. Gespeichert in der DB weiter ISO.
+3. Getipptes `03.04.2026` speichert `2026-04-03`. `04/03/2026` wird abgelehnt.
+4. Mail-Liste und Mail-Detail deutsch.
+5. DATEV-/ELSTER-Export unverändert maschinell.
+6. Einstellungen → Datum und Uhrzeit: Vorschau wechselt nur eindeutige Varianten; FiBu bleibt `TT.MM.JJJJ`.
+7. Ein reines Belegdatum bleibt derselbe Kalendertag. Ein Zeitstempel darf die Uhrzeit der Anzeige-Zeitzone zeigen.
+8. Firmendaten → Nachweise: ein gesetztes Nachweisdatum erscheint als `TT.MM.JJJJ`.
