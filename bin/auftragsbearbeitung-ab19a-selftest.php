@@ -153,8 +153,6 @@ assertAb19a(str_contains($index, 'OrderJobCustomerTokenService::canManage'), 'An
 assertAb19a(str_contains($index, "'orderJobFile'"), 'Layout reicht die Akte durch');
 assertAb19a(str_contains($index, "'orderJobCustomerTokenOnce'"), 'Layout reicht den einmaligen Schlüssel durch');
 assertAb19a(!preg_match('/order_job_customer_token[\s\S]{0,500}Flash::set\([^)]*\$createdToken/', $index), 'Flash enthält den Klartext nicht');
-assertAb19a(!str_contains($index, 'page=kundenstand'), 'noch keine öffentliche Seite');
-assertAb19a(!is_file($root . '/views/kundenstand.php'), 'keine öffentliche Ansicht Kundenstand');
 assertAb19a(!is_file($root . '/views/modules/kundenstand.php'), 'keine interne Ansicht Kundenstand');
 
 Database::$pdo = new PDO('sqlite::memory:');
@@ -373,7 +371,7 @@ assertAb19a(str_contains($akteHtml, 'widerrufen'), 'Gerenderte Akte zeigt den wi
 assertAb19a(str_contains($akteHtml, 'abgelaufen'), 'Gerenderte Akte zeigt den abgelaufenen Schlüssel');
 assertAb19a(!str_contains($akteHtml, (string) ($stored['token_hash'] ?? 'hash-fehlt')), 'Gerenderte Akte zeigt den Hash nicht');
 assertAb19a(!str_contains($akteHtml, 'AB19'), 'Gerenderte Akte ohne Plan-Code');
-assertAb19a(!str_contains($akteHtml, 'page=kundenstand'), 'Gerenderte Akte öffnet keine öffentliche Seite');
+assertAb19a(str_contains($akteHtml, '/kundenstand?token='), 'Gerenderte Akte zeigt den öffentlichen Link einmal');
 
 $workStatus = (string) Database::pdo()->query('SELECT document_status FROM dg_vouchers WHERE id = ' . $work)->fetchColumn();
 assertAb19a($workStatus === 'sent', 'Schlüssel lässt den Belegstatus');

@@ -21,6 +21,7 @@ final class SitemapGenerator
         $out .= "Disallow: /konto-aktivieren\n";
         $out .= "Disallow: /passwort-vergessen\n";
         $out .= "Disallow: /passwort-zuruecksetzen\n";
+        $out .= "Disallow: /kundenstand\n";
         $out .= "\n";
         if ($baseUrl !== '') {
             $out .= "Sitemap: $baseUrl/sitemap.xml\n";
