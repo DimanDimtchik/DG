@@ -1090,7 +1090,7 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
 
       <div class="dg-field dg-field--wide" id="dg_article_pack_unit_fields" hidden>
         <fieldset class="dg-fieldset">
-          <legend>Verpackungs- / Verkaufseinheiten</legend>
+          <legend>Verpackungskette / Verkaufseinheiten</legend>
           <input type="hidden" name="pack_units_present" value="1">
           <p class="dg-field-hint"><?= View::escape($packUnitHint) ?></p>
           <div id="dg-pack-units-list" class="dg-pack-units"></div>

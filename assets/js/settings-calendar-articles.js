@@ -327,6 +327,54 @@
     rows.forEach(function (unit, index) {
       packUnitsList.appendChild(buildPackUnitRow(unit || {}, index));
     });
+    refreshPackParentOptions();
+  }
+
+  function packCodeFromRow(row) {
+    const codeInput = row.querySelector('.dg-pack-unit-code');
+    const labelInput = row.querySelector('.dg-pack-unit-label');
+    const code = codeInput ? String(codeInput.value || '').trim().toLowerCase().replace(/[^a-z0-9_\-]/g, '') : '';
+    if (code) {
+      return code.slice(0, 32);
+    }
+    const label = labelInput ? String(labelInput.value || '').trim() : '';
+    return label;
+  }
+
+  function refreshPackParentOptions() {
+    if (!packUnitsList) {
+      return;
+    }
+    const rows = Array.prototype.slice.call(packUnitsList.children);
+    const choices = rows.map(function (row, index) {
+      const code = packCodeFromRow(row);
+      const labelInput = row.querySelector('.dg-pack-unit-label');
+      const label = labelInput && String(labelInput.value || '').trim() !== ''
+        ? String(labelInput.value).trim()
+        : (code || ('Einheit ' + String(index + 1)));
+      return { code: code, label: label };
+    });
+    rows.forEach(function (row, index) {
+      const select = row.querySelector('.dg-pack-unit-parent');
+      if (!select) {
+        return;
+      }
+      const ownCode = choices[index] ? choices[index].code : '';
+      const previous = select.value || select.getAttribute('data-parent') || '';
+      let html = '<option value="">Lagereinheit</option>';
+      choices.forEach(function (choice) {
+        if (!choice.code || choice.code === ownCode) {
+          return;
+        }
+        const selected = previous !== '' && previous === choice.code ? ' selected' : '';
+        html += '<option value="' + escapeHtml(choice.code) + '"' + selected + '>' + escapeHtml(choice.label) + '</option>';
+      });
+      select.innerHTML = html;
+      if (previous !== '' && select.value !== previous) {
+        select.value = '';
+      }
+      select.setAttribute('data-parent', select.value || '');
+    });
   }
 
   function renderStockLots(lots) {
@@ -354,13 +402,17 @@
     wrap.className = 'dg-form-grid dg-pack-unit-row';
     const salesChecked = Number(unit.is_sales_default || 0) === 1 ? ' checked' : '';
     const factor = formatFactorForInput(unit.factor_to_stock);
+    const parentCode = unit.parent_pack_unit_code || '';
     wrap.innerHTML =
       '<label class="dg-field"><span>Code</span>' +
-      '<input type="text" name="pack_units[' + index + '][code]" value="' + escapeHtml(unit.code || '') + '" maxlength="32" placeholder="carton"></label>' +
+      '<input type="text" class="dg-pack-unit-code" name="pack_units[' + index + '][code]" value="' + escapeHtml(unit.code || '') + '" maxlength="32" placeholder="carton"></label>' +
       '<label class="dg-field"><span>Bezeichnung</span>' +
-      '<input type="text" name="pack_units[' + index + '][label]" value="' + escapeHtml(unit.label || '') + '" maxlength="64" placeholder="Karton"></label>' +
+      '<input type="text" class="dg-pack-unit-label" name="pack_units[' + index + '][label]" value="' + escapeHtml(unit.label || '') + '" maxlength="64" placeholder="Karton"></label>' +
       '<label class="dg-field"><span>Faktor zur Lagereinheit</span>' +
       '<input type="text" name="pack_units[' + index + '][factor_to_stock]" inputmode="decimal" value="' + escapeHtml(factor) + '" placeholder="12"></label>' +
+      '<label class="dg-field"><span>Übergeordnete Einheit</span>' +
+      '<select class="dg-pack-unit-parent" name="pack_units[' + index + '][parent_pack_unit_code]" data-parent="' + escapeHtml(parentCode) + '">' +
+      '<option value="">Lagereinheit</option></select></label>' +
       '<label class="dg-field"><span>Barcode (optional)</span>' +
       '<input type="text" name="pack_units[' + index + '][barcode]" value="' + escapeHtml(unit.barcode || '') + '" maxlength="32" inputmode="numeric"></label>' +
       '<label class="dg-field"><span><input type="checkbox" name="pack_units[' + index + '][is_sales_default]" value="1"' + salesChecked + '> Standard für Verkauf</span></label>' +
@@ -370,6 +422,16 @@
       removeBtn.addEventListener('click', function () {
         wrap.remove();
         reindexPackUnits();
+        refreshPackParentOptions();
+      });
+    }
+    Array.prototype.forEach.call(wrap.querySelectorAll('.dg-pack-unit-code, .dg-pack-unit-label'), function (input) {
+      input.addEventListener('input', refreshPackParentOptions);
+    });
+    const parentSelect = wrap.querySelector('.dg-pack-unit-parent');
+    if (parentSelect) {
+      parentSelect.addEventListener('change', function () {
+        parentSelect.setAttribute('data-parent', parentSelect.value || '');
       });
     }
     return wrap;
@@ -814,6 +876,7 @@
       }
       const index = packUnitsList.children.length;
       packUnitsList.appendChild(buildPackUnitRow({}, index));
+      refreshPackParentOptions();
     });
   }
 
