@@ -120,7 +120,8 @@ assertAb18a(!str_contains($service, 'bookingUtilizationPercent'), 'Dienst rechne
 assertAb18a(!str_contains($service, 'bookingAvailableHours'), 'Dienst rechnet keine verfügbaren Stunden');
 assertAb18a(!str_contains($service, 'createBookingWindow'), 'Dienst legt kein Belegungsfenster an');
 assertAb18a(!str_contains($service, 'RecipeSnapshotRepository::create'), 'Dienst legt keinen Rezeptur-Snapshot an');
-assertAb18a(!str_contains($service, 'ProductionLineStatusService'), 'Dienst liest noch keinen Linienstatus');
+assertAb18a(!str_contains($service, 'ProductionLineStore::saveLine'), 'Dienst speichert keine Linie');
+assertAb18a(!str_contains($service, 'ProductionLineStore::setBufferCurrentQty'), 'Dienst schreibt keinen Puffer');
 
 $view = (string) file_get_contents($root . '/views/modules/auftrag.php');
 assertAb18a(str_contains($view, 'OrderJobProductionService::visible'), 'Akte zeigt den Arbeitsplatz nur bei Fertigung und nutzbaren Maschinen');

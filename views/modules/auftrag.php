@@ -1,6 +1,6 @@
 <?php
 /**
- * Akte der Auftragsbearbeitung. Standwechsel, Historie, Einsatz, Stunden, Material, Einsatzmittel, Abnahme, Meilensteine, Arbeitsplatz, Rezeptur-Snapshot und Umsatz. Kein Belegformular. Abwesenheit am Einsatztag ist ein Hinweis.
+ * Akte der Auftragsbearbeitung. Standwechsel, Historie, Einsatz, Stunden, Material, Einsatzmittel, Abnahme, Meilensteine, Arbeitsplatz, Rezeptur-Snapshot, Linienstatus und Umsatz. Kein Belegformular. Abwesenheit am Einsatztag ist ein Hinweis.
  *
  * @var array<string, mixed>|null $orderJobFile
  * @var bool $orderJobCanOpenVoucher
@@ -67,6 +67,9 @@ $orderJobCanOpenMachines = $orderJobUser instanceof User && MenuRegistry::canAcc
 $showRecipeSnapshots = $file !== [] && $jobId > 0 && OrderJobProductionService::snapshotsVisible();
 $orderJobSnapshotRows = $showRecipeSnapshots ? OrderJobProductionService::listSnapshotsForJob($jobId) : [];
 $orderJobCanOpenRecipe = $orderJobUser instanceof User && MenuRegistry::canAccess($orderJobUser, 'rezeptur-form');
+$showProductionLines = $file !== [] && $jobId > 0 && OrderJobProductionService::linesVisible();
+$orderJobLineRows = $showProductionLines ? OrderJobProductionService::listLinesForJob($jobId) : [];
+$orderJobCanOpenLine = $orderJobUser instanceof User && MenuRegistry::canAccess($orderJobUser, 'rezeptur-fliesslinien');
 $showMilestones = $file !== [] && $jobId > 0 && OrderJobMilestoneService::moduleOn();
 $orderJobMilestoneRows = $showMilestones ? OrderJobMilestoneService::listForJob($jobId) : [];
 $orderJobMilestoneBilling = $showMilestones
@@ -1103,7 +1106,7 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
         </section>
       <?php endif; ?>
 
-      <?php if ($showProduction || $showRecipeSnapshots) : ?>
+      <?php if ($showProduction || $showRecipeSnapshots || $showProductionLines) : ?>
         <?php $productionCanOpen = $orderJobCanOpenMachines; ?>
         <section class="dg-panel">
           <?php if ($showProduction) : ?>
@@ -1273,6 +1276,74 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
                     return CrmDataTable::actionButton(
                         'Rezept öffnen',
                         '/app?page=rezeptur-form&action=edit&id=' . $recipeId
+                    );
+                }
+            )->render();
+          ?>
+          <?php endif; ?>
+          <?php if ($showProductionLines) : ?>
+          <?php $lineCanOpen = $orderJobCanOpenLine; ?>
+          <h2 class="dg-subsection-title<?= ($showProduction || $showRecipeSnapshots) ? ' dg-mt-4' : '' ?>">Linienstatus</h2>
+          <p class="dg-field-hint">Der Linienstatus kommt aus der Fließlinie. Die Fließlinie bleibt die Quelle. Hier nur der Bezug.</p>
+          <?php
+            CrmDataTable::make(
+                [
+                    [
+                        'key' => 'name',
+                        'label' => 'Linie',
+                        'cell' => static function (array $row): string {
+                            $name = trim((string) ($row['name'] ?? ''));
+
+                            return View::escape($name !== '' ? $name : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'relation_label',
+                        'label' => 'Bezug',
+                        'cell' => static function (array $row): string {
+                            $label = trim((string) ($row['relation_label'] ?? ''));
+
+                            return View::escape($label !== '' ? $label : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'status_label',
+                        'label' => 'Linienstatus',
+                        'cell' => static function (array $row): string {
+                            $code = (string) ($row['status_code'] ?? '');
+                            $label = trim((string) ($row['status_label'] ?? ''));
+                            if ($label === '') {
+                                $label = ProductionLineStatusService::lineStatusLabel($code);
+                            }
+                            $badge = ProductionLineStatusService::lineStatusBadgeClass($code);
+
+                            return '<span class="dg-badge ' . View::escape($badge) . '">'
+                                . View::escape($label) . '</span>';
+                        },
+                    ],
+                    [
+                        'key' => 'active_label',
+                        'label' => 'Stand',
+                        'cell' => static function (array $row): string {
+                            $label = trim((string) ($row['active_label'] ?? ''));
+
+                            return View::escape($label !== '' ? $label : '—');
+                        },
+                    ],
+                ],
+                $orderJobLineRows,
+                null,
+                'Keine Linie zu den Artikeln dieses Auftrags.',
+                false,
+                static function (array $row) use ($lineCanOpen): string {
+                    $lineId = (int) ($row['id'] ?? 0);
+                    if (!$lineCanOpen || $lineId < 1) {
+                        return '—';
+                    }
+
+                    return CrmDataTable::actionButton(
+                        'Linie öffnen',
+                        '/app?page=rezeptur-fliesslinien&id=' . $lineId
                     );
                 }
             )->render();
