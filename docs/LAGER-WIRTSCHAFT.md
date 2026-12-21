@@ -24,6 +24,11 @@ Stand: **2026-09-17** · Migrationen **065–069**, **079–081**
 - [x] **Phase 2 Einkaufsquellen** — Lieferant/EK/Shop-URL je Artikel (mehrfach), Link **Nachbestellen** (Migration **080**)
 - [x] **Phase 3 Einkaufsliste** — Auto-Einträge unter Min / Fehlmenge, Subtabs Einkaufsliste + Ignoriert, Ignore/Bestellt/Erledigt (Migration **081**)
 - [x] **Phase 4 Feinschliff** — In-Auslieferung aus LS-Status `sent`; Live-Hinweis Verfügbarkeit im Beleg-Editor; Einstellungen Unterbestand (Lagerstruktur → Einkauf)
+- [x] Katalogsuche und Katalogfilter nur über Merkmale aktiver Gruppen — Restplan [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md) (AP13)
+- [x] Verpackungskette am Artikel, Umrechnung ohne Bestandsbuchung — Restplan (AP15)
+- [x] Klassifikation und Merkmale aus lokaler CSV/JSON-Datei, Übernahme erst nach Bestätigung — Restplan (AP10)
+- [x] Vorschlag Verpackung, Lagerplatz und Nachbestellung — Hinweis ohne Karton, ohne Einlagerung und ohne Bestellung — Restplan (AP11)
+
 ## Strichcode-Ebenen
 
 | Ebene | Speicherort | Auflösung |

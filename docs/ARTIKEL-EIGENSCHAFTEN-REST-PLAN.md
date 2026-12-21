@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues Artikelprodukt · parallele Tabelle `articles` · Shop-Sync · Live-Lizenz ETIM/eCl@ss · Cloud-Katalog-API · stilles Buchen · automatische Bestellung · SKR-Bestandskonten · mehrere Filiallager · PIM-Matrix · MES/SPS · Amazon-Katalog · DATEV/ELSTER ändern · Anlagenbuch neu bauen.
 
-Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkaufsfelder · **AP17 ✅** optionale Gruppen Logistik, Qualität und Recht, Nachhaltigkeit · **AP10a ✅** Spec Import · **AP10b ✅** Schema Importlauf und Prüfliste · **AP10c ✅** CSV/JSON lesen und Prüfliste · **AP10d ✅** Übernahme nach Bestätigung · **AP10 ✅** · **AP11a ✅** Spec Vorschläge · **AP11b ✅** Vorschlag Verpackung · **AP11c ✅** Vorschlag Lagerplatz · **AP11d ✅** Vorschlag Nachbestellung · **AP11 ✅**. Nächste ID: **AP18**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
+Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkaufsfelder · **AP17 ✅** optionale Gruppen Logistik, Qualität und Recht, Nachhaltigkeit · **AP10a ✅** Spec Import · **AP10b ✅** Schema Importlauf und Prüfliste · **AP10c ✅** CSV/JSON lesen und Prüfliste · **AP10d ✅** Übernahme nach Bestätigung · **AP10 ✅** · **AP11a ✅** Spec Vorschläge · **AP11b ✅** Vorschlag Verpackung · **AP11c ✅** Vorschlag Lagerplatz · **AP11d ✅** Vorschlag Nachbestellung · **AP11 ✅** · **AP18 ✅** Closeout. Serie **AP12–AP18 ✅**. Smoke Mensch auf Dev nach dem Hochladen, Liste in diesem Plan. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
 
 ---
 
@@ -113,7 +113,7 @@ Eine inaktive Gruppe erscheint weder in Suche, Filter noch Importvorschlag.
 | AP11c | [x] 2026-12-21 Vorschlag Lagerplatz |
 | AP11d | [x] 2026-12-21 Vorschlag Nachbestellung |
 | AP11 | [x] 2026-12-21 Eltern-ID Vorschläge |
-| AP18 | [ ] Closeout Docs + Smoke-Checkliste Mensch |
+| AP18 | [x] 2026-12-21 Closeout Docs + Smoke-Checkliste Mensch |
 
 ---
 
@@ -577,12 +577,14 @@ Dateien: `src/Inventory/PurchaseListService.php`, Einkaufsliste in `views/settin
 
 Wenn AP11a–AP11d `[x]` sind: **AP11** `[x]`. **AP11 ✅** 2026-12-21.
 
-### AP18 — Closeout
+### AP18 — Closeout — **erledigt 2026-12-21**
 
 Dateien: dieser Plan, `docs/ARTIKEL-EIGENSCHAFTEN-PLAN.md`, `docs/TODOS.md`, `docs/LAGER-WIRTSCHAFT.md` nur die Rest-Zeilen zu Suche, Kette, Import und Vorschlag.
 
-- Haken, Verweise, Smoke-Liste bleibt in diesem Plan.
-- Kein Feature-PHP, kein Ausrollen.
+- [x] Haken, Verweise, Smoke-Liste bleibt in diesem Plan.
+- [x] Kein Feature-PHP, kein Ausrollen.
+
+Alle Statuszeilen `[x]`. Migrationen `184` bis `190` und die genannten Selftests liegen im Baum. Smoke Mensch bleibt die Liste unten; Abnahme nach dem Hochladen auf Dev `ganz-om.de`.
 
 ---
 
