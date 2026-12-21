@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: zweites Auftragsprodukt · Scrum · MES/SPS · automatische Disposition · Ressourcenausgleich · kritischer Pfad · Basisplan · Druck/PDF · Kunden-Zeitplan · Abhängigkeit über zwei Aufträge · stilles Buchen · DATEV/ELSTER ändern.
 
-Stand: **2026-12-21** — **GT0 ✅** (Plan). **GT1 ✅** Schalter, Menü, Recht. Nächste ID: **GT2**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. Die Serie AB baut den Gantt nicht.
+Stand: **2026-12-21** — **GT0 ✅** (Plan). **GT1 ✅** Schalter, Menü, Recht. **GT2 ✅** Schema Beginn, Schritte, Abhängigkeiten (`191_order_job_schedule.sql`). Nächste ID: **GT3**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. Die Serie AB baut den Gantt nicht.
 
 ---
 
@@ -64,7 +64,7 @@ Der Zeitplan bucht nicht, ändert keinen Belegstatus und schreibt weder Lieferda
 |----|--------|
 | GT0 | [x] 2026-12-19 Plan + Verweis `TODOS.md` und AB-Plan |
 | GT1 | [x] 2026-12-21 Schalter, Menü, Recht — noch ohne Diagramm |
-| GT2 | [ ] Schema Beginn, Schritte, Abhängigkeiten |
+| GT2 | [x] 2026-12-21 Schema Beginn, Schritte, Abhängigkeiten, Migration `191_order_job_schedule.sql` |
 | GT3 | [ ] Balken lesen und Vorgangsbalken setzen |
 | GT4 | [ ] Übersicht mehrerer Vorgänge |
 | GT5 | [ ] Schritte am Vorgang pflegen und als Balken zeigen |
@@ -131,9 +131,9 @@ Fehlt AB15a oder AB17, hakt GT7 trotzdem ab und vermerkt, welche Marke noch fehl
 
 ---
 
-## Speichermodell (für GT2, noch keine Migration)
+## Speichermodell (GT2 — Migration `191_order_job_schedule.sql`)
 
-Namen sind Vorgabe. Spalten dürfen in GT2 nur enger werden, wenn der Plan das in GT2 nachzieht.
+Namen sind Vorgabe. Die Migration setzt die Vorgaben dieses Abschnitts um. Leerer Beginn bleibt leer. Kein Backfill.
 
 **`dg_order_jobs`** — nur ergänzen, Kopf bleibt der aus AB2:
 
@@ -201,9 +201,11 @@ Dieser Text. Kein Code.
 
 ### GT2 — Schema
 
-- Migration: `start_date` am Kopf, Schritte, Abhängigkeiten.
+- Migration `191_order_job_schedule.sql`: `start_date` am Kopf, Schritte, Abhängigkeiten.
 - Kein Backfill. Leerer Beginn bleibt leer.
 - Noch keine Seite.
+- Selftest: `php bin/zeitplan-gt2-selftest.php`.
+- Erledigt. Noch keine Übersicht.
 
 ### GT3 — Balken lesen und setzen
 
