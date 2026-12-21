@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues zweites Auftragsprodukt · stilles Buchen · MES/SPS · Scrum · Gantt (eigener Plan [`GANTT-REST-PLAN.md`](GANTT-REST-PLAN.md)) · Kundenlogin · Branchen-Sondercode · DATEV/ELSTER ändern.
 
-Stand: **2026-12-21** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB0c ✅** Katalog der Bearbeitungsstände geplant. **AB0d ✅** Abnahmekriterien je Durchgang geplant. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. **AB6 ✅** Stand und Historie. **AB7a ✅** Board-Seite und Spalten. **AB7b ✅** Standwechsel an der Karte. **AB7c ✅** Katalog der Stände in den Einstellungen. **AB7d ✅** Liste, Akte und Board lesen den Katalog. **AB7e ✅** Wechsel und Abschluss über die Rolle. **AB8a ✅** Überfällig in der Liste. **AB8b ✅** Hinweis im Handlungsbedarf. **AB9 ✅** Umsatz am Vorgang. **AB10a ✅** Übersicht der Auswertung. **AB10b ✅** CSV der Auswertung. **AB10 ✅**. **AB11a ✅** Kalkulationssatz. **AB11b ✅** Stunden am Vorgang, Migration `177_order_job_time.sql`. **AB11 ✅**. **AB0e ✅** Einsatzmittel aus dem Team-Inventar geplant. **AB12 ✅** Material am Vorgang, Migration `178_order_job_material.sql`. **AB12b ✅** Einsatzmittel am Vorgang, Migration `179_order_job_equipment.sql`. **AB13a ✅** Ergebnis mit Kosten. **AB13b ✅** Snapshot bei Abschluss, Migration `180_order_job_snapshots.sql`. **AB13 ✅**. **AB14 ✅** Pipeline der Angebote. **AB15a ✅** Einsatz am Terminkalender. **AB15b ✅** Abwesenheitshinweis. **AB16a ✅** Pflichtkriterien je Stand in den Einstellungen. **AB16b ✅** Schema `181_order_job_acceptance.sql`. **AB16c ✅** Kriterien am Durchgang. **AB16d ✅** Fotonachweis und Erfüllung. **AB16e ✅** Wechsel gesperrt bei offener Pflicht. **AB17 ✅** Meilensteine, Migration `182_order_job_milestones.sql`. **AB18a ✅** Arbeitsplatz und Belegung lesen. Nächste ID: **AB18b**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
+Stand: **2026-12-21** — **AB0 ✅** Plan. **AB0b ✅** Plan tokenarm nachgezogen. **AB0c ✅** Katalog der Bearbeitungsstände geplant. **AB0d ✅** Abnahmekriterien je Durchgang geplant. **AB1a ✅** Schalter und Bausteine. **AB1b ✅** Recht `auftragsbearbeitung`. **AB1c ✅** Menü und Zugang. **AB2 ✅** Schema `176_order_jobs.sql`. **AB3 ✅** Kopf aus der Kette. **AB4 ✅** Liste. **AB5 ✅** Akte. **AB6 ✅** Stand und Historie. **AB7a ✅** Board-Seite und Spalten. **AB7b ✅** Standwechsel an der Karte. **AB7c ✅** Katalog der Stände in den Einstellungen. **AB7d ✅** Liste, Akte und Board lesen den Katalog. **AB7e ✅** Wechsel und Abschluss über die Rolle. **AB8a ✅** Überfällig in der Liste. **AB8b ✅** Hinweis im Handlungsbedarf. **AB9 ✅** Umsatz am Vorgang. **AB10a ✅** Übersicht der Auswertung. **AB10b ✅** CSV der Auswertung. **AB10 ✅**. **AB11a ✅** Kalkulationssatz. **AB11b ✅** Stunden am Vorgang, Migration `177_order_job_time.sql`. **AB11 ✅**. **AB0e ✅** Einsatzmittel aus dem Team-Inventar geplant. **AB12 ✅** Material am Vorgang, Migration `178_order_job_material.sql`. **AB12b ✅** Einsatzmittel am Vorgang, Migration `179_order_job_equipment.sql`. **AB13a ✅** Ergebnis mit Kosten. **AB13b ✅** Snapshot bei Abschluss, Migration `180_order_job_snapshots.sql`. **AB13 ✅**. **AB14 ✅** Pipeline der Angebote. **AB15a ✅** Einsatz am Terminkalender. **AB15b ✅** Abwesenheitshinweis. **AB16a ✅** Pflichtkriterien je Stand in den Einstellungen. **AB16b ✅** Schema `181_order_job_acceptance.sql`. **AB16c ✅** Kriterien am Durchgang. **AB16d ✅** Fotonachweis und Erfüllung. **AB16e ✅** Wechsel gesperrt bei offener Pflicht. **AB17 ✅** Meilensteine, Migration `182_order_job_milestones.sql`. **AB18a ✅** Arbeitsplatz und Belegung lesen. **AB18b ✅** Rezeptur-Snapshot lesen. Nächste ID: **AB18c**. Umsetzung erst nach eigenem Auftrag; aktueller Produktvorrang bleibt Cutover.
 
 ---
 
@@ -152,13 +152,13 @@ Die Bausteine der Welle 6 sind untereinander unabhängig, soweit unten nichts an
 | AB16e | [x] 2026-12-21 Wechsel gesperrt bei offener Pflicht | 🟡 | `bin/auftragsbearbeitung-ab16e-selftest.php` |
 | AB17 | [x] 2026-12-21 Meilensteine, nur Anzeige, Migration `182_order_job_milestones.sql` | 🟡 | `bin/auftragsbearbeitung-ab17-selftest.php` |
 | AB18a | [x] 2026-12-21 Arbeitsplatz und Belegung lesen | 🟡 | `bin/auftragsbearbeitung-ab18a-selftest.php` |
-| AB18b | [ ] Rezeptur-Snapshot lesen | 🟡 | `bin/auftragsbearbeitung-ab18b-selftest.php` |
+| AB18b | [x] 2026-12-21 Rezeptur-Snapshot lesen | 🟡 | `bin/auftragsbearbeitung-ab18b-selftest.php` |
 | AB18c | [ ] Linienstatus lesen | 🟡 | `bin/auftragsbearbeitung-ab18c-selftest.php` |
 | AB19a | [ ] Token anlegen, Ablauf, Widerruf | 🔴 | `bin/auftragsbearbeitung-ab19a-selftest.php` |
 | AB19b | [ ] Öffentliche Seite Kundenstand | 🔴 | `bin/auftragsbearbeitung-ab19b-selftest.php` |
 | AB20 | [ ] Closeout Docs + Smoke-Checkliste Mensch | 🟢 | — |
 
-Nächste freie ID: **AB18b**.
+Nächste freie ID: **AB18c**.
 
 ---
 
@@ -785,8 +785,11 @@ Am Vorgang die benötigten Mittel aus dem Team-Inventar: Fahrzeug, Gerät, Sonst
 
 ### AB18b — Rezeptur-Snapshot lesen
 
-- Ändern: Akte, `RecipeSnapshotRepository` nur lesen, Selftest.
-- Zeigt den vorhandenen Snapshot-Bezug. Schreibt keinen Snapshot.
+- Ändern: Akte, `OrderJobProductionService`, `RecipeSnapshotRepository` nur lesen, Selftest.
+- Nur wenn Baustein Fertigung an und die Rezeptur in der Instanz lesbar ist.
+- Zeigt den vorhandenen Snapshot der Rezepte zu den Artikeln der Kette und der Materialzeile. Rezept, Art und Zeitpunkt. Die Rezeptur bleibt die Quelle.
+- Schreibt keinen Snapshot und rechnet die Kalkulation nicht neu.
+- Erledigt.
 
 ### AB18c — Linie lesen
 

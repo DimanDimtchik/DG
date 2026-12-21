@@ -2,8 +2,9 @@
 declare(strict_types=1);
 
 /**
- * Arbeitsplatz und Belegung am Bearbeitungskopf.
- * Liest Maschinenplanung. Schreibt kein Fenster und rechnet keine Kapazität.
+ * Arbeitsplatz, Belegung und Rezeptur-Snapshot am Bearbeitungskopf.
+ * Liest Maschinenplanung und vorhandene Snapshots. Schreibt kein Fenster,
+ * legt keinen Snapshot an und rechnet keine Kapazität.
  */
 final class OrderJobProductionService
 {
@@ -50,6 +51,27 @@ final class OrderJobProductionService
     public static function visible(): bool
     {
         return self::moduleOn() && self::machinesUsable();
+    }
+
+    /**
+     * Rezeptur-Snapshots sind lesbar, wenn die Rezeptur an ist und die Snapshot-Tabelle da ist.
+     * Maschinenfenster sind dafür nicht nötig.
+     */
+    public static function snapshotsVisible(): bool
+    {
+        if (!self::moduleOn()) {
+            return false;
+        }
+        try {
+            if (!class_exists('MenuRegistry') || !MenuRegistry::isRezepturEnabled()) {
+                return false;
+            }
+        } catch (Throwable) {
+            return false;
+        }
+
+        return self::tableReady('dg_recipes')
+            && self::tableReady('dg_recipe_run_snapshots');
     }
 
     /**
@@ -161,6 +183,114 @@ final class OrderJobProductionService
         }
 
         return $out;
+    }
+
+    /**
+     * Vorhandene Rezeptur-Snapshots der Artikel am Vorgang. Legt keinen Snapshot an.
+     *
+     * @return list<array{
+     *   id: int,
+     *   recipe_id: int,
+     *   recipe_title: string,
+     *   kind_label: string,
+     *   when_label: string
+     * }>
+     */
+    public static function listSnapshotsForJob(int $jobId): array
+    {
+        if ($jobId < 1 || !self::snapshotsVisible()) {
+            return [];
+        }
+
+        $articleIds = self::articleIdsForJob($jobId);
+        $recipeIds = self::recipeIdsForArticles($articleIds);
+        if ($recipeIds === []) {
+            return [];
+        }
+
+        $titles = self::recipeTitles($recipeIds);
+        $out = [];
+        foreach ($recipeIds as $recipeId) {
+            try {
+                $rows = RecipeSnapshotRepository::listForRecipe($recipeId, 15);
+            } catch (Throwable) {
+                continue;
+            }
+            foreach ($rows as $row) {
+                if (!is_array($row)) {
+                    continue;
+                }
+                $snapshotId = (int) ($row['id'] ?? 0);
+                if ($snapshotId < 1) {
+                    continue;
+                }
+                $kind = (string) ($row['kind'] ?? RecipeSnapshotRepository::KIND_SAVE);
+                $title = trim((string) ($titles[$recipeId] ?? ''));
+                $out[] = [
+                    'id' => $snapshotId,
+                    'recipe_id' => $recipeId,
+                    'recipe_title' => $title !== '' ? $title : 'Rezept',
+                    'kind_label' => $kind === RecipeSnapshotRepository::KIND_RUN ? 'Lauf' : 'Speichern',
+                    'when_label' => self::stampLabel((string) ($row['created_at'] ?? '')),
+                    'created_at' => (string) ($row['created_at'] ?? ''),
+                ];
+            }
+        }
+
+        usort(
+            $out,
+            static function (array $left, array $right): int {
+                $byTime = strcmp((string) ($right['created_at'] ?? ''), (string) ($left['created_at'] ?? ''));
+                if ($byTime !== 0) {
+                    return $byTime;
+                }
+
+                return ((int) $right['id']) <=> ((int) $left['id']);
+            }
+        );
+
+        $trimmed = [];
+        foreach ($out as $row) {
+            unset($row['created_at']);
+            $trimmed[] = $row;
+            if (count($trimmed) >= 30) {
+                break;
+            }
+        }
+
+        return $trimmed;
+    }
+
+    /**
+     * @param list<int> $recipeIds
+     * @return array<int, string>
+     */
+    private static function recipeTitles(array $recipeIds): array
+    {
+        if ($recipeIds === [] || !self::tableReady('dg_recipes')) {
+            return [];
+        }
+
+        $placeholders = implode(',', array_fill(0, count($recipeIds), '?'));
+        try {
+            $stmt = Database::pdo()->prepare(
+                'SELECT id, title FROM dg_recipes WHERE id IN (' . $placeholders . ')'
+            );
+            $stmt->execute($recipeIds);
+            $rows = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+        } catch (Throwable) {
+            return [];
+        }
+
+        $titles = [];
+        foreach ($rows as $row) {
+            $id = (int) ($row['id'] ?? 0);
+            if ($id > 0) {
+                $titles[$id] = (string) ($row['title'] ?? '');
+            }
+        }
+
+        return $titles;
     }
 
     /**

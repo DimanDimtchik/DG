@@ -119,7 +119,7 @@ assertAb18a(str_contains($service, 'MachinePlanningRepository::listCapacityProfi
 assertAb18a(!str_contains($service, 'bookingUtilizationPercent'), 'Dienst rechnet keine Auslastung');
 assertAb18a(!str_contains($service, 'bookingAvailableHours'), 'Dienst rechnet keine verfügbaren Stunden');
 assertAb18a(!str_contains($service, 'createBookingWindow'), 'Dienst legt kein Belegungsfenster an');
-assertAb18a(!str_contains($service, 'RecipeSnapshotRepository'), 'Dienst schreibt keinen Rezeptur-Snapshot');
+assertAb18a(!str_contains($service, 'RecipeSnapshotRepository::create'), 'Dienst legt keinen Rezeptur-Snapshot an');
 assertAb18a(!str_contains($service, 'ProductionLineStatusService'), 'Dienst liest noch keinen Linienstatus');
 
 $view = (string) file_get_contents($root . '/views/modules/auftrag.php');
