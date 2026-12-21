@@ -1,6 +1,6 @@
 <?php
 /**
- * Akte der Auftragsbearbeitung. Standwechsel, Historie, Einsatz, Stunden, Material, Einsatzmittel, Abnahme, Meilensteine, Arbeitsplatz und Umsatz. Kein Belegformular. Abwesenheit am Einsatztag ist ein Hinweis.
+ * Akte der Auftragsbearbeitung. Standwechsel, Historie, Einsatz, Stunden, Material, Einsatzmittel, Abnahme, Meilensteine, Arbeitsplatz, Rezeptur-Snapshot und Umsatz. Kein Belegformular. Abwesenheit am Einsatztag ist ein Hinweis.
  *
  * @var array<string, mixed>|null $orderJobFile
  * @var bool $orderJobCanOpenVoucher
@@ -64,6 +64,9 @@ $showProduction = $file !== [] && $jobId > 0 && OrderJobProductionService::visib
 $orderJobWorkplaceRows = $showProduction ? OrderJobProductionService::listWorkplacesForJob($jobId) : [];
 $orderJobBookingRows = $showProduction ? OrderJobProductionService::listBookingsForJob($jobId) : [];
 $orderJobCanOpenMachines = $orderJobUser instanceof User && MenuRegistry::canAccess($orderJobUser, 'rezeptur-maschinen');
+$showRecipeSnapshots = $file !== [] && $jobId > 0 && OrderJobProductionService::snapshotsVisible();
+$orderJobSnapshotRows = $showRecipeSnapshots ? OrderJobProductionService::listSnapshotsForJob($jobId) : [];
+$orderJobCanOpenRecipe = $orderJobUser instanceof User && MenuRegistry::canAccess($orderJobUser, 'rezeptur-form');
 $showMilestones = $file !== [] && $jobId > 0 && OrderJobMilestoneService::moduleOn();
 $orderJobMilestoneRows = $showMilestones ? OrderJobMilestoneService::listForJob($jobId) : [];
 $orderJobMilestoneBilling = $showMilestones
@@ -1100,9 +1103,10 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
         </section>
       <?php endif; ?>
 
-      <?php if ($showProduction) : ?>
+      <?php if ($showProduction || $showRecipeSnapshots) : ?>
         <?php $productionCanOpen = $orderJobCanOpenMachines; ?>
         <section class="dg-panel">
+          <?php if ($showProduction) : ?>
           <h2 class="dg-subsection-title">Arbeitsplatz</h2>
           <p class="dg-field-hint">Arbeitsplatz und Belegung kommen aus der Maschinenplanung. Die Planung bleibt die Quelle.</p>
           <?php
@@ -1220,6 +1224,60 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
                 }
             )->render();
           ?>
+          <?php endif; ?>
+          <?php if ($showRecipeSnapshots) : ?>
+          <?php $snapshotCanOpen = $orderJobCanOpenRecipe; ?>
+          <h2 class="dg-subsection-title<?= $showProduction ? ' dg-mt-4' : '' ?>">Rezeptur-Snapshot</h2>
+          <p class="dg-field-hint">Die Snapshots kommen aus der Rezeptur. Die Rezeptur bleibt die Quelle. Hier nur der vorhandene Stand.</p>
+          <?php
+            CrmDataTable::make(
+                [
+                    [
+                        'key' => 'recipe_title',
+                        'label' => 'Rezept',
+                        'cell' => static function (array $row): string {
+                            $title = trim((string) ($row['recipe_title'] ?? ''));
+
+                            return View::escape($title !== '' ? $title : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'kind_label',
+                        'label' => 'Art',
+                        'cell' => static function (array $row): string {
+                            $label = trim((string) ($row['kind_label'] ?? ''));
+
+                            return View::escape($label !== '' ? $label : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'when_label',
+                        'label' => 'Zeitpunkt',
+                        'cell' => static function (array $row): string {
+                            $label = trim((string) ($row['when_label'] ?? ''));
+
+                            return View::escape($label !== '' ? $label : '—');
+                        },
+                    ],
+                ],
+                $orderJobSnapshotRows,
+                null,
+                'Noch kein Snapshot zu den Artikeln dieses Auftrags.',
+                false,
+                static function (array $row) use ($snapshotCanOpen): string {
+                    $recipeId = (int) ($row['recipe_id'] ?? 0);
+                    if (!$snapshotCanOpen || $recipeId < 1) {
+                        return '—';
+                    }
+
+                    return CrmDataTable::actionButton(
+                        'Rezept öffnen',
+                        '/app?page=rezeptur-form&action=edit&id=' . $recipeId
+                    );
+                }
+            )->render();
+          ?>
+          <?php endif; ?>
         </section>
       <?php endif; ?>
 
