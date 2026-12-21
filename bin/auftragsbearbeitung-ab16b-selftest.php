@@ -96,8 +96,8 @@ assertAb16b(str_contains($runner, "tableExists(\$pdo, 'dg_order_job_acceptance_p
 
 $akte = (string) file_get_contents($root . '/views/modules/auftrag.php');
 $index = (string) file_get_contents($root . '/index.php');
-assertAb16b(!str_contains($akte, 'dg_order_job_passages'), 'Akte zeigt den Durchgang noch nicht');
-assertAb16b(!str_contains($akte, 'dg_order_job_acceptance_items'), 'Akte zeigt das Kriterium noch nicht');
+assertAb16b(!str_contains($akte, 'dg_order_job_passages'), 'Akte schreibt den Durchgang nicht selbst');
+assertAb16b(!str_contains($akte, 'dg_order_job_acceptance_items'), 'Akte schreibt das Kriterium nicht selbst');
 assertAb16b(!str_contains($akte, 'acceptance_photo'), 'Akte lädt noch kein Foto');
 assertAb16b(!str_contains($index, 'dg_order_job_acceptance_photos'), 'kein Upload in index.php');
 

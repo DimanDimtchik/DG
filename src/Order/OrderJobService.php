@@ -893,6 +893,7 @@ final class OrderJobService
             if (self::statusRole($toStatus) === OrderFulfillmentSettings::ROLE_CLOSE) {
                 self::appendResultSnapshot($jobId, $userId);
             }
+            OrderJobAcceptanceService::beginPassage($jobId, $toStatus, $userId);
             $pdo->commit();
         } catch (Throwable $e) {
             if ($pdo->inTransaction()) {
@@ -1069,7 +1070,16 @@ final class OrderJobService
             throw $e;
         }
 
-        return OrderJobRepository::findById($jobId);
+        $created = OrderJobRepository::findById($jobId);
+        if ($created !== null) {
+            OrderJobAcceptanceService::beginPassage(
+                $jobId,
+                (string) ($created['fulfillment_status'] ?? self::STATUS_NEW),
+                $userId
+            );
+        }
+
+        return $created;
     }
 
     /**

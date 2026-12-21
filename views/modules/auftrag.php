@@ -1,6 +1,6 @@
 <?php
 /**
- * Akte der Auftragsbearbeitung. Standwechsel, Historie, Einsatz, Stunden, Material, Einsatzmittel und Umsatz. Kein Belegformular. Abwesenheit am Einsatztag ist ein Hinweis.
+ * Akte der Auftragsbearbeitung. Standwechsel, Historie, Einsatz, Stunden, Material, Einsatzmittel, Abnahme und Umsatz. Kein Belegformular. Abwesenheit am Einsatztag ist ein Hinweis.
  *
  * @var array<string, mixed>|null $orderJobFile
  * @var bool $orderJobCanOpenVoucher
@@ -47,6 +47,13 @@ $orderJobCanOpenCalendar = $orderJobUser instanceof User && MenuRegistry::canAcc
 $showEquipment = $file !== [] && $jobId > 0 && OrderJobEquipmentService::moduleOn();
 $orderJobEquipmentRows = $showEquipment ? OrderJobEquipmentService::listForJob($jobId) : [];
 $orderJobEquipmentOptions = $showEquipment ? OrderJobEquipmentService::assetOptions() : [];
+$showAcceptance = $file !== [] && $jobId > 0 && OrderJobAcceptanceService::moduleOn();
+$acceptanceUserId = $orderJobUser instanceof User ? (int) $orderJobUser->id : 0;
+$orderJobAcceptance = $showAcceptance
+    ? OrderJobAcceptanceService::fileForJob($jobId, $acceptanceUserId > 0 ? $acceptanceUserId : null)
+    : ['current' => null, 'earlier' => []];
+$orderJobAcceptanceCurrent = is_array($orderJobAcceptance['current'] ?? null) ? $orderJobAcceptance['current'] : null;
+$orderJobAcceptanceEarlier = is_array($orderJobAcceptance['earlier'] ?? null) ? $orderJobAcceptance['earlier'] : [];
 $orderJobResult = $showResult && $jobId > 0 ? OrderJobResultService::forJob($jobId) : null;
 $fmtMoney = static function (float $amount): string {
     return VoucherRepository::formatMoney($amount) . ' €';
@@ -754,6 +761,112 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
                 <button type="submit" class="dg-button dg-button--primary">Einsatzmittel speichern</button>
               </div>
             </form>
+          <?php endif; ?>
+        </section>
+      <?php endif; ?>
+
+      <?php if ($showAcceptance) : ?>
+        <section class="dg-panel">
+          <h2 class="dg-subsection-title">Abnahme</h2>
+          <p class="dg-field-hint">Kriterien dieses Durchgangs. Pflicht kommt aus den Einstellungen und bleibt am Durchgang. Zusatz gilt nur hier. Die Abnahme bucht nicht.</p>
+          <?php if ($orderJobAcceptanceCurrent === null) : ?>
+            <p class="dg-field-hint">Für diesen Auftrag ist noch kein Durchgang angelegt.</p>
+          <?php else : ?>
+            <?php
+              $acceptanceCurrentItems = is_array($orderJobAcceptanceCurrent['items'] ?? null)
+                  ? $orderJobAcceptanceCurrent['items']
+                  : [];
+              $acceptanceCurrentStatus = trim((string) ($orderJobAcceptanceCurrent['status_label'] ?? ''));
+              $acceptanceCurrentStarted = trim((string) ($orderJobAcceptanceCurrent['started_at'] ?? ''));
+            ?>
+            <p class="dg-field-hint">Aktueller Durchgang: <?= View::escape($acceptanceCurrentStatus !== '' ? $acceptanceCurrentStatus : '—') ?><?php if ($acceptanceCurrentStarted !== '') : ?> · Beginn <?= View::escape($fmtDateTime($acceptanceCurrentStarted)) ?><?php endif; ?></p>
+            <?php
+              CrmDataTable::make(
+                  [
+                      [
+                          'key' => 'label',
+                          'label' => 'Bezeichnung',
+                          'cell' => static function (array $row): string {
+                              $label = trim((string) ($row['label'] ?? ''));
+
+                              return View::escape($label !== '' ? $label : '—');
+                          },
+                      ],
+                      [
+                          'key' => 'kind_label',
+                          'label' => 'Art',
+                          'cell' => static function (array $row): string {
+                              $kind = trim((string) ($row['kind_label'] ?? ''));
+
+                              return View::escape($kind !== '' ? $kind : '—');
+                          },
+                      ],
+                  ],
+                  $acceptanceCurrentItems,
+                  null,
+                  'Noch kein Kriterium in diesem Durchgang.',
+                  false
+              )->render();
+            ?>
+            <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>">
+              <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+              <input type="hidden" name="id" value="<?= $jobId ?>">
+              <input type="hidden" name="order_job_acceptance_save" value="1">
+              <div class="dg-form-grid">
+                <label class="dg-field dg-field--wide">
+                  <span>Zusatzkriterium</span>
+                  <input type="text" name="acceptance_item_label" maxlength="120" required>
+                </label>
+              </div>
+              <p class="dg-field-hint">Das Zusatzkriterium lässt sich ergänzen, solange dieser Durchgang der aktuelle ist. Ein Pflichtkriterium lässt sich am Vorgang nicht entfernen.</p>
+              <div class="dg-form-actions">
+                <button type="submit" class="dg-button dg-button--primary">Zusatzkriterium speichern</button>
+              </div>
+            </form>
+          <?php endif; ?>
+          <?php if ($orderJobAcceptanceEarlier !== []) : ?>
+            <h3 class="dg-subsection-title">Frühere Durchgänge</h3>
+            <p class="dg-field-hint">Frühere Durchgänge bleiben lesbar und lassen sich nicht mehr ändern.</p>
+            <?php foreach ($orderJobAcceptanceEarlier as $earlierPassage) : ?>
+              <?php
+                if (!is_array($earlierPassage)) {
+                    continue;
+                }
+                $earlierItems = is_array($earlierPassage['items'] ?? null) ? $earlierPassage['items'] : [];
+                $earlierStatus = trim((string) ($earlierPassage['status_label'] ?? ''));
+                $earlierStarted = trim((string) ($earlierPassage['started_at'] ?? ''));
+                $earlierEnded = trim((string) ($earlierPassage['ended_at'] ?? ''));
+              ?>
+              <p class="dg-field-hint"><?= View::escape($earlierStatus !== '' ? $earlierStatus : '—') ?><?php if ($earlierStarted !== '') : ?> · Beginn <?= View::escape($fmtDateTime($earlierStarted)) ?><?php endif; ?><?php if ($earlierEnded !== '') : ?> · Ende <?= View::escape($fmtDateTime($earlierEnded)) ?><?php endif; ?></p>
+              <?php
+                CrmDataTable::make(
+                    [
+                        [
+                            'key' => 'label',
+                            'label' => 'Bezeichnung',
+                            'cell' => static function (array $row): string {
+                                $label = trim((string) ($row['label'] ?? ''));
+
+                                return View::escape($label !== '' ? $label : '—');
+                            },
+                        ],
+                        [
+                            'key' => 'kind_label',
+                            'label' => 'Art',
+                            'cell' => static function (array $row): string {
+                                $kind = trim((string) ($row['kind_label'] ?? ''));
+
+                                return View::escape($kind !== '' ? $kind : '—');
+                            },
+                        ],
+                    ],
+                    $earlierItems,
+                    null,
+                    'In diesem Durchgang kein Kriterium.',
+                    false
+                )->render();
+              ?>
+            <?php endforeach; ?>
           <?php endif; ?>
         </section>
       <?php endif; ?>

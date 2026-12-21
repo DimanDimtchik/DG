@@ -242,8 +242,9 @@ assertAb16a(!str_contains($view, 'dg_order_job_acceptance'), 'Einstellungen lege
 assertAb16a(!str_contains($view, 'type="file"'), 'Einstellungen haben keinen Foto-Upload');
 
 $akte = (string) file_get_contents($root . '/views/modules/auftrag.php');
-assertAb16a(!str_contains($akte, 'acceptance_templates'), 'Akte zeigt die Vorlage noch nicht');
-assertAb16a(!str_contains($akte, 'acceptance_new_label'), 'Akte legt noch kein Abnahmekriterium an');
+assertAb16a(!str_contains($akte, 'acceptance_templates'), 'Akte liest die Einstellungsvorlage nicht selbst');
+assertAb16a(!str_contains($akte, 'acceptance_new_label'), 'Akte nutzt nicht das Vorlagenfeld der Einstellungen');
+assertAb16a(!str_contains($akte, 'name="acceptance_label['), 'Akte pflegt die Pflichtvorlage nicht');
 
 $index = (string) file_get_contents($root . '/index.php');
 assertAb16a(str_contains($index, 'OrderFulfillmentSettings::saveFromPost'), 'Speichern läuft weiter über den bestehenden Aufruf');
