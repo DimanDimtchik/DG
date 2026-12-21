@@ -8987,6 +8987,7 @@ switch ($path) {
             $orderJobStatusFilter = OrderJobService::normalizeStatusFilter((string) ($_GET['status'] ?? ''));
             $orderJobOwnLocked = DepartmentAccess::moduleLevel($user, 'auftragsbearbeitung') === 'partial';
             $orderJobOwnOnly = $orderJobOwnLocked || (string) ($_GET['eigene'] ?? '') === '1';
+            OrderJobService::ensureMissingHeads((int) $user->id);
             $orderJobList = OrderJobService::listJobs([
                 'status' => $orderJobStatusFilter,
                 'own' => $orderJobOwnOnly,
@@ -9319,6 +9320,7 @@ switch ($path) {
                 exit;
             }
             $orderJobOwnOnly = $orderJobOwnLocked;
+            OrderJobService::ensureMissingHeads((int) $user->id);
             $orderJobList = OrderJobService::listJobs([
                 'own' => $orderJobOwnOnly,
                 'user_id' => $user->id,
@@ -9331,6 +9333,7 @@ switch ($path) {
             header('Location: /app', true, 302);
             exit;
         } elseif ($page === 'auftraege-auswertung' && MenuRegistry::canAccess($user, 'auftraege-auswertung')) {
+            OrderJobService::ensureMissingHeads((int) $user->id);
             $orderJobOverview = OrderJobResultService::overview([
                 'from' => (string) ($_GET['von'] ?? ''),
                 'to' => (string) ($_GET['bis'] ?? ''),

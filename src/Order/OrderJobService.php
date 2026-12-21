@@ -461,6 +461,68 @@ final class OrderJobService
     }
 
     /**
+     * Fehlende Köpfe für vorhandene Aufträge und Auftragsbestätigungen anlegen.
+     * Ein Angebot allein bleibt ohne Kopf. Ein Kopf je Kette. Nur bei eingeschaltetem Kern.
+     * Ändert keinen Belegstatus und legt keinen Beleg an.
+     */
+    public static function ensureMissingHeads(?int $userId = null): int
+    {
+        if (!class_exists('OrderFulfillmentSettings')) {
+            return 0;
+        }
+        try {
+            if (!OrderFulfillmentSettings::isEnabled()) {
+                return 0;
+            }
+        } catch (Throwable) {
+            return 0;
+        }
+
+        OrderJobRepository::ensureReady();
+        if (!OrderJobRepository::tablesReady()) {
+            return 0;
+        }
+
+        $before = 0;
+        try {
+            $before = (int) Database::pdo()->query('SELECT COUNT(*) FROM dg_order_jobs')->fetchColumn();
+            $stmt = Database::pdo()->query(
+                "SELECT id FROM dg_vouchers
+                 WHERE document_kind IN ('work_order', 'order_confirmation')
+                 ORDER BY id ASC"
+            );
+        } catch (Throwable) {
+            return 0;
+        }
+        if ($stmt === false) {
+            return 0;
+        }
+
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $voucherId = (int) ($row['id'] ?? 0);
+            if ($voucherId < 1) {
+                continue;
+            }
+            try {
+                self::ensureForVoucher($voucherId, $userId);
+            } catch (Throwable) {
+                // Eine kaputte Kette darf die Liste nicht leeren.
+            }
+        }
+
+        try {
+            $after = (int) Database::pdo()->query('SELECT COUNT(*) FROM dg_order_jobs')->fetchColumn();
+        } catch (Throwable) {
+            return 0;
+        }
+
+        return max(0, $after - $before);
+    }
+
+    /**
      * Vorgänge für die Liste. Legt keinen Kopf an und ändert keinen Beleg.
      * Frist ist die eigene Frist, sonst das Liefer- oder Leistungsdatum des Kopfbelegs.
      *
