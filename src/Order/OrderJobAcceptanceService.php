@@ -4,7 +4,7 @@ declare(strict_types=1);
 /**
  * Abnahme je Durchgang am Bearbeitungskopf.
  * Eintritt schreibt die Pflichtvorlage ab. Zusatz kommt am Vorgang dazu.
- * Kein Foto, keine Erfüllung und keine Wechselsperre in dieser Stufe.
+ * Erfüllung braucht mindestens ein Foto. Keine Wechselsperre in dieser Stufe.
  * Die Abnahme bucht nicht und ändert keinen Belegstatus.
  */
 final class OrderJobAcceptanceService
@@ -167,6 +167,80 @@ final class OrderJobAcceptanceService
     }
 
     /**
+     * Foto am Kriterium des aktuellen Durchgangs anhängen. Erfüllt nicht selbst.
+     *
+     * @param array<string, mixed> $fileField $_FILES['acceptance_photo']
+     * @return array<string, mixed>
+     */
+    public static function attachPhoto(int $jobId, int $itemId, array $fileField, ?int $userId = null): array
+    {
+        $item = self::requireOpenItem($jobId, $itemId, $userId);
+
+        return OrderJobAcceptancePhotoStorage::storeUpload(
+            $jobId,
+            (int) $item['id'],
+            $fileField,
+            $userId
+        );
+    }
+
+    /**
+     * Kriterium erfüllen. Mindestens ein Foto muss am Kriterium hängen.
+     * Optionales Upload speichert zuerst und zählt mit.
+     *
+     * @param array<string, mixed> $fileField $_FILES['acceptance_photo'] oder leer
+     * @return array<string, mixed>
+     */
+    public static function fulfill(
+        int $jobId,
+        int $itemId,
+        array $fileField = [],
+        ?int $userId = null
+    ): array {
+        $item = self::requireOpenItem($jobId, $itemId, $userId);
+        $itemId = (int) $item['id'];
+
+        if (self::hasUpload($fileField)) {
+            OrderJobAcceptancePhotoStorage::storeUpload($jobId, $itemId, $fileField, $userId);
+        }
+
+        if (OrderJobAcceptancePhotoStorage::countForItem($itemId) < 1) {
+            throw new InvalidArgumentException('Erfüllung braucht mindestens ein Foto.');
+        }
+
+        if (!empty($item['is_fulfilled'])) {
+            $fresh = self::findItem($itemId);
+            if ($fresh === null) {
+                throw new RuntimeException('Kriterium nach dem Speichern nicht lesbar.');
+            }
+
+            return $fresh;
+        }
+
+        $stmt = Database::pdo()->prepare(
+            'UPDATE dg_order_job_acceptance_items
+             SET is_fulfilled = 1,
+                 fulfilled_by = :fulfilled_by,
+                 fulfilled_at = CURRENT_TIMESTAMP
+             WHERE id = :id AND is_fulfilled = 0'
+        );
+        if ($userId !== null && $userId > 0) {
+            $stmt->bindValue('fulfilled_by', $userId, PDO::PARAM_INT);
+        } else {
+            $stmt->bindValue('fulfilled_by', null, PDO::PARAM_NULL);
+        }
+        $stmt->bindValue('id', $itemId, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $fresh = self::findItem($itemId);
+        if ($fresh === null || empty($fresh['is_fulfilled'])) {
+            throw new RuntimeException('Erfüllung konnte nicht gespeichert werden.');
+        }
+
+        return $fresh;
+    }
+
+    /**
      * @return list<array<string, mixed>>
      */
     private static function listPassages(int $jobId): array
@@ -212,19 +286,30 @@ final class OrderJobAcceptanceService
         }
 
         $stmt = Database::pdo()->prepare(
-            'SELECT id, passage_id, label, is_required, origin, is_fulfilled, created_at, created_by
+            'SELECT id, passage_id, label, is_required, origin, is_fulfilled,
+                    fulfilled_by, fulfilled_at, created_at, created_by
              FROM dg_order_job_acceptance_items
              WHERE passage_id = :passage
              ORDER BY id ASC'
         );
         $stmt->execute(['passage' => $passageId]);
 
-        $rows = [];
+        $raw = [];
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
             if (!is_array($row)) {
                 continue;
             }
-            $rows[] = self::normalizeItem($row);
+            $raw[] = $row;
+        }
+
+        $photoMap = OrderJobAcceptancePhotoStorage::mapForItems(array_map(
+            static fn (array $row): int => (int) ($row['id'] ?? 0),
+            $raw
+        ));
+
+        $rows = [];
+        foreach ($raw as $row) {
+            $rows[] = self::normalizeItem($row, $photoMap);
         }
 
         return $rows;
@@ -240,37 +325,99 @@ final class OrderJobAcceptanceService
         }
 
         $stmt = Database::pdo()->prepare(
-            'SELECT id, passage_id, label, is_required, origin, is_fulfilled, created_at, created_by
+            'SELECT id, passage_id, label, is_required, origin, is_fulfilled,
+                    fulfilled_by, fulfilled_at, created_at, created_by
              FROM dg_order_job_acceptance_items
              WHERE id = :id
              LIMIT 1'
         );
         $stmt->execute(['id' => $itemId]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($row)) {
+            return null;
+        }
 
-        return is_array($row) ? self::normalizeItem($row) : null;
+        $photoMap = OrderJobAcceptancePhotoStorage::mapForItems([(int) ($row['id'] ?? 0)]);
+
+        return self::normalizeItem($row, $photoMap);
     }
 
     /**
      * @param array<string, mixed> $row
+     * @param array<int, list<array<string, mixed>>> $photoMap
      * @return array<string, mixed>
      */
-    private static function normalizeItem(array $row): array
+    private static function normalizeItem(array $row, array $photoMap = []): array
     {
         $required = (int) ($row['is_required'] ?? 0) === 1;
         $origin = (string) ($row['origin'] ?? '');
+        $fulfilled = (int) ($row['is_fulfilled'] ?? 0) === 1;
+        $itemId = (int) ($row['id'] ?? 0);
+        $photos = $photoMap[$itemId] ?? [];
 
         return [
-            'id' => (int) ($row['id'] ?? 0),
+            'id' => $itemId,
             'passage_id' => (int) ($row['passage_id'] ?? 0),
             'label' => (string) ($row['label'] ?? ''),
             'is_required' => $required,
             'kind_label' => $required ? 'Pflicht' : 'Zusatz',
             'origin' => $origin,
-            'is_fulfilled' => (int) ($row['is_fulfilled'] ?? 0) === 1,
+            'is_fulfilled' => $fulfilled,
+            'status_label' => $fulfilled ? 'Erfüllt' : 'Offen',
+            'fulfilled_by' => (int) ($row['fulfilled_by'] ?? 0),
+            'fulfilled_at' => (string) ($row['fulfilled_at'] ?? ''),
+            'photos' => $photos,
+            'photo_count' => count($photos),
             'created_at' => (string) ($row['created_at'] ?? ''),
             'created_by' => (int) ($row['created_by'] ?? 0),
         ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function requireOpenItem(int $jobId, int $itemId, ?int $userId): array
+    {
+        if (!self::moduleOn()) {
+            throw new InvalidArgumentException('Die Abnahme ist ausgeschaltet.');
+        }
+        if (!self::tablesReady()) {
+            throw new RuntimeException('Die Abnahme ist noch nicht angelegt.');
+        }
+        if ($itemId < 1) {
+            throw new InvalidArgumentException('Kriterium fehlt.');
+        }
+
+        $job = OrderJobRepository::findById($jobId);
+        if ($job === null || (int) ($job['id'] ?? 0) < 1) {
+            throw new InvalidArgumentException('Auftrag nicht gefunden.');
+        }
+
+        self::ensureCurrentPassage($jobId, $userId);
+        $passage = self::openPassage($jobId);
+        if ($passage === null) {
+            throw new RuntimeException('Für diesen Auftrag gibt es keinen aktuellen Durchgang.');
+        }
+
+        $item = self::findItem($itemId);
+        if ($item === null || (int) ($item['passage_id'] ?? 0) !== (int) ($passage['id'] ?? 0)) {
+            throw new InvalidArgumentException('Kriterium gehört nicht zum aktuellen Durchgang.');
+        }
+
+        return $item;
+    }
+
+    /**
+     * @param array<string, mixed> $fileField
+     */
+    private static function hasUpload(array $fileField): bool
+    {
+        if (!isset($fileField['name'])) {
+            return false;
+        }
+        $err = (int) ($fileField['error'] ?? UPLOAD_ERR_NO_FILE);
+
+        return $err !== UPLOAD_ERR_NO_FILE;
     }
 
     /**
