@@ -35,6 +35,12 @@ final class View
         return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
+    /** Katalogtext der Oberflächensprache. Siehe {@see UiLocale::t()}. */
+    public static function t(string $key): string
+    {
+        return UiLocale::t($key);
+    }
+
     /** Kalendertag als TT.MM.JJJJ. Siehe {@see DateDisplay::formatDateDe()}. */
     public static function formatDateDe(?string $value): string
     {
