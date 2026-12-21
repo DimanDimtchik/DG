@@ -6,7 +6,7 @@
 > **Nicht** diese Serie: DATEV/EXTF-Maschinenformat · ELSTER-XML · DB-Spaltentypen · API-Payloads · Mobile-App · CRM-Mehrsprachigkeit / Sprach-Widget / Dokumentsprache.  
 > Mehrsprachigkeit inkl. Dokumentsprache: [`MEHRSPRACHIGKEIT-REST-PLAN.md`](MEHRSPRACHIGKEIT-REST-PLAN.md).
 
-Stand: **2026-12-21** — **DF0 ✅** · **DF1 ✅** · **DF2 ✅** · **DF3 ✅** (FiBu). Nächste ID: **DF4**. Abschnitt **Zeitzone und Sprache** festgehalten. Mehrsprachigkeit und Dokumentsprache stehen im eigenen Plan.
+Stand: **2026-12-21** — **DF0 ✅** · **DF1 ✅** · **DF2 ✅** · **DF3 ✅** · **DF4 ✅** (Mails). Nächste ID: **DF5**. Abschnitt **Zeitzone und Sprache** festgehalten. Mehrsprachigkeit und Dokumentsprache stehen im eigenen Plan.
 
 ---
 
@@ -63,7 +63,7 @@ Die globale Hilfe steht in `DateDisplay` (`formatDateDe`, `formatDateTimeDe`, `p
 | DF1 | [x] 2026-12-21 Bestand: FiBu zuerst, dann Mails/Rest (Liste roh vs. schon deutsch) |
 | DF2 | [x] 2026-12-21 Zentrale Anzeige + Parse + Selftest |
 | DF3 | [x] 2026-12-21 FiBu: Listen, Formulare, Vorschläge, Druck/PDF |
-| DF4 | [ ] Mails: Post, Karte, Akte, Beleg-Mails, Zitat, Einstellungen |
+| DF4 | [x] 2026-12-21 Mails: Post, Karte, Akte, Beleg-Mails, Zitat, Einstellungen |
 | DF5 | [ ] Übriges CRM (Protokolle, HR, Zeit, DMS, …) |
 | DF6 | [ ] Einstellung mit Vorschau, nur eindeutige Varianten |
 | DF7 | [ ] Guard gegen Roh-/US-Anzeige in FiBu-Views + Closeout |
@@ -245,6 +245,14 @@ Anzeige-Zeitzone andockbar über `DateDisplay::setDisplayTimezone`. Standard `Eu
 FiBu-Listen, Masken, Zeitraumfilter, Registerkasse und Belegdruck zeigen `TT.MM.JJJJ` bzw. `TT.MM.JJJJ HH:MM`. Sichtbare Datumsfelder sind Textfelder mit Platzhalter `TT.MM.JJJJ`, nicht `type="date"`. Beim Absenden wandelt `DateDisplay::normalizeSubmittedDates` eindeutige Eingaben nach ISO. `04/03/2026` bleibt stehen und wird abgelehnt. Gespeichert bleibt ISO. DATEV- und ELSTER-Nutzdaten bleiben maschinell.
 
 Selftest: `php bin/datumsanzeige-df3-selftest.php`. Mails bleiben DF4, übrige Rohanzeigen DF5.
+
+## DF4 · Mails (2026-12-21)
+
+Post-Liste, Mail-Detail, Postfach-Karte, Kontakt-Akte, KDV-Akte und die Mail-Liste in den Einstellungen zeigen `TT.MM.JJJJ HH:MM`. Reine Belegdaten in Akte und Belegsuche bleiben `TT.MM.JJJJ`. Antwort- und Weiterleitungszitat nutzen dieselbe Anzeige. Die Belegmaske zeigt verknüpfte Mails schon aus DF3 deutsch.
+
+Gespeichert bleibt `Y-m-d H:i:s`. `PostSyncApi` liefert `date` weiter roh; nach dem Abruf lädt die Seite neu und die Liste kommt aus der View. Die Belegsuche filtert weiter über ISO und schreibt nur die sichtbare `meta`-Zeile deutsch.
+
+Selftest: `php bin/datumsanzeige-df4-selftest.php`. Übrige Rohanzeigen bleiben DF5.
 
 ### Nicht in DF1–DF7
 

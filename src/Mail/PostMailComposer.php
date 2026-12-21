@@ -216,7 +216,7 @@ final class PostMailComposer
     {
         $from = trim((string) ($message['from_name'] ?? ''));
         $email = trim((string) ($message['from_address'] ?? ''));
-        $when = trim((string) ($message['received_at'] ?? $message['created_at'] ?? ''));
+        $when = DateDisplay::formatDateTimeDe((string) ($message['received_at'] ?? $message['created_at'] ?? ''));
         $who = $from !== '' && $email !== '' ? $from . ' <' . $email . '>' : ($email !== '' ? $email : $from);
         $header = $mode === 'forward'
             ? "---------- Weitergeleitete Nachricht ----------\nVon: {$who}\nDatum: {$when}\nBetreff: "
