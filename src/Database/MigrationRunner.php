@@ -471,6 +471,12 @@ final class MigrationRunner
                 && self::columnExists($pdo, 'dg_order_job_customer_tokens', 'expires_at')
                 && self::columnExists($pdo, 'dg_order_job_customer_tokens', 'revoked_at')
                 && self::columnExists($pdo, 'dg_order_job_customer_tokens', 'revoked_by'),
+            '184_article_classification.sql' => self::columnExists($pdo, 'dg_calendar_articles', 'class_system')
+                && self::columnExists($pdo, 'dg_calendar_articles', 'class_code')
+                && self::columnExists($pdo, 'dg_calendar_articles', 'class_label')
+                && self::columnExists($pdo, 'dg_calendar_articles', 'hs_code')
+                && self::columnExists($pdo, 'dg_calendar_articles', 'origin_country')
+                && self::columnExists($pdo, 'dg_calendar_articles', 'manufacturer_sku'),
             default => false,
         };
     }
@@ -657,6 +663,7 @@ final class MigrationRunner
             '181_order_job_acceptance.sql' => true,
             '182_order_job_milestones.sql' => true,
             '183_order_job_customer_tokens.sql' => true,
+            '184_article_classification.sql' => true,
         ];
     }
 
