@@ -121,7 +121,7 @@ final class ComplaintApi
             $items[] = [
                 'id' => (int) $row['id'],
                 'label' => $label !== '' ? $label : ('Beleg #' . (int) $row['id']),
-                'meta' => (string) ($row['voucher_date'] ?? ''),
+                'meta' => DateDisplay::formatDateDe((string) ($row['voucher_date'] ?? '')),
                 'kind' => $rawKind,
                 'contact_id' => (int) ($row['contact_id'] ?? 0),
                 'contact_label' => $who,

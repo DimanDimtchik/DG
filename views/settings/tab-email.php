@@ -322,7 +322,7 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
           <tr>
 
-            <td><?= View::escape((string) $when) ?></td>
+            <td><?= View::escape(View::formatDateTimeDeLabel((string) $when)) ?></td>
 
             <td><?= View::escape($toLabel) ?></td>
 
