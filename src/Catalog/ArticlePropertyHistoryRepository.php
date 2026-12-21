@@ -25,6 +25,7 @@ final class ArticlePropertyHistoryRepository
         'hs_code',
         'origin_country',
         'manufacturer_sku',
+        'pack_chain',
     ];
 
     public static function ensureReady(): void
@@ -57,7 +58,7 @@ final class ArticlePropertyHistoryRepository
     {
         return 'Änderungen an dynamischen Merkmalen, bewertungsrelevanten Rollen '
             . '(Lager führen, Anlagevermögen, AfA-Hinweis/Nutzungsdauer) und der Kennung '
-            . '(Klassifikation, Zolltarifnummer, Ursprungsland, Herstellernummer) werden append-only '
+            . '(Klassifikation, Zolltarifnummer, Ursprungsland, Herstellernummer) und der Verpackungskette werden append-only '
             . 'in dg_article_property_history protokolliert (wer/wann/alt/neu). '
             . 'Die Historie ersetzt keine Belegkette und keine Bestandsbewegungen '
             . '(dg_stock_movements). Merkmale und Kennung bleiben Stammdaten ohne stille Buchung.';

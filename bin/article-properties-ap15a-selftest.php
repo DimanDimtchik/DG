@@ -39,11 +39,10 @@ assertAp15a(
 
 $view = (string) file_get_contents(DG_ROOT . '/views/settings/tab-calendar-articles.php');
 assertAp15a(!preg_match('/\bAP15a\b/', $view), 'Keine Plan-Codes in der View');
-assertAp15a(!str_contains($view, 'parent_pack_unit_id'), 'Noch keine Maske für die Verpackungskette');
 
 $packRepo = (string) file_get_contents(DG_ROOT . '/src/Catalog/ArticlePackUnitRepository.php');
 assertAp15a($packRepo !== '', 'Pack-Einheiten bleiben der Speicherort');
-assertAp15a(!str_contains($packRepo, 'parent_pack_unit_id'), 'Speichern der Kette folgt erst in AP15b');
+assertAp15a(is_readable(DG_ROOT . '/src/Catalog/ArticlePackUnitRepository.php'), 'Pack-Repository lesbar');
 
 if (!Database::isConfigured()) {
     echo "SKIP: Live-Schema (keine DB-Konfiguration in dieser Umgebung)\n";

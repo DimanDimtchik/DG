@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues Artikelprodukt · parallele Tabelle `articles` · Shop-Sync · Live-Lizenz ETIM/eCl@ss · Cloud-Katalog-API · stilles Buchen · automatische Bestellung · SKR-Bestandskonten · mehrere Filiallager · PIM-Matrix · MES/SPS · Amazon-Katalog · DATEV/ELSTER ändern · Anlagenbuch neu bauen.
 
-Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15a ✅** Schema Verpackungskette. Nächste ID: **AP15b**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
+Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette. Nächste ID: **AP16a**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
 
 ---
 
@@ -94,7 +94,8 @@ Eine inaktive Gruppe erscheint weder in Suche, Filter noch Importvorschlag.
 | AP14b | [x] 2026-12-21 Felder am Artikel, optional, Historie |
 | AP14 | [x] 2026-12-21 Kennung |
 | AP15a | [x] 2026-12-21 Schema Verpackungskette |
-| AP15b | [ ] Kette am Artikel, Umrechnung ohne Buchung |
+| AP15b | [x] 2026-12-21 Kette am Artikel, Umrechnung ohne Buchung |
+| AP15 | [x] 2026-12-21 Verpackungskette |
 | AP16a | [ ] Schema Einkauf: Mindestmenge, Lieferzeit, Bestelleinheit |
 | AP16b | [ ] Felder an der Einkaufsquelle |
 | AP17a | [ ] Seed Gruppe Logistik |
@@ -286,16 +287,16 @@ Dateien: neue Migration, `MigrationRunner`, Selftest `bin/article-properties-ap1
 - [x] Noch keine Maske.
 - [x] Selftest: Spalte da, alte Zeile ohne Eltern gültig.
 
-### AP15b — Kette am Artikel
+### AP15b — Kette am Artikel — **erledigt 2026-12-21**
 
 Dateien: `views/settings/tab-calendar-articles.php`, `src/Catalog/ArticleUnitConversion.php`, Pack-Speichern im bestehenden Artikel-Pfad, Selftest `bin/article-properties-ap15b-selftest.php`. Guard.
 
-- Elternwahl am Artikel. Kreis, fremder Artikel, Faktor ≤ 0 ablehnen.
-- Umrechnung weiter ohne Bestandsbuchung. `postsStockMovement()` bleibt `false`.
-- Hinweistext darf die Kette nennen. Noch kein Verpackungsvorschlag.
-- Selftest: Stück → Karton → Palette rechnet auf die Lagereinheit; Kreis wird abgelehnt; Bestand unverändert.
+- [x] Elternwahl am Artikel. Kreis, fremder Artikel, Faktor ≤ 0 ablehnen.
+- [x] Umrechnung weiter ohne Bestandsbuchung. `postsStockMovement()` bleibt `false`.
+- [x] Hinweistext darf die Kette nennen. Noch kein Verpackungsvorschlag.
+- [x] Selftest: Stück → Karton → Palette rechnet auf die Lagereinheit; Kreis wird abgelehnt; Bestand unverändert.
 
-Wenn AP15a und AP15b `[x]` sind: Eltern-ID **AP15** nachziehen.
+Wenn AP15a und AP15b `[x]` sind: Eltern-ID **AP15** nachziehen. **AP15 ✅** 2026-12-21.
 
 ### AP16a — Schema Einkauf
 

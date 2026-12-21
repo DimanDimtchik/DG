@@ -2,7 +2,8 @@
 declare(strict_types=1);
 
 /**
- * AP8: Verpackungs-/Verkaufseinheiten je Artikel (Faktor zur Lagereinheit).
+ * AP8/AP15b: Verpackungs-/Verkaufseinheiten je Artikel (Faktor zur Lagereinheit).
+ * Eine Einheit darf an genau einer übergeordneten Einheit desselben Artikels hängen.
  * Bestand bleibt in dg_calendar_articles.unit / stock_qty — hier nur Stammdaten.
  */
 final class ArticlePackUnitRepository
@@ -34,7 +35,7 @@ final class ArticlePackUnitRepository
         $stmt->execute(['aid' => $articleId]);
         $rows = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
 
-        return array_map([self::class, 'normalize'], $rows);
+        return self::withParentCodes(array_map([self::class, 'normalize'], $rows));
     }
 
     /**
@@ -59,6 +60,9 @@ final class ArticlePackUnitRepository
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) ?: [] as $row) {
             $aid = (int) ($row['article_id'] ?? 0);
             $map[$aid][] = self::normalize($row);
+        }
+        foreach ($map as $aid => $rows) {
+            $map[$aid] = self::withParentCodes($rows);
         }
 
         return $map;
@@ -94,6 +98,19 @@ final class ArticlePackUnitRepository
     }
 
     /**
+     * Prüft Pack-Einheiten und die Verpackungskette, ohne zu speichern.
+     *
+     * @param array<string, mixed> $input
+     */
+    public static function validateFromInput(int $articleId, array $input): void
+    {
+        if (!isset($input['pack_units_present']) || !Database::isConfigured()) {
+            return;
+        }
+        self::rowsFromInput($articleId, $input);
+    }
+
+    /**
      * Ersetzt Pack-Einheiten aus POST. Ohne Feld `pack_units` → unverändert (Import).
      *
      * @param array<string, mixed> $input
@@ -107,67 +124,81 @@ final class ArticlePackUnitRepository
         if (!isset($input['pack_units_present'])) {
             return;
         }
-        $raw = $input['pack_units'] ?? [];
-        if (!is_array($raw)) {
-            $raw = [];
-        }
 
-        $rows = [];
-        $seenCodes = [];
-        foreach ($raw as $entry) {
-            if (!is_array($entry)) {
-                continue;
-            }
-            $normalized = self::normalizeInputRow($entry);
-            if ($normalized === null) {
-                continue;
-            }
-            $code = $normalized['code'];
-            if (isset($seenCodes[$code])) {
-                throw new InvalidArgumentException('Doppelte Verpackungseinheit: ' . $code);
-            }
-            $seenCodes[$code] = true;
-            $rows[] = $normalized;
-        }
-
-        $preferredSeen = false;
-        foreach ($rows as &$row) {
-            if (!empty($row['is_sales_default']) && !$preferredSeen) {
-                $preferredSeen = true;
-                $row['is_sales_default'] = 1;
-            } else {
-                $row['is_sales_default'] = 0;
-            }
-        }
-        unset($row);
-        if (!$preferredSeen && $rows !== []) {
-            $rows[0]['is_sales_default'] = 1;
-        }
+        $rows = self::rowsFromInput($articleId, $input);
+        $before = self::chainSnapshot($articleId);
+        $chainReady = self::chainColumnReady();
 
         $pdo = Database::pdo();
-        $pdo->prepare('DELETE FROM dg_article_pack_units WHERE article_id = :aid')
-            ->execute(['aid' => $articleId]);
+        $ownTx = !$pdo->inTransaction();
+        if ($ownTx) {
+            $pdo->beginTransaction();
+        }
+        try {
+            $pdo->prepare('DELETE FROM dg_article_pack_units WHERE article_id = :aid')
+                ->execute(['aid' => $articleId]);
 
-        if ($rows === []) {
-            return;
+            if ($rows !== []) {
+                $stmt = $pdo->prepare(
+                    'INSERT INTO dg_article_pack_units
+                     (article_id, code, label, factor_to_stock, barcode, is_sales_default, sort_order)
+                     VALUES
+                     (:article_id, :code, :label, :factor_to_stock, :barcode, :is_sales_default, :sort_order)'
+                );
+                $idsByCode = [];
+                foreach ($rows as $index => $row) {
+                    $stmt->execute([
+                        'article_id' => $articleId,
+                        'code' => $row['code'],
+                        'label' => $row['label'],
+                        'factor_to_stock' => $row['factor_to_stock'],
+                        'barcode' => $row['barcode'],
+                        'is_sales_default' => $row['is_sales_default'],
+                        'sort_order' => $index,
+                    ]);
+                    $idsByCode[$row['code']] = (int) $pdo->lastInsertId();
+                }
+                if ($chainReady) {
+                    $upd = $pdo->prepare(
+                        'UPDATE dg_article_pack_units
+                         SET parent_pack_unit_id = :pid
+                         WHERE id = :id AND article_id = :aid'
+                    );
+                    foreach ($rows as $row) {
+                        $parentCode = (string) ($row['parent_pack_unit_code'] ?? '');
+                        if ($parentCode === '') {
+                            continue;
+                        }
+                        $parentId = $idsByCode[$parentCode] ?? 0;
+                        $childId = $idsByCode[$row['code']] ?? 0;
+                        if ($parentId < 1 || $childId < 1) {
+                            throw new InvalidArgumentException('Übergeordnete Pack-Einheit fehlt am Artikel.');
+                        }
+                        $upd->execute([
+                            'pid' => $parentId,
+                            'id' => $childId,
+                            'aid' => $articleId,
+                        ]);
+                    }
+                }
+            }
+            if ($ownTx) {
+                $pdo->commit();
+            }
+        } catch (Throwable $e) {
+            if ($ownTx && $pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $e;
         }
 
-        $stmt = $pdo->prepare(
-            'INSERT INTO dg_article_pack_units
-             (article_id, code, label, factor_to_stock, barcode, is_sales_default, sort_order)
-             VALUES
-             (:article_id, :code, :label, :factor_to_stock, :barcode, :is_sales_default, :sort_order)'
-        );
-        foreach ($rows as $index => $row) {
-            $stmt->execute([
-                'article_id' => $articleId,
-                'code' => $row['code'],
-                'label' => $row['label'],
-                'factor_to_stock' => $row['factor_to_stock'],
-                'barcode' => $row['barcode'],
-                'is_sales_default' => $row['is_sales_default'],
-                'sort_order' => $index,
-            ]);
+        $after = self::chainSnapshot($articleId);
+        if ($before !== $after) {
+            ArticlePropertyHistoryRepository::recordRoleChanges(
+                $articleId,
+                ['pack_chain' => $before],
+                ['pack_chain' => $after]
+            );
         }
     }
 
@@ -213,7 +244,234 @@ final class ArticlePackUnitRepository
             'barcode' => (string) ($row['barcode'] ?? ''),
             'is_sales_default' => !empty($row['is_sales_default']) ? 1 : 0,
             'sort_order' => (int) ($row['sort_order'] ?? 0),
+            'parent_pack_unit_id' => isset($row['parent_pack_unit_id']) && (int) $row['parent_pack_unit_id'] > 0
+                ? (int) $row['parent_pack_unit_id']
+                : null,
+            'parent_pack_unit_code' => '',
         ];
+    }
+
+    /**
+     * @param list<array<string, mixed>> $rows
+     * @return list<array<string, mixed>>
+     */
+    private static function withParentCodes(array $rows): array
+    {
+        $codeById = [];
+        foreach ($rows as $row) {
+            $id = (int) ($row['id'] ?? 0);
+            if ($id > 0) {
+                $codeById[$id] = (string) ($row['code'] ?? '');
+            }
+        }
+        foreach ($rows as &$row) {
+            $parentId = (int) ($row['parent_pack_unit_id'] ?? 0);
+            $row['parent_pack_unit_code'] = $parentId > 0 ? (string) ($codeById[$parentId] ?? '') : '';
+        }
+        unset($row);
+
+        return $rows;
+    }
+
+    public static function chainSnapshot(int $articleId): string
+    {
+        $parts = [];
+        foreach (self::forArticle($articleId) as $unit) {
+            $code = (string) ($unit['code'] ?? '');
+            if ($code === '') {
+                continue;
+            }
+            $parent = (string) ($unit['parent_pack_unit_code'] ?? '');
+            if ($parent === '') {
+                $parent = 'stock';
+            }
+            $factor = rtrim(rtrim(number_format((float) ($unit['factor_to_stock'] ?? 0), 6, '.', ''), '0'), '.');
+            $parts[] = $code . ':' . $factor . '>' . $parent;
+        }
+        sort($parts);
+
+        return implode(';', $parts);
+    }
+
+    /**
+     * @param array<string, mixed> $input
+     * @return list<array{code: string, label: string, factor_to_stock: float, barcode: string, is_sales_default: int, parent_pack_unit_code: string}>
+     */
+    private static function rowsFromInput(int $articleId, array $input): array
+    {
+        $raw = $input['pack_units'] ?? [];
+        if (!is_array($raw)) {
+            $raw = [];
+        }
+
+        $prepared = [];
+        $seenCodes = [];
+        foreach ($raw as $entry) {
+            if (!is_array($entry)) {
+                continue;
+            }
+            $normalized = self::normalizeInputRow($entry);
+            if ($normalized === null) {
+                continue;
+            }
+            $code = $normalized['code'];
+            if (isset($seenCodes[$code])) {
+                throw new InvalidArgumentException('Doppelte Verpackungseinheit: ' . $code);
+            }
+            $seenCodes[$code] = true;
+            $prepared[] = [$normalized, $entry];
+        }
+
+        $rows = [];
+        foreach ($prepared as [$normalized, $entry]) {
+            $normalized['parent_pack_unit_code'] = self::resolveParentCode(
+                $articleId,
+                (string) $normalized['code'],
+                $entry,
+                $seenCodes
+            );
+            $rows[] = $normalized;
+        }
+
+        self::assertNoCycle($rows);
+
+        $preferredSeen = false;
+        foreach ($rows as &$row) {
+            if (!empty($row['is_sales_default']) && !$preferredSeen) {
+                $preferredSeen = true;
+                $row['is_sales_default'] = 1;
+            } else {
+                $row['is_sales_default'] = 0;
+            }
+        }
+        unset($row);
+        if (!$preferredSeen && $rows !== []) {
+            $rows[0]['is_sales_default'] = 1;
+        }
+
+        return $rows;
+    }
+
+    /**
+     * @param array<string, mixed> $entry
+     * @param array<string, true> $codesOnArticle
+     */
+    private static function resolveParentCode(int $articleId, string $ownCode, array $entry, array $codesOnArticle): string
+    {
+        $parentCode = '';
+        $rawCode = trim((string) ($entry['parent_pack_unit_code'] ?? ''));
+        $parentId = (int) ($entry['parent_pack_unit_id'] ?? 0);
+
+        if ($rawCode !== '') {
+            $parentCode = self::normalizeCode($rawCode);
+            if ($parentCode === '') {
+                $parentCode = self::codeFromLabel($rawCode);
+            }
+        } elseif ($parentId > 0) {
+            $owner = self::findPackUnitById($parentId);
+            if ($owner === null) {
+                throw new InvalidArgumentException('Übergeordnete Pack-Einheit fehlt am Artikel.');
+            }
+            if ($articleId < 1 || (int) ($owner['article_id'] ?? 0) !== $articleId) {
+                throw new InvalidArgumentException('Übergeordnete Pack-Einheit gehört zu einem anderen Artikel.');
+            }
+            $parentCode = self::normalizeCode((string) ($owner['code'] ?? ''));
+        }
+
+        if ($parentCode === '' || $parentCode === 'stock' || $parentCode === 'lager') {
+            return '';
+        }
+        if ($parentCode === $ownCode) {
+            throw new InvalidArgumentException('Die Verpackungskette darf keinen Kreis bilden.');
+        }
+        if (!isset($codesOnArticle[$parentCode])) {
+            if (self::codeExistsOnOtherArticle($articleId, $parentCode)) {
+                throw new InvalidArgumentException('Übergeordnete Pack-Einheit gehört zu einem anderen Artikel.');
+            }
+            throw new InvalidArgumentException('Übergeordnete Pack-Einheit fehlt am Artikel.');
+        }
+
+        return $parentCode;
+    }
+
+    /**
+     * @param list<array{code: string, parent_pack_unit_code: string}> $rows
+     */
+    private static function assertNoCycle(array $rows): void
+    {
+        $parentOf = [];
+        foreach ($rows as $row) {
+            $parentOf[$row['code']] = $row['parent_pack_unit_code'];
+        }
+        foreach ($rows as $row) {
+            $seen = [];
+            $current = $row['code'];
+            while ($current !== '') {
+                if (isset($seen[$current])) {
+                    throw new InvalidArgumentException('Die Verpackungskette darf keinen Kreis bilden.');
+                }
+                $seen[$current] = true;
+                $current = (string) ($parentOf[$current] ?? '');
+            }
+        }
+    }
+
+    /** @return array{id: int, article_id: int, code: string}|null */
+    private static function findPackUnitById(int $packUnitId): ?array
+    {
+        if ($packUnitId < 1 || !self::tableReady()) {
+            return null;
+        }
+        $stmt = Database::pdo()->prepare(
+            'SELECT id, article_id, code FROM dg_article_pack_units WHERE id = :id LIMIT 1'
+        );
+        $stmt->execute(['id' => $packUnitId]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($row)) {
+            return null;
+        }
+
+        return [
+            'id' => (int) ($row['id'] ?? 0),
+            'article_id' => (int) ($row['article_id'] ?? 0),
+            'code' => (string) ($row['code'] ?? ''),
+        ];
+    }
+
+    private static function codeExistsOnOtherArticle(int $articleId, string $code): bool
+    {
+        if ($code === '' || !self::tableReady()) {
+            return false;
+        }
+        $stmt = Database::pdo()->prepare(
+            'SELECT id FROM dg_article_pack_units
+             WHERE code = :code AND article_id <> :aid
+             LIMIT 1'
+        );
+        $stmt->execute(['code' => $code, 'aid' => max(0, $articleId)]);
+
+        return $stmt->fetchColumn() !== false;
+    }
+
+    private static function chainColumnReady(): bool
+    {
+        static $ready = null;
+        if ($ready !== null) {
+            return $ready;
+        }
+        if (!self::tableReady()) {
+            $ready = false;
+
+            return false;
+        }
+        try {
+            $stmt = Database::pdo()->query("SHOW COLUMNS FROM `dg_article_pack_units` LIKE 'parent_pack_unit_id'");
+            $ready = $stmt !== false && $stmt->fetchColumn() !== false;
+        } catch (Throwable) {
+            $ready = false;
+        }
+
+        return $ready;
     }
 
     /**

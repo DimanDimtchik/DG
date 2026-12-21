@@ -68,7 +68,7 @@ $viewBody = (string) file_get_contents(DG_ROOT . '/views/settings/tab-calendar-a
 assertAp8(str_contains($viewBody, 'dg_article_variant_fields'), 'UI Varianten-Block');
 assertAp8(str_contains($viewBody, 'dg_article_pack_unit_fields'), 'UI Pack-Einheiten-Block');
 assertAp8(str_contains($viewBody, 'pack_units_present'), 'UI pack_units_present');
-assertAp8(str_contains($viewBody, 'Verpackungs- / Verkaufseinheiten'), 'UI Endnutzer-Text Pack');
+assertAp8(str_contains($viewBody, 'Verpackungskette / Verkaufseinheiten'), 'UI Endnutzer-Text Pack');
 assertAp8(str_contains($viewBody, 'Eltern-Artikel'), 'UI Endnutzer-Text Variante');
 assertAp8(!str_contains($viewBody, 'AP8'), 'UI ohne Plan-Code AP8');
 

@@ -17,9 +17,10 @@ final class ArticleUnitConversion
 
     public static function hint(): string
     {
-        return 'Zusätzliche Einheiten (VE, Karton, Palette) rechnen nur in die Lagereinheit um. '
+        return 'Verpackungskette: eine Einheit darf an genau einer übergeordneten Einheit desselben Artikels hängen. '
+            . 'Der Faktor bleibt die Menge in der Lagereinheit. '
             . 'Lagerbestand und Bewegungen bleiben in der Einheit am Artikel. '
-            . 'Automatische Karton-/Paletten-Disposition folgt später.';
+            . 'Die Umrechnung bucht keinen Bestand.';
     }
 
     /**
@@ -83,11 +84,24 @@ final class ArticleUnitConversion
         if ($units === []) {
             return 'Keine zusätzlichen Verpackungseinheiten — nur Lagereinheit „' . $stockUnitLabel . '“.';
         }
+        $labelsByCode = [];
+        foreach ($units as $unit) {
+            $code = (string) ($unit['code'] ?? '');
+            if ($code !== '') {
+                $labelsByCode[$code] = (string) ($unit['label'] ?? $code);
+            }
+        }
         $parts = [];
         foreach ($units as $unit) {
             $label = (string) ($unit['label'] ?? $unit['code'] ?? '');
             $factor = rtrim(rtrim(number_format((float) ($unit['factor_to_stock'] ?? 0), 6, ',', ''), '0'), ',');
-            $parts[] = '1 ' . $label . ' = ' . $factor . ' ' . $stockUnitLabel;
+            $part = '1 ' . $label . ' = ' . $factor . ' ' . $stockUnitLabel;
+            $parentCode = (string) ($unit['parent_pack_unit_code'] ?? '');
+            if ($parentCode !== '') {
+                $parentLabel = $labelsByCode[$parentCode] ?? $parentCode;
+                $part .= ', hängt an ' . $parentLabel;
+            }
+            $parts[] = $part;
         }
 
         return implode('; ', $parts) . '.';
