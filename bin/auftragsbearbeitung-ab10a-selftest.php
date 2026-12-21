@@ -387,6 +387,8 @@ assertAb10a(
 );
 assertAb10a(str_contains($index, 'modules/auftraege-auswertung'), 'Routing bindet die Auswertung ein');
 assertAb10a(str_contains($index, 'OrderJobResultService::overview'), 'Routing lädt die Übersicht');
+assertAb10a(str_contains($index, "'orderJobOverview'"), 'Übersicht erreicht die Seite');
+assertAb10a(str_contains($index, "'orderJobCanExportCsv'"), 'CSV-Recht erreicht die Seite');
 assertAb10a(
     preg_match("/\\\$page === 'auftraege-auswertung'\\) \\{\\s*header\\('Location: \\/app'/s", $index) === 1,
     'Ohne Zugang geht es zurück, ohne Teilmaske'

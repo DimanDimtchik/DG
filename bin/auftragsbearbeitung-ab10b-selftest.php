@@ -387,6 +387,7 @@ assertAb10b(
 assertAb10b(str_contains($index, 'OrderJobResultService::overviewCsv'), 'Routing schreibt das CSV der Übersicht');
 assertAb10b(str_contains($index, "download'] ?? '')) === 'csv'"), 'Routing erkennt den CSV-Download');
 assertAb10b(str_contains($index, 'text/csv'), 'Download ist eine CSV-Datei');
+assertAb10b(str_contains($index, "'orderJobCanExportCsv'"), 'CSV-Knopf erreicht die Seite');
 assertAb10b(str_contains($index, 'canSeeOverview($user)'), 'Download prüft das volle Recht');
 assertAb10b(
     preg_match("/\\\$page === 'auftraege-auswertung'\\) \\{\\s*header\\('Location: \\/app'/s", $index) === 1,
