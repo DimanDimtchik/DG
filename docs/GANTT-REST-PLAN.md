@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: zweites Auftragsprodukt · Scrum · MES/SPS · automatische Disposition · Ressourcenausgleich · kritischer Pfad · Basisplan · Druck/PDF · Kunden-Zeitplan · Abhängigkeit über zwei Aufträge · stilles Buchen · DATEV/ELSTER ändern.
 
-Stand: **2026-12-21** — **GT0 ✅** (Plan). **GT1 ✅** Schalter, Menü, Recht. **GT2 ✅** Schema Beginn, Schritte, Abhängigkeiten (`191_order_job_schedule.sql`). **GT3 ✅** Balken lesen und Vorgangsbalken setzen. **GT4 ✅** Übersicht mehrerer Vorgänge. **GT5 ✅** Schritte am Vorgang pflegen und als Balken zeigen. **GT6 ✅** Abhängigkeit Ende vor Anfang, Kreis ablehnen. **GT7 ✅** Meilenstein- und Einsatzmarken, nur lesen. **GT8 ✅** Balken verschieben mit Bestätigung und Ereignis. Nächste ID: **GT9**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. Die Serie AB baut den Gantt nicht.
+Stand: **2026-12-21** — **GT0–GT9 ✅** Closeout. Serie **GT0–GT9 ✅**. Smoke Mensch auf Dev nach dem Hochladen, Liste in diesem Plan. Produktvorrang bleibt Cutover. Die Serie AB baut den Gantt nicht.
 
 ---
 
@@ -71,7 +71,7 @@ Der Zeitplan bucht nicht, ändert keinen Belegstatus und schreibt weder Lieferda
 | GT6 | [x] 2026-12-21 Abhängigkeit Ende vor Anfang, Kreis ablehnen |
 | GT7 | [x] 2026-12-21 Meilenstein- und Einsatzmarken, nur lesen |
 | GT8 | [x] 2026-12-21 Balken verschieben mit Bestätigung und Ereignis |
-| GT9 | [ ] Closeout Docs + Smoke-Checkliste Mensch |
+| GT9 | [x] 2026-12-21 Closeout Docs + Smoke-Checkliste Mensch |
 
 Token: 🟢 Docs · 🟡 Service/UI · 🔴 Schema, Rechte, Datumsänderung
 
@@ -220,7 +220,8 @@ Dieser Text. Kein Code.
 - Seite Zeitplan: Tabelle und Balken, Filter, Grenze 200.
 - Partial nur eigene Verantwortung, full alle Vorgänge (E2).
 - UI-Katalog, `.dg-gantt`, Guard.
-- Noch keine Schritte.
+- Selftest: `php bin/zeitplan-gt4-selftest.php`. Tabelle und Balken, Filter, Grenze 200, Partial nur eigene Verantwortung.
+- Erledigt. Schritte folgen in GT5.
 
 ### GT5 — Schritte
 
@@ -253,16 +254,20 @@ Dieser Text. Kein Code.
 - Dieselben Prüfungen wie GT3 und GT6. Eine Kante, die danach brechen würde, lehnt das Verschieben ab.
 - Hinweis, wenn die verantwortliche Person am neuen Tag abwesend ist. Speichern bleibt erlaubt.
 - Selftest: `php bin/zeitplan-gt8-selftest.php`. Verschieben ändert weder `document_status` noch `delivery_date` und bucht nicht. Ohne Bestätigung bleiben die Tage. Eine Marke ohne Beginn setzt Beginn und Frist. Eine brechende Kante wird abgelehnt. Abwesenheit ist ein Hinweis.
-- Erledigt. Closeout folgt in GT9.
+- Erledigt.
 
 ### GT9 — Closeout
 
 - Plan-Haken, `TODOS.md`, kurze Smoke-Liste für den Menschen auf Dev.
 - Kein Ausrollen in dieser ID, außer der Mensch das Ausrollen gesondert verlangt.
+- Kein Feature-PHP.
+- Erledigt. Alle Statuszeilen `[x]`. Migration `191` und die Selftests GT1–GT8 liegen im Baum. Smoke Mensch bleibt die Liste unten; Abnahme nach dem Hochladen auf Dev `ganz-om.de`.
 
 ---
 
 ## Smoke Mensch (nach GT9, Dev)
+
+Dev ist `ganz-om.de`. Die Abnahme macht der Mensch nach dem Hochladen. Offline-Selftests ersetzen diese Stichprobe nicht.
 
 1. Baustein aus: Menü Zeitplan fehlt, Aufträge wie zuvor.
 2. Baustein an: Übersicht zeigt Vorgänge. Ohne Beginn steht die Marke und der Hinweis.
