@@ -9183,6 +9183,44 @@ switch ($path) {
                 header('Location: ' . $redirect, true, 302);
                 exit;
             }
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_milestone_save'])) {
+                $redirect = '/app?page=auftrag&id=' . $orderJobId;
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                } else {
+                    try {
+                        OrderJobMilestoneService::add(
+                            $orderJobId,
+                            (string) ($_POST['milestone_label'] ?? ''),
+                            (int) $user->id
+                        );
+                        Flash::set('success', 'Meilenstein gespeichert.');
+                    } catch (Throwable $e) {
+                        Flash::set('error', $e->getMessage());
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
+                exit;
+            }
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_milestone_reach'])) {
+                $redirect = '/app?page=auftrag&id=' . $orderJobId;
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                } else {
+                    try {
+                        OrderJobMilestoneService::markReached(
+                            $orderJobId,
+                            (int) ($_POST['milestone_id'] ?? 0),
+                            (int) $user->id
+                        );
+                        Flash::set('success', 'Meilenstein erreicht.');
+                    } catch (Throwable $e) {
+                        Flash::set('error', $e->getMessage());
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
+                exit;
+            }
             $orderJobCanOpenVoucher = MenuRegistry::canAccess($user, 'buchhaltung-beleg-form');
             $orderJobCanOpenContact = MenuRegistry::canAccess($user, 'kontakte');
             $contentTemplate = 'modules/auftrag';

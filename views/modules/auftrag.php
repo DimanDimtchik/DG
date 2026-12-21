@@ -1,6 +1,6 @@
 <?php
 /**
- * Akte der Auftragsbearbeitung. Standwechsel, Historie, Einsatz, Stunden, Material, Einsatzmittel, Abnahme und Umsatz. Kein Belegformular. Abwesenheit am Einsatztag ist ein Hinweis.
+ * Akte der Auftragsbearbeitung. Standwechsel, Historie, Einsatz, Stunden, Material, Einsatzmittel, Abnahme, Meilensteine und Umsatz. Kein Belegformular. Abwesenheit am Einsatztag ist ein Hinweis.
  *
  * @var array<string, mixed>|null $orderJobFile
  * @var bool $orderJobCanOpenVoucher
@@ -60,6 +60,14 @@ $orderJobAcceptance = $showAcceptance
     : ['current' => null, 'earlier' => []];
 $orderJobAcceptanceCurrent = is_array($orderJobAcceptance['current'] ?? null) ? $orderJobAcceptance['current'] : null;
 $orderJobAcceptanceEarlier = is_array($orderJobAcceptance['earlier'] ?? null) ? $orderJobAcceptance['earlier'] : [];
+$showMilestones = $file !== [] && $jobId > 0 && OrderJobMilestoneService::moduleOn();
+$orderJobMilestoneRows = $showMilestones ? OrderJobMilestoneService::listForJob($jobId) : [];
+$orderJobMilestoneBilling = $showMilestones
+    ? OrderJobMilestoneService::billingForJob($jobId)
+    : [
+        'partial' => ['exists' => false, 'label' => 'nicht vorhanden', 'vouchers' => []],
+        'final' => ['exists' => false, 'label' => 'nicht vorhanden', 'vouchers' => []],
+    ];
 $orderJobResult = $showResult && $jobId > 0 ? OrderJobResultService::forJob($jobId) : null;
 $fmtMoney = static function (float $amount): string {
     return VoucherRepository::formatMoney($amount) . ' €';
@@ -945,6 +953,146 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
               ?>
             <?php endforeach; ?>
           <?php endif; ?>
+        </section>
+      <?php endif; ?>
+
+      <?php if ($showMilestones) : ?>
+        <?php
+          $milestonePartial = is_array($orderJobMilestoneBilling['partial'] ?? null) ? $orderJobMilestoneBilling['partial'] : [];
+          $milestoneFinal = is_array($orderJobMilestoneBilling['final'] ?? null) ? $orderJobMilestoneBilling['final'] : [];
+          $milestoneBillingRows = [];
+          foreach ([$milestonePartial, $milestoneFinal] as $billingGroup) {
+              $groupVouchers = is_array($billingGroup['vouchers'] ?? null) ? $billingGroup['vouchers'] : [];
+              foreach ($groupVouchers as $billingVoucher) {
+                  if (is_array($billingVoucher)) {
+                      $milestoneBillingRows[] = $billingVoucher;
+                  }
+              }
+          }
+          $milestoneJobId = $jobId;
+        ?>
+        <section class="dg-panel">
+          <h2 class="dg-subsection-title">Meilensteine</h2>
+          <p class="dg-field-hint">Benannte Leistungsstände. Die Anzeige zeigt, ob Abschlag oder Schlussrechnung in der Kette liegt. Es entsteht kein neuer Beleg.</p>
+          <dl class="dg-dl">
+            <dt>Abschlagsrechnung</dt>
+            <dd><?= View::escape((string) ($milestonePartial['label'] ?? 'nicht vorhanden')) ?></dd>
+            <dt>Schlussrechnung</dt>
+            <dd><?= View::escape((string) ($milestoneFinal['label'] ?? 'nicht vorhanden')) ?></dd>
+          </dl>
+          <?php if ($milestoneBillingRows !== []) : ?>
+            <?php
+              CrmDataTable::make(
+                  [
+                      [
+                          'key' => 'kind_label',
+                          'label' => 'Beleg',
+                          'cell' => static function (array $doc): string {
+                              $kindLabel = trim((string) ($doc['kind_label'] ?? ''));
+
+                              return View::escape($kindLabel !== '' ? $kindLabel : 'Beleg');
+                          },
+                      ],
+                      [
+                          'key' => 'number',
+                          'label' => 'Nummer',
+                          'cell' => static function (array $doc): string {
+                              $docNumber = trim((string) ($doc['number'] ?? ''));
+
+                              return View::escape($docNumber !== '' ? $docNumber : '—');
+                          },
+                      ],
+                      [
+                          'key' => 'status_label',
+                          'label' => 'Belegstatus',
+                          'cell' => static function (array $doc): string {
+                              $docStatus = trim((string) ($doc['status_label'] ?? ''));
+
+                              return View::escape($docStatus !== '' ? $docStatus : '—');
+                          },
+                      ],
+                  ],
+                  $milestoneBillingRows,
+                  null,
+                  'Kein Abschlag und keine Schlussrechnung in der Kette.',
+                  false,
+                  static function (array $doc) use ($canOpenVoucher): string {
+                      $voucherId = (int) ($doc['id'] ?? 0);
+                      if (!$canOpenVoucher || $voucherId < 1) {
+                          return '—';
+                      }
+
+                      return CrmDataTable::actionButton(
+                          'Beleg öffnen',
+                          '/app?page=buchhaltung-beleg-form&action=edit&id=' . $voucherId
+                      );
+                  }
+              )->render();
+            ?>
+          <?php endif; ?>
+          <?php
+            CrmDataTable::make(
+                [
+                    [
+                        'key' => 'label',
+                        'label' => 'Bezeichnung',
+                        'cell' => static function (array $row): string {
+                            $label = trim((string) ($row['label'] ?? ''));
+
+                            return View::escape($label !== '' ? $label : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'reached_label',
+                        'label' => 'Stand',
+                        'cell' => static function (array $row): string {
+                            return View::escape((string) ($row['reached_label'] ?? 'offen'));
+                        },
+                    ],
+                    [
+                        'key' => 'reached_at',
+                        'label' => 'Zeitpunkt',
+                        'cell' => static function (array $row) use ($fmtDateTime): string {
+                            $reachedAt = trim((string) ($row['reached_at'] ?? ''));
+
+                            return View::escape($reachedAt !== '' ? $fmtDateTime($reachedAt) : '—');
+                        },
+                    ],
+                ],
+                $orderJobMilestoneRows,
+                null,
+                'Noch kein Meilenstein an diesem Auftrag.',
+                false,
+                static function (array $row) use ($milestoneJobId): string {
+                    if (!empty($row['is_reached'])) {
+                        return '<span class="dg-muted">Erreicht</span>';
+                    }
+
+                    return '<form class="dg-form" method="post" action="/app?page=auftrag&amp;id=' . $milestoneJobId . '">'
+                        . '<input type="hidden" name="_csrf" value="' . View::escape(Csrf::token()) . '">'
+                        . '<input type="hidden" name="id" value="' . $milestoneJobId . '">'
+                        . '<input type="hidden" name="milestone_id" value="' . (int) ($row['id'] ?? 0) . '">'
+                        . '<input type="hidden" name="order_job_milestone_reach" value="1">'
+                        . '<button type="submit" class="dg-button dg-button--small">Erreicht</button>'
+                        . '</form>';
+                }
+            )->render();
+          ?>
+          <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>">
+            <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+            <input type="hidden" name="id" value="<?= $jobId ?>">
+            <input type="hidden" name="order_job_milestone_save" value="1">
+            <div class="dg-form-grid">
+              <label class="dg-field dg-field--wide">
+                <span>Bezeichnung</span>
+                <input type="text" name="milestone_label" maxlength="120" required>
+              </label>
+            </div>
+            <p class="dg-field-hint">Der Meilenstein bleibt am Auftrag und legt keinen Beleg an.</p>
+            <div class="dg-form-actions">
+              <button type="submit" class="dg-button dg-button--primary">Meilenstein speichern</button>
+            </div>
+          </form>
         </section>
       <?php endif; ?>
 

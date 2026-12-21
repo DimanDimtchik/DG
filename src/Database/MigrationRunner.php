@@ -459,6 +459,12 @@ final class MigrationRunner
                 && self::columnExists($pdo, 'dg_order_job_acceptance_photos', 'item_id')
                 && self::columnExists($pdo, 'dg_order_job_acceptance_photos', 'original_name')
                 && self::columnExists($pdo, 'dg_order_job_acceptance_photos', 'stored_path'),
+            '182_order_job_milestones.sql' => self::tableExists($pdo, 'dg_order_job_milestones')
+                && self::columnExists($pdo, 'dg_order_job_milestones', 'job_id')
+                && self::columnExists($pdo, 'dg_order_job_milestones', 'label')
+                && self::columnExists($pdo, 'dg_order_job_milestones', 'is_reached')
+                && self::columnExists($pdo, 'dg_order_job_milestones', 'reached_at')
+                && self::columnExists($pdo, 'dg_order_job_milestones', 'reached_by'),
             default => false,
         };
     }
@@ -643,6 +649,7 @@ final class MigrationRunner
             '179_order_job_equipment.sql' => true,
             '180_order_job_snapshots.sql' => true,
             '181_order_job_acceptance.sql' => true,
+            '182_order_job_milestones.sql' => true,
         ];
     }
 
