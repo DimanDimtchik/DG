@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md).  
 > **Nicht** diese Serie: DATEV/EXTF · ELSTER-XML · Mobile-App · Cloud-Übersetzer · freie Notizen und Mailtexte automatisch übersetzen.
 
-Stand: **2026-12-21** — **ML0 ✅** · **ML1 ✅** · **ML2 ✅** · **ML3 ✅** · **ML4 ✅** · **ML5 ✅** (`lang` und `translate="no"`). **ML6 [~]** Block Kontakte auf Kataloge. Nächste ML6-Session: Dienstleistungen / Auftrag. Datumshelfer DF2 und Serie DF0–DF7 stehen.
+Stand: **2026-12-21** — **ML0 ✅** · **ML1 ✅** · **ML2 ✅** · **ML3 ✅** · **ML4 ✅** · **ML5 ✅** (`lang` und `translate="no"`). **ML6 [~]** Blöcke Kontakte und Dienstleistungen / Auftrag auf Kataloge. Nächste ML6-Session: Warenwirtschaft. Datumshelfer DF2 und Serie DF0–DF7 stehen.
 
 ---
 
@@ -63,7 +63,7 @@ Sichtbar geschützt, auch in anderer Sprache: Name, Betrag, IBAN, Belegnummer, S
 | ML3 | [x] 2026-12-21 Widget, Login, Profil, Speichern je Benutzer |
 | ML4 | [x] 2026-12-21 Rahmen übersetzen: Menü, Buttons, Login, Profil · Kataloge `de` + `en` |
 | ML5 | [x] 2026-12-21 `lang` und `translate="no"` |
-| ML6 | [~] Übrige CRM-Masken · Block Kontakte 2026-12-21 |
+| ML6 | [~] Übrige CRM-Masken · Kontakte und Dienstleistungen / Auftrag 2026-12-21 |
 | ML7 | [ ] Dokumentsprache: Instanz, Kontakt, Beleg |
 | ML8 | [ ] Kundenbeleg, PDF und Begleitmail in Dokumentsprache |
 | ML9 | [ ] Guard + Akademie-Hinweis + Closeout |
@@ -124,7 +124,7 @@ Poedit Pro und die Seitenübersetzung von Chrome, Edge und Safari gehören nicht
 
 | Ort | Stand |
 |-----|--------|
-| Oberfläche | Rahmen, Login, Kontoseiten und der Block Kontakte folgen der Oberflächensprache. Die übrigen Masken bleiben deutsch bis zu den weiteren ML6-Blöcken |
+| Oberfläche | Rahmen, Login, Kontoseiten, Kontakte und Dienstleistungen / Auftrag folgen der Oberflächensprache. Die übrigen Masken bleiben deutsch bis zu den weiteren ML6-Blöcken |
 | Sprachwahl | Widget in der Leiste, auf der Login-Seite und unter Mein Profil. Speichern mit CSRF, danach Seite neu laden. `dg_contacts` ohne Dokumentsprache |
 | Kataloge CRM | `locales/de/` und `locales/en/`, Rahmen in `frame.json`, Kontakte in `contacts.json`. Menü, Login, Profil, Dashboard-Kacheln und Kontaktmasken folgen der Oberflächensprache |
 | Profil | `views/modules/profile.php` mit Sprachwahl |
@@ -331,9 +331,21 @@ Erster Block der übrigen Masken. Selftest: `php bin/mehrsprachigkeit-ml6-selfte
 | Mitarbeiterdaten, Unterschrift, Akte, Zugang, Vertrag erzeugen | Beschriftungen folgen der Oberflächensprache. Gespeicherte Anredewerte bleiben `Herr`, `Frau`, `Divers`, `Firma`, `Team`. |
 | Rückmeldungen | Feste Kontakthinweise und bekannte Fachmeldungen folgen der Oberflächensprache. Unbekannter Wortlaut bleibt deutsch. |
 | Geschützt | Name, Steuernummer, IBAN und Datum bleiben Werte. Anzeige weiter `TT.MM.JJJJ`. |
-| Offen in ML6 | Dienstleistungen / Auftrag, Warenwirtschaft, Buchhaltung, Registerkasse, HR / Zeit / Lohn, Kommunikation, Website, Einstellungen, Öffentlich, KDV / Import, Kichel, Skripte. |
+| Offen in ML6 | Warenwirtschaft, Buchhaltung, Registerkasse, HR / Zeit / Lohn, Kommunikation, Website, Einstellungen, Öffentlich, KDV / Import, Kichel, Skripte. |
 
 Arbeitsvertrag, Abmahnung und Kündigung bleiben als Dokument deutsch. Die Dokumentsprache folgt in ML7 und ML8.
+
+## ML6 · Dienstleistungen / Auftrag (2026-12-21)
+
+Zweiter Block der übrigen Masken. Selftest: `php bin/mehrsprachigkeit-ml6-orders-selftest.php`. ML6 bleibt offen, bis die weiteren Blöcke folgen.
+
+| Ort | Wirkung |
+|-----|---------|
+| Belegliste mit Fokus, Auftragsliste, Akte, Board, Auswertung, Pipeline, Zeitplan | Feste Wörter, Hinweise und Maskentitel lesen `locales/{sprache}/orders.json`. |
+| Kundenstand | Öffentliche Seite folgt Cookie oder Instanzsprache. Bezeichnung des Auftrags bleibt gespeicherter Text. |
+| Rückmeldungen | Bekannte Auftragshinweise folgen der Oberflächensprache. Unbekannter Wortlaut bleibt deutsch. |
+| Geschützt | Eigene Standbezeichnung der Instanz, Name, Nummer und Datum bleiben. Anzeige weiter `TT.MM.JJJJ`. CSV bleibt deutsch. |
+| Offen in ML6 | Warenwirtschaft, Buchhaltung, Registerkasse, HR / Zeit / Lohn, Kommunikation, Website, Einstellungen, Öffentlich, KDV / Import, Kichel, Skripte. |
 
 ## Abnahme (Mensch)
 

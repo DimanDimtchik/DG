@@ -22,11 +22,11 @@ if (is_array($data['appointments'] ?? null)) {
         }
     }
 }
-$pageTitle = 'Kundenstand' . ($company !== '' ? ' – ' . $company : '');
+$pageTitle = OrderUiText::shown('Kundenstand') . ($company !== '' ? ' – ' . $company : '');
 $hasTermin = $dueLabel !== '' || $appointments !== [];
 ?>
 <!DOCTYPE html>
-<html lang="de">
+<html lang="<?= View::escape(UiLocale::htmlLang()) ?>">
 <head>
 <?php View::render('partials/head', compact('pageTitle')); ?>
 </head>
@@ -36,27 +36,27 @@ $hasTermin = $dueLabel !== '' || $appointments !== [];
     <?php if ($company !== '') : ?>
       <p class="dg-muted"><?= View::escape($company) ?></p>
     <?php endif; ?>
-    <h1 class="dg-page-title">Kundenstand</h1>
-    <p class="dg-lead">Stand und Termin dieses Auftrags.</p>
+    <h1 class="dg-page-title"><?= OrderUiText::e('Kundenstand') ?></h1>
+    <p class="dg-lead"><?= OrderUiText::e('Stand und Termin dieses Auftrags.') ?></p>
   </header>
 
   <section class="dg-panel">
     <?php if (!$open) : ?>
-      <p><?= View::escape(OrderJobCustomerStatusService::CLOSED_MESSAGE) ?></p>
+      <p><?= View::escape(OrderUiText::shown(OrderJobCustomerStatusService::CLOSED_MESSAGE)) ?></p>
     <?php else : ?>
       <div class="dg-stack">
         <div>
-          <p class="dg-muted">Bezeichnung</p>
+          <p class="dg-muted"><?= OrderUiText::e('Bezeichnung') ?></p>
           <p class="dg-readonly"><?= View::escape($title !== '' ? $title : '—') ?></p>
         </div>
         <div>
-          <p class="dg-muted">Stand</p>
-          <p class="dg-readonly"><?= View::escape($statusLabel !== '' ? $statusLabel : '—') ?></p>
+          <p class="dg-muted"><?= OrderUiText::e('Stand') ?></p>
+          <p class="dg-readonly"><?= View::escape($statusLabel !== '' ? OrderUiText::shown($statusLabel) : '—') ?></p>
         </div>
         <div>
-          <p class="dg-muted">Termin</p>
+          <p class="dg-muted"><?= OrderUiText::e('Termin') ?></p>
           <?php if (!$hasTermin) : ?>
-            <p class="dg-readonly">Kein Termin hinterlegt.</p>
+            <p class="dg-readonly"><?= OrderUiText::e('Kein Termin hinterlegt.') ?></p>
           <?php else : ?>
             <?php if ($dueLabel !== '') : ?>
               <p class="dg-readonly"><?= View::escape($dueLabel) ?></p>

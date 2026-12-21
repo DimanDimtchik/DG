@@ -9064,7 +9064,7 @@ switch ($path) {
                 'user_id' => $user->id,
             ]);
             $contentTemplate = 'modules/auftraege';
-            $title = 'Aufträge';
+            $title = OrderUiText::shown('Aufträge');
             $currentPage = 'auftraege';
         } elseif ($page === 'auftraege') {
             header('Location: /app', true, 302);
@@ -9085,7 +9085,7 @@ switch ($path) {
                 try {
                     OrderJobAcceptancePhotoStorage::sendDownload($orderJobId, $downloadAcceptancePhoto);
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', OrderUiText::message($e->getMessage()));
                     header('Location: /app?page=auftrag&id=' . $orderJobId, true, 302);
                     exit;
                 }
@@ -9093,7 +9093,7 @@ switch ($path) {
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_status_save'])) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
                 } else {
                     try {
                         OrderJobService::changeStatus(
@@ -9101,9 +9101,9 @@ switch ($path) {
                             (string) ($_POST['fulfillment_status'] ?? ''),
                             (int) $user->id
                         );
-                        Flash::set('success', 'Stand gespeichert.');
+                        Flash::set('success', OrderUiText::message('Stand gespeichert.'));
                     } catch (Throwable $e) {
-                        Flash::set('error', $e->getMessage());
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
                     }
                 }
                 header('Location: ' . $redirect, true, 302);
@@ -9112,9 +9112,9 @@ switch ($path) {
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_schedule_save'])) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
                 } elseif (!OrderJobScheduleService::moduleOn()) {
-                    Flash::set('error', 'Der Zeitplan ist ausgeschaltet.');
+                    Flash::set('error', OrderUiText::message('Der Zeitplan ist ausgeschaltet.'));
                 } else {
                     try {
                         OrderJobScheduleService::save(
@@ -9123,9 +9123,9 @@ switch ($path) {
                             (string) ($_POST['due_date'] ?? ''),
                             (int) $user->id
                         );
-                        Flash::set('success', 'Zeitraum gespeichert.');
+                        Flash::set('success', OrderUiText::message('Zeitraum gespeichert.'));
                     } catch (Throwable $e) {
-                        Flash::set('error', $e->getMessage());
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
                     }
                 }
                 header('Location: ' . $redirect, true, 302);
@@ -9149,9 +9149,9 @@ switch ($path) {
                     . ($kind === 'step' ? '&ende=' : '&frist=') . rawurlencode($end);
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
                 } elseif (!OrderJobScheduleMoveService::moduleOn()) {
-                    Flash::set('error', 'Der Zeitplan ist ausgeschaltet.');
+                    Flash::set('error', OrderUiText::message('Der Zeitplan ist ausgeschaltet.'));
                 } elseif (isset($_POST['order_job_schedule_move_preview'])) {
                     try {
                         if ($kind === 'step') {
@@ -9161,7 +9161,7 @@ switch ($path) {
                         }
                         $redirect = $formRedirect . '&zeigen=1';
                     } catch (Throwable $e) {
-                        Flash::set('error', $e->getMessage());
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
                         $redirect = $formRedirect;
                     }
                 } else {
@@ -9185,9 +9185,9 @@ switch ($path) {
                                 (int) $user->id
                             );
                         }
-                        Flash::set('success', 'Balken verschoben.');
+                        Flash::set('success', OrderUiText::message('Balken verschoben.'));
                     } catch (Throwable $e) {
-                        Flash::set('error', $e->getMessage());
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
                         $redirect = $formRedirect . '&zeigen=1';
                     }
                 }
@@ -9203,9 +9203,9 @@ switch ($path) {
             )) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
                 } elseif (!OrderJobStepService::moduleOn()) {
-                    Flash::set('error', 'Der Zeitplan ist ausgeschaltet.');
+                    Flash::set('error', OrderUiText::message('Der Zeitplan ist ausgeschaltet.'));
                 } else {
                     $stepId = (int) ($_POST['step_id'] ?? 0);
                     try {
@@ -9217,7 +9217,7 @@ switch ($path) {
                                 (string) ($_POST['step_end_date'] ?? ''),
                                 (int) $user->id
                             );
-                            Flash::set('success', 'Schritt angelegt.');
+                            Flash::set('success', OrderUiText::message('Schritt angelegt.'));
                         } elseif (isset($_POST['order_job_step_save'])) {
                             OrderJobStepService::save(
                                 $orderJobId,
@@ -9227,19 +9227,19 @@ switch ($path) {
                                 (string) ($_POST['step_end_date'] ?? ''),
                                 (int) $user->id
                             );
-                            Flash::set('success', 'Schritt gespeichert.');
+                            Flash::set('success', OrderUiText::message('Schritt gespeichert.'));
                         } elseif (isset($_POST['order_job_step_done'])) {
                             OrderJobStepService::markDone($orderJobId, $stepId, (int) $user->id);
-                            Flash::set('success', 'Schritt ist fertig.');
+                            Flash::set('success', OrderUiText::message('Schritt ist fertig.'));
                         } elseif (isset($_POST['order_job_step_reopen'])) {
                             OrderJobStepService::reopen($orderJobId, $stepId, (int) $user->id);
-                            Flash::set('success', 'Schritt ist wieder offen.');
+                            Flash::set('success', OrderUiText::message('Schritt ist wieder offen.'));
                         } else {
                             OrderJobStepService::remove($orderJobId, $stepId, (int) $user->id);
-                            Flash::set('success', 'Schritt entfernt.');
+                            Flash::set('success', OrderUiText::message('Schritt entfernt.'));
                         }
                     } catch (Throwable $e) {
-                        Flash::set('error', $e->getMessage());
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
                         if (isset($_POST['order_job_step_save']) && $stepId > 0) {
                             $redirect .= '&schritt=' . $stepId;
                         }
@@ -9254,9 +9254,9 @@ switch ($path) {
             )) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
                 } elseif (!OrderJobStepLinkService::moduleOn()) {
-                    Flash::set('error', 'Der Zeitplan ist ausgeschaltet.');
+                    Flash::set('error', OrderUiText::message('Der Zeitplan ist ausgeschaltet.'));
                 } else {
                     try {
                         if (isset($_POST['order_job_step_link_add'])) {
@@ -9266,17 +9266,17 @@ switch ($path) {
                                 (int) ($_POST['successor_step_id'] ?? 0),
                                 (int) $user->id
                             );
-                            Flash::set('success', 'Abhängigkeit gespeichert.');
+                            Flash::set('success', OrderUiText::message('Abhängigkeit gespeichert.'));
                         } else {
                             OrderJobStepLinkService::remove(
                                 $orderJobId,
                                 (int) ($_POST['link_id'] ?? 0),
                                 (int) $user->id
                             );
-                            Flash::set('success', 'Abhängigkeit gelöst.');
+                            Flash::set('success', OrderUiText::message('Abhängigkeit gelöst.'));
                         }
                     } catch (Throwable $e) {
-                        Flash::set('error', $e->getMessage());
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
                     }
                 }
                 header('Location: ' . $redirect, true, 302);
@@ -9285,7 +9285,7 @@ switch ($path) {
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_time_save'])) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
                 } else {
                     try {
                         OrderJobTimeService::add(
@@ -9299,9 +9299,9 @@ switch ($path) {
                             ],
                             (int) $user->id
                         );
-                        Flash::set('success', 'Stunden gespeichert.');
+                        Flash::set('success', OrderUiText::message('Stunden gespeichert.'));
                     } catch (Throwable $e) {
-                        Flash::set('error', $e->getMessage());
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
                     }
                 }
                 header('Location: ' . $redirect, true, 302);
@@ -9310,7 +9310,7 @@ switch ($path) {
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_material_save'])) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
                 } else {
                     try {
                         OrderJobMaterialService::add(
@@ -9323,9 +9323,9 @@ switch ($path) {
                             ],
                             (int) $user->id
                         );
-                        Flash::set('success', 'Material gespeichert.');
+                        Flash::set('success', OrderUiText::message('Material gespeichert.'));
                     } catch (Throwable $e) {
-                        Flash::set('error', $e->getMessage());
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
                     }
                 }
                 header('Location: ' . $redirect, true, 302);
@@ -9334,7 +9334,7 @@ switch ($path) {
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_equipment_save'])) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
                 } else {
                     try {
                         $savedEquipment = OrderJobEquipmentService::add(
@@ -9351,11 +9351,11 @@ switch ($path) {
                         Flash::set(
                             'success',
                             $equipmentHint !== ''
-                                ? 'Einsatzmittel gespeichert. ' . $equipmentHint
-                                : 'Einsatzmittel gespeichert.'
+                                ? OrderUiText::message('Einsatzmittel gespeichert. ' . $equipmentHint)
+                                : OrderUiText::message('Einsatzmittel gespeichert.')
                         );
                     } catch (Throwable $e) {
-                        Flash::set('error', $e->getMessage());
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
                     }
                 }
                 header('Location: ' . $redirect, true, 302);
@@ -9364,7 +9364,7 @@ switch ($path) {
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_equipment_release'])) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
                 } else {
                     try {
                         OrderJobEquipmentService::release(
@@ -9372,9 +9372,9 @@ switch ($path) {
                             (int) ($_POST['equipment_id'] ?? 0),
                             (int) $user->id
                         );
-                        Flash::set('success', 'Einsatzmittel freigegeben.');
+                        Flash::set('success', OrderUiText::message('Einsatzmittel freigegeben.'));
                     } catch (Throwable $e) {
-                        Flash::set('error', $e->getMessage());
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
                     }
                 }
                 header('Location: ' . $redirect, true, 302);
@@ -9383,7 +9383,7 @@ switch ($path) {
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_acceptance_save'])) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
                 } else {
                     try {
                         OrderJobAcceptanceService::addManual(
@@ -9391,9 +9391,9 @@ switch ($path) {
                             (string) ($_POST['acceptance_item_label'] ?? ''),
                             (int) $user->id
                         );
-                        Flash::set('success', 'Zusatzkriterium gespeichert.');
+                        Flash::set('success', OrderUiText::message('Zusatzkriterium gespeichert.'));
                     } catch (Throwable $e) {
-                        Flash::set('error', $e->getMessage());
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
                     }
                 }
                 header('Location: ' . $redirect, true, 302);
@@ -9402,7 +9402,7 @@ switch ($path) {
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_acceptance_fulfill'])) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
                 } else {
                     try {
                         OrderJobAcceptanceService::fulfill(
@@ -9411,9 +9411,9 @@ switch ($path) {
                             is_array($_FILES['acceptance_photo'] ?? null) ? $_FILES['acceptance_photo'] : [],
                             (int) $user->id
                         );
-                        Flash::set('success', 'Kriterium erfüllt.');
+                        Flash::set('success', OrderUiText::message('Kriterium erfüllt.'));
                     } catch (Throwable $e) {
-                        Flash::set('error', $e->getMessage());
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
                     }
                 }
                 header('Location: ' . $redirect, true, 302);
@@ -9422,7 +9422,7 @@ switch ($path) {
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_acceptance_photo_save'])) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
                 } else {
                     try {
                         OrderJobAcceptanceService::attachPhoto(
@@ -9431,9 +9431,9 @@ switch ($path) {
                             is_array($_FILES['acceptance_photo'] ?? null) ? $_FILES['acceptance_photo'] : [],
                             (int) $user->id
                         );
-                        Flash::set('success', 'Foto gespeichert.');
+                        Flash::set('success', OrderUiText::message('Foto gespeichert.'));
                     } catch (Throwable $e) {
-                        Flash::set('error', $e->getMessage());
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
                     }
                 }
                 header('Location: ' . $redirect, true, 302);
@@ -9442,7 +9442,7 @@ switch ($path) {
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_milestone_save'])) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
                 } else {
                     try {
                         OrderJobMilestoneService::add(
@@ -9450,9 +9450,9 @@ switch ($path) {
                             (string) ($_POST['milestone_label'] ?? ''),
                             (int) $user->id
                         );
-                        Flash::set('success', 'Meilenstein gespeichert.');
+                        Flash::set('success', OrderUiText::message('Meilenstein gespeichert.'));
                     } catch (Throwable $e) {
-                        Flash::set('error', $e->getMessage());
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
                     }
                 }
                 header('Location: ' . $redirect, true, 302);
@@ -9461,7 +9461,7 @@ switch ($path) {
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_milestone_reach'])) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
                 } else {
                     try {
                         OrderJobMilestoneService::markReached(
@@ -9469,9 +9469,9 @@ switch ($path) {
                             (int) ($_POST['milestone_id'] ?? 0),
                             (int) $user->id
                         );
-                        Flash::set('success', 'Meilenstein erreicht.');
+                        Flash::set('success', OrderUiText::message('Meilenstein erreicht.'));
                     } catch (Throwable $e) {
-                        Flash::set('error', $e->getMessage());
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
                     }
                 }
                 header('Location: ' . $redirect, true, 302);
@@ -9480,9 +9480,9 @@ switch ($path) {
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_customer_token_save'])) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
                 } elseif (!OrderJobCustomerTokenService::canManage($user)) {
-                    Flash::set('error', 'Den Kundenstand darf nur anlegen, wer das volle Recht hat.');
+                    Flash::set('error', OrderUiText::message('Den Kundenstand darf nur anlegen, wer das volle Recht hat.'));
                 } else {
                     try {
                         $createdToken = OrderJobCustomerTokenService::create(
@@ -9494,9 +9494,9 @@ switch ($path) {
                             $orderJobId,
                             (string) ($createdToken['token'] ?? '')
                         );
-                        Flash::set('success', 'Schlüssel angelegt. Er steht nur jetzt auf dieser Seite.');
+                        Flash::set('success', OrderUiText::message('Schlüssel angelegt. Er steht nur jetzt auf dieser Seite.'));
                     } catch (Throwable $e) {
-                        Flash::set('error', $e->getMessage());
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
                     }
                 }
                 header('Location: ' . $redirect, true, 302);
@@ -9505,9 +9505,9 @@ switch ($path) {
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_customer_token_revoke'])) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
                 } elseif (!OrderJobCustomerTokenService::canManage($user)) {
-                    Flash::set('error', 'Den Kundenstand darf nur widerrufen, wer das volle Recht hat.');
+                    Flash::set('error', OrderUiText::message('Den Kundenstand darf nur widerrufen, wer das volle Recht hat.'));
                 } else {
                     try {
                         OrderJobCustomerTokenService::revoke(
@@ -9515,9 +9515,9 @@ switch ($path) {
                             (int) ($_POST['customer_token_id'] ?? 0),
                             (int) $user->id
                         );
-                        Flash::set('success', 'Schlüssel widerrufen.');
+                        Flash::set('success', OrderUiText::message('Schlüssel widerrufen.'));
                     } catch (Throwable $e) {
-                        Flash::set('error', $e->getMessage());
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
                     }
                 }
                 header('Location: ' . $redirect, true, 302);
@@ -9527,7 +9527,7 @@ switch ($path) {
             $orderJobCanOpenContact = MenuRegistry::canAccess($user, 'kontakte');
             $orderJobCustomerTokenOnce = OrderJobCustomerTokenService::pullOnce($orderJobId);
             $contentTemplate = 'modules/auftrag';
-            $title = 'Auftrag';
+            $title = OrderUiText::shown('Auftrag');
             $currentPage = 'auftrag';
         } elseif ($page === 'auftrag') {
             header('Location: /app', true, 302);
@@ -9538,14 +9538,14 @@ switch ($path) {
                 $orderJobId = (int) ($_POST['id'] ?? 0);
                 $redirect = '/app?page=auftraege-board';
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
                 } else {
                     $orderJobRow = $orderJobId > 0 ? OrderJobService::findById($orderJobId) : null;
                     if (
                         $orderJobRow === null
                         || ($orderJobOwnLocked && (int) ($orderJobRow['owner_user_id'] ?? 0) !== (int) $user->id)
                     ) {
-                        Flash::set('error', 'Auftrag nicht gefunden.');
+                        Flash::set('error', OrderUiText::message('Auftrag nicht gefunden.'));
                     } else {
                         try {
                             OrderJobService::changeStatus(
@@ -9553,9 +9553,9 @@ switch ($path) {
                                 (string) ($_POST['fulfillment_status'] ?? ''),
                                 (int) $user->id
                             );
-                            Flash::set('success', 'Stand gespeichert.');
+                            Flash::set('success', OrderUiText::message('Stand gespeichert.'));
                         } catch (Throwable $e) {
-                            Flash::set('error', $e->getMessage());
+                            Flash::set('error', OrderUiText::message($e->getMessage()));
                         }
                     }
                 }
@@ -9570,7 +9570,7 @@ switch ($path) {
             ]);
             $orderJobBoardColumns = OrderFulfillmentSettings::boardColumns();
             $contentTemplate = 'modules/auftraege-board';
-            $title = 'Board';
+            $title = OrderUiText::shown('Board');
             $currentPage = 'auftraege-board';
         } elseif ($page === 'auftraege-board') {
             header('Location: /app', true, 302);
@@ -9605,7 +9605,7 @@ switch ($path) {
             }
             $orderJobCanExportCsv = OrderJobResultService::canSeeOverview($user);
             $contentTemplate = 'modules/auftraege-auswertung';
-            $title = 'Auswertung';
+            $title = OrderUiText::shown('Auswertung');
             $currentPage = 'auftraege-auswertung';
         } elseif ($page === 'auftraege-auswertung') {
             header('Location: /app', true, 302);
@@ -9620,7 +9620,7 @@ switch ($path) {
             ]);
             $orderPipelineCanOpenVoucher = MenuRegistry::canAccess($user, 'buchhaltung-beleg-form');
             $contentTemplate = 'modules/auftraege-pipeline';
-            $title = 'Angebote';
+            $title = OrderUiText::shown('Angebote');
             $currentPage = 'auftraege-pipeline';
         } elseif ($page === 'auftraege-pipeline') {
             header('Location: /app', true, 302);
@@ -9648,17 +9648,17 @@ switch ($path) {
                     . '&frist=' . rawurlencode($due);
                 $redirect = $base;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
                 } elseif (!OrderJobScheduleMoveService::moduleOn()) {
-                    Flash::set('error', 'Der Zeitplan ist ausgeschaltet.');
+                    Flash::set('error', OrderUiText::message('Der Zeitplan ist ausgeschaltet.'));
                 } elseif (!OrderJobScheduleMoveService::visibleTo($moveJobId, (int) $user->id, $orderScheduleOwnLocked)) {
-                    Flash::set('error', 'Auftrag nicht gefunden.');
+                    Flash::set('error', OrderUiText::message('Auftrag nicht gefunden.'));
                 } elseif (isset($_POST['order_job_schedule_move_preview'])) {
                     try {
                         OrderJobScheduleMoveService::previewJob($moveJobId, $start, $due);
                         $redirect = $formRedirect . '&zeigen=1';
                     } catch (Throwable $e) {
-                        Flash::set('error', $e->getMessage());
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
                         $redirect = $formRedirect;
                     }
                 } else {
@@ -9670,9 +9670,9 @@ switch ($path) {
                             (string) ($_POST['schedule_move_confirmed'] ?? '') === '1',
                             (int) $user->id
                         );
-                        Flash::set('success', 'Balken verschoben.');
+                        Flash::set('success', OrderUiText::message('Balken verschoben.'));
                     } catch (Throwable $e) {
-                        Flash::set('error', $e->getMessage());
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
                         $redirect = $formRedirect . '&zeigen=1';
                     }
                 }
@@ -9706,7 +9706,7 @@ switch ($path) {
                 );
             }
             $contentTemplate = 'modules/auftraege-zeitplan';
-            $title = 'Zeitplan';
+            $title = OrderUiText::shown('Zeitplan');
             $currentPage = 'auftraege-zeitplan';
         } elseif ($page === 'auftraege-zeitplan') {
             header('Location: /app', true, 302);
@@ -11134,8 +11134,8 @@ switch ($path) {
             $voucherDraftFilter = '';
             $contentTemplate = 'modules/buchhaltung-belege';
             $title = $belegeFocus === VoucherBelegeBoard::FOCUS_DIENSTLEISTUNGEN
-                ? 'Auftrag/Angebot'
-                : 'Belege';
+                ? OrderUiText::shown('Auftrag/Angebot')
+                : OrderUiText::shown('Belege');
             $currentPage = 'buchhaltung-belege';
         } elseif ($page === 'buchhaltung-belege') {
             header('Location: /app', true, 302);

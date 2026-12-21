@@ -116,7 +116,7 @@ assertAb16c(substr_count($jobService, 'OrderJobAcceptanceService::beginPassage')
 
 $view = (string) file_get_contents($root . '/views/modules/auftrag.php');
 assertAb16c(str_contains($view, 'OrderJobAcceptanceService::moduleOn'), 'Akte zeigt die Abnahme nur beim Baustein');
-assertAb16c(str_contains($view, 'dg-subsection-title">Abnahme'), 'Akte hat den Abschnitt Abnahme');
+assertAb16c(str_contains($view, "OrderUiText::e('Abnahme')") || str_contains($view, 'dg-subsection-title">Abnahme'), 'Akte hat den Abschnitt Abnahme');
 assertAb16c(str_contains($view, 'name="acceptance_item_label"'), 'Akte ergänzt ein Zusatzkriterium');
 assertAb16c(str_contains($view, 'name="order_job_acceptance_save"'), 'Akte speichert das Zusatzkriterium');
 assertAb16c(str_contains($view, 'class="dg-form"'), 'Zusatzformular nutzt dg-form');

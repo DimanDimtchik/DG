@@ -32,7 +32,7 @@ $statusLabel = $statusKey !== ''
     : trim((string) ($file['status_label'] ?? ''));
 $contactId = (int) ($file['contact_id'] ?? 0);
 $jobId = (int) ($file['id'] ?? 0);
-$heading = $title !== '' ? $title : ($number !== '' ? $number : 'Auftrag');
+$heading = $title !== '' ? $title : ($number !== '' ? $number : OrderUiText::shown('Auftrag'));
 $orderJobUser = ($user ?? null) instanceof User
     ? $user
     : (class_exists('AuthService') ? AuthService::user() : null);
@@ -133,8 +133,8 @@ $orderJobMilestoneRows = $showMilestones ? OrderJobMilestoneService::listForJob(
 $orderJobMilestoneBilling = $showMilestones
     ? OrderJobMilestoneService::billingForJob($jobId)
     : [
-        'partial' => ['exists' => false, 'label' => 'nicht vorhanden', 'vouchers' => []],
-        'final' => ['exists' => false, 'label' => 'nicht vorhanden', 'vouchers' => []],
+        'partial' => ['exists' => false, 'label' => OrderUiText::shown('nicht vorhanden'), 'vouchers' => []],
+        'final' => ['exists' => false, 'label' => OrderUiText::shown('nicht vorhanden'), 'vouchers' => []],
     ];
 $orderJobResult = $showResult && $jobId > 0 ? OrderJobResultService::forJob($jobId) : null;
 $fmtMoney = static function (float $amount): string {
@@ -154,70 +154,70 @@ $fmtDateTime = static function (string $iso): string {
     <div>
       <?php View::partial('partials/back-nav', [
           'href' => '/app?page=auftraege',
-          'label' => 'Zurück zu Aufträgen',
+          'label' => OrderUiText::shown('Zurück zu Aufträgen'),
       ]); ?>
       <h1 class="dg-page-title"><?= View::escape($heading) ?></h1>
-      <p class="dg-lead">Kopf, Kunde, Frist, Stand und Belege dieses Auftrags.</p>
+      <p class="dg-lead"><?= OrderUiText::e('Kopf, Kunde, Frist, Stand und Belege dieses Auftrags.') ?></p>
     </div>
     <?php if ($canOpenContact && $contactId > 0 && $file !== []) : ?>
       <div class="dg-toolbar">
-        <a class="dg-button" href="/app?page=kontakte&amp;action=view&amp;id=<?= $contactId ?>">Kontakt öffnen</a>
+        <a class="dg-button" href="/app?page=kontakte&amp;action=view&amp;id=<?= $contactId ?>"><?= OrderUiText::e('Kontakt öffnen') ?></a>
       </div>
     <?php endif; ?>
   </header>
 
   <?php if (empty($dbConnected)) : ?>
     <div class="dg-flash dg-flash--warning">
-      Datenbank nicht verbunden.
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a>
+      <?= OrderUiText::e('Datenbank nicht verbunden.') ?>
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= OrderUiText::e('Einstellungen → Datenbank') ?></a>
     </div>
   <?php elseif ($file === []) : ?>
-    <div class="dg-flash dg-flash--warning">Auftrag nicht gefunden.</div>
+    <div class="dg-flash dg-flash--warning"><?= OrderUiText::e('Auftrag nicht gefunden.') ?></div>
   <?php else : ?>
     <div class="dg-stack">
       <section class="dg-panel">
-        <h2 class="dg-subsection-title">Vorgang</h2>
+        <h2 class="dg-subsection-title"><?= OrderUiText::e('Vorgang') ?></h2>
         <dl class="dg-dl">
-          <dt>Nummer</dt>
+          <dt><?= OrderUiText::e('Nummer') ?></dt>
           <dd><?= View::escape($number !== '' ? $number : '—') ?></dd>
-          <dt>Kunde</dt>
+          <dt><?= OrderUiText::e('Kunde') ?></dt>
           <dd><?= View::escape($customer !== '' ? $customer : '—') ?></dd>
-          <dt>Stand</dt>
-          <dd><?= View::escape($statusLabel !== '' ? $statusLabel : '—') ?></dd>
-          <dt>Frist</dt>
+          <dt><?= OrderUiText::e('Stand') ?></dt>
+          <dd><?= View::escape($statusLabel !== '' ? OrderUiText::statusLabel($statusKey, $statusLabel) : '—') ?></dd>
+          <dt><?= OrderUiText::e('Frist') ?></dt>
           <dd><?= View::escape($fmtDate((string) ($file['due_date'] ?? ''))) ?></dd>
-          <dt>Verantwortlich</dt>
+          <dt><?= OrderUiText::e('Verantwortlich') ?></dt>
           <dd><?= View::escape($owner !== '' ? $owner : '—') ?></dd>
         </dl>
       </section>
 
       <?php if ($showSchedule) : ?>
         <section class="dg-panel">
-          <h2 class="dg-subsection-title">Zeitraum</h2>
-          <p class="dg-field-hint">Beginn und eigene Frist planen die Bearbeitung. Das Lieferdatum am Beleg bleibt. Ein leerer Beginn wird nicht ergänzt.</p>
+          <h2 class="dg-subsection-title"><?= OrderUiText::e('Zeitraum') ?></h2>
+          <p class="dg-field-hint"><?= OrderUiText::e('Beginn und eigene Frist planen die Bearbeitung. Das Lieferdatum am Beleg bleibt. Ein leerer Beginn wird nicht ergänzt.') ?></p>
           <?php if (!is_array($orderJobSchedule)) : ?>
-            <p class="dg-field-hint">Der Zeitraum ist noch nicht lesbar.</p>
+            <p class="dg-field-hint"><?= OrderUiText::e('Der Zeitraum ist noch nicht lesbar.') ?></p>
           <?php else : ?>
             <?php
               $scheduleHint = trim((string) ($orderJobSchedule['hint'] ?? ''));
               $scheduleShape = (string) ($orderJobSchedule['shape'] ?? '');
               $scheduleShapeLabel = $scheduleShape === 'bar'
-                  ? 'Balken von Beginn bis Frist'
-                  : ($scheduleShape === 'marker' ? 'Marke am Fristtag' : 'ohne Balken');
+                  ? OrderUiText::shown('Balken von Beginn bis Frist')
+                  : ($scheduleShape === 'marker' ? OrderUiText::shown('Marke am Fristtag') : OrderUiText::shown('ohne Balken'));
             ?>
             <dl class="dg-dl">
-              <dt>Darstellung</dt>
+              <dt><?= OrderUiText::e('Darstellung') ?></dt>
               <dd><?= View::escape($scheduleShapeLabel) ?></dd>
-              <dt>Beginn</dt>
+              <dt><?= OrderUiText::e('Beginn') ?></dt>
               <dd><?= View::escape($fmtDate((string) ($orderJobSchedule['start_date'] ?? ''))) ?></dd>
-              <dt>Wirksame Frist</dt>
+              <dt><?= OrderUiText::e('Wirksame Frist') ?></dt>
               <dd><?= View::escape($fmtDate((string) ($orderJobSchedule['due_date'] ?? ''))) ?></dd>
             </dl>
             <?php if ($scheduleHint !== '') : ?>
-              <p class="dg-field-hint"><?= View::escape($scheduleHint) ?></p>
+              <p class="dg-field-hint"><?= View::escape(OrderUiText::message($scheduleHint)) ?></p>
             <?php endif; ?>
             <?php if (!empty($orderJobSchedule['overdue'])) : ?>
-              <p class="dg-field-hint dg-field-hint--warn"><?= View::escape((string) ($orderJobSchedule['overdue_label'] ?? 'überfällig')) ?></p>
+              <p class="dg-field-hint dg-field-hint--warn"><?= View::escape(OrderUiText::shown((string) (($orderJobSchedule['overdue_label'] ?? '') !== '' ? $orderJobSchedule['overdue_label'] : 'überfällig'))) ?></p>
             <?php endif; ?>
             <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>">
               <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -225,19 +225,19 @@ $fmtDateTime = static function (string $iso): string {
               <input type="hidden" name="order_job_schedule_save" value="1">
               <div class="dg-form-grid">
                 <label class="dg-field">
-                  <span>Beginn</span>
+                  <span><?= OrderUiText::e('Beginn') ?></span>
                   <input type="date" name="start_date" value="<?= View::escape((string) ($orderJobSchedule['start_date'] ?? '')) ?>">
                 </label>
                 <label class="dg-field">
-                  <span>Eigene Frist</span>
+                  <span><?= OrderUiText::e('Eigene Frist') ?></span>
                   <input type="date" name="due_date" value="<?= View::escape((string) ($orderJobSchedule['own_due_date'] ?? '')) ?>">
                 </label>
               </div>
-              <p class="dg-field-hint">Ohne eigene Frist gilt das Lieferdatum des Kopfbelegs. Leere Felder bleiben leer.</p>
+              <p class="dg-field-hint"><?= OrderUiText::e('Ohne eigene Frist gilt das Lieferdatum des Kopfbelegs. Leere Felder bleiben leer.') ?></p>
               <div class="dg-form-actions">
-                <button type="submit" class="dg-button dg-button--primary">Zeitraum speichern</button>
+                <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Zeitraum speichern') ?></button>
                 <?php if (in_array((string) ($orderJobSchedule['shape'] ?? ''), ['bar', 'marker'], true)) : ?>
-                  <a class="dg-button" href="/app?page=auftrag&amp;id=<?= $jobId ?>&amp;verschieben=vorgang">Balken verschieben</a>
+                  <a class="dg-button" href="/app?page=auftrag&amp;id=<?= $jobId ?>&amp;verschieben=vorgang"><?= OrderUiText::e('Balken verschieben') ?></a>
                 <?php endif; ?>
               </div>
             </form>
@@ -267,8 +267,8 @@ $fmtDateTime = static function (string $iso): string {
 
       <?php if ($showDispatch) : ?>
         <section class="dg-panel">
-          <h2 class="dg-subsection-title">Einsatz</h2>
-          <p class="dg-field-hint">Termin und Person kommen aus dem Terminkalender. Der Kalender bleibt die Quelle.</p>
+          <h2 class="dg-subsection-title"><?= OrderUiText::e('Einsatz') ?></h2>
+          <p class="dg-field-hint"><?= OrderUiText::e('Termin und Person kommen aus dem Terminkalender. Der Kalender bleibt die Quelle.') ?></p>
           <?php
             $dispatchAbsence = false;
             foreach ($orderJobDispatchRows as $dispatchRow) {
@@ -279,7 +279,7 @@ $fmtDateTime = static function (string $iso): string {
             }
           ?>
           <?php if ($dispatchAbsence) : ?>
-            <p class="dg-field-hint dg-field-hint--warn">Eine Person ist am Einsatztag abwesend. Der Termin bleibt, bis er im Kalender geändert wird.</p>
+            <p class="dg-field-hint dg-field-hint--warn"><?= OrderUiText::e('Eine Person ist am Einsatztag abwesend. Der Termin bleibt, bis er im Kalender geändert wird.') ?></p>
           <?php endif; ?>
           <?php
             $dispatchCanOpen = $orderJobCanOpenCalendar;
@@ -287,7 +287,7 @@ $fmtDateTime = static function (string $iso): string {
                 [
                     [
                         'key' => 'slot_label',
-                        'label' => 'Termin',
+                        'label' => OrderUiText::shown('Termin'),
                         'cell' => static function (array $row): string {
                             $label = trim((string) ($row['slot_label'] ?? ''));
 
@@ -296,7 +296,7 @@ $fmtDateTime = static function (string $iso): string {
                     ],
                     [
                         'key' => 'person',
-                        'label' => 'Person',
+                        'label' => OrderUiText::shown('Person'),
                         'cell' => static function (array $row): string {
                             $person = trim((string) ($row['person'] ?? ''));
 
@@ -305,26 +305,26 @@ $fmtDateTime = static function (string $iso): string {
                     ],
                     [
                         'key' => 'status_label',
-                        'label' => 'Stand',
+                        'label' => OrderUiText::shown('Stand'),
                         'cell' => static function (array $row): string {
                             $label = trim((string) ($row['status_label'] ?? ''));
 
-                            return View::escape($label !== '' ? $label : '—');
+                            return View::escape($label !== '' ? OrderUiText::shown($label) : '—');
                         },
                     ],
                     [
                         'key' => 'absence_hint',
-                        'label' => 'Hinweis',
+                        'label' => OrderUiText::shown('Hinweis'),
                         'cell' => static function (array $row): string {
                             $hint = trim((string) ($row['absence_hint'] ?? ''));
 
-                            return View::escape($hint !== '' ? $hint : '—');
+                            return View::escape($hint !== '' ? OrderUiText::message($hint) : '—');
                         },
                     ],
                 ],
                 $orderJobDispatchRows,
                 null,
-                'Noch kein Termin zu diesem Kunden im Kalender.',
+                OrderUiText::shown('Noch kein Termin zu diesem Kunden im Kalender.'),
                 false,
                 static function (array $row) use ($dispatchCanOpen): string {
                     $bookingId = (int) ($row['id'] ?? 0);
@@ -333,7 +333,7 @@ $fmtDateTime = static function (string $iso): string {
                     }
 
                     return CrmDataTable::actionButton(
-                        'Termin öffnen',
+                        OrderUiText::shown('Termin öffnen'),
                         '/app?page=terminkalender&action=view&id=' . $bookingId
                     );
                 }
@@ -351,40 +351,40 @@ $fmtDateTime = static function (string $iso): string {
           $resultComplete = array_key_exists('result_amount', $orderJobResult) && $orderJobResult['result_amount'] !== null;
         ?>
         <section class="dg-panel">
-          <h2 class="dg-subsection-title">Auftragsergebnis</h2>
-          <p class="dg-field-hint">Nachkalkulation, keine Buchung. Betriebswirtschaftlich, nicht die Umsatzsteuer-Voranmeldung.</p>
+          <h2 class="dg-subsection-title"><?= OrderUiText::e('Auftragsergebnis') ?></h2>
+          <p class="dg-field-hint"><?= OrderUiText::e('Nachkalkulation, keine Buchung. Betriebswirtschaftlich, nicht die Umsatzsteuer-Voranmeldung.') ?></p>
           <dl class="dg-dl">
-            <dt>Umsatz netto</dt>
+            <dt><?= OrderUiText::e('Umsatz netto') ?></dt>
             <dd><?= View::escape($fmtMoney((float) ($orderJobResult['revenue'] ?? 0))) ?></dd>
-            <dt>Material</dt>
-            <dd><?= View::escape((string) ($orderJobResult['material_label'] ?? OrderJobResultService::NOT_RECORDED)) ?></dd>
-            <dt>Personalkosten</dt>
-            <dd><?= View::escape((string) ($orderJobResult['labor_label'] ?? OrderJobResultService::NOT_RECORDED)) ?></dd>
+            <dt><?= OrderUiText::e('Material') ?></dt>
+            <dd><?= View::escape(OrderUiText::shown((string) ($orderJobResult['material_label'] ?? OrderJobResultService::NOT_RECORDED))) ?></dd>
+            <dt><?= OrderUiText::e('Personalkosten') ?></dt>
+            <dd><?= View::escape(OrderUiText::shown((string) ($orderJobResult['labor_label'] ?? OrderJobResultService::NOT_RECORDED))) ?></dd>
             <?php if (!empty($orderJobResult['machine_visible'])) : ?>
-              <dt>Maschinenkosten</dt>
-              <dd><?= View::escape((string) ($orderJobResult['machine_label'] ?? OrderJobResultService::NOT_RECORDED)) ?></dd>
+              <dt><?= OrderUiText::e('Maschinenkosten') ?></dt>
+              <dd><?= View::escape(OrderUiText::shown((string) ($orderJobResult['machine_label'] ?? OrderJobResultService::NOT_RECORDED))) ?></dd>
             <?php endif; ?>
-            <dt>Auftragsergebnis</dt>
-            <dd><?= View::escape((string) ($orderJobResult['result_label'] ?? OrderJobResultService::INCOMPLETE)) ?></dd>
+            <dt><?= OrderUiText::e('Auftragsergebnis') ?></dt>
+            <dd><?= View::escape(OrderUiText::shown((string) ($orderJobResult['result_label'] ?? OrderJobResultService::INCOMPLETE))) ?></dd>
           </dl>
           <?php if (!$resultComplete) : ?>
-            <p class="dg-field-hint">Fehlende Kosten zählen nicht als null. Das Ergebnis bleibt offen, solange eine angezeigte Kostenart nicht erfasst ist.</p>
+            <p class="dg-field-hint"><?= OrderUiText::e('Fehlende Kosten zählen nicht als null. Das Ergebnis bleibt offen, solange eine angezeigte Kostenart nicht erfasst ist.') ?></p>
           <?php endif; ?>
           <?php
             CrmDataTable::make(
                 [
                     [
                         'key' => 'kind_label',
-                        'label' => 'Beleg',
+                        'label' => OrderUiText::shown('Beleg'),
                         'cell' => static function (array $line): string {
                             $kindLabel = trim((string) ($line['kind_label'] ?? ''));
 
-                            return View::escape($kindLabel !== '' ? $kindLabel : 'Beleg');
+                            return View::escape($kindLabel !== '' ? OrderUiText::shown($kindLabel) : OrderUiText::shown('Beleg'));
                         },
                     ],
                     [
                         'key' => 'number',
-                        'label' => 'Nummer',
+                        'label' => OrderUiText::shown('Nummer'),
                         'cell' => static function (array $line): string {
                             $lineNumber = trim((string) ($line['number'] ?? ''));
 
@@ -393,7 +393,7 @@ $fmtDateTime = static function (string $iso): string {
                     ],
                     [
                         'key' => 'signed_net',
-                        'label' => 'Netto',
+                        'label' => OrderUiText::shown('Netto'),
                         'num' => true,
                         'cell' => static function (array $line) use ($fmtMoney): string {
                             return View::escape($fmtMoney((float) ($line['signed_net'] ?? 0)));
@@ -402,7 +402,7 @@ $fmtDateTime = static function (string $iso): string {
                 ],
                 $revenueLines,
                 null,
-                'Noch kein gebuchter Umsatz.',
+                OrderUiText::shown('Noch kein gebuchter Umsatz.'),
                 false,
                 static function (array $line) use ($canOpenVoucher): string {
                     $voucherId = (int) ($line['id'] ?? 0);
@@ -411,57 +411,57 @@ $fmtDateTime = static function (string $iso): string {
                     }
 
                     return CrmDataTable::actionButton(
-                        'Öffnen',
+                        OrderUiText::shown('Öffnen'),
                         '/app?page=buchhaltung-beleg-form&action=edit&id=' . $voucherId
                     );
                 }
             )->render();
           ?>
           <?php if ($materialLines !== []) : ?>
-            <h3 class="dg-subsection-title">Material</h3>
+            <h3 class="dg-subsection-title"><?= OrderUiText::e('Material') ?></h3>
             <?php
               CrmDataTable::make(
                   [
                       [
                           'key' => 'article',
-                          'label' => 'Artikel',
+                          'label' => OrderUiText::shown('Artikel'),
                           'cell' => static function (array $line): string {
                               $article = trim((string) ($line['article'] ?? ''));
 
-                              return View::escape($article !== '' ? $article : 'Artikel');
+                              return View::escape($article !== '' ? $article : OrderUiText::shown('Artikel'));
                           },
                       ],
                       [
                           'key' => 'quantity_label',
-                          'label' => 'Menge',
+                          'label' => OrderUiText::shown('Menge'),
                           'cell' => static function (array $line): string {
                               return View::escape((string) ($line['quantity_label'] ?? '—'));
                           },
                       ],
                       [
                           'key' => 'valuation_label',
-                          'label' => 'Bewertung',
+                          'label' => OrderUiText::shown('Bewertung'),
                           'num' => true,
                           'cell' => static function (array $line): string {
-                              return View::escape((string) ($line['valuation_label'] ?? OrderJobResultService::NOT_RECORDED));
+                              return View::escape(OrderUiText::shown((string) ($line['valuation_label'] ?? OrderJobResultService::NOT_RECORDED)));
                           },
                       ],
                   ],
                   $materialLines,
                   null,
-                  'Kein Material zugeordnet.',
+                  OrderUiText::shown('Kein Material zugeordnet.'),
                   false
               )->render();
             ?>
           <?php endif; ?>
           <?php if ($laborLines !== []) : ?>
-            <h3 class="dg-subsection-title">Stunden</h3>
+            <h3 class="dg-subsection-title"><?= OrderUiText::e('Stunden') ?></h3>
             <?php
               CrmDataTable::make(
                   [
                       [
                           'key' => 'person',
-                          'label' => 'Person',
+                          'label' => OrderUiText::shown('Person'),
                           'cell' => static function (array $line): string {
                               $person = trim((string) ($line['person'] ?? ''));
 
@@ -470,43 +470,43 @@ $fmtDateTime = static function (string $iso): string {
                       ],
                       [
                           'key' => 'work_date',
-                          'label' => 'Datum',
+                          'label' => OrderUiText::shown('Datum'),
                           'cell' => static function (array $line) use ($fmtDate): string {
                               return View::escape($fmtDate((string) ($line['work_date'] ?? '')));
                           },
                       ],
                       [
                           'key' => 'hours_label',
-                          'label' => 'Stunden',
+                          'label' => OrderUiText::shown('Stunden'),
                           'cell' => static function (array $line): string {
-                              return View::escape((string) ($line['hours_label'] ?? '—'));
+                              return View::escape(OrderUiText::message((string) ($line['hours_label'] ?? '—')));
                           },
                       ],
                   ],
                   $laborLines,
                   null,
-                  'Keine Stunden zugeordnet.',
+                  OrderUiText::shown('Keine Stunden zugeordnet.'),
                   false
               )->render();
             ?>
           <?php endif; ?>
           <?php if (!empty($orderJobResult['machine_visible']) && $machineLines !== []) : ?>
-            <h3 class="dg-subsection-title">Maschinenkosten</h3>
+            <h3 class="dg-subsection-title"><?= OrderUiText::e('Maschinenkosten') ?></h3>
             <?php
               CrmDataTable::make(
                   [
                       [
                           'key' => 'label',
-                          'label' => 'Maschine',
+                          'label' => OrderUiText::shown('Maschine'),
                           'cell' => static function (array $line): string {
                               $label = trim((string) ($line['label'] ?? ''));
 
-                              return View::escape($label !== '' ? $label : 'Maschine');
+                              return View::escape($label !== '' ? $label : OrderUiText::shown('Maschine'));
                           },
                       ],
                       [
                           'key' => 'hours',
-                          'label' => 'Stunden',
+                          'label' => OrderUiText::shown('Stunden'),
                           'cell' => static function (array $line): string {
                               return View::escape((string) ($line['hours'] ?? '—'));
                           },
@@ -514,7 +514,7 @@ $fmtDateTime = static function (string $iso): string {
                   ],
                   $machineLines,
                   null,
-                  'Keine Maschine zugeordnet.',
+                  OrderUiText::shown('Keine Maschine zugeordnet.'),
                   false
               )->render();
             ?>
@@ -523,13 +523,13 @@ $fmtDateTime = static function (string $iso): string {
       <?php endif; ?>
 
       <section class="dg-panel">
-        <h2 class="dg-subsection-title">Stand ändern</h2>
-        <p class="dg-field-hint">Der Belegstatus in der Buchhaltung bleibt unverändert. Der Wechsel bucht nicht.</p>
+        <h2 class="dg-subsection-title"><?= OrderUiText::e('Stand ändern') ?></h2>
+        <p class="dg-field-hint"><?= OrderUiText::e('Der Belegstatus in der Buchhaltung bleibt unverändert. Der Wechsel bucht nicht.') ?></p>
         <?php if ($acceptanceBlocksChange) : ?>
-          <p class="dg-field-hint dg-field-hint--warn"><?= View::escape(OrderJobService::acceptanceBlockMessage()) ?> Abbruch bleibt möglich.</p>
+          <p class="dg-field-hint dg-field-hint--warn"><?= View::escape(OrderUiText::shown(OrderJobService::acceptanceBlockMessage())) ?> <?= OrderUiText::e('Abbruch bleibt möglich.') ?></p>
         <?php endif; ?>
         <?php if ($nextStatuses === []) : ?>
-          <p class="dg-field-hint">Für diesen Stand gibt es keinen weiteren Wechsel.</p>
+          <p class="dg-field-hint"><?= OrderUiText::e('Für diesen Stand gibt es keinen weiteren Wechsel.') ?></p>
         <?php else : ?>
           <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>">
             <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -537,37 +537,37 @@ $fmtDateTime = static function (string $iso): string {
             <input type="hidden" name="order_job_status_save" value="1">
             <div class="dg-form-grid">
               <label class="dg-field">
-                <span>Neuer Stand</span>
+                <span><?= OrderUiText::e('Neuer Stand') ?></span>
                 <select name="fulfillment_status" required>
                   <?php foreach ($nextStatuses as $key => $label) : ?>
-                    <option value="<?= View::escape((string) $key) ?>"><?= View::escape((string) $label) ?></option>
+                    <option value="<?= View::escape((string) $key) ?>"><?= View::escape(OrderUiText::shown((string) $label)) ?></option>
                   <?php endforeach; ?>
                 </select>
               </label>
             </div>
             <div class="dg-form-actions">
-              <button type="submit" class="dg-button dg-button--primary">Stand speichern</button>
+              <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Stand speichern') ?></button>
             </div>
           </form>
         <?php endif; ?>
       </section>
 
       <section class="dg-panel">
-        <h2 class="dg-subsection-title">Historie</h2>
-        <p class="dg-field-hint">Jeder Standwechsel bleibt mit Person und Zeitpunkt lesbar.</p>
+        <h2 class="dg-subsection-title"><?= OrderUiText::e('Historie') ?></h2>
+        <p class="dg-field-hint"><?= OrderUiText::e('Jeder Standwechsel bleibt mit Person und Zeitpunkt lesbar.') ?></p>
         <?php
           CrmDataTable::make(
               [
                   [
                       'key' => 'created_at',
-                      'label' => 'Wann',
+                      'label' => OrderUiText::shown('Wann'),
                       'cell' => static function (array $row) use ($fmtDateTime): string {
                           return View::escape($fmtDateTime((string) ($row['created_at'] ?? '')));
                       },
                   ],
                   [
                       'key' => 'actor',
-                      'label' => 'Wer',
+                      'label' => OrderUiText::shown('Wer'),
                       'cell' => static function (array $row): string {
                           $actor = trim((string) ($row['actor'] ?? ''));
 
@@ -576,26 +576,26 @@ $fmtDateTime = static function (string $iso): string {
                   ],
                   [
                       'key' => 'from_label',
-                      'label' => 'Von',
+                      'label' => OrderUiText::shown('Von'),
                       'cell' => static function (array $row): string {
                           $from = trim((string) ($row['from_label'] ?? ''));
 
-                          return View::escape($from !== '' ? $from : '—');
+                          return View::escape($from !== '' ? OrderUiText::shown($from) : '—');
                       },
                   ],
                   [
                       'key' => 'to_label',
-                      'label' => 'Nach',
+                      'label' => OrderUiText::shown('Nach'),
                       'cell' => static function (array $row): string {
                           $to = trim((string) ($row['to_label'] ?? ''));
 
-                          return View::escape($to !== '' ? $to : '—');
+                          return View::escape($to !== '' ? OrderUiText::shown($to) : '—');
                       },
                   ],
               ],
               $history,
               null,
-              'Noch keine Änderung.',
+              OrderUiText::shown('Noch keine Änderung.'),
               false
           )->render();
         ?>
@@ -603,30 +603,30 @@ $fmtDateTime = static function (string $iso): string {
 
       <?php if ($showTime) : ?>
         <section class="dg-panel">
-          <h2 class="dg-subsection-title">Stunden</h2>
-          <p class="dg-field-hint">Die Stempeluhr bleibt unverändert. Die Zuordnung ist eine eigene Zeile am Auftrag.</p>
+          <h2 class="dg-subsection-title"><?= OrderUiText::e('Stunden') ?></h2>
+          <p class="dg-field-hint"><?= OrderUiText::e('Die Stempeluhr bleibt unverändert. Die Zuordnung ist eine eigene Zeile am Auftrag.') ?></p>
           <dl class="dg-dl">
-            <dt>Stunden</dt>
-            <dd><?= View::escape($orderJobTimeMinutes > 0 ? OrderJobTimeService::hoursLabel($orderJobTimeMinutes) : '—') ?></dd>
-            <dt>Personalkosten</dt>
-            <dd><?= View::escape($orderJobLaborLabel) ?></dd>
+            <dt><?= OrderUiText::e('Stunden') ?></dt>
+            <dd><?= View::escape($orderJobTimeMinutes > 0 ? OrderUiText::message(OrderJobTimeService::hoursLabel($orderJobTimeMinutes)) : '—') ?></dd>
+            <dt><?= OrderUiText::e('Personalkosten') ?></dt>
+            <dd><?= View::escape(OrderUiText::shown($orderJobLaborLabel)) ?></dd>
           </dl>
           <?php if ($orderJobLaborLabel === OrderJobTimeService::NOT_RECORDED) : ?>
-            <p class="dg-field-hint">Ohne Kalkulationssatz oder ohne Stunden bleiben die Personalkosten nicht erfasst. Fehlende Kosten zählen nicht als null.</p>
+            <p class="dg-field-hint"><?= OrderUiText::e('Ohne Kalkulationssatz oder ohne Stunden bleiben die Personalkosten nicht erfasst. Fehlende Kosten zählen nicht als null.') ?></p>
           <?php endif; ?>
           <?php
             CrmDataTable::make(
                 [
                     [
                         'key' => 'work_date',
-                        'label' => 'Datum',
+                        'label' => OrderUiText::shown('Datum'),
                         'cell' => static function (array $row) use ($fmtDate): string {
                             return View::escape($fmtDate((string) ($row['work_date'] ?? '')));
                         },
                     ],
                     [
                         'key' => 'person',
-                        'label' => 'Person',
+                        'label' => OrderUiText::shown('Person'),
                         'cell' => static function (array $row): string {
                             $person = trim((string) ($row['person'] ?? ''));
 
@@ -635,16 +635,16 @@ $fmtDateTime = static function (string $iso): string {
                     ],
                     [
                         'key' => 'hours_label',
-                        'label' => 'Dauer',
+                        'label' => OrderUiText::shown('Dauer'),
                         'cell' => static function (array $row): string {
                             $minutes = (int) ($row['minutes'] ?? 0);
 
-                            return View::escape($minutes > 0 ? $minutes . ' Min. · ' . (string) ($row['hours_label'] ?? '') : '—');
+                            return View::escape($minutes > 0 ? $minutes . ' ' . OrderUiText::shown('Min.') . ' · ' . OrderUiText::message((string) ($row['hours_label'] ?? '')) : '—');
                         },
                     ],
                     [
                         'key' => 'note',
-                        'label' => 'Notiz',
+                        'label' => OrderUiText::shown('Notiz'),
                         'cell' => static function (array $row): string {
                             $note = trim((string) ($row['note'] ?? ''));
 
@@ -654,12 +654,12 @@ $fmtDateTime = static function (string $iso): string {
                 ],
                 $orderJobTimeRows,
                 null,
-                'Noch keine Stunden an diesem Auftrag.',
+                OrderUiText::shown('Noch keine Stunden an diesem Auftrag.'),
                 false
             )->render();
           ?>
           <?php if ($orderJobTimeStaff === []) : ?>
-            <p class="dg-field-hint">Keine Person der Zeiterfassung gefunden. Stunden lassen sich erst zuordnen, wenn ein Mitarbeiterkontakt vorhanden ist.</p>
+            <p class="dg-field-hint"><?= OrderUiText::e('Keine Person der Zeiterfassung gefunden. Stunden lassen sich erst zuordnen, wenn ein Mitarbeiterkontakt vorhanden ist.') ?></p>
           <?php else : ?>
             <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>">
               <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -667,39 +667,39 @@ $fmtDateTime = static function (string $iso): string {
               <input type="hidden" name="order_job_time_save" value="1">
               <div class="dg-form-grid">
                 <label class="dg-field">
-                  <span>Person</span>
+                  <span><?= OrderUiText::e('Person') ?></span>
                   <select name="contact_id" required>
-                    <option value="">Bitte wählen</option>
+                    <option value=""><?= OrderUiText::e('Bitte wählen') ?></option>
                     <?php foreach ($orderJobTimeStaff as $staff) : ?>
                       <option value="<?= (int) ($staff['id'] ?? 0) ?>"><?= View::escape((string) ($staff['label'] ?? '')) ?></option>
                     <?php endforeach; ?>
                   </select>
                 </label>
                 <label class="dg-field">
-                  <span>Datum</span>
+                  <span><?= OrderUiText::e('Datum') ?></span>
                   <input type="date" name="work_date" value="<?= View::escape(date('Y-m-d')) ?>" required>
                 </label>
                 <label class="dg-field">
-                  <span>Minuten</span>
+                  <span><?= OrderUiText::e('Minuten') ?></span>
                   <input class="dg-input--sm" type="number" name="minutes" min="1" max="1440" step="1" required>
                 </label>
                 <label class="dg-field dg-field--wide">
-                  <span>Notiz</span>
+                  <span><?= OrderUiText::e('Notiz') ?></span>
                   <input type="text" name="note" maxlength="500">
                 </label>
                 <label class="dg-field dg-field--wide">
-                  <span>Stempelereignis</span>
+                  <span><?= OrderUiText::e('Stempelereignis') ?></span>
                   <select name="time_clock_event_id">
-                    <option value="0">Kein Bezug</option>
+                    <option value="0"><?= OrderUiText::e('Kein Bezug') ?></option>
                     <?php foreach ($orderJobTimeStamps as $stamp) : ?>
                       <option value="<?= (int) ($stamp['id'] ?? 0) ?>"><?= View::escape((string) ($stamp['label'] ?? '')) ?></option>
                     <?php endforeach; ?>
                   </select>
                 </label>
               </div>
-              <p class="dg-field-hint">Der Bezug ist optional. Er ändert den Stempel nicht.</p>
+              <p class="dg-field-hint"><?= OrderUiText::e('Der Bezug ist optional. Er ändert den Stempel nicht.') ?></p>
               <div class="dg-form-actions">
-                <button type="submit" class="dg-button dg-button--primary">Stunden speichern</button>
+                <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Stunden speichern') ?></button>
               </div>
             </form>
           <?php endif; ?>
@@ -708,21 +708,21 @@ $fmtDateTime = static function (string $iso): string {
 
       <?php if ($showMaterial) : ?>
         <section class="dg-panel">
-          <h2 class="dg-subsection-title">Material</h2>
-          <p class="dg-field-hint">Die Zuordnung hält den Einkaufspreis zum Speichern fest. Diese Maske bucht keinen Lagerabgang.</p>
+          <h2 class="dg-subsection-title"><?= OrderUiText::e('Material') ?></h2>
+          <p class="dg-field-hint"><?= OrderUiText::e('Die Zuordnung hält den Einkaufspreis zum Speichern fest. Diese Maske bucht keinen Lagerabgang.') ?></p>
           <dl class="dg-dl">
-            <dt>Material</dt>
-            <dd><?= View::escape($orderJobMaterialTotal) ?></dd>
+            <dt><?= OrderUiText::e('Material') ?></dt>
+            <dd><?= View::escape(OrderUiText::shown($orderJobMaterialTotal)) ?></dd>
           </dl>
           <?php if ($orderJobMaterialTotal === OrderJobMaterialService::NOT_RECORDED) : ?>
-            <p class="dg-field-hint">Fehlt ein Einkaufspreis, bleibt die Bewertung nicht erfasst. Fehlende Kosten zählen nicht als null.</p>
+            <p class="dg-field-hint"><?= OrderUiText::e('Fehlt ein Einkaufspreis, bleibt die Bewertung nicht erfasst. Fehlende Kosten zählen nicht als null.') ?></p>
           <?php endif; ?>
           <?php
             CrmDataTable::make(
                 [
                     [
                         'key' => 'article',
-                        'label' => 'Artikel',
+                        'label' => OrderUiText::shown('Artikel'),
                         'cell' => static function (array $row): string {
                             $article = trim((string) ($row['article'] ?? ''));
 
@@ -731,7 +731,7 @@ $fmtDateTime = static function (string $iso): string {
                     ],
                     [
                         'key' => 'quantity_label',
-                        'label' => 'Menge',
+                        'label' => OrderUiText::shown('Menge'),
                         'cell' => static function (array $row): string {
                             $qty = trim((string) ($row['quantity_label'] ?? ''));
 
@@ -740,31 +740,31 @@ $fmtDateTime = static function (string $iso): string {
                     ],
                     [
                         'key' => 'source_label',
-                        'label' => 'Quelle',
+                        'label' => OrderUiText::shown('Quelle'),
                         'cell' => static function (array $row): string {
                             $source = trim((string) ($row['source_label'] ?? ''));
 
-                            return View::escape($source !== '' ? $source : '—');
+                            return View::escape($source !== '' ? OrderUiText::shown($source) : '—');
                         },
                     ],
                     [
                         'key' => 'valuation_label',
-                        'label' => 'Bewertung',
+                        'label' => OrderUiText::shown('Bewertung'),
                         'cell' => static function (array $row): string {
                             $valuation = trim((string) ($row['valuation_label'] ?? ''));
 
-                            return View::escape($valuation !== '' ? $valuation : OrderJobMaterialService::NOT_RECORDED);
+                            return View::escape(OrderUiText::shown($valuation !== '' ? $valuation : OrderJobMaterialService::NOT_RECORDED));
                         },
                     ],
                 ],
                 $orderJobMaterialRows,
                 null,
-                'Noch kein Material an diesem Auftrag.',
+                OrderUiText::shown('Noch kein Material an diesem Auftrag.'),
                 false
             )->render();
           ?>
           <?php if ($orderJobMaterialArticles === []) : ?>
-            <p class="dg-field-hint">Kein Artikel gefunden. Material lässt sich erst zuordnen, wenn ein Artikel vorhanden ist.</p>
+            <p class="dg-field-hint"><?= OrderUiText::e('Kein Artikel gefunden. Material lässt sich erst zuordnen, wenn ein Artikel vorhanden ist.') ?></p>
           <?php else : ?>
             <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>">
               <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -772,38 +772,38 @@ $fmtDateTime = static function (string $iso): string {
               <input type="hidden" name="order_job_material_save" value="1">
               <div class="dg-form-grid">
                 <label class="dg-field dg-field--wide">
-                  <span>Artikel</span>
+                  <span><?= OrderUiText::e('Artikel') ?></span>
                   <select name="article_id" required>
-                    <option value="">Bitte wählen</option>
+                    <option value=""><?= OrderUiText::e('Bitte wählen') ?></option>
                     <?php foreach ($orderJobMaterialArticles as $article) : ?>
                       <option value="<?= (int) ($article['id'] ?? 0) ?>"><?= View::escape((string) ($article['label'] ?? '')) ?></option>
                     <?php endforeach; ?>
                   </select>
                 </label>
                 <label class="dg-field">
-                  <span>Menge</span>
+                  <span><?= OrderUiText::e('Menge') ?></span>
                   <input class="dg-input--sm" type="text" name="quantity" inputmode="decimal" required>
                 </label>
                 <label class="dg-field">
-                  <span>Quelle</span>
+                  <span><?= OrderUiText::e('Quelle') ?></span>
                   <select name="source" required>
-                    <option value="manual">Manuell</option>
-                    <option value="stock">Lager</option>
+                    <option value="manual"><?= OrderUiText::e('Manuell') ?></option>
+                    <option value="stock"><?= OrderUiText::e('Lager') ?></option>
                   </select>
                 </label>
                 <label class="dg-field dg-field--wide">
-                  <span>Lagerbewegung</span>
+                  <span><?= OrderUiText::e('Lagerbewegung') ?></span>
                   <select name="stock_movement_id">
-                    <option value="0">Kein Bezug</option>
+                    <option value="0"><?= OrderUiText::e('Kein Bezug') ?></option>
                     <?php foreach ($orderJobMaterialMovements as $movement) : ?>
                       <option value="<?= (int) ($movement['id'] ?? 0) ?>"><?= View::escape((string) ($movement['label'] ?? '')) ?></option>
                     <?php endforeach; ?>
                   </select>
                 </label>
               </div>
-              <p class="dg-field-hint">Der Bezug ist optional und nur bei Quelle Lager. Er ändert den Bestand nicht.</p>
+              <p class="dg-field-hint"><?= OrderUiText::e('Der Bezug ist optional und nur bei Quelle Lager. Er ändert den Bestand nicht.') ?></p>
               <div class="dg-form-actions">
-                <button type="submit" class="dg-button dg-button--primary">Material speichern</button>
+                <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Material speichern') ?></button>
               </div>
             </form>
           <?php endif; ?>
@@ -812,15 +812,15 @@ $fmtDateTime = static function (string $iso): string {
 
       <?php if ($showEquipment) : ?>
         <section class="dg-panel">
-          <h2 class="dg-subsection-title">Einsatzmittel</h2>
-          <p class="dg-field-hint">Fahrzeug, Gerät und Sonstiges kommen aus dem Team-Inventar. Die Zuordnung bucht nicht und ändert keinen Bestand.</p>
+          <h2 class="dg-subsection-title"><?= OrderUiText::e('Einsatzmittel') ?></h2>
+          <p class="dg-field-hint"><?= OrderUiText::e('Fahrzeug, Gerät und Sonstiges kommen aus dem Team-Inventar. Die Zuordnung bucht nicht und ändert keinen Bestand.') ?></p>
           <?php
             $equipmentJobId = $jobId;
             CrmDataTable::make(
                 [
                     [
                         'key' => 'label',
-                        'label' => 'Mittel',
+                        'label' => OrderUiText::shown('Mittel'),
                         'cell' => static function (array $row): string {
                             $label = trim((string) ($row['label'] ?? ''));
 
@@ -829,29 +829,29 @@ $fmtDateTime = static function (string $iso): string {
                     ],
                     [
                         'key' => 'start_date',
-                        'label' => 'Beginn',
+                        'label' => OrderUiText::shown('Beginn'),
                         'cell' => static function (array $row) use ($fmtDate): string {
                             return View::escape($fmtDate((string) ($row['start_date'] ?? '')));
                         },
                     ],
                     [
                         'key' => 'end_date',
-                        'label' => 'Ende',
+                        'label' => OrderUiText::shown('Ende'),
                         'cell' => static function (array $row) use ($fmtDate): string {
                             $end = trim((string) ($row['end_date'] ?? ''));
 
-                            return View::escape($end !== '' ? $fmtDate($end) : 'zugeordnet');
+                            return View::escape($end !== '' ? $fmtDate($end) : OrderUiText::shown('zugeordnet'));
                         },
                     ],
                     [
                         'key' => 'note',
-                        'label' => 'Notiz',
+                        'label' => OrderUiText::shown('Notiz'),
                         'cell' => static function (array $row): string {
                             $note = trim((string) ($row['note'] ?? ''));
                             $hint = trim((string) ($row['overlap_hint'] ?? ''));
                             $text = $note !== '' ? $note : '—';
                             if ($hint !== '') {
-                                $text .= ' · ' . $hint;
+                                $text .= ' · ' . OrderUiText::message($hint);
                             }
 
                             return View::escape($text);
@@ -860,11 +860,11 @@ $fmtDateTime = static function (string $iso): string {
                 ],
                 $orderJobEquipmentRows,
                 null,
-                'Noch kein Einsatzmittel an diesem Auftrag.',
+                OrderUiText::shown('Noch kein Einsatzmittel an diesem Auftrag.'),
                 false,
                 static function (array $row) use ($equipmentJobId): string {
                     if (empty($row['open'])) {
-                        return '<span class="dg-muted">Freigegeben</span>';
+                        return '<span class="dg-muted">' . OrderUiText::e('Freigegeben') . '</span>';
                     }
 
                     return '<form class="dg-form" method="post" action="/app?page=auftrag&amp;id=' . $equipmentJobId . '">'
@@ -872,13 +872,13 @@ $fmtDateTime = static function (string $iso): string {
                         . '<input type="hidden" name="id" value="' . $equipmentJobId . '">'
                         . '<input type="hidden" name="equipment_id" value="' . (int) ($row['id'] ?? 0) . '">'
                         . '<input type="hidden" name="order_job_equipment_release" value="1">'
-                        . '<button type="submit" class="dg-button dg-button--small">Freigeben</button>'
+                        . '<button type="submit" class="dg-button dg-button--small">' . OrderUiText::e('Freigeben') . '</button>'
                         . '</form>';
                 }
             )->render();
           ?>
           <?php if ($orderJobEquipmentOptions === []) : ?>
-            <p class="dg-field-hint">Kein Mittel im Team-Inventar gefunden. Einsatzmittel lassen sich erst zuordnen, wenn ein Team ein Fahrzeug, Gerät oder Sonstiges hat.</p>
+            <p class="dg-field-hint"><?= OrderUiText::e('Kein Mittel im Team-Inventar gefunden. Einsatzmittel lassen sich erst zuordnen, wenn ein Team ein Fahrzeug, Gerät oder Sonstiges hat.') ?></p>
           <?php else : ?>
             <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>">
               <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -886,30 +886,30 @@ $fmtDateTime = static function (string $iso): string {
               <input type="hidden" name="order_job_equipment_save" value="1">
               <div class="dg-form-grid">
                 <label class="dg-field dg-field--wide">
-                  <span>Mittel</span>
+                  <span><?= OrderUiText::e('Mittel') ?></span>
                   <select name="team_asset_id" required>
-                    <option value="">Bitte wählen</option>
+                    <option value=""><?= OrderUiText::e('Bitte wählen') ?></option>
                     <?php foreach ($orderJobEquipmentOptions as $option) : ?>
                       <option value="<?= (int) ($option['id'] ?? 0) ?>"><?= View::escape((string) ($option['label'] ?? '')) ?></option>
                     <?php endforeach; ?>
                   </select>
                 </label>
                 <label class="dg-field">
-                  <span>Beginn</span>
+                  <span><?= OrderUiText::e('Beginn') ?></span>
                   <input type="date" name="start_date" value="<?= View::escape(date('Y-m-d')) ?>" required>
                 </label>
                 <label class="dg-field">
-                  <span>Ende</span>
+                  <span><?= OrderUiText::e('Ende') ?></span>
                   <input type="date" name="end_date" value="">
                 </label>
                 <label class="dg-field dg-field--wide">
-                  <span>Notiz</span>
+                  <span><?= OrderUiText::e('Notiz') ?></span>
                   <input type="text" name="note" maxlength="500">
                 </label>
               </div>
-              <p class="dg-field-hint">Das Ende bleibt leer, solange das Mittel zugeordnet ist. Freigeben setzt das Ende. Die Zeile bleibt lesbar.</p>
+              <p class="dg-field-hint"><?= OrderUiText::e('Das Ende bleibt leer, solange das Mittel zugeordnet ist. Freigeben setzt das Ende. Die Zeile bleibt lesbar.') ?></p>
               <div class="dg-form-actions">
-                <button type="submit" class="dg-button dg-button--primary">Einsatzmittel speichern</button>
+                <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Einsatzmittel speichern') ?></button>
               </div>
             </form>
           <?php endif; ?>
@@ -922,7 +922,7 @@ $fmtDateTime = static function (string $iso): string {
           $acceptancePhotoActions = static function (array $row) use ($jobId): string {
               $photos = is_array($row['photos'] ?? null) ? $row['photos'] : [];
               if ($photos === []) {
-                  return '<span class="dg-muted">Kein Foto</span>';
+                  return '<span class="dg-muted">' . OrderUiText::e('Kein Foto') . '</span>';
               }
               $html = '';
               foreach ($photos as $photo) {
@@ -934,19 +934,19 @@ $fmtDateTime = static function (string $iso): string {
                       continue;
                   }
                   $name = trim((string) ($photo['original_name'] ?? ''));
-                  $label = $name !== '' ? $name : 'Foto';
+                  $label = $name !== '' ? $name : OrderUiText::shown('Foto');
                   $html .= CrmDataTable::actionButton(
                       $label,
                       '/app?page=auftrag&id=' . $jobId . '&download_acceptance_photo=' . $photoId
                   );
               }
 
-              return $html !== '' ? $html : '<span class="dg-muted">Kein Foto</span>';
+              return $html !== '' ? $html : '<span class="dg-muted">' . OrderUiText::e('Kein Foto') . '</span>';
           };
           $acceptanceColumns = [
               [
                   'key' => 'label',
-                  'label' => 'Bezeichnung',
+                  'label' => OrderUiText::shown('Bezeichnung'),
                   'cell' => static function (array $row): string {
                       $label = trim((string) ($row['label'] ?? ''));
 
@@ -955,29 +955,29 @@ $fmtDateTime = static function (string $iso): string {
               ],
               [
                   'key' => 'kind_label',
-                  'label' => 'Art',
+                  'label' => OrderUiText::shown('Art'),
                   'cell' => static function (array $row): string {
                       $kind = trim((string) ($row['kind_label'] ?? ''));
 
-                      return View::escape($kind !== '' ? $kind : '—');
+                      return View::escape($kind !== '' ? OrderUiText::shown($kind) : '—');
                   },
               ],
               [
                   'key' => 'status_label',
-                  'label' => 'Stand',
+                  'label' => OrderUiText::shown('Stand'),
                   'cell' => static function (array $row): string {
                       $status = trim((string) ($row['status_label'] ?? ''));
 
-                      return View::escape($status !== '' ? $status : '—');
+                      return View::escape($status !== '' ? OrderUiText::shown($status) : '—');
                   },
               ],
           ];
         ?>
         <section class="dg-panel">
-          <h2 class="dg-subsection-title">Abnahme</h2>
-          <p class="dg-field-hint">Kriterien dieses Durchgangs. Pflicht kommt aus den Einstellungen und bleibt am Durchgang. Zusatz gilt nur hier. Erfüllung braucht mindestens ein Foto. Die Abnahme bucht nicht.</p>
+          <h2 class="dg-subsection-title"><?= OrderUiText::e('Abnahme') ?></h2>
+          <p class="dg-field-hint"><?= OrderUiText::e('Kriterien dieses Durchgangs. Pflicht kommt aus den Einstellungen und bleibt am Durchgang. Zusatz gilt nur hier. Erfüllung braucht mindestens ein Foto. Die Abnahme bucht nicht.') ?></p>
           <?php if ($orderJobAcceptanceCurrent === null) : ?>
-            <p class="dg-field-hint">Für diesen Auftrag ist noch kein Durchgang angelegt.</p>
+            <p class="dg-field-hint"><?= OrderUiText::e('Für diesen Auftrag ist noch kein Durchgang angelegt.') ?></p>
           <?php else : ?>
             <?php
               $acceptanceCurrentItems = is_array($orderJobAcceptanceCurrent['items'] ?? null)
@@ -986,13 +986,13 @@ $fmtDateTime = static function (string $iso): string {
               $acceptanceCurrentStatus = trim((string) ($orderJobAcceptanceCurrent['status_label'] ?? ''));
               $acceptanceCurrentStarted = trim((string) ($orderJobAcceptanceCurrent['started_at'] ?? ''));
             ?>
-            <p class="dg-field-hint">Aktueller Durchgang: <?= View::escape($acceptanceCurrentStatus !== '' ? $acceptanceCurrentStatus : '—') ?><?php if ($acceptanceCurrentStarted !== '') : ?> · Beginn <?= View::escape($fmtDateTime($acceptanceCurrentStarted)) ?><?php endif; ?></p>
+            <p class="dg-field-hint"><?= OrderUiText::e('Aktueller Durchgang:') ?> <?= View::escape($acceptanceCurrentStatus !== '' ? OrderUiText::shown($acceptanceCurrentStatus) : '—') ?><?php if ($acceptanceCurrentStarted !== '') : ?> · <?= OrderUiText::e('Beginn') ?> <?= View::escape($fmtDateTime($acceptanceCurrentStarted)) ?><?php endif; ?></p>
             <?php
               CrmDataTable::make(
                   $acceptanceColumns,
                   $acceptanceCurrentItems,
                   null,
-                  'Noch kein Kriterium in diesem Durchgang.',
+                  OrderUiText::shown('Noch kein Kriterium in diesem Durchgang.'),
                   false,
                   $acceptancePhotoActions
               )->render();
@@ -1017,13 +1017,13 @@ $fmtDateTime = static function (string $iso): string {
                   <input type="hidden" name="order_job_acceptance_photo_save" value="1">
                   <div class="dg-form-grid">
                     <label class="dg-field dg-field--wide">
-                      <span>Weiteres Foto · <?= View::escape($acceptanceItemLabel !== '' ? $acceptanceItemLabel : 'Kriterium') ?></span>
+                      <span><?= OrderUiText::e('Weiteres Foto') ?> · <?= View::escape($acceptanceItemLabel !== '' ? $acceptanceItemLabel : OrderUiText::shown('Kriterium')) ?></span>
                       <input type="file" name="acceptance_photo" accept="<?= View::escape($acceptancePhotoAccept) ?>" required>
                     </label>
                   </div>
-                  <p class="dg-field-hint">JPEG, PNG oder WebP, höchstens 25 MB. Frühere Fotos bleiben lesbar.</p>
+                  <p class="dg-field-hint"><?= OrderUiText::e('JPEG, PNG oder WebP, höchstens 25 MB. Frühere Fotos bleiben lesbar.') ?></p>
                   <div class="dg-form-actions">
-                    <button type="submit" class="dg-button dg-button--primary">Foto anhängen</button>
+                    <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Foto anhängen') ?></button>
                   </div>
                 </form>
               <?php else : ?>
@@ -1034,13 +1034,13 @@ $fmtDateTime = static function (string $iso): string {
                   <input type="hidden" name="order_job_acceptance_fulfill" value="1">
                   <div class="dg-form-grid">
                     <label class="dg-field dg-field--wide">
-                      <span>Foto zur Erfüllung · <?= View::escape($acceptanceItemLabel !== '' ? $acceptanceItemLabel : 'Kriterium') ?></span>
+                      <span><?= OrderUiText::e('Foto zur Erfüllung') ?> · <?= View::escape($acceptanceItemLabel !== '' ? $acceptanceItemLabel : OrderUiText::shown('Kriterium')) ?></span>
                       <input type="file" name="acceptance_photo" accept="<?= View::escape($acceptancePhotoAccept) ?>" required>
                     </label>
                   </div>
-                  <p class="dg-field-hint">JPEG, PNG oder WebP, höchstens 25 MB. Ohne Foto bleibt das Kriterium offen.</p>
+                  <p class="dg-field-hint"><?= OrderUiText::e('JPEG, PNG oder WebP, höchstens 25 MB. Ohne Foto bleibt das Kriterium offen.') ?></p>
                   <div class="dg-form-actions">
-                    <button type="submit" class="dg-button dg-button--primary">Mit Foto erfüllen</button>
+                    <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Mit Foto erfüllen') ?></button>
                   </div>
                 </form>
               <?php endif; ?>
@@ -1051,19 +1051,19 @@ $fmtDateTime = static function (string $iso): string {
               <input type="hidden" name="order_job_acceptance_save" value="1">
               <div class="dg-form-grid">
                 <label class="dg-field dg-field--wide">
-                  <span>Zusatzkriterium</span>
+                  <span><?= OrderUiText::e('Zusatzkriterium') ?></span>
                   <input type="text" name="acceptance_item_label" maxlength="120" required>
                 </label>
               </div>
-              <p class="dg-field-hint">Das Zusatzkriterium lässt sich ergänzen, solange dieser Durchgang der aktuelle ist. Ein Pflichtkriterium lässt sich am Vorgang nicht entfernen.</p>
+              <p class="dg-field-hint"><?= OrderUiText::e('Das Zusatzkriterium lässt sich ergänzen, solange dieser Durchgang der aktuelle ist. Ein Pflichtkriterium lässt sich am Vorgang nicht entfernen.') ?></p>
               <div class="dg-form-actions">
-                <button type="submit" class="dg-button dg-button--primary">Zusatzkriterium speichern</button>
+                <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Zusatzkriterium speichern') ?></button>
               </div>
             </form>
           <?php endif; ?>
           <?php if ($orderJobAcceptanceEarlier !== []) : ?>
-            <h3 class="dg-subsection-title">Frühere Durchgänge</h3>
-            <p class="dg-field-hint">Frühere Durchgänge bleiben lesbar und lassen sich nicht mehr ändern.</p>
+            <h3 class="dg-subsection-title"><?= OrderUiText::e('Frühere Durchgänge') ?></h3>
+            <p class="dg-field-hint"><?= OrderUiText::e('Frühere Durchgänge bleiben lesbar und lassen sich nicht mehr ändern.') ?></p>
             <?php foreach ($orderJobAcceptanceEarlier as $earlierPassage) : ?>
               <?php
                 if (!is_array($earlierPassage)) {
@@ -1074,13 +1074,13 @@ $fmtDateTime = static function (string $iso): string {
                 $earlierStarted = trim((string) ($earlierPassage['started_at'] ?? ''));
                 $earlierEnded = trim((string) ($earlierPassage['ended_at'] ?? ''));
               ?>
-              <p class="dg-field-hint"><?= View::escape($earlierStatus !== '' ? $earlierStatus : '—') ?><?php if ($earlierStarted !== '') : ?> · Beginn <?= View::escape($fmtDateTime($earlierStarted)) ?><?php endif; ?><?php if ($earlierEnded !== '') : ?> · Ende <?= View::escape($fmtDateTime($earlierEnded)) ?><?php endif; ?></p>
+              <p class="dg-field-hint"><?= View::escape($earlierStatus !== '' ? OrderUiText::shown($earlierStatus) : '—') ?><?php if ($earlierStarted !== '') : ?> · <?= OrderUiText::e('Beginn') ?> <?= View::escape($fmtDateTime($earlierStarted)) ?><?php endif; ?><?php if ($earlierEnded !== '') : ?> · <?= OrderUiText::e('Ende') ?> <?= View::escape($fmtDateTime($earlierEnded)) ?><?php endif; ?></p>
               <?php
                 CrmDataTable::make(
                     $acceptanceColumns,
                     $earlierItems,
                     null,
-                    'In diesem Durchgang kein Kriterium.',
+                    OrderUiText::shown('In diesem Durchgang kein Kriterium.'),
                     false,
                     $acceptancePhotoActions
                 )->render();
@@ -1106,13 +1106,13 @@ $fmtDateTime = static function (string $iso): string {
           $milestoneJobId = $jobId;
         ?>
         <section class="dg-panel" id="meilensteine">
-          <h2 class="dg-subsection-title">Meilensteine</h2>
-          <p class="dg-field-hint">Benannte Leistungsstände. Die Anzeige zeigt, ob Abschlag oder Schlussrechnung in der Kette liegt. Es entsteht kein neuer Beleg.</p>
+          <h2 class="dg-subsection-title"><?= OrderUiText::e('Meilensteine') ?></h2>
+          <p class="dg-field-hint"><?= OrderUiText::e('Benannte Leistungsstände. Die Anzeige zeigt, ob Abschlag oder Schlussrechnung in der Kette liegt. Es entsteht kein neuer Beleg.') ?></p>
           <dl class="dg-dl">
-            <dt>Abschlagsrechnung</dt>
-            <dd><?= View::escape((string) ($milestonePartial['label'] ?? 'nicht vorhanden')) ?></dd>
-            <dt>Schlussrechnung</dt>
-            <dd><?= View::escape((string) ($milestoneFinal['label'] ?? 'nicht vorhanden')) ?></dd>
+            <dt><?= OrderUiText::e('Abschlagsrechnung') ?></dt>
+            <dd><?= View::escape(OrderUiText::shown((string) ($milestonePartial['label'] ?? 'nicht vorhanden'))) ?></dd>
+            <dt><?= OrderUiText::e('Schlussrechnung') ?></dt>
+            <dd><?= View::escape(OrderUiText::shown((string) ($milestoneFinal['label'] ?? 'nicht vorhanden'))) ?></dd>
           </dl>
           <?php if ($milestoneBillingRows !== []) : ?>
             <?php
@@ -1120,16 +1120,16 @@ $fmtDateTime = static function (string $iso): string {
                   [
                       [
                           'key' => 'kind_label',
-                          'label' => 'Beleg',
+                          'label' => OrderUiText::shown('Beleg'),
                           'cell' => static function (array $doc): string {
                               $kindLabel = trim((string) ($doc['kind_label'] ?? ''));
 
-                              return View::escape($kindLabel !== '' ? $kindLabel : 'Beleg');
+                              return View::escape($kindLabel !== '' ? OrderUiText::shown($kindLabel) : OrderUiText::shown('Beleg'));
                           },
                       ],
                       [
                           'key' => 'number',
-                          'label' => 'Nummer',
+                          'label' => OrderUiText::shown('Nummer'),
                           'cell' => static function (array $doc): string {
                               $docNumber = trim((string) ($doc['number'] ?? ''));
 
@@ -1138,17 +1138,17 @@ $fmtDateTime = static function (string $iso): string {
                       ],
                       [
                           'key' => 'status_label',
-                          'label' => 'Belegstatus',
+                          'label' => OrderUiText::shown('Belegstatus'),
                           'cell' => static function (array $doc): string {
                               $docStatus = trim((string) ($doc['status_label'] ?? ''));
 
-                              return View::escape($docStatus !== '' ? $docStatus : '—');
+                              return View::escape($docStatus !== '' ? OrderUiText::shown($docStatus) : '—');
                           },
                       ],
                   ],
                   $milestoneBillingRows,
                   null,
-                  'Kein Abschlag und keine Schlussrechnung in der Kette.',
+                  OrderUiText::shown('Kein Abschlag und keine Schlussrechnung in der Kette.'),
                   false,
                   static function (array $doc) use ($canOpenVoucher): string {
                       $voucherId = (int) ($doc['id'] ?? 0);
@@ -1157,7 +1157,7 @@ $fmtDateTime = static function (string $iso): string {
                       }
 
                       return CrmDataTable::actionButton(
-                          'Beleg öffnen',
+                          OrderUiText::shown('Beleg öffnen'),
                           '/app?page=buchhaltung-beleg-form&action=edit&id=' . $voucherId
                       );
                   }
@@ -1169,7 +1169,7 @@ $fmtDateTime = static function (string $iso): string {
                 [
                     [
                         'key' => 'label',
-                        'label' => 'Bezeichnung',
+                        'label' => OrderUiText::shown('Bezeichnung'),
                         'cell' => static function (array $row): string {
                             $label = trim((string) ($row['label'] ?? ''));
                             $id = (int) ($row['id'] ?? 0);
@@ -1183,14 +1183,14 @@ $fmtDateTime = static function (string $iso): string {
                     ],
                     [
                         'key' => 'reached_label',
-                        'label' => 'Stand',
+                        'label' => OrderUiText::shown('Stand'),
                         'cell' => static function (array $row): string {
-                            return View::escape((string) ($row['reached_label'] ?? 'offen'));
+                            return View::escape(OrderUiText::shown((string) ($row['reached_label'] ?? 'offen')));
                         },
                     ],
                     [
                         'key' => 'reached_at',
-                        'label' => 'Zeitpunkt',
+                        'label' => OrderUiText::shown('Zeitpunkt'),
                         'cell' => static function (array $row) use ($fmtDateTime): string {
                             $reachedAt = trim((string) ($row['reached_at'] ?? ''));
 
@@ -1200,11 +1200,11 @@ $fmtDateTime = static function (string $iso): string {
                 ],
                 $orderJobMilestoneRows,
                 null,
-                'Noch kein Meilenstein an diesem Auftrag.',
+                OrderUiText::shown('Noch kein Meilenstein an diesem Auftrag.'),
                 false,
                 static function (array $row) use ($milestoneJobId): string {
                     if (!empty($row['is_reached'])) {
-                        return '<span class="dg-muted">Erreicht</span>';
+                        return '<span class="dg-muted">' . OrderUiText::e('Erreicht') . '</span>';
                     }
 
                     return '<form class="dg-form" method="post" action="/app?page=auftrag&amp;id=' . $milestoneJobId . '">'
@@ -1212,7 +1212,7 @@ $fmtDateTime = static function (string $iso): string {
                         . '<input type="hidden" name="id" value="' . $milestoneJobId . '">'
                         . '<input type="hidden" name="milestone_id" value="' . (int) ($row['id'] ?? 0) . '">'
                         . '<input type="hidden" name="order_job_milestone_reach" value="1">'
-                        . '<button type="submit" class="dg-button dg-button--small">Erreicht</button>'
+                        . '<button type="submit" class="dg-button dg-button--small">' . OrderUiText::e('Erreicht') . '</button>'
                         . '</form>';
                 }
             )->render();
@@ -1223,13 +1223,13 @@ $fmtDateTime = static function (string $iso): string {
             <input type="hidden" name="order_job_milestone_save" value="1">
             <div class="dg-form-grid">
               <label class="dg-field dg-field--wide">
-                <span>Bezeichnung</span>
+                <span><?= OrderUiText::e('Bezeichnung') ?></span>
                 <input type="text" name="milestone_label" maxlength="120" required>
               </label>
             </div>
-            <p class="dg-field-hint">Der Meilenstein bleibt am Auftrag und legt keinen Beleg an.</p>
+            <p class="dg-field-hint"><?= OrderUiText::e('Der Meilenstein bleibt am Auftrag und legt keinen Beleg an.') ?></p>
             <div class="dg-form-actions">
-              <button type="submit" class="dg-button dg-button--primary">Meilenstein speichern</button>
+              <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Meilenstein speichern') ?></button>
             </div>
           </form>
         </section>
@@ -1238,15 +1238,15 @@ $fmtDateTime = static function (string $iso): string {
       <?php if ($showCustomerStatus) : ?>
         <?php $customerTokenJobId = $jobId; ?>
         <section class="dg-panel">
-          <h2 class="dg-subsection-title">Kundenstand</h2>
-          <p class="dg-field-hint">Der Schlüssel gilt bis zum Ende des gewählten Tages. Er wird nur einmal angezeigt. Widerruf beendet ihn sofort. Der Link zeigt dem Kunden nur Bezeichnung, Stand und Termin.</p>
+          <h2 class="dg-subsection-title"><?= OrderUiText::e('Kundenstand') ?></h2>
+          <p class="dg-field-hint"><?= OrderUiText::e('Der Schlüssel gilt bis zum Ende des gewählten Tages. Er wird nur einmal angezeigt. Widerruf beendet ihn sofort. Der Link zeigt dem Kunden nur Bezeichnung, Stand und Termin.') ?></p>
           <?php if ($customerTokenOnce !== '') : ?>
             <div class="dg-panel dg-panel--notice">
-              <p>Schlüssel, nur dieses eine Mal:</p>
+              <p><?= OrderUiText::e('Schlüssel, nur dieses eine Mal:') ?></p>
               <p class="dg-readonly"><?= View::escape($customerTokenOnce) ?></p>
-              <p>Link für den Kunden:</p>
+              <p><?= OrderUiText::e('Link für den Kunden:') ?></p>
               <p class="dg-readonly"><?= View::escape(OrderJobCustomerStatusService::publicUrl($customerTokenOnce)) ?></p>
-              <p class="dg-field-hint">Danach ist der Schlüssel nicht mehr lesbar. Bei Verlust einen neuen anlegen und den alten widerrufen.</p>
+              <p class="dg-field-hint"><?= OrderUiText::e('Danach ist der Schlüssel nicht mehr lesbar. Bei Verlust einen neuen anlegen und den alten widerrufen.') ?></p>
             </div>
           <?php endif; ?>
           <?php
@@ -1254,7 +1254,7 @@ $fmtDateTime = static function (string $iso): string {
                 [
                     [
                         'key' => 'expires_date',
-                        'label' => 'Ablauf',
+                        'label' => OrderUiText::shown('Ablauf'),
                         'cell' => static function (array $row) use ($fmtDate): string {
                             $expires = trim((string) ($row['expires_date'] ?? ''));
 
@@ -1263,14 +1263,14 @@ $fmtDateTime = static function (string $iso): string {
                     ],
                     [
                         'key' => 'status_label',
-                        'label' => 'Stand',
+                        'label' => OrderUiText::shown('Stand'),
                         'cell' => static function (array $row): string {
-                            return View::escape((string) ($row['status_label'] ?? '—'));
+                            return View::escape(OrderUiText::shown((string) ($row['status_label'] ?? '—')));
                         },
                     ],
                     [
                         'key' => 'created_at',
-                        'label' => 'Angelegt',
+                        'label' => OrderUiText::shown('Angelegt'),
                         'cell' => static function (array $row) use ($fmtDateTime): string {
                             $created = trim((string) ($row['created_at'] ?? ''));
 
@@ -1280,11 +1280,11 @@ $fmtDateTime = static function (string $iso): string {
                 ],
                 $orderJobCustomerTokenRows,
                 null,
-                'Noch kein Schlüssel an diesem Auftrag.',
+                OrderUiText::shown('Noch kein Schlüssel an diesem Auftrag.'),
                 false,
                 static function (array $row) use ($customerTokenJobId): string {
                     if (empty($row['can_revoke'])) {
-                        return '<span class="dg-muted">Widerrufen</span>';
+                        return '<span class="dg-muted">' . OrderUiText::e('Widerrufen') . '</span>';
                     }
 
                     return '<form class="dg-form" method="post" action="/app?page=auftrag&amp;id=' . $customerTokenJobId . '">'
@@ -1292,7 +1292,7 @@ $fmtDateTime = static function (string $iso): string {
                         . '<input type="hidden" name="id" value="' . $customerTokenJobId . '">'
                         . '<input type="hidden" name="customer_token_id" value="' . (int) ($row['id'] ?? 0) . '">'
                         . '<input type="hidden" name="order_job_customer_token_revoke" value="1">'
-                        . '<button type="submit" class="dg-button dg-button--small">Widerrufen</button>'
+                        . '<button type="submit" class="dg-button dg-button--small">' . OrderUiText::e('Widerrufen') . '</button>'
                         . '</form>';
                 }
             )->render();
@@ -1303,13 +1303,13 @@ $fmtDateTime = static function (string $iso): string {
             <input type="hidden" name="order_job_customer_token_save" value="1">
             <div class="dg-form-grid">
               <label class="dg-field">
-                <span>Ablaufdatum</span>
+                <span><?= OrderUiText::e('Ablaufdatum') ?></span>
                 <input type="date" name="customer_token_expires" value="<?= View::escape($customerTokenDefaultExpiry) ?>" required>
               </label>
             </div>
-            <p class="dg-field-hint">Der Schlüssel bleibt am Auftrag. Gespeichert wird nur die Prüfsumme.</p>
+            <p class="dg-field-hint"><?= OrderUiText::e('Der Schlüssel bleibt am Auftrag. Gespeichert wird nur die Prüfsumme.') ?></p>
             <div class="dg-form-actions">
-              <button type="submit" class="dg-button dg-button--primary">Schlüssel anlegen</button>
+              <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Schlüssel anlegen') ?></button>
             </div>
           </form>
         </section>
@@ -1319,14 +1319,14 @@ $fmtDateTime = static function (string $iso): string {
         <?php $productionCanOpen = $orderJobCanOpenMachines; ?>
         <section class="dg-panel">
           <?php if ($showProduction) : ?>
-          <h2 class="dg-subsection-title">Arbeitsplatz</h2>
-          <p class="dg-field-hint">Arbeitsplatz und Belegung kommen aus der Maschinenplanung. Die Planung bleibt die Quelle.</p>
+          <h2 class="dg-subsection-title"><?= OrderUiText::e('Arbeitsplatz') ?></h2>
+          <p class="dg-field-hint"><?= OrderUiText::e('Arbeitsplatz und Belegung kommen aus der Maschinenplanung. Die Planung bleibt die Quelle.') ?></p>
           <?php
             CrmDataTable::make(
                 [
                     [
                         'key' => 'name',
-                        'label' => 'Arbeitsplatz',
+                        'label' => OrderUiText::shown('Arbeitsplatz'),
                         'cell' => static function (array $row): string {
                             $name = trim((string) ($row['name'] ?? ''));
 
@@ -1335,7 +1335,7 @@ $fmtDateTime = static function (string $iso): string {
                     ],
                     [
                         'key' => 'step_label',
-                        'label' => 'Schritt',
+                        'label' => OrderUiText::shown('Schritt'),
                         'cell' => static function (array $row): string {
                             $label = trim((string) ($row['step_label'] ?? ''));
 
@@ -1344,17 +1344,17 @@ $fmtDateTime = static function (string $iso): string {
                     ],
                     [
                         'key' => 'active_label',
-                        'label' => 'Stand',
+                        'label' => OrderUiText::shown('Stand'),
                         'cell' => static function (array $row): string {
                             $label = trim((string) ($row['active_label'] ?? ''));
 
-                            return View::escape($label !== '' ? $label : '—');
+                            return View::escape($label !== '' ? OrderUiText::shown($label) : '—');
                         },
                     ],
                 ],
                 $orderJobWorkplaceRows,
                 null,
-                'Kein Arbeitsplatz zu den Artikeln dieses Auftrags.',
+                OrderUiText::shown('Kein Arbeitsplatz zu den Artikeln dieses Auftrags.'),
                 false,
                 static function (array $row) use ($productionCanOpen): string {
                     $workCenterId = (int) ($row['id'] ?? 0);
@@ -1363,19 +1363,19 @@ $fmtDateTime = static function (string $iso): string {
                     }
 
                     return CrmDataTable::actionButton(
-                        'Maschinen öffnen',
+                        OrderUiText::shown('Maschinen öffnen'),
                         '/app?page=rezeptur-maschinen&booking_work_center_id=' . $workCenterId
                     );
                 }
             )->render();
           ?>
-          <h3 class="dg-subsection-title dg-mt-4">Belegung</h3>
+          <h3 class="dg-subsection-title dg-mt-4"><?= OrderUiText::e('Belegung') ?></h3>
           <?php
             CrmDataTable::make(
                 [
                     [
                         'key' => 'workplace',
-                        'label' => 'Arbeitsplatz',
+                        'label' => OrderUiText::shown('Arbeitsplatz'),
                         'cell' => static function (array $row): string {
                             $name = trim((string) ($row['workplace'] ?? ''));
 
@@ -1384,7 +1384,7 @@ $fmtDateTime = static function (string $iso): string {
                     ],
                     [
                         'key' => 'title',
-                        'label' => 'Belegung',
+                        'label' => OrderUiText::shown('Belegung'),
                         'cell' => static function (array $row): string {
                             $title = trim((string) ($row['title'] ?? ''));
 
@@ -1393,16 +1393,16 @@ $fmtDateTime = static function (string $iso): string {
                     ],
                     [
                         'key' => 'type_label',
-                        'label' => 'Art',
+                        'label' => OrderUiText::shown('Art'),
                         'cell' => static function (array $row): string {
                             $label = trim((string) ($row['type_label'] ?? ''));
 
-                            return View::escape($label !== '' ? $label : '—');
+                            return View::escape($label !== '' ? OrderUiText::shown($label) : '—');
                         },
                     ],
                     [
                         'key' => 'period_label',
-                        'label' => 'Zeitraum',
+                        'label' => OrderUiText::shown('Zeitraum'),
                         'cell' => static function (array $row): string {
                             $label = trim((string) ($row['period_label'] ?? ''));
 
@@ -1411,17 +1411,17 @@ $fmtDateTime = static function (string $iso): string {
                     ],
                     [
                         'key' => 'status_label',
-                        'label' => 'Stand',
+                        'label' => OrderUiText::shown('Stand'),
                         'cell' => static function (array $row): string {
                             $label = trim((string) ($row['status_label'] ?? ''));
 
-                            return View::escape($label !== '' ? $label : '—');
+                            return View::escape($label !== '' ? OrderUiText::shown($label) : '—');
                         },
                     ],
                 ],
                 $orderJobBookingRows,
                 null,
-                'Noch keine Belegung zu diesem Auftrag.',
+                OrderUiText::shown('Noch keine Belegung zu diesem Auftrag.'),
                 false,
                 static function (array $row) use ($productionCanOpen): string {
                     $workCenterId = (int) ($row['work_center_id'] ?? 0);
@@ -1430,7 +1430,7 @@ $fmtDateTime = static function (string $iso): string {
                     }
 
                     return CrmDataTable::actionButton(
-                        'Maschinen öffnen',
+                        OrderUiText::shown('Maschinen öffnen'),
                         '/app?page=rezeptur-maschinen&booking_work_center_id=' . $workCenterId
                     );
                 }
@@ -1439,14 +1439,14 @@ $fmtDateTime = static function (string $iso): string {
           <?php endif; ?>
           <?php if ($showRecipeSnapshots) : ?>
           <?php $snapshotCanOpen = $orderJobCanOpenRecipe; ?>
-          <h2 class="dg-subsection-title<?= $showProduction ? ' dg-mt-4' : '' ?>">Rezeptur-Snapshot</h2>
-          <p class="dg-field-hint">Die Snapshots kommen aus der Rezeptur. Die Rezeptur bleibt die Quelle. Hier nur der vorhandene Stand.</p>
+          <h2 class="dg-subsection-title<?= $showProduction ? ' dg-mt-4' : '' ?>"><?= OrderUiText::e('Rezeptur-Snapshot') ?></h2>
+          <p class="dg-field-hint"><?= OrderUiText::e('Die Snapshots kommen aus der Rezeptur. Die Rezeptur bleibt die Quelle. Hier nur der vorhandene Stand.') ?></p>
           <?php
             CrmDataTable::make(
                 [
                     [
                         'key' => 'recipe_title',
-                        'label' => 'Rezept',
+                        'label' => OrderUiText::shown('Rezept'),
                         'cell' => static function (array $row): string {
                             $title = trim((string) ($row['recipe_title'] ?? ''));
 
@@ -1455,16 +1455,16 @@ $fmtDateTime = static function (string $iso): string {
                     ],
                     [
                         'key' => 'kind_label',
-                        'label' => 'Art',
+                        'label' => OrderUiText::shown('Art'),
                         'cell' => static function (array $row): string {
                             $label = trim((string) ($row['kind_label'] ?? ''));
 
-                            return View::escape($label !== '' ? $label : '—');
+                            return View::escape($label !== '' ? OrderUiText::shown($label) : '—');
                         },
                     ],
                     [
                         'key' => 'when_label',
-                        'label' => 'Zeitpunkt',
+                        'label' => OrderUiText::shown('Zeitpunkt'),
                         'cell' => static function (array $row): string {
                             $label = trim((string) ($row['when_label'] ?? ''));
 
@@ -1474,7 +1474,7 @@ $fmtDateTime = static function (string $iso): string {
                 ],
                 $orderJobSnapshotRows,
                 null,
-                'Noch kein Snapshot zu den Artikeln dieses Auftrags.',
+                OrderUiText::shown('Noch kein Snapshot zu den Artikeln dieses Auftrags.'),
                 false,
                 static function (array $row) use ($snapshotCanOpen): string {
                     $recipeId = (int) ($row['recipe_id'] ?? 0);
@@ -1483,7 +1483,7 @@ $fmtDateTime = static function (string $iso): string {
                     }
 
                     return CrmDataTable::actionButton(
-                        'Rezept öffnen',
+                        OrderUiText::shown('Rezept öffnen'),
                         '/app?page=rezeptur-form&action=edit&id=' . $recipeId
                     );
                 }
@@ -1492,14 +1492,14 @@ $fmtDateTime = static function (string $iso): string {
           <?php endif; ?>
           <?php if ($showProductionLines) : ?>
           <?php $lineCanOpen = $orderJobCanOpenLine; ?>
-          <h2 class="dg-subsection-title<?= ($showProduction || $showRecipeSnapshots) ? ' dg-mt-4' : '' ?>">Linienstatus</h2>
-          <p class="dg-field-hint">Der Linienstatus kommt aus der Fließlinie. Die Fließlinie bleibt die Quelle. Hier nur der Bezug.</p>
+          <h2 class="dg-subsection-title<?= ($showProduction || $showRecipeSnapshots) ? ' dg-mt-4' : '' ?>"><?= OrderUiText::e('Linienstatus') ?></h2>
+          <p class="dg-field-hint"><?= OrderUiText::e('Der Linienstatus kommt aus der Fließlinie. Die Fließlinie bleibt die Quelle. Hier nur der Bezug.') ?></p>
           <?php
             CrmDataTable::make(
                 [
                     [
                         'key' => 'name',
-                        'label' => 'Linie',
+                        'label' => OrderUiText::shown('Linie'),
                         'cell' => static function (array $row): string {
                             $name = trim((string) ($row['name'] ?? ''));
 
@@ -1508,16 +1508,16 @@ $fmtDateTime = static function (string $iso): string {
                     ],
                     [
                         'key' => 'relation_label',
-                        'label' => 'Bezug',
+                        'label' => OrderUiText::shown('Bezug'),
                         'cell' => static function (array $row): string {
                             $label = trim((string) ($row['relation_label'] ?? ''));
 
-                            return View::escape($label !== '' ? $label : '—');
+                            return View::escape($label !== '' ? OrderUiText::shown($label) : '—');
                         },
                     ],
                     [
                         'key' => 'status_label',
-                        'label' => 'Linienstatus',
+                        'label' => OrderUiText::shown('Linienstatus'),
                         'cell' => static function (array $row): string {
                             $code = (string) ($row['status_code'] ?? '');
                             $label = trim((string) ($row['status_label'] ?? ''));
@@ -1527,22 +1527,22 @@ $fmtDateTime = static function (string $iso): string {
                             $badge = ProductionLineStatusService::lineStatusBadgeClass($code);
 
                             return '<span class="dg-badge ' . View::escape($badge) . '">'
-                                . View::escape($label) . '</span>';
+                                . View::escape(OrderUiText::shown($label)) . '</span>';
                         },
                     ],
                     [
                         'key' => 'active_label',
-                        'label' => 'Stand',
+                        'label' => OrderUiText::shown('Stand'),
                         'cell' => static function (array $row): string {
                             $label = trim((string) ($row['active_label'] ?? ''));
 
-                            return View::escape($label !== '' ? $label : '—');
+                            return View::escape($label !== '' ? OrderUiText::shown($label) : '—');
                         },
                     ],
                 ],
                 $orderJobLineRows,
                 null,
-                'Keine Linie zu den Artikeln dieses Auftrags.',
+                OrderUiText::shown('Keine Linie zu den Artikeln dieses Auftrags.'),
                 false,
                 static function (array $row) use ($lineCanOpen): string {
                     $lineId = (int) ($row['id'] ?? 0);
@@ -1551,7 +1551,7 @@ $fmtDateTime = static function (string $iso): string {
                     }
 
                     return CrmDataTable::actionButton(
-                        'Linie öffnen',
+                        OrderUiText::shown('Linie öffnen'),
                         '/app?page=rezeptur-fliesslinien&id=' . $lineId
                     );
                 }
@@ -1562,19 +1562,19 @@ $fmtDateTime = static function (string $iso): string {
       <?php endif; ?>
 
       <section class="dg-panel">
-        <h2 class="dg-subsection-title">Belegkette</h2>
-        <p class="dg-field-hint">Die Belege bleiben in der Buchhaltung. Hier nur der Bezug.</p>
+        <h2 class="dg-subsection-title"><?= OrderUiText::e('Belegkette') ?></h2>
+        <p class="dg-field-hint"><?= OrderUiText::e('Die Belege bleiben in der Buchhaltung. Hier nur der Bezug.') ?></p>
         <?php
           CrmDataTable::make(
               [
                   [
                       'key' => 'kind_label',
-                      'label' => 'Beleg',
+                      'label' => OrderUiText::shown('Beleg'),
                       'cell' => static function (array $doc): string {
                           $kindLabel = trim((string) ($doc['kind_label'] ?? ''));
-                          $html = View::escape($kindLabel !== '' ? $kindLabel : 'Beleg');
+                          $html = View::escape($kindLabel !== '' ? OrderUiText::shown($kindLabel) : OrderUiText::shown('Beleg'));
                           if (!empty($doc['is_root'])) {
-                              $html .= ' <span class="dg-badge dg-badge--muted">Kopf</span>';
+                              $html .= ' <span class="dg-badge dg-badge--muted">' . OrderUiText::e('Kopf') . '</span>';
                           }
 
                           return $html;
@@ -1582,7 +1582,7 @@ $fmtDateTime = static function (string $iso): string {
                   ],
                   [
                       'key' => 'number',
-                      'label' => 'Nummer',
+                      'label' => OrderUiText::shown('Nummer'),
                       'cell' => static function (array $doc): string {
                           $docNumber = trim((string) ($doc['number'] ?? ''));
 
@@ -1591,17 +1591,17 @@ $fmtDateTime = static function (string $iso): string {
                   ],
                   [
                       'key' => 'status_label',
-                      'label' => 'Belegstatus',
+                      'label' => OrderUiText::shown('Belegstatus'),
                       'cell' => static function (array $doc): string {
                           $docStatus = trim((string) ($doc['status_label'] ?? ''));
 
-                          return View::escape($docStatus !== '' ? $docStatus : '—');
+                          return View::escape($docStatus !== '' ? OrderUiText::shown($docStatus) : '—');
                       },
                   ],
               ],
               $chain,
               null,
-              'Keine Belege in der Kette.',
+              OrderUiText::shown('Keine Belege in der Kette.'),
               false,
               static function (array $doc) use ($canOpenVoucher): string {
                   $voucherId = (int) ($doc['id'] ?? 0);
@@ -1610,7 +1610,7 @@ $fmtDateTime = static function (string $iso): string {
                   }
 
                   return CrmDataTable::actionButton(
-                      'Öffnen',
+                      OrderUiText::shown('Öffnen'),
                       '/app?page=buchhaltung-beleg-form&action=edit&id=' . $voucherId
                   );
               }

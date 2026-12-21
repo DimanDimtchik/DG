@@ -56,24 +56,24 @@ $fmtDate = static function (string $iso): string {
 $orderToolbar = [];
 if (OrderFulfillmentSettings::moduleEnabled('board')) {
     $orderToolbar[] = [
-        'label' => 'Board',
+        'label' => OrderUiText::shown('Board'),
         'href' => '/app?page=auftraege-board',
     ];
 }
 $orderListUser = class_exists('AuthService') ? AuthService::user() : null;
 if (OrderJobResultService::canSeeOverview($orderListUser instanceof User ? $orderListUser : null)) {
     $orderToolbar[] = [
-        'label' => 'Auswertung',
+        'label' => OrderUiText::shown('Auswertung'),
         'href' => '/app?page=auftraege-auswertung',
     ];
 }
 
 CrmAppScreen::make(
     'auftraege',
-    'Aufträge',
-    'Bearbeitungsstand, Frist und Zuständigkeit der Aufträge.',
+    OrderUiText::shown('Aufträge'),
+    OrderUiText::shown('Bearbeitungsstand, Frist und Zuständigkeit der Aufträge.'),
     [
-        CrmAppSection::make('dg-auftraege-list', 'Aufträge', static function () use (
+        CrmAppSection::make('dg-auftraege-list', OrderUiText::shown('Aufträge'), static function () use (
             $pageRows,
             $orderTotal,
             $orderPageNum,
@@ -90,8 +90,8 @@ CrmAppScreen::make(
             $dbConnected
         ): void {
             if (empty($dbConnected)) {
-                echo '<div class="dg-flash dg-flash--warning">Datenbank nicht verbunden. '
-                    . '<a href="' . View::escape(SettingsRegistry::tabUrl('datenbank')) . '">Einstellungen → Datenbank</a></div>';
+                echo '<div class="dg-flash dg-flash--warning">' . OrderUiText::e('Datenbank nicht verbunden.') . ' '
+                    . '<a href="' . View::escape(SettingsRegistry::tabUrl('datenbank')) . '">' . OrderUiText::e('Einstellungen → Datenbank') . '</a></div>';
                 return;
             }
             ?>
@@ -109,11 +109,11 @@ CrmAppScreen::make(
         <?php endif; ?>
         <div class="dg-form-grid">
           <label class="dg-field">
-            <span>Stand</span>
+            <span><?= OrderUiText::e('Stand') ?></span>
             <select name="status">
-              <option value="">Alle</option>
+              <option value=""><?= OrderUiText::e('Alle') ?></option>
               <?php foreach ($statusLabels as $key => $label) : ?>
-                <option value="<?= View::escape($key) ?>"<?= $statusFilter === $key ? ' selected' : '' ?>><?= View::escape($label) ?></option>
+                <option value="<?= View::escape($key) ?>"<?= $statusFilter === $key ? ' selected' : '' ?>><?= View::escape(OrderUiText::shown($label)) ?></option>
               <?php endforeach; ?>
             </select>
           </label>
@@ -126,7 +126,7 @@ CrmAppScreen::make(
                 <?= $ownOnly ? ' checked' : '' ?>
                 <?= $ownLocked ? ' disabled' : '' ?>
               >
-              Eigene
+              <?= OrderUiText::e('Eigene') ?>
             </span>
           </label>
           <label class="dg-field dg-field--checkbox">
@@ -137,15 +137,15 @@ CrmAppScreen::make(
                 value="1"
                 <?= $overdueOnly ? ' checked' : '' ?>
               >
-              Überfällig
+              <?= OrderUiText::e('Überfällig') ?>
             </span>
           </label>
         </div>
         <?php if ($ownLocked) : ?>
-          <p class="dg-field-hint">Es werden nur eigene Aufträge angezeigt.</p>
+          <p class="dg-field-hint"><?= OrderUiText::e('Es werden nur eigene Aufträge angezeigt.') ?></p>
         <?php endif; ?>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary">Filtern</button>
+          <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Filtern') ?></button>
         </div>
       </form>
 
@@ -163,7 +163,7 @@ CrmAppScreen::make(
                 [
                     [
                         'key' => 'number',
-                        'label' => 'Nummer',
+                        'label' => OrderUiText::shown('Nummer'),
                         'sortable' => true,
                         'cell' => static function (array $row): string {
                             $number = trim((string) ($row['number'] ?? ''));
@@ -173,7 +173,7 @@ CrmAppScreen::make(
                     ],
                     [
                         'key' => 'customer',
-                        'label' => 'Kunde',
+                        'label' => OrderUiText::shown('Kunde'),
                         'sortable' => true,
                         'cell' => static function (array $row): string {
                             $customer = trim((string) ($row['customer'] ?? ''));
@@ -183,17 +183,18 @@ CrmAppScreen::make(
                     ],
                     [
                         'key' => 'status_label',
-                        'label' => 'Stand',
+                        'label' => OrderUiText::shown('Stand'),
                         'sortable' => true,
                         'cell' => static function (array $row): string {
                             $statusLabel = trim((string) ($row['status_label'] ?? ''));
+                            $statusKey = trim((string) ($row['fulfillment_status'] ?? ''));
 
-                            return View::escape($statusLabel !== '' ? $statusLabel : '—');
+                            return View::escape($statusLabel !== '' ? ($statusKey !== '' ? OrderUiText::statusLabel($statusKey, $statusLabel) : OrderUiText::shown($statusLabel)) : '—');
                         },
                     ],
                     [
                         'key' => 'due_date',
-                        'label' => 'Frist',
+                        'label' => OrderUiText::shown('Frist'),
                         'sortable' => true,
                         'cell' => static function (array $row) use ($fmtDate): string {
                             $date = View::escape($fmtDate((string) ($row['due_date'] ?? '')));
@@ -201,12 +202,12 @@ CrmAppScreen::make(
                                 return $date;
                             }
 
-                            return $date . ' <span class="dg-badge dg-badge--error">Überfällig</span>';
+                            return $date . ' <span class="dg-badge dg-badge--error">' . OrderUiText::e('Überfällig') . '</span>';
                         },
                     ],
                     [
                         'key' => 'owner',
-                        'label' => 'Verantwortlich',
+                        'label' => OrderUiText::shown('Verantwortlich'),
                         'sortable' => true,
                         'cell' => static function (array $row): string {
                             $owner = trim((string) ($row['owner'] ?? ''));
@@ -217,7 +218,7 @@ CrmAppScreen::make(
                 ],
                 $pageRows,
                 $orderTableSort,
-                'Keine Aufträge.',
+                OrderUiText::shown('Keine Aufträge.'),
                 false,
                 static function (array $row): string {
                     $jobId = (int) ($row['id'] ?? 0);
@@ -225,7 +226,7 @@ CrmAppScreen::make(
                         return '—';
                     }
 
-                    return CrmDataTable::actionButton('Öffnen', '/app?page=auftrag&id=' . $jobId);
+                    return CrmDataTable::actionButton(OrderUiText::shown('Öffnen'), '/app?page=auftrag&id=' . $jobId);
                 }
             )->render();
             ?>

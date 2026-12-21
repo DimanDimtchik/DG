@@ -123,7 +123,7 @@ assertAb15a(!str_contains($service, 'BookingRepository::save'), 'Einsatzdienst l
 
 $view = (string) file_get_contents($root . '/views/modules/auftrag.php');
 assertAb15a(str_contains($view, 'OrderJobDispatchService::moduleOn'), 'Akte zeigt den Einsatz nur beim Baustein');
-assertAb15a(str_contains($view, 'dg-subsection-title">Einsatz'), 'Akte hat den Abschnitt Einsatz');
+assertAb15a(str_contains($view, "OrderUiText::e('Einsatz')") || str_contains($view, 'dg-subsection-title">Einsatz'), 'Akte hat den Abschnitt Einsatz');
 assertAb15a(str_contains($view, 'Termin und Person kommen aus dem Terminkalender'), 'Akte nennt den Kalender als Quelle');
 assertAb15a(str_contains($view, 'CrmDataTable::make'), 'Akte nutzt die Tabellenvorlage');
 assertAb15a(str_contains($view, 'Termin öffnen'), 'Akte öffnet den bestehenden Termin');
