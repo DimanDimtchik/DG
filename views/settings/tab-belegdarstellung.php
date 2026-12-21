@@ -20,40 +20,40 @@ $kindLabels = [
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Zum Speichern ist eine funktionierende <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Datenbankverbindung</a> erforderlich.
+      <?= SettingsUiText::e('Zum Speichern ist eine funktionierende') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= SettingsUiText::e('Datenbankverbindung') ?></a> erforderlich.
     </div>
   <?php endif; ?>
 
   <p class="dg-field-hint">
-    Kundendarstellung der Belegkette (Angebot → … → Rechnung). Nummern bleiben unter
-    <a href="<?= View::escape(SettingsRegistry::tabUrl('nummernkreise')) ?>">Nummernkreise</a>.
-    Kleinunternehmer §&nbsp;19 und andere 0&nbsp;%-MwSt-Fälle unter
-    <a href="<?= View::escape(SettingsRegistry::tabUrl('firmendaten')) ?>">Firmendaten → Steuerliche Sonderfälle</a>.
-    Pro Beleg bleiben Intro/Footer weiterhin editierbar; hier liegen die Vorlagen.
+    <?= SettingsUiText::e('Kundendarstellung der Belegkette (Angebot → … → Rechnung). Nummern bleiben unter') ?>
+    <a href="<?= View::escape(SettingsRegistry::tabUrl('nummernkreise')) ?>"><?= SettingsUiText::e('Nummernkreise') ?></a><?= SettingsUiText::e('.
+    Kleinunternehmer § 19 und andere 0 %-MwSt-Fälle unter') ?>
+    <a href="<?= View::escape(SettingsRegistry::tabUrl('firmendaten')) ?>"><?= SettingsUiText::e('Firmendaten → Steuerliche Sonderfälle') ?></a><?= SettingsUiText::e('.
+    Pro Beleg bleiben Intro/Footer weiterhin editierbar; hier liegen die Vorlagen.') ?>
   </p>
 
   <section class="dg-form-section">
-    <h3 class="dg-subsection-title">Angebot — Gültigkeit</h3>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Angebot — Gültigkeit') ?></h3>
     <label class="dg-field">
-      <span>Standard „gültig bis“ (Tage ab Angebotsdatum)</span>
+      <span><?= SettingsUiText::e('Standard „gültig bis“ (Tage ab Angebotsdatum)') ?></span>
       <input type="number" name="offer_valid_days" min="1" max="365" step="1"
         value="<?= (int) ($settings['offer_valid_days'] ?? 14) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-      <small class="dg-field-hint">Wenn am Beleg kein Datum gesetzt ist, gilt dieser Zeitraum. Platzhalter <code>{valid_until}</code> im Footer.</small>
+      <small class="dg-field-hint"><?= SettingsUiText::e('Wenn am Beleg kein Datum gesetzt ist, gilt dieser Zeitraum. Platzhalter') ?> <code>{valid_until}</code> <?= SettingsUiText::e('im Footer.') ?></small>
     </label>
   </section>
 
   <section class="dg-form-section">
-    <h3 class="dg-subsection-title">Textvorlagen vor / nach Positionen</h3>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Textvorlagen vor / nach Positionen') ?></h3>
     <?php foreach ($kindLabels as $kind => $label) : ?>
       <?php $pair = is_array($texts[$kind] ?? null) ? $texts[$kind] : ['intro' => '', 'footer' => '']; ?>
       <fieldset class="dg-fieldset dg-mb-4">
         <legend><?= View::escape($label) ?></legend>
         <label class="dg-field dg-field--wide">
-          <span>Text vor den Positionen</span>
+          <span><?= SettingsUiText::e('Text vor den Positionen') ?></span>
           <textarea name="texts[<?= View::escape($kind) ?>][intro]" rows="3"<?= !$dbConnected ? ' disabled' : '' ?>><?= View::escape((string) ($pair['intro'] ?? '')) ?></textarea>
         </label>
         <label class="dg-field dg-field--wide">
-          <span>Text nach den Positionen</span>
+          <span><?= SettingsUiText::e('Text nach den Positionen') ?></span>
           <textarea name="texts[<?= View::escape($kind) ?>][footer]" rows="3"<?= !$dbConnected ? ' disabled' : '' ?>><?= View::escape((string) ($pair['footer'] ?? '')) ?></textarea>
         </label>
       </fieldset>
@@ -61,43 +61,43 @@ $kindLabels = [
   </section>
 
   <section class="dg-form-section">
-    <h3 class="dg-subsection-title">Anzahlung / Abschlag</h3>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Anzahlung / Abschlag') ?></h3>
     <p class="dg-field-hint">
-      Regelung für die Kette (Anzeige auf Angebot/AB). Materialbasiert nutzt später die Einkaufskosten aus Lagerpositionen.
+      <?= SettingsUiText::e('Regelung für die Kette (Anzeige auf Angebot/AB). Materialbasiert nutzt später die Einkaufskosten aus Lagerpositionen.') ?>
     </p>
     <label class="dg-field">
-      <span>Modus</span>
+      <span><?= SettingsUiText::e('Modus') ?></span>
       <select name="deposit_mode"<?= !$dbConnected ? ' disabled' : '' ?>>
-        <option value="none"<?= ($deposit['mode'] ?? '') === 'none' ? ' selected' : '' ?>>Keine Anzahlung</option>
-        <option value="percent"<?= ($deposit['mode'] ?? '') === 'percent' ? ' selected' : '' ?>>Prozentual vom Belegbetrag</option>
-        <option value="fixed"<?= ($deposit['mode'] ?? '') === 'fixed' ? ' selected' : '' ?>>Fester Betrag (manuell)</option>
-        <option value="material"<?= ($deposit['mode'] ?? '') === 'material' ? ' selected' : '' ?>>Materialbasiert (Einkauf)</option>
+        <option value="none"<?= ($deposit['mode'] ?? '') === 'none' ? ' selected' : '' ?>><?= SettingsUiText::e('Keine Anzahlung') ?></option>
+        <option value="percent"<?= ($deposit['mode'] ?? '') === 'percent' ? ' selected' : '' ?>><?= SettingsUiText::e('Prozentual vom Belegbetrag') ?></option>
+        <option value="fixed"<?= ($deposit['mode'] ?? '') === 'fixed' ? ' selected' : '' ?>><?= SettingsUiText::e('Fester Betrag (manuell)') ?></option>
+        <option value="material"<?= ($deposit['mode'] ?? '') === 'material' ? ' selected' : '' ?>><?= SettingsUiText::e('Materialbasiert (Einkauf)') ?></option>
       </select>
     </label>
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Prozent</span>
+        <span><?= SettingsUiText::e('Prozent') ?></span>
         <input type="number" name="deposit_percent" min="0" max="100" step="0.01"
           value="<?= View::escape((string) ($deposit['percent'] ?? '30')) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
       </label>
       <label class="dg-field">
-        <span>Fester Betrag (€)</span>
+        <span><?= SettingsUiText::e('Fester Betrag (€)') ?></span>
         <input type="number" name="deposit_fixed_amount" min="0" step="0.01"
           value="<?= View::escape((string) ($deposit['fixed_amount'] ?? '0')) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
       </label>
     </div>
     <label class="dg-field dg-field--wide">
-      <span>Bezeichnung</span>
+      <span><?= SettingsUiText::e('Bezeichnung') ?></span>
       <input type="text" name="deposit_label" maxlength="120"
         value="<?= View::escape((string) ($deposit['label'] ?? '')) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
     </label>
     <label class="dg-field dg-field--wide">
-      <span>Erläuterungstext (Kundenansicht)</span>
+      <span><?= SettingsUiText::e('Erläuterungstext (Kundenansicht)') ?></span>
       <textarea name="deposit_text" rows="3"<?= !$dbConnected ? ' disabled' : '' ?>><?= View::escape((string) ($deposit['text'] ?? '')) ?></textarea>
     </label>
   </section>
 
   <button type="submit" name="document_presentation_save" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>
-    Belegdarstellung speichern
+    <?= SettingsUiText::e('Belegdarstellung speichern') ?>
   </button>
 </form>

@@ -124,13 +124,13 @@ $bankSummary = $filledBanks > 0
   <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
 
   <p class="dg-lead">
-    Diese Angaben gelten im CRM als <strong>Ihre Firma</strong> — u. a. als
-    <strong>Absendername und Absender-Adresse</strong> für E-Mails sowie für Behörden, Kammern und Versicherungsträger.
+    <?= SettingsUiText::e('Diese Angaben gelten im CRM als') ?> <strong><?= SettingsUiText::e('Ihre Firma') ?></strong> <?= SettingsUiText::e('— u. a. als') ?>
+    <strong><?= SettingsUiText::e('Absendername und Absender-Adresse') ?></strong> <?= SettingsUiText::e('für E-Mails sowie für Behörden, Kammern und Versicherungsträger.') ?>
   </p>
 
   <div class="dg-dept-accordion__toolbar">
-    <button type="button" class="dg-button dg-button--small" id="dg-company-expand-all">Alle aufklappen</button>
-    <button type="button" class="dg-button dg-button--small" id="dg-company-collapse-all">Alle zuklappen</button>
+    <button type="button" class="dg-button dg-button--small" id="dg-company-expand-all"><?= SettingsUiText::e('Alle aufklappen') ?></button>
+    <button type="button" class="dg-button dg-button--small" id="dg-company-collapse-all"><?= SettingsUiText::e('Alle zuklappen') ?></button>
   </div>
 
   <div id="dg-company-accordion" class="dg-dept-accordion">
@@ -140,7 +140,7 @@ $bankSummary = $filledBanks > 0
       <button type="button" class="dg-dept-accordion__trigger" data-dept-toggle aria-expanded="true">
         <span class="dg-dept-accordion__icon" aria-hidden="true"></span>
         <span class="dg-dept-accordion__label">
-          <strong class="dg-dept-accordion__title">Stammdaten</strong>
+          <strong class="dg-dept-accordion__title"><?= SettingsUiText::e('Stammdaten') ?></strong>
           <span class="dg-dept-accordion__meta" data-dept-summary><?= View::escape($stammdatenSummary) ?></span>
         </span>
       </button>
@@ -148,50 +148,50 @@ $bankSummary = $filledBanks > 0
     <div class="dg-dept-accordion__panel" data-dept-panel>
     <div class="dg-form-grid">
       <label class="dg-field dg-field--wide">
-        <span>Firmenname *</span>
+        <span><?= SettingsUiText::e('Firmenname *') ?></span>
         <input type="text" name="name" value="<?= View::escape($companyConfig['name']) ?>" required translate="no">
       </label>
       <label class="dg-field">
-        <span>Firmen-ID (Kürzel)</span>
-        <input type="text" name="company_id" value="<?= View::escape($companyConfig['company_id'] ?? '') ?>" maxlength="20" placeholder="z. B. GOM" autocapitalize="characters">
-        <small class="dg-field-hint">Für Nummernkreis-Platzhalter <code>{FIRMA}</code>. Leer lassen: beim Speichern wird das Kürzel aus dem Firmennamen gesetzt, z. B. „Dietrich Ganz OM“ → <code>DGOM</code>.</small>
+        <span><?= SettingsUiText::e('Firmen-ID (Kürzel)') ?></span>
+        <input type="text" name="company_id" value="<?= View::escape($companyConfig['company_id'] ?? '') ?>" maxlength="20" placeholder="<?= SettingsUiText::e('z. B. GOM') ?>" autocapitalize="characters">
+        <small class="dg-field-hint"><?= SettingsUiText::e('Für Nummernkreis-Platzhalter') ?> <code>{FIRMA}</code><?= SettingsUiText::e('. Leer lassen: beim Speichern wird das Kürzel aus dem Firmennamen gesetzt, z. B. „Dietrich Ganz OM“ →') ?> <code>DGOM</code>.</small>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Rechtlicher Name</span>
+        <span><?= SettingsUiText::e('Rechtlicher Name') ?></span>
         <input type="text" name="legal_name" value="<?= View::escape((string) ($ext['legal_name'] ?? '')) ?>">
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Unternehmenstyp</span>
+        <span><?= SettingsUiText::e('Unternehmenstyp') ?></span>
         <select name="company_type">
-          <option value="">— Bitte wählen —</option>
+          <option value=""><?= SettingsUiText::e('— Bitte wählen —') ?></option>
           <?php foreach (CompanyTypes::labels() as $typeKey => $typeLabel) : ?>
             <option value="<?= View::escape($typeKey) ?>"<?= ($ext['company_type'] ?? '') === $typeKey ? ' selected' : '' ?>><?= View::escape($typeLabel) ?></option>
           <?php endforeach; ?>
         </select>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Gewinnermittlung</span>
+        <span><?= SettingsUiText::e('Gewinnermittlung') ?></span>
         <select name="gewinnermittlung">
           <?php foreach (UmfirmierungService::GEWINNERMITTLUNG as $gKey => $gLabel) : ?>
             <option value="<?= View::escape($gKey) ?>"<?= ($ext['gewinnermittlung'] ?? '') === $gKey ? ' selected' : '' ?>><?= View::escape($gLabel) ?></option>
           <?php endforeach; ?>
         </select>
-        <small class="dg-field-hint">Steuert Hinweise (EÜR vs. Bilanz). Keine automatische Buchungsumstellung.</small>
+        <small class="dg-field-hint"><?= SettingsUiText::e('Steuert Hinweise (EÜR vs. Bilanz). Keine automatische Buchungsumstellung.') ?></small>
       </label>
       <label class="dg-field">
-        <span>E-Mail *</span>
-        <input type="email" name="email" data-email-assist="1" autocomplete="email" value="<?= View::escape($companyConfig['email']) ?>" required placeholder="info@firma.de">
+        <span><?= SettingsUiText::e('E-Mail *') ?></span>
+        <input type="email" name="email" data-email-assist="1" autocomplete="email" value="<?= View::escape($companyConfig['email']) ?>" required placeholder="<?= SettingsUiText::e('info@firma.de') ?>">
       </label>
       <label class="dg-field">
-        <span>Telefon</span>
+        <span><?= SettingsUiText::e('Telefon') ?></span>
         <input type="tel" name="phone" data-phone-assist="1" autocomplete="tel" inputmode="tel" value="<?= View::escape($companyConfig['phone']) ?>" placeholder="030 123456">
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Website</span>
+        <span><?= SettingsUiText::e('Website') ?></span>
         <input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="website" value="<?= View::escape($companyConfig['website']) ?>" placeholder="ganz-om.de">
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Straße</span>
+        <span><?= SettingsUiText::e('Straße') ?></span>
         <input type="text" name="street" value="<?= View::escape($companyConfig['street']) ?>">
       </label>
       <label class="dg-field">
@@ -199,17 +199,17 @@ $bankSummary = $filledBanks > 0
         <input type="text" name="postal" value="<?= View::escape($companyConfig['postal']) ?>" data-company-postal>
       </label>
       <label class="dg-field">
-        <span>Ort</span>
+        <span><?= SettingsUiText::e('Ort') ?></span>
         <input type="text" name="city" value="<?= View::escape($companyConfig['city']) ?>" data-company-city>
       </label>
       <label class="dg-field">
-        <span>Land</span>
+        <span><?= SettingsUiText::e('Land') ?></span>
         <input type="text" name="country" value="<?= View::escape($companyConfig['country']) ?>" maxlength="2">
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Branche</span>
+        <span><?= SettingsUiText::e('Branche') ?></span>
         <select name="industry" id="dg-company-industry">
-          <option value="">— Bitte wählen —</option>
+          <option value=""><?= SettingsUiText::e('— Bitte wählen —') ?></option>
           <?php foreach (IndustryBranches::groups() as $group => $items) : ?>
             <optgroup label="<?= View::escape($group) ?>">
               <?php foreach ($items as $key => $item) : ?>
@@ -220,10 +220,10 @@ $bankSummary = $filledBanks > 0
             </optgroup>
           <?php endforeach; ?>
         </select>
-        <small class="dg-field-hint">Orientierung an Finanzamt (WZ) und Berufsgenossenschaft.</small>
+        <small class="dg-field-hint"><?= SettingsUiText::e('Orientierung an Finanzamt (WZ) und Berufsgenossenschaft.') ?></small>
       </label>
       <div class="dg-field dg-field--wide">
-        <span>Anzahl Mitarbeiter</span>
+        <span><?= SettingsUiText::e('Anzahl Mitarbeiter') ?></span>
         <div class="dg-radio-row">
           <label class="dg-field dg-field--check">
             <input type="radio" name="employee_count_mode" value="auto"<?= ($ext['employee_count_mode'] ?? 'auto') !== 'manual' ? ' checked' : '' ?>>
@@ -231,13 +231,13 @@ $bankSummary = $filledBanks > 0
           </label>
           <label class="dg-field dg-field--check">
             <input type="radio" name="employee_count_mode" value="manual"<?= ($ext['employee_count_mode'] ?? '') === 'manual' ? ' checked' : '' ?>>
-            <span>Manuell</span>
+            <span><?= SettingsUiText::e('Manuell') ?></span>
             <input type="number" min="0" class="dg-input--narrow" name="employee_count_manual" value="<?= View::escape((string) ($ext['employee_count_manual'] ?? 0)) ?>">
           </label>
         </div>
         <small class="dg-field-hint">
-          Aktuell verwendet: <strong><?= (int) $displayEmployeeCount ?></strong>
-          — Zählung aus Kontakten mit Rolle Mitarbeiter/Administrator ohne Austrittsdatum.
+          <?= SettingsUiText::e('Aktuell verwendet:') ?> <strong><?= (int) $displayEmployeeCount ?></strong>
+          <?= SettingsUiText::e('— Zählung aus Kontakten mit Rolle Mitarbeiter/Administrator ohne Austrittsdatum.') ?>
         </small>
       </div>
     </div>
@@ -255,13 +255,13 @@ $bankSummary = $filledBanks > 0
       <button type="button" class="dg-dept-accordion__trigger" data-dept-toggle aria-expanded="false">
         <span class="dg-dept-accordion__icon" aria-hidden="true"></span>
         <span class="dg-dept-accordion__label">
-          <strong class="dg-dept-accordion__title">Firmendaten-Historie</strong>
+          <strong class="dg-dept-accordion__title"><?= SettingsUiText::e('Firmendaten-Historie') ?></strong>
           <span class="dg-dept-accordion__meta"><?= count($companyHistory) ?> Einträge</span>
         </span>
       </button>
     </header>
     <div class="dg-dept-accordion__panel" data-dept-panel hidden>
-      <p class="dg-field-hint">Stichtagsbezogene Snapshots bei Änderung von Name, Rechtsform, Gewinnermittlung, Steuernummer — für Prüfung/Impressum.</p>
+      <p class="dg-field-hint"><?= SettingsUiText::e('Stichtagsbezogene Snapshots bei Änderung von Name, Rechtsform, Gewinnermittlung, Steuernummer — für Prüfung/Impressum.') ?></p>
       <ul class="dg-muted" style="font-size:0.9rem;">
         <?php foreach ($companyHistory as $h) : ?>
           <?php
@@ -292,33 +292,33 @@ $bankSummary = $filledBanks > 0
       <button type="button" class="dg-dept-accordion__trigger" data-dept-toggle aria-expanded="false">
         <span class="dg-dept-accordion__icon" aria-hidden="true"></span>
         <span class="dg-dept-accordion__label">
-          <strong class="dg-dept-accordion__title">Inhaber / Gesellschafter</strong>
+          <strong class="dg-dept-accordion__title"><?= SettingsUiText::e('Inhaber / Gesellschafter') ?></strong>
           <span class="dg-dept-accordion__meta" data-dept-summary><?= View::escape($ownersSummary) ?></span>
         </span>
       </button>
     </header>
     <div class="dg-dept-accordion__panel" data-dept-panel hidden>
-    <p class="dg-field-hint">Ein oder mehrere Inhaber mit prozentualem Anteil am Unternehmen. Der Inhaber mit den meisten Anteilen (CRM-Benutzer verknüpft) wird automatisch Abteilungsleiter der Geschäftsführung; bei gleichen Anteilen der zuerst eingetragene.</p>
+    <p class="dg-field-hint"><?= SettingsUiText::e('Ein oder mehrere Inhaber mit prozentualem Anteil am Unternehmen. Der Inhaber mit den meisten Anteilen (CRM-Benutzer verknüpft) wird automatisch Abteilungsleiter der Geschäftsführung; bei gleichen Anteilen der zuerst eingetragene.') ?></p>
     <div class="dg-company-repeater" id="dg-owners-repeater" data-repeater="owners">
       <?php foreach ($owners as $i => $owner) : ?>
         <div class="dg-company-repeater__row dg-company-repeater__row--owners" data-repeater-row>
-          <label class="dg-field dg-field--wide"><span>Name</span><input type="text" name="owners[<?= (int) $i ?>][name]" value="<?= View::escape((string) ($owner['name'] ?? '')) ?>" data-owner-name></label>
-          <label class="dg-field"><span>Anteil %</span><input type="number" min="0" max="100" step="0.01" name="owners[<?= (int) $i ?>][share_percent]" value="<?= View::escape((string) ($owner['share_percent'] ?? '')) ?>" data-owner-share></label>
+          <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Name') ?></span><input type="text" name="owners[<?= (int) $i ?>][name]" value="<?= View::escape((string) ($owner['name'] ?? '')) ?>" data-owner-name></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('Anteil %') ?></span><input type="number" min="0" max="100" step="0.01" name="owners[<?= (int) $i ?>][share_percent]" value="<?= View::escape((string) ($owner['share_percent'] ?? '')) ?>" data-owner-share></label>
           <label class="dg-field dg-field--wide">
-            <span>CRM-Benutzer (optional)</span>
+            <span><?= SettingsUiText::e('CRM-Benutzer (optional)') ?></span>
             <select name="owners[<?= (int) $i ?>][user_id]">
-              <option value="0">— optional —</option>
+              <option value="0"><?= SettingsUiText::e('— optional —') ?></option>
               <?php foreach ($ownerUserOptions as $option) : ?>
                 <option value="<?= (int) $option['id'] ?>"<?= (int) ($owner['user_id'] ?? 0) === (int) $option['id'] ? ' selected' : '' ?>><?= View::escape($option['label']) ?></option>
               <?php endforeach; ?>
             </select>
           </label>
-          <button type="button" class="dg-button dg-button--ghost dg-repeater-remove">Entfernen</button>
+          <button type="button" class="dg-button dg-button--ghost dg-repeater-remove"><?= SettingsUiText::e('Entfernen') ?></button>
         </div>
       <?php endforeach; ?>
     </div>
     <p>
-      <button type="button" class="dg-button dg-button--secondary" data-repeater-add="owners">+ Inhaber hinzufügen</button>
+      <button type="button" class="dg-button dg-button--secondary" data-repeater-add="owners"><?= SettingsUiText::e('+ Inhaber hinzufügen') ?></button>
       <span id="dg-owners-share-total" class="dg-field-hint<?= abs($ownersShareTotal - 100) > 0.01 && $ownersShareTotal > 0 ? ' dg-owners-share-warning' : '' ?>">
         Summe Anteile: <?= View::escape(number_format($ownersShareTotal, 2, ',', '.')) ?> %
       </span>
@@ -331,34 +331,34 @@ $bankSummary = $filledBanks > 0
       <button type="button" class="dg-dept-accordion__trigger" data-dept-toggle aria-expanded="false">
         <span class="dg-dept-accordion__icon" aria-hidden="true"></span>
         <span class="dg-dept-accordion__label">
-          <strong class="dg-dept-accordion__title">Standorte / Adressen</strong>
+          <strong class="dg-dept-accordion__title"><?= SettingsUiText::e('Standorte / Adressen') ?></strong>
           <span class="dg-dept-accordion__meta" data-dept-summary><?= View::escape($addressesSummary) ?></span>
         </span>
       </button>
     </header>
     <div class="dg-dept-accordion__panel" data-dept-panel hidden>
-    <p class="dg-field-hint">Zentrale, Lager, Büros und weitere Standorte. Der Hauptsitz wird mit den Stammdaten oben synchronisiert.</p>
+    <p class="dg-field-hint"><?= SettingsUiText::e('Zentrale, Lager, Büros und weitere Standorte. Der Hauptsitz wird mit den Stammdaten oben synchronisiert.') ?></p>
     <div class="dg-company-repeater" id="dg-addresses-repeater" data-repeater="addresses">
       <?php foreach ($addresses as $i => $addr) : ?>
         <div class="dg-company-repeater__row" data-repeater-row>
           <label class="dg-field">
-            <span>Typ</span>
+            <span><?= SettingsUiText::e('Typ') ?></span>
             <select name="addresses[<?= (int) $i ?>][type]">
               <?php foreach (CompanyAddressTypes::labels() as $typeKey => $typeLabel) : ?>
                 <option value="<?= View::escape($typeKey) ?>"<?= ($addr['type'] ?? 'hauptsitz') === $typeKey ? ' selected' : '' ?>><?= View::escape($typeLabel) ?></option>
               <?php endforeach; ?>
             </select>
           </label>
-          <label class="dg-field"><span>Bezeichnung</span><input type="text" name="addresses[<?= (int) $i ?>][label]" value="<?= View::escape((string) ($addr['label'] ?? '')) ?>"></label>
-          <label class="dg-field dg-field--wide"><span>Straße</span><input type="text" name="addresses[<?= (int) $i ?>][street]" value="<?= View::escape((string) ($addr['street'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('Bezeichnung') ?></span><input type="text" name="addresses[<?= (int) $i ?>][label]" value="<?= View::escape((string) ($addr['label'] ?? '')) ?>"></label>
+          <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Straße') ?></span><input type="text" name="addresses[<?= (int) $i ?>][street]" value="<?= View::escape((string) ($addr['street'] ?? '')) ?>"></label>
           <label class="dg-field"><span>PLZ</span><input type="text" name="addresses[<?= (int) $i ?>][postal_code]" value="<?= View::escape((string) ($addr['postal_code'] ?? '')) ?>"></label>
-          <label class="dg-field"><span>Ort</span><input type="text" name="addresses[<?= (int) $i ?>][city]" value="<?= View::escape((string) ($addr['city'] ?? '')) ?>"></label>
-          <label class="dg-field"><span>Land</span><input type="text" name="addresses[<?= (int) $i ?>][country]" value="<?= View::escape((string) ($addr['country'] ?? 'DE')) ?>" maxlength="2"></label>
-          <button type="button" class="dg-button dg-button--ghost dg-repeater-remove">Entfernen</button>
+          <label class="dg-field"><span><?= SettingsUiText::e('Ort') ?></span><input type="text" name="addresses[<?= (int) $i ?>][city]" value="<?= View::escape((string) ($addr['city'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('Land') ?></span><input type="text" name="addresses[<?= (int) $i ?>][country]" value="<?= View::escape((string) ($addr['country'] ?? 'DE')) ?>" maxlength="2"></label>
+          <button type="button" class="dg-button dg-button--ghost dg-repeater-remove"><?= SettingsUiText::e('Entfernen') ?></button>
         </div>
       <?php endforeach; ?>
     </div>
-    <p><button type="button" class="dg-button dg-button--secondary" data-repeater-add="addresses">+ Adresse hinzufügen</button></p>
+    <p><button type="button" class="dg-button dg-button--secondary" data-repeater-add="addresses"><?= SettingsUiText::e('+ Adresse hinzufügen') ?></button></p>
     </div>
   </section>
 
@@ -367,7 +367,7 @@ $bankSummary = $filledBanks > 0
       <button type="button" class="dg-dept-accordion__trigger" data-dept-toggle aria-expanded="false">
         <span class="dg-dept-accordion__icon" aria-hidden="true"></span>
         <span class="dg-dept-accordion__label">
-          <strong class="dg-dept-accordion__title">Steuernummern &amp; Handelsregister</strong>
+          <strong class="dg-dept-accordion__title"><?= SettingsUiText::e('Steuernummern & Handelsregister') ?></strong>
           <span class="dg-dept-accordion__meta" data-dept-summary><?= View::escape($taxSummary) ?></span>
         </span>
       </button>
@@ -375,61 +375,61 @@ $bankSummary = $filledBanks > 0
     <div class="dg-dept-accordion__panel" data-dept-panel hidden>
     <div class="dg-form-grid">
       <div class="dg-field dg-field--wide">
-        <span>ESt-Steuernummer (Finanzamt-Zuordnung)</span>
+        <span><?= SettingsUiText::e('ESt-Steuernummer (Finanzamt-Zuordnung)') ?></span>
         <div class="dg-input-with-action">
           <input type="text" name="tax_numbers[est]" id="dg-tax-number-est" value="<?= View::escape((string) ($taxNumbers['est'] ?? $companyConfig['tax_number'])) ?>" data-tax-est translate="no">
-          <button type="button" class="dg-button dg-button--secondary" id="dg-lookup-finanzamt">Finanzamt ermitteln</button>
+          <button type="button" class="dg-button dg-button--secondary" id="dg-lookup-finanzamt"><?= SettingsUiText::e('Finanzamt ermitteln') ?></button>
         </div>
-        <small class="dg-field-hint">Format z. B. 127/219/40770 oder 13-stelliges ELSTER-Format — nicht die 11-stellige Steuer-ID.</small>
+        <small class="dg-field-hint"><?= SettingsUiText::e('Format z. B. 127/219/40770 oder 13-stelliges ELSTER-Format — nicht die 11-stellige Steuer-ID.') ?></small>
       </div>
       <label class="dg-field">
         <span>USt-IdNr.</span>
         <input type="text" name="tax_numbers[ust]" value="<?= View::escape((string) ($taxNumbers['ust'] ?? $companyConfig['vat_id'])) ?>" translate="no">
       </label>
       <label class="dg-field">
-        <span>Gewerbesteuer</span>
+        <span><?= SettingsUiText::e('Gewerbesteuer') ?></span>
         <input type="text" name="tax_numbers[gst]" value="<?= View::escape((string) ($taxNumbers['gst'] ?? '')) ?>" translate="no">
       </label>
       <label class="dg-field">
-        <span>Körperschaftsteuer</span>
+        <span><?= SettingsUiText::e('Körperschaftsteuer') ?></span>
         <input type="text" name="tax_numbers[kst]" value="<?= View::escape((string) ($taxNumbers['kst'] ?? '')) ?>" translate="no">
       </label>
       <label class="dg-field">
-        <span>Steuer-ID (11-stellig)</span>
+        <span><?= SettingsUiText::e('Steuer-ID (11-stellig)') ?></span>
         <input type="text" name="tax_numbers[steuer_id]" value="<?= View::escape((string) ($taxNumbers['steuer_id'] ?? '')) ?>" translate="no">
       </label>
       <label class="dg-field">
-        <span>Wirtschafts-ID</span>
+        <span><?= SettingsUiText::e('Wirtschafts-ID') ?></span>
         <input type="text" name="tax_numbers[wirtschafts_id]" value="<?= View::escape((string) ($taxNumbers['wirtschafts_id'] ?? '')) ?>" translate="no">
       </label>
       <label class="dg-field">
-        <span>GewSt-Hebesatz (%)</span>
+        <span><?= SettingsUiText::e('GewSt-Hebesatz (%)') ?></span>
         <input type="number" name="tax_rates[gewst_hebesatz]" min="0" max="900" step="1"
                value="<?= View::escape((string) ($ext['tax_rates']['gewst_hebesatz'] ?? 400)) ?>">
-        <small class="dg-field-hint">Gemeinde-Hebesatz, z. B. 400. Für Anschaffungsrechner.</small>
+        <small class="dg-field-hint"><?= SettingsUiText::e('Gemeinde-Hebesatz, z. B. 400. Für Anschaffungsrechner.') ?></small>
       </label>
       <label class="dg-field">
-        <span>KSt-Satz (%)</span>
+        <span><?= SettingsUiText::e('KSt-Satz (%)') ?></span>
         <input type="number" name="tax_rates[kst_satz]" min="0" max="30" step="0.1"
                value="<?= View::escape((string) ($ext['tax_rates']['kst_satz'] ?? 15)) ?>">
       </label>
       <label class="dg-field">
-        <span>SolZ auf KSt (%)</span>
+        <span><?= SettingsUiText::e('SolZ auf KSt (%)') ?></span>
         <input type="number" name="tax_rates[solz_satz]" min="0" max="10" step="0.1"
                value="<?= View::escape((string) ($ext['tax_rates']['solz_satz'] ?? 5.5)) ?>">
       </label>
       <label class="dg-field">
-        <span>ESt-Grenzsteuersatz (%)</span>
+        <span><?= SettingsUiText::e('ESt-Grenzsteuersatz (%)') ?></span>
         <input type="number" name="tax_rates[est_marginal]" min="0" max="55" step="0.1"
                value="<?= View::escape((string) ($ext['tax_rates']['est_marginal'] ?? 42)) ?>">
-        <small class="dg-field-hint">Geschätzter Orientierungswert für den Anschaffungsrechner (Einzelunternehmen / Personengesellschaften) — nicht für die Steuererklärung. Standard 42 % (häufiger Grenzbereich). Nur ändern, wenn Sie Ihren persönlichen Grenzsteuersatz sicher kennen (z. B. aus der letzten Veranlagung oder von Ihrer Steuerberatung). Bei Kapitalgesellschaften (GmbH/UG) wird dieses Feld nicht genutzt (dort KSt + SolZ).</small>
+        <small class="dg-field-hint"><?= SettingsUiText::e('Geschätzter Orientierungswert für den Anschaffungsrechner (Einzelunternehmen / Personengesellschaften) — nicht für die Steuererklärung. Standard 42 % (häufiger Grenzbereich). Nur ändern, wenn Sie Ihren persönlichen Grenzsteuersatz sicher kennen (z. B. aus der letzten Veranlagung oder von Ihrer Steuerberatung). Bei Kapitalgesellschaften (GmbH/UG) wird dieses Feld nicht genutzt (dort KSt + SolZ).') ?></small>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Registergericht</span>
+        <span><?= SettingsUiText::e('Registergericht') ?></span>
         <input type="text" name="trade_register[court]" value="<?= View::escape((string) ($tradeRegister['court'] ?? '')) ?>">
       </label>
       <label class="dg-field">
-        <span>Registernummer</span>
+        <span><?= SettingsUiText::e('Registernummer') ?></span>
         <input type="text" name="trade_register[number]" value="<?= View::escape((string) ($tradeRegister['number'] ?? '')) ?>">
       </label>
     </div>
@@ -437,15 +437,15 @@ $bankSummary = $filledBanks > 0
     <div class="dg-finanzamt-panel" id="dg-finanzamt-panel">
       <p class="dg-field-hint">GemFA-Datenbank: <?= (int) FinanzamtRegistry::count() ?> Finanzämter deutschlandweit.</p>
       <div class="dg-founder-lookup">
-        <p class="dg-field-hint"><strong>Noch keine Steuernummer?</strong> Finanzamt über Standort oder Suche ermitteln.</p>
+        <p class="dg-field-hint"><strong><?= SettingsUiText::e('Noch keine Steuernummer?') ?></strong> <?= SettingsUiText::e('Finanzamt über Standort oder Suche ermitteln.') ?></p>
         <div class="dg-input-with-action">
           <input type="text" id="dg-founder-plz" class="dg-input--narrow" placeholder="PLZ" maxlength="5">
-          <input type="text" id="dg-founder-city" placeholder="Ort">
-          <button type="button" class="dg-button dg-button--secondary dg-founder-lookup__action" id="dg-lookup-finanzamt-location">Nach Standort</button>
+          <input type="text" id="dg-founder-city" placeholder="<?= SettingsUiText::e('Ort') ?>">
+          <button type="button" class="dg-button dg-button--secondary dg-founder-lookup__action" id="dg-lookup-finanzamt-location"><?= SettingsUiText::e('Nach Standort') ?></button>
         </div>
         <div class="dg-input-with-action">
-          <input type="text" id="dg-founder-fa-search" placeholder="Finanzamtsname oder BuFa-Nr. …">
-          <button type="button" class="dg-button dg-button--secondary dg-founder-lookup__action" id="dg-lookup-finanzamt-search">Suchen</button>
+          <input type="text" id="dg-founder-fa-search" placeholder="<?= SettingsUiText::e('Finanzamtsname oder BuFa-Nr. …') ?>">
+          <button type="button" class="dg-button dg-button--secondary dg-founder-lookup__action" id="dg-lookup-finanzamt-search"><?= SettingsUiText::e('Suchen') ?></button>
         </div>
       </div>
       <div class="dg-finanzamt-card" id="dg-finanzamt-content">
@@ -464,7 +464,7 @@ $bankSummary = $filledBanks > 0
             if ($hoursLines !== []) :
                 ?>
             <div class="dg-opening-hours">
-              <p class="dg-opening-hours__title">Öffnungszeiten</p>
+              <p class="dg-opening-hours__title"><?= SettingsUiText::e('Öffnungszeiten') ?></p>
               <ul class="dg-opening-hours__list">
                 <?php foreach ($hoursLines as $hoursLine) : ?>
                   <?= FinanzamtOpeningHours::lineToHtmlItem((string) $hoursLine) ?>
@@ -475,91 +475,91 @@ $bankSummary = $filledBanks > 0
         <?php elseif (!empty($finanzamtResolved['error'])) : ?>
           <p class="dg-field-hint"><?= View::escape((string) $finanzamtResolved['error']) ?></p>
         <?php else : ?>
-          <p class="dg-field-hint">Steuernummer eingeben oder Standortsuche nutzen.</p>
+          <p class="dg-field-hint"><?= SettingsUiText::e('Steuernummer eingeben oder Standortsuche nutzen.') ?></p>
         <?php endif; ?>
       </div>
     </div>
 
-    <h4 class="dg-settings-section__subtitle">Zuständige Finanzämter</h4>
+    <h4 class="dg-settings-section__subtitle"><?= SettingsUiText::e('Zuständige Finanzämter') ?></h4>
     <p class="dg-field-hint">
-      Ein Finanzamt wird immer angezeigt. Weitere (z.&nbsp;B. anderer Standort oder Steuerart) über
-      „+ Finanzamt hinzufügen“.
+      <?= SettingsUiText::e('Ein Finanzamt wird immer angezeigt. Weitere (z. B. anderer Standort oder Steuerart) über
+      „+ Finanzamt hinzufügen“.') ?>
     </p>
     <div class="dg-company-repeater" id="dg-finanzaemter-repeater" data-repeater="finanzaemter" data-repeater-min="1">
       <?php foreach ($finanzaemter as $i => $fa) : ?>
         <div class="dg-company-repeater__row" data-repeater-row>
           <label class="dg-field"><span>BuFa-Nr.</span><input type="text" name="finanzaemter[<?= (int) $i ?>][bufo_nr]" value="<?= View::escape((string) ($fa['bufo_nr'] ?? '')) ?>"></label>
-          <label class="dg-field dg-field--wide"><span>Name</span><input type="text" name="finanzaemter[<?= (int) $i ?>][name]" value="<?= View::escape((string) ($fa['name'] ?? '')) ?>"></label>
-          <label class="dg-field dg-field--wide"><span>Straße</span><input type="text" name="finanzaemter[<?= (int) $i ?>][street]" value="<?= View::escape((string) ($fa['street'] ?? '')) ?>"></label>
+          <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Name') ?></span><input type="text" name="finanzaemter[<?= (int) $i ?>][name]" value="<?= View::escape((string) ($fa['name'] ?? '')) ?>"></label>
+          <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Straße') ?></span><input type="text" name="finanzaemter[<?= (int) $i ?>][street]" value="<?= View::escape((string) ($fa['street'] ?? '')) ?>"></label>
           <label class="dg-field"><span>PLZ</span><input type="text" name="finanzaemter[<?= (int) $i ?>][postal_code]" value="<?= View::escape((string) ($fa['postal_code'] ?? '')) ?>"></label>
-          <label class="dg-field"><span>Ort</span><input type="text" name="finanzaemter[<?= (int) $i ?>][city]" value="<?= View::escape((string) ($fa['city'] ?? '')) ?>"></label>
-          <label class="dg-field"><span>Telefon</span><input type="text" name="finanzaemter[<?= (int) $i ?>][phone]" value="<?= View::escape((string) ($fa['phone'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('Ort') ?></span><input type="text" name="finanzaemter[<?= (int) $i ?>][city]" value="<?= View::escape((string) ($fa['city'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('Telefon') ?></span><input type="text" name="finanzaemter[<?= (int) $i ?>][phone]" value="<?= View::escape((string) ($fa['phone'] ?? '')) ?>"></label>
           <?php
             $faChannels = FinanzamtRegistry::normalize_contact_channels(
                 (string) ($fa['email'] ?? ''),
                 (string) ($fa['website'] ?? '')
             );
             ?>
-          <label class="dg-field"><span>E-Mail</span><input type="email" name="finanzaemter[<?= (int) $i ?>][email]" value="<?= View::escape($faChannels['email']) ?>" autocomplete="off"></label>
-          <label class="dg-field dg-field--wide"><span>Website</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="finanzaemter[<?= (int) $i ?>][website]" value="<?= View::escape($faChannels['website']) ?>" placeholder="https://…"></label>
-          <label class="dg-field dg-field--wide"><span>Terminvereinbarung (URL)</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="finanzaemter[<?= (int) $i ?>][appointment_url]" value="<?= View::escape((string) ($fa['appointment_url'] ?? '')) ?>" placeholder="https://…"></label>
-          <label class="dg-field dg-field--wide"><span>Öffnungszeiten</span><textarea name="finanzaemter[<?= (int) $i ?>][opening_hours]" rows="4"><?= View::escape(FinanzamtOpeningHours::toPlainText((string) ($fa['opening_hours'] ?? ''))) ?></textarea></label>
-          <label class="dg-field dg-field--wide"><span>Notiz</span><input type="text" name="finanzaemter[<?= (int) $i ?>][notes]" value="<?= View::escape((string) ($fa['notes'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('E-Mail') ?></span><input type="email" name="finanzaemter[<?= (int) $i ?>][email]" value="<?= View::escape($faChannels['email']) ?>" autocomplete="off"></label>
+          <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Website') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="finanzaemter[<?= (int) $i ?>][website]" value="<?= View::escape($faChannels['website']) ?>" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
+          <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Terminvereinbarung (URL)') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="finanzaemter[<?= (int) $i ?>][appointment_url]" value="<?= View::escape((string) ($fa['appointment_url'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
+          <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Öffnungszeiten') ?></span><textarea name="finanzaemter[<?= (int) $i ?>][opening_hours]" rows="4"><?= View::escape(FinanzamtOpeningHours::toPlainText((string) ($fa['opening_hours'] ?? ''))) ?></textarea></label>
+          <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Notiz') ?></span><input type="text" name="finanzaemter[<?= (int) $i ?>][notes]" value="<?= View::escape((string) ($fa['notes'] ?? '')) ?>"></label>
           <label class="dg-field dg-field--checkbox dg-field--check">
             <input type="checkbox" name="finanzaemter[<?= (int) $i ?>][is_primary]" value="1"<?= !empty($fa['is_primary']) ? ' checked' : '' ?>>
-            <span>Haupt-Finanzamt</span>
+            <span><?= SettingsUiText::e('Haupt-Finanzamt') ?></span>
           </label>
-          <button type="button" class="dg-button dg-button--ghost dg-repeater-remove">Entfernen</button>
+          <button type="button" class="dg-button dg-button--ghost dg-repeater-remove"><?= SettingsUiText::e('Entfernen') ?></button>
         </div>
       <?php endforeach; ?>
     </div>
-    <p><button type="button" class="dg-button dg-button--secondary" data-repeater-add="finanzaemter">+ Finanzamt hinzufügen</button></p>
+    <p><button type="button" class="dg-button dg-button--secondary" data-repeater-add="finanzaemter"><?= SettingsUiText::e('+ Finanzamt hinzufügen') ?></button></p>
 
-    <h4 class="dg-settings-section__subtitle">Steuerliche Sonderfälle (0&nbsp;% MwSt)</h4>
+    <h4 class="dg-settings-section__subtitle"><?= SettingsUiText::e('Steuerliche Sonderfälle (0 % MwSt)') ?></h4>
     <p class="dg-field-hint">
-      Firmenstatus für Regelungen ohne Umsatzsteuerausweis. Kleinunternehmer §&nbsp;19 gilt belegübergreifend im Zeitraum;
-      Photovoltaik, §&nbsp;13b und §&nbsp;4 markieren, dass die Firma diese 0&nbsp;%-Fälle anwenden darf (Klauseln/Steuerschlüssel am Beleg).
-      Darstellungstexte der Belegkette bleiben unter
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('belegdarstellung')) ?>">Belegdarstellung</a>.
+      <?= SettingsUiText::e('Firmenstatus für Regelungen ohne Umsatzsteuerausweis. Kleinunternehmer § 19 gilt belegübergreifend im Zeitraum;
+      Photovoltaik, § 13b und § 4 markieren, dass die Firma diese 0 %-Fälle anwenden darf (Klauseln/Steuerschlüssel am Beleg).
+      Darstellungstexte der Belegkette bleiben unter') ?>
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('belegdarstellung')) ?>"><?= SettingsUiText::e('Belegdarstellung') ?></a>.
     </p>
 
     <fieldset class="dg-fieldset dg-mb-4">
-      <legend>Kleinunternehmer § 19 UStG</legend>
+      <legend><?= SettingsUiText::e('Kleinunternehmer § 19 UStG') ?></legend>
       <label class="dg-field dg-field--checkbox">
         <input type="checkbox" name="tax_special_cases[kleinunternehmer][enabled]" value="1"
           <?= !empty($ku['enabled']) ? ' checked' : '' ?>>
-        <span>Kleinunternehmerregelung aktiv</span>
+        <span><?= SettingsUiText::e('Kleinunternehmerregelung aktiv') ?></span>
       </label>
       <div class="dg-form-grid">
         <label class="dg-field">
-          <span>Gültig von</span>
+          <span><?= SettingsUiText::e('Gültig von') ?></span>
           <?= View::dateInputDe('tax_special_cases[kleinunternehmer][valid_from]', (string) ($ku['valid_from'] ?? '')) ?>
         </label>
         <label class="dg-field">
-          <span>Gültig bis (geplant)</span>
+          <span><?= SettingsUiText::e('Gültig bis (geplant)') ?></span>
           <?= View::dateInputDe('tax_special_cases[kleinunternehmer][valid_to]', (string) ($ku['valid_to'] ?? '')) ?>
         </label>
         <label class="dg-field">
-          <span>Vorzeitiger Abbruch ab</span>
+          <span><?= SettingsUiText::e('Vorzeitiger Abbruch ab') ?></span>
           <?= View::dateInputDe('tax_special_cases[kleinunternehmer][ended_early_at]', (string) ($ku['ended_early_at'] ?? '')) ?>
         </label>
       </div>
       <label class="dg-field dg-field--wide">
-        <span>Hinweistext auf Belegen</span>
+        <span><?= SettingsUiText::e('Hinweistext auf Belegen') ?></span>
         <textarea name="tax_special_cases[kleinunternehmer][hint_text]" rows="2"><?= View::escape((string) ($ku['hint_text'] ?? '')) ?></textarea>
-        <small class="dg-field-hint">Wird automatisch auf buchbaren Ausgangsbelegen im Gültigkeitszeitraum gedruckt.</small>
+        <small class="dg-field-hint"><?= SettingsUiText::e('Wird automatisch auf buchbaren Ausgangsbelegen im Gültigkeitszeitraum gedruckt.') ?></small>
       </label>
     </fieldset>
 
     <fieldset class="dg-fieldset dg-mb-4">
-      <legend>Photovoltaik § 12 Abs. 3 UStG</legend>
+      <legend><?= SettingsUiText::e('Photovoltaik § 12 Abs. 3 UStG') ?></legend>
       <label class="dg-field dg-field--checkbox">
         <input type="checkbox" name="tax_special_cases[photovoltaik][enabled]" value="1"
           <?= !empty($pv['enabled']) ? ' checked' : '' ?>>
-        <span>Firma führt PV-Lieferungen/Installationen mit 0&nbsp;% MwSt aus</span>
+        <span><?= SettingsUiText::e('Firma führt PV-Lieferungen/Installationen mit 0 % MwSt aus') ?></span>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Standard-Hinweistext (Klausel)</span>
+        <span><?= SettingsUiText::e('Standard-Hinweistext (Klausel)') ?></span>
         <textarea name="tax_special_cases[photovoltaik][hint_text]" rows="2"><?= View::escape((string) ($pv['hint_text'] ?? '')) ?></textarea>
       </label>
     </fieldset>
@@ -568,12 +568,12 @@ $bankSummary = $filledBanks > 0
       <label class="dg-field dg-field--checkbox">
         <input type="checkbox" name="tax_special_cases[reverse_charge_13b][enabled]" value="1"
           <?= !empty($rc13b['enabled']) ? ' checked' : '' ?>>
-        <span>Reverse Charge § 13b UStG (0&nbsp;% / Steuerschuldnerschaft Empfänger)</span>
+        <span><?= SettingsUiText::e('Reverse Charge § 13b UStG (0 % / Steuerschuldnerschaft Empfänger)') ?></span>
       </label>
       <label class="dg-field dg-field--checkbox">
         <input type="checkbox" name="tax_special_cases[tax_free_4][enabled]" value="1"
           <?= !empty($taxFree4['enabled']) ? ' checked' : '' ?>>
-        <span>Steuerfreie Umsätze § 4 UStG</span>
+        <span><?= SettingsUiText::e('Steuerfreie Umsätze § 4 UStG') ?></span>
       </label>
     </div>
 
@@ -585,7 +585,7 @@ $bankSummary = $filledBanks > 0
       <button type="button" class="dg-dept-accordion__trigger" data-dept-toggle aria-expanded="false">
         <span class="dg-dept-accordion__icon" aria-hidden="true"></span>
         <span class="dg-dept-accordion__label">
-          <strong class="dg-dept-accordion__title">Unfallversicherung (Berufsgenossenschaft / Unfallkasse)</strong>
+          <strong class="dg-dept-accordion__title"><?= SettingsUiText::e('Unfallversicherung (Berufsgenossenschaft / Unfallkasse)') ?></strong>
           <span class="dg-dept-accordion__meta" data-dept-summary><?= View::escape($uvSummary) ?></span>
         </span>
       </button>
@@ -601,10 +601,10 @@ $bankSummary = $filledBanks > 0
     </p>
     <div class="dg-form-grid">
       <label class="dg-field dg-field--wide">
-        <span>UV-Träger</span>
+        <span><?= SettingsUiText::e('UV-Träger') ?></span>
         <div class="dg-input-with-action">
           <select name="bg_data[carrier_key]" id="dg-uv-carrier">
-            <option value="">— Bitte wählen —</option>
+            <option value=""><?= SettingsUiText::e('— Bitte wählen —') ?></option>
             <?php foreach (['BG' => 'Berufsgenossenschaften', 'UK' => 'Unfallkassen'] as $type => $label) : ?>
               <?php if (!empty($bgCarrierOptions[$type])) : ?>
                 <optgroup label="<?= View::escape($label) ?>">
@@ -615,27 +615,27 @@ $bankSummary = $filledBanks > 0
               <?php endif; ?>
             <?php endforeach; ?>
           </select>
-          <button type="button" class="dg-button dg-button--secondary" id="dg-suggest-uv-carrier">Vorschlag aus Branche</button>
+          <button type="button" class="dg-button dg-button--secondary" id="dg-suggest-uv-carrier"><?= SettingsUiText::e('Vorschlag aus Branche') ?></button>
         </div>
       </label>
       <label class="dg-field">
-        <span>Unternehmensnummer (15-stellig)</span>
+        <span><?= SettingsUiText::e('Unternehmensnummer (15-stellig)') ?></span>
         <input type="text" name="bg_data[company_number]" id="dg-uv-company-number" maxlength="15" value="<?= View::escape((string) ($bgData['company_number'] ?? '')) ?>">
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Empfänger / UV-Träger</span>
+        <span><?= SettingsUiText::e('Empfänger / UV-Träger') ?></span>
         <input type="text" name="bg_data[recipient_name]" id="dg-uv-recipient" value="<?= View::escape((string) ($bgData['recipient_name'] ?? '')) ?>">
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Straße</span>
+        <span><?= SettingsUiText::e('Straße') ?></span>
         <input type="text" name="bg_data[street]" id="dg-uv-street" value="<?= View::escape((string) ($bgData['street'] ?? '')) ?>">
       </label>
       <label class="dg-field"><span>PLZ</span><input type="text" name="bg_data[postal_code]" id="dg-uv-postal" value="<?= View::escape((string) ($bgData['postal_code'] ?? '')) ?>"></label>
-      <label class="dg-field"><span>Ort</span><input type="text" name="bg_data[city]" id="dg-uv-city" value="<?= View::escape((string) ($bgData['city'] ?? '')) ?>"></label>
-      <label class="dg-field"><span>Telefon</span><input type="text" name="bg_data[phone]" value="<?= View::escape((string) ($bgData['phone'] ?? '')) ?>"></label>
-      <label class="dg-field"><span>E-Mail</span><input type="email" name="bg_data[email]" value="<?= View::escape((string) ($bgData['email'] ?? '')) ?>"></label>
-      <label class="dg-field dg-field--wide"><span>Website</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="bg_data[website]" value="<?= View::escape((string) ($bgData['website'] ?? '')) ?>" placeholder="https://…"></label>
-      <label class="dg-field dg-field--wide"><span>Terminvereinbarung (URL)</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="bg_data[appointment_url]" value="<?= View::escape((string) ($bgData['appointment_url'] ?? '')) ?>" placeholder="https://…"></label>
+      <label class="dg-field"><span><?= SettingsUiText::e('Ort') ?></span><input type="text" name="bg_data[city]" id="dg-uv-city" value="<?= View::escape((string) ($bgData['city'] ?? '')) ?>"></label>
+      <label class="dg-field"><span><?= SettingsUiText::e('Telefon') ?></span><input type="text" name="bg_data[phone]" value="<?= View::escape((string) ($bgData['phone'] ?? '')) ?>"></label>
+      <label class="dg-field"><span><?= SettingsUiText::e('E-Mail') ?></span><input type="email" name="bg_data[email]" value="<?= View::escape((string) ($bgData['email'] ?? '')) ?>"></label>
+      <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Website') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="bg_data[website]" value="<?= View::escape((string) ($bgData['website'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
+      <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Terminvereinbarung (URL)') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="bg_data[appointment_url]" value="<?= View::escape((string) ($bgData['appointment_url'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
     </div>
     </div>
   </section>
@@ -645,7 +645,7 @@ $bankSummary = $filledBanks > 0
       <button type="button" class="dg-dept-accordion__trigger" data-dept-toggle aria-expanded="false">
         <span class="dg-dept-accordion__icon" aria-hidden="true"></span>
         <span class="dg-dept-accordion__label">
-          <strong class="dg-dept-accordion__title">Agentur für Arbeit</strong>
+          <strong class="dg-dept-accordion__title"><?= SettingsUiText::e('Agentur für Arbeit') ?></strong>
           <span class="dg-dept-accordion__meta" data-dept-summary><?= View::escape($employmentSummary) ?></span>
         </span>
       </button>
@@ -653,18 +653,18 @@ $bankSummary = $filledBanks > 0
     <div class="dg-dept-accordion__panel" data-dept-panel hidden>
     <div class="dg-form-grid">
       <label class="dg-field dg-field--wide">
-        <span>Bezeichnung</span>
+        <span><?= SettingsUiText::e('Bezeichnung') ?></span>
         <input type="text" name="employment_agency[name]" value="<?= View::escape((string) ($employmentAgency['name'] ?? 'Agentur für Arbeit')) ?>">
       </label>
       <label class="dg-field">
-        <span>Betriebsnummer (8-stellig)</span>
+        <span><?= SettingsUiText::e('Betriebsnummer (8-stellig)') ?></span>
         <input type="text" name="employment_agency[betriebsnummer]" maxlength="8" value="<?= View::escape((string) ($employmentAgency['betriebsnummer'] ?? '')) ?>">
       </label>
-      <label class="dg-field"><span>Ansprechpartner</span><input type="text" name="employment_agency[contact]" value="<?= View::escape((string) ($employmentAgency['contact'] ?? '')) ?>"></label>
-      <label class="dg-field"><span>Telefon</span><input type="text" name="employment_agency[phone]" value="<?= View::escape((string) ($employmentAgency['phone'] ?? '')) ?>"></label>
-      <label class="dg-field"><span>E-Mail</span><input type="email" name="employment_agency[email]" value="<?= View::escape((string) ($employmentAgency['email'] ?? '')) ?>"></label>
-      <label class="dg-field dg-field--wide"><span>Website</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="employment_agency[website]" value="<?= View::escape((string) ($employmentAgency['website'] ?? '')) ?>" placeholder="https://…"></label>
-      <label class="dg-field dg-field--wide"><span>Terminvereinbarung (URL)</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="employment_agency[appointment_url]" value="<?= View::escape((string) ($employmentAgency['appointment_url'] ?? '')) ?>" placeholder="https://…"></label>
+      <label class="dg-field"><span><?= SettingsUiText::e('Ansprechpartner') ?></span><input type="text" name="employment_agency[contact]" value="<?= View::escape((string) ($employmentAgency['contact'] ?? '')) ?>"></label>
+      <label class="dg-field"><span><?= SettingsUiText::e('Telefon') ?></span><input type="text" name="employment_agency[phone]" value="<?= View::escape((string) ($employmentAgency['phone'] ?? '')) ?>"></label>
+      <label class="dg-field"><span><?= SettingsUiText::e('E-Mail') ?></span><input type="email" name="employment_agency[email]" value="<?= View::escape((string) ($employmentAgency['email'] ?? '')) ?>"></label>
+      <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Website') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="employment_agency[website]" value="<?= View::escape((string) ($employmentAgency['website'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
+      <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Terminvereinbarung (URL)') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="employment_agency[appointment_url]" value="<?= View::escape((string) ($employmentAgency['appointment_url'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
     </div>
     </div>
   </section>
@@ -674,7 +674,7 @@ $bankSummary = $filledBanks > 0
       <button type="button" class="dg-dept-accordion__trigger" data-dept-toggle aria-expanded="false">
         <span class="dg-dept-accordion__icon" aria-hidden="true"></span>
         <span class="dg-dept-accordion__label">
-          <strong class="dg-dept-accordion__title">Kammern, Gewerkschaft &amp; Betriebsrat</strong>
+          <strong class="dg-dept-accordion__title"><?= SettingsUiText::e('Kammern, Gewerkschaft & Betriebsrat') ?></strong>
           <span class="dg-dept-accordion__meta" data-dept-summary><?= View::escape($institutionsSummary) ?></span>
         </span>
       </button>
@@ -687,15 +687,15 @@ $bankSummary = $filledBanks > 0
           ?>
         <div class="dg-institution-card">
           <h4><?= View::escape($instTitle) ?></h4>
-          <label class="dg-field dg-field--wide"><span>Name / Organisation</span><input type="text" name="institutions[<?= View::escape($instKey) ?>][name]" value="<?= View::escape((string) ($inst['name'] ?? '')) ?>"></label>
+          <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Name / Organisation') ?></span><input type="text" name="institutions[<?= View::escape($instKey) ?>][name]" value="<?= View::escape((string) ($inst['name'] ?? '')) ?>"></label>
           <?php if ($hasMemberNo) : ?>
-            <label class="dg-field"><span>Mitgliedsnummer</span><input type="text" name="institutions[<?= View::escape($instKey) ?>][member_no]" value="<?= View::escape((string) ($inst['member_no'] ?? '')) ?>"></label>
+            <label class="dg-field"><span><?= SettingsUiText::e('Mitgliedsnummer') ?></span><input type="text" name="institutions[<?= View::escape($instKey) ?>][member_no]" value="<?= View::escape((string) ($inst['member_no'] ?? '')) ?>"></label>
           <?php endif; ?>
-          <label class="dg-field"><span>Ansprechpartner</span><input type="text" name="institutions[<?= View::escape($instKey) ?>][contact]" value="<?= View::escape((string) ($inst['contact'] ?? '')) ?>"></label>
-          <label class="dg-field"><span>Telefon</span><input type="text" name="institutions[<?= View::escape($instKey) ?>][phone]" value="<?= View::escape((string) ($inst['phone'] ?? '')) ?>"></label>
-          <label class="dg-field"><span>E-Mail</span><input type="email" name="institutions[<?= View::escape($instKey) ?>][email]" value="<?= View::escape((string) ($inst['email'] ?? '')) ?>"></label>
-          <label class="dg-field dg-field--wide"><span>Website</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="institutions[<?= View::escape($instKey) ?>][website]" value="<?= View::escape((string) ($inst['website'] ?? '')) ?>" placeholder="https://…"></label>
-          <label class="dg-field dg-field--wide"><span>Terminvereinbarung (URL)</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="institutions[<?= View::escape($instKey) ?>][appointment_url]" value="<?= View::escape((string) ($inst['appointment_url'] ?? '')) ?>" placeholder="https://…"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('Ansprechpartner') ?></span><input type="text" name="institutions[<?= View::escape($instKey) ?>][contact]" value="<?= View::escape((string) ($inst['contact'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('Telefon') ?></span><input type="text" name="institutions[<?= View::escape($instKey) ?>][phone]" value="<?= View::escape((string) ($inst['phone'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('E-Mail') ?></span><input type="email" name="institutions[<?= View::escape($instKey) ?>][email]" value="<?= View::escape((string) ($inst['email'] ?? '')) ?>"></label>
+          <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Website') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="institutions[<?= View::escape($instKey) ?>][website]" value="<?= View::escape((string) ($inst['website'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
+          <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Terminvereinbarung (URL)') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="institutions[<?= View::escape($instKey) ?>][appointment_url]" value="<?= View::escape((string) ($inst['appointment_url'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
         </div>
       <?php endforeach; ?>
     </div>
@@ -707,28 +707,28 @@ $bankSummary = $filledBanks > 0
       <button type="button" class="dg-dept-accordion__trigger" data-dept-toggle aria-expanded="false">
         <span class="dg-dept-accordion__icon" aria-hidden="true"></span>
         <span class="dg-dept-accordion__label">
-          <strong class="dg-dept-accordion__title">Berufsständische Kammern</strong>
+          <strong class="dg-dept-accordion__title"><?= SettingsUiText::e('Berufsständische Kammern') ?></strong>
           <span class="dg-dept-accordion__meta" data-dept-summary><?= View::escape($profChambersSummary) ?></span>
         </span>
       </button>
     </header>
     <div class="dg-dept-accordion__panel" data-dept-panel hidden>
-    <p class="dg-field-hint">Z. B. Ärztekammer, Rechtsanwaltskammer, Architektenkammer — branchenabhängig.</p>
+    <p class="dg-field-hint"><?= SettingsUiText::e('Z. B. Ärztekammer, Rechtsanwaltskammer, Architektenkammer — branchenabhängig.') ?></p>
     <div class="dg-company-repeater" id="dg-professional-chambers-repeater" data-repeater="professional_chambers">
       <?php foreach ($professionalChambers as $i => $row) : ?>
         <div class="dg-company-repeater__row" data-repeater-row>
-          <label class="dg-field dg-field--wide"><span>Kammer</span><input type="text" name="professional_chambers[<?= (int) $i ?>][name]" value="<?= View::escape((string) ($row['name'] ?? '')) ?>"></label>
-          <label class="dg-field"><span>Mitgliedsnummer</span><input type="text" name="professional_chambers[<?= (int) $i ?>][member_no]" value="<?= View::escape((string) ($row['member_no'] ?? '')) ?>"></label>
-          <label class="dg-field"><span>Ansprechpartner</span><input type="text" name="professional_chambers[<?= (int) $i ?>][contact]" value="<?= View::escape((string) ($row['contact'] ?? '')) ?>"></label>
-          <label class="dg-field"><span>Telefon</span><input type="text" name="professional_chambers[<?= (int) $i ?>][phone]" value="<?= View::escape((string) ($row['phone'] ?? '')) ?>"></label>
-          <label class="dg-field"><span>E-Mail</span><input type="email" name="professional_chambers[<?= (int) $i ?>][email]" value="<?= View::escape((string) ($row['email'] ?? '')) ?>"></label>
-          <label class="dg-field dg-field--wide"><span>Website</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="professional_chambers[<?= (int) $i ?>][website]" value="<?= View::escape((string) ($row['website'] ?? '')) ?>" placeholder="https://…"></label>
-          <label class="dg-field dg-field--wide"><span>Terminvereinbarung (URL)</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="professional_chambers[<?= (int) $i ?>][appointment_url]" value="<?= View::escape((string) ($row['appointment_url'] ?? '')) ?>" placeholder="https://…"></label>
-          <button type="button" class="dg-button dg-button--ghost dg-repeater-remove">Entfernen</button>
+          <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Kammer') ?></span><input type="text" name="professional_chambers[<?= (int) $i ?>][name]" value="<?= View::escape((string) ($row['name'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('Mitgliedsnummer') ?></span><input type="text" name="professional_chambers[<?= (int) $i ?>][member_no]" value="<?= View::escape((string) ($row['member_no'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('Ansprechpartner') ?></span><input type="text" name="professional_chambers[<?= (int) $i ?>][contact]" value="<?= View::escape((string) ($row['contact'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('Telefon') ?></span><input type="text" name="professional_chambers[<?= (int) $i ?>][phone]" value="<?= View::escape((string) ($row['phone'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('E-Mail') ?></span><input type="email" name="professional_chambers[<?= (int) $i ?>][email]" value="<?= View::escape((string) ($row['email'] ?? '')) ?>"></label>
+          <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Website') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="professional_chambers[<?= (int) $i ?>][website]" value="<?= View::escape((string) ($row['website'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
+          <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Terminvereinbarung (URL)') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="professional_chambers[<?= (int) $i ?>][appointment_url]" value="<?= View::escape((string) ($row['appointment_url'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
+          <button type="button" class="dg-button dg-button--ghost dg-repeater-remove"><?= SettingsUiText::e('Entfernen') ?></button>
         </div>
       <?php endforeach; ?>
     </div>
-    <p><button type="button" class="dg-button dg-button--secondary" data-repeater-add="professional_chambers">+ Kammer hinzufügen</button></p>
+    <p><button type="button" class="dg-button dg-button--secondary" data-repeater-add="professional_chambers"><?= SettingsUiText::e('+ Kammer hinzufügen') ?></button></p>
     </div>
   </section>
 
@@ -737,7 +737,7 @@ $bankSummary = $filledBanks > 0
       <button type="button" class="dg-dept-accordion__trigger" data-dept-toggle aria-expanded="false">
         <span class="dg-dept-accordion__icon" aria-hidden="true"></span>
         <span class="dg-dept-accordion__label">
-          <strong class="dg-dept-accordion__title">Berufsverbände / Innungen</strong>
+          <strong class="dg-dept-accordion__title"><?= SettingsUiText::e('Berufsverbände / Innungen') ?></strong>
           <span class="dg-dept-accordion__meta" data-dept-summary><?= View::escape($tradeAssocSummary) ?></span>
         </span>
       </button>
@@ -746,18 +746,18 @@ $bankSummary = $filledBanks > 0
     <div class="dg-company-repeater" id="dg-trade-associations-repeater" data-repeater="trade_associations">
       <?php foreach ($tradeAssociations as $i => $row) : ?>
         <div class="dg-company-repeater__row" data-repeater-row>
-          <label class="dg-field dg-field--wide"><span>Verband / Innung</span><input type="text" name="trade_associations[<?= (int) $i ?>][name]" value="<?= View::escape((string) ($row['name'] ?? '')) ?>"></label>
-          <label class="dg-field"><span>Mitgliedsnummer</span><input type="text" name="trade_associations[<?= (int) $i ?>][member_no]" value="<?= View::escape((string) ($row['member_no'] ?? '')) ?>"></label>
-          <label class="dg-field"><span>Ansprechpartner</span><input type="text" name="trade_associations[<?= (int) $i ?>][contact]" value="<?= View::escape((string) ($row['contact'] ?? '')) ?>"></label>
-          <label class="dg-field"><span>Telefon</span><input type="text" name="trade_associations[<?= (int) $i ?>][phone]" value="<?= View::escape((string) ($row['phone'] ?? '')) ?>"></label>
-          <label class="dg-field"><span>E-Mail</span><input type="email" name="trade_associations[<?= (int) $i ?>][email]" value="<?= View::escape((string) ($row['email'] ?? '')) ?>"></label>
-          <label class="dg-field dg-field--wide"><span>Website</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="trade_associations[<?= (int) $i ?>][website]" value="<?= View::escape((string) ($row['website'] ?? '')) ?>" placeholder="https://…"></label>
-          <label class="dg-field dg-field--wide"><span>Terminvereinbarung (URL)</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="trade_associations[<?= (int) $i ?>][appointment_url]" value="<?= View::escape((string) ($row['appointment_url'] ?? '')) ?>" placeholder="https://…"></label>
-          <button type="button" class="dg-button dg-button--ghost dg-repeater-remove">Entfernen</button>
+          <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Verband / Innung') ?></span><input type="text" name="trade_associations[<?= (int) $i ?>][name]" value="<?= View::escape((string) ($row['name'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('Mitgliedsnummer') ?></span><input type="text" name="trade_associations[<?= (int) $i ?>][member_no]" value="<?= View::escape((string) ($row['member_no'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('Ansprechpartner') ?></span><input type="text" name="trade_associations[<?= (int) $i ?>][contact]" value="<?= View::escape((string) ($row['contact'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('Telefon') ?></span><input type="text" name="trade_associations[<?= (int) $i ?>][phone]" value="<?= View::escape((string) ($row['phone'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('E-Mail') ?></span><input type="email" name="trade_associations[<?= (int) $i ?>][email]" value="<?= View::escape((string) ($row['email'] ?? '')) ?>"></label>
+          <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Website') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="trade_associations[<?= (int) $i ?>][website]" value="<?= View::escape((string) ($row['website'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
+          <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Terminvereinbarung (URL)') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="trade_associations[<?= (int) $i ?>][appointment_url]" value="<?= View::escape((string) ($row['appointment_url'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
+          <button type="button" class="dg-button dg-button--ghost dg-repeater-remove"><?= SettingsUiText::e('Entfernen') ?></button>
         </div>
       <?php endforeach; ?>
     </div>
-    <p><button type="button" class="dg-button dg-button--secondary" data-repeater-add="trade_associations">+ Verband / Innung hinzufügen</button></p>
+    <p><button type="button" class="dg-button dg-button--secondary" data-repeater-add="trade_associations"><?= SettingsUiText::e('+ Verband / Innung hinzufügen') ?></button></p>
     </div>
   </section>
 
@@ -766,36 +766,36 @@ $bankSummary = $filledBanks > 0
       <button type="button" class="dg-dept-accordion__trigger" data-dept-toggle aria-expanded="false">
         <span class="dg-dept-accordion__icon" aria-hidden="true"></span>
         <span class="dg-dept-accordion__label">
-          <strong class="dg-dept-accordion__title">Pflicht- und freiwillige Mitgliedschaften</strong>
+          <strong class="dg-dept-accordion__title"><?= SettingsUiText::e('Pflicht- und freiwillige Mitgliedschaften') ?></strong>
           <span class="dg-dept-accordion__meta" data-dept-summary><?= View::escape($membershipsSummary) ?></span>
         </span>
       </button>
     </header>
     <div class="dg-dept-accordion__panel" data-dept-panel hidden>
-    <p class="dg-field-hint">Allgemein für branchenspezifische Organisationen (z. B. VDE, TÜV-Mitgliedschaft, Fachverband).</p>
+    <p class="dg-field-hint"><?= SettingsUiText::e('Allgemein für branchenspezifische Organisationen (z. B. VDE, TÜV-Mitgliedschaft, Fachverband).') ?></p>
     <div class="dg-company-repeater" id="dg-memberships-repeater" data-repeater="memberships">
       <?php foreach ($memberships as $i => $row) : ?>
         <div class="dg-company-repeater__row" data-repeater-row>
-          <label class="dg-field dg-field--wide"><span>Organisation</span><input type="text" name="memberships[<?= (int) $i ?>][name]" value="<?= View::escape((string) ($row['name'] ?? '')) ?>" placeholder="z. B. VDE"></label>
+          <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Organisation') ?></span><input type="text" name="memberships[<?= (int) $i ?>][name]" value="<?= View::escape((string) ($row['name'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('z. B. VDE') ?>"></label>
           <label class="dg-field">
-            <span>Art</span>
+            <span><?= SettingsUiText::e('Art') ?></span>
             <select name="memberships[<?= (int) $i ?>][obligation]">
-              <option value="mandatory"<?= ($row['obligation'] ?? '') === 'mandatory' ? ' selected' : '' ?>>Pflichtmitgliedschaft</option>
-              <option value="voluntary"<?= ($row['obligation'] ?? 'voluntary') === 'voluntary' ? ' selected' : '' ?>>Freiwillige Mitgliedschaft</option>
+              <option value="mandatory"<?= ($row['obligation'] ?? '') === 'mandatory' ? ' selected' : '' ?>><?= SettingsUiText::e('Pflichtmitgliedschaft') ?></option>
+              <option value="voluntary"<?= ($row['obligation'] ?? 'voluntary') === 'voluntary' ? ' selected' : '' ?>><?= SettingsUiText::e('Freiwillige Mitgliedschaft') ?></option>
             </select>
           </label>
-          <label class="dg-field"><span>Mitgliedsnummer</span><input type="text" name="memberships[<?= (int) $i ?>][member_no]" value="<?= View::escape((string) ($row['member_no'] ?? '')) ?>"></label>
-          <label class="dg-field"><span>Ansprechpartner</span><input type="text" name="memberships[<?= (int) $i ?>][contact]" value="<?= View::escape((string) ($row['contact'] ?? '')) ?>"></label>
-          <label class="dg-field"><span>Telefon</span><input type="text" name="memberships[<?= (int) $i ?>][phone]" value="<?= View::escape((string) ($row['phone'] ?? '')) ?>"></label>
-          <label class="dg-field"><span>E-Mail</span><input type="email" name="memberships[<?= (int) $i ?>][email]" value="<?= View::escape((string) ($row['email'] ?? '')) ?>"></label>
-          <label class="dg-field dg-field--wide"><span>Website</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="memberships[<?= (int) $i ?>][website]" value="<?= View::escape((string) ($row['website'] ?? '')) ?>" placeholder="https://…"></label>
-          <label class="dg-field dg-field--wide"><span>Terminvereinbarung (URL)</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="memberships[<?= (int) $i ?>][appointment_url]" value="<?= View::escape((string) ($row['appointment_url'] ?? '')) ?>" placeholder="https://…"></label>
-          <label class="dg-field dg-field--wide"><span>Notiz</span><input type="text" name="memberships[<?= (int) $i ?>][notes]" value="<?= View::escape((string) ($row['notes'] ?? '')) ?>"></label>
-          <button type="button" class="dg-button dg-button--ghost dg-repeater-remove">Entfernen</button>
+          <label class="dg-field"><span><?= SettingsUiText::e('Mitgliedsnummer') ?></span><input type="text" name="memberships[<?= (int) $i ?>][member_no]" value="<?= View::escape((string) ($row['member_no'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('Ansprechpartner') ?></span><input type="text" name="memberships[<?= (int) $i ?>][contact]" value="<?= View::escape((string) ($row['contact'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('Telefon') ?></span><input type="text" name="memberships[<?= (int) $i ?>][phone]" value="<?= View::escape((string) ($row['phone'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('E-Mail') ?></span><input type="email" name="memberships[<?= (int) $i ?>][email]" value="<?= View::escape((string) ($row['email'] ?? '')) ?>"></label>
+          <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Website') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="memberships[<?= (int) $i ?>][website]" value="<?= View::escape((string) ($row['website'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
+          <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Terminvereinbarung (URL)') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="memberships[<?= (int) $i ?>][appointment_url]" value="<?= View::escape((string) ($row['appointment_url'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
+          <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Notiz') ?></span><input type="text" name="memberships[<?= (int) $i ?>][notes]" value="<?= View::escape((string) ($row['notes'] ?? '')) ?>"></label>
+          <button type="button" class="dg-button dg-button--ghost dg-repeater-remove"><?= SettingsUiText::e('Entfernen') ?></button>
         </div>
       <?php endforeach; ?>
     </div>
-    <p><button type="button" class="dg-button dg-button--secondary" data-repeater-add="memberships">+ Mitgliedschaft hinzufügen</button></p>
+    <p><button type="button" class="dg-button dg-button--secondary" data-repeater-add="memberships"><?= SettingsUiText::e('+ Mitgliedschaft hinzufügen') ?></button></p>
     </div>
   </section>
 
@@ -804,30 +804,30 @@ $bankSummary = $filledBanks > 0
       <button type="button" class="dg-dept-accordion__trigger" data-dept-toggle aria-expanded="false">
         <span class="dg-dept-accordion__icon" aria-hidden="true"></span>
         <span class="dg-dept-accordion__label">
-          <strong class="dg-dept-accordion__title">Bankverbindungen &amp; Zahlungsdienstleister</strong>
+          <strong class="dg-dept-accordion__title"><?= SettingsUiText::e('Bankverbindungen & Zahlungsdienstleister') ?></strong>
           <span class="dg-dept-accordion__meta" data-dept-summary><?= View::escape($bankSummary) ?></span>
         </span>
       </button>
     </header>
     <div class="dg-dept-accordion__panel" data-dept-panel hidden>
     <p class="dg-field-hint">
-      IBAN/BIC/Bank werden vorgeschlagen. Bei <strong>Kreditkarte</strong>: Nummer nur zur Erkennung eingeben (wird maskiert, Vollnummer nicht gespeichert).
-      Viele Karten haben eine <strong>IBAN</strong> — die erscheint auf Rechnungen, wenn „Hauptkonto auf Dokumenten“ gesetzt ist.
-      Monatliche Kundenzahlungen: SEPA per IBAN oder Token über Stripe/Mollie — nicht die Roh-Kartennummer.
+      <?= SettingsUiText::e('IBAN/BIC/Bank werden vorgeschlagen. Bei') ?> <strong><?= SettingsUiText::e('Kreditkarte') ?></strong><?= SettingsUiText::e(': Nummer nur zur Erkennung eingeben (wird maskiert, Vollnummer nicht gespeichert).
+      Viele Karten haben eine') ?> <strong><?= SettingsUiText::e('IBAN') ?></strong> <?= SettingsUiText::e('— die erscheint auf Rechnungen, wenn „Hauptkonto auf Dokumenten“ gesetzt ist.
+      Monatliche Kundenzahlungen: SEPA per IBAN oder Token über Stripe/Mollie — nicht die Roh-Kartennummer.') ?>
     </p>
     <div id="dg-company-bank-repeater" class="dg-bank-repeater" data-bank-title="<?= View::escape(UiLocale::text('crm.contacts.bank.card_title', 'Konto / Zahlungsdienst {n}')) ?>">
       <?php foreach ($bankAccounts as $i => $account) : ?>
         <?php View::render('partials/bank-account-card', compact('i', 'account', 'bankTypes')); ?>
       <?php endforeach; ?>
     </div>
-    <p><button type="button" class="dg-button dg-button--secondary" data-bank-add data-bank-repeater="dg-company-bank-repeater">+ Konto / Zahlungsdienst hinzufügen</button></p>
+    <p><button type="button" class="dg-button dg-button--secondary" data-bank-add data-bank-repeater="dg-company-bank-repeater"><?= SettingsUiText::e('+ Konto / Zahlungsdienst hinzufügen') ?></button></p>
     </div>
   </section>
 
   </div>
 
   <div class="dg-form-actions">
-    <button type="submit" name="company_save" value="1" class="dg-button dg-button--primary">Firmendaten speichern</button>
+    <button type="submit" name="company_save" value="1" class="dg-button dg-button--primary"><?= SettingsUiText::e('Firmendaten speichern') ?></button>
   </div>
 </form>
 
@@ -841,20 +841,20 @@ $vatMethod = (string) ($vatCurrent['method'] ?? VatTaxationSettings::METHOD_SOLL
 ?>
 <div class="dg-stack" id="dg-company-proofs">
 <section class="dg-panel">
-  <h3 class="dg-settings-section__subtitle">Nachweise (empfohlen / optional)</h3>
+  <h3 class="dg-settings-section__subtitle"><?= SettingsUiText::e('Nachweise (empfohlen / optional)') ?></h3>
   <p class="dg-field-hint">
-    Ablage von FA-/Behörden-Schreiben und Auszügen zu den Firmendaten oben.
-    Pflicht-Bescheid nur bei Ist-Versteuerung (Abschnitt darunter).
+    <?= SettingsUiText::e('Ablage von FA-/Behörden-Schreiben und Auszügen zu den Firmendaten oben.
+    Pflicht-Bescheid nur bei Ist-Versteuerung (Abschnitt darunter).') ?>
   </p>
 
   <div class="dg-table-wrap">
     <table class="dg-table">
       <thead>
         <tr>
-          <th>Nachweis</th>
-          <th>Stufe</th>
-          <th>Stand</th>
-          <th class="dg-table__actions">Datei</th>
+          <th><?= SettingsUiText::e('Nachweis') ?></th>
+          <th><?= SettingsUiText::e('Stufe') ?></th>
+          <th><?= SettingsUiText::e('Stand') ?></th>
+          <th class="dg-table__actions"><?= SettingsUiText::e('Datei') ?></th>
         </tr>
       </thead>
       <tbody>
@@ -897,10 +897,10 @@ $vatMethod = (string) ($vatCurrent['method'] ?? VatTaxationSettings::METHOD_SOLL
 
   <form class="dg-form" method="post" action="<?= View::escape($proofUrl) ?>" enctype="multipart/form-data">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
-    <h4 class="dg-settings-section__subtitle">Nachweis hochladen</h4>
+    <h4 class="dg-settings-section__subtitle"><?= SettingsUiText::e('Nachweis hochladen') ?></h4>
     <div class="dg-form-grid">
       <label class="dg-field dg-field--wide">
-        <span>Typ</span>
+        <span><?= SettingsUiText::e('Typ') ?></span>
         <select name="proof_key" required>
           <?php foreach ($proofCatalog as $proofKey => $meta) : ?>
             <option value="<?= View::escape($proofKey) ?>"><?= View::escape((string) ($meta['label'] ?? $proofKey)) ?></option>
@@ -908,33 +908,33 @@ $vatMethod = (string) ($vatCurrent['method'] ?? VatTaxationSettings::METHOD_SOLL
         </select>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Datei (PDF/Bild)</span>
+        <span><?= SettingsUiText::e('Datei (PDF/Bild)') ?></span>
         <input type="file" name="proof_file" accept=".pdf,.jpg,.jpeg,.png,.webp" required>
       </label>
       <label class="dg-field">
-        <span>Dokumentdatum</span>
+        <span><?= SettingsUiText::e('Dokumentdatum') ?></span>
         <?= View::dateInputDe('proof[document_date]', '') ?>
       </label>
       <label class="dg-field">
-        <span>Aktenzeichen</span>
+        <span><?= SettingsUiText::e('Aktenzeichen') ?></span>
         <input type="text" name="proof[reference_no]" maxlength="120" autocomplete="off">
       </label>
     </div>
     <div class="dg-form-actions">
-      <button type="submit" name="company_proof_save" value="1" class="dg-button dg-button--primary">Nachweis speichern</button>
+      <button type="submit" name="company_proof_save" value="1" class="dg-button dg-button--primary"><?= SettingsUiText::e('Nachweis speichern') ?></button>
     </div>
   </form>
 </section>
 
 <section class="dg-panel">
-  <h3 class="dg-settings-section__subtitle">Soll- / Ist-Versteuerung (USt)</h3>
+  <h3 class="dg-settings-section__subtitle"><?= SettingsUiText::e('Soll- / Ist-Versteuerung (USt)') ?></h3>
   <p class="dg-field-hint">
-    Standard ist Soll-Versteuerung (nach vereinbarten Entgelten / Belegdatum).
-    Umstellung auf Ist-Versteuerung (§&nbsp;20 UStG) nur nach Gestattung des Finanzamts —
-    der Bescheid muss hier abgelegt werden. Wirkung ab dem Stichtag auf UStVA und USt-Buchung.
+    <?= SettingsUiText::e('Standard ist Soll-Versteuerung (nach vereinbarten Entgelten / Belegdatum).
+    Umstellung auf Ist-Versteuerung (§ 20 UStG) nur nach Gestattung des Finanzamts —
+    der Bescheid muss hier abgelegt werden. Wirkung ab dem Stichtag auf UStVA und USt-Buchung.') ?>
   </p>
   <p class="dg-field-hint">
-    Aktuell:
+    <?= SettingsUiText::e('Aktuell:') ?>
     <strong><?= $vatMethod === VatTaxationSettings::METHOD_IST ? 'Ist-Versteuerung' : 'Soll-Versteuerung' ?></strong>
     <?php if (!empty($vatCurrent['valid_from']) && (int) ($vatCurrent['id'] ?? 0) > 0) : ?>
       ab <?= View::escape(View::formatDateDeLabel((string) $vatCurrent['valid_from'])) ?>
@@ -948,39 +948,39 @@ $vatMethod = (string) ($vatCurrent['method'] ?? VatTaxationSettings::METHOD_SOLL
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Versteuerungsart</span>
+        <span><?= SettingsUiText::e('Versteuerungsart') ?></span>
         <select name="vat_taxation[method]" required>
-          <option value="soll"<?= $vatMethod !== VatTaxationSettings::METHOD_IST ? ' selected' : '' ?>>Soll-Versteuerung</option>
-          <option value="ist"<?= $vatMethod === VatTaxationSettings::METHOD_IST ? ' selected' : '' ?>>Ist-Versteuerung</option>
+          <option value="soll"<?= $vatMethod !== VatTaxationSettings::METHOD_IST ? ' selected' : '' ?>><?= SettingsUiText::e('Soll-Versteuerung') ?></option>
+          <option value="ist"<?= $vatMethod === VatTaxationSettings::METHOD_IST ? ' selected' : '' ?>><?= SettingsUiText::e('Ist-Versteuerung') ?></option>
         </select>
       </label>
       <label class="dg-field">
-        <span>Gültig ab</span>
+        <span><?= SettingsUiText::e('Gültig ab') ?></span>
         <?= View::dateInputDe('vat_taxation[valid_from]', date('Y-m-d'), ['required' => true]) ?>
       </label>
       <label class="dg-field">
-        <span>Bescheiddatum</span>
+        <span><?= SettingsUiText::e('Bescheiddatum') ?></span>
         <?= View::dateInputDe('vat_taxation[bescheid_date]', '') ?>
       </label>
       <label class="dg-field">
-        <span>Aktenzeichen</span>
+        <span><?= SettingsUiText::e('Aktenzeichen') ?></span>
         <input type="text" name="vat_taxation[aktenzeichen]" maxlength="120" autocomplete="off">
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Finanzamt</span>
+        <span><?= SettingsUiText::e('Finanzamt') ?></span>
         <input type="text" name="vat_taxation[finanzamt]" maxlength="255" autocomplete="off">
       </label>
       <label class="dg-field dg-field--wide">
-        <span>FA-Bescheid (PDF/Bild) — Pflicht bei Ist</span>
+        <span><?= SettingsUiText::e('FA-Bescheid (PDF/Bild) — Pflicht bei Ist') ?></span>
         <input type="file" name="vat_taxation_bescheid" accept=".pdf,.jpg,.jpeg,.png,.webp">
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Notiz</span>
+        <span><?= SettingsUiText::e('Notiz') ?></span>
         <input type="text" name="vat_taxation[note]" maxlength="500" autocomplete="off">
       </label>
     </div>
     <div class="dg-form-actions">
-      <button type="submit" name="vat_taxation_save" value="1" class="dg-button dg-button--primary">Versteuerung speichern</button>
+      <button type="submit" name="vat_taxation_save" value="1" class="dg-button dg-button--primary"><?= SettingsUiText::e('Versteuerung speichern') ?></button>
     </div>
   </form>
 
@@ -989,12 +989,12 @@ $vatMethod = (string) ($vatCurrent['method'] ?? VatTaxationSettings::METHOD_SOLL
       <table class="dg-table">
         <thead>
           <tr>
-            <th>Ab</th>
-            <th>Art</th>
-            <th>Bescheid</th>
-            <th>Aktenzeichen</th>
-            <th>Status</th>
-            <th class="dg-table__actions">Datei</th>
+            <th><?= SettingsUiText::e('Ab') ?></th>
+            <th><?= SettingsUiText::e('Art') ?></th>
+            <th><?= SettingsUiText::e('Bescheid') ?></th>
+            <th><?= SettingsUiText::e('Aktenzeichen') ?></th>
+            <th><?= SettingsUiText::e('Status') ?></th>
+            <th class="dg-table__actions"><?= SettingsUiText::e('Datei') ?></th>
           </tr>
         </thead>
         <tbody>
@@ -1027,75 +1027,75 @@ $vatMethod = (string) ($vatCurrent['method'] ?? VatTaxationSettings::METHOD_SOLL
 
 <template id="dg-tpl-owners">
   <div class="dg-company-repeater__row dg-company-repeater__row--owners" data-repeater-row>
-    <label class="dg-field dg-field--wide"><span>Name</span><input type="text" data-name="owners[__INDEX__][name]" data-owner-name></label>
-    <label class="dg-field"><span>Anteil %</span><input type="number" min="0" max="100" step="0.01" data-name="owners[__INDEX__][share_percent]" data-owner-share></label>
-    <label class="dg-field dg-field--wide"><span>CRM-Benutzer (optional)</span><select data-name="owners[__INDEX__][user_id]"><option value="0">— optional —</option></select></label>
-    <button type="button" class="dg-button dg-button--ghost dg-repeater-remove">Entfernen</button>
+    <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Name') ?></span><input type="text" data-name="owners[__INDEX__][name]" data-owner-name></label>
+    <label class="dg-field"><span><?= SettingsUiText::e('Anteil %') ?></span><input type="number" min="0" max="100" step="0.01" data-name="owners[__INDEX__][share_percent]" data-owner-share></label>
+    <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('CRM-Benutzer (optional)') ?></span><select data-name="owners[__INDEX__][user_id]"><option value="0"><?= SettingsUiText::e('— optional —') ?></option></select></label>
+    <button type="button" class="dg-button dg-button--ghost dg-repeater-remove"><?= SettingsUiText::e('Entfernen') ?></button>
   </div>
 </template>
 <template id="dg-tpl-addresses">
   <div class="dg-company-repeater__row" data-repeater-row>
-    <label class="dg-field"><span>Typ</span><select data-name="addresses[__INDEX__][type]"><?php foreach (CompanyAddressTypes::labels() as $typeKey => $typeLabel) : ?><option value="<?= View::escape($typeKey) ?>"><?= View::escape($typeLabel) ?></option><?php endforeach; ?></select></label>
-    <label class="dg-field"><span>Bezeichnung</span><input type="text" data-name="addresses[__INDEX__][label]"></label>
-    <label class="dg-field dg-field--wide"><span>Straße</span><input type="text" data-name="addresses[__INDEX__][street]"></label>
+    <label class="dg-field"><span><?= SettingsUiText::e('Typ') ?></span><select data-name="addresses[__INDEX__][type]"><?php foreach (CompanyAddressTypes::labels() as $typeKey => $typeLabel) : ?><option value="<?= View::escape($typeKey) ?>"><?= View::escape($typeLabel) ?></option><?php endforeach; ?></select></label>
+    <label class="dg-field"><span><?= SettingsUiText::e('Bezeichnung') ?></span><input type="text" data-name="addresses[__INDEX__][label]"></label>
+    <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Straße') ?></span><input type="text" data-name="addresses[__INDEX__][street]"></label>
     <label class="dg-field"><span>PLZ</span><input type="text" data-name="addresses[__INDEX__][postal_code]"></label>
-    <label class="dg-field"><span>Ort</span><input type="text" data-name="addresses[__INDEX__][city]"></label>
-    <label class="dg-field"><span>Land</span><input type="text" data-name="addresses[__INDEX__][country]" value="DE" maxlength="2"></label>
-    <button type="button" class="dg-button dg-button--ghost dg-repeater-remove">Entfernen</button>
+    <label class="dg-field"><span><?= SettingsUiText::e('Ort') ?></span><input type="text" data-name="addresses[__INDEX__][city]"></label>
+    <label class="dg-field"><span><?= SettingsUiText::e('Land') ?></span><input type="text" data-name="addresses[__INDEX__][country]" value="DE" maxlength="2"></label>
+    <button type="button" class="dg-button dg-button--ghost dg-repeater-remove"><?= SettingsUiText::e('Entfernen') ?></button>
   </div>
 </template>
 <template id="dg-tpl-finanzaemter">
   <div class="dg-company-repeater__row" data-repeater-row>
     <label class="dg-field"><span>BuFa-Nr.</span><input type="text" data-name="finanzaemter[__INDEX__][bufo_nr]"></label>
-    <label class="dg-field dg-field--wide"><span>Name</span><input type="text" data-name="finanzaemter[__INDEX__][name]"></label>
-    <label class="dg-field dg-field--wide"><span>Straße</span><input type="text" data-name="finanzaemter[__INDEX__][street]"></label>
+    <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Name') ?></span><input type="text" data-name="finanzaemter[__INDEX__][name]"></label>
+    <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Straße') ?></span><input type="text" data-name="finanzaemter[__INDEX__][street]"></label>
     <label class="dg-field"><span>PLZ</span><input type="text" data-name="finanzaemter[__INDEX__][postal_code]"></label>
-    <label class="dg-field"><span>Ort</span><input type="text" data-name="finanzaemter[__INDEX__][city]"></label>
-    <label class="dg-field"><span>Telefon</span><input type="text" data-name="finanzaemter[__INDEX__][phone]"></label>
-    <label class="dg-field"><span>E-Mail</span><input type="email" data-name="finanzaemter[__INDEX__][email]" autocomplete="off"></label>
-    <label class="dg-field dg-field--wide"><span>Website</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" data-name="finanzaemter[__INDEX__][website]" placeholder="https://…"></label>
-    <label class="dg-field dg-field--wide"><span>Terminvereinbarung (URL)</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" data-name="finanzaemter[__INDEX__][appointment_url]" placeholder="https://…"></label>
-    <label class="dg-field dg-field--wide"><span>Öffnungszeiten</span><textarea data-name="finanzaemter[__INDEX__][opening_hours]" rows="4"></textarea></label>
-    <label class="dg-field dg-field--wide"><span>Notiz</span><input type="text" data-name="finanzaemter[__INDEX__][notes]"></label>
-    <label class="dg-field dg-field--checkbox dg-field--check"><input type="checkbox" data-name="finanzaemter[__INDEX__][is_primary]" value="1"><span>Haupt-Finanzamt</span></label>
-    <button type="button" class="dg-button dg-button--ghost dg-repeater-remove">Entfernen</button>
+    <label class="dg-field"><span><?= SettingsUiText::e('Ort') ?></span><input type="text" data-name="finanzaemter[__INDEX__][city]"></label>
+    <label class="dg-field"><span><?= SettingsUiText::e('Telefon') ?></span><input type="text" data-name="finanzaemter[__INDEX__][phone]"></label>
+    <label class="dg-field"><span><?= SettingsUiText::e('E-Mail') ?></span><input type="email" data-name="finanzaemter[__INDEX__][email]" autocomplete="off"></label>
+    <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Website') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" data-name="finanzaemter[__INDEX__][website]" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
+    <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Terminvereinbarung (URL)') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" data-name="finanzaemter[__INDEX__][appointment_url]" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
+    <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Öffnungszeiten') ?></span><textarea data-name="finanzaemter[__INDEX__][opening_hours]" rows="4"></textarea></label>
+    <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Notiz') ?></span><input type="text" data-name="finanzaemter[__INDEX__][notes]"></label>
+    <label class="dg-field dg-field--checkbox dg-field--check"><input type="checkbox" data-name="finanzaemter[__INDEX__][is_primary]" value="1"><span><?= SettingsUiText::e('Haupt-Finanzamt') ?></span></label>
+    <button type="button" class="dg-button dg-button--ghost dg-repeater-remove"><?= SettingsUiText::e('Entfernen') ?></button>
   </div>
 </template>
 <template id="dg-tpl-professional_chambers">
   <div class="dg-company-repeater__row" data-repeater-row>
-    <label class="dg-field dg-field--wide"><span>Kammer</span><input type="text" data-name="professional_chambers[__INDEX__][name]"></label>
-    <label class="dg-field"><span>Mitgliedsnummer</span><input type="text" data-name="professional_chambers[__INDEX__][member_no]"></label>
-    <label class="dg-field"><span>Ansprechpartner</span><input type="text" data-name="professional_chambers[__INDEX__][contact]"></label>
-    <label class="dg-field"><span>Telefon</span><input type="text" data-name="professional_chambers[__INDEX__][phone]"></label>
-    <label class="dg-field"><span>E-Mail</span><input type="email" data-name="professional_chambers[__INDEX__][email]"></label>
-    <label class="dg-field dg-field--wide"><span>Website</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" data-name="professional_chambers[__INDEX__][website]" placeholder="https://…"></label>
-    <label class="dg-field dg-field--wide"><span>Terminvereinbarung (URL)</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" data-name="professional_chambers[__INDEX__][appointment_url]" placeholder="https://…"></label>
-    <button type="button" class="dg-button dg-button--ghost dg-repeater-remove">Entfernen</button>
+    <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Kammer') ?></span><input type="text" data-name="professional_chambers[__INDEX__][name]"></label>
+    <label class="dg-field"><span><?= SettingsUiText::e('Mitgliedsnummer') ?></span><input type="text" data-name="professional_chambers[__INDEX__][member_no]"></label>
+    <label class="dg-field"><span><?= SettingsUiText::e('Ansprechpartner') ?></span><input type="text" data-name="professional_chambers[__INDEX__][contact]"></label>
+    <label class="dg-field"><span><?= SettingsUiText::e('Telefon') ?></span><input type="text" data-name="professional_chambers[__INDEX__][phone]"></label>
+    <label class="dg-field"><span><?= SettingsUiText::e('E-Mail') ?></span><input type="email" data-name="professional_chambers[__INDEX__][email]"></label>
+    <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Website') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" data-name="professional_chambers[__INDEX__][website]" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
+    <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Terminvereinbarung (URL)') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" data-name="professional_chambers[__INDEX__][appointment_url]" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
+    <button type="button" class="dg-button dg-button--ghost dg-repeater-remove"><?= SettingsUiText::e('Entfernen') ?></button>
   </div>
 </template>
 <template id="dg-tpl-trade_associations">
   <div class="dg-company-repeater__row" data-repeater-row>
-    <label class="dg-field dg-field--wide"><span>Verband / Innung</span><input type="text" data-name="trade_associations[__INDEX__][name]"></label>
-    <label class="dg-field"><span>Mitgliedsnummer</span><input type="text" data-name="trade_associations[__INDEX__][member_no]"></label>
-    <label class="dg-field"><span>Ansprechpartner</span><input type="text" data-name="trade_associations[__INDEX__][contact]"></label>
-    <label class="dg-field"><span>Telefon</span><input type="text" data-name="trade_associations[__INDEX__][phone]"></label>
-    <label class="dg-field"><span>E-Mail</span><input type="email" data-name="trade_associations[__INDEX__][email]"></label>
-    <label class="dg-field dg-field--wide"><span>Website</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" data-name="trade_associations[__INDEX__][website]" placeholder="https://…"></label>
-    <label class="dg-field dg-field--wide"><span>Terminvereinbarung (URL)</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" data-name="trade_associations[__INDEX__][appointment_url]" placeholder="https://…"></label>
-    <button type="button" class="dg-button dg-button--ghost dg-repeater-remove">Entfernen</button>
+    <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Verband / Innung') ?></span><input type="text" data-name="trade_associations[__INDEX__][name]"></label>
+    <label class="dg-field"><span><?= SettingsUiText::e('Mitgliedsnummer') ?></span><input type="text" data-name="trade_associations[__INDEX__][member_no]"></label>
+    <label class="dg-field"><span><?= SettingsUiText::e('Ansprechpartner') ?></span><input type="text" data-name="trade_associations[__INDEX__][contact]"></label>
+    <label class="dg-field"><span><?= SettingsUiText::e('Telefon') ?></span><input type="text" data-name="trade_associations[__INDEX__][phone]"></label>
+    <label class="dg-field"><span><?= SettingsUiText::e('E-Mail') ?></span><input type="email" data-name="trade_associations[__INDEX__][email]"></label>
+    <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Website') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" data-name="trade_associations[__INDEX__][website]" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
+    <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Terminvereinbarung (URL)') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" data-name="trade_associations[__INDEX__][appointment_url]" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
+    <button type="button" class="dg-button dg-button--ghost dg-repeater-remove"><?= SettingsUiText::e('Entfernen') ?></button>
   </div>
 </template>
 <template id="dg-tpl-memberships">
   <div class="dg-company-repeater__row" data-repeater-row>
-    <label class="dg-field dg-field--wide"><span>Organisation</span><input type="text" data-name="memberships[__INDEX__][name]" placeholder="z. B. VDE"></label>
-    <label class="dg-field"><span>Art</span><select data-name="memberships[__INDEX__][obligation]"><option value="mandatory">Pflichtmitgliedschaft</option><option value="voluntary" selected>Freiwillige Mitgliedschaft</option></select></label>
-    <label class="dg-field"><span>Mitgliedsnummer</span><input type="text" data-name="memberships[__INDEX__][member_no]"></label>
-    <label class="dg-field"><span>Ansprechpartner</span><input type="text" data-name="memberships[__INDEX__][contact]"></label>
-    <label class="dg-field"><span>Telefon</span><input type="text" data-name="memberships[__INDEX__][phone]"></label>
-    <label class="dg-field"><span>E-Mail</span><input type="email" data-name="memberships[__INDEX__][email]"></label>
-    <label class="dg-field dg-field--wide"><span>Website</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" data-name="memberships[__INDEX__][website]" placeholder="https://…"></label>
-    <label class="dg-field dg-field--wide"><span>Terminvereinbarung (URL)</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" data-name="memberships[__INDEX__][appointment_url]" placeholder="https://…"></label>
-    <label class="dg-field dg-field--wide"><span>Notiz</span><input type="text" data-name="memberships[__INDEX__][notes]"></label>
-    <button type="button" class="dg-button dg-button--ghost dg-repeater-remove">Entfernen</button>
+    <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Organisation') ?></span><input type="text" data-name="memberships[__INDEX__][name]" placeholder="<?= SettingsUiText::e('z. B. VDE') ?>"></label>
+    <label class="dg-field"><span><?= SettingsUiText::e('Art') ?></span><select data-name="memberships[__INDEX__][obligation]"><option value="mandatory"><?= SettingsUiText::e('Pflichtmitgliedschaft') ?></option><option value="voluntary" selected><?= SettingsUiText::e('Freiwillige Mitgliedschaft') ?></option></select></label>
+    <label class="dg-field"><span><?= SettingsUiText::e('Mitgliedsnummer') ?></span><input type="text" data-name="memberships[__INDEX__][member_no]"></label>
+    <label class="dg-field"><span><?= SettingsUiText::e('Ansprechpartner') ?></span><input type="text" data-name="memberships[__INDEX__][contact]"></label>
+    <label class="dg-field"><span><?= SettingsUiText::e('Telefon') ?></span><input type="text" data-name="memberships[__INDEX__][phone]"></label>
+    <label class="dg-field"><span><?= SettingsUiText::e('E-Mail') ?></span><input type="email" data-name="memberships[__INDEX__][email]"></label>
+    <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Website') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" data-name="memberships[__INDEX__][website]" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
+    <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Terminvereinbarung (URL)') ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" data-name="memberships[__INDEX__][appointment_url]" placeholder="<?= SettingsUiText::e('https://…') ?>"></label>
+    <label class="dg-field dg-field--wide"><span><?= SettingsUiText::e('Notiz') ?></span><input type="text" data-name="memberships[__INDEX__][notes]"></label>
+    <button type="button" class="dg-button dg-button--ghost dg-repeater-remove"><?= SettingsUiText::e('Entfernen') ?></button>
   </div>
 </template>

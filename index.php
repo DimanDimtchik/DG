@@ -1406,7 +1406,7 @@ switch ($path) {
                     'ids' => $labelIds,
                 ]);
                 if ($labels === []) {
-                    Flash::set('warning', 'Keine Etiketten für die gewählte Auswahl.');
+                    Flash::set('warning', SettingsUiText::message('Keine Etiketten für die gewählte Auswahl.'));
                     header('Location: ' . SettingsRegistry::tabUrl('lager-struktur') . '&lager_tab=etiketten', true, 302);
                     exit;
                 }
@@ -1440,10 +1440,10 @@ switch ($path) {
                     } elseif ($dbAction === 'migrate') {
                         DatabaseSettings::save($_POST);
                         $count = DatabaseSettings::runMigrations();
-                        Flash::set('success', "Gespeichert. {$count} Migration(en) ausgefÃ¼hrt.");
+                        Flash::set('success', SettingsUiText::message("Gespeichert. {$count} Migration(en) ausgeführt."));
                     } else {
                         DatabaseSettings::save($_POST);
-                        Flash::set('success', 'Datenbankverbindung gespeichert.');
+                        Flash::set('success', SettingsUiText::message('Datenbankverbindung gespeichert.'));
                     }
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
@@ -1462,13 +1462,13 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('backup');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungueltiges Formular (CSRF).');
+                Flash::set('error', SettingsUiText::message('Ungueltiges Formular (CSRF).'));
             } elseif (!Database::isConfigured()) {
-                Flash::set('error', 'Datensicherung erst nach eingerichteter Datenbank moeglich.');
+                Flash::set('error', SettingsUiText::message('Datensicherung erst nach eingerichteter Datenbank moeglich.'));
             } else {
                 try {
                     $backupPath = BackupService::createBackup();
-                    Flash::set('success', 'Datensicherung erstellt: ' . basename($backupPath));
+                    Flash::set('success', SettingsUiText::message('Datensicherung erstellt: ' . basename($backupPath)));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -1491,7 +1491,7 @@ switch ($path) {
                 try {
                     CompanySettings::save($_POST);
                     CompanyExtendedSettings::saveFromPost($_POST);
-                    Flash::set('success', 'Firmendaten gespeichert.');
+                    Flash::set('success', SettingsUiText::message('Firmendaten gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -1516,7 +1516,7 @@ switch ($path) {
                     $meta = is_array($_POST['proof'] ?? null) ? $_POST['proof'] : [];
                     $file = is_array($_FILES['proof_file'] ?? null) ? $_FILES['proof_file'] : null;
                     CompanyProofStorage::store($key, $meta, $file, (int) $user->id);
-                    Flash::set('success', 'Nachweis gespeichert.');
+                    Flash::set('success', SettingsUiText::message('Nachweis gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -1534,7 +1534,7 @@ switch ($path) {
             $proof = CompanyProofStorage::findById((int) ($_GET['id'] ?? 0));
             $path = $proof !== null ? CompanyProofStorage::absolutePath($proof) : null;
             if ($path === null || $proof === null) {
-                Flash::set('error', 'Nachweis nicht gefunden.');
+                Flash::set('error', SettingsUiText::message('Nachweis nicht gefunden.'));
                 header('Location: ' . SettingsRegistry::tabUrl('firmendaten'), true, 302);
                 exit;
             }
@@ -1560,7 +1560,7 @@ switch ($path) {
                     $input = is_array($_POST['vat_taxation'] ?? null) ? $_POST['vat_taxation'] : [];
                     $file = is_array($_FILES['vat_taxation_bescheid'] ?? null) ? $_FILES['vat_taxation_bescheid'] : null;
                     VatTaxationSettings::activate($input, $file, (int) $user->id);
-                    Flash::set('success', 'Versteuerungsart gespeichert.');
+                    Flash::set('success', SettingsUiText::message('Versteuerungsart gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -1585,7 +1585,7 @@ switch ($path) {
             }
             $path = $found !== null ? VatTaxationSettings::absoluteFilePath($found) : null;
             if ($path === null || $found === null) {
-                Flash::set('error', 'Bescheid-Datei nicht gefunden.');
+                Flash::set('error', SettingsUiText::message('Bescheid-Datei nicht gefunden.'));
                 header('Location: ' . SettingsRegistry::tabUrl('firmendaten'), true, 302);
                 exit;
             }
@@ -1611,7 +1611,7 @@ switch ($path) {
             } else {
                 try {
                     TaxAdvisorSettings::saveFromPost($_POST);
-                    Flash::set('success', 'Steuerkanzlei gespeichert.');
+                    Flash::set('success', SettingsUiText::message('Steuerkanzlei gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -1633,7 +1633,7 @@ switch ($path) {
             } else {
                 try {
                     ElsterSettings::saveFromPost($_POST);
-                    Flash::set('success', 'ELSTER-Vorbereitung gespeichert.');
+                    Flash::set('success', SettingsUiText::message('ELSTER-Vorbereitung gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -1727,7 +1727,7 @@ switch ($path) {
                             ? $_FILES['elster_certificate']
                             : null
                     );
-                    Flash::set('success', 'ELSTER-Zertifikat gespeichert.');
+                    Flash::set('success', SettingsUiText::message('ELSTER-Zertifikat gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -1749,7 +1749,7 @@ switch ($path) {
             } else {
                 try {
                     LegalProductSettings::saveFromPost($_POST);
-                    Flash::set('success', 'Rechtstext-Einstellungen gespeichert.');
+                    Flash::set('success', SettingsUiText::message('Rechtstext-Einstellungen gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -1814,7 +1814,7 @@ switch ($path) {
             } else {
                 try {
                     LdapSettings::saveFromPost($_POST);
-                    Flash::set('success', 'LDAP-Vorbereitung gespeichert.');
+                    Flash::set('success', SettingsUiText::message('LDAP-Vorbereitung gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -1836,7 +1836,7 @@ switch ($path) {
             } else {
                 try {
                     XingRecruitingSettings::saveFromPost($_POST);
-                    Flash::set('success', 'Xing-Stellenexport gespeichert.');
+                    Flash::set('success', SettingsUiText::message('Xing-Stellenexport gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -1858,7 +1858,7 @@ switch ($path) {
             } else {
                 try {
                     LinkedInRecruitingSettings::saveFromPost($_POST);
-                    Flash::set('success', 'LinkedIn-Stellenexport gespeichert.');
+                    Flash::set('success', SettingsUiText::message('LinkedIn-Stellenexport gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -1980,7 +1980,7 @@ switch ($path) {
             } else {
                 try {
                     RecruitingMailSettings::saveFromPost($_POST);
-                    Flash::set('success', 'Recruiting-E-Mail-Benachrichtigungen gespeichert.');
+                    Flash::set('success', SettingsUiText::message('Recruiting-E-Mail-Benachrichtigungen gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -2002,7 +2002,7 @@ switch ($path) {
             } else {
                 try {
                     RecruitingPrivacySettings::saveFromPost($_POST);
-                    Flash::set('success', 'Recruiting-Datenschutz / Löschfristen gespeichert.');
+                    Flash::set('success', SettingsUiText::message('Recruiting-Datenschutz / Löschfristen gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -2025,7 +2025,7 @@ switch ($path) {
                 try {
                     ChartOfAccountsSettings::saveFromPost($_POST);
                     DatevExportSettings::saveFromPost($_POST);
-                    Flash::set('success', 'Kontenrahmen gespeichert.');
+                    Flash::set('success', SettingsUiText::message('Kontenrahmen gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -2047,7 +2047,7 @@ switch ($path) {
             } else {
                 try {
                     AccountingPaymentSettings::saveFromPost($_POST);
-                    Flash::set('success', 'Zahlungsbedingungen und Mahnwesen gespeichert.');
+                    Flash::set('success', SettingsUiText::message('Zahlungsbedingungen und Mahnwesen gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -2069,7 +2069,7 @@ switch ($path) {
             } else {
                 try {
                     DocumentPresentationSettings::saveFromPost($_POST);
-                    Flash::set('success', 'Belegdarstellung gespeichert.');
+                    Flash::set('success', SettingsUiText::message('Belegdarstellung gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -2281,7 +2281,7 @@ switch ($path) {
                     $editId > 0 ? $editId : null,
                     $user->id
                 );
-                Flash::set('success', 'Entwurf gespeichert.');
+                Flash::set('success', SettingsUiText::message('Entwurf gespeichert.'));
                 header('Location: /app?page=dokumentenverfasser-form&action=edit&id=' . $newId, true, 302);
                 exit;
             } catch (Throwable $e) {
@@ -2313,7 +2313,7 @@ switch ($path) {
             } else {
                 try {
                     OrderFulfillmentSettings::saveFromPost($_POST);
-                    Flash::set('success', 'Auftragsbearbeitung gespeichert.');
+                    Flash::set('success', SettingsUiText::message('Auftragsbearbeitung gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -2335,7 +2335,7 @@ switch ($path) {
             } else {
                 try {
                     TimeTrackingSettings::saveFromPost($_POST);
-                    Flash::set('success', 'Zeiterfassung-Einstellungen gespeichert.');
+                    Flash::set('success', SettingsUiText::message('Zeiterfassung-Einstellungen gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -2358,9 +2358,9 @@ switch ($path) {
                 try {
                     $changes = PayrollEmployerSettings::saveFromPost($_POST, $user->id);
                     if ($changes === []) {
-                        Flash::set('success', 'Keine Änderungen an den Lohn-Stammdaten.');
+                        Flash::set('success', SettingsUiText::message('Keine Änderungen an den Lohn-Stammdaten.'));
                     } else {
-                        Flash::set('success', 'Lohn-Stammdaten Arbeitgeber gespeichert.');
+                        Flash::set('success', SettingsUiText::message('Lohn-Stammdaten Arbeitgeber gespeichert.'));
                     }
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
@@ -2676,7 +2676,7 @@ switch ($path) {
             } else {
                 try {
                     AppearanceSettings::save($_POST);
-                    Flash::set('success', 'Schriften gespeichert.');
+                    Flash::set('success', SettingsUiText::message('Schriften gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -2747,10 +2747,10 @@ switch ($path) {
                 try {
                     if (isset($_POST['stock_purchase_save'])) {
                         StockPurchaseSettings::saveFromPost($_POST);
-                        Flash::set('success', 'Einkaufs-Einstellungen gespeichert.');
+                        Flash::set('success', SettingsUiText::message('Einkaufs-Einstellungen gespeichert.'));
                     } elseif (isset($_POST['amazon_business_save'])) {
                         AmazonBusinessSettings::saveFromPost($_POST);
-                        Flash::set('success', 'Amazon-Business-Einstellungen gespeichert.');
+                        Flash::set('success', SettingsUiText::message('Amazon-Business-Einstellungen gespeichert.'));
                     } elseif (isset($_POST['amazon_business_test'])) {
                         AmazonBusinessSettings::saveFromPost($_POST);
                         $test = AmazonBusinessAuth::testConnection();
@@ -2760,30 +2760,30 @@ switch ($path) {
                         );
                     } elseif (isset($_POST['stock_location_save'])) {
                         $newId = StockStructureRepository::saveLocation($_POST);
-                        Flash::set('success', 'Lagerort gespeichert.');
+                        Flash::set('success', SettingsUiText::message('Lagerort gespeichert.'));
                         $redirect .= '&edit=' . $newId;
                     } elseif (isset($_POST['stock_location_delete'])) {
                         StockStructureRepository::deleteLocation((int) ($_POST['id'] ?? 0));
-                        Flash::set('success', 'Lagerort gelöscht.');
+                        Flash::set('success', SettingsUiText::message('Lagerort gelöscht.'));
                     } elseif (isset($_POST['stock_hall_save'])) {
                         $newId = StockStructureRepository::saveHall($_POST);
-                        Flash::set('success', 'Halle gespeichert.');
+                        Flash::set('success', SettingsUiText::message('Halle gespeichert.'));
                         $redirect .= '&edit=' . $newId;
                     } elseif (isset($_POST['stock_hall_delete'])) {
                         StockStructureRepository::deleteHall((int) ($_POST['id'] ?? 0));
-                        Flash::set('success', 'Halle gelöscht.');
+                        Flash::set('success', SettingsUiText::message('Halle gelöscht.'));
                     } elseif (isset($_POST['stock_shelf_save'])) {
                         $newId = StockStructureRepository::saveShelf($_POST);
-                        Flash::set('success', 'Regal gespeichert.');
+                        Flash::set('success', SettingsUiText::message('Regal gespeichert.'));
                         $redirect .= '&edit=' . $newId;
                     } elseif (isset($_POST['stock_shelf_delete'])) {
                         StockStructureRepository::deleteShelf((int) ($_POST['id'] ?? 0));
-                        Flash::set('success', 'Regal gelöscht.');
+                        Flash::set('success', SettingsUiText::message('Regal gelöscht.'));
                     } elseif (isset($_POST['stock_places_save'])) {
                         $shelfId = (int) ($_POST['shelf_id'] ?? 0);
                         $places = is_array($_POST['places'] ?? null) ? $_POST['places'] : [];
                         StockStructureRepository::savePlacesFromPost($shelfId, $places);
-                        Flash::set('success', 'Stellplätze gespeichert.');
+                        Flash::set('success', SettingsUiText::message('Stellplätze gespeichert.'));
                         $redirect .= '&edit=' . $shelfId;
                     }
                 } catch (Throwable $e) {
@@ -2813,16 +2813,16 @@ switch ($path) {
                     if (isset($_POST['units_save_active'])) {
                         $active = is_array($_POST['units_active'] ?? null) ? $_POST['units_active'] : [];
                         UnitCatalogRepository::saveActiveFlags($active);
-                        Flash::set('success', 'Einheiten-Auswahl gespeichert.');
+                        Flash::set('success', SettingsUiText::message('Einheiten-Auswahl gespeichert.'));
                     } elseif (isset($_POST['units_create'])) {
                         UnitCatalogRepository::createCustom(
                             (string) ($_POST['unit_label'] ?? ''),
                             !empty($_POST['unit_active'])
                         );
-                        Flash::set('success', 'Eigene Einheit angelegt.');
+                        Flash::set('success', SettingsUiText::message('Eigene Einheit angelegt.'));
                     } elseif (isset($_POST['units_delete'])) {
                         UnitCatalogRepository::deleteCustom((int) ($_POST['unit_id'] ?? 0));
-                        Flash::set('success', 'Eigene Einheit gelöscht.');
+                        Flash::set('success', SettingsUiText::message('Eigene Einheit gelöscht.'));
                     }
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
@@ -3578,7 +3578,7 @@ switch ($path) {
                 if (isset($_POST['flyer_template_save'])) {
                     $editId = (int) ($_POST['id'] ?? 0);
                     $savedId = FlyerService::saveGiftTemplate($_POST, $editId > 0 ? $editId : null);
-                    Flash::set('success', 'Flyer-Vorlage gespeichert.');
+                    Flash::set('success', SettingsUiText::message('Flyer-Vorlage gespeichert.'));
                     header('Location: /app?page=gutscheine-flyer-vorlagen&action=edit&id=' . $savedId, true, 302);
                     exit;
                 }
@@ -4026,7 +4026,7 @@ switch ($path) {
                     NotificationTemplateSettings::saveAllTemplatesFromPost($_POST);
                     CalendarNotificationSettings::saveFromPost($_POST);
                     EmailLayoutSettings::saveFromPost($_POST);
-                    Flash::set('success', 'E-Mail-Einstellungen gespeichert.');
+                    Flash::set('success', SettingsUiText::message('E-Mail-Einstellungen gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -4052,7 +4052,7 @@ switch ($path) {
             } else {
                 try {
                     NumberRangeSettings::saveFromPost($type, $_POST);
-                    Flash::set('success', 'Nummernkreis gespeichert.');
+                    Flash::set('success', SettingsUiText::message('Nummernkreis gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -4074,7 +4074,7 @@ switch ($path) {
             } else {
                 try {
                     DateDisplaySettings::save($_POST);
-                    Flash::set('success', 'Datum und Uhrzeit gespeichert.');
+                    Flash::set('success', SettingsUiText::message('Datum und Uhrzeit gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -4096,7 +4096,7 @@ switch ($path) {
             } else {
                 try {
                     CrmThemeSettings::save($_POST);
-                    Flash::set('success', 'Software Design gespeichert.');
+                    Flash::set('success', SettingsUiText::message('Software Design gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -4118,7 +4118,7 @@ switch ($path) {
             } else {
                 try {
                     CalendarEmbedSettings::save($_POST);
-                    Flash::set('success', 'Online-Terminbuchung gespeichert.');
+                    Flash::set('success', SettingsUiText::message('Online-Terminbuchung gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -4140,7 +4140,7 @@ switch ($path) {
             } else {
                 try {
                     CalendarAppearanceSettings::save($_POST);
-                    Flash::set('success', 'Kalender Design gespeichert.');
+                    Flash::set('success', SettingsUiText::message('Kalender Design gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -4163,10 +4163,10 @@ switch ($path) {
                 try {
                     if (isset($_POST['working_hours_delete'])) {
                         CalendarWorkingHoursRepository::delete((int) ($_POST['working_hours_id'] ?? 0));
-                        Flash::set('success', 'Arbeitszeit gelÃ¶scht.');
+                        Flash::set('success', SettingsUiText::message('Arbeitszeit gelöscht.'));
                     } else {
                         CalendarWorkingHoursRepository::save($_POST);
-                        Flash::set('success', 'Arbeitszeit gespeichert.');
+                        Flash::set('success', SettingsUiText::message('Arbeitszeit gespeichert.'));
                     }
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
@@ -4961,7 +4961,7 @@ switch ($path) {
                         (int) ($_POST['job_id'] ?? 0),
                         (string) ($_POST['comment_text'] ?? '')
                     );
-                    Flash::set('success', 'Kommentar als Unternehmensseite gesendet.');
+                    Flash::set('success', SettingsUiText::message('Kommentar als Unternehmensseite gesendet.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -5065,7 +5065,7 @@ switch ($path) {
                         (int) ($_POST['job_id'] ?? 0),
                         (string) ($_POST['comment_id'] ?? '')
                     );
-                    Flash::set('success', 'Kommentar gelöscht.');
+                    Flash::set('success', SettingsUiText::message('Kommentar gelöscht.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -5079,7 +5079,7 @@ switch ($path) {
                         (string) ($_POST['comment_id'] ?? ''),
                         true
                     );
-                    Flash::set('success', 'Kommentar ausgeblendet.');
+                    Flash::set('success', SettingsUiText::message('Kommentar ausgeblendet.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -5092,7 +5092,7 @@ switch ($path) {
                         (int) ($_POST['job_id'] ?? 0),
                         (string) ($_POST['comment_id'] ?? '')
                     );
-                    Flash::set('success', 'Kommentar gelöscht.');
+                    Flash::set('success', SettingsUiText::message('Kommentar gelöscht.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -5132,7 +5132,7 @@ switch ($path) {
                     } elseif ($mailAction === 'send_test') {
                         $testTo = trim((string) ($_POST['mail_test_to'] ?? $_POST['test_recipient'] ?? ''));
                         MailService::sendTest($testTo, $user);
-                        Flash::set('success', 'Test-E-Mail wurde versendet und archiviert.');
+                        Flash::set('success', SettingsUiText::message('Test-E-Mail wurde versendet und archiviert.'));
                     } else {
                         MailSettings::save($_POST);
                         $saved = MailSettings::saveSummary($_POST);
@@ -5171,7 +5171,7 @@ switch ($path) {
                         'separator' => $_POST['mail_separator'] ?? '',
                         'local_pattern' => $_POST['local_pattern'] ?? '',
                     ]);
-                    Flash::set('success', 'Formel fÃ¼r Mitarbeiter-E-Mail-Adressen gespeichert.');
+                    Flash::set('success', SettingsUiText::message('Formel für Mitarbeiter-E-Mail-Adressen gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
@@ -5333,7 +5333,7 @@ switch ($path) {
             }
             try {
                 PostMailComposer::sendFromPost($user, $_POST);
-                Flash::set('success', 'Nachricht wurde gesendet.');
+                Flash::set('success', SettingsUiText::message('Nachricht wurde gesendet.'));
                 $sentMailbox = (int) ($_POST['mailbox_id'] ?? 0);
                 $redirect = $sentMailbox > 0
                     ? '/app?page=post&mailbox=' . $sentMailbox . '&folder=' . rawurlencode('__sent__')
@@ -8294,7 +8294,7 @@ switch ($path) {
                 Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 PaymentReferenceFormula::save((string) ($_POST['payment_reference_formula'] ?? ''));
-                Flash::set('success', 'Verwendungszweck-Formel gespeichert.');
+                Flash::set('success', SettingsUiText::message('Verwendungszweck-Formel gespeichert.'));
             }
             header('Location: ' . $redirect, true, 302);
             exit;
@@ -8397,7 +8397,7 @@ switch ($path) {
             && isset($_POST['time_hours_import'])
         ) {
             if (!MenuRegistry::canAccess($user, 'zeiterfassung-stundenimport') || !TimeHoursImportService::canImport($user)) {
-                Flash::set('error', 'Kein Recht zum Stunden-Import.');
+                Flash::set('error', SettingsUiText::message('Kein Recht zum Stunden-Import.'));
                 header('Location: /app?page=zeiterfassung', true, 302);
                 exit;
             }
@@ -8504,7 +8504,7 @@ switch ($path) {
                     );
                     Flash::set('success', $res['message']);
                 } else {
-                    Flash::set('error', 'Unbekannte Aktion.');
+                    Flash::set('error', SettingsUiText::message('Unbekannte Aktion.'));
                 }
             } catch (Throwable $e) {
                 Flash::set('error', CashRegisterUiText::message($e->getMessage()));
@@ -8545,7 +8545,7 @@ switch ($path) {
                     TimeShiftTemplateRepository::delete($tplId);
                     Flash::set('success', HrUiText::message('Vorlage gelöscht.'));
                 } else {
-                    Flash::set('error', 'Unbekannte Aktion.');
+                    Flash::set('error', SettingsUiText::message('Unbekannte Aktion.'));
                 }
             } catch (Throwable $e) {
                 Flash::set('error', CashRegisterUiText::message($e->getMessage()));
@@ -8607,7 +8607,7 @@ switch ($path) {
                     );
                     Flash::set('success', (string) ($res['message'] ?? 'Arbeitsplan gespeichert.'));
                 } else {
-                    Flash::set('error', 'Unbekannte Aktion.');
+                    Flash::set('error', SettingsUiText::message('Unbekannte Aktion.'));
                 }
             } catch (Throwable $e) {
                 Flash::set('error', CashRegisterUiText::message($e->getMessage()));
@@ -8640,9 +8640,9 @@ switch ($path) {
                 if ((string) ($_POST['shift_plan_action'] ?? '') === 'save_week') {
                     $grid = is_array($_POST['assignments'] ?? null) ? $_POST['assignments'] : [];
                     $n = TimeShiftAssignmentRepository::saveWeekGrid($grid);
-                    Flash::set('success', 'Schichtplan gespeichert (' . $n . ' Zellen).');
+                    Flash::set('success', SettingsUiText::message('Schichtplan gespeichert (' . $n . ' Zellen).'));
                 } else {
-                    Flash::set('error', 'Unbekannte Aktion.');
+                    Flash::set('error', SettingsUiText::message('Unbekannte Aktion.'));
                 }
             } catch (Throwable $e) {
                 Flash::set('error', CashRegisterUiText::message($e->getMessage()));
@@ -8724,7 +8724,7 @@ switch ($path) {
                     }
                     Flash::set(($res['sent'] ?? 0) > 0 ? 'success' : 'error', $msg);
                 } else {
-                    Flash::set('error', 'Unbekannte Aktion.');
+                    Flash::set('error', SettingsUiText::message('Unbekannte Aktion.'));
                 }
             } catch (Throwable $e) {
                 Flash::set('error', CashRegisterUiText::message($e->getMessage()));
@@ -8816,7 +8816,7 @@ switch ($path) {
                     header('Location: ' . $hrLoc, true, 302);
                     exit;
                 } else {
-                    Flash::set('error', 'Unbekannte Aktion.');
+                    Flash::set('error', SettingsUiText::message('Unbekannte Aktion.'));
                 }
             } catch (Throwable $e) {
                 Flash::set('error', CashRegisterUiText::message($e->getMessage()));

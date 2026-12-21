@@ -5,19 +5,19 @@ $historyRows = $historyRows ?? [];
 $showTypeColumn = $showTypeColumn ?? true;
 ?>
 <?php if ($historyRows === []) : ?>
-  <p class="dg-muted">Keine Einträge.</p>
+  <p class="dg-muted"><?= SettingsUiText::e('Keine Einträge.') ?></p>
 <?php else : ?>
   <div class="dg-table-wrap">
     <table class="dg-table dg-table--compact dg-number-range-history-table">
       <thead>
         <tr>
-          <?php if ($showTypeColumn) : ?><th>Typ</th><?php endif; ?>
-          <th>Formel</th>
-          <th>Von</th>
-          <th>Bis</th>
-          <th>Zähler-Darstellung ({NR})</th>
-          <th>Mindestlänge</th>
-          <th>Zähler</th>
+          <?php if ($showTypeColumn) : ?><th><?= SettingsUiText::e('Typ') ?></th><?php endif; ?>
+          <th><?= SettingsUiText::e('Formel') ?></th>
+          <th><?= SettingsUiText::e('Von') ?></th>
+          <th><?= SettingsUiText::e('Bis') ?></th>
+          <th><?= SettingsUiText::e('Zähler-Darstellung ({NR})') ?></th>
+          <th><?= SettingsUiText::e('Mindestlänge') ?></th>
+          <th><?= SettingsUiText::e('Zähler') ?></th>
         </tr>
       </thead>
       <tbody>

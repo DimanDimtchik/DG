@@ -12,28 +12,28 @@ $selectedContactId = (int) ($taxAdvisorConfig['contact_id'] ?? 0);
   <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
 
   <p class="dg-lead">
-    Wählen Sie Ihre <strong>Steuerkanzlei</strong> als Firmen-Kontakt — oder lassen Sie das Feld leer:
-    Dann stehen Ihnen <strong>UStVA</strong>, <strong>ELSTER-CSV</strong> und der <strong>Jahresabschluss-Assistent</strong>
-    direkt in der Buchhaltung zur Verfügung (DIY ohne Steuerberater).
+    <?= SettingsUiText::e('Wählen Sie Ihre') ?> <strong><?= SettingsUiText::e('Steuerkanzlei') ?></strong> <?= SettingsUiText::e('als Firmen-Kontakt — oder lassen Sie das Feld leer:
+    Dann stehen Ihnen') ?> <strong><?= SettingsUiText::e('UStVA') ?></strong>, <strong><?= SettingsUiText::e('ELSTER-CSV') ?></strong> <?= SettingsUiText::e('und der') ?> <strong><?= SettingsUiText::e('Jahresabschluss-Assistent') ?></strong>
+    <?= SettingsUiText::e('direkt in der Buchhaltung zur Verfügung (DIY ohne Steuerberater).') ?>
   </p>
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Zum Speichern ist eine funktionierende <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Datenbankverbindung</a> erforderlich.
+      <?= SettingsUiText::e('Zum Speichern ist eine funktionierende') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= SettingsUiText::e('Datenbankverbindung') ?></a> erforderlich.
     </div>
   <?php endif; ?>
 
   <?php if ($taxAdvisorCompanyOptions === []) : ?>
     <div class="dg-panel dg-panel--notice">
-      <p>Es gibt noch keine Firmen-Kontakte. Legen Sie unter <a href="/app?page=kontakte&amp;action=new">Kontakte → Neu</a> zuerst eine Firma an (Anrede <strong>Firma</strong>).</p>
+      <p><?= SettingsUiText::e('Es gibt noch keine Firmen-Kontakte. Legen Sie unter') ?> <a href="/app?page=kontakte&amp;action=new"><?= SettingsUiText::e('Kontakte → Neu') ?></a> <?= SettingsUiText::e('zuerst eine Firma an (Anrede') ?> <strong><?= SettingsUiText::e('Firma') ?></strong>).</p>
     </div>
   <?php endif; ?>
 
   <div class="dg-form-grid">
     <label class="dg-field dg-field--wide">
-      <span>Steuerkanzlei (Firma aus Kontakten)</span>
+      <span><?= SettingsUiText::e('Steuerkanzlei (Firma aus Kontakten)') ?></span>
       <select name="tax_advisor_contact_id"<?= !$dbConnected ? ' disabled' : '' ?>>
-        <option value="0">— keine Steuerkanzlei hinterlegt —</option>
+        <option value="0"><?= SettingsUiText::e('— keine Steuerkanzlei hinterlegt —') ?></option>
         <?php foreach ($taxAdvisorCompanyOptions as $option) : ?>
           <option
             value="<?= (int) $option['id'] ?>"
@@ -41,12 +41,12 @@ $selectedContactId = (int) ($taxAdvisorConfig['contact_id'] ?? 0);
           ><?= View::escape((string) $option['label']) ?></option>
         <?php endforeach; ?>
       </select>
-      <small class="dg-field-hint">Nur Kontakte mit Anrede „Firma“ stehen zur Auswahl.</small>
+      <small class="dg-field-hint"><?= SettingsUiText::e('Nur Kontakte mit Anrede „Firma“ stehen zur Auswahl.') ?></small>
     </label>
   </div>
 
   <p class="dg-form-actions">
-    <button type="submit" name="tax_advisor_save" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Steuerkanzlei speichern</button>
+    <button type="submit" name="tax_advisor_save" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= SettingsUiText::e('Steuerkanzlei speichern') ?></button>
   </p>
 </form>
 
@@ -54,27 +54,27 @@ $selectedContactId = (int) ($taxAdvisorConfig['contact_id'] ?? 0);
   <section class="dg-panel dg-mt-5">
     <header class="dg-panel__toolbar dg-panel__toolbar--lead">
       <div>
-        <h3 class="dg-subsection-title">Stammdaten der Steuerkanzlei</h3>
-        <p class="dg-field-hint">Aus dem verknüpften Firmen-Kontakt</p>
+        <h3 class="dg-subsection-title"><?= SettingsUiText::e('Stammdaten der Steuerkanzlei') ?></h3>
+        <p class="dg-field-hint"><?= SettingsUiText::e('Aus dem verknüpften Firmen-Kontakt') ?></p>
       </div>
-      <a class="dg-button dg-button--small" href="/app?page=kontakte&amp;action=edit&amp;id=<?= (int) $selectedContact->id ?>">Kontakt bearbeiten</a>
+      <a class="dg-button dg-button--small" href="/app?page=kontakte&amp;action=edit&amp;id=<?= (int) $selectedContact->id ?>"><?= SettingsUiText::e('Kontakt bearbeiten') ?></a>
     </header>
     <dl class="dg-dl">
-      <dt>Firma</dt>
+      <dt><?= SettingsUiText::e('Firma') ?></dt>
       <dd>
         <a href="/app?page=kontakte&amp;id=<?= (int) $selectedContact->id ?>"><?= View::escape($selectedContact->listLabel()) ?></a>
       </dd>
-      <dt>E-Mail</dt>
+      <dt><?= SettingsUiText::e('E-Mail') ?></dt>
       <dd><?= ContactChannelLink::emailHtml($selectedContact->email) ?></dd>
-      <dt>Telefon</dt>
+      <dt><?= SettingsUiText::e('Telefon') ?></dt>
       <dd><?= ContactChannelLink::phoneHtml($selectedContact->phone1) ?></dd>
-      <dt>Adresse</dt>
+      <dt><?= SettingsUiText::e('Adresse') ?></dt>
       <dd><?= View::escape($selectedContact->addressLine1() !== '' ? $selectedContact->addressLine1() : '—') ?></dd>
-      <dt>Steuernummer</dt>
+      <dt><?= SettingsUiText::e('Steuernummer') ?></dt>
       <dd><?= View::escape($selectedContact->taxNumber !== '' ? $selectedContact->taxNumber : '—') ?></dd>
       <dt>USt-IdNr.</dt>
       <dd><?= View::escape($selectedContact->vatId !== '' ? $selectedContact->vatId : '—') ?></dd>
-      <dt>Website</dt>
+      <dt><?= SettingsUiText::e('Website') ?></dt>
       <dd>
         <?php if ($selectedContact->website !== '') : ?>
           <a href="<?= View::escape($selectedContact->website) ?>" target="_blank" rel="noopener"><?= View::escape($selectedContact->website) ?></a>
@@ -88,24 +88,24 @@ $selectedContactId = (int) ($taxAdvisorConfig['contact_id'] ?? 0);
   <section class="dg-panel dg-panel--wide dg-mt-5">
     <header class="dg-panel__toolbar dg-panel__toolbar--lead">
       <div>
-        <h3 class="dg-subsection-title">Mitarbeiter der Steuerkanzlei</h3>
-        <p class="dg-field-hint">Verknüpfte Personen aus dem Firmen-Kontakt — Pflege unter „Mitarbeiter der Firma“ im Kontaktformular.</p>
+        <h3 class="dg-subsection-title"><?= SettingsUiText::e('Mitarbeiter der Steuerkanzlei') ?></h3>
+        <p class="dg-field-hint"><?= SettingsUiText::e('Verknüpfte Personen aus dem Firmen-Kontakt — Pflege unter „Mitarbeiter der Firma“ im Kontaktformular.') ?></p>
       </div>
-      <a class="dg-button dg-button--small" href="/app?page=kontakte&amp;action=edit&amp;id=<?= (int) $selectedContact->id ?>">Mitarbeiter verwalten</a>
+      <a class="dg-button dg-button--small" href="/app?page=kontakte&amp;action=edit&amp;id=<?= (int) $selectedContact->id ?>"><?= SettingsUiText::e('Mitarbeiter verwalten') ?></a>
     </header>
 
     <?php if ($employees === []) : ?>
-      <p class="dg-field-hint">Noch keine Mitarbeiter verknüpft. Bearbeiten Sie den Firmen-Kontakt und fügen Sie unter „Mitarbeiter der Firma“ Personen hinzu.</p>
+      <p class="dg-field-hint"><?= SettingsUiText::e('Noch keine Mitarbeiter verknüpft. Bearbeiten Sie den Firmen-Kontakt und fügen Sie unter „Mitarbeiter der Firma“ Personen hinzu.') ?></p>
     <?php else : ?>
       <div class="dg-table-wrap">
         <table class="dg-table">
           <thead>
             <tr>
-              <th>Person</th>
-              <th>Zuständigkeit</th>
-              <th>E-Mail (dienstlich)</th>
-              <th>Telefon (dienstlich)</th>
-              <th>Erreichbarkeit</th>
+              <th><?= SettingsUiText::e('Person') ?></th>
+              <th><?= SettingsUiText::e('Zuständigkeit') ?></th>
+              <th><?= SettingsUiText::e('E-Mail (dienstlich)') ?></th>
+              <th><?= SettingsUiText::e('Telefon (dienstlich)') ?></th>
+              <th><?= SettingsUiText::e('Erreichbarkeit') ?></th>
             </tr>
           </thead>
           <tbody>

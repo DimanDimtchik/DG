@@ -18,18 +18,18 @@ foreach ($fields as $key => $field) {
 <div class="dg-form">
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Zum Speichern ist eine funktionierende <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Datenbankverbindung</a> erforderlich.
+      <?= SettingsUiText::e('Zum Speichern ist eine funktionierende') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= SettingsUiText::e('Datenbankverbindung') ?></a> erforderlich.
     </div>
   <?php endif; ?>
 
   <p class="dg-lead">
-    Software Design der CRM-Oberfläche: oberes Menü, Seitenleiste, Hintergrund, Text und Buttons.
-    Die Vorschau rechts zeigt die Wirkung sofort — nach dem Speichern gilt das Design für alle Benutzer.
+    <?= SettingsUiText::e('Software Design der CRM-Oberfläche: oberes Menü, Seitenleiste, Hintergrund, Text und Buttons.
+    Die Vorschau rechts zeigt die Wirkung sofort — nach dem Speichern gilt das Design für alle Benutzer.') ?>
   </p>
 
   <section class="dg-cal-color-presets dg-crm-theme-presets">
-    <h3 class="dg-subsection-title">Farbvorlagen</h3>
-    <p class="dg-field-hint">Vorlage wählen, Felder werden ausgefüllt. Anschließend „Software Design speichern“ klicken.</p>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Farbvorlagen') ?></h3>
+    <p class="dg-field-hint"><?= SettingsUiText::e('Vorlage wählen, Felder werden ausgefüllt. Anschließend „Software Design speichern“ klicken.') ?></p>
     <div class="dg-cal-color-presets__grid">
       <?php foreach ($presets as $presetId => $preset) : ?>
         <button
@@ -85,28 +85,28 @@ foreach ($fields as $key => $field) {
       <?php endforeach; ?>
 
       <div class="dg-form-actions">
-        <button type="submit" name="crm_theme_save" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Software Design speichern</button>
+        <button type="submit" name="crm_theme_save" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= SettingsUiText::e('Software Design speichern') ?></button>
       </div>
     </form>
 
-    <aside class="dg-cal-appearance-preview-wrap" aria-label="CRM-Vorschau">
-      <h3 class="dg-subsection-title">Vorschau</h3>
+    <aside class="dg-cal-appearance-preview-wrap" aria-label="<?= SettingsUiText::e('CRM-Vorschau') ?>">
+      <h3 class="dg-subsection-title"><?= SettingsUiText::e('Vorschau') ?></h3>
       <div class="dg-crm-theme-preview" id="dg-crm-theme-preview"<?= CrmFrontendTheme::wrapperStyleAttribute() ?>>
         <div class="dg-crm-theme-preview__bar">
-          <span class="dg-crm-theme-preview__brand">DG CRM</span>
-          <span class="dg-crm-theme-preview__menu">Menü</span>
+          <span class="dg-crm-theme-preview__brand"><?= SettingsUiText::e('DG CRM') ?></span>
+          <span class="dg-crm-theme-preview__menu"><?= SettingsUiText::e('Menü') ?></span>
         </div>
         <div class="dg-crm-theme-preview__shell">
           <nav class="dg-crm-theme-preview__sidebar" aria-hidden="true">
-            <span class="is-active">Dashboard</span>
-            <span>Kontakte</span>
-            <span>Termine</span>
+            <span class="is-active"><?= SettingsUiText::e('Dashboard') ?></span>
+            <span><?= SettingsUiText::e('Kontakte') ?></span>
+            <span><?= SettingsUiText::e('Termine') ?></span>
           </nav>
           <div class="dg-crm-theme-preview__main">
             <div class="dg-crm-theme-preview__panel">
-              <strong>Beispiel-Inhalt</strong>
-              <p>Tabellen, Formulare und Karten im Inhaltsbereich.</p>
-              <button type="button" class="dg-crm-theme-preview__btn">Speichern</button>
+              <strong><?= SettingsUiText::e('Beispiel-Inhalt') ?></strong>
+              <p><?= SettingsUiText::e('Tabellen, Formulare und Karten im Inhaltsbereich.') ?></p>
+              <button type="button" class="dg-crm-theme-preview__btn"><?= SettingsUiText::e('Speichern') ?></button>
             </div>
           </div>
         </div>

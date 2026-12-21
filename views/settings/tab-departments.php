@@ -21,13 +21,13 @@ $departmentModuleLabels = DepartmentAccess::MODULE_LABELS;
   <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
 
   <p class="dg-lead">
-    Legen Sie Abteilungen an und ordnen Sie <strong>Mitarbeiter-Kontakte</strong> (Rolle MA) als Mitglied oder Abteilungsleiter zu.
-    CRM-Zugang ist optional: ohne Login erscheint die Person nur in der Organisation; Planner-/Modulrechte gelten erst mit CRM-Benutzer.
+    <?= SettingsUiText::e('Legen Sie Abteilungen an und ordnen Sie') ?> <strong><?= SettingsUiText::e('Mitarbeiter-Kontakte') ?></strong> <?= SettingsUiText::e('(Rolle MA) als Mitglied oder Abteilungsleiter zu.
+    CRM-Zugang ist optional: ohne Login erscheint die Person nur in der Organisation; Planner-/Modulrechte gelten erst mit CRM-Benutzer.') ?>
   </p>
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Zum Speichern ist eine funktionierende <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Datenbankverbindung</a> erforderlich.
+      <?= SettingsUiText::e('Zum Speichern ist eine funktionierende') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= SettingsUiText::e('Datenbankverbindung') ?></a> erforderlich.
       <?php if ($departmentsData !== []) : ?>
         Die Anzeige kann aus der lokalen Demo-Konfiguration stammen.
       <?php endif; ?>
@@ -35,8 +35,8 @@ $departmentModuleLabels = DepartmentAccess::MODULE_LABELS;
   <?php endif; ?>
 
   <div class="dg-dept-accordion__toolbar">
-    <button type="button" class="dg-button dg-button--small" id="dg-dept-expand-all">Alle aufklappen</button>
-    <button type="button" class="dg-button dg-button--small" id="dg-dept-collapse-all">Alle zuklappen</button>
+    <button type="button" class="dg-button dg-button--small" id="dg-dept-expand-all"><?= SettingsUiText::e('Alle aufklappen') ?></button>
+    <button type="button" class="dg-button dg-button--small" id="dg-dept-collapse-all"><?= SettingsUiText::e('Alle zuklappen') ?></button>
   </div>
 
   <div id="dg-departments-repeater" class="dg-dept-accordion">
@@ -91,18 +91,18 @@ $departmentModuleLabels = DepartmentAccess::MODULE_LABELS;
               ?></span>
             </span>
           </button>
-          <button type="button" class="dg-button dg-button--danger dg-button--small" data-dept-remove>Abteilung löschen</button>
+          <button type="button" class="dg-button dg-button--danger dg-button--small" data-dept-remove><?= SettingsUiText::e('Abteilung löschen') ?></button>
         </header>
 
         <div class="dg-dept-accordion__panel" data-dept-panel hidden>
         <div class="dg-form-grid">
           <label class="dg-field dg-field--wide">
-            <span>Name *</span>
-            <input type="text" name="departments[<?= (int) $di ?>][name]" value="<?= View::escape((string) $dept['name']) ?>" placeholder="z. B. Verwaltung">
+            <span><?= SettingsUiText::e('Name *') ?></span>
+            <input type="text" name="departments[<?= (int) $di ?>][name]" value="<?= View::escape((string) $dept['name']) ?>" placeholder="<?= SettingsUiText::e('z. B. Verwaltung') ?>">
           </label>
           <label class="dg-field dg-field--wide">
-            <span>Beschreibung</span>
-            <textarea name="departments[<?= (int) $di ?>][description]" rows="2" placeholder="Optional"><?= View::escape((string) $dept['description']) ?></textarea>
+            <span><?= SettingsUiText::e('Beschreibung') ?></span>
+            <textarea name="departments[<?= (int) $di ?>][description]" rows="2" placeholder="<?= SettingsUiText::e('Optional') ?>"><?= View::escape((string) $dept['description']) ?></textarea>
           </label>
         </div>
 
@@ -110,35 +110,35 @@ $departmentModuleLabels = DepartmentAccess::MODULE_LABELS;
           <label class="dg-field dg-field--checkbox dg-field--wide">
             <span>
               <input type="checkbox" name="departments[<?= (int) $di ?>][is_hr]" value="1" data-dept-is-hr<?= $isHr ? ' checked' : '' ?>>
-              HR-Rechte (alle Kontakte inkl. Mitarbeiter &amp; Admin)
+              <?= SettingsUiText::e('HR-Rechte (alle Kontakte inkl. Mitarbeiter & Admin)') ?>
             </span>
           </label>
           <label class="dg-field dg-field--checkbox dg-field--wide dg-dept-delete-flag" data-dept-delete-flag<?= $isHr ? '' : ' hidden' ?>>
             <span>
               <input type="checkbox" name="departments[<?= (int) $di ?>][allow_contact_delete]" value="1"<?= !empty($dept['allow_contact_delete']) ? ' checked' : '' ?>>
-              Kunden/Lieferanten löschen erlauben (optional)
+              <?= SettingsUiText::e('Kunden/Lieferanten löschen erlauben (optional)') ?>
             </span>
-            <small class="dg-field-hint">Gilt für Mitglieder dieser Abteilung mit HR-Rechten. Bearbeiten ist immer erlaubt; CRM-Administratoren dürfen immer löschen.</small>
+            <small class="dg-field-hint"><?= SettingsUiText::e('Gilt für Mitglieder dieser Abteilung mit HR-Rechten. Bearbeiten ist immer erlaubt; CRM-Administratoren dürfen immer löschen.') ?></small>
           </label>
           <label class="dg-field dg-field--checkbox dg-field--wide">
             <span>
               <input type="checkbox" name="departments[<?= (int) $di ?>][allow_article_catalog]" value="1" data-dept-allow-catalog<?= $allowCatalog ? ' checked' : '' ?>>
-              Artikel- und Leistungspflege erlauben
+              <?= SettingsUiText::e('Artikel- und Leistungspflege erlauben') ?>
             </span>
-            <small class="dg-field-hint">Zeigt Mitgliedern dieser Abteilung den Menüpunkt „Artikel &amp; Leistungen“ in der Sidebar.</small>
+            <small class="dg-field-hint"><?= SettingsUiText::e('Zeigt Mitgliedern dieser Abteilung den Menüpunkt „Artikel & Leistungen“ in der Sidebar.') ?></small>
           </label>
         </div>
 
-        <h4 class="dg-subsection-title">Sidebar-Zugriff</h4>
-        <p class="dg-field-hint">Maximum über alle Abteilungen eines Mitarbeiters. <strong>Teilweise</strong> bei Kontakte = nur Kunden/Lieferanten (ohne HR-Rechte).</p>
+        <h4 class="dg-subsection-title"><?= SettingsUiText::e('Sidebar-Zugriff') ?></h4>
+        <p class="dg-field-hint"><?= SettingsUiText::e('Maximum über alle Abteilungen eines Mitarbeiters.') ?> <strong><?= SettingsUiText::e('Teilweise') ?></strong> <?= SettingsUiText::e('bei Kontakte = nur Kunden/Lieferanten (ohne HR-Rechte).') ?></p>
         <div class="dg-table-wrap">
           <table class="dg-table dg-table--compact dg-dept-module-table">
             <thead>
               <tr>
-                <th>Modul</th>
-                <th>Nicht</th>
-                <th>Teilweise</th>
-                <th>Vollständig</th>
+                <th><?= SettingsUiText::e('Modul') ?></th>
+                <th><?= SettingsUiText::e('Nicht') ?></th>
+                <th><?= SettingsUiText::e('Teilweise') ?></th>
+                <th><?= SettingsUiText::e('Vollständig') ?></th>
               </tr>
             </thead>
             <tbody>
@@ -167,19 +167,19 @@ $departmentModuleLabels = DepartmentAccess::MODULE_LABELS;
             'notificationTemplateData' => $notificationTemplateData ?? NotificationTemplateSettings::forForm(),
         ]); ?>
 
-        <h4 class="dg-subsection-title">Mitglieder</h4>
-        <p class="dg-field-hint">Zuordnung über Mitarbeiter-Kontakte. Ohne CRM-Zugang: nur Organisation. Mit CRM-Zugang: zusätzlich Modulrechte / Planner.</p>
+        <h4 class="dg-subsection-title"><?= SettingsUiText::e('Mitglieder') ?></h4>
+        <p class="dg-field-hint"><?= SettingsUiText::e('Zuordnung über Mitarbeiter-Kontakte. Ohne CRM-Zugang: nur Organisation. Mit CRM-Zugang: zusätzlich Modulrechte / Planner.') ?></p>
         <?php if ($isExecutiveDept) : ?>
-          <p class="dg-field-hint">Chef der Geschäftsführung (Mehrheits-Inhaber) wird automatisch als Abteilungsleiter gesetzt.</p>
+          <p class="dg-field-hint"><?= SettingsUiText::e('Chef der Geschäftsführung (Mehrheits-Inhaber) wird automatisch als Abteilungsleiter gesetzt.') ?></p>
         <?php endif; ?>
         <div class="dg-dept-members" data-dept-members>
           <?php foreach ($members as $mi => $member) : ?>
             <?php $selectedContactId = (int) ($member['contact_id'] ?? 0); ?>
             <div class="dg-dept-member-row" data-dept-member>
               <label class="dg-field">
-                <span class="dg-sr-only">Mitarbeiter</span>
+                <span class="dg-sr-only"><?= SettingsUiText::e('Mitarbeiter') ?></span>
                 <select name="departments[<?= (int) $di ?>][members][<?= (int) $mi ?>][contact_id]" data-member-contact>
-                  <option value="0">— Kontakt wählen —</option>
+                  <option value="0"><?= SettingsUiText::e('— Kontakt wählen —') ?></option>
                   <?php foreach ($departmentStaffContacts as $contact) : ?>
                     <option value="<?= (int) $contact['id'] ?>"<?= $selectedContactId === (int) $contact['id'] ? ' selected' : '' ?>>
                       <?= View::escape((string) $contact['label']) ?><?= !empty($contact['has_crm_user']) ? '' : ' (ohne CRM)' ?>
@@ -188,18 +188,18 @@ $departmentModuleLabels = DepartmentAccess::MODULE_LABELS;
                 </select>
               </label>
               <label class="dg-field">
-                <span class="dg-sr-only">Rolle</span>
+                <span class="dg-sr-only"><?= SettingsUiText::e('Rolle') ?></span>
                 <select name="departments[<?= (int) $di ?>][members][<?= (int) $mi ?>][role]" data-member-role>
-                  <option value="member"<?= ($member['role'] ?? 'member') === 'member' ? ' selected' : '' ?>>Abteilungsmitglied</option>
-                  <option value="leader"<?= ($member['role'] ?? '') === 'leader' ? ' selected' : '' ?>>Abteilungsleiter</option>
+                  <option value="member"<?= ($member['role'] ?? 'member') === 'member' ? ' selected' : '' ?>><?= SettingsUiText::e('Abteilungsmitglied') ?></option>
+                  <option value="leader"<?= ($member['role'] ?? '') === 'leader' ? ' selected' : '' ?>><?= SettingsUiText::e('Abteilungsleiter') ?></option>
                 </select>
               </label>
-              <button type="button" class="dg-button dg-button--small" data-member-remove>Entfernen</button>
+              <button type="button" class="dg-button dg-button--small" data-member-remove><?= SettingsUiText::e('Entfernen') ?></button>
             </div>
           <?php endforeach; ?>
         </div>
         <p class="dg-dept-card__actions">
-          <button type="button" class="dg-button dg-button--small" data-member-add>+ Mitglied</button>
+          <button type="button" class="dg-button dg-button--small" data-member-add><?= SettingsUiText::e('+ Mitglied') ?></button>
         </p>
         </div>
       </section>
@@ -209,17 +209,17 @@ $departmentModuleLabels = DepartmentAccess::MODULE_LABELS;
   <div id="dg-notification-delete-fields" hidden aria-hidden="true"></div>
 
   <p class="dg-form-actions dg-form-actions--split">
-    <button type="button" class="dg-button" id="dg-add-department">+ Abteilung hinzufügen</button>
-    <button type="submit" name="departments_save" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Speichern</button>
+    <button type="button" class="dg-button" id="dg-add-department"><?= SettingsUiText::e('+ Abteilung hinzufügen') ?></button>
+    <button type="submit" name="departments_save" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= SettingsUiText::e('Speichern') ?></button>
   </p>
 </form>
 
 <template id="dg-dept-member-template">
   <div class="dg-dept-member-row" data-dept-member>
     <label class="dg-field">
-      <span class="dg-sr-only">Mitarbeiter</span>
+      <span class="dg-sr-only"><?= SettingsUiText::e('Mitarbeiter') ?></span>
       <select data-member-contact>
-        <option value="0">— Kontakt wählen —</option>
+        <option value="0"><?= SettingsUiText::e('— Kontakt wählen —') ?></option>
         <?php foreach ($departmentStaffContacts as $contact) : ?>
           <option value="<?= (int) $contact['id'] ?>">
             <?= View::escape((string) $contact['label']) ?><?= !empty($contact['has_crm_user']) ? '' : ' (ohne CRM)' ?>
@@ -228,20 +228,20 @@ $departmentModuleLabels = DepartmentAccess::MODULE_LABELS;
       </select>
     </label>
     <label class="dg-field">
-      <span class="dg-sr-only">Rolle</span>
+      <span class="dg-sr-only"><?= SettingsUiText::e('Rolle') ?></span>
       <select data-member-role>
-        <option value="member">Abteilungsmitglied</option>
-        <option value="leader">Abteilungsleiter</option>
+        <option value="member"><?= SettingsUiText::e('Abteilungsmitglied') ?></option>
+        <option value="leader"><?= SettingsUiText::e('Abteilungsleiter') ?></option>
       </select>
     </label>
-    <button type="button" class="dg-button dg-button--small" data-member-remove>Entfernen</button>
+    <button type="button" class="dg-button dg-button--small" data-member-remove><?= SettingsUiText::e('Entfernen') ?></button>
   </div>
 </template>
 
 <template id="dg-dept-email-tpl-card-template">
   <details class="dg-email-tpl-type" data-email-tpl-card data-tpl-id="" open>
     <summary class="dg-subsection-title dg-collapsible-form__summary dg-email-tpl-type__summary">
-      <span data-tpl-summary-name>Neue Vorlage</span>
+      <span data-tpl-summary-name><?= SettingsUiText::e('Neue Vorlage') ?></span>
     </summary>
     <div class="dg-collapsible-form__body dg-email-tpl-type__body">
       <input type="hidden" name="" value="" data-field-id>
@@ -251,29 +251,29 @@ $departmentModuleLabels = DepartmentAccess::MODULE_LABELS;
       <input type="hidden" name="" value="" data-field-event-slug>
       <div class="dg-form-grid">
         <label class="dg-field dg-field--wide">
-          <span>Bezeichnung der Vorlage *</span>
+          <span><?= SettingsUiText::e('Bezeichnung der Vorlage *') ?></span>
           <input type="text" name="" value="Neue Vorlage" data-email-field="name" data-tpl-name>
         </label>
         <label class="dg-field dg-field--wide">
-          <span>Betreff</span>
+          <span><?= SettingsUiText::e('Betreff') ?></span>
           <input type="text" name="" value="" data-email-field="subject" data-template-key="">
         </label>
         <label class="dg-field dg-field--wide">
-          <span>Überschrift in der E-Mail</span>
+          <span><?= SettingsUiText::e('Überschrift in der E-Mail') ?></span>
           <input type="text" name="" value="" data-email-field="title">
         </label>
         <label class="dg-field dg-field--wide">
-          <span>Einleitungstext</span>
+          <span><?= SettingsUiText::e('Einleitungstext') ?></span>
           <textarea name="" rows="3" data-email-field="intro"></textarea>
         </label>
       </div>
       <p class="dg-form-actions dg-form-actions--split">
-        <button type="button" class="dg-button dg-button--small dg-email-preview-btn" data-template-key="" data-event-slug="">Vorschau aktualisieren</button>
-        <button type="button" class="dg-button dg-button--small dg-button--danger dg-email-tpl-delete" data-tpl-delete>Vorlage entfernen</button>
+        <button type="button" class="dg-button dg-button--small dg-email-preview-btn" data-template-key="" data-event-slug=""><?= SettingsUiText::e('Vorschau aktualisieren') ?></button>
+        <button type="button" class="dg-button dg-button--small dg-button--danger dg-email-tpl-delete" data-tpl-delete><?= SettingsUiText::e('Vorlage entfernen') ?></button>
       </p>
       <div class="dg-email-preview" data-email-preview="" hidden>
-        <p class="dg-email-preview__subject"><strong>Betreff:</strong> <span data-email-preview-subject></span></p>
-        <iframe class="dg-email-preview__frame" title="E-Mail-Vorschau" sandbox=""></iframe>
+        <p class="dg-email-preview__subject"><strong><?= SettingsUiText::e('Betreff:') ?></strong> <span data-email-preview-subject></span></p>
+        <iframe class="dg-email-preview__frame" title="<?= SettingsUiText::e('E-Mail-Vorschau') ?>" sandbox=""></iframe>
       </div>
     </div>
   </details>

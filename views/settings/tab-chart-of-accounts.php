@@ -11,19 +11,19 @@ $accountDigits = (int) ($chartOfAccountsConfig['account_digits'] ?? 4);
   <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
 
   <p class="dg-lead">
-    Wählen Sie den Kontenrahmen für Ihre Buchhaltung. Die Kontenhinweise auf der Seite
-    <a href="/app?page=buchhaltung-konten">Konten</a> beziehen sich auf den hier gewählten Rahmen.
+    <?= SettingsUiText::e('Wählen Sie den Kontenrahmen für Ihre Buchhaltung. Die Kontenhinweise auf der Seite') ?>
+    <a href="/app?page=buchhaltung-konten"><?= SettingsUiText::e('Konten') ?></a> <?= SettingsUiText::e('beziehen sich auf den hier gewählten Rahmen.') ?>
   </p>
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Zum Speichern ist eine funktionierende <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Datenbankverbindung</a> erforderlich.
+      <?= SettingsUiText::e('Zum Speichern ist eine funktionierende') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= SettingsUiText::e('Datenbankverbindung') ?></a> erforderlich.
     </div>
   <?php endif; ?>
 
   <div class="dg-form-grid">
     <label class="dg-field">
-      <span>Kontenrahmen</span>
+      <span><?= SettingsUiText::e('Kontenrahmen') ?></span>
       <select name="skr_type"<?= !$dbConnected ? ' disabled' : '' ?>>
         <?php foreach ($skrOptions as $value => $label) : ?>
           <option value="<?= View::escape($value) ?>"<?= $activeSkr === $value ? ' selected' : '' ?>>
@@ -31,11 +31,11 @@ $accountDigits = (int) ($chartOfAccountsConfig['account_digits'] ?? 4);
           </option>
         <?php endforeach; ?>
       </select>
-      <small class="dg-field-hint">SKR03 ist der Standard für die meisten KMU in Deutschland.</small>
+      <small class="dg-field-hint"><?= SettingsUiText::e('SKR03 ist der Standard für die meisten KMU in Deutschland.') ?></small>
     </label>
 
     <label class="dg-field">
-      <span>Kontonummern-Stellen</span>
+      <span><?= SettingsUiText::e('Kontonummern-Stellen') ?></span>
       <input
         type="number"
         name="account_digits"
@@ -46,23 +46,23 @@ $accountDigits = (int) ($chartOfAccountsConfig['account_digits'] ?? 4);
         readonly
         class="dg-input--readonly"
       >
-      <small class="dg-field-hint">Vierstellige Kontonummern (Standard SKR).</small>
+      <small class="dg-field-hint"><?= SettingsUiText::e('Vierstellige Kontonummern (Standard SKR).') ?></small>
     </label>
   </div>
 
   <p class="dg-form-actions">
     <button type="submit" name="chart_of_accounts_save" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>
-      Kontenrahmen speichern
+      <?= SettingsUiText::e('Kontenrahmen speichern') ?>
     </button>
   </p>
 
   <hr class="dg-form-divider">
 
-  <h3 class="dg-subsection-title">DATEV-Export</h3>
+  <h3 class="dg-subsection-title"><?= SettingsUiText::e('DATEV-Export') ?></h3>
   <p class="dg-field-hint">
-    Berater- und Mandantennummer für EXTF-Buchungsstapel und für den
-    <a href="/app?page=zeiterfassung-lohnexport">Lohn-Zeitenexport (DATEV)</a>.
-    Personalnummer: Kontakt-Login, optional Override in Mitarbeiterdaten
+    <?= SettingsUiText::e('Berater- und Mandantennummer für EXTF-Buchungsstapel und für den') ?>
+    <a href="/app?page=zeiterfassung-lohnexport"><?= SettingsUiText::e('Lohn-Zeitenexport (DATEV)') ?></a><?= SettingsUiText::e('.
+    Personalnummer: Kontakt-Login, optional Override in Mitarbeiterdaten') ?>
     <code>datev_personnel_number</code>.
   </p>
   <?php
@@ -70,16 +70,16 @@ $accountDigits = (int) ($chartOfAccountsConfig['account_digits'] ?? 4);
   ?>
   <div class="dg-form-grid">
     <label class="dg-field">
-      <span>Beraternummer</span>
+      <span><?= SettingsUiText::e('Beraternummer') ?></span>
       <input type="text" name="datev_consultant_number" maxlength="7" pattern="\d*"
              value="<?= View::escape((string) ($datevExportSettings['consultant_number'] ?? '')) ?>"
-             placeholder="z. B. 1001"<?= !$dbConnected ? ' disabled' : '' ?>>
+             placeholder="<?= SettingsUiText::e('z. B. 1001') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
     </label>
     <label class="dg-field">
-      <span>Mandantennummer</span>
+      <span><?= SettingsUiText::e('Mandantennummer') ?></span>
       <input type="text" name="datev_client_number" maxlength="7" pattern="\d*"
              value="<?= View::escape((string) ($datevExportSettings['client_number'] ?? '')) ?>"
-             placeholder="z. B. 101"<?= !$dbConnected ? ' disabled' : '' ?>>
+             placeholder="<?= SettingsUiText::e('z. B. 101') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
     </label>
   </div>
 </form>
@@ -96,7 +96,7 @@ $accountDigits = (int) ($chartOfAccountsConfig['account_digits'] ?? 4);
     </div>
   </header>
   <dl class="dg-dl">
-    <dt>Kontenklasse (1. Ziffer)</dt>
+    <dt><?= SettingsUiText::e('Kontenklasse (1. Ziffer)') ?></dt>
     <dd>
       <?php foreach (SkrDigitLegend::forSkr($activeSkr) as $digit => $meaning) : ?>
         <span class="dg-account-hint__tag"><?= (int) $digit ?>: <?= View::escape($meaning) ?></span>

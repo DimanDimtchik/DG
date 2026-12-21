@@ -13,7 +13,7 @@ $category = (string) ($template['category'] ?? NotificationTemplateSettings::CAT
   <summary class="dg-subsection-title dg-collapsible-form__summary dg-email-tpl-type__summary">
     <span data-tpl-summary-name><?= View::escape((string) ($template['name'] ?? 'Vorlage')) ?></span>
     <?php if ($builtin) : ?>
-      <span class="dg-badge dg-badge--muted">System</span>
+      <span class="dg-badge dg-badge--muted"><?= SettingsUiText::e('System') ?></span>
     <?php endif; ?>
   </summary>
   <div class="dg-collapsible-form__body dg-email-tpl-type__body">
@@ -24,7 +24,7 @@ $category = (string) ($template['category'] ?? NotificationTemplateSettings::CAT
     <div class="dg-form-grid">
       <?php if ($showCategorySelect && !$builtin) : ?>
         <label class="dg-field dg-field--wide">
-          <span>Bereich</span>
+          <span><?= SettingsUiText::e('Bereich') ?></span>
           <select name="<?= View::escape($prefix) ?>[category]" data-tpl-category-select data-email-field="category"<?= $disabled ? ' disabled' : '' ?>>
             <?php foreach (NotificationTemplateSettings::categories() as $categoryKey => $categoryLabel) : ?>
               <option value="<?= View::escape($categoryKey) ?>"<?= $category === $categoryKey ? ' selected' : '' ?>><?= View::escape($categoryLabel) ?></option>
@@ -35,31 +35,31 @@ $category = (string) ($template['category'] ?? NotificationTemplateSettings::CAT
         <input type="hidden" name="<?= View::escape($prefix) ?>[category]" value="<?= View::escape($category) ?>" data-tpl-category>
       <?php endif; ?>
       <label class="dg-field dg-field--wide">
-        <span>Bezeichnung der Vorlage *</span>
+        <span><?= SettingsUiText::e('Bezeichnung der Vorlage *') ?></span>
         <input type="text" name="<?= View::escape($prefix) ?>[name]" value="<?= View::escape((string) ($template['name'] ?? '')) ?>" data-email-field="name" data-tpl-name<?= $disabled ? ' disabled' : '' ?><?= $builtin ? ' readonly' : '' ?>>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Betreff</span>
+        <span><?= SettingsUiText::e('Betreff') ?></span>
         <input type="text" name="<?= View::escape($prefix) ?>[subject]" value="<?= View::escape((string) ($template['subject'] ?? '')) ?>" data-email-field="subject" data-template-key="<?= View::escape($id) ?>"<?= $disabled ? ' disabled' : '' ?>>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Überschrift in der E-Mail</span>
+        <span><?= SettingsUiText::e('Überschrift in der E-Mail') ?></span>
         <input type="text" name="<?= View::escape($prefix) ?>[title]" value="<?= View::escape((string) ($template['title'] ?? '')) ?>" data-email-field="title"<?= $disabled ? ' disabled' : '' ?>>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Einleitungstext</span>
+        <span><?= SettingsUiText::e('Einleitungstext') ?></span>
         <textarea name="<?= View::escape($prefix) ?>[intro]" rows="3" data-email-field="intro"<?= $disabled ? ' disabled' : '' ?>><?= View::escape((string) ($template['intro'] ?? '')) ?></textarea>
       </label>
     </div>
     <p class="dg-form-actions dg-form-actions--split">
-      <button type="button" class="dg-button dg-button--small dg-email-preview-btn" data-template-key="<?= View::escape($id) ?>" data-event-slug="<?= View::escape((string) ($template['event_slug'] ?? '')) ?>"<?= $disabled ? ' disabled' : '' ?>>Vorschau aktualisieren</button>
+      <button type="button" class="dg-button dg-button--small dg-email-preview-btn" data-template-key="<?= View::escape($id) ?>" data-event-slug="<?= View::escape((string) ($template['event_slug'] ?? '')) ?>"<?= $disabled ? ' disabled' : '' ?>><?= SettingsUiText::e('Vorschau aktualisieren') ?></button>
       <?php if (!$builtin) : ?>
-        <button type="button" class="dg-button dg-button--small dg-button--danger dg-email-tpl-delete" data-tpl-delete<?= $disabled ? ' disabled' : '' ?>>Vorlage entfernen</button>
+        <button type="button" class="dg-button dg-button--small dg-button--danger dg-email-tpl-delete" data-tpl-delete<?= $disabled ? ' disabled' : '' ?>><?= SettingsUiText::e('Vorlage entfernen') ?></button>
       <?php endif; ?>
     </p>
     <div class="dg-email-preview" data-email-preview="<?= View::escape($id) ?>" hidden>
-      <p class="dg-email-preview__subject"><strong>Betreff:</strong> <span data-email-preview-subject></span></p>
-      <iframe class="dg-email-preview__frame" title="E-Mail-Vorschau" sandbox=""></iframe>
+      <p class="dg-email-preview__subject"><strong><?= SettingsUiText::e('Betreff:') ?></strong> <span data-email-preview-subject></span></p>
+      <iframe class="dg-email-preview__frame" title="<?= SettingsUiText::e('E-Mail-Vorschau') ?>" sandbox=""></iframe>
     </div>
   </div>
 </details>

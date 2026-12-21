@@ -35,30 +35,30 @@ foreach ($statusCatalog as $statusRow) {
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Zum Speichern ist eine funktionierende <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Datenbankverbindung</a> erforderlich.
+      <?= SettingsUiText::e('Zum Speichern ist eine funktionierende') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= SettingsUiText::e('Datenbankverbindung') ?></a> erforderlich.
     </div>
   <?php endif; ?>
 
   <section class="dg-form-section">
-    <h3 class="dg-subsection-title">Auftragsbearbeitung</h3>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Auftragsbearbeitung') ?></h3>
     <p class="dg-field-hint">
-      Die Bearbeitung liegt auf der bestehenden Belegkette. Ausgeschaltet bleibt die Belegliste unverändert.
-      Eingeschaltet folgt der Kern dem Schalter: Liste, Akte, Bearbeitungsstand, Frist und Historie.
+      <?= SettingsUiText::e('Die Bearbeitung liegt auf der bestehenden Belegkette. Ausgeschaltet bleibt die Belegliste unverändert.
+      Eingeschaltet folgt der Kern dem Schalter: Liste, Akte, Bearbeitungsstand, Frist und Historie.') ?>
     </p>
 
     <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="enabled" value="1"<?= !empty($settings['enabled']) ? ' checked' : '' ?>>
-        Auftragsbearbeitung einschalten
+        <?= SettingsUiText::e('Auftragsbearbeitung einschalten') ?>
       </span>
     </label>
   </section>
 
   <section class="dg-form-section">
-    <h3 class="dg-subsection-title">Bausteine</h3>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Bausteine') ?></h3>
     <p class="dg-field-hint">
-      Bausteine wirken nur, wenn die Auftragsbearbeitung eingeschaltet ist.
-      Ein ausgeschalteter Baustein blendet die Oberfläche aus. Gespeicherte Angaben bleiben erhalten.
+      <?= SettingsUiText::e('Bausteine wirken nur, wenn die Auftragsbearbeitung eingeschaltet ist.
+      Ein ausgeschalteter Baustein blendet die Oberfläche aus. Gespeicherte Angaben bleiben erhalten.') ?>
     </p>
 
     <?php foreach ($labels as $key => $label) : ?>
@@ -80,14 +80,14 @@ foreach ($statusCatalog as $statusRow) {
   </section>
 
   <section class="dg-form-section">
-    <h3 class="dg-subsection-title">Kalkulationssatz</h3>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Kalkulationssatz') ?></h3>
     <p class="dg-field-hint">
-      Satz je Stunde für die Personalkosten der Nachkalkulation.
+      <?= SettingsUiText::e('Satz je Stunde für die Personalkosten der Nachkalkulation.
       Leer oder 0 bedeutet: Personalkosten nicht erfasst.
-      Einzelgehälter aus der Lohnabrechnung gehören nicht hierher.
+      Einzelgehälter aus der Lohnabrechnung gehören nicht hierher.') ?>
     </p>
     <label class="dg-field">
-      <span>Kalkulationssatz je Stunde</span>
+      <span><?= SettingsUiText::e('Kalkulationssatz je Stunde') ?></span>
       <input
         type="text"
         name="labor_rate"
@@ -101,12 +101,12 @@ foreach ($statusCatalog as $statusRow) {
   </section>
 
   <section class="dg-form-section">
-    <h3 class="dg-subsection-title">Bearbeitungsstände</h3>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Bearbeitungsstände') ?></h3>
     <p class="dg-field-hint">
-      Bezeichnung, Reihenfolge und Sichtbarkeit der Board-Spalten.
+      <?= SettingsUiText::e('Bezeichnung, Reihenfolge und Sichtbarkeit der Board-Spalten.
       Eine ausgeblendete Spalte bleibt in der Liste sichtbar.
       Start, Abschluss und Abbruch bleiben. Ein benutzter Stand wird ausgeblendet und nicht gelöscht.
-      Ein eigener Stand ist nur Bearbeitung. Er setzt weder den Belegstatus noch eine Buchung.
+      Ein eigener Stand ist nur Bearbeitung. Er setzt weder den Belegstatus noch eine Buchung.') ?>
     </p>
     <input type="hidden" name="status_catalog_set" value="1">
     <input type="hidden" name="board_columns_set" value="1">
@@ -114,11 +114,11 @@ foreach ($statusCatalog as $statusRow) {
       <table class="dg-table dg-table--compact">
         <thead>
           <tr>
-            <th>Bezeichnung</th>
-            <th>Reihenfolge</th>
-            <th>Board</th>
-            <th>Rolle</th>
-            <th class="dg-table__actions">Aktion</th>
+            <th><?= SettingsUiText::e('Bezeichnung') ?></th>
+            <th><?= SettingsUiText::e('Reihenfolge') ?></th>
+            <th><?= SettingsUiText::e('Board') ?></th>
+            <th><?= SettingsUiText::e('Rolle') ?></th>
+            <th class="dg-table__actions"><?= SettingsUiText::e('Aktion') ?></th>
           </tr>
         </thead>
         <tbody>
@@ -137,7 +137,7 @@ foreach ($statusCatalog as $statusRow) {
             <tr>
               <td>
                 <label class="dg-field">
-                  <span class="dg-sr-only">Bezeichnung</span>
+                  <span class="dg-sr-only"><?= SettingsUiText::e('Bezeichnung') ?></span>
                   <input
                     type="text"
                     name="status_label[<?= View::escape($statusKey) ?>]"
@@ -146,12 +146,12 @@ foreach ($statusCatalog as $statusRow) {
                   >
                 </label>
                 <?php if ($statusHidden) : ?>
-                  <p class="dg-field-hint">Ausgeblendet</p>
+                  <p class="dg-field-hint"><?= SettingsUiText::e('Ausgeblendet') ?></p>
                 <?php endif; ?>
               </td>
               <td>
                 <label class="dg-field">
-                  <span class="dg-sr-only">Reihenfolge</span>
+                  <span class="dg-sr-only"><?= SettingsUiText::e('Reihenfolge') ?></span>
                   <input
                     type="number"
                     name="status_sort[<?= View::escape($statusKey) ?>]"
@@ -190,10 +190,10 @@ foreach ($statusCatalog as $statusRow) {
                   <?= View::escape($roleLabels[$statusRole] ?? $statusRole) ?>
                 <?php else : ?>
                   <label class="dg-field">
-                    <span class="dg-sr-only">Rolle</span>
+                    <span class="dg-sr-only"><?= SettingsUiText::e('Rolle') ?></span>
                     <select name="status_role[<?= View::escape($statusKey) ?>]">
-                      <option value="<?= View::escape(OrderFulfillmentSettings::ROLE_OPEN) ?>"<?= $statusRole === OrderFulfillmentSettings::ROLE_OPEN ? ' selected' : '' ?>>Offen</option>
-                      <option value="<?= View::escape(OrderFulfillmentSettings::ROLE_CLOSABLE) ?>"<?= $statusRole === OrderFulfillmentSettings::ROLE_CLOSABLE ? ' selected' : '' ?>>Abschlussfähig</option>
+                      <option value="<?= View::escape(OrderFulfillmentSettings::ROLE_OPEN) ?>"<?= $statusRole === OrderFulfillmentSettings::ROLE_OPEN ? ' selected' : '' ?>><?= SettingsUiText::e('Offen') ?></option>
+                      <option value="<?= View::escape(OrderFulfillmentSettings::ROLE_CLOSABLE) ?>"<?= $statusRole === OrderFulfillmentSettings::ROLE_CLOSABLE ? ' selected' : '' ?>><?= SettingsUiText::e('Abschlussfähig') ?></option>
                     </select>
                   </label>
                 <?php endif; ?>
@@ -201,7 +201,7 @@ foreach ($statusCatalog as $statusRow) {
               <td class="dg-table__actions">
                 <div class="dg-table__actions-group">
                   <?php if ($statusLocked) : ?>
-                    <span class="dg-muted">Bleibt</span>
+                    <span class="dg-muted"><?= SettingsUiText::e('Bleibt') ?></span>
                   <?php elseif ($statusUsed || $statusStart) : ?>
                     <label class="dg-field dg-field--checkbox">
                       <span>
@@ -211,7 +211,7 @@ foreach ($statusCatalog as $statusRow) {
                           value="1"
                           <?= $statusHidden ? ' checked' : '' ?>
                         >
-                        Ausblenden
+                        <?= SettingsUiText::e('Ausblenden') ?>
                       </span>
                     </label>
                   <?php else : ?>
@@ -222,7 +222,7 @@ foreach ($statusCatalog as $statusRow) {
                           name="status_remove[<?= View::escape($statusKey) ?>]"
                           value="1"
                         >
-                        Entfernen
+                        <?= SettingsUiText::e('Entfernen') ?>
                       </span>
                     </label>
                   <?php endif; ?>
@@ -236,50 +236,50 @@ foreach ($statusCatalog as $statusRow) {
 
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Eigener Stand</span>
-        <input type="text" name="status_new_label" value="" maxlength="80" placeholder="Bezeichnung">
+        <span><?= SettingsUiText::e('Eigener Stand') ?></span>
+        <input type="text" name="status_new_label" value="" maxlength="80" placeholder="<?= SettingsUiText::e('Bezeichnung') ?>">
       </label>
       <label class="dg-field">
-        <span>Reihenfolge</span>
+        <span><?= SettingsUiText::e('Reihenfolge') ?></span>
         <input type="number" name="status_new_sort" value="" min="1" max="99">
       </label>
       <label class="dg-field">
-        <span>Rolle</span>
+        <span><?= SettingsUiText::e('Rolle') ?></span>
         <select name="status_new_role">
-          <option value="<?= View::escape(OrderFulfillmentSettings::ROLE_OPEN) ?>">Offen</option>
-          <option value="<?= View::escape(OrderFulfillmentSettings::ROLE_CLOSABLE) ?>">Abschlussfähig</option>
+          <option value="<?= View::escape(OrderFulfillmentSettings::ROLE_OPEN) ?>"><?= SettingsUiText::e('Offen') ?></option>
+          <option value="<?= View::escape(OrderFulfillmentSettings::ROLE_CLOSABLE) ?>"><?= SettingsUiText::e('Abschlussfähig') ?></option>
         </select>
       </label>
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="status_new_board" value="1" checked>
-          Auf dem Board sichtbar
+          <?= SettingsUiText::e('Auf dem Board sichtbar') ?>
         </span>
       </label>
     </div>
-    <p class="dg-field-hint">Leer lassen, wenn kein neuer Stand angelegt werden soll. Der Schlüssel bleibt nach dem Speichern fest.</p>
+    <p class="dg-field-hint"><?= SettingsUiText::e('Leer lassen, wenn kein neuer Stand angelegt werden soll. Der Schlüssel bleibt nach dem Speichern fest.') ?></p>
   </section>
 
   <section class="dg-form-section">
-    <h3 class="dg-subsection-title">Abnahme</h3>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Abnahme') ?></h3>
     <p class="dg-field-hint">
-      Pflichtkriterien je Bearbeitungsstand. Beliebig viele, eine leere Liste ist erlaubt.
+      <?= SettingsUiText::e('Pflichtkriterien je Bearbeitungsstand. Beliebig viele, eine leere Liste ist erlaubt.
       Beim Eintritt in den Stand übernimmt der Vorgang diese Liste. Eine spätere Änderung schreibt einen schon begonnenen Durchgang nicht um.
       Zusatzkriterien ergänzt der Vorgang selbst. Die Abnahme wirkt, wenn der Baustein Checkliste eingeschaltet ist.
-      Ein ausgeblendeter Stand behält seine Vorlage.
+      Ein ausgeblendeter Stand behält seine Vorlage.') ?>
     </p>
     <input type="hidden" name="acceptance_templates_set" value="1">
     <?php if ($acceptanceTemplates === []) : ?>
-      <p class="dg-field-hint">Noch keine Pflichtkriterien hinterlegt.</p>
+      <p class="dg-field-hint"><?= SettingsUiText::e('Noch keine Pflichtkriterien hinterlegt.') ?></p>
     <?php else : ?>
       <div class="dg-table-wrap">
         <table class="dg-table dg-table--compact">
           <thead>
             <tr>
-              <th>Stand</th>
-              <th>Bezeichnung</th>
-              <th>Reihenfolge</th>
-              <th class="dg-table__actions">Aktion</th>
+              <th><?= SettingsUiText::e('Stand') ?></th>
+              <th><?= SettingsUiText::e('Bezeichnung') ?></th>
+              <th><?= SettingsUiText::e('Reihenfolge') ?></th>
+              <th class="dg-table__actions"><?= SettingsUiText::e('Aktion') ?></th>
             </tr>
           </thead>
           <tbody>
@@ -301,13 +301,13 @@ foreach ($statusCatalog as $statusRow) {
                 <td>
                   <?= View::escape($acceptanceStatusLabel) ?>
                   <?php if ($acceptanceHidden) : ?>
-                    <p class="dg-field-hint">Ausgeblendet</p>
+                    <p class="dg-field-hint"><?= SettingsUiText::e('Ausgeblendet') ?></p>
                   <?php endif; ?>
                   <input type="hidden" name="acceptance_status[<?= (int) $acceptanceIndex ?>]" value="<?= View::escape($acceptanceStatus) ?>">
                 </td>
                 <td>
                   <label class="dg-field">
-                    <span class="dg-sr-only">Bezeichnung</span>
+                    <span class="dg-sr-only"><?= SettingsUiText::e('Bezeichnung') ?></span>
                     <input
                       type="text"
                       name="acceptance_label[<?= (int) $acceptanceIndex ?>]"
@@ -318,7 +318,7 @@ foreach ($statusCatalog as $statusRow) {
                 </td>
                 <td>
                   <label class="dg-field">
-                    <span class="dg-sr-only">Reihenfolge</span>
+                    <span class="dg-sr-only"><?= SettingsUiText::e('Reihenfolge') ?></span>
                     <input
                       type="number"
                       name="acceptance_sort[<?= (int) $acceptanceIndex ?>]"
@@ -337,7 +337,7 @@ foreach ($statusCatalog as $statusRow) {
                           name="acceptance_remove[<?= (int) $acceptanceIndex ?>]"
                           value="1"
                         >
-                        Entfernen
+                        <?= SettingsUiText::e('Entfernen') ?>
                       </span>
                     </label>
                   </div>
@@ -351,7 +351,7 @@ foreach ($statusCatalog as $statusRow) {
 
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Stand</span>
+        <span><?= SettingsUiText::e('Stand') ?></span>
         <select name="acceptance_new_status">
           <?php foreach ($statusCatalog as $statusRow) : ?>
             <?php
@@ -366,18 +366,18 @@ foreach ($statusCatalog as $statusRow) {
         </select>
       </label>
       <label class="dg-field">
-        <span>Pflichtkriterium</span>
-        <input type="text" name="acceptance_new_label" value="" maxlength="120" placeholder="Bezeichnung">
+        <span><?= SettingsUiText::e('Pflichtkriterium') ?></span>
+        <input type="text" name="acceptance_new_label" value="" maxlength="120" placeholder="<?= SettingsUiText::e('Bezeichnung') ?>">
       </label>
       <label class="dg-field">
-        <span>Reihenfolge</span>
+        <span><?= SettingsUiText::e('Reihenfolge') ?></span>
         <input type="number" name="acceptance_new_sort" value="" min="1" max="99">
       </label>
     </div>
-    <p class="dg-field-hint">Leer lassen, wenn kein neues Pflichtkriterium angelegt werden soll.</p>
+    <p class="dg-field-hint"><?= SettingsUiText::e('Leer lassen, wenn kein neues Pflichtkriterium angelegt werden soll.') ?></p>
   </section>
 
   <div class="dg-form-actions">
-    <button type="submit" name="order_fulfillment_save" value="1" class="dg-button dg-button--primary"<?= $dbConnected ? '' : ' disabled' ?>>Speichern</button>
+    <button type="submit" name="order_fulfillment_save" value="1" class="dg-button dg-button--primary"<?= $dbConnected ? '' : ' disabled' ?>><?= SettingsUiText::e('Speichern') ?></button>
   </div>
 </form>

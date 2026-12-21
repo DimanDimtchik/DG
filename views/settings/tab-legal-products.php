@@ -15,60 +15,60 @@ $statusOptions = LegalProductSettings::statusOptions();
 
   <div class="dg-panel dg-panel--notice">
     <p>
-      Pflichtseiten (<strong>Impressum</strong>, <strong>Datenschutz</strong>, <strong>AGB</strong>, <strong>Widerruf</strong>)
-      werden bei Installation automatisch angelegt. Ohne Mehrprodukt-Modus gilt ein gemeinsamer Text.
+      <?= SettingsUiText::e('Pflichtseiten (') ?><strong><?= SettingsUiText::e('Impressum') ?></strong>, <strong><?= SettingsUiText::e('Datenschutz') ?></strong>, <strong>AGB</strong>, <strong><?= SettingsUiText::e('Widerruf') ?></strong><?= SettingsUiText::e(')
+      werden bei Installation automatisch angelegt. Ohne Mehrprodukt-Modus gilt ein gemeinsamer Text.') ?>
     </p>
     <p>
-      Mit <strong>Mehrprodukt-Modus</strong> pflegen Sie pro Produkt oder Produktgruppe eigene Tabs auf denselben URLs —
-      Status wie bei Website-Seiten: <em>Online</em>, <em>Entwurf</em>, <em>Offline</em>.
+      <?= SettingsUiText::e('Mit') ?> <strong><?= SettingsUiText::e('Mehrprodukt-Modus') ?></strong> <?= SettingsUiText::e('pflegen Sie pro Produkt oder Produktgruppe eigene Tabs auf denselben URLs —
+      Status wie bei Website-Seiten:') ?> <em><?= SettingsUiText::e('Online') ?></em>, <em><?= SettingsUiText::e('Entwurf') ?></em>, <em><?= SettingsUiText::e('Offline') ?></em>.
     </p>
   </div>
 
   <?php if (!$dbConnected) : ?>
-    <div class="dg-flash dg-flash--warning">Datenbank nicht verbunden.</div>
+    <div class="dg-flash dg-flash--warning"><?= SettingsUiText::e('Datenbank nicht verbunden.') ?></div>
   <?php endif; ?>
 
   <fieldset class="dg-fieldset dg-form-grid"<?= !$dbConnected ? ' disabled' : '' ?>>
-    <legend>Mehrprodukt-Rechtstexte</legend>
+    <legend><?= SettingsUiText::e('Mehrprodukt-Rechtstexte') ?></legend>
     <label class="dg-field dg-field--checkbox dg-field--wide">
       <span>
         <input type="checkbox" name="legal_multi_product" value="1"<?= !empty($cfg['multi_product_enabled']) ? ' checked' : '' ?>>
-        Mehrprodukt-Modus aktivieren (Tabs je Produkt/Gruppe)
+        <?= SettingsUiText::e('Mehrprodukt-Modus aktivieren (Tabs je Produkt/Gruppe)') ?>
       </span>
-      <small class="dg-field-hint">Kann jederzeit nachträglich aktiviert werden — Tab „Allgemein“ bleibt erhalten.</small>
+      <small class="dg-field-hint"><?= SettingsUiText::e('Kann jederzeit nachträglich aktiviert werden — Tab „Allgemein“ bleibt erhalten.') ?></small>
     </label>
   </fieldset>
 
   <section class="dg-panel">
-    <h3 class="dg-subsection-title">Produktgruppen</h3>
-    <p class="dg-lead">Schlüssel nur Kleinbuchstaben/Ziffern (z. B. <code>klarwin</code>, <code>hp-laserjet</code>).</p>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Produktgruppen') ?></h3>
+    <p class="dg-lead"><?= SettingsUiText::e('Schlüssel nur Kleinbuchstaben/Ziffern (z. B.') ?> <code>klarwin</code>, <code>hp-laserjet</code>).</p>
     <div id="dg-legal-product-groups">
       <?php foreach ($groups as $i => $group) : ?>
         <div class="dg-form-grid dg-legal-product-row dg-mb-3">
           <label class="dg-field">
-            <span>Schlüssel</span>
+            <span><?= SettingsUiText::e('Schlüssel') ?></span>
             <input name="legal_product_key[]" value="<?= View::escape((string) ($group['key'] ?? '')) ?>" placeholder="klarwin">
           </label>
           <label class="dg-field">
-            <span>Bezeichnung (Tab)</span>
-            <input name="legal_product_label[]" value="<?= View::escape((string) ($group['label'] ?? '')) ?>" placeholder="KlarWin">
+            <span><?= SettingsUiText::e('Bezeichnung (Tab)') ?></span>
+            <input name="legal_product_label[]" value="<?= View::escape((string) ($group['label'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('KlarWin') ?>">
           </label>
         </div>
       <?php endforeach; ?>
     </div>
     <p class="dg-form-actions dg-form-actions--inline">
-      <button type="button" class="dg-button" id="dg-legal-product-add">+ Produktgruppe</button>
+      <button type="button" class="dg-button" id="dg-legal-product-add"><?= SettingsUiText::e('+ Produktgruppe') ?></button>
     </p>
   </section>
 
   <?php if (!empty($cfg['multi_product_enabled'])) : ?>
     <section class="dg-panel">
-      <h3 class="dg-subsection-title">Rechtstexte bearbeiten</h3>
+      <h3 class="dg-subsection-title"><?= SettingsUiText::e('Rechtstexte bearbeiten') ?></h3>
       <div class="dg-table-wrap">
       <table class="dg-table">
         <thead>
           <tr>
-            <th>Seite</th>
+            <th><?= SettingsUiText::e('Seite') ?></th>
             <?php foreach (LegalProductSettings::allProductTabs() as $tab) : ?>
               <th><?= View::escape($tab['label']) ?></th>
             <?php endforeach; ?>
@@ -89,7 +89,7 @@ $statusOptions = LegalProductSettings::statusOptions();
                     <?= View::escape($statusLabel) ?>
                   </span>
                   <br>
-                  <a class="dg-button dg-button--small" href="/app?page=website-recht&amp;slug=<?= rawurlencode($slug) ?>&amp;product=<?= rawurlencode($tab['key']) ?>">Bearbeiten</a>
+                  <a class="dg-button dg-button--small" href="/app?page=website-recht&amp;slug=<?= rawurlencode($slug) ?>&amp;product=<?= rawurlencode($tab['key']) ?>"><?= SettingsUiText::e('Bearbeiten') ?></a>
                 </td>
               <?php endforeach; ?>
             </tr>
@@ -101,27 +101,27 @@ $statusOptions = LegalProductSettings::statusOptions();
   <?php endif; ?>
 
   <p class="dg-form-actions">
-    <button type="submit" name="legal_products_save" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Speichern</button>
+    <button type="submit" name="legal_products_save" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= SettingsUiText::e('Speichern') ?></button>
   </p>
 </form>
 
 <template id="dg-legal-product-row-template">
   <div class="dg-form-grid dg-legal-product-row dg-mb-3">
     <label class="dg-field">
-      <span>Schlüssel</span>
+      <span><?= SettingsUiText::e('Schlüssel') ?></span>
       <input name="legal_product_key[]" value="" placeholder="produkt-key">
     </label>
     <label class="dg-field">
-      <span>Bezeichnung (Tab)</span>
-      <input name="legal_product_label[]" value="" placeholder="Produktname">
+      <span><?= SettingsUiText::e('Bezeichnung (Tab)') ?></span>
+      <input name="legal_product_label[]" value="" placeholder="<?= SettingsUiText::e('Produktname') ?>">
     </label>
   </div>
 </template>
 <script>
-document.getElementById('dg-legal-product-add')?.addEventListener('click', function () {
-  const tpl = document.getElementById('dg-legal-product-row-template');
-  const host = document.getElementById('dg-legal-product-groups');
+<?= SettingsUiText::e('document.getElementById(\'dg-legal-product-add\')?.addEventListener(\'click\', function () {
+  const tpl = document.getElementById(\'dg-legal-product-row-template\');
+  const host = document.getElementById(\'dg-legal-product-groups\');
   if (!tpl || !host) return;
   host.appendChild(tpl.content.cloneNode(true));
-});
+});') ?>
 </script>

@@ -40,17 +40,17 @@ $historyArchive = array_values(array_filter(
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Zum Speichern ist eine funktionierende <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Datenbankverbindung</a> erforderlich.
+      <?= SettingsUiText::e('Zum Speichern ist eine funktionierende') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= SettingsUiText::e('Datenbankverbindung') ?></a> erforderlich.
     </div>
   <?php endif; ?>
 
   <p class="dg-lead">
-    Belegnummer aus Prefix, Nummer und Suffix. Schreiben Sie Platzhalter direkt ins Feld — z. B.
-    <code>RE-{JJJJ}-</code> + <code>{NR}</code> + <code>-{LAND}</code>.
-    Groß-/Kleinschreibung ist egal (<code>{jj}</code> = <code>{JJ}</code>). Der Zähler für <code>{NR}</code> wird intern dezimal geführt (+1 bei Vergabe).
+    <?= SettingsUiText::e('Belegnummer aus Prefix, Nummer und Suffix. Schreiben Sie Platzhalter direkt ins Feld — z. B.') ?>
+    <code><?= SettingsUiText::e('RE-{JJJJ}-') ?></code> + <code>{NR}</code> + <code><?= SettingsUiText::e('-{LAND}') ?></code><?= SettingsUiText::e('.
+    Groß-/Kleinschreibung ist egal (') ?><code>{jj}</code> = <code>{JJ}</code><?= SettingsUiText::e('). Der Zähler für') ?> <code>{NR}</code> <?= SettingsUiText::e('wird intern dezimal geführt (+1 bei Vergabe).') ?>
   </p>
 
-  <nav class="dg-subtabs" aria-label="Nummernkreis-Typ">
+  <nav class="dg-subtabs" aria-label="<?= SettingsUiText::e('Nummernkreis-Typ') ?>">
     <?php foreach ($typeGroups as $groupLabel => $groupTypes) : ?>
       <div class="dg-subtabs__group">
         <span class="dg-subtabs__group-label"><?= View::escape($groupLabel) ?></span>
@@ -70,9 +70,9 @@ $historyArchive = array_values(array_filter(
   <div class="dg-number-range-doc">
     <h3 class="dg-subsection-title"><?= View::escape($typeLabel) ?></h3>
 
-    <section class="dg-number-range-codes" aria-label="Verfügbare Platzhalter">
-      <h4 class="dg-subsection-title">Code-Kürzel</h4>
-      <p class="dg-field-hint">Klick auf ein Kürzel fügt es in das zuletzt fokussierte Feld ein (Prefix, Nummer oder Suffix).</p>
+    <section class="dg-number-range-codes" aria-label="<?= SettingsUiText::e('Verfügbare Platzhalter') ?>">
+      <h4 class="dg-subsection-title"><?= SettingsUiText::e('Code-Kürzel') ?></h4>
+      <p class="dg-field-hint"><?= SettingsUiText::e('Klick auf ein Kürzel fügt es in das zuletzt fokussierte Feld ein (Prefix, Nummer oder Suffix).') ?></p>
       <?php foreach ($referenceGroups as $group) : ?>
         <div class="dg-number-range-code-group">
           <h5 class="dg-number-range-code-group__title"><?= View::escape((string) $group['title']) ?></h5>
@@ -98,18 +98,18 @@ $historyArchive = array_values(array_filter(
 
     <div class="dg-form-grid">
       <label class="dg-field dg-field--wide">
-        <span>Prefix</span>
+        <span><?= SettingsUiText::e('Prefix') ?></span>
         <input
           type="text"
           class="dg-input"
           name="number_range[prefix]"
           value="<?= View::escape((string) ($numberRangeDoc['prefix'] ?? '')) ?>"
-          placeholder="z. B. RE-{JJJJ}-"
+          placeholder="<?= SettingsUiText::e('z. B. RE-{JJJJ}-') ?>"
           data-number-range-part
         >
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Nummer</span>
+        <span><?= SettingsUiText::e('Nummer') ?></span>
         <input
           type="text"
           class="dg-input"
@@ -118,16 +118,16 @@ $historyArchive = array_values(array_filter(
           placeholder="{NR}"
           data-number-range-part
         >
-        <small class="dg-field-hint">Laufende Nummer über <code>{NR}</code> — Format unten (Dezimal/Hex, führende Nullen).</small>
+        <small class="dg-field-hint"><?= SettingsUiText::e('Laufende Nummer über') ?> <code>{NR}</code> <?= SettingsUiText::e('— Format unten (Dezimal/Hex, führende Nullen).') ?></small>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Suffix</span>
+        <span><?= SettingsUiText::e('Suffix') ?></span>
         <input
           type="text"
           class="dg-input"
           name="number_range[suffix]"
           value="<?= View::escape((string) ($numberRangeDoc['suffix'] ?? '')) ?>"
-          placeholder="z. B. -{LAND}"
+          placeholder="<?= SettingsUiText::e('z. B. -{LAND}') ?>"
           data-number-range-part
         >
       </label>
@@ -135,7 +135,7 @@ $historyArchive = array_values(array_filter(
 
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Aktueller Zählerstand</span>
+        <span><?= SettingsUiText::e('Aktueller Zählerstand') ?></span>
         <input
           type="number"
           min="0"
@@ -150,7 +150,7 @@ $historyArchive = array_values(array_filter(
         </small>
       </label>
       <label class="dg-field">
-        <span>Zähler-Darstellung für <code>{NR}</code></span>
+        <span><?= SettingsUiText::e('Zähler-Darstellung für') ?> <code>{NR}</code></span>
         <select name="number_range[number_display]" data-number-range-display>
           <?php foreach ($numberBases as $baseKey => $baseLabel) : ?>
             <option value="<?= View::escape($baseKey) ?>"<?= ($numberRangeDoc['number_display'] ?? 'decimal') === $baseKey ? ' selected' : '' ?>>
@@ -160,7 +160,7 @@ $historyArchive = array_values(array_filter(
         </select>
       </label>
       <label class="dg-field">
-        <span>Mindestlänge (Dezimal, führende Nullen)</span>
+        <span><?= SettingsUiText::e('Mindestlänge (Dezimal, führende Nullen)') ?></span>
         <input
           type="number"
           min="0"
@@ -173,7 +173,7 @@ $historyArchive = array_values(array_filter(
         >
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Standard-Länderkürzel für <code>{LAND}</code></span>
+        <span><?= SettingsUiText::e('Standard-Länderkürzel für') ?> <code>{LAND}</code></span>
         <select name="number_range[country_code]" data-number-range-country>
           <?php
             $selectedCountry = strtoupper((string) ($numberRangeDoc['country_code'] ?? 'DE'));
@@ -190,37 +190,37 @@ $historyArchive = array_values(array_filter(
           <?php endforeach; ?>
         </select>
         <small class="dg-field-hint" id="dg-number-range-country-hint"<?= $usesCountry ? '' : ' hidden' ?>>
-          Wird verwendet, wenn <code>{LAND}</code> in Prefix, Nummer oder Suffix steht.
+          <?= SettingsUiText::e('Wird verwendet, wenn') ?> <code>{LAND}</code> <?= SettingsUiText::e('in Prefix, Nummer oder Suffix steht.') ?>
         </small>
       </label>
     </div>
 
     <fieldset class="dg-form-section dg-field dg-field--wide dg-number-range-increment">
-      <legend>Erhöhen bei nächster Nummer</legend>
-      <label><input type="radio" name="number_range[increment_part]" value="prefix"<?= ($numberRangeDoc['increment_part'] ?? 'number') === 'prefix' ? ' checked' : '' ?>> Prefix</label>
-      <label><input type="radio" name="number_range[increment_part]" value="number"<?= ($numberRangeDoc['increment_part'] ?? 'number') === 'number' ? ' checked' : '' ?>> Nummer (Standard)</label>
-      <label><input type="radio" name="number_range[increment_part]" value="suffix"<?= ($numberRangeDoc['increment_part'] ?? 'number') === 'suffix' ? ' checked' : '' ?>> Suffix</label>
+      <legend><?= SettingsUiText::e('Erhöhen bei nächster Nummer') ?></legend>
+      <label><input type="radio" name="number_range[increment_part]" value="prefix"<?= ($numberRangeDoc['increment_part'] ?? 'number') === 'prefix' ? ' checked' : '' ?>> <?= SettingsUiText::e('Prefix') ?></label>
+      <label><input type="radio" name="number_range[increment_part]" value="number"<?= ($numberRangeDoc['increment_part'] ?? 'number') === 'number' ? ' checked' : '' ?>> <?= SettingsUiText::e('Nummer (Standard)') ?></label>
+      <label><input type="radio" name="number_range[increment_part]" value="suffix"<?= ($numberRangeDoc['increment_part'] ?? 'number') === 'suffix' ? ' checked' : '' ?>> <?= SettingsUiText::e('Suffix') ?></label>
     </fieldset>
 
     <p class="dg-field dg-field--wide">
-      <span class="dg-field__label">Vorschau</span>
+      <span class="dg-field__label"><?= SettingsUiText::e('Vorschau') ?></span>
       <code class="dg-number-range-preview" id="dg-number-range-preview"><?= View::escape($preview) ?></code>
     </p>
   </div>
 
   <div class="dg-form-actions">
-    <button type="submit" name="number_ranges_save" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Nummernkreis speichern</button>
+    <button type="submit" name="number_ranges_save" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= SettingsUiText::e('Nummernkreis speichern') ?></button>
   </div>
 </form>
 
 <section class="dg-panel dg-number-range-history">
-  <h3 class="dg-subsection-title">Frühere Formeln</h3>
+  <h3 class="dg-subsection-title"><?= SettingsUiText::e('Frühere Formeln') ?></h3>
   <p class="dg-field-hint">
-    Einträge entstehen beim Speichern, wenn sich die Formel gegenüber dem bisherigen Stand ändert.
+    <?= SettingsUiText::e('Einträge entstehen beim Speichern, wenn sich die Formel gegenüber dem bisherigen Stand ändert.') ?>
   </p>
 
   <?php if ($numberRangeHistory === []) : ?>
-    <p class="dg-muted">Noch keine früheren Formeln archiviert.</p>
+    <p class="dg-muted"><?= SettingsUiText::e('Noch keine früheren Formeln archiviert.') ?></p>
   <?php else : ?>
     <div class="dg-notify-accordion" id="dg-number-range-history">
       <details class="dg-notify-section">
@@ -239,7 +239,7 @@ $historyArchive = array_values(array_filter(
       <details class="dg-notify-section">
         <summary class="dg-notify-section__summary">
           <strong>Archiv<?= $historyArchive !== [] ? ' (' . count($historyArchive) . ')' : '' ?></strong>
-          <span class="dg-muted">Beendete Formeln mit Zeitraum und Zählerstand</span>
+          <span class="dg-muted"><?= SettingsUiText::e('Beendete Formeln mit Zeitraum und Zählerstand') ?></span>
         </summary>
         <div class="dg-notify-section__body">
           <?php View::partial('settings/partials/number-range-history-table', [
@@ -265,11 +265,11 @@ $paymentReferencePreview = PaymentReferenceFormula::resolve($paymentReferenceFor
 ]);
 ?>
 <section class="dg-panel dg-payment-reference">
-  <h3 class="dg-subsection-title">Verwendungszweck für Überweisungen</h3>
+  <h3 class="dg-subsection-title"><?= SettingsUiText::e('Verwendungszweck für Überweisungen') ?></h3>
   <p class="dg-lead">
-    Formel für den Verwendungszweck, wenn aus einem offenen Lieferantenbeleg eine Überweisung vorbereitet wird.
-    Platzhalter in eckigen Klammern <code>[…]</code> entfallen automatisch, wenn der Wert leer ist
-    (z. B. <code>[ / KdNr {KUNDENNR}]</code>).
+    <?= SettingsUiText::e('Formel für den Verwendungszweck, wenn aus einem offenen Lieferantenbeleg eine Überweisung vorbereitet wird.
+    Platzhalter in eckigen Klammern') ?> <code>[…]</code> <?= SettingsUiText::e('entfallen automatisch, wenn der Wert leer ist
+    (z. B.') ?> <code><?= SettingsUiText::e('[ / KdNr {KUNDENNR}]') ?></code>).
   </p>
 
   <form
@@ -280,8 +280,8 @@ $paymentReferencePreview = PaymentReferenceFormula::resolve($paymentReferenceFor
   >
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
 
-    <section class="dg-number-range-codes" aria-label="Verfügbare Platzhalter">
-      <h4 class="dg-subsection-title">Code-Kürzel</h4>
+    <section class="dg-number-range-codes" aria-label="<?= SettingsUiText::e('Verfügbare Platzhalter') ?>">
+      <h4 class="dg-subsection-title"><?= SettingsUiText::e('Code-Kürzel') ?></h4>
       <ul class="dg-number-range-code-list">
         <?php foreach ($paymentReferenceTokens as $code => $desc) : ?>
           <li class="dg-number-range-code-list__item">
@@ -295,33 +295,33 @@ $paymentReferencePreview = PaymentReferenceFormula::resolve($paymentReferenceFor
     </section>
 
     <label class="dg-field dg-field--wide">
-      <span>Formel</span>
+      <span><?= SettingsUiText::e('Formel') ?></span>
       <input
         type="text"
         class="dg-input"
         name="payment_reference_formula"
         id="dg-payment-reference-input"
         value="<?= View::escape($paymentReferenceFormula) ?>"
-        placeholder="RE {RENR} vom {REDATUM}[ / KdNr {KUNDENNR}] / {FIRMA}"
+        placeholder="<?= SettingsUiText::e('RE {RENR} vom {REDATUM}[ / KdNr {KUNDENNR}] / {FIRMA}') ?>"
       >
       <small class="dg-field-hint">
-        Beispiel: <code class="dg-payment-reference-preview" id="dg-payment-reference-preview"><?= View::escape($paymentReferencePreview) ?></code>
+        <?= SettingsUiText::e('Beispiel:') ?> <code class="dg-payment-reference-preview" id="dg-payment-reference-preview"><?= View::escape($paymentReferencePreview) ?></code>
       </small>
     </label>
 
     <div class="dg-form-actions">
-      <button type="submit" name="payment_reference_save" value="1" class="dg-button dg-button--primary">Verwendungszweck-Formel speichern</button>
+      <button type="submit" name="payment_reference_save" value="1" class="dg-button dg-button--primary"><?= SettingsUiText::e('Verwendungszweck-Formel speichern') ?></button>
     </div>
   </form>
 </section>
 
 <script>
-  (function () {
-    var input = document.getElementById('dg-payment-reference-input');
+  <?= SettingsUiText::e('(function () {
+    var input = document.getElementById(\'dg-payment-reference-input\');
     if (!input) { return; }
-    document.querySelectorAll('[data-insert-reference]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var code = btn.getAttribute('data-insert-reference');
+    document.querySelectorAll(\'[data-insert-reference]\').forEach(function (btn) {
+      btn.addEventListener(\'click\', function () {
+        var code = btn.getAttribute(\'data-insert-reference\');
         var start = input.selectionStart != null ? input.selectionStart : input.value.length;
         var end = input.selectionEnd != null ? input.selectionEnd : input.value.length;
         input.value = input.value.slice(0, start) + code + input.value.slice(end);
@@ -329,5 +329,5 @@ $paymentReferencePreview = PaymentReferenceFormula::resolve($paymentReferenceFor
         input.selectionStart = input.selectionEnd = start + code.length;
       });
     });
-  })();
+  })();') ?>
 </script>

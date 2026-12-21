@@ -12,58 +12,58 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
 
   <div class="dg-panel dg-panel--notice">
     <p>
-      LinkedIn Job Posting veröffentlicht Stellen auf LinkedIn Jobs.
-      <strong>Voraussetzung:</strong> freigegebene Developer-App (App-Review / Talent-Solutions-Partner).
-      LinkedIn nimmt derzeit kaum neue Job-Posting-Partnerschaften an — Zugang oft über Apply Connect / Business Development.
+      <?= SettingsUiText::e('LinkedIn Job Posting veröffentlicht Stellen auf LinkedIn Jobs.') ?>
+      <strong><?= SettingsUiText::e('Voraussetzung:') ?></strong> <?= SettingsUiText::e('freigegebene Developer-App (App-Review / Talent-Solutions-Partner).
+      LinkedIn nimmt derzeit kaum neue Job-Posting-Partnerschaften an — Zugang oft über Apply Connect / Business Development.') ?>
     </p>
     <p class="dg-muted">
-      Doku:
-      <a href="https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/overview" target="_blank" rel="noopener">Job Posting API</a>
-      · Community Management (Seiten) ist ein separates Produkt und hier nicht der Publish-Weg für Stellen.
+      <?= SettingsUiText::e('Doku:') ?>
+      <a href="https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/overview" target="_blank" rel="noopener"><?= SettingsUiText::e('Job Posting API') ?></a>
+      <?= SettingsUiText::e('· Community Management (Seiten) ist ein separates Produkt und hier nicht der Publish-Weg für Stellen.') ?>
     </p>
-    <p><strong>Status:</strong> <?= View::escape((string) ($form['status_label'] ?? '')) ?></p>
+    <p><strong><?= SettingsUiText::e('Status:') ?></strong> <?= View::escape((string) ($form['status_label'] ?? '')) ?></p>
   </div>
 
   <?php if (!$dbConnected) : ?>
-    <div class="dg-flash dg-flash--warning">Datenbank nicht verbunden — Einstellungen können trotzdem gespeichert werden.</div>
+    <div class="dg-flash dg-flash--warning"><?= SettingsUiText::e('Datenbank nicht verbunden — Einstellungen können trotzdem gespeichert werden.') ?></div>
   <?php endif; ?>
 
   <section class="dg-form-section">
-    <h2 class="dg-subsection-title">Schalter</h2>
+    <h2 class="dg-subsection-title"><?= SettingsUiText::e('Schalter') ?></h2>
     <div class="dg-form-grid">
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="linkedin_enabled" value="1"<?= !empty($form['enabled']) ? ' checked' : '' ?>>
-          LinkedIn-Export aktivieren
+          <?= SettingsUiText::e('LinkedIn-Export aktivieren') ?>
         </span>
       </label>
       <label class="dg-field dg-field--checkbox dg-field--wide">
         <span>
           <input type="checkbox" name="linkedin_app_review_approved" value="1"<?= !empty($form['app_review_approved']) ? ' checked' : '' ?>>
-          App-Review / Partner-Freigabe liegt vor (ohne Haken kein API-Publish)
+          <?= SettingsUiText::e('App-Review / Partner-Freigabe liegt vor (ohne Haken kein API-Publish)') ?>
         </span>
       </label>
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="linkedin_auto_publish_queued" value="1"<?= !empty($form['auto_publish_queued']) ? ' checked' : '' ?>>
-          Vorgemerkte Stellen beim Speichern automatisch an LinkedIn senden
+          <?= SettingsUiText::e('Vorgemerkte Stellen beim Speichern automatisch an LinkedIn senden') ?>
         </span>
       </label>
       <label class="dg-field">
-        <span>Anzeigentyp</span>
+        <span><?= SettingsUiText::e('Anzeigentyp') ?></span>
         <select name="linkedin_listing_type">
-          <option value="BASIC"<?= ($form['listing_type'] ?? '') === 'BASIC' ? ' selected' : '' ?>>BASIC (aggregiert)</option>
-          <option value="PREMIUM"<?= ($form['listing_type'] ?? '') === 'PREMIUM' ? ' selected' : '' ?>>PREMIUM (nur mit Slot-Freigabe)</option>
+          <option value="BASIC"<?= ($form['listing_type'] ?? '') === 'BASIC' ? ' selected' : '' ?>><?= SettingsUiText::e('BASIC (aggregiert)') ?></option>
+          <option value="PREMIUM"<?= ($form['listing_type'] ?? '') === 'PREMIUM' ? ' selected' : '' ?>><?= SettingsUiText::e('PREMIUM (nur mit Slot-Freigabe)') ?></option>
         </select>
       </label>
     </div>
   </section>
 
   <section class="dg-form-section">
-    <h2 class="dg-subsection-title">Firmenseite</h2>
+    <h2 class="dg-subsection-title"><?= SettingsUiText::e('Firmenseite') ?></h2>
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>LinkedIn Company ID *</span>
+        <span><?= SettingsUiText::e('LinkedIn Company ID *') ?></span>
         <input type="text" name="linkedin_company_id" value="<?= View::escape((string) ($form['company_id'] ?? '')) ?>" maxlength="32" inputmode="numeric">
         <span class="dg-field-hint">Numerische ID der Unternehmensseite. URN: <?= View::escape((string) ($form['company_urn'] ?? '—')) ?></span>
       </label>
@@ -71,11 +71,11 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
   </section>
 
   <section class="dg-form-section">
-    <h2 class="dg-subsection-title">OAuth2 (Client Credentials)</h2>
-    <p class="dg-muted">Client ID/Secret der freigegebenen LinkedIn-App. Token wird bei Bedarf geholt und kurz zwischengespeichert.</p>
+    <h2 class="dg-subsection-title"><?= SettingsUiText::e('OAuth2 (Client Credentials)') ?></h2>
+    <p class="dg-muted"><?= SettingsUiText::e('Client ID/Secret der freigegebenen LinkedIn-App. Token wird bei Bedarf geholt und kurz zwischengespeichert.') ?></p>
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Client ID</span>
+        <span><?= SettingsUiText::e('Client ID') ?></span>
         <input type="text" name="linkedin_client_id" value="<?= View::escape((string) ($form['client_id'] ?? '')) ?>" maxlength="255" autocomplete="off">
       </label>
       <label class="dg-field">
@@ -83,13 +83,13 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
         <input type="password" name="linkedin_client_secret" value="" maxlength="255" autocomplete="new-password">
       </label>
       <div class="dg-field">
-        <span>Token-Cache</span>
+        <span><?= SettingsUiText::e('Token-Cache') ?></span>
         <p class="dg-muted"><?= !empty($form['token_cached']) ? 'gültig' : 'leer / abgelaufen' ?></p>
       </div>
     </div>
   </section>
 
   <div class="dg-form-actions">
-    <button type="submit" class="dg-button dg-button--primary">Speichern</button>
+    <button type="submit" class="dg-button dg-button--primary"><?= SettingsUiText::e('Speichern') ?></button>
   </div>
 </form>

@@ -11,6 +11,7 @@ Laufzeit: JSON unter `locales/{sprache}/`. `UiLocale` führt alle `*.json` einer
 | `warehouse.json` | Warenwirtschaft: Artikel, Lager, Rezeptur, Fließlinie, Maschinen, Reklamation |
 | `accounting.json` | Buchhaltung: Belegformular, OPOS, Bank, Kassenbuch, Journal, Anlagenbuch, Gutscheine, Auswertungsseiten im CRM |
 | `cash.json` | Registerkasse: Filialen, Kassen, Bons, Journal, Sitzung, Tagesabschluss, TSE, Meldung |
+| `settings.json` | Einstellungen: Reiter-Masken unter `views/settings/tab-*.php` (TSE/Registerkasse-FiBu und Artikelkatalog bleiben bei ihren Modulkatalogen) |
 | `hr.json` | HR / Zeit / Lohn: Akademie, Abteilung, Team, Stellen, Bewerber, Vertragsvorlagen, Zeiterfassung, Lohnmasken |
 | `communication.json` | Kommunikation: Post, Telefon, Dokumentenverfasser, Videos, Social-Publish |
 | `website.json` | Website-Verwaltung: Seiten, Formulare, Menü, Kopf & Fuß, Design, Statistik, Gutschein-Flyer |

@@ -19,13 +19,13 @@ foreach ($catalogUnits as $unit) {
 ?>
 <div class="dg-stack">
   <p class="dg-lead">
-    Legen Sie fest, welche Mengeneinheiten in Artikel, Leistungen und Lager wählbar sind.
-    Abgewählte Einheiten bleiben an bestehenden Datensätzen erhalten — sie erscheinen nur nicht mehr neu zur Auswahl.
+    <?= SettingsUiText::e('Legen Sie fest, welche Mengeneinheiten in Artikel, Leistungen und Lager wählbar sind.
+    Abgewählte Einheiten bleiben an bestehenden Datensätzen erhalten — sie erscheinen nur nicht mehr neu zur Auswahl.') ?>
   </p>
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Zum Speichern ist eine funktionierende <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Datenbankverbindung</a> erforderlich.
+      <?= SettingsUiText::e('Zum Speichern ist eine funktionierende') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= SettingsUiText::e('Datenbankverbindung') ?></a> erforderlich.
     </div>
   <?php endif; ?>
 
@@ -34,15 +34,15 @@ foreach ($catalogUnits as $unit) {
     <input type="hidden" name="units_save_active" value="1">
 
     <section class="dg-form-section">
-      <h3 class="dg-subsection-title">Standard-Einheiten</h3>
-      <p class="dg-field-hint">Anhaken = für neue Artikel und Leistungen verfügbar. „Stück“ bleibt immer aktiv.</p>
+      <h3 class="dg-subsection-title"><?= SettingsUiText::e('Standard-Einheiten') ?></h3>
+      <p class="dg-field-hint"><?= SettingsUiText::e('Anhaken = für neue Artikel und Leistungen verfügbar. „Stück“ bleibt immer aktiv.') ?></p>
 
       <div class="dg-table-wrap">
         <table class="dg-table">
           <thead>
             <tr>
-              <th>Aktiv</th>
-              <th>Bezeichnung</th>
+              <th><?= SettingsUiText::e('Aktiv') ?></th>
+              <th><?= SettingsUiText::e('Bezeichnung') ?></th>
             </tr>
           </thead>
           <tbody>
@@ -62,7 +62,7 @@ foreach ($catalogUnits as $unit) {
                       <?= $active ? ' checked' : '' ?>
                       <?= $locked || !$dbConnected ? ' disabled' : '' ?>
                     >
-                    <span class="dg-sr-only">Aktiv</span>
+                    <span class="dg-sr-only"><?= SettingsUiText::e('Aktiv') ?></span>
                   </label>
                   <?php if ($locked) : ?>
                     <input type="hidden" name="units_active[<?= $id ?>]" value="1">
@@ -71,7 +71,7 @@ foreach ($catalogUnits as $unit) {
                 <td>
                   <?= View::escape((string) ($unit['label'] ?? '')) ?>
                   <?php if ($locked) : ?>
-                    <span class="dg-muted"> (immer aktiv)</span>
+                    <span class="dg-muted"> <?= SettingsUiText::e('(immer aktiv)') ?></span>
                   <?php endif; ?>
                 </td>
               </tr>
@@ -83,13 +83,13 @@ foreach ($catalogUnits as $unit) {
 
     <?php if ($customUnits !== []) : ?>
       <section class="dg-form-section dg-mt-4">
-        <h3 class="dg-subsection-title">Eigene Einheiten</h3>
+        <h3 class="dg-subsection-title"><?= SettingsUiText::e('Eigene Einheiten') ?></h3>
         <div class="dg-table-wrap">
           <table class="dg-table">
             <thead>
               <tr>
-                <th>Aktiv</th>
-                <th>Bezeichnung</th>
+                <th><?= SettingsUiText::e('Aktiv') ?></th>
+                <th><?= SettingsUiText::e('Bezeichnung') ?></th>
               </tr>
             </thead>
             <tbody>
@@ -105,7 +105,7 @@ foreach ($catalogUnits as $unit) {
                         <?= !empty($unit['is_active']) ? ' checked' : '' ?>
                         <?= !$dbConnected ? ' disabled' : '' ?>
                       >
-                      <span class="dg-sr-only">Aktiv</span>
+                      <span class="dg-sr-only"><?= SettingsUiText::e('Aktiv') ?></span>
                     </label>
                   </td>
                   <td><?= View::escape((string) ($unit['label'] ?? '')) ?></td>
@@ -118,38 +118,38 @@ foreach ($catalogUnits as $unit) {
     <?php endif; ?>
 
     <p class="dg-form-actions">
-      <button type="submit" class="dg-button"<?= !$dbConnected ? ' disabled' : '' ?>>Auswahl speichern</button>
+      <button type="submit" class="dg-button"<?= !$dbConnected ? ' disabled' : '' ?>><?= SettingsUiText::e('Auswahl speichern') ?></button>
     </p>
   </form>
 
   <div class="dg-panel dg-mt-4">
-    <h3 class="dg-subsection-title">Eigene Einheit anlegen</h3>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Eigene Einheit anlegen') ?></h3>
     <form class="dg-form" method="post" action="<?= View::escape(SettingsRegistry::tabUrl('einheiten')) ?>">
       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
       <input type="hidden" name="units_create" value="1">
       <div class="dg-form-grid">
         <label class="dg-field">
-          <span>Bezeichnung *</span>
-          <input type="text" name="unit_label" maxlength="64" required placeholder="z. B. Bund"<?= !$dbConnected ? ' disabled' : '' ?>>
+          <span><?= SettingsUiText::e('Bezeichnung *') ?></span>
+          <input type="text" name="unit_label" maxlength="64" required placeholder="<?= SettingsUiText::e('z. B. Bund') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
         </label>
         <label class="dg-field dg-field--actions">
           <span>&nbsp;</span>
           <label class="dg-checkbox">
             <input type="checkbox" name="unit_active" value="1" checked<?= !$dbConnected ? ' disabled' : '' ?>>
-            <span>Sofort aktiv</span>
+            <span><?= SettingsUiText::e('Sofort aktiv') ?></span>
           </label>
         </label>
       </div>
       <p class="dg-form-actions">
-        <button type="submit" class="dg-button"<?= !$dbConnected ? ' disabled' : '' ?>>Einheit anlegen</button>
+        <button type="submit" class="dg-button"<?= !$dbConnected ? ' disabled' : '' ?>><?= SettingsUiText::e('Einheit anlegen') ?></button>
       </p>
     </form>
   </div>
 
   <?php if ($customUnits !== []) : ?>
     <div class="dg-panel dg-mt-4">
-      <h3 class="dg-subsection-title">Eigene Einheit entfernen</h3>
-      <p class="dg-field-hint">Nur möglich, wenn die Einheit noch an keinem Artikel oder keiner Leistung hängt.</p>
+      <h3 class="dg-subsection-title"><?= SettingsUiText::e('Eigene Einheit entfernen') ?></h3>
+      <p class="dg-field-hint"><?= SettingsUiText::e('Nur möglich, wenn die Einheit noch an keinem Artikel oder keiner Leistung hängt.') ?></p>
       <div class="dg-stack">
         <?php foreach ($customUnits as $unit) : ?>
           <?php
@@ -167,7 +167,7 @@ foreach ($catalogUnits as $unit) {
                 class="dg-button dg-button--danger dg-button--small"
                 <?= $inUse || !$dbConnected ? ' disabled' : '' ?>
                 <?= $inUse ? ' title="Noch in Verwendung — bitte nur abwählen."' : '' ?>
-              >Löschen</button>
+              ><?= SettingsUiText::e('Löschen') ?></button>
             </div>
           </form>
         <?php endforeach; ?>

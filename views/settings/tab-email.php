@@ -20,11 +20,11 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
   <p class="dg-lead">
 
-    Versand über <strong>SMTP mit TLS/SSL</strong> — nicht über <code>mail()</code>.
+    <?= SettingsUiText::e('Versand über') ?> <strong><?= SettingsUiText::e('SMTP mit TLS/SSL') ?></strong> <?= SettingsUiText::e('— nicht über') ?> <code><?= SettingsUiText::e('mail()') ?></code><?= SettingsUiText::e('.
 
-    SMTP-Zugangsdaten werden in der <strong>Datenbank</strong> dieser CRM-Instanz gespeichert (hosting-unabhängig).
+    SMTP-Zugangsdaten werden in der') ?> <strong><?= SettingsUiText::e('Datenbank') ?></strong> <?= SettingsUiText::e('dieser CRM-Instanz gespeichert (hosting-unabhängig).
 
-    Kopien ausgehehender Mails: Metadaten in der DB, Volltext als <strong>.eml</strong> unter <code>storage/mail/sent/</code>.
+    Kopien ausgehehender Mails: Metadaten in der DB, Volltext als') ?> <strong>.eml</strong> unter <code>storage/mail/sent/</code>.
 
   </p>
 
@@ -32,11 +32,11 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
   <?php if ($mailReady) : ?>
 
-    <p class="dg-status-line dg-status-line--ok">Versand aktiv — Host und Benutzer sind hinterlegt.</p>
+    <p class="dg-status-line dg-status-line--ok"><?= SettingsUiText::e('Versand aktiv — Host und Benutzer sind hinterlegt.') ?></p>
 
   <?php else : ?>
 
-    <p class="dg-status-line dg-status-line--warn">SMTP noch nicht vollständig eingerichtet.</p>
+    <p class="dg-status-line dg-status-line--warn"><?= SettingsUiText::e('SMTP noch nicht vollständig eingerichtet.') ?></p>
 
   <?php endif; ?>
 
@@ -46,11 +46,11 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
     <div class="dg-flash dg-flash--warning">
 
-      Absender fehlt — bitte
+      <?= SettingsUiText::e('Absender fehlt — bitte') ?>
 
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('firmendaten')) ?>">Firmendaten</a>
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('firmendaten')) ?>"><?= SettingsUiText::e('Firmendaten') ?></a>
 
-      (Firmenname und E-Mail) eintragen.
+      <?= SettingsUiText::e('(Firmenname und E-Mail) eintragen.') ?>
 
     </div>
 
@@ -58,9 +58,9 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
     <div class="dg-sender-preview">
 
-      <p><strong>Absender:</strong> <?= View::escape((string) $mailConfig['sender_name']) ?> &lt;<?= View::escape((string) $mailConfig['sender_email']) ?>&gt;</p>
+      <p><strong><?= SettingsUiText::e('Absender:') ?></strong> <?= View::escape((string) $mailConfig['sender_name']) ?> &lt;<?= View::escape((string) $mailConfig['sender_email']) ?>&gt;</p>
 
-      <p class="dg-lead">Name und Adresse kommen aus <a href="<?= View::escape(SettingsRegistry::tabUrl('firmendaten')) ?>">Firmendaten</a>.</p>
+      <p class="dg-lead"><?= SettingsUiText::e('Name und Adresse kommen aus') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('firmendaten')) ?>"><?= SettingsUiText::e('Firmendaten') ?></a>.</p>
 
     </div>
 
@@ -70,7 +70,7 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
   <label class="dg-field dg-field--checkbox dg-field--wide">
 
-    <span><input type="checkbox" name="enabled" value="1"<?= !empty($mailConfig['enabled']) ? ' checked' : '' ?>> E-Mail-Versand aktiviert</span>
+    <span><input type="checkbox" name="enabled" value="1"<?= !empty($mailConfig['enabled']) ? ' checked' : '' ?>> <?= SettingsUiText::e('E-Mail-Versand aktiviert') ?></span>
 
   </label>
 
@@ -80,17 +80,17 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
     <div class="dg-stored-mail" aria-live="polite">
 
-      <p><strong>Gespeichert in der Datenbank</strong></p>
+      <p><strong><?= SettingsUiText::e('Gespeichert in der Datenbank') ?></strong></p>
 
       <?php if ($storedUser !== '') : ?>
 
-        <p>SMTP-Login: <code><?= View::escape($storedUser) ?></code></p>
+        <p><?= SettingsUiText::e('SMTP-Login:') ?> <code><?= View::escape($storedUser) ?></code></p>
 
       <?php endif; ?>
 
       <?php if ($hasStoredPass) : ?>
 
-        <p>Passwort: <code>••••••••</code> (gespeichert)</p>
+        <p><?= SettingsUiText::e('Passwort:') ?> <code>••••••••</code> <?= SettingsUiText::e('(gespeichert)') ?></p>
 
       <?php endif; ?>
 
@@ -104,7 +104,7 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
     <label class="dg-field">
 
-      <span>SMTP-Host *</span>
+      <span><?= SettingsUiText::e('SMTP-Host *') ?></span>
 
       <input type="text" name="smtp_host" value="<?= View::escape((string) $mailConfig['smtp_host']) ?>" placeholder="z. B. w0217246.kasserver.com" required autocomplete="off" autocapitalize="off">
 
@@ -112,7 +112,7 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
     <label class="dg-field">
 
-      <span>Port</span>
+      <span><?= SettingsUiText::e('Port') ?></span>
 
       <input type="number" name="smtp_port" value="<?= (int) $mailConfig['smtp_port'] ?>" min="1" max="65535" autocomplete="off">
 
@@ -120,7 +120,7 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
     <label class="dg-field">
 
-      <span>Verschlüsselung</span>
+      <span><?= SettingsUiText::e('Verschlüsselung') ?></span>
 
       <select name="smtp_encryption" autocomplete="off">
 
@@ -136,7 +136,7 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
     <label class="dg-field">
 
-      <span>SMTP-Benutzer (Mailbox) *</span>
+      <span><?= SettingsUiText::e('SMTP-Benutzer (Mailbox) *') ?></span>
 
       <input
 
@@ -150,19 +150,19 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
         autocomplete="username"
 
-        placeholder="z. B. dg_user@ganz-soft.de"
+        placeholder="<?= SettingsUiText::e('z. B. dg_user@ganz-soft.de') ?><?= SettingsUiText::e('"
 
         required
 
-      >
+      >') ?>
 
-      <small class="dg-field-hint">Chrome, Kaspersky und andere Passwortmanager können Login und Passwort hier vorschlagen.</small>
+      <small class="dg-field-hint"><?= SettingsUiText::e('Chrome, Kaspersky und andere Passwortmanager können Login und Passwort hier vorschlagen.') ?></small>
 
     </label>
 
     <label class="dg-field dg-field--wide">
 
-      <span>SMTP-Passwort</span>
+      <span><?= SettingsUiText::e('SMTP-Passwort') ?></span>
 
       <input
 
@@ -180,7 +180,7 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
       >
 
-      <small class="dg-field-hint">Beim Speichern leer lassen, wenn das gespeicherte Passwort unverändert bleiben soll.</small>
+      <small class="dg-field-hint"><?= SettingsUiText::e('Beim Speichern leer lassen, wenn das gespeicherte Passwort unverändert bleiben soll.') ?></small>
 
     </label>
 
@@ -190,9 +190,9 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
   <div class="dg-form-actions">
 
-    <button type="submit" name="mail_action" value="test" class="dg-button">SMTP testen</button>
+    <button type="submit" name="mail_action" value="test" class="dg-button"><?= SettingsUiText::e('SMTP testen') ?></button>
 
-    <button type="submit" name="mail_action" value="save" class="dg-button dg-button--primary">Speichern</button>
+    <button type="submit" name="mail_action" value="save" class="dg-button dg-button--primary"><?= SettingsUiText::e('Speichern') ?></button>
 
   </div>
 
@@ -210,9 +210,9 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
   <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
 
-  <h3>Test-E-Mail senden</h3>
+  <h3><?= SettingsUiText::e('Test-E-Mail senden') ?></h3>
 
-  <p class="dg-lead">Verwendet die <strong>gespeicherten</strong> SMTP-Daten aus der Datenbank.</p>
+  <p class="dg-lead"><?= SettingsUiText::e('Verwendet die') ?> <strong><?= SettingsUiText::e('gespeicherten') ?></strong> <?= SettingsUiText::e('SMTP-Daten aus der Datenbank.') ?></p>
 
   <div class="dg-mail-test-decoy" aria-hidden="true">
 
@@ -224,7 +224,7 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
     <label class="dg-field dg-field--wide">
 
-      <span>Empfänger</span>
+      <span><?= SettingsUiText::e('Empfänger') ?></span>
 
       <input
 
@@ -246,15 +246,15 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
         spellcheck="false"
 
-        placeholder="ihre@adresse.de"
+        placeholder="<?= SettingsUiText::e('ihre@adresse.de') ?><?= SettingsUiText::e('"
 
         required
 
         readonly
 
-        onfocus="this.removeAttribute('readonly')"
+        onfocus="this.removeAttribute(\'readonly\')"
 
-      >
+      >') ?>
 
       <small class="dg-field-hint">Bitte bewusst eintragen — Passwortmanager füllen hier oft eine andere Adresse (z.&nbsp;B. info@ganz-om.de) vor.</small>
 
@@ -264,7 +264,7 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
   <div class="dg-form-actions">
 
-    <button type="submit" name="mail_action" value="send_test" class="dg-button"<?= !$mailReady ? ' disabled' : '' ?>>Test senden</button>
+    <button type="submit" name="mail_action" value="send_test" class="dg-button"<?= !$mailReady ? ' disabled' : '' ?>><?= SettingsUiText::e('Test senden') ?></button>
 
   </div>
 
@@ -276,7 +276,7 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
   <section class="dg-panel dg-mt-5">
 
-    <h3>Letzte ausgehende E-Mails</h3>
+    <h3><?= SettingsUiText::e('Letzte ausgehende E-Mails') ?></h3>
 
     <div class="dg-table-wrap">
 
@@ -286,15 +286,15 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
         <tr>
 
-          <th>Datum</th>
+          <th><?= SettingsUiText::e('Datum') ?></th>
 
-          <th>An</th>
+          <th><?= SettingsUiText::e('An') ?></th>
 
-          <th>Betreff</th>
+          <th><?= SettingsUiText::e('Betreff') ?></th>
 
-          <th>Status</th>
+          <th><?= SettingsUiText::e('Status') ?></th>
 
-          <th>Größe</th>
+          <th><?= SettingsUiText::e('Größe') ?></th>
 
           <th></th>
 
@@ -332,11 +332,11 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
               <?php if ($status === 'sent') : ?>
 
-                <span class="dg-badge dg-badge--ok">Gesendet</span>
+                <span class="dg-badge dg-badge--ok"><?= SettingsUiText::e('Gesendet') ?></span>
 
               <?php elseif ($status === 'failed') : ?>
 
-                <span class="dg-badge dg-badge--error" title="<?= View::escape((string) ($row['error_message'] ?? '')) ?>">Fehler</span>
+                <span class="dg-badge dg-badge--error" title="<?= View::escape((string) ($row['error_message'] ?? '')) ?>"><?= SettingsUiText::e('Fehler') ?></span>
 
               <?php else : ?>
 
@@ -378,43 +378,43 @@ $mailAddressConfig = $mailAddressConfig ?? MailAddressSettings::forForm();
 $kasConfigured = KasSettings::isConfigured();
 ?>
 <section class="dg-panel dg-mt-5" id="dg-mail-address-settings">
-  <h3>Mitarbeiter-E-Mail-Adressen (Formel)</h3>
+  <h3><?= SettingsUiText::e('Mitarbeiter-E-Mail-Adressen (Formel)') ?></h3>
   <p class="dg-lead">
-    Beim Anlegen von Mitarbeitern/Administratoren kann automatisch ein Postfach erzeugt werden.
-    Standard: <code>{V1}.{NN}@domain</code> (z.&nbsp;B. <strong>m.mustermann@…</strong>).
+    <?= SettingsUiText::e('Beim Anlegen von Mitarbeitern/Administratoren kann automatisch ein Postfach erzeugt werden.
+    Standard:') ?> <code><?= SettingsUiText::e('{V1}.{NN}@domain') ?></code> <?= SettingsUiText::e('(z. B.') ?> <strong><?= SettingsUiText::e('m.mustermann@…') ?></strong>).
   </p>
 
   <form class="dg-form" method="post" action="<?= View::escape(SettingsRegistry::tabUrl('email')) ?>" id="dg-mail-address-form">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
 
     <label class="dg-field dg-field--checkbox dg-field--wide">
-      <span><input type="checkbox" name="mail_address_enabled" value="1"<?= !empty($mailAddressConfig['enabled']) ? ' checked' : '' ?>> Automatische Postfach-Anlage aktiviert</span>
+      <span><input type="checkbox" name="mail_address_enabled" value="1"<?= !empty($mailAddressConfig['enabled']) ? ' checked' : '' ?>> <?= SettingsUiText::e('Automatische Postfach-Anlage aktiviert') ?></span>
     </label>
     <label class="dg-field dg-field--checkbox dg-field--wide">
-      <span><input type="checkbox" name="auto_on_contact_create" value="1"<?= !empty($mailAddressConfig['auto_on_contact_create']) ? ' checked' : '' ?>> Standard-Checkbox im Kontaktformular (Mitarbeiter/Admin)</span>
+      <span><input type="checkbox" name="auto_on_contact_create" value="1"<?= !empty($mailAddressConfig['auto_on_contact_create']) ? ' checked' : '' ?>> <?= SettingsUiText::e('Standard-Checkbox im Kontaktformular (Mitarbeiter/Admin)') ?></span>
     </label>
 
     <div class="dg-form-grid">
       <label class="dg-field dg-field--wide">
-        <span>Domain</span>
+        <span><?= SettingsUiText::e('Domain') ?></span>
         <input type="text" name="mail_domain" value="<?= View::escape((string) ($mailAddressConfig['domain'] ?? '')) ?>" placeholder="<?= View::escape((string) ($mailAddressConfig['effective_domain'] ?? 'firma.de')) ?>">
-        <small class="dg-field-hint">Leer = Domain aus Firmen-E-Mail</small>
+        <small class="dg-field-hint"><?= SettingsUiText::e('Leer = Domain aus Firmen-E-Mail') ?></small>
       </label>
       <label class="dg-field">
-        <span>Formel-Vorlage</span>
+        <span><?= SettingsUiText::e('Formel-Vorlage') ?></span>
         <select name="mail_preset" id="dg-mail-preset" data-mail-preset>
           <?php foreach (($mailAddressConfig['presets'] ?? []) as $presetId => $presetLabel) : ?>
             <option value="<?= View::escape($presetId) ?>"<?= ($mailAddressConfig['preset'] ?? '') === $presetId ? ' selected' : '' ?>><?= View::escape($presetLabel) ?></option>
           <?php endforeach; ?>
-          <option value="custom"<?= ($mailAddressConfig['preset'] ?? '') === 'custom' ? ' selected' : '' ?>>Eigene Formel</option>
+          <option value="custom"<?= ($mailAddressConfig['preset'] ?? '') === 'custom' ? ' selected' : '' ?>><?= SettingsUiText::e('Eigene Formel') ?></option>
         </select>
       </label>
       <label class="dg-field">
-        <span>Trennzeichen {TRENNER}</span>
+        <span><?= SettingsUiText::e('Trennzeichen {TRENNER}') ?></span>
         <input type="text" name="mail_separator" id="dg-mail-separator" maxlength="3" value="<?= View::escape((string) ($mailAddressConfig['separator'] ?? '.')) ?>">
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Lokaler Teil (Platzhalter)</span>
+        <span><?= SettingsUiText::e('Lokaler Teil (Platzhalter)') ?></span>
         <input type="text" name="local_pattern" id="dg-mail-local-pattern" value="<?= View::escape((string) ($mailAddressConfig['local_pattern'] ?? '')) ?>">
       </label>
     </div>
@@ -431,18 +431,18 @@ $kasConfigured = KasSettings::isConfigured();
       <?php endforeach; ?>
     </div>
 
-    <p class="dg-status-line" id="dg-mail-address-preview">Vorschau: —</p>
+    <p class="dg-status-line" id="dg-mail-address-preview"><?= SettingsUiText::e('Vorschau: —') ?></p>
 
     <?php
       $signatureExamples = MailSignatureResolver::settingsExamples();
       $notificationsUrl = SettingsRegistry::tabUrl('benachrichtigungen');
     ?>
-    <div class="dg-mail-signature-rules" aria-label="Signatur beim Post-Versand">
-      <h4 class="dg-subsection-title">Signatur beim Post-Versand</h4>
-      <p class="dg-field-hint">Die letzte Zeile unter Grußformel und Danke-Zeile hängt vom Postfach ab — <strong>entweder</strong> personalisiert <strong>oder</strong> Team-Signatur:</p>
+    <div class="dg-mail-signature-rules" aria-label="<?= SettingsUiText::e('Signatur beim Post-Versand') ?>">
+      <h4 class="dg-subsection-title"><?= SettingsUiText::e('Signatur beim Post-Versand') ?></h4>
+      <p class="dg-field-hint"><?= SettingsUiText::e('Die letzte Zeile unter Grußformel und Danke-Zeile hängt vom Postfach ab —') ?> <strong>entweder</strong> <?= SettingsUiText::e('personalisiert') ?> <strong>oder</strong> <?= SettingsUiText::e('Team-Signatur:') ?></p>
       <div class="dg-mail-signature-rules__grid">
         <div class="dg-mail-signature-rules__card">
-          <strong class="dg-mail-signature-rules__title">Postfach nach Formel</strong>
+          <strong class="dg-mail-signature-rules__title"><?= SettingsUiText::e('Postfach nach Formel') ?></strong>
           <p class="dg-mail-signature-rules__desc">
             Adresse entspricht der Formel oben<?= $signatureExamples['formula_email'] !== '' ? ' (z.&nbsp;B. <code>' . View::escape($signatureExamples['formula_email']) . '</code>)' : '' ?>.
           </p>
@@ -454,12 +454,12 @@ $kasConfigured = KasSettings::isConfigured();
               <span><?= View::escape($signatureExamples['salutation']) ?></span><br>
             <?php endif; ?>
             <em><?= View::escape($signatureExamples['formula_signature_example']) ?></em>
-            <small class="dg-muted">(Anzeigename des Kontakts)</small>
+            <small class="dg-muted"><?= SettingsUiText::e('(Anzeigename des Kontakts)') ?></small>
           </div>
         </div>
         <div class="dg-mail-signature-rules__card">
-          <strong class="dg-mail-signature-rules__title">Allgemeines / manuelles Postfach</strong>
-          <p class="dg-mail-signature-rules__desc">Keine Übereinstimmung mit der Formel — z.&nbsp;B. <code>info@…</code>, Legacy-Adressen.</p>
+          <strong class="dg-mail-signature-rules__title"><?= SettingsUiText::e('Allgemeines / manuelles Postfach') ?></strong>
+          <p class="dg-mail-signature-rules__desc"><?= SettingsUiText::e('Keine Übereinstimmung mit der Formel — z. B.') ?> <code><?= SettingsUiText::e('info@…') ?></code><?= SettingsUiText::e(', Legacy-Adressen.') ?></p>
           <div class="dg-mail-signature-rules__sample">
             <?php if ($signatureExamples['thanks_line'] !== '') : ?>
               <span><?= View::escape($signatureExamples['thanks_line']) ?></span><br>
@@ -468,15 +468,15 @@ $kasConfigured = KasSettings::isConfigured();
               <span><?= View::escape($signatureExamples['salutation']) ?></span><br>
             <?php endif; ?>
             <em><?= View::escape($signatureExamples['generic_signature']) ?></em>
-            <small class="dg-muted">(unter <a href="<?= View::escape($notificationsUrl) ?>">Benachrichtigungen → Fußzeile → Signatur</a>)</small>
+            <small class="dg-muted"><?= SettingsUiText::e('(unter') ?> <a href="<?= View::escape($notificationsUrl) ?>"><?= SettingsUiText::e('Benachrichtigungen → Fußzeile → Signatur') ?></a>)</small>
           </div>
         </div>
       </div>
-      <p class="dg-field-hint">Grußformel und Danke-Zeile gelten für beide Fälle und werden unter <a href="<?= View::escape($notificationsUrl) ?>">Benachrichtigungen → Fußzeile</a> gepflegt.</p>
+      <p class="dg-field-hint"><?= SettingsUiText::e('Grußformel und Danke-Zeile gelten für beide Fälle und werden unter') ?> <a href="<?= View::escape($notificationsUrl) ?>"><?= SettingsUiText::e('Benachrichtigungen → Fußzeile') ?></a> gepflegt.</p>
     </div>
 
     <div class="dg-form-actions">
-      <button type="submit" name="mail_address_save" value="1" class="dg-button dg-button--primary">Formel speichern</button>
+      <button type="submit" name="mail_address_save" value="1" class="dg-button dg-button--primary"><?= SettingsUiText::e('Formel speichern') ?></button>
     </div>
   </form>
 
