@@ -173,8 +173,11 @@ final class OfferAcceptanceMailService
     private static function extractInReplyToFromArchive(string $storagePath): string
     {
         if ($storagePath === '' || !is_readable($storagePath)) {
-            // relative under DG_ROOT?
-            $full = defined('DG_ROOT') ? DG_ROOT . '/' . ltrim($storagePath, '/') : $storagePath;
+            try {
+                $full = MailArchiveStorage::absolutePath($storagePath);
+            } catch (InvalidArgumentException) {
+                return '';
+            }
             if (!is_readable($full)) {
                 return '';
             }
