@@ -602,6 +602,7 @@ spl_autoload_register(static function (string $class): void {
         'ContactImportService' => '/src/MultiFirma/ContactImportService.php',
         'AccountingUiText' => '/src/Accounting/AccountingUiText.php',
         'CashRegisterUiText' => '/src/CashRegister/CashRegisterUiText.php',
+        'CommunicationUiText' => '/src/Communication/CommunicationUiText.php',
         'ContactUiText' => '/src/Contact/ContactUiText.php',
         'OrderUiText' => '/src/Order/OrderUiText.php',
         'WarehouseUiText' => '/src/Inventory/WarehouseUiText.php',

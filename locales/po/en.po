@@ -5616,6 +5616,2081 @@ msgctxt "crm.catalog.ready"
 msgid "Katalog geladen"
 msgstr "Catalog loaded"
 
+#. crm.communication.a4_vorschau_aus_gespeichertem_stand
+msgctxt "crm.communication.a4_vorschau_aus_gespeichertem_stand"
+msgid "A4-Vorschau aus gespeichertem Stand"
+msgstr "A4 preview from saved state"
+
+#. crm.communication.abbrechen
+msgctxt "crm.communication.abbrechen"
+msgid "Abbrechen"
+msgstr "Cancel"
+
+#. crm.communication.absaetze_mit_enter_formatierung_tabelle_emoji_icon_und_mediathek_ueber_69a4a83e
+msgctxt "crm.communication.absaetze_mit_enter_formatierung_tabelle_emoji_icon_und_mediathek_ueber_69a4a83e"
+msgid "Absätze mit Enter · Formatierung, Tabelle, Emoji, Icon und Mediathek über die Leiste. Rechtschreibung: Browser (DE). Klartext/LanguageTool: Assist darunter (nie Pflicht)."
+msgstr "Paragraphs with Enter · formatting, table, emoji, icon and media library via the toolbar. Spelling: browser (DE). Plain text/LanguageTool: assist below (never required)."
+
+#. crm.communication.adresse_erneut_uebernehmen
+msgctxt "crm.communication.adresse_erneut_uebernehmen"
+msgid "Adresse erneut übernehmen"
+msgstr "Apply address again"
+
+#. crm.communication.aeltere_andere_belege_suchen
+msgctxt "crm.communication.aeltere_andere_belege_suchen"
+msgid "Ältere / andere Belege suchen"
+msgstr "Search older / other vouchers"
+
+#. crm.communication.aktualisiert
+msgctxt "crm.communication.aktualisiert"
+msgid "Aktualisiert"
+msgstr "Updated"
+
+#. crm.communication.alle
+msgctxt "crm.communication.alle"
+msgid "Alle"
+msgstr "All"
+
+#. crm.communication.alle_postfaecher
+msgctxt "crm.communication.alle_postfaecher"
+msgid "Alle Postfächer"
+msgstr "All mailboxes"
+
+#. crm.communication.als_draft_an_tiktok_senden
+msgctxt "crm.communication.als_draft_an_tiktok_senden"
+msgid "Als Draft an TikTok senden"
+msgstr "Als Draft an TikTok senden"
+
+#. crm.communication.als_entwurf_oeffnen
+msgctxt "crm.communication.als_entwurf_oeffnen"
+msgid "Als Entwurf öffnen"
+msgstr "Open as draft"
+
+#. crm.communication.als_neuen_entwurf_oeffnen_die_finale_fassung_bleibt_in_der_versionshistorie
+msgctxt "crm.communication.als_neuen_entwurf_oeffnen_die_finale_fassung_bleibt_in_der_versionshistorie"
+msgid "Als neuen Entwurf öffnen? Die finale Fassung bleibt in der Versionshistorie."
+msgstr "Open as a new draft? The final version stays in the version history."
+
+#. crm.communication.als_reel_veroeffentlichen
+msgctxt "crm.communication.als_reel_veroeffentlichen"
+msgid "Als Reel veröffentlichen"
+msgstr "Publish as Reel"
+
+#. crm.communication.an_kontakt_oder_manuell
+msgctxt "crm.communication.an_kontakt_oder_manuell"
+msgid "An (Kontakt oder manuell)"
+msgstr "To (contact or manual)"
+
+#. crm.communication.anbieter
+msgctxt "crm.communication.anbieter"
+msgid "Anbieter"
+msgstr "Provider"
+
+#. crm.communication.anbieter_derzeit
+msgctxt "crm.communication.anbieter_derzeit"
+msgid "Anbieter derzeit:"
+msgstr "Current provider:"
+
+#. crm.communication.anhaenge
+msgctxt "crm.communication.anhaenge"
+msgid "Anhänge"
+msgstr "Attachments"
+
+#. crm.communication.anhang_als_pdf_bei_rechnungen_zusaetzlich_xrechnung_xml_erechnung_zusa_9aa30d91
+msgctxt "crm.communication.anhang_als_pdf_bei_rechnungen_zusaetzlich_xrechnung_xml_erechnung_zusa_9aa30d91"
+msgid "Anhang als PDF; bei Rechnungen zusätzlich XRechnung-XML (eRechnung). Zusätzlich Dateien vom PC möglich."
+msgstr "Attachment as PDF; for invoices also XRechnung XML (e-invoice). Additional PC files possible."
+
+#. crm.communication.anhang_nicht_gefunden
+msgctxt "crm.communication.anhang_nicht_gefunden"
+msgid "Anhang nicht gefunden."
+msgstr "Attachment not found."
+
+#. crm.communication.anrede
+msgctxt "crm.communication.anrede"
+msgid "Anrede"
+msgstr "Salutation"
+
+#. crm.communication.anrede_and_gruss
+msgctxt "crm.communication.anrede_and_gruss"
+msgid "Anrede &amp; Gruß"
+msgstr "Salutation &amp; closing"
+
+#. crm.communication.anrufen
+msgctxt "crm.communication.anrufen"
+msgid "Anrufen"
+msgstr "Call"
+
+#. crm.communication.antwort_als_instagram_konto
+msgctxt "crm.communication.antwort_als_instagram_konto"
+msgid "Antwort als Instagram-Konto"
+msgstr "Reply as Instagram account"
+
+#. crm.communication.antwort_als_unternehmensseite
+msgctxt "crm.communication.antwort_als_unternehmensseite"
+msgid "Antwort als Unternehmensseite"
+msgstr "Reply as company page"
+
+#. crm.communication.antworten
+msgctxt "crm.communication.antworten"
+msgid "Antworten"
+msgstr "Reply"
+
+#. crm.communication.anzeigen
+msgctxt "crm.communication.anzeigen"
+msgid "Anzeigen"
+msgstr "View"
+
+#. crm.communication.archiv
+msgctxt "crm.communication.archiv"
+msgid "Archiv"
+msgstr "Archive"
+
+#. crm.communication.archiv_nicht_gefunden
+msgctxt "crm.communication.archiv_nicht_gefunden"
+msgid "Archiv nicht gefunden."
+msgstr "Archive not found."
+
+#. crm.communication.archivieren
+msgctxt "crm.communication.archivieren"
+msgid "Archivieren"
+msgstr "Archive"
+
+#. crm.communication.archiviert
+msgctxt "crm.communication.archiviert"
+msgid "Archiviert"
+msgstr "Archived"
+
+#. crm.communication.auch_im_feed_zeigen
+msgctxt "crm.communication.auch_im_feed_zeigen"
+msgid "Auch im Feed zeigen"
+msgstr "Also show in feed"
+
+#. crm.communication.auf_instagram_loeschen
+msgctxt "crm.communication.auf_instagram_loeschen"
+msgid "Auf Instagram löschen"
+msgstr "Delete on Instagram"
+
+#. crm.communication.auf_instagram_veroeffentlichen
+msgctxt "crm.communication.auf_instagram_veroeffentlichen"
+msgid "Auf Instagram veröffentlichen"
+msgstr "Publish to Instagram"
+
+#. crm.communication.auf_linkedin_loeschen
+msgctxt "crm.communication.auf_linkedin_loeschen"
+msgid "Auf LinkedIn löschen"
+msgstr "Delete on LinkedIn"
+
+#. crm.communication.auf_linkedin_speichern
+msgctxt "crm.communication.auf_linkedin_speichern"
+msgid "Auf LinkedIn speichern"
+msgstr "Save on LinkedIn"
+
+#. crm.communication.auf_linkedin_veroeffentlichen
+msgctxt "crm.communication.auf_linkedin_veroeffentlichen"
+msgid "Auf LinkedIn veröffentlichen"
+msgstr "Publish to LinkedIn"
+
+#. crm.communication.auf_tiktok_oeffnen
+msgctxt "crm.communication.auf_tiktok_oeffnen"
+msgid "Auf TikTok öffnen"
+msgstr "Open on TikTok"
+
+#. crm.communication.auf_tiktok_posten
+msgctxt "crm.communication.auf_tiktok_posten"
+msgid "Auf TikTok posten"
+msgstr "Auf TikTok posten"
+
+#. crm.communication.auf_tiktok_veroeffentlichen
+msgctxt "crm.communication.auf_tiktok_veroeffentlichen"
+msgid "Auf TikTok veröffentlichen"
+msgstr "Publish to TikTok"
+
+#. crm.communication.auf_youtube_loeschen
+msgctxt "crm.communication.auf_youtube_loeschen"
+msgid "Auf YouTube löschen"
+msgstr "Delete on YouTube"
+
+#. crm.communication.auf_youtube_speichern
+msgctxt "crm.communication.auf_youtube_speichern"
+msgid "Auf YouTube speichern"
+msgstr "Save on YouTube"
+
+#. crm.communication.auf_youtube_veroeffentlichen
+msgctxt "crm.communication.auf_youtube_veroeffentlichen"
+msgid "Auf YouTube veröffentlichen"
+msgstr "Publish to YouTube"
+
+#. crm.communication.aufzaehlung
+msgctxt "crm.communication.aufzaehlung"
+msgid "Aufzählung"
+msgstr "Bullet list"
+
+#. crm.communication.ausblenden
+msgctxt "crm.communication.ausblenden"
+msgid "Ausblenden"
+msgstr "Hide"
+
+#. crm.communication.ausgehend
+msgctxt "crm.communication.ausgehend"
+msgid "Ausgehend"
+msgstr "Outbound"
+
+#. crm.communication.auswahl
+msgctxt "crm.communication.auswahl"
+msgid "Auswahl"
+msgstr "Selection"
+
+#. crm.communication.auswahl_fuellt_die_adresse_und_verknuepft_den_kontakt_manuelle_adresse_7e35be59
+msgctxt "crm.communication.auswahl_fuellt_die_adresse_und_verknuepft_den_kontakt_manuelle_adresse_7e35be59"
+msgid "Auswahl füllt die Adresse und verknüpft den Kontakt. Manuelle Adresse bleibt möglich."
+msgstr "Selection fills the address and links the contact. A manual address remains possible."
+
+#. crm.communication.auto
+msgctxt "crm.communication.auto"
+msgid "Auto"
+msgstr "Auto"
+
+#. crm.communication.autor
+msgctxt "crm.communication.autor"
+msgid "Autor"
+msgstr "Author"
+
+#. crm.communication.bausteine_in_nachricht_uebernehmen
+msgctxt "crm.communication.bausteine_in_nachricht_uebernehmen"
+msgid "Bausteine in Nachricht übernehmen"
+msgstr "Insert snippets into message"
+
+#. crm.communication.bearbeiten
+msgctxt "crm.communication.bearbeiten"
+msgid "Bearbeiten"
+msgstr "Edit"
+
+#. crm.communication.begruessung
+msgctxt "crm.communication.begruessung"
+msgid "Begrüßung"
+msgstr "Greeting"
+
+#. crm.communication.beitrag_auf_instagram_geloescht
+msgctxt "crm.communication.beitrag_auf_instagram_geloescht"
+msgid "Beitrag auf Instagram gelöscht."
+msgstr "Post deleted on Instagram."
+
+#. crm.communication.beitrag_auf_linkedin_geloescht
+msgctxt "crm.communication.beitrag_auf_linkedin_geloescht"
+msgid "Beitrag auf LinkedIn gelöscht."
+msgstr "Post deleted on LinkedIn."
+
+#. crm.communication.beitrag_wirklich_auf_instagram_loeschen
+msgctxt "crm.communication.beitrag_wirklich_auf_instagram_loeschen"
+msgid "Beitrag wirklich auf Instagram löschen?"
+msgstr "Really delete the post on Instagram?"
+
+#. crm.communication.beitrag_wirklich_auf_linkedin_loeschen
+msgctxt "crm.communication.beitrag_wirklich_auf_linkedin_loeschen"
+msgid "Beitrag wirklich auf LinkedIn löschen?"
+msgstr "Really delete the post on LinkedIn?"
+
+#. crm.communication.beitragstext
+msgctxt "crm.communication.beitragstext"
+msgid "Beitragstext"
+msgstr "Post text"
+
+#. crm.communication.beleg
+msgctxt "crm.communication.beleg"
+msgid "Beleg"
+msgstr "Voucher"
+
+#. crm.communication.beleg_2
+msgctxt "crm.communication.beleg_2"
+msgid "Beleg:"
+msgstr "Voucher:"
+
+#. crm.communication.beleg_id_oder_belegnummer
+msgctxt "crm.communication.beleg_id_oder_belegnummer"
+msgid "Beleg-ID oder Belegnummer"
+msgstr "Voucher ID or number"
+
+#. crm.communication.beleg_verknuepfen
+msgctxt "crm.communication.beleg_verknuepfen"
+msgid "Beleg verknüpfen"
+msgstr "Link voucher"
+
+#. crm.communication.beleg_verknuepft
+msgctxt "crm.communication.beleg_verknuepft"
+msgid "Beleg verknüpft."
+msgstr "Voucher linked."
+
+#. crm.communication.belege_des_gewaehlten_kunden_letzte_12_monate
+msgctxt "crm.communication.belege_des_gewaehlten_kunden_letzte_12_monate"
+msgid "Belege des gewählten Kunden (letzte 12 Monate)"
+msgstr "Vouchers of the selected customer (last 12 months)"
+
+#. crm.communication.belegverknuepfung_entfernt
+msgctxt "crm.communication.belegverknuepfung_entfernt"
+msgid "Belegverknüpfung entfernt."
+msgstr "Voucher link removed."
+
+#. crm.communication.beschreibung
+msgctxt "crm.communication.beschreibung"
+msgid "Beschreibung"
+msgstr "Description"
+
+#. crm.communication.betreff
+msgctxt "crm.communication.betreff"
+msgid "Betreff"
+msgstr "Subject"
+
+#. crm.communication.bezahlte_partnerschaft_drittanbieter
+msgctxt "crm.communication.bezahlte_partnerschaft_drittanbieter"
+msgid "Bezahlte Partnerschaft (Drittanbieter)"
+msgstr "Paid partnership (third party)"
+
+#. crm.communication.bild_aus_mediathek
+msgctxt "crm.communication.bild_aus_mediathek"
+msgid "Bild aus Mediathek"
+msgstr "Bild aus Mediathek"
+
+#. crm.communication.bildbreite
+msgctxt "crm.communication.bildbreite"
+msgid "Bildbreite"
+msgstr "Image width"
+
+#. crm.communication.bitte_admin_einstellungen_auf_dieser_seite
+msgctxt "crm.communication.bitte_admin_einstellungen_auf_dieser_seite"
+msgid " Bitte Admin: Einstellungen auf dieser Seite."
+msgstr " Please ask an admin: settings on this page."
+
+#. crm.communication.bitte_waehlen
+msgctxt "crm.communication.bitte_waehlen"
+msgid "— bitte wählen —"
+msgstr "— please select —"
+
+#. crm.communication.blocksatz
+msgctxt "crm.communication.blocksatz"
+msgid "Blocksatz"
+msgstr "Justify"
+
+#. crm.communication.breite
+msgctxt "crm.communication.breite"
+msgid "Breite"
+msgstr "Width"
+
+#. crm.communication.bridge_token
+msgctxt "crm.communication.bridge_token"
+msgid "Bridge-Token"
+msgstr "Bridge token"
+
+#. crm.communication.briefe_und_freie_texte_mit_briefpapier_aus_den_einstellungen_entwurf_f_4a443ea8
+msgctxt "crm.communication.briefe_und_freie_texte_mit_briefpapier_aus_den_einstellungen_entwurf_f_4a443ea8"
+msgid "Briefe und freie Texte mit Briefpapier aus den Einstellungen — Entwurf, Final, Export folgt. —"
+msgstr "Letters and free text with letterhead from settings — draft, final, export next. —"
+
+#. crm.communication.briefpapier
+msgctxt "crm.communication.briefpapier"
+msgid "Briefpapier"
+msgstr "Letterhead"
+
+#. crm.communication.briefpapier_aus_den_einstellungen_status
+msgctxt "crm.communication.briefpapier_aus_den_einstellungen_status"
+msgid "Briefpapier aus den Einstellungen · Status:"
+msgstr "Letterhead from settings · Status:"
+
+#. crm.communication.briefpapier_gespeichert_x
+msgctxt "crm.communication.briefpapier_gespeichert_x"
+msgid "Briefpapier gespeichert. {summary}."
+msgstr "Letterhead saved. {summary}."
+
+#. crm.communication.briefpapier_gespeichert_x_speichern_war_erlaubt_soft_check
+msgctxt "crm.communication.briefpapier_gespeichert_x_speichern_war_erlaubt_soft_check"
+msgid "Briefpapier gespeichert. {summary} — Speichern war erlaubt (Soft-Check)."
+msgstr "Letterhead saved. {summary} — saving was allowed (soft check)."
+
+#. crm.communication.briefpapier_rahmen
+msgctxt "crm.communication.briefpapier_rahmen"
+msgid "Briefpapier-Rahmen"
+msgstr "Letterhead frame"
+
+#. crm.communication.callmonitor_andere_router_nur_mit_eigener_anbindung
+msgctxt "crm.communication.callmonitor_andere_router_nur_mit_eigener_anbindung"
+msgid "(CallMonitor). Andere Router nur mit eigener Anbindung."
+msgstr "(CallMonitor). Other routers only with their own integration."
+
+#. crm.communication.caption
+msgctxt "crm.communication.caption"
+msgid "Caption"
+msgstr "Caption"
+
+#. crm.communication.click_to_call_ueber_softphone_z_b_linphone_an_der_fritzbox_eingehende_5fcee209
+msgctxt "crm.communication.click_to_call_ueber_softphone_z_b_linphone_an_der_fritzbox_eingehende_5fcee209"
+msgid "Click-to-Call über Softphone (z.&nbsp;B. Linphone) an der Fritzbox — eingehende Anrufe als Popup, wenn die lokale Bridge läuft."
+msgstr "Click-to-call via softphone (e.g. Linphone) on the Fritzbox — incoming calls as a popup when the local bridge is running."
+
+#. crm.communication.clips_speichern_und_auf_youtube_linkedin_instagram_oder_tiktok_veroeff_2605cdd4
+msgctxt "crm.communication.clips_speichern_und_auf_youtube_linkedin_instagram_oder_tiktok_veroeff_2605cdd4"
+msgid "Clips speichern und auf YouTube, LinkedIn, Instagram oder TikTok veröffentlichen (max. 100 MB)."
+msgstr "Save clips and publish to YouTube, LinkedIn, Instagram or TikTok (max. 100 MB)."
+
+#. crm.communication.creator_info_konnte_nicht_geladen_werden_erneut_verbinden_oder_spaeter_versuchen
+msgctxt "crm.communication.creator_info_konnte_nicht_geladen_werden_erneut_verbinden_oder_spaeter_versuchen"
+msgid "Creator-Info konnte nicht geladen werden — erneut verbinden oder später versuchen."
+msgstr "Creator info could not be loaded — reconnect or try again later."
+
+#. crm.communication.crm_belege_anhaengen
+msgctxt "crm.communication.crm_belege_anhaengen"
+msgid "CRM-Belege anhängen"
+msgstr "Attach CRM vouchers"
+
+#. crm.communication.crm_startet_container_publish_zum_termin
+msgctxt "crm.communication.crm_startet_container_publish_zum_termin"
+msgid "CRM startet Container/Publish zum Termin."
+msgstr "CRM starts container/publish at the scheduled time."
+
+#. crm.communication.crm_startet_upload_post_zum_termin
+msgctxt "crm.communication.crm_startet_upload_post_zum_termin"
+msgid "CRM startet Upload/Post zum Termin."
+msgstr "CRM starts upload/post at the scheduled time."
+
+#. crm.communication.crm_startet_upload_zum_termin_tiktok_plant_nicht
+msgctxt "crm.communication.crm_startet_upload_zum_termin_tiktok_plant_nicht"
+msgid "CRM startet Upload zum Termin (TikTok plant nicht)."
+msgstr "CRM starts upload at the scheduled time (TikTok does not schedule)."
+
+#. crm.communication.crm_verknuepfung
+msgctxt "crm.communication.crm_verknuepfung"
+msgid "CRM-Verknüpfung"
+msgstr "CRM link"
+
+#. crm.communication.cti_aktiv
+msgctxt "crm.communication.cti_aktiv"
+msgid "CTI aktiv"
+msgstr "CTI active"
+
+#. crm.communication.cti_einstellungen
+msgctxt "crm.communication.cti_einstellungen"
+msgid "CTI-Einstellungen"
+msgstr "CTI settings"
+
+#. crm.communication.cti_einstellungen_gespeichert
+msgctxt "crm.communication.cti_einstellungen_gespeichert"
+msgid "CTI-Einstellungen gespeichert."
+msgstr "CTI settings saved."
+
+#. crm.communication.cti_ist_noch_aus
+msgctxt "crm.communication.cti_ist_noch_aus"
+msgid "CTI ist noch aus."
+msgstr "CTI is still off."
+
+#. crm.communication.datei
+msgctxt "crm.communication.datei"
+msgid "Datei"
+msgstr "File"
+
+#. crm.communication.datei_mp4_webm_mov
+msgctxt "crm.communication.datei_mp4_webm_mov"
+msgid "Datei (MP4, WebM, MOV)"
+msgstr "File (MP4, WebM, MOV)"
+
+#. crm.communication.dateien_vom_pc
+msgctxt "crm.communication.dateien_vom_pc"
+msgid "Dateien vom PC"
+msgstr "Files from PC"
+
+#. crm.communication.datenbank_nicht_verbunden
+msgctxt "crm.communication.datenbank_nicht_verbunden"
+msgid "Datenbank nicht verbunden."
+msgstr "Database not connected."
+
+#. crm.communication.datenbank_nicht_verbunden_dokumente_benoetigen
+msgctxt "crm.communication.datenbank_nicht_verbunden_dokumente_benoetigen"
+msgid "Datenbank nicht verbunden. Dokumente benötigen"
+msgstr "Database not connected. Documents need"
+
+#. crm.communication.datenbank_nicht_verbunden_speichern_nicht_moeglich
+msgctxt "crm.communication.datenbank_nicht_verbunden_speichern_nicht_moeglich"
+msgid "Datenbank nicht verbunden — Speichern nicht möglich."
+msgstr "Database not connected — saving not possible."
+
+#. crm.communication.datum
+msgctxt "crm.communication.datum"
+msgid "Datum"
+msgstr "Date"
+
+#. crm.communication.dauer
+msgctxt "crm.communication.dauer"
+msgid "Dauer"
+msgstr "Duration"
+
+#. crm.communication.dauer_s
+msgctxt "crm.communication.dauer_s"
+msgid "Dauer (s)"
+msgstr "Duration (s)"
+
+#. crm.communication.dieses_dokument_ist
+msgctxt "crm.communication.dieses_dokument_ist"
+msgid "Dieses Dokument ist"
+msgstr "This document is"
+
+#. crm.communication.din_standardlayout_wiederhergestellt_zonen_raender_empfohlene_fuss_schalter
+msgctxt "crm.communication.din_standardlayout_wiederhergestellt_zonen_raender_empfohlene_fuss_schalter"
+msgid "DIN-Standardlayout wiederhergestellt (Zonen, Ränder, empfohlene Fuß-Schalter)."
+msgstr "DIN standard layout restored (zones, margins, recommended footer switches)."
+
+#. crm.communication.dokument_archivieren
+msgctxt "crm.communication.dokument_archivieren"
+msgid "Dokument archivieren?"
+msgstr "Archive document?"
+
+#. crm.communication.dokument_archiviert
+msgctxt "crm.communication.dokument_archiviert"
+msgid "Dokument archiviert."
+msgstr "Document archived."
+
+#. crm.communication.dokument_bearbeiten
+msgctxt "crm.communication.dokument_bearbeiten"
+msgid "Dokument bearbeiten"
+msgstr "Edit document"
+
+#. crm.communication.dokument_erneut_als_entwurf_geoeffnet_version_erhoeht
+msgctxt "crm.communication.dokument_erneut_als_entwurf_geoeffnet_version_erhoeht"
+msgid "Dokument erneut als Entwurf geöffnet (Version erhöht)."
+msgstr "Document reopened as draft (version increased)."
+
+#. crm.communication.dokument_finalisieren_danach_keine_stillen_aenderungen_mehr
+msgctxt "crm.communication.dokument_finalisieren_danach_keine_stillen_aenderungen_mehr"
+msgid "Dokument finalisieren? Danach keine stillen Änderungen mehr."
+msgstr "Finalize document? No silent changes afterwards."
+
+#. crm.communication.dokument_finalisiert_version_gesichert
+msgctxt "crm.communication.dokument_finalisiert_version_gesichert"
+msgid "Dokument finalisiert (Version gesichert)."
+msgstr "Document finalized (version saved)."
+
+#. crm.communication.dokument_nicht_gefunden
+msgctxt "crm.communication.dokument_nicht_gefunden"
+msgid "Dokument nicht gefunden."
+msgstr "Document not found."
+
+#. crm.communication.dokument_per_e_mail_versendet
+msgctxt "crm.communication.dokument_per_e_mail_versendet"
+msgid "Dokument per E-Mail versendet."
+msgstr "Document sent by email."
+
+#. crm.communication.dokument_vorschau_a4
+msgctxt "crm.communication.dokument_vorschau_a4"
+msgid "Dokument-Vorschau A4"
+msgstr "Document preview A4"
+
+#. crm.communication.dokumentenverfasser
+msgctxt "crm.communication.dokumentenverfasser"
+msgid "Dokumentenverfasser"
+msgstr "Document writer"
+
+#. crm.communication.duet_aus
+msgctxt "crm.communication.duet_aus"
+msgid "Duet aus"
+msgstr "Duet off"
+
+#. crm.communication.durchstreichen
+msgctxt "crm.communication.durchstreichen"
+msgid "Durchstreichen"
+msgstr "Strikethrough"
+
+#. crm.communication.e_mail
+msgctxt "crm.communication.e_mail"
+msgid "E-Mail"
+msgstr "Email"
+
+#. crm.communication.e_mail_inhalt
+msgctxt "crm.communication.e_mail_inhalt"
+msgid "E-Mail-Inhalt"
+msgstr "Email content"
+
+#. crm.communication.e_mail_ordner
+msgctxt "crm.communication.e_mail_ordner"
+msgid "E-Mail-Ordner"
+msgstr "Email folders"
+
+#. crm.communication.e_mail_postfaecher
+msgctxt "crm.communication.e_mail_postfaecher"
+msgid "E-Mail-Postfächer"
+msgstr "Email mailboxes"
+
+#. crm.communication.eigener_schlussabsatz
+msgctxt "crm.communication.eigener_schlussabsatz"
+msgid "Eigener Schlussabsatz"
+msgstr "Custom closing paragraph"
+
+#. crm.communication.eigenes_business_bewerben
+msgctxt "crm.communication.eigenes_business_bewerben"
+msgid "Eigenes Business bewerben"
+msgstr "Promote own business"
+
+#. crm.communication.eingehend
+msgctxt "crm.communication.eingehend"
+msgid "Eingehend"
+msgstr "Inbound"
+
+#. crm.communication.einstellungen_datenbank
+msgctxt "crm.communication.einstellungen_datenbank"
+msgid "Einstellungen → Datenbank"
+msgstr "Settings → Database"
+
+#. crm.communication.einstellungen_postfaecher
+msgctxt "crm.communication.einstellungen_postfaecher"
+msgid "Einstellungen → Postfächer"
+msgstr "Settings → Mailboxes"
+
+#. crm.communication.eintraege
+msgctxt "crm.communication.eintraege"
+msgid "Einträge"
+msgstr "entries"
+
+#. crm.communication.einzug_vergroessern
+msgctxt "crm.communication.einzug_vergroessern"
+msgid "Einzug vergrößern"
+msgstr "Increase indent"
+
+#. crm.communication.einzug_verringern
+msgctxt "crm.communication.einzug_verringern"
+msgid "Einzug verringern"
+msgstr "Decrease indent"
+
+#. crm.communication.eml_herunterladen
+msgctxt "crm.communication.eml_herunterladen"
+msgid ".eml herunterladen"
+msgstr "Download .eml"
+
+#. crm.communication.emoji
+msgctxt "crm.communication.emoji"
+msgid "Emoji"
+msgstr "Emoji"
+
+#. crm.communication.empfaenger_anschriftenfeld
+msgctxt "crm.communication.empfaenger_anschriftenfeld"
+msgid "Empfänger (Anschriftenfeld)"
+msgstr "Recipient (address field)"
+
+#. crm.communication.empfaenger_example_de
+msgctxt "crm.communication.empfaenger_example_de"
+msgid "empfaenger@example.de"
+msgstr "recipient@example.com"
+
+#. crm.communication.entwuerfe
+msgctxt "crm.communication.entwuerfe"
+msgid "Entwürfe"
+msgstr "Drafts"
+
+#. crm.communication.entwurf
+msgctxt "crm.communication.entwurf"
+msgid "Entwurf"
+msgstr "Draft"
+
+#. crm.communication.entwurf_speichern
+msgctxt "crm.communication.entwurf_speichern"
+msgid "Entwurf speichern"
+msgstr "Save draft"
+
+#. crm.communication.erneut_abrufen
+msgctxt "crm.communication.erneut_abrufen"
+msgid "Erneut abrufen"
+msgstr "Fetch again"
+
+#. crm.communication.export
+msgctxt "crm.communication.export"
+msgid "Export"
+msgstr "Export"
+
+#. crm.communication.externe_id
+msgctxt "crm.communication.externe_id"
+msgid "Externe ID"
+msgstr "External ID"
+
+#. crm.communication.falls_neu_instagram_erneut_verbinden_kommentar_insights_scopes
+msgctxt "crm.communication.falls_neu_instagram_erneut_verbinden_kommentar_insights_scopes"
+msgid "Falls neu: Instagram erneut verbinden (Kommentar-/Insights-Scopes)."
+msgstr "If new: reconnect Instagram (comment/insights scopes)."
+
+#. crm.communication.falls_neu_linkedin_erneut_verbinden_zusaetzliche_feed_scopes_fuer_kommentare
+msgctxt "crm.communication.falls_neu_linkedin_erneut_verbinden_zusaetzliche_feed_scopes_fuer_kommentare"
+msgid "Falls neu: LinkedIn erneut verbinden (zusätzliche Feed-Scopes für Kommentare)."
+msgstr "If new: reconnect LinkedIn (extra feed scopes for comments)."
+
+#. crm.communication.falls_neu_tiktok_erneut_verbinden_video_listen_scope_inbox_drafts_ohne_a423104d
+msgctxt "crm.communication.falls_neu_tiktok_erneut_verbinden_video_listen_scope_inbox_drafts_ohne_a423104d"
+msgid "Falls neu: TikTok erneut verbinden (Video-Listen-Scope). Inbox-Drafts ohne Item-ID haben noch keine Insights."
+msgstr "If new: reconnect TikTok (video list scope). Inbox drafts without item ID have no insights yet."
+
+#. crm.communication.farbe
+msgctxt "crm.communication.farbe"
+msgid "Farbe"
+msgstr "Color"
+
+#. crm.communication.fehler
+msgctxt "crm.communication.fehler"
+msgid "Fehler"
+msgstr "Error"
+
+#. crm.communication.fertig
+msgctxt "crm.communication.fertig"
+msgid "Fertig"
+msgstr "Done"
+
+#. crm.communication.fett
+msgctxt "crm.communication.fett"
+msgid "Fett"
+msgstr "Bold"
+
+#. crm.communication.fett_strg_b
+msgctxt "crm.communication.fett_strg_b"
+msgid "Fett (Strg+B)"
+msgstr "Bold (Ctrl+B)"
+
+#. crm.communication.filter_aufheben
+msgctxt "crm.communication.filter_aufheben"
+msgid "Filter aufheben"
+msgstr "Clear filter"
+
+#. crm.communication.final
+msgctxt "crm.communication.final"
+msgid "Final"
+msgstr "Final"
+
+#. crm.communication.finalisieren
+msgctxt "crm.communication.finalisieren"
+msgid "Finalisieren"
+msgstr "Finalize"
+
+#. crm.communication.formate_aus_einstellungen_briefpapier
+msgctxt "crm.communication.formate_aus_einstellungen_briefpapier"
+msgid "Formate aus Einstellungen → Briefpapier."
+msgstr "Formats from Settings → Letterhead."
+
+#. crm.communication.formate_einstellen
+msgctxt "crm.communication.formate_einstellen"
+msgid "Formate einstellen"
+msgstr "Set formats"
+
+#. crm.communication.formatierung_entfernen
+msgctxt "crm.communication.formatierung_entfernen"
+msgid "Formatierung entfernen"
+msgstr "Clear formatting"
+
+#. crm.communication.fortschritt
+msgctxt "crm.communication.fortschritt"
+msgid "Fortschritt"
+msgstr "Progress"
+
+#. crm.communication.fritz_host_fuer_bridge
+msgctxt "crm.communication.fritz_host_fuer_bridge"
+msgid "Fritz-Host (für Bridge)"
+msgstr "Fritz host (for bridge)"
+
+#. crm.communication.fritzbox
+msgctxt "crm.communication.fritzbox"
+msgid "Fritzbox"
+msgstr "Fritzbox"
+
+#. crm.communication.geaendert
+msgctxt "crm.communication.geaendert"
+msgid "Geändert"
+msgstr "Changed"
+
+#. crm.communication.gefiltert_nach_kontakt
+msgctxt "crm.communication.gefiltert_nach_kontakt"
+msgid "Gefiltert nach Kontakt:"
+msgstr "Filtered by contact:"
+
+#. crm.communication.geplant_optional
+msgctxt "crm.communication.geplant_optional"
+msgid "Geplant (optional)"
+msgstr "Scheduled (optional)"
+
+#. crm.communication.geplant_optional_nur_privat
+msgctxt "crm.communication.geplant_optional_nur_privat"
+msgid "Geplant (optional, nur privat)"
+msgstr "Scheduled (optional, private only)"
+
+#. crm.communication.gesendet
+msgctxt "crm.communication.gesendet"
+msgid "Gesendet"
+msgstr "Sent"
+
+#. crm.communication.gespeichert
+msgctxt "crm.communication.gespeichert"
+msgid "Gespeichert"
+msgstr "Saved"
+
+#. crm.communication.google_legacy_oder_weitere_adressen_anlegen
+msgctxt "crm.communication.google_legacy_oder_weitere_adressen_anlegen"
+msgid "Google, Legacy oder weitere Adressen anlegen."
+msgstr "Create Google, legacy or further addresses."
+
+#. crm.communication.groesse
+msgctxt "crm.communication.groesse"
+msgid "Größe"
+msgstr "Size"
+
+#. crm.communication.grussformel
+msgctxt "crm.communication.grussformel"
+msgid "Grußformel"
+msgstr "Closing phrase"
+
+#. crm.communication.hervorhebung
+msgctxt "crm.communication.hervorhebung"
+msgid "Hervorhebung"
+msgstr "Highlight"
+
+#. crm.communication.hinweise_sind_optional_speichern_und_finalisieren_gehen_immer_ohne_assist
+msgctxt "crm.communication.hinweise_sind_optional_speichern_und_finalisieren_gehen_immer_ohne_assist"
+msgid "Hinweise sind optional. Speichern und Finalisieren gehen immer ohne Assist."
+msgstr "Hints are optional. Saving and finalizing always work without assist."
+
+#. crm.communication.hochgeladen
+msgctxt "crm.communication.hochgeladen"
+msgid "Hochgeladen"
+msgstr "Uploaded"
+
+#. crm.communication.hochladen
+msgctxt "crm.communication.hochladen"
+msgid "Hochladen"
+msgstr "Upload"
+
+#. crm.communication.icon
+msgctxt "crm.communication.icon"
+msgid "Icon"
+msgstr "Icon"
+
+#. crm.communication.icon_einfuegen
+msgctxt "crm.communication.icon_einfuegen"
+msgid "Icon einfügen"
+msgstr "Insert icon"
+
+#. crm.communication.id
+msgctxt "crm.communication.id"
+msgid "ID"
+msgstr "ID"
+
+#. crm.communication.id_2
+msgctxt "crm.communication.id_2"
+msgid "ID:"
+msgstr "ID:"
+
+#. crm.communication.ihr_text
+msgctxt "crm.communication.ihr_text"
+msgid "Ihr Text"
+msgstr "Your text"
+
+#. crm.communication.imap_ordner_nicht_geladen
+msgctxt "crm.communication.imap_ordner_nicht_geladen"
+msgid "IMAP-Ordner nicht geladen."
+msgstr "IMAP folders not loaded."
+
+#. crm.communication.infoblock
+msgctxt "crm.communication.infoblock"
+msgid "Infoblock"
+msgstr "Info block"
+
+#. crm.communication.instagram
+msgctxt "crm.communication.instagram"
+msgid "Instagram"
+msgstr "Instagram"
+
+#. crm.communication.instagram_einstellungen
+msgctxt "crm.communication.instagram_einstellungen"
+msgid "Instagram-Einstellungen"
+msgstr "Instagram settings"
+
+#. crm.communication.instagram_insights_and_kommentare
+msgctxt "crm.communication.instagram_insights_and_kommentare"
+msgid "Instagram: Insights &amp; Kommentare"
+msgstr "Instagram: insights &amp; comments"
+
+#. crm.communication.instagram_konto_verbunden
+msgctxt "crm.communication.instagram_konto_verbunden"
+msgid "Instagram-Konto verbunden."
+msgstr "Instagram account connected."
+
+#. crm.communication.instagram_publish_einstellungen_gespeichert
+msgctxt "crm.communication.instagram_publish_einstellungen_gespeichert"
+msgid "Instagram-Publish-Einstellungen gespeichert."
+msgstr "Instagram publish settings saved."
+
+#. crm.communication.instagram_verbindung_getrennt
+msgctxt "crm.communication.instagram_verbindung_getrennt"
+msgid "Instagram-Verbindung getrennt."
+msgstr "Instagram disconnected."
+
+#. crm.communication.interaktionen
+msgctxt "crm.communication.interaktionen"
+msgid "Interaktionen"
+msgstr "Interactions"
+
+#. crm.communication.interner_titel
+msgctxt "crm.communication.interner_titel"
+msgid "Interner Titel"
+msgstr "Internal title"
+
+#. crm.communication.ist_das_anschriftenfeld_leer_werden_name_und_adresse_des_kontakts_uebe_e8e87e65
+msgctxt "crm.communication.ist_das_anschriftenfeld_leer_werden_name_und_adresse_des_kontakts_uebe_e8e87e65"
+msgid "Ist das Anschriftenfeld leer, werden Name und Adresse des Kontakts übernommen (nur Entwurf)."
+msgstr "If the address field is empty, the contact name and address are used (draft only)."
+
+#. crm.communication.jetzt_vom_server_abrufen
+msgctxt "crm.communication.jetzt_vom_server_abrufen"
+msgid "Jetzt vom Server abrufen"
+msgstr "Fetch from server now"
+
+#. crm.communication.kein_aus
+msgctxt "crm.communication.kein_aus"
+msgid "Kein / aus"
+msgstr "None / off"
+
+#. crm.communication.kein_kontakt_zu
+msgctxt "crm.communication.kein_kontakt_zu"
+msgid "Kein Kontakt zu"
+msgstr "No contact for"
+
+#. crm.communication.kein_postfach_mit_senderecht_unter
+msgctxt "crm.communication.kein_postfach_mit_senderecht_unter"
+msgid "Kein Postfach mit Senderecht. Unter"
+msgstr "No mailbox with send permission. Under"
+
+#. crm.communication.kein_postfach_zugewiesen_unter
+msgctxt "crm.communication.kein_postfach_zugewiesen_unter"
+msgid "Kein Postfach zugewiesen. Unter"
+msgstr "No mailbox assigned. Under"
+
+#. crm.communication.kein_zugriff_auf_dieses_postfach
+msgctxt "crm.communication.kein_zugriff_auf_dieses_postfach"
+msgid "Kein Zugriff auf dieses Postfach."
+msgstr "No access to this mailbox."
+
+#. crm.communication.keine_berechtigung_bzw_ungueltiges_formular
+msgctxt "crm.communication.keine_berechtigung_bzw_ungueltiges_formular"
+msgid "Keine Berechtigung bzw. ungültiges Formular."
+msgstr "No permission or invalid form."
+
+#. crm.communication.keine_nachrichten_in
+msgctxt "crm.communication.keine_nachrichten_in"
+msgid "Keine Nachrichten in „"
+msgstr "No messages in “"
+
+#. crm.communication.ki_generierter_inhalt
+msgctxt "crm.communication.ki_generierter_inhalt"
+msgid "KI-generierter Inhalt"
+msgstr "AI-generated content"
+
+#. crm.communication.klartext_pruefen
+msgctxt "crm.communication.klartext_pruefen"
+msgid "Klartext prüfen"
+msgstr "Check plain text"
+
+#. crm.communication.kommentar_auf_instagram_gesendet
+msgctxt "crm.communication.kommentar_auf_instagram_gesendet"
+msgid "Kommentar auf Instagram gesendet."
+msgstr "Comment sent on Instagram."
+
+#. crm.communication.kommentar_loeschen
+msgctxt "crm.communication.kommentar_loeschen"
+msgid "Kommentar löschen?"
+msgstr "Delete comment?"
+
+#. crm.communication.kommentar_senden
+msgctxt "crm.communication.kommentar_senden"
+msgid "Kommentar senden"
+msgstr "Send comment"
+
+#. crm.communication.kommentare
+msgctxt "crm.communication.kommentare"
+msgid "Kommentare"
+msgstr "Comments"
+
+#. crm.communication.kommentare_anzahl
+msgctxt "crm.communication.kommentare_anzahl"
+msgid "Kommentare (Anzahl)"
+msgstr "Comments (count)"
+
+#. crm.communication.kommentare_aus
+msgctxt "crm.communication.kommentare_aus"
+msgid "Kommentare aus"
+msgstr "Comments off"
+
+#. crm.communication.kontakt
+msgctxt "crm.communication.kontakt"
+msgid "Kontakt"
+msgstr "Contact"
+
+#. crm.communication.kontakt_2
+msgctxt "crm.communication.kontakt_2"
+msgid "Kontakt:"
+msgstr "Contact:"
+
+#. crm.communication.kontakt_anlegen_und_verknuepfen
+msgctxt "crm.communication.kontakt_anlegen_und_verknuepfen"
+msgid "Kontakt anlegen und verknüpfen"
+msgstr "Create and link contact"
+
+#. crm.communication.kontakt_bevorzugt_oben_unter_empfaenger_suchen_alternativ_per_id_e_mail
+msgctxt "crm.communication.kontakt_bevorzugt_oben_unter_empfaenger_suchen_alternativ_per_id_e_mail"
+msgid "Kontakt bevorzugt oben unter Empfänger suchen. Alternativ per ID/E-Mail:"
+msgstr "Prefer searching the contact above under recipient. Alternatively by ID/email:"
+
+#. crm.communication.kontakt_id
+msgctxt "crm.communication.kontakt_id"
+msgid "Kontakt-ID"
+msgstr "Contact ID"
+
+#. crm.communication.kontakt_id_oder_e_mail
+msgctxt "crm.communication.kontakt_id_oder_e_mail"
+msgid "Kontakt-ID oder E-Mail"
+msgstr "Contact ID or email"
+
+#. crm.communication.kontakt_loesen
+msgctxt "crm.communication.kontakt_loesen"
+msgid "Kontakt lösen"
+msgstr "Unlink contact"
+
+#. crm.communication.kontakt_oeffnen
+msgctxt "crm.communication.kontakt_oeffnen"
+msgid "Kontakt öffnen"
+msgstr "Open contact"
+
+#. crm.communication.kontakt_suchen
+msgctxt "crm.communication.kontakt_suchen"
+msgid "Kontakt suchen"
+msgstr "Search contact"
+
+#. crm.communication.kontakt_suchen_2
+msgctxt "crm.communication.kontakt_suchen_2"
+msgid "Kontakt suchen…"
+msgstr "Search contact…"
+
+#. crm.communication.kontakt_und_beleg_fuer_die_belegkette_verknuepfungen_werden_im_audit_p_a4ca4984
+msgctxt "crm.communication.kontakt_und_beleg_fuer_die_belegkette_verknuepfungen_werden_im_audit_p_a4ca4984"
+msgid "Kontakt und Beleg für die Belegkette — Verknüpfungen werden im Audit-Protokoll festgehalten."
+msgstr "Contact and voucher for the document trail — links are recorded in the audit log."
+
+#. crm.communication.kontakt_und_beleg_fuer_die_nachvollziehbarkeit_verknuepfungen_werden_a_3593c064
+msgctxt "crm.communication.kontakt_und_beleg_fuer_die_nachvollziehbarkeit_verknuepfungen_werden_a_3593c064"
+msgid "Kontakt und Beleg für die Nachvollziehbarkeit — Verknüpfungen werden auditiert (auch bei finalen Dokumenten)."
+msgstr "Contact and voucher for traceability — links are audited (also for final documents)."
+
+#. crm.communication.kontakt_verknuepfen
+msgctxt "crm.communication.kontakt_verknuepfen"
+msgid "Kontakt verknüpfen"
+msgstr "Link contact"
+
+#. crm.communication.kontakt_verknuepft
+msgctxt "crm.communication.kontakt_verknuepft"
+msgid "Kontakt verknüpft."
+msgstr "Contact linked."
+
+#. crm.communication.kontakt_waehlen
+msgctxt "crm.communication.kontakt_waehlen"
+msgid "Kontakt wählen"
+msgstr "Choose contact"
+
+#. crm.communication.kontakt_waehlen_setzt_die_e_mail_manuell_bleibt_moeglich_komma_semikol_15cea7bc
+msgctxt "crm.communication.kontakt_waehlen_setzt_die_e_mail_manuell_bleibt_moeglich_komma_semikol_15cea7bc"
+msgid "Kontakt wählen setzt die E-Mail; manuell bleibt möglich (Komma/Semikolon für mehrere)."
+msgstr "Choosing a contact sets the email; manual entry remains possible (comma/semicolon for several)."
+
+#. crm.communication.kontaktverknuepfung_entfernt
+msgctxt "crm.communication.kontaktverknuepfung_entfernt"
+msgid "Kontaktverknüpfung entfernt."
+msgstr "Contact link removed."
+
+#. crm.communication.konto
+msgctxt "crm.communication.konto"
+msgid "Konto"
+msgstr "Account"
+
+#. crm.communication.kopf
+msgctxt "crm.communication.kopf"
+msgid "Kopf"
+msgstr "Header"
+
+#. crm.communication.kursiv
+msgctxt "crm.communication.kursiv"
+msgid "Kursiv"
+msgstr "Italic"
+
+#. crm.communication.kursiv_strg_i
+msgctxt "crm.communication.kursiv_strg_i"
+msgid "Kursiv (Strg+I)"
+msgstr "Italic (Ctrl+I)"
+
+#. crm.communication.leer_betreff
+msgctxt "crm.communication.leer_betreff"
+msgid "Leer = Betreff"
+msgstr "Empty = subject"
+
+#. crm.communication.leer_firmenname
+msgctxt "crm.communication.leer_firmenname"
+msgid "Leer = Firmenname"
+msgstr "Empty = company name"
+
+#. crm.communication.legt_einen_kunden_kontakt_an_und_verknuepft_ihn_weitere_angaben_spaete_59f4946d
+msgctxt "crm.communication.legt_einen_kunden_kontakt_an_und_verknuepft_ihn_weitere_angaben_spaete_59f4946d"
+msgid "Legt einen Kunden-Kontakt an und verknüpft ihn. Weitere Angaben später unter Kontakte."
+msgstr "Creates a customer contact and links it. Further details later under Contacts."
+
+#. crm.communication.letzte_anrufe
+msgctxt "crm.communication.letzte_anrufe"
+msgid "Letzte Anrufe"
+msgstr "Recent calls"
+
+#. crm.communication.likes
+msgctxt "crm.communication.likes"
+msgid "Likes"
+msgstr "Likes"
+
+#. crm.communication.link
+msgctxt "crm.communication.link"
+msgid "Link"
+msgstr "Link"
+
+#. crm.communication.link_entfernen
+msgctxt "crm.communication.link_entfernen"
+msgid "Link entfernen"
+msgstr "Remove link"
+
+#. crm.communication.linkedin
+msgctxt "crm.communication.linkedin"
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+#. crm.communication.linkedin_bearbeiten
+msgctxt "crm.communication.linkedin_bearbeiten"
+msgid "LinkedIn bearbeiten"
+msgstr "Edit LinkedIn"
+
+#. crm.communication.linkedin_beitrag_aktualisiert
+msgctxt "crm.communication.linkedin_beitrag_aktualisiert"
+msgid "LinkedIn-Beitrag aktualisiert."
+msgstr "LinkedIn post updated."
+
+#. crm.communication.linkedin_einstellungen
+msgctxt "crm.communication.linkedin_einstellungen"
+msgid "LinkedIn-Einstellungen"
+msgstr "LinkedIn settings"
+
+#. crm.communication.linkedin_insights_and_kommentare
+msgctxt "crm.communication.linkedin_insights_and_kommentare"
+msgid "LinkedIn: Insights &amp; Kommentare"
+msgstr "LinkedIn: insights &amp; comments"
+
+#. crm.communication.linkedin_kanal_verbunden
+msgctxt "crm.communication.linkedin_kanal_verbunden"
+msgid "LinkedIn-Kanal verbunden."
+msgstr "LinkedIn channel connected."
+
+#. crm.communication.linkedin_publish_einstellungen_gespeichert
+msgctxt "crm.communication.linkedin_publish_einstellungen_gespeichert"
+msgid "LinkedIn-Publish-Einstellungen gespeichert."
+msgstr "LinkedIn publish settings saved."
+
+#. crm.communication.linkedin_verbindung_getrennt
+msgctxt "crm.communication.linkedin_verbindung_getrennt"
+msgid "LinkedIn-Verbindung getrennt."
+msgstr "LinkedIn disconnected."
+
+#. crm.communication.linksbuendig
+msgctxt "crm.communication.linksbuendig"
+msgid "Linksbündig"
+msgstr "Align left"
+
+#. crm.communication.liste
+msgctxt "crm.communication.liste"
+msgid "← Liste"
+msgstr "← List"
+
+#. crm.communication.listentitel_optional
+msgctxt "crm.communication.listentitel_optional"
+msgid "Listentitel (optional)"
+msgstr "List title (optional)"
+
+#. crm.communication.loeschen
+msgctxt "crm.communication.loeschen"
+msgid "Löschen"
+msgstr "Delete"
+
+#. crm.communication.loeschen_aus_dem_crm_nur_mit_facebook_login_pfad
+msgctxt "crm.communication.loeschen_aus_dem_crm_nur_mit_facebook_login_pfad"
+msgid "Löschen aus dem CRM nur mit Facebook-Login-Pfad."
+msgstr "Delete from CRM only with the Facebook login path."
+
+#. crm.communication.lokal_loeschen
+msgctxt "crm.communication.lokal_loeschen"
+msgid "Lokal löschen"
+msgstr "Delete locally"
+
+#. crm.communication.max_2200_zeichen_utf_16_bei_inbox_oft_in_der_app_nachbearbeitet
+msgctxt "crm.communication.max_2200_zeichen_utf_16_bei_inbox_oft_in_der_app_nachbearbeitet"
+msgid "Max. 2200 Zeichen (UTF-16). Bei Inbox oft in der App nachbearbeitet."
+msgstr "Max. 2200 characters (UTF-16). For inbox often edited further in the app."
+
+#. crm.communication.max_ca_2200_zeichen_nach_dem_posten_nicht_mehr_editierbar
+msgctxt "crm.communication.max_ca_2200_zeichen_nach_dem_posten_nicht_mehr_editierbar"
+msgid "Max. ca. 2200 Zeichen. Nach dem Posten nicht mehr editierbar."
+msgstr "Max. about 2200 characters. Not editable after posting."
+
+#. crm.communication.maximal_100_mb_auf_dem_aktuellen_hosting
+msgctxt "crm.communication.maximal_100_mb_auf_dem_aktuellen_hosting"
+msgid "Maximal 100 MB auf dem aktuellen Hosting."
+msgstr "Maximum 100 MB on the current hosting."
+
+#. crm.communication.media_id
+msgctxt "crm.communication.media_id"
+msgid "Media-ID:"
+msgstr "Media ID:"
+
+#. crm.communication.mediathek
+msgctxt "crm.communication.mediathek"
+msgid "Mediathek"
+msgstr "Mediathek"
+
+#. crm.communication.metriken_haengen_von_meta_freigabe_und_medientyp_ab_manche_werte_koenn_f6de18bb
+msgctxt "crm.communication.metriken_haengen_von_meta_freigabe_und_medientyp_ab_manche_werte_koenn_f6de18bb"
+msgid "Metriken hängen von Meta-Freigabe und Medientyp ab; manche Werte können 0 bleiben."
+msgstr "Metrics depend on Meta approval and media type; some values may stay 0."
+
+#. crm.communication.nach_entwurf_speichern_wird_die_vorschau_aktualisiert
+msgctxt "crm.communication.nach_entwurf_speichern_wird_die_vorschau_aktualisiert"
+msgid "Nach „Entwurf speichern“ wird die Vorschau aktualisiert."
+msgstr "After “Save draft” the preview updates."
+
+#. crm.communication.nachricht
+msgctxt "crm.communication.nachricht"
+msgid "Nachricht"
+msgstr "Message"
+
+#. crm.communication.nachricht_zu_gross_fuer_anhang_download
+msgctxt "crm.communication.nachricht_zu_gross_fuer_anhang_download"
+msgid "Nachricht zu groß für Anhang-Download."
+msgstr "Message too large for attachment download."
+
+#. crm.communication.nachrichten_lesen
+msgctxt "crm.communication.nachrichten_lesen"
+msgid "Nachrichten lesen …"
+msgstr "Reading messages …"
+
+#. crm.communication.name
+msgctxt "crm.communication.name"
+msgid "Name"
+msgstr "Name"
+
+#. crm.communication.name_firma_e_mail_oder_id
+msgctxt "crm.communication.name_firma_e_mail_oder_id"
+msgid "Name, Firma, E-Mail oder ID…"
+msgstr "Name, Firma, E-Mail oder ID…"
+
+#. crm.communication.neue_nachricht
+msgctxt "crm.communication.neue_nachricht"
+msgid "Neue Nachricht"
+msgstr "New message"
+
+#. crm.communication.neuen_kontakt_anlegen
+msgctxt "crm.communication.neuen_kontakt_anlegen"
+msgid "Neuen Kontakt anlegen"
+msgstr "Create new contact"
+
+#. crm.communication.neues_dokument
+msgctxt "crm.communication.neues_dokument"
+msgid "Neues Dokument"
+msgstr "New document"
+
+#. crm.communication.neues_token_erzeugen
+msgctxt "crm.communication.neues_token_erzeugen"
+msgid "neues Token erzeugen"
+msgstr "generate new token"
+
+#. crm.communication.nicht_gelistet
+msgctxt "crm.communication.nicht_gelistet"
+msgid "Nicht gelistet"
+msgstr "Unlisted"
+
+#. crm.communication.noch_keine_dokumente_legen_sie_ein_neues_dokument_an
+msgctxt "crm.communication.noch_keine_dokumente_legen_sie_ein_neues_dokument_an"
+msgid "Noch keine Dokumente. Legen Sie ein neues Dokument an."
+msgstr "No documents yet. Create a new document."
+
+#. crm.communication.noch_keine_eintraege
+msgctxt "crm.communication.noch_keine_eintraege"
+msgid "Noch keine Einträge."
+msgstr "No entries yet."
+
+#. crm.communication.noch_keine_jobs
+msgctxt "crm.communication.noch_keine_jobs"
+msgid "Noch keine Jobs."
+msgstr "No jobs yet."
+
+#. crm.communication.noch_keine_kommentare
+msgctxt "crm.communication.noch_keine_kommentare"
+msgid "Noch keine Kommentare."
+msgstr "No comments yet."
+
+#. crm.communication.noch_keine_plattform_verbunden
+msgctxt "crm.communication.noch_keine_plattform_verbunden"
+msgid "Noch keine Plattform verbunden."
+msgstr "No platform connected yet."
+
+#. crm.communication.noch_keine_social_videos
+msgctxt "crm.communication.noch_keine_social_videos"
+msgid "Noch keine Social-Videos."
+msgstr "No social videos yet."
+
+#. crm.communication.notiz
+msgctxt "crm.communication.notiz"
+msgid "Notiz"
+msgstr "Note"
+
+#. crm.communication.nummer
+msgctxt "crm.communication.nummer"
+msgid "Nummer"
+msgstr "Number"
+
+#. crm.communication.nummer_name_stichwort
+msgctxt "crm.communication.nummer_name_stichwort"
+msgid "Nummer, Name, Stichwort…"
+msgstr "Number, name, keyword…"
+
+#. crm.communication.nummer_waehlen
+msgctxt "crm.communication.nummer_waehlen"
+msgid "Nummer wählen"
+msgstr "Choose number"
+
+#. crm.communication.nummerierung
+msgctxt "crm.communication.nummerierung"
+msgid "Nummerierung"
+msgstr "Numbered list"
+
+#. crm.communication.nur_stufen_die_tiktok_fuer_dieses_konto_erlaubt
+msgctxt "crm.communication.nur_stufen_die_tiktok_fuer_dieses_konto_erlaubt"
+msgid "Nur Stufen, die TikTok für dieses Konto erlaubt."
+msgstr "Only levels that TikTok allows for this account."
+
+#. crm.communication.oeffentlich
+msgctxt "crm.communication.oeffentlich"
+msgid "Öffentlich"
+msgstr "Public"
+
+#. crm.communication.oeffnen
+msgctxt "crm.communication.oeffnen"
+msgid "Öffnen"
+msgstr "Open"
+
+#. crm.communication.ohne_betreff
+msgctxt "crm.communication.ohne_betreff"
+msgid "Ohne Betreff"
+msgstr "No subject"
+
+#. crm.communication.optional
+msgctxt "crm.communication.optional"
+msgid "optional"
+msgstr "optional"
+
+#. crm.communication.ordner_werden_per_imap_vom_provider_geladen_z_b_all_inkl
+msgctxt "crm.communication.ordner_werden_per_imap_vom_provider_geladen_z_b_all_inkl"
+msgid "Ordner werden per IMAP vom Provider geladen (z.&nbsp;B. All-Inkl)."
+msgstr "Ordner werden per IMAP vom Provider geladen (z.&nbsp;B. All-Inkl)."
+
+#. crm.communication.papierkorb
+msgctxt "crm.communication.papierkorb"
+msgid "Papierkorb"
+msgstr "Trash"
+
+#. crm.communication.php_imap_nicht_aktiv_standardordner_angezeigt
+msgctxt "crm.communication.php_imap_nicht_aktiv_standardordner_angezeigt"
+msgid "PHP-IMAP nicht aktiv — Standardordner angezeigt."
+msgstr "PHP-IMAP not active — showing default folders."
+
+#. crm.communication.plattform
+msgctxt "crm.communication.plattform"
+msgid "Plattform"
+msgstr "Platform"
+
+#. crm.communication.plays
+msgctxt "crm.communication.plays"
+msgid "Plays"
+msgstr "Plays"
+
+#. crm.communication.post
+msgctxt "crm.communication.post"
+msgid "Post:"
+msgstr "Mail:"
+
+#. crm.communication.post_darstellung_gespeichert
+msgctxt "crm.communication.post_darstellung_gespeichert"
+msgid "Post-Darstellung gespeichert."
+msgstr "Mail display saved."
+
+#. crm.communication.postausgang
+msgctxt "crm.communication.postausgang"
+msgid "Postausgang"
+msgstr "Outbox"
+
+#. crm.communication.posteingang
+msgctxt "crm.communication.posteingang"
+msgid "Posteingang"
+msgstr "Inbox"
+
+#. crm.communication.postfach
+msgctxt "crm.communication.postfach"
+msgid "Postfach"
+msgstr "Mailbox"
+
+#. crm.communication.postfach_angelegt_imap_smtp_anmeldung_geprueft
+msgctxt "crm.communication.postfach_angelegt_imap_smtp_anmeldung_geprueft"
+msgid "Postfach angelegt. IMAP/SMTP-Anmeldung geprüft."
+msgstr "Mailbox created. IMAP/SMTP login checked."
+
+#. crm.communication.postfach_angelegt_kas_imap_smtp_anmeldung_geprueft
+msgctxt "crm.communication.postfach_angelegt_kas_imap_smtp_anmeldung_geprueft"
+msgid "Postfach angelegt (KAS). IMAP/SMTP-Anmeldung geprüft."
+msgstr "Mailbox created (KAS). IMAP/SMTP login checked."
+
+#. crm.communication.postfach_geloescht
+msgctxt "crm.communication.postfach_geloescht"
+msgid "Postfach gelöscht."
+msgstr "Mailbox deleted."
+
+#. crm.communication.postfach_geloescht_x
+msgctxt "crm.communication.postfach_geloescht_x"
+msgid "Postfach gelöscht: {email}."
+msgstr "Mailbox deleted: {email}."
+
+#. crm.communication.postfach_gespeichert_imap_smtp_anmeldung_geprueft
+msgctxt "crm.communication.postfach_gespeichert_imap_smtp_anmeldung_geprueft"
+msgid "Postfach gespeichert. IMAP/SMTP-Anmeldung geprüft."
+msgstr "Mailbox saved. IMAP/SMTP login checked."
+
+#. crm.communication.postfach_neu_vom_mailserver_laden
+msgctxt "crm.communication.postfach_neu_vom_mailserver_laden"
+msgid "Postfach neu vom Mailserver laden"
+msgstr "Reload mailbox from mail server"
+
+#. crm.communication.postfach_passwort_gespeichert_sie_koennen_diese_seite_schliessen
+msgctxt "crm.communication.postfach_passwort_gespeichert_sie_koennen_diese_seite_schliessen"
+msgid "Postfach-Passwort gespeichert. Sie können diese Seite schließen."
+msgstr "Mailbox password saved. You can close this page."
+
+#. crm.communication.postfach_wird_geladen
+msgctxt "crm.communication.postfach_wird_geladen"
+msgid "Postfach wird geladen …"
+msgstr "Loading mailbox …"
+
+#. crm.communication.postfaecher_verwalten
+msgctxt "crm.communication.postfaecher_verwalten"
+msgid "Postfächer verwalten"
+msgstr "Manage mailboxes"
+
+#. crm.communication.privat
+msgctxt "crm.communication.privat"
+msgid "Privat"
+msgstr "Private"
+
+#. crm.communication.pruefen
+msgctxt "crm.communication.pruefen"
+msgid "prüfen."
+msgstr "check."
+
+#. crm.communication.publish_jobs
+msgctxt "crm.communication.publish_jobs"
+msgid "Publish-Jobs"
+msgstr "Publish jobs"
+
+#. crm.communication.rechtsbuendig
+msgctxt "crm.communication.rechtsbuendig"
+msgid "Rechtsbündig"
+msgstr "Align right"
+
+#. crm.communication.rechtschreibung_languagetool
+msgctxt "crm.communication.rechtschreibung_languagetool"
+msgid "Rechtschreibung (LanguageTool)"
+msgstr "Spelling (LanguageTool)"
+
+#. crm.communication.reichweite
+msgctxt "crm.communication.reichweite"
+msgid "Reichweite"
+msgstr "Reach"
+
+#. crm.communication.richtung
+msgctxt "crm.communication.richtung"
+msgid "Richtung"
+msgstr "Direction"
+
+#. crm.communication.rueckgaengig
+msgctxt "crm.communication.rueckgaengig"
+msgid "Rückgängig"
+msgstr "Undo"
+
+#. crm.communication.rueckgaengig_strg_z
+msgctxt "crm.communication.rueckgaengig_strg_z"
+msgid "Rückgängig (Strg+Z)"
+msgstr "Undo (Ctrl+Z)"
+
+#. crm.communication.schlussabsatz
+msgctxt "crm.communication.schlussabsatz"
+msgid "Schlussabsatz"
+msgstr "Closing paragraph"
+
+#. crm.communication.schriftart
+msgctxt "crm.communication.schriftart"
+msgid "Schriftart"
+msgstr "Font"
+
+#. crm.communication.schriftgroesse
+msgctxt "crm.communication.schriftgroesse"
+msgid "Schriftgröße"
+msgstr "Font size"
+
+#. crm.communication.senden
+msgctxt "crm.communication.senden"
+msgid "Senden"
+msgstr "Send"
+
+#. crm.communication.shares
+msgctxt "crm.communication.shares"
+msgid "Shares"
+msgstr "Shares"
+
+#. crm.communication.sichtbarkeit
+msgctxt "crm.communication.sichtbarkeit"
+msgid "Sichtbarkeit"
+msgstr "Visibility"
+
+#. crm.communication.sip_linphone
+msgctxt "crm.communication.sip_linphone"
+msgid "sip: (Linphone)"
+msgstr "sip: (Linphone)"
+
+#. crm.communication.social_video
+msgctxt "crm.communication.social_video"
+msgid "Social-Video"
+msgstr "Social video"
+
+#. crm.communication.sortierung_umschalten
+msgctxt "crm.communication.sortierung_umschalten"
+msgid "Sortierung umschalten"
+msgstr "Toggle sort"
+
+#. crm.communication.spalte
+msgctxt "crm.communication.spalte"
+msgid "Spalte"
+msgstr "Column"
+
+#. crm.communication.spalte_hinzufuegen
+msgctxt "crm.communication.spalte_hinzufuegen"
+msgid "Spalte hinzufügen"
+msgstr "Add column"
+
+#. crm.communication.spam
+msgctxt "crm.communication.spam"
+msgid "Spam"
+msgstr "Spam"
+
+#. crm.communication.speichern
+msgctxt "crm.communication.speichern"
+msgid "Speichern"
+msgstr "Save"
+
+#. crm.communication.standard_aus_briefpapier_einstellungen_mehrzeilig_moeglich
+msgctxt "crm.communication.standard_aus_briefpapier_einstellungen_mehrzeilig_moeglich"
+msgid "Standard aus Briefpapier-Einstellungen · Mehrzeilig möglich"
+msgstr "Default from letterhead settings · multi-line possible"
+
+#. crm.communication.status
+msgctxt "crm.communication.status"
+msgid "Status"
+msgstr "Status"
+
+#. crm.communication.status_ohne_live_verbindung_zum_mailserver_zugangsdaten_in_den_einstel_5d5ead97
+msgctxt "crm.communication.status_ohne_live_verbindung_zum_mailserver_zugangsdaten_in_den_einstel_5d5ead97"
+msgid "Status ohne Live-Verbindung zum Mailserver (Zugangsdaten in den Einstellungen). Fremde Webmailer werden nicht eingebunden."
+msgstr "Status without a live mail server connection (credentials in settings). Third-party webmail is not embedded."
+
+#. crm.communication.stitch_aus
+msgctxt "crm.communication.stitch_aus"
+msgid "Stitch aus"
+msgstr "Stitch off"
+
+#. crm.communication.suche_betreff_adresse_vorschau
+msgctxt "crm.communication.suche_betreff_adresse_vorschau"
+msgid "Suche (Betreff, Adresse, Vorschau)"
+msgstr "Search (subject, address, preview)"
+
+#. crm.communication.suchen
+msgctxt "crm.communication.suchen"
+msgid "Suchen"
+msgstr "Search"
+
+#. crm.communication.tabelle
+msgctxt "crm.communication.tabelle"
+msgid "Tabelle"
+msgstr "Table"
+
+#. crm.communication.tabelle_einfuegen
+msgctxt "crm.communication.tabelle_einfuegen"
+msgid "Tabelle einfügen"
+msgstr "Insert table"
+
+#. crm.communication.tabelle_loeschen
+msgctxt "crm.communication.tabelle_loeschen"
+msgid "Tabelle löschen"
+msgstr "Delete table"
+
+#. crm.communication.tags_komma_getrennt_optional
+msgctxt "crm.communication.tags_komma_getrennt_optional"
+msgid "Tags (Komma-getrennt, optional)"
+msgstr "Tags (comma-separated, optional)"
+
+#. crm.communication.tel
+msgctxt "crm.communication.tel"
+msgid "tel:"
+msgstr "tel:"
+
+#. crm.communication.telefon
+msgctxt "crm.communication.telefon"
+msgid "Telefon"
+msgstr "Phone"
+
+#. crm.communication.text
+msgctxt "crm.communication.text"
+msgid "Text"
+msgstr "Text"
+
+#. crm.communication.text_assist
+msgctxt "crm.communication.text_assist"
+msgid "Text-Assist"
+msgstr "Text assist"
+
+#. crm.communication.text_assist_einstellungen_gespeichert
+msgctxt "crm.communication.text_assist_einstellungen_gespeichert"
+msgid "Text-Assist-Einstellungen gespeichert."
+msgstr "Text assist settings saved."
+
+#. crm.communication.text_assist_ist_aus_admin_einstellungen_briefpapier_text_assist
+msgctxt "crm.communication.text_assist_ist_aus_admin_einstellungen_briefpapier_text_assist"
+msgid "Text-Assist ist aus. Admin: Einstellungen → Briefpapier → Text-Assist."
+msgstr "Text assist is off. Admin: Settings → Letterhead → Text assist."
+
+#. crm.communication.text_tiptap
+msgctxt "crm.communication.text_tiptap"
+msgid "Text (TipTap)"
+msgstr "Text (TipTap)"
+
+#. crm.communication.textbausteine
+msgctxt "crm.communication.textbausteine"
+msgid "Textbausteine"
+msgstr "Text snippets"
+
+#. crm.communication.textfarbe
+msgctxt "crm.communication.textfarbe"
+msgid "Textfarbe"
+msgstr "Text color"
+
+#. crm.communication.textformatierung
+msgctxt "crm.communication.textformatierung"
+msgid "Textformatierung"
+msgstr "Text formatting"
+
+#. crm.communication.textzeile_unter_dem_brief_das_bild_kommt_nur_aus_ihrer_aktiven_untersc_ffe99296
+msgctxt "crm.communication.textzeile_unter_dem_brief_das_bild_kommt_nur_aus_ihrer_aktiven_untersc_ffe99296"
+msgid "Textzeile unter dem Brief. Das Bild kommt nur aus Ihrer aktiven Unterschrift am eigenen Kontakt — keine Auswahl fremder Signaturen, kein QES."
+msgstr "Text line under the letter. The image comes only from your active signature on your own contact — no other signatures, no QES."
+
+#. crm.communication.tiktok
+msgctxt "crm.communication.tiktok"
+msgid "TikTok"
+msgstr "TikTok"
+
+#. crm.communication.tiktok_einstellungen
+msgctxt "crm.communication.tiktok_einstellungen"
+msgid "TikTok-Einstellungen"
+msgstr "TikTok settings"
+
+#. crm.communication.tiktok_insights
+msgctxt "crm.communication.tiktok_insights"
+msgid "TikTok: Insights"
+msgstr "TikTok: insights"
+
+#. crm.communication.tiktok_konto_verbunden
+msgctxt "crm.communication.tiktok_konto_verbunden"
+msgid "TikTok-Konto verbunden."
+msgstr "TikTok account connected."
+
+#. crm.communication.tiktok_publish_einstellungen_gespeichert
+msgctxt "crm.communication.tiktok_publish_einstellungen_gespeichert"
+msgid "TikTok-Publish-Einstellungen gespeichert."
+msgstr "TikTok publish settings saved."
+
+#. crm.communication.tiktok_verbindung_getrennt
+msgctxt "crm.communication.tiktok_verbindung_getrennt"
+msgid "TikTok-Verbindung getrennt."
+msgstr "TikTok disconnected."
+
+#. crm.communication.tippen_und_treffer_anklicken_oder_id_e_mail_direkt_eingeben_und_verknuepfen
+msgctxt "crm.communication.tippen_und_treffer_anklicken_oder_id_e_mail_direkt_eingeben_und_verknuepfen"
+msgid "Tippen und Treffer anklicken — oder ID/E-Mail direkt eingeben und verknüpfen."
+msgstr "Type and click a match — or enter ID/email directly and link."
+
+#. crm.communication.titel
+msgctxt "crm.communication.titel"
+msgid "Titel"
+msgstr "Title"
+
+#. crm.communication.titel_2
+msgctxt "crm.communication.titel_2"
+msgid "Titel *"
+msgstr "Title *"
+
+#. crm.communication.titel_betreff
+msgctxt "crm.communication.titel_betreff"
+msgid "Titel / Betreff"
+msgstr "Title / subject"
+
+#. crm.communication.titel_caption
+msgctxt "crm.communication.titel_caption"
+msgid "Titel / Caption"
+msgstr "Title / caption"
+
+#. crm.communication.typ
+msgctxt "crm.communication.typ"
+msgid "Typ"
+msgstr "Type"
+
+#. crm.communication.uebernehmen
+msgctxt "crm.communication.uebernehmen"
+msgid "Übernehmen"
+msgstr "Apply"
+
+#. crm.communication.ungueltiger_oauth_state_bitte_erneut_verbinden
+msgctxt "crm.communication.ungueltiger_oauth_state_bitte_erneut_verbinden"
+msgid "Ungültiger OAuth-State. Bitte erneut verbinden."
+msgstr "Invalid OAuth state. Please connect again."
+
+#. crm.communication.ungueltiges_formular_csrf
+msgctxt "crm.communication.ungueltiges_formular_csrf"
+msgid "Ungültiges Formular (CSRF)."
+msgstr "Invalid form (CSRF)."
+
+#. crm.communication.unten_aktivieren
+msgctxt "crm.communication.unten_aktivieren"
+msgid " Unten aktivieren."
+msgstr " Enable below."
+
+#. crm.communication.unternehmensseite_nur_mp4_min_75_kb_planung_erfolgt_im_crm_kein_native_0351f511
+msgctxt "crm.communication.unternehmensseite_nur_mp4_min_75_kb_planung_erfolgt_im_crm_kein_native_0351f511"
+msgid "Unternehmensseite · nur MP4 · min. 75 KB. Planung erfolgt im CRM (kein natives LinkedIn-Schedule)."
+msgstr "Company page · MP4 only · min. 75 KB. Scheduling is done in the CRM (no native LinkedIn schedule)."
+
+#. crm.communication.unterschrift_name
+msgctxt "crm.communication.unterschrift_name"
+msgid "Unterschrift / Name"
+msgstr "Signature / name"
+
+#. crm.communication.unterstreichen
+msgctxt "crm.communication.unterstreichen"
+msgid "Unterstreichen"
+msgstr "Underline"
+
+#. crm.communication.verbindung_zum_mailserver
+msgctxt "crm.communication.verbindung_zum_mailserver"
+msgid "Verbindung zum Mailserver …"
+msgstr "Connecting to mail server …"
+
+#. crm.communication.verknuepft
+msgctxt "crm.communication.verknuepft"
+msgid "Verknüpft:"
+msgstr "Linked:"
+
+#. crm.communication.verknuepfung_loesen
+msgctxt "crm.communication.verknuepfung_loesen"
+msgid "Verknüpfung lösen"
+msgstr "Remove link"
+
+#. crm.communication.version
+msgctxt "crm.communication.version"
+msgid "Version"
+msgstr "Version"
+
+#. crm.communication.versionshistorie
+msgctxt "crm.communication.versionshistorie"
+msgid "Versionshistorie"
+msgstr "Version history"
+
+#. crm.communication.video_auf_youtube_geloescht
+msgctxt "crm.communication.video_auf_youtube_geloescht"
+msgid "Video auf YouTube gelöscht."
+msgstr "Video deleted on YouTube."
+
+#. crm.communication.video_hochgeladen
+msgctxt "crm.communication.video_hochgeladen"
+msgid "Video hochgeladen."
+msgstr "Video uploaded."
+
+#. crm.communication.video_in_bibliothek_gespeichert
+msgctxt "crm.communication.video_in_bibliothek_gespeichert"
+msgid "Video in Bibliothek gespeichert."
+msgstr "Video saved in library."
+
+#. crm.communication.video_lokal_geloescht
+msgctxt "crm.communication.video_lokal_geloescht"
+msgid "Video lokal gelöscht."
+msgstr "Video deleted locally."
+
+#. crm.communication.video_lokal_loeschen
+msgctxt "crm.communication.video_lokal_loeschen"
+msgid "Video lokal löschen?"
+msgstr "Delete video locally?"
+
+#. crm.communication.video_nicht_gefunden
+msgctxt "crm.communication.video_nicht_gefunden"
+msgid "Video nicht gefunden."
+msgstr "Video not found."
+
+#. crm.communication.video_views
+msgctxt "crm.communication.video_views"
+msgid "Video-Views"
+msgstr "Video views"
+
+#. crm.communication.video_views_nur_bei_ugcpost_urn_und_daten_lt_6_monate_likes_kommentare_61f19260
+msgctxt "crm.communication.video_views_nur_bei_ugcpost_urn_und_daten_lt_6_monate_likes_kommentare_61f19260"
+msgid "Video-Views nur bei ugcPost-URN und Daten &lt; 6 Monate. Likes/Kommentare über Social Actions."
+msgstr "Video views only for ugcPost URN and data &lt; 6 months. Likes/comments via social actions."
+
+#. crm.communication.video_wirklich_auf_youtube_loeschen
+msgctxt "crm.communication.video_wirklich_auf_youtube_loeschen"
+msgid "Video wirklich auf YouTube löschen?"
+msgstr "Really delete the video on YouTube?"
+
+#. crm.communication.videotitel
+msgctxt "crm.communication.videotitel"
+msgid "Videotitel *"
+msgstr "Video title *"
+
+#. crm.communication.views
+msgctxt "crm.communication.views"
+msgid "Views"
+msgstr "Views"
+
+#. crm.communication.volle_breite
+msgctxt "crm.communication.volle_breite"
+msgid "Volle Breite"
+msgstr "Full width"
+
+#. crm.communication.von_postfach
+msgctxt "crm.communication.von_postfach"
+msgid "Von (Postfach)"
+msgstr "From (mailbox)"
+
+#. crm.communication.vorlage_uebernehmen
+msgctxt "crm.communication.vorlage_uebernehmen"
+msgid "Vorlage übernehmen …"
+msgstr "Apply template …"
+
+#. crm.communication.vorschau_neuem_tab
+msgctxt "crm.communication.vorschau_neuem_tab"
+msgid "Vorschau neuem Tab"
+msgstr "Preview in new tab"
+
+#. crm.communication.vorschlag
+msgctxt "crm.communication.vorschlag"
+msgid "Vorschlag:"
+msgstr "Suggestion:"
+
+#. crm.communication.vorschlag_uebernehmen
+msgctxt "crm.communication.vorschlag_uebernehmen"
+msgid "Vorschlag übernehmen"
+msgstr "Apply suggestion"
+
+#. crm.communication.waehlen
+msgctxt "crm.communication.waehlen"
+msgid "— wählen —"
+msgstr "— select —"
+
+#. crm.communication.waehlen_sie_ein_postfach_ordner_und_nachrichten_laden_danach_per_imap
+msgctxt "crm.communication.waehlen_sie_ein_postfach_ordner_und_nachrichten_laden_danach_per_imap"
+msgid "Wählen Sie ein Postfach — Ordner und Nachrichten laden danach per IMAP."
+msgstr "Wählen Sie ein Postfach — Ordner und Nachrichten laden danach per IMAP."
+
+#. crm.communication.wahl_schema_softphone
+msgctxt "crm.communication.wahl_schema_softphone"
+msgid "Wahl-Schema (Softphone)"
+msgstr "Dial scheme (softphone)"
+
+#. crm.communication.wann
+msgctxt "crm.communication.wann"
+msgid "Wann"
+msgstr "When"
+
+#. crm.communication.watch_time
+msgctxt "crm.communication.watch_time"
+msgid "Watch-Time"
+msgstr "Watch time"
+
+#. crm.communication.weiterleiten
+msgctxt "crm.communication.weiterleiten"
+msgid "Weiterleiten"
+msgstr "Forward"
+
+#. crm.communication.wiederholen
+msgctxt "crm.communication.wiederholen"
+msgid "Wiederholen"
+msgstr "Redo"
+
+#. crm.communication.wiederholen_strg_y
+msgctxt "crm.communication.wiederholen_strg_y"
+msgid "Wiederholen (Strg+Y)"
+msgstr "Redo (Ctrl+Y)"
+
+#. crm.communication.youtube
+msgctxt "crm.communication.youtube"
+msgid "YouTube"
+msgstr "YouTube"
+
+#. crm.communication.youtube_bearbeiten
+msgctxt "crm.communication.youtube_bearbeiten"
+msgid "YouTube bearbeiten"
+msgstr "Edit YouTube"
+
+#. crm.communication.youtube_einstellungen
+msgctxt "crm.communication.youtube_einstellungen"
+msgid "YouTube-Einstellungen"
+msgstr "YouTube settings"
+
+#. crm.communication.youtube_id
+msgctxt "crm.communication.youtube_id"
+msgid "YouTube-ID:"
+msgstr "YouTube ID:"
+
+#. crm.communication.youtube_kanal_verbunden
+msgctxt "crm.communication.youtube_kanal_verbunden"
+msgid "YouTube-Kanal verbunden."
+msgstr "YouTube channel connected."
+
+#. crm.communication.youtube_metadaten_aktualisiert
+msgctxt "crm.communication.youtube_metadaten_aktualisiert"
+msgid "YouTube-Metadaten aktualisiert."
+msgstr "YouTube metadata updated."
+
+#. crm.communication.youtube_nur_vor_erstveroeffentlichung_video_bleibt_bis_dahin_privat
+msgctxt "crm.communication.youtube_nur_vor_erstveroeffentlichung_video_bleibt_bis_dahin_privat"
+msgid "YouTube: nur vor Erstveröffentlichung, Video bleibt bis dahin privat."
+msgstr "YouTube: only before first publication; the video stays private until then."
+
+#. crm.communication.youtube_publish_einstellungen_gespeichert
+msgctxt "crm.communication.youtube_publish_einstellungen_gespeichert"
+msgid "YouTube-Publish-Einstellungen gespeichert."
+msgstr "YouTube publish settings saved."
+
+#. crm.communication.youtube_verbindung_getrennt
+msgctxt "crm.communication.youtube_verbindung_getrennt"
+msgid "YouTube-Verbindung getrennt."
+msgstr "YouTube disconnected."
+
+#. crm.communication.z_b_42_oder_re_2026_001
+msgctxt "crm.communication.z_b_42_oder_re_2026_001"
+msgid "z. B. 42 oder RE-2026-001"
+msgstr "e.g. 42 or RE-2026-001"
+
+#. crm.communication.z_b_rechnung_kunde
+msgctxt "crm.communication.z_b_rechnung_kunde"
+msgid "z. B. Rechnung, kunde@…"
+msgstr "e.g. invoice, customer@…"
+
+#. crm.communication.zeile
+msgctxt "crm.communication.zeile"
+msgid "Zeile"
+msgstr "Row"
+
+#. crm.communication.zeile_hinzufuegen
+msgctxt "crm.communication.zeile_hinzufuegen"
+msgid "Zeile hinzufügen"
+msgstr "Add row"
+
+#. crm.communication.zeilen_eine_pro_zeile
+msgctxt "crm.communication.zeilen_eine_pro_zeile"
+msgid "Zeilen (eine pro Zeile)"
+msgstr "Lines (one per line)"
+
+#. crm.communication.zeit
+msgctxt "crm.communication.zeit"
+msgid "Zeit"
+msgstr "Time"
+
+#. crm.communication.zentriert
+msgctxt "crm.communication.zentriert"
+msgid "Zentriert"
+msgstr "Align center"
+
+#. crm.communication.zuerst_entwurf_speichern
+msgctxt "crm.communication.zuerst_entwurf_speichern"
+msgid "Zuerst Entwurf speichern"
+msgstr "Save draft first"
+
+#. crm.communication.zuerst_instagram_in_den_einstellungen_verbinden
+msgctxt "crm.communication.zuerst_instagram_in_den_einstellungen_verbinden"
+msgid "Zuerst Instagram in den Einstellungen verbinden."
+msgstr "Connect Instagram in settings first."
+
+#. crm.communication.zuerst_kontakt_waehlen
+msgctxt "crm.communication.zuerst_kontakt_waehlen"
+msgid "Zuerst Kontakt wählen…"
+msgstr "Choose a contact first…"
+
+#. crm.communication.zuerst_linkedin_in_den_einstellungen_verbinden
+msgctxt "crm.communication.zuerst_linkedin_in_den_einstellungen_verbinden"
+msgid "Zuerst LinkedIn in den Einstellungen verbinden."
+msgstr "Connect LinkedIn in settings first."
+
+#. crm.communication.zuerst_tiktok_in_den_einstellungen_verbinden
+msgctxt "crm.communication.zuerst_tiktok_in_den_einstellungen_verbinden"
+msgid "Zuerst TikTok in den Einstellungen verbinden."
+msgstr "Connect TikTok in settings first."
+
+#. crm.communication.zuerst_youtube_in_den_einstellungen_verbinden
+msgctxt "crm.communication.zuerst_youtube_in_den_einstellungen_verbinden"
+msgid "Zuerst YouTube in den Einstellungen verbinden."
+msgstr "Connect YouTube in settings first."
+
+#. crm.communication.zuletzt
+msgctxt "crm.communication.zuletzt"
+msgid "Zuletzt:"
+msgstr "Last:"
+
+#. crm.communication.zurueck_zu_social_video
+msgctxt "crm.communication.zurueck_zu_social_video"
+msgid "Zurück zu Social-Video"
+msgstr "Back to social video"
+
+#. crm.communication.zurueck_zu_x
+msgctxt "crm.communication.zurueck_zu_x"
+msgid "Zurück zu {name}"
+msgstr "Back to {name}"
+
+#. crm.communication.zurueck_zur_liste
+msgctxt "crm.communication.zurueck_zur_liste"
+msgid "Zurück zur Liste"
+msgstr "Back to list"
+
+#. crm.communication.zurueck_zur_postfach_liste
+msgctxt "crm.communication.zurueck_zur_postfach_liste"
+msgid "Zurück zur Postfach-Liste"
+msgstr "Back to mailbox list"
+
+#. crm.communication.zuruecksetzen
+msgctxt "crm.communication.zuruecksetzen"
+msgid "Zurücksetzen"
+msgstr "Reset"
+
+#. crm.communication.zuschauer
+msgctxt "crm.communication.zuschauer"
+msgid "Zuschauer"
+msgstr "Viewers"
+
 #. crm.contacts.access.after_save
 msgctxt "crm.contacts.access.after_save"
 msgid "Einladungen gehen nach dem Speichern an die Kontakt-E-Mail."

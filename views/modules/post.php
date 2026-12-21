@@ -91,17 +91,16 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
   <?php View::render('partials/flash', ['flash' => $flash ?? null]); ?>
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">E-Mail-Postfächer</h1>
+      <h1 class="dg-page-title"><?= CommunicationUiText::e('E-Mail-Postfächer') ?></h1>
       <p class="dg-lead"><?= $postListMode
-          ? 'Wählen Sie ein Postfach — Ordner und Nachrichten laden danach per IMAP.'
-          : 'Ordner werden per IMAP vom Provider geladen (z.&nbsp;B. All-Inkl).' ?></p>
+          ? CommunicationUiText::shown('Wählen Sie ein Postfach — Ordner und Nachrichten laden danach per IMAP.') : CommunicationUiText::shown('Ordner werden per IMAP vom Provider geladen (z.&nbsp;B. All-Inkl).') ?></p>
     </div>
     <div class="dg-page-header__actions">
       <?php if ($postMailboxes !== [] && $postSendableMailboxes !== []) : ?>
-        <a class="dg-button dg-button--primary" href="/app?page=post&amp;compose=1<?= $postMailboxFilter > 0 ? '&amp;mailbox=' . (int) $postMailboxFilter : '' ?>">Neue Nachricht</a>
+        <a class="dg-button dg-button--primary" href="/app?page=post&amp;compose=1<?= $postMailboxFilter > 0 ? '&amp;mailbox=' . (int) $postMailboxFilter : '' ?>"><?= CommunicationUiText::e('Neue Nachricht') ?></a>
       <?php endif; ?>
       <?php if (RoleResolver::isAdmin($user)) : ?>
-        <a class="dg-button" href="/app?page=einstellungen&amp;tab=postfaecher">Postfächer verwalten</a>
+        <a class="dg-button" href="/app?page=einstellungen&amp;tab=postfaecher"><?= CommunicationUiText::e('Postfächer verwalten') ?></a>
       <?php endif; ?>
       <?php if ($postUnreadCount > 0) : ?>
         <span class="dg-badge"><?= (int) $postUnreadCount ?> ungelesen</span>
@@ -111,7 +110,7 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
 
   <?php if ($postMailboxes === []) : ?>
     <div class="dg-panel">
-      <p class="dg-lead">Kein Postfach zugewiesen. Unter <a href="/app?page=einstellungen&tab=postfaecher">Einstellungen → Postfächer</a> Google, Legacy oder weitere Adressen anlegen.</p>
+      <p class="dg-lead"><?= CommunicationUiText::e('Kein Postfach zugewiesen. Unter') ?> <a href="/app?page=einstellungen&tab=postfaecher"><?= CommunicationUiText::e('Einstellungen → Postfächer') ?></a> <?= CommunicationUiText::e('Google, Legacy oder weitere Adressen anlegen.') ?></p>
     </div>
   <?php else : ?>
   <?php if (!$postCompose && $postMessage === null) : ?>
@@ -122,15 +121,15 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
     <?php endif; ?>
     <div class="dg-form-grid" style="align-items:end">
       <label class="dg-field dg-field--wide">
-        <span>Suche (Betreff, Adresse, Vorschau)</span>
-        <input type="search" name="q" value="<?= View::escape($postSearchQuery) ?>" placeholder="z. B. Rechnung, kunde@…">
+        <span><?= CommunicationUiText::e('Suche (Betreff, Adresse, Vorschau)') ?></span>
+        <input type="search" name="q" value="<?= View::escape($postSearchQuery) ?>" placeholder="<?= CommunicationUiText::e('z. B. Rechnung, kunde@…') ?>">
       </label>
       <label class="dg-field">
-        <span>Kontakt-ID</span>
-        <input type="number" name="contact" min="1" value="<?= $postSearchContactId > 0 ? (int) $postSearchContactId : '' ?>" placeholder="optional">
+        <span><?= CommunicationUiText::e('Kontakt-ID') ?></span>
+        <input type="number" name="contact" min="1" value="<?= $postSearchContactId > 0 ? (int) $postSearchContactId : '' ?>" placeholder="<?= CommunicationUiText::e('optional') ?>">
       </label>
       <div class="dg-form-actions dg-mt-0 dg-mb-0">
-        <button type="submit" class="dg-button dg-button--primary">Suchen</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Suchen') ?></button>
         <?php if ($postSearchMode) : ?>
           <a class="dg-button" href="<?= View::escape($postMailboxFilter > 0 ? $postFolderQuery($postMailboxFilter, $postFolder) : '/app?page=post') ?>">Zurücksetzen</a>
         <?php endif; ?>
@@ -156,24 +155,24 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
               <?= View::escape((string) $card['status_label']) ?>
             </span>
             <?php if (!empty($card['last_activity'])) : ?>
-              <span class="dg-mailbox-card__activity">Zuletzt: <?= View::escape(View::formatDateTimeLabel((string) $card['last_activity'])) ?></span>
+              <span class="dg-mailbox-card__activity"><?= CommunicationUiText::e('Zuletzt:') ?> <?= View::escape(View::formatDateTimeLabel((string) $card['last_activity'])) ?></span>
             <?php endif; ?>
           </div>
-          <span class="dg-mailbox-card__cta">Öffnen</span>
+          <span class="dg-mailbox-card__cta"><?= CommunicationUiText::e('Öffnen') ?></span>
         </a>
       <?php endforeach; ?>
     </div>
-    <p class="dg-field-hint dg-mt-3">Status ohne Live-Verbindung zum Mailserver (Zugangsdaten in den Einstellungen). Fremde Webmailer werden nicht eingebunden.</p>
+    <p class="dg-field-hint dg-mt-3"><?= CommunicationUiText::e('Status ohne Live-Verbindung zum Mailserver (Zugangsdaten in den Einstellungen). Fremde Webmailer werden nicht eingebunden.') ?></p>
   <?php elseif ($postCompose) : ?>
     <?php View::partial('partials/back-nav', [
         'href' => $postMailboxFilter > 0
             ? $postFolderQuery($postMailboxFilter, $postFolder)
             : '/app?page=post',
-        'label' => $postMailboxFilter > 0 ? ('Zurück zu ' . $postFolderLabel) : 'Zurück zur Postfach-Liste',
+        'label' => $postMailboxFilter > 0 ? CommunicationUiText::message('Zurück zu ' . $postFolderLabel) : CommunicationUiText::shown('Zurück zur Postfach-Liste'),
     ]); ?>
     <?php if ($postSendableMailboxes === []) : ?>
       <div class="dg-panel">
-        <p class="dg-lead">Kein Postfach mit Senderecht. Unter <a href="/app?page=einstellungen&amp;tab=postfaecher">Einstellungen → Postfächer</a> prüfen.</p>
+        <p class="dg-lead"><?= CommunicationUiText::e('Kein Postfach mit Senderecht. Unter') ?> <a href="/app?page=einstellungen&amp;tab=postfaecher"><?= CommunicationUiText::e('Einstellungen → Postfächer') ?></a> <?= CommunicationUiText::e('prüfen.') ?></p>
       </div>
     <?php else : ?>
     <?php
@@ -199,9 +198,9 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
       <h2 class="dg-subsection-title"><?= View::escape($postComposeTitle) ?></h2>
       <div class="dg-form-grid">
         <label class="dg-field dg-field--wide">
-          <span>Von (Postfach)</span>
+          <span><?= CommunicationUiText::e('Von (Postfach)') ?></span>
           <select name="mailbox_id" required>
-            <option value="">— wählen —</option>
+            <option value=""><?= CommunicationUiText::e('— wählen —') ?></option>
             <?php foreach ($postSendableMailboxes as $box) : ?>
               <option value="<?= (int) $box['id'] ?>"<?= (string) $postComposeForm['mailbox_id'] === (string) $box['id'] ? ' selected' : '' ?>>
                 <?= View::escape((string) ($box['name'] ?? $box['email_address'])) ?> &lt;<?= View::escape((string) $box['email_address']) ?>&gt;
@@ -210,21 +209,21 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
           </select>
         </label>
         <div class="dg-field dg-field--wide">
-          <span>An (Kontakt oder manuell)</span>
-          <input type="search" id="dg-post-contact-search" placeholder="Kontakt suchen…" autocomplete="off">
+          <span><?= CommunicationUiText::e('An (Kontakt oder manuell)') ?></span>
+          <input type="search" id="dg-post-contact-search" placeholder="<?= CommunicationUiText::e('Kontakt suchen…') ?>" autocomplete="off">
           <div id="dg-post-contact-results" class="dg-voucher-contact-results" hidden></div>
-          <input type="text" name="to" id="dg-post-to" required value="<?= View::escape($postComposeForm['to']) ?>" placeholder="empfaenger@example.de" autocomplete="email">
-          <span class="dg-field-hint">Kontakt wählen setzt die E-Mail; manuell bleibt möglich (Komma/Semikolon für mehrere).</span>
+          <input type="text" name="to" id="dg-post-to" required value="<?= View::escape($postComposeForm['to']) ?>" placeholder="<?= CommunicationUiText::e('empfaenger@example.de') ?>" autocomplete="email">
+          <span class="dg-field-hint"><?= CommunicationUiText::e('Kontakt wählen setzt die E-Mail; manuell bleibt möglich (Komma/Semikolon für mehrere).') ?></span>
         </div>
         <label class="dg-field dg-field--wide">
-          <span>Betreff</span>
+          <span><?= CommunicationUiText::e('Betreff') ?></span>
           <input type="text" name="subject" required value="<?= View::escape($postComposeForm['subject']) ?>">
         </label>
         <div class="dg-field dg-field--wide dg-post-compose-phrases">
-          <span>Textbausteine</span>
+          <span><?= CommunicationUiText::e('Textbausteine') ?></span>
           <div class="dg-post-compose-phrases__row">
             <label class="dg-field">
-              <span>Begrüßung</span>
+              <span><?= CommunicationUiText::e('Begrüßung') ?></span>
               <select id="dg-post-greeting">
                 <?php foreach ($postGreetings as $g) : ?>
                   <option value="<?= View::escape($g['id']) ?>" data-text="<?= View::escape($g['text']) ?>"><?= View::escape($g['label']) ?></option>
@@ -232,7 +231,7 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
               </select>
             </label>
             <label class="dg-field">
-              <span>Schlussabsatz</span>
+              <span><?= CommunicationUiText::e('Schlussabsatz') ?></span>
               <select id="dg-post-closing">
                 <?php foreach ($postClosings as $c) : ?>
                   <option value="<?= View::escape($c['id']) ?>" data-text="<?= View::escape($c['text']) ?>"><?= View::escape($c['label']) ?></option>
@@ -240,7 +239,7 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
               </select>
             </label>
             <label class="dg-field">
-              <span>Grußformel</span>
+              <span><?= CommunicationUiText::e('Grußformel') ?></span>
               <select id="dg-post-signature">
                 <?php foreach ($postSignatures as $s) : ?>
                   <option value="<?= View::escape($s['id']) ?>" data-text="<?= View::escape($s['text']) ?>"><?= View::escape($s['label']) ?></option>
@@ -250,47 +249,47 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
           </div>
           <dialog id="dg-post-closing-custom-dialog" class="dg-post-closing-dialog">
             <form method="dialog" class="dg-form">
-              <h3 class="dg-subsection-title">Eigener Schlussabsatz</h3>
+              <h3 class="dg-subsection-title"><?= CommunicationUiText::e('Eigener Schlussabsatz') ?></h3>
               <label class="dg-field dg-field--wide">
-                <span>Ihr Text</span>
+                <span><?= CommunicationUiText::e('Ihr Text') ?></span>
                 <textarea id="dg-post-closing-custom" rows="5" placeholder="Eigenen Schlussabsatz eingeben…"></textarea>
               </label>
               <div class="dg-form-actions">
-                <button type="submit" value="ok" class="dg-button dg-button--primary">Übernehmen</button>
-                <button type="submit" value="cancel" class="dg-button">Abbrechen</button>
+                <button type="submit" value="ok" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Übernehmen') ?></button>
+                <button type="submit" value="cancel" class="dg-button"><?= CommunicationUiText::e('Abbrechen') ?></button>
               </div>
             </form>
           </dialog>
-          <button type="button" class="dg-button" id="dg-post-apply-phrases">Bausteine in Nachricht übernehmen</button>
+          <button type="button" class="dg-button" id="dg-post-apply-phrases"><?= CommunicationUiText::e('Bausteine in Nachricht übernehmen') ?></button>
         </div>
         <label class="dg-field dg-field--wide">
-          <span>Nachricht</span>
+          <span><?= CommunicationUiText::e('Nachricht') ?></span>
           <textarea name="body" id="dg-post-body" rows="14" required><?= View::escape($postDefaultBody) ?></textarea>
         </label>
         <div class="dg-field dg-field--wide">
-          <span>CRM-Belege anhängen</span>
+          <span><?= CommunicationUiText::e('CRM-Belege anhängen') ?></span>
           <label class="dg-field dg-mt-0 dg-mb-0">
-            <span class="dg-field-hint">Belege des gewählten Kunden (letzte 12 Monate)</span>
+            <span class="dg-field-hint"><?= CommunicationUiText::e('Belege des gewählten Kunden (letzte 12 Monate)') ?></span>
             <select id="dg-post-voucher-recent" disabled>
-              <option value="">Zuerst Kontakt wählen…</option>
+              <option value=""><?= CommunicationUiText::e('Zuerst Kontakt wählen…') ?></option>
             </select>
           </label>
           <label class="dg-field dg-mt-3">
-            <span class="dg-field-hint">Ältere / andere Belege suchen</span>
-            <input type="search" id="dg-post-voucher-search" placeholder="Nummer, Name, Stichwort…" autocomplete="off">
+            <span class="dg-field-hint"><?= CommunicationUiText::e('Ältere / andere Belege suchen') ?></span>
+            <input type="search" id="dg-post-voucher-search" placeholder="<?= CommunicationUiText::e('Nummer, Name, Stichwort…') ?>" autocomplete="off">
           </label>
           <div id="dg-post-voucher-results" class="dg-voucher-contact-results" hidden></div>
           <ul id="dg-post-voucher-chips" class="dg-post-attach-chips"></ul>
-          <span class="dg-field-hint">Anhang als PDF; bei Rechnungen zusätzlich XRechnung-XML (eRechnung). Zusätzlich Dateien vom PC möglich.</span>
+          <span class="dg-field-hint"><?= CommunicationUiText::e('Anhang als PDF; bei Rechnungen zusätzlich XRechnung-XML (eRechnung). Zusätzlich Dateien vom PC möglich.') ?></span>
         </div>
         <label class="dg-field dg-field--wide">
-          <span>Dateien vom PC</span>
+          <span><?= CommunicationUiText::e('Dateien vom PC') ?></span>
           <input type="file" name="attachments[]" id="dg-post-files" multiple>
         </label>
       </div>
       <div class="dg-form-actions">
-        <button type="submit" name="post_send" value="1" class="dg-button dg-button--primary">Senden</button>
-        <a class="dg-button" href="<?= View::escape($postFolderQuery($postMailboxFilter, $postFolder)) ?>">Abbrechen</a>
+        <button type="submit" name="post_send" value="1" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Senden') ?></button>
+        <a class="dg-button" href="<?= View::escape($postFolderQuery($postMailboxFilter, $postFolder)) ?>"><?= CommunicationUiText::e('Abbrechen') ?></a>
       </div>
     </form>
     <script>
@@ -310,10 +309,10 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
     ?>
     <?php View::partial('partials/back-nav', [
         'href' => $postFolderQuery($postMailboxFilter > 0 ? $postMailboxFilter : (int) ($postMessage['mailbox_id'] ?? 0), $postDetailBackFolder),
-        'label' => 'Zurück zu ' . $postDetailBackLabel,
+        'label' => CommunicationUiText::message('Zurück zu ' . $postDetailBackLabel),
     ]); ?>
     <p class="dg-field-hint dg-mt-0 dg-mb-3">
-      <a href="/app?page=post">Alle Postfächer</a>
+      <a href="/app?page=post"><?= CommunicationUiText::e('Alle Postfächer') ?></a>
     </p>
     <article class="dg-panel dg-post-message">
       <header class="dg-post-message__head">
@@ -336,7 +335,7 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
         <?php if ($bodyHtml !== '') : ?>
           <iframe
             class="dg-post-message__frame"
-            title="E-Mail-Inhalt"
+            title="<?= CommunicationUiText::e('E-Mail-Inhalt') ?>"
             sandbox=""
             referrerpolicy="no-referrer"
             srcdoc="<?= htmlspecialchars(MailHtmlSanitizer::clean($bodyHtml), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
@@ -352,7 +351,7 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
         if (is_array($postAttachments) && $postAttachments !== []) :
       ?>
         <div class="dg-post-attachments">
-          <h3 class="dg-subsection-title">Anhänge</h3>
+          <h3 class="dg-subsection-title"><?= CommunicationUiText::e('Anhänge') ?></h3>
           <ul class="dg-post-attachments__list">
             <?php foreach ($postAttachments as $attIndex => $att) : ?>
               <?php
@@ -376,12 +375,12 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
       <p class="dg-form-actions">
         <?php if ($postSendableMailboxes !== [] && (int) ($postMessage['id'] ?? 0) > 0) : ?>
           <?php if (($postMessage['direction'] ?? '') === 'in') : ?>
-            <a class="dg-button dg-button--primary" href="/app?page=post&amp;reply=<?= (int) $postMessage['id'] ?>">Antworten</a>
+            <a class="dg-button dg-button--primary" href="/app?page=post&amp;reply=<?= (int) $postMessage['id'] ?>"><?= CommunicationUiText::e('Antworten') ?></a>
           <?php endif; ?>
-          <a class="dg-button" href="/app?page=post&amp;forward=<?= (int) $postMessage['id'] ?>">Weiterleiten</a>
+          <a class="dg-button" href="/app?page=post&amp;forward=<?= (int) $postMessage['id'] ?>"><?= CommunicationUiText::e('Weiterleiten') ?></a>
         <?php endif; ?>
         <?php if (!empty($postMessage['storage_path']) && (int) ($postMessage['id'] ?? 0) > 0) : ?>
-          <a class="dg-button" href="/app?page=post&amp;mail_archive=<?= (int) $postMessage['id'] ?>">.eml herunterladen</a>
+          <a class="dg-button" href="/app?page=post&amp;mail_archive=<?= (int) $postMessage['id'] ?>"><?= CommunicationUiText::e('.eml herunterladen') ?></a>
         <?php endif; ?>
       </p>
     </article>
@@ -395,14 +394,14 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
         $partyName = (string) ($postLinkContext['party_name'] ?? '');
       ?>
       <section class="dg-panel dg-post-crm-links dg-mt-4">
-        <h2 class="dg-subsection-title">CRM-Verknüpfung</h2>
-        <p class="dg-field-hint">Kontakt und Beleg für die Belegkette — Verknüpfungen werden im Audit-Protokoll festgehalten.</p>
+        <h2 class="dg-subsection-title"><?= CommunicationUiText::e('CRM-Verknüpfung') ?></h2>
+        <p class="dg-field-hint"><?= CommunicationUiText::e('Kontakt und Beleg für die Belegkette — Verknüpfungen werden im Audit-Protokoll festgehalten.') ?></p>
 
         <div class="dg-post-crm-links__block">
-          <h3 class="dg-subsection-title" style="font-size:1rem">Kontakt</h3>
+          <h3 class="dg-subsection-title" style="font-size:1rem"><?= CommunicationUiText::e('Kontakt') ?></h3>
           <?php if ($linkedContact instanceof Contact) : ?>
             <p>
-              Verknüpft:
+              <?= CommunicationUiText::e('Verknüpft:') ?>
               <a href="/app?page=kontakte&amp;action=edit&amp;id=<?= (int) $linkedContact->id ?>"><?= View::escape($linkedContact->listLabel()) ?></a>
               <?php if ($partyEmail !== '') : ?>
                 <span class="dg-field-hint">(<?= View::escape($partyEmail) ?>)</span>
@@ -411,7 +410,7 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
             <form method="post" action="/app?page=post" class="dg-inline-form">
               <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
               <input type="hidden" name="mail_id" value="<?= (int) $postMessage['id'] ?>">
-              <button type="submit" name="post_unlink_contact" value="1" class="dg-button">Verknüpfung lösen</button>
+              <button type="submit" name="post_unlink_contact" value="1" class="dg-button"><?= CommunicationUiText::e('Verknüpfung lösen') ?></button>
               <a class="dg-button" href="/app?page=post&amp;contact=<?= (int) $linkedContact->id ?>">Mails dieses Kontakts</a>
             </form>
           <?php else : ?>
@@ -421,35 +420,35 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
                 <input type="hidden" name="mail_id" value="<?= (int) $postMessage['id'] ?>">
                 <input type="hidden" name="suggested_contact_id" value="<?= (int) $suggestedContact->id ?>">
                 <p>
-                  Vorschlag:
+                  <?= CommunicationUiText::e('Vorschlag:') ?>
                   <a href="/app?page=kontakte&amp;action=edit&amp;id=<?= (int) $suggestedContact->id ?>"><?= View::escape($suggestedContact->listLabel()) ?></a>
                   <?php if ($partyEmail !== '') : ?>
                     <span class="dg-field-hint">(<?= View::escape($partyEmail) ?>)</span>
                   <?php endif; ?>
                 </p>
-                <button type="submit" name="post_link_contact" value="1" class="dg-button dg-button--primary">Vorschlag übernehmen</button>
+                <button type="submit" name="post_link_contact" value="1" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Vorschlag übernehmen') ?></button>
               </form>
             <?php elseif ($partyEmail !== '') : ?>
-              <p class="dg-field-hint">Kein Kontakt zu <?= View::escape($partyEmail) ?> — vorhandenen Kontakt suchen oder neu anlegen.</p>
+              <p class="dg-field-hint"><?= CommunicationUiText::e('Kein Kontakt zu') ?> <?= View::escape($partyEmail) ?> — vorhandenen Kontakt suchen oder neu anlegen.</p>
             <?php endif; ?>
             <form method="post" action="/app?page=post" class="dg-form" id="dg-post-link-contact-form">
               <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
               <input type="hidden" name="mail_id" value="<?= (int) $postMessage['id'] ?>">
               <input type="hidden" name="contact_ref" id="dg-post-link-contact-ref" value="">
               <div class="dg-field dg-field--wide">
-                <span>Kontakt suchen</span>
+                <span><?= CommunicationUiText::e('Kontakt suchen') ?></span>
                 <input
                   type="search"
                   id="dg-post-link-contact-search"
-                  placeholder="Name, Firma, E-Mail oder ID…"
+                  placeholder="<?= CommunicationUiText::e('Name, Firma, E-Mail oder ID…') ?>"
                   autocomplete="off"
                   value=""
                 >
                 <div id="dg-post-link-contact-results" class="dg-voucher-contact-results" hidden></div>
-                <span class="dg-field-hint">Tippen und Treffer anklicken — oder ID/E-Mail direkt eingeben und verknüpfen.</span>
+                <span class="dg-field-hint"><?= CommunicationUiText::e('Tippen und Treffer anklicken — oder ID/E-Mail direkt eingeben und verknüpfen.') ?></span>
               </div>
               <div class="dg-form-actions">
-                <button type="submit" name="post_link_contact" value="1" class="dg-button dg-button--primary">Kontakt verknüpfen</button>
+                <button type="submit" name="post_link_contact" value="1" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Kontakt verknüpfen') ?></button>
               </div>
             </form>
             <script>
@@ -460,20 +459,20 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
               <form method="post" action="/app?page=post" class="dg-form dg-mt-4">
                 <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                 <input type="hidden" name="mail_id" value="<?= (int) $postMessage['id'] ?>">
-                <h3 class="dg-subsection-title">Neuen Kontakt anlegen</h3>
+                <h3 class="dg-subsection-title"><?= CommunicationUiText::e('Neuen Kontakt anlegen') ?></h3>
                 <div class="dg-form-grid">
                   <label class="dg-field">
-                    <span>Name</span>
+                    <span><?= CommunicationUiText::e('Name') ?></span>
                     <input type="text" name="new_contact_name" value="<?= View::escape($partyName) ?>" autocomplete="name">
                   </label>
                   <label class="dg-field">
-                    <span>E-Mail</span>
+                    <span><?= CommunicationUiText::e('E-Mail') ?></span>
                     <input type="email" name="new_contact_email" value="<?= View::escape($partyEmail) ?>" autocomplete="email">
                   </label>
                 </div>
-                <p class="dg-field-hint">Legt einen Kunden-Kontakt an und verknüpft ihn. Weitere Angaben später unter Kontakte.</p>
+                <p class="dg-field-hint"><?= CommunicationUiText::e('Legt einen Kunden-Kontakt an und verknüpft ihn. Weitere Angaben später unter Kontakte.') ?></p>
                 <div class="dg-form-actions">
-                  <button type="submit" name="post_create_contact" value="1" class="dg-button">Kontakt anlegen und verknüpfen</button>
+                  <button type="submit" name="post_create_contact" value="1" class="dg-button"><?= CommunicationUiText::e('Kontakt anlegen und verknüpfen') ?></button>
                 </div>
               </form>
             <?php endif; ?>
@@ -482,10 +481,10 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
 
         <?php if ($postCanLinkVoucher) : ?>
           <div class="dg-post-crm-links__block dg-mt-4">
-            <h3 class="dg-subsection-title" style="font-size:1rem">Beleg</h3>
+            <h3 class="dg-subsection-title" style="font-size:1rem"><?= CommunicationUiText::e('Beleg') ?></h3>
             <?php if (is_array($linkedVoucher) && (int) ($linkedVoucher['id'] ?? 0) > 0) : ?>
               <p>
-                Verknüpft:
+                <?= CommunicationUiText::e('Verknüpft:') ?>
                 <a href="/app?page=buchhaltung-beleg-form&amp;action=edit&amp;id=<?= (int) $linkedVoucher['id'] ?>">
                   <?= View::escape((string) ($linkedVoucher['type_label'] ?? 'Beleg')) ?>
                   <?= View::escape(trim((string) ($linkedVoucher['invoice_number'] ?? '')) !== ''
@@ -496,18 +495,18 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
               <form method="post" action="/app?page=post" class="dg-inline-form">
                 <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                 <input type="hidden" name="mail_id" value="<?= (int) $postMessage['id'] ?>">
-                <button type="submit" name="post_unlink_voucher" value="1" class="dg-button">Verknüpfung lösen</button>
+                <button type="submit" name="post_unlink_voucher" value="1" class="dg-button"><?= CommunicationUiText::e('Verknüpfung lösen') ?></button>
               </form>
             <?php else : ?>
               <form method="post" action="/app?page=post" class="dg-form">
                 <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                 <input type="hidden" name="mail_id" value="<?= (int) $postMessage['id'] ?>">
                 <label class="dg-field dg-field--wide">
-                  <span>Beleg-ID oder Belegnummer</span>
-                  <input type="text" name="voucher_ref" required placeholder="z. B. 42 oder RE-2026-001">
+                  <span><?= CommunicationUiText::e('Beleg-ID oder Belegnummer') ?></span>
+                  <input type="text" name="voucher_ref" required placeholder="<?= CommunicationUiText::e('z. B. 42 oder RE-2026-001') ?>">
                 </label>
                 <div class="dg-form-actions">
-                  <button type="submit" name="post_link_voucher" value="1" class="dg-button">Beleg verknüpfen</button>
+                  <button type="submit" name="post_link_voucher" value="1" class="dg-button"><?= CommunicationUiText::e('Beleg verknüpfen') ?></button>
                 </div>
               </form>
             <?php endif; ?>
@@ -518,17 +517,17 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
   <?php else : ?>
     <?php View::partial('partials/back-nav', [
         'href' => '/app?page=post',
-        'label' => 'Zurück zur Postfach-Liste',
+        'label' => CommunicationUiText::shown('Zurück zur Postfach-Liste'),
     ]); ?>
     <div class="dg-post-layout">
-      <aside class="dg-post-folders" aria-label="E-Mail-Ordner">
+      <aside class="dg-post-folders" aria-label="<?= CommunicationUiText::e('E-Mail-Ordner') ?>">
         <form class="dg-post-folders__mailbox" method="get" action="/app">
           <input type="hidden" name="page" value="post">
           <input type="hidden" name="folder" value="<?= View::escape($postFolder) ?>">
           <label>
-            <span class="dg-post-folders__mailbox-label">Postfach</span>
+            <span class="dg-post-folders__mailbox-label"><?= CommunicationUiText::e('Postfach') ?></span>
             <select name="mailbox" onchange="if(this.value==='0'){window.location='/app?page=post';return false;} this.form.folder.value='INBOX'; this.form.submit()">
-              <option value="0">← Liste</option>
+              <option value="0"><?= CommunicationUiText::e('← Liste') ?></option>
               <?php foreach ($postMailboxes as $box) : ?>
                 <option value="<?= (int) $box['id'] ?>"<?= $postMailboxFilter === (int) $box['id'] ? ' selected' : '' ?>><?= View::escape((string) ($box['name'] ?? $box['email_address'])) ?></option>
               <?php endforeach; ?>
@@ -548,7 +547,7 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
           <?php endforeach; ?>
         </nav>
         <?php if (!ImapMailboxClient::isAvailable()) : ?>
-          <p class="dg-post-folders__hint">PHP-IMAP nicht aktiv — Standardordner angezeigt.</p>
+          <p class="dg-post-folders__hint"><?= CommunicationUiText::e('PHP-IMAP nicht aktiv — Standardordner angezeigt.') ?></p>
         <?php else :
           $postSelectedHasImap = false;
           foreach ($postMailboxes as $box) {
@@ -558,7 +557,7 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
               }
           }
           if ($postSelectedHasImap && count($postFolders) <= 2) : ?>
-          <p class="dg-post-folders__hint">IMAP-Ordner nicht geladen. <a href="<?= View::escape($postFolderQuery($postMailboxFilter, $postFolder) . '&refresh=1') ?>">Erneut abrufen</a></p>
+          <p class="dg-post-folders__hint"><?= CommunicationUiText::e('IMAP-Ordner nicht geladen.') ?> <a href="<?= View::escape($postFolderQuery($postMailboxFilter, $postFolder) . '&refresh=1') ?>"><?= CommunicationUiText::e('Erneut abrufen') ?></a></p>
         <?php endif; endif; ?>
       </aside>
 
@@ -581,32 +580,32 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
               <span class="dg-post-sync__bar-fill" data-post-sync-bar style="width:12%"></span>
             </div>
             <ol class="dg-post-sync__steps">
-              <li class="dg-post-sync__step is-active" data-step="connect">Verbindung zum Mailserver …</li>
-              <li class="dg-post-sync__step" data-step="fetch">Nachrichten lesen …</li>
-              <li class="dg-post-sync__step" data-step="done">Fertig</li>
+              <li class="dg-post-sync__step is-active" data-step="connect"><?= CommunicationUiText::e('Verbindung zum Mailserver …') ?></li>
+              <li class="dg-post-sync__step" data-step="fetch"><?= CommunicationUiText::e('Nachrichten lesen …') ?></li>
+              <li class="dg-post-sync__step" data-step="done"><?= CommunicationUiText::e('Fertig') ?></li>
             </ol>
-            <p class="dg-post-sync__status" data-post-sync-status>Postfach wird geladen …</p>
+            <p class="dg-post-sync__status" data-post-sync-status><?= CommunicationUiText::e('Postfach wird geladen …') ?></p>
             <p class="dg-post-sync__error" data-post-sync-error hidden></p>
           </div>
         <?php endif; ?>
 
         <?php if (!$postSearchMode && $postMailboxFilter > 0) : ?>
           <p class="dg-form-actions dg-post-list-actions">
-            <a class="dg-button" href="<?= View::escape($postFolderQuery($postMailboxFilter, $postFolder, 1) . '&refresh=1') ?>" title="Postfach neu vom Mailserver laden">Jetzt vom Server abrufen</a>
+            <a class="dg-button" href="<?= View::escape($postFolderQuery($postMailboxFilter, $postFolder, 1) . '&refresh=1') ?>" title="<?= CommunicationUiText::e('Postfach neu vom Mailserver laden') ?>"><?= CommunicationUiText::e('Jetzt vom Server abrufen') ?></a>
           </p>
         <?php endif; ?>
 
         <div class="dg-panel" data-post-sync-empty<?= $postInbox !== [] ? ' hidden' : '' ?>>
-          <p class="dg-lead">Keine Nachrichten in „<?= View::escape($postFolderLabel) ?>“.</p>
+          <p class="dg-lead"><?= CommunicationUiText::e('Keine Nachrichten in „') ?><?= View::escape($postFolderLabel) ?>“.</p>
         </div>
         <div class="dg-table-wrap" data-post-sync-table<?= $postInbox === [] ? ' hidden' : '' ?>>
           <table class="dg-table">
             <thead>
               <tr>
-                <th>Name</th>
+                <th><?= CommunicationUiText::e('Name') ?></th>
                 <th><?= $postIsSentFolder ? 'An' : 'Von' ?></th>
-                <th>Betreff</th>
-                <th>Datum</th>
+                <th><?= CommunicationUiText::e('Betreff') ?></th>
+                <th><?= CommunicationUiText::e('Datum') ?></th>
               </tr>
             </thead>
             <tbody data-post-sync-body>

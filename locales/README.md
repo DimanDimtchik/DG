@@ -12,6 +12,7 @@ Laufzeit: JSON unter `locales/{sprache}/`. `UiLocale` führt alle `*.json` einer
 | `accounting.json` | Buchhaltung: Belegformular, OPOS, Bank, Kassenbuch, Journal, Anlagenbuch, Gutscheine, Auswertungsseiten im CRM |
 | `cash.json` | Registerkasse: Filialen, Kassen, Bons, Journal, Sitzung, Tagesabschluss, TSE, Meldung |
 | `hr.json` | HR / Zeit / Lohn: Akademie, Abteilung, Team, Stellen, Bewerber, Vertragsvorlagen, Zeiterfassung, Lohnmasken |
+| `communication.json` | Kommunikation: Post, Telefon, Dokumentenverfasser, Videos, Social-Publish |
 
 Welle 1: `de` und `en`. Fehlt ein englischer Text, zeigt die Oberfläche den deutschen Text. Der Schlüssel erscheint nicht.
 

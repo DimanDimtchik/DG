@@ -55,38 +55,38 @@ $writerListUrl = static function (?string $status = null, ?int $contact = null, 
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Dokumentenverfasser</h1>
-      <p class="dg-lead">Briefe und freie Texte mit Briefpapier aus den Einstellungen — Entwurf, Final, Export folgt. — <?= (int) $list['total'] ?> Einträge</p>
+      <h1 class="dg-page-title"><?= CommunicationUiText::e('Dokumentenverfasser') ?></h1>
+      <p class="dg-lead"><?= CommunicationUiText::e('Briefe und freie Texte mit Briefpapier aus den Einstellungen — Entwurf, Final, Export folgt. —') ?> <?= (int) $list['total'] ?> Einträge</p>
     </div>
     <div class="dg-toolbar">
       <?php if ($canEdit && $dbConnected) : ?>
-        <a class="dg-button dg-button--primary" href="/app?page=dokumentenverfasser-form&amp;action=new">Neues Dokument</a>
+        <a class="dg-button dg-button--primary" href="/app?page=dokumentenverfasser-form&amp;action=new"><?= CommunicationUiText::e('Neues Dokument') ?></a>
       <?php endif; ?>
       <?php if (isset($user) && $user instanceof User && SettingsRegistry::canAccess($user)) : ?>
-        <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('briefpapier')) ?>">Briefpapier</a>
+        <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('briefpapier')) ?>"><?= CommunicationUiText::e('Briefpapier') ?></a>
       <?php endif; ?>
     </div>
   </header>
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Datenbank nicht verbunden. Dokumente benötigen
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a>.
+      <?= CommunicationUiText::e('Datenbank nicht verbunden. Dokumente benötigen') ?>
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= CommunicationUiText::e('Einstellungen → Datenbank') ?></a>.
     </div>
   <?php endif; ?>
 
   <p class="dg-form-actions dg-mb-3">
-    <a class="dg-button<?= $filter === '' ? ' dg-button--primary' : '' ?>" href="<?= View::escape($writerListUrl('')) ?>">Alle</a>
-    <a class="dg-button<?= $filter === 'draft' ? ' dg-button--primary' : '' ?>" href="<?= View::escape($writerListUrl('draft')) ?>">Entwürfe</a>
-    <a class="dg-button<?= $filter === 'final' ? ' dg-button--primary' : '' ?>" href="<?= View::escape($writerListUrl('final')) ?>">Final</a>
-    <a class="dg-button<?= $filter === 'archived' ? ' dg-button--primary' : '' ?>" href="<?= View::escape($writerListUrl('archived')) ?>">Archiv</a>
+    <a class="dg-button<?= $filter === '' ? ' dg-button--primary' : '' ?>" href="<?= View::escape($writerListUrl('')) ?>"><?= CommunicationUiText::e('Alle') ?></a>
+    <a class="dg-button<?= $filter === 'draft' ? ' dg-button--primary' : '' ?>" href="<?= View::escape($writerListUrl('draft')) ?>"><?= CommunicationUiText::e('Entwürfe') ?></a>
+    <a class="dg-button<?= $filter === 'final' ? ' dg-button--primary' : '' ?>" href="<?= View::escape($writerListUrl('final')) ?>"><?= CommunicationUiText::e('Final') ?></a>
+    <a class="dg-button<?= $filter === 'archived' ? ' dg-button--primary' : '' ?>" href="<?= View::escape($writerListUrl('archived')) ?>"><?= CommunicationUiText::e('Archiv') ?></a>
   </p>
 
   <?php if ($filterContact instanceof Contact) : ?>
     <div class="dg-flash dg-flash--info dg-mb-3">
-      Gefiltert nach Kontakt:
+      <?= CommunicationUiText::e('Gefiltert nach Kontakt:') ?>
       <a href="/app?page=kontakte&amp;action=edit&amp;id=<?= (int) $filterContact->id ?>"><?= View::escape($filterContact->listLabel()) ?></a>
-      · <a href="<?= View::escape($writerListUrl($filter !== '' ? $filter : '', 0)) ?>">Filter aufheben</a>
+      · <a href="<?= View::escape($writerListUrl($filter !== '' ? $filter : '', 0)) ?>"><?= CommunicationUiText::e('Filter aufheben') ?></a>
     </div>
   <?php endif; ?>
 
@@ -114,26 +114,26 @@ $writerListUrl = static function (?string $status = null, ?int $contact = null, 
           <th<?= $ariaT !== null ? ' aria-sort="' . View::escape($ariaT) . '"' : '' ?>>
             <a class="dg-table__sort<?= $ariaT !== null ? ' is-active' : '' ?>"
                href="<?= View::escape($writerTableSort->columnUrl('title', ['paged' => null])) ?>"
-               title="Sortierung umschalten">Titel / Betreff</a>
+               title="<?= CommunicationUiText::e('Sortierung umschalten') ?>"><?= CommunicationUiText::e('Titel / Betreff') ?></a>
           </th>
-          <th>Kontakt</th>
+          <th><?= CommunicationUiText::e('Kontakt') ?></th>
           <?php $ariaS = $writerTableSort->ariaSort('status'); ?>
           <th<?= $ariaS !== null ? ' aria-sort="' . View::escape($ariaS) . '"' : '' ?>>
             <a class="dg-table__sort<?= $ariaS !== null ? ' is-active' : '' ?>"
                href="<?= View::escape($writerTableSort->columnUrl('status', ['paged' => null])) ?>"
-               title="Sortierung umschalten">Status</a>
+               title="<?= CommunicationUiText::e('Sortierung umschalten') ?>"><?= CommunicationUiText::e('Status') ?></a>
           </th>
           <?php $ariaV = $writerTableSort->ariaSort('version'); ?>
           <th<?= $ariaV !== null ? ' aria-sort="' . View::escape($ariaV) . '"' : '' ?>>
             <a class="dg-table__sort<?= $ariaV !== null ? ' is-active' : '' ?>"
                href="<?= View::escape($writerTableSort->columnUrl('version', ['paged' => null])) ?>"
-               title="Sortierung umschalten">Version</a>
+               title="<?= CommunicationUiText::e('Sortierung umschalten') ?>"><?= CommunicationUiText::e('Version') ?></a>
           </th>
           <?php $ariaU = $writerTableSort->ariaSort('updated'); ?>
           <th<?= $ariaU !== null ? ' aria-sort="' . View::escape($ariaU) . '"' : '' ?>>
             <a class="dg-table__sort<?= $ariaU !== null ? ' is-active' : '' ?>"
                href="<?= View::escape($writerTableSort->columnUrl('updated', ['paged' => null])) ?>"
-               title="Sortierung umschalten">Geändert</a>
+               title="<?= CommunicationUiText::e('Sortierung umschalten') ?>"><?= CommunicationUiText::e('Geändert') ?></a>
           </th>
           <th></th>
         </tr>
@@ -141,7 +141,7 @@ $writerListUrl = static function (?string $status = null, ?int $contact = null, 
       <tbody>
         <?php if ($docs === []) : ?>
           <tr>
-            <td colspan="6" class="dg-table__empty">Noch keine Dokumente. Legen Sie ein neues Dokument an.</td>
+            <td colspan="6" class="dg-table__empty"><?= CommunicationUiText::e('Noch keine Dokumente. Legen Sie ein neues Dokument an.') ?></td>
           </tr>
         <?php else : ?>
           <?php foreach ($docs as $row) : ?>
@@ -153,7 +153,7 @@ $writerListUrl = static function (?string $status = null, ?int $contact = null, 
                   $label = trim((string) ($row['subject'] ?? ''));
               }
               if ($label === '') {
-                  $label = 'Ohne Betreff #' . $did;
+                  $label = CommunicationUiText::shown('Ohne Betreff') . ' #' . $did;
               }
               $badgeClass = match ($status) {
                   'final' => 'dg-badge--ok',
@@ -174,7 +174,7 @@ $writerListUrl = static function (?string $status = null, ?int $contact = null, 
               </td>
               <td>
                 <span class="dg-badge <?= $badgeClass ?>">
-                  <?= View::escape($statusLabels[$status] ?? $status) ?>
+                  <?= View::escape(CommunicationUiText::shown((string) ($statusLabels[$status] ?? $status))) ?>
                 </span>
               </td>
               <td>v<?= (int) ($row['version'] ?? 1) ?></td>
@@ -182,7 +182,7 @@ $writerListUrl = static function (?string $status = null, ?int $contact = null, 
               <td class="dg-table__actions">
                 <div class="dg-table__actions-group">
                   <a class="dg-button dg-button--small" href="/app?page=dokumentenverfasser-form&amp;action=edit&amp;id=<?= $did ?>">
-                    <?= ($canEdit && $status === 'draft') ? 'Bearbeiten' : 'Anzeigen' ?>
+                    <?= ($canEdit && $status === 'draft') ? CommunicationUiText::shown('Bearbeiten') : CommunicationUiText::shown('Anzeigen') ?>
                   </a>
                 </div>
               </td>
