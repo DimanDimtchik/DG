@@ -217,7 +217,7 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
       Offene Einkaufsliste (<?= $purchaseOpenCount ?>)
     </summary>
     <div class="dg-collapsible-form__body">
-      <p class="dg-lead">Artikel mit Nachbestellbedarf (Ziel: Mindestmenge + 1, sonst 1 Stück im Lager). „Bestellen“ öffnet den Shop, wenn eine URL hinterlegt ist; sonst erscheint ein Hinweis mit Lieferant und Menge. Nachbestellte Mengen zählen unterwegs, bis „Erledigt“.</p>
+      <p class="dg-lead">Artikel mit Nachbestellbedarf (Ziel: Mindestbestand + 1, sonst 1 Stück im Lager). Die Mindestmenge der Einkaufsquelle hebt den Vorschlag an, wenn sie größer als die Fehlmenge ist. Lieferzeit, Mindestmenge und Bestelleinheit stehen nur daneben. Fehlt die Quelle, bleibt die Menge beim Mindestbestand und diese Angaben heißen nicht erfasst. „Bestellen“ öffnet den Shop, wenn eine URL hinterlegt ist; sonst erscheint ein Hinweis mit Lieferant und Menge. Der Vorschlag bestellt nicht. Nachbestellte Mengen zählen unterwegs, bis „Erledigt“.</p>
       <?php if ($openOrderUrl !== '') : ?>
         <script>
           (function () {
@@ -239,6 +239,9 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
               <th>Artikel</th>
               <th>Bestand / Verfügbar / Min</th>
               <th>Vorschlag</th>
+              <th>Mindestmenge</th>
+              <th>Lieferzeit</th>
+              <th>Bestelleinheit</th>
               <th>Menge</th>
               <th>Grund</th>
               <th>Nachbestellen</th>
@@ -247,7 +250,7 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
           </thead>
           <tbody>
             <?php if ($purchaseListOpen === []) : ?>
-              <tr><td colspan="7" class="dg-muted">Keine offenen Einträge.</td></tr>
+              <tr><td colspan="10" class="dg-muted">Keine offenen Einträge.</td></tr>
             <?php else : ?>
               <?php foreach ($purchaseListOpen as $pli) : ?>
                 <?php
@@ -268,7 +271,15 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                     / <?= View::escape((string) ($pli['available_label'] ?? '')) ?>
                     / <?= View::escape((string) ($pli['min_label'] ?? '')) ?>
                   </td>
-                  <td><?= View::escape((string) ($pli['suggested_label'] ?? '')) ?></td>
+                  <td>
+                    <?= View::escape((string) ($pli['suggested_label'] ?? '')) ?>
+                    <?php if (trim((string) ($pli['order_qty_label'] ?? '')) !== '') : ?>
+                      <br><small class="dg-muted"><?= View::escape((string) $pli['order_qty_label']) ?></small>
+                    <?php endif; ?>
+                  </td>
+                  <td><?= View::escape((string) ($pli['min_order_label'] ?? 'nicht erfasst')) ?></td>
+                  <td><?= View::escape((string) ($pli['lead_time_label'] ?? 'nicht erfasst')) ?></td>
+                  <td><?= View::escape((string) ($pli['order_unit_label'] ?? 'nicht erfasst')) ?></td>
                   <td>
                     <?php $amazonCanOrder = AmazonBusinessOrderService::canOrderItem($pli); ?>
                     <form method="post" action="<?= View::escape($catalogBaseUrl . '&list=ordered') ?>" class="dg-inline-form">
@@ -1127,7 +1138,7 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
       <div class="dg-field dg-field--wide" id="dg_article_purchase_fields" hidden>
         <fieldset class="dg-fieldset">
           <legend>Einkaufsquellen (Lieferant / Shop)</legend>
-          <p class="dg-field-hint">Mehrere Quellen möglich. Unter <strong>Firma / Lieferant</strong> erscheinen Kontakte mit Anrede „Firma“ bzw. Firmennamen (CRM-Rolle ist meist „Kunde“). Shop-URL ist optional — Chef kann recherchieren und manuell bestellen. Bei Amazon Business die ASIN unter Lieferanten-Artikelnr. eintragen (bevorzugte Quelle). Mindestmenge, Lieferzeit und Bestelleinheit sind optional. Leer bleibt leer. Die Einkaufsliste rechnet weiter mit dem Mindestbestand.</p>
+          <p class="dg-field-hint">Mehrere Quellen möglich. Unter <strong>Firma / Lieferant</strong> erscheinen Kontakte mit Anrede „Firma“ bzw. Firmennamen (CRM-Rolle ist meist „Kunde“). Shop-URL ist optional — Chef kann recherchieren und manuell bestellen. Bei Amazon Business die ASIN unter Lieferanten-Artikelnr. eintragen (bevorzugte Quelle). Mindestmenge, Lieferzeit und Bestelleinheit sind optional. Leer bleibt leer. Die Einkaufsliste beginnt beim Mindestbestand. Die Mindestmenge der Quelle hebt den Vorschlag an, wenn sie größer ist. Die Lieferzeit wird nur angezeigt.</p>
           <div id="dg-purchase-sources-list" class="dg-purchase-sources"></div>
           <button type="button" class="dg-button dg-button--small" id="dg-purchase-source-add"<?= !$dbConnected ? ' disabled' : '' ?>>+ Einkaufsquelle</button>
           <script type="application/json" id="dg-supplier-options"><?= $supplierOptionsJson ?></script>

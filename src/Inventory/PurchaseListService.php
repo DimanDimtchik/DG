@@ -4,6 +4,20 @@ declare(strict_types=1);
 /** Einkaufsliste: Rebuild aus Mindestbestand, Fehlmenge aus Beleg, Ignore/Status. */
 final class PurchaseListService
 {
+    public const NOT_RECORDED = 'nicht erfasst';
+
+    /** Der Vorschlag bucht keinen Bestand. */
+    public static function postsStockMovement(): bool
+    {
+        return false;
+    }
+
+    /** Der Vorschlag legt keine Bestellung an. */
+    public static function placesOrder(): bool
+    {
+        return false;
+    }
+
     /**
      * Artikel mit track_stock und Nachbestellbedarf → open-Eintrag
      * (überspringt status=ignored und status=ordered).
@@ -35,6 +49,8 @@ final class PurchaseListService
         $ids = array_map(static fn (array $r): int => (int) ($r['id'] ?? 0), $rows);
         $reservedMap = StockReservationService::reservedQtyByArticleIds($ids);
         $onOrderMap = PurchaseListRepository::onOrderQtyByArticleIds($ids);
+        $sourcesMap = ArticlePurchaseSourceRepository::forArticles($ids);
+        $packMap = ArticlePackUnitRepository::forArticles($ids);
 
         foreach ($rows as $row) {
             $articleId = (int) ($row['id'] ?? 0);
@@ -51,7 +67,17 @@ final class PurchaseListService
                 continue;
             }
 
-            $suggested = self::suggestedRestockQty($stockQty, $available, $minStock, $onOrder);
+            $unit = trim((string) ($row['unit'] ?? ''));
+            $proposal = self::reorderSuggestion(
+                $stockQty,
+                $available,
+                $minStock,
+                $onOrder,
+                $unit !== '' ? $unit : 'Stück',
+                self::preferredSource($sourcesMap[$articleId] ?? []),
+                $packMap[$articleId] ?? []
+            );
+            $suggested = (float) ($proposal['suggested_qty'] ?? 0);
             if ($suggested < 0.0005) {
                 continue;
             }
@@ -148,6 +174,17 @@ final class PurchaseListService
             round($qty, 3),
             self::suggestedRestockQty($stockQty, $available, $minStock, $onOrder)
         );
+        $unit = trim((string) ($article['unit'] ?? ''));
+        $proposal = self::reorderSuggestion(
+            $stockQty,
+            $available,
+            $minStock,
+            $onOrder,
+            $unit !== '' ? $unit : 'Stück',
+            ArticlePurchaseSourceRepository::preferredForArticle($articleId),
+            ArticlePackUnitRepository::forArticle($articleId)
+        );
+        $suggested = max($suggested, (float) ($proposal['suggested_qty'] ?? 0));
 
         return PurchaseListRepository::upsertOpen(
             $articleId,
@@ -318,8 +355,8 @@ final class PurchaseListService
         $out = [];
         foreach ($rows as $row) {
             $articleId = (int) ($row['article_id'] ?? 0);
-            $snap = StockAvailabilityService::snapshot($articleId);
-            $article = CalendarArticleRepository::findById($articleId);
+            $snap = StockAvailabilityService::snapshot($articleId) ?? [];
+            $article = CalendarArticleRepository::findById($articleId) ?? [];
             $sources = $sourcesMap[$articleId] ?? [];
             $preferred = null;
             foreach ($sources as $src) {
@@ -333,6 +370,16 @@ final class PurchaseListService
             }
             $unit = $snap['unit'] ?? ((string) ($article['unit'] ?? 'Stück'));
             $suggestedQty = round((float) ($row['suggested_qty'] ?? 0), 3);
+            $proposal = self::reorderSuggestion(
+                (float) ($snap['stock_qty'] ?? ($article['stock_qty'] ?? 0)),
+                (float) ($snap['available'] ?? 0),
+                (float) ($snap['min_stock'] ?? ($article['min_stock'] ?? 0)),
+                (float) ($snap['on_order'] ?? 0),
+                (string) $unit,
+                $preferred,
+                ArticlePackUnitRepository::forArticle($articleId),
+                $suggestedQty
+            );
             $reorderLabel = (string) ($preferred['label'] ?? '');
             $reorderUrl = (string) ($preferred['order_url'] ?? '');
             $row['article_number'] = (string) ($article['article_number'] ?? '');
@@ -347,7 +394,11 @@ final class PurchaseListService
             $row['available_label'] = StockMovementService::formatQty((float) $row['available_qty'], $unit);
             $row['min_label'] = StockMovementService::formatQty((float) $row['min_stock'], $unit);
             $row['on_order_label'] = StockMovementService::formatQty((float) $row['on_order_qty'], $unit);
-            $row['suggested_label'] = StockMovementService::formatQty($suggestedQty, $unit);
+            $row['suggested_label'] = (string) ($proposal['suggested_label'] ?? StockMovementService::formatQty($suggestedQty, $unit));
+            $row['min_order_label'] = (string) ($proposal['min_order_label'] ?? self::NOT_RECORDED);
+            $row['lead_time_label'] = (string) ($proposal['lead_time_label'] ?? self::NOT_RECORDED);
+            $row['order_unit_label'] = (string) ($proposal['order_unit_label'] ?? self::NOT_RECORDED);
+            $row['order_qty_label'] = (string) ($proposal['order_qty_label'] ?? '');
             $row['reason_label'] = PurchaseListRepository::reasonLabel((string) ($row['reason'] ?? ''));
             $row['reorder_url'] = $reorderUrl;
             $row['reorder_label'] = $reorderLabel;
@@ -357,5 +408,195 @@ final class PurchaseListService
         }
 
         return $out;
+    }
+
+    /**
+     * Vorschläge für die Bestandsliste. Liest Quellen und Pack-Einheiten, bestellt nicht.
+     *
+     * @param list<array<string, mixed>> $rows
+     * @return array<int, array<string, mixed>>
+     */
+    public static function suggestionsForStockRows(array $rows): array
+    {
+        $ids = [];
+        foreach ($rows as $row) {
+            $id = (int) ($row['id'] ?? 0);
+            if ($id > 0) {
+                $ids[] = $id;
+            }
+        }
+        $sourcesMap = $ids === [] ? [] : ArticlePurchaseSourceRepository::forArticles($ids);
+        $packMap = $ids === [] ? [] : ArticlePackUnitRepository::forArticles($ids);
+        $out = [];
+        foreach ($rows as $row) {
+            $id = (int) ($row['id'] ?? 0);
+            if ($id < 1) {
+                continue;
+            }
+            $unit = trim((string) ($row['unit'] ?? ''));
+            $out[$id] = self::reorderSuggestion(
+                (float) ($row['stock_qty'] ?? 0),
+                (float) ($row['available_qty'] ?? ($row['available'] ?? 0)),
+                (float) ($row['min_stock'] ?? 0),
+                (float) ($row['on_order_qty'] ?? ($row['on_order'] ?? 0)),
+                $unit !== '' ? $unit : 'Stück',
+                self::preferredSource($sourcesMap[$id] ?? []),
+                $packMap[$id] ?? []
+            );
+        }
+
+        return $out;
+    }
+
+    /**
+     * Menge aus Mindestbestand, danach Mindestmenge der Quelle.
+     * Ohne Quelle bleibt die Menge beim Mindestbestand.
+     *
+     * @param array<string, mixed>|null $source
+     * @param list<array<string, mixed>> $packUnits
+     * @return array{
+     *   suggested_qty: float,
+     *   suggested_label: string,
+     *   min_order_label: string,
+     *   lead_time_label: string,
+     *   order_unit_label: string,
+     *   order_qty_label: string,
+     *   converted: bool,
+     *   unknown_unit: bool
+     * }
+     */
+    public static function reorderSuggestion(
+        float $stockQty,
+        float $available,
+        float $minStock,
+        float $onOrder,
+        string $stockUnit,
+        ?array $source,
+        array $packUnits = [],
+        ?float $storedQty = null
+    ): array {
+        $stockUnit = trim($stockUnit) !== '' ? trim($stockUnit) : 'Stück';
+        $base = self::suggestedRestockQty($stockQty, $available, $minStock, $onOrder);
+        $suggested = $storedQty !== null ? max(0.0, round($storedQty, 3)) : $base;
+
+        if ($source === null) {
+            return [
+                'suggested_qty' => $suggested,
+                'suggested_label' => StockMovementService::formatQty($suggested, $stockUnit),
+                'min_order_label' => self::NOT_RECORDED,
+                'lead_time_label' => self::NOT_RECORDED,
+                'order_unit_label' => self::NOT_RECORDED,
+                'order_qty_label' => '',
+                'converted' => false,
+                'unknown_unit' => false,
+            ];
+        }
+
+        $unitInfo = self::orderUnitInfo($source, $packUnits, $stockUnit);
+        $minLabel = self::NOT_RECORDED;
+        $minRaw = $source['min_order_qty'] ?? null;
+        if ($minRaw !== null && $minRaw !== '') {
+            $minOrder = round((float) $minRaw, 6);
+            $minUnit = $unitInfo['converted'] || $unitInfo['unknown']
+                ? $unitInfo['label']
+                : $stockUnit;
+            $minLabel = StockMovementService::formatQty($minOrder, $minUnit);
+            if ($storedQty === null && $minOrder > 0.0000005) {
+                $minInStock = $unitInfo['converted']
+                    ? round($minOrder * $unitInfo['factor'], 3)
+                    : round($minOrder, 3);
+                if ($minInStock > $suggested + 0.0005) {
+                    $suggested = $minInStock;
+                }
+            }
+        }
+
+        $leadLabel = self::NOT_RECORDED;
+        $leadRaw = $source['lead_time_days'] ?? null;
+        if ($leadRaw !== null && $leadRaw !== '') {
+            $days = (int) $leadRaw;
+            $leadLabel = $days === 1 ? '1 Tag' : $days . ' Tage';
+        }
+
+        $suggested = round($suggested, 3);
+        $orderQtyLabel = '';
+        if ($unitInfo['converted'] && $unitInfo['factor'] > 0) {
+            $orderQty = round($suggested / $unitInfo['factor'], 6);
+            $orderQtyLabel = StockMovementService::formatQty($orderQty, $unitInfo['label']);
+        } elseif ($unitInfo['unknown']) {
+            $orderQtyLabel = $unitInfo['label'];
+        }
+
+        return [
+            'suggested_qty' => $suggested,
+            'suggested_label' => StockMovementService::formatQty($suggested, $stockUnit),
+            'min_order_label' => $minLabel,
+            'lead_time_label' => $leadLabel,
+            'order_unit_label' => $unitInfo['label'],
+            'order_qty_label' => $orderQtyLabel,
+            'converted' => $unitInfo['converted'],
+            'unknown_unit' => $unitInfo['unknown'],
+        ];
+    }
+
+    /**
+     * @param list<array<string, mixed>> $sources
+     * @return array<string, mixed>|null
+     */
+    private static function preferredSource(array $sources): ?array
+    {
+        if ($sources === []) {
+            return null;
+        }
+        foreach ($sources as $source) {
+            if (!empty($source['is_preferred'])) {
+                return $source;
+            }
+        }
+
+        return $sources[0];
+    }
+
+    /**
+     * @param array<string, mixed> $source
+     * @param list<array<string, mixed>> $packUnits
+     * @return array{label: string, factor: float, converted: bool, unknown: bool}
+     */
+    private static function orderUnitInfo(array $source, array $packUnits, string $stockUnit): array
+    {
+        $code = ArticlePackUnitRepository::normalizeCode((string) ($source['order_unit_code'] ?? ''));
+        if ($code === '' || $code === ArticleUnitConversion::STOCK_CODE || $code === 'lager') {
+            return [
+                'label' => $stockUnit,
+                'factor' => 1.0,
+                'converted' => false,
+                'unknown' => false,
+            ];
+        }
+        foreach ($packUnits as $unit) {
+            $unitCode = ArticlePackUnitRepository::normalizeCode((string) ($unit['code'] ?? ''));
+            if ($unitCode !== $code) {
+                continue;
+            }
+            $factor = (float) ($unit['factor_to_stock'] ?? 0);
+            if ($factor <= 0) {
+                break;
+            }
+            $label = trim((string) ($unit['label'] ?? ''));
+
+            return [
+                'label' => $label !== '' ? $label : $code,
+                'factor' => $factor,
+                'converted' => true,
+                'unknown' => false,
+            ];
+        }
+
+        return [
+            'label' => $code,
+            'factor' => 1.0,
+            'converted' => false,
+            'unknown' => true,
+        ];
     }
 }

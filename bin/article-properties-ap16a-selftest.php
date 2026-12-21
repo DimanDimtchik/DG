@@ -56,9 +56,9 @@ assertAp16a(is_readable(DG_ROOT . '/src/Inventory/ArticlePurchaseSourceRepositor
 
 $purchaseList = (string) file_get_contents(DG_ROOT . '/src/Inventory/PurchaseListService.php');
 assertAp16a(str_contains($purchaseList, 'min_stock'), 'Einkaufsliste rechnet weiter mit dem Mindestbestand');
-assertAp16a(!str_contains($purchaseList, 'min_order_qty'), 'Einkaufsliste liest die Mindestmenge noch nicht');
-assertAp16a(!str_contains($purchaseList, 'lead_time_days'), 'Einkaufsliste liest die Lieferzeit noch nicht');
-assertAp16a(!str_contains($purchaseList, 'order_unit_code'), 'Einkaufsliste liest die Bestelleinheit noch nicht');
+assertAp16a(str_contains($purchaseList, 'min_order_qty'), 'Einkaufsliste liest die Mindestmenge der Quelle');
+assertAp16a(str_contains($purchaseList, 'lead_time_days'), 'Einkaufsliste liest die Lieferzeit');
+assertAp16a(str_contains($purchaseList, 'order_unit_code'), 'Einkaufsliste liest die Bestelleinheit');
 
 if (!Database::isConfigured()) {
     echo "SKIP: Live-Schema (keine DB-Konfiguration in dieser Umgebung)\n";

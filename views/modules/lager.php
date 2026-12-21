@@ -115,6 +115,8 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
             'extraQuery' => $lagerExtraQuery,
         ]);
       ?>
+      <?php $reorderSuggestions = PurchaseListService::suggestionsForStockRows($stockItems); ?>
+      <p class="dg-field-hint">Der Vorschlag nennt die Nachbestellmenge. Bestellt wird weiter über Nachbestellen. Die Lieferzeit steht nur daneben.</p>
       <div class="dg-table-wrap">
         <table class="dg-table dg-table--compact">
           <thead>
@@ -180,12 +182,19 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
                   ?>
                   <?php if ($onOrderQty > 0.0005) : ?>
                     <a class="dg-button dg-button--small dg-button--secondary" href="/app?page=artikel-leistungen&amp;list=ordered" title="Unterwegs — Menge unter Nachbestellt anpassen">Nachbestellt</a>
-                  <?php elseif ($isLow && $reorderUrl !== '') : ?>
+                    <?php elseif ($isLow && $reorderUrl !== '') : ?>
                     <a class="dg-button dg-button--small" href="<?= View::escape($reorderUrl) ?>" target="_blank" rel="noopener" title="<?= View::escape($reorderTitle) ?>">Nachbestellen</a>
                   <?php elseif ($isLow && $hasSource) : ?>
                     <span class="dg-button dg-button--small" title="<?= View::escape($reorderTitle . ' — Shop-URL optional, manuell recherchieren/bestellen') ?>">Nachbestellen<?= $reorderLabel !== '' ? ': ' . View::escape($reorderLabel) : '' ?></span>
                   <?php elseif ($isLow) : ?>
                     <span class="dg-muted" title="Keine Einkaufsquelle hinterlegt — manuell recherchieren und bestellen">Nachbestellen (manuell)</span>
+                  <?php endif; ?>
+                  <?php
+                    $reorderSuggestion = $reorderSuggestions[(int) ($item['id'] ?? 0)] ?? null;
+                  ?>
+                  <?php if ($isLow && is_array($reorderSuggestion)) : ?>
+                    <br><small class="dg-muted">Vorschlag: <?= View::escape((string) ($reorderSuggestion['suggested_label'] ?? '')) ?><?php if (trim((string) ($reorderSuggestion['order_qty_label'] ?? '')) !== '') : ?> · <?= View::escape((string) $reorderSuggestion['order_qty_label']) ?><?php endif; ?></small>
+                    <br><small class="dg-muted">Mindestmenge: <?= View::escape((string) ($reorderSuggestion['min_order_label'] ?? 'nicht erfasst')) ?> · Lieferzeit: <?= View::escape((string) ($reorderSuggestion['lead_time_label'] ?? 'nicht erfasst')) ?> · Bestelleinheit: <?= View::escape((string) ($reorderSuggestion['order_unit_label'] ?? 'nicht erfasst')) ?></small>
                   <?php endif; ?>
                   <?php if ($canEdit) : ?>
                     <button type="button" class="dg-button dg-button--small dg-stock-adjust-btn"

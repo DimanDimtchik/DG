@@ -45,9 +45,9 @@ assertAp16b(str_contains($hist, "'purchase_order'"), 'Historie kennt die Einkauf
 
 $purchaseList = (string) file_get_contents(DG_ROOT . '/src/Inventory/PurchaseListService.php');
 assertAp16b(str_contains($purchaseList, 'min_stock'), 'Einkaufsliste rechnet weiter mit dem Mindestbestand');
-assertAp16b(!str_contains($purchaseList, 'min_order_qty'), 'Einkaufsliste liest die Mindestmenge noch nicht');
-assertAp16b(!str_contains($purchaseList, 'lead_time_days'), 'Einkaufsliste liest die Lieferzeit noch nicht');
-assertAp16b(!str_contains($purchaseList, 'order_unit_code'), 'Einkaufsliste liest die Bestelleinheit noch nicht');
+assertAp16b(str_contains($purchaseList, 'min_order_qty'), 'Einkaufsliste liest die Mindestmenge der Quelle');
+assertAp16b(str_contains($purchaseList, 'lead_time_days'), 'Einkaufsliste liest die Lieferzeit');
+assertAp16b(str_contains($purchaseList, 'order_unit_code'), 'Einkaufsliste liest die Bestelleinheit');
 
 if (!Database::isConfigured()) {
     echo "SKIP: Live-Felder (keine DB-Konfiguration in dieser Umgebung)\n";
@@ -196,7 +196,7 @@ try {
     $open->execute(['aid' => $articleId]);
     $suggested = $open->fetchColumn();
     assertAp16b($suggested !== false, 'Einkaufsliste nimmt den Artikel weiter über den Mindestbestand auf');
-    assertAp16b((float) $suggested === 2.0, 'Einkaufsliste schlägt weiter die Fehlmenge zum Mindestbestand vor');
+    assertAp16b((float) $suggested === 10.5, 'Mindestmenge der Quelle hebt den Vorschlag an');
     $row = CalendarArticleRepository::findById($articleId);
     assertAp16b(is_array($row) && (float) ($row['stock_qty'] ?? 0) === 1.0, 'Einkaufsliste ändert den Bestand nicht');
     assertAp16b($movementCount($pdo, $articleId) === $movements, 'Ablehnung schreibt keine Bestandsbewegung');
