@@ -398,6 +398,105 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
       <div id="dg-place-audit-message" class="dg-scan-result" hidden></div>
       <div id="dg-place-audit-panel" class="dg-panel dg-panel--nested" hidden></div>
     </div>
+
+    <?php
+      $placeSuggestionArticleId = (int) ($_GET['article_id'] ?? 0);
+      $placeSuggestionArticles = [];
+      if ($dbConnected) {
+          $placeSuggestionArticles = StockMovementService::stockOverview(false);
+      }
+      $placeSuggestion = $placeSuggestionArticleId > 0
+          ? StockPlaceSuggestion::forArticle($placeSuggestionArticleId)
+          : null;
+    ?>
+    <section class="dg-panel dg-panel--nested dg-mt-4" id="dg-place-suggestion">
+      <h3 class="dg-subsection-title">Vorschlag Lagerplatz</h3>
+      <p class="dg-field-hint">Der Vorschlag nennt freie Plätze und feste Plätze dieses Artikels. Maße, Gewicht, Temperatur und Gefahrstoff stehen daneben. Fehlt die Angabe am Platz, heißt das Kriterium nicht erfasst und der Platz gilt nicht als geeignet. Die Einlagerung bleibt der Wareneingang.</p>
+      <form method="get" action="/app" class="dg-form">
+        <input type="hidden" name="page" value="lager">
+        <input type="hidden" name="view" value="platz-check">
+        <div class="dg-form-grid dg-form-grid--compact">
+          <label class="dg-field dg-field--wide">
+            <span>Artikel</span>
+            <select name="article_id"<?= !$dbConnected ? ' disabled' : '' ?>>
+              <option value="">— wählen —</option>
+              <?php foreach ($placeSuggestionArticles as $suggestionArticle) : ?>
+                <?php $suggestionArticleId = (int) ($suggestionArticle['id'] ?? 0); ?>
+                <option value="<?= $suggestionArticleId ?>"<?= $suggestionArticleId === $placeSuggestionArticleId ? ' selected' : '' ?>><?= View::escape((string) ($suggestionArticle['article_number'] ?? '')) ?> — <?= View::escape((string) ($suggestionArticle['title'] ?? '')) ?></option>
+              <?php endforeach; ?>
+            </select>
+          </label>
+        </div>
+        <div class="dg-form-actions">
+          <button type="submit" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Vorschlag anzeigen</button>
+        </div>
+      </form>
+      <?php if (is_array($placeSuggestion)) : ?>
+        <dl class="dg-dl dg-dl--compact dg-mt-3">
+          <div><dt>Maße</dt><dd><?= View::escape((string) ($placeSuggestion['measures_label'] ?? '')) ?></dd></div>
+          <div><dt>Gewicht</dt><dd><?= View::escape((string) ($placeSuggestion['weight_label'] ?? '')) ?></dd></div>
+          <div><dt>Temperatur</dt><dd><?= View::escape((string) ($placeSuggestion['temp_label'] ?? '')) ?></dd></div>
+          <div><dt>Gefahrstoff</dt><dd><?= View::escape((string) ($placeSuggestion['hazard_label'] ?? '')) ?></dd></div>
+          <?php if ((string) ($placeSuggestion['cooling_label'] ?? '') !== '') : ?>
+            <div><dt>Kühltransport</dt><dd><?= View::escape((string) $placeSuggestion['cooling_label']) ?></dd></div>
+          <?php endif; ?>
+          <?php if ((string) ($placeSuggestion['bulky_label'] ?? '') !== '') : ?>
+            <div><dt>Sperrgut</dt><dd><?= View::escape((string) $placeSuggestion['bulky_label']) ?></dd></div>
+          <?php endif; ?>
+          <?php if ((string) ($placeSuggestion['fragile_label'] ?? '') !== '') : ?>
+            <div><dt>Zerbrechlich</dt><dd><?= View::escape((string) $placeSuggestion['fragile_label']) ?></dd></div>
+          <?php endif; ?>
+        </dl>
+        <?php if ((string) ($placeSuggestion['measures_note'] ?? '') !== '') : ?>
+          <p class="dg-field-hint"><?= View::escape((string) $placeSuggestion['measures_note']) ?></p>
+        <?php endif; ?>
+        <?php if ((string) ($placeSuggestion['hazard_hint'] ?? '') !== '') : ?>
+          <p class="dg-field-hint dg-field-hint--warn"><?= View::escape((string) $placeSuggestion['hazard_hint']) ?></p>
+        <?php endif; ?>
+        <?php if (($placeSuggestion['rows'] ?? []) === []) : ?>
+          <p class="dg-muted"><?= View::escape((string) ($placeSuggestion['empty_note'] ?? '')) ?></p>
+        <?php else : ?>
+          <div class="dg-table-wrap dg-mt-3">
+            <table class="dg-table dg-table--compact">
+              <thead>
+                <tr>
+                  <th>Lagerplatz</th>
+                  <th>Art</th>
+                  <th>Modus</th>
+                  <th>Belegung</th>
+                  <th>Kapazität</th>
+                  <th>Maße</th>
+                  <th>Gewicht</th>
+                  <th>Temperatur</th>
+                  <th>Gefahrstoff</th>
+                  <th>Eignung</th>
+                </tr>
+              </thead>
+              <tbody>
+                <?php foreach ($placeSuggestion['rows'] as $suggestionRow) : ?>
+                  <tr>
+                    <td><?= View::escape((string) ($suggestionRow['place_label'] ?? '')) ?></td>
+                    <td><?= View::escape((string) ($suggestionRow['kind_label'] ?? '')) ?></td>
+                    <td><?= View::escape((string) ($suggestionRow['mode_label'] ?? '')) ?></td>
+                    <td><?= View::escape((string) ($suggestionRow['occupancy_label'] ?? '')) ?></td>
+                    <td><?= View::escape((string) ($suggestionRow['capacity_label'] ?? '')) ?></td>
+                    <td><?= View::escape((string) ($suggestionRow['measures_label'] ?? '')) ?></td>
+                    <td><?= View::escape((string) ($suggestionRow['weight_label'] ?? '')) ?></td>
+                    <td><?= View::escape((string) ($suggestionRow['temp_label'] ?? '')) ?></td>
+                    <td><?= View::escape((string) ($suggestionRow['hazard_label'] ?? '')) ?></td>
+                    <td><?= View::escape((string) ($suggestionRow['fit_label'] ?? '')) ?></td>
+                  </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
+          </div>
+        <?php endif; ?>
+        <p class="dg-field-hint"><?= View::escape((string) ($placeSuggestion['putaway_note'] ?? '')) ?></p>
+        <p class="dg-btn-row dg-mt-2">
+          <a class="dg-button" href="/app?page=lager&amp;view=wareneingang">Zum Wareneingang</a>
+        </p>
+      <?php endif; ?>
+    </section>
   </section>
 
   <?php elseif ($lagerView === 'bewegungen') : ?>

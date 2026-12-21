@@ -506,6 +506,7 @@ spl_autoload_register(static function (string $class): void {
         'StockLabelService' => '/src/Inventory/StockLabelService.php',
         'StockLabelPrintService' => '/src/Inventory/StockLabelPrintService.php',
         'StockPlaceAuditService' => '/src/Inventory/StockPlaceAuditService.php',
+        'StockPlaceSuggestion' => '/src/Inventory/StockPlaceSuggestion.php',
         'StockArticlePropertyHints' => '/src/Inventory/StockArticlePropertyHints.php',
         'AcademyTier' => '/src/Academy/AcademyTier.php',
         'AcademyAccessMode' => '/src/Academy/AcademyAccessMode.php',
