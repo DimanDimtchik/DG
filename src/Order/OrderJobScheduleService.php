@@ -464,7 +464,7 @@ final class OrderJobScheduleService
      * @param list<array{key: string, label: string, start: string, end: string}> $columns
      * @return array{offset: int, span: int}
      */
-    private static function placeOnAxis(array $bar, array $columns): array
+    public static function placeOnAxis(array $bar, array $columns): array
     {
         $shape = (string) ($bar['shape'] ?? '');
         if ($shape === 'marker') {

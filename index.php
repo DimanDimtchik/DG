@@ -9090,6 +9090,60 @@ switch ($path) {
                 header('Location: ' . $redirect, true, 302);
                 exit;
             }
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && (
+                isset($_POST['order_job_step_create'])
+                || isset($_POST['order_job_step_save'])
+                || isset($_POST['order_job_step_done'])
+                || isset($_POST['order_job_step_reopen'])
+                || isset($_POST['order_job_step_remove'])
+            )) {
+                $redirect = '/app?page=auftrag&id=' . $orderJobId;
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                } elseif (!OrderJobStepService::moduleOn()) {
+                    Flash::set('error', 'Der Zeitplan ist ausgeschaltet.');
+                } else {
+                    $stepId = (int) ($_POST['step_id'] ?? 0);
+                    try {
+                        if (isset($_POST['order_job_step_create'])) {
+                            OrderJobStepService::create(
+                                $orderJobId,
+                                (string) ($_POST['step_title'] ?? ''),
+                                (string) ($_POST['step_start_date'] ?? ''),
+                                (string) ($_POST['step_end_date'] ?? ''),
+                                (int) $user->id
+                            );
+                            Flash::set('success', 'Schritt angelegt.');
+                        } elseif (isset($_POST['order_job_step_save'])) {
+                            OrderJobStepService::save(
+                                $orderJobId,
+                                $stepId,
+                                (string) ($_POST['step_title'] ?? ''),
+                                (string) ($_POST['step_start_date'] ?? ''),
+                                (string) ($_POST['step_end_date'] ?? ''),
+                                (int) $user->id
+                            );
+                            Flash::set('success', 'Schritt gespeichert.');
+                        } elseif (isset($_POST['order_job_step_done'])) {
+                            OrderJobStepService::markDone($orderJobId, $stepId, (int) $user->id);
+                            Flash::set('success', 'Schritt ist fertig.');
+                        } elseif (isset($_POST['order_job_step_reopen'])) {
+                            OrderJobStepService::reopen($orderJobId, $stepId, (int) $user->id);
+                            Flash::set('success', 'Schritt ist wieder offen.');
+                        } else {
+                            OrderJobStepService::remove($orderJobId, $stepId, (int) $user->id);
+                            Flash::set('success', 'Schritt entfernt.');
+                        }
+                    } catch (Throwable $e) {
+                        Flash::set('error', $e->getMessage());
+                        if (isset($_POST['order_job_step_save']) && $stepId > 0) {
+                            $redirect .= '&schritt=' . $stepId;
+                        }
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
+                exit;
+            }
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_time_save'])) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {

@@ -1033,6 +1033,9 @@ final class OrderJobService
             } elseif ($kind === 'schedule') {
                 $fromLabel = self::scheduleEventLabel($from);
                 $toLabel = self::scheduleEventLabel($to);
+            } elseif ($kind === 'step') {
+                $fromLabel = self::stepEventLabel($from);
+                $toLabel = self::stepEventLabel($to);
             }
             $actor = trim((string) ($event['actor_display_name'] ?? ''));
             if ($actor === '') {
@@ -1041,7 +1044,7 @@ final class OrderJobService
             $rows[] = [
                 'id' => (int) ($event['id'] ?? 0),
                 'kind' => $kind,
-                'kind_label' => $kind === 'status' ? 'Stand' : ($kind === 'schedule' ? 'Zeitplan' : 'Änderung'),
+                'kind_label' => $kind === 'status' ? 'Stand' : ($kind === 'schedule' ? 'Zeitplan' : ($kind === 'step' ? 'Schritt' : 'Änderung')),
                 'from_value' => $from,
                 'to_value' => $to,
                 'from_label' => $fromLabel,
@@ -1070,6 +1073,37 @@ final class OrderJobService
         $due = self::displayCalendarDay(trim((string) ($parts[1] ?? '')));
 
         return 'Beginn ' . $start . ', Frist ' . $due;
+    }
+
+    /**
+     * Ereigniswert eines Schritts. Datum als TT.MM.JJJJ. Fertig, offen und entfernt bleiben Text.
+     */
+    public static function stepEventLabel(string $value): string
+    {
+        $value = trim($value);
+        if ($value === '' || $value === '—') {
+            return '—';
+        }
+        if ($value === 'offen' || $value === 'fertig' || $value === 'entfernt') {
+            return $value;
+        }
+        $parts = explode(' | ', $value);
+        if (count($parts) === 3) {
+            $title = trim((string) $parts[0]);
+            $start = self::displayCalendarDay(trim((string) $parts[1]));
+            $end = self::displayCalendarDay(trim((string) $parts[2]));
+
+            return ($title !== '' ? $title : 'Schritt') . ', Beginn ' . $start . ', Ende ' . $end;
+        }
+        if (count($parts) === 2) {
+            $title = trim((string) $parts[0]);
+            $state = trim((string) $parts[1]);
+            if ($state === 'offen' || $state === 'fertig' || $state === 'entfernt') {
+                return ($title !== '' ? $title : 'Schritt') . ': ' . $state;
+            }
+        }
+
+        return $value;
     }
 
     private static function displayCalendarDay(string $value): string

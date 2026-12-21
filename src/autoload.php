@@ -482,6 +482,7 @@ spl_autoload_register(static function (string $class): void {
         'OrderJobRepository' => '/src/Order/OrderJobRepository.php',
         'OrderJobService' => '/src/Order/OrderJobService.php',
         'OrderJobScheduleService' => '/src/Order/OrderJobScheduleService.php',
+        'OrderJobStepService' => '/src/Order/OrderJobStepService.php',
         'OrderJobResultService' => '/src/Order/OrderJobResultService.php',
         'OrderJobTimeService' => '/src/Order/OrderJobTimeService.php',
         'OrderJobMaterialService' => '/src/Order/OrderJobMaterialService.php',

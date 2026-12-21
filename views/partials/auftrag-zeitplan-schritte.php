@@ -1,0 +1,229 @@
+<?php
+/**
+ * Schritte am einzelnen Vorgang. Tabelle und Balken. Keine Abhängigkeit.
+ *
+ * @var int $jobId
+ * @var array<string, mixed>|null $orderJobStepChart
+ * @var list<array<string, mixed>> $orderJobStepRows
+ * @var array<string, mixed>|null $orderJobStepEdit
+ * @var callable $fmtDate
+ */
+$jobId = (int) ($jobId ?? 0);
+$chart = is_array($orderJobStepChart ?? null) ? $orderJobStepChart : [];
+$stepRows = is_array($orderJobStepRows ?? null) ? $orderJobStepRows : [];
+$edit = is_array($orderJobStepEdit ?? null) ? $orderJobStepEdit : null;
+$columns = is_array($chart['columns'] ?? null) ? $chart['columns'] : [];
+$chartRows = is_array($chart['rows'] ?? null) ? $chart['rows'] : [];
+$scale = OrderJobScheduleService::normalizeScale((string) ($chart['scale'] ?? ''));
+$colCount = count($columns);
+?>
+<section class="dg-panel">
+  <h2 class="dg-subsection-title">Schritte</h2>
+  <p class="dg-field-hint">Schritte planen die Bearbeitung. Ein leerer Beginn wird nicht ergänzt. Das Ende darf nicht vor dem Beginn liegen.</p>
+
+  <form class="dg-form dg-mb-4" method="get" action="/app">
+    <input type="hidden" name="page" value="auftrag">
+    <input type="hidden" name="id" value="<?= $jobId ?>">
+    <?php if (is_array($edit)) : ?>
+      <input type="hidden" name="schritt" value="<?= (int) ($edit['id'] ?? 0) ?>">
+    <?php endif; ?>
+    <div class="dg-form-grid">
+      <label class="dg-field">
+        <span>Maßstab</span>
+        <select name="massstab">
+          <option value="tag"<?= $scale === 'tag' ? ' selected' : '' ?>>Tag</option>
+          <option value="woche"<?= $scale === 'woche' ? ' selected' : '' ?>>Woche</option>
+        </select>
+      </label>
+    </div>
+    <div class="dg-form-actions">
+      <button type="submit" class="dg-button dg-button--primary">Anzeigen</button>
+    </div>
+  </form>
+
+  <?php if ($colCount > 0 && $chartRows !== []) : ?>
+    <div class="dg-gantt dg-mb-4" style="--dg-gantt-cols: <?= $colCount ?>;">
+      <div class="dg-gantt__head">
+        <div class="dg-gantt__label">Schritt</div>
+        <div class="dg-gantt__axis">
+          <?php foreach ($columns as $column) : ?>
+            <div class="dg-gantt__tick"><?= View::escape((string) ($column['label'] ?? '')) ?></div>
+          <?php endforeach; ?>
+        </div>
+      </div>
+      <?php foreach ($chartRows as $row) :
+          $shape = (string) ($row['shape'] ?? '');
+          $offset = (int) ($row['offset'] ?? 0);
+          $span = (int) ($row['span'] ?? 0);
+          $hint = trim((string) ($row['hint'] ?? ''));
+          $overdue = !empty($row['overdue']);
+          $done = !empty($row['done']);
+          $barClass = 'dg-gantt__bar';
+          if ($shape === 'marker') {
+              $barClass .= ' dg-gantt__bar--marker';
+          }
+          if ($done) {
+              $barClass .= ' dg-gantt__bar--done';
+          }
+          if ($overdue) {
+              $barClass .= ' dg-gantt__bar--overdue';
+          }
+          ?>
+        <div class="dg-gantt__row">
+          <div class="dg-gantt__label">
+            <span class="dg-gantt__name"><?= View::escape((string) ($row['label'] ?? '')) ?></span>
+            <span class="dg-gantt__status"><?= View::escape((string) ($row['status_label'] ?? '')) ?></span>
+            <?php if ($hint !== '') : ?>
+              <span class="dg-gantt__hint"><?= View::escape($hint) ?></span>
+            <?php endif; ?>
+            <?php if ($overdue) : ?>
+              <span class="dg-gantt__hint">überfällig</span>
+            <?php endif; ?>
+            <?php if ($done) : ?>
+              <span class="dg-gantt__hint">fertig</span>
+            <?php endif; ?>
+          </div>
+          <div class="dg-gantt__track">
+            <?php if ($offset > 0 && $span > 0) : ?>
+              <div class="<?= View::escape($barClass) ?>" style="--dg-gantt-offset: <?= $offset ?>; --dg-gantt-span: <?= $span ?>;"></div>
+            <?php endif; ?>
+          </div>
+        </div>
+      <?php endforeach; ?>
+    </div>
+  <?php endif; ?>
+
+  <?php
+    $stepJobId = $jobId;
+    CrmDataTable::make(
+        [
+            [
+                'key' => 'label',
+                'label' => 'Bezeichnung',
+                'cell' => static function (array $row): string {
+                    $label = trim((string) ($row['label'] ?? ''));
+                    $html = View::escape($label !== '' ? $label : '—');
+                    $hint = trim((string) ($row['hint'] ?? ''));
+                    if ($hint !== '') {
+                        $html .= ' <span class="dg-field-hint">' . View::escape($hint) . '</span>';
+                    }
+
+                    return $html;
+                },
+            ],
+            [
+                'key' => 'start_date',
+                'label' => 'Beginn',
+                'cell' => static function (array $row) use ($fmtDate): string {
+                    return View::escape($fmtDate((string) ($row['start_date'] ?? '')));
+                },
+            ],
+            [
+                'key' => 'end_date',
+                'label' => 'Ende',
+                'cell' => static function (array $row) use ($fmtDate): string {
+                    $date = View::escape($fmtDate((string) ($row['end_date'] ?? '')));
+                    if (empty($row['overdue'])) {
+                        return $date;
+                    }
+
+                    return $date . ' <span class="dg-badge dg-badge--error">überfällig</span>';
+                },
+            ],
+            [
+                'key' => 'status_label',
+                'label' => 'Stand',
+                'cell' => static function (array $row): string {
+                    $status = trim((string) ($row['status_label'] ?? ''));
+
+                    return View::escape($status !== '' ? $status : '—');
+                },
+            ],
+        ],
+        $stepRows,
+        null,
+        'Noch kein Schritt an diesem Auftrag.',
+        false,
+        static function (array $row) use ($stepJobId): string {
+            $stepId = (int) ($row['id'] ?? 0);
+            if ($stepId < 1) {
+                return '—';
+            }
+            $html = CrmDataTable::actionButton(
+                'Ändern',
+                '/app?page=auftrag&id=' . $stepJobId . '&schritt=' . $stepId
+            );
+            $action = !empty($row['done']) ? 'order_job_step_reopen' : 'order_job_step_done';
+            $label = !empty($row['done']) ? 'Wieder öffnen' : 'Fertig';
+            $html .= '<form class="dg-form" method="post" action="/app?page=auftrag&amp;id=' . $stepJobId . '">'
+                . '<input type="hidden" name="_csrf" value="' . View::escape(Csrf::token()) . '">'
+                . '<input type="hidden" name="id" value="' . $stepJobId . '">'
+                . '<input type="hidden" name="step_id" value="' . $stepId . '">'
+                . '<input type="hidden" name="' . $action . '" value="1">'
+                . '<button type="submit" class="dg-button dg-button--small">' . View::escape($label) . '</button>'
+                . '</form>';
+            $html .= '<form class="dg-form" method="post" action="/app?page=auftrag&amp;id=' . $stepJobId . '">'
+                . '<input type="hidden" name="_csrf" value="' . View::escape(Csrf::token()) . '">'
+                . '<input type="hidden" name="id" value="' . $stepJobId . '">'
+                . '<input type="hidden" name="step_id" value="' . $stepId . '">'
+                . '<input type="hidden" name="order_job_step_remove" value="1">'
+                . '<button type="submit" class="dg-button dg-button--small">Entfernen</button>'
+                . '</form>';
+
+            return $html;
+        }
+    )->render();
+  ?>
+
+  <?php if (is_array($edit)) : ?>
+    <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>">
+      <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+      <input type="hidden" name="id" value="<?= $jobId ?>">
+      <input type="hidden" name="step_id" value="<?= (int) ($edit['id'] ?? 0) ?>">
+      <input type="hidden" name="order_job_step_save" value="1">
+      <div class="dg-form-grid">
+        <label class="dg-field dg-field--wide">
+          <span>Bezeichnung</span>
+          <input type="text" name="step_title" maxlength="191" required value="<?= View::escape((string) ($edit['title'] ?? '')) ?>">
+        </label>
+        <label class="dg-field">
+          <span>Beginn</span>
+          <input type="date" name="step_start_date" value="<?= View::escape((string) ($edit['start_date'] ?? '')) ?>">
+        </label>
+        <label class="dg-field">
+          <span>Ende</span>
+          <input type="date" name="step_end_date" value="<?= View::escape((string) ($edit['end_date'] ?? '')) ?>">
+        </label>
+      </div>
+      <p class="dg-field-hint">Leere Felder bleiben leer. Das Ende darf nicht vor dem Beginn liegen.</p>
+      <div class="dg-form-actions">
+        <button type="submit" class="dg-button dg-button--primary">Schritt speichern</button>
+        <a class="dg-button" href="/app?page=auftrag&amp;id=<?= $jobId ?>">Abbrechen</a>
+      </div>
+    </form>
+  <?php endif; ?>
+
+  <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>">
+    <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+    <input type="hidden" name="id" value="<?= $jobId ?>">
+    <input type="hidden" name="order_job_step_create" value="1">
+    <div class="dg-form-grid">
+      <label class="dg-field dg-field--wide">
+        <span>Bezeichnung</span>
+        <input type="text" name="step_title" maxlength="191" required>
+      </label>
+      <label class="dg-field">
+        <span>Beginn</span>
+        <input type="date" name="step_start_date">
+      </label>
+      <label class="dg-field">
+        <span>Ende</span>
+        <input type="date" name="step_end_date">
+      </label>
+    </div>
+    <p class="dg-field-hint">Der Schritt bleibt am Auftrag und ändert keinen Beleg.</p>
+    <div class="dg-form-actions">
+      <button type="submit" class="dg-button dg-button--primary">Schritt anlegen</button>
+    </div>
+  </form>
+</section>
