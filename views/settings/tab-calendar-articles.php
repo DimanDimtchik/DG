@@ -102,6 +102,10 @@ $afaPresets = AfaCatalog::presets();
 $fixedAssetRoleHint = ArticleFixedAssetHooks::roleHint();
 $variantHint = ArticleVariantHooks::hint();
 $packUnitHint = ArticleUnitConversion::hint();
+$packSuggestionsByArticle = [];
+if ($dbConnected && class_exists('ArticlePackSuggestion')) {
+    $packSuggestionsByArticle = ArticlePackSuggestion::forArticleRows($calendarArticles);
+}
 $variantParentOptions = ArticleVariantHooks::parentOptions();
 $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
 ?>
@@ -765,6 +769,7 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                           'variant_parent_id' => $article['variant_parent_id'] ?? null,
                           'variant_label' => (string) ($article['variant_label'] ?? ''),
                           'pack_units' => $article['pack_units'] ?? [],
+                          'pack_suggestion' => $packSuggestionsByArticle[(int) $article['id']] ?? ArticlePackSuggestion::empty((string) ($article['unit'] ?? 'Stück')),
                           'min_stock' => (float) ($article['min_stock'] ?? 0),
                           'stock_location_id' => (int) ($article['stock_location_id'] ?? 0),
                           'stock_hall_id' => (int) ($article['stock_hall_id'] ?? 0),
@@ -1096,6 +1101,25 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
           <div id="dg-pack-units-list" class="dg-pack-units"></div>
           <div class="dg-btn-row dg-mt-2">
             <button type="button" class="dg-button dg-button--small" id="dg-pack-unit-add"<?= !$dbConnected ? ' disabled' : '' ?>>+ Einheit</button>
+          </div>
+          <div class="dg-mt-3" id="dg_article_pack_suggestion">
+            <p class="dg-field-hint">Vorschlag aus der gespeicherten Verpackungskette. Er legt keine Einheit an und bucht keinen Bestand.</p>
+            <p class="dg-muted" id="dg-pack-suggestion-empty">Nur die Lagereinheit ist da.</p>
+            <p class="dg-field-hint" id="dg-pack-suggestion-shipping" hidden></p>
+            <div class="dg-table-wrap" id="dg-pack-suggestion-table-wrap" hidden>
+              <table class="dg-table dg-table--compact">
+                <thead>
+                  <tr>
+                    <th>Pack-Einheit</th>
+                    <th>Anzahl</th>
+                    <th>Kette</th>
+                    <th>Gewicht</th>
+                    <th>Maße</th>
+                  </tr>
+                </thead>
+                <tbody id="dg-pack-suggestion-body"></tbody>
+              </table>
+            </div>
           </div>
         </fieldset>
       </div>
