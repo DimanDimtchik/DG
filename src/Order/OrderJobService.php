@@ -1030,6 +1030,9 @@ final class OrderJobService
             if ($kind === 'status') {
                 $fromLabel = $from !== '' ? self::catalogStatusLabel($from) : '—';
                 $toLabel = $to !== '' ? self::catalogStatusLabel($to) : '—';
+            } elseif ($kind === 'schedule') {
+                $fromLabel = self::scheduleEventLabel($from);
+                $toLabel = self::scheduleEventLabel($to);
             }
             $actor = trim((string) ($event['actor_display_name'] ?? ''));
             if ($actor === '') {
@@ -1038,7 +1041,7 @@ final class OrderJobService
             $rows[] = [
                 'id' => (int) ($event['id'] ?? 0),
                 'kind' => $kind,
-                'kind_label' => $kind === 'status' ? 'Stand' : 'Änderung',
+                'kind_label' => $kind === 'status' ? 'Stand' : ($kind === 'schedule' ? 'Zeitplan' : 'Änderung'),
                 'from_value' => $from,
                 'to_value' => $to,
                 'from_label' => $fromLabel,
@@ -1051,6 +1054,35 @@ final class OrderJobService
         }
 
         return $rows;
+    }
+
+    /**
+     * Ereigniswert Beginn / Frist. Leere Seite bleibt ein Strich. Datum als TT.MM.JJJJ.
+     */
+    private static function scheduleEventLabel(string $value): string
+    {
+        $value = trim($value);
+        if ($value === '') {
+            return '—';
+        }
+        $parts = explode(' / ', $value, 2);
+        $start = self::displayCalendarDay(trim((string) ($parts[0] ?? '')));
+        $due = self::displayCalendarDay(trim((string) ($parts[1] ?? '')));
+
+        return 'Beginn ' . $start . ', Frist ' . $due;
+    }
+
+    private static function displayCalendarDay(string $value): string
+    {
+        if ($value === '' || $value === '—') {
+            return '—';
+        }
+        $day = self::calendarDay($value);
+        if ($day === '' || preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $day, $match) !== 1) {
+            return $value;
+        }
+
+        return $match[3] . '.' . $match[2] . '.' . $match[1];
     }
 
     /**

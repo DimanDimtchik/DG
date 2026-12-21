@@ -75,6 +75,15 @@ $showCustomerStatus = $file !== [] && $jobId > 0 && OrderJobCustomerTokenService
 $orderJobCustomerTokenRows = $showCustomerStatus ? OrderJobCustomerTokenService::listForJob($jobId) : [];
 $customerTokenOnce = $showCustomerStatus ? trim((string) ($orderJobCustomerTokenOnce ?? '')) : '';
 $customerTokenDefaultExpiry = date('Y-m-d', strtotime('+30 days') ?: time());
+$showSchedule = $file !== [] && $jobId > 0 && OrderJobScheduleService::moduleOn();
+$orderJobSchedule = null;
+if ($showSchedule) {
+    try {
+        $orderJobSchedule = OrderJobScheduleService::readForJob($jobId);
+    } catch (Throwable) {
+        $orderJobSchedule = null;
+    }
+}
 $showMilestones = $file !== [] && $jobId > 0 && OrderJobMilestoneService::moduleOn();
 $orderJobMilestoneRows = $showMilestones ? OrderJobMilestoneService::listForJob($jobId) : [];
 $orderJobMilestoneBilling = $showMilestones
@@ -145,6 +154,57 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
           <dd><?= View::escape($owner !== '' ? $owner : '—') ?></dd>
         </dl>
       </section>
+
+      <?php if ($showSchedule) : ?>
+        <section class="dg-panel">
+          <h2 class="dg-subsection-title">Zeitraum</h2>
+          <p class="dg-field-hint">Beginn und eigene Frist planen die Bearbeitung. Das Lieferdatum am Beleg bleibt. Ein leerer Beginn wird nicht ergänzt.</p>
+          <?php if (!is_array($orderJobSchedule)) : ?>
+            <p class="dg-field-hint">Der Zeitraum ist noch nicht lesbar.</p>
+          <?php else : ?>
+            <?php
+              $scheduleHint = trim((string) ($orderJobSchedule['hint'] ?? ''));
+              $scheduleShape = (string) ($orderJobSchedule['shape'] ?? '');
+              $scheduleShapeLabel = $scheduleShape === 'bar'
+                  ? 'Balken von Beginn bis Frist'
+                  : ($scheduleShape === 'marker' ? 'Marke am Fristtag' : 'ohne Balken');
+            ?>
+            <dl class="dg-dl">
+              <dt>Darstellung</dt>
+              <dd><?= View::escape($scheduleShapeLabel) ?></dd>
+              <dt>Beginn</dt>
+              <dd><?= View::escape($fmtDate((string) ($orderJobSchedule['start_date'] ?? ''))) ?></dd>
+              <dt>Wirksame Frist</dt>
+              <dd><?= View::escape($fmtDate((string) ($orderJobSchedule['due_date'] ?? ''))) ?></dd>
+            </dl>
+            <?php if ($scheduleHint !== '') : ?>
+              <p class="dg-field-hint"><?= View::escape($scheduleHint) ?></p>
+            <?php endif; ?>
+            <?php if (!empty($orderJobSchedule['overdue'])) : ?>
+              <p class="dg-field-hint dg-field-hint--warn"><?= View::escape((string) ($orderJobSchedule['overdue_label'] ?? 'überfällig')) ?></p>
+            <?php endif; ?>
+            <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>">
+              <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+              <input type="hidden" name="id" value="<?= $jobId ?>">
+              <input type="hidden" name="order_job_schedule_save" value="1">
+              <div class="dg-form-grid">
+                <label class="dg-field">
+                  <span>Beginn</span>
+                  <input type="date" name="start_date" value="<?= View::escape((string) ($orderJobSchedule['start_date'] ?? '')) ?>">
+                </label>
+                <label class="dg-field">
+                  <span>Eigene Frist</span>
+                  <input type="date" name="due_date" value="<?= View::escape((string) ($orderJobSchedule['own_due_date'] ?? '')) ?>">
+                </label>
+              </div>
+              <p class="dg-field-hint">Ohne eigene Frist gilt das Lieferdatum des Kopfbelegs. Leere Felder bleiben leer.</p>
+              <div class="dg-form-actions">
+                <button type="submit" class="dg-button dg-button--primary">Zeitraum speichern</button>
+              </div>
+            </form>
+          <?php endif; ?>
+        </section>
+      <?php endif; ?>
 
       <?php if ($showDispatch) : ?>
         <section class="dg-panel">

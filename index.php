@@ -9068,6 +9068,28 @@ switch ($path) {
                 header('Location: ' . $redirect, true, 302);
                 exit;
             }
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_schedule_save'])) {
+                $redirect = '/app?page=auftrag&id=' . $orderJobId;
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                } elseif (!OrderJobScheduleService::moduleOn()) {
+                    Flash::set('error', 'Der Zeitplan ist ausgeschaltet.');
+                } else {
+                    try {
+                        OrderJobScheduleService::save(
+                            $orderJobId,
+                            (string) ($_POST['start_date'] ?? ''),
+                            (string) ($_POST['due_date'] ?? ''),
+                            (int) $user->id
+                        );
+                        Flash::set('success', 'Zeitraum gespeichert.');
+                    } catch (Throwable $e) {
+                        Flash::set('error', $e->getMessage());
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
+                exit;
+            }
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_time_save'])) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
