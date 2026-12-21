@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues Artikelprodukt · parallele Tabelle `articles` · Shop-Sync · Live-Lizenz ETIM/eCl@ss · Cloud-Katalog-API · stilles Buchen · automatische Bestellung · SKR-Bestandskonten · mehrere Filiallager · PIM-Matrix · MES/SPS · Amazon-Katalog · DATEV/ELSTER ändern · Anlagenbuch neu bauen.
 
-Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkaufsfelder · **AP17 ✅** optionale Gruppen Logistik, Qualität und Recht, Nachhaltigkeit · **AP10a ✅** Spec Import · **AP10b ✅** Schema Importlauf und Prüfliste · **AP10c ✅** CSV/JSON lesen und Prüfliste · **AP10d ✅** Übernahme nach Bestätigung · **AP10 ✅**. Nächste ID: **AP11a**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
+Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkaufsfelder · **AP17 ✅** optionale Gruppen Logistik, Qualität und Recht, Nachhaltigkeit · **AP10a ✅** Spec Import · **AP10b ✅** Schema Importlauf und Prüfliste · **AP10c ✅** CSV/JSON lesen und Prüfliste · **AP10d ✅** Übernahme nach Bestätigung · **AP10 ✅** · **AP11a ✅** Spec Vorschläge. Nächste ID: **AP11b**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
 
 ---
 
@@ -75,10 +75,10 @@ Eine inaktive Gruppe erscheint weder in Suche, Filter noch Importvorschlag.
 | E8 | **Import** liest nur eine Datei, die die Instanz hochlädt oder unter dem Instanz-Speicher ablegt. Formate dieser Welle: CSV und JSON. Kein Abruf bei GS1, ETIM, eCl@ss oder UNSPSC. |
 | E9 | **Lizenz:** ETIM und eCl@ss dürfen nur importiert werden, wenn die Instanz die Datei selbst besitzt. Das CRM lädt keinen Katalog herunter und speichert keinen Lizenzschlüssel. |
 | E10 | **Staging:** Import schreibt zuerst eine Prüfliste. Übernahme nur nach sichtbarer Bestätigung. Bestehender Wert wird nicht still überschrieben; die Zeile bleibt Konflikt, bis der Mensch Übernehmen oder Behalten wählt. |
-| E11 | **Vorschlag Verpackung** nennt Pack-Einheit, Anzahl und Summe aus Maßen und Gewicht, soweit die Werte da sind. Fehlt ein Maß, heißt die Zeile „Maß fehlt“. Kein Karton wird angelegt. |
-| E12 | **Vorschlag Lagerplatz** nennt geeignete Plätze aus Maßen, Gewicht, Temperatur und Gefahrstoff, soweit Hinweise und Platzdaten da sind. Einlagerung bleibt der bestehende Wareneingang. |
-| E13 | **Vorschlag Nachbestellung** nutzt Bestand, `min_stock`, Reservierung, offene Einkaufsliste, bevorzugte Quelle, Mindestmenge und Lieferzeit. Die Menge ist ein Vorschlag. Bestellt wird weiter über den bestehenden Link **Nachbestellen**. |
-| E14 | Fehlt eine Grundlage, heißt der Hinweis „nicht erfasst“. Er zählt nicht als 0 und erzeugt keinen scheinbaren Vorschlag. |
+| E11 | **Vorschlag Verpackung** liest die vorhandene Pack-Kette und den Faktor zur Lagereinheit. Er nennt Pack-Einheit, Anzahl aus dem Faktor und, soweit vorhanden, Gewicht. Maße zählen nur, wenn Länge, Breite und Höhe alle drei da sind. Fehlt eines davon, heißt die Zeile „Maß fehlt“. Pack-Einheiten haben keine eigenen Maße. Kein Karton wird angelegt. |
+| E12 | **Vorschlag Lagerplatz** nutzt vorhandene Platzdaten: frei oder belegt, fest oder flexibel, Art Palette/Karton/Einheit, feste Zuordnung. Maße, Höchstgewicht, Temperaturzone und Gefahrstoffzone stehen am Platz nicht. Artikelhinweise zu Maß, Gewicht, Temperatur und Gefahrstoff stehen daneben. Fehlt die Platzangabe zu einem Kriterium, heißt dieses Kriterium „nicht erfasst“ und macht den Platz nicht geeignet. Einlagerung bleibt der bestehende Wareneingang. |
+| E13 | **Vorschlag Nachbestellung** behält die heutige Rechnung aus Bestand, `min_stock`, Reservierung und Nachbestellt. Bevorzugte Quelle, Mindestmenge, Lieferzeit und Bestelleinheit kommen dazu, soweit sie gesetzt sind. Leere Mindestmenge lässt die Menge beim Mindestbestand. Die Menge ist ein Vorschlag. Bestellt wird weiter über den bestehenden Link **Nachbestellen** bzw. den Knopf **Bestellen** der Einkaufsliste. |
+| E14 | Fehlt eine Grundlage, heißt der Hinweis „Maß fehlt“ bei einem fehlenden Maß und sonst „nicht erfasst“. Er zählt nicht als 0 und nicht als „kein Gefahrstoff“. Er erzeugt keinen scheinbaren Vorschlag. `min_stock` ist ein Kernfeld; der gespeicherte Wert 0 bleibt die heutige Regel „kein Mindestbestand“ und gilt nicht als fehlend. |
 | E15 | Jede neue Übersicht hat dieselben Zeilen als Tabelle. Der Hinweis ist nicht der einzige Weg. |
 | E16 | Endnutzer-Texte nennen die Sache: „Merkmal suchen“, „Klassifikation“, „Verpackungskette“, „Vorschlag“. Keine Mini-ID und kein Setting-Schlüssel. |
 
@@ -108,7 +108,7 @@ Eine inaktive Gruppe erscheint weder in Suche, Filter noch Importvorschlag.
 | AP10c | [x] 2026-12-21 CSV/JSON lesen und Prüfliste füllen |
 | AP10d | [x] 2026-12-21 Übernahme nach Bestätigung |
 | AP10 | [x] 2026-12-21 Eltern-ID Standards-Import |
-| AP11a | [ ] Spec Vorschläge ohne Buchung |
+| AP11a | [x] 2026-12-21 Spec Vorschläge ohne Buchung |
 | AP11b | [ ] Vorschlag Verpackung |
 | AP11c | [ ] Vorschlag Lagerplatz |
 | AP11d | [ ] Vorschlag Nachbestellung |
@@ -176,7 +176,8 @@ AP17 darf parallel zu AP13–AP16 laufen. AP10 startet erst nach AP14b. AP11 sta
 | Chargen, Serien, MHD | ✅ AP9 | AP11 ändert die Lot-Pflicht nicht |
 | Einkaufsquellen und Einkaufsliste | ✅ Lager Phase 2–3 | AP16 ergänzt Menge und Lieferzeit; AP11d schlägt vor |
 | Katalog-Import Kernspalten | ✅ | AP10 ist ein eigener Lauf für Klassifikation und Merkmale |
-| Klassifikation, Zoll, Pack-Kette, Standard-Import, Vorschlagsservices | fehlt | diese Serie |
+| Klassifikation, Zoll, Pack-Kette, Standard-Import | ✅ AP10 · AP14 · AP15 | Vorschlagsservices fehlen noch (AP11) |
+| Platzstruktur | ✅ Ort, Halle, Regal, Platz | Art, fest/flexibel und Belegung. Keine Maße, kein Höchstgewicht, keine Temperatur- oder Gefahrstoffzone am Platz |
 
 `ArticleUnitConversion::hint()` darf bis AP15b den Satz zur späteren Disposition behalten. AP15b und AP11 ersetzen den Satz, sobald die Kette bzw. der Vorschlag steht.
 
@@ -474,12 +475,80 @@ Dateien: `ArticleStandardImportService`, dieselbe View, `CalendarArticleReposito
 
 Wenn AP10a–AP10d `[x]` sind: **AP10** `[x]`. **AP10 ✅** 2026-12-21.
 
-### AP11a — Spec Vorschläge
+### AP11a — Spec Vorschläge — **erledigt 2026-12-21**
 
 Dateien: nur dieser Plan. Kein PHP.
 
-- E11–E14 gegen den gebauten Stand AP5, AP8, AP9, AP15, AP16 und die Einkaufsliste prüfen.
-- Abweichung nur hier nachziehen. Keine Tabelle, wenn die Spec mit dem Ist auskommt.
+- [x] E11–E14 gegen den gebauten Stand AP5, AP8, AP9, AP15, AP16 und die Einkaufsliste geprüft.
+- [x] Abweichung nur hier nachgezogen. Keine neue Tabelle. Die Spec kommt mit dem Ist aus.
+
+Dieser Lauf schreibt die Regeln für die drei Vorschläge. Er baut keinen Service, keine Maske und keine Migration. Nichts bucht Bestand, nichts legt einen Karton an, nichts lagert ein und nichts bestellt.
+
+#### Gebauter Stand, den die Vorschläge lesen
+
+| Baustein | Ist |
+|----------|-----|
+| Maße und Gewicht | Gruppe `masse_gewicht`: Länge, Breite, Höhe in mm, Nettogewicht in kg. Gelesen über `StockArticlePropertyHints`, nur wenn die Gruppe aktiv ist. |
+| Lagerung | Gruppe `lagerung`: Mindest- und Höchsttemperatur, Gefahrstoff, Lagerhinweis. Dieselbe Leseregel. |
+| Logistik | Gruppe `logistik`, Standard aus: Versandgewicht, Sperrgut, zerbrechlich, Kühltransport. Gefahrstoff bleibt in der Gruppe Lagerung. |
+| Pack-Kette | `dg_article_pack_units`: Code, Bezeichnung, `factor_to_stock`, optional Eltern. Keine eigenen Maße und kein eigenes Gewicht. Umrechnung bucht nicht. |
+| Chargen | Flags `track_lot`, `track_serial`, `track_expiry`. Der Vorschlag ändert die Pflicht nicht und legt keine Charge an. |
+| Platz | Art `pallet`, `carton` oder `unit`, fest oder flexibel, Belegung, feste Artikelzuordnung. Regal kennt die Zahl der Stellplätze. Keine Maße, kein Höchstgewicht, keine Temperatur- und keine Gefahrstoffzone. |
+| Einkauf | Quelle mit optionaler Mindestmenge, Lieferzeit in Tagen und Bestelleinheit. Leer bleibt leer. Die Einkaufsliste rechnet heute mit `min_stock`. |
+| Einkaufsliste | Liegt unter Artikel & Leistungen, Liste Einkauf. Spalten Vorschlag und Menge. Knopf **Bestellen** und Link zum Shop. Lager zeigt in der Bestandsliste den Link **Nachbestellen**. |
+
+Eine inaktive Gruppe liefert keinen Wert an den Vorschlag. Der gespeicherte Wert bleibt.
+
+Varianten sind eigene Artikel mit eigenem Bestand. Der Vorschlag gilt für genau einen Artikel und addiert keine Kindbestände.
+
+#### Gemeinsame Regeln
+
+- Nur lesen und anzeigen. `postsStockMovement` der Umrechnung bleibt falsch. Ein neuer Vorschlagsdienst bucht ebenfalls nicht.
+- Der Hinweis ist nicht der einzige Weg. Dieselben Zeilen stehen in einer Tabelle.
+- Endnutzer-Texte: „Vorschlag“, „Maß fehlt“, „nicht erfasst“, „Verpackungskette“, „Lagerplatz“, „Nachbestellen“. Keine Mini-ID.
+- Fehlender Gefahrstoff-Wert heißt „nicht erfasst“. Er heißt nicht „kein Gefahrstoff“ und macht keinen Platz geeignet.
+- Fehlende Temperatur heißt „nicht erfasst“. Sie wird nicht als Raumtemperatur gelesen.
+- Der bestehende Knopf **Liste aus Bestand aktualisieren** darf den Mengenvorschlag in der Einkaufsliste schreiben. Er bestellt nicht und schreibt keine `dg_stock_movements`.
+
+#### Verpackung (E11)
+
+Je vorhandener Pack-Einheit eine Zeile:
+
+| Angabe | Herkunft |
+|--------|----------|
+| Pack-Einheit | Bezeichnung und Code der vorhandenen Zeile |
+| Anzahl | `factor_to_stock`: 1 Einheit = so viele Lagereinheiten. Liegt eine Lagermenge vor, ist die Anzahl die aufgerundete Menge geteilt durch den Faktor. Ohne Faktor keine Anzahl |
+| Kette | Elternbezeichnung, sonst die Lagereinheit |
+| Gewicht | Nettogewicht mal Faktor, nur wenn das Nettogewicht erfasst ist. Sonst „nicht erfasst“ |
+| Maße | Summe nur, wenn Länge, Breite und Höhe alle da sind. Fehlt eines, „Maß fehlt“. Kein Volumen aus unvollständigen Maßen |
+
+Ohne Pack-Einheit entsteht kein Vorschlag und kein Karton. Die Zeile sagt, dass nur die Lagereinheit da ist.
+
+Versandgewicht aus der Gruppe Logistik darf daneben stehen, wenn die Gruppe aktiv und der Wert gesetzt ist. Es ersetzt das Nettogewicht nicht.
+
+#### Lagerplatz (E12)
+
+Geeignet ist ein aktiver Platz, der frei ist oder fest diesem Artikel gehört, und dessen Art zur Betrachtung passt, soweit die Art gesetzt ist. Maße des Artikels allein machen einen Platz nicht geeignet, weil der Platz keine Gegenmaße trägt. Dieses Kriterium heißt „nicht erfasst“.
+
+Temperatur, Kühlpflicht, Kühltransport und Gefahrstoff stehen als Artikelhinweis, wenn die jeweilige Gruppe aktiv und der Wert gesetzt ist. Am Platz fehlt die Zone. Das Kriterium heißt „nicht erfasst“. Bei Gefahrstoff ohne passende Platzangabe steht der Hinweis. Der Vorschlag lagert nicht ein.
+
+Regalplätze mit Stellplatzzahl 0: die Kapazität heißt „nicht erfasst“.
+
+Der bestehende Wareneingang und die bestehende Platzwahl bleiben die Einlagerung. Der Platz-Check darf den Hinweis zeigen.
+
+#### Nachbestellung (E13)
+
+Die heutige Menge bleibt der Ausgang: Ziel ist Mindestbestand + 1, ohne Mindestbestand 1. Abgezogen werden Reservierung und die Menge mit Status nachbestellt. Ein offener Listeneintrag ist selbst der Vorschlag und wird nicht noch einmal abgezogen. In Auslieferung mindert den Bestand bereits der Lieferschein und wird nicht extra abgezogen.
+
+Bevorzugte Quelle: die markierte Quelle, sonst die erste Quelle des Artikels. Keine Quelle: Menge weiter aus dem Mindestbestand. Mindestmenge, Lieferzeit und Bestelleinheit heißen dann „nicht erfasst“.
+
+Mindestmenge leer: keine Anhebung, Liste bleibt beim Mindestbestand. Mindestmenge größer als die Fehlmenge: Vorschlag wird auf die Mindestmenge angehoben. Eine gespeicherte 0 hebt nicht an und ist nicht „nicht erfasst“.
+
+Bestelleinheit leer: Lagereinheit. Stimmt der Code mit einer Pack-Einheit dieses Artikels überein, wird über den Faktor umgerechnet. Ist der Code gesetzt und unbekannt, steht der Code da und es gibt keine erfundene Umrechnung.
+
+Lieferzeit nur anzeigen. Fehlt sie, „nicht erfasst“. Kein Bestelldatum und kein Liefertermin werden erzwungen.
+
+Bestellt wird weiter über **Nachbestellen** auf der Bestandsliste und über **Bestellen** auf der Einkaufsliste. Der Vorschlag öffnet keine Bestellung.
 
 ### AP11b — Vorschlag Verpackung
 
@@ -495,16 +564,16 @@ Dateien: neue Klasse `src/Inventory/StockPlaceSuggestion.php`, `src/autoload.php
 
 - Vorschlag nach E12. Einlagerung bleibt der bestehende Weg.
 - Gefahrstoff ohne passenden Platz: Hinweis, kein stilles Einlagern.
-- Selftest: Vorschlag bucht nicht; ohne Maße bleibt der Hinweis „nicht erfasst“.
+- Selftest: Vorschlag bucht nicht; ohne Maße bleibt der Hinweis „Maß fehlt“. Ein fehlendes Platzkriterium heißt „nicht erfasst“.
 
 ### AP11d — Vorschlag Nachbestellung
 
-Dateien: `src/Inventory/PurchaseListService.php`, Einkaufslisten-View in `views/modules/lager.php`, Selftest `bin/article-properties-ap11d-selftest.php`. Guard.
+Dateien: `src/Inventory/PurchaseListService.php`, Einkaufsliste in `views/settings/tab-calendar-articles.php`, Link **Nachbestellen** in `views/modules/lager.php`, Selftest `bin/article-properties-ap11d-selftest.php`. Guard.
 
 - Vorschlagsmenge nach E13. Bestehender Link **Nachbestellen** bleibt der Bestellweg.
 - Mindestmenge der Quelle hebt den Vorschlag an, wenn sie größer als die Fehlmenge ist.
 - Lieferzeit nur anzeigen. Kein Bestelldatum erzwingen.
-- Selftest: Vorschlag legt keine Bestellung und keine Bewegung an; fehlende Quelle zeigt „nicht erfasst“ statt Menge 0.
+- Selftest: Vorschlag legt keine Bestellung und keine Bewegung an; fehlende Quelle lässt die Menge beim Mindestbestand und zeigt Mindestmenge, Lieferzeit und Bestelleinheit als „nicht erfasst“.
 
 Wenn AP11a–AP11d `[x]` sind: **AP11** `[x]`.
 
