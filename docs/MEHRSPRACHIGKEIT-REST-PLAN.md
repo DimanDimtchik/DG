@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md).  
 > **Nicht** diese Serie: DATEV/EXTF · ELSTER-XML · Mobile-App · Cloud-Übersetzer · freie Notizen und Mailtexte automatisch übersetzen.
 
-Stand: **2026-12-19** — **ML0 ✅** (Plan). Nächste ID: **ML1**. Vor ML2 soll der Datumshelfer aus DF2 stehen.
+Stand: **2026-12-21** — **ML0 ✅** · **ML1 ✅** (Bestand). Nächste ID: **ML2**. Datumshelfer DF2 und Serie DF0–DF7 stehen.
 
 ---
 
@@ -58,7 +58,7 @@ Sichtbar geschützt, auch in anderer Sprache: Name, Betrag, IBAN, Belegnummer, S
 | ID | Status |
 |----|--------|
 | ML0 | [x] 2026-12-19 Plan + TODOS-Verweis |
-| ML1 | [ ] Bestand: UI-Texte, Druck, Mails, geschützte Werte |
+| ML1 | [x] 2026-12-21 Bestand: UI-Texte, Druck, Mails, geschützte Werte |
 | ML2 | [ ] Katalog laden, Sprache ermitteln, Fallback Deutsch |
 | ML3 | [ ] Widget, Login, Profil, Speichern je Benutzer |
 | ML4 | [ ] Rahmen übersetzen: Menü, Buttons, Login, Profil · Kataloge `de` + `en` |
@@ -102,7 +102,7 @@ Token: 🟢 Docs · 🟡 PHP/UI · 🔴 Beleg/PDF/Mail
 
 ## Bauweg
 
-1. Datumshelfer DF2 steht, Anzeige `TT.MM.JJJJ` ist zentral.
+1. Datumshelfer DF2 steht, Anzeige `TT.MM.JJJJ` ist zentral. Serie DF0–DF7 ist geschlossen.
 2. Katalog und Sprachwahl, noch ohne Widget-Pflicht.
 3. Widget erst, wenn der Rahmenkatalog für `en` steht. Sonst zeigt der Schalter weiter Deutsch.
 4. Browser-Vorbereitung nach dem Rahmen.
@@ -120,18 +120,144 @@ Poedit Pro und die Seitenübersetzung von Chrome, Edge und Safari gehören nicht
 
 ---
 
-## Ist (kurz, 2026-12-19)
+## Ist (kurz, 2026-12-21)
 
 | Ort | Stand |
 |-----|--------|
-| Oberfläche | fest Deutsch, `html lang="de"` in `views/layout/app.php` und `views/login.php` |
-| Sprachwahl | keine |
-| Kataloge CRM | keine. Akademie hat `docs/akademie/locales/de/` |
+| Oberfläche | fest Deutsch, `html lang="de"` in Rahmen, Login und den übrigen eigenen HTML-Seiten |
+| Sprachwahl | keine. `dg_users` und `dg_contacts` ohne Sprachfeld |
+| Kataloge CRM | keine. Kein Ordner `locales/` im CRM-Kern. Akademie hat `docs/akademie/locales/de/` |
 | Profil | `views/modules/profile.php` ohne Sprache |
 | Belegdruck | `views/print/voucher-document.php`, feste deutsche Texte in `VoucherDocumentPrintService` |
 | Briefpapier | `LetterheadRenderer` mit `lang="de"` |
 | Interne Drucke | UStVA, SuSa, BWA, Kassenbuch, Kontoauszug deutsch |
 | Mailvorlagen | deutsch, teils in Einstellungen editierbar |
+| Datum | `DateDisplay` / DF0–DF7. FiBu und Beleg bleiben `TT.MM.JJJJ` |
+| Geschützte Werte | sichtbar, aber ohne `translate="no"` |
+
+Das ausführliche Inventar steht unter **ML1 · Bestand**.
+
+---
+
+## ML1 · Bestand (2026-12-21)
+
+Nur gelesen. Kein UI-Umbau. Kein Katalog, keine Sprachwahl, keine Dokumentsprache.
+
+Lesart: **fest** = deutscher Text im Code · **editierbar** = Instanz speichert den Wortlaut · **Wert** = Name, Betrag, Nummer, Datum, kein Katalogtext.
+
+Umfang der Suche: 242 PHP-Views, 697 PHP-Dateien unter `src/`, 62 Skripte unter `assets/js/`. 220 Views enthalten Umlaute oder „Speichern“. 569 `src/`-Dateien enthalten Umlaute in einfachen Anführungszeichen. 41 JS-Dateien enthalten deutsche Oberflächentexte. Seitentitel der angemeldeten Masken setzt `index.php` fest auf Deutsch.
+
+### Grundlage
+
+| Ort | Stand |
+|-----|--------|
+| Rahmen | `views/layout/app.php`: `lang="de"`, Leiste, Benutzermenü „Mein Profil“ / „Abmelden“, Support-Banner, Firmenwechsel |
+| Login und Konto | `views/login.php`, `forgot-password.php`, `reset-password.php`, `register.php`, `activate-account.php`, `mailbox-password-set.php`, `app-connect.php`, `support-zugang.php` |
+| Profil | `views/modules/profile.php`: Benutzername, Anzeigename, E-Mail, Rolle. Kein Sprachfeld |
+| Benutzer | `dg_users` ohne Oberflächensprache. Rolle über `CrmRole::label` |
+| Kontakt | `dg_contacts` mit Name, Steuernummer, USt-IdNr., Notiz. Keine Dokumentsprache |
+| Beleg | `invoice_number`, `document_kind`, `document_status`. Kein Sprachfeld, keine gespeicherte Ausgabesprache |
+| Menü | `MenuRegistry`: feste deutsche `label`. Bereiche Navigation, Dienstleistungen, HR, Warenwirtschaft, Kommunikation, Website, Buchhaltung, Registerkasse, KDV, Einstellungen |
+| Einstellungsmenü | `SettingsRegistry`: feste deutsche Bereichs- und Tab-Labels plus Lead-Texte |
+| Katalog CRM | fehlt. `View` escaped nur. Kein `t()` und kein JSON unter `locales/` |
+| Akademie | `docs/akademie/locales/de/` nur für Schulungstexte. Kein `locales/en/` |
+| Datum | Speicherung ISO. Anzeige über `DateDisplay`. FiBu, Belegdruck und PDF bleiben `TT.MM.JJJJ`. Monatsnamen im Helfer sind deutsch |
+| Browser | kein `translate="no"`. Seiten sagen `lang="de"` |
+
+Wiederkehrende Button- und Linkwörter in den Views, fest Deutsch: Speichern, Abbrechen, Löschen, Bearbeiten, Anzeigen, Drucken, Suchen, Zurück, Senden, Übernehmen. Dieselben Wörter stehen in PHP-Meldungen und in JS.
+
+### Rahmen — später ML4
+
+| Ort | Texte |
+|-----|--------|
+| `MenuRegistry` | Modul- und Bereichsnamen, Dashboard, Import-Freigabe, Media, Einstellungen |
+| `SettingsRegistry` | Gruppen und Tabs der Einstellungen |
+| `views/layout/app.php` | Benutzermenü, Support-Banner, Firmenwechsel |
+| `views/dashboard.php` | Begrüßung, Kacheln aus dem Menü, Import-Hinweis |
+| `views/login.php` und Kontoseiten | Anmelden, Passwort, Registrierung, Aktivierung |
+| `views/modules/profile.php` | Mein Profil |
+| `index.php` | Seitentitel |
+| `views/partials/flash.php`, `back-nav.php`, `list-pagination-nav.php` | Rückmeldungen und Blättern |
+| `assets/js/admin.js` | Rahmen-Skript, soweit sichtbare Texte |
+
+Kichel-Knopf und Platzhalter in `views/partials/kichel-widget.php` gehören zum sichtbaren Rahmen. Die Antworten selbst sind ML6.
+
+### Übrige Masken — später ML6
+
+Nach diesem Inventar darf ML6 in Blöcke geteilt werden. Jeder Block bleibt eine eigene Session. Feste Texte sitzen in der View und oft zusätzlich in der Fachklasse (`*Label`, `options()`, Flash, Exception-Text).
+
+| Block | Orte |
+|-------|------|
+| Kontakte | `kontakte.php`, `kontakte-form.php`, `kontakte-detail.php`, Import-Partials, Unterschrift, Akte |
+| Dienstleistungen / Auftrag | Belegliste mit Fokus, `auftraege*.php`, `auftrag.php`, Zeitplan-Partials, öffentliche Seite Kundenstand |
+| Warenwirtschaft | Artikel, Lager, Rezeptur, Fließlinie, Maschinen, Reklamation |
+| Buchhaltung Masken | Belegformular, OPOS, Bank, Kasse intern, Journal, Anlagenbuch, Gutscheine, Auswertungsseiten im CRM |
+| Registerkasse | Bons, Journal, Sitzung, Tagesabschluss, TSE, Meldung |
+| HR / Zeit / Lohn | Akademie-Oberfläche, Abteilung, Team, Stellen, Bewerber, Verträge, Zeiterfassung, Lohnmasken |
+| Kommunikation | Post, Telefon, Dokumentenverfasser, Videos, Social-Publish |
+| Website-Verwaltung | Seiten, Formulare, Menü, Design, Statistik, Flyer. Seiteninhalt bleibt Instanztext |
+| Einstellungen | alle `views/settings/tab-*.php` |
+| Öffentlich CRM | Terminbuchung, Kiosk, Recruiting `/rekrut`, Wartung, Installer `bin/install.php` |
+| KDV / Import | KDV-Seiten, Import-Freigabe |
+| Kichel | Widget-Texte, Protokoll, Super-Kichel |
+| Skripte | die 41 JS-Dateien mit deutschen Dialogen, Platzhaltern und Fehlern, darunter Beleg, Post, Lager, Website-Editor, Terminbuchung |
+
+Status- und Artlabels, fest Deutsch, Beispiele: `VoucherDocumentKind` (Angebot bis Schlussrechnung), `VoucherRepository::voucherTypeOptions` (darunter Kundengutschrift), `VoucherDocumentStatus`, `MailFolderLabels` (Posteingang, Gesendet, Papierkorb).
+
+### Druck — später ML8, interne Drucke bleiben deutsch (E8)
+
+Kundenbeleg, eine View für Bildschirm, Mail-Fragment und PDF:
+
+| Ort | Stand |
+|-----|--------|
+| `views/print/voucher-document.php` | feste Wörter: Nr., Datum, gültig bis, Lieferdatum, Positionen, Summen, Zahlbetrag, Zahlungsinformationen, IBAN |
+| `VoucherDocumentPrintService` | Artlabel, Standard-Einleitung, Pflichtzeilen `USt-IdNr.` / `Steuernummer`, Bankblock |
+| `VoucherDocumentPdfService` | dasselbe HTML über Dompdf |
+| `VoucherDocumentKind::defaultPositionIntroText` / `defaultPositionFooterText` | deutscher Vor- und Nachsatz je Belegart, am Beleg überschreibbar |
+| Rechtshinweise | `VoucherDocumentLegalClause` feste deutsche Labels und Texte, Auswahl am Beleg |
+| Zahlungsbedingungen | `PaymentTermsService` und gespeicherte Stufen-Labels |
+| Kundengutschrift | Belegart `credit`, Druck über dieselbe Beleg-View |
+| `AccountingPrintService` | Hülle `lang="de"`, Knopf „Nur Browser-Druck / PDF“, Fuß „erstellt“ |
+
+Interne Drucke, bleiben deutsch: `views/print/ustva.php`, `susa.php`, `bwa.php`, `auswertungen.php`, `kassenbuch.php`, `kontoauszug.php`. Dazu Inventur `inventur-zaehlliste.php`, Bon `CashReceiptPrintService`, Lohnzettel, Arbeitsvertrag und Personalereignis über `LetterheadRenderer`.
+
+Journal, DATEV und ELSTER sind E8 bzw. Maschinenformat und gehören nicht in die Dokumentsprache.
+
+### Mails
+
+Begleitmail zum Kundenbeleg folgt später der Dokumentsprache (E7). Andere Mails bleiben in dieser Serie bei ihrem heutigen deutschen bzw. gespeicherten Wortlaut, außer ML6 zieht sichtbare CRM-Hinweise nach.
+
+| Ort | Stand |
+|-----|--------|
+| `VoucherDocumentMailService` | Empfänger, Betreff und Einleitung. Leer nimmt `defaultEmailSubject` / `defaultEmailIntro`. Einleitung im Formular änderbar |
+| `DunningService` + `AccountingPaymentSettings` | drei Stufen, Standard deutsch, in den Einstellungen editierbar. Token setzen Nummer, Datum `TT.MM.JJJJ`, Betrag |
+| `NotificationTemplateSettings` | Terminbestätigung, Storno, interne Buchung. Standard deutsch, editierbar. Weitere eigene Vorlagen möglich |
+| `CalendarEmailLayout` | HTML-Hülle `lang="de"` |
+| `CalendarEmailTokens` | Termin-Datum deutsch über `DateDisplay` |
+| Passwort, Einladung, App-Zugang | `PasswordResetService`, `StaffAccessInviteService` feste deutsche Sätze |
+| Intern / Fach | Recruiting, Urlaub, Überstunden, Kiosk-PIN, ELSTER-Zertifikat, Website-Formular, KDV-Mails, Akademie-HR |
+| Postfach | `PostMailComposer` zitiert mit „Datum:“ / „Am … schrieb“. Eingehender Text bleibt Original (E10) |
+
+`MailFolderLabels` übersetzt IMAP-Ordnernamen für die Oberfläche, nicht den Nachrichteninhalt.
+
+### Geschützte Werte — später ML5
+
+Heute ohne `translate="no"`. Der Wert selbst darf sich bei Sprachwechsel nicht ändern.
+
+| Wert | Wo sichtbar |
+|------|-------------|
+| Name | Kontakt, Benutzer, Firma, Empfängerblock im Beleg, Anzeigename in der Leiste |
+| Betrag | Listen und Beleg, Schreibweise `1.234,56` oft mit `€`. `VoucherRepository::formatMoney` |
+| IBAN / BIC | Bankkarte am Kontakt, Zahlungsblock im Beleg, Überweisungen |
+| Belegnummer | `invoice_number` in Liste, Maske, Druck, Mailbetreff, Mahnung |
+| Steuernummer / USt-IdNr. | Firmendaten, Kontakt, Pflichtzeilen im Belegdruck |
+| Datum | `TT.MM.JJJJ` bzw. mit Uhrzeit, nach DF. Belegdatum bleibt so, auch bei anderer Dokumentsprache (E9) |
+
+`document_intro_text`, `document_footer_text`, Positionsbezeichnung, Kontaktnotiz und freier Mailtext sind Freitext (E10). ML8 übersetzt die festen Druckwörter, nicht diesen Freitext.
+
+### Nicht in ML1–ML9
+
+DATEV/EXTF, ELSTER-XML, DSFinV-K-Nutzdaten, Mobile-App, Shop, automatische Übersetzung von Notizen und eingehenden Mails, Website-Seiteninhalt der Instanz, Akademie-Videoinhalt. ML2 beginnt beim Katalogladen. ML4 zieht den Rahmen. ML6 die Blöcke oben. ML8 den Kundenbeleg.
 
 ---
 
