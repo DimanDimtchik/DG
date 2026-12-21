@@ -25,20 +25,20 @@ $typeLabels = CashRegisterRepository::typeLabels();
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Kassen</h1>
-      <p class="dg-lead">Kassenterminals je Filiale — eigene Kassen-ID und Bon-Nummernkreis.</p>
+      <h1 class="dg-page-title"><?= CashRegisterUiText::e('Kassen') ?></h1>
+      <p class="dg-lead"><?= CashRegisterUiText::e('Kassenterminals je Filiale — eigene Kassen-ID und Bon-Nummernkreis.') ?></p>
     </div>
     <div class="dg-page-header__actions">
       <?php if ($canEdit && $dbConnected) : ?>
-        <a class="dg-button dg-button--primary" href="/app?page=registerkasse-kasse-form<?= $locationId > 0 ? '&amp;location_id=' . $locationId : '' ?>">Kasse anlegen</a>
+        <a class="dg-button dg-button--primary" href="/app?page=registerkasse-kasse-form<?= $locationId > 0 ? '&amp;location_id=' . $locationId : '' ?>"><?= CashRegisterUiText::e('Kasse anlegen') ?></a>
       <?php endif; ?>
     </div>
   </header>
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Datenbank nicht verbunden.
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a>
+      <?= CashRegisterUiText::e('Datenbank nicht verbunden.') ?>
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= CashRegisterUiText::e('Einstellungen → Datenbank') ?></a>
     </div>
   <?php endif; ?>
 
@@ -48,9 +48,9 @@ $typeLabels = CashRegisterRepository::typeLabels();
     <input type="hidden" name="page" value="registerkasse-kassen">
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Filiale</span>
+        <span><?= CashRegisterUiText::e('Filiale') ?></span>
         <select name="location_id">
-          <option value="0"<?= $locationId === 0 ? ' selected' : '' ?>>Alle Filialen</option>
+          <option value="0"<?= $locationId === 0 ? ' selected' : '' ?>><?= CashRegisterUiText::e('Alle Filialen') ?></option>
           <?php foreach ($locations as $loc) : ?>
             <?php $lid = (int) ($loc['id'] ?? 0); ?>
             <option value="<?= $lid ?>"<?= $locationId === $lid ? ' selected' : '' ?>>
@@ -60,7 +60,7 @@ $typeLabels = CashRegisterRepository::typeLabels();
         </select>
       </label>
       <div class="dg-field dg-field--actions">
-        <button type="submit" class="dg-button dg-button--primary">Anzeigen</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= CashRegisterUiText::e('Anzeigen') ?></button>
       </div>
     </div>
   </form>
@@ -70,13 +70,13 @@ $typeLabels = CashRegisterRepository::typeLabels();
       <table class="dg-table">
         <thead>
           <tr>
-            <th>Kassen-ID</th>
-            <th>Name</th>
-            <th>Filiale</th>
-            <th>Typ</th>
-            <th>Nächste Bon-Nr.</th>
-            <th>Status</th>
-            <th>Sitzung</th>
+            <th><?= CashRegisterUiText::e('Kassen-ID') ?></th>
+            <th><?= CashRegisterUiText::e('Name') ?></th>
+            <th><?= CashRegisterUiText::e('Filiale') ?></th>
+            <th><?= CashRegisterUiText::e('Typ') ?></th>
+            <th><?= CashRegisterUiText::e('Nächste Bon-Nr.') ?></th>
+            <th><?= CashRegisterUiText::e('Status') ?></th>
+            <th><?= CashRegisterUiText::e('Sitzung') ?></th>
             <th></th>
           </tr>
         </thead>
@@ -119,33 +119,33 @@ $typeLabels = CashRegisterRepository::typeLabels();
                 <td><?= View::escape($nextDisplay) ?></td>
                 <td>
                   <span class="dg-badge <?= $active ? 'dg-badge--ok' : 'dg-badge--muted' ?>">
-                    <?= $active ? 'Aktiv' : 'Inaktiv' ?>
+                    <?= $active ? CashRegisterUiText::shown('Aktiv') : CashRegisterUiText::shown('Inaktiv') ?>
                   </span>
                   <?php if ($hasOutage) : ?>
-                    <span class="dg-badge dg-badge--error" title="TSE-Ausfall">TSE-Ausfall</span>
+                    <span class="dg-badge dg-badge--error" title="TSE-Ausfall"><?= CashRegisterUiText::e('TSE-Ausfall') ?></span>
                   <?php endif; ?>
                 </td>
                 <td>
                   <?php if ($session !== null) : ?>
-                    <span class="dg-badge dg-badge--ok">Offen</span>
+                    <span class="dg-badge dg-badge--ok"><?= CashRegisterUiText::e('Offen') ?></span>
                     <small class="dg-field-hint">
                       <?= View::escape(View::formatDateDeLabel((string) ($session['business_date'] ?? ''))) ?>
                       · <?= View::escape(number_format((float) ($session['opening_balance'] ?? 0), 2, ',', '.')) ?> €
                     </small>
                   <?php else : ?>
-                    <span class="dg-badge dg-badge--muted">Geschlossen</span>
+                    <span class="dg-badge dg-badge--muted"><?= CashRegisterUiText::e('Geschlossen') ?></span>
                   <?php endif; ?>
                 </td>
                 <td class="dg-table__actions">
                   <div class="dg-table__actions-group">
                     <?php if ($canEdit && $rid > 0) : ?>
                       <?php if ($session === null && $active) : ?>
-                        <a class="dg-button dg-button--small" href="/app?page=registerkasse-sitzung-oeffnen&amp;register_id=<?= $rid ?>">Öffnen</a>
+                        <a class="dg-button dg-button--small" href="/app?page=registerkasse-sitzung-oeffnen&amp;register_id=<?= $rid ?>"><?= CashRegisterUiText::e('Öffnen') ?></a>
                       <?php elseif ($session !== null) : ?>
-                        <a class="dg-button dg-button--small" href="/app?page=registerkasse-sitzung-schliessen&amp;register_id=<?= $rid ?>">Schließen</a>
+                        <a class="dg-button dg-button--small" href="/app?page=registerkasse-sitzung-schliessen&amp;register_id=<?= $rid ?>"><?= CashRegisterUiText::e('Schließen') ?></a>
                       <?php endif; ?>
-                      <a class="dg-button dg-button--small" href="/app?page=registerkasse-kasse-form&amp;id=<?= $rid ?>">Bearbeiten</a>
-                      <a class="dg-button dg-button--small" href="/app?page=registerkasse-tse-form&amp;register_id=<?= $rid ?>">TSE</a>
+                      <a class="dg-button dg-button--small" href="/app?page=registerkasse-kasse-form&amp;id=<?= $rid ?>"><?= CashRegisterUiText::e('Bearbeiten') ?></a>
+                      <a class="dg-button dg-button--small" href="/app?page=registerkasse-tse-form&amp;register_id=<?= $rid ?>"><?= CashRegisterUiText::e('TSE') ?></a>
                     <?php endif; ?>
                   </div>
                 </td>

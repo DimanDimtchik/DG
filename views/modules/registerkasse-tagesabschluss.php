@@ -37,20 +37,20 @@ $fmt = static fn (float $v): string => number_format($v, 2, ',', '.');
   <?php View::render('partials/flash', compact('flash')); ?>
 
   <header class="dg-page-header">
-    <h1 class="dg-page-title">Tagesabschluss</h1>
-    <p class="dg-lead">Abschluss je Kasse; Filialübersicht als Summe der Kassen.</p>
+    <h1 class="dg-page-title"><?= CashRegisterUiText::e('Tagesabschluss') ?></h1>
+    <p class="dg-lead"><?= CashRegisterUiText::e('Abschluss je Kasse; Filialübersicht als Summe der Kassen.') ?></p>
   </header>
 
   <div class="dg-flash dg-flash--info">
     Das ist der Abschluss der Registerkasse (Ladenkasse). Das Kassenbuch in der Buchhaltung ist getrennt
     und speichert einen eigenen Tagesabschluss.
-    <a class="dg-button dg-button--small" href="/app?page=buchhaltung-kassenbuch">Zum Kassenbuch</a>
+    <a class="dg-button dg-button--small" href="/app?page=buchhaltung-kassenbuch"><?= CashRegisterUiText::e('Zum Kassenbuch') ?></a>
   </div>
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Datenbank nicht verbunden.
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a>
+      <?= CashRegisterUiText::e('Datenbank nicht verbunden.') ?>
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= CashRegisterUiText::e('Einstellungen → Datenbank') ?></a>
     </div>
   <?php endif; ?>
 
@@ -58,9 +58,9 @@ $fmt = static fn (float $v): string => number_format($v, 2, ',', '.');
     <input type="hidden" name="page" value="registerkasse-tagesabschluss">
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Filiale</span>
+        <span><?= CashRegisterUiText::e('Filiale') ?></span>
         <select name="location_id">
-          <option value="0"<?= $locationId === 0 ? ' selected' : '' ?>>— optional —</option>
+          <option value="0"<?= $locationId === 0 ? ' selected' : '' ?>><?= CashRegisterUiText::e('— optional —') ?></option>
           <?php foreach ($locations as $loc) : ?>
             <?php $lid = (int) ($loc['id'] ?? 0); ?>
             <option value="<?= $lid ?>"<?= $locationId === $lid ? ' selected' : '' ?>>
@@ -70,9 +70,9 @@ $fmt = static fn (float $v): string => number_format($v, 2, ',', '.');
         </select>
       </label>
       <label class="dg-field">
-        <span>Kasse</span>
+        <span><?= CashRegisterUiText::e('Kasse') ?></span>
         <select name="register_id">
-          <option value="0"<?= $registerId === 0 ? ' selected' : '' ?>>— für Filialsumme leer —</option>
+          <option value="0"<?= $registerId === 0 ? ' selected' : '' ?>><?= CashRegisterUiText::e('— für Filialsumme leer —') ?></option>
           <?php foreach ($registers as $reg) : ?>
             <?php
               $rid = (int) ($reg['id'] ?? 0);
@@ -91,11 +91,11 @@ $fmt = static fn (float $v): string => number_format($v, 2, ',', '.');
         </select>
       </label>
       <label class="dg-field">
-        <span>Geschäftstag *</span>
+        <span><?= CashRegisterUiText::e('Geschäftstag *') ?></span>
         <?= View::dateInputDe('business_date', (string) $businessDate, ['required' => true]) ?>
       </label>
       <div class="dg-field dg-field--actions">
-        <button type="submit" class="dg-button dg-button--primary">Anzeigen</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= CashRegisterUiText::e('Anzeigen') ?></button>
       </div>
     </div>
   </form>
@@ -114,23 +114,23 @@ $fmt = static fn (float $v): string => number_format($v, 2, ',', '.');
     <?php endif; ?>
 
     <div class="dg-panel">
-      <h2 class="dg-subsection-title">Filialsumme</h2>
+      <h2 class="dg-subsection-title"><?= CashRegisterUiText::e('Filialsumme') ?></h2>
       <dl class="dg-dl">
-        <dt>Anfangsbestand</dt>
+        <dt><?= CashRegisterUiText::e('Anfangsbestand') ?></dt>
         <dd><?= View::escape($fmt((float) $locationSummary['opening_balance'])) ?> €</dd>
-        <dt>Bar</dt>
+        <dt><?= CashRegisterUiText::e('Bar') ?></dt>
         <dd><?= View::escape($fmt((float) $locationSummary['total_cash'])) ?> €</dd>
-        <dt>EC</dt>
+        <dt><?= CashRegisterUiText::e('EC') ?></dt>
         <dd><?= View::escape($fmt((float) $locationSummary['total_ec'])) ?> €</dd>
-        <dt>Karte</dt>
+        <dt><?= CashRegisterUiText::e('Karte') ?></dt>
         <dd><?= View::escape($fmt((float) $locationSummary['total_card'])) ?> €</dd>
-        <dt>Gutschein</dt>
+        <dt><?= CashRegisterUiText::e('Gutschein') ?></dt>
         <dd><?= View::escape($fmt((float) $locationSummary['total_voucher'])) ?> €</dd>
-        <dt>Bons</dt>
+        <dt><?= CashRegisterUiText::e('Bons') ?></dt>
         <dd><?= (int) $locationSummary['receipt_count'] ?> · Brutto <?= View::escape($fmt((float) $locationSummary['total_gross'])) ?> €</dd>
-        <dt>Soll-Bargeld</dt>
+        <dt><?= CashRegisterUiText::e('Soll-Bargeld') ?></dt>
         <dd><?= View::escape($fmt((float) $locationSummary['expected_balance'])) ?> €</dd>
-        <dt>Gezählt / Differenz</dt>
+        <dt><?= CashRegisterUiText::e('Gezählt / Differenz') ?></dt>
         <dd>
           <?= View::escape($fmt((float) $locationSummary['counted_balance'])) ?> €
           · Diff. <?= View::escape($fmt((float) $locationSummary['difference'])) ?> €
@@ -139,22 +139,22 @@ $fmt = static fn (float $v): string => number_format($v, 2, ',', '.');
     </div>
 
     <div class="dg-panel">
-      <h2 class="dg-subsection-title">Kassen der Filiale</h2>
+      <h2 class="dg-subsection-title"><?= CashRegisterUiText::e('Kassen der Filiale') ?></h2>
       <div class="dg-table-wrap">
         <table class="dg-table">
           <thead>
             <tr>
-              <th>Kasse</th>
-              <th>Status</th>
-              <th class="dg-table__num">Bar</th>
-              <th class="dg-table__num">Brutto</th>
+              <th><?= CashRegisterUiText::e('Kasse') ?></th>
+              <th><?= CashRegisterUiText::e('Status') ?></th>
+              <th class="dg-table__num"><?= CashRegisterUiText::e('Bar') ?></th>
+              <th class="dg-table__num"><?= CashRegisterUiText::e('Brutto') ?></th>
               <th></th>
             </tr>
           </thead>
           <tbody>
             <?php if (($locationSummary['registers'] ?? []) === []) : ?>
               <tr>
-                <td colspan="5" class="dg-table__empty">Keine aktiven Kassen in dieser Filiale.</td>
+                <td colspan="5" class="dg-table__empty"><?= CashRegisterUiText::e('Keine aktiven Kassen in dieser Filiale.') ?></td>
               </tr>
             <?php else : ?>
               <?php foreach ($locationSummary['registers'] as $regRow) : ?>
@@ -170,7 +170,7 @@ $fmt = static fn (float $v): string => number_format($v, 2, ',', '.');
                   <td><?= View::escape($rLabel !== '' ? $rLabel : '#' . $rid) ?></td>
                   <td>
                     <span class="dg-badge <?= !empty($regRow['closed']) ? 'dg-badge--ok' : 'dg-badge--muted' ?>">
-                      <?= !empty($regRow['closed']) ? 'Abgeschlossen' : 'Offen' ?>
+                      <?= !empty($regRow['closed']) ? CashRegisterUiText::shown('Abgeschlossen') : CashRegisterUiText::shown('Offen') ?>
                     </span>
                   </td>
                   <td class="dg-table__num">
@@ -183,7 +183,7 @@ $fmt = static fn (float $v): string => number_format($v, 2, ',', '.');
                     <div class="dg-table__actions-group">
                       <a class="dg-button dg-button--small"
                          href="/app?page=registerkasse-tagesabschluss&amp;register_id=<?= $rid ?>&amp;location_id=<?= $locationId ?>&amp;business_date=<?= View::escape(urlencode($businessDate)) ?>">
-                        Zur Kasse
+                        <?= CashRegisterUiText::e('Zur Kasse') ?>
                       </a>
                     </div>
                   </td>
@@ -198,35 +198,35 @@ $fmt = static fn (float $v): string => number_format($v, 2, ',', '.');
 
   <?php if ($preview !== null) : ?>
     <?php if (!empty($preview['already_closed'])) : ?>
-      <div class="dg-flash dg-flash--info">Dieser Tag ist für die Kasse bereits abgeschlossen.</div>
+      <div class="dg-flash dg-flash--info"><?= CashRegisterUiText::e('Dieser Tag ist für die Kasse bereits abgeschlossen.') ?></div>
     <?php elseif (!empty($preview['open_session'])) : ?>
       <div class="dg-flash dg-flash--warning">
-        Offene Kassensitzung — bitte zuerst schließen.
-        <a class="dg-button dg-button--small" href="/app?page=registerkasse-sitzung-schliessen&amp;register_id=<?= $registerId ?>">Schließen</a>
+        <?= CashRegisterUiText::e('Offene Kassensitzung — bitte zuerst schließen.') ?>
+        <a class="dg-button dg-button--small" href="/app?page=registerkasse-sitzung-schliessen&amp;register_id=<?= $registerId ?>"><?= CashRegisterUiText::e('Schließen') ?></a>
       </div>
     <?php elseif ((int) ($preview['unfinished_receipts'] ?? 0) > 0) : ?>
       <div class="dg-flash dg-flash--warning">
         Noch <?= (int) $preview['unfinished_receipts'] ?> offene Bon(s) an diesem Tag.
-        <a class="dg-button dg-button--small" href="/app?page=registerkasse-bons&amp;register_id=<?= $registerId ?>">Zu den Bons</a>
+        <a class="dg-button dg-button--small" href="/app?page=registerkasse-bons&amp;register_id=<?= $registerId ?>"><?= CashRegisterUiText::e('Zu den Bons') ?></a>
       </div>
     <?php endif; ?>
 
     <div class="dg-panel">
-      <h2 class="dg-subsection-title">Kassensummen</h2>
+      <h2 class="dg-subsection-title"><?= CashRegisterUiText::e('Kassensummen') ?></h2>
       <dl class="dg-dl">
-        <dt>Anfangsbestand</dt>
+        <dt><?= CashRegisterUiText::e('Anfangsbestand') ?></dt>
         <dd><?= View::escape($fmt((float) $preview['opening_balance'])) ?> €</dd>
-        <dt>Bar</dt>
+        <dt><?= CashRegisterUiText::e('Bar') ?></dt>
         <dd><?= View::escape($fmt((float) $preview['total_cash'])) ?> €</dd>
-        <dt>EC</dt>
+        <dt><?= CashRegisterUiText::e('EC') ?></dt>
         <dd><?= View::escape($fmt((float) $preview['total_ec'])) ?> €</dd>
-        <dt>Karte</dt>
+        <dt><?= CashRegisterUiText::e('Karte') ?></dt>
         <dd><?= View::escape($fmt((float) $preview['total_card'])) ?> €</dd>
-        <dt>Gutschein</dt>
+        <dt><?= CashRegisterUiText::e('Gutschein') ?></dt>
         <dd><?= View::escape($fmt((float) $preview['total_voucher'])) ?> €</dd>
-        <dt>Bons (festgeschrieben)</dt>
+        <dt><?= CashRegisterUiText::e('Bons (festgeschrieben)') ?></dt>
         <dd><?= (int) $preview['receipt_count'] ?> · Brutto <?= View::escape($fmt((float) $preview['total_gross'])) ?> €</dd>
-        <dt>Soll-Bargeld</dt>
+        <dt><?= CashRegisterUiText::e('Soll-Bargeld') ?></dt>
         <dd><?= View::escape($fmt((float) $preview['expected_balance'])) ?> €</dd>
       </dl>
     </div>
@@ -237,18 +237,18 @@ $fmt = static fn (float $v): string => number_format($v, 2, ',', '.');
         <input type="hidden" name="cash_day_closing_save" value="1">
         <input type="hidden" name="register_id" value="<?= $registerId ?>">
         <input type="hidden" name="business_date" value="<?= View::escape($businessDate) ?>">
-        <h2 class="dg-subsection-title">Abschluss speichern</h2>
+        <h2 class="dg-subsection-title"><?= CashRegisterUiText::e('Abschluss speichern') ?></h2>
         <div class="dg-form-grid">
           <label class="dg-field">
-            <span>Gezähltes Bargeld (EUR)</span>
+            <span><?= CashRegisterUiText::e('Gezähltes Bargeld (EUR)') ?></span>
             <input type="text" name="counted_balance" inputmode="decimal"
                    value="<?= View::escape($counted !== '' ? $counted : $fmt((float) $preview['expected_balance'])) ?>"
                    <?= !$canSubmit ? ' disabled' : '' ?>
                    placeholder="0,00">
-            <small class="dg-field-hint">Leer = Soll-Betrag. Differenz wird gespeichert.</small>
+            <small class="dg-field-hint"><?= CashRegisterUiText::e('Leer = Soll-Betrag. Differenz wird gespeichert.') ?></small>
           </label>
           <label class="dg-field dg-field--full">
-            <span>Notiz</span>
+            <span><?= CashRegisterUiText::e('Notiz') ?></span>
             <input type="text" name="notes" maxlength="500"
                    value="<?= View::escape($notes) ?>"
                    <?= !$canSubmit ? ' disabled' : '' ?>
@@ -257,7 +257,7 @@ $fmt = static fn (float $v): string => number_format($v, 2, ',', '.');
         </div>
         <div class="dg-form-actions">
           <?php if ($canSubmit) : ?>
-            <button type="submit" class="dg-button dg-button--primary">Tagesabschluss speichern</button>
+            <button type="submit" class="dg-button dg-button--primary"><?= CashRegisterUiText::e('Tagesabschluss speichern') ?></button>
           <?php endif; ?>
         </div>
       </form>
@@ -265,25 +265,25 @@ $fmt = static fn (float $v): string => number_format($v, 2, ',', '.');
   <?php endif; ?>
 
   <div class="dg-panel">
-    <h2 class="dg-subsection-title">Letzte Abschlüsse</h2>
+    <h2 class="dg-subsection-title"><?= CashRegisterUiText::e('Letzte Abschlüsse') ?></h2>
     <div class="dg-table-wrap">
       <table class="dg-table">
         <thead>
           <tr>
-            <th>Tag</th>
-            <th>Kasse</th>
-            <th class="dg-table__num">Bar</th>
-            <th class="dg-table__num">EC</th>
-            <th class="dg-table__num">Karte</th>
-            <th class="dg-table__num">Gutschein</th>
-            <th class="dg-table__num">Bons</th>
-            <th class="dg-table__num">Differenz</th>
+            <th><?= CashRegisterUiText::e('Tag') ?></th>
+            <th><?= CashRegisterUiText::e('Kasse') ?></th>
+            <th class="dg-table__num"><?= CashRegisterUiText::e('Bar') ?></th>
+            <th class="dg-table__num"><?= CashRegisterUiText::e('EC') ?></th>
+            <th class="dg-table__num"><?= CashRegisterUiText::e('Karte') ?></th>
+            <th class="dg-table__num"><?= CashRegisterUiText::e('Gutschein') ?></th>
+            <th class="dg-table__num"><?= CashRegisterUiText::e('Bons') ?></th>
+            <th class="dg-table__num"><?= CashRegisterUiText::e('Differenz') ?></th>
           </tr>
         </thead>
         <tbody>
           <?php if ($closings === []) : ?>
             <tr>
-              <td colspan="8" class="dg-table__empty">Noch keine Abschlüsse.</td>
+              <td colspan="8" class="dg-table__empty"><?= CashRegisterUiText::e('Noch keine Abschlüsse.') ?></td>
             </tr>
           <?php else : ?>
             <?php foreach ($closings as $row) : ?>

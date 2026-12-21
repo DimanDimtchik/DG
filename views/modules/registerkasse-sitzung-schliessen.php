@@ -30,46 +30,46 @@ if ($register !== null) {
 <div class="dg-wrap">
   <?php View::render('partials/flash', compact('flash')); ?>
 
-  <a class="dg-button dg-button--back" href="<?= View::escape($backHref) ?>">← Zurück zu den Kassen</a>
+  <a class="dg-button dg-button--back" href="<?= View::escape($backHref) ?>"><?= CashRegisterUiText::e('← Zurück zu den Kassen') ?></a>
 
   <header class="dg-page-header">
-    <h1 class="dg-page-title">Kasse schließen</h1>
-    <p class="dg-lead">Kassensitzung beenden. Zählung und Tagesabschluss folgen später.</p>
+    <h1 class="dg-page-title"><?= CashRegisterUiText::e('Kasse schließen') ?></h1>
+    <p class="dg-lead"><?= CashRegisterUiText::e('Kassensitzung beenden. Zählung und Tagesabschluss folgen später.') ?></p>
   </header>
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Datenbank nicht verbunden.
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a>
+      <?= CashRegisterUiText::e('Datenbank nicht verbunden.') ?>
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= CashRegisterUiText::e('Einstellungen → Datenbank') ?></a>
     </div>
   <?php elseif ($register === null) : ?>
     <div class="dg-flash dg-flash--warning">
       Bitte eine Kasse wählen.
-      <a class="dg-button dg-button--small" href="<?= View::escape($backHref) ?>">Zu den Kassen</a>
+      <a class="dg-button dg-button--small" href="<?= View::escape($backHref) ?>"><?= CashRegisterUiText::e('Zu den Kassen') ?></a>
     </div>
   <?php elseif ($openSession === null) : ?>
     <div class="dg-flash dg-flash--info">
       Für <?= View::escape($regLabel !== '' ? $regLabel : 'diese Kasse') ?> ist keine Sitzung offen.
-      <a class="dg-button dg-button--small" href="/app?page=registerkasse-sitzung-oeffnen&amp;register_id=<?= $registerId ?>">Öffnen</a>
+      <a class="dg-button dg-button--small" href="/app?page=registerkasse-sitzung-oeffnen&amp;register_id=<?= $registerId ?>"><?= CashRegisterUiText::e('Öffnen') ?></a>
     </div>
   <?php else : ?>
     <?php if ($unfinished > 0) : ?>
       <div class="dg-flash dg-flash--warning">
         Noch <?= (int) $unfinished ?> offene Bon(s) (Entwurf oder Zahlend). Bitte zuerst fertigstellen oder abbrechen.
-        <a class="dg-button dg-button--small" href="/app?page=registerkasse-bons&amp;register_id=<?= $registerId ?>">Zu den Bons</a>
+        <a class="dg-button dg-button--small" href="/app?page=registerkasse-bons&amp;register_id=<?= $registerId ?>"><?= CashRegisterUiText::e('Zu den Bons') ?></a>
       </div>
     <?php endif; ?>
 
     <div class="dg-panel">
-      <h2 class="dg-subsection-title">Offene Sitzung</h2>
+      <h2 class="dg-subsection-title"><?= CashRegisterUiText::e('Offene Sitzung') ?></h2>
       <dl class="dg-dl">
-        <dt>Kasse</dt>
+        <dt><?= CashRegisterUiText::e('Kasse') ?></dt>
         <dd><?= View::escape($regLabel !== '' ? $regLabel : '#' . $registerId) ?></dd>
-        <dt>Geschäftstag</dt>
+        <dt><?= CashRegisterUiText::e('Geschäftstag') ?></dt>
         <dd><?= View::escape(View::formatDateDeLabel((string) ($openSession['business_date'] ?? ''))) ?></dd>
-        <dt>Anfangsbestand</dt>
+        <dt><?= CashRegisterUiText::e('Anfangsbestand') ?></dt>
         <dd><?= View::escape(number_format((float) ($openSession['opening_balance'] ?? 0), 2, ',', '.')) ?> €</dd>
-        <dt>Geöffnet</dt>
+        <dt><?= CashRegisterUiText::e('Geöffnet') ?></dt>
         <dd><?= View::escape(View::formatDateTimeDeLabel((string) ($openSession['opened_at'] ?? ''))) ?></dd>
       </dl>
     </div>
@@ -81,7 +81,7 @@ if ($register !== null) {
 
       <div class="dg-form-grid">
         <label class="dg-field dg-field--full">
-          <span>Notiz zum Schließen</span>
+          <span><?= CashRegisterUiText::e('Notiz zum Schließen') ?></span>
           <input type="text" name="notes" maxlength="500"
                  value="<?= View::escape($notes) ?>"
                  <?= !$canClose ? ' disabled' : '' ?>
@@ -91,9 +91,9 @@ if ($register !== null) {
 
       <div class="dg-form-actions">
         <?php if ($canClose) : ?>
-          <button type="submit" class="dg-button dg-button--primary">Sitzung schließen</button>
+          <button type="submit" class="dg-button dg-button--primary"><?= CashRegisterUiText::e('Sitzung schließen') ?></button>
         <?php endif; ?>
-        <a class="dg-button" href="<?= View::escape($backHref) ?>">Abbrechen</a>
+        <a class="dg-button" href="<?= View::escape($backHref) ?>"><?= CashRegisterUiText::e('Abbrechen') ?></a>
       </div>
     </form>
   <?php endif; ?>

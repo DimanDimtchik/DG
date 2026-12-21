@@ -15,18 +15,18 @@ $tseSettingsUrl = SettingsRegistry::tabUrl('tse');
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">TSE-Zuordnung</h1>
-      <p class="dg-lead">Jede Kasse mit Provider, TSE-ID und Kassen-Client. API-Schlüssel bleiben in den Einstellungen.</p>
+      <h1 class="dg-page-title"><?= CashRegisterUiText::e('TSE-Zuordnung') ?></h1>
+      <p class="dg-lead"><?= CashRegisterUiText::e('Jede Kasse mit Provider, TSE-ID und Kassen-Client. API-Schlüssel bleiben in den Einstellungen.') ?></p>
     </div>
     <div class="dg-page-header__actions">
-      <a class="dg-button" href="<?= View::escape($tseSettingsUrl) ?>">Einstellungen → TSE (Zugang)</a>
+      <a class="dg-button" href="<?= View::escape($tseSettingsUrl) ?>"><?= CashRegisterUiText::e('Einstellungen → TSE (Zugang)') ?></a>
     </div>
   </header>
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Datenbank nicht verbunden.
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a>
+      <?= CashRegisterUiText::e('Datenbank nicht verbunden.') ?>
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= CashRegisterUiText::e('Einstellungen → Datenbank') ?></a>
     </div>
   <?php endif; ?>
 
@@ -48,19 +48,19 @@ $tseSettingsUrl = SettingsRegistry::tabUrl('tse');
 
   <div class="dg-panel">
     <p class="dg-field-hint">
-      API-Schlüssel und Beleg-Barzahlung-TSE: <a href="<?= View::escape($tseSettingsUrl) ?>">Einstellungen → TSE</a>
-      (Tab bleibt als Übergang). Pro Filiale eine TSE (TSS), pro Kasse ein Client.
+      <?= CashRegisterUiText::e('API-Schlüssel und Beleg-Barzahlung-TSE:') ?> <a href="<?= View::escape($tseSettingsUrl) ?>"><?= CashRegisterUiText::e('Einstellungen → TSE') ?></a>
+      <?= CashRegisterUiText::e('(Tab bleibt als Übergang). Pro Filiale eine TSE (TSS), pro Kasse ein Client.') ?>
     </p>
     <div class="dg-table-wrap">
       <table class="dg-table">
         <thead>
           <tr>
-            <th>Kasse</th>
-            <th>Filiale</th>
-            <th>Provider</th>
-            <th>Status</th>
-            <th>Geprüft</th>
-            <th>Zertifikat bis</th>
+            <th><?= CashRegisterUiText::e('Kasse') ?></th>
+            <th><?= CashRegisterUiText::e('Filiale') ?></th>
+            <th><?= CashRegisterUiText::e('Provider') ?></th>
+            <th><?= CashRegisterUiText::e('Status') ?></th>
+            <th><?= CashRegisterUiText::e('Geprüft') ?></th>
+            <th><?= CashRegisterUiText::e('Zertifikat bis') ?></th>
             <th></th>
           </tr>
         </thead>
@@ -68,7 +68,7 @@ $tseSettingsUrl = SettingsRegistry::tabUrl('tse');
           <?php if ($rows === []) : ?>
             <tr>
               <td colspan="7" class="dg-table__empty">
-                Noch keine Kassen. Bitte zuerst unter Kassen anlegen.
+                <?= CashRegisterUiText::e('Noch keine Kassen. Bitte zuerst unter Kassen anlegen.') ?>
               </td>
             </tr>
           <?php else : ?>
@@ -102,7 +102,7 @@ $tseSettingsUrl = SettingsRegistry::tabUrl('tse');
                 <td>
                   <span class="dg-badge <?= $statusOk ? 'dg-badge--ok' : (($outage || $lastError !== '') ? 'dg-badge--error' : 'dg-badge--muted') ?>"
                         <?= ($outage || $lastError !== '') ? ' title="' . View::escape($outage ? ($lastError !== '' ? $lastError : 'TSE-Ausfall') : $lastError) . '"' : '' ?>>
-                    <?= View::escape($statusLabel) ?>
+                    <?= View::escape(CashRegisterUiText::shown($statusLabel)) ?>
                   </span>
                 </td>
                 <td><?= View::escape($lastChecked !== '' ? View::formatDateTimeDeLabel($lastChecked) : '—') ?></td>
@@ -111,7 +111,7 @@ $tseSettingsUrl = SettingsRegistry::tabUrl('tse');
                   <div class="dg-table__actions-group">
                     <?php if ($canEdit && $rid > 0) : ?>
                       <a class="dg-button dg-button--small" href="/app?page=registerkasse-tse-form&amp;register_id=<?= $rid ?>">
-                        <?= $has ? 'Bearbeiten' : 'Zuordnen' ?>
+                        <?= $has ? CashRegisterUiText::shown('Bearbeiten') : CashRegisterUiText::shown('Zuordnen') ?>
                       </a>
                     <?php endif; ?>
                   </div>

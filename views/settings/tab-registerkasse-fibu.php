@@ -27,7 +27,7 @@ $skrLabel = ChartOfAccountsSettings::skrTypeOptions()[$skr] ?? $skr;
 
   <div class="dg-panel dg-panel--notice">
     <p>
-      Aktiver Kontenrahmen:
+      <?= CashRegisterUiText::e('Aktiver Kontenrahmen:') ?>
       <a href="<?= View::escape(SettingsRegistry::tabUrl('chart-of-accounts')) ?>"><?= View::escape($skrLabel) ?></a>.
       Leere Felder oder Speichern ohne Änderung nutzen die Standardkonten dieses Rahmens.
     </p>
@@ -39,13 +39,13 @@ $skrLabel = ChartOfAccountsSettings::skrTypeOptions()[$skr] ?? $skr;
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Zum Speichern ist eine funktionierende
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Datenbankverbindung</a> erforderlich.
+      <?= CashRegisterUiText::e('Zum Speichern ist eine funktionierende') ?>
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= CashRegisterUiText::e('Datenbankverbindung') ?></a> <?= CashRegisterUiText::e('erforderlich.') ?>
     </div>
   <?php endif; ?>
 
   <fieldset class="dg-fieldset dg-form-grid"<?= !$dbConnected ? ' disabled' : '' ?>>
-    <legend>Konten je Zahlart</legend>
+    <legend><?= CashRegisterUiText::e('Konten je Zahlart') ?></legend>
     <?php foreach (CashRegisterFiBuSettings::PAYMENT_METHODS as $method) : ?>
       <label class="dg-field">
         <span><?= View::escape((string) ($labels[$method] ?? $method)) ?></span>
@@ -66,7 +66,7 @@ $skrLabel = ChartOfAccountsSettings::skrTypeOptions()[$skr] ?? $skr;
 
   <p class="dg-form-actions">
     <button type="submit" name="cash_register_fibu_save" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>
-      Konten speichern
+      <?= CashRegisterUiText::e('Konten speichern') ?>
     </button>
   </p>
 </form>

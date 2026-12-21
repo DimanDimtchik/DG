@@ -47,17 +47,17 @@ $methodLabels = CashPaymentRepository::methodLabels();
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Bon-Journal</h1>
-      <p class="dg-lead">Festgeschriebene Bons — unveränderbar. Filter nach Kasse und Geschäftstag.</p>
+      <h1 class="dg-page-title"><?= CashRegisterUiText::e('Bon-Journal') ?></h1>
+      <p class="dg-lead"><?= CashRegisterUiText::e('Festgeschriebene Bons — unveränderbar. Filter nach Kasse und Geschäftstag.') ?></p>
     </div>
     <div class="dg-page-header__actions">
-      <a class="dg-button" href="/app?page=registerkasse-bons">Zu den Arbeits-Bons</a>
+      <a class="dg-button" href="/app?page=registerkasse-bons"><?= CashRegisterUiText::e('Zu den Arbeits-Bons') ?></a>
     </div>
   </header>
 
   <div class="dg-flash dg-flash--info">
-    Hier erscheinen nur festgeschriebene Bons. Entwürfe und laufende Zahlungen stehen unter
-    <a class="dg-button dg-button--small" href="/app?page=registerkasse-bons">Bons</a>.
+    <?= CashRegisterUiText::e('Hier erscheinen nur festgeschriebene Bons. Entwürfe und laufende Zahlungen stehen unter') ?>
+    <a class="dg-button dg-button--small" href="/app?page=registerkasse-bons"><?= CashRegisterUiText::e('Bons') ?></a>.
     Änderungen nur über Storno-Bon.
   </div>
 
@@ -66,15 +66,15 @@ $methodLabels = CashPaymentRepository::methodLabels();
     (inkl. Baranteile aus Registerkassen-Bons). Dieses Journal zeigt alle Zahlarten der Ladenkasse —
     nicht denselben Tagesabschluss wie das Kassenbuch.
     <span class="dg-btn-row">
-      <a class="dg-button dg-button--small" href="/app?page=buchhaltung-kassenbuch">Zum FiBu-Kassenbuch</a>
-      <a class="dg-button dg-button--small" href="/app?page=registerkasse-tagesabschluss">Zum Register-Tagesabschluss</a>
+      <a class="dg-button dg-button--small" href="/app?page=buchhaltung-kassenbuch"><?= CashRegisterUiText::e('Zum FiBu-Kassenbuch') ?></a>
+      <a class="dg-button dg-button--small" href="/app?page=registerkasse-tagesabschluss"><?= CashRegisterUiText::e('Zum Register-Tagesabschluss') ?></a>
     </span>
   </div>
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Datenbank nicht verbunden.
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a>
+      <?= CashRegisterUiText::e('Datenbank nicht verbunden.') ?>
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= CashRegisterUiText::e('Einstellungen → Datenbank') ?></a>
     </div>
   <?php endif; ?>
 
@@ -82,9 +82,9 @@ $methodLabels = CashPaymentRepository::methodLabels();
     <input type="hidden" name="page" value="registerkasse-journal">
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Kasse</span>
+        <span><?= CashRegisterUiText::e('Kasse') ?></span>
         <select name="register_id">
-          <option value="0"<?= $filterReg === 0 ? ' selected' : '' ?>>Alle Kassen</option>
+          <option value="0"<?= $filterReg === 0 ? ' selected' : '' ?>><?= CashRegisterUiText::e('Alle Kassen') ?></option>
           <?php foreach ($registers as $reg) : ?>
             <?php $rid = (int) ($reg['id'] ?? 0); ?>
             <option value="<?= $rid ?>"<?= $filterReg === $rid ? ' selected' : '' ?>>
@@ -94,11 +94,11 @@ $methodLabels = CashPaymentRepository::methodLabels();
         </select>
       </label>
       <label class="dg-field">
-        <span>Geschäftstag</span>
+        <span><?= CashRegisterUiText::e('Geschäftstag') ?></span>
         <?= View::dateInputDe('business_date', (string) $filterDate) ?>
       </label>
       <div class="dg-field dg-field--actions">
-        <button type="submit" class="dg-button dg-button--primary">Anzeigen</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= CashRegisterUiText::e('Anzeigen') ?></button>
       </div>
     </div>
   </form>
@@ -107,12 +107,12 @@ $methodLabels = CashPaymentRepository::methodLabels();
     <input type="hidden" name="page" value="registerkasse-journal">
     <input type="hidden" name="export" value="csv">
     <input type="hidden" name="business_date" value="<?= View::escape($filterDate) ?>">
-    <h2 class="dg-subsection-title">CSV-Export Zeitraum</h2>
+    <h2 class="dg-subsection-title"><?= CashRegisterUiText::e('CSV-Export Zeitraum') ?></h2>
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Kasse</span>
+        <span><?= CashRegisterUiText::e('Kasse') ?></span>
         <select name="register_id"<?= !$dbConnected ? ' disabled' : '' ?>>
-          <option value="0"<?= $filterReg === 0 ? ' selected' : '' ?>>Alle Kassen</option>
+          <option value="0"<?= $filterReg === 0 ? ' selected' : '' ?>><?= CashRegisterUiText::e('Alle Kassen') ?></option>
           <?php foreach ($registers as $reg) : ?>
             <?php $rid = (int) ($reg['id'] ?? 0); ?>
             <option value="<?= $rid ?>"<?= $filterReg === $rid ? ' selected' : '' ?>>
@@ -122,36 +122,36 @@ $methodLabels = CashPaymentRepository::methodLabels();
         </select>
       </label>
       <label class="dg-field">
-        <span>Von</span>
+        <span><?= CashRegisterUiText::e('Von') ?></span>
         <?= View::dateInputDe('date_from', (string) $dateFrom, ['disabled' => !$dbConnected]) ?>
       </label>
       <label class="dg-field">
-        <span>Bis</span>
+        <span><?= CashRegisterUiText::e('Bis') ?></span>
         <?= View::dateInputDe('date_to', (string) $dateTo, ['disabled' => !$dbConnected]) ?>
       </label>
       <div class="dg-field dg-field--actions">
-        <button type="submit" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>CSV herunterladen</button>
+        <button type="submit" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= CashRegisterUiText::e('CSV herunterladen') ?></button>
       </div>
     </div>
-    <p class="dg-field-hint">Festgeschriebene Bons im Zeitraum, Semikolon-getrennt, UTF-8 mit BOM (Excel).</p>
+    <p class="dg-field-hint"><?= CashRegisterUiText::e('Festgeschriebene Bons im Zeitraum, Semikolon-getrennt, UTF-8 mit BOM (Excel).') ?></p>
   </form>
 
   <form class="dg-panel dg-form" method="get" action="/app">
     <input type="hidden" name="page" value="registerkasse-journal">
     <input type="hidden" name="export" value="dsfinvk">
     <input type="hidden" name="business_date" value="<?= View::escape($filterDate) ?>">
-    <h2 class="dg-subsection-title">DSFinV-K Export</h2>
+    <h2 class="dg-subsection-title"><?= CashRegisterUiText::e('DSFinV-K Export') ?></h2>
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Von</span>
+        <span><?= CashRegisterUiText::e('Von') ?></span>
         <?= View::dateInputDe('date_from', (string) $dateFrom, ['disabled' => !$dbConnected]) ?>
       </label>
       <label class="dg-field">
-        <span>Bis</span>
+        <span><?= CashRegisterUiText::e('Bis') ?></span>
         <?= View::dateInputDe('date_to', (string) $dateTo, ['disabled' => !$dbConnected]) ?>
       </label>
       <div class="dg-field dg-field--actions">
-        <button type="submit" class="dg-button"<?= !$dbConnected ? ' disabled' : '' ?>>ZIP herunterladen</button>
+        <button type="submit" class="dg-button"<?= !$dbConnected ? ' disabled' : '' ?>><?= CashRegisterUiText::e('ZIP herunterladen') ?></button>
       </div>
     </div>
     <p class="dg-field-hint">
@@ -164,12 +164,12 @@ $methodLabels = CashPaymentRepository::methodLabels();
     <input type="hidden" name="page" value="registerkasse-journal">
     <input type="hidden" name="export" value="pruefer">
     <input type="hidden" name="business_date" value="<?= View::escape($filterDate) ?>">
-    <h2 class="dg-subsection-title">Prüferpaket (Kasse)</h2>
+    <h2 class="dg-subsection-title"><?= CashRegisterUiText::e('Prüferpaket (Kasse)') ?></h2>
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Kasse</span>
+        <span><?= CashRegisterUiText::e('Kasse') ?></span>
         <select name="register_id"<?= !$dbConnected ? ' disabled' : '' ?>>
-          <option value="0"<?= $filterReg === 0 ? ' selected' : '' ?>>Alle Kassen</option>
+          <option value="0"<?= $filterReg === 0 ? ' selected' : '' ?>><?= CashRegisterUiText::e('Alle Kassen') ?></option>
           <?php foreach ($registers as $reg) : ?>
             <?php $rid = (int) ($reg['id'] ?? 0); ?>
             <option value="<?= $rid ?>"<?= $filterReg === $rid ? ' selected' : '' ?>>
@@ -179,15 +179,15 @@ $methodLabels = CashPaymentRepository::methodLabels();
         </select>
       </label>
       <label class="dg-field">
-        <span>Von</span>
+        <span><?= CashRegisterUiText::e('Von') ?></span>
         <?= View::dateInputDe('date_from', (string) $dateFrom, ['disabled' => !$dbConnected]) ?>
       </label>
       <label class="dg-field">
-        <span>Bis</span>
+        <span><?= CashRegisterUiText::e('Bis') ?></span>
         <?= View::dateInputDe('date_to', (string) $dateTo, ['disabled' => !$dbConnected]) ?>
       </label>
       <div class="dg-field dg-field--actions">
-        <button type="submit" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Prüferpaket herunterladen</button>
+        <button type="submit" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= CashRegisterUiText::e('Prüferpaket herunterladen') ?></button>
       </div>
     </div>
     <p class="dg-field-hint">
@@ -209,20 +209,20 @@ $methodLabels = CashPaymentRepository::methodLabels();
       <table class="dg-table">
         <thead>
           <tr>
-            <th>Bon</th>
-            <th>Typ</th>
-            <th>Kasse</th>
-            <th>Geschäftstag</th>
-            <th>Fertig</th>
-            <th>Zahlarten</th>
-            <th class="dg-table__num">Brutto</th>
+            <th><?= CashRegisterUiText::e('Bon') ?></th>
+            <th><?= CashRegisterUiText::e('Typ') ?></th>
+            <th><?= CashRegisterUiText::e('Kasse') ?></th>
+            <th><?= CashRegisterUiText::e('Geschäftstag') ?></th>
+            <th><?= CashRegisterUiText::e('Fertig') ?></th>
+            <th><?= CashRegisterUiText::e('Zahlarten') ?></th>
+            <th class="dg-table__num"><?= CashRegisterUiText::e('Brutto') ?></th>
             <th></th>
           </tr>
         </thead>
         <tbody>
           <?php if ($rows === []) : ?>
             <tr>
-              <td colspan="8" class="dg-table__empty">Keine festgeschriebenen Bons für diesen Filter.</td>
+              <td colspan="8" class="dg-table__empty"><?= CashRegisterUiText::e('Keine festgeschriebenen Bons für diesen Filter.') ?></td>
             </tr>
           <?php else : ?>
             <?php foreach ($rows as $row) : ?>
@@ -257,7 +257,7 @@ $methodLabels = CashPaymentRepository::methodLabels();
                 <td>
                   <strong><?= View::escape($display) ?></strong>
                   <?php if (!empty($row['tse_outage'])) : ?>
-                    <span class="dg-badge dg-badge--error" title="TSE-Ausfall">TSE-Ausfall</span>
+                    <span class="dg-badge dg-badge--error" title="TSE-Ausfall"><?= CashRegisterUiText::e('TSE-Ausfall') ?></span>
                   <?php endif; ?>
                 </td>
                 <td><span class="dg-badge <?= $typeBadge ?>"><?= View::escape($typeLabels[$type] ?? $type) ?></span></td>
@@ -269,7 +269,7 @@ $methodLabels = CashPaymentRepository::methodLabels();
                 <td class="dg-table__actions">
                   <div class="dg-table__actions-group">
                     <?php if ($id > 0) : ?>
-                      <a class="dg-button dg-button--small" href="/app?page=registerkasse-bon&amp;id=<?= $id ?>">Anzeigen</a>
+                      <a class="dg-button dg-button--small" href="/app?page=registerkasse-bon&amp;id=<?= $id ?>"><?= CashRegisterUiText::e('Anzeigen') ?></a>
                     <?php endif; ?>
                   </div>
                 </td>

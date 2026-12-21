@@ -1655,7 +1655,7 @@ switch ($path) {
             } else {
                 try {
                     CashRegisterFiBuSettings::saveFromPost($_POST);
-                    Flash::set('success', 'Konten für Registerkasse gespeichert.');
+                    Flash::set('success', CashRegisterUiText::message('Konten für Registerkasse gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -1677,7 +1677,7 @@ switch ($path) {
             } elseif (isset($_POST['tse_save'])) {
                 try {
                     TseSettings::saveFromPost($_POST);
-                    Flash::set('success', 'TSE-Einstellungen gespeichert.');
+                    Flash::set('success', CashRegisterUiText::message('TSE-Einstellungen gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -1694,10 +1694,12 @@ switch ($path) {
                     $serial = (string) ($tseClient['serial_number'] ?? '');
                     Flash::set(
                         'success',
-                        'TSE erreichbar. Status: ' . ($state !== '' ? $state : 'unbekannt')
-                        . ', Kasse: ' . ($clientState !== '' ? $clientState : 'unbekannt')
-                        . ($serial !== '' ? ', Nr. ' . $serial : '')
-                        . '.'
+                        CashRegisterUiText::message(
+                            'TSE erreichbar. Status: ' . ($state !== '' ? $state : 'unbekannt')
+                            . ', Kasse: ' . ($clientState !== '' ? $clientState : 'unbekannt')
+                            . ($serial !== '' ? ', Nr. ' . $serial : '')
+                            . '.'
+                        )
                     );
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
@@ -3043,7 +3045,7 @@ switch ($path) {
             $locId = max(0, (int) ($_POST['cash_location_id'] ?? $_GET['id'] ?? 0));
             $back = '/app?page=registerkasse-filiale-form' . ($locId > 0 ? '&id=' . $locId : '');
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF) bzw. keine Berechtigung.');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF) bzw. keine Berechtigung.'));
                 header('Location: ' . $back, true, 302);
                 exit;
             }
@@ -3073,7 +3075,7 @@ switch ($path) {
                     }
                     unset($payload['code']);
                     CashLocationRepository::update($locId, $payload);
-                    Flash::set('success', 'Filiale gespeichert.');
+                    Flash::set('success', CashRegisterUiText::message('Filiale gespeichert.'));
                     header('Location: /app?page=registerkasse-filiale-form&id=' . $locId, true, 302);
                     exit;
                 }
@@ -3082,11 +3084,11 @@ switch ($path) {
                     throw new RuntimeException('Kürzel ist bereits vergeben.');
                 }
                 $newId = CashLocationRepository::insert($payload);
-                Flash::set('success', 'Filiale angelegt.');
+                Flash::set('success', CashRegisterUiText::message('Filiale angelegt.'));
                 header('Location: /app?page=registerkasse-filiale-form&id=' . $newId, true, 302);
                 exit;
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 header('Location: ' . $back, true, 302);
                 exit;
             }
@@ -3102,7 +3104,7 @@ switch ($path) {
             $regId = max(0, (int) ($_POST['cash_register_id'] ?? $_GET['id'] ?? 0));
             $back = '/app?page=registerkasse-kasse-form' . ($regId > 0 ? '&id=' . $regId : '');
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF) bzw. keine Berechtigung.');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF) bzw. keine Berechtigung.'));
                 header('Location: ' . $back, true, 302);
                 exit;
             }
@@ -3136,7 +3138,7 @@ switch ($path) {
                     }
                     unset($payload['code']);
                     CashRegisterRepository::update($regId, $payload);
-                    Flash::set('success', 'Kasse gespeichert.');
+                    Flash::set('success', CashRegisterUiText::message('Kasse gespeichert.'));
                     header('Location: /app?page=registerkasse-kasse-form&id=' . $regId, true, 302);
                     exit;
                 }
@@ -3145,11 +3147,11 @@ switch ($path) {
                     throw new RuntimeException('Kassen-ID ist bereits vergeben.');
                 }
                 $newRegId = CashRegisterRepository::insert($payload);
-                Flash::set('success', 'Kasse angelegt.');
+                Flash::set('success', CashRegisterUiText::message('Kasse angelegt.'));
                 header('Location: /app?page=registerkasse-kasse-form&id=' . $newRegId, true, 302);
                 exit;
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 $locQs = max(0, (int) ($_POST['location_id'] ?? 0));
                 if ($regId <= 0 && $locQs > 0) {
                     $back .= '&location_id=' . $locQs;
@@ -3169,7 +3171,7 @@ switch ($path) {
             $openRegId = max(0, (int) ($_POST['register_id'] ?? $_GET['register_id'] ?? 0));
             $backOpen = '/app?page=registerkasse-sitzung-oeffnen' . ($openRegId > 0 ? '&register_id=' . $openRegId : '');
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF) bzw. keine Berechtigung.');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF) bzw. keine Berechtigung.'));
                 header('Location: ' . $backOpen, true, 302);
                 exit;
             }
@@ -3186,11 +3188,11 @@ switch ($path) {
                     trim((string) ($_POST['business_date'] ?? '')),
                     trim((string) ($_POST['notes'] ?? ''))
                 );
-                Flash::set('success', 'Kasse geöffnet (Sitzung #' . $sessionId . ').');
+                Flash::set('success', CashRegisterUiText::message('Kasse geöffnet (Sitzung #' . $sessionId . ').'));
                 header('Location: /app?page=registerkasse-kassen', true, 302);
                 exit;
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 header('Location: ' . $backOpen, true, 302);
                 exit;
             }
@@ -3206,7 +3208,7 @@ switch ($path) {
             $closeRegId = max(0, (int) ($_POST['register_id'] ?? $_GET['register_id'] ?? 0));
             $backClose = '/app?page=registerkasse-sitzung-schliessen' . ($closeRegId > 0 ? '&register_id=' . $closeRegId : '');
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF) bzw. keine Berechtigung.');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF) bzw. keine Berechtigung.'));
                 header('Location: ' . $backClose, true, 302);
                 exit;
             }
@@ -3221,11 +3223,11 @@ switch ($path) {
                     (int) $user->id,
                     trim((string) ($_POST['notes'] ?? ''))
                 );
-                Flash::set('success', 'Sitzung geschlossen (#' . $closedId . ').');
+                Flash::set('success', CashRegisterUiText::message('Sitzung geschlossen (#' . $closedId . ').'));
                 header('Location: /app?page=registerkasse-kassen', true, 302);
                 exit;
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 header('Location: ' . $backClose, true, 302);
                 exit;
             }
@@ -3246,7 +3248,7 @@ switch ($path) {
                 . ($closeLocId > 0 ? '&location_id=' . $closeLocId : '')
                 . '&business_date=' . rawurlencode($closeDate);
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF) bzw. keine Berechtigung.');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF) bzw. keine Berechtigung.'));
                 header('Location: ' . $backCloseDay, true, 302);
                 exit;
             }
@@ -3263,11 +3265,11 @@ switch ($path) {
                     $_POST['counted_balance'] ?? null,
                     trim((string) ($_POST['notes'] ?? ''))
                 );
-                Flash::set('success', 'Tagesabschluss gespeichert (#' . $closingId . ').');
+                Flash::set('success', CashRegisterUiText::message('Tagesabschluss gespeichert (#' . $closingId . ').'));
                 header('Location: ' . $backCloseDay, true, 302);
                 exit;
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 header('Location: ' . $backCloseDay, true, 302);
                 exit;
             }
@@ -3282,7 +3284,7 @@ switch ($path) {
         ) {
             $backList = '/app?page=registerkasse-bons';
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF) bzw. keine Berechtigung.');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF) bzw. keine Berechtigung.'));
                 header('Location: ' . $backList, true, 302);
                 exit;
             }
@@ -3301,15 +3303,15 @@ switch ($path) {
                         $startRegId,
                         (int) $user->id
                     );
-                    Flash::set('success', 'Bon aus Beleg erzeugt — bitte Zahlung erfassen und festschreiben.');
+                    Flash::set('success', CashRegisterUiText::message('Bon aus Beleg erzeugt — bitte Zahlung erfassen und festschreiben.'));
                 } else {
                     $receiptId = CashReceiptService::startDraft($startRegId, (int) $user->id);
-                    Flash::set('success', 'Bon als Entwurf gestartet.');
+                    Flash::set('success', CashRegisterUiText::message('Bon als Entwurf gestartet.'));
                 }
                 header('Location: /app?page=registerkasse-bon&id=' . $receiptId, true, 302);
                 exit;
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 header('Location: ' . $backList, true, 302);
                 exit;
             }
@@ -3333,7 +3335,7 @@ switch ($path) {
             $lineReceiptId = max(0, (int) ($_GET['id'] ?? $_POST['receipt_id'] ?? 0));
             $backBon = '/app?page=registerkasse-bon&id=' . $lineReceiptId;
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF) bzw. keine Berechtigung.');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF) bzw. keine Berechtigung.'));
                 header('Location: ' . ($lineReceiptId > 0 ? $backBon : '/app?page=registerkasse-bons'), true, 302);
                 exit;
             }
@@ -3354,36 +3356,36 @@ switch ($path) {
                         null,
                         true
                     );
-                    Flash::set('success', 'Storno-Bon erzeugt und TSE-signiert.');
+                    Flash::set('success', CashRegisterUiText::message('Storno-Bon erzeugt und TSE-signiert.'));
                     header('Location: /app?page=registerkasse-bon&id=' . $stornoId, true, 302);
                     exit;
                 } elseif (isset($_POST['cash_receipt_finalize'])) {
                     CashReceiptService::finalizeWithTse($lineReceiptId);
-                    Flash::set('success', 'Bon festgeschrieben und TSE-signiert.');
+                    Flash::set('success', CashRegisterUiText::message('Bon festgeschrieben und TSE-signiert.'));
                 } elseif (isset($_POST['cash_receipt_payment_delete'])) {
                     CashReceiptService::removePayment($lineReceiptId, max(0, (int) ($_POST['payment_id'] ?? 0)));
-                    Flash::set('success', 'Zahlung entfernt.');
+                    Flash::set('success', CashRegisterUiText::message('Zahlung entfernt.'));
                 } elseif (isset($_POST['cash_receipt_payment_add'])) {
                     CashReceiptService::addPayment($lineReceiptId, $_POST);
-                    Flash::set('success', 'Zahlung erfasst — Bon ist zahlend.');
+                    Flash::set('success', CashRegisterUiText::message('Zahlung erfasst — Bon ist zahlend.'));
                 } elseif (isset($_POST['cash_receipt_line_delete'])) {
                     CashReceiptService::removeLine($lineReceiptId, max(0, (int) ($_POST['line_id'] ?? 0)));
-                    Flash::set('success', 'Position entfernt.');
+                    Flash::set('success', CashRegisterUiText::message('Position entfernt.'));
                 } elseif (isset($_POST['cash_receipt_line_save'])) {
                     CashReceiptService::updateLine(
                         $lineReceiptId,
                         max(0, (int) ($_POST['line_id'] ?? 0)),
                         $_POST
                     );
-                    Flash::set('success', 'Position gespeichert.');
+                    Flash::set('success', CashRegisterUiText::message('Position gespeichert.'));
                 } else {
                     CashReceiptService::addLine($lineReceiptId, $_POST);
-                    Flash::set('success', 'Position hinzugefügt.');
+                    Flash::set('success', CashRegisterUiText::message('Position hinzugefügt.'));
                 }
                 header('Location: ' . $backBon, true, 302);
                 exit;
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 $editQs = '';
                 if (isset($_POST['cash_receipt_line_save'])) {
                     $editQs = '&line_id=' . max(0, (int) ($_POST['line_id'] ?? 0));
@@ -3403,7 +3405,7 @@ switch ($path) {
             $tseRegId = max(0, (int) ($_POST['register_id'] ?? $_GET['register_id'] ?? 0));
             $back = '/app?page=registerkasse-tse-form&register_id=' . $tseRegId;
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF) bzw. keine Berechtigung.');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF) bzw. keine Berechtigung.'));
                 header('Location: ' . ($tseRegId > 0 ? $back : '/app?page=registerkasse-tse'), true, 302);
                 exit;
             }
@@ -3439,11 +3441,11 @@ switch ($path) {
                     'notes' => trim((string) ($_POST['notes'] ?? '')),
                     'is_active' => isset($_POST['is_active']) ? 1 : 0,
                 ]);
-                Flash::set('success', 'TSE-Zuordnung gespeichert.');
+                Flash::set('success', CashRegisterUiText::message('TSE-Zuordnung gespeichert.'));
                 header('Location: ' . $back, true, 302);
                 exit;
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 header('Location: ' . ($tseRegId > 0 ? $back : '/app?page=registerkasse-tse'), true, 302);
                 exit;
             }
@@ -3457,7 +3459,7 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'registerkasse-meldung')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF) bzw. keine Berechtigung.');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF) bzw. keine Berechtigung.'));
                 header('Location: /app?page=registerkasse-meldung', true, 302);
                 exit;
             }
@@ -3470,9 +3472,9 @@ switch ($path) {
                     'tax_office_number' => (string) ($_POST['tax_office_number'] ?? ''),
                     'notes' => (string) ($_POST['notes'] ?? ''),
                 ], (int) ($user->id ?? 0));
-                Flash::set('success', 'Steuerdaten für die Kassenmeldung gespeichert (noch nicht gesendet).');
+                Flash::set('success', CashRegisterUiText::message('Steuerdaten für die Kassenmeldung gespeichert (noch nicht gesendet).'));
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: /app?page=registerkasse-meldung', true, 302);
             exit;
@@ -3488,7 +3490,7 @@ switch ($path) {
             $ersRegId = max(0, (int) ($_POST['register_id'] ?? $_GET['register_id'] ?? 0));
             $back = '/app?page=registerkasse-meldung-form&register_id=' . $ersRegId;
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF) bzw. keine Berechtigung.');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF) bzw. keine Berechtigung.'));
                 header('Location: ' . ($ersRegId > 0 ? $back : '/app?page=registerkasse-meldung'), true, 302);
                 exit;
             }
@@ -3512,11 +3514,11 @@ switch ($path) {
                     'remarks' => (string) ($_POST['remarks'] ?? ''),
                     'notes' => (string) ($_POST['notes'] ?? ''),
                 ], (int) ($user->id ?? 0));
-                Flash::set('success', 'Meldefelder gespeichert (noch nicht gesendet).');
+                Flash::set('success', CashRegisterUiText::message('Meldefelder gespeichert (noch nicht gesendet).'));
                 header('Location: ' . $back, true, 302);
                 exit;
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 header('Location: ' . ($ersRegId > 0 ? $back : '/app?page=registerkasse-meldung'), true, 302);
                 exit;
             }
@@ -3529,7 +3531,7 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'gutscheine-form')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF) bzw. keine Berechtigung.');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF) bzw. keine Berechtigung.'));
                 header('Location: /app?page=gutscheine', true, 302);
                 exit;
             }
@@ -3555,7 +3557,7 @@ switch ($path) {
                     exit;
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 header('Location: /app?page=gutscheine-form&action=new', true, 302);
                 exit;
             }
@@ -3568,7 +3570,7 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'gutscheine-flyer-vorlagen')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF) bzw. keine Berechtigung.');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF) bzw. keine Berechtigung.'));
                 header('Location: /app?page=gutscheine-flyer-vorlagen', true, 302);
                 exit;
             }
@@ -3581,7 +3583,7 @@ switch ($path) {
                     exit;
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 $backId = (int) ($_POST['id'] ?? 0);
                 $back = $backId > 0
                     ? '/app?page=gutscheine-flyer-vorlagen&action=edit&id=' . $backId
@@ -4026,7 +4028,7 @@ switch ($path) {
                     EmailLayoutSettings::saveFromPost($_POST);
                     Flash::set('success', 'E-Mail-Einstellungen gespeichert.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: ' . $redirect, true, 302);
@@ -4052,7 +4054,7 @@ switch ($path) {
                     NumberRangeSettings::saveFromPost($type, $_POST);
                     Flash::set('success', 'Nummernkreis gespeichert.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: ' . $redirect, true, 302);
@@ -4068,13 +4070,13 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('datum-uhrzeit');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     DateDisplaySettings::save($_POST);
                     Flash::set('success', 'Datum und Uhrzeit gespeichert.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: ' . $redirect, true, 302);
@@ -4096,7 +4098,7 @@ switch ($path) {
                     CrmThemeSettings::save($_POST);
                     Flash::set('success', 'Software Design gespeichert.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: ' . $redirect, true, 302);
@@ -4112,13 +4114,13 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('kalender-einbindung');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     CalendarEmbedSettings::save($_POST);
                     Flash::set('success', 'Online-Terminbuchung gespeichert.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: ' . $redirect, true, 302);
@@ -4140,7 +4142,7 @@ switch ($path) {
                     CalendarAppearanceSettings::save($_POST);
                     Flash::set('success', 'Kalender Design gespeichert.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: ' . $redirect, true, 302);
@@ -4167,7 +4169,7 @@ switch ($path) {
                         Flash::set('success', 'Arbeitszeit gespeichert.');
                     }
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: ' . $redirect, true, 302);
@@ -4424,7 +4426,7 @@ switch ($path) {
                 $redirect .= '&view=' . rawurlencode($view);
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     if (isset($_POST['academy_accept_rules'])) {
@@ -4515,7 +4517,7 @@ switch ($path) {
                         $redirect = '/app?page=akademie&view=hr';
                     }
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: ' . $redirect, true, 302);
@@ -4598,7 +4600,7 @@ switch ($path) {
                     echo $pdf;
                     exit;
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                     header('Location: /app?page=hr-vertragsvorlage-form&id=' . $tplId, true, 302);
                     exit;
                 }
@@ -4625,7 +4627,7 @@ switch ($path) {
                 header('Location: /app?page=hr-vertragsvorlage-form&id=' . $tplId, true, 302);
                 exit;
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 header('Location: /app?page=hr-vertragsvorlage-form&id=' . $tplId, true, 302);
                 exit;
             }
@@ -4656,7 +4658,7 @@ switch ($path) {
                     TeamRepository::delete($editTeamId);
                     Flash::set('success', 'Team gelöscht.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
                 header('Location: /app?page=hr-teams', true, 302);
                 exit;
@@ -4742,7 +4744,7 @@ switch ($path) {
                 header('Location: /app?page=hr-stelle-form&action=edit&id=' . $savedId, true, 302);
                 exit;
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 header(
                     'Location: ' . ($editJobId > 0
                         ? '/app?page=hr-stelle-form&action=edit&id=' . $editJobId
@@ -4771,7 +4773,7 @@ switch ($path) {
                     RecruitingFileStorage::delete((int) $_POST['recruiting_file_delete'], $user->id);
                     Flash::set('success', 'Datei gelöscht.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
                 header('Location: /app?page=hr-bewerber-form&action=edit&id=' . $editAppId, true, 302);
                 exit;
@@ -4804,7 +4806,7 @@ switch ($path) {
                     header('Location: /app?page=hr-bewerber-form&action=edit&id=' . $savedId, true, 302);
                     exit;
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                     header(
                         'Location: ' . ($editAppId > 0
                             ? '/app?page=hr-bewerber-form&action=edit&id=' . $editAppId
@@ -4824,7 +4826,7 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'videos')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF).'));
                 header('Location: /app?page=videos', true, 302);
                 exit;
             }
@@ -4836,7 +4838,7 @@ switch ($path) {
                     Flash::set('success', 'Video hochgeladen.');
                     header('Location: /app?page=videos-form&id=' . $id, true, 302);
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                     header('Location: /app?page=videos', true, 302);
                 }
                 exit;
@@ -4847,7 +4849,7 @@ switch ($path) {
                     VideoAssetRepository::delete($assetId);
                     Flash::set('success', 'Video lokal gelöscht.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
                 header('Location: /app?page=videos', true, 302);
                 exit;
@@ -4876,7 +4878,7 @@ switch ($path) {
                         'Job #' . $jobId . ': ' . $step['message']
                     );
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
                 header('Location: /app?page=videos-form&id=' . $assetId, true, 302);
                 exit;
@@ -4886,7 +4888,7 @@ switch ($path) {
                     YouTubeResumableUploadService::updatePublished((int) ($_POST['job_id'] ?? 0), $_POST);
                     Flash::set('success', 'YouTube-Metadaten aktualisiert.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
                 header('Location: /app?page=videos-form&id=' . $assetId, true, 302);
                 exit;
@@ -4896,7 +4898,7 @@ switch ($path) {
                     YouTubeResumableUploadService::deletePublished((int) ($_POST['job_id'] ?? 0));
                     Flash::set('success', 'Video auf YouTube gelöscht.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
                 header('Location: /app?page=videos-form&id=' . $assetId, true, 302);
                 exit;
@@ -4928,7 +4930,7 @@ switch ($path) {
                         'LinkedIn-Job #' . $jobId . ': ' . $step['message']
                     );
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
                 header('Location: /app?page=videos-form&id=' . $assetId, true, 302);
                 exit;
@@ -4938,7 +4940,7 @@ switch ($path) {
                     LinkedInResumableUploadService::updatePublished((int) ($_POST['job_id'] ?? 0), $_POST);
                     Flash::set('success', 'LinkedIn-Beitrag aktualisiert.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
                 header('Location: /app?page=videos-form&id=' . $assetId, true, 302);
                 exit;
@@ -4948,7 +4950,7 @@ switch ($path) {
                     LinkedInResumableUploadService::deletePublished((int) ($_POST['job_id'] ?? 0));
                     Flash::set('success', 'Beitrag auf LinkedIn gelöscht.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
                 header('Location: /app?page=videos-form&id=' . $assetId, true, 302);
                 exit;
@@ -4961,7 +4963,7 @@ switch ($path) {
                     );
                     Flash::set('success', 'Kommentar als Unternehmensseite gesendet.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
                 header('Location: /app?page=videos-form&id=' . $assetId . '#linkedin-engagement', true, 302);
                 exit;
@@ -4992,7 +4994,7 @@ switch ($path) {
                         'Instagram-Job #' . $jobId . ': ' . $step['message']
                     );
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
                 header('Location: /app?page=videos-form&id=' . $assetId, true, 302);
                 exit;
@@ -5029,7 +5031,7 @@ switch ($path) {
                         'TikTok-Job #' . $jobId . ': ' . $step['message']
                     );
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
                 header('Location: /app?page=videos-form&id=' . $assetId, true, 302);
                 exit;
@@ -5039,7 +5041,7 @@ switch ($path) {
                     InstagramReelsPublishService::deletePublished((int) ($_POST['job_id'] ?? 0));
                     Flash::set('success', 'Beitrag auf Instagram gelöscht.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
                 header('Location: /app?page=videos-form&id=' . $assetId, true, 302);
                 exit;
@@ -5052,7 +5054,7 @@ switch ($path) {
                     );
                     Flash::set('success', 'Kommentar auf Instagram gesendet.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
                 header('Location: /app?page=videos-form&id=' . $assetId . '#instagram-engagement', true, 302);
                 exit;
@@ -5065,7 +5067,7 @@ switch ($path) {
                     );
                     Flash::set('success', 'Kommentar gelöscht.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
                 header('Location: /app?page=videos-form&id=' . $assetId . '#instagram-engagement', true, 302);
                 exit;
@@ -5079,7 +5081,7 @@ switch ($path) {
                     );
                     Flash::set('success', 'Kommentar ausgeblendet.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
                 header('Location: /app?page=videos-form&id=' . $assetId . '#instagram-engagement', true, 302);
                 exit;
@@ -5092,7 +5094,7 @@ switch ($path) {
                     );
                     Flash::set('success', 'Kommentar gelöscht.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
                 header('Location: /app?page=videos-form&id=' . $assetId . '#linkedin-engagement', true, 302);
                 exit;
@@ -5142,7 +5144,7 @@ switch ($path) {
                         );
                     }
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: ' . $redirect, true, 302);
@@ -5171,7 +5173,7 @@ switch ($path) {
                     ]);
                     Flash::set('success', 'Formel fÃ¼r Mitarbeiter-E-Mail-Adressen gespeichert.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: ' . $redirect, true, 302);
@@ -5187,14 +5189,14 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('postfaecher');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     $mailboxId = (int) ($_POST['mailbox_id'] ?? 0);
                     $result = MailboxProvisioner::repairKasImapPassword($mailboxId);
                     Flash::set('success', $result['message'] . ' (' . $result['email'] . ')');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: ' . $redirect, true, 302);
@@ -5210,14 +5212,14 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('postfaecher');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     $mailboxId = (int) ($_POST['mailbox_id'] ?? 0);
                     $result = MailboxProvisioner::provisionKasForMailbox($mailboxId);
                     Flash::set('success', $result['message'] . ' (' . $result['email'] . ')');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: ' . $redirect, true, 302);
@@ -5233,7 +5235,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('postfaecher');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     $mailboxId = (int) ($_POST['mailbox_id'] ?? 0);
@@ -5245,7 +5247,7 @@ switch ($path) {
                     MailboxRepository::deleteById($mailboxId);
                     Flash::set('success', 'Postfach gelöscht' . ($email !== '' ? ': ' . $email : '') . '.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: ' . $redirect, true, 302);
@@ -5261,13 +5263,13 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('postfaecher');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     PostUiSettings::saveFromPost($_POST);
                     Flash::set('success', 'Post-Darstellung gespeichert.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: ' . $redirect, true, 302);
@@ -5287,7 +5289,7 @@ switch ($path) {
                 $redirect .= '&edit=' . $mailboxId;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 try {
                     $members = MailboxRepository::membersFromPost($_POST);
@@ -5310,7 +5312,7 @@ switch ($path) {
                         Flash::set('success', 'Postfach angelegt. IMAP/SMTP-Anmeldung geprüft.');
                     }
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: ' . $redirect, true, 302);
@@ -5325,7 +5327,7 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'post')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF).'));
                 header('Location: /app?page=post&compose=1', true, 302);
                 exit;
             }
@@ -5339,7 +5341,7 @@ switch ($path) {
                 header('Location: ' . $redirect, true, 302);
                 exit;
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 $_SESSION['dg_post_compose'] = [
                     'mailbox_id' => (string) ($_POST['mailbox_id'] ?? ''),
                     'to' => (string) ($_POST['to'] ?? ''),
@@ -5371,7 +5373,7 @@ switch ($path) {
             $mailId = (int) ($_POST['mail_id'] ?? 0);
             $redirect = $mailId > 0 ? '/app?page=post&id=' . $mailId : '/app?page=post';
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF).'));
                 header('Location: ' . $redirect, true, 302);
                 exit;
             }
@@ -5411,7 +5413,7 @@ switch ($path) {
                     Flash::set('success', 'Beleg verknüpft.');
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: ' . $redirect, true, 302);
             exit;
@@ -6500,7 +6502,7 @@ switch ($path) {
                     Flash::set('error', $result['message']);
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: /app?page=buchhaltung-belege&section=action&status=drafts', true, 302);
             exit;
@@ -6548,7 +6550,7 @@ switch ($path) {
                         . '&extf_preview=1#dg-datev-extf-booking-import';
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: ' . $extfRedirect, true, 302);
             exit;
@@ -6614,7 +6616,7 @@ switch ($path) {
                         . '&extf_preview=1#dg-datev-extf-booking-import';
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: ' . $extfRedirect, true, 302);
             exit;
@@ -6681,7 +6683,7 @@ switch ($path) {
                     $tableRedirect = '/app?page=buchhaltung-belege#dg-belege-table-import';
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: ' . $tableRedirect, true, 302);
             exit;
@@ -6743,7 +6745,7 @@ switch ($path) {
                     }
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: ' . $gapsRedirect, true, 302);
             exit;
@@ -6806,7 +6808,7 @@ switch ($path) {
                     }
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: ' . $conflictRedirect, true, 302);
             exit;
@@ -6869,7 +6871,7 @@ switch ($path) {
                     }
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: ' . $contactRedirect, true, 302);
             exit;
@@ -6930,7 +6932,7 @@ switch ($path) {
                     }
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: ' . $skippedRedirect, true, 302);
             exit;
@@ -6990,7 +6992,7 @@ switch ($path) {
                     }
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: ' . $attachRedirect, true, 302);
             exit;
@@ -7071,7 +7073,7 @@ switch ($path) {
                         . '#dg-belege-import-review';
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: ' . $reviewRedirect, true, 302);
             exit;
@@ -7394,7 +7396,7 @@ switch ($path) {
                         exit;
                     }
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: /app?page=website-seiten', true, 302);
@@ -7425,7 +7427,7 @@ switch ($path) {
                 }
                 Flash::set('success', 'Pflichtseiten eingerichtet. ' . implode(' · ', $summary));
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: /app?page=website-seiten', true, 302);
             exit;
@@ -7441,7 +7443,7 @@ switch ($path) {
                 WebsiteMaintenanceSettings::save($_POST, $upload, $user->id);
                 Flash::set('success', 'Wartungsmodus gespeichert.');
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: /app?page=website-seiten', true, 302);
             exit;
@@ -7553,7 +7555,7 @@ switch ($path) {
                     }
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: ' . $redirectFreigabe, true, 302);
             exit;
@@ -7577,7 +7579,7 @@ switch ($path) {
                     $supportTokenOnce = $started['token'];
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             if (!isset($supportTokenOnce)) {
                 header('Location: /app?page=support-freigabe', true, 302);
@@ -7591,7 +7593,7 @@ switch ($path) {
                 WebsiteSettings::saveMenu($_POST);
                 Flash::set('success', 'Menü gespeichert.');
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: /app?page=website-menu', true, 302);
             exit;
@@ -7603,7 +7605,7 @@ switch ($path) {
                 WebsiteSettings::saveChrome($_POST);
                 Flash::set('success', 'Kopf und Fuß gespeichert.');
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: /app?page=website-chrome', true, 302);
             exit;
@@ -7655,7 +7657,7 @@ switch ($path) {
                 WebsiteSettings::saveDesign($_POST);
                 Flash::set('success', 'Website-Design gespeichert.');
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: /app?page=website-design', true, 302);
             exit;
@@ -7684,7 +7686,7 @@ switch ($path) {
                     );
                     Flash::set('success', 'Dokument per E-Mail versendet.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: /app?page=buchhaltung-beleg-form&action=edit&id=' . $voucherId, true, 302);
@@ -7717,7 +7719,7 @@ switch ($path) {
                     );
                     Flash::set('success', 'Zahlung erfasst.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: /app?page=buchhaltung-beleg-form&action=edit&id=' . $voucherId, true, 302);
@@ -7738,9 +7740,9 @@ switch ($path) {
             } else {
                 try {
                     VoucherPaymentRepository::deletePayment($paymentId, $voucherId);
-                    Flash::set('success', 'Zahlung entfernt.');
+                    Flash::set('success', CashRegisterUiText::message('Zahlung entfernt.'));
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: /app?page=buchhaltung-beleg-form&action=edit&id=' . $voucherId, true, 302);
@@ -7763,7 +7765,7 @@ switch ($path) {
                     DunningService::sendLevel($voucherId, $level, $user);
                     Flash::set('success', 'Mahnung versendet.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: /app?page=buchhaltung-beleg-form&action=edit&id=' . $voucherId, true, 302);
@@ -7817,7 +7819,7 @@ switch ($path) {
                     Flash::set('success', 'Dokumentstatus aktualisiert.');
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: /app?page=buchhaltung-beleg-form&action=edit&id=' . $voucherId, true, 302);
             exit;
@@ -7847,7 +7849,7 @@ switch ($path) {
                 header('Location: /app?page=buchhaltung-ueberweisungen&open=' . $transferId . '#transfer-' . $transferId, true, 302);
                 exit;
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 header('Location: /app?page=buchhaltung-beleg-form&action=edit&id=' . $voucherId, true, 302);
                 exit;
             }
@@ -7888,7 +7890,7 @@ switch ($path) {
             && isset($_POST['fixed_asset_voucher_reject'])
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF) bzw. keine Berechtigung.');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF) bzw. keine Berechtigung.'));
                 header('Location: /app?page=buchhaltung-anlagenbuch', true, 302);
                 exit;
             }
@@ -7896,7 +7898,7 @@ switch ($path) {
                 FixedAssetService::rejectVoucherSuggestion((int) ($_POST['voucher_id'] ?? 0));
                 Flash::set('success', AccountingUiText::message('Vorschlag nicht übernommen — keine Anlagenkarte angelegt.'));
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: /app?page=buchhaltung-anlagenbuch', true, 302);
             exit;
@@ -7915,7 +7917,7 @@ switch ($path) {
             }
             $afaRedirect = '/app?page=buchhaltung-anlagenbuch&afa_year=' . $afaYearRedirect;
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF) bzw. keine Berechtigung.');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF) bzw. keine Berechtigung.'));
                 header('Location: ' . $afaRedirect, true, 302);
                 exit;
             }
@@ -7934,7 +7936,7 @@ switch ($path) {
                     . ').'
                 );
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: ' . $afaRedirect, true, 302);
             exit;
@@ -7950,7 +7952,7 @@ switch ($path) {
             $disposalAssetId = (int) ($_POST['asset_id'] ?? 0);
             $disposalRedirect = '/app?page=buchhaltung-anlagenbuch-form&action=edit&id=' . max(0, $disposalAssetId);
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF) bzw. keine Berechtigung.');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF) bzw. keine Berechtigung.'));
                 header('Location: ' . ($disposalAssetId > 0 ? $disposalRedirect : '/app?page=buchhaltung-anlagenbuch'), true, 302);
                 exit;
             }
@@ -7978,7 +7980,7 @@ switch ($path) {
                     . ').'
                 );
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: ' . $disposalRedirect, true, 302);
             exit;
@@ -7991,7 +7993,7 @@ switch ($path) {
             && MenuRegistry::canAccess($user, 'buchhaltung-anlagenbuch-form')
         ) {
             if (!Csrf::verify($_POST['_csrf'] ?? null) || !RoleResolver::canEdit($user)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF) bzw. keine Berechtigung.');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF) bzw. keine Berechtigung.'));
                 header('Location: /app?page=buchhaltung-anlagenbuch', true, 302);
                 exit;
             }
@@ -8035,7 +8037,7 @@ switch ($path) {
                 header('Location: /app?page=buchhaltung-anlagenbuch', true, 302);
                 exit;
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 $backId = (int) ($_POST['fixed_asset_id'] ?? 0);
                 if (isset($_POST['fixed_asset_save']) && $backId > 0) {
                     header('Location: /app?page=buchhaltung-anlagenbuch-form&action=edit&id=' . $backId, true, 302);
@@ -8075,7 +8077,7 @@ switch ($path) {
                     );
                     Flash::set('success', 'Manuelle Buchung storniert (Gegenbuchung erzeugt).');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             } elseif (isset($_POST['manual_journal_save'])) {
                 try {
@@ -8088,7 +8090,7 @@ switch ($path) {
                     );
                     Flash::set('success', 'Manuelle Buchung gespeichert.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: ' . $redirect, true, 302);
@@ -8123,7 +8125,7 @@ switch ($path) {
                     $message .= '). Automatischer Abgleich durchgeführt.';
                     Flash::set('success', $message);
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             } elseif (isset($_POST['mt940_import'])) {
                 try {
@@ -8144,7 +8146,7 @@ switch ($path) {
                     $message .= '). Automatischer Abgleich durchgeführt.';
                     Flash::set('success', $message);
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             } elseif (isset($_POST['bank_match_manual'])) {
                 try {
@@ -8154,7 +8156,7 @@ switch ($path) {
                     );
                     Flash::set('success', AccountingUiText::message('Bankumsatz zugeordnet — Beleg als bezahlt verbucht.'));
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             } elseif (isset($_POST['bank_tx_ignore'])) {
                 BankTransactionRepository::markIgnored((int) ($_POST['bank_tx_id'] ?? 0));
@@ -8165,7 +8167,7 @@ switch ($path) {
                     BankGhostDetectionService::hideGhost((int) ($_POST['bank_tx_id'] ?? 0));
                     Flash::set('success', 'Geisterumsatz ausgeblendet.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             } elseif (isset($_POST['bank_ghost_hide_all'])) {
                 $hidden = BankGhostDetectionService::hideAllGhosts();
@@ -8177,7 +8179,7 @@ switch ($path) {
                     BankGhostDetectionService::linkExistingSettlement((int) ($_POST['bank_tx_id'] ?? 0));
                     Flash::set('success', 'Geisterumsatz mit bestehender Zahlung verknüpft.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: ' . $redirect, true, 302);
@@ -8203,7 +8205,7 @@ switch ($path) {
                     );
                     Flash::set('success', 'Kassentagesabschluss gespeichert.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: ' . $redirect, true, 302);
@@ -8260,7 +8262,7 @@ switch ($path) {
                     );
                     Flash::set('success', 'Checklisten-Punkt als n. a. markiert.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             } elseif (isset($_POST['fiscal_close_clear_na'])) {
                 try {
@@ -8273,7 +8275,7 @@ switch ($path) {
                     );
                     Flash::set('success', 'n. a.-Markierung entfernt.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: ' . $redirect, true, 302);
@@ -8289,7 +8291,7 @@ switch ($path) {
         ) {
             $redirect = SettingsRegistry::tabUrl('nummernkreise');
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF).'));
             } else {
                 PaymentReferenceFormula::save((string) ($_POST['payment_reference_formula'] ?? ''));
                 Flash::set('success', 'Verwendungszweck-Formel gespeichert.');
@@ -8316,7 +8318,7 @@ switch ($path) {
                     TimeClockService::recordEvent($contactId, (string) ($_POST['time_clock_action'] ?? ''), $user);
                     Flash::set('success', 'Stempelung erfasst.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: /app?page=zeiterfassung', true, 302);
@@ -8346,7 +8348,7 @@ switch ($path) {
                     TimeKioskService::setPin($contactId, $pin, $user);
                     Flash::set('success', 'Stempeluhr-PIN gespeichert.');
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                 }
             }
             header('Location: /app?page=zeiterfassung', true, 302);
@@ -8382,7 +8384,7 @@ switch ($path) {
                     Flash::set('success', 'PIN für Mitarbeiter gespeichert.');
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: /app?page=zeiterfassung-kiosk', true, 302);
             exit;
@@ -8401,7 +8403,7 @@ switch ($path) {
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
                 unset($_SESSION['dg_time_hours_import_errors']);
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', CashRegisterUiText::message('Ungültiges Formular (CSRF).'));
                 header('Location: /app?page=zeiterfassung-stundenimport', true, 302);
                 exit;
             }
@@ -8423,7 +8425,7 @@ switch ($path) {
                 }
             } catch (Throwable $e) {
                 unset($_SESSION['dg_time_hours_import_errors']);
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: /app?page=zeiterfassung-stundenimport', true, 302);
             exit;
@@ -8458,7 +8460,7 @@ switch ($path) {
                         : 'Keine Änderungen an der Auszahlung.'
                 );
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header(
                 'Location: /app?page=zeiterfassung-lohnexport&month=' . rawurlencode($ymPost) . '&saved=1',
@@ -8505,7 +8507,7 @@ switch ($path) {
                     Flash::set('error', 'Unbekannte Aktion.');
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header(
                 'Location: /app?page=zeiterfassung-konto&contact_id=' . max(0, $kontoContactId),
@@ -8546,7 +8548,7 @@ switch ($path) {
                     Flash::set('error', 'Unbekannte Aktion.');
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: /app?page=zeiterfassung-schicht-vorlagen', true, 302);
             exit;
@@ -8608,7 +8610,7 @@ switch ($path) {
                     Flash::set('error', 'Unbekannte Aktion.');
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header(
                 'Location: /app?page=zeiterfassung-arbeitsplan&week=' . rawurlencode($weekMonday)
@@ -8643,7 +8645,7 @@ switch ($path) {
                     Flash::set('error', 'Unbekannte Aktion.');
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: /app?page=zeiterfassung-schichten&week=' . rawurlencode($weekMonday), true, 302);
             exit;
@@ -8725,7 +8727,7 @@ switch ($path) {
                     Flash::set('error', 'Unbekannte Aktion.');
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             $loc = '/app?page=zeiterfassung-urlaub&year=' . $redirectYear;
             if ($redirectEnt > 0) {
@@ -8817,7 +8819,7 @@ switch ($path) {
                     Flash::set('error', 'Unbekannte Aktion.');
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header(
                 'Location: /app?page=zeiterfassung-abwesenheit&month=' . rawurlencode($redirectMonth),
@@ -8851,7 +8853,7 @@ switch ($path) {
                 $res = TimeProvisionService::confirmBooking($user, $provYear);
                 Flash::set('success', $res['message']);
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
             }
             header('Location: ' . $loc, true, 302);
             exit;
@@ -10779,7 +10781,7 @@ switch ($path) {
                     echo $pdf;
                     exit;
                 } catch (Throwable $e) {
-                    Flash::set('error', $e->getMessage());
+                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
                     header('Location: /app?page=hr-vertragsvorlage-form&id=' . $tplId, true, 302);
                     exit;
                 }
@@ -12089,7 +12091,7 @@ switch ($path) {
                 ? CashLocationRepository::listFiltered($cashLocationStatus)
                 : [];
             $contentTemplate = 'modules/registerkasse-filialen';
-            $title = 'Filialen';
+            $title = CashRegisterUiText::shown('Filialen');
             $currentPage = 'registerkasse-filialen';
         } elseif ($page === 'registerkasse-filiale-form' && MenuRegistry::canAccess($user, 'registerkasse-filiale-form')) {
             $cashLocationId = max(0, (int) ($_GET['id'] ?? 0));
@@ -12106,14 +12108,14 @@ switch ($path) {
             if ($cashLocationId > 0 && Database::isConfigured()) {
                 $existing = CashLocationRepository::findById($cashLocationId);
                 if ($existing === null) {
-                    Flash::set('error', 'Filiale nicht gefunden.');
+                    Flash::set('error', CashRegisterUiText::message('Filiale nicht gefunden.'));
                     header('Location: /app?page=registerkasse-filialen', true, 302);
                     exit;
                 }
                 $cashLocationForm = $existing;
             }
             $contentTemplate = 'modules/registerkasse-filiale-form';
-            $title = $cashLocationId > 0 ? 'Filiale bearbeiten' : 'Filiale anlegen';
+            $title = $cashLocationId > 0 ? CashRegisterUiText::shown('Filiale bearbeiten') : CashRegisterUiText::shown('Filiale anlegen');
             $currentPage = 'registerkasse-filialen';
         } elseif ($page === 'registerkasse-kassen' && MenuRegistry::canAccess($user, 'registerkasse-kassen')) {
             $cashRegisterLocationId = max(0, (int) ($_GET['location_id'] ?? 0));
@@ -12139,7 +12141,7 @@ switch ($path) {
                 }
             }
             $contentTemplate = 'modules/registerkasse-kassen';
-            $title = 'Kassen';
+            $title = CashRegisterUiText::shown('Kassen');
             $currentPage = 'registerkasse-kassen';
         } elseif ($page === 'registerkasse-sitzung-oeffnen' && MenuRegistry::canAccess($user, 'registerkasse-sitzung-oeffnen')) {
             $cashSessionRegisterId = max(0, (int) ($_GET['register_id'] ?? 0));
@@ -12151,7 +12153,7 @@ switch ($path) {
             if ($cashSessionRegisterId > 0 && Database::isConfigured()) {
                 $cashSessionRegister = CashRegisterRepository::findById($cashSessionRegisterId);
                 if ($cashSessionRegister === null) {
-                    Flash::set('error', 'Kasse nicht gefunden.');
+                    Flash::set('error', CashRegisterUiText::message('Kasse nicht gefunden.'));
                     header('Location: /app?page=registerkasse-kassen', true, 302);
                     exit;
                 }
@@ -12168,7 +12170,7 @@ switch ($path) {
             $cashSessionBusinessDate = date('Y-m-d');
             $cashSessionNotes = '';
             $contentTemplate = 'modules/registerkasse-sitzung-oeffnen';
-            $title = 'Kasse öffnen';
+            $title = CashRegisterUiText::shown('Kasse öffnen');
             $currentPage = 'registerkasse-kassen';
         } elseif ($page === 'registerkasse-sitzung-schliessen' && MenuRegistry::canAccess($user, 'registerkasse-sitzung-schliessen')) {
             $cashSessionRegisterId = max(0, (int) ($_GET['register_id'] ?? 0));
@@ -12179,7 +12181,7 @@ switch ($path) {
             if ($cashSessionRegisterId > 0 && Database::isConfigured()) {
                 $cashSessionRegister = CashRegisterRepository::findById($cashSessionRegisterId);
                 if ($cashSessionRegister === null) {
-                    Flash::set('error', 'Kasse nicht gefunden.');
+                    Flash::set('error', CashRegisterUiText::message('Kasse nicht gefunden.'));
                     header('Location: /app?page=registerkasse-kassen', true, 302);
                     exit;
                 }
@@ -12190,12 +12192,12 @@ switch ($path) {
                     );
                 }
             } elseif ($cashSessionRegisterId <= 0) {
-                Flash::set('error', 'Bitte eine Kasse wählen.');
+                Flash::set('error', CashRegisterUiText::message('Bitte eine Kasse wählen.'));
                 header('Location: /app?page=registerkasse-kassen', true, 302);
                 exit;
             }
             $contentTemplate = 'modules/registerkasse-sitzung-schliessen';
-            $title = 'Kasse schließen';
+            $title = CashRegisterUiText::shown('Kasse schließen');
             $currentPage = 'registerkasse-kassen';
         } elseif ($page === 'registerkasse-tagesabschluss' && MenuRegistry::canAccess($user, 'registerkasse-tagesabschluss')) {
             $cashDayClosingRegisterId = max(0, (int) ($_GET['register_id'] ?? 0));
@@ -12252,7 +12254,7 @@ switch ($path) {
                 )
                 : [];
             $contentTemplate = 'modules/registerkasse-tagesabschluss';
-            $title = 'Tagesabschluss';
+            $title = CashRegisterUiText::shown('Tagesabschluss');
             $currentPage = 'registerkasse-tagesabschluss';
         } elseif ($page === 'registerkasse-kasse-form' && MenuRegistry::canAccess($user, 'registerkasse-kasse-form')) {
             $cashRegisterId = max(0, (int) ($_GET['id'] ?? 0));
@@ -12271,14 +12273,14 @@ switch ($path) {
             if ($cashRegisterId > 0 && Database::isConfigured()) {
                 $existingReg = CashRegisterRepository::findById($cashRegisterId);
                 if ($existingReg === null) {
-                    Flash::set('error', 'Kasse nicht gefunden.');
+                    Flash::set('error', CashRegisterUiText::message('Kasse nicht gefunden.'));
                     header('Location: /app?page=registerkasse-kassen', true, 302);
                     exit;
                 }
                 $cashRegisterForm = $existingReg;
             }
             $contentTemplate = 'modules/registerkasse-kasse-form';
-            $title = $cashRegisterId > 0 ? 'Kasse bearbeiten' : 'Kasse anlegen';
+            $title = $cashRegisterId > 0 ? CashRegisterUiText::shown('Kasse bearbeiten') : CashRegisterUiText::shown('Kasse anlegen');
             $currentPage = 'registerkasse-kassen';
         } elseif ($page === 'registerkasse-bons' && MenuRegistry::canAccess($user, 'registerkasse-bons')) {
             $cashReceiptRegisterId = max(0, (int) ($_GET['register_id'] ?? 0));
@@ -12310,7 +12312,7 @@ switch ($path) {
             $cashReceipts = $cashReceiptsPaged['items'];
             $cashTseOutages = Database::isConfigured() ? CashTseOutageService::listActiveOutages() : [];
             $contentTemplate = 'modules/registerkasse-bons';
-            $title = 'Bons';
+            $title = CashRegisterUiText::shown('Bons');
             $currentPage = 'registerkasse-bons';
         } elseif ($page === 'registerkasse-journal' && MenuRegistry::canAccess($user, 'registerkasse-journal')) {
             $cashJournalRegisterId = max(0, (int) ($_GET['register_id'] ?? 0));
@@ -12385,7 +12387,7 @@ switch ($path) {
                 : ListPagination::emptyResult($journalListPerPage);
             $cashJournalReceipts = $cashJournalReceiptsPaged['items'];
             $contentTemplate = 'modules/registerkasse-journal';
-            $title = 'Bon-Journal';
+            $title = CashRegisterUiText::shown('Bon-Journal');
             $currentPage = 'registerkasse-journal';
         } elseif ($page === 'registerkasse-bon' && MenuRegistry::canAccess($user, 'registerkasse-bon')) {
             $cashReceiptId = max(0, (int) ($_GET['id'] ?? 0));
@@ -12460,12 +12462,12 @@ switch ($path) {
             $cashReceiptHasStorno = $cashReceiptStorno !== null;
             $cashReceiptStornoId = $cashReceiptHasStorno ? (int) ($cashReceiptStorno['id'] ?? 0) : 0;
             $contentTemplate = 'modules/registerkasse-bon';
-            $title = 'Bon';
+            $title = CashRegisterUiText::shown('Bon');
             $currentPage = 'registerkasse-bons';
         } elseif ($page === 'registerkasse-tse' && MenuRegistry::canAccess($user, 'registerkasse-tse')) {
             $cashTseRows = Database::isConfigured() ? CashTseAssignmentRepository::listWithRegisters() : [];
             $contentTemplate = 'modules/registerkasse-tse';
-            $title = 'TSE-Zuordnung';
+            $title = CashRegisterUiText::shown('TSE-Zuordnung');
             $currentPage = 'registerkasse-tse';
         } elseif ($page === 'registerkasse-tse-form' && MenuRegistry::canAccess($user, 'registerkasse-tse-form')) {
             $cashTseRegisterId = max(0, (int) ($_GET['register_id'] ?? 0));
@@ -12474,7 +12476,7 @@ switch ($path) {
                 $cashTseRegister = CashRegisterRepository::findById($cashTseRegisterId);
             }
             if ($cashTseRegister === null) {
-                Flash::set('error', 'Kasse nicht gefunden.');
+                Flash::set('error', CashRegisterUiText::message('Kasse nicht gefunden.'));
                 header('Location: /app?page=registerkasse-tse', true, 302);
                 exit;
             }
@@ -12490,7 +12492,7 @@ switch ($path) {
                 'is_active' => 1,
             ];
             $contentTemplate = 'modules/registerkasse-tse-form';
-            $title = 'TSE zuordnen';
+            $title = CashRegisterUiText::shown('TSE zuordnen');
             $currentPage = 'registerkasse-tse';
         } elseif ($page === 'registerkasse-meldung' && MenuRegistry::canAccess($user, 'registerkasse-meldung')) {
             $cashErsLocationId = max(0, (int) ($_GET['location_id'] ?? 0));
@@ -12506,7 +12508,7 @@ switch ($path) {
                 )
                 : [];
             $contentTemplate = 'modules/registerkasse-meldung';
-            $title = 'Kassenmeldung';
+            $title = CashRegisterUiText::shown('Kassenmeldung');
             $currentPage = 'registerkasse-meldung';
         } elseif ($page === 'registerkasse-meldung-form' && MenuRegistry::canAccess($user, 'registerkasse-meldung-form')) {
             $cashErsRegisterId = max(0, (int) ($_GET['register_id'] ?? 0));
@@ -12514,13 +12516,13 @@ switch ($path) {
                 ? CashRegisterRepository::findById($cashErsRegisterId)
                 : null;
             if ($cashErsRegister === null) {
-                Flash::set('error', 'Kasse nicht gefunden.');
+                Flash::set('error', CashRegisterUiText::message('Kasse nicht gefunden.'));
                 header('Location: /app?page=registerkasse-meldung', true, 302);
                 exit;
             }
             $cashErsForm = CashErsClientRepository::formDefaults($cashErsRegisterId);
             $contentTemplate = 'modules/registerkasse-meldung-form';
-            $title = 'Meldefelder Kasse';
+            $title = CashRegisterUiText::shown('Meldefelder Kasse');
             $currentPage = 'registerkasse-meldung';
         } elseif (
             $page === 'registerkasse-bons'

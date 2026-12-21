@@ -14,7 +14,7 @@ if (!$active) {
 $singleMsg = trim((string) ($cashTseOutageMessage ?? ''));
 ?>
 <div class="dg-flash dg-flash--error" role="alert">
-  <strong>TSE-Ausfall</strong>
+  <strong><?= CashRegisterUiText::e('TSE-Ausfall') ?></strong>
   — Die technische Sicherheitseinrichtung ist für mindestens eine Kasse nicht erreichbar.
   Verkäufe ohne gültige Signatur sind nicht als normal abgeschlossen zu behandeln.
   <?php if ($singleMsg !== '') : ?>
@@ -49,5 +49,5 @@ $singleMsg = trim((string) ($cashTseOutageMessage ?? ''));
       <?php endforeach; ?>
     </div>
   <?php endif; ?>
-  <a class="dg-button dg-button--small" href="/app?page=registerkasse-tse">Zur TSE-Zuordnung</a>
+  <a class="dg-button dg-button--small" href="/app?page=registerkasse-tse"><?= CashRegisterUiText::e('Zur TSE-Zuordnung') ?></a>
 </div>

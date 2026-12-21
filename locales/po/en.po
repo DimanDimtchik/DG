@@ -3181,6 +3181,2431 @@ msgctxt "crm.app.title"
 msgid "App verbinden"
 msgstr "Connect app"
 
+#. crm.cash.abbrechen
+msgctxt "crm.cash.abbrechen"
+msgid "Abbrechen"
+msgstr "Cancel"
+
+#. crm.cash.abgebrochen
+msgctxt "crm.cash.abgebrochen"
+msgid "Abgebrochen"
+msgstr "Cancelled"
+
+#. crm.cash.abgeschlossen
+msgctxt "crm.cash.abgeschlossen"
+msgid "Abgeschlossen"
+msgstr "Closed"
+
+#. crm.cash.abschluss_je_kasse_filialuebersicht_als_summe_der_kassen
+msgctxt "crm.cash.abschluss_je_kasse_filialuebersicht_als_summe_der_kassen"
+msgid "Abschluss je Kasse; Filialübersicht als Summe der Kassen."
+msgstr "Close per register; branch overview as the sum of registers."
+
+#. crm.cash.abschluss_speichern
+msgctxt "crm.cash.abschluss_speichern"
+msgid "Abschluss speichern"
+msgstr "Save closing"
+
+#. crm.cash.abschluss_tabelle_fehlt_bitte_migrationen_ausfuehren
+msgctxt "crm.cash.abschluss_tabelle_fehlt_bitte_migrationen_ausfuehren"
+msgid "Abschluss-Tabelle fehlt — bitte Migrationen ausführen."
+msgstr "Closing table missing — please run migrations."
+
+#. crm.cash.aendern
+msgctxt "crm.cash.aendern"
+msgid "Ändern"
+msgstr "Edit"
+
+#. crm.cash.aenderungen_nur_ueber_storno_bon
+msgctxt "crm.cash.aenderungen_nur_ueber_storno_bon"
+msgid ". Änderungen nur über Storno-Bon."
+msgstr ". Changes only via a cancellation receipt."
+
+#. crm.cash.aktiv
+msgctxt "crm.cash.aktiv"
+msgid "Aktiv"
+msgstr "Active"
+
+#. crm.cash.aktiv_fuer_neue_kassen_nutzbar
+msgctxt "crm.cash.aktiv_fuer_neue_kassen_nutzbar"
+msgid "Aktiv (für neue Kassen nutzbar)"
+msgstr "Active (usable for new registers)"
+
+#. crm.cash.aktiver_kontenrahmen
+msgctxt "crm.cash.aktiver_kontenrahmen"
+msgid "Aktiver Kontenrahmen:"
+msgstr "Active chart of accounts:"
+
+#. crm.cash.aktuell_aus_der_server_umgebung_uebernommen
+msgctxt "crm.cash.aktuell_aus_der_server_umgebung_uebernommen"
+msgid "Aktuell aus der Server-Umgebung übernommen."
+msgstr "Currently taken from the server environment."
+
+#. crm.cash.alle
+msgctxt "crm.cash.alle"
+msgid "Alle"
+msgstr "All"
+
+#. crm.cash.alle_filialen
+msgctxt "crm.cash.alle_filialen"
+msgid "Alle Filialen"
+msgstr "All branches"
+
+#. crm.cash.alle_kassen
+msgctxt "crm.cash.alle_kassen"
+msgid "Alle Kassen"
+msgstr "All registers"
+
+#. crm.cash.an_barzahlung_nur_mit_signatur
+msgctxt "crm.cash.an_barzahlung_nur_mit_signatur"
+msgid "An — Barzahlung nur mit Signatur"
+msgstr "On — cash payments only with signature"
+
+#. crm.cash.anfangsbestand
+msgctxt "crm.cash.anfangsbestand"
+msgid "Anfangsbestand"
+msgstr "Opening balance"
+
+#. crm.cash.anfangsbestand_darf_nicht_negativ_sein
+msgctxt "crm.cash.anfangsbestand_darf_nicht_negativ_sein"
+msgid "Anfangsbestand darf nicht negativ sein."
+msgstr "Opening balance must not be negative."
+
+#. crm.cash.anfangsbestand_eur
+msgctxt "crm.cash.anfangsbestand_eur"
+msgid "Anfangsbestand (EUR) *"
+msgstr "Opening balance (EUR) *"
+
+#. crm.cash.anschaffung
+msgctxt "crm.cash.anschaffung"
+msgid "Anschaffung"
+msgstr "Acquisition"
+
+#. crm.cash.anzeigen
+msgctxt "crm.cash.anzeigen"
+msgid "Anzeigen"
+msgstr "View"
+
+#. crm.cash.api_geheimnis
+msgctxt "crm.cash.api_geheimnis"
+msgid "API-Geheimnis"
+msgstr "API secret"
+
+#. crm.cash.api_schluessel
+msgctxt "crm.cash.api_schluessel"
+msgid "API-Schlüssel"
+msgstr "API key"
+
+#. crm.cash.api_schluessel_und_beleg_barzahlung_tse
+msgctxt "crm.cash.api_schluessel_und_beleg_barzahlung_tse"
+msgid "API-Schlüssel und Beleg-Barzahlung-TSE:"
+msgstr "API keys and document cash-payment TSE:"
+
+#. crm.cash.art
+msgctxt "crm.cash.art"
+msgid "Art"
+msgstr "Type"
+
+#. crm.cash.artikel
+msgctxt "crm.cash.artikel"
+msgid "Artikel"
+msgstr "Item"
+
+#. crm.cash.artikelnummer
+msgctxt "crm.cash.artikelnummer"
+msgid "Artikelnummer"
+msgstr "Item number"
+
+#. crm.cash.audit_event_type_fehlt
+msgctxt "crm.cash.audit_event_type_fehlt"
+msgid "Audit event_type fehlt."
+msgstr "Audit event_type is missing."
+
+#. crm.cash.audit_log_fehlt_bitte_migrationen_ausfuehren
+msgctxt "crm.cash.audit_log_fehlt_bitte_migrationen_ausfuehren"
+msgid "Audit-Log fehlt — bitte Migrationen ausführen."
+msgstr "Audit log missing — please run migrations."
+
+#. crm.cash.aus_beleg_auftrag_optional
+msgctxt "crm.cash.aus_beleg_auftrag_optional"
+msgid "Aus Beleg / Auftrag (optional)"
+msgstr "From document / order (optional)"
+
+#. crm.cash.aus_dem_beleg_konnten_keine_bon_positionen_erzeugt_werden
+msgctxt "crm.cash.aus_dem_beleg_konnten_keine_bon_positionen_erzeugt_werden"
+msgid "Aus dem Beleg konnten keine Bon-Positionen erzeugt werden."
+msgstr "No receipt lines could be created from the document."
+
+#. crm.cash.aus_keine_signatur
+msgctxt "crm.cash.aus_keine_signatur"
+msgid "Aus — keine Signatur"
+msgstr "Off — no signature"
+
+#. crm.cash.ausfall
+msgctxt "crm.cash.ausfall"
+msgid "Ausfall"
+msgstr "Outage"
+
+#. crm.cash.ausserbetriebnahme
+msgctxt "crm.cash.ausserbetriebnahme"
+msgid "Außerbetriebnahme"
+msgstr "Decommissioning"
+
+#. crm.cash.bank_oder_geldtransit_fuer_ec_terminal
+msgctxt "crm.cash.bank_oder_geldtransit_fuer_ec_terminal"
+msgid "Bank oder Geldtransit für EC-Terminal."
+msgstr "Bank or cash in transit for debit terminal."
+
+#. crm.cash.bank_oder_geldtransit_fuer_kreditkarte_oft_wie_ec
+msgctxt "crm.cash.bank_oder_geldtransit_fuer_kreditkarte_oft_wie_ec"
+msgid "Bank oder Geldtransit für Kreditkarte — oft wie EC."
+msgstr "Bank or cash in transit for credit card — often like debit."
+
+#. crm.cash.bar
+msgctxt "crm.cash.bar"
+msgid "Bar"
+msgstr "Cash"
+
+#. crm.cash.bargeld_bei_festschreiben_ins_fibu_kassenbuch
+msgctxt "crm.cash.bargeld_bei_festschreiben_ins_fibu_kassenbuch"
+msgid "Bargeld — bei Festschreiben ins FiBu-Kassenbuch."
+msgstr "Cash — posted to the accounting cash book on finalize."
+
+#. crm.cash.barzahlungen_auf_ausgangsrechnungen
+msgctxt "crm.cash.barzahlungen_auf_ausgangsrechnungen"
+msgid "Barzahlungen auf Ausgangsrechnungen"
+msgstr "Cash payments on sales invoices"
+
+#. crm.cash.bearbeiten
+msgctxt "crm.cash.bearbeiten"
+msgid "Bearbeiten"
+msgstr "Edit"
+
+#. crm.cash.bediener
+msgctxt "crm.cash.bediener"
+msgid "Bediener *"
+msgstr "Operator *"
+
+#. crm.cash.bediener_fehlt
+msgctxt "crm.cash.bediener_fehlt"
+msgid "Bediener fehlt."
+msgstr "Operator is missing."
+
+#. crm.cash.bediener_id
+msgctxt "crm.cash.bediener_id"
+msgid "Bediener-ID"
+msgstr "Operator ID"
+
+#. crm.cash.bei_ec_karte_manuelle_notiz_vom_terminal_keine_automatische_terminal_anbindung_b
+msgctxt "crm.cash.bei_ec_karte_manuelle_notiz_vom_terminal_keine_automatische_terminal_anbindung_b"
+msgid "Bei EC/Karte: manuelle Notiz vom Terminal — keine automatische Terminal-Anbindung. Bei Gutschein leer = Code."
+msgstr "For debit/card: manual note from the terminal — no automatic terminal link. For voucher leave empty = code."
+
+#. crm.cash.bei_zahlart_gutschein
+msgctxt "crm.cash.bei_zahlart_gutschein"
+msgid "bei Zahlart Gutschein"
+msgstr "for payment type voucher"
+
+#. crm.cash.beleg_anzeigen
+msgctxt "crm.cash.beleg_anzeigen"
+msgid "Beleg anzeigen"
+msgstr "View document"
+
+#. crm.cash.beleg_auftrag_fehlt
+msgctxt "crm.cash.beleg_auftrag_fehlt"
+msgid "Beleg/Auftrag fehlt."
+msgstr "Document/order is missing."
+
+#. crm.cash.beleg_hat_keine_positionen_und_keine_summe
+msgctxt "crm.cash.beleg_hat_keine_positionen_und_keine_summe"
+msgid "Beleg hat keine Positionen und keine Summe."
+msgstr "Document has no lines and no total."
+
+#. crm.cash.beleg_id
+msgctxt "crm.cash.beleg_id"
+msgid "Beleg-ID"
+msgstr "Document ID"
+
+#. crm.cash.beleg_nicht_gefunden
+msgctxt "crm.cash.beleg_nicht_gefunden"
+msgid "Beleg nicht gefunden."
+msgstr "Document not found."
+
+#. crm.cash.belegmodul_nicht_verfuegbar
+msgctxt "crm.cash.belegmodul_nicht_verfuegbar"
+msgid "Belegmodul nicht verfügbar."
+msgstr "Document module is not available."
+
+#. crm.cash.bemerkung_meldung
+msgctxt "crm.cash.bemerkung_meldung"
+msgid "Bemerkung (Meldung)"
+msgstr "Note (notice)"
+
+#. crm.cash.bemerkung_optional
+msgctxt "crm.cash.bemerkung_optional"
+msgid "Bemerkung (optional)"
+msgstr "Note (optional)"
+
+#. crm.cash.betrag
+msgctxt "crm.cash.betrag"
+msgid "Betrag"
+msgstr "Amount"
+
+#. crm.cash.betrag_2
+msgctxt "crm.cash.betrag_2"
+msgid "Betrag *"
+msgstr "Amount *"
+
+#. crm.cash.betrieb
+msgctxt "crm.cash.betrieb"
+msgid "Betrieb"
+msgstr "Operation"
+
+#. crm.cash.betriebsstaette_mit_adresse_grundlage_fuer_kassen_und_tse
+msgctxt "crm.cash.betriebsstaette_mit_adresse_grundlage_fuer_kassen_und_tse"
+msgid "Betriebsstätte mit Adresse — Grundlage für Kassen und TSE."
+msgstr "Site with address — basis for registers and TSE."
+
+#. crm.cash.betriebsstaetten_der_registerkasse_standort_fuer_kassen_und_tse
+msgctxt "crm.cash.betriebsstaetten_der_registerkasse_standort_fuer_kassen_und_tse"
+msgid "Betriebsstätten der Registerkasse — Standort für Kassen und TSE."
+msgstr "Cash-register sites — location for registers and TSE."
+
+#. crm.cash.bezahlt
+msgctxt "crm.cash.bezahlt"
+msgid "Bezahlt"
+msgstr "Paid"
+
+#. crm.cash.bezahlt_offen
+msgctxt "crm.cash.bezahlt_offen"
+msgid "Bezahlt / Offen"
+msgstr "Paid / open"
+
+#. crm.cash.bezeichnung
+msgctxt "crm.cash.bezeichnung"
+msgid "Bezeichnung *"
+msgstr "Description *"
+
+#. crm.cash.bezeichnung_fehlt
+msgctxt "crm.cash.bezeichnung_fehlt"
+msgid "Bezeichnung fehlt."
+msgstr "Description is missing."
+
+#. crm.cash.bis
+msgctxt "crm.cash.bis"
+msgid "Bis"
+msgstr "To"
+
+#. crm.cash.bitte_eine_gueltige_filiale_waehlen
+msgctxt "crm.cash.bitte_eine_gueltige_filiale_waehlen"
+msgid "Bitte eine gültige Filiale wählen."
+msgstr "Please choose a valid branch."
+
+#. crm.cash.bitte_eine_kasse_waehlen
+msgctxt "crm.cash.bitte_eine_kasse_waehlen"
+msgid "Bitte eine Kasse wählen."
+msgstr "Please select a register."
+
+#. crm.cash.bitte_waehlen
+msgctxt "crm.cash.bitte_waehlen"
+msgid "— bitte wählen —"
+msgstr "— please select —"
+
+#. crm.cash.bitte_zuerst_die_offene_kassensitzung_schliessen
+msgctxt "crm.cash.bitte_zuerst_die_offene_kassensitzung_schliessen"
+msgid "Bitte zuerst die offene Kassensitzung schließen."
+msgstr "Please close the open register session first."
+
+#. crm.cash.bitte_zuerst_eine_filiale_anlegen
+msgctxt "crm.cash.bitte_zuerst_eine_filiale_anlegen"
+msgid "Bitte zuerst eine Filiale anlegen."
+msgstr "Please create a branch first."
+
+#. crm.cash.bon
+msgctxt "crm.cash.bon"
+msgid "Bon"
+msgstr "Receipt"
+
+#. crm.cash.bon_als_entwurf_gestartet
+msgctxt "crm.cash.bon_als_entwurf_gestartet"
+msgid "Bon als Entwurf gestartet."
+msgstr "Receipt started as draft."
+
+#. crm.cash.bon_aus_beleg_erzeugt_bitte_zahlung_erfassen_und_festschreiben
+msgctxt "crm.cash.bon_aus_beleg_erzeugt_bitte_zahlung_erfassen_und_festschreiben"
+msgid "Bon aus Beleg erzeugt — bitte Zahlung erfassen und festschreiben."
+msgstr "Receipt created from document — please record payment and finalize."
+
+#. crm.cash.bon_brutto_ist_0
+msgctxt "crm.cash.bon_brutto_ist_0"
+msgid "Bon-Brutto ist 0."
+msgstr "Receipt gross is 0."
+
+#. crm.cash.bon_brutto_ist_0_keine_zahlung_moeglich
+msgctxt "crm.cash.bon_brutto_ist_0_keine_zahlung_moeglich"
+msgid "Bon-Brutto ist 0 — keine Zahlung möglich."
+msgstr "Receipt gross is 0 — no payment possible."
+
+#. crm.cash.bon_fehlt
+msgctxt "crm.cash.bon_fehlt"
+msgid "Bon fehlt."
+msgstr "Receipt is missing."
+
+#. crm.cash.bon_festgeschrieben_und_tse_signiert
+msgctxt "crm.cash.bon_festgeschrieben_und_tse_signiert"
+msgid "Bon festgeschrieben und TSE-signiert."
+msgstr "Receipt finalized and TSE-signed."
+
+#. crm.cash.bon_festschreiben
+msgctxt "crm.cash.bon_festschreiben"
+msgid "Bon festschreiben"
+msgstr "Finalize receipt"
+
+#. crm.cash.bon_fuer_fibu_buchung_nicht_gefunden
+msgctxt "crm.cash.bon_fuer_fibu_buchung_nicht_gefunden"
+msgid "Bon für FiBu-Buchung nicht gefunden."
+msgstr "Receipt for accounting posting not found."
+
+#. crm.cash.bon_gehoert_nicht_zu_dieser_kasse
+msgctxt "crm.cash.bon_gehoert_nicht_zu_dieser_kasse"
+msgid "Bon gehört nicht zu dieser Kasse."
+msgstr "Receipt does not belong to this register."
+
+#. crm.cash.bon_ist_bereits_festgeschrieben
+msgctxt "crm.cash.bon_ist_bereits_festgeschrieben"
+msgid "Bon ist bereits festgeschrieben."
+msgstr "Receipt is already finalized."
+
+#. crm.cash.bon_ist_bereits_mit_tse_festgeschrieben
+msgctxt "crm.cash.bon_ist_bereits_mit_tse_festgeschrieben"
+msgid "Bon ist bereits mit TSE festgeschrieben."
+msgstr "Receipt is already finalized with TSE."
+
+#. crm.cash.bon_ist_nicht_fuer_nachsignatur_vorgemerkt
+msgctxt "crm.cash.bon_ist_nicht_fuer_nachsignatur_vorgemerkt"
+msgid "Bon ist nicht für Nachsignatur vorgemerkt."
+msgstr "Receipt is not marked for re-signing."
+
+#. crm.cash.bon_journal
+msgctxt "crm.cash.bon_journal"
+msgid "Bon-Journal"
+msgstr "Receipt journal"
+
+#. crm.cash.bon_journal_csv_date
+msgctxt "crm.cash.bon_journal_csv_date"
+msgid "Bon-Journal CSV {date}"
+msgstr "Receipt journal CSV {date}"
+
+#. crm.cash.bon_nicht_gefunden
+msgctxt "crm.cash.bon_nicht_gefunden"
+msgid "Bon nicht gefunden."
+msgstr "Receipt not found."
+
+#. crm.cash.bon_ohne_positionen_kann_nicht_festgeschrieben_werden
+msgctxt "crm.cash.bon_ohne_positionen_kann_nicht_festgeschrieben_werden"
+msgid "Bon ohne Positionen kann nicht festgeschrieben werden."
+msgstr "A receipt without lines cannot be finalized."
+
+#. crm.cash.bon_starten
+msgctxt "crm.cash.bon_starten"
+msgid "Bon starten"
+msgstr "Start receipt"
+
+#. crm.cash.bon_tabellen_fehlen_bitte_migrationen_ausfuehren
+msgctxt "crm.cash.bon_tabellen_fehlen_bitte_migrationen_ausfuehren"
+msgid "Bon-Tabellen fehlen — bitte Migrationen ausführen."
+msgstr "Receipt tables missing — please run migrations."
+
+#. crm.cash.bon_wirklich_stornieren
+msgctxt "crm.cash.bon_wirklich_stornieren"
+msgid "Bon wirklich stornieren?"
+msgstr "Really cancel this receipt?"
+
+#. crm.cash.bonnummer
+msgctxt "crm.cash.bonnummer"
+msgid "Bonnummer"
+msgstr "Receipt number"
+
+#. crm.cash.bonnummer_praefix
+msgctxt "crm.cash.bonnummer_praefix"
+msgid "Bonnummer-Präfix"
+msgstr "Receipt number prefix"
+
+#. crm.cash.bons
+msgctxt "crm.cash.bons"
+msgid "Bons"
+msgstr "Receipts"
+
+#. crm.cash.bons_festgeschrieben
+msgctxt "crm.cash.bons_festgeschrieben"
+msgid "Bons (festgeschrieben)"
+msgstr "Receipts (finalized)"
+
+#. crm.cash.brutto
+msgctxt "crm.cash.brutto"
+msgid "Brutto"
+msgstr "Gross"
+
+#. crm.cash.brutto_netto
+msgctxt "crm.cash.brutto_netto"
+msgid "Brutto / Netto"
+msgstr "Gross / net"
+
+#. crm.cash.buchbare_zahlungen_uebersteigen_den_bon_bruttobetrag
+msgctxt "crm.cash.buchbare_zahlungen_uebersteigen_den_bon_bruttobetrag"
+msgid "Buchbare Zahlungen übersteigen den Bon-Bruttobetrag."
+msgstr "Bookable payments exceed the receipt gross amount."
+
+#. crm.cash.bundesfinanzamt_nr_4_ziffern
+msgctxt "crm.cash.bundesfinanzamt_nr_4_ziffern"
+msgid "Bundesfinanzamt-Nr. (4 Ziffern)"
+msgstr "Federal tax office no. (4 digits)"
+
+#. crm.cash.bundesfinanzamt_nummer_genau_4_ziffern_oder_leer
+msgctxt "crm.cash.bundesfinanzamt_nummer_genau_4_ziffern_oder_leer"
+msgid "Bundesfinanzamt-Nummer: genau 4 Ziffern (oder leer)."
+msgstr "Federal tax office number: exactly 4 digits (or empty)."
+
+#. crm.cash.cashreceiptpdfservice
+msgctxt "crm.cash.cashreceiptpdfservice"
+msgid "CashReceiptPdfService"
+msgstr "CashReceiptPdfService"
+
+#. crm.cash.client_seriennummer
+msgctxt "crm.cash.client_seriennummer"
+msgid "Client-Seriennummer"
+msgstr "Client serial number"
+
+#. crm.cash.csv_export_zeitraum
+msgctxt "crm.cash.csv_export_zeitraum"
+msgid "CSV-Export Zeitraum"
+msgstr "CSV export period"
+
+#. crm.cash.csv_herunterladen
+msgctxt "crm.cash.csv_herunterladen"
+msgid "CSV herunterladen"
+msgstr "Download CSV"
+
+#. crm.cash.csv_konnte_nicht_gelesen_werden
+msgctxt "crm.cash.csv_konnte_nicht_gelesen_werden"
+msgid "CSV konnte nicht gelesen werden."
+msgstr "CSV could not be read."
+
+#. crm.cash.csv_puffer_fehlgeschlagen
+msgctxt "crm.cash.csv_puffer_fehlgeschlagen"
+msgid "CSV-Puffer fehlgeschlagen."
+msgstr "CSV buffer failed."
+
+#. crm.cash.csv_puffer_konnte_nicht_geoeffnet_werden
+msgctxt "crm.cash.csv_puffer_konnte_nicht_geoeffnet_werden"
+msgid "CSV-Puffer konnte nicht geöffnet werden."
+msgstr "CSV buffer could not be opened."
+
+#. crm.cash.das_ist_der_abschluss_der_registerkasse_ladenkasse_das_kassenbuch_in_der_buchhal
+msgctxt "crm.cash.das_ist_der_abschluss_der_registerkasse_ladenkasse_das_kassenbuch_in_der_buchhal"
+msgid "Das ist der Abschluss der Registerkasse (Ladenkasse). Das Kassenbuch in der Buchhaltung ist getrennt"
+msgstr "This is the cash-register close (store till). The accounting cash book is separate"
+
+#. crm.cash.datenbank_nicht_verbunden
+msgctxt "crm.cash.datenbank_nicht_verbunden"
+msgid "Datenbank nicht verbunden."
+msgstr "Database not connected."
+
+#. crm.cash.datenbankverbindung
+msgctxt "crm.cash.datenbankverbindung"
+msgid "Datenbankverbindung"
+msgstr "Database connection"
+
+#. crm.cash.der_fiskaly_tar_export_folgt_spaeter
+msgctxt "crm.cash.der_fiskaly_tar_export_folgt_spaeter"
+msgid "Der fiskaly TAR-Export folgt später."
+msgstr "The fiskaly TAR export follows later."
+
+#. crm.cash.der_originalbon_bleibt_unveraendert_es_wird_ein_neuer_storno_bon_mit_bezug_angel
+msgctxt "crm.cash.der_originalbon_bleibt_unveraendert_es_wird_ein_neuer_storno_bon_mit_bezug_angel"
+msgid "Der Originalbon bleibt unverändert. Es wird ein neuer Storno-Bon mit Bezug angelegt und über die TSE abgeschlossen."
+msgstr "The original receipt stays unchanged. A new cancellation receipt with reference is created and closed via the TSE."
+
+#. crm.cash.dg_crm_registerkasse
+msgctxt "crm.cash.dg_crm_registerkasse"
+msgid "DG CRM Registerkasse"
+msgstr "DG CRM cash register"
+
+#. crm.cash.die_technische_sicherungseinrichtung_ist_fuer_diese_kasse_als_ausgefallen_markie
+msgctxt "crm.cash.die_technische_sicherungseinrichtung_ist_fuer_diese_kasse_als_ausgefallen_markie"
+msgid "— Die technische Sicherungseinrichtung ist für diese Kasse als ausgefallen markiert."
+msgstr "— The technical security device is marked as failed for this register."
+
+#. crm.cash.dieser_bon_ist_mit_tse_ausfall_gekennzeichnet_historisches_flag
+msgctxt "crm.cash.dieser_bon_ist_mit_tse_ausfall_gekennzeichnet_historisches_flag"
+msgid "Dieser Bon ist mit TSE-Ausfall gekennzeichnet (historisches Flag)."
+msgstr "This receipt is marked with a TSE outage (historical flag)."
+
+#. crm.cash.dieser_geschaeftstag_ist_fuer_die_kasse_bereits_abgeschlossen
+msgctxt "crm.cash.dieser_geschaeftstag_ist_fuer_die_kasse_bereits_abgeschlossen"
+msgid "Dieser Geschäftstag ist für die Kasse bereits abgeschlossen."
+msgstr "This business day is already closed for the register."
+
+#. crm.cash.dieser_tag_ist_fuer_die_kasse_bereits_abgeschlossen
+msgctxt "crm.cash.dieser_tag_ist_fuer_die_kasse_bereits_abgeschlossen"
+msgid "Dieser Tag ist für die Kasse bereits abgeschlossen."
+msgstr "This day is already closed for the register."
+
+#. crm.cash.differenz
+msgctxt "crm.cash.differenz"
+msgid "Differenz"
+msgstr "Difference"
+
+#. crm.cash.dsfinv_k_export
+msgctxt "crm.cash.dsfinv_k_export"
+msgid "DSFinV-K Export"
+msgstr "DSFinV-K export"
+
+#. crm.cash.dsfinv_k_stub_zip_name
+msgctxt "crm.cash.dsfinv_k_stub_zip_name"
+msgid "DSFinV-K Stub-ZIP {name}"
+msgstr "DSFinV-K stub ZIP {name}"
+
+#. crm.cash.dsfinv_k_zip_name
+msgctxt "crm.cash.dsfinv_k_zip_name"
+msgid "DSFinV-K ZIP {name}"
+msgstr "DSFinV-K ZIP {name}"
+
+#. crm.cash.ec
+msgctxt "crm.cash.ec"
+msgid "EC"
+msgstr "Debit"
+
+#. crm.cash.ec_girocard_betrag_und_art_kein_terminal_anschluss_referenz_optional
+msgctxt "crm.cash.ec_girocard_betrag_und_art_kein_terminal_anschluss_referenz_optional"
+msgid "EC/girocard — Betrag und Art; kein Terminal-Anschluss (Referenz optional)."
+msgstr "Debit/girocard — amount and type; no terminal link (reference optional)."
+
+#. crm.cash.ein_client_pro_kasse
+msgctxt "crm.cash.ein_client_pro_kasse"
+msgid "Ein Client pro Kasse."
+msgstr "One client per register."
+
+#. crm.cash.eindeutig_in_der_instanz_spaeter_auch_tse_client_serial
+msgctxt "crm.cash.eindeutig_in_der_instanz_spaeter_auch_tse_client_serial"
+msgid "Eindeutig in der Instanz; später auch TSE-Client-Serial."
+msgstr "Unique in the instance; later also TSE client serial."
+
+#. crm.cash.eine_tss_pro_filiale_gleiche_id_fuer_alle_kassen_am_standort
+msgctxt "crm.cash.eine_tss_pro_filiale_gleiche_id_fuer_alle_kassen_am_standort"
+msgid "Eine TSS pro Filiale — gleiche ID für alle Kassen am Standort."
+msgstr "One TSS per branch — same ID for all registers at the site."
+
+#. crm.cash.einheit
+msgctxt "crm.cash.einheit"
+msgid "Einheit"
+msgstr "Unit"
+
+#. crm.cash.einstellungen_datenbank
+msgctxt "crm.cash.einstellungen_datenbank"
+msgid "Einstellungen → Datenbank"
+msgstr "Settings → Database"
+
+#. crm.cash.einstellungen_tse
+msgctxt "crm.cash.einstellungen_tse"
+msgid "Einstellungen → TSE"
+msgstr "Settings → TSE"
+
+#. crm.cash.einstellungen_tse_kassensicherung
+msgctxt "crm.cash.einstellungen_tse_kassensicherung"
+msgid "Einstellungen → TSE / Kassensicherung"
+msgstr "Settings → TSE / cash security"
+
+#. crm.cash.einstellungen_tse_zugang
+msgctxt "crm.cash.einstellungen_tse_zugang"
+msgid "Einstellungen → TSE (Zugang)"
+msgstr "Settings → TSE (access)"
+
+#. crm.cash.einzel
+msgctxt "crm.cash.einzel"
+msgid "Einzel"
+msgstr "Single"
+
+#. crm.cash.einzelpreis_brutto
+msgctxt "crm.cash.einzelpreis_brutto"
+msgid "Einzelpreis brutto *"
+msgstr "Unit price gross *"
+
+#. crm.cash.elektronische_registrierkasse_kassensystem
+msgctxt "crm.cash.elektronische_registrierkasse_kassensystem"
+msgid "Elektronische Registrierkasse / Kassensystem"
+msgstr "Electronic cash register / POS system"
+
+#. crm.cash.entfernen
+msgctxt "crm.cash.entfernen"
+msgid "Entfernen"
+msgstr "Remove"
+
+#. crm.cash.entwurf
+msgctxt "crm.cash.entwurf"
+msgid "Entwurf"
+msgstr "Draft"
+
+#. crm.cash.erfassen
+msgctxt "crm.cash.erfassen"
+msgid "Erfassen"
+msgstr "Record"
+
+#. crm.cash.erforderlich
+msgctxt "crm.cash.erforderlich"
+msgid "erforderlich."
+msgstr "required."
+
+#. crm.cash.fertig
+msgctxt "crm.cash.fertig"
+msgid "Fertig"
+msgstr "Done"
+
+#. crm.cash.festgeschrieben
+msgctxt "crm.cash.festgeschrieben"
+msgid "Festgeschrieben"
+msgstr "Finalized"
+
+#. crm.cash.festgeschrieben_oder_abgebrochen_keine_aenderungen_mehr
+msgctxt "crm.cash.festgeschrieben_oder_abgebrochen_keine_aenderungen_mehr"
+msgid "Festgeschrieben oder abgebrochen — keine Änderungen mehr."
+msgstr "Finalized or cancelled — no further changes."
+
+#. crm.cash.festgeschriebene_bons_im_zeitraum_semikolon_getrennt_utf_8_mit_bom_excel
+msgctxt "crm.cash.festgeschriebene_bons_im_zeitraum_semikolon_getrennt_utf_8_mit_bom_excel"
+msgid "Festgeschriebene Bons im Zeitraum, Semikolon-getrennt, UTF-8 mit BOM (Excel)."
+msgstr "Finalized receipts in the period, semicolon-separated, UTF-8 with BOM (Excel)."
+
+#. crm.cash.festgeschriebene_bons_unveraenderbar_filter_nach_kasse_und_geschaeftstag
+msgctxt "crm.cash.festgeschriebene_bons_unveraenderbar_filter_nach_kasse_und_geschaeftstag"
+msgid "Festgeschriebene Bons — unveränderbar. Filter nach Kasse und Geschäftstag."
+msgstr "Finalized receipts — immutable. Filter by register and business day."
+
+#. crm.cash.festschreiben
+msgctxt "crm.cash.festschreiben"
+msgid "Festschreiben"
+msgstr "Finalize"
+
+#. crm.cash.filiale
+msgctxt "crm.cash.filiale"
+msgid "Filiale"
+msgstr "Branch"
+
+#. crm.cash.filiale_2
+msgctxt "crm.cash.filiale_2"
+msgid "Filiale *"
+msgstr "Branch *"
+
+#. crm.cash.filiale_3
+msgctxt "crm.cash.filiale_3"
+msgid "Filiale:"
+msgstr "Branch:"
+
+#. crm.cash.filiale_angelegt
+msgctxt "crm.cash.filiale_angelegt"
+msgid "Filiale angelegt."
+msgstr "Branch created."
+
+#. crm.cash.filiale_anlegen
+msgctxt "crm.cash.filiale_anlegen"
+msgid "Filiale anlegen"
+msgstr "Create branch"
+
+#. crm.cash.filiale_bearbeiten
+msgctxt "crm.cash.filiale_bearbeiten"
+msgid "Filiale bearbeiten"
+msgstr "Edit branch"
+
+#. crm.cash.filiale_der_kasse_fehlt
+msgctxt "crm.cash.filiale_der_kasse_fehlt"
+msgid "Filiale der Kasse fehlt."
+msgstr "Register branch is missing."
+
+#. crm.cash.filiale_des_originalbons_fehlt
+msgctxt "crm.cash.filiale_des_originalbons_fehlt"
+msgid "Filiale des Originalbons fehlt."
+msgstr "Original receipt branch is missing."
+
+#. crm.cash.filiale_fehlt
+msgctxt "crm.cash.filiale_fehlt"
+msgid "Filiale fehlt."
+msgstr "Branch is missing."
+
+#. crm.cash.filiale_gespeichert
+msgctxt "crm.cash.filiale_gespeichert"
+msgid "Filiale gespeichert."
+msgstr "Branch saved."
+
+#. crm.cash.filiale_nicht_gefunden
+msgctxt "crm.cash.filiale_nicht_gefunden"
+msgid "Filiale nicht gefunden."
+msgstr "Branch not found."
+
+#. crm.cash.filialen
+msgctxt "crm.cash.filialen"
+msgid "Filialen"
+msgstr "Branches"
+
+#. crm.cash.filialsumme
+msgctxt "crm.cash.filialsumme"
+msgid "Filialsumme"
+msgstr "Branch total"
+
+#. crm.cash.filter_kasse
+msgctxt "crm.cash.filter_kasse"
+msgid "Filter Kasse"
+msgstr "Register filter"
+
+#. crm.cash.filtern
+msgctxt "crm.cash.filtern"
+msgid "Filtern"
+msgstr "Filter"
+
+#. crm.cash.fiskaly_sign_de
+msgctxt "crm.cash.fiskaly_sign_de"
+msgid "fiskaly SIGN DE"
+msgstr "fiskaly SIGN DE"
+
+#. crm.cash.fiskaly_ungueltige_revision
+msgctxt "crm.cash.fiskaly_ungueltige_revision"
+msgid "fiskaly: ungültige Revision."
+msgstr "fiskaly: invalid revision."
+
+#. crm.cash.fiskaly_ungueltige_transaktions_id
+msgctxt "crm.cash.fiskaly_ungueltige_transaktions_id"
+msgid "fiskaly: ungültige Transaktions-ID."
+msgstr "fiskaly: invalid transaction ID."
+
+#. crm.cash.flash.day_closed
+msgctxt "crm.cash.flash.day_closed"
+msgid "Tagesabschluss gespeichert (#{id})."
+msgstr "Daily close saved (#{id})."
+
+#. crm.cash.flash.session_closed
+msgctxt "crm.cash.flash.session_closed"
+msgid "Sitzung geschlossen (#{id})."
+msgstr "Session closed (#{id})."
+
+#. crm.cash.flash.session_opened
+msgctxt "crm.cash.flash.session_opened"
+msgid "Kasse geöffnet (Sitzung #{id})."
+msgstr "Register opened (session #{id})."
+
+#. crm.cash.flash.tse_finalize_error
+msgctxt "crm.cash.flash.tse_finalize_error"
+msgid "TSE-Fehler beim Festschreiben: {error}"
+msgstr "TSE error while finalizing: {error}"
+
+#. crm.cash.flash.tse_reachable
+msgctxt "crm.cash.flash.tse_reachable"
+msgid "TSE erreichbar. Status: {state}, Kasse: {client}."
+msgstr "TSE reachable. Status: {state}, register: {client}."
+
+#. crm.cash.fuer_die
+msgctxt "crm.cash.fuer_die"
+msgid "Für die"
+msgstr "For the"
+
+#. crm.cash.fuer_die_registerkasse_filiale_kasse_bon_liegen_provider_tse_id_und_client
+msgctxt "crm.cash.fuer_die_registerkasse_filiale_kasse_bon_liegen_provider_tse_id_und_client"
+msgid "Für die Registerkasse (Filiale / Kasse / Bon) liegen Provider, TSE-ID und Client"
+msgstr "For the cash register (branch / register / receipt), provider, TSE ID and client"
+
+#. crm.cash.fuer_diese_kasse_ist_bereits_eine_sitzung_offen
+msgctxt "crm.cash.fuer_diese_kasse_ist_bereits_eine_sitzung_offen"
+msgid "Für diese Kasse ist bereits eine Sitzung offen."
+msgstr "A session is already open for this register."
+
+#. crm.cash.fuer_diesen_bon_existiert_bereits_ein_storno
+msgctxt "crm.cash.fuer_diesen_bon_existiert_bereits_ein_storno"
+msgid "Für diesen Bon existiert bereits ein Storno."
+msgstr "A cancellation already exists for this receipt."
+
+#. crm.cash.fuer_filialsumme_leer
+msgctxt "crm.cash.fuer_filialsumme_leer"
+msgid "— für Filialsumme leer —"
+msgstr "— empty for branch total —"
+
+#. crm.cash.geoeffnet
+msgctxt "crm.cash.geoeffnet"
+msgid "Geöffnet"
+msgstr "Opened"
+
+#. crm.cash.geprueft
+msgctxt "crm.cash.geprueft"
+msgid "Geprüft"
+msgstr "Checked"
+
+#. crm.cash.geschaeftstag
+msgctxt "crm.cash.geschaeftstag"
+msgid "Geschäftstag"
+msgstr "Business day"
+
+#. crm.cash.geschaeftstag_2
+msgctxt "crm.cash.geschaeftstag_2"
+msgid "Geschäftstag *"
+msgstr "Business day *"
+
+#. crm.cash.geschaeftstag_bitte_als_tt_mm_jjjj_eingeben
+msgctxt "crm.cash.geschaeftstag_bitte_als_tt_mm_jjjj_eingeben"
+msgid "Geschäftstag bitte als TT.MM.JJJJ eingeben."
+msgstr "Please enter the business day as DD.MM.YYYY."
+
+#. crm.cash.geschaeftstag_ist_abgeschlossen_kein_storno_an_diesem_tag
+msgctxt "crm.cash.geschaeftstag_ist_abgeschlossen_kein_storno_an_diesem_tag"
+msgid "Geschäftstag ist abgeschlossen — kein Storno an diesem Tag."
+msgstr "Business day is closed — no cancellation on this day."
+
+#. crm.cash.geschaeftstag_ungueltig
+msgctxt "crm.cash.geschaeftstag_ungueltig"
+msgid "Geschäftstag ungültig."
+msgstr "Business day is invalid."
+
+#. crm.cash.geschlossen
+msgctxt "crm.cash.geschlossen"
+msgid "Geschlossen"
+msgstr "Closed"
+
+#. crm.cash.gestartet
+msgctxt "crm.cash.gestartet"
+msgid "Gestartet"
+msgstr "Started"
+
+#. crm.cash.gezaehlt_differenz
+msgctxt "crm.cash.gezaehlt_differenz"
+msgid "Gezählt / Differenz"
+msgstr "Counted / difference"
+
+#. crm.cash.gezaehltes_bargeld_eur
+msgctxt "crm.cash.gezaehltes_bargeld_eur"
+msgid "Gezähltes Bargeld (EUR)"
+msgstr "Counted cash (EUR)"
+
+#. crm.cash.grund_ausserbetriebnahme
+msgctxt "crm.cash.grund_ausserbetriebnahme"
+msgid "Grund Außerbetriebnahme"
+msgstr "Decommissioning reason"
+
+#. crm.cash.grund_hinweis
+msgctxt "crm.cash.grund_hinweis"
+msgid "Grund / Hinweis"
+msgstr "Reason / note"
+
+#. crm.cash.gutschein
+msgctxt "crm.cash.gutschein"
+msgid "Gutschein"
+msgstr "Voucher"
+
+#. crm.cash.gutschein_code
+msgctxt "crm.cash.gutschein_code"
+msgid "Gutschein-Code"
+msgstr "Voucher code"
+
+#. crm.cash.gutschein_code_eingeben_restwert_wird_geprueft_und_gemindert
+msgctxt "crm.cash.gutschein_code_eingeben_restwert_wird_geprueft_und_gemindert"
+msgid "Gutschein — Code eingeben; Restwert wird geprüft und gemindert."
+msgstr "Voucher — enter code; remaining value is checked and reduced."
+
+#. crm.cash.gutschein_hat_keinen_restwert_mehr
+msgctxt "crm.cash.gutschein_hat_keinen_restwert_mehr"
+msgid "Gutschein hat keinen Restwert mehr."
+msgstr "Voucher has no remaining value."
+
+#. crm.cash.gutschein_stamm_nicht_verfuegbar_bitte_migrationen_pruefen
+msgctxt "crm.cash.gutschein_stamm_nicht_verfuegbar_bitte_migrationen_pruefen"
+msgid "Gutschein-Stamm nicht verfügbar — bitte Migrationen prüfen."
+msgstr "Voucher master data not available — please check migrations."
+
+#. crm.cash.gutscheinverbindlichkeit_bei_einloesung_nicht_erloeskonto
+msgctxt "crm.cash.gutscheinverbindlichkeit_bei_einloesung_nicht_erloeskonto"
+msgid "Gutscheinverbindlichkeit bei Einlösung (nicht Erlöskonto)."
+msgstr "Voucher liability on redemption (not revenue account)."
+
+#. crm.cash.haupt
+msgctxt "crm.cash.haupt"
+msgid "HAUPT"
+msgstr "MAIN"
+
+#. crm.cash.hauptfiliale
+msgctxt "crm.cash.hauptfiliale"
+msgid "Hauptfiliale"
+msgstr "Main branch"
+
+#. crm.cash.hersteller
+msgctxt "crm.cash.hersteller"
+msgid "Hersteller"
+msgstr "Manufacturer"
+
+#. crm.cash.hersteller_modell
+msgctxt "crm.cash.hersteller_modell"
+msgid "Hersteller / Modell"
+msgstr "Manufacturer / model"
+
+#. crm.cash.hier_erscheinen_nur_festgeschriebene_bons_entwuerfe_und_laufende_zahlungen_stehe
+msgctxt "crm.cash.hier_erscheinen_nur_festgeschriebene_bons_entwuerfe_und_laufende_zahlungen_stehe"
+msgid "Hier erscheinen nur festgeschriebene Bons. Entwürfe und laufende Zahlungen stehen unter"
+msgstr "Only finalized receipts appear here. Drafts and payments in progress are under"
+
+#. crm.cash.hier_zugangsdaten_und_tse_fuer
+msgctxt "crm.cash.hier_zugangsdaten_und_tse_fuer"
+msgid "Hier: Zugangsdaten und TSE für"
+msgstr "Here: access data and TSE for"
+
+#. crm.cash.inaktiv
+msgctxt "crm.cash.inaktiv"
+msgid "Inaktiv"
+msgstr "Inactive"
+
+#. crm.cash.inbetriebnahme_kasse
+msgctxt "crm.cash.inbetriebnahme_kasse"
+msgid "Inbetriebnahme Kasse"
+msgstr "Register commissioning"
+
+#. crm.cash.inbetriebnahme_tse_an_dieser_kasse
+msgctxt "crm.cash.inbetriebnahme_tse_an_dieser_kasse"
+msgid "Inbetriebnahme TSE an dieser Kasse"
+msgstr "TSE commissioning on this register"
+
+#. crm.cash.interne_notiz
+msgctxt "crm.cash.interne_notiz"
+msgid "Interne Notiz"
+msgstr "Internal note"
+
+#. crm.cash.jede_kasse_mit_provider_tse_id_und_kassen_client_api_schluessel_bleiben_in_den_e
+msgctxt "crm.cash.jede_kasse_mit_provider_tse_id_und_kassen_client_api_schluessel_bleiben_in_den_e"
+msgid "Jede Kasse mit Provider, TSE-ID und Kassen-Client. API-Schlüssel bleiben in den Einstellungen."
+msgstr "Each register with provider, TSE ID and register client. API keys stay in settings."
+
+#. crm.cash.karte
+msgctxt "crm.cash.karte"
+msgid "Karte"
+msgstr "Card"
+
+#. crm.cash.kasse
+msgctxt "crm.cash.kasse"
+msgid "Kasse"
+msgstr "Register"
+
+#. crm.cash.kasse_01
+msgctxt "crm.cash.kasse_01"
+msgid "KASSE-01"
+msgstr "KASSE-01"
+
+#. crm.cash.kasse_2
+msgctxt "crm.cash.kasse_2"
+msgid "Kasse *"
+msgstr "Register *"
+
+#. crm.cash.kasse_angelegt
+msgctxt "crm.cash.kasse_angelegt"
+msgid "Kasse angelegt."
+msgstr "Register created."
+
+#. crm.cash.kasse_anlegen
+msgctxt "crm.cash.kasse_anlegen"
+msgid "Kasse anlegen"
+msgstr "Create register"
+
+#. crm.cash.kasse_bearbeiten
+msgctxt "crm.cash.kasse_bearbeiten"
+msgid "Kasse bearbeiten"
+msgstr "Edit register"
+
+#. crm.cash.kasse_des_originalbons_fehlt
+msgctxt "crm.cash.kasse_des_originalbons_fehlt"
+msgid "Kasse des Originalbons fehlt."
+msgstr "Original receipt register is missing."
+
+#. crm.cash.kasse_fehlt
+msgctxt "crm.cash.kasse_fehlt"
+msgid "Kasse fehlt."
+msgstr "Register is missing."
+
+#. crm.cash.kasse_fuer_nummernvergabe_nicht_gefunden
+msgctxt "crm.cash.kasse_fuer_nummernvergabe_nicht_gefunden"
+msgid "Kasse für Nummernvergabe nicht gefunden."
+msgstr "Register for number assignment not found."
+
+#. crm.cash.kasse_fuer_tse_ausfall_fehlt
+msgctxt "crm.cash.kasse_fuer_tse_ausfall_fehlt"
+msgid "Kasse für TSE-Ausfall fehlt."
+msgstr "Register for TSE outage is missing."
+
+#. crm.cash.kasse_fuer_tse_zuordnung_fehlt
+msgctxt "crm.cash.kasse_fuer_tse_zuordnung_fehlt"
+msgid "Kasse für TSE-Zuordnung fehlt."
+msgstr "Register for TSE assignment is missing."
+
+#. crm.cash.kasse_geoeffnet_sitzung_id
+msgctxt "crm.cash.kasse_geoeffnet_sitzung_id"
+msgid "Kasse geöffnet (Sitzung #{id})."
+msgstr "Register opened (session #{id})."
+
+#. crm.cash.kasse_gespeichert
+msgctxt "crm.cash.kasse_gespeichert"
+msgid "Kasse gespeichert."
+msgstr "Register saved."
+
+#. crm.cash.kasse_ist_inaktiv
+msgctxt "crm.cash.kasse_ist_inaktiv"
+msgid "Kasse ist inaktiv."
+msgstr "Register is inactive."
+
+#. crm.cash.kasse_nicht_gefunden
+msgctxt "crm.cash.kasse_nicht_gefunden"
+msgid "Kasse nicht gefunden."
+msgstr "Register not found."
+
+#. crm.cash.kasse_oeffnen
+msgctxt "crm.cash.kasse_oeffnen"
+msgid "Kasse öffnen"
+msgstr "Open register"
+
+#. crm.cash.kasse_schliessen
+msgctxt "crm.cash.kasse_schliessen"
+msgid "Kasse schließen"
+msgstr "Close register"
+
+#. crm.cash.kassen
+msgctxt "crm.cash.kassen"
+msgid "Kassen"
+msgstr "Registers"
+
+#. crm.cash.kassen_client_id
+msgctxt "crm.cash.kassen_client_id"
+msgid "Kassen-Client-ID"
+msgstr "Register client ID"
+
+#. crm.cash.kassen_der_filiale
+msgctxt "crm.cash.kassen_der_filiale"
+msgid "Kassen der Filiale"
+msgstr "Registers of the branch"
+
+#. crm.cash.kassen_ers
+msgctxt "crm.cash.kassen_ers"
+msgid "Kassen / ERS"
+msgstr "Registers / ERS"
+
+#. crm.cash.kassen_id
+msgctxt "crm.cash.kassen_id"
+msgid "Kassen-ID"
+msgstr "Register ID"
+
+#. crm.cash.kassen_id_2
+msgctxt "crm.cash.kassen_id_2"
+msgid "Kassen-ID *"
+msgstr "Register ID *"
+
+#. crm.cash.kassen_id_bleibt_nach_dem_anlegen_fest
+msgctxt "crm.cash.kassen_id_bleibt_nach_dem_anlegen_fest"
+msgid "Kassen-ID bleibt nach dem Anlegen fest."
+msgstr "Register ID stays fixed after creation."
+
+#. crm.cash.kassen_id_filiale_und_bon_nummernkreis_ladenkasse_schalter_oder_mobile_kasse
+msgctxt "crm.cash.kassen_id_filiale_und_bon_nummernkreis_ladenkasse_schalter_oder_mobile_kasse"
+msgid "Kassen-ID, Filiale und Bon-Nummernkreis — Ladenkasse, Schalter oder mobile Kasse."
+msgstr "Register ID, branch and receipt number range — store register, counter or mobile register."
+
+#. crm.cash.kassen_id_ist_bereits_vergeben
+msgctxt "crm.cash.kassen_id_ist_bereits_vergeben"
+msgid "Kassen-ID ist bereits vergeben."
+msgstr "Register ID is already in use."
+
+#. crm.cash.kassen_id_ist_pflicht
+msgctxt "crm.cash.kassen_id_ist_pflicht"
+msgid "Kassen-ID ist Pflicht."
+msgstr "Register ID is required."
+
+#. crm.cash.kassen_id_ist_zu_lang_max_32_zeichen
+msgctxt "crm.cash.kassen_id_ist_zu_lang_max_32_zeichen"
+msgid "Kassen-ID ist zu lang (max. 32 Zeichen)."
+msgstr "Register ID is too long (max. 32 characters)."
+
+#. crm.cash.kassen_id_und_name_sind_pflicht
+msgctxt "crm.cash.kassen_id_und_name_sind_pflicht"
+msgid "Kassen-ID und Name sind Pflicht."
+msgstr "Register ID and name are required."
+
+#. crm.cash.kassenbestand_wie_fibu_barzahlung_skr03_1000_skr04_1600
+msgctxt "crm.cash.kassenbestand_wie_fibu_barzahlung_skr03_1000_skr04_1600"
+msgid "Kassenbestand — wie FiBu-Barzahlung (SKR03 1000 / SKR04 1600)."
+msgstr "Cash on hand — like accounting cash payment (SKR03 1000 / SKR04 1600)."
+
+#. crm.cash.kassenbuch
+msgctxt "crm.cash.kassenbuch"
+msgid "Kassenbuch"
+msgstr "Cash book"
+
+#. crm.cash.kassenmeldung
+msgctxt "crm.cash.kassenmeldung"
+msgid "Kassenmeldung"
+msgstr "Register notice"
+
+#. crm.cash.kassenmeldung_meldefelder_gespeichert_ohne_senden
+msgctxt "crm.cash.kassenmeldung_meldefelder_gespeichert_ohne_senden"
+msgid "Kassenmeldung: Meldefelder gespeichert (ohne Senden)"
+msgstr "Register notice: notice fields saved (not sent)"
+
+#. crm.cash.kassenmeldung_steuerpflichtigen_daten_gespeichert_ohne_senden
+msgctxt "crm.cash.kassenmeldung_steuerpflichtigen_daten_gespeichert_ohne_senden"
+msgid "Kassenmeldung: Steuerpflichtigen-Daten gespeichert (ohne Senden)"
+msgstr "Register notice: taxpayer data saved (not sent)"
+
+#. crm.cash.kassensitzung_beenden_zaehlung_und_tagesabschluss_folgen_spaeter
+msgctxt "crm.cash.kassensitzung_beenden_zaehlung_und_tagesabschluss_folgen_spaeter"
+msgid "Kassensitzung beenden. Zählung und Tagesabschluss folgen später."
+msgstr "End register session. Counting and daily close follow later."
+
+#. crm.cash.kassensitzung_mit_bediener_und_anfangsbestand_wechselgeld_starten
+msgctxt "crm.cash.kassensitzung_mit_bediener_und_anfangsbestand_wechselgeld_starten"
+msgid "Kassensitzung mit Bediener und Anfangsbestand (Wechselgeld) starten."
+msgstr "Start register session with operator and opening balance (change)."
+
+#. crm.cash.kassensummen
+msgctxt "crm.cash.kassensummen"
+msgid "Kassensummen"
+msgstr "Register totals"
+
+#. crm.cash.kassentagesabschluss_gespeichert
+msgctxt "crm.cash.kassentagesabschluss_gespeichert"
+msgid "Kassentagesabschluss gespeichert."
+msgstr "Register daily close saved."
+
+#. crm.cash.kassenterminals_je_filiale_eigene_kassen_id_und_bon_nummernkreis
+msgctxt "crm.cash.kassenterminals_je_filiale_eigene_kassen_id_und_bon_nummernkreis"
+msgid "Kassenterminals je Filiale — eigene Kassen-ID und Bon-Nummernkreis."
+msgstr "Register terminals per branch — own register ID and receipt number range."
+
+#. crm.cash.keine_aktive_kasse
+msgctxt "crm.cash.keine_aktive_kasse"
+msgid "Keine aktive Kasse."
+msgstr "No active register."
+
+#. crm.cash.keine_aktiven_kassen_in_dieser_filiale
+msgctxt "crm.cash.keine_aktiven_kassen_in_dieser_filiale"
+msgid "Keine aktiven Kassen in dieser Filiale."
+msgstr "No active registers in this branch."
+
+#. crm.cash.keine_festgeschriebenen_bons_fuer_diesen_filter
+msgctxt "crm.cash.keine_festgeschriebenen_bons_fuer_diesen_filter"
+msgid "Keine festgeschriebenen Bons für diesen Filter."
+msgstr "No finalized receipts for this filter."
+
+#. crm.cash.keine_filialen_fuer_diesen_filter
+msgctxt "crm.cash.keine_filialen_fuer_diesen_filter"
+msgid "Keine Filialen für diesen Filter."
+msgstr "No branches for this filter."
+
+#. crm.cash.keine_kassen_zuerst_unter_kassen_anlegen
+msgctxt "crm.cash.keine_kassen_zuerst_unter_kassen_anlegen"
+msgid "Keine Kassen. Zuerst unter Kassen anlegen."
+msgstr "No registers. Create them under Registers first."
+
+#. crm.cash.keine_offene_kassensitzung_bitte_kasse_zuerst_oeffnen
+msgctxt "crm.cash.keine_offene_kassensitzung_bitte_kasse_zuerst_oeffnen"
+msgid "Keine offene Kassensitzung — bitte Kasse zuerst öffnen."
+msgstr "No open register session — please open the register first."
+
+#. crm.cash.keine_offene_kassensitzung_bitte_zuerst_eine_kasse_oeffnen
+msgctxt "crm.cash.keine_offene_kassensitzung_bitte_zuerst_eine_kasse_oeffnen"
+msgid "Keine offene Kassensitzung — bitte zuerst eine Kasse öffnen."
+msgstr "No open register session — please open a register first."
+
+#. crm.cash.keine_offene_sitzung_fuer_diese_kasse
+msgctxt "crm.cash.keine_offene_sitzung_fuer_diese_kasse"
+msgid "Keine offene Sitzung für diese Kasse."
+msgstr "No open session for this register."
+
+#. crm.cash.keine_tse_zuordnung_ausfall_flag_nicht_setzbar
+msgctxt "crm.cash.keine_tse_zuordnung_ausfall_flag_nicht_setzbar"
+msgid "Keine TSE-Zuordnung — Ausfall-Flag nicht setzbar."
+msgstr "No TSE assignment — outage flag cannot be set."
+
+#. crm.cash.keine_tse_zuordnung_fuer_diese_kasse
+msgctxt "crm.cash.keine_tse_zuordnung_fuer_diese_kasse"
+msgid "Keine TSE-Zuordnung für diese Kasse."
+msgstr "No TSE assignment for this register."
+
+#. crm.cash.kernfelder_da
+msgctxt "crm.cash.kernfelder_da"
+msgid "Kernfelder da"
+msgstr "Core fields present"
+
+#. crm.cash.konten_fuer_registerkasse_gespeichert
+msgctxt "crm.cash.konten_fuer_registerkasse_gespeichert"
+msgid "Konten für Registerkasse gespeichert."
+msgstr "Accounts for cash register saved."
+
+#. crm.cash.konten_je_zahlart
+msgctxt "crm.cash.konten_je_zahlart"
+msgid "Konten je Zahlart"
+msgstr "Accounts per payment type"
+
+#. crm.cash.konten_speichern
+msgctxt "crm.cash.konten_speichern"
+msgid "Konten speichern"
+msgstr "Save accounts"
+
+#. crm.cash.kopf
+msgctxt "crm.cash.kopf"
+msgid "Kopf"
+msgstr "Header"
+
+#. crm.cash.kredit_debitkarte_betrag_und_art_kein_terminal_anschluss_referenz_optional
+msgctxt "crm.cash.kredit_debitkarte_betrag_und_art_kein_terminal_anschluss_referenz_optional"
+msgid "Kredit-/Debitkarte — Betrag und Art; kein Terminal-Anschluss (Referenz optional)."
+msgstr "Credit/debit card — amount and type; no terminal link (reference optional)."
+
+#. crm.cash.kuerzel
+msgctxt "crm.cash.kuerzel"
+msgid "Kürzel"
+msgstr "Code"
+
+#. crm.cash.kuerzel_2
+msgctxt "crm.cash.kuerzel_2"
+msgid "Kürzel *"
+msgstr "Code *"
+
+#. crm.cash.kuerzel_bleibt_nach_dem_anlegen_fest
+msgctxt "crm.cash.kuerzel_bleibt_nach_dem_anlegen_fest"
+msgid "Kürzel bleibt nach dem Anlegen fest."
+msgstr "Code stays fixed after creation."
+
+#. crm.cash.kuerzel_ist_bereits_vergeben
+msgctxt "crm.cash.kuerzel_ist_bereits_vergeben"
+msgid "Kürzel ist bereits vergeben."
+msgstr "Code is already in use."
+
+#. crm.cash.ladenkasse
+msgctxt "crm.cash.ladenkasse"
+msgid "Ladenkasse"
+msgstr "Store register"
+
+#. crm.cash.ladenkasse_1
+msgctxt "crm.cash.ladenkasse_1"
+msgid "Ladenkasse 1"
+msgstr "Store register 1"
+
+#. crm.cash.land
+msgctxt "crm.cash.land"
+msgid "Land"
+msgstr "Country"
+
+#. crm.cash.leer_erste_4_stellen_der_steuernummer
+msgctxt "crm.cash.leer_erste_4_stellen_der_steuernummer"
+msgid "Leer = erste 4 Stellen der Steuernummer."
+msgstr "Empty = first 4 digits of the tax number."
+
+#. crm.cash.leer_soll_betrag_differenz_wird_gespeichert
+msgctxt "crm.cash.leer_soll_betrag_differenz_wird_gespeichert"
+msgid "Leer = Soll-Betrag. Differenz wird gespeichert."
+msgstr "Empty = expected amount. Difference is saved."
+
+#. crm.cash.leere_felder_oder_speichern_ohne_aenderung_nutzen_die_standardkonten_dieses_rahm
+msgctxt "crm.cash.leere_felder_oder_speichern_ohne_aenderung_nutzen_die_standardkonten_dieses_rahm"
+msgid ". Leere Felder oder Speichern ohne Änderung nutzen die Standardkonten dieses Rahmens."
+msgstr ". Empty fields or saving without change use this chart’s default accounts."
+
+#. crm.cash.letzte_abschluesse
+msgctxt "crm.cash.letzte_abschluesse"
+msgid "Letzte Abschlüsse"
+msgstr "Recent closings"
+
+#. crm.cash.letzte_meldung
+msgctxt "crm.cash.letzte_meldung"
+msgid "Letzte Meldung"
+msgstr "Last notice"
+
+#. crm.cash.letzter_status
+msgctxt "crm.cash.letzter_status"
+msgid "Letzter Status"
+msgstr "Last status"
+
+#. crm.cash.live
+msgctxt "crm.cash.live"
+msgid "Live"
+msgstr "Live"
+
+#. crm.cash.live_2
+msgctxt "crm.cash.live_2"
+msgid "live"
+msgstr "live"
+
+#. crm.cash.live_nur_nach_abgeschlossener_tse_einrichtung_und_freigabe
+msgctxt "crm.cash.live_nur_nach_abgeschlossener_tse_einrichtung_und_freigabe"
+msgid "Live nur nach abgeschlossener TSE-Einrichtung und Freigabe."
+msgstr "Live only after completed TSE setup and approval."
+
+#. crm.cash.meldefelder_gespeichert_noch_nicht_gesendet
+msgctxt "crm.cash.meldefelder_gespeichert_noch_nicht_gesendet"
+msgid "Meldefelder gespeichert (noch nicht gesendet)."
+msgstr "Notice fields saved (not sent yet)."
+
+#. crm.cash.meldefelder_kasse
+msgctxt "crm.cash.meldefelder_kasse"
+msgid "Meldefelder Kasse"
+msgstr "Register notice fields"
+
+#. crm.cash.menge
+msgctxt "crm.cash.menge"
+msgid "Menge"
+msgstr "Quantity"
+
+#. crm.cash.menge_2
+msgctxt "crm.cash.menge_2"
+msgid "Menge *"
+msgstr "Quantity *"
+
+#. crm.cash.menge_muss_groesser_als_0_sein
+msgctxt "crm.cash.menge_muss_groesser_als_0_sein"
+msgid "Menge muss größer als 0 sein."
+msgstr "Quantity must be greater than 0."
+
+#. crm.cash.mobile_kasse
+msgctxt "crm.cash.mobile_kasse"
+msgid "Mobile Kasse"
+msgstr "Mobile register"
+
+#. crm.cash.mobile_kasse_eigener_nummernkreis_und_eigene_tse_zuordnung_nicht_an_einen_ladent
+msgctxt "crm.cash.mobile_kasse_eigener_nummernkreis_und_eigene_tse_zuordnung_nicht_an_einen_ladent"
+msgid "Mobile Kasse = eigener Nummernkreis und eigene TSE-Zuordnung, nicht an einen Ladentisch gebunden."
+msgstr "Mobile register = own number range and own TSE assignment, not bound to a counter."
+
+#. crm.cash.mock_entwicklung
+msgctxt "crm.cash.mock_entwicklung"
+msgid "mock (Entwicklung)"
+msgstr "mock (development)"
+
+#. crm.cash.mock_export_kein_echtes_tar
+msgctxt "crm.cash.mock_export_kein_echtes_tar"
+msgid "Mock-Export (kein echtes TAR)."
+msgstr "Mock export (no real TAR)."
+
+#. crm.cash.mock_tse_bereit_kein_netz
+msgctxt "crm.cash.mock_tse_bereit_kein_netz"
+msgid "Mock-TSE bereit (kein Netz)."
+msgstr "Mock TSE ready (no network)."
+
+#. crm.cash.mock_tse_revisionskonflikt
+msgctxt "crm.cash.mock_tse_revisionskonflikt"
+msgid "Mock-TSE: Revisionskonflikt."
+msgstr "Mock TSE: revision conflict."
+
+#. crm.cash.mock_tse_transaktion_existiert_bereits
+msgctxt "crm.cash.mock_tse_transaktion_existiert_bereits"
+msgid "Mock-TSE: Transaktion existiert bereits."
+msgstr "Mock TSE: transaction already exists."
+
+#. crm.cash.mock_tse_transaktion_ist_nicht_active
+msgctxt "crm.cash.mock_tse_transaktion_ist_nicht_active"
+msgid "Mock-TSE: Transaktion ist nicht ACTIVE."
+msgstr "Mock TSE: transaction is not ACTIVE."
+
+#. crm.cash.mock_tse_transaktion_unbekannt
+msgctxt "crm.cash.mock_tse_transaktion_unbekannt"
+msgid "Mock-TSE: Transaktion unbekannt."
+msgstr "Mock TSE: transaction unknown."
+
+#. crm.cash.mock_tse_ungueltige_transaktions_id
+msgctxt "crm.cash.mock_tse_ungueltige_transaktions_id"
+msgid "Mock-TSE: ungültige Transaktions-ID."
+msgstr "Mock TSE: invalid transaction ID."
+
+#. crm.cash.modell
+msgctxt "crm.cash.modell"
+msgid "Modell"
+msgstr "Model"
+
+#. crm.cash.nachsignatur_abgeschlossen
+msgctxt "crm.cash.nachsignatur_abgeschlossen"
+msgid "Nachsignatur abgeschlossen."
+msgstr "Re-signing completed."
+
+#. crm.cash.nachsignatur_spalte_fehlt_migration_155_ausfuehren
+msgctxt "crm.cash.nachsignatur_spalte_fehlt_migration_155_ausfuehren"
+msgid "Nachsignatur-Spalte fehlt — Migration 155 ausführen."
+msgstr "Re-signing column missing — run migration 155."
+
+#. crm.cash.naechste_bon_nr
+msgctxt "crm.cash.naechste_bon_nr"
+msgid "Nächste Bon-Nr."
+msgstr "Next receipt no."
+
+#. crm.cash.naechste_bonnummer
+msgctxt "crm.cash.naechste_bonnummer"
+msgid "Nächste Bonnummer *"
+msgstr "Next receipt number *"
+
+#. crm.cash.name
+msgctxt "crm.cash.name"
+msgid "Name"
+msgstr "Name"
+
+#. crm.cash.name_2
+msgctxt "crm.cash.name_2"
+msgid "Name *"
+msgstr "Name *"
+
+#. crm.cash.nein
+msgctxt "crm.cash.nein"
+msgid "Nein"
+msgstr "No"
+
+#. crm.cash.noch_keine_abschluesse
+msgctxt "crm.cash.noch_keine_abschluesse"
+msgid "Noch keine Abschlüsse."
+msgstr "No closings yet."
+
+#. crm.cash.noch_keine_bons
+msgctxt "crm.cash.noch_keine_bons"
+msgid "Noch keine Bons."
+msgstr "No receipts yet."
+
+#. crm.cash.noch_keine_filialen
+msgctxt "crm.cash.noch_keine_filialen"
+msgid "Noch keine Filialen."
+msgstr "No branches yet."
+
+#. crm.cash.noch_keine_kassen_bitte_zuerst_unter_kassen_anlegen
+msgctxt "crm.cash.noch_keine_kassen_bitte_zuerst_unter_kassen_anlegen"
+msgid "Noch keine Kassen. Bitte zuerst unter Kassen anlegen."
+msgstr "No registers yet. Please create them under Registers first."
+
+#. crm.cash.noch_keine_positionen
+msgctxt "crm.cash.noch_keine_positionen"
+msgid "Noch keine Positionen."
+msgstr "No lines yet."
+
+#. crm.cash.noch_keine_zahlungen
+msgctxt "crm.cash.noch_keine_zahlungen"
+msgid "Noch keine Zahlungen."
+msgstr "No payments yet."
+
+#. crm.cash.noch_nicht_geprueft
+msgctxt "crm.cash.noch_nicht_geprueft"
+msgid "Noch nicht geprüft"
+msgstr "Not checked yet"
+
+#. crm.cash.noch_offene_bon_s_an_diesem_tag
+msgctxt "crm.cash.noch_offene_bon_s_an_diesem_tag"
+msgid "Noch offene Bon(s) an diesem Tag."
+msgstr "Open receipt(s) still remain on this day."
+
+#. crm.cash.noch_offene_bon_s_entwurf_oder_zahlend_bitte_zuerst_fertigstellen_oder_abbrechen
+msgctxt "crm.cash.noch_offene_bon_s_entwurf_oder_zahlend_bitte_zuerst_fertigstellen_oder_abbrechen"
+msgid "Noch offene Bon(s) (Entwurf oder Zahlend). Bitte zuerst fertigstellen oder abbrechen."
+msgstr "Open receipt(s) still remain (draft or paying). Please finish or cancel them first."
+
+#. crm.cash.notiz
+msgctxt "crm.cash.notiz"
+msgid "Notiz"
+msgstr "Note"
+
+#. crm.cash.notiz_zum_schliessen
+msgctxt "crm.cash.notiz_zum_schliessen"
+msgid "Notiz zum Schließen"
+msgstr "Closing note"
+
+#. crm.cash.nur_aktiv
+msgctxt "crm.cash.nur_aktiv"
+msgid "Nur aktiv"
+msgstr "Active only"
+
+#. crm.cash.nur_ausgangsbelege_koennen_als_kassenbon_erzeugt_werden
+msgctxt "crm.cash.nur_ausgangsbelege_koennen_als_kassenbon_erzeugt_werden"
+msgid "Nur Ausgangsbelege können als Kassenbon erzeugt werden."
+msgstr "Only sales documents can be turned into a cash receipt."
+
+#. crm.cash.nur_entwuerfe_duerfen_geaendert_werden
+msgctxt "crm.cash.nur_entwuerfe_duerfen_geaendert_werden"
+msgid "Nur Entwürfe dürfen geändert werden."
+msgstr "Only drafts may be changed."
+
+#. crm.cash.nur_festgeschriebene_bons_koennen_storniert_werden
+msgctxt "crm.cash.nur_festgeschriebene_bons_koennen_storniert_werden"
+msgid "Nur festgeschriebene Bons können storniert werden."
+msgstr "Only finalized receipts can be cancelled."
+
+#. crm.cash.nur_festgeschriebene_bons_werden_gebucht
+msgctxt "crm.cash.nur_festgeschriebene_bons_werden_gebucht"
+msgid "Nur festgeschriebene Bons werden gebucht."
+msgstr "Only finalized receipts are posted."
+
+#. crm.cash.nur_inaktiv
+msgctxt "crm.cash.nur_inaktiv"
+msgid "Nur inaktiv"
+msgstr "Inactive only"
+
+#. crm.cash.nur_kassen_mit_offener_sitzung
+msgctxt "crm.cash.nur_kassen_mit_offener_sitzung"
+msgid "Nur Kassen mit offener Sitzung."
+msgstr "Only registers with an open session."
+
+#. crm.cash.nur_verkaufsbons_koennen_storniert_werden
+msgctxt "crm.cash.nur_verkaufsbons_koennen_storniert_werden"
+msgid "Nur Verkaufsbons können storniert werden."
+msgstr "Only sales receipts can be cancelled."
+
+#. crm.cash.oeffnen
+msgctxt "crm.cash.oeffnen"
+msgid "Öffnen"
+msgstr "Open"
+
+#. crm.cash.offen
+msgctxt "crm.cash.offen"
+msgid "Offen"
+msgstr "Open"
+
+#. crm.cash.offene_kassensitzung_bitte_zuerst_schliessen
+msgctxt "crm.cash.offene_kassensitzung_bitte_zuerst_schliessen"
+msgid "Offene Kassensitzung — bitte zuerst schließen."
+msgstr "Open register session — please close it first."
+
+#. crm.cash.offene_sitzung
+msgctxt "crm.cash.offene_sitzung"
+msgid "Offene Sitzung"
+msgstr "Open session"
+
+#. crm.cash.optional
+msgctxt "crm.cash.optional"
+msgid "optional"
+msgstr "optional"
+
+#. crm.cash.optional_2
+msgctxt "crm.cash.optional_2"
+msgid "— optional —"
+msgstr "— optional —"
+
+#. crm.cash.ort
+msgctxt "crm.cash.ort"
+msgid "Ort"
+msgstr "City"
+
+#. crm.cash.pdf_bibliothek_dompdf_nicht_geladen
+msgctxt "crm.cash.pdf_bibliothek_dompdf_nicht_geladen"
+msgid "PDF-Bibliothek (Dompdf) nicht geladen."
+msgstr "PDF library (Dompdf) not loaded."
+
+#. crm.cash.pdf_erzeugung_fehlgeschlagen
+msgctxt "crm.cash.pdf_erzeugung_fehlgeschlagen"
+msgid "PDF-Erzeugung fehlgeschlagen."
+msgstr "PDF generation failed."
+
+#. crm.cash.php_ziparchive_fehlt_dsfinv_k_export_nicht_moeglich
+msgctxt "crm.cash.php_ziparchive_fehlt_dsfinv_k_export_nicht_moeglich"
+msgid "PHP-ZipArchive fehlt — DSFinV-K-Export nicht möglich."
+msgstr "PHP ZipArchive missing — DSFinV-K export not possible."
+
+#. crm.cash.php_ziparchive_fehlt_prueferpaket_nicht_moeglich
+msgctxt "crm.cash.php_ziparchive_fehlt_prueferpaket_nicht_moeglich"
+msgid "PHP-ZipArchive fehlt — Prüferpaket nicht möglich."
+msgstr "PHP ZipArchive missing — auditor package not possible."
+
+#. crm.cash.plz
+msgctxt "crm.cash.plz"
+msgid "PLZ"
+msgstr "ZIP"
+
+#. crm.cash.position_aendern
+msgctxt "crm.cash.position_aendern"
+msgid "Position ändern"
+msgstr "Edit line"
+
+#. crm.cash.position_entfernen
+msgctxt "crm.cash.position_entfernen"
+msgid "Position entfernen"
+msgstr "Remove line"
+
+#. crm.cash.position_entfernt
+msgctxt "crm.cash.position_entfernt"
+msgid "Position entfernt."
+msgstr "Line removed."
+
+#. crm.cash.position_fehlt
+msgctxt "crm.cash.position_fehlt"
+msgid "Position fehlt."
+msgstr "Line is missing."
+
+#. crm.cash.position_gehoert_nicht_zu_diesem_bon
+msgctxt "crm.cash.position_gehoert_nicht_zu_diesem_bon"
+msgid "Position gehört nicht zu diesem Bon."
+msgstr "Line does not belong to this receipt."
+
+#. crm.cash.position_gespeichert
+msgctxt "crm.cash.position_gespeichert"
+msgid "Position gespeichert."
+msgstr "Line saved."
+
+#. crm.cash.position_hinzufuegen
+msgctxt "crm.cash.position_hinzufuegen"
+msgid "Position hinzufügen"
+msgstr "Add line"
+
+#. crm.cash.position_hinzugefuegt
+msgctxt "crm.cash.position_hinzugefuegt"
+msgid "Position hinzugefügt."
+msgstr "Line added."
+
+#. crm.cash.positionen
+msgctxt "crm.cash.positionen"
+msgid "Positionen"
+msgstr "Lines"
+
+#. crm.cash.preis_darf_nicht_negativ_sein
+msgctxt "crm.cash.preis_darf_nicht_negativ_sein"
+msgid "Preis darf nicht negativ sein."
+msgstr "Price must not be negative."
+
+#. crm.cash.provider
+msgctxt "crm.cash.provider"
+msgid "Provider"
+msgstr "Provider"
+
+#. crm.cash.provider_2
+msgctxt "crm.cash.provider_2"
+msgid "Provider *"
+msgstr "Provider *"
+
+#. crm.cash.pruef_qr_auf_dem_belegdruck_ohne_einschalten_bleibt_die_beleg_kasse_unveraendert
+msgctxt "crm.cash.pruef_qr_auf_dem_belegdruck_ohne_einschalten_bleibt_die_beleg_kasse_unveraendert"
+msgid "(Prüf-QR auf dem Belegdruck). Ohne Einschalten bleibt die Beleg-Kasse unverändert."
+msgstr "(verification QR on the document print). Without enabling, the document till stays unchanged."
+
+#. crm.cash.prueferpaket_herunterladen
+msgctxt "crm.cash.prueferpaket_herunterladen"
+msgid "Prüferpaket herunterladen"
+msgstr "Download auditor package"
+
+#. crm.cash.prueferpaket_kasse
+msgctxt "crm.cash.prueferpaket_kasse"
+msgid "Prüferpaket (Kasse)"
+msgstr "Auditor package (register)"
+
+#. crm.cash.prueferpaket_name
+msgctxt "crm.cash.prueferpaket_name"
+msgid "Prüferpaket {name}"
+msgstr "Auditor package {name}"
+
+#. crm.cash.pruefstatus
+msgctxt "crm.cash.pruefstatus"
+msgid "Prüfstatus"
+msgstr "Check status"
+
+#. crm.cash.pruefung_fehlgeschlagen
+msgctxt "crm.cash.pruefung_fehlgeschlagen"
+msgid "Prüfung fehlgeschlagen."
+msgstr "Check failed."
+
+#. crm.cash.pruefung_nutzt_die_gespeicherte_zuordnung_aenderungen_zuerst_speichern_zugangsda
+msgctxt "crm.cash.pruefung_nutzt_die_gespeicherte_zuordnung_aenderungen_zuerst_speichern_zugangsda"
+msgid "Prüfung nutzt die gespeicherte Zuordnung (Änderungen zuerst speichern). Zugangsdaten:"
+msgstr "The check uses the saved assignment (save changes first). Access data:"
+
+#. crm.cash.referenz
+msgctxt "crm.cash.referenz"
+msgid "Referenz"
+msgstr "Reference"
+
+#. crm.cash.referenz_optional
+msgctxt "crm.cash.referenz_optional"
+msgid "Referenz (optional)"
+msgstr "Reference (optional)"
+
+#. crm.cash.registerkasse
+msgctxt "crm.cash.registerkasse"
+msgid "Registerkasse"
+msgstr "Cash register"
+
+#. crm.cash.registerkassen_tagesabschluss
+msgctxt "crm.cash.registerkassen_tagesabschluss"
+msgid "Registerkassen-Tagesabschluss."
+msgstr "Cash-register daily close."
+
+#. crm.cash.schalter
+msgctxt "crm.cash.schalter"
+msgid "Schalter"
+msgstr "Counter"
+
+#. crm.cash.schliessen
+msgctxt "crm.cash.schliessen"
+msgid "Schließen"
+msgstr "Close"
+
+#. crm.cash.schnell_restbetrag
+msgctxt "crm.cash.schnell_restbetrag"
+msgid "Schnell: Restbetrag"
+msgstr "Quick: remaining amount"
+
+#. crm.cash.seit
+msgctxt "crm.cash.seit"
+msgid "seit"
+msgstr "since"
+
+#. crm.cash.seriennr
+msgctxt "crm.cash.seriennr"
+msgid "Seriennr."
+msgstr "Serial no."
+
+#. crm.cash.seriennummer_aufzeichnungssystem
+msgctxt "crm.cash.seriennummer_aufzeichnungssystem"
+msgid "Seriennummer (Aufzeichnungssystem)"
+msgstr "Serial number (recording system)"
+
+#. crm.cash.sitzung
+msgctxt "crm.cash.sitzung"
+msgid "Sitzung"
+msgstr "Session"
+
+#. crm.cash.sitzung_geschlossen_id
+msgctxt "crm.cash.sitzung_geschlossen_id"
+msgid "Sitzung geschlossen (#{id})."
+msgstr "Session closed (#{id})."
+
+#. crm.cash.sitzung_schliessen
+msgctxt "crm.cash.sitzung_schliessen"
+msgid "Sitzung schließen"
+msgstr "Close session"
+
+#. crm.cash.sitzungs_tabelle_fehlt_bitte_migrationen_ausfuehren
+msgctxt "crm.cash.sitzungs_tabelle_fehlt_bitte_migrationen_ausfuehren"
+msgid "Sitzungs-Tabelle fehlt — bitte Migrationen ausführen."
+msgstr "Session table missing — please run migrations."
+
+#. crm.cash.software
+msgctxt "crm.cash.software"
+msgid "Software"
+msgstr "Software"
+
+#. crm.cash.software_version
+msgctxt "crm.cash.software_version"
+msgid "Software-Version"
+msgstr "Software version"
+
+#. crm.cash.soll_bargeld
+msgctxt "crm.cash.soll_bargeld"
+msgid "Soll-Bargeld"
+msgstr "Expected cash"
+
+#. crm.cash.speichern
+msgctxt "crm.cash.speichern"
+msgid "Speichern"
+msgstr "Save"
+
+#. crm.cash.stand
+msgctxt "crm.cash.stand"
+msgid "Stand"
+msgstr "Status"
+
+#. crm.cash.status
+msgctxt "crm.cash.status"
+msgid "Status"
+msgstr "Status"
+
+#. crm.cash.steuerdaten_fuer_die_kassenmeldung_gespeichert_noch_nicht_gesendet
+msgctxt "crm.cash.steuerdaten_fuer_die_kassenmeldung_gespeichert_noch_nicht_gesendet"
+msgid "Steuerdaten für die Kassenmeldung gespeichert (noch nicht gesendet)."
+msgstr "Tax data for the register notice saved (not sent yet)."
+
+#. crm.cash.steuerdaten_speichern
+msgctxt "crm.cash.steuerdaten_speichern"
+msgid "Steuerdaten speichern"
+msgstr "Save tax data"
+
+#. crm.cash.steuernummer_13_ziffern
+msgctxt "crm.cash.steuernummer_13_ziffern"
+msgid "Steuernummer (13 Ziffern)"
+msgstr "Tax number (13 digits)"
+
+#. crm.cash.steuerpflichtiger_firma
+msgctxt "crm.cash.steuerpflichtiger_firma"
+msgid "Steuerpflichtiger (Firma)"
+msgstr "Taxpayer (company)"
+
+#. crm.cash.storno
+msgctxt "crm.cash.storno"
+msgid "Storno"
+msgstr "Cancellation"
+
+#. crm.cash.storno_anzeigen
+msgctxt "crm.cash.storno_anzeigen"
+msgid "Storno anzeigen"
+msgstr "View cancellation"
+
+#. crm.cash.storno_bon_erzeugt_und_tse_signiert
+msgctxt "crm.cash.storno_bon_erzeugt_und_tse_signiert"
+msgid "Storno-Bon erzeugt und TSE-signiert."
+msgstr "Cancellation receipt created and TSE-signed."
+
+#. crm.cash.storno_brutto_muss_negativ_sein
+msgctxt "crm.cash.storno_brutto_muss_negativ_sein"
+msgid "Storno-Brutto muss negativ sein."
+msgstr "Cancellation gross must be negative."
+
+#. crm.cash.storno_erzeugen
+msgctxt "crm.cash.storno_erzeugen"
+msgid "Storno erzeugen"
+msgstr "Create cancellation"
+
+#. crm.cash.strasse_und_nr
+msgctxt "crm.cash.strasse_und_nr"
+msgid "Straße und Nr."
+msgstr "Street and no."
+
+#. crm.cash.stueck
+msgctxt "crm.cash.stueck"
+msgid "Stück"
+msgstr "pcs"
+
+#. crm.cash.summe
+msgctxt "crm.cash.summe"
+msgid "Summe"
+msgstr "Total"
+
+#. crm.cash.systemtyp
+msgctxt "crm.cash.systemtyp"
+msgid "Systemtyp *"
+msgstr "System type *"
+
+#. crm.cash.tab_bleibt_als_uebergang_pro_filiale_eine_tse_tss_pro_kasse_ein_client
+msgctxt "crm.cash.tab_bleibt_als_uebergang_pro_filiale_eine_tse_tss_pro_kasse_ein_client"
+msgid "(Tab bleibt als Übergang). Pro Filiale eine TSE (TSS), pro Kasse ein Client."
+msgstr "(Tab remains as a transition). One TSE (TSS) per branch, one client per register."
+
+#. crm.cash.tabelle_dg_cash_ers_clients_fehlt
+msgctxt "crm.cash.tabelle_dg_cash_ers_clients_fehlt"
+msgid "Tabelle dg_cash_ers_clients fehlt."
+msgstr "Table dg_cash_ers_clients is missing."
+
+#. crm.cash.tabelle_dg_cash_ers_taxpayer_fehlt
+msgctxt "crm.cash.tabelle_dg_cash_ers_taxpayer_fehlt"
+msgid "Tabelle dg_cash_ers_taxpayer fehlt."
+msgstr "Table dg_cash_ers_taxpayer is missing."
+
+#. crm.cash.tag
+msgctxt "crm.cash.tag"
+msgid "Tag"
+msgstr "Day"
+
+#. crm.cash.tagesabschluss
+msgctxt "crm.cash.tagesabschluss"
+msgid "Tagesabschluss"
+msgstr "Daily close"
+
+#. crm.cash.tagesabschluss_gespeichert_id
+msgctxt "crm.cash.tagesabschluss_gespeichert_id"
+msgid "Tagesabschluss gespeichert (#{id})."
+msgstr "Daily close saved (#{id})."
+
+#. crm.cash.tagesabschluss_speichern
+msgctxt "crm.cash.tagesabschluss_speichern"
+msgid "Tagesabschluss speichern"
+msgstr "Save daily close"
+
+#. crm.cash.temporaere_datei_konnte_nicht_angelegt_werden
+msgctxt "crm.cash.temporaere_datei_konnte_nicht_angelegt_werden"
+msgid "Temporäre Datei konnte nicht angelegt werden."
+msgstr "Temporary file could not be created."
+
+#. crm.cash.test
+msgctxt "crm.cash.test"
+msgid "Test"
+msgstr "Test"
+
+#. crm.cash.test_2
+msgctxt "crm.cash.test_2"
+msgid "test"
+msgstr "test"
+
+#. crm.cash.tse
+msgctxt "crm.cash.tse"
+msgid "TSE"
+msgstr "TSE"
+
+#. crm.cash.tse_ausfall
+msgctxt "crm.cash.tse_ausfall"
+msgid "TSE-Ausfall"
+msgstr "TSE outage"
+
+#. crm.cash.tse_einstellungen_gespeichert
+msgctxt "crm.cash.tse_einstellungen_gespeichert"
+msgid "TSE-Einstellungen gespeichert."
+msgstr "TSE settings saved."
+
+#. crm.cash.tse_erreichbar_status_state_kasse_client
+msgctxt "crm.cash.tse_erreichbar_status_state_kasse_client"
+msgid "TSE erreichbar. Status: {state}, Kasse: {client}."
+msgstr "TSE reachable. Status: {state}, register: {client}."
+
+#. crm.cash.tse_fehler_beim_festschreiben_error
+msgctxt "crm.cash.tse_fehler_beim_festschreiben_error"
+msgid "TSE-Fehler beim Festschreiben: {error}"
+msgstr "TSE error while finalizing: {error}"
+
+#. crm.cash.tse_fuer_barzahlungen
+msgctxt "crm.cash.tse_fuer_barzahlungen"
+msgid "TSE für Barzahlungen"
+msgstr "TSE for cash payments"
+
+#. crm.cash.tse_id
+msgctxt "crm.cash.tse_id"
+msgid "TSE-ID"
+msgstr "TSE ID"
+
+#. crm.cash.tse_id_tss
+msgctxt "crm.cash.tse_id_tss"
+msgid "TSE-ID (TSS)"
+msgstr "TSE ID (TSS)"
+
+#. crm.cash.tse_ist_eingeschaltet_aber_zugangsdaten_fehlen
+msgctxt "crm.cash.tse_ist_eingeschaltet_aber_zugangsdaten_fehlen"
+msgid "TSE ist eingeschaltet, aber Zugangsdaten fehlen."
+msgstr "TSE is enabled, but access data is missing."
+
+#. crm.cash.tse_seriennummer
+msgctxt "crm.cash.tse_seriennummer"
+msgid "TSE-Seriennummer"
+msgstr "TSE serial number"
+
+#. crm.cash.tse_zuordnen
+msgctxt "crm.cash.tse_zuordnen"
+msgid "TSE zuordnen"
+msgstr "Assign TSE"
+
+#. crm.cash.tse_zuordnung
+msgctxt "crm.cash.tse_zuordnung"
+msgid "TSE-Zuordnung"
+msgstr "TSE assignment"
+
+#. crm.cash.tse_zuordnung_gespeichert
+msgctxt "crm.cash.tse_zuordnung_gespeichert"
+msgid "TSE-Zuordnung gespeichert."
+msgstr "TSE assignment saved."
+
+#. crm.cash.tse_zuordnung_ungueltig
+msgctxt "crm.cash.tse_zuordnung_ungueltig"
+msgid "TSE-Zuordnung ungültig."
+msgstr "TSE assignment invalid."
+
+#. crm.cash.typ
+msgctxt "crm.cash.typ"
+msgid "Typ"
+msgstr "Type"
+
+#. crm.cash.umgebung
+msgctxt "crm.cash.umgebung"
+msgid "Umgebung"
+msgstr "Environment"
+
+#. crm.cash.umgebung_2
+msgctxt "crm.cash.umgebung_2"
+msgid "Umgebung *"
+msgstr "Environment *"
+
+#. crm.cash.unbekannt
+msgctxt "crm.cash.unbekannt"
+msgid "unbekannt"
+msgstr "unknown"
+
+#. crm.cash.unbekannter_kassensystem_typ
+msgctxt "crm.cash.unbekannter_kassensystem_typ"
+msgid "Unbekannter Kassensystem-Typ."
+msgstr "Unknown cash-register system type."
+
+#. crm.cash.unbekannter_provider
+msgctxt "crm.cash.unbekannter_provider"
+msgid "Unbekannter Provider."
+msgstr "Unknown provider."
+
+#. crm.cash.und_zeigt_nur_baranteile_inkl_baranteile_aus_registerkassen_bons_dieses_journal_
+msgctxt "crm.cash.und_zeigt_nur_baranteile_inkl_baranteile_aus_registerkassen_bons_dieses_journal_"
+msgid "und zeigt nur Baranteile (inkl. Baranteile aus Registerkassen-Bons). Dieses Journal zeigt alle Zahlarten der Ladenkasse —"
+msgstr "and shows only cash shares (including cash shares from cash-register receipts). This journal shows all payment types of the store till —"
+
+#. crm.cash.ungueltige_zahlungsart
+msgctxt "crm.cash.ungueltige_zahlungsart"
+msgid "Ungültige Zahlungsart."
+msgstr "Invalid payment type."
+
+#. crm.cash.ungueltiger_anfangsbestand
+msgctxt "crm.cash.ungueltiger_anfangsbestand"
+msgid "Ungültiger Anfangsbestand."
+msgstr "Invalid opening balance."
+
+#. crm.cash.ungueltiger_steuersatz
+msgctxt "crm.cash.ungueltiger_steuersatz"
+msgid "Ungültiger Steuersatz."
+msgstr "Invalid tax rate."
+
+#. crm.cash.ungueltiger_zaehlbetrag
+msgctxt "crm.cash.ungueltiger_zaehlbetrag"
+msgid "Ungültiger Zählbetrag."
+msgstr "Invalid counted amount."
+
+#. crm.cash.ungueltiges_formular_csrf
+msgctxt "crm.cash.ungueltiges_formular_csrf"
+msgid "Ungültiges Formular (CSRF)."
+msgstr "Invalid form (CSRF)."
+
+#. crm.cash.ungueltiges_formular_csrf_bzw_keine_berechtigung
+msgctxt "crm.cash.ungueltiges_formular_csrf_bzw_keine_berechtigung"
+msgid "Ungültiges Formular (CSRF) bzw. keine Berechtigung."
+msgstr "Invalid form (CSRF) or no permission."
+
+#. crm.cash.unter_registerkasse_tse_zuordnung_dieser_tab_bleibt_als_uebergang_bestehen
+msgctxt "crm.cash.unter_registerkasse_tse_zuordnung_dieser_tab_bleibt_als_uebergang_bestehen"
+msgid "unter Registerkasse → TSE-Zuordnung — dieser Tab bleibt als Übergang bestehen."
+msgstr "are under Cash register → TSE assignment — this tab remains as a transition."
+
+#. crm.cash.unveraendert_lassen
+msgctxt "crm.cash.unveraendert_lassen"
+msgid "•••••••• (unverändert lassen)"
+msgstr "•••••••• (leave unchanged)"
+
+#. crm.cash.unvollstaendig
+msgctxt "crm.cash.unvollstaendig"
+msgid "Unvollständig"
+msgstr "Incomplete"
+
+#. crm.cash.ust
+msgctxt "crm.cash.ust"
+msgid "USt"
+msgstr "VAT"
+
+#. crm.cash.ust_2
+msgctxt "crm.cash.ust_2"
+msgid "USt %"
+msgstr "VAT %"
+
+#. crm.cash.uuid_der_tss
+msgctxt "crm.cash.uuid_der_tss"
+msgid "UUID der TSS"
+msgstr "TSS UUID"
+
+#. crm.cash.uuid_des_clients
+msgctxt "crm.cash.uuid_des_clients"
+msgid "UUID des Clients"
+msgstr "Client UUID"
+
+#. crm.cash.verbindung_pruefen
+msgctxt "crm.cash.verbindung_pruefen"
+msgid "Verbindung prüfen"
+msgstr "Check connection"
+
+#. crm.cash.verbindungspruefung_nur_bei_test
+msgctxt "crm.cash.verbindungspruefung_nur_bei_test"
+msgid "Verbindungsprüfung nur bei „test“."
+msgstr "Connection check only in “test”."
+
+#. crm.cash.verbindungspruefung_nur_in_der_test_umgebung
+msgctxt "crm.cash.verbindungspruefung_nur_in_der_test_umgebung"
+msgid "Verbindungsprüfung nur in der Test-Umgebung."
+msgstr "Connection check only in the test environment."
+
+#. crm.cash.vereinheitlichtes_bundesschema_zur_elektronischen_uebermittlung
+msgctxt "crm.cash.vereinheitlichtes_bundesschema_zur_elektronischen_uebermittlung"
+msgid "Vereinheitlichtes Bundesschema zur elektronischen Übermittlung."
+msgstr "Unified federal schema for electronic transmission."
+
+#. crm.cash.verkauf
+msgctxt "crm.cash.verkauf"
+msgid "Verkauf"
+msgstr "Sale"
+
+#. crm.cash.verkaufsbons_je_kasse_neuer_bon_startet_als_entwurf
+msgctxt "crm.cash.verkaufsbons_je_kasse_neuer_bon_startet_als_entwurf"
+msgid "Verkaufsbons je Kasse — neuer Bon startet als Entwurf."
+msgstr "Sales receipts per register — a new receipt starts as draft."
+
+#. crm.cash.von
+msgctxt "crm.cash.von"
+msgid "Von"
+msgstr "From"
+
+#. crm.cash.wechselgeld_beim_oeffnen_z_b_50_00
+msgctxt "crm.cash.wechselgeld_beim_oeffnen_z_b_50_00"
+msgid "Wechselgeld beim Öffnen — z. B. 50,00"
+msgstr "Change float when opening — e.g. 50.00"
+
+#. crm.cash.welche_konten_die_registerkasse_bei_bon_abschluss_je_zahlart_belasten_soll
+msgctxt "crm.cash.welche_konten_die_registerkasse_bei_bon_abschluss_je_zahlart_belasten_soll"
+msgid "Welche Konten die Registerkasse bei Bon-Abschluss je Zahlart belasten soll."
+msgstr "Which accounts the cash register should debit per payment type when a receipt is finalized."
+
+#. crm.cash.wenn_gesetzt_positionen_aus_dem_ausgangsbeleg_uebernehmen_gleiche_kassen_pipelin
+msgctxt "crm.cash.wenn_gesetzt_positionen_aus_dem_ausgangsbeleg_uebernehmen_gleiche_kassen_pipelin"
+msgid "Wenn gesetzt: Positionen aus dem Ausgangsbeleg übernehmen (gleiche Kassen-Pipeline)."
+msgstr "If set: take lines from the sales document (same cash-register pipeline)."
+
+#. crm.cash.werte_aus_der_letzten_verbindungspruefung_nur_test_umgebung
+msgctxt "crm.cash.werte_aus_der_letzten_verbindungspruefung_nur_test_umgebung"
+msgid "Werte aus der letzten Verbindungsprüfung (nur Test-Umgebung)."
+msgstr "Values from the last connection check (test environment only)."
+
+#. crm.cash.z_b_kaffee
+msgctxt "crm.cash.z_b_kaffee"
+msgid "z. B. Kaffee"
+msgstr "e.g. coffee"
+
+#. crm.cash.z_b_trace_belegnr_terminal
+msgctxt "crm.cash.z_b_trace_belegnr_terminal"
+msgid "z. B. Trace-/Belegnr. Terminal"
+msgstr "e.g. terminal trace/receipt no."
+
+#. crm.cash.zahlarten
+msgctxt "crm.cash.zahlarten"
+msgid "Zahlarten"
+msgstr "Payment types"
+
+#. crm.cash.zahlend
+msgctxt "crm.cash.zahlend"
+msgid "Zahlend"
+msgstr "Paying"
+
+#. crm.cash.zahlung_entfernen
+msgctxt "crm.cash.zahlung_entfernen"
+msgid "Zahlung entfernen"
+msgstr "Remove payment"
+
+#. crm.cash.zahlung_entfernt
+msgctxt "crm.cash.zahlung_entfernt"
+msgid "Zahlung entfernt."
+msgstr "Payment removed."
+
+#. crm.cash.zahlung_erfassen
+msgctxt "crm.cash.zahlung_erfassen"
+msgid "Zahlung erfassen"
+msgstr "Record payment"
+
+#. crm.cash.zahlung_erfasst
+msgctxt "crm.cash.zahlung_erfasst"
+msgid "Zahlung erfasst."
+msgstr "Payment recorded."
+
+#. crm.cash.zahlung_erfasst_bon_ist_zahlend
+msgctxt "crm.cash.zahlung_erfasst_bon_ist_zahlend"
+msgid "Zahlung erfasst — Bon ist zahlend."
+msgstr "Payment recorded — receipt is paying."
+
+#. crm.cash.zahlung_fehlt
+msgctxt "crm.cash.zahlung_fehlt"
+msgid "Zahlung fehlt."
+msgstr "Payment is missing."
+
+#. crm.cash.zahlung_gehoert_nicht_zu_diesem_bon
+msgctxt "crm.cash.zahlung_gehoert_nicht_zu_diesem_bon"
+msgid "Zahlung gehört nicht zu diesem Bon."
+msgstr "Payment does not belong to this receipt."
+
+#. crm.cash.zahlung_laeuft_positionen_sind_gesperrt
+msgctxt "crm.cash.zahlung_laeuft_positionen_sind_gesperrt"
+msgid "Zahlung läuft — Positionen sind gesperrt."
+msgstr "Payment in progress — lines are locked."
+
+#. crm.cash.zahlung_laeuft_positionen_sind_gesperrt_ohne_zahlungen_wird_der_bon_wieder_zum_e
+msgctxt "crm.cash.zahlung_laeuft_positionen_sind_gesperrt_ohne_zahlungen_wird_der_bon_wieder_zum_e"
+msgid "Zahlung läuft — Positionen sind gesperrt. Ohne Zahlungen wird der Bon wieder zum Entwurf."
+msgstr "Payment in progress — lines are locked. Without payments the receipt returns to draft."
+
+#. crm.cash.zahlung_speichern
+msgctxt "crm.cash.zahlung_speichern"
+msgid "Zahlung speichern"
+msgstr "Save payment"
+
+#. crm.cash.zahlungen
+msgctxt "crm.cash.zahlungen"
+msgid "Zahlungen"
+msgstr "Payments"
+
+#. crm.cash.zahlungen_nur_bei_entwurf_oder_waehrend_der_zahlung
+msgctxt "crm.cash.zahlungen_nur_bei_entwurf_oder_waehrend_der_zahlung"
+msgid "Zahlungen nur bei Entwurf oder während der Zahlung."
+msgstr "Payments only on draft or while paying."
+
+#. crm.cash.zahlungen_uebersteigen_den_bon_brutto
+msgctxt "crm.cash.zahlungen_uebersteigen_den_bon_brutto"
+msgid "Zahlungen übersteigen den Bon-Brutto."
+msgstr "Payments exceed the receipt gross."
+
+#. crm.cash.zahlungs_tabelle_fehlt_bitte_migrationen_ausfuehren
+msgctxt "crm.cash.zahlungs_tabelle_fehlt_bitte_migrationen_ausfuehren"
+msgid "Zahlungs-Tabelle fehlt — bitte Migrationen ausführen."
+msgstr "Payment table missing — please run migrations."
+
+#. crm.cash.zahlungsart
+msgctxt "crm.cash.zahlungsart"
+msgid "Zahlungsart *"
+msgstr "Payment type *"
+
+#. crm.cash.zahlungsbetrag_muss_groesser_als_0_sein
+msgctxt "crm.cash.zahlungsbetrag_muss_groesser_als_0_sein"
+msgid "Zahlungsbetrag muss größer als 0 sein."
+msgstr "Payment amount must be greater than 0."
+
+#. crm.cash.zeitraum_maximal_366_tage
+msgctxt "crm.cash.zeitraum_maximal_366_tage"
+msgid "Zeitraum maximal 366 Tage."
+msgstr "Period at most 366 days."
+
+#. crm.cash.zeitraum_ungueltig_bitte_von_bis_als_datum_angeben
+msgctxt "crm.cash.zeitraum_ungueltig_bitte_von_bis_als_datum_angeben"
+msgid "Zeitraum ungültig — bitte Von/Bis als Datum angeben."
+msgstr "Period invalid — please enter From/To as dates."
+
+#. crm.cash.zeitraum_ungueltig_bitte_von_und_bis_setzen
+msgctxt "crm.cash.zeitraum_ungueltig_bitte_von_und_bis_setzen"
+msgid "Zeitraum ungültig — bitte Von und Bis setzen."
+msgstr "Period invalid — please set From and To."
+
+#. crm.cash.zertifikat_bis
+msgctxt "crm.cash.zertifikat_bis"
+msgid "Zertifikat bis"
+msgstr "Certificate until"
+
+#. crm.cash.zertifikat_gueltig_bis
+msgctxt "crm.cash.zertifikat_gueltig_bis"
+msgid "Zertifikat gültig bis"
+msgstr "Certificate valid until"
+
+#. crm.cash.zip_herunterladen
+msgctxt "crm.cash.zip_herunterladen"
+msgid "ZIP herunterladen"
+msgstr "Download ZIP"
+
+#. crm.cash.zip_konnte_nicht_erstellt_werden
+msgctxt "crm.cash.zip_konnte_nicht_erstellt_werden"
+msgid "ZIP konnte nicht erstellt werden."
+msgstr "ZIP could not be created."
+
+#. crm.cash.zip_konnte_nicht_gelesen_werden
+msgctxt "crm.cash.zip_konnte_nicht_gelesen_werden"
+msgid "ZIP konnte nicht gelesen werden."
+msgstr "ZIP could not be read."
+
+#. crm.cash.zu_den_arbeits_bons
+msgctxt "crm.cash.zu_den_arbeits_bons"
+msgid "Zu den Arbeits-Bons"
+msgstr "To working receipts"
+
+#. crm.cash.zu_den_bons
+msgctxt "crm.cash.zu_den_bons"
+msgid "Zu den Bons"
+msgstr "To receipts"
+
+#. crm.cash.zu_den_kassen
+msgctxt "crm.cash.zu_den_kassen"
+msgid "Zu den Kassen"
+msgstr "To registers"
+
+#. crm.cash.zu_diesem_bon_existiert_bereits_ein_storno
+msgctxt "crm.cash.zu_diesem_bon_existiert_bereits_ein_storno"
+msgid "Zu diesem Bon existiert bereits ein Storno —"
+msgstr "A cancellation already exists for this receipt —"
+
+#. crm.cash.zuerst_mindestens_eine_position_erfassen
+msgctxt "crm.cash.zuerst_mindestens_eine_position_erfassen"
+msgid "Zuerst mindestens eine Position erfassen."
+msgstr "Record at least one line first."
+
+#. crm.cash.zuerst_positionen_erfassen_dann_zahlen
+msgctxt "crm.cash.zuerst_positionen_erfassen_dann_zahlen"
+msgid "Zuerst Positionen erfassen, dann zahlen."
+msgstr "Record lines first, then take payment."
+
+#. crm.cash.zuerst_tse_zuordnung_speichern
+msgctxt "crm.cash.zuerst_tse_zuordnung_speichern"
+msgid "Zuerst TSE-Zuordnung speichern."
+msgstr "Save the TSE assignment first."
+
+#. crm.cash.zugang
+msgctxt "crm.cash.zugang"
+msgid "Zugang"
+msgstr "Access"
+
+#. crm.cash.zugangsdaten_unvollstaendig_zuerst_speichern
+msgctxt "crm.cash.zugangsdaten_unvollstaendig_zuerst_speichern"
+msgid "Zugangsdaten unvollständig — zuerst speichern."
+msgstr "Access data incomplete — save first."
+
+#. crm.cash.zugangsdaten_vollstaendig_verbindung_kann_geprueft_werden
+msgctxt "crm.cash.zugangsdaten_vollstaendig_verbindung_kann_geprueft_werden"
+msgid "Zugangsdaten vollständig — Verbindung kann geprüft werden."
+msgstr "Access data complete — connection can be checked."
+
+#. crm.cash.zuletzt_geprueft
+msgctxt "crm.cash.zuletzt_geprueft"
+msgid "Zuletzt geprüft"
+msgstr "Last checked"
+
+#. crm.cash.zum_bon_journal
+msgctxt "crm.cash.zum_bon_journal"
+msgid "Zum Bon-Journal"
+msgstr "To receipt journal"
+
+#. crm.cash.zum_fibu_kassenbuch
+msgctxt "crm.cash.zum_fibu_kassenbuch"
+msgid "Zum FiBu-Kassenbuch"
+msgstr "To accounting cash book"
+
+#. crm.cash.zum_kassenbuch
+msgctxt "crm.cash.zum_kassenbuch"
+msgid "Zum Kassenbuch"
+msgstr "To cash book"
+
+#. crm.cash.zum_register_tagesabschluss
+msgctxt "crm.cash.zum_register_tagesabschluss"
+msgid "Zum Register-Tagesabschluss"
+msgstr "To register daily close"
+
+#. crm.cash.zum_speichern_ist_eine_funktionierende
+msgctxt "crm.cash.zum_speichern_ist_eine_funktionierende"
+msgid "Zum Speichern ist eine funktionierende"
+msgstr "Saving requires a working"
+
+#. crm.cash.zuordnen
+msgctxt "crm.cash.zuordnen"
+msgid "Zuordnen"
+msgstr "Assign"
+
+#. crm.cash.zuordnung_aktiv
+msgctxt "crm.cash.zuordnung_aktiv"
+msgid "Zuordnung aktiv"
+msgstr "Assignment active"
+
+#. crm.cash.zur_kasse
+msgctxt "crm.cash.zur_kasse"
+msgid "Zur Kasse"
+msgstr "To register"
+
+#. crm.cash.zur_tse_zuordnung
+msgctxt "crm.cash.zur_tse_zuordnung"
+msgid "Zur TSE-Zuordnung"
+msgstr "To TSE assignment"
+
+#. crm.cash.zur_tse_zuordnung_registerkasse
+msgctxt "crm.cash.zur_tse_zuordnung_registerkasse"
+msgid "Zur TSE-Zuordnung (Registerkasse)"
+msgstr "To TSE assignment (cash register)"
+
+#. crm.cash.zurueck_zu_den_kassen
+msgctxt "crm.cash.zurueck_zu_den_kassen"
+msgid "← Zurück zu den Kassen"
+msgstr "← Back to registers"
+
+#. crm.cash.zurueck_zur_bon_liste
+msgctxt "crm.cash.zurueck_zur_bon_liste"
+msgid "← Zurück zur Bon-Liste"
+msgstr "← Back to receipt list"
+
+#. crm.cash.zurueck_zur_liste
+msgctxt "crm.cash.zurueck_zur_liste"
+msgid "← Zurück zur Liste"
+msgstr "← Back to list"
+
+#. crm.cash.zurueck_zur_uebersicht
+msgctxt "crm.cash.zurueck_zur_uebersicht"
+msgid "← Zurück zur Übersicht"
+msgstr "← Back to overview"
+
 #. crm.catalog.fallback
 msgctxt "crm.catalog.fallback"
 msgid "Deutsch"

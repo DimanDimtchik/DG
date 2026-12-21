@@ -19,20 +19,20 @@ if (!in_array($status, ['all', 'active', 'inactive'], true)) {
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Filialen</h1>
-      <p class="dg-lead">Betriebsstätten der Registerkasse — Standort für Kassen und TSE.</p>
+      <h1 class="dg-page-title"><?= CashRegisterUiText::e('Filialen') ?></h1>
+      <p class="dg-lead"><?= CashRegisterUiText::e('Betriebsstätten der Registerkasse — Standort für Kassen und TSE.') ?></p>
     </div>
     <div class="dg-page-header__actions">
       <?php if ($canEdit && $dbConnected) : ?>
-        <a class="dg-button dg-button--primary" href="/app?page=registerkasse-filiale-form">Filiale anlegen</a>
+        <a class="dg-button dg-button--primary" href="/app?page=registerkasse-filiale-form"><?= CashRegisterUiText::e('Filiale anlegen') ?></a>
       <?php endif; ?>
     </div>
   </header>
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Datenbank nicht verbunden.
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a>
+      <?= CashRegisterUiText::e('Datenbank nicht verbunden.') ?>
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= CashRegisterUiText::e('Einstellungen → Datenbank') ?></a>
     </div>
   <?php endif; ?>
 
@@ -40,15 +40,15 @@ if (!in_array($status, ['all', 'active', 'inactive'], true)) {
     <input type="hidden" name="page" value="registerkasse-filialen">
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Status</span>
+        <span><?= CashRegisterUiText::e('Status') ?></span>
         <select name="status">
-          <option value="all"<?= $status === 'all' ? ' selected' : '' ?>>Alle</option>
-          <option value="active"<?= $status === 'active' ? ' selected' : '' ?>>Nur aktiv</option>
-          <option value="inactive"<?= $status === 'inactive' ? ' selected' : '' ?>>Nur inaktiv</option>
+          <option value="all"<?= $status === 'all' ? ' selected' : '' ?>><?= CashRegisterUiText::e('Alle') ?></option>
+          <option value="active"<?= $status === 'active' ? ' selected' : '' ?>><?= CashRegisterUiText::e('Nur aktiv') ?></option>
+          <option value="inactive"<?= $status === 'inactive' ? ' selected' : '' ?>><?= CashRegisterUiText::e('Nur inaktiv') ?></option>
         </select>
       </label>
       <div class="dg-field dg-field--actions">
-        <button type="submit" class="dg-button dg-button--primary">Anzeigen</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= CashRegisterUiText::e('Anzeigen') ?></button>
       </div>
     </div>
   </form>
@@ -58,10 +58,10 @@ if (!in_array($status, ['all', 'active', 'inactive'], true)) {
       <table class="dg-table">
         <thead>
           <tr>
-            <th>Kürzel</th>
-            <th>Name</th>
-            <th>Ort</th>
-            <th>Status</th>
+            <th><?= CashRegisterUiText::e('Kürzel') ?></th>
+            <th><?= CashRegisterUiText::e('Name') ?></th>
+            <th><?= CashRegisterUiText::e('Ort') ?></th>
+            <th><?= CashRegisterUiText::e('Status') ?></th>
             <th></th>
           </tr>
         </thead>
@@ -69,7 +69,7 @@ if (!in_array($status, ['all', 'active', 'inactive'], true)) {
           <?php if ($rows === []) : ?>
             <tr>
               <td colspan="5" class="dg-table__empty">
-                <?= $status === 'all' ? 'Noch keine Filialen.' : 'Keine Filialen für diesen Filter.' ?>
+                <?= $status === 'all' ? CashRegisterUiText::shown('Noch keine Filialen.') : CashRegisterUiText::shown('Keine Filialen für diesen Filter.') ?>
               </td>
             </tr>
           <?php else : ?>
@@ -85,13 +85,13 @@ if (!in_array($status, ['all', 'active', 'inactive'], true)) {
                 <td><?= View::escape($city !== '' ? $city : '—') ?></td>
                 <td>
                   <span class="dg-badge <?= $active ? 'dg-badge--ok' : 'dg-badge--muted' ?>">
-                    <?= $active ? 'Aktiv' : 'Inaktiv' ?>
+                    <?= $active ? CashRegisterUiText::shown('Aktiv') : CashRegisterUiText::shown('Inaktiv') ?>
                   </span>
                 </td>
                 <td class="dg-table__actions">
                   <div class="dg-table__actions-group">
                     <?php if ($canEdit && $lid > 0) : ?>
-                      <a class="dg-button dg-button--small" href="/app?page=registerkasse-filiale-form&amp;id=<?= $lid ?>">Bearbeiten</a>
+                      <a class="dg-button dg-button--small" href="/app?page=registerkasse-filiale-form&amp;id=<?= $lid ?>"><?= CashRegisterUiText::e('Bearbeiten') ?></a>
                     <?php endif; ?>
                   </div>
                 </td>
