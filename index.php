@@ -9091,6 +9091,69 @@ switch ($path) {
                 exit;
             }
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && (
+                isset($_POST['order_job_schedule_move_preview'])
+                || isset($_POST['order_job_schedule_move_confirm'])
+            )) {
+                $kind = (string) ($_POST['kind'] ?? '') === 'step' ? 'step' : 'job';
+                $stepId = (int) ($_POST['step_id'] ?? 0);
+                $start = (string) ($_POST['beginn'] ?? '');
+                $end = $kind === 'step'
+                    ? (string) ($_POST['ende'] ?? '')
+                    : (string) ($_POST['frist'] ?? '');
+                $moveQuery = $kind === 'step'
+                    ? '&verschieben=schritt&schritt_id=' . $stepId
+                    : '&verschieben=vorgang';
+                $formRedirect = '/app?page=auftrag&id=' . $orderJobId . $moveQuery
+                    . '&beginn=' . rawurlencode($start)
+                    . ($kind === 'step' ? '&ende=' : '&frist=') . rawurlencode($end);
+                $redirect = '/app?page=auftrag&id=' . $orderJobId;
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                } elseif (!OrderJobScheduleMoveService::moduleOn()) {
+                    Flash::set('error', 'Der Zeitplan ist ausgeschaltet.');
+                } elseif (isset($_POST['order_job_schedule_move_preview'])) {
+                    try {
+                        if ($kind === 'step') {
+                            OrderJobScheduleMoveService::previewStep($orderJobId, $stepId, $start, $end);
+                        } else {
+                            OrderJobScheduleMoveService::previewJob($orderJobId, $start, $end);
+                        }
+                        $redirect = $formRedirect . '&zeigen=1';
+                    } catch (Throwable $e) {
+                        Flash::set('error', $e->getMessage());
+                        $redirect = $formRedirect;
+                    }
+                } else {
+                    try {
+                        $confirmed = (string) ($_POST['schedule_move_confirmed'] ?? '') === '1';
+                        if ($kind === 'step') {
+                            OrderJobScheduleMoveService::confirmStep(
+                                $orderJobId,
+                                $stepId,
+                                $start,
+                                $end,
+                                $confirmed,
+                                (int) $user->id
+                            );
+                        } else {
+                            OrderJobScheduleMoveService::confirmJob(
+                                $orderJobId,
+                                $start,
+                                $end,
+                                $confirmed,
+                                (int) $user->id
+                            );
+                        }
+                        Flash::set('success', 'Balken verschoben.');
+                    } catch (Throwable $e) {
+                        Flash::set('error', $e->getMessage());
+                        $redirect = $formRedirect . '&zeigen=1';
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
+                exit;
+            }
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && (
                 isset($_POST['order_job_step_create'])
                 || isset($_POST['order_job_step_save'])
                 || isset($_POST['order_job_step_done'])
@@ -9523,6 +9586,58 @@ switch ($path) {
             exit;
         } elseif ($page === 'auftraege-zeitplan' && MenuRegistry::canAccess($user, 'auftraege-zeitplan')) {
             $orderScheduleOwnLocked = DepartmentAccess::moduleLevel($user, 'auftragsbearbeitung') === 'partial';
+            $scheduleFilterQuery = static function (array $source): string {
+                return 'von=' . rawurlencode((string) ($source['von'] ?? ''))
+                    . '&bis=' . rawurlencode((string) ($source['bis'] ?? ''))
+                    . '&massstab=' . rawurlencode((string) ($source['massstab'] ?? ''))
+                    . '&status=' . rawurlencode((string) ($source['status'] ?? ''))
+                    . '&verantwortlich=' . rawurlencode((string) ($source['verantwortlich'] ?? ''))
+                    . '&ueberfaellig=' . rawurlencode((string) ($source['ueberfaellig'] ?? ''));
+            };
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && (
+                isset($_POST['order_job_schedule_move_preview'])
+                || isset($_POST['order_job_schedule_move_confirm'])
+            )) {
+                $moveJobId = (int) ($_POST['id'] ?? 0);
+                $start = (string) ($_POST['beginn'] ?? '');
+                $due = (string) ($_POST['frist'] ?? '');
+                $base = '/app?page=auftraege-zeitplan&' . $scheduleFilterQuery($_POST);
+                $formRedirect = $base . '&verschieben=' . $moveJobId
+                    . '&beginn=' . rawurlencode($start)
+                    . '&frist=' . rawurlencode($due);
+                $redirect = $base;
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                } elseif (!OrderJobScheduleMoveService::moduleOn()) {
+                    Flash::set('error', 'Der Zeitplan ist ausgeschaltet.');
+                } elseif (!OrderJobScheduleMoveService::visibleTo($moveJobId, (int) $user->id, $orderScheduleOwnLocked)) {
+                    Flash::set('error', 'Auftrag nicht gefunden.');
+                } elseif (isset($_POST['order_job_schedule_move_preview'])) {
+                    try {
+                        OrderJobScheduleMoveService::previewJob($moveJobId, $start, $due);
+                        $redirect = $formRedirect . '&zeigen=1';
+                    } catch (Throwable $e) {
+                        Flash::set('error', $e->getMessage());
+                        $redirect = $formRedirect;
+                    }
+                } else {
+                    try {
+                        OrderJobScheduleMoveService::confirmJob(
+                            $moveJobId,
+                            $start,
+                            $due,
+                            (string) ($_POST['schedule_move_confirmed'] ?? '') === '1',
+                            (int) $user->id
+                        );
+                        Flash::set('success', 'Balken verschoben.');
+                    } catch (Throwable $e) {
+                        Flash::set('error', $e->getMessage());
+                        $redirect = $formRedirect . '&zeigen=1';
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
+                exit;
+            }
             OrderJobService::ensureMissingHeads((int) $user->id);
             $orderScheduleOverview = OrderJobScheduleService::overview([
                 'status' => (string) ($_GET['status'] ?? ''),
@@ -9534,6 +9649,21 @@ switch ($path) {
                 'to' => (string) ($_GET['bis'] ?? ''),
                 'scale' => (string) ($_GET['massstab'] ?? ''),
             ]);
+            $orderScheduleMove = null;
+            $moveJobId = (int) ($_GET['verschieben'] ?? 0);
+            if (
+                $moveJobId > 0
+                && OrderJobScheduleMoveService::visibleTo($moveJobId, (int) $user->id, $orderScheduleOwnLocked)
+            ) {
+                $orderScheduleMove = OrderJobScheduleMoveService::screen(
+                    $moveJobId,
+                    'job',
+                    0,
+                    (string) ($_GET['beginn'] ?? ''),
+                    (string) ($_GET['frist'] ?? ''),
+                    (string) ($_GET['zeigen'] ?? '') === '1'
+                );
+            }
             $contentTemplate = 'modules/auftraege-zeitplan';
             $title = 'Zeitplan';
             $currentPage = 'auftraege-zeitplan';

@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: zweites Auftragsprodukt · Scrum · MES/SPS · automatische Disposition · Ressourcenausgleich · kritischer Pfad · Basisplan · Druck/PDF · Kunden-Zeitplan · Abhängigkeit über zwei Aufträge · stilles Buchen · DATEV/ELSTER ändern.
 
-Stand: **2026-12-21** — **GT0 ✅** (Plan). **GT1 ✅** Schalter, Menü, Recht. **GT2 ✅** Schema Beginn, Schritte, Abhängigkeiten (`191_order_job_schedule.sql`). **GT3 ✅** Balken lesen und Vorgangsbalken setzen. **GT4 ✅** Übersicht mehrerer Vorgänge. **GT5 ✅** Schritte am Vorgang pflegen und als Balken zeigen. **GT6 ✅** Abhängigkeit Ende vor Anfang, Kreis ablehnen. **GT7 ✅** Meilenstein- und Einsatzmarken, nur lesen. Nächste ID: **GT8**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. Die Serie AB baut den Gantt nicht.
+Stand: **2026-12-21** — **GT0 ✅** (Plan). **GT1 ✅** Schalter, Menü, Recht. **GT2 ✅** Schema Beginn, Schritte, Abhängigkeiten (`191_order_job_schedule.sql`). **GT3 ✅** Balken lesen und Vorgangsbalken setzen. **GT4 ✅** Übersicht mehrerer Vorgänge. **GT5 ✅** Schritte am Vorgang pflegen und als Balken zeigen. **GT6 ✅** Abhängigkeit Ende vor Anfang, Kreis ablehnen. **GT7 ✅** Meilenstein- und Einsatzmarken, nur lesen. **GT8 ✅** Balken verschieben mit Bestätigung und Ereignis. Nächste ID: **GT9**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. Die Serie AB baut den Gantt nicht.
 
 ---
 
@@ -70,7 +70,7 @@ Der Zeitplan bucht nicht, ändert keinen Belegstatus und schreibt weder Lieferda
 | GT5 | [x] 2026-12-21 Schritte am Vorgang pflegen und als Balken zeigen |
 | GT6 | [x] 2026-12-21 Abhängigkeit Ende vor Anfang, Kreis ablehnen |
 | GT7 | [x] 2026-12-21 Meilenstein- und Einsatzmarken, nur lesen |
-| GT8 | [ ] Balken verschieben mit Bestätigung und Ereignis |
+| GT8 | [x] 2026-12-21 Balken verschieben mit Bestätigung und Ereignis |
 | GT9 | [ ] Closeout Docs + Smoke-Checkliste Mensch |
 
 Token: 🟢 Docs · 🟡 Service/UI · 🔴 Schema, Rechte, Datumsänderung
@@ -252,7 +252,8 @@ Dieser Text. Kein Code.
 - Vorgangsbalken und Schrittbalken verschieben, erst nach Bestätigung der neuen Tage. War nur eine Marke ohne Beginn gesetzt, setzt die Bestätigung Beginn und Frist.
 - Dieselben Prüfungen wie GT3 und GT6. Eine Kante, die danach brechen würde, lehnt das Verschieben ab.
 - Hinweis, wenn die verantwortliche Person am neuen Tag abwesend ist. Speichern bleibt erlaubt.
-- Selftest: Verschieben ändert weder `document_status` noch `delivery_date` und bucht nicht.
+- Selftest: `php bin/zeitplan-gt8-selftest.php`. Verschieben ändert weder `document_status` noch `delivery_date` und bucht nicht. Ohne Bestätigung bleiben die Tage. Eine Marke ohne Beginn setzt Beginn und Frist. Eine brechende Kante wird abgelehnt. Abwesenheit ist ein Hinweis.
+- Erledigt. Closeout folgt in GT9.
 
 ### GT9 — Closeout
 

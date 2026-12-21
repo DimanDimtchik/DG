@@ -10,6 +10,7 @@
  * @var array<string, mixed>|null $orderJobStepEdit
  * @var list<array<string, mixed>> $orderJobScheduleMarks
  * @var bool $orderJobCanOpenCalendar
+ * @var array<string, mixed>|null $orderJobScheduleMove
  * @var callable $fmtDate
  */
 $jobId = (int) ($jobId ?? 0);
@@ -19,6 +20,7 @@ $linkRows = is_array($orderJobStepLinks ?? null) ? $orderJobStepLinks : [];
 $edit = is_array($orderJobStepEdit ?? null) ? $orderJobStepEdit : null;
 $markRows = is_array($orderJobScheduleMarks ?? null) ? $orderJobScheduleMarks : [];
 $canOpenCalendar = !empty($orderJobCanOpenCalendar);
+$scheduleMove = is_array($orderJobScheduleMove ?? null) ? $orderJobScheduleMove : null;
 $showMarks = OrderJobScheduleMarkService::milestonesOn() || OrderJobScheduleMarkService::dispatchOn();
 $columns = is_array($chart['columns'] ?? null) ? $chart['columns'] : [];
 $chartRows = is_array($chart['rows'] ?? null) ? $chart['rows'] : [];
@@ -168,6 +170,13 @@ $colCount = count($columns);
                 'Ändern',
                 '/app?page=auftrag&id=' . $stepJobId . '&schritt=' . $stepId
             );
+            $shape = (string) ($row['shape'] ?? '');
+            if ($shape === 'bar' || $shape === 'marker') {
+                $html .= CrmDataTable::actionButton(
+                    'Verschieben',
+                    '/app?page=auftrag&id=' . $stepJobId . '&verschieben=schritt&schritt_id=' . $stepId
+                );
+            }
             $action = !empty($row['done']) ? 'order_job_step_reopen' : 'order_job_step_done';
             $label = !empty($row['done']) ? 'Wieder öffnen' : 'Fertig';
             $html .= '<form class="dg-form" method="post" action="/app?page=auftrag&amp;id=' . $stepJobId . '">'
@@ -189,6 +198,16 @@ $colCount = count($columns);
         }
     )->render();
   ?>
+
+  <?php if (is_array($scheduleMove) && (string) ($scheduleMove['kind'] ?? '') === 'step') : ?>
+    <?php View::partial('partials/auftrag-zeitplan-verschieben', [
+        'scheduleMove' => $scheduleMove,
+        'scheduleMoveAction' => '/app?page=auftrag&id=' . $jobId,
+        'scheduleMoveCancel' => '/app?page=auftrag&id=' . $jobId,
+        'scheduleMoveHidden' => [],
+        'fmtDate' => $fmtDate,
+    ]); ?>
+  <?php endif; ?>
 
   <?php if (is_array($edit)) : ?>
     <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>">

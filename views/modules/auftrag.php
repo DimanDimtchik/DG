@@ -82,6 +82,7 @@ $orderJobStepChart = null;
 $orderJobStepEdit = null;
 $orderJobStepLinks = [];
 $orderJobScheduleMarks = [];
+$orderJobScheduleMove = null;
 if ($showSchedule) {
     try {
         $orderJobSchedule = OrderJobScheduleService::readForJob($jobId);
@@ -106,6 +107,25 @@ if ($showSchedule) {
         $orderJobStepEdit = null;
         $orderJobStepLinks = [];
         $orderJobScheduleMarks = [];
+    }
+    $moveKind = (string) ($_GET['verschieben'] ?? '');
+    if ($moveKind === 'vorgang' || $moveKind === 'schritt') {
+        $moveStepId = $moveKind === 'schritt' ? (int) ($_GET['schritt_id'] ?? 0) : 0;
+        $moveEnd = $moveKind === 'schritt'
+            ? (string) ($_GET['ende'] ?? '')
+            : (string) ($_GET['frist'] ?? '');
+        try {
+            $orderJobScheduleMove = OrderJobScheduleMoveService::screen(
+                $jobId,
+                $moveKind === 'schritt' ? 'step' : 'job',
+                $moveStepId,
+                (string) ($_GET['beginn'] ?? ''),
+                $moveEnd,
+                (string) ($_GET['zeigen'] ?? '') === '1'
+            );
+        } catch (Throwable) {
+            $orderJobScheduleMove = null;
+        }
     }
 }
 $showMilestones = $file !== [] && $jobId > 0 && OrderJobMilestoneService::moduleOn();
@@ -224,10 +244,22 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
               <p class="dg-field-hint">Ohne eigene Frist gilt das Lieferdatum des Kopfbelegs. Leere Felder bleiben leer.</p>
               <div class="dg-form-actions">
                 <button type="submit" class="dg-button dg-button--primary">Zeitraum speichern</button>
+                <?php if (in_array((string) ($orderJobSchedule['shape'] ?? ''), ['bar', 'marker'], true)) : ?>
+                  <a class="dg-button" href="/app?page=auftrag&amp;id=<?= $jobId ?>&amp;verschieben=vorgang">Balken verschieben</a>
+                <?php endif; ?>
               </div>
             </form>
           <?php endif; ?>
         </section>
+        <?php if (is_array($orderJobScheduleMove) && (string) ($orderJobScheduleMove['kind'] ?? '') === 'job') : ?>
+          <?php View::partial('partials/auftrag-zeitplan-verschieben', [
+              'scheduleMove' => $orderJobScheduleMove,
+              'scheduleMoveAction' => '/app?page=auftrag&id=' . $jobId,
+              'scheduleMoveCancel' => '/app?page=auftrag&id=' . $jobId,
+              'scheduleMoveHidden' => [],
+              'fmtDate' => $fmtDate,
+          ]); ?>
+        <?php endif; ?>
         <?php View::partial('partials/auftrag-zeitplan-schritte', [
             'jobId' => $jobId,
             'orderJobStepChart' => $orderJobStepChart,
@@ -236,6 +268,7 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
             'orderJobStepEdit' => $orderJobStepEdit,
             'orderJobScheduleMarks' => $orderJobScheduleMarks,
             'orderJobCanOpenCalendar' => $orderJobCanOpenCalendar,
+            'orderJobScheduleMove' => $orderJobScheduleMove,
             'fmtDate' => $fmtDate,
         ]); ?>
       <?php endif; ?>
