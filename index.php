@@ -9221,8 +9221,55 @@ switch ($path) {
                 header('Location: ' . $redirect, true, 302);
                 exit;
             }
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_customer_token_save'])) {
+                $redirect = '/app?page=auftrag&id=' . $orderJobId;
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                } elseif (!OrderJobCustomerTokenService::canManage($user)) {
+                    Flash::set('error', 'Den Kundenstand darf nur anlegen, wer das volle Recht hat.');
+                } else {
+                    try {
+                        $createdToken = OrderJobCustomerTokenService::create(
+                            $orderJobId,
+                            (string) ($_POST['customer_token_expires'] ?? ''),
+                            (int) $user->id
+                        );
+                        OrderJobCustomerTokenService::rememberOnce(
+                            $orderJobId,
+                            (string) ($createdToken['token'] ?? '')
+                        );
+                        Flash::set('success', 'Schlüssel angelegt. Er steht nur jetzt auf dieser Seite.');
+                    } catch (Throwable $e) {
+                        Flash::set('error', $e->getMessage());
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
+                exit;
+            }
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_customer_token_revoke'])) {
+                $redirect = '/app?page=auftrag&id=' . $orderJobId;
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                } elseif (!OrderJobCustomerTokenService::canManage($user)) {
+                    Flash::set('error', 'Den Kundenstand darf nur widerrufen, wer das volle Recht hat.');
+                } else {
+                    try {
+                        OrderJobCustomerTokenService::revoke(
+                            $orderJobId,
+                            (int) ($_POST['customer_token_id'] ?? 0),
+                            (int) $user->id
+                        );
+                        Flash::set('success', 'Schlüssel widerrufen.');
+                    } catch (Throwable $e) {
+                        Flash::set('error', $e->getMessage());
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
+                exit;
+            }
             $orderJobCanOpenVoucher = MenuRegistry::canAccess($user, 'buchhaltung-beleg-form');
             $orderJobCanOpenContact = MenuRegistry::canAccess($user, 'kontakte');
+            $orderJobCustomerTokenOnce = OrderJobCustomerTokenService::pullOnce($orderJobId);
             $contentTemplate = 'modules/auftrag';
             $title = 'Auftrag';
             $currentPage = 'auftrag';
@@ -14954,6 +15001,10 @@ switch ($path) {
         $orderJobOwnOnly = $orderJobOwnOnly ?? false;
         $orderJobOwnLocked = $orderJobOwnLocked ?? false;
         $orderJobBoardColumns = $orderJobBoardColumns ?? OrderFulfillmentSettings::BOARD_COLUMN_KEYS;
+        $orderJobFile = $orderJobFile ?? null;
+        $orderJobCanOpenVoucher = $orderJobCanOpenVoucher ?? false;
+        $orderJobCanOpenContact = $orderJobCanOpenContact ?? false;
+        $orderJobCustomerTokenOnce = $orderJobCustomerTokenOnce ?? '';
         $orderPipelineList = $orderPipelineList ?? [];
         $orderPipelineFilter = $orderPipelineFilter ?? '';
         $orderPipelineCanOpenVoucher = $orderPipelineCanOpenVoucher ?? false;
@@ -15515,6 +15566,10 @@ switch ($path) {
             'orderJobOwnOnly',
             'orderJobOwnLocked',
             'orderJobBoardColumns',
+            'orderJobFile',
+            'orderJobCanOpenVoucher',
+            'orderJobCanOpenContact',
+            'orderJobCustomerTokenOnce',
             'payrollEmployerForm',
             'chartOfAccountsConfig',
             'chartAccountCount',

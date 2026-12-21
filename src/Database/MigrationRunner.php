@@ -465,6 +465,12 @@ final class MigrationRunner
                 && self::columnExists($pdo, 'dg_order_job_milestones', 'is_reached')
                 && self::columnExists($pdo, 'dg_order_job_milestones', 'reached_at')
                 && self::columnExists($pdo, 'dg_order_job_milestones', 'reached_by'),
+            '183_order_job_customer_tokens.sql' => self::tableExists($pdo, 'dg_order_job_customer_tokens')
+                && self::columnExists($pdo, 'dg_order_job_customer_tokens', 'job_id')
+                && self::columnExists($pdo, 'dg_order_job_customer_tokens', 'token_hash')
+                && self::columnExists($pdo, 'dg_order_job_customer_tokens', 'expires_at')
+                && self::columnExists($pdo, 'dg_order_job_customer_tokens', 'revoked_at')
+                && self::columnExists($pdo, 'dg_order_job_customer_tokens', 'revoked_by'),
             default => false,
         };
     }
@@ -650,6 +656,7 @@ final class MigrationRunner
             '180_order_job_snapshots.sql' => true,
             '181_order_job_acceptance.sql' => true,
             '182_order_job_milestones.sql' => true,
+            '183_order_job_customer_tokens.sql' => true,
         ];
     }
 

@@ -1,10 +1,11 @@
 <?php
 /**
- * Akte der Auftragsbearbeitung. Standwechsel, Historie, Einsatz, Stunden, Material, Einsatzmittel, Abnahme, Meilensteine, Arbeitsplatz, Rezeptur-Snapshot, Linienstatus und Umsatz. Kein Belegformular. Abwesenheit am Einsatztag ist ein Hinweis.
+ * Akte der Auftragsbearbeitung. Standwechsel, Historie, Einsatz, Stunden, Material, Einsatzmittel, Abnahme, Meilensteine, Arbeitsplatz, Rezeptur-Snapshot, Linienstatus, Kundenstand und Umsatz. Kein Belegformular. Abwesenheit am Einsatztag ist ein Hinweis.
  *
  * @var array<string, mixed>|null $orderJobFile
  * @var bool $orderJobCanOpenVoucher
  * @var bool $orderJobCanOpenContact
+ * @var string $orderJobCustomerTokenOnce
  * @var array{type: string, message: string}|null $flash
  * @var bool $dbConnected
  * @var User|null $user
@@ -70,6 +71,10 @@ $orderJobCanOpenRecipe = $orderJobUser instanceof User && MenuRegistry::canAcces
 $showProductionLines = $file !== [] && $jobId > 0 && OrderJobProductionService::linesVisible();
 $orderJobLineRows = $showProductionLines ? OrderJobProductionService::listLinesForJob($jobId) : [];
 $orderJobCanOpenLine = $orderJobUser instanceof User && MenuRegistry::canAccess($orderJobUser, 'rezeptur-fliesslinien');
+$showCustomerStatus = $file !== [] && $jobId > 0 && OrderJobCustomerTokenService::canManage($orderJobUser);
+$orderJobCustomerTokenRows = $showCustomerStatus ? OrderJobCustomerTokenService::listForJob($jobId) : [];
+$customerTokenOnce = $showCustomerStatus ? trim((string) ($orderJobCustomerTokenOnce ?? '')) : '';
+$customerTokenDefaultExpiry = date('Y-m-d', strtotime('+30 days') ?: time());
 $showMilestones = $file !== [] && $jobId > 0 && OrderJobMilestoneService::moduleOn();
 $orderJobMilestoneRows = $showMilestones ? OrderJobMilestoneService::listForJob($jobId) : [];
 $orderJobMilestoneBilling = $showMilestones
@@ -1101,6 +1106,84 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
             <p class="dg-field-hint">Der Meilenstein bleibt am Auftrag und legt keinen Beleg an.</p>
             <div class="dg-form-actions">
               <button type="submit" class="dg-button dg-button--primary">Meilenstein speichern</button>
+            </div>
+          </form>
+        </section>
+      <?php endif; ?>
+
+      <?php if ($showCustomerStatus) : ?>
+        <?php $customerTokenJobId = $jobId; ?>
+        <section class="dg-panel">
+          <h2 class="dg-subsection-title">Kundenstand</h2>
+          <p class="dg-field-hint">Der Schlüssel gilt bis zum Ende des gewählten Tages. Er wird nur einmal angezeigt. Widerruf beendet ihn sofort. Es gibt noch keinen öffentlichen Link.</p>
+          <?php if ($customerTokenOnce !== '') : ?>
+            <div class="dg-panel dg-panel--notice">
+              <p>Schlüssel, nur dieses eine Mal:</p>
+              <p class="dg-readonly"><?= View::escape($customerTokenOnce) ?></p>
+              <p class="dg-field-hint">Danach ist der Schlüssel nicht mehr lesbar. Bei Verlust einen neuen anlegen und den alten widerrufen.</p>
+            </div>
+          <?php endif; ?>
+          <?php
+            CrmDataTable::make(
+                [
+                    [
+                        'key' => 'expires_date',
+                        'label' => 'Ablauf',
+                        'cell' => static function (array $row) use ($fmtDate): string {
+                            $expires = trim((string) ($row['expires_date'] ?? ''));
+
+                            return View::escape($expires !== '' ? $fmtDate($expires) : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'status_label',
+                        'label' => 'Stand',
+                        'cell' => static function (array $row): string {
+                            return View::escape((string) ($row['status_label'] ?? '—'));
+                        },
+                    ],
+                    [
+                        'key' => 'created_at',
+                        'label' => 'Angelegt',
+                        'cell' => static function (array $row) use ($fmtDateTime): string {
+                            $created = trim((string) ($row['created_at'] ?? ''));
+
+                            return View::escape($created !== '' ? $fmtDateTime($created) : '—');
+                        },
+                    ],
+                ],
+                $orderJobCustomerTokenRows,
+                null,
+                'Noch kein Schlüssel an diesem Auftrag.',
+                false,
+                static function (array $row) use ($customerTokenJobId): string {
+                    if (empty($row['can_revoke'])) {
+                        return '<span class="dg-muted">Widerrufen</span>';
+                    }
+
+                    return '<form class="dg-form" method="post" action="/app?page=auftrag&amp;id=' . $customerTokenJobId . '">'
+                        . '<input type="hidden" name="_csrf" value="' . View::escape(Csrf::token()) . '">'
+                        . '<input type="hidden" name="id" value="' . $customerTokenJobId . '">'
+                        . '<input type="hidden" name="customer_token_id" value="' . (int) ($row['id'] ?? 0) . '">'
+                        . '<input type="hidden" name="order_job_customer_token_revoke" value="1">'
+                        . '<button type="submit" class="dg-button dg-button--small">Widerrufen</button>'
+                        . '</form>';
+                }
+            )->render();
+          ?>
+          <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>">
+            <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+            <input type="hidden" name="id" value="<?= $jobId ?>">
+            <input type="hidden" name="order_job_customer_token_save" value="1">
+            <div class="dg-form-grid">
+              <label class="dg-field">
+                <span>Ablaufdatum</span>
+                <input type="date" name="customer_token_expires" value="<?= View::escape($customerTokenDefaultExpiry) ?>" required>
+              </label>
+            </div>
+            <p class="dg-field-hint">Der Schlüssel bleibt am Auftrag. Gespeichert wird nur die Prüfsumme.</p>
+            <div class="dg-form-actions">
+              <button type="submit" class="dg-button dg-button--primary">Schlüssel anlegen</button>
             </div>
           </form>
         </section>
