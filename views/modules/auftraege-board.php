@@ -72,9 +72,14 @@ CrmAppScreen::make(
                     $customer = trim((string) ($row['customer'] ?? ''));
                     $owner = trim((string) ($row['owner'] ?? ''));
                     $title = trim((string) ($row['title'] ?? ''));
+                    $fromStatus = (string) ($row['fulfillment_status'] ?? '');
                     $nextStatuses = $jobId > 0
-                        ? OrderJobService::nextStatusLabels((string) ($row['fulfillment_status'] ?? ''))
+                        ? OrderJobService::nextStatusLabels($fromStatus)
                         : [];
+                    $acceptanceBlocksChange = $jobId > 0 && OrderJobService::acceptanceBlocksChange($jobId);
+                    if ($jobId > 0) {
+                        $nextStatuses = OrderJobService::nextStatusLabelsForJob($jobId, $fromStatus);
+                    }
                   ?>
             <article class="dg-panel dg-panel--nested">
               <p><strong><?= View::escape($number !== '' ? $number : '—') ?></strong></p>
@@ -90,6 +95,9 @@ CrmAppScreen::make(
               <div class="dg-btn-row">
                 <a class="dg-button dg-button--small" href="/app?page=auftrag&amp;id=<?= $jobId ?>">Öffnen</a>
               </div>
+                  <?php endif; ?>
+                  <?php if ($acceptanceBlocksChange) : ?>
+              <p class="dg-field-hint dg-field-hint--warn"><?= View::escape(OrderJobService::acceptanceBlockMessage()) ?> Abbruch bleibt möglich.</p>
                   <?php endif; ?>
                   <?php if ($jobId > 0 && $nextStatuses !== []) : ?>
               <form class="dg-form" method="post" action="/app?page=auftraege-board">

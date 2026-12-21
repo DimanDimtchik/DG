@@ -214,6 +214,52 @@ Database::pdo()->exec(
         created_by INTEGER NULL
     )'
 );
+Database::pdo()->exec(
+    'CREATE TABLE dg_order_job_acceptance_photos (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        item_id INTEGER NOT NULL,
+        original_name TEXT NOT NULL,
+        stored_path TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        created_by INTEGER NULL
+    )'
+);
+
+function ab16cSatisfyRequired(int $passageId): void
+{
+    $stmt = Database::pdo()->prepare(
+        'SELECT id FROM dg_order_job_acceptance_items WHERE passage_id = :passage AND is_required = 1'
+    );
+    $stmt->execute(['passage' => $passageId]);
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        if (!is_array($row)) {
+            continue;
+        }
+        $itemId = (int) ($row['id'] ?? 0);
+        if ($itemId < 1) {
+            continue;
+        }
+        Database::pdo()->prepare(
+            'UPDATE dg_order_job_acceptance_items
+             SET is_fulfilled = 1, fulfilled_at = CURRENT_TIMESTAMP
+             WHERE id = :id'
+        )->execute(['id' => $itemId]);
+        $count = Database::pdo()->prepare(
+            'SELECT COUNT(*) FROM dg_order_job_acceptance_photos WHERE item_id = :item'
+        );
+        $count->execute(['item' => $itemId]);
+        if ((int) $count->fetchColumn() < 1) {
+            Database::pdo()->prepare(
+                'INSERT INTO dg_order_job_acceptance_photos (item_id, original_name, stored_path)
+                 VALUES (:item, :name, :path)'
+            )->execute([
+                'item' => $itemId,
+                'name' => 'nachweis.png',
+                'path' => 'order-jobs/selftest/' . $itemId . '.png',
+            ]);
+        }
+    }
+}
 
 Database::pdo()->exec(
     "INSERT INTO dg_contacts (id, company_name) VALUES (11, 'Kunde Nord')"
@@ -287,6 +333,7 @@ $passageCount = (int) Database::pdo()->query(
 )->fetchColumn();
 assertAb16c($passageCount === 1, 'Erneutes Lesen beginnt keinen zweiten Durchgang');
 
+ab16cSatisfyRequired($openId);
 $changed = OrderJobService::changeStatus($jobId, 'planned', 7);
 assertAb16c(($changed['fulfillment_status'] ?? '') === 'planned', 'Standwechsel bleibt möglich');
 $voucherStatus = (string) Database::pdo()->query(
@@ -334,12 +381,13 @@ assertAb16c(
     (string) Database::pdo()->query(
         'SELECT fulfillment_status FROM dg_order_jobs WHERE id = ' . $jobId
     )->fetchColumn() === 'done',
-    'Offene Pflicht sperrt den Wechsel noch nicht'
+    'Standwechsel nach Fertig ist gespeichert'
 );
 
 $doneManual = OrderJobAcceptanceService::addManual($jobId, 'Zusatz am fertigen Stand', 7);
 assertAb16c(($doneManual['label'] ?? '') === 'Zusatz am fertigen Stand', 'Zusatz geht auch am Stand Fertig');
 
+ab16cSatisfyRequired($doneId);
 OrderJobService::changeStatus($jobId, 'in_progress', 7);
 OrderJobService::changeStatus($jobId, 'done', 7);
 $doneAgain = ab16cOpenPassageId($jobId);
