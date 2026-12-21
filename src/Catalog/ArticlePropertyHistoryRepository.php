@@ -19,6 +19,12 @@ final class ArticlePropertyHistoryRepository
         'track_lot',
         'track_serial',
         'track_expiry',
+        'class_system',
+        'class_code',
+        'class_label',
+        'hs_code',
+        'origin_country',
+        'manufacturer_sku',
     ];
 
     public static function ensureReady(): void
@@ -49,11 +55,12 @@ final class ArticlePropertyHistoryRepository
      */
     public static function auditorHint(): string
     {
-        return 'Änderungen an dynamischen Merkmalen und bewertungsrelevanten Rollen '
-            . '(Lager führen, Anlagevermögen, AfA-Hinweis/Nutzungsdauer) werden append-only '
+        return 'Änderungen an dynamischen Merkmalen, bewertungsrelevanten Rollen '
+            . '(Lager führen, Anlagevermögen, AfA-Hinweis/Nutzungsdauer) und der Kennung '
+            . '(Klassifikation, Zolltarifnummer, Ursprungsland, Herstellernummer) werden append-only '
             . 'in dg_article_property_history protokolliert (wer/wann/alt/neu). '
             . 'Die Historie ersetzt keine Belegkette und keine Bestandsbewegungen '
-            . '(dg_stock_movements). Merkmale bleiben Stammdaten ohne stille Buchung.';
+            . '(dg_stock_movements). Merkmale und Kennung bleiben Stammdaten ohne stille Buchung.';
     }
 
     /**

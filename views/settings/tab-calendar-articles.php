@@ -752,6 +752,12 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                           'track_lot' => !empty($article['track_lot']) ? 1 : 0,
                           'track_serial' => !empty($article['track_serial']) ? 1 : 0,
                           'track_expiry' => !empty($article['track_expiry']) ? 1 : 0,
+                          'class_system' => (string) ($article['class_system'] ?? ''),
+                          'class_code' => (string) ($article['class_code'] ?? ''),
+                          'class_label' => (string) ($article['class_label'] ?? ''),
+                          'hs_code' => (string) ($article['hs_code'] ?? ''),
+                          'origin_country' => (string) ($article['origin_country'] ?? ''),
+                          'manufacturer_sku' => (string) ($article['manufacturer_sku'] ?? ''),
                           'stock_lots' => $article['stock_lots'] ?? [],
                           'is_fixed_asset' => !empty($article['is_fixed_asset']) ? 1 : 0,
                           'fixed_asset_afa_preset' => (string) ($article['fixed_asset_afa_preset'] ?? ''),
@@ -894,6 +900,47 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
         <span>Garantie-/Gewährleistungsbeschreibung</span>
         <textarea name="warranty_text" id="dg_article_warranty_text" rows="2" placeholder="Was und wie lange gilt — für Reklamation sofort sichtbar"<?= !$dbConnected ? ' disabled' : '' ?>></textarea>
       </label>
+      <div class="dg-field dg-field--wide" id="dg_article_kennung_fields">
+        <fieldset class="dg-fieldset">
+          <legend>Klassifikation</legend>
+          <p class="dg-field-hint">Optional. Stammdaten, keine Zollanmeldung. Ersetzt weder GTIN noch Lieferantennummer.</p>
+          <div class="dg-form-grid">
+            <label class="dg-field">
+              <span>Klassifikationssystem</span>
+              <select name="class_system" id="dg_article_class_system"<?= !$dbConnected ? ' disabled' : '' ?>>
+                <option value="">— keine —</option>
+                <option value="gpc">GS1 GPC</option>
+                <option value="unspsc">UNSPSC</option>
+                <option value="etim">ETIM</option>
+                <option value="eclass">eCl@ss</option>
+                <option value="schema">Schema.org</option>
+                <option value="eigen">Eigene Klassifikation</option>
+              </select>
+            </label>
+            <label class="dg-field">
+              <span>Klassifikationscode</span>
+              <input type="text" name="class_code" id="dg_article_class_code" maxlength="64"<?= !$dbConnected ? ' disabled' : '' ?>>
+            </label>
+            <label class="dg-field dg-field--wide">
+              <span>Klassifikationsbezeichnung</span>
+              <input type="text" name="class_label" id="dg_article_class_label" maxlength="191"<?= !$dbConnected ? ' disabled' : '' ?>>
+            </label>
+            <label class="dg-field">
+              <span>Zolltarifnummer</span>
+              <input type="text" name="hs_code" id="dg_article_hs_code" maxlength="16"<?= !$dbConnected ? ' disabled' : '' ?>>
+            </label>
+            <label class="dg-field">
+              <span>Ursprungsland</span>
+              <input type="text" name="origin_country" id="dg_article_origin_country" maxlength="2" placeholder="z. B. DE"<?= !$dbConnected ? ' disabled' : '' ?>>
+              <small class="dg-field-hint">Zwei Buchstaben, leer erlaubt.</small>
+            </label>
+            <label class="dg-field">
+              <span>Herstellernummer</span>
+              <input type="text" name="manufacturer_sku" id="dg_article_manufacturer_sku" maxlength="64"<?= !$dbConnected ? ' disabled' : '' ?>>
+            </label>
+          </div>
+        </fieldset>
+      </div>
       <label class="dg-field dg-field--checkbox">
         <span><input type="checkbox" name="is_active" id="dg_article_active" value="1" checked<?= !$dbConnected ? ' disabled' : '' ?>> Eintrag ist aktiv</span>
       </label>

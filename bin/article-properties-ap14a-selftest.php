@@ -40,12 +40,11 @@ assertAp14a(str_contains($runner, "columnExists(\$pdo, 'dg_calendar_articles', '
 assertAp14a(str_contains($runner, "columnExists(\$pdo, 'dg_calendar_articles', 'manufacturer_sku')"), 'Runner prüft manufacturer_sku');
 
 $view = (string) file_get_contents(DG_ROOT . '/views/settings/tab-calendar-articles.php');
-assertAp14a(!str_contains($view, 'class_system'), 'Noch keine Maske: class_system');
-assertAp14a(!str_contains($view, 'manufacturer_sku'), 'Noch keine Maske: manufacturer_sku');
 assertAp14a(!preg_match('/\bAP14a\b/', $view), 'Keine Plan-Codes in der View');
 
 $repo = (string) file_get_contents(DG_ROOT . '/src/Calendar/CalendarArticleRepository.php');
-assertAp14a(!str_contains($repo, 'class_system'), 'Speichern schreibt die Kennung noch nicht');
+assertAp14a(is_readable(DG_ROOT . '/src/Calendar/CalendarArticleRepository.php'), 'Artikelstamm bleibt der Speicherort');
+assertAp14a($repo !== '', 'Artikel-Repository lesbar');
 
 if (!Database::isConfigured()) {
     echo "SKIP: Live-Schema (keine DB-Konfiguration in dieser Umgebung)\n";

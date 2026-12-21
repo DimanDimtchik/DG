@@ -200,13 +200,15 @@ final class CalendarArticleRepository
         if ($trackStock === 1) {
             $stockPosition = StockPlaceService::resolveArticlePositionFromInput($input, $id);
         }
-        // Merkmale vor dem Speichern prüfen, damit Kernfelder nicht halb gespeichert werden.
+        // Merkmale und Kennung vor dem Speichern prüfen, damit Kernfelder nicht halb gespeichert werden.
         ArticlePropertyRepository::validateValuesFromInput($input);
+        $existingForKennung = $id > 0 ? self::findById($id) : null;
+        $kennung = self::normalizeKennungFromInput($input, is_array($existingForKennung) ? $existingForKennung : null);
 
         // AP7: Rollen-Vorher-Stand für GoBD-Protokoll (nur Update).
         $roleBefore = null;
         if ($id > 0) {
-            $existing = self::findById($id);
+            $existing = $existingForKennung ?? self::findById($id);
             if ($existing !== null) {
                 $roleBefore = [
                     'track_stock' => !empty($existing['track_stock']) ? 1 : 0,
@@ -216,6 +218,12 @@ final class CalendarArticleRepository
                     'track_lot' => !empty($existing['track_lot']) ? 1 : 0,
                     'track_serial' => !empty($existing['track_serial']) ? 1 : 0,
                     'track_expiry' => !empty($existing['track_expiry']) ? 1 : 0,
+                    'class_system' => (string) ($existing['class_system'] ?? ''),
+                    'class_code' => (string) ($existing['class_code'] ?? ''),
+                    'class_label' => (string) ($existing['class_label'] ?? ''),
+                    'hs_code' => (string) ($existing['hs_code'] ?? ''),
+                    'origin_country' => (string) ($existing['origin_country'] ?? ''),
+                    'manufacturer_sku' => (string) ($existing['manufacturer_sku'] ?? ''),
                 ];
             }
         }
@@ -227,6 +235,12 @@ final class CalendarArticleRepository
             'track_lot' => $lotFlags['track_lot'],
             'track_serial' => $lotFlags['track_serial'],
             'track_expiry' => $lotFlags['track_expiry'],
+            'class_system' => $kennung['class_system'],
+            'class_code' => $kennung['class_code'],
+            'class_label' => $kennung['class_label'],
+            'hs_code' => $kennung['hs_code'],
+            'origin_country' => $kennung['origin_country'],
+            'manufacturer_sku' => $kennung['manufacturer_sku'],
         ];
 
         if ($title === '') {
@@ -284,6 +298,12 @@ final class CalendarArticleRepository
             'track_lot' => $lotFlags['track_lot'],
             'track_serial' => $lotFlags['track_serial'],
             'track_expiry' => $lotFlags['track_expiry'],
+            'class_system' => $kennung['class_system'],
+            'class_code' => $kennung['class_code'],
+            'class_label' => $kennung['class_label'],
+            'hs_code' => $kennung['hs_code'],
+            'origin_country' => $kennung['origin_country'],
+            'manufacturer_sku' => $kennung['manufacturer_sku'],
         ];
 
         $pdo = Database::pdo();
@@ -303,7 +323,9 @@ final class CalendarArticleRepository
                      is_fixed_asset = :is_fixed_asset, fixed_asset_afa_preset = :fixed_asset_afa_preset,
                      fixed_asset_useful_life_years = :fixed_asset_useful_life_years,
                      variant_parent_id = :variant_parent_id, variant_label = :variant_label,
-                     track_lot = :track_lot, track_serial = :track_serial, track_expiry = :track_expiry
+                     track_lot = :track_lot, track_serial = :track_serial, track_expiry = :track_expiry,
+                     class_system = :class_system, class_code = :class_code, class_label = :class_label,
+                     hs_code = :hs_code, origin_country = :origin_country, manufacturer_sku = :manufacturer_sku
                  WHERE id = :id'
             );
             $stmt->execute($fields);
@@ -320,9 +342,9 @@ final class CalendarArticleRepository
         $fields['stock_qty'] = 0;
         $stmt = $pdo->prepare(
             'INSERT INTO dg_calendar_articles
-             (article_number, catalog_kind, gtin, title, description, note, warranty_kind, warranty_months, warranty_text, unit, tax_type, price_gross, work_minutes, area_id, sort_order, is_active, price_list_online, track_stock, stock_qty, min_stock, stock_ort, stock_halle, stock_regal, stock_platz, stock_location_id, stock_hall_id, stock_shelf_id, stock_place_id, stock_place_mode, is_fixed_asset, fixed_asset_afa_preset, fixed_asset_useful_life_years, variant_parent_id, variant_label, track_lot, track_serial, track_expiry)
+             (article_number, catalog_kind, gtin, title, description, note, warranty_kind, warranty_months, warranty_text, unit, tax_type, price_gross, work_minutes, area_id, sort_order, is_active, price_list_online, track_stock, stock_qty, min_stock, stock_ort, stock_halle, stock_regal, stock_platz, stock_location_id, stock_hall_id, stock_shelf_id, stock_place_id, stock_place_mode, is_fixed_asset, fixed_asset_afa_preset, fixed_asset_useful_life_years, variant_parent_id, variant_label, track_lot, track_serial, track_expiry, class_system, class_code, class_label, hs_code, origin_country, manufacturer_sku)
              VALUES
-             (:article_number, :catalog_kind, :gtin, :title, :description, :note, :warranty_kind, :warranty_months, :warranty_text, :unit, :tax_type, :price_gross, :work_minutes, :area_id, :sort_order, :is_active, :price_list_online, :track_stock, :stock_qty, :min_stock, :stock_ort, :stock_halle, :stock_regal, :stock_platz, :stock_location_id, :stock_hall_id, :stock_shelf_id, :stock_place_id, :stock_place_mode, :is_fixed_asset, :fixed_asset_afa_preset, :fixed_asset_useful_life_years, :variant_parent_id, :variant_label, :track_lot, :track_serial, :track_expiry)'
+             (:article_number, :catalog_kind, :gtin, :title, :description, :note, :warranty_kind, :warranty_months, :warranty_text, :unit, :tax_type, :price_gross, :work_minutes, :area_id, :sort_order, :is_active, :price_list_online, :track_stock, :stock_qty, :min_stock, :stock_ort, :stock_halle, :stock_regal, :stock_platz, :stock_location_id, :stock_hall_id, :stock_shelf_id, :stock_place_id, :stock_place_mode, :is_fixed_asset, :fixed_asset_afa_preset, :fixed_asset_useful_life_years, :variant_parent_id, :variant_label, :track_lot, :track_serial, :track_expiry, :class_system, :class_code, :class_label, :hs_code, :origin_country, :manufacturer_sku)'
         );
         $stmt->execute($fields);
         $newId = (int) $pdo->lastInsertId();
@@ -339,6 +361,12 @@ final class CalendarArticleRepository
                 'track_lot' => 0,
                 'track_serial' => 0,
                 'track_expiry' => 0,
+                'class_system' => '',
+                'class_code' => '',
+                'class_label' => '',
+                'hs_code' => '',
+                'origin_country' => '',
+                'manufacturer_sku' => '',
             ], $roleAfter);
             ArticlePurchaseSourceRepository::replaceFromInput($newId, $input);
             ArticlePackUnitRepository::replaceFromInput($newId, $input);
@@ -646,6 +674,12 @@ final class CalendarArticleRepository
         $row['track_lot'] = !empty($row['track_lot']);
         $row['track_serial'] = !empty($row['track_serial']);
         $row['track_expiry'] = !empty($row['track_expiry']);
+        $row['class_system'] = (string) ($row['class_system'] ?? '');
+        $row['class_code'] = (string) ($row['class_code'] ?? '');
+        $row['class_label'] = (string) ($row['class_label'] ?? '');
+        $row['hs_code'] = (string) ($row['hs_code'] ?? '');
+        $row['origin_country'] = (string) ($row['origin_country'] ?? '');
+        $row['manufacturer_sku'] = (string) ($row['manufacturer_sku'] ?? '');
         $row['fixed_asset_afa_preset'] = (string) ($row['fixed_asset_afa_preset'] ?? '');
         $lifeRaw = $row['fixed_asset_useful_life_years'] ?? null;
         $row['fixed_asset_useful_life_years'] = ($lifeRaw === null || $lifeRaw === '') ? null : (int) $lifeRaw;
@@ -718,6 +752,77 @@ final class CalendarArticleRepository
         if ($stmt->fetchColumn()) {
             throw new InvalidArgumentException('Artikelnummer ist bereits vergeben.');
         }
+    }
+
+    /** @var list<string> */
+    public const CLASS_SYSTEMS = ['gpc', 'unspsc', 'etim', 'eclass', 'schema', 'eigen'];
+
+    /**
+     * Optionale Kennung: leer bleibt erlaubt. Ungültig wirft, bevor gespeichert wird.
+     * Fehlen die Schlüssel beim Aktualisieren (Import, Nebenanlage), bleibt der bisherige Wert.
+     *
+     * @param array<string, mixed> $input
+     * @param array<string, mixed>|null $existing
+     * @return array{class_system: string, class_code: string, class_label: string, hs_code: string, origin_country: string, manufacturer_sku: string}
+     */
+    public static function normalizeKennungFromInput(array $input, ?array $existing = null): array
+    {
+        $keys = ['class_system', 'class_code', 'class_label', 'hs_code', 'origin_country', 'manufacturer_sku'];
+        $touched = false;
+        foreach ($keys as $key) {
+            if (array_key_exists($key, $input)) {
+                $touched = true;
+                break;
+            }
+        }
+        if (!$touched && is_array($existing)) {
+            return [
+                'class_system' => trim((string) ($existing['class_system'] ?? '')),
+                'class_code' => trim((string) ($existing['class_code'] ?? '')),
+                'class_label' => trim((string) ($existing['class_label'] ?? '')),
+                'hs_code' => trim((string) ($existing['hs_code'] ?? '')),
+                'origin_country' => strtoupper(trim((string) ($existing['origin_country'] ?? ''))),
+                'manufacturer_sku' => trim((string) ($existing['manufacturer_sku'] ?? '')),
+            ];
+        }
+
+        $system = strtolower(trim((string) ($input['class_system'] ?? '')));
+        if ($system !== '' && !in_array($system, self::CLASS_SYSTEMS, true)) {
+            throw new InvalidArgumentException('Klassifikationssystem ist ungültig.');
+        }
+        if (mb_strlen($system) > 16) {
+            throw new InvalidArgumentException('Klassifikationssystem ist ungültig.');
+        }
+
+        $code = trim((string) ($input['class_code'] ?? ''));
+        if (mb_strlen($code) > 64) {
+            throw new InvalidArgumentException('Klassifikationscode ist zu lang.');
+        }
+        $label = trim((string) ($input['class_label'] ?? ''));
+        if (mb_strlen($label) > 191) {
+            throw new InvalidArgumentException('Klassifikationsbezeichnung ist zu lang.');
+        }
+        $hs = trim((string) ($input['hs_code'] ?? ''));
+        if (mb_strlen($hs) > 16) {
+            throw new InvalidArgumentException('Zolltarifnummer ist zu lang.');
+        }
+        $origin = strtoupper(trim((string) ($input['origin_country'] ?? '')));
+        if ($origin !== '' && preg_match('/^[A-Z]{2}$/', $origin) !== 1) {
+            throw new InvalidArgumentException('Ursprungsland muss ein ISO-2-Code sein.');
+        }
+        $sku = trim((string) ($input['manufacturer_sku'] ?? ''));
+        if (mb_strlen($sku) > 64) {
+            throw new InvalidArgumentException('Herstellernummer ist zu lang.');
+        }
+
+        return [
+            'class_system' => $system,
+            'class_code' => $code,
+            'class_label' => $label,
+            'hs_code' => $hs,
+            'origin_country' => $origin,
+            'manufacturer_sku' => $sku,
+        ];
     }
 
     /**
