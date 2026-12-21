@@ -270,11 +270,9 @@ final class CalendarWorkingHoursRepository
      */
     public static function formatDate(string $dateYmd): string
     {
-        try {
-            return (new DateTimeImmutable($dateYmd))->format('d.m.Y');
-        } catch (Throwable) {
-            return $dateYmd;
-        }
+        $formatted = DateDisplay::formatDateDe($dateYmd);
+
+        return $formatted !== '' ? $formatted : $dateYmd;
     }
 
     /**

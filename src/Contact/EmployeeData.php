@@ -946,10 +946,9 @@ final class EmployeeData
     {
         $stored = trim($data['retention_until'] ?? '');
         if ($stored !== '') {
-            try {
-                return (new DateTimeImmutable($stored))->format('d.m.Y');
-            } catch (Throwable) {
-                // fall through
+            $formatted = DateDisplay::formatDateDe($stored);
+            if ($formatted !== '') {
+                return $formatted;
             }
         }
 
@@ -958,10 +957,13 @@ final class EmployeeData
             return null;
         }
         try {
-            return (new DateTimeImmutable($exit))->modify('+10 years')->format('d.m.Y');
+            $until = (new DateTimeImmutable($exit))->modify('+10 years')->format('Y-m-d');
         } catch (Throwable) {
             return null;
         }
+        $formatted = DateDisplay::formatDateDe($until);
+
+        return $formatted !== '' ? $formatted : null;
     }
 
     /**
@@ -1004,7 +1006,7 @@ final class EmployeeData
 
             return [
                 'status' => 'active',
-                'label' => 'Aufbewahrung bis ' . $until->format('d.m.Y'),
+                'label' => 'Aufbewahrung bis ' . DateDisplay::formatDateDe($until->format('Y-m-d')),
                 'days' => $diffDays,
             ];
         } catch (Throwable) {
@@ -1036,6 +1038,12 @@ final class EmployeeData
             }
             if ($meta['type'] === 'checkbox') {
                 $value = $value === '1' ? 'Ja' : 'Nein';
+            }
+            if ($meta['type'] === 'date') {
+                $formatted = DateDisplay::formatDateDe($value);
+                if ($formatted !== '') {
+                    $value = $formatted;
+                }
             }
             if ($key === 'disability_degree' && $value !== '') {
                 $value .= ' %';

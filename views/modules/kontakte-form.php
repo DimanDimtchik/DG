@@ -219,7 +219,7 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
                   – <?= View::escape((string) $form['email_existence_detail']) ?>
                 <?php endif; ?>
                 <?php if (trim((string) ($form['email_existence_checked_at'] ?? '')) !== '') : ?>
-                  (<?= View::escape((string) $form['email_existence_checked_at']) ?>)
+                  (<?= View::escape(View::formatDateTimeDeLabel((string) $form['email_existence_checked_at'])) ?>)
                 <?php endif; ?>
               </small>
             <?php else : ?>

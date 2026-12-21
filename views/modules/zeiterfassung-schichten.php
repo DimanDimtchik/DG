@@ -26,7 +26,7 @@ $weekEnd = $dates !== [] ? $dates[count($dates) - 1] : $monday;
       <p class="dg-lead">
         Zuordnung Mitarbeiter × Tag · öffnet auch Buchungsfenster im Terminkalender (bei Kalender-Mitarbeiter).
         · <?= View::escape(
-            (new DateTimeImmutable($monday))->format('d.m.Y') . ' – ' . (new DateTimeImmutable($weekEnd))->format('d.m.Y')
+            View::formatDateDeLabel($monday) . ' – ' . View::formatDateDeLabel($weekEnd)
         ) ?>
       </p>
     </div>

@@ -44,7 +44,7 @@ $formatBytes = static function (int $bytes): string {
   <dl class="dg-dl">
     <div>
       <dt>Letztes Tages-Backup</dt>
-      <dd><?= $lastBackup !== '' ? View::escape($lastBackup) : 'noch nicht gelaufen' ?></dd>
+      <dd><?= $lastBackup !== '' ? View::escape(View::formatDateDeLabel($lastBackup)) : 'noch nicht gelaufen' ?></dd>
     </div>
     <div>
       <dt>Status</dt>
@@ -98,7 +98,13 @@ $formatBytes = static function (int $bytes): string {
         <tbody>
           <?php foreach ($backups as $backup) : ?>
             <tr>
-              <td><code><?= View::escape((string) ($backup['date'] ?? '')) ?></code></td>
+              <td><?php
+                $backupFolder = (string) ($backup['date'] ?? '');
+                $backupWhen = $backupFolder;
+                if (preg_match('/^(\d{4}-\d{2}-\d{2})_(\d{2})(\d{2})(\d{2})/', $backupFolder, $backupMatch) === 1) {
+                    $backupWhen = View::formatDateTimeDeLabel($backupMatch[1] . ' ' . $backupMatch[2] . ':' . $backupMatch[3] . ':' . $backupMatch[4]);
+                }
+              ?><span title="<?= View::escape($backupFolder) ?>"><?= View::escape($backupWhen) ?></span></td>
               <td><?= View::escape($formatBytes((int) ($backup['size'] ?? 0))) ?></td>
             </tr>
           <?php endforeach; ?>

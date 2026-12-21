@@ -127,9 +127,9 @@ $mediaExtraQuery = $mediaTableSort->queryParams();
                   <?php foreach ($usages as $usage) : ?>
                     <div class="dg-media-usage-row<?= empty($usage['used_until']) ? ' is-active' : '' ?>">
                       <strong><?= View::escape((string) $usage['context_label']) ?></strong>
-                      <span>von <?= View::escape((string) $usage['used_from']) ?></span>
+                      <span>von <?= View::escape(View::formatDateTimeDeLabel((string) $usage['used_from'])) ?></span>
                       <?php if (!empty($usage['used_until'])) : ?>
-                        <span>bis <?= View::escape((string) $usage['used_until']) ?></span>
+                        <span>bis <?= View::escape(View::formatDateTimeDeLabel((string) $usage['used_until'])) ?></span>
                       <?php else : ?>
                         <span class="dg-badge dg-badge--ok">aktiv</span>
                       <?php endif; ?>

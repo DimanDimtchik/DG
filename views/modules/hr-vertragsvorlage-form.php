@@ -27,7 +27,7 @@ $tid = (int) ($contractTemplate['id'] ?? 0);
           $publishedAt = trim((string) ($contractTemplate['published_at'] ?? ''));
           if ($publishedAt !== '') :
         ?>
-          · Freigegeben <?= View::escape($publishedAt) ?>
+          · Freigegeben <?= View::escape(View::formatDateTimeDeLabel($publishedAt)) ?>
         <?php endif; ?>
       </p>
     </div>

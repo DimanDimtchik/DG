@@ -643,7 +643,7 @@ $formatHelperMaterials = static function (mixed $json): string {
                   <?php endif; ?>
                 </td>
                 <td><?= View::escape((string) ($profile['yield_percent'] ?? '100')) ?> %</td>
-                <td><?= View::escape((string) ($profile['valid_from'] ?? '')) ?></td>
+                <td><?= View::escape(View::formatDateDeLabel((string) ($profile['valid_from'] ?? ''))) ?></td>
                 <td>
                   <span class="dg-badge <?= $profileActive ? 'dg-badge--ok' : 'dg-badge--muted' ?>">
                     <?= $profileActive ? 'aktiv' : 'inaktiv' ?>
@@ -1073,8 +1073,8 @@ $formatHelperMaterials = static function (mixed $json): string {
                   <?php endif; ?>
                 </td>
                 <td>
-                  <?= View::escape((string) ($booking['starts_at'] ?? '')) ?><br>
-                  <span class="dg-muted">bis <?= View::escape((string) ($booking['ends_at'] ?? '')) ?></span>
+                  <?= View::escape(View::formatDateTimeDeLabel((string) ($booking['starts_at'] ?? ''))) ?><br>
+                  <span class="dg-muted">bis <?= View::escape(View::formatDateTimeDeLabel((string) ($booking['ends_at'] ?? ''))) ?></span>
                 </td>
                 <td>
                   <?php if ($bookingRecipeId > 0) : ?>
@@ -1231,7 +1231,7 @@ $formatHelperMaterials = static function (mixed $json): string {
                   <?= View::escape((string) ($plan['interval_value'] ?? '0')) ?>
                   <?= View::escape($intervalLabels[$intervalType] ?? $intervalType) ?>
                 </td>
-                <td><?= View::escape((string) ($plan['next_due_date'] ?? '')) ?></td>
+                <td><?= View::escape(View::formatDateDeLabel((string) ($plan['next_due_date'] ?? ''))) ?></td>
                 <td><?= (int) ($plan['planned_downtime_minutes'] ?? 0) ?> Min.</td>
                 <td><?= View::escape(RecipeCostService::formatEur($estimatedCost, 2)) ?></td>
                 <td><?= $helpers !== '' ? View::escape($helpers) : '<span class="dg-muted">—</span>' ?></td>
@@ -1340,7 +1340,7 @@ $formatHelperMaterials = static function (mixed $json): string {
                 <tr>
                   <td><?= View::escape($centerNames[$logWcId] ?? ('#' . $logWcId)) ?></td>
                   <td><?= $logPlanId > 0 ? View::escape($maintenancePlanNames[$logPlanId] ?? ('#' . $logPlanId)) : '<span class="dg-muted">—</span>' ?></td>
-                  <td><?= View::escape((string) ($log['performed_at'] ?? '')) ?></td>
+                  <td><?= View::escape(View::formatDateTimeDeLabel((string) ($log['performed_at'] ?? ''))) ?></td>
                   <td><?= ($log['runtime_hours_at_service'] ?? null) !== null ? View::escape((string) $log['runtime_hours_at_service']) : '<span class="dg-muted">—</span>' ?></td>
                   <td><?= View::escape(RecipeCostService::formatEur($actualCost, 2)) ?></td>
                   <td><?= View::escape((string) ($log['notes'] ?? '')) ?></td>

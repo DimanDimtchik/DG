@@ -174,8 +174,8 @@ $staffLabel = static function (int $cid) use ($staff): string {
               <?php foreach ($ownList as $row) : ?>
                 <tr>
                   <td>
-                    <?= View::escape((string) ($row['date_from'] ?? '')) ?>
-                    – <?= View::escape((string) ($row['date_to'] ?? '')) ?>
+                    <?= View::escape(View::formatDateDeLabel((string) ($row['date_from'] ?? ''))) ?>
+                    – <?= View::escape(View::formatDateDeLabel((string) ($row['date_to'] ?? ''))) ?>
                   </td>
                   <td class="dg-table__num"><?= View::escape(number_format((float) ($row['days_count'] ?? 0), 1, ',', '')) ?></td>
                   <td><?= View::escape(TimeVacationService::statusLabel((string) ($row['status'] ?? ''))) ?></td>
@@ -240,8 +240,8 @@ $staffLabel = static function (int $cid) use ($staff): string {
                 <tr>
                   <td><?= View::escape($staffLabel($cid)) ?></td>
                   <td>
-                    <?= View::escape((string) ($row['date_from'] ?? '')) ?>
-                    – <?= View::escape((string) ($row['date_to'] ?? '')) ?>
+                    <?= View::escape(View::formatDateDeLabel((string) ($row['date_from'] ?? ''))) ?>
+                    – <?= View::escape(View::formatDateDeLabel((string) ($row['date_to'] ?? ''))) ?>
                   </td>
                   <td class="dg-table__num"><?= View::escape(number_format((float) ($row['days_count'] ?? 0), 1, ',', '')) ?></td>
                   <td><?= View::escape((string) ($row['reason'] ?? '')) ?></td>
@@ -348,7 +348,7 @@ $staffLabel = static function (int $cid) use ($staff): string {
                     <?php endif; ?>
                     <?php if (!empty($row['last_reminder_sent_at'])) : ?>
                       <div class="dg-muted" style="font-size:.8rem">
-                        Erinnerung: <?= View::escape((string) $row['last_reminder_sent_at']) ?>
+                        Erinnerung: <?= View::escape(View::formatDateTimeDeLabel((string) $row['last_reminder_sent_at'])) ?>
                       </div>
                     <?php endif; ?>
                   </td>

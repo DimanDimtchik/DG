@@ -105,8 +105,8 @@ $tseSettingsUrl = SettingsRegistry::tabUrl('tse');
                     <?= View::escape($statusLabel) ?>
                   </span>
                 </td>
-                <td><?= View::escape($lastChecked !== '' ? $lastChecked : '—') ?></td>
-                <td><?= View::escape($certUntil !== '' ? $certUntil : '—') ?></td>
+                <td><?= View::escape($lastChecked !== '' ? View::formatDateTimeDeLabel($lastChecked) : '—') ?></td>
+                <td><?= View::escape($certUntil !== '' ? View::formatDateDeLabel($certUntil) : '—') ?></td>
                 <td class="dg-table__actions">
                   <div class="dg-table__actions-group">
                     <?php if ($canEdit && $rid > 0) : ?>

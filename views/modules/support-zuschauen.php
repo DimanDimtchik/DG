@@ -16,7 +16,7 @@ $grant = $supportGrant ?? null;
     <div class="dg-flash dg-flash--warning">Bildschirmfreigabe ist für diese Session nicht freigeschaltet.</div>
   <?php else : ?>
     <div class="dg-panel">
-      <p class="dg-muted">Freigabe bis <?= View::escape(date('d.m.Y H:i', strtotime((string) $grant['expires_at']))) ?> Uhr</p>
+      <p class="dg-muted">Freigabe bis <?= View::escape(View::formatDateTimeDeLabel((string) $grant['expires_at'])) ?> Uhr</p>
       <video id="dg-support-remote-video" class="dg-support-video dg-support-video--remote" playsinline autoplay></video>
       <p class="dg-muted" id="dg-support-share-status">Warte auf Bildschirmfreigabe durch den Kunden…</p>
     </div>

@@ -39,7 +39,7 @@ $sessions = $kdvSupportSessions ?? [];
                 <strong><?= View::escape((string) ($row['company_name'] ?: $domain)) ?></strong><br>
                 <span class="dg-muted"><?= View::escape($domain) ?></span>
               </td>
-              <td><?= $exp !== '' ? View::escape(date('d.m.Y H:i', strtotime($exp))) : '—' ?></td>
+              <td><?= View::escape(View::formatDateTimeDeLabel($exp)) ?></td>
               <td><span class="dg-badge dg-badge--ok">Aktiv</span></td>
               <td class="dg-table__actions">
                 <?php if ($href !== '') : ?>

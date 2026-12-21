@@ -87,7 +87,7 @@ $hm = static function (string $t): string {
       <h2 class="dg-subsection-title"><?= View::escape($employeeName) ?></h2>
       <p class="dg-field-hint">
         <?= View::escape(
-            (new DateTimeImmutable($monday))->format('d.m.Y') . ' – ' . (new DateTimeImmutable($weekEnd))->format('d.m.Y')
+            View::formatDateDeLabel($monday) . ' – ' . View::formatDateDeLabel($weekEnd)
         ) ?>
         · Leer lassen = kein Planfenster (Wochenraster). Raster 15 Minuten.
       </p>
@@ -111,7 +111,7 @@ $hm = static function (string $t): string {
             <div class="dg-panel">
               <p class="dg-lead">
                 <?= View::escape($weekdayLabels[$i] ?? '') ?>
-                · <?= View::escape((new DateTimeImmutable($d))->format('d.m.Y')) ?>
+                · <?= View::escape(View::formatDateDeLabel($d)) ?>
               </p>
               <div class="dg-form-grid">
                 <?php foreach ($wins as $wi => $win) : ?>

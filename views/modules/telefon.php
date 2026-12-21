@@ -88,7 +88,7 @@ $ctiOn = CtiSettings::isEnabled();
                     $dir = ($row['direction'] ?? '') === 'out' ? 'Ausgehend' : 'Eingehend';
                   ?>
                   <tr>
-                    <td><?= View::escape((string) ($row['started_at'] ?? '')) ?></td>
+                    <td><?= View::escape(View::formatDateTimeDeLabel((string) ($row['started_at'] ?? ''))) ?></td>
                     <td><?= View::escape($dir) ?></td>
                     <td><?= View::escape(PhoneNormalizer::formatForDisplay($phone)) ?></td>
                     <td>

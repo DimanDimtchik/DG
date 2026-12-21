@@ -20,12 +20,7 @@ if ($previewAlt === '' && !$mediaIsNew) {
 }
 $usages = (!$mediaIsNew && is_array($mediaItem['usages'] ?? null)) ? $mediaItem['usages'] : [];
 $formatUsageDate = static function (?string $value): string {
-    if ($value === null || trim($value) === '') {
-        return '—';
-    }
-    $ts = strtotime($value);
-
-    return $ts !== false ? date('d.m.Y H:i', $ts) : $value;
+    return View::formatDateTimeDeLabel($value);
 };
 ?>
 <div class="dg-wrap dg-media-edit" data-media-new="<?= $mediaIsNew ? '1' : '0' ?>">
@@ -78,7 +73,7 @@ $formatUsageDate = static function (?string $value): string {
           <div><dt>Abmessungen</dt><dd><?= !empty($mediaItem['width']) ? (int) $mediaItem['width'] . '×' . (int) $mediaItem['height'] . ' px' : '—' ?></dd></div>
           <div><dt>Dateigröße</dt><dd><?= View::escape(number_format(((int) ($mediaItem['size_bytes'] ?? 0)) / 1024, 1, ',', '.') . ' KB') ?></dd></div>
           <div><dt>Format</dt><dd><?= View::escape(strtoupper((string) ($mediaItem['extension'] ?? ''))) ?></dd></div>
-          <div><dt>Hochgeladen</dt><dd><?= View::escape((string) ($mediaItem['uploaded_at'] ?? '')) ?></dd></div>
+          <div><dt>Hochgeladen</dt><dd><?= View::escape(View::formatDateTimeDeLabel((string) ($mediaItem['uploaded_at'] ?? ''))) ?></dd></div>
         </dl>
         <label class="dg-field dg-field--checkbox dg-field--wide dg-media-favicon-toggle">
           <span>

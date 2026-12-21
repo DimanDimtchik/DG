@@ -48,7 +48,7 @@ if ($auditEntriesPaged !== null && isset($auditEntriesPaged['items'])) {
         <tbody>
           <?php foreach ($auditEntries as $entry) : ?>
             <tr>
-              <td><?= View::escape((string) ($entry['created_at'] ?? '')) ?></td>
+              <td><?= View::escape(View::formatDateTimeDeLabel((string) ($entry['created_at'] ?? ''))) ?></td>
               <td>
                 <?php
                 $actionLabels = [

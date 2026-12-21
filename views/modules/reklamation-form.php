@@ -181,7 +181,7 @@ if ($voucherLabel === '' && $voucherIdVal > 0) {
             </a>
             <span class="dg-muted">
               · <?= number_format(((int) ($file['size_bytes'] ?? 0)) / 1024, 1, ',', '.') ?> KB
-              · <?= View::escape((string) ($file['created_at'] ?? '')) ?>
+              · <?= View::escape(View::formatDateTimeDeLabel((string) ($file['created_at'] ?? ''))) ?>
             </span>
             <?php if (!$readOnly && $fid > 0) : ?>
               <button type="submit" name="complaint_delete_attachment" value="<?= $fid ?>" class="dg-button dg-button--small" formnovalidate onclick="return confirm('Anhang wirklich löschen?');">Löschen</button>
@@ -234,7 +234,7 @@ if ($voucherLabel === '' && $voucherIdVal > 0) {
       <ul class="dg-list">
         <?php foreach ($events as $ev) : ?>
           <li>
-            <small class="dg-muted"><?= View::escape((string) ($ev['created_at'] ?? '')) ?></small>
+            <small class="dg-muted"><?= View::escape(View::formatDateTimeDeLabel((string) ($ev['created_at'] ?? ''))) ?></small>
             — <?= View::escape((string) ($ev['body'] ?? '')) ?>
           </li>
         <?php endforeach; ?>

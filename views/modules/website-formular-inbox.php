@@ -45,7 +45,7 @@ $inboxExtraQuery = ['id' => $formId];
   <?php if ($detail !== null) : ?>
     <section class="dg-panel dg-mb-5">
       <h2>Einsendung #<?= (int) $detail['id'] ?></h2>
-      <p class="dg-muted"><?= View::escape(date('d.m.Y H:i', strtotime((string) ($detail['created_at'] ?? '')) ?: 'now')) ?>
+      <p class="dg-muted"><?= View::escape(View::formatDateTimeDeLabel((string) ($detail['created_at'] ?? ''))) ?>
         · IP <?= View::escape((string) ($detail['ip'] ?? '')) ?></p>
       <dl class="dg-media-meta-dl">
         <?php foreach ((array) ($detail['payload'] ?? []) as $entry) : ?>
@@ -128,7 +128,7 @@ $inboxExtraQuery = ['id' => $formId];
             ?>
             <tr class="<?= empty($sub['is_read']) ? 'is-unread' : '' ?>">
               <td><?= empty($sub['is_read']) ? '<span class="dg-badge dg-badge--ok">Neu</span>' : '' ?></td>
-              <td><?= View::escape($created !== '' ? date('d.m.Y H:i', strtotime($created) ?: time()) : '—') ?></td>
+              <td><?= View::escape(View::formatDateTimeDeLabel($created)) ?></td>
               <td><?= View::escape($preview !== '' ? $preview : '—') ?></td>
               <td class="dg-table__actions">
                 <a class="dg-button dg-button--small" href="/app?page=website-formular-inbox&amp;id=<?= $formId ?>&amp;submission=<?= (int) ($sub['id'] ?? 0) ?>">Öffnen</a>

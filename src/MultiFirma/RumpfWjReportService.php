@@ -61,8 +61,8 @@ final class RumpfWjReportService
         if ($from === '' && $to === '') {
             return $slot === 'archive_readonly' ? 'Archiv (ohne Stichtag)' : 'ohne Stichtagsangabe';
         }
-        $fromLabel = $from !== '' ? date('d.m.Y', strtotime($from)) : '…';
-        $toLabel = $to !== '' ? date('d.m.Y', strtotime($to)) : 'offen';
+        $fromLabel = $from !== '' ? DateDisplay::formatDateDeLabel($from) : '…';
+        $toLabel = $to !== '' ? DateDisplay::formatDateDeLabel($to) : 'offen';
 
         return $fromLabel . ' – ' . $toLabel;
     }

@@ -465,7 +465,7 @@ $disabled = $readOnly ? ' disabled' : '';
                     <td>v<?= (int) ($ver['version'] ?? 0) ?></td>
                     <td><?= View::escape(WriterDocument::statusOptions()[WriterDocument::normalizeStatus((string) ($ver['status'] ?? ''))] ?? '') ?></td>
                     <td><?= View::escape((string) ($ver['note'] ?? '')) ?></td>
-                    <td><?= View::escape((string) ($ver['created_at'] ?? '')) ?></td>
+                    <td><?= View::escape(View::formatDateTimeDeLabel((string) ($ver['created_at'] ?? ''))) ?></td>
                   </tr>
                 <?php endforeach; ?>
               </tbody>

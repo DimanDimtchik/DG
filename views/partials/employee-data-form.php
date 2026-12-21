@@ -168,11 +168,7 @@ if ($employeeRenderMode === 'personal') {
               <p><strong>Anmeldungs-Entwurf:</strong> <?= View::escape(SocialSecurityRegistrationDraft::draftStatusLabel($svDraftStatus)) ?></p>
               <?php if ($svDraftAt !== '') : ?>
                 <?php
-                  try {
-                      $draftLabel = (new DateTimeImmutable($svDraftAt))->format('d.m.Y H:i');
-                  } catch (Throwable) {
-                      $draftLabel = $svDraftAt;
-                  }
+                  $draftLabel = View::formatDateTimeDeLabel($svDraftAt);
                 ?>
                 <p class="dg-lead">Zuletzt vorbereitet: <?= View::escape($draftLabel) ?> — nur im CRM, <strong>nicht versendet</strong>.</p>
               <?php endif; ?>

@@ -274,14 +274,6 @@ final class NumberRangeHistory
      */
     public static function formatDateTime(?string $value): string
     {
-        if ($value === null || trim($value) === '') {
-            return '—';
-        }
-
-        try {
-            return (new DateTimeImmutable($value))->format('d.m.Y H:i');
-        } catch (Throwable) {
-            return '—';
-        }
+        return DateDisplay::formatDateTimeDeLabel($value);
     }
 }
