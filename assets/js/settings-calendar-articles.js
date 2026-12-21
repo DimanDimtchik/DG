@@ -18,6 +18,12 @@
   const catalogKindInput = document.getElementById('dg_article_catalog_kind');
   const numberInput = document.getElementById('dg_article_number');
   const gtinInput = document.getElementById('dg_article_gtin');
+  const classSystemInput = document.getElementById('dg_article_class_system');
+  const classCodeInput = document.getElementById('dg_article_class_code');
+  const classLabelInput = document.getElementById('dg_article_class_label');
+  const hsCodeInput = document.getElementById('dg_article_hs_code');
+  const originCountryInput = document.getElementById('dg_article_origin_country');
+  const manufacturerSkuInput = document.getElementById('dg_article_manufacturer_sku');
   const titleInput = document.getElementById('dg_article_title');
   const unitInput = document.getElementById('dg_article_unit');
   const taxInput = document.getElementById('dg_article_tax_type');
@@ -573,6 +579,24 @@
     if (usefulLifeInput) {
       usefulLifeInput.value = '';
     }
+    if (classSystemInput) {
+      classSystemInput.value = '';
+    }
+    if (classCodeInput) {
+      classCodeInput.value = '';
+    }
+    if (classLabelInput) {
+      classLabelInput.value = '';
+    }
+    if (hsCodeInput) {
+      hsCodeInput.value = '';
+    }
+    if (originCountryInput) {
+      originCountryInput.value = '';
+    }
+    if (manufacturerSkuInput) {
+      manufacturerSkuInput.value = '';
+    }
     if (initialStockInput) {
       initialStockInput.value = '';
     }
@@ -627,6 +651,24 @@
       }
       if (gtinInput) {
         gtinInput.value = data.gtin || '';
+      }
+      if (classSystemInput) {
+        classSystemInput.value = data.class_system || '';
+      }
+      if (classCodeInput) {
+        classCodeInput.value = data.class_code || '';
+      }
+      if (classLabelInput) {
+        classLabelInput.value = data.class_label || '';
+      }
+      if (hsCodeInput) {
+        hsCodeInput.value = data.hs_code || '';
+      }
+      if (originCountryInput) {
+        originCountryInput.value = data.origin_country || '';
+      }
+      if (manufacturerSkuInput) {
+        manufacturerSkuInput.value = data.manufacturer_sku || '';
       }
       if (titleInput) {
         titleInput.value = data.title || '';

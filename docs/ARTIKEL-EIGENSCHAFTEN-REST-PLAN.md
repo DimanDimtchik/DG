@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues Artikelprodukt · parallele Tabelle `articles` · Shop-Sync · Live-Lizenz ETIM/eCl@ss · Cloud-Katalog-API · stilles Buchen · automatische Bestellung · SKR-Bestandskonten · mehrere Filiallager · PIM-Matrix · MES/SPS · Amazon-Katalog · DATEV/ELSTER ändern · Anlagenbuch neu bauen.
 
-Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14a ✅** Schema Kennung. Nächste ID: **AP14b**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
+Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung. Nächste ID: **AP15a**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
 
 ---
 
@@ -91,7 +91,8 @@ Eine inaktive Gruppe erscheint weder in Suche, Filter noch Importvorschlag.
 | AP13b | [x] 2026-12-21 Katalogfilter über filterbare Merkmale |
 | AP13 | [x] 2026-12-21 Suche und Filter |
 | AP14a | [x] 2026-12-21 Schema Klassifikation, Zoll, Ursprung, Herstellernummer |
-| AP14b | [ ] Felder am Artikel, optional, Historie |
+| AP14b | [x] 2026-12-21 Felder am Artikel, optional, Historie |
+| AP14 | [x] 2026-12-21 Kennung |
 | AP15a | [ ] Schema Verpackungskette |
 | AP15b | [ ] Kette am Artikel, Umrechnung ohne Buchung |
 | AP16a | [ ] Schema Einkauf: Mindestmenge, Lieferzeit, Bestelleinheit |
@@ -266,16 +267,16 @@ Dateien: neue Migration, `src/Database/MigrationRunner.php`, Selftest `bin/artic
 - [x] Noch keine Maske.
 - [x] Selftest: Spalten da, alter Artikel bleibt ohne Klassifikation gültig.
 
-### AP14b — Kennung am Artikel
+### AP14b — Kennung am Artikel — **erledigt 2026-12-21**
 
 Dateien: `views/settings/tab-calendar-articles.php`, `src/Calendar/CalendarArticleRepository.php`, `src/Catalog/ArticlePropertyHistoryRepository.php`, ggf. `assets/js/settings-calendar-articles.js`, `src/autoload.php` nur wenn eine neue Klasse entsteht, Selftest `bin/article-properties-ap14b-selftest.php`. Guard.
 
-- Optionale Felder, Texte nach E16.
-- Ungültiges System, Land nicht ISO-2 oder zu langer Code: ablehnen, nichts speichern.
-- Historie bei Änderung. Gleicher Wert: kein Eintrag.
-- Selftest: leere Felder bleiben erlaubt; Änderung steht in der Historie; Bestand unverändert.
+- [x] Optionale Felder, Texte nach E16.
+- [x] Ungültiges System, Land nicht ISO-2 oder zu langer Code: ablehnen, nichts speichern.
+- [x] Historie bei Änderung. Gleicher Wert: kein Eintrag.
+- [x] Selftest: leere Felder bleiben erlaubt; Änderung steht in der Historie; Bestand unverändert.
 
-Wenn AP14a und AP14b `[x]` sind: Eltern-ID **AP14** nachziehen.
+Wenn AP14a und AP14b `[x]` sind: Eltern-ID **AP14** nachziehen. **AP14 ✅** 2026-12-21.
 
 ### AP15a — Schema Verpackungskette
 
