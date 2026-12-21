@@ -196,10 +196,20 @@ final class SupportAccessService
         $h = intdiv($sec, 3600);
         $m = intdiv($sec % 3600, 60);
         if ($h > 0) {
-            return $h . ' Std. ' . $m . ' Min.';
+            $german = $h . ' Std. ' . $m . ' Min.';
+            if (class_exists('UiLocale')) {
+                return UiLocale::tf('crm.support.remaining_hm', ['h' => (string) $h, 'm' => (string) $m], $german);
+            }
+
+            return $german;
         }
 
-        return $m . ' Min.';
+        $german = $m . ' Min.';
+        if (class_exists('UiLocale')) {
+            return UiLocale::tf('crm.support.remaining_m', ['m' => (string) $m], $german);
+        }
+
+        return $german;
     }
 
     public static function supportUser(): User

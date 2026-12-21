@@ -11,6 +11,9 @@
  */
 $sectionId = (string) ($sectionId ?? '');
 $sectionLabel = (string) ($sectionLabel ?? '');
+if ($sectionId !== '') {
+    $sectionLabel = UiLocale::text('crm.section.' . $sectionId, $sectionLabel);
+}
 $sectionItems = is_array($sectionItems ?? null) ? $sectionItems : [];
 $sectionOpen = !empty($sectionOpen);
 $sectionModifier = trim((string) ($sectionModifier ?? ''));
@@ -52,12 +55,14 @@ if ($sectionCollapsible) {
       <li>
         <a href="<?= View::escape((string) $item['href']) ?>" class="dg-sidebar__link<?= !empty($item['is_active']) ? ' is-active' : '' ?>">
           <?php View::render('partials/icon', ['name' => (string) $item['icon']]); ?>
-          <span><?= View::escape((string) $item['label']) ?></span>
+          <span><?= View::escape(UiLocale::menuLabel((string) ($item['slug'] ?? ''), (string) $item['label'])) ?></span>
           <?php if (!empty($item['attention'])) : ?>
             <?php
-              $attentionLabel = trim((string) ($item['attention_label'] ?? 'Hinweis'));
-              if ($attentionLabel === '') {
-                  $attentionLabel = 'Hinweis';
+              $attentionLabel = trim((string) ($item['attention_label'] ?? ''));
+              if ($attentionLabel === '' || $attentionLabel === 'Hinweis') {
+                  $attentionLabel = UiLocale::text('crm.section.hint', 'Hinweis');
+              } elseif (class_exists('ImportFreigabeHub') && $attentionLabel === ImportFreigabeHub::ATTENTION_LABEL) {
+                  $attentionLabel = UiLocale::text('crm.section.attention', ImportFreigabeHub::ATTENTION_LABEL);
               }
             ?>
             <span

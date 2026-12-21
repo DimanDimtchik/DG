@@ -11,17 +11,17 @@
   <?php View::render('partials/flash', compact('flash')); ?>
 
   <header class="dg-page-header dg-settings__header">
-    <h1 class="dg-page-title">Einstellungen</h1>
+    <h1 class="dg-page-title"><?= View::escape(UiLocale::text('crm.settings.title', 'Einstellungen')) ?></h1>
     <?php if ($settingsSelection['lead'] !== '') : ?>
-      <p class="dg-lead"><?= View::escape($settingsSelection['lead']) ?></p>
+      <p class="dg-lead"><?= View::escape(UiLocale::text('crm.settings.lead.' . (string) $settingsSelection['tab'], (string) $settingsSelection['lead'])) ?></p>
     <?php endif; ?>
   </header>
 
   <div class="dg-settings-layout">
-    <aside class="dg-settings-nav" aria-label="Einstellungen">
+    <aside class="dg-settings-nav" aria-label="<?= View::escape(UiLocale::text('crm.settings.title', 'Einstellungen')) ?>">
       <?php foreach ($settingsNav as $sectionId => $section) : ?>
         <section class="dg-settings-nav__section">
-          <h2 class="dg-settings-nav__title"><?= View::escape($section['label']) ?></h2>
+          <h2 class="dg-settings-nav__title"><?= View::escape(UiLocale::text('crm.settings.section.' . $sectionId, (string) $section['label'])) ?></h2>
           <ul class="dg-settings-nav__list">
             <?php foreach ($section['tabs'] as $tabId => $tab) : ?>
               <?php $isActive = $settingsSelection['tab'] === $tabId; ?>
@@ -30,7 +30,7 @@
                   href="<?= View::escape(SettingsRegistry::tabUrl($tabId)) ?>"
                   class="dg-settings-nav__link<?= $isActive ? ' is-active' : '' ?>"
                   <?= $isActive ? 'aria-current="page"' : '' ?>
-                ><?= View::escape($tab['label']) ?></a>
+                ><?= View::escape(UiLocale::text('crm.settings.tab.' . $tabId, (string) $tab['label'])) ?></a>
               </li>
             <?php endforeach; ?>
           </ul>
@@ -41,8 +41,8 @@
     <div class="dg-settings-main">
       <header class="dg-settings-main__head">
         <div>
-          <p class="dg-settings-main__eyebrow"><?= View::escape($settingsSelection['sectionLabel']) ?></p>
-          <h2 class="dg-settings-main__title"><?= View::escape($settingsSelection['tabLabel']) ?></h2>
+          <p class="dg-settings-main__eyebrow"><?= View::escape(UiLocale::text('crm.settings.section.' . (string) $settingsSelection['section'], (string) $settingsSelection['sectionLabel'])) ?></p>
+          <h2 class="dg-settings-main__title"><?= View::escape(UiLocale::text('crm.settings.tab.' . (string) $settingsSelection['tab'], (string) $settingsSelection['tabLabel'])) ?></h2>
         </div>
       </header>
 

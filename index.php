@@ -298,7 +298,7 @@ if ($path === '/postfach-passwort') {
     $tokenValid = $token !== '' && MailboxPasswordTokenRepository::isValid($token);
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-            $error = 'Sitzung abgelaufen. Bitte erneut versuchen.';
+            $error = UiLocale::text('crm.login.error.csrf', 'Sitzung abgelaufen. Bitte erneut versuchen.');
         } else {
             try {
                 StaffAccessInviteService::completeMailboxPasswordSet(
@@ -694,7 +694,7 @@ switch ($path) {
 
             try {
                 if ($password !== $confirm) {
-                    throw new InvalidArgumentException('Passwörter stimmen nicht überein.');
+                    throw new InvalidArgumentException(UiLocale::text('crm.password.mismatch', 'Passwörter stimmen nicht überein.'));
                 }
                 $newUser = UserRepository::register($form['username'], $form['email'], $form['display_name'], $password);
                 AuthService::loginUser($newUser);
@@ -792,9 +792,9 @@ switch ($path) {
             $password = (string) ($_POST['password'] ?? '');
 
             if (!Database::isConfigured() && !is_file(dg_instance_path('config/users.php'))) {
-                $error = 'Anmeldung nicht möglich — für diese Domain ist das CRM noch nicht eingerichtet (keine Datenbank).';
+                $error = UiLocale::text('crm.login.error.no_db', 'Anmeldung nicht möglich — für diese Domain ist das CRM noch nicht eingerichtet (keine Datenbank).');
             } elseif ($username === '' || $password === '') {
-                $error = 'Bitte Benutzername und Passwort eingeben.';
+                $error = UiLocale::text('crm.login.error.empty', 'Bitte Benutzername und Passwort eingeben.');
             } else {
                 $result = AuthService::attempt($username, $password);
                 if ($result === true) {
@@ -812,9 +812,9 @@ switch ($path) {
                 } else {
                     $user = UserRepository::findByEmailOrUsername($username);
                     if ($user && !RoleResolver::canAccessCrm($user)) {
-                        $error = 'Für dieses Konto ist kein CRM-Zugang freigeschaltet.';
+                        $error = UiLocale::text('crm.login.error.no_access', 'Für dieses Konto ist kein CRM-Zugang freigeschaltet.');
                     } else {
-                        $error = 'Anmeldung fehlgeschlagen. Benutzername oder Passwort ist falsch.';
+                        $error = UiLocale::text('crm.login.error.failed', 'Anmeldung fehlgeschlagen. Benutzername oder Passwort ist falsch.');
                     }
                 }
             }
@@ -867,13 +867,13 @@ switch ($path) {
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                $error = 'Sitzung abgelaufen. Bitte erneut versuchen.';
+                $error = UiLocale::text('crm.login.error.csrf', 'Sitzung abgelaufen. Bitte erneut versuchen.');
             } elseif ($identifier === '') {
-                $error = 'Bitte E-Mail oder Benutzername eingeben.';
+                $error = UiLocale::text('crm.forgot.error.empty', 'Bitte E-Mail oder Benutzername eingeben.');
             } else {
                 try {
                     PasswordResetService::requestReset($identifier);
-                    $success = PasswordResetService::REQUEST_SUCCESS_MESSAGE;
+                    $success = UiLocale::text('crm.forgot.success', PasswordResetService::REQUEST_SUCCESS_MESSAGE);
                     $identifier = '';
                 } catch (Throwable $e) {
                     $error = $e->getMessage();
@@ -897,13 +897,13 @@ switch ($path) {
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                $error = 'Sitzung abgelaufen. Bitte erneut versuchen.';
+                $error = UiLocale::text('crm.login.error.csrf', 'Sitzung abgelaufen. Bitte erneut versuchen.');
             } else {
                 $password = (string) ($_POST['password'] ?? '');
                 $confirm = (string) ($_POST['password_confirm'] ?? '');
                 try {
                     PasswordResetService::resetPassword($token, $password, $confirm);
-                    Flash::set('success', 'Ihr Passwort wurde geÃ¤ndert. Sie kÃ¶nnen sich jetzt anmelden.');
+                    Flash::set('success', UiLocale::text('crm.reset.saved', 'Ihr Passwort wurde geändert. Sie können sich jetzt anmelden.'));
                     header('Location: /login', true, 302);
                     exit;
                 } catch (Throwable $e) {
@@ -934,7 +934,7 @@ switch ($path) {
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                $error = 'Sitzung abgelaufen. Bitte erneut versuchen.';
+                $error = UiLocale::text('crm.login.error.csrf', 'Sitzung abgelaufen. Bitte erneut versuchen.');
             } else {
                 $password = (string) ($_POST['password'] ?? '');
                 $confirm = (string) ($_POST['password_confirm'] ?? '');
@@ -942,7 +942,7 @@ switch ($path) {
                     $activateUser = PasswordResetService::validateToken($token);
                     PasswordResetService::resetPassword($token, $password, $confirm);
                     if ($activateUser !== null && AuthService::loginUser($activateUser)) {
-                        Flash::set('success', 'Ihr Konto ist aktiv. Wir leiten Sie zur Einrichtung weiter.');
+                        Flash::set('success', UiLocale::text('crm.activate.success', 'Ihr Konto ist aktiv. Wir leiten Sie zur Einrichtung weiter.'));
                         header(
                             'Location: ' . InstallAuthGate::postAuthRedirect($activateUser, InstallAuthGate::CONTINUE_PATH),
                             true,
@@ -968,13 +968,13 @@ switch ($path) {
         $token = trim((string) ($_GET['token'] ?? $_POST['token'] ?? ''));
         $error = null;
         if ($token === '') {
-            $error = 'Kein gültiger Support-Token.';
+            $error = UiLocale::text('crm.support_page.error.token', 'Kein gültiger Support-Token.');
             View::render('support-zugang', compact('error'));
             break;
         }
         $grant = SupportAccessService::findActiveByToken($token);
         if ($grant === null) {
-            $error = 'Support-Freigabe ungültig oder abgelaufen.';
+            $error = UiLocale::text('crm.support_page.error.grant', 'Support-Freigabe ungültig oder abgelaufen.');
             View::render('support-zugang', compact('error'));
             break;
         }

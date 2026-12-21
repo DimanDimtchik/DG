@@ -17,6 +17,7 @@
 /** @var string $belegeFocus */
 /** @var string $currentPage */
 $homeHref = RoleResolver::isCustomer($user) ? '/app?area=profile' : '/app';
+$title = UiLocale::frameTitle((string) $title, (string) ($currentPage ?? ''));
 $pageTitle = $title . ' – ' . App::config('crm_name');
 $belegeFocus = (string) ($belegeFocus ?? '');
 ?>
@@ -35,14 +36,14 @@ $belegeFocus = (string) ($belegeFocus ?? '');
   ?>
   <?php if ($supportSessionActive) : ?>
     <div class="dg-support-banner dg-support-banner--active" role="status">
-      Ganz Soft Support-Session aktiv ·
-      <a href="/app?page=support-zuschauen">Bildschirm zuschauen</a> ·
-      <a href="/logout">Session beenden</a>
+      <?= View::escape(UiLocale::text('crm.shell.support_active', 'Ganz Soft Support-Session aktiv')) ?> ·
+      <a href="/app?page=support-zuschauen"><?= View::escape(UiLocale::text('crm.shell.support_watch', 'Bildschirm zuschauen')) ?></a> ·
+      <a href="/logout"><?= View::escape(UiLocale::text('crm.shell.support_end', 'Session beenden')) ?></a>
     </div>
   <?php elseif (is_array($supportBannerGrant)) : ?>
     <div class="dg-support-banner" role="status">
-      Support-Freigabe aktiv (noch <?= View::escape(SupportAccessService::remainingLabel($supportBannerGrant)) ?>) ·
-      <a href="/app?page=support-freigabe">Verwalten</a>
+      <?= View::escape(UiLocale::tf('crm.shell.support_grant', ['remaining' => SupportAccessService::remainingLabel($supportBannerGrant)], 'Support-Freigabe aktiv (noch ' . SupportAccessService::remainingLabel($supportBannerGrant) . ')')) ?> ·
+      <a href="/app?page=support-freigabe"><?= View::escape(UiLocale::text('crm.shell.support_manage', 'Verwalten')) ?></a>
     </div>
   <?php endif; ?>
   <?php
@@ -55,7 +56,7 @@ $belegeFocus = (string) ($belegeFocus ?? '');
     }
   ?>
   <?php if ($firmSwitchedNotice) : ?>
-    <div class="dg-firm-switch-notice" role="status">Firma gewechselt — Sie sind angemeldet.</div>
+    <div class="dg-firm-switch-notice" role="status"><?= View::escape(UiLocale::text('crm.shell.firm_switched', 'Firma gewechselt — Sie sind angemeldet.')) ?></div>
   <?php endif; ?>
   <header id="dg-adminbar" class="dg-adminbar" role="banner">
     <div class="dg-adminbar__left">
@@ -68,13 +69,13 @@ $belegeFocus = (string) ($belegeFocus ?? '');
           </button>
           <div class="dg-adminbar__dropdown" role="menu" hidden data-menu-panel>
             <div class="dg-adminbar__dropdown-meta">
-              <strong>Firma wechseln</strong>
+              <strong><?= View::escape(UiLocale::text('crm.shell.firm_switch', 'Firma wechseln')) ?></strong>
               <?php if ($firmSwitchSupportBlocked) : ?>
-                <span>In der Support-Session nicht verfügbar</span>
+                <span><?= View::escape(UiLocale::text('crm.shell.firm_support', 'In der Support-Session nicht verfügbar')) ?></span>
               <?php elseif ($firmSsoOn) : ?>
-                <span>Weiterleitung mit automatischer Anmeldung</span>
+                <span><?= View::escape(UiLocale::text('crm.shell.firm_sso', 'Weiterleitung mit automatischer Anmeldung')) ?></span>
               <?php else : ?>
-                <span>Weiterleitung zur Instanz · erneuter Login</span>
+                <span><?= View::escape(UiLocale::text('crm.shell.firm_login', 'Weiterleitung zur Instanz · erneuter Login')) ?></span>
               <?php endif; ?>
             </div>
             <?php foreach ($firmSwitcher['firms'] as $firmRow) : ?>
@@ -83,7 +84,7 @@ $belegeFocus = (string) ($belegeFocus ?? '');
                 $isArchive = (($firmRow['status'] ?? '') === 'archive_readonly');
                 $firmLabel = (string) ($firmRow['label'] ?? $firmRow['domain'] ?? '');
                 if ($isArchive) {
-                    $firmLabel .= ' (Archiv)';
+                    $firmLabel .= UiLocale::text('crm.shell.archive', ' (Archiv)');
                 }
               ?>
               <?php if ($isCurrentFirm) : ?>
@@ -112,19 +113,19 @@ $belegeFocus = (string) ($belegeFocus ?? '');
       <?php if ($navMode === 'admin') : ?>
         <div class="dg-adminbar__menu" data-menu>
           <button type="button" class="dg-adminbar__menu-toggle" aria-expanded="false" aria-haspopup="true" data-menu-toggle>
-            Admin
+            <?= View::escape(UiLocale::text('crm.shell.admin', 'Admin')) ?>
             <span class="dg-adminbar__caret" aria-hidden="true"></span>
           </button>
           <div class="dg-adminbar__dropdown" role="menu" hidden data-menu-panel>
-            <a href="/app" role="menuitem">Übersicht</a>
-            <a href="/app?area=users" role="menuitem">Benutzer &amp; Mitarbeiter</a>
-            <a href="/app?area=departments" role="menuitem">Abteilungen</a>
+            <a href="/app" role="menuitem"><?= View::escape(UiLocale::text('crm.shell.overview', 'Übersicht')) ?></a>
+            <a href="/app?area=users" role="menuitem"><?= View::escape(UiLocale::text('crm.shell.users', 'Benutzer & Mitarbeiter')) ?></a>
+            <a href="/app?area=departments" role="menuitem"><?= View::escape(UiLocale::text('crm.shell.departments', 'Abteilungen')) ?></a>
           </div>
         </div>
       <?php elseif ($navMode === 'department') : ?>
         <div class="dg-adminbar__menu" data-menu>
           <button type="button" class="dg-adminbar__menu-toggle" aria-expanded="false" aria-haspopup="true" data-menu-toggle>
-            Abteilung
+            <?= View::escape(UiLocale::text('crm.shell.department', 'Abteilung')) ?>
             <span class="dg-adminbar__caret" aria-hidden="true"></span>
           </button>
           <div class="dg-adminbar__dropdown" role="menu" hidden data-menu-panel>
@@ -132,7 +133,7 @@ $belegeFocus = (string) ($belegeFocus ?? '');
               <a href="/app?dept=<?= View::escape($department['id']) ?>" role="menuitem">
                 <?= View::escape($department['name']) ?>
                 <?php if ($department['member_role'] === 'leader') : ?>
-                  <span class="dg-adminbar__badge">Leitung</span>
+                  <span class="dg-adminbar__badge"><?= View::escape(UiLocale::text('crm.shell.leader', 'Leitung')) ?></span>
                 <?php endif; ?>
               </a>
             <?php endforeach; ?>
@@ -162,16 +163,16 @@ $belegeFocus = (string) ($belegeFocus ?? '');
             <span><?= View::escape(RoleResolver::roleLabel($user)) ?></span>
           </div>
           <?php if (!RoleResolver::isCustomer($user)) : ?>
-            <a href="/app?area=profile" role="menuitem">Mein Profil</a>
+            <a href="/app?area=profile" role="menuitem"><?= View::escape(UiLocale::text('crm.shell.profile', 'Mein Profil')) ?></a>
           <?php endif; ?>
-          <a href="/logout" role="menuitem">Abmelden</a>
+          <a href="/logout" role="menuitem"><?= View::escape(UiLocale::text('crm.shell.logout', 'Abmelden')) ?></a>
         </div>
       </div>
     </div>
   </header>
 
   <div class="dg-shell">
-    <aside id="dg-sidebar" class="dg-sidebar" aria-label="Seitenleiste">
+    <aside id="dg-sidebar" class="dg-sidebar" aria-label="<?= View::escape(UiLocale::text('crm.shell.sidebar', 'Seitenleiste')) ?>">
       <?php
         $settingsTab = (string) ($_GET['tab'] ?? '');
         $markActive = static function (array $items, callable $isActive) use ($currentPage): array {

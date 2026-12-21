@@ -41,6 +41,22 @@ final class View
         return UiLocale::t($key);
     }
 
+    /** Katalogtext, sonst der deutsche Rückfall. Siehe {@see UiLocale::text()}. */
+    public static function text(string $key, string $german = ''): string
+    {
+        return UiLocale::text($key, $german);
+    }
+
+    /**
+     * Katalogtext mit Platzhaltern. Siehe {@see UiLocale::tf()}.
+     *
+     * @param array<string, scalar|null> $vars
+     */
+    public static function tf(string $key, array $vars, string $german = ''): string
+    {
+        return UiLocale::tf($key, $vars, $german);
+    }
+
     /** Kalendertag als TT.MM.JJJJ. Siehe {@see DateDisplay::formatDateDe()}. */
     public static function formatDateDe(?string $value): string
     {

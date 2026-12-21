@@ -1,0 +1,28 @@
+# CRM-Kataloge
+
+Laufzeit: JSON unter `locales/{sprache}/`. `UiLocale` führt alle `*.json` einer Sprache zusammen. Verschachtelte Schlüssel werden mit Punkt gelesen.
+
+| Datei | Inhalt |
+|-------|--------|
+| `crm.json` | Katalogladen und Sprachwahl |
+| `frame.json` | Rahmen: Menü, Einstellungsnavigation, Login, Kontoseiten, Profil, Dashboard, Kichel-Rahmen |
+
+Welle 1: `de` und `en`. Fehlt ein englischer Text, zeigt die Oberfläche den deutschen Text. Der Schlüssel erscheint nicht.
+
+## Pflege mit freiem Poedit
+
+Poedit bearbeitet Gettext-Dateien, nicht das Laufzeit-JSON. Kostenlos, ohne Konto:
+
+```bash
+php bin/crm-locale-po.php export
+```
+
+Danach in Poedit `locales/po/en.po` öffnen und speichern. Anschließend:
+
+```bash
+php bin/crm-locale-po.php import
+```
+
+`locales/po/` ist die Arbeitskopie für Poedit. Die Oberfläche liest weiter nur das JSON.
+
+Schlüssel bleiben sprachneutral, zum Beispiel `crm.menu.kontakte`. Deutsche Beschriftungen sind keine Schlüssel.

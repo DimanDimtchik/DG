@@ -21,7 +21,7 @@ final class PasswordPolicy
     public static function assertValid(string $password, string $confirm = ''): void
     {
         if ($confirm !== '' && $password !== $confirm) {
-            throw new InvalidArgumentException('Passwörter stimmen nicht überein.');
+            throw new InvalidArgumentException(self::message('crm.password.mismatch', 'Passwörter stimmen nicht überein.'));
         }
         $errors = self::errors($password);
         if ($errors !== []) {
@@ -34,31 +34,38 @@ final class PasswordPolicy
     {
         $errors = [];
         if (strlen($password) < self::MIN_LENGTH) {
-            $errors[] = 'Passwort mindestens ' . self::MIN_LENGTH . ' Zeichen.';
+            $errors[] = self::message(
+                'crm.password.min',
+                'Passwort mindestens ' . self::MIN_LENGTH . ' Zeichen.',
+                ['min' => (string) self::MIN_LENGTH]
+            );
         }
         if (!preg_match('/[a-z]/u', $password)) {
-            $errors[] = 'Mindestens ein Kleinbuchstabe erforderlich.';
+            $errors[] = self::message('crm.password.lower', 'Mindestens ein Kleinbuchstabe erforderlich.');
         }
         if (!preg_match('/[A-Z]/u', $password)) {
-            $errors[] = 'Mindestens ein Großbuchstabe erforderlich.';
+            $errors[] = self::message('crm.password.upper', 'Mindestens ein Großbuchstabe erforderlich.');
         }
         if (!preg_match('/[0-9]/u', $password)) {
-            $errors[] = 'Mindestens eine Ziffer erforderlich.';
+            $errors[] = self::message('crm.password.digit', 'Mindestens eine Ziffer erforderlich.');
         }
         if (!preg_match('/[^a-zA-Z0-9]/u', $password)) {
-            $errors[] = 'Mindestens ein Sonderzeichen erforderlich.';
+            $errors[] = self::message('crm.password.special', 'Mindestens ein Sonderzeichen erforderlich.');
         }
         $disallowed = self::DISALLOWED_SPECIALS;
         $len = strlen($password);
         for ($i = 0; $i < $len; $i++) {
             $ch = $password[$i];
             if (str_contains($disallowed, $ch)) {
-                $errors[] = 'Unzulässiges Zeichen. ' . self::hintShort();
+                $errors[] = self::message('crm.password.disallowed', 'Unzulässiges Zeichen.') . ' ' . self::hintShort();
                 break;
             }
             $ord = ord($ch);
             if ($ord < 33 || $ord > 126) {
-                $errors[] = 'Nur druckbare ASCII-Zeichen erlaubt (keine Umlaute/Leerzeichen/Emoji).';
+                $errors[] = self::message(
+                    'crm.password.ascii',
+                    'Nur druckbare ASCII-Zeichen erlaubt (keine Umlaute/Leerzeichen/Emoji).'
+                );
                 break;
             }
         }
@@ -74,15 +81,44 @@ final class PasswordPolicy
     /** Full hint for forms. */
     public static function hint(): string
     {
-        return 'Mindestens ' . self::MIN_LENGTH
+        $german = 'Mindestens ' . self::MIN_LENGTH
             . ' Zeichen, mit Groß- und Kleinbuchstaben, Ziffer und Sonderzeichen. '
             . self::hintShort()
             . ' Tipp: Passwort vom Browser vorschlagen lassen (Schlüssel-Symbol im Feld).';
+        if (!class_exists('UiLocale')) {
+            return $german;
+        }
+
+        return UiLocale::tf(
+            'crm.password.hint',
+            ['min' => (string) self::MIN_LENGTH, 'short' => self::hintShort()],
+            $german
+        );
     }
 
     public static function hintShort(): string
     {
         // Disallowed list is shorter than an allow-list of ~25 punctuation marks.
-        return 'Nicht erlaubt: Leerzeichen sowie " \' \\ < > `';
+        $german = 'Nicht erlaubt: Leerzeichen sowie " \' \\ < > `';
+        if (!class_exists('UiLocale')) {
+            return $german;
+        }
+
+        return UiLocale::text('crm.password.hint_short', $german);
+    }
+
+    /**
+     * @param array<string, scalar|null> $vars
+     */
+    private static function message(string $key, string $german, array $vars = []): string
+    {
+        if (!class_exists('UiLocale')) {
+            return $german;
+        }
+        if ($vars === []) {
+            return UiLocale::text($key, $german);
+        }
+
+        return UiLocale::tf($key, $vars, $german);
     }
 }

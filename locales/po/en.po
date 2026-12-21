@@ -1,0 +1,2007 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: DG CRM\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. crm.action.apply
+msgctxt "crm.action.apply"
+msgid "Übernehmen"
+msgstr "Apply"
+
+#. crm.action.back
+msgctxt "crm.action.back"
+msgid "Zurück"
+msgstr "Back"
+
+#. crm.action.cancel
+msgctxt "crm.action.cancel"
+msgid "Abbrechen"
+msgstr "Cancel"
+
+#. crm.action.delete
+msgctxt "crm.action.delete"
+msgid "Löschen"
+msgstr "Delete"
+
+#. crm.action.edit
+msgctxt "crm.action.edit"
+msgid "Bearbeiten"
+msgstr "Edit"
+
+#. crm.action.next
+msgctxt "crm.action.next"
+msgid "Weiter"
+msgstr "Next"
+
+#. crm.action.print
+msgctxt "crm.action.print"
+msgid "Drucken"
+msgstr "Print"
+
+#. crm.action.save
+msgctxt "crm.action.save"
+msgid "Speichern"
+msgstr "Save"
+
+#. crm.action.search
+msgctxt "crm.action.search"
+msgid "Suchen"
+msgstr "Search"
+
+#. crm.action.send
+msgctxt "crm.action.send"
+msgid "Senden"
+msgstr "Send"
+
+#. crm.action.view
+msgctxt "crm.action.view"
+msgid "Anzeigen"
+msgstr "View"
+
+#. crm.activate.hint
+msgctxt "crm.activate.hint"
+msgid "Bitte vergeben Sie ein Passwort, um Ihr Konto zu aktivieren. {hint}"
+msgstr "Please set a password to activate your account. {hint}"
+
+#. crm.activate.invalid
+msgctxt "crm.activate.invalid"
+msgid "Der Aktivierungslink ist ungültig oder abgelaufen. Bitte wenden Sie sich an Ihren Administrator."
+msgstr "The activation link is invalid or has expired. Please contact your administrator."
+
+#. crm.activate.submit
+msgctxt "crm.activate.submit"
+msgid "Konto aktivieren"
+msgstr "Activate account"
+
+#. crm.activate.success
+msgctxt "crm.activate.success"
+msgid "Ihr Konto ist aktiv. Wir leiten Sie zur Einrichtung weiter."
+msgstr "Your account is active. We will take you to setup."
+
+#. crm.activate.title
+msgctxt "crm.activate.title"
+msgid "Konto aktivieren"
+msgstr "Activate account"
+
+#. crm.app.calendar
+msgctxt "crm.app.calendar"
+msgid "Termin-App (Android)"
+msgstr "Calendar app (Android)"
+
+#. crm.app.employee
+msgctxt "crm.app.employee"
+msgid "Mitarbeiter-App (Android)"
+msgstr "Employee app (Android)"
+
+#. crm.app.heading
+msgctxt "crm.app.heading"
+msgid "Mitarbeiter-App"
+msgstr "Employee app"
+
+#. crm.app.ios
+msgctxt "crm.app.ios"
+msgid "iOS-Download folgt (TestFlight)."
+msgstr "iOS download will follow (TestFlight)."
+
+#. crm.app.manual
+msgctxt "crm.app.manual"
+msgid "Falls die App nicht öffnet: App starten und unter Setup diese Adresse eintragen:"
+msgstr "If the app does not open: start the app and enter this address under Setup:"
+
+#. crm.app.open
+msgctxt "crm.app.open"
+msgid "App öffnen / verbinden"
+msgstr "Open / connect app"
+
+#. crm.app.steps
+msgctxt "crm.app.steps"
+msgid "1. App installieren (Android). 2. Mit dieser Firma verbinden — die CRM-Adresse {url} wird automatisch übernommen."
+msgstr "1. Install the app (Android). 2. Connect it to this company — the CRM address {url} is applied automatically."
+
+#. crm.app.title
+msgctxt "crm.app.title"
+msgid "App verbinden"
+msgstr "Connect app"
+
+#. crm.catalog.fallback
+msgctxt "crm.catalog.fallback"
+msgid "Deutsch"
+msgstr ""
+
+#. crm.catalog.ready
+msgctxt "crm.catalog.ready"
+msgid "Katalog geladen"
+msgstr "Catalog loaded"
+
+#. crm.dashboard.import_go
+msgctxt "crm.dashboard.import_go"
+msgid "Zur Import-Freigabe"
+msgstr "Go to import approval"
+
+#. crm.dashboard.import_text
+msgctxt "crm.dashboard.import_text"
+msgid "Es liegen noch Vorschläge aus Installation oder Massenimport bereit. Gespeichert oder übernommen wird erst nach Ihrer Prüfung."
+msgstr "Suggestions from setup or bulk import are still waiting. Nothing is saved or applied until you have reviewed them."
+
+#. crm.dashboard.import_title
+msgctxt "crm.dashboard.import_title"
+msgid "Import noch freigeben"
+msgstr "Approve import first"
+
+#. crm.dashboard.lead
+msgctxt "crm.dashboard.lead"
+msgid "Wählen Sie im Menü links ein Modul oder starten Sie direkt über eine Kachel."
+msgstr "Choose a module in the menu on the left or start from a tile."
+
+#. crm.dashboard.no_department_text
+msgctxt "crm.dashboard.no_department_text"
+msgid "Sie sind als Mitarbeiter registriert, aber noch keiner Abteilung zugeordnet. Bitte wenden Sie sich an die Verwaltung."
+msgstr "You are registered as an employee but not yet assigned to a department. Please contact administration."
+
+#. crm.dashboard.no_department_title
+msgctxt "crm.dashboard.no_department_title"
+msgid "Keine Abteilungszuordnung"
+msgstr "No department assignment"
+
+#. crm.dashboard.no_modules
+msgctxt "crm.dashboard.no_modules"
+msgid "Für Ihr Konto sind derzeit keine Module freigeschaltet."
+msgstr "No modules are enabled for your account at the moment."
+
+#. crm.dashboard.welcome
+msgctxt "crm.dashboard.welcome"
+msgid "Willkommen, {name}"
+msgstr "Welcome, {name}"
+
+#. crm.forgot.back
+msgctxt "crm.forgot.back"
+msgid "Zurück zur Anmeldung"
+msgstr "Back to sign-in"
+
+#. crm.forgot.error.empty
+msgctxt "crm.forgot.error.empty"
+msgid "Bitte E-Mail oder Benutzername eingeben."
+msgstr "Please enter email or username."
+
+#. crm.forgot.hint
+msgctxt "crm.forgot.hint"
+msgid "Geben Sie die E-Mail-Adresse oder den Benutzernamen Ihres Kontos ein. Sie erhalten einen Link zum Festlegen eines neuen Passworts."
+msgstr "Enter the email address or username of your account. You will receive a link to set a new password."
+
+#. crm.forgot.identifier
+msgctxt "crm.forgot.identifier"
+msgid "E-Mail oder Benutzername"
+msgstr "Email or username"
+
+#. crm.forgot.submit
+msgctxt "crm.forgot.submit"
+msgid "Link senden"
+msgstr "Send link"
+
+#. crm.forgot.success
+msgctxt "crm.forgot.success"
+msgid "Falls ein passendes Konto mit hinterlegter E-Mail existiert, erhalten Sie in Kürze eine Nachricht mit weiteren Schritten."
+msgstr "If a matching account with an email address exists, you will receive a message with the next steps shortly."
+
+#. crm.forgot.title
+msgctxt "crm.forgot.title"
+msgid "Passwort vergessen"
+msgstr "Forgot password"
+
+#. crm.kichel.ask
+msgctxt "crm.kichel.ask"
+msgid "Frage an Kichel"
+msgstr "Question for Kichel"
+
+#. crm.kichel.chip.discount
+msgctxt "crm.kichel.chip.discount"
+msgid "Skonto"
+msgstr "Cash discount"
+
+#. crm.kichel.chip.docs
+msgctxt "crm.kichel.chip.docs"
+msgid "Belege"
+msgstr "Documents"
+
+#. crm.kichel.chip.note
+msgctxt "crm.kichel.chip.note"
+msgid "Kontakt-Notiz"
+msgstr "Contact note"
+
+#. crm.kichel.chip.pages
+msgctxt "crm.kichel.chip.pages"
+msgid "Pflichtseiten"
+msgstr "Required pages"
+
+#. crm.kichel.chip.vat
+msgctxt "crm.kichel.chip.vat"
+msgid "USt-ID"
+msgstr "VAT ID"
+
+#. crm.kichel.close
+msgctxt "crm.kichel.close"
+msgid "Schließen"
+msgstr "Close"
+
+#. crm.kichel.dialog
+msgctxt "crm.kichel.dialog"
+msgid "Kichel Hilfe"
+msgstr "Kichel help"
+
+#. crm.kichel.hello
+msgctxt "crm.kichel.hello"
+msgid "Hallo! Ich helfe dir, im CRM schnell den richtigen Weg zu finden — stell einfach deine Frage oder wähle ein Stichwort."
+msgstr "Hello! I help you find the right place in the CRM — just ask your question or choose a keyword."
+
+#. crm.kichel.lead
+msgctxt "crm.kichel.lead"
+msgid "Schnelle Hilfe im CRM"
+msgstr "Quick help in the CRM"
+
+#. crm.kichel.log
+msgctxt "crm.kichel.log"
+msgid "Protokoll"
+msgstr "Log"
+
+#. crm.kichel.open
+msgctxt "crm.kichel.open"
+msgid "Kichel — CRM-Hilfe"
+msgstr "Kichel — CRM help"
+
+#. crm.kichel.placeholder
+msgctxt "crm.kichel.placeholder"
+msgid "Frage stellen …"
+msgstr "Ask a question …"
+
+#. crm.locale.apply
+msgctxt "crm.locale.apply"
+msgid "Übernehmen"
+msgstr "Apply"
+
+#. crm.locale.csrf
+msgctxt "crm.locale.csrf"
+msgid "Sitzung abgelaufen. Bitte erneut versuchen."
+msgstr "Session expired. Please try again."
+
+#. crm.locale.de
+msgctxt "crm.locale.de"
+msgid "Deutsch"
+msgstr "Deutsch"
+
+#. crm.locale.en
+msgctxt "crm.locale.en"
+msgid "English"
+msgstr "English"
+
+#. crm.locale.invalid
+msgctxt "crm.locale.invalid"
+msgid "Diese Sprache ist nicht verfügbar."
+msgstr "This language is not available."
+
+#. crm.locale.label
+msgctxt "crm.locale.label"
+msgid "Sprache"
+msgstr "Language"
+
+#. crm.locale.saved
+msgctxt "crm.locale.saved"
+msgid "Sprache gespeichert."
+msgstr "Language saved."
+
+#. crm.login.error.csrf
+msgctxt "crm.login.error.csrf"
+msgid "Sitzung abgelaufen. Bitte erneut versuchen."
+msgstr "Session expired. Please try again."
+
+#. crm.login.error.empty
+msgctxt "crm.login.error.empty"
+msgid "Bitte Benutzername und Passwort eingeben."
+msgstr "Please enter username and password."
+
+#. crm.login.error.failed
+msgctxt "crm.login.error.failed"
+msgid "Anmeldung fehlgeschlagen. Benutzername oder Passwort ist falsch."
+msgstr "Sign-in failed. Username or password is incorrect."
+
+#. crm.login.error.no_access
+msgctxt "crm.login.error.no_access"
+msgid "Für dieses Konto ist kein CRM-Zugang freigeschaltet."
+msgstr "This account is not enabled for CRM access."
+
+#. crm.login.error.no_db
+msgctxt "crm.login.error.no_db"
+msgid "Anmeldung nicht möglich — für diese Domain ist das CRM noch nicht eingerichtet (keine Datenbank)."
+msgstr "Sign-in is not possible — the CRM is not set up for this domain yet (no database)."
+
+#. crm.login.forgot
+msgctxt "crm.login.forgot"
+msgid "Passwort vergessen?"
+msgstr "Forgot password?"
+
+#. crm.login.password
+msgctxt "crm.login.password"
+msgid "Passwort"
+msgstr "Password"
+
+#. crm.login.register
+msgctxt "crm.login.register"
+msgid "Als Kunde registrieren"
+msgstr "Register as a customer"
+
+#. crm.login.submit
+msgctxt "crm.login.submit"
+msgid "Anmelden"
+msgstr "Sign in"
+
+#. crm.login.subtitle
+msgctxt "crm.login.subtitle"
+msgid "CRM-Anmeldung"
+msgstr "CRM sign-in"
+
+#. crm.login.title
+msgctxt "crm.login.title"
+msgid "Anmelden"
+msgstr "Sign in"
+
+#. crm.login.user
+msgctxt "crm.login.user"
+msgid "Benutzername oder E-Mail"
+msgstr "Username or email"
+
+#. crm.mailbox.hint
+msgctxt "crm.mailbox.hint"
+msgid "Vergessen Sie selbst ein Passwort für Ihr geschäftliches Postfach (mindestens 8 Zeichen)."
+msgstr "Choose a password for your business mailbox yourself (at least 8 characters)."
+
+#. crm.mailbox.invalid
+msgctxt "crm.mailbox.invalid"
+msgid "Der Link ist ungültig oder abgelaufen. Bitte wenden Sie sich an Ihren Administrator."
+msgstr "The link is invalid or has expired. Please contact your administrator."
+
+#. crm.mailbox.title
+msgctxt "crm.mailbox.title"
+msgid "Postfach-Passwort"
+msgstr "Mailbox password"
+
+#. crm.menu.akademie
+msgctxt "crm.menu.akademie"
+msgid "Akademie"
+msgstr "Academy"
+
+#. crm.menu.artikel
+msgctxt "crm.menu.artikel"
+msgid "Artikel"
+msgstr "Items"
+
+#. crm.menu.artikel-leistungen
+msgctxt "crm.menu.artikel-leistungen"
+msgid "Leistungen"
+msgstr "Services"
+
+#. crm.menu.auftraege
+msgctxt "crm.menu.auftraege"
+msgid "Aufträge"
+msgstr "Orders"
+
+#. crm.menu.auftraege-auswertung
+msgctxt "crm.menu.auftraege-auswertung"
+msgid "Auswertung"
+msgstr "Evaluation"
+
+#. crm.menu.auftraege-board
+msgctxt "crm.menu.auftraege-board"
+msgid "Board"
+msgstr "Board"
+
+#. crm.menu.auftraege-pipeline
+msgctxt "crm.menu.auftraege-pipeline"
+msgid "Vertrieb"
+msgstr "Sales"
+
+#. crm.menu.auftraege-zeitplan
+msgctxt "crm.menu.auftraege-zeitplan"
+msgid "Zeitplan"
+msgstr "Schedule"
+
+#. crm.menu.bilder
+msgctxt "crm.menu.bilder"
+msgid "Media"
+msgstr "Media"
+
+#. crm.menu.buchhaltung-anlagenbuch
+msgctxt "crm.menu.buchhaltung-anlagenbuch"
+msgid "Anlagenbuch"
+msgstr "Fixed assets"
+
+#. crm.menu.buchhaltung-anschaffungsrechner
+msgctxt "crm.menu.buchhaltung-anschaffungsrechner"
+msgid "Anschaffungsrechner"
+msgstr "Acquisition calculator"
+
+#. crm.menu.buchhaltung-auswertungen
+msgctxt "crm.menu.buchhaltung-auswertungen"
+msgid "Bilanz & GuV"
+msgstr "Balance sheet & P&L"
+
+#. crm.menu.buchhaltung-bankabgleich
+msgctxt "crm.menu.buchhaltung-bankabgleich"
+msgid "Bankabgleich"
+msgstr "Bank reconciliation"
+
+#. crm.menu.buchhaltung-belege
+msgctxt "crm.menu.buchhaltung-belege"
+msgid "Belege"
+msgstr "Documents"
+
+#. crm.menu.buchhaltung-bwa
+msgctxt "crm.menu.buchhaltung-bwa"
+msgid "BWA"
+msgstr "BWA"
+
+#. crm.menu.buchhaltung-jahresabschluss
+msgctxt "crm.menu.buchhaltung-jahresabschluss"
+msgid "Jahresabschluss"
+msgstr "Year-end close"
+
+#. crm.menu.buchhaltung-kassenbuch
+msgctxt "crm.menu.buchhaltung-kassenbuch"
+msgid "Kassenbuch"
+msgstr "Cash book"
+
+#. crm.menu.buchhaltung-konten
+msgctxt "crm.menu.buchhaltung-konten"
+msgid "Konten"
+msgstr "Accounts"
+
+#. crm.menu.buchhaltung-kontenuebersicht
+msgctxt "crm.menu.buchhaltung-kontenuebersicht"
+msgid "Kontenübersicht"
+msgstr "Account overview"
+
+#. crm.menu.buchhaltung-manuelle-buchung
+msgctxt "crm.menu.buchhaltung-manuelle-buchung"
+msgid "Manuelle Buchungen"
+msgstr "Manual entries"
+
+#. crm.menu.buchhaltung-opos
+msgctxt "crm.menu.buchhaltung-opos"
+msgid "Offene Posten"
+msgstr "Open items"
+
+#. crm.menu.buchhaltung-steuerberater-export
+msgctxt "crm.menu.buchhaltung-steuerberater-export"
+msgid "Steuerberater-Export"
+msgstr "Tax advisor export"
+
+#. crm.menu.buchhaltung-susa
+msgctxt "crm.menu.buchhaltung-susa"
+msgid "SuSa"
+msgstr "SuSa"
+
+#. crm.menu.buchhaltung-ueberweisungen
+msgctxt "crm.menu.buchhaltung-ueberweisungen"
+msgid "Überweisungen"
+msgstr "Transfers"
+
+#. crm.menu.buchhaltung-ustva
+msgctxt "crm.menu.buchhaltung-ustva"
+msgid "UStVA"
+msgstr "UStVA"
+
+#. crm.menu.dashboard
+msgctxt "crm.menu.dashboard"
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#. crm.menu.dienstleistungen-auftraege
+msgctxt "crm.menu.dienstleistungen-auftraege"
+msgid "Auftrag/Angebot"
+msgstr "Order/quote"
+
+#. crm.menu.dokumentenverfasser
+msgctxt "crm.menu.dokumentenverfasser"
+msgid "Dokumentenverfasser"
+msgstr "Document writer"
+
+#. crm.menu.einstellungen
+msgctxt "crm.menu.einstellungen"
+msgid "Einstellungen"
+msgstr "Settings"
+
+#. crm.menu.einstellungen-lohn
+msgctxt "crm.menu.einstellungen-lohn"
+msgid "AG-Stammdaten (Lohn)"
+msgstr "Employer payroll data"
+
+#. crm.menu.gutscheine
+msgctxt "crm.menu.gutscheine"
+msgid "Gutscheine"
+msgstr "Vouchers"
+
+#. crm.menu.gutscheine-flyer-vorlagen
+msgctxt "crm.menu.gutscheine-flyer-vorlagen"
+msgid "Flyer-Vorlagen"
+msgstr "Flyer templates"
+
+#. crm.menu.hr-abteilungen
+msgctxt "crm.menu.hr-abteilungen"
+msgid "Abteilung"
+msgstr "Department"
+
+#. crm.menu.hr-bewerber
+msgctxt "crm.menu.hr-bewerber"
+msgid "Bewerber"
+msgstr "Applicants"
+
+#. crm.menu.hr-stellen
+msgctxt "crm.menu.hr-stellen"
+msgid "Stellen"
+msgstr "Jobs"
+
+#. crm.menu.hr-teams
+msgctxt "crm.menu.hr-teams"
+msgid "Team"
+msgstr "Team"
+
+#. crm.menu.hr-vertragsvorlagen
+msgctxt "crm.menu.hr-vertragsvorlagen"
+msgid "Vertragsvorlagen"
+msgstr "Contract templates"
+
+#. crm.menu.import-freigabe
+msgctxt "crm.menu.import-freigabe"
+msgid "Import-Freigabe"
+msgstr "Import approval"
+
+#. crm.menu.kdv-dashboard
+msgctxt "crm.menu.kdv-dashboard"
+msgid "Übersicht"
+msgstr "Overview"
+
+#. crm.menu.kdv-kunden
+msgctxt "crm.menu.kdv-kunden"
+msgid "SaaS-Kunden"
+msgstr "SaaS customers"
+
+#. crm.menu.kdv-support
+msgctxt "crm.menu.kdv-support"
+msgid "Support-Freigaben"
+msgstr "Support grants"
+
+#. crm.menu.kontakte
+msgctxt "crm.menu.kontakte"
+msgid "Kontakte"
+msgstr "Contacts"
+
+#. crm.menu.lager
+msgctxt "crm.menu.lager"
+msgid "Lager"
+msgstr "Warehouse"
+
+#. crm.menu.lohn-auswertungen
+msgctxt "crm.menu.lohn-auswertungen"
+msgid "SV-Portal / Auswertungen"
+msgstr "Social insurance / reports"
+
+#. crm.menu.lohn-beitragstabellen
+msgctxt "crm.menu.lohn-beitragstabellen"
+msgid "Beitragstabellen"
+msgstr "Contribution tables"
+
+#. crm.menu.lohn-elster
+msgctxt "crm.menu.lohn-elster"
+msgid "Lohnsteuer ELSTER"
+msgstr "Payroll tax ELSTER"
+
+#. crm.menu.lohn-lohnarten
+msgctxt "crm.menu.lohn-lohnarten"
+msgid "Lohnarten"
+msgstr "Pay types"
+
+#. crm.menu.lohn-lohnkonto
+msgctxt "crm.menu.lohn-lohnkonto"
+msgid "Lohnkonto"
+msgstr "Payroll account"
+
+#. crm.menu.lohn-monatslauf
+msgctxt "crm.menu.lohn-monatslauf"
+msgid "Monatslauf"
+msgstr "Monthly payroll"
+
+#. crm.menu.post
+msgctxt "crm.menu.post"
+msgid "E-Mail-Postfächer"
+msgstr "Mailboxes"
+
+#. crm.menu.profile
+msgctxt "crm.menu.profile"
+msgid "Mein Profil"
+msgstr "My profile"
+
+#. crm.menu.registerkasse-bons
+msgctxt "crm.menu.registerkasse-bons"
+msgid "Bons"
+msgstr "Receipts"
+
+#. crm.menu.registerkasse-filialen
+msgctxt "crm.menu.registerkasse-filialen"
+msgid "Filialen"
+msgstr "Branches"
+
+#. crm.menu.registerkasse-journal
+msgctxt "crm.menu.registerkasse-journal"
+msgid "Bon-Journal"
+msgstr "Receipt journal"
+
+#. crm.menu.registerkasse-kassen
+msgctxt "crm.menu.registerkasse-kassen"
+msgid "Kassen"
+msgstr "Registers"
+
+#. crm.menu.registerkasse-meldung
+msgctxt "crm.menu.registerkasse-meldung"
+msgid "Kassenmeldung"
+msgstr "Register notice"
+
+#. crm.menu.registerkasse-tagesabschluss
+msgctxt "crm.menu.registerkasse-tagesabschluss"
+msgid "Tagesabschluss"
+msgstr "Daily close"
+
+#. crm.menu.registerkasse-tse
+msgctxt "crm.menu.registerkasse-tse"
+msgid "TSE-Zuordnung"
+msgstr "TSE assignment"
+
+#. crm.menu.reklamation
+msgctxt "crm.menu.reklamation"
+msgid "Reklamation"
+msgstr "Complaints"
+
+#. crm.menu.rezeptur
+msgctxt "crm.menu.rezeptur"
+msgid "Rezeptur"
+msgstr "Recipes"
+
+#. crm.menu.superkihel
+msgctxt "crm.menu.superkihel"
+msgid "Super-Kichel"
+msgstr "Super-Kichel"
+
+#. crm.menu.support-freigabe
+msgctxt "crm.menu.support-freigabe"
+msgid "Support-Freigabe"
+msgstr "Support access"
+
+#. crm.menu.support-zuschauen
+msgctxt "crm.menu.support-zuschauen"
+msgid "Bildschirm zuschauen"
+msgstr "Watch screen"
+
+#. crm.menu.telefon
+msgctxt "crm.menu.telefon"
+msgid "Telefon"
+msgstr "Phone"
+
+#. crm.menu.terminkalender
+msgctxt "crm.menu.terminkalender"
+msgid "Terminkalender"
+msgstr "Calendar"
+
+#. crm.menu.videos
+msgctxt "crm.menu.videos"
+msgid "Social-Video"
+msgstr "Social video"
+
+#. crm.menu.website-chrome
+msgctxt "crm.menu.website-chrome"
+msgid "Kopf & Fuß"
+msgstr "Header & footer"
+
+#. crm.menu.website-design
+msgctxt "crm.menu.website-design"
+msgid "Design"
+msgstr "Design"
+
+#. crm.menu.website-formulare
+msgctxt "crm.menu.website-formulare"
+msgid "Formulare"
+msgstr "Forms"
+
+#. crm.menu.website-gutschein-flyer
+msgctxt "crm.menu.website-gutschein-flyer"
+msgid "Gutschein-Flyer"
+msgstr "Voucher flyer"
+
+#. crm.menu.website-import-freigabe
+msgctxt "crm.menu.website-import-freigabe"
+msgid "Website-Import prüfen"
+msgstr "Review website import"
+
+#. crm.menu.website-menu
+msgctxt "crm.menu.website-menu"
+msgid "Menü"
+msgstr "Menu"
+
+#. crm.menu.website-seiten
+msgctxt "crm.menu.website-seiten"
+msgid "Seiten"
+msgstr "Pages"
+
+#. crm.menu.website-statistik
+msgctxt "crm.menu.website-statistik"
+msgid "Statistik"
+msgstr "Statistics"
+
+#. crm.menu.zeiterfassung
+msgctxt "crm.menu.zeiterfassung"
+msgid "Zeiterfassung"
+msgstr "Time tracking"
+
+#. crm.nav.back
+msgctxt "crm.nav.back"
+msgid "Zurück"
+msgstr "Back"
+
+#. crm.nav.page_of
+msgctxt "crm.nav.page_of"
+msgid "Seite {page} von {pages}"
+msgstr "Page {page} of {pages}"
+
+#. crm.nav.pages
+msgctxt "crm.nav.pages"
+msgid "Seiten"
+msgstr "Pages"
+
+#. crm.password.ascii
+msgctxt "crm.password.ascii"
+msgid "Nur druckbare ASCII-Zeichen erlaubt (keine Umlaute/Leerzeichen/Emoji)."
+msgstr "Only printable ASCII characters are allowed (no umlauts, spaces or emoji)."
+
+#. crm.password.digit
+msgctxt "crm.password.digit"
+msgid "Mindestens eine Ziffer erforderlich."
+msgstr "At least one digit is required."
+
+#. crm.password.disallowed
+msgctxt "crm.password.disallowed"
+msgid "Unzulässiges Zeichen."
+msgstr "Character not allowed."
+
+#. crm.password.hide
+msgctxt "crm.password.hide"
+msgid "Passwort verbergen"
+msgstr "Hide password"
+
+#. crm.password.hint
+msgctxt "crm.password.hint"
+msgid "Mindestens {min} Zeichen, mit Groß- und Kleinbuchstaben, Ziffer und Sonderzeichen. {short} Tipp: Passwort vom Browser vorschlagen lassen (Schlüssel-Symbol im Feld)."
+msgstr "At least {min} characters, with upper and lower case, a digit and a special character. {short} Tip: let the browser suggest a password (key icon in the field)."
+
+#. crm.password.hint_short
+msgctxt "crm.password.hint_short"
+msgid "Nicht erlaubt: Leerzeichen sowie \" ' \\ < > `"
+msgstr "Not allowed: spaces and \" ' \\ < > `"
+
+#. crm.password.lower
+msgctxt "crm.password.lower"
+msgid "Mindestens ein Kleinbuchstabe erforderlich."
+msgstr "At least one lowercase letter is required."
+
+#. crm.password.min
+msgctxt "crm.password.min"
+msgid "Passwort mindestens {min} Zeichen."
+msgstr "Password must be at least {min} characters."
+
+#. crm.password.mismatch
+msgctxt "crm.password.mismatch"
+msgid "Passwörter stimmen nicht überein."
+msgstr "Passwords do not match."
+
+#. crm.password.repeat
+msgctxt "crm.password.repeat"
+msgid "Passwort wiederholen"
+msgstr "Repeat password"
+
+#. crm.password.show
+msgctxt "crm.password.show"
+msgid "Passwort anzeigen"
+msgstr "Show password"
+
+#. crm.password.special
+msgctxt "crm.password.special"
+msgid "Mindestens ein Sonderzeichen erforderlich."
+msgstr "At least one special character is required."
+
+#. crm.password.upper
+msgctxt "crm.password.upper"
+msgid "Mindestens ein Großbuchstabe erforderlich."
+msgstr "At least one uppercase letter is required."
+
+#. crm.profile.back
+msgctxt "crm.profile.back"
+msgid "Zurück zum Dashboard"
+msgstr "Back to dashboard"
+
+#. crm.profile.display_name
+msgctxt "crm.profile.display_name"
+msgid "Anzeigename"
+msgstr "Display name"
+
+#. crm.profile.email
+msgctxt "crm.profile.email"
+msgid "E-Mail"
+msgstr "Email"
+
+#. crm.profile.readonly
+msgctxt "crm.profile.readonly"
+msgid "Nur Lesezugriff"
+msgstr "Read only"
+
+#. crm.profile.readonly_note
+msgctxt "crm.profile.readonly_note"
+msgid "Als Kunde sehen Sie nur Ihr Profil. Änderungen an Geschäftsdaten bitte an uns richten."
+msgstr "As a customer you only see your profile. Please send changes to business data to us."
+
+#. crm.profile.role
+msgctxt "crm.profile.role"
+msgid "Rolle"
+msgstr "Role"
+
+#. crm.profile.title
+msgctxt "crm.profile.title"
+msgid "Mein Profil"
+msgstr "My profile"
+
+#. crm.profile.username
+msgctxt "crm.profile.username"
+msgid "Benutzername"
+msgstr "Username"
+
+#. crm.register.email_hint
+msgctxt "crm.register.email_hint"
+msgid "Die Domain muss per DNS erreichbar sein (MX/A)."
+msgstr "The domain must be reachable via DNS (MX/A)."
+
+#. crm.register.have_account
+msgctxt "crm.register.have_account"
+msgid "Bereits ein Konto? Anmelden"
+msgstr "Already have an account? Sign in"
+
+#. crm.register.heading
+msgctxt "crm.register.heading"
+msgid "Kundenkonto"
+msgstr "Customer account"
+
+#. crm.register.submit
+msgctxt "crm.register.submit"
+msgid "Registrieren"
+msgstr "Register"
+
+#. crm.register.subtitle
+msgctxt "crm.register.subtitle"
+msgid "Registrierung für {name}"
+msgstr "Registration for {name}"
+
+#. crm.register.title
+msgctxt "crm.register.title"
+msgid "Registrieren"
+msgstr "Register"
+
+#. crm.reset.invalid
+msgctxt "crm.reset.invalid"
+msgid "Der Link ist ungültig oder abgelaufen."
+msgstr "The link is invalid or has expired."
+
+#. crm.reset.request
+msgctxt "crm.reset.request"
+msgid "Neuen Link anfordern"
+msgstr "Request a new link"
+
+#. crm.reset.saved
+msgctxt "crm.reset.saved"
+msgid "Ihr Passwort wurde geändert. Sie können sich jetzt anmelden."
+msgstr "Your password has been changed. You can sign in now."
+
+#. crm.reset.submit
+msgctxt "crm.reset.submit"
+msgid "Passwort speichern"
+msgstr "Save password"
+
+#. crm.reset.title
+msgctxt "crm.reset.title"
+msgid "Neues Passwort"
+msgstr "New password"
+
+#. crm.reset.to_login
+msgctxt "crm.reset.to_login"
+msgid "Zur Anmeldung"
+msgstr "Go to sign-in"
+
+#. crm.role.administrator
+msgctxt "crm.role.administrator"
+msgid "Administrator"
+msgstr "Administrator"
+
+#. crm.role.dg_eigenmitarbeiter
+msgctxt "crm.role.dg_eigenmitarbeiter"
+msgid "Mitarbeiter"
+msgstr "Employee"
+
+#. crm.role.dg_kunde
+msgctxt "crm.role.dg_kunde"
+msgid "Kunde"
+msgstr "Customer"
+
+#. crm.section.attention
+msgctxt "crm.section.attention"
+msgid "Offene Import-Prüfungen"
+msgstr "Open import reviews"
+
+#. crm.section.buchhaltung
+msgctxt "crm.section.buchhaltung"
+msgid "Buchhaltung"
+msgstr "Accounting"
+
+#. crm.section.dienstleistungen
+msgctxt "crm.section.dienstleistungen"
+msgid "Dienstleistungen"
+msgstr "Services"
+
+#. crm.section.hint
+msgctxt "crm.section.hint"
+msgid "Hinweis"
+msgstr "Note"
+
+#. crm.section.hr
+msgctxt "crm.section.hr"
+msgid "HR"
+msgstr "HR"
+
+#. crm.section.kdv
+msgctxt "crm.section.kdv"
+msgid "SaaS-Kunden (Ganz Soft)"
+msgstr "SaaS customers"
+
+#. crm.section.kommunikation
+msgctxt "crm.section.kommunikation"
+msgid "Kommunikation"
+msgstr "Communication"
+
+#. crm.section.nav
+msgctxt "crm.section.nav"
+msgid "Navigation"
+msgstr "Navigation"
+
+#. crm.section.registerkasse
+msgctxt "crm.section.registerkasse"
+msgid "Registerkasse"
+msgstr "Cash register"
+
+#. crm.section.system
+msgctxt "crm.section.system"
+msgid "System"
+msgstr "System"
+
+#. crm.section.warenwirtschaft
+msgctxt "crm.section.warenwirtschaft"
+msgid "Warenwirtschaft"
+msgstr "Inventory"
+
+#. crm.section.website
+msgctxt "crm.section.website"
+msgid "Website"
+msgstr "Website"
+
+#. crm.settings.lead.abteilungen
+msgctxt "crm.settings.lead.abteilungen"
+msgid "Abteilungen und Zuordnung von Mitarbeitern."
+msgstr "Departments and assignment of employees."
+
+#. crm.settings.lead.agb
+msgctxt "crm.settings.lead.agb"
+msgid "Impressum, Datenschutz, AGB, Widerruf — allgemein oder je Produktgruppe (Tabs)."
+msgstr "Imprint, privacy, terms, withdrawal — general or per product group (tabs)."
+
+#. crm.settings.lead.allgemein
+msgctxt "crm.settings.lead.allgemein"
+msgid "Allgemeine CRM-Optionen und Standardverhalten."
+msgstr "General CRM options and default behavior."
+
+#. crm.settings.lead.arbeitszeiten
+msgctxt "crm.settings.lead.arbeitszeiten"
+msgid "Öffnungs- und Buchungszeiten im Kalender."
+msgstr "Opening and booking hours in the calendar."
+
+#. crm.settings.lead.auftragsbearbeitung
+msgctxt "crm.settings.lead.auftragsbearbeitung"
+msgid "Schalter und Bausteine für die Bearbeitung auf der Belegkette. Standard aus."
+msgstr "Switches and building blocks for handling on the document chain. Off by default."
+
+#. crm.settings.lead.backup
+msgctxt "crm.settings.lead.backup"
+msgid "Tägliche Instanzdaten-Backups: Datenbank, storage/ und lokale Configs."
+msgstr "Daily instance backups: database, storage/ and local configs."
+
+#. crm.settings.lead.belegdarstellung
+msgctxt "crm.settings.lead.belegdarstellung"
+msgid "Kunden-PDF der Belegkette: Textvorlagen und Anzahlung — nicht Nummernkreise; § 19 unter Firmendaten."
+msgstr "Customer PDF of the document chain: text templates and deposit — not number ranges; § 19 under company data."
+
+#. crm.settings.lead.benachrichtigungen
+msgctxt "crm.settings.lead.benachrichtigungen"
+msgid "Kopf- und Fußzeile, E-Mail-Vorlagen für Terminkalender und freie Abteilungsvorlagen. Zuordnung pro Abteilung unter Einstellungen → HR → Abteilungen."
+msgstr "Header and footer, email templates for the calendar and free department templates. Assignment per department under Settings → HR → Departments."
+
+#. crm.settings.lead.briefpapier
+msgctxt "crm.settings.lead.briefpapier"
+msgid "DIN-5008-Zonen, Logo, Infoblock, Fußpflichtangaben und Exportformate für den Dokumentenverfasser."
+msgstr "DIN 5008 zones, logo, info block, required footer details and export formats for the document writer."
+
+#. crm.settings.lead.chart-of-accounts
+msgctxt "crm.settings.lead.chart-of-accounts"
+msgid "Standardkontenrahmen SKR03 oder SKR04 für die Buchhaltung."
+msgstr "Standard chart of accounts SKR03 or SKR04 for accounting."
+
+#. crm.settings.lead.crm-darstellung
+msgctxt "crm.settings.lead.crm-darstellung"
+msgid "Farben der CRM-Oberfläche: Menü, Seitenleiste, Hintergrund und Buttons."
+msgstr "Colors of the CRM interface: menu, sidebar, background and buttons."
+
+#. crm.settings.lead.datenbank
+msgctxt "crm.settings.lead.datenbank"
+msgid "MariaDB-Verbindung und Datenbank-Tabellen."
+msgstr "MariaDB connection and database tables."
+
+#. crm.settings.lead.datum-uhrzeit
+msgctxt "crm.settings.lead.datum-uhrzeit"
+msgid "Schreibweise von Datum und Uhrzeit sowie die Zeitzone für Uhrzeiten. Die Buchhaltung bleibt bei Tag.Monat.Jahr."
+msgstr "How date and time are written, and the time zone for clock times. Accounting stays on day.month.year."
+
+#. crm.settings.lead.einheiten
+msgctxt "crm.settings.lead.einheiten"
+msgid "Mengeneinheiten für Artikel, Leistungen und Lager — Standard anhaken oder eigene anlegen."
+msgstr "Quantity units for items, services and warehouse — mark a default or add your own."
+
+#. crm.settings.lead.elster
+msgctxt "crm.settings.lead.elster"
+msgid "Vorbereitung direkter ELSTER-Übermittlung — bis Server-Umzug: CSV-Modus."
+msgstr "Preparation for direct ELSTER submission — CSV mode until the server move."
+
+#. crm.settings.lead.email
+msgctxt "crm.settings.lead.email"
+msgid "SMTP-Server, Versand und Archiv ausgehender E-Mails."
+msgstr "SMTP server, sending and archive of outgoing email."
+
+#. crm.settings.lead.firmendaten
+msgctxt "crm.settings.lead.firmendaten"
+msgid "Firma, Anschrift, Kontakt, Steuernummern und steuerliche Sonderfälle (u. a. § 19)."
+msgstr "Company, address, contact, tax numbers and special tax cases (including § 19)."
+
+#. crm.settings.lead.instagram-publish
+msgctxt "crm.settings.lead.instagram-publish"
+msgid "Meta-App, Access-Stufe und OAuth für Reels auf Instagram Professional (Content Publishing)."
+msgstr "Meta app, access level and OAuth for Reels on Instagram Professional (content publishing)."
+
+#. crm.settings.lead.kalender-darstellung
+msgctxt "crm.settings.lead.kalender-darstellung"
+msgid "Farben des öffentlichen Buchungskalenders (Shortcode und Einbindung)."
+msgstr "Colors of the public booking calendar (shortcode and embed)."
+
+#. crm.settings.lead.kalender-einbindung
+msgctxt "crm.settings.lead.kalender-einbindung"
+msgid "Online-Terminbuchung für Kunden aktivieren und öffentliche Buchungsseite verwalten."
+msgstr "Enable online booking for customers and manage the public booking page."
+
+#. crm.settings.lead.kalender-team
+msgctxt "crm.settings.lead.kalender-team"
+msgid "Buchungsbereiche und Mitarbeiter für den Terminkalender."
+msgstr "Booking areas and employees for the calendar."
+
+#. crm.settings.lead.lager-struktur
+msgctxt "crm.settings.lead.lager-struktur"
+msgid "Lagerorte, Hallen, Regale und Stellplätze — Stammdaten für Positionscodes."
+msgstr "Warehouse locations, halls, shelves and bins — master data for position codes."
+
+#. crm.settings.lead.ldap
+msgctxt "crm.settings.lead.ldap"
+msgid "CRM-Login lokal. LDAP-Telefonbuch (Kontakte → Telefon/PC) ist getrennt und läuft nicht über diese Login-Einstellungen."
+msgstr "CRM sign-in is local. The LDAP phone book (Contacts → Phone/PC) is separate and does not use these sign-in settings."
+
+#. crm.settings.lead.linkedin-publish
+msgctxt "crm.settings.lead.linkedin-publish"
+msgid "Community-Management-App und Page-Admin-OAuth für Video-Posts (getrennt vom Stellenexport)."
+msgstr "Community management app and page-admin OAuth for video posts (separate from job export)."
+
+#. crm.settings.lead.linkedin-recruiting
+msgctxt "crm.settings.lead.linkedin-recruiting"
+msgid "Job Posting API: nur nach App-Review / Partner-Freigabe; OAuth2 Client Credentials und Firmen-Seiten-ID."
+msgstr "Job Posting API: only after app review / partner approval; OAuth2 client credentials and company page ID."
+
+#. crm.settings.lead.lohn
+msgctxt "crm.settings.lead.lohn"
+msgid "Arbeitgeber-Stammdaten für die Lohnabrechnung (Umlagen, Bundesland, SEPA-Konto). Firmendaten bleiben unter Grundlagen → Firmendaten."
+msgstr "Employer master data for payroll (levies, federal state, SEPA account). Company data stays under Basics → Company data."
+
+#. crm.settings.lead.nummernkreise
+msgctxt "crm.settings.lead.nummernkreise"
+msgid "Belege (Angebot, Rechnung, Schlussrechnung) und Stammdaten (Artikel, Leistung, Kunde, Lieferant)."
+msgstr "Documents (quote, invoice, final invoice) and master data (item, service, customer, supplier)."
+
+#. crm.settings.lead.payment-terms
+msgctxt "crm.settings.lead.payment-terms"
+msgid "Skonto-Stufen mit Zeitvorgaben und automatischer Mahnversand mit Mahngebühren."
+msgstr "Cash-discount steps with deadlines and automatic reminders with reminder fees."
+
+#. crm.settings.lead.postfaecher
+msgctxt "crm.settings.lead.postfaecher"
+msgid "Allgemeine Postfächer, Zugriffsrechte und Webhook-URLs für IMAP→Webhook-Dienste."
+msgstr "Shared mailboxes, access rights and webhook URLs for IMAP-to-webhook services."
+
+#. crm.settings.lead.recruiting-mail
+msgctxt "crm.settings.lead.recruiting-mail"
+msgid "Benachrichtigungen an Personalstelle und Bewerber bei neuer Bewerbung und Statuswechsel."
+msgstr "Notices to HR and applicants for a new application and a status change."
+
+#. crm.settings.lead.recruiting-privacy
+msgctxt "crm.settings.lead.recruiting-privacy"
+msgid "Löschfrist nach Absage, Texte auf /rekrut und Freigabe-Vermerk für DSB/Anwalt."
+msgstr "Deletion period after rejection, texts on /rekrut and approval note for the data protection officer or lawyer."
+
+#. crm.settings.lead.registerkasse-fibu
+msgctxt "crm.settings.lead.registerkasse-fibu"
+msgid "Konten je Zahlart (Bar, EC, Karte, Gutschein) für spätere Buchungen aus der Registerkasse."
+msgstr "Accounts per payment type (cash, debit, card, voucher) for later postings from the cash register."
+
+#. crm.settings.lead.schriften
+msgctxt "crm.settings.lead.schriften"
+msgid "Schriftarten für die CRM-Oberfläche und HTML-E-Mails."
+msgstr "Fonts for the CRM interface and HTML emails."
+
+#. crm.settings.lead.steuerkanzlei
+msgctxt "crm.settings.lead.steuerkanzlei"
+msgid "Steuerkanzlei als Firmen-Kontakt zuordnen und verknüpfte Ansprechpartner einsehen."
+msgstr "Assign the tax office as a company contact and view linked contacts."
+
+#. crm.settings.lead.tiktok-publish
+msgctxt "crm.settings.lead.tiktok-publish"
+msgid "TT4D-App, Inbox/Direct-Modus und Creator-OAuth für Content Posting (Audit vor Direct)."
+msgstr "TT4D app, inbox/direct mode and creator OAuth for content posting (audit before direct)."
+
+#. crm.settings.lead.tse
+msgctxt "crm.settings.lead.tse"
+msgid "Technische Sicherungseinrichtung für Barzahlungen: Signatur und Prüf-QR-Code auf dem Beleg."
+msgstr "Technical security device for cash payments: signature and check QR code on the receipt."
+
+#. crm.settings.lead.xing-recruiting
+msgctxt "crm.settings.lead.xing-recruiting"
+msgid "E-Recruiting-API: Jobvertrag (organization/order) und OAuth — nur mit Xing-Kundenvertrag oder Test-IDs."
+msgstr "E-recruiting API: job contract (organization/order) and OAuth — only with a Xing customer contract or test IDs."
+
+#. crm.settings.lead.youtube-publish
+msgctxt "crm.settings.lead.youtube-publish"
+msgid "GCP OAuth-Client und Kanalverbindung für Video-Upload über die YouTube Data API."
+msgstr "GCP OAuth client and channel connection for video upload via the YouTube Data API."
+
+#. crm.settings.lead.zeiterfassung
+msgctxt "crm.settings.lead.zeiterfassung"
+msgid "Pausenregeln, ArbZG, Zeitkontoregelung und Rückstellungs-Parameter (Konten mit Steuerberater)."
+msgstr "Break rules, working-time rules, time-account rules and provision parameters (accounts with the tax advisor)."
+
+#. crm.settings.section.buchhaltung
+msgctxt "crm.settings.section.buchhaltung"
+msgid "Buchhaltung"
+msgstr "Accounting"
+
+#. crm.settings.section.grundlagen
+msgctxt "crm.settings.section.grundlagen"
+msgid "Grundlagen"
+msgstr "Basics"
+
+#. crm.settings.section.hr
+msgctxt "crm.settings.section.hr"
+msgid "HR"
+msgstr "HR"
+
+#. crm.settings.section.kommunikation
+msgctxt "crm.settings.section.kommunikation"
+msgid "Kommunikation"
+msgstr "Communication"
+
+#. crm.settings.section.lager
+msgctxt "crm.settings.section.lager"
+msgid "Lager"
+msgstr "Warehouse"
+
+#. crm.settings.section.organisation
+msgctxt "crm.settings.section.organisation"
+msgid "Organisation"
+msgstr "Organization"
+
+#. crm.settings.section.recht
+msgctxt "crm.settings.section.recht"
+msgid "Rechtliches"
+msgstr "Legal"
+
+#. crm.settings.section.termine
+msgctxt "crm.settings.section.termine"
+msgid "Termine"
+msgstr "Appointments"
+
+#. crm.settings.tab.abteilungen
+msgctxt "crm.settings.tab.abteilungen"
+msgid "Abteilungen"
+msgstr "Departments"
+
+#. crm.settings.tab.agb
+msgctxt "crm.settings.tab.agb"
+msgid "Rechtliches / Produkte"
+msgstr "Legal / products"
+
+#. crm.settings.tab.allgemein
+msgctxt "crm.settings.tab.allgemein"
+msgid "Allgemein"
+msgstr "General"
+
+#. crm.settings.tab.arbeitszeiten
+msgctxt "crm.settings.tab.arbeitszeiten"
+msgid "Arbeitszeiten"
+msgstr "Working hours"
+
+#. crm.settings.tab.auftragsbearbeitung
+msgctxt "crm.settings.tab.auftragsbearbeitung"
+msgid "Auftragsbearbeitung"
+msgstr "Order handling"
+
+#. crm.settings.tab.backup
+msgctxt "crm.settings.tab.backup"
+msgid "Datensicherung"
+msgstr "Backup"
+
+#. crm.settings.tab.belegdarstellung
+msgctxt "crm.settings.tab.belegdarstellung"
+msgid "Belegdarstellung"
+msgstr "Document layout"
+
+#. crm.settings.tab.benachrichtigungen
+msgctxt "crm.settings.tab.benachrichtigungen"
+msgid "Benachrichtigungen"
+msgstr "Notifications"
+
+#. crm.settings.tab.briefpapier
+msgctxt "crm.settings.tab.briefpapier"
+msgid "Briefpapier"
+msgstr "Letterhead"
+
+#. crm.settings.tab.chart-of-accounts
+msgctxt "crm.settings.tab.chart-of-accounts"
+msgid "Kontenrahmen"
+msgstr "Chart of accounts"
+
+#. crm.settings.tab.crm-darstellung
+msgctxt "crm.settings.tab.crm-darstellung"
+msgid "Software Design"
+msgstr "Software design"
+
+#. crm.settings.tab.datenbank
+msgctxt "crm.settings.tab.datenbank"
+msgid "Datenbank"
+msgstr "Database"
+
+#. crm.settings.tab.datum-uhrzeit
+msgctxt "crm.settings.tab.datum-uhrzeit"
+msgid "Datum und Uhrzeit"
+msgstr "Date and time"
+
+#. crm.settings.tab.einheiten
+msgctxt "crm.settings.tab.einheiten"
+msgid "Einheiten"
+msgstr "Units"
+
+#. crm.settings.tab.elster
+msgctxt "crm.settings.tab.elster"
+msgid "ELSTER / ERiC"
+msgstr "ELSTER / ERiC"
+
+#. crm.settings.tab.email
+msgctxt "crm.settings.tab.email"
+msgid "E-Mail / SMTP"
+msgstr "Email / SMTP"
+
+#. crm.settings.tab.firmendaten
+msgctxt "crm.settings.tab.firmendaten"
+msgid "Firmendaten"
+msgstr "Company data"
+
+#. crm.settings.tab.instagram-publish
+msgctxt "crm.settings.tab.instagram-publish"
+msgid "Instagram Publish"
+msgstr "Instagram publish"
+
+#. crm.settings.tab.kalender-darstellung
+msgctxt "crm.settings.tab.kalender-darstellung"
+msgid "Kalender Design"
+msgstr "Calendar design"
+
+#. crm.settings.tab.kalender-einbindung
+msgctxt "crm.settings.tab.kalender-einbindung"
+msgid "Einbindung"
+msgstr "Embed"
+
+#. crm.settings.tab.kalender-team
+msgctxt "crm.settings.tab.kalender-team"
+msgid "Bereiche und Mitglieder"
+msgstr "Areas and members"
+
+#. crm.settings.tab.lager-struktur
+msgctxt "crm.settings.tab.lager-struktur"
+msgid "Lagerstruktur"
+msgstr "Warehouse structure"
+
+#. crm.settings.tab.ldap
+msgctxt "crm.settings.tab.ldap"
+msgid "Anmeldung"
+msgstr "Sign-in"
+
+#. crm.settings.tab.linkedin-publish
+msgctxt "crm.settings.tab.linkedin-publish"
+msgid "LinkedIn Publish"
+msgstr "LinkedIn publish"
+
+#. crm.settings.tab.linkedin-recruiting
+msgctxt "crm.settings.tab.linkedin-recruiting"
+msgid "LinkedIn Stellenexport"
+msgstr "LinkedIn job export"
+
+#. crm.settings.tab.lohn
+msgctxt "crm.settings.tab.lohn"
+msgid "Lohn & Gehalt"
+msgstr "Payroll"
+
+#. crm.settings.tab.nummernkreise
+msgctxt "crm.settings.tab.nummernkreise"
+msgid "Nummernkreise"
+msgstr "Number ranges"
+
+#. crm.settings.tab.payment-terms
+msgctxt "crm.settings.tab.payment-terms"
+msgid "Zahlungsbedingungen & Mahnung"
+msgstr "Payment terms & reminders"
+
+#. crm.settings.tab.postfaecher
+msgctxt "crm.settings.tab.postfaecher"
+msgid "Postfächer"
+msgstr "Mailboxes"
+
+#. crm.settings.tab.recruiting-mail
+msgctxt "crm.settings.tab.recruiting-mail"
+msgid "Recruiting E-Mail"
+msgstr "Recruiting email"
+
+#. crm.settings.tab.recruiting-privacy
+msgctxt "crm.settings.tab.recruiting-privacy"
+msgid "Recruiting Datenschutz"
+msgstr "Recruiting privacy"
+
+#. crm.settings.tab.registerkasse-fibu
+msgctxt "crm.settings.tab.registerkasse-fibu"
+msgid "Registerkasse FiBu"
+msgstr "Cash register accounting"
+
+#. crm.settings.tab.schriften
+msgctxt "crm.settings.tab.schriften"
+msgid "Schriften"
+msgstr "Fonts"
+
+#. crm.settings.tab.steuerkanzlei
+msgctxt "crm.settings.tab.steuerkanzlei"
+msgid "Steuerkanzlei"
+msgstr "Tax office"
+
+#. crm.settings.tab.tiktok-publish
+msgctxt "crm.settings.tab.tiktok-publish"
+msgid "TikTok Publish"
+msgstr "TikTok publish"
+
+#. crm.settings.tab.tse
+msgctxt "crm.settings.tab.tse"
+msgid "TSE / Kassensicherung"
+msgstr "TSE / register security"
+
+#. crm.settings.tab.xing-recruiting
+msgctxt "crm.settings.tab.xing-recruiting"
+msgid "Xing Stellenexport"
+msgstr "Xing job export"
+
+#. crm.settings.tab.youtube-publish
+msgctxt "crm.settings.tab.youtube-publish"
+msgid "YouTube Publish"
+msgstr "YouTube publish"
+
+#. crm.settings.tab.zeiterfassung
+msgctxt "crm.settings.tab.zeiterfassung"
+msgid "Zeiterfassung"
+msgstr "Time tracking"
+
+#. crm.settings.title
+msgctxt "crm.settings.title"
+msgid "Einstellungen"
+msgstr "Settings"
+
+#. crm.shell.admin
+msgctxt "crm.shell.admin"
+msgid "Admin"
+msgstr "Admin"
+
+#. crm.shell.archive
+msgctxt "crm.shell.archive"
+msgid " (Archiv)"
+msgstr " (archive)"
+
+#. crm.shell.department
+msgctxt "crm.shell.department"
+msgid "Abteilung"
+msgstr "Department"
+
+#. crm.shell.departments
+msgctxt "crm.shell.departments"
+msgid "Abteilungen"
+msgstr "Departments"
+
+#. crm.shell.firm_login
+msgctxt "crm.shell.firm_login"
+msgid "Weiterleitung zur Instanz · erneuter Login"
+msgstr "Redirect to the instance · sign in again"
+
+#. crm.shell.firm_sso
+msgctxt "crm.shell.firm_sso"
+msgid "Weiterleitung mit automatischer Anmeldung"
+msgstr "Redirect with automatic sign-in"
+
+#. crm.shell.firm_support
+msgctxt "crm.shell.firm_support"
+msgid "In der Support-Session nicht verfügbar"
+msgstr "Not available in the support session"
+
+#. crm.shell.firm_switch
+msgctxt "crm.shell.firm_switch"
+msgid "Firma wechseln"
+msgstr "Switch company"
+
+#. crm.shell.firm_switched
+msgctxt "crm.shell.firm_switched"
+msgid "Firma gewechselt — Sie sind angemeldet."
+msgstr "Company switched — you are signed in."
+
+#. crm.shell.leader
+msgctxt "crm.shell.leader"
+msgid "Leitung"
+msgstr "Lead"
+
+#. crm.shell.logout
+msgctxt "crm.shell.logout"
+msgid "Abmelden"
+msgstr "Sign out"
+
+#. crm.shell.overview
+msgctxt "crm.shell.overview"
+msgid "Übersicht"
+msgstr "Overview"
+
+#. crm.shell.profile
+msgctxt "crm.shell.profile"
+msgid "Mein Profil"
+msgstr "My profile"
+
+#. crm.shell.sidebar
+msgctxt "crm.shell.sidebar"
+msgid "Seitenleiste"
+msgstr "Sidebar"
+
+#. crm.shell.support_active
+msgctxt "crm.shell.support_active"
+msgid "Ganz Soft Support-Session aktiv"
+msgstr "Support session active"
+
+#. crm.shell.support_end
+msgctxt "crm.shell.support_end"
+msgid "Session beenden"
+msgstr "End session"
+
+#. crm.shell.support_grant
+msgctxt "crm.shell.support_grant"
+msgid "Support-Freigabe aktiv (noch {remaining})"
+msgstr "Support access active ({remaining} left)"
+
+#. crm.shell.support_manage
+msgctxt "crm.shell.support_manage"
+msgid "Verwalten"
+msgstr "Manage"
+
+#. crm.shell.support_watch
+msgctxt "crm.shell.support_watch"
+msgid "Bildschirm zuschauen"
+msgstr "Watch screen"
+
+#. crm.shell.users
+msgctxt "crm.shell.users"
+msgid "Benutzer & Mitarbeiter"
+msgstr "Users & employees"
+
+#. crm.support.remaining_hm
+msgctxt "crm.support.remaining_hm"
+msgid "{h} Std. {m} Min."
+msgstr "{h} h {m} min"
+
+#. crm.support.remaining_m
+msgctxt "crm.support.remaining_m"
+msgid "{m} Min."
+msgstr "{m} min"
+
+#. crm.support_page.error.grant
+msgctxt "crm.support_page.error.grant"
+msgid "Support-Freigabe ungültig oder abgelaufen."
+msgstr "Support access is invalid or has expired."
+
+#. crm.support_page.error.token
+msgctxt "crm.support_page.error.token"
+msgid "Kein gültiger Support-Token."
+msgstr "No valid support token."
+
+#. crm.support_page.lead
+msgctxt "crm.support_page.lead"
+msgid "Ganz Soft Support – zeitlich begrenzte Freigabe"
+msgstr "Time-limited support access"
+
+#. crm.support_page.login
+msgctxt "crm.support_page.login"
+msgid "Zur normalen Anmeldung"
+msgstr "Go to normal sign-in"
+
+#. crm.support_page.pending
+msgctxt "crm.support_page.pending"
+msgid "Zugang wird eingerichtet…"
+msgstr "Setting up access…"
+
+#. crm.support_page.title
+msgctxt "crm.support_page.title"
+msgid "Support-Zugang"
+msgstr "Support access"
+
+#. crm.tile.akademie
+msgctxt "crm.tile.akademie"
+msgid "Schulungen, Erklärvideos und Zertifikate zu den CRM-Modulen."
+msgstr "Training, explainer videos and certificates for the CRM modules."
+
+#. crm.tile.artikel-leistungen
+msgctxt "crm.tile.artikel-leistungen"
+msgid "Artikel- und Leistungskatalog — Basis für Angebote, Belege und Lager."
+msgstr "Item and service catalog — basis for quotes, documents and warehouse."
+
+#. crm.tile.auftraege
+msgctxt "crm.tile.auftraege"
+msgid "Aufträge bearbeiten: Stand, Frist und Zuständigkeit."
+msgstr "Handle orders: status, deadline and responsibility."
+
+#. crm.tile.auftraege-auswertung
+msgctxt "crm.tile.auftraege-auswertung"
+msgid "Abgeschlossene Aufträge im Zeitraum auswerten. Nachkalkulation, keine Buchung."
+msgstr "Evaluate completed orders in a period. Cost review, no posting."
+
+#. crm.tile.auftraege-board
+msgctxt "crm.tile.auftraege-board"
+msgid "Aufträge nach Bearbeitungsstand in Spalten sehen."
+msgstr "See orders in columns by processing status."
+
+#. crm.tile.auftraege-pipeline
+msgctxt "crm.tile.auftraege-pipeline"
+msgid "Angebote vor dem Auftrag: Entwurf, Nachfassen, angenommen, abgelaufen."
+msgstr "Quotes before the order: draft, follow-up, accepted, expired."
+
+#. crm.tile.auftraege-zeitplan
+msgctxt "crm.tile.auftraege-zeitplan"
+msgid "Aufträge auf einer Zeitachse sehen. Der Zeitplan bucht nicht."
+msgstr "See orders on a timeline. The schedule does not post."
+
+#. crm.tile.bilder
+msgctxt "crm.tile.bilder"
+msgid "Media-Bibliothek für Logos, Fotos und Grafiken im System."
+msgstr "Media library for logos, photos and graphics in the system."
+
+#. crm.tile.buchhaltung-anlagenbuch
+msgctxt "crm.tile.buchhaltung-anlagenbuch"
+msgid "Anlagenkarten erfassen und pflegen — Abschreibung später freigeben."
+msgstr "Enter and maintain asset cards — release depreciation later."
+
+#. crm.tile.buchhaltung-anlagenbuch-form
+msgctxt "crm.tile.buchhaltung-anlagenbuch-form"
+msgid "Einzelne Anlagenkarte anlegen oder Stammdaten ändern."
+msgstr "Create a single asset card or change master data."
+
+#. crm.tile.buchhaltung-anschaffungsrechner
+msgctxt "crm.tile.buchhaltung-anschaffungsrechner"
+msgid "Barkauf, Leasing, Rate und Miete mit AfA- und Steuerorientierung vergleichen."
+msgstr "Compare cash purchase, lease, installment and rent with depreciation and tax guidance."
+
+#. crm.tile.buchhaltung-auswertungen
+msgctxt "crm.tile.buchhaltung-auswertungen"
+msgid "Bilanz und GuV je Geschäftsjahr für Überblick und Prüfung."
+msgstr "Balance sheet and P&L per financial year for overview and audit."
+
+#. crm.tile.buchhaltung-bankabgleich
+msgctxt "crm.tile.buchhaltung-bankabgleich"
+msgid "CAMT.053 importieren und Umsätze Belegen zuordnen."
+msgstr "Import CAMT.053 and match transactions to documents."
+
+#. crm.tile.buchhaltung-belege
+msgctxt "crm.tile.buchhaltung-belege"
+msgid "Angebot bis Rechnung erfassen — Belegkette, Steuerfelder und Konten."
+msgstr "Enter quote through invoice — document chain, tax fields and accounts."
+
+#. crm.tile.buchhaltung-bwa
+msgctxt "crm.tile.buchhaltung-bwa"
+msgid "Betriebswirtschaftliche Auswertung — Monatsüberblick fürs Management."
+msgstr "Management report — monthly overview."
+
+#. crm.tile.buchhaltung-gutscheine
+msgctxt "crm.tile.buchhaltung-gutscheine"
+msgid "Schneller Einstieg in die Gutschein-Verwaltung aus der Buchhaltung."
+msgstr "Quick entry to voucher management from accounting."
+
+#. crm.tile.buchhaltung-jahresabschluss
+msgctxt "crm.tile.buchhaltung-jahresabschluss"
+msgid "Checkliste, GuV-Abschluss und Saldenvortrag — DIY-Assistent."
+msgstr "Checklist, P&L close and balance carry-forward — guided assistant."
+
+#. crm.tile.buchhaltung-kassenbuch
+msgctxt "crm.tile.buchhaltung-kassenbuch"
+msgid "Bar-Ein- und Ausgänge aus Kassenbelegen dokumentieren."
+msgstr "Document cash in and out from cash receipts."
+
+#. crm.tile.buchhaltung-konten
+msgctxt "crm.tile.buchhaltung-konten"
+msgid "Kontenrahmen durchsuchen und Kontenhinweise für die Buchführung."
+msgstr "Browse the chart of accounts and account notes for bookkeeping."
+
+#. crm.tile.buchhaltung-kontenuebersicht
+msgctxt "crm.tile.buchhaltung-kontenuebersicht"
+msgid "Kontensalden und Auszüge je Geschäftsjahr auf einen Blick."
+msgstr "Account balances and statements per financial year at a glance."
+
+#. crm.tile.buchhaltung-manuelle-buchung
+msgctxt "crm.tile.buchhaltung-manuelle-buchung"
+msgid "Freie Journalbuchungen ohne Beleg — Soll gleich Haben."
+msgstr "Free journal entries without a document — debit equals credit."
+
+#. crm.tile.buchhaltung-opos
+msgctxt "crm.tile.buchhaltung-opos"
+msgid "Offene Forderungen und Verbindlichkeiten mit Personenkonten."
+msgstr "Open receivables and payables with personal accounts."
+
+#. crm.tile.buchhaltung-steuerberater-export
+msgctxt "crm.tile.buchhaltung-steuerberater-export"
+msgid "DATEV, Agenda oder Addison — Buchungsstapel exportieren und DATEV-Stapel prüfen."
+msgstr "DATEV, Agenda or Addison — export posting batches and check DATEV batches."
+
+#. crm.tile.buchhaltung-susa
+msgctxt "crm.tile.buchhaltung-susa"
+msgid "Summen- und Saldenliste kompakt für Prüfung und Steuerberater."
+msgstr "Compact trial balance for audit and the tax advisor."
+
+#. crm.tile.buchhaltung-ueberweisungen
+msgctxt "crm.tile.buchhaltung-ueberweisungen"
+msgid "Zahlungen vorbereiten — inkl. QR-Code und Fotovorlage für die Bank."
+msgstr "Prepare payments — including QR code and photo template for the bank."
+
+#. crm.tile.buchhaltung-ustva
+msgctxt "crm.tile.buchhaltung-ustva"
+msgid "Umsatzsteuer-Voranmeldung und ELSTER-CSV vorbereiten."
+msgstr "Prepare the VAT advance return and ELSTER CSV."
+
+#. crm.tile.dienstleistungen-auftraege
+msgctxt "crm.tile.dienstleistungen-auftraege"
+msgid "Angebote und Aufträge für Dienstleistungen erfassen und verfolgen."
+msgstr "Create and track quotes and orders for services."
+
+#. crm.tile.dokumentenverfasser
+msgctxt "crm.tile.dokumentenverfasser"
+msgid "Briefe und Texte mit Briefpapier — Entwurf, Finalisierung und Export."
+msgstr "Letters and texts on letterhead — draft, finalize and export."
+
+#. crm.tile.einstellungen
+msgctxt "crm.tile.einstellungen"
+msgid "Firma, E-Mail, Abteilungen, Module und System konfigurieren."
+msgstr "Configure company, email, departments, modules and system."
+
+#. crm.tile.einstellungen-lohn
+msgctxt "crm.tile.einstellungen-lohn"
+msgid "Arbeitgeber-Stammdaten für die Lohnabrechnung (BN, Steuernummer, Flags)."
+msgstr "Employer master data for payroll (company number, tax number, flags)."
+
+#. crm.tile.fallback
+msgctxt "crm.tile.fallback"
+msgid "Öffnet diesen Bereich im CRM."
+msgstr "Opens this area in the CRM."
+
+#. crm.tile.gutscheine
+msgctxt "crm.tile.gutscheine"
+msgid "Mehrzweck-Gutscheine verkaufen, einlösen und aus Reklamation ausstellen."
+msgstr "Sell, redeem and issue multi-purpose vouchers, including from complaints."
+
+#. crm.tile.gutscheine-flyer-vorlagen
+msgctxt "crm.tile.gutscheine-flyer-vorlagen"
+msgid "Gutschein-Flyer-Vorlagen: Format, Hintergrund, Texte, QR und Handschrift-Zone."
+msgstr "Voucher flyer templates: format, background, texts, QR and handwriting area."
+
+#. crm.tile.gutscheine-form
+msgctxt "crm.tile.gutscheine-form"
+msgid "Einzelnen Gutschein anlegen, prüfen oder stornieren."
+msgstr "Create, review or cancel a single voucher."
+
+#. crm.tile.hr-abteilungen
+msgctxt "crm.tile.hr-abteilungen"
+msgid "Abteilungen anlegen und Mitarbeitern zuordnen — Grundlage für Rechte und Akademie."
+msgstr "Create departments and assign employees — basis for rights and the academy."
+
+#. crm.tile.hr-bewerber
+msgctxt "crm.tile.hr-bewerber"
+msgid "Bewerbungen und Bewerberakte — Status und Unterlagen im CRM."
+msgstr "Applications and applicant files — status and documents in the CRM."
+
+#. crm.tile.hr-stellen
+msgctxt "crm.tile.hr-stellen"
+msgid "Offene Stellen pflegen und für die Bewerbungsseite freigeben."
+msgstr "Maintain open jobs and publish them on the application page."
+
+#. crm.tile.hr-teams
+msgctxt "crm.tile.hr-teams"
+msgid "Teams innerhalb der Abteilungen pflegen und Ansprechpartner zuweisen."
+msgstr "Maintain teams within departments and assign contacts."
+
+#. crm.tile.hr-vertragsvorlagen
+msgctxt "crm.tile.hr-vertragsvorlagen"
+msgid "Klauseln und Paragraphen von Arbeits- und anderen Verträgen bearbeiten."
+msgstr "Edit clauses and sections of employment and other contracts."
+
+#. crm.tile.import-freigabe
+msgctxt "crm.tile.import-freigabe"
+msgid "Offene Import-Vorschläge prüfen und speichern bzw. übernehmen."
+msgstr "Review open import suggestions and save or apply them."
+
+#. crm.tile.kdv-dashboard
+msgctxt "crm.tile.kdv-dashboard"
+msgid "Übersicht über SaaS-Kunden und Lizenzstatus von Ganz Soft."
+msgstr "Overview of SaaS customers and license status."
+
+#. crm.tile.kdv-kunden
+msgctxt "crm.tile.kdv-kunden"
+msgid "SaaS-Kunden anlegen, verwalten und Lizenzen zuordnen."
+msgstr "Create and manage SaaS customers and assign licenses."
+
+#. crm.tile.kdv-support
+msgctxt "crm.tile.kdv-support"
+msgid "Support-Freigaben aller SaaS-Kunden zentral einsehen."
+msgstr "View support grants of all SaaS customers in one place."
+
+#. crm.tile.kontakte
+msgctxt "crm.tile.kontakte"
+msgid "Kunden, Lieferanten, Mitarbeiter und Behörden mit allen Unternehmensfeldern."
+msgstr "Customers, suppliers, employees and authorities with all company fields."
+
+#. crm.tile.lager
+msgctxt "crm.tile.lager"
+msgid "Bestände, Orte und Bewegungen — von Wareneingang bis Inventur."
+msgstr "Stock, locations and movements — from goods receipt to inventory."
+
+#. crm.tile.lohn-auswertungen
+msgctxt "crm.tile.lohn-auswertungen"
+msgid "SV-Portal-Vorbereitung: Beitragsnachweis und Stammkontrolle als CSV."
+msgstr "Social-insurance portal prep: contribution statement and master check as CSV."
+
+#. crm.tile.lohn-beitragstabellen
+msgctxt "crm.tile.lohn-beitragstabellen"
+msgid "Versionierte SV-/Lohnsteuertabellen für die Brutto-Netto-Berechnung."
+msgstr "Versioned social-insurance and payroll-tax tables for gross-to-net."
+
+#. crm.tile.lohn-elster
+msgctxt "crm.tile.lohn-elster"
+msgid "Lohnsteuer-Anmeldung vorbereiten (Test/Audit) — Live erst nach Gate."
+msgstr "Prepare payroll-tax filing (test/audit) — live only after release."
+
+#. crm.tile.lohn-lohnarten
+msgctxt "crm.tile.lohn-lohnarten"
+msgid "Lohnartenkatalog pflegen und Mitarbeitern zuordnen."
+msgstr "Maintain the pay-type catalog and assign it to employees."
+
+#. crm.tile.lohn-lohnkonto
+msgctxt "crm.tile.lohn-lohnkonto"
+msgid "Lohnkonto je Mitarbeiter und Jahr — chronologische Abrechnungsübersicht."
+msgstr "Payroll account per employee and year — chronological pay overview."
+
+#. crm.tile.lohn-monatslauf
+msgctxt "crm.tile.lohn-monatslauf"
+msgid "Lohnabrechnung je Monat: berechnen, freigeben, sperren und Dokumente erzeugen."
+msgstr "Monthly payroll: calculate, approve, lock and create documents."
+
+#. crm.tile.post
+msgctxt "crm.tile.post"
+msgid "E-Mail-Postfächer im CRM: Eingang lesen und Nachrichten versenden."
+msgstr "Mailboxes in the CRM: read incoming mail and send messages."
+
+#. crm.tile.profile
+msgctxt "crm.tile.profile"
+msgid "Persönliche Daten, Passwort und Zugangseinstellungen für Ihr Konto."
+msgstr "Personal details, password and access settings for your account."
+
+#. crm.tile.registerkasse-bons
+msgctxt "crm.tile.registerkasse-bons"
+msgid "Verkaufsbons starten und Entwürfe je Kasse verfolgen."
+msgstr "Start sales receipts and track drafts per register."
+
+#. crm.tile.registerkasse-filialen
+msgctxt "crm.tile.registerkasse-filialen"
+msgid "Betriebsstätten und Filialen für die Registerkasse verwalten."
+msgstr "Manage sites and branches for the cash register."
+
+#. crm.tile.registerkasse-journal
+msgctxt "crm.tile.registerkasse-journal"
+msgid "Festgeschriebene Bons unveränderbar nach Kasse und Tag einsehen."
+msgstr "View locked receipts, unchanged, by register and day."
+
+#. crm.tile.registerkasse-kassen
+msgctxt "crm.tile.registerkasse-kassen"
+msgid "Kassen je Filiale mit eigener ID und Bon-Nummernkreis."
+msgstr "Registers per branch with their own ID and receipt number range."
+
+#. crm.tile.registerkasse-meldung
+msgctxt "crm.tile.registerkasse-meldung"
+msgid "Meldefelder für die Kassenmitteilung speichern — noch ohne Versand."
+msgstr "Save notice fields for the cash-register notification — not sent yet."
+
+#. crm.tile.registerkasse-meldung-form
+msgctxt "crm.tile.registerkasse-meldung-form"
+msgid "Meldefelder einer einzelnen Kasse bearbeiten."
+msgstr "Edit notice fields of a single register."
+
+#. crm.tile.registerkasse-sitzung-oeffnen
+msgctxt "crm.tile.registerkasse-sitzung-oeffnen"
+msgid "Kassensitzung öffnen — Bediener und Anfangsbestand erfassen."
+msgstr "Open a register session — record operator and opening balance."
+
+#. crm.tile.registerkasse-sitzung-schliessen
+msgctxt "crm.tile.registerkasse-sitzung-schliessen"
+msgid "Kassensitzung schließen — Zählung folgt beim Tagesabschluss."
+msgstr "Close a register session — counting follows at daily close."
+
+#. crm.tile.registerkasse-tagesabschluss
+msgctxt "crm.tile.registerkasse-tagesabschluss"
+msgid "Tagesabschluss je Kasse und Filialsumme der Kassen."
+msgstr "Daily close per register and branch total of the registers."
+
+#. crm.tile.registerkasse-tse
+msgctxt "crm.tile.registerkasse-tse"
+msgid "TSE-Provider, TSE-ID und Client je Kasse zuordnen."
+msgstr "Assign TSE provider, TSE ID and client per register."
+
+#. crm.tile.reklamation
+msgctxt "crm.tile.reklamation"
+msgid "Reklamationen von der Annahme bis zu Maßnahmen und Entschuldigung."
+msgstr "Complaints from intake through measures and apology."
+
+#. crm.tile.reklamation-form
+msgctxt "crm.tile.reklamation-form"
+msgid "Reklamation erfassen, Maßnahmen festlegen und Gutschein ausstellen."
+msgstr "Record a complaint, set measures and issue a voucher."
+
+#. crm.tile.rezeptur
+msgctxt "crm.tile.rezeptur"
+msgid "Stücklisten und Fertigungszeit — Vorkalkulation wächst schrittweise nach."
+msgstr "Bills of materials and production time — pre-costing grows step by step."
+
+#. crm.tile.superkihel
+msgctxt "crm.tile.superkihel"
+msgid "Längere Hilfe-Sitzungen mit dem CRM-Helfer — Verlauf und Eingabe auf einer Seite."
+msgstr "Longer help sessions with the CRM assistant — history and input on one page."
+
+#. crm.tile.support-freigabe
+msgctxt "crm.tile.support-freigabe"
+msgid "Zeitlich begrenzter CRM-Zugang für Ganz Soft, optional mit Zuschauen."
+msgstr "Time-limited CRM access for support, optionally with screen viewing."
+
+#. crm.tile.support-zuschauen
+msgctxt "crm.tile.support-zuschauen"
+msgid "Bildschirm des Kunden während einer aktiven Support-Freigabe mitverfolgen."
+msgstr "Follow the customer screen during an active support grant."
+
+#. crm.tile.telefon
+msgctxt "crm.tile.telefon"
+msgid "Click-to-Call, Anrufliste und Popup bei eingehenden Anrufen."
+msgstr "Click-to-call, call list and popup for incoming calls."
+
+#. crm.tile.terminkalender
+msgctxt "crm.tile.terminkalender"
+msgid "Termine, Buchungen und Kalenderbereiche — Planung und Abstimmung im Team."
+msgstr "Appointments, bookings and calendar areas — planning and coordination in the team."
+
+#. crm.tile.videos
+msgctxt "crm.tile.videos"
+msgid "Social-Videos speichern und auf YouTube, LinkedIn, Instagram oder TikTok veröffentlichen."
+msgstr "Store social videos and publish them on YouTube, LinkedIn, Instagram or TikTok."
+
+#. crm.tile.website-chrome
+msgctxt "crm.tile.website-chrome"
+msgid "Kopfzeile, Fußzeile und zusätzliche Skripte der Website."
+msgstr "Header, footer and additional scripts of the website."
+
+#. crm.tile.website-design
+msgctxt "crm.tile.website-design"
+msgid "Farben und Erscheinungsbild der öffentlichen Website."
+msgstr "Colors and appearance of the public website."
+
+#. crm.tile.website-formulare
+msgctxt "crm.tile.website-formulare"
+msgid "Formulare bauen, Einträge empfangen und in Seiten einbinden."
+msgstr "Build forms, receive entries and embed them in pages."
+
+#. crm.tile.website-gutschein-flyer
+msgctxt "crm.tile.website-gutschein-flyer"
+msgid "Gutschein-Formular-Flyer drucken — Vorlage + Gutscheinnummer auf dem Blatt."
+msgstr "Print a voucher form flyer — template plus voucher number on the sheet."
+
+#. crm.tile.website-import-freigabe
+msgctxt "crm.tile.website-import-freigabe"
+msgid "Website-Import-Vorschläge prüfen und als Entwürfe übernehmen."
+msgstr "Review website import suggestions and apply them as drafts."
+
+#. crm.tile.website-menu
+msgctxt "crm.tile.website-menu"
+msgid "Navigation der Website — welche Seiten wo verlinkt sind."
+msgstr "Website navigation — which pages are linked where."
+
+#. crm.tile.website-seiten
+msgctxt "crm.tile.website-seiten"
+msgid "Inhaltsseiten der öffentlichen Website anlegen und gestalten."
+msgstr "Create and design content pages of the public website."
+
+#. crm.tile.website-statistik
+msgctxt "crm.tile.website-statistik"
+msgid "Lokale Aufrufe und Links zu Google Analytics / Tag Manager."
+msgstr "Local visits and links to Google Analytics / Tag Manager."
+
+#. crm.tile.zeiterfassung
+msgctxt "crm.tile.zeiterfassung"
+msgid "Einstempeln, Pausen und Arbeitszeiten — Übersicht für Mitarbeiter und HR."
+msgstr "Clock in, breaks and working hours — overview for employees and HR."
+
+#. crm.tile.zeiterfassung-arbeitsplan
+msgctxt "crm.tile.zeiterfassung-arbeitsplan"
+msgid "Geplante Arbeitszeiten eintragen — öffnen buchbare Termine im Kalender."
+msgstr "Enter planned working hours — they open bookable slots in the calendar."
+
+#. crm.title.articles
+msgctxt "crm.title.articles"
+msgid "Artikel & Leistungen"
+msgstr "Items & services"

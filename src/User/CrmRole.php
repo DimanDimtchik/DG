@@ -29,7 +29,12 @@ final class CrmRole
             return '—';
         }
 
-        return self::options()[$slug] ?? ucfirst($slug);
+        $german = self::options()[$slug] ?? ucfirst($slug);
+        if (!class_exists('UiLocale')) {
+            return $german;
+        }
+
+        return UiLocale::text('crm.role.' . $slug, $german);
     }
 
     /**
