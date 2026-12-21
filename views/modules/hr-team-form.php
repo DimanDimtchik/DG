@@ -43,8 +43,8 @@ foreach ($assets as $i => $asset) {
             'label' => 'Zurück zu Teams',
         ]);
       ?>
-      <h1 class="dg-page-title"><?= $isEdit ? ($readOnly ? 'Team anzeigen' : 'Team bearbeiten') : 'Neues Team' ?></h1>
-      <p class="dg-lead">Mitglieder werden am Kontakt automatisch mit diesem Team verknüpft. Inventar: Fahrzeuge und Geräte (z. B. Gerät im Fahrzeug).</p>
+      <h1 class="dg-page-title"><?= $isEdit ? ($readOnly ? HrUiText::e('Team anzeigen') : HrUiText::e('Team bearbeiten')) : 'Neues Team' ?></h1>
+      <p class="dg-lead"><?= HrUiText::e('Mitglieder werden am Kontakt automatisch mit diesem Team verknüpft. Inventar: Fahrzeuge und Geräte (z. B. Gerät im Fahrzeug).') ?></p>
     </div>
   </header>
 
@@ -60,12 +60,12 @@ foreach ($assets as $i => $asset) {
     <?php endif; ?>
 
     <section class="dg-form-section">
-      <h2 class="dg-subsection-title">Stammdaten</h2>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('Stammdaten') ?></h2>
       <div class="dg-form-grid">
         <label class="dg-field">
-          <span>Abteilung *</span>
+          <span><?= HrUiText::e('Abteilung *') ?></span>
           <select name="department_id" required<?= $readOnly ? ' disabled' : '' ?>>
-            <option value="">— bitte wählen —</option>
+            <option value=""><?= HrUiText::e('— bitte wählen —') ?></option>
             <?php foreach ($departmentOptions as $dept) : ?>
               <option value="<?= View::escape((string) ($dept['id'] ?? '')) ?>"<?= (string) ($form['department_id'] ?? '') === (string) ($dept['id'] ?? '') ? ' selected' : '' ?>>
                 <?= View::escape((string) ($dept['name'] ?? '')) ?>
@@ -74,39 +74,39 @@ foreach ($assets as $i => $asset) {
           </select>
         </label>
         <label class="dg-field">
-          <span>Name *</span>
+          <span><?= HrUiText::e('Name *') ?></span>
           <input type="text" name="name" value="<?= View::escape((string) ($form['name'] ?? '')) ?>" required<?= $readOnly ? ' readonly' : '' ?>>
         </label>
         <label class="dg-field">
-          <span>Reihenfolge</span>
+          <span><?= HrUiText::e('Reihenfolge') ?></span>
           <input type="number" name="sort_order" value="<?= View::escape((string) ($form['sort_order'] ?? '0')) ?>"<?= $readOnly ? ' readonly' : '' ?>>
         </label>
         <label class="dg-field">
-          <span>Status</span>
+          <span><?= HrUiText::e('Status') ?></span>
           <select name="is_active"<?= $readOnly ? ' disabled' : '' ?>>
-            <option value="1"<?= (string) ($form['is_active'] ?? '1') === '1' ? ' selected' : '' ?>>Aktiv</option>
-            <option value="0"<?= (string) ($form['is_active'] ?? '1') === '0' ? ' selected' : '' ?>>Inaktiv</option>
+            <option value="1"<?= (string) ($form['is_active'] ?? '1') === '1' ? ' selected' : '' ?>><?= HrUiText::e('Aktiv') ?></option>
+            <option value="0"<?= (string) ($form['is_active'] ?? '1') === '0' ? ' selected' : '' ?>><?= HrUiText::e('Inaktiv') ?></option>
           </select>
           <?php if ($readOnly) : ?>
             <input type="hidden" name="is_active" value="<?= View::escape((string) ($form['is_active'] ?? '1')) ?>">
           <?php endif; ?>
         </label>
         <label class="dg-field dg-field--wide">
-          <span>Beschreibung</span>
+          <span><?= HrUiText::e('Beschreibung') ?></span>
           <textarea name="description" rows="2"<?= $readOnly ? ' readonly' : '' ?>><?= View::escape((string) ($form['description'] ?? '')) ?></textarea>
         </label>
       </div>
     </section>
 
     <section class="dg-form-section">
-      <h2 class="dg-subsection-title">Mitglieder</h2>
-      <p class="dg-field-hint">Kontakte (Mitarbeiter/Administrator). Die Verknüpfung erscheint am Kontakt unter „Teams“.</p>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('Mitglieder') ?></h2>
+      <p class="dg-field-hint"><?= HrUiText::e('Kontakte (Mitarbeiter/Administrator). Die Verknüpfung erscheint am Kontakt unter „Teams“.') ?></p>
       <div class="dg-table-wrap">
         <table class="dg-table dg-table--compact" id="dg-hr-team-members">
           <thead>
             <tr>
-              <th>Kontakt</th>
-              <th>Rolle</th>
+              <th><?= HrUiText::e('Kontakt') ?></th>
+              <th><?= HrUiText::e('Rolle') ?></th>
               <?php if (!$readOnly) : ?><th></th><?php endif; ?>
             </tr>
           </thead>
@@ -123,12 +123,12 @@ foreach ($assets as $i => $asset) {
                 </td>
                 <td>
                   <select name="members[<?= (int) $mi ?>][member_role]"<?= $readOnly ? ' disabled' : '' ?>>
-                    <option value="member"<?= (string) ($member['member_role'] ?? '') !== 'lead' ? ' selected' : '' ?>>Mitglied</option>
-                    <option value="lead"<?= (string) ($member['member_role'] ?? '') === 'lead' ? ' selected' : '' ?>>Teamleitung</option>
+                    <option value="member"<?= (string) ($member['member_role'] ?? '') !== 'lead' ? ' selected' : '' ?>><?= HrUiText::e('Mitglied') ?></option>
+                    <option value="lead"<?= (string) ($member['member_role'] ?? '') === 'lead' ? ' selected' : '' ?>><?= HrUiText::e('Teamleitung') ?></option>
                   </select>
                 </td>
                 <?php if (!$readOnly) : ?>
-                  <td><button type="button" class="dg-button dg-button--small dg-button--danger" data-remove-row>Entfernen</button></td>
+                  <td><button type="button" class="dg-button dg-button--small dg-button--danger" data-remove-row><?= HrUiText::e('Entfernen') ?></button></td>
                 <?php endif; ?>
               </tr>
             <?php endforeach; ?>
@@ -136,22 +136,22 @@ foreach ($assets as $i => $asset) {
         </table>
       </div>
       <?php if (!$readOnly) : ?>
-        <button type="button" class="dg-button dg-button--small" id="dg-hr-team-member-add">+ Mitglied</button>
+        <button type="button" class="dg-button dg-button--small" id="dg-hr-team-member-add"><?= HrUiText::e('+ Mitglied') ?></button>
       <?php endif; ?>
     </section>
 
     <section class="dg-form-section">
-      <h2 class="dg-subsection-title">Inventar</h2>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('Inventar') ?></h2>
       <p class="dg-field-hint">Fahrzeug als eigener Eintrag; Geräte optional einem Fahrzeug zuordnen.</p>
       <div class="dg-table-wrap">
         <table class="dg-table dg-table--compact" id="dg-hr-team-assets">
           <thead>
             <tr>
-              <th>Art</th>
-              <th>Name</th>
-              <th>Inv.-Nr.</th>
-              <th>Im Fahrzeug</th>
-              <th>Notiz</th>
+              <th><?= HrUiText::e('Art') ?></th>
+              <th><?= HrUiText::e('Name') ?></th>
+              <th><?= HrUiText::e('Inv.-Nr.') ?></th>
+              <th><?= HrUiText::e('Im Fahrzeug') ?></th>
+              <th><?= HrUiText::e('Notiz') ?></th>
               <?php if (!$readOnly) : ?><th></th><?php endif; ?>
             </tr>
           </thead>
@@ -183,7 +183,7 @@ foreach ($assets as $i => $asset) {
                 </td>
                 <td><input type="text" name="assets[<?= (int) $ai ?>][notes]" value="<?= View::escape((string) ($asset['notes'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>></td>
                 <?php if (!$readOnly) : ?>
-                  <td><button type="button" class="dg-button dg-button--small dg-button--danger" data-remove-row>Entfernen</button></td>
+                  <td><button type="button" class="dg-button dg-button--small dg-button--danger" data-remove-row><?= HrUiText::e('Entfernen') ?></button></td>
                 <?php endif; ?>
               </tr>
             <?php endforeach; ?>
@@ -191,16 +191,16 @@ foreach ($assets as $i => $asset) {
         </table>
       </div>
       <?php if (!$readOnly) : ?>
-        <button type="button" class="dg-button dg-button--small" id="dg-hr-team-asset-add">+ Inventar</button>
+        <button type="button" class="dg-button dg-button--small" id="dg-hr-team-asset-add"><?= HrUiText::e('+ Inventar') ?></button>
       <?php endif; ?>
     </section>
 
     <?php if ($canEditTeam) : ?>
       <div class="dg-form-actions">
-        <button type="submit" class="dg-button dg-button--primary">Speichern</button>
-        <a class="dg-button" href="/app?page=hr-teams">Abbrechen</a>
+        <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Speichern') ?></button>
+        <a class="dg-button" href="/app?page=hr-teams"><?= HrUiText::e('Abbrechen') ?></a>
         <?php if ($isEdit) : ?>
-          <button type="submit" name="team_delete" value="1" class="dg-button dg-button--danger" onclick="return confirm('Team wirklich löschen?');">Löschen</button>
+          <button type="submit" name="team_delete" value="1" class="dg-button dg-button--danger" onclick="return confirm('Team wirklich löschen?');"><?= HrUiText::e('Löschen') ?></button>
         <?php endif; ?>
       </div>
     <?php endif; ?>

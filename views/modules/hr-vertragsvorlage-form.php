@@ -18,7 +18,7 @@ $tid = (int) ($contractTemplate['id'] ?? 0);
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Vorlage bearbeiten</h1>
+      <h1 class="dg-page-title"><?= HrUiText::e('Vorlage bearbeiten') ?></h1>
       <p class="dg-lead">
         Kennung <?= View::escape((string) ($contractTemplate['code'] ?? '')) ?>
         · Status <?= View::escape($statusLabels[$status] ?? $status) ?>
@@ -38,9 +38,9 @@ $tid = (int) ($contractTemplate['id'] ?? 0);
           href="/app?page=hr-vertragsvorlage-form&amp;id=<?= $tid ?>&amp;preview=1"
           target="_blank"
           rel="noopener"
-        >Vorschau (gespeichert)</a>
+        ><?= HrUiText::e('Vorschau (gespeichert)') ?></a>
       <?php endif; ?>
-      <a class="dg-button" href="/app?page=hr-vertragsvorlagen">Zur Liste</a>
+      <a class="dg-button" href="/app?page=hr-vertragsvorlagen"><?= HrUiText::e('Zur Liste') ?></a>
     </div>
   </header>
 
@@ -61,16 +61,16 @@ $tid = (int) ($contractTemplate['id'] ?? 0);
 
     <div class="dg-form-grid">
       <label class="dg-field dg-field--wide">
-        <span>Titel</span>
+        <span><?= HrUiText::e('Titel') ?></span>
         <input type="text" name="title" value="<?= View::escape((string) ($contractTemplate['title'] ?? '')) ?>" required maxlength="255"<?= $canEdit ? '' : ' disabled' ?>>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Interne Notiz</span>
+        <span><?= HrUiText::e('Interne Notiz') ?></span>
         <textarea name="notes" rows="2" maxlength="5000"<?= $canEdit ? '' : ' disabled' ?>><?= View::escape((string) ($contractTemplate['notes'] ?? '')) ?></textarea>
       </label>
     </div>
 
-    <h2 class="dg-subsection-title">Bausteine</h2>
+    <h2 class="dg-subsection-title"><?= HrUiText::e('Bausteine') ?></h2>
     <div class="dg-stack">
       <?php foreach ($contractBlocks as $i => $block) : ?>
         <?php
@@ -93,11 +93,11 @@ $tid = (int) ($contractTemplate['id'] ?? 0);
             <label class="dg-field dg-field--checkbox">
               <span>
                 <input type="checkbox" name="blocks[<?= (int) $i ?>][enabled]" value="1"<?= $enabled ? ' checked' : '' ?><?= $canEdit ? '' : ' disabled' ?>>
-                Aktiv
+                <?= HrUiText::e('Aktiv') ?>
               </span>
             </label>
             <label class="dg-field dg-field--wide">
-              <span>Text (HTML)</span>
+              <span><?= HrUiText::e('Text (HTML)') ?></span>
               <textarea name="blocks[<?= (int) $i ?>][body_html]" rows="8"<?= $canEdit ? '' : ' disabled' ?>><?= View::escape((string) ($block['body_html'] ?? '')) ?></textarea>
             </label>
           </div>
@@ -107,9 +107,9 @@ $tid = (int) ($contractTemplate['id'] ?? 0);
 
     <?php if ($canEdit) : ?>
       <div class="dg-form-actions">
-        <button type="submit" name="contract_template_save" value="1" class="dg-button dg-button--primary">Als Entwurf speichern</button>
-        <button type="submit" name="contract_template_preview" value="1" class="dg-button" formtarget="_blank">Vorschau-PDF</button>
-        <a class="dg-button" href="/app?page=hr-vertragsvorlagen">Abbrechen</a>
+        <button type="submit" name="contract_template_save" value="1" class="dg-button dg-button--primary"><?= HrUiText::e('Als Entwurf speichern') ?></button>
+        <button type="submit" name="contract_template_preview" value="1" class="dg-button" formtarget="_blank"><?= HrUiText::e('Vorschau-PDF') ?></button>
+        <a class="dg-button" href="/app?page=hr-vertragsvorlagen"><?= HrUiText::e('Abbrechen') ?></a>
       </div>
     <?php endif; ?>
   </form>
@@ -129,7 +129,7 @@ $tid = (int) ($contractTemplate['id'] ?? 0);
         Offene Entwurfsänderungen bitte vorher speichern.
       </p>
       <div class="dg-form-actions">
-        <button type="submit" class="dg-button dg-button--primary">Freigeben</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Freigeben') ?></button>
       </div>
     </form>
   <?php endif; ?>

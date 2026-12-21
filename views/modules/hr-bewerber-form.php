@@ -29,8 +29,8 @@ $isHired = (string) ($applicationForm['status'] ?? '') === JobApplicationReposit
           'label' => 'Zurück zu Bewerber',
       ]);
     ?>
-    <h1 class="dg-page-title"><?= $isEdit ? 'Bewerbung bearbeiten' : 'Neue Bewerbung' ?></h1>
-    <p class="dg-lead">Person, Status und Unterlagen. Mit Status „Eingestellt“ wird der Mitarbeiter-Kontakt angelegt oder verknüpft.</p>
+    <h1 class="dg-page-title"><?= $isEdit ? HrUiText::e('Bewerbung bearbeiten') : HrUiText::e('Neue Bewerbung') ?></h1>
+    <p class="dg-lead"><?= HrUiText::e('Person, Status und Unterlagen. Mit Status „Eingestellt“ wird der Mitarbeiter-Kontakt angelegt oder verknüpft.') ?></p>
   </header>
 
   <?php if (!empty($formError)) : ?>
@@ -46,48 +46,48 @@ $isHired = (string) ($applicationForm['status'] ?? '') === JobApplicationReposit
     <?php endif; ?>
 
     <section class="dg-form-section">
-      <h2 class="dg-subsection-title">Bewerber</h2>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('Bewerber') ?></h2>
       <div class="dg-form-grid">
         <label class="dg-field">
-          <span>Vorname *</span>
+          <span><?= HrUiText::e('Vorname *') ?></span>
           <input type="text" name="first_name" value="<?= View::escape((string) ($applicationForm['first_name'] ?? '')) ?>" required maxlength="120">
         </label>
         <label class="dg-field">
-          <span>Nachname *</span>
+          <span><?= HrUiText::e('Nachname *') ?></span>
           <input type="text" name="last_name" value="<?= View::escape((string) ($applicationForm['last_name'] ?? '')) ?>" required maxlength="120">
         </label>
         <label class="dg-field">
-          <span>E-Mail *</span>
+          <span><?= HrUiText::e('E-Mail *') ?></span>
           <input type="email" name="email" value="<?= View::escape((string) ($applicationForm['email'] ?? '')) ?>" required maxlength="191">
         </label>
         <label class="dg-field">
-          <span>Telefon</span>
+          <span><?= HrUiText::e('Telefon') ?></span>
           <input type="text" name="phone" value="<?= View::escape((string) ($applicationForm['phone'] ?? '')) ?>" maxlength="64">
         </label>
         <label class="dg-field">
-          <span>Ort</span>
+          <span><?= HrUiText::e('Ort') ?></span>
           <input type="text" name="city" value="<?= View::escape((string) ($applicationForm['city'] ?? '')) ?>" maxlength="120">
         </label>
         <label class="dg-field dg-field--checkbox">
           <span class="dg-checkbox">
             <input type="checkbox" name="privacy_consent" value="1"<?= !empty($applicationForm['privacy_consent']) ? ' checked' : '' ?>>
-            <span>Einwilligung Datenschutz erfasst</span>
+            <span><?= HrUiText::e('Einwilligung Datenschutz erfasst') ?></span>
           </span>
         </label>
         <label class="dg-field dg-field--wide">
-          <span>Interne Notiz</span>
+          <span><?= HrUiText::e('Interne Notiz') ?></span>
           <textarea name="notes" rows="3"><?= View::escape((string) ($applicationForm['notes'] ?? '')) ?></textarea>
         </label>
       </div>
     </section>
 
     <section class="dg-form-section">
-      <h2 class="dg-subsection-title">Bewerbung</h2>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('Bewerbung') ?></h2>
       <div class="dg-form-grid">
         <label class="dg-field">
-          <span>Stelle *</span>
+          <span><?= HrUiText::e('Stelle *') ?></span>
           <select name="job_posting_id" required>
-            <option value="">— bitte wählen —</option>
+            <option value=""><?= HrUiText::e('— bitte wählen —') ?></option>
             <?php foreach ($jobPostingOptions as $job) : ?>
               <option value="<?= (int) ($job['id'] ?? 0) ?>"<?= (int) ($applicationForm['job_posting_id'] ?? 0) === (int) ($job['id'] ?? 0) ? ' selected' : '' ?>>
                 <?= View::escape((string) ($job['title'] ?? '')) ?>
@@ -96,7 +96,7 @@ $isHired = (string) ($applicationForm['status'] ?? '') === JobApplicationReposit
           </select>
         </label>
         <label class="dg-field">
-          <span>Status</span>
+          <span><?= HrUiText::e('Status') ?></span>
           <select name="status">
             <?php foreach ($statusLabels as $value => $label) : ?>
               <option value="<?= View::escape($value) ?>"<?= (string) ($applicationForm['status'] ?? '') === $value ? ' selected' : '' ?>><?= View::escape($label) ?></option>
@@ -104,7 +104,7 @@ $isHired = (string) ($applicationForm['status'] ?? '') === JobApplicationReposit
           </select>
         </label>
         <label class="dg-field">
-          <span>Quelle</span>
+          <span><?= HrUiText::e('Quelle') ?></span>
           <select name="source">
             <?php foreach ($sourceLabels as $value => $label) : ?>
               <option value="<?= View::escape($value) ?>"<?= (string) ($applicationForm['source'] ?? '') === $value ? ' selected' : '' ?>><?= View::escape($label) ?></option>
@@ -112,25 +112,25 @@ $isHired = (string) ($applicationForm['status'] ?? '') === JobApplicationReposit
           </select>
         </label>
         <label class="dg-field">
-          <span>Löschen ab (Datum)</span>
+          <span><?= HrUiText::e('Löschen ab (Datum)') ?></span>
           <input type="date" name="retention_until" value="<?= View::escape((string) ($applicationForm['retention_until'] ?? '')) ?>">
           <span class="dg-field-hint">Bei Absage standardmäßig <?= (int) JobApplicationRepository::retentionMonths() ?> Monate; automatische Löschung danach. Einstellung: HR → Recruiting Datenschutz.</span>
         </label>
         <label class="dg-field dg-field--wide">
-          <span>Anschreiben / Freitext</span>
+          <span><?= HrUiText::e('Anschreiben / Freitext') ?></span>
           <textarea name="cover_letter" rows="6"><?= View::escape((string) ($applicationForm['cover_letter'] ?? '')) ?></textarea>
         </label>
       </div>
       <?php if ($isEdit && ($isHired || $linkedContactId > 0)) : ?>
         <div class="dg-panel dg-mt-3">
-          <h3 class="dg-subsection-title">Mitarbeiter-Kontakt</h3>
+          <h3 class="dg-subsection-title"><?= HrUiText::e('Mitarbeiter-Kontakt') ?></h3>
           <?php if ($linkedContactId > 0) : ?>
             <p class="dg-muted">Verknüpft mit Kontakt #<?= $linkedContactId ?>.</p>
             <div class="dg-btn-row">
-              <a class="dg-button dg-button--small" href="/app?page=kontakte&amp;action=edit&amp;id=<?= $linkedContactId ?>">Mitarbeiter öffnen</a>
+              <a class="dg-button dg-button--small" href="/app?page=kontakte&amp;action=edit&amp;id=<?= $linkedContactId ?>"><?= HrUiText::e('Mitarbeiter öffnen') ?></a>
             </div>
           <?php else : ?>
-            <p class="dg-muted">Noch kein Kontakt verknüpft — Speichern mit Status „Eingestellt“ legt ihn an.</p>
+            <p class="dg-muted"><?= HrUiText::e('Noch kein Kontakt verknüpft — Speichern mit Status „Eingestellt“ legt ihn an.') ?></p>
           <?php endif; ?>
         </div>
       <?php endif; ?>
@@ -138,17 +138,17 @@ $isHired = (string) ($applicationForm['status'] ?? '') === JobApplicationReposit
 
     <?php if ($isEdit) : ?>
       <section class="dg-form-section">
-        <h2 class="dg-subsection-title">Unterlagen</h2>
+        <h2 class="dg-subsection-title"><?= HrUiText::e('Unterlagen') ?></h2>
         <?php if ($applicationFiles === []) : ?>
-          <p class="dg-muted">Noch keine Dateien.</p>
+          <p class="dg-muted"><?= HrUiText::e('Noch keine Dateien.') ?></p>
         <?php else : ?>
           <div class="dg-table-wrap">
             <table class="dg-table dg-table--compact">
               <thead>
                 <tr>
-                  <th>Datei</th>
-                  <th>Art</th>
-                  <th class="dg-table__num">Größe</th>
+                  <th><?= HrUiText::e('Datei') ?></th>
+                  <th><?= HrUiText::e('Art') ?></th>
+                  <th class="dg-table__num"><?= HrUiText::e('Größe') ?></th>
                   <th></th>
                 </tr>
               </thead>
@@ -164,7 +164,7 @@ $isHired = (string) ($applicationForm['status'] ?? '') === JobApplicationReposit
                     <td class="dg-table__num"><?= number_format((int) ($file['size_bytes'] ?? 0) / 1024, 0, ',', '.') ?> KB</td>
                     <td class="dg-table__actions">
                       <div class="dg-table__actions-group">
-                        <button type="submit" class="dg-button dg-button--small dg-button--danger" name="recruiting_file_delete" value="<?= $fid ?>">Löschen</button>
+                        <button type="submit" class="dg-button dg-button--small dg-button--danger" name="recruiting_file_delete" value="<?= $fid ?>"><?= HrUiText::e('Löschen') ?></button>
                       </div>
                     </td>
                   </tr>
@@ -175,7 +175,7 @@ $isHired = (string) ($applicationForm['status'] ?? '') === JobApplicationReposit
         <?php endif; ?>
         <div class="dg-form-grid dg-mt-3">
           <label class="dg-field">
-            <span>Dateityp</span>
+            <span><?= HrUiText::e('Dateityp') ?></span>
             <select name="file_kind">
               <?php foreach ($fileKindLabels as $value => $label) : ?>
                 <option value="<?= View::escape($value) ?>"><?= View::escape($label) ?></option>
@@ -183,30 +183,30 @@ $isHired = (string) ($applicationForm['status'] ?? '') === JobApplicationReposit
             </select>
           </label>
           <label class="dg-field dg-field--wide">
-            <span>Dateien hochladen</span>
+            <span><?= HrUiText::e('Dateien hochladen') ?></span>
             <input type="file" name="recruiting_files[]" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,application/pdf">
-            <span class="dg-field-hint">PDF, Bilder oder Word — max. 10 Dateien à 10 MB.</span>
+            <span class="dg-field-hint"><?= HrUiText::e('PDF, Bilder oder Word — max. 10 Dateien à 10 MB.') ?></span>
           </label>
         </div>
       </section>
     <?php endif; ?>
 
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button dg-button--primary">Speichern</button>
-      <a class="dg-button" href="/app?page=hr-bewerber">Abbrechen</a>
+      <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Speichern') ?></button>
+      <a class="dg-button" href="/app?page=hr-bewerber"><?= HrUiText::e('Abbrechen') ?></a>
     </div>
   </form>
 
   <?php if ($isEdit && $applicationEvents !== []) : ?>
     <section class="dg-panel dg-mt-4">
-      <h2 class="dg-subsection-title">Verlauf</h2>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('Verlauf') ?></h2>
       <div class="dg-table-wrap">
         <table class="dg-table dg-table--compact">
           <thead>
             <tr>
-              <th>Zeit</th>
-              <th>Art</th>
-              <th>Eintrag</th>
+              <th><?= HrUiText::e('Zeit') ?></th>
+              <th><?= HrUiText::e('Art') ?></th>
+              <th><?= HrUiText::e('Eintrag') ?></th>
             </tr>
           </thead>
           <tbody>

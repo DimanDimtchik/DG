@@ -33,11 +33,11 @@ $applyUrl = (string) ($jobForm['slug'] ?? '') !== ''
           'label' => 'Zurück zu Stellen',
       ]);
     ?>
-    <h1 class="dg-page-title"><?= $isEdit ? 'Stelle bearbeiten' : 'Neue Stelle' ?></h1>
-    <p class="dg-lead">Angaben für die öffentliche Bewerbungsseite. Xing und LinkedIn zeigen nur den Link dorthin — Bewerbungen landen immer im CRM.</p>
+    <h1 class="dg-page-title"><?= $isEdit ? HrUiText::e('Stelle bearbeiten') : HrUiText::e('Neue Stelle') ?></h1>
+    <p class="dg-lead"><?= HrUiText::e('Angaben für die öffentliche Bewerbungsseite. Xing und LinkedIn zeigen nur den Link dorthin — Bewerbungen landen immer im CRM.') ?></p>
     <?php if ($isEdit && (string) ($jobForm['status'] ?? '') === JobPostingRepository::STATUS_PUBLISHED && (string) ($jobForm['slug'] ?? '') !== '') : ?>
       <div class="dg-btn-row dg-mt-2">
-        <a class="dg-button dg-button--small" href="<?= View::escape($applyUrl) ?>" target="_blank" rel="noopener">Öffentliche Seite öffnen</a>
+        <a class="dg-button dg-button--small" href="<?= View::escape($applyUrl) ?>" target="_blank" rel="noopener"><?= HrUiText::e('Öffentliche Seite öffnen') ?></a>
       </div>
     <?php endif; ?>
   </header>
@@ -54,23 +54,23 @@ $applyUrl = (string) ($jobForm['slug'] ?? '') !== ''
     <?php endif; ?>
 
     <section class="dg-form-section">
-      <h2 class="dg-subsection-title">Stelle</h2>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('Stelle') ?></h2>
       <div class="dg-form-grid">
         <label class="dg-field dg-field--wide">
-          <span>Titel *</span>
+          <span><?= HrUiText::e('Titel *') ?></span>
           <input type="text" name="title" value="<?= View::escape((string) ($jobForm['title'] ?? '')) ?>" required maxlength="191">
         </label>
         <label class="dg-field">
-          <span>Kurz-URL (Slug)</span>
-          <input type="text" name="slug" value="<?= View::escape((string) ($jobForm['slug'] ?? '')) ?>" maxlength="191" placeholder="wird aus dem Titel erzeugt">
+          <span><?= HrUiText::e('Kurz-URL (Slug)') ?></span>
+          <input type="text" name="slug" value="<?= View::escape((string) ($jobForm['slug'] ?? '')) ?>" maxlength="191" placeholder="<?= HrUiText::e('wird aus dem Titel erzeugt') ?>">
           <span class="dg-field-hint">Leer lassen = automatisch aus dem Titel.</span>
         </label>
         <label class="dg-field">
-          <span>Ort</span>
+          <span><?= HrUiText::e('Ort') ?></span>
           <input type="text" name="location" value="<?= View::escape((string) ($jobForm['location'] ?? '')) ?>" maxlength="191">
         </label>
         <label class="dg-field">
-          <span>Beschäftigungsart</span>
+          <span><?= HrUiText::e('Beschäftigungsart') ?></span>
           <select name="employment_type">
             <?php foreach ($typeLabels as $value => $label) : ?>
               <option value="<?= View::escape($value) ?>"<?= (string) ($jobForm['employment_type'] ?? '') === $value ? ' selected' : '' ?>><?= View::escape($label) ?></option>
@@ -78,7 +78,7 @@ $applyUrl = (string) ($jobForm['slug'] ?? '') !== ''
           </select>
         </label>
         <label class="dg-field">
-          <span>Status</span>
+          <span><?= HrUiText::e('Status') ?></span>
           <select name="status">
             <?php foreach ($statusLabels as $value => $label) : ?>
               <option value="<?= View::escape($value) ?>"<?= (string) ($jobForm['status'] ?? '') === $value ? ' selected' : '' ?>><?= View::escape($label) ?></option>
@@ -86,9 +86,9 @@ $applyUrl = (string) ($jobForm['slug'] ?? '') !== ''
           </select>
         </label>
         <label class="dg-field">
-          <span>Abteilung</span>
+          <span><?= HrUiText::e('Abteilung') ?></span>
           <select name="department_id">
-            <option value="">— optional —</option>
+            <option value=""><?= HrUiText::e('— optional —') ?></option>
             <?php foreach ($departmentOptions as $dept) : ?>
               <option value="<?= View::escape((string) ($dept['id'] ?? '')) ?>"<?= (string) ($jobForm['department_id'] ?? '') === (string) ($dept['id'] ?? '') ? ' selected' : '' ?>>
                 <?= View::escape((string) ($dept['name'] ?? '')) ?>
@@ -97,38 +97,38 @@ $applyUrl = (string) ($jobForm['slug'] ?? '') !== ''
           </select>
         </label>
         <label class="dg-field dg-field--wide">
-          <span>Kurzbeschreibung</span>
+          <span><?= HrUiText::e('Kurzbeschreibung') ?></span>
           <textarea name="summary" rows="3"><?= View::escape((string) ($jobForm['summary'] ?? '')) ?></textarea>
         </label>
         <label class="dg-field dg-field--wide">
-          <span>Stellenbeschreibung</span>
+          <span><?= HrUiText::e('Stellenbeschreibung') ?></span>
           <textarea name="body" rows="10"><?= View::escape((string) ($jobForm['body'] ?? '')) ?></textarea>
         </label>
       </div>
     </section>
 
     <section class="dg-form-section">
-      <h2 class="dg-subsection-title">Anzeigen-Export</h2>
-      <p class="dg-muted">Optional auf Xing oder LinkedIn ankündigen. Bewerben-URL bleibt immer die eigene Seite:</p>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('Anzeigen-Export') ?></h2>
+      <p class="dg-muted"><?= HrUiText::e('Optional auf Xing oder LinkedIn ankündigen. Bewerben-URL bleibt immer die eigene Seite:') ?></p>
       <p><code><?= View::escape($applyUrl) ?></code></p>
       <div class="dg-form-grid">
         <label class="dg-field dg-field--checkbox">
           <span class="dg-checkbox">
             <input type="checkbox" name="export_xing" value="1"<?= !empty($jobForm['export_xing']) ? ' checked' : '' ?>>
-            <span>Auf Xing veröffentlichen</span>
+            <span><?= HrUiText::e('Auf Xing veröffentlichen') ?></span>
           </span>
         </label>
         <label class="dg-field dg-field--checkbox">
           <span class="dg-checkbox">
             <input type="checkbox" name="export_linkedin" value="1"<?= !empty($jobForm['export_linkedin']) ? ' checked' : '' ?>>
-            <span>Auf LinkedIn veröffentlichen</span>
+            <span><?= HrUiText::e('Auf LinkedIn veröffentlichen') ?></span>
           </span>
         </label>
       </div>
       <?php if ($isEdit) : ?>
         <div class="dg-form-grid dg-mt-3">
           <div class="dg-field">
-            <span>Xing-Status</span>
+            <span><?= HrUiText::e('Xing-Status') ?></span>
             <p class="dg-muted">
               <?= View::escape($publishStatusLabels[(string) ($jobForm['xing_publish_status'] ?? '')] ?? (string) ($jobForm['xing_publish_status'] ?? '—')) ?>
             </p>
@@ -137,7 +137,7 @@ $applyUrl = (string) ($jobForm['slug'] ?? '') !== ''
             <?php endif; ?>
           </div>
           <div class="dg-field">
-            <span>LinkedIn-Status</span>
+            <span><?= HrUiText::e('LinkedIn-Status') ?></span>
             <p class="dg-muted">
               <?= View::escape($publishStatusLabels[(string) ($jobForm['linkedin_publish_status'] ?? '')] ?? (string) ($jobForm['linkedin_publish_status'] ?? '—')) ?>
             </p>
@@ -151,41 +151,41 @@ $applyUrl = (string) ($jobForm['slug'] ?? '') !== ''
         <?php if (!$xingReady || !$linkedinReady) : ?>
           <div class="dg-btn-row dg-mt-2">
             <?php if (!$xingReady) : ?>
-              <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('xing-recruiting')) ?>">Xing einrichten</a>
+              <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('xing-recruiting')) ?>"><?= HrUiText::e('Xing einrichten') ?></a>
             <?php endif; ?>
             <?php if (!$linkedinReady) : ?>
-              <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('linkedin-recruiting')) ?>">LinkedIn einrichten</a>
+              <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('linkedin-recruiting')) ?>"><?= HrUiText::e('LinkedIn einrichten') ?></a>
             <?php endif; ?>
           </div>
         <?php else : ?>
-          <p class="dg-field-hint dg-mt-2">Mit „Speichern und an … senden“ wird die Anzeige aktualisiert. Der Bewerben-Link bleibt die eigene Seite.</p>
+          <p class="dg-field-hint dg-mt-2"><?= HrUiText::e('Mit „Speichern und an … senden“ wird die Anzeige aktualisiert. Der Bewerben-Link bleibt die eigene Seite.') ?></p>
         <?php endif; ?>
       <?php endif; ?>
     </section>
 
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button dg-button--primary">Speichern</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Speichern') ?></button>
       <?php if ($isEdit && $xingReady) : ?>
-        <button type="submit" class="dg-button" name="xing_publish_now" value="1">Speichern und an Xing senden</button>
+        <button type="submit" class="dg-button" name="xing_publish_now" value="1"><?= HrUiText::e('Speichern und an Xing senden') ?></button>
       <?php endif; ?>
       <?php if ($isEdit && $linkedinReady) : ?>
-        <button type="submit" class="dg-button" name="linkedin_publish_now" value="1">Speichern und an LinkedIn senden</button>
+        <button type="submit" class="dg-button" name="linkedin_publish_now" value="1"><?= HrUiText::e('Speichern und an LinkedIn senden') ?></button>
       <?php endif; ?>
-      <a class="dg-button" href="/app?page=hr-stellen">Abbrechen</a>
+      <a class="dg-button" href="/app?page=hr-stellen"><?= HrUiText::e('Abbrechen') ?></a>
     </div>
   </form>
 
   <?php if ($isEdit && $publishEvents !== []) : ?>
     <section class="dg-panel dg-mt-4">
-      <h2 class="dg-subsection-title">Verlauf Anzeigen-Export</h2>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('Verlauf Anzeigen-Export') ?></h2>
       <div class="dg-table-wrap">
         <table class="dg-table dg-table--compact">
           <thead>
             <tr>
-              <th>Zeit</th>
-              <th>Kanal</th>
-              <th>Art</th>
-              <th>Eintrag</th>
+              <th><?= HrUiText::e('Zeit') ?></th>
+              <th><?= HrUiText::e('Kanal') ?></th>
+              <th><?= HrUiText::e('Art') ?></th>
+              <th><?= HrUiText::e('Eintrag') ?></th>
             </tr>
           </thead>
           <tbody>

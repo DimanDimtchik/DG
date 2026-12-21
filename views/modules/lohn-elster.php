@@ -45,16 +45,16 @@ $base = '/app?page=lohn-elster&month=' . rawurlencode($month);
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Lohnsteuer ELSTER</h1>
+      <h1 class="dg-page-title"><?= HrUiText::e('Lohnsteuer ELSTER') ?></h1>
       <p class="dg-lead">
         Lohnsteuer-Anmeldung und -bescheinigung aus gesperrten Läufen.
         Getrennt von der UStVA. Live-Senden erst nach Freigabe unter Einstellungen → Lohn.
       </p>
     </div>
     <div class="dg-toolbar">
-      <a class="dg-button" href="/app?page=lohn-monatslauf&amp;month=<?= View::escape($month) ?>">Monatslauf</a>
-      <a class="dg-button" href="/app?page=lohn-auswertungen&amp;month=<?= View::escape($month) ?>">SV-Portal</a>
-      <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('elster')) ?>">ELSTER-Einstellungen</a>
+      <a class="dg-button" href="/app?page=lohn-monatslauf&amp;month=<?= View::escape($month) ?>"><?= HrUiText::e('Monatslauf') ?></a>
+      <a class="dg-button" href="/app?page=lohn-auswertungen&amp;month=<?= View::escape($month) ?>"><?= HrUiText::e('SV-Portal') ?></a>
+      <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('elster')) ?>"><?= HrUiText::e('ELSTER-Einstellungen') ?></a>
     </div>
   </header>
 
@@ -70,10 +70,10 @@ $base = '/app?page=lohn-elster&month=' . rawurlencode($month);
     <form method="get" action="/app" class="dg-form dg-btn-row">
       <input type="hidden" name="page" value="lohn-elster">
       <label class="dg-field">
-        <span>Monat (LStA)</span>
+        <span><?= HrUiText::e('Monat (LStA)') ?></span>
         <input type="month" name="month" value="<?= View::escape($month) ?>" required>
       </label>
-      <button type="submit" class="dg-button dg-button--primary">Anzeigen</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Anzeigen') ?></button>
     </form>
     <p class="dg-field-hint">
       Testbereit: <?= $ericReady ? 'ja' : 'nein' ?> ·
@@ -86,7 +86,7 @@ $base = '/app?page=lohn-elster&month=' . rawurlencode($month);
   <?php endif; ?>
 
   <nav class="dg-toolbar dg-mt-4 dg-mb-4">
-    <a class="dg-button<?= $tab === 'lsta' ? ' dg-button--primary' : '' ?>" href="<?= View::escape($base) ?>&amp;tab=lsta">LSt-Anmeldung</a>
+    <a class="dg-button<?= $tab === 'lsta' ? ' dg-button--primary' : '' ?>" href="<?= View::escape($base) ?>&amp;tab=lsta"><?= HrUiText::e('LSt-Anmeldung') ?></a>
     <a class="dg-button<?= $tab === 'lstb' ? ' dg-button--primary' : '' ?>" href="<?= View::escape($base) ?>&amp;tab=lstb">Bescheinigung <?= $y ?></a>
   </nav>
 
@@ -103,36 +103,36 @@ $base = '/app?page=lohn-elster&month=' . rawurlencode($month);
     <div class="dg-table-wrap">
       <table class="dg-table dg-table--compact">
         <tbody>
-          <tr><th>Steuernummer</th><td><?= View::escape((string) ($lsta['tax_number_est'] ?? '')) ?></td></tr>
-          <tr><th>Finanzamt</th><td><?= View::escape((string) ($lsta['finanzamt_name'] ?? '')) ?> <?= View::escape((string) ($lsta['finanzamt_bufo'] ?? '')) ?></td></tr>
-          <tr><th>Runs</th><td><?= View::escape(implode(', ', is_array($lsta['source_run_ids'] ?? null) ? $lsta['source_run_ids'] : [])) ?></td></tr>
-          <tr><th>LSt</th><td class="dg-table__num"><?= View::escape($money((float) ($a['lst'] ?? 0))) ?> €</td></tr>
-          <tr><th>SolZ</th><td class="dg-table__num"><?= View::escape($money((float) ($a['solz'] ?? 0))) ?> €</td></tr>
-          <tr><th>KiSt</th><td class="dg-table__num"><?= View::escape($money((float) ($a['kst'] ?? 0))) ?> €</td></tr>
-          <tr><th>Flat-LSt (getrennt)</th><td class="dg-table__num"><?= View::escape($money((float) ($a['flat_lst'] ?? 0))) ?> €</td></tr>
-          <tr><th>MA ok</th><td class="dg-table__num"><?= (int) ($a['employee_count'] ?? 0) ?></td></tr>
+          <tr><th><?= HrUiText::e('Steuernummer') ?></th><td><?= View::escape((string) ($lsta['tax_number_est'] ?? '')) ?></td></tr>
+          <tr><th><?= HrUiText::e('Finanzamt') ?></th><td><?= View::escape((string) ($lsta['finanzamt_name'] ?? '')) ?> <?= View::escape((string) ($lsta['finanzamt_bufo'] ?? '')) ?></td></tr>
+          <tr><th><?= HrUiText::e('Runs') ?></th><td><?= View::escape(implode(', ', is_array($lsta['source_run_ids'] ?? null) ? $lsta['source_run_ids'] : [])) ?></td></tr>
+          <tr><th><?= HrUiText::e('LSt') ?></th><td class="dg-table__num"><?= View::escape($money((float) ($a['lst'] ?? 0))) ?> €</td></tr>
+          <tr><th><?= HrUiText::e('SolZ') ?></th><td class="dg-table__num"><?= View::escape($money((float) ($a['solz'] ?? 0))) ?> €</td></tr>
+          <tr><th><?= HrUiText::e('KiSt') ?></th><td class="dg-table__num"><?= View::escape($money((float) ($a['kst'] ?? 0))) ?> €</td></tr>
+          <tr><th><?= HrUiText::e('Flat-LSt (getrennt)') ?></th><td class="dg-table__num"><?= View::escape($money((float) ($a['flat_lst'] ?? 0))) ?> €</td></tr>
+          <tr><th><?= HrUiText::e('MA ok') ?></th><td class="dg-table__num"><?= (int) ($a['employee_count'] ?? 0) ?></td></tr>
         </tbody>
       </table>
     </div>
     <div class="dg-toolbar dg-mt-4 dg-mb-4">
-      <a class="dg-button dg-button--primary" href="<?= View::escape($base) ?>&amp;tab=lsta&amp;download=csv">Kontroll-CSV</a>
+      <a class="dg-button dg-button--primary" href="<?= View::escape($base) ?>&amp;tab=lsta&amp;download=csv"><?= HrUiText::e('Kontroll-CSV') ?></a>
       <?php if ($canTest) : ?>
         <form method="post" action="<?= View::escape($base) ?>&amp;tab=lsta" class="dg-form dg-btn-row">
           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
           <input type="hidden" name="elster_action" value="lsta_test">
           <input type="hidden" name="month" value="<?= View::escape($month) ?>">
           <label class="dg-field">
-            <span>Begründung (≥10)</span>
-            <input type="text" class="dg-input--mid" name="reason" required minlength="10" placeholder="Test-Payload LStA geprüft">
+            <span><?= HrUiText::e('Begründung (≥10)') ?></span>
+            <input type="text" class="dg-input--mid" name="reason" required minlength="10" placeholder="<?= HrUiText::e('Test-Payload LStA geprüft') ?>">
           </label>
           <button type="submit" class="dg-button"<?= !empty($lsta['can_send_structurally']) ? '' : ' disabled' ?>>
-            Test-Payload speichern
+            <?= HrUiText::e('Test-Payload speichern') ?>
           </button>
         </form>
       <?php else : ?>
         <p class="dg-field-hint">Test-Payload speichern: Recht lohn=full erforderlich.</p>
       <?php endif; ?>
-      <button type="button" class="dg-button" disabled title="Noch nicht freigeschaltet">Live an Finanzamt (gesperrt)</button>
+      <button type="button" class="dg-button" disabled title="<?= HrUiText::e('Noch nicht freigeschaltet') ?>"><?= HrUiText::e('Live an Finanzamt (gesperrt)') ?></button>
     </div>
   <?php endif; ?>
 
@@ -156,7 +156,7 @@ $base = '/app?page=lohn-elster&month=' . rawurlencode($month);
     <div class="dg-table-wrap">
       <table class="dg-table dg-table--compact">
         <thead>
-          <tr><th>MA</th><th>IdNr</th><th class="dg-table__num">LSt</th><th class="dg-table__num">SolZ</th><th class="dg-table__num">KiSt</th><th>Eligibel</th></tr>
+          <tr><th><?= HrUiText::e('MA') ?></th><th><?= HrUiText::e('IdNr') ?></th><th class="dg-table__num"><?= HrUiText::e('LSt') ?></th><th class="dg-table__num"><?= HrUiText::e('SolZ') ?></th><th class="dg-table__num"><?= HrUiText::e('KiSt') ?></th><th><?= HrUiText::e('Eligibel') ?></th></tr>
         </thead>
         <tbody>
           <?php foreach ($rows as $row) : ?>
@@ -175,7 +175,7 @@ $base = '/app?page=lohn-elster&month=' . rawurlencode($month);
   <?php endif; ?>
 
   <details class="dg-panel dg-mt-4 dg-mb-4">
-    <summary><strong>Betriebsprüfer-Stichprobe</strong></summary>
+    <summary><strong><?= HrUiText::e('Betriebsprüfer-Stichprobe') ?></strong></summary>
     <ol>
       <?php foreach ($checklist as $item) : ?>
         <li><?= View::escape((string) $item) ?></li>
@@ -184,7 +184,7 @@ $base = '/app?page=lohn-elster&month=' . rawurlencode($month);
   </details>
 
   <details class="dg-panel dg-mt-4 dg-mb-4">
-    <summary><strong>Checkliste vor Live-Anmeldung</strong></summary>
+    <summary><strong><?= HrUiText::e('Checkliste vor Live-Anmeldung') ?></strong></summary>
     <p class="dg-field-hint">
       Live-Senden bleibt gesperrt, bis alle Punkte erfüllt sind und die Freigabe
       unter Einstellungen → Lohn bewusst gesetzt wurde.
@@ -197,11 +197,11 @@ $base = '/app?page=lohn-elster&month=' . rawurlencode($month);
   </details>
 
   <?php if ($subs !== []) : ?>
-    <h3 class="dg-subsection-title">Lohn-ELSTER Abgaben / Tests</h3>
+    <h3 class="dg-subsection-title"><?= HrUiText::e('Lohn-ELSTER Abgaben / Tests') ?></h3>
     <div class="dg-table-wrap">
       <table class="dg-table dg-table--compact">
         <thead>
-          <tr><th>ID</th><th>Typ</th><th>Periode</th><th>Status</th><th>Test</th><th>Hinweis</th></tr>
+          <tr><th><?= HrUiText::e('ID') ?></th><th><?= HrUiText::e('Typ') ?></th><th><?= HrUiText::e('Periode') ?></th><th><?= HrUiText::e('Status') ?></th><th><?= HrUiText::e('Test') ?></th><th><?= HrUiText::e('Hinweis') ?></th></tr>
         </thead>
         <tbody>
           <?php foreach ($subs as $s) : ?>

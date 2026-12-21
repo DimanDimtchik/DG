@@ -23,23 +23,23 @@ $state = (string) ($status['state'] ?? 'off');
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Zeiterfassung</h1>
-      <p class="dg-lead">Einstempeln, Pausen und Tagesübersicht</p>
+      <h1 class="dg-page-title"><?= HrUiText::e('Zeiterfassung') ?></h1>
+      <p class="dg-lead"><?= HrUiText::e('Einstempeln, Pausen und Tagesübersicht') ?></p>
     </div>
     <?php if ($timeClockCanTeam ?? false) : ?>
       <div class="dg-toolbar">
-        <a class="dg-button" href="/app?page=zeiterfassung-monat">Monatsblatt</a>
-        <a class="dg-button" href="/app?page=zeiterfassung-arbeitsplan">Arbeitsplan</a>
-        <a class="dg-button" href="/app?page=zeiterfassung-urlaub">Urlaub</a>
-        <a class="dg-button" href="/app?page=zeiterfassung-abwesenheit">Abwesenheit</a>
-        <a class="dg-button" href="/app?page=zeiterfassung-team">Team heute</a>
+        <a class="dg-button" href="/app?page=zeiterfassung-monat"><?= HrUiText::e('Monatsblatt') ?></a>
+        <a class="dg-button" href="/app?page=zeiterfassung-arbeitsplan"><?= HrUiText::e('Arbeitsplan') ?></a>
+        <a class="dg-button" href="/app?page=zeiterfassung-urlaub"><?= HrUiText::e('Urlaub') ?></a>
+        <a class="dg-button" href="/app?page=zeiterfassung-abwesenheit"><?= HrUiText::e('Abwesenheit') ?></a>
+        <a class="dg-button" href="/app?page=zeiterfassung-team"><?= HrUiText::e('Team heute') ?></a>
       </div>
     <?php else : ?>
       <div class="dg-toolbar">
-        <a class="dg-button" href="/app?page=zeiterfassung-monat">Monatsblatt</a>
-        <a class="dg-button" href="/app?page=zeiterfassung-arbeitsplan">Arbeitsplan</a>
-        <a class="dg-button" href="/app?page=zeiterfassung-urlaub">Urlaub</a>
-        <a class="dg-button" href="/app?page=zeiterfassung-abwesenheit">Abwesenheit</a>
+        <a class="dg-button" href="/app?page=zeiterfassung-monat"><?= HrUiText::e('Monatsblatt') ?></a>
+        <a class="dg-button" href="/app?page=zeiterfassung-arbeitsplan"><?= HrUiText::e('Arbeitsplan') ?></a>
+        <a class="dg-button" href="/app?page=zeiterfassung-urlaub"><?= HrUiText::e('Urlaub') ?></a>
+        <a class="dg-button" href="/app?page=zeiterfassung-abwesenheit"><?= HrUiText::e('Abwesenheit') ?></a>
       </div>
     <?php endif; ?>
   </header>
@@ -47,7 +47,7 @@ $state = (string) ($status['state'] ?? 'off');
   <?php if ($contactId < 1) : ?>
     <div class="dg-flash dg-flash--warning">
       Kein Mitarbeiter-Kontakt mit Ihrem Login verknüpft. Bitte in
-      <a href="/app?page=kontakte">Kontakte</a> die Rolle Mitarbeiter setzen und E-Mail oder Login abstimmen.
+      <a href="/app?page=kontakte"><?= HrUiText::e('Kontakte') ?></a> die Rolle Mitarbeiter setzen und E-Mail oder Login abstimmen.
     </div>
   <?php else : ?>
     <section class="dg-panel dg-time-clock-card">
@@ -67,36 +67,36 @@ $state = (string) ($status['state'] ?? 'off');
           <form method="post" action="/app?page=zeiterfassung">
             <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
             <input type="hidden" name="time_clock_action" value="clock_in">
-            <button type="submit" class="dg-button dg-button--primary">Einstempeln</button>
+            <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Einstempeln') ?></button>
           </form>
         <?php elseif ($state === 'working') : ?>
           <form method="post" action="/app?page=zeiterfassung" class="dg-inline-form">
             <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
             <input type="hidden" name="time_clock_action" value="clock_out">
-            <button type="submit" class="dg-button dg-button--warning"<?= $blocksClockOut ? ' disabled' : '' ?>>Ausstempeln</button>
+            <button type="submit" class="dg-button dg-button--warning"<?= $blocksClockOut ? ' disabled' : '' ?>><?= HrUiText::e('Ausstempeln') ?></button>
           </form>
           <form method="post" action="/app?page=zeiterfassung" class="dg-inline-form">
             <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
             <input type="hidden" name="time_clock_action" value="break_start">
-            <button type="submit" class="dg-button">Pause starten</button>
+            <button type="submit" class="dg-button"><?= HrUiText::e('Pause starten') ?></button>
           </form>
         <?php elseif ($state === 'break') : ?>
           <form method="post" action="/app?page=zeiterfassung">
             <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
             <input type="hidden" name="time_clock_action" value="break_end">
-            <button type="submit" class="dg-button dg-button--primary">Pause beenden</button>
+            <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Pause beenden') ?></button>
           </form>
         <?php endif; ?>
       </div>
 
       <div class="dg-time-clock-summary">
-        <p><strong>Heute:</strong> <?= View::escape((string) ($summary['worked_display'] ?? '0:00')) ?> h
+        <p><strong><?= HrUiText::e('Heute:') ?></strong> <?= View::escape((string) ($summary['worked_display'] ?? '0:00')) ?> h
           (Pause gesamt: <?= View::escape((string) ($summary['break_display'] ?? '0:00')) ?> h
           <?php if ($autoBreakMinutes > 0) : ?>
             — davon <?= View::escape((string) ($summary['auto_break_display'] ?? '0:00')) ?> h automatisch
           <?php endif; ?>
           )</p>
-        <p><strong>Soll heute:</strong> <?= View::escape((string) ($summary['scheduled_display'] ?? '0:00')) ?> h
+        <p><strong><?= HrUiText::e('Soll heute:') ?></strong> <?= View::escape((string) ($summary['scheduled_display'] ?? '0:00')) ?> h
           <?php if (($summary['schedule_source'] ?? '') === 'absence' && ($summary['absence_label'] ?? '') !== '') : ?>
             <span class="dg-muted">(Abwesenheit: <?= View::escape((string) $summary['absence_label']) ?>)</span>
           <?php elseif (($summary['schedule_source'] ?? '') === 'shift' && ($summary['shift_name'] ?? '') !== '') : ?>
@@ -107,7 +107,7 @@ $state = (string) ($status['state'] ?? 'off');
 
       <?php if ($blocksClockOut) : ?>
         <div class="dg-flash dg-flash--warning">
-          Ausstempeln gesperrt: Bitte zuerst Pause starten und die gesetzliche Mindestpause einhalten.
+          <?= HrUiText::e('Ausstempeln gesperrt: Bitte zuerst Pause starten und die gesetzliche Mindestpause einhalten.') ?>
         </div>
       <?php endif; ?>
 
@@ -117,17 +117,17 @@ $state = (string) ($status['state'] ?? 'off');
     </section>
 
     <section class="dg-panel">
-      <h2 class="dg-subsection-title">Stempel heute</h2>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('Stempel heute') ?></h2>
       <?php if ($events === []) : ?>
-        <p class="dg-muted">Noch keine Stempelungen heute.</p>
+        <p class="dg-muted"><?= HrUiText::e('Noch keine Stempelungen heute.') ?></p>
       <?php else : ?>
         <div class="dg-table-wrap">
           <table class="dg-table">
             <thead>
               <tr>
-                <th>Zeit</th>
-                <th>Aktion</th>
-                <th>Quelle</th>
+                <th><?= HrUiText::e('Zeit') ?></th>
+                <th><?= HrUiText::e('Aktion') ?></th>
+                <th><?= HrUiText::e('Quelle') ?></th>
               </tr>
             </thead>
             <tbody>
@@ -147,7 +147,7 @@ $state = (string) ($status['state'] ?? 'off');
 
   <?php if ($contactId > 0) : ?>
     <section class="dg-panel">
-      <h2 class="dg-subsection-title">Stempeluhr-PIN (Kiosk / Tablet)</h2>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('Stempeluhr-PIN (Kiosk / Tablet)') ?></h2>
       <p class="dg-muted">
         Öffentliche Stempeluhr ohne CRM-Login: <a href="/stempeluhr" target="_blank" rel="noopener">/stempeluhr</a>
         <?php if (!empty($timeClockHasKioskPin)) : ?>
@@ -160,17 +160,17 @@ $state = (string) ($status['state'] ?? 'off');
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="kiosk_own_pin" value="1">
         <label>
-          <span>Neue PIN (4–8 Ziffern)</span>
+          <span><?= HrUiText::e('Neue PIN (4–8 Ziffern)') ?></span>
           <input type="password" name="pin" inputmode="numeric" pattern="[0-9]*" minlength="4" maxlength="8" required autocomplete="new-password">
         </label>
         <label>
-          <span>Wiederholen</span>
+          <span><?= HrUiText::e('Wiederholen') ?></span>
           <input type="password" name="pin_confirm" inputmode="numeric" pattern="[0-9]*" minlength="4" maxlength="8" required autocomplete="new-password">
         </label>
-        <button type="submit" class="dg-button">PIN speichern</button>
+        <button type="submit" class="dg-button"><?= HrUiText::e('PIN speichern') ?></button>
       </form>
       <?php if ($timeClockCanTeam ?? false) : ?>
-        <p class="dg-muted dg-mt-3"><a href="/app?page=zeiterfassung-kiosk">PIN-Anfragen &amp; PIN für Team (HR)</a></p>
+        <p class="dg-muted dg-mt-3"><a href="/app?page=zeiterfassung-kiosk"><?= HrUiText::e('PIN-Anfragen & PIN für Team (HR)') ?></a></p>
       <?php endif; ?>
     </section>
   <?php endif; ?>

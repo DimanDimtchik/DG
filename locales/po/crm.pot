@@ -10166,6 +10166,3381 @@ msgctxt "crm.forgot.title"
 msgid "Passwort vergessen"
 msgstr "Passwort vergessen"
 
+#. crm.hr.abbau_buchen
+msgctxt "crm.hr.abbau_buchen"
+msgid "Abbau buchen"
+msgstr "Abbau buchen"
+
+#. crm.hr.abbrechen
+msgctxt "crm.hr.abbrechen"
+msgid "Abbrechen"
+msgstr "Abbrechen"
+
+#. crm.hr.ablegen_kein_generieren_im_crm
+msgctxt "crm.hr.ablegen_kein_generieren_im_crm"
+msgid "ablegen (kein Generieren im CRM)."
+msgstr "ablegen (kein Generieren im CRM)."
+
+#. crm.hr.ablehnen
+msgctxt "crm.hr.ablehnen"
+msgid "Ablehnen"
+msgstr "Ablehnen"
+
+#. crm.hr.ablehnungsgrund
+msgctxt "crm.hr.ablehnungsgrund"
+msgid "Ablehnungsgrund"
+msgstr "Ablehnungsgrund"
+
+#. crm.hr.abloesen
+msgctxt "crm.hr.abloesen"
+msgid "Ablösen"
+msgstr "Ablösen"
+
+#. crm.hr.abteilung
+msgctxt "crm.hr.abteilung"
+msgid "Abteilung"
+msgstr "Abteilung"
+
+#. crm.hr.abteilung_2
+msgctxt "crm.hr.abteilung_2"
+msgid "Abteilung *"
+msgstr "Abteilung *"
+
+#. crm.hr.abteilungen
+msgctxt "crm.hr.abteilungen"
+msgid "Abteilungen"
+msgstr "Abteilungen"
+
+#. crm.hr.abteilungen_gespeichert
+msgctxt "crm.hr.abteilungen_gespeichert"
+msgid "Abteilungen gespeichert."
+msgstr "Abteilungen gespeichert."
+
+#. crm.hr.abteilungen_optional_mehrfachauswahl
+msgctxt "crm.hr.abteilungen_optional_mehrfachauswahl"
+msgid "Abteilungen (optional, Mehrfachauswahl)"
+msgstr "Abteilungen (optional, Mehrfachauswahl)"
+
+#. crm.hr.abteilungen_sind_optional_kurse_ohne_zuordnung_stehen_unter_allgemein_
+msgctxt "crm.hr.abteilungen_sind_optional_kurse_ohne_zuordnung_stehen_unter_allgemein_"
+msgid "Abteilungen sind optional — Kurse ohne Zuordnung stehen unter „Allgemein (alle Abteilungen)“."
+msgstr "Abteilungen sind optional — Kurse ohne Zuordnung stehen unter „Allgemein (alle Abteilungen)“."
+
+#. crm.hr.abteilungsleiter
+msgctxt "crm.hr.abteilungsleiter"
+msgid "Abteilungsleiter"
+msgstr "Abteilungsleiter"
+
+#. crm.hr.abteilungsmitglieder
+msgctxt "crm.hr.abteilungsmitglieder"
+msgid "Abteilungsmitglieder"
+msgstr "Abteilungsmitglieder"
+
+#. crm.hr.abwesend
+msgctxt "crm.hr.abwesend"
+msgid "Abwesend"
+msgstr "Abwesend"
+
+#. crm.hr.abwesenheit
+msgctxt "crm.hr.abwesenheit"
+msgid "Abwesenheit"
+msgstr "Abwesenheit"
+
+#. crm.hr.abwesenheiten_bearbeiten_hr
+msgctxt "crm.hr.abwesenheiten_bearbeiten_hr"
+msgid "Abwesenheiten bearbeiten (HR)"
+msgstr "Abwesenheiten bearbeiten (HR)"
+
+#. crm.hr.abzug
+msgctxt "crm.hr.abzug"
+msgid "Abzug"
+msgstr "Abzug"
+
+#. crm.hr.admin_vorschau_ohne_schulungsregeln_und_ohne_fortschrittsprotokoll
+msgctxt "crm.hr.admin_vorschau_ohne_schulungsregeln_und_ohne_fortschrittsprotokoll"
+msgid "Admin-Vorschau ohne Schulungsregeln und ohne Fortschrittsprotokoll."
+msgstr "Admin-Vorschau ohne Schulungsregeln und ohne Fortschrittsprotokoll."
+
+#. crm.hr.ag_stammdaten
+msgctxt "crm.hr.ag_stammdaten"
+msgid "AG-Stammdaten"
+msgstr "AG-Stammdaten"
+
+#. crm.hr.akademie
+msgctxt "crm.hr.akademie"
+msgid "Akademie"
+msgstr "Akademie"
+
+#. crm.hr.akademie_bereiche
+msgctxt "crm.hr.akademie_bereiche"
+msgid "Akademie-Bereiche"
+msgstr "Akademie-Bereiche"
+
+#. crm.hr.akademie_verwaltung
+msgctxt "crm.hr.akademie_verwaltung"
+msgid "Akademie-Verwaltung"
+msgstr "Akademie-Verwaltung"
+
+#. crm.hr.akte
+msgctxt "crm.hr.akte"
+msgid "Akte"
+msgstr "Akte"
+
+#. crm.hr.aktion
+msgctxt "crm.hr.aktion"
+msgid "Aktion"
+msgstr "Aktion"
+
+#. crm.hr.aktiv
+msgctxt "crm.hr.aktiv"
+msgid "Aktiv"
+msgstr "Aktiv"
+
+#. crm.hr.aktivieren
+msgctxt "crm.hr.aktivieren"
+msgid "Aktivieren"
+msgstr "Aktivieren"
+
+#. crm.hr.aktualisiert
+msgctxt "crm.hr.aktualisiert"
+msgid "Aktualisiert"
+msgstr "Aktualisiert"
+
+#. crm.hr.aktueller_ueberstunden_saldo_zeitkonto
+msgctxt "crm.hr.aktueller_ueberstunden_saldo_zeitkonto"
+msgid "Aktueller Überstunden-Saldo (Zeitkonto)"
+msgstr "Aktueller Überstunden-Saldo (Zeitkonto)"
+
+#. crm.hr.alle
+msgctxt "crm.hr.alle"
+msgid "— alle —"
+msgstr "— alle —"
+
+#. crm.hr.alle_aufklappen
+msgctxt "crm.hr.alle_aufklappen"
+msgid "Alle aufklappen"
+msgstr "Alle aufklappen"
+
+#. crm.hr.alle_teams
+msgctxt "crm.hr.alle_teams"
+msgid "Alle Teams"
+msgstr "Alle Teams"
+
+#. crm.hr.alle_videos
+msgctxt "crm.hr.alle_videos"
+msgid "Alle Videos"
+msgstr "Alle Videos"
+
+#. crm.hr.alle_zuklappen
+msgctxt "crm.hr.alle_zuklappen"
+msgid "Alle zuklappen"
+msgstr "Alle zuklappen"
+
+#. crm.hr.als_entwurf_speichern
+msgctxt "crm.hr.als_entwurf_speichern"
+msgid "Als Entwurf speichern"
+msgstr "Als Entwurf speichern"
+
+#. crm.hr.als_schulung
+msgctxt "crm.hr.als_schulung"
+msgid "Als Schulung:"
+msgstr "Als Schulung:"
+
+#. crm.hr.ampel
+msgctxt "crm.hr.ampel"
+msgid "Ampel"
+msgstr "Ampel"
+
+#. crm.hr.anfrage
+msgctxt "crm.hr.anfrage"
+msgid "Anfrage"
+msgstr "Anfrage"
+
+#. crm.hr.anfrage_bearbeitet
+msgctxt "crm.hr.anfrage_bearbeitet"
+msgid "Anfrage bearbeitet."
+msgstr "Anfrage bearbeitet."
+
+#. crm.hr.angaben_fuer_die_oeffentliche_bewerbungsseite_xing_und_linkedin_zeigen
+msgctxt "crm.hr.angaben_fuer_die_oeffentliche_bewerbungsseite_xing_und_linkedin_zeigen"
+msgid "Angaben für die öffentliche Bewerbungsseite. Xing und LinkedIn zeigen nur den Link dorthin — Bewerbungen landen immer im CRM."
+msgstr "Angaben für die öffentliche Bewerbungsseite. Xing und LinkedIn zeigen nur den Link dorthin — Bewerbungen landen immer im CRM."
+
+#. crm.hr.angesammelt
+msgctxt "crm.hr.angesammelt"
+msgid "Angesammelt"
+msgstr "Angesammelt"
+
+#. crm.hr.anlegen
+msgctxt "crm.hr.anlegen"
+msgid "Anlegen"
+msgstr "Anlegen"
+
+#. crm.hr.anschreiben_freitext
+msgctxt "crm.hr.anschreiben_freitext"
+msgid "Anschreiben / Freitext"
+msgstr "Anschreiben / Freitext"
+
+#. crm.hr.ansehen
+msgctxt "crm.hr.ansehen"
+msgid "Ansehen"
+msgstr "Ansehen"
+
+#. crm.hr.ansicht_nicht_verfuegbar
+msgctxt "crm.hr.ansicht_nicht_verfuegbar"
+msgid "Ansicht nicht verfügbar."
+msgstr "Ansicht nicht verfügbar."
+
+#. crm.hr.anspruch
+msgctxt "crm.hr.anspruch"
+msgid "Anspruch"
+msgstr "Anspruch"
+
+#. crm.hr.anspruch_speichern
+msgctxt "crm.hr.anspruch_speichern"
+msgid "Anspruch speichern"
+msgstr "Anspruch speichern"
+
+#. crm.hr.anspruchstage
+msgctxt "crm.hr.anspruchstage"
+msgid "Anspruchstage"
+msgstr "Anspruchstage"
+
+#. crm.hr.antrag_abgelehnt
+msgctxt "crm.hr.antrag_abgelehnt"
+msgid "Antrag abgelehnt."
+msgstr "Antrag abgelehnt."
+
+#. crm.hr.antrag_senden
+msgctxt "crm.hr.antrag_senden"
+msgid "Antrag senden"
+msgstr "Antrag senden"
+
+#. crm.hr.antrag_zurueckgezogen
+msgctxt "crm.hr.antrag_zurueckgezogen"
+msgid "Antrag zurückgezogen."
+msgstr "Antrag zurückgezogen."
+
+#. crm.hr.anzeigen
+msgctxt "crm.hr.anzeigen"
+msgid "Anzeigen"
+msgstr "Anzeigen"
+
+#. crm.hr.anzeigen_export
+msgctxt "crm.hr.anzeigen_export"
+msgid "Anzeigen-Export"
+msgstr "Anzeigen-Export"
+
+#. crm.hr.arbeitsplan
+msgctxt "crm.hr.arbeitsplan"
+msgid "Arbeitsplan"
+msgstr "Arbeitsplan"
+
+#. crm.hr.arbeitsplan_tabelle_fehlt_migration_141_ausfuehren
+msgctxt "crm.hr.arbeitsplan_tabelle_fehlt_migration_141_ausfuehren"
+msgid "Arbeitsplan-Tabelle fehlt — Migration 141 ausführen."
+msgstr "Arbeitsplan-Tabelle fehlt — Migration 141 ausführen."
+
+#. crm.hr.arbeitsstunden_importieren
+msgctxt "crm.hr.arbeitsstunden_importieren"
+msgid "Arbeitsstunden importieren"
+msgstr "Arbeitsstunden importieren"
+
+#. crm.hr.arbzg_wochendurchschnitt_ueber_48_h_6_monate
+msgctxt "crm.hr.arbzg_wochendurchschnitt_ueber_48_h_6_monate"
+msgid "ArbZG: Wochendurchschnitt über 48 h (6 Monate)"
+msgstr "ArbZG: Wochendurchschnitt über 48 h (6 Monate)"
+
+#. crm.hr.art
+msgctxt "crm.hr.art"
+msgid "Art"
+msgstr "Art"
+
+#. crm.hr.attest_hinweis_optional
+msgctxt "crm.hr.attest_hinweis_optional"
+msgid "Attest-Hinweis (optional)"
+msgstr "Attest-Hinweis (optional)"
+
+#. crm.hr.attest_ref_optional_textnotiz
+msgctxt "crm.hr.attest_ref_optional_textnotiz"
+msgid "Attest-Ref (optional, Textnotiz)"
+msgstr "Attest-Ref (optional, Textnotiz)"
+
+#. crm.hr.auf_linkedin_veroeffentlichen
+msgctxt "crm.hr.auf_linkedin_veroeffentlichen"
+msgid "Auf LinkedIn veröffentlichen"
+msgstr "Auf LinkedIn veröffentlichen"
+
+#. crm.hr.auf_xing_veroeffentlichen
+msgctxt "crm.hr.auf_xing_veroeffentlichen"
+msgid "Auf Xing veröffentlichen"
+msgstr "Auf Xing veröffentlichen"
+
+#. crm.hr.ausfuehrungsdatum
+msgctxt "crm.hr.ausfuehrungsdatum"
+msgid "Ausführungsdatum"
+msgstr "Ausführungsdatum"
+
+#. crm.hr.ausstempeln
+msgctxt "crm.hr.ausstempeln"
+msgid "Ausstempeln"
+msgstr "Ausstempeln"
+
+#. crm.hr.ausstempeln_gesperrt_bitte_zuerst_pause_starten_und_die_gesetzliche_mi
+msgctxt "crm.hr.ausstempeln_gesperrt_bitte_zuerst_pause_starten_und_die_gesetzliche_mi"
+msgid "Ausstempeln gesperrt: Bitte zuerst Pause starten und die gesetzliche Mindestpause einhalten."
+msgstr "Ausstempeln gesperrt: Bitte zuerst Pause starten und die gesetzliche Mindestpause einhalten."
+
+#. crm.hr.auszahlung
+msgctxt "crm.hr.auszahlung"
+msgid "Auszahlung"
+msgstr "Auszahlung"
+
+#. crm.hr.auszahlung_speichern
+msgctxt "crm.hr.auszahlung_speichern"
+msgid "Auszahlung speichern"
+msgstr "Auszahlung speichern"
+
+#. crm.hr.av
+msgctxt "crm.hr.av"
+msgid "AV"
+msgstr "AV"
+
+#. crm.hr.bausteine
+msgctxt "crm.hr.bausteine"
+msgid "Bausteine"
+msgstr "Bausteine"
+
+#. crm.hr.bearbeiten
+msgctxt "crm.hr.bearbeiten"
+msgid "Bearbeiten"
+msgstr "Bearbeiten"
+
+#. crm.hr.begruendung
+msgctxt "crm.hr.begruendung"
+msgid "Begründung"
+msgstr "Begründung"
+
+#. crm.hr.begruendung_10
+msgctxt "crm.hr.begruendung_10"
+msgid "Begründung (≥10)"
+msgstr "Begründung (≥10)"
+
+#. crm.hr.begruendung_freigabe
+msgctxt "crm.hr.begruendung_freigabe"
+msgid "Begründung Freigabe"
+msgstr "Begründung Freigabe"
+
+#. crm.hr.begruendung_sperre
+msgctxt "crm.hr.begruendung_sperre"
+msgid "Begründung Sperre"
+msgstr "Begründung Sperre"
+
+#. crm.hr.begruendung_storno_korrektur
+msgctxt "crm.hr.begruendung_storno_korrektur"
+msgid "Begründung Storno/Korrektur"
+msgstr "Begründung Storno/Korrektur"
+
+#. crm.hr.beispiel_csv
+msgctxt "crm.hr.beispiel_csv"
+msgid "Beispiel-CSV"
+msgstr "Beispiel-CSV"
+
+#. crm.hr.beispiel_vorlage_herunterladen
+msgctxt "crm.hr.beispiel_vorlage_herunterladen"
+msgid "Beispiel-Vorlage herunterladen"
+msgstr "Beispiel-Vorlage herunterladen"
+
+#. crm.hr.beitr_gr
+msgctxt "crm.hr.beitr_gr"
+msgid "Beitr.-Gr."
+msgstr "Beitr.-Gr."
+
+#. crm.hr.beitragsnachweis
+msgctxt "crm.hr.beitragsnachweis"
+msgid "Beitragsnachweis"
+msgstr "Beitragsnachweis"
+
+#. crm.hr.beitragstabelle
+msgctxt "crm.hr.beitragstabelle"
+msgid "Beitragstabelle"
+msgstr "Beitragstabelle"
+
+#. crm.hr.beitragstabelle_importiert
+msgctxt "crm.hr.beitragstabelle_importiert"
+msgid "Beitragstabelle importiert."
+msgstr "Beitragstabelle importiert."
+
+#. crm.hr.beitragstabellen
+msgctxt "crm.hr.beitragstabellen"
+msgid "Beitragstabellen"
+msgstr "Beitragstabellen"
+
+#. crm.hr.berater_mandantennummer_setzen
+msgctxt "crm.hr.berater_mandantennummer_setzen"
+msgid "Berater-/Mandantennummer setzen"
+msgstr "Berater-/Mandantennummer setzen"
+
+#. crm.hr.berechnen
+msgctxt "crm.hr.berechnen"
+msgid "Berechnen"
+msgstr "Berechnen"
+
+#. crm.hr.bereit
+msgctxt "crm.hr.bereit"
+msgid "Bereit"
+msgstr "Bereit"
+
+#. crm.hr.bereits_beim_export_vom_konto_abgebucht
+msgctxt "crm.hr.bereits_beim_export_vom_konto_abgebucht"
+msgid "Bereits beim Export vom Konto abgebucht"
+msgstr "Bereits beim Export vom Konto abgebucht"
+
+#. crm.hr.beschaeftigungsart
+msgctxt "crm.hr.beschaeftigungsart"
+msgid "Beschäftigungsart"
+msgstr "Beschäftigungsart"
+
+#. crm.hr.beschreibung
+msgctxt "crm.hr.beschreibung"
+msgid "Beschreibung"
+msgstr "Beschreibung"
+
+#. crm.hr.bestaetigen
+msgctxt "crm.hr.bestaetigen"
+msgid "Bestätigen"
+msgstr "Bestätigen"
+
+#. crm.hr.betrag
+msgctxt "crm.hr.betrag"
+msgid "Betrag"
+msgstr "Betrag"
+
+#. crm.hr.betriebspruefer_stichprobe
+msgctxt "crm.hr.betriebspruefer_stichprobe"
+msgid "Betriebsprüfer-Stichprobe"
+msgstr "Betriebsprüfer-Stichprobe"
+
+#. crm.hr.betriebspruefer_stichprobe_sepa
+msgctxt "crm.hr.betriebspruefer_stichprobe_sepa"
+msgid "Betriebsprüfer-Stichprobe SEPA"
+msgstr "Betriebsprüfer-Stichprobe SEPA"
+
+#. crm.hr.bewerber
+msgctxt "crm.hr.bewerber"
+msgid "Bewerber"
+msgstr "Bewerber"
+
+#. crm.hr.bewerbung
+msgctxt "crm.hr.bewerbung"
+msgid "Bewerbung"
+msgstr "Bewerbung"
+
+#. crm.hr.bewerbung_bearbeiten
+msgctxt "crm.hr.bewerbung_bearbeiten"
+msgid "Bewerbung bearbeiten"
+msgstr "Bewerbung bearbeiten"
+
+#. crm.hr.bewerbung_nicht_gefunden
+msgctxt "crm.hr.bewerbung_nicht_gefunden"
+msgid "Bewerbung nicht gefunden."
+msgstr "Bewerbung nicht gefunden."
+
+#. crm.hr.bewerbungen
+msgctxt "crm.hr.bewerbungen"
+msgid "Bewerbungen"
+msgstr "Bewerbungen"
+
+#. crm.hr.bewerbungen_mit_status_und_unterlagen
+msgctxt "crm.hr.bewerbungen_mit_status_und_unterlagen"
+msgid "Bewerbungen mit Status und Unterlagen."
+msgstr "Bewerbungen mit Status und Unterlagen."
+
+#. crm.hr.bezeichnung
+msgctxt "crm.hr.bezeichnung"
+msgid "Bezeichnung"
+msgstr "Bezeichnung"
+
+#. crm.hr.bezug_earning
+msgctxt "crm.hr.bezug_earning"
+msgid "Bezug (earning)"
+msgstr "Bezug (earning)"
+
+#. crm.hr.bis
+msgctxt "crm.hr.bis"
+msgid "Bis"
+msgstr "Bis"
+
+#. crm.hr.bisherige_exporte
+msgctxt "crm.hr.bisherige_exporte"
+msgid "Bisherige Exporte"
+msgstr "Bisherige Exporte"
+
+#. crm.hr.bitte_mitarbeiter_und_jahr_waehlen
+msgctxt "crm.hr.bitte_mitarbeiter_und_jahr_waehlen"
+msgid "Bitte Mitarbeiter und Jahr wählen."
+msgstr "Bitte Mitarbeiter und Jahr wählen."
+
+#. crm.hr.bitte_mitarbeiter_waehlen
+msgctxt "crm.hr.bitte_mitarbeiter_waehlen"
+msgid "Bitte Mitarbeiter wählen."
+msgstr "Bitte Mitarbeiter wählen."
+
+#. crm.hr.bitte_monat_und_gesperrten_lauf_waehlen_status_locked_nicht_ersetzt
+msgctxt "crm.hr.bitte_monat_und_gesperrten_lauf_waehlen_status_locked_nicht_ersetzt"
+msgid "Bitte Monat und gesperrten Lauf wählen (Status locked, nicht ersetzt)."
+msgstr "Bitte Monat und gesperrten Lauf wählen (Status locked, nicht ersetzt)."
+
+#. crm.hr.bitte_waehlen
+msgctxt "crm.hr.bitte_waehlen"
+msgid "— bitte wählen —"
+msgstr "— bitte wählen —"
+
+#. crm.hr.blockieren
+msgctxt "crm.hr.blockieren"
+msgid "Blockieren"
+msgstr "Blockieren"
+
+#. crm.hr.brutto
+msgctxt "crm.hr.brutto"
+msgid "Brutto"
+msgstr "Brutto"
+
+#. crm.hr.buchung_bestaetigen
+msgctxt "crm.hr.buchung_bestaetigen"
+msgid "Buchung bestätigen"
+msgstr "Buchung bestätigen"
+
+#. crm.hr.buchung_erfordert_recht_wie_bei_manuellen_journalbuchungen
+msgctxt "crm.hr.buchung_erfordert_recht_wie_bei_manuellen_journalbuchungen"
+msgid "Buchung erfordert Recht wie bei manuellen Journalbuchungen."
+msgstr "Buchung erfordert Recht wie bei manuellen Journalbuchungen."
+
+#. crm.hr.buchung_gesperrt_produktiv_freigabe_fehlt_einstellungen_lohn
+msgctxt "crm.hr.buchung_gesperrt_produktiv_freigabe_fehlt_einstellungen_lohn"
+msgid "Buchung gesperrt: Produktiv-Freigabe fehlt (Einstellungen → Lohn)."
+msgstr "Buchung gesperrt: Produktiv-Freigabe fehlt (Einstellungen → Lohn)."
+
+#. crm.hr.buchungsdatum
+msgctxt "crm.hr.buchungsdatum"
+msgid "Buchungsdatum"
+msgstr "Buchungsdatum"
+
+#. crm.hr.buchungsentwurf
+msgctxt "crm.hr.buchungsentwurf"
+msgid "Buchungsentwurf"
+msgstr "Buchungsentwurf"
+
+#. crm.hr.checkliste_vor_live_anmeldung
+msgctxt "crm.hr.checkliste_vor_live_anmeldung"
+msgid "Checkliste vor Live-Anmeldung"
+msgstr "Checkliste vor Live-Anmeldung"
+
+#. crm.hr.checksum
+msgctxt "crm.hr.checksum"
+msgid "Checksum"
+msgstr "Checksum"
+
+#. crm.hr.code
+msgctxt "crm.hr.code"
+msgid "Code"
+msgstr "Code"
+
+#. crm.hr.crm_stelle_button_unter_dem_video
+msgctxt "crm.hr.crm_stelle_button_unter_dem_video"
+msgid "CRM-Stelle (Button unter dem Video)"
+msgstr "CRM-Stelle (Button unter dem Video)"
+
+#. crm.hr.csv_beitragsnachweis
+msgctxt "crm.hr.csv_beitragsnachweis"
+msgid "CSV Beitragsnachweis"
+msgstr "CSV Beitragsnachweis"
+
+#. crm.hr.csv_datei
+msgctxt "crm.hr.csv_datei"
+msgid "CSV-Datei"
+msgstr "CSV-Datei"
+
+#. crm.hr.csv_datev_lexoffice_auszahlungsvorschlag_aus_zeitkontoregelung
+msgctxt "crm.hr.csv_datev_lexoffice_auszahlungsvorschlag_aus_zeitkontoregelung"
+msgid "CSV / DATEV / Lexoffice · Auszahlungsvorschlag aus Zeitkontoregelung"
+msgstr "CSV / DATEV / Lexoffice · Auszahlungsvorschlag aus Zeitkontoregelung"
+
+#. crm.hr.csv_exportieren
+msgctxt "crm.hr.csv_exportieren"
+msgid "CSV exportieren"
+msgstr "CSV exportieren"
+
+#. crm.hr.csv_herunterladen
+msgctxt "crm.hr.csv_herunterladen"
+msgid "CSV herunterladen"
+msgstr "CSV herunterladen"
+
+#. crm.hr.csv_importieren
+msgctxt "crm.hr.csv_importieren"
+msgid "CSV importieren"
+msgstr "CSV importieren"
+
+#. crm.hr.csv_kombiniert
+msgctxt "crm.hr.csv_kombiniert"
+msgid "CSV kombiniert"
+msgstr "CSV kombiniert"
+
+#. crm.hr.csv_pruefnachweis
+msgctxt "crm.hr.csv_pruefnachweis"
+msgid "CSV Prüfnachweis"
+msgstr "CSV Prüfnachweis"
+
+#. crm.hr.csv_stammkontrolle
+msgctxt "crm.hr.csv_stammkontrolle"
+msgid "CSV Stammkontrolle"
+msgstr "CSV Stammkontrolle"
+
+#. crm.hr.danach_export_starten_abbuchung_vom_konto_erst_beim_download
+msgctxt "crm.hr.danach_export_starten_abbuchung_vom_konto_erst_beim_download"
+msgid "Danach Export starten — Abbuchung vom Konto erst beim Download."
+msgstr "Danach Export starten — Abbuchung vom Konto erst beim Download."
+
+#. crm.hr.datei
+msgctxt "crm.hr.datei"
+msgid "Datei"
+msgstr "Datei"
+
+#. crm.hr.datei_geloescht
+msgctxt "crm.hr.datei_geloescht"
+msgid "Datei gelöscht."
+msgstr "Datei gelöscht."
+
+#. crm.hr.dateien_hochladen
+msgctxt "crm.hr.dateien_hochladen"
+msgid "Dateien hochladen"
+msgstr "Dateien hochladen"
+
+#. crm.hr.dateityp
+msgctxt "crm.hr.dateityp"
+msgid "Dateityp"
+msgstr "Dateityp"
+
+#. crm.hr.datenbank_nicht_verbunden
+msgctxt "crm.hr.datenbank_nicht_verbunden"
+msgid "Datenbank nicht verbunden."
+msgstr "Datenbank nicht verbunden."
+
+#. crm.hr.datev_einstellungen
+msgctxt "crm.hr.datev_einstellungen"
+msgid "DATEV-Einstellungen"
+msgstr "DATEV-Einstellungen"
+
+#. crm.hr.datev_lohn_zeiten
+msgctxt "crm.hr.datev_lohn_zeiten"
+msgid "DATEV Lohn-Zeiten"
+msgstr "DATEV Lohn-Zeiten"
+
+#. crm.hr.datum
+msgctxt "crm.hr.datum"
+msgid "Datum"
+msgstr "Datum"
+
+#. crm.hr.dauer
+msgctxt "crm.hr.dauer"
+msgid "Dauer"
+msgstr "Dauer"
+
+#. crm.hr.dauer_sekunden
+msgctxt "crm.hr.dauer_sekunden"
+msgid "Dauer (Sekunden)"
+msgstr "Dauer (Sekunden)"
+
+#. crm.hr.davon_genehmigt
+msgctxt "crm.hr.davon_genehmigt"
+msgid "Davon genehmigt"
+msgstr "Davon genehmigt"
+
+#. crm.hr.deaktivieren
+msgctxt "crm.hr.deaktivieren"
+msgid "Deaktivieren"
+msgstr "Deaktivieren"
+
+#. crm.hr.delta_minuten
+msgctxt "crm.hr.delta_minuten"
+msgid "Delta Minuten (+/−)"
+msgstr "Delta Minuten (+/−)"
+
+#. crm.hr.der_abteilung_zugeordnet_aber_noch_keinem_team
+msgctxt "crm.hr.der_abteilung_zugeordnet_aber_noch_keinem_team"
+msgid "Der Abteilung zugeordnet, aber noch keinem Team."
+msgstr "Der Abteilung zugeordnet, aber noch keinem Team."
+
+#. crm.hr.diff
+msgctxt "crm.hr.diff"
+msgid "Diff"
+msgstr "Diff"
+
+#. crm.hr.diff_2
+msgctxt "crm.hr.diff_2"
+msgid "Diff:"
+msgstr "Diff:"
+
+#. crm.hr.e_mail
+msgctxt "crm.hr.e_mail"
+msgid "E-Mail"
+msgstr "E-Mail"
+
+#. crm.hr.e_mail_2
+msgctxt "crm.hr.e_mail_2"
+msgid "E-Mail *"
+msgstr "E-Mail *"
+
+#. crm.hr.ein_3_stunden_kurs_in_einem_viertel_der_erwarteten_zeit_ist_auffaellig
+msgctxt "crm.hr.ein_3_stunden_kurs_in_einem_viertel_der_erwarteten_zeit_ist_auffaellig"
+msgid "Ein 3-Stunden-Kurs in einem Viertel der erwarteten Zeit ist auffällig und wird geprüft."
+msgstr "Ein 3-Stunden-Kurs in einem Viertel der erwarteten Zeit ist auffällig und wird geprüft."
+
+#. crm.hr.ein_storno_lauf_erzeugt_keine_auszahlungs_sepa
+msgctxt "crm.hr.ein_storno_lauf_erzeugt_keine_auszahlungs_sepa"
+msgid "Ein Storno-Lauf erzeugt keine Auszahlungs-SEPA."
+msgstr "Ein Storno-Lauf erzeugt keine Auszahlungs-SEPA."
+
+#. crm.hr.einheit
+msgctxt "crm.hr.einheit"
+msgid "Einheit"
+msgstr "Einheit"
+
+#. crm.hr.einstellungen
+msgctxt "crm.hr.einstellungen"
+msgid "Einstellungen"
+msgstr "Einstellungen"
+
+#. crm.hr.einstellungen_abteilungen
+msgctxt "crm.hr.einstellungen_abteilungen"
+msgid "Einstellungen → Abteilungen"
+msgstr "Einstellungen → Abteilungen"
+
+#. crm.hr.einstellungen_hr_zeiterfassung
+msgctxt "crm.hr.einstellungen_hr_zeiterfassung"
+msgid "Einstellungen → HR → Zeiterfassung"
+msgstr "Einstellungen → HR → Zeiterfassung"
+
+#. crm.hr.einstellungen_kontenrahmen
+msgctxt "crm.hr.einstellungen_kontenrahmen"
+msgid "Einstellungen → Kontenrahmen"
+msgstr "Einstellungen → Kontenrahmen"
+
+#. crm.hr.einstellungen_lohn
+msgctxt "crm.hr.einstellungen_lohn"
+msgid "Einstellungen → Lohn"
+msgstr "Einstellungen → Lohn"
+
+#. crm.hr.einstempeln
+msgctxt "crm.hr.einstempeln"
+msgid "Einstempeln"
+msgstr "Einstempeln"
+
+#. crm.hr.einstempeln_pausen_und_tagesuebersicht
+msgctxt "crm.hr.einstempeln_pausen_und_tagesuebersicht"
+msgid "Einstempeln, Pausen und Tagesübersicht"
+msgstr "Einstempeln, Pausen und Tagesübersicht"
+
+#. crm.hr.eintrag
+msgctxt "crm.hr.eintrag"
+msgid "Eintrag"
+msgstr "Eintrag"
+
+#. crm.hr.einwilligung_datenschutz_erfasst
+msgctxt "crm.hr.einwilligung_datenschutz_erfasst"
+msgid "Einwilligung Datenschutz erfasst"
+msgstr "Einwilligung Datenschutz erfasst"
+
+#. crm.hr.eligibel
+msgctxt "crm.hr.eligibel"
+msgid "Eligibel"
+msgstr "Eligibel"
+
+#. crm.hr.elster_einstellungen
+msgctxt "crm.hr.elster_einstellungen"
+msgid "ELSTER-Einstellungen"
+msgstr "ELSTER-Einstellungen"
+
+#. crm.hr.ende
+msgctxt "crm.hr.ende"
+msgid "Ende"
+msgstr "Ende"
+
+#. crm.hr.endtoend
+msgctxt "crm.hr.endtoend"
+msgid "EndToEnd"
+msgstr "EndToEnd"
+
+#. crm.hr.entfernen
+msgctxt "crm.hr.entfernen"
+msgid "Entfernen"
+msgstr "Entfernen"
+
+#. crm.hr.entwuerfe_calculated_anzeigen
+msgctxt "crm.hr.entwuerfe_calculated_anzeigen"
+msgid "Entwürfe (calculated) anzeigen"
+msgstr "Entwürfe (calculated) anzeigen"
+
+#. crm.hr.entwurf
+msgctxt "crm.hr.entwurf"
+msgid "Entwurf"
+msgstr "Entwurf"
+
+#. crm.hr.entwurf_geloescht
+msgctxt "crm.hr.entwurf_geloescht"
+msgid "Entwurf gelöscht."
+msgstr "Entwurf gelöscht."
+
+#. crm.hr.entwurf_loeschen
+msgctxt "crm.hr.entwurf_loeschen"
+msgid "Entwurf löschen"
+msgstr "Entwurf löschen"
+
+#. crm.hr.erfassen
+msgctxt "crm.hr.erfassen"
+msgid "Erfassen"
+msgstr "Erfassen"
+
+#. crm.hr.erhoeht_netto
+msgctxt "crm.hr.erhoeht_netto"
+msgid "Erhöht Netto"
+msgstr "Erhöht Netto"
+
+#. crm.hr.erinnern
+msgctxt "crm.hr.erinnern"
+msgid "Erinnern"
+msgstr "Erinnern"
+
+#. crm.hr.erlauben
+msgctxt "crm.hr.erlauben"
+msgid "Erlauben"
+msgstr "Erlauben"
+
+#. crm.hr.ersetzen_tag_komplett_neu_aus_der_datei
+msgctxt "crm.hr.ersetzen_tag_komplett_neu_aus_der_datei"
+msgid "Ersetzen (Tag komplett neu aus der Datei)"
+msgstr "Ersetzen (Tag komplett neu aus der Datei)"
+
+#. crm.hr.ersetzt
+msgctxt "crm.hr.ersetzt"
+msgid "(ersetzt)"
+msgstr "(ersetzt)"
+
+#. crm.hr.ersetzt_2
+msgctxt "crm.hr.ersetzt_2"
+msgid "Ersetzt"
+msgstr "Ersetzt"
+
+#. crm.hr.erwartete_spalten
+msgctxt "crm.hr.erwartete_spalten"
+msgid "Erwartete Spalten"
+msgstr "Erwartete Spalten"
+
+#. crm.hr.excel_csv_aus_shiftbase_crewmeister_oder_eigener_tabelle_stempelzeiten
+msgctxt "crm.hr.excel_csv_aus_shiftbase_crewmeister_oder_eigener_tabelle_stempelzeiten"
+msgid "Excel/CSV aus Shiftbase, Crewmeister oder eigener Tabelle → Stempelzeiten + Tagesaggregation"
+msgstr "Excel/CSV aus Shiftbase, Crewmeister oder eigener Tabelle → Stempelzeiten + Tagesaggregation"
+
+#. crm.hr.export_protokoll
+msgctxt "crm.hr.export_protokoll"
+msgid "Export-Protokoll"
+msgstr "Export-Protokoll"
+
+#. crm.hr.fest
+msgctxt "crm.hr.fest"
+msgid "· fest"
+msgstr "· fest"
+
+#. crm.hr.fibu_uebernahme
+msgctxt "crm.hr.fibu_uebernahme"
+msgid "FiBu-Übernahme"
+msgstr "FiBu-Übernahme"
+
+#. crm.hr.fifo_nach_ausgleichsfrist_minijob_ohne_overtime_allowed_gesperrt
+msgctxt "crm.hr.fifo_nach_ausgleichsfrist_minijob_ohne_overtime_allowed_gesperrt"
+msgid "FIFO nach Ausgleichsfrist. Minijob / ohne overtime_allowed: gesperrt."
+msgstr "FIFO nach Ausgleichsfrist. Minijob / ohne overtime_allowed: gesperrt."
+
+#. crm.hr.filtern
+msgctxt "crm.hr.filtern"
+msgid "Filtern"
+msgstr "Filtern"
+
+#. crm.hr.finanzamt
+msgctxt "crm.hr.finanzamt"
+msgid "Finanzamt"
+msgstr "Finanzamt"
+
+#. crm.hr.flash.correction_run
+msgctxt "crm.hr.flash.correction_run"
+msgid "Korrektur-Lauf angelegt."
+msgstr "Korrektur-Lauf angelegt."
+
+#. crm.hr.flash.course_delete_confirm
+msgctxt "crm.hr.flash.course_delete_confirm"
+msgid "Kurs „{title}“ wirklich löschen?"
+msgstr "Kurs „{title}“ wirklich löschen?"
+
+#. crm.hr.flash.pay_type_lines
+msgctxt "crm.hr.flash.pay_type_lines"
+msgid "{count} Lohnart-Position(en) aus Stamm übernommen."
+msgstr "{count} Lohnart-Position(en) aus Stamm übernommen."
+
+#. crm.hr.flash.storno_run
+msgctxt "crm.hr.flash.storno_run"
+msgid "Storno-Lauf angelegt."
+msgstr "Storno-Lauf angelegt."
+
+#. crm.hr.flat
+msgctxt "crm.hr.flat"
+msgid "Flat"
+msgstr "Flat"
+
+#. crm.hr.flat_lst_getrennt
+msgctxt "crm.hr.flat_lst_getrennt"
+msgid "Flat-LSt (getrennt)"
+msgstr "Flat-LSt (getrennt)"
+
+#. crm.hr.format
+msgctxt "crm.hr.format"
+msgid "Format"
+msgstr "Format"
+
+#. crm.hr.freigeben
+msgctxt "crm.hr.freigeben"
+msgid "Freigeben"
+msgstr "Freigeben"
+
+#. crm.hr.frist
+msgctxt "crm.hr.frist"
+msgid "Frist"
+msgstr "Frist"
+
+#. crm.hr.gegenkonto
+msgctxt "crm.hr.gegenkonto"
+msgid "Gegenkonto"
+msgstr "Gegenkonto"
+
+#. crm.hr.genehmigen
+msgctxt "crm.hr.genehmigen"
+msgid "Genehmigen"
+msgstr "Genehmigen"
+
+#. crm.hr.geplant
+msgctxt "crm.hr.geplant"
+msgid "Geplant"
+msgstr "Geplant"
+
+#. crm.hr.geplante_arbeitszeit_laut_schicht_vertrag
+msgctxt "crm.hr.geplante_arbeitszeit_laut_schicht_vertrag"
+msgid "Geplante Arbeitszeit laut Schicht/Vertrag"
+msgstr "Geplante Arbeitszeit laut Schicht/Vertrag"
+
+#. crm.hr.gesperrter_lauf
+msgctxt "crm.hr.gesperrter_lauf"
+msgid "Gesperrter Lauf"
+msgstr "Gesperrter Lauf"
+
+#. crm.hr.groesse
+msgctxt "crm.hr.groesse"
+msgid "Größe"
+msgstr "Größe"
+
+#. crm.hr.grund
+msgctxt "crm.hr.grund"
+msgid "Grund"
+msgstr "Grund"
+
+#. crm.hr.gueltig_ab
+msgctxt "crm.hr.gueltig_ab"
+msgid "gültig ab"
+msgstr "gültig ab"
+
+#. crm.hr.gueltig_bis
+msgctxt "crm.hr.gueltig_bis"
+msgid "gültig bis"
+msgstr "gültig bis"
+
+#. crm.hr.haben
+msgctxt "crm.hr.haben"
+msgid "Haben"
+msgstr "Haben"
+
+#. crm.hr.halber_tag
+msgctxt "crm.hr.halber_tag"
+msgid "Halber Tag"
+msgstr "Halber Tag"
+
+#. crm.hr.halber_tag_nur_urlaub_gleiches_von_bis
+msgctxt "crm.hr.halber_tag_nur_urlaub_gleiches_von_bis"
+msgid "Halber Tag (nur Urlaub, gleiches Von/Bis)"
+msgstr "Halber Tag (nur Urlaub, gleiches Von/Bis)"
+
+#. crm.hr.heute
+msgctxt "crm.hr.heute"
+msgid "Heute:"
+msgstr "Heute:"
+
+#. crm.hr.hinweis
+msgctxt "crm.hr.hinweis"
+msgid "Hinweis"
+msgstr "Hinweis"
+
+#. crm.hr.hinweise_aus_dem_letzten_import
+msgctxt "crm.hr.hinweise_aus_dem_letzten_import"
+msgid "Hinweise aus dem letzten Import"
+msgstr "Hinweise aus dem letzten Import"
+
+#. crm.hr.hinzufuegen
+msgctxt "crm.hr.hinzufuegen"
+msgid "Hinzufügen"
+msgstr "Hinzufügen"
+
+#. crm.hr.hr
+msgctxt "crm.hr.hr"
+msgid "· HR"
+msgstr "· HR"
+
+#. crm.hr.hr_abwesenheit_fuer_mitarbeiter_erfassen
+msgctxt "crm.hr.hr_abwesenheit_fuer_mitarbeiter_erfassen"
+msgid "HR: Abwesenheit für Mitarbeiter erfassen"
+msgstr "HR: Abwesenheit für Mitarbeiter erfassen"
+
+#. crm.hr.hr_freigabe
+msgctxt "crm.hr.hr_freigabe"
+msgid "HR-Freigabe"
+msgstr "HR-Freigabe"
+
+#. crm.hr.hr_pruefung
+msgctxt "crm.hr.hr_pruefung"
+msgid "HR-Prüfung"
+msgstr "HR-Prüfung"
+
+#. crm.hr.iban
+msgctxt "crm.hr.iban"
+msgid "IBAN"
+msgstr "IBAN"
+
+#. crm.hr.ich_bestaetige_betrag_und_konten_abstimmung_mit_steuerberater_keine_st
+msgctxt "crm.hr.ich_bestaetige_betrag_und_konten_abstimmung_mit_steuerberater_keine_st"
+msgid "Ich bestätige Betrag und Konten (Abstimmung mit Steuerberater). Keine stille Cron-Buchung."
+msgstr "Ich bestätige Betrag und Konten (Abstimmung mit Steuerberater). Keine stille Cron-Buchung."
+
+#. crm.hr.ich_habe_die_schulungsregeln_gelesen_und_verstanden
+msgctxt "crm.hr.ich_habe_die_schulungsregeln_gelesen_und_verstanden"
+msgid "Ich habe die Schulungsregeln gelesen und verstanden."
+msgstr "Ich habe die Schulungsregeln gelesen und verstanden."
+
+#. crm.hr.id
+msgctxt "crm.hr.id"
+msgid "ID"
+msgstr "ID"
+
+#. crm.hr.idnr
+msgctxt "crm.hr.idnr"
+msgid "IdNr"
+msgstr "IdNr"
+
+#. crm.hr.ihr
+msgctxt "crm.hr.ihr"
+msgid "Ihr"
+msgstr "Ihr"
+
+#. crm.hr.ihr_fortschritt_wird_protokolliert_zeit_geschwindigkeit_sitzungen
+msgctxt "crm.hr.ihr_fortschritt_wird_protokolliert_zeit_geschwindigkeit_sitzungen"
+msgid "Ihr Fortschritt wird protokolliert (Zeit, Geschwindigkeit, Sitzungen)."
+msgstr "Ihr Fortschritt wird protokolliert (Zeit, Geschwindigkeit, Sitzungen)."
+
+#. crm.hr.im_fahrzeug
+msgctxt "crm.hr.im_fahrzeug"
+msgid "Im Fahrzeug"
+msgstr "Im Fahrzeug"
+
+#. crm.hr.im_team
+msgctxt "crm.hr.im_team"
+msgid "· im Team"
+msgstr "· im Team"
+
+#. crm.hr.importieren
+msgctxt "crm.hr.importieren"
+msgid "Importieren"
+msgstr "Importieren"
+
+#. crm.hr.in_fibu_uebernehmen
+msgctxt "crm.hr.in_fibu_uebernehmen"
+msgid "In FiBu übernehmen"
+msgstr "In FiBu übernehmen"
+
+#. crm.hr.inaktiv
+msgctxt "crm.hr.inaktiv"
+msgid "Inaktiv"
+msgstr "Inaktiv"
+
+#. crm.hr.inaktiv_keine_datei
+msgctxt "crm.hr.inaktiv_keine_datei"
+msgid "Inaktiv · keine Datei"
+msgstr "Inaktiv · keine Datei"
+
+#. crm.hr.interne_notiz
+msgctxt "crm.hr.interne_notiz"
+msgid "Interne Notiz"
+msgstr "Interne Notiz"
+
+#. crm.hr.inv_nr
+msgctxt "crm.hr.inv_nr"
+msgid "Inv.-Nr."
+msgstr "Inv.-Nr."
+
+#. crm.hr.inventar
+msgctxt "crm.hr.inventar"
+msgid "+ Inventar"
+msgstr "+ Inventar"
+
+#. crm.hr.inventar_2
+msgctxt "crm.hr.inventar_2"
+msgid "Inventar"
+msgstr "Inventar"
+
+#. crm.hr.ist
+msgctxt "crm.hr.ist"
+msgid "Ist"
+msgstr "Ist"
+
+#. crm.hr.ist_2
+msgctxt "crm.hr.ist_2"
+msgid "Ist:"
+msgstr "Ist:"
+
+#. crm.hr.jahr
+msgctxt "crm.hr.jahr"
+msgid "Jahr"
+msgstr "Jahr"
+
+#. crm.hr.jahr_stichtag_31_12
+msgctxt "crm.hr.jahr_stichtag_31_12"
+msgid "Jahr (Stichtag 31.12.)"
+msgstr "Jahr (Stichtag 31.12.)"
+
+#. crm.hr.jahresanspruch_pflegen
+msgctxt "crm.hr.jahresanspruch_pflegen"
+msgid "Jahresanspruch pflegen"
+msgstr "Jahresanspruch pflegen"
+
+#. crm.hr.jpg_png_webp_oder_pdf_z_b_whatsapp_screenshot_oder_gespeicherte_e_mail
+msgctxt "crm.hr.jpg_png_webp_oder_pdf_z_b_whatsapp_screenshot_oder_gespeicherte_e_mail"
+msgid "JPG/PNG/WebP oder PDF — z. B. WhatsApp-Screenshot oder gespeicherte E-Mail."
+msgstr "JPG/PNG/WebP oder PDF — z. B. WhatsApp-Screenshot oder gespeicherte E-Mail."
+
+#. crm.hr.kanal
+msgctxt "crm.hr.kanal"
+msgid "Kanal"
+msgstr "Kanal"
+
+#. crm.hr.katalog
+msgctxt "crm.hr.katalog"
+msgid "Katalog"
+msgstr "Katalog"
+
+#. crm.hr.kategorie
+msgctxt "crm.hr.kategorie"
+msgid "Kategorie"
+msgstr "Kategorie"
+
+#. crm.hr.kein_abteilungsleiter_zugeordnet
+msgctxt "crm.hr.kein_abteilungsleiter_zugeordnet"
+msgid "Kein Abteilungsleiter zugeordnet."
+msgstr "Kein Abteilungsleiter zugeordnet."
+
+#. crm.hr.kein_anspruch
+msgctxt "crm.hr.kein_anspruch"
+msgid "Kein Anspruch"
+msgstr "Kein Anspruch"
+
+#. crm.hr.kein_bericht_verfuegbar
+msgctxt "crm.hr.kein_bericht_verfuegbar"
+msgid "Kein Bericht verfügbar."
+msgstr "Kein Bericht verfügbar."
+
+#. crm.hr.kein_buchungsentwurf_summe_0_oder_konten_unvollstaendig
+msgctxt "crm.hr.kein_buchungsentwurf_summe_0_oder_konten_unvollstaendig"
+msgid "Kein Buchungsentwurf — Summe 0 oder Konten unvollständig."
+msgstr "Kein Buchungsentwurf — Summe 0 oder Konten unvollständig."
+
+#. crm.hr.kein_eigener_mitarbeiter_kontakt_verknuepft
+msgctxt "crm.hr.kein_eigener_mitarbeiter_kontakt_verknuepft"
+msgid "Kein eigener Mitarbeiter-Kontakt verknüpft"
+msgstr "Kein eigener Mitarbeiter-Kontakt verknüpft"
+
+#. crm.hr.kein_kalender
+msgctxt "crm.hr.kein_kalender"
+msgid "Kein Kalender."
+msgstr "Kein Kalender."
+
+#. crm.hr.kein_kontakt_verknuepft
+msgctxt "crm.hr.kein_kontakt_verknuepft"
+msgid "· kein Kontakt verknüpft"
+msgstr "· kein Kontakt verknüpft"
+
+#. crm.hr.kein_nachweis_hinterlegt
+msgctxt "crm.hr.kein_nachweis_hinterlegt"
+msgid "— kein Nachweis hinterlegt"
+msgstr "— kein Nachweis hinterlegt"
+
+#. crm.hr.keine_abteilungen_im_crm_kurs_gilt_fuer_alle
+msgctxt "crm.hr.keine_abteilungen_im_crm_kurs_gilt_fuer_alle"
+msgid "Keine Abteilungen im CRM — Kurs gilt für alle."
+msgstr "Keine Abteilungen im CRM — Kurs gilt für alle."
+
+#. crm.hr.keine_alle_abteilungsmitglieder_sind_einem_team_zugeordnet_oder_die_ab
+msgctxt "crm.hr.keine_alle_abteilungsmitglieder_sind_einem_team_zugeordnet_oder_die_ab"
+msgid "Keine: alle Abteilungsmitglieder sind einem Team zugeordnet — oder die Abteilung hat keine Mitglieder."
+msgstr "Keine: alle Abteilungsmitglieder sind einem Team zugeordnet — oder die Abteilung hat keine Mitglieder."
+
+#. crm.hr.keine_berechtigung
+msgctxt "crm.hr.keine_berechtigung"
+msgid "Keine Berechtigung."
+msgstr "Keine Berechtigung."
+
+#. crm.hr.keine_berechtigung_bzw_ungueltiges_formular
+msgctxt "crm.hr.keine_berechtigung_bzw_ungueltiges_formular"
+msgid "Keine Berechtigung bzw. ungültiges Formular."
+msgstr "Keine Berechtigung bzw. ungültiges Formular."
+
+#. crm.hr.keine_berechtigung_fuer_lsta_test_lohn_full
+msgctxt "crm.hr.keine_berechtigung_fuer_lsta_test_lohn_full"
+msgid "Keine Berechtigung für LStA-Test (lohn full)."
+msgstr "Keine Berechtigung für LStA-Test (lohn full)."
+
+#. crm.hr.keine_berechtigung_teams_anzulegen
+msgctxt "crm.hr.keine_berechtigung_teams_anzulegen"
+msgid "Keine Berechtigung, Teams anzulegen."
+msgstr "Keine Berechtigung, Teams anzulegen."
+
+#. crm.hr.keine_berechtigung_teams_in_dieser_abteilung_anzulegen_admin_hr_oder_a
+msgctxt "crm.hr.keine_berechtigung_teams_in_dieser_abteilung_anzulegen_admin_hr_oder_a"
+msgid "Keine Berechtigung, Teams in dieser Abteilung anzulegen (Admin, HR oder Abteilungsleiter/Planner)."
+msgstr "Keine Berechtigung, Teams in dieser Abteilung anzulegen (Admin, HR oder Abteilungsleiter/Planner)."
+
+#. crm.hr.keine_berechtigung_zum_bearbeiten
+msgctxt "crm.hr.keine_berechtigung_zum_bearbeiten"
+msgid "Keine Berechtigung zum Bearbeiten."
+msgstr "Keine Berechtigung zum Bearbeiten."
+
+#. crm.hr.keine_berechtigung_zum_loeschen
+msgctxt "crm.hr.keine_berechtigung_zum_loeschen"
+msgid "Keine Berechtigung zum Löschen."
+msgstr "Keine Berechtigung zum Löschen."
+
+#. crm.hr.keine_datei
+msgctxt "crm.hr.keine_datei"
+msgid "Keine Datei"
+msgstr "Keine Datei"
+
+#. crm.hr.keine_eintraege
+msgctxt "crm.hr.keine_eintraege"
+msgid "Keine Einträge."
+msgstr "Keine Einträge."
+
+#. crm.hr.keine_eintraege_fuer_diesen_filter
+msgctxt "crm.hr.keine_eintraege_fuer_diesen_filter"
+msgid "Keine Einträge für diesen Filter."
+msgstr "Keine Einträge für diesen Filter."
+
+#. crm.hr.keine_events
+msgctxt "crm.hr.keine_events"
+msgid "Keine Events."
+msgstr "Keine Events."
+
+#. crm.hr.keine_kurse_fuer_ihren_tarif_verfuegbar
+msgctxt "crm.hr.keine_kurse_fuer_ihren_tarif_verfuegbar"
+msgid "Keine Kurse für Ihren Tarif verfügbar."
+msgstr "Keine Kurse für Ihren Tarif verfügbar."
+
+#. crm.hr.keine_laeufe_in_diesem_monat
+msgctxt "crm.hr.keine_laeufe_in_diesem_monat"
+msgid "Keine Läufe in diesem Monat."
+msgstr "Keine Läufe in diesem Monat."
+
+#. crm.hr.keine_lohnarten_migration_125_seed_pruefen
+msgctxt "crm.hr.keine_lohnarten_migration_125_seed_pruefen"
+msgid "Keine Lohnarten — Migration 125 / Seed prüfen."
+msgstr "Keine Lohnarten — Migration 125 / Seed prüfen."
+
+#. crm.hr.keine_mitarbeiter_kontakte
+msgctxt "crm.hr.keine_mitarbeiter_kontakte"
+msgid "Keine Mitarbeiter-Kontakte."
+msgstr "Keine Mitarbeiter-Kontakte."
+
+#. crm.hr.keine_mitarbeiter_kontakte_gefunden
+msgctxt "crm.hr.keine_mitarbeiter_kontakte_gefunden"
+msgid "Keine Mitarbeiter-Kontakte gefunden."
+msgstr "Keine Mitarbeiter-Kontakte gefunden."
+
+#. crm.hr.keine_offenen_anfragen
+msgctxt "crm.hr.keine_offenen_anfragen"
+msgid "Keine offenen Anfragen."
+msgstr "Keine offenen Anfragen."
+
+#. crm.hr.keine_offenen_meldungen
+msgctxt "crm.hr.keine_offenen_meldungen"
+msgid "Keine offenen Meldungen."
+msgstr "Keine offenen Meldungen."
+
+#. crm.hr.keine_offenen_pruefungen
+msgctxt "crm.hr.keine_offenen_pruefungen"
+msgid "Keine offenen Prüfungen."
+msgstr "Keine offenen Prüfungen."
+
+#. crm.hr.keine_offenen_urlaubsantraege
+msgctxt "crm.hr.keine_offenen_urlaubsantraege"
+msgid "Keine offenen Urlaubsanträge."
+msgstr "Keine offenen Urlaubsanträge."
+
+#. crm.hr.keine_ok_ma
+msgctxt "crm.hr.keine_ok_ma"
+msgid "Keine ok-MA."
+msgstr "Keine ok-MA."
+
+#. crm.hr.keine_ok_ma_mit_result_json
+msgctxt "crm.hr.keine_ok_ma_mit_result_json"
+msgid "Keine ok-MA mit result_json."
+msgstr "Keine ok-MA mit result_json."
+
+#. crm.hr.keine_teams_in_dieser_abteilung
+msgctxt "crm.hr.keine_teams_in_dieser_abteilung"
+msgid "Keine Teams in dieser Abteilung."
+msgstr "Keine Teams in dieser Abteilung."
+
+#. crm.hr.keine_videodatei_hinterlegt
+msgctxt "crm.hr.keine_videodatei_hinterlegt"
+msgid "Keine Videodatei hinterlegt."
+msgstr "Keine Videodatei hinterlegt."
+
+#. crm.hr.keine_weiteren_mitglieder
+msgctxt "crm.hr.keine_weiteren_mitglieder"
+msgid "Keine weiteren Mitglieder."
+msgstr "Keine weiteren Mitglieder."
+
+#. crm.hr.kennung
+msgctxt "crm.hr.kennung"
+msgid "Kennung"
+msgstr "Kennung"
+
+#. crm.hr.kist
+msgctxt "crm.hr.kist"
+msgid "KiSt"
+msgstr "KiSt"
+
+#. crm.hr.kk
+msgctxt "crm.hr.kk"
+msgid "KK"
+msgstr "KK"
+
+#. crm.hr.kk_bn
+msgctxt "crm.hr.kk_bn"
+msgid "KK-BN"
+msgstr "KK-BN"
+
+#. crm.hr.kontakt
+msgctxt "crm.hr.kontakt"
+msgid "Kontakt"
+msgstr "Kontakt"
+
+#. crm.hr.kontaktakte_medical_certificates_index_oder_notiz
+msgctxt "crm.hr.kontaktakte_medical_certificates_index_oder_notiz"
+msgid "Kontaktakte medical_certificates:Index oder Notiz"
+msgstr "Kontaktakte medical_certificates:Index oder Notiz"
+
+#. crm.hr.kontaktakte_pdf
+msgctxt "crm.hr.kontaktakte_pdf"
+msgid "Kontaktakte (PDF)"
+msgstr "Kontaktakte (PDF)"
+
+#. crm.hr.kontakte
+msgctxt "crm.hr.kontakte"
+msgid "Kontakte"
+msgstr "Kontakte"
+
+#. crm.hr.kontakte_mitarbeiter_administrator_die_verknuepfung_erscheint_am_konta
+msgctxt "crm.hr.kontakte_mitarbeiter_administrator_die_verknuepfung_erscheint_am_konta"
+msgid "Kontakte (Mitarbeiter/Administrator). Die Verknüpfung erscheint am Kontakt unter „Teams“."
+msgstr "Kontakte (Mitarbeiter/Administrator). Die Verknüpfung erscheint am Kontakt unter „Teams“."
+
+#. crm.hr.konto
+msgctxt "crm.hr.konto"
+msgid "Konto"
+msgstr "Konto"
+
+#. crm.hr.kontroll_csv
+msgctxt "crm.hr.kontroll_csv"
+msgid "Kontroll-CSV"
+msgstr "Kontroll-CSV"
+
+#. crm.hr.korrektur
+msgctxt "crm.hr.korrektur"
+msgid "Korrektur"
+msgstr "Korrektur"
+
+#. crm.hr.korrektur_buchen
+msgctxt "crm.hr.korrektur_buchen"
+msgid "Korrektur buchen"
+msgstr "Korrektur buchen"
+
+#. crm.hr.korrektur_konto
+msgctxt "crm.hr.korrektur_konto"
+msgid "Korrektur / Konto"
+msgstr "Korrektur / Konto"
+
+#. crm.hr.korrektur_lauf
+msgctxt "crm.hr.korrektur_lauf"
+msgid "Korrektur-Lauf"
+msgstr "Korrektur-Lauf"
+
+#. crm.hr.korrektur_lauf_angelegt
+msgctxt "crm.hr.korrektur_lauf_angelegt"
+msgid "Korrektur-Lauf angelegt."
+msgstr "Korrektur-Lauf angelegt."
+
+#. crm.hr.korrektur_lauf_pruefen_ob_der_vorgaenger_per_storno_fibu_ausgeglichen_
+msgctxt "crm.hr.korrektur_lauf_pruefen_ob_der_vorgaenger_per_storno_fibu_ausgeglichen_"
+msgid "Korrektur-Lauf: prüfen, ob der Vorgänger per Storno-FiBu ausgeglichen wurde."
+msgstr "Korrektur-Lauf: prüfen, ob der Vorgänger per Storno-FiBu ausgeglichen wurde."
+
+#. crm.hr.korrektur_ueberstundenkonto
+msgctxt "crm.hr.korrektur_ueberstundenkonto"
+msgid "Korrektur & Überstundenkonto"
+msgstr "Korrektur & Überstundenkonto"
+
+#. crm.hr.korrekturbuchungen
+msgctxt "crm.hr.korrekturbuchungen"
+msgid "Korrekturbuchungen"
+msgstr "Korrekturbuchungen"
+
+#. crm.hr.korrigieren
+msgctxt "crm.hr.korrigieren"
+msgid "Korrigieren"
+msgstr "Korrigieren"
+
+#. crm.hr.krank
+msgctxt "crm.hr.krank"
+msgid "Krank"
+msgstr "Krank"
+
+#. crm.hr.krankheit
+msgctxt "crm.hr.krankheit"
+msgid "Krankheit"
+msgstr "Krankheit"
+
+#. crm.hr.krankmeldung_senden
+msgctxt "crm.hr.krankmeldung_senden"
+msgid "Krankmeldung senden"
+msgstr "Krankmeldung senden"
+
+#. crm.hr.kurs
+msgctxt "crm.hr.kurs"
+msgid "Kurs"
+msgstr "Kurs"
+
+#. crm.hr.kurs_geloescht
+msgctxt "crm.hr.kurs_geloescht"
+msgid "Kurs gelöscht."
+msgstr "Kurs gelöscht."
+
+#. crm.hr.kurs_gespeichert
+msgctxt "crm.hr.kurs_gespeichert"
+msgid "Kurs gespeichert."
+msgstr "Kurs gespeichert."
+
+#. crm.hr.kurs_loeschen
+msgctxt "crm.hr.kurs_loeschen"
+msgid "Kurs löschen"
+msgstr "Kurs löschen"
+
+#. crm.hr.kurs_oeffnen
+msgctxt "crm.hr.kurs_oeffnen"
+msgid "Kurs öffnen"
+msgstr "Kurs öffnen"
+
+#. crm.hr.kurs_speichern
+msgctxt "crm.hr.kurs_speichern"
+msgid "Kurs speichern"
+msgstr "Kurs speichern"
+
+#. crm.hr.kurs_zu_meine_schulungen_hinzugefuegt
+msgctxt "crm.hr.kurs_zu_meine_schulungen_hinzugefuegt"
+msgid "Kurs zu „Meine Schulungen“ hinzugefügt."
+msgstr "Kurs zu „Meine Schulungen“ hinzugefügt."
+
+#. crm.hr.kurse
+msgctxt "crm.hr.kurse"
+msgid "Kurse"
+msgstr "Kurse"
+
+#. crm.hr.kurse_nach_abteilung
+msgctxt "crm.hr.kurse_nach_abteilung"
+msgid "Kurse nach Abteilung"
+msgstr "Kurse nach Abteilung"
+
+#. crm.hr.kurszuweisung_fehlt
+msgctxt "crm.hr.kurszuweisung_fehlt"
+msgid "Kurszuweisung fehlt."
+msgstr "Kurszuweisung fehlt."
+
+#. crm.hr.kurz_url_slug
+msgctxt "crm.hr.kurz_url_slug"
+msgid "Kurz-URL (Slug)"
+msgstr "Kurz-URL (Slug)"
+
+#. crm.hr.kurzbeschreibung
+msgctxt "crm.hr.kurzbeschreibung"
+msgid "Kurzbeschreibung"
+msgstr "Kurzbeschreibung"
+
+#. crm.hr.kurzfassung_zum_nachlesen
+msgctxt "crm.hr.kurzfassung_zum_nachlesen"
+msgid "Kurzfassung zum Nachlesen …"
+msgstr "Kurzfassung zum Nachlesen …"
+
+#. crm.hr.kv
+msgctxt "crm.hr.kv"
+msgid "KV"
+msgstr "KV"
+
+#. crm.hr.label
+msgctxt "crm.hr.label"
+msgid "Label"
+msgstr "Label"
+
+#. crm.hr.lager_modul_sperren_bis_schulung_abgeschlossen_hart_wenn_modus_hart
+msgctxt "crm.hr.lager_modul_sperren_bis_schulung_abgeschlossen_hart_wenn_modus_hart"
+msgid "Lager-Modul sperren bis Schulung abgeschlossen (hart, wenn Modus „hart“)"
+msgstr "Lager-Modul sperren bis Schulung abgeschlossen (hart, wenn Modus „hart“)"
+
+#. crm.hr.lauf_freigegeben
+msgctxt "crm.hr.lauf_freigegeben"
+msgid "Lauf freigegeben."
+msgstr "Lauf freigegeben."
+
+#. crm.hr.lauf_gesperrt
+msgctxt "crm.hr.lauf_gesperrt"
+msgid "Lauf gesperrt."
+msgstr "Lauf gesperrt."
+
+#. crm.hr.lauf_zurueck_auf_entwurf
+msgctxt "crm.hr.lauf_zurueck_auf_entwurf"
+msgid "Lauf zurück auf Entwurf."
+msgstr "Lauf zurück auf Entwurf."
+
+#. crm.hr.lesetext_unter_dem_video
+msgctxt "crm.hr.lesetext_unter_dem_video"
+msgid "Lesetext (unter dem Video)"
+msgstr "Lesetext (unter dem Video)"
+
+#. crm.hr.letzte_abbau_buchungen
+msgctxt "crm.hr.letzte_abbau_buchungen"
+msgid "Letzte Abbau-Buchungen"
+msgstr "Letzte Abbau-Buchungen"
+
+#. crm.hr.letzte_korrekturen
+msgctxt "crm.hr.letzte_korrekturen"
+msgid "Letzte Korrekturen"
+msgstr "Letzte Korrekturen"
+
+#. crm.hr.lexoffice_lohn_zeiten
+msgctxt "crm.hr.lexoffice_lohn_zeiten"
+msgid "Lexoffice Lohn-Zeiten"
+msgstr "Lexoffice Lohn-Zeiten"
+
+#. crm.hr.linkedin
+msgctxt "crm.hr.linkedin"
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+#. crm.hr.linkedin_einrichten
+msgctxt "crm.hr.linkedin_einrichten"
+msgid "LinkedIn einrichten"
+msgstr "LinkedIn einrichten"
+
+#. crm.hr.linkedin_status
+msgctxt "crm.hr.linkedin_status"
+msgid "LinkedIn-Status"
+msgstr "LinkedIn-Status"
+
+#. crm.hr.live_an_finanzamt_gesperrt
+msgctxt "crm.hr.live_an_finanzamt_gesperrt"
+msgid "Live an Finanzamt (gesperrt)"
+msgstr "Live an Finanzamt (gesperrt)"
+
+#. crm.hr.loeschen
+msgctxt "crm.hr.loeschen"
+msgid "Löschen"
+msgstr "Löschen"
+
+#. crm.hr.loeschen_ab_datum
+msgctxt "crm.hr.loeschen_ab_datum"
+msgid "Löschen ab (Datum)"
+msgstr "Löschen ab (Datum)"
+
+#. crm.hr.lohn_elster_abgaben_tests
+msgctxt "crm.hr.lohn_elster_abgaben_tests"
+msgid "Lohn-ELSTER Abgaben / Tests"
+msgstr "Lohn-ELSTER Abgaben / Tests"
+
+#. crm.hr.lohn_export
+msgctxt "crm.hr.lohn_export"
+msgid "Lohn-Export"
+msgstr "Lohn-Export"
+
+#. crm.hr.lohn_export_download
+msgctxt "crm.hr.lohn_export_download"
+msgid "Lohn-Export Download"
+msgstr "Lohn-Export Download"
+
+#. crm.hr.lohnart_bearbeiten
+msgctxt "crm.hr.lohnart_bearbeiten"
+msgid "Lohnart bearbeiten"
+msgstr "Lohnart bearbeiten"
+
+#. crm.hr.lohnart_deaktiviert_bzw_geloescht
+msgctxt "crm.hr.lohnart_deaktiviert_bzw_geloescht"
+msgid "Lohnart deaktiviert bzw. gelöscht."
+msgstr "Lohnart deaktiviert bzw. gelöscht."
+
+#. crm.hr.lohnart_gespeichert
+msgctxt "crm.hr.lohnart_gespeichert"
+msgid "Lohnart gespeichert."
+msgstr "Lohnart gespeichert."
+
+#. crm.hr.lohnarten
+msgctxt "crm.hr.lohnarten"
+msgid "Lohnarten"
+msgstr "Lohnarten"
+
+#. crm.hr.lohnarten_aus_stamm_uebernehmen
+msgctxt "crm.hr.lohnarten_aus_stamm_uebernehmen"
+msgid "Lohnarten aus Stamm übernehmen"
+msgstr "Lohnarten aus Stamm übernehmen"
+
+#. crm.hr.lohnkonto
+msgctxt "crm.hr.lohnkonto"
+msgid "Lohnkonto"
+msgstr "Lohnkonto"
+
+#. crm.hr.lohnsteuer_elster
+msgctxt "crm.hr.lohnsteuer_elster"
+msgid "Lohnsteuer ELSTER"
+msgstr "Lohnsteuer ELSTER"
+
+#. crm.hr.lst
+msgctxt "crm.hr.lst"
+msgid "LSt"
+msgstr "LSt"
+
+#. crm.hr.lst_anmeldung
+msgctxt "crm.hr.lst_anmeldung"
+msgid "LSt-Anmeldung"
+msgstr "LSt-Anmeldung"
+
+#. crm.hr.lst_anmeldung_periode
+msgctxt "crm.hr.lst_anmeldung_periode"
+msgid "LSt-Anmeldung Periode"
+msgstr "LSt-Anmeldung Periode"
+
+#. crm.hr.lst_elster
+msgctxt "crm.hr.lst_elster"
+msgid "LSt ELSTER"
+msgstr "LSt ELSTER"
+
+#. crm.hr.luecken
+msgctxt "crm.hr.luecken"
+msgid "Lücken:"
+msgstr "Lücken:"
+
+#. crm.hr.ma
+msgctxt "crm.hr.ma"
+msgid "MA"
+msgstr "MA"
+
+#. crm.hr.ma_ok
+msgctxt "crm.hr.ma_ok"
+msgid "MA ok"
+msgstr "MA ok"
+
+#. crm.hr.manipulation_oder_umgehung_fuehrt_zur_ablehnung
+msgctxt "crm.hr.manipulation_oder_umgehung_fuehrt_zur_ablehnung"
+msgid "Manipulation oder Umgehung führt zur Ablehnung."
+msgstr "Manipulation oder Umgehung führt zur Ablehnung."
+
+#. crm.hr.manuelle_buchung
+msgctxt "crm.hr.manuelle_buchung"
+msgid "Manuelle Buchung"
+msgstr "Manuelle Buchung"
+
+#. crm.hr.max_2_wiedergabegeschwindigkeit
+msgctxt "crm.hr.max_2_wiedergabegeschwindigkeit"
+msgid "Max. 2× Wiedergabegeschwindigkeit"
+msgstr "Max. 2× Wiedergabegeschwindigkeit"
+
+#. crm.hr.meine_abwesenheiten_ohne_urlaub
+msgctxt "crm.hr.meine_abwesenheiten_ohne_urlaub"
+msgid "Meine Abwesenheiten (ohne Urlaub)"
+msgstr "Meine Abwesenheiten (ohne Urlaub)"
+
+#. crm.hr.meine_antraege
+msgctxt "crm.hr.meine_antraege"
+msgid "Meine Anträge"
+msgstr "Meine Anträge"
+
+#. crm.hr.meine_schulungen
+msgctxt "crm.hr.meine_schulungen"
+msgid "Meine Schulungen"
+msgstr "Meine Schulungen"
+
+#. crm.hr.meine_zeiterfassung
+msgctxt "crm.hr.meine_zeiterfassung"
+msgid "Meine Zeiterfassung"
+msgstr "Meine Zeiterfassung"
+
+#. crm.hr.meldung_abgelehnt
+msgctxt "crm.hr.meldung_abgelehnt"
+msgid "Meldung abgelehnt."
+msgstr "Meldung abgelehnt."
+
+#. crm.hr.meldung_zurueckgezogen
+msgctxt "crm.hr.meldung_zurueckgezogen"
+msgid "Meldung zurückgezogen."
+msgstr "Meldung zurückgezogen."
+
+#. crm.hr.min_angesehen
+msgctxt "crm.hr.min_angesehen"
+msgid "Min. angesehen (%)"
+msgstr "Min. angesehen (%)"
+
+#. crm.hr.mind_10_zeichen
+msgctxt "crm.hr.mind_10_zeichen"
+msgid "mind. 10 Zeichen"
+msgstr "mind. 10 Zeichen"
+
+#. crm.hr.mindest_tarif
+msgctxt "crm.hr.mindest_tarif"
+msgid "Mindest-Tarif"
+msgstr "Mindest-Tarif"
+
+#. crm.hr.mindestens_eine_auszahlung_fuer_diesen_monat_wurde_bereits_beim_export
+msgctxt "crm.hr.mindestens_eine_auszahlung_fuer_diesen_monat_wurde_bereits_beim_export"
+msgid "Mindestens eine Auszahlung für diesen Monat wurde bereits beim Export vom Überstundenkonto abgebucht und ist gesperrt."
+msgstr "Mindestens eine Auszahlung für diesen Monat wurde bereits beim Export vom Überstundenkonto abgebucht und ist gesperrt."
+
+#. crm.hr.minuten_abbauen
+msgctxt "crm.hr.minuten_abbauen"
+msgid "Minuten abbauen"
+msgstr "Minuten abbauen"
+
+#. crm.hr.mit_speichern_und_an_senden_wird_die_anzeige_aktualisiert_der_bewerben
+msgctxt "crm.hr.mit_speichern_und_an_senden_wird_die_anzeige_aktualisiert_der_bewerben"
+msgid "Mit „Speichern und an … senden“ wird die Anzeige aktualisiert. Der Bewerben-Link bleibt die eigene Seite."
+msgstr "Mit „Speichern und an … senden“ wird die Anzeige aktualisiert. Der Bewerben-Link bleibt die eigene Seite."
+
+#. crm.hr.mitarbeiter
+msgctxt "crm.hr.mitarbeiter"
+msgid "Mitarbeiter"
+msgstr "Mitarbeiter"
+
+#. crm.hr.mitarbeiter_entfernt
+msgctxt "crm.hr.mitarbeiter_entfernt"
+msgid "Mitarbeiter entfernt."
+msgstr "Mitarbeiter entfernt."
+
+#. crm.hr.mitarbeiter_hinzufuegen
+msgctxt "crm.hr.mitarbeiter_hinzufuegen"
+msgid "Mitarbeiter hinzufügen"
+msgstr "Mitarbeiter hinzufügen"
+
+#. crm.hr.mitarbeiter_hinzugefuegt
+msgctxt "crm.hr.mitarbeiter_hinzugefuegt"
+msgid "Mitarbeiter hinzugefügt."
+msgstr "Mitarbeiter hinzugefügt."
+
+#. crm.hr.mitarbeiter_im_lauf
+msgctxt "crm.hr.mitarbeiter_im_lauf"
+msgid "Mitarbeiter im Lauf"
+msgstr "Mitarbeiter im Lauf"
+
+#. crm.hr.mitarbeiter_kontakt
+msgctxt "crm.hr.mitarbeiter_kontakt"
+msgid "Mitarbeiter-Kontakt"
+msgstr "Mitarbeiter-Kontakt"
+
+#. crm.hr.mitarbeiter_oeffnen
+msgctxt "crm.hr.mitarbeiter_oeffnen"
+msgid "Mitarbeiter öffnen"
+msgstr "Mitarbeiter öffnen"
+
+#. crm.hr.mitarbeiter_ohne_team
+msgctxt "crm.hr.mitarbeiter_ohne_team"
+msgid "Mitarbeiter ohne Team"
+msgstr "Mitarbeiter ohne Team"
+
+#. crm.hr.mitglied
+msgctxt "crm.hr.mitglied"
+msgid "+ Mitglied"
+msgstr "+ Mitglied"
+
+#. crm.hr.mitglied_2
+msgctxt "crm.hr.mitglied_2"
+msgid "Mitglied"
+msgstr "Mitglied"
+
+#. crm.hr.mitglieder
+msgctxt "crm.hr.mitglieder"
+msgid "Mitglieder"
+msgstr "Mitglieder"
+
+#. crm.hr.mitglieder_werden_am_kontakt_automatisch_mit_diesem_team_verknuepft_in
+msgctxt "crm.hr.mitglieder_werden_am_kontakt_automatisch_mit_diesem_team_verknuepft_in"
+msgid "Mitglieder werden am Kontakt automatisch mit diesem Team verknüpft. Inventar: Fahrzeuge und Geräte (z. B. Gerät im Fahrzeug)."
+msgstr "Mitglieder werden am Kontakt automatisch mit diesem Team verknüpft. Inventar: Fahrzeuge und Geräte (z. B. Gerät im Fahrzeug)."
+
+#. crm.hr.modul_abschliessen
+msgctxt "crm.hr.modul_abschliessen"
+msgid "Modul abschließen"
+msgstr "Modul abschließen"
+
+#. crm.hr.modul_oeffnen
+msgctxt "crm.hr.modul_oeffnen"
+msgid "Modul öffnen"
+msgstr "Modul öffnen"
+
+#. crm.hr.modul_sperre_aktualisiert
+msgctxt "crm.hr.modul_sperre_aktualisiert"
+msgid "Modul-Sperre aktualisiert."
+msgstr "Modul-Sperre aktualisiert."
+
+#. crm.hr.modus
+msgctxt "crm.hr.modus"
+msgid "Modus"
+msgstr "Modus"
+
+#. crm.hr.monat
+msgctxt "crm.hr.monat"
+msgid "Monat"
+msgstr "Monat"
+
+#. crm.hr.monat_lsta
+msgctxt "crm.hr.monat_lsta"
+msgid "Monat (LStA)"
+msgstr "Monat (LStA)"
+
+#. crm.hr.monatsblatt
+msgctxt "crm.hr.monatsblatt"
+msgid "Monatsblatt"
+msgstr "Monatsblatt"
+
+#. crm.hr.monatslauf
+msgctxt "crm.hr.monatslauf"
+msgid "Monatslauf"
+msgstr "Monatslauf"
+
+#. crm.hr.monatslauf_angelegt
+msgctxt "crm.hr.monatslauf_angelegt"
+msgid "Monatslauf angelegt."
+msgstr "Monatslauf angelegt."
+
+#. crm.hr.nach
+msgctxt "crm.hr.nach"
+msgid "Nach"
+msgstr "Nach"
+
+#. crm.hr.nachname
+msgctxt "crm.hr.nachname"
+msgid "Nachname *"
+msgstr "Nachname *"
+
+#. crm.hr.nachweis
+msgctxt "crm.hr.nachweis"
+msgid "Nachweis"
+msgstr "Nachweis"
+
+#. crm.hr.nachweis_bilder_pdf_max_5_10_mb
+msgctxt "crm.hr.nachweis_bilder_pdf_max_5_10_mb"
+msgid "Nachweis (Bilder / PDF, max. 5 × 10 MB)"
+msgstr "Nachweis (Bilder / PDF, max. 5 × 10 MB)"
+
+#. crm.hr.nachweis_optional_foto_scan_pdf
+msgctxt "crm.hr.nachweis_optional_foto_scan_pdf"
+msgid "Nachweis (optional) — Foto/Scan/PDF"
+msgstr "Nachweis (optional) — Foto/Scan/PDF"
+
+#. crm.hr.name
+msgctxt "crm.hr.name"
+msgid "Name"
+msgstr "Name"
+
+#. crm.hr.name_2
+msgctxt "crm.hr.name_2"
+msgid "Name *"
+msgstr "Name *"
+
+#. crm.hr.netto
+msgctxt "crm.hr.netto"
+msgid "Netto"
+msgstr "Netto"
+
+#. crm.hr.neue_bewerbung
+msgctxt "crm.hr.neue_bewerbung"
+msgid "Neue Bewerbung"
+msgstr "Neue Bewerbung"
+
+#. crm.hr.neue_lohnart
+msgctxt "crm.hr.neue_lohnart"
+msgid "Neue Lohnart"
+msgstr "Neue Lohnart"
+
+#. crm.hr.neue_pin_4_8_ziffern
+msgctxt "crm.hr.neue_pin_4_8_ziffern"
+msgid "Neue PIN (4–8 Ziffern)"
+msgstr "Neue PIN (4–8 Ziffern)"
+
+#. crm.hr.neue_stelle
+msgctxt "crm.hr.neue_stelle"
+msgid "Neue Stelle"
+msgstr "Neue Stelle"
+
+#. crm.hr.neue_vorlage
+msgctxt "crm.hr.neue_vorlage"
+msgid "Neue Vorlage"
+msgstr "Neue Vorlage"
+
+#. crm.hr.neuen_regular_lauf_anlegen
+msgctxt "crm.hr.neuen_regular_lauf_anlegen"
+msgid "Neuen Regular-Lauf anlegen"
+msgstr "Neuen Regular-Lauf anlegen"
+
+#. crm.hr.neuer_kurs
+msgctxt "crm.hr.neuer_kurs"
+msgid "Neuer Kurs"
+msgstr "Neuer Kurs"
+
+#. crm.hr.neuer_termin
+msgctxt "crm.hr.neuer_termin"
+msgid "Neuer Termin"
+msgstr "Neuer Termin"
+
+#. crm.hr.neues_team
+msgctxt "crm.hr.neues_team"
+msgid "Neues Team"
+msgstr "Neues Team"
+
+#. crm.hr.neues_video
+msgctxt "crm.hr.neues_video"
+msgid "Neues Video"
+msgstr "Neues Video"
+
+#. crm.hr.noch_kein_kontakt_verknuepft_speichern_mit_status_eingestellt_legt_ihn
+msgctxt "crm.hr.noch_kein_kontakt_verknuepft_speichern_mit_status_eingestellt_legt_ihn"
+msgid "Noch kein Kontakt verknüpft — Speichern mit Status „Eingestellt“ legt ihn an."
+msgstr "Noch kein Kontakt verknüpft — Speichern mit Status „Eingestellt“ legt ihn an."
+
+#. crm.hr.noch_kein_lesetext_beschreibung_im_video_oder_locale_skript_hinterlege
+msgctxt "crm.hr.noch_kein_lesetext_beschreibung_im_video_oder_locale_skript_hinterlege"
+msgid "Noch kein Lesetext — Beschreibung im Video oder Locale-Skript hinterlegen."
+msgstr "Noch kein Lesetext — Beschreibung im Video oder Locale-Skript hinterlegen."
+
+#. crm.hr.noch_keine_abteilungen_bitte_unter_einstellungen_hr_abteilungen_anlege
+msgctxt "crm.hr.noch_keine_abteilungen_bitte_unter_einstellungen_hr_abteilungen_anlege"
+msgid "Noch keine Abteilungen. Bitte unter Einstellungen → HR → Abteilungen anlegen."
+msgstr "Noch keine Abteilungen. Bitte unter Einstellungen → HR → Abteilungen anlegen."
+
+#. crm.hr.noch_keine_abteilungen_im_crm_video_ist_automatisch_fuer_alle_sichtbar
+msgctxt "crm.hr.noch_keine_abteilungen_im_crm_video_ist_automatisch_fuer_alle_sichtbar"
+msgid "Noch keine Abteilungen im CRM — Video ist automatisch für alle sichtbar."
+msgstr "Noch keine Abteilungen im CRM — Video ist automatisch für alle sichtbar."
+
+#. crm.hr.noch_keine_bewerbungen
+msgctxt "crm.hr.noch_keine_bewerbungen"
+msgid "Noch keine Bewerbungen."
+msgstr "Noch keine Bewerbungen."
+
+#. crm.hr.noch_keine_dateien
+msgctxt "crm.hr.noch_keine_dateien"
+msgid "Noch keine Dateien."
+msgstr "Noch keine Dateien."
+
+#. crm.hr.noch_keine_exporte_protokolliert
+msgctxt "crm.hr.noch_keine_exporte_protokolliert"
+msgid "Noch keine Exporte protokolliert."
+msgstr "Noch keine Exporte protokolliert."
+
+#. crm.hr.noch_keine_kurse
+msgctxt "crm.hr.noch_keine_kurse"
+msgid "Noch keine Kurse."
+msgstr "Noch keine Kurse."
+
+#. crm.hr.noch_keine_kurse_fuer_diese_abteilung
+msgctxt "crm.hr.noch_keine_kurse_fuer_diese_abteilung"
+msgid "Noch keine Kurse für diese Abteilung."
+msgstr "Noch keine Kurse für diese Abteilung."
+
+#. crm.hr.noch_keine_mitarbeiter
+msgctxt "crm.hr.noch_keine_mitarbeiter"
+msgid "Noch keine Mitarbeiter."
+msgstr "Noch keine Mitarbeiter."
+
+#. crm.hr.noch_keine_saetze_fixture_wird_beim_ersten_aufruf_geseedet
+msgctxt "crm.hr.noch_keine_saetze_fixture_wird_beim_ersten_aufruf_geseedet"
+msgid "Noch keine Sätze — Fixture wird beim ersten Aufruf geseedet."
+msgstr "Noch keine Sätze — Fixture wird beim ersten Aufruf geseedet."
+
+#. crm.hr.noch_keine_stellen_angelegt
+msgctxt "crm.hr.noch_keine_stellen_angelegt"
+msgid "Noch keine Stellen angelegt."
+msgstr "Noch keine Stellen angelegt."
+
+#. crm.hr.noch_keine_stempelungen_heute
+msgctxt "crm.hr.noch_keine_stempelungen_heute"
+msgid "Noch keine Stempelungen heute."
+msgstr "Noch keine Stempelungen heute."
+
+#. crm.hr.noch_keine_teams_angelegt
+msgctxt "crm.hr.noch_keine_teams_angelegt"
+msgid "Noch keine Teams angelegt."
+msgstr "Noch keine Teams angelegt."
+
+#. crm.hr.noch_keine_urlaubseintraege
+msgctxt "crm.hr.noch_keine_urlaubseintraege"
+msgid "Noch keine Urlaubseinträge."
+msgstr "Noch keine Urlaubseinträge."
+
+#. crm.hr.noch_keine_videos_neue_abteilungen_erscheinen_automatisch_in_der_auswa
+msgctxt "crm.hr.noch_keine_videos_neue_abteilungen_erscheinen_automatisch_in_der_auswa"
+msgid "Noch keine Videos. Neue Abteilungen erscheinen automatisch in der Auswahl oben."
+msgstr "Noch keine Videos. Neue Abteilungen erscheinen automatisch in der Auswahl oben."
+
+#. crm.hr.noch_keine_vorlagen_migration_091_pruefen
+msgctxt "crm.hr.noch_keine_vorlagen_migration_091_pruefen"
+msgid "Noch keine Vorlagen (Migration 091 prüfen)."
+msgstr "Noch keine Vorlagen (Migration 091 prüfen)."
+
+#. crm.hr.noch_keine_vorlagen_migration_140_und_seed_pruefen
+msgctxt "crm.hr.noch_keine_vorlagen_migration_140_und_seed_pruefen"
+msgid "Noch keine Vorlagen — Migration 140 und Seed prüfen."
+msgstr "Noch keine Vorlagen — Migration 140 und Seed prüfen."
+
+#. crm.hr.noch_nicht_freigeschaltet
+msgctxt "crm.hr.noch_nicht_freigeschaltet"
+msgid "Noch nicht freigeschaltet"
+msgstr "Noch nicht freigeschaltet"
+
+#. crm.hr.notiz
+msgctxt "crm.hr.notiz"
+msgid "Notiz"
+msgstr "Notiz"
+
+#. crm.hr.notiz_pflicht_bei_ablehnung
+msgctxt "crm.hr.notiz_pflicht_bei_ablehnung"
+msgid "Notiz (Pflicht bei Ablehnung)"
+msgstr "Notiz (Pflicht bei Ablehnung)"
+
+#. crm.hr.nummer
+msgctxt "crm.hr.nummer"
+msgid "Nummer"
+msgstr "Nummer"
+
+#. crm.hr.oder_csv_text_einfuegen
+msgctxt "crm.hr.oder_csv_text_einfuegen"
+msgid "oder CSV-Text einfügen"
+msgstr "oder CSV-Text einfügen"
+
+#. crm.hr.oeffentliche_seite_oeffnen
+msgctxt "crm.hr.oeffentliche_seite_oeffnen"
+msgid "Öffentliche Seite öffnen"
+msgstr "Öffentliche Seite öffnen"
+
+#. crm.hr.oeffnen
+msgctxt "crm.hr.oeffnen"
+msgid "Öffnen"
+msgstr "Öffnen"
+
+#. crm.hr.offene_abwesenheits_bestaetigungen
+msgctxt "crm.hr.offene_abwesenheits_bestaetigungen"
+msgid "Offene Abwesenheits-Bestätigungen"
+msgstr "Offene Abwesenheits-Bestätigungen"
+
+#. crm.hr.offene_freigaben
+msgctxt "crm.hr.offene_freigaben"
+msgid "Offene Freigaben"
+msgstr "Offene Freigaben"
+
+#. crm.hr.offene_lots
+msgctxt "crm.hr.offene_lots"
+msgid "Offene Lots"
+msgstr "Offene Lots"
+
+#. crm.hr.offene_pin_anfragen
+msgctxt "crm.hr.offene_pin_anfragen"
+msgid "Offene PIN-Anfragen"
+msgstr "Offene PIN-Anfragen"
+
+#. crm.hr.offene_stellen_fuer_die_bewerbungsseite_verwalten
+msgctxt "crm.hr.offene_stellen_fuer_die_bewerbungsseite_verwalten"
+msgid "Offene Stellen für die Bewerbungsseite verwalten."
+msgstr "Offene Stellen für die Bewerbungsseite verwalten."
+
+#. crm.hr.ohne_freigabe_datei_ist_als_test_gekennzeichnet_nicht_an_die_bank_send
+msgctxt "crm.hr.ohne_freigabe_datei_ist_als_test_gekennzeichnet_nicht_an_die_bank_send"
+msgid "Ohne Freigabe: Datei ist als Test gekennzeichnet — nicht an die Bank senden."
+msgstr "Ohne Freigabe: Datei ist als Test gekennzeichnet — nicht an die Bank senden."
+
+#. crm.hr.optional
+msgctxt "crm.hr.optional"
+msgid "— optional —"
+msgstr "— optional —"
+
+#. crm.hr.optional_auf_xing_oder_linkedin_ankuendigen_bewerben_url_bleibt_immer_
+msgctxt "crm.hr.optional_auf_xing_oder_linkedin_ankuendigen_bewerben_url_bleibt_immer_"
+msgid "Optional auf Xing oder LinkedIn ankündigen. Bewerben-URL bleibt immer die eigene Seite:"
+msgstr "Optional auf Xing oder LinkedIn ankündigen. Bewerben-URL bleibt immer die eigene Seite:"
+
+#. crm.hr.ort
+msgctxt "crm.hr.ort"
+msgid "Ort"
+msgstr "Ort"
+
+#. crm.hr.parameter_korrigiert_audit
+msgctxt "crm.hr.parameter_korrigiert_audit"
+msgid "Parameter korrigiert (Audit)."
+msgstr "Parameter korrigiert (Audit)."
+
+#. crm.hr.pauschalversteuerung_moeglich
+msgctxt "crm.hr.pauschalversteuerung_moeglich"
+msgid "Pauschalversteuerung möglich"
+msgstr "Pauschalversteuerung möglich"
+
+#. crm.hr.pause
+msgctxt "crm.hr.pause"
+msgid "Pause"
+msgstr "Pause"
+
+#. crm.hr.pause_beenden
+msgctxt "crm.hr.pause_beenden"
+msgid "Pause beenden"
+msgstr "Pause beenden"
+
+#. crm.hr.pause_starten
+msgctxt "crm.hr.pause_starten"
+msgid "Pause starten"
+msgstr "Pause starten"
+
+#. crm.hr.pausen_gestempelt_zwangspause
+msgctxt "crm.hr.pausen_gestempelt_zwangspause"
+msgid "Pausen (gestempelt + Zwangspause)"
+msgstr "Pausen (gestempelt + Zwangspause)"
+
+#. crm.hr.pdf
+msgctxt "crm.hr.pdf"
+msgid "PDF"
+msgstr "PDF"
+
+#. crm.hr.pdf_bilder_oder_word_max_10_dateien_a_10_mb
+msgctxt "crm.hr.pdf_bilder_oder_word_max_10_dateien_a_10_mb"
+msgid "PDF, Bilder oder Word — max. 10 Dateien à 10 MB."
+msgstr "PDF, Bilder oder Word — max. 10 Dateien à 10 MB."
+
+#. crm.hr.periode
+msgctxt "crm.hr.periode"
+msgid "Periode"
+msgstr "Periode"
+
+#. crm.hr.pers_gr
+msgctxt "crm.hr.pers_gr"
+msgid "Pers.-Gr."
+msgstr "Pers.-Gr."
+
+#. crm.hr.person_status_und_unterlagen_mit_status_eingestellt_wird_der_mitarbeit
+msgctxt "crm.hr.person_status_und_unterlagen_mit_status_eingestellt_wird_der_mitarbeit"
+msgid "Person, Status und Unterlagen. Mit Status „Eingestellt“ wird der Mitarbeiter-Kontakt angelegt oder verknüpft."
+msgstr "Person, Status und Unterlagen. Mit Status „Eingestellt“ wird der Mitarbeiter-Kontakt angelegt oder verknüpft."
+
+#. crm.hr.personalnr
+msgctxt "crm.hr.personalnr"
+msgid "Personalnr."
+msgstr "Personalnr."
+
+#. crm.hr.pfad
+msgctxt "crm.hr.pfad"
+msgid "Pfad"
+msgstr "Pfad"
+
+#. crm.hr.pin_anfragen_pin_fuer_team_hr
+msgctxt "crm.hr.pin_anfragen_pin_fuer_team_hr"
+msgid "PIN-Anfragen & PIN für Team (HR)"
+msgstr "PIN-Anfragen & PIN für Team (HR)"
+
+#. crm.hr.pin_fuer_mitarbeiter_gespeichert
+msgctxt "crm.hr.pin_fuer_mitarbeiter_gespeichert"
+msgid "PIN für Mitarbeiter gespeichert."
+msgstr "PIN für Mitarbeiter gespeichert."
+
+#. crm.hr.pin_fuer_mitarbeiter_setzen
+msgctxt "crm.hr.pin_fuer_mitarbeiter_setzen"
+msgid "PIN für Mitarbeiter setzen"
+msgstr "PIN für Mitarbeiter setzen"
+
+#. crm.hr.pin_speichern
+msgctxt "crm.hr.pin_speichern"
+msgid "PIN speichern"
+msgstr "PIN speichern"
+
+#. crm.hr.pin_wiederholen
+msgctxt "crm.hr.pin_wiederholen"
+msgid "PIN wiederholen"
+msgstr "PIN wiederholen"
+
+#. crm.hr.positionen
+msgctxt "crm.hr.positionen"
+msgid "Positionen"
+msgstr "Positionen"
+
+#. crm.hr.probebuchung_als_admin_ohne_produktiv_freigabe
+msgctxt "crm.hr.probebuchung_als_admin_ohne_produktiv_freigabe"
+msgid "Probebuchung als Admin (ohne Produktiv-Freigabe)"
+msgstr "Probebuchung als Admin (ohne Produktiv-Freigabe)"
+
+#. crm.hr.produktiv
+msgctxt "crm.hr.produktiv"
+msgid "Produktiv"
+msgstr "Produktiv"
+
+#. crm.hr.pruefung_nach_3_arbzg_bundestag_wd_6_097_19_erinnerung_per_e_mail_am_1
+msgctxt "crm.hr.pruefung_nach_3_arbzg_bundestag_wd_6_097_19_erinnerung_per_e_mail_am_1"
+msgid "Prüfung nach §3 ArbZG / Bundestag-WD 6/097/19 — Erinnerung per E-Mail am 1. des Monats nach abgeschlossenem 6-Monats-Zeitraum."
+msgstr "Prüfung nach §3 ArbZG / Bundestag-WD 6/097/19 — Erinnerung per E-Mail am 1. des Monats nach abgeschlossenem 6-Monats-Zeitraum."
+
+#. crm.hr.pv
+msgctxt "crm.hr.pv"
+msgid "PV"
+msgstr "PV"
+
+#. crm.hr.quelle
+msgctxt "crm.hr.quelle"
+msgid "Quelle"
+msgstr "Quelle"
+
+#. crm.hr.quellsystem
+msgctxt "crm.hr.quellsystem"
+msgid "Quellsystem"
+msgstr "Quellsystem"
+
+#. crm.hr.reihenfolge
+msgctxt "crm.hr.reihenfolge"
+msgid "Reihenfolge"
+msgstr "Reihenfolge"
+
+#. crm.hr.rest
+msgctxt "crm.hr.rest"
+msgid "Rest"
+msgstr "Rest"
+
+#. crm.hr.rest_tage
+msgctxt "crm.hr.rest_tage"
+msgid "Rest Tage"
+msgstr "Rest Tage"
+
+#. crm.hr.richtung
+msgctxt "crm.hr.richtung"
+msgid "Richtung"
+msgstr "Richtung"
+
+#. crm.hr.rolle
+msgctxt "crm.hr.rolle"
+msgid "Rolle"
+msgstr "Rolle"
+
+#. crm.hr.rolle_konto
+msgctxt "crm.hr.rolle_konto"
+msgid "Rolle / Konto"
+msgstr "Rolle / Konto"
+
+#. crm.hr.rueckstellungen
+msgctxt "crm.hr.rueckstellungen"
+msgid "Rückstellungen"
+msgstr "Rückstellungen"
+
+#. crm.hr.run
+msgctxt "crm.hr.run"
+msgid "Run"
+msgstr "Run"
+
+#. crm.hr.runs
+msgctxt "crm.hr.runs"
+msgid "Runs"
+msgstr "Runs"
+
+#. crm.hr.rv
+msgctxt "crm.hr.rv"
+msgid "RV"
+msgstr "RV"
+
+#. crm.hr.schicht_vorlagen
+msgctxt "crm.hr.schicht_vorlagen"
+msgid "Schicht-Vorlagen"
+msgstr "Schicht-Vorlagen"
+
+#. crm.hr.schichtplan
+msgctxt "crm.hr.schichtplan"
+msgid "Schichtplan"
+msgstr "Schichtplan"
+
+#. crm.hr.schnell_admin
+msgctxt "crm.hr.schnell_admin"
+msgid "Schnell (Admin):"
+msgstr "Schnell (Admin):"
+
+#. crm.hr.schulung_abgelehnt_e_mail_an_mitarbeiter_gesendet_falls_mail_konfiguri
+msgctxt "crm.hr.schulung_abgelehnt_e_mail_an_mitarbeiter_gesendet_falls_mail_konfiguri"
+msgid "Schulung abgelehnt — E-Mail an Mitarbeiter gesendet (falls Mail konfiguriert)."
+msgstr "Schulung abgelehnt — E-Mail an Mitarbeiter gesendet (falls Mail konfiguriert)."
+
+#. crm.hr.schulung_freigegeben_e_mail_an_mitarbeiter_gesendet_falls_mail_konfigu
+msgctxt "crm.hr.schulung_freigegeben_e_mail_an_mitarbeiter_gesendet_falls_mail_konfigu"
+msgid "Schulung freigegeben — E-Mail an Mitarbeiter gesendet (falls Mail konfiguriert)."
+msgstr "Schulung freigegeben — E-Mail an Mitarbeiter gesendet (falls Mail konfiguriert)."
+
+#. crm.hr.schulung_starten
+msgctxt "crm.hr.schulung_starten"
+msgid "Schulung starten"
+msgstr "Schulung starten"
+
+#. crm.hr.schulung_zugewiesen
+msgctxt "crm.hr.schulung_zugewiesen"
+msgid "Schulung zugewiesen."
+msgstr "Schulung zugewiesen."
+
+#. crm.hr.schulungsregeln_bestaetigt
+msgctxt "crm.hr.schulungsregeln_bestaetigt"
+msgid "Schulungsregeln bestätigt."
+msgstr "Schulungsregeln bestätigt."
+
+#. crm.hr.schulungsregeln_pflicht
+msgctxt "crm.hr.schulungsregeln_pflicht"
+msgid "Schulungsregeln (Pflicht)"
+msgstr "Schulungsregeln (Pflicht)"
+
+#. crm.hr.seit
+msgctxt "crm.hr.seit"
+msgid "Seit"
+msgstr "Seit"
+
+#. crm.hr.seite
+msgctxt "crm.hr.seite"
+msgid "Seite"
+msgstr "Seite"
+
+#. crm.hr.sepa_auszahlung
+msgctxt "crm.hr.sepa_auszahlung"
+msgid "SEPA-Auszahlung"
+msgstr "SEPA-Auszahlung"
+
+#. crm.hr.sepa_datei_erzeugen
+msgctxt "crm.hr.sepa_datei_erzeugen"
+msgid "SEPA-Datei erzeugen"
+msgstr "SEPA-Datei erzeugen"
+
+#. crm.hr.sepa_export_nur_mit_vollem_lohn_recht
+msgctxt "crm.hr.sepa_export_nur_mit_vollem_lohn_recht"
+msgid "SEPA-Export nur mit vollem Lohn-Recht."
+msgstr "SEPA-Export nur mit vollem Lohn-Recht."
+
+#. crm.hr.skr03_aufwand_hint
+msgctxt "crm.hr.skr03_aufwand_hint"
+msgid "SKR03 Aufwand (Hint)"
+msgstr "SKR03 Aufwand (Hint)"
+
+#. crm.hr.skr03_verbindlichkeit
+msgctxt "crm.hr.skr03_verbindlichkeit"
+msgid "SKR03 Verbindlichkeit"
+msgstr "SKR03 Verbindlichkeit"
+
+#. crm.hr.skr04_aufwand_hint
+msgctxt "crm.hr.skr04_aufwand_hint"
+msgid "SKR04 Aufwand (Hint)"
+msgstr "SKR04 Aufwand (Hint)"
+
+#. crm.hr.skr04_verbindlichkeit
+msgctxt "crm.hr.skr04_verbindlichkeit"
+msgid "SKR04 Verbindlichkeit"
+msgstr "SKR04 Verbindlichkeit"
+
+#. crm.hr.slug_url
+msgctxt "crm.hr.slug_url"
+msgid "Slug (URL)"
+msgstr "Slug (URL)"
+
+#. crm.hr.social_video
+msgctxt "crm.hr.social_video"
+msgid "Social-Video"
+msgstr "Social-Video"
+
+#. crm.hr.soll
+msgctxt "crm.hr.soll"
+msgid "Soll"
+msgstr "Soll"
+
+#. crm.hr.soll_heute
+msgctxt "crm.hr.soll_heute"
+msgid "Soll heute:"
+msgstr "Soll heute:"
+
+#. crm.hr.soll_ist_pause_uestd_korrektur_konto_auszahlung_als_stunden_minuten_in
+msgctxt "crm.hr.soll_ist_pause_uestd_korrektur_konto_auszahlung_als_stunden_minuten_in"
+msgid "Soll/Ist/Pause/ÜStd/Korrektur/Konto/Auszahlung als Stunden:Minuten (intern und DATEV-CSV: Minuten). Lexoffice-CSV: Dezimalstunden."
+msgstr "Soll/Ist/Pause/ÜStd/Korrektur/Konto/Auszahlung als Stunden:Minuten (intern und DATEV-CSV: Minuten). Lexoffice-CSV: Dezimalstunden."
+
+#. crm.hr.solz
+msgctxt "crm.hr.solz"
+msgid "SolZ"
+msgstr "SolZ"
+
+#. crm.hr.sonderurlaub
+msgctxt "crm.hr.sonderurlaub"
+msgid "Sonderurlaub"
+msgstr "Sonderurlaub"
+
+#. crm.hr.sonstiges
+msgctxt "crm.hr.sonstiges"
+msgid "Sonstiges"
+msgstr "Sonstiges"
+
+#. crm.hr.sortierung
+msgctxt "crm.hr.sortierung"
+msgid "Sortierung"
+msgstr "Sortierung"
+
+#. crm.hr.sortierung_umschalten
+msgctxt "crm.hr.sortierung_umschalten"
+msgid "Sortierung umschalten"
+msgstr "Sortierung umschalten"
+
+#. crm.hr.speichern
+msgctxt "crm.hr.speichern"
+msgid "Speichern"
+msgstr "Speichern"
+
+#. crm.hr.speichern_und_an_linkedin_senden
+msgctxt "crm.hr.speichern_und_an_linkedin_senden"
+msgid "Speichern und an LinkedIn senden"
+msgstr "Speichern und an LinkedIn senden"
+
+#. crm.hr.speichern_und_an_xing_senden
+msgctxt "crm.hr.speichern_und_an_xing_senden"
+msgid "Speichern und an Xing senden"
+msgstr "Speichern und an Xing senden"
+
+#. crm.hr.sperre_speichern
+msgctxt "crm.hr.sperre_speichern"
+msgid "Sperre speichern"
+msgstr "Sperre speichern"
+
+#. crm.hr.sperren
+msgctxt "crm.hr.sperren"
+msgid "Sperren"
+msgstr "Sperren"
+
+#. crm.hr.stamm_laden
+msgctxt "crm.hr.stamm_laden"
+msgid "Stamm laden"
+msgstr "Stamm laden"
+
+#. crm.hr.stammdaten
+msgctxt "crm.hr.stammdaten"
+msgid "Stammdaten"
+msgstr "Stammdaten"
+
+#. crm.hr.stammkontrolle
+msgctxt "crm.hr.stammkontrolle"
+msgid "Stammkontrolle"
+msgstr "Stammkontrolle"
+
+#. crm.hr.standard_zugriffsmodus
+msgctxt "crm.hr.standard_zugriffsmodus"
+msgid "Standard-Zugriffsmodus"
+msgstr "Standard-Zugriffsmodus"
+
+#. crm.hr.standardkatalog_ohne_bau_gastro_kontenvorschlaege_sind_hinweise_keine_
+msgctxt "crm.hr.standardkatalog_ohne_bau_gastro_kontenvorschlaege_sind_hinweise_keine_"
+msgid "Standardkatalog (ohne Bau/Gastro). Kontenvorschläge sind Hinweise — keine automatische Buchung."
+msgstr "Standardkatalog (ohne Bau/Gastro). Kontenvorschläge sind Hinweise — keine automatische Buchung."
+
+#. crm.hr.start
+msgctxt "crm.hr.start"
+msgid "Start"
+msgstr "Start"
+
+#. crm.hr.status
+msgctxt "crm.hr.status"
+msgid "Status"
+msgstr "Status"
+
+#. crm.hr.status_aktualisiert
+msgctxt "crm.hr.status_aktualisiert"
+msgid "Status aktualisiert."
+msgstr "Status aktualisiert."
+
+#. crm.hr.statushistorie
+msgctxt "crm.hr.statushistorie"
+msgid "Statushistorie"
+msgstr "Statushistorie"
+
+#. crm.hr.stelle
+msgctxt "crm.hr.stelle"
+msgid "Stelle"
+msgstr "Stelle"
+
+#. crm.hr.stelle_2
+msgctxt "crm.hr.stelle_2"
+msgid "Stelle *"
+msgstr "Stelle *"
+
+#. crm.hr.stelle_bearbeiten
+msgctxt "crm.hr.stelle_bearbeiten"
+msgid "Stelle bearbeiten"
+msgstr "Stelle bearbeiten"
+
+#. crm.hr.stelle_nicht_gefunden
+msgctxt "crm.hr.stelle_nicht_gefunden"
+msgid "Stelle nicht gefunden."
+msgstr "Stelle nicht gefunden."
+
+#. crm.hr.stellen
+msgctxt "crm.hr.stellen"
+msgid "Stellen"
+msgstr "Stellen"
+
+#. crm.hr.stellenbeschreibung
+msgctxt "crm.hr.stellenbeschreibung"
+msgid "Stellenbeschreibung"
+msgstr "Stellenbeschreibung"
+
+#. crm.hr.stempel_heute
+msgctxt "crm.hr.stempel_heute"
+msgid "Stempel heute"
+msgstr "Stempel heute"
+
+#. crm.hr.stempel_korrektur
+msgctxt "crm.hr.stempel_korrektur"
+msgid "Stempel-Korrektur"
+msgstr "Stempel-Korrektur"
+
+#. crm.hr.stempel_originale_unveraendert_nur_hr_admin
+msgctxt "crm.hr.stempel_originale_unveraendert_nur_hr_admin"
+msgid "Stempel-Originale unverändert · nur HR/Admin"
+msgstr "Stempel-Originale unverändert · nur HR/Admin"
+
+#. crm.hr.stempel_pin
+msgctxt "crm.hr.stempel_pin"
+msgid "Stempel-PIN"
+msgstr "Stempel-PIN"
+
+#. crm.hr.stempeluhr
+msgctxt "crm.hr.stempeluhr"
+msgid "Stempeluhr"
+msgstr "Stempeluhr"
+
+#. crm.hr.stempeluhr_pin
+msgctxt "crm.hr.stempeluhr_pin"
+msgid "Stempeluhr-PIN"
+msgstr "Stempeluhr-PIN"
+
+#. crm.hr.stempeluhr_pin_gespeichert
+msgctxt "crm.hr.stempeluhr_pin_gespeichert"
+msgid "Stempeluhr-PIN gespeichert."
+msgstr "Stempeluhr-PIN gespeichert."
+
+#. crm.hr.stempeluhr_pin_kiosk_tablet
+msgctxt "crm.hr.stempeluhr_pin_kiosk_tablet"
+msgid "Stempeluhr-PIN (Kiosk / Tablet)"
+msgstr "Stempeluhr-PIN (Kiosk / Tablet)"
+
+#. crm.hr.stempelung_erfasst
+msgctxt "crm.hr.stempelung_erfasst"
+msgid "Stempelung erfasst."
+msgstr "Stempelung erfasst."
+
+#. crm.hr.steuernummer
+msgctxt "crm.hr.steuernummer"
+msgid "Steuernummer"
+msgstr "Steuernummer"
+
+#. crm.hr.steuerpflichtig_lst
+msgctxt "crm.hr.steuerpflichtig_lst"
+msgid "Steuerpflichtig (LSt)"
+msgstr "Steuerpflichtig (LSt)"
+
+#. crm.hr.storno_lauf
+msgctxt "crm.hr.storno_lauf"
+msgid "Storno-Lauf"
+msgstr "Storno-Lauf"
+
+#. crm.hr.storno_lauf_angelegt
+msgctxt "crm.hr.storno_lauf_angelegt"
+msgid "Storno-Lauf angelegt."
+msgstr "Storno-Lauf angelegt."
+
+#. crm.hr.storno_run_keine_beitragsnachweis_summen
+msgctxt "crm.hr.storno_run_keine_beitragsnachweis_summen"
+msgid "Storno-Run: keine Beitragsnachweis-Summen."
+msgstr "Storno-Run: keine Beitragsnachweis-Summen."
+
+#. crm.hr.stunden_import
+msgctxt "crm.hr.stunden_import"
+msgid "Stunden-Import"
+msgstr "Stunden-Import"
+
+#. crm.hr.stunden_importieren
+msgctxt "crm.hr.stunden_importieren"
+msgid "Stunden importieren"
+msgstr "Stunden importieren"
+
+#. crm.hr.summe
+msgctxt "crm.hr.summe"
+msgid "Summe"
+msgstr "Summe"
+
+#. crm.hr.summe_2
+msgctxt "crm.hr.summe_2"
+msgid "Summe €"
+msgstr "Summe €"
+
+#. crm.hr.summe_soll
+msgctxt "crm.hr.summe_soll"
+msgid "Summe Soll:"
+msgstr "Summe Soll:"
+
+#. crm.hr.sv
+msgctxt "crm.hr.sv"
+msgid "SV"
+msgstr "SV"
+
+#. crm.hr.sv_ag
+msgctxt "crm.hr.sv_ag"
+msgid "SV-AG"
+msgstr "SV-AG"
+
+#. crm.hr.sv_an
+msgctxt "crm.hr.sv_an"
+msgid "SV-AN"
+msgstr "SV-AN"
+
+#. crm.hr.sv_nr
+msgctxt "crm.hr.sv_nr"
+msgid "SV-Nr."
+msgstr "SV-Nr."
+
+#. crm.hr.sv_pflichtig
+msgctxt "crm.hr.sv_pflichtig"
+msgid "SV-pflichtig"
+msgstr "SV-pflichtig"
+
+#. crm.hr.sv_portal
+msgctxt "crm.hr.sv_portal"
+msgid "SV-Portal"
+msgstr "SV-Portal"
+
+#. crm.hr.sv_portal_auswertungen
+msgctxt "crm.hr.sv_portal_auswertungen"
+msgid "SV-Portal / Auswertungen"
+msgstr "SV-Portal / Auswertungen"
+
+#. crm.hr.sv_portal_vorbereitung
+msgctxt "crm.hr.sv_portal_vorbereitung"
+msgid "SV-Portal-Vorbereitung"
+msgstr "SV-Portal-Vorbereitung"
+
+#. crm.hr.system_code_nicht_aenderbar
+msgctxt "crm.hr.system_code_nicht_aenderbar"
+msgid "System-Code nicht änderbar."
+msgstr "System-Code nicht änderbar."
+
+#. crm.hr.tab_fenster_im_blick_behalten_bei_wechsel_pausiert_die_zaehlung
+msgctxt "crm.hr.tab_fenster_im_blick_behalten_bei_wechsel_pausiert_die_zaehlung"
+msgid "Tab/Fenster im Blick behalten — bei Wechsel pausiert die Zählung."
+msgstr "Tab/Fenster im Blick behalten — bei Wechsel pausiert die Zählung."
+
+#. crm.hr.tabellensatz_abgeloest_deaktiviert
+msgctxt "crm.hr.tabellensatz_abgeloest_deaktiviert"
+msgid "Tabellensatz abgelöst (deaktiviert)."
+msgstr "Tabellensatz abgelöst (deaktiviert)."
+
+#. crm.hr.tag
+msgctxt "crm.hr.tag"
+msgid "Tag"
+msgstr "Tag"
+
+#. crm.hr.tage
+msgctxt "crm.hr.tage"
+msgid "Tage"
+msgstr "Tage"
+
+#. crm.hr.tageskosten
+msgctxt "crm.hr.tageskosten"
+msgid "Tageskosten"
+msgstr "Tageskosten"
+
+#. crm.hr.tarif
+msgctxt "crm.hr.tarif"
+msgid "Tarif"
+msgstr "Tarif"
+
+#. crm.hr.tatsaechliche_netto_arbeitszeit
+msgctxt "crm.hr.tatsaechliche_netto_arbeitszeit"
+msgid "Tatsächliche Netto-Arbeitszeit"
+msgstr "Tatsächliche Netto-Arbeitszeit"
+
+#. crm.hr.team
+msgctxt "crm.hr.team"
+msgid "Team"
+msgstr "Team"
+
+#. crm.hr.team_anzeigen
+msgctxt "crm.hr.team_anzeigen"
+msgid "Team anzeigen"
+msgstr "Team anzeigen"
+
+#. crm.hr.team_bearbeiten
+msgctxt "crm.hr.team_bearbeiten"
+msgid "Team bearbeiten"
+msgstr "Team bearbeiten"
+
+#. crm.hr.team_geloescht
+msgctxt "crm.hr.team_geloescht"
+msgid "Team gelöscht."
+msgstr "Team gelöscht."
+
+#. crm.hr.team_gespeichert_mitglieder_sind_am_kontakt_verknuepft
+msgctxt "crm.hr.team_gespeichert_mitglieder_sind_am_kontakt_verknuepft"
+msgid "Team gespeichert. Mitglieder sind am Kontakt verknüpft."
+msgstr "Team gespeichert. Mitglieder sind am Kontakt verknüpft."
+
+#. crm.hr.team_heute
+msgctxt "crm.hr.team_heute"
+msgid "Team heute"
+msgstr "Team heute"
+
+#. crm.hr.team_kalender_genehmigt
+msgctxt "crm.hr.team_kalender_genehmigt"
+msgid "Team-Kalender (genehmigt)"
+msgstr "Team-Kalender (genehmigt)"
+
+#. crm.hr.team_nicht_gefunden
+msgctxt "crm.hr.team_nicht_gefunden"
+msgid "Team nicht gefunden."
+msgstr "Team nicht gefunden."
+
+#. crm.hr.teamleitung
+msgctxt "crm.hr.teamleitung"
+msgid "Teamleitung"
+msgstr "Teamleitung"
+
+#. crm.hr.teams
+msgctxt "crm.hr.teams"
+msgid "Teams"
+msgstr "Teams"
+
+#. crm.hr.teams_je_abteilung_mitglieder_und_inventar_fahrzeuge_geraete
+msgctxt "crm.hr.teams_je_abteilung_mitglieder_und_inventar_fahrzeuge_geraete"
+msgid "Teams je Abteilung — Mitglieder und Inventar (Fahrzeuge, Geräte)."
+msgstr "Teams je Abteilung — Mitglieder und Inventar (Fahrzeuge, Geräte)."
+
+#. crm.hr.telefon
+msgctxt "crm.hr.telefon"
+msgid "Telefon"
+msgstr "Telefon"
+
+#. crm.hr.termin_bearbeiten
+msgctxt "crm.hr.termin_bearbeiten"
+msgid "Termin bearbeiten"
+msgstr "Termin bearbeiten"
+
+#. crm.hr.termin_gespeichert
+msgctxt "crm.hr.termin_gespeichert"
+msgid "Termin gespeichert."
+msgstr "Termin gespeichert."
+
+#. crm.hr.terminkalender
+msgctxt "crm.hr.terminkalender"
+msgid "Terminkalender"
+msgstr "Terminkalender"
+
+#. crm.hr.test
+msgctxt "crm.hr.test"
+msgid "Test"
+msgstr "Test"
+
+#. crm.hr.test_payload_lsta_geprueft
+msgctxt "crm.hr.test_payload_lsta_geprueft"
+msgid "Test-Payload LStA geprüft"
+msgstr "Test-Payload LStA geprüft"
+
+#. crm.hr.test_payload_speichern
+msgctxt "crm.hr.test_payload_speichern"
+msgid "Test-Payload speichern"
+msgstr "Test-Payload speichern"
+
+#. crm.hr.testdatei_erzeugen
+msgctxt "crm.hr.testdatei_erzeugen"
+msgid "Testdatei erzeugen"
+msgstr "Testdatei erzeugen"
+
+#. crm.hr.text
+msgctxt "crm.hr.text"
+msgid "Text"
+msgstr "Text"
+
+#. crm.hr.text_html
+msgctxt "crm.hr.text_html"
+msgid "Text (HTML)"
+msgstr "Text (HTML)"
+
+#. crm.hr.titel
+msgctxt "crm.hr.titel"
+msgid "Titel"
+msgstr "Titel"
+
+#. crm.hr.titel_2
+msgctxt "crm.hr.titel_2"
+msgid "Titel *"
+msgstr "Titel *"
+
+#. crm.hr.total
+msgctxt "crm.hr.total"
+msgid "TOTAL"
+msgstr "TOTAL"
+
+#. crm.hr.tx
+msgctxt "crm.hr.tx"
+msgid "Tx"
+msgstr "Tx"
+
+#. crm.hr.typ
+msgctxt "crm.hr.typ"
+msgid "Typ"
+msgstr "Typ"
+
+#. crm.hr.u1
+msgctxt "crm.hr.u1"
+msgid "U1"
+msgstr "U1"
+
+#. crm.hr.u2
+msgctxt "crm.hr.u2"
+msgid "U2"
+msgstr "U2"
+
+#. crm.hr.u3
+msgctxt "crm.hr.u3"
+msgid "U3"
+msgstr "U3"
+
+#. crm.hr.ueberspringen_bestehende_daten_behalten
+msgctxt "crm.hr.ueberspringen_bestehende_daten_behalten"
+msgid "Überspringen (bestehende Daten behalten)"
+msgstr "Überspringen (bestehende Daten behalten)"
+
+#. crm.hr.ueberstunden
+msgctxt "crm.hr.ueberstunden"
+msgid "Überstunden:"
+msgstr "Überstunden:"
+
+#. crm.hr.ueberstunden_abbauen
+msgctxt "crm.hr.ueberstunden_abbauen"
+msgid "Überstunden abbauen"
+msgstr "Überstunden abbauen"
+
+#. crm.hr.ueberstunden_monat_ist_soll_wenn_positiv
+msgctxt "crm.hr.ueberstunden_monat_ist_soll_wenn_positiv"
+msgid "Überstunden Monat (Ist − Soll, wenn positiv)"
+msgstr "Überstunden Monat (Ist − Soll, wenn positiv)"
+
+#. crm.hr.ueberstunden_saldo
+msgctxt "crm.hr.ueberstunden_saldo"
+msgid "Überstunden-Saldo:"
+msgstr "Überstunden-Saldo:"
+
+#. crm.hr.ueberstundenabbau
+msgctxt "crm.hr.ueberstundenabbau"
+msgid "Überstundenabbau"
+msgstr "Überstundenabbau"
+
+#. crm.hr.uebertrag
+msgctxt "crm.hr.uebertrag"
+msgid "Übertrag"
+msgstr "Übertrag"
+
+#. crm.hr.uestd
+msgctxt "crm.hr.uestd"
+msgid "ÜStd"
+msgstr "ÜStd"
+
+#. crm.hr.uestd_2
+msgctxt "crm.hr.uestd_2"
+msgid "ÜStd €"
+msgstr "ÜStd €"
+
+#. crm.hr.uestd_h
+msgctxt "crm.hr.uestd_h"
+msgid "ÜStd h"
+msgstr "ÜStd h"
+
+#. crm.hr.unbekannte_keys_werden_abgelehnt_allowlist
+msgctxt "crm.hr.unbekannte_keys_werden_abgelehnt_allowlist"
+msgid ". Unbekannte Keys werden abgelehnt (Allowlist)."
+msgstr ". Unbekannte Keys werden abgelehnt (Allowlist)."
+
+#. crm.hr.unbezahlter_urlaub
+msgctxt "crm.hr.unbezahlter_urlaub"
+msgid "Unbezahlter Urlaub"
+msgstr "Unbezahlter Urlaub"
+
+#. crm.hr.unga1_4ltiges_formular
+msgctxt "crm.hr.unga1_4ltiges_formular"
+msgid "UngÃ¼ltiges Formular."
+msgstr "UngÃ¼ltiges Formular."
+
+#. crm.hr.unga1_4ltiges_formular_csrf
+msgctxt "crm.hr.unga1_4ltiges_formular_csrf"
+msgid "UngÃ¼ltiges Formular (CSRF)."
+msgstr "UngÃ¼ltiges Formular (CSRF)."
+
+#. crm.hr.ungueltiges_formular
+msgctxt "crm.hr.ungueltiges_formular"
+msgid "Ungültiges Formular."
+msgstr "Ungültiges Formular."
+
+#. crm.hr.ungueltiges_formular_csrf
+msgctxt "crm.hr.ungueltiges_formular_csrf"
+msgid "Ungültiges Formular (CSRF)."
+msgstr "Ungültiges Formular (CSRF)."
+
+#. crm.hr.unter_schwelle
+msgctxt "crm.hr.unter_schwelle"
+msgid "unter Schwelle"
+msgstr "unter Schwelle"
+
+#. crm.hr.unterlagen
+msgctxt "crm.hr.unterlagen"
+msgid "Unterlagen"
+msgstr "Unterlagen"
+
+#. crm.hr.untertitel_vtt_optional
+msgctxt "crm.hr.untertitel_vtt_optional"
+msgid "Untertitel (VTT, optional)"
+msgstr "Untertitel (VTT, optional)"
+
+#. crm.hr.urlaub
+msgctxt "crm.hr.urlaub"
+msgid "Urlaub"
+msgstr "Urlaub"
+
+#. crm.hr.urlaub_2
+msgctxt "crm.hr.urlaub_2"
+msgid "Urlaub €"
+msgstr "Urlaub €"
+
+#. crm.hr.urlaub_beantragen
+msgctxt "crm.hr.urlaub_beantragen"
+msgid "Urlaub beantragen"
+msgstr "Urlaub beantragen"
+
+#. crm.hr.urlaubsanspruch_gespeichert
+msgctxt "crm.hr.urlaubsanspruch_gespeichert"
+msgid "Urlaubsanspruch gespeichert."
+msgstr "Urlaubsanspruch gespeichert."
+
+#. crm.hr.verlauf
+msgctxt "crm.hr.verlauf"
+msgid "Verlauf"
+msgstr "Verlauf"
+
+#. crm.hr.verlauf_anzeigen_export
+msgctxt "crm.hr.verlauf_anzeigen_export"
+msgid "Verlauf Anzeigen-Export"
+msgstr "Verlauf Anzeigen-Export"
+
+#. crm.hr.veroeffentlicht
+msgctxt "crm.hr.veroeffentlicht"
+msgid "Veröffentlicht"
+msgstr "Veröffentlicht"
+
+#. crm.hr.veroeffentlicht_2
+msgctxt "crm.hr.veroeffentlicht_2"
+msgid "veröffentlicht"
+msgstr "veröffentlicht"
+
+#. crm.hr.version
+msgctxt "crm.hr.version"
+msgid "Version"
+msgstr "Version"
+
+#. crm.hr.vertragsvorlage
+msgctxt "crm.hr.vertragsvorlage"
+msgid "Vertragsvorlage"
+msgstr "Vertragsvorlage"
+
+#. crm.hr.vertragsvorlagen
+msgctxt "crm.hr.vertragsvorlagen"
+msgid "Vertragsvorlagen"
+msgstr "Vertragsvorlagen"
+
+#. crm.hr.verwaltung
+msgctxt "crm.hr.verwaltung"
+msgid "Verwaltung"
+msgstr "Verwaltung"
+
+#. crm.hr.video_aktualisieren
+msgctxt "crm.hr.video_aktualisieren"
+msgid "Video aktualisieren"
+msgstr "Video aktualisieren"
+
+#. crm.hr.video_auf_youtube_geloescht
+msgctxt "crm.hr.video_auf_youtube_geloescht"
+msgid "Video auf YouTube gelöscht."
+msgstr "Video auf YouTube gelöscht."
+
+#. crm.hr.video_bibliothek
+msgctxt "crm.hr.video_bibliothek"
+msgid "Video-Bibliothek"
+msgstr "Video-Bibliothek"
+
+#. crm.hr.video_folgt
+msgctxt "crm.hr.video_folgt"
+msgid "Video folgt."
+msgstr "Video folgt."
+
+#. crm.hr.video_hochgeladen
+msgctxt "crm.hr.video_hochgeladen"
+msgid "Video hochgeladen."
+msgstr "Video hochgeladen."
+
+#. crm.hr.video_hochladen
+msgctxt "crm.hr.video_hochladen"
+msgid "Video hochladen"
+msgstr "Video hochladen"
+
+#. crm.hr.video_in_bibliothek_gespeichert
+msgctxt "crm.hr.video_in_bibliothek_gespeichert"
+msgid "Video in Bibliothek gespeichert."
+msgstr "Video in Bibliothek gespeichert."
+
+#. crm.hr.video_lokal_geloescht
+msgctxt "crm.hr.video_lokal_geloescht"
+msgid "Video lokal gelöscht."
+msgstr "Video lokal gelöscht."
+
+#. crm.hr.video_nicht_gefunden
+msgctxt "crm.hr.video_nicht_gefunden"
+msgid "Video nicht gefunden."
+msgstr "Video nicht gefunden."
+
+#. crm.hr.video_oder_kurs_nicht_gefunden
+msgctxt "crm.hr.video_oder_kurs_nicht_gefunden"
+msgid "Video oder Kurs nicht gefunden."
+msgstr "Video oder Kurs nicht gefunden."
+
+#. crm.hr.videos
+msgctxt "crm.hr.videos"
+msgid "Videos"
+msgstr "Videos"
+
+#. crm.hr.videos_ansehen
+msgctxt "crm.hr.videos_ansehen"
+msgid "Videos ansehen"
+msgstr "Videos ansehen"
+
+#. crm.hr.videos_fuer_diesen_kurs_mehrfachauswahl
+msgctxt "crm.hr.videos_fuer_diesen_kurs_mehrfachauswahl"
+msgid "Videos für diesen Kurs (Mehrfachauswahl)"
+msgstr "Videos für diesen Kurs (Mehrfachauswahl)"
+
+#. crm.hr.videos_pro_abteilung_hochladen_beim_kurs_legen_sie_fest_welche_videos_
+msgctxt "crm.hr.videos_pro_abteilung_hochladen_beim_kurs_legen_sie_fest_welche_videos_"
+msgid "Videos pro Abteilung hochladen. Beim Kurs legen Sie fest, welche Videos dazugehören (Mehrfachauswahl)."
+msgstr "Videos pro Abteilung hochladen. Beim Kurs legen Sie fest, welche Videos dazugehören (Mehrfachauswahl)."
+
+#. crm.hr.von
+msgctxt "crm.hr.von"
+msgid "Von"
+msgstr "Von"
+
+#. crm.hr.vorgaenger
+msgctxt "crm.hr.vorgaenger"
+msgid "Vorgänger"
+msgstr "Vorgänger"
+
+#. crm.hr.vorhandene_saetze
+msgctxt "crm.hr.vorhandene_saetze"
+msgid "Vorhandene Sätze"
+msgstr "Vorhandene Sätze"
+
+#. crm.hr.vorlage_bearbeiten
+msgctxt "crm.hr.vorlage_bearbeiten"
+msgid "Vorlage bearbeiten"
+msgstr "Vorlage bearbeiten"
+
+#. crm.hr.vorlage_geloescht
+msgctxt "crm.hr.vorlage_geloescht"
+msgid "Vorlage gelöscht."
+msgstr "Vorlage gelöscht."
+
+#. crm.hr.vorlage_nicht_gefunden
+msgctxt "crm.hr.vorlage_nicht_gefunden"
+msgid "Vorlage nicht gefunden."
+msgstr "Vorlage nicht gefunden."
+
+#. crm.hr.vorlagen
+msgctxt "crm.hr.vorlagen"
+msgid "Vorlagen"
+msgstr "Vorlagen"
+
+#. crm.hr.vorlagen_anlegen
+msgctxt "crm.hr.vorlagen_anlegen"
+msgid "Vorlagen anlegen"
+msgstr "Vorlagen anlegen"
+
+#. crm.hr.vorname
+msgctxt "crm.hr.vorname"
+msgid "Vorname *"
+msgstr "Vorname *"
+
+#. crm.hr.vorschau_anzeigen
+msgctxt "crm.hr.vorschau_anzeigen"
+msgid "Vorschau anzeigen"
+msgstr "Vorschau anzeigen"
+
+#. crm.hr.vorschau_gespeichert
+msgctxt "crm.hr.vorschau_gespeichert"
+msgid "Vorschau (gespeichert)"
+msgstr "Vorschau (gespeichert)"
+
+#. crm.hr.vorschau_moeglich_verbindliche_uebernahme_erst_nach_sperre
+msgctxt "crm.hr.vorschau_moeglich_verbindliche_uebernahme_erst_nach_sperre"
+msgid "Vorschau möglich — verbindliche Übernahme erst nach Sperre."
+msgstr "Vorschau möglich — verbindliche Übernahme erst nach Sperre."
+
+#. crm.hr.vorschau_pdf
+msgctxt "crm.hr.vorschau_pdf"
+msgid "Vorschau-PDF"
+msgstr "Vorschau-PDF"
+
+#. crm.hr.vorschlag_mit_steuerberater_pruefen
+msgctxt "crm.hr.vorschlag_mit_steuerberater_pruefen"
+msgid "Vorschlag, mit Steuerberater prüfen."
+msgstr "Vorschlag, mit Steuerberater prüfen."
+
+#. crm.hr.waehlen
+msgctxt "crm.hr.waehlen"
+msgid "— wählen —"
+msgstr "— wählen —"
+
+#. crm.hr.wenn_fuer_den_tag_schon_stempelzeiten_existieren
+msgctxt "crm.hr.wenn_fuer_den_tag_schon_stempelzeiten_existieren"
+msgid "Wenn für den Tag schon Stempelzeiten existieren"
+msgstr "Wenn für den Tag schon Stempelzeiten existieren"
+
+#. crm.hr.werktage_mo_fr_ohne_feiertage_halbe_tage_moeglich
+msgctxt "crm.hr.werktage_mo_fr_ohne_feiertage_halbe_tage_moeglich"
+msgid "Werktage Mo–Fr (ohne Feiertage). Halbe Tage möglich."
+msgstr "Werktage Mo–Fr (ohne Feiertage). Halbe Tage möglich."
+
+#. crm.hr.wert
+msgctxt "crm.hr.wert"
+msgid "Wert"
+msgstr "Wert"
+
+#. crm.hr.wiederholen
+msgctxt "crm.hr.wiederholen"
+msgid "Wiederholen"
+msgstr "Wiederholen"
+
+#. crm.hr.wird_aus_dem_titel_erzeugt
+msgctxt "crm.hr.wird_aus_dem_titel_erzeugt"
+msgid "wird aus dem Titel erzeugt"
+msgstr "wird aus dem Titel erzeugt"
+
+#. crm.hr.wird_sofort_als_genehmigt_gespeichert_hr_erfassung_nachweis_upload_bei
+msgctxt "crm.hr.wird_sofort_als_genehmigt_gespeichert_hr_erfassung_nachweis_upload_bei"
+msgid "Wird sofort als genehmigt gespeichert (HR-Erfassung). Nachweis-Upload bei Krankheit und Sonderurlaub. Überstundenabbau schreibt Soll-Stunden vom Zeitkonto ab und gutschreibt sie als Ist."
+msgstr "Wird sofort als genehmigt gespeichert (HR-Erfassung). Nachweis-Upload bei Krankheit und Sonderurlaub. Überstundenabbau schreibt Soll-Stunden vom Zeitkonto ab und gutschreibt sie als Ist."
+
+#. crm.hr.woche_beliebiges_datum
+msgctxt "crm.hr.woche_beliebiges_datum"
+msgid "Woche (beliebiges Datum)"
+msgstr "Woche (beliebiges Datum)"
+
+#. crm.hr.woche_speichern
+msgctxt "crm.hr.woche_speichern"
+msgid "Woche speichern"
+msgstr "Woche speichern"
+
+#. crm.hr.xing
+msgctxt "crm.hr.xing"
+msgid "Xing"
+msgstr "Xing"
+
+#. crm.hr.xing_einrichten
+msgctxt "crm.hr.xing_einrichten"
+msgid "Xing einrichten"
+msgstr "Xing einrichten"
+
+#. crm.hr.xing_status
+msgctxt "crm.hr.xing_status"
+msgid "Xing-Status"
+msgstr "Xing-Status"
+
+#. crm.hr.youtube_metadaten_aktualisiert
+msgctxt "crm.hr.youtube_metadaten_aktualisiert"
+msgid "YouTube-Metadaten aktualisiert."
+msgstr "YouTube-Metadaten aktualisiert."
+
+#. crm.hr.z_b_15_oder_30
+msgctxt "crm.hr.z_b_15_oder_30"
+msgid "z. B. 15 oder -30"
+msgstr "z. B. 15 oder -30"
+
+#. crm.hr.z_b_custom_allowance
+msgctxt "crm.hr.z_b_custom_allowance"
+msgid "z. B. CUSTOM_ALLOWANCE"
+msgstr "z. B. CUSTOM_ALLOWANCE"
+
+#. crm.hr.z_b_erholung_familienurlaub
+msgctxt "crm.hr.z_b_erholung_familienurlaub"
+msgid "z. B. Erholung / Familienurlaub"
+msgstr "z. B. Erholung / Familienurlaub"
+
+#. crm.hr.z_b_erkrankung
+msgctxt "crm.hr.z_b_erkrankung"
+msgid "z. B. Erkrankung"
+msgstr "z. B. Erkrankung"
+
+#. crm.hr.z_b_frueh
+msgctxt "crm.hr.z_b_frueh"
+msgid "z. B. Früh"
+msgstr "z. B. Früh"
+
+#. crm.hr.z_b_medical_certificates_0_oder_aktennotiz
+msgctxt "crm.hr.z_b_medical_certificates_0_oder_aktennotiz"
+msgid "z. B. medical_certificates:0 oder Aktennotiz"
+msgstr "z. B. medical_certificates:0 oder Aktennotiz"
+
+#. crm.hr.z_b_monat_uebernommen_nach_pruefung
+msgctxt "crm.hr.z_b_monat_uebernommen_nach_pruefung"
+msgid "z. B. Monat übernommen nach Prüfung"
+msgstr "z. B. Monat übernommen nach Prüfung"
+
+#. crm.hr.z_b_nettoauszahlung_nach_sperre_geprueft
+msgctxt "crm.hr.z_b_nettoauszahlung_nach_sperre_geprueft"
+msgid "z. B. Nettoauszahlung nach Sperre geprüft"
+msgstr "z. B. Nettoauszahlung nach Sperre geprüft"
+
+#. crm.hr.z_b_vergessen_auszustempeln_nachweis
+msgctxt "crm.hr.z_b_vergessen_auszustempeln_nachweis"
+msgid "z. B. vergessen auszustempeln, Nachweis …"
+msgstr "z. B. vergessen auszustempeln, Nachweis …"
+
+#. crm.hr.zeilen
+msgctxt "crm.hr.zeilen"
+msgid "Zeilen"
+msgstr "Zeilen"
+
+#. crm.hr.zeit
+msgctxt "crm.hr.zeit"
+msgid "Zeit"
+msgstr "Zeit"
+
+#. crm.hr.zeiterfassung
+msgctxt "crm.hr.zeiterfassung"
+msgid "Zeiterfassung"
+msgstr "Zeiterfassung"
+
+#. crm.hr.zeitkonto
+msgctxt "crm.hr.zeitkonto"
+msgid "Zeitkonto"
+msgstr "Zeitkonto"
+
+#. crm.hr.zeitkontoregelung
+msgctxt "crm.hr.zeitkontoregelung"
+msgid "Zeitkontoregelung"
+msgstr "Zeitkontoregelung"
+
+#. crm.hr.zeitkontoregelung_2
+msgctxt "crm.hr.zeitkontoregelung_2"
+msgid "Zeitkontoregelung:"
+msgstr "Zeitkontoregelung:"
+
+#. crm.hr.zeitraum
+msgctxt "crm.hr.zeitraum"
+msgid "Zeitraum"
+msgstr "Zeitraum"
+
+#. crm.hr.zertifikat
+msgctxt "crm.hr.zertifikat"
+msgid "Zertifikat"
+msgstr "Zertifikat"
+
+#. crm.hr.zugriffsmodus
+msgctxt "crm.hr.zugriffsmodus"
+msgid "Zugriffsmodus"
+msgstr "Zugriffsmodus"
+
+#. crm.hr.zum_monatslauf
+msgctxt "crm.hr.zum_monatslauf"
+msgid "Zum Monatslauf"
+msgstr "Zum Monatslauf"
+
+#. crm.hr.zum_nachlesen
+msgctxt "crm.hr.zum_nachlesen"
+msgid "Zum Nachlesen"
+msgstr "Zum Nachlesen"
+
+#. crm.hr.zur_liste
+msgctxt "crm.hr.zur_liste"
+msgid "Zur Liste"
+msgstr "Zur Liste"
+
+#. crm.hr.zur_manuellen_buchung
+msgctxt "crm.hr.zur_manuellen_buchung"
+msgid "Zur manuellen Buchung"
+msgstr "Zur manuellen Buchung"
+
+#. crm.hr.zurueck_auf_entwurf
+msgctxt "crm.hr.zurueck_auf_entwurf"
+msgid "Zurück auf Entwurf"
+msgstr "Zurück auf Entwurf"
+
+#. crm.hr.zurueck_zum_kurs
+msgctxt "crm.hr.zurueck_zum_kurs"
+msgid "Zurück zum Kurs"
+msgstr "Zurück zum Kurs"
+
+#. crm.hr.zurueck_zur_bibliothek
+msgctxt "crm.hr.zurueck_zur_bibliothek"
+msgid "Zurück zur Bibliothek"
+msgstr "Zurück zur Bibliothek"
+
+#. crm.hr.zurueck_zur_liste
+msgctxt "crm.hr.zurueck_zur_liste"
+msgid "Zurück zur Liste"
+msgstr "Zurück zur Liste"
+
+#. crm.hr.zurueckziehen
+msgctxt "crm.hr.zurueckziehen"
+msgid "Zurückziehen"
+msgstr "Zurückziehen"
+
+#. crm.hr.zuweisen
+msgctxt "crm.hr.zuweisen"
+msgid "Zuweisen"
+msgstr "Zuweisen"
+
 #. crm.kichel.ask
 msgctxt "crm.kichel.ask"
 msgid "Frage an Kichel"

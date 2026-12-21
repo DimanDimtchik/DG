@@ -20,19 +20,19 @@ $isSystem = $edit !== null && (int) ($edit['is_system'] ?? 0) === 1;
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Lohnarten</h1>
-      <p class="dg-lead">Standardkatalog (ohne Bau/Gastro). Kontenvorschläge sind Hinweise — keine automatische Buchung.</p>
+      <h1 class="dg-page-title"><?= HrUiText::e('Lohnarten') ?></h1>
+      <p class="dg-lead"><?= HrUiText::e('Standardkatalog (ohne Bau/Gastro). Kontenvorschläge sind Hinweise — keine automatische Buchung.') ?></p>
     </div>
     <div class="dg-toolbar">
       <?php if (RoleResolver::isAdmin($user ?? AuthService::user())) : ?>
-        <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('lohn')) ?>">AG-Stammdaten</a>
+        <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('lohn')) ?>"><?= HrUiText::e('AG-Stammdaten') ?></a>
       <?php endif; ?>
     </div>
   </header>
 
   <?php if ($canEditWage) : ?>
     <section class="dg-panel">
-      <h2 class="dg-subsection-title"><?= $editId > 0 ? 'Lohnart bearbeiten' : 'Neue Lohnart' ?></h2>
+      <h2 class="dg-subsection-title"><?= $editId > 0 ? HrUiText::e('Lohnart bearbeiten') : HrUiText::e('Neue Lohnart') ?></h2>
       <form method="post" action="/app?page=lohn-lohnarten" class="dg-form">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="wage_type_action" value="save">
@@ -41,22 +41,22 @@ $isSystem = $edit !== null && (int) ($edit['is_system'] ?? 0) === 1;
         <?php endif; ?>
         <div class="dg-form-grid">
           <label class="dg-field">
-            <span>Code</span>
+            <span><?= HrUiText::e('Code') ?></span>
             <input type="text" name="code" maxlength="32" required
                    value="<?= View::escape((string) ($edit['code'] ?? '')) ?>"
-                   placeholder="z. B. CUSTOM_ALLOWANCE"
+                   placeholder="<?= HrUiText::e('z. B. CUSTOM_ALLOWANCE') ?>"
                    <?= $isSystem ? ' readonly' : '' ?>>
             <?php if ($isSystem) : ?>
-              <small class="dg-field-hint">System-Code nicht änderbar.</small>
+              <small class="dg-field-hint"><?= HrUiText::e('System-Code nicht änderbar.') ?></small>
             <?php endif; ?>
           </label>
           <label class="dg-field">
-            <span>Bezeichnung</span>
+            <span><?= HrUiText::e('Bezeichnung') ?></span>
             <input type="text" name="label" maxlength="120" required
                    value="<?= View::escape((string) ($edit['label'] ?? '')) ?>">
           </label>
           <label class="dg-field">
-            <span>Kategorie</span>
+            <span><?= HrUiText::e('Kategorie') ?></span>
             <select name="category">
               <?php foreach ($categories as $ck => $cl) : ?>
                 <option value="<?= View::escape($ck) ?>"<?= (($edit['category'] ?? '') === $ck) ? ' selected' : '' ?>><?= View::escape($cl) ?></option>
@@ -64,7 +64,7 @@ $isSystem = $edit !== null && (int) ($edit['is_system'] ?? 0) === 1;
             </select>
           </label>
           <label class="dg-field">
-            <span>Einheit</span>
+            <span><?= HrUiText::e('Einheit') ?></span>
             <select name="unit">
               <?php foreach ($units as $uk => $ul) : ?>
                 <option value="<?= View::escape($uk) ?>"<?= (($edit['unit'] ?? 'amount') === $uk) ? ' selected' : '' ?>><?= View::escape($ul) ?></option>
@@ -72,36 +72,36 @@ $isSystem = $edit !== null && (int) ($edit['is_system'] ?? 0) === 1;
             </select>
           </label>
           <label class="dg-field">
-            <span>Richtung</span>
+            <span><?= HrUiText::e('Richtung') ?></span>
             <select name="direction">
-              <option value="earning"<?= (($edit['direction'] ?? 'earning') === 'earning') ? ' selected' : '' ?>>Bezug (earning)</option>
-              <option value="deduction"<?= (($edit['direction'] ?? '') === 'deduction') ? ' selected' : '' ?>>Abzug</option>
+              <option value="earning"<?= (($edit['direction'] ?? 'earning') === 'earning') ? ' selected' : '' ?>><?= HrUiText::e('Bezug (earning)') ?></option>
+              <option value="deduction"<?= (($edit['direction'] ?? '') === 'deduction') ? ' selected' : '' ?>><?= HrUiText::e('Abzug') ?></option>
             </select>
           </label>
           <label class="dg-field">
-            <span>Sortierung</span>
+            <span><?= HrUiText::e('Sortierung') ?></span>
             <input type="number" name="sort_order" value="<?= (int) ($edit['sort_order'] ?? 100) ?>">
           </label>
         </div>
-        <label class="dg-field dg-field--checkbox"><span><input type="checkbox" name="taxable" value="1"<?= ($edit === null || !empty($edit['taxable'])) ? ' checked' : '' ?>> Steuerpflichtig (LSt)</span></label>
-        <label class="dg-field dg-field--checkbox"><span><input type="checkbox" name="subject_to_sv" value="1"<?= ($edit === null || !empty($edit['subject_to_sv'])) ? ' checked' : '' ?>> SV-pflichtig</span></label>
-        <label class="dg-field dg-field--checkbox"><span><input type="checkbox" name="flat_tax_possible" value="1"<?= !empty($edit['flat_tax_possible']) ? ' checked' : '' ?>> Pauschalversteuerung möglich</span></label>
-        <label class="dg-field dg-field--checkbox"><span><input type="checkbox" name="increases_net" value="1"<?= ($edit === null || !isset($edit['increases_net']) || !empty($edit['increases_net'])) ? ' checked' : '' ?>> Erhöht Netto</span></label>
-        <label class="dg-field dg-field--checkbox"><span><input type="checkbox" name="is_active" value="1"<?= ($edit === null || !empty($edit['is_active'])) ? ' checked' : '' ?>> Aktiv</span></label>
+        <label class="dg-field dg-field--checkbox"><span><input type="checkbox" name="taxable" value="1"<?= ($edit === null || !empty($edit['taxable'])) ? ' checked' : '' ?>> <?= HrUiText::e('Steuerpflichtig (LSt)') ?></span></label>
+        <label class="dg-field dg-field--checkbox"><span><input type="checkbox" name="subject_to_sv" value="1"<?= ($edit === null || !empty($edit['subject_to_sv'])) ? ' checked' : '' ?>> <?= HrUiText::e('SV-pflichtig') ?></span></label>
+        <label class="dg-field dg-field--checkbox"><span><input type="checkbox" name="flat_tax_possible" value="1"<?= !empty($edit['flat_tax_possible']) ? ' checked' : '' ?>> <?= HrUiText::e('Pauschalversteuerung möglich') ?></span></label>
+        <label class="dg-field dg-field--checkbox"><span><input type="checkbox" name="increases_net" value="1"<?= ($edit === null || !isset($edit['increases_net']) || !empty($edit['increases_net'])) ? ' checked' : '' ?>> <?= HrUiText::e('Erhöht Netto') ?></span></label>
+        <label class="dg-field dg-field--checkbox"><span><input type="checkbox" name="is_active" value="1"<?= ($edit === null || !empty($edit['is_active'])) ? ' checked' : '' ?>> <?= HrUiText::e('Aktiv') ?></span></label>
         <div class="dg-form-grid">
-          <label class="dg-field"><span>SKR03 Aufwand (Hint)</span><input type="text" name="skr03_expense_hint" maxlength="16" value="<?= View::escape((string) ($edit['skr03_expense_hint'] ?? '')) ?>"></label>
-          <label class="dg-field"><span>SKR04 Aufwand (Hint)</span><input type="text" name="skr04_expense_hint" maxlength="16" value="<?= View::escape((string) ($edit['skr04_expense_hint'] ?? '')) ?>"></label>
-          <label class="dg-field"><span>SKR03 Verbindlichkeit</span><input type="text" name="skr03_liability_hint" maxlength="16" value="<?= View::escape((string) ($edit['skr03_liability_hint'] ?? '')) ?>"></label>
-          <label class="dg-field"><span>SKR04 Verbindlichkeit</span><input type="text" name="skr04_liability_hint" maxlength="16" value="<?= View::escape((string) ($edit['skr04_liability_hint'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= HrUiText::e('SKR03 Aufwand (Hint)') ?></span><input type="text" name="skr03_expense_hint" maxlength="16" value="<?= View::escape((string) ($edit['skr03_expense_hint'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= HrUiText::e('SKR04 Aufwand (Hint)') ?></span><input type="text" name="skr04_expense_hint" maxlength="16" value="<?= View::escape((string) ($edit['skr04_expense_hint'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= HrUiText::e('SKR03 Verbindlichkeit') ?></span><input type="text" name="skr03_liability_hint" maxlength="16" value="<?= View::escape((string) ($edit['skr03_liability_hint'] ?? '')) ?>"></label>
+          <label class="dg-field"><span><?= HrUiText::e('SKR04 Verbindlichkeit') ?></span><input type="text" name="skr04_liability_hint" maxlength="16" value="<?= View::escape((string) ($edit['skr04_liability_hint'] ?? '')) ?>"></label>
         </div>
         <label class="dg-field dg-field--wide">
-          <span>Notiz</span>
+          <span><?= HrUiText::e('Notiz') ?></span>
           <textarea name="notes" rows="2"><?= View::escape((string) ($edit['notes'] ?? '')) ?></textarea>
         </label>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary"><?= $editId > 0 ? 'Speichern' : 'Anlegen' ?></button>
+          <button type="submit" class="dg-button dg-button--primary"><?= $editId > 0 ? HrUiText::e('Speichern') : HrUiText::e('Anlegen') ?></button>
           <?php if ($editId > 0) : ?>
-            <a class="dg-button" href="/app?page=lohn-lohnarten">Abbrechen</a>
+            <a class="dg-button" href="/app?page=lohn-lohnarten"><?= HrUiText::e('Abbrechen') ?></a>
           <?php endif; ?>
         </div>
       </form>
@@ -111,20 +111,20 @@ $isSystem = $edit !== null && (int) ($edit['is_system'] ?? 0) === 1;
   <?php endif; ?>
 
   <section class="dg-panel">
-    <h2 class="dg-subsection-title">Katalog</h2>
+    <h2 class="dg-subsection-title"><?= HrUiText::e('Katalog') ?></h2>
     <?php if ($rows === []) : ?>
-      <p class="dg-muted">Keine Lohnarten — Migration 125 / Seed prüfen.</p>
+      <p class="dg-muted"><?= HrUiText::e('Keine Lohnarten — Migration 125 / Seed prüfen.') ?></p>
     <?php else : ?>
       <div class="dg-table-wrap">
         <table class="dg-table">
           <thead>
             <tr>
-              <th>Code</th>
-              <th>Bezeichnung</th>
-              <th>Kategorie</th>
-              <th>LSt</th>
-              <th>SV</th>
-              <th>Status</th>
+              <th><?= HrUiText::e('Code') ?></th>
+              <th><?= HrUiText::e('Bezeichnung') ?></th>
+              <th><?= HrUiText::e('Kategorie') ?></th>
+              <th><?= HrUiText::e('LSt') ?></th>
+              <th><?= HrUiText::e('SV') ?></th>
+              <th><?= HrUiText::e('Status') ?></th>
               <th></th>
             </tr>
           </thead>
@@ -140,13 +140,13 @@ $isSystem = $edit !== null && (int) ($edit['is_system'] ?? 0) === 1;
                 <td class="dg-table__actions">
                   <?php if ($canEditWage) : ?>
                     <div class="dg-table__actions-group">
-                      <a class="dg-button dg-button--small" href="/app?page=lohn-lohnarten&amp;edit=<?= (int) ($row['id'] ?? 0) ?>">Bearbeiten</a>
+                      <a class="dg-button dg-button--small" href="/app?page=lohn-lohnarten&amp;edit=<?= (int) ($row['id'] ?? 0) ?>"><?= HrUiText::e('Bearbeiten') ?></a>
                       <?php if (!empty($row['is_active'])) : ?>
                         <form method="post" action="/app?page=lohn-lohnarten" onsubmit="return confirm('Deaktivieren bzw. löschen?');">
                           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                           <input type="hidden" name="wage_type_action" value="deactivate">
                           <input type="hidden" name="id" value="<?= (int) ($row['id'] ?? 0) ?>">
-                          <button type="submit" class="dg-button dg-button--small">Deaktivieren</button>
+                          <button type="submit" class="dg-button dg-button--small"><?= HrUiText::e('Deaktivieren') ?></button>
                         </form>
                       <?php endif; ?>
                     </div>

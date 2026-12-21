@@ -38,15 +38,15 @@ $base = '/app?page=lohn-auswertungen&month=' . rawurlencode($month)
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">SV-Portal / Auswertungen</h1>
+      <h1 class="dg-page-title"><?= HrUiText::e('SV-Portal / Auswertungen') ?></h1>
       <p class="dg-lead">
         Kontrolllisten für das manuelle SV-Meldeportal (Beitragsnachweis-Vorbereitung + Stammkontrolle).
         Kein ITSG-Versand, keine DEÜV-XML. SV-Beiträge nicht über Lohn-SEPA.
       </p>
     </div>
     <div class="dg-toolbar">
-      <a class="dg-button" href="/app?page=lohn-monatslauf&amp;month=<?= View::escape($month) ?>">Monatslauf</a>
-      <a class="dg-button" href="/app?page=lohn-lohnkonto">Lohnkonto</a>
+      <a class="dg-button" href="/app?page=lohn-monatslauf&amp;month=<?= View::escape($month) ?>"><?= HrUiText::e('Monatslauf') ?></a>
+      <a class="dg-button" href="/app?page=lohn-lohnkonto"><?= HrUiText::e('Lohnkonto') ?></a>
     </div>
   </header>
 
@@ -54,13 +54,13 @@ $base = '/app?page=lohn-auswertungen&month=' . rawurlencode($month)
     <form method="get" action="/app" class="dg-form dg-btn-row">
       <input type="hidden" name="page" value="lohn-auswertungen">
       <label class="dg-field">
-        <span>Monat</span>
+        <span><?= HrUiText::e('Monat') ?></span>
         <input type="month" name="month" value="<?= View::escape($month) ?>" required>
       </label>
       <label class="dg-field">
-        <span>Gesperrter Lauf</span>
+        <span><?= HrUiText::e('Gesperrter Lauf') ?></span>
         <select name="run">
-          <option value="">— wählen —</option>
+          <option value=""><?= HrUiText::e('— wählen —') ?></option>
           <?php foreach ($runs as $r) : ?>
             <?php
               $rid = (int) ($r['id'] ?? 0);
@@ -77,7 +77,7 @@ $base = '/app?page=lohn-auswertungen&month=' . rawurlencode($month)
           <?php endforeach; ?>
         </select>
       </label>
-      <button type="submit" class="dg-button dg-button--primary">Anzeigen</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Anzeigen') ?></button>
     </form>
   </section>
 
@@ -86,24 +86,24 @@ $base = '/app?page=lohn-auswertungen&month=' . rawurlencode($month)
   <?php endif; ?>
 
   <?php if ($runId <= 0) : ?>
-    <p class="dg-lead">Bitte Monat und gesperrten Lauf wählen (Status locked, nicht ersetzt).</p>
+    <p class="dg-lead"><?= HrUiText::e('Bitte Monat und gesperrten Lauf wählen (Status locked, nicht ersetzt).') ?></p>
   <?php else : ?>
     <p class="dg-field-hint">
       Lauf #<?= $runId ?> ·
       <?= View::escape(PayrollRunRepository::kindLabel((string) ($run['kind'] ?? ''))) ?> ·
       <?= View::escape(sprintf('%02d/%04d', (int) ($run['period_month'] ?? 0), (int) ($run['period_year'] ?? 0))) ?>
-      · <a href="/app?page=lohn-monatslauf&amp;month=<?= View::escape($month) ?>&amp;run=<?= $runId ?>">Zum Monatslauf</a>
+      · <a href="/app?page=lohn-monatslauf&amp;month=<?= View::escape($month) ?>&amp;run=<?= $runId ?>"><?= HrUiText::e('Zum Monatslauf') ?></a>
     </p>
 
     <nav class="dg-toolbar dg-mt-4 dg-mb-4">
-      <a class="dg-button<?= $tab === 'beitrag' ? ' dg-button--primary' : '' ?>" href="<?= View::escape($base) ?>&amp;tab=beitrag">Beitragsnachweis</a>
-      <a class="dg-button<?= $tab === 'stamm' ? ' dg-button--primary' : '' ?>" href="<?= View::escape($base) ?>&amp;tab=stamm">Stammkontrolle</a>
+      <a class="dg-button<?= $tab === 'beitrag' ? ' dg-button--primary' : '' ?>" href="<?= View::escape($base) ?>&amp;tab=beitrag"><?= HrUiText::e('Beitragsnachweis') ?></a>
+      <a class="dg-button<?= $tab === 'stamm' ? ' dg-button--primary' : '' ?>" href="<?= View::escape($base) ?>&amp;tab=stamm"><?= HrUiText::e('Stammkontrolle') ?></a>
     </nav>
 
     <div class="dg-toolbar dg-mb-4">
-      <a class="dg-button dg-button--primary" href="<?= View::escape($base) ?>&amp;tab=<?= View::escape($tab) ?>&amp;download=csv&amp;kind=<?= View::escape(PayrollSvPortalService::KIND_COMBINED) ?>">CSV kombiniert</a>
-      <a class="dg-button" href="<?= View::escape($base) ?>&amp;tab=beitrag&amp;download=csv&amp;kind=<?= View::escape(PayrollSvPortalService::KIND_BEITRAG) ?>">CSV Beitragsnachweis</a>
-      <a class="dg-button" href="<?= View::escape($base) ?>&amp;tab=stamm&amp;download=csv&amp;kind=<?= View::escape(PayrollSvPortalService::KIND_STAMM) ?>">CSV Stammkontrolle</a>
+      <a class="dg-button dg-button--primary" href="<?= View::escape($base) ?>&amp;tab=<?= View::escape($tab) ?>&amp;download=csv&amp;kind=<?= View::escape(PayrollSvPortalService::KIND_COMBINED) ?>"><?= HrUiText::e('CSV kombiniert') ?></a>
+      <a class="dg-button" href="<?= View::escape($base) ?>&amp;tab=beitrag&amp;download=csv&amp;kind=<?= View::escape(PayrollSvPortalService::KIND_BEITRAG) ?>"><?= HrUiText::e('CSV Beitragsnachweis') ?></a>
+      <a class="dg-button" href="<?= View::escape($base) ?>&amp;tab=stamm&amp;download=csv&amp;kind=<?= View::escape(PayrollSvPortalService::KIND_STAMM) ?>"><?= HrUiText::e('CSV Stammkontrolle') ?></a>
     </div>
 
     <?php if ($tab === 'beitrag' && $beitrag !== null) : ?>
@@ -113,7 +113,7 @@ $base = '/app?page=lohn-auswertungen&month=' . rawurlencode($month)
         $totals = is_array($beitrag['totals'] ?? null) ? $beitrag['totals'] : [];
       ?>
       <?php if (!empty($beitrag['blocked'])) : ?>
-        <div class="dg-flash dg-flash--warning">Storno-Run: keine Beitragsnachweis-Summen.</div>
+        <div class="dg-flash dg-flash--warning"><?= HrUiText::e('Storno-Run: keine Beitragsnachweis-Summen.') ?></div>
       <?php endif; ?>
       <?php if ($bw !== []) : ?>
         <div class="dg-flash dg-flash--warning">
@@ -124,10 +124,10 @@ $base = '/app?page=lohn-auswertungen&month=' . rawurlencode($month)
         <table class="dg-table dg-table--compact">
           <thead>
             <tr>
-              <th>KK-BN</th><th>KK</th><th class="dg-table__num">MA</th>
-              <th class="dg-table__num">KV</th><th class="dg-table__num">RV</th><th class="dg-table__num">AV</th><th class="dg-table__num">PV</th>
-              <th class="dg-table__num">SV-AN</th><th class="dg-table__num">SV-AG</th>
-              <th class="dg-table__num">U1</th><th class="dg-table__num">U2</th><th class="dg-table__num">U3</th><th class="dg-table__num">Flat</th>
+              <th><?= HrUiText::e('KK-BN') ?></th><th><?= HrUiText::e('KK') ?></th><th class="dg-table__num"><?= HrUiText::e('MA') ?></th>
+              <th class="dg-table__num"><?= HrUiText::e('KV') ?></th><th class="dg-table__num"><?= HrUiText::e('RV') ?></th><th class="dg-table__num"><?= HrUiText::e('AV') ?></th><th class="dg-table__num"><?= HrUiText::e('PV') ?></th>
+              <th class="dg-table__num"><?= HrUiText::e('SV-AN') ?></th><th class="dg-table__num"><?= HrUiText::e('SV-AG') ?></th>
+              <th class="dg-table__num"><?= HrUiText::e('U1') ?></th><th class="dg-table__num"><?= HrUiText::e('U2') ?></th><th class="dg-table__num"><?= HrUiText::e('U3') ?></th><th class="dg-table__num"><?= HrUiText::e('Flat') ?></th>
             </tr>
           </thead>
           <tbody>
@@ -150,7 +150,7 @@ $base = '/app?page=lohn-auswertungen&month=' . rawurlencode($month)
             <?php endforeach; ?>
             <?php if ($groups !== []) : ?>
               <tr>
-                <td><strong>TOTAL</strong></td>
+                <td><strong><?= HrUiText::e('TOTAL') ?></strong></td>
                 <td></td>
                 <td class="dg-table__num"><?= (int) ($totals['employee_count'] ?? 0) ?></td>
                 <td class="dg-table__num"><?= View::escape($money((float) ($totals['kv'] ?? 0))) ?></td>
@@ -169,7 +169,7 @@ $base = '/app?page=lohn-auswertungen&month=' . rawurlencode($month)
         </table>
       </div>
       <?php if ($groups === [] && empty($beitrag['blocked'])) : ?>
-        <p class="dg-lead">Keine ok-MA mit result_json.</p>
+        <p class="dg-lead"><?= HrUiText::e('Keine ok-MA mit result_json.') ?></p>
       <?php endif; ?>
     <?php endif; ?>
 
@@ -180,7 +180,7 @@ $base = '/app?page=lohn-auswertungen&month=' . rawurlencode($month)
       ?>
       <?php if ($sgaps !== []) : ?>
         <div class="dg-flash dg-flash--warning">
-          <strong>Lücken:</strong>
+          <strong><?= HrUiText::e('Lücken:') ?></strong>
           <ul><?php foreach ($sgaps as $g) : ?><li><?= View::escape((string) $g) ?></li><?php endforeach; ?></ul>
         </div>
       <?php endif; ?>
@@ -188,8 +188,8 @@ $base = '/app?page=lohn-auswertungen&month=' . rawurlencode($month)
         <table class="dg-table dg-table--compact">
           <thead>
             <tr>
-              <th>Ampel</th><th>MA</th><th>Art</th><th>Pers.-Gr.</th><th>Beitr.-Gr.</th>
-              <th>KK</th><th>KK-BN</th><th>SV-Nr.</th><th>Hinweis</th>
+              <th><?= HrUiText::e('Ampel') ?></th><th><?= HrUiText::e('MA') ?></th><th><?= HrUiText::e('Art') ?></th><th><?= HrUiText::e('Pers.-Gr.') ?></th><th><?= HrUiText::e('Beitr.-Gr.') ?></th>
+              <th><?= HrUiText::e('KK') ?></th><th><?= HrUiText::e('KK-BN') ?></th><th><?= HrUiText::e('SV-Nr.') ?></th><th><?= HrUiText::e('Hinweis') ?></th>
             </tr>
           </thead>
           <tbody>
@@ -218,12 +218,12 @@ $base = '/app?page=lohn-auswertungen&month=' . rawurlencode($month)
         </table>
       </div>
       <?php if ($srows === []) : ?>
-        <p class="dg-lead">Keine ok-MA.</p>
+        <p class="dg-lead"><?= HrUiText::e('Keine ok-MA.') ?></p>
       <?php endif; ?>
     <?php endif; ?>
 
     <details class="dg-panel dg-mt-4 dg-mb-4">
-      <summary><strong>Betriebsprüfer-Stichprobe</strong></summary>
+      <summary><strong><?= HrUiText::e('Betriebsprüfer-Stichprobe') ?></strong></summary>
       <ol>
         <?php foreach ($checklist as $item) : ?>
           <li><?= View::escape((string) $item) ?></li>
@@ -232,11 +232,11 @@ $base = '/app?page=lohn-auswertungen&month=' . rawurlencode($month)
     </details>
 
     <?php if ($exports !== []) : ?>
-      <h3 class="dg-subsection-title">Bisherige Exporte</h3>
+      <h3 class="dg-subsection-title"><?= HrUiText::e('Bisherige Exporte') ?></h3>
       <div class="dg-table-wrap">
         <table class="dg-table dg-table--compact">
           <thead>
-            <tr><th>ID</th><th>Zeit</th><th>Art</th><th>Datei</th></tr>
+            <tr><th><?= HrUiText::e('ID') ?></th><th><?= HrUiText::e('Zeit') ?></th><th><?= HrUiText::e('Art') ?></th><th><?= HrUiText::e('Datei') ?></th></tr>
           </thead>
           <tbody>
             <?php foreach ($exports as $ex) : ?>

@@ -12,7 +12,7 @@ $statusLabels = ContractTemplateRepository::statusLabels();
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Vertragsvorlagen</h1>
+      <h1 class="dg-page-title"><?= HrUiText::e('Vertragsvorlagen') ?></h1>
       <p class="dg-lead">
         Paragraphen und Anlagen für Arbeitsverträge bearbeiten.
         Speichern = Entwurf · Freigabe = neue Version · Vorschau mit Demo-Daten.
@@ -22,21 +22,21 @@ $statusLabels = ContractTemplateRepository::statusLabels();
   </header>
 
   <?php if (!$dbConnected) : ?>
-    <div class="dg-flash dg-flash--warning">Datenbank nicht verbunden.</div>
+    <div class="dg-flash dg-flash--warning"><?= HrUiText::e('Datenbank nicht verbunden.') ?></div>
   <?php elseif ($contractTemplates === []) : ?>
     <div class="dg-flash dg-flash--warning">
-      Noch keine Vorlagen — Migration 140 und Seed prüfen.
+      <?= HrUiText::e('Noch keine Vorlagen — Migration 140 und Seed prüfen.') ?>
     </div>
   <?php else : ?>
     <div class="dg-table-wrap">
       <table class="dg-table">
         <thead>
           <tr>
-            <th>Titel</th>
-            <th>Kennung</th>
-            <th>Status</th>
-            <th>Version</th>
-            <th>Aktualisiert</th>
+            <th><?= HrUiText::e('Titel') ?></th>
+            <th><?= HrUiText::e('Kennung') ?></th>
+            <th><?= HrUiText::e('Status') ?></th>
+            <th><?= HrUiText::e('Version') ?></th>
+            <th><?= HrUiText::e('Aktualisiert') ?></th>
             <th></th>
           </tr>
         </thead>
@@ -56,7 +56,7 @@ $statusLabels = ContractTemplateRepository::statusLabels();
               <td><?= View::escape($updatedLabel) ?></td>
               <td class="dg-table__actions">
                 <div class="dg-table__actions-group">
-                  <a class="dg-button dg-button--small" href="/app?page=hr-vertragsvorlage-form&amp;id=<?= $id ?>">Bearbeiten</a>
+                  <a class="dg-button dg-button--small" href="/app?page=hr-vertragsvorlage-form&amp;id=<?= $id ?>"><?= HrUiText::e('Bearbeiten') ?></a>
                 </div>
               </td>
             </tr>

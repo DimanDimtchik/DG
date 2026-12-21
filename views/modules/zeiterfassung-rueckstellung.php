@@ -39,13 +39,13 @@ $otOn = !empty($cfg['ot_enabled']);
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Rückstellungen</h1>
+      <h1 class="dg-page-title"><?= HrUiText::e('Rückstellungen') ?></h1>
       <p class="dg-lead">Vorschau Urlaub<?= $otOn ? '/Überstunden' : '' ?> · Buchung nur nach Bestätigung</p>
     </div>
     <div class="dg-toolbar">
-      <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('zeiterfassung')) ?>">Einstellungen</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-urlaub">Urlaub</a>
-      <a class="dg-button" href="/app?page=buchhaltung-manuelle-buchung&amp;year=<?= (int) $year ?>">Manuelle Buchung</a>
+      <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('zeiterfassung')) ?>"><?= HrUiText::e('Einstellungen') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-urlaub"><?= HrUiText::e('Urlaub') ?></a>
+      <a class="dg-button" href="/app?page=buchhaltung-manuelle-buchung&amp;year=<?= (int) $year ?>"><?= HrUiText::e('Manuelle Buchung') ?></a>
     </div>
   </header>
 
@@ -53,11 +53,11 @@ $otOn = !empty($cfg['ot_enabled']);
     <form method="get" action="/app" class="dg-form dg-form--inline">
       <input type="hidden" name="page" value="zeiterfassung-rueckstellung">
       <label class="dg-field">
-        <span class="dg-field-label">Jahr (Stichtag 31.12.)</span>
+        <span class="dg-field-label"><?= HrUiText::e('Jahr (Stichtag 31.12.)') ?></span>
         <input type="number" name="year" value="<?= (int) $year ?>" min="2000" max="2100" required>
       </label>
-      <button type="submit" class="dg-button">Berechnen</button>
-      <a class="dg-button" href="/app?page=zeiterfassung-rueckstellung&amp;year=<?= (int) $year ?>&amp;download=csv">CSV Prüfnachweis</a>
+      <button type="submit" class="dg-button"><?= HrUiText::e('Berechnen') ?></button>
+      <a class="dg-button" href="/app?page=zeiterfassung-rueckstellung&amp;year=<?= (int) $year ?>&amp;download=csv"><?= HrUiText::e('CSV Prüfnachweis') ?></a>
     </form>
     <p class="dg-field-hint">
       Formel: Resttage × Tageskostensatz × Sozialfaktor.
@@ -65,7 +65,7 @@ $otOn = !empty($cfg['ot_enabled']);
       (Divisor <?= View::escape((string) ($cfg['divisor'] ?? '')) ?>).
       Konten Urlaub: <?= View::escape((string) ($cfg['account_vacation_expense'] ?? '')) ?>
       / <?= View::escape((string) ($cfg['account_vacation_liability'] ?? '')) ?>
-      — <strong>Vorschlag, mit Steuerberater prüfen.</strong>
+      — <strong><?= HrUiText::e('Vorschlag, mit Steuerberater prüfen.') ?></strong>
     </p>
   </section>
 
@@ -76,14 +76,14 @@ $otOn = !empty($cfg['ot_enabled']);
   <?php if ($existingBatch > 0) : ?>
     <div class="dg-flash dg-flash--success">
       Für <?= (int) $year ?> bereits gebucht: Batch #<?= $existingBatch ?>.
-      <a href="/app?page=buchhaltung-manuelle-buchung&amp;year=<?= (int) $year ?>">Zur manuellen Buchung</a>
+      <a href="/app?page=buchhaltung-manuelle-buchung&amp;year=<?= (int) $year ?>"><?= HrUiText::e('Zur manuellen Buchung') ?></a>
     </div>
   <?php endif; ?>
 
   <section class="dg-panel">
     <h2 class="dg-subsection-title">Preview Stichtag <?= View::escape(View::formatDateLabel((string) ($preview['stichtag'] ?? ''))) ?></h2>
     <?php if ($rows === []) : ?>
-      <p class="dg-muted">Keine Mitarbeiter-Kontakte.</p>
+      <p class="dg-muted"><?= HrUiText::e('Keine Mitarbeiter-Kontakte.') ?></p>
     <?php else : ?>
       <?php
         View::partial('partials/list-per-page', [
@@ -97,15 +97,15 @@ $otOn = !empty($cfg['ot_enabled']);
         <table class="dg-table">
           <thead>
             <tr>
-              <th>Mitarbeiter</th>
-              <th class="dg-table__num">Rest Tage</th>
-              <th class="dg-table__num">Tageskosten</th>
-              <th class="dg-table__num">Urlaub €</th>
+              <th><?= HrUiText::e('Mitarbeiter') ?></th>
+              <th class="dg-table__num"><?= HrUiText::e('Rest Tage') ?></th>
+              <th class="dg-table__num"><?= HrUiText::e('Tageskosten') ?></th>
+              <th class="dg-table__num"><?= HrUiText::e('Urlaub €') ?></th>
               <?php if ($otOn) : ?>
-                <th class="dg-table__num">ÜStd h</th>
-                <th class="dg-table__num">ÜStd €</th>
+                <th class="dg-table__num"><?= HrUiText::e('ÜStd h') ?></th>
+                <th class="dg-table__num"><?= HrUiText::e('ÜStd €') ?></th>
               <?php endif; ?>
-              <th class="dg-table__num">Summe €</th>
+              <th class="dg-table__num"><?= HrUiText::e('Summe €') ?></th>
             </tr>
           </thead>
           <tbody>
@@ -125,7 +125,7 @@ $otOn = !empty($cfg['ot_enabled']);
           </tbody>
           <tfoot>
             <tr>
-              <th colspan="3">Summe</th>
+              <th colspan="3"><?= HrUiText::e('Summe') ?></th>
               <th class="dg-table__num"><?= View::escape(number_format((float) ($totals['vacation'] ?? 0), 2, ',', '')) ?></th>
               <?php if ($otOn) : ?>
                 <th></th>
@@ -151,7 +151,7 @@ $otOn = !empty($cfg['ot_enabled']);
 
   <?php if ($draft !== null && $existingBatch < 1) : ?>
     <section class="dg-panel">
-      <h2 class="dg-subsection-title">Buchungsentwurf</h2>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('Buchungsentwurf') ?></h2>
       <p>
         Stichtag <?= View::escape(View::formatDateLabel((string) ($draft['batch_date'] ?? ''))) ?> ·
         Urlaub <?= View::escape(number_format((float) ($draft['vacation_amount'] ?? 0), 2, ',', '')) ?> €
@@ -164,11 +164,11 @@ $otOn = !empty($cfg['ot_enabled']);
         <table class="dg-table">
           <thead>
             <tr>
-              <th>Konto</th>
-              <th>Seite</th>
-              <th class="dg-table__num">Betrag</th>
-              <th>Gegenkonto</th>
-              <th>Text</th>
+              <th><?= HrUiText::e('Konto') ?></th>
+              <th><?= HrUiText::e('Seite') ?></th>
+              <th class="dg-table__num"><?= HrUiText::e('Betrag') ?></th>
+              <th><?= HrUiText::e('Gegenkonto') ?></th>
+              <th><?= HrUiText::e('Text') ?></th>
             </tr>
           </thead>
           <tbody>
@@ -178,7 +178,7 @@ $otOn = !empty($cfg['ot_enabled']);
               } ?>
               <tr>
                 <td><?= View::escape((string) ($line['account_number'] ?? '')) ?></td>
-                <td><?= View::escape((string) ($line['side'] ?? '') === 'credit' ? 'Haben' : 'Soll') ?></td>
+                <td><?= View::escape((string) ($line['side'] ?? '') === 'credit' ? HrUiText::e('Haben') : HrUiText::e('Soll')) ?></td>
                 <td class="dg-table__num"><?= View::escape(number_format((float) ($line['amount'] ?? 0), 2, ',', '')) ?></td>
                 <td><?= View::escape((string) ($line['contra_account'] ?? '')) ?></td>
                 <td><?= View::escape((string) ($line['description'] ?? '')) ?></td>
@@ -196,16 +196,16 @@ $otOn = !empty($cfg['ot_enabled']);
           <label class="dg-field dg-field--checkbox">
             <span>
               <input type="checkbox" name="confirm_book" value="1" required>
-              Ich bestätige Betrag und Konten (Abstimmung mit Steuerberater). Keine stille Cron-Buchung.
+              <?= HrUiText::e('Ich bestätige Betrag und Konten (Abstimmung mit Steuerberater). Keine stille Cron-Buchung.') ?>
             </span>
           </label>
-          <button type="submit" class="dg-button dg-button--primary">Buchung bestätigen</button>
+          <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Buchung bestätigen') ?></button>
         </form>
       <?php else : ?>
-        <p class="dg-muted">Buchung erfordert Recht wie bei manuellen Journalbuchungen.</p>
+        <p class="dg-muted"><?= HrUiText::e('Buchung erfordert Recht wie bei manuellen Journalbuchungen.') ?></p>
       <?php endif; ?>
     </section>
   <?php elseif ($draft === null && $existingBatch < 1 && (float) ($totals['total'] ?? 0) <= 0) : ?>
-    <div class="dg-flash dg-flash--warning">Kein Buchungsentwurf — Summe 0 oder Konten unvollständig.</div>
+    <div class="dg-flash dg-flash--warning"><?= HrUiText::e('Kein Buchungsentwurf — Summe 0 oder Konten unvollständig.') ?></div>
   <?php endif; ?>
 </div>

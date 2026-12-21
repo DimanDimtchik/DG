@@ -21,10 +21,10 @@ $publishStatusLabels = JobPostingRepository::publishStatusOptions();
 
 CrmAppScreen::make(
     'hr-stellen',
-    'Stellen',
-    'Offene Stellen für die Bewerbungsseite verwalten.',
+    HrUiText::shown('Stellen'),
+    HrUiText::shown('Offene Stellen für die Bewerbungsseite verwalten.'),
     [
-        CrmAppSection::make('dg-hr-stellen-list', 'Stellen', static function () use (
+        CrmAppSection::make('dg-hr-stellen-list', HrUiText::shown('Stellen'), static function () use (
             $jobPostings,
             $jobTableSort,
             $statusLabels,
@@ -33,7 +33,7 @@ CrmAppScreen::make(
             $dbConnected
         ): void {
             if (!$dbConnected) {
-                echo '<div class="dg-flash dg-flash--warning">Datenbank nicht verbunden.</div>';
+                echo '<div class="dg-flash dg-flash--warning">' . HrUiText::e('Datenbank nicht verbunden.') . '</div>';
                 return;
             }
             $headers = [
@@ -52,23 +52,23 @@ CrmAppScreen::make(
               <th<?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
                 <a class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
                    href="<?= View::escape($jobTableSort->columnUrl($key)) ?>"
-                   title="Sortierung umschalten"><?= View::escape($label) ?></a>
+                   title="<?= HrUiText::e('Sortierung umschalten') ?>"><?= View::escape($label) ?></a>
               </th>
             <?php endforeach; ?>
-            <th>Xing</th>
-            <th>LinkedIn</th>
+            <th><?= HrUiText::e('Xing') ?></th>
+            <th><?= HrUiText::e('LinkedIn') ?></th>
             <?php $ariaApps = $jobTableSort->ariaSort('applications'); ?>
             <th class="dg-table__num"<?= $ariaApps !== null ? ' aria-sort="' . View::escape($ariaApps) . '"' : '' ?>>
               <a class="dg-table__sort<?= $ariaApps !== null ? ' is-active' : '' ?>"
                  href="<?= View::escape($jobTableSort->columnUrl('applications')) ?>"
-                 title="Sortierung umschalten">Bewerbungen</a>
+                 title="<?= HrUiText::e('Sortierung umschalten') ?>"><?= HrUiText::e('Bewerbungen') ?></a>
             </th>
             <th></th>
           </tr>
         </thead>
         <tbody>
           <?php if ($jobPostings === []) : ?>
-            <tr><td colspan="8" class="dg-table__empty">Noch keine Stellen angelegt.</td></tr>
+            <tr><td colspan="8" class="dg-table__empty"><?= HrUiText::e('Noch keine Stellen angelegt.') ?></td></tr>
           <?php else : ?>
             <?php foreach ($jobPostings as $row) : ?>
               <?php
@@ -94,7 +94,7 @@ CrmAppScreen::make(
                 <td class="dg-table__num"><?= (int) ($row['application_count'] ?? 0) ?></td>
                 <td class="dg-table__actions">
                   <div class="dg-table__actions-group">
-                    <a class="dg-button dg-button--small" href="/app?page=hr-stelle-form&amp;action=edit&amp;id=<?= $id ?>">Bearbeiten</a>
+                    <a class="dg-button dg-button--small" href="/app?page=hr-stelle-form&amp;action=edit&amp;id=<?= $id ?>"><?= HrUiText::e('Bearbeiten') ?></a>
                   </div>
                 </td>
               </tr>

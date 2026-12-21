@@ -36,7 +36,7 @@ foreach ($rows as $r) {
   <?php View::render('partials/flash', compact('flash')); ?>
   <?php if ($autoDl) : ?>
     <iframe
-      title="Lohn-Export Download"
+      title="<?= HrUiText::e('Lohn-Export Download') ?>"
       style="position:absolute;width:0;height:0;border:0;overflow:hidden"
       src="/app?page=zeiterfassung-lohnexport&amp;month=<?= View::escape($ym) ?>&amp;fetch_download=1"
     ></iframe>
@@ -44,18 +44,18 @@ foreach ($rows as $r) {
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Lohn-Export</h1>
-      <p class="dg-lead">CSV / DATEV / Lexoffice · Auszahlungsvorschlag aus Zeitkontoregelung</p>
+      <h1 class="dg-page-title"><?= HrUiText::e('Lohn-Export') ?></h1>
+      <p class="dg-lead"><?= HrUiText::e('CSV / DATEV / Lexoffice · Auszahlungsvorschlag aus Zeitkontoregelung') ?></p>
     </div>
     <div class="dg-toolbar">
-      <a class="dg-button" href="/app?page=zeiterfassung-monat">Monatsblatt</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-team">Team heute</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-stundenimport">Stunden-Import</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-konto">Zeitkonto</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-rueckstellung">Rückstellungen</a>
-      <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('zeiterfassung')) ?>">Zeitkontoregelung</a>
-      <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('kontenrahmen')) ?>">DATEV-Einstellungen</a>
-      <a class="dg-button" href="/app?page=kontakte">Kontaktakte (PDF)</a>
+      <a class="dg-button" href="/app?page=zeiterfassung-monat"><?= HrUiText::e('Monatsblatt') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-team"><?= HrUiText::e('Team heute') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-stundenimport"><?= HrUiText::e('Stunden-Import') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-konto"><?= HrUiText::e('Zeitkonto') ?></a>
+      <a class="dg-button" href="/app?page=zeiterfassung-rueckstellung"><?= HrUiText::e('Rückstellungen') ?></a>
+      <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('zeiterfassung')) ?>"><?= HrUiText::e('Zeitkontoregelung') ?></a>
+      <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('kontenrahmen')) ?>"><?= HrUiText::e('DATEV-Einstellungen') ?></a>
+      <a class="dg-button" href="/app?page=kontakte"><?= HrUiText::e('Kontaktakte (PDF)') ?></a>
     </div>
   </header>
 
@@ -63,33 +63,33 @@ foreach ($rows as $r) {
     <form method="get" action="/app" class="dg-form dg-form--inline">
       <input type="hidden" name="page" value="zeiterfassung-lohnexport">
       <label class="dg-field">
-        <span class="dg-field-label">Monat</span>
+        <span class="dg-field-label"><?= HrUiText::e('Monat') ?></span>
         <input type="month" name="month" value="<?= View::escape($ym) ?>" required>
       </label>
-      <button type="submit" class="dg-button">Anzeigen</button>
+      <button type="submit" class="dg-button"><?= HrUiText::e('Anzeigen') ?></button>
       <a class="dg-button" href="/app?page=zeiterfassung-lohnexport&amp;month=<?= View::escape($prev) ?>">←</a>
       <a class="dg-button" href="/app?page=zeiterfassung-lohnexport&amp;month=<?= View::escape($next) ?>">→</a>
-      <a class="dg-button" href="/app?page=zeiterfassung-lohnexport&amp;month=<?= View::escape($ym) ?>&amp;download=csv">CSV herunterladen</a>
+      <a class="dg-button" href="/app?page=zeiterfassung-lohnexport&amp;month=<?= View::escape($ym) ?>&amp;download=csv"><?= HrUiText::e('CSV herunterladen') ?></a>
       <?php if ($datevOk) : ?>
-        <a class="dg-button dg-button--primary" href="/app?page=zeiterfassung-lohnexport&amp;month=<?= View::escape($ym) ?>&amp;download=datev">DATEV Lohn-Zeiten</a>
+        <a class="dg-button dg-button--primary" href="/app?page=zeiterfassung-lohnexport&amp;month=<?= View::escape($ym) ?>&amp;download=datev"><?= HrUiText::e('DATEV Lohn-Zeiten') ?></a>
       <?php else : ?>
-        <span class="dg-button dg-button--primary" aria-disabled="true" title="Berater-/Mandantennummer setzen">DATEV Lohn-Zeiten</span>
+        <span class="dg-button dg-button--primary" aria-disabled="true" title="<?= HrUiText::e('Berater-/Mandantennummer setzen') ?>"><?= HrUiText::e('DATEV Lohn-Zeiten') ?></span>
       <?php endif; ?>
-      <a class="dg-button" href="/app?page=zeiterfassung-lohnexport&amp;month=<?= View::escape($ym) ?>&amp;download=lexoffice">Lexoffice Lohn-Zeiten</a>
+      <a class="dg-button" href="/app?page=zeiterfassung-lohnexport&amp;month=<?= View::escape($ym) ?>&amp;download=lexoffice"><?= HrUiText::e('Lexoffice Lohn-Zeiten') ?></a>
     </form>
     <p class="dg-field-hint">
       Berater-Nr.: <?= View::escape((string) ($datevCfg['consultant_number'] ?? '')) ?: '—' ?>
       · Mandanten-Nr.: <?= View::escape((string) ($datevCfg['client_number'] ?? '')) ?: '—' ?>
       <?php if (!$datevOk) : ?>
-        — bitte unter <a href="<?= View::escape(SettingsRegistry::tabUrl('kontenrahmen')) ?>">Einstellungen → Kontenrahmen</a> pflegen.
+        — bitte unter <a href="<?= View::escape(SettingsRegistry::tabUrl('kontenrahmen')) ?>"><?= HrUiText::e('Einstellungen → Kontenrahmen') ?></a> pflegen.
       <?php endif; ?>
       DATEV/Lexoffice = CSV-Übergabe (kein Binärformat); mit Steuerberater abstimmen.
-      Lohnabrechnungs-PDF vom Berater unter Kontakt → Mitarbeiterdaten als <code>payroll_slip</code> ablegen (kein Generieren im CRM).
+      Lohnabrechnungs-PDF vom Berater unter Kontakt → Mitarbeiterdaten als <code>payroll_slip</code> <?= HrUiText::e('ablegen (kein Generieren im CRM).') ?>
     </p>
     <p class="dg-field-hint">
-      <strong>Zeitkontoregelung:</strong> nicht auszahlbar =
+      <strong><?= HrUiText::e('Zeitkontoregelung:') ?></strong> nicht auszahlbar =
       <?= View::escape($reserveHoursLabel) ?> h
-      (<a href="<?= View::escape(SettingsRegistry::tabUrl('zeiterfassung')) ?>">Einstellungen → HR → Zeiterfassung</a>).
+      (<a href="<?= View::escape(SettingsRegistry::tabUrl('zeiterfassung')) ?>"><?= HrUiText::e('Einstellungen → HR → Zeiterfassung') ?></a>).
       Vorschlag = max(0, Konto − Reserve); ohne gespeicherten Draft wird der Vorschlag vorausgefüllt.
       Speichern, dann Export — Abbuchung FIFO erst beim Download.
       Spalte „ÜStd“ = Monatsdifferenz Ist−Soll; „Konto“ = aktueller Überstunden-Saldo.
@@ -98,9 +98,9 @@ foreach ($rows as $r) {
 
   <section class="dg-panel">
     <h2 class="dg-subsection-title">Vorschau <?= View::escape($ym) ?></h2>
-    <p class="dg-muted">Soll/Ist/Pause/ÜStd/Korrektur/Konto/Auszahlung als Stunden:Minuten (intern und DATEV-CSV: Minuten). Lexoffice-CSV: Dezimalstunden.</p>
+    <p class="dg-muted"><?= HrUiText::e('Soll/Ist/Pause/ÜStd/Korrektur/Konto/Auszahlung als Stunden:Minuten (intern und DATEV-CSV: Minuten). Lexoffice-CSV: Dezimalstunden.') ?></p>
     <?php if ($rows === []) : ?>
-      <p class="dg-muted">Keine Mitarbeiter-Kontakte.</p>
+      <p class="dg-muted"><?= HrUiText::e('Keine Mitarbeiter-Kontakte.') ?></p>
     <?php else : ?>
       <form method="post" action="/app?page=zeiterfassung-lohnexport&amp;month=<?= View::escape($ym) ?>" class="dg-form">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -110,17 +110,17 @@ foreach ($rows as $r) {
           <table class="dg-table">
             <thead>
               <tr>
-                <th>Personalnr.</th>
-                <th>Name</th>
-                <th class="dg-table__num" title="Geplante Arbeitszeit laut Schicht/Vertrag">Soll</th>
-                <th class="dg-table__num" title="Tatsächliche Netto-Arbeitszeit">Ist</th>
-                <th class="dg-table__num" title="Pausen (gestempelt + Zwangspause)">Pause</th>
-                <th class="dg-table__num" title="Überstunden Monat (Ist − Soll, wenn positiv)">ÜStd</th>
-                <th class="dg-table__num">Urlaub</th>
-                <th class="dg-table__num">Krank</th>
-                <th class="dg-table__num" title="Korrekturbuchungen">Korrektur</th>
-                <th class="dg-table__num" title="Aktueller Überstunden-Saldo (Zeitkonto)">Konto</th>
-                <th class="dg-table__num" title="Zur Auszahlung vorgesehene Zeit (Teilbetrag möglich; Format H:MM)">Auszahlung</th>
+                <th><?= HrUiText::e('Personalnr.') ?></th>
+                <th><?= HrUiText::e('Name') ?></th>
+                <th class="dg-table__num" title="<?= HrUiText::e('Geplante Arbeitszeit laut Schicht/Vertrag') ?>"><?= HrUiText::e('Soll') ?></th>
+                <th class="dg-table__num" title="<?= HrUiText::e('Tatsächliche Netto-Arbeitszeit') ?>"><?= HrUiText::e('Ist') ?></th>
+                <th class="dg-table__num" title="<?= HrUiText::e('Pausen (gestempelt + Zwangspause)') ?>"><?= HrUiText::e('Pause') ?></th>
+                <th class="dg-table__num" title="<?= HrUiText::e('Überstunden Monat (Ist − Soll, wenn positiv)') ?>"><?= HrUiText::e('ÜStd') ?></th>
+                <th class="dg-table__num"><?= HrUiText::e('Urlaub') ?></th>
+                <th class="dg-table__num"><?= HrUiText::e('Krank') ?></th>
+                <th class="dg-table__num" title="<?= HrUiText::e('Korrekturbuchungen') ?>"><?= HrUiText::e('Korrektur') ?></th>
+                <th class="dg-table__num" title="<?= HrUiText::e('Aktueller Überstunden-Saldo (Zeitkonto)') ?>"><?= HrUiText::e('Konto') ?></th>
+                <th class="dg-table__num" title="Zur Auszahlung vorgesehene Zeit (Teilbetrag möglich; Format H:MM)"><?= HrUiText::e('Auszahlung') ?></th>
               </tr>
             </thead>
             <tbody>
@@ -147,7 +147,7 @@ foreach ($rows as $r) {
                   <td class="dg-table__num">
                     <?php if ($applied) : ?>
                       <?= View::escape(TimeClockService::formatMinutes($appliedMins ?? $payout)) ?>
-                      <span class="dg-muted" title="Bereits beim Export vom Konto abgebucht">✓</span>
+                      <span class="dg-muted" title="<?= HrUiText::e('Bereits beim Export vom Konto abgebucht') ?>">✓</span>
                     <?php elseif ($konto < 1) : ?>
                       <input type="hidden" name="auszahlung[<?= $cid ?>]" value="0:00">
                       <span class="dg-muted">0:00</span>
@@ -170,7 +170,7 @@ foreach ($rows as $r) {
             </tbody>
             <tfoot>
               <tr>
-                <th colspan="2">Summe</th>
+                <th colspan="2"><?= HrUiText::e('Summe') ?></th>
                 <th class="dg-table__num"><?= View::escape(TimeClockService::formatMinutes((int) ($totals['soll_minutes'] ?? 0))) ?></th>
                 <th class="dg-table__num"><?= View::escape(TimeClockService::formatMinutes((int) ($totals['ist_minutes'] ?? 0))) ?></th>
                 <th class="dg-table__num"><?= View::escape(TimeClockService::formatMinutes((int) ($totals['pause_minutes'] ?? 0))) ?></th>
@@ -186,13 +186,13 @@ foreach ($rows as $r) {
         </div>
         <?php if ($hasEditablePayout) : ?>
           <p class="dg-toolbar dg-mt-4">
-            <button type="submit" class="dg-button dg-button--primary">Auszahlung speichern</button>
-            <span class="dg-muted">Danach Export starten — Abbuchung vom Konto erst beim Download.</span>
+            <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Auszahlung speichern') ?></button>
+            <span class="dg-muted"><?= HrUiText::e('Danach Export starten — Abbuchung vom Konto erst beim Download.') ?></span>
           </p>
         <?php endif; ?>
         <?php if ($hasAppliedPayout) : ?>
           <p class="dg-flash dg-flash--info dg-mt-4">
-            Mindestens eine Auszahlung für diesen Monat wurde bereits beim Export vom Überstundenkonto abgebucht und ist gesperrt.
+            <?= HrUiText::e('Mindestens eine Auszahlung für diesen Monat wurde bereits beim Export vom Überstundenkonto abgebucht und ist gesperrt.') ?>
           </p>
         <?php endif; ?>
       </form>
@@ -200,19 +200,19 @@ foreach ($rows as $r) {
   </section>
 
   <section class="dg-panel">
-    <h2 class="dg-subsection-title">Export-Protokoll</h2>
+    <h2 class="dg-subsection-title"><?= HrUiText::e('Export-Protokoll') ?></h2>
     <?php if ($exports === []) : ?>
-      <p class="dg-muted">Noch keine Exporte protokolliert.</p>
+      <p class="dg-muted"><?= HrUiText::e('Noch keine Exporte protokolliert.') ?></p>
     <?php else : ?>
       <div class="dg-table-wrap">
         <table class="dg-table">
           <thead>
             <tr>
-              <th>Zeit</th>
-              <th>Monat</th>
-              <th>Format</th>
-              <th>Datei</th>
-              <th class="dg-table__num">Zeilen</th>
+              <th><?= HrUiText::e('Zeit') ?></th>
+              <th><?= HrUiText::e('Monat') ?></th>
+              <th><?= HrUiText::e('Format') ?></th>
+              <th><?= HrUiText::e('Datei') ?></th>
+              <th class="dg-table__num"><?= HrUiText::e('Zeilen') ?></th>
             </tr>
           </thead>
           <tbody>

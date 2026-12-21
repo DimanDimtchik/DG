@@ -27,18 +27,18 @@ if ($contactId > 0) {
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Monatsblatt</h1>
+      <h1 class="dg-page-title"><?= HrUiText::e('Monatsblatt') ?></h1>
       <p class="dg-lead">Soll / Ist / Differenz<?= $label !== '' ? ' — ' . View::escape($label) : '' ?></p>
     </div>
     <div class="dg-toolbar">
-      <a class="dg-button" href="/app?page=zeiterfassung">Stempeluhr</a>
+      <a class="dg-button" href="/app?page=zeiterfassung"><?= HrUiText::e('Stempeluhr') ?></a>
       <?php if ($canTeam) : ?>
-        <a class="dg-button" href="/app?page=zeiterfassung-team">Team heute</a>
-        <a class="dg-button" href="/app?page=zeiterfassung-konto<?= $contactId > 0 ? '&amp;contact_id=' . $contactId : '' ?>">Korrektur / Konto</a>
-        <a class="dg-button" href="/app?page=zeiterfassung-stundenimport">Stunden-Import</a>
+        <a class="dg-button" href="/app?page=zeiterfassung-team"><?= HrUiText::e('Team heute') ?></a>
+        <a class="dg-button" href="/app?page=zeiterfassung-konto<?= $contactId > 0 ? '&amp;contact_id=' . $contactId : '' ?>"><?= HrUiText::e('Korrektur / Konto') ?></a>
+        <a class="dg-button" href="/app?page=zeiterfassung-stundenimport"><?= HrUiText::e('Stunden-Import') ?></a>
       <?php endif; ?>
       <?php if ($contactId > 0) : ?>
-        <a class="dg-button dg-button--primary" href="/app?<?= View::escape($baseQs) ?>&amp;download=csv">CSV exportieren</a>
+        <a class="dg-button dg-button--primary" href="/app?<?= View::escape($baseQs) ?>&amp;download=csv"><?= HrUiText::e('CSV exportieren') ?></a>
       <?php endif; ?>
     </div>
   </header>
@@ -47,12 +47,12 @@ if ($contactId > 0) {
     <form method="get" action="/app" class="dg-form dg-form--inline">
       <input type="hidden" name="page" value="zeiterfassung-monat">
       <label class="dg-field">
-        <span class="dg-field-label">Monat</span>
+        <span class="dg-field-label"><?= HrUiText::e('Monat') ?></span>
         <input type="month" name="month" value="<?= View::escape($yearMonth) ?>" required>
       </label>
       <?php if ($canTeam && $staffOptions !== []) : ?>
         <label class="dg-field">
-          <span class="dg-field-label">Mitarbeiter</span>
+          <span class="dg-field-label"><?= HrUiText::e('Mitarbeiter') ?></span>
           <select name="contact_id">
             <?php foreach ($staffOptions as $opt) : ?>
               <option value="<?= (int) $opt['id'] ?>"<?= (int) $opt['id'] === $contactId ? ' selected' : '' ?>>
@@ -62,7 +62,7 @@ if ($contactId > 0) {
           </select>
         </label>
       <?php endif; ?>
-      <button type="submit" class="dg-button">Anzeigen</button>
+      <button type="submit" class="dg-button"><?= HrUiText::e('Anzeigen') ?></button>
       <a class="dg-button" href="/app?page=zeiterfassung-monat&amp;month=<?= View::escape($prev) ?><?= $contactId > 0 ? '&amp;contact_id=' . $contactId : '' ?>">←</a>
       <a class="dg-button" href="/app?page=zeiterfassung-monat&amp;month=<?= View::escape($next) ?><?= $contactId > 0 ? '&amp;contact_id=' . $contactId : '' ?>">→</a>
     </form>
@@ -70,29 +70,29 @@ if ($contactId > 0) {
 
   <?php if ($contactId < 1) : ?>
     <div class="dg-flash dg-flash--warning">
-      Kein Mitarbeiter-Kontakt verknüpft. Bitte in <a href="/app?page=kontakte">Kontakte</a> zuordnen.
+      Kein Mitarbeiter-Kontakt verknüpft. Bitte in <a href="/app?page=kontakte"><?= HrUiText::e('Kontakte') ?></a> zuordnen.
     </div>
   <?php elseif ($report === null) : ?>
-    <p class="dg-muted">Kein Bericht verfügbar.</p>
+    <p class="dg-muted"><?= HrUiText::e('Kein Bericht verfügbar.') ?></p>
   <?php else : ?>
     <section class="dg-panel">
       <p>
-        <strong>Summe Soll:</strong> <?= View::escape((string) ($totals['scheduled_display'] ?? '0:00')) ?> h ·
-        <strong>Ist:</strong> <?= View::escape((string) ($totals['worked_display'] ?? '0:00')) ?> h ·
-        <strong>Diff:</strong> <?= View::escape((string) ($totals['diff_display'] ?? '0:00')) ?> h ·
-        <strong>Überstunden:</strong> <?= View::escape((string) ($totals['overtime_display'] ?? '0:00')) ?> h
+        <strong><?= HrUiText::e('Summe Soll:') ?></strong> <?= View::escape((string) ($totals['scheduled_display'] ?? '0:00')) ?> h ·
+        <strong><?= HrUiText::e('Ist:') ?></strong> <?= View::escape((string) ($totals['worked_display'] ?? '0:00')) ?> h ·
+        <strong><?= HrUiText::e('Diff:') ?></strong> <?= View::escape((string) ($totals['diff_display'] ?? '0:00')) ?> h ·
+        <strong><?= HrUiText::e('Überstunden:') ?></strong> <?= View::escape((string) ($totals['overtime_display'] ?? '0:00')) ?> h
       </p>
       <div class="dg-table-wrap">
         <table class="dg-table">
           <thead>
             <tr>
-              <th>Datum</th>
-              <th>Tag</th>
-              <th class="dg-table__num">Soll</th>
-              <th class="dg-table__num">Ist</th>
-              <th class="dg-table__num">Pause</th>
-              <th class="dg-table__num">Diff</th>
-              <th class="dg-table__num">ÜStd</th>
+              <th><?= HrUiText::e('Datum') ?></th>
+              <th><?= HrUiText::e('Tag') ?></th>
+              <th class="dg-table__num"><?= HrUiText::e('Soll') ?></th>
+              <th class="dg-table__num"><?= HrUiText::e('Ist') ?></th>
+              <th class="dg-table__num"><?= HrUiText::e('Pause') ?></th>
+              <th class="dg-table__num"><?= HrUiText::e('Diff') ?></th>
+              <th class="dg-table__num"><?= HrUiText::e('ÜStd') ?></th>
             </tr>
           </thead>
           <tbody>
@@ -128,7 +128,7 @@ if ($contactId > 0) {
           </tbody>
           <tfoot>
             <tr>
-              <th colspan="2">Summe</th>
+              <th colspan="2"><?= HrUiText::e('Summe') ?></th>
               <th class="dg-table__num"><?= View::escape((string) ($totals['scheduled_display'] ?? '0:00')) ?></th>
               <th class="dg-table__num"><?= View::escape((string) ($totals['worked_display'] ?? '0:00')) ?></th>
               <th class="dg-table__num"><?= View::escape((string) ($totals['break_display'] ?? '0:00')) ?></th>

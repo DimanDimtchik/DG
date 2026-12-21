@@ -19,40 +19,40 @@ $canEditRates = !empty($payrollRateCanEdit);
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Beitragstabellen</h1>
+      <h1 class="dg-page-title"><?= HrUiText::e('Beitragstabellen') ?></h1>
       <p class="dg-lead">
         Versionierte Sätze (`gültig_ab`) für den Brutto→Netto-Kern. Fixture-Seed ist nur für Tests —
         produktive Werte per CSV-Import. Kein Monatslauf auf dieser Seite.
       </p>
     </div>
     <div class="dg-toolbar">
-      <a class="dg-button" href="/app?page=lohn-lohnarten">Lohnarten</a>
-      <a class="dg-button" href="/app?page=lohn-beitragstabellen&amp;download=example">Beispiel-CSV</a>
+      <a class="dg-button" href="/app?page=lohn-lohnarten"><?= HrUiText::e('Lohnarten') ?></a>
+      <a class="dg-button" href="/app?page=lohn-beitragstabellen&amp;download=example"><?= HrUiText::e('Beispiel-CSV') ?></a>
     </div>
   </header>
 
   <?php if ($canEditRates) : ?>
     <section class="dg-panel">
-      <h2 class="dg-subsection-title">CSV importieren</h2>
+      <h2 class="dg-subsection-title"><?= HrUiText::e('CSV importieren') ?></h2>
       <p class="dg-lead">
         Format: Meta-Zeilen <code>valid_from,JJJJ-MM-TT</code> / <code>label,…</code> und
-        Parameter <code>param,key,value</code>. Unbekannte Keys werden abgelehnt (Allowlist).
+        Parameter <code>param,key,value</code><?= HrUiText::e('. Unbekannte Keys werden abgelehnt (Allowlist).') ?>
       </p>
       <form method="post" action="/app?page=lohn-beitragstabellen" enctype="multipart/form-data" class="dg-form">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="rate_action" value="import">
         <div class="dg-form-grid">
           <label class="dg-field dg-field--wide">
-            <span>CSV-Datei</span>
+            <span><?= HrUiText::e('CSV-Datei') ?></span>
             <input type="file" name="rate_csv" accept=".csv,text/csv,text/plain" required>
           </label>
           <label class="dg-field dg-field--wide">
-            <span>oder CSV-Text einfügen</span>
+            <span><?= HrUiText::e('oder CSV-Text einfügen') ?></span>
             <textarea name="rate_csv_text" rows="8" placeholder="valid_from,2026-01-01&#10;label,MEIN-IMPORT&#10;param,lst_fixture_factor,0.14"></textarea>
           </label>
         </div>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary">Importieren</button>
+          <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Importieren') ?></button>
         </div>
       </form>
     </section>
@@ -62,18 +62,18 @@ $canEditRates = !empty($payrollRateCanEdit);
     <section class="dg-panel">
       <h2 class="dg-subsection-title">Satz #<?= $viewId ?> — <?= View::escape((string) ($view['label'] ?? '')) ?></h2>
       <dl class="dg-dl">
-        <dt>gültig ab</dt><dd><?= View::escape(View::formatDateLabel((string) ($view['valid_from'] ?? ''))) ?></dd>
-        <dt>gültig bis</dt><dd><?php
+        <dt><?= HrUiText::e('gültig ab') ?></dt><dd><?= View::escape(View::formatDateLabel((string) ($view['valid_from'] ?? ''))) ?></dd>
+        <dt><?= HrUiText::e('gültig bis') ?></dt><dd><?php
           $vt = $view['valid_to'] ?? null;
           echo View::escape($vt !== null && (string) $vt !== '' ? View::formatDateLabel((string) $vt) : 'offen');
         ?></dd>
-        <dt>Quelle</dt><dd><?= View::escape((string) ($view['source_note'] ?? '')) ?></dd>
-        <dt>Checksum</dt><dd><code><?= View::escape((string) ($view['checksum'] ?? '')) ?></code></dd>
-        <dt>Aktiv</dt><dd><?= !empty($view['is_active']) ? 'ja' : 'nein' ?></dd>
+        <dt><?= HrUiText::e('Quelle') ?></dt><dd><?= View::escape((string) ($view['source_note'] ?? '')) ?></dd>
+        <dt><?= HrUiText::e('Checksum') ?></dt><dd><code><?= View::escape((string) ($view['checksum'] ?? '')) ?></code></dd>
+        <dt><?= HrUiText::e('Aktiv') ?></dt><dd><?= !empty($view['is_active']) ? 'ja' : 'nein' ?></dd>
       </dl>
       <div class="dg-table-wrap">
         <table class="dg-table dg-table--compact">
-          <thead><tr><th>param_key</th><th>Wert</th><?php if ($canEditRates && !empty($view['is_active'])) : ?><th></th><?php endif; ?></tr></thead>
+          <thead><tr><th>param_key</th><th><?= HrUiText::e('Wert') ?></th><?php if ($canEditRates && !empty($view['is_active'])) : ?><th></th><?php endif; ?></tr></thead>
           <tbody>
             <?php foreach ($params as $pk => $pv) : ?>
               <tr>
@@ -87,7 +87,7 @@ $canEditRates = !empty($payrollRateCanEdit);
                       <input type="hidden" name="rate_set_id" value="<?= $viewId ?>">
                       <input type="hidden" name="param_key" value="<?= View::escape((string) $pk) ?>">
                       <input type="text" class="dg-input--sm" name="param_value" value="<?= View::escape((string) $pv) ?>">
-                      <button type="submit" class="dg-button dg-button--small">Korrigieren</button>
+                      <button type="submit" class="dg-button dg-button--small"><?= HrUiText::e('Korrigieren') ?></button>
                     </form>
                   </td>
                 <?php endif; ?>
@@ -96,23 +96,23 @@ $canEditRates = !empty($payrollRateCanEdit);
           </tbody>
         </table>
       </div>
-      <p><a class="dg-button" href="/app?page=lohn-beitragstabellen">Zur Liste</a></p>
+      <p><a class="dg-button" href="/app?page=lohn-beitragstabellen"><?= HrUiText::e('Zur Liste') ?></a></p>
     </section>
   <?php endif; ?>
 
   <section class="dg-panel">
-    <h2 class="dg-subsection-title">Vorhandene Sätze</h2>
+    <h2 class="dg-subsection-title"><?= HrUiText::e('Vorhandene Sätze') ?></h2>
     <?php if ($sets === []) : ?>
-      <p class="dg-lead">Noch keine Sätze — Fixture wird beim ersten Aufruf geseedet.</p>
+      <p class="dg-lead"><?= HrUiText::e('Noch keine Sätze — Fixture wird beim ersten Aufruf geseedet.') ?></p>
     <?php else : ?>
       <div class="dg-table-wrap">
         <table class="dg-table">
           <thead>
             <tr>
-              <th>Label</th>
-              <th>gültig ab</th>
+              <th><?= HrUiText::e('Label') ?></th>
+              <th><?= HrUiText::e('gültig ab') ?></th>
               <th>bis</th>
-              <th>Aktiv</th>
+              <th><?= HrUiText::e('Aktiv') ?></th>
               <th></th>
             </tr>
           </thead>
@@ -125,13 +125,13 @@ $canEditRates = !empty($payrollRateCanEdit);
                 <td><?= !empty($row['is_active']) ? 'ja' : 'nein' ?></td>
                 <td class="dg-table__actions">
                   <div class="dg-table__actions-group">
-                    <a class="dg-button dg-button--small" href="/app?page=lohn-beitragstabellen&amp;view=<?= (int) ($row['id'] ?? 0) ?>">Anzeigen</a>
+                    <a class="dg-button dg-button--small" href="/app?page=lohn-beitragstabellen&amp;view=<?= (int) ($row['id'] ?? 0) ?>"><?= HrUiText::e('Anzeigen') ?></a>
                     <?php if ($canEditRates && !empty($row['is_active'])) : ?>
                       <form method="post" action="/app?page=lohn-beitragstabellen" onsubmit="return confirm('Satz ablösen (deaktivieren)?');">
                         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                         <input type="hidden" name="rate_action" value="supersede">
                         <input type="hidden" name="id" value="<?= (int) ($row['id'] ?? 0) ?>">
-                        <button type="submit" class="dg-button dg-button--small">Ablösen</button>
+                        <button type="submit" class="dg-button dg-button--small"><?= HrUiText::e('Ablösen') ?></button>
                       </form>
                     <?php endif; ?>
                   </div>

@@ -76,18 +76,18 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Monatslauf</h1>
+      <h1 class="dg-page-title"><?= HrUiText::e('Monatslauf') ?></h1>
       <p class="dg-lead">
         Entwurf → Berechnung → Freigabe → Sperre → optional FiBu → optional SEPA-XML.
         Korrektur nur über Storno/Korrektur-Lauf. Storno-Run ohne Auszahlungs-SEPA.
       </p>
     </div>
     <div class="dg-toolbar">
-      <a class="dg-button" href="/app?page=lohn-lohnkonto">Lohnkonto</a>
-      <a class="dg-button" href="/app?page=lohn-auswertungen&amp;month=<?= View::escape($month) ?><?= $runId > 0 ? '&amp;run=' . $runId : '' ?>">SV-Portal</a>
-      <a class="dg-button" href="/app?page=lohn-elster&amp;month=<?= View::escape($month) ?>">LSt ELSTER</a>
-      <a class="dg-button" href="/app?page=lohn-lohnarten">Lohnarten</a>
-      <a class="dg-button" href="/app?page=lohn-beitragstabellen">Beitragstabellen</a>
+      <a class="dg-button" href="/app?page=lohn-lohnkonto"><?= HrUiText::e('Lohnkonto') ?></a>
+      <a class="dg-button" href="/app?page=lohn-auswertungen&amp;month=<?= View::escape($month) ?><?= $runId > 0 ? '&amp;run=' . $runId : '' ?>"><?= HrUiText::e('SV-Portal') ?></a>
+      <a class="dg-button" href="/app?page=lohn-elster&amp;month=<?= View::escape($month) ?>"><?= HrUiText::e('LSt ELSTER') ?></a>
+      <a class="dg-button" href="/app?page=lohn-lohnarten"><?= HrUiText::e('Lohnarten') ?></a>
+      <a class="dg-button" href="/app?page=lohn-beitragstabellen"><?= HrUiText::e('Beitragstabellen') ?></a>
     </div>
   </header>
 
@@ -95,10 +95,10 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
     <form method="get" action="/app" class="dg-form dg-btn-row">
       <input type="hidden" name="page" value="lohn-monatslauf">
       <label class="dg-field">
-        <span>Monat</span>
+        <span><?= HrUiText::e('Monat') ?></span>
         <input type="month" name="month" value="<?= View::escape($month) ?>" required>
       </label>
-      <button type="submit" class="dg-button">Anzeigen</button>
+      <button type="submit" class="dg-button"><?= HrUiText::e('Anzeigen') ?></button>
     </form>
 
     <?php if ($canEdit) : ?>
@@ -106,7 +106,7 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="run_action" value="create">
         <input type="hidden" name="month" value="<?= View::escape($month) ?>">
-        <button type="submit" class="dg-button dg-button--primary">Neuen Regular-Lauf anlegen</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Neuen Regular-Lauf anlegen') ?></button>
       </form>
     <?php endif; ?>
   </section>
@@ -114,17 +114,17 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
   <section class="dg-panel">
     <h2 class="dg-subsection-title">Läufe <?= View::escape($month) ?></h2>
     <?php if ($runs === []) : ?>
-      <p class="dg-lead">Keine Läufe in diesem Monat.</p>
+      <p class="dg-lead"><?= HrUiText::e('Keine Läufe in diesem Monat.') ?></p>
     <?php else : ?>
       <div class="dg-table-wrap">
         <table class="dg-table">
           <thead>
             <tr>
               <th>#</th>
-              <th>Art</th>
-              <th>Status</th>
-              <th>Label</th>
-              <th>Ersetzt</th>
+              <th><?= HrUiText::e('Art') ?></th>
+              <th><?= HrUiText::e('Status') ?></th>
+              <th><?= HrUiText::e('Label') ?></th>
+              <th><?= HrUiText::e('Ersetzt') ?></th>
               <th></th>
             </tr>
           </thead>
@@ -138,7 +138,7 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
                 <td><?= !empty($row['is_superseded']) ? 'ja' : '—' ?></td>
                 <td class="dg-table__actions">
                   <div class="dg-table__actions-group">
-                    <a class="dg-button dg-button--small" href="/app?page=lohn-monatslauf&amp;month=<?= View::escape($month) ?>&amp;run=<?= (int) ($row['id'] ?? 0) ?>">Öffnen</a>
+                    <a class="dg-button dg-button--small" href="/app?page=lohn-monatslauf&amp;month=<?= View::escape($month) ?>&amp;run=<?= (int) ($row['id'] ?? 0) ?>"><?= HrUiText::e('Öffnen') ?></a>
                   </div>
                 </td>
               </tr>
@@ -156,17 +156,17 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
         <?= View::escape(PayrollRunRepository::kindLabel((string) ($run['kind'] ?? ''))) ?> /
         <?= View::escape(PayrollRunRepository::statusLabel($runStatus)) ?>
         <?php if ($isSuperseded) : ?>
-          <span class="dg-field-hint">(ersetzt)</span>
+          <span class="dg-field-hint"><?= HrUiText::e('(ersetzt)') ?></span>
         <?php endif; ?>
       </h2>
       <dl class="dg-dl">
-        <dt>Periode</dt>
+        <dt><?= HrUiText::e('Periode') ?></dt>
         <dd><?= sprintf('%02d/%d', (int) ($run['period_month'] ?? 0), (int) ($run['period_year'] ?? 0)) ?></dd>
-        <dt>Beitragstabelle</dt>
+        <dt><?= HrUiText::e('Beitragstabelle') ?></dt>
         <dd><?= (int) ($run['rate_set_id'] ?? 0) > 0 ? '#' . (int) $run['rate_set_id'] : '—' ?></dd>
-        <dt>Vorgänger</dt>
+        <dt><?= HrUiText::e('Vorgänger') ?></dt>
         <dd><?= (int) ($run['supersedes_run_id'] ?? 0) > 0 ? '#' . (int) $run['supersedes_run_id'] : '—' ?></dd>
-        <dt>Notiz</dt>
+        <dt><?= HrUiText::e('Notiz') ?></dt>
         <dd><?= View::escape((string) ($run['notes'] ?? '')) ?></dd>
       </dl>
 
@@ -176,13 +176,13 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
             <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
             <input type="hidden" name="run_action" value="calculate">
             <input type="hidden" name="run_id" value="<?= $runId ?>">
-            <button type="submit" class="dg-button dg-button--primary">Berechnen</button>
+            <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Berechnen') ?></button>
           </form>
           <form method="post" action="/app?page=lohn-monatslauf&amp;month=<?= View::escape($month) ?>&amp;run=<?= $runId ?>" class="dg-inline-form" onsubmit="return confirm('Entwurf löschen?');">
             <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
             <input type="hidden" name="run_action" value="delete">
             <input type="hidden" name="run_id" value="<?= $runId ?>">
-            <button type="submit" class="dg-button dg-button--ghost">Entwurf löschen</button>
+            <button type="submit" class="dg-button dg-button--ghost"><?= HrUiText::e('Entwurf löschen') ?></button>
           </form>
         <?php endif; ?>
         <?php if ($canEdit && $isCalculated && !$isSuperseded) : ?>
@@ -190,7 +190,7 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
             <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
             <input type="hidden" name="run_action" value="reopen">
             <input type="hidden" name="run_id" value="<?= $runId ?>">
-            <button type="submit" class="dg-button">Zurück auf Entwurf</button>
+            <button type="submit" class="dg-button"><?= HrUiText::e('Zurück auf Entwurf') ?></button>
           </form>
         <?php endif; ?>
         <?php if ($canApprove && $isCalculated && !$isSuperseded) : ?>
@@ -199,10 +199,10 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
             <input type="hidden" name="run_action" value="approve">
             <input type="hidden" name="run_id" value="<?= $runId ?>">
             <label class="dg-field">
-              <span>Begründung Freigabe</span>
-              <input type="text" class="dg-input--mid" name="reason" required minlength="10" placeholder="mind. 10 Zeichen">
+              <span><?= HrUiText::e('Begründung Freigabe') ?></span>
+              <input type="text" class="dg-input--mid" name="reason" required minlength="10" placeholder="<?= HrUiText::e('mind. 10 Zeichen') ?>">
             </label>
-            <button type="submit" class="dg-button dg-button--primary">Freigeben</button>
+            <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Freigeben') ?></button>
           </form>
         <?php endif; ?>
         <?php if ($canApprove && $isApproved && !$isSuperseded) : ?>
@@ -211,10 +211,10 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
             <input type="hidden" name="run_action" value="lock">
             <input type="hidden" name="run_id" value="<?= $runId ?>">
             <label class="dg-field">
-              <span>Begründung Sperre</span>
+              <span><?= HrUiText::e('Begründung Sperre') ?></span>
               <input type="text" class="dg-input--mid" name="reason" required minlength="10">
             </label>
-            <button type="submit" class="dg-button dg-button--primary">Sperren</button>
+            <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Sperren') ?></button>
           </form>
         <?php endif; ?>
         <?php if ($canApprove && ($isApproved || $isLocked) && !$isSuperseded) : ?>
@@ -223,25 +223,25 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
             <input type="hidden" name="run_id" value="<?= $runId ?>">
             <input type="hidden" name="month" value="<?= View::escape($month) ?>">
             <label class="dg-field">
-              <span>Begründung Storno/Korrektur</span>
+              <span><?= HrUiText::e('Begründung Storno/Korrektur') ?></span>
               <input type="text" class="dg-input--mid" name="reason" required minlength="10">
             </label>
-            <button type="submit" name="run_action" value="storno" class="dg-button">Storno-Lauf</button>
-            <button type="submit" name="run_action" value="correction" class="dg-button">Korrektur-Lauf</button>
+            <button type="submit" name="run_action" value="storno" class="dg-button"><?= HrUiText::e('Storno-Lauf') ?></button>
+            <button type="submit" name="run_action" value="correction" class="dg-button"><?= HrUiText::e('Korrektur-Lauf') ?></button>
           </form>
         <?php endif; ?>
       </div>
 
       <?php if ($canEdit && $isDraft && !$isSuperseded) : ?>
-        <h3 class="dg-subsection-title">Mitarbeiter hinzufügen</h3>
+        <h3 class="dg-subsection-title"><?= HrUiText::e('Mitarbeiter hinzufügen') ?></h3>
         <form method="post" action="/app?page=lohn-monatslauf&amp;month=<?= View::escape($month) ?>&amp;run=<?= $runId ?>" class="dg-form dg-btn-row">
           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
           <input type="hidden" name="run_action" value="add_employee">
           <input type="hidden" name="run_id" value="<?= $runId ?>">
           <label class="dg-field">
-            <span>Mitarbeiter</span>
+            <span><?= HrUiText::e('Mitarbeiter') ?></span>
             <select name="contact_id" required>
-              <option value="">— wählen —</option>
+              <option value=""><?= HrUiText::e('— wählen —') ?></option>
               <?php
                 $inRun = [];
                 foreach ($employees as $e) {
@@ -259,27 +259,27 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
           <label class="dg-field dg-field--checkbox">
             <span>
               <input type="checkbox" name="seed_assignments" value="1" checked>
-              Lohnarten aus Stamm übernehmen
+              <?= HrUiText::e('Lohnarten aus Stamm übernehmen') ?>
             </span>
           </label>
-          <button type="submit" class="dg-button">Hinzufügen</button>
+          <button type="submit" class="dg-button"><?= HrUiText::e('Hinzufügen') ?></button>
         </form>
       <?php endif; ?>
 
-      <h3 class="dg-subsection-title">Mitarbeiter im Lauf</h3>
+      <h3 class="dg-subsection-title"><?= HrUiText::e('Mitarbeiter im Lauf') ?></h3>
       <?php if ($employees === []) : ?>
-        <p class="dg-lead">Noch keine Mitarbeiter.</p>
+        <p class="dg-lead"><?= HrUiText::e('Noch keine Mitarbeiter.') ?></p>
       <?php else : ?>
         <div class="dg-table-wrap">
           <table class="dg-table dg-table--compact">
             <thead>
               <tr>
-                <th>Mitarbeiter</th>
-                <th>Status</th>
-                <th>Pfad</th>
-                <th>Brutto</th>
-                <th>Netto</th>
-                <th>Positionen</th>
+                <th><?= HrUiText::e('Mitarbeiter') ?></th>
+                <th><?= HrUiText::e('Status') ?></th>
+                <th><?= HrUiText::e('Pfad') ?></th>
+                <th><?= HrUiText::e('Brutto') ?></th>
+                <th><?= HrUiText::e('Netto') ?></th>
+                <th><?= HrUiText::e('Positionen') ?></th>
                 <?php if ($canEdit && $isDraft) : ?><th></th><?php endif; ?>
               </tr>
             </thead>
@@ -332,14 +332,14 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
                           <input type="hidden" name="run_action" value="seed_assignments">
                           <input type="hidden" name="run_id" value="<?= $runId ?>">
                           <input type="hidden" name="contact_id" value="<?= $cid ?>">
-                          <button type="submit" class="dg-button dg-button--small">Stamm laden</button>
+                          <button type="submit" class="dg-button dg-button--small"><?= HrUiText::e('Stamm laden') ?></button>
                         </form>
                         <form method="post" action="/app?page=lohn-monatslauf&amp;month=<?= View::escape($month) ?>&amp;run=<?= $runId ?>" class="dg-inline-form" onsubmit="return confirm('MA entfernen?');">
                           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                           <input type="hidden" name="run_action" value="remove_employee">
                           <input type="hidden" name="run_id" value="<?= $runId ?>">
                           <input type="hidden" name="contact_id" value="<?= $cid ?>">
-                          <button type="submit" class="dg-button dg-button--ghost dg-button--small">Entfernen</button>
+                          <button type="submit" class="dg-button dg-button--ghost dg-button--small"><?= HrUiText::e('Entfernen') ?></button>
                         </form>
                       </div>
                     </td>
@@ -352,7 +352,7 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
       <?php endif; ?>
 
       <?php if ($runId > 0 && ($isApproved || $isLocked) && !$isSuperseded) : ?>
-        <h3 class="dg-subsection-title">FiBu-Übernahme</h3>
+        <h3 class="dg-subsection-title"><?= HrUiText::e('FiBu-Übernahme') ?></h3>
         <p class="dg-lead">
           Sammelbuchung (Personalaufwand, Finanzamt, SV, Nettolöhne, AG-Sozialaufwand).
           Produktiv:
@@ -360,11 +360,11 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
             <strong>an</strong>
           <?php else : ?>
             <strong>aus</strong> — freischalten unter
-            <a href="<?= View::escape(SettingsRegistry::tabUrl('lohn')) ?>">Einstellungen → Lohn</a>.
+            <a href="<?= View::escape(SettingsRegistry::tabUrl('lohn')) ?>"><?= HrUiText::e('Einstellungen → Lohn') ?></a>.
             Admin darf Probe buchen.
           <?php endif; ?>
           <?php if (!$fibuShow) : ?>
-            · <a href="/app?page=lohn-monatslauf&amp;month=<?= View::escape($month) ?>&amp;run=<?= $runId ?>&amp;fibu=1">Vorschau anzeigen</a>
+            · <a href="/app?page=lohn-monatslauf&amp;month=<?= View::escape($month) ?>&amp;run=<?= $runId ?>&amp;fibu=1"><?= HrUiText::e('Vorschau anzeigen') ?></a>
           <?php endif; ?>
         </p>
 
@@ -407,7 +407,7 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
               </p>
               <table class="dg-table dg-table--compact">
                 <thead>
-                  <tr><th>Rolle / Konto</th><th>Nummer</th></tr>
+                  <tr><th><?= HrUiText::e('Rolle / Konto') ?></th><th><?= HrUiText::e('Nummer') ?></th></tr>
                 </thead>
                 <tbody>
                   <?php foreach ($fibuRoleLabels as $role => $label) : ?>
@@ -420,7 +420,7 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
               </table>
               <table class="dg-table dg-table--compact dg-mt-4">
                 <thead>
-                  <tr><th>Konto</th><th>Seite</th><th class="dg-table__num">Betrag</th><th>Text</th></tr>
+                  <tr><th><?= HrUiText::e('Konto') ?></th><th><?= HrUiText::e('Seite') ?></th><th class="dg-table__num"><?= HrUiText::e('Betrag') ?></th><th><?= HrUiText::e('Text') ?></th></tr>
                 </thead>
                 <tbody>
                   <?php foreach ($prevLines as $pl) : ?>
@@ -446,7 +446,7 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
           <?php endif; ?>
 
           <details class="dg-panel dg-mt-4 dg-mb-4">
-            <summary><strong>Betriebsprüfer-Stichprobe</strong></summary>
+            <summary><strong><?= HrUiText::e('Betriebsprüfer-Stichprobe') ?></strong></summary>
             <ol>
               <?php foreach ($fibuChecklist as $item) : ?>
                 <li><?= View::escape((string) $item) ?></li>
@@ -461,32 +461,32 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
               <input type="hidden" name="run_id" value="<?= $runId ?>">
               <input type="hidden" name="month" value="<?= View::escape($month) ?>">
               <label class="dg-field">
-                <span>Buchungsdatum</span>
+                <span><?= HrUiText::e('Buchungsdatum') ?></span>
                 <?= View::dateInputDe('posting_date', (string) ($fibuPreview['posting_date'] ?? '')) ?>
               </label>
               <label class="dg-field">
-                <span>Begründung (≥10)</span>
-                <input type="text" class="dg-input--mid" name="reason" required minlength="10" placeholder="z. B. Monat übernommen nach Prüfung">
+                <span><?= HrUiText::e('Begründung (≥10)') ?></span>
+                <input type="text" class="dg-input--mid" name="reason" required minlength="10" placeholder="<?= HrUiText::e('z. B. Monat übernommen nach Prüfung') ?>">
               </label>
               <?php if (!$fibuLive && $isAdminUser) : ?>
                 <label class="dg-field dg-field--checkbox">
                   <span>
                     <input type="checkbox" name="force_probe" value="1">
-                    Probebuchung als Admin (ohne Produktiv-Freigabe)
+                    <?= HrUiText::e('Probebuchung als Admin (ohne Produktiv-Freigabe)') ?>
                   </span>
                 </label>
               <?php endif; ?>
               <button type="submit" class="dg-button dg-button--primary"<?= ($fibuLive || $isAdminUser) ? '' : ' disabled' ?>>
-                In FiBu übernehmen
+                <?= HrUiText::e('In FiBu übernehmen') ?>
               </button>
             </form>
             <?php if (!$fibuLive && !$isAdminUser) : ?>
-              <p class="dg-field-hint">Buchung gesperrt: Produktiv-Freigabe fehlt (Einstellungen → Lohn).</p>
+              <p class="dg-field-hint"><?= HrUiText::e('Buchung gesperrt: Produktiv-Freigabe fehlt (Einstellungen → Lohn).') ?></p>
             <?php endif; ?>
           <?php elseif ($isApproved && !$isLocked) : ?>
-            <p class="dg-field-hint">Vorschau möglich — verbindliche Übernahme erst nach Sperre.</p>
+            <p class="dg-field-hint"><?= HrUiText::e('Vorschau möglich — verbindliche Übernahme erst nach Sperre.') ?></p>
           <?php elseif ((string) ($run['kind'] ?? '') === PayrollRunRepository::KIND_CORRECTION && $fibuMeta === null) : ?>
-            <p class="dg-field-hint">Korrektur-Lauf: prüfen, ob der Vorgänger per Storno-FiBu ausgeglichen wurde.</p>
+            <p class="dg-field-hint"><?= HrUiText::e('Korrektur-Lauf: prüfen, ob der Vorgänger per Storno-FiBu ausgeglichen wurde.') ?></p>
           <?php endif; ?>
         <?php endif; ?>
       <?php endif; ?>
@@ -494,19 +494,19 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
       <?php if ($runId > 0 && $isLocked && !$isSuperseded) : ?>
         <p class="dg-field-hint dg-mt-4 dg-mb-4">
           <a href="/app?page=lohn-auswertungen&amp;month=<?= View::escape($month) ?>&amp;run=<?= $runId ?>">
-            SV-Portal-Vorbereitung
+            <?= HrUiText::e('SV-Portal-Vorbereitung') ?>
           </a>
           — Beitragsnachweis-/Stamm-Kontrolllisten (kein Versand).
           ·
           <a href="/app?page=lohn-elster&amp;month=<?= View::escape($month) ?>">
-            LSt-Anmeldung Periode
+            <?= HrUiText::e('LSt-Anmeldung Periode') ?>
           </a>
           (ELSTER-Vorschau, kein Live).
         </p>
       <?php endif; ?>
 
       <?php if ($runId > 0 && $isLocked && !$isSuperseded && $sepaKindOk) : ?>
-        <h3 class="dg-subsection-title">SEPA-Auszahlung</h3>
+        <h3 class="dg-subsection-title"><?= HrUiText::e('SEPA-Auszahlung') ?></h3>
         <p class="dg-lead">
           SEPA-Sammeldatei (Netto) zum Upload bei der Bank — kein automatischer Versand.
           Produktiv:
@@ -514,11 +514,11 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
             <strong>an</strong>
           <?php else : ?>
             <strong>aus</strong> — nur Testdateien; freischalten unter
-            <a href="<?= View::escape(SettingsRegistry::tabUrl('lohn')) ?>">Einstellungen → Lohn</a>.
+            <a href="<?= View::escape(SettingsRegistry::tabUrl('lohn')) ?>"><?= HrUiText::e('Einstellungen → Lohn') ?></a>.
           <?php endif; ?>
           Empfohlen: zuerst FiBu, dann SEPA.
           <?php if (!$sepaShow) : ?>
-            · <a href="/app?page=lohn-monatslauf&amp;month=<?= View::escape($month) ?>&amp;run=<?= $runId ?>&amp;sepa=1">Vorschau anzeigen</a>
+            · <a href="/app?page=lohn-monatslauf&amp;month=<?= View::escape($month) ?>&amp;run=<?= $runId ?>&amp;sepa=1"><?= HrUiText::e('Vorschau anzeigen') ?></a>
           <?php endif; ?>
         </p>
 
@@ -547,14 +547,14 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
               · CtrlSum <?= View::escape($money((float) ($sepaPreview['ctrl_sum'] ?? 0))) ?> €
               · Ausführung <?= View::escape(View::formatDateDeLabel((string) ($sepaPreview['reqd_exec_date'] ?? ''))) ?>
               <?php if (!empty($sepaPreview['probe']) || !$sepaLive) : ?>
-                · <strong>Test</strong>
+                · <strong><?= HrUiText::e('Test') ?></strong>
               <?php endif; ?>
             </p>
             <?php if ($sepaTx !== []) : ?>
               <div class="dg-table-wrap">
                 <table class="dg-table dg-table--compact">
                   <thead>
-                    <tr><th>MA</th><th>IBAN</th><th class="dg-table__num">Betrag</th><th>EndToEnd</th></tr>
+                    <tr><th><?= HrUiText::e('MA') ?></th><th><?= HrUiText::e('IBAN') ?></th><th class="dg-table__num"><?= HrUiText::e('Betrag') ?></th><th><?= HrUiText::e('EndToEnd') ?></th></tr>
                   </thead>
                   <tbody>
                     <?php foreach ($sepaTx as $tx) : ?>
@@ -572,7 +572,7 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
           <?php endif; ?>
 
           <details class="dg-panel dg-mt-4 dg-mb-4">
-            <summary><strong>Betriebsprüfer-Stichprobe SEPA</strong></summary>
+            <summary><strong><?= HrUiText::e('Betriebsprüfer-Stichprobe SEPA') ?></strong></summary>
             <ol>
               <?php foreach ($sepaChecklist as $item) : ?>
                 <li><?= View::escape((string) $item) ?></li>
@@ -587,30 +587,30 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
               <input type="hidden" name="run_id" value="<?= $runId ?>">
               <input type="hidden" name="month" value="<?= View::escape($month) ?>">
               <label class="dg-field">
-                <span>Ausführungsdatum</span>
+                <span><?= HrUiText::e('Ausführungsdatum') ?></span>
                 <?= View::dateInputDe('exec_date', (string) ($sepaPreview['reqd_exec_date'] ?? PayrollSepaService::nextBusinessDay()), ['required' => true]) ?>
               </label>
               <label class="dg-field">
-                <span>Begründung (≥10)</span>
-                <input type="text" class="dg-input--mid" name="reason" required minlength="10" placeholder="z. B. Nettoauszahlung nach Sperre geprüft">
+                <span><?= HrUiText::e('Begründung (≥10)') ?></span>
+                <input type="text" class="dg-input--mid" name="reason" required minlength="10" placeholder="<?= HrUiText::e('z. B. Nettoauszahlung nach Sperre geprüft') ?>">
               </label>
               <button type="submit" class="dg-button dg-button--primary">
-                <?= $sepaLive ? 'SEPA-Datei erzeugen' : 'Testdatei erzeugen' ?>
+                <?= $sepaLive ? HrUiText::e('SEPA-Datei erzeugen') : HrUiText::e('Testdatei erzeugen') ?>
               </button>
             </form>
             <?php if (!$sepaLive) : ?>
-              <p class="dg-field-hint">Ohne Freigabe: Datei ist als Test gekennzeichnet — nicht an die Bank senden.</p>
+              <p class="dg-field-hint"><?= HrUiText::e('Ohne Freigabe: Datei ist als Test gekennzeichnet — nicht an die Bank senden.') ?></p>
             <?php endif; ?>
           <?php else : ?>
-            <p class="dg-field-hint">SEPA-Export nur mit vollem Lohn-Recht.</p>
+            <p class="dg-field-hint"><?= HrUiText::e('SEPA-Export nur mit vollem Lohn-Recht.') ?></p>
           <?php endif; ?>
 
           <?php if ($sepaExports !== []) : ?>
-            <h4 class="dg-subsection-title dg-mt-5">Bisherige Exporte</h4>
+            <h4 class="dg-subsection-title dg-mt-5"><?= HrUiText::e('Bisherige Exporte') ?></h4>
             <div class="dg-table-wrap">
               <table class="dg-table dg-table--compact">
                 <thead>
-                  <tr><th>ID</th><th>Zeit</th><th class="dg-table__num">Tx</th><th class="dg-table__num">Summe</th><th>Art</th><th>Datei</th></tr>
+                  <tr><th><?= HrUiText::e('ID') ?></th><th><?= HrUiText::e('Zeit') ?></th><th class="dg-table__num"><?= HrUiText::e('Tx') ?></th><th class="dg-table__num"><?= HrUiText::e('Summe') ?></th><th><?= HrUiText::e('Art') ?></th><th><?= HrUiText::e('Datei') ?></th></tr>
                 </thead>
                 <tbody>
                   <?php foreach ($sepaExports as $ex) : ?>
@@ -619,7 +619,7 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
                       <td><?= View::escape(View::formatDateTimeLabel((string) ($ex['created_at'] ?? ''))) ?></td>
                       <td class="dg-table__num"><?= (int) ($ex['tx_count'] ?? 0) ?></td>
                       <td class="dg-table__num"><?= View::escape($money((float) ($ex['ctrl_sum'] ?? 0))) ?></td>
-                      <td><?= !empty($ex['is_probe']) ? 'Test' : 'Produktiv' ?></td>
+                      <td><?= !empty($ex['is_probe']) ? HrUiText::e('Test') : HrUiText::e('Produktiv') ?></td>
                       <td>
                         <?php if ($canExportSepa) : ?>
                           <a href="/app?page=lohn-monatslauf&amp;month=<?= View::escape($month) ?>&amp;run=<?= $runId ?>&amp;sepa=1&amp;sepa_dl=<?= (int) ($ex['id'] ?? 0) ?>">
@@ -637,18 +637,18 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
           <?php endif; ?>
         <?php endif; ?>
       <?php elseif ($runId > 0 && $isLocked && !$isSuperseded && $runKind === PayrollRunRepository::KIND_STORNO) : ?>
-        <h3 class="dg-subsection-title">SEPA-Auszahlung</h3>
-        <p class="dg-lead">Ein Storno-Lauf erzeugt keine Auszahlungs-SEPA.</p>
+        <h3 class="dg-subsection-title"><?= HrUiText::e('SEPA-Auszahlung') ?></h3>
+        <p class="dg-lead"><?= HrUiText::e('Ein Storno-Lauf erzeugt keine Auszahlungs-SEPA.') ?></p>
       <?php endif; ?>
 
-      <h3 class="dg-subsection-title">Statushistorie</h3>
+      <h3 class="dg-subsection-title"><?= HrUiText::e('Statushistorie') ?></h3>
       <?php if ($events === []) : ?>
-        <p class="dg-lead">Keine Events.</p>
+        <p class="dg-lead"><?= HrUiText::e('Keine Events.') ?></p>
       <?php else : ?>
         <div class="dg-table-wrap">
           <table class="dg-table dg-table--compact">
             <thead>
-              <tr><th>Zeit</th><th>Von</th><th>Nach</th><th>Grund</th></tr>
+              <tr><th><?= HrUiText::e('Zeit') ?></th><th><?= HrUiText::e('Von') ?></th><th><?= HrUiText::e('Nach') ?></th><th><?= HrUiText::e('Grund') ?></th></tr>
             </thead>
             <tbody>
               <?php foreach ($events as $ev) : ?>
