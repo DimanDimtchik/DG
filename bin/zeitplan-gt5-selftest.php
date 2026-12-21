@@ -101,7 +101,7 @@ assertGt5(str_contains($partial, 'order_job_step_reopen'), 'Akte öffnet den Sch
 assertGt5(str_contains($partial, 'dg-form-actions'), 'Speichern steht in der Aktionszeile');
 assertGt5(str_contains($partial, 'CrmDataTable::actionButton'), 'Ändern ist ein Katalog-Button');
 assertGt5(str_contains($partial, "'Beginn'") && str_contains($partial, "'Ende'"), 'Tabelle hat Beginn und Ende');
-assertGt5(!str_contains($partial, 'order_job_step_link'), 'Akte legt noch keine Abhängigkeit an');
+assertGt5(str_contains($partial, 'order_job_step_create'), 'Akte legt den Schritt weiter an');
 assertGt5(!preg_match('/\bGT\d/', $partial), 'Akte ohne Plan-Codes');
 assertGt5(!preg_match('/<a\s+href="[^"]*"(?![^>]*\bdg-button\b)[^>]*>\s*Ändern\s*<\/a>/iu', $partial), 'Kein nackter Ändern-Link');
 

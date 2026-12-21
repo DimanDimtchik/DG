@@ -1,16 +1,18 @@
 <?php
 /**
- * Schritte am einzelnen Vorgang. Tabelle und Balken. Keine Abhängigkeit.
+ * Schritte am einzelnen Vorgang. Tabelle, Balken und Abhängigkeit Ende vor Anfang.
  *
  * @var int $jobId
  * @var array<string, mixed>|null $orderJobStepChart
  * @var list<array<string, mixed>> $orderJobStepRows
+ * @var list<array<string, mixed>> $orderJobStepLinks
  * @var array<string, mixed>|null $orderJobStepEdit
  * @var callable $fmtDate
  */
 $jobId = (int) ($jobId ?? 0);
 $chart = is_array($orderJobStepChart ?? null) ? $orderJobStepChart : [];
 $stepRows = is_array($orderJobStepRows ?? null) ? $orderJobStepRows : [];
+$linkRows = is_array($orderJobStepLinks ?? null) ? $orderJobStepLinks : [];
 $edit = is_array($orderJobStepEdit ?? null) ? $orderJobStepEdit : null;
 $columns = is_array($chart['columns'] ?? null) ? $chart['columns'] : [];
 $chartRows = is_array($chart['rows'] ?? null) ? $chart['rows'] : [];
@@ -226,4 +228,101 @@ $colCount = count($columns);
       <button type="submit" class="dg-button dg-button--primary">Schritt anlegen</button>
     </div>
   </form>
+</section>
+
+<section class="dg-panel">
+  <h2 class="dg-subsection-title">Abhängigkeiten</h2>
+  <p class="dg-field-hint">Der Nachfolger beginnt erst am Tag nach dem Ende des Vorgängers. Eine Abhängigkeit verschiebt keine Tage. Beide Schritte brauchen Beginn und Ende.</p>
+
+  <?php
+    $linkJobId = $jobId;
+    CrmDataTable::make(
+        [
+            [
+                'key' => 'predecessor_title',
+                'label' => 'Vorgänger',
+                'cell' => static function (array $row): string {
+                    $title = trim((string) ($row['predecessor_title'] ?? ''));
+
+                    return View::escape($title !== '' ? $title : '—');
+                },
+            ],
+            [
+                'key' => 'predecessor_end',
+                'label' => 'Ende Vorgänger',
+                'cell' => static function (array $row) use ($fmtDate): string {
+                    return View::escape($fmtDate((string) ($row['predecessor_end'] ?? '')));
+                },
+            ],
+            [
+                'key' => 'successor_title',
+                'label' => 'Nachfolger',
+                'cell' => static function (array $row): string {
+                    $title = trim((string) ($row['successor_title'] ?? ''));
+
+                    return View::escape($title !== '' ? $title : '—');
+                },
+            ],
+            [
+                'key' => 'successor_start',
+                'label' => 'Beginn Nachfolger',
+                'cell' => static function (array $row) use ($fmtDate): string {
+                    return View::escape($fmtDate((string) ($row['successor_start'] ?? '')));
+                },
+            ],
+        ],
+        $linkRows,
+        null,
+        'Noch keine Abhängigkeit an diesem Auftrag.',
+        false,
+        static function (array $row) use ($linkJobId): string {
+            $linkId = (int) ($row['id'] ?? 0);
+            if ($linkId < 1) {
+                return '—';
+            }
+
+            return '<form class="dg-form" method="post" action="/app?page=auftrag&amp;id=' . $linkJobId . '">'
+                . '<input type="hidden" name="_csrf" value="' . View::escape(Csrf::token()) . '">'
+                . '<input type="hidden" name="id" value="' . $linkJobId . '">'
+                . '<input type="hidden" name="link_id" value="' . $linkId . '">'
+                . '<input type="hidden" name="order_job_step_link_remove" value="1">'
+                . '<button type="submit" class="dg-button dg-button--small">Lösen</button>'
+                . '</form>';
+        }
+    )->render();
+  ?>
+
+  <?php if (count($stepRows) >= 2) : ?>
+    <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>">
+      <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+      <input type="hidden" name="id" value="<?= $jobId ?>">
+      <input type="hidden" name="order_job_step_link_add" value="1">
+      <div class="dg-form-grid">
+        <label class="dg-field">
+          <span>Vorgänger</span>
+          <select name="predecessor_step_id" required>
+            <option value="">Bitte wählen</option>
+            <?php foreach ($stepRows as $stepOption) : ?>
+              <option value="<?= (int) ($stepOption['id'] ?? 0) ?>"><?= View::escape((string) ($stepOption['label'] ?? '')) ?></option>
+            <?php endforeach; ?>
+          </select>
+        </label>
+        <label class="dg-field">
+          <span>Nachfolger</span>
+          <select name="successor_step_id" required>
+            <option value="">Bitte wählen</option>
+            <?php foreach ($stepRows as $stepOption) : ?>
+              <option value="<?= (int) ($stepOption['id'] ?? 0) ?>"><?= View::escape((string) ($stepOption['label'] ?? '')) ?></option>
+            <?php endforeach; ?>
+          </select>
+        </label>
+      </div>
+      <p class="dg-field-hint">Die Abhängigkeit gilt nur zwischen Schritten dieses Auftrags.</p>
+      <div class="dg-form-actions">
+        <button type="submit" class="dg-button dg-button--primary">Abhängigkeit anlegen</button>
+      </div>
+    </form>
+  <?php else : ?>
+    <p class="dg-field-hint">Mindestens zwei Schritte sind nötig, bevor eine Abhängigkeit gesetzt werden kann.</p>
+  <?php endif; ?>
 </section>
