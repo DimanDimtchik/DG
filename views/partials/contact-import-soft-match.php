@@ -17,10 +17,9 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
 ?>
 <?php if ($softRows !== []) : ?>
 <section class="dg-panel dg-panel--notice dg-mb-4 dg-stack">
-  <h2 class="dg-subsection-title">Ähnlicher Kontakt gefunden</h2>
+  <h2 class="dg-subsection-title"><?= View::escape(UiLocale::text('crm.contacts.import.soft_title', 'Ähnlicher Kontakt gefunden')) ?></h2>
   <p class="dg-muted">
-    Diese Importzeilen ähneln einem bestehenden Kontakt. Bitte zuordnen, als neu anlegen oder überspringen.
-    Kein stilles Zusammenführen. Noch nicht gespeichert.
+    <?= View::escape(UiLocale::text('crm.contacts.import.soft_lead', 'Diese Importzeilen ähneln einem bestehenden Kontakt. Bitte zuordnen, als neu anlegen oder überspringen. Kein stilles Zusammenführen. Noch nicht gespeichert.')) ?>
   </p>
   <form method="post" action="/app?page=kontakte" class="dg-form">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -29,12 +28,12 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
       <table class="dg-table dg-table--compact">
         <thead>
           <tr>
-            <th>Zeile</th>
-            <th>Import</th>
-            <th>Treffer</th>
-            <th>Ähnlichkeit</th>
-            <th>Gründe</th>
-            <th>Aktion</th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.row', 'Zeile')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.import_col', 'Import')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.match', 'Treffer')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.similarity', 'Ähnlichkeit')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.reasons', 'Gründe')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.action', 'Aktion')) ?></th>
           </tr>
         </thead>
         <tbody>
@@ -63,7 +62,7 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
                 <?= View::escape($existingLabel) ?>
                 <?php if ($existingId > 0) : ?>
                   <span class="dg-table__actions-group">
-                    <a class="dg-button dg-button--small" href="/app?page=kontakte&amp;action=edit&amp;id=<?= $existingId ?>">Treffer öffnen</a>
+                    <a class="dg-button dg-button--small" href="/app?page=kontakte&amp;action=edit&amp;id=<?= $existingId ?>"><?= View::escape(UiLocale::text('crm.contacts.import.open_match', 'Treffer öffnen')) ?></a>
                   </span>
                 <?php endif; ?>
               </td>
@@ -71,12 +70,12 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
               <td><?= View::escape($reasonsText) ?></td>
               <td>
                 <label class="dg-field">
-                  <span class="dg-visually-hidden">Aktion Zeile <?= $rowNum ?></span>
+                  <span class="dg-visually-hidden"><?= View::escape(UiLocale::tf('crm.contacts.import.action_row', ['row' => (string) $rowNum], 'Aktion Zeile ' . $rowNum)) ?></span>
                   <select name="soft_row[<?= $rowNum ?>][decision]">
-                    <option value="">— bitte wählen —</option>
-                    <option value="assign"<?= $defaultDecision === 'assign' ? ' selected' : '' ?>>Zuordnen</option>
-                    <option value="create"<?= $defaultDecision === 'create' ? ' selected' : '' ?>>Neu anlegen</option>
-                    <option value="skip">Überspringen</option>
+                    <option value=""><?= View::escape(UiLocale::text('crm.contacts.choose', '— bitte wählen —')) ?></option>
+                    <option value="assign"<?= $defaultDecision === 'assign' ? ' selected' : '' ?>><?= View::escape(UiLocale::text('crm.contacts.import.assign', 'Zuordnen')) ?></option>
+                    <option value="create"<?= $defaultDecision === 'create' ? ' selected' : '' ?>><?= View::escape(UiLocale::text('crm.contacts.import.create_new', 'Neu anlegen')) ?></option>
+                    <option value="skip"><?= View::escape(UiLocale::text('crm.contacts.import.skip', 'Überspringen')) ?></option>
                   </select>
                 </label>
               </td>
@@ -86,7 +85,7 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
       </table>
     </div>
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button dg-button--primary">Entscheidungen übernehmen</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= View::escape(UiLocale::text('crm.contacts.import.apply_decisions', 'Entscheidungen übernehmen')) ?></button>
     </div>
   </form>
 </section>
@@ -94,23 +93,22 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
 
 <?php if ($softRows === [] && $softDecided !== []) : ?>
 <section class="dg-panel dg-panel--notice dg-mb-4 dg-stack">
-  <h2 class="dg-subsection-title">Ähnliche Kontakte speichern</h2>
+  <h2 class="dg-subsection-title"><?= View::escape(UiLocale::text('crm.contacts.import.soft_save_title', 'Ähnliche Kontakte speichern')) ?></h2>
   <p class="dg-muted">
-    Alle Zeilen sind entschieden (<?= count($softDecided) ?>).
-    Jetzt speichern: Zuordnungen aktualisieren, neue Kontakte anlegen, Überspringen verwerfen.
+    <?= View::escape(UiLocale::tf('crm.contacts.import.soft_save_lead', ['count' => (string) count($softDecided)], 'Alle Zeilen sind entschieden (' . count($softDecided) . '). Jetzt speichern: Zuordnungen aktualisieren, neue Kontakte anlegen, Überspringen verwerfen.')) ?>
   </p>
   <form method="post" action="/app?page=kontakte" class="dg-form">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
     <input type="hidden" name="contact_import_soft_match_commit" value="1">
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button dg-button--primary">Import speichern</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= View::escape(UiLocale::text('crm.contacts.import.save', 'Import speichern')) ?></button>
     </div>
   </form>
   <form method="post" action="/app?page=kontakte" class="dg-form">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
     <input type="hidden" name="contact_import_soft_match_discard" value="1">
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button">Entscheidungen verwerfen</button>
+      <button type="submit" class="dg-button"><?= View::escape(UiLocale::text('crm.contacts.import.discard_decisions', 'Entscheidungen verwerfen')) ?></button>
     </div>
   </form>
 </section>

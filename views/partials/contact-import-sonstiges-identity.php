@@ -23,10 +23,9 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
 }
 ?>
 <section class="dg-panel dg-panel--warning dg-mb-4 dg-stack">
-  <h2 class="dg-subsection-title">Name / Steuernummer prüfen</h2>
+  <h2 class="dg-subsection-title"><?= View::escape(UiLocale::text('crm.contacts.import.identity_title', 'Name / Steuernummer prüfen')) ?></h2>
   <p class="dg-muted">
-    Beim Aktualisieren weichen Name oder Steuernummer vom bestehenden Kontakt ab.
-    Bitte bestätigen: Dateiwerte übernehmen, Bestand behalten oder Zeile überspringen. Noch nicht gespeichert.
+    <?= View::escape(UiLocale::text('crm.contacts.import.identity_lead', 'Beim Aktualisieren weichen Name oder Steuernummer vom bestehenden Kontakt ab. Bitte bestätigen: Dateiwerte übernehmen, Bestand behalten oder Zeile überspringen. Noch nicht gespeichert.')) ?>
   </p>
   <form method="post" action="/app?page=kontakte" class="dg-form">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -35,12 +34,12 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
       <table class="dg-table dg-table--compact">
         <thead>
           <tr>
-            <th>Zeile</th>
-            <th>Treffer</th>
-            <th>Abweichung</th>
-            <th>Bestand</th>
-            <th>Datei</th>
-            <th>Entscheidung</th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.row', 'Zeile')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.match', 'Treffer')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.difference', 'Abweichung')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.existing', 'Bestand')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import_file', 'Datei')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.decision', 'Entscheidung')) ?></th>
           </tr>
         </thead>
         <tbody>
@@ -50,10 +49,10 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
               $reasons = is_array($ir['reasons'] ?? null) ? $ir['reasons'] : [];
               $reasonLabels = [];
               if (in_array('name', $reasons, true)) {
-                  $reasonLabels[] = 'Name';
+                  $reasonLabels[] = UiLocale::text('crm.contacts.import.name', 'Name');
               }
               if (in_array('tax_number', $reasons, true)) {
-                  $reasonLabels[] = 'Steuernummer';
+                  $reasonLabels[] = UiLocale::text('crm.contacts.field.tax_number', 'Steuernummer');
               }
               $existingBits = [];
               $incomingBits = [];
@@ -66,12 +65,12 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
                       : '—';
               }
               if (in_array('tax_number', $reasons, true)) {
-                  $existingBits[] = 'StNr: ' . (
+                  $existingBits[] = UiLocale::text('crm.contacts.import.tax_short', 'StNr: ') . (
                       trim((string) ($ir['existing_tax'] ?? '')) !== ''
                           ? (string) $ir['existing_tax']
                           : '—'
                   );
-                  $incomingBits[] = 'StNr: ' . (
+                  $incomingBits[] = UiLocale::text('crm.contacts.import.tax_short', 'StNr: ') . (
                       trim((string) ($ir['incoming_tax'] ?? '')) !== ''
                           ? (string) $ir['incoming_tax']
                           : '—'
@@ -86,12 +85,12 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
               <td><?= View::escape(implode(' · ', $incomingBits)) ?></td>
               <td>
                 <label class="dg-field">
-                  <span class="dg-visually-hidden">Entscheidung Zeile <?= $rowNum ?></span>
+                  <span class="dg-visually-hidden"><?= View::escape(UiLocale::tf('crm.contacts.import.decision_row', ['row' => (string) $rowNum], 'Entscheidung Zeile ' . $rowNum)) ?></span>
                   <select name="identity_row[<?= $rowNum ?>][decision]">
-                    <option value="">— bitte wählen —</option>
-                    <option value="accept">Datei übernehmen</option>
-                    <option value="keep">Bestand behalten</option>
-                    <option value="skip">Zeile überspringen</option>
+                    <option value=""><?= View::escape(UiLocale::text('crm.contacts.choose', '— bitte wählen —')) ?></option>
+                    <option value="accept"><?= View::escape(UiLocale::text('crm.contacts.import.take_file', 'Datei übernehmen')) ?></option>
+                    <option value="keep"><?= View::escape(UiLocale::text('crm.contacts.import.keep_existing', 'Bestand behalten')) ?></option>
+                    <option value="skip"><?= View::escape(UiLocale::text('crm.contacts.import.skip_row', 'Zeile überspringen')) ?></option>
                   </select>
                 </label>
               </td>
@@ -101,7 +100,7 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
       </table>
     </div>
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button dg-button--primary">Identität übernehmen</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= View::escape(UiLocale::text('crm.contacts.import.identity_submit', 'Identität übernehmen')) ?></button>
     </div>
   </form>
 </section>

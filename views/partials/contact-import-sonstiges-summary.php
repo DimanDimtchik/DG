@@ -21,27 +21,27 @@ if ($proposals < 1 && $remaps < 1 && $conflicts < 1 && $staff < 1) {
 }
 ?>
 <section class="dg-panel dg-panel--notice dg-mb-4 dg-stack">
-  <h2 class="dg-subsection-title">Import-Vorschläge (noch nicht gespeichert)</h2>
+  <h2 class="dg-subsection-title"><?= View::escape(UiLocale::text('crm.contacts.import.summary_title', 'Import-Vorschläge (noch nicht gespeichert)')) ?></h2>
   <p class="dg-muted">
-    <?= (int) $proposals ?> Kontakt-Vorschlag/Vorschläge in der Zwischenablage.
+    <?= View::escape(UiLocale::tf('crm.contacts.import.summary_proposals', ['count' => (string) $proposals], $proposals . ' Kontakt-Vorschlag/Vorschläge in der Zwischenablage.')) ?>
     <?php if ($remaps > 0) : ?>
-      <?= (int) $remaps ?> Nummern-Anpassung(en) unten prüfen.
+      <?= View::escape(UiLocale::tf('crm.contacts.import.summary_remaps', ['count' => (string) $remaps], $remaps . ' Nummern-Anpassung(en) unten prüfen.')) ?>
     <?php endif; ?>
     <?php if ($conflicts > 0) : ?>
-      <?= (int) $conflicts ?> Nummernkonflikt(e) unten prüfen.
+      <?= View::escape(UiLocale::tf('crm.contacts.import.summary_conflicts', ['count' => (string) $conflicts], $conflicts . ' Nummernkonflikt(e) unten prüfen.')) ?>
     <?php endif; ?>
     <?php if ($staff > 0) : ?>
-      <?= (int) $staff ?> Mitarbeiter-Verdacht unten prüfen.
+      <?= View::escape(UiLocale::tf('crm.contacts.import.summary_staff', ['count' => (string) $staff], $staff . ' Mitarbeiter-Verdacht unten prüfen.')) ?>
     <?php endif; ?>
     <?php if ($remaps < 1 && $conflicts < 1 && $staff < 1) : ?>
-      Keine offenen Prüflisten — Speichern folgt in einem späteren Schritt.
+      <?= View::escape(UiLocale::text('crm.contacts.import.summary_clear', 'Keine offenen Prüflisten — Speichern folgt in einem späteren Schritt.')) ?>
     <?php endif; ?>
   </p>
   <form method="post" action="/app?page=kontakte" class="dg-form">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
     <input type="hidden" name="contact_import_sonstiges_discard" value="1">
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button">Import-Vorschläge verwerfen</button>
+      <button type="submit" class="dg-button"><?= View::escape(UiLocale::text('crm.contacts.import.discard', 'Import-Vorschläge verwerfen')) ?></button>
     </div>
   </form>
 </section>

@@ -136,6 +136,4481 @@ msgctxt "crm.catalog.ready"
 msgid "Katalog geladen"
 msgstr "Catalog loaded"
 
+#. crm.contacts.access.after_save
+msgctxt "crm.contacts.access.after_save"
+msgid "Einladungen gehen nach dem Speichern an die Kontakt-E-Mail."
+msgstr "Invitations go to the contact email after saving."
+
+#. crm.contacts.access.app
+msgctxt "crm.contacts.access.app"
+msgid "Mitarbeiter-App"
+msgstr "Employee app"
+
+#. crm.contacts.access.app_invite
+msgctxt "crm.contacts.access.app_invite"
+msgid "App-Einladung senden / erneut"
+msgstr "Send app invitation / again"
+
+#. crm.contacts.access.crm
+msgctxt "crm.contacts.access.crm"
+msgid "CRM-Zugang"
+msgstr "CRM access"
+
+#. crm.contacts.access.dsgvo
+msgctxt "crm.contacts.access.dsgvo"
+msgid "Ich bestätige, dass dieses Geheimnis vertraulich übermittelt wird (kein ungesicherter Kanal wie offene E-Mail/Chat) und der Mitarbeiter informiert wird."
+msgstr "I confirm that this secret is passed on confidentially (not via an unsecured channel such as open email or chat) and that the employee is informed."
+
+#. crm.contacts.access.enter_manual
+msgctxt "crm.contacts.access.enter_manual"
+msgid "Manuell eingeben"
+msgstr "Enter manually"
+
+#. crm.contacts.access.invite_app
+msgctxt "crm.contacts.access.invite_app"
+msgid "Zur Mitarbeiter-App einladen (E-Mail mit Download + Verbinden-Link)"
+msgstr "Invite to the employee app (email with download and connect link)"
+
+#. crm.contacts.access.invite_crm
+msgctxt "crm.contacts.access.invite_crm"
+msgid "CRM-Passwort-Einladung senden"
+msgstr "Send CRM password invitation"
+
+#. crm.contacts.access.invite_mailbox
+msgctxt "crm.contacts.access.invite_mailbox"
+msgid "Postfach-Passwort-Einladung senden (nur wenn Postfach angelegt wird/existiert)"
+msgstr "Send mailbox password invitation (only if a mailbox is created or exists)"
+
+#. crm.contacts.access.invite_pin
+msgctxt "crm.contacts.access.invite_pin"
+msgid "Stempeluhr-PIN-Einladung senden"
+msgstr "Send time-clock PIN invitation"
+
+#. crm.contacts.access.lead
+msgctxt "crm.contacts.access.lead"
+msgid "Getrennte Einladungen: Mitarbeiter vergeben Passwort/PIN selbst per Link — oder Sie tragen manuell ein (dann DSGVO-Bestätigung). Keine Geheimnisse in der E-Mail."
+msgstr "Separate invitations: employees set password/PIN themselves via a link — or you enter them manually (then a privacy confirmation). No secrets in the email."
+
+#. crm.contacts.access.link
+msgctxt "crm.contacts.access.link"
+msgid "Link"
+msgstr "Link"
+
+#. crm.contacts.access.mailbox
+msgctxt "crm.contacts.access.mailbox"
+msgid "Geschäfts-Postfach"
+msgstr "Business mailbox"
+
+#. crm.contacts.access.manual
+msgctxt "crm.contacts.access.manual"
+msgid "manuell"
+msgstr "manual"
+
+#. crm.contacts.access.mode
+msgctxt "crm.contacts.access.mode"
+msgid "Modus"
+msgstr "Mode"
+
+#. crm.contacts.access.new_mailbox_password
+msgctxt "crm.contacts.access.new_mailbox_password"
+msgid "Neues Postfach-Passwort"
+msgstr "New mailbox password"
+
+#. crm.contacts.access.new_password
+msgctxt "crm.contacts.access.new_password"
+msgid "Neues Passwort"
+msgstr "New password"
+
+#. crm.contacts.access.no_mailbox
+msgctxt "crm.contacts.access.no_mailbox"
+msgid "Kein privates Postfach verknüpft — zuerst anlegen (Einstellungen → Postfächer oder Auto-Anlage)."
+msgstr "No private mailbox linked — create one first (Settings → Mailboxes or automatic creation)."
+
+#. crm.contacts.access.open
+msgctxt "crm.contacts.access.open"
+msgid "Noch offen"
+msgstr "Still open"
+
+#. crm.contacts.access.pin
+msgctxt "crm.contacts.access.pin"
+msgid "Stempeluhr-PIN"
+msgstr "Time-clock PIN"
+
+#. crm.contacts.access.pin_label
+msgctxt "crm.contacts.access.pin_label"
+msgid "PIN ({min}–{max} Ziffern)"
+msgstr "PIN ({min}–{max} digits)"
+
+#. crm.contacts.access.repeat
+msgctxt "crm.contacts.access.repeat"
+msgid "Wiederholen"
+msgstr "Repeat"
+
+#. crm.contacts.access.save_first
+msgctxt "crm.contacts.access.save_first"
+msgid "Bitte zuerst speichern."
+msgstr "Please save first."
+
+#. crm.contacts.access.save_password
+msgctxt "crm.contacts.access.save_password"
+msgid "Passwort speichern"
+msgstr "Save password"
+
+#. crm.contacts.access.save_pin
+msgctxt "crm.contacts.access.save_pin"
+msgid "PIN speichern"
+msgstr "Save PIN"
+
+#. crm.contacts.access.send_again
+msgctxt "crm.contacts.access.send_again"
+msgid "Einladung senden / erneut"
+msgstr "Send invitation / again"
+
+#. crm.contacts.access.send_link
+msgctxt "crm.contacts.access.send_link"
+msgid "Link senden"
+msgstr "Send link"
+
+#. crm.contacts.akte.date
+msgctxt "crm.contacts.akte.date"
+msgid "Datum"
+msgstr "Date"
+
+#. crm.contacts.akte.direction
+msgctxt "crm.contacts.akte.direction"
+msgid "Richtung"
+msgstr "Direction"
+
+#. crm.contacts.akte.documents
+msgctxt "crm.contacts.akte.documents"
+msgid "Dokumente"
+msgstr "Documents"
+
+#. crm.contacts.akte.download
+msgctxt "crm.contacts.akte.download"
+msgid "Download"
+msgstr "Download"
+
+#. crm.contacts.akte.in
+msgctxt "crm.contacts.akte.in"
+msgid "Eingang"
+msgstr "Incoming"
+
+#. crm.contacts.akte.kind
+msgctxt "crm.contacts.akte.kind"
+msgid "Art"
+msgstr "Type"
+
+#. crm.contacts.akte.linked
+msgctxt "crm.contacts.akte.linked"
+msgid " · verknüpft"
+msgstr " · linked"
+
+#. crm.contacts.akte.mails
+msgctxt "crm.contacts.akte.mails"
+msgid "Mails"
+msgstr "Emails"
+
+#. crm.contacts.akte.no_docs
+msgctxt "crm.contacts.akte.no_docs"
+msgid "Keine Belege, Verfasser-Dokumente oder HR-Dateien zu diesem Kontakt."
+msgstr "No documents, writer files or HR files for this contact."
+
+#. crm.contacts.akte.no_mail_access
+msgctxt "crm.contacts.akte.no_mail_access"
+msgid "Kein Zugriff auf Post — verknüpfte Mails werden hier nicht angezeigt."
+msgstr "No access to mail — linked emails are not shown here."
+
+#. crm.contacts.akte.no_mails
+msgctxt "crm.contacts.akte.no_mails"
+msgid "Keine Mails zu diesem Kontakt (Verknüpfung oder E-Mail-Treffer)."
+msgstr "No emails for this contact (link or email match)."
+
+#. crm.contacts.akte.note
+msgctxt "crm.contacts.akte.note"
+msgid "Hinweis"
+msgstr "Note"
+
+#. crm.contacts.akte.open
+msgctxt "crm.contacts.akte.open"
+msgid "Öffnen"
+msgstr "Open"
+
+#. crm.contacts.akte.out
+msgctxt "crm.contacts.akte.out"
+msgid "Ausgang"
+msgstr "Outgoing"
+
+#. crm.contacts.akte.party
+msgctxt "crm.contacts.akte.party"
+msgid "Gegenstelle"
+msgstr "Counterparty"
+
+#. crm.contacts.akte.subject
+msgctxt "crm.contacts.akte.subject"
+msgid "Betreff"
+msgstr "Subject"
+
+#. crm.contacts.akte.title
+msgctxt "crm.contacts.akte.title"
+msgid "Titel"
+msgstr "Title"
+
+#. crm.contacts.back_list
+msgctxt "crm.contacts.back_list"
+msgid "Zurück zu Kontakten"
+msgstr "Back to contacts"
+
+#. crm.contacts.back_voucher
+msgctxt "crm.contacts.back_voucher"
+msgid "Zurück zur Belegerfassung"
+msgstr "Back to document entry"
+
+#. crm.contacts.back_writer
+msgctxt "crm.contacts.back_writer"
+msgid "Zurück zum Dokumentenverfasser"
+msgstr "Back to document writer"
+
+#. crm.contacts.bank.account_id
+msgctxt "crm.contacts.bank.account_id"
+msgid "Account-ID (Stripe)"
+msgstr "Account ID (Stripe)"
+
+#. crm.contacts.bank.bin
+msgctxt "crm.contacts.bank.bin"
+msgid "BIN (6–8 Ziffern)"
+msgstr "BIN (6–8 digits)"
+
+#. crm.contacts.bank.brand
+msgctxt "crm.contacts.bank.brand"
+msgid "Kartenart (Code)"
+msgstr "Card type (code)"
+
+#. crm.contacts.bank.card_check
+msgctxt "crm.contacts.bank.card_check"
+msgid "Prüfziffer ungewöhnlich — bitte Nummer prüfen, Maske gesetzt"
+msgstr "Check digit looks unusual — please check the number, mask applied"
+
+#. crm.contacts.bank.card_detected
+msgctxt "crm.contacts.bank.card_detected"
+msgid "Erkannt und maskiert — Vollnummer nicht gespeichert"
+msgstr "Recognised and masked — full number not stored"
+
+#. crm.contacts.bank.card_entry
+msgctxt "crm.contacts.bank.card_entry"
+msgid "Kartennummer eingeben (nur zur Erkennung)"
+msgstr "Enter card number (recognition only)"
+
+#. crm.contacts.bank.card_entry_ph
+msgctxt "crm.contacts.bank.card_entry_ph"
+msgid "Nummer tippen oder einfügen — wird nicht gespeichert"
+msgstr "Type or paste the number — it is not stored"
+
+#. crm.contacts.bank.card_pci
+msgctxt "crm.contacts.bank.card_pci"
+msgid "Die volle Nummer wird nicht gespeichert (PCI). Nach Erkennung bleiben Maske, Kartenart und Institut. Für monatliche Einzüge: IBAN/SEPA oder Zahlungsdienst-Token (Stripe o. ä.)."
+msgstr "The full number is not stored (PCI). After recognition the mask, card type and issuer remain. For monthly collections: IBAN/SEPA or a payment-service token (Stripe or similar)."
+
+#. crm.contacts.bank.card_title
+msgctxt "crm.contacts.bank.card_title"
+msgid "Konto / Zahlungsdienst {n}"
+msgstr "Account / payment service {n}"
+
+#. crm.contacts.bank.creditor
+msgctxt "crm.contacts.bank.creditor"
+msgid "Gläubiger-ID (SEPA)"
+msgstr "Creditor ID (SEPA)"
+
+#. crm.contacts.bank.detail.account_holder
+msgctxt "crm.contacts.bank.detail.account_holder"
+msgid "Kontoinhaber"
+msgstr "Account holder"
+
+#. crm.contacts.bank.detail.account_id
+msgctxt "crm.contacts.bank.detail.account_id"
+msgid "Account-ID"
+msgstr "Account ID"
+
+#. crm.contacts.bank.detail.bank_name
+msgctxt "crm.contacts.bank.detail.bank_name"
+msgid "Bank / Anbieter"
+msgstr "Bank / provider"
+
+#. crm.contacts.bank.detail.bic
+msgctxt "crm.contacts.bank.detail.bic"
+msgid "BIC"
+msgstr "BIC"
+
+#. crm.contacts.bank.detail.bin
+msgctxt "crm.contacts.bank.detail.bin"
+msgid "BIN"
+msgstr "BIN"
+
+#. crm.contacts.bank.detail.card_brand
+msgctxt "crm.contacts.bank.detail.card_brand"
+msgid "Kartenart (Code)"
+msgstr "Card brand (code)"
+
+#. crm.contacts.bank.detail.card_issuer
+msgctxt "crm.contacts.bank.detail.card_issuer"
+msgid "Karteninstitut"
+msgstr "Card issuer"
+
+#. crm.contacts.bank.detail.card_last4
+msgctxt "crm.contacts.bank.detail.card_last4"
+msgid "Letzte 4 Ziffern"
+msgstr "Last 4 digits"
+
+#. crm.contacts.bank.detail.card_number_masked
+msgctxt "crm.contacts.bank.detail.card_number_masked"
+msgid "Kartennummer (maskiert)"
+msgstr "Card number (masked)"
+
+#. crm.contacts.bank.detail.creditor_id
+msgctxt "crm.contacts.bank.detail.creditor_id"
+msgid "Gläubiger-ID"
+msgstr "Creditor ID"
+
+#. crm.contacts.bank.detail.email
+msgctxt "crm.contacts.bank.detail.email"
+msgid "E-Mail"
+msgstr "Email"
+
+#. crm.contacts.bank.detail.expiry
+msgctxt "crm.contacts.bank.detail.expiry"
+msgid "Gültig bis"
+msgstr "Valid until"
+
+#. crm.contacts.bank.detail.iban
+msgctxt "crm.contacts.bank.detail.iban"
+msgid "IBAN"
+msgstr "IBAN"
+
+#. crm.contacts.bank.detail.merchant_id
+msgctxt "crm.contacts.bank.detail.merchant_id"
+msgid "Merchant-ID"
+msgstr "Merchant ID"
+
+#. crm.contacts.bank.detail.profile_id
+msgctxt "crm.contacts.bank.detail.profile_id"
+msgid "Profile-ID"
+msgstr "Profile ID"
+
+#. crm.contacts.bank.detail.provider
+msgctxt "crm.contacts.bank.detail.provider"
+msgid "Kartennetz / Anbieter"
+msgstr "Card network / provider"
+
+#. crm.contacts.bank.expiry
+msgctxt "crm.contacts.bank.expiry"
+msgid "Gültig bis"
+msgstr "Valid until"
+
+#. crm.contacts.bank.holder
+msgctxt "crm.contacts.bank.holder"
+msgid "Kontoinhaber"
+msgstr "Account holder"
+
+#. crm.contacts.bank.iban_hint
+msgctxt "crm.contacts.bank.iban_hint"
+msgid "Viele Kreditkarten haben eine eigene IBAN für SEPA — Bank/BIC werden daraus vorgeschlagen. Für Rechnungen und Daueraufträge ist die IBAN maßgeblich."
+msgstr "Many credit cards have their own IBAN for SEPA. Bank and BIC are suggested from it. For invoices and standing orders the IBAN is decisive."
+
+#. crm.contacts.bank.issuer
+msgctxt "crm.contacts.bank.issuer"
+msgid "Karteninstitut"
+msgstr "Card issuer"
+
+#. crm.contacts.bank.label
+msgctxt "crm.contacts.bank.label"
+msgid "Bezeichnung"
+msgstr "Label"
+
+#. crm.contacts.bank.last4
+msgctxt "crm.contacts.bank.last4"
+msgid "Letzte 4 Ziffern"
+msgstr "Last 4 digits"
+
+#. crm.contacts.bank.masked
+msgctxt "crm.contacts.bank.masked"
+msgid "Kartennummer (maskiert)"
+msgstr "Card number (masked)"
+
+#. crm.contacts.bank.merchant
+msgctxt "crm.contacts.bank.merchant"
+msgid "Merchant-ID"
+msgstr "Merchant ID"
+
+#. crm.contacts.bank.name
+msgctxt "crm.contacts.bank.name"
+msgid "Bank / Institut"
+msgstr "Bank / institution"
+
+#. crm.contacts.bank.network
+msgctxt "crm.contacts.bank.network"
+msgid "Kartennetz"
+msgstr "Card network"
+
+#. crm.contacts.bank.paypal_email
+msgctxt "crm.contacts.bank.paypal_email"
+msgid "E-Mail (PayPal o. ä.)"
+msgstr "Email (PayPal or similar)"
+
+#. crm.contacts.bank.primary
+msgctxt "crm.contacts.bank.primary"
+msgid "Hauptkonto auf Dokumenten (Rechnung)"
+msgstr "Primary account on documents (invoice)"
+
+#. crm.contacts.bank.primary_docs
+msgctxt "crm.contacts.bank.primary_docs"
+msgid "Hauptkonto (Dokumente)"
+msgstr "Primary account (documents)"
+
+#. crm.contacts.bank.profile_id
+msgctxt "crm.contacts.bank.profile_id"
+msgid "Profile-ID (Mollie)"
+msgstr "Profile ID (Mollie)"
+
+#. crm.contacts.bank.type
+msgctxt "crm.contacts.bank.type"
+msgid "Typ"
+msgstr "Type"
+
+#. crm.contacts.bank.type.amazon_pay
+msgctxt "crm.contacts.bank.type.amazon_pay"
+msgid "Amazon Pay"
+msgstr "Amazon Pay"
+
+#. crm.contacts.bank.type.apple_pay
+msgctxt "crm.contacts.bank.type.apple_pay"
+msgid "Apple Pay (über Acquirer)"
+msgstr "Apple Pay (via acquirer)"
+
+#. crm.contacts.bank.type.giro
+msgctxt "crm.contacts.bank.type.giro"
+msgid "Girokonto"
+msgstr "Current account"
+
+#. crm.contacts.bank.type.google_pay
+msgctxt "crm.contacts.bank.type.google_pay"
+msgid "Google Pay (über Acquirer)"
+msgstr "Google Pay (via acquirer)"
+
+#. crm.contacts.bank.type.klarna
+msgctxt "crm.contacts.bank.type.klarna"
+msgid "Klarna"
+msgstr "Klarna"
+
+#. crm.contacts.bank.type.kreditkarte
+msgctxt "crm.contacts.bank.type.kreditkarte"
+msgid "Kreditkarte"
+msgstr "Credit card"
+
+#. crm.contacts.bank.type.mollie
+msgctxt "crm.contacts.bank.type.mollie"
+msgid "Mollie"
+msgstr "Mollie"
+
+#. crm.contacts.bank.type.paypal
+msgctxt "crm.contacts.bank.type.paypal"
+msgid "PayPal"
+msgstr "PayPal"
+
+#. crm.contacts.bank.type.sepa_lastschrift
+msgctxt "crm.contacts.bank.type.sepa_lastschrift"
+msgid "SEPA-Lastschrift (Einzug)"
+msgstr "SEPA direct debit (collection)"
+
+#. crm.contacts.bank.type.sonstiges
+msgctxt "crm.contacts.bank.type.sonstiges"
+msgid "Sonstiger Zahlungsdienst"
+msgstr "Other payment service"
+
+#. crm.contacts.bank.type.sparkonto
+msgctxt "crm.contacts.bank.type.sparkonto"
+msgid "Sparkonto / Tagesgeld"
+msgstr "Savings / overnight account"
+
+#. crm.contacts.bank.type.stripe
+msgctxt "crm.contacts.bank.type.stripe"
+msgid "Stripe"
+msgstr "Stripe"
+
+#. crm.contacts.bank.yes
+msgctxt "crm.contacts.bank.yes"
+msgid "ja"
+msgstr "yes"
+
+#. crm.contacts.bank_add
+msgctxt "crm.contacts.bank_add"
+msgid "+ Konto / Zahlungsdienst hinzufügen"
+msgstr "+ Add account / payment service"
+
+#. crm.contacts.bank_lead
+msgctxt "crm.contacts.bank_lead"
+msgid "Mehrere Girokonten, Kreditkarten und Zahlungsdienste möglich. Kreditkartennummer nur zur Erkennung — gespeichert wird die Maske; IBAN der Karte für SEPA/Dokumente."
+msgstr "Several current accounts, credit cards and payment services are possible. The card number is used only for recognition; the masked value is stored. The card IBAN is used for SEPA/documents."
+
+#. crm.contacts.card.availability_ph
+msgctxt "crm.contacts.card.availability_ph"
+msgid "z. B. Mo–Do 9–17 Uhr, Fr nur Vormittag"
+msgstr "e.g. Mon–Thu 9–17, Fri morning only"
+
+#. crm.contacts.card.choose_person
+msgctxt "crm.contacts.card.choose_person"
+msgid "— Person wählen —"
+msgstr "— choose person —"
+
+#. crm.contacts.card.employee
+msgctxt "crm.contacts.card.employee"
+msgid "Mitarbeiter {n}"
+msgstr "Employee {n}"
+
+#. crm.contacts.card.person_required
+msgctxt "crm.contacts.card.person_required"
+msgid "Person aus Kontakten *"
+msgstr "Person from contacts *"
+
+#. crm.contacts.card.remove
+msgctxt "crm.contacts.card.remove"
+msgid "Entfernen"
+msgstr "Remove"
+
+#. crm.contacts.card.responsibility_ph
+msgctxt "crm.contacts.card.responsibility_ph"
+msgid "z. B. Buchhaltung, Lohn, Steuererklärung"
+msgstr "e.g. accounting, payroll, tax return"
+
+#. crm.contacts.choose
+msgctxt "crm.contacts.choose"
+msgid "— bitte wählen —"
+msgstr "— please choose —"
+
+#. crm.contacts.col.availability
+msgctxt "crm.contacts.col.availability"
+msgid "Erreichbarkeit"
+msgstr "Availability"
+
+#. crm.contacts.col.department
+msgctxt "crm.contacts.col.department"
+msgid "Abteilung"
+msgstr "Department"
+
+#. crm.contacts.col.full_name
+msgctxt "crm.contacts.col.full_name"
+msgid "Name"
+msgstr "Name"
+
+#. crm.contacts.col.person
+msgctxt "crm.contacts.col.person"
+msgid "Person"
+msgstr "Person"
+
+#. crm.contacts.col.phone
+msgctxt "crm.contacts.col.phone"
+msgid "Telefon"
+msgstr "Phone"
+
+#. crm.contacts.col.responsibility
+msgctxt "crm.contacts.col.responsibility"
+msgid "Zuständigkeit"
+msgstr "Responsibility"
+
+#. crm.contacts.col_company
+msgctxt "crm.contacts.col_company"
+msgid "Firmenname"
+msgstr "Company name"
+
+#. crm.contacts.col_customer_no
+msgctxt "crm.contacts.col_customer_no"
+msgid "Kundennummer"
+msgstr "Customer number"
+
+#. crm.contacts.col_email
+msgctxt "crm.contacts.col_email"
+msgid "E-Mail"
+msgstr "Email"
+
+#. crm.contacts.col_login
+msgctxt "crm.contacts.col_login"
+msgid "Benutzername"
+msgstr "Username"
+
+#. crm.contacts.col_name
+msgctxt "crm.contacts.col_name"
+msgid "Anzeigename"
+msgstr "Display name"
+
+#. crm.contacts.col_role
+msgctxt "crm.contacts.col_role"
+msgid "Rolle"
+msgstr "Role"
+
+#. crm.contacts.company_add
+msgctxt "crm.contacts.company_add"
+msgid "+ Mitarbeiter verknüpfen"
+msgstr "+ Link employee"
+
+#. crm.contacts.company_lead
+msgctxt "crm.contacts.company_lead"
+msgid "Verknüpfen Sie bestehende Personen-Kontakte mit dieser Firma — inkl. Zuständigkeit und Erreichbarkeit bei der Firma."
+msgstr "Link existing person contacts to this company, including responsibility and availability at the company."
+
+#. crm.contacts.company_staff
+msgctxt "crm.contacts.company_staff"
+msgid "Mitarbeiter der Firma"
+msgstr "Company employees"
+
+#. crm.contacts.company_staff_empty
+msgctxt "crm.contacts.company_staff_empty"
+msgid "Noch keine verknüpften Personen. Bearbeiten Sie den Kontakt, um Mitarbeiter zuzuordnen."
+msgstr "No linked people yet. Edit the contact to assign employees."
+
+#. crm.contacts.contract.annex_ifsg
+msgctxt "crm.contacts.contract.annex_ifsg"
+msgid "Anlage Infektionsschutz / Lebensmittelkontakt"
+msgstr "Annex infection protection / food contact"
+
+#. crm.contacts.contract.annex_pension
+msgctxt "crm.contacts.contract.annex_pension"
+msgid "Anlage Rentenversicherungsbefreiung (Minijob)"
+msgstr "Annex pension insurance exemption (mini-job)"
+
+#. crm.contacts.contract.annex_training
+msgctxt "crm.contacts.contract.annex_training"
+msgid "Anlage Kurzschulung"
+msgstr "Annex short training"
+
+#. crm.contacts.contract.annex_video
+msgctxt "crm.contacts.contract.annex_video"
+msgid "Schulungsvideo-Link in Kurzschulung aufnehmen"
+msgstr "Include training video link in the short training"
+
+#. crm.contacts.contract.current
+msgctxt "crm.contacts.contract.current"
+msgid "Aktueller Arbeitsvertrag:"
+msgstr "Current employment contract:"
+
+#. crm.contacts.contract.default_name
+msgctxt "crm.contacts.contract.default_name"
+msgid "Arbeitsvertrag.pdf"
+msgstr "Employment-contract.pdf"
+
+#. crm.contacts.contract.download
+msgctxt "crm.contacts.contract.download"
+msgid "Herunterladen"
+msgstr "Download"
+
+#. crm.contacts.contract.force
+msgctxt "crm.contacts.contract.force"
+msgid "Trotzdem erzeugen (auch bei fehlenden Pflichtfeldern)"
+msgstr "Create anyway (even if required fields are missing)"
+
+#. crm.contacts.contract.incomplete
+msgctxt "crm.contacts.contract.incomplete"
+msgid "Noch unvollständig für den Nachweis (bitte in den Mitarbeiterdaten ergänzen oder „Trotzdem erzeugen“ nutzen):"
+msgstr "Still incomplete for the record (please complete the employee data or use “Create anyway”):"
+
+#. crm.contacts.contract.lead
+msgctxt "crm.contacts.contract.lead"
+msgid "Erzeugt ein PDF aus Stammdaten und Firmenangaben und legt es als Dokument „Arbeitsvertrag“ ab (auch unter Mitarbeiterdaten → Dokumente). Ein vorhandener Vertrag wird ersetzt. Bitte vor Unterzeichnung prüfen."
+msgstr "Creates a PDF from master data and company details and stores it as the document “Employment contract” (also under Employee data → Documents). An existing contract is replaced. Please check before signing."
+
+#. crm.contacts.contract.missing.contract_start
+msgctxt "crm.contacts.contract.missing.contract_start"
+msgid "Vertragsbeginn oder Eintritt"
+msgstr "Contract start or entry date"
+
+#. crm.contacts.contract.missing.employee_address
+msgctxt "crm.contacts.contract.missing.employee_address"
+msgid "Anschrift der Arbeitnehmerin / des Arbeitnehmers"
+msgstr "Address of the employee"
+
+#. crm.contacts.contract.missing.employee_birth_date
+msgctxt "crm.contacts.contract.missing.employee_birth_date"
+msgid "Geburtsdatum"
+msgstr "Date of birth"
+
+#. crm.contacts.contract.missing.employee_name
+msgctxt "crm.contacts.contract.missing.employee_name"
+msgid "Name der Arbeitnehmerin / des Arbeitnehmers"
+msgstr "Name of the employee"
+
+#. crm.contacts.contract.missing.employer_address
+msgctxt "crm.contacts.contract.missing.employer_address"
+msgid "Firmenanschrift (Einstellungen → Firma)"
+msgstr "Company address (Settings → Company)"
+
+#. crm.contacts.contract.missing.employer_name
+msgctxt "crm.contacts.contract.missing.employer_name"
+msgid "Firmenname (Einstellungen → Firma)"
+msgstr "Company name (Settings → Company)"
+
+#. crm.contacts.contract.missing.job_type
+msgctxt "crm.contacts.contract.missing.job_type"
+msgid "Art der Tätigkeit"
+msgstr "Type of work"
+
+#. crm.contacts.contract.missing.legal_guardian_address
+msgctxt "crm.contacts.contract.missing.legal_guardian_address"
+msgid "Gesetzliche Vertretung (Anschrift)"
+msgstr "Legal guardian (address)"
+
+#. crm.contacts.contract.missing.legal_guardian_name
+msgctxt "crm.contacts.contract.missing.legal_guardian_name"
+msgid "Gesetzliche Vertretung (Name)"
+msgstr "Legal guardian (name)"
+
+#. crm.contacts.contract.missing.salary
+msgctxt "crm.contacts.contract.missing.salary"
+msgid "Lohn / Gehalt"
+msgstr "Wage / salary"
+
+#. crm.contacts.contract.missing.vacation_days
+msgctxt "crm.contacts.contract.missing.vacation_days"
+msgid "Urlaubstage (Mitarbeiterfeld oder Urlaubskonto)"
+msgstr "Vacation days (employee field or vacation account)"
+
+#. crm.contacts.contract.missing.work_location
+msgctxt "crm.contacts.contract.missing.work_location"
+msgid "Arbeitsort"
+msgstr "Place of work"
+
+#. crm.contacts.contract.missing.working_hours
+msgctxt "crm.contacts.contract.missing.working_hours"
+msgid "Arbeitszeit"
+msgstr "Working hours"
+
+#. crm.contacts.contract.missing_suffix
+msgctxt "crm.contacts.contract.missing_suffix"
+msgid " Fehlt: {fields}."
+msgstr " Missing: {fields}."
+
+#. crm.contacts.contract.submit
+msgctxt "crm.contacts.contract.submit"
+msgid "Vertrag als PDF erzeugen"
+msgstr "Create contract as PDF"
+
+#. crm.contacts.contract.type
+msgctxt "crm.contacts.contract.type"
+msgid "Vertragsart"
+msgstr "Contract type"
+
+#. crm.contacts.contract.type.fulltime
+msgctxt "crm.contacts.contract.type.fulltime"
+msgid "Vollzeit"
+msgstr "Full-time"
+
+#. crm.contacts.contract.type.minijob
+msgctxt "crm.contacts.contract.type.minijob"
+msgid "Minijob (geringfügig)"
+msgstr "Mini-job (marginal)"
+
+#. crm.contacts.contract.type.parttime
+msgctxt "crm.contacts.contract.type.parttime"
+msgid "Teilzeit"
+msgstr "Part-time"
+
+#. crm.contacts.crm_payslips
+msgctxt "crm.contacts.crm_payslips"
+msgid "CRM-Abrechnungen"
+msgstr "CRM payslips"
+
+#. crm.contacts.crm_payslips_empty
+msgctxt "crm.contacts.crm_payslips_empty"
+msgid "Noch keine Final-PDF aus gesperrten Monatsläufen."
+msgstr "No final PDF from locked monthly runs yet."
+
+#. crm.contacts.delete_confirm
+msgctxt "crm.contacts.delete_confirm"
+msgid "Kontakt wirklich löschen?"
+msgstr "Delete this contact?"
+
+#. crm.contacts.delete_lead
+msgctxt "crm.contacts.delete_lead"
+msgid "Dieser Vorgang kann nicht rückgängig gemacht werden."
+msgstr "This cannot be undone."
+
+#. crm.contacts.edit
+msgctxt "crm.contacts.edit"
+msgid "Kontakt bearbeiten"
+msgstr "Edit contact"
+
+#. crm.contacts.email_dns
+msgctxt "crm.contacts.email_dns"
+msgid "DNS-Prüfung:"
+msgstr "DNS check:"
+
+#. crm.contacts.email_dns_hint
+msgctxt "crm.contacts.email_dns_hint"
+msgid "Bei Kunden wird die Domain per DNS (MX/A) geprüft und das Ergebnis gespeichert (erneut nach 90 Tagen oder bei E-Mail-Änderung)."
+msgstr "For customers the domain is checked by DNS (MX/A) and the result is stored (again after 90 days or when the email changes)."
+
+#. crm.contacts.employee.academy_choose
+msgctxt "crm.contacts.employee.academy_choose"
+msgid "— Kurs oder Video aus Akademie wählen —"
+msgstr "— choose a course or video from the academy —"
+
+#. crm.contacts.employee.academy_empty
+msgctxt "crm.contacts.employee.academy_empty"
+msgid "Noch keine veröffentlichten Akademie-Kurse oder Videos — Link manuell eintragen oder unter Akademie anlegen."
+msgstr "No published academy courses or videos yet — enter the link manually or create them under Academy."
+
+#. crm.contacts.employee.academy_hint
+msgctxt "crm.contacts.employee.academy_hint"
+msgid "Auswahl übernimmt den Link. Externe URLs bleiben manuell möglich."
+msgstr "The selection copies the link. External URLs can still be entered manually."
+
+#. crm.contacts.employee.academy_pick
+msgctxt "crm.contacts.employee.academy_pick"
+msgid "Aus Akademie wählen"
+msgstr "Choose from academy"
+
+#. crm.contacts.employee.bank_hint
+msgctxt "crm.contacts.employee.bank_hint"
+msgid "Konten aus dem Block Bankverbindung dieses Kontakts."
+msgstr "Accounts from this contact’s Bank details block."
+
+#. crm.contacts.employee.children_ph
+msgctxt "crm.contacts.employee.children_ph"
+msgid "0 oder 0,5 …"
+msgstr "0 or 0.5 …"
+
+#. crm.contacts.employee.confidential
+msgctxt "crm.contacts.employee.confidential"
+msgid "Vertrauliche Personalinformationen — nur für Rolle Mitarbeiter oder Administrator. Speicherdauer: 10 Jahre nach Austritt."
+msgstr "Confidential personnel information — only for the Employee or Administrator role. Retention: 10 years after leaving."
+
+#. crm.contacts.employee.contract_data
+msgctxt "crm.contacts.employee.contract_data"
+msgid "Arbeitsvertragsdaten"
+msgstr "Employment contract data"
+
+#. crm.contacts.employee.contrib_group_ph
+msgctxt "crm.contacts.employee.contrib_group_ph"
+msgid "z. B. 1111"
+msgstr "e.g. 1111"
+
+#. crm.contacts.employee.contrib_hint
+msgctxt "crm.contacts.employee.contrib_hint"
+msgid "Vier Stellen KV·RV·AV·PV — Vorschlag aus Beschäftigungsart, jederzeit änderbar."
+msgstr "Four positions health·pension·unemployment·care — suggested from employment type, always editable."
+
+#. crm.contacts.employee.courses
+msgctxt "crm.contacts.employee.courses"
+msgid "Kurse"
+msgstr "Courses"
+
+#. crm.contacts.employee.degree_ph
+msgctxt "crm.contacts.employee.degree_ph"
+msgid "z. B. 50"
+msgstr "e.g. 50"
+
+#. crm.contacts.employee.deletion
+msgctxt "crm.contacts.employee.deletion"
+msgid "Löschfrist:"
+msgstr "Deletion date:"
+
+#. crm.contacts.employee.disability_lead
+msgctxt "crm.contacts.employee.disability_lead"
+msgid "Grad der Behinderung und Zusatzbuchstaben wie auf dem Schwerbehindertenausweis. Bei chronischen Krankheiten, Arbeitsunfällen o. Ä. können zusätzlich ärztliche Atteste hochgeladen werden."
+msgstr "Degree of disability and supplementary letters as on the disability ID. For chronic illness, work accidents and similar, medical certificates can also be uploaded."
+
+#. crm.contacts.employee.disability_ph
+msgctxt "crm.contacts.employee.disability_ph"
+msgid "z. B. G, H, Bl — mehrere durch Komma trennen"
+msgstr "e.g. G, H, Bl — separate several with commas"
+
+#. crm.contacts.employee.doc.bank_card
+msgctxt "crm.contacts.employee.doc.bank_card"
+msgid "Bankkarte"
+msgstr "Bank card"
+
+#. crm.contacts.employee.doc.disability_id_card
+msgctxt "crm.contacts.employee.doc.disability_id_card"
+msgid "Behindertenausweis"
+msgstr "Disability ID"
+
+#. crm.contacts.employee.doc.driver_license
+msgctxt "crm.contacts.employee.doc.driver_license"
+msgid "Führerschein"
+msgstr "Driving licence"
+
+#. crm.contacts.employee.doc.employment_contract
+msgctxt "crm.contacts.employee.doc.employment_contract"
+msgid "Arbeitsvertrag"
+msgstr "Employment contract"
+
+#. crm.contacts.employee.doc.health_insurance_card
+msgctxt "crm.contacts.employee.doc.health_insurance_card"
+msgid "Krankenkassenkarte"
+msgstr "Health insurance card"
+
+#. crm.contacts.employee.doc.id_card
+msgctxt "crm.contacts.employee.doc.id_card"
+msgid "Ausweis"
+msgstr "Identity card"
+
+#. crm.contacts.employee.docs_hint
+msgctxt "crm.contacts.employee.docs_hint"
+msgid "PDF, JPG, PNG oder WEBP — max. 10 MB pro Datei."
+msgstr "PDF, JPG, PNG or WEBP — max. 10 MB per file."
+
+#. crm.contacts.employee.download
+msgctxt "crm.contacts.employee.download"
+msgid "Herunterladen"
+msgstr "Download"
+
+#. crm.contacts.employee.draft
+msgctxt "crm.contacts.employee.draft"
+msgid "Anmeldungs-Entwurf:"
+msgstr "Registration draft:"
+
+#. crm.contacts.employee.draft_prepared
+msgctxt "crm.contacts.employee.draft_prepared"
+msgid "Zuletzt vorbereitet: {when} — nur im CRM, nicht versendet."
+msgstr "Last prepared: {when} — CRM only, not sent."
+
+#. crm.contacts.employee.earnings_ph
+msgctxt "crm.contacts.employee.earnings_ph"
+msgid "z. B. 22000"
+msgstr "e.g. 22000"
+
+#. crm.contacts.employee.employment
+msgctxt "crm.contacts.employee.employment"
+msgid "Beschäftigung"
+msgstr "Employment"
+
+#. crm.contacts.employee.expired
+msgctxt "crm.contacts.employee.expired"
+msgid "Löschfrist abgelaufen — in den ersten zwei Januarwochen ({window}) werden Mitarbeiterdaten beim CRM-Aufruf entfernt und die Rolle auf Kunde gesetzt."
+msgstr "Deletion date has passed. In the first two weeks of January ({window}) employee data is removed when the CRM is opened and the role is set to Customer."
+
+#. crm.contacts.employee.field.annual_earnings_estimate_eur
+msgctxt "crm.contacts.employee.field.annual_earnings_estimate_eur"
+msgid "Jahresentgelt-Schätzer Midi (€)"
+msgstr "Annual pay estimate midi (€)"
+
+#. crm.contacts.employee.field.behavior_notes
+msgctxt "crm.contacts.employee.field.behavior_notes"
+msgid "Verhalten (Pünktlichkeit, Teamarbeit)"
+msgstr "Conduct (punctuality, teamwork)"
+
+#. crm.contacts.employee.field.birth_date
+msgctxt "crm.contacts.employee.field.birth_date"
+msgid "Geburtsdatum"
+msgstr "Date of birth"
+
+#. crm.contacts.employee.field.child_allowances
+msgctxt "crm.contacts.employee.field.child_allowances"
+msgid "Kinderfreibeträge (Zähler)"
+msgstr "Child allowances (count)"
+
+#. crm.contacts.employee.field.contract_end
+msgctxt "crm.contacts.employee.field.contract_end"
+msgid "Vertragsende (befristet)"
+msgstr "Contract end (fixed term)"
+
+#. crm.contacts.employee.field.contract_start
+msgctxt "crm.contacts.employee.field.contract_start"
+msgid "Vertragsbeginn"
+msgstr "Contract start"
+
+#. crm.contacts.employee.field.contribution_group_key
+msgctxt "crm.contacts.employee.field.contribution_group_key"
+msgid "Beitragsgruppenschlüssel"
+msgstr "Contribution group key"
+
+#. crm.contacts.employee.field.controlling_managing_director
+msgctxt "crm.contacts.employee.field.controlling_managing_director"
+msgid "Beherrschender Geschäftsführer"
+msgstr "Controlling managing director"
+
+#. crm.contacts.employee.field.controlling_md_rationale
+msgctxt "crm.contacts.employee.field.controlling_md_rationale"
+msgid "Begründung GF / SV-Prüfung"
+msgstr "Reason managing director / social security review"
+
+#. crm.contacts.employee.field.daily_work_minutes
+msgctxt "crm.contacts.employee.field.daily_work_minutes"
+msgid "Soll-Arbeitszeit pro Tag (Minuten)"
+msgstr "Target working time per day (minutes)"
+
+#. crm.contacts.employee.field.disabilities
+msgctxt "crm.contacts.employee.field.disabilities"
+msgid "Chronische Krankheiten / Arbeitsunfall / weitere Angaben"
+msgstr "Chronic illness / work accident / further details"
+
+#. crm.contacts.employee.field.disability_degree
+msgctxt "crm.contacts.employee.field.disability_degree"
+msgid "Grad der Behinderung (GdB)"
+msgstr "Degree of disability (GdB)"
+
+#. crm.contacts.employee.field.disability_supplementary_codes
+msgctxt "crm.contacts.employee.field.disability_supplementary_codes"
+msgid "Zusatzbuchstaben"
+msgstr "Supplementary letters"
+
+#. crm.contacts.employee.field.driver_license_classes
+msgctxt "crm.contacts.employee.field.driver_license_classes"
+msgid "Führerscheinklassen"
+msgstr "Driving licence classes"
+
+#. crm.contacts.employee.field.driver_license_valid_until
+msgctxt "crm.contacts.employee.field.driver_license_valid_until"
+msgid "Führerschein gültig bis"
+msgstr "Driving licence valid until"
+
+#. crm.contacts.employee.field.employer_site
+msgctxt "crm.contacts.employee.field.employer_site"
+msgid "Beschäftigungspflichtige Stelle"
+msgstr "Employing establishment"
+
+#. crm.contacts.employee.field.employment_relationship
+msgctxt "crm.contacts.employee.field.employment_relationship"
+msgid "Beschäftigungsverhältnis"
+msgstr "Employment relationship"
+
+#. crm.contacts.employee.field.employment_type
+msgctxt "crm.contacts.employee.field.employment_type"
+msgid "Beschäftigungsart (Zeiterfassung)"
+msgstr "Employment type (time tracking)"
+
+#. crm.contacts.employee.field.entry_date
+msgctxt "crm.contacts.employee.field.entry_date"
+msgid "Eintritt"
+msgstr "Start date"
+
+#. crm.contacts.employee.field.exit_date
+msgctxt "crm.contacts.employee.field.exit_date"
+msgid "Austritt"
+msgstr "Leaving date"
+
+#. crm.contacts.employee.field.food_hygiene_duty
+msgctxt "crm.contacts.employee.field.food_hygiene_duty"
+msgid "Lebensmittelkontakt / IfSG-Pflicht"
+msgstr "Food contact / infection protection duty"
+
+#. crm.contacts.employee.field.gender
+msgctxt "crm.contacts.employee.field.gender"
+msgid "Geschlecht"
+msgstr "Gender"
+
+#. crm.contacts.employee.field.health_insurance
+msgctxt "crm.contacts.employee.field.health_insurance"
+msgid "Krankenkasse / Krankenversicherung"
+msgstr "Health insurer / health insurance"
+
+#. crm.contacts.employee.field.health_insurance_appointment_url
+msgctxt "crm.contacts.employee.field.health_insurance_appointment_url"
+msgid "Krankenkasse Terminvereinbarung (URL)"
+msgstr "Health insurer appointment (URL)"
+
+#. crm.contacts.employee.field.health_insurance_company_number
+msgctxt "crm.contacts.employee.field.health_insurance_company_number"
+msgid "Betriebsnummer Krankenkasse"
+msgstr "Health insurer company number"
+
+#. crm.contacts.employee.field.health_insurance_number
+msgctxt "crm.contacts.employee.field.health_insurance_number"
+msgid "Versichertennummer"
+msgstr "Insurance number"
+
+#. crm.contacts.employee.field.health_insurance_website
+msgctxt "crm.contacts.employee.field.health_insurance_website"
+msgid "Krankenkasse Website"
+msgstr "Health insurer website"
+
+#. crm.contacts.employee.field.health_status
+msgctxt "crm.contacts.employee.field.health_status"
+msgid "Gesundheitszustand"
+msgstr "Health status"
+
+#. crm.contacts.employee.field.job_type
+msgctxt "crm.contacts.employee.field.job_type"
+msgid "Art der Tätigkeit"
+msgstr "Type of work"
+
+#. crm.contacts.employee.field.legal_guardian_address
+msgctxt "crm.contacts.employee.field.legal_guardian_address"
+msgid "Gesetzliche Vertretung (Anschrift)"
+msgstr "Legal guardian (address)"
+
+#. crm.contacts.employee.field.legal_guardian_name
+msgctxt "crm.contacts.employee.field.legal_guardian_name"
+msgid "Gesetzliche Vertretung (Name)"
+msgstr "Legal guardian (name)"
+
+#. crm.contacts.employee.field.marital_status
+msgctxt "crm.contacts.employee.field.marital_status"
+msgid "Familienstand"
+msgstr "Marital status"
+
+#. crm.contacts.employee.field.overtime_allowed
+msgctxt "crm.contacts.employee.field.overtime_allowed"
+msgid "Überstunden erlaubt"
+msgstr "Overtime allowed"
+
+#. crm.contacts.employee.field.payroll_employment_type
+msgctxt "crm.contacts.employee.field.payroll_employment_type"
+msgid "Beschäftigungsart (Lohn)"
+msgstr "Employment type (payroll)"
+
+#. crm.contacts.employee.field.payroll_notes
+msgctxt "crm.contacts.employee.field.payroll_notes"
+msgid "Interne Lohn-Hinweise"
+msgstr "Internal payroll notes"
+
+#. crm.contacts.employee.field.payroll_payout_bank_index
+msgctxt "crm.contacts.employee.field.payroll_payout_bank_index"
+msgid "SEPA-Auszahlungskonto (Index)"
+msgstr "SEPA payout account (index)"
+
+#. crm.contacts.employee.field.performance_notes
+msgctxt "crm.contacts.employee.field.performance_notes"
+msgid "Leistungen (Aufgaben, Kommunikation)"
+msgstr "Performance (tasks, communication)"
+
+#. crm.contacts.employee.field.person_group_key
+msgctxt "crm.contacts.employee.field.person_group_key"
+msgid "Personengruppenschlüssel"
+msgstr "Person group key"
+
+#. crm.contacts.employee.field.probation_period
+msgctxt "crm.contacts.employee.field.probation_period"
+msgid "Probezeit"
+msgstr "Probation period"
+
+#. crm.contacts.employee.field.qualifications
+msgctxt "crm.contacts.employee.field.qualifications"
+msgid "Qualifikationen (Ausbildung, Erfahrung, Zertifizierungen)"
+msgstr "Qualifications (training, experience, certificates)"
+
+#. crm.contacts.employee.field.religion_code
+msgctxt "crm.contacts.employee.field.religion_code"
+msgid "Konfession / Kirchensteuer"
+msgstr "Denomination / church tax"
+
+#. crm.contacts.employee.field.salary
+msgctxt "crm.contacts.employee.field.salary"
+msgid "Lohn / Gehalt (Freitext)"
+msgstr "Wage / salary (free text)"
+
+#. crm.contacts.employee.field.social_filing_office
+msgctxt "crm.contacts.employee.field.social_filing_office"
+msgid "Meldestelle (Einzug)"
+msgstr "Reporting office (collection)"
+
+#. crm.contacts.employee.field.social_security_number
+msgctxt "crm.contacts.employee.field.social_security_number"
+msgid "Sozialversicherungsnummer"
+msgstr "Social security number"
+
+#. crm.contacts.employee.field.social_security_status
+msgctxt "crm.contacts.employee.field.social_security_status"
+msgid "Status SV-Nummer"
+msgstr "Social security number status"
+
+#. crm.contacts.employee.field.spouse_name
+msgctxt "crm.contacts.employee.field.spouse_name"
+msgid "Ehepartner/in"
+msgstr "Spouse"
+
+#. crm.contacts.employee.field.subsidy_amount
+msgctxt "crm.contacts.employee.field.subsidy_amount"
+msgid "Beihilfebetrag"
+msgstr "Allowance amount"
+
+#. crm.contacts.employee.field.subsidy_carrier
+msgctxt "crm.contacts.employee.field.subsidy_carrier"
+msgid "Beihilfeträger"
+msgstr "Allowance provider"
+
+#. crm.contacts.employee.field.sv_exempt
+msgctxt "crm.contacts.employee.field.sv_exempt"
+msgid "SV-frei (nur mit GF-Flag)"
+msgstr "Social-security exempt (only with managing-director flag)"
+
+#. crm.contacts.employee.field.tax_class
+msgctxt "crm.contacts.employee.field.tax_class"
+msgid "Steuerklasse"
+msgstr "Tax class"
+
+#. crm.contacts.employee.field.tax_id
+msgctxt "crm.contacts.employee.field.tax_id"
+msgid "Steuerliche Identifikationsnummer"
+msgstr "Tax identification number"
+
+#. crm.contacts.employee.field.training_video_url
+msgctxt "crm.contacts.employee.field.training_video_url"
+msgid "Schulungsvideo / Online-Link"
+msgstr "Training video / online link"
+
+#. crm.contacts.employee.field.treatment_needs
+msgctxt "crm.contacts.employee.field.treatment_needs"
+msgid "Behandlungserfordernisse"
+msgstr "Treatment needs"
+
+#. crm.contacts.employee.field.vacation_days_annual
+msgctxt "crm.contacts.employee.field.vacation_days_annual"
+msgid "Urlaubstage / Jahr"
+msgstr "Holiday days / year"
+
+#. crm.contacts.employee.field.work_location
+msgctxt "crm.contacts.employee.field.work_location"
+msgid "Arbeitsort"
+msgstr "Place of work"
+
+#. crm.contacts.employee.field.working_hours
+msgctxt "crm.contacts.employee.field.working_hours"
+msgid "Arbeitszeit (Freitext)"
+msgstr "Working hours (free text)"
+
+#. crm.contacts.employee.file_open_hint
+msgctxt "crm.contacts.employee.file_open_hint"
+msgid "Klick auf den Dateinamen öffnet PDF und Bilder im Browser."
+msgstr "Clicking the file name opens PDFs and images in the browser."
+
+#. crm.contacts.employee.filing.default
+msgctxt "crm.contacts.employee.filing.default"
+msgid "Wählen Sie die Meldestelle passend zur Beschäftigungsart. Die Krankenkasse (Name) erfassen Sie unter Gesundheitsdaten."
+msgstr "Choose the reporting office that matches the employment type. Enter the health insurance fund name under health data."
+
+#. crm.contacts.employee.filing.drv_regional
+msgctxt "crm.contacts.employee.filing.drv_regional"
+msgid "Sonderfälle ohne laufende Krankenkasse des Mitarbeiters — Rücksprache mit Lohnbüro/DRV."
+msgstr "Special cases without an ongoing employee health insurance fund — check with payroll office or the regional pension insurer."
+
+#. crm.contacts.employee.filing.kbs_minijob
+msgctxt "crm.contacts.employee.filing.kbs_minijob"
+msgid "Geringfügige Beschäftigung (Minijob): Anmeldung über die Minijob-Zentrale der Knappschaft-Bahn-See (oft mit Pauschalabgabe durch den Arbeitgeber)."
+msgstr "Marginal employment (mini-job): registration through the mini-job centre of Knappschaft-Bahn-See (often with a flat levy paid by the employer)."
+
+#. crm.contacts.employee.filing.kbs_sector
+msgctxt "crm.contacts.employee.filing.kbs_sector"
+msgid "Nur bei Versicherten in Bergbau, Bahn oder See-Krankenversicherung der Knappschaft."
+msgstr "Only for insured persons in mining, rail or the Knappschaft sea health insurance."
+
+#. crm.contacts.employee.filing.kk_employee
+msgctxt "crm.contacts.employee.filing.kk_employee"
+msgid "Regelfall für Vollzeit/Teilzeit: Anmeldung (DEÜV) über die Krankenkasse des Mitarbeiters. Die Krankenkasse meldet an die Rentenversicherung — die SV-Nummer wird vergeben oder ist bereits bekannt."
+msgstr "Standard case for full-time or part-time work: registration (DEÜV) through the employee’s health insurance fund. The fund reports to the pension insurance — the social security number is issued or already known."
+
+#. crm.contacts.employee.health_lead
+msgctxt "crm.contacts.employee.health_lead"
+msgid "Krankenkasse / Krankenversicherung (GKV oder PKV) und die Versichertennummer von der Versichertenkarte — mit Vorschlägen beim Tippen des Versicherernamens."
+msgstr "Health insurer / health insurance (statutory or private) and the insurance number from the insurance card — with suggestions while typing the insurer name."
+
+#. crm.contacts.employee.ins_ph
+msgctxt "crm.contacts.employee.ins_ph"
+msgid "10-stellige Nummer von der Versichertenkarte"
+msgstr "10-digit number from the insurance card"
+
+#. crm.contacts.employee.medical
+msgctxt "crm.contacts.employee.medical"
+msgid "Ärztliche Atteste (Upload)"
+msgstr "Medical certificates (upload)"
+
+#. crm.contacts.employee.medical_lead
+msgctxt "crm.contacts.employee.medical_lead"
+msgid "Chronische Krankheiten, Arbeitsunfall, Arbeitsunfähigkeit u. Ä. — mehrere Dateien möglich."
+msgstr "Chronic illness, work accident, incapacity and similar — several files possible."
+
+#. crm.contacts.employee.minutes_ph
+msgctxt "crm.contacts.employee.minutes_ph"
+msgid "z. B. 480 (= 8 h)"
+msgstr "e.g. 480 (= 8 h)"
+
+#. crm.contacts.employee.need_exit
+msgctxt "crm.contacts.employee.need_exit"
+msgid "Bitte Austritt erfassen, sobald die Beschäftigung endet."
+msgstr "Please record the leaving date as soon as employment ends."
+
+#. crm.contacts.employee.no_bank
+msgctxt "crm.contacts.employee.no_bank"
+msgid "Kein Bankkonto — bitte unter Bankverbindung anlegen"
+msgstr "No bank account — please add one under Bank details"
+
+#. crm.contacts.employee.no_iban
+msgctxt "crm.contacts.employee.no_iban"
+msgid "ohne IBAN"
+msgstr "without IBAN"
+
+#. crm.contacts.employee.option.employment_type.empty
+msgctxt "crm.contacts.employee.option.employment_type.empty"
+msgid "—"
+msgstr "—"
+
+#. crm.contacts.employee.option.employment_type.intern
+msgctxt "crm.contacts.employee.option.employment_type.intern"
+msgid "Praktikant / Intern"
+msgstr "Intern"
+
+#. crm.contacts.employee.option.employment_type.minijob
+msgctxt "crm.contacts.employee.option.employment_type.minijob"
+msgid "Minijob (geringfügig)"
+msgstr "Mini-job (marginal)"
+
+#. crm.contacts.employee.option.employment_type.regular
+msgctxt "crm.contacts.employee.option.employment_type.regular"
+msgid "Vollzeit / Teilzeit (sv-pflichtig)"
+msgstr "Full-time / part-time (social-security)"
+
+#. crm.contacts.employee.option.gender.d
+msgctxt "crm.contacts.employee.option.gender.d"
+msgid "Divers"
+msgstr "Diverse"
+
+#. crm.contacts.employee.option.gender.empty
+msgctxt "crm.contacts.employee.option.gender.empty"
+msgid "—"
+msgstr "—"
+
+#. crm.contacts.employee.option.gender.m
+msgctxt "crm.contacts.employee.option.gender.m"
+msgid "Männlich"
+msgstr "Male"
+
+#. crm.contacts.employee.option.gender.w
+msgctxt "crm.contacts.employee.option.gender.w"
+msgid "Weiblich"
+msgstr "Female"
+
+#. crm.contacts.employee.option.gender.x
+msgctxt "crm.contacts.employee.option.gender.x"
+msgid "Keine Angabe"
+msgstr "Not stated"
+
+#. crm.contacts.employee.option.payroll_employment_type.empty
+msgctxt "crm.contacts.employee.option.payroll_employment_type.empty"
+msgid "—"
+msgstr "—"
+
+#. crm.contacts.employee.option.payroll_employment_type.fulltime
+msgctxt "crm.contacts.employee.option.payroll_employment_type.fulltime"
+msgid "Vollzeit"
+msgstr "Full-time"
+
+#. crm.contacts.employee.option.payroll_employment_type.managing_director
+msgctxt "crm.contacts.employee.option.payroll_employment_type.managing_director"
+msgid "Geschäftsführer"
+msgstr "Managing director"
+
+#. crm.contacts.employee.option.payroll_employment_type.midijob
+msgctxt "crm.contacts.employee.option.payroll_employment_type.midijob"
+msgid "Midijob (Übergangsbereich)"
+msgstr "Midi-job (transition range)"
+
+#. crm.contacts.employee.option.payroll_employment_type.minijob
+msgctxt "crm.contacts.employee.option.payroll_employment_type.minijob"
+msgid "Minijob (geringfügig)"
+msgstr "Mini-job (marginal)"
+
+#. crm.contacts.employee.option.payroll_employment_type.parttime
+msgctxt "crm.contacts.employee.option.payroll_employment_type.parttime"
+msgid "Teilzeit"
+msgstr "Part-time"
+
+#. crm.contacts.employee.option.religion_code.ek
+msgctxt "crm.contacts.employee.option.religion_code.ek"
+msgid "Evangelisch"
+msgstr "Protestant"
+
+#. crm.contacts.employee.option.religion_code.empty
+msgctxt "crm.contacts.employee.option.religion_code.empty"
+msgid "—"
+msgstr "—"
+
+#. crm.contacts.employee.option.religion_code.none
+msgctxt "crm.contacts.employee.option.religion_code.none"
+msgid "Keine Kirchensteuer / konfessionslos"
+msgstr "No church tax / no denomination"
+
+#. crm.contacts.employee.option.religion_code.other
+msgctxt "crm.contacts.employee.option.religion_code.other"
+msgid "Andere / sonstige KiSt-pflichtig"
+msgstr "Other / church-tax liable"
+
+#. crm.contacts.employee.option.religion_code.rk
+msgctxt "crm.contacts.employee.option.religion_code.rk"
+msgid "Römisch-katholisch"
+msgstr "Roman Catholic"
+
+#. crm.contacts.employee.option.social_filing_office.drv_regional
+msgctxt "crm.contacts.employee.option.social_filing_office.drv_regional"
+msgid "Deutsche Rentenversicherung — Regionalträger (Sonderfall)"
+msgstr "German pension insurance — regional provider (special case)"
+
+#. crm.contacts.employee.option.social_filing_office.empty
+msgctxt "crm.contacts.employee.option.social_filing_office.empty"
+msgid "— bitte wählen —"
+msgstr "— please choose —"
+
+#. crm.contacts.employee.option.social_filing_office.kbs_minijob
+msgctxt "crm.contacts.employee.option.social_filing_office.kbs_minijob"
+msgid "DRV Knappschaft-Bahn-See — Minijob-Zentrale (geringfügig entlohnt)"
+msgstr "DRV Knappschaft-Bahn-See — mini-job centre (marginally paid)"
+
+#. crm.contacts.employee.option.social_filing_office.kbs_sector
+msgctxt "crm.contacts.employee.option.social_filing_office.kbs_sector"
+msgid "DRV Knappschaft-Bahn-See (Bergbau, Bahn, See)"
+msgstr "DRV Knappschaft-Bahn-See (mining, rail, sea)"
+
+#. crm.contacts.employee.option.social_filing_office.kk_employee
+msgctxt "crm.contacts.employee.option.social_filing_office.kk_employee"
+msgid "Krankenkasse des Mitarbeiters (sv-pflichtige Beschäftigung)"
+msgstr "Employee’s health insurer (social-security employment)"
+
+#. crm.contacts.employee.option.social_security_status.pending
+msgctxt "crm.contacts.employee.option.social_security_status.pending"
+msgid "Noch nicht vorhanden"
+msgstr "Not yet available"
+
+#. crm.contacts.employee.option.social_security_status.received
+msgctxt "crm.contacts.employee.option.social_security_status.received"
+msgid "Vorhanden"
+msgstr "Available"
+
+#. crm.contacts.employee.option.social_security_status.requested
+msgctxt "crm.contacts.employee.option.social_security_status.requested"
+msgid "Beantragt / Anmeldung läuft"
+msgstr "Applied for / registration in progress"
+
+#. crm.contacts.employee.option.tax_class.1
+msgctxt "crm.contacts.employee.option.tax_class.1"
+msgid "I"
+msgstr "I"
+
+#. crm.contacts.employee.option.tax_class.2
+msgctxt "crm.contacts.employee.option.tax_class.2"
+msgid "II"
+msgstr "II"
+
+#. crm.contacts.employee.option.tax_class.3
+msgctxt "crm.contacts.employee.option.tax_class.3"
+msgid "III"
+msgstr "III"
+
+#. crm.contacts.employee.option.tax_class.4
+msgctxt "crm.contacts.employee.option.tax_class.4"
+msgid "IV"
+msgstr "IV"
+
+#. crm.contacts.employee.option.tax_class.5
+msgctxt "crm.contacts.employee.option.tax_class.5"
+msgid "V"
+msgstr "V"
+
+#. crm.contacts.employee.option.tax_class.6
+msgctxt "crm.contacts.employee.option.tax_class.6"
+msgid "VI"
+msgstr "VI"
+
+#. crm.contacts.employee.option.tax_class.empty
+msgctxt "crm.contacts.employee.option.tax_class.empty"
+msgid "—"
+msgstr "—"
+
+#. crm.contacts.employee.payroll_account
+msgctxt "crm.contacts.employee.payroll_account"
+msgid "Lohnkonto"
+msgstr "Payroll account"
+
+#. crm.contacts.employee.payroll_hints
+msgctxt "crm.contacts.employee.payroll_hints"
+msgid "Hinweise (Speichern bleibt möglich; Monatslauf später):"
+msgstr "Notes (saving is still possible; monthly run later):"
+
+#. crm.contacts.employee.payroll_lead
+msgctxt "crm.contacts.employee.payroll_lead"
+msgid "Stammdaten für die eigene Lohnabrechnung. Steuerklasse manuell — ELStAM folgt später. SV-Meldestelle und Krankenkassenname bleiben unter Sozialversicherung. Lohnarten-Zuordnung im eigenen Abschnitt; Freitext „Lohn / Gehalt“ unter Beschäftigungsdaten ist nur Hinweis. Kein Monatslauf in diesem Block."
+msgstr "Master data for in-house payroll. Tax class is manual — ELStAM comes later. Social security reporting office and health insurer stay under Social insurance. Wage type assignment is in its own section; the free text “Wage / salary” under employment data is only a note. No monthly run in this block."
+
+#. crm.contacts.employee.payroll_readonly
+msgctxt "crm.contacts.employee.payroll_readonly"
+msgid "Nur Lesen — zum Speichern der Lohnfelder Admin-Recht bzw. Modul „Lohn & Gehalt“ nötig."
+msgstr "Read only — saving payroll fields needs admin rights or the “Payroll” module."
+
+#. crm.contacts.employee.payslip_lead
+msgctxt "crm.contacts.employee.payslip_lead"
+msgid "Vom Steuerberater/Lohnbüro erhaltene PDF ablegen (Monat im Dateinamen empfohlen). Parallel erzeugt das CRM eigene Final-PDFs nach Sperre des Monatslaufs — siehe Lohnkonto und Kontaktansicht „CRM-Abrechnungen“. Mehrere Dateien möglich; fremde Uploads werden nicht automatisch gelöscht."
+msgstr "Store PDFs received from the tax adviser or payroll office (month in the file name is recommended). The CRM also creates its own final PDFs after the monthly run is locked — see payroll account and the contact view “CRM payslips”. Several files are possible; external uploads are not deleted automatically."
+
+#. crm.contacts.employee.payslip_upload
+msgctxt "crm.contacts.employee.payslip_upload"
+msgid "Externe Lohn-PDFs / payroll_slip (Upload)"
+msgstr "External payroll PDFs / payroll_slip (upload)"
+
+#. crm.contacts.employee.person_group_hint
+msgctxt "crm.contacts.employee.person_group_hint"
+msgid "Wird aus der Beschäftigungsart (Lohn) vorgeschlagen, wenn leer oder Standardwert."
+msgstr "Suggested from the payroll employment type when empty or a default value."
+
+#. crm.contacts.employee.person_group_ph
+msgctxt "crm.contacts.employee.person_group_ph"
+msgid "z. B. 101"
+msgstr "e.g. 101"
+
+#. crm.contacts.employee.personal_lead
+msgctxt "crm.contacts.employee.personal_lead"
+msgid "Persönliche Angaben für Mitarbeiterrollen."
+msgstr "Personal details for employee roles."
+
+#. crm.contacts.employee.prepare
+msgctxt "crm.contacts.employee.prepare"
+msgid "Anmeldung vorbereiten (nicht absenden)"
+msgstr "Prepare registration (do not send)"
+
+#. crm.contacts.employee.prepare_lead
+msgctxt "crm.contacts.employee.prepare_lead"
+msgid "Speichert die aktuellen Angaben und erstellt einen DEÜV-Anmeldungs-Entwurf im CRM. Es erfolgt keine Übermittlung an Krankenkasse oder Knappschaft."
+msgstr "Saves the current details and creates a DEÜV registration draft in the CRM. Nothing is sent to the health insurer or miners’ insurance."
+
+#. crm.contacts.employee.retention_lead
+msgctxt "crm.contacts.employee.retention_lead"
+msgid "Nach dem Austritt werden Mitarbeiterdaten noch 10 Jahre aufbewahrt. Danach werden nur die Mitarbeiter-spezifischen Felder und Dokumente automatisch entfernt; Name, Adresse, Kontakt und Kundendaten bleiben erhalten. Die Rolle wird dann auf Kunde gesetzt. Die Bereinigung erfolgt automatisch in den ersten zwei Januarwochen ({window}), sobald ein Administrator oder Mitarbeiter das CRM nutzt (einmal pro Login-Sitzung)."
+msgstr "After leaving, employee data is kept for 10 years. After that only employee-specific fields and documents are removed automatically; name, address, contact and customer data remain. The role is then set to Customer. Cleanup runs automatically in the first two weeks of January ({window}) as soon as an administrator or employee uses the CRM (once per login session)."
+
+#. crm.contacts.employee.section.assessment
+msgctxt "crm.contacts.employee.section.assessment"
+msgid "Beurteilung"
+msgstr "Assessment"
+
+#. crm.contacts.employee.section.contract
+msgctxt "crm.contacts.employee.section.contract"
+msgid "Arbeitsvertragsdaten"
+msgstr "Employment contract data"
+
+#. crm.contacts.employee.section.disability
+msgctxt "crm.contacts.employee.section.disability"
+msgid "Behinderung"
+msgstr "Disability"
+
+#. crm.contacts.employee.section.documents
+msgctxt "crm.contacts.employee.section.documents"
+msgid "Dokumente"
+msgstr "Documents"
+
+#. crm.contacts.employee.section.employment
+msgctxt "crm.contacts.employee.section.employment"
+msgid "Beschäftigungsdaten"
+msgstr "Employment data"
+
+#. crm.contacts.employee.section.health
+msgctxt "crm.contacts.employee.section.health"
+msgid "Gesundheitsdaten"
+msgstr "Health data"
+
+#. crm.contacts.employee.section.license
+msgctxt "crm.contacts.employee.section.license"
+msgid "Führerschein"
+msgstr "Driving licence"
+
+#. crm.contacts.employee.section.payroll
+msgctxt "crm.contacts.employee.section.payroll"
+msgid "Lohnabrechnung"
+msgstr "Payroll"
+
+#. crm.contacts.employee.section.personal
+msgctxt "crm.contacts.employee.section.personal"
+msgid "Persönliche Angaben"
+msgstr "Personal details"
+
+#. crm.contacts.employee.section.qualification
+msgctxt "crm.contacts.employee.section.qualification"
+msgid "Qualifikationsdaten"
+msgstr "Qualification data"
+
+#. crm.contacts.employee.section.retention
+msgctxt "crm.contacts.employee.section.retention"
+msgid "Speicherdauer"
+msgstr "Retention"
+
+#. crm.contacts.employee.section.social
+msgctxt "crm.contacts.employee.section.social"
+msgid "Sozialversicherung"
+msgstr "Social insurance"
+
+#. crm.contacts.employee.section.subsidy
+msgctxt "crm.contacts.employee.section.subsidy"
+msgid "Beihilfedaten"
+msgstr "Allowance data"
+
+#. crm.contacts.employee.status
+msgctxt "crm.contacts.employee.status"
+msgid "Status:"
+msgstr "Status:"
+
+#. crm.contacts.employee.sv_exempt_hint
+msgctxt "crm.contacts.employee.sv_exempt_hint"
+msgid "Nur wirksam mit Flag „Beherrschender Geschäftsführer“ — sonst beim Speichern verworfen."
+msgstr "Effective only with the “Controlling managing director” flag — otherwise discarded on save."
+
+#. crm.contacts.employee.sv_lead
+msgctxt "crm.contacts.employee.sv_lead"
+msgid "Die Sozialversicherungsnummer ist eine einheitliche Nummer für alle Zweige. Fehlt sie, Status „Noch nicht vorhanden“ oder „Beantragt“ wählen, Meldestelle festlegen — die Anmeldung läuft dort (nicht direkt bei der DRV). Den Namen der Krankenkasse erfassen Sie unter Krankenkasse."
+msgstr "The social security number is one number for all branches. If it is missing, choose status “Not yet available” or “Applied for”, and set the reporting office — registration runs there (not directly at the pension insurance). Enter the health insurer under Health insurer."
+
+#. crm.contacts.employee.sv_ph
+msgctxt "crm.contacts.employee.sv_ph"
+msgid "12-stellig, z. B. 12 123456 M 123"
+msgstr "12 characters, e.g. 12 123456 M 123"
+
+#. crm.contacts.employee.upload_suffix
+msgctxt "crm.contacts.employee.upload_suffix"
+msgid " (Upload)"
+msgstr " (upload)"
+
+#. crm.contacts.employee.uploaded
+msgctxt "crm.contacts.employee.uploaded"
+msgid "Hochgeladene Dokumente"
+msgstr "Uploaded documents"
+
+#. crm.contacts.employee.videos
+msgctxt "crm.contacts.employee.videos"
+msgid "Videos"
+msgstr "Videos"
+
+#. crm.contacts.employee.wage_choose
+msgctxt "crm.contacts.employee.wage_choose"
+msgid "— wählen —"
+msgstr "— choose —"
+
+#. crm.contacts.employee.wage_from
+msgctxt "crm.contacts.employee.wage_from"
+msgid "Gültig ab"
+msgstr "Valid from"
+
+#. crm.contacts.employee.wage_inactive
+msgctxt "crm.contacts.employee.wage_inactive"
+msgid " (inaktiv)"
+msgstr " (inactive)"
+
+#. crm.contacts.employee.wage_lead
+msgctxt "crm.contacts.employee.wage_lead"
+msgid "Stamm: monatliches Festgehalt, Stundenlohnsatz o. Ä. Priorität steuert die Reihenfolge im späteren Lauf. Leere Zeilen und „Entfernen“ löschen die Zuordnung beim Speichern."
+msgstr "Master data: monthly fixed salary, hourly rate or similar. Priority controls the order in the later run. Empty rows and “Remove” delete the assignment on save."
+
+#. crm.contacts.employee.wage_none
+msgctxt "crm.contacts.employee.wage_none"
+msgid "Keine aktiven Lohnarten — zuerst unter Lohnarten anlegen oder aktivieren."
+msgstr "No active wage types — create or activate them first under Wage types."
+
+#. crm.contacts.employee.wage_none_after
+msgctxt "crm.contacts.employee.wage_none_after"
+msgid "anlegen oder aktivieren."
+msgstr "."
+
+#. crm.contacts.employee.wage_none_before
+msgctxt "crm.contacts.employee.wage_none_before"
+msgid "Keine aktiven Lohnarten — zuerst unter"
+msgstr "No active wage types — first create or activate them under"
+
+#. crm.contacts.employee.wage_types
+msgctxt "crm.contacts.employee.wage_types"
+msgid "Lohnarten"
+msgstr "Wage types"
+
+#. crm.contacts.employee.wage_until
+msgctxt "crm.contacts.employee.wage_until"
+msgid "Gültig bis"
+msgstr "Valid until"
+
+#. crm.contacts.employee_empty
+msgctxt "crm.contacts.employee_empty"
+msgid "Noch keine weiteren Mitarbeiterdaten erfasst."
+msgstr "No further employee data recorded yet."
+
+#. crm.contacts.empty
+msgctxt "crm.contacts.empty"
+msgid "Keine Kontakte gefunden."
+msgstr "No contacts found."
+
+#. crm.contacts.export_csv
+msgctxt "crm.contacts.export_csv"
+msgid "Kontakte exportieren"
+msgstr "Export contacts"
+
+#. crm.contacts.export_csv_title
+msgctxt "crm.contacts.export_csv_title"
+msgid "CSV-Download (Import-kompatibel, aktuelle Suche)"
+msgstr "CSV download (import-compatible, current search)"
+
+#. crm.contacts.export_org
+msgctxt "crm.contacts.export_org"
+msgid "Für Org-Schwester exportieren"
+msgstr "Export for sister organisation"
+
+#. crm.contacts.export_org_title
+msgctxt "crm.contacts.export_org_title"
+msgid "JSON-Download für Import auf einer Org-Schwesterinstanz"
+msgstr "JSON download for import on a sister organisation instance"
+
+#. crm.contacts.field.address1
+msgctxt "crm.contacts.field.address1"
+msgid "Adresse 1"
+msgstr "Address 1"
+
+#. crm.contacts.field.address2
+msgctxt "crm.contacts.field.address2"
+msgid "Adresse 2"
+msgstr "Address 2"
+
+#. crm.contacts.field.availability
+msgctxt "crm.contacts.field.availability"
+msgid "Erreichbarkeit / Öffnungszeiten"
+msgstr "Availability / opening hours"
+
+#. crm.contacts.field.city
+msgctxt "crm.contacts.field.city"
+msgid "Ort"
+msgstr "City"
+
+#. crm.contacts.field.company
+msgctxt "crm.contacts.field.company"
+msgid "Firmenname"
+msgstr "Company name"
+
+#. crm.contacts.field.company_from_contacts
+msgctxt "crm.contacts.field.company_from_contacts"
+msgid "Firma aus Kontakten"
+msgstr "Company from contacts"
+
+#. crm.contacts.field.company_short
+msgctxt "crm.contacts.field.company_short"
+msgid "Firma"
+msgstr "Company"
+
+#. crm.contacts.field.country
+msgctxt "crm.contacts.field.country"
+msgid "Land"
+msgstr "Country"
+
+#. crm.contacts.field.display_name
+msgctxt "crm.contacts.field.display_name"
+msgid "Anzeigename"
+msgstr "Display name"
+
+#. crm.contacts.field.email2
+msgctxt "crm.contacts.field.email2"
+msgid "E-Mail 2"
+msgstr "Email 2"
+
+#. crm.contacts.field.extra
+msgctxt "crm.contacts.field.extra"
+msgid "Zusatz"
+msgstr "Additional line"
+
+#. crm.contacts.field.first_name
+msgctxt "crm.contacts.field.first_name"
+msgid "Vorname"
+msgstr "First name"
+
+#. crm.contacts.field.last_name
+msgctxt "crm.contacts.field.last_name"
+msgid "Nachname"
+msgstr "Last name"
+
+#. crm.contacts.field.login_required
+msgctxt "crm.contacts.field.login_required"
+msgid "Benutzername *"
+msgstr "Username *"
+
+#. crm.contacts.field.note
+msgctxt "crm.contacts.field.note"
+msgid "Bemerkung (intern)"
+msgstr "Note (internal)"
+
+#. crm.contacts.field.origin
+msgctxt "crm.contacts.field.origin"
+msgid "Herkunft Firma (Multi-Firma)"
+msgstr "Origin company (multi-company)"
+
+#. crm.contacts.field.phone1
+msgctxt "crm.contacts.field.phone1"
+msgid "Telefon 1"
+msgstr "Phone 1"
+
+#. crm.contacts.field.phone2
+msgctxt "crm.contacts.field.phone2"
+msgid "Telefon 2"
+msgstr "Phone 2"
+
+#. crm.contacts.field.postal
+msgctxt "crm.contacts.field.postal"
+msgid "PLZ"
+msgstr "Postcode"
+
+#. crm.contacts.field.register
+msgctxt "crm.contacts.field.register"
+msgid "Handelsregister"
+msgstr "Commercial register"
+
+#. crm.contacts.field.responsibility
+msgctxt "crm.contacts.field.responsibility"
+msgid "Zuständigkeitsbereich"
+msgstr "Area of responsibility"
+
+#. crm.contacts.field.salutation
+msgctxt "crm.contacts.field.salutation"
+msgid "Anrede"
+msgstr "Salutation"
+
+#. crm.contacts.field.street
+msgctxt "crm.contacts.field.street"
+msgid "Straße"
+msgstr "Street"
+
+#. crm.contacts.field.supplier_customer_no
+msgctxt "crm.contacts.field.supplier_customer_no"
+msgid "Kundennummer beim Lieferanten"
+msgstr "Customer number at the supplier"
+
+#. crm.contacts.field.tax_number
+msgctxt "crm.contacts.field.tax_number"
+msgid "Steuernummer"
+msgstr "Tax number"
+
+#. crm.contacts.field.vat_id
+msgctxt "crm.contacts.field.vat_id"
+msgid "USt-IdNr."
+msgstr "VAT ID"
+
+#. crm.contacts.field.website
+msgctxt "crm.contacts.field.website"
+msgid "Website"
+msgstr "Website"
+
+#. crm.contacts.field.weee
+msgctxt "crm.contacts.field.weee"
+msgid "WEEE-Registrierungsnr."
+msgstr "WEEE registration no."
+
+#. crm.contacts.field.work_email
+msgctxt "crm.contacts.field.work_email"
+msgid "E-Mail (dienstlich)"
+msgstr "Work email"
+
+#. crm.contacts.field.work_phone
+msgctxt "crm.contacts.field.work_phone"
+msgid "Telefon (dienstlich)"
+msgstr "Work phone"
+
+#. crm.contacts.filter_all
+msgctxt "crm.contacts.filter_all"
+msgid "Alle"
+msgstr "All"
+
+#. crm.contacts.filter_aria
+msgctxt "crm.contacts.filter_aria"
+msgid "Kontaktliste filtern"
+msgstr "Filter contact list"
+
+#. crm.contacts.filter_customers
+msgctxt "crm.contacts.filter_customers"
+msgid "Aktive Kunden"
+msgstr "Active customers"
+
+#. crm.contacts.filter_staff
+msgctxt "crm.contacts.filter_staff"
+msgid "Mitarbeiter"
+msgstr "Employees"
+
+#. crm.contacts.flash.action_failed
+msgctxt "crm.contacts.flash.action_failed"
+msgid "Aktion fehlgeschlagen."
+msgstr "Action failed."
+
+#. crm.contacts.flash.conflict_action
+msgctxt "crm.contacts.flash.conflict_action"
+msgid "Bitte eine Aktion für die markierten Zeilen wählen."
+msgstr "Please choose an action for the marked rows."
+
+#. crm.contacts.flash.conflict_invalid
+msgctxt "crm.contacts.flash.conflict_invalid"
+msgid "Einige Korrekturen ungültig — bitte Hinweise prüfen."
+msgstr "Some corrections are invalid — please check the notes."
+
+#. crm.contacts.flash.conflict_mark
+msgctxt "crm.contacts.flash.conflict_mark"
+msgid "Bitte mindestens eine Zeile markieren und eine Aktion wählen."
+msgstr "Please mark at least one row and choose an action."
+
+#. crm.contacts.flash.conflict_more
+msgctxt "crm.contacts.flash.conflict_more"
+msgid "Nummernkonflikte erledigt. Weitere Prüflisten folgen."
+msgstr "Number conflicts resolved. Further review lists follow."
+
+#. crm.contacts.flash.conflict_more_skipped
+msgctxt "crm.contacts.flash.conflict_more_skipped"
+msgid "Nummernkonflikte erledigt, {count} Zeile(n) nicht importiert. Weitere Prüflisten folgen."
+msgstr "Number conflicts resolved, {count} row(s) not imported. Further review lists follow."
+
+#. crm.contacts.flash.conflict_open
+msgctxt "crm.contacts.flash.conflict_open"
+msgid "Konflikte bearbeitet. Es bleiben noch offene Konflikte."
+msgstr "Conflicts handled. Some conflicts are still open."
+
+#. crm.contacts.flash.conflict_open_skipped
+msgctxt "crm.contacts.flash.conflict_open_skipped"
+msgid "Konflikte bearbeitet, {count} Zeile(n) nicht importiert. Es bleiben noch offene Konflikte."
+msgstr "Conflicts handled, {count} row(s) not imported. Some conflicts are still open."
+
+#. crm.contacts.flash.conflict_ready
+msgctxt "crm.contacts.flash.conflict_ready"
+msgid "Nummernkonflikte erledigt. Import kann gespeichert werden."
+msgstr "Number conflicts resolved. The import can be saved."
+
+#. crm.contacts.flash.conflict_ready_skipped
+msgctxt "crm.contacts.flash.conflict_ready_skipped"
+msgid "Nummernkonflikte erledigt, {count} Zeile(n) nicht importiert. Import kann gespeichert werden."
+msgstr "Number conflicts resolved, {count} row(s) not imported. The import can be saved."
+
+#. crm.contacts.flash.contract_created
+msgctxt "crm.contacts.flash.contract_created"
+msgid "Arbeitsvertrag erzeugt. Siehe Dokumente am Kontakt."
+msgstr "Employment contract created. See documents on the contact."
+
+#. crm.contacts.flash.contract_failed
+msgctxt "crm.contacts.flash.contract_failed"
+msgid "Vertrag konnte nicht erzeugt werden."
+msgstr "The contract could not be created."
+
+#. crm.contacts.flash.deleted
+msgctxt "crm.contacts.flash.deleted"
+msgid "Kontakt gelöscht."
+msgstr "Contact deleted."
+
+#. crm.contacts.flash.discarded
+msgctxt "crm.contacts.flash.discarded"
+msgid "Import-Vorschläge verworfen."
+msgstr "Import proposals discarded."
+
+#. crm.contacts.flash.file_missing
+msgctxt "crm.contacts.flash.file_missing"
+msgid "Datei nicht gefunden."
+msgstr "File not found."
+
+#. crm.contacts.flash.hints
+msgctxt "crm.contacts.flash.hints"
+msgid "Hinweise: {hints}"
+msgstr "Notes: {hints}"
+
+#. crm.contacts.flash.identity_choose
+msgctxt "crm.contacts.flash.identity_choose"
+msgid "Bitte für die Abweichungen eine Entscheidung wählen."
+msgstr "Please choose a decision for the differences."
+
+#. crm.contacts.flash.identity_done
+msgctxt "crm.contacts.flash.identity_done"
+msgid "Identität geprüft{parts}."
+msgstr "Identity checked{parts}."
+
+#. crm.contacts.flash.identity_file
+msgctxt "crm.contacts.flash.identity_file"
+msgid "{count} Datei übernommen"
+msgstr "{count} taken from the file"
+
+#. crm.contacts.flash.identity_kept
+msgctxt "crm.contacts.flash.identity_kept"
+msgid "{count} Bestand behalten"
+msgstr "{count} kept as stored"
+
+#. crm.contacts.flash.identity_open
+msgctxt "crm.contacts.flash.identity_open"
+msgid "{count} Identitäts-Entscheidung(en) übernommen. Es bleiben noch offene Zeilen."
+msgstr "{count} identity decision(s) applied. Some rows are still open."
+
+#. crm.contacts.flash.identity_skipped
+msgctxt "crm.contacts.flash.identity_skipped"
+msgid "{count} übersprungen"
+msgstr "{count} skipped"
+
+#. crm.contacts.flash.import_details
+msgctxt "crm.contacts.flash.import_details"
+msgid "{message} Details siehe Hinweise unten."
+msgstr "{message} See the notes below for details."
+
+#. crm.contacts.flash.invalid
+msgctxt "crm.contacts.flash.invalid"
+msgid "Ungültiges Formular."
+msgstr "Invalid form."
+
+#. crm.contacts.flash.invalid_csrf
+msgctxt "crm.contacts.flash.invalid_csrf"
+msgid "Ungültiges Formular (CSRF)."
+msgstr "Invalid form (CSRF)."
+
+#. crm.contacts.flash.mailbox_prefix
+msgctxt "crm.contacts.flash.mailbox_prefix"
+msgid "Postfach: {message}"
+msgstr "Mailbox: {message}"
+
+#. crm.contacts.flash.no_contact
+msgctxt "crm.contacts.flash.no_contact"
+msgid "Kontakt nicht gefunden."
+msgstr "Contact not found."
+
+#. crm.contacts.flash.no_contact_right
+msgctxt "crm.contacts.flash.no_contact_right"
+msgid "Keine Berechtigung für diesen Kontakt."
+msgstr "No permission for this contact."
+
+#. crm.contacts.flash.no_create_right
+msgctxt "crm.contacts.flash.no_create_right"
+msgid "Keine Berechtigung zum Anlegen von Kontakten."
+msgstr "No permission to create contacts."
+
+#. crm.contacts.flash.no_db
+msgctxt "crm.contacts.flash.no_db"
+msgid "Datenbank nicht verbunden."
+msgstr "Database not connected."
+
+#. crm.contacts.flash.no_edit_right
+msgctxt "crm.contacts.flash.no_edit_right"
+msgid "Keine Berechtigung zum Bearbeiten."
+msgstr "No permission to edit."
+
+#. crm.contacts.flash.no_employee_right
+msgctxt "crm.contacts.flash.no_employee_right"
+msgid "Keine Berechtigung für Mitarbeiterdaten."
+msgstr "No permission for employee data."
+
+#. crm.contacts.flash.no_file
+msgctxt "crm.contacts.flash.no_file"
+msgid "Keine Datei hochgeladen."
+msgstr "No file uploaded."
+
+#. crm.contacts.flash.no_import_right
+msgctxt "crm.contacts.flash.no_import_right"
+msgid "Kein Recht zum Kontakt-Import."
+msgstr "No permission to import contacts."
+
+#. crm.contacts.flash.no_linked_user
+msgctxt "crm.contacts.flash.no_linked_user"
+msgid "Kein CRM-Benutzer mit diesem Kontakt verknüpft (E-Mail oder Login)."
+msgstr "No CRM user is linked to this contact (email or login)."
+
+#. crm.contacts.flash.no_proposals
+msgctxt "crm.contacts.flash.no_proposals"
+msgid "Keine offenen Import-Vorschläge vorhanden."
+msgstr "No open import proposals."
+
+#. crm.contacts.flash.no_right_or_form
+msgctxt "crm.contacts.flash.no_right_or_form"
+msgid "Keine Berechtigung bzw. ungültiges Formular."
+msgstr "No permission or invalid form."
+
+#. crm.contacts.flash.org_export_off
+msgctxt "crm.contacts.flash.org_export_off"
+msgid "Kontakt-Export für Org-Schwester ist hier nicht freigeschaltet."
+msgstr "Contact export for a sister organisation is not enabled here."
+
+#. crm.contacts.flash.reallocate_done
+msgctxt "crm.contacts.flash.reallocate_done"
+msgid "{resolved} Konflikt(e) neu vergeben. Kontakte noch nicht gespeichert."
+msgstr "{resolved} conflict(s) reassigned. Contacts are not saved yet."
+
+#. crm.contacts.flash.reallocate_none
+msgctxt "crm.contacts.flash.reallocate_none"
+msgid "Keine offenen Konflikte zum Neuvergeben."
+msgstr "No open conflicts to reassign."
+
+#. crm.contacts.flash.reallocate_open
+msgctxt "crm.contacts.flash.reallocate_open"
+msgid "{resolved} Konflikt(e) neu vergeben. Es bleiben noch {pending} offen."
+msgstr "{resolved} conflict(s) reassigned. {pending} remain open."
+
+#. crm.contacts.flash.remap_invalid
+msgctxt "crm.contacts.flash.remap_invalid"
+msgid "Einige Neu-Nummern ungültig — bitte Hinweise prüfen."
+msgstr "Some new numbers are invalid — please check the notes."
+
+#. crm.contacts.flash.remap_more
+msgctxt "crm.contacts.flash.remap_more"
+msgid "{count} Nummern-Anpassung(en) übernommen. Weitere Prüflisten folgen."
+msgstr "{count} number adjustment(s) applied. Further review lists follow."
+
+#. crm.contacts.flash.remap_none
+msgctxt "crm.contacts.flash.remap_none"
+msgid "Keine Zeile zum Übernehmen markiert."
+msgstr "No row marked to apply."
+
+#. crm.contacts.flash.remap_open
+msgctxt "crm.contacts.flash.remap_open"
+msgid "{count} Nummern-Anpassung(en) übernommen. Es bleiben noch offene Zeilen."
+msgstr "{count} number adjustment(s) applied. Open rows remain."
+
+#. crm.contacts.flash.remap_ready
+msgctxt "crm.contacts.flash.remap_ready"
+msgid "{count} Nummern-Anpassung(en) übernommen. Import kann gespeichert werden."
+msgstr "{count} number adjustment(s) applied. The import can be saved."
+
+#. crm.contacts.flash.retention_many
+msgctxt "crm.contacts.flash.retention_many"
+msgid "Abgelaufene Mitarbeiterdaten bei {count} Kontakten entfernt — Rolle ist jetzt Kunde."
+msgstr "Expired employee data removed for {count} contacts — role is now customer."
+
+#. crm.contacts.flash.retention_one
+msgctxt "crm.contacts.flash.retention_one"
+msgid "Abgelaufene Mitarbeiterdaten bei 1 Kontakt entfernt — Rolle ist jetzt Kunde."
+msgstr "Expired employee data removed for 1 contact — role is now customer."
+
+#. crm.contacts.flash.retention_purged
+msgctxt "crm.contacts.flash.retention_purged"
+msgid "Mitarbeiterdaten wurden nach Ablauf der 10-jährigen Aufbewahrungsfrist entfernt. Rolle ist jetzt Kunde."
+msgstr "Employee data was removed after the 10-year retention period. The role is now customer."
+
+#. crm.contacts.flash.save_before_sv
+msgctxt "crm.contacts.flash.save_before_sv"
+msgid "Bitte Kontakt zuerst speichern, dann Anmeldung vorbereiten."
+msgstr "Please save the contact first, then prepare the registration."
+
+#. crm.contacts.flash.saved
+msgctxt "crm.contacts.flash.saved"
+msgid "Gespeichert."
+msgstr "Saved."
+
+#. crm.contacts.flash.saved_contact
+msgctxt "crm.contacts.flash.saved_contact"
+msgid "Kontakt gespeichert."
+msgstr "Contact saved."
+
+#. crm.contacts.flash.sig_draw
+msgctxt "crm.contacts.flash.sig_draw"
+msgid "Zeichnung gespeichert. Vorherige Version bleibt in der Historie (kein Löschen)."
+msgstr "Drawing saved. The previous version stays in the history (no deletion)."
+
+#. crm.contacts.flash.sig_upload
+msgctxt "crm.contacts.flash.sig_upload"
+msgid "Unterschrift gespeichert. Vorherige Version bleibt in der Historie (kein Löschen)."
+msgstr "Signature saved. The previous version stays in the history (no deletion)."
+
+#. crm.contacts.flash.skip_none
+msgctxt "crm.contacts.flash.skip_none"
+msgid "Keine ausgelassene Zeile markiert."
+msgstr "No skipped row marked."
+
+#. crm.contacts.flash.skip_restored
+msgctxt "crm.contacts.flash.skip_restored"
+msgid "{count} Zeile(n) wieder aufgenommen — bitte Prüflisten prüfen."
+msgstr "{count} row(s) restored — please check the review lists."
+
+#. crm.contacts.flash.soft_assign
+msgctxt "crm.contacts.flash.soft_assign"
+msgid "{count} zuordnen"
+msgstr "{count} assign"
+
+#. crm.contacts.flash.soft_choose
+msgctxt "crm.contacts.flash.soft_choose"
+msgid "Bitte für die Zeilen Zuordnen, Neu anlegen oder Überspringen wählen."
+msgstr "Please choose assign, create new or skip for the rows."
+
+#. crm.contacts.flash.soft_discarded
+msgctxt "crm.contacts.flash.soft_discarded"
+msgid "Ähnliche-Kontakte-Prüfung verworfen."
+msgstr "Similar-contact review discarded."
+
+#. crm.contacts.flash.soft_done
+msgctxt "crm.contacts.flash.soft_done"
+msgid "Ähnliche Kontakte geprüft{parts}. Noch nicht gespeichert — bitte „Import speichern“."
+msgstr "Similar contacts checked{parts}. Not saved yet — please use “Save import”."
+
+#. crm.contacts.flash.soft_new
+msgctxt "crm.contacts.flash.soft_new"
+msgid "{count} neu"
+msgstr "{count} new"
+
+#. crm.contacts.flash.soft_none
+msgctxt "crm.contacts.flash.soft_none"
+msgid "Keine ähnlichen Kontakte zum Speichern vorhanden."
+msgstr "No similar contacts available to save."
+
+#. crm.contacts.flash.soft_open
+msgctxt "crm.contacts.flash.soft_open"
+msgid "{count} Entscheidung(en) übernommen. Es bleiben noch offene Zeilen."
+msgstr "{count} decision(s) applied. Some rows are still open."
+
+#. crm.contacts.flash.soft_open_none
+msgctxt "crm.contacts.flash.soft_open_none"
+msgid "Keine offenen ähnlichen Kontakte vorhanden."
+msgstr "No open similar contacts available."
+
+#. crm.contacts.flash.soft_skipped
+msgctxt "crm.contacts.flash.soft_skipped"
+msgid "{count} übersprungen"
+msgstr "{count} skipped"
+
+#. crm.contacts.flash.staff_as_employee
+msgctxt "crm.contacts.flash.staff_as_employee"
+msgid "{count} als Mitarbeiter"
+msgstr "{count} as employee"
+
+#. crm.contacts.flash.staff_as_partner
+msgctxt "crm.contacts.flash.staff_as_partner"
+msgid "{count} als Geschäftspartner"
+msgstr "{count} as business partner"
+
+#. crm.contacts.flash.staff_choose
+msgctxt "crm.contacts.flash.staff_choose"
+msgid "Bitte für die Zeilen Mitarbeiter oder Geschäftspartner wählen."
+msgstr "Please choose employee or business partner for the rows."
+
+#. crm.contacts.flash.staff_done
+msgctxt "crm.contacts.flash.staff_done"
+msgid "Mitarbeiter-Prüfung erledigt{parts}. Weitere Prüflisten folgen."
+msgstr "Employee review completed{parts}. Further review lists follow."
+
+#. crm.contacts.flash.staff_done_ready
+msgctxt "crm.contacts.flash.staff_done_ready"
+msgid "Mitarbeiter-Prüfung erledigt{parts}. Import kann gespeichert werden."
+msgstr "Employee review completed{parts}. The import can be saved."
+
+#. crm.contacts.flash.staff_open
+msgctxt "crm.contacts.flash.staff_open"
+msgid "{count} Entscheidung(en) übernommen. Es bleiben noch offene Zeilen."
+msgstr "{count} decision(s) applied. Some rows are still open."
+
+#. crm.contacts.flash.sv_incomplete
+msgctxt "crm.contacts.flash.sv_incomplete"
+msgid "Entwurf unvollständig. Fehlende Angaben: {fields}"
+msgstr "Draft incomplete. Missing details: {fields}"
+
+#. crm.contacts.flash.sv_missing
+msgctxt "crm.contacts.flash.sv_missing"
+msgid "Entwurf nicht gefunden."
+msgstr "Draft not found."
+
+#. crm.contacts.flash.sv_none
+msgctxt "crm.contacts.flash.sv_none"
+msgid "Noch kein Anmeldungs-Entwurf vorhanden."
+msgstr "No registration draft is available yet."
+
+#. crm.contacts.flash.sv_prepared
+msgctxt "crm.contacts.flash.sv_prepared"
+msgid "SV-Anmeldung als Entwurf vorbereitet — noch nicht an die Meldestelle übermittelt."
+msgstr "Social security registration prepared as a draft — not yet sent to the reporting office."
+
+#. crm.contacts.flash.unknown_action
+msgctxt "crm.contacts.flash.unknown_action"
+msgid "Unbekannte Aktion."
+msgstr "Unknown action."
+
+#. crm.contacts.hr.access
+msgctxt "crm.contacts.hr.access"
+msgid "Zugang"
+msgstr "Delivery"
+
+#. crm.contacts.hr.after_exit
+msgctxt "crm.contacts.hr.after_exit"
+msgid "Nach Austritt: Lohnlauf und SV-Abmeldung prüfen."
+msgstr "After leaving: check payroll run and social security deregistration."
+
+#. crm.contacts.hr.channel
+msgctxt "crm.contacts.hr.channel"
+msgid "Kanal"
+msgstr "Channel"
+
+#. crm.contacts.hr.channel.hand
+msgctxt "crm.contacts.hr.channel.hand"
+msgid "Persönliche Übergabe"
+msgstr "Handed over in person"
+
+#. crm.contacts.hr.channel.other
+msgctxt "crm.contacts.hr.channel.other"
+msgid "Sonstiger Kanal"
+msgstr "Other channel"
+
+#. crm.contacts.hr.channel.registered
+msgctxt "crm.contacts.hr.channel.registered"
+msgid "Einschreiben / Zustellnachweis"
+msgstr "Registered mail / proof of delivery"
+
+#. crm.contacts.hr.channel.witness
+msgctxt "crm.contacts.hr.channel.witness"
+msgid "Übergabe mit Zeuge/Zeugin"
+msgstr "Handover with witness"
+
+#. crm.contacts.hr.deadline.bad_asof
+msgctxt "crm.contacts.hr.deadline.bad_asof"
+msgid "Stichtag ungültig."
+msgstr "Reference date is invalid."
+
+#. crm.contacts.hr.deadline.bad_start
+msgctxt "crm.contacts.hr.deadline.bad_start"
+msgid "Vertragsbeginn/Eintritt ungültig."
+msgstr "Contract start or entry date is invalid."
+
+#. crm.contacts.hr.deadline.before_start
+msgctxt "crm.contacts.hr.deadline.before_start"
+msgid "Stichtag liegt vor Vertragsbeginn."
+msgstr "The reference date is before the contract start."
+
+#. crm.contacts.hr.deadline.delivery
+msgctxt "crm.contacts.hr.deadline.delivery"
+msgid "Zugang der Erklärung entscheidet über den Fristenlauf — bitte Zugang dokumentieren."
+msgstr "Receipt of the notice starts the period — please record receipt."
+
+#. crm.contacts.hr.deadline.disclaimer
+msgctxt "crm.contacts.hr.deadline.disclaimer"
+msgid "Nur Orientierungshilfe (u. a. BGB § 622). Maßgeblich sind Vertrag, Tarif, Sonderkündigungsschutz und Einzelfall. Keine Rechtsberatung."
+msgstr "Guidance only (including German Civil Code section 622). Contract, collective agreement, special dismissal protection and the individual case prevail. Not legal advice."
+
+#. crm.contacts.hr.deadline.employee
+msgctxt "crm.contacts.hr.deadline.employee"
+msgid "Arbeitnehmerkündigung gesetzlich oft 4 Wochen zum 15. oder Monatsende — Vertrag kann abweichen."
+msgstr "Employee termination is often 4 weeks to the 15th or month-end by statute — the contract may differ."
+
+#. crm.contacts.hr.deadline.no_probation
+msgctxt "crm.contacts.hr.deadline.no_probation"
+msgid "Keine Probezeit im Mitarbeiterdatensatz hinterlegt."
+msgstr "No probation period is stored on the employee record."
+
+#. crm.contacts.hr.deadline.no_start
+msgctxt "crm.contacts.hr.deadline.no_start"
+msgid "Kein Vertragsbeginn/Eintritt — Betriebszugehörigkeit und gesetzliche Grundfristen nicht berechenbar."
+msgstr "No contract start or entry date — length of service and statutory notice periods cannot be calculated."
+
+#. crm.contacts.hr.deadline.notice
+msgctxt "crm.contacts.hr.deadline.notice"
+msgid "Gesetzliche Orientierung Arbeitgeberkündigung (BGB § 622): {notice}."
+msgstr "Statutory guidance for employer termination (German Civil Code section 622): {notice}."
+
+#. crm.contacts.hr.deadline.notice.1m
+msgctxt "crm.contacts.hr.deadline.notice.1m"
+msgid "in der Regel 1 Monat zum Monatsende"
+msgstr "usually 1 month to month-end"
+
+#. crm.contacts.hr.deadline.notice.2m
+msgctxt "crm.contacts.hr.deadline.notice.2m"
+msgid "in der Regel 2 Monate zum Monatsende"
+msgstr "usually 2 months to month-end"
+
+#. crm.contacts.hr.deadline.notice.2w
+msgctxt "crm.contacts.hr.deadline.notice.2w"
+msgid "in der Regel 2 Wochen (Probezeit/Wartezeit prüfen)"
+msgstr "usually 2 weeks (check probation or waiting period)"
+
+#. crm.contacts.hr.deadline.notice.3m
+msgctxt "crm.contacts.hr.deadline.notice.3m"
+msgid "in der Regel 3 Monate zum Monatsende"
+msgstr "usually 3 months to month-end"
+
+#. crm.contacts.hr.deadline.notice.4m
+msgctxt "crm.contacts.hr.deadline.notice.4m"
+msgid "in der Regel 4 Monate zum Monatsende"
+msgstr "usually 4 months to month-end"
+
+#. crm.contacts.hr.deadline.notice.5m
+msgctxt "crm.contacts.hr.deadline.notice.5m"
+msgid "in der Regel 5 Monate zum Monatsende"
+msgstr "usually 5 months to month-end"
+
+#. crm.contacts.hr.deadline.notice.6m
+msgctxt "crm.contacts.hr.deadline.notice.6m"
+msgid "in der Regel 6 Monate zum Monatsende"
+msgstr "usually 6 months to month-end"
+
+#. crm.contacts.hr.deadline.probation
+msgctxt "crm.contacts.hr.deadline.probation"
+msgid "Hinterlegte Probezeit (Freitext): {text}."
+msgstr "Stored probation period (free text): {text}."
+
+#. crm.contacts.hr.deadline.tenure
+msgctxt "crm.contacts.hr.deadline.tenure"
+msgid "Betriebszugehörigkeit zum {date}: {years} Jahr(e), {months} Monat(e){days}."
+msgstr "Length of service on {date}: {years} year(s), {months} month(s){days}."
+
+#. crm.contacts.hr.deadline.tenure_days
+msgctxt "crm.contacts.hr.deadline.tenure_days"
+msgid ", {days} Tag(e)"
+msgstr ", {days} day(s)"
+
+#. crm.contacts.hr.deadlines
+msgctxt "crm.contacts.hr.deadlines"
+msgid "Fristenhilfe"
+msgstr "Deadline help"
+
+#. crm.contacts.hr.default_text
+msgctxt "crm.contacts.hr.default_text"
+msgid "Leer = Standardtext"
+msgstr "Empty = default text"
+
+#. crm.contacts.hr.delivery
+msgctxt "crm.contacts.hr.delivery"
+msgid "Zugang dokumentieren"
+msgstr "Record delivery"
+
+#. crm.contacts.hr.delivery_date
+msgctxt "crm.contacts.hr.delivery_date"
+msgid "Zugangsdatum"
+msgstr "Delivery date"
+
+#. crm.contacts.hr.delivery_note
+msgctxt "crm.contacts.hr.delivery_note"
+msgid "Aktennotiz Zugang"
+msgstr "Delivery file note"
+
+#. crm.contacts.hr.empty
+msgctxt "crm.contacts.hr.empty"
+msgid "Noch keine Vorgänge."
+msgstr "No events yet."
+
+#. crm.contacts.hr.end_date
+msgctxt "crm.contacts.hr.end_date"
+msgid "Beendigung zum"
+msgstr "End date"
+
+#. crm.contacts.hr.event
+msgctxt "crm.contacts.hr.event"
+msgid "Vorgang"
+msgstr "Event"
+
+#. crm.contacts.hr.expectation
+msgctxt "crm.contacts.hr.expectation"
+msgid "Erwartung (optional)"
+msgstr "Expectation (optional)"
+
+#. crm.contacts.hr.facts
+msgctxt "crm.contacts.hr.facts"
+msgid "Sachverhalt"
+msgstr "Facts"
+
+#. crm.contacts.hr.file
+msgctxt "crm.contacts.hr.file"
+msgid "Datei"
+msgstr "File"
+
+#. crm.contacts.hr.file_optional
+msgctxt "crm.contacts.hr.file_optional"
+msgid "Datei (PDF/Bild, optional)"
+msgstr "File (PDF/image, optional)"
+
+#. crm.contacts.hr.filing
+msgctxt "crm.contacts.hr.filing"
+msgid "Ablage"
+msgstr "Filing"
+
+#. crm.contacts.hr.filing_term
+msgctxt "crm.contacts.hr.filing_term"
+msgid "Bei Kündigungen"
+msgstr "With terminations"
+
+#. crm.contacts.hr.filing_warning
+msgctxt "crm.contacts.hr.filing_warning"
+msgid "Bei Abmahnungen"
+msgstr "With warnings"
+
+#. crm.contacts.hr.lead
+msgctxt "crm.contacts.hr.lead"
+msgid "Akte am Mitarbeiter. PDF-Entwürfe mit Briefpapier — Zugang und Rechtswirkung prüfen. Kein Ersatz für Rechtsberatung."
+msgstr "File on the employee. PDF drafts on letterhead — check delivery and legal effect. Not a substitute for legal advice."
+
+#. crm.contacts.hr.letter_date
+msgctxt "crm.contacts.hr.letter_date"
+msgid "Schreiben vom"
+msgstr "Letter dated"
+
+#. crm.contacts.hr.letter_pdf
+msgctxt "crm.contacts.hr.letter_pdf"
+msgid "Schreiben als PDF"
+msgstr "Letter as PDF"
+
+#. crm.contacts.hr.note_scan
+msgctxt "crm.contacts.hr.note_scan"
+msgid "Aktennotiz / Scan"
+msgstr "File note / scan"
+
+#. crm.contacts.hr.reason
+msgctxt "crm.contacts.hr.reason"
+msgid "Begründung / Hinweise"
+msgstr "Reason / notes"
+
+#. crm.contacts.hr.reason_ph
+msgctxt "crm.contacts.hr.reason_ph"
+msgid "Bei fristloser Kündigung Pflicht"
+msgstr "Required for summary termination"
+
+#. crm.contacts.hr.save_delivery
+msgctxt "crm.contacts.hr.save_delivery"
+msgid "Zugang speichern"
+msgstr "Save delivery"
+
+#. crm.contacts.hr.save_note
+msgctxt "crm.contacts.hr.save_note"
+msgid "Notiz speichern"
+msgstr "Save note"
+
+#. crm.contacts.hr.set_exit
+msgctxt "crm.contacts.hr.set_exit"
+msgid "Austrittsdatum im Mitarbeiterdatensatz auf „Beendigung zum“ setzen"
+msgstr "Set the leaving date in the employee record to “End date”"
+
+#. crm.contacts.hr.status.cancelled
+msgctxt "crm.contacts.hr.status.cancelled"
+msgid "Storniert"
+msgstr "Cancelled"
+
+#. crm.contacts.hr.status.delivered
+msgctxt "crm.contacts.hr.status.delivered"
+msgid "Zugegangen"
+msgstr "Delivered"
+
+#. crm.contacts.hr.status.issued
+msgctxt "crm.contacts.hr.status.issued"
+msgid "Erstellt"
+msgstr "Created"
+
+#. crm.contacts.hr.summary
+msgctxt "crm.contacts.hr.summary"
+msgid "Kurztext"
+msgstr "Short text"
+
+#. crm.contacts.hr.term_agreement
+msgctxt "crm.contacts.hr.term_agreement"
+msgid "Aufhebungsvertrag"
+msgstr "Termination agreement"
+
+#. crm.contacts.hr.term_ordinary
+msgctxt "crm.contacts.hr.term_ordinary"
+msgid "Ordentliche Kündigung"
+msgstr "Ordinary termination"
+
+#. crm.contacts.hr.term_summary
+msgctxt "crm.contacts.hr.term_summary"
+msgid "Fristlose Kündigung"
+msgstr "Summary termination"
+
+#. crm.contacts.hr.termination
+msgctxt "crm.contacts.hr.termination"
+msgid "Kündigung"
+msgstr "Termination"
+
+#. crm.contacts.hr.threat
+msgctxt "crm.contacts.hr.threat"
+msgid "Androhung (optional)"
+msgstr "Threat (optional)"
+
+#. crm.contacts.hr.title_ph
+msgctxt "crm.contacts.hr.title_ph"
+msgid "z. B. Scan Abmahnung"
+msgstr "e.g. warning scan"
+
+#. crm.contacts.hr.type.agreement
+msgctxt "crm.contacts.hr.type.agreement"
+msgid "Aufhebungsvertrag"
+msgstr "Termination agreement"
+
+#. crm.contacts.hr.type.note
+msgctxt "crm.contacts.hr.type.note"
+msgid "Aktennotiz / Scan"
+msgstr "File note / scan"
+
+#. crm.contacts.hr.type.term_ordinary
+msgctxt "crm.contacts.hr.type.term_ordinary"
+msgid "Kündigung (ordentlich)"
+msgstr "Termination (ordinary)"
+
+#. crm.contacts.hr.type.term_summary
+msgctxt "crm.contacts.hr.type.term_summary"
+msgid "Kündigung (fristlos)"
+msgstr "Termination (summary)"
+
+#. crm.contacts.hr.type.warning
+msgctxt "crm.contacts.hr.type.warning"
+msgid "Abmahnung"
+msgstr "Warning"
+
+#. crm.contacts.hr.warning
+msgctxt "crm.contacts.hr.warning"
+msgid "Abmahnung"
+msgstr "Warning"
+
+#. crm.contacts.hr.warning_pdf
+msgctxt "crm.contacts.hr.warning_pdf"
+msgid "Abmahnung als PDF"
+msgstr "Warning as PDF"
+
+#. crm.contacts.import.accept
+msgctxt "crm.contacts.import.accept"
+msgid "Übernehmen"
+msgstr "Apply"
+
+#. crm.contacts.import.action
+msgctxt "crm.contacts.import.action"
+msgid "Aktion"
+msgstr "Action"
+
+#. crm.contacts.import.action_row
+msgctxt "crm.contacts.import.action_row"
+msgid "Aktion Zeile {row}"
+msgstr "Action row {row}"
+
+#. crm.contacts.import.apply_decisions
+msgctxt "crm.contacts.import.apply_decisions"
+msgid "Entscheidungen übernehmen"
+msgstr "Apply decisions"
+
+#. crm.contacts.import.apply_marked
+msgctxt "crm.contacts.import.apply_marked"
+msgid "Auf markierte anwenden"
+msgstr "Apply to marked rows"
+
+#. crm.contacts.import.assign
+msgctxt "crm.contacts.import.assign"
+msgid "Zuordnen"
+msgstr "Assign"
+
+#. crm.contacts.import.calendar_planned
+msgctxt "crm.contacts.import.calendar_planned"
+msgid "Kalender geplant"
+msgstr "Calendar planned"
+
+#. crm.contacts.import.commit_lead
+msgctxt "crm.contacts.import.commit_lead"
+msgid "Alle Prüflisten sind erledigt. {count} Kontakt{plural} können jetzt dauerhaft angelegt bzw. aktualisiert werden."
+msgstr "All review lists are done. {count} contact(s) can now be created or updated permanently."
+
+#. crm.contacts.import.commit_title
+msgctxt "crm.contacts.import.commit_title"
+msgid "Import speichern"
+msgstr "Save import"
+
+#. crm.contacts.import.conflict_action
+msgctxt "crm.contacts.import.conflict_action"
+msgid "Aktion für markierte Zeilen"
+msgstr "Action for marked rows"
+
+#. crm.contacts.import.conflict_correct
+msgctxt "crm.contacts.import.conflict_correct"
+msgid "Korrigieren"
+msgstr "Correct"
+
+#. crm.contacts.import.conflict_lead
+msgctxt "crm.contacts.import.conflict_lead"
+msgid "Diese Nummern sind bereits vergeben. Unter „Neue Nummer“ steht ein freier Vorschlag aus dem Nummernkreis. Oben eine Aktion wählen, unten die betroffenen Zeilen markieren (standardmäßig alle), dann anwenden. Nicht markierte Zeilen bleiben in der Liste. „Nicht importieren“ legt die Zeile beiseite (wieder aufnehmbar). Kein stilles Überschreiben."
+msgstr "These numbers are already taken. “New number” shows a free suggestion from the number range. Choose an action above, mark the affected rows below (all are marked by default), then apply. Unmarked rows stay in the list. “Do not import” sets the row aside and it can be restored. Nothing is overwritten silently."
+
+#. crm.contacts.import.conflict_reallocate
+msgctxt "crm.contacts.import.conflict_reallocate"
+msgid "Alle {count} Konflikte neu vergeben"
+msgstr "Reassign all {count} conflicts"
+
+#. crm.contacts.import.conflict_reallocate_hint
+msgctxt "crm.contacts.import.conflict_reallocate_hint"
+msgid "Vergibt für jede Konfliktzeile eine freie Nummer aus dem Nummernkreis (Datei- und DB-Nummern werden ausgespart)."
+msgstr "Assigns a free number from the number range to every conflict row (file and database numbers are left unused)."
+
+#. crm.contacts.import.conflict_skip
+msgctxt "crm.contacts.import.conflict_skip"
+msgid "Nicht importieren"
+msgstr "Do not import"
+
+#. crm.contacts.import.conflict_title
+msgctxt "crm.contacts.import.conflict_title"
+msgid "Nummernkonflikt ({count})"
+msgstr "Number conflict ({count})"
+
+#. crm.contacts.import.create_new
+msgctxt "crm.contacts.import.create_new"
+msgid "Neu anlegen"
+msgstr "Create new"
+
+#. crm.contacts.import.customer_short
+msgctxt "crm.contacts.import.customer_short"
+msgid "KdNr"
+msgstr "Cust. no."
+
+#. crm.contacts.import.decision
+msgctxt "crm.contacts.import.decision"
+msgid "Entscheidung"
+msgstr "Decision"
+
+#. crm.contacts.import.decision_row
+msgctxt "crm.contacts.import.decision_row"
+msgid "Entscheidung Zeile {row}"
+msgstr "Decision row {row}"
+
+#. crm.contacts.import.difference
+msgctxt "crm.contacts.import.difference"
+msgid "Abweichung"
+msgstr "Difference"
+
+#. crm.contacts.import.discard
+msgctxt "crm.contacts.import.discard"
+msgid "Import-Vorschläge verwerfen"
+msgstr "Discard import proposals"
+
+#. crm.contacts.import.discard_decisions
+msgctxt "crm.contacts.import.discard_decisions"
+msgid "Entscheidungen verwerfen"
+msgstr "Discard decisions"
+
+#. crm.contacts.import.discard_short
+msgctxt "crm.contacts.import.discard_short"
+msgid "Verwerfen"
+msgstr "Discard"
+
+#. crm.contacts.import.existing
+msgctxt "crm.contacts.import.existing"
+msgid "Bestand"
+msgstr "Existing"
+
+#. crm.contacts.import.free_suggestion
+msgctxt "crm.contacts.import.free_suggestion"
+msgid "freier Vorschlag"
+msgstr "free suggestion"
+
+#. crm.contacts.import.hint
+msgctxt "crm.contacts.import.hint"
+msgid "Hinweis"
+msgstr "Note"
+
+#. crm.contacts.import.identity_lead
+msgctxt "crm.contacts.import.identity_lead"
+msgid "Beim Aktualisieren weichen Name oder Steuernummer vom bestehenden Kontakt ab. Bitte bestätigen: Dateiwerte übernehmen, Bestand behalten oder Zeile überspringen. Noch nicht gespeichert."
+msgstr "On update, the name or tax number differs from the existing contact. Please confirm: take the file values, keep the existing values, or skip the row. Nothing is saved yet."
+
+#. crm.contacts.import.identity_submit
+msgctxt "crm.contacts.import.identity_submit"
+msgid "Identität übernehmen"
+msgstr "Apply identity decision"
+
+#. crm.contacts.import.identity_title
+msgctxt "crm.contacts.import.identity_title"
+msgid "Name / Steuernummer prüfen"
+msgstr "Check name / tax number"
+
+#. crm.contacts.import.import_col
+msgctxt "crm.contacts.import.import_col"
+msgid "Import"
+msgstr "Import"
+
+#. crm.contacts.import.keep_existing
+msgctxt "crm.contacts.import.keep_existing"
+msgid "Bestand behalten"
+msgstr "Keep existing"
+
+#. crm.contacts.import.kind
+msgctxt "crm.contacts.import.kind"
+msgid "Art"
+msgstr "Type"
+
+#. crm.contacts.import.mark_row
+msgctxt "crm.contacts.import.mark_row"
+msgid "Zeile {row} markieren"
+msgstr "Mark row {row}"
+
+#. crm.contacts.import.match
+msgctxt "crm.contacts.import.match"
+msgid "Treffer"
+msgstr "Match"
+
+#. crm.contacts.import.name
+msgctxt "crm.contacts.import.name"
+msgid "Name"
+msgstr "Name"
+
+#. crm.contacts.import.new_customer
+msgctxt "crm.contacts.import.new_customer"
+msgid "Neu-KdNr"
+msgstr "New customer no."
+
+#. crm.contacts.import.new_customer_row
+msgctxt "crm.contacts.import.new_customer_row"
+msgid "Neue Kundennummer Zeile {row}"
+msgstr "New customer number row {row}"
+
+#. crm.contacts.import.new_number
+msgctxt "crm.contacts.import.new_number"
+msgid "Neue Nummer"
+msgstr "New number"
+
+#. crm.contacts.import.new_number_row
+msgctxt "crm.contacts.import.new_number_row"
+msgid "Neue Nummer Zeile {row}"
+msgstr "New number row {row}"
+
+#. crm.contacts.import.new_supplier
+msgctxt "crm.contacts.import.new_supplier"
+msgid "Neu-LiefNr"
+msgstr "New supplier no."
+
+#. crm.contacts.import.new_supplier_row
+msgctxt "crm.contacts.import.new_supplier_row"
+msgid "Neue Lieferantennummer Zeile {row}"
+msgstr "New supplier number row {row}"
+
+#. crm.contacts.import.no
+msgctxt "crm.contacts.import.no"
+msgid "Nein"
+msgstr "No"
+
+#. crm.contacts.import.number
+msgctxt "crm.contacts.import.number"
+msgid "Nummer"
+msgstr "Number"
+
+#. crm.contacts.import.numbers_pair
+msgctxt "crm.contacts.import.numbers_pair"
+msgid "KdNr / LiefNr"
+msgstr "Cust. no. / supp. no."
+
+#. crm.contacts.import.old_customer
+msgctxt "crm.contacts.import.old_customer"
+msgid "Alt-KdNr"
+msgstr "Old customer no."
+
+#. crm.contacts.import.old_supplier
+msgctxt "crm.contacts.import.old_supplier"
+msgid "Alt-LiefNr"
+msgstr "Old supplier no."
+
+#. crm.contacts.import.open_match
+msgctxt "crm.contacts.import.open_match"
+msgid "Treffer öffnen"
+msgstr "Open match"
+
+#. crm.contacts.import.owned_by
+msgctxt "crm.contacts.import.owned_by"
+msgid "Belegt durch"
+msgstr "Taken by"
+
+#. crm.contacts.import.partner
+msgctxt "crm.contacts.import.partner"
+msgid "Geschäftspartner"
+msgstr "Business partner"
+
+#. crm.contacts.import.reasons
+msgctxt "crm.contacts.import.reasons"
+msgid "Gründe"
+msgstr "Reasons"
+
+#. crm.contacts.import.remap_lead
+msgctxt "crm.contacts.import.remap_lead"
+msgid "Diese Import-Nummern passen nicht zum Nummernkreis dieser Instanz. Vorschlag prüfen, ggf. ändern und übernehmen. Alt-Werte bleiben in der Kontaktnotiz vermerkt. Noch nicht gespeichert — weitere Prüflisten können folgen."
+msgstr "These import numbers do not match this instance's number range. Check the proposal, change it if needed, and apply. Old values stay noted on the contact. Nothing is saved yet; further review lists may follow."
+
+#. crm.contacts.import.remap_submit
+msgctxt "crm.contacts.import.remap_submit"
+msgid "Markierte Nummern übernehmen"
+msgstr "Apply marked numbers"
+
+#. crm.contacts.import.remap_title
+msgctxt "crm.contacts.import.remap_title"
+msgid "Nummern anpassen"
+msgstr "Adjust numbers"
+
+#. crm.contacts.import.restore
+msgctxt "crm.contacts.import.restore"
+msgid "Wieder aufnehmen"
+msgstr "Restore"
+
+#. crm.contacts.import.row
+msgctxt "crm.contacts.import.row"
+msgid "Zeile"
+msgstr "Row"
+
+#. crm.contacts.import.save
+msgctxt "crm.contacts.import.save"
+msgid "Import speichern"
+msgstr "Save import"
+
+#. crm.contacts.import.save_contacts
+msgctxt "crm.contacts.import.save_contacts"
+msgid "Kontakte speichern"
+msgstr "Save contacts"
+
+#. crm.contacts.import.select_all_rows
+msgctxt "crm.contacts.import.select_all_rows"
+msgid "Alle Zeilen markieren"
+msgstr "Mark all rows"
+
+#. crm.contacts.import.similarity
+msgctxt "crm.contacts.import.similarity"
+msgid "Ähnlichkeit"
+msgstr "Similarity"
+
+#. crm.contacts.import.skip
+msgctxt "crm.contacts.import.skip"
+msgid "Überspringen"
+msgstr "Skip"
+
+#. crm.contacts.import.skip_row
+msgctxt "crm.contacts.import.skip_row"
+msgid "Zeile überspringen"
+msgstr "Skip row"
+
+#. crm.contacts.import.skipped_lead
+msgctxt "crm.contacts.import.skipped_lead"
+msgid "Diese Zeilen wurden bewusst ausgelassen und werden beim Speichern nicht angelegt. „Wieder aufnehmen“ holt sie zurück in die Prüflisten (z. B. Nummernkonflikt)."
+msgstr "These rows were left out on purpose and will not be created on save. “Restore” puts them back into the review lists (for example a number conflict)."
+
+#. crm.contacts.import.skipped_title
+msgctxt "crm.contacts.import.skipped_title"
+msgid "Nicht importiert"
+msgstr "Not imported"
+
+#. crm.contacts.import.soft_lead
+msgctxt "crm.contacts.import.soft_lead"
+msgid "Diese Importzeilen ähneln einem bestehenden Kontakt. Bitte zuordnen, als neu anlegen oder überspringen. Kein stilles Zusammenführen. Noch nicht gespeichert."
+msgstr "These import rows resemble an existing contact. Please assign, create as new, or skip. Nothing is merged silently. Nothing is saved yet."
+
+#. crm.contacts.import.soft_save_lead
+msgctxt "crm.contacts.import.soft_save_lead"
+msgid "Alle Zeilen sind entschieden ({count}). Jetzt speichern: Zuordnungen aktualisieren, neue Kontakte anlegen, Überspringen verwerfen."
+msgstr "All rows are decided ({count}). Save now: update assignments, create new contacts, drop skipped rows."
+
+#. crm.contacts.import.soft_save_title
+msgctxt "crm.contacts.import.soft_save_title"
+msgid "Ähnliche Kontakte speichern"
+msgstr "Save similar contacts"
+
+#. crm.contacts.import.soft_title
+msgctxt "crm.contacts.import.soft_title"
+msgid "Ähnlicher Kontakt gefunden"
+msgstr "Similar contact found"
+
+#. crm.contacts.import.staff_lead
+msgctxt "crm.contacts.import.staff_lead"
+msgid "Diese Zeilen wirken wie Mitarbeiter (Rolle in der Datei oder erzwungene Auswahl). Bitte bestätigen: wirklich Mitarbeiter — oder Geschäftspartner (Kunde/Lieferant mit Nummern). Kalender nur bei Mitarbeiter und wenn der Haken beim Import gesetzt war. Noch nicht gespeichert."
+msgstr "These rows look like employees (role in the file or forced selection). Please confirm: employee, or business partner (customer/supplier with numbers). Calendar only for employees and only if that box was ticked on import. Nothing is saved yet."
+
+#. crm.contacts.import.staff_title
+msgctxt "crm.contacts.import.staff_title"
+msgid "Mitarbeiter prüfen"
+msgstr "Check employees"
+
+#. crm.contacts.import.summary_clear
+msgctxt "crm.contacts.import.summary_clear"
+msgid "Keine offenen Prüflisten — Speichern folgt in einem späteren Schritt."
+msgstr "No open review lists. Saving follows in a later step."
+
+#. crm.contacts.import.summary_conflicts
+msgctxt "crm.contacts.import.summary_conflicts"
+msgid "{count} Nummernkonflikt(e) unten prüfen."
+msgstr "Check {count} number conflict(s) below."
+
+#. crm.contacts.import.summary_proposals
+msgctxt "crm.contacts.import.summary_proposals"
+msgid "{count} Kontakt-Vorschlag/Vorschläge in der Zwischenablage."
+msgstr "{count} contact proposal(s) in the holding area."
+
+#. crm.contacts.import.summary_remaps
+msgctxt "crm.contacts.import.summary_remaps"
+msgid "{count} Nummern-Anpassung(en) unten prüfen."
+msgstr "Check {count} number adjustment(s) below."
+
+#. crm.contacts.import.summary_staff
+msgctxt "crm.contacts.import.summary_staff"
+msgid "{count} Mitarbeiter-Verdacht unten prüfen."
+msgstr "Check {count} employee suspicion(s) below."
+
+#. crm.contacts.import.summary_title
+msgctxt "crm.contacts.import.summary_title"
+msgid "Import-Vorschläge (noch nicht gespeichert)"
+msgstr "Import proposals (not saved yet)"
+
+#. crm.contacts.import.supplier_number
+msgctxt "crm.contacts.import.supplier_number"
+msgid "Lieferantennummer"
+msgstr "Supplier number"
+
+#. crm.contacts.import.supplier_short
+msgctxt "crm.contacts.import.supplier_short"
+msgid "LiefNr"
+msgstr "Supp. no."
+
+#. crm.contacts.import.take_file
+msgctxt "crm.contacts.import.take_file"
+msgid "Datei übernehmen"
+msgstr "Take file values"
+
+#. crm.contacts.import.tax_short
+msgctxt "crm.contacts.import.tax_short"
+msgid "StNr: "
+msgstr "Tax no.: "
+
+#. crm.contacts.import.yes
+msgctxt "crm.contacts.import.yes"
+msgid "Ja"
+msgstr "Yes"
+
+#. crm.contacts.import_calendar
+msgctxt "crm.contacts.import_calendar"
+msgid "Mitarbeiter zusätzlich als Kalender-Ressource anlegen"
+msgstr "Also create employees as calendar resources"
+
+#. crm.contacts.import_calendar_area
+msgctxt "crm.contacts.import_calendar_area"
+msgid "Kalender-Bereich (bei Kalender-Anlage)"
+msgstr "Calendar area (when creating calendar resources)"
+
+#. crm.contacts.import_dup_all
+msgctxt "crm.contacts.import_dup_all"
+msgid "Aktualisieren — Felder überschreiben"
+msgstr "Update — overwrite fields"
+
+#. crm.contacts.import_dup_empty
+msgctxt "crm.contacts.import_dup_empty"
+msgid "Aktualisieren — nur leere Felder füllen"
+msgstr "Update — fill empty fields only"
+
+#. crm.contacts.import_dup_skip
+msgctxt "crm.contacts.import_dup_skip"
+msgid "Überspringen (keine Doppelgänger)"
+msgstr "Skip (no duplicates)"
+
+#. crm.contacts.import_duplicate
+msgctxt "crm.contacts.import_duplicate"
+msgid "Bei bestehendem Kontakt (E-Mail / Login / KdNr / LiefNr)"
+msgstr "If the contact already exists (email / login / customer no. / supplier no.)"
+
+#. crm.contacts.import_file
+msgctxt "crm.contacts.import_file"
+msgid "Datei"
+msgstr "File"
+
+#. crm.contacts.import_file_hint
+msgctxt "crm.contacts.import_file_hint"
+msgid "Excel (.xlsx) oder CSV. Am Handy: Dateien/Downloads wählen — nicht die Galerie. Wenn die Datei grau ist: erneut versuchen nach dem Update oder Dateiname auf .csv prüfen."
+msgstr "Excel (.xlsx) or CSV. On a phone: choose Files/Downloads, not the gallery. If the file is greyed out, try again after the update or check that the file name ends in .csv."
+
+#. crm.contacts.import_file_lead
+msgctxt "crm.contacts.import_file_lead"
+msgid "Dieselbe Engine wie bei der Installation. Quellsystem wählen (z. B. ShiftBase), Datei hochladen."
+msgstr "Same engine as during installation. Choose the source system (for example ShiftBase) and upload the file."
+
+#. crm.contacts.import_file_title
+msgctxt "crm.contacts.import_file_title"
+msgid "Kontakte aus Datei importieren (Excel/CSV)"
+msgstr "Import contacts from file (Excel/CSV)"
+
+#. crm.contacts.import_force_role
+msgctxt "crm.contacts.import_force_role"
+msgid "Rolle aus Auswahl für alle Zeilen erzwingen (Spalte Rolle ignorieren)"
+msgstr "Force the selected role for every row (ignore the role column)"
+
+#. crm.contacts.import_limit
+msgctxt "crm.contacts.import_limit"
+msgid "Max. 5 MB. Abgleich über E-Mail, Login/Personalnummer, Kunden- oder Lieferantennummer. Ohne Treffer: Neu-Anlage."
+msgstr "Max. 5 MB. Match by email, login/staff number, customer or supplier number. No match: create new."
+
+#. crm.contacts.import_mode_employee
+msgctxt "crm.contacts.import_mode_employee"
+msgid "Mitarbeiter: Speichert sofort. Für gemischte Kunden/Lieferanten aus Lexware bitte Sonstiges wählen."
+msgstr "Employee: saves immediately. For mixed customers and suppliers from Lexware, choose Other."
+
+#. crm.contacts.import_mode_hint
+msgctxt "crm.contacts.import_mode_hint"
+msgid "Für Lexware-Adressen mit Kunden- und Lieferantennummer: Sonstiges wählen — sonst werden alle Zeilen sofort als die gewählte Rolle gespeichert, ohne Korrekturlisten."
+msgstr "For Lexware addresses with customer and supplier numbers, choose Other. Otherwise every row is saved immediately in the selected role, without correction lists."
+
+#. crm.contacts.import_mode_immediate
+msgctxt "crm.contacts.import_mode_immediate"
+msgid "Speichert sofort in der gewählten Rolle. Prüflisten gibt es nur im Modus Sonstiges."
+msgstr "Saves immediately in the selected role. Review lists exist only in Other mode."
+
+#. crm.contacts.import_mode_other
+msgctxt "crm.contacts.import_mode_other"
+msgid "Sonstiges: ein Kontakt für Kunde und Lieferant. Nummern prüfen, Konflikte und Mitarbeiter-Verdacht in Listen — noch nicht gespeichert."
+msgstr "Other: one contact for customer and supplier. Check numbers, conflicts and employee suspicion in lists. Nothing is saved yet."
+
+#. crm.contacts.import_notes
+msgctxt "crm.contacts.import_notes"
+msgid "Hinweise aus dem letzten Import"
+msgstr "Notes from the last import"
+
+#. crm.contacts.import_org_file
+msgctxt "crm.contacts.import_org_file"
+msgid "Export-Datei"
+msgstr "Export file"
+
+#. crm.contacts.import_org_note
+msgctxt "crm.contacts.import_org_note"
+msgid "Herkunft wird in origin_firm_note gesetzt, wenn dort noch nichts steht. Kein Live-Sync."
+msgstr "Origin is written to the origin note when that field is still empty. No live sync."
+
+#. crm.contacts.import_org_overwrite
+msgctxt "crm.contacts.import_org_overwrite"
+msgid "Bestehende Felder überschreiben (sonst nur leere Felder füllen)"
+msgstr "Overwrite existing fields (otherwise fill empty fields only)"
+
+#. crm.contacts.import_org_submit
+msgctxt "crm.contacts.import_org_submit"
+msgid "Import starten"
+msgstr "Start import"
+
+#. crm.contacts.import_org_title
+msgctxt "crm.contacts.import_org_title"
+msgid "Kontakte von Org-Schwester importieren (JSON)"
+msgstr "Import contacts from sister organisation (JSON)"
+
+#. crm.contacts.import_org_warnings
+msgctxt "crm.contacts.import_org_warnings"
+msgid "Warnungen bestätigen (Selbst-Import, Flag aus, Paket > 90 Tage)"
+msgstr "Confirm warnings (self-import, flag off, package older than 90 days)"
+
+#. crm.contacts.import_role
+msgctxt "crm.contacts.import_role"
+msgid "Standard-Rolle / Modus"
+msgstr "Default role / mode"
+
+#. crm.contacts.import_source
+msgctxt "crm.contacts.import_source"
+msgid "Quellsystem"
+msgstr "Source system"
+
+#. crm.contacts.import_submit
+msgctxt "crm.contacts.import_submit"
+msgid "Datei importieren"
+msgstr "Import file"
+
+#. crm.contacts.import_template
+msgctxt "crm.contacts.import_template"
+msgid "Beispiel-Vorlage herunterladen"
+msgstr "Download sample template"
+
+#. crm.contacts.lead
+msgctxt "crm.contacts.lead"
+msgid "Benutzer, Kunden, Lieferanten und Firmen – {count} Einträge"
+msgstr "Users, customers, suppliers and companies – {count} entries"
+
+#. crm.contacts.legacy_hint
+msgctxt "crm.contacts.legacy_hint"
+msgid "Diese eingebetteten Einträge stammen aus älteren Demo-Daten. Bitte Personen unter „Mitarbeiter der Firma“ verknüpfen."
+msgstr "These embedded entries come from older demo data. Please link people under “Company employees”."
+
+#. crm.contacts.legacy_people
+msgctxt "crm.contacts.legacy_people"
+msgid "Veraltete Ansprechpartner (nur Demo-Daten)"
+msgstr "Outdated contact persons (demo data only)"
+
+#. crm.contacts.list.all
+msgctxt "crm.contacts.list.all"
+msgid "Alle"
+msgstr "All"
+
+#. crm.contacts.list.per_page
+msgctxt "crm.contacts.list.per_page"
+msgid "Anzeigen"
+msgstr "Show"
+
+#. crm.contacts.list.per_page_aria
+msgctxt "crm.contacts.list.per_page_aria"
+msgid "Einträge pro Seite"
+msgstr "Entries per page"
+
+#. crm.contacts.list_section
+msgctxt "crm.contacts.list_section"
+msgid "Kontaktliste"
+msgstr "Contact list"
+
+#. crm.contacts.mailbox_auto
+msgctxt "crm.contacts.mailbox_auto"
+msgid "E-Mail-Adresse / privates Postfach automatisch anlegen"
+msgstr "Create email address / private mailbox automatically"
+
+#. crm.contacts.mailbox_auto_hint
+msgctxt "crm.contacts.mailbox_auto_hint"
+msgid "Nur für Rolle Mitarbeiter oder Administrator. Formel unter Einstellungen → E-Mail. Geprüft werden E-Mail, E-Mail 2 und E-Mail (dienstlich) beim Arbeitgeber. Weicht eine Adresse ab oder ist bereits vergeben, wird keine neue Adresse angelegt."
+msgstr "Only for the Employee or Administrator role. Formula under Settings → Email. Email, email 2 and the employer work email are checked. If an address differs or is already taken, no new address is created."
+
+#. crm.contacts.mailbox_kas_missing
+msgctxt "crm.contacts.mailbox_kas_missing"
+msgid "Hinweis: KAS-API (config/kas.local.php) ist nicht konfiguriert — ohne KAS wird kein Postfach bei All-Inkl erzeugt."
+msgstr "Note: the KAS API (config/kas.local.php) is not configured. Without KAS no mailbox is created at All-Inkl."
+
+#. crm.contacts.msg.app_invite
+msgctxt "crm.contacts.msg.app_invite"
+msgid "App-Einladung gesendet an {email}."
+msgstr "App invitation sent to {email}."
+
+#. crm.contacts.msg.can_save
+msgctxt "crm.contacts.msg.can_save"
+msgid "Import kann gespeichert werden."
+msgstr "The import can be saved."
+
+#. crm.contacts.msg.cannot_save
+msgctxt "crm.contacts.msg.cannot_save"
+msgid "Speichern fehlgeschlagen."
+msgstr "Saving failed."
+
+#. crm.contacts.msg.conflict_review
+msgctxt "crm.contacts.msg.conflict_review"
+msgid "{count} Nummernkonflikt(e) zur Prüfung."
+msgstr "{count} number conflict(s) for review."
+
+#. crm.contacts.msg.contract_created
+msgctxt "crm.contacts.msg.contract_created"
+msgid "Arbeitsvertrag als PDF angelegt — unter Mitarbeiterdaten → Hochgeladene Dokumente bzw. Dokumente „Arbeitsvertrag“."
+msgstr "Employment contract saved as PDF — under employee data → uploaded documents or documents “Employment contract”."
+
+#. crm.contacts.msg.contract_employees_only
+msgctxt "crm.contacts.msg.contract_employees_only"
+msgid "Arbeitsverträge nur für Mitarbeiterkontakte."
+msgstr "Employment contracts are only for employee contacts."
+
+#. crm.contacts.msg.contract_missing
+msgctxt "crm.contacts.msg.contract_missing"
+msgid "Pflichtangaben fehlen (Nachweisgesetz). Bitte ergänzen oder mit „Trotzdem erzeugen“ fortfahren."
+msgstr "Required details are missing (evidence act). Please complete them or continue with “Create anyway”."
+
+#. crm.contacts.msg.contract_replaced
+msgctxt "crm.contacts.msg.contract_replaced"
+msgid " Ein vorheriger Upload wurde ersetzt."
+msgstr " A previous upload was replaced."
+
+#. crm.contacts.msg.crm_invite
+msgctxt "crm.contacts.msg.crm_invite"
+msgid "CRM-Einladung gesendet an {email}."
+msgstr "CRM invitation sent to {email}."
+
+#. crm.contacts.msg.crm_password
+msgctxt "crm.contacts.msg.crm_password"
+msgid "CRM-Passwort manuell gesetzt."
+msgstr "CRM password set manually."
+
+#. crm.contacts.msg.customer_email
+msgctxt "crm.contacts.msg.customer_email"
+msgid "Kunden-E-Mail scheint nicht erreichbar: {detail}"
+msgstr "Customer email does not seem reachable: {detail}"
+
+#. crm.contacts.msg.delete_contact_denied
+msgctxt "crm.contacts.msg.delete_contact_denied"
+msgid "Keine Berechtigung zum Löschen dieses Kontakts."
+msgstr "No permission to delete this contact."
+
+#. crm.contacts.msg.delivery_updated
+msgctxt "crm.contacts.msg.delivery_updated"
+msgid "Zugang aktualisiert."
+msgstr "Delivery updated."
+
+#. crm.contacts.msg.dsgvo_mailbox
+msgctxt "crm.contacts.msg.dsgvo_mailbox"
+msgid "Bitte die DSGVO-Bestätigung für die manuelle Postfach-Passwortvergabe aktivieren."
+msgstr "Please confirm the privacy notice for setting the mailbox password manually."
+
+#. crm.contacts.msg.dsgvo_password
+msgctxt "crm.contacts.msg.dsgvo_password"
+msgid "Bitte die DSGVO-Bestätigung für die manuelle Passwortvergabe aktivieren."
+msgstr "Please confirm the privacy notice for setting the password manually."
+
+#. crm.contacts.msg.dsgvo_pin
+msgctxt "crm.contacts.msg.dsgvo_pin"
+msgid "Bitte die DSGVO-Bestätigung für die manuelle PIN-Vergabe aktivieren."
+msgstr "Please confirm the privacy notice for setting the PIN manually."
+
+#. crm.contacts.msg.duplicates_skipped
+msgctxt "crm.contacts.msg.duplicates_skipped"
+msgid "{count} Duplikate übersprungen."
+msgstr "{count} duplicates skipped."
+
+#. crm.contacts.msg.edit_contact_denied
+msgctxt "crm.contacts.msg.edit_contact_denied"
+msgid "Keine Berechtigung zum Bearbeiten dieses Kontakts."
+msgstr "No permission to edit this contact."
+
+#. crm.contacts.msg.employees_only
+msgctxt "crm.contacts.msg.employees_only"
+msgid "Nur für Mitarbeiterkontakte."
+msgstr "Only for employee contacts."
+
+#. crm.contacts.msg.end_date_required
+msgctxt "crm.contacts.msg.end_date_required"
+msgid "Beendigungsdatum ist Pflicht."
+msgstr "End date is required."
+
+#. crm.contacts.msg.event_missing
+msgctxt "crm.contacts.msg.event_missing"
+msgid "Vorgang nicht gefunden."
+msgstr "Record not found."
+
+#. crm.contacts.msg.event_saved
+msgctxt "crm.contacts.msg.event_saved"
+msgid "Personalvorgang gespeichert."
+msgstr "Personnel record saved."
+
+#. crm.contacts.msg.extra_remap
+msgctxt "crm.contacts.msg.extra_remap"
+msgid ", {count} Nummern-Anpassungen"
+msgstr ", {count} number adjustments"
+
+#. crm.contacts.msg.extra_soft
+msgctxt "crm.contacts.msg.extra_soft"
+msgid ", {count} ähnliche Kontakte zur Prüfung"
+msgstr ", {count} similar contacts for review"
+
+#. crm.contacts.msg.fact_required
+msgctxt "crm.contacts.msg.fact_required"
+msgid "Sachverhalt ist Pflicht."
+msgstr "The facts are required."
+
+#. crm.contacts.msg.file_too_big
+msgctxt "crm.contacts.msg.file_too_big"
+msgid "Datei zu groß (max. 5 MB)."
+msgstr "File is too large (max. 5 MB)."
+
+#. crm.contacts.msg.identity_review
+msgctxt "crm.contacts.msg.identity_review"
+msgid "{count} Namens-/Steuernummer-Abweichung(en) zur Prüfung."
+msgstr "{count} name/tax-number difference(s) for review."
+
+#. crm.contacts.msg.immediate_termination
+msgctxt "crm.contacts.msg.immediate_termination"
+msgid "Bei fristloser Kündigung ist eine kurze Begründung Pflicht."
+msgstr "A short reason is required for termination without notice."
+
+#. crm.contacts.msg.import_aborted
+msgctxt "crm.contacts.msg.import_aborted"
+msgid "Import abgebrochen: Datei zu groß (Limit erreicht). Bitte in Teile splitten."
+msgstr "Import stopped: file too large (limit reached). Please split it into parts."
+
+#. crm.contacts.msg.import_done
+msgctxt "crm.contacts.msg.import_done"
+msgid "Import fertig: {created} neu, {updated} aktualisiert, {skipped} übersprungen."
+msgstr "Import finished: {created} new, {updated} updated, {skipped} skipped."
+
+#. crm.contacts.msg.import_partial
+msgctxt "crm.contacts.msg.import_partial"
+msgid "Teilweise gespeichert ({parts}). Rest prüfen."
+msgstr "Partly saved ({parts}). Please check the rest."
+
+#. crm.contacts.msg.import_saved
+msgctxt "crm.contacts.msg.import_saved"
+msgid "Import gespeichert: {parts}."
+msgstr "Import saved: {parts}."
+
+#. crm.contacts.msg.import_saved_plain
+msgctxt "crm.contacts.msg.import_saved_plain"
+msgid "Import gespeichert."
+msgstr "Import saved."
+
+#. crm.contacts.msg.import_summary
+msgctxt "crm.contacts.msg.import_summary"
+msgid "Import: {parts}."
+msgstr "Import: {parts}."
+
+#. crm.contacts.msg.invalid_contact_id
+msgctxt "crm.contacts.msg.invalid_contact_id"
+msgid "Ungültige Kontakt-ID."
+msgstr "Invalid contact ID."
+
+#. crm.contacts.msg.invite_email
+msgctxt "crm.contacts.msg.invite_email"
+msgid "Kontakt hat keine gültige E-Mail-Adresse für die Einladung."
+msgstr "The contact has no valid email address for the invitation."
+
+#. crm.contacts.msg.login_required
+msgctxt "crm.contacts.msg.login_required"
+msgid "Benutzername ist erforderlich."
+msgstr "Username is required."
+
+#. crm.contacts.msg.login_taken
+msgctxt "crm.contacts.msg.login_taken"
+msgid "Benutzername ist bereits vergeben."
+msgstr "Username is already taken."
+
+#. crm.contacts.msg.mail_not_configured
+msgctxt "crm.contacts.msg.mail_not_configured"
+msgid "E-Mail-Versand ist nicht konfiguriert."
+msgstr "Email sending is not configured."
+
+#. crm.contacts.msg.mailbox_created_allinkl
+msgctxt "crm.contacts.msg.mailbox_created_allinkl"
+msgid "Postfach bei All-Inkl angelegt — Aktivierung kann einige Minuten dauern."
+msgstr "Mailbox created at All-Inkl — activation can take a few minutes."
+
+#. crm.contacts.msg.mailbox_created_kas
+msgctxt "crm.contacts.msg.mailbox_created_kas"
+msgid "Postfach angelegt (KAS) — Aktivierung kann einige Minuten dauern."
+msgstr "Mailbox created (KAS) — activation can take a few minutes."
+
+#. crm.contacts.msg.mailbox_invite
+msgctxt "crm.contacts.msg.mailbox_invite"
+msgid "Postfach-Passwort-Einladung gesendet an {email}."
+msgstr "Mailbox password invitation sent to {email}."
+
+#. crm.contacts.msg.mailbox_kas_missing
+msgctxt "crm.contacts.msg.mailbox_kas_missing"
+msgid "Neue Adresse nicht angelegt: KAS-API nicht konfiguriert (config/kas.local.php auf dem Server). Ohne KAS wird kein Postfach bei All-Inkl erzeugt."
+msgstr "New address not created: KAS API is not configured (config/kas.local.php on the server). Without KAS no mailbox is created at All-Inkl."
+
+#. crm.contacts.msg.mailbox_manual
+msgctxt "crm.contacts.msg.mailbox_manual"
+msgid "Postfach-Passwort manuell gesetzt."
+msgstr "Mailbox password set manually."
+
+#. crm.contacts.msg.mailbox_mismatch
+msgctxt "crm.contacts.msg.mailbox_mismatch"
+msgid "Postfach-Passwort und Wiederholung müssen übereinstimmen."
+msgstr "Mailbox password and confirmation must match."
+
+#. crm.contacts.msg.mailbox_missing
+msgctxt "crm.contacts.msg.mailbox_missing"
+msgid "Postfach nicht gefunden."
+msgstr "Mailbox not found."
+
+#. crm.contacts.msg.mailbox_not_created
+msgctxt "crm.contacts.msg.mailbox_not_created"
+msgid "Neue Adresse nicht angelegt: {reason}"
+msgstr "New address not created: {reason}"
+
+#. crm.contacts.msg.mailbox_short
+msgctxt "crm.contacts.msg.mailbox_short"
+msgid "Postfach-Passwort mindestens 8 Zeichen."
+msgstr "Mailbox password must be at least 8 characters."
+
+#. crm.contacts.msg.mailbox_skipped
+msgctxt "crm.contacts.msg.mailbox_skipped"
+msgid "Privates Postfach existiert bereits."
+msgstr "A private mailbox already exists."
+
+#. crm.contacts.msg.mode_required
+msgctxt "crm.contacts.msg.mode_required"
+msgid "Bitte Standard-Rolle / Modus wählen (für Kunden+Lieferanten: Sonstiges)."
+msgstr "Please choose a default role / mode (for customers and suppliers: Other)."
+
+#. crm.contacts.msg.more_errors
+msgctxt "crm.contacts.msg.more_errors"
+msgid "… weitere Fehler unterdrückt"
+msgstr "… further errors suppressed"
+
+#. crm.contacts.msg.need_file
+msgctxt "crm.contacts.msg.need_file"
+msgid "Bitte eine Excel- (.xlsx) oder CSV-Datei hochladen."
+msgstr "Please upload an Excel (.xlsx) or CSV file."
+
+#. crm.contacts.msg.no_data_rows
+msgctxt "crm.contacts.msg.no_data_rows"
+msgid "Keine Datenzeilen gefunden."
+msgstr "No data rows found."
+
+#. crm.contacts.msg.no_mailbox
+msgctxt "crm.contacts.msg.no_mailbox"
+msgid "Kein privates Postfach für diesen Kontakt. Zuerst Postfach anlegen."
+msgstr "No private mailbox for this contact. Create a mailbox first."
+
+#. crm.contacts.msg.no_permission
+msgctxt "crm.contacts.msg.no_permission"
+msgid "Keine Berechtigung."
+msgstr "No permission."
+
+#. crm.contacts.msg.not_ready
+msgctxt "crm.contacts.msg.not_ready"
+msgid "Noch nicht speicherbereit — offene Prüflisten zuerst erledigen."
+msgstr "Not ready to save — finish the open review lists first."
+
+#. crm.contacts.msg.part_assigned
+msgctxt "crm.contacts.msg.part_assigned"
+msgid "{count} zugeordnet"
+msgstr "{count} assigned"
+
+#. crm.contacts.msg.part_created
+msgctxt "crm.contacts.msg.part_created"
+msgid "{count} neu angelegt"
+msgstr "{count} created"
+
+#. crm.contacts.msg.part_duplicates
+msgctxt "crm.contacts.msg.part_duplicates"
+msgid "{count} Duplikate"
+msgstr "{count} duplicates"
+
+#. crm.contacts.msg.part_new
+msgctxt "crm.contacts.msg.part_new"
+msgid "{count} neu"
+msgstr "{count} new"
+
+#. crm.contacts.msg.part_skipped
+msgctxt "crm.contacts.msg.part_skipped"
+msgid "{count} übersprungen"
+msgstr "{count} skipped"
+
+#. crm.contacts.msg.part_soft
+msgctxt "crm.contacts.msg.part_soft"
+msgid "{count} ähnliche Kontakte zur Prüfung"
+msgstr "{count} similar contacts for review"
+
+#. crm.contacts.msg.part_updated
+msgctxt "crm.contacts.msg.part_updated"
+msgid "{count} aktualisiert"
+msgstr "{count} updated"
+
+#. crm.contacts.msg.parts_none
+msgctxt "crm.contacts.msg.parts_none"
+msgid "keine Änderungen"
+msgstr "no changes"
+
+#. crm.contacts.msg.password_mismatch
+msgctxt "crm.contacts.msg.password_mismatch"
+msgid "Passwort und Wiederholung müssen übereinstimmen."
+msgstr "Password and confirmation must match."
+
+#. crm.contacts.msg.password_short
+msgctxt "crm.contacts.msg.password_short"
+msgid "Passwort mindestens 8 Zeichen."
+msgstr "Password must be at least 8 characters."
+
+#. crm.contacts.msg.pin_invite
+msgctxt "crm.contacts.msg.pin_invite"
+msgid "PIN-Einladung gesendet an {email}."
+msgstr "PIN invitation sent to {email}."
+
+#. crm.contacts.msg.pin_manual
+msgctxt "crm.contacts.msg.pin_manual"
+msgid "Stempeluhr-PIN manuell gesetzt."
+msgstr "Time-clock PIN set manually."
+
+#. crm.contacts.msg.profile_missing
+msgctxt "crm.contacts.msg.profile_missing"
+msgid "Mitarbeiterprofil nicht gefunden."
+msgstr "Employee profile not found."
+
+#. crm.contacts.msg.proposals
+msgctxt "crm.contacts.msg.proposals"
+msgid "{mode}: {count} Kontakt-Vorschläge vorbereitet."
+msgstr "{mode}: {count} contact proposals prepared."
+
+#. crm.contacts.msg.proposals_staged
+msgctxt "crm.contacts.msg.proposals_staged"
+msgid "{mode}: {count} Kontakt-Vorschläge vorbereitet (noch nicht gespeichert){extra}."
+msgstr "{mode}: {count} contact proposals prepared (not saved yet){extra}."
+
+#. crm.contacts.msg.remap_review
+msgctxt "crm.contacts.msg.remap_review"
+msgid "{count} Nummern-Anpassung(en) zur Prüfung."
+msgstr "{count} number adjustment(s) for review."
+
+#. crm.contacts.msg.row_error
+msgctxt "crm.contacts.msg.row_error"
+msgid "Zeile {row}: {error}"
+msgstr "Row {row}: {error}"
+
+#. crm.contacts.msg.row_login_missing
+msgctxt "crm.contacts.msg.row_login_missing"
+msgid "Zeile {row}: Benutzername fehlt — nicht gespeichert."
+msgstr "Row {row}: username missing — not saved."
+
+#. crm.contacts.msg.save_before
+msgctxt "crm.contacts.msg.save_before"
+msgid "Kontakt muss zuerst gespeichert werden."
+msgstr "Save the contact first."
+
+#. crm.contacts.msg.signature_draw_empty
+msgctxt "crm.contacts.msg.signature_draw_empty"
+msgid "Zeichnung fehlt oder ist leer."
+msgstr "Drawing is missing or empty."
+
+#. crm.contacts.msg.signature_draw_large
+msgctxt "crm.contacts.msg.signature_draw_large"
+msgid "Zeichnung zu groß."
+msgstr "Drawing is too large."
+
+#. crm.contacts.msg.signature_png_only
+msgctxt "crm.contacts.msg.signature_png_only"
+msgid "Nur PNG von der Zeichenfläche erlaubt."
+msgstr "Only PNG from the drawing area is allowed."
+
+#. crm.contacts.msg.signature_type
+msgctxt "crm.contacts.msg.signature_type"
+msgid "Nur PNG- oder WebP-Dateien als Unterschrift."
+msgstr "Only PNG or WebP files as a signature."
+
+#. crm.contacts.msg.soft_decide_first
+msgctxt "crm.contacts.msg.soft_decide_first"
+msgid "Bitte zuerst alle ähnlichen Kontakte entscheiden."
+msgstr "Please decide every similar contact first."
+
+#. crm.contacts.msg.soft_partial
+msgctxt "crm.contacts.msg.soft_partial"
+msgid "Speichern teilweise fehlgeschlagen{parts}."
+msgstr "Saving partly failed{parts}."
+
+#. crm.contacts.msg.soft_review
+msgctxt "crm.contacts.msg.soft_review"
+msgid "{count} ähnliche Kontakte zur Prüfung."
+msgstr "{count} similar contacts for review."
+
+#. crm.contacts.msg.soft_saved
+msgctxt "crm.contacts.msg.soft_saved"
+msgid "Ähnliche Kontakte gespeichert{parts}."
+msgstr "Similar contacts saved{parts}."
+
+#. crm.contacts.msg.staff_only
+msgctxt "crm.contacts.msg.staff_only"
+msgid "Nur für Mitarbeiter- oder Administrator-Kontakte."
+msgstr "Only for employee or administrator contacts."
+
+#. crm.contacts.msg.staff_only_short
+msgctxt "crm.contacts.msg.staff_only_short"
+msgid "Nur Mitarbeiter-/Administrator-Kontakte."
+msgstr "Only employee/administrator contacts."
+
+#. crm.contacts.msg.staff_review
+msgctxt "crm.contacts.msg.staff_review"
+msgid "{count} Mitarbeiter-Verdacht zur Prüfung."
+msgstr "{count} employee suspicion(s) for review."
+
+#. crm.contacts.msg.summary_contacts
+msgctxt "crm.contacts.msg.summary_contacts"
+msgid "Kontakte: {parts}."
+msgstr "Contacts: {parts}."
+
+#. crm.contacts.msg.termination_created
+msgctxt "crm.contacts.msg.termination_created"
+msgid "Schreiben erzeugt und in der Akte gespeichert."
+msgstr "Letter created and saved in the file."
+
+#. crm.contacts.msg.termination_exit
+msgctxt "crm.contacts.msg.termination_exit"
+msgid " Austrittsdatum gesetzt. Bitte Lohn/SV-Abmeldung prüfen."
+msgstr " Exit date set. Please check payroll/social-security deregistration."
+
+#. crm.contacts.msg.unknown_mode
+msgctxt "crm.contacts.msg.unknown_mode"
+msgid "Unbekannte Standard-Rolle / Modus."
+msgstr "Unknown default role / mode."
+
+#. crm.contacts.msg.upload_invalid
+msgctxt "crm.contacts.msg.upload_invalid"
+msgid "Upload ungültig."
+msgstr "Upload is invalid."
+
+#. crm.contacts.msg.upload_type
+msgctxt "crm.contacts.msg.upload_type"
+msgid "Nur Excel (.xlsx), CSV, XML oder JSON."
+msgstr "Only Excel (.xlsx), CSV, XML or JSON."
+
+#. crm.contacts.msg.upload_unreadable
+msgctxt "crm.contacts.msg.upload_unreadable"
+msgid "Upload konnte nicht gelesen werden."
+msgstr "The upload could not be read."
+
+#. crm.contacts.msg.warning_created
+msgctxt "crm.contacts.msg.warning_created"
+msgid "Abmahnung erzeugt und in der Akte gespeichert."
+msgstr "Warning letter created and saved in the file."
+
+#. crm.contacts.new
+msgctxt "crm.contacts.new"
+msgid "Neuer Kontakt"
+msgstr "New contact"
+
+#. crm.contacts.no
+msgctxt "crm.contacts.no"
+msgid "Nein"
+msgstr "No"
+
+#. crm.contacts.no_link
+msgctxt "crm.contacts.no_link"
+msgid "— keine Verknüpfung —"
+msgstr "— no link —"
+
+#. crm.contacts.note_hint
+msgctxt "crm.contacts.note_hint"
+msgid "Nur im CRM — wird nicht an LDAP/OpenStage übertragen. Suche findet Einträge auch anhand der Bemerkung."
+msgstr "CRM only — not sent to LDAP/OpenStage. Search also finds entries by this note."
+
+#. crm.contacts.origin_hint
+msgctxt "crm.contacts.origin_hint"
+msgid "Nur Hinweis — kein automatischer Sync zwischen Instanzen."
+msgstr "Note only — no automatic sync between instances."
+
+#. crm.contacts.payroll.missing.children
+msgctxt "crm.contacts.payroll.missing.children"
+msgid "Kinderfreibeträge (0 eintragen wenn keine)"
+msgstr "Child allowances (enter 0 if none)"
+
+#. crm.contacts.payroll.missing.gf_reason
+msgctxt "crm.contacts.payroll.missing.gf_reason"
+msgid "GF-Begründung"
+msgstr "Managing-director reason"
+
+#. crm.contacts.payroll.missing.health
+msgctxt "crm.contacts.payroll.missing.health"
+msgid "Krankenkasse"
+msgstr "Health insurance fund"
+
+#. crm.contacts.payroll.missing.sv
+msgctxt "crm.contacts.payroll.missing.sv"
+msgid "SV-Nummer"
+msgstr "Social security number"
+
+#. crm.contacts.payroll.missing.tax_id
+msgctxt "crm.contacts.payroll.missing.tax_id"
+msgid "Steuer-ID"
+msgstr "Tax ID"
+
+#. crm.contacts.payroll.warn.gf_flag
+msgctxt "crm.contacts.payroll.warn.gf_flag"
+msgid "GF ohne Flag „beherrschend“ — SV-Status manuell prüfen."
+msgstr "Managing director without the “controlling” flag — check social security status manually."
+
+#. crm.contacts.payroll.warn.gf_short
+msgctxt "crm.contacts.payroll.warn.gf_short"
+msgid "Begründung beherrschender GF zu kurz (mind. 10 Zeichen, Prüfung dokumentieren)."
+msgstr "Reason for controlling managing director is too short (at least 10 characters, document the check)."
+
+#. crm.contacts.payroll.warn.kk_bn
+msgctxt "crm.contacts.payroll.warn.kk_bn"
+msgid "Betriebsnummer Krankenkasse sollte 8 Ziffern haben."
+msgstr "Health insurance company number should have 8 digits."
+
+#. crm.contacts.payroll.warn.midijob
+msgctxt "crm.contacts.payroll.warn.midijob"
+msgid "Midi-Job: Jahresentgelt-Schätzer fehlt."
+msgstr "Midi-job: estimated annual earnings are missing."
+
+#. crm.contacts.payroll.warn.missing
+msgctxt "crm.contacts.payroll.warn.missing"
+msgid "Für Monatslauf fehlt noch: {label}"
+msgstr "Still missing for the monthly run: {label}"
+
+#. crm.contacts.payroll.warn.tax_len
+msgctxt "crm.contacts.payroll.warn.tax_len"
+msgid "Steuer-ID sollte 11 Ziffern haben (aktuell: {count})."
+msgstr "Tax ID should have 11 digits (currently: {count})."
+
+#. crm.contacts.payroll.warn.tax_missing
+msgctxt "crm.contacts.payroll.warn.tax_missing"
+msgid "Steuer-ID fehlt — Monatslauf später blockiert."
+msgstr "Tax ID is missing — the monthly run will be blocked later."
+
+#. crm.contacts.payroll_account
+msgctxt "crm.contacts.payroll_account"
+msgid "Lohnkonto öffnen"
+msgstr "Open payroll account"
+
+#. crm.contacts.payroll_account_lead
+msgctxt "crm.contacts.payroll_account_lead"
+msgid "— Jahresübersicht Brutto/Netto und CRM-Abrechnungs-PDFs."
+msgstr "— annual gross/net overview and CRM payslip PDFs."
+
+#. crm.contacts.payroll_empty
+msgctxt "crm.contacts.payroll_empty"
+msgid "Noch keine Lohn-Stammdaten erfasst."
+msgstr "No payroll master data recorded yet."
+
+#. crm.contacts.person_lead
+msgctxt "crm.contacts.person_lead"
+msgid "Optional: Person mit einer Firmen-Kontakt verknüpfen, bei der diese Person tätig ist."
+msgstr "Optional: link the person to a company contact where this person works."
+
+#. crm.contacts.placeholder.availability
+msgctxt "crm.contacts.placeholder.availability"
+msgid "z. B. Mo–Fr 8–16 Uhr"
+msgstr "e.g. Mon–Fri 8–16"
+
+#. crm.contacts.placeholder.note
+msgctxt "crm.contacts.placeholder.note"
+msgid "z. B. Geräte-IP: 192.168.1.42 (OpenStage, Drucker …)"
+msgstr "e.g. device IP: 192.168.1.42 (OpenStage, printer …)"
+
+#. crm.contacts.placeholder.number_internal
+msgctxt "crm.contacts.placeholder.number_internal"
+msgid "intern, Nummernkreis"
+msgstr "internal, number range"
+
+#. crm.contacts.placeholder.origin
+msgctxt "crm.contacts.placeholder.origin"
+msgid "z. B. übernommen aus Vorgänger GmbH"
+msgstr "e.g. taken over from predecessor Ltd"
+
+#. crm.contacts.placeholder.register
+msgctxt "crm.contacts.placeholder.register"
+msgid "z. B. Amtsgericht Stuttgart HRA 590261"
+msgstr "e.g. local court Stuttgart HRA 590261"
+
+#. crm.contacts.placeholder.responsibility
+msgctxt "crm.contacts.placeholder.responsibility"
+msgid "z. B. Steuerberatung, Lohnbuchhaltung"
+msgstr "e.g. tax advice, payroll"
+
+#. crm.contacts.placeholder.supplier_customer_no
+msgctxt "crm.contacts.placeholder.supplier_customer_no"
+msgid "Ihre Kontonummer beim Lieferanten (z. B. von Rechnungen)"
+msgstr "Your account number at the supplier (e.g. from invoices)"
+
+#. crm.contacts.placeholder.weee
+msgctxt "crm.contacts.placeholder.weee"
+msgid "z. B. DE 69804700"
+msgstr "e.g. DE 69804700"
+
+#. crm.contacts.retention
+msgctxt "crm.contacts.retention"
+msgid "Aufbewahrung:"
+msgstr "Retention:"
+
+#. crm.contacts.retention.active
+msgctxt "crm.contacts.retention.active"
+msgid "Aufbewahrung bis {date}"
+msgstr "Retained until {date}"
+
+#. crm.contacts.retention.due_soon
+msgctxt "crm.contacts.retention.due_soon"
+msgid "Löschfrist in {days} Tag(en)"
+msgstr "Deletion date in {days} day(s)"
+
+#. crm.contacts.retention.expired_status
+msgctxt "crm.contacts.retention.expired_status"
+msgid "Löschfrist abgelaufen — Daten sollten gelöscht oder anonymisiert werden"
+msgstr "Deletion date passed — data should be deleted or anonymised"
+
+#. crm.contacts.retention.open
+msgctxt "crm.contacts.retention.open"
+msgid "Austritt noch nicht erfasst — Löschfrist offen"
+msgstr "Leaving date not entered yet — deletion date open"
+
+#. crm.contacts.retention.unknown
+msgctxt "crm.contacts.retention.unknown"
+msgid "Löschfrist konnte nicht berechnet werden"
+msgstr "Deletion date could not be calculated"
+
+#. crm.contacts.retention_expired
+msgctxt "crm.contacts.retention_expired"
+msgid "Löschfrist abgelaufen — Bereinigung in den ersten zwei Januarwochen ({window}) beim CRM-Aufruf."
+msgstr "Deletion date has passed. Cleanup runs in the first two weeks of January ({window}) when the CRM is opened."
+
+#. crm.contacts.retention_until
+msgctxt "crm.contacts.retention_until"
+msgid "Löschfrist (10 Jahre nach Austritt):"
+msgstr "Deletion date (10 years after leaving):"
+
+#. crm.contacts.role_customer
+msgctxt "crm.contacts.role_customer"
+msgid "Kunde"
+msgstr "Customer"
+
+#. crm.contacts.role_employee
+msgctxt "crm.contacts.role_employee"
+msgid "Mitarbeiter"
+msgstr "Employee"
+
+#. crm.contacts.role_hint
+msgctxt "crm.contacts.role_hint"
+msgid "Mitarbeiterdaten (Krankenkasse, SV-Nummer, Dokumente …) erscheinen nur bei Rolle Mitarbeiter oder Administrator."
+msgstr "Employee data (health insurer, social security number, documents …) appears only for the Employee or Administrator role."
+
+#. crm.contacts.role_other
+msgctxt "crm.contacts.role_other"
+msgid "Sonstiges (Kunde + Lieferant, mit Prüflisten)"
+msgstr "Other (customer + supplier, with review lists)"
+
+#. crm.contacts.role_other_short
+msgctxt "crm.contacts.role_other_short"
+msgid "Sonstiges"
+msgstr "Other"
+
+#. crm.contacts.role_supplier
+msgctxt "crm.contacts.role_supplier"
+msgid "Lieferant"
+msgstr "Supplier"
+
+#. crm.contacts.salutation.divers
+msgctxt "crm.contacts.salutation.divers"
+msgid "Divers"
+msgstr "Diverse"
+
+#. crm.contacts.salutation.firma
+msgctxt "crm.contacts.salutation.firma"
+msgid "Firma"
+msgstr "Company"
+
+#. crm.contacts.salutation.frau
+msgctxt "crm.contacts.salutation.frau"
+msgid "Frau"
+msgstr "Ms"
+
+#. crm.contacts.salutation.herr
+msgctxt "crm.contacts.salutation.herr"
+msgid "Herr"
+msgstr "Mr"
+
+#. crm.contacts.salutation.team
+msgctxt "crm.contacts.salutation.team"
+msgid "Team"
+msgstr "Team"
+
+#. crm.contacts.search_placeholder
+msgctxt "crm.contacts.search_placeholder"
+msgid "Name, Firma, E-Mail, Kunden-/Lieferantennummer, Bemerkung/IP …"
+msgstr "Name, company, email, customer/supplier number, note/IP …"
+
+#. crm.contacts.search_reset
+msgctxt "crm.contacts.search_reset"
+msgid "Zurücksetzen"
+msgstr "Reset"
+
+#. crm.contacts.section.access
+msgctxt "crm.contacts.section.access"
+msgid "Zugänge & Zeiterfassung"
+msgstr "Access & time tracking"
+
+#. crm.contacts.section.address
+msgctxt "crm.contacts.section.address"
+msgid "Adresse"
+msgstr "Address"
+
+#. crm.contacts.section.bank
+msgctxt "crm.contacts.section.bank"
+msgid "Bankverbindung"
+msgstr "Bank details"
+
+#. crm.contacts.section.communication
+msgctxt "crm.contacts.section.communication"
+msgid "Kommunikation"
+msgstr "Communication"
+
+#. crm.contacts.section.contract
+msgctxt "crm.contacts.section.contract"
+msgid "Arbeitsvertrag erzeugen"
+msgstr "Create employment contract"
+
+#. crm.contacts.section.customer
+msgctxt "crm.contacts.section.customer"
+msgid "Kunde / Lieferant"
+msgstr "Customer / supplier"
+
+#. crm.contacts.section.delete
+msgctxt "crm.contacts.section.delete"
+msgid "Kontakt löschen"
+msgstr "Delete contact"
+
+#. crm.contacts.section.documents
+msgctxt "crm.contacts.section.documents"
+msgid "Dokumente"
+msgstr "Documents"
+
+#. crm.contacts.section.employee
+msgctxt "crm.contacts.section.employee"
+msgid "Mitarbeiterdaten"
+msgstr "Employee data"
+
+#. crm.contacts.section.employer
+msgctxt "crm.contacts.section.employer"
+msgid "Arbeitgeber / Firma"
+msgstr "Employer / company"
+
+#. crm.contacts.section.health_fund
+msgctxt "crm.contacts.section.health_fund"
+msgid "Krankenkasse"
+msgstr "Health insurance fund"
+
+#. crm.contacts.section.health_ins
+msgctxt "crm.contacts.section.health_ins"
+msgid "Krankenversicherung"
+msgstr "Health insurance"
+
+#. crm.contacts.section.master
+msgctxt "crm.contacts.section.master"
+msgid "Stamm"
+msgstr "Master data"
+
+#. crm.contacts.section.master_company
+msgctxt "crm.contacts.section.master_company"
+msgid "Stamm / Firma"
+msgstr "Master data / company"
+
+#. crm.contacts.section.more
+msgctxt "crm.contacts.section.more"
+msgid "Weitere Angaben"
+msgstr "Further details"
+
+#. crm.contacts.section.multifirm
+msgctxt "crm.contacts.section.multifirm"
+msgid "Multifirma"
+msgstr "Multi-company"
+
+#. crm.contacts.section.payroll
+msgctxt "crm.contacts.section.payroll"
+msgid "Lohnabrechnung"
+msgstr "Payroll"
+
+#. crm.contacts.section.pension
+msgctxt "crm.contacts.section.pension"
+msgid "Deutsche Rentenversicherung"
+msgstr "German statutory pension insurance"
+
+#. crm.contacts.section.personnel
+msgctxt "crm.contacts.section.personnel"
+msgid "Personalvorgänge (Abmahnung / Kündigung)"
+msgstr "Personnel events (warning / termination)"
+
+#. crm.contacts.section.signatures
+msgctxt "crm.contacts.section.signatures"
+msgid "Unterschriften"
+msgstr "Signatures"
+
+#. crm.contacts.section.social
+msgctxt "crm.contacts.section.social"
+msgid "Soziale Medien"
+msgstr "Social media"
+
+#. crm.contacts.section.teams
+msgctxt "crm.contacts.section.teams"
+msgid "Teams"
+msgstr "Teams"
+
+#. crm.contacts.sig.active
+msgctxt "crm.contacts.sig.active"
+msgid "Aktiv"
+msgstr "Active"
+
+#. crm.contacts.sig.alt
+msgctxt "crm.contacts.sig.alt"
+msgid "Unterschrift"
+msgstr "Signature"
+
+#. crm.contacts.sig.clear
+msgctxt "crm.contacts.sig.clear"
+msgid "Zeichenfläche leeren"
+msgstr "Clear drawing area"
+
+#. crm.contacts.sig.draw_aria
+msgctxt "crm.contacts.sig.draw_aria"
+msgid "Unterschrift zeichnen"
+msgstr "Draw signature"
+
+#. crm.contacts.sig.draw_first
+msgctxt "crm.contacts.sig.draw_first"
+msgid "Bitte zuerst eine Unterschrift zeichnen."
+msgstr "Please draw a signature first."
+
+#. crm.contacts.sig.draw_hint
+msgctxt "crm.contacts.sig.draw_hint"
+msgid "Mit Maus oder Finger zeichnen. Speichern legt eine neue aktive Version an; die alte bleibt in der Historie."
+msgstr "Draw with the mouse or a finger. Saving creates a new active version; the old one stays in the history."
+
+#. crm.contacts.sig.draw_title
+msgctxt "crm.contacts.sig.draw_title"
+msgid "Neue Unterschrift (zeichnen)"
+msgstr "New signature (draw)"
+
+#. crm.contacts.sig.empty
+msgctxt "crm.contacts.sig.empty"
+msgid "Noch keine Unterschriften für diesen Kontakt."
+msgstr "No signatures for this contact yet."
+
+#. crm.contacts.sig.ended
+msgctxt "crm.contacts.sig.ended"
+msgid "Beendet"
+msgstr "Ended"
+
+#. crm.contacts.sig.file
+msgctxt "crm.contacts.sig.file"
+msgid "Bilddatei"
+msgstr "Image file"
+
+#. crm.contacts.sig.history_hint
+msgctxt "crm.contacts.sig.history_hint"
+msgid "Liste chronologisch, neueste zuerst. Verwendungszeitraum bleibt erhalten. Löschen ist nicht vorgesehen."
+msgstr "List in chronological order, newest first. The period of use is kept. Deletion is not provided."
+
+#. crm.contacts.sig.no_user
+msgctxt "crm.contacts.sig.no_user"
+msgid "Upload nicht möglich: kein CRM-Benutzer ist mit diesem Kontakt verknüpft (E-Mail oder Login)."
+msgstr "Upload is not possible: no CRM user is linked to this contact (email or login)."
+
+#. crm.contacts.sig.open_period
+msgctxt "crm.contacts.sig.open_period"
+msgid " – offen"
+msgstr " – open"
+
+#. crm.contacts.sig.period
+msgctxt "crm.contacts.sig.period"
+msgid "Zeitraum"
+msgstr "Period"
+
+#. crm.contacts.sig.preview
+msgctxt "crm.contacts.sig.preview"
+msgid "Vorschau"
+msgstr "Preview"
+
+#. crm.contacts.sig.purpose
+msgctxt "crm.contacts.sig.purpose"
+msgid "Unterschriftsbild für Briefe und E-Mails in diesem CRM (nur für Berechtigte). Es ist eine einfache elektronische Unterschrift — keine gesetzliche Schriftform und keine qualifizierte elektronische Signatur (QES). Frühere Versionen bleiben in der Historie und können hier nicht gelöscht werden."
+msgstr "Signature image for letters and emails in this CRM (authorised users only). It is a simple electronic signature — not statutory written form and not a qualified electronic signature (QES). Earlier versions stay in the history and cannot be deleted here."
+
+#. crm.contacts.sig.purpose_label
+msgctxt "crm.contacts.sig.purpose_label"
+msgid "Zweck:"
+msgstr "Purpose:"
+
+#. crm.contacts.sig.purpose_letters
+msgctxt "crm.contacts.sig.purpose_letters"
+msgid "Briefe und E-Mails"
+msgstr "letters and emails"
+
+#. crm.contacts.sig.save
+msgctxt "crm.contacts.sig.save"
+msgid "Unterschrift speichern"
+msgstr "Save signature"
+
+#. crm.contacts.sig.save_draw
+msgctxt "crm.contacts.sig.save_draw"
+msgid "Zeichnung speichern"
+msgstr "Save drawing"
+
+#. crm.contacts.sig.source
+msgctxt "crm.contacts.sig.source"
+msgid "Quelle"
+msgstr "Source"
+
+#. crm.contacts.sig.source.app
+msgctxt "crm.contacts.sig.source.app"
+msgid "App"
+msgstr "App"
+
+#. crm.contacts.sig.source.canvas
+msgctxt "crm.contacts.sig.source.canvas"
+msgid "Zeichenfläche"
+msgstr "Drawing area"
+
+#. crm.contacts.sig.source.import
+msgctxt "crm.contacts.sig.source.import"
+msgid "Import"
+msgstr "Import"
+
+#. crm.contacts.sig.source.upload
+msgctxt "crm.contacts.sig.source.upload"
+msgid "Upload"
+msgstr "Upload"
+
+#. crm.contacts.sig.status
+msgctxt "crm.contacts.sig.status"
+msgid "Status"
+msgstr "Status"
+
+#. crm.contacts.sig.upload_hint
+msgctxt "crm.contacts.sig.upload_hint"
+msgid "PNG oder WebP. Die bisher aktive Version wird beendet und bleibt sichtbar in der Historie (kein Löschen)."
+msgstr "PNG or WebP. The previously active version is ended and stays visible in the history (no deletion)."
+
+#. crm.contacts.sig.upload_title
+msgctxt "crm.contacts.sig.upload_title"
+msgid "Neue Unterschrift (Upload)"
+msgstr "New signature (upload)"
+
+#. crm.contacts.social_lead
+msgctxt "crm.contacts.social_lead"
+msgid "Profile in sozialen Netzwerken (Website steht unter Kommunikation)."
+msgstr "Profiles on social networks (the website is under Communication)."
+
+#. crm.contacts.sort_toggle
+msgctxt "crm.contacts.sort_toggle"
+msgid "Sortierung umschalten"
+msgstr "Toggle sort"
+
+#. crm.contacts.source.buhl
+msgctxt "crm.contacts.source.buhl"
+msgid "Buhl (WISO MeinBüro / Unternehmer)"
+msgstr "Buhl (WISO MeinBüro / Unternehmer)"
+
+#. crm.contacts.source.datev
+msgctxt "crm.contacts.source.datev"
+msgid "DATEV (Unternehmen online / Rechnungswesen)"
+msgstr "DATEV (Unternehmen online / accounting)"
+
+#. crm.contacts.source.excel
+msgctxt "crm.contacts.source.excel"
+msgid "Excel / LibreOffice (Datei einfach hochladen)"
+msgstr "Excel / LibreOffice (upload the file)"
+
+#. crm.contacts.source.google
+msgctxt "crm.contacts.source.google"
+msgid "Google Kontakte"
+msgstr "Google Contacts"
+
+#. crm.contacts.source.lexware
+msgctxt "crm.contacts.source.lexware"
+msgid "Lexware (office / financial office)"
+msgstr "Lexware (office / financial office)"
+
+#. crm.contacts.source.other
+msgctxt "crm.contacts.source.other"
+msgid "Anderes Programm / ich bin unsicher"
+msgstr "Other program / not sure"
+
+#. crm.contacts.source.outlook
+msgctxt "crm.contacts.source.outlook"
+msgid "Microsoft Outlook (Kontakte)"
+msgstr "Microsoft Outlook (contacts)"
+
+#. crm.contacts.source.sage
+msgctxt "crm.contacts.source.sage"
+msgid "Sage (50 / Office Line / 100)"
+msgstr "Sage (50 / Office Line / 100)"
+
+#. crm.contacts.source.sevdesk
+msgctxt "crm.contacts.source.sevdesk"
+msgid "sevDesk / Lexoffice"
+msgstr "sevDesk / Lexoffice"
+
+#. crm.contacts.source.shiftbase
+msgctxt "crm.contacts.source.shiftbase"
+msgid "ShiftBase (Personal / Dienstplan)"
+msgstr "ShiftBase (staff / roster)"
+
+#. crm.contacts.sv.draft.draft
+msgctxt "crm.contacts.sv.draft.draft"
+msgid "Entwurf unvollständig"
+msgstr "Draft incomplete"
+
+#. crm.contacts.sv.draft.none
+msgctxt "crm.contacts.sv.draft.none"
+msgid "Noch nicht vorbereitet"
+msgstr "Not prepared yet"
+
+#. crm.contacts.sv.draft.ready
+msgctxt "crm.contacts.sv.draft.ready"
+msgid "Entwurf bereit (nicht versendet)"
+msgstr "Draft ready (not sent)"
+
+#. crm.contacts.sv.drv.1
+msgctxt "crm.contacts.sv.drv.1"
+msgid "Sonderfall mit Lohnbüro oder DRV-Regionalträger klären."
+msgstr "Clarify the special case with the payroll office or the regional pension insurer."
+
+#. crm.contacts.sv.drv.2
+msgctxt "crm.contacts.sv.drv.2"
+msgid "Anmeldung über den vereinbarten Weg (ohne laufende Krankenkasse des Mitarbeiters)."
+msgstr "Register through the agreed route (without an ongoing employee health insurance fund)."
+
+#. crm.contacts.sv.drv.3
+msgctxt "crm.contacts.sv.drv.3"
+msgid "SV-Nummer nach Erteilung eintragen, Status auf „Vorhanden“ setzen."
+msgstr "Enter the social security number after issue and set the status to “Available”."
+
+#. crm.contacts.sv.kbs_minijob.1
+msgctxt "crm.contacts.sv.kbs_minijob.1"
+msgid "Minijob beim Arbeitgeber anmelden (geringfügige Beschäftigung)."
+msgstr "Register the mini-job with the employer (marginal employment)."
+
+#. crm.contacts.sv.kbs_minijob.2
+msgctxt "crm.contacts.sv.kbs_minijob.2"
+msgid "Meldung über die Minijob-Zentrale der Knappschaft-Bahn-See (DEÜV) — oft Pauschalabgabe durch den Arbeitgeber."
+msgstr "Report through the mini-job centre of Knappschaft-Bahn-See (DEÜV) — often a flat levy paid by the employer."
+
+#. crm.contacts.sv.kbs_minijob.3
+msgctxt "crm.contacts.sv.kbs_minijob.3"
+msgid "SV-Nummer wird vergeben oder zugeordnet; nach Erhalt hier eintragen und Status auf „Vorhanden“ setzen."
+msgstr "A social security number is issued or assigned; enter it here after receipt and set the status to “Available”."
+
+#. crm.contacts.sv.kbs_sector.1
+msgctxt "crm.contacts.sv.kbs_sector.1"
+msgid "Zuständigkeit Knappschaft-Bahn-See prüfen (Bergbau, Bahn oder See)."
+msgstr "Check responsibility of Knappschaft-Bahn-See (mining, rail or sea)."
+
+#. crm.contacts.sv.kbs_sector.2
+msgctxt "crm.contacts.sv.kbs_sector.2"
+msgid "Anmeldung über die zuständige Meldestelle der Knappschaft durchführen."
+msgstr "Register through the responsible Knappschaft reporting office."
+
+#. crm.contacts.sv.kbs_sector.3
+msgctxt "crm.contacts.sv.kbs_sector.3"
+msgid "SV-Nummer nach Rückmeldung eintragen, Status auf „Vorhanden“ setzen."
+msgstr "Enter the social security number after the reply and set the status to “Available”."
+
+#. crm.contacts.sv.kk.1
+msgctxt "crm.contacts.sv.kk.1"
+msgid "Stammdaten vollständig erfassen (Name, Geburtsdatum, Adresse)."
+msgstr "Enter complete master data (name, date of birth, address)."
+
+#. crm.contacts.sv.kk.2
+msgctxt "crm.contacts.sv.kk.2"
+msgid "Krankenkasse des Mitarbeiters unter Gesundheitsdaten eintragen."
+msgstr "Enter the employee’s health insurance fund under health data."
+
+#. crm.contacts.sv.kk.3
+msgctxt "crm.contacts.sv.kk.3"
+msgid "Anmeldung zur Sozialversicherung (DEÜV-Meldung) an die Krankenkasse senden — über Lohnbüro, DATEV oder Ihr SV-Meldeverfahren."
+msgstr "Send the social security registration (DEÜV report) to the health insurance fund — via payroll office, DATEV or your reporting procedure."
+
+#. crm.contacts.sv.kk.4
+msgctxt "crm.contacts.sv.kk.4"
+msgid "Krankenkasse meldet an die Deutsche Rentenversicherung; die SV-Nummer wird neu vergeben oder eine bestehende zugeordnet."
+msgstr "The health insurance fund reports to the German statutory pension insurance; a new social security number is issued or an existing one is assigned."
+
+#. crm.contacts.sv.kk.5
+msgctxt "crm.contacts.sv.kk.5"
+msgid "SV-Nummer aus Rückmeldung der Krankenkasse oder vom Mitarbeiter übernehmen, Status auf „Vorhanden“ setzen."
+msgstr "Take the social security number from the fund’s reply or from the employee, and set the status to “Available”."
+
+#. crm.contacts.sv.missing.birth
+msgctxt "crm.contacts.sv.missing.birth"
+msgid "Geburtsdatum"
+msgstr "Date of birth"
+
+#. crm.contacts.sv.missing.employment
+msgctxt "crm.contacts.sv.missing.employment"
+msgid "Beschäftigungsverhältnis"
+msgstr "Employment relationship"
+
+#. crm.contacts.sv.missing.entry
+msgctxt "crm.contacts.sv.missing.entry"
+msgid "Eintritt oder Vertragsbeginn"
+msgstr "Entry date or contract start"
+
+#. crm.contacts.sv.missing.health
+msgctxt "crm.contacts.sv.missing.health"
+msgid "Krankenkasse (für Meldung an KK)"
+msgstr "Health insurer (for the notification)"
+
+#. crm.contacts.sv.missing.name
+msgctxt "crm.contacts.sv.missing.name"
+msgid "Vor- und Nachname (Stamm)"
+msgstr "First and last name (master data)"
+
+#. crm.contacts.sv.missing.office
+msgctxt "crm.contacts.sv.missing.office"
+msgid "Meldestelle (Einzug)"
+msgstr "Reporting office"
+
+#. crm.contacts.sv.pending
+msgctxt "crm.contacts.sv.pending"
+msgid "SV-Nummer fehlt noch — Mitarbeiter beim Arbeitgeber anmelden (siehe Schritte unten)."
+msgstr "Social security number is still missing — register the employee with the employer (see steps below)."
+
+#. crm.contacts.sv.pending_short
+msgctxt "crm.contacts.sv.pending_short"
+msgid "SV-Nummer fehlt noch — Mitarbeiter beim Arbeitgeber anmelden (siehe Schritte)."
+msgstr "Social security number is still missing — register the employee with the employer (see steps)."
+
+#. crm.contacts.sv.requested
+msgctxt "crm.contacts.sv.requested"
+msgid "Anmeldung läuft bereits — SV-Nummer abwarten und nach Erhalt unten eintragen."
+msgstr "Registration is already under way — wait for the social security number and enter it below once received."
+
+#. crm.contacts.sv.warn.address
+msgctxt "crm.contacts.sv.warn.address"
+msgid "Adresse unvollständig — für DEÜV in der Regel erforderlich"
+msgstr "Address incomplete — usually required for the social-security notification"
+
+#. crm.contacts.sv.warn.sv_present
+msgctxt "crm.contacts.sv.warn.sv_present"
+msgid "SV-Nummer ist bereits vorhanden — Anmeldung nur bei fehlender Nummer nötig"
+msgstr "Social-security number is already present — registration is only needed when the number is missing"
+
+#. crm.contacts.sv.warn.tax
+msgctxt "crm.contacts.sv.warn.tax"
+msgid "Steuernummer / USt-IdNr. des Arbeitgebers nicht im Kontakt-Stamm"
+msgstr "Employer tax number / VAT ID is not in the contact master data"
+
+#. crm.contacts.sv_download
+msgctxt "crm.contacts.sv_download"
+msgid "Entwurf als JSON herunterladen"
+msgstr "Download draft as JSON"
+
+#. crm.contacts.sv_draft
+msgctxt "crm.contacts.sv_draft"
+msgid "SV-Anmeldung (Entwurf):"
+msgstr "Social security registration (draft):"
+
+#. crm.contacts.sv_prepared
+msgctxt "crm.contacts.sv_prepared"
+msgid "Vorbereitet am {when} — nicht versendet."
+msgstr "Prepared on {when} — not sent."
+
+#. crm.contacts.sv_steps
+msgctxt "crm.contacts.sv_steps"
+msgid "SV-Nummer beantragen — Vorgehen:"
+msgstr "Apply for a social security number — steps:"
+
+#. crm.contacts.teams_lead
+msgctxt "crm.contacts.teams_lead"
+msgid "Automatisch verknüpft über HR → Team. Bearbeitung im Team-Formular."
+msgstr "Linked automatically via HR → Team. Edit in the team form."
+
+#. crm.contacts.wage.unit.amount
+msgctxt "crm.contacts.wage.unit.amount"
+msgid "Betrag"
+msgstr "Amount"
+
+#. crm.contacts.wage.unit.hour
+msgctxt "crm.contacts.wage.unit.hour"
+msgid "Stunde"
+msgstr "Hour"
+
+#. crm.contacts.wage.unit.month
+msgctxt "crm.contacts.wage.unit.month"
+msgid "Monat"
+msgstr "Month"
+
+#. crm.contacts.wage.unit.percent
+msgctxt "crm.contacts.wage.unit.percent"
+msgid "Prozent"
+msgstr "Percent"
+
+#. crm.contacts.wage_amount
+msgctxt "crm.contacts.wage_amount"
+msgid "Betrag / Satz"
+msgstr "Amount / rate"
+
+#. crm.contacts.wage_amount_ph
+msgctxt "crm.contacts.wage_amount_ph"
+msgid "z. B. 2.500,00"
+msgstr "e.g. 2,500.00"
+
+#. crm.contacts.wage_assign
+msgctxt "crm.contacts.wage_assign"
+msgid "Lohnarten-Zuordnung"
+msgstr "Wage type assignment"
+
+#. crm.contacts.wage_empty
+msgctxt "crm.contacts.wage_empty"
+msgid "Keine Lohnarten zugeordnet."
+msgstr "No wage types assigned."
+
+#. crm.contacts.wage_from
+msgctxt "crm.contacts.wage_from"
+msgid "ab {date}"
+msgstr "from {date}"
+
+#. crm.contacts.wage_note
+msgctxt "crm.contacts.wage_note"
+msgid "Notiz"
+msgstr "Note"
+
+#. crm.contacts.wage_open
+msgctxt "crm.contacts.wage_open"
+msgid "unbefristet"
+msgstr "open-ended"
+
+#. crm.contacts.wage_prio
+msgctxt "crm.contacts.wage_prio"
+msgid "Prio"
+msgstr "Priority"
+
+#. crm.contacts.wage_to
+msgctxt "crm.contacts.wage_to"
+msgid "bis {date}"
+msgstr "until {date}"
+
+#. crm.contacts.wage_type
+msgctxt "crm.contacts.wage_type"
+msgid "Lohnart"
+msgstr "Wage type"
+
+#. crm.contacts.wage_unit
+msgctxt "crm.contacts.wage_unit"
+msgid "Einheit"
+msgstr "Unit"
+
+#. crm.contacts.wage_valid
+msgctxt "crm.contacts.wage_valid"
+msgid "Gültig"
+msgstr "Valid"
+
+#. crm.contacts.word
+msgctxt "crm.contacts.word"
+msgid "Kontakt"
+msgstr "Contact"
+
+#. crm.contacts.yes
+msgctxt "crm.contacts.yes"
+msgid "Ja"
+msgstr "Yes"
+
 #. crm.dashboard.import_go
 msgctxt "crm.dashboard.import_go"
 msgid "Zur Import-Freigabe"

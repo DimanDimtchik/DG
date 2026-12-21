@@ -19,11 +19,9 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
 }
 ?>
 <section class="dg-panel dg-panel--notice dg-mb-4 dg-stack">
-  <h2 class="dg-subsection-title">Nummern anpassen</h2>
+  <h2 class="dg-subsection-title"><?= View::escape(UiLocale::text('crm.contacts.import.remap_title', 'Nummern anpassen')) ?></h2>
   <p class="dg-muted">
-    Diese Import-Nummern passen nicht zum Nummernkreis dieser Instanz.
-    Vorschlag prüfen, ggf. ändern und übernehmen. Alt-Werte bleiben in der Kontaktnotiz vermerkt.
-    Noch nicht gespeichert — weitere Prüflisten können folgen.
+    <?= View::escape(UiLocale::text('crm.contacts.import.remap_lead', 'Diese Import-Nummern passen nicht zum Nummernkreis dieser Instanz. Vorschlag prüfen, ggf. ändern und übernehmen. Alt-Werte bleiben in der Kontaktnotiz vermerkt. Noch nicht gespeichert — weitere Prüflisten können folgen.')) ?>
   </p>
   <form method="post" action="/app?page=kontakte" class="dg-form">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -32,13 +30,13 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
       <table class="dg-table dg-table--compact">
         <thead>
           <tr>
-            <th>Zeile</th>
-            <th>Name</th>
-            <th>Alt-KdNr</th>
-            <th>Neu-KdNr</th>
-            <th>Alt-LiefNr</th>
-            <th>Neu-LiefNr</th>
-            <th>Übernehmen</th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.row', 'Zeile')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.name', 'Name')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.old_customer', 'Alt-KdNr')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.new_customer', 'Neu-KdNr')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.old_supplier', 'Alt-LiefNr')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.new_supplier', 'Neu-LiefNr')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.accept', 'Übernehmen')) ?></th>
           </tr>
         </thead>
         <tbody>
@@ -55,7 +53,7 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
               <td>
                 <?php if ($cust !== null) : ?>
                   <label class="dg-field">
-                    <span class="dg-visually-hidden">Neue Kundennummer Zeile <?= $rowNum ?></span>
+                    <span class="dg-visually-hidden"><?= View::escape(UiLocale::tf('crm.contacts.import.new_customer_row', ['row' => (string) $rowNum], 'Neue Kundennummer Zeile ' . $rowNum)) ?></span>
                     <input
                       type="text"
                       name="remap_row[<?= $rowNum ?>][customer_neu]"
@@ -72,7 +70,7 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
               <td>
                 <?php if ($supp !== null) : ?>
                   <label class="dg-field">
-                    <span class="dg-visually-hidden">Neue Lieferantennummer Zeile <?= $rowNum ?></span>
+                    <span class="dg-visually-hidden"><?= View::escape(UiLocale::tf('crm.contacts.import.new_supplier_row', ['row' => (string) $rowNum], 'Neue Lieferantennummer Zeile ' . $rowNum)) ?></span>
                     <input
                       type="text"
                       name="remap_row[<?= $rowNum ?>][supplier_neu]"
@@ -89,7 +87,7 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
                 <div class="dg-table__actions-group">
                   <label class="dg-field dg-field--checkbox">
                     <input type="checkbox" name="remap_row[<?= $rowNum ?>][accept]" value="1" checked>
-                    <span>Ja</span>
+                    <span><?= View::escape(UiLocale::text('crm.contacts.import.yes', 'Ja')) ?></span>
                   </label>
                 </div>
               </td>
@@ -99,14 +97,14 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
       </table>
     </div>
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button dg-button--primary">Markierte Nummern übernehmen</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= View::escape(UiLocale::text('crm.contacts.import.remap_submit', 'Markierte Nummern übernehmen')) ?></button>
     </div>
   </form>
   <form method="post" action="/app?page=kontakte" class="dg-form">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
     <input type="hidden" name="contact_import_sonstiges_discard" value="1">
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button">Import-Vorschläge verwerfen</button>
+      <button type="submit" class="dg-button"><?= View::escape(UiLocale::text('crm.contacts.import.discard', 'Import-Vorschläge verwerfen')) ?></button>
     </div>
   </form>
 </section>

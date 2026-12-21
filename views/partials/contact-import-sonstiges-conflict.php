@@ -15,21 +15,18 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
 $formId = 'dg-contact-import-sonstiges-conflict';
 ?>
 <section class="dg-panel dg-panel--warning dg-mb-4 dg-stack">
-  <h2 class="dg-subsection-title">Nummernkonflikt (<?= count($conflictRows) ?>)</h2>
+  <h2 class="dg-subsection-title"><?= View::escape(UiLocale::tf('crm.contacts.import.conflict_title', ['count' => (string) count($conflictRows)], 'Nummernkonflikt (' . count($conflictRows) . ')')) ?></h2>
   <p class="dg-muted">
-    Diese Nummern sind bereits vergeben. Unter „Neue Nummer“ steht ein freier Vorschlag aus dem Nummernkreis.
-    Oben eine Aktion wählen, unten die betroffenen Zeilen markieren (standardmäßig alle), dann anwenden.
-    Nicht markierte Zeilen bleiben in der Liste. „Nicht importieren“ legt die Zeile beiseite (wieder aufnehmbar).
-    Kein stilles Überschreiben.
+    <?= View::escape(UiLocale::text('crm.contacts.import.conflict_lead', 'Diese Nummern sind bereits vergeben. Unter „Neue Nummer“ steht ein freier Vorschlag aus dem Nummernkreis. Oben eine Aktion wählen, unten die betroffenen Zeilen markieren (standardmäßig alle), dann anwenden. Nicht markierte Zeilen bleiben in der Liste. „Nicht importieren“ legt die Zeile beiseite (wieder aufnehmbar). Kein stilles Überschreiben.')) ?>
   </p>
   <?php if (count($conflictRows) >= 5) : ?>
     <form method="post" action="/app?page=kontakte" class="dg-form">
       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
       <input type="hidden" name="contact_import_sonstiges_conflict_reallocate_all" value="1">
       <div class="dg-form-actions">
-        <button type="submit" class="dg-button dg-button--primary">Alle <?= count($conflictRows) ?> Konflikte neu vergeben</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= View::escape(UiLocale::tf('crm.contacts.import.conflict_reallocate', ['count' => (string) count($conflictRows)], 'Alle ' . count($conflictRows) . ' Konflikte neu vergeben')) ?></button>
       </div>
-      <p class="dg-field-hint">Vergibt für jede Konfliktzeile eine freie Nummer aus dem Nummernkreis (Datei- und DB-Nummern werden ausgespart).</p>
+      <p class="dg-field-hint"><?= View::escape(UiLocale::text('crm.contacts.import.conflict_reallocate_hint', 'Vergibt für jede Konfliktzeile eine freie Nummer aus dem Nummernkreis (Datei- und DB-Nummern werden ausgespart).')) ?></p>
     </form>
   <?php endif; ?>
   <form method="post" action="/app?page=kontakte" class="dg-form" id="<?= View::escape($formId) ?>">
@@ -37,11 +34,11 @@ $formId = 'dg-contact-import-sonstiges-conflict';
     <input type="hidden" name="contact_import_sonstiges_conflict_resolve" value="1">
     <div class="dg-btn-row dg-mb-3">
       <label class="dg-field">
-        <span class="dg-label">Aktion für markierte Zeilen</span>
+        <span class="dg-label"><?= View::escape(UiLocale::text('crm.contacts.import.conflict_action', 'Aktion für markierte Zeilen')) ?></span>
         <select name="conflict_bulk_action" required>
-          <option value="">— bitte wählen —</option>
-          <option value="correct">Korrigieren</option>
-          <option value="skip">Nicht importieren</option>
+          <option value=""><?= View::escape(UiLocale::text('crm.contacts.choose', '— bitte wählen —')) ?></option>
+          <option value="correct"><?= View::escape(UiLocale::text('crm.contacts.import.conflict_correct', 'Korrigieren')) ?></option>
+          <option value="skip"><?= View::escape(UiLocale::text('crm.contacts.import.conflict_skip', 'Nicht importieren')) ?></option>
         </select>
       </label>
     </div>
@@ -55,17 +52,17 @@ $formId = 'dg-contact-import-sonstiges-conflict';
                   type="checkbox"
                   checked
                   data-conflict-select-all
-                  aria-label="Alle Zeilen markieren"
+                  aria-label="<?= View::escape(UiLocale::text('crm.contacts.import.select_all_rows', 'Alle Zeilen markieren')) ?>"
                 >
-                <span class="dg-visually-hidden">Alle</span>
+                <span class="dg-visually-hidden"><?= View::escape(UiLocale::text('crm.contacts.filter_all', 'Alle')) ?></span>
               </label>
             </th>
-            <th>Zeile</th>
-            <th>Name</th>
-            <th>Art</th>
-            <th>Nummer</th>
-            <th>Belegt durch</th>
-            <th>Neue Nummer</th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.row', 'Zeile')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.name', 'Name')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.kind', 'Art')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.number', 'Nummer')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.owned_by', 'Belegt durch')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.new_number', 'Neue Nummer')) ?></th>
           </tr>
         </thead>
         <tbody>
@@ -73,7 +70,7 @@ $formId = 'dg-contact-import-sonstiges-conflict';
             <?php
               $rowNum = (int) ($conflict['row'] ?? 0);
               $kind = (string) ($conflict['kind'] ?? '');
-              $kindLabel = $kind === 'supplier' ? 'Lieferantennummer' : 'Kundennummer';
+              $kindLabel = $kind === 'supplier' ? UiLocale::text('crm.contacts.import.supplier_number', 'Lieferantennummer') : UiLocale::text('crm.contacts.col_customer_no', 'Kundennummer');
               $number = (string) ($conflict['number'] ?? '');
               $suggested = trim((string) ($conflict['suggested_number'] ?? ''));
               if ($suggested === '' || $suggested === $number) {
@@ -93,7 +90,7 @@ $formId = 'dg-contact-import-sonstiges-conflict';
                     checked
                     data-conflict-row
                   >
-                  <span class="dg-visually-hidden">Zeile <?= $rowNum ?> markieren</span>
+                  <span class="dg-visually-hidden"><?= View::escape(UiLocale::tf('crm.contacts.import.mark_row', ['row' => (string) $rowNum], 'Zeile ' . $rowNum . ' markieren')) ?></span>
                 </label>
               </td>
               <td><?= $rowNum ?></td>
@@ -104,20 +101,20 @@ $formId = 'dg-contact-import-sonstiges-conflict';
                 <?= View::escape($ownerLabel) ?>
                 <?php if ($ownerId > 0 && $ownerImportRow === null) : ?>
                   <span class="dg-table__actions-group">
-                    <a class="dg-button dg-button--small" href="/app?page=kontakte&amp;action=edit&amp;id=<?= $ownerId ?>">Treffer öffnen</a>
+                    <a class="dg-button dg-button--small" href="/app?page=kontakte&amp;action=edit&amp;id=<?= $ownerId ?>"><?= View::escape(UiLocale::text('crm.contacts.import.open_match', 'Treffer öffnen')) ?></a>
                   </span>
                 <?php endif; ?>
               </td>
               <td>
                 <label class="dg-field">
-                  <span class="dg-visually-hidden">Neue Nummer Zeile <?= $rowNum ?></span>
+                  <span class="dg-visually-hidden"><?= View::escape(UiLocale::tf('crm.contacts.import.new_number_row', ['row' => (string) $rowNum], 'Neue Nummer Zeile ' . $rowNum)) ?></span>
                   <input
                     type="text"
                     name="conflict[<?= $rowNum ?>][<?= View::escape($kind) ?>][number]"
                     value="<?= View::escape($suggested) ?>"
                     class="dg-input dg-input--mid"
                     autocomplete="off"
-                    placeholder="freier Vorschlag"
+                    placeholder="<?= View::escape(UiLocale::text('crm.contacts.import.free_suggestion', 'freier Vorschlag')) ?>"
                   >
                 </label>
               </td>
@@ -127,7 +124,7 @@ $formId = 'dg-contact-import-sonstiges-conflict';
       </table>
     </div>
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button dg-button--primary">Auf markierte anwenden</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= View::escape(UiLocale::text('crm.contacts.import.apply_marked', 'Auf markierte anwenden')) ?></button>
     </div>
   </form>
   <script>

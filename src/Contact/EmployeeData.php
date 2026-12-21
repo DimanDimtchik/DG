@@ -1051,12 +1051,23 @@ final class EmployeeData
             if ($key === 'disability_supplementary_codes' && $value !== '') {
                 $value = self::formatSupplementaryCodes($value);
             }
-            $fields[] = ['label' => $meta['label'], 'value' => $value];
+            if (($meta['type'] ?? '') === 'select') {
+                $slug = trim((string) ($data[$key] ?? ''));
+                $slug = $slug === '' ? 'empty' : $slug;
+                $value = UiLocale::text('crm.contacts.employee.option.' . $key . '.' . $slug, $value);
+            }
+            if (($meta['type'] ?? '') === 'checkbox') {
+                $value = ($data[$key] ?? '') === '1'
+                    ? UiLocale::text('crm.contacts.yes', 'Ja')
+                    : UiLocale::text('crm.contacts.no', 'Nein');
+            }
+            $fields[] = ['key' => $key, 'label' => $meta['label'], 'value' => $value];
         }
 
         $retention = self::retentionUntil($data);
         if ($retention !== null) {
             $fields[] = [
+                'key' => 'retention_until',
                 'label' => 'Löschfrist (10 Jahre nach Austritt)',
                 'value' => $retention,
             ];
