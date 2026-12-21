@@ -80,6 +80,7 @@ $orderJobSchedule = null;
 $orderJobStepRows = [];
 $orderJobStepChart = null;
 $orderJobStepEdit = null;
+$orderJobStepLinks = [];
 if ($showSchedule) {
     try {
         $orderJobSchedule = OrderJobScheduleService::readForJob($jobId);
@@ -88,6 +89,7 @@ if ($showSchedule) {
     }
     try {
         $orderJobStepRows = OrderJobStepService::listForJob($jobId);
+        $orderJobStepLinks = OrderJobStepLinkService::listForJob($jobId);
         $orderJobStepChart = OrderJobStepService::chartForJob(
             $jobId,
             (string) ($_GET['massstab'] ?? '')
@@ -100,6 +102,7 @@ if ($showSchedule) {
         $orderJobStepRows = [];
         $orderJobStepChart = null;
         $orderJobStepEdit = null;
+        $orderJobStepLinks = [];
     }
 }
 $showMilestones = $file !== [] && $jobId > 0 && OrderJobMilestoneService::moduleOn();
@@ -226,6 +229,7 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
             'jobId' => $jobId,
             'orderJobStepChart' => $orderJobStepChart,
             'orderJobStepRows' => $orderJobStepRows,
+            'orderJobStepLinks' => $orderJobStepLinks,
             'orderJobStepEdit' => $orderJobStepEdit,
             'fmtDate' => $fmtDate,
         ]); ?>

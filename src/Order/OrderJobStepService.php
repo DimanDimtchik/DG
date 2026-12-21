@@ -5,7 +5,7 @@ declare(strict_types=1);
  * Schritte des Zeitplans am einzelnen Vorgang.
  * Legt Schritte an, setzt Tage, schließt und öffnet wieder.
  * Ende vor Beginn wird abgelehnt. Ändert weder Lieferdatum noch Belegstatus und bucht nicht.
- * Abhängigkeiten folgen später. Entfernen nur, solange keine Kante auf den Schritt zeigt.
+ * Neue Tage müssen zu einer bestehenden Abhängigkeit passen. Entfernen nur, solange keine Kante auf den Schritt zeigt.
  */
 final class OrderJobStepService
 {
@@ -309,6 +309,7 @@ final class OrderJobStepService
         $start = self::postedDay($startDate, 'Beginn');
         $end = self::postedDay($endDate, 'Ende');
         self::assertOrder($start, $end);
+        OrderJobStepLinkService::assertStepKeepsLinks($jobId, $stepId, $title, $start, $end);
 
         $beforeTitle = trim((string) ($current['title'] ?? ''));
         $beforeStart = (string) ($current['start_date'] ?? '');

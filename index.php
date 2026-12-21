@@ -9144,6 +9144,40 @@ switch ($path) {
                 header('Location: ' . $redirect, true, 302);
                 exit;
             }
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && (
+                isset($_POST['order_job_step_link_add'])
+                || isset($_POST['order_job_step_link_remove'])
+            )) {
+                $redirect = '/app?page=auftrag&id=' . $orderJobId;
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', 'Ungültiges Formular (CSRF).');
+                } elseif (!OrderJobStepLinkService::moduleOn()) {
+                    Flash::set('error', 'Der Zeitplan ist ausgeschaltet.');
+                } else {
+                    try {
+                        if (isset($_POST['order_job_step_link_add'])) {
+                            OrderJobStepLinkService::add(
+                                $orderJobId,
+                                (int) ($_POST['predecessor_step_id'] ?? 0),
+                                (int) ($_POST['successor_step_id'] ?? 0),
+                                (int) $user->id
+                            );
+                            Flash::set('success', 'Abhängigkeit gespeichert.');
+                        } else {
+                            OrderJobStepLinkService::remove(
+                                $orderJobId,
+                                (int) ($_POST['link_id'] ?? 0),
+                                (int) $user->id
+                            );
+                            Flash::set('success', 'Abhängigkeit gelöst.');
+                        }
+                    } catch (Throwable $e) {
+                        Flash::set('error', $e->getMessage());
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
+                exit;
+            }
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_time_save'])) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
