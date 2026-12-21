@@ -6,7 +6,7 @@
 > **Nicht** diese Serie: DATEV/EXTF-Maschinenformat · ELSTER-XML · DB-Spaltentypen · API-Payloads · Mobile-App · CRM-Mehrsprachigkeit / Sprach-Widget / Dokumentsprache.  
 > Mehrsprachigkeit inkl. Dokumentsprache: [`MEHRSPRACHIGKEIT-REST-PLAN.md`](MEHRSPRACHIGKEIT-REST-PLAN.md).
 
-Stand: **2026-12-19** — **DF0 ✅** (Plan). Nächste ID: **DF1**. Abschnitt **Zeitzone und Sprache** festgehalten. Mehrsprachigkeit und Dokumentsprache stehen im eigenen Plan.
+Stand: **2026-12-21** — **DF0 ✅** · **DF1 ✅** (Bestand). Nächste ID: **DF2**. Abschnitt **Zeitzone und Sprache** festgehalten. Mehrsprachigkeit und Dokumentsprache stehen im eigenen Plan.
 
 ---
 
@@ -60,7 +60,7 @@ Heute gibt es **keine** globale Anzeigefunktion. `View` escaped nur. Viele Stell
 | ID | Status |
 |----|--------|
 | DF0 | [x] 2026-12-19 Plan + TODOS-Verweis |
-| DF1 | [ ] Bestand: FiBu zuerst, dann Mails/Rest (Liste roh vs. schon deutsch) |
+| DF1 | [x] 2026-12-21 Bestand: FiBu zuerst, dann Mails/Rest (Liste roh vs. schon deutsch) |
 | DF2 | [ ] Zentrale Anzeige + Parse + Selftest |
 | DF3 | [ ] FiBu: Listen, Formulare, Vorschläge, Druck/PDF |
 | DF4 | [ ] Mails: Post, Karte, Akte, Beleg-Mails, Zitat, Einstellungen |
@@ -98,27 +98,138 @@ Token: 🟢 Docs · 🟡 PHP/UI · 🔴 FiBu/Druck
 
 ---
 
-## Ist (kurz, 2026-12-19)
+## DF1 · Bestand (2026-12-21)
+
+Nur gelesen. Kein UI-Umbau. Speicherung bleibt ISO. `View` escaped weiter nur; eine zentrale Anzeigefunktion fehlt.
+
+Lesart der Spalten: **roh** = sichtbarer DB- oder ISO-Wert · **deutsch** = schon `TT.MM.JJJJ` bzw. mit Uhrzeit · **Eingabe** = sichtbares Feld · **Export** = Datei oder Maschinenformat, Anzeige der Prüfliste getrennt.
+
+`type="date"` und `type="datetime-local"` speichern ISO. Die sichtbare Reihenfolge folgt der Browser-Sprache (E6). `type="month"` zeigt Jahr und Monat, keinen Tag.
+
+Leeres oder unlesbares Datum fällt an mehreren Druck- und Listenstellen auf `time()` zurück und zeigt dann den heutigen Tag. DF2 soll das nicht übernehmen: unklar bleibt leer oder Strich.
+
+### Grundlage
 
 | Ort | Stand |
 |-----|--------|
 | Speicherung / TZ | ISO · `Europe/Berlin` (`config/app.php`, `App::boot`) |
-| Sprache | Oberfläche fest Deutsch (`html lang="de"`). Keine Sprachwahl, keine Textkataloge im CRM. |
+| Sprache | Oberfläche fest Deutsch (`html lang="de"` in `views/layout/app.php`). Keine Sprachwahl. |
 | `View` | kein Datumshelfer |
-| Belegliste | oft schon `d.m.Y` lokal |
-| Mails `page=post` | Rohwert `received_at` |
-| Kontakt-Akte / Beleg-Mails | Rohwert |
-| Formulare | überwiegend `type="date"` + ISO-`value` |
-| Import-Lücke | Platzhalter `TT.MM.JJJJ` (eine Stelle) |
+| Zeitraum-Label | `AccountingPeriodFilter`: Jahr, Monatsname, sonst `d.m.Y – d.m.Y`. Die Felder Von/Bis bleiben `type="date"`. |
+| Import lesen | `VoucherOposCsvParser::parseDate` akzeptiert u. a. `d.m.Y`, `d/m/Y` und `m/d/Y`. Das Lesen darf mehrere Quellformate (E8). Die Prüfliste muss deutsch bleiben. |
 
-### Mail-Rohanzeige (bekannt)
+Lokale deutsche Helfer, später auf DF2 ziehen: `DunningService`, `PaymentTermsService`, `PaymentReferenceFormula`, `EmploymentContractContext::formatDateDe`, `NumberRangeHistory::formatDateTime`, `TimeClockService`, `OvertimeLotRepository`, `CalendarWorkingHoursRepository::formatDate`, `GiftVoucherLegal::formatValidUntilDisplay`, `AgendaExporter` (nur Agenda-CSV), dazu `$fmtDate` in Belegliste-nahen Auftragsviews und im Anlagenbuch.
 
-- `views/modules/post.php` Liste + Detail + Karte `last_activity`
-- `views/partials/contact-akte.php`
-- `views/modules/buchhaltung-beleg-form.php` Mail-Tabelle
-- `views/settings/tab-email.php`
-- `src/Mail/PostMailComposer.php` Zitat
-- `src/Mail/PostSyncApi.php` JSON `date`
+### FiBu — Listen und Masken (DF3)
+
+| Ort | Feld | Stand |
+|-----|------|--------|
+| Belegliste `buchhaltung-belege.php` | `voucher_date` | deutsch, lokal `date('d.m.Y', strtotime(…))` |
+| Belegmaske `buchhaltung-beleg-form.php` | Angelegt | deutsch `d.m.Y H:i` |
+| Belegmaske | Belegdatum, Liefer-/Gültig-bis, Bezahlt, neues Zahlungsdatum, Fälligkeit, MHD | Eingabe `type="date"`, Wert ISO |
+| Belegmaske | Zahlungsliste `payment_date`, MHD-Hinweis, Mail-Tabelle | roh |
+| Belegkette `partials/voucher-document-chain.php` | `voucher_date`, `payment_date` | roh |
+| OPOS `buchhaltung-opos.php` | `voucher_date`, `payment_due_date` | roh |
+| Bankabgleich `buchhaltung-bankabgleich.php` | `transaction_date` (drei Tabellen) | roh |
+| Bank-Treffer `assets/js/bankabgleich-match.js` | `voucher_date` aus `BankReconciliationService` | roh, ISO unverändert durchgereicht |
+| Kassenbuch `buchhaltung-kassenbuch.php` | `entry_date`, `closing_date` | roh |
+| Kassenbuch | Abschlussdatum, Zeitraum Von/Bis | Eingabe `type="date"` |
+| Journal `buchhaltung-kontenuebersicht.php` | Buchungsdatum | deutsch, lokal |
+| Manuelle Buchung | Liste `batch_date` | roh |
+| Manuelle Buchung | neues Datum | Eingabe `type="date"`, Vorschlag heute ISO |
+| Anlagenliste `buchhaltung-anlagenbuch.php` | `voucher_date`, `acquisition_date` | deutsch, lokales `$fmtDate` (nur `JJJJ-MM-TT`) |
+| Anlagenkarte | `disposed_at` | roh |
+| Anlagenkarte | Anschaffung, Abgang | Eingabe `type="date"` |
+| Jahresabschluss | `closed_at` | deutsch `d.m.Y H:i` |
+| Überweisungen | `executed_at` | deutsch, nur Tag `d.m.Y` (Uhrzeit fällt weg) |
+| Gutscheine Buchhaltung und `gutscheine.php` | `valid_until` | roh |
+| Gutschein-Karte `gutscheine-form.php` | `valid_until` | roh, daneben deutsch in Klammern |
+| Gutschein-Formular | `valid_until` | Eingabe `type="date"` |
+| Zeitraumfilter Belege, Journal, Kassenbuch, BWA, SuSa, UStVA, Bilanz/GuV | Von/Bis | Eingabe `type="date"`; Kopfzeile nutzt das deutsche Label |
+| BWA, SuSa, UStVA, Bilanz/GuV | keine Einzeldaten in der Tabelle | Zeitraum über Label |
+| DATEV-Import-Vorschau `partials/datev-extf-booking-import.php` | `period_from`/`period_to`, `posting_date` | roh; Parser liefert intern ISO |
+| Tabellenimport Lücke `partials/belege-table-import-gaps.php` | `voucher_date` | Eingabe Text, Platzhalter `TT.MM.JJJJ`; vorhandener Wert und die Nur-Lese-Zelle bleiben der gespeicherte Rohwert |
+| Import-Prüfung `partials/belege-import-review.php` | `voucher_date` | deutsch, lokal |
+| Firmendaten | Kleinunternehmer von/bis/Abbruch, USt gültig ab, Bescheiddatum | Eingabe `type="date"` |
+| Firmendaten | Historie `valid_from` schon deutsch; USt-Historie `valid_from` und `bescheid_date` roh | gemischt |
+| ELSTER-Einstellungen | Ablauf Zertifikat Anzeige | roh |
+| ELSTER-Einstellungen | Ablauf manuell | Eingabe `type="date"`; Fehlertext verlangt `JJJJ-MM-TT` |
+| Lohn-Monatslauf FiBu/SEPA | `posting_date`, `reqd_exec_date` Anzeige | roh |
+| Lohn-Monatslauf | Buchungsdatum, Ausführungsdatum | Eingabe `type="date"` |
+| Registerkasse Journal, Bons, Sitzung, Tagesabschluss | `business_date`, `started_at`, `finished_at`, `opened_at` | roh |
+| Registerkasse | Filter und Geschäftstag | Eingabe `type="date"` |
+| KDV-Akte `kdv-kunde-form.php` | Rechnungsdatum | roh; gehört zur Kundenakte, FiBu-Datum trotzdem `TT.MM.JJJJ` |
+
+Schon deutsch in FiBu-Texten, ohne eigene Maske: Mahntext `DunningService`, Zahlungsbedingungen `PaymentTermsService`, Verwendungszweck-Datum `PaymentReferenceFormula`, Erinnerung Zertifikatsablauf.
+
+### FiBu — Druck (DF3)
+
+| Ort | Stand |
+|-----|--------|
+| `views/print/voucher-document.php` Kopf | Belegdatum, gültig bis, Lieferdatum deutsch `d.m.Y` |
+| dieselbe Datei, Belegkette und Anzahlungszeile | `voucher_date` roh |
+| `VoucherDocumentPrintService` | Unterschriftsdatum, Anlagezeit, Kettenzeit deutsch; Kette in der View trotzdem roh |
+| `views/print/kassenbuch.php` | `entry_date` roh; Zeitraum-Label kommt vom Filter |
+| `views/print/kontoauszug.php` | `date` roh |
+| `views/print/bwa.php`, `susa.php`, `ustva.php`, `auswertungen.php` | nur Zeitraum-Label |
+| `AccountingPrintService` | Druckzeitpunkt `d.m.Y H:i` |
+| `CashReceiptPrintService` | Bon „Datum/Zeit“ zeigt `finished_at`/`started_at` roh. `formatUnix` (`d.m.Y H:i:s`) hängt an der TSE-Zeile, nicht am Bondatum |
+| `TseSignService` | `d.m.Y H:i:s` (Sekunden; Zielanzeige DF2 ist ohne Sekunden) |
+| `views/print/inventur-zaehlliste.php` | Stichtag deutsch; Fallback heute |
+
+### FiBu — Export (bleibt maschinell, E7)
+
+| Datei | Datumsform | Hinweis |
+|-------|------------|---------|
+| DATEV EXTF Buchungsstapel | `Ymd`, Kopf `YmdHis` | Anzeige der Import-Vorschau ist DF3, die Datei nicht |
+| DATEV Stammdaten / Beleg-ZIP | `Ymd` bzw. `YmdHis` im Dateinamen | unverändert |
+| Agenda-CSV `AgendaExporter` | `d.m.Y` | schon deutsches Austauschformat, kein Bildschirm |
+| ELSTER-CSV `ElsterExportService` | Kopfzeile `Erstellt` mit `d.m.Y H:i` | Kennziffern selbst ohne dieses Inventar-Ziel |
+| Prüferpaket Steuerberater | `Erstellt: d.m.Y H:i` | Lesetext im Paket |
+| GoBD-Prüferexport | intern `Y-m-d` | maschinell lassen |
+| DSFinV-K | Zeitraum `Y-m-d` in Datei und Filterwerten | Bildschirmfilter der Kasse ist DF3 |
+| Lohn-Beitragstabelle CSV | Hilfe nennt `JJJJ-MM-TT` | Importformat, keine Maskenanzeige |
+
+### Mails (DF4)
+
+Gespeichert wird nach `MailLogRepository::parseMailDate` als `Y-m-d H:i:s`. Die Oberfläche zeigt diesen Rohwert. `post-sync.js` baut die Liste nicht selbst; nach dem Abruf lädt die Seite neu. `PostSyncApi` liefert `date` trotzdem roh.
+
+| Ort | Stand |
+|-----|--------|
+| `views/modules/post.php` | Liste, Detail, Karte `last_activity`: roh |
+| `views/partials/contact-akte.php` | Mailzeit und Dokumentdatum: roh. `ContactAkteService` liefert `voucher_date` bzw. `updated_at`/`uploaded_at` unformatiert |
+| `views/modules/buchhaltung-beleg-form.php` | Mail-Tabelle roh (auch DF3, weil Belegmaske) |
+| `views/modules/kdv-kunde-form.php` | Mail `activity_at`, Anruf `started_at`, Dokumentdatum, Login `last_at`, Postfach `mailbox_created_at`: roh |
+| `views/settings/tab-email.php` | `sent_at`/`created_at`: roh |
+| `src/Mail/PostMailComposer.php` | Antwort- und Weiterleitungszitat: `Datum:` bzw. `Am … schrieb` mit Rohwert |
+| `src/Mail/PostComposeApi.php` plus `assets/js/post-compose.js` | Belegsuche `meta` = `voucher_date` roh |
+| `src/Complaint/ComplaintApi.php` | dieselbe `meta`-Belegdatum-Zeile roh |
+| `src/Mail/CalendarEmailTokens.php` | Termin-Mail schon `d.m.Y` plus Uhrzeit |
+
+### Rest CRM (DF5)
+
+Schon deutsch, lokal: Auftragsliste, Board, Pipeline, Auswertung, Zeitplan und Vorgangsakte (`$fmtDate` / `$fmtDateTime`); Website-Seiten, Formulare, Formular-Eingang; Kalenderdetail; Rezeptur-Snapshot; Support-Freigabe; KDV-Support und Rumpfjahr; Vertragsvorlagen-Liste; HR-Ereignisse über `formatDateDe`; Nummernkreis-Historie; Unterschriftsverlauf; Medien-Nutzung in `bilder-edit.php`; Schicht- und Arbeitsplan-Woche; Stempel-Anzeige über `TimeClockService`; Überstunden-Frist `expires_display`.
+
+Roh, sichtbar:
+
+| Bereich | Ort |
+|---------|-----|
+| Medien | `bilder.php` Nutzung von/bis; `bilder-edit.php` `uploaded_at` (Nutzungstabelle derselben Seite ist deutsch) |
+| Dokumente | `dokumentenverfasser.php` `updated_at`; Formular Version `created_at` |
+| HR / Recruiting | `hr-bewerber.php` `updated_at`; Bewerber- und Stellenformular Ereignis `created_at` |
+| Kontakt | `kontakte-form.php` Prüfzeit `email_existence_checked_at`; `partials/staff-access-invite.php` `created_at` |
+| Lager | `lager.php` Bewegung, Inventur-Stichtag, `closed_at` |
+| Zeit | Abwesenheit und Urlaub `date_from`/`date_to`; Konto `accrued_date`, Korrektur `work_date`/`created_at`; Lohnexport und Rückstellung; Kiosk `requested_at`; Urlaub `last_reminder_sent_at` |
+| Lohn | Auswertungen und Monatslauf `created_at`; Beitragstabellen `valid_from`/`valid_to` |
+| Sonst | Kichel-Protokoll; Sicherheitsprotokoll; Telefon `started_at`; Reklamation; Videos; Maschinen `valid_from`, Belegung `starts_at`/`ends_at`, Wartung; Einstellungen Backup-`date`, Kalender-Team Abwesenheit, Social `connected_at`, Recruiting `dsb_signed_off_at` |
+
+Eingabe im Rest: überwiegend `type="date"` (Auftrag, Zeitplan, Kalender, Lager-Inventur, HR-Ereignis, Lohnzuordnung, Zeiterfassung, KDV, Recruiting, Website-Kiosk). `type="datetime-local"`: `videos-form.php`, `rezeptur-maschinen.php`. `type="month"`: Lohn und Zeiterfassungs-Monat. `type="time"`: Arbeitsplan und Schichtvorlagen.
+
+Öffentliches Termin-Widget: Demo-Beschriftung schon `d.m.Y`; das Buchungsfeld selbst ist `type="date"`. Verfasser und Briefkopf setzen `d.m.Y` für das Tagesdatum.
+
+### Nicht in DF1–DF7
+
+Mobile-App, Shop, DATEV-/ELSTER-/DSFinV-K-Nutzdaten, ISO in URLs und Hidden-Feldern, Datenbankspalten. DF2 baut den Helfer. DF3 beginnt bei den FiBu-Rohzeilen oben, DF4 bei den Mail-Rohzeilen, DF5 beim Rest.
 
 ---
 
