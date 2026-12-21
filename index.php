@@ -3536,7 +3536,7 @@ switch ($path) {
             try {
                 if (isset($_POST['gift_cancel'])) {
                     GiftVoucherRepository::cancel((int) ($_POST['gift_voucher_id'] ?? 0));
-                    Flash::set('success', 'Gutschein storniert.');
+                    Flash::set('success', AccountingUiText::message('Gutschein storniert.'));
                     header('Location: /app?page=gutscheine', true, 302);
                     exit;
                 }
@@ -3550,7 +3550,7 @@ switch ($path) {
                         'contact_id' => (int) ($_POST['contact_id'] ?? 0),
                         'flyer_template_id' => (int) ($_POST['flyer_template_id'] ?? 0),
                     ], $user->id);
-                    Flash::set('success', 'Gutschein ausgestellt.');
+                    Flash::set('success', AccountingUiText::message('Gutschein ausgestellt.'));
                     header('Location: /app?page=gutscheine-form&action=view&id=' . $newGiftId, true, 302);
                     exit;
                 }
@@ -7223,9 +7223,9 @@ switch ($path) {
                 $stockWarnings = StockReservationService::takeLastWarnings();
                 $stockNote = $stockWarnings !== [] ? ' ' . implode(' ', $stockWarnings) : '';
                 if ($uploadWarning !== '' || $stockNote !== '') {
-                    Flash::set('warning', 'Beleg gespeichert.' . $uploadWarning . $stockNote);
+                    Flash::set('warning', AccountingUiText::message('Beleg gespeichert.' . $uploadWarning . $stockNote));
                 } else {
-                    Flash::set('success', 'Beleg gespeichert.');
+                    Flash::set('success', AccountingUiText::message('Beleg gespeichert.'));
                 }
                 $savedRow = VoucherRepository::findById($newId);
                 $savedKind = VoucherDocumentKind::sanitize((string) ($savedRow['document_kind'] ?? $_POST['document_kind'] ?? ''));
@@ -7264,10 +7264,10 @@ switch ($path) {
                 $contentTemplate = 'modules/buchhaltung-beleg-form';
                 $belegeFormFocus = VoucherBelegeBoard::sanitizeFocus((string) ($_POST['focus'] ?? $_GET['focus'] ?? ''));
                 $title = $editId > 0
-                    ? 'Beleg bearbeiten'
+                    ? AccountingUiText::shown('Beleg bearbeiten')
                     : ($belegeFormFocus === VoucherBelegeBoard::FOCUS_DIENSTLEISTUNGEN
-                        ? 'Neues Auftrag/Angebot'
-                        : 'Neuer Beleg');
+                        ? AccountingUiText::shown('Neues Auftrag/Angebot')
+                        : AccountingUiText::shown('Neuer Beleg'));
                 $currentPage = 'buchhaltung-belege';
                 $voucherId = $editId > 0 ? $editId : null;
                 $form = array_merge(VoucherRepository::emptyForm(), $_POST);
@@ -7275,7 +7275,7 @@ switch ($path) {
                     $form['files'] = VoucherFileStorage::listForVoucher($editId);
                 }
                 $formError = $e->getMessage();
-                Flash::set('error', 'Beleg nicht gespeichert: ' . $e->getMessage());
+                Flash::set('error', AccountingUiText::message('Beleg nicht gespeichert: ' . $e->getMessage()));
                 $flash = Flash::get();
                 $chartOfAccountsConfig = ChartOfAccountsSettings::forForm();
                 $dbConfig = DatabaseSettings::forForm();
@@ -7865,16 +7865,16 @@ switch ($path) {
             } elseif (isset($_POST['transfer_mark_executed'])) {
                 try {
                     VoucherSettlementService::settleFromTransfer($transferId);
-                    Flash::set('success', 'Überweisung ausgeführt — Beleg als bezahlt verbucht.');
+                    Flash::set('success', AccountingUiText::message('Überweisung ausgeführt — Beleg als bezahlt verbucht.'));
                 } catch (Throwable $e) {
                     Flash::set('error', 'Ausführung fehlgeschlagen: ' . $e->getMessage());
                 }
             } elseif (isset($_POST['transfer_mark_prepared'])) {
                 BankTransferRepository::markPrepared($transferId);
-                Flash::set('success', 'Überweisung zurück auf „vorbereitet“ gesetzt.');
+                Flash::set('success', AccountingUiText::message('Überweisung zurück auf „vorbereitet“ gesetzt.'));
             } elseif (isset($_POST['transfer_delete'])) {
                 BankTransferRepository::delete($transferId);
-                Flash::set('success', 'Überweisung gelöscht.');
+                Flash::set('success', AccountingUiText::message('Überweisung gelöscht.'));
             }
             header('Location: /app?page=buchhaltung-ueberweisungen', true, 302);
             exit;
@@ -7894,7 +7894,7 @@ switch ($path) {
             }
             try {
                 FixedAssetService::rejectVoucherSuggestion((int) ($_POST['voucher_id'] ?? 0));
-                Flash::set('success', 'Vorschlag nicht übernommen — keine Anlagenkarte angelegt.');
+                Flash::set('success', AccountingUiText::message('Vorschlag nicht übernommen — keine Anlagenkarte angelegt.'));
             } catch (Throwable $e) {
                 Flash::set('error', $e->getMessage());
             }
@@ -8020,14 +8020,14 @@ switch ($path) {
                     } else {
                         $newAssetId = FixedAssetService::create($payload, (int) $user->id);
                     }
-                    Flash::set('success', 'Anlagenkarte angelegt.');
+                    Flash::set('success', AccountingUiText::message('Anlagenkarte angelegt.'));
                     header('Location: /app?page=buchhaltung-anlagenbuch-form&action=edit&id=' . $newAssetId, true, 302);
                     exit;
                 }
                 if (isset($_POST['fixed_asset_save'])) {
                     $editAssetId = (int) ($_POST['fixed_asset_id'] ?? 0);
                     FixedAssetService::update($editAssetId, $payload);
-                    Flash::set('success', 'Anlagenkarte gespeichert.');
+                    Flash::set('success', AccountingUiText::message('Anlagenkarte gespeichert.'));
                     header('Location: /app?page=buchhaltung-anlagenbuch-form&action=edit&id=' . $editAssetId, true, 302);
                     exit;
                 }
@@ -8152,7 +8152,7 @@ switch ($path) {
                         (int) ($_POST['bank_tx_id'] ?? 0),
                         (int) ($_POST['bank_match_voucher_id'] ?? 0)
                     );
-                    Flash::set('success', 'Bankumsatz zugeordnet — Beleg als bezahlt verbucht.');
+                    Flash::set('success', AccountingUiText::message('Bankumsatz zugeordnet — Beleg als bezahlt verbucht.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -11014,7 +11014,7 @@ switch ($path) {
             }
             $chartOfAccountsConfig = ChartOfAccountsSettings::forForm();
             $contentTemplate = 'modules/buchhaltung-konten';
-            $title = 'Konten';
+            $title = AccountingUiText::shown('Konten');
             $currentPage = 'buchhaltung-konten';
         } elseif ($page === 'buchhaltung-konten') {
             header('Location: /app', true, 302);
@@ -11150,7 +11150,7 @@ switch ($path) {
                 if ($giftFormMode === 'view' && $giftVoucherId > 0) {
                     $giftVoucherForm = GiftVoucherRepository::find($giftVoucherId);
                     if ($giftVoucherForm === null) {
-                        Flash::set('error', 'Gutschein nicht gefunden.');
+                        Flash::set('error', AccountingUiText::message('Gutschein nicht gefunden.'));
                         header('Location: /app?page=gutscheine', true, 302);
                         exit;
                     }
@@ -11161,7 +11161,7 @@ switch ($path) {
                     $giftFormMode = 'new';
                 }
                 $contentTemplate = 'modules/gutscheine-form';
-                $title = $giftFormMode === 'view' ? 'Gutschein' : 'Gutschein ausstellen';
+                $title = $giftFormMode === 'view' ? AccountingUiText::shown('Gutschein') : AccountingUiText::shown('Gutschein ausstellen');
                 $currentPage = 'gutscheine';
             } else {
                 $giftPage = ListPagination::parsePage($_GET['paged'] ?? null);
@@ -11181,7 +11181,7 @@ switch ($path) {
                 );
                 $giftVoucherList = $giftVoucherPaged['items'];
                 $contentTemplate = 'modules/gutscheine';
-                $title = 'Gutscheine';
+                $title = AccountingUiText::shown('Gutscheine');
                 $currentPage = 'gutscheine';
             }
         } elseif ($page === 'gutscheine' || $page === 'gutscheine-form') {
@@ -11337,7 +11337,7 @@ switch ($path) {
                 }
             }
             $contentTemplate = 'modules/website-gutschein-flyer';
-            $title = 'Gutschein-Flyer';
+            $title = AccountingUiText::shown('Gutschein-Flyer');
             $currentPage = 'website-gutschein-flyer';
         } elseif ($page === 'website-gutschein-flyer') {
             header('Location: /app', true, 302);
@@ -11390,7 +11390,7 @@ switch ($path) {
                     exit;
                 }
                 $contentTemplate = 'modules/buchhaltung-beleg-form';
-                $title = 'Neuer Beleg';
+                $title = AccountingUiText::shown('Neuer Beleg');
                 $currentPage = 'buchhaltung-belege';
                 $isDraftVoucher = false;
                 $form = VoucherRepository::emptyForm();
@@ -11440,7 +11440,7 @@ switch ($path) {
                                 $followDocumentKind,
                                 $followPaymentId > 0 ? $followPaymentId : null
                             );
-                            $title = 'Folgebeleg: ' . VoucherDocumentKind::label($followDocumentKind);
+                            $title = AccountingUiText::message('Folgebeleg: ' . VoucherDocumentKind::label($followDocumentKind));
                         }
                         $chainSummary = is_array($form['chain_summary'] ?? null) ? $form['chain_summary'] : null;
                         unset($form['chain_summary']);
@@ -11452,7 +11452,7 @@ switch ($path) {
             } elseif ($action === 'edit' && $voucherId > 0) {
                 $voucher = VoucherRepository::findById($voucherId);
                 if ($voucher === null) {
-                    Flash::set('error', 'Beleg nicht gefunden.');
+                    Flash::set('error', AccountingUiText::message('Beleg nicht gefunden.'));
                     header('Location: /app?page=buchhaltung-belege', true, 302);
                     exit;
                 }
@@ -11478,7 +11478,7 @@ switch ($path) {
                 }
                 $isDraftVoucher = !empty($voucher['is_draft']);
                 $contentTemplate = 'modules/buchhaltung-beleg-form';
-                $title = $isDraftVoucher ? 'Neuer Beleg' : ($canEdit ? 'Beleg bearbeiten' : 'Beleg anzeigen');
+                $title = $isDraftVoucher ? AccountingUiText::shown('Neuer Beleg') : ($canEdit ? AccountingUiText::shown('Beleg bearbeiten') : AccountingUiText::shown('Beleg anzeigen'));
                 $currentPage = 'buchhaltung-belege';
                 $form = VoucherRepository::toForm($voucher);
                 $form['files'] = VoucherFileStorage::listForVoucher($voucherId);
@@ -11551,7 +11551,7 @@ switch ($path) {
             $transfersExecuted = BankTransferRepository::list('executed');
             $openTransferId = (int) ($_GET['open'] ?? 0);
             $contentTemplate = 'modules/buchhaltung-ueberweisungen';
-            $title = 'Überweisungen';
+            $title = AccountingUiText::shown('Überweisungen');
             $currentPage = 'buchhaltung-ueberweisungen';
         } elseif ($page === 'buchhaltung-ueberweisungen') {
             header('Location: /app', true, 302);
@@ -11585,7 +11585,7 @@ switch ($path) {
                 exit;
             }
             $contentTemplate = 'modules/buchhaltung-kontenuebersicht';
-            $title = 'Kontenübersicht';
+            $title = AccountingUiText::shown('Kontenübersicht');
             $currentPage = 'buchhaltung-kontenuebersicht';
         } elseif ($page === 'buchhaltung-kontenuebersicht') {
             header('Location: /app', true, 302);
@@ -11602,7 +11602,7 @@ switch ($path) {
             $isDiyMode = TaxAdvisorSettings::isDiyMode();
             $isAdmin = RoleResolver::isAdmin($user);
             $contentTemplate = 'modules/buchhaltung-jahresabschluss';
-            $title = 'Jahresabschluss';
+            $title = AccountingUiText::shown('Jahresabschluss');
             $currentPage = 'buchhaltung-jahresabschluss';
         } elseif ($page === 'buchhaltung-jahresabschluss') {
             header('Location: /app', true, 302);
@@ -11643,7 +11643,7 @@ switch ($path) {
                 }
             }
             $contentTemplate = 'modules/buchhaltung-anschaffungsrechner';
-            $title = 'Anschaffungsrechner';
+            $title = AccountingUiText::shown('Anschaffungsrechner');
             $currentPage = 'buchhaltung-anschaffungsrechner';
         } elseif ($page === 'buchhaltung-anschaffungsrechner') {
             header('Location: /app', true, 302);
@@ -11663,7 +11663,7 @@ switch ($path) {
                 if ($fixedAssetFormMode === 'edit' && $fixedAssetId > 0) {
                     $fixedAssetForm = FixedAssetService::get($fixedAssetId);
                     if ($fixedAssetForm === null) {
-                        Flash::set('error', 'Anlage nicht gefunden.');
+                        Flash::set('error', AccountingUiText::message('Anlage nicht gefunden.'));
                         header('Location: /app?page=buchhaltung-anlagenbuch', true, 302);
                         exit;
                     }
@@ -11783,7 +11783,7 @@ switch ($path) {
                     }
                 }
                 $contentTemplate = 'modules/buchhaltung-anlagenbuch-form';
-                $title = $fixedAssetFormMode === 'edit' ? 'Anlage bearbeiten' : 'Anlage anlegen';
+                $title = $fixedAssetFormMode === 'edit' ? AccountingUiText::shown('Anlage bearbeiten') : AccountingUiText::shown('Anlage anlegen');
                 $currentPage = 'buchhaltung-anlagenbuch';
             } else {
                 $fixedAssetStatusFilter = trim((string) ($_GET['status'] ?? ''));
@@ -11810,7 +11810,7 @@ switch ($path) {
                 $fixedAssetAfaYearClosed = FiscalYearService::isClosed($fixedAssetAfaYear);
                 $fixedAssetAfaPreview = FixedAssetDepreciationPostingService::previewYear($fixedAssetAfaYear);
                 $contentTemplate = 'modules/buchhaltung-anlagenbuch';
-                $title = 'Anlagenbuch';
+                $title = AccountingUiText::shown('Anlagenbuch');
                 $currentPage = 'buchhaltung-anlagenbuch';
             }
         } elseif ($page === 'buchhaltung-anlagenbuch' || $page === 'buchhaltung-anlagenbuch-form') {
@@ -11864,7 +11864,7 @@ switch ($path) {
             );
             $isDiyMode = TaxAdvisorSettings::isDiyMode();
             $contentTemplate = 'modules/buchhaltung-ustva';
-            $title = 'UStVA';
+            $title = AccountingUiText::shown('UStVA');
             $currentPage = 'buchhaltung-ustva';
         } elseif ($page === 'buchhaltung-ustva') {
             header('Location: /app', true, 302);
@@ -11881,7 +11881,7 @@ switch ($path) {
             $oposPaged = ListPagination::paginateArray($oposData['items'], $oposListPage, $oposListPerPage);
             $oposData['items'] = $oposPaged['items'];
             $contentTemplate = 'modules/buchhaltung-opos';
-            $title = 'Offene Posten';
+            $title = AccountingUiText::shown('Offene Posten');
             $currentPage = 'buchhaltung-opos';
         } elseif ($page === 'buchhaltung-opos') {
             header('Location: /app', true, 302);
@@ -11957,7 +11957,7 @@ switch ($path) {
                 $datevExtfPreview = DatevExtfBookingImportService::buildPreview($datevExtfPending['path']);
             }
             $contentTemplate = 'modules/buchhaltung-steuerberater-export';
-            $title = 'Steuerberater-Export';
+            $title = AccountingUiText::shown('Steuerberater-Export');
             $currentPage = 'buchhaltung-steuerberater-export';
         } elseif ($page === 'buchhaltung-steuerberater-export') {
             header('Location: /app', true, 302);
@@ -11971,7 +11971,7 @@ switch ($path) {
             $manualBatchesPaged = ListPagination::paginateArray($manualBatches, $manualListPage, $manualListPerPage);
             $manualBatches = $manualBatchesPaged['items'];
             $contentTemplate = 'modules/buchhaltung-manuelle-buchung';
-            $title = 'Manuelle Buchungen';
+            $title = AccountingUiText::shown('Manuelle Buchungen');
             $currentPage = 'buchhaltung-manuelle-buchung';
         } elseif ($page === 'buchhaltung-manuelle-buchung') {
             header('Location: /app', true, 302);
@@ -11995,7 +11995,7 @@ switch ($path) {
                 exit;
             }
             $contentTemplate = 'modules/buchhaltung-auswertungen';
-            $title = 'Bilanz & GuV';
+            $title = AccountingUiText::shown('Bilanz & GuV');
             $currentPage = 'buchhaltung-auswertungen';
         } elseif ($page === 'buchhaltung-auswertungen') {
             header('Location: /app', true, 302);
@@ -12011,7 +12011,7 @@ switch ($path) {
                 exit;
             }
             $contentTemplate = 'modules/buchhaltung-bwa';
-            $title = 'BWA';
+            $title = AccountingUiText::shown('BWA');
             $currentPage = 'buchhaltung-bwa';
         } elseif ($page === 'buchhaltung-bwa') {
             header('Location: /app', true, 302);
@@ -12027,7 +12027,7 @@ switch ($path) {
                 exit;
             }
             $contentTemplate = 'modules/buchhaltung-susa';
-            $title = 'SuSa';
+            $title = AccountingUiText::shown('SuSa');
             $currentPage = 'buchhaltung-susa';
         } elseif ($page === 'buchhaltung-susa') {
             header('Location: /app', true, 302);
@@ -12046,7 +12046,7 @@ switch ($path) {
             $bankTransactionsMatchedPaged = ListPagination::paginateArray($bankTransactionsMatched, $bankListPage, $bankListPerPage);
             $bankTransactionsMatched = $bankTransactionsMatchedPaged['items'];
             $contentTemplate = 'modules/buchhaltung-bankabgleich';
-            $title = 'Bankabgleich';
+            $title = AccountingUiText::shown('Bankabgleich');
             $currentPage = 'buchhaltung-bankabgleich';
         } elseif ($page === 'buchhaltung-bankabgleich') {
             header('Location: /app', true, 302);
@@ -12075,7 +12075,7 @@ switch ($path) {
             $cashEntriesPaged = ListPagination::paginateArray($cashEntriesAll, $cashListPage, $cashListPerPage);
             $cashEntries = $cashEntriesPaged['items'];
             $contentTemplate = 'modules/buchhaltung-kassenbuch';
-            $title = 'Kassenbuch';
+            $title = AccountingUiText::shown('Kassenbuch');
             $currentPage = 'buchhaltung-kassenbuch';
         } elseif ($page === 'buchhaltung-kassenbuch') {
             header('Location: /app', true, 302);

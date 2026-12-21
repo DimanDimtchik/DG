@@ -39,22 +39,22 @@ $baseUrl = '/app?page=buchhaltung-jahresabschluss';
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Jahresabschluss</h1>
+      <h1 class="dg-page-title"><?= AccountingUiText::e('Jahresabschluss') ?></h1>
       <p class="dg-lead">
         Geschäftsjahr sperren und Saldenvortrag der Bestandskonten ins Folgejahr übertragen.
         <?php if ($isBilanzFirm) : ?>
-          Für <strong>Bilanz / Kapitalgesellschaft</strong> gilt dieser Assistent als operative Jahressperre —
+          Für <strong><?= AccountingUiText::e('Bilanz / Kapitalgesellschaft') ?></strong> gilt dieser Assistent als operative Jahressperre —
           nicht als Ersatz für E-Bilanz, KSt oder GewSt.
         <?php elseif ($diy) : ?>
-          <strong>DIY-Assistent</strong> — auch ohne Steuerberater (EÜR).
+          <strong><?= AccountingUiText::e('DIY-Assistent') ?></strong> — auch ohne Steuerberater (EÜR).
         <?php endif; ?>
       </p>
     </div>
     <div class="dg-page-header__actions">
-      <a class="dg-button" href="/app?page=buchhaltung-kontenuebersicht&amp;year=<?= (int) $year ?>">Kontenübersicht</a>
-      <a class="dg-button" href="/app?page=buchhaltung-ustva&amp;year=<?= (int) $year ?>">UStVA</a>
+      <a class="dg-button" href="/app?page=buchhaltung-kontenuebersicht&amp;year=<?= (int) $year ?>"><?= AccountingUiText::e('Kontenübersicht') ?></a>
+      <a class="dg-button" href="/app?page=buchhaltung-ustva&amp;year=<?= (int) $year ?>"><?= AccountingUiText::e('UStVA') ?></a>
       <?php if ($showEuerExport) : ?>
-        <a class="dg-button" href="/app?page=buchhaltung-ustva&amp;year=<?= (int) $year ?>&amp;download=euer">EÜR-CSV</a>
+        <a class="dg-button" href="/app?page=buchhaltung-ustva&amp;year=<?= (int) $year ?>&amp;download=euer"><?= AccountingUiText::e('EÜR-CSV') ?></a>
       <?php endif; ?>
     </div>
   </header>
@@ -62,7 +62,7 @@ $baseUrl = '/app?page=buchhaltung-jahresabschluss';
   <?php if ($dbConnected && $isBilanzFirm) : ?>
     <div class="dg-panel dg-panel--notice">
       <p>
-        Firmendaten: Gewinnermittlung <strong>Bilanz</strong>
+        Firmendaten: Gewinnermittlung <strong><?= AccountingUiText::e('Bilanz') ?></strong>
         <?php if ($companyType !== '') : ?>
           / Rechtsform <strong><?= View::escape(CompanyTypes::labels()[$companyType] ?? $companyType) ?></strong>
         <?php endif; ?>.
@@ -71,7 +71,7 @@ $baseUrl = '/app?page=buchhaltung-jahresabschluss';
         dafür bitte Steuerberater oder eine spätere Ausbaustufe nutzen.
         <?php if ($diy) : ?>
           Optional:
-          <a href="/app?page=einstellungen&amp;tab=steuerkanzlei">Einstellungen → Steuerkanzlei</a>
+          <a href="/app?page=einstellungen&amp;tab=steuerkanzlei"><?= AccountingUiText::e('Einstellungen → Steuerkanzlei') ?></a>
           für DATEV/Agenda-Exporte.
         <?php endif; ?>
       </p>
@@ -81,21 +81,21 @@ $baseUrl = '/app?page=buchhaltung-jahresabschluss';
       <p>
         Keine Steuerkanzlei hinterlegt? Kein Problem — prüfen Sie die Checkliste, exportieren Sie UStVA/EÜR für ELSTER
         und schließen Sie das Jahr erst ab, wenn alles stimmt. Alternativ können Sie in
-        <a href="/app?page=einstellungen&amp;tab=steuerkanzlei">Einstellungen → Steuerkanzlei</a> eine Kanzlei verknüpfen
+        <a href="/app?page=einstellungen&amp;tab=steuerkanzlei"><?= AccountingUiText::e('Einstellungen → Steuerkanzlei') ?></a> eine Kanzlei verknüpfen
         und DATEV/Agenda-Exporte nutzen.
       </p>
     </div>
   <?php endif; ?>
 
   <?php if (!$dbConnected) : ?>
-    <div class="dg-flash dg-flash--warning">Datenbank nicht verbunden — Jahresabschluss nicht verfügbar.</div>
+    <div class="dg-flash dg-flash--warning"><?= AccountingUiText::e('Datenbank nicht verbunden — Jahresabschluss nicht verfügbar.') ?></div>
   <?php endif; ?>
 
   <form class="dg-panel dg-ledger-filters" method="get" action="/app">
     <input type="hidden" name="page" value="buchhaltung-jahresabschluss">
     <div class="dg-form-grid dg-form-grid--compact">
       <label class="dg-field">
-        <span>Geschäftsjahr</span>
+        <span><?= AccountingUiText::e('Geschäftsjahr') ?></span>
         <select name="year" onchange="this.form.submit()">
           <?php foreach ($years as $y) : ?>
             <option value="<?= (int) $y ?>"<?= $year === (int) $y ? ' selected' : '' ?>><?= (int) $y ?></option>
@@ -126,15 +126,15 @@ $baseUrl = '/app?page=buchhaltung-jahresabschluss';
             <strong><?= View::escape((string) ($item['label'] ?? '')) ?></strong>
             — <?= View::escape((string) ($item['detail'] ?? '')) ?>
             <?php if (($item['href'] ?? '') !== '') : ?>
-              <a href="<?= View::escape((string) $item['href']) ?>">Prüfen</a>
+              <a href="<?= View::escape((string) $item['href']) ?>"><?= AccountingUiText::e('Prüfen') ?></a>
             <?php endif; ?>
             <?php if (!empty($item['allow_na']) && $dbConnected) : ?>
               <form method="post" action="<?= View::escape($baseUrl) ?>" class="dg-form dg-form--inline dg-mt-1">
                 <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                 <input type="hidden" name="year" value="<?= (int) $year ?>">
                 <input type="hidden" name="checklist_item" value="<?= View::escape((string) ($item['id'] ?? '')) ?>">
-                <input type="text" name="na_note" maxlength="255" placeholder="Grund n. a. (optional)" style="min-width:12rem">
-                <button type="submit" name="fiscal_close_mark_na" value="1" class="dg-button dg-button--small">Als n. a. markieren</button>
+                <input type="text" name="na_note" maxlength="255" placeholder="<?= AccountingUiText::e('Grund n. a. (optional)') ?>" style="min-width:12rem">
+                <button type="submit" name="fiscal_close_mark_na" value="1" class="dg-button dg-button--small"><?= AccountingUiText::e('Als n. a. markieren') ?></button>
               </form>
             <?php elseif (!empty($item['na_marked']) && $dbConnected) : ?>
               <form method="post" action="<?= View::escape($baseUrl) ?>" class="dg-toolbar__inline-form">
@@ -148,7 +148,7 @@ $baseUrl = '/app?page=buchhaltung-jahresabschluss';
         <?php endforeach; ?>
       </ul>
       <?php if ((int) ($summary['errors'] ?? 0) > 0) : ?>
-        <p class="dg-flash dg-flash--warning">Bitte alle rot markierten Punkte beheben, bevor Sie das Jahr abschließen.</p>
+        <p class="dg-flash dg-flash--warning"><?= AccountingUiText::e('Bitte alle rot markierten Punkte beheben, bevor Sie das Jahr abschließen.') ?></p>
       <?php endif; ?>
     </section>
   <?php endif; ?>
@@ -160,8 +160,8 @@ $baseUrl = '/app?page=buchhaltung-jahresabschluss';
     </h2>
 
     <dl class="dg-year-close__figures">
-      <div><dt>Erträge</dt><dd class="dg-table__num"><?= View::escape($fmt((float) $preview['income'])) ?> €</dd></div>
-      <div><dt>Aufwendungen</dt><dd class="dg-table__num"><?= View::escape($fmt((float) $preview['expense'])) ?> €</dd></div>
+      <div><dt><?= AccountingUiText::e('Erträge') ?></dt><dd class="dg-table__num"><?= View::escape($fmt((float) $preview['income'])) ?> €</dd></div>
+      <div><dt><?= AccountingUiText::e('Aufwendungen') ?></dt><dd class="dg-table__num"><?= View::escape($fmt((float) $preview['expense'])) ?> €</dd></div>
       <div class="dg-year-close__result">
         <dt><?= $preview['result'] >= 0 ? 'Überschuss' : 'Fehlbetrag' ?></dt>
         <dd class="dg-table__num"><strong><?= View::escape($fmt((float) $preview['result'])) ?> €</strong></dd>
@@ -180,28 +180,28 @@ $baseUrl = '/app?page=buchhaltung-jahresabschluss';
           <form method="post" action="<?= View::escape($baseUrl) ?>" onsubmit="return confirm('Abschluss <?= (int) $year ?> zurücknehmen? Die Saldenvorträge in <?= (int) $year + 1 ?> werden gelöscht.');">
             <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
             <input type="hidden" name="year" value="<?= (int) $year ?>">
-            <button type="submit" name="fiscal_year_reopen" value="1" class="dg-button">Abschluss zurücknehmen</button>
+            <button type="submit" name="fiscal_year_reopen" value="1" class="dg-button"><?= AccountingUiText::e('Abschluss zurücknehmen') ?></button>
           </form>
         <?php else : ?>
           <form method="post" action="<?= View::escape($baseUrl) ?>" onsubmit="return confirm('Geschäftsjahr <?= (int) $year ?> abschließen und Salden nach <?= (int) $year + 1 ?> übertragen?');">
             <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
             <input type="hidden" name="year" value="<?= (int) $year ?>">
-            <button type="submit" name="fiscal_year_close" value="1" class="dg-button dg-button--primary"<?= !$canClose ? ' disabled title="Checkliste nicht erfüllt"' : '' ?>>Jahr abschließen</button>
+            <button type="submit" name="fiscal_year_close" value="1" class="dg-button dg-button--primary"<?= !$canClose ? ' disabled title="Checkliste nicht erfüllt"' : '' ?>><?= AccountingUiText::e('Jahr abschließen') ?></button>
           </form>
         <?php endif; ?>
       </div>
     <?php elseif (!$isAdmin) : ?>
-      <p class="dg-muted">Nur Administratoren können den Jahresabschluss durchführen.</p>
+      <p class="dg-muted"><?= AccountingUiText::e('Nur Administratoren können den Jahresabschluss durchführen.') ?></p>
     <?php endif; ?>
   </section>
 
   <?php if ($rows !== []) : ?>
     <section class="dg-panel">
-      <h2 class="dg-subsection-title">Geschäftsjahre</h2>
+      <h2 class="dg-subsection-title"><?= AccountingUiText::e('Geschäftsjahre') ?></h2>
       <div class="dg-table-wrap">
         <table class="dg-table">
           <thead>
-            <tr><th>Jahr</th><th>Status</th><th>Abgeschlossen am</th></tr>
+            <tr><th><?= AccountingUiText::e('Jahr') ?></th><th><?= AccountingUiText::e('Status') ?></th><th><?= AccountingUiText::e('Abgeschlossen am') ?></th></tr>
           </thead>
           <tbody>
             <?php foreach ($rows as $r) : ?>

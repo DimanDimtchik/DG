@@ -6,6 +6,3061 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#. crm.accounting.0_00_leer_ausbuchung
+msgctxt "crm.accounting.0_00_leer_ausbuchung"
+msgid "0,00 — leer = Ausbuchung"
+msgstr "0,00 — leer = Ausbuchung"
+
+#. crm.accounting.0_schaetzwert_aus_netto_laufzeit
+msgctxt "crm.accounting.0_schaetzwert_aus_netto_laufzeit"
+msgid "0 = Schätzwert aus Netto/Laufzeit."
+msgstr "0 = Schätzwert aus Netto/Laufzeit."
+
+#. crm.accounting.abbrechen
+msgctxt "crm.accounting.abbrechen"
+msgid "Abbrechen"
+msgstr "Abbrechen"
+
+#. crm.accounting.abbrechen_ohne_anlegen
+msgctxt "crm.accounting.abbrechen_ohne_anlegen"
+msgid "Abbrechen ohne Anlegen"
+msgstr "Abbrechen ohne Anlegen"
+
+#. crm.accounting.abgang_buchen
+msgctxt "crm.accounting.abgang_buchen"
+msgid "Abgang buchen"
+msgstr "Abgang buchen"
+
+#. crm.accounting.abgang_verkauf_vorschau
+msgctxt "crm.accounting.abgang_verkauf_vorschau"
+msgid "Abgang / Verkauf — Vorschau"
+msgstr "Abgang / Verkauf — Vorschau"
+
+#. crm.accounting.abgangsdatum
+msgctxt "crm.accounting.abgangsdatum"
+msgid "Abgangsdatum"
+msgstr "Abgangsdatum"
+
+#. crm.accounting.abgangsdatum_2
+msgctxt "crm.accounting.abgangsdatum_2"
+msgid "Abgangsdatum *"
+msgstr "Abgangsdatum *"
+
+#. crm.accounting.abgangshinweis
+msgctxt "crm.accounting.abgangshinweis"
+msgid "Abgangshinweis"
+msgstr "Abgangshinweis"
+
+#. crm.accounting.abgelaufen_storniert_bitte_neu_anbieten_fuer_ein_neues_angebot_mit_aktue
+msgctxt "crm.accounting.abgelaufen_storniert_bitte_neu_anbieten_fuer_ein_neues_angebot_mit_aktue"
+msgid "Abgelaufen/storniert — bitte „Neu anbieten“ für ein neues Angebot mit aktuellen Preisen."
+msgstr "Abgelaufen/storniert — bitte „Neu anbieten“ für ein neues Angebot mit aktuellen Preisen."
+
+#. crm.accounting.abgeschlossen_am
+msgctxt "crm.accounting.abgeschlossen_am"
+msgid "Abgeschlossen am"
+msgstr "Abgeschlossen am"
+
+#. crm.accounting.abhaengigkeiten
+msgctxt "crm.accounting.abhaengigkeiten"
+msgid "Abhängigkeiten"
+msgstr "Abhängigkeiten"
+
+#. crm.accounting.ablehnen
+msgctxt "crm.accounting.ablehnen"
+msgid "Ablehnen"
+msgstr "Ablehnen"
+
+#. crm.accounting.abschlagsrechnung
+msgctxt "crm.accounting.abschlagsrechnung"
+msgid "Abschlagsrechnung"
+msgstr "Abschlagsrechnung"
+
+#. crm.accounting.abschluss_zuruecknehmen
+msgctxt "crm.accounting.abschluss_zuruecknehmen"
+msgid "Abschluss zurücknehmen"
+msgstr "Abschluss zurücknehmen"
+
+#. crm.accounting.abschreibung_buchen
+msgctxt "crm.accounting.abschreibung_buchen"
+msgid "Abschreibung buchen"
+msgstr "Abschreibung buchen"
+
+#. crm.accounting.abschreibung_buchen_sie_in_der_anlagenliste_abgang_verkauf_steht_weiter_
+msgctxt "crm.accounting.abschreibung_buchen_sie_in_der_anlagenliste_abgang_verkauf_steht_weiter_"
+msgid "Abschreibung buchen Sie in der Anlagenliste. Abgang/Verkauf steht weiter unten."
+msgstr "Abschreibung buchen Sie in der Anlagenliste. Abgang/Verkauf steht weiter unten."
+
+#. crm.accounting.abschreibung_vorschau
+msgctxt "crm.accounting.abschreibung_vorschau"
+msgid "Abschreibung — Vorschau"
+msgstr "Abschreibung — Vorschau"
+
+#. crm.accounting.abschreibungsmethode
+msgctxt "crm.accounting.abschreibungsmethode"
+msgid "Abschreibungsmethode *"
+msgstr "Abschreibungsmethode *"
+
+#. crm.accounting.abzug_brutto
+msgctxt "crm.accounting.abzug_brutto"
+msgid "Abzug brutto"
+msgstr "Abzug brutto"
+
+#. crm.accounting.addison_datev_kompatibel
+msgctxt "crm.accounting.addison_datev_kompatibel"
+msgid "Addison (DATEV-kompatibel)"
+msgstr "Addison (DATEV-kompatibel)"
+
+#. crm.accounting.aenderung
+msgctxt "crm.accounting.aenderung"
+msgid "Änderung %"
+msgstr "Änderung %"
+
+#. crm.accounting.afa_aufwandskonto
+msgctxt "crm.accounting.afa_aufwandskonto"
+msgid "AfA-Aufwandskonto *"
+msgstr "AfA-Aufwandskonto *"
+
+#. crm.accounting.afa_typ_optional
+msgctxt "crm.accounting.afa_typ_optional"
+msgid "AfA-Typ (optional)"
+msgstr "AfA-Typ (optional)"
+
+#. crm.accounting.agenda_csv
+msgctxt "crm.accounting.agenda_csv"
+msgid "Agenda CSV"
+msgstr "Agenda CSV"
+
+#. crm.accounting.agenda_und_addison_importieren_ueber_transfer_datev_import_assistent_in_
+msgctxt "crm.accounting.agenda_und_addison_importieren_ueber_transfer_datev_import_assistent_in_"
+msgid "Agenda und Addison importieren über Transfer → DATEV-Import-Assistent in der Kanzlei-Software."
+msgstr "Agenda und Addison importieren über Transfer → DATEV-Import-Assistent in der Kanzlei-Software."
+
+#. crm.accounting.ak_netto
+msgctxt "crm.accounting.ak_netto"
+msgid "AK netto"
+msgstr "AK netto"
+
+#. crm.accounting.aktion
+msgctxt "crm.accounting.aktion"
+msgid "Aktion"
+msgstr "Aktion"
+
+#. crm.accounting.aktiv_auswaehlbar_beim_ausstellen
+msgctxt "crm.accounting.aktiv_auswaehlbar_beim_ausstellen"
+msgid "Aktiv (auswählbar beim Ausstellen)"
+msgstr "Aktiv (auswählbar beim Ausstellen)"
+
+#. crm.accounting.aktiva
+msgctxt "crm.accounting.aktiva"
+msgid "Aktiva"
+msgstr "Aktiva"
+
+#. crm.accounting.akzentfarbe
+msgctxt "crm.accounting.akzentfarbe"
+msgid "Akzentfarbe"
+msgstr "Akzentfarbe"
+
+#. crm.accounting.alle
+msgctxt "crm.accounting.alle"
+msgid "Alle"
+msgstr "Alle"
+
+#. crm.accounting.alle_ausblenden
+msgctxt "crm.accounting.alle_ausblenden"
+msgid "Alle ausblenden"
+msgstr "Alle ausblenden"
+
+#. crm.accounting.alle_verknuepften_dokumente_inkl_stornierter_und_abgelaufener_angebote
+msgctxt "crm.accounting.alle_verknuepften_dokumente_inkl_stornierter_und_abgelaufener_angebote"
+msgid "Alle verknüpften Dokumente — inkl. stornierter und abgelaufener Angebote."
+msgstr "Alle verknüpften Dokumente — inkl. stornierter und abgelaufener Angebote."
+
+#. crm.accounting.als_ausgefuehrt_markieren
+msgctxt "crm.accounting.als_ausgefuehrt_markieren"
+msgid "Als ausgeführt markieren"
+msgstr "Als ausgeführt markieren"
+
+#. crm.accounting.als_n_a_markieren
+msgctxt "crm.accounting.als_n_a_markieren"
+msgid "Als n. a. markieren"
+msgstr "Als n. a. markieren"
+
+#. crm.accounting.anfang
+msgctxt "crm.accounting.anfang"
+msgid "Anfang"
+msgstr "Anfang"
+
+#. crm.accounting.angebot_auftrag_lieferschein_abschlags_und_schlussrechnung_nach_dem_spei
+msgctxt "crm.accounting.angebot_auftrag_lieferschein_abschlags_und_schlussrechnung_nach_dem_spei"
+msgid "Angebot, Auftrag, Lieferschein, Abschlags- und Schlussrechnung — nach dem Speichern nicht mehr änderbar."
+msgstr "Angebot, Auftrag, Lieferschein, Abschlags- und Schlussrechnung — nach dem Speichern nicht mehr änderbar."
+
+#. crm.accounting.angehaengte_dateien
+msgctxt "crm.accounting.angehaengte_dateien"
+msgid "Angehängte Dateien"
+msgstr "Angehängte Dateien"
+
+#. crm.accounting.anhaenge_pdf_bild_xml_oder_zip
+msgctxt "crm.accounting.anhaenge_pdf_bild_xml_oder_zip"
+msgid "Anhänge (PDF, Bild, XML oder ZIP)"
+msgstr "Anhänge (PDF, Bild, XML oder ZIP)"
+
+#. crm.accounting.anhaenge_zuordnen
+msgctxt "crm.accounting.anhaenge_zuordnen"
+msgid "Anhänge zuordnen"
+msgstr "Anhänge zuordnen"
+
+#. crm.accounting.anlage_anlegen
+msgctxt "crm.accounting.anlage_anlegen"
+msgid "Anlage anlegen"
+msgstr "Anlage anlegen"
+
+#. crm.accounting.anlage_bearbeiten
+msgctxt "crm.accounting.anlage_bearbeiten"
+msgid "Anlage bearbeiten"
+msgstr "Anlage bearbeiten"
+
+#. crm.accounting.anlage_nicht_gefunden
+msgctxt "crm.accounting.anlage_nicht_gefunden"
+msgid "Anlage nicht gefunden."
+msgstr "Anlage nicht gefunden."
+
+#. crm.accounting.anlagen
+msgctxt "crm.accounting.anlagen"
+msgid "Anlagen"
+msgstr "Anlagen"
+
+#. crm.accounting.anlagenbuch
+msgctxt "crm.accounting.anlagenbuch"
+msgid "Anlagenbuch"
+msgstr "Anlagenbuch"
+
+#. crm.accounting.anlagenkarte_angelegt
+msgctxt "crm.accounting.anlagenkarte_angelegt"
+msgid "Anlagenkarte angelegt."
+msgstr "Anlagenkarte angelegt."
+
+#. crm.accounting.anlagenkarte_gespeichert
+msgctxt "crm.accounting.anlagenkarte_gespeichert"
+msgid "Anlagenkarte gespeichert."
+msgstr "Anlagenkarte gespeichert."
+
+#. crm.accounting.anlagenkarten_pflegen_und_jahresabschreibung_nach_vorschau_freigeben
+msgctxt "crm.accounting.anlagenkarten_pflegen_und_jahresabschreibung_nach_vorschau_freigeben"
+msgid "Anlagenkarten pflegen und Jahresabschreibung nach Vorschau freigeben."
+msgstr "Anlagenkarten pflegen und Jahresabschreibung nach Vorschau freigeben."
+
+#. crm.accounting.anlagennummer
+msgctxt "crm.accounting.anlagennummer"
+msgid "Anlagennummer *"
+msgstr "Anlagennummer *"
+
+#. crm.accounting.anlass
+msgctxt "crm.accounting.anlass"
+msgid "Anlass"
+msgstr "Anlass"
+
+#. crm.accounting.anschaffung
+msgctxt "crm.accounting.anschaffung"
+msgid "Anschaffung"
+msgstr "Anschaffung"
+
+#. crm.accounting.anschaffungsdatum
+msgctxt "crm.accounting.anschaffungsdatum"
+msgid "Anschaffungsdatum *"
+msgstr "Anschaffungsdatum *"
+
+#. crm.accounting.anschaffungsjahr
+msgctxt "crm.accounting.anschaffungsjahr"
+msgid "Anschaffungsjahr"
+msgstr "Anschaffungsjahr"
+
+#. crm.accounting.anschaffungskosten_netto
+msgctxt "crm.accounting.anschaffungskosten_netto"
+msgid "Anschaffungskosten netto (€) *"
+msgstr "Anschaffungskosten netto (€) *"
+
+#. crm.accounting.anschaffungsrechner
+msgctxt "crm.accounting.anschaffungsrechner"
+msgid "Anschaffungsrechner"
+msgstr "Anschaffungsrechner"
+
+#. crm.accounting.anschreiben
+msgctxt "crm.accounting.anschreiben"
+msgid "Anschreiben"
+msgstr "Anschreiben"
+
+#. crm.accounting.ansicht
+msgctxt "crm.accounting.ansicht"
+msgid "Ansicht"
+msgstr "Ansicht"
+
+#. crm.accounting.anteil
+msgctxt "crm.accounting.anteil"
+msgid "Anteil"
+msgstr "Anteil"
+
+#. crm.accounting.anteil_in_fuer_das_geschaeftsjahr_des_belegdatums
+msgctxt "crm.accounting.anteil_in_fuer_das_geschaeftsjahr_des_belegdatums"
+msgid "Anteil in % für das Geschäftsjahr des Belegdatums."
+msgstr "Anteil in % für das Geschäftsjahr des Belegdatums."
+
+#. crm.accounting.anzahlung
+msgctxt "crm.accounting.anzahlung"
+msgid "Anzahlung"
+msgstr "Anzahlung"
+
+#. crm.accounting.anzahlung_ratenkauf
+msgctxt "crm.accounting.anzahlung_ratenkauf"
+msgid "Anzahlung Ratenkauf (€)"
+msgstr "Anzahlung Ratenkauf (€)"
+
+#. crm.accounting.anzahlung_vor_rechnung
+msgctxt "crm.accounting.anzahlung_vor_rechnung"
+msgid "Anzahlung vor Rechnung"
+msgstr "Anzahlung vor Rechnung"
+
+#. crm.accounting.anzahlungen
+msgctxt "crm.accounting.anzahlungen"
+msgid "Anzahlungen"
+msgstr "Anzahlungen"
+
+#. crm.accounting.anzeigen
+msgctxt "crm.accounting.anzeigen"
+msgid "Anzeigen"
+msgstr "Anzeigen"
+
+#. crm.accounting.art
+msgctxt "crm.accounting.art"
+msgid "Art"
+msgstr "Art"
+
+#. crm.accounting.artikel_leistung
+msgctxt "crm.accounting.artikel_leistung"
+msgid "Artikel / Leistung"
+msgstr "Artikel / Leistung"
+
+#. crm.accounting.artikel_oder_leistung_suchen
+msgctxt "crm.accounting.artikel_oder_leistung_suchen"
+msgid "Artikel oder Leistung suchen …"
+msgstr "Artikel oder Leistung suchen …"
+
+#. crm.accounting.artikel_optional
+msgctxt "crm.accounting.artikel_optional"
+msgid "Artikel (optional)"
+msgstr "Artikel (optional)"
+
+#. crm.accounting.artikel_suchen
+msgctxt "crm.accounting.artikel_suchen"
+msgid "Artikel suchen"
+msgstr "Artikel suchen"
+
+#. crm.accounting.artikel_verknuepfen_optional
+msgctxt "crm.accounting.artikel_verknuepfen_optional"
+msgid "Artikel verknüpfen (optional)"
+msgstr "Artikel verknüpfen (optional)"
+
+#. crm.accounting.auftragssumme
+msgctxt "crm.accounting.auftragssumme"
+msgid "Auftragssumme"
+msgstr "Auftragssumme"
+
+#. crm.accounting.aufwand
+msgctxt "crm.accounting.aufwand"
+msgid "Aufwand"
+msgstr "Aufwand"
+
+#. crm.accounting.aufwandskonto_fuer_spaetere_abschreibungsbuchungen
+msgctxt "crm.accounting.aufwandskonto_fuer_spaetere_abschreibungsbuchungen"
+msgid "Aufwandskonto für spätere Abschreibungsbuchungen."
+msgstr "Aufwandskonto für spätere Abschreibungsbuchungen."
+
+#. crm.accounting.aufwendungen
+msgctxt "crm.accounting.aufwendungen"
+msgid "Aufwendungen"
+msgstr "Aufwendungen"
+
+#. crm.accounting.ausblenden
+msgctxt "crm.accounting.ausblenden"
+msgid "Ausblenden"
+msgstr "Ausblenden"
+
+#. crm.accounting.ausgangsrechnung
+msgctxt "crm.accounting.ausgangsrechnung"
+msgid "Ausgangsrechnung"
+msgstr "Ausgangsrechnung"
+
+#. crm.accounting.ausgefuehrt
+msgctxt "crm.accounting.ausgefuehrt"
+msgid "Ausgeführt"
+msgstr "Ausgeführt"
+
+#. crm.accounting.ausgefuehrt_am
+msgctxt "crm.accounting.ausgefuehrt_am"
+msgid "Ausgeführt am"
+msgstr "Ausgeführt am"
+
+#. crm.accounting.ausstellen
+msgctxt "crm.accounting.ausstellen"
+msgid "Ausstellen"
+msgstr "Ausstellen"
+
+#. crm.accounting.auswahl_speichern_verknuepft_den_stamm_ohne_abschreibungsbuchung
+msgctxt "crm.accounting.auswahl_speichern_verknuepft_den_stamm_ohne_abschreibungsbuchung"
+msgid "Auswahl speichern verknüpft den Stamm — ohne Abschreibungsbuchung."
+msgstr "Auswahl speichern verknüpft den Stamm — ohne Abschreibungsbuchung."
+
+#. crm.accounting.automatisch_erzeugt_beim_speichern_soll_haben_mit_datev_steuerschluessel
+msgctxt "crm.accounting.automatisch_erzeugt_beim_speichern_soll_haben_mit_datev_steuerschluessel"
+msgid "Automatisch erzeugt beim Speichern — Soll = Haben, mit DATEV-Steuerschlüssel und Belegfeldern."
+msgstr "Automatisch erzeugt beim Speichern — Soll = Haben, mit DATEV-Steuerschlüssel und Belegfeldern."
+
+#. crm.accounting.automatische_nebenbuchungen_13b
+msgctxt "crm.accounting.automatische_nebenbuchungen_13b"
+msgid "Automatische Nebenbuchungen (§13b)"
+msgstr "Automatische Nebenbuchungen (§13b)"
+
+#. crm.accounting.bankabgleich
+msgctxt "crm.accounting.bankabgleich"
+msgid "Bankabgleich"
+msgstr "Bankabgleich"
+
+#. crm.accounting.bankumsatz_zugeordnet_beleg_als_bezahlt_verbucht
+msgctxt "crm.accounting.bankumsatz_zugeordnet_beleg_als_bezahlt_verbucht"
+msgid "Bankumsatz zugeordnet — Beleg als bezahlt verbucht."
+msgstr "Bankumsatz zugeordnet — Beleg als bezahlt verbucht."
+
+#. crm.accounting.barkauf_ratenkauf_leasing_und_miete_vergleichen_inkl_vereinfachter_ust_g
+msgctxt "crm.accounting.barkauf_ratenkauf_leasing_und_miete_vergleichen_inkl_vereinfachter_ust_g"
+msgid "Barkauf, Ratenkauf, Leasing und Miete vergleichen — inkl. vereinfachter USt-, GewSt- und KSt-/ESt-Wirkung aus den Firmendaten."
+msgstr "Barkauf, Ratenkauf, Leasing und Miete vergleichen — inkl. vereinfachter USt-, GewSt- und KSt-/ESt-Wirkung aus den Firmendaten."
+
+#. crm.accounting.baustein_registerkasse
+msgctxt "crm.accounting.baustein_registerkasse"
+msgid "Baustein Registerkasse"
+msgstr "Baustein Registerkasse"
+
+#. crm.accounting.bearbeiten
+msgctxt "crm.accounting.bearbeiten"
+msgid "Bearbeiten"
+msgstr "Bearbeiten"
+
+#. crm.accounting.begriff_hinzufuegen
+msgctxt "crm.accounting.begriff_hinzufuegen"
+msgid "Begriff hinzufügen …"
+msgstr "Begriff hinzufügen …"
+
+#. crm.accounting.bei_13b_werden_vorsteuer_und_umsatzsteuer_zusaetzlich_auf_die_steuerkont
+msgctxt "crm.accounting.bei_13b_werden_vorsteuer_und_umsatzsteuer_zusaetzlich_auf_die_steuerkont"
+msgid "Bei §13b werden Vorsteuer und Umsatzsteuer zusätzlich auf die Steuerkonten gebucht (Soll/Haben)."
+msgstr "Bei §13b werden Vorsteuer und Umsatzsteuer zusätzlich auf die Steuerkonten gebucht (Soll/Haben)."
+
+#. crm.accounting.beide_vorlagen_zip
+msgctxt "crm.accounting.beide_vorlagen_zip"
+msgid "Beide Vorlagen (ZIP)"
+msgstr "Beide Vorlagen (ZIP)"
+
+#. crm.accounting.beispiele
+msgctxt "crm.accounting.beispiele"
+msgid "Beispiele"
+msgstr "Beispiele"
+
+#. crm.accounting.beleg
+msgctxt "crm.accounting.beleg"
+msgid "Beleg"
+msgstr "Beleg"
+
+#. crm.accounting.beleg_anzeigen
+msgctxt "crm.accounting.beleg_anzeigen"
+msgid "Beleg anzeigen"
+msgstr "Beleg anzeigen"
+
+#. crm.accounting.beleg_bearbeiten
+msgctxt "crm.accounting.beleg_bearbeiten"
+msgid "Beleg bearbeiten"
+msgstr "Beleg bearbeiten"
+
+#. crm.accounting.beleg_gespeichert
+msgctxt "crm.accounting.beleg_gespeichert"
+msgid "Beleg gespeichert."
+msgstr "Beleg gespeichert."
+
+#. crm.accounting.beleg_nicht_gefunden
+msgctxt "crm.accounting.beleg_nicht_gefunden"
+msgid "Beleg nicht gefunden."
+msgstr "Beleg nicht gefunden."
+
+#. crm.accounting.beleg_oeffnen
+msgctxt "crm.accounting.beleg_oeffnen"
+msgid "Beleg öffnen"
+msgstr "Beleg öffnen"
+
+#. crm.accounting.beleg_speichern
+msgctxt "crm.accounting.beleg_speichern"
+msgid "Beleg speichern"
+msgstr "Beleg speichern"
+
+#. crm.accounting.belegart
+msgctxt "crm.accounting.belegart"
+msgid "Belegart"
+msgstr "Belegart"
+
+#. crm.accounting.belegart_2
+msgctxt "crm.accounting.belegart_2"
+msgid "Belegart *"
+msgstr "Belegart *"
+
+#. crm.accounting.belegart_3
+msgctxt "crm.accounting.belegart_3"
+msgid "— Belegart —"
+msgstr "— Belegart —"
+
+#. crm.accounting.belegdatei_pdf_bild_e_rechnung
+msgctxt "crm.accounting.belegdatei_pdf_bild_e_rechnung"
+msgid "Belegdatei (PDF / Bild / E-Rechnung)"
+msgstr "Belegdatei (PDF / Bild / E-Rechnung)"
+
+#. crm.accounting.belegdatum
+msgctxt "crm.accounting.belegdatum"
+msgid "Belegdatum *"
+msgstr "Belegdatum *"
+
+#. crm.accounting.belege_aus_tabelle_importieren
+msgctxt "crm.accounting.belege_aus_tabelle_importieren"
+msgid "Belege aus Tabelle importieren"
+msgstr "Belege aus Tabelle importieren"
+
+#. crm.accounting.belegfeld_1
+msgctxt "crm.accounting.belegfeld_1"
+msgid "Belegfeld 1"
+msgstr "Belegfeld 1"
+
+#. crm.accounting.belegfeld_2
+msgctxt "crm.accounting.belegfeld_2"
+msgid "Belegfeld 2"
+msgstr "Belegfeld 2"
+
+#. crm.accounting.belegkette
+msgctxt "crm.accounting.belegkette"
+msgid "Belegkette"
+msgstr "Belegkette"
+
+#. crm.accounting.belegnummer
+msgctxt "crm.accounting.belegnummer"
+msgid "Belegnummer"
+msgstr "Belegnummer"
+
+#. crm.accounting.belegnummer_pruefen
+msgctxt "crm.accounting.belegnummer_pruefen"
+msgid "Belegnummer prüfen"
+msgstr "Belegnummer prüfen"
+
+#. crm.accounting.bemessungsgrundlage
+msgctxt "crm.accounting.bemessungsgrundlage"
+msgid "Bemessungsgrundlage"
+msgstr "Bemessungsgrundlage"
+
+#. crm.accounting.berechnet_aus_kassenbuch_nicht_aenderbar
+msgctxt "crm.accounting.berechnet_aus_kassenbuch_nicht_aenderbar"
+msgid "Berechnet aus Kassenbuch — nicht änderbar"
+msgstr "Berechnet aus Kassenbuch — nicht änderbar"
+
+#. crm.accounting.bereits_abgerechnet
+msgctxt "crm.accounting.bereits_abgerechnet"
+msgid "Bereits abgerechnet"
+msgstr "Bereits abgerechnet"
+
+#. crm.accounting.berichtigung
+msgctxt "crm.accounting.berichtigung"
+msgid "Berichtigung"
+msgstr "Berichtigung"
+
+#. crm.accounting.berichtigungsanzeige_kennziffern_als_korrektur_behandeln
+msgctxt "crm.accounting.berichtigungsanzeige_kennziffern_als_korrektur_behandeln"
+msgid "Berichtigungsanzeige — Kennziffern als Korrektur behandeln."
+msgstr "Berichtigungsanzeige — Kennziffern als Korrektur behandeln."
+
+#. crm.accounting.beschreibung
+msgctxt "crm.accounting.beschreibung"
+msgid "Beschreibung"
+msgstr "Beschreibung"
+
+#. crm.accounting.besonderheiten
+msgctxt "crm.accounting.besonderheiten"
+msgid "Besonderheiten"
+msgstr "Besonderheiten"
+
+#. crm.accounting.bestand
+msgctxt "crm.accounting.bestand"
+msgid "Bestand"
+msgstr "Bestand"
+
+#. crm.accounting.bestandskonto
+msgctxt "crm.accounting.bestandskonto"
+msgid "Bestandskonto *"
+msgstr "Bestandskonto *"
+
+#. crm.accounting.betrag
+msgctxt "crm.accounting.betrag"
+msgid "Betrag"
+msgstr "Betrag"
+
+#. crm.accounting.betrag_2
+msgctxt "crm.accounting.betrag_2"
+msgid "Betrag (€) *"
+msgstr "Betrag (€) *"
+
+#. crm.accounting.betrag_brutto
+msgctxt "crm.accounting.betrag_brutto"
+msgid "Betrag (brutto)"
+msgstr "Betrag (brutto)"
+
+#. crm.accounting.betrag_brutto_2
+msgctxt "crm.accounting.betrag_brutto_2"
+msgid "Betrag brutto"
+msgstr "Betrag brutto"
+
+#. crm.accounting.betrag_elster
+msgctxt "crm.accounting.betrag_elster"
+msgid "Betrag (ELSTER)"
+msgstr "Betrag (ELSTER)"
+
+#. crm.accounting.betrag_und_gutscheincode_werden_immer_systemseitig_gedruckt_social_links
+msgctxt "crm.accounting.betrag_und_gutscheincode_werden_immer_systemseitig_gedruckt_social_links"
+msgid "Betrag und Gutscheincode werden immer systemseitig gedruckt. Social-Links kommen aus den Firmeneinstellungen (E-Mail-Layout → Social Media). QR mit Ruhezone ~8 mm."
+msgstr "Betrag und Gutscheincode werden immer systemseitig gedruckt. Social-Links kommen aus den Firmeneinstellungen (E-Mail-Layout → Social Media). QR mit Ruhezone ~8 mm."
+
+#. crm.accounting.betreff
+msgctxt "crm.accounting.betreff"
+msgid "Betreff"
+msgstr "Betreff"
+
+#. crm.accounting.bezahlt
+msgctxt "crm.accounting.bezahlt"
+msgid "Bezahlt"
+msgstr "Bezahlt"
+
+#. crm.accounting.bezeichnung
+msgctxt "crm.accounting.bezeichnung"
+msgid "Bezeichnung"
+msgstr "Bezeichnung"
+
+#. crm.accounting.bezeichnung_2
+msgctxt "crm.accounting.bezeichnung_2"
+msgid "Bezeichnung *"
+msgstr "Bezeichnung *"
+
+#. crm.accounting.bezeichnung_z_b_mehrzweck_gutschein
+msgctxt "crm.accounting.bezeichnung_z_b_mehrzweck_gutschein"
+msgid "Bezeichnung (z. B. Mehrzweck-Gutschein)"
+msgstr "Bezeichnung (z. B. Mehrzweck-Gutschein)"
+
+#. crm.accounting.bilanz
+msgctxt "crm.accounting.bilanz"
+msgid "Bilanz"
+msgstr "Bilanz"
+
+#. crm.accounting.bilanz_guv
+msgctxt "crm.accounting.bilanz_guv"
+msgid "Bilanz & GuV"
+msgstr "Bilanz & GuV"
+
+#. crm.accounting.bilanz_kapitalgesellschaft
+msgctxt "crm.accounting.bilanz_kapitalgesellschaft"
+msgid "Bilanz / Kapitalgesellschaft"
+msgstr "Bilanz / Kapitalgesellschaft"
+
+#. crm.accounting.bild_mediathek
+msgctxt "crm.accounting.bild_mediathek"
+msgid "Bild (Mediathek)"
+msgstr "Bild (Mediathek)"
+
+#. crm.accounting.bild_waehlen
+msgctxt "crm.accounting.bild_waehlen"
+msgid "Bild wählen"
+msgstr "Bild wählen"
+
+#. crm.accounting.bildzone_optional_z_b_anlass_grafik
+msgctxt "crm.accounting.bildzone_optional_z_b_anlass_grafik"
+msgid "Bildzone (optional, z. B. Anlass-Grafik)"
+msgstr "Bildzone (optional, z. B. Anlass-Grafik)"
+
+#. crm.accounting.bis
+msgctxt "crm.accounting.bis"
+msgid "Bis"
+msgstr "Bis"
+
+#. crm.accounting.bisherige_afa_cache
+msgctxt "crm.accounting.bisherige_afa_cache"
+msgid "Bisherige AfA (Cache)"
+msgstr "Bisherige AfA (Cache)"
+
+#. crm.accounting.bitte_alle_rot_markierten_punkte_beheben_bevor_sie_das_jahr_abschliessen
+msgctxt "crm.accounting.bitte_alle_rot_markierten_punkte_beheben_bevor_sie_das_jahr_abschliessen"
+msgid "Bitte alle rot markierten Punkte beheben, bevor Sie das Jahr abschließen."
+msgstr "Bitte alle rot markierten Punkte beheben, bevor Sie das Jahr abschließen."
+
+#. crm.accounting.bitte_waehlen
+msgctxt "crm.accounting.bitte_waehlen"
+msgid "— bitte wählen —"
+msgstr "— bitte wählen —"
+
+#. crm.accounting.brutto
+msgctxt "crm.accounting.brutto"
+msgid "Brutto"
+msgstr "Brutto"
+
+#. crm.accounting.bruttobetrag
+msgctxt "crm.accounting.bruttobetrag"
+msgid "Bruttobetrag *"
+msgstr "Bruttobetrag *"
+
+#. crm.accounting.buchhaltung_gutscheine
+msgctxt "crm.accounting.buchhaltung_gutscheine"
+msgid "Buchhaltung → Gutscheine"
+msgstr "Buchhaltung → Gutscheine"
+
+#. crm.accounting.buchung
+msgctxt "crm.accounting.buchung"
+msgid "Buchung"
+msgstr "Buchung"
+
+#. crm.accounting.buchung_speichern
+msgctxt "crm.accounting.buchung_speichern"
+msgid "Buchung speichern"
+msgstr "Buchung speichern"
+
+#. crm.accounting.buchung_stornieren_es_wird_eine_gegenbuchung_erzeugt_kein_loeschen
+msgctxt "crm.accounting.buchung_stornieren_es_wird_eine_gegenbuchung_erzeugt_kein_loeschen"
+msgid "Buchung stornieren? Es wird eine Gegenbuchung erzeugt (kein Löschen)."
+msgstr "Buchung stornieren? Es wird eine Gegenbuchung erzeugt (kein Löschen)."
+
+#. crm.accounting.buchungssaetze_journal
+msgctxt "crm.accounting.buchungssaetze_journal"
+msgid "Buchungssätze (Journal)"
+msgstr "Buchungssätze (Journal)"
+
+#. crm.accounting.buchungsstapel
+msgctxt "crm.accounting.buchungsstapel"
+msgid "Buchungsstapel"
+msgstr "Buchungsstapel"
+
+#. crm.accounting.buchungsstapel_exportieren
+msgctxt "crm.accounting.buchungsstapel_exportieren"
+msgid "Buchungsstapel exportieren"
+msgstr "Buchungsstapel exportieren"
+
+#. crm.accounting.buchungsstapel_im_extf_format_700_21_fuer_den_steuerberater
+msgctxt "crm.accounting.buchungsstapel_im_extf_format_700_21_fuer_den_steuerberater"
+msgid "Buchungsstapel im EXTF-Format (700/21) für den Steuerberater."
+msgstr "Buchungsstapel im EXTF-Format (700/21) für den Steuerberater."
+
+#. crm.accounting.buchungstext
+msgctxt "crm.accounting.buchungstext"
+msgid "Buchungstext"
+msgstr "Buchungstext"
+
+#. crm.accounting.buchungszeilen_erfassen_dann_erscheint_die_verteilung
+msgctxt "crm.accounting.buchungszeilen_erfassen_dann_erscheint_die_verteilung"
+msgid "Buchungszeilen erfassen, dann erscheint die Verteilung."
+msgstr "Buchungszeilen erfassen, dann erscheint die Verteilung."
+
+#. crm.accounting.bwa
+msgctxt "crm.accounting.bwa"
+msgid "BWA"
+msgstr "BWA"
+
+#. crm.accounting.camt_053_importieren
+msgctxt "crm.accounting.camt_053_importieren"
+msgid "CAMT.053 importieren"
+msgstr "CAMT.053 importieren"
+
+#. crm.accounting.camt_053_oder_mt940_importieren_und_offene_belege_automatisch_zuordnen_g
+msgctxt "crm.accounting.camt_053_oder_mt940_importieren_und_offene_belege_automatisch_zuordnen_g"
+msgid "CAMT.053 oder MT940 importieren und offene Belege automatisch zuordnen. Geisterumsätze werden nie automatisch ausgeblendet — Ausblenden oder Verknüpfen nur manuell."
+msgstr "CAMT.053 oder MT940 importieren und offene Belege automatisch zuordnen. Geisterumsätze werden nie automatisch ausgeblendet — Ausblenden oder Verknüpfen nur manuell."
+
+#. crm.accounting.charge_serie
+msgctxt "crm.accounting.charge_serie"
+msgid "Charge / Serie"
+msgstr "Charge / Serie"
+
+#. crm.accounting.code
+msgctxt "crm.accounting.code"
+msgid "Code"
+msgstr "Code"
+
+#. crm.accounting.code_oder_titel_suchen
+msgctxt "crm.accounting.code_oder_titel_suchen"
+msgid "Code oder Titel suchen …"
+msgstr "Code oder Titel suchen …"
+
+#. crm.accounting.crm_lieferantennummer_optional_nur_fuer_vorschlag
+msgctxt "crm.accounting.crm_lieferantennummer_optional_nur_fuer_vorschlag"
+msgid "CRM-Lieferantennummer (optional, nur für Vorschlag)"
+msgstr "CRM-Lieferantennummer (optional, nur für Vorschlag)"
+
+#. crm.accounting.csv_oder_excel_datei
+msgctxt "crm.accounting.csv_oder_excel_datei"
+msgid "CSV- oder Excel-Datei"
+msgstr "CSV- oder Excel-Datei"
+
+#. crm.accounting.datenbank_nicht_verbunden
+msgctxt "crm.accounting.datenbank_nicht_verbunden"
+msgid "Datenbank nicht verbunden."
+msgstr "Datenbank nicht verbunden."
+
+#. crm.accounting.datenbank_nicht_verbunden_auswertung_nicht_verfuegbar
+msgctxt "crm.accounting.datenbank_nicht_verbunden_auswertung_nicht_verfuegbar"
+msgid "Datenbank nicht verbunden — Auswertung nicht verfügbar."
+msgstr "Datenbank nicht verbunden — Auswertung nicht verfügbar."
+
+#. crm.accounting.datenbank_nicht_verbunden_jahresabschluss_nicht_verfuegbar
+msgctxt "crm.accounting.datenbank_nicht_verbunden_jahresabschluss_nicht_verfuegbar"
+msgid "Datenbank nicht verbunden — Jahresabschluss nicht verfügbar."
+msgstr "Datenbank nicht verbunden — Jahresabschluss nicht verfügbar."
+
+#. crm.accounting.datev_agenda_addison_buchungsstapel_stammdaten_und_belege
+msgctxt "crm.accounting.datev_agenda_addison_buchungsstapel_stammdaten_und_belege"
+msgid "DATEV, Agenda, Addison — Buchungsstapel, Stammdaten und Belege."
+msgstr "DATEV, Agenda, Addison — Buchungsstapel, Stammdaten und Belege."
+
+#. crm.accounting.datev_export
+msgctxt "crm.accounting.datev_export"
+msgid "DATEV-Export"
+msgstr "DATEV-Export"
+
+#. crm.accounting.datev_extf_700_21
+msgctxt "crm.accounting.datev_extf_700_21"
+msgid "DATEV EXTF (700/21)"
+msgstr "DATEV EXTF (700/21)"
+
+#. crm.accounting.datum
+msgctxt "crm.accounting.datum"
+msgid "Datum"
+msgstr "Datum"
+
+#. crm.accounting.days_overdue
+msgctxt "crm.accounting.days_overdue"
+msgid "{count} T. überf."
+msgstr "{count} T. überf."
+
+#. crm.accounting.deckkraft_hintergrundbild
+msgctxt "crm.accounting.deckkraft_hintergrundbild"
+msgid "Deckkraft Hintergrundbild"
+msgstr "Deckkraft Hintergrundbild"
+
+#. crm.accounting.dienstleistungen_nur_einnahmen_auftrag_angebot
+msgctxt "crm.accounting.dienstleistungen_nur_einnahmen_auftrag_angebot"
+msgid "Dienstleistungen — nur Einnahmen (Auftrag/Angebot)."
+msgstr "Dienstleistungen — nur Einnahmen (Auftrag/Angebot)."
+
+#. crm.accounting.diese_ueberweisung_wirklich_loeschen
+msgctxt "crm.accounting.diese_ueberweisung_wirklich_loeschen"
+msgid "Diese Überweisung wirklich löschen?"
+msgstr "Diese Überweisung wirklich löschen?"
+
+#. crm.accounting.diesen_flyer_vorlegen_die_gutscheinnummer_steht_auf_dem_druck
+msgctxt "crm.accounting.diesen_flyer_vorlegen_die_gutscheinnummer_steht_auf_dem_druck"
+msgid "diesen Flyer vorlegen — die Gutscheinnummer steht auf dem Druck."
+msgstr "diesen Flyer vorlegen — die Gutscheinnummer steht auf dem Druck."
+
+#. crm.accounting.differenz
+msgctxt "crm.accounting.differenz"
+msgid "Differenz"
+msgstr "Differenz"
+
+#. crm.accounting.differenz_guv
+msgctxt "crm.accounting.differenz_guv"
+msgid "Differenz GuV"
+msgstr "Differenz GuV"
+
+#. crm.accounting.diy_assistent
+msgctxt "crm.accounting.diy_assistent"
+msgid "DIY-Assistent"
+msgstr "DIY-Assistent"
+
+#. crm.accounting.diy_modus
+msgctxt "crm.accounting.diy_modus"
+msgid "DIY-Modus"
+msgstr "DIY-Modus"
+
+#. crm.accounting.doch_als_entwurf
+msgctxt "crm.accounting.doch_als_entwurf"
+msgid "Doch als Entwurf"
+msgstr "Doch als Entwurf"
+
+#. crm.accounting.dokument
+msgctxt "crm.accounting.dokument"
+msgid "Dokument"
+msgstr "Dokument"
+
+#. crm.accounting.dokumentart
+msgctxt "crm.accounting.dokumentart"
+msgid "Dokumentart"
+msgstr "Dokumentart"
+
+#. crm.accounting.dokumente_zeichnungen
+msgctxt "crm.accounting.dokumente_zeichnungen"
+msgid "Dokumente / Zeichnungen"
+msgstr "Dokumente / Zeichnungen"
+
+#. crm.accounting.dokumentstatus
+msgctxt "crm.accounting.dokumentstatus"
+msgid "Dokumentstatus"
+msgstr "Dokumentstatus"
+
+#. crm.accounting.drucken_pdf
+msgctxt "crm.accounting.drucken_pdf"
+msgid "Drucken / PDF"
+msgstr "Drucken / PDF"
+
+#. crm.accounting.e_mail_senden
+msgctxt "crm.accounting.e_mail_senden"
+msgid "E-Mail senden"
+msgstr "E-Mail senden"
+
+#. crm.accounting.eigene_website
+msgctxt "crm.accounting.eigene_website"
+msgid "Eigene Website"
+msgstr "Eigene Website"
+
+#. crm.accounting.eigene_website_in_der_auswahl_anbieten
+msgctxt "crm.accounting.eigene_website_in_der_auswahl_anbieten"
+msgid "Eigene Website in der Auswahl anbieten"
+msgstr "Eigene Website in der Auswahl anbieten"
+
+#. crm.accounting.ein_ausgaenge_aus_dem_postfach_die_an_diesen_beleg_gehaengt_sind_belegke
+msgctxt "crm.accounting.ein_ausgaenge_aus_dem_postfach_die_an_diesen_beleg_gehaengt_sind_belegke"
+msgid "Ein-/Ausgänge aus dem Postfach, die an diesen Beleg gehängt sind (Belegkette / Prüfnachweis)."
+msgstr "Ein-/Ausgänge aus dem Postfach, die an diesen Beleg gehängt sind (Belegkette / Prüfnachweis)."
+
+#. crm.accounting.eingangsrechnung
+msgctxt "crm.accounting.eingangsrechnung"
+msgid "Eingangsrechnung"
+msgstr "Eingangsrechnung"
+
+#. crm.accounting.einheit
+msgctxt "crm.accounting.einheit"
+msgid "Einheit"
+msgstr "Einheit"
+
+#. crm.accounting.einloesung
+msgctxt "crm.accounting.einloesung"
+msgid "Einlösung"
+msgstr "Einlösung"
+
+#. crm.accounting.einloesung_2
+msgctxt "crm.accounting.einloesung_2"
+msgid "Einlösung:"
+msgstr "Einlösung:"
+
+#. crm.accounting.einordnung
+msgctxt "crm.accounting.einordnung"
+msgid "Einordnung"
+msgstr "Einordnung"
+
+#. crm.accounting.einstellungen_datenbank
+msgctxt "crm.accounting.einstellungen_datenbank"
+msgid "Einstellungen → Datenbank"
+msgstr "Einstellungen → Datenbank"
+
+#. crm.accounting.einstellungen_e_mail
+msgctxt "crm.accounting.einstellungen_e_mail"
+msgid "Einstellungen → E-Mail"
+msgstr "Einstellungen → E-Mail"
+
+#. crm.accounting.einstellungen_elster_eric
+msgctxt "crm.accounting.einstellungen_elster_eric"
+msgid "Einstellungen → ELSTER / ERiC"
+msgstr "Einstellungen → ELSTER / ERiC"
+
+#. crm.accounting.einstellungen_kontenrahmen
+msgctxt "crm.accounting.einstellungen_kontenrahmen"
+msgid "Einstellungen → Kontenrahmen"
+msgstr "Einstellungen → Kontenrahmen"
+
+#. crm.accounting.einstellungen_steuerkanzlei
+msgctxt "crm.accounting.einstellungen_steuerkanzlei"
+msgid "Einstellungen → Steuerkanzlei"
+msgstr "Einstellungen → Steuerkanzlei"
+
+#. crm.accounting.einstellungen_zahlungsbedingungen
+msgctxt "crm.accounting.einstellungen_zahlungsbedingungen"
+msgid "Einstellungen → Zahlungsbedingungen"
+msgstr "Einstellungen → Zahlungsbedingungen"
+
+#. crm.accounting.einzelpreis
+msgctxt "crm.accounting.einzelpreis"
+msgid "Einzelpreis"
+msgstr "Einzelpreis"
+
+#. crm.accounting.einzelpreis_brutto
+msgctxt "crm.accounting.einzelpreis_brutto"
+msgid "Einzelpreis brutto"
+msgstr "Einzelpreis brutto"
+
+#. crm.accounting.elster_csv
+msgctxt "crm.accounting.elster_csv"
+msgid "ELSTER-CSV"
+msgstr "ELSTER-CSV"
+
+#. crm.accounting.elster_oeffnen
+msgctxt "crm.accounting.elster_oeffnen"
+msgid "ELSTER öffnen"
+msgstr "ELSTER öffnen"
+
+#. crm.accounting.empfaenger
+msgctxt "crm.accounting.empfaenger"
+msgid "Empfänger"
+msgstr "Empfänger"
+
+#. crm.accounting.empfaenger_2
+msgctxt "crm.accounting.empfaenger_2"
+msgid "Empfänger *"
+msgstr "Empfänger *"
+
+#. crm.accounting.entfernen
+msgctxt "crm.accounting.entfernen"
+msgid "Entfernen"
+msgstr "Entfernen"
+
+#. crm.accounting.erhalten
+msgctxt "crm.accounting.erhalten"
+msgid "Erhalten"
+msgstr "Erhalten"
+
+#. crm.accounting.erloes_gegenkonto_bank_kasse
+msgctxt "crm.accounting.erloes_gegenkonto_bank_kasse"
+msgid "Erlös-Gegenkonto (Bank/Kasse)"
+msgstr "Erlös-Gegenkonto (Bank/Kasse)"
+
+#. crm.accounting.erneut_auslesen
+msgctxt "crm.accounting.erneut_auslesen"
+msgid "Erneut auslesen"
+msgstr "Erneut auslesen"
+
+#. crm.accounting.erscheint_auf_rechnung_pdf_und_in_der_e_mail_vor_der_positionstabelle
+msgctxt "crm.accounting.erscheint_auf_rechnung_pdf_und_in_der_e_mail_vor_der_positionstabelle"
+msgid "Erscheint auf Rechnung, PDF und in der E-Mail vor der Positionstabelle."
+msgstr "Erscheint auf Rechnung, PDF und in der E-Mail vor der Positionstabelle."
+
+#. crm.accounting.ertraege
+msgctxt "crm.accounting.ertraege"
+msgid "Erträge"
+msgstr "Erträge"
+
+#. crm.accounting.erwartete_anzahlung
+msgctxt "crm.accounting.erwartete_anzahlung"
+msgid "Erwartete Anzahlung"
+msgstr "Erwartete Anzahlung"
+
+#. crm.accounting.euer_csv
+msgctxt "crm.accounting.euer_csv"
+msgid "EÜR-CSV"
+msgstr "EÜR-CSV"
+
+#. crm.accounting.euer_csv_fuer_elster
+msgctxt "crm.accounting.euer_csv_fuer_elster"
+msgid "EÜR-CSV für ELSTER"
+msgstr "EÜR-CSV für ELSTER"
+
+#. crm.accounting.faellig
+msgctxt "crm.accounting.faellig"
+msgid "Fällig"
+msgstr "Fällig"
+
+#. crm.accounting.faelligkeitsdatum
+msgctxt "crm.accounting.faelligkeitsdatum"
+msgid "Fälligkeitsdatum"
+msgstr "Fälligkeitsdatum"
+
+#. crm.accounting.farbe
+msgctxt "crm.accounting.farbe"
+msgid "Farbe"
+msgstr "Farbe"
+
+#. crm.accounting.fehlt
+msgctxt "crm.accounting.fehlt"
+msgid "Fehlt"
+msgstr "Fehlt"
+
+#. crm.accounting.fibu_vorlage
+msgctxt "crm.accounting.fibu_vorlage"
+msgid "FiBu-Vorlage"
+msgstr "FiBu-Vorlage"
+
+#. crm.accounting.filtern
+msgctxt "crm.accounting.filtern"
+msgid "Filtern"
+msgstr "Filtern"
+
+#. crm.accounting.firmendaten_steuerliche_sonderfaelle
+msgctxt "crm.accounting.firmendaten_steuerliche_sonderfaelle"
+msgid "Firmendaten → Steuerliche Sonderfälle"
+msgstr "Firmendaten → Steuerliche Sonderfälle"
+
+#. crm.accounting.firmendaten_steuersaetze
+msgctxt "crm.accounting.firmendaten_steuersaetze"
+msgid "Firmendaten & Steuersätze"
+msgstr "Firmendaten & Steuersätze"
+
+#. crm.accounting.firmeneinstellung
+msgctxt "crm.accounting.firmeneinstellung"
+msgid "Firmeneinstellung"
+msgstr "Firmeneinstellung"
+
+#. crm.accounting.firmenlogo_anzeigen
+msgctxt "crm.accounting.firmenlogo_anzeigen"
+msgid "Firmenlogo anzeigen"
+msgstr "Firmenlogo anzeigen"
+
+#. crm.accounting.flash.attachments_matched
+msgctxt "crm.accounting.flash.attachments_matched"
+msgid "Anhänge: {matched} zugeordnet, {missed} ohne passende Belegnummer."
+msgstr "Anhänge: {matched} zugeordnet, {missed} ohne passende Belegnummer."
+
+#. crm.accounting.flash.follow_up
+msgctxt "crm.accounting.flash.follow_up"
+msgid "Folgebeleg: {kind}"
+msgstr "Folgebeleg: {kind}"
+
+#. crm.accounting.flash.upload_named
+msgctxt "crm.accounting.flash.upload_named"
+msgid "Upload von „{name}“ fehlgeschlagen."
+msgstr "Upload von „{name}“ fehlgeschlagen."
+
+#. crm.accounting.flash.voucher_not_saved
+msgctxt "crm.accounting.flash.voucher_not_saved"
+msgid "Beleg nicht gespeichert: {error}"
+msgstr "Beleg nicht gespeichert: {error}"
+
+#. crm.accounting.flash.voucher_saved
+msgctxt "crm.accounting.flash.voucher_saved"
+msgid "Beleg gespeichert."
+msgstr "Beleg gespeichert."
+
+#. crm.accounting.flyer
+msgctxt "crm.accounting.flyer"
+msgid "Flyer"
+msgstr "Flyer"
+
+#. crm.accounting.flyer_mit_nummer_drucken
+msgctxt "crm.accounting.flyer_mit_nummer_drucken"
+msgid "Flyer mit Nummer drucken"
+msgstr "Flyer mit Nummer drucken"
+
+#. crm.accounting.flyer_vorlage
+msgctxt "crm.accounting.flyer_vorlage"
+msgid "Flyer-Vorlage"
+msgstr "Flyer-Vorlage"
+
+#. crm.accounting.flyer_vorlagen
+msgctxt "crm.accounting.flyer_vorlagen"
+msgid "Flyer-Vorlagen"
+msgstr "Flyer-Vorlagen"
+
+#. crm.accounting.folgebeleg_erstellen
+msgctxt "crm.accounting.folgebeleg_erstellen"
+msgid "Folgebeleg erstellen"
+msgstr "Folgebeleg erstellen"
+
+#. crm.accounting.forderungen
+msgctxt "crm.accounting.forderungen"
+msgid "Forderungen"
+msgstr "Forderungen"
+
+#. crm.accounting.forderungen_2
+msgctxt "crm.accounting.forderungen_2"
+msgid "Forderungen:"
+msgstr "Forderungen:"
+
+#. crm.accounting.forderungen_und_verbindlichkeiten_inkl_anzahlungen_auf_angebot_ab_datev_
+msgctxt "crm.accounting.forderungen_und_verbindlichkeiten_inkl_anzahlungen_auf_angebot_ab_datev_"
+msgid "Forderungen und Verbindlichkeiten inkl. Anzahlungen auf Angebot/AB — DATEV-konform bei verknüpftem Kontakt."
+msgstr "Forderungen und Verbindlichkeiten inkl. Anzahlungen auf Angebot/AB — DATEV-konform bei verknüpftem Kontakt."
+
+#. crm.accounting.format
+msgctxt "crm.accounting.format"
+msgid "Format"
+msgstr "Format"
+
+#. crm.accounting.formular_flyer_nicht_der_terminkalender_qr_beim_druck_erscheint_die_neu_
+msgctxt "crm.accounting.formular_flyer_nicht_der_terminkalender_qr_beim_druck_erscheint_die_neu_"
+msgid "Formular-Flyer (nicht der Terminkalender-QR). Beim Druck erscheint die neu vergebene Gutscheinnummer."
+msgstr "Formular-Flyer (nicht der Terminkalender-QR). Beim Druck erscheint die neu vergebene Gutscheinnummer."
+
+#. crm.accounting.fotovorlage_drucken
+msgctxt "crm.accounting.fotovorlage_drucken"
+msgid "Fotovorlage drucken"
+msgstr "Fotovorlage drucken"
+
+#. crm.accounting.freie_journalbuchungen_ohne_beleg_soll_und_haben_muessen_ausgeglichen_se
+msgctxt "crm.accounting.freie_journalbuchungen_ohne_beleg_soll_und_haben_muessen_ausgeglichen_se"
+msgid "Freie Journalbuchungen ohne Beleg — Soll und Haben müssen ausgeglichen sein."
+msgstr "Freie Journalbuchungen ohne Beleg — Soll und Haben müssen ausgeglichen sein."
+
+#. crm.accounting.freier_buchungstext_fuer_den_konkreten_vorgang_auf_dem_beleg_nicht_die_k
+msgctxt "crm.accounting.freier_buchungstext_fuer_den_konkreten_vorgang_auf_dem_beleg_nicht_die_k"
+msgid "Freier Buchungstext für den konkreten Vorgang auf dem Beleg, nicht die Kontenbezeichnung. Beispiel: „Tankbeleg 03/2026“ oder „Büromaterial Müller“."
+msgstr "Freier Buchungstext für den konkreten Vorgang auf dem Beleg, nicht die Kontenbezeichnung. Beispiel: „Tankbeleg 03/2026“ oder „Büromaterial Müller“."
+
+#. crm.accounting.freigaben_uebernehmen
+msgctxt "crm.accounting.freigaben_uebernehmen"
+msgid "Freigaben übernehmen"
+msgstr "Freigaben übernehmen"
+
+#. crm.accounting.fusszeile_einloesen_hinweis
+msgctxt "crm.accounting.fusszeile_einloesen_hinweis"
+msgid "Fußzeile (Einlösen-Hinweis)"
+msgstr "Fußzeile (Einlösen-Hinweis)"
+
+#. crm.accounting.ganzes_jahr
+msgctxt "crm.accounting.ganzes_jahr"
+msgid "Ganzes Jahr"
+msgstr "Ganzes Jahr"
+
+#. crm.accounting.gebaeude_bis_50_jahre_it_typisch_1_jahr
+msgctxt "crm.accounting.gebaeude_bis_50_jahre_it_typisch_1_jahr"
+msgid "Gebäude bis 50 Jahre; IT typisch 1 Jahr."
+msgstr "Gebäude bis 50 Jahre; IT typisch 1 Jahr."
+
+#. crm.accounting.geben_sie_eine_kontonummer_ein_oder_suchen_sie_nach_einem_kontonamen_um_
+msgctxt "crm.accounting.geben_sie_eine_kontonummer_ein_oder_suchen_sie_nach_einem_kontonamen_um_"
+msgid "Geben Sie eine Kontonummer ein oder suchen Sie nach einem Kontonamen, um Hinweise anzuzeigen."
+msgstr "Geben Sie eine Kontonummer ein oder suchen Sie nach einem Kontonamen, um Hinweise anzuzeigen."
+
+#. crm.accounting.gebucht
+msgctxt "crm.accounting.gebucht"
+msgid "Gebucht"
+msgstr "Gebucht"
+
+#. crm.accounting.gegenkonto
+msgctxt "crm.accounting.gegenkonto"
+msgid "Gegenkonto"
+msgstr "Gegenkonto"
+
+#. crm.accounting.gegenseite
+msgctxt "crm.accounting.gegenseite"
+msgid "Gegenseite"
+msgstr "Gegenseite"
+
+#. crm.accounting.gegenstandsbereich_anlagetyp
+msgctxt "crm.accounting.gegenstandsbereich_anlagetyp"
+msgid "Gegenstandsbereich (Anlagetyp)"
+msgstr "Gegenstandsbereich (Anlagetyp)"
+
+#. crm.accounting.gegenstelle
+msgctxt "crm.accounting.gegenstelle"
+msgid "Gegenstelle"
+msgstr "Gegenstelle"
+
+#. crm.accounting.geprueft
+msgctxt "crm.accounting.geprueft"
+msgid "Geprüft"
+msgstr "Geprüft"
+
+#. crm.accounting.geprueft_2
+msgctxt "crm.accounting.geprueft_2"
+msgid "geprüft"
+msgstr "geprüft"
+
+#. crm.accounting.geraet_preset
+msgctxt "crm.accounting.geraet_preset"
+msgid "Gerät / Preset"
+msgstr "Gerät / Preset"
+
+#. crm.accounting.geschaeftsjahr
+msgctxt "crm.accounting.geschaeftsjahr"
+msgid "Geschäftsjahr"
+msgstr "Geschäftsjahr"
+
+#. crm.accounting.geschaeftsjahr_abschreibung
+msgctxt "crm.accounting.geschaeftsjahr_abschreibung"
+msgid "Geschäftsjahr Abschreibung"
+msgstr "Geschäftsjahr Abschreibung"
+
+#. crm.accounting.geschaeftsjahre
+msgctxt "crm.accounting.geschaeftsjahre"
+msgid "Geschäftsjahre"
+msgstr "Geschäftsjahre"
+
+#. crm.accounting.geschenk_gutschein
+msgctxt "crm.accounting.geschenk_gutschein"
+msgid "Geschenk-Gutschein"
+msgstr "Geschenk-Gutschein"
+
+#. crm.accounting.geschenkgutscheine_mit_code_und_restwert_auf_rechnungen_einnahmen_unter_
+msgctxt "crm.accounting.geschenkgutscheine_mit_code_und_restwert_auf_rechnungen_einnahmen_unter_"
+msgid "Geschenkgutscheine mit Code und Restwert. Auf Rechnungen (Einnahmen) unter den Positionen einlösen."
+msgstr "Geschenkgutscheine mit Code und Restwert. Auf Rechnungen (Einnahmen) unter den Positionen einlösen."
+
+#. crm.accounting.gesetzliche_hinweise_vorlagen
+msgctxt "crm.accounting.gesetzliche_hinweise_vorlagen"
+msgid "Gesetzliche Hinweise (Vorlagen)"
+msgstr "Gesetzliche Hinweise (Vorlagen)"
+
+#. crm.accounting.gespeicherte_datei_noch_einmal_analysieren_z_b_nach_install_import
+msgctxt "crm.accounting.gespeicherte_datei_noch_einmal_analysieren_z_b_nach_install_import"
+msgid "Gespeicherte Datei noch einmal analysieren (z. B. nach Install-Import)."
+msgstr "Gespeicherte Datei noch einmal analysieren (z. B. nach Install-Import)."
+
+#. crm.accounting.gespeicherte_dateien
+msgctxt "crm.accounting.gespeicherte_dateien"
+msgid "Gespeicherte Dateien"
+msgstr "Gespeicherte Dateien"
+
+#. crm.accounting.gewinn_und_verlustrechnung
+msgctxt "crm.accounting.gewinn_und_verlustrechnung"
+msgid "Gewinn- und Verlustrechnung"
+msgstr "Gewinn- und Verlustrechnung"
+
+#. crm.accounting.gezaehlter_bestand
+msgctxt "crm.accounting.gezaehlter_bestand"
+msgid "Gezählter Bestand"
+msgstr "Gezählter Bestand"
+
+#. crm.accounting.girocode_in_der_banking_app_scannen
+msgctxt "crm.accounting.girocode_in_der_banking_app_scannen"
+msgid "GiroCode — in der Banking-App scannen."
+msgstr "GiroCode — in der Banking-App scannen."
+
+#. crm.accounting.girocode_qr_code
+msgctxt "crm.accounting.girocode_qr_code"
+msgid "GiroCode / QR-Code"
+msgstr "GiroCode / QR-Code"
+
+#. crm.accounting.gobd_prueferexport
+msgctxt "crm.accounting.gobd_prueferexport"
+msgid "GoBD-Prüferexport"
+msgstr "GoBD-Prüferexport"
+
+#. crm.accounting.gobd_prueferexport_zip
+msgctxt "crm.accounting.gobd_prueferexport_zip"
+msgid "GoBD-Prüferexport (ZIP)"
+msgstr "GoBD-Prüferexport (ZIP)"
+
+#. crm.accounting.grund
+msgctxt "crm.accounting.grund"
+msgid "Grund"
+msgstr "Grund"
+
+#. crm.accounting.grund_n_a_optional
+msgctxt "crm.accounting.grund_n_a_optional"
+msgid "Grund n. a. (optional)"
+msgstr "Grund n. a. (optional)"
+
+#. crm.accounting.gueltig_bis
+msgctxt "crm.accounting.gueltig_bis"
+msgid "Gültig bis"
+msgstr "Gültig bis"
+
+#. crm.accounting.gutschein
+msgctxt "crm.accounting.gutschein"
+msgid "Gutschein"
+msgstr "Gutschein"
+
+#. crm.accounting.gutschein_abzug_gesamt
+msgctxt "crm.accounting.gutschein_abzug_gesamt"
+msgid "Gutschein-Abzug gesamt:"
+msgstr "Gutschein-Abzug gesamt:"
+
+#. crm.accounting.gutschein_anlegen
+msgctxt "crm.accounting.gutschein_anlegen"
+msgid "Gutschein anlegen"
+msgstr "Gutschein anlegen"
+
+#. crm.accounting.gutschein_ausgestellt
+msgctxt "crm.accounting.gutschein_ausgestellt"
+msgid "Gutschein ausgestellt."
+msgstr "Gutschein ausgestellt."
+
+#. crm.accounting.gutschein_ausstellen
+msgctxt "crm.accounting.gutschein_ausstellen"
+msgid "Gutschein ausstellen"
+msgstr "Gutschein ausstellen"
+
+#. crm.accounting.gutschein_bezeichnung
+msgctxt "crm.accounting.gutschein_bezeichnung"
+msgid "Gutschein / Bezeichnung"
+msgstr "Gutschein / Bezeichnung"
+
+#. crm.accounting.gutschein_flyer
+msgctxt "crm.accounting.gutschein_flyer"
+msgid "Gutschein-Flyer"
+msgstr "Gutschein-Flyer"
+
+#. crm.accounting.gutschein_formular_flyer_a6_a5_a4_format_hintergrund_texte_qr_und_handsc
+msgctxt "crm.accounting.gutschein_formular_flyer_a6_a5_a4_format_hintergrund_texte_qr_und_handsc"
+msgid "Gutschein-Formular-Flyer (A6/A5/A4) — Format, Hintergrund, Texte, QR und Handschrift-Zone. Betrag und Code kommen immer vom ausgestellten Gutschein."
+msgstr "Gutschein-Formular-Flyer (A6/A5/A4) — Format, Hintergrund, Texte, QR und Handschrift-Zone. Betrag und Code kommen immer vom ausgestellten Gutschein."
+
+#. crm.accounting.gutschein_hinzufuegen
+msgctxt "crm.accounting.gutschein_hinzufuegen"
+msgid "Gutschein hinzufügen"
+msgstr "Gutschein hinzufügen"
+
+#. crm.accounting.gutschein_nicht_gefunden
+msgctxt "crm.accounting.gutschein_nicht_gefunden"
+msgid "Gutschein nicht gefunden."
+msgstr "Gutschein nicht gefunden."
+
+#. crm.accounting.gutschein_storniert
+msgctxt "crm.accounting.gutschein_storniert"
+msgid "Gutschein storniert."
+msgstr "Gutschein storniert."
+
+#. crm.accounting.gutschein_zeile_hinzufuegen
+msgctxt "crm.accounting.gutschein_zeile_hinzufuegen"
+msgid "Gutschein-Zeile hinzufügen"
+msgstr "Gutschein-Zeile hinzufügen"
+
+#. crm.accounting.gutscheine
+msgctxt "crm.accounting.gutscheine"
+msgid "Gutscheine"
+msgstr "Gutscheine"
+
+#. crm.accounting.gutscheine_einloesen
+msgctxt "crm.accounting.gutscheine_einloesen"
+msgid "Gutscheine einlösen"
+msgstr "Gutscheine einlösen"
+
+#. crm.accounting.guv
+msgctxt "crm.accounting.guv"
+msgid "GuV"
+msgstr "GuV"
+
+#. crm.accounting.guv_konto_restbuchwert_differenz
+msgctxt "crm.accounting.guv_konto_restbuchwert_differenz"
+msgid "GuV-Konto (Restbuchwert/Differenz)"
+msgstr "GuV-Konto (Restbuchwert/Differenz)"
+
+#. crm.accounting.guv_pruefen
+msgctxt "crm.accounting.guv_pruefen"
+msgid "GuV prüfen"
+msgstr "GuV prüfen"
+
+#. crm.accounting.haben
+msgctxt "crm.accounting.haben"
+msgid "Haben"
+msgstr "Haben"
+
+#. crm.accounting.haben_oft_keinen_festpreis_0_00_summe_oder_einzelpreis_manuell_setzen
+msgctxt "crm.accounting.haben_oft_keinen_festpreis_0_00_summe_oder_einzelpreis_manuell_setzen"
+msgid "haben oft keinen Festpreis (0,00 €) — Summe oder Einzelpreis manuell setzen."
+msgstr "haben oft keinen Festpreis (0,00 €) — Summe oder Einzelpreis manuell setzen."
+
+#. crm.accounting.handschrift_fusszeile
+msgctxt "crm.accounting.handschrift_fusszeile"
+msgid "Handschrift & Fußzeile"
+msgstr "Handschrift & Fußzeile"
+
+#. crm.accounting.handschrift_zone_leer_zum_beschreiben
+msgctxt "crm.accounting.handschrift_zone_leer_zum_beschreiben"
+msgid "Handschrift-Zone (leer zum Beschreiben)"
+msgstr "Handschrift-Zone (leer zum Beschreiben)"
+
+#. crm.accounting.herkunft
+msgctxt "crm.accounting.herkunft"
+msgid "Herkunft"
+msgstr "Herkunft"
+
+#. crm.accounting.herkunftsbeleg
+msgctxt "crm.accounting.herkunftsbeleg"
+msgid "Herkunftsbeleg"
+msgstr "Herkunftsbeleg"
+
+#. crm.accounting.herunterladen
+msgctxt "crm.accounting.herunterladen"
+msgid "Herunterladen"
+msgstr "Herunterladen"
+
+#. crm.accounting.hintergrund
+msgctxt "crm.accounting.hintergrund"
+msgid "Hintergrund"
+msgstr "Hintergrund"
+
+#. crm.accounting.hintergrund_waehlen
+msgctxt "crm.accounting.hintergrund_waehlen"
+msgid "Hintergrund wählen"
+msgstr "Hintergrund wählen"
+
+#. crm.accounting.hintergrundbild
+msgctxt "crm.accounting.hintergrundbild"
+msgid "Hintergrundbild"
+msgstr "Hintergrundbild"
+
+#. crm.accounting.hintergrundfarbe
+msgctxt "crm.accounting.hintergrundfarbe"
+msgid "Hintergrundfarbe"
+msgstr "Hintergrundfarbe"
+
+#. crm.accounting.hinweis
+msgctxt "crm.accounting.hinweis"
+msgid "Hinweis"
+msgstr "Hinweis"
+
+#. crm.accounting.hinweis_optional
+msgctxt "crm.accounting.hinweis_optional"
+msgid "Hinweis (optional)"
+msgstr "Hinweis (optional)"
+
+#. crm.accounting.hinweise
+msgctxt "crm.accounting.hinweise"
+msgid "Hinweise"
+msgstr "Hinweise"
+
+#. crm.accounting.hinzufuegen
+msgctxt "crm.accounting.hinzufuegen"
+msgid "Hinzufügen"
+msgstr "Hinzufügen"
+
+#. crm.accounting.ignorieren
+msgctxt "crm.accounting.ignorieren"
+msgid "Ignorieren"
+msgstr "Ignorieren"
+
+#. crm.accounting.importieren_abgleichen
+msgctxt "crm.accounting.importieren_abgleichen"
+msgid "Importieren & abgleichen"
+msgstr "Importieren & abgleichen"
+
+#. crm.accounting.in_den_einstellungen_pflegen
+msgctxt "crm.accounting.in_den_einstellungen_pflegen"
+msgid "In den Einstellungen pflegen"
+msgstr "In den Einstellungen pflegen"
+
+#. crm.accounting.interne_notizen
+msgctxt "crm.accounting.interne_notizen"
+msgid "Interne Notizen"
+msgstr "Interne Notizen"
+
+#. crm.accounting.ist
+msgctxt "crm.accounting.ist"
+msgid "Ist"
+msgstr "Ist"
+
+#. crm.accounting.jahr
+msgctxt "crm.accounting.jahr"
+msgid "Jahr"
+msgstr "Jahr"
+
+#. crm.accounting.jahr_abschliessen
+msgctxt "crm.accounting.jahr_abschliessen"
+msgid "Jahr abschließen"
+msgstr "Jahr abschließen"
+
+#. crm.accounting.jahr_gesperrt
+msgctxt "crm.accounting.jahr_gesperrt"
+msgid "Jahr gesperrt"
+msgstr "Jahr gesperrt"
+
+#. crm.accounting.jahresabschluss
+msgctxt "crm.accounting.jahresabschluss"
+msgid "Jahresabschluss"
+msgstr "Jahresabschluss"
+
+#. crm.accounting.jahresabschluss_assistent
+msgctxt "crm.accounting.jahresabschluss_assistent"
+msgid "Jahresabschluss-Assistent"
+msgstr "Jahresabschluss-Assistent"
+
+#. crm.accounting.jahresueberschuss_fehlbetrag
+msgctxt "crm.accounting.jahresueberschuss_fehlbetrag"
+msgid "Jahresüberschuss / -fehlbetrag"
+msgstr "Jahresüberschuss / -fehlbetrag"
+
+#. crm.accounting.jahresuebersicht_nettobelastung
+msgctxt "crm.accounting.jahresuebersicht_nettobelastung"
+msgid "Jahresübersicht (Nettobelastung)"
+msgstr "Jahresübersicht (Nettobelastung)"
+
+#. crm.accounting.kasse
+msgctxt "crm.accounting.kasse"
+msgid "Kasse"
+msgstr "Kasse"
+
+#. crm.accounting.kasse_bei_bar
+msgctxt "crm.accounting.kasse_bei_bar"
+msgid "Kasse (bei Bar)"
+msgstr "Kasse (bei Bar)"
+
+#. crm.accounting.kassenbuch
+msgctxt "crm.accounting.kassenbuch"
+msgid "Kassenbuch"
+msgstr "Kassenbuch"
+
+#. crm.accounting.katalog_vorschlaege
+msgctxt "crm.accounting.katalog_vorschlaege"
+msgid "Katalog-Vorschläge"
+msgstr "Katalog-Vorschläge"
+
+#. crm.accounting.kategorie
+msgctxt "crm.accounting.kategorie"
+msgid "Kategorie"
+msgstr "Kategorie"
+
+#. crm.accounting.kein_bild_gewaehlt
+msgctxt "crm.accounting.kein_bild_gewaehlt"
+msgid "Kein Bild gewählt"
+msgstr "Kein Bild gewählt"
+
+#. crm.accounting.kein_reverse_charge_normale_ust
+msgctxt "crm.accounting.kein_reverse_charge_normale_ust"
+msgid "Kein Reverse Charge (normale USt.)"
+msgstr "Kein Reverse Charge (normale USt.)"
+
+#. crm.accounting.keine_abschreibungszeilen_fuer_dieses_jahr
+msgctxt "crm.accounting.keine_abschreibungszeilen_fuer_dieses_jahr"
+msgid "Keine Abschreibungszeilen für dieses Jahr."
+msgstr "Keine Abschreibungszeilen für dieses Jahr."
+
+#. crm.accounting.keine_manuellen_buchungen
+msgctxt "crm.accounting.keine_manuellen_buchungen"
+msgid "Keine manuellen Buchungen."
+msgstr "Keine manuellen Buchungen."
+
+#. crm.accounting.keine_offenen_posten_gefunden
+msgctxt "crm.accounting.keine_offenen_posten_gefunden"
+msgid "Keine offenen Posten gefunden."
+msgstr "Keine offenen Posten gefunden."
+
+#. crm.accounting.keine_offenen_prueflisten_freigegebene_zeilen_werden_als_entwuerfe_gespe
+msgctxt "crm.accounting.keine_offenen_prueflisten_freigegebene_zeilen_werden_als_entwuerfe_gespe"
+msgid "Keine offenen Prüflisten — freigegebene Zeilen werden als Entwürfe gespeichert (ohne Buchung)."
+msgstr "Keine offenen Prüflisten — freigegebene Zeilen werden als Entwürfe gespeichert (ohne Buchung)."
+
+#. crm.accounting.keine_social_media_links_in_den_firmeneinstellungen_website_nur_auf_ausd
+msgctxt "crm.accounting.keine_social_media_links_in_den_firmeneinstellungen_website_nur_auf_ausd"
+msgid "Keine Social-Media-Links in den Firmeneinstellungen — Website nur auf ausdrücklichen Wunsch."
+msgstr "Keine Social-Media-Links in den Firmeneinstellungen — Website nur auf ausdrücklichen Wunsch."
+
+#. crm.accounting.keine_social_media_links_und_keine_website_in_den_firmeneinstellungen_bi
+msgctxt "crm.accounting.keine_social_media_links_und_keine_website_in_den_firmeneinstellungen_bi"
+msgid "Keine Social-Media-Links und keine Website in den Firmeneinstellungen. Bitte unter Einstellungen → Benachrichtigungen (E-Mail-Layout) bzw. Firma pflegen."
+msgstr "Keine Social-Media-Links und keine Website in den Firmeneinstellungen. Bitte unter Einstellungen → Benachrichtigungen (E-Mail-Layout) bzw. Firma pflegen."
+
+#. crm.accounting.keine_steuerrelevanten_belege_im_gewaehlten_zeitraum
+msgctxt "crm.accounting.keine_steuerrelevanten_belege_im_gewaehlten_zeitraum"
+msgid "Keine steuerrelevanten Belege im gewählten Zeitraum."
+msgstr "Keine steuerrelevanten Belege im gewählten Zeitraum."
+
+#. crm.accounting.keine_vorbereiteten_ueberweisungen_oeffnen_sie_einen_offenen_lieferanten
+msgctxt "crm.accounting.keine_vorbereiteten_ueberweisungen_oeffnen_sie_einen_offenen_lieferanten"
+msgid "Keine vorbereiteten Überweisungen. Öffnen Sie einen offenen Lieferantenbeleg und klicken Sie auf „Überweisung vorbereiten“."
+msgstr "Keine vorbereiteten Überweisungen. Öffnen Sie einen offenen Lieferantenbeleg und klicken Sie auf „Überweisung vorbereiten“."
+
+#. crm.accounting.keine_weiteren_vorlagen_steuerliche_firmen_sonderfaelle_siehe_firmendate
+msgctxt "crm.accounting.keine_weiteren_vorlagen_steuerliche_firmen_sonderfaelle_siehe_firmendate"
+msgid "Keine weiteren Vorlagen. Steuerliche Firmen-Sonderfälle siehe Firmendaten."
+msgstr "Keine weiteren Vorlagen. Steuerliche Firmen-Sonderfälle siehe Firmendaten."
+
+#. crm.accounting.keiner
+msgctxt "crm.accounting.keiner"
+msgid "— keiner —"
+msgstr "— keiner —"
+
+#. crm.accounting.kennziffern
+msgctxt "crm.accounting.kennziffern"
+msgid "Kennziffern"
+msgstr "Kennziffern"
+
+#. crm.accounting.kleinunternehmer_19
+msgctxt "crm.accounting.kleinunternehmer_19"
+msgid "Kleinunternehmer § 19"
+msgstr "Kleinunternehmer § 19"
+
+#. crm.accounting.komplett_paket_zip
+msgctxt "crm.accounting.komplett_paket_zip"
+msgid "Komplett-Paket (ZIP)"
+msgstr "Komplett-Paket (ZIP)"
+
+#. crm.accounting.konflikt
+msgctxt "crm.accounting.konflikt"
+msgid "Konflikt"
+msgstr "Konflikt"
+
+#. crm.accounting.kontakt
+msgctxt "crm.accounting.kontakt"
+msgid "Kontakt"
+msgstr "Kontakt"
+
+#. crm.accounting.kontakt_nr
+msgctxt "crm.accounting.kontakt_nr"
+msgid "Kontakt-Nr."
+msgstr "Kontakt-Nr."
+
+#. crm.accounting.kontakt_pruefen
+msgctxt "crm.accounting.kontakt_pruefen"
+msgid "Kontakt prüfen"
+msgstr "Kontakt prüfen"
+
+#. crm.accounting.kontakt_suchen
+msgctxt "crm.accounting.kontakt_suchen"
+msgid "Kontakt suchen"
+msgstr "Kontakt suchen"
+
+#. crm.accounting.kontakt_zuordnen
+msgctxt "crm.accounting.kontakt_zuordnen"
+msgid "Kontakt zuordnen"
+msgstr "Kontakt zuordnen"
+
+#. crm.accounting.kontaktentscheidungen_uebernehmen
+msgctxt "crm.accounting.kontaktentscheidungen_uebernehmen"
+msgid "Kontaktentscheidungen übernehmen"
+msgstr "Kontaktentscheidungen übernehmen"
+
+#. crm.accounting.kontaktvorschlag_pruefen
+msgctxt "crm.accounting.kontaktvorschlag_pruefen"
+msgid "Kontaktvorschlag prüfen"
+msgstr "Kontaktvorschlag prüfen"
+
+#. crm.accounting.konten
+msgctxt "crm.accounting.konten"
+msgid "Konten"
+msgstr "Konten"
+
+#. crm.accounting.kontenbeschriftungen_extf
+msgctxt "crm.accounting.kontenbeschriftungen_extf"
+msgid "Kontenbeschriftungen (EXTF)"
+msgstr "Kontenbeschriftungen (EXTF)"
+
+#. crm.accounting.kontenuebersicht
+msgctxt "crm.accounting.kontenuebersicht"
+msgid "Kontenübersicht"
+msgstr "Kontenübersicht"
+
+#. crm.accounting.kontenziffern
+msgctxt "crm.accounting.kontenziffern"
+msgid "Kontenziffern"
+msgstr "Kontenziffern"
+
+#. crm.accounting.konto
+msgctxt "crm.accounting.konto"
+msgid "Konto"
+msgstr "Konto"
+
+#. crm.accounting.konto_aus_dem_kontenplan_der_instanz_bestand_anlage
+msgctxt "crm.accounting.konto_aus_dem_kontenplan_der_instanz_bestand_anlage"
+msgid "Konto aus dem Kontenplan der Instanz (Bestand / Anlage)."
+msgstr "Konto aus dem Kontenplan der Instanz (Bestand / Anlage)."
+
+#. crm.accounting.konto_suchen
+msgctxt "crm.accounting.konto_suchen"
+msgid "Konto suchen"
+msgstr "Konto suchen"
+
+#. crm.accounting.konto_suchen_oder_nummer
+msgctxt "crm.accounting.konto_suchen_oder_nummer"
+msgid "Konto suchen oder Nummer …"
+msgstr "Konto suchen oder Nummer …"
+
+#. crm.accounting.kontonamen_durchsuchen
+msgctxt "crm.accounting.kontonamen_durchsuchen"
+msgid "Kontonamen durchsuchen"
+msgstr "Kontonamen durchsuchen"
+
+#. crm.accounting.kontonummer
+msgctxt "crm.accounting.kontonummer"
+msgid "Kontonummer"
+msgstr "Kontonummer"
+
+#. crm.accounting.kontonummer_oder_bezeichnung
+msgctxt "crm.accounting.kontonummer_oder_bezeichnung"
+msgid "Kontonummer oder Bezeichnung …"
+msgstr "Kontonummer oder Bezeichnung …"
+
+#. crm.accounting.kontrast_banner_hinter_ueberschrift_bei_dunklem_bild
+msgctxt "crm.accounting.kontrast_banner_hinter_ueberschrift_bei_dunklem_bild"
+msgid "Kontrast-Banner hinter Überschrift (bei dunklem Bild)"
+msgstr "Kontrast-Banner hinter Überschrift (bei dunklem Bild)"
+
+#. crm.accounting.korrektur_speichern
+msgctxt "crm.accounting.korrektur_speichern"
+msgid "Korrektur speichern"
+msgstr "Korrektur speichern"
+
+#. crm.accounting.kunde_kann_rechnung
+msgctxt "crm.accounting.kunde_kann_rechnung"
+msgid "Kunde kann Rechnung"
+msgstr "Kunde kann Rechnung"
+
+#. crm.accounting.kunde_oder_rechnungsnr_tippen
+msgctxt "crm.accounting.kunde_oder_rechnungsnr_tippen"
+msgid "Kunde oder Rechnungsnr. tippen…"
+msgstr "Kunde oder Rechnungsnr. tippen…"
+
+#. crm.accounting.kundengutschrift
+msgctxt "crm.accounting.kundengutschrift"
+msgid "Kundengutschrift"
+msgstr "Kundengutschrift"
+
+#. crm.accounting.label_handschrift_zone
+msgctxt "crm.accounting.label_handschrift_zone"
+msgid "Label Handschrift-Zone"
+msgstr "Label Handschrift-Zone"
+
+#. crm.accounting.laufzeit_monate
+msgctxt "crm.accounting.laufzeit_monate"
+msgid "Laufzeit (Monate)"
+msgstr "Laufzeit (Monate)"
+
+#. crm.accounting.layout
+msgctxt "crm.accounting.layout"
+msgid "Layout"
+msgstr "Layout"
+
+#. crm.accounting.leasing_restwert
+msgctxt "crm.accounting.leasing_restwert"
+msgid "Leasing-Restwert (€)"
+msgstr "Leasing-Restwert (€)"
+
+#. crm.accounting.leasingrate_monat_brutto
+msgctxt "crm.accounting.leasingrate_monat_brutto"
+msgid "Leasingrate / Monat (€ brutto)"
+msgstr "Leasingrate / Monat (€ brutto)"
+
+#. crm.accounting.leere_konten
+msgctxt "crm.accounting.leere_konten"
+msgid "Leere Konten"
+msgstr "Leere Konten"
+
+#. crm.accounting.leistungen_mit
+msgctxt "crm.accounting.leistungen_mit"
+msgid "Leistungen mit"
+msgstr "Leistungen mit"
+
+#. crm.accounting.leistungsbereich
+msgctxt "crm.accounting.leistungsbereich"
+msgid "Leistungsbereich"
+msgstr "Leistungsbereich"
+
+#. crm.accounting.lieferant_kontakt
+msgctxt "crm.accounting.lieferant_kontakt"
+msgid "Lieferant / Kontakt"
+msgstr "Lieferant / Kontakt"
+
+#. crm.accounting.lieferant_text
+msgctxt "crm.accounting.lieferant_text"
+msgid "Lieferant / Text"
+msgstr "Lieferant / Text"
+
+#. crm.accounting.lieferantenname_freitext
+msgctxt "crm.accounting.lieferantenname_freitext"
+msgid "Lieferantenname (Freitext)"
+msgstr "Lieferantenname (Freitext)"
+
+#. crm.accounting.loeschen
+msgctxt "crm.accounting.loeschen"
+msgid "Löschen"
+msgstr "Löschen"
+
+#. crm.accounting.luecken
+msgctxt "crm.accounting.luecken"
+msgid "Lücken"
+msgstr "Lücken"
+
+#. crm.accounting.luecken_filter
+msgctxt "crm.accounting.luecken_filter"
+msgid "Lücken-Filter"
+msgstr "Lücken-Filter"
+
+#. crm.accounting.mahnstufe
+msgctxt "crm.accounting.mahnstufe"
+msgid "Mahnstufe"
+msgstr "Mahnstufe"
+
+#. crm.accounting.mahnung
+msgctxt "crm.accounting.mahnung"
+msgid "Mahnung"
+msgstr "Mahnung"
+
+#. crm.accounting.manual.batches_year
+msgctxt "crm.accounting.manual.batches_year"
+msgid "Buchungen {year}"
+msgstr "Buchungen {year}"
+
+#. crm.accounting.manuelle_buchungen
+msgctxt "crm.accounting.manuelle_buchungen"
+msgid "Manuelle Buchungen"
+msgstr "Manuelle Buchungen"
+
+#. crm.accounting.mehrzweckgutschein_beim_verkauf_faellt_noch_keine_ust_an_optional_mit_fl
+msgctxt "crm.accounting.mehrzweckgutschein_beim_verkauf_faellt_noch_keine_ust_an_optional_mit_fl"
+msgid "Mehrzweckgutschein — beim Verkauf fällt noch keine USt an. Optional mit Flyer-Formular (Nummer wird mitgedruckt)."
+msgstr "Mehrzweckgutschein — beim Verkauf fällt noch keine USt an. Optional mit Flyer-Formular (Nummer wird mitgedruckt)."
+
+#. crm.accounting.menge
+msgctxt "crm.accounting.menge"
+msgid "Menge"
+msgstr "Menge"
+
+#. crm.accounting.merkmale
+msgctxt "crm.accounting.merkmale"
+msgid "Merkmale"
+msgstr "Merkmale"
+
+#. crm.accounting.methode
+msgctxt "crm.accounting.methode"
+msgid "Methode"
+msgstr "Methode"
+
+#. crm.accounting.mietrate_monat_brutto
+msgctxt "crm.accounting.mietrate_monat_brutto"
+msgid "Mietrate / Monat (€ brutto)"
+msgstr "Mietrate / Monat (€ brutto)"
+
+#. crm.accounting.monat
+msgctxt "crm.accounting.monat"
+msgid "Monat"
+msgstr "Monat"
+
+#. crm.accounting.mt940_importieren
+msgctxt "crm.accounting.mt940_importieren"
+msgid "MT940 importieren"
+msgstr "MT940 importieren"
+
+#. crm.accounting.mwst_aufschluesselung
+msgctxt "crm.accounting.mwst_aufschluesselung"
+msgid "MwSt.-Aufschlüsselung"
+msgstr "MwSt.-Aufschlüsselung"
+
+#. crm.accounting.name_firma_oder_e_mail
+msgctxt "crm.accounting.name_firma_oder_e_mail"
+msgid "Name, Firma oder E-Mail …"
+msgstr "Name, Firma oder E-Mail …"
+
+#. crm.accounting.name_in_datei
+msgctxt "crm.accounting.name_in_datei"
+msgid "Name in Datei"
+msgstr "Name in Datei"
+
+#. crm.accounting.negative_skonto_positive_verzugszinsen
+msgctxt "crm.accounting.negative_skonto_positive_verzugszinsen"
+msgid ". Negative % = Skonto, positive % = Verzugszinsen."
+msgstr ". Negative % = Skonto, positive % = Verzugszinsen."
+
+#. crm.accounting.nennwert
+msgctxt "crm.accounting.nennwert"
+msgid "Nennwert"
+msgstr "Nennwert"
+
+#. crm.accounting.nennwert_brutto
+msgctxt "crm.accounting.nennwert_brutto"
+msgid "Nennwert brutto €"
+msgstr "Nennwert brutto €"
+
+#. crm.accounting.netto
+msgctxt "crm.accounting.netto"
+msgid "Netto"
+msgstr "Netto"
+
+#. crm.accounting.netto_2
+msgctxt "crm.accounting.netto_2"
+msgid "Netto (€)"
+msgstr "Netto (€)"
+
+#. crm.accounting.nettobetrag
+msgctxt "crm.accounting.nettobetrag"
+msgid "Nettobetrag"
+msgstr "Nettobetrag"
+
+#. crm.accounting.neue_buchung
+msgctxt "crm.accounting.neue_buchung"
+msgid "Neue Buchung"
+msgstr "Neue Buchung"
+
+#. crm.accounting.neue_vorlage
+msgctxt "crm.accounting.neue_vorlage"
+msgid "Neue Vorlage"
+msgstr "Neue Vorlage"
+
+#. crm.accounting.neue_zahlung_erfassen
+msgctxt "crm.accounting.neue_zahlung_erfassen"
+msgid "Neue Zahlung erfassen"
+msgstr "Neue Zahlung erfassen"
+
+#. crm.accounting.neuen_kunden_lieferanten_anlegen
+msgctxt "crm.accounting.neuen_kunden_lieferanten_anlegen"
+msgid "Neuen Kunden / Lieferanten anlegen"
+msgstr "Neuen Kunden / Lieferanten anlegen"
+
+#. crm.accounting.neuer_beleg
+msgctxt "crm.accounting.neuer_beleg"
+msgid "Neuer Beleg"
+msgstr "Neuer Beleg"
+
+#. crm.accounting.neuer_entwurf
+msgctxt "crm.accounting.neuer_entwurf"
+msgid "neuer Entwurf"
+msgstr "neuer Entwurf"
+
+#. crm.accounting.neuer_gutschein
+msgctxt "crm.accounting.neuer_gutschein"
+msgid "Neuer Gutschein"
+msgstr "Neuer Gutschein"
+
+#. crm.accounting.neues_auftrag_angebot
+msgctxt "crm.accounting.neues_auftrag_angebot"
+msgid "Neues Auftrag/Angebot"
+msgstr "Neues Auftrag/Angebot"
+
+#. crm.accounting.nicht_abziehbarer_anteil_0_1
+msgctxt "crm.accounting.nicht_abziehbarer_anteil_0_1"
+msgid "Nicht abziehbarer Anteil (0–1)"
+msgstr "Nicht abziehbarer Anteil (0–1)"
+
+#. crm.accounting.nicht_buchbar
+msgctxt "crm.accounting.nicht_buchbar"
+msgid "Nicht buchbar"
+msgstr "Nicht buchbar"
+
+#. crm.accounting.nicht_die_kundennummer_beim_lieferanten_nur_ihre_interne_lieferantennumm
+msgctxt "crm.accounting.nicht_die_kundennummer_beim_lieferanten_nur_ihre_interne_lieferantennumm"
+msgid "Nicht die Kundennummer beim Lieferanten — nur Ihre interne Lieferantennummer im CRM."
+msgstr "Nicht die Kundennummer beim Lieferanten — nur Ihre interne Lieferantennummer im CRM."
+
+#. crm.accounting.noch_keine_anlagenkarten
+msgctxt "crm.accounting.noch_keine_anlagenkarten"
+msgid "Noch keine Anlagenkarten."
+msgstr "Noch keine Anlagenkarten."
+
+#. crm.accounting.noch_keine_ausgefuehrten_ueberweisungen
+msgctxt "crm.accounting.noch_keine_ausgefuehrten_ueberweisungen"
+msgid "Noch keine ausgeführten Überweisungen."
+msgstr "Noch keine ausgeführten Überweisungen."
+
+#. crm.accounting.noch_keine_buchungen_beleg_speichern_oder_betraege_pruefen
+msgctxt "crm.accounting.noch_keine_buchungen_beleg_speichern_oder_betraege_pruefen"
+msgid "Noch keine Buchungen — Beleg speichern oder Beträge prüfen."
+msgstr "Noch keine Buchungen — Beleg speichern oder Beträge prüfen."
+
+#. crm.accounting.noch_keine_gutscheine
+msgctxt "crm.accounting.noch_keine_gutscheine"
+msgid "Noch keine Gutscheine."
+msgstr "Noch keine Gutscheine."
+
+#. crm.accounting.noch_keine_gutscheine_angelegt
+msgctxt "crm.accounting.noch_keine_gutscheine_angelegt"
+msgid "Noch keine Gutscheine angelegt."
+msgstr "Noch keine Gutscheine angelegt."
+
+#. crm.accounting.noch_keine_vorlagen
+msgctxt "crm.accounting.noch_keine_vorlagen"
+msgid "Noch keine Vorlagen."
+msgstr "Noch keine Vorlagen."
+
+#. crm.accounting.noch_keine_zahlungen_erfasst
+msgctxt "crm.accounting.noch_keine_zahlungen_erfasst"
+msgid "Noch keine Zahlungen erfasst."
+msgstr "Noch keine Zahlungen erfasst."
+
+#. crm.accounting.noch_keine_zuordnungen
+msgctxt "crm.accounting.noch_keine_zuordnungen"
+msgid "Noch keine Zuordnungen."
+msgstr "Noch keine Zuordnungen."
+
+#. crm.accounting.notiz
+msgctxt "crm.accounting.notiz"
+msgid "Notiz"
+msgstr "Notiz"
+
+#. crm.accounting.notizen
+msgctxt "crm.accounting.notizen"
+msgid "Notizen"
+msgstr "Notizen"
+
+#. crm.accounting.nullmeldung_moeglich_alle_kennziffern_im_zeitraum_sind_null
+msgctxt "crm.accounting.nullmeldung_moeglich_alle_kennziffern_im_zeitraum_sind_null"
+msgid "Nullmeldung möglich — alle Kennziffern im Zeitraum sind null."
+msgstr "Nullmeldung möglich — alle Kennziffern im Zeitraum sind null."
+
+#. crm.accounting.nummer
+msgctxt "crm.accounting.nummer"
+msgid "Nummer"
+msgstr "Nummer"
+
+#. crm.accounting.nummer_aendern
+msgctxt "crm.accounting.nummer_aendern"
+msgid "Nummer ändern"
+msgstr "Nummer ändern"
+
+#. crm.accounting.nummer_oder_bezeichnung
+msgctxt "crm.accounting.nummer_oder_bezeichnung"
+msgid "Nummer oder Bezeichnung"
+msgstr "Nummer oder Bezeichnung"
+
+#. crm.accounting.nummernentscheidungen_uebernehmen
+msgctxt "crm.accounting.nummernentscheidungen_uebernehmen"
+msgid "Nummernentscheidungen übernehmen"
+msgstr "Nummernentscheidungen übernehmen"
+
+#. crm.accounting.nummernkreis_einrichten
+msgctxt "crm.accounting.nummernkreis_einrichten"
+msgid "Nummernkreis einrichten"
+msgstr "Nummernkreis einrichten"
+
+#. crm.accounting.nur_administratoren_koennen_den_jahresabschluss_durchfuehren
+msgctxt "crm.accounting.nur_administratoren_koennen_den_jahresabschluss_durchfuehren"
+msgid "Nur Administratoren können den Jahresabschluss durchführen."
+msgstr "Nur Administratoren können den Jahresabschluss durchführen."
+
+#. crm.accounting.nur_anzeige
+msgctxt "crm.accounting.nur_anzeige"
+msgid "Nur Anzeige"
+msgstr "Nur Anzeige"
+
+#. crm.accounting.nur_bei_verkaufserloes
+msgctxt "crm.accounting.nur_bei_verkaufserloes"
+msgid "nur bei Verkaufserlös"
+msgstr "nur bei Verkaufserlös"
+
+#. crm.accounting.nur_direkt_bebuchbare_konten_buchungsbegriffe_und_datev_namen_z_b_briefm
+msgctxt "crm.accounting.nur_direkt_bebuchbare_konten_buchungsbegriffe_und_datev_namen_z_b_briefm"
+msgid "Nur direkt bebuchbare Konten — Buchungsbegriffe und DATEV-Namen (z. B. „Briefmarke“ → Porto). AfA, Vorsteuer und Verrechnungskonten erscheinen nicht."
+msgstr "Nur direkt bebuchbare Konten — Buchungsbegriffe und DATEV-Namen (z. B. „Briefmarke“ → Porto). AfA, Vorsteuer und Verrechnungskonten erscheinen nicht."
+
+#. crm.accounting.nur_hinweis
+msgctxt "crm.accounting.nur_hinweis"
+msgid "Nur Hinweis"
+msgstr "Nur Hinweis"
+
+#. crm.accounting.nur_intern_erscheint_nicht_auf_dem_kunden_pdf
+msgctxt "crm.accounting.nur_intern_erscheint_nicht_auf_dem_kunden_pdf"
+msgid "Nur intern — erscheint nicht auf dem Kunden-PDF."
+msgstr "Nur intern — erscheint nicht auf dem Kunden-PDF."
+
+#. crm.accounting.nur_orientierung_keine_steuerberatung_saetze_und_wechselwirkungen_sind_v
+msgctxt "crm.accounting.nur_orientierung_keine_steuerberatung_saetze_und_wechselwirkungen_sind_v"
+msgid "Nur Orientierung — keine Steuerberatung. Sätze und Wechselwirkungen sind vereinfacht."
+msgstr "Nur Orientierung — keine Steuerberatung. Sätze und Wechselwirkungen sind vereinfacht."
+
+#. crm.accounting.nutzungsdauer_jahre
+msgctxt "crm.accounting.nutzungsdauer_jahre"
+msgid "Nutzungsdauer (Jahre)"
+msgstr "Nutzungsdauer (Jahre)"
+
+#. crm.accounting.nutzungsdauer_jahre_2
+msgctxt "crm.accounting.nutzungsdauer_jahre_2"
+msgid "Nutzungsdauer (Jahre) *"
+msgstr "Nutzungsdauer (Jahre) *"
+
+#. crm.accounting.oeffnen
+msgctxt "crm.accounting.oeffnen"
+msgid "Öffnen"
+msgstr "Öffnen"
+
+#. crm.accounting.offen
+msgctxt "crm.accounting.offen"
+msgid "Offen"
+msgstr "Offen"
+
+#. crm.accounting.offene_mit_luecken
+msgctxt "crm.accounting.offene_mit_luecken"
+msgid "Offene mit Lücken"
+msgstr "Offene mit Lücken"
+
+#. crm.accounting.offene_posten
+msgctxt "crm.accounting.offene_posten"
+msgid "Offene Posten"
+msgstr "Offene Posten"
+
+#. crm.accounting.offene_posten_opos
+msgctxt "crm.accounting.offene_posten_opos"
+msgid "Offene Posten (OPOS)"
+msgstr "Offene Posten (OPOS)"
+
+#. crm.accounting.offenen_beleg_suchen
+msgctxt "crm.accounting.offenen_beleg_suchen"
+msgid "Offenen Beleg suchen"
+msgstr "Offenen Beleg suchen"
+
+#. crm.accounting.ohne_buchung
+msgctxt "crm.accounting.ohne_buchung"
+msgid "ohne Buchung"
+msgstr "ohne Buchung"
+
+#. crm.accounting.optional
+msgctxt "crm.accounting.optional"
+msgid "Optional"
+msgstr "Optional"
+
+#. crm.accounting.orientierung_aus_dem_anschaffungsrechner_aendert_die_methode_nicht_autom
+msgctxt "crm.accounting.orientierung_aus_dem_anschaffungsrechner_aendert_die_methode_nicht_autom"
+msgid "Orientierung aus dem Anschaffungsrechner — ändert die Methode nicht automatisch."
+msgstr "Orientierung aus dem Anschaffungsrechner — ändert die Methode nicht automatisch."
+
+#. crm.accounting.passiva
+msgctxt "crm.accounting.passiva"
+msgid "Passiva"
+msgstr "Passiva"
+
+#. crm.accounting.pdf_anhaenge_zuordnen_optional
+msgctxt "crm.accounting.pdf_anhaenge_zuordnen_optional"
+msgid "PDF-Anhänge zuordnen (optional)"
+msgstr "PDF-Anhänge zuordnen (optional)"
+
+#. crm.accounting.per_e_mail
+msgctxt "crm.accounting.per_e_mail"
+msgid "Per E-Mail"
+msgstr "Per E-Mail"
+
+#. crm.accounting.per_e_mail_senden
+msgctxt "crm.accounting.per_e_mail_senden"
+msgid "Per E-Mail senden"
+msgstr "Per E-Mail senden"
+
+#. crm.accounting.personenkonten_csv
+msgctxt "crm.accounting.personenkonten_csv"
+msgid "Personenkonten CSV"
+msgstr "Personenkonten CSV"
+
+#. crm.accounting.personenkonto
+msgctxt "crm.accounting.personenkonto"
+msgid "Personenkonto"
+msgstr "Personenkonto"
+
+#. crm.accounting.pflicht_bei_barzahlung
+msgctxt "crm.accounting.pflicht_bei_barzahlung"
+msgid "Pflicht bei Barzahlung."
+msgstr "Pflicht bei Barzahlung."
+
+#. crm.accounting.pflicht_einen_gespeicherten_kontakt_aus_der_liste_waehlen
+msgctxt "crm.accounting.pflicht_einen_gespeicherten_kontakt_aus_der_liste_waehlen"
+msgid "Pflicht: einen gespeicherten Kontakt aus der Liste wählen."
+msgstr "Pflicht: einen gespeicherten Kontakt aus der Liste wählen."
+
+#. crm.accounting.pflichtfelder_nachtragen
+msgctxt "crm.accounting.pflichtfelder_nachtragen"
+msgid "Pflichtfelder nachtragen"
+msgstr "Pflichtfelder nachtragen"
+
+#. crm.accounting.pflichtfelder_uebernehmen
+msgctxt "crm.accounting.pflichtfelder_uebernehmen"
+msgid "Pflichtfelder übernehmen"
+msgstr "Pflichtfelder übernehmen"
+
+#. crm.accounting.photovoltaik_12_abs_3
+msgctxt "crm.accounting.photovoltaik_12_abs_3"
+msgid "Photovoltaik § 12 Abs. 3"
+msgstr "Photovoltaik § 12 Abs. 3"
+
+#. crm.accounting.position
+msgctxt "crm.accounting.position"
+msgid "Position"
+msgstr "Position"
+
+#. crm.accounting.position_entfernen
+msgctxt "crm.accounting.position_entfernen"
+msgid "Position entfernen"
+msgstr "Position entfernen"
+
+#. crm.accounting.positionen_und_kunde_werden_vom_aktuellen_beleg_uebernommen
+msgctxt "crm.accounting.positionen_und_kunde_werden_vom_aktuellen_beleg_uebernommen"
+msgid "Positionen und Kunde werden vom aktuellen Beleg übernommen."
+msgstr "Positionen und Kunde werden vom aktuellen Beleg übernommen."
+
+#. crm.accounting.pro_ausgefuelltem_profil_in_den_firmeneinstellungen_ein_auswahlfeld_leer
+msgctxt "crm.accounting.pro_ausgefuelltem_profil_in_den_firmeneinstellungen_ein_auswahlfeld_leer"
+msgid "Pro ausgefülltem Profil in den Firmeneinstellungen ein Auswahlfeld. Leere Felder erzeugen keinen QR."
+msgstr "Pro ausgefülltem Profil in den Firmeneinstellungen ein Auswahlfeld. Leere Felder erzeugen keinen QR."
+
+#. crm.accounting.pruefen
+msgctxt "crm.accounting.pruefen"
+msgid "Prüfen"
+msgstr "Prüfen"
+
+#. crm.accounting.pruefung_verwerfen
+msgctxt "crm.accounting.pruefung_verwerfen"
+msgid "Prüfung verwerfen"
+msgstr "Prüfung verwerfen"
+
+#. crm.accounting.qr_als_png
+msgctxt "crm.accounting.qr_als_png"
+msgid "QR als PNG"
+msgstr "QR als PNG"
+
+#. crm.accounting.qr_codes
+msgctxt "crm.accounting.qr_codes"
+msgid "QR-Codes"
+msgstr "QR-Codes"
+
+#. crm.accounting.rechnungsnr_kontakt_personenkonto
+msgctxt "crm.accounting.rechnungsnr_kontakt_personenkonto"
+msgid "Rechnungsnr., Kontakt, Personenkonto …"
+msgstr "Rechnungsnr., Kontakt, Personenkonto …"
+
+#. crm.accounting.rechnungspositionen
+msgctxt "crm.accounting.rechnungspositionen"
+msgid "Rechnungspositionen"
+msgstr "Rechnungspositionen"
+
+#. crm.accounting.report
+msgctxt "crm.accounting.report"
+msgid "Report"
+msgstr "Report"
+
+#. crm.accounting.rest
+msgctxt "crm.accounting.rest"
+msgid "Rest"
+msgstr "Rest"
+
+#. crm.accounting.rest_danach
+msgctxt "crm.accounting.rest_danach"
+msgid "Rest danach"
+msgstr "Rest danach"
+
+#. crm.accounting.rest_schlussrechnung
+msgctxt "crm.accounting.rest_schlussrechnung"
+msgid "Rest (Schlussrechnung)"
+msgstr "Rest (Schlussrechnung)"
+
+#. crm.accounting.restbuchwert
+msgctxt "crm.accounting.restbuchwert"
+msgid "Restbuchwert"
+msgstr "Restbuchwert"
+
+#. crm.accounting.restwert
+msgctxt "crm.accounting.restwert"
+msgid "Restwert"
+msgstr "Restwert"
+
+#. crm.accounting.reverse_charge_13b_ustg
+msgctxt "crm.accounting.reverse_charge_13b_ustg"
+msgid "Reverse Charge (§13b UStG)"
+msgstr "Reverse Charge (§13b UStG)"
+
+#. crm.accounting.richtung
+msgctxt "crm.accounting.richtung"
+msgid "Richtung"
+msgstr "Richtung"
+
+#. crm.accounting.saldenvortrag
+msgctxt "crm.accounting.saldenvortrag"
+msgid "Saldenvortrag"
+msgstr "Saldenvortrag"
+
+#. crm.accounting.saldo
+msgctxt "crm.accounting.saldo"
+msgid "Saldo"
+msgstr "Saldo"
+
+#. crm.accounting.saldo_zeitraum
+msgctxt "crm.accounting.saldo_zeitraum"
+msgid "Saldo (Zeitraum):"
+msgstr "Saldo (Zeitraum):"
+
+#. crm.accounting.schlussrechnung_abschlagsabzug
+msgctxt "crm.accounting.schlussrechnung_abschlagsabzug"
+msgid "Schlussrechnung — Abschlagsabzug"
+msgstr "Schlussrechnung — Abschlagsabzug"
+
+#. crm.accounting.seite
+msgctxt "crm.accounting.seite"
+msgid "Seite"
+msgstr "Seite"
+
+#. crm.accounting.sepa_kontoauszug_xml
+msgctxt "crm.accounting.sepa_kontoauszug_xml"
+msgid "SEPA-Kontoauszug (XML)"
+msgstr "SEPA-Kontoauszug (XML)"
+
+#. crm.accounting.signiert
+msgctxt "crm.accounting.signiert"
+msgid "Signiert"
+msgstr "Signiert"
+
+#. crm.accounting.skonto
+msgctxt "crm.accounting.skonto"
+msgid "Skonto %"
+msgstr "Skonto %"
+
+#. crm.accounting.skontobetrag
+msgctxt "crm.accounting.skontobetrag"
+msgid "Skontobetrag"
+msgstr "Skontobetrag"
+
+#. crm.accounting.social_qr_mit_eigener_website
+msgctxt "crm.accounting.social_qr_mit_eigener_website"
+msgid "Social-QR mit eigener Website"
+msgstr "Social-QR mit eigener Website"
+
+#. crm.accounting.soll
+msgctxt "crm.accounting.soll"
+msgid "Soll"
+msgstr "Soll"
+
+#. crm.accounting.soll_bestand
+msgctxt "crm.accounting.soll_bestand"
+msgid "Soll-Bestand"
+msgstr "Soll-Bestand"
+
+#. crm.accounting.sortierung
+msgctxt "crm.accounting.sortierung"
+msgid "Sortierung"
+msgstr "Sortierung"
+
+#. crm.accounting.sortierung_umschalten
+msgctxt "crm.accounting.sortierung_umschalten"
+msgid "Sortierung umschalten"
+msgstr "Sortierung umschalten"
+
+#. crm.accounting.spaeter_ohne_kontakt
+msgctxt "crm.accounting.spaeter_ohne_kontakt"
+msgid "Später (ohne Kontakt)"
+msgstr "Später (ohne Kontakt)"
+
+#. crm.accounting.speichern
+msgctxt "crm.accounting.speichern"
+msgid "Speichern"
+msgstr "Speichern"
+
+#. crm.accounting.speichern_pdf
+msgctxt "crm.accounting.speichern_pdf"
+msgid "Speichern & PDF"
+msgstr "Speichern & PDF"
+
+#. crm.accounting.stammdaten
+msgctxt "crm.accounting.stammdaten"
+msgid "Stammdaten"
+msgstr "Stammdaten"
+
+#. crm.accounting.stammdaten_belege
+msgctxt "crm.accounting.stammdaten_belege"
+msgid "Stammdaten & Belege"
+msgstr "Stammdaten & Belege"
+
+#. crm.accounting.status
+msgctxt "crm.accounting.status"
+msgid "Status"
+msgstr "Status"
+
+#. crm.accounting.steuer
+msgctxt "crm.accounting.steuer"
+msgid "Steuer"
+msgstr "Steuer"
+
+#. crm.accounting.steuer_betraege
+msgctxt "crm.accounting.steuer_betraege"
+msgid "Steuer & Beträge"
+msgstr "Steuer & Beträge"
+
+#. crm.accounting.steuerberater_export
+msgctxt "crm.accounting.steuerberater_export"
+msgid "Steuerberater-Export"
+msgstr "Steuerberater-Export"
+
+#. crm.accounting.steuerberater_export_datev_agenda
+msgctxt "crm.accounting.steuerberater_export_datev_agenda"
+msgid "Steuerberater-Export (DATEV/Agenda)"
+msgstr "Steuerberater-Export (DATEV/Agenda)"
+
+#. crm.accounting.steuerliche_wirkung
+msgctxt "crm.accounting.steuerliche_wirkung"
+msgid "Steuerliche Wirkung"
+msgstr "Steuerliche Wirkung"
+
+#. crm.accounting.steuern_die_kontensuche_z_b_briefmarke_porto_synonyme_und_zuordnungen_si
+msgctxt "crm.accounting.steuern_die_kontensuche_z_b_briefmarke_porto_synonyme_und_zuordnungen_si"
+msgid "Steuern die Kontensuche (z. B. „Briefmarke“ → Porto). Synonyme und Zuordnungen sind hier bearbeitbar."
+msgstr "Steuern die Kontensuche (z. B. „Briefmarke“ → Porto). Synonyme und Zuordnungen sind hier bearbeitbar."
+
+#. crm.accounting.stornieren
+msgctxt "crm.accounting.stornieren"
+msgid "Stornieren"
+msgstr "Stornieren"
+
+#. crm.accounting.suchbegriffe_speichern
+msgctxt "crm.accounting.suchbegriffe_speichern"
+msgid "Suchbegriffe speichern"
+msgstr "Suchbegriffe speichern"
+
+#. crm.accounting.suchbegriffe_synonyme
+msgctxt "crm.accounting.suchbegriffe_synonyme"
+msgid "Suchbegriffe & Synonyme"
+msgstr "Suchbegriffe & Synonyme"
+
+#. crm.accounting.suche
+msgctxt "crm.accounting.suche"
+msgid "Suche"
+msgstr "Suche"
+
+#. crm.accounting.suchen
+msgctxt "crm.accounting.suchen"
+msgid "Suchen"
+msgstr "Suchen"
+
+#. crm.accounting.summe
+msgctxt "crm.accounting.summe"
+msgid "Summe"
+msgstr "Summe"
+
+#. crm.accounting.summe_aktiva
+msgctxt "crm.accounting.summe_aktiva"
+msgid "Summe Aktiva:"
+msgstr "Summe Aktiva:"
+
+#. crm.accounting.summe_aufwendungen
+msgctxt "crm.accounting.summe_aufwendungen"
+msgid "Summe Aufwendungen"
+msgstr "Summe Aufwendungen"
+
+#. crm.accounting.summe_aus_zahlungshistorie_neue_zahlungen_unten_erfassen
+msgctxt "crm.accounting.summe_aus_zahlungshistorie_neue_zahlungen_unten_erfassen"
+msgid "Summe aus Zahlungshistorie — neue Zahlungen unten erfassen."
+msgstr "Summe aus Zahlungshistorie — neue Zahlungen unten erfassen."
+
+#. crm.accounting.summe_buchungszeilen
+msgctxt "crm.accounting.summe_buchungszeilen"
+msgid "Summe Buchungszeilen:"
+msgstr "Summe Buchungszeilen:"
+
+#. crm.accounting.summe_ertraege
+msgctxt "crm.accounting.summe_ertraege"
+msgid "Summe Erträge"
+msgstr "Summe Erträge"
+
+#. crm.accounting.summe_passiva
+msgctxt "crm.accounting.summe_passiva"
+msgid "Summe Passiva:"
+msgstr "Summe Passiva:"
+
+#. crm.accounting.summe_positionen
+msgctxt "crm.accounting.summe_positionen"
+msgid "Summe Positionen:"
+msgstr "Summe Positionen:"
+
+#. crm.accounting.summen_schlusssaldo
+msgctxt "crm.accounting.summen_schlusssaldo"
+msgid "Summen / Schlusssaldo"
+msgstr "Summen / Schlusssaldo"
+
+#. crm.accounting.susa
+msgctxt "crm.accounting.susa"
+msgid "SuSa"
+msgstr "SuSa"
+
+#. crm.accounting.swift_mt940_kontoauszug
+msgctxt "crm.accounting.swift_mt940_kontoauszug"
+msgid "SWIFT MT940 Kontoauszug"
+msgstr "SWIFT MT940 Kontoauszug"
+
+#. crm.accounting.tabelle_noch_in_pruefung
+msgctxt "crm.accounting.tabelle_noch_in_pruefung"
+msgid "Tabelle noch in Prüfung"
+msgstr "Tabelle noch in Prüfung"
+
+#. crm.accounting.tabelle_pruefen
+msgctxt "crm.accounting.tabelle_pruefen"
+msgid "Tabelle prüfen"
+msgstr "Tabelle prüfen"
+
+#. crm.accounting.tag_abschliessen
+msgctxt "crm.accounting.tag_abschliessen"
+msgid "Tag abschließen"
+msgstr "Tag abschließen"
+
+#. crm.accounting.tage
+msgctxt "crm.accounting.tage"
+msgid "Tage"
+msgstr "Tage"
+
+#. crm.accounting.tagesabschluss
+msgctxt "crm.accounting.tagesabschluss"
+msgid "Tagesabschluss"
+msgstr "Tagesabschluss"
+
+#. crm.accounting.termin_qr_oeffentliche_booking_url
+msgctxt "crm.accounting.termin_qr_oeffentliche_booking_url"
+msgid "Termin-QR (öffentliche Booking-URL)"
+msgstr "Termin-QR (öffentliche Booking-URL)"
+
+#. crm.accounting.text
+msgctxt "crm.accounting.text"
+msgid "Text"
+msgstr "Text"
+
+#. crm.accounting.text_vor_den_positionen
+msgctxt "crm.accounting.text_vor_den_positionen"
+msgid "Text vor den Positionen"
+msgstr "Text vor den Positionen"
+
+#. crm.accounting.textfarbe
+msgctxt "crm.accounting.textfarbe"
+msgid "Textfarbe"
+msgstr "Textfarbe"
+
+#. crm.accounting.textvorschau
+msgctxt "crm.accounting.textvorschau"
+msgid "Textvorschau"
+msgstr "Textvorschau"
+
+#. crm.accounting.titel
+msgctxt "crm.accounting.titel"
+msgid "Titel"
+msgstr "Titel"
+
+#. crm.accounting.titel_2
+msgctxt "crm.accounting.titel_2"
+msgid "Titel *"
+msgstr "Titel *"
+
+#. crm.accounting.trotzdem_neuen_entwurf
+msgctxt "crm.accounting.trotzdem_neuen_entwurf"
+msgid "Trotzdem neuen Entwurf"
+msgstr "Trotzdem neuen Entwurf"
+
+#. crm.accounting.tse_signierte_barzahlung_kann_nicht_geloescht_werden
+msgctxt "crm.accounting.tse_signierte_barzahlung_kann_nicht_geloescht_werden"
+msgid "TSE-signierte Barzahlung kann nicht gelöscht werden."
+msgstr "TSE-signierte Barzahlung kann nicht gelöscht werden."
+
+#. crm.accounting.typ
+msgctxt "crm.accounting.typ"
+msgid "Typ"
+msgstr "Typ"
+
+#. crm.accounting.typ_geschenkverkauf_manuell_fuer_entschuldigungen_bitte_aus_der_reklamat
+msgctxt "crm.accounting.typ_geschenkverkauf_manuell_fuer_entschuldigungen_bitte_aus_der_reklamat"
+msgid "Typ: Geschenkverkauf (Manuell). Für Entschuldigungen bitte aus der Reklamation ausstellen."
+msgstr "Typ: Geschenkverkauf (Manuell). Für Entschuldigungen bitte aus der Reklamation ausstellen."
+
+#. crm.accounting.ueberschrift
+msgctxt "crm.accounting.ueberschrift"
+msgid "Überschrift"
+msgstr "Überschrift"
+
+#. crm.accounting.uebersprungen_belassen
+msgctxt "crm.accounting.uebersprungen_belassen"
+msgid "Übersprungen belassen"
+msgstr "Übersprungen belassen"
+
+#. crm.accounting.uebersprungene_zeilen
+msgctxt "crm.accounting.uebersprungene_zeilen"
+msgid "Übersprungene Zeilen"
+msgstr "Übersprungene Zeilen"
+
+#. crm.accounting.uebersprungene_zeilen_sind_sichtbar_freigegebene_zeilen_werden_als_entwu
+msgctxt "crm.accounting.uebersprungene_zeilen_sind_sichtbar_freigegebene_zeilen_werden_als_entwu"
+msgid "Übersprungene Zeilen sind sichtbar. Freigegebene Zeilen werden als Entwürfe gespeichert, sobald keine Pflichtprüfungen mehr offen sind."
+msgstr "Übersprungene Zeilen sind sichtbar. Freigegebene Zeilen werden als Entwürfe gespeichert, sobald keine Pflichtprüfungen mehr offen sind."
+
+#. crm.accounting.ueberweisung_ansehen
+msgctxt "crm.accounting.ueberweisung_ansehen"
+msgid "Überweisung ansehen"
+msgstr "Überweisung ansehen"
+
+#. crm.accounting.ueberweisung_ausgefuehrt_beleg_als_bezahlt_verbucht
+msgctxt "crm.accounting.ueberweisung_ausgefuehrt_beleg_als_bezahlt_verbucht"
+msgid "Überweisung ausgeführt — Beleg als bezahlt verbucht."
+msgstr "Überweisung ausgeführt — Beleg als bezahlt verbucht."
+
+#. crm.accounting.ueberweisung_geloescht
+msgctxt "crm.accounting.ueberweisung_geloescht"
+msgid "Überweisung gelöscht."
+msgstr "Überweisung gelöscht."
+
+#. crm.accounting.ueberweisung_vorbereiten
+msgctxt "crm.accounting.ueberweisung_vorbereiten"
+msgid "Überweisung vorbereiten"
+msgstr "Überweisung vorbereiten"
+
+#. crm.accounting.ueberweisung_zurueck_auf_vorbereitet_gesetzt
+msgctxt "crm.accounting.ueberweisung_zurueck_auf_vorbereitet_gesetzt"
+msgid "Überweisung zurück auf „vorbereitet“ gesetzt."
+msgstr "Überweisung zurück auf „vorbereitet“ gesetzt."
+
+#. crm.accounting.ueberweisungen
+msgctxt "crm.accounting.ueberweisungen"
+msgid "Überweisungen"
+msgstr "Überweisungen"
+
+#. crm.accounting.umsatz_haben
+msgctxt "crm.accounting.umsatz_haben"
+msgid "Umsatz Haben"
+msgstr "Umsatz Haben"
+
+#. crm.accounting.umsatz_soll
+msgctxt "crm.accounting.umsatz_soll"
+msgid "Umsatz Soll"
+msgstr "Umsatz Soll"
+
+#. crm.accounting.umsatzsteuer_voranmeldung
+msgctxt "crm.accounting.umsatzsteuer_voranmeldung"
+msgid "Umsatzsteuer-Voranmeldung"
+msgstr "Umsatzsteuer-Voranmeldung"
+
+#. crm.accounting.unterzeile
+msgctxt "crm.accounting.unterzeile"
+msgid "Unterzeile"
+msgstr "Unterzeile"
+
+#. crm.accounting.ust
+msgctxt "crm.accounting.ust"
+msgid "USt %"
+msgstr "USt %"
+
+#. crm.accounting.ust_satz
+msgctxt "crm.accounting.ust_satz"
+msgid "USt-Satz (%)"
+msgstr "USt-Satz (%)"
+
+#. crm.accounting.ust_voranmeldung_kennziffern
+msgctxt "crm.accounting.ust_voranmeldung_kennziffern"
+msgid "USt-Voranmeldung (Kennziffern)"
+msgstr "USt-Voranmeldung (Kennziffern)"
+
+#. crm.accounting.ustva
+msgctxt "crm.accounting.ustva"
+msgid "UStVA"
+msgstr "UStVA"
+
+#. crm.accounting.verbindlichkeiten
+msgctxt "crm.accounting.verbindlichkeiten"
+msgid "Verbindlichkeiten"
+msgstr "Verbindlichkeiten"
+
+#. crm.accounting.verbindlichkeiten_2
+msgctxt "crm.accounting.verbindlichkeiten_2"
+msgid "Verbindlichkeiten:"
+msgstr "Verbindlichkeiten:"
+
+#. crm.accounting.verbleibende_ust_vorauszahlung_kz_37
+msgctxt "crm.accounting.verbleibende_ust_vorauszahlung_kz_37"
+msgid "Verbleibende USt-Vorauszahlung (KZ 37)"
+msgstr "Verbleibende USt-Vorauszahlung (KZ 37)"
+
+#. crm.accounting.verfahrensdokumentation
+msgctxt "crm.accounting.verfahrensdokumentation"
+msgid "Verfahrensdokumentation"
+msgstr "Verfahrensdokumentation"
+
+#. crm.accounting.vergleich_berechnen
+msgctxt "crm.accounting.vergleich_berechnen"
+msgid "Vergleich berechnen"
+msgstr "Vergleich berechnen"
+
+#. crm.accounting.vergleichsergebnis
+msgctxt "crm.accounting.vergleichsergebnis"
+msgid "Vergleichsergebnis"
+msgstr "Vergleichsergebnis"
+
+#. crm.accounting.verkauf
+msgctxt "crm.accounting.verkauf"
+msgid "Verkauf"
+msgstr "Verkauf"
+
+#. crm.accounting.verkaufserloes
+msgctxt "crm.accounting.verkaufserloes"
+msgid "Verkaufserlös"
+msgstr "Verkaufserlös"
+
+#. crm.accounting.verkaufserloes_netto
+msgctxt "crm.accounting.verkaufserloes_netto"
+msgid "Verkaufserlös netto (€)"
+msgstr "Verkaufserlös netto (€)"
+
+#. crm.accounting.verknuepfen
+msgctxt "crm.accounting.verknuepfen"
+msgid "Verknüpfen"
+msgstr "Verknüpfen"
+
+#. crm.accounting.verknuepfte_e_mails
+msgctxt "crm.accounting.verknuepfte_e_mails"
+msgid "Verknüpfte E-Mails"
+msgstr "Verknüpfte E-Mails"
+
+#. crm.accounting.versendet_das_dokument_an_den_kunden_als_pdf_anhang_bei_rechnungen_zusae
+msgctxt "crm.accounting.versendet_das_dokument_an_den_kunden_als_pdf_anhang_bei_rechnungen_zusae"
+msgid "Versendet das Dokument an den Kunden — als PDF-Anhang; bei Rechnungen zusätzlich XRechnung-XML (eRechnung)."
+msgstr "Versendet das Dokument an den Kunden — als PDF-Anhang; bei Rechnungen zusätzlich XRechnung-XML (eRechnung)."
+
+#. crm.accounting.verwendungszweck
+msgctxt "crm.accounting.verwendungszweck"
+msgid "Verwendungszweck"
+msgstr "Verwendungszweck"
+
+#. crm.accounting.verwendungszweck_notiz
+msgctxt "crm.accounting.verwendungszweck_notiz"
+msgid "Verwendungszweck / Notiz"
+msgstr "Verwendungszweck / Notiz"
+
+#. crm.accounting.verwerfen
+msgctxt "crm.accounting.verwerfen"
+msgid "Verwerfen"
+msgstr "Verwerfen"
+
+#. crm.accounting.vollstaendig
+msgctxt "crm.accounting.vollstaendig"
+msgid "vollständig"
+msgstr "vollständig"
+
+#. crm.accounting.von
+msgctxt "crm.accounting.von"
+msgid "Von"
+msgstr "Von"
+
+#. crm.accounting.vorbereitet
+msgctxt "crm.accounting.vorbereitet"
+msgid "Vorbereitet"
+msgstr "Vorbereitet"
+
+#. crm.accounting.vorbereitete_ueberweisungen_mit_qr_code_girocode_und_fotovorlage_ueberwe
+msgctxt "crm.accounting.vorbereitete_ueberweisungen_mit_qr_code_girocode_und_fotovorlage_ueberwe"
+msgid "Vorbereitete Überweisungen mit QR-Code (GiroCode) und Fotovorlage. Überweisungen entstehen aus offenen Lieferantenbelegen über „Überweisung vorbereiten“."
+msgstr "Vorbereitete Überweisungen mit QR-Code (GiroCode) und Fotovorlage. Überweisungen entstehen aus offenen Lieferantenbelegen über „Überweisung vorbereiten“."
+
+#. crm.accounting.voreinstellungen_aus
+msgctxt "crm.accounting.voreinstellungen_aus"
+msgid "Voreinstellungen aus"
+msgstr "Voreinstellungen aus"
+
+#. crm.accounting.vorlage
+msgctxt "crm.accounting.vorlage"
+msgid "Vorlage"
+msgstr "Vorlage"
+
+#. crm.accounting.vorlagen_bearbeiten
+msgctxt "crm.accounting.vorlagen_bearbeiten"
+msgid "Vorlagen bearbeiten"
+msgstr "Vorlagen bearbeiten"
+
+#. crm.accounting.vorschau
+msgctxt "crm.accounting.vorschau"
+msgid "Vorschau"
+msgstr "Vorschau"
+
+#. crm.accounting.vorschau_druck_pdf
+msgctxt "crm.accounting.vorschau_druck_pdf"
+msgid "Vorschau Druck/PDF"
+msgstr "Vorschau Druck/PDF"
+
+#. crm.accounting.vorschau_fusstext_gesamt
+msgctxt "crm.accounting.vorschau_fusstext_gesamt"
+msgid "Vorschau Fußtext gesamt"
+msgstr "Vorschau Fußtext gesamt"
+
+#. crm.accounting.vorschau_laden
+msgctxt "crm.accounting.vorschau_laden"
+msgid "Vorschau laden"
+msgstr "Vorschau laden"
+
+#. crm.accounting.vorschau_verteilung
+msgctxt "crm.accounting.vorschau_verteilung"
+msgid "Vorschau Verteilung"
+msgstr "Vorschau Verteilung"
+
+#. crm.accounting.vorschlaege_aus_eingangsbelegen
+msgctxt "crm.accounting.vorschlaege_aus_eingangsbelegen"
+msgid "Vorschläge aus Eingangsbelegen"
+msgstr "Vorschläge aus Eingangsbelegen"
+
+#. crm.accounting.vorschlaege_uebernehmen
+msgctxt "crm.accounting.vorschlaege_uebernehmen"
+msgid "Vorschläge übernehmen"
+msgstr "Vorschläge übernehmen"
+
+#. crm.accounting.vorschlag
+msgctxt "crm.accounting.vorschlag"
+msgid "Vorschlag"
+msgstr "Vorschlag"
+
+#. crm.accounting.vorschlag_kontakt_nr
+msgctxt "crm.accounting.vorschlag_kontakt_nr"
+msgid "Vorschlag / Kontakt-Nr."
+msgstr "Vorschlag / Kontakt-Nr."
+
+#. crm.accounting.vorschlag_nicht_uebernommen_keine_anlagenkarte_angelegt
+msgctxt "crm.accounting.vorschlag_nicht_uebernommen_keine_anlagenkarte_angelegt"
+msgid "Vorschlag nicht übernommen — keine Anlagenkarte angelegt."
+msgstr "Vorschlag nicht übernommen — keine Anlagenkarte angelegt."
+
+#. crm.accounting.vorschlag_waehlen
+msgctxt "crm.accounting.vorschlag_waehlen"
+msgid "— Vorschlag wählen —"
+msgstr "— Vorschlag wählen —"
+
+#. crm.accounting.was_bedeuten_die_zahlen
+msgctxt "crm.accounting.was_bedeuten_die_zahlen"
+msgid "Was bedeuten die Zahlen?"
+msgstr "Was bedeuten die Zahlen?"
+
+#. crm.accounting.weitere_schritte
+msgctxt "crm.accounting.weitere_schritte"
+msgid "Weitere Schritte"
+msgstr "Weitere Schritte"
+
+#. crm.accounting.wieder_anzeigen
+msgctxt "crm.accounting.wieder_anzeigen"
+msgid "Wieder anzeigen"
+msgstr "Wieder anzeigen"
+
+#. crm.accounting.wird_aus_den_buchungszeilen_berechnet
+msgctxt "crm.accounting.wird_aus_den_buchungszeilen_berechnet"
+msgid "Wird aus den Buchungszeilen berechnet."
+msgstr "Wird aus den Buchungszeilen berechnet."
+
+#. crm.accounting.wird_aus_den_rechnungspositionen_berechnet_erloeskonten_je_steuersatz
+msgctxt "crm.accounting.wird_aus_den_rechnungspositionen_berechnet_erloeskonten_je_steuersatz"
+msgid "Wird aus den Rechnungspositionen berechnet (Erlöskonten je Steuersatz)."
+msgstr "Wird aus den Rechnungspositionen berechnet (Erlöskonten je Steuersatz)."
+
+#. crm.accounting.wird_automatisch_als_rest_auf_100_berechnet
+msgctxt "crm.accounting.wird_automatisch_als_rest_auf_100_berechnet"
+msgid "Wird automatisch als Rest auf 100 % berechnet."
+msgstr "Wird automatisch als Rest auf 100 % berechnet."
+
+#. crm.accounting.wird_vom_gewaehlten_kontakt_uebernommen_kann_bei_bedarf_angepasst_werden
+msgctxt "crm.accounting.wird_vom_gewaehlten_kontakt_uebernommen_kann_bei_bedarf_angepasst_werden"
+msgid "Wird vom gewählten Kontakt übernommen, kann bei Bedarf angepasst werden."
+msgstr "Wird vom gewählten Kontakt übernommen, kann bei Bedarf angepasst werden."
+
+#. crm.accounting.workflow_z_b_angebot_versendet_angenommen_abgelaufen_wird_automatisch_na
+msgctxt "crm.accounting.workflow_z_b_angebot_versendet_angenommen_abgelaufen_wird_automatisch_na"
+msgid "Workflow: z. B. Angebot versendet → angenommen. Abgelaufen wird automatisch nach „gültig bis“."
+msgstr "Workflow: z. B. Angebot versendet → angenommen. Abgelaufen wird automatisch nach „gültig bis“."
+
+#. crm.accounting.z_b_aufwandskonto_der_karte
+msgctxt "crm.accounting.z_b_aufwandskonto_der_karte"
+msgid "z. B. Aufwandskonto der Karte"
+msgstr "z. B. Aufwandskonto der Karte"
+
+#. crm.accounting.z_b_bueromaterial_tankbeleg
+msgctxt "crm.accounting.z_b_bueromaterial_tankbeleg"
+msgid "z. B. Büromaterial, Tankbeleg …"
+msgstr "z. B. Büromaterial, Tankbeleg …"
+
+#. crm.accounting.z_b_privatanteil_pkw_keine_1_regelung
+msgctxt "crm.accounting.z_b_privatanteil_pkw_keine_1_regelung"
+msgid "z. B. Privatanteil Pkw — keine 1%-Regelung."
+msgstr "z. B. Privatanteil Pkw — keine 1%-Regelung."
+
+#. crm.accounting.z_b_umbuchung_korrektur
+msgctxt "crm.accounting.z_b_umbuchung_korrektur"
+msgid "z. B. Umbuchung, Korrektur …"
+msgstr "z. B. Umbuchung, Korrektur …"
+
+#. crm.accounting.z_b_zahlungsziel_14_tage_2_skonto_bei_zahlung_innerhalb_von_7_tagen
+msgctxt "crm.accounting.z_b_zahlungsziel_14_tage_2_skonto_bei_zahlung_innerhalb_von_7_tagen"
+msgid "z. B. Zahlungsziel 14 Tage, 2 % Skonto bei Zahlung innerhalb von 7 Tagen …"
+msgstr "z. B. Zahlungsziel 14 Tage, 2 % Skonto bei Zahlung innerhalb von 7 Tagen …"
+
+#. crm.accounting.zahlung_buchen
+msgctxt "crm.accounting.zahlung_buchen"
+msgid "Zahlung buchen"
+msgstr "Zahlung buchen"
+
+#. crm.accounting.zahlung_loeschen
+msgctxt "crm.accounting.zahlung_loeschen"
+msgid "Zahlung löschen"
+msgstr "Zahlung löschen"
+
+#. crm.accounting.zahlungen_teilzahlungen
+msgctxt "crm.accounting.zahlungen_teilzahlungen"
+msgid "Zahlungen / Teilzahlungen"
+msgstr "Zahlungen / Teilzahlungen"
+
+#. crm.accounting.zahlungsart
+msgctxt "crm.accounting.zahlungsart"
+msgid "Zahlungsart"
+msgstr "Zahlungsart"
+
+#. crm.accounting.zahlungsbedingungen_skonto_stufen
+msgctxt "crm.accounting.zahlungsbedingungen_skonto_stufen"
+msgid "Zahlungsbedingungen (Skonto-Stufen)"
+msgstr "Zahlungsbedingungen (Skonto-Stufen)"
+
+#. crm.accounting.zahlungsdatum
+msgctxt "crm.accounting.zahlungsdatum"
+msgid "Zahlungsdatum"
+msgstr "Zahlungsdatum"
+
+#. crm.accounting.zahlungshistorie_unten
+msgctxt "crm.accounting.zahlungshistorie_unten"
+msgid "Zahlungshistorie unten"
+msgstr "Zahlungshistorie unten"
+
+#. crm.accounting.zahlungsstatus
+msgctxt "crm.accounting.zahlungsstatus"
+msgid "Zahlungsstatus"
+msgstr "Zahlungsstatus"
+
+#. crm.accounting.zeile
+msgctxt "crm.accounting.zeile"
+msgid "Zeile"
+msgstr "Zeile"
+
+#. crm.accounting.zeile_entfernen
+msgctxt "crm.accounting.zeile_entfernen"
+msgid "Zeile entfernen"
+msgstr "Zeile entfernen"
+
+#. crm.accounting.zeile_ueberspringen
+msgctxt "crm.accounting.zeile_ueberspringen"
+msgid "Zeile überspringen"
+msgstr "Zeile überspringen"
+
+#. crm.accounting.zeilen
+msgctxt "crm.accounting.zeilen"
+msgid "Zeilen"
+msgstr "Zeilen"
+
+#. crm.accounting.zins_ratenkauf_p_a
+msgctxt "crm.accounting.zins_ratenkauf_p_a"
+msgid "Zins Ratenkauf p.a. (%)"
+msgstr "Zins Ratenkauf p.a. (%)"
+
+#. crm.accounting.zip_mit_belegbildern
+msgctxt "crm.accounting.zip_mit_belegbildern"
+msgid "ZIP mit Belegbildern"
+msgstr "ZIP mit Belegbildern"
+
+#. crm.accounting.zu_den_belegen
+msgctxt "crm.accounting.zu_den_belegen"
+msgid "Zu den Belegen"
+msgstr "Zu den Belegen"
+
+#. crm.accounting.zum_bon_journal
+msgctxt "crm.accounting.zum_bon_journal"
+msgid "Zum Bon-Journal"
+msgstr "Zum Bon-Journal"
+
+#. crm.accounting.zum_register_tagesabschluss
+msgctxt "crm.accounting.zum_register_tagesabschluss"
+msgid "Zum Register-Tagesabschluss"
+msgstr "Zum Register-Tagesabschluss"
+
+#. crm.accounting.zuordnen
+msgctxt "crm.accounting.zuordnen"
+msgid "Zuordnen"
+msgstr "Zuordnen"
+
+#. crm.accounting.zur_uebersicht
+msgctxt "crm.accounting.zur_uebersicht"
+msgid "« Zur Übersicht"
+msgstr "« Zur Übersicht"
+
+#. crm.accounting.zurueck
+msgctxt "crm.accounting.zurueck"
+msgid "← Zurück"
+msgstr "← Zurück"
+
+#. crm.accounting.zurueck_auf_vorbereitet
+msgctxt "crm.accounting.zurueck_auf_vorbereitet"
+msgid "Zurück auf „vorbereitet“"
+msgstr "Zurück auf „vorbereitet“"
+
+#. crm.accounting.zurueck_zur_liste
+msgctxt "crm.accounting.zurueck_zur_liste"
+msgid "← Zurück zur Liste"
+msgstr "← Zurück zur Liste"
+
+#. crm.accounting.zusaetzlicher_freitext_nach_den_positionen
+msgctxt "crm.accounting.zusaetzlicher_freitext_nach_den_positionen"
+msgid "Zusätzlicher Freitext (nach den Positionen)"
+msgstr "Zusätzlicher Freitext (nach den Positionen)"
+
 #. crm.action.apply
 msgctxt "crm.action.apply"
 msgid "Übernehmen"

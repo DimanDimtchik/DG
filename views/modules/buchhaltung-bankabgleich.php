@@ -43,33 +43,33 @@ $csrf = Csrf::token();
   <?php View::render('partials/flash', compact('flash')); ?>
 
   <header class="dg-page-header">
-    <h1 class="dg-page-title">Bankabgleich</h1>
-    <p class="dg-lead">CAMT.053 oder MT940 importieren und offene Belege automatisch zuordnen. Geisterumsätze werden nie automatisch ausgeblendet — Ausblenden oder Verknüpfen nur manuell.</p>
+    <h1 class="dg-page-title"><?= AccountingUiText::e('Bankabgleich') ?></h1>
+    <p class="dg-lead"><?= AccountingUiText::e('CAMT.053 oder MT940 importieren und offene Belege automatisch zuordnen. Geisterumsätze werden nie automatisch ausgeblendet — Ausblenden oder Verknüpfen nur manuell.') ?></p>
   </header>
 
   <?php if ($canEdit && $dbConnected) : ?>
   <section class="dg-panel">
-    <h2 class="dg-subsection-title">CAMT.053 importieren</h2>
+    <h2 class="dg-subsection-title"><?= AccountingUiText::e('CAMT.053 importieren') ?></h2>
     <form method="post" action="/app?page=buchhaltung-bankabgleich" enctype="multipart/form-data" class="dg-form">
       <input type="hidden" name="_csrf" value="<?= View::escape($csrf) ?>">
       <input type="hidden" name="camt_import" value="1">
       <label class="dg-field dg-field--wide">
-        <span>SEPA-Kontoauszug (XML)</span>
+        <span><?= AccountingUiText::e('SEPA-Kontoauszug (XML)') ?></span>
         <input type="file" name="camt_file" accept=".xml,text/xml,application/xml" required>
       </label>
-      <button type="submit" class="dg-button dg-button--primary">Importieren &amp; abgleichen</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Importieren &amp; abgleichen') ?></button>
     </form>
   </section>
   <section class="dg-panel">
-    <h2 class="dg-subsection-title">MT940 importieren</h2>
+    <h2 class="dg-subsection-title"><?= AccountingUiText::e('MT940 importieren') ?></h2>
     <form method="post" action="/app?page=buchhaltung-bankabgleich" enctype="multipart/form-data" class="dg-form">
       <input type="hidden" name="_csrf" value="<?= View::escape($csrf) ?>">
       <input type="hidden" name="mt940_import" value="1">
       <label class="dg-field dg-field--wide">
-        <span>SWIFT MT940 Kontoauszug</span>
+        <span><?= AccountingUiText::e('SWIFT MT940 Kontoauszug') ?></span>
         <input type="file" name="mt940_file" accept=".sta,.940,.txt,text/plain" required>
       </label>
-      <button type="submit" class="dg-button">Importieren &amp; abgleichen</button>
+      <button type="submit" class="dg-button"><?= AccountingUiText::e('Importieren &amp; abgleichen') ?></button>
     </form>
   </section>
   <?php endif; ?>
@@ -80,7 +80,7 @@ $csrf = Csrf::token();
     <?php if ($canEdit) : ?>
       <form method="post" action="/app?page=buchhaltung-bankabgleich" class="dg-form dg-form--inline dg-mb-4">
         <input type="hidden" name="_csrf" value="<?= View::escape($csrf) ?>">
-        <button type="submit" name="bank_ghost_hide_all" value="1" class="dg-button dg-button--small">Alle ausblenden</button>
+        <button type="submit" name="bank_ghost_hide_all" value="1" class="dg-button dg-button--small"><?= AccountingUiText::e('Alle ausblenden') ?></button>
       </form>
     <?php endif; ?>
     <p class="dg-field-hint">
@@ -91,7 +91,7 @@ $csrf = Csrf::token();
     <div class="dg-table-wrap">
       <table class="dg-table">
         <thead>
-          <tr><th>Datum</th><th>Text</th><th>Gegenseite</th><th class="dg-table__num">Betrag</th><th>Hinweis</th><th></th></tr>
+          <tr><th><?= AccountingUiText::e('Datum') ?></th><th><?= AccountingUiText::e('Text') ?></th><th><?= AccountingUiText::e('Gegenseite') ?></th><th class="dg-table__num"><?= AccountingUiText::e('Betrag') ?></th><th><?= AccountingUiText::e('Hinweis') ?></th><th></th></tr>
         </thead>
         <tbody>
           <?php foreach ($ghosts as $tx) : ?>
@@ -115,9 +115,9 @@ $csrf = Csrf::token();
                     <input type="hidden" name="_csrf" value="<?= View::escape($csrf) ?>">
                     <input type="hidden" name="bank_tx_id" value="<?= (int) ($tx['id'] ?? 0) ?>">
                     <?php if (!empty($tx['ghost_voucher_id']) || !empty($tx['ghost_payment_id'])) : ?>
-                      <button type="submit" name="bank_ghost_link" value="1" class="dg-button dg-button--small">Verknüpfen</button>
+                      <button type="submit" name="bank_ghost_link" value="1" class="dg-button dg-button--small"><?= AccountingUiText::e('Verknüpfen') ?></button>
                     <?php endif; ?>
-                    <button type="submit" name="bank_ghost_hide" value="1" class="dg-button dg-button--small">Ausblenden</button>
+                    <button type="submit" name="bank_ghost_hide" value="1" class="dg-button dg-button--small"><?= AccountingUiText::e('Ausblenden') ?></button>
                   </form>
                 <?php endif; ?>
               </td>
@@ -145,7 +145,7 @@ $csrf = Csrf::token();
       <div class="dg-table-wrap">
         <table class="dg-table">
           <thead>
-            <tr><th>Datum</th><th>Text</th><th>Gegenseite</th><th class="dg-table__num">Betrag</th><th></th></tr>
+            <tr><th><?= AccountingUiText::e('Datum') ?></th><th><?= AccountingUiText::e('Text') ?></th><th><?= AccountingUiText::e('Gegenseite') ?></th><th class="dg-table__num"><?= AccountingUiText::e('Betrag') ?></th><th></th></tr>
           </thead>
           <tbody>
             <?php foreach ($open as $tx) : ?>
@@ -164,15 +164,15 @@ $csrf = Csrf::token();
                         <input
                           type="search"
                           class="dg-bank-match-search"
-                          placeholder="Kunde oder Rechnungsnr. tippen…"
+                          placeholder="<?= AccountingUiText::e('Kunde oder Rechnungsnr. tippen…') ?>"
                           autocomplete="off"
                           aria-autocomplete="list"
-                          aria-label="Offenen Beleg suchen"
+                          aria-label="<?= AccountingUiText::e('Offenen Beleg suchen') ?>"
                         >
                         <div class="dg-bank-match-results" role="listbox" hidden></div>
                       </div>
-                      <button type="submit" name="bank_match_manual" value="1" class="dg-button dg-button--small">Zuordnen</button>
-                      <button type="submit" name="bank_tx_ignore" value="1" class="dg-button dg-button--small">Ignorieren</button>
+                      <button type="submit" name="bank_match_manual" value="1" class="dg-button dg-button--small"><?= AccountingUiText::e('Zuordnen') ?></button>
+                      <button type="submit" name="bank_tx_ignore" value="1" class="dg-button dg-button--small"><?= AccountingUiText::e('Ignorieren') ?></button>
                     </form>
                   <?php endif; ?>
                 </td>
@@ -197,7 +197,7 @@ $csrf = Csrf::token();
   <section class="dg-panel">
     <h2 class="dg-subsection-title">Zugeordnet (<?= $bankMatchedTotal ?>)</h2>
     <?php if ($matched === []) : ?>
-      <p class="dg-muted">Noch keine Zuordnungen.</p>
+      <p class="dg-muted"><?= AccountingUiText::e('Noch keine Zuordnungen.') ?></p>
     <?php else : ?>
       <?php
         View::partial('partials/list-per-page', [
@@ -209,7 +209,7 @@ $csrf = Csrf::token();
       ?>
       <div class="dg-table-wrap">
         <table class="dg-table">
-          <thead><tr><th>Datum</th><th>Betrag</th><th>Beleg</th></tr></thead>
+          <thead><tr><th><?= AccountingUiText::e('Datum') ?></th><th><?= AccountingUiText::e('Betrag') ?></th><th><?= AccountingUiText::e('Beleg') ?></th></tr></thead>
           <tbody>
             <?php foreach ($matched as $tx) : ?>
               <tr>

@@ -36,7 +36,7 @@ $accountLink = static fn (string $acc): string => $period->appendToUrl($baseUrl 
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Kontenübersicht</h1>
+      <h1 class="dg-page-title"><?= AccountingUiText::e('Kontenübersicht') ?></h1>
       <p class="dg-lead">Salden und Buchungen je Konto — <?= View::escape($period->label) ?>
         <?php if ($yearStatus === 'closed') : ?>
           <span class="dg-badge dg-badge--muted">abgeschlossen</span>
@@ -44,12 +44,12 @@ $accountLink = static fn (string $acc): string => $period->appendToUrl($baseUrl 
       </p>
     </div>
     <div class="dg-page-header__actions">
-      <a class="dg-button" href="/app?page=buchhaltung-jahresabschluss">Jahresabschluss</a>
+      <a class="dg-button" href="/app?page=buchhaltung-jahresabschluss"><?= AccountingUiText::e('Jahresabschluss') ?></a>
     </div>
   </header>
 
   <?php if (!$dbConnected) : ?>
-    <div class="dg-flash dg-flash--warning">Datenbank nicht verbunden — Auswertung nicht verfügbar.</div>
+    <div class="dg-flash dg-flash--warning"><?= AccountingUiText::e('Datenbank nicht verbunden — Auswertung nicht verfügbar.') ?></div>
   <?php endif; ?>
 
   <form class="dg-panel dg-ledger-filters" method="get" action="/app">
@@ -63,16 +63,16 @@ $accountLink = static fn (string $acc): string => $period->appendToUrl($baseUrl 
       ]); ?>
       <?php if ($selectedAccount === '') : ?>
         <label class="dg-field dg-field--wide">
-          <span>Suche</span>
-          <input type="search" name="s" value="<?= View::escape($search) ?>" placeholder="Kontonummer oder Bezeichnung …">
+          <span><?= AccountingUiText::e('Suche') ?></span>
+          <input type="search" name="s" value="<?= View::escape($search) ?>" placeholder="<?= AccountingUiText::e('Kontonummer oder Bezeichnung …') ?>">
         </label>
         <label class="dg-field dg-field--checkbox dg-field--check">
-          <span>Leere Konten</span>
+          <span><?= AccountingUiText::e('Leere Konten') ?></span>
           <input type="checkbox" name="empty" value="1"<?= $showEmpty ? ' checked' : '' ?>>
         </label>
       <?php endif; ?>
       <div class="dg-field dg-field--actions">
-        <button type="submit" class="dg-button dg-button--primary">Anzeigen</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Anzeigen') ?></button>
       </div>
     </div>
   </form>
@@ -83,8 +83,8 @@ $accountLink = static fn (string $acc): string => $period->appendToUrl($baseUrl 
   ?>
     <!-- Kontoauszug -->
     <div class="dg-toolbar">
-      <a class="dg-button" href="<?= View::escape($period->appendToUrl($baseUrl)) ?>">&laquo; Zur Übersicht</a>
-      <a class="dg-button" href="<?= View::escape($period->appendToUrl($baseUrl . '&account=' . rawurlencode($selectedAccount) . '&download=print')) ?>" target="_blank" rel="noopener">Drucken / PDF</a>
+      <a class="dg-button" href="<?= View::escape($period->appendToUrl($baseUrl)) ?>"><?= AccountingUiText::e('&laquo; Zur Übersicht') ?></a>
+      <a class="dg-button" href="<?= View::escape($period->appendToUrl($baseUrl . '&account=' . rawurlencode($selectedAccount) . '&download=print')) ?>" target="_blank" rel="noopener"><?= AccountingUiText::e('Drucken / PDF') ?></a>
     </div>
     <section class="dg-panel dg-ledger-statement">
       <h2 class="dg-subsection-title">
@@ -95,13 +95,13 @@ $accountLink = static fn (string $acc): string => $period->appendToUrl($baseUrl 
         <table class="dg-table dg-ledger-statement__table">
           <thead>
             <tr>
-              <th>Datum</th>
-              <th>Beleg</th>
-              <th>Gegenkonto</th>
-              <th>Buchungstext</th>
-              <th class="dg-table__num">Soll</th>
-              <th class="dg-table__num">Haben</th>
-              <th class="dg-table__num">Saldo</th>
+              <th><?= AccountingUiText::e('Datum') ?></th>
+              <th><?= AccountingUiText::e('Beleg') ?></th>
+              <th><?= AccountingUiText::e('Gegenkonto') ?></th>
+              <th><?= AccountingUiText::e('Buchungstext') ?></th>
+              <th class="dg-table__num"><?= AccountingUiText::e('Soll') ?></th>
+              <th class="dg-table__num"><?= AccountingUiText::e('Haben') ?></th>
+              <th class="dg-table__num"><?= AccountingUiText::e('Saldo') ?></th>
             </tr>
           </thead>
           <tbody>
@@ -138,7 +138,7 @@ $accountLink = static fn (string $acc): string => $period->appendToUrl($baseUrl 
           </tbody>
           <tfoot>
             <tr>
-              <td colspan="4">Summen / Schlusssaldo</td>
+              <td colspan="4"><?= AccountingUiText::e('Summen / Schlusssaldo') ?></td>
               <td class="dg-table__num"><?= View::escape($fmt((float) $st['debit'])) ?></td>
               <td class="dg-table__num"><?= View::escape($fmt((float) $st['credit'])) ?></td>
               <td class="dg-table__num"><strong><?= View::escape($saldo((float) $st['closing'])) ?></strong></td>
@@ -155,12 +155,12 @@ $accountLink = static fn (string $acc): string => $period->appendToUrl($baseUrl 
       <table class="dg-table dg-ledger-overview__table">
         <thead>
           <tr>
-            <th>Konto</th>
-            <th>Bezeichnung</th>
-            <th class="dg-table__num">Saldenvortrag</th>
-            <th class="dg-table__num">Umsatz Soll</th>
-            <th class="dg-table__num">Umsatz Haben</th>
-            <th class="dg-table__num">Saldo</th>
+            <th><?= AccountingUiText::e('Konto') ?></th>
+            <th><?= AccountingUiText::e('Bezeichnung') ?></th>
+            <th class="dg-table__num"><?= AccountingUiText::e('Saldenvortrag') ?></th>
+            <th class="dg-table__num"><?= AccountingUiText::e('Umsatz Soll') ?></th>
+            <th class="dg-table__num"><?= AccountingUiText::e('Umsatz Haben') ?></th>
+            <th class="dg-table__num"><?= AccountingUiText::e('Saldo') ?></th>
           </tr>
         </thead>
         <tbody>

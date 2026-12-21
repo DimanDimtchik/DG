@@ -268,12 +268,12 @@ $paymentTermsPreview = PaymentTermsService::composeText(
     <?php if ($transferSupported && !$readOnly) : ?>
       <div class="dg-page-header__actions">
         <?php if ($existingTransfer !== null) : ?>
-          <a class="dg-button" href="/app?page=buchhaltung-ueberweisungen&open=<?= (int) $existingTransfer['id'] ?>#transfer-<?= (int) $existingTransfer['id'] ?>">Überweisung ansehen</a>
+          <a class="dg-button" href="/app?page=buchhaltung-ueberweisungen&open=<?= (int) $existingTransfer['id'] ?>#transfer-<?= (int) $existingTransfer['id'] ?>"><?= AccountingUiText::e('Überweisung ansehen') ?></a>
         <?php else : ?>
           <form method="post" action="/app?page=buchhaltung-beleg-form" class="dg-inline-form">
             <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
             <input type="hidden" name="id" value="<?= (int) $voucherId ?>">
-            <button type="submit" name="voucher_transfer_prepare" value="1" class="dg-button dg-button--primary">Überweisung vorbereiten</button>
+            <button type="submit" name="voucher_transfer_prepare" value="1" class="dg-button dg-button--primary"><?= AccountingUiText::e('Überweisung vorbereiten') ?></button>
           </form>
         <?php endif; ?>
       </div>
@@ -328,16 +328,16 @@ $paymentTermsPreview = PaymentTermsService::composeText(
   ?>
   <?php if ($isEdit && $voucherLinkedMails !== []) : ?>
     <section class="dg-panel dg-voucher-linked-mails dg-mb-5">
-      <h2 class="dg-subsection-title">Verknüpfte E-Mails</h2>
-      <p class="dg-field-hint">Ein-/Ausgänge aus dem Postfach, die an diesen Beleg gehängt sind (Belegkette / Prüfnachweis).</p>
+      <h2 class="dg-subsection-title"><?= AccountingUiText::e('Verknüpfte E-Mails') ?></h2>
+      <p class="dg-field-hint"><?= AccountingUiText::e('Ein-/Ausgänge aus dem Postfach, die an diesen Beleg gehängt sind (Belegkette / Prüfnachweis).') ?></p>
       <div class="dg-table-wrap">
         <table class="dg-table">
           <thead>
             <tr>
-              <th>Richtung</th>
-              <th>Betreff</th>
-              <th>Gegenstelle</th>
-              <th>Datum</th>
+              <th><?= AccountingUiText::e('Richtung') ?></th>
+              <th><?= AccountingUiText::e('Betreff') ?></th>
+              <th><?= AccountingUiText::e('Gegenstelle') ?></th>
+              <th><?= AccountingUiText::e('Datum') ?></th>
             </tr>
           </thead>
           <tbody>
@@ -370,23 +370,23 @@ $paymentTermsPreview = PaymentTermsService::composeText(
 
   <?php if ($isEdit && !$readOnly && ($voucherMailCanSend ?? false)) : ?>
     <section class="dg-panel dg-voucher-email dg-mb-5" id="dg-voucher-email-section">
-      <h2 class="dg-subsection-title">Per E-Mail senden</h2>
-      <p class="dg-field-hint">Versendet das Dokument an den Kunden — als PDF-Anhang; bei Rechnungen zusätzlich XRechnung-XML (eRechnung).</p>
+      <h2 class="dg-subsection-title"><?= AccountingUiText::e('Per E-Mail senden') ?></h2>
+      <p class="dg-field-hint"><?= AccountingUiText::e('Versendet das Dokument an den Kunden — als PDF-Anhang; bei Rechnungen zusätzlich XRechnung-XML (eRechnung).') ?></p>
       <form method="post" action="/app?page=buchhaltung-beleg-form" class="dg-form">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="voucher_email_send" value="1">
         <input type="hidden" name="id" value="<?= (int) $voucherId ?>">
         <div class="dg-form-grid">
           <label class="dg-field dg-field--wide">
-            <span>Empfänger *</span>
+            <span><?= AccountingUiText::e('Empfänger *') ?></span>
             <input type="email" name="email_to" required value="<?= View::escape((string) ($voucherMailTo ?? '')) ?>" placeholder="kunde@example.com">
           </label>
           <label class="dg-field dg-field--wide">
-            <span>Betreff</span>
+            <span><?= AccountingUiText::e('Betreff') ?></span>
             <input type="text" name="email_subject" maxlength="191" value="<?= View::escape((string) ($voucherMailSubject ?? '')) ?>">
           </label>
           <label class="dg-field dg-field--wide">
-            <span>Anschreiben</span>
+            <span><?= AccountingUiText::e('Anschreiben') ?></span>
             <textarea name="email_intro" rows="5"><?= View::escape((string) ($voucherMailIntro ?? '')) ?></textarea>
           </label>
         </div>
@@ -399,22 +399,22 @@ $paymentTermsPreview = PaymentTermsService::composeText(
             <input type="checkbox" name="email_mark_sent" value="1" checked>
             Nach Versand als „Versendet“ markieren
           </label>
-          <button type="submit" class="dg-button dg-button--primary">E-Mail senden</button>
-          <a class="dg-button" href="/app?page=buchhaltung-beleg-form&amp;action=edit&amp;id=<?= (int) $voucherId ?>&amp;download=print" target="_blank" rel="noopener">Vorschau Druck/PDF</a>
+          <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('E-Mail senden') ?></button>
+          <a class="dg-button" href="/app?page=buchhaltung-beleg-form&amp;action=edit&amp;id=<?= (int) $voucherId ?>&amp;download=print" target="_blank" rel="noopener"><?= AccountingUiText::e('Vorschau Druck/PDF') ?></a>
         </p>
       </form>
     </section>
   <?php elseif ($isEdit && !$readOnly && !($voucherMailConfigured ?? false) && $showDocumentKindField) : ?>
     <div class="dg-flash dg-flash--info dg-mb-5">
       E-Mail-Versand: SMTP unter
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('email')) ?>">Einstellungen → E-Mail</a>
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('email')) ?>"><?= AccountingUiText::e('Einstellungen → E-Mail') ?></a>
       konfigurieren, um Angebote und Rechnungen direkt zu versenden.
     </div>
   <?php endif; ?>
 
   <?php if ($isEdit && !$readOnly && ($voucherDunningCanSend ?? false)) : ?>
     <section class="dg-form-section dg-voucher-dunning dg-mb-5">
-      <h2 class="dg-subsection-title">Mahnung</h2>
+      <h2 class="dg-subsection-title"><?= AccountingUiText::e('Mahnung') ?></h2>
       <p class="dg-field-hint">
         Nächste Stufe: <strong><?= View::escape((string) ($voucherDunningNextLabel ?? '')) ?></strong>
         <?php if ((float) ($voucherDunningFee ?? 0) > 0) : ?>
@@ -452,14 +452,14 @@ $paymentTermsPreview = PaymentTermsService::composeText(
       <div class="dg-flash dg-flash--warning dg-mb-4">
         Dieser Beleg wurde bereits gedruckt oder versendet.
         Beim Speichern wird er <strong>automatisch storniert</strong> und Ihre Korrektur als
-        <strong>neuer Entwurf</strong> angelegt (GoBD / §&nbsp;14 UStG). Zahlungen bleiben am stornierten Beleg.
+        <strong><?= AccountingUiText::e('neuer Entwurf') ?></strong> angelegt (GoBD / §&nbsp;14 UStG). Zahlungen bleiben am stornierten Beleg.
       </div>
     <?php endif; ?>
     <?php if ($isEdit) : ?><input type="hidden" name="id" value="<?= (int) $voucherId ?>"><?php endif; ?>
 
     <?php if (!$readOnly && !$useNotesFileUpload) : ?>
     <section class="dg-form-section dg-voucher-files">
-      <h2 class="dg-subsection-title">Belegdatei (PDF / Bild / E-Rechnung)</h2>
+      <h2 class="dg-subsection-title"><?= AccountingUiText::e('Belegdatei (PDF / Bild / E-Rechnung)') ?></h2>
       <div class="dg-voucher-files__dropzone" id="dg-voucher-file-dropzone">
         <input type="file" name="voucher_files[]" id="dg-voucher-file-input"
                accept="<?= View::escape(VoucherFileStorage::acceptAttribute()) ?>" multiple>
@@ -471,9 +471,9 @@ $paymentTermsPreview = PaymentTermsService::composeText(
       <div class="dg-voucher-attachments" id="dg-voucher-attachments-live" hidden></div>
       <div class="dg-mt-3" id="dg-voucher-extract-reread-wrap" hidden>
         <div class="dg-btn-row">
-          <button type="button" class="dg-button" id="dg-voucher-extract-reread">Erneut auslesen</button>
+          <button type="button" class="dg-button" id="dg-voucher-extract-reread"><?= AccountingUiText::e('Erneut auslesen') ?></button>
         </div>
-        <p class="dg-field-hint" id="dg-voucher-extract-reread-hint">Gespeicherte Datei noch einmal analysieren (z.&nbsp;B. nach Install-Import).</p>
+        <p class="dg-field-hint" id="dg-voucher-extract-reread-hint"><?= AccountingUiText::e('Gespeicherte Datei noch einmal analysieren (z.&nbsp;B. nach Install-Import).') ?></p>
       </div>
       <div class="dg-voucher-extract" id="dg-voucher-extract" hidden>
         <div class="dg-voucher-extract__status" id="dg-voucher-extract-status"></div>
@@ -484,7 +484,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           <div class="dg-voucher-extract__data">
             <div class="dg-voucher-extract__fields" id="dg-voucher-extract-fields"></div>
             <div class="dg-voucher-extract__matches" id="dg-voucher-extract-matches" hidden>
-              <h3 class="dg-subsection-title">Katalog-Vorschläge</h3>
+              <h3 class="dg-subsection-title"><?= AccountingUiText::e('Katalog-Vorschläge') ?></h3>
               <p class="dg-field-hint" id="dg-voucher-extract-matches-hint">
                 Bestehende Artikel/Leistungen zuordnen oder neu anlegen — erst nach Ihrer Bestätigung.
                 Neuanlage ohne Lagerbuchung. Einkaufspreis vom Beleg optional am Artikel speichern.
@@ -504,8 +504,8 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                 <input type="checkbox" id="dg-voucher-extract-contact-sync" checked>
                 Erkannte Stammdaten auch beim Kontakt speichern (nur leere Felder)
               </label>
-              <button type="button" class="dg-button dg-button--primary" id="dg-voucher-extract-apply">Vorschläge übernehmen</button>
-              <button type="button" class="dg-button dg-button--ghost" id="dg-voucher-extract-dismiss">Verwerfen</button>
+              <button type="button" class="dg-button dg-button--primary" id="dg-voucher-extract-apply"><?= AccountingUiText::e('Vorschläge übernehmen') ?></button>
+              <button type="button" class="dg-button dg-button--ghost" id="dg-voucher-extract-dismiss"><?= AccountingUiText::e('Verwerfen') ?></button>
             </div>
           </div>
         </div>
@@ -514,14 +514,14 @@ $paymentTermsPreview = PaymentTermsService::composeText(
     <?php endif; ?>
 
     <section class="dg-form-section">
-      <h2 class="dg-subsection-title">Beleg</h2>
+      <h2 class="dg-subsection-title"><?= AccountingUiText::e('Beleg') ?></h2>
       <div class="dg-form-grid">
         <label class="dg-field dg-field--wide">
-          <span>Belegart *</span>
+          <span><?= AccountingUiText::e('Belegart *') ?></span>
           <?php if ($isDienstleistungenFormFocus) : ?>
             <input type="hidden" name="voucher_type" id="dg-voucher-type" value="income">
             <input type="text" value="<?= View::escape($typeOptions['income'] ?? 'Einnahmen') ?>" readonly class="dg-input--computed">
-            <small class="dg-field-hint" id="dg-voucher-type-hint">Dienstleistungen — nur Einnahmen (Auftrag/Angebot).</small>
+            <small class="dg-field-hint" id="dg-voucher-type-hint"><?= AccountingUiText::e('Dienstleistungen — nur Einnahmen (Auftrag/Angebot).') ?></small>
           <?php else : ?>
             <select name="voucher_type" id="dg-voucher-type" required<?= $readOnly ? ' disabled' : '' ?>>
               <?php foreach ($typeOptions as $value => $label) : ?>
@@ -532,11 +532,11 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           <?php endif; ?>
         </label>
         <label class="dg-field" id="dg-voucher-document-kind-field"<?= $showDocumentKindField ? '' : ' hidden' ?>>
-          <span>Dokumentart</span>
+          <span><?= AccountingUiText::e('Dokumentart') ?></span>
           <?php if ($documentKindReadOnly) : ?>
             <input type="hidden" name="document_kind" id="dg-voucher-document-kind" value="<?= View::escape($selectedDocumentKind) ?>">
             <input type="text" value="<?= View::escape(VoucherDocumentKind::label($selectedDocumentKind)) ?>" readonly class="dg-input--computed">
-            <small class="dg-field-hint">Angebot, Auftrag, Lieferschein, Abschlags- und Schlussrechnung — nach dem Speichern nicht mehr änderbar.</small>
+            <small class="dg-field-hint"><?= AccountingUiText::e('Angebot, Auftrag, Lieferschein, Abschlags- und Schlussrechnung — nach dem Speichern nicht mehr änderbar.') ?></small>
           <?php else : ?>
             <select name="document_kind" id="dg-voucher-document-kind"<?= ($readOnly || !$showDocumentKindField) ? ' disabled' : '' ?>>
               <?php if ($documentKindOptions === []) : ?>
@@ -553,7 +553,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           <?php endif; ?>
         </label>
         <label class="dg-field" id="dg-voucher-document-status-field"<?= $showDocumentKindField && $documentStatusOptionsForKind !== [] ? '' : ' hidden' ?>>
-          <span>Dokumentstatus</span>
+          <span><?= AccountingUiText::e('Dokumentstatus') ?></span>
           <?php
             $statusIsClosed = VoucherDocumentStatus::isClosed($selectedDocumentStatus);
           ?>
@@ -561,7 +561,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
             <input type="hidden" name="document_status" value="<?= View::escape($selectedDocumentStatus) ?>">
             <input type="text" value="<?= View::escape(VoucherDocumentStatus::label($selectedDocumentStatus)) ?>" readonly class="dg-input--computed">
             <?php if ($statusIsClosed && !$readOnly) : ?>
-              <small class="dg-field-hint">Abgelaufen/storniert — bitte „Neu anbieten“ für ein neues Angebot mit aktuellen Preisen.</small>
+              <small class="dg-field-hint"><?= AccountingUiText::e('Abgelaufen/storniert — bitte „Neu anbieten“ für ein neues Angebot mit aktuellen Preisen.') ?></small>
             <?php endif; ?>
           <?php else : ?>
             <select name="document_status" id="dg-voucher-document-status"<?= !$showDocumentKindField ? ' disabled' : '' ?>>
@@ -580,11 +580,11 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                 </option>
               <?php endforeach; ?>
             </select>
-            <small class="dg-field-hint">Workflow: z. B. Angebot versendet → angenommen. Abgelaufen wird automatisch nach „gültig bis“.</small>
+            <small class="dg-field-hint"><?= AccountingUiText::e('Workflow: z. B. Angebot versendet → angenommen. Abgelaufen wird automatisch nach „gültig bis“.') ?></small>
           <?php endif; ?>
         </label>
         <label class="dg-field">
-          <span>Belegdatum *</span>
+          <span><?= AccountingUiText::e('Belegdatum *') ?></span>
           <?= View::dateInputDe('voucher_date', (string) ($form['voucher_date'] ?? ''), [
               'id' => 'dg-voucher-date',
               'required' => true,
@@ -624,13 +624,13 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                 <?= $isEdit
                     ? 'Aus dem Nummernkreis „' . View::escape($invoiceNumberRangeLabel) . '“, nachträglich nicht änderbar.'
                     : 'Wird beim Speichern automatisch aus dem Nummernkreis „' . View::escape($invoiceNumberRangeLabel) . '“ vergeben (Vorschau).' ?>
-                <a href="<?= View::escape(SettingsRegistry::tabUrl('nummernkreise') . '&ntype=' . rawurlencode((string) $invoiceNumberRangeType)) ?>">Nummernkreis einrichten</a>
+                <a href="<?= View::escape(SettingsRegistry::tabUrl('nummernkreise') . '&ntype=' . rawurlencode((string) $invoiceNumberRangeType)) ?>"><?= AccountingUiText::e('Nummernkreis einrichten') ?></a>
               <?php endif; ?>
             </small>
           <?php endif; ?>
         </label>
         <label class="dg-field dg-field--wide">
-          <span>Zahlungsstatus</span>
+          <span><?= AccountingUiText::e('Zahlungsstatus') ?></span>
           <select name="payment_status" id="dg-voucher-payment-status"<?= $readOnly ? ' disabled' : '' ?>>
             <?php foreach ($paymentOptions as $value => $label) : ?>
               <?php if ($value === VoucherPaymentStatus::TIP && !VoucherRepository::isExpenseType($selectedType)) {
@@ -649,7 +649,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
               Teilzahlung: <strong><?= View::escape($voucherTotalPaid) ?> €</strong>
               · Offen: <strong><?= View::escape($voucherOpenAmount) ?> €</strong>
               <?php if ($showPartialPaymentsUi && $voucherPayments === []) : ?>
-                · <a href="#dg-voucher-payments-section">Zahlungshistorie unten</a>
+                · <a href="#dg-voucher-payments-section"><?= AccountingUiText::e('Zahlungshistorie unten') ?></a>
               <?php endif; ?>
             </p>
           <?php endif; ?>
@@ -668,12 +668,12 @@ $paymentTermsPreview = PaymentTermsService::composeText(
       <?php endif; ?>
       <div class="dg-form-grid" id="dg-voucher-settlement-fields">
         <label class="dg-field">
-          <span>Skonto %</span>
+          <span><?= AccountingUiText::e('Skonto %') ?></span>
           <input type="number" name="discount_percent" min="0" max="100" step="1"
                  value="<?= View::escape((string) ($form['discount_percent'] ?? '0')) ?>"<?= $readOnly ? ' readonly' : '' ?>>
         </label>
         <label class="dg-field">
-          <span>Skontobetrag</span>
+          <span><?= AccountingUiText::e('Skontobetrag') ?></span>
           <input type="text" name="discount_amount" inputmode="decimal"
                  value="<?= View::escape((string) ($form['discount_amount'] ?? '')) ?>" placeholder="0,00"<?= $readOnly ? ' readonly' : '' ?>>
         </label>
@@ -682,11 +682,11 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           <input type="text" name="paid_amount" id="dg-voucher-paid-amount" inputmode="decimal"
                  value="<?= View::escape($voucherPayments !== [] ? $voucherTotalPaid : (string) ($form['paid_amount'] ?? '')) ?>" placeholder="0,00"<?= ($readOnly || $voucherPayments !== []) ? ' readonly' : '' ?><?= $voucherPayments !== [] ? ' class="dg-input--readonly"' : '' ?>>
           <?php if ($voucherPayments !== []) : ?>
-            <small class="dg-field-hint">Summe aus Zahlungshistorie — neue Zahlungen unten erfassen.</small>
+            <small class="dg-field-hint"><?= AccountingUiText::e('Summe aus Zahlungshistorie — neue Zahlungen unten erfassen.') ?></small>
           <?php endif; ?>
         </label>
         <label class="dg-field">
-          <span>Zahlungsdatum</span>
+          <span><?= AccountingUiText::e('Zahlungsdatum') ?></span>
           <?= View::dateInputDe('paid_at', (string) ($form['paid_at'] ?? ''), [
               'id' => 'dg-voucher-paid-at',
               'readonly' => $readOnly,
@@ -697,7 +697,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
 
       <?php if ($showPartialPaymentsUi) : ?>
         <div class="dg-voucher-payments dg-mt-4" id="dg-voucher-payments-section">
-          <h3 class="dg-subsection-title">Zahlungen / Teilzahlungen</h3>
+          <h3 class="dg-subsection-title"><?= AccountingUiText::e('Zahlungen / Teilzahlungen') ?></h3>
           <p class="dg-field-hint">
             Brutto: <strong><?= View::escape((string) ($form['gross_amount'] ?? '0,00')) ?> €</strong>
             · Gezahlt: <strong id="dg-voucher-total-paid"><?= View::escape($voucherTotalPaid) ?> €</strong>
@@ -716,11 +716,11 @@ $paymentTermsPreview = PaymentTermsService::composeText(
               <table class="dg-table">
                 <thead>
                   <tr>
-                    <th>Datum</th>
-                    <th>Art</th>
-                    <th>Kasse</th>
-                    <th class="dg-table__num">Betrag</th>
-                    <th>Verwendungszweck</th>
+                    <th><?= AccountingUiText::e('Datum') ?></th>
+                    <th><?= AccountingUiText::e('Art') ?></th>
+                    <th><?= AccountingUiText::e('Kasse') ?></th>
+                    <th class="dg-table__num"><?= AccountingUiText::e('Betrag') ?></th>
+                    <th><?= AccountingUiText::e('Verwendungszweck') ?></th>
                     <th>TSE</th>
                     <?php if (!$readOnly) : ?><th></th><?php endif; ?>
                   </tr>
@@ -740,7 +740,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                       <td><?= View::escape((string) ($payment['reference_text'] ?? '')) ?></td>
                       <td>
                         <?php if ($tseSigned) : ?>
-                          <span class="dg-badge dg-badge--ok">Signiert</span>
+                          <span class="dg-badge dg-badge--ok"><?= AccountingUiText::e('Signiert') ?></span>
                         <?php else : ?>
                           <span class="dg-muted">—</span>
                         <?php endif; ?>
@@ -748,14 +748,14 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                       <?php if (!$readOnly) : ?>
                         <td>
                           <?php if ($tseSigned) : ?>
-                            <span class="dg-muted" title="TSE-signierte Barzahlung kann nicht gelöscht werden.">—</span>
+                            <span class="dg-muted" title="<?= AccountingUiText::e('TSE-signierte Barzahlung kann nicht gelöscht werden.') ?>">—</span>
                           <?php else : ?>
                             <span class="dg-table__actions-group">
                               <button
                                 type="submit"
                                 class="dg-button dg-button--ghost dg-button--small"
                                 form="dg-voucher-payment-delete-<?= (int) ($payment['id'] ?? 0) ?>"
-                                aria-label="Zahlung löschen"
+                                aria-label="<?= AccountingUiText::e('Zahlung löschen') ?>"
                                 onclick="return confirm('Zahlung wirklich entfernen?');"
                               >×</button>
                             </span>
@@ -768,27 +768,27 @@ $paymentTermsPreview = PaymentTermsService::composeText(
               </table>
             </div>
           <?php else : ?>
-            <p class="dg-muted">Noch keine Zahlungen erfasst.</p>
+            <p class="dg-muted"><?= AccountingUiText::e('Noch keine Zahlungen erfasst.') ?></p>
           <?php endif; ?>
 
           <?php if (!$readOnly) : ?>
             <div id="dg-voucher-payment-add-form" class="dg-voucher-payments__add dg-mt-3">
               <fieldset class="dg-form-section dg-fieldset">
-                <legend>Neue Zahlung erfassen</legend>
+                <legend><?= AccountingUiText::e('Neue Zahlung erfassen') ?></legend>
                 <div class="dg-form-grid">
                   <label class="dg-field">
-                    <span>Betrag</span>
+                    <span><?= AccountingUiText::e('Betrag') ?></span>
                     <input type="text" name="payment_new_amount" form="dg-voucher-payment-add" inputmode="decimal" placeholder="0,00" required>
                   </label>
                   <label class="dg-field">
-                    <span>Datum</span>
+                    <span><?= AccountingUiText::e('Datum') ?></span>
                     <?= View::dateInputDe('payment_new_date', date('Y-m-d'), [
                         'form' => 'dg-voucher-payment-add',
                         'required' => true,
                     ]) ?>
                   </label>
                   <label class="dg-field">
-                    <span>Zahlungsart</span>
+                    <span><?= AccountingUiText::e('Zahlungsart') ?></span>
                     <select name="payment_new_method" id="dg-voucher-payment-new-method" form="dg-voucher-payment-add">
                       <?php foreach (VoucherPaymentRepository::methodOptions() as $methodKey => $methodLabel) : ?>
                         <option value="<?= View::escape($methodKey) ?>"><?= View::escape($methodLabel) ?></option>
@@ -797,9 +797,9 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                   </label>
                   <?php if ($cashRegisterOptions !== []) : ?>
                     <label class="dg-field" id="dg-voucher-payment-register-field">
-                      <span>Kasse (bei Bar)</span>
+                      <span><?= AccountingUiText::e('Kasse (bei Bar)') ?></span>
                       <select name="payment_new_cash_register_id" form="dg-voucher-payment-add">
-                        <option value="">— bitte wählen —</option>
+                        <option value=""><?= AccountingUiText::e('— bitte wählen —') ?></option>
                         <?php foreach ($cashRegisterOptions as $regOpt) : ?>
                           <?php $rid = (int) ($regOpt['id'] ?? 0); ?>
                           <option value="<?= $rid ?>"<?= count($cashRegisterOptions) === 1 ? ' selected' : '' ?>>
@@ -807,16 +807,16 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                           </option>
                         <?php endforeach; ?>
                       </select>
-                      <small class="dg-field-hint">Pflicht bei Barzahlung.</small>
+                      <small class="dg-field-hint"><?= AccountingUiText::e('Pflicht bei Barzahlung.') ?></small>
                     </label>
                   <?php endif; ?>
                   <label class="dg-field dg-field--wide">
-                    <span>Verwendungszweck / Notiz</span>
+                    <span><?= AccountingUiText::e('Verwendungszweck / Notiz') ?></span>
                     <input type="text" name="payment_new_reference" form="dg-voucher-payment-add" maxlength="255" placeholder="optional">
                   </label>
                 </div>
                 <div class="dg-form-actions">
-                  <button type="submit" class="dg-button dg-button--primary dg-button--small" form="dg-voucher-payment-add">Zahlung buchen</button>
+                  <button type="submit" class="dg-button dg-button--primary dg-button--small" form="dg-voucher-payment-add"><?= AccountingUiText::e('Zahlung buchen') ?></button>
                 </div>
               </fieldset>
             </div>
@@ -825,15 +825,15 @@ $paymentTermsPreview = PaymentTermsService::composeText(
       <?php endif; ?>
 
       <div id="dg-voucher-payment-terms-section" class="dg-voucher-payment-terms dg-mt-4"<?= $showPaymentTerms ? '' : ' hidden' ?>>
-        <h3 class="dg-subsection-title">Zahlungsbedingungen (Skonto-Stufen)</h3>
-        <p class="dg-field-hint">Voreinstellungen aus <a href="<?= View::escape(SettingsRegistry::tabUrl('payment-terms')) ?>">Einstellungen → Zahlungsbedingungen</a>. Negative % = Skonto, positive % = Verzugszinsen.</p>
+        <h3 class="dg-subsection-title"><?= AccountingUiText::e('Zahlungsbedingungen (Skonto-Stufen)') ?></h3>
+        <p class="dg-field-hint"><?= AccountingUiText::e('Voreinstellungen aus') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('payment-terms')) ?>"><?= AccountingUiText::e('Einstellungen → Zahlungsbedingungen') ?></a><?= AccountingUiText::e('. Negative % = Skonto, positive % = Verzugszinsen.') ?></p>
         <div class="dg-table-wrap">
           <table class="dg-table" id="dg-voucher-payment-tiers-table">
             <thead>
               <tr>
-                <th>Tage</th>
-                <th>Änderung %</th>
-                <th>Bezeichnung</th>
+                <th><?= AccountingUiText::e('Tage') ?></th>
+                <th><?= AccountingUiText::e('Änderung %') ?></th>
+                <th><?= AccountingUiText::e('Bezeichnung') ?></th>
               </tr>
             </thead>
             <tbody id="dg-voucher-payment-tiers-body">
@@ -858,7 +858,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
         </div>
         <div class="dg-form-grid dg-mt-3">
           <label class="dg-field">
-            <span>Fälligkeitsdatum</span>
+            <span><?= AccountingUiText::e('Fälligkeitsdatum') ?></span>
             <?= View::dateInputDe('payment_due_date', (string) ($form['payment_due_date'] ?? ''), [
                 'id' => 'dg-voucher-payment-due-date',
                 'readonly' => $readOnly,
@@ -866,7 +866,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           </label>
           <?php if ($isEdit && (int) ($form['dunning_level'] ?? 0) > 0) : ?>
             <label class="dg-field">
-              <span>Mahnstufe</span>
+              <span><?= AccountingUiText::e('Mahnstufe') ?></span>
               <input type="text" value="<?= (int) ($form['dunning_level'] ?? 0) ?>" readonly class="dg-input--readonly">
               <small class="dg-field-hint">Mahngebühren gesamt: <?= View::escape(VoucherRepository::formatMoney((float) ($form['dunning_fee_total'] ?? 0))) ?> €</small>
             </label>
@@ -878,39 +878,39 @@ $paymentTermsPreview = PaymentTermsService::composeText(
 
     <section class="dg-form-section">
       <div class="dg-form-section__head">
-        <h2 class="dg-subsection-title">Lieferant / Kontakt</h2>
+        <h2 class="dg-subsection-title"><?= AccountingUiText::e('Lieferant / Kontakt') ?></h2>
         <?php if (!$readOnly && MenuRegistry::canAccess($user ?? null, 'kontakte')) : ?>
-          <a class="dg-button dg-button--small" id="dg-voucher-new-contact-link" href="<?= View::escape($newContactUrl) ?>">Neuen Kunden / Lieferanten anlegen</a>
+          <a class="dg-button dg-button--small" id="dg-voucher-new-contact-link" href="<?= View::escape($newContactUrl) ?>"><?= AccountingUiText::e('Neuen Kunden / Lieferanten anlegen') ?></a>
         <?php endif; ?>
       </div>
       <div class="dg-form-grid">
         <label class="dg-field dg-field--wide">
-          <span>Kontakt suchen</span>
+          <span><?= AccountingUiText::e('Kontakt suchen') ?></span>
           <input
             type="search"
             id="dg-voucher-contact-search"
             value="<?= View::escape($form['contact_label'] ?? '') ?>"
-            placeholder="Name, Firma oder E-Mail …"
+            placeholder="<?= AccountingUiText::e('Name, Firma oder E-Mail …') ?>"
             autocomplete="off"
             <?= $readOnly ? ' disabled' : '' ?>
           >
-          <small class="dg-field-hint" id="dg-voucher-contact-hint">Pflicht: einen gespeicherten Kontakt aus der Liste wählen.</small>
+          <small class="dg-field-hint" id="dg-voucher-contact-hint"><?= AccountingUiText::e('Pflicht: einen gespeicherten Kontakt aus der Liste wählen.') ?></small>
           <div id="dg-voucher-contact-results" class="dg-voucher-contact-results" hidden></div>
         </label>
         <label class="dg-field dg-field--wide">
-          <span>Lieferantenname (Freitext)</span>
+          <span><?= AccountingUiText::e('Lieferantenname (Freitext)') ?></span>
           <input type="text" name="supplier_name" id="dg-voucher-supplier-name" value="<?= View::escape($form['supplier_name'] ?? '') ?>" maxlength="191" translate="no"<?= $readOnly ? ' readonly' : '' ?>>
-          <small class="dg-field-hint">Wird vom gewählten Kontakt übernommen, kann bei Bedarf angepasst werden.</small>
+          <small class="dg-field-hint"><?= AccountingUiText::e('Wird vom gewählten Kontakt übernommen, kann bei Bedarf angepasst werden.') ?></small>
         </label>
         <?php if (!$readOnly) : ?>
         <input type="hidden" id="dg-voucher-match-vat-id" value="" autocomplete="off">
         <label class="dg-field dg-field--wide">
-          <span>CRM-Lieferantennummer (optional, nur für Vorschlag)</span>
+          <span><?= AccountingUiText::e('CRM-Lieferantennummer (optional, nur für Vorschlag)') ?></span>
           <input type="text" id="dg-voucher-match-supplier-number" value="" maxlength="50" autocomplete="off">
-          <small class="dg-field-hint">Nicht die Kundennummer beim Lieferanten — nur Ihre interne Lieferantennummer im CRM.</small>
+          <small class="dg-field-hint"><?= AccountingUiText::e('Nicht die Kundennummer beim Lieferanten — nur Ihre interne Lieferantennummer im CRM.') ?></small>
         </label>
         <div class="dg-field dg-field--wide dg-field--actions">
-          <button type="button" class="dg-button dg-button--small" id="dg-voucher-contact-match-run">Kontaktvorschlag prüfen</button>
+          <button type="button" class="dg-button dg-button--small" id="dg-voucher-contact-match-run"><?= AccountingUiText::e('Kontaktvorschlag prüfen') ?></button>
         </div>
         <div class="dg-field dg-field--wide dg-voucher-contact-match" id="dg-voucher-contact-match">
           <p class="dg-field-hint" id="dg-voucher-contact-match-hint" hidden></p>
@@ -922,11 +922,11 @@ $paymentTermsPreview = PaymentTermsService::composeText(
 
     <section class="dg-form-section" id="dg-voucher-invoice-items-section"<?= $showInvoiceItems ? '' : ' hidden' ?>>
       <div class="dg-form-section__head">
-        <h2 class="dg-subsection-title">Rechnungspositionen</h2>
+        <h2 class="dg-subsection-title"><?= AccountingUiText::e('Rechnungspositionen') ?></h2>
       </div>
       <div id="dg-voucher-document-texts-intro"<?= $showDocumentPositionTexts ? '' : ' hidden' ?>>
         <label class="dg-field dg-field--wide">
-          <span>Text vor den Positionen</span>
+          <span><?= AccountingUiText::e('Text vor den Positionen') ?></span>
           <textarea
             name="document_intro_text"
             id="dg-voucher-document-intro"
@@ -935,31 +935,31 @@ $paymentTermsPreview = PaymentTermsService::composeText(
             placeholder="<?= View::escape(DocumentPresentationSettings::defaultIntro($selectedDocumentKind)) ?>"
             <?= $readOnly ? ' readonly' : '' ?>
           ><?= View::escape((string) ($form['document_intro_text'] ?? '')) ?></textarea>
-          <small class="dg-field-hint">Erscheint auf Rechnung, PDF und in der E-Mail vor der Positionstabelle.</small>
+          <small class="dg-field-hint"><?= AccountingUiText::e('Erscheint auf Rechnung, PDF und in der E-Mail vor der Positionstabelle.') ?></small>
         </label>
       </div>
       <p class="dg-field-hint" id="dg-voucher-invoice-items-hint">
         <?php if ($selectedType === 'credit') : ?>
-          Kundengutschrift: Position ist mit <strong>Gutschein</strong> vorbelegt (Menge 1, Stück, USt 0&nbsp;%).
-          Bitte nur den <strong>Einzelpreis</strong> (oder die Summe) eintragen.
+          Kundengutschrift: Position ist mit <strong><?= AccountingUiText::e('Gutschein') ?></strong> vorbelegt (Menge 1, Stück, USt 0&nbsp;%).
+          Bitte nur den <strong><?= AccountingUiText::e('Einzelpreis') ?></strong> (oder die Summe) eintragen.
         <?php else : ?>
           Artikel und Leistungen aus dem Katalog — Buchungszeilen werden daraus automatisch erzeugt.
-          Betrag unter <strong>Einzelpreis</strong> oder direkt unter <strong>Summe</strong> eintragen.
-          <span class="dg-muted">Leistungen mit <strong>IMP-*</strong> haben oft keinen Festpreis (0,00 €) — Summe oder Einzelpreis manuell setzen.</span>
+          Betrag unter <strong><?= AccountingUiText::e('Einzelpreis') ?></strong> oder direkt unter <strong><?= AccountingUiText::e('Summe') ?></strong> eintragen.
+          <span class="dg-muted"><?= AccountingUiText::e('Leistungen mit') ?> <strong>IMP-*</strong> <?= AccountingUiText::e('haben oft keinen Festpreis (0,00 €) — Summe oder Einzelpreis manuell setzen.') ?></span>
         <?php endif; ?>
       </p>
       <div class="dg-table-wrap">
         <table class="dg-table dg-voucher-items__table">
           <thead>
             <tr>
-              <th>Artikel / Leistung</th>
-              <th>Charge / Serie</th>
-              <th>Leistungsbereich</th>
-              <th>Menge</th>
-              <th>Einheit</th>
-              <th>Einzelpreis brutto</th>
-              <th>USt %</th>
-              <th>Summe</th>
+              <th><?= AccountingUiText::e('Artikel / Leistung') ?></th>
+              <th><?= AccountingUiText::e('Charge / Serie') ?></th>
+              <th><?= AccountingUiText::e('Leistungsbereich') ?></th>
+              <th><?= AccountingUiText::e('Menge') ?></th>
+              <th><?= AccountingUiText::e('Einheit') ?></th>
+              <th><?= AccountingUiText::e('Einzelpreis brutto') ?></th>
+              <th><?= AccountingUiText::e('USt %') ?></th>
+              <th><?= AccountingUiText::e('Summe') ?></th>
               <?php if (!$readOnly) : ?><th></th><?php endif; ?>
             </tr>
           </thead>
@@ -974,7 +974,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
               $itemAreaId = (int) ($item['area_id'] ?? 0);
               ?>
               <tr class="dg-voucher-items__row" data-item-index="<?= (int) $index ?>">
-                <td class="dg-voucher-items-article-cell" data-label="Artikel / Leistung">
+                <td class="dg-voucher-items-article-cell" data-label="<?= AccountingUiText::e('Artikel / Leistung') ?>">
                   <?php if ($readOnly) : ?>
                     <?= View::escape($itemQuery !== '' ? $itemQuery : '—') ?>
                   <?php else : ?>
@@ -982,7 +982,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                       <input
                         type="search"
                         class="dg-voucher-items-article-query"
-                        placeholder="Artikel oder Leistung suchen …"
+                        placeholder="<?= AccountingUiText::e('Artikel oder Leistung suchen …') ?>"
                         autocomplete="off"
                         value="<?= View::escape($itemQuery) ?>"
                       >
@@ -995,7 +995,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                     </div>
                   <?php endif; ?>
                 </td>
-                <td class="dg-voucher-items-lot-cell" data-label="Charge / Serie">
+                <td class="dg-voucher-items-lot-cell" data-label="<?= AccountingUiText::e('Charge / Serie') ?>">
                   <?php if ($readOnly) : ?>
                     <?= View::escape((string) (($item['lot_code'] ?? '') !== '' ? $item['lot_code'] : '—')) ?>
                     <?php if (!empty($item['expiry_date'])) : ?>
@@ -1010,7 +1010,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                     ]) ?>
                   <?php endif; ?>
                 </td>
-                <td class="dg-voucher-items-area-cell" data-label="Leistungsbereich">
+                <td class="dg-voucher-items-area-cell" data-label="<?= AccountingUiText::e('Leistungsbereich') ?>">
                   <?php if ($readOnly) : ?>
                     <?= View::escape((string) ($item['area_name'] ?? '—')) ?>
                   <?php else : ?>
@@ -1027,7 +1027,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                     <input type="hidden" class="dg-voucher-items-area-name" name="items[<?= (int) $index ?>][area_name]" value="<?= View::escape((string) ($item['area_name'] ?? '')) ?>">
                   <?php endif; ?>
                 </td>
-                <td data-label="Menge">
+                <td data-label="<?= AccountingUiText::e('Menge') ?>">
                   <input
                     type="text"
                     class="dg-voucher-items-quantity"
@@ -1037,7 +1037,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                     <?= $readOnly ? ' readonly' : '' ?>
                   >
                 </td>
-                <td data-label="Einheit">
+                <td data-label="<?= AccountingUiText::e('Einheit') ?>">
                   <input
                     type="text"
                     class="dg-voucher-items-unit"
@@ -1047,7 +1047,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                     <?= $readOnly ? ' readonly' : '' ?>
                   >
                 </td>
-                <td data-label="Einzelpreis brutto">
+                <td data-label="<?= AccountingUiText::e('Einzelpreis brutto') ?>">
                   <input
                     type="text"
                     class="dg-voucher-items-unit-price"
@@ -1057,14 +1057,14 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                     <?= $readOnly ? ' readonly' : '' ?>
                   >
                 </td>
-                <td data-label="USt %">
+                <td data-label="<?= AccountingUiText::e('USt %') ?>">
                   <select class="dg-voucher-items-tax" name="items[<?= (int) $index ?>][tax_rate]"<?= $readOnly ? ' disabled' : '' ?>>
                     <?php foreach ($taxRates as $rate) : ?>
                       <option value="<?= (int) $rate ?>"<?= (int) ($item['tax_rate'] ?? 19) === $rate ? ' selected' : '' ?>><?= (int) $rate ?> %</option>
                     <?php endforeach; ?>
                   </select>
                 </td>
-                <td data-label="Summe">
+                <td data-label="<?= AccountingUiText::e('Summe') ?>">
                   <input
                     type="text"
                     class="dg-voucher-items-gross"
@@ -1077,7 +1077,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                 </td>
                 <?php if (!$readOnly) : ?>
                   <td class="dg-voucher-items-remove-cell">
-                    <button type="button" class="dg-button dg-button--ghost dg-voucher-items-remove" aria-label="Position entfernen">×</button>
+                    <button type="button" class="dg-button dg-button--ghost dg-voucher-items-remove" aria-label="<?= AccountingUiText::e('Position entfernen') ?>">×</button>
                   </td>
                 <?php endif; ?>
               </tr>
@@ -1085,7 +1085,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           </tbody>
         </table>
       </div>
-      <p class="dg-field-hint">Summe Positionen: <strong id="dg-voucher-invoice-items-sum">0,00</strong> €</p>
+      <p class="dg-field-hint"><?= AccountingUiText::e('Summe Positionen:') ?> <strong id="dg-voucher-invoice-items-sum">0,00</strong> €</p>
 
       <?php if (MenuRegistry::isGutscheinEnabled()) : ?>
       <?php
@@ -1104,20 +1104,20 @@ $paymentTermsPreview = PaymentTermsService::composeText(
             && VoucherDocumentKind::isBookable($selectedDocumentKind, $selectedType);
       ?>
       <div id="dg-voucher-gift-section" class="dg-voucher-gift-section dg-mt-5"<?= $showGiftRedemptions ? '' : ' hidden' ?>>
-        <h3 class="dg-subsection-title">Gutscheine</h3>
+        <h3 class="dg-subsection-title"><?= AccountingUiText::e('Gutscheine') ?></h3>
         <p class="dg-field-hint">
           <strong>Verkauf:</strong> Mehrzweck-Gutschein verkaufen (ohne USt, Verbindlichkeit) — der Code wird beim Speichern erzeugt.
-          <strong>Einlösung:</strong> vorhandenen Gutschein wählen — der Betrag wird vom Zahlbetrag abgezogen.
-          Übersicht: <a href="/app?page=gutscheine">Gutscheine</a>.
+          <strong><?= AccountingUiText::e('Einlösung:') ?></strong> vorhandenen Gutschein wählen — der Betrag wird vom Zahlbetrag abgezogen.
+          Übersicht: <a href="/app?page=gutscheine"><?= AccountingUiText::e('Gutscheine') ?></a>.
         </p>
         <div class="dg-table-wrap">
           <table class="dg-table dg-voucher-gift__table">
             <thead>
               <tr>
-                <th>Art</th>
-                <th>Gutschein / Bezeichnung</th>
-                <th>Restwert</th>
-                <th>Betrag brutto</th>
+                <th><?= AccountingUiText::e('Art') ?></th>
+                <th><?= AccountingUiText::e('Gutschein / Bezeichnung') ?></th>
+                <th><?= AccountingUiText::e('Restwert') ?></th>
+                <th><?= AccountingUiText::e('Betrag brutto') ?></th>
                 <?php if (!$readOnly) : ?><th></th><?php endif; ?>
               </tr>
             </thead>
@@ -1133,18 +1133,18 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                       : '';
                 ?>
                 <tr class="dg-voucher-gift__row" data-gift-index="<?= (int) $gIndex ?>" data-gift-kind="<?= View::escape($gKind) ?>">
-                  <td data-label="Art">
+                  <td data-label="<?= AccountingUiText::e('Art') ?>">
                     <?php if ($readOnly) : ?>
                       <?= $gKind === 'sale' ? 'Verkauf' : 'Einlösung' ?>
                       <input type="hidden" class="dg-voucher-gift-kind" name="gift_lines[<?= (int) $gIndex ?>][line_kind]" value="<?= View::escape($gKind) ?>">
                     <?php else : ?>
                       <select class="dg-voucher-gift-kind" name="gift_lines[<?= (int) $gIndex ?>][line_kind]">
-                        <option value="redeem"<?= $gKind === 'redeem' ? ' selected' : '' ?>>Einlösung</option>
-                        <option value="sale"<?= $gKind === 'sale' ? ' selected' : '' ?>>Verkauf</option>
+                        <option value="redeem"<?= $gKind === 'redeem' ? ' selected' : '' ?>><?= AccountingUiText::e('Einlösung') ?></option>
+                        <option value="sale"<?= $gKind === 'sale' ? ' selected' : '' ?>><?= AccountingUiText::e('Verkauf') ?></option>
                       </select>
                     <?php endif; ?>
                   </td>
-                  <td data-label="Gutschein / Bezeichnung">
+                  <td data-label="<?= AccountingUiText::e('Gutschein / Bezeichnung') ?>">
                     <?php if ($readOnly) : ?>
                       <?= View::escape($gLabel !== '' ? $gLabel : ($gTitle !== '' ? $gTitle : '—')) ?>
                       <input type="hidden" class="dg-voucher-gift-id" name="gift_lines[<?= (int) $gIndex ?>][gift_voucher_id]" value="<?= $gId > 0 ? (int) $gId : '' ?>">
@@ -1155,7 +1155,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                         <input
                           type="search"
                           class="dg-voucher-gift-query"
-                          placeholder="Code oder Titel suchen …"
+                          placeholder="<?= AccountingUiText::e('Code oder Titel suchen …') ?>"
                           autocomplete="off"
                           value="<?= View::escape($gLabel) ?>"
                         >
@@ -1168,16 +1168,16 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                         class="dg-voucher-gift-title"
                         name="gift_lines[<?= (int) $gIndex ?>][title]"
                         maxlength="255"
-                        placeholder="Bezeichnung (z. B. Mehrzweck-Gutschein)"
+                        placeholder="<?= AccountingUiText::e('Bezeichnung (z. B. Mehrzweck-Gutschein)') ?>"
                         value="<?= View::escape($gTitle) ?>"
                         <?= $gKind === 'sale' ? '' : ' hidden' ?>
                       >
                     <?php endif; ?>
                   </td>
-                  <td data-label="Restwert">
+                  <td data-label="<?= AccountingUiText::e('Restwert') ?>">
                     <input type="text" class="dg-voucher-gift-remaining dg-input--computed" value="" readonly tabindex="-1">
                   </td>
-                  <td data-label="Betrag brutto">
+                  <td data-label="<?= AccountingUiText::e('Betrag brutto') ?>">
                     <input
                       type="text"
                       class="dg-voucher-gift-amount"
@@ -1190,7 +1190,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                   </td>
                   <?php if (!$readOnly) : ?>
                     <td>
-                      <button type="button" class="dg-button dg-button--ghost dg-voucher-gift-remove" aria-label="Zeile entfernen">×</button>
+                      <button type="button" class="dg-button dg-button--ghost dg-voucher-gift-remove" aria-label="<?= AccountingUiText::e('Zeile entfernen') ?>">×</button>
                     </td>
                   <?php endif; ?>
                 </tr>
@@ -1200,7 +1200,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
         </div>
         <?php if (!$readOnly) : ?>
           <p class="dg-form-actions dg-mt-2">
-            <button type="button" class="dg-button dg-button--small" id="dg-voucher-gift-add">Gutschein-Zeile hinzufügen</button>
+            <button type="button" class="dg-button dg-button--small" id="dg-voucher-gift-add"><?= AccountingUiText::e('Gutschein-Zeile hinzufügen') ?></button>
           </p>
         <?php endif; ?>
         <p class="dg-field-hint">
@@ -1224,18 +1224,18 @@ $paymentTermsPreview = PaymentTermsService::composeText(
             && VoucherDocumentKind::isBookable($selectedDocumentKind, $selectedType);
       ?>
       <div id="dg-voucher-gift-section" class="dg-voucher-gift-section dg-mt-5"<?= $showGiftRedemptions ? '' : ' hidden' ?>>
-        <h3 class="dg-subsection-title">Gutscheine einlösen</h3>
+        <h3 class="dg-subsection-title"><?= AccountingUiText::e('Gutscheine einlösen') ?></h3>
         <p class="dg-field-hint">
           Geschenkgutscheine aus der Liste wählen — der Betrag wird vom Rechnungsbetrag abgezogen (Zahlbetrag).
-          Pflege: <a href="/app?page=buchhaltung-gutscheine">Buchhaltung → Gutscheine</a>.
+          Pflege: <a href="/app?page=buchhaltung-gutscheine"><?= AccountingUiText::e('Buchhaltung → Gutscheine') ?></a>.
         </p>
         <div class="dg-table-wrap">
           <table class="dg-table dg-voucher-gift__table">
             <thead>
               <tr>
-                <th>Gutschein</th>
-                <th>Restwert</th>
-                <th>Abzug brutto</th>
+                <th><?= AccountingUiText::e('Gutschein') ?></th>
+                <th><?= AccountingUiText::e('Restwert') ?></th>
+                <th><?= AccountingUiText::e('Abzug brutto') ?></th>
                 <?php if (!$readOnly) : ?><th></th><?php endif; ?>
               </tr>
             </thead>
@@ -1251,7 +1251,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                   $gRemaining = (string) ($gRow['remaining_gross'] ?? '');
                 ?>
                 <tr class="dg-voucher-gift__row" data-gift-index="<?= (int) $gIndex ?>">
-                  <td data-label="Gutschein">
+                  <td data-label="<?= AccountingUiText::e('Gutschein') ?>">
                     <?php if ($readOnly) : ?>
                       <?= View::escape($gLabel !== '' ? $gLabel : '—') ?>
                     <?php else : ?>
@@ -1259,7 +1259,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                         <input
                           type="search"
                           class="dg-voucher-gift-query"
-                          placeholder="Code oder Titel suchen …"
+                          placeholder="<?= AccountingUiText::e('Code oder Titel suchen …') ?>"
                           autocomplete="off"
                           value="<?= View::escape($gLabel) ?>"
                         >
@@ -1270,10 +1270,10 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                       </div>
                     <?php endif; ?>
                   </td>
-                  <td data-label="Restwert">
+                  <td data-label="<?= AccountingUiText::e('Restwert') ?>">
                     <input type="text" class="dg-voucher-gift-remaining dg-input--computed" value="<?= View::escape($gRemaining) ?>" readonly tabindex="-1">
                   </td>
-                  <td data-label="Abzug brutto">
+                  <td data-label="<?= AccountingUiText::e('Abzug brutto') ?>">
                     <input
                       type="text"
                       class="dg-voucher-gift-amount"
@@ -1286,7 +1286,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                   </td>
                   <?php if (!$readOnly) : ?>
                     <td>
-                      <button type="button" class="dg-button dg-button--ghost dg-voucher-gift-remove" aria-label="Zeile entfernen">×</button>
+                      <button type="button" class="dg-button dg-button--ghost dg-voucher-gift-remove" aria-label="<?= AccountingUiText::e('Zeile entfernen') ?>">×</button>
                     </td>
                   <?php endif; ?>
                 </tr>
@@ -1296,38 +1296,38 @@ $paymentTermsPreview = PaymentTermsService::composeText(
         </div>
         <?php if (!$readOnly) : ?>
           <p class="dg-form-actions dg-mt-2">
-            <button type="button" class="dg-button dg-button--small" id="dg-voucher-gift-add">Gutschein hinzufügen</button>
+            <button type="button" class="dg-button dg-button--small" id="dg-voucher-gift-add"><?= AccountingUiText::e('Gutschein hinzufügen') ?></button>
           </p>
         <?php endif; ?>
-        <p class="dg-field-hint">Gutschein-Abzug gesamt: <strong id="dg-voucher-gift-sum">0,00</strong> €</p>
+        <p class="dg-field-hint"><?= AccountingUiText::e('Gutschein-Abzug gesamt:') ?> <strong id="dg-voucher-gift-sum">0,00</strong> €</p>
       </div>
       <?php endif; ?>
 
       <div id="dg-voucher-document-texts-footer" class="dg-mt-3"<?= $showDocumentPositionTexts ? '' : ' hidden' ?>>
         <label class="dg-field dg-field--wide">
-          <span>Zusätzlicher Freitext (nach den Positionen)</span>
+          <span><?= AccountingUiText::e('Zusätzlicher Freitext (nach den Positionen)') ?></span>
           <textarea
             name="document_footer_text"
             id="dg-voucher-document-footer"
             rows="3"
             maxlength="4000"
-            placeholder="z. B. Zahlungsziel 14 Tage, 2 % Skonto bei Zahlung innerhalb von 7 Tagen …"
+            placeholder="<?= AccountingUiText::e('z. B. Zahlungsziel 14 Tage, 2 % Skonto bei Zahlung innerhalb von 7 Tagen …') ?>"
             <?= $readOnly ? ' readonly' : '' ?>
           ><?= View::escape((string) ($form['document_footer_text'] ?? '')) ?></textarea>
           <small class="dg-field-hint"><?= View::escape($documentFooterHint) ?></small>
         </label>
 
         <fieldset class="dg-form-section dg-field dg-field--wide dg-voucher-legal-clauses">
-          <legend>Gesetzliche Hinweise (Vorlagen)</legend>
+          <legend><?= AccountingUiText::e('Gesetzliche Hinweise (Vorlagen)') ?></legend>
           <p class="dg-field-hint">
             Standardformulierungen nach UStG — auf Rechnung, PDF und E-Mail unter dem Freitext.
-            <strong>Kleinunternehmer §&nbsp;19</strong> und <strong>Photovoltaik §&nbsp;12 Abs.&nbsp;3</strong>
+            <strong><?= AccountingUiText::e('Kleinunternehmer §&nbsp;19') ?></strong> und <strong><?= AccountingUiText::e('Photovoltaik §&nbsp;12 Abs.&nbsp;3') ?></strong>
             stehen unter
-            <a href="<?= View::escape(SettingsRegistry::tabUrl('firmendaten')) ?>">Firmendaten → Steuerliche Sonderfälle</a>
+            <a href="<?= View::escape(SettingsRegistry::tabUrl('firmendaten')) ?>"><?= AccountingUiText::e('Firmendaten → Steuerliche Sonderfälle') ?></a>
             (Firmenstatus, nicht pro Beleg).
           </p>
           <?php if ($legalClauseGroups === []) : ?>
-            <p class="dg-muted">Keine weiteren Vorlagen. Steuerliche Firmen-Sonderfälle siehe Firmendaten.</p>
+            <p class="dg-muted"><?= AccountingUiText::e('Keine weiteren Vorlagen. Steuerliche Firmen-Sonderfälle siehe Firmendaten.') ?></p>
           <?php endif; ?>
           <?php foreach ($legalClauseGroups as $groupLabel => $clauses) : ?>
             <div class="dg-voucher-legal-clauses__group">
@@ -1351,12 +1351,12 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                       >
                       <span class="dg-voucher-legal-clause__label"><?= View::escape((string) ($clauseMeta['label'] ?? '')) ?></span>
                       <?php if ($isSuggested) : ?>
-                        <span class="dg-badge dg-badge--pending">Vorschlag</span>
+                        <span class="dg-badge dg-badge--pending"><?= AccountingUiText::e('Vorschlag') ?></span>
                       <?php endif; ?>
                     </label>
                     <small class="dg-field-hint"><?= View::escape((string) ($clauseMeta['hint'] ?? '')) ?></small>
                     <details class="dg-voucher-legal-clause__preview">
-                      <summary>Textvorschau</summary>
+                      <summary><?= AccountingUiText::e('Textvorschau') ?></summary>
                       <p><?= View::escape((string) ($clauseMeta['text'] ?? '')) ?></p>
                     </details>
                   </li>
@@ -1365,7 +1365,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
             </div>
           <?php endforeach; ?>
           <div class="dg-voucher-legal-clauses__combined" id="dg-voucher-legal-clauses-preview-wrap" hidden>
-            <strong>Vorschau Fußtext gesamt</strong>
+            <strong><?= AccountingUiText::e('Vorschau Fußtext gesamt') ?></strong>
             <pre class="dg-voucher-legal-clauses__preview-text" id="dg-voucher-legal-clauses-preview"></pre>
           </div>
         </fieldset>
@@ -1373,26 +1373,26 @@ $paymentTermsPreview = PaymentTermsService::composeText(
     </section>
 
     <section class="dg-form-section" id="dg-voucher-booking-section">
-      <h2 class="dg-subsection-title">Buchung</h2>
+      <h2 class="dg-subsection-title"><?= AccountingUiText::e('Buchung') ?></h2>
       <div class="dg-form-grid">
         <label class="dg-field dg-field--wide">
-          <span>Buchungstext</span>
-          <input type="text" name="description" value="<?= View::escape($form['description'] ?? '') ?>" maxlength="500" placeholder="z. B. Büromaterial, Tankbeleg …"<?= $readOnly ? ' readonly' : '' ?>>
-          <small class="dg-field-hint">Freier Buchungstext für den konkreten Vorgang auf dem Beleg, nicht die Kontenbezeichnung. Beispiel: „Tankbeleg 03/2026“ oder „Büromaterial Müller“.</small>
+          <span><?= AccountingUiText::e('Buchungstext') ?></span>
+          <input type="text" name="description" value="<?= View::escape($form['description'] ?? '') ?>" maxlength="500" placeholder="<?= AccountingUiText::e('z. B. Büromaterial, Tankbeleg …') ?>"<?= $readOnly ? ' readonly' : '' ?>>
+          <small class="dg-field-hint"><?= AccountingUiText::e('Freier Buchungstext für den konkreten Vorgang auf dem Beleg, nicht die Kontenbezeichnung. Beispiel: „Tankbeleg 03/2026“ oder „Büromaterial Müller“.') ?></small>
         </label>
       </div>
 
       <div id="dg-voucher-booking-panel" class="dg-voucher-booking<?= $showInvoiceItems ? ' dg-voucher-booking--derived' : '' ?>">
         <?php if ($showInvoiceItems) : ?>
-          <p class="dg-field-hint dg-voucher-booking-derived-hint">Wird aus den Rechnungspositionen berechnet (Erlöskonten je Steuersatz).</p>
+          <p class="dg-field-hint dg-voucher-booking-derived-hint"><?= AccountingUiText::e('Wird aus den Rechnungspositionen berechnet (Erlöskonten je Steuersatz).') ?></p>
         <?php endif; ?>
         <div class="dg-table-wrap">
           <table class="dg-table dg-voucher-split__table">
             <thead>
               <tr>
-                <th>Konto</th>
-                <th id="dg-voucher-booking-amount-header">Brutto</th>
-                <th>USt %</th>
+                <th><?= AccountingUiText::e('Konto') ?></th>
+                <th id="dg-voucher-booking-amount-header"><?= AccountingUiText::e('Brutto') ?></th>
+                <th><?= AccountingUiText::e('USt %') ?></th>
                 <?php if (!$readOnly) : ?><th></th><?php endif; ?>
               </tr>
             </thead>
@@ -1414,7 +1414,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                         <input
                           type="search"
                           class="dg-voucher-split-account-query"
-                          placeholder="Konto suchen oder Nummer …"
+                          placeholder="<?= AccountingUiText::e('Konto suchen oder Nummer …') ?>"
                           autocomplete="off"
                           value="<?= View::escape($accountDisplay) ?>"
                         >
@@ -1447,7 +1447,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                   </td>
                   <?php if (!$readOnly) : ?>
                     <td>
-                      <button type="button" class="dg-button dg-button--ghost dg-voucher-split-remove" aria-label="Zeile entfernen">×</button>
+                      <button type="button" class="dg-button dg-button--ghost dg-voucher-split-remove" aria-label="<?= AccountingUiText::e('Zeile entfernen') ?>">×</button>
                     </td>
                   <?php endif; ?>
                 </tr>
@@ -1456,7 +1456,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           </table>
         </div>
         <p class="dg-field-hint" id="dg-voucher-account-tax-hint" hidden></p>
-        <p class="dg-field-hint" id="dg-voucher-booking-sum-hint">Summe Buchungszeilen: <strong id="dg-voucher-booking-sum">0,00</strong> €</p>
+        <p class="dg-field-hint" id="dg-voucher-booking-sum-hint"><?= AccountingUiText::e('Summe Buchungszeilen:') ?> <strong id="dg-voucher-booking-sum">0,00</strong> €</p>
       </div>
     </section>
 
@@ -1480,10 +1480,10 @@ $paymentTermsPreview = PaymentTermsService::composeText(
               <table class="dg-table dg-voucher-arap__table">
                 <thead>
                   <tr>
-                    <th>Konto</th>
-                    <th>Bezeichnung</th>
-                    <th>Betrag (brutto)</th>
-                    <th>USt %</th>
+                    <th><?= AccountingUiText::e('Konto') ?></th>
+                    <th><?= AccountingUiText::e('Bezeichnung') ?></th>
+                    <th><?= AccountingUiText::e('Betrag (brutto)') ?></th>
+                    <th><?= AccountingUiText::e('USt %') ?></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1521,7 +1521,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                 step="1"
                 value="<?= (int) $arapCurrentPercent ?>"
               >
-              <small class="dg-field-hint">Anteil in % für das Geschäftsjahr des Belegdatums.</small>
+              <small class="dg-field-hint"><?= AccountingUiText::e('Anteil in % für das Geschäftsjahr des Belegdatums.') ?></small>
             </label>
             <label class="dg-field">
               <span id="dg-voucher-arap-next-label"><?= View::escape((string) $nextFiscalYear) ?></span>
@@ -1537,23 +1537,23 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                 class="dg-input--computed"
                 tabindex="-1"
               >
-              <small class="dg-field-hint">Wird automatisch als Rest auf 100 % berechnet.</small>
+              <small class="dg-field-hint"><?= AccountingUiText::e('Wird automatisch als Rest auf 100 % berechnet.') ?></small>
             </label>
           </div>
           <div class="dg-voucher-arap-panel">
-            <h3 class="dg-voucher-arap-panel__title">Vorschau Verteilung</h3>
+            <h3 class="dg-voucher-arap-panel__title"><?= AccountingUiText::e('Vorschau Verteilung') ?></h3>
             <div class="dg-table-wrap">
               <table class="dg-table dg-voucher-arap__table">
                 <thead>
                   <tr>
-                    <th>Anteil</th>
-                    <th>Konto</th>
-                    <th>Bezeichnung</th>
-                    <th>Betrag (brutto)</th>
+                    <th><?= AccountingUiText::e('Anteil') ?></th>
+                    <th><?= AccountingUiText::e('Konto') ?></th>
+                    <th><?= AccountingUiText::e('Bezeichnung') ?></th>
+                    <th><?= AccountingUiText::e('Betrag (brutto)') ?></th>
                   </tr>
                 </thead>
                 <tbody id="dg-voucher-arap-preview-body">
-                  <tr><td colspan="4" class="dg-muted">Buchungszeilen erfassen, dann erscheint die Verteilung.</td></tr>
+                  <tr><td colspan="4" class="dg-muted"><?= AccountingUiText::e('Buchungszeilen erfassen, dann erscheint die Verteilung.') ?></td></tr>
                 </tbody>
               </table>
             </div>
@@ -1563,7 +1563,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
     </section>
 
     <section class="dg-form-section" id="dg-voucher-tax-section">
-      <h2 class="dg-subsection-title">Steuer &amp; Beträge</h2>
+      <h2 class="dg-subsection-title"><?= AccountingUiText::e('Steuer &amp; Beträge') ?></h2>
       <?php if (!$isBookableDocument) : ?>
         <p class="dg-field-hint" id="dg-voucher-nonbookable-tax-hint">
           Angebot / Auftragsbestätigung / Lieferschein: keine Buchung und keine USt-Voranmeldung.
@@ -1572,7 +1572,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
       <?php endif; ?>
       <div class="dg-form-grid">
         <label class="dg-field dg-field--wide" id="dg-voucher-reverse-charge-field"<?= !$isBookableDocument ? ' hidden' : '' ?>>
-          <span>Reverse Charge (§13b UStG)</span>
+          <span><?= AccountingUiText::e('Reverse Charge (§13b UStG)') ?></span>
           <?php if ($readOnly) : ?>
             <p class="dg-field-static">
               <?= $reverseCharge
@@ -1581,7 +1581,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
             </p>
           <?php else : ?>
             <select name="reverse_charge_type" id="dg-voucher-reverse-charge-type"<?= !$isBookableDocument ? ' disabled' : '' ?>>
-              <option value="">Kein Reverse Charge (normale USt.)</option>
+              <option value=""><?= AccountingUiText::e('Kein Reverse Charge (normale USt.)') ?></option>
               <?php foreach ($reverseChargeOptions as $rcValue => $rcLabel) : ?>
                 <option value="<?= View::escape($rcValue) ?>"<?= $reverseChargeType === $rcValue ? ' selected' : '' ?>><?= View::escape($rcLabel) ?></option>
               <?php endforeach; ?>
@@ -1593,17 +1593,17 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           </small>
         </label>
         <label class="dg-field">
-          <span>Bruttobetrag *</span>
+          <span><?= AccountingUiText::e('Bruttobetrag *') ?></span>
           <input type="text" name="gross_amount" id="dg-voucher-gross" inputmode="decimal" value="<?= View::escape($form['gross_amount'] ?? '') ?>" placeholder="0,00" readonly tabindex="-1" class="dg-input--computed"<?= $readOnly ? ' readonly' : '' ?>>
-          <small class="dg-field-hint" id="dg-voucher-gross-hint">Wird aus den Buchungszeilen berechnet.</small>
+          <small class="dg-field-hint" id="dg-voucher-gross-hint"><?= AccountingUiText::e('Wird aus den Buchungszeilen berechnet.') ?></small>
         </label>
         <label class="dg-field">
-          <span>Nettobetrag</span>
+          <span><?= AccountingUiText::e('Nettobetrag') ?></span>
           <input type="text" name="net_amount" id="dg-voucher-net" inputmode="decimal" value="<?= View::escape($form['net_amount'] ?? '') ?>" readonly tabindex="-1" class="dg-input--computed">
-          <small class="dg-field-hint" id="dg-voucher-net-hint">Wird aus den Buchungszeilen berechnet.</small>
+          <small class="dg-field-hint" id="dg-voucher-net-hint"><?= AccountingUiText::e('Wird aus den Buchungszeilen berechnet.') ?></small>
         </label>
         <div class="dg-field dg-field--wide dg-voucher-tax-breakdown">
-          <span>MwSt.-Aufschlüsselung</span>
+          <span><?= AccountingUiText::e('MwSt.-Aufschlüsselung') ?></span>
           <div class="dg-voucher-tax-breakdown__grid" role="list">
             <?php foreach ($taxRates as $rate) : ?>
               <?php
@@ -1628,17 +1628,17 @@ $paymentTermsPreview = PaymentTermsService::composeText(
 
       <div id="dg-voucher-rc-panels" class="dg-voucher-rc-panels"<?= ($reverseCharge && $isBookableDocument) ? '' : ' hidden' ?>>
         <div class="dg-voucher-rc-panel">
-          <h3 class="dg-voucher-rc-panel__title">Automatische Nebenbuchungen (§13b)</h3>
-          <p class="dg-field-hint">Bei §13b werden Vorsteuer und Umsatzsteuer zusätzlich auf die Steuerkonten gebucht (Soll/Haben).</p>
+          <h3 class="dg-voucher-rc-panel__title"><?= AccountingUiText::e('Automatische Nebenbuchungen (§13b)') ?></h3>
+          <p class="dg-field-hint"><?= AccountingUiText::e('Bei §13b werden Vorsteuer und Umsatzsteuer zusätzlich auf die Steuerkonten gebucht (Soll/Haben).') ?></p>
           <div class="dg-table-wrap">
             <table class="dg-table dg-voucher-rc-postings__table">
               <thead>
                 <tr>
                   <th>S/H</th>
-                  <th>Konto</th>
-                  <th>Bezeichnung</th>
-                  <th>Betrag</th>
-                  <th>UStVA</th>
+                  <th><?= AccountingUiText::e('Konto') ?></th>
+                  <th><?= AccountingUiText::e('Bezeichnung') ?></th>
+                  <th><?= AccountingUiText::e('Betrag') ?></th>
+                  <th><?= AccountingUiText::e('UStVA') ?></th>
                 </tr>
               </thead>
               <tbody id="dg-voucher-rc-postings-body">
@@ -1658,14 +1658,14 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           </div>
         </div>
         <div class="dg-voucher-rc-panel">
-          <h3 class="dg-voucher-rc-panel__title">USt-Voranmeldung (Kennziffern)</h3>
+          <h3 class="dg-voucher-rc-panel__title"><?= AccountingUiText::e('USt-Voranmeldung (Kennziffern)') ?></h3>
           <div class="dg-table-wrap">
             <table class="dg-table dg-voucher-rc-ustva__table">
               <thead>
                 <tr>
                   <th>Kz</th>
-                  <th>Bemessungsgrundlage</th>
-                  <th>Steuer</th>
+                  <th><?= AccountingUiText::e('Bemessungsgrundlage') ?></th>
+                  <th><?= AccountingUiText::e('Steuer') ?></th>
                 </tr>
               </thead>
               <tbody id="dg-voucher-rc-ustva-body">
@@ -1687,23 +1687,23 @@ $paymentTermsPreview = PaymentTermsService::composeText(
 
     <?php if ($isEdit && empty($isDraftVoucher) && $isBookableDocument) : ?>
     <section class="dg-form-section dg-voucher-ledger-postings" id="dg-voucher-ledger-section">
-      <h2 class="dg-subsection-title">Buchungssätze (Journal)</h2>
-      <p class="dg-field-hint">Automatisch erzeugt beim Speichern — Soll = Haben, mit DATEV-Steuerschlüssel und Belegfeldern.</p>
+      <h2 class="dg-subsection-title"><?= AccountingUiText::e('Buchungssätze (Journal)') ?></h2>
+      <p class="dg-field-hint"><?= AccountingUiText::e('Automatisch erzeugt beim Speichern — Soll = Haben, mit DATEV-Steuerschlüssel und Belegfeldern.') ?></p>
       <?php if ($ledgerPostings === []) : ?>
-        <p class="dg-muted">Noch keine Buchungen — Beleg speichern oder Beträge prüfen.</p>
+        <p class="dg-muted"><?= AccountingUiText::e('Noch keine Buchungen — Beleg speichern oder Beträge prüfen.') ?></p>
       <?php else : ?>
         <div class="dg-table-wrap">
           <table class="dg-table">
             <thead>
               <tr>
                 <th>S/H</th>
-                <th>Konto</th>
-                <th>Gegenkonto</th>
+                <th><?= AccountingUiText::e('Konto') ?></th>
+                <th><?= AccountingUiText::e('Gegenkonto') ?></th>
                 <th>BU</th>
-                <th>Belegfeld 1</th>
-                <th>Belegfeld 2</th>
-                <th class="dg-table__num">Betrag</th>
-                <th>Text</th>
+                <th><?= AccountingUiText::e('Belegfeld 1') ?></th>
+                <th><?= AccountingUiText::e('Belegfeld 2') ?></th>
+                <th class="dg-table__num"><?= AccountingUiText::e('Betrag') ?></th>
+                <th><?= AccountingUiText::e('Text') ?></th>
               </tr>
             </thead>
             <tbody>
@@ -1737,15 +1737,15 @@ $paymentTermsPreview = PaymentTermsService::composeText(
     <?php endif; ?>
 
     <section class="dg-form-section">
-      <h2 class="dg-subsection-title">Notizen</h2>
+      <h2 class="dg-subsection-title"><?= AccountingUiText::e('Notizen') ?></h2>
       <label class="dg-field dg-field--wide">
-        <span>Interne Notizen</span>
+        <span><?= AccountingUiText::e('Interne Notizen') ?></span>
         <textarea name="notes" rows="3"<?= $readOnly ? ' readonly' : '' ?>><?= View::escape($form['notes'] ?? '') ?></textarea>
-        <small class="dg-field-hint">Nur intern — erscheint nicht auf dem Kunden-PDF.</small>
+        <small class="dg-field-hint"><?= AccountingUiText::e('Nur intern — erscheint nicht auf dem Kunden-PDF.') ?></small>
       </label>
       <?php if ($useNotesFileUpload) : ?>
         <div class="dg-voucher-files dg-voucher-files--notes dg-mt-3">
-          <h3 class="dg-subsection-title">Dokumente / Zeichnungen</h3>
+          <h3 class="dg-subsection-title"><?= AccountingUiText::e('Dokumente / Zeichnungen') ?></h3>
           <?php if (!$readOnly) : ?>
             <div class="dg-voucher-files__dropzone" id="dg-voucher-file-dropzone">
               <input type="file" name="voucher_files[]" id="dg-voucher-file-input"
@@ -1758,7 +1758,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           <?php endif; ?>
           <div class="dg-voucher-attachments" id="dg-voucher-attachments-live"<?= $voucherFiles === [] ? ' hidden' : '' ?>>
             <?php if ($voucherFiles !== []) : ?>
-              <h3 class="dg-subsection-title">Gespeicherte Dateien</h3>
+              <h3 class="dg-subsection-title"><?= AccountingUiText::e('Gespeicherte Dateien') ?></h3>
               <ul class="dg-voucher-attachments__list">
                 <?php foreach ($voucherFiles as $file) : ?>
                   <li class="dg-voucher-attachments__item">
@@ -1775,10 +1775,10 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                       <a href="<?= View::escape((string) $file['view_url']) ?>" target="_blank" rel="noopener" class="dg-voucher-attachments__name"><?= View::escape((string) $file['original_name']) ?></a>
                       <span class="dg-muted"><?= View::escape((string) ($file['size_label'] ?? '')) ?></span>
                       <span class="dg-voucher-attachments__links">
-                        <a href="<?= View::escape((string) $file['download_url']) ?>">Herunterladen</a>
+                        <a href="<?= View::escape((string) $file['download_url']) ?>"><?= AccountingUiText::e('Herunterladen') ?></a>
                         <?php if (!$readOnly && (int) ($voucherId ?? 0) > 0) : ?>
                           &middot;
-                          <button type="submit" form="dg-voucher-file-delete-<?= (int) $file['id'] ?>" class="dg-linklike dg-linklike--danger" onclick="return confirm('Diese Datei wirklich löschen?');">Löschen</button>
+                          <button type="submit" form="dg-voucher-file-delete-<?= (int) $file['id'] ?>" class="dg-linklike dg-linklike--danger" onclick="return confirm('Diese Datei wirklich löschen?');"><?= AccountingUiText::e('Löschen') ?></button>
                         <?php endif; ?>
                       </span>
                     </div>
@@ -1796,9 +1796,9 @@ $paymentTermsPreview = PaymentTermsService::composeText(
         <p class="dg-field-hint dg-field-hint--error" id="dg-voucher-save-hint"<?= (int) ($form['contact_id'] ?? 0) > 0 ? ' hidden' : '' ?>>
           Speichern erst möglich, wenn unter „Lieferant / Kontakt“ ein Kontakt aus der Liste gewählt wurde.
         </p>
-        <button type="submit" class="dg-button dg-button--primary" id="dg-voucher-save-btn" name="voucher_save_btn" value="1" form="dg-voucher-form">Beleg speichern</button>
-        <button type="submit" class="dg-button" id="dg-voucher-save-print-btn" name="voucher_save_and_print" value="1" form="dg-voucher-form">Speichern &amp; PDF</button>
-        <a class="dg-button" href="<?= View::escape($backHref) ?>">Abbrechen</a>
+        <button type="submit" class="dg-button dg-button--primary" id="dg-voucher-save-btn" name="voucher_save_btn" value="1" form="dg-voucher-form"><?= AccountingUiText::e('Beleg speichern') ?></button>
+        <button type="submit" class="dg-button" id="dg-voucher-save-print-btn" name="voucher_save_and_print" value="1" form="dg-voucher-form"><?= AccountingUiText::e('Speichern &amp; PDF') ?></button>
+        <a class="dg-button" href="<?= View::escape($backHref) ?>"><?= AccountingUiText::e('Abbrechen') ?></a>
       </div>
     <?php endif; ?>
   </form>
@@ -1836,7 +1836,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
   ?>
   <?php if (!$useNotesFileUpload && $voucherFiles !== []) : ?>
     <section class="dg-panel dg-voucher-attachments">
-      <h2 class="dg-subsection-title">Angehängte Dateien</h2>
+      <h2 class="dg-subsection-title"><?= AccountingUiText::e('Angehängte Dateien') ?></h2>
       <ul class="dg-voucher-attachments__list">
         <?php foreach ($voucherFiles as $file) : ?>
           <li class="dg-voucher-attachments__item">
@@ -1853,10 +1853,10 @@ $paymentTermsPreview = PaymentTermsService::composeText(
               <a href="<?= View::escape((string) $file['view_url']) ?>" target="_blank" rel="noopener" class="dg-voucher-attachments__name"><?= View::escape((string) $file['original_name']) ?></a>
               <span class="dg-muted"><?= View::escape((string) ($file['size_label'] ?? '')) ?></span>
               <span class="dg-voucher-attachments__links">
-                <a href="<?= View::escape((string) $file['download_url']) ?>">Herunterladen</a>
+                <a href="<?= View::escape((string) $file['download_url']) ?>"><?= AccountingUiText::e('Herunterladen') ?></a>
                 <?php if (!$readOnly) : ?>
                   &middot;
-                  <button type="submit" form="dg-voucher-file-delete-<?= (int) $file['id'] ?>" class="dg-linklike dg-linklike--danger" onclick="return confirm('Diese Datei wirklich löschen?');">Löschen</button>
+                  <button type="submit" form="dg-voucher-file-delete-<?= (int) $file['id'] ?>" class="dg-linklike dg-linklike--danger" onclick="return confirm('Diese Datei wirklich löschen?');"><?= AccountingUiText::e('Löschen') ?></button>
                 <?php endif; ?>
               </span>
             </div>
@@ -1878,9 +1878,9 @@ $paymentTermsPreview = PaymentTermsService::composeText(
 
   <template id="dg-voucher-invoice-item-row-template">
     <tr class="dg-voucher-items__row">
-      <td class="dg-voucher-items-article-cell" data-label="Artikel / Leistung">
+      <td class="dg-voucher-items-article-cell" data-label="<?= AccountingUiText::e('Artikel / Leistung') ?>">
         <div class="dg-voucher-items-article-wrap">
-          <input type="search" class="dg-voucher-items-article-query" placeholder="Artikel oder Leistung suchen …" autocomplete="off">
+          <input type="search" class="dg-voucher-items-article-query" placeholder="<?= AccountingUiText::e('Artikel oder Leistung suchen …') ?>" autocomplete="off">
           <input type="hidden" class="dg-voucher-items-article-id">
           <input type="hidden" class="dg-voucher-items-catalog-kind">
           <input type="hidden" class="dg-voucher-items-article-number">
@@ -1889,12 +1889,12 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           <div class="dg-article-search-results dg-voucher-items-search-results" hidden></div>
         </div>
       </td>
-      <td class="dg-voucher-items-lot-cell" data-label="Charge / Serie">
+      <td class="dg-voucher-items-lot-cell" data-label="<?= AccountingUiText::e('Charge / Serie') ?>">
         <input type="hidden" class="dg-voucher-items-lot-id">
         <input type="text" class="dg-voucher-items-lot-code" placeholder="Charge/Serie" maxlength="64">
         <?= View::dateInputDe('', '', ['class' => 'dg-voucher-items-expiry', 'title' => 'MHD']) ?>
       </td>
-      <td class="dg-voucher-items-area-cell" data-label="Leistungsbereich">
+      <td class="dg-voucher-items-area-cell" data-label="<?= AccountingUiText::e('Leistungsbereich') ?>">
         <select class="dg-voucher-items-area">
           <option value="">—</option>
           <?php foreach ($calendarAreas as $area) : ?>
@@ -1903,18 +1903,18 @@ $paymentTermsPreview = PaymentTermsService::composeText(
         </select>
         <input type="hidden" class="dg-voucher-items-area-name">
       </td>
-      <td data-label="Menge"><input type="text" class="dg-voucher-items-quantity" inputmode="decimal" value="1"></td>
-      <td data-label="Einheit"><input type="text" class="dg-voucher-items-unit" value="Stück" maxlength="64"></td>
-      <td data-label="Einzelpreis brutto"><input type="text" class="dg-voucher-items-unit-price" inputmode="decimal" placeholder="0,00"></td>
-      <td data-label="USt %">
+      <td data-label="<?= AccountingUiText::e('Menge') ?>"><input type="text" class="dg-voucher-items-quantity" inputmode="decimal" value="1"></td>
+      <td data-label="<?= AccountingUiText::e('Einheit') ?>"><input type="text" class="dg-voucher-items-unit" value="Stück" maxlength="64"></td>
+      <td data-label="<?= AccountingUiText::e('Einzelpreis brutto') ?>"><input type="text" class="dg-voucher-items-unit-price" inputmode="decimal" placeholder="0,00"></td>
+      <td data-label="<?= AccountingUiText::e('USt %') ?>">
         <select class="dg-voucher-items-tax">
           <?php foreach ($taxRates as $rate) : ?>
             <option value="<?= (int) $rate ?>"><?= (int) $rate ?> %</option>
           <?php endforeach; ?>
         </select>
       </td>
-      <td data-label="Summe"><input type="text" class="dg-voucher-items-gross" inputmode="decimal" placeholder="0,00"></td>
-      <td class="dg-voucher-items-remove-cell"><button type="button" class="dg-button dg-button--ghost dg-voucher-items-remove" aria-label="Position entfernen">×</button></td>
+      <td data-label="<?= AccountingUiText::e('Summe') ?>"><input type="text" class="dg-voucher-items-gross" inputmode="decimal" placeholder="0,00"></td>
+      <td class="dg-voucher-items-remove-cell"><button type="button" class="dg-button dg-button--ghost dg-voucher-items-remove" aria-label="<?= AccountingUiText::e('Position entfernen') ?>">×</button></td>
     </tr>
   </template>
 
@@ -1922,7 +1922,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
     <tr class="dg-voucher-split__row">
       <td class="dg-voucher-split-account-cell">
         <div class="dg-voucher-split-account-wrap">
-          <input type="search" class="dg-voucher-split-account-query" placeholder="Konto suchen oder Nummer …" autocomplete="off">
+          <input type="search" class="dg-voucher-split-account-query" placeholder="<?= AccountingUiText::e('Konto suchen oder Nummer …') ?>" autocomplete="off">
           <input type="hidden" class="dg-voucher-split-account">
           <div class="dg-account-search-results dg-voucher-split-search-results" hidden></div>
         </div>
@@ -1935,59 +1935,59 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           <?php endforeach; ?>
         </select>
       </td>
-      <td><button type="button" class="dg-button dg-button--ghost dg-voucher-split-remove" aria-label="Zeile entfernen">×</button></td>
+      <td><button type="button" class="dg-button dg-button--ghost dg-voucher-split-remove" aria-label="<?= AccountingUiText::e('Zeile entfernen') ?>">×</button></td>
     </tr>
   </template>
 
   <?php if (MenuRegistry::isGutscheinEnabled()) : ?>
   <template id="dg-voucher-gift-row-template">
     <tr class="dg-voucher-gift__row" data-gift-kind="redeem">
-      <td data-label="Art">
+      <td data-label="<?= AccountingUiText::e('Art') ?>">
         <select class="dg-voucher-gift-kind">
-          <option value="redeem" selected>Einlösung</option>
-          <option value="sale">Verkauf</option>
+          <option value="redeem" selected><?= AccountingUiText::e('Einlösung') ?></option>
+          <option value="sale"><?= AccountingUiText::e('Verkauf') ?></option>
         </select>
       </td>
-      <td data-label="Gutschein / Bezeichnung">
+      <td data-label="<?= AccountingUiText::e('Gutschein / Bezeichnung') ?>">
         <div class="dg-voucher-gift-search-wrap">
-          <input type="search" class="dg-voucher-gift-query" placeholder="Code oder Titel suchen …" autocomplete="off">
+          <input type="search" class="dg-voucher-gift-query" placeholder="<?= AccountingUiText::e('Code oder Titel suchen …') ?>" autocomplete="off">
           <div class="dg-article-search-results dg-voucher-gift-search-results" hidden></div>
         </div>
         <input type="hidden" class="dg-voucher-gift-id">
         <input type="hidden" class="dg-voucher-gift-code">
-        <input type="text" class="dg-voucher-gift-title" maxlength="255" placeholder="Bezeichnung (z. B. Mehrzweck-Gutschein)" hidden>
+        <input type="text" class="dg-voucher-gift-title" maxlength="255" placeholder="<?= AccountingUiText::e('Bezeichnung (z. B. Mehrzweck-Gutschein)') ?>" hidden>
       </td>
-      <td data-label="Restwert">
+      <td data-label="<?= AccountingUiText::e('Restwert') ?>">
         <input type="text" class="dg-voucher-gift-remaining dg-input--computed" readonly tabindex="-1">
       </td>
-      <td data-label="Betrag brutto">
+      <td data-label="<?= AccountingUiText::e('Betrag brutto') ?>">
         <input type="text" class="dg-voucher-gift-amount" inputmode="decimal" placeholder="0,00">
       </td>
       <td>
-        <button type="button" class="dg-button dg-button--ghost dg-voucher-gift-remove" aria-label="Zeile entfernen">×</button>
+        <button type="button" class="dg-button dg-button--ghost dg-voucher-gift-remove" aria-label="<?= AccountingUiText::e('Zeile entfernen') ?>">×</button>
       </td>
     </tr>
   </template>
   <?php else : ?>
   <template id="dg-voucher-gift-row-template">
     <tr class="dg-voucher-gift__row">
-      <td data-label="Gutschein">
+      <td data-label="<?= AccountingUiText::e('Gutschein') ?>">
         <div class="dg-voucher-gift-search-wrap">
-          <input type="search" class="dg-voucher-gift-query" placeholder="Code oder Titel suchen …" autocomplete="off">
+          <input type="search" class="dg-voucher-gift-query" placeholder="<?= AccountingUiText::e('Code oder Titel suchen …') ?>" autocomplete="off">
           <input type="hidden" class="dg-voucher-gift-id">
           <input type="hidden" class="dg-voucher-gift-code">
           <input type="hidden" class="dg-voucher-gift-title">
           <div class="dg-article-search-results dg-voucher-gift-search-results" hidden></div>
         </div>
       </td>
-      <td data-label="Restwert">
+      <td data-label="<?= AccountingUiText::e('Restwert') ?>">
         <input type="text" class="dg-voucher-gift-remaining dg-input--computed" readonly tabindex="-1">
       </td>
-      <td data-label="Abzug brutto">
+      <td data-label="<?= AccountingUiText::e('Abzug brutto') ?>">
         <input type="text" class="dg-voucher-gift-amount" inputmode="decimal" placeholder="0,00">
       </td>
       <td>
-        <button type="button" class="dg-button dg-button--ghost dg-voucher-gift-remove" aria-label="Zeile entfernen">×</button>
+        <button type="button" class="dg-button dg-button--ghost dg-voucher-gift-remove" aria-label="<?= AccountingUiText::e('Zeile entfernen') ?>">×</button>
       </td>
     </tr>
   </template>
