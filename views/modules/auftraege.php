@@ -51,7 +51,7 @@ $orderPageNum = (int) $paged['page'];
 $orderTotalPages = (int) $paged['total_pages'];
 $listExtraQuery = $orderTableSort->queryParams();
 $fmtDate = static function (string $iso): string {
-    return View::formatDateDeLabel($iso);
+    return View::formatDateLabel($iso);
 };
 $orderToolbar = [];
 if (OrderFulfillmentSettings::moduleEnabled('board')) {

@@ -4036,6 +4036,28 @@ switch ($path) {
             exit;
         }
 
+        // POST: Einstellungen Datum und Uhrzeit
+        if (
+            $page === 'einstellungen'
+            && $_SERVER['REQUEST_METHOD'] === 'POST'
+            && RoleResolver::isAdmin($user)
+            && isset($_POST['date_display_save'])
+        ) {
+            $redirect = SettingsRegistry::tabUrl('datum-uhrzeit');
+            if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                Flash::set('error', 'Ungültiges Formular (CSRF).');
+            } else {
+                try {
+                    DateDisplaySettings::save($_POST);
+                    Flash::set('success', 'Datum und Uhrzeit gespeichert.');
+                } catch (Throwable $e) {
+                    Flash::set('error', $e->getMessage());
+                }
+            }
+            header('Location: ' . $redirect, true, 302);
+            exit;
+        }
+
         // POST: Einstellungen CRM-Farbschema
         if (
             $page === 'einstellungen'
@@ -8898,6 +8920,7 @@ switch ($path) {
         $smtpTestReport = SmtpTestReport::pull();
         $appearanceConfig = AppearanceSettings::forForm();
         $crmThemeConfig = CrmThemeSettings::forForm();
+        $dateDisplayConfig = DateDisplaySettings::forForm();
         $departmentsData = DepartmentRepository::allWithMembers();
         $departmentStaffContacts = DepartmentRepository::assignableStaffContacts();
         $departmentEmployees = DepartmentRepository::assignableEmployees();
@@ -15082,6 +15105,7 @@ switch ($path) {
         $smtpTestReport = $smtpTestReport ?? null;
         $appearanceConfig = $appearanceConfig ?? AppearanceSettings::forForm();
         $crmThemeConfig = $crmThemeConfig ?? CrmThemeSettings::forForm();
+        $dateDisplayConfig = $dateDisplayConfig ?? DateDisplaySettings::forForm();
         $departmentsData = $departmentsData ?? DepartmentRepository::allWithMembers();
         $departmentStaffContacts = $departmentStaffContacts ?? DepartmentRepository::assignableStaffContacts();
         $departmentEmployees = $departmentEmployees ?? DepartmentRepository::assignableEmployees();

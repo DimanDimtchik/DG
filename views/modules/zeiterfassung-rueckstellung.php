@@ -81,7 +81,7 @@ $otOn = !empty($cfg['ot_enabled']);
   <?php endif; ?>
 
   <section class="dg-panel">
-    <h2 class="dg-subsection-title">Preview Stichtag <?= View::escape(View::formatDateDeLabel((string) ($preview['stichtag'] ?? ''))) ?></h2>
+    <h2 class="dg-subsection-title">Preview Stichtag <?= View::escape(View::formatDateLabel((string) ($preview['stichtag'] ?? ''))) ?></h2>
     <?php if ($rows === []) : ?>
       <p class="dg-muted">Keine Mitarbeiter-Kontakte.</p>
     <?php else : ?>
@@ -153,7 +153,7 @@ $otOn = !empty($cfg['ot_enabled']);
     <section class="dg-panel">
       <h2 class="dg-subsection-title">Buchungsentwurf</h2>
       <p>
-        Stichtag <?= View::escape(View::formatDateDeLabel((string) ($draft['batch_date'] ?? ''))) ?> ·
+        Stichtag <?= View::escape(View::formatDateLabel((string) ($draft['batch_date'] ?? ''))) ?> ·
         Urlaub <?= View::escape(number_format((float) ($draft['vacation_amount'] ?? 0), 2, ',', '')) ?> €
         <?php if ((float) ($draft['overtime_amount'] ?? 0) > 0) : ?>
           · Überstunden <?= View::escape(number_format((float) ($draft['overtime_amount'] ?? 0), 2, ',', '')) ?> €

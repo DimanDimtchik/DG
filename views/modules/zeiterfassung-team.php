@@ -13,7 +13,7 @@ $violations = $overtimeReminders['violations'] ?? [];
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
       <h1 class="dg-page-title">Team heute</h1>
-      <p class="dg-lead">Wer ist eingestempelt — <?= View::escape(View::formatDateDe(date('Y-m-d'))) ?></p>
+      <p class="dg-lead">Wer ist eingestempelt — <?= View::escape(View::formatDate(date('Y-m-d'))) ?></p>
     </div>
     <div class="dg-toolbar">
       <a class="dg-button" href="/app?page=zeiterfassung">Meine Zeiterfassung</a>

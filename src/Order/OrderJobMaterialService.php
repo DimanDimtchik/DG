@@ -210,7 +210,7 @@ final class OrderJobMaterialService
                 'id' => $id,
                 'article_id' => (int) ($row['article_id'] ?? 0),
                 'label' => self::articleLabel($row)
-                    . ' · ' . DateDisplay::formatDateDeLabel((string) ($row['movement_date'] ?? ''))
+                    . ' · ' . DateDisplay::formatDateLabel((string) ($row['movement_date'] ?? ''))
                     . ' · ' . $qty
                     . ($reason !== '' ? ' · ' . $reason : ''),
             ];

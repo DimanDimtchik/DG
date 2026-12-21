@@ -38,11 +38,11 @@ ok(str_contains($forward, "Datum: 03.04.2026 11:40"), 'Weiterleitungszitat zeigt
 ok(!str_contains($forward, '2026-04-03'), 'Weiterleitungszitat zeigt kein ISO-Datum');
 
 $mailViews = [
-    'views/modules/post.php' => ['formatDateTimeDeLabel', 'last_activity', 'received_at'],
-    'views/partials/contact-akte.php' => ['formatDateTimeDeLabel'],
+    'views/modules/post.php' => ['formatDateTimeLabel', 'last_activity', 'received_at'],
+    'views/partials/contact-akte.php' => ['formatDateTimeLabel', 'formatDateTimeDeLabel'],
     'views/modules/buchhaltung-beleg-form.php' => ['formatDateTimeDeLabel'],
-    'views/modules/kdv-kunde-form.php' => ['formatDateTimeDeLabel', 'activity_at', 'started_at', 'last_at', 'mailbox_created_at'],
-    'views/settings/tab-email.php' => ['formatDateTimeDeLabel', 'sent_at'],
+    'views/modules/kdv-kunde-form.php' => ['formatDateTimeLabel', 'formatDateDeLabel', 'activity_at', 'started_at', 'last_at', 'mailbox_created_at'],
+    'views/settings/tab-email.php' => ['formatDateTimeLabel', 'sent_at'],
 ];
 foreach ($mailViews as $relative => $needles) {
     $source = (string) file_get_contents(DG_ROOT . '/' . $relative);

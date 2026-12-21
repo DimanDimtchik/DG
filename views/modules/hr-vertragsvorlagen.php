@@ -46,7 +46,7 @@ $statusLabels = ContractTemplateRepository::statusLabels();
               $id = (int) ($row['id'] ?? 0);
               $status = (string) ($row['status'] ?? '');
               $updated = (string) ($row['updated_at'] ?? '');
-              $updatedLabel = View::formatDateTimeDeLabel($updated);
+              $updatedLabel = View::formatDateTimeLabel($updated);
             ?>
             <tr>
               <td><strong><?= View::escape((string) ($row['title'] ?? '')) ?></strong></td>

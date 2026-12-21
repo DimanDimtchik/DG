@@ -113,7 +113,7 @@ if ($dbConnected) {
                 <td><strong><?= View::escape((string) ($row['original_name'] ?? '')) ?></strong></td>
                 <td><?= View::escape((string) ($row['mime_type'] ?? '')) ?></td>
                 <td class="dg-table__num"><?= number_format((int) ($row['size_bytes'] ?? 0) / 1048576, 2, ',', '.') ?> MB</td>
-                <td><?= View::escape(View::formatDateTimeDeLabel((string) ($row['created_at'] ?? ''))) ?></td>
+                <td><?= View::escape(View::formatDateTimeLabel((string) ($row['created_at'] ?? ''))) ?></td>
                 <td class="dg-table__actions">
                   <div class="dg-table__actions-group">
                     <a class="dg-button dg-button--small" href="/app?page=videos-form&amp;id=<?= $id ?>">Öffnen</a>

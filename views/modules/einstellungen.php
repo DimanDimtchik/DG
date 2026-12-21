@@ -57,6 +57,8 @@
           <?php View::render('settings/tab-postboxes', compact('postboxes', 'postboxMemberOptions', 'kasConfigured')); ?>
         <?php elseif ($settingsSelection['template'] === 'fonts') : ?>
           <?php View::render('settings/tab-fonts', compact('appearanceConfig')); ?>
+        <?php elseif ($settingsSelection['template'] === 'date-display') : ?>
+          <?php View::render('settings/tab-date-display', compact('dateDisplayConfig', 'dbConnected')); ?>
         <?php elseif ($settingsSelection['template'] === 'crm-appearance') : ?>
           <?php View::render('settings/tab-crm-appearance', compact('crmThemeConfig', 'dbConnected')); ?>
         <?php elseif ($settingsSelection['template'] === 'departments') : ?>

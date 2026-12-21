@@ -27,7 +27,7 @@
         <dt>Leistung</dt><dd><?= $booking->articleId > 0 ? View::escape(CalendarArticleRepository::title($booking->articleId)) : '—' ?><?php if ($booking->articleId > 0) : ?> · <?= View::escape(CalendarArticleValidator::formatPrice(CalendarArticleRepository::priceGross($booking->articleId))) ?><?php endif; ?></dd>
         <dt>Mitarbeiter</dt><dd><?= $booking->employeeId > 0 ? View::escape(CalendarStaffRepository::employeeName($booking->employeeId)) : '—' ?></dd>
         <dt>Status</dt><dd><?= View::escape($booking->statusLabel()) ?></dd>
-        <dt>Erstellt</dt><dd><?= View::escape(View::formatDateTimeDeLabel($booking->createdAt)) ?></dd>
+        <dt>Erstellt</dt><dd><?= View::escape(View::formatDateTimeLabel($booking->createdAt)) ?></dd>
       </dl>
     </section>
     <section class="dg-panel">

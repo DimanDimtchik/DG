@@ -50,6 +50,14 @@ final class SettingsRegistry
                         'template' => 'fonts',
                         'kichel_aliases' => ['schriftart', 'schriftarten', 'font', 'fonts', 'typografie'],
                     ],
+                    'datum-uhrzeit' => [
+                        'label' => 'Datum und Uhrzeit',
+                        'lead' => 'Schreibweise von Datum und Uhrzeit sowie die Zeitzone für Uhrzeiten. Die Buchhaltung bleibt bei Tag.Monat.Jahr.',
+                        'template' => 'date-display',
+                        'kichel_aliases' => [
+                            'datumsformat', 'datum format', 'uhrzeitformat', 'zeitzone', 'datum und uhrzeit',
+                        ],
+                    ],
                     'crm-darstellung' => [
                         'label' => 'Software Design',
                         'lead' => 'Farben der CRM-Oberfläche: Menü, Seitenleiste, Hintergrund und Buttons.',

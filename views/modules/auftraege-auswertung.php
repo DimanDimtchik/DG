@@ -36,7 +36,7 @@ $fmtMoney = static function (float $amount): string {
     return VoucherRepository::formatMoney($amount) . ' €';
 };
 $fmtDate = static function (string $iso): string {
-    return View::formatDateDeLabel($iso);
+    return View::formatDateLabel($iso);
 };
 $canExportCsv = !empty($orderJobCanExportCsv);
 if (!$canExportCsv) {

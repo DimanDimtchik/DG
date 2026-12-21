@@ -420,7 +420,7 @@ final class OvertimeLotRepository
 
     private static function formatGermanDate(string $date): string
     {
-        $formatted = DateDisplay::formatDateDe($date);
+        $formatted = DateDisplay::formatDate($date);
 
         return $formatted !== '' ? $formatted : $date;
     }

@@ -31,34 +31,34 @@ foreach ($detail as $field) {
 ok($birth === '02.01.1990', 'Mitarbeiter-Detail zeigt das Geburtsdatum deutsch');
 
 $views = [
-    'views/modules/bilder.php' => ['formatDateTimeDeLabel', 'used_from'],
-    'views/modules/bilder-edit.php' => ['formatDateTimeDeLabel', 'uploaded_at'],
-    'views/modules/dokumentenverfasser.php' => ['formatDateTimeDeLabel', 'updated_at'],
-    'views/modules/dokumentenverfasser-form.php' => ['formatDateTimeDeLabel', 'created_at'],
-    'views/modules/hr-bewerber.php' => ['formatDateTimeDeLabel', 'updated_at'],
-    'views/modules/hr-bewerber-form.php' => ['formatDateTimeDeLabel', 'created_at'],
-    'views/modules/hr-stelle-form.php' => ['formatDateTimeDeLabel', 'created_at'],
-    'views/modules/kontakte-form.php' => ['formatDateTimeDeLabel', 'email_existence_checked_at'],
-    'views/partials/staff-access-invite.php' => ['formatDateTimeDeLabel', 'created_at'],
-    'views/modules/lager.php' => ['formatDateDeLabel', 'movement_date', 'inventory_date', 'closed_at'],
-    'views/modules/zeiterfassung-urlaub.php' => ['formatDateDeLabel', 'date_from', 'last_reminder_sent_at'],
-    'views/modules/zeiterfassung-abwesenheit.php' => ['formatDateDeLabel', 'date_from'],
-    'views/modules/zeiterfassung-konto.php' => ['formatDateDeLabel', 'accrued_date', 'work_date', 'created_at'],
-    'views/modules/zeiterfassung-lohnexport.php' => ['formatDateTimeDeLabel', 'created_at'],
-    'views/modules/zeiterfassung-kiosk.php' => ['formatDateTimeDeLabel', 'requested_at'],
-    'views/modules/lohn-auswertungen.php' => ['formatDateTimeDeLabel', 'created_at'],
-    'views/modules/lohn-monatslauf.php' => ['formatDateTimeDeLabel', 'created_at'],
-    'views/modules/lohn-beitragstabellen.php' => ['formatDateDeLabel', 'valid_from'],
-    'views/modules/kichel-protokoll.php' => ['formatDateTimeDeLabel', 'created_at'],
-    'views/modules/sicherheitsprotokoll.php' => ['formatDateTimeDeLabel', 'created_at'],
-    'views/modules/telefon.php' => ['formatDateTimeDeLabel', 'started_at'],
-    'views/modules/reklamation-form.php' => ['formatDateTimeDeLabel', 'created_at'],
-    'views/modules/videos.php' => ['formatDateTimeDeLabel', 'created_at'],
-    'views/modules/rezeptur-maschinen.php' => ['formatDateTimeDeLabel', 'starts_at', 'performed_at'],
-    'views/settings/tab-backup.php' => ['formatDateTimeDeLabel', 'formatDateDeLabel'],
-    'views/settings/tab-calendar-team.php' => ['formatDateDeLabel', 'start_date'],
-    'views/settings/tab-recruiting-privacy.php' => ['formatDateTimeDeLabel', 'dsb_signed_off_at'],
-    'views/modules/auftrag.php' => ['formatDateDeLabel', 'formatDateTimeDeLabel'],
+    'views/modules/bilder.php' => ['formatDateTimeLabel', 'used_from'],
+    'views/modules/bilder-edit.php' => ['formatDateTimeLabel', 'uploaded_at'],
+    'views/modules/dokumentenverfasser.php' => ['formatDateTimeLabel', 'updated_at'],
+    'views/modules/dokumentenverfasser-form.php' => ['formatDateTimeLabel', 'created_at'],
+    'views/modules/hr-bewerber.php' => ['formatDateTimeLabel', 'updated_at'],
+    'views/modules/hr-bewerber-form.php' => ['formatDateTimeLabel', 'created_at'],
+    'views/modules/hr-stelle-form.php' => ['formatDateTimeLabel', 'created_at'],
+    'views/modules/kontakte-form.php' => ['formatDateTimeLabel', 'email_existence_checked_at'],
+    'views/partials/staff-access-invite.php' => ['formatDateTimeLabel', 'created_at'],
+    'views/modules/lager.php' => ['formatDateLabel', 'movement_date', 'inventory_date', 'closed_at'],
+    'views/modules/zeiterfassung-urlaub.php' => ['formatDateLabel', 'date_from', 'last_reminder_sent_at'],
+    'views/modules/zeiterfassung-abwesenheit.php' => ['formatDateLabel', 'date_from'],
+    'views/modules/zeiterfassung-konto.php' => ['formatDateLabel', 'accrued_date', 'work_date', 'created_at'],
+    'views/modules/zeiterfassung-lohnexport.php' => ['formatDateTimeLabel', 'created_at'],
+    'views/modules/zeiterfassung-kiosk.php' => ['formatDateTimeLabel', 'requested_at'],
+    'views/modules/lohn-auswertungen.php' => ['formatDateTimeLabel', 'created_at'],
+    'views/modules/lohn-monatslauf.php' => ['formatDateTimeLabel', 'created_at', 'formatDateDeLabel'],
+    'views/modules/lohn-beitragstabellen.php' => ['formatDateLabel', 'valid_from'],
+    'views/modules/kichel-protokoll.php' => ['formatDateTimeLabel', 'created_at'],
+    'views/modules/sicherheitsprotokoll.php' => ['formatDateTimeLabel', 'created_at'],
+    'views/modules/telefon.php' => ['formatDateTimeLabel', 'started_at'],
+    'views/modules/reklamation-form.php' => ['formatDateTimeLabel', 'created_at'],
+    'views/modules/videos.php' => ['formatDateTimeLabel', 'created_at'],
+    'views/modules/rezeptur-maschinen.php' => ['formatDateTimeLabel', 'starts_at', 'performed_at'],
+    'views/settings/tab-backup.php' => ['formatDateTimeLabel', 'formatDateLabel'],
+    'views/settings/tab-calendar-team.php' => ['formatDateLabel', 'start_date'],
+    'views/settings/tab-recruiting-privacy.php' => ['formatDateTimeLabel', 'dsb_signed_off_at'],
+    'views/modules/auftrag.php' => ['formatDateLabel', 'formatDateTimeLabel'],
 ];
 foreach ($views as $relative => $needles) {
     $source = (string) file_get_contents(DG_ROOT . '/' . $relative);
@@ -111,10 +111,10 @@ foreach ($rawDisplays as $relative => $needles) {
 }
 
 $material = (string) file_get_contents(DG_ROOT . '/src/Order/OrderJobMaterialService.php');
-ok(str_contains($material, 'DateDisplay::formatDateDeLabel'), 'Materialzeile zeigt das Bewegungsdatum deutsch');
+ok(str_contains($material, 'DateDisplay::formatDateLabel'), 'Materialzeile zeigt das Bewegungsdatum deutsch');
 
 $month = (string) file_get_contents(DG_ROOT . '/src/TimeTracking/TimeMonthReportService.php');
-ok(str_contains($month, 'DateDisplay::formatDateDeLabel($date)'), 'Monatsbericht zeigt den Tag deutsch');
+ok(str_contains($month, 'DateDisplay::formatDateLabel($date)'), 'Monatsbericht zeigt den Tag deutsch');
 ok(str_contains($month, "'date' => \$date"), 'Monatsbericht behält das ISO-Datum intern');
 
 $rateHelp = (string) file_get_contents(DG_ROOT . '/views/modules/lohn-beitragstabellen.php');

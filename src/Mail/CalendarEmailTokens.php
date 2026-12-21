@@ -75,7 +75,7 @@ final class CalendarEmailTokens
         $weekdays = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 
         return [
-            'datum' => $weekdays[(int) date('w', $ts)] . ', ' . date('d.m.Y', $ts),
+            'datum' => $weekdays[(int) date('w', $ts)] . ', ' . DateDisplay::formatDate(date('Y-m-d', $ts)),
             'zeit' => date('H:i', $ts) . ' Uhr',
         ];
     }

@@ -17,7 +17,7 @@ $statusLabels = OrderJobService::catalogStatusLabels();
 $ownOnly = !empty($orderJobOwnOnly);
 $ownLocked = !empty($orderJobOwnLocked);
 $fmtDate = static function (string $iso): string {
-    return View::formatDateDeLabel($iso);
+    return View::formatDateLabel($iso);
 };
 
 CrmAppScreen::make(

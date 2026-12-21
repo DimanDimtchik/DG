@@ -274,6 +274,6 @@ final class NumberRangeHistory
      */
     public static function formatDateTime(?string $value): string
     {
-        return DateDisplay::formatDateTimeDeLabel($value);
+        return DateDisplay::formatDateTimeLabel($value);
     }
 }

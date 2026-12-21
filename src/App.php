@@ -48,6 +48,12 @@ final class App
             return;
         }
 
+        try {
+            DateDisplaySettings::apply();
+        } catch (Throwable) {
+            // Anzeigeformat darf den Seitenaufruf nicht blockieren
+        }
+
         Firewall::inspect();
         LicenseGuard::verify();
 

@@ -616,7 +616,7 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
                   <?php foreach ($sepaExports as $ex) : ?>
                     <tr>
                       <td>#<?= (int) ($ex['id'] ?? 0) ?></td>
-                      <td><?= View::escape(View::formatDateTimeDeLabel((string) ($ex['created_at'] ?? ''))) ?></td>
+                      <td><?= View::escape(View::formatDateTimeLabel((string) ($ex['created_at'] ?? ''))) ?></td>
                       <td class="dg-table__num"><?= (int) ($ex['tx_count'] ?? 0) ?></td>
                       <td class="dg-table__num"><?= View::escape($money((float) ($ex['ctrl_sum'] ?? 0))) ?></td>
                       <td><?= !empty($ex['is_probe']) ? 'Test' : 'Produktiv' ?></td>
@@ -653,7 +653,7 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
             <tbody>
               <?php foreach ($events as $ev) : ?>
                 <tr>
-                  <td><?= View::escape(View::formatDateTimeDeLabel((string) ($ev['created_at'] ?? ''))) ?></td>
+                  <td><?= View::escape(View::formatDateTimeLabel((string) ($ev['created_at'] ?? ''))) ?></td>
                   <td><?= View::escape((string) ($ev['from_status'] ?? '')) ?></td>
                   <td><?= View::escape((string) ($ev['to_status'] ?? '')) ?></td>
                   <td><?= View::escape((string) ($ev['reason'] ?? '')) ?></td>

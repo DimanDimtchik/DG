@@ -206,8 +206,8 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
                 <tr>
                   <td><?= View::escape(TimeAbsenceService::typeLabel((string) ($row['type'] ?? ''))) ?></td>
                   <td>
-                    <?= View::escape(View::formatDateDeLabel((string) ($row['date_from'] ?? ''))) ?>
-                    – <?= View::escape(View::formatDateDeLabel((string) ($row['date_to'] ?? ''))) ?>
+                    <?= View::escape(View::formatDateLabel((string) ($row['date_from'] ?? ''))) ?>
+                    – <?= View::escape(View::formatDateLabel((string) ($row['date_to'] ?? ''))) ?>
                   </td>
                   <td class="dg-table__num"><?= View::escape(number_format((float) ($row['days_count'] ?? 0), 1, ',', '')) ?></td>
                   <td><?= View::escape(TimeVacationService::statusLabel((string) ($row['status'] ?? ''))) ?></td>
@@ -385,8 +385,8 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
                   </td>
                   <td><?= View::escape(TimeAbsenceService::typeLabel((string) ($row['type'] ?? ''))) ?></td>
                   <td>
-                    <?= View::escape(View::formatDateDeLabel((string) ($row['date_from'] ?? ''))) ?>
-                    – <?= View::escape(View::formatDateDeLabel((string) ($row['date_to'] ?? ''))) ?>
+                    <?= View::escape(View::formatDateLabel((string) ($row['date_from'] ?? ''))) ?>
+                    – <?= View::escape(View::formatDateLabel((string) ($row['date_to'] ?? ''))) ?>
                   </td>
                   <td><?= $reasonText !== '' ? View::escape($reasonText) : '—' ?></td>
                   <td>
@@ -564,8 +564,8 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
                   <td><?= View::escape($staffLabel($cid)) ?></td>
                   <td><?= View::escape(TimeAbsenceService::typeLabel((string) ($row['type'] ?? ''))) ?></td>
                   <td>
-                    <?= View::escape(View::formatDateDeLabel((string) ($row['date_from'] ?? ''))) ?>
-                    – <?= View::escape(View::formatDateDeLabel((string) ($row['date_to'] ?? ''))) ?>
+                    <?= View::escape(View::formatDateLabel((string) ($row['date_from'] ?? ''))) ?>
+                    – <?= View::escape(View::formatDateLabel((string) ($row['date_to'] ?? ''))) ?>
                   </td>
                   <td><?= View::escape(number_format((float) ($row['days_count'] ?? 0), 1, ',', '')) ?></td>
                   <td><?= View::escape(TimeVacationService::statusLabel((string) ($row['status'] ?? ''))) ?></td>

@@ -141,10 +141,10 @@ $fmtMoney = static function (float $amount): string {
     return VoucherRepository::formatMoney($amount) . ' €';
 };
 $fmtDate = static function (string $iso): string {
-    return View::formatDateDeLabel($iso);
+    return View::formatDateLabel($iso);
 };
 $fmtDateTime = static function (string $iso): string {
-    return View::formatDateTimeDeLabel($iso);
+    return View::formatDateTimeLabel($iso);
 };
 ?>
 <div class="dg-wrap">

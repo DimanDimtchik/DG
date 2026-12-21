@@ -48,7 +48,7 @@ $staff = is_array($kioskStaffOptions ?? null) ? $kioskStaffOptions : [];
             ?>
             <tr>
               <td><?= View::escape($name) ?></td>
-              <td><?= View::escape(View::formatDateTimeDeLabel((string) ($row['requested_at'] ?? ''))) ?></td>
+              <td><?= View::escape(View::formatDateTimeLabel((string) ($row['requested_at'] ?? ''))) ?></td>
               <td>
                 <form method="post" action="/app?page=zeiterfassung-kiosk" class="dg-inline-form">
                   <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">

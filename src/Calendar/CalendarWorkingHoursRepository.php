@@ -270,7 +270,7 @@ final class CalendarWorkingHoursRepository
      */
     public static function formatDate(string $dateYmd): string
     {
-        $formatted = DateDisplay::formatDateDe($dateYmd);
+        $formatted = DateDisplay::formatDate($dateYmd);
 
         return $formatted !== '' ? $formatted : $dateYmd;
     }

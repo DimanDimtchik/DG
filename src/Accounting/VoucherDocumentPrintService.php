@@ -355,7 +355,7 @@ final class VoucherDocumentPrintService
             }
         }
         $createdAtLabel = $createdAt !== ''
-            ? DateDisplay::formatDateTimeDe($createdAt)
+            ? DateDisplay::formatDateTimeDe($createdAt, DateDisplay::DEFAULT_TIMEZONE)
             : '';
 
         $acceptance = self::parseAcceptanceMeta($voucher);
@@ -445,7 +445,7 @@ final class VoucherDocumentPrintService
         return [
             'channel' => $channel,
             'channel_label' => $channel === 'mail' ? 'E-Mail' : ($channel === 'manual' ? 'manuelle Erfassung' : $channel),
-            'at_label' => $at !== '' ? DateDisplay::formatDateTimeDe($at) : '',
+            'at_label' => $at !== '' ? DateDisplay::formatDateTimeDe($at, DateDisplay::DEFAULT_TIMEZONE) : '',
             'by_label' => $by,
             'link_url' => $mailId > 0 ? '/app?page=post&mail_id=' . $mailId : '',
             'link_label' => $mailId > 0 ? 'Zur Annahme-E-Mail' : '',

@@ -71,7 +71,7 @@ $statusLabels = WebsiteFormRepository::statusOptions();
             <?php
               $status = (string) ($row['status'] ?? 'draft');
               $updated = (string) ($row['updated_at'] ?? '');
-              $updatedLabel = View::formatDateTimeDeLabel($updated);
+              $updatedLabel = View::formatDateTimeLabel($updated);
               $unread = (int) ($row['unread_count'] ?? 0);
               $total = (int) ($row['submission_count'] ?? 0);
               $fid = (int) ($row['id'] ?? 0);

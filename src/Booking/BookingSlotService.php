@@ -482,7 +482,7 @@ final class BookingSlotService
         $labels = CalendarStaffRepository::weekdayLabels();
         $weekday = (int) $day->format('N');
 
-        return ($labels[$weekday] ?? $day->format('l')) . ', ' . DateDisplay::formatDateDe($day->format('Y-m-d'));
+        return ($labels[$weekday] ?? $day->format('l')) . ', ' . DateDisplay::formatDate($day->format('Y-m-d'));
     }
 
     /**

@@ -63,7 +63,7 @@ final class Booking
      */
     public function slotFormatted(): string
     {
-        $formatted = DateDisplay::formatDateTimeDe($this->slotDatetime);
+        $formatted = DateDisplay::formatDateTime($this->slotDatetime);
 
         return $formatted !== '' ? $formatted : $this->slotDatetime;
     }
