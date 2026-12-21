@@ -58,13 +58,13 @@ if ($ownerUserId > 0) {
 }
 $overviewToolbar = [
     [
-        'label' => 'Zur Liste',
+        'label' => OrderUiText::shown('Zur Liste'),
         'href' => '/app?page=auftraege',
     ],
 ];
 if ($canExportCsv) {
     $overviewToolbar[] = [
-        'label' => 'CSV herunterladen',
+        'label' => OrderUiText::shown('CSV herunterladen'),
         'href' => '/app?' . http_build_query($csvQuery),
     ];
 }
@@ -101,10 +101,10 @@ $listExtraQuery = $tableSort->queryParams();
 
 CrmAppScreen::make(
     'auftraege-auswertung',
-    'Auswertung',
-    'Abgeschlossene Aufträge im Zeitraum. Die Zahlen sind Nachkalkulation und buchen nicht.',
+    OrderUiText::shown('Auswertung'),
+    OrderUiText::shown('Abgeschlossene Aufträge im Zeitraum. Die Zahlen sind Nachkalkulation und buchen nicht.'),
     [
-        CrmAppSection::make('dg-auftraege-auswertung', 'Auswertung', static function () use (
+        CrmAppSection::make('dg-auftraege-auswertung', OrderUiText::shown('Auswertung'), static function () use (
             $pageRows,
             $total,
             $pageNum,
@@ -131,12 +131,12 @@ CrmAppScreen::make(
             $dbConnected
         ): void {
             if (empty($dbConnected)) {
-                echo '<div class="dg-flash dg-flash--warning">Datenbank nicht verbunden. '
-                    . '<a href="' . View::escape(SettingsRegistry::tabUrl('datenbank')) . '">Einstellungen → Datenbank</a></div>';
+                echo '<div class="dg-flash dg-flash--warning">' . OrderUiText::e('Datenbank nicht verbunden.') . ' '
+                    . '<a href="' . View::escape(SettingsRegistry::tabUrl('datenbank')) . '">' . OrderUiText::e('Einstellungen → Datenbank') . '</a></div>';
                 return;
             }
             ?>
-      <p class="dg-field-hint">Nachkalkulation, keine Buchung. Betriebswirtschaftlich, nicht die Umsatzsteuer-Voranmeldung. Der Zeitraum folgt dem Abschlussdatum. Offene Aufträge zählen nicht.</p>
+      <p class="dg-field-hint"><?= OrderUiText::e('Nachkalkulation, keine Buchung. Betriebswirtschaftlich, nicht die Umsatzsteuer-Voranmeldung. Der Zeitraum folgt dem Abschlussdatum. Offene Aufträge zählen nicht.') ?></p>
       <form class="dg-form dg-mb-4" method="get" action="/app">
         <input type="hidden" name="page" value="auftraege-auswertung">
         <?php if ($tableSort->column() !== '') : ?>
@@ -148,17 +148,17 @@ CrmAppScreen::make(
         <?php endif; ?>
         <div class="dg-form-grid">
           <label class="dg-field">
-            <span>Von</span>
+            <span><?= OrderUiText::e('Von') ?></span>
             <input type="date" name="von" value="<?= View::escape($from) ?>">
           </label>
           <label class="dg-field">
-            <span>Bis</span>
+            <span><?= OrderUiText::e('Bis') ?></span>
             <input type="date" name="bis" value="<?= View::escape($to) ?>">
           </label>
           <label class="dg-field">
-            <span>Kunde</span>
+            <span><?= OrderUiText::e('Kunde') ?></span>
             <select name="kunde">
-              <option value="">Alle</option>
+              <option value=""><?= OrderUiText::e('Alle') ?></option>
               <?php foreach ($customers as $customer) : ?>
                 <?php $id = (int) ($customer['id'] ?? 0); ?>
                 <option value="<?= $id ?>"<?= $contactId === $id ? ' selected' : '' ?>><?= View::escape((string) ($customer['label'] ?? '')) ?></option>
@@ -166,9 +166,9 @@ CrmAppScreen::make(
             </select>
           </label>
           <label class="dg-field">
-            <span>Verantwortlich</span>
+            <span><?= OrderUiText::e('Verantwortlich') ?></span>
             <select name="verantwortlich">
-              <option value="">Alle</option>
+              <option value=""><?= OrderUiText::e('Alle') ?></option>
               <?php foreach ($owners as $owner) : ?>
                 <?php $id = (int) ($owner['id'] ?? 0); ?>
                 <option value="<?= $id ?>"<?= $ownerUserId === $id ? ' selected' : '' ?>><?= View::escape((string) ($owner['label'] ?? '')) ?></option>
@@ -177,30 +177,30 @@ CrmAppScreen::make(
           </label>
         </div>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary">Filtern</button>
+          <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Filtern') ?></button>
         </div>
       </form>
 
       <section class="dg-panel dg-mb-4">
-        <h2 class="dg-subsection-title">Summe</h2>
+        <h2 class="dg-subsection-title"><?= OrderUiText::e('Summe') ?></h2>
         <dl class="dg-dl">
-          <dt>Abgeschlossene Aufträge</dt>
+          <dt><?= OrderUiText::e('Abgeschlossene Aufträge') ?></dt>
           <dd><?= (int) $count ?></dd>
-          <dt>Umsatz netto</dt>
+          <dt><?= OrderUiText::e('Umsatz netto') ?></dt>
           <dd><?= View::escape($fmtMoney($revenue)) ?></dd>
-          <dt>Material</dt>
-          <dd><?= View::escape($materialTotal !== '' ? $materialTotal : OrderJobResultService::NOT_RECORDED) ?></dd>
-          <dt>Personalkosten</dt>
-          <dd><?= View::escape($laborTotal !== '' ? $laborTotal : OrderJobResultService::NOT_RECORDED) ?></dd>
+          <dt><?= OrderUiText::e('Material') ?></dt>
+          <dd><?= View::escape(OrderUiText::shown($materialTotal !== '' ? $materialTotal : OrderJobResultService::NOT_RECORDED)) ?></dd>
+          <dt><?= OrderUiText::e('Personalkosten') ?></dt>
+          <dd><?= View::escape(OrderUiText::shown($laborTotal !== '' ? $laborTotal : OrderJobResultService::NOT_RECORDED)) ?></dd>
           <?php if ($machineVisible) : ?>
-            <dt>Maschinenkosten</dt>
-            <dd><?= View::escape($machineTotal !== '' ? $machineTotal : OrderJobResultService::NOT_RECORDED) ?></dd>
+            <dt><?= OrderUiText::e('Maschinenkosten') ?></dt>
+            <dd><?= View::escape(OrderUiText::shown($machineTotal !== '' ? $machineTotal : OrderJobResultService::NOT_RECORDED)) ?></dd>
           <?php endif; ?>
-          <dt>Auftragsergebnis</dt>
-          <dd><?= View::escape($resultTotal !== '' ? $resultTotal : OrderJobResultService::INCOMPLETE) ?></dd>
+          <dt><?= OrderUiText::e('Auftragsergebnis') ?></dt>
+          <dd><?= View::escape(OrderUiText::shown($resultTotal !== '' ? $resultTotal : OrderJobResultService::INCOMPLETE)) ?></dd>
         </dl>
         <?php if (!$resultComplete) : ?>
-          <p class="dg-field-hint">Fehlende Kosten zählen nicht als null. Das Ergebnis bleibt offen, solange eine angezeigte Kostenart nicht erfasst ist.</p>
+          <p class="dg-field-hint"><?= OrderUiText::e('Fehlende Kosten zählen nicht als null. Das Ergebnis bleibt offen, solange eine angezeigte Kostenart nicht erfasst ist.') ?></p>
         <?php endif; ?>
       </section>
 
@@ -214,7 +214,7 @@ CrmAppScreen::make(
             $columns = [
                 [
                     'key' => 'number',
-                    'label' => 'Nummer',
+                    'label' => OrderUiText::shown('Nummer'),
                     'sortable' => true,
                     'cell' => static function (array $row): string {
                         $number = trim((string) ($row['number'] ?? ''));
@@ -224,7 +224,7 @@ CrmAppScreen::make(
                 ],
                 [
                     'key' => 'customer',
-                    'label' => 'Kunde',
+                    'label' => OrderUiText::shown('Kunde'),
                     'sortable' => true,
                     'cell' => static function (array $row): string {
                         $customer = trim((string) ($row['customer'] ?? ''));
@@ -234,7 +234,7 @@ CrmAppScreen::make(
                 ],
                 [
                     'key' => 'owner',
-                    'label' => 'Verantwortlich',
+                    'label' => OrderUiText::shown('Verantwortlich'),
                     'sortable' => true,
                     'cell' => static function (array $row): string {
                         $owner = trim((string) ($row['owner'] ?? ''));
@@ -244,7 +244,7 @@ CrmAppScreen::make(
                 ],
                 [
                     'key' => 'closed_day',
-                    'label' => 'Abschluss',
+                    'label' => OrderUiText::shown('Abschluss'),
                     'sortable' => true,
                     'cell' => static function (array $row) use ($fmtDate): string {
                         return View::escape($fmtDate((string) ($row['closed_at'] ?? '')));
@@ -252,7 +252,7 @@ CrmAppScreen::make(
                 ],
                 [
                     'key' => 'revenue',
-                    'label' => 'Umsatz netto',
+                    'label' => OrderUiText::shown('Umsatz netto'),
                     'sortable' => true,
                     'num' => true,
                     'cell' => static function (array $row) use ($fmtMoney): string {
@@ -261,33 +261,33 @@ CrmAppScreen::make(
                 ],
                 [
                     'key' => 'material_label',
-                    'label' => 'Material',
+                    'label' => OrderUiText::shown('Material'),
                     'cell' => static function (array $row): string {
-                        return View::escape((string) ($row['material_label'] ?? OrderJobResultService::NOT_RECORDED));
+                        return View::escape(OrderUiText::shown((string) ($row['material_label'] ?? OrderJobResultService::NOT_RECORDED)));
                     },
                 ],
                 [
                     'key' => 'labor_label',
-                    'label' => 'Personalkosten',
+                    'label' => OrderUiText::shown('Personalkosten'),
                     'cell' => static function (array $row): string {
-                        return View::escape((string) ($row['labor_label'] ?? OrderJobResultService::NOT_RECORDED));
+                        return View::escape(OrderUiText::shown((string) ($row['labor_label'] ?? OrderJobResultService::NOT_RECORDED)));
                     },
                 ],
             ];
             if ($machineVisible) {
                 $columns[] = [
                     'key' => 'machine_label',
-                    'label' => 'Maschinenkosten',
+                    'label' => OrderUiText::shown('Maschinenkosten'),
                     'cell' => static function (array $row): string {
-                        return View::escape((string) ($row['machine_label'] ?? OrderJobResultService::NOT_RECORDED));
+                        return View::escape(OrderUiText::shown((string) ($row['machine_label'] ?? OrderJobResultService::NOT_RECORDED)));
                     },
                 ];
             }
             $columns[] = [
                 'key' => 'result_label',
-                'label' => 'Ergebnis',
+                'label' => OrderUiText::shown('Ergebnis'),
                 'cell' => static function (array $row): string {
-                    return View::escape((string) ($row['result_label'] ?? OrderJobResultService::INCOMPLETE));
+                    return View::escape(OrderUiText::shown((string) ($row['result_label'] ?? OrderJobResultService::INCOMPLETE)));
                 },
             ];
             ?>
@@ -297,7 +297,7 @@ CrmAppScreen::make(
                 $columns,
                 $pageRows,
                 $tableSort,
-                'Keine abgeschlossenen Aufträge in diesem Zeitraum.',
+                OrderUiText::shown('Keine abgeschlossenen Aufträge in diesem Zeitraum.'),
                 false,
                 static function (array $row): string {
                     $jobId = (int) ($row['id'] ?? 0);
@@ -305,7 +305,7 @@ CrmAppScreen::make(
                         return '—';
                     }
 
-                    return CrmDataTable::actionButton('Öffnen', '/app?page=auftrag&id=' . $jobId);
+                    return CrmDataTable::actionButton(OrderUiText::shown('Öffnen'), '/app?page=auftrag&id=' . $jobId);
                 }
             )->render();
             ?>

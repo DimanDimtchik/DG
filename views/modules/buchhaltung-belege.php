@@ -97,52 +97,52 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title"><?= $isDienstleistungenFocus ? 'Auftrag/Angebot' : 'Belege' ?></h1>
+      <h1 class="dg-page-title"><?= $isDienstleistungenFocus ? OrderUiText::shown('Auftrag/Angebot') : OrderUiText::shown('Belege') ?></h1>
       <p class="dg-lead">
         <?= $isDienstleistungenFocus
-            ? 'Angebote und Aufträge — Planung'
-            : 'Belegkette nach Dokumentart' ?> —
-        <?= (int) ($list['total'] ?? 0) ?> in dieser Ansicht · <?= View::escape($period->label) ?>
+            ? OrderUiText::shown('Angebote und Aufträge — Planung')
+            : OrderUiText::shown('Belegkette nach Dokumentart') ?> —
+        <?= (int) ($list['total'] ?? 0) ?> <?= OrderUiText::e('in dieser Ansicht') ?> · <?= View::escape($period->label) ?>
         <?php if ($actionTotal > 0) : ?>
-          · <a href="<?= View::escape($boardUrl(['section' => VoucherBelegeBoard::SECTION_ACTION, 'status' => '', 'page' => 1])) ?>"><?= (int) $actionTotal ?> handlungsbedürftig</a>
+          · <a href="<?= View::escape($boardUrl(['section' => VoucherBelegeBoard::SECTION_ACTION, 'status' => '', 'page' => 1])) ?>"><?= (int) $actionTotal ?> <?= OrderUiText::e('handlungsbedürftig') ?></a>
         <?php endif; ?>
       </p>
     </div>
     <?php if ($canEdit && $dbConnected) : ?>
       <?php if ($isDienstleistungenFocus) : ?>
-        <a class="dg-button dg-button--primary" href="/app?page=buchhaltung-beleg-form&amp;action=new&amp;voucher_type=income&amp;document_kind=work_order&amp;focus=dienstleistungen">Neues Auftrag/Angebot</a>
-        <a class="dg-button" href="/app?page=buchhaltung-belege">Alle Belege</a>
+        <a class="dg-button dg-button--primary" href="/app?page=buchhaltung-beleg-form&amp;action=new&amp;voucher_type=income&amp;document_kind=work_order&amp;focus=dienstleistungen"><?= OrderUiText::e('Neues Auftrag/Angebot') ?></a>
+        <a class="dg-button" href="/app?page=buchhaltung-belege"><?= OrderUiText::e('Alle Belege') ?></a>
       <?php else : ?>
-        <a class="dg-button dg-button--primary" href="/app?page=buchhaltung-beleg-form&amp;action=new">Neuer Beleg</a>
+        <a class="dg-button dg-button--primary" href="/app?page=buchhaltung-beleg-form&amp;action=new"><?= OrderUiText::e('Neuer Beleg') ?></a>
       <?php endif; ?>
     <?php endif; ?>
   </header>
 
   <?php if ($isDienstleistungenFocus) : ?>
     <div class="dg-flash dg-flash--info">
-      Dienstleistungen — Fokus Auftrag und Angebot.
-      Vollständige Belege (Rechnung &amp; Co.):
-      <a href="/app?page=buchhaltung-belege">Buchhaltung → Belege</a>.
+      <?= OrderUiText::e('Dienstleistungen — Fokus Auftrag und Angebot.') ?>
+      <?= OrderUiText::e('Vollständige Belege (Rechnung & Co.):') ?>
+      <a href="/app?page=buchhaltung-belege"><?= OrderUiText::e('Buchhaltung → Belege') ?></a>.
     </div>
   <?php endif; ?>
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Datenbank nicht verbunden. Belege können erst nach Konfiguration unter
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a> erfasst werden.
+      <?= OrderUiText::e('Datenbank nicht verbunden. Belege können erst nach Konfiguration unter') ?>
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= OrderUiText::e('Einstellungen → Datenbank') ?></a> <?= OrderUiText::e('erfasst werden.') ?>
     </div>
   <?php endif; ?>
 
   <?php if ($draftCount > 0) : ?>
     <div class="dg-flash dg-flash--info">
-      <?= (int) $draftCount ?> Beleg-Entwurf<?= $draftCount === 1 ? '' : 'e' ?>
+      <?= (int) $draftCount ?> <?= $draftCount === 1 ? OrderUiText::e('Beleg-Entwurf') : OrderUiText::e('Beleg-Entwürfe') ?>
       <?php if (($importPending['status'] ?? '') !== '' && ($importPending['status'] ?? '') !== 'todo') : ?>
-        aus dem Beleg-Import
+        <?= OrderUiText::e('aus dem Beleg-Import') ?>
       <?php endif; ?>
-      — bitte Kontakt, Betrag und Konto ergänzen.
-      <a href="#dg-belege-import-review"><?= View::escape(VoucherDraftImportService::userPhraseReviewDrafts()) ?></a>
+      — <?= OrderUiText::e('bitte Kontakt, Betrag und Konto ergänzen.') ?>
+      <a href="#dg-belege-import-review"><?= View::escape(OrderUiText::shown(VoucherDraftImportService::userPhraseReviewDrafts())) ?></a>
       ·
-      <a href="<?= View::escape($boardUrl(['section' => VoucherBelegeBoard::SECTION_ACTION, 'status' => 'drafts', 'page' => 1])) ?>">Entwürfe im Handlungsbedarf</a>
+      <a href="<?= View::escape($boardUrl(['section' => VoucherBelegeBoard::SECTION_ACTION, 'status' => 'drafts', 'page' => 1])) ?>"><?= OrderUiText::e('Entwürfe im Handlungsbedarf') ?></a>
     </div>
   <?php endif; ?>
 
@@ -170,14 +170,14 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
       <?php else : ?>
         keine offenen Pflichtprüfungen — Speichern oder Verwerfen möglich.
       <?php endif; ?>
-      <a href="#dg-belege-table-import">Zur Tabellenprüfung</a>
+      <a href="#dg-belege-table-import"><?= OrderUiText::e('Zur Tabellenprüfung') ?></a>
     </div>
   <?php endif; ?>
 
   <?php if ($canEdit && $dbConnected && !$isDienstleistungenFocus) : ?>
     <div class="dg-stack dg-mb-4">
       <section class="dg-panel" id="dg-belege-crm-import">
-        <h2>Belege importieren</h2>
+        <h2><?= OrderUiText::e('Belege importieren') ?></h2>
         <p class="dg-muted">
           PDF, Bilder oder E-Rechnung (XML) — optional als ZIP. Pro Datei entsteht ein Entwurf mit Anhang — ohne automatische Buchung.
           Danach <?= View::escape(VoucherDraftImportService::userPhraseReviewDrafts()) ?> (Kontakt, Betrag, Konto ergänzen).
@@ -187,7 +187,7 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
           <input type="hidden" name="crm_beleg_import" value="1">
           <div class="dg-form-grid">
             <label class="dg-field">
-              <span>Dateien</span>
+              <span><?= OrderUiText::e('Dateien') ?></span>
               <input
                 type="file"
                 name="beleg_files[]"
@@ -198,10 +198,10 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
             </label>
           </div>
           <p class="dg-field-hint">
-            Erlaubt: PDF, JPG, PNG, WEBP, GIF, XML sowie ZIP (max. 40 Dateien je Upload, ZIP max. 100&nbsp;MB).
+            <?= OrderUiText::e('Erlaubt: PDF, JPG, PNG, WEBP, GIF, XML sowie ZIP (max. 40 Dateien je Upload, ZIP max. 100&nbsp;MB).') ?>
           </p>
           <div class="dg-form-actions">
-            <button type="submit" class="dg-button dg-button--primary">Entwürfe anlegen</button>
+            <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Entwürfe anlegen') ?></button>
           </div>
         </form>
       </section>
@@ -249,37 +249,37 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
           'years' => $years,
       ]); ?>
       <label class="dg-field">
-        <span>Kunde / Kontakt</span>
+        <span><?= OrderUiText::e('Kunde / Kontakt') ?></span>
         <select name="contact_id" id="dg-voucher-contact-filter">
-          <option value="0">Alle Kontakte</option>
+          <option value="0"><?= OrderUiText::e('Alle Kontakte') ?></option>
           <?php foreach ($contacts as $c) : ?>
             <option value="<?= (int) $c['id'] ?>"<?= $contactId === (int) $c['id'] ? ' selected' : '' ?>><?= View::escape((string) $c['label']) ?></option>
           <?php endforeach; ?>
         </select>
       </label>
       <label class="dg-field">
-        <span>Betrag von</span>
+        <span><?= OrderUiText::e('Betrag von') ?></span>
         <input type="number" name="amount_min" step="0.01" min="0" value="<?= View::escape($amountMin) ?>" placeholder="0,00">
       </label>
       <label class="dg-field">
-        <span>Betrag bis</span>
+        <span><?= OrderUiText::e('Betrag bis') ?></span>
         <input type="number" name="amount_max" step="0.01" min="0" value="<?= View::escape($amountMax) ?>" placeholder="…">
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Suche</span>
-        <input type="search" name="s" value="<?= View::escape($search) ?>" placeholder="Lieferant, Rechnungsnr., Buchungstext, Konto …">
+        <span><?= OrderUiText::e('Suche') ?></span>
+        <input type="search" name="s" value="<?= View::escape($search) ?>" placeholder="<?= OrderUiText::e('Lieferant, Rechnungsnr., Buchungstext, Konto …') ?>">
       </label>
       <label class="dg-field dg-field--checkbox dg-field--check">
-        <span class="dg-visually-hidden">Nur Handlungsbedarf</span>
+        <span class="dg-visually-hidden"><?= OrderUiText::e('Nur Handlungsbedarf') ?></span>
         <label class="dg-checkbox">
           <input type="checkbox" name="actionable" value="1"<?= $actionableOnly ? ' checked' : '' ?>>
-          Nur handlungsbedürftig
+          <?= OrderUiText::e('Nur handlungsbedürftig') ?>
         </label>
       </label>
       <div class="dg-field dg-field--actions">
-        <button type="submit" class="dg-button dg-button--primary">Filtern</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Filtern') ?></button>
         <?php if ($hasActiveFilters) : ?>
-          <a class="dg-button" href="<?= View::escape($baseUrl . '&year=' . $year . '&section=' . rawurlencode($section)) ?>">Zurücksetzen</a>
+          <a class="dg-button" href="<?= View::escape($baseUrl . '&year=' . $year . '&section=' . rawurlencode($section)) ?>"><?= OrderUiText::e('Zurücksetzen') ?></a>
         <?php endif; ?>
       </div>
     </div>
@@ -299,13 +299,13 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
             <span class="dg-dept-accordion__icon" aria-hidden="true"></span>
             <span class="dg-dept-accordion__label">
               <strong class="dg-dept-accordion__title">
-                <?= View::escape((string) ($sec['label'] ?? '')) ?>
+                <?= View::escape(OrderUiText::shown((string) ($sec['label'] ?? ''))) ?>
                 <span class="dg-belege-board__count<?= $secId === VoucherBelegeBoard::SECTION_ACTION && $secCount > 0 ? ' dg-belege-board__count--alert' : '' ?>"><?= $secCount ?></span>
               </strong>
               <span class="dg-dept-accordion__meta">
-                <?= View::escape((string) ($sec['meta'] ?? '')) ?>
+                <?= View::escape(OrderUiText::shown((string) ($sec['meta'] ?? ''))) ?>
                 <?php if ($secCount > 0) : ?>
-                  · Summe <?= View::escape(VoucherRepository::formatMoney($secGross)) ?> €
+                  · <?= OrderUiText::e('Summe') ?> <?= View::escape(VoucherRepository::formatMoney($secGross)) ?> €
                 <?php endif; ?>
               </span>
             </span>
@@ -316,18 +316,18 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
           <div class="dg-dept-accordion__panel dg-belege-board__panel">
             <?php if ($secId === VoucherBelegeBoard::SECTION_ACTION && is_array($orderOverdueHint)) : ?>
               <div class="dg-flash dg-flash--warning">
-                <?= View::escape((string) ($orderOverdueHint['text'] ?? '')) ?>
-                <a class="dg-button dg-button--small" href="<?= View::escape((string) ($orderOverdueHint['href'] ?? '/app?page=auftraege&ueberfaellig=1')) ?>">Überfällige Aufträge</a>
+                <?= View::escape(OrderUiText::message((string) ($orderOverdueHint['text'] ?? ''))) ?>
+                <a class="dg-button dg-button--small" href="<?= View::escape((string) ($orderOverdueHint['href'] ?? '/app?page=auftraege&ueberfaellig=1')) ?>"><?= OrderUiText::e('Überfällige Aufträge') ?></a>
               </div>
             <?php endif; ?>
             <?php if ($chips !== []) : ?>
-              <div class="dg-belege-board__chips" role="tablist" aria-label="Statusfilter">
+              <div class="dg-belege-board__chips" role="tablist" aria-label="<?= OrderUiText::e('Statusfilter') ?>">
                 <?php foreach ($chips as $chip) : ?>
                   <a class="dg-belege-chip<?= !empty($chip['active']) ? ' is-active' : '' ?>"
                      href="<?= View::escape((string) ($chip['url'] ?? '#')) ?>"
                      role="tab"
                      aria-selected="<?= !empty($chip['active']) ? 'true' : 'false' ?>">
-                    <?= View::escape((string) ($chip['label'] ?? '')) ?>
+                    <?= View::escape(OrderUiText::shown((string) ($chip['label'] ?? ''))) ?>
                     <span class="dg-belege-chip__count"><?= (int) ($chip['count'] ?? 0) ?></span>
                   </a>
                 <?php endforeach; ?>
@@ -335,11 +335,11 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
             <?php endif; ?>
 
             <?php if ($invoiceKindChips !== []) : ?>
-              <div class="dg-belege-board__chips dg-belege-board__chips--secondary" role="tablist" aria-label="Rechnungsart">
+              <div class="dg-belege-board__chips dg-belege-board__chips--secondary" role="tablist" aria-label="<?= OrderUiText::e('Rechnungsart') ?>">
                 <?php foreach ($invoiceKindChips as $chip) : ?>
                   <a class="dg-belege-chip dg-belege-chip--soft<?= !empty($chip['active']) ? ' is-active' : '' ?>"
                      href="<?= View::escape((string) ($chip['url'] ?? '#')) ?>">
-                    <?= View::escape((string) ($chip['label'] ?? '')) ?>
+                    <?= View::escape(OrderUiText::shown((string) ($chip['label'] ?? ''))) ?>
                     <span class="dg-belege-chip__count"><?= (int) ($chip['count'] ?? 0) ?></span>
                   </a>
                 <?php endforeach; ?>
@@ -347,11 +347,11 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
             <?php endif; ?>
 
             <?php if ($payChips !== []) : ?>
-              <div class="dg-belege-board__chips dg-belege-board__chips--secondary" role="tablist" aria-label="Zahlungsstatus">
+              <div class="dg-belege-board__chips dg-belege-board__chips--secondary" role="tablist" aria-label="<?= OrderUiText::e('Zahlungsstatus') ?>">
                 <?php foreach ($payChips as $chip) : ?>
                   <a class="dg-belege-chip dg-belege-chip--soft<?= !empty($chip['active']) ? ' is-active' : '' ?>"
                      href="<?= View::escape((string) ($chip['url'] ?? '#')) ?>">
-                    <?= View::escape((string) ($chip['label'] ?? '')) ?>
+                    <?= View::escape(OrderUiText::shown((string) ($chip['label'] ?? ''))) ?>
                     <span class="dg-belege-chip__count"><?= (int) ($chip['count'] ?? 0) ?></span>
                   </a>
                 <?php endforeach; ?>
@@ -359,8 +359,8 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
             <?php endif; ?>
 
             <div class="dg-belege-board__sum">
-              <?= (int) ($list['total'] ?? 0) ?> Beleg<?= (int) ($list['total'] ?? 0) === 1 ? '' : 'e' ?>
-              · Brutto <?= View::escape(VoucherRepository::formatMoney((float) ($list['gross_sum'] ?? 0))) ?> €
+              <?= (int) ($list['total'] ?? 0) ?> <?= (int) ($list['total'] ?? 0) === 1 ? OrderUiText::e('Beleg') : OrderUiText::e('Belege') ?>
+              · <?= OrderUiText::e('Brutto') ?> <?= View::escape(VoucherRepository::formatMoney((float) ($list['gross_sum'] ?? 0))) ?> €
             </div>
 
             <?php
@@ -392,23 +392,23 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
               <table class="dg-table dg-buchhaltung-belege__table">
                 <thead>
                   <tr>
-                    <th>Datum</th>
-                    <th>Dokument</th>
-                    <th>Status</th>
-                    <th>Lieferant / Kontakt</th>
-                    <th>Nummer</th>
-                    <th>Buchungstext</th>
-                    <th class="dg-table__num">Brutto</th>
-                    <th class="dg-table__num">MwSt.</th>
-                    <th>Konto</th>
-                    <th>Zahlung</th>
-                    <th class="dg-buchhaltung-belege__file-col" title="Belegdatei"><span class="dg-visually-hidden">Datei</span></th>
+                    <th><?= OrderUiText::e('Datum') ?></th>
+                    <th><?= OrderUiText::e('Dokument') ?></th>
+                    <th><?= OrderUiText::e('Status') ?></th>
+                    <th><?= OrderUiText::e('Lieferant / Kontakt') ?></th>
+                    <th><?= OrderUiText::e('Nummer') ?></th>
+                    <th><?= OrderUiText::e('Buchungstext') ?></th>
+                    <th class="dg-table__num"><?= OrderUiText::e('Brutto') ?></th>
+                    <th class="dg-table__num"><?= OrderUiText::e('MwSt.') ?></th>
+                    <th><?= OrderUiText::e('Konto') ?></th>
+                    <th><?= OrderUiText::e('Zahlung') ?></th>
+                    <th class="dg-buchhaltung-belege__file-col" title="<?= OrderUiText::e('Belegdatei') ?>"><span class="dg-visually-hidden"><?= OrderUiText::e('Datei') ?></span></th>
                     <th></th>
                   </tr>
                 </thead>
                 <tbody>
                   <?php if (($list['items'] ?? []) === []) : ?>
-                    <tr><td colspan="12" class="dg-table__empty">Keine Belege in diesem Abschnitt.</td></tr>
+                    <tr><td colspan="12" class="dg-table__empty"><?= OrderUiText::e('Keine Belege in diesem Abschnitt.') ?></td></tr>
                   <?php else : ?>
                     <?php foreach ($list['items'] as $voucher) : ?>
                       <?php
@@ -419,15 +419,15 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
                       <tr<?= !empty($voucher['is_draft']) ? ' class="dg-buchhaltung-belege__row--draft"' : '' ?>>
                         <td><?= View::keep(View::formatDateDeLabel((string) ($voucher['voucher_date'] ?? ''))) ?></td>
                         <td>
-                          <?= View::escape((string) ($voucher['type_label'] ?? '')) ?>
+                          <?= View::escape(OrderUiText::shown((string) ($voucher['type_label'] ?? ''))) ?>
                           <?php if (!empty($voucher['is_draft'])) : ?>
-                            <span class="dg-badge dg-badge--muted">unvollständig</span>
+                            <span class="dg-badge dg-badge--muted"><?= OrderUiText::e('unvollständig') ?></span>
                           <?php endif; ?>
                         </td>
                         <td>
                           <?php if ((string) ($voucher['document_status_label'] ?? '') !== '') : ?>
                             <span class="dg-badge <?= View::escape((string) ($voucher['document_status_badge_class'] ?? 'dg-badge--muted')) ?>">
-                              <?= View::escape((string) $voucher['document_status_label']) ?>
+                              <?= View::escape(OrderUiText::shown((string) $voucher['document_status_label'])) ?>
                             </span>
                           <?php else : ?>
                             <span class="dg-muted">—</span>
@@ -457,13 +457,13 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
                         </td>
                         <td>
                           <span class="dg-badge <?= View::escape((string) ($voucher['payment_badge_class'] ?? 'dg-badge--muted')) ?>">
-                            <?= View::escape((string) ($voucher['payment_label'] ?? '')) ?>
+                            <?= View::escape(OrderUiText::shown((string) ($voucher['payment_label'] ?? ''))) ?>
                           </span>
                         </td>
                         <td class="dg-buchhaltung-belege__file-col">
                           <?php $fileCount = (int) ($fileCounts[$voucherId] ?? 0); ?>
                           <?php if ($fileCount > 0) : ?>
-                            <a class="dg-file-badge" href="/app?page=buchhaltung-beleg-form&amp;action=edit&amp;id=<?= $voucherId ?>" title="<?= $fileCount ?> Datei(en) angehängt">
+                            <a class="dg-file-badge" href="/app?page=buchhaltung-beleg-form&amp;action=edit&amp;id=<?= $voucherId ?>" title="<?= View::escape(OrderUiText::message($fileCount . ' Datei(en) angehängt')) ?>">
                               <?php View::render('partials/icon', ['name' => 'paperclip']); ?>
                               <?php if ($fileCount > 1) : ?><span class="dg-file-badge__count"><?= $fileCount ?></span><?php endif; ?>
                             </a>
@@ -472,9 +472,9 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
                           <?php endif; ?>
                         </td>
                         <td class="dg-table__actions">
-                          <a href="/app?page=buchhaltung-beleg-form&amp;action=edit&amp;id=<?= $voucherId ?>"><?= $canEdit ? 'Bearbeiten' : 'Anzeigen' ?></a>
+                          <a href="/app?page=buchhaltung-beleg-form&amp;action=edit&amp;id=<?= $voucherId ?>"><?= $canEdit ? OrderUiText::shown('Bearbeiten') : OrderUiText::shown('Anzeigen') ?></a>
                           <?php if ($hasChain && $voucherId > 0) : ?>
-                            <a class="dg-belege-board__chain-link" href="/app?page=buchhaltung-beleg-form&amp;action=edit&amp;id=<?= $voucherId ?>#dg-voucher-chain" title="Belegkette">Kette</a>
+                            <a class="dg-belege-board__chain-link" href="/app?page=buchhaltung-beleg-form&amp;action=edit&amp;id=<?= $voucherId ?>#dg-voucher-chain" title="<?= OrderUiText::e('Belegkette') ?>"><?= OrderUiText::e('Kette') ?></a>
                           <?php endif; ?>
                         </td>
                       </tr>

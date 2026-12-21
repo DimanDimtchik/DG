@@ -30,17 +30,17 @@ $fmtDate = static function (string $iso): string {
 };
 $toolbar = [
     [
-        'label' => 'Zur Liste',
+        'label' => OrderUiText::shown('Zur Liste'),
         'href' => '/app?page=auftraege',
     ],
 ];
 
 CrmAppScreen::make(
     'auftraege-zeitplan',
-    'Zeitplan',
-    'Aufträge auf einer Zeitachse. Der Zeitplan bucht nicht und ändert keinen Beleg.',
+    OrderUiText::shown('Zeitplan'),
+    OrderUiText::shown('Aufträge auf einer Zeitachse. Der Zeitplan bucht nicht und ändert keinen Beleg.'),
     [
-        CrmAppSection::make('dg-auftraege-zeitplan', 'Zeitplan', static function () use (
+        CrmAppSection::make('dg-auftraege-zeitplan', OrderUiText::shown('Zeitplan'), static function () use (
             $rows,
             $columns,
             $owners,
@@ -60,8 +60,8 @@ CrmAppScreen::make(
             $scheduleMove
         ): void {
             if (empty($dbConnected)) {
-                echo '<div class="dg-flash dg-flash--warning">Datenbank nicht verbunden. '
-                    . '<a href="' . View::escape(SettingsRegistry::tabUrl('datenbank')) . '">Einstellungen → Datenbank</a></div>';
+                echo '<div class="dg-flash dg-flash--warning">' . OrderUiText::e('Datenbank nicht verbunden.') . ' '
+                    . '<a href="' . View::escape(SettingsRegistry::tabUrl('datenbank')) . '">' . OrderUiText::e('Einstellungen → Datenbank') . '</a></div>';
                 return;
             }
             ?>
@@ -69,34 +69,34 @@ CrmAppScreen::make(
         <input type="hidden" name="page" value="auftraege-zeitplan">
         <div class="dg-form-grid">
           <label class="dg-field">
-            <span>Von</span>
+            <span><?= OrderUiText::e('Von') ?></span>
             <input type="date" name="von" value="<?= View::escape($from) ?>">
           </label>
           <label class="dg-field">
-            <span>Bis</span>
+            <span><?= OrderUiText::e('Bis') ?></span>
             <input type="date" name="bis" value="<?= View::escape($to) ?>">
           </label>
           <label class="dg-field">
-            <span>Maßstab</span>
+            <span><?= OrderUiText::e('Maßstab') ?></span>
             <select name="massstab">
-              <option value="tag"<?= $scale === 'tag' ? ' selected' : '' ?>>Tag</option>
-              <option value="woche"<?= $scale === 'woche' ? ' selected' : '' ?>>Woche</option>
+              <option value="tag"<?= $scale === 'tag' ? ' selected' : '' ?>><?= OrderUiText::e('Tag') ?></option>
+              <option value="woche"<?= $scale === 'woche' ? ' selected' : '' ?>><?= OrderUiText::e('Woche') ?></option>
             </select>
           </label>
           <label class="dg-field">
-            <span>Stand</span>
+            <span><?= OrderUiText::e('Stand') ?></span>
             <select name="status">
-              <option value="">Alle</option>
+              <option value=""><?= OrderUiText::e('Alle') ?></option>
               <?php foreach ($statusLabels as $key => $label) : ?>
-                <option value="<?= View::escape($key) ?>"<?= $statusFilter === $key ? ' selected' : '' ?>><?= View::escape($label) ?></option>
+                <option value="<?= View::escape($key) ?>"<?= $statusFilter === $key ? ' selected' : '' ?>><?= View::escape(OrderUiText::shown($label)) ?></option>
               <?php endforeach; ?>
             </select>
           </label>
           <?php if (!$ownLocked) : ?>
           <label class="dg-field">
-            <span>Verantwortlich</span>
+            <span><?= OrderUiText::e('Verantwortlich') ?></span>
             <select name="verantwortlich">
-              <option value="">Alle</option>
+              <option value=""><?= OrderUiText::e('Alle') ?></option>
               <?php foreach ($owners as $owner) : ?>
                 <?php $id = (int) ($owner['id'] ?? 0); ?>
                 <option value="<?= $id ?>"<?= $ownerUserId === $id ? ' selected' : '' ?>><?= View::escape((string) ($owner['label'] ?? '')) ?></option>
@@ -112,30 +112,31 @@ CrmAppScreen::make(
                 value="1"
                 <?= $overdueOnly ? ' checked' : '' ?>
               >
-              Überfällig
+              <?= OrderUiText::e('Überfällig') ?>
             </span>
           </label>
         </div>
         <?php if ($ownLocked) : ?>
-          <p class="dg-field-hint">Es werden nur eigene Aufträge angezeigt.</p>
+          <p class="dg-field-hint"><?= OrderUiText::e('Es werden nur eigene Aufträge angezeigt.') ?></p>
         <?php endif; ?>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary">Filtern</button>
+          <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Filtern') ?></button>
         </div>
       </form>
 
             <?php
             if ($limited) {
-                echo '<div class="dg-flash dg-flash--warning">Es sind ' . $total
-                    . ' Aufträge. Bitte den Filter enger setzen, höchstens ' . $limit . '.</div>';
+                echo '<div class="dg-flash dg-flash--warning">' . View::escape(OrderUiText::message(
+                    'Es sind ' . $total . ' Aufträge. Bitte den Filter enger setzen, höchstens ' . $limit . '.'
+                )) . '</div>';
             } elseif ($rows === []) {
-                echo '<p class="dg-field-hint">Keine Aufträge in diesem Zeitraum.</p>';
+                echo '<p class="dg-field-hint">' . OrderUiText::e('Keine Aufträge in diesem Zeitraum.') . '</p>';
             } else {
             $colCount = count($columns);
             ?>
       <div class="dg-gantt dg-mb-4" style="--dg-gantt-cols: <?= $colCount ?>;">
         <div class="dg-gantt__head">
-          <div class="dg-gantt__label">Auftrag</div>
+          <div class="dg-gantt__label"><?= OrderUiText::e('Auftrag') ?></div>
           <div class="dg-gantt__axis">
             <?php foreach ($columns as $column) : ?>
               <div class="dg-gantt__tick"><?= View::escape((string) ($column['label'] ?? '')) ?></div>
@@ -160,17 +161,17 @@ CrmAppScreen::make(
         <div class="dg-gantt__row">
           <div class="dg-gantt__label">
             <span class="dg-gantt__name"><?= View::escape((string) ($row['label'] ?? '')) ?></span>
-            <span class="dg-gantt__status"><?= View::escape((string) ($row['status_label'] ?? '')) ?></span>
+            <span class="dg-gantt__status"><?= View::escape(OrderUiText::shown((string) ($row['status_label'] ?? ''))) ?></span>
             <?php if ($hint !== '') : ?>
-              <span class="dg-gantt__hint"><?= View::escape($hint) ?></span>
+              <span class="dg-gantt__hint"><?= View::escape(OrderUiText::message($hint)) ?></span>
             <?php endif; ?>
             <?php if ($overdue) : ?>
-              <span class="dg-gantt__hint">überfällig</span>
+              <span class="dg-gantt__hint"><?= OrderUiText::e('überfällig') ?></span>
             <?php endif; ?>
             <?php if ($jobId > 0) : ?>
-              <span class="dg-gantt__open"><?= CrmDataTable::actionButton('Öffnen', '/app?page=auftrag&id=' . $jobId) ?></span>
+              <span class="dg-gantt__open"><?= CrmDataTable::actionButton(OrderUiText::shown('Öffnen'), '/app?page=auftrag&id=' . $jobId) ?></span>
               <?php if ($shape === 'bar' || $shape === 'marker') : ?>
-                <span class="dg-gantt__open"><?= CrmDataTable::actionButton('Verschieben', '/app?page=auftraege-zeitplan&verschieben=' . $jobId . '&von=' . rawurlencode($from) . '&bis=' . rawurlencode($to) . '&massstab=' . rawurlencode($scale)) ?></span>
+                <span class="dg-gantt__open"><?= CrmDataTable::actionButton(OrderUiText::shown('Verschieben'), '/app?page=auftraege-zeitplan&verschieben=' . $jobId . '&von=' . rawurlencode($from) . '&bis=' . rawurlencode($to) . '&massstab=' . rawurlencode($scale)) ?></span>
               <?php endif; ?>
             <?php endif; ?>
           </div>
@@ -188,13 +189,13 @@ CrmAppScreen::make(
                 [
                     [
                         'key' => 'label',
-                        'label' => 'Bezeichnung',
+                        'label' => OrderUiText::shown('Bezeichnung'),
                         'cell' => static function (array $row): string {
                             $label = trim((string) ($row['label'] ?? ''));
                             $html = View::escape($label !== '' ? $label : '—');
                             $hint = trim((string) ($row['hint'] ?? ''));
                             if ($hint !== '') {
-                                $html .= ' <span class="dg-field-hint">' . View::escape($hint) . '</span>';
+                                $html .= ' <span class="dg-field-hint">' . View::escape(OrderUiText::message($hint)) . '</span>';
                             }
 
                             return $html;
@@ -202,36 +203,36 @@ CrmAppScreen::make(
                     ],
                     [
                         'key' => 'start_date',
-                        'label' => 'Beginn',
+                        'label' => OrderUiText::shown('Beginn'),
                         'cell' => static function (array $row) use ($fmtDate): string {
                             return View::escape($fmtDate((string) ($row['start_date'] ?? '')));
                         },
                     ],
                     [
                         'key' => 'due_date',
-                        'label' => 'Frist',
+                        'label' => OrderUiText::shown('Frist'),
                         'cell' => static function (array $row) use ($fmtDate): string {
                             $date = View::escape($fmtDate((string) ($row['due_date'] ?? '')));
                             if (empty($row['overdue'])) {
                                 return $date;
                             }
 
-                            return $date . ' <span class="dg-badge dg-badge--error">überfällig</span>';
+                            return $date . ' <span class="dg-badge dg-badge--error">' . OrderUiText::e('überfällig') . '</span>';
                         },
                     ],
                     [
                         'key' => 'status_label',
-                        'label' => 'Stand',
+                        'label' => OrderUiText::shown('Stand'),
                         'cell' => static function (array $row): string {
                             $statusLabel = trim((string) ($row['status_label'] ?? ''));
 
-                            return View::escape($statusLabel !== '' ? $statusLabel : '—');
+                            return View::escape($statusLabel !== '' ? OrderUiText::shown($statusLabel) : '—');
                         },
                     ],
                 ],
                 $rows,
                 null,
-                'Keine Aufträge in diesem Zeitraum.',
+                OrderUiText::shown('Keine Aufträge in diesem Zeitraum.'),
                 false,
                 static function (array $row) use ($from, $to, $scale): string {
                     $jobId = (int) ($row['id'] ?? 0);
@@ -239,11 +240,11 @@ CrmAppScreen::make(
                         return '—';
                     }
 
-                    $html = CrmDataTable::actionButton('Öffnen', '/app?page=auftrag&id=' . $jobId);
+                    $html = CrmDataTable::actionButton(OrderUiText::shown('Öffnen'), '/app?page=auftrag&id=' . $jobId);
                     $shape = (string) ($row['shape'] ?? '');
                     if ($shape === 'bar' || $shape === 'marker') {
                         $html .= CrmDataTable::actionButton(
-                            'Verschieben',
+                            OrderUiText::shown('Verschieben'),
                             '/app?page=auftraege-zeitplan&verschieben=' . $jobId
                                 . '&von=' . rawurlencode($from)
                                 . '&bis=' . rawurlencode($to)

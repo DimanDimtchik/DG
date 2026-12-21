@@ -125,8 +125,8 @@ assertAb18a(!str_contains($service, 'ProductionLineStore::setBufferCurrentQty'),
 
 $view = (string) file_get_contents($root . '/views/modules/auftrag.php');
 assertAb18a(str_contains($view, 'OrderJobProductionService::visible'), 'Akte zeigt den Arbeitsplatz nur bei Fertigung und nutzbaren Maschinen');
-assertAb18a(str_contains($view, 'dg-subsection-title">Arbeitsplatz'), 'Akte hat den Abschnitt Arbeitsplatz');
-assertAb18a(str_contains($view, 'dg-subsection-title dg-mt-4">Belegung'), 'Akte hat den Abschnitt Belegung');
+assertAb18a(str_contains($view, "OrderUiText::e('Arbeitsplatz')") || str_contains($view, 'dg-subsection-title">Arbeitsplatz'), 'Akte hat den Abschnitt Arbeitsplatz');
+assertAb18a(str_contains($view, "OrderUiText::e('Belegung')") || str_contains($view, 'dg-subsection-title dg-mt-4">Belegung'), 'Akte hat den Abschnitt Belegung');
 assertAb18a(str_contains($view, 'Die Planung bleibt die Quelle'), 'Akte nennt die Maschinenplanung als Quelle');
 assertAb18a(str_contains($view, 'Maschinen öffnen'), 'Akte öffnet die bestehende Maschinenplanung');
 assertAb18a(str_contains($view, 'dg-button'), 'Maschinen öffnen ist ein Katalog-Button');

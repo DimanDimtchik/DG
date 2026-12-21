@@ -5251,6 +5251,2466 @@ msgctxt "crm.nav.pages"
 msgid "Seiten"
 msgstr "Pages"
 
+#. crm.orders.1_auftrag_ist_ueberfaellig
+msgctxt "crm.orders.1_auftrag_ist_ueberfaellig"
+msgid "1 Auftrag ist überfällig."
+msgstr "1 order is overdue."
+
+#. crm.orders.abbruch_bleibt_moeglich
+msgctxt "crm.orders.abbruch_bleibt_moeglich"
+msgid "Abbruch bleibt möglich."
+msgstr "Cancel remains possible."
+
+#. crm.orders.abgebrochen
+msgctxt "crm.orders.abgebrochen"
+msgid "Abgebrochen"
+msgstr "Cancelled"
+
+#. crm.orders.abgelaufen
+msgctxt "crm.orders.abgelaufen"
+msgid "Abgelaufen"
+msgstr "Expired"
+
+#. crm.orders.abgelaufen_2
+msgctxt "crm.orders.abgelaufen_2"
+msgid "abgelaufen"
+msgstr "expired"
+
+#. crm.orders.abgelaufene_angebote
+msgctxt "crm.orders.abgelaufene_angebote"
+msgid "Abgelaufene Angebote"
+msgstr "Expired quotes"
+
+#. crm.orders.abgenommen
+msgctxt "crm.orders.abgenommen"
+msgid "Abgenommen"
+msgstr "Signed off"
+
+#. crm.orders.abgerechnet
+msgctxt "crm.orders.abgerechnet"
+msgid "Abgerechnet"
+msgstr "Invoiced"
+
+#. crm.orders.abgeschlossen
+msgctxt "crm.orders.abgeschlossen"
+msgid "Abgeschlossen"
+msgstr "Closed"
+
+#. crm.orders.abgeschlossen_ist_nur_aus_fertig_oder_abgenommen
+msgctxt "crm.orders.abgeschlossen_ist_nur_aus_fertig_oder_abgenommen"
+msgid "Abgeschlossen ist nur aus Fertig oder Abgenommen möglich."
+msgstr "Closed is only possible from Done or Signed off."
+
+#. crm.orders.abgeschlossene_auftraege
+msgctxt "crm.orders.abgeschlossene_auftraege"
+msgid "Abgeschlossene Aufträge"
+msgstr "Closed orders"
+
+#. crm.orders.abgeschlossene_auftraege_im_zeitraum_die_zahlen_
+msgctxt "crm.orders.abgeschlossene_auftraege_im_zeitraum_die_zahlen_"
+msgid "Abgeschlossene Aufträge im Zeitraum. Die Zahlen sind Nachkalkulation und buchen nicht."
+msgstr "Closed orders in the period. The figures are a follow-up calculation and do not post."
+
+#. crm.orders.abhaengigkeit_anlegen
+msgctxt "crm.orders.abhaengigkeit_anlegen"
+msgid "Abhängigkeit anlegen"
+msgstr "Add dependency"
+
+#. crm.orders.abhaengigkeit_geloest
+msgctxt "crm.orders.abhaengigkeit_geloest"
+msgid "Abhängigkeit gelöst"
+msgstr "Dependency released"
+
+#. crm.orders.abhaengigkeit_geloest_2
+msgctxt "crm.orders.abhaengigkeit_geloest_2"
+msgid "Abhängigkeit gelöst."
+msgstr "Dependency released."
+
+#. crm.orders.abhaengigkeit_gespeichert
+msgctxt "crm.orders.abhaengigkeit_gespeichert"
+msgid "Abhängigkeit gespeichert."
+msgstr "Dependency saved."
+
+#. crm.orders.abhaengigkeit_konnte_nicht_geloest_werden
+msgctxt "crm.orders.abhaengigkeit_konnte_nicht_geloest_werden"
+msgid "Abhängigkeit konnte nicht gelöst werden."
+msgstr "The dependency could not be released."
+
+#. crm.orders.abhaengigkeit_nach_dem_speichern_nicht_lesbar
+msgctxt "crm.orders.abhaengigkeit_nach_dem_speichern_nicht_lesbar"
+msgid "Abhängigkeit nach dem Speichern nicht lesbar."
+msgstr "The dependency cannot be read after saving."
+
+#. crm.orders.abhaengigkeit_nicht_gefunden
+msgctxt "crm.orders.abhaengigkeit_nicht_gefunden"
+msgid "Abhängigkeit nicht gefunden."
+msgstr "Dependency not found."
+
+#. crm.orders.abhaengigkeiten
+msgctxt "crm.orders.abhaengigkeiten"
+msgid "Abhängigkeiten"
+msgstr "Dependencies"
+
+#. crm.orders.ablauf
+msgctxt "crm.orders.ablauf"
+msgid "Ablauf"
+msgstr "Expiry"
+
+#. crm.orders.ablaufdatum
+msgctxt "crm.orders.ablaufdatum"
+msgid "Ablaufdatum"
+msgstr "Expiry date"
+
+#. crm.orders.abnahme
+msgctxt "crm.orders.abnahme"
+msgid "Abnahme"
+msgstr "Acceptance"
+
+#. crm.orders.abschlag
+msgctxt "crm.orders.abschlag"
+msgid "Abschlag"
+msgstr "Progress billing"
+
+#. crm.orders.abschlag_rechnung_schlussrechnung
+msgctxt "crm.orders.abschlag_rechnung_schlussrechnung"
+msgid "Abschlag, Rechnung, Schlussrechnung"
+msgstr "Progress invoice, invoice, final invoice"
+
+#. crm.orders.abschlagsrechnung
+msgctxt "crm.orders.abschlagsrechnung"
+msgid "Abschlagsrechnung"
+msgstr "Progress invoice"
+
+#. crm.orders.abschluss
+msgctxt "crm.orders.abschluss"
+msgid "Abschluss"
+msgstr "Close"
+
+#. crm.orders.aendern
+msgctxt "crm.orders.aendern"
+msgid "Ändern"
+msgstr "Change"
+
+#. crm.orders.aktiv
+msgctxt "crm.orders.aktiv"
+msgid "aktiv"
+msgstr "active"
+
+#. crm.orders.aktueller_durchgang
+msgctxt "crm.orders.aktueller_durchgang"
+msgid "Aktueller Durchgang:"
+msgstr "Current pass:"
+
+#. crm.orders.alle_arten
+msgctxt "crm.orders.alle_arten"
+msgid "Alle Arten"
+msgstr "All types"
+
+#. crm.orders.alle_belege
+msgctxt "crm.orders.alle_belege"
+msgid "Alle Belege"
+msgstr "All documents"
+
+#. crm.orders.alle_kontakte
+msgctxt "crm.orders.alle_kontakte"
+msgid "Alle Kontakte"
+msgstr "All contacts"
+
+#. crm.orders.angebot
+msgctxt "crm.orders.angebot"
+msgid "Angebot"
+msgstr "Quote"
+
+#. crm.orders.angebote
+msgctxt "crm.orders.angebote"
+msgid "Angebote"
+msgstr "Quotes"
+
+#. crm.orders.angebote_und_auftraege_planung
+msgctxt "crm.orders.angebote_und_auftraege_planung"
+msgid "Angebote und Aufträge — Planung"
+msgstr "Quotes and orders — planning"
+
+#. crm.orders.angebote_vor_dem_auftrag_nachfassen_zeigt_versen
+msgctxt "crm.orders.angebote_vor_dem_auftrag_nachfassen_zeigt_versen"
+msgid "Angebote vor dem Auftrag. Nachfassen zeigt versendete Angebote, die noch nicht angenommen sind."
+msgstr "Quotes before the order. Follow-up shows sent quotes that are not yet accepted."
+
+#. crm.orders.angelegt
+msgctxt "crm.orders.angelegt"
+msgid "Angelegt"
+msgstr "Created"
+
+#. crm.orders.angenommen
+msgctxt "crm.orders.angenommen"
+msgid "Angenommen"
+msgstr "Accepted"
+
+#. crm.orders.angenommen_ohne_ab
+msgctxt "crm.orders.angenommen_ohne_ab"
+msgid "Angenommen ohne AB"
+msgstr "Accepted without order confirmation"
+
+#. crm.orders.anzeigen
+msgctxt "crm.orders.anzeigen"
+msgid "Anzeigen"
+msgstr "View"
+
+#. crm.orders.arbeitsplatz
+msgctxt "crm.orders.arbeitsplatz"
+msgid "Arbeitsplatz"
+msgstr "Workstation"
+
+#. crm.orders.arbeitsplatz_und_belegung_kommen_aus_der_maschin
+msgctxt "crm.orders.arbeitsplatz_und_belegung_kommen_aus_der_maschin"
+msgid "Arbeitsplatz und Belegung kommen aus der Maschinenplanung. Die Planung bleibt die Quelle."
+msgstr "Workstation and occupancy come from machine planning. Planning remains the source."
+
+#. crm.orders.artikel
+msgctxt "crm.orders.artikel"
+msgid "Artikel #"
+msgstr "Item #"
+
+#. crm.orders.auftraege_auf_einer_zeitachse_der_zeitplan_bucht
+msgctxt "crm.orders.auftraege_auf_einer_zeitachse_der_zeitplan_bucht"
+msgid "Aufträge auf einer Zeitachse. Der Zeitplan bucht nicht und ändert keinen Beleg."
+msgstr "Orders on a timeline. The schedule does not post and does not change a document."
+
+#. crm.orders.auftraege_nach_bearbeitungsstand_der_stand_wechs
+msgctxt "crm.orders.auftraege_nach_bearbeitungsstand_der_stand_wechs"
+msgid "Aufträge nach Bearbeitungsstand. Der Stand wechselt per Button. Der Belegstatus bleibt unverändert."
+msgstr "Orders by processing status. The status changes with a button. The document status stays unchanged."
+
+#. crm.orders.auftrag
+msgctxt "crm.orders.auftrag"
+msgid "Auftrag"
+msgstr "Order"
+
+#. crm.orders.auftrag_nach_dem_lesen_nicht_lesbar
+msgctxt "crm.orders.auftrag_nach_dem_lesen_nicht_lesbar"
+msgid "Auftrag nach dem Lesen nicht lesbar."
+msgstr "The order cannot be read."
+
+#. crm.orders.auftrag_nach_dem_speichern_nicht_lesbar
+msgctxt "crm.orders.auftrag_nach_dem_speichern_nicht_lesbar"
+msgid "Auftrag nach dem Speichern nicht lesbar."
+msgstr "The order cannot be read after saving."
+
+#. crm.orders.auftrag_nach_dem_standwechsel_nicht_lesbar
+msgctxt "crm.orders.auftrag_nach_dem_standwechsel_nicht_lesbar"
+msgid "Auftrag nach dem Standwechsel nicht lesbar."
+msgstr "The order cannot be read after the status change."
+
+#. crm.orders.auftrag_nicht_gefunden
+msgctxt "crm.orders.auftrag_nicht_gefunden"
+msgid "Auftrag nicht gefunden."
+msgstr "Order not found."
+
+#. crm.orders.auftrag_oder_kriterium_fehlt
+msgctxt "crm.orders.auftrag_oder_kriterium_fehlt"
+msgid "Auftrag oder Kriterium fehlt."
+msgstr "Order or criterion is missing."
+
+#. crm.orders.auftragsbestaetigung
+msgctxt "crm.orders.auftragsbestaetigung"
+msgid "Auftragsbestätigung"
+msgstr "Order confirmation"
+
+#. crm.orders.auftragsbestaetigungen
+msgctxt "crm.orders.auftragsbestaetigungen"
+msgid "Auftragsbestätigungen"
+msgstr "Order confirmations"
+
+#. crm.orders.auftragsergebnis
+msgctxt "crm.orders.auftragsergebnis"
+msgid "Auftragsergebnis"
+msgstr "Order result"
+
+#. crm.orders.aus_dem_beleg_import
+msgctxt "crm.orders.aus_dem_beleg_import"
+msgid "aus dem Beleg-Import"
+msgstr "from document import"
+
+#. crm.orders.ausgaben
+msgctxt "crm.orders.ausgaben"
+msgid "Ausgaben"
+msgstr "Expenses"
+
+#. crm.orders.ausgaben_und_ausgabenminderungen
+msgctxt "crm.orders.ausgaben_und_ausgabenminderungen"
+msgid "Ausgaben und Ausgabenminderungen"
+msgstr "Expenses and expense reductions"
+
+#. crm.orders.ausgabenminderung
+msgctxt "crm.orders.ausgabenminderung"
+msgid "Ausgabenminderung"
+msgstr "Expense reduction"
+
+#. crm.orders.balken_verschieben
+msgctxt "crm.orders.balken_verschieben"
+msgid "Balken verschieben"
+msgstr "Move bar"
+
+#. crm.orders.balken_verschoben
+msgctxt "crm.orders.balken_verschoben"
+msgid "Balken verschoben."
+msgstr "Bar moved."
+
+#. crm.orders.balken_von_beginn_bis_frist
+msgctxt "crm.orders.balken_von_beginn_bis_frist"
+msgid "Balken von Beginn bis Frist"
+msgstr "Bar from start to due date"
+
+#. crm.orders.bearbeitungskopf_ist_noch_nicht_angelegt
+msgctxt "crm.orders.bearbeitungskopf_ist_noch_nicht_angelegt"
+msgid "Bearbeitungskopf ist noch nicht angelegt."
+msgstr "The processing record is not set up yet."
+
+#. crm.orders.bearbeitungsstand_frist_und_zustaendigkeit_der_a
+msgctxt "crm.orders.bearbeitungsstand_frist_und_zustaendigkeit_der_a"
+msgid "Bearbeitungsstand, Frist und Zuständigkeit der Aufträge."
+msgstr "Processing status, due date and owner of the orders."
+
+#. crm.orders.beginn
+msgctxt "crm.orders.beginn"
+msgid "Beginn"
+msgstr "Start"
+
+#. crm.orders.beginn_nachfolger
+msgctxt "crm.orders.beginn_nachfolger"
+msgid "Beginn Nachfolger"
+msgstr "Successor start"
+
+#. crm.orders.beginn_nicht_gesetzt
+msgctxt "crm.orders.beginn_nicht_gesetzt"
+msgid "Beginn nicht gesetzt"
+msgstr "Start not set"
+
+#. crm.orders.beginn_und_eigene_frist_planen_die_bearbeitung_d
+msgctxt "crm.orders.beginn_und_eigene_frist_planen_die_bearbeitung_d"
+msgid "Beginn und eigene Frist planen die Bearbeitung. Das Lieferdatum am Beleg bleibt. Ein leerer Beginn wird nicht ergänzt."
+msgstr "Start and the order due date plan the work. The delivery date on the document stays. An empty start is not filled in."
+
+#. crm.orders.beleg
+msgctxt "crm.orders.beleg"
+msgid "Beleg"
+msgstr "Document"
+
+#. crm.orders.beleg_entwuerfe
+msgctxt "crm.orders.beleg_entwuerfe"
+msgid "Beleg-Entwürfe"
+msgstr "Document drafts"
+
+#. crm.orders.beleg_entwurf
+msgctxt "crm.orders.beleg_entwurf"
+msgid "Beleg-Entwurf"
+msgstr "Document draft"
+
+#. crm.orders.beleg_oeffnen
+msgctxt "crm.orders.beleg_oeffnen"
+msgid "Beleg öffnen"
+msgstr "Open document"
+
+#. crm.orders.belegdatei
+msgctxt "crm.orders.belegdatei"
+msgid "Belegdatei"
+msgstr "Document file"
+
+#. crm.orders.belege_importieren
+msgctxt "crm.orders.belege_importieren"
+msgid "Belege importieren"
+msgstr "Import documents"
+
+#. crm.orders.belegkette
+msgctxt "crm.orders.belegkette"
+msgid "Belegkette"
+msgstr "Document chain"
+
+#. crm.orders.belegkette_nach_dokumentart
+msgctxt "crm.orders.belegkette_nach_dokumentart"
+msgid "Belegkette nach Dokumentart"
+msgstr "Document chain by document type"
+
+#. crm.orders.belegstatus
+msgctxt "crm.orders.belegstatus"
+msgid "Belegstatus"
+msgstr "Document status"
+
+#. crm.orders.belegung
+msgctxt "crm.orders.belegung"
+msgid "Belegung"
+msgstr "Occupancy"
+
+#. crm.orders.benannte_leistungsstaende_die_anzeige_zeigt_ob_a
+msgctxt "crm.orders.benannte_leistungsstaende_die_anzeige_zeigt_ob_a"
+msgid "Benannte Leistungsstände. Die Anzeige zeigt, ob Abschlag oder Schlussrechnung in der Kette liegt. Es entsteht kein neuer Beleg."
+msgstr "Named progress points. The display shows whether a progress invoice or final invoice is in the chain. No new document is created."
+
+#. crm.orders.bereit
+msgctxt "crm.orders.bereit"
+msgid "Bereit"
+msgstr "Ready"
+
+#. crm.orders.bestaetigt
+msgctxt "crm.orders.bestaetigt"
+msgid "Bestätigt"
+msgstr "Confirmed"
+
+#. crm.orders.betrag_bis
+msgctxt "crm.orders.betrag_bis"
+msgid "Betrag bis"
+msgstr "Amount to"
+
+#. crm.orders.betrag_von
+msgctxt "crm.orders.betrag_von"
+msgid "Betrag von"
+msgstr "Amount from"
+
+#. crm.orders.bewertung
+msgctxt "crm.orders.bewertung"
+msgid "Bewertung"
+msgstr "Valuation"
+
+#. crm.orders.bezahlt
+msgctxt "crm.orders.bezahlt"
+msgid "Bezahlt"
+msgstr "Paid"
+
+#. crm.orders.bezug
+msgctxt "crm.orders.bezug"
+msgid "Bezug"
+msgstr "Reference"
+
+#. crm.orders.bis
+msgctxt "crm.orders.bis"
+msgid "Bis"
+msgstr "To"
+
+#. crm.orders.bisherige
+msgctxt "crm.orders.bisherige"
+msgid "Bisherige"
+msgstr "Previous"
+
+#. crm.orders.bisheriger_beginn
+msgctxt "crm.orders.bisheriger_beginn"
+msgid "Bisheriger Beginn"
+msgstr "Previous start"
+
+#. crm.orders.bitte_die_minuten_als_ganze_zahl_eintragen
+msgctxt "crm.orders.bitte_die_minuten_als_ganze_zahl_eintragen"
+msgid "Bitte die Minuten als ganze Zahl eintragen."
+msgstr "Enter the minutes as a whole number."
+
+#. crm.orders.bitte_ein_foto_auswaehlen
+msgctxt "crm.orders.bitte_ein_foto_auswaehlen"
+msgid "Bitte ein Foto auswählen."
+msgstr "Choose a photo."
+
+#. crm.orders.bitte_ein_gueltiges_ablaufdatum_eintragen
+msgctxt "crm.orders.bitte_ein_gueltiges_ablaufdatum_eintragen"
+msgid "Bitte ein gültiges Ablaufdatum eintragen."
+msgstr "Enter a valid expiry date."
+
+#. crm.orders.bitte_ein_gueltiges_datum_eintragen
+msgctxt "crm.orders.bitte_ein_gueltiges_datum_eintragen"
+msgid "Bitte ein gültiges Datum eintragen."
+msgstr "Enter a valid date."
+
+#. crm.orders.bitte_ein_gueltiges_ende_eintragen
+msgctxt "crm.orders.bitte_ein_gueltiges_ende_eintragen"
+msgid "Bitte ein gültiges Ende eintragen."
+msgstr "Enter a valid end."
+
+#. crm.orders.bitte_ein_mittel_aus_dem_team_inventar_waehlen
+msgctxt "crm.orders.bitte_ein_mittel_aus_dem_team_inventar_waehlen"
+msgid "Bitte ein Mittel aus dem Team-Inventar wählen."
+msgstr "Choose an item from the team inventory."
+
+#. crm.orders.bitte_eine_bezeichnung_eintragen
+msgctxt "crm.orders.bitte_eine_bezeichnung_eintragen"
+msgid "Bitte eine Bezeichnung eintragen."
+msgstr "Enter a label."
+
+#. crm.orders.bitte_eine_gueltige_menge_eintragen
+msgctxt "crm.orders.bitte_eine_gueltige_menge_eintragen"
+msgid "Bitte eine gültige Menge eintragen."
+msgstr "Enter a valid quantity."
+
+#. crm.orders.bitte_eine_menge_eintragen
+msgctxt "crm.orders.bitte_eine_menge_eintragen"
+msgid "Bitte eine Menge eintragen."
+msgstr "Enter a quantity."
+
+#. crm.orders.bitte_eine_person_der_zeiterfassung_waehlen
+msgctxt "crm.orders.bitte_eine_person_der_zeiterfassung_waehlen"
+msgid "Bitte eine Person der Zeiterfassung wählen."
+msgstr "Choose a person from time tracking."
+
+#. crm.orders.bitte_einen_artikel_waehlen
+msgctxt "crm.orders.bitte_einen_artikel_waehlen"
+msgid "Bitte einen Artikel wählen."
+msgstr "Choose an item."
+
+#. crm.orders.bitte_einen_beginn_eintragen
+msgctxt "crm.orders.bitte_einen_beginn_eintragen"
+msgid "Bitte einen Beginn eintragen."
+msgstr "Enter a start."
+
+#. crm.orders.bitte_einen_gueltigen_stand_waehlen
+msgctxt "crm.orders.bitte_einen_gueltigen_stand_waehlen"
+msgid "Bitte einen gültigen Stand wählen."
+msgstr "Choose a valid status."
+
+#. crm.orders.bitte_kontakt_betrag_und_konto_ergaenzen
+msgctxt "crm.orders.bitte_kontakt_betrag_und_konto_ergaenzen"
+msgid "bitte Kontakt, Betrag und Konto ergänzen."
+msgstr "please add contact, amount and account."
+
+#. crm.orders.bitte_manuell_oder_lager_als_quelle_waehlen
+msgctxt "crm.orders.bitte_manuell_oder_lager_als_quelle_waehlen"
+msgid "Bitte Manuell oder Lager als Quelle wählen."
+msgstr "Choose Manual or Warehouse as the source."
+
+#. crm.orders.bitte_waehlen
+msgctxt "crm.orders.bitte_waehlen"
+msgid "Bitte wählen"
+msgstr "Please choose"
+
+#. crm.orders.brutto
+msgctxt "crm.orders.brutto"
+msgid "Brutto"
+msgstr "Gross"
+
+#. crm.orders.buchhaltung_belege
+msgctxt "crm.orders.buchhaltung_belege"
+msgid "Buchhaltung → Belege"
+msgstr "Accounting → Documents"
+
+#. crm.orders.buchungstext
+msgctxt "crm.orders.buchungstext"
+msgid "Buchungstext"
+msgstr "Posting text"
+
+#. crm.orders.csv_herunterladen
+msgctxt "crm.orders.csv_herunterladen"
+msgid "CSV herunterladen"
+msgstr "Download CSV"
+
+#. crm.orders.danach_ist_der_schluessel_nicht_mehr_lesbar_bei_
+msgctxt "crm.orders.danach_ist_der_schluessel_nicht_mehr_lesbar_bei_"
+msgid "Danach ist der Schlüssel nicht mehr lesbar. Bei Verlust einen neuen anlegen und den alten widerrufen."
+msgstr "After that the key can no longer be read. If it is lost, create a new one and revoke the old one."
+
+#. crm.orders.darstellung
+msgctxt "crm.orders.darstellung"
+msgid "Darstellung"
+msgstr "Display"
+
+#. crm.orders.das_ablaufdatum_darf_nicht_in_der_vergangenheit_
+msgctxt "crm.orders.das_ablaufdatum_darf_nicht_in_der_vergangenheit_"
+msgid "Das Ablaufdatum darf nicht in der Vergangenheit liegen."
+msgstr "The expiry date must not be in the past."
+
+#. crm.orders.das_ende_bleibt_leer_solange_das_mittel_zugeordn
+msgctxt "crm.orders.das_ende_bleibt_leer_solange_das_mittel_zugeordn"
+msgid "Das Ende bleibt leer, solange das Mittel zugeordnet ist. Freigeben setzt das Ende. Die Zeile bleibt lesbar."
+msgstr "The end stays empty while the item is assigned. Release sets the end. The row stays readable."
+
+#. crm.orders.das_ende_darf_nicht_vor_dem_beginn_liegen
+msgctxt "crm.orders.das_ende_darf_nicht_vor_dem_beginn_liegen"
+msgid "Das Ende darf nicht vor dem Beginn liegen."
+msgstr "The end must not be before the start."
+
+#. crm.orders.das_material_am_auftrag_ist_noch_nicht_eingerich
+msgctxt "crm.orders.das_material_am_auftrag_ist_noch_nicht_eingerich"
+msgid "Das Material am Auftrag ist noch nicht eingerichtet."
+msgstr "Material on the order is not set up yet."
+
+#. crm.orders.das_stempelereignis_gehoert_nicht_zu_dieser_pers
+msgctxt "crm.orders.das_stempelereignis_gehoert_nicht_zu_dieser_pers"
+msgid "Das Stempelereignis gehört nicht zu dieser Person."
+msgstr "The clock event does not belong to this person."
+
+#. crm.orders.das_stempelereignis_ist_nicht_lesbar
+msgctxt "crm.orders.das_stempelereignis_ist_nicht_lesbar"
+msgid "Das Stempelereignis ist nicht lesbar."
+msgstr "The clock event cannot be read."
+
+#. crm.orders.das_zusatzkriterium_laesst_sich_ergaenzen_solang
+msgctxt "crm.orders.das_zusatzkriterium_laesst_sich_ergaenzen_solang"
+msgid "Das Zusatzkriterium lässt sich ergänzen, solange dieser Durchgang der aktuelle ist. Ein Pflichtkriterium lässt sich am Vorgang nicht entfernen."
+msgstr "An additional criterion can be added while this pass is the current one. A required criterion cannot be removed from the order."
+
+#. crm.orders.dateien
+msgctxt "crm.orders.dateien"
+msgid "Dateien"
+msgstr "Files"
+
+#. crm.orders.datenbank_nicht_verbunden_belege_koennen_erst_na
+msgctxt "crm.orders.datenbank_nicht_verbunden_belege_koennen_erst_na"
+msgid "Datenbank nicht verbunden. Belege können erst nach Konfiguration unter"
+msgstr "Database not connected. Documents can only be recorded after configuration under"
+
+#. crm.orders.dauer
+msgctxt "crm.orders.dauer"
+msgid "Dauer"
+msgstr "Duration"
+
+#. crm.orders.den_kundenstand_darf_nur_anlegen_wer_das_volle_r
+msgctxt "crm.orders.den_kundenstand_darf_nur_anlegen_wer_das_volle_r"
+msgid "Den Kundenstand darf nur anlegen, wer das volle Recht hat."
+msgstr "Only a user with the full right may create the customer status."
+
+#. crm.orders.den_kundenstand_darf_nur_widerrufen_wer_das_voll
+msgctxt "crm.orders.den_kundenstand_darf_nur_widerrufen_wer_das_voll"
+msgid "Den Kundenstand darf nur widerrufen, wer das volle Recht hat."
+msgstr "Only a user with the full right may revoke the customer status."
+
+#. crm.orders.der_beginn_am_auftrag_ist_noch_nicht_angelegt
+msgctxt "crm.orders.der_beginn_am_auftrag_ist_noch_nicht_angelegt"
+msgid "Der Beginn am Auftrag ist noch nicht angelegt."
+msgstr "The start on the order is not set up yet."
+
+#. crm.orders.der_belegstatus_in_der_buchhaltung_bleibt_unvera
+msgctxt "crm.orders.der_belegstatus_in_der_buchhaltung_bleibt_unvera"
+msgid "Der Belegstatus in der Buchhaltung bleibt unverändert. Der Wechsel bucht nicht."
+msgstr "The document status in accounting stays unchanged. The change does not post."
+
+#. crm.orders.der_bezug_ist_optional_er_aendert_den_stempel_ni
+msgctxt "crm.orders.der_bezug_ist_optional_er_aendert_den_stempel_ni"
+msgid "Der Bezug ist optional. Er ändert den Stempel nicht."
+msgstr "The reference is optional. It does not change the clock entry."
+
+#. crm.orders.der_bezug_ist_optional_und_nur_bei_quelle_lager_
+msgctxt "crm.orders.der_bezug_ist_optional_und_nur_bei_quelle_lager_"
+msgid "Der Bezug ist optional und nur bei Quelle Lager. Er ändert den Bestand nicht."
+msgstr "The reference is optional and only for source Warehouse. It does not change stock."
+
+#. crm.orders.der_bisherige_stand_ist_unbekannt
+msgctxt "crm.orders.der_bisherige_stand_ist_unbekannt"
+msgid "Der bisherige Stand ist unbekannt."
+msgstr "The previous status is unknown."
+
+#. crm.orders.der_kundenstand_am_auftrag_ist_noch_nicht_einger
+msgctxt "crm.orders.der_kundenstand_am_auftrag_ist_noch_nicht_einger"
+msgid "Der Kundenstand am Auftrag ist noch nicht eingerichtet."
+msgstr "Customer status on the order is not set up yet."
+
+#. crm.orders.der_linienstatus_kommt_aus_der_fliesslinie_die_f
+msgctxt "crm.orders.der_linienstatus_kommt_aus_der_fliesslinie_die_f"
+msgid "Der Linienstatus kommt aus der Fließlinie. Die Fließlinie bleibt die Quelle. Hier nur der Bezug."
+msgstr "Line status comes from the flow line. The flow line remains the source. This is only the reference."
+
+#. crm.orders.der_meilenstein_bleibt_am_auftrag_und_legt_keine
+msgctxt "crm.orders.der_meilenstein_bleibt_am_auftrag_und_legt_keine"
+msgid "Der Meilenstein bleibt am Auftrag und legt keinen Beleg an."
+msgstr "The milestone stays on the order and does not create a document."
+
+#. crm.orders.der_meilenstein_ist_schon_erreicht
+msgctxt "crm.orders.der_meilenstein_ist_schon_erreicht"
+msgid "Der Meilenstein ist schon erreicht."
+msgstr "The milestone is already reached."
+
+#. crm.orders.der_nachfolger_beginnt_erst_am_tag_nach_dem_ende
+msgctxt "crm.orders.der_nachfolger_beginnt_erst_am_tag_nach_dem_ende"
+msgid "Der Nachfolger beginnt erst am Tag nach dem Ende des Vorgängers. Eine Abhängigkeit verschiebt keine Tage. Beide Schritte brauchen Beginn und Ende."
+msgstr "The successor starts on the day after the predecessor ends. A dependency does not move days. Both steps need a start and an end."
+
+#. crm.orders.der_schluessel_bleibt_am_auftrag_gespeichert_wir
+msgctxt "crm.orders.der_schluessel_bleibt_am_auftrag_gespeichert_wir"
+msgid "Der Schlüssel bleibt am Auftrag. Gespeichert wird nur die Prüfsumme."
+msgstr "The key stays on the order. Only the checksum is stored."
+
+#. crm.orders.der_schluessel_gilt_bis_zum_ende_des_gewaehlten_
+msgctxt "crm.orders.der_schluessel_gilt_bis_zum_ende_des_gewaehlten_"
+msgid "Der Schlüssel gilt bis zum Ende des gewählten Tages. Er wird nur einmal angezeigt. Widerruf beendet ihn sofort. Der Link zeigt dem Kunden nur Bezeichnung, Stand und Termin."
+msgstr "The key is valid until the end of the chosen day. It is shown only once. Revoking ends it immediately. The link shows the customer only the label, status and date."
+
+#. crm.orders.der_schluessel_ist_schon_widerrufen
+msgctxt "crm.orders.der_schluessel_ist_schon_widerrufen"
+msgid "Der Schlüssel ist schon widerrufen."
+msgstr "The key is already revoked."
+
+#. crm.orders.der_schritt_bleibt_am_auftrag_und_aendert_keinen
+msgctxt "crm.orders.der_schritt_bleibt_am_auftrag_und_aendert_keinen"
+msgid "Der Schritt bleibt am Auftrag und ändert keinen Beleg."
+msgstr "The step stays on the order and does not change a document."
+
+#. crm.orders.der_schritt_haengt_noch_an_einer_abhaengigkeit_z
+msgctxt "crm.orders.der_schritt_haengt_noch_an_einer_abhaengigkeit_z"
+msgid "Der Schritt hängt noch an einer Abhängigkeit. Zuerst die Abhängigkeit lösen."
+msgstr "The step still depends on a dependency. Release the dependency first."
+
+#. crm.orders.der_stand_hat_sich_inzwischen_geaendert
+msgctxt "crm.orders.der_stand_hat_sich_inzwischen_geaendert"
+msgid "Der Stand hat sich inzwischen geändert."
+msgstr "The status has changed in the meantime."
+
+#. crm.orders.der_stand_ist_unveraendert
+msgctxt "crm.orders.der_stand_ist_unveraendert"
+msgid "Der Stand ist unverändert."
+msgstr "The status is unchanged."
+
+#. crm.orders.der_zeitplan_ist_ausgeschaltet
+msgctxt "crm.orders.der_zeitplan_ist_ausgeschaltet"
+msgid "Der Zeitplan ist ausgeschaltet."
+msgstr "The schedule is switched off."
+
+#. crm.orders.der_zeitraum_ist_noch_nicht_lesbar
+msgctxt "crm.orders.der_zeitraum_ist_noch_nicht_lesbar"
+msgid "Der Zeitraum ist noch nicht lesbar."
+msgstr "The period cannot be read yet."
+
+#. crm.orders.die_abhaengigkeit_gilt_nur_zwischen_schritten_di
+msgctxt "crm.orders.die_abhaengigkeit_gilt_nur_zwischen_schritten_di"
+msgid "Die Abhängigkeit gilt nur zwischen Schritten dieses Auftrags."
+msgstr "The dependency applies only between steps of this order."
+
+#. crm.orders.die_abhaengigkeiten_sind_noch_nicht_angelegt
+msgctxt "crm.orders.die_abhaengigkeiten_sind_noch_nicht_angelegt"
+msgid "Die Abhängigkeiten sind noch nicht angelegt."
+msgstr "Dependencies are not set up yet."
+
+#. crm.orders.die_abhaengigkeiten_sind_noch_nicht_lesbar
+msgctxt "crm.orders.die_abhaengigkeiten_sind_noch_nicht_lesbar"
+msgid "Die Abhängigkeiten sind noch nicht lesbar."
+msgstr "Dependencies cannot be read yet."
+
+#. crm.orders.die_abnahme_ist_ausgeschaltet
+msgctxt "crm.orders.die_abnahme_ist_ausgeschaltet"
+msgid "Die Abnahme ist ausgeschaltet."
+msgstr "Acceptance is switched off."
+
+#. crm.orders.die_abnahme_ist_noch_nicht_angelegt
+msgctxt "crm.orders.die_abnahme_ist_noch_nicht_angelegt"
+msgid "Die Abnahme ist noch nicht angelegt."
+msgstr "Acceptance is not set up yet."
+
+#. crm.orders.die_belege_bleiben_in_der_buchhaltung_hier_nur_d
+msgctxt "crm.orders.die_belege_bleiben_in_der_buchhaltung_hier_nur_d"
+msgid "Die Belege bleiben in der Buchhaltung. Hier nur der Bezug."
+msgstr "The documents stay in accounting. This is only the reference."
+
+#. crm.orders.die_bezeichnung_fehlt
+msgctxt "crm.orders.die_bezeichnung_fehlt"
+msgid "Die Bezeichnung fehlt."
+msgstr "The label is missing."
+
+#. crm.orders.die_bezeichnung_ist_zu_lang
+msgctxt "crm.orders.die_bezeichnung_ist_zu_lang"
+msgid "Die Bezeichnung ist zu lang."
+msgstr "The label is too long."
+
+#. crm.orders.die_einsatzmittel_am_auftrag_sind_noch_nicht_ein
+msgctxt "crm.orders.die_einsatzmittel_am_auftrag_sind_noch_nicht_ein"
+msgid "Die Einsatzmittel am Auftrag sind noch nicht eingerichtet."
+msgstr "Equipment on the order is not set up yet."
+
+#. crm.orders.die_fotoablage_ist_noch_nicht_angelegt
+msgctxt "crm.orders.die_fotoablage_ist_noch_nicht_angelegt"
+msgid "Die Fotoablage ist noch nicht angelegt."
+msgstr "Photo storage is not set up yet."
+
+#. crm.orders.die_lagerbewegung_gehoert_nicht_zu_diesem_artike
+msgctxt "crm.orders.die_lagerbewegung_gehoert_nicht_zu_diesem_artike"
+msgid "Die Lagerbewegung gehört nicht zu diesem Artikel."
+msgstr "The stock movement does not belong to this item."
+
+#. crm.orders.die_lagerbewegung_ist_nicht_lesbar
+msgctxt "crm.orders.die_lagerbewegung_ist_nicht_lesbar"
+msgid "Die Lagerbewegung ist nicht lesbar."
+msgstr "The stock movement cannot be read."
+
+#. crm.orders.die_meilensteine_am_auftrag_sind_noch_nicht_eing
+msgctxt "crm.orders.die_meilensteine_am_auftrag_sind_noch_nicht_eing"
+msgid "Die Meilensteine am Auftrag sind noch nicht eingerichtet."
+msgstr "Milestones on the order are not set up yet."
+
+#. crm.orders.die_menge_muss_groesser_als_null_sein
+msgctxt "crm.orders.die_menge_muss_groesser_als_null_sein"
+msgid "Die Menge muss größer als null sein."
+msgstr "The quantity must be greater than zero."
+
+#. crm.orders.die_minuten_muessen_zwischen_1_und_1440_liegen
+msgctxt "crm.orders.die_minuten_muessen_zwischen_1_und_1440_liegen"
+msgid "Die Minuten müssen zwischen 1 und 1440 liegen."
+msgstr "The minutes must be between 1 and 1440."
+
+#. crm.orders.die_neuen_tage_gelten_erst_nach_der_bestaetigung
+msgctxt "crm.orders.die_neuen_tage_gelten_erst_nach_der_bestaetigung"
+msgid "Die neuen Tage gelten erst nach der Bestätigung. Das Lieferdatum am Beleg bleibt. Der Zeitplan bucht nicht."
+msgstr "The new days apply only after confirmation. The delivery date on the document stays. The schedule does not post."
+
+#. crm.orders.die_neuen_tage_sind_noch_nicht_bestaetigt
+msgctxt "crm.orders.die_neuen_tage_sind_noch_nicht_bestaetigt"
+msgid "Die neuen Tage sind noch nicht bestätigt."
+msgstr "The new days are not confirmed yet."
+
+#. crm.orders.die_notiz_ist_zu_lang
+msgctxt "crm.orders.die_notiz_ist_zu_lang"
+msgid "Die Notiz ist zu lang."
+msgstr "The note is too long."
+
+#. crm.orders.die_schritte_sind_noch_nicht_angelegt
+msgctxt "crm.orders.die_schritte_sind_noch_nicht_angelegt"
+msgid "Die Schritte sind noch nicht angelegt."
+msgstr "Steps are not set up yet."
+
+#. crm.orders.die_snapshots_kommen_aus_der_rezeptur_die_rezept
+msgctxt "crm.orders.die_snapshots_kommen_aus_der_rezeptur_die_rezept"
+msgid "Die Snapshots kommen aus der Rezeptur. Die Rezeptur bleibt die Quelle. Hier nur der vorhandene Stand."
+msgstr "The snapshots come from the recipe. The recipe remains the source. This is only the stored state."
+
+#. crm.orders.die_spalten_stehen_in_den_einstellungen_unter_au
+msgctxt "crm.orders.die_spalten_stehen_in_den_einstellungen_unter_au"
+msgid "Die Spalten stehen in den Einstellungen unter Auftragsbearbeitung."
+msgstr "The columns are in settings under order processing."
+
+#. crm.orders.die_stempeluhr_bleibt_unveraendert_die_zuordnung
+msgctxt "crm.orders.die_stempeluhr_bleibt_unveraendert_die_zuordnung"
+msgid "Die Stempeluhr bleibt unverändert. Die Zuordnung ist eine eigene Zeile am Auftrag."
+msgstr "The time clock stays unchanged. The assignment is its own row on the order."
+
+#. crm.orders.die_stunden_am_auftrag_sind_noch_nicht_eingerich
+msgctxt "crm.orders.die_stunden_am_auftrag_sind_noch_nicht_eingerich"
+msgid "Die Stunden am Auftrag sind noch nicht eingerichtet."
+msgstr "Hours on the order are not set up yet."
+
+#. crm.orders.die_verantwortliche_person_ist_an_einem_neuen_ta
+msgctxt "crm.orders.die_verantwortliche_person_ist_an_einem_neuen_ta"
+msgid "Die verantwortliche Person ist an einem neuen Tag abwesend. Speichern bleibt erlaubt."
+msgstr "The responsible person is absent on a new day. Saving remains allowed."
+
+#. crm.orders.die_zuordnung_haelt_den_einkaufspreis_zum_speich
+msgctxt "crm.orders.die_zuordnung_haelt_den_einkaufspreis_zum_speich"
+msgid "Die Zuordnung hält den Einkaufspreis zum Speichern fest. Diese Maske bucht keinen Lagerabgang."
+msgstr "The assignment keeps the purchase price at save time. This form does not post a stock issue."
+
+#. crm.orders.dienstleistungen_fokus_auftrag_und_angebot
+msgctxt "crm.orders.dienstleistungen_fokus_auftrag_und_angebot"
+msgid "Dienstleistungen — Fokus Auftrag und Angebot."
+msgstr "Services — focus on order and quote."
+
+#. crm.orders.diese_abhaengigkeit_ist_schon_gesetzt
+msgctxt "crm.orders.diese_abhaengigkeit_ist_schon_gesetzt"
+msgid "Diese Abhängigkeit ist schon gesetzt."
+msgstr "This dependency is already set."
+
+#. crm.orders.diese_abhaengigkeit_wuerde_einen_kreis_ergeben
+msgctxt "crm.orders.diese_abhaengigkeit_wuerde_einen_kreis_ergeben"
+msgid "Diese Abhängigkeit würde einen Kreis ergeben."
+msgstr "This dependency would create a cycle."
+
+#. crm.orders.dieser_link_ist_ungueltig_oder_nicht_mehr_guelti
+msgctxt "crm.orders.dieser_link_ist_ungueltig_oder_nicht_mehr_guelti"
+msgid "Dieser Link ist ungültig oder nicht mehr gültig."
+msgstr "This link is invalid or no longer valid."
+
+#. crm.orders.dieser_standwechsel_ist_nicht_erlaubt
+msgctxt "crm.orders.dieser_standwechsel_ist_nicht_erlaubt"
+msgid "Dieser Standwechsel ist nicht erlaubt."
+msgstr "This status change is not allowed."
+
+#. crm.orders.dieses_mittel_ist_im_selben_zeitraum_schon_einem
+msgctxt "crm.orders.dieses_mittel_ist_im_selben_zeitraum_schon_einem"
+msgid "Dieses Mittel ist im selben Zeitraum schon einem anderen offenen Auftrag zugeordnet. Die andere Zuordnung bleibt."
+msgstr "This item is already assigned to another open order in the same period. The other assignment stays."
+
+#. crm.orders.dieses_mittel_ist_schon_freigegeben
+msgctxt "crm.orders.dieses_mittel_ist_schon_freigegeben"
+msgid "Dieses Mittel ist schon freigegeben."
+msgstr "This item is already released."
+
+#. crm.orders.dokument
+msgctxt "crm.orders.dokument"
+msgid "Dokument"
+msgstr "Document"
+
+#. crm.orders.eigene
+msgctxt "crm.orders.eigene"
+msgid "Eigene"
+msgstr "Own"
+
+#. crm.orders.eigene_frist
+msgctxt "crm.orders.eigene_frist"
+msgid "Eigene Frist"
+msgstr "Own due date"
+
+#. crm.orders.ein_schritt_kann_nicht_von_sich_selbst_abhaengen
+msgctxt "crm.orders.ein_schritt_kann_nicht_von_sich_selbst_abhaengen"
+msgid "Ein Schritt kann nicht von sich selbst abhängen."
+msgstr "A step cannot depend on itself."
+
+#. crm.orders.eine_lagerbewegung_gehoert_zur_quelle_lager
+msgctxt "crm.orders.eine_lagerbewegung_gehoert_zur_quelle_lager"
+msgid "Eine Lagerbewegung gehört zur Quelle Lager."
+msgstr "A stock movement belongs to source Warehouse."
+
+#. crm.orders.eine_person_ist_am_einsatztag_abwesend_der_termi
+msgctxt "crm.orders.eine_person_ist_am_einsatztag_abwesend_der_termi"
+msgid "Eine Person ist am Einsatztag abwesend. Der Termin bleibt, bis er im Kalender geändert wird."
+msgstr "A person is absent on the assignment day. The appointment stays until it is changed in the calendar."
+
+#. crm.orders.eingangsbelege
+msgctxt "crm.orders.eingangsbelege"
+msgid "Eingangsbelege"
+msgstr "Incoming documents"
+
+#. crm.orders.einnahmen
+msgctxt "crm.orders.einnahmen"
+msgid "Einnahmen"
+msgstr "Income"
+
+#. crm.orders.einnahmenminderung
+msgctxt "crm.orders.einnahmenminderung"
+msgid "Einnahmenminderung"
+msgstr "Income reduction"
+
+#. crm.orders.einsatz
+msgctxt "crm.orders.einsatz"
+msgid "Einsatz"
+msgstr "Assignment"
+
+#. crm.orders.einsatzmittel
+msgctxt "crm.orders.einsatzmittel"
+msgid "Einsatzmittel"
+msgstr "Equipment"
+
+#. crm.orders.einsatzmittel_freigegeben
+msgctxt "crm.orders.einsatzmittel_freigegeben"
+msgid "Einsatzmittel freigegeben."
+msgstr "Equipment released."
+
+#. crm.orders.einsatzmittel_gespeichert
+msgctxt "crm.orders.einsatzmittel_gespeichert"
+msgid "Einsatzmittel gespeichert."
+msgstr "Equipment saved."
+
+#. crm.orders.einsatzmittel_gespeichert_hint
+msgctxt "crm.orders.einsatzmittel_gespeichert_hint"
+msgid "Einsatzmittel gespeichert. {hint}"
+msgstr "Equipment saved. {hint}"
+
+#. crm.orders.einsatzmittel_ist_ausgeschaltet
+msgctxt "crm.orders.einsatzmittel_ist_ausgeschaltet"
+msgid "Einsatzmittel ist ausgeschaltet."
+msgstr "Equipment is switched off."
+
+#. crm.orders.einsatzmittel_nicht_gefunden
+msgctxt "crm.orders.einsatzmittel_nicht_gefunden"
+msgid "Einsatzmittel nicht gefunden."
+msgstr "Equipment not found."
+
+#. crm.orders.einsatzmittel_speichern
+msgctxt "crm.orders.einsatzmittel_speichern"
+msgid "Einsatzmittel speichern"
+msgstr "Save equipment"
+
+#. crm.orders.einstellungen_datenbank
+msgctxt "crm.orders.einstellungen_datenbank"
+msgid "Einstellungen → Datenbank"
+msgstr "Settings → Database"
+
+#. crm.orders.ende
+msgctxt "crm.orders.ende"
+msgid "Ende"
+msgstr "End"
+
+#. crm.orders.ende_vorgaenger
+msgctxt "crm.orders.ende_vorgaenger"
+msgid "Ende Vorgänger"
+msgstr "Predecessor end"
+
+#. crm.orders.entwuerfe
+msgctxt "crm.orders.entwuerfe"
+msgid "Entwürfe"
+msgstr "Drafts"
+
+#. crm.orders.entwuerfe_abgelaufene_angebote_angenommene_ohne_
+msgctxt "crm.orders.entwuerfe_abgelaufene_angebote_angenommene_ohne_"
+msgid "Entwürfe, abgelaufene Angebote, angenommene ohne AB, überfällige Rechnungen"
+msgstr "Drafts, expired quotes, accepted without order confirmation, overdue invoices"
+
+#. crm.orders.entwuerfe_abgelaufene_angebote_angenommene_ohne__2
+msgctxt "crm.orders.entwuerfe_abgelaufene_angebote_angenommene_ohne__2"
+msgid "Entwürfe, abgelaufene Angebote, angenommene ohne AB, überfällige Rechnungen, überfällige Aufträge"
+msgstr "Drafts, expired quotes, accepted without order confirmation, overdue invoices, overdue orders"
+
+#. crm.orders.entwuerfe_anlegen
+msgctxt "crm.orders.entwuerfe_anlegen"
+msgid "Entwürfe anlegen"
+msgstr "Create drafts"
+
+#. crm.orders.entwuerfe_im_handlungsbedarf
+msgctxt "crm.orders.entwuerfe_im_handlungsbedarf"
+msgid "Entwürfe im Handlungsbedarf"
+msgstr "Drafts in action needed"
+
+#. crm.orders.entwurf
+msgctxt "crm.orders.entwurf"
+msgid "Entwurf"
+msgstr "Draft"
+
+#. crm.orders.erfasst_werden
+msgctxt "crm.orders.erfasst_werden"
+msgid "erfasst werden."
+msgstr "can be recorded."
+
+#. crm.orders.erfuellt
+msgctxt "crm.orders.erfuellt"
+msgid "Erfüllt"
+msgstr "Fulfilled"
+
+#. crm.orders.erfuellung_braucht_mindestens_ein_foto
+msgctxt "crm.orders.erfuellung_braucht_mindestens_ein_foto"
+msgid "Erfüllung braucht mindestens ein Foto."
+msgstr "Fulfillment needs at least one photo."
+
+#. crm.orders.erfuellung_konnte_nicht_gespeichert_werden
+msgctxt "crm.orders.erfuellung_konnte_nicht_gespeichert_werden"
+msgid "Erfüllung konnte nicht gespeichert werden."
+msgstr "Fulfillment could not be saved."
+
+#. crm.orders.ergebnis
+msgctxt "crm.orders.ergebnis"
+msgid "Ergebnis"
+msgstr "Result"
+
+#. crm.orders.ergebnis_fuer_den_snapshot_ist_nicht_lesbar
+msgctxt "crm.orders.ergebnis_fuer_den_snapshot_ist_nicht_lesbar"
+msgid "Ergebnis für den Snapshot ist nicht lesbar."
+msgstr "The result for the snapshot cannot be read."
+
+#. crm.orders.erlaubt_pdf_jpg_png_webp_gif_xml_sowie_zip_max_4
+msgctxt "crm.orders.erlaubt_pdf_jpg_png_webp_gif_xml_sowie_zip_max_4"
+msgid "Erlaubt: PDF, JPG, PNG, WEBP, GIF, XML sowie ZIP (max. 40 Dateien je Upload, ZIP max. 100&nbsp;MB)."
+msgstr "Allowed: PDF, JPG, PNG, WEBP, GIF, XML and ZIP (max. 40 files per upload, ZIP max. 100&nbsp;MB)."
+
+#. crm.orders.erledigt
+msgctxt "crm.orders.erledigt"
+msgid "Erledigt"
+msgstr "Completed"
+
+#. crm.orders.erreicht
+msgctxt "crm.orders.erreicht"
+msgid "erreicht"
+msgstr "reached"
+
+#. crm.orders.erreicht_2
+msgctxt "crm.orders.erreicht_2"
+msgid "Erreicht"
+msgstr "Reached"
+
+#. crm.orders.es_werden_nur_eigene_auftraege_angezeigt
+msgctxt "crm.orders.es_werden_nur_eigene_auftraege_angezeigt"
+msgid "Es werden nur eigene Aufträge angezeigt."
+msgstr "Only your own orders are shown."
+
+#. crm.orders.fahrzeug_geraet_und_sonstiges_kommen_aus_dem_tea
+msgctxt "crm.orders.fahrzeug_geraet_und_sonstiges_kommen_aus_dem_tea"
+msgid "Fahrzeug, Gerät und Sonstiges kommen aus dem Team-Inventar. Die Zuordnung bucht nicht und ändert keinen Bestand."
+msgstr "Vehicle, device and other come from the team inventory. The assignment does not post and does not change stock."
+
+#. crm.orders.fehlende_kosten_zaehlen_nicht_als_null_das_ergeb
+msgctxt "crm.orders.fehlende_kosten_zaehlen_nicht_als_null_das_ergeb"
+msgid "Fehlende Kosten zählen nicht als null. Das Ergebnis bleibt offen, solange eine angezeigte Kostenart nicht erfasst ist."
+msgstr "Missing costs do not count as zero. The result stays open while a shown cost type is not recorded."
+
+#. crm.orders.fehlt_ein_einkaufspreis_bleibt_die_bewertung_nic
+msgctxt "crm.orders.fehlt_ein_einkaufspreis_bleibt_die_bewertung_nic"
+msgid "Fehlt ein Einkaufspreis, bleibt die Bewertung nicht erfasst. Fehlende Kosten zählen nicht als null."
+msgstr "If a purchase price is missing, the valuation stays unrecorded. Missing costs do not count as zero."
+
+#. crm.orders.fertig
+msgctxt "crm.orders.fertig"
+msgid "Fertig"
+msgstr "Done"
+
+#. crm.orders.fertig_2
+msgctxt "crm.orders.fertig_2"
+msgid "fertig"
+msgstr "done"
+
+#. crm.orders.files_attached
+msgctxt "crm.orders.files_attached"
+msgid "{count} Datei(en) angehängt"
+msgstr "{count} file(s) attached"
+
+#. crm.orders.filtern
+msgctxt "crm.orders.filtern"
+msgid "Filtern"
+msgstr "Filter"
+
+#. crm.orders.flash.bad_day
+msgctxt "crm.orders.flash.bad_day"
+msgid "{label} ist kein gültiger Tag."
+msgstr "{label} is not a valid day."
+
+#. crm.orders.flash.close_from
+msgctxt "crm.orders.flash.close_from"
+msgid "{label} ist nur aus einem abschlussfähigen Stand möglich."
+msgstr "{label} is only possible from a status that can be closed."
+
+#. crm.orders.flash.end_before_start
+msgctxt "crm.orders.flash.end_before_start"
+msgid "Das Ende {end} liegt vor dem Beginn {start}."
+msgstr "The end {end} is before the start {start}."
+
+#. crm.orders.flash.marker_range
+msgctxt "crm.orders.flash.marker_range"
+msgid "Die Marke hat keinen Beginn. Bitte Beginn und {end} setzen."
+msgstr "The marker has no start. Set the start and {end}."
+
+#. crm.orders.flash.need_range
+msgctxt "crm.orders.flash.need_range"
+msgid "Beginn und {end} müssen gesetzt sein."
+msgstr "Start and {end} must be set."
+
+#. crm.orders.flash.overdue_many
+msgctxt "crm.orders.flash.overdue_many"
+msgid "{count} Aufträge sind überfällig."
+msgstr "{count} orders are overdue."
+
+#. crm.orders.flash.overdue_one
+msgctxt "crm.orders.flash.overdue_one"
+msgid "{count} Auftrag ist überfällig."
+msgstr "{count} order is overdue."
+
+#. crm.orders.flash.schedule_limit
+msgctxt "crm.orders.flash.schedule_limit"
+msgid "Es sind {count} Aufträge. Bitte den Filter enger setzen, höchstens {limit}."
+msgstr "There are {count} orders. Narrow the filter, at most {limit}."
+
+#. crm.orders.flash.start_after_due
+msgctxt "crm.orders.flash.start_after_due"
+msgid "Der Beginn {start} liegt nach der Frist {due}."
+msgstr "The start {start} is after the due date {due}."
+
+#. crm.orders.flash.step_no_dates
+msgctxt "crm.orders.flash.step_no_dates"
+msgid "Der {role} {name} hat weder Beginn noch Ende."
+msgstr "The {role} {name} has neither start nor end."
+
+#. crm.orders.flash.step_no_end
+msgctxt "crm.orders.flash.step_no_end"
+msgid "Der {role} {name} hat kein Ende."
+msgstr "The {role} {name} has no end."
+
+#. crm.orders.flash.step_no_start
+msgctxt "crm.orders.flash.step_no_start"
+msgid "Der {role} {name} hat keinen Beginn."
+msgstr "The {role} {name} has no start."
+
+#. crm.orders.flash.step_order
+msgctxt "crm.orders.flash.step_order"
+msgid "Der Nachfolger {successor} beginnt am {start}, der Vorgänger {predecessor} endet am {end}. Der Nachfolger darf erst am Folgetag beginnen."
+msgstr "The successor {successor} starts on {start}, the predecessor {predecessor} ends on {end}. The successor may start only on the following day."
+
+#. crm.orders.flash.upload_named
+msgctxt "crm.orders.flash.upload_named"
+msgid "Upload von „{name}“ fehlgeschlagen."
+msgstr "Upload of “{name}” failed."
+
+#. crm.orders.flash.upload_size
+msgctxt "crm.orders.flash.upload_size"
+msgid "Datei „{name}“: Größe 1 Byte bis 25 MB."
+msgstr "File “{name}”: size 1 byte to 25 MB."
+
+#. crm.orders.flash.upload_type
+msgctxt "crm.orders.flash.upload_type"
+msgid "Ungültiger Dateityp („{name}“). Erlaubt: JPEG, PNG, WebP."
+msgstr "Invalid file type (“{name}”). Allowed: JPEG, PNG, WebP."
+
+#. crm.orders.foto
+msgctxt "crm.orders.foto"
+msgid "Foto"
+msgstr "Photo"
+
+#. crm.orders.foto_anhaengen
+msgctxt "crm.orders.foto_anhaengen"
+msgid "Foto anhängen"
+msgstr "Attach photo"
+
+#. crm.orders.foto_gespeichert
+msgctxt "crm.orders.foto_gespeichert"
+msgid "Foto gespeichert."
+msgstr "Photo saved."
+
+#. crm.orders.foto_nach_dem_speichern_nicht_lesbar
+msgctxt "crm.orders.foto_nach_dem_speichern_nicht_lesbar"
+msgid "Foto nach dem Speichern nicht lesbar."
+msgstr "The photo cannot be read after saving."
+
+#. crm.orders.foto_verzeichnis_konnte_nicht_erstellt_werden
+msgctxt "crm.orders.foto_verzeichnis_konnte_nicht_erstellt_werden"
+msgid "Foto-Verzeichnis konnte nicht erstellt werden."
+msgstr "The photo folder could not be created."
+
+#. crm.orders.foto_zur_erfuellung
+msgctxt "crm.orders.foto_zur_erfuellung"
+msgid "Foto zur Erfüllung"
+msgstr "Photo for fulfillment"
+
+#. crm.orders.freigeben
+msgctxt "crm.orders.freigeben"
+msgid "Freigeben"
+msgstr "Release"
+
+#. crm.orders.freigegeben
+msgctxt "crm.orders.freigegeben"
+msgid "Freigegeben"
+msgstr "Released"
+
+#. crm.orders.frist
+msgctxt "crm.orders.frist"
+msgid "Frist"
+msgstr "Due date"
+
+#. crm.orders.fruehere_durchgaenge
+msgctxt "crm.orders.fruehere_durchgaenge"
+msgid "Frühere Durchgänge"
+msgstr "Earlier passes"
+
+#. crm.orders.fruehere_durchgaenge_bleiben_lesbar_und_lassen_s
+msgctxt "crm.orders.fruehere_durchgaenge_bleiben_lesbar_und_lassen_s"
+msgid "Frühere Durchgänge bleiben lesbar und lassen sich nicht mehr ändern."
+msgstr "Earlier passes stay readable and can no longer be changed."
+
+#. crm.orders.fuer_diesen_auftrag_gibt_es_keinen_aktuellen_dur
+msgctxt "crm.orders.fuer_diesen_auftrag_gibt_es_keinen_aktuellen_dur"
+msgid "Für diesen Auftrag gibt es keinen aktuellen Durchgang."
+msgstr "This order has no current pass."
+
+#. crm.orders.fuer_diesen_auftrag_ist_noch_kein_durchgang_ange
+msgctxt "crm.orders.fuer_diesen_auftrag_ist_noch_kein_durchgang_ange"
+msgid "Für diesen Auftrag ist noch kein Durchgang angelegt."
+msgstr "No pass is set up for this order yet."
+
+#. crm.orders.fuer_diesen_stand_gibt_es_keinen_weiteren_wechse
+msgctxt "crm.orders.fuer_diesen_stand_gibt_es_keinen_weiteren_wechse"
+msgid "Für diesen Stand gibt es keinen weiteren Wechsel."
+msgstr "This status has no further change."
+
+#. crm.orders.gebucht
+msgctxt "crm.orders.gebucht"
+msgid "Gebucht"
+msgstr "Booked"
+
+#. crm.orders.geplant
+msgctxt "crm.orders.geplant"
+msgid "Geplant"
+msgstr "Planned"
+
+#. crm.orders.gesperrt
+msgctxt "crm.orders.gesperrt"
+msgid "Gesperrt"
+msgstr "Blocked"
+
+#. crm.orders.gueltig
+msgctxt "crm.orders.gueltig"
+msgid "gültig"
+msgstr "valid"
+
+#. crm.orders.gutschriften
+msgctxt "crm.orders.gutschriften"
+msgid "Gutschriften"
+msgstr "Credit notes"
+
+#. crm.orders.handlungsbedarf
+msgctxt "crm.orders.handlungsbedarf"
+msgid "Handlungsbedarf"
+msgstr "Action needed"
+
+#. crm.orders.handlungsbeduerftig
+msgctxt "crm.orders.handlungsbeduerftig"
+msgid "handlungsbedürftig"
+msgstr "needs action"
+
+#. crm.orders.historie
+msgctxt "crm.orders.historie"
+msgid "Historie"
+msgstr "History"
+
+#. crm.orders.historie_ist_noch_nicht_angelegt
+msgctxt "crm.orders.historie_ist_noch_nicht_angelegt"
+msgid "Historie ist noch nicht angelegt."
+msgstr "History is not set up yet."
+
+#. crm.orders.hours
+msgctxt "crm.orders.hours"
+msgid "{hours} Stunden"
+msgstr "{hours} hours"
+
+#. crm.orders.importierte_entwuerfe_pruefen
+msgctxt "crm.orders.importierte_entwuerfe_pruefen"
+msgid "Importierte Entwürfe prüfen"
+msgstr "Review imported drafts"
+
+#. crm.orders.in_arbeit
+msgctxt "crm.orders.in_arbeit"
+msgid "In Arbeit"
+msgstr "In progress"
+
+#. crm.orders.in_diesem_durchgang_kein_kriterium
+msgctxt "crm.orders.in_diesem_durchgang_kein_kriterium"
+msgid "In diesem Durchgang kein Kriterium."
+msgstr "No criterion in this pass."
+
+#. crm.orders.in_dieser_ansicht
+msgctxt "crm.orders.in_dieser_ansicht"
+msgid "in dieser Ansicht"
+msgstr "in this view"
+
+#. crm.orders.jeder_standwechsel_bleibt_mit_person_und_zeitpun
+msgctxt "crm.orders.jeder_standwechsel_bleibt_mit_person_und_zeitpun"
+msgid "Jeder Standwechsel bleibt mit Person und Zeitpunkt lesbar."
+msgstr "Every status change stays readable with person and time."
+
+#. crm.orders.jpeg_png_oder_webp_hoechstens_25_mb_fruehere_fot
+msgctxt "crm.orders.jpeg_png_oder_webp_hoechstens_25_mb_fruehere_fot"
+msgid "JPEG, PNG oder WebP, höchstens 25 MB. Frühere Fotos bleiben lesbar."
+msgstr "JPEG, PNG or WebP, at most 25 MB. Earlier photos stay readable."
+
+#. crm.orders.jpeg_png_oder_webp_hoechstens_25_mb_ohne_foto_bl
+msgctxt "crm.orders.jpeg_png_oder_webp_hoechstens_25_mb_ohne_foto_bl"
+msgid "JPEG, PNG oder WebP, höchstens 25 MB. Ohne Foto bleibt das Kriterium offen."
+msgstr "JPEG, PNG or WebP, at most 25 MB. Without a photo the criterion stays open."
+
+#. crm.orders.kein_abschlag_und_keine_schlussrechnung_in_der_k
+msgctxt "crm.orders.kein_abschlag_und_keine_schlussrechnung_in_der_k"
+msgid "Kein Abschlag und keine Schlussrechnung in der Kette."
+msgstr "No progress invoice and no final invoice in the chain."
+
+#. crm.orders.kein_arbeitsplatz_zu_den_artikeln_dieses_auftrag
+msgctxt "crm.orders.kein_arbeitsplatz_zu_den_artikeln_dieses_auftrag"
+msgid "Kein Arbeitsplatz zu den Artikeln dieses Auftrags."
+msgstr "No workstation for the items of this order."
+
+#. crm.orders.kein_artikel_gefunden_material_laesst_sich_erst_
+msgctxt "crm.orders.kein_artikel_gefunden_material_laesst_sich_erst_"
+msgid "Kein Artikel gefunden. Material lässt sich erst zuordnen, wenn ein Artikel vorhanden ist."
+msgstr "No item found. Material can be assigned only when an item exists."
+
+#. crm.orders.kein_bezug
+msgctxt "crm.orders.kein_bezug"
+msgid "Kein Bezug"
+msgstr "No reference"
+
+#. crm.orders.kein_foto
+msgctxt "crm.orders.kein_foto"
+msgid "Kein Foto"
+msgstr "No photo"
+
+#. crm.orders.kein_material_zugeordnet
+msgctxt "crm.orders.kein_material_zugeordnet"
+msgid "Kein Material zugeordnet."
+msgstr "No material assigned."
+
+#. crm.orders.kein_mittel_im_team_inventar_gefunden_einsatzmit
+msgctxt "crm.orders.kein_mittel_im_team_inventar_gefunden_einsatzmit"
+msgid "Kein Mittel im Team-Inventar gefunden. Einsatzmittel lassen sich erst zuordnen, wenn ein Team ein Fahrzeug, Gerät oder Sonstiges hat."
+msgstr "No item found in the team inventory. Equipment can be assigned only when a team has a vehicle, device or other item."
+
+#. crm.orders.kein_termin_hinterlegt
+msgctxt "crm.orders.kein_termin_hinterlegt"
+msgid "Kein Termin hinterlegt."
+msgstr "No appointment stored."
+
+#. crm.orders.keine_abgeschlossenen_auftraege_in_diesem_zeitra
+msgctxt "crm.orders.keine_abgeschlossenen_auftraege_in_diesem_zeitra"
+msgid "Keine abgeschlossenen Aufträge in diesem Zeitraum."
+msgstr "No closed orders in this period."
+
+#. crm.orders.keine_angebote
+msgctxt "crm.orders.keine_angebote"
+msgid "Keine Angebote."
+msgstr "No quotes."
+
+#. crm.orders.keine_auftraege
+msgctxt "crm.orders.keine_auftraege"
+msgid "Keine Aufträge."
+msgstr "No orders."
+
+#. crm.orders.keine_auftraege_in_diesem_zeitraum
+msgctxt "crm.orders.keine_auftraege_in_diesem_zeitraum"
+msgid "Keine Aufträge in diesem Zeitraum."
+msgstr "No orders in this period."
+
+#. crm.orders.keine_belege_in_der_kette
+msgctxt "crm.orders.keine_belege_in_der_kette"
+msgid "Keine Belege in der Kette."
+msgstr "No documents in the chain."
+
+#. crm.orders.keine_belege_in_diesem_abschnitt
+msgctxt "crm.orders.keine_belege_in_diesem_abschnitt"
+msgid "Keine Belege in diesem Abschnitt."
+msgstr "No documents in this section."
+
+#. crm.orders.keine_board_spalte_ist_ausgewaehlt
+msgctxt "crm.orders.keine_board_spalte_ist_ausgewaehlt"
+msgid "Keine Board-Spalte ist ausgewählt."
+msgstr "No board column is selected."
+
+#. crm.orders.keine_linie_zu_den_artikeln_dieses_auftrags
+msgctxt "crm.orders.keine_linie_zu_den_artikeln_dieses_auftrags"
+msgid "Keine Linie zu den Artikeln dieses Auftrags."
+msgstr "No line for the items of this order."
+
+#. crm.orders.keine_marke_an_diesem_auftrag
+msgctxt "crm.orders.keine_marke_an_diesem_auftrag"
+msgid "Keine Marke an diesem Auftrag."
+msgstr "No marker on this order."
+
+#. crm.orders.keine_maschine_zugeordnet
+msgctxt "crm.orders.keine_maschine_zugeordnet"
+msgid "Keine Maschine zugeordnet."
+msgstr "No machine assigned."
+
+#. crm.orders.keine_person_der_zeiterfassung_gefunden_stunden_
+msgctxt "crm.orders.keine_person_der_zeiterfassung_gefunden_stunden_"
+msgid "Keine Person der Zeiterfassung gefunden. Stunden lassen sich erst zuordnen, wenn ein Mitarbeiterkontakt vorhanden ist."
+msgstr "No person from time tracking found. Hours can be assigned only when an employee contact exists."
+
+#. crm.orders.keine_stunden_zugeordnet
+msgctxt "crm.orders.keine_stunden_zugeordnet"
+msgid "Keine Stunden zugeordnet."
+msgstr "No hours assigned."
+
+#. crm.orders.kette
+msgctxt "crm.orders.kette"
+msgid "Kette"
+msgstr "Chain"
+
+#. crm.orders.kontakt_oeffnen
+msgctxt "crm.orders.kontakt_oeffnen"
+msgid "Kontakt öffnen"
+msgstr "Open contact"
+
+#. crm.orders.konto
+msgctxt "crm.orders.konto"
+msgid "Konto"
+msgstr "Account"
+
+#. crm.orders.kopf
+msgctxt "crm.orders.kopf"
+msgid "Kopf"
+msgstr "Header"
+
+#. crm.orders.kopf_kunde_frist_stand_und_belege_dieses_auftrag
+msgctxt "crm.orders.kopf_kunde_frist_stand_und_belege_dieses_auftrag"
+msgid "Kopf, Kunde, Frist, Stand und Belege dieses Auftrags."
+msgstr "Header, customer, due date, status and documents of this order."
+
+#. crm.orders.kriterien_dieses_durchgangs_pflicht_kommt_aus_de
+msgctxt "crm.orders.kriterien_dieses_durchgangs_pflicht_kommt_aus_de"
+msgid "Kriterien dieses Durchgangs. Pflicht kommt aus den Einstellungen und bleibt am Durchgang. Zusatz gilt nur hier. Erfüllung braucht mindestens ein Foto. Die Abnahme bucht nicht."
+msgstr "Criteria of this pass. Required comes from settings and stays on the pass. Additional applies only here. Fulfillment needs at least one photo. Acceptance does not post."
+
+#. crm.orders.kriterium
+msgctxt "crm.orders.kriterium"
+msgid "Kriterium"
+msgstr "Criterion"
+
+#. crm.orders.kriterium_erfuellt
+msgctxt "crm.orders.kriterium_erfuellt"
+msgid "Kriterium erfüllt."
+msgstr "Criterion fulfilled."
+
+#. crm.orders.kriterium_fehlt
+msgctxt "crm.orders.kriterium_fehlt"
+msgid "Kriterium fehlt."
+msgstr "Criterion is missing."
+
+#. crm.orders.kriterium_gehoert_nicht_zum_aktuellen_durchgang
+msgctxt "crm.orders.kriterium_gehoert_nicht_zum_aktuellen_durchgang"
+msgid "Kriterium gehört nicht zum aktuellen Durchgang."
+msgstr "The criterion does not belong to the current pass."
+
+#. crm.orders.kriterium_nach_dem_speichern_nicht_lesbar
+msgctxt "crm.orders.kriterium_nach_dem_speichern_nicht_lesbar"
+msgid "Kriterium nach dem Speichern nicht lesbar."
+msgstr "The criterion cannot be read after saving."
+
+#. crm.orders.kunde_kontakt
+msgctxt "crm.orders.kunde_kontakt"
+msgid "Kunde / Kontakt"
+msgstr "Customer / contact"
+
+#. crm.orders.kundengutschrift
+msgctxt "crm.orders.kundengutschrift"
+msgid "Kundengutschrift"
+msgstr "Customer credit note"
+
+#. crm.orders.kundengutschriften
+msgctxt "crm.orders.kundengutschriften"
+msgid "Kundengutschriften"
+msgstr "Customer credit notes"
+
+#. crm.orders.kundenstand
+msgctxt "crm.orders.kundenstand"
+msgid "Kundenstand"
+msgstr "Customer status"
+
+#. crm.orders.kundenstand_ist_ausgeschaltet
+msgctxt "crm.orders.kundenstand_ist_ausgeschaltet"
+msgid "Kundenstand ist ausgeschaltet."
+msgstr "Customer status is switched off."
+
+#. crm.orders.lagerbewegung
+msgctxt "crm.orders.lagerbewegung"
+msgid "Lagerbewegung"
+msgstr "Stock movement"
+
+#. crm.orders.leere_felder_bleiben_leer_das_ende_darf_nicht_vo
+msgctxt "crm.orders.leere_felder_bleiben_leer_das_ende_darf_nicht_vo"
+msgid "Leere Felder bleiben leer. Das Ende darf nicht vor dem Beginn liegen."
+msgstr "Empty fields stay empty. The end must not be before the start."
+
+#. crm.orders.lieferant_kontakt
+msgctxt "crm.orders.lieferant_kontakt"
+msgid "Lieferant / Kontakt"
+msgstr "Supplier / contact"
+
+#. crm.orders.lieferant_rechnungsnr_buchungstext_konto
+msgctxt "crm.orders.lieferant_rechnungsnr_buchungstext_konto"
+msgid "Lieferant, Rechnungsnr., Buchungstext, Konto …"
+msgstr "Supplier, invoice no., posting text, account …"
+
+#. crm.orders.lieferschein
+msgctxt "crm.orders.lieferschein"
+msgid "Lieferschein"
+msgstr "Delivery note"
+
+#. crm.orders.lieferscheine
+msgctxt "crm.orders.lieferscheine"
+msgid "Lieferscheine"
+msgstr "Delivery notes"
+
+#. crm.orders.linie
+msgctxt "crm.orders.linie"
+msgid "Linie"
+msgstr "Line"
+
+#. crm.orders.linie_eingeschraenkt_stoerung
+msgctxt "crm.orders.linie_eingeschraenkt_stoerung"
+msgid "Linie eingeschränkt (Störung)"
+msgstr "Line restricted (fault)"
+
+#. crm.orders.linie_laeuft
+msgctxt "crm.orders.linie_laeuft"
+msgid "Linie läuft"
+msgstr "Line running"
+
+#. crm.orders.linie_oeffnen
+msgctxt "crm.orders.linie_oeffnen"
+msgid "Linie öffnen"
+msgstr "Open line"
+
+#. crm.orders.linie_steht
+msgctxt "crm.orders.linie_steht"
+msgid "Linie steht"
+msgstr "Line stopped"
+
+#. crm.orders.linie_steht_material_fehlt
+msgctxt "crm.orders.linie_steht_material_fehlt"
+msgid "Linie steht (Material fehlt)"
+msgstr "Line stopped (material missing)"
+
+#. crm.orders.linie_ungleichmaessig_stau_oder_wartezeit
+msgctxt "crm.orders.linie_ungleichmaessig_stau_oder_wartezeit"
+msgid "Linie ungleichmäßig (Stau oder Wartezeit)"
+msgstr "Line uneven (jam or wait)"
+
+#. crm.orders.linienstatus
+msgctxt "crm.orders.linienstatus"
+msgid "Linienstatus"
+msgstr "Line status"
+
+#. crm.orders.linienstatus_unklar
+msgctxt "crm.orders.linienstatus_unklar"
+msgid "Linienstatus unklar"
+msgstr "Line status unclear"
+
+#. crm.orders.link_fuer_den_kunden
+msgctxt "crm.orders.link_fuer_den_kunden"
+msgid "Link für den Kunden:"
+msgstr "Link for the customer:"
+
+#. crm.orders.loesen
+msgctxt "crm.orders.loesen"
+msgid "Lösen"
+msgstr "Release"
+
+#. crm.orders.manuell
+msgctxt "crm.orders.manuell"
+msgid "Manuell"
+msgstr "Manual"
+
+#. crm.orders.marke_am_fristtag
+msgctxt "crm.orders.marke_am_fristtag"
+msgid "Marke am Fristtag"
+msgstr "Marker on the due day"
+
+#. crm.orders.marken
+msgctxt "crm.orders.marken"
+msgid "Marken"
+msgstr "Markers"
+
+#. crm.orders.marker_confirm
+msgctxt "crm.orders.marker_confirm"
+msgid "Die Marke hat keinen Beginn. Die Bestätigung setzt Beginn und {end}."
+msgstr "The marker has no start. Confirmation sets the start and {end}."
+
+#. crm.orders.maschine
+msgctxt "crm.orders.maschine"
+msgid "Maschine"
+msgstr "Machine"
+
+#. crm.orders.maschinen_oeffnen
+msgctxt "crm.orders.maschinen_oeffnen"
+msgid "Maschinen öffnen"
+msgstr "Open machines"
+
+#. crm.orders.maschinenkosten
+msgctxt "crm.orders.maschinenkosten"
+msgid "Maschinenkosten"
+msgstr "Machine costs"
+
+#. crm.orders.massstab
+msgctxt "crm.orders.massstab"
+msgid "Maßstab"
+msgstr "Scale"
+
+#. crm.orders.material
+msgctxt "crm.orders.material"
+msgid "Material"
+msgstr "Material"
+
+#. crm.orders.material_gespeichert
+msgctxt "crm.orders.material_gespeichert"
+msgid "Material gespeichert."
+msgstr "Material saved."
+
+#. crm.orders.material_speichern
+msgctxt "crm.orders.material_speichern"
+msgid "Material speichern"
+msgstr "Save material"
+
+#. crm.orders.meilenstein
+msgctxt "crm.orders.meilenstein"
+msgid "Meilenstein"
+msgstr "Milestone"
+
+#. crm.orders.meilenstein_erreicht
+msgctxt "crm.orders.meilenstein_erreicht"
+msgid "Meilenstein erreicht."
+msgstr "Milestone reached."
+
+#. crm.orders.meilenstein_gespeichert
+msgctxt "crm.orders.meilenstein_gespeichert"
+msgid "Meilenstein gespeichert."
+msgstr "Milestone saved."
+
+#. crm.orders.meilenstein_nicht_gefunden
+msgctxt "crm.orders.meilenstein_nicht_gefunden"
+msgid "Meilenstein nicht gefunden."
+msgstr "Milestone not found."
+
+#. crm.orders.meilenstein_oeffnen
+msgctxt "crm.orders.meilenstein_oeffnen"
+msgid "Meilenstein öffnen"
+msgstr "Open milestone"
+
+#. crm.orders.meilenstein_speichern
+msgctxt "crm.orders.meilenstein_speichern"
+msgid "Meilenstein speichern"
+msgstr "Save milestone"
+
+#. crm.orders.meilenstein_und_einsatz_werden_nur_gelesen_ein_o
+msgctxt "crm.orders.meilenstein_und_einsatz_werden_nur_gelesen_ein_o"
+msgid "Meilenstein und Einsatz werden nur gelesen. Ein offener Meilenstein hat keinen eigenen Tag. Der Zeitplan legt keinen Termin an."
+msgstr "Milestone and assignment are read only. An open milestone has no day of its own. The schedule does not create an appointment."
+
+#. crm.orders.meilensteine
+msgctxt "crm.orders.meilensteine"
+msgid "Meilensteine"
+msgstr "Milestones"
+
+#. crm.orders.meilensteine_sind_ausgeschaltet
+msgctxt "crm.orders.meilensteine_sind_ausgeschaltet"
+msgid "Meilensteine sind ausgeschaltet."
+msgstr "Milestones are switched off."
+
+#. crm.orders.menge
+msgctxt "crm.orders.menge"
+msgid "Menge"
+msgstr "Quantity"
+
+#. crm.orders.min
+msgctxt "crm.orders.min"
+msgid "Min."
+msgstr "Min."
+
+#. crm.orders.mindestens_zwei_schritte_sind_noetig_bevor_eine_
+msgctxt "crm.orders.mindestens_zwei_schritte_sind_noetig_bevor_eine_"
+msgid "Mindestens zwei Schritte sind nötig, bevor eine Abhängigkeit gesetzt werden kann."
+msgstr "At least two steps are needed before a dependency can be set."
+
+#. crm.orders.minuten
+msgctxt "crm.orders.minuten"
+msgid "Minuten"
+msgstr "Minutes"
+
+#. crm.orders.mit_foto_erfuellen
+msgctxt "crm.orders.mit_foto_erfuellen"
+msgid "Mit Foto erfüllen"
+msgstr "Fulfill with photo"
+
+#. crm.orders.mitarbeiter
+msgctxt "crm.orders.mitarbeiter"
+msgid "Mitarbeiter #"
+msgstr "Employee #"
+
+#. crm.orders.mittel
+msgctxt "crm.orders.mittel"
+msgid "Mittel"
+msgstr "Item"
+
+#. crm.orders.mwst
+msgctxt "crm.orders.mwst"
+msgid "MwSt."
+msgstr "VAT"
+
+#. crm.orders.nach
+msgctxt "crm.orders.nach"
+msgid "Nach"
+msgstr "After"
+
+#. crm.orders.nach_angebotsannahme
+msgctxt "crm.orders.nach_angebotsannahme"
+msgid "Nach Angebotsannahme"
+msgstr "After quote acceptance"
+
+#. crm.orders.nachfassen
+msgctxt "crm.orders.nachfassen"
+msgid "Nachfassen"
+msgstr "Follow-up"
+
+#. crm.orders.nachfassen_zeigt_versendete_angebote_die_noch_ni
+msgctxt "crm.orders.nachfassen_zeigt_versendete_angebote_die_noch_ni"
+msgid "Nachfassen zeigt versendete Angebote, die noch nicht angenommen sind."
+msgstr "Follow-up shows sent quotes that are not yet accepted."
+
+#. crm.orders.nachfolger
+msgctxt "crm.orders.nachfolger"
+msgid "Nachfolger"
+msgstr "Successor"
+
+#. crm.orders.nachfolger_nicht_gefunden
+msgctxt "crm.orders.nachfolger_nicht_gefunden"
+msgid "Nachfolger nicht gefunden."
+msgstr "Successor not found."
+
+#. crm.orders.nachkalkulation_keine_buchung_betriebswirtschaft
+msgctxt "crm.orders.nachkalkulation_keine_buchung_betriebswirtschaft"
+msgid "Nachkalkulation, keine Buchung. Betriebswirtschaftlich, nicht die Umsatzsteuer-Voranmeldung."
+msgstr "Follow-up calculation, not a posting. Management view, not the VAT return."
+
+#. crm.orders.nachkalkulation_keine_buchung_betriebswirtschaft_2
+msgctxt "crm.orders.nachkalkulation_keine_buchung_betriebswirtschaft_2"
+msgid "Nachkalkulation, keine Buchung. Betriebswirtschaftlich, nicht die Umsatzsteuer-Voranmeldung. Der Zeitraum folgt dem Abschlussdatum. Offene Aufträge zählen nicht."
+msgstr "Follow-up calculation, not a posting. Management view, not the VAT return. The period follows the close date. Open orders do not count."
+
+#. crm.orders.netto
+msgctxt "crm.orders.netto"
+msgid "Netto"
+msgstr "Net"
+
+#. crm.orders.neu
+msgctxt "crm.orders.neu"
+msgid "Neu"
+msgstr "New"
+
+#. crm.orders.neue
+msgctxt "crm.orders.neue"
+msgid "Neue"
+msgstr "New"
+
+#. crm.orders.neue_tage_pruefen
+msgctxt "crm.orders.neue_tage_pruefen"
+msgid "Neue Tage prüfen"
+msgstr "Review new days"
+
+#. crm.orders.neuer_beginn
+msgctxt "crm.orders.neuer_beginn"
+msgid "Neuer Beginn"
+msgstr "New start"
+
+#. crm.orders.neuer_beleg
+msgctxt "crm.orders.neuer_beleg"
+msgid "Neuer Beleg"
+msgstr "New document"
+
+#. crm.orders.neuer_stand
+msgctxt "crm.orders.neuer_stand"
+msgid "Neuer Stand"
+msgstr "New status"
+
+#. crm.orders.neues_auftrag_angebot
+msgctxt "crm.orders.neues_auftrag_angebot"
+msgid "Neues Auftrag/Angebot"
+msgstr "New order/quote"
+
+#. crm.orders.nicht_aktiv
+msgctxt "crm.orders.nicht_aktiv"
+msgid "nicht aktiv"
+msgstr "not active"
+
+#. crm.orders.nicht_erfasst
+msgctxt "crm.orders.nicht_erfasst"
+msgid "nicht erfasst"
+msgstr "not recorded"
+
+#. crm.orders.nicht_vollstaendig
+msgctxt "crm.orders.nicht_vollstaendig"
+msgid "nicht vollständig"
+msgstr "not complete"
+
+#. crm.orders.nicht_vorhanden
+msgctxt "crm.orders.nicht_vorhanden"
+msgid "nicht vorhanden"
+msgstr "not present"
+
+#. crm.orders.noch_kein_einsatzmittel_an_diesem_auftrag
+msgctxt "crm.orders.noch_kein_einsatzmittel_an_diesem_auftrag"
+msgid "Noch kein Einsatzmittel an diesem Auftrag."
+msgstr "No equipment on this order yet."
+
+#. crm.orders.noch_kein_gebuchter_umsatz
+msgctxt "crm.orders.noch_kein_gebuchter_umsatz"
+msgid "Noch kein gebuchter Umsatz."
+msgstr "No posted revenue yet."
+
+#. crm.orders.noch_kein_kriterium_in_diesem_durchgang
+msgctxt "crm.orders.noch_kein_kriterium_in_diesem_durchgang"
+msgid "Noch kein Kriterium in diesem Durchgang."
+msgstr "No criterion in this pass yet."
+
+#. crm.orders.noch_kein_material_an_diesem_auftrag
+msgctxt "crm.orders.noch_kein_material_an_diesem_auftrag"
+msgid "Noch kein Material an diesem Auftrag."
+msgstr "No material on this order yet."
+
+#. crm.orders.noch_kein_meilenstein_an_diesem_auftrag
+msgctxt "crm.orders.noch_kein_meilenstein_an_diesem_auftrag"
+msgid "Noch kein Meilenstein an diesem Auftrag."
+msgstr "No milestone on this order yet."
+
+#. crm.orders.noch_kein_schluessel_an_diesem_auftrag
+msgctxt "crm.orders.noch_kein_schluessel_an_diesem_auftrag"
+msgid "Noch kein Schlüssel an diesem Auftrag."
+msgstr "No key on this order yet."
+
+#. crm.orders.noch_kein_schritt_an_diesem_auftrag
+msgctxt "crm.orders.noch_kein_schritt_an_diesem_auftrag"
+msgid "Noch kein Schritt an diesem Auftrag."
+msgstr "No step on this order yet."
+
+#. crm.orders.noch_kein_snapshot_zu_den_artikeln_dieses_auftra
+msgctxt "crm.orders.noch_kein_snapshot_zu_den_artikeln_dieses_auftra"
+msgid "Noch kein Snapshot zu den Artikeln dieses Auftrags."
+msgstr "No snapshot for the items of this order yet."
+
+#. crm.orders.noch_kein_termin_zu_diesem_kunden_im_kalender
+msgctxt "crm.orders.noch_kein_termin_zu_diesem_kunden_im_kalender"
+msgid "Noch kein Termin zu diesem Kunden im Kalender."
+msgstr "No appointment for this customer in the calendar yet."
+
+#. crm.orders.noch_keine_abhaengigkeit_an_diesem_auftrag
+msgctxt "crm.orders.noch_keine_abhaengigkeit_an_diesem_auftrag"
+msgid "Noch keine Abhängigkeit an diesem Auftrag."
+msgstr "No dependency on this order yet."
+
+#. crm.orders.noch_keine_aenderung
+msgctxt "crm.orders.noch_keine_aenderung"
+msgid "Noch keine Änderung."
+msgstr "No change yet."
+
+#. crm.orders.noch_keine_belegung_zu_diesem_auftrag
+msgctxt "crm.orders.noch_keine_belegung_zu_diesem_auftrag"
+msgid "Noch keine Belegung zu diesem Auftrag."
+msgstr "No occupancy for this order yet."
+
+#. crm.orders.noch_keine_stunden_an_diesem_auftrag
+msgctxt "crm.orders.noch_keine_stunden_an_diesem_auftrag"
+msgid "Noch keine Stunden an diesem Auftrag."
+msgstr "No hours on this order yet."
+
+#. crm.orders.nur_handlungsbedarf
+msgctxt "crm.orders.nur_handlungsbedarf"
+msgid "Nur Handlungsbedarf"
+msgstr "Action needed only"
+
+#. crm.orders.nur_handlungsbeduerftig
+msgctxt "crm.orders.nur_handlungsbeduerftig"
+msgid "Nur handlungsbedürftig"
+msgstr "Needs action only"
+
+#. crm.orders.offen
+msgctxt "crm.orders.offen"
+msgid "offen"
+msgstr "open"
+
+#. crm.orders.offen_2
+msgctxt "crm.orders.offen_2"
+msgid "Offen"
+msgstr "Open"
+
+#. crm.orders.ohne_balken
+msgctxt "crm.orders.ohne_balken"
+msgid "ohne Balken"
+msgstr "without bar"
+
+#. crm.orders.ohne_eigene_frist_gilt_das_lieferdatum_des_kopfb
+msgctxt "crm.orders.ohne_eigene_frist_gilt_das_lieferdatum_des_kopfb"
+msgid "Ohne eigene Frist gilt das Lieferdatum des Kopfbelegs. Leere Felder bleiben leer."
+msgstr "Without an own due date, the delivery date of the header document applies. Empty fields stay empty."
+
+#. crm.orders.ohne_inventarnummer
+msgctxt "crm.orders.ohne_inventarnummer"
+msgid "ohne Inventarnummer"
+msgstr "without inventory number"
+
+#. crm.orders.ohne_kalkulationssatz_oder_ohne_stunden_bleiben_
+msgctxt "crm.orders.ohne_kalkulationssatz_oder_ohne_stunden_bleiben_"
+msgid "Ohne Kalkulationssatz oder ohne Stunden bleiben die Personalkosten nicht erfasst. Fehlende Kosten zählen nicht als null."
+msgstr "Without a costing rate or without hours, labour costs stay unrecorded. Missing costs do not count as zero."
+
+#. crm.orders.ohne_termin
+msgctxt "crm.orders.ohne_termin"
+msgid "ohne Termin"
+msgstr "without date"
+
+#. crm.orders.per_kasse_bezahlt
+msgctxt "crm.orders.per_kasse_bezahlt"
+msgid "Per Kasse bezahlt"
+msgstr "Paid by cash register"
+
+#. crm.orders.per_ueberweisung_bezahlt
+msgctxt "crm.orders.per_ueberweisung_bezahlt"
+msgid "Per Überweisung bezahlt"
+msgstr "Paid by transfer"
+
+#. crm.orders.person_ist_an_diesem_tag_abwesend_der_termin_ble
+msgctxt "crm.orders.person_ist_an_diesem_tag_abwesend_der_termin_ble"
+msgid "Person ist an diesem Tag abwesend. Der Termin bleibt."
+msgstr "The person is absent on this day. The appointment stays."
+
+#. crm.orders.personalkosten
+msgctxt "crm.orders.personalkosten"
+msgid "Personalkosten"
+msgstr "Labour costs"
+
+#. crm.orders.pflicht
+msgctxt "crm.orders.pflicht"
+msgid "Pflicht"
+msgstr "Required"
+
+#. crm.orders.planbare_auftraege_vor_auftragsbestaetigung
+msgctxt "crm.orders.planbare_auftraege_vor_auftragsbestaetigung"
+msgid "Planbare Aufträge — vor Auftragsbestätigung"
+msgstr "Plannable orders — before order confirmation"
+
+#. crm.orders.privat_bezahlt
+msgctxt "crm.orders.privat_bezahlt"
+msgid "Privat bezahlt"
+msgstr "Paid privately"
+
+#. crm.orders.produktion
+msgctxt "crm.orders.produktion"
+msgid "Produktion"
+msgstr "Production"
+
+#. crm.orders.rechnung
+msgctxt "crm.orders.rechnung"
+msgid "Rechnung"
+msgstr "Invoice"
+
+#. crm.orders.rechnungen
+msgctxt "crm.orders.rechnungen"
+msgid "Rechnungen"
+msgstr "Invoices"
+
+#. crm.orders.rechnungsart
+msgctxt "crm.orders.rechnungsart"
+msgid "Rechnungsart"
+msgstr "Invoice type"
+
+#. crm.orders.rezept
+msgctxt "crm.orders.rezept"
+msgid "Rezept"
+msgstr "Recipe"
+
+#. crm.orders.rezept_oeffnen
+msgctxt "crm.orders.rezept_oeffnen"
+msgid "Rezept öffnen"
+msgstr "Open recipe"
+
+#. crm.orders.rezept_und_arbeitsplatz
+msgctxt "crm.orders.rezept_und_arbeitsplatz"
+msgid "Rezept und Arbeitsplatz"
+msgstr "Recipe and workstation"
+
+#. crm.orders.rezeptur_snapshot
+msgctxt "crm.orders.rezeptur_snapshot"
+msgid "Rezeptur-Snapshot"
+msgstr "Recipe snapshot"
+
+#. crm.orders.schluessel_angelegt_er_steht_nur_jetzt_auf_diese
+msgctxt "crm.orders.schluessel_angelegt_er_steht_nur_jetzt_auf_diese"
+msgid "Schlüssel angelegt. Er steht nur jetzt auf dieser Seite."
+msgstr "Key created. It is shown only now on this page."
+
+#. crm.orders.schluessel_anlegen
+msgctxt "crm.orders.schluessel_anlegen"
+msgid "Schlüssel anlegen"
+msgstr "Create key"
+
+#. crm.orders.schluessel_nicht_gefunden
+msgctxt "crm.orders.schluessel_nicht_gefunden"
+msgid "Schlüssel nicht gefunden."
+msgstr "Key not found."
+
+#. crm.orders.schluessel_nur_dieses_eine_mal
+msgctxt "crm.orders.schluessel_nur_dieses_eine_mal"
+msgid "Schlüssel, nur dieses eine Mal:"
+msgstr "Key, this one time only:"
+
+#. crm.orders.schluessel_widerrufen
+msgctxt "crm.orders.schluessel_widerrufen"
+msgid "Schlüssel widerrufen."
+msgstr "Key revoked."
+
+#. crm.orders.schlussrechnung
+msgctxt "crm.orders.schlussrechnung"
+msgid "Schlussrechnung"
+msgstr "Final invoice"
+
+#. crm.orders.schritt
+msgctxt "crm.orders.schritt"
+msgid "Schritt"
+msgstr "Step"
+
+#. crm.orders.schritt_angelegt
+msgctxt "crm.orders.schritt_angelegt"
+msgid "Schritt angelegt."
+msgstr "Step created."
+
+#. crm.orders.schritt_anlegen
+msgctxt "crm.orders.schritt_anlegen"
+msgid "Schritt anlegen"
+msgstr "Add step"
+
+#. crm.orders.schritt_entfernt
+msgctxt "crm.orders.schritt_entfernt"
+msgid "Schritt entfernt."
+msgstr "Step removed."
+
+#. crm.orders.schritt_gespeichert
+msgctxt "crm.orders.schritt_gespeichert"
+msgid "Schritt gespeichert."
+msgstr "Step saved."
+
+#. crm.orders.schritt_ist_fertig
+msgctxt "crm.orders.schritt_ist_fertig"
+msgid "Schritt ist fertig."
+msgstr "Step is done."
+
+#. crm.orders.schritt_ist_wieder_offen
+msgctxt "crm.orders.schritt_ist_wieder_offen"
+msgid "Schritt ist wieder offen."
+msgstr "Step is open again."
+
+#. crm.orders.schritt_konnte_nicht_entfernt_werden
+msgctxt "crm.orders.schritt_konnte_nicht_entfernt_werden"
+msgid "Schritt konnte nicht entfernt werden."
+msgstr "The step could not be removed."
+
+#. crm.orders.schritt_nach_dem_speichern_nicht_lesbar
+msgctxt "crm.orders.schritt_nach_dem_speichern_nicht_lesbar"
+msgid "Schritt nach dem Speichern nicht lesbar."
+msgstr "The step cannot be read after saving."
+
+#. crm.orders.schritt_nicht_gefunden
+msgctxt "crm.orders.schritt_nicht_gefunden"
+msgid "Schritt nicht gefunden."
+msgstr "Step not found."
+
+#. crm.orders.schritt_speichern
+msgctxt "crm.orders.schritt_speichern"
+msgid "Schritt speichern"
+msgstr "Save step"
+
+#. crm.orders.schritte
+msgctxt "crm.orders.schritte"
+msgid "Schritte"
+msgstr "Steps"
+
+#. crm.orders.schritte_planen_die_bearbeitung_ein_leerer_begin
+msgctxt "crm.orders.schritte_planen_die_bearbeitung_ein_leerer_begin"
+msgid "Schritte planen die Bearbeitung. Ein leerer Beginn wird nicht ergänzt. Das Ende darf nicht vor dem Beginn liegen."
+msgstr "Steps plan the work. An empty start is not filled in. The end must not be before the start."
+
+#. crm.orders.stand
+msgctxt "crm.orders.stand"
+msgid "Stand"
+msgstr "Status"
+
+#. crm.orders.stand_aendern
+msgctxt "crm.orders.stand_aendern"
+msgid "Stand ändern"
+msgstr "Change status"
+
+#. crm.orders.stand_gespeichert
+msgctxt "crm.orders.stand_gespeichert"
+msgid "Stand gespeichert."
+msgstr "Status saved."
+
+#. crm.orders.stand_speichern
+msgctxt "crm.orders.stand_speichern"
+msgid "Stand speichern"
+msgstr "Save status"
+
+#. crm.orders.stand_und_termin_dieses_auftrags
+msgctxt "crm.orders.stand_und_termin_dieses_auftrags"
+msgid "Stand und Termin dieses Auftrags."
+msgstr "Status and date of this order."
+
+#. crm.orders.standwechsel_ist_gesperrt_solange_ein_pflichtkri
+msgctxt "crm.orders.standwechsel_ist_gesperrt_solange_ein_pflichtkri"
+msgid "Standwechsel ist gesperrt, solange ein Pflichtkriterium offen ist oder kein Foto hat."
+msgstr "The status change is blocked while a required criterion is open or has no photo."
+
+#. crm.orders.statusfilter
+msgctxt "crm.orders.statusfilter"
+msgid "Statusfilter"
+msgstr "Status filter"
+
+#. crm.orders.stempelereignis
+msgctxt "crm.orders.stempelereignis"
+msgid "Stempelereignis"
+msgstr "Clock event"
+
+#. crm.orders.stunden
+msgctxt "crm.orders.stunden"
+msgid "Stunden"
+msgstr "Hours"
+
+#. crm.orders.stunden_gespeichert
+msgctxt "crm.orders.stunden_gespeichert"
+msgid "Stunden gespeichert."
+msgstr "Hours saved."
+
+#. crm.orders.stunden_speichern
+msgctxt "crm.orders.stunden_speichern"
+msgid "Stunden speichern"
+msgstr "Save hours"
+
+#. crm.orders.suche
+msgctxt "crm.orders.suche"
+msgid "Suche"
+msgstr "Search"
+
+#. crm.orders.summe
+msgctxt "crm.orders.summe"
+msgid "Summe"
+msgstr "Total"
+
+#. crm.orders.tag
+msgctxt "crm.orders.tag"
+msgid "Tag"
+msgstr "Day"
+
+#. crm.orders.teilweise
+msgctxt "crm.orders.teilweise"
+msgid "Teilweise"
+msgstr "Partial"
+
+#. crm.orders.teilweise_bezahlt
+msgctxt "crm.orders.teilweise_bezahlt"
+msgid "Teilweise bezahlt"
+msgstr "Partly paid"
+
+#. crm.orders.termin
+msgctxt "crm.orders.termin"
+msgid "Termin"
+msgstr "Appointment"
+
+#. crm.orders.termin_oeffnen
+msgctxt "crm.orders.termin_oeffnen"
+msgid "Termin öffnen"
+msgstr "Open appointment"
+
+#. crm.orders.termin_und_person_kommen_aus_dem_terminkalender_
+msgctxt "crm.orders.termin_und_person_kommen_aus_dem_terminkalender_"
+msgid "Termin und Person kommen aus dem Terminkalender. Der Kalender bleibt die Quelle."
+msgstr "Appointment and person come from the calendar. The calendar remains the source."
+
+#. crm.orders.trinkgeld_durchlaufende_posten
+msgctxt "crm.orders.trinkgeld_durchlaufende_posten"
+msgid "Trinkgeld (Durchlaufende Posten)"
+msgstr "Tip (pass-through item)"
+
+#. crm.orders.ueberfaellig
+msgctxt "crm.orders.ueberfaellig"
+msgid "Überfällig"
+msgstr "Overdue"
+
+#. crm.orders.ueberfaellig_2
+msgctxt "crm.orders.ueberfaellig_2"
+msgid "überfällig"
+msgstr "overdue"
+
+#. crm.orders.ueberfaellige_auftraege
+msgctxt "crm.orders.ueberfaellige_auftraege"
+msgid "Überfällige Aufträge"
+msgstr "Overdue orders"
+
+#. crm.orders.ueberfaellige_rechnungen
+msgctxt "crm.orders.ueberfaellige_rechnungen"
+msgid "Überfällige Rechnungen"
+msgstr "Overdue invoices"
+
+#. crm.orders.umsatz_netto
+msgctxt "crm.orders.umsatz_netto"
+msgid "Umsatz netto"
+msgstr "Net revenue"
+
+#. crm.orders.unbekannter_stand
+msgctxt "crm.orders.unbekannter_stand"
+msgid "Unbekannter Stand"
+msgstr "Unknown status"
+
+#. crm.orders.unvollstaendig
+msgctxt "crm.orders.unvollstaendig"
+msgid "unvollständig"
+msgstr "incomplete"
+
+#. crm.orders.verantwortlich
+msgctxt "crm.orders.verantwortlich"
+msgid "Verantwortlich"
+msgstr "Responsible"
+
+#. crm.orders.verkaufskette_ausgangspunkt
+msgctxt "crm.orders.verkaufskette_ausgangspunkt"
+msgid "Verkaufskette — Ausgangspunkt"
+msgstr "Sales chain — starting point"
+
+#. crm.orders.verschieben
+msgctxt "crm.orders.verschieben"
+msgid "Verschieben"
+msgstr "Move"
+
+#. crm.orders.verschieben_bestaetigen
+msgctxt "crm.orders.verschieben_bestaetigen"
+msgid "Verschieben bestätigen"
+msgstr "Confirm move"
+
+#. crm.orders.versendet
+msgctxt "crm.orders.versendet"
+msgid "Versendet"
+msgstr "Sent"
+
+#. crm.orders.vollstaendige_belege_rechnung_co
+msgctxt "crm.orders.vollstaendige_belege_rechnung_co"
+msgid "Vollständige Belege (Rechnung & Co.):"
+msgstr "Complete documents (invoice and similar):"
+
+#. crm.orders.von
+msgctxt "crm.orders.von"
+msgid "Von"
+msgstr "From"
+
+#. crm.orders.vorgaenger
+msgctxt "crm.orders.vorgaenger"
+msgid "Vorgänger"
+msgstr "Predecessor"
+
+#. crm.orders.vorgaenger_nicht_gefunden
+msgctxt "crm.orders.vorgaenger_nicht_gefunden"
+msgid "Vorgänger nicht gefunden."
+msgstr "Predecessor not found."
+
+#. crm.orders.vorgaenger_und_nachfolger_fehlen
+msgctxt "crm.orders.vorgaenger_und_nachfolger_fehlen"
+msgid "Vorgänger und Nachfolger fehlen."
+msgstr "Predecessor and successor are missing."
+
+#. crm.orders.vorgang
+msgctxt "crm.orders.vorgang"
+msgid "Vorgang"
+msgstr "Process"
+
+#. crm.orders.vorgang_fehlt
+msgctxt "crm.orders.vorgang_fehlt"
+msgid "Vorgang fehlt."
+msgstr "The process is missing."
+
+#. crm.orders.vorhanden
+msgctxt "crm.orders.vorhanden"
+msgid "vorhanden"
+msgstr "present"
+
+#. crm.orders.wann
+msgctxt "crm.orders.wann"
+msgid "Wann"
+msgstr "When"
+
+#. crm.orders.warenausgang_leistung
+msgctxt "crm.orders.warenausgang_leistung"
+msgid "Warenausgang / Leistung"
+msgstr "Goods issue / service"
+
+#. crm.orders.wartet
+msgctxt "crm.orders.wartet"
+msgid "Wartet"
+msgstr "Waiting"
+
+#. crm.orders.wartung
+msgctxt "crm.orders.wartung"
+msgid "Wartung"
+msgstr "Maintenance"
+
+#. crm.orders.weiteres_foto
+msgctxt "crm.orders.weiteres_foto"
+msgid "Weiteres Foto"
+msgstr "Another photo"
+
+#. crm.orders.wer
+msgctxt "crm.orders.wer"
+msgid "Wer"
+msgstr "Who"
+
+#. crm.orders.widerrufen
+msgctxt "crm.orders.widerrufen"
+msgid "Widerrufen"
+msgstr "Revoke"
+
+#. crm.orders.widerrufen_2
+msgctxt "crm.orders.widerrufen_2"
+msgid "widerrufen"
+msgstr "revoked"
+
+#. crm.orders.wieder_oeffnen
+msgctxt "crm.orders.wieder_oeffnen"
+msgid "Wieder öffnen"
+msgstr "Reopen"
+
+#. crm.orders.wird_abgebucht
+msgctxt "crm.orders.wird_abgebucht"
+msgid "Wird abgebucht"
+msgstr "Direct debit pending"
+
+#. crm.orders.wirksame_frist
+msgctxt "crm.orders.wirksame_frist"
+msgid "Wirksame Frist"
+msgstr "Effective due date"
+
+#. crm.orders.woche
+msgctxt "crm.orders.woche"
+msgid "Woche"
+msgstr "Week"
+
+#. crm.orders.wurzelbeleg_fehlt
+msgctxt "crm.orders.wurzelbeleg_fehlt"
+msgid "Wurzelbeleg fehlt."
+msgstr "The root document is missing."
+
+#. crm.orders.zahlung
+msgctxt "crm.orders.zahlung"
+msgid "Zahlung"
+msgstr "Payment"
+
+#. crm.orders.zahlung_alle
+msgctxt "crm.orders.zahlung_alle"
+msgid "Zahlung: alle"
+msgstr "Payment: all"
+
+#. crm.orders.zahlungsstatus
+msgctxt "crm.orders.zahlungsstatus"
+msgid "Zahlungsstatus"
+msgstr "Payment status"
+
+#. crm.orders.zeit_und_material_ist_ausgeschaltet
+msgctxt "crm.orders.zeit_und_material_ist_ausgeschaltet"
+msgid "Zeit und Material ist ausgeschaltet."
+msgstr "Time and material is switched off."
+
+#. crm.orders.zeitpunkt
+msgctxt "crm.orders.zeitpunkt"
+msgid "Zeitpunkt"
+msgstr "Time"
+
+#. crm.orders.zeitraum_gespeichert
+msgctxt "crm.orders.zeitraum_gespeichert"
+msgid "Zeitraum gespeichert."
+msgstr "Period saved."
+
+#. crm.orders.zeitraum_speichern
+msgctxt "crm.orders.zeitraum_speichern"
+msgid "Zeitraum speichern"
+msgstr "Save period"
+
+#. crm.orders.zuerst_die_neuen_tage_pruefen_gespeichert_wird_e
+msgctxt "crm.orders.zuerst_die_neuen_tage_pruefen_gespeichert_wird_e"
+msgid "Zuerst die neuen Tage prüfen. Gespeichert wird erst nach der Bestätigung."
+msgstr "Review the new days first. Saving happens only after confirmation."
+
+#. crm.orders.zugeordnet
+msgctxt "crm.orders.zugeordnet"
+msgid "zugeordnet"
+msgstr "assigned"
+
+#. crm.orders.zur_liste
+msgctxt "crm.orders.zur_liste"
+msgid "Zur Liste"
+msgstr "Back to list"
+
+#. crm.orders.zur_tabellenpruefung
+msgctxt "crm.orders.zur_tabellenpruefung"
+msgid "Zur Tabellenprüfung"
+msgstr "To table check"
+
+#. crm.orders.zurueck_zu_auftraegen
+msgctxt "crm.orders.zurueck_zu_auftraegen"
+msgid "Zurück zu Aufträgen"
+msgstr "Back to orders"
+
+#. crm.orders.zusatz
+msgctxt "crm.orders.zusatz"
+msgid "Zusatz"
+msgstr "Additional"
+
+#. crm.orders.zusatzkriterium
+msgctxt "crm.orders.zusatzkriterium"
+msgid "Zusatzkriterium"
+msgstr "Additional criterion"
+
+#. crm.orders.zusatzkriterium_gespeichert
+msgctxt "crm.orders.zusatzkriterium_gespeichert"
+msgid "Zusatzkriterium gespeichert."
+msgstr "Additional criterion saved."
+
+#. crm.orders.zusatzkriterium_nach_dem_speichern_nicht_lesbar
+msgctxt "crm.orders.zusatzkriterium_nach_dem_speichern_nicht_lesbar"
+msgid "Zusatzkriterium nach dem Speichern nicht lesbar."
+msgstr "The additional criterion cannot be read after saving."
+
+#. crm.orders.zusatzkriterium_speichern
+msgctxt "crm.orders.zusatzkriterium_speichern"
+msgid "Zusatzkriterium speichern"
+msgstr "Save additional criterion"
+
 #. crm.password.ascii
 msgctxt "crm.password.ascii"
 msgid "Nur druckbare ASCII-Zeichen erlaubt (keine Umlaute/Leerzeichen/Emoji)."

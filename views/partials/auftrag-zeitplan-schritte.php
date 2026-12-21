@@ -28,8 +28,8 @@ $scale = OrderJobScheduleService::normalizeScale((string) ($chart['scale'] ?? ''
 $colCount = count($columns);
 ?>
 <section class="dg-panel">
-  <h2 class="dg-subsection-title">Schritte</h2>
-  <p class="dg-field-hint">Schritte planen die Bearbeitung. Ein leerer Beginn wird nicht ergänzt. Das Ende darf nicht vor dem Beginn liegen.</p>
+  <h2 class="dg-subsection-title"><?= OrderUiText::e('Schritte') ?></h2>
+  <p class="dg-field-hint"><?= OrderUiText::e('Schritte planen die Bearbeitung. Ein leerer Beginn wird nicht ergänzt. Das Ende darf nicht vor dem Beginn liegen.') ?></p>
 
   <form class="dg-form dg-mb-4" method="get" action="/app">
     <input type="hidden" name="page" value="auftrag">
@@ -39,22 +39,22 @@ $colCount = count($columns);
     <?php endif; ?>
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Maßstab</span>
+        <span><?= OrderUiText::e('Maßstab') ?></span>
         <select name="massstab">
-          <option value="tag"<?= $scale === 'tag' ? ' selected' : '' ?>>Tag</option>
-          <option value="woche"<?= $scale === 'woche' ? ' selected' : '' ?>>Woche</option>
+          <option value="tag"<?= $scale === 'tag' ? ' selected' : '' ?>><?= OrderUiText::e('Tag') ?></option>
+          <option value="woche"<?= $scale === 'woche' ? ' selected' : '' ?>><?= OrderUiText::e('Woche') ?></option>
         </select>
       </label>
     </div>
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button dg-button--primary">Anzeigen</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Anzeigen') ?></button>
     </div>
   </form>
 
   <?php if ($colCount > 0 && $chartRows !== []) : ?>
     <div class="dg-gantt dg-mb-4" style="--dg-gantt-cols: <?= $colCount ?>;">
       <div class="dg-gantt__head">
-        <div class="dg-gantt__label">Schritt</div>
+        <div class="dg-gantt__label"><?= OrderUiText::e('Schritt') ?></div>
         <div class="dg-gantt__axis">
           <?php foreach ($columns as $column) : ?>
             <div class="dg-gantt__tick"><?= View::escape((string) ($column['label'] ?? '')) ?></div>
@@ -84,20 +84,20 @@ $colCount = count($columns);
         <div class="dg-gantt__row">
           <div class="dg-gantt__label">
             <span class="dg-gantt__name"><?= View::escape((string) ($row['label'] ?? '')) ?></span>
-            <span class="dg-gantt__status"><?= View::escape((string) ($row['status_label'] ?? '')) ?></span>
+            <span class="dg-gantt__status"><?= View::escape(OrderUiText::shown((string) ($row['status_label'] ?? ''))) ?></span>
             <?php if ($hint !== '') : ?>
-              <span class="dg-gantt__hint"><?= View::escape($hint) ?></span>
+              <span class="dg-gantt__hint"><?= View::escape(OrderUiText::message($hint)) ?></span>
             <?php endif; ?>
             <?php if ($overdue) : ?>
-              <span class="dg-gantt__hint">überfällig</span>
+              <span class="dg-gantt__hint"><?= OrderUiText::e('überfällig') ?></span>
             <?php endif; ?>
             <?php if ($done) : ?>
-              <span class="dg-gantt__hint">fertig</span>
+              <span class="dg-gantt__hint"><?= OrderUiText::e('fertig') ?></span>
             <?php endif; ?>
             <?php if ($kind === 'milestone' && $markId > 0) : ?>
-              <span class="dg-gantt__open"><?= CrmDataTable::actionButton('Meilenstein öffnen', '/app?page=auftrag&id=' . $jobId . '#meilenstein-' . $markId) ?></span>
+              <span class="dg-gantt__open"><?= CrmDataTable::actionButton(OrderUiText::shown('Meilenstein öffnen'), '/app?page=auftrag&id=' . $jobId . '#meilenstein-' . $markId) ?></span>
             <?php elseif ($kind === 'dispatch' && $markId > 0 && $canOpenCalendar) : ?>
-              <span class="dg-gantt__open"><?= CrmDataTable::actionButton('Termin öffnen', '/app?page=terminkalender&action=view&id=' . $markId) ?></span>
+              <span class="dg-gantt__open"><?= CrmDataTable::actionButton(OrderUiText::shown('Termin öffnen'), '/app?page=terminkalender&action=view&id=' . $markId) ?></span>
             <?php endif; ?>
           </div>
           <div class="dg-gantt__track">
@@ -116,13 +116,13 @@ $colCount = count($columns);
         [
             [
                 'key' => 'label',
-                'label' => 'Bezeichnung',
+                'label' => OrderUiText::shown('Bezeichnung'),
                 'cell' => static function (array $row): string {
                     $label = trim((string) ($row['label'] ?? ''));
                     $html = View::escape($label !== '' ? $label : '—');
                     $hint = trim((string) ($row['hint'] ?? ''));
                     if ($hint !== '') {
-                        $html .= ' <span class="dg-field-hint">' . View::escape($hint) . '</span>';
+                        $html .= ' <span class="dg-field-hint">' . View::escape(OrderUiText::message($hint)) . '</span>';
                     }
 
                     return $html;
@@ -130,36 +130,36 @@ $colCount = count($columns);
             ],
             [
                 'key' => 'start_date',
-                'label' => 'Beginn',
+                'label' => OrderUiText::shown('Beginn'),
                 'cell' => static function (array $row) use ($fmtDate): string {
                     return View::escape($fmtDate((string) ($row['start_date'] ?? '')));
                 },
             ],
             [
                 'key' => 'end_date',
-                'label' => 'Ende',
+                'label' => OrderUiText::shown('Ende'),
                 'cell' => static function (array $row) use ($fmtDate): string {
                     $date = View::escape($fmtDate((string) ($row['end_date'] ?? '')));
                     if (empty($row['overdue'])) {
                         return $date;
                     }
 
-                    return $date . ' <span class="dg-badge dg-badge--error">überfällig</span>';
+                    return $date . ' <span class="dg-badge dg-badge--error">' . OrderUiText::e('überfällig') . '</span>';
                 },
             ],
             [
                 'key' => 'status_label',
-                'label' => 'Stand',
+                'label' => OrderUiText::shown('Stand'),
                 'cell' => static function (array $row): string {
                     $status = trim((string) ($row['status_label'] ?? ''));
 
-                    return View::escape($status !== '' ? $status : '—');
+                    return View::escape($status !== '' ? OrderUiText::shown($status) : '—');
                 },
             ],
         ],
         $stepRows,
         null,
-        'Noch kein Schritt an diesem Auftrag.',
+        OrderUiText::shown('Noch kein Schritt an diesem Auftrag.'),
         false,
         static function (array $row) use ($stepJobId): string {
             $stepId = (int) ($row['id'] ?? 0);
@@ -167,18 +167,18 @@ $colCount = count($columns);
                 return '—';
             }
             $html = CrmDataTable::actionButton(
-                'Ändern',
+                OrderUiText::shown('Ändern'),
                 '/app?page=auftrag&id=' . $stepJobId . '&schritt=' . $stepId
             );
             $shape = (string) ($row['shape'] ?? '');
             if ($shape === 'bar' || $shape === 'marker') {
                 $html .= CrmDataTable::actionButton(
-                    'Verschieben',
+                    OrderUiText::shown('Verschieben'),
                     '/app?page=auftrag&id=' . $stepJobId . '&verschieben=schritt&schritt_id=' . $stepId
                 );
             }
             $action = !empty($row['done']) ? 'order_job_step_reopen' : 'order_job_step_done';
-            $label = !empty($row['done']) ? 'Wieder öffnen' : 'Fertig';
+            $label = !empty($row['done']) ? OrderUiText::shown('Wieder öffnen') : OrderUiText::shown('Fertig');
             $html .= '<form class="dg-form" method="post" action="/app?page=auftrag&amp;id=' . $stepJobId . '">'
                 . '<input type="hidden" name="_csrf" value="' . View::escape(Csrf::token()) . '">'
                 . '<input type="hidden" name="id" value="' . $stepJobId . '">'
@@ -191,7 +191,7 @@ $colCount = count($columns);
                 . '<input type="hidden" name="id" value="' . $stepJobId . '">'
                 . '<input type="hidden" name="step_id" value="' . $stepId . '">'
                 . '<input type="hidden" name="order_job_step_remove" value="1">'
-                . '<button type="submit" class="dg-button dg-button--small">Entfernen</button>'
+                . '<button type="submit" class="dg-button dg-button--small">' . OrderUiText::e('Entfernen') . '</button>'
                 . '</form>';
 
             return $html;
@@ -217,22 +217,22 @@ $colCount = count($columns);
       <input type="hidden" name="order_job_step_save" value="1">
       <div class="dg-form-grid">
         <label class="dg-field dg-field--wide">
-          <span>Bezeichnung</span>
+          <span><?= OrderUiText::e('Bezeichnung') ?></span>
           <input type="text" name="step_title" maxlength="191" required value="<?= View::escape((string) ($edit['title'] ?? '')) ?>">
         </label>
         <label class="dg-field">
-          <span>Beginn</span>
+          <span><?= OrderUiText::e('Beginn') ?></span>
           <input type="date" name="step_start_date" value="<?= View::escape((string) ($edit['start_date'] ?? '')) ?>">
         </label>
         <label class="dg-field">
-          <span>Ende</span>
+          <span><?= OrderUiText::e('Ende') ?></span>
           <input type="date" name="step_end_date" value="<?= View::escape((string) ($edit['end_date'] ?? '')) ?>">
         </label>
       </div>
-      <p class="dg-field-hint">Leere Felder bleiben leer. Das Ende darf nicht vor dem Beginn liegen.</p>
+      <p class="dg-field-hint"><?= OrderUiText::e('Leere Felder bleiben leer. Das Ende darf nicht vor dem Beginn liegen.') ?></p>
       <div class="dg-form-actions">
-        <button type="submit" class="dg-button dg-button--primary">Schritt speichern</button>
-        <a class="dg-button" href="/app?page=auftrag&amp;id=<?= $jobId ?>">Abbrechen</a>
+        <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Schritt speichern') ?></button>
+        <a class="dg-button" href="/app?page=auftrag&amp;id=<?= $jobId ?>"><?= OrderUiText::e('Abbrechen') ?></a>
       </div>
     </form>
   <?php endif; ?>
@@ -243,28 +243,28 @@ $colCount = count($columns);
     <input type="hidden" name="order_job_step_create" value="1">
     <div class="dg-form-grid">
       <label class="dg-field dg-field--wide">
-        <span>Bezeichnung</span>
+        <span><?= OrderUiText::e('Bezeichnung') ?></span>
         <input type="text" name="step_title" maxlength="191" required>
       </label>
       <label class="dg-field">
-        <span>Beginn</span>
+        <span><?= OrderUiText::e('Beginn') ?></span>
         <input type="date" name="step_start_date">
       </label>
       <label class="dg-field">
-        <span>Ende</span>
+        <span><?= OrderUiText::e('Ende') ?></span>
         <input type="date" name="step_end_date">
       </label>
     </div>
-    <p class="dg-field-hint">Der Schritt bleibt am Auftrag und ändert keinen Beleg.</p>
+    <p class="dg-field-hint"><?= OrderUiText::e('Der Schritt bleibt am Auftrag und ändert keinen Beleg.') ?></p>
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button dg-button--primary">Schritt anlegen</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Schritt anlegen') ?></button>
     </div>
   </form>
 </section>
 
 <section class="dg-panel">
-  <h2 class="dg-subsection-title">Abhängigkeiten</h2>
-  <p class="dg-field-hint">Der Nachfolger beginnt erst am Tag nach dem Ende des Vorgängers. Eine Abhängigkeit verschiebt keine Tage. Beide Schritte brauchen Beginn und Ende.</p>
+  <h2 class="dg-subsection-title"><?= OrderUiText::e('Abhängigkeiten') ?></h2>
+  <p class="dg-field-hint"><?= OrderUiText::e('Der Nachfolger beginnt erst am Tag nach dem Ende des Vorgängers. Eine Abhängigkeit verschiebt keine Tage. Beide Schritte brauchen Beginn und Ende.') ?></p>
 
   <?php
     $linkJobId = $jobId;
@@ -272,7 +272,7 @@ $colCount = count($columns);
         [
             [
                 'key' => 'predecessor_title',
-                'label' => 'Vorgänger',
+                'label' => OrderUiText::shown('Vorgänger'),
                 'cell' => static function (array $row): string {
                     $title = trim((string) ($row['predecessor_title'] ?? ''));
 
@@ -281,14 +281,14 @@ $colCount = count($columns);
             ],
             [
                 'key' => 'predecessor_end',
-                'label' => 'Ende Vorgänger',
+                'label' => OrderUiText::shown('Ende Vorgänger'),
                 'cell' => static function (array $row) use ($fmtDate): string {
                     return View::escape($fmtDate((string) ($row['predecessor_end'] ?? '')));
                 },
             ],
             [
                 'key' => 'successor_title',
-                'label' => 'Nachfolger',
+                'label' => OrderUiText::shown('Nachfolger'),
                 'cell' => static function (array $row): string {
                     $title = trim((string) ($row['successor_title'] ?? ''));
 
@@ -297,7 +297,7 @@ $colCount = count($columns);
             ],
             [
                 'key' => 'successor_start',
-                'label' => 'Beginn Nachfolger',
+                'label' => OrderUiText::shown('Beginn Nachfolger'),
                 'cell' => static function (array $row) use ($fmtDate): string {
                     return View::escape($fmtDate((string) ($row['successor_start'] ?? '')));
                 },
@@ -305,7 +305,7 @@ $colCount = count($columns);
         ],
         $linkRows,
         null,
-        'Noch keine Abhängigkeit an diesem Auftrag.',
+        OrderUiText::shown('Noch keine Abhängigkeit an diesem Auftrag.'),
         false,
         static function (array $row) use ($linkJobId): string {
             $linkId = (int) ($row['id'] ?? 0);
@@ -318,7 +318,7 @@ $colCount = count($columns);
                 . '<input type="hidden" name="id" value="' . $linkJobId . '">'
                 . '<input type="hidden" name="link_id" value="' . $linkId . '">'
                 . '<input type="hidden" name="order_job_step_link_remove" value="1">'
-                . '<button type="submit" class="dg-button dg-button--small">Lösen</button>'
+                . '<button type="submit" class="dg-button dg-button--small">' . OrderUiText::e('Lösen') . '</button>'
                 . '</form>';
         }
     )->render();
@@ -331,38 +331,38 @@ $colCount = count($columns);
       <input type="hidden" name="order_job_step_link_add" value="1">
       <div class="dg-form-grid">
         <label class="dg-field">
-          <span>Vorgänger</span>
+          <span><?= OrderUiText::e('Vorgänger') ?></span>
           <select name="predecessor_step_id" required>
-            <option value="">Bitte wählen</option>
+            <option value=""><?= OrderUiText::e('Bitte wählen') ?></option>
             <?php foreach ($stepRows as $stepOption) : ?>
               <option value="<?= (int) ($stepOption['id'] ?? 0) ?>"><?= View::escape((string) ($stepOption['label'] ?? '')) ?></option>
             <?php endforeach; ?>
           </select>
         </label>
         <label class="dg-field">
-          <span>Nachfolger</span>
+          <span><?= OrderUiText::e('Nachfolger') ?></span>
           <select name="successor_step_id" required>
-            <option value="">Bitte wählen</option>
+            <option value=""><?= OrderUiText::e('Bitte wählen') ?></option>
             <?php foreach ($stepRows as $stepOption) : ?>
               <option value="<?= (int) ($stepOption['id'] ?? 0) ?>"><?= View::escape((string) ($stepOption['label'] ?? '')) ?></option>
             <?php endforeach; ?>
           </select>
         </label>
       </div>
-      <p class="dg-field-hint">Die Abhängigkeit gilt nur zwischen Schritten dieses Auftrags.</p>
+      <p class="dg-field-hint"><?= OrderUiText::e('Die Abhängigkeit gilt nur zwischen Schritten dieses Auftrags.') ?></p>
       <div class="dg-form-actions">
-        <button type="submit" class="dg-button dg-button--primary">Abhängigkeit anlegen</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Abhängigkeit anlegen') ?></button>
       </div>
     </form>
   <?php else : ?>
-    <p class="dg-field-hint">Mindestens zwei Schritte sind nötig, bevor eine Abhängigkeit gesetzt werden kann.</p>
+    <p class="dg-field-hint"><?= OrderUiText::e('Mindestens zwei Schritte sind nötig, bevor eine Abhängigkeit gesetzt werden kann.') ?></p>
   <?php endif; ?>
 </section>
 
 <?php if ($showMarks) : ?>
 <section class="dg-panel">
-  <h2 class="dg-subsection-title">Marken</h2>
-  <p class="dg-field-hint">Meilenstein und Einsatz werden nur gelesen. Ein offener Meilenstein hat keinen eigenen Tag. Der Zeitplan legt keinen Termin an.</p>
+  <h2 class="dg-subsection-title"><?= OrderUiText::e('Marken') ?></h2>
+  <p class="dg-field-hint"><?= OrderUiText::e('Meilenstein und Einsatz werden nur gelesen. Ein offener Meilenstein hat keinen eigenen Tag. Der Zeitplan legt keinen Termin an.') ?></p>
   <?php
     $markJobId = $jobId;
     $markCanOpenCalendar = $canOpenCalendar;
@@ -370,13 +370,13 @@ $colCount = count($columns);
         [
             [
                 'key' => 'label',
-                'label' => 'Bezeichnung',
+                'label' => OrderUiText::shown('Bezeichnung'),
                 'cell' => static function (array $row): string {
                     $label = trim((string) ($row['label'] ?? ''));
                     $html = View::escape($label !== '' ? $label : '—');
                     $hint = trim((string) ($row['hint'] ?? ''));
                     if ($hint !== '') {
-                        $html .= ' <span class="dg-field-hint">' . View::escape($hint) . '</span>';
+                        $html .= ' <span class="dg-field-hint">' . View::escape(OrderUiText::message($hint)) . '</span>';
                     }
 
                     return $html;
@@ -384,14 +384,14 @@ $colCount = count($columns);
             ],
             [
                 'key' => 'kind',
-                'label' => 'Art',
+                'label' => OrderUiText::shown('Art'),
                 'cell' => static function (array $row): string {
                     $kind = (string) ($row['kind'] ?? '');
                     if ($kind === 'milestone') {
-                        return 'Meilenstein';
+                        return OrderUiText::shown('Meilenstein');
                     }
                     if ($kind === 'dispatch') {
-                        return 'Einsatz';
+                        return OrderUiText::shown('Einsatz');
                     }
 
                     return '—';
@@ -399,37 +399,37 @@ $colCount = count($columns);
             ],
             [
                 'key' => 'marker_date',
-                'label' => 'Tag',
+                'label' => OrderUiText::shown('Tag'),
                 'cell' => static function (array $row) use ($fmtDate): string {
                     return View::escape($fmtDate((string) ($row['marker_date'] ?? '')));
                 },
             ],
             [
                 'key' => 'status_label',
-                'label' => 'Stand',
+                'label' => OrderUiText::shown('Stand'),
                 'cell' => static function (array $row): string {
                     $status = trim((string) ($row['status_label'] ?? ''));
 
-                    return View::escape($status !== '' ? $status : '—');
+                    return View::escape($status !== '' ? OrderUiText::shown($status) : '—');
                 },
             ],
         ],
         $markRows,
         null,
-        'Keine Marke an diesem Auftrag.',
+        OrderUiText::shown('Keine Marke an diesem Auftrag.'),
         false,
         static function (array $row) use ($markJobId, $markCanOpenCalendar): string {
             $id = (int) ($row['id'] ?? 0);
             $kind = (string) ($row['kind'] ?? '');
             if ($kind === 'milestone' && $id > 0) {
                 return CrmDataTable::actionButton(
-                    'Meilenstein öffnen',
+                    OrderUiText::shown('Meilenstein öffnen'),
                     '/app?page=auftrag&id=' . $markJobId . '#meilenstein-' . $id
                 );
             }
             if ($kind === 'dispatch' && $id > 0 && $markCanOpenCalendar) {
                 return CrmDataTable::actionButton(
-                    'Termin öffnen',
+                    OrderUiText::shown('Termin öffnen'),
                     '/app?page=terminkalender&action=view&id=' . $id
                 );
             }

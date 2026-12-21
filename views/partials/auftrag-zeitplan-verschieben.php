@@ -27,7 +27,7 @@ $fmt = is_callable($fmtDate ?? null)
 $jobId = (int) ($move['job_id'] ?? 0);
 $kind = (string) ($move['kind'] ?? 'job');
 $stepId = (int) ($move['step_id'] ?? 0);
-$endLabel = (string) ($move['end_label'] ?? 'Frist');
+$endLabel = (string) ($move['end_label'] ?? OrderUiText::shown('Frist'));
 $endName = $kind === 'step' ? 'ende' : 'frist';
 $preview = is_array($move['preview'] ?? null) ? $move['preview'] : null;
 $showConfirm = !empty($move['show_confirm']) && is_array($preview);
@@ -35,32 +35,32 @@ $error = trim((string) ($move['error'] ?? ''));
 $marker = !empty($move['marker']);
 ?>
 <section class="dg-panel">
-  <h2 class="dg-subsection-title">Balken verschieben</h2>
-  <p class="dg-field-hint">Die neuen Tage gelten erst nach der Bestätigung. Das Lieferdatum am Beleg bleibt. Der Zeitplan bucht nicht.</p>
+  <h2 class="dg-subsection-title"><?= OrderUiText::e('Balken verschieben') ?></h2>
+  <p class="dg-field-hint"><?= OrderUiText::e('Die neuen Tage gelten erst nach der Bestätigung. Das Lieferdatum am Beleg bleibt. Der Zeitplan bucht nicht.') ?></p>
   <dl class="dg-dl">
-    <dt>Bezeichnung</dt>
+    <dt><?= OrderUiText::e('Bezeichnung') ?></dt>
     <dd><?= View::escape((string) ($move['label'] ?? '')) ?></dd>
-    <dt>Bisheriger Beginn</dt>
+    <dt><?= OrderUiText::e('Bisheriger Beginn') ?></dt>
     <dd><?= View::escape($fmt((string) ($move['from_start'] ?? ''))) ?></dd>
-    <dt>Bisherige <?= View::escape($endLabel) ?></dt>
+    <dt><?= OrderUiText::e('Bisherige') ?> <?= View::escape(OrderUiText::shown($endLabel)) ?></dt>
     <dd><?= View::escape($fmt((string) ($move['from_end'] ?? ''))) ?></dd>
   </dl>
   <?php if ($marker) : ?>
-    <p class="dg-field-hint">Die Marke hat keinen Beginn. Die Bestätigung setzt Beginn und <?= View::escape($endLabel) ?>.</p>
+    <p class="dg-field-hint"><?= View::escape(OrderUiText::message('Die Marke hat keinen Beginn. Die Bestätigung setzt Beginn und ' . $endLabel . '.')) ?></p>
   <?php endif; ?>
   <?php if ($error !== '') : ?>
-    <div class="dg-flash dg-flash--warning"><?= View::escape($error) ?></div>
+    <div class="dg-flash dg-flash--warning"><?= View::escape(OrderUiText::message($error)) ?></div>
   <?php endif; ?>
 
   <?php if ($showConfirm && is_array($preview)) : ?>
     <dl class="dg-dl">
-      <dt>Neuer Beginn</dt>
+      <dt><?= OrderUiText::e('Neuer Beginn') ?></dt>
       <dd><?= View::escape($fmt((string) ($preview['to_start'] ?? ''))) ?></dd>
-      <dt>Neue <?= View::escape($endLabel) ?></dt>
+      <dt><?= OrderUiText::e('Neue') ?> <?= View::escape(OrderUiText::shown($endLabel)) ?></dt>
       <dd><?= View::escape($fmt((string) ($preview['to_end'] ?? ''))) ?></dd>
     </dl>
     <?php if (trim((string) ($preview['absence_hint'] ?? '')) !== '') : ?>
-      <p class="dg-field-hint dg-field-hint--warn"><?= View::escape((string) $preview['absence_hint']) ?></p>
+      <p class="dg-field-hint dg-field-hint--warn"><?= View::escape(OrderUiText::message((string) $preview['absence_hint'])) ?></p>
     <?php endif; ?>
     <form class="dg-form" method="post" action="<?= View::escape($action) ?>">
       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -77,8 +77,8 @@ $marker = !empty($move['marker']);
         <input type="hidden" name="<?= View::escape((string) ($field['name'] ?? '')) ?>" value="<?= View::escape((string) ($field['value'] ?? '')) ?>">
       <?php endforeach; ?>
       <div class="dg-form-actions">
-        <button type="submit" class="dg-button dg-button--primary">Verschieben bestätigen</button>
-        <a class="dg-button" href="<?= View::escape($cancel) ?>">Abbrechen</a>
+        <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Verschieben bestätigen') ?></button>
+        <a class="dg-button" href="<?= View::escape($cancel) ?>"><?= OrderUiText::e('Abbrechen') ?></a>
       </div>
     </form>
   <?php else : ?>
@@ -95,18 +95,18 @@ $marker = !empty($move['marker']);
       <?php endforeach; ?>
       <div class="dg-form-grid">
         <label class="dg-field">
-          <span>Neuer Beginn</span>
+          <span><?= OrderUiText::e('Neuer Beginn') ?></span>
           <input type="date" name="beginn" value="<?= View::escape((string) ($move['posted_start'] ?? '')) ?>" required>
         </label>
         <label class="dg-field">
-          <span>Neue <?= View::escape($endLabel) ?></span>
+          <span><?= OrderUiText::e('Neue') ?> <?= View::escape(OrderUiText::shown($endLabel)) ?></span>
           <input type="date" name="<?= View::escape($endName) ?>" value="<?= View::escape((string) ($move['posted_end'] ?? '')) ?>" required>
         </label>
       </div>
-      <p class="dg-field-hint">Zuerst die neuen Tage prüfen. Gespeichert wird erst nach der Bestätigung.</p>
+      <p class="dg-field-hint"><?= OrderUiText::e('Zuerst die neuen Tage prüfen. Gespeichert wird erst nach der Bestätigung.') ?></p>
       <div class="dg-form-actions">
-        <button type="submit" class="dg-button dg-button--primary">Neue Tage prüfen</button>
-        <a class="dg-button" href="<?= View::escape($cancel) ?>">Abbrechen</a>
+        <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Neue Tage prüfen') ?></button>
+        <a class="dg-button" href="<?= View::escape($cancel) ?>"><?= OrderUiText::e('Abbrechen') ?></a>
       </div>
     </form>
   <?php endif; ?>

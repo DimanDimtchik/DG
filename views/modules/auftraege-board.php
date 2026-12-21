@@ -22,10 +22,10 @@ $fmtDate = static function (string $iso): string {
 
 CrmAppScreen::make(
     'auftraege-board',
-    'Board',
-    'Aufträge nach Bearbeitungsstand. Der Stand wechselt per Button. Der Belegstatus bleibt unverändert.',
+    OrderUiText::shown('Board'),
+    OrderUiText::shown('Aufträge nach Bearbeitungsstand. Der Stand wechselt per Button. Der Belegstatus bleibt unverändert.'),
     [
-        CrmAppSection::make('dg-auftraege-board', 'Board', static function () use (
+        CrmAppSection::make('dg-auftraege-board', OrderUiText::shown('Board'), static function () use (
             $grouped,
             $columns,
             $statusLabels,
@@ -35,17 +35,17 @@ CrmAppScreen::make(
             $dbConnected
         ): void {
             if (empty($dbConnected)) {
-                echo '<div class="dg-flash dg-flash--warning">Datenbank nicht verbunden. '
-                    . '<a href="' . View::escape(SettingsRegistry::tabUrl('datenbank')) . '">Einstellungen → Datenbank</a></div>';
+                echo '<div class="dg-flash dg-flash--warning">' . OrderUiText::e('Datenbank nicht verbunden.') . ' '
+                    . '<a href="' . View::escape(SettingsRegistry::tabUrl('datenbank')) . '">' . OrderUiText::e('Einstellungen → Datenbank') . '</a></div>';
                 return;
             }
             if ($ownLocked || $ownOnly) {
-                echo '<p class="dg-field-hint">Es werden nur eigene Aufträge angezeigt.</p>';
+                echo '<p class="dg-field-hint">' . OrderUiText::e('Es werden nur eigene Aufträge angezeigt.') . '</p>';
             }
-            echo '<p class="dg-field-hint">Der Belegstatus in der Buchhaltung bleibt unverändert. Der Wechsel bucht nicht.</p>';
+            echo '<p class="dg-field-hint">' . OrderUiText::e('Der Belegstatus in der Buchhaltung bleibt unverändert. Der Wechsel bucht nicht.') . '</p>';
             if ($columns === []) {
-                echo '<div class="dg-flash dg-flash--info">Keine Board-Spalte ist ausgewählt. '
-                    . 'Die Spalten stehen in den Einstellungen unter Auftragsbearbeitung.</div>';
+                echo '<div class="dg-flash dg-flash--info">' . OrderUiText::e('Keine Board-Spalte ist ausgewählt.') . ' '
+                    . OrderUiText::e('Die Spalten stehen in den Einstellungen unter Auftragsbearbeitung.') . '</div>';
                 return;
             }
             ?>
@@ -56,9 +56,9 @@ CrmAppScreen::make(
                 $columnLabel = (string) ($statusLabels[$columnKey] ?? OrderJobService::catalogStatusLabel((string) $columnKey));
               ?>
         <section class="dg-panel">
-          <h2 class="dg-subsection-title"><?= View::escape($columnLabel) ?> (<?= count($columnRows) ?>)</h2>
+          <h2 class="dg-subsection-title"><?= View::escape(OrderUiText::shown($columnLabel)) ?> (<?= count($columnRows) ?>)</h2>
               <?php if ($columnRows === []) : ?>
-          <p class="dg-muted">Keine Aufträge.</p>
+          <p class="dg-muted"><?= OrderUiText::e('Keine Aufträge.') ?></p>
               <?php else : ?>
           <div class="dg-stack dg-stack--tight">
                 <?php foreach ($columnRows as $row) : ?>
@@ -84,16 +84,16 @@ CrmAppScreen::make(
                   <?php endif; ?>
               <p><?= View::escape($customer !== '' ? $customer : '—') ?></p>
               <p class="dg-muted">
-                Frist <?= View::escape($fmtDate((string) ($row['due_date'] ?? ''))) ?>
+                <?= OrderUiText::e('Frist') ?> <?= View::escape($fmtDate((string) ($row['due_date'] ?? ''))) ?>
                 · <?= View::escape($owner !== '' ? $owner : '—') ?>
               </p>
                   <?php if ($jobId > 0) : ?>
               <div class="dg-btn-row">
-                <a class="dg-button dg-button--small" href="/app?page=auftrag&amp;id=<?= $jobId ?>">Öffnen</a>
+                <a class="dg-button dg-button--small" href="/app?page=auftrag&amp;id=<?= $jobId ?>"><?= OrderUiText::e('Öffnen') ?></a>
               </div>
                   <?php endif; ?>
                   <?php if ($acceptanceBlocksChange) : ?>
-              <p class="dg-field-hint dg-field-hint--warn"><?= View::escape(OrderJobService::acceptanceBlockMessage()) ?> Abbruch bleibt möglich.</p>
+              <p class="dg-field-hint dg-field-hint--warn"><?= View::escape(OrderUiText::shown(OrderJobService::acceptanceBlockMessage())) ?> <?= OrderUiText::e('Abbruch bleibt möglich.') ?></p>
                   <?php endif; ?>
                   <?php if ($jobId > 0 && $nextStatuses !== []) : ?>
               <form class="dg-form" method="post" action="/app?page=auftraege-board">
@@ -102,7 +102,7 @@ CrmAppScreen::make(
                 <input type="hidden" name="order_job_status_save" value="1">
                 <div class="dg-form-actions">
                     <?php foreach ($nextStatuses as $nextKey => $nextLabel) : ?>
-                  <button type="submit" class="dg-button dg-button--small" name="fulfillment_status" value="<?= View::escape((string) $nextKey) ?>"><?= View::escape((string) $nextLabel) ?></button>
+                  <button type="submit" class="dg-button dg-button--small" name="fulfillment_status" value="<?= View::escape((string) $nextKey) ?>"><?= View::escape(OrderUiText::shown((string) $nextLabel)) ?></button>
                     <?php endforeach; ?>
                 </div>
               </form>
@@ -119,7 +119,7 @@ CrmAppScreen::make(
     ],
     [
         [
-            'label' => 'Zur Liste',
+            'label' => OrderUiText::shown('Zur Liste'),
             'href' => '/app?page=auftraege',
         ],
     ],

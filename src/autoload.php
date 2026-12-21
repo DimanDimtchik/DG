@@ -601,6 +601,7 @@ spl_autoload_register(static function (string $class): void {
         'ContactExportService' => '/src/MultiFirma/ContactExportService.php',
         'ContactImportService' => '/src/MultiFirma/ContactImportService.php',
         'ContactUiText' => '/src/Contact/ContactUiText.php',
+        'OrderUiText' => '/src/Order/OrderUiText.php',
         'ContactFileImportService' => '/src/Contact/ContactFileImportService.php',
         'ContactImportSonstigesNumbers' => '/src/Contact/ContactImportSonstigesNumbers.php',
         'ContactImportStagingStore' => '/src/Contact/ContactImportStagingStore.php',

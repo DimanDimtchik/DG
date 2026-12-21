@@ -133,7 +133,7 @@ $view = (string) file_get_contents($root . '/views/modules/auftrag.php');
 assertAb15b(str_contains($view, 'absence_hint'), 'Akte zeigt den Abwesenheitshinweis');
 assertAb15b(str_contains($view, 'Der Termin bleibt'), 'Akte sagt, dass der Termin bleibt');
 assertAb15b(str_contains($view, 'dg-field-hint--warn'), 'Akte nutzt den Katalog-Hinweis');
-assertAb15b(str_contains($view, 'dg-subsection-title">Einsatz'), 'Akte behält den Abschnitt Einsatz');
+assertAb15b(str_contains($view, "OrderUiText::e('Einsatz')") || str_contains($view, 'dg-subsection-title">Einsatz'), 'Akte behält den Abschnitt Einsatz');
 assertAb15b(!str_contains($view, 'booking_save'), 'Akte legt keinen Kalendertermin an');
 assertAb15b(!preg_match('/\bAB\d/', $view), 'Akte ohne Plan-Codes');
 

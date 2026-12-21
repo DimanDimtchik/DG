@@ -221,11 +221,11 @@ assertAb5(str_contains($view, 'CrmDataTable::make'), 'Kette nutzt die Tabellenvo
 assertAb5(str_contains($view, 'CrmDataTable::actionButton'), 'Beleg öffnen ist ein kleiner Button');
 assertAb5(str_contains($view, 'page=buchhaltung-beleg-form&action=edit&id='), 'Link führt zum bestehenden Beleg');
 assertAb5(str_contains($view, 'page=kontakte&amp;action=view&amp;id='), 'Kontakt bleibt der bestehende Kontakt');
-assertAb5(str_contains($view, '>Nummer<'), 'Kopf zeigt die Nummer');
-assertAb5(str_contains($view, '>Kunde<'), 'Kopf zeigt den Kunden');
-assertAb5(str_contains($view, '>Stand<'), 'Kopf zeigt den Stand');
-assertAb5(str_contains($view, '>Frist<'), 'Kopf zeigt die Frist');
-assertAb5(str_contains($view, '>Verantwortlich<'), 'Kopf zeigt die Zuständigkeit');
+assertAb5(str_contains($view, "'Nummer'"), 'Kopf zeigt die Nummer');
+assertAb5(str_contains($view, "'Kunde'"), 'Kopf zeigt den Kunden');
+assertAb5(str_contains($view, "'Stand'"), 'Kopf zeigt den Stand');
+assertAb5(str_contains($view, "'Frist'"), 'Kopf zeigt die Frist');
+assertAb5(str_contains($view, "'Verantwortlich'"), 'Kopf zeigt die Zuständigkeit');
 assertAb5(str_contains($view, 'Belegkette'), 'Akte zeigt die Kette');
 assertAb5(!str_contains($view, 'name="document_status"'), 'Akte hat kein zweites Belegformular');
 assertAb5(str_contains($view, 'Auftragsergebnis'), 'Akte nennt das Auftragsergebnis');

@@ -46,17 +46,17 @@ $fmtDate = static function (string $iso): string {
 };
 $toolbar = [
     [
-        'label' => 'Zur Liste',
+        'label' => OrderUiText::shown('Zur Liste'),
         'href' => '/app?page=auftraege',
     ],
 ];
 
 CrmAppScreen::make(
     'auftraege-pipeline',
-    'Angebote',
-    'Angebote vor dem Auftrag. Nachfassen zeigt versendete Angebote, die noch nicht angenommen sind.',
+    OrderUiText::shown('Angebote'),
+    OrderUiText::shown('Angebote vor dem Auftrag. Nachfassen zeigt versendete Angebote, die noch nicht angenommen sind.'),
     [
-        CrmAppSection::make('dg-auftraege-pipeline', 'Angebote', static function () use (
+        CrmAppSection::make('dg-auftraege-pipeline', OrderUiText::shown('Angebote'), static function () use (
             $pageRows,
             $total,
             $pageNum,
@@ -72,8 +72,8 @@ CrmAppScreen::make(
             $dbConnected
         ): void {
             if (empty($dbConnected)) {
-                echo '<div class="dg-flash dg-flash--warning">Datenbank nicht verbunden. '
-                    . '<a href="' . View::escape(SettingsRegistry::tabUrl('datenbank')) . '">Einstellungen → Datenbank</a></div>';
+                echo '<div class="dg-flash dg-flash--warning">' . OrderUiText::e('Datenbank nicht verbunden.') . ' '
+                    . '<a href="' . View::escape(SettingsRegistry::tabUrl('datenbank')) . '">' . OrderUiText::e('Einstellungen → Datenbank') . '</a></div>';
                 return;
             }
             ?>
@@ -88,14 +88,14 @@ CrmAppScreen::make(
         <?php endif; ?>
         <div class="dg-form-grid">
           <label class="dg-field">
-            <span>Stand</span>
+            <span><?= OrderUiText::e('Stand') ?></span>
             <select name="stand">
-              <option value="">Alle</option>
+              <option value=""><?= OrderUiText::e('Alle') ?></option>
               <?php foreach ($filterOptions as $key => $label) : ?>
                 <?php if ($key === 'nachfassen') : ?>
                   <?php continue; ?>
                 <?php endif; ?>
-                <option value="<?= View::escape($key) ?>"<?= !$followUpOnly && $statusFilter === $key ? ' selected' : '' ?>><?= View::escape($label) ?></option>
+                <option value="<?= View::escape($key) ?>"<?= !$followUpOnly && $statusFilter === $key ? ' selected' : '' ?>><?= View::escape(OrderUiText::shown($label)) ?></option>
               <?php endforeach; ?>
             </select>
           </label>
@@ -107,13 +107,13 @@ CrmAppScreen::make(
                 value="1"
                 <?= $followUpOnly ? ' checked' : '' ?>
               >
-              Nachfassen
+              <?= OrderUiText::e('Nachfassen') ?>
             </span>
           </label>
         </div>
-        <p class="dg-field-hint">Nachfassen zeigt versendete Angebote, die noch nicht angenommen sind.</p>
+        <p class="dg-field-hint"><?= OrderUiText::e('Nachfassen zeigt versendete Angebote, die noch nicht angenommen sind.') ?></p>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary">Filtern</button>
+          <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Filtern') ?></button>
         </div>
       </form>
 
@@ -131,7 +131,7 @@ CrmAppScreen::make(
                 [
                     [
                         'key' => 'number',
-                        'label' => 'Nummer',
+                        'label' => OrderUiText::shown('Nummer'),
                         'sortable' => true,
                         'cell' => static function (array $row): string {
                             $number = trim((string) ($row['number'] ?? ''));
@@ -141,7 +141,7 @@ CrmAppScreen::make(
                     ],
                     [
                         'key' => 'customer',
-                        'label' => 'Kunde',
+                        'label' => OrderUiText::shown('Kunde'),
                         'sortable' => true,
                         'cell' => static function (array $row): string {
                             $customer = trim((string) ($row['customer'] ?? ''));
@@ -151,21 +151,21 @@ CrmAppScreen::make(
                     ],
                     [
                         'key' => 'status_label',
-                        'label' => 'Stand',
+                        'label' => OrderUiText::shown('Stand'),
                         'sortable' => true,
                         'cell' => static function (array $row): string {
                             $statusLabel = trim((string) ($row['status_label'] ?? ''));
-                            $label = View::escape($statusLabel !== '' ? $statusLabel : '—');
+                            $label = View::escape($statusLabel !== '' ? OrderUiText::shown($statusLabel) : '—');
                             if (empty($row['follow_up'])) {
                                 return $label;
                             }
 
-                            return $label . ' <span class="dg-badge dg-badge--pending">Nachfassen</span>';
+                            return $label . ' <span class="dg-badge dg-badge--pending">' . OrderUiText::e('Nachfassen') . '</span>';
                         },
                     ],
                     [
                         'key' => 'voucher_date',
-                        'label' => 'Datum',
+                        'label' => OrderUiText::shown('Datum'),
                         'sortable' => true,
                         'cell' => static function (array $row) use ($fmtDate): string {
                             return View::escape($fmtDate((string) ($row['voucher_date'] ?? '')));
@@ -174,7 +174,7 @@ CrmAppScreen::make(
                 ],
                 $pageRows,
                 $tableSort,
-                'Keine Angebote.',
+                OrderUiText::shown('Keine Angebote.'),
                 false,
                 static function (array $row) use ($canOpenVoucher): string {
                     $voucherId = (int) ($row['id'] ?? 0);
@@ -183,7 +183,7 @@ CrmAppScreen::make(
                     }
 
                     return CrmDataTable::actionButton(
-                        'Öffnen',
+                        OrderUiText::shown('Öffnen'),
                         '/app?page=buchhaltung-beleg-form&action=edit&id=' . $voucherId
                     );
                 }
