@@ -13,6 +13,12 @@ $file = is_array($orderJobFile ?? null) ? $orderJobFile : [];
 $chain = is_array($file['chain'] ?? null) ? $file['chain'] : [];
 $history = is_array($file['history'] ?? null) ? $file['history'] : [];
 $nextStatuses = is_array($file['next_statuses'] ?? null) ? $file['next_statuses'] : [];
+$jobIdForStatus = (int) ($file['id'] ?? 0);
+$statusKeyForNext = trim((string) ($file['fulfillment_status'] ?? ''));
+$acceptanceBlocksChange = $jobIdForStatus > 0 && OrderJobService::acceptanceBlocksChange($jobIdForStatus);
+if ($jobIdForStatus > 0) {
+    $nextStatuses = OrderJobService::nextStatusLabelsForJob($jobIdForStatus, $statusKeyForNext);
+}
 $canOpenVoucher = !empty($orderJobCanOpenVoucher);
 $canOpenContact = !empty($orderJobCanOpenContact);
 $number = trim((string) ($file['number'] ?? ''));
@@ -377,6 +383,9 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
       <section class="dg-panel">
         <h2 class="dg-subsection-title">Stand ändern</h2>
         <p class="dg-field-hint">Der Belegstatus in der Buchhaltung bleibt unverändert. Der Wechsel bucht nicht.</p>
+        <?php if ($acceptanceBlocksChange) : ?>
+          <p class="dg-field-hint dg-field-hint--warn"><?= View::escape(OrderJobService::acceptanceBlockMessage()) ?> Abbruch bleibt möglich.</p>
+        <?php endif; ?>
         <?php if ($nextStatuses === []) : ?>
           <p class="dg-field-hint">Für diesen Stand gibt es keinen weiteren Wechsel.</p>
         <?php else : ?>

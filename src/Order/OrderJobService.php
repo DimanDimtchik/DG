@@ -352,6 +352,41 @@ final class OrderJobService
     }
 
     /**
+     * Offene Pflicht des aktuellen Durchgangs. Baustein aus oder ohne Abnahme: nein.
+     */
+    public static function acceptanceBlocksChange(int $jobId): bool
+    {
+        return OrderJobAcceptanceService::blocksStatusChange($jobId);
+    }
+
+    /**
+     * Folgestände für Akte und Board. Offene Pflicht lässt nur den Abbruch.
+     *
+     * @return array<string, string>
+     */
+    public static function nextStatusLabelsForJob(int $jobId, string $fromStatus): array
+    {
+        $labels = self::nextStatusLabels($fromStatus);
+        if ($jobId < 1 || !self::acceptanceBlocksChange($jobId)) {
+            return $labels;
+        }
+
+        $kept = [];
+        foreach ($labels as $status => $label) {
+            if (self::statusRole((string) $status) === OrderFulfillmentSettings::ROLE_CANCEL) {
+                $kept[$status] = $label;
+            }
+        }
+
+        return $kept;
+    }
+
+    public static function acceptanceBlockMessage(): string
+    {
+        return 'Standwechsel ist gesperrt, solange ein Pflichtkriterium offen ist oder kein Foto hat.';
+    }
+
+    /**
      * Kalendertag aus einem Datum. Ungültige Werte bleiben leer.
      */
     public static function calendarDay(string $value): string
@@ -865,6 +900,12 @@ final class OrderJobService
         }
         if (!self::canTransition($fromStatus, $toStatus)) {
             throw new InvalidArgumentException('Dieser Standwechsel ist nicht erlaubt.');
+        }
+        if (self::statusRole($toStatus) !== OrderFulfillmentSettings::ROLE_CANCEL) {
+            OrderJobAcceptanceService::ensureCurrentPassage($jobId, $userId);
+            if (self::acceptanceBlocksChange($jobId)) {
+                throw new InvalidArgumentException(self::acceptanceBlockMessage());
+            }
         }
         if (!OrderJobRepository::eventsReady()) {
             throw new RuntimeException('Historie ist noch nicht angelegt.');

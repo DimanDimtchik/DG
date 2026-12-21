@@ -4,7 +4,7 @@ declare(strict_types=1);
 /**
  * Abnahme je Durchgang am Bearbeitungskopf.
  * Eintritt schreibt die Pflichtvorlage ab. Zusatz kommt am Vorgang dazu.
- * Erfüllung braucht mindestens ein Foto. Keine Wechselsperre in dieser Stufe.
+ * Erfüllung braucht mindestens ein Foto. Offene Pflicht sperrt den Standwechsel, außer zum Abbruch.
  * Die Abnahme bucht nicht und ändert keinen Belegstatus.
  */
 final class OrderJobAcceptanceService
@@ -118,6 +118,38 @@ final class OrderJobAcceptanceService
         }
 
         return ['current' => $current, 'earlier' => $earlier];
+    }
+
+    /**
+     * Offene Pflicht des aktuellen Durchgangs. Zusatz sperrt nicht.
+     * Liest nur. Legt keinen Durchgang an. Baustein aus: keine Sperre.
+     */
+    public static function blocksStatusChange(int $jobId): bool
+    {
+        if ($jobId < 1 || !self::moduleOn() || !self::tablesReady()) {
+            return false;
+        }
+
+        $passage = self::openPassage($jobId);
+        if ($passage === null) {
+            $job = OrderJobRepository::findById($jobId);
+            if ($job === null) {
+                return false;
+            }
+
+            return self::statusHasRequiredTemplate((string) ($job['fulfillment_status'] ?? ''));
+        }
+
+        foreach (self::listItems((int) ($passage['id'] ?? 0)) as $item) {
+            if (empty($item['is_required'])) {
+                continue;
+            }
+            if (empty($item['is_fulfilled']) || (int) ($item['photo_count'] ?? 0) < 1) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -468,11 +500,32 @@ final class OrderJobAcceptanceService
 
     private static function copyTemplates(int $passageId, string $status, ?int $userId): void
     {
+        foreach (self::requiredTemplateLabels($status) as $label) {
+            self::insertItem($passageId, $label, true, self::ORIGIN_TEMPLATE, $userId);
+        }
+    }
+
+    private static function statusHasRequiredTemplate(string $status): bool
+    {
+        return self::requiredTemplateLabels($status) !== [];
+    }
+
+    /**
+     * @return list<string>
+     */
+    private static function requiredTemplateLabels(string $status): array
+    {
+        $status = self::normalizeStatus($status);
+        if ($status === '') {
+            return [];
+        }
+
         $config = OrderFulfillmentSettings::config();
         $templates = is_array($config['acceptance_templates'] ?? null)
             ? $config['acceptance_templates']
             : [];
 
+        $labels = [];
         foreach ($templates as $row) {
             if (!is_array($row)) {
                 continue;
@@ -484,8 +537,10 @@ final class OrderJobAcceptanceService
             if ($label === '') {
                 continue;
             }
-            self::insertItem($passageId, $label, true, self::ORIGIN_TEMPLATE, $userId);
+            $labels[] = $label;
         }
+
+        return $labels;
     }
 
     private static function insertItem(
