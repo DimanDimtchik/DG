@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md).  
 > **Nicht** diese Serie: DATEV/EXTF · ELSTER-XML · Mobile-App · Cloud-Übersetzer · freie Notizen und Mailtexte automatisch übersetzen.
 
-Stand: **2026-12-21** — **ML0 ✅** · **ML1 ✅** · **ML2 ✅** (Katalog, Sprache, Fallback). Nächste ID: **ML3**. Datumshelfer DF2 und Serie DF0–DF7 stehen.
+Stand: **2026-12-21** — **ML0 ✅** · **ML1 ✅** · **ML2 ✅** · **ML3 ✅** (Widget, Login, Profil, Speichern). Nächste ID: **ML4**. Datumshelfer DF2 und Serie DF0–DF7 stehen.
 
 ---
 
@@ -60,7 +60,7 @@ Sichtbar geschützt, auch in anderer Sprache: Name, Betrag, IBAN, Belegnummer, S
 | ML0 | [x] 2026-12-19 Plan + TODOS-Verweis |
 | ML1 | [x] 2026-12-21 Bestand: UI-Texte, Druck, Mails, geschützte Werte |
 | ML2 | [x] 2026-12-21 Katalog laden, Sprache ermitteln, Fallback Deutsch |
-| ML3 | [ ] Widget, Login, Profil, Speichern je Benutzer |
+| ML3 | [x] 2026-12-21 Widget, Login, Profil, Speichern je Benutzer |
 | ML4 | [ ] Rahmen übersetzen: Menü, Buttons, Login, Profil · Kataloge `de` + `en` |
 | ML5 | [ ] `lang` und `translate="no"` |
 | ML6 | [ ] Übrige CRM-Masken |
@@ -125,9 +125,9 @@ Poedit Pro und die Seitenübersetzung von Chrome, Edge und Safari gehören nicht
 | Ort | Stand |
 |-----|--------|
 | Oberfläche | fest Deutsch, `html lang="de"` in Rahmen, Login und den übrigen eigenen HTML-Seiten |
-| Sprachwahl | Ermittlung nach E2. Spalte `dg_users.ui_locale` vorbereitet. Widget und Speichern folgen in ML3. `dg_contacts` ohne Dokumentsprache |
+| Sprachwahl | Widget in der Leiste, auf der Login-Seite und unter Mein Profil. Speichern mit CSRF, danach Seite neu laden. `dg_contacts` ohne Dokumentsprache |
 | Kataloge CRM | `locales/de/` und `locales/en/`. Laden über `UiLocale`. Oberfläche noch fest Deutsch, Rahmen folgt in ML4 |
-| Profil | `views/modules/profile.php` ohne Sprache |
+| Profil | `views/modules/profile.php` mit Sprachwahl |
 | Belegdruck | `views/print/voucher-document.php`, feste deutsche Texte in `VoucherDocumentPrintService` |
 | Briefpapier | `LetterheadRenderer` mit `lang="de"` |
 | Interne Drucke | UStVA, SuSa, BWA, Kassenbuch, Kontoauszug deutsch |
@@ -273,6 +273,21 @@ DATEV/EXTF, ELSTER-XML, DSFinV-K-Nutzdaten, Mobile-App, Shop, automatische Über
 | Welle 1 | `de` und `en`. Andere Codes fallen durch. |
 
 Migration `192_user_ui_locale.sql` legt die Spalte an. Speichern der Wahl ist ML3. Die sichtbaren Masken bleiben deutsch, bis ML4 den Rahmen auf den Katalog zieht.
+
+---
+
+## ML3 · Sprachwahl (2026-12-21)
+
+Widget links neben dem Benutzermenü, dieselbe Wahl auf der Login-Seite und unter Mein Profil. Selftest: `php bin/mehrsprachigkeit-ml3-selftest.php`.
+
+| Ort | Wirkung |
+|-----|---------|
+| Leiste | Auswahl in `.dg-adminbar__right`, links neben dem Benutzermenü. Wechsel lädt die Seite neu. |
+| Login | Wahl vor der Anmeldung, Cookie `dg_ui_locale`. |
+| Profil | Wahl mit Speichern. Angemeldet gilt `dg_users.ui_locale`. |
+| Schutz | POST `/ui-locale` mit CSRF. Rücksprung nur auf eigene Pfade. |
+
+Die Wahl wird gespeichert. Menü, Buttons und die übrigen Masken bleiben deutsch, bis ML4 den Rahmen auf den Katalog zieht. Fehlende Texte bleiben deutsch. `html lang` folgt in ML5.
 
 ---
 

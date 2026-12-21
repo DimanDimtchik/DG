@@ -139,5 +139,8 @@ final class AuthService
             AuditLog::record('logout', $user->id);
         }
         unset($_SESSION[self::SESSION_KEY]);
+        if (class_exists('UiLocale')) {
+            UiLocale::forgetSessionChoice();
+        }
     }
 }

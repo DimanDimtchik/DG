@@ -820,6 +820,8 @@ switch ($path) {
             }
         } else {
             // GET: Session-Lock freigeben — sonst blockiert ein hängender POST alle weiteren Tabs.
+            // CSRF vorher erzeugen, sonst speichert die Login-Seite das Token nicht.
+            Csrf::token();
             if (session_status() === PHP_SESSION_ACTIVE) {
                 session_write_close();
             }
@@ -827,6 +829,30 @@ switch ($path) {
 
         View::render('login', ['error' => $error, 'flash' => $flash]);
         break;
+
+    case '/ui-locale':
+        $loggedIn = AuthService::check();
+        $returnTo = UiLocale::safeReturnPath(
+            isset($_POST['return_to']) ? (string) $_POST['return_to'] : null,
+            $loggedIn
+        );
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header('Location: ' . $returnTo, true, 302);
+            exit;
+        }
+        if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+            Flash::set('error', UiLocale::t('crm.locale.csrf') !== '' ? UiLocale::t('crm.locale.csrf') : 'Sitzung abgelaufen. Bitte erneut versuchen.');
+            header('Location: ' . $returnTo, true, 302);
+            exit;
+        }
+        if (!UiLocale::saveChoice(isset($_POST['ui_locale']) ? (string) $_POST['ui_locale'] : null)) {
+            Flash::set('error', UiLocale::t('crm.locale.invalid') !== '' ? UiLocale::t('crm.locale.invalid') : 'Diese Sprache ist nicht verfügbar.');
+            header('Location: ' . $returnTo, true, 302);
+            exit;
+        }
+        Flash::set('success', UiLocale::t('crm.locale.saved') !== '' ? UiLocale::t('crm.locale.saved') : 'Sprache gespeichert.');
+        header('Location: ' . $returnTo, true, 302);
+        exit;
 
     case '/passwort-vergessen':
         if (AuthService::check()) {

@@ -142,6 +142,13 @@ $belegeFocus = (string) ($belegeFocus ?? '');
     </div>
 
     <div class="dg-adminbar__right">
+      <?php
+        $localeReturn = (string) ($_SERVER['REQUEST_URI'] ?? '/app');
+        View::partial('partials/ui-locale-form', [
+            'localeFormVariant' => 'bar',
+            'localeReturn' => $localeReturn,
+        ]);
+      ?>
       <div class="dg-adminbar__menu dg-adminbar__menu--user" data-menu>
         <button type="button" class="dg-adminbar__user-toggle" aria-expanded="false" aria-haspopup="true" data-menu-toggle>
           <span class="dg-adminbar__avatar" aria-hidden="true"><?= View::escape(strtoupper(substr($user->displayName, 0, 1))) ?></span>
