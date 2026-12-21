@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues Artikelprodukt · parallele Tabelle `articles` · Shop-Sync · Live-Lizenz ETIM/eCl@ss · Cloud-Katalog-API · stilles Buchen · automatische Bestellung · SKR-Bestandskonten · mehrere Filiallager · PIM-Matrix · MES/SPS · Amazon-Katalog · DATEV/ELSTER ändern · Anlagenbuch neu bauen.
 
-Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13a ✅** Katalogsuche · **AP13b ✅** Katalogfilter · Eltern-ID **AP13 ✅**. Nächste ID: **AP14a**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
+Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14a ✅** Schema Kennung. Nächste ID: **AP14b**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
 
 ---
 
@@ -90,7 +90,7 @@ Eine inaktive Gruppe erscheint weder in Suche, Filter noch Importvorschlag.
 | AP13a | [x] 2026-12-21 Katalogsuche über suchbare Merkmale |
 | AP13b | [x] 2026-12-21 Katalogfilter über filterbare Merkmale |
 | AP13 | [x] 2026-12-21 Suche und Filter |
-| AP14a | [ ] Schema Klassifikation, Zoll, Ursprung, Herstellernummer |
+| AP14a | [x] 2026-12-21 Schema Klassifikation, Zoll, Ursprung, Herstellernummer |
 | AP14b | [ ] Felder am Artikel, optional, Historie |
 | AP15a | [ ] Schema Verpackungskette |
 | AP15b | [ ] Kette am Artikel, Umrechnung ohne Buchung |
@@ -258,13 +258,13 @@ Dateien: dieselben Views plus `ArticlePropertyRepository`, Selftest `bin/article
 
 Wenn AP13a und AP13b `[x]` sind: Eltern-ID **AP13** im Status nachziehen. AP13 hat keinen eigenen Chat. **AP13 ✅** 2026-12-21.
 
-### AP14a — Schema Kennung
+### AP14a — Schema Kennung — **erledigt 2026-12-21**
 
 Dateien: neue Migration, `src/Database/MigrationRunner.php`, Selftest `bin/article-properties-ap14a-selftest.php`.
 
-- Spalten aus dem Speichermodell am Stamm. Kein Backfill. Leer bleibt leer.
-- Noch keine Maske.
-- Selftest: Spalten da, alter Artikel bleibt ohne Klassifikation gültig.
+- [x] Spalten aus dem Speichermodell am Stamm. Kein Backfill. Leer bleibt leer.
+- [x] Noch keine Maske.
+- [x] Selftest: Spalten da, alter Artikel bleibt ohne Klassifikation gültig.
 
 ### AP14b — Kennung am Artikel
 
