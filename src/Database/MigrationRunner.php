@@ -481,6 +481,7 @@ final class MigrationRunner
             '186_article_purchase_order_fields.sql' => self::columnExists($pdo, 'dg_article_purchase_sources', 'min_order_qty')
                 && self::columnExists($pdo, 'dg_article_purchase_sources', 'lead_time_days')
                 && self::columnExists($pdo, 'dg_article_purchase_sources', 'order_unit_code'),
+            '187_article_property_logistics_seed.sql' => self::hasArticlePropertyLogisticsSeed($pdo),
             default => false,
         };
     }
@@ -670,6 +671,7 @@ final class MigrationRunner
             '184_article_classification.sql' => true,
             '185_article_pack_chain.sql' => true,
             '186_article_purchase_order_fields.sql' => true,
+            '187_article_property_logistics_seed.sql' => true,
         ];
     }
 
@@ -750,6 +752,29 @@ final class MigrationRunner
         );
 
         return $prop !== false && (int) $prop->fetchColumn() >= 5;
+    }
+
+    /** AP17a: Gruppe logistik mit Versandmerkmalen, ohne Artikelwerte. */
+    private static function hasArticlePropertyLogisticsSeed(PDO $pdo): bool
+    {
+        if (!self::tableExists($pdo, 'dg_article_property_groups')
+            || !self::tableExists($pdo, 'dg_article_properties')) {
+            return false;
+        }
+        $stmt = $pdo->query(
+            "SELECT COUNT(*) FROM dg_article_property_groups WHERE code = 'logistik'"
+        );
+        if ($stmt === false || (int) $stmt->fetchColumn() < 1) {
+            return false;
+        }
+        $prop = $pdo->query(
+            "SELECT COUNT(*) FROM dg_article_properties p
+             INNER JOIN dg_article_property_groups g ON g.id = p.group_id
+             WHERE g.code = 'logistik'
+               AND p.code IN ('versandgewicht_kg','sperrgut','zerbrechlich','kuehltransport')"
+        );
+
+        return $prop !== false && (int) $prop->fetchColumn() >= 4;
     }
 
     /** 095: keine aktiven Kalender-Mitarbeiter ohne Kontakt. */
