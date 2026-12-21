@@ -43,7 +43,7 @@ foreach ($skipRows as $sr) {
 }
 ?>
 <section class="dg-panel dg-mb-4 dg-stack" id="dg-belege-table-import-skipped">
-  <h2 class="dg-subsection-title">Übersprungene Zeilen</h2>
+  <h2 class="dg-subsection-title"><?= AccountingUiText::e('Übersprungene Zeilen') ?></h2>
   <p class="dg-muted">
     Diese Zeilen werden nicht übernommen — der Grund bleibt sichtbar.
     Teilzahlung, Storno, Entwurf-Status und Fremdwährung bleiben gesperrt;
@@ -59,14 +59,14 @@ foreach ($skipRows as $sr) {
       <table class="dg-table dg-table--compact">
         <thead>
           <tr>
-            <th>Zeile</th>
-            <th>Kategorie</th>
-            <th>Grund</th>
-            <th>Beleg</th>
-            <th>Kontakt</th>
-            <th>Hinweis</th>
+            <th><?= AccountingUiText::e('Zeile') ?></th>
+            <th><?= AccountingUiText::e('Kategorie') ?></th>
+            <th><?= AccountingUiText::e('Grund') ?></th>
+            <th><?= AccountingUiText::e('Beleg') ?></th>
+            <th><?= AccountingUiText::e('Kontakt') ?></th>
+            <th><?= AccountingUiText::e('Hinweis') ?></th>
             <?php if ($anyForce) : ?>
-              <th>Aktion</th>
+              <th><?= AccountingUiText::e('Aktion') ?></th>
             <?php endif; ?>
           </tr>
         </thead>
@@ -105,21 +105,21 @@ foreach ($skipRows as $sr) {
                       <label class="dg-field">
                         <span class="dg-visually-hidden">Belegart Zeile <?= $line ?></span>
                         <select name="skip_row[<?= $line ?>][voucher_type]" class="dg-input dg-input--mid">
-                          <option value="">— Belegart —</option>
-                          <option value="expense"<?= $typeVal === 'expense' ? ' selected' : '' ?>>Eingangsrechnung</option>
-                          <option value="income"<?= $typeVal === 'income' ? ' selected' : '' ?>>Ausgangsrechnung</option>
+                          <option value=""><?= AccountingUiText::e('— Belegart —') ?></option>
+                          <option value="expense"<?= $typeVal === 'expense' ? ' selected' : '' ?>><?= AccountingUiText::e('Eingangsrechnung') ?></option>
+                          <option value="income"<?= $typeVal === 'income' ? ' selected' : '' ?>><?= AccountingUiText::e('Ausgangsrechnung') ?></option>
                         </select>
                       </label>
                     <?php endif; ?>
                     <label class="dg-field">
                       <span class="dg-visually-hidden">Aktion Zeile <?= $line ?></span>
                       <select name="skip_row[<?= $line ?>][action]">
-                        <option value="keep">Übersprungen belassen</option>
-                        <option value="force">Doch als Entwurf</option>
+                        <option value="keep"><?= AccountingUiText::e('Übersprungen belassen') ?></option>
+                        <option value="force"><?= AccountingUiText::e('Doch als Entwurf') ?></option>
                       </select>
                     </label>
                   <?php else : ?>
-                    <span class="dg-muted">Nur Hinweis</span>
+                    <span class="dg-muted"><?= AccountingUiText::e('Nur Hinweis') ?></span>
                   <?php endif; ?>
                 </td>
               <?php endif; ?>
@@ -130,7 +130,7 @@ foreach ($skipRows as $sr) {
     </div>
   <?php if ($anyForce) : ?>
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button dg-button--primary">Freigaben übernehmen</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Freigaben übernehmen') ?></button>
     </div>
   </form>
   <?php endif; ?>

@@ -58,7 +58,7 @@ $filterBase = '/app?page=buchhaltung-belege#dg-belege-import-review';
     <input type="hidden" name="page" value="buchhaltung-belege">
     <div class="dg-form-grid dg-form-grid--compact">
       <label class="dg-field">
-        <span>Ansicht</span>
+        <span><?= AccountingUiText::e('Ansicht') ?></span>
         <select name="<?= View::escape(VoucherImportReviewService::STATUS_PARAM) ?>">
           <?php foreach ($statusOptions as $opt) : ?>
             <?php
@@ -73,7 +73,7 @@ $filterBase = '/app?page=buchhaltung-belege#dg-belege-import-review';
       </label>
       <?php if ($statusFilter === VoucherImportReviewService::STATUS_OPEN) : ?>
         <label class="dg-field">
-          <span>Lücken-Filter</span>
+          <span><?= AccountingUiText::e('Lücken-Filter') ?></span>
           <select name="<?= View::escape(VoucherImportReviewService::FILTER_PARAM) ?>">
             <?php foreach ($filterOptions as $opt) : ?>
               <?php
@@ -89,9 +89,9 @@ $filterBase = '/app?page=buchhaltung-belege#dg-belege-import-review';
         </label>
       <?php endif; ?>
       <div class="dg-field dg-field--actions">
-        <button type="submit" class="dg-button dg-button--primary">Filtern</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Filtern') ?></button>
         <?php if ($statusFilter !== VoucherImportReviewService::STATUS_OPEN || $gapFilter !== VoucherImportReviewService::GAP_ANY) : ?>
-          <a class="dg-button" href="<?= View::escape($filterBase) ?>">Offene mit Lücken</a>
+          <a class="dg-button" href="<?= View::escape($filterBase) ?>"><?= AccountingUiText::e('Offene mit Lücken') ?></a>
         <?php endif; ?>
       </div>
     </div>
@@ -108,10 +108,10 @@ $filterBase = '/app?page=buchhaltung-belege#dg-belege-import-review';
     <table class="dg-table dg-table--compact">
       <thead>
         <tr>
-          <th>Bezeichnung</th>
-          <th>Herkunft</th>
-          <th>Datum</th>
-          <th>Lücken</th>
+          <th><?= AccountingUiText::e('Bezeichnung') ?></th>
+          <th><?= AccountingUiText::e('Herkunft') ?></th>
+          <th><?= AccountingUiText::e('Datum') ?></th>
+          <th><?= AccountingUiText::e('Lücken') ?></th>
           <th></th>
         </tr>
       </thead>
@@ -156,38 +156,38 @@ $filterBase = '/app?page=buchhaltung-belege#dg-belege-import-review';
               <td><?= View::escape($dateLabel) ?></td>
               <td>
                 <?php if ($gapLabels === []) : ?>
-                  <span class="dg-badge dg-badge--ok">vollständig</span>
+                  <span class="dg-badge dg-badge--ok"><?= AccountingUiText::e('vollständig') ?></span>
                 <?php else : ?>
                   <?php foreach ($gapLabels as $gapLabel) : ?>
                     <span class="dg-badge dg-badge--pending"><?= View::escape((string) $gapLabel) ?></span>
                   <?php endforeach; ?>
                 <?php endif; ?>
                 <?php if ($reviewStatus === VoucherImportReviewService::STATUS_REVIEWED) : ?>
-                  <span class="dg-badge dg-badge--ok">geprüft</span>
+                  <span class="dg-badge dg-badge--ok"><?= AccountingUiText::e('geprüft') ?></span>
                 <?php elseif ($reviewStatus === VoucherImportReviewService::STATUS_HIDDEN) : ?>
                   <span class="dg-badge">ausgeblendet</span>
                 <?php endif; ?>
               </td>
               <td>
                 <span class="dg-table__actions-group">
-                  <a class="dg-button dg-button--small" href="<?= View::escape($editUrl) ?>">Öffnen</a>
+                  <a class="dg-button dg-button--small" href="<?= View::escape($editUrl) ?>"><?= AccountingUiText::e('Öffnen') ?></a>
                   <?php if ($canEdit && $id > 0) : ?>
                     <?php if ($reviewStatus === VoucherImportReviewService::STATUS_OPEN) : ?>
                       <form class="dg-inline-form" method="post" action="/app?page=buchhaltung-belege">
                         <input type="hidden" name="_csrf" value="<?= View::escape($csrf) ?>">
                         <input type="hidden" name="voucher_id" value="<?= $id ?>">
-                        <button type="submit" name="<?= View::escape(VoucherImportReviewService::ACTION_MARK) ?>" value="1" class="dg-button dg-button--small">Geprüft</button>
+                        <button type="submit" name="<?= View::escape(VoucherImportReviewService::ACTION_MARK) ?>" value="1" class="dg-button dg-button--small"><?= AccountingUiText::e('Geprüft') ?></button>
                       </form>
                       <form class="dg-inline-form" method="post" action="/app?page=buchhaltung-belege">
                         <input type="hidden" name="_csrf" value="<?= View::escape($csrf) ?>">
                         <input type="hidden" name="voucher_id" value="<?= $id ?>">
-                        <button type="submit" name="<?= View::escape(VoucherImportReviewService::ACTION_HIDE) ?>" value="1" class="dg-button dg-button--small">Ausblenden</button>
+                        <button type="submit" name="<?= View::escape(VoucherImportReviewService::ACTION_HIDE) ?>" value="1" class="dg-button dg-button--small"><?= AccountingUiText::e('Ausblenden') ?></button>
                       </form>
                     <?php else : ?>
                       <form class="dg-inline-form" method="post" action="/app?page=buchhaltung-belege">
                         <input type="hidden" name="_csrf" value="<?= View::escape($csrf) ?>">
                         <input type="hidden" name="voucher_id" value="<?= $id ?>">
-                        <button type="submit" name="<?= View::escape(VoucherImportReviewService::ACTION_REOPEN) ?>" value="1" class="dg-button dg-button--small">Wieder anzeigen</button>
+                        <button type="submit" name="<?= View::escape(VoucherImportReviewService::ACTION_REOPEN) ?>" value="1" class="dg-button dg-button--small"><?= AccountingUiText::e('Wieder anzeigen') ?></button>
                       </form>
                     <?php endif; ?>
                   <?php endif; ?>

@@ -24,8 +24,8 @@ $models = is_array($result['models'] ?? null) ? $result['models'] : [];
 
   <header class="dg-page-header">
     <div>
-      <h1 class="dg-page-title">Anschaffungsrechner</h1>
-      <p class="dg-lead">Barkauf, Ratenkauf, Leasing und Miete vergleichen — inkl. vereinfachter USt-, GewSt- und KSt-/ESt-Wirkung aus den Firmendaten.</p>
+      <h1 class="dg-page-title"><?= AccountingUiText::e('Anschaffungsrechner') ?></h1>
+      <p class="dg-lead"><?= AccountingUiText::e('Barkauf, Ratenkauf, Leasing und Miete vergleichen — inkl. vereinfachter USt-, GewSt- und KSt-/ESt-Wirkung aus den Firmendaten.') ?></p>
     </div>
   </header>
 
@@ -41,7 +41,7 @@ $models = is_array($result['models'] ?? null) ? $result['models'] : [];
 
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Gegenstandsbereich (Anlagetyp)</span>
+        <span><?= AccountingUiText::e('Gegenstandsbereich (Anlagetyp)') ?></span>
         <select name="area" id="dg-acq-area">
           <?php
             $areaHints = AfaCatalog::areaHints();
@@ -57,7 +57,7 @@ $models = is_array($result['models'] ?? null) ? $result['models'] : [];
         <small class="dg-field-hint" id="dg-acq-area-hint"><?= View::escape((string) ($areaHints[$input['area'] ?? 'it'] ?? $areaHints['it'] ?? '')) ?></small>
       </label>
       <label class="dg-field">
-        <span>Gerät / Preset</span>
+        <span><?= AccountingUiText::e('Gerät / Preset') ?></span>
         <select name="preset" id="dg-acq-preset">
           <?php foreach ($presets as $p) : ?>
             <option
@@ -73,11 +73,11 @@ $models = is_array($result['models'] ?? null) ? $result['models'] : [];
         <small class="dg-field-hint" id="dg-acq-preset-hint"></small>
       </label>
       <label class="dg-field">
-        <span>Netto (€)</span>
+        <span><?= AccountingUiText::e('Netto (€)') ?></span>
         <input type="number" name="net" id="dg-acq-net" min="0" step="0.01" value="<?= View::escape((string) ($input['net'] ?? '1200')) ?>">
       </label>
       <label class="dg-field">
-        <span>USt-Satz (%)</span>
+        <span><?= AccountingUiText::e('USt-Satz (%)') ?></span>
         <select name="vat_rate">
           <?php foreach ([19.0, 7.0, 0.0] as $vr) : ?>
             <option value="<?= $vr ?>"<?= (float) ($input['vat_rate'] ?? 19) === $vr ? ' selected' : '' ?>><?= number_format($vr, 0) ?> %</option>
@@ -85,54 +85,54 @@ $models = is_array($result['models'] ?? null) ? $result['models'] : [];
         </select>
       </label>
       <label class="dg-field">
-        <span>Nutzungsdauer (Jahre)</span>
+        <span><?= AccountingUiText::e('Nutzungsdauer (Jahre)') ?></span>
         <input type="number" name="useful_life_years" id="dg-acq-life" min="1" max="50" value="<?= View::escape((string) ($input['useful_life_years'] ?? '1')) ?>">
-        <small class="dg-field-hint">Gebäude bis 50 Jahre; IT typisch 1 Jahr.</small>
+        <small class="dg-field-hint"><?= AccountingUiText::e('Gebäude bis 50 Jahre; IT typisch 1 Jahr.') ?></small>
       </label>
       <label class="dg-field">
-        <span>Nicht abziehbarer Anteil (0–1)</span>
+        <span><?= AccountingUiText::e('Nicht abziehbarer Anteil (0–1)') ?></span>
         <input type="number" name="non_deductible_share" min="0" max="1" step="0.05" value="<?= View::escape((string) ($input['non_deductible_share'] ?? '0')) ?>">
-        <small class="dg-field-hint">z. B. Privatanteil Pkw — keine 1%-Regelung.</small>
+        <small class="dg-field-hint"><?= AccountingUiText::e('z. B. Privatanteil Pkw — keine 1%-Regelung.') ?></small>
       </label>
       <label class="dg-field">
-        <span>Anzahlung Ratenkauf (€)</span>
+        <span><?= AccountingUiText::e('Anzahlung Ratenkauf (€)') ?></span>
         <input type="number" name="down_payment" min="0" step="0.01" value="<?= View::escape((string) ($input['down_payment'] ?? '0')) ?>">
       </label>
       <label class="dg-field">
-        <span>Laufzeit (Monate)</span>
+        <span><?= AccountingUiText::e('Laufzeit (Monate)') ?></span>
         <input type="number" name="term_months" min="1" max="120" value="<?= View::escape((string) ($input['term_months'] ?? '36')) ?>">
       </label>
       <label class="dg-field">
-        <span>Zins Ratenkauf p.a. (%)</span>
+        <span><?= AccountingUiText::e('Zins Ratenkauf p.a. (%)') ?></span>
         <input type="number" name="interest_pa" min="0" max="30" step="0.1" value="<?= View::escape((string) ($input['interest_pa'] ?? '6')) ?>">
       </label>
       <label class="dg-field">
-        <span>Leasingrate / Monat (€ brutto)</span>
+        <span><?= AccountingUiText::e('Leasingrate / Monat (€ brutto)') ?></span>
         <input type="number" name="lease_rate" min="0" step="0.01" value="<?= View::escape((string) ($input['lease_rate'] ?? '0')) ?>">
-        <small class="dg-field-hint">0 = Schätzwert aus Netto/Laufzeit.</small>
+        <small class="dg-field-hint"><?= AccountingUiText::e('0 = Schätzwert aus Netto/Laufzeit.') ?></small>
       </label>
       <label class="dg-field">
-        <span>Mietrate / Monat (€ brutto)</span>
+        <span><?= AccountingUiText::e('Mietrate / Monat (€ brutto)') ?></span>
         <input type="number" name="rent_rate" min="0" step="0.01" value="<?= View::escape((string) ($input['rent_rate'] ?? '0')) ?>">
       </label>
       <label class="dg-field">
-        <span>Leasing-Restwert (€)</span>
+        <span><?= AccountingUiText::e('Leasing-Restwert (€)') ?></span>
         <input type="number" name="residual" min="0" step="0.01" value="<?= View::escape((string) ($input['residual'] ?? '0')) ?>">
       </label>
     </div>
 
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button dg-button--primary">Vergleich berechnen</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Vergleich berechnen') ?></button>
     </div>
   </form>
 
   <?php if ($result !== null) : ?>
     <section class="dg-panel" id="dg-acq-results">
-      <h2 class="dg-subsection-title">Vergleichsergebnis</h2>
+      <h2 class="dg-subsection-title"><?= AccountingUiText::e('Vergleichsergebnis') ?></h2>
       <p class="dg-field-hint">Netto <?= $fmt((float) ($meta['net'] ?? 0)) ?> · Brutto <?= $fmt((float) ($meta['gross'] ?? 0)) ?> · Horizont <?= (int) ($meta['horizon_years'] ?? 0) ?> Jahre</p>
     </section>
     <section class="dg-panel">
-      <h2 class="dg-subsection-title">Firmendaten &amp; Steuersätze</h2>
+      <h2 class="dg-subsection-title"><?= AccountingUiText::e('Firmendaten &amp; Steuersätze') ?></h2>
       <p>
         Rechtsform: <strong><?= View::escape((string) ($company['company_type_label'] ?? $meta['company_type'] ?: '—')) ?></strong>
         · Regime: <?= View::escape((string) ($meta['tax_regime_label'] ?? '')) ?>
@@ -233,12 +233,12 @@ $models = is_array($result['models'] ?? null) ? $result['models'] : [];
           </p>
           <?php if (is_array($help)) : ?>
             <details class="dg-acq-help">
-              <summary>Was bedeuten die Zahlen?</summary>
+              <summary><?= AccountingUiText::e('Was bedeuten die Zahlen?') ?></summary>
               <div class="dg-acq-help__body">
                 <?php foreach ($help['paras'] as $para) : ?>
                   <p><?= View::escape((string) $para) ?></p>
                 <?php endforeach; ?>
-                <p class="dg-acq-help__note">Nur Orientierung — keine Steuerberatung. Sätze und Wechselwirkungen sind vereinfacht.</p>
+                <p class="dg-acq-help__note"><?= AccountingUiText::e('Nur Orientierung — keine Steuerberatung. Sätze und Wechselwirkungen sind vereinfacht.') ?></p>
               </div>
             </details>
           <?php else : ?>
@@ -254,12 +254,12 @@ $models = is_array($result['models'] ?? null) ? $result['models'] : [];
     ?>
     <?php if ($yearRows !== []) : ?>
       <section class="dg-panel">
-        <h2 class="dg-subsection-title">Jahresübersicht (Nettobelastung)</h2>
+        <h2 class="dg-subsection-title"><?= AccountingUiText::e('Jahresübersicht (Nettobelastung)') ?></h2>
         <div class="dg-table-wrap">
           <table class="dg-table">
             <thead>
               <tr>
-                <th>Jahr</th>
+                <th><?= AccountingUiText::e('Jahr') ?></th>
                 <?php foreach (['barkauf' => 'Barkauf', 'ratenkauf' => 'Ratenkauf', 'leasing' => 'Leasing', 'miete' => 'Miete'] as $k => $lab) : ?>
                   <th class="dg-table__num"><?= View::escape($lab) ?></th>
                 <?php endforeach; ?>
@@ -277,7 +277,7 @@ $models = is_array($result['models'] ?? null) ? $result['models'] : [];
                 </tr>
               <?php endforeach; ?>
               <tr class="dg-table__total">
-                <td>Summe</td>
+                <td><?= AccountingUiText::e('Summe') ?></td>
                 <?php foreach (['barkauf', 'ratenkauf', 'leasing', 'miete'] as $k) : ?>
                   <td class="dg-table__num"><?= $fmt((float) ($models[$k]['totals']['net_burden'] ?? 0)) ?></td>
                 <?php endforeach; ?>

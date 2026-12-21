@@ -13,11 +13,11 @@ $formError = isset($formError) ? (string) $formError : '';
 <div class="dg-page">
   <header class="dg-page-header">
     <div>
-      <h1 class="dg-page-title">Gutscheine</h1>
-      <p class="dg-lead">Geschenkgutscheine mit Code und Restwert. Auf Rechnungen (Einnahmen) unter den Positionen einlösen.</p>
+      <h1 class="dg-page-title"><?= AccountingUiText::e('Gutscheine') ?></h1>
+      <p class="dg-lead"><?= AccountingUiText::e('Geschenkgutscheine mit Code und Restwert. Auf Rechnungen (Einnahmen) unter den Positionen einlösen.') ?></p>
     </div>
     <p class="dg-form-actions">
-      <a class="dg-button" href="/app?page=buchhaltung-belege">Zu den Belegen</a>
+      <a class="dg-button" href="/app?page=buchhaltung-belege"><?= AccountingUiText::e('Zu den Belegen') ?></a>
     </p>
   </header>
 
@@ -27,56 +27,56 @@ $formError = isset($formError) ? (string) $formError : '';
 
   <section class="dg-form-section">
     <div class="dg-form-section__head">
-      <h2 class="dg-subsection-title">Neuer Gutschein</h2>
+      <h2 class="dg-subsection-title"><?= AccountingUiText::e('Neuer Gutschein') ?></h2>
     </div>
     <form method="post" action="/app?page=buchhaltung-gutscheine" class="dg-form">
       <?= Csrf::field() ?>
       <input type="hidden" name="gift_voucher_create" value="1">
       <div class="dg-form-grid">
         <label class="dg-field">
-          <span>Code</span>
+          <span><?= AccountingUiText::e('Code') ?></span>
           <input name="code" maxlength="64" value="<?= View::escape((string) ($giftForm['code'] ?? '')) ?>" placeholder="leer = automatisch (GS-…)">
         </label>
         <label class="dg-field">
-          <span>Bezeichnung</span>
+          <span><?= AccountingUiText::e('Bezeichnung') ?></span>
           <input name="title" maxlength="191" value="<?= View::escape((string) ($giftForm['title'] ?? 'Geschenkgutschein')) ?>" required>
         </label>
         <label class="dg-field">
-          <span>Nennwert brutto €</span>
+          <span><?= AccountingUiText::e('Nennwert brutto €') ?></span>
           <input name="face_value_gross" inputmode="decimal" value="<?= View::escape((string) ($giftForm['face_value_gross'] ?? '')) ?>" placeholder="50,00" required>
         </label>
         <label class="dg-field">
-          <span>Gültig bis</span>
+          <span><?= AccountingUiText::e('Gültig bis') ?></span>
           <?= View::dateInputDe('valid_until', (string) ($giftForm['valid_until'] ?? '')) ?>
         </label>
         <label class="dg-field dg-field--wide">
-          <span>Notiz</span>
+          <span><?= AccountingUiText::e('Notiz') ?></span>
           <input name="notes" maxlength="500" value="<?= View::escape((string) ($giftForm['notes'] ?? '')) ?>">
         </label>
       </div>
       <p class="dg-form-actions">
-        <button type="submit" class="dg-button dg-button--primary">Gutschein anlegen</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Gutschein anlegen') ?></button>
       </p>
     </form>
   </section>
 
   <section class="dg-form-section">
     <div class="dg-form-section__head">
-      <h2 class="dg-subsection-title">Bestand</h2>
+      <h2 class="dg-subsection-title"><?= AccountingUiText::e('Bestand') ?></h2>
     </div>
     <?php if ($giftVouchers === []) : ?>
-      <p class="dg-muted">Noch keine Gutscheine angelegt.</p>
+      <p class="dg-muted"><?= AccountingUiText::e('Noch keine Gutscheine angelegt.') ?></p>
     <?php else : ?>
       <div class="dg-table-wrap">
         <table class="dg-table">
           <thead>
             <tr>
-              <th>Code</th>
-              <th>Bezeichnung</th>
-              <th>Nennwert</th>
-              <th>Restwert</th>
-              <th>Status</th>
-              <th>Gültig bis</th>
+              <th><?= AccountingUiText::e('Code') ?></th>
+              <th><?= AccountingUiText::e('Bezeichnung') ?></th>
+              <th><?= AccountingUiText::e('Nennwert') ?></th>
+              <th><?= AccountingUiText::e('Restwert') ?></th>
+              <th><?= AccountingUiText::e('Status') ?></th>
+              <th><?= AccountingUiText::e('Gültig bis') ?></th>
             </tr>
           </thead>
           <tbody>

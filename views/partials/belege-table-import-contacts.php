@@ -29,7 +29,7 @@ $reasonLabels = [
 ];
 ?>
 <section class="dg-panel dg-panel--warning dg-mb-4 dg-stack" id="dg-belege-table-import-contacts">
-  <h2 class="dg-subsection-title">Kontakt prüfen</h2>
+  <h2 class="dg-subsection-title"><?= AccountingUiText::e('Kontakt prüfen') ?></h2>
   <p class="dg-muted">
     Für diese Zeilen fehlt ein eindeutiger Kontakt oder es gibt nur einen Namensvorschlag.
     Kontakt zuordnen, später ohne Kontakt fortfahren oder Zeile überspringen — kein stilles Anlegen.
@@ -41,12 +41,12 @@ $reasonLabels = [
       <table class="dg-table dg-table--compact">
         <thead>
           <tr>
-            <th>Zeile</th>
-            <th>Grund</th>
-            <th>Beleg</th>
-            <th>Name in Datei</th>
-            <th>Vorschlag / Kontakt-Nr.</th>
-            <th>Aktion</th>
+            <th><?= AccountingUiText::e('Zeile') ?></th>
+            <th><?= AccountingUiText::e('Grund') ?></th>
+            <th><?= AccountingUiText::e('Beleg') ?></th>
+            <th><?= AccountingUiText::e('Name in Datei') ?></th>
+            <th><?= AccountingUiText::e('Vorschlag / Kontakt-Nr.') ?></th>
+            <th><?= AccountingUiText::e('Aktion') ?></th>
           </tr>
         </thead>
         <tbody>
@@ -81,7 +81,7 @@ $reasonLabels = [
                   <label class="dg-field">
                     <span class="dg-visually-hidden">Vorschlag Zeile <?= $line ?></span>
                     <select name="contact_row[<?= $line ?>][match_contact_id]" class="dg-input dg-input--mid">
-                      <option value="">— Vorschlag wählen —</option>
+                      <option value=""><?= AccountingUiText::e('— Vorschlag wählen —') ?></option>
                       <?php foreach ($candidates as $cand) : ?>
                         <?php
                           $cid = (int) ($cand['id'] ?? 0);
@@ -108,7 +108,7 @@ $reasonLabels = [
                     min="1"
                     step="1"
                     class="dg-input dg-input--sm"
-                    placeholder="Kontakt-Nr."
+                    placeholder="<?= AccountingUiText::e('Kontakt-Nr.') ?>"
                     autocomplete="off"
                   >
                 </label>
@@ -117,10 +117,10 @@ $reasonLabels = [
                 <label class="dg-field">
                   <span class="dg-visually-hidden">Aktion Zeile <?= $line ?></span>
                   <select name="contact_row[<?= $line ?>][action]">
-                    <option value="">— bitte wählen —</option>
-                    <option value="assign">Kontakt zuordnen</option>
-                    <option value="later">Später (ohne Kontakt)</option>
-                    <option value="skip">Zeile überspringen</option>
+                    <option value=""><?= AccountingUiText::e('— bitte wählen —') ?></option>
+                    <option value="assign"><?= AccountingUiText::e('Kontakt zuordnen') ?></option>
+                    <option value="later"><?= AccountingUiText::e('Später (ohne Kontakt)') ?></option>
+                    <option value="skip"><?= AccountingUiText::e('Zeile überspringen') ?></option>
                   </select>
                 </label>
               </td>
@@ -130,7 +130,7 @@ $reasonLabels = [
       </table>
     </div>
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button dg-button--primary">Kontaktentscheidungen übernehmen</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Kontaktentscheidungen übernehmen') ?></button>
     </div>
   </form>
 </section>

@@ -44,13 +44,13 @@ $renderItem = static function (array $t) use ($openId, $csrf, $canEdit, $formatD
       <div class="dg-transfer__body">
         <div class="dg-transfer__details">
           <dl class="dg-transfer__dl">
-            <dt>Empfänger</dt><dd><?= View::escape((string) ($t['recipient_name'] ?? '')) ?: '—' ?></dd>
+            <dt><?= AccountingUiText::e('Empfänger') ?></dt><dd><?= View::escape((string) ($t['recipient_name'] ?? '')) ?: '—' ?></dd>
             <dt>IBAN</dt><dd><?= trim((string) ($t['iban_display'] ?? '')) !== '' ? View::keep((string) $t['iban_display']) : '<span class="dg-muted">fehlt</span>' ?></dd>
             <dt>BIC</dt><dd><?= View::escape((string) ($t['recipient_bic'] ?? '')) ?: '<span class="dg-muted">—</span>' ?></dd>
-            <dt>Betrag</dt><dd><strong><?= View::escape((string) ($t['amount_display'] ?? '')) ?></strong></dd>
-            <dt>Verwendungszweck</dt><dd><?= View::escape((string) ($t['purpose'] ?? '')) ?: '—' ?></dd>
+            <dt><?= AccountingUiText::e('Betrag') ?></dt><dd><strong><?= View::escape((string) ($t['amount_display'] ?? '')) ?></strong></dd>
+            <dt><?= AccountingUiText::e('Verwendungszweck') ?></dt><dd><?= View::escape((string) ($t['purpose'] ?? '')) ?: '—' ?></dd>
             <?php if (($t['executed_at'] ?? null)) : ?>
-              <dt>Ausgeführt am</dt><dd><?= View::escape($formatDate((string) $t['executed_at'])) ?></dd>
+              <dt><?= AccountingUiText::e('Ausgeführt am') ?></dt><dd><?= View::escape($formatDate((string) $t['executed_at'])) ?></dd>
             <?php endif; ?>
           </dl>
 
@@ -60,22 +60,22 @@ $renderItem = static function (array $t) use ($openId, $csrf, $canEdit, $formatD
                 <form method="post" action="/app?page=buchhaltung-ueberweisungen">
                   <input type="hidden" name="_csrf" value="<?= View::escape($csrf) ?>">
                   <input type="hidden" name="transfer_id" value="<?= $id ?>">
-                  <button type="submit" name="transfer_mark_executed" value="1" class="dg-button dg-button--primary dg-button--small">Als ausgeführt markieren</button>
+                  <button type="submit" name="transfer_mark_executed" value="1" class="dg-button dg-button--primary dg-button--small"><?= AccountingUiText::e('Als ausgeführt markieren') ?></button>
                 </form>
               <?php else : ?>
                 <form method="post" action="/app?page=buchhaltung-ueberweisungen">
                   <input type="hidden" name="_csrf" value="<?= View::escape($csrf) ?>">
                   <input type="hidden" name="transfer_id" value="<?= $id ?>">
-                  <button type="submit" name="transfer_mark_prepared" value="1" class="dg-button dg-button--small">Zurück auf „vorbereitet“</button>
+                  <button type="submit" name="transfer_mark_prepared" value="1" class="dg-button dg-button--small"><?= AccountingUiText::e('Zurück auf „vorbereitet“') ?></button>
                 </form>
               <?php endif; ?>
               <?php if (($t['voucher_id'] ?? 0)) : ?>
-                <a class="dg-button dg-button--small" href="/app?page=buchhaltung-beleg-form&action=edit&id=<?= (int) $t['voucher_id'] ?>">Beleg öffnen</a>
+                <a class="dg-button dg-button--small" href="/app?page=buchhaltung-beleg-form&action=edit&id=<?= (int) $t['voucher_id'] ?>"><?= AccountingUiText::e('Beleg öffnen') ?></a>
               <?php endif; ?>
-              <form method="post" action="/app?page=buchhaltung-ueberweisungen" onsubmit="return confirm('Diese Überweisung wirklich löschen?');">
+              <form method="post" action="/app?page=buchhaltung-ueberweisungen" onsubmit="return confirm(<?= json_encode(AccountingUiText::shown('Diese Überweisung wirklich löschen?'), JSON_UNESCAPED_UNICODE) ?>);">
                 <input type="hidden" name="_csrf" value="<?= View::escape($csrf) ?>">
                 <input type="hidden" name="transfer_id" value="<?= $id ?>">
-                <button type="submit" name="transfer_delete" value="1" class="dg-button dg-button--danger dg-button--small">Löschen</button>
+                <button type="submit" name="transfer_delete" value="1" class="dg-button dg-button--danger dg-button--small"><?= AccountingUiText::e('Löschen') ?></button>
               </form>
             <?php endif; ?>
           </div>
@@ -90,11 +90,11 @@ $renderItem = static function (array $t) use ($openId, $csrf, $canEdit, $formatD
                  data-bic="<?= View::escape((string) ($t['recipient_bic'] ?? '')) ?>"
                  data-amount="<?= View::escape((string) ($t['amount_display'] ?? '')) ?>"
                  data-purpose="<?= View::escape((string) ($t['purpose'] ?? '')) ?>"
-                 aria-label="GiroCode / QR-Code"></div>
-            <p class="dg-muted dg-transfer__qrhint">GiroCode — in der Banking-App scannen.</p>
+                 aria-label="<?= AccountingUiText::e('GiroCode / QR-Code') ?>"></div>
+            <p class="dg-muted dg-transfer__qrhint"><?= AccountingUiText::e('GiroCode — in der Banking-App scannen.') ?></p>
             <div class="dg-transfer__qractions">
-              <a class="dg-button dg-button--small" data-qr-download download="ueberweisung-<?= $id ?>.png">QR als PNG</a>
-              <button type="button" class="dg-button dg-button--small" data-transfer-print="<?= $id ?>">Fotovorlage drucken</button>
+              <a class="dg-button dg-button--small" data-qr-download download="ueberweisung-<?= $id ?>.png"><?= AccountingUiText::e('QR als PNG') ?></a>
+              <button type="button" class="dg-button dg-button--small" data-transfer-print="<?= $id ?>"><?= AccountingUiText::e('Fotovorlage drucken') ?></button>
             </div>
           <?php else : ?>
             <div class="dg-flash dg-flash--warning dg-transfer__qrwarn">
@@ -112,22 +112,22 @@ $renderItem = static function (array $t) use ($openId, $csrf, $canEdit, $formatD
 
   <header class="dg-page-header">
     <div>
-      <h1 class="dg-page-title">Überweisungen</h1>
-      <p class="dg-lead">Vorbereitete Überweisungen mit QR-Code (GiroCode) und Fotovorlage. Überweisungen entstehen aus offenen Lieferantenbelegen über „Überweisung vorbereiten“.</p>
+      <h1 class="dg-page-title"><?= AccountingUiText::e('Überweisungen') ?></h1>
+      <p class="dg-lead"><?= AccountingUiText::e('Vorbereitete Überweisungen mit QR-Code (GiroCode) und Fotovorlage. Überweisungen entstehen aus offenen Lieferantenbelegen über „Überweisung vorbereiten“.') ?></p>
     </div>
   </header>
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
       Datenbank nicht verbunden. Überweisungen können erst nach Konfiguration unter
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a> genutzt werden.
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= AccountingUiText::e('Einstellungen → Datenbank') ?></a> genutzt werden.
     </div>
   <?php endif; ?>
 
   <section class="dg-panel dg-transfer-section">
-    <h2 class="dg-subsection-title">Vorbereitet <span class="dg-count">(<?= count($transfersPrepared) ?>)</span></h2>
+    <h2 class="dg-subsection-title"><?= AccountingUiText::e('Vorbereitet') ?> <span class="dg-count">(<?= count($transfersPrepared) ?>)</span></h2>
     <?php if ($transfersPrepared === []) : ?>
-      <p class="dg-muted">Keine vorbereiteten Überweisungen. Öffnen Sie einen offenen Lieferantenbeleg und klicken Sie auf „Überweisung vorbereiten“.</p>
+      <p class="dg-muted"><?= AccountingUiText::e('Keine vorbereiteten Überweisungen. Öffnen Sie einen offenen Lieferantenbeleg und klicken Sie auf „Überweisung vorbereiten“.') ?></p>
     <?php else : ?>
       <div class="dg-transfer-list">
         <?php foreach ($transfersPrepared as $t) : $renderItem($t); endforeach; ?>
@@ -136,9 +136,9 @@ $renderItem = static function (array $t) use ($openId, $csrf, $canEdit, $formatD
   </section>
 
   <section class="dg-panel dg-transfer-section">
-    <h2 class="dg-subsection-title">Ausgeführt <span class="dg-count">(<?= count($transfersExecuted) ?>)</span></h2>
+    <h2 class="dg-subsection-title"><?= AccountingUiText::e('Ausgeführt') ?> <span class="dg-count">(<?= count($transfersExecuted) ?>)</span></h2>
     <?php if ($transfersExecuted === []) : ?>
-      <p class="dg-muted">Noch keine ausgeführten Überweisungen.</p>
+      <p class="dg-muted"><?= AccountingUiText::e('Noch keine ausgeführten Überweisungen.') ?></p>
     <?php else : ?>
       <div class="dg-transfer-list">
         <?php foreach ($transfersExecuted as $t) : $renderItem($t); endforeach; ?>

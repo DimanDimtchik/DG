@@ -17,11 +17,11 @@ $printUrl = $period->appendToUrl('/app?page=buchhaltung-susa&download=print');
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">SuSa</h1>
+      <h1 class="dg-page-title"><?= AccountingUiText::e('SuSa') ?></h1>
       <p class="dg-lead">Summen- und Saldenliste — <?= View::escape((string) ($report['period_label'] ?? '')) ?></p>
     </div>
     <div class="dg-page-header__actions">
-      <a class="dg-button" href="<?= View::escape($printUrl) ?>" target="_blank" rel="noopener">Drucken / PDF</a>
+      <a class="dg-button" href="<?= View::escape($printUrl) ?>" target="_blank" rel="noopener"><?= AccountingUiText::e('Drucken / PDF') ?></a>
     </div>
   </header>
 
@@ -33,7 +33,7 @@ $printUrl = $period->appendToUrl('/app?page=buchhaltung-susa&download=print');
         'years' => $years,
     ]); ?>
     <div class="dg-field dg-field--actions">
-      <button type="submit" class="dg-button dg-button--primary">Anzeigen</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Anzeigen') ?></button>
     </div>
   </form>
 
@@ -42,12 +42,12 @@ $printUrl = $period->appendToUrl('/app?page=buchhaltung-susa&download=print');
       <table class="dg-table">
         <thead>
           <tr>
-            <th>Konto</th>
-            <th>Bezeichnung</th>
-            <th class="dg-table__num">Anfang</th>
-            <th class="dg-table__num">Soll</th>
-            <th class="dg-table__num">Haben</th>
-            <th class="dg-table__num">Saldo</th>
+            <th><?= AccountingUiText::e('Konto') ?></th>
+            <th><?= AccountingUiText::e('Bezeichnung') ?></th>
+            <th class="dg-table__num"><?= AccountingUiText::e('Anfang') ?></th>
+            <th class="dg-table__num"><?= AccountingUiText::e('Soll') ?></th>
+            <th class="dg-table__num"><?= AccountingUiText::e('Haben') ?></th>
+            <th class="dg-table__num"><?= AccountingUiText::e('Saldo') ?></th>
           </tr>
         </thead>
         <tbody>

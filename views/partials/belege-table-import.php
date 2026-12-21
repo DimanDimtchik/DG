@@ -49,7 +49,7 @@ $attentionSummary = $hasStaging
 $openTotal = (int) ($attentionSummary['open_total'] ?? ($pflichtGapCount + $conflictCount + $contactReviewCount));
 ?>
 <section class="dg-panel" id="dg-belege-table-import">
-  <h2>Belege aus Tabelle importieren</h2>
+  <h2><?= AccountingUiText::e('Belege aus Tabelle importieren') ?></h2>
   <p class="dg-muted">
     CSV oder Excel mit offenen Rechnungen (z. B. Lexoffice oder sevDesk).
     Die Datei wird zuerst geprüft — Entwürfe entstehen erst nach den Prüflisten, ohne automatische Buchung und ohne neuen Kontakt.
@@ -60,7 +60,7 @@ $openTotal = (int) ($attentionSummary['open_total'] ?? ($pflichtGapCount + $conf
     <input type="hidden" name="crm_voucher_table_import" value="1">
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>CSV- oder Excel-Datei</span>
+        <span><?= AccountingUiText::e('CSV- oder Excel-Datei') ?></span>
         <input
           type="file"
           name="voucher_table_file"
@@ -79,14 +79,14 @@ $openTotal = (int) ($attentionSummary['open_total'] ?? ($pflichtGapCount + $conf
       Nur nötig, wenn der Export keine Status-Spalte hat. Bezahlt und storniert werden sonst ausgefiltert.
     </p>
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button dg-button--primary">Tabelle prüfen</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Tabelle prüfen') ?></button>
     </div>
   </form>
 
   <?php if ($hasStaging) : ?>
     <div class="dg-stack dg-mt-4">
       <section class="dg-panel dg-panel--notice">
-        <h3 class="dg-subsection-title">Tabelle noch in Prüfung</h3>
+        <h3 class="dg-subsection-title"><?= AccountingUiText::e('Tabelle noch in Prüfung') ?></h3>
         <p class="dg-muted">
           <?php if ($filename !== '') : ?>
             Datei <?= View::escape($filename) ?>:
@@ -134,7 +134,7 @@ $openTotal = (int) ($attentionSummary['open_total'] ?? ($pflichtGapCount + $conf
       </section>
 
       <section class="dg-panel" id="dg-belege-table-import-attachments">
-        <h3 class="dg-subsection-title">PDF-Anhänge zuordnen (optional)</h3>
+        <h3 class="dg-subsection-title"><?= AccountingUiText::e('PDF-Anhänge zuordnen (optional)') ?></h3>
         <p class="dg-muted">
           Einzeldateien oder ZIP. Der Dateiname muss die Belegnummer enthalten — dann hängt der Anhang am späteren Entwurf.
           Ohne Treffer bleibt ein Hinweis in der Prüfung; der Tabellenimport funktioniert auch ohne Anhänge.
@@ -144,7 +144,7 @@ $openTotal = (int) ($attentionSummary['open_total'] ?? ($pflichtGapCount + $conf
           <input type="hidden" name="crm_voucher_table_import_attachments" value="1">
           <div class="dg-form-grid">
             <label class="dg-field">
-              <span>Anhänge (PDF, Bild, XML oder ZIP)</span>
+              <span><?= AccountingUiText::e('Anhänge (PDF, Bild, XML oder ZIP)') ?></span>
               <input
                 type="file"
                 name="voucher_table_attachments[]"
@@ -155,7 +155,7 @@ $openTotal = (int) ($attentionSummary['open_total'] ?? ($pflichtGapCount + $conf
             </label>
           </div>
           <div class="dg-form-actions">
-            <button type="submit" class="dg-button dg-button--secondary">Anhänge zuordnen</button>
+            <button type="submit" class="dg-button dg-button--secondary"><?= AccountingUiText::e('Anhänge zuordnen') ?></button>
           </div>
         </form>
       </section>
@@ -184,15 +184,15 @@ $openTotal = (int) ($attentionSummary['open_total'] ?? ($pflichtGapCount + $conf
           && $contactReviewCount === 0
           && $skippedReviewCount === 0
       ) : ?>
-        <p class="dg-muted">Keine offenen Prüflisten — freigegebene Zeilen werden als Entwürfe gespeichert (ohne Buchung).</p>
+        <p class="dg-muted"><?= AccountingUiText::e('Keine offenen Prüflisten — freigegebene Zeilen werden als Entwürfe gespeichert (ohne Buchung).') ?></p>
       <?php elseif ($pflichtGapCount === 0 && $conflictCount === 0 && $contactReviewCount === 0) : ?>
-        <p class="dg-muted">Übersprungene Zeilen sind sichtbar. Freigegebene Zeilen werden als Entwürfe gespeichert, sobald keine Pflichtprüfungen mehr offen sind.</p>
+        <p class="dg-muted"><?= AccountingUiText::e('Übersprungene Zeilen sind sichtbar. Freigegebene Zeilen werden als Entwürfe gespeichert, sobald keine Pflichtprüfungen mehr offen sind.') ?></p>
       <?php endif; ?>
       <form class="dg-form" method="post" action="/app?page=buchhaltung-belege">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="crm_voucher_table_import_discard" value="1">
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--secondary">Prüfung verwerfen</button>
+          <button type="submit" class="dg-button dg-button--secondary"><?= AccountingUiText::e('Prüfung verwerfen') ?></button>
         </div>
       </form>
     </div>

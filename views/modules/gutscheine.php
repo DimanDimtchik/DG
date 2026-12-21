@@ -91,7 +91,7 @@ CrmAppScreen::make(
                 <th<?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
                   <a class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
                      href="<?= View::escape($giftTableSort->columnUrl($key, ['paged' => null])) ?>"
-                     title="Sortierung umschalten"><?= View::escape($label) ?></a>
+                     title="<?= AccountingUiText::e('Sortierung umschalten') ?>"><?= AccountingUiText::e($label) ?></a>
                 </th>
               <?php endforeach; ?>
               <th></th>
@@ -99,7 +99,7 @@ CrmAppScreen::make(
           </thead>
           <tbody>
             <?php if ($rows === []) : ?>
-              <tr><td colspan="7" class="dg-table__empty">Noch keine Gutscheine.</td></tr>
+              <tr><td colspan="7" class="dg-table__empty"><?= AccountingUiText::e('Noch keine Gutscheine.') ?></td></tr>
             <?php else : ?>
               <?php foreach ($rows as $row) : ?>
                 <?php
@@ -120,8 +120,8 @@ CrmAppScreen::make(
                   <td><?= View::escape(View::formatDateDeLabel((string) ($row['valid_until'] ?? ''))) ?></td>
                   <td class="dg-table__actions">
                     <div class="dg-table__actions-group">
-                      <a class="dg-button dg-button--small" href="/app?page=gutscheine-form&amp;action=view&amp;id=<?= $gid ?>">Anzeigen</a>
-                      <a class="dg-button dg-button--small dg-button--ghost" href="/app?page=website-gutschein-flyer&amp;id=<?= $gid ?>">Flyer</a>
+                      <a class="dg-button dg-button--small" href="/app?page=gutscheine-form&amp;action=view&amp;id=<?= $gid ?>"><?= AccountingUiText::e('Anzeigen') ?></a>
+                      <a class="dg-button dg-button--small dg-button--ghost" href="/app?page=website-gutschein-flyer&amp;id=<?= $gid ?>"><?= AccountingUiText::e('Flyer') ?></a>
                     </div>
                   </td>
                 </tr>

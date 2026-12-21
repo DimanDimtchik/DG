@@ -17,11 +17,11 @@ $printUrl = $period->appendToUrl('/app?page=buchhaltung-bwa&download=print');
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">BWA</h1>
+      <h1 class="dg-page-title"><?= AccountingUiText::e('BWA') ?></h1>
       <p class="dg-lead">Betriebswirtschaftliche Auswertung — <?= View::escape((string) ($report['period_label'] ?? '')) ?></p>
     </div>
     <div class="dg-page-header__actions">
-      <a class="dg-button" href="<?= View::escape($printUrl) ?>" target="_blank" rel="noopener">Drucken / PDF</a>
+      <a class="dg-button" href="<?= View::escape($printUrl) ?>" target="_blank" rel="noopener"><?= AccountingUiText::e('Drucken / PDF') ?></a>
     </div>
   </header>
 
@@ -33,14 +33,14 @@ $printUrl = $period->appendToUrl('/app?page=buchhaltung-bwa&download=print');
         'years' => $years,
     ]); ?>
     <div class="dg-field dg-field--actions">
-      <button type="submit" class="dg-button dg-button--primary">Anzeigen</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Anzeigen') ?></button>
     </div>
   </form>
 
   <section class="dg-panel">
     <div class="dg-table-wrap">
     <table class="dg-table">
-      <thead><tr><th>Position</th><th class="dg-table__num">Betrag</th></tr></thead>
+      <thead><tr><th><?= AccountingUiText::e('Position') ?></th><th class="dg-table__num"><?= AccountingUiText::e('Betrag') ?></th></tr></thead>
       <tbody>
         <?php foreach ($report['lines'] ?? [] as $line) : ?>
           <tr<?= ($line['key'] ?? '') === 'result' ? ' class="dg-table__total"' : '' ?>>

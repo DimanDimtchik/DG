@@ -15,27 +15,27 @@ $configured = DatevExportSettings::isConfigured();
   <?php View::render('partials/flash', compact('flash')); ?>
 
   <header class="dg-page-header">
-    <h1 class="dg-page-title">DATEV-Export</h1>
-    <p class="dg-lead">Buchungsstapel im EXTF-Format (700/21) für den Steuerberater.</p>
+    <h1 class="dg-page-title"><?= AccountingUiText::e('DATEV-Export') ?></h1>
+    <p class="dg-lead"><?= AccountingUiText::e('Buchungsstapel im EXTF-Format (700/21) für den Steuerberater.') ?></p>
   </header>
 
   <?php if (!$dbConnected) : ?>
-    <div class="dg-flash dg-flash--warning">Datenbank nicht verbunden.</div>
+    <div class="dg-flash dg-flash--warning"><?= AccountingUiText::e('Datenbank nicht verbunden.') ?></div>
   <?php endif; ?>
 
   <?php if (!$configured) : ?>
     <div class="dg-flash dg-flash--warning">
       Berater- und Mandantennummer fehlen.
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('chart-of-accounts')) ?>">In den Einstellungen pflegen</a>
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('chart-of-accounts')) ?>"><?= AccountingUiText::e('In den Einstellungen pflegen') ?></a>
     </div>
   <?php endif; ?>
 
   <section class="dg-panel">
-    <h2 class="dg-subsection-title">Buchungsstapel exportieren</h2>
+    <h2 class="dg-subsection-title"><?= AccountingUiText::e('Buchungsstapel exportieren') ?></h2>
     <form class="dg-form-grid dg-form-grid--compact" method="get" action="/app">
       <input type="hidden" name="page" value="buchhaltung-datev-export">
       <label class="dg-field">
-        <span>Geschäftsjahr</span>
+        <span><?= AccountingUiText::e('Geschäftsjahr') ?></span>
         <select name="year">
           <?php foreach ($years as $y) : ?>
             <option value="<?= (int) $y ?>"<?= $year === (int) $y ? ' selected' : '' ?>><?= (int) $y ?></option>

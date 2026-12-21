@@ -43,11 +43,11 @@ $csrf = Csrf::token();
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Kassenbuch</h1>
+      <h1 class="dg-page-title"><?= AccountingUiText::e('Kassenbuch') ?></h1>
       <p class="dg-lead">Bar-Ein- und Ausgänge · <?= View::escape($period->label) ?></p>
     </div>
     <div class="dg-page-header__actions">
-      <a class="dg-button" href="<?= View::escape($printUrl) ?>" target="_blank" rel="noopener">Drucken / PDF</a>
+      <a class="dg-button" href="<?= View::escape($printUrl) ?>" target="_blank" rel="noopener"><?= AccountingUiText::e('Drucken / PDF') ?></a>
     </div>
   </header>
 
@@ -56,13 +56,13 @@ $csrf = Csrf::token();
     Kassenbuch-Bestand — nicht die Summen der Ladenkasse. Baranteile aus Registerkassen-Bons erscheinen
     hier als Einzahlungen; alle Zahlarten der Ladenkasse stehen im Bon-Journal.
     <span class="dg-btn-row">
-      <a class="dg-button dg-button--small" href="/app?page=registerkasse-journal">Zum Bon-Journal</a>
-      <a class="dg-button dg-button--small" href="/app?page=registerkasse-tagesabschluss">Zum Register-Tagesabschluss</a>
+      <a class="dg-button dg-button--small" href="/app?page=registerkasse-journal"><?= AccountingUiText::e('Zum Bon-Journal') ?></a>
+      <a class="dg-button dg-button--small" href="/app?page=registerkasse-tagesabschluss"><?= AccountingUiText::e('Zum Register-Tagesabschluss') ?></a>
     </span>
   </div>
 
   <?php if (!$dbConnected) : ?>
-    <div class="dg-flash dg-flash--warning">Datenbank nicht verbunden.</div>
+    <div class="dg-flash dg-flash--warning"><?= AccountingUiText::e('Datenbank nicht verbunden.') ?></div>
   <?php endif; ?>
 
   <form class="dg-panel dg-ledger-filters" method="get" action="/app">
@@ -73,7 +73,7 @@ $csrf = Csrf::token();
         'years' => $years,
     ]); ?>
     <div class="dg-field dg-field--actions">
-      <button type="submit" class="dg-button dg-button--primary">Anzeigen</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Anzeigen') ?></button>
     </div>
   </form>
 
@@ -83,13 +83,13 @@ $csrf = Csrf::token();
       &middot;
       <strong>Aus:</strong> <?= $fmt((float) ($totals['out'] ?? 0)) ?> €
       &middot;
-      <strong>Saldo (Zeitraum):</strong> <?= $fmt((float) ($totals['balance'] ?? 0)) ?> €
+      <strong><?= AccountingUiText::e('Saldo (Zeitraum):') ?></strong> <?= $fmt((float) ($totals['balance'] ?? 0)) ?> €
     </p>
   </div>
 
   <?php if ($canEdit && $dbConnected) : ?>
   <section class="dg-panel">
-    <h2 class="dg-subsection-title">Tagesabschluss</h2>
+    <h2 class="dg-subsection-title"><?= AccountingUiText::e('Tagesabschluss') ?></h2>
     <p class="dg-field-hint">
       Der Soll-Bestand kommt aus dem Kassenbuch (Anfangsbestand + Ein − Aus an diesem Tag) und ist nicht änderbar.
       Den gezählten Bestand tragen Sie nach dem Nachzählen ein — die Differenz wird gespeichert.
@@ -100,7 +100,7 @@ $csrf = Csrf::token();
       <input type="hidden" name="cash_day_close" value="1">
       <input type="hidden" name="year" value="<?= (int) $year ?>">
       <label class="dg-field">
-        <span>Datum</span>
+        <span><?= AccountingUiText::e('Datum') ?></span>
         <?= View::dateInputDe('closing_date', $closeDate, [
             'id' => 'dg-cash-closing-date',
             'required' => true,
@@ -108,19 +108,19 @@ $csrf = Csrf::token();
         <input type="hidden" id="dg-cash-closing-date-base" value="<?= View::escape($period->appendToUrl('/app?page=buchhaltung-kassenbuch') . '&close_date=') ?>">
       </label>
       <label class="dg-field">
-        <span>Soll-Bestand</span>
-        <input type="text" value="<?= View::escape($fmt((float) ($daySummary['expected'] ?? 0))) ?> €" readonly title="Berechnet aus Kassenbuch — nicht änderbar">
+        <span><?= AccountingUiText::e('Soll-Bestand') ?></span>
+        <input type="text" value="<?= View::escape($fmt((float) ($daySummary['expected'] ?? 0))) ?> €" readonly title="<?= AccountingUiText::e('Berechnet aus Kassenbuch — nicht änderbar') ?>">
       </label>
       <label class="dg-field">
-        <span>Gezählter Bestand</span>
+        <span><?= AccountingUiText::e('Gezählter Bestand') ?></span>
         <input type="number" name="counted_balance" step="0.01" min="0" required>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Notiz</span>
-        <input type="text" name="closing_note" maxlength="500" placeholder="Optional">
+        <span><?= AccountingUiText::e('Notiz') ?></span>
+        <input type="text" name="closing_note" maxlength="500" placeholder="<?= AccountingUiText::e('Optional') ?>">
       </label>
       <div class="dg-field dg-field--actions">
-        <button type="submit" class="dg-button dg-button--primary">Tag abschließen</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Tag abschließen') ?></button>
       </div>
     </form>
     <script>
@@ -138,7 +138,7 @@ $csrf = Csrf::token();
     <?php if ($closings !== []) : ?>
       <div class="dg-table-wrap dg-mt-4">
       <table class="dg-table">
-        <thead><tr><th>Datum</th><th class="dg-table__num">Soll</th><th class="dg-table__num">Ist</th><th class="dg-table__num">Differenz</th><th>Notiz</th></tr></thead>
+        <thead><tr><th><?= AccountingUiText::e('Datum') ?></th><th class="dg-table__num"><?= AccountingUiText::e('Soll') ?></th><th class="dg-table__num"><?= AccountingUiText::e('Ist') ?></th><th class="dg-table__num"><?= AccountingUiText::e('Differenz') ?></th><th><?= AccountingUiText::e('Notiz') ?></th></tr></thead>
         <tbody>
           <?php foreach ($closings as $closing) : ?>
             <tr>
@@ -172,11 +172,11 @@ $csrf = Csrf::token();
         <table class="dg-table">
           <thead>
             <tr>
-              <th>Datum</th>
-              <th>Art</th>
-              <th>Konto</th>
-              <th>Text</th>
-              <th class="dg-table__num">Betrag</th>
+              <th><?= AccountingUiText::e('Datum') ?></th>
+              <th><?= AccountingUiText::e('Art') ?></th>
+              <th><?= AccountingUiText::e('Konto') ?></th>
+              <th><?= AccountingUiText::e('Text') ?></th>
+              <th class="dg-table__num"><?= AccountingUiText::e('Betrag') ?></th>
               <th>TSE</th>
               <th></th>
             </tr>
@@ -191,7 +191,7 @@ $csrf = Csrf::token();
                 <td class="dg-table__num"><?= View::escape((string) ($entry['amount_display'] ?? '')) ?></td>
                 <td>
                   <?php if (!empty($entry['tse_signed'])) : ?>
-                    <span class="dg-badge dg-badge--ok">Signiert</span>
+                    <span class="dg-badge dg-badge--ok"><?= AccountingUiText::e('Signiert') ?></span>
                   <?php else : ?>
                     <span class="dg-muted">—</span>
                   <?php endif; ?>
@@ -199,7 +199,7 @@ $csrf = Csrf::token();
                 <td>
                   <?php if (!empty($entry['voucher_id'])) : ?>
                     <span class="dg-table__actions-group">
-                      <a class="dg-button dg-button--small" href="/app?page=buchhaltung-beleg-form&action=edit&id=<?= (int) $entry['voucher_id'] ?>">Beleg</a>
+                      <a class="dg-button dg-button--small" href="/app?page=buchhaltung-beleg-form&action=edit&id=<?= (int) $entry['voucher_id'] ?>"><?= AccountingUiText::e('Beleg') ?></a>
                     </span>
                   <?php endif; ?>
                 </td>

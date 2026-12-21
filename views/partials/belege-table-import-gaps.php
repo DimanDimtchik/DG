@@ -28,7 +28,7 @@ $gapLabels = [
 ];
 ?>
 <section class="dg-panel dg-panel--warning dg-mb-4 dg-stack" id="dg-belege-table-import-gaps">
-  <h2 class="dg-subsection-title">Pflichtfelder nachtragen</h2>
+  <h2 class="dg-subsection-title"><?= AccountingUiText::e('Pflichtfelder nachtragen') ?></h2>
   <p class="dg-muted">
     In diesen Zeilen fehlen Belegnummer, Datum, Betrag oder Belegart.
     Werte nachtragen und speichern — oder die Zeile überspringen. Noch keine Entwürfe.
@@ -40,14 +40,14 @@ $gapLabels = [
       <table class="dg-table dg-table--compact">
         <thead>
           <tr>
-            <th>Zeile</th>
-            <th>Fehlt</th>
-            <th>Belegnummer</th>
-            <th>Datum</th>
-            <th>Betrag</th>
-            <th>Belegart</th>
-            <th>Kontakt</th>
-            <th>Aktion</th>
+            <th><?= AccountingUiText::e('Zeile') ?></th>
+            <th><?= AccountingUiText::e('Fehlt') ?></th>
+            <th><?= AccountingUiText::e('Belegnummer') ?></th>
+            <th><?= AccountingUiText::e('Datum') ?></th>
+            <th><?= AccountingUiText::e('Betrag') ?></th>
+            <th><?= AccountingUiText::e('Belegart') ?></th>
+            <th><?= AccountingUiText::e('Kontakt') ?></th>
+            <th><?= AccountingUiText::e('Aktion') ?></th>
           </tr>
         </thead>
         <tbody>
@@ -130,9 +130,9 @@ $gapLabels = [
                   <label class="dg-field">
                     <span class="dg-visually-hidden">Belegart Zeile <?= $line ?></span>
                     <select name="gap_row[<?= $line ?>][voucher_type]">
-                      <option value="">— bitte wählen —</option>
-                      <option value="income"<?= $typeVal === 'income' ? ' selected' : '' ?>>Ausgangsrechnung</option>
-                      <option value="expense"<?= $typeVal === 'expense' ? ' selected' : '' ?>>Eingangsrechnung</option>
+                      <option value=""><?= AccountingUiText::e('— bitte wählen —') ?></option>
+                      <option value="income"<?= $typeVal === 'income' ? ' selected' : '' ?>><?= AccountingUiText::e('Ausgangsrechnung') ?></option>
+                      <option value="expense"<?= $typeVal === 'expense' ? ' selected' : '' ?>><?= AccountingUiText::e('Eingangsrechnung') ?></option>
                     </select>
                   </label>
                 <?php else : ?>
@@ -152,9 +152,9 @@ $gapLabels = [
                 <label class="dg-field">
                   <span class="dg-visually-hidden">Aktion Zeile <?= $line ?></span>
                   <select name="gap_row[<?= $line ?>][action]">
-                    <option value="">— bitte wählen —</option>
-                    <option value="save">Korrektur speichern</option>
-                    <option value="skip">Zeile überspringen</option>
+                    <option value=""><?= AccountingUiText::e('— bitte wählen —') ?></option>
+                    <option value="save"><?= AccountingUiText::e('Korrektur speichern') ?></option>
+                    <option value="skip"><?= AccountingUiText::e('Zeile überspringen') ?></option>
                   </select>
                 </label>
               </td>
@@ -164,7 +164,7 @@ $gapLabels = [
       </table>
     </div>
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button dg-button--primary">Pflichtfelder übernehmen</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Pflichtfelder übernehmen') ?></button>
     </div>
   </form>
 </section>

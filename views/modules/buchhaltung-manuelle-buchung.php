@@ -30,49 +30,49 @@ $csrf = Csrf::token();
   <?php View::render('partials/flash', compact('flash')); ?>
 
   <header class="dg-page-header">
-    <h1 class="dg-page-title">Manuelle Buchungen</h1>
-    <p class="dg-lead">Freie Journalbuchungen ohne Beleg — Soll und Haben müssen ausgeglichen sein.</p>
+    <h1 class="dg-page-title"><?= AccountingUiText::e('Manuelle Buchungen') ?></h1>
+    <p class="dg-lead"><?= AccountingUiText::e('Freie Journalbuchungen ohne Beleg — Soll und Haben müssen ausgeglichen sein.') ?></p>
   </header>
 
   <form class="dg-panel dg-ledger-filters" method="get" action="/app">
     <input type="hidden" name="page" value="buchhaltung-manuelle-buchung">
     <label class="dg-field">
-      <span>Geschäftsjahr</span>
+      <span><?= AccountingUiText::e('Geschäftsjahr') ?></span>
       <select name="year">
         <?php foreach ($years as $y) : ?>
           <option value="<?= (int) $y ?>"<?= $year === (int) $y ? ' selected' : '' ?>><?= (int) $y ?></option>
         <?php endforeach; ?>
       </select>
     </label>
-    <button type="submit" class="dg-button">Anzeigen</button>
+    <button type="submit" class="dg-button"><?= AccountingUiText::e('Anzeigen') ?></button>
   </form>
 
   <?php if ($canEdit && $dbConnected) : ?>
   <section class="dg-panel">
-    <h2 class="dg-subsection-title">Neue Buchung</h2>
+    <h2 class="dg-subsection-title"><?= AccountingUiText::e('Neue Buchung') ?></h2>
     <form method="post" action="/app?page=buchhaltung-manuelle-buchung&year=<?= (int) $year ?>" class="dg-form">
       <input type="hidden" name="_csrf" value="<?= View::escape($csrf) ?>">
       <input type="hidden" name="manual_journal_save" value="1">
       <div class="dg-form-grid">
         <label class="dg-field">
-          <span>Datum</span>
+          <span><?= AccountingUiText::e('Datum') ?></span>
           <?= View::dateInputDe('batch_date', date('Y-m-d'), ['required' => true]) ?>
         </label>
         <label class="dg-field dg-field--wide">
-          <span>Beschreibung</span>
-          <input type="text" name="batch_description" maxlength="500" placeholder="z. B. Umbuchung, Korrektur …">
+          <span><?= AccountingUiText::e('Beschreibung') ?></span>
+          <input type="text" name="batch_description" maxlength="500" placeholder="<?= AccountingUiText::e('z. B. Umbuchung, Korrektur …') ?>">
         </label>
       </div>
       <div class="dg-table-wrap">
         <table class="dg-table" id="dg-manual-lines">
           <thead>
             <tr>
-              <th>Konto</th>
-              <th>Gegenkonto</th>
+              <th><?= AccountingUiText::e('Konto') ?></th>
+              <th><?= AccountingUiText::e('Gegenkonto') ?></th>
               <th>S/H</th>
-              <th>Betrag</th>
+              <th><?= AccountingUiText::e('Betrag') ?></th>
               <th>BU</th>
-              <th>Text</th>
+              <th><?= AccountingUiText::e('Text') ?></th>
             </tr>
           </thead>
           <tbody>
@@ -82,8 +82,8 @@ $csrf = Csrf::token();
               <td><input type="text" name="lines[<?= $i ?>][contra_account]" inputmode="numeric" pattern="[0-9]*" placeholder="9000"></td>
               <td>
                 <select name="lines[<?= $i ?>][side]">
-                  <option value="debit">Soll</option>
-                  <option value="credit">Haben</option>
+                  <option value="debit"><?= AccountingUiText::e('Soll') ?></option>
+                  <option value="credit"><?= AccountingUiText::e('Haben') ?></option>
                 </select>
               </td>
               <td><input type="text" name="lines[<?= $i ?>][amount]" inputmode="decimal" placeholder="0,00"></td>
@@ -95,7 +95,7 @@ $csrf = Csrf::token();
         </table>
       </div>
       <p class="dg-form-actions">
-        <button type="submit" class="dg-button dg-button--primary">Buchung speichern</button>
+        <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Buchung speichern') ?></button>
       </p>
     </form>
   </section>
@@ -104,7 +104,7 @@ $csrf = Csrf::token();
   <section class="dg-panel">
     <h2 class="dg-subsection-title">Buchungen <?= (int) $year ?></h2>
     <?php if ($batches === []) : ?>
-      <p class="dg-muted">Keine manuellen Buchungen.</p>
+      <p class="dg-muted"><?= AccountingUiText::e('Keine manuellen Buchungen.') ?></p>
     <?php else : ?>
       <?php
         View::partial('partials/list-per-page', [
@@ -117,7 +117,7 @@ $csrf = Csrf::token();
       <div class="dg-table-wrap">
         <table class="dg-table">
           <thead>
-            <tr><th>Datum</th><th>Beschreibung</th><th>Zeilen</th><th class="dg-table__num">Soll</th><th></th></tr>
+            <tr><th><?= AccountingUiText::e('Datum') ?></th><th><?= AccountingUiText::e('Beschreibung') ?></th><th><?= AccountingUiText::e('Zeilen') ?></th><th class="dg-table__num"><?= AccountingUiText::e('Soll') ?></th><th></th></tr>
           </thead>
           <tbody>
             <?php foreach ($batches as $batch) : ?>
@@ -130,10 +130,10 @@ $csrf = Csrf::token();
                   <?php if (!empty($batch['voided_at'])) : ?>
                     <span class="dg-muted">storniert</span>
                   <?php elseif ($canEdit) : ?>
-                    <form method="post" action="/app?page=buchhaltung-manuelle-buchung&year=<?= (int) $year ?>" onsubmit="return confirm('Buchung stornieren? Es wird eine Gegenbuchung erzeugt (kein Löschen).');">
+                    <form method="post" action="/app?page=buchhaltung-manuelle-buchung&year=<?= (int) $year ?>" onsubmit="return confirm(<?= json_encode(AccountingUiText::shown('Buchung stornieren? Es wird eine Gegenbuchung erzeugt (kein Löschen).'), JSON_UNESCAPED_UNICODE) ?>);">
                       <input type="hidden" name="_csrf" value="<?= View::escape($csrf) ?>">
                       <input type="hidden" name="manual_batch_id" value="<?= (int) ($batch['id'] ?? 0) ?>">
-                      <button type="submit" name="manual_journal_void" value="1" class="dg-button dg-button--small">Stornieren</button>
+                      <button type="submit" name="manual_journal_void" value="1" class="dg-button dg-button--small"><?= AccountingUiText::e('Stornieren') ?></button>
                     </form>
                   <?php endif; ?>
                 </td>

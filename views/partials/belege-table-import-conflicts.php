@@ -28,7 +28,7 @@ $kindLabels = [
 ];
 ?>
 <section class="dg-panel dg-panel--warning dg-mb-4 dg-stack" id="dg-belege-table-import-conflicts">
-  <h2 class="dg-subsection-title">Belegnummer prüfen</h2>
+  <h2 class="dg-subsection-title"><?= AccountingUiText::e('Belegnummer prüfen') ?></h2>
   <p class="dg-muted">
     Diese Nummern gibt es schon im CRM oder mehrfach in der Datei.
     Nummer ändern, Zeile überspringen oder bewusst trotzdem einen neuen Entwurf vorsehen — kein stilles zweites Anlegen.
@@ -40,13 +40,13 @@ $kindLabels = [
       <table class="dg-table dg-table--compact">
         <thead>
           <tr>
-            <th>Zeile</th>
-            <th>Konflikt</th>
-            <th>Belegart</th>
-            <th>Belegnummer</th>
-            <th>Hinweis</th>
-            <th>Kontakt</th>
-            <th>Aktion</th>
+            <th><?= AccountingUiText::e('Zeile') ?></th>
+            <th><?= AccountingUiText::e('Konflikt') ?></th>
+            <th><?= AccountingUiText::e('Belegart') ?></th>
+            <th><?= AccountingUiText::e('Belegnummer') ?></th>
+            <th><?= AccountingUiText::e('Hinweis') ?></th>
+            <th><?= AccountingUiText::e('Kontakt') ?></th>
+            <th><?= AccountingUiText::e('Aktion') ?></th>
           </tr>
         </thead>
         <tbody>
@@ -93,10 +93,10 @@ $kindLabels = [
                 <label class="dg-field">
                   <span class="dg-visually-hidden">Aktion Zeile <?= $line ?></span>
                   <select name="conflict_row[<?= $line ?>][action]">
-                    <option value="">— bitte wählen —</option>
-                    <option value="remap">Nummer ändern</option>
-                    <option value="force">Trotzdem neuen Entwurf</option>
-                    <option value="skip">Zeile überspringen</option>
+                    <option value=""><?= AccountingUiText::e('— bitte wählen —') ?></option>
+                    <option value="remap"><?= AccountingUiText::e('Nummer ändern') ?></option>
+                    <option value="force"><?= AccountingUiText::e('Trotzdem neuen Entwurf') ?></option>
+                    <option value="skip"><?= AccountingUiText::e('Zeile überspringen') ?></option>
                   </select>
                 </label>
               </td>
@@ -106,7 +106,7 @@ $kindLabels = [
       </table>
     </div>
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button dg-button--primary">Nummernentscheidungen übernehmen</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Nummernentscheidungen übernehmen') ?></button>
     </div>
   </form>
 </section>

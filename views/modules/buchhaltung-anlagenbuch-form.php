@@ -51,7 +51,7 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
 <div class="dg-wrap dg-buchhaltung-anlagenbuch-form">
   <?php View::render('partials/flash', compact('flash')); ?>
 
-  <a class="dg-button dg-button--back" href="/app?page=buchhaltung-anlagenbuch">← Zurück zur Liste</a>
+  <a class="dg-button dg-button--back" href="/app?page=buchhaltung-anlagenbuch"><?= AccountingUiText::e('← Zurück zur Liste') ?></a>
 
   <header class="dg-page-header">
     <div>
@@ -70,19 +70,19 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
       Datenbank nicht verbunden.
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a>
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= AccountingUiText::e('Einstellungen → Datenbank') ?></a>
     </div>
   <?php endif; ?>
 
   <?php if ($sourceVoucherId > 0) : ?>
     <div class="dg-panel dg-panel--muted">
-      <h2 class="dg-subsection-title">Herkunftsbeleg</h2>
+      <h2 class="dg-subsection-title"><?= AccountingUiText::e('Herkunftsbeleg') ?></h2>
       <p class="dg-field-hint"><?= View::escape(FixedAssetService::voucherSuggestionNotice()) ?></p>
       <?php if ($sourceVoucher !== null) : ?>
         <dl class="dg-dl dg-dl--compact">
-          <dt>Beleg</dt>
+          <dt><?= AccountingUiText::e('Beleg') ?></dt>
           <dd><?= View::escape((string) ($sourceVoucher['label'] ?? ('#' . $sourceVoucherId))) ?></dd>
-          <dt>Netto</dt>
+          <dt><?= AccountingUiText::e('Netto') ?></dt>
           <dd><?= View::escape($fmtMoney((float) ($sourceVoucher['net_amount'] ?? 0))) ?></dd>
         </dl>
       <?php else : ?>
@@ -90,7 +90,7 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
       <?php endif; ?>
       <?php if (!$isEdit) : ?>
         <p class="dg-btn-row">
-          <a class="dg-button dg-button--ghost" href="/app?page=buchhaltung-anlagenbuch">Abbrechen ohne Anlegen</a>
+          <a class="dg-button dg-button--ghost" href="/app?page=buchhaltung-anlagenbuch"><?= AccountingUiText::e('Abbrechen ohne Anlegen') ?></a>
         </p>
       <?php endif; ?>
     </div>
@@ -99,34 +99,34 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
   <?php if ($isEdit) : ?>
     <div class="dg-panel dg-panel--muted">
       <dl class="dg-dl dg-dl--compact">
-        <dt>Status</dt>
+        <dt><?= AccountingUiText::e('Status') ?></dt>
         <dd>
           <span class="dg-badge <?= $status === FixedAssetRepository::STATUS_ACTIVE ? 'dg-badge--ok' : 'dg-badge--muted' ?>">
             <?= View::escape($statusLabels[$status] ?? $status) ?>
           </span>
         </dd>
-        <dt>Bisherige AfA (Cache)</dt>
+        <dt><?= AccountingUiText::e('Bisherige AfA (Cache)') ?></dt>
         <dd><?= View::escape($fmtMoney((float) ($form['accumulated_depreciation'] ?? 0))) ?></dd>
-        <dt>Restbuchwert</dt>
+        <dt><?= AccountingUiText::e('Restbuchwert') ?></dt>
         <dd><?= View::escape($fmtMoney((float) ($form['book_value_net'] ?? 0))) ?></dd>
         <?php if ($isDisposed) : ?>
-          <dt>Abgangsdatum</dt>
+          <dt><?= AccountingUiText::e('Abgangsdatum') ?></dt>
           <dd><?= View::escape(View::formatDateDeLabel((string) ($form['disposed_at'] ?? ''))) ?></dd>
           <?php if (trim((string) ($form['disposal_note'] ?? '')) !== '') : ?>
-            <dt>Abgangshinweis</dt>
+            <dt><?= AccountingUiText::e('Abgangshinweis') ?></dt>
             <dd><?= View::escape((string) $form['disposal_note']) ?></dd>
           <?php endif; ?>
         <?php endif; ?>
       </dl>
       <?php if (!$isDisposed) : ?>
-        <p class="dg-field-hint">Abschreibung buchen Sie in der Anlagenliste. Abgang/Verkauf steht weiter unten.</p>
+        <p class="dg-field-hint"><?= AccountingUiText::e('Abschreibung buchen Sie in der Anlagenliste. Abgang/Verkauf steht weiter unten.') ?></p>
       <?php endif; ?>
     </div>
   <?php endif; ?>
 
   <?php if ($isEdit && $id > 0 && !$isDisposed) : ?>
     <section class="dg-panel">
-      <h2 class="dg-subsection-title">Abgang / Verkauf — Vorschau</h2>
+      <h2 class="dg-subsection-title"><?= AccountingUiText::e('Abgang / Verkauf — Vorschau') ?></h2>
       <p class="dg-field-hint"><?= View::escape(FixedAssetDisposalPostingService::previewNotice()) ?></p>
 
       <form class="dg-form dg-ledger-filters" method="get" action="/app">
@@ -135,41 +135,41 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
         <input type="hidden" name="id" value="<?= $id ?>">
         <input type="hidden" name="dispose_preview" value="1">
         <label class="dg-field">
-          <span>Abgangsdatum *</span>
+          <span><?= AccountingUiText::e('Abgangsdatum *') ?></span>
           <?= View::dateInputDe('disposal_date', (string) $disposalDateValue, [
               'required' => true,
               'disabled' => !$dbConnected || !$canEdit,
           ]) ?>
         </label>
         <label class="dg-field">
-          <span>Verkaufserlös netto (€)</span>
+          <span><?= AccountingUiText::e('Verkaufserlös netto (€)') ?></span>
           <input type="text" name="sale_proceeds" inputmode="decimal"
                  value="<?= View::escape($saleProceedsValue) ?>"
-                 placeholder="0,00 — leer = Ausbuchung"
+                 placeholder="<?= AccountingUiText::e('0,00 — leer = Ausbuchung') ?>"
                  <?= !$dbConnected || !$canEdit ? ' disabled' : '' ?>>
         </label>
         <label class="dg-field">
-          <span>Erlös-Gegenkonto (Bank/Kasse)</span>
+          <span><?= AccountingUiText::e('Erlös-Gegenkonto (Bank/Kasse)') ?></span>
           <input type="text" name="proceeds_account" maxlength="16"
                  value="<?= View::escape($proceedsAccountValue) ?>"
-                 placeholder="nur bei Verkaufserlös"
+                 placeholder="<?= AccountingUiText::e('nur bei Verkaufserlös') ?>"
                  <?= !$dbConnected || !$canEdit ? ' disabled' : '' ?>>
         </label>
         <label class="dg-field">
-          <span>GuV-Konto (Restbuchwert/Differenz)</span>
+          <span><?= AccountingUiText::e('GuV-Konto (Restbuchwert/Differenz)') ?></span>
           <input type="text" name="pnl_account" maxlength="16"
                  value="<?= View::escape($pnlAccountValue) ?>"
-                 placeholder="z. B. Aufwandskonto der Karte"
+                 placeholder="<?= AccountingUiText::e('z. B. Aufwandskonto der Karte') ?>"
                  <?= !$dbConnected || !$canEdit ? ' disabled' : '' ?>>
         </label>
         <label class="dg-field dg-field--wide">
-          <span>Hinweis (optional)</span>
+          <span><?= AccountingUiText::e('Hinweis (optional)') ?></span>
           <input type="text" name="disposal_note" maxlength="500"
                  value="<?= View::escape($disposalNoteValue) ?>"
                  <?= !$dbConnected || !$canEdit ? ' disabled' : '' ?>>
         </label>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button"<?= !$dbConnected || !$canEdit ? ' disabled' : '' ?>>Vorschau laden</button>
+          <button type="submit" class="dg-button"<?= !$dbConnected || !$canEdit ? ' disabled' : '' ?>><?= AccountingUiText::e('Vorschau laden') ?></button>
         </div>
       </form>
 
@@ -186,11 +186,11 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
           </div>
         <?php endif; ?>
         <dl class="dg-dl dg-dl--compact">
-          <dt>Restbuchwert</dt>
+          <dt><?= AccountingUiText::e('Restbuchwert') ?></dt>
           <dd><?= View::escape($fmtMoney((float) ($disposalPreview['book_value'] ?? 0))) ?></dd>
-          <dt>Verkaufserlös</dt>
+          <dt><?= AccountingUiText::e('Verkaufserlös') ?></dt>
           <dd><?= View::escape($fmtMoney((float) ($disposalPreview['sale_proceeds'] ?? 0))) ?></dd>
-          <dt>Differenz GuV</dt>
+          <dt><?= AccountingUiText::e('Differenz GuV') ?></dt>
           <dd><?= View::escape($fmtMoney((float) ($disposalPreview['pnl_difference'] ?? 0))) ?></dd>
         </dl>
         <?php if ($dispReason !== '') : ?>
@@ -200,11 +200,11 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
           <table class="dg-table">
             <thead>
               <tr>
-                <th>Konto</th>
-                <th>Gegenkonto</th>
-                <th>Seite</th>
-                <th class="dg-table__num">Betrag</th>
-                <th>Text</th>
+                <th><?= AccountingUiText::e('Konto') ?></th>
+                <th><?= AccountingUiText::e('Gegenkonto') ?></th>
+                <th><?= AccountingUiText::e('Seite') ?></th>
+                <th class="dg-table__num"><?= AccountingUiText::e('Betrag') ?></th>
+                <th><?= AccountingUiText::e('Text') ?></th>
               </tr>
             </thead>
             <tbody>
@@ -239,7 +239,7 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
             <input type="hidden" name="pnl_account" value="<?= View::escape((string) ($disposalPreview['pnl_account'] ?? '')) ?>">
             <input type="hidden" name="disposal_note" value="<?= View::escape((string) ($disposalPreview['disposal_note'] ?? '')) ?>">
             <div class="dg-form-actions">
-              <button type="submit" class="dg-button dg-button--primary">Abgang buchen</button>
+              <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Abgang buchen') ?></button>
             </div>
           </form>
         <?php endif; ?>
@@ -248,7 +248,7 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
   <?php endif; ?>
 
   <div class="dg-panel">
-    <h2 class="dg-subsection-title">Artikel verknüpfen (optional)</h2>
+    <h2 class="dg-subsection-title"><?= AccountingUiText::e('Artikel verknüpfen (optional)') ?></h2>
     <p class="dg-field-hint"><?= View::escape(FixedAssetService::articleLinkNotice()) ?></p>
 
     <form class="dg-form dg-ledger-filters" method="get" action="/app">
@@ -258,12 +258,12 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
         <input type="hidden" name="id" value="<?= $id ?>">
       <?php endif; ?>
       <label class="dg-field dg-field--wide">
-        <span>Artikel suchen</span>
+        <span><?= AccountingUiText::e('Artikel suchen') ?></span>
         <input type="search" name="article_q" value="<?= View::escape($articleQuery) ?>"
-               placeholder="Nummer oder Bezeichnung"
+               placeholder="<?= AccountingUiText::e('Nummer oder Bezeichnung') ?>"
                <?= !$dbConnected ? ' disabled' : '' ?>>
       </label>
-      <button type="submit" class="dg-button"<?= !$dbConnected ? ' disabled' : '' ?>>Suchen</button>
+      <button type="submit" class="dg-button"<?= !$dbConnected ? ' disabled' : '' ?>><?= AccountingUiText::e('Suchen') ?></button>
     </form>
 
     <?php if ($linkedArticle !== null) : ?>
@@ -304,9 +304,9 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
 
     <div class="dg-form-grid">
       <label class="dg-field dg-field--wide">
-        <span>Artikel (optional)</span>
+        <span><?= AccountingUiText::e('Artikel (optional)') ?></span>
         <select name="article_id"<?= $disabled ? ' disabled' : '' ?>>
-          <option value="">— keiner —</option>
+          <option value=""><?= AccountingUiText::e('— keiner —') ?></option>
           <?php
             $seenIds = [];
             foreach ($articleOptions as $opt) :
@@ -325,31 +325,31 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
             </option>
           <?php endforeach; ?>
         </select>
-        <span class="dg-field-hint">Auswahl speichern verknüpft den Stamm — ohne Abschreibungsbuchung.</span>
+        <span class="dg-field-hint"><?= AccountingUiText::e('Auswahl speichern verknüpft den Stamm — ohne Abschreibungsbuchung.') ?></span>
       </label>
       <label class="dg-field">
-        <span>Anlagennummer *</span>
+        <span><?= AccountingUiText::e('Anlagennummer *') ?></span>
         <input type="text" name="asset_number" maxlength="32" required
                value="<?= View::escape((string) ($form['asset_number'] ?? '')) ?>"
                placeholder="z. B. AN-2026-001"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Bezeichnung *</span>
+        <span><?= AccountingUiText::e('Bezeichnung *') ?></span>
         <input type="text" name="name" maxlength="255" required
                value="<?= View::escape((string) ($form['name'] ?? '')) ?>"
                placeholder="z. B. Notebook Buchhaltung"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
       <label class="dg-field">
-        <span>Anschaffungsdatum *</span>
+        <span><?= AccountingUiText::e('Anschaffungsdatum *') ?></span>
         <?= View::dateInputDe('acquisition_date', (string) ($form['acquisition_date'] ?? date('Y-m-d')), [
             'required' => true,
             'disabled' => $disabled,
         ]) ?>
       </label>
       <label class="dg-field">
-        <span>Anschaffungskosten netto (€) *</span>
+        <span><?= AccountingUiText::e('Anschaffungskosten netto (€) *') ?></span>
         <input type="text" name="acquisition_cost_net" inputmode="decimal" required
                value="<?= View::escape(
                    isset($form['acquisition_cost_net'])
@@ -360,13 +360,13 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
       <label class="dg-field">
-        <span>Nutzungsdauer (Jahre) *</span>
+        <span><?= AccountingUiText::e('Nutzungsdauer (Jahre) *') ?></span>
         <input type="number" name="useful_life_years" min="1" max="100" required
                value="<?= View::escape((string) ($form['useful_life_years'] ?? '3')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
       <label class="dg-field">
-        <span>Abschreibungsmethode *</span>
+        <span><?= AccountingUiText::e('Abschreibungsmethode *') ?></span>
         <select name="afa_method" required<?= $disabled ? ' disabled' : '' ?>>
           <?php
             $selectedMethod = (string) ($form['afa_method'] ?? FixedAssetRepository::METHOD_LINEAR);
@@ -380,9 +380,9 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
         <span class="dg-field-hint">GWG nur bis <?= View::escape(number_format(AfaCatalog::GWG_NETTO_LIMIT, 0, ',', '.')) ?> € netto.</span>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>AfA-Typ (optional)</span>
+        <span><?= AccountingUiText::e('AfA-Typ (optional)') ?></span>
         <select name="afa_preset"<?= $disabled ? ' disabled' : '' ?>>
-          <option value="">— keiner —</option>
+          <option value=""><?= AccountingUiText::e('— keiner —') ?></option>
           <?php
             $selectedPreset = (string) ($form['afa_preset'] ?? '');
             foreach ($presets as $preset) :
@@ -397,23 +397,23 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
             </option>
           <?php endforeach; ?>
         </select>
-        <span class="dg-field-hint">Orientierung aus dem Anschaffungsrechner — ändert die Methode nicht automatisch.</span>
+        <span class="dg-field-hint"><?= AccountingUiText::e('Orientierung aus dem Anschaffungsrechner — ändert die Methode nicht automatisch.') ?></span>
       </label>
       <label class="dg-field">
-        <span>Bestandskonto *</span>
+        <span><?= AccountingUiText::e('Bestandskonto *') ?></span>
         <input type="text" name="asset_account" maxlength="16" required
                value="<?= View::escape((string) ($form['asset_account'] ?? '')) ?>"
                placeholder="z. B. 0320"
                <?= $disabled ? ' disabled' : '' ?>>
-        <span class="dg-field-hint">Konto aus dem Kontenplan der Instanz (Bestand / Anlage).</span>
+        <span class="dg-field-hint"><?= AccountingUiText::e('Konto aus dem Kontenplan der Instanz (Bestand / Anlage).') ?></span>
       </label>
       <label class="dg-field">
-        <span>AfA-Aufwandskonto *</span>
+        <span><?= AccountingUiText::e('AfA-Aufwandskonto *') ?></span>
         <input type="text" name="expense_account" maxlength="16" required
                value="<?= View::escape((string) ($form['expense_account'] ?? '')) ?>"
                placeholder="z. B. 6000"
                <?= $disabled ? ' disabled' : '' ?>>
-        <span class="dg-field-hint">Aufwandskonto für spätere Abschreibungsbuchungen.</span>
+        <span class="dg-field-hint"><?= AccountingUiText::e('Aufwandskonto für spätere Abschreibungsbuchungen.') ?></span>
       </label>
     </div>
 
@@ -423,7 +423,7 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
           <?= $isEdit ? 'Speichern' : 'Anlegen' ?>
         </button>
       <?php endif; ?>
-      <a class="dg-button dg-button--ghost" href="/app?page=buchhaltung-anlagenbuch">Abbrechen</a>
+      <a class="dg-button dg-button--ghost" href="/app?page=buchhaltung-anlagenbuch"><?= AccountingUiText::e('Abbrechen') ?></a>
     </div>
   </form>
 </div>

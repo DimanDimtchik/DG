@@ -15,7 +15,7 @@ $month = $period->month;
 ?>
 <div class="dg-form-grid dg-form-grid--compact dg-period-filter">
   <label class="dg-field">
-    <span>Jahr</span>
+    <span><?= AccountingUiText::e('Jahr') ?></span>
     <select name="year">
       <?php foreach ($years as $y) : ?>
         <option value="<?= (int) $y ?>"<?= $period->year === (int) $y ? ' selected' : '' ?>><?= (int) $y ?></option>
@@ -23,20 +23,20 @@ $month = $period->month;
     </select>
   </label>
   <label class="dg-field">
-    <span>Monat</span>
+    <span><?= AccountingUiText::e('Monat') ?></span>
     <select name="month">
-      <option value="0"<?= $month === null ? ' selected' : '' ?>>Ganzes Jahr</option>
+      <option value="0"<?= $month === null ? ' selected' : '' ?>><?= AccountingUiText::e('Ganzes Jahr') ?></option>
       <?php for ($m = 1; $m <= 12; $m++) : ?>
         <option value="<?= $m ?>"<?= $month === $m ? ' selected' : '' ?>><?= sprintf('%02d', $m) ?></option>
       <?php endfor; ?>
     </select>
   </label>
   <label class="dg-field">
-    <span>Von</span>
+    <span><?= AccountingUiText::e('Von') ?></span>
     <?= View::dateInputDe('date_from', $period->isFullYear() && $month === null ? '' : $period->dateFrom) ?>
   </label>
   <label class="dg-field">
-    <span>Bis</span>
+    <span><?= AccountingUiText::e('Bis') ?></span>
     <?= View::dateInputDe('date_to', $period->isFullYear() && $month === null ? '' : $period->dateTo) ?>
   </label>
   <?php foreach ($extraHidden as $name => $value) : ?>

@@ -35,12 +35,12 @@ $yearOptions = range($currentYear, $currentYear - 15);
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Anlagenbuch</h1>
-      <p class="dg-lead">Anlagenkarten pflegen und Jahresabschreibung nach Vorschau freigeben.</p>
+      <h1 class="dg-page-title"><?= AccountingUiText::e('Anlagenbuch') ?></h1>
+      <p class="dg-lead"><?= AccountingUiText::e('Anlagenkarten pflegen und Jahresabschreibung nach Vorschau freigeben.') ?></p>
     </div>
     <?php if ($canEdit && $dbConnected) : ?>
       <div class="dg-page-header__actions">
-        <a class="dg-button dg-button--primary" href="/app?page=buchhaltung-anlagenbuch-form&amp;action=new">Anlage anlegen</a>
+        <a class="dg-button dg-button--primary" href="/app?page=buchhaltung-anlagenbuch-form&amp;action=new"><?= AccountingUiText::e('Anlage anlegen') ?></a>
       </div>
     <?php endif; ?>
   </header>
@@ -53,21 +53,21 @@ $yearOptions = range($currentYear, $currentYear - 15);
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
       Datenbank nicht verbunden.
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a>
+      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= AccountingUiText::e('Einstellungen → Datenbank') ?></a>
     </div>
   <?php else : ?>
     <?php if ($suggestions !== []) : ?>
       <section class="dg-panel">
-        <h2 class="dg-subsection-title">Vorschläge aus Eingangsbelegen</h2>
+        <h2 class="dg-subsection-title"><?= AccountingUiText::e('Vorschläge aus Eingangsbelegen') ?></h2>
         <p class="dg-field-hint"><?= View::escape(FixedAssetService::voucherSuggestionNotice()) ?></p>
         <div class="dg-table-wrap">
           <table class="dg-table">
             <thead>
               <tr>
-                <th>Datum</th>
-                <th>Beleg</th>
-                <th>Lieferant / Text</th>
-                <th class="dg-table__num">Netto</th>
+                <th><?= AccountingUiText::e('Datum') ?></th>
+                <th><?= AccountingUiText::e('Beleg') ?></th>
+                <th><?= AccountingUiText::e('Lieferant / Text') ?></th>
+                <th class="dg-table__num"><?= AccountingUiText::e('Netto') ?></th>
                 <th></th>
               </tr>
             </thead>
@@ -97,10 +97,10 @@ $yearOptions = range($currentYear, $currentYear - 15);
                           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                           <input type="hidden" name="fixed_asset_voucher_reject" value="1">
                           <input type="hidden" name="voucher_id" value="<?= $vid ?>">
-                          <button type="submit" class="dg-button dg-button--small dg-button--ghost">Ablehnen</button>
+                          <button type="submit" class="dg-button dg-button--small dg-button--ghost"><?= AccountingUiText::e('Ablehnen') ?></button>
                         </form>
                       <?php else : ?>
-                        <span class="dg-field-hint">Nur Anzeige</span>
+                        <span class="dg-field-hint"><?= AccountingUiText::e('Nur Anzeige') ?></span>
                       <?php endif; ?>
                     </div>
                   </td>
@@ -113,7 +113,7 @@ $yearOptions = range($currentYear, $currentYear - 15);
     <?php endif; ?>
 
     <section class="dg-panel">
-      <h2 class="dg-subsection-title">Abschreibung — Vorschau</h2>
+      <h2 class="dg-subsection-title"><?= AccountingUiText::e('Abschreibung — Vorschau') ?></h2>
       <p class="dg-field-hint"><?= View::escape(FixedAssetDepreciationPostingService::previewNotice()) ?></p>
       <?php if ($afaYearClosed) : ?>
         <div class="dg-flash dg-flash--warning">
@@ -129,7 +129,7 @@ $yearOptions = range($currentYear, $currentYear - 15);
           <input type="hidden" name="year" value="<?= (int) $yearFilter ?>">
         <?php endif; ?>
         <label class="dg-field">
-          <span>Geschäftsjahr Abschreibung</span>
+          <span><?= AccountingUiText::e('Geschäftsjahr Abschreibung') ?></span>
           <select name="afa_year">
             <?php foreach ($yearOptions as $y) : ?>
               <option value="<?= (int) $y ?>"<?= $afaYear === (int) $y ? ' selected' : '' ?>><?= (int) $y ?></option>
@@ -137,27 +137,27 @@ $yearOptions = range($currentYear, $currentYear - 15);
           </select>
         </label>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button">Vorschau laden</button>
+          <button type="submit" class="dg-button"><?= AccountingUiText::e('Vorschau laden') ?></button>
         </div>
       </form>
       <div class="dg-table-wrap">
         <table class="dg-table">
           <thead>
             <tr>
-              <th>Nummer</th>
-              <th>Bezeichnung</th>
-              <th>Aufwand</th>
-              <th>Bestand</th>
-              <th class="dg-table__num">Betrag</th>
-              <th class="dg-table__num">Rest danach</th>
-              <th>Status</th>
+              <th><?= AccountingUiText::e('Nummer') ?></th>
+              <th><?= AccountingUiText::e('Bezeichnung') ?></th>
+              <th><?= AccountingUiText::e('Aufwand') ?></th>
+              <th><?= AccountingUiText::e('Bestand') ?></th>
+              <th class="dg-table__num"><?= AccountingUiText::e('Betrag') ?></th>
+              <th class="dg-table__num"><?= AccountingUiText::e('Rest danach') ?></th>
+              <th><?= AccountingUiText::e('Status') ?></th>
               <th></th>
             </tr>
           </thead>
           <tbody>
             <?php if ($afaPreview === []) : ?>
               <tr>
-                <td colspan="8" class="dg-table__empty">Keine Abschreibungszeilen für dieses Jahr.</td>
+                <td colspan="8" class="dg-table__empty"><?= AccountingUiText::e('Keine Abschreibungszeilen für dieses Jahr.') ?></td>
               </tr>
             <?php else : ?>
               <?php foreach ($afaPreview as $afaRow) : ?>
@@ -181,13 +181,13 @@ $yearOptions = range($currentYear, $currentYear - 15);
                   <td class="dg-table__num"><?= View::escape($fmtMoney((float) ($afaRow['book_value_after'] ?? 0))) ?></td>
                   <td>
                     <?php if ($afaPosted) : ?>
-                      <span class="dg-badge dg-badge--ok">Gebucht</span>
+                      <span class="dg-badge dg-badge--ok"><?= AccountingUiText::e('Gebucht') ?></span>
                     <?php elseif ($afaCanPost) : ?>
-                      <span class="dg-badge">Vorschau</span>
+                      <span class="dg-badge"><?= AccountingUiText::e('Vorschau') ?></span>
                     <?php elseif ($afaYearClosed) : ?>
-                      <span class="dg-badge dg-badge--muted">Jahr gesperrt</span>
+                      <span class="dg-badge dg-badge--muted"><?= AccountingUiText::e('Jahr gesperrt') ?></span>
                     <?php else : ?>
-                      <span class="dg-badge dg-badge--muted">Nicht buchbar</span>
+                      <span class="dg-badge dg-badge--muted"><?= AccountingUiText::e('Nicht buchbar') ?></span>
                     <?php endif; ?>
                     <?php if ($afaReason !== '') : ?>
                       <span class="dg-field-hint"><?= View::escape($afaReason) ?></span>
@@ -201,7 +201,7 @@ $yearOptions = range($currentYear, $currentYear - 15);
                           <input type="hidden" name="fixed_asset_afa_post" value="1">
                           <input type="hidden" name="asset_id" value="<?= $afaAssetId ?>">
                           <input type="hidden" name="afa_year" value="<?= (int) $afaYear ?>">
-                          <button type="submit" class="dg-button dg-button--small dg-button--primary">Abschreibung buchen</button>
+                          <button type="submit" class="dg-button dg-button--small dg-button--primary"><?= AccountingUiText::e('Abschreibung buchen') ?></button>
                         </form>
                       <?php elseif ($afaPosted) : ?>
                         <span class="dg-field-hint">
@@ -227,9 +227,9 @@ $yearOptions = range($currentYear, $currentYear - 15);
       <input type="hidden" name="page" value="buchhaltung-anlagenbuch">
       <input type="hidden" name="afa_year" value="<?= (int) $afaYear ?>">
       <label class="dg-field">
-        <span>Status</span>
+        <span><?= AccountingUiText::e('Status') ?></span>
         <select name="status">
-          <option value="">Alle</option>
+          <option value=""><?= AccountingUiText::e('Alle') ?></option>
           <?php foreach ($statusLabels as $statusKey => $statusLabel) : ?>
             <option value="<?= View::escape($statusKey) ?>"<?= $statusFilter === $statusKey ? ' selected' : '' ?>>
               <?= View::escape($statusLabel) ?>
@@ -238,37 +238,37 @@ $yearOptions = range($currentYear, $currentYear - 15);
         </select>
       </label>
       <label class="dg-field">
-        <span>Anschaffungsjahr</span>
+        <span><?= AccountingUiText::e('Anschaffungsjahr') ?></span>
         <select name="year">
-          <option value="">Alle</option>
+          <option value=""><?= AccountingUiText::e('Alle') ?></option>
           <?php foreach ($yearOptions as $y) : ?>
             <option value="<?= (int) $y ?>"<?= $yearFilter === (int) $y ? ' selected' : '' ?>><?= (int) $y ?></option>
           <?php endforeach; ?>
         </select>
       </label>
-      <button type="submit" class="dg-button">Filtern</button>
+      <button type="submit" class="dg-button"><?= AccountingUiText::e('Filtern') ?></button>
     </form>
 
     <section class="dg-panel">
-      <h2 class="dg-subsection-title">Anlagen</h2>
+      <h2 class="dg-subsection-title"><?= AccountingUiText::e('Anlagen') ?></h2>
       <div class="dg-table-wrap">
         <table class="dg-table">
           <thead>
             <tr>
-              <th>Nummer</th>
-              <th>Bezeichnung</th>
-              <th>Anschaffung</th>
-              <th class="dg-table__num">AK netto</th>
-              <th class="dg-table__num">Restbuchwert</th>
-              <th>Methode</th>
-              <th>Status</th>
+              <th><?= AccountingUiText::e('Nummer') ?></th>
+              <th><?= AccountingUiText::e('Bezeichnung') ?></th>
+              <th><?= AccountingUiText::e('Anschaffung') ?></th>
+              <th class="dg-table__num"><?= AccountingUiText::e('AK netto') ?></th>
+              <th class="dg-table__num"><?= AccountingUiText::e('Restbuchwert') ?></th>
+              <th><?= AccountingUiText::e('Methode') ?></th>
+              <th><?= AccountingUiText::e('Status') ?></th>
               <th></th>
             </tr>
           </thead>
           <tbody>
             <?php if ($rows === []) : ?>
               <tr>
-                <td colspan="8" class="dg-table__empty">Noch keine Anlagenkarten.</td>
+                <td colspan="8" class="dg-table__empty"><?= AccountingUiText::e('Noch keine Anlagenkarten.') ?></td>
               </tr>
             <?php else : ?>
               <?php foreach ($rows as $row) : ?>
