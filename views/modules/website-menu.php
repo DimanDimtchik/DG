@@ -16,12 +16,12 @@ $statusLabels = WebsitePageRepository::statusOptions();
   <?php View::render('partials/flash', compact('flash')); ?>
 
   <header class="dg-page-header">
-    <h1 class="dg-page-title">Menü</h1>
-    <p class="dg-lead">Navigation der öffentlichen Website. Unterpunkte und „Nur eingeloggt“ steuern, was Besucher sehen.</p>
+    <h1 class="dg-page-title"><?= WebsiteUiText::e('Menü') ?></h1>
+    <p class="dg-lead"><?= WebsiteUiText::e('Navigation der öffentlichen Website. Unterpunkte und „Nur eingeloggt“ steuern, was Besucher sehen.') ?></p>
   </header>
 
   <?php if (!$dbConnected) : ?>
-    <div class="dg-flash dg-flash--warning">Zum Speichern ist eine Datenbankverbindung erforderlich.</div>
+    <div class="dg-flash dg-flash--warning"><?= WebsiteUiText::e('Zum Speichern ist eine Datenbankverbindung erforderlich.') ?></div>
   <?php endif; ?>
 
   <?php
@@ -36,29 +36,29 @@ $statusLabels = WebsitePageRepository::statusOptions();
     <input type="hidden" name="website_menu_save" value="1">
 
     <section class="dg-panel dg-panel--nested" aria-labelledby="dg-menu-layout-heading">
-      <h2 id="dg-menu-layout-heading">Darstellung</h2>
-      <p class="dg-field-hint">Legen Sie fest, ob die Navigation immer horizontal, immer als mobiles Menü oder ab einer Breite umgeschaltet wird.</p>
+      <h2 id="dg-menu-layout-heading"><?= WebsiteUiText::e('Darstellung') ?></h2>
+      <p class="dg-field-hint"><?= WebsiteUiText::e('Legen Sie fest, ob die Navigation immer horizontal, immer als mobiles Menü oder ab einer Breite umgeschaltet wird.') ?></p>
       <fieldset class="dg-form-section dg-field dg-mt-0 dg-mb-0" style="border:0;padding:0">
-        <legend class="dg-sr-only">Menüdarstellung</legend>
+        <legend class="dg-sr-only"><?= WebsiteUiText::e('Menüdarstellung') ?></legend>
         <?php foreach ($layoutOptions as $value => $label) : ?>
           <label class="dg-field dg-field--checkbox">
             <span>
               <input type="radio" name="layout" value="<?= View::escape($value) ?>"<?= $menuLayout === $value ? ' checked' : '' ?><?= $readOnly ? ' disabled' : '' ?>>
-              <?= View::escape($label) ?>
+              <?= WebsiteUiText::e((string) $label) ?>
             </span>
           </label>
         <?php endforeach; ?>
       </fieldset>
       <label class="dg-field dg-mt-2" id="dg-menu-breakpoint-field" style="max-width:220px">
-        <span>Umschalten unter Breite (Pixel)</span>
+        <span><?= WebsiteUiText::e('Umschalten unter Breite (Pixel)') ?></span>
         <input type="number" name="breakpoint" min="320" max="2000" step="1"
                value="<?= (int) $menuBreakpoint ?>"
                <?= $readOnly ? ' readonly' : '' ?>>
-        <small class="dg-field-hint">Nur bei „Automatisch“. Beispiel: 768 = Tablet und schmaler.</small>
+        <small class="dg-field-hint"><?= WebsiteUiText::e('Nur bei „Automatisch“. Beispiel: 768 = Tablet und schmaler.') ?></small>
       </label>
     </section>
 
-    <h2>Menüpunkte</h2>
+    <h2><?= WebsiteUiText::e('Menüpunkte') ?></h2>
     <div id="dg-website-menu-rows">
       <?php foreach ($items as $i => $item) :
         $children = is_array($item['children'] ?? null) ? $item['children'] : [];
@@ -74,24 +74,24 @@ $statusLabels = WebsitePageRepository::statusOptions();
               <?php if ($resolvedPreview !== '') : ?>
                 <span class="dg-website-menu-card__preview-icon"><?= WebsiteMenuIcons::svg($resolvedPreview, 'dg-menu-icon-field__svg', $headerIconStyle) ?></span>
               <?php endif; ?>
-              <span>Eintrag <?= (int) $i + 1 ?><?= trim((string) ($item['label'] ?? '')) !== '' ? ': ' . View::escape((string) $item['label']) : '' ?></span>
+              <span><?= WebsiteUiText::e('Eintrag') ?><?= (int) $i + 1 ?><?= trim((string) ($item['label'] ?? '')) !== '' ? ': ' . View::escape((string) $item['label']) : '' ?></span>
             </p>
             <?php if (!$readOnly) : ?>
-              <button type="button" class="dg-button dg-button--small" data-menu-remove>Entfernen</button>
+              <button type="button" class="dg-button dg-button--small" data-menu-remove><?= WebsiteUiText::e('Entfernen') ?></button>
             <?php endif; ?>
           </div>
           <div class="dg-form-grid">
             <label class="dg-field">
-              <span>Bezeichnung</span>
-              <input name="items[<?= (int) $i ?>][label]" value="<?= View::escape((string) ($item['label'] ?? '')) ?>" placeholder="z. B. Start"<?= $readOnly ? ' readonly' : '' ?> data-menu-label>
+              <span><?= WebsiteUiText::e('Bezeichnung') ?></span>
+              <input name="items[<?= (int) $i ?>][label]" value="<?= View::escape((string) ($item['label'] ?? '')) ?>" placeholder="<?= WebsiteUiText::e('z. B. Start') ?>"<?= $readOnly ? ' readonly' : '' ?> data-menu-label>
             </label>
             <label class="dg-field">
-              <span>Link</span>
+              <span><?= WebsiteUiText::e('Link') ?></span>
               <input name="items[<?= (int) $i ?>][url]" value="<?= View::escape((string) ($item['url'] ?? '')) ?>" placeholder="/"<?= $readOnly ? ' readonly' : '' ?> data-menu-url>
-              <small class="dg-field-hint">Bei reinen Dropdown-Eltern kann „#“ stehen.</small>
+              <small class="dg-field-hint"><?= WebsiteUiText::e('Bei reinen Dropdown-Eltern kann „#“ stehen.') ?></small>
             </label>
             <div class="dg-field dg-field--wide">
-              <span>Icon</span>
+              <span><?= WebsiteUiText::e('Icon') ?></span>
               <?php View::partial('partials/website-menu-icon-field', [
                   'name' => 'items[' . (int) $i . '][icon]',
                   'value' => $itemIcon,
@@ -105,28 +105,26 @@ $statusLabels = WebsitePageRepository::statusOptions();
             <label class="dg-field dg-field--checkbox">
               <span>
                 <input type="hidden" name="items[<?= (int) $i ?>][auth_only]" value="0">
-                <input type="checkbox" name="items[<?= (int) $i ?>][auth_only]" value="1"<?= !empty($item['auth_only']) ? ' checked' : '' ?><?= $readOnly ? ' disabled' : '' ?>>
-                Nur für eingeloggte Nutzer
-              </span>
+                <input type="checkbox" name="items[<?= (int) $i ?>][auth_only]" value="1"<?= !empty($item['auth_only']) ? ' checked' : '' ?><?= $readOnly ? ' disabled' : '' ?>><?= WebsiteUiText::e('Nur für eingeloggte Nutzer') ?></span>
             </label>
           </div>
 
           <div class="dg-website-menu-children" data-menu-children>
-            <p class="dg-field-hint dg-mt-3">Untermenü</p>
+            <p class="dg-field-hint dg-mt-3"><?= WebsiteUiText::e('Untermenü') ?></p>
             <div data-menu-child-rows>
               <?php foreach ($children as $c => $child) : ?>
                 <div class="dg-website-menu-card dg-website-menu-card--child" data-menu-child>
                   <div class="dg-form-grid">
                     <label class="dg-field">
-                      <span>Bezeichnung</span>
+                      <span><?= WebsiteUiText::e('Bezeichnung') ?></span>
                       <input name="items[<?= (int) $i ?>][children][<?= (int) $c ?>][label]" value="<?= View::escape((string) ($child['label'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>>
                     </label>
                     <label class="dg-field">
-                      <span>Link</span>
+                      <span><?= WebsiteUiText::e('Link') ?></span>
                       <input name="items[<?= (int) $i ?>][children][<?= (int) $c ?>][url]" value="<?= View::escape((string) ($child['url'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>>
                     </label>
                     <label class="dg-field dg-field--wide">
-                      <span>Icon</span>
+                      <span><?= WebsiteUiText::e('Icon') ?></span>
                       <?php
                         $childIcon = (string) ($child['icon'] ?? 'auto');
                         $childSuggested = WebsiteMenuIcons::suggest((string) ($child['label'] ?? ''), (string) ($child['url'] ?? ''), false);
@@ -152,13 +150,11 @@ $statusLabels = WebsitePageRepository::statusOptions();
                     <label class="dg-field dg-field--checkbox">
                       <span>
                         <input type="hidden" name="items[<?= (int) $i ?>][children][<?= (int) $c ?>][auth_only]" value="0">
-                        <input type="checkbox" name="items[<?= (int) $i ?>][children][<?= (int) $c ?>][auth_only]" value="1"<?= !empty($child['auth_only']) ? ' checked' : '' ?><?= $readOnly ? ' disabled' : '' ?>>
-                        Nur eingeloggt
-                      </span>
+                        <input type="checkbox" name="items[<?= (int) $i ?>][children][<?= (int) $c ?>][auth_only]" value="1"<?= !empty($child['auth_only']) ? ' checked' : '' ?><?= $readOnly ? ' disabled' : '' ?>><?= WebsiteUiText::e('Nur eingeloggt') ?></span>
                     </label>
                     <?php if (!$readOnly) : ?>
                       <div class="dg-field">
-                        <button type="button" class="dg-button dg-button--small" data-menu-child-remove>Entfernen</button>
+                        <button type="button" class="dg-button dg-button--small" data-menu-child-remove><?= WebsiteUiText::e('Entfernen') ?></button>
                       </div>
                     <?php endif; ?>
                   </div>
@@ -167,7 +163,7 @@ $statusLabels = WebsitePageRepository::statusOptions();
             </div>
             <?php if (!$readOnly) : ?>
               <p class="dg-bank-repeater__actions">
-                <button type="button" class="dg-button dg-button--small" data-menu-child-add>Unterpunkt hinzufügen</button>
+                <button type="button" class="dg-button dg-button--small" data-menu-child-add><?= WebsiteUiText::e('Unterpunkt hinzufügen') ?></button>
               </p>
             <?php endif; ?>
           </div>
@@ -177,9 +173,9 @@ $statusLabels = WebsitePageRepository::statusOptions();
 
     <?php if (!$readOnly) : ?>
       <?php if ($suggestions !== []) : ?>
-        <section class="dg-panel dg-panel--nested dg-mt-5" aria-label="Vorschläge">
-          <h2>Vorschläge</h2>
-          <p class="dg-field-hint">Angelegte Seiten, die noch nicht im Menü stehen. Klicken zum Übernehmen.</p>
+        <section class="dg-panel dg-panel--nested dg-mt-5" aria-label="<?= WebsiteUiText::e('Vorschläge') ?>">
+          <h2><?= WebsiteUiText::e('Vorschläge') ?></h2>
+          <p class="dg-field-hint"><?= WebsiteUiText::e('Angelegte Seiten, die noch nicht im Menü stehen. Klicken zum Übernehmen.') ?></p>
           <div class="dg-website-menu-suggestions" id="dg-website-menu-suggestions">
             <?php foreach ($suggestions as $suggestion) : ?>
               <button
@@ -199,14 +195,14 @@ $statusLabels = WebsitePageRepository::statusOptions();
           </div>
         </section>
       <?php else : ?>
-        <p class="dg-field-hint dg-mt-4">Alle angelegten Seiten sind bereits im Menü.</p>
+        <p class="dg-field-hint dg-mt-4"><?= WebsiteUiText::e('Alle angelegten Seiten sind bereits im Menü.') ?></p>
       <?php endif; ?>
 
       <p class="dg-bank-repeater__actions">
-        <button type="button" class="dg-button" id="dg-website-menu-add">Leeren Menüpunkt hinzufügen</button>
+        <button type="button" class="dg-button" id="dg-website-menu-add"><?= WebsiteUiText::e('Leeren Menüpunkt hinzufügen') ?></button>
       </p>
       <div class="dg-form-actions">
-        <button type="submit" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Menü speichern</button>
+        <button type="submit" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= WebsiteUiText::e('Menü speichern') ?></button>
       </div>
     <?php endif; ?>
   </form>
@@ -244,8 +240,8 @@ $statusLabels = WebsitePageRepository::statusOptions();
     <script type="application/json" id="dg-menu-icon-catalog"><?= json_encode([
         'featured' => WebsiteMenuIcons::pickerFeaturedIds(),
         'special' => [
-            ['id' => 'auto', 'label' => 'Automatisch (Vorschlag)', 'paths' => ''],
-            ['id' => '', 'label' => 'Kein Icon', 'paths' => ''],
+            ['id' => 'auto', 'label' => WebsiteUiText::shown('Automatisch (Vorschlag)'), 'paths' => ''],
+            ['id' => '', 'label' => WebsiteUiText::shown('Kein Icon'), 'paths' => ''],
         ],
         'icons' => WebsiteMenuIcons::pickerCatalog(),
     ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS) ?></script>

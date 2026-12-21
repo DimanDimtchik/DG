@@ -63,58 +63,49 @@ $websiteExtraQuery = $websiteTableSort->queryParams();
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Seiten</h1>
-      <p class="dg-lead">Öffentliche Website-Seiten — <?= $websitePagesTotal ?> Einträge</p>
+      <h1 class="dg-page-title"><?= WebsiteUiText::e('Seiten') ?></h1>
+      <p class="dg-lead"><?= View::escape(WebsiteUiText::message('Öffentliche Website-Seiten — ' . $websitePagesTotal . ' Einträge')) ?></p>
     </div>
     <div class="dg-toolbar">
       <?php if ($canEdit && $dbConnected) : ?>
-        <a class="dg-button dg-button--primary" href="/app?page=website-seite-form&amp;action=new">Neue Seite</a>
+        <a class="dg-button dg-button--primary" href="/app?page=website-seite-form&amp;action=new"><?= WebsiteUiText::e('Neue Seite') ?></a>
       <?php endif; ?>
     </div>
   </header>
 
   <?php if (!$dbConnected) : ?>
-    <div class="dg-flash dg-flash--warning">
-      Datenbank nicht verbunden. Seiten können erst nach Konfiguration unter
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a> angelegt werden.
-    </div>
+    <div class="dg-flash dg-flash--warning"><?= WebsiteUiText::e('Datenbank nicht verbunden. Seiten können erst nach Konfiguration unter') ?><a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= WebsiteUiText::e('Einstellungen → Datenbank') ?></a><?= WebsiteUiText::e('angelegt werden.') ?></div>
   <?php endif; ?>
 
   <section class="dg-panel" aria-labelledby="wb-heading">
-    <h2 id="wb-heading" class="dg-website-maintenance__title">Pflichtseiten &amp; Startseite</h2>
-    <p class="dg-lead dg-website-maintenance__lead">
-      Legt Impressum, Datenschutz, AGB, eine branchenspezifische Startseite, die Online-Terminbuchung (Terminkalender),
-      Kontaktformular mit Datenschutz-Hinweis
-      und das Navigationsmenü an. Nutzt Ihre Firmendaten aus den Einstellungen.
-    </p>
+    <h2 id="wb-heading" class="dg-website-maintenance__title"><?= WebsiteUiText::e('Pflichtseiten & Startseite') ?></h2>
+    <p class="dg-lead dg-website-maintenance__lead"><?= WebsiteUiText::e('Legt Impressum, Datenschutz, AGB, eine branchenspezifische Startseite, die Online-Terminbuchung (Terminkalender), Kontaktformular mit Datenschutz-Hinweis und das Navigationsmenü an. Nutzt Ihre Firmendaten aus den Einstellungen.') ?></p>
     <?php if ($canEdit && $dbConnected) : ?>
-      <form class="dg-form" method="post" action="/app?page=website-seiten" onsubmit="return confirm('Pflichtseiten jetzt anlegen oder aktualisieren?');">
+      <form class="dg-form" method="post" action="/app?page=website-seiten" onsubmit="return confirm(<?= json_encode(WebsiteUiText::shown('Pflichtseiten jetzt anlegen oder aktualisieren?'), JSON_UNESCAPED_UNICODE) ?>);">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="website_bootstrap_defaults" value="1">
         <label class="dg-field dg-field--checkbox">
-          <span><input type="checkbox" name="bootstrap_overwrite" value="1"> Bestehende Seiten überschreiben (Startseite, Kontakt, Rechtstexte)</span>
+          <span><input type="checkbox" name="bootstrap_overwrite" value="1"><?= WebsiteUiText::e('Bestehende Seiten überschreiben (Startseite, Kontakt, Rechtstexte)') ?></span>
         </label>
-        <p class="dg-muted">Wartungsmodus steuern Sie unten im Abschnitt „Wartungsmodus“ — nicht hier beim Anlegen der Pflichtseiten.</p>
+        <p class="dg-muted"><?= WebsiteUiText::e('Wartungsmodus steuern Sie unten im Abschnitt „Wartungsmodus“ — nicht hier beim Anlegen der Pflichtseiten.') ?></p>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary">Pflichtseiten jetzt anlegen</button>
+          <button type="submit" class="dg-button dg-button--primary"><?= WebsiteUiText::e('Pflichtseiten jetzt anlegen') ?></button>
         </div>
-        <p class="dg-muted">Alternativ per SSH: <code>php bin/seed-website-defaults.php --overwrite</code></p>
+        <p class="dg-muted"><?= WebsiteUiText::e('Alternativ per SSH:') ?><code><?= WebsiteUiText::e('php bin/seed-website-defaults.php --overwrite') ?></code></p>
       </form>
     <?php endif; ?>
   </section>
 
   <section class="dg-panel" aria-labelledby="legal-pages-heading">
-    <h2 id="legal-pages-heading" class="dg-website-maintenance__title">Pflichtseiten</h2>
-    <p class="dg-lead dg-website-maintenance__lead">
-      Impressum, Datenschutz, AGB und Widerrufsbelehrung — fehlende Seiten können Sie direkt anlegen.
-    </p>
+    <h2 id="legal-pages-heading" class="dg-website-maintenance__title"><?= WebsiteUiText::e('Pflichtseiten') ?></h2>
+    <p class="dg-lead dg-website-maintenance__lead"><?= WebsiteUiText::e('Impressum, Datenschutz, AGB und Widerrufsbelehrung — fehlende Seiten können Sie direkt anlegen.') ?></p>
     <div class="dg-table-wrap">
       <table class="dg-table">
         <thead>
           <tr>
-            <th>Titel</th>
-            <th>URL</th>
-            <th>Status</th>
+            <th><?= WebsiteUiText::e('Titel') ?></th>
+            <th><?= WebsiteUiText::e('URL') ?></th>
+            <th><?= WebsiteUiText::e('Status') ?></th>
             <th></th>
           </tr>
         </thead>
@@ -127,31 +118,36 @@ $websiteExtraQuery = $websiteTableSort->queryParams();
                 $legalPreviewHref = '/vorschau/' . rawurlencode($legalSlug);
               ?>
               <tr>
-                <td><strong><?= View::escape((string) ($legalPage['title'] ?? ($legalLabels[$legalSlug] ?? $legalSlug))) ?></strong></td>
+                <td><strong><?php
+                  $legalTitle = trim((string) ($legalPage['title'] ?? ''));
+                  echo $legalTitle !== ''
+                    ? View::escape($legalTitle)
+                    : WebsiteUiText::e((string) ($legalLabels[$legalSlug] ?? $legalSlug));
+                ?></strong></td>
                 <td class="dg-muted">/<?= View::escape($legalSlug) ?></td>
                 <td>
                   <span class="dg-badge <?= $legalStatus === 'published' ? 'dg-badge--ok' : 'dg-badge--muted' ?>">
-                    <?= View::escape($statusLabels[$legalStatus] ?? $legalStatus) ?>
+                    <?= WebsiteUiText::e((string) ($statusLabels[$legalStatus] ?? $legalStatus)) ?>
                   </span>
                 </td>
                 <td class="dg-table__actions">
                   <div class="dg-table__actions-group">
-                    <a class="dg-button dg-button--small" href="<?= View::escape($legalPreviewHref) ?>" target="_blank" rel="noopener">Vorschau</a>
+                    <a class="dg-button dg-button--small" href="<?= View::escape($legalPreviewHref) ?>" target="_blank" rel="noopener"><?= WebsiteUiText::e('Vorschau') ?></a>
                     <a class="dg-button dg-button--small" href="/app?page=website-seite-form&amp;action=edit&amp;id=<?= (int) ($legalPage['id'] ?? 0) ?>">
-                      <?= $canEdit ? 'Bearbeiten' : 'Anzeigen' ?>
+                      <?= $canEdit ? WebsiteUiText::e('Bearbeiten') : WebsiteUiText::e('Anzeigen') ?>
                     </a>
                   </div>
                 </td>
               </tr>
             <?php else : ?>
               <tr>
-                <td><strong><?= View::escape($legalLabels[$legalSlug] ?? $legalSlug) ?></strong></td>
+                <td><strong><?= WebsiteUiText::e((string) ($legalLabels[$legalSlug] ?? $legalSlug)) ?></strong></td>
                 <td class="dg-muted">/<?= View::escape($legalSlug) ?></td>
-                <td><span class="dg-badge dg-badge--pending">Noch nicht angelegt</span></td>
+                <td><span class="dg-badge dg-badge--pending"><?= WebsiteUiText::e('Noch nicht angelegt') ?></span></td>
                 <td class="dg-table__actions">
                   <?php if ($canEdit && $dbConnected) : ?>
                     <div class="dg-table__actions-group">
-                      <a class="dg-button dg-button--small" href="/app?page=website-seiten&amp;legal_ensure=<?= View::escape($legalSlug) ?>">Anlegen</a>
+                      <a class="dg-button dg-button--small" href="/app?page=website-seiten&amp;legal_ensure=<?= View::escape($legalSlug) ?>"><?= WebsiteUiText::e('Anlegen') ?></a>
                     </div>
                   <?php else : ?>
                     <span class="dg-muted">—</span>
@@ -168,16 +164,13 @@ $websiteExtraQuery = $websiteTableSort->queryParams();
   <section class="dg-panel dg-website-maintenance" aria-labelledby="wm-heading">
     <div class="dg-website-maintenance__head">
       <div>
-        <h2 id="wm-heading" class="dg-website-maintenance__title">Wartungsmodus</h2>
-        <p class="dg-lead dg-website-maintenance__lead">
-          Wenn aktiv, sehen Besucher statt der Website eine Aufbau-Seite.
-          Vorschau und CRM bleiben für Sie erreichbar.
-        </p>
+        <h2 id="wm-heading" class="dg-website-maintenance__title"><?= WebsiteUiText::e('Wartungsmodus') ?></h2>
+        <p class="dg-lead dg-website-maintenance__lead"><?= WebsiteUiText::e('Wenn aktiv, sehen Besucher statt der Website eine Aufbau-Seite. Vorschau und CRM bleiben für Sie erreichbar.') ?></p>
       </div>
       <?php if ($maintEnabled) : ?>
-        <span class="dg-badge dg-badge--pending">Aktiv</span>
+        <span class="dg-badge dg-badge--pending"><?= WebsiteUiText::e('Aktiv') ?></span>
       <?php else : ?>
-        <span class="dg-badge dg-badge--muted">Aus</span>
+        <span class="dg-badge dg-badge--muted"><?= WebsiteUiText::e('Aus') ?></span>
       <?php endif; ?>
     </div>
 
@@ -187,48 +180,46 @@ $websiteExtraQuery = $websiteTableSort->queryParams();
 
       <label class="dg-field dg-field--checkbox">
         <span>
-          <input type="checkbox" name="enabled" value="1"<?= $maintEnabled ? ' checked' : '' ?><?= $readOnly ? ' disabled' : '' ?>>
-          Wartungsmodus einschalten (öffentliche Website)
-        </span>
+          <input type="checkbox" name="enabled" value="1"<?= $maintEnabled ? ' checked' : '' ?><?= $readOnly ? ' disabled' : '' ?>><?= WebsiteUiText::e('Wartungsmodus einschalten (öffentliche Website)') ?></span>
       </label>
 
       <div class="dg-form-grid">
         <label class="dg-field dg-field--wide">
-          <span>Überschrift</span>
+          <span><?= WebsiteUiText::e('Überschrift') ?></span>
           <input name="headline" value="<?= View::escape((string) ($maintenance['headline'] ?? '')) ?>"
                  maxlength="160"<?= $readOnly ? ' readonly' : '' ?>>
         </label>
         <label class="dg-field dg-field--wide">
-          <span>Text</span>
+          <span><?= WebsiteUiText::e('Text') ?></span>
           <textarea name="message" rows="3" maxlength="500"<?= $readOnly ? ' readonly' : '' ?>><?= View::escape((string) ($maintenance['message'] ?? '')) ?></textarea>
         </label>
         <label class="dg-field">
-          <span>E-Mail für Fragen</span>
+          <span><?= WebsiteUiText::e('E-Mail für Fragen') ?></span>
           <input type="email" name="email" value="<?= View::escape((string) ($maintenance['email'] ?? '')) ?>"
-                 placeholder="info@ihre-domain.de"<?= $readOnly ? ' readonly' : '' ?>>
+                 placeholder="<?= WebsiteUiText::e('info@ihre-domain.de') ?>"<?= $readOnly ? ' readonly' : '' ?>>
         </label>
         <label class="dg-field">
-          <span>Hintergrundbild</span>
+          <span><?= WebsiteUiText::e('Hintergrundbild') ?></span>
           <?php if (!$readOnly) : ?>
             <input type="file" name="maintenance_image" accept="image/*,.svg">
-            <small class="dg-field-hint">Leer lassen = aktuelles Bild behalten. Standard: Aufbau-Grafik.</small>
+            <small class="dg-field-hint"><?= WebsiteUiText::e('Leer lassen = aktuelles Bild behalten. Standard: Aufbau-Grafik.') ?></small>
           <?php else : ?>
-            <small class="dg-field-hint">Nur Ansicht</small>
+            <small class="dg-field-hint"><?= WebsiteUiText::e('Nur Ansicht') ?></small>
           <?php endif; ?>
         </label>
       </div>
 
       <div class="dg-website-maintenance__preview">
         <div class="dg-website-maintenance__preview-img" style="background-image:url('<?= View::escape(Asset::url($previewImage)) ?>')"></div>
-        <p class="dg-muted">Vorschau des Hintergrunds</p>
+        <p class="dg-muted"><?= WebsiteUiText::e('Vorschau des Hintergrunds') ?></p>
       </div>
 
       <?php if (!$readOnly) : ?>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Wartungsmodus speichern</button>
-          <button type="submit" name="reset_image" value="1" class="dg-button"<?= !$dbConnected ? ' disabled' : '' ?>>Standardbild wiederherstellen</button>
+          <button type="submit" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= WebsiteUiText::e('Wartungsmodus speichern') ?></button>
+          <button type="submit" name="reset_image" value="1" class="dg-button"<?= !$dbConnected ? ' disabled' : '' ?>><?= WebsiteUiText::e('Standardbild wiederherstellen') ?></button>
           <?php if ($maintEnabled) : ?>
-            <a class="dg-button" href="/" target="_blank" rel="noopener">Öffentliche Ansicht prüfen</a>
+            <a class="dg-button" href="/" target="_blank" rel="noopener"><?= WebsiteUiText::e('Öffentliche Ansicht prüfen') ?></a>
           <?php endif; ?>
         </div>
       <?php endif; ?>
@@ -253,17 +244,17 @@ $websiteExtraQuery = $websiteTableSort->queryParams();
           <th<?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
             <a class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
                href="<?= View::escape($websiteTableSort->columnUrl($wk, ['paged' => null])) ?>"
-               title="Sortierung umschalten"><?= View::escape($wl) ?></a>
+               title="<?= WebsiteUiText::e('Sortierung umschalten') ?>"><?= WebsiteUiText::e((string) $wl) ?></a>
           </th>
           <?php endforeach; ?>
-          <th>Geändert</th>
+          <th><?= WebsiteUiText::e('Geändert') ?></th>
           <th></th>
         </tr>
       </thead>
       <tbody>
         <?php if ($otherPages === []) : ?>
           <tr>
-            <td colspan="5" class="dg-table__empty">Noch keine weiteren Seiten. Legen Sie die Startseite an und gestalten Sie sie im Editor.</td>
+            <td colspan="5" class="dg-table__empty"><?= WebsiteUiText::e('Noch keine weiteren Seiten. Legen Sie die Startseite an und gestalten Sie sie im Editor.') ?></td>
           </tr>
         <?php else : ?>
           <?php foreach ($otherPages as $pageRow) : ?>
@@ -277,7 +268,7 @@ $websiteExtraQuery = $websiteTableSort->queryParams();
               <td class="dg-muted">/<?= View::escape((string) ($pageRow['slug'] ?? '')) ?></td>
               <td>
                 <span class="dg-badge <?= $status === 'published' ? 'dg-badge--ok' : 'dg-badge--muted' ?>">
-                  <?= View::escape($statusLabels[$status] ?? $status) ?>
+                  <?= WebsiteUiText::e((string) ($statusLabels[$status] ?? $status)) ?>
                 </span>
               </td>
               <td><?= View::escape($updatedLabel) ?></td>
@@ -288,10 +279,10 @@ $websiteExtraQuery = $websiteTableSort->queryParams();
                 ?>
                 <div class="dg-table__actions-group">
                   <?php if ($previewHref !== '') : ?>
-                    <a class="dg-button dg-button--small" href="<?= View::escape($previewHref) ?>" target="_blank" rel="noopener">Vorschau</a>
+                    <a class="dg-button dg-button--small" href="<?= View::escape($previewHref) ?>" target="_blank" rel="noopener"><?= WebsiteUiText::e('Vorschau') ?></a>
                   <?php endif; ?>
                   <a class="dg-button dg-button--small" href="/app?page=website-seite-form&amp;action=edit&amp;id=<?= (int) ($pageRow['id'] ?? 0) ?>">
-                    <?= $canEdit ? 'Bearbeiten' : 'Anzeigen' ?>
+                    <?= $canEdit ? WebsiteUiText::e('Bearbeiten') : WebsiteUiText::e('Anzeigen') ?>
                   </a>
                 </div>
               </td>

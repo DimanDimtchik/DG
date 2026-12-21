@@ -1792,7 +1792,7 @@ switch ($path) {
                         0,
                         false
                     );
-                    Flash::set('success', 'Rechtstext gespeichert.');
+                    Flash::set('success', WebsiteUiText::message('Rechtstext gespeichert.'));
                 } catch (Throwable $e) {
                     Flash::set('error', $e->getMessage());
                 }
@@ -7311,12 +7311,12 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', HrUiText::message('Ungültiges Formular.'));
+                Flash::set('error', WebsiteUiText::message('Ungültiges Formular.'));
                 header('Location: /app?page=' . $page, true, 302);
                 exit;
             }
             if (!RoleResolver::canEdit($user)) {
-                Flash::set('error', HrUiText::message('Keine Berechtigung zum Bearbeiten.'));
+                Flash::set('error', WebsiteUiText::message('Keine Berechtigung zum Bearbeiten.'));
                 header('Location: /app?page=' . $page, true, 302);
                 exit;
             }
@@ -7355,17 +7355,17 @@ switch ($path) {
             try {
                 if (isset($_POST['website_page_delete']) && $editId > 0) {
                     WebsitePageRepository::delete($editId);
-                    Flash::set('success', 'Seite gelöscht.');
+                    Flash::set('success', WebsiteUiText::message('Seite gelöscht.'));
                     header('Location: /app?page=website-seiten', true, 302);
                     exit;
                 }
                 $newId = WebsitePageRepository::save($_POST, $editId > 0 ? $editId : null, $user->id);
-                Flash::set('success', 'Seite gespeichert.');
+                Flash::set('success', WebsiteUiText::message('Seite gespeichert.'));
                 header('Location: /app?page=website-seite-form&action=edit&id=' . $newId, true, 302);
                 exit;
             } catch (Throwable $e) {
                 $contentTemplate = 'modules/website-seite-form';
-                $title = $editId > 0 ? 'Seite bearbeiten' : 'Neue Seite';
+                $title = $editId > 0 ? WebsiteUiText::shown('Seite bearbeiten') : WebsiteUiText::shown('Neue Seite');
                 $currentPage = 'website-seite-form';
                 $websitePageId = $editId > 0 ? $editId : null;
                 $form = [
@@ -7391,12 +7391,12 @@ switch ($path) {
                 try {
                     $legalPageId = LegalPageGenerator::ensurePage($legalSlug, $user->id);
                     if ($legalPageId !== null && $legalPageId > 0) {
-                        Flash::set('success', 'Pflichtseite angelegt — bitte Inhalt prüfen und anpassen.');
+                        Flash::set('success', WebsiteUiText::message('Pflichtseite angelegt — bitte Inhalt prüfen und anpassen.'));
                         header('Location: /app?page=website-seite-form&action=edit&id=' . $legalPageId, true, 302);
                         exit;
                     }
                 } catch (Throwable $e) {
-                    Flash::set('error', CashRegisterUiText::message($e->getMessage()));
+                    Flash::set('error', WebsiteUiText::message($e->getMessage()));
                 }
             }
             header('Location: /app?page=website-seiten', true, 302);
@@ -7425,9 +7425,9 @@ switch ($path) {
                 if (is_array($result['terminkalender_page'])) {
                     $summary[] = 'Terminkalender: ' . $result['terminkalender_page']['action'];
                 }
-                Flash::set('success', 'Pflichtseiten eingerichtet. ' . implode(' · ', $summary));
+                Flash::set('success', WebsiteUiText::message('Pflichtseiten eingerichtet. ' . implode(' · ', $summary)));
             } catch (Throwable $e) {
-                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
+                Flash::set('error', WebsiteUiText::message($e->getMessage()));
             }
             header('Location: /app?page=website-seiten', true, 302);
             exit;
@@ -7441,9 +7441,9 @@ switch ($path) {
                     $upload = $_FILES['maintenance_image'];
                 }
                 WebsiteMaintenanceSettings::save($_POST, $upload, $user->id);
-                Flash::set('success', 'Wartungsmodus gespeichert.');
+                Flash::set('success', WebsiteUiText::message('Wartungsmodus gespeichert.'));
             } catch (Throwable $e) {
-                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
+                Flash::set('error', WebsiteUiText::message($e->getMessage()));
             }
             header('Location: /app?page=website-seiten', true, 302);
             exit;
@@ -7555,7 +7555,7 @@ switch ($path) {
                     }
                 }
             } catch (Throwable $e) {
-                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
+                Flash::set('error', WebsiteUiText::message($e->getMessage()));
             }
             header('Location: ' . $redirectFreigabe, true, 302);
             exit;
@@ -7579,7 +7579,7 @@ switch ($path) {
                     $supportTokenOnce = $started['token'];
                 }
             } catch (Throwable $e) {
-                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
+                Flash::set('error', WebsiteUiText::message($e->getMessage()));
             }
             if (!isset($supportTokenOnce)) {
                 header('Location: /app?page=support-freigabe', true, 302);
@@ -7591,9 +7591,9 @@ switch ($path) {
             $guardWebsitePost();
             try {
                 WebsiteSettings::saveMenu($_POST);
-                Flash::set('success', 'Menü gespeichert.');
+                Flash::set('success', WebsiteUiText::message('Menü gespeichert.'));
             } catch (Throwable $e) {
-                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
+                Flash::set('error', WebsiteUiText::message($e->getMessage()));
             }
             header('Location: /app?page=website-menu', true, 302);
             exit;
@@ -7603,9 +7603,9 @@ switch ($path) {
             $guardWebsitePost();
             try {
                 WebsiteSettings::saveChrome($_POST);
-                Flash::set('success', 'Kopf und Fuß gespeichert.');
+                Flash::set('success', WebsiteUiText::message('Kopf und Fuß gespeichert.'));
             } catch (Throwable $e) {
-                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
+                Flash::set('error', WebsiteUiText::message($e->getMessage()));
             }
             header('Location: /app?page=website-chrome', true, 302);
             exit;
@@ -7617,17 +7617,17 @@ switch ($path) {
             try {
                 if (isset($_POST['website_form_delete']) && $editFormId > 0) {
                     WebsiteFormRepository::delete($editFormId);
-                    Flash::set('success', 'Formular gelöscht.');
+                    Flash::set('success', WebsiteUiText::message('Formular gelöscht.'));
                     header('Location: /app?page=website-formulare', true, 302);
                     exit;
                 }
                 $newFormId = WebsiteFormRepository::save($_POST, $editFormId > 0 ? $editFormId : null, $user->id);
-                Flash::set('success', 'Formular gespeichert.');
+                Flash::set('success', WebsiteUiText::message('Formular gespeichert.'));
                 header('Location: /app?page=website-formular-form&action=edit&id=' . $newFormId, true, 302);
                 exit;
             } catch (Throwable $e) {
                 $contentTemplate = 'modules/website-formular-form';
-                $title = $editFormId > 0 ? 'Formular bearbeiten' : 'Neues Formular';
+                $title = $editFormId > 0 ? WebsiteUiText::shown('Formular bearbeiten') : WebsiteUiText::shown('Neues Formular');
                 $currentPage = 'website-formular-form';
                 $websiteFormId = $editFormId > 0 ? $editFormId : null;
                 $form = [
@@ -7645,7 +7645,7 @@ switch ($path) {
             $subId = (int) ($_POST['submission_id'] ?? 0);
             if ($subId > 0) {
                 WebsiteFormSubmissionRepository::delete($subId);
-                Flash::set('success', 'Einsendung gelöscht.');
+                Flash::set('success', WebsiteUiText::message('Einsendung gelöscht.'));
             }
             header('Location: /app?page=website-formular-inbox&id=' . $inboxFormId, true, 302);
             exit;
@@ -7655,9 +7655,9 @@ switch ($path) {
             $guardWebsitePost();
             try {
                 WebsiteSettings::saveDesign($_POST);
-                Flash::set('success', 'Website-Design gespeichert.');
+                Flash::set('success', WebsiteUiText::message('Website-Design gespeichert.'));
             } catch (Throwable $e) {
-                Flash::set('error', CashRegisterUiText::message($e->getMessage()));
+                Flash::set('error', WebsiteUiText::message($e->getMessage()));
             }
             header('Location: /app?page=website-design', true, 302);
             exit;
@@ -11339,7 +11339,7 @@ switch ($path) {
                 }
             }
             $contentTemplate = 'modules/website-gutschein-flyer';
-            $title = AccountingUiText::shown('Gutschein-Flyer');
+            $title = WebsiteUiText::shown('Gutschein-Flyer');
             $currentPage = 'website-gutschein-flyer';
         } elseif ($page === 'website-gutschein-flyer') {
             header('Location: /app', true, 302);
@@ -12796,7 +12796,7 @@ switch ($path) {
                     }
                     $migratedPages = WebsiteFormRepository::migrateLegacyContactBlocksInPages($user->id);
                     if ($migratedPages > 0) {
-                        Flash::set('success', $migratedPages . ' Seite(n): klassische Kontaktblöcke → Formulare umgestellt.');
+                        Flash::set('success', WebsiteUiText::message($migratedPages . ' Seite(n): klassische Kontaktblöcke → Formulare umgestellt.'));
                         header('Location: /app?page=website-seiten', true, 302);
                         exit;
                     }
@@ -12829,13 +12829,13 @@ switch ($path) {
                 $websitePageList = $websitePagePaged['items'];
                 $websiteMaintenance = WebsiteMaintenanceSettings::config();
                 $contentTemplate = 'modules/website-seiten';
-                $title = 'Seiten';
+                $title = WebsiteUiText::shown('Seiten');
                 $currentPage = 'website-seiten';
             } elseif ($page === 'website-recht') {
                 $legalSlug = LegalProductSettings::sanitizeSlug((string) ($_GET['slug'] ?? ''));
                 $legalProductKey = LegalProductSettings::sanitizeProductKey((string) ($_GET['product'] ?? LegalProductSettings::DEFAULT_PRODUCT_KEY));
                 if (!LegalProductSettings::isLegalSlug($legalSlug)) {
-                    Flash::set('error', 'Unbekannte Rechtstext-Seite.');
+                    Flash::set('error', WebsiteUiText::message('Unbekannte Rechtstext-Seite.'));
                     header('Location: ' . SettingsRegistry::tabUrl('agb'), true, 302);
                     exit;
                 }
@@ -12870,21 +12870,21 @@ switch ($path) {
                     if ($action === 'edit' && $websitePageId > 0) {
                         $pageRow = WebsitePageRepository::findById($websitePageId);
                         if ($pageRow === null) {
-                            Flash::set('error', 'Seite nicht gefunden.');
+                            Flash::set('error', WebsiteUiText::message('Seite nicht gefunden.'));
                             header('Location: /app?page=website-seiten', true, 302);
                             exit;
                         }
                         $form = $pageRow;
                         $websiteFormOptions = WebsiteFormRepository::listPublishedOptions();
                         $contentTemplate = 'modules/website-seite-form';
-                        $title = 'Seite bearbeiten';
+                        $title = WebsiteUiText::shown('Seite bearbeiten');
                         $currentPage = 'website-seite-form';
                     } elseif ($action === 'new') {
                         $websitePageId = null;
                         $form = WebsitePageRepository::emptyForm();
                         $websiteFormOptions = WebsiteFormRepository::listPublishedOptions();
                         $contentTemplate = 'modules/website-seite-form';
-                        $title = 'Neue Seite';
+                        $title = WebsiteUiText::shown('Neue Seite');
                         $currentPage = 'website-seite-form';
                     } else {
                         header('Location: /app?page=website-seiten', true, 302);
@@ -12896,7 +12896,7 @@ switch ($path) {
                     WebsiteFormRepository::ensureTables();
                     $migratedPages = WebsiteFormRepository::migrateLegacyContactBlocksInPages($user->id);
                     if ($migratedPages > 0) {
-                        Flash::set('success', $migratedPages . ' Seite(n): klassische Kontaktblöcke → Formulare umgestellt.');
+                        Flash::set('success', WebsiteUiText::message($migratedPages . ' Seite(n): klassische Kontaktblöcke → Formulare umgestellt.'));
                         header('Location: /app?page=website-formulare', true, 302);
                         exit;
                     }
@@ -12906,7 +12906,7 @@ switch ($path) {
                 $websiteFormPaged = ListPagination::paginateArray(WebsiteFormRepository::list(), $websiteFormListPage, $websiteFormListPerPage);
                 $websiteFormList = $websiteFormPaged['items'];
                 $contentTemplate = 'modules/website-formulare';
-                $title = 'Formulare';
+                $title = WebsiteUiText::shown('Formulare');
                 $currentPage = 'website-formulare';
             } elseif ($page === 'website-formular-form') {
                 if (empty($formError)) {
@@ -12914,19 +12914,19 @@ switch ($path) {
                     if ($action === 'edit' && $websiteFormId > 0) {
                         $formRow = WebsiteFormRepository::findById($websiteFormId);
                         if ($formRow === null) {
-                            Flash::set('error', 'Formular nicht gefunden.');
+                            Flash::set('error', WebsiteUiText::message('Formular nicht gefunden.'));
                             header('Location: /app?page=website-formulare', true, 302);
                             exit;
                         }
                         $form = $formRow;
                         $contentTemplate = 'modules/website-formular-form';
-                        $title = 'Formular bearbeiten';
+                        $title = WebsiteUiText::shown('Formular bearbeiten');
                         $currentPage = 'website-formular-form';
                     } elseif ($action === 'new') {
                         $websiteFormId = null;
                         $form = WebsiteFormRepository::emptyForm();
                         $contentTemplate = 'modules/website-formular-form';
-                        $title = 'Neues Formular';
+                        $title = WebsiteUiText::shown('Neues Formular');
                         $currentPage = 'website-formular-form';
                     } else {
                         header('Location: /app?page=website-formulare', true, 302);
@@ -12937,7 +12937,7 @@ switch ($path) {
                 $websiteFormId = (int) ($_GET['id'] ?? 0);
                 $websiteForm = WebsiteFormRepository::findById($websiteFormId);
                 if ($websiteForm === null) {
-                    Flash::set('error', 'Formular nicht gefunden.');
+                    Flash::set('error', WebsiteUiText::message('Formular nicht gefunden.'));
                     header('Location: /app?page=website-formulare', true, 302);
                     exit;
                 }
@@ -12989,7 +12989,7 @@ switch ($path) {
                 );
                 $websiteFormSubmissions = $websiteFormSubmissionsPaged['items'];
                 $contentTemplate = 'modules/website-formular-inbox';
-                $title = 'Formulareingänge';
+                $title = WebsiteUiText::shown('Formulareingänge');
                 $currentPage = 'website-formular-inbox';
             } elseif ($page === 'website-statistik') {
                 $websiteStatsDays = (int) ($_GET['days'] ?? 30);
@@ -13009,23 +13009,23 @@ switch ($path) {
                     $websiteStatsTopReferrers = WebsitePageviewRepository::topReferrers($websiteStatsDays);
                 }
                 $contentTemplate = 'modules/website-statistik';
-                $title = 'Statistik';
+                $title = WebsiteUiText::shown('Statistik');
                 $currentPage = 'website-statistik';
             } elseif ($page === 'website-menu') {
                 $websiteMenuForm = WebsiteSettings::menu();
                 $websiteMenuSuggestions = WebsitePageRepository::unusedInMenu($websiteMenuForm);
                 $contentTemplate = 'modules/website-menu';
-                $title = 'Menü';
+                $title = WebsiteUiText::shown('Menü');
                 $currentPage = 'website-menu';
             } elseif ($page === 'website-chrome') {
                 $websiteChromeForm = WebsiteSettings::chrome();
                 $contentTemplate = 'modules/website-chrome';
-                $title = 'Kopf & Fuß';
+                $title = WebsiteUiText::shown('Kopf & Fuß');
                 $currentPage = 'website-chrome';
             } else {
                 $websiteDesignForm = WebsiteSettings::design();
                 $contentTemplate = 'modules/website-design';
-                $title = 'Design';
+                $title = WebsiteUiText::shown('Design');
                 $currentPage = 'website-design';
             }
         } elseif ($page === 'website-seiten' || $page === 'website-seite-form' || $page === 'website-formulare' || $page === 'website-formular-form' || $page === 'website-formular-inbox' || $page === 'website-statistik' || $page === 'website-menu' || $page === 'website-chrome' || $page === 'website-design') {

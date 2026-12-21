@@ -25,20 +25,18 @@ $statusLabels = WebsiteFormRepository::statusOptions();
 
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Formulare</h1>
-      <p class="dg-lead">Visuelle Formulare für die Website — Felder per Bausteine, Eingänge im Posteingang.</p>
+      <h1 class="dg-page-title"><?= WebsiteUiText::e('Formulare') ?></h1>
+      <p class="dg-lead"><?= WebsiteUiText::e('Visuelle Formulare für die Website — Felder per Bausteine, Eingänge im Posteingang.') ?></p>
     </div>
     <div class="dg-toolbar">
       <?php if ($canEdit && $dbConnected) : ?>
-        <a class="dg-button dg-button--primary" href="/app?page=website-formular-form&amp;action=new">Neues Formular</a>
+        <a class="dg-button dg-button--primary" href="/app?page=website-formular-form&amp;action=new"><?= WebsiteUiText::e('Neues Formular') ?></a>
       <?php endif; ?>
     </div>
   </header>
 
   <?php if (!$dbConnected) : ?>
-    <div class="dg-flash dg-flash--warning">
-      Datenbank nicht verbunden. Formulare benötigen
-      <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Einstellungen → Datenbank</a>.
+    <div class="dg-flash dg-flash--warning"><?= WebsiteUiText::e('Datenbank nicht verbunden. Formulare benötigen') ?><a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= WebsiteUiText::e('Einstellungen → Datenbank') ?></a>.
     </div>
   <?php endif; ?>
 
@@ -54,17 +52,17 @@ $statusLabels = WebsiteFormRepository::statusOptions();
     <table class="dg-table">
       <thead>
         <tr>
-          <th>Titel</th>
-          <th>Status</th>
-          <th>Eingänge</th>
-          <th>Geändert</th>
+          <th><?= WebsiteUiText::e('Titel') ?></th>
+          <th><?= WebsiteUiText::e('Status') ?></th>
+          <th><?= WebsiteUiText::e('Eingänge') ?></th>
+          <th><?= WebsiteUiText::e('Geändert') ?></th>
           <th></th>
         </tr>
       </thead>
       <tbody>
         <?php if ($forms === []) : ?>
           <tr>
-            <td colspan="5" class="dg-table__empty">Noch keine Formulare. Legen Sie z.&nbsp;B. ein Kontaktformular an und betten Sie es in eine Seite ein.</td>
+            <td colspan="5" class="dg-table__empty"><?= WebsiteUiText::e('Noch keine Formulare. Legen Sie z. B. ein Kontaktformular an und betten Sie es in eine Seite ein.') ?></td>
           </tr>
         <?php else : ?>
           <?php foreach ($forms as $row) : ?>
@@ -93,7 +91,7 @@ $statusLabels = WebsiteFormRepository::statusOptions();
               <td class="dg-table__actions">
                 <div class="dg-table__actions-group">
                   <a class="dg-button dg-button--small" href="/app?page=website-formular-form&amp;action=edit&amp;id=<?= $fid ?>"><?= $canEdit ? 'Bearbeiten' : 'Anzeigen' ?></a>
-                  <a class="dg-button dg-button--small" href="/app?page=website-formular-inbox&amp;id=<?= $fid ?>">Eingänge</a>
+                  <a class="dg-button dg-button--small" href="/app?page=website-formular-inbox&amp;id=<?= $fid ?>"><?= WebsiteUiText::e('Eingänge') ?></a>
                 </div>
               </td>
             </tr>

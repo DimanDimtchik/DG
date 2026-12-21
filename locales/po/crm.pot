@@ -25350,3 +25350,1533 @@ msgstr "Zyklen"
 msgctxt "crm.warehouse.zyklus_in_der_varianten_zuordnung_nicht_erlaubt"
 msgid "Zyklus in der Varianten-Zuordnung nicht erlaubt."
 msgstr "Zyklus in der Varianten-Zuordnung nicht erlaubt."
+
+#. crm.website.1_spalte
+msgctxt "crm.website.1_spalte"
+msgid "1 Spalte"
+msgstr "1 Spalte"
+
+#. crm.website.2_spalten
+msgctxt "crm.website.2_spalten"
+msgid "2 Spalten"
+msgstr "2 Spalten"
+
+#. crm.website.30_tage
+msgctxt "crm.website.30_tage"
+msgid "30 Tage"
+msgstr "30 Tage"
+
+#. crm.website.3_spalten
+msgctxt "crm.website.3_spalten"
+msgid "3 Spalten"
+msgstr "3 Spalten"
+
+#. crm.website.7_tage
+msgctxt "crm.website.7_tage"
+msgid "7 Tage"
+msgstr "7 Tage"
+
+#. crm.website.90_tage
+msgctxt "crm.website.90_tage"
+msgid "90 Tage"
+msgstr "90 Tage"
+
+#. crm.website.abbrechen
+msgctxt "crm.website.abbrechen"
+msgid "Abbrechen"
+msgstr "Abbrechen"
+
+#. crm.website.absenden_button
+msgctxt "crm.website.absenden_button"
+msgid "Absenden-Button"
+msgstr "Absenden-Button"
+
+#. crm.website.absender
+msgctxt "crm.website.absender"
+msgid "Absender"
+msgstr "Absender"
+
+#. crm.website.abstand
+msgctxt "crm.website.abstand"
+msgid "Abstand"
+msgstr "Abstand"
+
+#. crm.website.abstand_icon_text
+msgctxt "crm.website.abstand_icon_text"
+msgid "Abstand Icon–Text"
+msgstr "Abstand Icon–Text"
+
+#. crm.website.aktiv
+msgctxt "crm.website.aktiv"
+msgid "Aktiv"
+msgstr "Aktiv"
+
+#. crm.website.alle_angelegten_seiten_sind_bereits_im_menue
+msgctxt "crm.website.alle_angelegten_seiten_sind_bereits_im_menue"
+msgid "Alle angelegten Seiten sind bereits im Menü."
+msgstr "Alle angelegten Seiten sind bereits im Menü."
+
+#. crm.website.allgemein
+msgctxt "crm.website.allgemein"
+msgid "Allgemein"
+msgstr "Allgemein"
+
+#. crm.website.allgemeine_geschaeftsbedingungen
+msgctxt "crm.website.allgemeine_geschaeftsbedingungen"
+msgid "Allgemeine Geschäftsbedingungen"
+msgstr "Allgemeine Geschäftsbedingungen"
+
+#. crm.website.alternativ_per_ssh
+msgctxt "crm.website.alternativ_per_ssh"
+msgid "Alternativ per SSH:"
+msgstr "Alternativ per SSH:"
+
+#. crm.website.angelegt_werden
+msgctxt "crm.website.angelegt_werden"
+msgid "angelegt werden."
+msgstr "angelegt werden."
+
+#. crm.website.angelegte_seiten_die_noch_nicht_im_menue_stehen_klicken_zum_uebernehmen
+msgctxt "crm.website.angelegte_seiten_die_noch_nicht_im_menue_stehen_klicken_zum_uebernehmen"
+msgid "Angelegte Seiten, die noch nicht im Menü stehen. Klicken zum Übernehmen."
+msgstr "Angelegte Seiten, die noch nicht im Menü stehen. Klicken zum Übernehmen."
+
+#. crm.website.anlegen
+msgctxt "crm.website.anlegen"
+msgid "Anlegen"
+msgstr "Anlegen"
+
+#. crm.website.anliegen_termin_artikel
+msgctxt "crm.website.anliegen_termin_artikel"
+msgid "Anliegen (Termin/Artikel)"
+msgstr "Anliegen (Termin/Artikel)"
+
+#. crm.website.anzeigen
+msgctxt "crm.website.anzeigen"
+msgid "Anzeigen"
+msgstr "Anzeigen"
+
+#. crm.website.artikel_dl
+msgctxt "crm.website.artikel_dl"
+msgid "Artikel / DL"
+msgstr "Artikel / DL"
+
+#. crm.website.auch_im_wartungsmodus_diesen_listeneintrag_brauchen_sie_fuer_uebersicht_und_webs
+msgctxt "crm.website.auch_im_wartungsmodus_diesen_listeneintrag_brauchen_sie_fuer_uebersicht_und_webs"
+msgid "(auch im Wartungsmodus). Diesen Listeneintrag brauchen Sie für Übersicht und Website-Menü — den Slug bitte auf"
+msgstr "(auch im Wartungsmodus). Diesen Listeneintrag brauchen Sie für Übersicht und Website-Menü — den Slug bitte auf"
+
+#. crm.website.aufrufe
+msgctxt "crm.website.aufrufe"
+msgid "Aufrufe"
+msgstr "Aufrufe"
+
+#. crm.website.aufrufe_der_letzten
+msgctxt "crm.website.aufrufe_der_letzten"
+msgid "Aufrufe der letzten"
+msgstr "Aufrufe der letzten"
+
+#. crm.website.aufrufe_pro_tag
+msgctxt "crm.website.aufrufe_pro_tag"
+msgid "Aufrufe pro Tag"
+msgstr "Aufrufe pro Tag"
+
+#. crm.website.aus
+msgctxt "crm.website.aus"
+msgid "Aus"
+msgstr "Aus"
+
+#. crm.website.automatisch
+msgctxt "crm.website.automatisch"
+msgid "Automatisch"
+msgstr "Automatisch"
+
+#. crm.website.automatisch_umschalten_ab_breite
+msgctxt "crm.website.automatisch_umschalten_ab_breite"
+msgid "Automatisch (Umschalten ab Breite)"
+msgstr "Automatisch (Umschalten ab Breite)"
+
+#. crm.website.automatisch_vorschlag
+msgctxt "crm.website.automatisch_vorschlag"
+msgid "Automatisch (Vorschlag)"
+msgstr "Automatisch (Vorschlag)"
+
+#. crm.website.badge_optional
+msgctxt "crm.website.badge_optional"
+msgid "Badge (optional)"
+msgstr "Badge (optional)"
+
+#. crm.website.bearbeiten
+msgctxt "crm.website.bearbeiten"
+msgid "Bearbeiten"
+msgstr "Bearbeiten"
+
+#. crm.website.bei_reinen_dropdown_eltern_kann_stehen
+msgctxt "crm.website.bei_reinen_dropdown_eltern_kann_stehen"
+msgid "Bei reinen Dropdown-Eltern kann „#“ stehen."
+msgstr "Bei reinen Dropdown-Eltern kann „#“ stehen."
+
+#. crm.website.beispieltext_auf_der_oeffentlichen_seite_die_farben_gelten_nach_dem_speichern_fu
+msgctxt "crm.website.beispieltext_auf_der_oeffentlichen_seite_die_farben_gelten_nach_dem_speichern_fu"
+msgid "Beispieltext auf der öffentlichen Seite. Die Farben gelten nach dem Speichern für Kopf, Text und Buttons."
+msgstr "Beispieltext auf der öffentlichen Seite. Die Farben gelten nach dem Speichern für Kopf, Text und Buttons."
+
+#. crm.website.belassen_stellen_pflegen_hr_zu_stellen
+msgctxt "crm.website.belassen_stellen_pflegen_hr_zu_stellen"
+msgid "belassen. Stellen pflegen: HR → Stellen."
+msgstr "belassen. Stellen pflegen: HR → Stellen."
+
+#. crm.website.bestehende_seiten_ueberschreiben_startseite_kontakt_rechtstexte
+msgctxt "crm.website.bestehende_seiten_ueberschreiben_startseite_kontakt_rechtstexte"
+msgid "Bestehende Seiten überschreiben (Startseite, Kontakt, Rechtstexte)"
+msgstr "Bestehende Seiten überschreiben (Startseite, Kontakt, Rechtstexte)"
+
+#. crm.website.bezeichnung
+msgctxt "crm.website.bezeichnung"
+msgid "Bezeichnung"
+msgstr "Bezeichnung"
+
+#. crm.website.bild
+msgctxt "crm.website.bild"
+msgid "Bild"
+msgstr "Bild"
+
+#. crm.website.bitte_waehlen
+msgctxt "crm.website.bitte_waehlen"
+msgid "— bitte wählen —"
+msgstr "— bitte wählen —"
+
+#. crm.website.bloecke
+msgctxt "crm.website.bloecke"
+msgid "Blöcke"
+msgstr "Blöcke"
+
+#. crm.website.buchungsnummer
+msgctxt "crm.website.buchungsnummer"
+msgid "Buchungsnummer"
+msgstr "Buchungsnummer"
+
+#. crm.website.button
+msgctxt "crm.website.button"
+msgid "Button"
+msgstr "Button"
+
+#. crm.website.buttons_links_und_kopfzeile
+msgctxt "crm.website.buttons_links_und_kopfzeile"
+msgid "Buttons, Links und Kopfzeile"
+msgstr "Buttons, Links und Kopfzeile"
+
+#. crm.website.c_firma_impressum
+msgctxt "crm.website.c_firma_impressum"
+msgid "© Firma · Impressum"
+msgstr "© Firma · Impressum"
+
+#. crm.website.checkboxen
+msgctxt "crm.website.checkboxen"
+msgid "Checkboxen"
+msgstr "Checkboxen"
+
+#. crm.website.darstellung
+msgctxt "crm.website.darstellung"
+msgid "Darstellung"
+msgstr "Darstellung"
+
+#. crm.website.datei_upload
+msgctxt "crm.website.datei_upload"
+msgid "Datei-Upload"
+msgstr "Datei-Upload"
+
+#. crm.website.dateien
+msgctxt "crm.website.dateien"
+msgid "Dateien"
+msgstr "Dateien"
+
+#. crm.website.datenbank_nicht_verbunden
+msgctxt "crm.website.datenbank_nicht_verbunden"
+msgid "Datenbank nicht verbunden."
+msgstr "Datenbank nicht verbunden."
+
+#. crm.website.datenbank_nicht_verbunden_formulare_benoetigen
+msgctxt "crm.website.datenbank_nicht_verbunden_formulare_benoetigen"
+msgid "Datenbank nicht verbunden. Formulare benötigen"
+msgstr "Datenbank nicht verbunden. Formulare benötigen"
+
+#. crm.website.datenbank_nicht_verbunden_seiten_koennen_erst_nach_konfiguration_unter
+msgctxt "crm.website.datenbank_nicht_verbunden_seiten_koennen_erst_nach_konfiguration_unter"
+msgid "Datenbank nicht verbunden. Seiten können erst nach Konfiguration unter"
+msgstr "Datenbank nicht verbunden. Seiten können erst nach Konfiguration unter"
+
+#. crm.website.datenschutz
+msgctxt "crm.website.datenschutz"
+msgid "Datenschutz"
+msgstr "Datenschutz"
+
+#. crm.website.datenschutzerklaerung
+msgctxt "crm.website.datenschutzerklaerung"
+msgid "Datenschutzerklärung"
+msgstr "Datenschutzerklärung"
+
+#. crm.website.datum
+msgctxt "crm.website.datum"
+msgid "Datum"
+msgstr "Datum"
+
+#. crm.website.design
+msgctxt "crm.website.design"
+msgid "Design"
+msgstr "Design"
+
+#. crm.website.design_speichern
+msgctxt "crm.website.design_speichern"
+msgid "Design speichern"
+msgstr "Design speichern"
+
+#. crm.website.detaillierte_auswertungen_geraete_kampagnen_finden_sie_dort_bei_google
+msgctxt "crm.website.detaillierte_auswertungen_geraete_kampagnen_finden_sie_dort_bei_google"
+msgid "— detaillierte Auswertungen (Geräte, Kampagnen, …) finden Sie dort bei Google."
+msgstr "— detaillierte Auswertungen (Geräte, Kampagnen, …) finden Sie dort bei Google."
+
+#. crm.website.die_oeffentliche_stellenliste_und_die_bewerbungsformulare_laufen_unter
+msgctxt "crm.website.die_oeffentliche_stellenliste_und_die_bewerbungsformulare_laufen_unter"
+msgid "Die öffentliche Stellenliste und die Bewerbungsformulare laufen unter"
+msgstr "Die öffentliche Stellenliste und die Bewerbungsformulare laufen unter"
+
+#. crm.website.diese_seite_wirklich_loeschen
+msgctxt "crm.website.diese_seite_wirklich_loeschen"
+msgid "Diese Seite wirklich löschen?"
+msgstr "Diese Seite wirklich löschen?"
+
+#. crm.website.dieses_formular_und_alle_eingaenge_wirklich_loeschen
+msgctxt "crm.website.dieses_formular_und_alle_eingaenge_wirklich_loeschen"
+msgid "Dieses Formular und alle Eingänge wirklich löschen?"
+msgstr "Dieses Formular und alle Eingänge wirklich löschen?"
+
+#. crm.website.dropdown
+msgctxt "crm.website.dropdown"
+msgid "Dropdown"
+msgstr "Dropdown"
+
+#. crm.website.drucken
+msgctxt "crm.website.drucken"
+msgid "Drucken"
+msgstr "Drucken"
+
+#. crm.website.duenn
+msgctxt "crm.website.duenn"
+msgid "Dünn"
+msgstr "Dünn"
+
+#. crm.website.e_mail
+msgctxt "crm.website.e_mail"
+msgid "E-Mail"
+msgstr "E-Mail"
+
+#. crm.website.e_mail_fuer_fragen
+msgctxt "crm.website.e_mail_fuer_fragen"
+msgid "E-Mail für Fragen"
+msgstr "E-Mail für Fragen"
+
+#. crm.website.eigene_farbe
+msgctxt "crm.website.eigene_farbe"
+msgid "Eigene Farbe"
+msgstr "Eigene Farbe"
+
+#. crm.website.eigene_hover_farbe
+msgctxt "crm.website.eigene_hover_farbe"
+msgid "Eigene Hover-Farbe"
+msgstr "Eigene Hover-Farbe"
+
+#. crm.website.einbinden_seiten_block_formular_oder_shortcode
+msgctxt "crm.website.einbinden_seiten_block_formular_oder_shortcode"
+msgid "Einbinden: Seiten-Block „Formular“ oder Shortcode"
+msgstr "Einbinden: Seiten-Block „Formular“ oder Shortcode"
+
+#. crm.website.einen_block_oder_eine_spalte_in_der_vorschau_auswaehlen
+msgctxt "crm.website.einen_block_oder_eine_spalte_in_der_vorschau_auswaehlen"
+msgid "Einen Block oder eine Spalte in der Vorschau auswählen."
+msgstr "Einen Block oder eine Spalte in der Vorschau auswählen."
+
+#. crm.website.eingaenge
+msgctxt "crm.website.eingaenge"
+msgid "Eingänge"
+msgstr "Eingänge"
+
+#. crm.website.eingaenge_2
+msgctxt "crm.website.eingaenge_2"
+msgid "Eingänge:"
+msgstr "Eingänge:"
+
+#. crm.website.einsendung
+msgctxt "crm.website.einsendung"
+msgid "Einsendung #"
+msgstr "Einsendung #"
+
+#. crm.website.einsendung_geloescht
+msgctxt "crm.website.einsendung_geloescht"
+msgid "Einsendung gelöscht."
+msgstr "Einsendung gelöscht."
+
+#. crm.website.einsendung_loeschen
+msgctxt "crm.website.einsendung_loeschen"
+msgid "Einsendung löschen?"
+msgstr "Einsendung löschen?"
+
+#. crm.website.einstellungen
+msgctxt "crm.website.einstellungen"
+msgid "Einstellungen"
+msgstr "Einstellungen"
+
+#. crm.website.einstellungen_zu_datenbank
+msgctxt "crm.website.einstellungen_zu_datenbank"
+msgid "Einstellungen → Datenbank"
+msgstr "Einstellungen → Datenbank"
+
+#. crm.website.eintrag
+msgctxt "crm.website.eintrag"
+msgid "Eintrag"
+msgstr "Eintrag"
+
+#. crm.website.eng
+msgctxt "crm.website.eng"
+msgid "Eng"
+msgstr "Eng"
+
+#. crm.website.entfernen
+msgctxt "crm.website.entfernen"
+msgid "Entfernen"
+msgstr "Entfernen"
+
+#. crm.website.entwurf
+msgctxt "crm.website.entwurf"
+msgid "Entwurf"
+msgstr "Entwurf"
+
+#. crm.website.externe_referrer
+msgctxt "crm.website.externe_referrer"
+msgid "Externe Referrer"
+msgstr "Externe Referrer"
+
+#. crm.website.farbe
+msgctxt "crm.website.farbe"
+msgid "Farbe"
+msgstr "Farbe"
+
+#. crm.website.farben
+msgctxt "crm.website.farben"
+msgid "Farben"
+msgstr "Farben"
+
+#. crm.website.farben_der_oeffentlichen_website_die_crm_oberflaeche_bleibt_unveraendert_einstel
+msgctxt "crm.website.farben_der_oeffentlichen_website_die_crm_oberflaeche_bleibt_unveraendert_einstel"
+msgid "Farben der öffentlichen Website. Die CRM-Oberfläche bleibt unverändert (Einstellungen → Software Design)."
+msgstr "Farben der öffentlichen Website. Die CRM-Oberfläche bleibt unverändert (Einstellungen → Software Design)."
+
+#. crm.website.feld_anklicken_oder_formular_einstellungen_bearbeiten
+msgctxt "crm.website.feld_anklicken_oder_formular_einstellungen_bearbeiten"
+msgid "Feld anklicken oder Formular-Einstellungen bearbeiten."
+msgstr "Feld anklicken oder Formular-Einstellungen bearbeiten."
+
+#. crm.website.felder
+msgctxt "crm.website.felder"
+msgid "Felder"
+msgstr "Felder"
+
+#. crm.website.felder_links_waehlen_in_der_vorschau_anordnen_rechts_konfigurieren_wie_beim_seit
+msgctxt "crm.website.felder_links_waehlen_in_der_vorschau_anordnen_rechts_konfigurieren_wie_beim_seit"
+msgid "Felder links wählen, in der Vorschau anordnen, rechts konfigurieren — wie beim Seiten-Editor."
+msgstr "Felder links wählen, in der Vorschau anordnen, rechts konfigurieren — wie beim Seiten-Editor."
+
+#. crm.website.fertige_abschnitte_einfuegen_danach_anpassen
+msgctxt "crm.website.fertige_abschnitte_einfuegen_danach_anpassen"
+msgid "Fertige Abschnitte einfügen — danach anpassen."
+msgstr "Fertige Abschnitte einfügen — danach anpassen."
+
+#. crm.website.fest_uebernehmen
+msgctxt "crm.website.fest_uebernehmen"
+msgid "Fest übernehmen"
+msgstr "Fest übernehmen"
+
+#. crm.website.firmenname
+msgctxt "crm.website.firmenname"
+msgid "Firmenname"
+msgstr "Firmenname"
+
+#. crm.website.flash.bootstrap_done
+msgctxt "crm.website.flash.bootstrap_done"
+msgid "Pflichtseiten eingerichtet. {summary}"
+msgstr "Pflichtseiten eingerichtet. {summary}"
+
+#. crm.website.flash.forms_migrated
+msgctxt "crm.website.flash.forms_migrated"
+msgid "{count} Seite(n): klassische Kontaktblöcke → Formulare umgestellt."
+msgstr "{count} Seite(n): klassische Kontaktblöcke → Formulare umgestellt."
+
+#. crm.website.flash.inbox_count
+msgctxt "crm.website.flash.inbox_count"
+msgid "Eingänge: {count}"
+msgstr "Eingänge: {count}"
+
+#. crm.website.flash.menu_entry_num
+msgctxt "crm.website.flash.menu_entry_num"
+msgid "Eintrag {n}"
+msgstr "Eintrag {n}"
+
+#. crm.website.flash.pages_count
+msgctxt "crm.website.flash.pages_count"
+msgid "Öffentliche Website-Seiten — {count} Einträge"
+msgstr "Öffentliche Website-Seiten — {count} Einträge"
+
+#. crm.website.flash.submission_num
+msgctxt "crm.website.flash.submission_num"
+msgid "Einsendung #{id}"
+msgstr "Einsendung #{id}"
+
+#. crm.website.flash.support_started
+msgctxt "crm.website.flash.support_started"
+msgid "Support-Freigabe gestartet ({hours} Std.)."
+msgstr "Support-Freigabe gestartet ({hours} Std.)."
+
+#. crm.website.format_g_ohne_tag_manager_verwenden
+msgctxt "crm.website.format_g_ohne_tag_manager_verwenden"
+msgid "Format: G-… (ohne Tag Manager verwenden)"
+msgstr "Format: G-… (ohne Tag Manager verwenden)"
+
+#. crm.website.format_gtm_bevorzugt_wenn_sie_tags_in_gtm_pflegen
+msgctxt "crm.website.format_gtm_bevorzugt_wenn_sie_tags_in_gtm_pflegen"
+msgid "Format: GTM-… — bevorzugt, wenn Sie Tags in GTM pflegen"
+msgstr "Format: GTM-… — bevorzugt, wenn Sie Tags in GTM pflegen"
+
+#. crm.website.formular
+msgctxt "crm.website.formular"
+msgid "Formular"
+msgstr "Formular"
+
+#. crm.website.formular_bearbeiten
+msgctxt "crm.website.formular_bearbeiten"
+msgid "Formular bearbeiten"
+msgstr "Formular bearbeiten"
+
+#. crm.website.formular_flyer_mit_gutscheinnummer_format_und_layout_aus_der_vorlage_terminkalen
+msgctxt "crm.website.formular_flyer_mit_gutscheinnummer_format_und_layout_aus_der_vorlage_terminkalen"
+msgid "Formular-Flyer mit Gutscheinnummer — Format und Layout aus der Vorlage. (Terminkalender-QR separat unter Einstellungen.)"
+msgstr "Formular-Flyer mit Gutscheinnummer — Format und Layout aus der Vorlage. (Terminkalender-QR separat unter Einstellungen.)"
+
+#. crm.website.formular_geloescht
+msgctxt "crm.website.formular_geloescht"
+msgid "Formular gelöscht."
+msgstr "Formular gelöscht."
+
+#. crm.website.formular_gespeichert
+msgctxt "crm.website.formular_gespeichert"
+msgid "Formular gespeichert."
+msgstr "Formular gespeichert."
+
+#. crm.website.formular_nicht_gefunden
+msgctxt "crm.website.formular_nicht_gefunden"
+msgid "Formular nicht gefunden."
+msgstr "Formular nicht gefunden."
+
+#. crm.website.formular_speichern
+msgctxt "crm.website.formular_speichern"
+msgid "Formular speichern"
+msgstr "Formular speichern"
+
+#. crm.website.formulare
+msgctxt "crm.website.formulare"
+msgid "Formulare"
+msgstr "Formulare"
+
+#. crm.website.formulareingaenge
+msgctxt "crm.website.formulareingaenge"
+msgid "Formulareingänge"
+msgstr "Formulareingänge"
+
+#. crm.website.formularvorschau
+msgctxt "crm.website.formularvorschau"
+msgid "Formularvorschau"
+msgstr "Formularvorschau"
+
+#. crm.website.fuer_geraete_quellen_und_conversion_pfade_die_google_oberflaeche_nutzen_hier_nur
+msgctxt "crm.website.fuer_geraete_quellen_und_conversion_pfade_die_google_oberflaeche_nutzen_hier_nur"
+msgid "Für Geräte, Quellen und Conversion-Pfade die Google-Oberfläche nutzen. Hier nur Aufrufzahlen aus dem CRM."
+msgstr "Für Geräte, Quellen und Conversion-Pfade die Google-Oberfläche nutzen. Hier nur Aufrufzahlen aus dem CRM."
+
+#. crm.website.fusszeile
+msgctxt "crm.website.fusszeile"
+msgid "Fußzeile"
+msgstr "Fußzeile"
+
+#. crm.website.g_xxxxxxxx
+msgctxt "crm.website.g_xxxxxxxx"
+msgid "G-XXXXXXXX"
+msgstr "G-XXXXXXXX"
+
+#. crm.website.galerie
+msgctxt "crm.website.galerie"
+msgid "Galerie"
+msgstr "Galerie"
+
+#. crm.website.geaendert
+msgctxt "crm.website.geaendert"
+msgid "Geändert"
+msgstr "Geändert"
+
+#. crm.website.gesamt_gespeichert
+msgctxt "crm.website.gesamt_gespeichert"
+msgid "Gesamt (gespeichert)"
+msgstr "Gesamt (gespeichert)"
+
+#. crm.website.gespeichert_werden_pfad_zeitpunkt_und_ggf_referrer_host_keine_ip_adressen_erfass
+msgctxt "crm.website.gespeichert_werden_pfad_zeitpunkt_und_ggf_referrer_host_keine_ip_adressen_erfass"
+msgid "Gespeichert werden Pfad, Zeitpunkt und ggf. Referrer-Host — keine IP-Adressen. Erfassung nur bei Einwilligung „Statistik“. Vorschau-Aufrufe und Bots werden übersprungen."
+msgstr "Gespeichert werden Pfad, Zeitpunkt und ggf. Referrer-Host — keine IP-Adressen. Erfassung nur bei Einwilligung „Statistik“. Vorschau-Aufrufe und Bots werden übersprungen."
+
+#. crm.website.gestalten_sie_die_seite_wie_jede_andere_texte_bilder_videos_und_galerien_ober_od
+msgctxt "crm.website.gestalten_sie_die_seite_wie_jede_andere_texte_bilder_videos_und_galerien_ober_od"
+msgid "Gestalten Sie die Seite wie jede andere: Texte, Bilder, Videos und Galerien ober- oder unterhalb des Buchungsformulars. Der Block"
+msgstr "Gestalten Sie die Seite wie jede andere: Texte, Bilder, Videos und Galerien ober- oder unterhalb des Buchungsformulars. Der Block"
+
+#. crm.website.google_analytics_4_mess_id
+msgctxt "crm.website.google_analytics_4_mess_id"
+msgid "Google Analytics 4 Mess-ID"
+msgstr "Google Analytics 4 Mess-ID"
+
+#. crm.website.google_analytics_und_tag_manager
+msgctxt "crm.website.google_analytics_und_tag_manager"
+msgid "Google Analytics & Tag Manager"
+msgstr "Google Analytics & Tag Manager"
+
+#. crm.website.google_tag_manager_container_id
+msgctxt "crm.website.google_tag_manager_container_id"
+msgid "Google Tag Manager Container-ID"
+msgstr "Google Tag Manager Container-ID"
+
+#. crm.website.groesse
+msgctxt "crm.website.groesse"
+msgid "Größe"
+msgstr "Größe"
+
+#. crm.website.gross_22_px
+msgctxt "crm.website.gross_22_px"
+msgid "Groß (22 px)"
+msgstr "Groß (22 px)"
+
+#. crm.website.gtm_xxxxxxx
+msgctxt "crm.website.gtm_xxxxxxx"
+msgid "GTM-XXXXXXX"
+msgstr "GTM-XXXXXXX"
+
+#. crm.website.gutschein_flyer
+msgctxt "crm.website.gutschein_flyer"
+msgid "Gutschein-Flyer"
+msgstr "Gutschein-Flyer"
+
+#. crm.website.gutschein_waehlen
+msgctxt "crm.website.gutschein_waehlen"
+msgid "Gutschein wählen"
+msgstr "Gutschein wählen"
+
+#. crm.website.gutscheine
+msgctxt "crm.website.gutscheine"
+msgid "Gutscheine"
+msgstr "Gutscheine"
+
+#. crm.website.hauptfarbe
+msgctxt "crm.website.hauptfarbe"
+msgid "Hauptfarbe"
+msgstr "Hauptfarbe"
+
+#. crm.website.heute
+msgctxt "crm.website.heute"
+msgid "Heute"
+msgstr "Heute"
+
+#. crm.website.hintergrund
+msgctxt "crm.website.hintergrund"
+msgid "Hintergrund"
+msgstr "Hintergrund"
+
+#. crm.website.hintergrundbild
+msgctxt "crm.website.hintergrundbild"
+msgid "Hintergrundbild"
+msgstr "Hintergrundbild"
+
+#. crm.website.hinweistext
+msgctxt "crm.website.hinweistext"
+msgid "Hinweistext"
+msgstr "Hinweistext"
+
+#. crm.website.host
+msgctxt "crm.website.host"
+msgid "Host"
+msgstr "Host"
+
+#. crm.website.hover_farbe
+msgctxt "crm.website.hover_farbe"
+msgid "Hover-Farbe"
+msgstr "Hover-Farbe"
+
+#. crm.website.html
+msgctxt "crm.website.html"
+msgid "HTML"
+msgstr "HTML"
+
+#. crm.website.icon
+msgctxt "crm.website.icon"
+msgid "Icon"
+msgstr "Icon"
+
+#. crm.website.icon_anzeigen
+msgctxt "crm.website.icon_anzeigen"
+msgid "Icon anzeigen"
+msgstr "Icon anzeigen"
+
+#. crm.website.icon_ausblenden
+msgctxt "crm.website.icon_ausblenden"
+msgid "Icon ausblenden"
+msgstr "Icon ausblenden"
+
+#. crm.website.icon_auswaehlen
+msgctxt "crm.website.icon_auswaehlen"
+msgid "Icon auswählen"
+msgstr "Icon auswählen"
+
+#. crm.website.icon_darstellung_untermenue
+msgctxt "crm.website.icon_darstellung_untermenue"
+msgid "Icon-Darstellung (Untermenü)"
+msgstr "Icon-Darstellung (Untermenü)"
+
+#. crm.website.icon_im_mobilen_menue_ausblenden
+msgctxt "crm.website.icon_im_mobilen_menue_ausblenden"
+msgid "Icon im mobilen Menü ausblenden"
+msgstr "Icon im mobilen Menü ausblenden"
+
+#. crm.website.icon_suchen_z_b_mail_kalender_shop
+msgctxt "crm.website.icon_suchen_z_b_mail_kalender_shop"
+msgid "Icon suchen (z. B. mail, kalender, shop)…"
+msgstr "Icon suchen (z. B. mail, kalender, shop)…"
+
+#. crm.website.icons_durchsuchen
+msgctxt "crm.website.icons_durchsuchen"
+msgid "Icons durchsuchen"
+msgstr "Icons durchsuchen"
+
+#. crm.website.immer_als_mobiles_menue
+msgctxt "crm.website.immer_als_mobiles_menue"
+msgid "Immer als mobiles Menü"
+msgstr "Immer als mobiles Menü"
+
+#. crm.website.immer_horizontal
+msgctxt "crm.website.immer_horizontal"
+msgid "Immer horizontal"
+msgstr "Immer horizontal"
+
+#. crm.website.immer_mobil
+msgctxt "crm.website.immer_mobil"
+msgid "Immer mobil"
+msgstr "Immer mobil"
+
+#. crm.website.impressum
+msgctxt "crm.website.impressum"
+msgid "Impressum"
+msgstr "Impressum"
+
+#. crm.website.impressum_datenschutz_agb_und_widerrufsbelehrung_fehlende_seiten_koennen_sie_dir
+msgctxt "crm.website.impressum_datenschutz_agb_und_widerrufsbelehrung_fehlende_seiten_koennen_sie_dir"
+msgid "Impressum, Datenschutz, AGB und Widerrufsbelehrung — fehlende Seiten können Sie direkt anlegen."
+msgstr "Impressum, Datenschutz, AGB und Widerrufsbelehrung — fehlende Seiten können Sie direkt anlegen."
+
+#. crm.website.infoatihre_domainde
+msgctxt "crm.website.infoatihre_domainde"
+msgid "info@ihre-domain.de"
+msgstr "info@ihre-domain.de"
+
+#. crm.website.inhalt_html
+msgctxt "crm.website.inhalt_html"
+msgid "Inhalt (HTML)"
+msgstr "Inhalt (HTML)"
+
+#. crm.website.javascript_im_footer
+msgctxt "crm.website.javascript_im_footer"
+msgid "JavaScript im Footer"
+msgstr "JavaScript im Footer"
+
+#. crm.website.javascript_im_header
+msgctxt "crm.website.javascript_im_header"
+msgid "JavaScript im Header"
+msgstr "JavaScript im Header"
+
+#. crm.website.karriere_bewerbungen
+msgctxt "crm.website.karriere_bewerbungen"
+msgid "Karriere / Bewerbungen."
+msgstr "Karriere / Bewerbungen."
+
+#. crm.website.katalog
+msgctxt "crm.website.katalog"
+msgid "Katalog"
+msgstr "Katalog"
+
+#. crm.website.kein_icon
+msgctxt "crm.website.kein_icon"
+msgid "Kein Icon"
+msgstr "Kein Icon"
+
+#. crm.website.keine_berechtigung_bzw_ungueltiges_formular
+msgctxt "crm.website.keine_berechtigung_bzw_ungueltiges_formular"
+msgid "Keine Berechtigung bzw. ungültiges Formular."
+msgstr "Keine Berechtigung bzw. ungültiges Formular."
+
+#. crm.website.keine_berechtigung_zum_bearbeiten
+msgctxt "crm.website.keine_berechtigung_zum_bearbeiten"
+msgid "Keine Berechtigung zum Bearbeiten."
+msgstr "Keine Berechtigung zum Bearbeiten."
+
+#. crm.website.keine_daten
+msgctxt "crm.website.keine_daten"
+msgid "Keine Daten"
+msgstr "Keine Daten"
+
+#. crm.website.keine_externen_referrer
+msgctxt "crm.website.keine_externen_referrer"
+msgid "Keine externen Referrer"
+msgstr "Keine externen Referrer"
+
+#. crm.website.klein_14_px
+msgctxt "crm.website.klein_14_px"
+msgid "Klein (14 px)"
+msgstr "Klein (14 px)"
+
+#. crm.website.klicken_zum_anhaengen_markiertes_feld_plus_darueber_darunter
+msgctxt "crm.website.klicken_zum_anhaengen_markiertes_feld_plus_darueber_darunter"
+msgid "Klicken zum Anhängen. Markiertes Feld: Plus darüber/darunter."
+msgstr "Klicken zum Anhängen. Markiertes Feld: Plus darüber/darunter."
+
+#. crm.website.kopf_und_fuss
+msgctxt "crm.website.kopf_und_fuss"
+msgid "Kopf & Fuß"
+msgstr "Kopf & Fuß"
+
+#. crm.website.kopf_und_fuss_gespeichert
+msgctxt "crm.website.kopf_und_fuss_gespeichert"
+msgid "Kopf und Fuß gespeichert."
+msgstr "Kopf und Fuß gespeichert."
+
+#. crm.website.kopf_und_fuss_speichern
+msgctxt "crm.website.kopf_und_fuss_speichern"
+msgid "Kopf & Fuß speichern"
+msgstr "Kopf & Fuß speichern"
+
+#. crm.website.kopfzeile
+msgctxt "crm.website.kopfzeile"
+msgid "Kopfzeile"
+msgstr "Kopfzeile"
+
+#. crm.website.kraeftig
+msgctxt "crm.website.kraeftig"
+msgid "Kräftig"
+msgstr "Kräftig"
+
+#. crm.website.kurzer_satz_unter_dem_titel
+msgctxt "crm.website.kurzer_satz_unter_dem_titel"
+msgid "Kurzer Satz unter dem Titel"
+msgstr "Kurzer Satz unter dem Titel"
+
+#. crm.website.leer_lassen_aktuelles_bild_behalten_standard_aufbau_grafik
+msgctxt "crm.website.leer_lassen_aktuelles_bild_behalten_standard_aufbau_grafik"
+msgid "Leer lassen = aktuelles Bild behalten. Standard: Aufbau-Grafik."
+msgstr "Leer lassen = aktuelles Bild behalten. Standard: Aufbau-Grafik."
+
+#. crm.website.leeren_menuepunkt_hinzufuegen
+msgctxt "crm.website.leeren_menuepunkt_hinzufuegen"
+msgid "Leeren Menüpunkt hinzufügen"
+msgstr "Leeren Menüpunkt hinzufügen"
+
+#. crm.website.legen_sie_fest_ob_die_navigation_immer_horizontal_immer_als_mobiles_menue_oder_a
+msgctxt "crm.website.legen_sie_fest_ob_die_navigation_immer_horizontal_immer_als_mobiles_menue_oder_a"
+msgid "Legen Sie fest, ob die Navigation immer horizontal, immer als mobiles Menü oder ab einer Breite umgeschaltet wird."
+msgstr "Legen Sie fest, ob die Navigation immer horizontal, immer als mobiles Menü oder ab einer Breite umgeschaltet wird."
+
+#. crm.website.legt_impressum_datenschutz_agb_eine_branchenspezifische_startseite_die_online_te
+msgctxt "crm.website.legt_impressum_datenschutz_agb_eine_branchenspezifische_startseite_die_online_te"
+msgid "Legt Impressum, Datenschutz, AGB, eine branchenspezifische Startseite, die Online-Terminbuchung (Terminkalender), Kontaktformular mit Datenschutz-Hinweis und das Navigationsmenü an. Nutzt Ihre Firmendaten aus den Einstellungen."
+msgstr "Legt Impressum, Datenschutz, AGB, eine branchenspezifische Startseite, die Online-Terminbuchung (Terminkalender), Kontaktformular mit Datenschutz-Hinweis und das Navigationsmenü an. Nutzt Ihre Firmendaten aus den Einstellungen."
+
+#. crm.website.link
+msgctxt "crm.website.link"
+msgid "Link"
+msgstr "Link"
+
+#. crm.website.links_vom_text
+msgctxt "crm.website.links_vom_text"
+msgid "Links vom Text"
+msgstr "Links vom Text"
+
+#. crm.website.liste
+msgctxt "crm.website.liste"
+msgid "Liste"
+msgstr "Liste"
+
+#. crm.website.loeschen
+msgctxt "crm.website.loeschen"
+msgid "Löschen"
+msgstr "Löschen"
+
+#. crm.website.lokale_seitenaufrufe_nur_mit_cookie_zustimmung_statistik_und_links_zu_google
+msgctxt "crm.website.lokale_seitenaufrufe_nur_mit_cookie_zustimmung_statistik_und_links_zu_google"
+msgid "Lokale Seitenaufrufe (nur mit Cookie-Zustimmung „Statistik“) und Links zu Google."
+msgstr "Lokale Seitenaufrufe (nur mit Cookie-Zustimmung „Statistik“) und Links zu Google."
+
+#. crm.website.meistbesuchte_pfade
+msgctxt "crm.website.meistbesuchte_pfade"
+msgid "Meistbesuchte Pfade"
+msgstr "Meistbesuchte Pfade"
+
+#. crm.website.menue
+msgctxt "crm.website.menue"
+msgid "Menü"
+msgstr "Menü"
+
+#. crm.website.menue_gespeichert
+msgctxt "crm.website.menue_gespeichert"
+msgid "Menü gespeichert."
+msgstr "Menü gespeichert."
+
+#. crm.website.menue_speichern
+msgctxt "crm.website.menue_speichern"
+msgid "Menü speichern"
+msgstr "Menü speichern"
+
+#. crm.website.menuedarstellung
+msgctxt "crm.website.menuedarstellung"
+msgid "Menüdarstellung"
+msgstr "Menüdarstellung"
+
+#. crm.website.menuepunkte
+msgctxt "crm.website.menuepunkte"
+msgid "Menüpunkte"
+msgstr "Menüpunkte"
+
+#. crm.website.mittel_18_px
+msgctxt "crm.website.mittel_18_px"
+msgid "Mittel (18 px)"
+msgstr "Mittel (18 px)"
+
+#. crm.website.mobil_immer_hamburger_menue
+msgctxt "crm.website.mobil_immer_hamburger_menue"
+msgid "Mobil (immer Hamburger-Menü)"
+msgstr "Mobil (immer Hamburger-Menü)"
+
+#. crm.website.nachricht
+msgctxt "crm.website.nachricht"
+msgid "Nachricht"
+msgstr "Nachricht"
+
+#. crm.website.name
+msgctxt "crm.website.name"
+msgid "Name"
+msgstr "Name"
+
+#. crm.website.navigation_der_oeffentlichen_website_unterpunkte_und_nur_eingeloggt_steuern_was
+msgctxt "crm.website.navigation_der_oeffentlichen_website_unterpunkte_und_nur_eingeloggt_steuern_was"
+msgid "Navigation der öffentlichen Website. Unterpunkte und „Nur eingeloggt“ steuern, was Besucher sehen."
+msgstr "Navigation der öffentlichen Website. Unterpunkte und „Nur eingeloggt“ steuern, was Besucher sehen."
+
+#. crm.website.neu
+msgctxt "crm.website.neu"
+msgid "Neu"
+msgstr "Neu"
+
+#. crm.website.neue_seite
+msgctxt "crm.website.neue_seite"
+msgid "Neue Seite"
+msgstr "Neue Seite"
+
+#. crm.website.neues_formular
+msgctxt "crm.website.neues_formular"
+msgid "Neues Formular"
+msgstr "Neues Formular"
+
+#. crm.website.noch_keine_daten_sobald_besucher_der_statistik_zustimmen_erscheinen_aufrufe_hier
+msgctxt "crm.website.noch_keine_daten_sobald_besucher_der_statistik_zustimmen_erscheinen_aufrufe_hier"
+msgid "Noch keine Daten. Sobald Besucher der Statistik zustimmen, erscheinen Aufrufe hier."
+msgstr "Noch keine Daten. Sobald Besucher der Statistik zustimmen, erscheinen Aufrufe hier."
+
+#. crm.website.noch_keine_eingaenge
+msgctxt "crm.website.noch_keine_eingaenge"
+msgid "Noch keine Eingänge."
+msgstr "Noch keine Eingänge."
+
+#. crm.website.noch_keine_formulare_legen_sie_z_b_ein_kontaktformular_an_und_betten_sie_es_in_e
+msgctxt "crm.website.noch_keine_formulare_legen_sie_z_b_ein_kontaktformular_an_und_betten_sie_es_in_e"
+msgid "Noch keine Formulare. Legen Sie z. B. ein Kontaktformular an und betten Sie es in eine Seite ein."
+msgstr "Noch keine Formulare. Legen Sie z. B. ein Kontaktformular an und betten Sie es in eine Seite ein."
+
+#. crm.website.noch_keine_mess_id_hinterlegt
+msgctxt "crm.website.noch_keine_mess_id_hinterlegt"
+msgid "Noch keine Mess-ID hinterlegt."
+msgstr "Noch keine Mess-ID hinterlegt."
+
+#. crm.website.noch_keine_weiteren_seiten_legen_sie_die_startseite_an_und_gestalten_sie_sie_im
+msgctxt "crm.website.noch_keine_weiteren_seiten_legen_sie_die_startseite_an_und_gestalten_sie_sie_im"
+msgid "Noch keine weiteren Seiten. Legen Sie die Startseite an und gestalten Sie sie im Editor."
+msgstr "Noch keine weiteren Seiten. Legen Sie die Startseite an und gestalten Sie sie im Editor."
+
+#. crm.website.noch_nicht_angelegt
+msgctxt "crm.website.noch_nicht_angelegt"
+msgid "Noch nicht angelegt"
+msgstr "Noch nicht angelegt"
+
+#. crm.website.normal
+msgctxt "crm.website.normal"
+msgid "Normal"
+msgstr "Normal"
+
+#. crm.website.nur_ansicht
+msgctxt "crm.website.nur_ansicht"
+msgid "Nur Ansicht"
+msgstr "Nur Ansicht"
+
+#. crm.website.nur_bei_automatisch_beispiel_768_tablet_und_schmaler
+msgctxt "crm.website.nur_bei_automatisch_beispiel_768_tablet_und_schmaler"
+msgid "Nur bei „Automatisch“. Beispiel: 768 = Tablet und schmaler."
+msgstr "Nur bei „Automatisch“. Beispiel: 768 = Tablet und schmaler."
+
+#. crm.website.nur_eingeloggt
+msgctxt "crm.website.nur_eingeloggt"
+msgid "Nur eingeloggt"
+msgstr "Nur eingeloggt"
+
+#. crm.website.nur_fuer_eingeloggte_nutzer
+msgctxt "crm.website.nur_fuer_eingeloggte_nutzer"
+msgid "Nur für eingeloggte Nutzer"
+msgstr "Nur für eingeloggte Nutzer"
+
+#. crm.website.nur_kleinbuchstaben_zahlen_und_bindestriche_leer_lassen_zum_automatischen_erzeug
+msgctxt "crm.website.nur_kleinbuchstaben_zahlen_und_bindestriche_leer_lassen_zum_automatischen_erzeug"
+msgid "Nur Kleinbuchstaben, Zahlen und Bindestriche. Leer lassen zum automatischen Erzeugen."
+msgstr "Nur Kleinbuchstaben, Zahlen und Bindestriche. Leer lassen zum automatischen Erzeugen."
+
+#. crm.website.oeffentliche_ansicht_pruefen
+msgctxt "crm.website.oeffentliche_ansicht_pruefen"
+msgid "Öffentliche Ansicht prüfen"
+msgstr "Öffentliche Ansicht prüfen"
+
+#. crm.website.oeffentliche_website_seiten
+msgctxt "crm.website.oeffentliche_website_seiten"
+msgid "Öffentliche Website-Seiten —"
+msgstr "Öffentliche Website-Seiten —"
+
+#. crm.website.oeffnen
+msgctxt "crm.website.oeffnen"
+msgid "Öffnen"
+msgstr "Öffnen"
+
+#. crm.website.online_oeffentlich_sichtbar_entwurf_offline_tab_ausgeblendet_vorschau_mit_login
+msgctxt "crm.website.online_oeffentlich_sichtbar_entwurf_offline_tab_ausgeblendet_vorschau_mit_login"
+msgid "Online = öffentlich sichtbar · Entwurf/Offline = Tab ausgeblendet (Vorschau mit Login)."
+msgstr "Online = öffentlich sichtbar · Entwurf/Offline = Tab ausgeblendet (Vorschau mit Login)."
+
+#. crm.website.online_terminbuchung
+msgctxt "crm.website.online_terminbuchung"
+msgid "Online-Terminbuchung"
+msgstr "Online-Terminbuchung"
+
+#. crm.website.online_terminbuchung_2
+msgctxt "crm.website.online_terminbuchung_2"
+msgid "Online-Terminbuchung."
+msgstr "Online-Terminbuchung."
+
+#. crm.website.pfad
+msgctxt "crm.website.pfad"
+msgid "Pfad"
+msgstr "Pfad"
+
+#. crm.website.pflichtseite_angelegt_bitte_inhalt_pruefen_und_anpassen
+msgctxt "crm.website.pflichtseite_angelegt_bitte_inhalt_pruefen_und_anpassen"
+msgid "Pflichtseite angelegt — bitte Inhalt prüfen und anpassen."
+msgstr "Pflichtseite angelegt — bitte Inhalt prüfen und anpassen."
+
+#. crm.website.pflichtseiten
+msgctxt "crm.website.pflichtseiten"
+msgid "Pflichtseiten"
+msgstr "Pflichtseiten"
+
+#. crm.website.pflichtseiten_eingerichtet
+msgctxt "crm.website.pflichtseiten_eingerichtet"
+msgid "Pflichtseiten eingerichtet."
+msgstr "Pflichtseiten eingerichtet."
+
+#. crm.website.pflichtseiten_jetzt_anlegen
+msgctxt "crm.website.pflichtseiten_jetzt_anlegen"
+msgid "Pflichtseiten jetzt anlegen"
+msgstr "Pflichtseiten jetzt anlegen"
+
+#. crm.website.pflichtseiten_jetzt_anlegen_oder_aktualisieren
+msgctxt "crm.website.pflichtseiten_jetzt_anlegen_oder_aktualisieren"
+msgid "Pflichtseiten jetzt anlegen oder aktualisieren?"
+msgstr "Pflichtseiten jetzt anlegen oder aktualisieren?"
+
+#. crm.website.pflichtseiten_und_startseite
+msgctxt "crm.website.pflichtseiten_und_startseite"
+msgid "Pflichtseiten & Startseite"
+msgstr "Pflichtseiten & Startseite"
+
+#. crm.website.php_bin_seed_website_defaultsphp_overwrite
+msgctxt "crm.website.php_bin_seed_website_defaultsphp_overwrite"
+msgid "php bin/seed-website-defaults.php --overwrite"
+msgstr "php bin/seed-website-defaults.php --overwrite"
+
+#. crm.website.position
+msgctxt "crm.website.position"
+msgid "Position"
+msgstr "Position"
+
+#. crm.website.preisliste_live
+msgctxt "crm.website.preisliste_live"
+msgid "Preisliste (live)"
+msgstr "Preisliste (live)"
+
+#. crm.website.primaerfarbe_design
+msgctxt "crm.website.primaerfarbe_design"
+msgid "Primärfarbe (Design)"
+msgstr "Primärfarbe (Design)"
+
+#. crm.website.produkt_gruppe
+msgctxt "crm.website.produkt_gruppe"
+msgid "Produkt/Gruppe:"
+msgstr "Produkt/Gruppe:"
+
+#. crm.website.radio
+msgctxt "crm.website.radio"
+msgid "Radio"
+msgstr "Radio"
+
+#. crm.website.rechts_vom_text
+msgctxt "crm.website.rechts_vom_text"
+msgid "Rechts vom Text"
+msgstr "Rechts vom Text"
+
+#. crm.website.rechtstext_gespeichert
+msgctxt "crm.website.rechtstext_gespeichert"
+msgid "Rechtstext gespeichert."
+msgstr "Rechtstext gespeichert."
+
+#. crm.website.rekrut
+msgctxt "crm.website.rekrut"
+msgid "/rekrut"
+msgstr "/rekrut"
+
+#. crm.website.rekrut_2
+msgctxt "crm.website.rekrut_2"
+msgid "rekrut"
+msgstr "rekrut"
+
+#. crm.website.seite
+msgctxt "crm.website.seite"
+msgid "Seite"
+msgstr "Seite"
+
+#. crm.website.seite_bearbeiten
+msgctxt "crm.website.seite_bearbeiten"
+msgid "Seite bearbeiten"
+msgstr "Seite bearbeiten"
+
+#. crm.website.seite_geloescht
+msgctxt "crm.website.seite_geloescht"
+msgid "Seite gelöscht."
+msgstr "Seite gelöscht."
+
+#. crm.website.seite_gespeichert
+msgctxt "crm.website.seite_gespeichert"
+msgid "Seite gespeichert."
+msgstr "Seite gespeichert."
+
+#. crm.website.seite_nicht_gefunden
+msgctxt "crm.website.seite_nicht_gefunden"
+msgid "Seite nicht gefunden."
+msgstr "Seite nicht gefunden."
+
+#. crm.website.seite_speichern
+msgctxt "crm.website.seite_speichern"
+msgid "Seite speichern"
+msgstr "Seite speichern"
+
+#. crm.website.seiten
+msgctxt "crm.website.seiten"
+msgid "Seiten"
+msgstr "Seiten"
+
+#. crm.website.seitenflaeche_hinter_dem_text
+msgctxt "crm.website.seitenflaeche_hinter_dem_text"
+msgid "Seitenfläche hinter dem Text"
+msgstr "Seitenfläche hinter dem Text"
+
+#. crm.website.seiteninhalt
+msgctxt "crm.website.seiteninhalt"
+msgid "Seiteninhalt"
+msgstr "Seiteninhalt"
+
+#. crm.website.sichtbarkeit
+msgctxt "crm.website.sichtbarkeit"
+msgid "Sichtbarkeit"
+msgstr "Sichtbarkeit"
+
+#. crm.website.slug
+msgctxt "crm.website.slug"
+msgid "Slug"
+msgstr "Slug"
+
+#. crm.website.sortierung_umschalten
+msgctxt "crm.website.sortierung_umschalten"
+msgid "Sortierung umschalten"
+msgstr "Sortierung umschalten"
+
+#. crm.website.spalte_oder_block_in_der_vorschau_anklicken_plus_zeichen_erscheinen_am_rand_bild
+msgctxt "crm.website.spalte_oder_block_in_der_vorschau_anklicken_plus_zeichen_erscheinen_am_rand_bild"
+msgid "Spalte oder Block in der Vorschau anklicken — Plus-Zeichen erscheinen am Rand. Bild über einer Überschrift: Überschrift markieren → Plus oben → Bild."
+msgstr "Spalte oder Block in der Vorschau anklicken — Plus-Zeichen erscheinen am Rand. Bild über einer Überschrift: Überschrift markieren → Plus oben → Bild."
+
+#. crm.website.speichern
+msgctxt "crm.website.speichern"
+msgid "Speichern"
+msgstr "Speichern"
+
+#. crm.website.standard_immer_horizontales_menue
+msgctxt "crm.website.standard_immer_horizontales_menue"
+msgid "Standard (immer horizontales Menü)"
+msgstr "Standard (immer horizontales Menü)"
+
+#. crm.website.standardbild_wiederherstellen
+msgctxt "crm.website.standardbild_wiederherstellen"
+msgid "Standardbild wiederherstellen"
+msgstr "Standardbild wiederherstellen"
+
+#. crm.website.start
+msgctxt "crm.website.start"
+msgid "start"
+msgstr "start"
+
+#. crm.website.start_kontakt
+msgctxt "crm.website.start_kontakt"
+msgid "Start · Kontakt"
+msgstr "Start · Kontakt"
+
+#. crm.website.statistik
+msgctxt "crm.website.statistik"
+msgid "Statistik"
+msgstr "Statistik"
+
+#. crm.website.status
+msgctxt "crm.website.status"
+msgid "Status"
+msgstr "Status"
+
+#. crm.website.status_tab
+msgctxt "crm.website.status_tab"
+msgid "Status (Tab)"
+msgstr "Status (Tab)"
+
+#. crm.website.strichstaerke
+msgctxt "crm.website.strichstaerke"
+msgid "Strichstärke"
+msgstr "Strichstärke"
+
+#. crm.website.support_freigabe_beendet
+msgctxt "crm.website.support_freigabe_beendet"
+msgid "Support-Freigabe beendet."
+msgstr "Support-Freigabe beendet."
+
+#. crm.website.telefon
+msgctxt "crm.website.telefon"
+msgid "Telefon"
+msgstr "Telefon"
+
+#. crm.website.termin
+msgctxt "crm.website.termin"
+msgid "Termin"
+msgstr "Termin"
+
+#. crm.website.terminbuchung
+msgctxt "crm.website.terminbuchung"
+msgid "Terminbuchung"
+msgstr "Terminbuchung"
+
+#. crm.website.text
+msgctxt "crm.website.text"
+msgid "Text"
+msgstr "Text"
+
+#. crm.website.textarea
+msgctxt "crm.website.textarea"
+msgid "Textarea"
+msgstr "Textarea"
+
+#. crm.website.texte_der_kopf_und_fusszeile_sowie_optionale_skripte_z_b_statistik_fuer_die_oeff
+msgctxt "crm.website.texte_der_kopf_und_fusszeile_sowie_optionale_skripte_z_b_statistik_fuer_die_oeff"
+msgid "Texte der Kopf- und Fußzeile sowie optionale Skripte (z. B. Statistik) für die öffentliche Website."
+msgstr "Texte der Kopf- und Fußzeile sowie optionale Skripte (z. B. Statistik) für die öffentliche Website."
+
+#. crm.website.textfarbe_design
+msgctxt "crm.website.textfarbe_design"
+msgid "Textfarbe (Design)"
+msgstr "Textfarbe (Design)"
+
+#. crm.website.titel
+msgctxt "crm.website.titel"
+msgid "Titel"
+msgstr "Titel"
+
+#. crm.website.titel_2
+msgctxt "crm.website.titel_2"
+msgid "Titel *"
+msgstr "Titel *"
+
+#. crm.website.titel_und_status_oben_inhalt_in_der_vorschau_block_markieren_zu_plus_oben_unten
+msgctxt "crm.website.titel_und_status_oben_inhalt_in_der_vorschau_block_markieren_zu_plus_oben_unten"
+msgid "Titel und Status oben, Inhalt in der Vorschau. Block markieren → Plus oben/unten/links/rechts zum Einfügen."
+msgstr "Titel und Status oben, Inhalt in der Vorschau. Block markieren → Plus oben/unten/links/rechts zum Einfügen."
+
+#. crm.website.trennlinie
+msgctxt "crm.website.trennlinie"
+msgid "Trennlinie"
+msgstr "Trennlinie"
+
+#. crm.website.ueberschrift
+msgctxt "crm.website.ueberschrift"
+msgid "Überschrift"
+msgstr "Überschrift"
+
+#. crm.website.ueberschriften_und_fliesstext
+msgctxt "crm.website.ueberschriften_und_fliesstext"
+msgid "Überschriften und Fließtext"
+msgstr "Überschriften und Fließtext"
+
+#. crm.website.umschalten_unter_breite_pixel
+msgctxt "crm.website.umschalten_unter_breite_pixel"
+msgid "Umschalten unter Breite (Pixel)"
+msgstr "Umschalten unter Breite (Pixel)"
+
+#. crm.website.unbekannte_rechtstext_seite
+msgctxt "crm.website.unbekannte_rechtstext_seite"
+msgid "Unbekannte Rechtstext-Seite."
+msgstr "Unbekannte Rechtstext-Seite."
+
+#. crm.website.ungueltiges_formular
+msgctxt "crm.website.ungueltiges_formular"
+msgid "Ungültiges Formular."
+msgstr "Ungültiges Formular."
+
+#. crm.website.unter_kopf_und_fuss_eintragen
+msgctxt "crm.website.unter_kopf_und_fuss_eintragen"
+msgid "Unter Kopf & Fuß eintragen"
+msgstr "Unter Kopf & Fuß eintragen"
+
+#. crm.website.untermenue
+msgctxt "crm.website.untermenue"
+msgid "Untermenü"
+msgstr "Untermenü"
+
+#. crm.website.unterpunkt_hinzufuegen
+msgctxt "crm.website.unterpunkt_hinzufuegen"
+msgid "Unterpunkt hinzufügen"
+msgstr "Unterpunkt hinzufügen"
+
+#. crm.website.unterzeile
+msgctxt "crm.website.unterzeile"
+msgid "Unterzeile"
+msgstr "Unterzeile"
+
+#. crm.website.url
+msgctxt "crm.website.url"
+msgid "URL"
+msgstr "URL"
+
+#. crm.website.url_2
+msgctxt "crm.website.url_2"
+msgid "· URL:"
+msgstr "· URL:"
+
+#. crm.website.veroeffentlicht
+msgctxt "crm.website.veroeffentlicht"
+msgid "Veröffentlicht"
+msgstr "Veröffentlicht"
+
+#. crm.website.video
+msgctxt "crm.website.video"
+msgid "Video"
+msgstr "Video"
+
+#. crm.website.visuelle_formulare_fuer_die_website_felder_per_bausteine_eingaenge_im_posteingan
+msgctxt "crm.website.visuelle_formulare_fuer_die_website_felder_per_bausteine_eingaenge_im_posteingan"
+msgid "Visuelle Formulare für die Website — Felder per Bausteine, Eingänge im Posteingang."
+msgstr "Visuelle Formulare für die Website — Felder per Bausteine, Eingänge im Posteingang."
+
+#. crm.website.vorlagen
+msgctxt "crm.website.vorlagen"
+msgid "Vorlagen"
+msgstr "Vorlagen"
+
+#. crm.website.vorschau
+msgctxt "crm.website.vorschau"
+msgid "Vorschau"
+msgstr "Vorschau"
+
+#. crm.website.vorschau_des_hintergrunds
+msgctxt "crm.website.vorschau_des_hintergrunds"
+msgid "Vorschau des Hintergrunds"
+msgstr "Vorschau des Hintergrunds"
+
+#. crm.website.vorschau_mit_demo_code_kein_echter_gutschein_zum_druck_bitte_einen_ausgestellten
+msgctxt "crm.website.vorschau_mit_demo_code_kein_echter_gutschein_zum_druck_bitte_einen_ausgestellten"
+msgid "Vorschau mit Demo-Code — kein echter Gutschein. Zum Druck bitte einen ausgestellten Gutschein wählen."
+msgstr "Vorschau mit Demo-Code — kein echter Gutschein. Zum Druck bitte einen ausgestellten Gutschein wählen."
+
+#. crm.website.vorschau_oeffnen
+msgctxt "crm.website.vorschau_oeffnen"
+msgid "Vorschau öffnen"
+msgstr "Vorschau öffnen"
+
+#. crm.website.vorschlaege
+msgctxt "crm.website.vorschlaege"
+msgid "Vorschläge"
+msgstr "Vorschläge"
+
+#. crm.website.vorschlag
+msgctxt "crm.website.vorschlag"
+msgid "Vorschlag:"
+msgstr "Vorschlag:"
+
+#. crm.website.wartungsmodus
+msgctxt "crm.website.wartungsmodus"
+msgid "Wartungsmodus"
+msgstr "Wartungsmodus"
+
+#. crm.website.wartungsmodus_einschalten_oeffentliche_website
+msgctxt "crm.website.wartungsmodus_einschalten_oeffentliche_website"
+msgid "Wartungsmodus einschalten (öffentliche Website)"
+msgstr "Wartungsmodus einschalten (öffentliche Website)"
+
+#. crm.website.wartungsmodus_gespeichert
+msgctxt "crm.website.wartungsmodus_gespeichert"
+msgid "Wartungsmodus gespeichert."
+msgstr "Wartungsmodus gespeichert."
+
+#. crm.website.wartungsmodus_speichern
+msgctxt "crm.website.wartungsmodus_speichern"
+msgid "Wartungsmodus speichern"
+msgstr "Wartungsmodus speichern"
+
+#. crm.website.wartungsmodus_steuern_sie_unten_im_abschnitt_wartungsmodus_nicht_hier_beim_anleg
+msgctxt "crm.website.wartungsmodus_steuern_sie_unten_im_abschnitt_wartungsmodus_nicht_hier_beim_anleg"
+msgid "Wartungsmodus steuern Sie unten im Abschnitt „Wartungsmodus“ — nicht hier beim Anlegen der Pflichtseiten."
+msgstr "Wartungsmodus steuern Sie unten im Abschnitt „Wartungsmodus“ — nicht hier beim Anlegen der Pflichtseiten."
+
+#. crm.website.website_design_gespeichert
+msgctxt "crm.website.website_design_gespeichert"
+msgid "Website-Design gespeichert."
+msgstr "Website-Design gespeichert."
+
+#. crm.website.website_vorschau
+msgctxt "crm.website.website_vorschau"
+msgid "Website-Vorschau"
+msgstr "Website-Vorschau"
+
+#. crm.website.weit
+msgctxt "crm.website.weit"
+msgid "Weit"
+msgstr "Weit"
+
+#. crm.website.weitere_skripte
+msgctxt "crm.website.weitere_skripte"
+msgid "Weitere Skripte"
+msgstr "Weitere Skripte"
+
+#. crm.website.wenn_aktiv_sehen_besucher_statt_der_website_eine_aufbau_seite_vorschau_und_crm_b
+msgctxt "crm.website.wenn_aktiv_sehen_besucher_statt_der_website_eine_aufbau_seite_vorschau_und_crm_b"
+msgid "Wenn aktiv, sehen Besucher statt der Website eine Aufbau-Seite. Vorschau und CRM bleiben für Sie erreichbar."
+msgstr "Wenn aktiv, sehen Besucher statt der Website eine Aufbau-Seite. Vorschau und CRM bleiben für Sie erreichbar."
+
+#. crm.website.werden_nur_geladen_wenn_der_besucher_im_cookie_banner_der_kategorie
+msgctxt "crm.website.werden_nur_geladen_wenn_der_besucher_im_cookie_banner_der_kategorie"
+msgid "Werden nur geladen, wenn der Besucher im Cookie-Banner der Kategorie"
+msgstr "Werden nur geladen, wenn der Besucher im Cookie-Banner der Kategorie"
+
+#. crm.website.widerrufsbelehrung
+msgctxt "crm.website.widerrufsbelehrung"
+msgid "Widerrufsbelehrung"
+msgstr "Widerrufsbelehrung"
+
+#. crm.website.wie_icon_farbe
+msgctxt "crm.website.wie_icon_farbe"
+msgid "Wie Icon-Farbe"
+msgstr "Wie Icon-Farbe"
+
+#. crm.website.wie_menuetext_standard
+msgctxt "crm.website.wie_menuetext_standard"
+msgid "Wie Menütext (Standard)"
+msgstr "Wie Menütext (Standard)"
+
+#. crm.website.wie_untermenue_text
+msgctxt "crm.website.wie_untermenue_text"
+msgid "Wie Untermenü-Text"
+msgstr "Wie Untermenü-Text"
+
+#. crm.website.z_b_c_firma_impressum
+msgctxt "crm.website.z_b_c_firma_impressum"
+msgid "z. B. © Firma · Impressum"
+msgstr "z. B. © Firma · Impressum"
+
+#. crm.website.z_b_neu
+msgctxt "crm.website.z_b_neu"
+msgid "z. B. Neu"
+msgstr "z. B. Neu"
+
+#. crm.website.z_b_start
+msgctxt "crm.website.z_b_start"
+msgid "z. B. Start"
+msgstr "z. B. Start"
+
+#. crm.website.zeigt_das_kundenformular_bitte_nicht_entfernen_einstellungen_termine_zu_kalender
+msgctxt "crm.website.zeigt_das_kundenformular_bitte_nicht_entfernen_einstellungen_termine_zu_kalender"
+msgid "zeigt das Kundenformular — bitte nicht entfernen. Einstellungen: Termine → Kalender-Einbindung und Artikel & Leistungen."
+msgstr "zeigt das Kundenformular — bitte nicht entfernen. Einstellungen: Termine → Kalender-Einbindung und Artikel & Leistungen."
+
+#. crm.website.zeile
+msgctxt "crm.website.zeile"
+msgid "Zeile"
+msgstr "Zeile"
+
+#. crm.website.zum_speichern_ist_eine_datenbankverbindung_erforderlich
+msgctxt "crm.website.zum_speichern_ist_eine_datenbankverbindung_erforderlich"
+msgid "Zum Speichern ist eine Datenbankverbindung erforderlich."
+msgstr "Zum Speichern ist eine Datenbankverbindung erforderlich."
+
+#. crm.website.zur_liste
+msgctxt "crm.website.zur_liste"
+msgid "Zur Liste"
+msgstr "Zur Liste"
+
+#. crm.website.zurueck_zu_den_formularen
+msgctxt "crm.website.zurueck_zu_den_formularen"
+msgid "Zurück zu den Formularen"
+msgstr "Zurück zu den Formularen"
+
+#. crm.website.zurueck_zu_den_seiten
+msgctxt "crm.website.zurueck_zu_den_seiten"
+msgid "Zurück zu den Seiten"
+msgstr "Zurück zu den Seiten"
+
+#. crm.website.zurueck_zu_rechtliches
+msgctxt "crm.website.zurueck_zu_rechtliches"
+msgid "Zurück zu Rechtliches"
+msgstr "Zurück zu Rechtliches"
+
+#. crm.website.zurueck_zu_x
+msgctxt "crm.website.zurueck_zu_x"
+msgid "Zurück zu {name}"
+msgstr "Zurück zu {name}"
+
+#. crm.website.zustimmt_bei_tag_manager_und_analytics_gleichzeitig_wird_nur_der_tag_manager_aus
+msgctxt "crm.website.zustimmt_bei_tag_manager_und_analytics_gleichzeitig_wird_nur_der_tag_manager_aus"
+msgid "zustimmt. Bei Tag Manager und Analytics gleichzeitig wird nur der Tag Manager ausgegeben (GA dort konfigurieren)."
+msgstr "zustimmt. Bei Tag Manager und Analytics gleichzeitig wird nur der Tag Manager ausgegeben (GA dort konfigurieren)."

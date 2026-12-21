@@ -35,15 +35,14 @@ $stroke = match ($iconStyle['stroke']) {
   <?php if (!$readOnly) : ?>
     <div class="dg-menu-icon-field__panel" id="<?= View::escape($fieldId) ?>-panel" hidden data-menu-icon-panel>
       <label class="dg-menu-icon-field__search-wrap">
-        <span class="dg-sr-only">Icons durchsuchen</span>
-        <input type="search" class="dg-menu-icon-field__search" data-menu-icon-search placeholder="Icon suchen (z. B. mail, kalender, shop)…" autocomplete="off">
+        <span class="dg-sr-only"><?= WebsiteUiText::e('Icons durchsuchen') ?></span>
+        <input type="search" class="dg-menu-icon-field__search" data-menu-icon-search placeholder="<?= WebsiteUiText::e('Icon suchen (z. B. mail, kalender, shop)…') ?>" autocomplete="off">
       </label>
-      <div class="dg-menu-icon-grid" role="listbox" aria-label="Icon auswählen" data-menu-icon-grid></div>
+      <div class="dg-menu-icon-grid" role="listbox" aria-label="<?= WebsiteUiText::e('Icon auswählen') ?>" data-menu-icon-grid></div>
       <p class="dg-field-hint dg-menu-icon-field__hint" data-menu-icon-hint hidden></p>
       <?php if (!$compact && $suggested !== '' && $value === 'auto') : ?>
-        <p class="dg-field-hint dg-mt-2 dg-mb-0" data-menu-icon-suggest-hint>
-          Vorschlag: <strong><?= View::escape($options[$suggested] ?? $options[WebsiteMenuIcons::canonicalId($suggested)] ?? $suggested) ?></strong>
-          · <button type="button" class="dg-button dg-button--small" data-menu-icon-pick data-value="<?= View::escape($suggested) ?>" data-label="<?= View::escape($options[$suggested] ?? $options[WebsiteMenuIcons::canonicalId($suggested)] ?? $suggested) ?>">Fest übernehmen</button>
+        <p class="dg-field-hint dg-mt-2 dg-mb-0" data-menu-icon-suggest-hint><?= WebsiteUiText::e('Vorschlag:') ?><strong><?= View::escape($options[$suggested] ?? $options[WebsiteMenuIcons::canonicalId($suggested)] ?? $suggested) ?></strong>
+          · <button type="button" class="dg-button dg-button--small" data-menu-icon-pick data-value="<?= View::escape($suggested) ?>" data-label="<?= View::escape($options[$suggested] ?? $options[WebsiteMenuIcons::canonicalId($suggested)] ?? $suggested) ?>"><?= WebsiteUiText::e('Fest übernehmen') ?></button>
         </p>
       <?php endif; ?>
     </div>
