@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues Artikelprodukt · parallele Tabelle `articles` · Shop-Sync · Live-Lizenz ETIM/eCl@ss · Cloud-Katalog-API · stilles Buchen · automatische Bestellung · SKR-Bestandskonten · mehrere Filiallager · PIM-Matrix · MES/SPS · Amazon-Katalog · DATEV/ELSTER ändern · Anlagenbuch neu bauen.
 
-Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkaufsfelder · **AP17 ✅** optionale Gruppen Logistik, Qualität und Recht, Nachhaltigkeit · **AP10a ✅** Spec Import · **AP10b ✅** Schema Importlauf und Prüfliste · **AP10c ✅** CSV/JSON lesen und Prüfliste. Nächste ID: **AP10d**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
+Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13 ✅** Suche und Filter · **AP14 ✅** Kennung · **AP15 ✅** Verpackungskette · **AP16 ✅** Einkaufsfelder · **AP17 ✅** optionale Gruppen Logistik, Qualität und Recht, Nachhaltigkeit · **AP10a ✅** Spec Import · **AP10b ✅** Schema Importlauf und Prüfliste · **AP10c ✅** CSV/JSON lesen und Prüfliste · **AP10d ✅** Übernahme nach Bestätigung · **AP10 ✅**. Nächste ID: **AP11a**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
 
 ---
 
@@ -106,8 +106,8 @@ Eine inaktive Gruppe erscheint weder in Suche, Filter noch Importvorschlag.
 | AP10a | [x] 2026-12-21 Spec Import: Datei, Staging, Lizenzgrenze |
 | AP10b | [x] 2026-12-21 Schema Importlauf und Prüfliste |
 | AP10c | [x] 2026-12-21 CSV/JSON lesen und Prüfliste füllen |
-| AP10d | [ ] Übernahme nach Bestätigung |
-| AP10 | [ ] Eltern-ID Standards-Import |
+| AP10d | [x] 2026-12-21 Übernahme nach Bestätigung |
+| AP10 | [x] 2026-12-21 Eltern-ID Standards-Import |
 | AP11a | [ ] Spec Vorschläge ohne Buchung |
 | AP11b | [ ] Vorschlag Verpackung |
 | AP11c | [ ] Vorschlag Lagerplatz |
@@ -463,16 +463,16 @@ Dateien: neue Klasse `src/Catalog/ArticleStandardImportService.php`, `src/autolo
 - [x] Unbekannte Spalte: Zeile ablehnen und die Spalte nennen.
 - [x] Selftest: Konflikt überschreibt nichts; inaktive Gruppe legt kein Merkmal an.
 
-### AP10d — Übernahme
+### AP10d — Übernahme — **erledigt 2026-12-21**
 
 Dateien: `ArticleStandardImportService`, dieselbe View, `CalendarArticleRepository`, `ArticlePropertyRepository`, Historie, Selftest `bin/article-properties-ap10d-selftest.php`. Guard.
 
-- Übernehmen nur markierte Zeilen nach Bestätigung.
-- Konflikt: Übernehmen oder Behalten. Ohne Wahl bleibt die Zeile offen.
-- Historie für geänderte Klassifikation und Merkmale.
-- Selftest: Behalten lässt den alten Wert; Übernehmen schreibt Historie; Bestand und Beleg unverändert.
+- [x] Übernehmen nur markierte Zeilen nach Bestätigung.
+- [x] Konflikt: Übernehmen oder Behalten. Ohne Wahl bleibt die Zeile offen.
+- [x] Historie für geänderte Klassifikation und Merkmale.
+- [x] Selftest: Behalten lässt den alten Wert; Übernehmen schreibt Historie; Bestand und Beleg unverändert.
 
-Wenn AP10a–AP10d `[x]` sind: **AP10** `[x]`.
+Wenn AP10a–AP10d `[x]` sind: **AP10** `[x]`. **AP10 ✅** 2026-12-21.
 
 ### AP11a — Spec Vorschläge
 

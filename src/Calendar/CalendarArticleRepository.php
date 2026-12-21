@@ -64,6 +64,61 @@ final class CalendarArticleRepository
     }
 
     /**
+     * Setzt genau ein Klassifikationsfeld. Preis, Steuer, Bestand und Beleg bleiben.
+     * Gleicher Wert schreibt keine Historie.
+     */
+    public static function applyClassificationField(int $articleId, string $field, string $value, ?int $changedBy = null): void
+    {
+        if (!in_array($field, ['class_system', 'class_code', 'class_label'], true)) {
+            throw new InvalidArgumentException('Dieses Feld gehört nicht zur Klassifikation.');
+        }
+        $article = self::findById($articleId);
+        if ($article === null) {
+            throw new InvalidArgumentException('Artikel nicht gefunden.');
+        }
+
+        $next = [
+            'class_system' => trim((string) ($article['class_system'] ?? '')),
+            'class_code' => trim((string) ($article['class_code'] ?? '')),
+            'class_label' => trim((string) ($article['class_label'] ?? '')),
+            'hs_code' => trim((string) ($article['hs_code'] ?? '')),
+            'origin_country' => trim((string) ($article['origin_country'] ?? '')),
+            'manufacturer_sku' => trim((string) ($article['manufacturer_sku'] ?? '')),
+        ];
+        $next[$field] = $field === 'class_system' ? strtolower(trim($value)) : trim($value);
+        $kennung = self::normalizeKennungFromInput($next);
+        if (($kennung['class_code'] !== '' || $kennung['class_label'] !== '') && $kennung['class_system'] === '') {
+            throw new InvalidArgumentException('Klassifikation ohne System.');
+        }
+
+        $before = [
+            'class_system' => trim((string) ($article['class_system'] ?? '')),
+            'class_code' => trim((string) ($article['class_code'] ?? '')),
+            'class_label' => trim((string) ($article['class_label'] ?? '')),
+        ];
+        $after = [
+            'class_system' => $kennung['class_system'],
+            'class_code' => $kennung['class_code'],
+            'class_label' => $kennung['class_label'],
+        ];
+        if ($before[$field] === $after[$field]) {
+            return;
+        }
+
+        Database::pdo()->prepare(
+            'UPDATE dg_calendar_articles
+             SET class_system = :class_system, class_code = :class_code, class_label = :class_label
+             WHERE id = :id'
+        )->execute([
+            'class_system' => $after['class_system'],
+            'class_code' => $after['class_code'],
+            'class_label' => $after['class_label'],
+            'id' => $articleId,
+        ]);
+        ArticlePropertyHistoryRepository::recordRoleChanges($articleId, $before, $after, $changedBy);
+    }
+
+    /**
      * Liefert work minutes.
      * @param int $articleId
      * @return int

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * Liest eine lokale CSV- oder JSON-Datei und füllt die Prüfliste.
- * Artikel, Merkmale, Bestand und Belege bleiben unverändert.
+ * Übernahme erst nach Bestätigung. Bestand und Belege bleiben unverändert.
  */
 final class ArticleStandardImportService
 {
@@ -133,6 +133,172 @@ final class ArticleStandardImportService
         $stmt->execute(['id' => $importId]);
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    }
+
+    /**
+     * Übernimmt markierte Zeilen und Konfliktentscheidungen nach Bestätigung.
+     *
+     * @param list<int|string> $applyRowIds
+     * @param array<int|string, string> $conflictChoices row_id => apply|keep
+     * @return array{applied: int, kept: int, message: string}
+     */
+    public static function applyConfirmed(
+        int $importId,
+        array $applyRowIds,
+        array $conflictChoices,
+        bool $confirmed,
+        ?int $userId = null
+    ): array {
+        if (!$confirmed) {
+            throw new InvalidArgumentException('Bitte die Übernahme bestätigen.');
+        }
+        $import = self::requirePreview($importId);
+        $rows = self::rowsForImport((int) $import['id']);
+        $byId = [];
+        foreach ($rows as $row) {
+            $byId[(int) ($row['id'] ?? 0)] = $row;
+        }
+
+        $applyIds = [];
+        foreach ($applyRowIds as $rawId) {
+            $id = (int) $rawId;
+            if ($id > 0) {
+                $applyIds[$id] = true;
+            }
+        }
+        $keeps = [];
+        foreach ($conflictChoices as $rawId => $choice) {
+            $id = (int) $rawId;
+            $choice = strtolower(trim((string) $choice));
+            if ($id < 1 || $choice === '' || $choice === 'open') {
+                continue;
+            }
+            if ($choice !== 'apply' && $choice !== 'keep') {
+                throw new InvalidArgumentException('Bitte bei einem Konflikt Übernehmen oder Behalten wählen.');
+            }
+            if (!isset($byId[$id]) || (string) ($byId[$id]['row_status'] ?? '') !== 'conflict') {
+                throw new InvalidArgumentException('Die Konfliktwahl gehört nicht zu dieser Prüfliste.');
+            }
+            if ($choice === 'keep') {
+                $keeps[$id] = true;
+                unset($applyIds[$id]);
+            } else {
+                if (isset($keeps[$id])) {
+                    throw new InvalidArgumentException('Ein Konflikt kann nicht zugleich übernommen und behalten werden.');
+                }
+                $applyIds[$id] = true;
+            }
+        }
+
+        if ($applyIds === [] && $keeps === []) {
+            throw new InvalidArgumentException('Bitte Zeilen markieren oder bei einem Konflikt wählen.');
+        }
+
+        $applyRows = [];
+        foreach (array_keys($applyIds) as $id) {
+            if (!isset($byId[$id])) {
+                throw new InvalidArgumentException('Eine markierte Zeile gehört nicht zu dieser Prüfliste.');
+            }
+            $status = (string) ($byId[$id]['row_status'] ?? '');
+            if ($status === 'same' || $status === 'unmatched' || $status === 'rejected' || $status === 'applied' || $status === 'kept') {
+                continue;
+            }
+            if ($status === 'conflict') {
+                $choice = strtolower(trim((string) ($conflictChoices[$id] ?? $conflictChoices[(string) $id] ?? '')));
+                if ($choice !== 'apply') {
+                    throw new InvalidArgumentException('Ein Konflikt braucht die Wahl Übernehmen oder Behalten.');
+                }
+            } elseif ($status !== 'new') {
+                throw new InvalidArgumentException('Diese Zeile kann nicht übernommen werden.');
+            }
+            $applyRows[] = $byId[$id];
+        }
+        usort($applyRows, static function (array $left, array $right): int {
+            $rank = static function (array $row): int {
+                return match ((string) ($row['field_key'] ?? '')) {
+                    'class_system' => 0,
+                    'class_code', 'class_label' => 1,
+                    default => 2,
+                };
+            };
+
+            return $rank($left) <=> $rank($right) ?: ((int) ($left['id'] ?? 0) <=> (int) ($right['id'] ?? 0));
+        });
+
+        $pdo = Database::pdo();
+        $pdo->beginTransaction();
+        $applied = 0;
+        $kept = 0;
+        try {
+            foreach ($applyRows as $row) {
+                self::applyRow($row, $userId);
+                $applied++;
+            }
+            $markKept = $pdo->prepare(
+                "UPDATE dg_article_standard_import_rows
+                 SET row_status = 'kept'
+                 WHERE id = :id AND import_id = :import_id AND row_status = 'conflict'"
+            );
+            foreach (array_keys($keeps) as $id) {
+                $markKept->execute(['id' => $id, 'import_id' => $importId]);
+                if ($markKept->rowCount() > 0) {
+                    $kept++;
+                }
+            }
+            $pdo->commit();
+        } catch (Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $e;
+        }
+
+        $openConflicts = self::countStatus($importId, 'conflict');
+        $message = 'Übernahme gespeichert.';
+        if ($applied > 0 || $kept > 0) {
+            $message = $applied . ' übernommen, ' . $kept . ' behalten.';
+        }
+        if ($openConflicts > 0) {
+            $message .= ' Offene Konflikte bleiben stehen.';
+        } else {
+            $message .= ' Der Lauf kann abgeschlossen werden.';
+        }
+
+        return [
+            'applied' => $applied,
+            'kept' => $kept,
+            'message' => $message,
+        ];
+    }
+
+    /**
+     * Schließt den Lauf, wenn kein Konflikt mehr offen ist.
+     * Nicht markierte neue Zeilen bleiben unübernommen.
+     */
+    public static function closeRun(int $importId): string
+    {
+        self::requirePreview($importId);
+        if (self::countStatus($importId, 'conflict') > 0) {
+            throw new InvalidArgumentException('Ein offener Konflikt muss zuerst übernommen oder behalten werden.');
+        }
+        Database::pdo()->prepare(
+            "UPDATE dg_article_standard_imports SET status = 'applied' WHERE id = :id AND status = 'preview'"
+        )->execute(['id' => $importId]);
+
+        return 'Lauf abgeschlossen. Nicht markierte neue Zeilen bleiben unübernommen.';
+    }
+
+    /**
+     * Verwirft einen Vorschau-Lauf. Artikel bleiben unverändert.
+     */
+    public static function discardRun(int $importId): string
+    {
+        self::requirePreview($importId);
+        Database::pdo()->prepare(
+            "UPDATE dg_article_standard_imports SET status = 'discarded' WHERE id = :id AND status = 'preview'"
+        )->execute(['id' => $importId]);
+
+        return 'Lauf verworfen. Die Artikel bleiben unverändert.';
     }
 
     public static function statusLabel(string $status): string
@@ -782,6 +948,108 @@ final class ArticleStandardImportService
             'row_status' => 'rejected',
             'reject_reason' => mb_substr($reason, 0, 191),
         ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function requirePreview(int $importId): array
+    {
+        if ($importId < 1 || !self::tablesReady()) {
+            throw new InvalidArgumentException('Der Importlauf fehlt.');
+        }
+        $stmt = Database::pdo()->prepare(
+            'SELECT id, source_system, file_name, status, created_at, created_by
+             FROM dg_article_standard_imports
+             WHERE id = :id
+             LIMIT 1'
+        );
+        $stmt->execute(['id' => $importId]);
+        $import = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($import)) {
+            throw new InvalidArgumentException('Der Importlauf fehlt.');
+        }
+        if ((string) ($import['status'] ?? '') !== 'preview') {
+            throw new InvalidArgumentException('Dieser Lauf ist nicht mehr offen.');
+        }
+
+        return $import;
+    }
+
+    private static function countStatus(int $importId, string $status): int
+    {
+        $stmt = Database::pdo()->prepare(
+            'SELECT COUNT(*) FROM dg_article_standard_import_rows
+             WHERE import_id = :id AND row_status = :status'
+        );
+        $stmt->execute(['id' => $importId, 'status' => $status]);
+
+        return (int) $stmt->fetchColumn();
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     */
+    private static function applyRow(array $row, ?int $userId): void
+    {
+        $rowId = (int) ($row['id'] ?? 0);
+        $articleId = (int) ($row['article_id'] ?? 0);
+        $fieldKey = trim((string) ($row['field_key'] ?? ''));
+        $groupCode = trim((string) ($row['group_code'] ?? ''));
+        $newValue = trim((string) ($row['new_value'] ?? ''));
+        $oldValue = trim((string) ($row['old_value'] ?? ''));
+        if ($rowId < 1 || $articleId < 1 || $fieldKey === '' || $newValue === '') {
+            throw new InvalidArgumentException('Die Zeile kann nicht übernommen werden.');
+        }
+
+        $current = self::currentStoredValue($articleId, $fieldKey, $groupCode);
+        if ($current !== $oldValue && $current !== $newValue) {
+            throw new InvalidArgumentException('Der Artikel hat sich seit der Prüfliste geändert. Bitte die Datei erneut einlesen.');
+        }
+
+        if ($current !== $newValue) {
+            if (in_array($fieldKey, self::CLASS_FIELDS, true)) {
+                CalendarArticleRepository::applyClassificationField($articleId, $fieldKey, $newValue, $userId);
+            } else {
+                $property = ArticlePropertyRepository::findActiveProperty($fieldKey, $groupCode);
+                if ($property === null) {
+                    throw new InvalidArgumentException('Das Merkmal gehört zu keiner aktiven Gruppe.');
+                }
+                ArticlePropertyRepository::setValue($articleId, (int) ($property['id'] ?? 0), $newValue);
+            }
+        }
+
+        Database::pdo()->prepare(
+            "UPDATE dg_article_standard_import_rows
+             SET row_status = 'applied'
+             WHERE id = :id AND row_status IN ('new', 'conflict')"
+        )->execute(['id' => $rowId]);
+    }
+
+    private static function currentStoredValue(int $articleId, string $fieldKey, string $groupCode): string
+    {
+        if (in_array($fieldKey, self::CLASS_FIELDS, true)) {
+            $article = CalendarArticleRepository::findById($articleId);
+            if ($article === null) {
+                return '';
+            }
+
+            return trim((string) ($article[$fieldKey] ?? ''));
+        }
+        $property = ArticlePropertyRepository::findActiveProperty($fieldKey, $groupCode);
+        if ($property === null) {
+            throw new InvalidArgumentException('Das Merkmal gehört zu keiner aktiven Gruppe.');
+        }
+        $type = (string) ($property['data_type'] ?? ArticlePropertyRepository::TYPE_TEXT);
+        foreach (ArticlePropertyRepository::valuesForArticle($articleId, false) as $valueRow) {
+            if ((int) ($valueRow['property_id'] ?? 0) !== (int) ($property['id'] ?? 0)) {
+                continue;
+            }
+
+            return self::displayStored($type, $valueRow['value'] ?? null);
+        }
+
+        return '';
     }
 
     private static function safeFileName(string $name): string

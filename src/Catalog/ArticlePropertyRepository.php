@@ -382,6 +382,36 @@ final class ArticlePropertyRepository
     }
 
     /**
+     * Merkmal einer aktiven Gruppe. Inaktive Gruppe liefert nichts.
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function findActiveProperty(string $code, string $groupCode): ?array
+    {
+        $code = self::normalizeCode($code);
+        $groupCode = self::normalizeCode($groupCode);
+        if ($code === '' || $groupCode === '' || !self::tablesReady()) {
+            return null;
+        }
+        $stmt = Database::pdo()->prepare(
+            'SELECT p.*, g.code AS group_code, g.label AS group_label,
+                    COALESCE(i.is_active, 0) AS group_instance_active
+             FROM dg_article_properties p
+             INNER JOIN dg_article_property_groups g ON g.id = p.group_id
+             LEFT JOIN dg_instance_property_groups i ON i.group_id = g.id
+             WHERE p.code = :code AND g.code = :group_code
+             LIMIT 1'
+        );
+        $stmt->execute(['code' => $code, 'group_code' => $groupCode]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($row) || empty($row['group_instance_active'])) {
+            return null;
+        }
+
+        return self::normalizeProperty($row);
+    }
+
+    /**
      * @param array<string, mixed> $data
      */
     public static function saveProperty(array $data): int

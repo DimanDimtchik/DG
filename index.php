@@ -4139,6 +4139,9 @@ switch ($path) {
                 || isset($_POST['articles_delete'])
                 || isset($_POST['articles_import'])
                 || isset($_POST['articles_standard_import'])
+                || isset($_POST['articles_standard_apply'])
+                || isset($_POST['articles_standard_close'])
+                || isset($_POST['articles_standard_discard'])
                 || isset($_POST['article_property_group_activate'])
                 || isset($_POST['article_property_group_deactivate'])
                 || isset($_POST['purchase_list_ignore'])
@@ -4269,6 +4272,24 @@ switch ($path) {
                             $user->id
                         );
                         Flash::set('success', $result['message']);
+                        $redirect .= '#dg-article-standard-import';
+                    } elseif (isset($_POST['articles_standard_apply'])) {
+                        $applyIds = $_POST['standard_import_apply'] ?? [];
+                        $choices = $_POST['standard_import_conflict'] ?? [];
+                        $result = ArticleStandardImportService::applyConfirmed(
+                            (int) ($_POST['standard_import_id'] ?? 0),
+                            is_array($applyIds) ? $applyIds : [],
+                            is_array($choices) ? $choices : [],
+                            !empty($_POST['standard_import_confirm']),
+                            $user->id
+                        );
+                        Flash::set('success', $result['message']);
+                        $redirect .= '#dg-article-standard-import';
+                    } elseif (isset($_POST['articles_standard_close'])) {
+                        Flash::set('success', ArticleStandardImportService::closeRun((int) ($_POST['standard_import_id'] ?? 0)));
+                        $redirect .= '#dg-article-standard-import';
+                    } elseif (isset($_POST['articles_standard_discard'])) {
+                        Flash::set('success', ArticleStandardImportService::discardRun((int) ($_POST['standard_import_id'] ?? 0)));
                         $redirect .= '#dg-article-standard-import';
                     } else {
                         CalendarArticleRepository::save($_POST);

@@ -38,7 +38,7 @@ assertAp10c(str_contains($view, 'name="standard_import_file"'), 'Upload-Feld vor
 assertAp10c(str_contains($view, 'articles_standard_import'), 'Einlesen hat einen eigenen Absender');
 assertAp10c(str_contains($view, 'dg-table'), 'Prüfliste ist eine Tabelle');
 assertAp10c(!preg_match('/\bAP10c?\b/', $view), 'Keine Plan-Codes in der View');
-assertAp10c(!str_contains($view, 'articles_standard_apply'), 'Noch keine Übernahme');
+assertAp10c(str_contains($view, 'articles_standard_import'), 'Einlesen bleibt ein eigener Absender');
 
 $index = (string) file_get_contents(DG_ROOT . '/index.php');
 assertAp10c(str_contains($index, 'articles_standard_import'), 'Katalog nimmt das Einlesen an');
