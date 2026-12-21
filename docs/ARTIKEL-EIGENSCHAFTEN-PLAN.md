@@ -1,11 +1,11 @@
 # DG CRM — Artikel & Leistungen: dynamische Eigenschaften (Zukunft)
 
-> **Status:** Plan · **AP0–AP9 ✅** · Chargen/Serien/MHD Vollintegration (AP9a–g).  
+> **Status:** Plan · **AP0–AP9 ✅** · Chargen/Serien/MHD Vollintegration (AP9a–g). Rest tokenarm: [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md) (**AP12 ✅**).  
 > **Issue:** [#1 Artikel Eigenschaften](https://github.com/DimanDimtchik/DG/issues/1)  
 > **Anker heute:** `dg_calendar_articles` · Lager [`LAGER-WIRTSCHAFT.md`](LAGER-WIRTSCHAFT.md) · FiBu-Anlagenbuch [`ANLAGENBUCH-REST-PLAN.md`](ANLAGENBUCH-REST-PLAN.md) (**AF\***) · Parent D1 [`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZNER-TODO.md)  
-> **Agent-Regel:** Pro Chat **eine** Mini-ID (AP…). Spec nur dieser Abschnitt + genannte Dateien.
+> **Agent-Regel:** Pro Chat **eine** Mini-ID. AP0–AP9 stehen in diesem Plan. Ab AP12 gilt der Restplan: Spec nur dort + genannte Dateien.
 
-Stand: **2026-11-30** · Branch: `cursor/artikel-eigenschaften-plan-83c3`
+Stand: **2026-12-21** · Restplan AP12 · gebauter Stand AP0–AP9 vom 2026-11-30
 
 ---
 
@@ -125,13 +125,14 @@ Nicht jeder Artikel braucht alle Bereiche. **Aktivierung der Gruppe** steuert Si
 | **AP7** | Historie / GoBD-Protokoll Merkmaländerungen | 7 | [x] 2026-11-30 | 🟡 |
 | **AP8** | Varianten / Einheiten-Umrechnung | 8 | [x] 2026-11-30 | 🟡 |
 | **AP9** | Chargen / Serien / MHD (mit Lager) | — | [x] AP9a–g ✅ 2026-11-30 | 🟡 |
-| **AP10** | Standards-Import (GS1/ETIM/…) | später | [ ] | 🔴 |
-| **AP11** | Automatik: Verpackung / Lagerplatz / Disposition (Services) | Vision | [ ] | 🔴 |
+| **AP10** | Standards-Import (GS1/ETIM/…) | später | [ ] zerlegt in [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md) AP10a–AP10d | 🔴 |
+| **AP11** | Automatik: Verpackung / Lagerplatz / Disposition (Services) | Vision | [ ] zerlegt im Restplan AP11a–AP11d | 🔴 |
+| **AP12** | Restplan Mini-IDs | — | [x] 2026-12-21 | 🟢 |
 
 Token: 🟢 Doc/Seed/Guard · 🟡 Service+UI · 🔴 Gate / Lizenz / großer Querschnitt.
 
-**Chat-Prompt-Vorlage:**  
-`Artikel-Eigenschaften AP9a: laut docs/ARTIKEL-EIGENSCHAFTEN-PLAN.md (nur diese Mini-ID).`
+**Chat-Prompt-Vorlage Rest:**  
+`Artikel-Eigenschaften AP13a laut docs/ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md. Nur diese Mini-ID.`
 
 ---
 
@@ -271,9 +272,9 @@ Hinweis: Branchenrecht (Allergene, Rezeptpflicht, …) speichert strukturierte H
 - [x] Docs `LAGER-WIRTSCHAFT.md` + `TODOS.md`; Plan AP9 ✅
 - [x] Gesamtwächter `bin/article-properties-ap9-selftest.php`
 
-### AP10–AP11 — später
+### AP10–AP11 — später, zerlegt
 
-Siehe Parent-Tabelle; Standards-Import und Disposition nach stabilem AP9.
+Standards-Import und Vorschläge stehen tokenarm in [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md). AP10 und AP11 bleiben die Eltern-Namen. Umsetzung erst nach eigenem Auftrag, eine Mini-ID je Chat.
 
 ---
 
@@ -296,7 +297,7 @@ Siehe Parent-Tabelle; Standards-Import und Disposition nach stabilem AP9.
 | Dynamischer Eigenschaftskatalog | ✅ AP1 |
 | 15 SAP-artige Anwendungsbereiche | ✅ als logische Bereiche; Umsetzung über Gruppen, nicht 15 Pflicht-Tabellen sofort |
 | International Standards | ✅ D7 / AP10 — vorbereitet, nicht Blocker |
-| P01–P19 Phasenliste | ↪️ verdichtet zu **AP0–AP11**, CRM-Anker, tokenarm |
+| P01–P19 Phasenliste | ↪️ verdichtet zu **AP0–AP11**; Rest ab AP12 in [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md) |
 | „Weltweit jedes Produkt“ sofort | ↪️ Maximum als **Katalog-Angebot**; Sichtbarkeit über Aktivierung (Café ≠ Pharma-UI) |
 | Eigenes PIM-Produkt | ↪️ zuerst CRM-Modul am bestehenden Katalog |
 
@@ -304,4 +305,4 @@ Siehe Parent-Tabelle; Standards-Import und Disposition nach stabilem AP9.
 
 ## Nächster Schritt
 
-**AP0–AP9 ✅.** Nächste Blöcke **AP10** (Standards-Import) / **AP11** (Disposition) — nur nach Auftrag.
+**AP0–AP9 ✅.** **AP12 ✅** Restplan. Nächste ID **AP13a** laut [`ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md`](ARTIKEL-EIGENSCHAFTEN-REST-PLAN.md) — nur nach Auftrag. AP10 und AP11 bleiben die Elternblöcke und sind dort in Teil-IDs zerlegt.
