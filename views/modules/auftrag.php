@@ -1115,11 +1115,13 @@ $fmtDateTime = static function (string $iso) use ($fmtDate): string {
         <?php $customerTokenJobId = $jobId; ?>
         <section class="dg-panel">
           <h2 class="dg-subsection-title">Kundenstand</h2>
-          <p class="dg-field-hint">Der Schlüssel gilt bis zum Ende des gewählten Tages. Er wird nur einmal angezeigt. Widerruf beendet ihn sofort. Es gibt noch keinen öffentlichen Link.</p>
+          <p class="dg-field-hint">Der Schlüssel gilt bis zum Ende des gewählten Tages. Er wird nur einmal angezeigt. Widerruf beendet ihn sofort. Der Link zeigt dem Kunden nur Bezeichnung, Stand und Termin.</p>
           <?php if ($customerTokenOnce !== '') : ?>
             <div class="dg-panel dg-panel--notice">
               <p>Schlüssel, nur dieses eine Mal:</p>
               <p class="dg-readonly"><?= View::escape($customerTokenOnce) ?></p>
+              <p>Link für den Kunden:</p>
+              <p class="dg-readonly"><?= View::escape(OrderJobCustomerStatusService::publicUrl($customerTokenOnce)) ?></p>
               <p class="dg-field-hint">Danach ist der Schlüssel nicht mehr lesbar. Bei Verlust einen neuen anlegen und den alten widerrufen.</p>
             </div>
           <?php endif; ?>

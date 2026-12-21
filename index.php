@@ -618,6 +618,18 @@ if ($path === '/stempeluhr' || str_starts_with($path, '/stempeluhr/')) {
     exit;
 }
 
+// Öffentlicher Kundenstand — ohne Login. Wartungsmodus hält die Seite zu, bis die Instanz freigibt.
+if ($path === '/kundenstand') {
+    if (!Database::isConfigured()) {
+        WebsiteMaintenanceSettings::renderPlaceholderMaintenance();
+    }
+    if (WebsiteMaintenanceSettings::isActive()) {
+        WebsiteMaintenanceSettings::renderAndExit();
+    }
+    MigrationRunner::runPending();
+    OrderJobCustomerStatusService::sendPublicPage((string) ($_GET['token'] ?? ''));
+}
+
 // Super-Kichel Pretty-URL — vor Website-Slug (CMS-Seite gleichen Slugs nicht nehmen)
 if ($path === '/superkihel') {
     $superkihelUser = AuthService::user();

@@ -4,7 +4,7 @@ declare(strict_types=1);
 /**
  * Token für den Kundenstand am Bearbeitungskopf.
  * Speichert nur den Hash. Der Klartext kommt einmal aus dem Anlegen zurück.
- * Keine öffentliche Seite und kein Login.
+ * Die öffentliche Seite liest den Schlüssel. Kein Login.
  */
 final class OrderJobCustomerTokenService
 {
