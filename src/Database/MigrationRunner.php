@@ -500,6 +500,18 @@ final class MigrationRunner
                 && self::columnExists($pdo, 'dg_article_standard_import_rows', 'new_value')
                 && self::columnExists($pdo, 'dg_article_standard_import_rows', 'row_status')
                 && self::columnExists($pdo, 'dg_article_standard_import_rows', 'reject_reason'),
+            '191_order_job_schedule.sql' => self::columnExists($pdo, 'dg_order_jobs', 'start_date')
+                && self::tableExists($pdo, 'dg_order_job_steps')
+                && self::tableExists($pdo, 'dg_order_job_step_links')
+                && self::columnExists($pdo, 'dg_order_job_steps', 'job_id')
+                && self::columnExists($pdo, 'dg_order_job_steps', 'title')
+                && self::columnExists($pdo, 'dg_order_job_steps', 'start_date')
+                && self::columnExists($pdo, 'dg_order_job_steps', 'end_date')
+                && self::columnExists($pdo, 'dg_order_job_steps', 'sort_order')
+                && self::columnExists($pdo, 'dg_order_job_steps', 'done_at')
+                && self::columnExists($pdo, 'dg_order_job_step_links', 'job_id')
+                && self::columnExists($pdo, 'dg_order_job_step_links', 'predecessor_step_id')
+                && self::columnExists($pdo, 'dg_order_job_step_links', 'successor_step_id'),
             default => false,
         };
     }
@@ -693,6 +705,7 @@ final class MigrationRunner
             '188_article_property_quality_seed.sql' => true,
             '189_article_property_sustainability_seed.sql' => true,
             '190_article_standard_import.sql' => true,
+            '191_order_job_schedule.sql' => true,
         ];
     }
 
