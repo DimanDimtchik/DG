@@ -21,11 +21,9 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
 }
 ?>
 <section class="dg-panel dg-panel--notice dg-mb-4 dg-stack">
-  <h2 class="dg-subsection-title">Mitarbeiter prüfen</h2>
+  <h2 class="dg-subsection-title"><?= View::escape(UiLocale::text('crm.contacts.import.staff_title', 'Mitarbeiter prüfen')) ?></h2>
   <p class="dg-muted">
-    Diese Zeilen wirken wie Mitarbeiter (Rolle in der Datei oder erzwungene Auswahl).
-    Bitte bestätigen: wirklich Mitarbeiter — oder Geschäftspartner (Kunde/Lieferant mit Nummern).
-    Kalender nur bei Mitarbeiter und wenn der Haken beim Import gesetzt war. Noch nicht gespeichert.
+    <?= View::escape(UiLocale::text('crm.contacts.import.staff_lead', 'Diese Zeilen wirken wie Mitarbeiter (Rolle in der Datei oder erzwungene Auswahl). Bitte bestätigen: wirklich Mitarbeiter — oder Geschäftspartner (Kunde/Lieferant mit Nummern). Kalender nur bei Mitarbeiter und wenn der Haken beim Import gesetzt war. Noch nicht gespeichert.')) ?>
   </p>
   <form method="post" action="/app?page=kontakte" class="dg-form">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -34,12 +32,12 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
       <table class="dg-table dg-table--compact">
         <thead>
           <tr>
-            <th>Zeile</th>
-            <th>Name</th>
-            <th>Hinweis</th>
-            <th>KdNr / LiefNr</th>
-            <th>Kalender geplant</th>
-            <th>Entscheidung</th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.row', 'Zeile')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.name', 'Name')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.hint', 'Hinweis')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.numbers_pair', 'KdNr / LiefNr')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.calendar_planned', 'Kalender geplant')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.decision', 'Entscheidung')) ?></th>
           </tr>
         </thead>
         <tbody>
@@ -56,14 +54,14 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
               <td><?= View::escape((string) ($sr['display_name'] ?? '')) ?></td>
               <td><?= View::escape((string) ($sr['role_hint'] ?? '')) ?></td>
               <td><?= View::escape($numbers) ?></td>
-              <td><?= $calendarPlanned ? 'Ja' : 'Nein' ?></td>
+              <td><?= View::escape($calendarPlanned ? UiLocale::text('crm.contacts.import.yes', 'Ja') : UiLocale::text('crm.contacts.import.no', 'Nein')) ?></td>
               <td>
                 <label class="dg-field">
-                  <span class="dg-visually-hidden">Entscheidung Zeile <?= $rowNum ?></span>
+                  <span class="dg-visually-hidden"><?= View::escape(UiLocale::tf('crm.contacts.import.decision_row', ['row' => (string) $rowNum], 'Entscheidung Zeile ' . $rowNum)) ?></span>
                   <select name="staff_row[<?= $rowNum ?>][decision]">
-                    <option value="">— bitte wählen —</option>
-                    <option value="employee">Mitarbeiter</option>
-                    <option value="partner">Geschäftspartner</option>
+                    <option value=""><?= View::escape(UiLocale::text('crm.contacts.choose', '— bitte wählen —')) ?></option>
+                    <option value="employee"><?= View::escape(UiLocale::text('crm.contacts.role_employee', 'Mitarbeiter')) ?></option>
+                    <option value="partner"><?= View::escape(UiLocale::text('crm.contacts.import.partner', 'Geschäftspartner')) ?></option>
                   </select>
                 </label>
               </td>
@@ -73,7 +71,7 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
       </table>
     </div>
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button dg-button--primary">Entscheidungen übernehmen</button>
+      <button type="submit" class="dg-button dg-button--primary"><?= View::escape(UiLocale::text('crm.contacts.import.apply_decisions', 'Entscheidungen übernehmen')) ?></button>
     </div>
   </form>
 </section>

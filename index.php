@@ -1315,8 +1315,8 @@ switch ($path) {
                     Flash::set(
                         'success',
                         $retentionPurgedCount === 1
-                            ? 'Abgelaufene Mitarbeiterdaten bei 1 Kontakt entfernt â€” Rolle ist jetzt Kunde.'
-                            : "Abgelaufene Mitarbeiterdaten bei {$retentionPurgedCount} Kontakten entfernt â€” Rolle ist jetzt Kunde."
+                            ? UiLocale::text('crm.contacts.flash.retention_one', 'Abgelaufene Mitarbeiterdaten bei 1 Kontakt entfernt — Rolle ist jetzt Kunde.')
+                            : UiLocale::tf('crm.contacts.flash.retention_many', ['count' => (string) $retentionPurgedCount], 'Abgelaufene Mitarbeiterdaten bei ' . $retentionPurgedCount . ' Kontakten entfernt — Rolle ist jetzt Kunde.')
                     );
                 }
             } catch (Throwable) {
@@ -5442,13 +5442,13 @@ switch ($path) {
                 || !isset($allowedDocs[$docType])
             ) {
                 http_response_code(404);
-                exit('Datei nicht gefunden.');
+                exit(UiLocale::text('crm.contacts.flash.file_missing', 'Datei nicht gefunden.'));
             }
             $filesEntry = $contact->employeeFiles[$docType] ?? [];
             if (ContactFileStorage::isMultiType($docType)) {
                 if (!is_array($filesEntry) || $fileIndex === null || !isset($filesEntry[$fileIndex])) {
                     http_response_code(404);
-                    exit('Datei nicht gefunden.');
+                    exit(UiLocale::text('crm.contacts.flash.file_missing', 'Datei nicht gefunden.'));
                 }
                 $entry = $filesEntry[$fileIndex];
             } else {
@@ -5457,7 +5457,7 @@ switch ($path) {
             $absolute = !empty($entry['path']) ? ContactFileStorage::resolveAbsolute((string) $entry['path']) : null;
             if ($absolute === null) {
                 http_response_code(404);
-                exit('Datei nicht gefunden.');
+                exit(UiLocale::text('crm.contacts.flash.file_missing', 'Datei nicht gefunden.'));
             }
             $mime = (string) ($entry['mime'] ?? 'application/octet-stream');
             $name = (string) ($entry['original_name'] ?? basename($absolute));
@@ -5486,12 +5486,12 @@ switch ($path) {
                 || !ContactAccessResolver::canViewEmployeeHrData($user, $contact)
             ) {
                 http_response_code(404);
-                exit('Entwurf nicht gefunden.');
+                exit(UiLocale::text('crm.contacts.flash.sv_missing', 'Entwurf nicht gefunden.'));
             }
             $json = trim($contact->employeeData['social_registration_draft_json'] ?? '');
             if ($json === '') {
                 http_response_code(404);
-                exit('Noch kein Anmeldungs-Entwurf vorhanden.');
+                exit(UiLocale::text('crm.contacts.flash.sv_none', 'Noch kein Anmeldungs-Entwurf vorhanden.'));
             }
             $name = 'sv-anmeldung-entwurf-' . $contact->login . '.json';
             $safeName = str_replace(['"', "\r", "\n"], '', $name);
@@ -5509,19 +5509,19 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'UngÃ¼ltiges Formular.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.invalid', 'Ungültiges Formular.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             $editId = (int) ($_POST['id'] ?? 0);
             if ($editId <= 0) {
-                Flash::set('error', 'Bitte Kontakt zuerst speichern, dann Anmeldung vorbereiten.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.save_before_sv', 'Bitte Kontakt zuerst speichern, dann Anmeldung vorbereiten.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             $svContact = ContactRepository::findById($editId);
             if ($svContact === null || !ContactAccessResolver::canViewEmployeeHrData($user, $svContact)) {
-                Flash::set('error', 'Keine Berechtigung fÃ¼r Mitarbeiterdaten.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.no_employee_right', 'Keine Berechtigung für Mitarbeiterdaten.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
@@ -5529,21 +5529,22 @@ switch ($path) {
                 $uploads = is_array($_FILES['employee_files'] ?? null) ? $_FILES['employee_files'] : [];
                 $result = ContactRepository::prepareSocialSecurityRegistrationDraft($_POST, $editId, $uploads);
                 if ($result['ok']) {
-                    $msg = 'SV-Anmeldung als Entwurf vorbereitet â€” noch nicht an die Meldestelle Ã¼bermittelt.';
+                    $msg = UiLocale::text('crm.contacts.flash.sv_prepared', 'SV-Anmeldung als Entwurf vorbereitet — noch nicht an die Meldestelle übermittelt.');
                     if ($result['warnings'] !== []) {
-                        $msg .= ' Hinweise: ' . implode(' ', $result['warnings']);
+                        $hints = array_map(static fn ($hint): string => ContactUiText::message((string) $hint), $result['warnings']);
+                        $msg .= ' ' . UiLocale::tf('crm.contacts.flash.hints', ['hints' => implode(' ', $hints)], 'Hinweise: ' . implode(' ', $result['warnings']));
                     }
                     Flash::set('success', $msg);
                 } else {
                     Flash::set(
                         'error',
-                        'Entwurf unvollstÃ¤ndig. Fehlende Angaben: ' . implode(', ', $result['missing'])
+                        UiLocale::tf('crm.contacts.flash.sv_incomplete', ['fields' => implode(', ', array_map(static fn ($field): string => ContactUiText::message((string) $field), $result['missing']))], 'Entwurf unvollständig. Fehlende Angaben: ' . implode(', ', $result['missing']))
                     );
                 }
                 header('Location: /app?page=kontakte&action=edit&id=' . $result['contact_id'], true, 302);
                 exit;
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', ContactUiText::message($e->getMessage()));
                 header('Location: /app?page=kontakte&action=edit&id=' . $editId, true, 302);
                 exit;
             }
@@ -5556,12 +5557,12 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.invalid_csrf', 'Ungültiges Formular (CSRF).'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             if (!ContactExportService::isExportAllowed($user)) {
-                Flash::set('error', 'Kontakt-Export für Org-Schwester ist hier nicht freigeschaltet.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.org_export_off', 'Kontakt-Export für Org-Schwester ist hier nicht freigeschaltet.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
@@ -5569,7 +5570,7 @@ switch ($path) {
                 $exportSearch = trim((string) ($_POST['s'] ?? ''));
                 ContactExportService::sendDownload($exportSearch, $user);
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', ContactUiText::message($e->getMessage()));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
@@ -5593,7 +5594,7 @@ switch ($path) {
             try {
                 ContactFileImportService::sendCsvExport($user, trim((string) ($_GET['s'] ?? '')));
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', ContactUiText::message($e->getMessage()));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
@@ -5606,12 +5607,12 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.invalid_csrf', 'Ungültiges Formular (CSRF).'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             if (!ContactImportService::isImportAllowed($user)) {
-                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.no_import_right', 'Kein Recht zum Kontakt-Import.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
@@ -5622,13 +5623,14 @@ switch ($path) {
                     !empty($_POST['overwrite_fields']),
                     !empty($_POST['confirm_warnings'])
                 );
-                $msg = $result['message'];
+                $msg = ContactUiText::message((string) $result['message']);
                 if ($result['errors'] !== []) {
-                    $msg .= ' ' . implode(' ', array_slice($result['errors'], 0, 5));
+                    $shownErrors = array_map(static fn ($err): string => ContactUiText::message((string) $err), array_slice($result['errors'], 0, 5));
+                    $msg .= ' ' . implode(' ', $shownErrors);
                 }
                 Flash::set($result['errors'] !== [] ? 'warning' : 'success', $msg);
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', ContactUiText::message($e->getMessage()));
             }
             header('Location: /app?page=kontakte', true, 302);
             exit;
@@ -5642,13 +5644,13 @@ switch ($path) {
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
                 unset($_SESSION['dg_contact_import_errors']);
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.invalid_csrf', 'Ungültiges Formular (CSRF).'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             if (!ContactFileImportService::isAllowed($user)) {
                 unset($_SESSION['dg_contact_import_errors']);
-                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.no_import_right', 'Kein Recht zum Kontakt-Import.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
@@ -5662,13 +5664,14 @@ switch ($path) {
                 );
                 if ($result['errors'] !== []) {
                     $_SESSION['dg_contact_import_errors'] = array_slice($result['errors'], 0, 40);
-                    Flash::set('warning', $result['message'] . ' Details siehe Hinweise unten.');
+                    $importMessage = ContactUiText::message((string) $result['message']);
+                    Flash::set('warning', UiLocale::tf('crm.contacts.flash.import_details', ['message' => $importMessage], $importMessage . ' Details siehe Hinweise unten.'));
                 } else {
-                    Flash::set('success', $result['message']);
+                    Flash::set('success', ContactUiText::message((string) $result['message']));
                 }
             } catch (Throwable $e) {
                 unset($_SESSION['dg_contact_import_errors']);
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', ContactUiText::message($e->getMessage()));
             }
             header('Location: /app?page=kontakte', true, 302);
             exit;
@@ -5681,32 +5684,32 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.invalid_csrf', 'Ungültiges Formular (CSRF).'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             if (!ContactFileImportService::isAllowed($user)) {
-                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.no_import_right', 'Kein Recht zum Kontakt-Import.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             $postedRows = is_array($_POST['remap_row'] ?? null) ? $_POST['remap_row'] : [];
             $result = ContactImportSonstigesNumbers::acceptRemapsFromPost($postedRows);
             if ($result === null) {
-                Flash::set('warning', 'Keine offenen Import-Vorschläge vorhanden.');
+                Flash::set('warning', UiLocale::text('crm.contacts.flash.no_proposals', 'Keine offenen Import-Vorschläge vorhanden.'));
             } else {
                 $remapErrors = is_array($result['errors'] ?? null) ? $result['errors'] : [];
                 if ($remapErrors !== []) {
                     $_SESSION['dg_contact_import_errors'] = array_slice($remapErrors, 0, 40);
-                    Flash::set('warning', 'Einige Neu-Nummern ungültig — bitte Hinweise prüfen.');
+                    Flash::set('warning', UiLocale::text('crm.contacts.flash.remap_invalid', 'Einige Neu-Nummern ungültig — bitte Hinweise prüfen.'));
                 } elseif ($result['accepted'] < 1) {
-                    Flash::set('warning', 'Keine Zeile zum Übernehmen markiert.');
+                    Flash::set('warning', UiLocale::text('crm.contacts.flash.remap_none', 'Keine Zeile zum Übernehmen markiert.'));
                 } elseif ($result['pending'] > 0) {
-                    Flash::set('success', $result['accepted'] . ' Nummern-Anpassung(en) übernommen. Es bleiben noch offene Zeilen.');
+                    Flash::set('success', UiLocale::tf('crm.contacts.flash.remap_open', ['count' => (string) $result['accepted']], $result['accepted'] . ' Nummern-Anpassung(en) übernommen. Es bleiben noch offene Zeilen.'));
                 } elseif (ContactImportSonstigesNumbers::isReadyToCommit()) {
-                    Flash::set('success', $result['accepted'] . ' Nummern-Anpassung(en) übernommen. Import kann gespeichert werden.');
+                    Flash::set('success', UiLocale::tf('crm.contacts.flash.remap_ready', ['count' => (string) $result['accepted']], $result['accepted'] . ' Nummern-Anpassung(en) übernommen. Import kann gespeichert werden.'));
                 } else {
-                    Flash::set('success', $result['accepted'] . ' Nummern-Anpassung(en) übernommen. Weitere Prüflisten folgen.');
+                    Flash::set('success', UiLocale::tf('crm.contacts.flash.remap_more', ['count' => (string) $result['accepted']], $result['accepted'] . ' Nummern-Anpassung(en) übernommen. Weitere Prüflisten folgen.'));
                 }
             }
             header('Location: /app?page=kontakte', true, 302);
@@ -5720,12 +5723,12 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.invalid_csrf', 'Ungültiges Formular (CSRF).'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             if (!ContactFileImportService::isAllowed($user)) {
-                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.no_import_right', 'Kein Recht zum Kontakt-Import.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
@@ -5734,36 +5737,36 @@ switch ($path) {
             $selected = is_array($_POST['conflict_sel'] ?? null) ? $_POST['conflict_sel'] : [];
             $result = ContactImportSonstigesNumbers::resolveConflictsFromPost($posted, $bulkAction, $selected);
             if ($result === null) {
-                Flash::set('warning', 'Keine offenen Import-Vorschläge vorhanden.');
+                Flash::set('warning', UiLocale::text('crm.contacts.flash.no_proposals', 'Keine offenen Import-Vorschläge vorhanden.'));
             } else {
                 $errors = is_array($result['errors'] ?? null) ? $result['errors'] : [];
                 if ($errors !== []) {
                     $_SESSION['dg_contact_import_errors'] = array_slice($errors, 0, 40);
-                    Flash::set('warning', 'Einige Korrekturen ungültig — bitte Hinweise prüfen.');
+                    Flash::set('warning', UiLocale::text('crm.contacts.flash.conflict_invalid', 'Einige Korrekturen ungültig — bitte Hinweise prüfen.'));
                 } elseif ($bulkAction === '') {
-                    Flash::set('warning', 'Bitte eine Aktion für die markierten Zeilen wählen.');
+                    Flash::set('warning', UiLocale::text('crm.contacts.flash.conflict_action', 'Bitte eine Aktion für die markierten Zeilen wählen.'));
                 } elseif ($selected === [] || ($result['resolved'] < 1 && $result['skipped_rows'] < 1)) {
-                    Flash::set('warning', 'Bitte mindestens eine Zeile markieren und eine Aktion wählen.');
+                    Flash::set('warning', UiLocale::text('crm.contacts.flash.conflict_mark', 'Bitte mindestens eine Zeile markieren und eine Aktion wählen.'));
                 } elseif ($result['pending'] > 0) {
                     Flash::set(
                         'success',
-                        'Konflikte bearbeitet'
-                        . ($result['skipped_rows'] > 0 ? (', ' . $result['skipped_rows'] . ' Zeile(n) nicht importiert') : '')
-                        . '. Es bleiben noch offene Konflikte.'
+                        $result['skipped_rows'] > 0
+                            ? UiLocale::tf('crm.contacts.flash.conflict_open_skipped', ['count' => (string) $result['skipped_rows']], 'Konflikte bearbeitet, ' . $result['skipped_rows'] . ' Zeile(n) nicht importiert. Es bleiben noch offene Konflikte.')
+                            : UiLocale::text('crm.contacts.flash.conflict_open', 'Konflikte bearbeitet. Es bleiben noch offene Konflikte.')
                     );
                 } elseif (ContactImportSonstigesNumbers::isReadyToCommit()) {
                     Flash::set(
                         'success',
-                        'Nummernkonflikte erledigt'
-                        . ($result['skipped_rows'] > 0 ? (', ' . $result['skipped_rows'] . ' Zeile(n) nicht importiert') : '')
-                        . '. Import kann gespeichert werden.'
+                        $result['skipped_rows'] > 0
+                            ? UiLocale::tf('crm.contacts.flash.conflict_ready_skipped', ['count' => (string) $result['skipped_rows']], 'Nummernkonflikte erledigt, ' . $result['skipped_rows'] . ' Zeile(n) nicht importiert. Import kann gespeichert werden.')
+                            : UiLocale::text('crm.contacts.flash.conflict_ready', 'Nummernkonflikte erledigt. Import kann gespeichert werden.')
                     );
                 } else {
                     Flash::set(
                         'success',
-                        'Nummernkonflikte erledigt'
-                        . ($result['skipped_rows'] > 0 ? (', ' . $result['skipped_rows'] . ' Zeile(n) nicht importiert') : '')
-                        . '. Weitere Prüflisten folgen.'
+                        $result['skipped_rows'] > 0
+                            ? UiLocale::tf('crm.contacts.flash.conflict_more_skipped', ['count' => (string) $result['skipped_rows']], 'Nummernkonflikte erledigt, ' . $result['skipped_rows'] . ' Zeile(n) nicht importiert. Weitere Prüflisten folgen.')
+                            : UiLocale::text('crm.contacts.flash.conflict_more', 'Nummernkonflikte erledigt. Weitere Prüflisten folgen.')
                     );
                 }
             }
@@ -5778,25 +5781,25 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.invalid_csrf', 'Ungültiges Formular (CSRF).'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             if (!ContactFileImportService::isAllowed($user)) {
-                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.no_import_right', 'Kein Recht zum Kontakt-Import.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             $posted = is_array($_POST['skipped_row'] ?? null) ? $_POST['skipped_row'] : [];
             $result = ContactImportSonstigesNumbers::restoreSkippedFromPost($posted);
             if ($result === null) {
-                Flash::set('warning', 'Keine offenen Import-Vorschläge vorhanden.');
+                Flash::set('warning', UiLocale::text('crm.contacts.flash.no_proposals', 'Keine offenen Import-Vorschläge vorhanden.'));
             } elseif ($result['restored'] < 1) {
-                Flash::set('warning', 'Keine ausgelassene Zeile markiert.');
+                Flash::set('warning', UiLocale::text('crm.contacts.flash.skip_none', 'Keine ausgelassene Zeile markiert.'));
             } else {
                 Flash::set(
                     'success',
-                    $result['restored'] . ' Zeile(n) wieder aufgenommen — bitte Prüflisten prüfen.'
+                    UiLocale::tf('crm.contacts.flash.skip_restored', ['count' => (string) $result['restored']], $result['restored'] . ' Zeile(n) wieder aufgenommen — bitte Prüflisten prüfen.')
                 );
             }
             header('Location: /app?page=kontakte', true, 302);
@@ -5810,29 +5813,29 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.invalid_csrf', 'Ungültiges Formular (CSRF).'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             if (!ContactFileImportService::isAllowed($user)) {
-                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.no_import_right', 'Kein Recht zum Kontakt-Import.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             $result = ContactImportSonstigesNumbers::reallocateAllOpenConflictsFromPost();
             if ($result === null) {
-                Flash::set('warning', 'Keine offenen Import-Vorschläge vorhanden.');
+                Flash::set('warning', UiLocale::text('crm.contacts.flash.no_proposals', 'Keine offenen Import-Vorschläge vorhanden.'));
             } elseif ($result['resolved'] < 1) {
-                Flash::set('warning', 'Keine offenen Konflikte zum Neuvergeben.');
+                Flash::set('warning', UiLocale::text('crm.contacts.flash.reallocate_none', 'Keine offenen Konflikte zum Neuvergeben.'));
             } elseif ($result['pending'] > 0) {
                 Flash::set(
                     'success',
-                    $result['resolved'] . ' Konflikt(e) neu vergeben. Es bleiben noch ' . $result['pending'] . ' offen.'
+                    UiLocale::tf('crm.contacts.flash.reallocate_open', ['resolved' => (string) $result['resolved'], 'pending' => (string) $result['pending']], $result['resolved'] . ' Konflikt(e) neu vergeben. Es bleiben noch ' . $result['pending'] . ' offen.')
                 );
             } else {
                 Flash::set(
                     'success',
-                    $result['resolved'] . ' Konflikt(e) neu vergeben. Kontakte noch nicht gespeichert.'
+                    UiLocale::tf('crm.contacts.flash.reallocate_done', ['resolved' => (string) $result['resolved']], $result['resolved'] . ' Konflikt(e) neu vergeben. Kontakte noch nicht gespeichert.')
                 );
             }
             header('Location: /app?page=kontakte', true, 302);
@@ -5846,43 +5849,40 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.invalid_csrf', 'Ungültiges Formular (CSRF).'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             if (!ContactFileImportService::isAllowed($user)) {
-                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.no_import_right', 'Kein Recht zum Kontakt-Import.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             $posted = is_array($_POST['staff_row'] ?? null) ? $_POST['staff_row'] : [];
             $result = ContactImportSonstigesNumbers::resolveStaffFromPost($posted);
             if ($result === null) {
-                Flash::set('warning', 'Keine offenen Import-Vorschläge vorhanden.');
+                Flash::set('warning', UiLocale::text('crm.contacts.flash.no_proposals', 'Keine offenen Import-Vorschläge vorhanden.'));
             } elseif ($result['decided'] < 1) {
-                Flash::set('warning', 'Bitte für die Zeilen Mitarbeiter oder Geschäftspartner wählen.');
+                Flash::set('warning', UiLocale::text('crm.contacts.flash.staff_choose', 'Bitte für die Zeilen Mitarbeiter oder Geschäftspartner wählen.'));
             } elseif ($result['pending'] > 0) {
                 Flash::set(
                     'success',
-                    $result['decided'] . ' Entscheidung(en) übernommen. Es bleiben noch offene Zeilen.'
+                    UiLocale::tf('crm.contacts.flash.staff_open', ['count' => (string) $result['decided']], $result['decided'] . ' Entscheidung(en) übernommen. Es bleiben noch offene Zeilen.')
                 );
             } else {
                 $parts = [];
                 if ($result['as_employee'] > 0) {
-                    $parts[] = $result['as_employee'] . ' als Mitarbeiter';
+                    $parts[] = UiLocale::tf('crm.contacts.flash.staff_as_employee', ['count' => (string) $result['as_employee']], $result['as_employee'] . ' als Mitarbeiter');
                 }
                 if ($result['as_partner'] > 0) {
-                    $parts[] = $result['as_partner'] . ' als Geschäftspartner';
+                    $parts[] = UiLocale::tf('crm.contacts.flash.staff_as_partner', ['count' => (string) $result['as_partner']], $result['as_partner'] . ' als Geschäftspartner');
                 }
-                $suffix = ContactImportSonstigesNumbers::isReadyToCommit()
-                    ? '. Import kann gespeichert werden.'
-                    : '. Weitere Prüflisten folgen.';
-                Flash::set(
-                    'success',
-                    'Mitarbeiter-Prüfung erledigt'
-                    . ($parts !== [] ? (' (' . implode(', ', $parts) . ')') : '')
-                    . $suffix
-                );
+                $partText = $parts !== [] ? (' (' . implode(', ', $parts) . ')') : '';
+                $staffKey = ContactImportSonstigesNumbers::isReadyToCommit()
+                    ? 'crm.contacts.flash.staff_done_ready'
+                    : 'crm.contacts.flash.staff_done';
+                $staffFallback = 'Mitarbeiter-Prüfung erledigt' . $partText . (ContactImportSonstigesNumbers::isReadyToCommit() ? '. Import kann gespeichert werden.' : '. Weitere Prüflisten folgen.');
+                Flash::set('success', UiLocale::tf($staffKey, ['parts' => $partText], $staffFallback));
             }
             header('Location: /app?page=kontakte', true, 302);
             exit;
@@ -5895,12 +5895,12 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.invalid_csrf', 'Ungültiges Formular (CSRF).'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             if (!ContactFileImportService::isAllowed($user)) {
-                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.no_import_right', 'Kein Recht zum Kontakt-Import.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
@@ -5910,14 +5910,14 @@ switch ($path) {
                     $_SESSION['dg_contact_import_errors'] = array_slice($result['errors'], 0, 40);
                 }
                 if ($result['ok']) {
-                    Flash::set('success', $result['message']);
+                    Flash::set('success', ContactUiText::message((string) $result['message']));
                 } elseif (!empty($result['blocked_by_reviews'])) {
-                    Flash::set('warning', $result['message']);
+                    Flash::set('warning', ContactUiText::message((string) $result['message']));
                 } else {
-                    Flash::set($result['imported'] + $result['updated'] > 0 ? 'warning' : 'error', $result['message']);
+                    Flash::set($result['imported'] + $result['updated'] > 0 ? 'warning' : 'error', ContactUiText::message((string) $result['message']));
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', ContactUiText::message($e->getMessage()));
             }
             header('Location: /app?page=kontakte', true, 302);
             exit;
@@ -5930,17 +5930,17 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.invalid_csrf', 'Ungültiges Formular (CSRF).'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             if (!ContactFileImportService::isAllowed($user)) {
-                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.no_import_right', 'Kein Recht zum Kontakt-Import.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             ContactImportSonstigesNumbers::clearStaging();
-            Flash::set('success', 'Import-Vorschläge verworfen.');
+            Flash::set('success', UiLocale::text('crm.contacts.flash.discarded', 'Import-Vorschläge verworfen.'));
             header('Location: /app?page=kontakte', true, 302);
             exit;
         }
@@ -5952,27 +5952,27 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.invalid_csrf', 'Ungültiges Formular (CSRF).'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             if (!ContactFileImportService::isAllowed($user)) {
-                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.no_import_right', 'Kein Recht zum Kontakt-Import.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             $result = ContactImportSoftMatch::commitStaging();
             if ($result === null) {
-                Flash::set('warning', 'Keine ähnlichen Kontakte zum Speichern vorhanden.');
+                Flash::set('warning', UiLocale::text('crm.contacts.flash.soft_none', 'Keine ähnlichen Kontakte zum Speichern vorhanden.'));
             } elseif (!$result['ok']) {
-                Flash::set('warning', $result['message']);
+                Flash::set('warning', ContactUiText::message((string) $result['message']));
                 foreach ($result['errors'] as $err) {
                     if (count($_SESSION['dg_contact_import_errors'] ?? []) < 40) {
                         $_SESSION['dg_contact_import_errors'][] = (string) $err;
                     }
                 }
             } else {
-                Flash::set('success', $result['message']);
+                Flash::set('success', ContactUiText::message((string) $result['message']));
                 if ($result['errors'] !== []) {
                     $_SESSION['dg_contact_import_errors'] = $result['errors'];
                 }
@@ -5988,17 +5988,17 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.invalid_csrf', 'Ungültiges Formular (CSRF).'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             if (!ContactFileImportService::isAllowed($user)) {
-                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.no_import_right', 'Kein Recht zum Kontakt-Import.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             ContactImportSoftMatch::clearStaging();
-            Flash::set('success', 'Ähnliche-Kontakte-Prüfung verworfen.');
+            Flash::set('success', UiLocale::text('crm.contacts.flash.soft_discarded', 'Ähnliche-Kontakte-Prüfung verworfen.'));
             header('Location: /app?page=kontakte', true, 302);
             exit;
         }
@@ -6010,43 +6010,39 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.invalid_csrf', 'Ungültiges Formular (CSRF).'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             if (!ContactFileImportService::isAllowed($user)) {
-                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.no_import_right', 'Kein Recht zum Kontakt-Import.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             $posted = is_array($_POST['identity_row'] ?? null) ? $_POST['identity_row'] : [];
             $result = ContactImportSonstigesNumbers::resolveIdentityFromPost($posted);
             if ($result === null) {
-                Flash::set('warning', 'Keine offenen Import-Vorschläge vorhanden.');
+                Flash::set('warning', UiLocale::text('crm.contacts.flash.no_proposals', 'Keine offenen Import-Vorschläge vorhanden.'));
             } elseif ($result['decided'] < 1) {
-                Flash::set('warning', 'Bitte für die Abweichungen eine Entscheidung wählen.');
+                Flash::set('warning', UiLocale::text('crm.contacts.flash.identity_choose', 'Bitte für die Abweichungen eine Entscheidung wählen.'));
             } elseif ($result['pending'] > 0) {
                 Flash::set(
                     'success',
-                    $result['decided'] . ' Identitäts-Entscheidung(en) übernommen. Es bleiben noch offene Zeilen.'
+                    UiLocale::tf('crm.contacts.flash.identity_open', ['count' => (string) $result['decided']], $result['decided'] . ' Identitäts-Entscheidung(en) übernommen. Es bleiben noch offene Zeilen.')
                 );
             } else {
                 $parts = [];
                 if ($result['accepted'] > 0) {
-                    $parts[] = $result['accepted'] . ' Datei übernommen';
+                    $parts[] = UiLocale::tf('crm.contacts.flash.identity_file', ['count' => (string) $result['accepted']], $result['accepted'] . ' Datei übernommen');
                 }
                 if ($result['kept'] > 0) {
-                    $parts[] = $result['kept'] . ' Bestand behalten';
+                    $parts[] = UiLocale::tf('crm.contacts.flash.identity_kept', ['count' => (string) $result['kept']], $result['kept'] . ' Bestand behalten');
                 }
                 if ($result['skipped_rows'] > 0) {
-                    $parts[] = $result['skipped_rows'] . ' übersprungen';
+                    $parts[] = UiLocale::tf('crm.contacts.flash.identity_skipped', ['count' => (string) $result['skipped_rows']], $result['skipped_rows'] . ' übersprungen');
                 }
-                Flash::set(
-                    'success',
-                    'Identität geprüft'
-                    . ($parts !== [] ? (' (' . implode(', ', $parts) . ')') : '')
-                    . '.'
-                );
+                $partText = $parts !== [] ? (' (' . implode(', ', $parts) . ')') : '';
+                Flash::set('success', UiLocale::tf('crm.contacts.flash.identity_done', ['parts' => $partText], 'Identität geprüft' . $partText . '.'));
             }
             header('Location: /app?page=kontakte', true, 302);
             exit;
@@ -6059,43 +6055,39 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular (CSRF).');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.invalid_csrf', 'Ungültiges Formular (CSRF).'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             if (!ContactFileImportService::isAllowed($user)) {
-                Flash::set('error', 'Kein Recht zum Kontakt-Import.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.no_import_right', 'Kein Recht zum Kontakt-Import.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             $posted = is_array($_POST['soft_row'] ?? null) ? $_POST['soft_row'] : [];
             $result = ContactImportSoftMatch::resolveSoftFromPost($posted);
             if ($result === null) {
-                Flash::set('warning', 'Keine offenen ähnlichen Kontakte vorhanden.');
+                Flash::set('warning', UiLocale::text('crm.contacts.flash.soft_open_none', 'Keine offenen ähnlichen Kontakte vorhanden.'));
             } elseif ($result['decided'] < 1) {
-                Flash::set('warning', 'Bitte für die Zeilen Zuordnen, Neu anlegen oder Überspringen wählen.');
+                Flash::set('warning', UiLocale::text('crm.contacts.flash.soft_choose', 'Bitte für die Zeilen Zuordnen, Neu anlegen oder Überspringen wählen.'));
             } elseif ($result['pending'] > 0) {
                 Flash::set(
                     'success',
-                    $result['decided'] . ' Entscheidung(en) übernommen. Es bleiben noch offene Zeilen.'
+                    UiLocale::tf('crm.contacts.flash.soft_open', ['count' => (string) $result['decided']], $result['decided'] . ' Entscheidung(en) übernommen. Es bleiben noch offene Zeilen.')
                 );
             } else {
                 $parts = [];
                 if ($result['assigned'] > 0) {
-                    $parts[] = $result['assigned'] . ' zuordnen';
+                    $parts[] = UiLocale::tf('crm.contacts.flash.soft_assign', ['count' => (string) $result['assigned']], $result['assigned'] . ' zuordnen');
                 }
                 if ($result['created'] > 0) {
-                    $parts[] = $result['created'] . ' neu';
+                    $parts[] = UiLocale::tf('crm.contacts.flash.soft_new', ['count' => (string) $result['created']], $result['created'] . ' neu');
                 }
                 if ($result['skipped'] > 0) {
-                    $parts[] = $result['skipped'] . ' übersprungen';
+                    $parts[] = UiLocale::tf('crm.contacts.flash.soft_skipped', ['count' => (string) $result['skipped']], $result['skipped'] . ' übersprungen');
                 }
-                Flash::set(
-                    'success',
-                    'Ähnliche Kontakte geprüft'
-                    . ($parts !== [] ? (' (' . implode(', ', $parts) . ')') : '')
-                    . '. Noch nicht gespeichert — bitte „Import speichern“.'
-                );
+                $partText = $parts !== [] ? (' (' . implode(', ', $parts) . ')') : '';
+                Flash::set('success', UiLocale::tf('crm.contacts.flash.soft_done', ['parts' => $partText], 'Ähnliche Kontakte geprüft' . $partText . '. Noch nicht gespeichert — bitte „Import speichern“.'));
             }
             header('Location: /app?page=kontakte', true, 302);
             exit;
@@ -6108,7 +6100,7 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'UngÃ¼ltiges Formular.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.invalid', 'Ungültiges Formular.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
@@ -6116,13 +6108,13 @@ switch ($path) {
             try {
                 $deleteContact = $deleteId > 0 ? ContactRepository::findById($deleteId) : null;
                 if ($deleteContact === null) {
-                    throw new InvalidArgumentException('Kontakt nicht gefunden.');
+                    throw new InvalidArgumentException(UiLocale::text('crm.contacts.flash.no_contact', 'Kontakt nicht gefunden.'));
                 }
                 ContactAccessResolver::assertCanDelete($user, $deleteContact);
                 ContactRepository::delete($deleteId);
-                Flash::set('success', 'Kontakt gelÃ¶scht.');
+                Flash::set('success', UiLocale::text('crm.contacts.flash.deleted', 'Kontakt gelöscht.'));
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', ContactUiText::message($e->getMessage()));
             }
             header('Location: /app?page=kontakte', true, 302);
             exit;
@@ -6142,7 +6134,7 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.invalid', 'Ungültiges Formular.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
@@ -6153,13 +6145,13 @@ switch ($path) {
             try {
                 $sigContact = $sigContactId > 0 ? ContactRepository::findById($sigContactId) : null;
                 if ($sigContact === null) {
-                    throw new InvalidArgumentException('Kontakt nicht gefunden.');
+                    throw new InvalidArgumentException(UiLocale::text('crm.contacts.flash.no_contact', 'Kontakt nicht gefunden.'));
                 }
                 ContactAccessResolver::assertCanEdit($user, $sigContact);
                 $ownerUserId = DepartmentRepository::resolveUserIdForContact($sigContactId);
                 if ($ownerUserId <= 0) {
                     throw new InvalidArgumentException(
-                        'Kein CRM-Benutzer mit diesem Kontakt verknüpft (E-Mail oder Login).'
+                        UiLocale::text('crm.contacts.flash.no_linked_user', 'Kein CRM-Benutzer mit diesem Kontakt verknüpft (E-Mail oder Login).')
                     );
                 }
                 $actorId = (int) $user->id > 0 ? (int) $user->id : null;
@@ -6170,7 +6162,7 @@ switch ($path) {
                         (string) ($_POST['signature_png'] ?? ''),
                         $actorId
                     );
-                    Flash::set('success', 'Zeichnung gespeichert. Vorherige Version bleibt in der Historie (kein Löschen).');
+                    Flash::set('success', UiLocale::text('crm.contacts.flash.sig_draw', 'Zeichnung gespeichert. Vorherige Version bleibt in der Historie (kein Löschen).'));
                 } else {
                     $file = is_array($_FILES['signature_file'] ?? null) ? $_FILES['signature_file'] : [];
                     UserSignatureStore::appendFromUpload(
@@ -6179,10 +6171,10 @@ switch ($path) {
                         $file,
                         $actorId
                     );
-                    Flash::set('success', 'Unterschrift gespeichert. Vorherige Version bleibt in der Historie (kein Löschen).');
+                    Flash::set('success', UiLocale::text('crm.contacts.flash.sig_upload', 'Unterschrift gespeichert. Vorherige Version bleibt in der Historie (kein Löschen).'));
                 }
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', ContactUiText::message($e->getMessage()));
             }
             header('Location: ' . $redirectSig, true, 302);
             exit;
@@ -6195,7 +6187,7 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.invalid', 'Ungültiges Formular.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
@@ -6227,11 +6219,11 @@ switch ($path) {
                         !empty($_POST['dsgvo_confirm'])
                     ),
                     'app_invite' => StaffAccessInviteService::sendAppInvite($user, $accessContactId),
-                    default => throw new InvalidArgumentException('Unbekannte Aktion.'),
+                    default => throw new InvalidArgumentException(UiLocale::text('crm.contacts.flash.unknown_action', 'Unbekannte Aktion.')),
                 };
-                Flash::set('success', $msg);
+                Flash::set('success', ContactUiText::message((string) $msg));
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', ContactUiText::message($e->getMessage()));
             }
             header('Location: /app?page=kontakte&action=edit&id=' . $accessContactId . '#staff-access-invite', true, 302);
             exit;
@@ -6253,7 +6245,7 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.invalid', 'Ungültiges Formular.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
@@ -6261,11 +6253,11 @@ switch ($path) {
             $redirectEdit = '/app?page=kontakte&action=edit&id=' . $editId;
             try {
                 if (!RoleResolver::canEdit($user)) {
-                    throw new RuntimeException('Keine Berechtigung zum Bearbeiten.');
+                    throw new RuntimeException(UiLocale::text('crm.contacts.flash.no_edit_right', 'Keine Berechtigung zum Bearbeiten.'));
                 }
                 $existingContact = $editId > 0 ? ContactRepository::findById($editId) : null;
                 if ($existingContact === null) {
-                    throw new RuntimeException('Kontakt nicht gefunden.');
+                    throw new RuntimeException(UiLocale::text('crm.contacts.flash.no_contact', 'Kontakt nicht gefunden.'));
                 }
                 ContactAccessResolver::assertCanEdit($user, $existingContact);
                 $uid = $user instanceof User ? $user->id : null;
@@ -6280,14 +6272,14 @@ switch ($path) {
                     $result = HrPersonnelEventService::updateDelivery($editId, (int) ($_POST['event_id'] ?? 0), $_POST);
                 }
                 if (empty($result['ok'])) {
-                    Flash::set('error', (string) ($result['message'] ?? 'Aktion fehlgeschlagen.'));
+                    Flash::set('error', ContactUiText::message((string) ($result['message'] ?? UiLocale::text('crm.contacts.flash.action_failed', 'Aktion fehlgeschlagen.'))));
                 } else {
-                    Flash::set('success', (string) ($result['message'] ?? 'Gespeichert.'));
+                    Flash::set('success', ContactUiText::message((string) ($result['message'] ?? UiLocale::text('crm.contacts.flash.saved', 'Gespeichert.'))));
                 }
                 header('Location: ' . $redirectEdit, true, 302);
                 exit;
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', ContactUiText::message($e->getMessage()));
                 header('Location: ' . ($editId > 0 ? $redirectEdit : '/app?page=kontakte'), true, 302);
                 exit;
             }
@@ -6300,7 +6292,7 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'Ungültiges Formular.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.invalid', 'Ungültiges Formular.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
@@ -6308,11 +6300,11 @@ switch ($path) {
             $redirectEdit = '/app?page=kontakte&action=edit&id=' . $editId;
             try {
                 if (!RoleResolver::canEdit($user)) {
-                    throw new RuntimeException('Keine Berechtigung zum Bearbeiten.');
+                    throw new RuntimeException(UiLocale::text('crm.contacts.flash.no_edit_right', 'Keine Berechtigung zum Bearbeiten.'));
                 }
                 $existingContact = $editId > 0 ? ContactRepository::findById($editId) : null;
                 if ($existingContact === null) {
-                    throw new RuntimeException('Kontakt nicht gefunden.');
+                    throw new RuntimeException(UiLocale::text('crm.contacts.flash.no_contact', 'Kontakt nicht gefunden.'));
                 }
                 ContactAccessResolver::assertCanEdit($user, $existingContact);
                 $result = EmploymentContractService::generate($editId, [
@@ -6324,27 +6316,27 @@ switch ($path) {
                     'force' => !empty($_POST['force']),
                 ]);
                 if (!$result['ok']) {
-                    $msg = (string) ($result['message'] ?? 'Vertrag konnte nicht erzeugt werden.');
+                    $msg = ContactUiText::message((string) ($result['message'] ?? UiLocale::text('crm.contacts.flash.contract_failed', 'Vertrag konnte nicht erzeugt werden.')));
                     if (!empty($result['missing']) && is_array($result['missing'])) {
                         $labels = [];
                         foreach ($result['missing'] as $row) {
                             if (is_array($row) && isset($row['label'])) {
-                                $labels[] = (string) $row['label'];
+                                $labels[] = ContactUiText::message((string) $row['label']);
                             }
                         }
                         if ($labels !== []) {
-                            $msg .= ' Fehlt: ' . implode('; ', $labels) . '.';
+                            $msg .= UiLocale::tf('crm.contacts.contract.missing_suffix', ['fields' => implode('; ', $labels)], ' Fehlt: ' . implode('; ', $labels) . '.');
                         }
                     }
                     Flash::set('error', $msg);
                     header('Location: ' . $redirectEdit, true, 302);
                     exit;
                 }
-                Flash::set('success', (string) ($result['message'] ?? 'Arbeitsvertrag erzeugt. Siehe Dokumente am Kontakt.'));
+                Flash::set('success', ContactUiText::message((string) ($result['message'] ?? UiLocale::text('crm.contacts.flash.contract_created', 'Arbeitsvertrag erzeugt. Siehe Dokumente am Kontakt.'))));
                 header('Location: ' . $redirectEdit, true, 302);
                 exit;
             } catch (Throwable $e) {
-                Flash::set('error', $e->getMessage());
+                Flash::set('error', ContactUiText::message($e->getMessage()));
                 header('Location: ' . ($editId > 0 ? $redirectEdit : '/app?page=kontakte'), true, 302);
                 exit;
             }
@@ -6357,45 +6349,45 @@ switch ($path) {
                 exit;
             }
             if (!Csrf::verify($_POST['_csrf'] ?? null)) {
-                Flash::set('error', 'UngÃ¼ltiges Formular.');
+                Flash::set('error', UiLocale::text('crm.contacts.flash.invalid', 'Ungültiges Formular.'));
                 header('Location: /app?page=kontakte', true, 302);
                 exit;
             }
             $editId = (int) ($_POST['id'] ?? 0);
             try {
                 if (!RoleResolver::canEdit($user)) {
-                    throw new RuntimeException('Keine Berechtigung zum Bearbeiten.');
+                    throw new RuntimeException(UiLocale::text('crm.contacts.flash.no_edit_right', 'Keine Berechtigung zum Bearbeiten.'));
                 }
                 $existingContact = $editId > 0 ? ContactRepository::findById($editId) : null;
                 if ($existingContact !== null) {
                     ContactAccessResolver::assertCanEdit($user, $existingContact);
                 } elseif (!ContactAccessResolver::canEditContact($user)) {
-                    throw new RuntimeException('Keine Berechtigung zum Anlegen von Kontakten.');
+                    throw new RuntimeException(UiLocale::text('crm.contacts.flash.no_create_right', 'Keine Berechtigung zum Anlegen von Kontakten.'));
                 }
                 $_POST = ContactAccessResolver::enforceContactRoleOnSave($user, $_POST, $existingContact);
                 $uploads = is_array($_FILES['employee_files'] ?? null) ? $_FILES['employee_files'] : [];
                 $isNewContact = $editId === 0;
                 $newId = ContactRepository::save($_POST, $editId ?: null, $uploads);
-                $flashMessage = 'Kontakt gespeichert.';
+                $flashMessage = UiLocale::text('crm.contacts.flash.saved_contact', 'Kontakt gespeichert.');
                 if ($isNewContact && !empty($_POST['auto_create_mailbox'])) {
                     $savedContact = ContactRepository::findById($newId);
                     if ($savedContact !== null && CrmRole::hasEmployeeProfile($savedContact->contactRole)) {
                         try {
                             $mailboxResult = MailboxProvisioner::createPrivateForContact($savedContact);
                             if (!empty($mailboxResult['skipped'])) {
-                                $flashMessage .= ' ' . $mailboxResult['message'];
+                                $flashMessage .= ' ' . ContactUiText::message((string) $mailboxResult['message']);
                             } else {
                                 ContactRepository::setPrimaryEmailIfEmpty($newId, $mailboxResult['email']);
-                                $flashMessage .= ' ' . $mailboxResult['message'] . ' (' . $mailboxResult['email'] . ')';
+                                $flashMessage .= ' ' . ContactUiText::message((string) $mailboxResult['message']) . ' (' . $mailboxResult['email'] . ')';
                             }
                         } catch (Throwable $mailboxError) {
-                            $flashMessage .= ' Postfach: ' . $mailboxError->getMessage();
+                            $flashMessage .= ' ' . UiLocale::tf('crm.contacts.flash.mailbox_prefix', ['message' => ContactUiText::message($mailboxError->getMessage())], 'Postfach: ' . $mailboxError->getMessage());
                         }
                     }
                 }
                 if ($isNewContact) {
                     foreach (StaffAccessInviteService::processCreateInvites($user, $newId, $_POST) as $inviteMsg) {
-                        $flashMessage .= ' ' . $inviteMsg;
+                        $flashMessage .= ' ' . ContactUiText::message((string) $inviteMsg);
                     }
                 }
                 Flash::set('success', $flashMessage);
@@ -6420,11 +6412,11 @@ switch ($path) {
                 exit;
             } catch (Throwable $e) {
                 $contentTemplate = 'modules/kontakte-form';
-                $title = $editId ? 'Kontakt bearbeiten' : 'Neuer Kontakt';
+                $title = $editId ? UiLocale::text('crm.contacts.edit', 'Kontakt bearbeiten') : UiLocale::text('crm.contacts.new', 'Neuer Kontakt');
                 $currentPage = 'kontakte';
                 $contactId = $editId ?: null;
                 $form = array_merge(ContactRepository::emptyForm(), $_POST);
-                $formError = $e->getMessage();
+                $formError = ContactUiText::message($e->getMessage());
                 $kontakteReturnTo = trim((string) ($_POST['return_to'] ?? ''));
                 if ($kontakteReturnTo !== '' && (!str_starts_with($kontakteReturnTo, '/app?') || str_contains($kontakteReturnTo, '//'))) {
                     $kontakteReturnTo = '';
@@ -12598,7 +12590,7 @@ switch ($path) {
                     exit;
                 }
                 $contentTemplate = 'modules/kontakte-form';
-                $title = 'Neuer Kontakt';
+                $title = UiLocale::text('crm.contacts.new', 'Neuer Kontakt');
                 $currentPage = 'kontakte';
                 $form = ContactRepository::emptyForm();
                 $kontakteReturnTo = trim((string) ($_GET['return_to'] ?? ''));
@@ -12631,11 +12623,11 @@ switch ($path) {
                 if (ContactRepository::consumeRetentionPurged()) {
                     Flash::set(
                         'success',
-                        'Mitarbeiterdaten wurden nach Ablauf der 10-jÃ¤hrigen Aufbewahrungsfrist entfernt. Rolle ist jetzt Kunde.'
+                        UiLocale::text('crm.contacts.flash.retention_purged', 'Mitarbeiterdaten wurden nach Ablauf der 10-jährigen Aufbewahrungsfrist entfernt. Rolle ist jetzt Kunde.')
                     );
                 }
                 if (!$contact || !ContactAccessResolver::canViewContact($user, $contact)) {
-                    Flash::set('error', $contact ? 'Keine Berechtigung fÃ¼r diesen Kontakt.' : 'Kontakt nicht gefunden.');
+                    Flash::set('error', $contact ? UiLocale::text('crm.contacts.flash.no_contact_right', 'Keine Berechtigung für diesen Kontakt.') : UiLocale::text('crm.contacts.flash.no_contact', 'Kontakt nicht gefunden.'));
                     header('Location: /app?page=kontakte', true, 302);
                     exit;
                 }
@@ -12644,7 +12636,7 @@ switch ($path) {
                     exit;
                 }
                 $contentTemplate = 'modules/kontakte-form';
-                $title = 'Kontakt bearbeiten';
+                $title = UiLocale::text('crm.contacts.edit', 'Kontakt bearbeiten');
                 $currentPage = 'kontakte';
                 $form = ContactRepository::toForm($contact);
                 $formError = null;
@@ -12679,11 +12671,11 @@ switch ($path) {
                 if (ContactRepository::consumeRetentionPurged()) {
                     Flash::set(
                         'success',
-                        'Mitarbeiterdaten wurden nach Ablauf der 10-jÃ¤hrigen Aufbewahrungsfrist entfernt. Rolle ist jetzt Kunde.'
+                        UiLocale::text('crm.contacts.flash.retention_purged', 'Mitarbeiterdaten wurden nach Ablauf der 10-jährigen Aufbewahrungsfrist entfernt. Rolle ist jetzt Kunde.')
                     );
                 }
                 if (!$contact || !ContactAccessResolver::canViewContact($user, $contact)) {
-                    Flash::set('error', $contact ? 'Keine Berechtigung fÃ¼r diesen Kontakt.' : 'Kontakt nicht gefunden.');
+                    Flash::set('error', $contact ? UiLocale::text('crm.contacts.flash.no_contact_right', 'Keine Berechtigung für diesen Kontakt.') : UiLocale::text('crm.contacts.flash.no_contact', 'Kontakt nicht gefunden.'));
                     header('Location: /app?page=kontakte', true, 302);
                     exit;
                 }

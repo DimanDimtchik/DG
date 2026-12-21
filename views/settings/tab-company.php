@@ -815,7 +815,7 @@ $bankSummary = $filledBanks > 0
       Viele Karten haben eine <strong>IBAN</strong> — die erscheint auf Rechnungen, wenn „Hauptkonto auf Dokumenten“ gesetzt ist.
       Monatliche Kundenzahlungen: SEPA per IBAN oder Token über Stripe/Mollie — nicht die Roh-Kartennummer.
     </p>
-    <div id="dg-company-bank-repeater" class="dg-bank-repeater">
+    <div id="dg-company-bank-repeater" class="dg-bank-repeater" data-bank-title="<?= View::escape(UiLocale::text('crm.contacts.bank.card_title', 'Konto / Zahlungsdienst {n}')) ?>">
       <?php foreach ($bankAccounts as $i => $account) : ?>
         <?php View::render('partials/bank-account-card', compact('i', 'account', 'bankTypes')); ?>
       <?php endforeach; ?>

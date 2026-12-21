@@ -44,7 +44,8 @@ document.addEventListener('DOMContentLoaded', () => {
     repeater.querySelectorAll('[data-company-employee-card]').forEach((card, index) => {
       const title = card.querySelector('[data-company-employee-title]');
       if (title) {
-        title.textContent = 'Mitarbeiter ' + (index + 1);
+        const template = repeater.getAttribute('data-employee-title') || 'Mitarbeiter {n}';
+        title.textContent = template.replace('{n}', String(index + 1));
       }
       card.querySelectorAll('[name]').forEach((field) => {
         const name = field.getAttribute('name') || '';

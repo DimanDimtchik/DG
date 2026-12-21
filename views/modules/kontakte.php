@@ -50,9 +50,9 @@ $contactTableSort = new TableSort(
     ], static fn ($v) => $v !== null && $v !== '')
 );
 $filterChips = [
-    '' => 'Alle',
-    'kunde' => 'Aktive Kunden',
-    'mitarbeiter' => 'Mitarbeiter',
+    '' => UiLocale::text('crm.contacts.filter_all', 'Alle'),
+    'kunde' => UiLocale::text('crm.contacts.filter_customers', 'Aktive Kunden'),
+    'mitarbeiter' => UiLocale::text('crm.contacts.filter_staff', 'Mitarbeiter'),
 ];
 $filterUrl = static function (string $role) use ($contactTableSort, $perPageKey): string {
     return $contactTableSort->preserveUrl([
@@ -64,11 +64,11 @@ $filterUrl = static function (string $role) use ($contactTableSort, $perPageKey)
 
 $toolbar = [
     [
-        'label' => 'Kontakte exportieren',
+        'label' => UiLocale::text('crm.contacts.export_csv', 'Kontakte exportieren'),
         'href' => $baseUrl . '&action=export-csv'
             . ($search !== '' ? '&s=' . rawurlencode($search) : '')
             . ($roleFilter !== '' ? '&role=' . rawurlencode($roleFilter) : ''),
-        'title' => 'CSV-Download (Import-kompatibel, aktuelle Suche)',
+        'title' => UiLocale::text('crm.contacts.export_csv_title', 'CSV-Download (Import-kompatibel, aktuelle Suche)'),
     ],
 ];
 if (ContactExportService::isExportAllowed($user)) {
@@ -77,13 +77,13 @@ if (ContactExportService::isExportAllowed($user)) {
             . '<input type="hidden" name="_csrf" value="' . View::escape(Csrf::token()) . '">'
             . '<input type="hidden" name="contact_org_export" value="1">'
             . '<input type="hidden" name="s" value="' . View::escape($search) . '">'
-            . '<button type="submit" class="dg-button" title="JSON-Download für Import auf einer Org-Schwesterinstanz">'
-            . 'Für Org-Schwester exportieren</button></form>',
+            . '<button type="submit" class="dg-button" title="' . View::escape(UiLocale::text('crm.contacts.export_org_title', 'JSON-Download für Import auf einer Org-Schwesterinstanz')) . '">'
+            . View::escape(UiLocale::text('crm.contacts.export_org', 'Für Org-Schwester exportieren')) . '</button></form>',
     ];
 }
 if (ContactAccessResolver::canEditContact($user)) {
     $toolbar[] = [
-        'label' => 'Neuer Kontakt',
+        'label' => UiLocale::text('crm.contacts.new', 'Neuer Kontakt'),
         'href' => $baseUrl . '&action=new',
         'primary' => true,
     ];
@@ -93,7 +93,7 @@ $sections = [];
 if (ContactFileImportService::isAllowed($user)) {
     $sections[] = CrmAppSection::make(
         'dg-contact-import-file',
-        'Kontakte aus Datei importieren (Excel/CSV)',
+        UiLocale::text('crm.contacts.import_file_title', 'Kontakte aus Datei importieren (Excel/CSV)'),
         static function () use ($user): void {
             unset($user);
             $contactImportSources = InstallImportSourcePresets::all();
@@ -104,56 +104,60 @@ if (ContactFileImportService::isAllowed($user)) {
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="contact_file_import" value="1">
         <p class="dg-muted">
-          Dieselbe Engine wie bei der Installation. Quellsystem wählen (z. B. ShiftBase), Datei hochladen.
-          <a href="/app?page=kontakte&amp;action=import-csv-template">Beispiel-Vorlage herunterladen</a>
+          <?= View::escape(UiLocale::text('crm.contacts.import_file_lead', 'Dieselbe Engine wie bei der Installation. Quellsystem wählen (z. B. ShiftBase), Datei hochladen.')) ?>
+          <a href="/app?page=kontakte&amp;action=import-csv-template"><?= View::escape(UiLocale::text('crm.contacts.import_template', 'Beispiel-Vorlage herunterladen')) ?></a>
         </p>
         <label class="dg-field">
-          <span>Quellsystem</span>
+          <span><?= View::escape(UiLocale::text('crm.contacts.import_source', 'Quellsystem')) ?></span>
           <select name="import_source" required>
             <?php foreach ($contactImportSources as $srcKey => $srcMeta) : ?>
               <option value="<?= View::escape($srcKey) ?>"<?= $srcKey === 'shiftbase' ? ' selected' : '' ?>>
-                <?= View::escape((string) ($srcMeta['label'] ?? $srcKey)) ?>
+                <?= View::escape(UiLocale::text('crm.contacts.source.' . $srcKey, (string) ($srcMeta['label'] ?? $srcKey))) ?>
               </option>
             <?php endforeach; ?>
           </select>
         </label>
         <label class="dg-field">
-          <span>Datei</span>
+          <span><?= View::escape(UiLocale::text('crm.contacts.import_file', 'Datei')) ?></span>
           <input type="file" name="contact_import_file" accept="<?= View::escape($tabularAccept) ?>" required>
         </label>
-        <p class="dg-field-hint">Excel (.xlsx) oder CSV. Am Handy: Dateien/Downloads wählen — nicht die Galerie. Wenn die Datei grau ist: erneut versuchen nach dem Update oder Dateiname auf .csv prüfen.</p>
+        <p class="dg-field-hint"><?= View::escape(UiLocale::text('crm.contacts.import_file_hint', 'Excel (.xlsx) oder CSV. Am Handy: Dateien/Downloads wählen — nicht die Galerie. Wenn die Datei grau ist: erneut versuchen nach dem Update oder Dateiname auf .csv prüfen.')) ?></p>
         <label class="dg-field">
-          <span>Standard-Rolle / Modus</span>
+          <span><?= View::escape(UiLocale::text('crm.contacts.import_role', 'Standard-Rolle / Modus')) ?></span>
           <select name="default_role" id="dg-contact-import-default-role" required>
-            <option value="" selected disabled>— bitte wählen —</option>
-            <option value="mitarbeiter">Mitarbeiter</option>
-            <option value="kunde">Kunde</option>
-            <option value="lieferant">Lieferant</option>
-            <option value="sonstiges">Sonstiges (Kunde + Lieferant, mit Prüflisten)</option>
+            <option value="" selected disabled><?= View::escape(UiLocale::text('crm.contacts.choose', '— bitte wählen —')) ?></option>
+            <option value="mitarbeiter"><?= View::escape(UiLocale::text('crm.contacts.role_employee', 'Mitarbeiter')) ?></option>
+            <option value="kunde"><?= View::escape(UiLocale::text('crm.contacts.role_customer', 'Kunde')) ?></option>
+            <option value="lieferant"><?= View::escape(UiLocale::text('crm.contacts.role_supplier', 'Lieferant')) ?></option>
+            <option value="sonstiges"><?= View::escape(UiLocale::text('crm.contacts.role_other', 'Sonstiges (Kunde + Lieferant, mit Prüflisten)')) ?></option>
           </select>
         </label>
-        <p class="dg-field-hint" id="dg-contact-import-mode-hint">
-          Für Lexware-Adressen mit Kunden- und Lieferantennummer: <strong>Sonstiges</strong> wählen — sonst werden alle Zeilen sofort als die gewählte Rolle gespeichert, ohne Korrekturlisten.
+        <p class="dg-field-hint" id="dg-contact-import-mode-hint"
+           data-hint-other="<?= View::escape(UiLocale::text('crm.contacts.import_mode_other', 'Sonstiges: ein Kontakt für Kunde und Lieferant. Nummern prüfen, Konflikte und Mitarbeiter-Verdacht in Listen — noch nicht gespeichert.')) ?>"
+           data-hint-employee="<?= View::escape(UiLocale::text('crm.contacts.import_mode_employee', 'Mitarbeiter: Speichert sofort. Für gemischte Kunden/Lieferanten aus Lexware bitte Sonstiges wählen.')) ?>"
+           data-hint-choose="<?= View::escape(UiLocale::text('crm.contacts.import_mode_hint', 'Für Lexware-Adressen mit Kunden- und Lieferantennummer: Sonstiges wählen — sonst werden alle Zeilen sofort als die gewählte Rolle gespeichert, ohne Korrekturlisten.')) ?>"
+           data-hint-immediate="<?= View::escape(UiLocale::text('crm.contacts.import_mode_immediate', 'Speichert sofort in der gewählten Rolle. Prüflisten gibt es nur im Modus Sonstiges.')) ?>">
+          <?= View::escape(UiLocale::text('crm.contacts.import_mode_hint', 'Für Lexware-Adressen mit Kunden- und Lieferantennummer: Sonstiges wählen — sonst werden alle Zeilen sofort als die gewählte Rolle gespeichert, ohne Korrekturlisten.')) ?>
         </p>
         <label class="dg-field">
-          <span>Bei bestehendem Kontakt (E-Mail / Login / KdNr / LiefNr)</span>
+          <span><?= View::escape(UiLocale::text('crm.contacts.import_duplicate', 'Bei bestehendem Kontakt (E-Mail / Login / KdNr / LiefNr)')) ?></span>
           <select name="on_duplicate">
-            <option value="skip">Überspringen (keine Doppelgänger)</option>
-            <option value="update_empty" selected>Aktualisieren — nur leere Felder füllen</option>
-            <option value="update_all">Aktualisieren — Felder überschreiben</option>
+            <option value="skip"><?= View::escape(UiLocale::text('crm.contacts.import_dup_skip', 'Überspringen (keine Doppelgänger)')) ?></option>
+            <option value="update_empty" selected><?= View::escape(UiLocale::text('crm.contacts.import_dup_empty', 'Aktualisieren — nur leere Felder füllen')) ?></option>
+            <option value="update_all"><?= View::escape(UiLocale::text('crm.contacts.import_dup_all', 'Aktualisieren — Felder überschreiben')) ?></option>
           </select>
         </label>
         <label class="dg-field dg-field--checkbox">
           <input type="checkbox" name="force_role" id="dg-contact-import-force-role" value="1">
-          <span>Rolle aus Auswahl für alle Zeilen erzwingen (Spalte Rolle ignorieren)</span>
+          <span><?= View::escape(UiLocale::text('crm.contacts.import_force_role', 'Rolle aus Auswahl für alle Zeilen erzwingen (Spalte Rolle ignorieren)')) ?></span>
         </label>
         <label class="dg-field dg-field--checkbox">
           <input type="checkbox" name="create_calendar" value="1">
-          <span>Mitarbeiter zusätzlich als Kalender-Ressource anlegen</span>
+          <span><?= View::escape(UiLocale::text('crm.contacts.import_calendar', 'Mitarbeiter zusätzlich als Kalender-Ressource anlegen')) ?></span>
         </label>
         <?php if ($contactImportAreas !== []) : ?>
           <label class="dg-field">
-            <span>Kalender-Bereich (bei Kalender-Anlage)</span>
+            <span><?= View::escape(UiLocale::text('crm.contacts.import_calendar_area', 'Kalender-Bereich (bei Kalender-Anlage)')) ?></span>
             <select name="calendar_area_id">
               <?php foreach ($contactImportAreas as $area) : ?>
                 <option value="<?= (int) $area['id'] ?>"><?= View::escape((string) $area['name']) ?></option>
@@ -162,9 +166,9 @@ if (ContactFileImportService::isAllowed($user)) {
           </label>
         <?php endif; ?>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary">Datei importieren</button>
+          <button type="submit" class="dg-button dg-button--primary"><?= View::escape(UiLocale::text('crm.contacts.import_submit', 'Datei importieren')) ?></button>
         </div>
-        <p class="dg-muted">Max. 5 MB. Abgleich über E-Mail, Login/Personalnummer, Kunden- oder Lieferantennummer. Ohne Treffer: Neu-Anlage.</p>
+        <p class="dg-muted"><?= View::escape(UiLocale::text('crm.contacts.import_limit', 'Max. 5 MB. Abgleich über E-Mail, Login/Personalnummer, Kunden- oder Lieferantennummer. Ohne Treffer: Neu-Anlage.')) ?></p>
       </form>
       <script>
         (function () {
@@ -176,13 +180,13 @@ if (ContactFileImportService::isAllowed($user)) {
             var v = role.value;
             if (v === 'sonstiges') {
               force.checked = false;
-              hint.textContent = 'Sonstiges: ein Kontakt für Kunde und Lieferant. Nummern prüfen, Konflikte und Mitarbeiter-Verdacht in Listen — noch nicht gespeichert.';
+              hint.textContent = hint.getAttribute('data-hint-other') || '';
             } else if (v === 'mitarbeiter') {
-              hint.textContent = 'Mitarbeiter: Speichert sofort. Für gemischte Kunden/Lieferanten aus Lexware bitte Sonstiges wählen.';
+              hint.textContent = hint.getAttribute('data-hint-employee') || '';
             } else if (v === '') {
-              hint.textContent = 'Für Lexware-Adressen mit Kunden- und Lieferantennummer: Sonstiges wählen — sonst werden alle Zeilen sofort als die gewählte Rolle gespeichert, ohne Korrekturlisten.';
+              hint.textContent = hint.getAttribute('data-hint-choose') || '';
             } else {
-              hint.textContent = 'Speichert sofort in der gewählten Rolle. Prüflisten gibt es nur im Modus Sonstiges.';
+              hint.textContent = hint.getAttribute('data-hint-immediate') || '';
             }
           }
           role.addEventListener('change', sync);
@@ -196,28 +200,28 @@ if (ContactFileImportService::isAllowed($user)) {
 if (ContactImportService::isImportAllowed($user)) {
     $sections[] = CrmAppSection::make(
         'dg-contact-import-org',
-        'Kontakte von Org-Schwester importieren (JSON)',
+        UiLocale::text('crm.contacts.import_org_title', 'Kontakte von Org-Schwester importieren (JSON)'),
         static function (): void {
             ?>
       <form method="post" action="/app?page=kontakte" enctype="multipart/form-data" class="dg-form dg-contact-import__form">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="contact_org_import" value="1">
         <label class="dg-field">
-          <span>Export-Datei</span>
+          <span><?= View::escape(UiLocale::text('crm.contacts.import_org_file', 'Export-Datei')) ?></span>
           <input type="file" name="contact_export_file" accept="application/json,.json" required>
         </label>
         <label class="dg-field dg-field--checkbox">
           <input type="checkbox" name="overwrite_fields" value="1">
-          <span>Bestehende Felder überschreiben (sonst nur leere Felder füllen)</span>
+          <span><?= View::escape(UiLocale::text('crm.contacts.import_org_overwrite', 'Bestehende Felder überschreiben (sonst nur leere Felder füllen)')) ?></span>
         </label>
         <label class="dg-field dg-field--checkbox">
           <input type="checkbox" name="confirm_warnings" value="1">
-          <span>Warnungen bestätigen (Selbst-Import, Flag aus, Paket &gt; 90 Tage)</span>
+          <span><?= View::escape(UiLocale::text('crm.contacts.import_org_warnings', 'Warnungen bestätigen (Selbst-Import, Flag aus, Paket > 90 Tage)')) ?></span>
         </label>
         <div class="dg-form-actions">
-          <button type="submit" class="dg-button dg-button--primary">Import starten</button>
+          <button type="submit" class="dg-button dg-button--primary"><?= View::escape(UiLocale::text('crm.contacts.import_org_submit', 'Import starten')) ?></button>
         </div>
-        <p class="dg-muted">Herkunft wird in <code>origin_firm_note</code> gesetzt, wenn dort noch nichts steht. Kein Live-Sync.</p>
+        <p class="dg-muted"><?= View::escape(UiLocale::text('crm.contacts.import_org_note', 'Herkunft wird in origin_firm_note gesetzt, wenn dort noch nichts steht. Kein Live-Sync.')) ?></p>
       </form>
             <?php
         }
@@ -226,7 +230,7 @@ if (ContactImportService::isImportAllowed($user)) {
 
 $sections[] = CrmAppSection::make(
     'dg-contact-list',
-    'Kontaktliste',
+    UiLocale::text('crm.contacts.list_section', 'Kontaktliste'),
     static function () use (
         $list,
         $perPageKey,
@@ -238,7 +242,7 @@ $sections[] = CrmAppSection::make(
         $user
     ): void {
         ?>
-      <nav class="dg-subtabs" aria-label="Kontaktliste filtern">
+      <nav class="dg-subtabs" aria-label="<?= View::escape(UiLocale::text('crm.contacts.filter_aria', 'Kontaktliste filtern')) ?>">
         <?php foreach ($filterChips as $chipRole => $chipLabel) : ?>
           <?php $isActive = $roleFilter === $chipRole; ?>
           <a
@@ -256,12 +260,12 @@ $sections[] = CrmAppSection::make(
             'extraQuery' => $listExtraQuery,
         ]);
         $sortHeaders = [
-            'login' => 'Benutzername',
-            'name' => 'Anzeigename',
-            'company' => 'Firmenname',
-            'customer_number' => 'Kundennummer',
-            'email' => 'E-Mail',
-            'role' => 'Rolle',
+            'login' => UiLocale::text('crm.contacts.col_login', 'Benutzername'),
+            'name' => UiLocale::text('crm.contacts.col_name', 'Anzeigename'),
+            'company' => UiLocale::text('crm.contacts.col_company', 'Firmenname'),
+            'customer_number' => UiLocale::text('crm.contacts.col_customer_no', 'Kundennummer'),
+            'email' => UiLocale::text('crm.contacts.col_email', 'E-Mail'),
+            'role' => UiLocale::text('crm.contacts.col_role', 'Rolle'),
         ];
       ?>
       <div class="dg-table-wrap">
@@ -274,7 +278,7 @@ $sections[] = CrmAppSection::make(
                   <a
                     class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
                     href="<?= View::escape($contactTableSort->columnUrl($sortKey, ['paged' => null])) ?>"
-                    title="Sortierung umschalten"
+                    title="<?= View::escape(UiLocale::text('crm.contacts.sort_toggle', 'Sortierung umschalten')) ?>"
                   ><?= View::escape($sortLabel) ?></a>
                 </th>
               <?php endforeach; ?>
@@ -284,7 +288,7 @@ $sections[] = CrmAppSection::make(
           <tbody>
             <?php if ($list['items'] === []) : ?>
               <tr>
-                <td colspan="7" class="dg-table__empty">Keine Kontakte gefunden.</td>
+                <td colspan="7" class="dg-table__empty"><?= View::escape(UiLocale::text('crm.contacts.empty', 'Keine Kontakte gefunden.')) ?></td>
               </tr>
             <?php else : ?>
               <?php foreach ($list['items'] as $contact) : ?>
@@ -298,9 +302,9 @@ $sections[] = CrmAppSection::make(
                   <td class="dg-table__actions">
                     <div class="dg-table__actions-group">
                     <?php if (ContactAccessResolver::canEditContact($user, $contact)) : ?>
-                      <a class="dg-button dg-button--small" href="/app?page=kontakte&amp;action=edit&amp;id=<?= $contact->id ?>">Bearbeiten</a>
+                      <a class="dg-button dg-button--small" href="/app?page=kontakte&amp;action=edit&amp;id=<?= $contact->id ?>"><?= View::escape(UiLocale::text('crm.action.edit', 'Bearbeiten')) ?></a>
                     <?php else : ?>
-                      <a class="dg-button dg-button--small" href="/app?page=kontakte&amp;action=view&amp;id=<?= $contact->id ?>">Anzeigen</a>
+                      <a class="dg-button dg-button--small" href="/app?page=kontakte&amp;action=view&amp;id=<?= $contact->id ?>"><?= View::escape(UiLocale::text('crm.action.view', 'Anzeigen')) ?></a>
                     <?php endif; ?>
                     </div>
                   </td>
@@ -353,28 +357,28 @@ $preamble = static function () use (
       <input type="hidden" name="sort" value="<?= View::escape($contactSort) ?>">
       <input type="hidden" name="dir" value="<?= View::escape($contactSortDir) ?>">
     <?php endif; ?>
-    <label class="dg-search__label" for="kontakte-search">Suchen</label>
+    <label class="dg-search__label" for="kontakte-search"><?= View::escape(UiLocale::text('crm.action.search', 'Suchen')) ?></label>
     <input
       class="dg-search__input"
       type="search"
       id="kontakte-search"
       name="s"
       value="<?= View::escape($search) ?>"
-      placeholder="Name, Firma, E-Mail, Kunden-/Lieferantennummer, Bemerkung/IP …"
+      placeholder="<?= View::escape(UiLocale::text('crm.contacts.search_placeholder', 'Name, Firma, E-Mail, Kunden-/Lieferantennummer, Bemerkung/IP …')) ?>"
     >
-    <button class="dg-button dg-button--primary" type="submit">Suchen</button>
+    <button class="dg-button dg-button--primary" type="submit"><?= View::escape(UiLocale::text('crm.action.search', 'Suchen')) ?></button>
     <?php if ($search !== '' || $roleFilter !== '') : ?>
-      <a class="dg-button" href="<?= View::escape($baseUrl) ?>">Zurücksetzen</a>
+      <a class="dg-button" href="<?= View::escape($baseUrl) ?>"><?= View::escape(UiLocale::text('crm.contacts.search_reset', 'Zurücksetzen')) ?></a>
     <?php endif; ?>
   </form>
     <?php
     if ($importErrors !== []) :
         ?>
     <section class="dg-panel dg-panel--warning dg-mb-4">
-      <h2 class="dg-subsection-title">Hinweise aus dem letzten Import</h2>
+      <h2 class="dg-subsection-title"><?= View::escape(UiLocale::text('crm.contacts.import_notes', 'Hinweise aus dem letzten Import')) ?></h2>
       <ul class="dg-list">
         <?php foreach ($importErrors as $err) : ?>
-          <li><?= View::escape((string) $err) ?></li>
+          <li><?= View::escape(ContactUiText::message((string) $err)) ?></li>
         <?php endforeach; ?>
       </ul>
     </section>
@@ -418,8 +422,8 @@ $preamble = static function () use (
 
 CrmAppScreen::make(
     'kontakte',
-    'Kontakte',
-    'Benutzer, Kunden, Lieferanten und Firmen – ' . (int) $list['total'] . ' Einträge',
+    UiLocale::text('crm.menu.kontakte', 'Kontakte'),
+    UiLocale::tf('crm.contacts.lead', ['count' => (string) (int) $list['total']], 'Benutzer, Kunden, Lieferanten und Firmen – ' . (int) $list['total'] . ' Einträge'),
     $sections,
     $toolbar,
     $flash ?? null,

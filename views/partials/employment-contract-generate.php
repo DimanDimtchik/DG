@@ -30,28 +30,34 @@ $existingContract = is_array($employeeFiles['employment_contract'] ?? null)
     ? $employeeFiles['employment_contract']
     : [];
 $hasExistingContract = !empty($existingContract['path']);
-$existingContractName = trim((string) ($existingContract['original_name'] ?? 'Arbeitsvertrag.pdf'));
+$defaultContractName = UiLocale::text('crm.contacts.contract.default_name', 'Arbeitsvertrag.pdf');
+$existingContractName = trim((string) ($existingContract['original_name'] ?? $defaultContractName));
+$contractTypeCatalog = [
+    EmploymentContractContext::TYPE_MINIJOB => 'crm.contacts.contract.type.minijob',
+    EmploymentContractContext::TYPE_PARTTIME => 'crm.contacts.contract.type.parttime',
+    EmploymentContractContext::TYPE_FULLTIME => 'crm.contacts.contract.type.fulltime',
+];
 ?>
 <form class="dg-form<?= $inAccordion ? '' : ' dg-panel' ?>" method="post" action="/app?page=kontakte&amp;action=edit&amp;id=<?= $contactId ?>">
   <?php if (!$inAccordion) : ?>
-    <h2>Arbeitsvertrag erzeugen</h2>
+    <h2><?= View::escape(UiLocale::text('crm.contacts.section.contract', 'Arbeitsvertrag erzeugen')) ?></h2>
   <?php endif; ?>
-  <p class="dg-lead">Erzeugt ein PDF aus Stammdaten und Firmenangaben und legt es als Dokument „Arbeitsvertrag“ ab (auch unter Mitarbeiterdaten → Dokumente). Ein vorhandener Vertrag wird ersetzt. Bitte vor Unterzeichnung prüfen.</p>
+  <p class="dg-lead"><?= View::escape(UiLocale::text('crm.contacts.contract.lead', 'Erzeugt ein PDF aus Stammdaten und Firmenangaben und legt es als Dokument „Arbeitsvertrag“ ab (auch unter Mitarbeiterdaten → Dokumente). Ein vorhandener Vertrag wird ersetzt. Bitte vor Unterzeichnung prüfen.')) ?></p>
   <?php if ($hasExistingContract) : ?>
     <div class="dg-flash dg-flash--info" role="status">
-      <p><strong>Aktueller Arbeitsvertrag:</strong> <?= View::escape($existingContractName !== '' ? $existingContractName : 'Arbeitsvertrag.pdf') ?></p>
+      <p><strong><?= View::escape(UiLocale::text('crm.contacts.contract.current', 'Aktueller Arbeitsvertrag:')) ?></strong> <?= View::escape($existingContractName !== '' ? $existingContractName : $defaultContractName) ?></p>
       <p class="dg-table__actions">
         <span class="dg-table__actions-group">
-          <a class="dg-button dg-button--small" href="<?= View::escape(EmployeeDocuments::viewUrl($contactId, 'employment_contract')) ?>" target="_blank" rel="noopener">Anzeigen</a>
-          <a class="dg-button dg-button--small" href="<?= View::escape(EmployeeDocuments::downloadUrl($contactId, 'employment_contract')) ?>">Herunterladen</a>
+          <a class="dg-button dg-button--small" href="<?= View::escape(EmployeeDocuments::viewUrl($contactId, 'employment_contract')) ?>" target="_blank" rel="noopener"><?= View::escape(UiLocale::text('crm.action.view', 'Anzeigen')) ?></a>
+          <a class="dg-button dg-button--small" href="<?= View::escape(EmployeeDocuments::downloadUrl($contactId, 'employment_contract')) ?>"><?= View::escape(UiLocale::text('crm.contacts.contract.download', 'Herunterladen')) ?></a>
         </span>
       </p>
     </div>
   <?php endif; ?>
   <?php if ($missingPreview !== []) : ?>
     <div class="dg-flash dg-flash--warning" role="status">
-      Noch unvollständig für den Nachweis (bitte in den Mitarbeiterdaten ergänzen oder „Trotzdem erzeugen“ nutzen):
-      <?= View::escape(implode('; ', array_map(static fn(array $m): string => (string) ($m['label'] ?? ''), $missingPreview))) ?>.
+      <?= View::escape(UiLocale::text('crm.contacts.contract.incomplete', 'Noch unvollständig für den Nachweis (bitte in den Mitarbeiterdaten ergänzen oder „Trotzdem erzeugen“ nutzen):')) ?>
+      <?= View::escape(implode('; ', array_map(static fn(array $m): string => ContactUiText::message((string) ($m['label'] ?? '')), $missingPreview))) ?>.
     </div>
   <?php endif; ?>
   <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -59,30 +65,30 @@ $existingContractName = trim((string) ($existingContract['original_name'] ?? 'Ar
   <input type="hidden" name="contact_generate_employment_contract" value="1">
   <div class="dg-form-grid">
     <label class="dg-field">
-      <span>Vertragsart</span>
+      <span><?= View::escape(UiLocale::text('crm.contacts.contract.type', 'Vertragsart')) ?></span>
       <select name="contract_type">
         <?php foreach ($contractTypeLabels as $typeKey => $typeLabel) : ?>
-          <option value="<?= View::escape($typeKey) ?>"<?= $contractTypeGuess === $typeKey ? ' selected' : '' ?>><?= View::escape($typeLabel) ?></option>
+          <option value="<?= View::escape($typeKey) ?>"<?= $contractTypeGuess === $typeKey ? ' selected' : '' ?>><?= View::escape(UiLocale::text($contractTypeCatalog[$typeKey] ?? '', (string) $typeLabel)) ?></option>
         <?php endforeach; ?>
       </select>
     </label>
   </div>
   <label class="dg-field dg-field--checkbox dg-field--wide">
-    <span><input type="checkbox" name="annex_training" value="1" checked> Anlage Kurzschulung</span>
+    <span><input type="checkbox" name="annex_training" value="1" checked> <?= View::escape(UiLocale::text('crm.contacts.contract.annex_training', 'Anlage Kurzschulung')) ?></span>
   </label>
   <label class="dg-field dg-field--checkbox dg-field--wide">
-    <span><input type="checkbox" name="annex_pension" value="1"<?= $isMinijobGuess ? ' checked' : '' ?>> Anlage Rentenversicherungsbefreiung (Minijob)</span>
+    <span><input type="checkbox" name="annex_pension" value="1"<?= $isMinijobGuess ? ' checked' : '' ?>> <?= View::escape(UiLocale::text('crm.contacts.contract.annex_pension', 'Anlage Rentenversicherungsbefreiung (Minijob)')) ?></span>
   </label>
   <label class="dg-field dg-field--checkbox dg-field--wide">
-    <span><input type="checkbox" name="annex_ifsg" value="1"<?= $hasIfsgDuty ? ' checked' : '' ?>> Anlage Infektionsschutz / Lebensmittelkontakt</span>
+    <span><input type="checkbox" name="annex_ifsg" value="1"<?= $hasIfsgDuty ? ' checked' : '' ?>> <?= View::escape(UiLocale::text('crm.contacts.contract.annex_ifsg', 'Anlage Infektionsschutz / Lebensmittelkontakt')) ?></span>
   </label>
   <label class="dg-field dg-field--checkbox dg-field--wide">
-    <span><input type="checkbox" name="annex_video" value="1"<?= $hasTrainingVideo ? ' checked' : '' ?>> Schulungsvideo-Link in Kurzschulung aufnehmen</span>
+    <span><input type="checkbox" name="annex_video" value="1"<?= $hasTrainingVideo ? ' checked' : '' ?>> <?= View::escape(UiLocale::text('crm.contacts.contract.annex_video', 'Schulungsvideo-Link in Kurzschulung aufnehmen')) ?></span>
   </label>
   <label class="dg-field dg-field--checkbox dg-field--wide">
-    <span><input type="checkbox" name="force" value="1"> Trotzdem erzeugen (auch bei fehlenden Pflichtfeldern)</span>
+    <span><input type="checkbox" name="force" value="1"> <?= View::escape(UiLocale::text('crm.contacts.contract.force', 'Trotzdem erzeugen (auch bei fehlenden Pflichtfeldern)')) ?></span>
   </label>
   <div class="dg-form-actions">
-    <button type="submit" class="dg-button dg-button--primary">Vertrag als PDF erzeugen</button>
+    <button type="submit" class="dg-button dg-button--primary"><?= View::escape(UiLocale::text('crm.contacts.contract.submit', 'Vertrag als PDF erzeugen')) ?></button>
   </div>
 </form>

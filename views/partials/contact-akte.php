@@ -22,21 +22,21 @@ $canMails = !empty($akte['can_view_mails']);
 $inAccordion = !empty($inAccordion);
 ?>
 <details class="dg-form-accordion<?= $inAccordion ? '' : ' dg-mt-4' ?>">
-  <summary>Mails</summary>
+  <summary><?= View::escape(UiLocale::text('crm.contacts.akte.mails', 'Mails')) ?></summary>
   <div class="dg-form-accordion__body">
     <?php if (!$canMails) : ?>
-      <p class="dg-muted">Kein Zugriff auf Post — verknüpfte Mails werden hier nicht angezeigt.</p>
+      <p class="dg-muted"><?= View::escape(UiLocale::text('crm.contacts.akte.no_mail_access', 'Kein Zugriff auf Post — verknüpfte Mails werden hier nicht angezeigt.')) ?></p>
     <?php elseif ($mails === []) : ?>
-      <p class="dg-muted">Keine Mails zu diesem Kontakt (Verknüpfung oder E-Mail-Treffer).</p>
+      <p class="dg-muted"><?= View::escape(UiLocale::text('crm.contacts.akte.no_mails', 'Keine Mails zu diesem Kontakt (Verknüpfung oder E-Mail-Treffer).')) ?></p>
     <?php else : ?>
       <div class="dg-table-wrap">
         <table class="dg-table dg-table--compact">
           <thead>
             <tr>
-              <th>Datum</th>
-              <th>Richtung</th>
-              <th>Betreff</th>
-              <th>Gegenstelle</th>
+              <th><?= View::escape(UiLocale::text('crm.contacts.akte.date', 'Datum')) ?></th>
+              <th><?= View::escape(UiLocale::text('crm.contacts.akte.direction', 'Richtung')) ?></th>
+              <th><?= View::escape(UiLocale::text('crm.contacts.akte.subject', 'Betreff')) ?></th>
+              <th><?= View::escape(UiLocale::text('crm.contacts.akte.party', 'Gegenstelle')) ?></th>
               <th></th>
             </tr>
           </thead>
@@ -44,20 +44,22 @@ $inAccordion = !empty($inAccordion);
             <?php foreach ($mails as $mail) : ?>
               <?php
                 $dir = (string) ($mail['direction'] ?? '');
-                $dirLabel = $dir === 'out' ? 'Ausgang' : 'Eingang';
+                $dirLabel = $dir === 'out'
+                    ? UiLocale::text('crm.contacts.akte.out', 'Ausgang')
+                    : UiLocale::text('crm.contacts.akte.in', 'Eingang');
                 $when = (string) ($mail['activity_at'] ?? $mail['received_at'] ?? $mail['sent_at'] ?? '');
                 $party = trim((string) ($mail['party_display_name'] ?? $mail['party_address'] ?? $mail['from_address'] ?? ''));
                 $mailId = (int) ($mail['id'] ?? 0);
               ?>
               <tr>
                 <td><?= View::escape(View::formatDateTimeLabel($when)) ?></td>
-                <td><?= View::escape($dirLabel) ?><?= !empty($mail['linked']) ? ' · verknüpft' : '' ?></td>
+                <td><?= View::escape($dirLabel) ?><?= !empty($mail['linked']) ? View::escape(UiLocale::text('crm.contacts.akte.linked', ' · verknüpft')) : '' ?></td>
                 <td><?= View::escape((string) ($mail['subject'] ?? '')) ?></td>
                 <td><?= View::escape($party !== '' ? $party : '—') ?></td>
                 <td class="dg-table__actions">
                   <div class="dg-table__actions-group">
                     <?php if ($mailId > 0) : ?>
-                      <a class="dg-button dg-button--small" href="/app?page=post&amp;id=<?= $mailId ?>">Öffnen</a>
+                      <a class="dg-button dg-button--small" href="/app?page=post&amp;id=<?= $mailId ?>"><?= View::escape(UiLocale::text('crm.contacts.akte.open', 'Öffnen')) ?></a>
                     <?php endif; ?>
                   </div>
                 </td>
@@ -71,19 +73,19 @@ $inAccordion = !empty($inAccordion);
 </details>
 
 <details class="dg-form-accordion">
-  <summary>Dokumente</summary>
+  <summary><?= View::escape(UiLocale::text('crm.contacts.akte.documents', 'Dokumente')) ?></summary>
   <div class="dg-form-accordion__body">
     <?php if ($documents === []) : ?>
-      <p class="dg-muted">Keine Belege, Verfasser-Dokumente oder HR-Dateien zu diesem Kontakt.</p>
+      <p class="dg-muted"><?= View::escape(UiLocale::text('crm.contacts.akte.no_docs', 'Keine Belege, Verfasser-Dokumente oder HR-Dateien zu diesem Kontakt.')) ?></p>
     <?php else : ?>
       <div class="dg-table-wrap">
         <table class="dg-table dg-table--compact">
           <thead>
             <tr>
-              <th>Datum</th>
-              <th>Art</th>
-              <th>Titel</th>
-              <th>Hinweis</th>
+              <th><?= View::escape(UiLocale::text('crm.contacts.akte.date', 'Datum')) ?></th>
+              <th><?= View::escape(UiLocale::text('crm.contacts.akte.kind', 'Art')) ?></th>
+              <th><?= View::escape(UiLocale::text('crm.contacts.akte.title', 'Titel')) ?></th>
+              <th><?= View::escape(UiLocale::text('crm.contacts.akte.note', 'Hinweis')) ?></th>
               <th></th>
             </tr>
           </thead>
@@ -98,11 +100,11 @@ $inAccordion = !empty($inAccordion);
                   <div class="dg-table__actions-group">
                     <?php if (!empty($doc['url'])) : ?>
                       <a class="dg-button dg-button--small" href="<?= View::escape((string) $doc['url']) ?>">
-                        <?= View::escape((string) ($doc['url_label'] ?? 'Öffnen')) ?>
+                        <?= View::escape((string) ($doc['url_label'] ?? UiLocale::text('crm.contacts.akte.open', 'Öffnen'))) ?>
                       </a>
                     <?php endif; ?>
                     <?php if (!empty($doc['download_url'])) : ?>
-                      <a class="dg-button dg-button--small" href="<?= View::escape((string) $doc['download_url']) ?>">Download</a>
+                      <a class="dg-button dg-button--small" href="<?= View::escape((string) $doc['download_url']) ?>"><?= View::escape(UiLocale::text('crm.contacts.akte.download', 'Download')) ?></a>
                     <?php endif; ?>
                   </div>
                 </td>

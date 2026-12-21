@@ -6,6 +6,7 @@ Laufzeit: JSON unter `locales/{sprache}/`. `UiLocale` führt alle `*.json` einer
 |-------|--------|
 | `crm.json` | Katalogladen und Sprachwahl |
 | `frame.json` | Rahmen: Menü, Einstellungsnavigation, Login, Kontoseiten, Profil, Dashboard, Kichel-Rahmen |
+| `contacts.json` | Kontaktmasken: Liste, Formular, Detail, Import, Unterschrift, Akte, Mitarbeiterdaten am Kontakt |
 
 Welle 1: `de` und `en`. Fehlt ein englischer Text, zeigt die Oberfläche den deutschen Text. Der Schlüssel erscheint nicht.
 

@@ -14,10 +14,9 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
 }
 ?>
 <section class="dg-panel dg-panel--muted dg-mb-4 dg-stack">
-  <h2 class="dg-subsection-title">Nicht importiert</h2>
+  <h2 class="dg-subsection-title"><?= View::escape(UiLocale::text('crm.contacts.import.skipped_title', 'Nicht importiert')) ?></h2>
   <p class="dg-muted">
-    Diese Zeilen wurden bewusst ausgelassen und werden beim Speichern nicht angelegt.
-    „Wieder aufnehmen“ holt sie zurück in die Prüflisten (z. B. Nummernkonflikt).
+    <?= View::escape(UiLocale::text('crm.contacts.import.skipped_lead', 'Diese Zeilen wurden bewusst ausgelassen und werden beim Speichern nicht angelegt. „Wieder aufnehmen“ holt sie zurück in die Prüflisten (z. B. Nummernkonflikt).')) ?>
   </p>
   <form method="post" action="/app?page=kontakte" class="dg-form">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -26,11 +25,11 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
       <table class="dg-table dg-table--compact">
         <thead>
           <tr>
-            <th>Zeile</th>
-            <th>Name</th>
-            <th>KdNr</th>
-            <th>LiefNr</th>
-            <th>Wieder aufnehmen</th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.row', 'Zeile')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.name', 'Name')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.customer_short', 'KdNr')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.supplier_short', 'LiefNr')) ?></th>
+            <th><?= View::escape(UiLocale::text('crm.contacts.import.restore', 'Wieder aufnehmen')) ?></th>
           </tr>
         </thead>
         <tbody>
@@ -45,7 +44,7 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
                 <div class="dg-table__actions-group">
                   <label class="dg-field dg-field--checkbox">
                     <input type="checkbox" name="skipped_row[<?= $rowNum ?>]" value="1" checked>
-                    <span>Ja</span>
+                    <span><?= View::escape(UiLocale::text('crm.contacts.import.yes', 'Ja')) ?></span>
                   </label>
                 </div>
               </td>
@@ -55,7 +54,7 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
       </table>
     </div>
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button dg-button--secondary">Wieder aufnehmen</button>
+      <button type="submit" class="dg-button dg-button--secondary"><?= View::escape(UiLocale::text('crm.contacts.import.restore', 'Wieder aufnehmen')) ?></button>
     </div>
   </form>
 </section>

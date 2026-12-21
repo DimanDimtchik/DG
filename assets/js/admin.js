@@ -209,8 +209,8 @@ function applyCardEntry(card, raw) {
   if (entry) {
     entry.value = '';
     entry.placeholder = luhnOk(digits)
-      ? 'Erkannt und maskiert — Vollnummer nicht gespeichert'
-      : 'Prüfziffer ungewöhnlich — bitte Nummer prüfen, Maske gesetzt';
+      ? (card.getAttribute('data-card-detected') || 'Erkannt und maskiert — Vollnummer nicht gespeichert')
+      : (card.getAttribute('data-card-check') || 'Prüfziffer ungewöhnlich — bitte Nummer prüfen, Maske gesetzt');
   }
 }
 
@@ -227,7 +227,8 @@ function reindexBankCards(repeater) {
   repeater.querySelectorAll('[data-bank-card]').forEach((card, index) => {
     const title = card.querySelector('[data-bank-title]');
     if (title) {
-      title.textContent = 'Konto / Zahlungsdienst #' + (index + 1);
+      const template = repeater.getAttribute('data-bank-title') || 'Konto / Zahlungsdienst #{n}';
+      title.textContent = template.replace('{n}', String(index + 1));
     }
     card.querySelectorAll('[name]').forEach((input) => {
       input.name = input.name.replace(/bank_accounts\[\d+\]/, 'bank_accounts[' + index + ']');
@@ -494,9 +495,9 @@ function syncSocialInsuranceFields() {
       const officeSteps = stepsByOffice[filing.value] || [];
       const steps = [...officeSteps];
       if (status.value === 'requested') {
-        steps.unshift('Anmeldung läuft bereits — SV-Nummer abwarten und nach Erhalt unten eintragen.');
+        steps.unshift(section.getAttribute('data-sv-requested') || 'Anmeldung läuft bereits — SV-Nummer abwarten und nach Erhalt unten eintragen.');
       } else {
-        steps.unshift('SV-Nummer fehlt noch — Mitarbeiter beim Arbeitgeber anmelden (siehe Schritte).');
+        steps.unshift(section.getAttribute('data-sv-pending') || 'SV-Nummer fehlt noch — Mitarbeiter beim Arbeitgeber anmelden (siehe Schritte).');
       }
       guideSteps.innerHTML = '';
       steps.forEach((step) => {

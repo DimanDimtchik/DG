@@ -21,10 +21,10 @@ $sizeOptions = [
     '10' => '10',
     '50' => '50',
     '100' => '100',
-    'all' => 'Alle',
+    'all' => UiLocale::text('crm.contacts.list.all', 'Alle'),
 ];
 ?>
-<form class="dg-form dg-btn-row" method="get" action="/app" aria-label="Einträge pro Seite">
+<form class="dg-form dg-btn-row" method="get" action="/app" aria-label="<?= View::escape(UiLocale::text('crm.contacts.list.per_page_aria', 'Einträge pro Seite')) ?>">
   <input type="hidden" name="page" value="<?= View::escape($listPage) ?>">
   <?php foreach ($extraQuery as $key => $value) : ?>
     <?php
@@ -39,7 +39,7 @@ $sizeOptions = [
     <input type="hidden" name="<?= View::escape($key) ?>" value="<?= View::escape((string) $value) ?>">
   <?php endforeach; ?>
   <label class="dg-field">
-    <span>Anzeigen</span>
+    <span><?= View::escape(UiLocale::text('crm.contacts.list.per_page', 'Anzeigen')) ?></span>
     <select name="per_page" onchange="this.form.submit()">
       <?php foreach ($sizeOptions as $sizeKey => $sizeLabel) : ?>
         <option value="<?= View::escape($sizeKey) ?>"<?= $perPageKey === $sizeKey ? ' selected' : '' ?>><?= View::escape($sizeLabel) ?></option>

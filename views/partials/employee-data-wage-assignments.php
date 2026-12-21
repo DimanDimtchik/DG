@@ -6,13 +6,13 @@
  * @var list<array<string, mixed>> $payrollWageAssignments
  * @var list<array<string, mixed>> $payrollWageTypeOptions
  */
+$wageFallback = UiLocale::text('crm.contacts.wage_type', 'Lohnart');
 ?>
       <?php if ($canEditPayroll) : ?>
         <input type="hidden" name="payroll_wage_assignments_sync" value="1">
       <?php endif; ?>
       <p class="dg-lead">
-        Stamm: monatliches Festgehalt, Stundenlohnsatz o. Ä. Priorität steuert die Reihenfolge im späteren Lauf.
-        Leere Zeilen und „Entfernen“ löschen die Zuordnung beim Speichern.
+        <?= View::escape(UiLocale::text('crm.contacts.employee.wage_lead', 'Stamm: monatliches Festgehalt, Stundenlohnsatz o. Ä. Priorität steuert die Reihenfolge im späteren Lauf. Leere Zeilen und „Entfernen“ löschen die Zuordnung beim Speichern.')) ?>
       </p>
       <?php
         $assignRows = $payrollWageAssignments !== []
@@ -35,12 +35,12 @@
         <table class="dg-table dg-table--compact">
           <thead>
             <tr>
-              <th>Lohnart</th>
-              <th>Betrag / Satz</th>
-              <th>Gültig ab</th>
-              <th>Gültig bis</th>
-              <th>Prio</th>
-              <th>Notiz</th>
+              <th><?= View::escape(UiLocale::text('crm.contacts.wage_type', 'Lohnart')) ?></th>
+              <th><?= View::escape(UiLocale::text('crm.contacts.wage_amount', 'Betrag / Satz')) ?></th>
+              <th><?= View::escape(UiLocale::text('crm.contacts.employee.wage_from', 'Gültig ab')) ?></th>
+              <th><?= View::escape(UiLocale::text('crm.contacts.employee.wage_until', 'Gültig bis')) ?></th>
+              <th><?= View::escape(UiLocale::text('crm.contacts.wage_prio', 'Prio')) ?></th>
+              <th><?= View::escape(UiLocale::text('crm.contacts.wage_note', 'Notiz')) ?></th>
               <?php if ($canEditPayroll) : ?>
                 <th></th>
               <?php endif; ?>
@@ -67,17 +67,17 @@
                     <input type="hidden" name="payroll_wage_assignments[<?= (int) $ai ?>][id]" value="<?= $aId ?>">
                   <?php endif; ?>
                   <select name="payroll_wage_assignments[<?= (int) $ai ?>][wage_type_id]"<?= $roAssign ?>>
-                    <option value="0">— wählen —</option>
+                    <option value="0"><?= View::escape(UiLocale::text('crm.contacts.employee.wage_choose', '— wählen —')) ?></option>
                     <?php foreach ($activeWageOptions as $wt) : ?>
                       <option value="<?= (int) ($wt['id'] ?? 0) ?>"<?= $aWageId === (int) ($wt['id'] ?? 0) ? ' selected' : '' ?>>
-                        <?= View::escape(trim((string) ($wt['label'] ?? '')) !== '' ? (string) $wt['label'] : 'Lohnart') ?>
+                        <?= View::escape(trim((string) ($wt['label'] ?? '')) !== '' ? (string) $wt['label'] : $wageFallback) ?>
                       </option>
                     <?php endforeach; ?>
                     <?php if ($aWageId > 0) : ?>
                       <?php foreach ($inactiveWageOptions as $wt) : ?>
                         <?php if ($aWageId === (int) ($wt['id'] ?? 0)) : ?>
                           <option value="<?= $aWageId ?>" selected>
-                            <?= View::escape((trim((string) ($wt['label'] ?? '')) !== '' ? (string) $wt['label'] : 'Lohnart') . ' (inaktiv)') ?>
+                            <?= View::escape((trim((string) ($wt['label'] ?? '')) !== '' ? (string) $wt['label'] : $wageFallback) . UiLocale::text('crm.contacts.employee.wage_inactive', ' (inaktiv)')) ?>
                           </option>
                         <?php endif; ?>
                       <?php endforeach; ?>
@@ -86,7 +86,7 @@
                 </td>
                 <td>
                   <input type="text" name="payroll_wage_assignments[<?= (int) $ai ?>][amount]"
-                         value="<?= View::escape($aAmount) ?>" placeholder="z. B. 2.500,00"<?= $roAssign ?>>
+                         value="<?= View::escape($aAmount) ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.wage_amount_ph', 'z. B. 2.500,00')) ?>"<?= $roAssign ?>>
                 </td>
                 <td>
                   <input type="date" name="payroll_wage_assignments[<?= (int) $ai ?>][valid_from]"
@@ -109,7 +109,7 @@
                     <?php if ($aId > 0 || $aWageId > 0) : ?>
                       <label class="dg-field dg-field--checkbox">
                         <input type="checkbox" name="payroll_wage_assignments[<?= (int) $ai ?>][delete]" value="1"<?= $aDelete ? ' checked' : '' ?>>
-                        Entfernen
+                        <?= View::escape(UiLocale::text('crm.contacts.card.remove', 'Entfernen')) ?>
                       </label>
                     <?php endif; ?>
                   </td>
@@ -121,7 +121,8 @@
       </div>
       <?php if ($activeWageOptions === [] && $canEditPayroll) : ?>
         <p class="dg-field-hint">
-          Keine aktiven Lohnarten — zuerst unter
-          <a href="/app?page=lohn-lohnarten">Lohnarten</a> anlegen oder aktivieren.
+          <?= View::escape(UiLocale::text('crm.contacts.employee.wage_none_before', 'Keine aktiven Lohnarten — zuerst unter')) ?>
+          <a href="/app?page=lohn-lohnarten"><?= View::escape(UiLocale::text('crm.contacts.employee.wage_types', 'Lohnarten')) ?></a>
+          <?= View::escape(UiLocale::text('crm.contacts.employee.wage_none_after', 'anlegen oder aktivieren.')) ?>
         </p>
       <?php endif; ?>

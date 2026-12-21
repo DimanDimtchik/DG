@@ -32,23 +32,23 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
         $kontakteReturnTo = trim((string) ($kontakteReturnTo ?? ''));
         if ($kontakteReturnTo !== '' && str_contains($kontakteReturnTo, 'buchhaltung-beleg-form')) {
             $kontakteBackHref = $kontakteReturnTo;
-            $kontakteBackLabel = 'Zurück zur Belegerfassung';
+            $kontakteBackLabel = UiLocale::text('crm.contacts.back_voucher', 'Zurück zur Belegerfassung');
         } elseif ($kontakteReturnTo !== '' && str_contains($kontakteReturnTo, 'dokumentenverfasser')) {
             $kontakteBackHref = $kontakteReturnTo;
-            $kontakteBackLabel = 'Zurück zum Dokumentenverfasser';
+            $kontakteBackLabel = UiLocale::text('crm.contacts.back_writer', 'Zurück zum Dokumentenverfasser');
         } elseif ($kontakteReturnTo !== '' && str_starts_with($kontakteReturnTo, '/app?')) {
             $kontakteBackHref = $kontakteReturnTo;
-            $kontakteBackLabel = 'Zurück';
+            $kontakteBackLabel = UiLocale::text('crm.action.back', 'Zurück');
         } else {
             $kontakteBackHref = '/app?page=kontakte';
-            $kontakteBackLabel = 'Zurück zu Kontakten';
+            $kontakteBackLabel = UiLocale::text('crm.contacts.back_list', 'Zurück zu Kontakten');
         }
         View::partial('partials/back-nav', [
             'href' => $kontakteBackHref,
             'label' => $kontakteBackLabel,
         ]);
       ?>
-      <h1 class="dg-page-title"><?= $isEdit ? 'Kontakt bearbeiten' : 'Neuer Kontakt' ?></h1>
+      <h1 class="dg-page-title"><?= View::escape($isEdit ? UiLocale::text('crm.contacts.edit', 'Kontakt bearbeiten') : UiLocale::text('crm.contacts.new', 'Neuer Kontakt')) ?></h1>
     </div>
   </header>
 
@@ -65,30 +65,39 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
     <?php if ($isEdit) : ?><input type="hidden" name="id" value="<?= (int) $contactId ?>"><?php endif; ?>
 
     <details class="dg-form-accordion" open>
-      <summary>Stamm</summary>
+      <summary><?= View::escape(UiLocale::text('crm.contacts.section.master', 'Stamm')) ?></summary>
       <div class="dg-form-accordion__body">
         <div class="dg-form-grid">
-          <label class="dg-field"><span>Benutzername *</span><input name="login" value="<?= View::escape($form['login']) ?>" required translate="no"></label>
+          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.login_required', 'Benutzername *')) ?></span><input name="login" value="<?= View::escape($form['login']) ?>" required translate="no"></label>
           <label class="dg-field">
-            <span>Anrede</span>
+            <span><?= View::escape(UiLocale::text('crm.contacts.field.salutation', 'Anrede')) ?></span>
             <select name="salutation" id="contact_salutation" data-salutation-select>
+              <?php
+                $salutationLabels = [
+                    'Herr' => UiLocale::text('crm.contacts.salutation.herr', 'Herr'),
+                    'Frau' => UiLocale::text('crm.contacts.salutation.frau', 'Frau'),
+                    'Divers' => UiLocale::text('crm.contacts.salutation.divers', 'Divers'),
+                    'Firma' => UiLocale::text('crm.contacts.salutation.firma', 'Firma'),
+                    'Team' => UiLocale::text('crm.contacts.salutation.team', 'Team'),
+                ];
+              ?>
               <?php foreach (['', 'Herr', 'Frau', 'Divers', 'Firma', 'Team'] as $opt) : ?>
-                <option value="<?= View::escape($opt) ?>"<?= $form['salutation'] === $opt ? ' selected' : '' ?>><?= $opt !== '' ? View::escape($opt) : '—' ?></option>
+                <option value="<?= View::escape($opt) ?>"<?= $form['salutation'] === $opt ? ' selected' : '' ?>><?= $opt !== '' ? View::escape($salutationLabels[$opt] ?? $opt) : '—' ?></option>
               <?php endforeach; ?>
             </select>
           </label>
-          <label class="dg-field"><span>Vorname</span><input name="first_name" value="<?= View::escape($form['first_name']) ?>" translate="no"></label>
-          <label class="dg-field"><span>Nachname</span><input name="last_name" value="<?= View::escape($form['last_name']) ?>" translate="no"></label>
-          <label class="dg-field"><span>Anzeigename</span><input name="display_name" value="<?= View::escape($form['display_name']) ?>" translate="no"></label>
-          <label class="dg-field"><span>Firmenname</span><input name="company_name" value="<?= View::escape($form['company_name']) ?>" translate="no"></label>
+          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.first_name', 'Vorname')) ?></span><input name="first_name" value="<?= View::escape($form['first_name']) ?>" translate="no"></label>
+          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.last_name', 'Nachname')) ?></span><input name="last_name" value="<?= View::escape($form['last_name']) ?>" translate="no"></label>
+          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.display_name', 'Anzeigename')) ?></span><input name="display_name" value="<?= View::escape($form['display_name']) ?>" translate="no"></label>
+          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.company', 'Firmenname')) ?></span><input name="company_name" value="<?= View::escape($form['company_name']) ?>" translate="no"></label>
           <label class="dg-field dg-field--wide">
-            <span>Rolle</span>
+            <span><?= View::escape(UiLocale::text('crm.contacts.col_role', 'Rolle')) ?></span>
             <select name="contact_role" id="contact_role" required data-role-select>
               <?php foreach ($allowedContactRoles as $val => $lbl) : ?>
-                <option value="<?= View::escape($val) ?>"<?= $selectedRole === $val ? ' selected' : '' ?>><?= View::escape($lbl) ?></option>
+                <option value="<?= View::escape($val) ?>"<?= $selectedRole === $val ? ' selected' : '' ?>><?= View::escape(CrmRole::label($val)) ?></option>
               <?php endforeach; ?>
             </select>
-            <span class="dg-field-hint">Mitarbeiterdaten (Krankenkasse, SV-Nummer, Dokumente …) erscheinen nur bei Rolle <strong>Mitarbeiter</strong> oder <strong>Administrator</strong>.</span>
+            <span class="dg-field-hint"><?= View::escape(UiLocale::text('crm.contacts.role_hint', 'Mitarbeiterdaten (Krankenkasse, SV-Nummer, Dokumente …) erscheinen nur bei Rolle Mitarbeiter oder Administrator.')) ?></span>
           </label>
         </div>
         <?php
@@ -115,9 +124,9 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
     ?>
     <?php if ($contactTeams !== []) : ?>
       <details class="dg-form-accordion">
-        <summary>Teams</summary>
+        <summary><?= View::escape(UiLocale::text('crm.contacts.section.teams', 'Teams')) ?></summary>
         <div class="dg-form-accordion__body">
-          <p class="dg-lead">Automatisch verknüpft über HR → Team. Bearbeitung im Team-Formular.</p>
+          <p class="dg-lead"><?= View::escape(UiLocale::text('crm.contacts.teams_lead', 'Automatisch verknüpft über HR → Team. Bearbeitung im Team-Formular.')) ?></p>
           <ul class="dg-list">
             <?php foreach ($contactTeams as $ct) : ?>
               <li>
@@ -134,10 +143,10 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
     <?php endif; ?>
 
     <details class="dg-form-accordion" data-company-section<?= !$isCompanyForm ? ' hidden' : '' ?>>
-      <summary>Arbeitgeber / Firma</summary>
+      <summary><?= View::escape(UiLocale::text('crm.contacts.section.employer', 'Arbeitgeber / Firma')) ?></summary>
       <div class="dg-form-accordion__body">
-        <p class="dg-lead">Verknüpfen Sie bestehende Personen-Kontakte mit dieser Firma — inkl. Zuständigkeit und Erreichbarkeit bei der Firma.</p>
-        <div id="dg-company-employee-repeater" class="dg-company-employee-repeater">
+        <p class="dg-lead"><?= View::escape(UiLocale::text('crm.contacts.company_lead', 'Verknüpfen Sie bestehende Personen-Kontakte mit dieser Firma — inkl. Zuständigkeit und Erreichbarkeit bei der Firma.')) ?></p>
+        <div id="dg-company-employee-repeater" class="dg-company-employee-repeater" data-employee-title="<?= View::escape(UiLocale::text('crm.contacts.card.employee', 'Mitarbeiter {n}')) ?>">
           <?php foreach ($companyEmployees as $employeeIndex => $employee) : ?>
             <?php View::partial('partials/contact-company-employee-card', [
                 'i' => $employeeIndex,
@@ -147,20 +156,20 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
           <?php endforeach; ?>
         </div>
         <p class="dg-form-actions dg-form-actions--inline">
-          <button type="button" class="dg-button" data-company-employee-add>+ Mitarbeiter verknüpfen</button>
+          <button type="button" class="dg-button" data-company-employee-add><?= View::escape(UiLocale::text('crm.contacts.company_add', '+ Mitarbeiter verknüpfen')) ?></button>
         </p>
       </div>
     </details>
 
     <details class="dg-form-accordion" data-person-employer-section<?= $isCompanyForm ? ' hidden' : '' ?>>
-      <summary>Arbeitgeber / Firma</summary>
+      <summary><?= View::escape(UiLocale::text('crm.contacts.section.employer', 'Arbeitgeber / Firma')) ?></summary>
       <div class="dg-form-accordion__body">
-        <p class="dg-lead">Optional: Person mit einer Firmen-Kontaktverknüpfen, bei der diese Person tätig ist.</p>
+        <p class="dg-lead"><?= View::escape(UiLocale::text('crm.contacts.person_lead', 'Optional: Person mit einer Firmen-Kontakt verknüpfen, bei der diese Person tätig ist.')) ?></p>
         <div class="dg-form-grid">
           <label class="dg-field dg-field--wide">
-            <span>Firma aus Kontakten</span>
+            <span><?= View::escape(UiLocale::text('crm.contacts.field.company_from_contacts', 'Firma aus Kontakten')) ?></span>
             <select name="employer_company_id" data-employer-company>
-              <option value="0">— keine Verknüpfung —</option>
+              <option value="0"><?= View::escape(UiLocale::text('crm.contacts.no_link', '— keine Verknüpfung —')) ?></option>
               <?php foreach ($companyContactOptions as $option) : ?>
                 <option
                   value="<?= (int) $option['id'] ?>"
@@ -170,51 +179,51 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
             </select>
           </label>
           <label class="dg-field dg-field--wide">
-            <span>Zuständigkeitsbereich</span>
-            <input name="employer_responsibility" value="<?= View::escape((string) ($employerForm['employer_responsibility'] ?? '')) ?>" placeholder="z. B. Steuerberatung, Lohnbuchhaltung">
+            <span><?= View::escape(UiLocale::text('crm.contacts.field.responsibility', 'Zuständigkeitsbereich')) ?></span>
+            <input name="employer_responsibility" value="<?= View::escape((string) ($employerForm['employer_responsibility'] ?? '')) ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.responsibility', 'z. B. Steuerberatung, Lohnbuchhaltung')) ?>">
           </label>
           <label class="dg-field">
-            <span>E-Mail (dienstlich)</span>
+            <span><?= View::escape(UiLocale::text('crm.contacts.field.work_email', 'E-Mail (dienstlich)')) ?></span>
             <input type="email" name="employer_work_email" value="<?= View::escape((string) ($employerForm['employer_work_email'] ?? '')) ?>">
           </label>
           <label class="dg-field">
-            <span>Telefon (dienstlich)</span>
+            <span><?= View::escape(UiLocale::text('crm.contacts.field.work_phone', 'Telefon (dienstlich)')) ?></span>
             <input name="employer_work_phone" value="<?= View::escape((string) ($employerForm['employer_work_phone'] ?? '')) ?>">
           </label>
           <label class="dg-field dg-field--wide">
-            <span>Erreichbarkeit / Öffnungszeiten</span>
-            <input name="employer_availability" value="<?= View::escape((string) ($employerForm['employer_availability'] ?? '')) ?>" placeholder="z. B. Mo–Fr 8–16 Uhr">
+            <span><?= View::escape(UiLocale::text('crm.contacts.field.availability', 'Erreichbarkeit / Öffnungszeiten')) ?></span>
+            <input name="employer_availability" value="<?= View::escape((string) ($employerForm['employer_availability'] ?? '')) ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.availability', 'z. B. Mo–Fr 8–16 Uhr')) ?>">
           </label>
         </div>
       </div>
     </details>
 
     <details class="dg-form-accordion">
-      <summary>Kunde / Lieferant</summary>
+      <summary><?= View::escape(UiLocale::text('crm.contacts.section.customer', 'Kunde / Lieferant')) ?></summary>
       <div class="dg-form-accordion__body">
         <div class="dg-form-grid" data-customer-section>
-          <label class="dg-field"><span>Kundennummer</span><input name="customer_number" value="<?= View::escape($form['customer_number']) ?>" placeholder="intern, Nummernkreis"></label>
-          <label class="dg-field"><span>Lieferantennummer</span><input name="supplier_number" value="<?= View::escape($form['supplier_number']) ?>" placeholder="intern, Nummernkreis"></label>
+          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.col_customer_no', 'Kundennummer')) ?></span><input name="customer_number" value="<?= View::escape($form['customer_number']) ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.number_internal', 'intern, Nummernkreis')) ?>"></label>
+          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.import.supplier_number', 'Lieferantennummer')) ?></span><input name="supplier_number" value="<?= View::escape($form['supplier_number']) ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.number_internal', 'intern, Nummernkreis')) ?>"></label>
           <label class="dg-field dg-field--wide" data-supplier-customer-number>
-            <span>Kundennummer beim Lieferanten</span>
-            <input name="supplier_customer_number" value="<?= View::escape($form['supplier_customer_number'] ?? '') ?>" placeholder="Ihre Kontonummer beim Lieferanten (z. B. von Rechnungen)">
+            <span><?= View::escape(UiLocale::text('crm.contacts.field.supplier_customer_no', 'Kundennummer beim Lieferanten')) ?></span>
+            <input name="supplier_customer_number" value="<?= View::escape($form['supplier_customer_number'] ?? '') ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.supplier_customer_no', 'Ihre Kontonummer beim Lieferanten (z. B. von Rechnungen)')) ?>">
           </label>
-          <label class="dg-field"><span>Steuernummer</span><input name="tax_number" value="<?= View::escape($form['tax_number']) ?>" translate="no"></label>
-          <label class="dg-field"><span>USt-IdNr.</span><input name="vat_id" value="<?= View::escape($form['vat_id']) ?>" translate="no"></label>
-          <label class="dg-field"><span>Handelsregister</span><input name="commercial_register" value="<?= View::escape($form['commercial_register'] ?? '') ?>" placeholder="z. B. Amtsgericht Stuttgart HRA 590261"></label>
-          <label class="dg-field"><span>WEEE-Registrierungsnr.</span><input name="weee_registration" value="<?= View::escape($form['weee_registration'] ?? '') ?>" placeholder="z. B. DE 69804700"></label>
+          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.tax_number', 'Steuernummer')) ?></span><input name="tax_number" value="<?= View::escape($form['tax_number']) ?>" translate="no"></label>
+          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.vat_id', 'USt-IdNr.')) ?></span><input name="vat_id" value="<?= View::escape($form['vat_id']) ?>" translate="no"></label>
+          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.register', 'Handelsregister')) ?></span><input name="commercial_register" value="<?= View::escape($form['commercial_register'] ?? '') ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.register', 'z. B. Amtsgericht Stuttgart HRA 590261')) ?>"></label>
+          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.weee', 'WEEE-Registrierungsnr.')) ?></span><input name="weee_registration" value="<?= View::escape($form['weee_registration'] ?? '') ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.weee', 'z. B. DE 69804700')) ?>"></label>
         </div>
       </div>
     </details>
 
     <details class="dg-form-accordion">
-      <summary>Kommunikation</summary>
+      <summary><?= View::escape(UiLocale::text('crm.contacts.section.communication', 'Kommunikation')) ?></summary>
       <div class="dg-form-accordion__body">
         <div class="dg-form-grid">
-          <label class="dg-field"><span>E-Mail</span><input type="email" name="email" data-email-assist="1" autocomplete="email" value="<?= View::escape($form['email']) ?>" placeholder="name@firma.de">
+          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.col_email', 'E-Mail')) ?></span><input type="email" name="email" data-email-assist="1" autocomplete="email" value="<?= View::escape($form['email']) ?>" placeholder="name@firma.de">
             <?php if (trim((string) ($form['email_existence_status'] ?? '')) !== '' && ($form['email_existence_status'] ?? '') !== 'unknown') : ?>
               <small class="dg-field-hint">
-                DNS-Prüfung: <?= View::escape((string) $form['email_existence_status']) ?>
+                <?= View::escape(UiLocale::text('crm.contacts.email_dns', 'DNS-Prüfung:')) ?> <?= View::escape((string) $form['email_existence_status']) ?>
                 <?php if (trim((string) ($form['email_existence_detail'] ?? '')) !== '') : ?>
                   – <?= View::escape((string) $form['email_existence_detail']) ?>
                 <?php endif; ?>
@@ -223,17 +232,17 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
                 <?php endif; ?>
               </small>
             <?php else : ?>
-              <small class="dg-field-hint">Bei Kunden wird die Domain per DNS (MX/A) geprüft und das Ergebnis gespeichert (erneut nach 90 Tagen oder bei E-Mail-Änderung).</small>
+              <small class="dg-field-hint"><?= View::escape(UiLocale::text('crm.contacts.email_dns_hint', 'Bei Kunden wird die Domain per DNS (MX/A) geprüft und das Ergebnis gespeichert (erneut nach 90 Tagen oder bei E-Mail-Änderung).')) ?></small>
             <?php endif; ?>
           </label>
-          <label class="dg-field"><span>E-Mail 2</span><input type="email" name="email_2" data-email-assist="1" autocomplete="email" value="<?= View::escape($form['email_2']) ?>" placeholder="name@firma.de"></label>
-          <label class="dg-field"><span>Telefon 1</span><input type="tel" name="phone_1" data-phone-assist="1" autocomplete="tel" inputmode="tel" value="<?= View::escape($form['phone_1']) ?>" placeholder="0171 1234567"></label>
-          <label class="dg-field"><span>Telefon 2</span><input type="tel" name="phone_2" data-phone-assist="1" autocomplete="tel" inputmode="tel" value="<?= View::escape($form['phone_2']) ?>" placeholder="+49 30 123456"></label>
-          <label class="dg-field dg-field--wide"><span>Website</span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="website" value="<?= View::escape($form['website']) ?>" placeholder="ganz-om.de"></label>
+          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.email2', 'E-Mail 2')) ?></span><input type="email" name="email_2" data-email-assist="1" autocomplete="email" value="<?= View::escape($form['email_2']) ?>" placeholder="name@firma.de"></label>
+          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.phone1', 'Telefon 1')) ?></span><input type="tel" name="phone_1" data-phone-assist="1" autocomplete="tel" inputmode="tel" value="<?= View::escape($form['phone_1']) ?>" placeholder="0171 1234567"></label>
+          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.phone2', 'Telefon 2')) ?></span><input type="tel" name="phone_2" data-phone-assist="1" autocomplete="tel" inputmode="tel" value="<?= View::escape($form['phone_2']) ?>" placeholder="+49 30 123456"></label>
+          <label class="dg-field dg-field--wide"><span><?= View::escape(UiLocale::text('crm.contacts.field.website', 'Website')) ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="website" value="<?= View::escape($form['website']) ?>" placeholder="ganz-om.de"></label>
           <label class="dg-field dg-field--wide">
-            <span>Bemerkung (intern)</span>
-            <textarea name="contact_note" rows="3" placeholder="z. B. Geräte-IP: 192.168.1.42 (OpenStage, Drucker …)"><?= View::escape($form['contact_note'] ?? '') ?></textarea>
-            <small class="dg-field-hint">Nur im CRM — wird nicht an LDAP/OpenStage übertragen. Suche findet Einträge auch anhand der Bemerkung.</small>
+            <span><?= View::escape(UiLocale::text('crm.contacts.field.note', 'Bemerkung (intern)')) ?></span>
+            <textarea name="contact_note" rows="3" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.note', 'z. B. Geräte-IP: 192.168.1.42 (OpenStage, Drucker …)')) ?>"><?= View::escape($form['contact_note'] ?? '') ?></textarea>
+            <small class="dg-field-hint"><?= View::escape(UiLocale::text('crm.contacts.note_hint', 'Nur im CRM — wird nicht an LDAP/OpenStage übertragen. Suche findet Einträge auch anhand der Bemerkung.')) ?></small>
           </label>
           <?php if (!$isEdit) : ?>
             <?php
@@ -245,9 +254,9 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
             <label class="dg-field dg-field--checkbox dg-field--wide" data-auto-mailbox-row>
               <span>
                 <input type="checkbox" name="auto_create_mailbox" value="1" id="contact_auto_create_mailbox" data-auto-enabled="<?= $autoMailEnabled ? '1' : '0' ?>"<?= $autoMailDefault ? ' checked' : '' ?>>
-                E-Mail-Adresse / privates Postfach automatisch anlegen
+                <?= View::escape(UiLocale::text('crm.contacts.mailbox_auto', 'E-Mail-Adresse / privates Postfach automatisch anlegen')) ?>
               </span>
-              <small class="dg-field-hint">Nur für Rolle Mitarbeiter oder Administrator. Formel unter Einstellungen → E-Mail. Geprüft werden E-Mail, E-Mail 2 und E-Mail (dienstlich) beim Arbeitgeber. Weicht eine Adresse ab oder ist bereits vergeben, wird keine neue Adresse angelegt.<?php if (!$kasConfiguredForForm) : ?> <strong>Hinweis:</strong> KAS-API (<code>config/kas.local.php</code>) ist nicht konfiguriert — ohne KAS wird kein Postfach bei All-Inkl erzeugt.<?php endif; ?></small>
+              <small class="dg-field-hint"><?= View::escape(UiLocale::text('crm.contacts.mailbox_auto_hint', 'Nur für Rolle Mitarbeiter oder Administrator. Formel unter Einstellungen → E-Mail. Geprüft werden E-Mail, E-Mail 2 und E-Mail (dienstlich) beim Arbeitgeber. Weicht eine Adresse ab oder ist bereits vergeben, wird keine neue Adresse angelegt.')) ?><?php if (!$kasConfiguredForForm) : ?> <?= View::escape(UiLocale::text('crm.contacts.mailbox_kas_missing', 'Hinweis: KAS-API (config/kas.local.php) ist nicht konfiguriert — ohne KAS wird kein Postfach bei All-Inkl erzeugt.')) ?><?php endif; ?></small>
             </label>
           <?php endif; ?>
         </div>
@@ -256,13 +265,13 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
 
     <?php if (ContactRepository::originFirmNoteColumnReady()) : ?>
       <details class="dg-form-accordion">
-        <summary>Multifirma</summary>
+        <summary><?= View::escape(UiLocale::text('crm.contacts.section.multifirm', 'Multifirma')) ?></summary>
         <div class="dg-form-accordion__body">
           <div class="dg-form-grid">
             <label class="dg-field dg-field--wide">
-              <span>Herkunft Firma (Multi-Firma)</span>
-              <input name="origin_firm_note" maxlength="191" value="<?= View::escape($form['origin_firm_note'] ?? '') ?>" placeholder="z. B. übernommen aus Vorgänger GmbH">
-              <small class="dg-field-hint">Nur Hinweis — kein automatischer Sync zwischen Instanzen.</small>
+              <span><?= View::escape(UiLocale::text('crm.contacts.field.origin', 'Herkunft Firma (Multi-Firma)')) ?></span>
+              <input name="origin_firm_note" maxlength="191" value="<?= View::escape($form['origin_firm_note'] ?? '') ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.origin', 'z. B. übernommen aus Vorgänger GmbH')) ?>">
+              <small class="dg-field-hint"><?= View::escape(UiLocale::text('crm.contacts.origin_hint', 'Nur Hinweis — kein automatischer Sync zwischen Instanzen.')) ?></small>
             </label>
           </div>
         </div>
@@ -270,29 +279,29 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
     <?php endif; ?>
 
     <details class="dg-form-accordion">
-      <summary>Adresse</summary>
+      <summary><?= View::escape(UiLocale::text('crm.contacts.section.address', 'Adresse')) ?></summary>
       <div class="dg-form-accordion__body">
         <div class="dg-form-grid">
-          <label class="dg-field"><span>Straße</span><input name="address1_street" value="<?= View::escape($form['address1_street']) ?>"></label>
-          <label class="dg-field"><span>Zusatz</span><input name="address1_extra" value="<?= View::escape($form['address1_extra']) ?>"></label>
-          <label class="dg-field"><span>Ort</span><input name="address1_city" value="<?= View::escape($form['address1_city']) ?>"></label>
-          <label class="dg-field"><span>PLZ</span><input name="address1_postal" value="<?= View::escape($form['address1_postal']) ?>"></label>
-          <label class="dg-field"><span>Land</span><input name="address1_country" value="<?= View::escape($form['address1_country']) ?>" maxlength="2"></label>
+          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.street', 'Straße')) ?></span><input name="address1_street" value="<?= View::escape($form['address1_street']) ?>"></label>
+          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.extra', 'Zusatz')) ?></span><input name="address1_extra" value="<?= View::escape($form['address1_extra']) ?>"></label>
+          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.city', 'Ort')) ?></span><input name="address1_city" value="<?= View::escape($form['address1_city']) ?>"></label>
+          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.postal', 'PLZ')) ?></span><input name="address1_postal" value="<?= View::escape($form['address1_postal']) ?>"></label>
+          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.country', 'Land')) ?></span><input name="address1_country" value="<?= View::escape($form['address1_country']) ?>" maxlength="2"></label>
         </div>
       </div>
     </details>
 
     <details class="dg-form-accordion">
-      <summary>Bankverbindung</summary>
+      <summary><?= View::escape(UiLocale::text('crm.contacts.section.bank', 'Bankverbindung')) ?></summary>
       <div class="dg-form-accordion__body">
-        <p class="dg-lead">Mehrere Girokonten, Kreditkarten und Zahlungsdienste möglich. Kreditkartennummer nur zur Erkennung — gespeichert wird die Maske; IBAN der Karte für SEPA/Dokumente.</p>
-        <div id="dg-bank-repeater" class="dg-bank-repeater">
+        <p class="dg-lead"><?= View::escape(UiLocale::text('crm.contacts.bank_lead', 'Mehrere Girokonten, Kreditkarten und Zahlungsdienste möglich. Kreditkartennummer nur zur Erkennung — gespeichert wird die Maske; IBAN der Karte für SEPA/Dokumente.')) ?></p>
+        <div id="dg-bank-repeater" class="dg-bank-repeater" data-bank-title="<?= View::escape(UiLocale::text('crm.contacts.bank.card_title', 'Konto / Zahlungsdienst {n}')) ?>">
           <?php foreach ($bankAccounts as $i => $account) : ?>
             <?php View::partial('partials/bank-account-card', compact('i', 'account', 'bankTypes')); ?>
           <?php endforeach; ?>
         </div>
         <p class="dg-bank-repeater__actions">
-          <button type="button" class="dg-button" data-bank-add>+ Konto / Zahlungsdienst hinzufügen</button>
+          <button type="button" class="dg-button" data-bank-add><?= View::escape(UiLocale::text('crm.contacts.bank_add', '+ Konto / Zahlungsdienst hinzufügen')) ?></button>
         </p>
       </div>
     </details>
@@ -313,7 +322,7 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
 
     <?php if (!$isEdit && !empty($showEmployeeFields)) : ?>
       <details class="dg-form-accordion">
-        <summary>Zugänge &amp; Zeiterfassung</summary>
+        <summary><?= View::escape(UiLocale::text('crm.contacts.section.access', 'Zugänge &amp; Zeiterfassung')) ?></summary>
         <div class="dg-form-accordion__body">
           <?php
             $staffAccessStatus = [];
@@ -332,9 +341,9 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
     <?php endif; ?>
 
     <details class="dg-form-accordion">
-      <summary>Soziale Medien</summary>
+      <summary><?= View::escape(UiLocale::text('crm.contacts.section.social', 'Soziale Medien')) ?></summary>
       <div class="dg-form-accordion__body">
-        <p class="dg-lead">Profile in sozialen Netzwerken (Website steht unter Kommunikation).</p>
+        <p class="dg-lead"><?= View::escape(UiLocale::text('crm.contacts.social_lead', 'Profile in sozialen Netzwerken (Website steht unter Kommunikation).')) ?></p>
         <div class="dg-form-grid">
           <?php foreach ($socialFields as $fieldKey => $fieldLabel) : ?>
             <label class="dg-field dg-field--wide">
@@ -350,7 +359,7 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
 
   <?php if ($isEdit) : ?>
     <details class="dg-form-accordion">
-      <summary>Unterschriften</summary>
+      <summary><?= View::escape(UiLocale::text('crm.contacts.section.signatures', 'Unterschriften')) ?></summary>
       <div class="dg-form-accordion__body">
         <?php
           View::partial('partials/contact-signature-history', [
@@ -367,7 +376,7 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
 
   <?php if ($isEdit && !empty($showEmployeeFields)) : ?>
     <details class="dg-form-accordion">
-      <summary>Arbeitsvertrag erzeugen</summary>
+      <summary><?= View::escape(UiLocale::text('crm.contacts.section.contract', 'Arbeitsvertrag erzeugen')) ?></summary>
       <div class="dg-form-accordion__body">
         <?php
           View::partial('partials/employment-contract-generate', [
@@ -383,7 +392,7 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
       </div>
     </details>
     <details class="dg-form-accordion">
-      <summary>Personalvorgänge (Abmahnung / Kündigung)</summary>
+      <summary><?= View::escape(UiLocale::text('crm.contacts.section.personnel', 'Personalvorgänge (Abmahnung / Kündigung)')) ?></summary>
       <div class="dg-form-accordion__body">
         <?php
           View::partial('partials/hr-personnel-events', [
@@ -398,7 +407,7 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
       </div>
     </details>
     <details class="dg-form-accordion">
-      <summary>Zugänge &amp; Zeiterfassung</summary>
+      <summary><?= View::escape(UiLocale::text('crm.contacts.section.access', 'Zugänge &amp; Zeiterfassung')) ?></summary>
       <div class="dg-form-accordion__body">
         <?php
           $staffAccessStatus = $staffAccessStatus ?? StaffAccessInviteService::status((int) $contactId);
@@ -433,14 +442,14 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
 
   <?php if ($isEdit && !empty($canDeleteContact)) : ?>
     <details class="dg-form-accordion dg-form-accordion--danger">
-      <summary>Kontakt löschen</summary>
+      <summary><?= View::escape(UiLocale::text('crm.contacts.section.delete', 'Kontakt löschen')) ?></summary>
       <div class="dg-form-accordion__body">
-        <form class="dg-form" method="post" action="/app?page=kontakte" onsubmit="return confirm('Kontakt wirklich löschen?');">
+        <form class="dg-form" method="post" action="/app?page=kontakte" onsubmit="return confirm(<?= htmlspecialchars(json_encode(UiLocale::text('crm.contacts.delete_confirm', 'Kontakt wirklich löschen?'), JSON_UNESCAPED_UNICODE), ENT_QUOTES) ?>);">
           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
           <input type="hidden" name="id" value="<?= (int) $contactId ?>">
-          <p class="dg-lead">Dieser Vorgang kann nicht rückgängig gemacht werden.</p>
+          <p class="dg-lead"><?= View::escape(UiLocale::text('crm.contacts.delete_lead', 'Dieser Vorgang kann nicht rückgängig gemacht werden.')) ?></p>
           <div class="dg-form-actions">
-            <button type="submit" name="contact_delete" value="1" class="dg-button dg-button--danger">Kontakt löschen</button>
+            <button type="submit" name="contact_delete" value="1" class="dg-button dg-button--danger"><?= View::escape(UiLocale::text('crm.contacts.section.delete', 'Kontakt löschen')) ?></button>
           </div>
         </form>
       </div>
@@ -448,8 +457,8 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
   <?php endif; ?>
 
   <div class="dg-form-actions">
-    <button type="submit" form="dg-contact-main-form" name="contact_save" value="1" class="dg-button dg-button--primary">Speichern</button>
-    <a class="dg-button" href="<?= View::escape($kontakteBackHref) ?>">Abbrechen</a>
+    <button type="submit" form="dg-contact-main-form" name="contact_save" value="1" class="dg-button dg-button--primary"><?= View::escape(UiLocale::text('crm.action.save', 'Speichern')) ?></button>
+    <a class="dg-button" href="<?= View::escape($kontakteBackHref) ?>"><?= View::escape(UiLocale::text('crm.action.cancel', 'Abbrechen')) ?></a>
   </div>
   </div>
 </div>

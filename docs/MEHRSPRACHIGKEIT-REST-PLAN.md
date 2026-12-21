@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md).  
 > **Nicht** diese Serie: DATEV/EXTF · ELSTER-XML · Mobile-App · Cloud-Übersetzer · freie Notizen und Mailtexte automatisch übersetzen.
 
-Stand: **2026-12-21** — **ML0 ✅** · **ML1 ✅** · **ML2 ✅** · **ML3 ✅** · **ML4 ✅** · **ML5 ✅** (`lang` und `translate="no"`). Nächste ID: **ML6**. Datumshelfer DF2 und Serie DF0–DF7 stehen.
+Stand: **2026-12-21** — **ML0 ✅** · **ML1 ✅** · **ML2 ✅** · **ML3 ✅** · **ML4 ✅** · **ML5 ✅** (`lang` und `translate="no"`). **ML6 [~]** Block Kontakte auf Kataloge. Nächste ML6-Session: Dienstleistungen / Auftrag. Datumshelfer DF2 und Serie DF0–DF7 stehen.
 
 ---
 
@@ -63,7 +63,7 @@ Sichtbar geschützt, auch in anderer Sprache: Name, Betrag, IBAN, Belegnummer, S
 | ML3 | [x] 2026-12-21 Widget, Login, Profil, Speichern je Benutzer |
 | ML4 | [x] 2026-12-21 Rahmen übersetzen: Menü, Buttons, Login, Profil · Kataloge `de` + `en` |
 | ML5 | [x] 2026-12-21 `lang` und `translate="no"` |
-| ML6 | [ ] Übrige CRM-Masken |
+| ML6 | [~] Übrige CRM-Masken · Block Kontakte 2026-12-21 |
 | ML7 | [ ] Dokumentsprache: Instanz, Kontakt, Beleg |
 | ML8 | [ ] Kundenbeleg, PDF und Begleitmail in Dokumentsprache |
 | ML9 | [ ] Guard + Akademie-Hinweis + Closeout |
@@ -124,9 +124,9 @@ Poedit Pro und die Seitenübersetzung von Chrome, Edge und Safari gehören nicht
 
 | Ort | Stand |
 |-----|--------|
-| Oberfläche | Rahmen, Login und Kontoseiten setzen `html lang` auf die Oberflächensprache. Übrige Masken bleiben deutsch bis ML6 |
+| Oberfläche | Rahmen, Login, Kontoseiten und der Block Kontakte folgen der Oberflächensprache. Die übrigen Masken bleiben deutsch bis zu den weiteren ML6-Blöcken |
 | Sprachwahl | Widget in der Leiste, auf der Login-Seite und unter Mein Profil. Speichern mit CSRF, danach Seite neu laden. `dg_contacts` ohne Dokumentsprache |
-| Kataloge CRM | `locales/de/` und `locales/en/`, Rahmen in `frame.json`. Menü, Login, Profil und Dashboard-Kacheln folgen der Oberflächensprache. Übrige Masken bleiben deutsch bis ML6 |
+| Kataloge CRM | `locales/de/` und `locales/en/`, Rahmen in `frame.json`, Kontakte in `contacts.json`. Menü, Login, Profil, Dashboard-Kacheln und Kontaktmasken folgen der Oberflächensprache |
 | Profil | `views/modules/profile.php` mit Sprachwahl |
 | Belegdruck | `views/print/voucher-document.php`, feste deutsche Texte in `VoucherDocumentPrintService` |
 | Briefpapier | `LetterheadRenderer` mit `lang="de"` |
@@ -320,6 +320,20 @@ Maskentitel wie „Kontakt bearbeiten“ und die Felder der Fachmasken bleiben d
 | Öffentliche Website, Kiosk, Wartung | bleiben deutsch. Diese Seiten folgen nicht der CRM-Oberflächensprache. |
 
 ---
+
+## ML6 · Kontakte (2026-12-21)
+
+Erster Block der übrigen Masken. Selftest: `php bin/mehrsprachigkeit-ml6-selftest.php`. ML6 bleibt offen, bis die weiteren Blöcke folgen.
+
+| Ort | Wirkung |
+|-----|---------|
+| Liste, Formular, Detail, Import-Prüflisten | Feste Wörter, Hinweise und Maskentitel lesen `locales/{sprache}/contacts.json`. |
+| Mitarbeiterdaten, Unterschrift, Akte, Zugang, Vertrag erzeugen | Beschriftungen folgen der Oberflächensprache. Gespeicherte Anredewerte bleiben `Herr`, `Frau`, `Divers`, `Firma`, `Team`. |
+| Rückmeldungen | Feste Kontakthinweise und bekannte Fachmeldungen folgen der Oberflächensprache. Unbekannter Wortlaut bleibt deutsch. |
+| Geschützt | Name, Steuernummer, IBAN und Datum bleiben Werte. Anzeige weiter `TT.MM.JJJJ`. |
+| Offen in ML6 | Dienstleistungen / Auftrag, Warenwirtschaft, Buchhaltung, Registerkasse, HR / Zeit / Lohn, Kommunikation, Website, Einstellungen, Öffentlich, KDV / Import, Kichel, Skripte. |
+
+Arbeitsvertrag, Abmahnung und Kündigung bleiben als Dokument deutsch. Die Dokumentsprache folgt in ML7 und ML8.
 
 ## Abnahme (Mensch)
 

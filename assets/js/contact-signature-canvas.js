@@ -96,7 +96,7 @@
     form.addEventListener('submit', function (evt) {
       if (!hasStroke) {
         evt.preventDefault();
-        window.alert('Bitte zuerst eine Unterschrift zeichnen.');
+        window.alert(form.getAttribute('data-draw-first') || 'Bitte zuerst eine Unterschrift zeichnen.');
         return;
       }
       hidden.value = canvas.toDataURL('image/png');
