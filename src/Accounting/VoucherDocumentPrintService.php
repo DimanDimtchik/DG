@@ -299,8 +299,8 @@ final class VoucherDocumentPrintService
         $place = trim((string) ($company['city'] ?? ''));
         $dateRaw = trim((string) ($voucher['voucher_date'] ?? ''));
         $dateLabel = $dateRaw !== ''
-            ? date('d.m.Y', strtotime($dateRaw) ?: time())
-            : date('d.m.Y');
+            ? DateDisplay::formatDateDeLabel($dateRaw)
+            : DateDisplay::formatDateDe(date('Y-m-d'));
 
         $client = trim((string) ($voucher['supplier_name'] ?? ''));
         if ($client === '') {
@@ -355,7 +355,7 @@ final class VoucherDocumentPrintService
             }
         }
         $createdAtLabel = $createdAt !== ''
-            ? date('d.m.Y H:i', strtotime($createdAt) ?: time())
+            ? DateDisplay::formatDateTimeDe($createdAt)
             : '';
 
         $acceptance = self::parseAcceptanceMeta($voucher);
@@ -445,7 +445,7 @@ final class VoucherDocumentPrintService
         return [
             'channel' => $channel,
             'channel_label' => $channel === 'mail' ? 'E-Mail' : ($channel === 'manual' ? 'manuelle Erfassung' : $channel),
-            'at_label' => $at !== '' ? date('d.m.Y H:i', strtotime($at) ?: time()) : '',
+            'at_label' => $at !== '' ? DateDisplay::formatDateTimeDe($at) : '',
             'by_label' => $by,
             'link_url' => $mailId > 0 ? '/app?page=post&mail_id=' . $mailId : '',
             'link_label' => $mailId > 0 ? 'Zur Annahme-E-Mail' : '',
@@ -482,7 +482,7 @@ final class VoucherDocumentPrintService
             return '';
         }
         $formatted = $validUntilYmd !== ''
-            ? date('d.m.Y', strtotime($validUntilYmd) ?: time())
+            ? DateDisplay::formatDateDeLabel($validUntilYmd)
             : '—';
 
         $text = str_replace('{valid_until}', $formatted, $text);

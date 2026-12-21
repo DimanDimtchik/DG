@@ -117,7 +117,7 @@ CrmAppScreen::make(
                   </td>
                   <td><?= View::escape(number_format((float) ($row['face_value_gross'] ?? $row['amount'] ?? 0), 2, ',', '.')) ?> €</td>
                   <td><?= View::escape(number_format((float) ($row['remaining_gross'] ?? $row['remaining'] ?? 0), 2, ',', '.')) ?> €</td>
-                  <td><?= View::escape((string) ($row['valid_until'] ?? '—')) ?></td>
+                  <td><?= View::escape(View::formatDateDeLabel((string) ($row['valid_until'] ?? ''))) ?></td>
                   <td class="dg-table__actions">
                     <div class="dg-table__actions-group">
                       <a class="dg-button dg-button--small" href="/app?page=gutscheine-form&amp;action=view&amp;id=<?= $gid ?>">Anzeigen</a>

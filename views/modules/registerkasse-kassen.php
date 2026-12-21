@@ -129,7 +129,7 @@ $typeLabels = CashRegisterRepository::typeLabels();
                   <?php if ($session !== null) : ?>
                     <span class="dg-badge dg-badge--ok">Offen</span>
                     <small class="dg-field-hint">
-                      <?= View::escape((string) ($session['business_date'] ?? '')) ?>
+                      <?= View::escape(View::formatDateDeLabel((string) ($session['business_date'] ?? ''))) ?>
                       · <?= View::escape(number_format((float) ($session['opening_balance'] ?? 0), 2, ',', '.')) ?> €
                     </small>
                   <?php else : ?>

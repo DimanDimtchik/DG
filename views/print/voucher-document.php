@@ -107,11 +107,11 @@ $customerLines = is_array($customerBox['lines'] ?? null) ? $customerBox['lines']
 <p class="vd-doc-title"<?= !empty($forEmail) ? ' style="font-size:20px;font-weight:700;margin:0 0 8px;"' : '' ?>><?= View::escape($kindLabel) ?></p>
 <p class="vd-doc-meta"<?= !empty($forEmail) ? ' style="color:#5c6678;font-size:12px;margin:0 0 16px;"' : '' ?>>
   <?php if ($number !== '') : ?>Nr. <?= View::escape($number) ?> · <?php endif; ?>
-  <?php if ($date !== '') : ?>Datum <?= View::escape(date('d.m.Y', strtotime($date) ?: time())) ?><?php endif; ?>
+  <?php if ($date !== '') : ?>Datum <?= View::escape(View::formatDateDeLabel($date)) ?><?php endif; ?>
   <?php if ($isOffer && $validUntilRaw !== '') : ?>
-    · gültig bis <?= View::escape(date('d.m.Y', strtotime($validUntilRaw) ?: time())) ?>
+    · gültig bis <?= View::escape(View::formatDateDeLabel($validUntilRaw)) ?>
   <?php elseif ($delivery !== '' && $delivery !== $date && !$isOffer) : ?>
-    · Lieferdatum <?= View::escape(date('d.m.Y', strtotime($delivery) ?: time())) ?>
+    · Lieferdatum <?= View::escape(View::formatDateDeLabel($delivery)) ?>
   <?php endif; ?>
   <?php if (!$customerFacing && (string) ($documentStatusLabel ?? '') !== '') : ?>
     · Status <?= View::escape((string) $documentStatusLabel) ?>
@@ -148,7 +148,7 @@ $customerLines = is_array($customerBox['lines'] ?? null) ? $customerBox['lines']
             <td><?= View::escape((string) ($doc['document_label'] ?? '')) ?><?= !empty($doc['is_current']) ? ' (dieses Dokument)' : '' ?></td>
             <td><?= View::escape((string) ($doc['document_status_label'] ?? '—')) ?></td>
             <td><?= View::escape((string) ($doc['invoice_number'] ?? '')) ?></td>
-            <td><?= View::escape((string) ($doc['voucher_date'] ?? '')) ?></td>
+            <td><?= View::escape(View::formatDateDeLabel((string) ($doc['voucher_date'] ?? ''))) ?></td>
             <td class="num"><?= View::escape((string) ($doc['gross_display'] ?? '')) ?> €</td>
           </tr>
         <?php endforeach; ?>
@@ -288,7 +288,7 @@ $customerLines = is_array($customerBox['lines'] ?? null) ? $customerBox['lines']
             Abzgl. Anzahlung
             <?= View::escape((string) (($partial['invoice_number'] ?? '') !== '' ? $partial['invoice_number'] : ('#' . (int) ($partial['id'] ?? 0)))) ?>
             <?php if (($partial['voucher_date'] ?? '') !== '') : ?>
-              (<?= View::escape((string) $partial['voucher_date']) ?>)
+              (<?= View::escape(View::formatDateDeLabel((string) $partial['voucher_date'])) ?>)
             <?php endif; ?>
           </td>
           <td class="num">− <?= View::escape((string) ($partial['gross_display'] ?? '')) ?> €</td>

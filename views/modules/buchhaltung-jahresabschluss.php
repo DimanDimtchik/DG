@@ -210,7 +210,7 @@ $baseUrl = '/app?page=buchhaltung-jahresabschluss';
                 <td>
                   <span class="dg-badge <?= $r['status'] === 'closed' ? 'dg-badge--muted' : 'dg-badge--ok' ?>"><?= $r['status'] === 'closed' ? 'abgeschlossen' : 'offen' ?></span>
                 </td>
-                <td><?= $r['closed_at'] !== null ? View::escape(date('d.m.Y H:i', strtotime((string) $r['closed_at']))) : '—' ?></td>
+                <td><?= View::escape(View::formatDateTimeDeLabel($r['closed_at'] !== null ? (string) $r['closed_at'] : '')) ?></td>
               </tr>
             <?php endforeach; ?>
           </tbody>

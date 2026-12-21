@@ -25,11 +25,7 @@ $statusLabels = FixedAssetRepository::statusOptions();
 $methodLabels = FixedAssetRepository::methodOptions();
 $fmtMoney = static fn (float $v): string => number_format($v, 2, ',', '.') . ' €';
 $fmtDate = static function (string $iso): string {
-    if (preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $iso, $m) !== 1) {
-        return $iso !== '' ? $iso : '—';
-    }
-
-    return $m[3] . '.' . $m[2] . '.' . $m[1];
+    return View::formatDateDeLabel($iso);
 };
 $currentYear = (int) date('Y');
 $yearOptions = range($currentYear, $currentYear - 15);

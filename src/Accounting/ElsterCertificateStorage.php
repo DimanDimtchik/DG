@@ -197,9 +197,11 @@ final class ElsterCertificateStorage
         }
 
         if (!$hasUpload && !$removeFile && $manualExpiry !== '') {
-            if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $manualExpiry)) {
-                throw new InvalidArgumentException('Ablaufdatum bitte als JJJJ-MM-TT angeben.');
+            $parsedExpiry = DateDisplay::parseDateDe($manualExpiry);
+            if ($parsedExpiry === null) {
+                throw new InvalidArgumentException('Ablaufdatum bitte als TT.MM.JJJJ angeben.');
             }
+            $manualExpiry = $parsedExpiry;
             $oldExpiry = (string) ($current['certificate_expires_at'] ?? '');
             $current['certificate_expires_at'] = $manualExpiry;
             if ($oldExpiry !== $manualExpiry) {

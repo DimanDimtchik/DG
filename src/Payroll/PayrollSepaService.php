@@ -561,9 +561,11 @@ final class PayrollSepaService
         if ($requested === null || $requested === '') {
             return $default;
         }
-        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $requested)) {
-            throw new InvalidArgumentException('Ausführungsdatum ungültig.');
+        $parsed = DateDisplay::parseDateDe($requested);
+        if ($parsed === null) {
+            throw new InvalidArgumentException('Ausführungsdatum bitte als TT.MM.JJJJ eingeben.');
         }
+        $requested = $parsed;
         $today = (new DateTimeImmutable('today'))->format('Y-m-d');
         if ($requested < $today) {
             throw new InvalidArgumentException('Ausführungsdatum darf nicht in der Vergangenheit liegen.');

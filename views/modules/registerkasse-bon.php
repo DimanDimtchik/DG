@@ -146,7 +146,7 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
       <dt>Sitzung</dt>
       <dd><?= View::escape((string) ((int) ($receipt['session_id'] ?? 0) ?: '—')) ?></dd>
       <dt>Gestartet</dt>
-      <dd><?= View::escape((string) ($receipt['started_at'] ?? '—')) ?></dd>
+      <dd><?= View::escape(View::formatDateTimeDeLabel((string) ($receipt['started_at'] ?? ''))) ?></dd>
       <dt>Brutto / Netto</dt>
       <dd>
         <?= View::escape(number_format($totalGross, 2, ',', '.')) ?> €

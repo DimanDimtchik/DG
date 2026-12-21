@@ -266,7 +266,7 @@ $bankSummary = $filledBanks > 0
         <?php foreach ($companyHistory as $h) : ?>
           <?php
             $vf = (string) ($h['valid_from'] ?? '');
-            $vfLabel = $vf !== '' ? date('d.m.Y', strtotime($vf)) : '—';
+            $vfLabel = View::formatDateDeLabel($vf);
           ?>
           <li class="dg-mb-2">
             <strong><?= View::escape($vfLabel) ?></strong>
@@ -533,18 +533,15 @@ $bankSummary = $filledBanks > 0
       <div class="dg-form-grid">
         <label class="dg-field">
           <span>Gültig von</span>
-          <input type="date" name="tax_special_cases[kleinunternehmer][valid_from]"
-            value="<?= View::escape((string) ($ku['valid_from'] ?? '')) ?>">
+          <?= View::dateInputDe('tax_special_cases[kleinunternehmer][valid_from]', (string) ($ku['valid_from'] ?? '')) ?>
         </label>
         <label class="dg-field">
           <span>Gültig bis (geplant)</span>
-          <input type="date" name="tax_special_cases[kleinunternehmer][valid_to]"
-            value="<?= View::escape((string) ($ku['valid_to'] ?? '')) ?>">
+          <?= View::dateInputDe('tax_special_cases[kleinunternehmer][valid_to]', (string) ($ku['valid_to'] ?? '')) ?>
         </label>
         <label class="dg-field">
           <span>Vorzeitiger Abbruch ab</span>
-          <input type="date" name="tax_special_cases[kleinunternehmer][ended_early_at]"
-            value="<?= View::escape((string) ($ku['ended_early_at'] ?? '')) ?>">
+          <?= View::dateInputDe('tax_special_cases[kleinunternehmer][ended_early_at]', (string) ($ku['ended_early_at'] ?? '')) ?>
         </label>
       </div>
       <label class="dg-field dg-field--wide">
@@ -915,7 +912,7 @@ $vatMethod = (string) ($vatCurrent['method'] ?? VatTaxationSettings::METHOD_SOLL
       </label>
       <label class="dg-field">
         <span>Dokumentdatum</span>
-        <input type="date" name="proof[document_date]">
+        <?= View::dateInputDe('proof[document_date]', '') ?>
       </label>
       <label class="dg-field">
         <span>Aktenzeichen</span>
@@ -939,7 +936,7 @@ $vatMethod = (string) ($vatCurrent['method'] ?? VatTaxationSettings::METHOD_SOLL
     Aktuell:
     <strong><?= $vatMethod === VatTaxationSettings::METHOD_IST ? 'Ist-Versteuerung' : 'Soll-Versteuerung' ?></strong>
     <?php if (!empty($vatCurrent['valid_from']) && (int) ($vatCurrent['id'] ?? 0) > 0) : ?>
-      ab <?= View::escape((string) $vatCurrent['valid_from']) ?>
+      ab <?= View::escape(View::formatDateDeLabel((string) $vatCurrent['valid_from'])) ?>
     <?php endif; ?>
     <?php if (!empty($vatCurrent['has_bescheid'])) : ?>
       · Bescheid hinterlegt
@@ -958,11 +955,11 @@ $vatMethod = (string) ($vatCurrent['method'] ?? VatTaxationSettings::METHOD_SOLL
       </label>
       <label class="dg-field">
         <span>Gültig ab</span>
-        <input type="date" name="vat_taxation[valid_from]" required value="<?= View::escape(date('Y-m-d')) ?>">
+        <?= View::dateInputDe('vat_taxation[valid_from]', date('Y-m-d'), ['required' => true]) ?>
       </label>
       <label class="dg-field">
         <span>Bescheiddatum</span>
-        <input type="date" name="vat_taxation[bescheid_date]" value="">
+        <?= View::dateInputDe('vat_taxation[bescheid_date]', '') ?>
       </label>
       <label class="dg-field">
         <span>Aktenzeichen</span>
@@ -1002,9 +999,9 @@ $vatMethod = (string) ($vatCurrent['method'] ?? VatTaxationSettings::METHOD_SOLL
         <tbody>
           <?php foreach ($vatHistory as $vr) : ?>
             <tr>
-              <td><?= View::escape((string) ($vr['valid_from'] ?? '')) ?></td>
+              <td><?= View::escape(View::formatDateDeLabel((string) ($vr['valid_from'] ?? ''))) ?></td>
               <td><?= ((string) ($vr['method'] ?? '') === VatTaxationSettings::METHOD_IST) ? 'Ist' : 'Soll' ?></td>
-              <td><?= View::escape((string) ($vr['bescheid_date'] ?? '')) ?: '—' ?></td>
+              <td><?= View::escape(View::formatDateDeLabel((string) ($vr['bescheid_date'] ?? ''))) ?></td>
               <td><?= View::escape((string) ($vr['aktenzeichen'] ?? '')) ?: '—' ?></td>
               <td><?= !empty($vr['superseded_at']) ? 'ersetzt' : 'aktiv' ?></td>
               <td class="dg-table__actions">

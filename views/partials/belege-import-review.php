@@ -140,9 +140,7 @@ $filterBase = '/app?page=buchhaltung-belege#dg-belege-import-review';
                   $label = 'Entwurf #' . $id;
               }
               $dateRaw = (string) ($row['voucher_date'] ?? '');
-              $dateLabel = $dateRaw !== '' && strtotime($dateRaw) !== false
-                  ? date('d.m.Y', strtotime($dateRaw))
-                  : '—';
+              $dateLabel = View::formatDateDeLabel($dateRaw);
               $gapLabels = is_array($row['gap_labels'] ?? null) ? $row['gap_labels'] : [];
               $editUrl = (string) ($row['edit_url'] ?? ('/app?page=buchhaltung-beleg-form&action=edit&id=' . $id));
               $reviewStatus = VoucherImportReviewService::sanitizeStatusFilter((string) ($row['review_status'] ?? VoucherImportReviewService::STATUS_OPEN));

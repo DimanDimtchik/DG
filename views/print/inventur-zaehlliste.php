@@ -13,8 +13,8 @@ $fmtQty = static function (float $v): string {
     return rtrim(rtrim(number_format($v, 3, ',', '.'), '0'), ',');
 };
 $dateLabel = $inventory_date !== ''
-    ? date('d.m.Y', strtotime($inventory_date) ?: time())
-    : date('d.m.Y');
+    ? View::formatDateDeLabel($inventory_date)
+    : View::formatDateDeLabel(date('Y-m-d'));
 ?>
 <style>
   .inv-meta { margin: 0 0 5mm; font-size: 9.5pt; color: #1c2330; }

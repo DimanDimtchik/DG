@@ -73,7 +73,7 @@ $unabsorbedPayments = ((int) ($voucherId ?? 0) > 0)
                 <?php endif; ?>
               </td>
               <td><?= View::escape((string) ($doc['invoice_number'] ?? '—')) ?></td>
-              <td><?= View::escape((string) ($doc['voucher_date'] ?? '')) ?></td>
+              <td><?= View::escape(View::formatDateDeLabel((string) ($doc['voucher_date'] ?? ''))) ?></td>
               <td class="dg-table__num"><?= View::escape((string) ($doc['gross_display'] ?? '0,00')) ?> €</td>
               <td>
                 <?php if (empty($doc['is_current'])) : ?>
@@ -138,7 +138,7 @@ $unabsorbedPayments = ((int) ($voucherId ?? 0) > 0)
             <tbody>
               <?php foreach ($unabsorbedPayments as $cp) : ?>
                 <tr>
-                  <td><?= View::escape((string) ($cp['payment_date'] ?? '')) ?></td>
+                  <td><?= View::escape(View::formatDateDeLabel((string) ($cp['payment_date'] ?? ''))) ?></td>
                   <td><?= View::escape((string) ($cp['payment_method_label'] ?? $cp['payment_method'] ?? '')) ?></td>
                   <td class="dg-table__num"><?= View::escape(VoucherRepository::formatMoney(VoucherRepository::parseMoney($cp['amount'] ?? 0))) ?> €</td>
                   <td><?= View::escape((string) ($cp['chain_document_label'] ?? '')) ?></td>
@@ -174,7 +174,7 @@ $unabsorbedPayments = ((int) ($voucherId ?? 0) > 0)
                   <?= View::escape((string) ($partial['invoice_number'] !== '' ? $partial['invoice_number'] : ('#' . (int) ($partial['id'] ?? 0)))) ?>
                 </a>
               </td>
-              <td><?= View::escape((string) ($partial['voucher_date'] ?? '')) ?></td>
+              <td><?= View::escape(View::formatDateDeLabel((string) ($partial['voucher_date'] ?? ''))) ?></td>
               <td class="dg-table__num">− <?= View::escape((string) ($partial['gross_display'] ?? '')) ?> €</td>
             </tr>
           <?php endforeach; ?>

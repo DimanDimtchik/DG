@@ -11,7 +11,7 @@
   <tbody>
     <?php foreach ($entries as $entry) : ?>
       <tr>
-        <td><?= View::escape((string) ($entry['entry_date'] ?? '')) ?></td>
+        <td><?= View::escape(View::formatDateDeLabel((string) ($entry['entry_date'] ?? ''))) ?></td>
         <td><?= View::escape((string) ($entry['side_label'] ?? '')) ?></td>
         <td><?= View::escape((string) ($entry['description'] ?? '')) ?></td>
         <td class="num"><?= View::escape((string) ($entry['amount_display'] ?? '')) ?></td>

@@ -48,7 +48,7 @@ $backHref = '/app?page=registerkasse-kassen';
   <?php if ($openSession !== null) : ?>
     <div class="dg-flash dg-flash--info">
       Diese Kasse hat bereits eine offene Sitzung
-      (Geschäftstag <?= View::escape((string) ($openSession['business_date'] ?? '')) ?>,
+      (Geschäftstag <?= View::escape(View::formatDateDeLabel((string) ($openSession['business_date'] ?? ''))) ?>,
       Anfang <?= View::escape(number_format((float) ($openSession['opening_balance'] ?? 0), 2, ',', '.')) ?> €).
       <a class="dg-button dg-button--small" href="/app?page=registerkasse-sitzung-schliessen&amp;register_id=<?= (int) $registerId ?>">Schließen</a>
     </div>
@@ -123,9 +123,10 @@ $backHref = '/app?page=registerkasse-kassen';
 
       <label class="dg-field">
         <span>Geschäftstag *</span>
-        <input type="date" name="business_date" required
-               value="<?= View::escape($businessDate) ?>"
-               <?= $disabled ? ' disabled' : '' ?>>
+        <?= View::dateInputDe('business_date', (string) $businessDate, [
+            'required' => true,
+            'disabled' => $disabled,
+        ]) ?>
       </label>
 
       <label class="dg-field dg-field--full">

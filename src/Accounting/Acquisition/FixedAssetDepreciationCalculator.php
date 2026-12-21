@@ -326,18 +326,16 @@ final class FixedAssetDepreciationCalculator
 
     private static function requireDate(string $raw): string
     {
-        $raw = trim($raw);
-        if ($raw === '' || !preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $raw, $m)) {
-            throw new InvalidArgumentException('Anschaffungsdatum muss als JJJJ-MM-TT angegeben werden.');
+        $parsed = DateDisplay::parseDateDe(trim($raw));
+        if ($parsed === null) {
+            throw new InvalidArgumentException('Anschaffungsdatum bitte als TT.MM.JJJJ eingeben.');
         }
-        $y = (int) $m[1];
-        $mo = (int) $m[2];
-        $d = (int) $m[3];
-        if (!checkdate($mo, $d, $y) || $y < 1900 || $y > 2100) {
+        $year = (int) substr($parsed, 0, 4);
+        if ($year < 1900 || $year > 2100) {
             throw new InvalidArgumentException('Anschaffungsdatum ist ungültig.');
         }
 
-        return $raw;
+        return $parsed;
     }
 
     private static function money(float $value): float

@@ -43,7 +43,8 @@
       btn.setAttribute('role', 'option');
       var meta = [];
       if (item.voucher_date) {
-        meta.push(item.voucher_date);
+        var voucherDateLabel = window.dgDateDe ? window.dgDateDe.formatValue(item.voucher_date) : '';
+        meta.push(voucherDateLabel || item.voucher_date);
       }
       if (item.open_amount_display) {
         meta.push(item.open_amount_display + ' € offen');

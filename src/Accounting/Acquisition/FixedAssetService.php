@@ -743,18 +743,16 @@ final class FixedAssetService
 
     private static function requireDate(mixed $value, string $label): string
     {
-        $raw = trim((string) ($value ?? ''));
-        if ($raw === '' || !preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $raw, $m)) {
-            throw new InvalidArgumentException($label . ' muss als JJJJ-MM-TT angegeben werden.');
+        $parsed = DateDisplay::parseDateDe(trim((string) ($value ?? '')));
+        if ($parsed === null) {
+            throw new InvalidArgumentException($label . ' bitte als TT.MM.JJJJ eingeben.');
         }
-        $y = (int) $m[1];
-        $mo = (int) $m[2];
-        $d = (int) $m[3];
-        if (!checkdate($mo, $d, $y) || $y < 1900 || $y > 2100) {
+        $year = (int) substr($parsed, 0, 4);
+        if ($year < 1900 || $year > 2100) {
             throw new InvalidArgumentException($label . ' ist ungültig.');
         }
 
-        return $raw;
+        return $parsed;
     }
 
     private static function requireAccountString(mixed $value, string $label): string

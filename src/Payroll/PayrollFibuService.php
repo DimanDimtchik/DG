@@ -449,6 +449,11 @@ final class PayrollFibuService
         $date = $postingDate !== null && $postingDate !== ''
             ? $postingDate
             : (string) $payload['posting_date'];
+        $parsedPostingDate = DateDisplay::parseDateDe($date);
+        if ($parsedPostingDate === null) {
+            throw new InvalidArgumentException('Buchungsdatum bitte als TT.MM.JJJJ eingeben.');
+        }
+        $date = $parsedPostingDate;
         self::assertPostingDateAllowed(
             $date,
             (int) $run['period_year'],
@@ -634,9 +639,11 @@ final class PayrollFibuService
 
     private static function assertPostingDateAllowed(string $date, int $periodYear, int $periodMonth): void
     {
-        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
-            throw new InvalidArgumentException('Buchungsdatum ungültig.');
+        $parsed = DateDisplay::parseDateDe($date);
+        if ($parsed === null) {
+            throw new InvalidArgumentException('Buchungsdatum bitte als TT.MM.JJJJ eingeben.');
         }
+        $date = $parsed;
         $y = (int) substr($date, 0, 4);
         $m = (int) substr($date, 5, 2);
         $nextY = $periodMonth === 12 ? $periodYear + 1 : $periodYear;

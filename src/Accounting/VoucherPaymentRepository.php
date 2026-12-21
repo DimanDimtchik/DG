@@ -177,9 +177,11 @@ final class VoucherPaymentRepository
         if ($amount <= 0.0) {
             throw new InvalidArgumentException('Zahlungsbetrag muss größer als 0 sein.');
         }
-        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $paymentDate)) {
-            throw new InvalidArgumentException('Ungültiges Zahlungsdatum.');
+        $parsedPaymentDate = DateDisplay::parseDateDe($paymentDate);
+        if ($parsedPaymentDate === null) {
+            throw new InvalidArgumentException('Zahlungsdatum bitte als TT.MM.JJJJ eingeben.');
         }
+        $paymentDate = $parsedPaymentDate;
 
         MigrationRunner::runPending();
         $voucher = VoucherRepository::findById($voucherId);

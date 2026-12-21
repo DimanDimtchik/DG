@@ -21,6 +21,44 @@ final class DateDisplay
     private static ?string $displayTimezone = null;
 
     /**
+     * Sichtbare FiBu-Felder. Nach der Rückwandlung steht dort ISO.
+     * Unklare Eingaben bleiben unverändert und werden beim Speichern abgelehnt.
+     *
+     * @var list<string>
+     */
+    private const SUBMITTED_DATE_FIELDS = [
+        'voucher_date',
+        'delivery_date',
+        'paid_at',
+        'payment_new_date',
+        'payment_date',
+        'payment_due_date',
+        'expiry_date',
+        'date_from',
+        'date_to',
+        'closing_date',
+        'close_date',
+        'entry_date',
+        'batch_date',
+        'acquisition_date',
+        'disposal_date',
+        'valid_until',
+        'valid_from',
+        'valid_to',
+        'ended_early_at',
+        'document_date',
+        'bescheid_date',
+        'elster_certificate_expires_at',
+        'posting_date',
+        'exec_date',
+        'business_date',
+        'date_acquisition',
+        'date_commissioning',
+        'date_tss_commissioning',
+        'date_decommissioning',
+    ];
+
+    /**
      * Spätere Einstellung der Anzeige-Zeitzone. Null setzt den Standard zurück.
      * Gilt nur für Zeitstempel, nicht für den Kalendertag.
      */
@@ -105,6 +143,65 @@ final class DateDisplay
         $datePart = self::splitDateAndTime($raw)['date'];
 
         return self::parseDatePart($datePart);
+    }
+
+    /**
+     * Formularwert als TT.MM.JJJJ. Unlesbares bleibt stehen, damit die Korrektur sichtbar ist.
+     */
+    public static function inputValue(?string $value): string
+    {
+        $raw = trim((string) $value);
+        if ($raw === '') {
+            return '';
+        }
+
+        $formatted = self::formatDateDe($raw);
+
+        return $formatted !== '' ? $formatted : $raw;
+    }
+
+    /**
+     * Kalendertag oder Strich, wenn leer bzw. unlesbar.
+     */
+    public static function formatDateDeLabel(?string $value): string
+    {
+        $formatted = self::formatDateDe($value);
+
+        return $formatted !== '' ? $formatted : '—';
+    }
+
+    /**
+     * Zeitstempel oder Strich, wenn leer bzw. unlesbar.
+     */
+    public static function formatDateTimeDeLabel(?string $value): string
+    {
+        $formatted = self::formatDateTimeDe($value);
+
+        return $formatted !== '' ? $formatted : '—';
+    }
+
+    /**
+     * Wandelt bekannte Datumsfelder in GET und POST nach ISO.
+     * ISO bleibt ISO. Schrägstrich und andere unklare Formen bleiben stehen.
+     *
+     * @param array<string, mixed> $bag
+     */
+    public static function normalizeSubmittedDates(array &$bag): void
+    {
+        foreach ($bag as $key => &$value) {
+            if (is_array($value)) {
+                self::normalizeSubmittedDates($value);
+                continue;
+            }
+            if (!is_string($key) || !is_string($value) || !in_array($key, self::SUBMITTED_DATE_FIELDS, true)) {
+                continue;
+            }
+            $parsed = self::parseDateDe($value);
+            if ($parsed !== null) {
+                $value = $parsed;
+            }
+        }
+        unset($value);
     }
 
     /**

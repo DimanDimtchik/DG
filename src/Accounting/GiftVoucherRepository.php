@@ -275,9 +275,11 @@ final class GiftVoucherRepository
         if ($validUntil === '') {
             $validUntil = GiftVoucherLegal::defaultValidUntil();
         }
-        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $validUntil)) {
-            throw new InvalidArgumentException('Ungültiges Gültig-bis-Datum.');
+        $parsedValidUntil = DateDisplay::parseDateDe($validUntil);
+        if ($parsedValidUntil === null) {
+            throw new InvalidArgumentException('Gültig bis bitte als TT.MM.JJJJ eingeben.');
         }
+        $validUntil = $parsedValidUntil;
 
         $liability = preg_replace('/\D/', '', (string) ($input['liability_account'] ?? $settings['liability_account'])) ?? '';
         if ($liability === '') {

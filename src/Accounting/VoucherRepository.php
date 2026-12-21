@@ -356,10 +356,14 @@ final class VoucherRepository
             ? VoucherDocumentStatus::defaultForKind($documentKind)
             : '';
         $voucherDate = trim((string) ($data['voucher_date'] ?? ''));
-        if ($voucherDate === '' || strtotime($voucherDate) === false) {
+        if ($voucherDate === '') {
             $voucherDate = date('Y-m-d');
         } else {
-            $voucherDate = date('Y-m-d', strtotime($voucherDate));
+            $parsedVoucherDate = DateDisplay::parseDateDe($voucherDate);
+            if ($parsedVoucherDate === null) {
+                throw new InvalidArgumentException('Belegdatum bitte als TT.MM.JJJJ eingeben.');
+            }
+            $voucherDate = $parsedVoucherDate;
         }
 
         $supplierName = trim((string) ($data['supplier_name'] ?? ''));
@@ -774,11 +778,15 @@ final class VoucherRepository
 
         $voucherType = self::sanitizeVoucherType((string) ($data['voucher_type'] ?? 'expense'));
         $voucherDate = trim((string) ($data['voucher_date'] ?? ''));
-        if ($voucherDate === '' || strtotime($voucherDate) === false) {
+        if ($voucherDate === '') {
             throw new InvalidArgumentException('Belegdatum ist erforderlich.');
         }
-        $voucherDate = date('Y-m-d', strtotime($voucherDate));
-        $deliveryDate = self::parseOptionalDate((string) ($data['delivery_date'] ?? ''));
+        $parsedVoucherDate = DateDisplay::parseDateDe($voucherDate);
+        if ($parsedVoucherDate === null) {
+            throw new InvalidArgumentException('Belegdatum bitte als TT.MM.JJJJ eingeben.');
+        }
+        $voucherDate = $parsedVoucherDate;
+        $deliveryDate = self::parseOptionalDate((string) ($data['delivery_date'] ?? ''), 'Lieferdatum');
 
         self::assertEditableFiscalYear($voucherDate);
         if ($id !== null && $id > 0) {
@@ -868,8 +876,12 @@ final class VoucherRepository
             if ($paymentDueDate === '' && $paymentTermTiers !== []) {
                 $paymentDueDate = PaymentTermsService::dueDateFromTiers($voucherDate, $paymentTermTiers);
             }
-            if ($paymentDueDate !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $paymentDueDate)) {
-                throw new InvalidArgumentException('Ungültiges Fälligkeitsdatum.');
+            if ($paymentDueDate !== '') {
+                $parsedDue = DateDisplay::parseDateDe($paymentDueDate);
+                if ($parsedDue === null) {
+                    throw new InvalidArgumentException('Fälligkeitsdatum bitte als TT.MM.JJJJ eingeben.');
+                }
+                $paymentDueDate = $parsedDue;
             }
         }
         $parentVoucherId = self::resolveChainParentId(
@@ -1011,6 +1023,13 @@ final class VoucherRepository
         $formPaidAmount = round(max(0, self::parseMoney($data['paid_amount'] ?? 0)), 2);
         $paidAmount = $id > 0 ? VoucherPaymentRepository::totalPaid($id) : 0.0;
         $paidAt = trim((string) ($data['paid_at'] ?? ''));
+        if ($paidAt !== '') {
+            $parsedPaidAt = DateDisplay::parseDateDe($paidAt);
+            if ($parsedPaidAt === null) {
+                throw new InvalidArgumentException('Zahlungsdatum bitte als TT.MM.JJJJ eingeben.');
+            }
+            $paidAt = $parsedPaidAt;
+        }
         $recordSettlement = VoucherPaymentStatus::isSettled($paymentStatus) || $paymentStatus === VoucherPaymentStatus::BANK;
         if (!$recordSettlement && $paymentStatus === VoucherPaymentStatus::PARTIAL && $formPaidAmount > 0.0) {
             $recordSettlement = true;
@@ -2002,14 +2021,18 @@ final class VoucherRepository
      * @param string $value Eingabewert
      * @return ?string
      */
-    private static function parseOptionalDate(string $value): ?string
+    private static function parseOptionalDate(string $value, string $label = 'Datum'): ?string
     {
         $value = trim($value);
-        if ($value === '' || strtotime($value) === false) {
+        if ($value === '') {
             return null;
         }
+        $parsed = DateDisplay::parseDateDe($value);
+        if ($parsed === null) {
+            throw new InvalidArgumentException($label . ' bitte als TT.MM.JJJJ eingeben.');
+        }
 
-        return date('Y-m-d', strtotime($value));
+        return $parsed;
     }
 
         /**

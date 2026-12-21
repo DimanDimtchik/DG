@@ -105,8 +105,8 @@ final class PaymentReferenceFormula
         $date = trim((string) ($context['invoice_date'] ?? ''));
         $dateFormatted = '';
         if ($date !== '') {
-            $ts = strtotime($date);
-            $dateFormatted = $ts !== false ? date('d.m.Y', $ts) : $date;
+            $formatted = DateDisplay::formatDateDe($date);
+            $dateFormatted = $formatted !== '' ? $formatted : $date;
         }
 
         $amount = (float) ($context['amount'] ?? 0);

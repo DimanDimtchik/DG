@@ -417,7 +417,7 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
                         $hasChain = $parentId > 0 || VoucherDocumentKind::sanitize((string) ($voucher['document_kind'] ?? '')) !== '';
                       ?>
                       <tr<?= !empty($voucher['is_draft']) ? ' class="dg-buchhaltung-belege__row--draft"' : '' ?>>
-                        <td><?= View::escape(date('d.m.Y', strtotime((string) $voucher['voucher_date']))) ?></td>
+                        <td><?= View::escape(View::formatDateDeLabel((string) ($voucher['voucher_date'] ?? ''))) ?></td>
                         <td>
                           <?= View::escape((string) ($voucher['type_label'] ?? '')) ?>
                           <?php if (!empty($voucher['is_draft'])) : ?>

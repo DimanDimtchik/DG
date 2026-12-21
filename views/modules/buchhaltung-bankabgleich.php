@@ -96,7 +96,7 @@ $csrf = Csrf::token();
         <tbody>
           <?php foreach ($ghosts as $tx) : ?>
             <tr>
-              <td><?= View::escape((string) ($tx['transaction_date'] ?? '')) ?></td>
+              <td><?= View::escape(View::formatDateDeLabel((string) ($tx['transaction_date'] ?? ''))) ?></td>
               <td><?= View::escape((string) ($tx['reference_text'] ?? '')) ?></td>
               <td><?= View::escape((string) ($tx['counterparty_name'] ?? '')) ?></td>
               <td class="dg-table__num"><?= View::escape((string) ($tx['amount_display'] ?? '')) ?></td>
@@ -150,7 +150,7 @@ $csrf = Csrf::token();
           <tbody>
             <?php foreach ($open as $tx) : ?>
               <tr>
-                <td><?= View::escape((string) ($tx['transaction_date'] ?? '')) ?></td>
+                <td><?= View::escape(View::formatDateDeLabel((string) ($tx['transaction_date'] ?? ''))) ?></td>
                 <td><?= View::escape((string) ($tx['reference_text'] ?? '')) ?></td>
                 <td><?= View::escape((string) ($tx['counterparty_name'] ?? '')) ?></td>
                 <td class="dg-table__num"><?= View::escape((string) ($tx['amount_display'] ?? '')) ?></td>
@@ -213,7 +213,7 @@ $csrf = Csrf::token();
           <tbody>
             <?php foreach ($matched as $tx) : ?>
               <tr>
-                <td><?= View::escape((string) ($tx['transaction_date'] ?? '')) ?></td>
+                <td><?= View::escape(View::formatDateDeLabel((string) ($tx['transaction_date'] ?? ''))) ?></td>
                 <td class="dg-table__num"><?= View::escape((string) ($tx['amount_display'] ?? '')) ?></td>
                 <td>
                   <?php if (!empty($tx['matched_voucher_id'])) : ?>

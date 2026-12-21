@@ -362,6 +362,10 @@ final class TseSignService
             return '';
         }
 
-        return (new DateTimeImmutable('@' . $ts))->setTimezone(new DateTimeZone('Europe/Berlin'))->format('d.m.Y H:i:s');
+        $stamp = (new DateTimeImmutable('@' . $ts))
+            ->setTimezone(new DateTimeZone(DateDisplay::DEFAULT_TIMEZONE))
+            ->format('Y-m-d H:i:s');
+
+        return DateDisplay::formatDateTimeDe($stamp);
     }
 }

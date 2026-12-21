@@ -6,7 +6,7 @@
 > **Nicht** diese Serie: DATEV/EXTF-Maschinenformat · ELSTER-XML · DB-Spaltentypen · API-Payloads · Mobile-App · CRM-Mehrsprachigkeit / Sprach-Widget / Dokumentsprache.  
 > Mehrsprachigkeit inkl. Dokumentsprache: [`MEHRSPRACHIGKEIT-REST-PLAN.md`](MEHRSPRACHIGKEIT-REST-PLAN.md).
 
-Stand: **2026-12-21** — **DF0 ✅** · **DF1 ✅** · **DF2 ✅** (Helfer). Nächste ID: **DF3**. Abschnitt **Zeitzone und Sprache** festgehalten. Mehrsprachigkeit und Dokumentsprache stehen im eigenen Plan.
+Stand: **2026-12-21** — **DF0 ✅** · **DF1 ✅** · **DF2 ✅** · **DF3 ✅** (FiBu). Nächste ID: **DF4**. Abschnitt **Zeitzone und Sprache** festgehalten. Mehrsprachigkeit und Dokumentsprache stehen im eigenen Plan.
 
 ---
 
@@ -62,7 +62,7 @@ Die globale Hilfe steht in `DateDisplay` (`formatDateDe`, `formatDateTimeDe`, `p
 | DF0 | [x] 2026-12-19 Plan + TODOS-Verweis |
 | DF1 | [x] 2026-12-21 Bestand: FiBu zuerst, dann Mails/Rest (Liste roh vs. schon deutsch) |
 | DF2 | [x] 2026-12-21 Zentrale Anzeige + Parse + Selftest |
-| DF3 | [ ] FiBu: Listen, Formulare, Vorschläge, Druck/PDF |
+| DF3 | [x] 2026-12-21 FiBu: Listen, Formulare, Vorschläge, Druck/PDF |
 | DF4 | [ ] Mails: Post, Karte, Akte, Beleg-Mails, Zitat, Einstellungen |
 | DF5 | [ ] Übriges CRM (Protokolle, HR, Zeit, DMS, …) |
 | DF6 | [ ] Einstellung mit Vorschau, nur eindeutige Varianten |
@@ -239,6 +239,12 @@ Eingabe im Rest: überwiegend `type="date"` (Auftrag, Zeitplan, Kalender, Lager-
 | `parseDateTimeDe` | Deutsche oder ISO-Uhrzeit nach `Y-m-d H:i:s`. |
 
 Anzeige-Zeitzone andockbar über `DateDisplay::setDisplayTimezone`. Standard `Europe/Berlin`. FiBu-Schreibweise bleibt `TT.MM.JJJJ`, auch wenn Locale später andockt. Bestehende lokale Helfer zieht DF3–DF5 nach.
+
+## DF3 · FiBu (2026-12-21)
+
+FiBu-Listen, Masken, Zeitraumfilter, Registerkasse und Belegdruck zeigen `TT.MM.JJJJ` bzw. `TT.MM.JJJJ HH:MM`. Sichtbare Datumsfelder sind Textfelder mit Platzhalter `TT.MM.JJJJ`, nicht `type="date"`. Beim Absenden wandelt `DateDisplay::normalizeSubmittedDates` eindeutige Eingaben nach ISO. `04/03/2026` bleibt stehen und wird abgelehnt. Gespeichert bleibt ISO. DATEV- und ELSTER-Nutzdaten bleiben maschinell.
+
+Selftest: `php bin/datumsanzeige-df3-selftest.php`. Mails bleiben DF4, übrige Rohanzeigen DF5.
 
 ### Nicht in DF1–DF7
 

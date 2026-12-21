@@ -4,6 +4,7 @@ declare(strict_types=1);
 /**
  * AF6: AfA-Berechnung linear / GWG / IT-Sofort — Cent-genau, kein Ledger.
  */
+require dirname(__DIR__) . '/src/Ui/DateDisplay.php';
 require dirname(__DIR__) . '/src/Accounting/Acquisition/AfaCatalog.php';
 require dirname(__DIR__) . '/src/Accounting/Acquisition/FixedAssetRepository.php';
 require dirname(__DIR__) . '/src/Accounting/Acquisition/FixedAssetDepreciationCalculator.php';

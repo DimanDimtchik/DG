@@ -115,7 +115,7 @@ $previewRecipients = is_array($cfg['reminder_recipients_preview'] ?? null) ? $cf
         <p>
           Ablauf:
           <?php if ($expiresAt !== '') : ?>
-            <strong><?= View::escape($expiresAt) ?></strong>
+            <strong><?= View::escape(View::formatDateDeLabel($expiresAt)) ?></strong>
             <?php if ($daysLeft !== null) : ?>
               <span class="dg-badge <?= $expiryStatus === 'ok' || $expiryStatus === 'soon' ? 'dg-badge--ok' : 'dg-badge--pending' ?>">
                 <?php if ((int) $daysLeft < 0) : ?>
@@ -145,7 +145,7 @@ $previewRecipients = is_array($cfg['reminder_recipients_preview'] ?? null) ? $cf
 
     <label class="dg-field">
       <span>Ablaufdatum</span>
-      <input type="date" name="elster_certificate_expires_at" value="<?= View::escape($expiresAt) ?>">
+      <?= View::dateInputDe('elster_certificate_expires_at', $expiresAt) ?>
       <small class="dg-field-hint">Wird beim Upload aus dem Zertifikat übernommen; bei Bedarf manuell korrigieren.</small>
     </label>
 

@@ -37,10 +37,7 @@ $occasionLabels = FlyerService::occasionLabels();
         <dt>Restwert</dt><dd><?= View::escape(number_format((float) ($form['remaining_gross'] ?? $form['remaining'] ?? 0), 2, ',', '.')) ?> €</dd>
         <dt>Gültig bis</dt>
         <dd>
-          <?= View::escape((string) ($form['valid_until'] ?? '—')) ?>
-          <?php if (trim((string) ($form['valid_until'] ?? '')) !== '') : ?>
-            <span class="dg-muted">(<?= View::escape(GiftVoucherLegal::formatValidUntilDisplay((string) $form['valid_until'])) ?>)</span>
-          <?php endif; ?>
+          <?= View::escape(View::formatDateDeLabel((string) ($form['valid_until'] ?? ''))) ?>
         </dd>
         <dt>Titel</dt><dd><?= View::escape((string) ($form['title'] ?? '—')) ?></dd>
         <dt>Hinweise</dt>
@@ -88,7 +85,7 @@ $occasionLabels = FlyerService::occasionLabels();
         <?php $autoValidUntil = GiftVoucherLegal::defaultValidUntil(); ?>
         <label class="dg-field">
           <span>Gültig bis</span>
-          <input type="date" name="valid_until" value="<?= View::escape($autoValidUntil) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
+          <?= View::dateInputDe('valid_until', (string) $autoValidUntil, ['disabled' => !$dbConnected]) ?>
           <span class="dg-field-hint">Automatisch nach §§&nbsp;195, 199 BGB: drei Jahre ab Schluss des Ausstellungsjahres (heute → <?= View::escape(GiftVoucherLegal::formatValidUntilDisplay($autoValidUntil)) ?>).</span>
         </label>
         <label class="dg-field dg-field--wide">

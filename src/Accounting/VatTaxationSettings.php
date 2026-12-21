@@ -326,8 +326,6 @@ final class VatTaxationSettings
         if ($value === '') {
             return null;
         }
-        $ts = strtotime($value);
-
-        return $ts !== false ? date('Y-m-d', $ts) : null;
+        return DateDisplay::parseDateDe($value);
     }
 }

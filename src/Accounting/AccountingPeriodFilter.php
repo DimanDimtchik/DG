@@ -19,19 +19,8 @@ final class AccountingPeriodFilter
         $monthRaw = (int) ($input['month'] ?? 0);
         $month = $monthRaw >= 1 && $monthRaw <= 12 ? $monthRaw : null;
 
-        $from = trim((string) ($input['date_from'] ?? ''));
-        $to = trim((string) ($input['date_to'] ?? ''));
-
-        if ($from !== '' && strtotime($from) !== false) {
-            $from = date('Y-m-d', strtotime($from));
-        } else {
-            $from = '';
-        }
-        if ($to !== '' && strtotime($to) !== false) {
-            $to = date('Y-m-d', strtotime($to));
-        } else {
-            $to = '';
-        }
+        $from = DateDisplay::parseDateDe(trim((string) ($input['date_from'] ?? ''))) ?? '';
+        $to = DateDisplay::parseDateDe(trim((string) ($input['date_to'] ?? ''))) ?? '';
 
         if ($from !== '' && $to !== '' && $from > $to) {
             [$from, $to] = [$to, $from];
@@ -45,7 +34,7 @@ final class AccountingPeriodFilter
             if ($from === sprintf('%04d-01-01', $year) && $to === sprintf('%04d-12-31', $year)) {
                 $label = 'Jahr ' . $year;
             } else {
-                $label = date('d.m.Y', strtotime($from)) . ' – ' . date('d.m.Y', strtotime($to));
+                $label = DateDisplay::formatDateDe($from) . ' – ' . DateDisplay::formatDateDe($to);
             }
         } else {
             $from = sprintf('%04d-01-01', $year);

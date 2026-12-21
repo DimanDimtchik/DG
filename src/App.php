@@ -17,6 +17,9 @@ final class App
     public static function boot(): void
     {
         date_default_timezone_set(self::config('timezone', 'Europe/Berlin'));
+        DateDisplay::normalizeSubmittedDates($_GET);
+        DateDisplay::normalizeSubmittedDates($_POST);
+        DateDisplay::normalizeSubmittedDates($_REQUEST);
 
         if (session_status() !== PHP_SESSION_ACTIVE) {
             session_name((string) self::config('session_name', 'dg_crm_session'));

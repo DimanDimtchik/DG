@@ -17,9 +17,7 @@ $formatDate = static function (?string $value): string {
     if ($value === '') {
         return '';
     }
-    $ts = strtotime($value);
-
-    return $ts !== false ? date('d.m.Y', $ts) : $value;
+    return View::formatDateDeLabel($value);
 };
 
 $renderItem = static function (array $t) use ($openId, $csrf, $canEdit, $formatDate): void {

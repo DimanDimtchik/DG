@@ -93,7 +93,8 @@ th.num,td.num{text-align:right;white-space:nowrap}
 
         $html .= '<h1>Kassenbeleg ' . $esc($display) . '</h1>';
         $html .= '<div class="meta">';
-        $html .= 'Datum/Zeit: ' . $esc($when !== '' ? $when : '—') . '<br>';
+        $whenLabel = $when !== '' ? DateDisplay::formatDateTimeDeLabel($when) : '—';
+        $html .= 'Datum/Zeit: ' . $esc($whenLabel) . '<br>';
         $html .= 'Bonnummer: ' . $esc($display !== '' ? $display : '—') . '<br>';
         $html .= 'Typ: ' . $esc($type) . ' · Status: ' . $esc($status) . '<br>';
         if ($regLabel !== '' && $regLabel !== ' — ') {

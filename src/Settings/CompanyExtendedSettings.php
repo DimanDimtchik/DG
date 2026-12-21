@@ -1130,11 +1130,7 @@ final class CompanyExtendedSettings
     private static function sanitizeDateYmd(string $value): string
     {
         $value = trim($value);
-        if ($value === '' || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) {
-            return '';
-        }
-
-        return $value;
+        return DateDisplay::parseDateDe($value) ?? '';
     }
 
     /**
