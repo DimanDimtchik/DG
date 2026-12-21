@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.  
 > **Nicht** diese Serie: neues Artikelprodukt · parallele Tabelle `articles` · Shop-Sync · Live-Lizenz ETIM/eCl@ss · Cloud-Katalog-API · stilles Buchen · automatische Bestellung · SKR-Bestandskonten · mehrere Filiallager · PIM-Matrix · MES/SPS · Amazon-Katalog · DATEV/ELSTER ändern · Anlagenbuch neu bauen.
 
-Stand: **2026-12-21** — **AP12 ✅** (Restplan). Nächste ID: **AP13a**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
+Stand: **2026-12-21** — **AP12 ✅** (Restplan) · **AP13a ✅** Katalogsuche. Nächste ID: **AP13b**, erst nach eigenem Auftrag. Produktvorrang bleibt Cutover. AP0–AP9 bleiben im Parent und werden hier nicht neu gebaut.
 
 ---
 
@@ -87,7 +87,7 @@ Eine inaktive Gruppe erscheint weder in Suche, Filter noch Importvorschlag.
 | ID | Status |
 |----|--------|
 | AP12 | [x] 2026-12-21 Restplan + Verweis Parent und `TODOS.md` |
-| AP13a | [ ] Katalogsuche über suchbare Merkmale |
+| AP13a | [x] 2026-12-21 Katalogsuche über suchbare Merkmale |
 | AP13b | [ ] Katalogfilter über filterbare Merkmale |
 | AP14a | [ ] Schema Klassifikation, Zoll, Ursprung, Herstellernummer |
 | AP14b | [ ] Felder am Artikel, optional, Historie |
@@ -238,14 +238,14 @@ Kein Löschen eines übernommenen Laufs. Verwerfen nur, solange `status = previe
 
 Dieser Text. Kein Code. Parent und `TODOS.md` verweisen hierher. AP10 und AP11 bleiben die Eltern-Namen aus dem Parent.
 
-### AP13a — Katalogsuche
+### AP13a — Katalogsuche — **erledigt 2026-12-21**
 
 Dateien: `src/Catalog/ArticlePropertyRepository.php`, `views/settings/tab-calendar-articles.php`, `index.php` nur der Katalog-Zweig, Selftest `bin/article-properties-ap13a-selftest.php`.
 
-- Suchfeld an der Katalogliste. Treffer nach E1.
-- Nur aktive Gruppe und `is_searchable = 1`.
-- Kein Filter, keine neue Spalte.
-- Selftest: inaktive Gruppe liefert keinen Treffer über ihr Merkmal; suchbares Merkmal findet den Artikel.
+- [x] Suchfeld an der Katalogliste. Treffer nach E1.
+- [x] Nur aktive Gruppe und `is_searchable = 1`.
+- [x] Kein Filter, keine neue Spalte.
+- [x] Selftest: inaktive Gruppe liefert keinen Treffer über ihr Merkmal; suchbares Merkmal findet den Artikel.
 
 ### AP13b — Katalogfilter
 

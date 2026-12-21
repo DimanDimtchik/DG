@@ -15,7 +15,14 @@ $catalogFilter = $catalogFilter ?? 'all';
 $catalogSort = CalendarArticleCatalogSorter::normalizeColumn($catalogSort ?? '');
 $catalogSortDir = CalendarArticleCatalogSorter::normalizeDir($catalogSortDir ?? 'asc');
 $catalogKinds = CalendarArticleCatalog::kinds();
+$catalogSearchQuery = trim((string) ($catalogSearchQuery ?? ''));
+$catalogSearchNeedsQuery = !empty($catalogSearchNeedsQuery);
+$catalogSearchMatchCount = (int) ($catalogSearchMatchCount ?? count($calendarArticles));
+$catalogSearchLimit = (int) ($catalogSearchLimit ?? ArticlePropertyRepository::CATALOG_SEARCH_LIMIT);
 $catalogPreserved = $catalogFilter !== 'all' ? ['kind' => $catalogFilter] : [];
+if ($catalogSearchQuery !== '') {
+    $catalogPreserved['q'] = $catalogSearchQuery;
+}
 $catalogTableSort = CalendarArticleCatalogSorter::tableSort(
     $catalogBaseUrl,
     $catalogSort,
@@ -466,13 +473,48 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
     </div>
   </details>
 <?php else : ?>
-  <?php $catalogArticleCount = count($calendarArticles); ?>
+  <?php $catalogArticleCount = $catalogSearchNeedsQuery ? $catalogSearchMatchCount : count($calendarArticles); ?>
+  <?php
+    $catalogSearchReset = $catalogBaseUrl;
+    if ($catalogFilter !== 'all') {
+        $catalogSearchReset .= '&kind=' . rawurlencode($catalogFilter);
+    }
+    if ($catalogSort !== '') {
+        $catalogSearchReset .= '&sort=' . rawurlencode($catalogSort) . '&dir=' . rawurlencode($catalogSortDir);
+    }
+  ?>
 
   <details class="dg-collapsible-form" open id="dg-article-catalog-list">
     <summary class="dg-subsection-title dg-collapsible-form__summary">
       Katalog (<?= $catalogArticleCount ?>)
     </summary>
     <div class="dg-collapsible-form__body">
+      <form class="dg-search" method="get" action="/app">
+        <input type="hidden" name="page" value="artikel-leistungen">
+        <?php if ($catalogFilter !== 'all') : ?>
+          <input type="hidden" name="kind" value="<?= View::escape($catalogFilter) ?>">
+        <?php endif; ?>
+        <?php if ($catalogSort !== '') : ?>
+          <input type="hidden" name="sort" value="<?= View::escape($catalogSort) ?>">
+          <input type="hidden" name="dir" value="<?= View::escape($catalogSortDir) ?>">
+        <?php endif; ?>
+        <label class="dg-search__label" for="dg-article-catalog-search">Merkmal suchen</label>
+        <input
+          class="dg-search__input"
+          type="search"
+          id="dg-article-catalog-search"
+          name="q"
+          value="<?= View::escape($catalogSearchQuery) ?>"
+          placeholder="Nummer, Bezeichnung, GTIN oder Merkmal"
+        >
+        <button class="dg-button dg-button--primary" type="submit">Suchen</button>
+        <?php if ($catalogSearchQuery !== '') : ?>
+          <a class="dg-button" href="<?= View::escape($catalogSearchReset) ?>">Zurücksetzen</a>
+        <?php endif; ?>
+      </form>
+      <?php if ($catalogSearchNeedsQuery) : ?>
+        <p class="dg-flash dg-flash--warning"><?= View::escape(ArticlePropertyRepository::catalogSearchLimitMessage($catalogSearchMatchCount, $catalogSearchQuery)) ?></p>
+      <?php endif; ?>
       <nav class="dg-subtabs" aria-label="Katalogfilter">
         <?php foreach (['all' => 'Alle', 'service' => 'Leistungen', 'product' => 'Artikel'] as $kindKey => $kindLabel) : ?>
           <a
@@ -521,7 +563,15 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
           </thead>
           <tbody>
             <?php if ($calendarArticles === []) : ?>
-              <tr><td colspan="12" class="dg-muted">Noch keine Einträge angelegt.</td></tr>
+              <tr><td colspan="12" class="dg-muted"><?php
+                if ($catalogSearchNeedsQuery) {
+                    echo View::escape(ArticlePropertyRepository::catalogSearchLimitMessage($catalogSearchMatchCount, $catalogSearchQuery));
+                } elseif ($catalogSearchQuery !== '') {
+                    echo 'Keine Treffer.';
+                } else {
+                    echo 'Noch keine Einträge angelegt.';
+                }
+              ?></td></tr>
             <?php else : ?>
               <?php foreach ($calendarArticles as $article) : ?>
                 <tr>
