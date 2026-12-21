@@ -44,15 +44,15 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
   <details class="dg-notify-section" open>
     <summary class="dg-notify-section__summary">
-      <strong>Darstellung Post</strong>
-      <span class="dg-muted">Wie viele Mails pro Seite in der Postfach-Liste</span>
+      <strong><?= SettingsUiText::e('Darstellung Post') ?></strong>
+      <span class="dg-muted"><?= SettingsUiText::e('Wie viele Mails pro Seite in der Postfach-Liste') ?></span>
     </summary>
     <div class="dg-notify-section__body">
       <form class="dg-form" method="post" action="<?= View::escape(SettingsRegistry::tabUrl('postfaecher')) ?>">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <div class="dg-form-grid">
           <label class="dg-field">
-            <span>Nachrichten pro Seite</span>
+            <span><?= SettingsUiText::e('Nachrichten pro Seite') ?></span>
             <input
               type="number"
               name="messages_per_page"
@@ -66,7 +66,7 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
           </label>
         </div>
         <div class="dg-form-actions">
-          <button type="submit" name="post_ui_save" value="1" class="dg-button dg-button--primary">Darstellung speichern</button>
+          <button type="submit" name="post_ui_save" value="1" class="dg-button dg-button--primary"><?= SettingsUiText::e('Darstellung speichern') ?></button>
         </div>
       </form>
     </div>
@@ -79,7 +79,7 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
       <strong><?= $editBox ? 'Postfach bearbeiten' : 'Postfach anlegen' ?></strong>
 
-      <span class="dg-muted">Bezeichnung, Anbieter, IMAP- und SMTP-Zugangsdaten</span>
+      <span class="dg-muted"><?= SettingsUiText::e('Bezeichnung, Anbieter, IMAP- und SMTP-Zugangsdaten') ?></span>
 
     </summary>
 
@@ -89,9 +89,9 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
         <div class="dg-flash dg-flash--warning">
 
-          <strong>KAS-API nicht konfiguriert.</strong> Automatische Postfächer bei All-Inkl werden nicht angelegt, solange <code>config/kas.local.php</code> fehlt.
+          <strong><?= SettingsUiText::e('KAS-API nicht konfiguriert.') ?></strong> <?= SettingsUiText::e('Automatische Postfächer bei All-Inkl werden nicht angelegt, solange') ?> <code>config/kas.local.php</code> <?= SettingsUiText::e('fehlt.
 
-          Vorlage: <code>config/kas.local.php.example</code>
+          Vorlage:') ?> <code>config/kas.local.php.example</code>
 
         </div>
 
@@ -99,11 +99,11 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
       <p class="dg-lead">
 
-        <strong>Empfang:</strong> IMAP-Daten in den IMAP→Webhook-Dienst eintragen + Webhook-URL in der Übersicht.<br>
+        <strong><?= SettingsUiText::e('Empfang:') ?></strong> <?= SettingsUiText::e('IMAP-Daten in den IMAP→Webhook-Dienst eintragen + Webhook-URL in der Übersicht.') ?><br>
 
-        <strong>Versand:</strong> SMTP-Daten hier hinterlegen (Vorlage z.&nbsp;B. DG CRM Mailserver, Google, Outlook, Kasserver).<br>
+        <strong><?= SettingsUiText::e('Versand:') ?></strong> <?= SettingsUiText::e('SMTP-Daten hier hinterlegen (Vorlage z. B. DG CRM Mailserver, Google, Outlook, Kasserver).') ?><br>
 
-        <strong>Prüfung:</strong> Beim Speichern wird die Anmeldung am Mailserver (IMAP und SMTP) getestet. Falsche Benutzer/Passwörter werden nicht übernommen.
+        <strong><?= SettingsUiText::e('Prüfung:') ?></strong> <?= SettingsUiText::e('Beim Speichern wird die Anmeldung am Mailserver (IMAP und SMTP) getestet. Falsche Benutzer/Passwörter werden nicht übernommen.') ?>
 
       </p>
 
@@ -125,15 +125,15 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
           <label class="dg-field">
 
-            <span>Bezeichnung</span>
+            <span><?= SettingsUiText::e('Bezeichnung') ?></span>
 
-            <input name="mailbox_name" value="<?= View::escape((string) ($editBox['name'] ?? '')) ?>" placeholder="z. B. Google / Legacy Info">
+            <input name="mailbox_name" value="<?= View::escape((string) ($editBox['name'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('z. B. Google / Legacy Info') ?>">
 
           </label>
 
           <label class="dg-field">
 
-            <span>E-Mail-Adresse *</span>
+            <span><?= SettingsUiText::e('E-Mail-Adresse *') ?></span>
 
             <input type="email" name="mailbox_email" required value="<?= View::escape((string) ($editBox['email_address'] ?? '')) ?>"<?= $editBox ? ' readonly' : '' ?>>
 
@@ -141,15 +141,15 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
           <label class="dg-field">
 
-            <span>Absendername (optional)</span>
+            <span><?= SettingsUiText::e('Absendername (optional)') ?></span>
 
-            <input name="from_name" value="<?= View::escape((string) ($editBox['from_name'] ?? '')) ?>" placeholder="Anzeige beim Versand">
+            <input name="from_name" value="<?= View::escape((string) ($editBox['from_name'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('Anzeige beim Versand') ?>">
 
           </label>
 
           <label class="dg-field">
 
-            <span>Mail-Anbieter</span>
+            <span><?= SettingsUiText::e('Mail-Anbieter') ?></span>
 
             <select name="provider_preset" id="dg-provider-preset">
 
@@ -181,7 +181,7 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
             <label class="dg-field dg-field--checkbox dg-field--wide">
 
-              <span><input type="checkbox" name="provision_kas" value="1"> Stattdessen bei Kasserver per KAS-API anlegen</span>
+              <span><input type="checkbox" name="provision_kas" value="1"> <?= SettingsUiText::e('Stattdessen bei Kasserver per KAS-API anlegen') ?></span>
 
             </label>
 
@@ -191,17 +191,17 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
 
 
-        <h4>IMAP (Empfang → Webhook-Dienst)</h4>
+        <h4><?= SettingsUiText::e('IMAP (Empfang → Webhook-Dienst)') ?></h4>
 
         <div class="dg-form-grid">
 
-          <label class="dg-field"><span>Host</span><input name="imap_host" value="<?= View::escape((string) ($editBox['imap_host'] ?? $presetHints['imap_host'])) ?>" placeholder="<?= View::escape($presetHints['imap_host']) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('Host') ?></span><input name="imap_host" value="<?= View::escape((string) ($editBox['imap_host'] ?? $presetHints['imap_host'])) ?>" placeholder="<?= View::escape($presetHints['imap_host']) ?>"></label>
 
-          <label class="dg-field"><span>Port</span><input type="number" name="imap_port" value="<?= (int) ($editBox['imap_port'] ?? $presetHints['imap_port']) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('Port') ?></span><input type="number" name="imap_port" value="<?= (int) ($editBox['imap_port'] ?? $presetHints['imap_port']) ?>"></label>
 
           <label class="dg-field">
 
-            <span>Verschlüsselung</span>
+            <span><?= SettingsUiText::e('Verschlüsselung') ?></span>
 
             <select name="imap_encryption">
 
@@ -215,11 +215,11 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
           </label>
 
-          <label class="dg-field"><span>Benutzer</span><input name="imap_username" value="<?= View::escape((string) ($editBox['imap_username'] ?? '')) ?>" placeholder="<?= View::escape($presetHints['imap_username_hint']) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('Benutzer') ?></span><input name="imap_username" value="<?= View::escape((string) ($editBox['imap_username'] ?? '')) ?>" placeholder="<?= View::escape($presetHints['imap_username_hint']) ?>"></label>
 
           <label class="dg-field dg-field--wide">
 
-            <span>Passwort</span>
+            <span><?= SettingsUiText::e('Passwort') ?></span>
 
             <input type="password" name="imap_password" value="" placeholder="<?= ($editBox && ($editBox['imap_password'] ?? '') !== '') ? 'Leer = gespeichertes Passwort' : 'App-Passwort / Postfach-Passwort' ?>">
 
@@ -229,17 +229,17 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
 
 
-        <h4>SMTP (Versand aus Post)</h4>
+        <h4><?= SettingsUiText::e('SMTP (Versand aus Post)') ?></h4>
 
         <div class="dg-form-grid">
 
-          <label class="dg-field"><span>Host</span><input name="smtp_host" value="<?= View::escape((string) ($editBox['smtp_host'] ?? $presetHints['smtp_host'])) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('Host') ?></span><input name="smtp_host" value="<?= View::escape((string) ($editBox['smtp_host'] ?? $presetHints['smtp_host'])) ?>"></label>
 
-          <label class="dg-field"><span>Port</span><input type="number" name="smtp_port" value="<?= (int) ($editBox['smtp_port'] ?? $presetHints['smtp_port']) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('Port') ?></span><input type="number" name="smtp_port" value="<?= (int) ($editBox['smtp_port'] ?? $presetHints['smtp_port']) ?>"></label>
 
           <label class="dg-field">
 
-            <span>Verschlüsselung</span>
+            <span><?= SettingsUiText::e('Verschlüsselung') ?></span>
 
             <select name="smtp_encryption">
 
@@ -253,11 +253,11 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
           </label>
 
-          <label class="dg-field"><span>Benutzer</span><input name="smtp_username" value="<?= View::escape((string) ($editBox['smtp_username'] ?? '')) ?>" placeholder="<?= View::escape($presetHints['smtp_username_hint']) ?>"></label>
+          <label class="dg-field"><span><?= SettingsUiText::e('Benutzer') ?></span><input name="smtp_username" value="<?= View::escape((string) ($editBox['smtp_username'] ?? '')) ?>" placeholder="<?= View::escape($presetHints['smtp_username_hint']) ?>"></label>
 
           <label class="dg-field dg-field--wide">
 
-            <span>Passwort</span>
+            <span><?= SettingsUiText::e('Passwort') ?></span>
 
             <input type="password" name="smtp_password" value="" placeholder="<?= ($editBox && ($editBox['smtp_password'] ?? '') !== '') ? 'Leer = gespeichertes Passwort' : '' ?>">
 
@@ -271,13 +271,13 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
           <div class="dg-field dg-field--wide">
 
-            <span>Berechtigte Mitarbeiter (Shared / Vertretung)</span>
+            <span><?= SettingsUiText::e('Berechtigte Mitarbeiter (Shared / Vertretung)') ?></span>
 
-            <p class="dg-field-hint">Lesen = Ordner und Nachrichten; Senden = Versand über dieses Postfach (setzt Lesen voraus). Privat-Postfächer bleiben beim Inhaber.</p>
+            <p class="dg-field-hint"><?= SettingsUiText::e('Lesen = Ordner und Nachrichten; Senden = Versand über dieses Postfach (setzt Lesen voraus). Privat-Postfächer bleiben beim Inhaber.') ?></p>
 
             <?php if ($postboxMemberOptions === []) : ?>
 
-              <p class="dg-field-hint">Keine aktiven CRM-Mitarbeiter mit Benutzerkonto.</p>
+              <p class="dg-field-hint"><?= SettingsUiText::e('Keine aktiven CRM-Mitarbeiter mit Benutzerkonto.') ?></p>
 
             <?php else : ?>
 
@@ -289,11 +289,11 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
                     <tr>
 
-                      <th>Mitarbeiter</th>
+                      <th><?= SettingsUiText::e('Mitarbeiter') ?></th>
 
-                      <th>Lesen</th>
+                      <th><?= SettingsUiText::e('Lesen') ?></th>
 
-                      <th>Senden</th>
+                      <th><?= SettingsUiText::e('Senden') ?></th>
 
                     </tr>
 
@@ -325,7 +325,7 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
                             <input type="checkbox" name="mailbox_member_read[]" value="<?= $uid ?>"<?= $canRead ? ' checked' : '' ?>>
 
-                            Lesen
+                            <?= SettingsUiText::e('Lesen') ?>
 
                           </label>
 
@@ -337,7 +337,7 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
                             <input type="checkbox" name="mailbox_member_send[]" value="<?= $uid ?>"<?= $canSend ? ' checked' : '' ?>>
 
-                            Senden
+                            <?= SettingsUiText::e('Senden') ?>
 
                           </label>
 
@@ -367,7 +367,7 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
           <?php if ($editBox) : ?>
 
-            <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('postfaecher')) ?>">Abbrechen</a>
+            <a class="dg-button" href="<?= View::escape(SettingsRegistry::tabUrl('postfaecher')) ?>"><?= SettingsUiText::e('Abbrechen') ?></a>
 
           <?php endif; ?>
 
@@ -393,9 +393,9 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
           <input type="hidden" name="mailbox_id" value="<?= (int) $editBox['id'] ?>">
 
-          <button type="submit" name="postbox_delete" value="1" class="dg-button dg-button--danger">Postfach löschen</button>
+          <button type="submit" name="postbox_delete" value="1" class="dg-button dg-button--danger"><?= SettingsUiText::e('Postfach löschen') ?></button>
 
-          <p class="dg-field-hint dg-mt-2">Nur CRM-Eintrag. Provider-Postfach (All-Inkl o. Ä.) bleibt bestehen, bis Sie es dort manuell entfernen.</p>
+          <p class="dg-field-hint dg-mt-2"><?= SettingsUiText::e('Nur CRM-Eintrag. Provider-Postfach (All-Inkl o. Ä.) bleibt bestehen, bis Sie es dort manuell entfernen.') ?></p>
 
         </form>
 
@@ -413,7 +413,7 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
       <strong>Postfächer<?= $postboxCount > 0 ? ' (' . $postboxCount . ')' : '' ?></strong>
 
-      <span class="dg-muted">Übersicht, All-Inkl-Status, Webhook-URLs und Bearbeiten</span>
+      <span class="dg-muted"><?= SettingsUiText::e('Übersicht, All-Inkl-Status, Webhook-URLs und Bearbeiten') ?></span>
 
     </summary>
 
@@ -421,7 +421,7 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
       <?php if ($postboxes === []) : ?>
 
-        <p class="dg-lead">Noch keine Postfächer.</p>
+        <p class="dg-lead"><?= SettingsUiText::e('Noch keine Postfächer.') ?></p>
 
       <?php else : ?>
 
@@ -433,19 +433,19 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
               <tr>
 
-                <th>Typ</th>
+                <th><?= SettingsUiText::e('Typ') ?></th>
 
-                <th>Name</th>
+                <th><?= SettingsUiText::e('Name') ?></th>
 
-                <th>Adresse</th>
+                <th><?= SettingsUiText::e('Adresse') ?></th>
 
-                <th>Anbieter</th>
+                <th><?= SettingsUiText::e('Anbieter') ?></th>
 
-                <th>All-Inkl</th>
+                <th><?= SettingsUiText::e('All-Inkl') ?></th>
 
-                <th>SMTP</th>
+                <th><?= SettingsUiText::e('SMTP') ?></th>
 
-                <th>Webhook</th>
+                <th><?= SettingsUiText::e('Webhook') ?></th>
 
                 <th></th>
 
@@ -479,7 +479,7 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
                         <input type="hidden" name="mailbox_id" value="<?= (int) $box['id'] ?>">
 
-                        <button type="submit" name="postbox_repair_imap" value="1" class="dg-button dg-button--small" title="Setzt das Passwort bei All-Inkl zurück und speichert es im CRM">IMAP-Passwort zurücksetzen</button>
+                        <button type="submit" name="postbox_repair_imap" value="1" class="dg-button dg-button--small" title="<?= SettingsUiText::e('Setzt das Passwort bei All-Inkl zurück und speichert es im CRM') ?>">IMAP-Passwort zurücksetzen</button>
 
                       </form>
 
@@ -491,13 +491,13 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
                         <input type="hidden" name="mailbox_id" value="<?= (int) $box['id'] ?>">
 
-                        <button type="submit" name="postbox_provision_kas" value="1" class="dg-button dg-button--small">Bei All-Inkl anlegen</button>
+                        <button type="submit" name="postbox_provision_kas" value="1" class="dg-button dg-button--small"><?= SettingsUiText::e('Bei All-Inkl anlegen') ?></button>
 
                       </form>
 
                     <?php else : ?>
 
-                      <span class="dg-badge">nur CRM</span>
+                      <span class="dg-badge"><?= SettingsUiText::e('nur CRM') ?></span>
 
                     <?php endif; ?>
 
@@ -513,7 +513,7 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
                   <td class="dg-table__actions">
 
-                    <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('postfaecher') . '&edit=' . (int) $box['id'] . '#dg-postbox-edit') ?>">Bearbeiten</a>
+                    <a class="dg-button dg-button--small" href="<?= View::escape(SettingsRegistry::tabUrl('postfaecher') . '&edit=' . (int) $box['id'] . '#dg-postbox-edit') ?>"><?= SettingsUiText::e('Bearbeiten') ?></a>
 
                   </td>
 

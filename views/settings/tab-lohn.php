@@ -21,13 +21,13 @@ $firmaUrl = SettingsRegistry::tabUrl('firmendaten');
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Zum Speichern ist eine funktionierende <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Datenbankverbindung</a> erforderlich.
+      <?= SettingsUiText::e('Zum Speichern ist eine funktionierende') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= SettingsUiText::e('Datenbankverbindung') ?></a> erforderlich.
     </div>
   <?php endif; ?>
 
   <?php if ($warnings !== []) : ?>
     <div class="dg-flash dg-flash--warning">
-      <p><strong>Hinweise zur Vollständigkeit</strong> (Speichern bleibt möglich; Monatslauf braucht vollständige Stammdaten):</p>
+      <p><strong><?= SettingsUiText::e('Hinweise zur Vollständigkeit') ?></strong> <?= SettingsUiText::e('(Speichern bleibt möglich; Monatslauf braucht vollständige Stammdaten):') ?></p>
       <ul>
         <?php foreach ($warnings as $w) : ?>
           <li><?= View::escape((string) $w) ?></li>
@@ -37,27 +37,27 @@ $firmaUrl = SettingsRegistry::tabUrl('firmendaten');
   <?php endif; ?>
 
   <section class="dg-form-section">
-    <h3 class="dg-subsection-title">Aus Firmendaten</h3>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Aus Firmendaten') ?></h3>
     <p class="dg-field-hint">
-      Nur Anzeige — gepflegt unter
-      <a href="<?= View::escape($firmaUrl) ?>">Einstellungen → Firmendaten</a>
-      (eine Quelle, keine Doppelpflege).
+      <?= SettingsUiText::e('Nur Anzeige — gepflegt unter') ?>
+      <a href="<?= View::escape($firmaUrl) ?>"><?= SettingsUiText::e('Einstellungen → Firmendaten') ?></a>
+      <?= SettingsUiText::e('(eine Quelle, keine Doppelpflege).') ?>
     </p>
     <div class="dg-form-grid">
       <div class="dg-field">
-        <span>Arbeitgeber</span>
+        <span><?= SettingsUiText::e('Arbeitgeber') ?></span>
         <p class="dg-readonly"><?= View::escape((string) ($snap['employer_name'] ?? '—')) ?></p>
       </div>
       <div class="dg-field">
-        <span>Steuernummer (ESt/LSt)</span>
+        <span><?= SettingsUiText::e('Steuernummer (ESt/LSt)') ?></span>
         <p class="dg-readonly"><?= View::escape((string) (($snap['tax_number_est'] ?? '') !== '' ? $snap['tax_number_est'] : '—')) ?></p>
       </div>
       <div class="dg-field">
-        <span>Betriebsnummer</span>
+        <span><?= SettingsUiText::e('Betriebsnummer') ?></span>
         <p class="dg-readonly"><?= View::escape((string) (($snap['betriebsnummer'] ?? '') !== '' ? $snap['betriebsnummer'] : '—')) ?></p>
       </div>
       <div class="dg-field">
-        <span>Finanzamt</span>
+        <span><?= SettingsUiText::e('Finanzamt') ?></span>
         <p class="dg-readonly">
           <?php
             $faLabel = trim(implode(' · ', array_filter([
@@ -69,7 +69,7 @@ $firmaUrl = SettingsRegistry::tabUrl('firmendaten');
         </p>
       </div>
       <div class="dg-field dg-field--wide">
-        <span>Anschrift</span>
+        <span><?= SettingsUiText::e('Anschrift') ?></span>
         <p class="dg-readonly">
           <?= View::escape(trim(implode(', ', array_filter([
               (string) ($addr['street'] ?? ''),
@@ -79,7 +79,7 @@ $firmaUrl = SettingsRegistry::tabUrl('firmendaten');
         </p>
       </div>
       <div class="dg-field">
-        <span>BG / UV (Mitgliedsnr.)</span>
+        <span><?= SettingsUiText::e('BG / UV (Mitgliedsnr.)') ?></span>
         <p class="dg-readonly">
           <?= View::escape((string) (($bg['company_number'] ?? $bg['member_no'] ?? '') !== ''
               ? (string) ($bg['company_number'] ?? $bg['member_no'] ?? '')
@@ -90,24 +90,24 @@ $firmaUrl = SettingsRegistry::tabUrl('firmendaten');
   </section>
 
   <section class="dg-form-section">
-    <h3 class="dg-subsection-title">Lohn-Stammdaten Arbeitgeber</h3>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Lohn-Stammdaten Arbeitgeber') ?></h3>
 
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Bundesland (Lohnsteuer / KiSt)</span>
+        <span><?= SettingsUiText::e('Bundesland (Lohnsteuer / KiSt)') ?></span>
         <select name="lohn[bundesland]"<?= !$dbConnected ? ' disabled' : '' ?>>
-          <option value="">— bitte wählen —</option>
+          <option value=""><?= SettingsUiText::e('— bitte wählen —') ?></option>
           <?php foreach ($bundeslandLabels as $code => $label) : ?>
             <option value="<?= View::escape($code) ?>"<?= (($lohn['bundesland'] ?? '') === $code) ? ' selected' : '' ?>>
               <?= View::escape($label) ?>
             </option>
           <?php endforeach; ?>
         </select>
-        <small class="dg-field-hint">Bitte bewusst setzen — nicht automatisch aus der PLZ.</small>
+        <small class="dg-field-hint"><?= SettingsUiText::e('Bitte bewusst setzen — nicht automatisch aus der PLZ.') ?></small>
       </label>
 
       <label class="dg-field">
-        <span>SEPA-Absenderkonto</span>
+        <span><?= SettingsUiText::e('SEPA-Absenderkonto') ?></span>
         <select name="lohn[payroll_bank_account_index]"<?= !$dbConnected ? ' disabled' : '' ?>>
           <?php foreach ($bankOptions as $opt) : ?>
             <option value="<?= (int) $opt['index'] ?>"<?= ((int) ($lohn['payroll_bank_account_index'] ?? 0) === (int) $opt['index']) ? ' selected' : '' ?>>
@@ -115,60 +115,60 @@ $firmaUrl = SettingsRegistry::tabUrl('firmendaten');
             </option>
           <?php endforeach; ?>
         </select>
-        <small class="dg-field-hint">Konten aus Firmendaten. Produktiv-SEPA erst nach Freigabe unten.</small>
+        <small class="dg-field-hint"><?= SettingsUiText::e('Konten aus Firmendaten. Produktiv-SEPA erst nach Freigabe unten.') ?></small>
       </label>
     </div>
 
     <fieldset class="dg-form-section">
-      <legend class="dg-subsection-title">Umlagen</legend>
-      <p class="dg-field-hint">Teilnahme bewusst setzen (auch „nein“). Die Sätze fließen in die Lohnberechnung.</p>
+      <legend class="dg-subsection-title"><?= SettingsUiText::e('Umlagen') ?></legend>
+      <p class="dg-field-hint"><?= SettingsUiText::e('Teilnahme bewusst setzen (auch „nein“). Die Sätze fließen in die Lohnberechnung.') ?></p>
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="lohn[umlage_u1]" value="1"<?= !empty($lohn['umlage_u1']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
-          U1 (Krankheit / Ausgleichsverfahren)
+          <?= SettingsUiText::e('U1 (Krankheit / Ausgleichsverfahren)') ?>
         </span>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>U1-Erstattungssatz (Schlüssel)</span>
+        <span><?= SettingsUiText::e('U1-Erstattungssatz (Schlüssel)') ?></span>
         <input type="text" name="lohn[u1_erstattungssatz_key]" maxlength="64"
                value="<?= View::escape((string) ($lohn['u1_erstattungssatz_key'] ?? '')) ?>"
-               placeholder="z. B. Tarifkennzeichen"
+               placeholder="<?= SettingsUiText::e('z. B. Tarifkennzeichen') ?>"
                <?= !$dbConnected ? ' disabled' : '' ?>>
       </label>
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="lohn[umlage_u2]" value="1"<?= !empty($lohn['umlage_u2']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
-          U2 (Mutterschaft)
+          <?= SettingsUiText::e('U2 (Mutterschaft)') ?>
         </span>
       </label>
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="lohn[umlage_u3]" value="1"<?= !empty($lohn['umlage_u3']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
-          U3 (Insolvenzgeldumlage)
+          <?= SettingsUiText::e('U3 (Insolvenzgeldumlage)') ?>
         </span>
       </label>
     </fieldset>
 
     <fieldset class="dg-form-section">
-      <legend class="dg-subsection-title">Baulohn</legend>
+      <legend class="dg-subsection-title"><?= SettingsUiText::e('Baulohn') ?></legend>
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="lohn[baulohn_enabled]" value="1"<?= !empty($lohn['baulohn_enabled']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
-          Bauhauptgewerbe vormerken (Funktion folgt später)
+          <?= SettingsUiText::e('Bauhauptgewerbe vormerken (Funktion folgt später)') ?>
         </span>
       </label>
     </fieldset>
 
     <fieldset class="dg-form-section">
-      <legend class="dg-subsection-title">FiBu-Übernahme</legend>
+      <legend class="dg-subsection-title"><?= SettingsUiText::e('FiBu-Übernahme') ?></legend>
       <p class="dg-field-hint">
-        Produktiv erst nach Kontenfreigabe mit dem Steuerberater.
-        Leer lassen = Standard des aktiven Kontenrahmens (SKR03/SKR04).
+        <?= SettingsUiText::e('Produktiv erst nach Kontenfreigabe mit dem Steuerberater.
+        Leer lassen = Standard des aktiven Kontenrahmens (SKR03/SKR04).') ?>
       </p>
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="lohn[payroll_fibu_live]" value="1"<?= !empty($lohn['payroll_fibu_live']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
-          Lohnläufe ins Journal schreiben (produktiv)
+          <?= SettingsUiText::e('Lohnläufe ins Journal schreiben (produktiv)') ?>
         </span>
       </label>
       <?php
@@ -181,7 +181,7 @@ $firmaUrl = SettingsRegistry::tabUrl('firmendaten');
             <span><?= View::escape($label) ?></span>
             <input type="text" name="lohn[fibu_accounts][<?= View::escape($role) ?>]" maxlength="16"
                    value="<?= View::escape((string) ($fibuAcc[$role] ?? '')) ?>"
-                   placeholder="Standard-Konto"
+                   placeholder="<?= SettingsUiText::e('Standard-Konto') ?>"
                    <?= !$dbConnected ? ' disabled' : '' ?>>
           </label>
         <?php endforeach; ?>
@@ -189,41 +189,41 @@ $firmaUrl = SettingsRegistry::tabUrl('firmendaten');
     </fieldset>
 
     <fieldset class="dg-form-section">
-      <legend class="dg-subsection-title">SEPA-Auszahlung</legend>
+      <legend class="dg-subsection-title"><?= SettingsUiText::e('SEPA-Auszahlung') ?></legend>
       <p class="dg-field-hint">
-        Sammeldatei (Netto) zum Upload bei der Bank. Absenderkonto siehe oben.
-        Ohne Freigabe nur Testdateien — nicht an die Bank senden. Kein automatischer Versand.
+        <?= SettingsUiText::e('Sammeldatei (Netto) zum Upload bei der Bank. Absenderkonto siehe oben.
+        Ohne Freigabe nur Testdateien — nicht an die Bank senden. Kein automatischer Versand.') ?>
       </p>
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="lohn[payroll_sepa_live]" value="1"<?= !empty($lohn['payroll_sepa_live']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
-          SEPA-Dateien produktiv erzeugen (ohne Test-Kennzeichnung)
+          <?= SettingsUiText::e('SEPA-Dateien produktiv erzeugen (ohne Test-Kennzeichnung)') ?>
         </span>
       </label>
     </fieldset>
 
     <fieldset class="dg-form-section">
-      <legend class="dg-subsection-title">Lohnsteuer-Anmeldung (ELSTER)</legend>
+      <legend class="dg-subsection-title"><?= SettingsUiText::e('Lohnsteuer-Anmeldung (ELSTER)') ?></legend>
       <p class="dg-field-hint">
-        Zertifikat und Modus unter Einstellungen → ELSTER.
-        Ohne Freigabe nur Test und Kontrolle — getrennt von der UStVA.
+        <?= SettingsUiText::e('Zertifikat und Modus unter Einstellungen → ELSTER.
+        Ohne Freigabe nur Test und Kontrolle — getrennt von der UStVA.') ?>
       </p>
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="lohn[payroll_lsta_live]" value="1"<?= !empty($lohn['payroll_lsta_live']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
-          Lohnsteuer-Anmeldung live an ELSTER senden
+          <?= SettingsUiText::e('Lohnsteuer-Anmeldung live an ELSTER senden') ?>
         </span>
       </label>
     </fieldset>
 
     <label class="dg-field dg-field--wide">
-      <span>Interne Notiz</span>
+      <span><?= SettingsUiText::e('Interne Notiz') ?></span>
       <textarea name="lohn[notes]" rows="3" maxlength="2000"<?= !$dbConnected ? ' disabled' : '' ?>><?= View::escape((string) ($lohn['notes'] ?? '')) ?></textarea>
     </label>
   </section>
 
   <div class="dg-form-actions">
-    <button type="submit" name="payroll_lohn_save" value="1" class="dg-button dg-button--primary"<?= $dbConnected ? '' : ' disabled' ?>>Lohn-Stammdaten speichern</button>
-    <a class="dg-button" href="<?= View::escape($firmaUrl) ?>">Zu Firmendaten</a>
+    <button type="submit" name="payroll_lohn_save" value="1" class="dg-button dg-button--primary"<?= $dbConnected ? '' : ' disabled' ?>><?= SettingsUiText::e('Lohn-Stammdaten speichern') ?></button>
+    <a class="dg-button" href="<?= View::escape($firmaUrl) ?>"><?= SettingsUiText::e('Zu Firmendaten') ?></a>
   </div>
 </form>

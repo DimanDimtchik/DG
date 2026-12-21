@@ -25,50 +25,50 @@ $formatBytes = static function (int $bytes): string {
 ?>
 <section class="dg-panel dg-panel--notice">
   <p>
-    <strong>Instanzdaten-Backup:</strong>
-    gesichert werden Datenbank-Dump, <code>storage/</code> ohne <code>storage/backups/</code> und
-    <code>storage/cache/</code>, sowie alle <code>config/*.local.php</code>.
-    Der zentrale CRM-Code wird bewusst nicht pro Kundeninstanz gesichert.
+    <strong><?= SettingsUiText::e('Instanzdaten-Backup:') ?></strong>
+    <?= SettingsUiText::e('gesichert werden Datenbank-Dump,') ?> <code>storage/</code> ohne <code>storage/backups/</code> und
+    <code>storage/cache/</code><?= SettingsUiText::e(', sowie alle') ?> <code><?= SettingsUiText::e('config/*.local.php') ?></code><?= SettingsUiText::e('.
+    Der zentrale CRM-Code wird bewusst nicht pro Kundeninstanz gesichert.') ?>
   </p>
   <p class="dg-muted">
-    Restore bleibt eine Server-Aufgabe mit Protokollierung. Diese Maske zeigt Status und erlaubt ein manuelles Backup.
+    <?= SettingsUiText::e('Restore bleibt eine Server-Aufgabe mit Protokollierung. Diese Maske zeigt Status und erlaubt ein manuelles Backup.') ?>
   </p>
 </section>
 
 <?php if (!$dbConnected) : ?>
-  <div class="dg-flash dg-flash--warning">Datenbank nicht verbunden. Backup ist erst nach eingerichteter Instanz möglich.</div>
+  <div class="dg-flash dg-flash--warning"><?= SettingsUiText::e('Datenbank nicht verbunden. Backup ist erst nach eingerichteter Instanz möglich.') ?></div>
 <?php endif; ?>
 
 <section class="dg-panel">
-  <h3 class="dg-subsection-title">Status</h3>
+  <h3 class="dg-subsection-title"><?= SettingsUiText::e('Status') ?></h3>
   <dl class="dg-dl">
     <div>
-      <dt>Letztes Tages-Backup</dt>
+      <dt><?= SettingsUiText::e('Letztes Tages-Backup') ?></dt>
       <dd><?= $lastBackup !== '' ? View::escape(View::formatDateLabel($lastBackup)) : 'noch nicht gelaufen' ?></dd>
     </div>
     <div>
-      <dt>Status</dt>
+      <dt><?= SettingsUiText::e('Status') ?></dt>
       <dd>
         <?php if ($lastStatus === 'ok') : ?>
-          <span class="dg-badge dg-badge--ok">OK</span>
+          <span class="dg-badge dg-badge--ok"><?= SettingsUiText::e('OK') ?></span>
         <?php elseif ($lastStatus === 'error') : ?>
-          <span class="dg-badge dg-badge--danger">Fehler</span>
+          <span class="dg-badge dg-badge--danger"><?= SettingsUiText::e('Fehler') ?></span>
         <?php elseif ($lastStatus === 'paused_hotfix') : ?>
-          <span class="dg-badge dg-badge--pending">Pausiert</span>
+          <span class="dg-badge dg-badge--pending"><?= SettingsUiText::e('Pausiert') ?></span>
         <?php else : ?>
-          <span class="dg-badge dg-badge--pending">Unbekannt</span>
+          <span class="dg-badge dg-badge--pending"><?= SettingsUiText::e('Unbekannt') ?></span>
         <?php endif; ?>
       </dd>
     </div>
     <?php if ($lastError !== '') : ?>
       <div>
-        <dt>Letzter Fehler</dt>
+        <dt><?= SettingsUiText::e('Letzter Fehler') ?></dt>
         <dd><?= View::escape($lastError) ?></dd>
       </div>
     <?php endif; ?>
     <div>
-      <dt>Aufbewahrung lokal</dt>
-      <dd>max. 14 Backup-Ordner unter <code>storage/backups/</code></dd>
+      <dt><?= SettingsUiText::e('Aufbewahrung lokal') ?></dt>
+      <dd><?= SettingsUiText::e('max. 14 Backup-Ordner unter') ?> <code>storage/backups/</code></dd>
     </div>
   </dl>
 </section>
@@ -77,22 +77,22 @@ $formatBytes = static function (int $bytes): string {
   <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
   <div class="dg-form-actions">
     <button type="submit" name="backup_action" value="create" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>
-      Backup jetzt erstellen
+      <?= SettingsUiText::e('Backup jetzt erstellen') ?>
     </button>
   </div>
 </form>
 
 <section class="dg-panel">
-  <h3 class="dg-subsection-title">Vorhandene Backups</h3>
+  <h3 class="dg-subsection-title"><?= SettingsUiText::e('Vorhandene Backups') ?></h3>
   <?php if ($backups === []) : ?>
-    <p class="dg-muted">Noch keine lokalen Backup-Ordner gefunden.</p>
+    <p class="dg-muted"><?= SettingsUiText::e('Noch keine lokalen Backup-Ordner gefunden.') ?></p>
   <?php else : ?>
     <div class="dg-table-wrap">
       <table class="dg-table">
         <thead>
           <tr>
-            <th>Ordner</th>
-            <th>Größe</th>
+            <th><?= SettingsUiText::e('Ordner') ?></th>
+            <th><?= SettingsUiText::e('Größe') ?></th>
           </tr>
         </thead>
         <tbody>

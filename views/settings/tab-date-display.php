@@ -31,19 +31,19 @@ foreach ($zones as $zone) {
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Zum Speichern ist eine funktionierende <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Datenbankverbindung</a> erforderlich.
+      <?= SettingsUiText::e('Zum Speichern ist eine funktionierende') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= SettingsUiText::e('Datenbankverbindung') ?></a> <?= SettingsUiText::e('erforderlich.') ?>
     </div>
   <?php endif; ?>
 
   <p class="dg-lead">
-    Hier gilt die Schreibweise für die Oberfläche. Gespeichert bleibt das Datum unverändert.
+    <?= SettingsUiText::e('Hier gilt die Schreibweise für die Oberfläche. Gespeichert bleibt das Datum unverändert.
     Die Buchhaltung zeigt Beleg-, Buchungs- und Fälligkeitstage weiter als 03.04.2026.
-    Die Zeitzone ändert nur Uhrzeiten, nicht den Kalendertag.
+    Die Zeitzone ändert nur Uhrzeiten, nicht den Kalendertag.') ?>
   </p>
 
   <section class="dg-form-section">
-    <h3 class="dg-subsection-title">Datumsformat</h3>
-    <p class="dg-field-hint">Nur eindeutige Schreibweisen. Tag und Monat lassen sich nicht vertauschen.</p>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Datumsformat') ?></h3>
+    <p class="dg-field-hint"><?= SettingsUiText::e('Nur eindeutige Schreibweisen. Tag und Monat lassen sich nicht vertauschen.') ?></p>
     <?php foreach ($dateChoices as $dateFormat) : ?>
       <?php $datePreview = DateDisplaySettings::preview($dateFormat, (string) $config['time_format'], (string) $config['timezone'], $sample); ?>
       <label class="dg-field dg-field--checkbox">
@@ -63,7 +63,7 @@ foreach ($zones as $zone) {
   </section>
 
   <section class="dg-form-section">
-    <h3 class="dg-subsection-title">Uhrzeit</h3>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Uhrzeit') ?></h3>
     <?php foreach ($timeChoices as $timeFormat) : ?>
       <?php $timePreview = DateDisplaySettings::preview((string) $config['date_format'], $timeFormat, (string) $config['timezone'], $sample); ?>
       <label class="dg-field dg-field--checkbox">
@@ -82,27 +82,27 @@ foreach ($zones as $zone) {
   </section>
 
   <section class="dg-form-section">
-    <h3 class="dg-subsection-title">Zeitzone für Uhrzeiten</h3>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Zeitzone für Uhrzeiten') ?></h3>
     <label class="dg-field">
-      <span>Zeitzone</span>
+      <span><?= SettingsUiText::e('Zeitzone') ?></span>
       <select name="timezone" id="dg-date-display-timezone" <?= !$dbConnected ? ' disabled' : '' ?>>
         <?php foreach ($zones as $zone) : ?>
           <option value="<?= View::escape($zone) ?>"<?= $config['timezone'] === $zone ? ' selected' : '' ?>><?= View::escape($zone) ?></option>
         <?php endforeach; ?>
       </select>
-      <small class="dg-field-hint">Standard ist Europe/Berlin. Ein Belegdatum bleibt derselbe Kalendertag.</small>
+      <small class="dg-field-hint"><?= SettingsUiText::e('Standard ist Europe/Berlin. Ein Belegdatum bleibt derselbe Kalendertag.') ?></small>
     </label>
   </section>
 
   <section class="dg-panel dg-panel--muted">
-    <h3 class="dg-subsection-title">Vorschau</h3>
-    <p>Datum: <strong id="dg-date-display-preview-date"><?= View::escape($preview['date']) ?></strong></p>
-    <p>Datum und Uhrzeit: <strong id="dg-date-display-preview-datetime"><?= View::escape($preview['datetime']) ?></strong></p>
-    <p class="dg-field-hint">Beispielzeitpunkt 3. April 2026, 11:40 Uhr. Die Buchhaltung bleibt bei 03.04.2026.</p>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Vorschau') ?></h3>
+    <p><?= SettingsUiText::e('Datum:') ?> <strong id="dg-date-display-preview-date"><?= View::escape($preview['date']) ?></strong></p>
+    <p><?= SettingsUiText::e('Datum und Uhrzeit:') ?> <strong id="dg-date-display-preview-datetime"><?= View::escape($preview['datetime']) ?></strong></p>
+    <p class="dg-field-hint"><?= SettingsUiText::e('Beispielzeitpunkt 3. April 2026, 11:40 Uhr. Die Buchhaltung bleibt bei 03.04.2026.') ?></p>
   </section>
 
   <div class="dg-form-actions">
-    <button type="submit" class="dg-button dg-button--primary" <?= !$dbConnected ? ' disabled' : '' ?>>Speichern</button>
+    <button type="submit" class="dg-button dg-button--primary" <?= !$dbConnected ? ' disabled' : '' ?>><?= SettingsUiText::e('Speichern') ?></button>
   </div>
 </form>
 <script type="application/json" id="dg-date-display-preview-data"><?= json_encode($previewMatrix, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) ?></script>

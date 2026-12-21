@@ -10,91 +10,91 @@ $settings = $timeTrackingSettings ?? TimeTrackingSettings::forForm();
 
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Zum Speichern ist eine funktionierende <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Datenbankverbindung</a> erforderlich.
+      <?= SettingsUiText::e('Zum Speichern ist eine funktionierende') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= SettingsUiText::e('Datenbankverbindung') ?></a> erforderlich.
     </div>
   <?php endif; ?>
 
   <section class="dg-form-section">
-    <h3 class="dg-subsection-title">Automatische Pause (ArbZG)</h3>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Automatische Pause (ArbZG)') ?></h3>
     <p class="dg-field-hint">
-      Wenn keine ausreichende manuelle Pause erfasst wurde, wird beim Tagesauszug die gesetzliche Mindestpause abgezogen
-      (30&nbsp;min ab 6&nbsp;h, 45&nbsp;min ab 9&nbsp;h Arbeitszeit — Standard).
+      <?= SettingsUiText::e('Wenn keine ausreichende manuelle Pause erfasst wurde, wird beim Tagesauszug die gesetzliche Mindestpause abgezogen
+      (30 min ab 6 h, 45 min ab 9 h Arbeitszeit — Standard).') ?>
     </p>
 
     <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="auto_break_enabled" value="1"<?= !empty($settings['auto_break_enabled']) ? ' checked' : '' ?>>
-        Automatische Pause bei Tagesberechnung anwenden
+        <?= SettingsUiText::e('Automatische Pause bei Tagesberechnung anwenden') ?>
       </span>
     </label>
 
     <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="force_break_before_clock_out" value="1"<?= !empty($settings['force_break_before_clock_out']) ? ' checked' : '' ?>>
-        Zwangspause: Ausstempeln nur nach ausreichender manueller Pause
+        <?= SettingsUiText::e('Zwangspause: Ausstempeln nur nach ausreichender manueller Pause') ?>
       </span>
     </label>
 
     <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="auto_close_open_days" value="1"<?= !empty($settings['auto_close_open_days']) ? ' checked' : '' ?>>
-        Offene Tage automatisch schließen (vergessen auszustempeln — Autostart beim ersten Request)
+        <?= SettingsUiText::e('Offene Tage automatisch schließen (vergessen auszustempeln — Autostart beim ersten Request)') ?>
       </span>
     </label>
 
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Schwelle 6&nbsp;h (Minuten Arbeitszeit)</span>
+        <span><?= SettingsUiText::e('Schwelle 6 h (Minuten Arbeitszeit)') ?></span>
         <input type="number" name="break_threshold_6h_minutes" min="60" max="720" value="<?= (int) ($settings['break_threshold_6h_minutes'] ?? 360) ?>">
       </label>
       <label class="dg-field">
-        <span>Pause ab 6&nbsp;h (Minuten)</span>
+        <span><?= SettingsUiText::e('Pause ab 6 h (Minuten)') ?></span>
         <input type="number" name="break_after_6h_minutes" min="0" max="120" value="<?= (int) ($settings['break_after_6h_minutes'] ?? 30) ?>">
       </label>
       <label class="dg-field">
-        <span>Schwelle 9&nbsp;h (Minuten Arbeitszeit)</span>
+        <span><?= SettingsUiText::e('Schwelle 9 h (Minuten Arbeitszeit)') ?></span>
         <input type="number" name="break_threshold_9h_minutes" min="60" max="960" value="<?= (int) ($settings['break_threshold_9h_minutes'] ?? 540) ?>">
       </label>
       <label class="dg-field">
-        <span>Pause ab 9&nbsp;h (Minuten)</span>
+        <span><?= SettingsUiText::e('Pause ab 9 h (Minuten)') ?></span>
         <input type="number" name="break_after_9h_minutes" min="0" max="120" value="<?= (int) ($settings['break_after_9h_minutes'] ?? 45) ?>">
       </label>
     </div>
   </section>
 
   <section class="dg-form-section">
-    <h3 class="dg-subsection-title">ArbZG-Ausgleich (§3 / WD 6/097/19)</h3>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('ArbZG-Ausgleich (§3 / WD 6/097/19)') ?></h3>
     <p class="dg-field-hint">
-      Nach <strong>6 Kalendermonaten</strong> wird geprüft, ob der wöchtentliche Durchschnitt über
-      <strong>48 Stunden</strong> liegt. Am <strong>1. des Folgemonats</strong> geht eine Erinnerung per E-Mail an
-      Personal + Abteilungsleiter (Fallback: Geschäftsführung, dann Admin) sowie an den betroffenen Mitarbeiter.
+      <?= SettingsUiText::e('Nach') ?> <strong><?= SettingsUiText::e('6 Kalendermonaten') ?></strong> <?= SettingsUiText::e('wird geprüft, ob der wöchtentliche Durchschnitt über') ?>
+      <strong><?= SettingsUiText::e('48 Stunden') ?></strong> <?= SettingsUiText::e('liegt. Am') ?> <strong><?= SettingsUiText::e('1. des Folgemonats') ?></strong> <?= SettingsUiText::e('geht eine Erinnerung per E-Mail an
+      Personal + Abteilungsleiter (Fallback: Geschäftsführung, dann Admin) sowie an den betroffenen Mitarbeiter.') ?>
     </p>
 
     <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="overtime_reminder_enabled" value="1"<?= !empty($settings['overtime_reminder_enabled']) ? ' checked' : '' ?>>
-        ArbZG-Erinnerung aktivieren
+        <?= SettingsUiText::e('ArbZG-Erinnerung aktivieren') ?>
       </span>
     </label>
 
     <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="overtime_reminder_email" value="1"<?= !empty($settings['overtime_reminder_email']) ? ' checked' : '' ?>>
-        E-Mail an Verantwortliche (Sammelliste) und an betroffene Mitarbeiter senden
+        <?= SettingsUiText::e('E-Mail an Verantwortliche (Sammelliste) und an betroffene Mitarbeiter senden') ?>
       </span>
     </label>
 
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Ausgleichszeitraum (Kalendermonate)</span>
+        <span><?= SettingsUiText::e('Ausgleichszeitraum (Kalendermonate)') ?></span>
         <input type="number" name="overtime_compensation_months" min="1" max="24" value="<?= (int) ($settings['overtime_compensation_months'] ?? 6) ?>">
       </label>
       <label class="dg-field">
-        <span>Max. Wochendurchschnitt (Stunden, Standard 48)</span>
+        <span><?= SettingsUiText::e('Max. Wochendurchschnitt (Stunden, Standard 48)') ?></span>
         <input type="number" name="arbzg_max_weekly_hours" min="1" max="168" value="<?= (int) ($settings['arbzg_max_weekly_hours'] ?? 48) ?>">
       </label>
       <label class="dg-field">
-        <span>Nicht auszahlbare Überstunden (Stunden)</span>
+        <span><?= SettingsUiText::e('Nicht auszahlbare Überstunden (Stunden)') ?></span>
         <?php
           $reserveMins = max(0, (int) ($settings['ot_payout_reserve_minutes'] ?? 0));
           $reserveHoursDisplay = $reserveMins % 60 === 0
@@ -103,54 +103,54 @@ $settings = $timeTrackingSettings ?? TimeTrackingSettings::forForm();
         ?>
         <input type="number" name="ot_payout_reserve_hours" min="0" max="9999" step="0.5"
                value="<?= View::escape($reserveHoursDisplay) ?>">
-        <span class="dg-field-hint">Zeitkontoregelung: alles oberhalb fließt als Auszahlungsvorschlag in den Lohn-Export. 0 = alles vorschlagen (z. B. Handwerk 80).</span>
+        <span class="dg-field-hint"><?= SettingsUiText::e('Zeitkontoregelung: alles oberhalb fließt als Auszahlungsvorschlag in den Lohn-Export. 0 = alles vorschlagen (z. B. Handwerk 80).') ?></span>
       </label>
     </div>
   </section>
 
   <section class="dg-form-section">
-    <h3 class="dg-subsection-title">Urlaubsplanung (Erinnerung)</h3>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Urlaubsplanung (Erinnerung)') ?></h3>
     <p class="dg-field-hint">
-      Ende März / Anfang April (25.03.–07.04.) erhalten Mitarbeiter mit weniger als der Schwelle ihres
+      <?= SettingsUiText::e('Ende März / Anfang April (25.03.–07.04.) erhalten Mitarbeiter mit weniger als der Schwelle ihres
       Jahresanspruchs (beantragt + genehmigt) eine Erinnerungs-E-Mail. HR sieht die Statistik unter
-      Zeiterfassung → Urlaub und kann manuell versenden.
+      Zeiterfassung → Urlaub und kann manuell versenden.') ?>
     </p>
     <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="vacation_planning_reminder_enabled" value="1"<?= !empty($settings['vacation_planning_reminder_enabled']) ? ' checked' : '' ?>>
-        Automatische Urlaubsplanungs-Erinnerung aktivieren
+        <?= SettingsUiText::e('Automatische Urlaubsplanungs-Erinnerung aktivieren') ?>
       </span>
     </label>
     <label class="dg-field">
-      <span>Schwelle (Prozent des Jahresanspruchs + Übertrag)</span>
+      <span><?= SettingsUiText::e('Schwelle (Prozent des Jahresanspruchs + Übertrag)') ?></span>
       <input type="number" name="vacation_planning_reminder_threshold" min="1" max="100" step="1"
              value="<?= View::escape((string) (int) round((float) ($settings['vacation_planning_reminder_threshold'] ?? 60))) ?>">
     </label>
   </section>
 
   <section class="dg-form-section">
-    <h3 class="dg-subsection-title">Abwesenheit an der Stempeluhr</h3>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Abwesenheit an der Stempeluhr') ?></h3>
     <p class="dg-field-hint">
-      Unter <code>/stempeluhr</code> können Mitarbeiter Abwesenheit beantragen.
-      <strong>Urlaub</strong> und <strong>Krankheit</strong> sind immer verfügbar.
-      Die übrigen Typen können Sie abschalten.
+      <?= SettingsUiText::e('Unter') ?> <code>/stempeluhr</code> <?= SettingsUiText::e('können Mitarbeiter Abwesenheit beantragen.') ?>
+      <strong><?= SettingsUiText::e('Urlaub') ?></strong> und <strong><?= SettingsUiText::e('Krankheit') ?></strong> <?= SettingsUiText::e('sind immer verfügbar.
+      Die übrigen Typen können Sie abschalten.') ?>
     </p>
     <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="absence_enable_ot_comp" value="1"<?= !empty($settings['absence_enable_ot_comp']) ? ' checked' : '' ?>>
-        Überstundenabbau anbieten
+        <?= SettingsUiText::e('Überstundenabbau anbieten') ?>
       </span>
     </label>
     <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="absence_enable_unpaid_leave" value="1"<?= !empty($settings['absence_enable_unpaid_leave']) ? ' checked' : '' ?>>
-        Unbezahlten Urlaub anbieten
+        <?= SettingsUiText::e('Unbezahlten Urlaub anbieten') ?>
       </span>
     </label>
     <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="absence_enable_special_leave" value="1"<?= !empty($settings['absence_enable_special_leave']) ? ' checked' : '' ?>>
-        Sonderurlaub anbieten
+        <?= SettingsUiText::e('Sonderurlaub anbieten') ?>
       </span>
     </label>
   </section>
@@ -174,16 +174,16 @@ $settings = $timeTrackingSettings ?? TimeTrackingSettings::forForm();
         : [];
   ?>
   <section class="dg-form-section">
-    <h3 class="dg-subsection-title">Freigabe von Abwesenheitsanträgen</h3>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Freigabe von Abwesenheitsanträgen') ?></h3>
     <p class="dg-field-hint">
-      Jeder Antrag (Urlaub, Krankheit, Überstundenabbau usw.) braucht eine Freigabe.
-      <strong>Standard:</strong> Abteilungsleiter → sonst Personal/HR → sonst Geschäftsführung.
-      Optional können Sie einen festen Freigeber für alle oder je Abteilung setzen.
+      <?= SettingsUiText::e('Jeder Antrag (Urlaub, Krankheit, Überstundenabbau usw.) braucht eine Freigabe.') ?>
+      <strong><?= SettingsUiText::e('Standard:') ?></strong> <?= SettingsUiText::e('Abteilungsleiter → sonst Personal/HR → sonst Geschäftsführung.
+      Optional können Sie einen festen Freigeber für alle oder je Abteilung setzen.') ?>
     </p>
     <label class="dg-field">
-      <span>Fester Freigeber für alle (leer = Automatik)</span>
+      <span><?= SettingsUiText::e('Fester Freigeber für alle (leer = Automatik)') ?></span>
       <select name="absence_approver_contact_id">
-        <option value="0">— Automatik (Leiter → HR → Chef) —</option>
+        <option value="0"><?= SettingsUiText::e('— Automatik (Leiter → HR → Chef) —') ?></option>
         <?php foreach ($approverStaff as $opt) : ?>
           <option value="<?= (int) ($opt['id'] ?? 0) ?>"<?= (int) ($opt['id'] ?? 0) === $globalApprover ? ' selected' : '' ?>>
             <?= View::escape((string) ($opt['label'] ?? '')) ?>
@@ -193,7 +193,7 @@ $settings = $timeTrackingSettings ?? TimeTrackingSettings::forForm();
     </label>
     <?php if ($approverDepts !== []) : ?>
       <p class="dg-field-hint dg-mt-4">
-        Optional je Abteilung (überschreibt die Automatik und ggf. den globalen Freigeber nur für diese Abteilung):
+        <?= SettingsUiText::e('Optional je Abteilung (überschreibt die Automatik und ggf. den globalen Freigeber nur für diese Abteilung):') ?>
       </p>
       <div class="dg-form-grid">
         <?php foreach ($approverDepts as $dept) : ?>
@@ -204,7 +204,7 @@ $settings = $timeTrackingSettings ?? TimeTrackingSettings::forForm();
           <label class="dg-field">
             <span><?= View::escape((string) $dept['name']) ?></span>
             <select name="absence_approver_by_department[<?= View::escape($did) ?>]">
-              <option value="0">— Automatik / global —</option>
+              <option value="0"><?= SettingsUiText::e('— Automatik / global —') ?></option>
               <?php foreach ($approverStaff as $opt) : ?>
                 <option value="<?= (int) ($opt['id'] ?? 0) ?>"<?= (int) ($opt['id'] ?? 0) === $sel ? ' selected' : '' ?>>
                   <?= View::escape((string) ($opt['label'] ?? '')) ?>
@@ -218,27 +218,27 @@ $settings = $timeTrackingSettings ?? TimeTrackingSettings::forForm();
   </section>
 
   <section class="dg-form-section">
-    <h3 class="dg-subsection-title">Rückstellungen — Vorschlag mit Steuerberater prüfen</h3>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Rückstellungen — Vorschlag mit Steuerberater prüfen') ?></h3>
     <p class="dg-field-hint">
-      Konten und Faktoren für die Preview unter
-      <a href="/app?page=zeiterfassung-rueckstellung">Zeiterfassung → Rückstellungen</a>.
-      Keine automatische Buchung.
+      <?= SettingsUiText::e('Konten und Faktoren für die Preview unter') ?>
+      <a href="/app?page=zeiterfassung-rueckstellung"><?= SettingsUiText::e('Zeiterfassung → Rückstellungen') ?></a><?= SettingsUiText::e('.
+      Keine automatische Buchung.') ?>
     </p>
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Tageskostensatz Firma (€, Default)</span>
+        <span><?= SettingsUiText::e('Tageskostensatz Firma (€, Default)') ?></span>
         <input type="number" name="provision_daily_cost" step="0.01" min="0" max="99999"
                value="<?= View::escape(number_format((float) ($settings['provision_daily_cost'] ?? 0), 2, '.', '')) ?>">
       </label>
       <label class="dg-field">
-        <span>Methode Kostensatz</span>
+        <span><?= SettingsUiText::e('Methode Kostensatz') ?></span>
         <select name="provision_cost_method">
-          <option value="workdays_260"<?= ($settings['provision_cost_method'] ?? '') === 'workdays_260' ? ' selected' : '' ?>>/ 260 Arbeitstage</option>
-          <option value="calendar_365"<?= ($settings['provision_cost_method'] ?? '') === 'calendar_365' ? ' selected' : '' ?>>/ 365 Kalendertage</option>
+          <option value="workdays_260"<?= ($settings['provision_cost_method'] ?? '') === 'workdays_260' ? ' selected' : '' ?>><?= SettingsUiText::e('/ 260 Arbeitstage') ?></option>
+          <option value="calendar_365"<?= ($settings['provision_cost_method'] ?? '') === 'calendar_365' ? ' selected' : '' ?>><?= SettingsUiText::e('/ 365 Kalendertage') ?></option>
         </select>
       </label>
       <label class="dg-field">
-        <span>Sozialfaktor (Default 1,00)</span>
+        <span><?= SettingsUiText::e('Sozialfaktor (Default 1,00)') ?></span>
         <input type="number" name="provision_social_factor" step="0.01" min="0.5" max="3"
                value="<?= View::escape(number_format((float) ($settings['provision_social_factor'] ?? 1), 2, '.', '')) ?>">
       </label>
@@ -246,27 +246,27 @@ $settings = $timeTrackingSettings ?? TimeTrackingSettings::forForm();
     <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="provision_ot_enabled" value="1"<?= !empty($settings['provision_ot_enabled']) ? ' checked' : '' ?>>
-        Überstunden-Rückstellung in Preview einbeziehen (optional)
+        <?= SettingsUiText::e('Überstunden-Rückstellung in Preview einbeziehen (optional)') ?>
       </span>
     </label>
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Konto Aufwand Urlaub (SKR-Vorschlag)</span>
+        <span><?= SettingsUiText::e('Konto Aufwand Urlaub (SKR-Vorschlag)') ?></span>
         <input type="text" name="provision_account_vacation_expense" maxlength="20"
                value="<?= View::escape((string) ($settings['provision_account_vacation_expense'] ?? '')) ?>">
       </label>
       <label class="dg-field">
-        <span>Konto Rückstellung Urlaub</span>
+        <span><?= SettingsUiText::e('Konto Rückstellung Urlaub') ?></span>
         <input type="text" name="provision_account_vacation_liability" maxlength="20"
                value="<?= View::escape((string) ($settings['provision_account_vacation_liability'] ?? '')) ?>">
       </label>
       <label class="dg-field">
-        <span>Konto Aufwand Überstunden</span>
+        <span><?= SettingsUiText::e('Konto Aufwand Überstunden') ?></span>
         <input type="text" name="provision_account_ot_expense" maxlength="20"
                value="<?= View::escape((string) ($settings['provision_account_ot_expense'] ?? '')) ?>">
       </label>
       <label class="dg-field">
-        <span>Konto Rückstellung Überstunden</span>
+        <span><?= SettingsUiText::e('Konto Rückstellung Überstunden') ?></span>
         <input type="text" name="provision_account_ot_liability" maxlength="20"
                value="<?= View::escape((string) ($settings['provision_account_ot_liability'] ?? '')) ?>">
       </label>
@@ -274,6 +274,6 @@ $settings = $timeTrackingSettings ?? TimeTrackingSettings::forForm();
   </section>
 
   <div class="dg-form-actions">
-    <button type="submit" name="time_tracking_save" value="1" class="dg-button dg-button--primary"<?= $dbConnected ? '' : ' disabled' ?>>Speichern</button>
+    <button type="submit" name="time_tracking_save" value="1" class="dg-button dg-button--primary"<?= $dbConnected ? '' : ' disabled' ?>><?= SettingsUiText::e('Speichern') ?></button>
   </div>
 </form>

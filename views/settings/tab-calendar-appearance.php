@@ -13,19 +13,19 @@ foreach ($presets as $presetId => $preset) {
 <div class="dg-form">
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Zum Speichern ist eine funktionierende <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Datenbankverbindung</a> erforderlich.
+      <?= SettingsUiText::e('Zum Speichern ist eine funktionierende') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= SettingsUiText::e('Datenbankverbindung') ?></a> erforderlich.
     </div>
   <?php endif; ?>
 
   <p class="dg-lead">
-    Kalender Design für den öffentlichen Buchungskalender (Shortcode, Einbindung). Vorlagen oder eigene Farben —
+    <?= SettingsUiText::e('Kalender Design für den öffentlichen Buchungskalender (Shortcode, Einbindung). Vorlagen oder eigene Farben —
     die Vorschau zeigt Buttons und Termin-Slots wie auf der Webseite.
-    Stylesheet für Einbindungen: <code>/api/calendar-theme.css</code>
+    Stylesheet für Einbindungen:') ?> <code>/api/calendar-theme.css</code>
   </p>
 
   <section class="dg-cal-color-presets">
-    <h3 class="dg-subsection-title">Farbvorlagen</h3>
-    <p class="dg-field-hint">Vorlage wählen, Felder werden ausgefüllt. Anschließend „Kalender Design speichern“ klicken.</p>
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Farbvorlagen') ?></h3>
+    <p class="dg-field-hint"><?= SettingsUiText::e('Vorlage wählen, Felder werden ausgefüllt. Anschließend „Kalender Design speichern“ klicken.') ?></p>
     <div class="dg-cal-color-presets__grid">
       <?php foreach ($presets as $presetId => $preset) : ?>
         <button
@@ -51,7 +51,7 @@ foreach ($presets as $presetId => $preset) {
     >
       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
 
-      <h3 class="dg-subsection-title">Einzelne Farben</h3>
+      <h3 class="dg-subsection-title"><?= SettingsUiText::e('Einzelne Farben') ?></h3>
       <div class="dg-form-grid dg-cal-appearance-fields">
         <?php foreach ($fields as $key => $field) : ?>
           <label class="dg-field">
@@ -70,14 +70,14 @@ foreach ($presets as $presetId => $preset) {
       </div>
 
       <div class="dg-form-actions">
-        <button type="submit" name="calendar_appearance_save" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Kalender Design speichern</button>
+        <button type="submit" name="calendar_appearance_save" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= SettingsUiText::e('Kalender Design speichern') ?></button>
       </div>
     </form>
 
-    <aside class="dg-cal-appearance-preview-wrap" aria-label="Live-Vorschau">
-      <h3 class="dg-subsection-title">Vorschau</h3>
+    <aside class="dg-cal-appearance-preview-wrap" aria-label="<?= SettingsUiText::e('Live-Vorschau') ?>">
+      <h3 class="dg-subsection-title"><?= SettingsUiText::e('Vorschau') ?></h3>
       <div class="dg-cal-appearance-preview" id="dg-cal-appearance-preview"<?= CalendarFrontendTheme::wrapperStyleAttribute() ?>>
-        <button type="button" class="dg-cal-appearance-preview__btn">Termin buchen</button>
+        <button type="button" class="dg-cal-appearance-preview__btn"><?= SettingsUiText::e('Termin buchen') ?></button>
         <div class="dg-cal-appearance-preview__slots">
           <span class="dg-cal-appearance-preview__slot">09:00</span>
           <span class="dg-cal-appearance-preview__slot dg-cal-appearance-preview__slot--hover">09:15</span>

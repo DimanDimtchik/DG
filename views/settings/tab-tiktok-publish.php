@@ -12,69 +12,69 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
 
   <div class="dg-panel dg-panel--notice">
     <p>
-      TikTok Content Posting über Login Kit. Ohne Client-Audit nur
-      <strong>Inbox / Draft</strong> (<code>video.upload</code>) —
+      <?= SettingsUiText::e('TikTok Content Posting über Login Kit. Ohne Client-Audit nur') ?>
+      <strong><?= SettingsUiText::e('Inbox / Draft') ?></strong> (<code>video.upload</code><?= SettingsUiText::e(') —
       der Creator beendet den Post in der TikTok-App. Direct Post
-      (<code>video.publish</code>) erst nach bestandenem Audit und
+      (') ?><code>video.publish</code><?= SettingsUiText::e(') erst nach bestandenem Audit und
       klarer Produkt-Position als öffentliches Creator-/Marketing-CRM.
-      Insights brauchen <code>video.list</code> — nach Scope-Erweiterung erneut verbinden.
-      Kommentar-Moderation über die Produkt-API nicht möglich.
+      Insights brauchen') ?> <code>video.list</code> <?= SettingsUiText::e('— nach Scope-Erweiterung erneut verbinden.
+      Kommentar-Moderation über die Produkt-API nicht möglich.') ?>
     </p>
     <p class="dg-muted">
-      Doku:
-      <a href="https://developers.tiktok.com/products/content-posting-api" target="_blank" rel="noopener">Content Posting</a>
+      <?= SettingsUiText::e('Doku:') ?>
+      <a href="https://developers.tiktok.com/products/content-posting-api" target="_blank" rel="noopener"><?= SettingsUiText::e('Content Posting') ?></a>
       ·
-      <a href="https://developers.tiktok.com/doc/content-sharing-guidelines" target="_blank" rel="noopener">Sharing Guidelines</a>
+      <a href="https://developers.tiktok.com/doc/content-sharing-guidelines" target="_blank" rel="noopener"><?= SettingsUiText::e('Sharing Guidelines') ?></a>
       ·
-      <a href="https://developers.tiktok.com/doc/oauth-user-access-token-management" target="_blank" rel="noopener">OAuth</a>
+      <a href="https://developers.tiktok.com/doc/oauth-user-access-token-management" target="_blank" rel="noopener"><?= SettingsUiText::e('OAuth') ?></a>
     </p>
-    <p><strong>Status:</strong> <?= View::escape((string) ($form['status_label'] ?? '')) ?></p>
+    <p><strong><?= SettingsUiText::e('Status:') ?></strong> <?= View::escape((string) ($form['status_label'] ?? '')) ?></p>
     <?php if (!empty($form['direct_blocked'])) : ?>
-      <p class="dg-muted">Direct gewählt, aber Audit-Häkchen fehlt — wirksam bleibt Inbox.</p>
+      <p class="dg-muted"><?= SettingsUiText::e('Direct gewählt, aber Audit-Häkchen fehlt — wirksam bleibt Inbox.') ?></p>
     <?php endif; ?>
   </div>
 
   <?php if (!$dbConnected) : ?>
-    <div class="dg-flash dg-flash--warning">Datenbank nicht verbunden — Einstellungen können trotzdem gespeichert werden.</div>
+    <div class="dg-flash dg-flash--warning"><?= SettingsUiText::e('Datenbank nicht verbunden — Einstellungen können trotzdem gespeichert werden.') ?></div>
   <?php endif; ?>
 
   <section class="dg-form-section">
-    <h2 class="dg-subsection-title">Schalter</h2>
+    <h2 class="dg-subsection-title"><?= SettingsUiText::e('Schalter') ?></h2>
     <div class="dg-form-grid">
       <label class="dg-field dg-field--checkbox dg-field--wide">
         <span>
           <input type="checkbox" name="tiktok_publish_enabled" value="1"<?= !empty($form['enabled']) ? ' checked' : '' ?>>
-          TikTok-Publish aktivieren
+          <?= SettingsUiText::e('TikTok-Publish aktivieren') ?>
         </span>
       </label>
       <label class="dg-field">
-        <span>Posting-Modus</span>
+        <span><?= SettingsUiText::e('Posting-Modus') ?></span>
         <select name="tiktok_publish_posting_mode">
-          <option value="inbox"<?= ($form['posting_mode'] ?? '') === 'inbox' ? ' selected' : '' ?>>Inbox / Draft (ohne Audit)</option>
-          <option value="direct"<?= ($form['posting_mode'] ?? '') === 'direct' ? ' selected' : '' ?>>Direct Post (nur nach Audit)</option>
+          <option value="inbox"<?= ($form['posting_mode'] ?? '') === 'inbox' ? ' selected' : '' ?>><?= SettingsUiText::e('Inbox / Draft (ohne Audit)') ?></option>
+          <option value="direct"<?= ($form['posting_mode'] ?? '') === 'direct' ? ' selected' : '' ?>><?= SettingsUiText::e('Direct Post (nur nach Audit)') ?></option>
         </select>
         <span class="dg-field-hint">Wirksam: <?= View::escape((string) ($form['effective_mode'] ?? 'inbox')) ?></span>
       </label>
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="tiktok_publish_audit_ok" value="1"<?= !empty($form['audit_ok']) ? ' checked' : '' ?>>
-          Client-Audit bestanden
+          <?= SettingsUiText::e('Client-Audit bestanden') ?>
         </span>
-        <span class="dg-field-hint">Nur setzen, wenn TikTok Direct Post freigegeben hat.</span>
+        <span class="dg-field-hint"><?= SettingsUiText::e('Nur setzen, wenn TikTok Direct Post freigegeben hat.') ?></span>
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Notiz zu App / Audit (intern)</span>
+        <span><?= SettingsUiText::e('Notiz zu App / Audit (intern)') ?></span>
         <textarea name="tiktok_publish_app_review_note" rows="3"><?= View::escape((string) ($form['app_review_note'] ?? '')) ?></textarea>
-        <span class="dg-field-hint">z. B. TT4D-App-Status, Audit-Termin — nicht öffentlich.</span>
+        <span class="dg-field-hint"><?= SettingsUiText::e('z. B. TT4D-App-Status, Audit-Termin — nicht öffentlich.') ?></span>
       </label>
     </div>
   </section>
 
   <section class="dg-form-section">
-    <h2 class="dg-subsection-title">TikTok for Developers App</h2>
+    <h2 class="dg-subsection-title"><?= SettingsUiText::e('TikTok for Developers App') ?></h2>
     <div class="dg-form-grid">
       <label class="dg-field dg-field--wide">
-        <span>Client Key</span>
+        <span><?= SettingsUiText::e('Client Key') ?></span>
         <input type="text" name="tiktok_publish_client_key" value="<?= View::escape((string) ($form['client_key'] ?? '')) ?>" autocomplete="off">
       </label>
       <label class="dg-field dg-field--wide">
@@ -82,7 +82,7 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
         <input type="password" name="tiktok_publish_client_secret" value="" autocomplete="new-password">
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Redirect-URI (in TT4D App eintragen)</span>
+        <span><?= SettingsUiText::e('Redirect-URI (in TT4D App eintragen)') ?></span>
         <input type="text" readonly value="<?= View::escape((string) ($form['redirect_uri'] ?? '')) ?>">
       </label>
       <p class="dg-muted dg-field--wide">
@@ -92,13 +92,13 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
   </section>
 
   <div class="dg-form-actions">
-    <button type="submit" class="dg-button dg-button--primary">Speichern</button>
+    <button type="submit" class="dg-button dg-button--primary"><?= SettingsUiText::e('Speichern') ?></button>
   </div>
 </form>
 
 <?php if (!empty($form['credentials_ready'])) : ?>
   <section class="dg-panel dg-mt-4">
-    <h2 class="dg-subsection-title">Creator-Konto verbinden</h2>
+    <h2 class="dg-subsection-title"><?= SettingsUiText::e('Creator-Konto verbinden') ?></h2>
     <?php if (!empty($form['connected'])) : ?>
       <p class="dg-muted">
         Verbunden: <?= View::escape((string) ($form['account_label'] ?? '')) ?>
@@ -111,13 +111,13 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
         <form method="post" action="<?= View::escape(SettingsRegistry::tabUrl('tiktok-publish')) ?>" class="dg-form">
           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
           <input type="hidden" name="tiktok_oauth_disconnect" value="1">
-          <button type="submit" class="dg-button dg-button--danger">Verbindung trennen</button>
+          <button type="submit" class="dg-button dg-button--danger"><?= SettingsUiText::e('Verbindung trennen') ?></button>
         </form>
-        <a class="dg-button" href="/oauth/tiktok/start">Erneut verbinden</a>
+        <a class="dg-button" href="/oauth/tiktok/start"><?= SettingsUiText::e('Erneut verbinden') ?></a>
       </div>
     <?php else : ?>
       <div class="dg-btn-row">
-        <a class="dg-button dg-button--primary" href="/oauth/tiktok/start">Mit TikTok verbinden</a>
+        <a class="dg-button dg-button--primary" href="/oauth/tiktok/start"><?= SettingsUiText::e('Mit TikTok verbinden') ?></a>
       </div>
     <?php endif; ?>
   </section>

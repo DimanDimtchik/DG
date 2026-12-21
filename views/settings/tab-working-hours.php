@@ -11,7 +11,7 @@ $slotStep = CalendarWorkingHoursRepository::slotStepMinutes();
 <div class="dg-form">
   <?php if (!$dbConnected) : ?>
     <div class="dg-flash dg-flash--warning">
-      Zum Speichern ist eine funktionierende <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>">Datenbankverbindung</a> erforderlich.
+      <?= SettingsUiText::e('Zum Speichern ist eine funktionierende') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('datenbank')) ?>"><?= SettingsUiText::e('Datenbankverbindung') ?></a> erforderlich.
     </div>
   <?php endif; ?>
 
@@ -24,17 +24,17 @@ $slotStep = CalendarWorkingHoursRepository::slotStepMinutes();
     <table class="dg-table dg-table--compact">
       <thead>
         <tr>
-          <th>Ab Datum</th>
-          <th>Wochentage</th>
-          <th>Startzeit</th>
-          <th>Endzeit</th>
+          <th><?= SettingsUiText::e('Ab Datum') ?></th>
+          <th><?= SettingsUiText::e('Wochentage') ?></th>
+          <th><?= SettingsUiText::e('Startzeit') ?></th>
+          <th><?= SettingsUiText::e('Endzeit') ?></th>
           <th></th>
         </tr>
       </thead>
       <tbody>
         <?php if ($calendarWorkingHours === []) : ?>
           <tr>
-            <td colspan="5" class="dg-muted">Noch keine Arbeitszeiten hinterlegt.</td>
+            <td colspan="5" class="dg-muted"><?= SettingsUiText::e('Noch keine Arbeitszeiten hinterlegt.') ?></td>
           </tr>
         <?php else : ?>
           <?php foreach ($calendarWorkingHours as $row) : ?>
@@ -47,7 +47,7 @@ $slotStep = CalendarWorkingHoursRepository::slotStepMinutes();
                 <form method="post" action="<?= View::escape(SettingsRegistry::tabUrl('arbeitszeiten')) ?>" class="dg-inline-form">
                   <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                   <input type="hidden" name="working_hours_id" value="<?= (int) $row['id'] ?>">
-                  <button type="submit" name="working_hours_delete" value="1" class="dg-button dg-button--danger dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>>Löschen</button>
+                  <button type="submit" name="working_hours_delete" value="1" class="dg-button dg-button--danger dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>><?= SettingsUiText::e('Löschen') ?></button>
                 </form>
               </td>
             </tr>
@@ -58,19 +58,19 @@ $slotStep = CalendarWorkingHoursRepository::slotStepMinutes();
   </div>
 
   <details class="dg-collapsible-form">
-    <summary class="dg-subsection-title dg-collapsible-form__summary">Neue Arbeitszeit hinzufügen</summary>
+    <summary class="dg-subsection-title dg-collapsible-form__summary"><?= SettingsUiText::e('Neue Arbeitszeit hinzufügen') ?></summary>
     <div class="dg-collapsible-form__body">
   <form class="dg-form" method="post" action="<?= View::escape(SettingsRegistry::tabUrl('arbeitszeiten')) ?>">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
 
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Ab Datum *</span>
+        <span><?= SettingsUiText::e('Ab Datum *') ?></span>
         <input type="date" name="start_date" value="<?= View::escape($defaultDate) ?>" required<?= !$dbConnected ? ' disabled' : '' ?>>
         <small class="dg-field-hint">Gilt für alle Termine ab diesem Datum (z. B. <?= View::escape(substr($defaultDate, 0, 4)) ?>-01-01 für das ganze Jahr).</small>
       </label>
       <label class="dg-field">
-        <span>Startzeit *</span>
+        <span><?= SettingsUiText::e('Startzeit *') ?></span>
         <select name="start_time" required<?= !$dbConnected ? ' disabled' : '' ?>>
           <?php foreach ($timeOptions as $time) : ?>
             <option value="<?= View::escape($time) ?>"<?= $time === '09:00' ? ' selected' : '' ?>><?= View::escape($time) ?></option>
@@ -78,7 +78,7 @@ $slotStep = CalendarWorkingHoursRepository::slotStepMinutes();
         </select>
       </label>
       <label class="dg-field">
-        <span>Endzeit *</span>
+        <span><?= SettingsUiText::e('Endzeit *') ?></span>
         <select name="end_time" required<?= !$dbConnected ? ' disabled' : '' ?>>
           <?php foreach ($timeOptions as $time) : ?>
             <option value="<?= View::escape($time) ?>"<?= $time === '17:00' ? ' selected' : '' ?>><?= View::escape($time) ?></option>
@@ -88,7 +88,7 @@ $slotStep = CalendarWorkingHoursRepository::slotStepMinutes();
     </div>
 
     <fieldset class="dg-form-section dg-field dg-field--wide dg-working-hours-weekdays">
-      <legend>Wochentage *</legend>
+      <legend><?= SettingsUiText::e('Wochentage *') ?></legend>
       <div class="dg-working-hours-weekdays__grid">
         <?php foreach ($weekdayLabels as $num => $label) : ?>
           <label class="dg-working-hours-weekday">
@@ -97,11 +97,11 @@ $slotStep = CalendarWorkingHoursRepository::slotStepMinutes();
           </label>
         <?php endforeach; ?>
       </div>
-      <small class="dg-field-hint">Nur an angehakten Tagen werden Termine angeboten.</small>
+      <small class="dg-field-hint"><?= SettingsUiText::e('Nur an angehakten Tagen werden Termine angeboten.') ?></small>
     </fieldset>
 
     <div class="dg-form-actions">
-      <button type="submit" name="working_hours_save" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>>Arbeitszeit hinzufügen</button>
+      <button type="submit" name="working_hours_save" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= SettingsUiText::e('Arbeitszeit hinzufügen') ?></button>
     </div>
   </form>
     </div>

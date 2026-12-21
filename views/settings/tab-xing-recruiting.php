@@ -12,54 +12,54 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
 
   <div class="dg-panel dg-panel--notice">
     <p>
-      Xing E-Recruiting veröffentlicht Stellenanzeigen auf Xing Jobs.
-      <strong>Voraussetzung:</strong> gültiger Kunden-Jobvertrag (organization_id und order_id von Xing)
-      sowie eine freigegebene Developer-App mit Recht <code>vendor_jobs</code>.
+      <?= SettingsUiText::e('Xing E-Recruiting veröffentlicht Stellenanzeigen auf Xing Jobs.') ?>
+      <strong><?= SettingsUiText::e('Voraussetzung:') ?></strong> <?= SettingsUiText::e('gültiger Kunden-Jobvertrag (organization_id und order_id von Xing)
+      sowie eine freigegebene Developer-App mit Recht') ?> <code>vendor_jobs</code>.
     </p>
     <p class="dg-muted">
-      Kontakt Xing: e-recruiting-api@xing.com · Doku:
+      <?= SettingsUiText::e('Kontakt Xing: e-recruiting-api@xing.com · Doku:') ?>
       <a href="https://dev.xing.com/partners/job_integration/api_docs" target="_blank" rel="noopener">dev.xing.com</a>
     </p>
-    <p><strong>Status:</strong> <?= View::escape((string) ($form['status_label'] ?? '')) ?></p>
+    <p><strong><?= SettingsUiText::e('Status:') ?></strong> <?= View::escape((string) ($form['status_label'] ?? '')) ?></p>
   </div>
 
   <?php if (!$dbConnected) : ?>
-    <div class="dg-flash dg-flash--warning">Datenbank nicht verbunden — Einstellungen können trotzdem gespeichert werden.</div>
+    <div class="dg-flash dg-flash--warning"><?= SettingsUiText::e('Datenbank nicht verbunden — Einstellungen können trotzdem gespeichert werden.') ?></div>
   <?php endif; ?>
 
   <section class="dg-form-section">
-    <h2 class="dg-subsection-title">Schalter</h2>
+    <h2 class="dg-subsection-title"><?= SettingsUiText::e('Schalter') ?></h2>
     <div class="dg-form-grid">
       <label class="dg-field dg-field--checkbox">
         <span class="dg-checkbox">
           <input type="checkbox" name="xing_enabled" value="1"<?= !empty($form['enabled']) ? ' checked' : '' ?>>
-          <span>Xing-Export aktivieren</span>
+          <span><?= SettingsUiText::e('Xing-Export aktivieren') ?></span>
         </span>
       </label>
       <label class="dg-field dg-field--checkbox">
         <span class="dg-checkbox">
           <input type="checkbox" name="xing_use_test_contract" value="1"<?= !empty($form['use_test_contract']) ? ' checked' : '' ?>>
-          <span>Xing-Test-IDs nutzen (nur Entwicklung, Postings max. 1 Tag)</span>
+          <span><?= SettingsUiText::e('Xing-Test-IDs nutzen (nur Entwicklung, Postings max. 1 Tag)') ?></span>
         </span>
       </label>
       <label class="dg-field dg-field--checkbox">
         <span class="dg-checkbox">
           <input type="checkbox" name="xing_auto_activate" value="1"<?= !empty($form['auto_activate']) ? ' checked' : '' ?>>
-          <span>Nach Anlegen sofort auf Xing aktivieren</span>
+          <span><?= SettingsUiText::e('Nach Anlegen sofort auf Xing aktivieren') ?></span>
         </span>
       </label>
       <label class="dg-field dg-field--checkbox">
         <span class="dg-checkbox">
           <input type="checkbox" name="xing_auto_publish_queued" value="1"<?= !empty($form['auto_publish_queued']) ? ' checked' : '' ?>>
-          <span>Vorgemerkte Stellen beim Speichern automatisch an Xing senden</span>
+          <span><?= SettingsUiText::e('Vorgemerkte Stellen beim Speichern automatisch an Xing senden') ?></span>
         </span>
       </label>
     </div>
   </section>
 
   <section class="dg-form-section">
-    <h2 class="dg-subsection-title">Jobvertrag</h2>
-    <p class="dg-muted">Ohne Vertrag blockiert das CRM den API-Publish. Test-IDs nur mit gesetztem Haken oben.</p>
+    <h2 class="dg-subsection-title"><?= SettingsUiText::e('Jobvertrag') ?></h2>
+    <p class="dg-muted"><?= SettingsUiText::e('Ohne Vertrag blockiert das CRM den API-Publish. Test-IDs nur mit gesetztem Haken oben.') ?></p>
     <div class="dg-form-grid">
       <label class="dg-field">
         <span>organization_id</span>
@@ -70,7 +70,7 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
         <input type="text" name="xing_order_id" value="<?= View::escape((string) ($form['order_id'] ?? '')) ?>" maxlength="32" inputmode="numeric"<?= !empty($form['use_test_contract']) ? ' disabled' : '' ?>>
       </label>
       <div class="dg-field dg-field--wide">
-        <span>Wirksam</span>
+        <span><?= SettingsUiText::e('Wirksam') ?></span>
         <p class="dg-muted">
           Org <?= View::escape((string) ($form['effective_organization_id'] ?? '—')) ?>
           · Order <?= View::escape((string) ($form['effective_order_id'] ?? '—')) ?>
@@ -80,11 +80,11 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
   </section>
 
   <section class="dg-form-section">
-    <h2 class="dg-subsection-title">OAuth (App + Benutzer)</h2>
-    <p class="dg-muted">Consumer Key/Secret aus dem Xing Developer Portal; Access Token nach Benutzer-Freigabe (OAuth 1.0a).</p>
+    <h2 class="dg-subsection-title"><?= SettingsUiText::e('OAuth (App + Benutzer)') ?></h2>
+    <p class="dg-muted"><?= SettingsUiText::e('Consumer Key/Secret aus dem Xing Developer Portal; Access Token nach Benutzer-Freigabe (OAuth 1.0a).') ?></p>
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Consumer Key</span>
+        <span><?= SettingsUiText::e('Consumer Key') ?></span>
         <input type="text" name="xing_consumer_key" value="<?= View::escape((string) ($form['consumer_key'] ?? '')) ?>" maxlength="255" autocomplete="off">
       </label>
       <label class="dg-field">
@@ -103,20 +103,20 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
   </section>
 
   <section class="dg-form-section">
-    <h2 class="dg-subsection-title">Anzeige auf Xing</h2>
+    <h2 class="dg-subsection-title"><?= SettingsUiText::e('Anzeige auf Xing') ?></h2>
     <div class="dg-form-grid">
       <label class="dg-field">
-        <span>Firmenname (optional)</span>
-        <input type="text" name="xing_company_name" value="<?= View::escape((string) ($form['company_name'] ?? '')) ?>" maxlength="255" placeholder="sonst Firmendaten aus Einstellungen">
+        <span><?= SettingsUiText::e('Firmenname (optional)') ?></span>
+        <input type="text" name="xing_company_name" value="<?= View::escape((string) ($form['company_name'] ?? '')) ?>" maxlength="255" placeholder="<?= SettingsUiText::e('sonst Firmendaten aus Einstellungen') ?>">
       </label>
       <label class="dg-field dg-field--wide">
-        <span>Xing-Unternehmensprofil-URL (optional)</span>
-        <input type="url" name="xing_company_profile_url" value="<?= View::escape((string) ($form['company_profile_url'] ?? '')) ?>" maxlength="500" placeholder="https://www.xing.com/pages/…">
+        <span><?= SettingsUiText::e('Xing-Unternehmensprofil-URL (optional)') ?></span>
+        <input type="url" name="xing_company_profile_url" value="<?= View::escape((string) ($form['company_profile_url'] ?? '')) ?>" maxlength="500" placeholder="<?= SettingsUiText::e('https://www.xing.com/pages/…') ?>">
       </label>
     </div>
   </section>
 
   <div class="dg-form-actions">
-    <button type="submit" class="dg-button dg-button--primary">Speichern</button>
+    <button type="submit" class="dg-button dg-button--primary"><?= SettingsUiText::e('Speichern') ?></button>
   </div>
 </form>

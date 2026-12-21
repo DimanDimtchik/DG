@@ -608,6 +608,7 @@ spl_autoload_register(static function (string $class): void {
         'OrderUiText' => '/src/Order/OrderUiText.php',
         'WarehouseUiText' => '/src/Inventory/WarehouseUiText.php',
         'HrUiText' => '/src/Hr/HrUiText.php',
+        'SettingsUiText' => '/src/Settings/SettingsUiText.php',
         'ContactFileImportService' => '/src/Contact/ContactFileImportService.php',
         'ContactImportSonstigesNumbers' => '/src/Contact/ContactImportSonstigesNumbers.php',
         'ContactImportStagingStore' => '/src/Contact/ContactImportStagingStore.php',
