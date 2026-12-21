@@ -68,7 +68,7 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
       <summary>Stamm</summary>
       <div class="dg-form-accordion__body">
         <div class="dg-form-grid">
-          <label class="dg-field"><span>Benutzername *</span><input name="login" value="<?= View::escape($form['login']) ?>" required></label>
+          <label class="dg-field"><span>Benutzername *</span><input name="login" value="<?= View::escape($form['login']) ?>" required translate="no"></label>
           <label class="dg-field">
             <span>Anrede</span>
             <select name="salutation" id="contact_salutation" data-salutation-select>
@@ -77,10 +77,10 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
               <?php endforeach; ?>
             </select>
           </label>
-          <label class="dg-field"><span>Vorname</span><input name="first_name" value="<?= View::escape($form['first_name']) ?>"></label>
-          <label class="dg-field"><span>Nachname</span><input name="last_name" value="<?= View::escape($form['last_name']) ?>"></label>
-          <label class="dg-field"><span>Anzeigename</span><input name="display_name" value="<?= View::escape($form['display_name']) ?>"></label>
-          <label class="dg-field"><span>Firmenname</span><input name="company_name" value="<?= View::escape($form['company_name']) ?>"></label>
+          <label class="dg-field"><span>Vorname</span><input name="first_name" value="<?= View::escape($form['first_name']) ?>" translate="no"></label>
+          <label class="dg-field"><span>Nachname</span><input name="last_name" value="<?= View::escape($form['last_name']) ?>" translate="no"></label>
+          <label class="dg-field"><span>Anzeigename</span><input name="display_name" value="<?= View::escape($form['display_name']) ?>" translate="no"></label>
+          <label class="dg-field"><span>Firmenname</span><input name="company_name" value="<?= View::escape($form['company_name']) ?>" translate="no"></label>
           <label class="dg-field dg-field--wide">
             <span>Rolle</span>
             <select name="contact_role" id="contact_role" required data-role-select>
@@ -199,8 +199,8 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
             <span>Kundennummer beim Lieferanten</span>
             <input name="supplier_customer_number" value="<?= View::escape($form['supplier_customer_number'] ?? '') ?>" placeholder="Ihre Kontonummer beim Lieferanten (z. B. von Rechnungen)">
           </label>
-          <label class="dg-field"><span>Steuernummer</span><input name="tax_number" value="<?= View::escape($form['tax_number']) ?>"></label>
-          <label class="dg-field"><span>USt-IdNr.</span><input name="vat_id" value="<?= View::escape($form['vat_id']) ?>"></label>
+          <label class="dg-field"><span>Steuernummer</span><input name="tax_number" value="<?= View::escape($form['tax_number']) ?>" translate="no"></label>
+          <label class="dg-field"><span>USt-IdNr.</span><input name="vat_id" value="<?= View::escape($form['vat_id']) ?>" translate="no"></label>
           <label class="dg-field"><span>Handelsregister</span><input name="commercial_register" value="<?= View::escape($form['commercial_register'] ?? '') ?>" placeholder="z. B. Amtsgericht Stuttgart HRA 590261"></label>
           <label class="dg-field"><span>WEEE-Registrierungsnr.</span><input name="weee_registration" value="<?= View::escape($form['weee_registration'] ?? '') ?>" placeholder="z. B. DE 69804700"></label>
         </div>

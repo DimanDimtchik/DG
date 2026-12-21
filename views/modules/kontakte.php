@@ -289,9 +289,9 @@ $sections[] = CrmAppSection::make(
             <?php else : ?>
               <?php foreach ($list['items'] as $contact) : ?>
                 <tr>
-                  <td><strong><?= View::escape($contact->login) ?></strong></td>
-                  <td><?= View::escape($contact->listLabel()) ?></td>
-                  <td><?= View::escape($contact->companyName) ?></td>
+                  <td><strong><?= View::keep($contact->login) ?></strong></td>
+                  <td><?= View::keep($contact->listLabel()) ?></td>
+                  <td><?= View::keep($contact->companyName) ?></td>
                   <td><?= View::escape($contact->customerNumber) ?></td>
                   <td><?= ContactChannelLink::emailHtml($contact->email) ?></td>
                   <td><?= View::escape($contact->roleLabel()) ?></td>

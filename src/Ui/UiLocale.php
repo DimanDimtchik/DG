@@ -107,6 +107,12 @@ final class UiLocale
         return self::$current ?? self::DEFAULT;
     }
 
+    /** Seitensprache für `html lang`. Folgt der Oberflächensprache. */
+    public static function htmlLang(): string
+    {
+        return self::current();
+    }
+
     public static function reset(): void
     {
         self::$catalogRoot = null;

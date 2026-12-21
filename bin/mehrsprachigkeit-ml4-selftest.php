@@ -95,7 +95,7 @@ $sidebar = (string) file_get_contents(DG_ROOT . '/views/partials/sidebar-section
 $settings = (string) file_get_contents(DG_ROOT . '/views/modules/einstellungen.php');
 ok(str_contains($layout, 'crm.shell.logout'), 'Benutzermenü liest den Katalog');
 ok(str_contains($layout, 'UiLocale::frameTitle'), 'Seitentitel folgt dem Rahmenkatalog');
-ok(str_contains($layout, 'lang="de"'), 'Seitensprache bleibt bis zur nächsten Mini-ID deutsch');
+ok(str_contains($layout, 'UiLocale::htmlLang()'), 'Seitensprache folgt der Oberflächensprache');
 ok(str_contains($login, 'crm.login.submit'), 'Login liest den Katalog');
 ok(str_contains($profile, 'crm.profile.title'), 'Profil liest den Katalog');
 ok(str_contains($dashboard, 'UiLocale::menuLabel'), 'Dashboard-Kacheln lesen den Katalog');

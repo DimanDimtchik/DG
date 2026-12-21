@@ -611,6 +611,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
             <?= $autoInvoiceNumber ? '' : 'name="invoice_number"' ?>
             id="dg-voucher-invoice-number"
             value="<?= View::escape($invoiceNumberValue) ?>"
+            translate="no"
             maxlength="100"
             <?= $invoiceNumberRequired ? ' required' : '' ?>
             <?= ($readOnly || $autoInvoiceNumber) ? ' readonly' : '' ?>
@@ -898,7 +899,7 @@ $paymentTermsPreview = PaymentTermsService::composeText(
         </label>
         <label class="dg-field dg-field--wide">
           <span>Lieferantenname (Freitext)</span>
-          <input type="text" name="supplier_name" id="dg-voucher-supplier-name" value="<?= View::escape($form['supplier_name'] ?? '') ?>" maxlength="191"<?= $readOnly ? ' readonly' : '' ?>>
+          <input type="text" name="supplier_name" id="dg-voucher-supplier-name" value="<?= View::escape($form['supplier_name'] ?? '') ?>" maxlength="191" translate="no"<?= $readOnly ? ' readonly' : '' ?>>
           <small class="dg-field-hint">Wird vom gewählten Kontakt übernommen, kann bei Bedarf angepasst werden.</small>
         </label>
         <?php if (!$readOnly) : ?>

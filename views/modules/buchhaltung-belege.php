@@ -417,7 +417,7 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
                         $hasChain = $parentId > 0 || VoucherDocumentKind::sanitize((string) ($voucher['document_kind'] ?? '')) !== '';
                       ?>
                       <tr<?= !empty($voucher['is_draft']) ? ' class="dg-buchhaltung-belege__row--draft"' : '' ?>>
-                        <td><?= View::escape(View::formatDateDeLabel((string) ($voucher['voucher_date'] ?? ''))) ?></td>
+                        <td><?= View::keep(View::formatDateDeLabel((string) ($voucher['voucher_date'] ?? ''))) ?></td>
                         <td>
                           <?= View::escape((string) ($voucher['type_label'] ?? '')) ?>
                           <?php if (!empty($voucher['is_draft'])) : ?>
@@ -433,10 +433,10 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
                             <span class="dg-muted">—</span>
                           <?php endif; ?>
                         </td>
-                        <td><?= View::escape((string) ($voucher['supplier_display'] ?? '—')) ?></td>
-                        <td><?= View::escape((string) ($voucher['invoice_number'] ?? '') ?: '—') ?></td>
+                        <td><?= View::keep((string) ($voucher['supplier_display'] ?? '—')) ?></td>
+                        <td><?= View::keep((string) ($voucher['invoice_number'] ?? '') ?: '—') ?></td>
                         <td><?= View::escape((string) ($voucher['description'] ?? '') ?: '—') ?></td>
-                        <td class="dg-table__num"><?= View::escape(VoucherRepository::formatMoney((float) ($voucher['gross_amount'] ?? 0))) ?> €</td>
+                        <td class="dg-table__num"><?= View::keep(VoucherRepository::formatMoney((float) ($voucher['gross_amount'] ?? 0)) . ' €') ?></td>
                         <td class="dg-table__num dg-table__tax-breakdown">
                           <?php
                           $taxLines = $voucher['tax_display_lines'] ?? [];

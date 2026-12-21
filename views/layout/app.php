@@ -22,7 +22,7 @@ $pageTitle = $title . ' – ' . App::config('crm_name');
 $belegeFocus = (string) ($belegeFocus ?? '');
 ?>
 <!DOCTYPE html>
-<html lang="de">
+<html lang="<?= View::escape(UiLocale::htmlLang()) ?>">
 <head>
 <?php View::render('partials/head', compact('pageTitle')); ?>
 </head>
@@ -64,7 +64,7 @@ $belegeFocus = (string) ($belegeFocus ?? '');
         <div class="dg-adminbar__menu dg-adminbar__menu--firm" data-menu>
           <button type="button" class="dg-adminbar__brand dg-adminbar__brand--switch" aria-expanded="false" aria-haspopup="true" data-menu-toggle>
             <img src="<?= View::escape(AppearanceSettings::logoUrl()) ?>" alt="<?= View::escape(AppearanceSettings::logoAlt()) ?>" class="dg-adminbar__logo <?= View::escape(AppearanceSettings::logoShapeClass()) ?>">
-            <span class="dg-adminbar__name"><?= View::escape((string) ($firmSwitcher['current_label'] ?? App::config('crm_name'))) ?></span>
+            <span class="dg-adminbar__name"><?= View::keep((string) ($firmSwitcher['current_label'] ?? App::config('crm_name'))) ?></span>
             <span class="dg-adminbar__caret" aria-hidden="true"></span>
           </button>
           <div class="dg-adminbar__dropdown" role="menu" hidden data-menu-panel>
@@ -83,19 +83,20 @@ $belegeFocus = (string) ($belegeFocus ?? '');
                 $isCurrentFirm = !empty($firmRow['is_current']);
                 $isArchive = (($firmRow['status'] ?? '') === 'archive_readonly');
                 $firmLabel = (string) ($firmRow['label'] ?? $firmRow['domain'] ?? '');
+                $firmShown = View::keep($firmLabel);
                 if ($isArchive) {
-                    $firmLabel .= UiLocale::text('crm.shell.archive', ' (Archiv)');
+                    $firmShown .= View::escape(UiLocale::text('crm.shell.archive', ' (Archiv)'));
                 }
               ?>
               <?php if ($isCurrentFirm) : ?>
-                <span class="dg-adminbar__firm-current" role="menuitem" aria-current="true"><?= View::escape($firmLabel) ?></span>
+                <span class="dg-adminbar__firm-current" role="menuitem" aria-current="true"><?= $firmShown ?></span>
               <?php elseif ($firmSwitchSupportBlocked) : ?>
-                <span class="dg-adminbar__firm-disabled" role="menuitem" aria-disabled="true"><?= View::escape($firmLabel) ?></span>
+                <span class="dg-adminbar__firm-disabled" role="menuitem" aria-disabled="true"><?= $firmShown ?></span>
               <?php else : ?>
                 <form method="post" action="/firm-switch" class="dg-adminbar__firm-form">
                   <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                   <input type="hidden" name="domain" value="<?= View::escape((string) ($firmRow['domain'] ?? '')) ?>">
-                  <button type="submit" role="menuitem"><?= View::escape($firmLabel) ?></button>
+                  <button type="submit" role="menuitem"><?= $firmShown ?></button>
                 </form>
               <?php endif; ?>
             <?php endforeach; ?>
@@ -104,7 +105,7 @@ $belegeFocus = (string) ($belegeFocus ?? '');
       <?php else : ?>
         <a class="dg-adminbar__brand" href="<?= View::escape($homeHref) ?>">
           <img src="<?= View::escape(AppearanceSettings::logoUrl()) ?>" alt="<?= View::escape(AppearanceSettings::logoAlt()) ?>" class="dg-adminbar__logo <?= View::escape(AppearanceSettings::logoShapeClass()) ?>">
-          <span class="dg-adminbar__name"><?= View::escape((string) ($firmSwitcher['current_label'] ?? App::config('crm_name'))) ?></span>
+          <span class="dg-adminbar__name"><?= View::keep((string) ($firmSwitcher['current_label'] ?? App::config('crm_name'))) ?></span>
         </a>
       <?php endif; ?>
     </div>
@@ -152,13 +153,13 @@ $belegeFocus = (string) ($belegeFocus ?? '');
       ?>
       <div class="dg-adminbar__menu dg-adminbar__menu--user" data-menu>
         <button type="button" class="dg-adminbar__user-toggle" aria-expanded="false" aria-haspopup="true" data-menu-toggle>
-          <span class="dg-adminbar__avatar" aria-hidden="true"><?= View::escape(strtoupper(substr($user->displayName, 0, 1))) ?></span>
-          <span class="dg-adminbar__username"><?= View::escape($user->displayName) ?></span>
+          <span class="dg-adminbar__avatar" aria-hidden="true"><?= View::keep(strtoupper(substr($user->displayName, 0, 1))) ?></span>
+          <span class="dg-adminbar__username"><?= View::keep($user->displayName) ?></span>
           <span class="dg-adminbar__caret" aria-hidden="true"></span>
         </button>
         <div class="dg-adminbar__dropdown dg-adminbar__dropdown--right" role="menu" hidden data-menu-panel>
           <div class="dg-adminbar__dropdown-meta">
-            <strong><?= View::escape($user->displayName) ?></strong>
+            <strong><?= View::keep($user->displayName) ?></strong>
             <span><?= View::escape($user->email) ?></span>
             <span><?= View::escape(RoleResolver::roleLabel($user)) ?></span>
           </div>

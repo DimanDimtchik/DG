@@ -112,6 +112,9 @@ final class LetterheadRenderer
         $bodyClass = 'dg-lh-body' . ($forPdf ? ' dg-lh-body--pdf' : '');
 
         $previewScript = $forPdf ? '' : self::previewPaginationScript();
+        $translateGuard = $forPdf
+            ? ''
+            : '<script src="' . htmlspecialchars(Asset::url('/assets/js/ui-translate-guard.js'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '" defer></script>';
 
         return '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">'
             . '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -119,6 +122,7 @@ final class LetterheadRenderer
             . '<style>' . $css . '</style></head><body class="' . $bodyClass . '">'
             . $page
             . $previewScript
+            . $translateGuard
             . '</body></html>';
     }
 

@@ -48,9 +48,12 @@ final class AccountingPrintService
     private static function wrapDocument(string $title, string $company, string $body, array $options = []): string
     {
         $escapedTitle = htmlspecialchars($title, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-        $escapedCompany = htmlspecialchars($company, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-        $date = date('d.m.Y H:i');
+        $escapedCompany = '<span translate="no">' . htmlspecialchars($company, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</span>';
+        $date = '<span translate="no">' . htmlspecialchars(date('d.m.Y H:i'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</span>';
         $forEmail = !empty($options['for_email']);
+        $translateGuard = ($forEmail || !empty($options['hide_print_button']))
+            ? ''
+            : '<script src="' . htmlspecialchars(Asset::url('/assets/js/ui-translate-guard.js'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '" defer></script>';
         $showPrintButton = !$forEmail && empty($options['hide_print_button']);
         $documentStyles = !empty($options['document_styles']);
 
@@ -298,6 +301,7 @@ JS;
     <span>{$escapedTitle}</span>
   </div>
   {$pageMarkScript}
+  {$translateGuard}
 </body>
 </html>
 HTML;
@@ -328,6 +332,7 @@ HTML;
   <h1>{$escapedTitle}</h1>
   <p class="meta">{$escapedCompany} · erstellt {$date}</p>
   {$body}
+  {$translateGuard}
 </body>
 </html>
 HTML;

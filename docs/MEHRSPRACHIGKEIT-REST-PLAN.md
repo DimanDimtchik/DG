@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md).  
 > **Nicht** diese Serie: DATEV/EXTF · ELSTER-XML · Mobile-App · Cloud-Übersetzer · freie Notizen und Mailtexte automatisch übersetzen.
 
-Stand: **2026-12-21** — **ML0 ✅** · **ML1 ✅** · **ML2 ✅** · **ML3 ✅** · **ML4 ✅** (Rahmen auf Kataloge). Nächste ID: **ML5**. Datumshelfer DF2 und Serie DF0–DF7 stehen.
+Stand: **2026-12-21** — **ML0 ✅** · **ML1 ✅** · **ML2 ✅** · **ML3 ✅** · **ML4 ✅** · **ML5 ✅** (`lang` und `translate="no"`). Nächste ID: **ML6**. Datumshelfer DF2 und Serie DF0–DF7 stehen.
 
 ---
 
@@ -62,7 +62,7 @@ Sichtbar geschützt, auch in anderer Sprache: Name, Betrag, IBAN, Belegnummer, S
 | ML2 | [x] 2026-12-21 Katalog laden, Sprache ermitteln, Fallback Deutsch |
 | ML3 | [x] 2026-12-21 Widget, Login, Profil, Speichern je Benutzer |
 | ML4 | [x] 2026-12-21 Rahmen übersetzen: Menü, Buttons, Login, Profil · Kataloge `de` + `en` |
-| ML5 | [ ] `lang` und `translate="no"` |
+| ML5 | [x] 2026-12-21 `lang` und `translate="no"` |
 | ML6 | [ ] Übrige CRM-Masken |
 | ML7 | [ ] Dokumentsprache: Instanz, Kontakt, Beleg |
 | ML8 | [ ] Kundenbeleg, PDF und Begleitmail in Dokumentsprache |
@@ -124,7 +124,7 @@ Poedit Pro und die Seitenübersetzung von Chrome, Edge und Safari gehören nicht
 
 | Ort | Stand |
 |-----|--------|
-| Oberfläche | fest Deutsch, `html lang="de"` in Rahmen, Login und den übrigen eigenen HTML-Seiten |
+| Oberfläche | Rahmen, Login und Kontoseiten setzen `html lang` auf die Oberflächensprache. Übrige Masken bleiben deutsch bis ML6 |
 | Sprachwahl | Widget in der Leiste, auf der Login-Seite und unter Mein Profil. Speichern mit CSRF, danach Seite neu laden. `dg_contacts` ohne Dokumentsprache |
 | Kataloge CRM | `locales/de/` und `locales/en/`, Rahmen in `frame.json`. Menü, Login, Profil und Dashboard-Kacheln folgen der Oberflächensprache. Übrige Masken bleiben deutsch bis ML6 |
 | Profil | `views/modules/profile.php` mit Sprachwahl |
@@ -133,7 +133,7 @@ Poedit Pro und die Seitenübersetzung von Chrome, Edge und Safari gehören nicht
 | Interne Drucke | UStVA, SuSa, BWA, Kassenbuch, Kontoauszug deutsch |
 | Mailvorlagen | deutsch, teils in Einstellungen editierbar |
 | Datum | `DateDisplay` / DF0–DF7. FiBu und Beleg bleiben `TT.MM.JJJJ` |
-| Geschützte Werte | sichtbar, aber ohne `translate="no"` |
+| Geschützte Werte | `translate="no"` an Name, Betrag, Datum, IBAN, Belegnummer und Steuernummer. Browser-Übersetzung bleibt Lesehilfe |
 
 Das ausführliche Inventar steht unter **ML1 · Bestand**.
 
@@ -304,6 +304,20 @@ Menü, Einstellungsnavigation, Leiste, Dashboard, Login, Kontoseiten und Profil 
 | Rückfall | Fehlt Englisch, bleibt der deutsche Text. Der Schlüssel erscheint nicht. |
 
 Maskentitel wie „Kontakt bearbeiten“ und die Felder der Fachmasken bleiben deutsch bis ML6. Speichern in diesen Masken ebenfalls. `html lang` und `translate="no"` folgen in ML5. Datum bleibt `TT.MM.JJJJ`.
+
+---
+
+## ML5 · Seitensprache und geschützte Werte (2026-12-21)
+
+`html lang` folgt der Oberflächensprache. Selftest: `php bin/mehrsprachigkeit-ml5-selftest.php`.
+
+| Ort | Wirkung |
+|-----|---------|
+| Rahmen, Login, Kontoseiten | `lang` ist `de` oder `en`, je nach Wahl. |
+| Name, Betrag, Datum, IBAN, Belegnummer, Steuernummer | `translate="no"`. Der sichtbare Wert bleibt, auch wenn der Browser die Seite übersetzt. |
+| Datum | weiter `TT.MM.JJJJ`. Der Datumshelfer liefert weiter reinen Text. |
+| Druck | Kundenbeleg und interne Drucke bleiben `lang="de"`, bis ML8 die Dokumentsprache setzt. Geschützte Werte im Beleg sind trotzdem markiert. |
+| Öffentliche Website, Kiosk, Wartung | bleiben deutsch. Diese Seiten folgen nicht der CRM-Oberflächensprache. |
 
 ---
 

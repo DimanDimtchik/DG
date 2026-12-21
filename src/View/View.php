@@ -35,6 +35,36 @@ final class View
         return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
+    /**
+     * Sichtbarer Wert, den die Browser-Übersetzung nicht anfassen soll.
+     * Name, Betrag, Datum, IBAN, Belegnummer, Steuernummer.
+     */
+    public static function keep(?string $value): string
+    {
+        $text = (string) $value;
+        if ($text === '') {
+            return '';
+        }
+
+        return '<span translate="no">' . self::escape($text) . '</span>';
+    }
+
+    /**
+     * Zeile mit festem Vorsatz. Der Wert hinter dem Vorsatz bleibt unübersetzt.
+     *
+     * @param list<string> $prefixes
+     */
+    public static function keepAfter(string $line, array $prefixes): string
+    {
+        foreach ($prefixes as $prefix) {
+            if ($prefix !== '' && str_starts_with($line, $prefix)) {
+                return self::escape($prefix) . self::keep(substr($line, strlen($prefix)));
+            }
+        }
+
+        return self::escape($line);
+    }
+
     /** Katalogtext der Oberflächensprache. Siehe {@see UiLocale::t()}. */
     public static function t(string $key): string
     {
@@ -135,6 +165,7 @@ final class View
             'autocomplete' => 'off',
             'inputmode' => 'numeric',
             'maxlength' => '10',
+            'translate' => 'no',
         ];
         if ($name !== '') {
             $attrs['name'] = $name;

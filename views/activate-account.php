@@ -6,7 +6,7 @@
 $pageTitle = UiLocale::text('crm.activate.title', 'Konto aktivieren') . ' – ' . App::config('crm_name');
 ?>
 <!DOCTYPE html>
-<html lang="de">
+<html lang="<?= View::escape(UiLocale::htmlLang()) ?>">
 <head>
 <?php View::render('partials/head', compact('pageTitle')); ?>
 </head>

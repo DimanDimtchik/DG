@@ -62,6 +62,17 @@ foreach (array_slice($companyLines, 0, 2) as $line) {
 $senderLine = implode(' · ', $senderParts);
 $customerName = trim((string) ($customerBox['name'] ?? $customer));
 $customerLines = is_array($customerBox['lines'] ?? null) ? $customerBox['lines'] : [];
+$keepDocLine = static function (string $line): string {
+    return View::keepAfter($line, [
+        'USt-IdNr.: ',
+        'USt-IdNr. ',
+        'Steuernummer: ',
+        'Steuernummer ',
+        'Wirtschafts-ID: ',
+        'Wirtschafts-ID ',
+        'Geschäftsführung / Inhaber: ',
+    ]);
+};
 ?>
 <?php if (empty($forEmail)) : ?>
   <div class="vd-fold-marks" aria-hidden="true"></div>
@@ -75,7 +86,7 @@ $customerLines = is_array($customerBox['lines'] ?? null) ? $customerBox['lines']
       </div>
     <?php endif; ?>
     <?php if ($companyName !== '') : ?>
-      <div class="vd-head__company"><?= View::escape($companyName) ?></div>
+      <div class="vd-head__company"><?= View::keep($companyName) ?></div>
     <?php endif; ?>
   </div>
 </div>
@@ -85,33 +96,33 @@ $customerLines = is_array($customerBox['lines'] ?? null) ? $customerBox['lines']
   <div class="vd-window"<?= !empty($forEmail) ? ' style="display:table-cell;vertical-align:top;width:55%;"' : '' ?>>
     <?php if ($senderLine !== '') : ?>
       <div class="vd-absender"<?= !empty($forEmail) ? ' style="font-size:10px;color:#5c6678;margin-bottom:6px;text-decoration:underline;"' : '' ?>>
-        <?= View::escape($senderLine) ?>
+        <?= View::keep($senderLine) ?>
       </div>
     <?php endif; ?>
     <div class="vd-empfaenger">
       <?php if ($customerName !== '') : ?>
-        <strong><?= View::escape($customerName) ?></strong><br>
+        <strong><?= View::keep($customerName) ?></strong><br>
       <?php endif; ?>
       <?php foreach ($customerLines as $line) : ?>
-        <?= View::escape((string) $line) ?><br>
+        <?= $keepDocLine((string) $line) ?><br>
       <?php endforeach; ?>
     </div>
   </div>
   <div class="vd-head__side"<?= !empty($forEmail) ? ' style="display:table-cell;vertical-align:top;width:45%;text-align:right;font-size:12px;color:#5c6678;"' : '' ?>>
     <?php foreach (array_slice($companyLines, 2) as $line) : ?>
-      <?= View::escape((string) $line) ?><br>
+      <?= $keepDocLine((string) $line) ?><br>
     <?php endforeach; ?>
   </div>
 </div>
 
 <p class="vd-doc-title"<?= !empty($forEmail) ? ' style="font-size:20px;font-weight:700;margin:0 0 8px;"' : '' ?>><?= View::escape($kindLabel) ?></p>
 <p class="vd-doc-meta"<?= !empty($forEmail) ? ' style="color:#5c6678;font-size:12px;margin:0 0 16px;"' : '' ?>>
-  <?php if ($number !== '') : ?>Nr. <?= View::escape($number) ?> · <?php endif; ?>
-  <?php if ($date !== '') : ?>Datum <?= View::escape(View::formatDateDeLabel($date)) ?><?php endif; ?>
+  <?php if ($number !== '') : ?>Nr. <?= View::keep($number) ?> · <?php endif; ?>
+  <?php if ($date !== '') : ?>Datum <?= View::keep(View::formatDateDeLabel($date)) ?><?php endif; ?>
   <?php if ($isOffer && $validUntilRaw !== '') : ?>
-    · gültig bis <?= View::escape(View::formatDateDeLabel($validUntilRaw)) ?>
+    · gültig bis <?= View::keep(View::formatDateDeLabel($validUntilRaw)) ?>
   <?php elseif ($delivery !== '' && $delivery !== $date && !$isOffer) : ?>
-    · Lieferdatum <?= View::escape(View::formatDateDeLabel($delivery)) ?>
+    · Lieferdatum <?= View::keep(View::formatDateDeLabel($delivery)) ?>
   <?php endif; ?>
   <?php if (!$customerFacing && (string) ($documentStatusLabel ?? '') !== '') : ?>
     · Status <?= View::escape((string) $documentStatusLabel) ?>
@@ -147,9 +158,9 @@ $customerLines = is_array($customerBox['lines'] ?? null) ? $customerBox['lines']
           <tr<?= !empty($doc['is_current']) ? ' style="font-weight:700;"' : '' ?>>
             <td><?= View::escape((string) ($doc['document_label'] ?? '')) ?><?= !empty($doc['is_current']) ? ' (dieses Dokument)' : '' ?></td>
             <td><?= View::escape((string) ($doc['document_status_label'] ?? '—')) ?></td>
-            <td><?= View::escape((string) ($doc['invoice_number'] ?? '')) ?></td>
-            <td><?= View::escape(View::formatDateDeLabel((string) ($doc['voucher_date'] ?? ''))) ?></td>
-            <td class="num"><?= View::escape((string) ($doc['gross_display'] ?? '')) ?> €</td>
+            <td><?= View::keep((string) ($doc['invoice_number'] ?? '')) ?></td>
+            <td><?= View::keep(View::formatDateDeLabel((string) ($doc['voucher_date'] ?? ''))) ?></td>
+            <td class="num"><?= View::keep(trim((string) ($doc['gross_display'] ?? '')) . ' €') ?></td>
           </tr>
         <?php endforeach; ?>
       </tbody>
@@ -188,9 +199,9 @@ $customerLines = is_array($customerBox['lines'] ?? null) ? $customerBox['lines']
         <tr>
           <td<?= !empty($item['is_gift_sale']) ? ' style="font-size:12px;line-height:1.35;"' : '' ?>><?= nl2br(View::escape($title)) ?></td>
           <td class="num"><?= View::escape((string) ($item['quantity'] ?? '1')) ?> <?= View::escape((string) ($item['unit'] ?? '')) ?></td>
-          <td class="num"><?= $fmt($item['unit_price_gross'] ?? 0) ?> €</td>
+          <td class="num"><?= View::keep($fmt($item['unit_price_gross'] ?? 0) . ' €') ?></td>
           <td class="num"><?= (int) ($item['tax_rate'] ?? 19) ?> %</td>
-          <td class="num"><?= $fmt($item['gross_amount'] ?? 0) ?> €</td>
+          <td class="num"><?= View::keep($fmt($item['gross_amount'] ?? 0) . ' €') ?></td>
         </tr>
       <?php endforeach; ?>
     </tbody>
@@ -201,7 +212,7 @@ $customerLines = is_array($customerBox['lines'] ?? null) ? $customerBox['lines']
   <tbody>
     <tr>
       <td>Zwischensumme (netto)</td>
-      <td class="num"><?= $fmt($totals['net'] ?? 0) ?> €</td>
+      <td class="num"><?= View::keep($fmt($totals['net'] ?? 0) . ' €') ?></td>
     </tr>
     <?php foreach (($totals['by_rate'] ?? []) as $taxRow) : ?>
       <?php
@@ -213,18 +224,18 @@ $customerLines = is_array($customerBox['lines'] ?? null) ? $customerBox['lines']
       ?>
       <tr>
         <td><?= View::escape($label) ?></td>
-        <td class="num"><?= $taxAmt == 0.0 && $rate === 0 ? '—' : $fmt($taxAmt) . ' €' ?></td>
+        <td class="num"><?= $taxAmt == 0.0 && $rate === 0 ? '—' : View::keep($fmt($taxAmt) . ' €') ?></td>
       </tr>
     <?php endforeach; ?>
     <?php if (($totals['by_rate'] ?? []) === [] && VoucherRepository::parseMoney($totals['tax'] ?? 0) > 0) : ?>
       <tr>
         <td>zzgl. Umsatzsteuer</td>
-        <td class="num"><?= $fmt($totals['tax'] ?? 0) ?> €</td>
+        <td class="num"><?= View::keep($fmt($totals['tax'] ?? 0) . ' €') ?></td>
       </tr>
     <?php endif; ?>
     <tr class="total">
       <td>Gesamtbetrag</td>
-      <td class="num"><?= $fmt($totals['gross'] ?? 0) ?> €</td>
+      <td class="num"><?= View::keep($fmt($totals['gross'] ?? 0) . ' €') ?></td>
     </tr>
     <?php
       $discountAmountPrint = VoucherRepository::parseMoney($voucher['discount_amount'] ?? 0);
@@ -240,7 +251,7 @@ $customerLines = is_array($customerBox['lines'] ?? null) ? $customerBox['lines']
     <?php if ($discountAmountPrint > 0.0) : ?>
       <tr>
         <td>Abzgl. Rabatt / Skonto</td>
-        <td class="num">− <?= $fmt($discountAmountPrint) ?> €</td>
+        <td class="num">− <?= View::keep($fmt($discountAmountPrint) . ' €') ?></td>
       </tr>
     <?php endif; ?>
     <?php foreach ($giftRedemptionRows as $gPrintRow) : ?>
@@ -258,13 +269,13 @@ $customerLines = is_array($customerBox['lines'] ?? null) ? $customerBox['lines']
       ?>
       <tr>
         <td>Abzgl. Gutschein <?= View::escape($gLabel) ?></td>
-        <td class="num">− <?= $fmt($gAmt) ?> €</td>
+        <td class="num">− <?= View::keep($fmt($gAmt) . ' €') ?></td>
       </tr>
     <?php endforeach; ?>
     <?php if ($giftRedeemedPrint > 0.0 && $giftRedemptionRows === []) : ?>
       <tr>
         <td>Abzgl. Gutschein</td>
-        <td class="num">− <?= $fmt($giftRedeemedPrint) ?> €</td>
+        <td class="num">− <?= View::keep($fmt($giftRedeemedPrint) . ' €') ?></td>
       </tr>
     <?php endif; ?>
     <?php
@@ -278,7 +289,7 @@ $customerLines = is_array($customerBox['lines'] ?? null) ? $customerBox['lines']
     <?php if ($showGiftDue) : ?>
       <tr class="total">
         <td><strong>Zahlbetrag</strong></td>
-        <td class="num"><strong><?= $fmt($amountDuePrint) ?> €</strong></td>
+        <td class="num"><strong><?= View::keep($fmt($amountDuePrint) . ' €') ?></strong></td>
       </tr>
     <?php endif; ?>
     <?php if (is_array($finalSummary) && ($finalSummary['partials'] ?? []) !== []) : ?>
@@ -286,17 +297,17 @@ $customerLines = is_array($customerBox['lines'] ?? null) ? $customerBox['lines']
         <tr>
           <td>
             Abzgl. Anzahlung
-            <?= View::escape((string) (($partial['invoice_number'] ?? '') !== '' ? $partial['invoice_number'] : ('#' . (int) ($partial['id'] ?? 0)))) ?>
+            <?= View::keep((string) (($partial['invoice_number'] ?? '') !== '' ? $partial['invoice_number'] : ('#' . (int) ($partial['id'] ?? 0)))) ?>
             <?php if (($partial['voucher_date'] ?? '') !== '') : ?>
-              (<?= View::escape(View::formatDateDeLabel((string) $partial['voucher_date'])) ?>)
+              (<?= View::keep(View::formatDateDeLabel((string) $partial['voucher_date'])) ?>)
             <?php endif; ?>
           </td>
-          <td class="num">− <?= View::escape((string) ($partial['gross_display'] ?? '')) ?> €</td>
+          <td class="num">− <?= View::keep(trim((string) ($partial['gross_display'] ?? '')) . ' €') ?></td>
         </tr>
       <?php endforeach; ?>
       <tr class="total">
         <td><strong>Restbetrag</strong></td>
-        <td class="num"><strong><?= View::escape((string) ($finalSummary['remaining_display'] ?? '0,00')) ?> €</strong></td>
+        <td class="num"><strong><?= View::keep(trim((string) ($finalSummary['remaining_display'] ?? '0,00')) . ' €') ?></strong></td>
       </tr>
     <?php endif; ?>
   </tbody>
@@ -330,14 +341,14 @@ $customerLines = is_array($customerBox['lines'] ?? null) ? $customerBox['lines']
   <div class="vd-bank"<?= !empty($forEmail) ? ' style="margin-top:16px;font-size:12px;"' : '' ?>>
     <strong>Zahlungsinformationen</strong><br>
     <?php if (($primaryBank['holder'] ?? '') !== '') : ?>
-      <?= View::escape((string) $primaryBank['holder']) ?><br>
+      <?= View::keep((string) $primaryBank['holder']) ?><br>
     <?php endif; ?>
-    IBAN <?= View::escape((string) ($primaryBank['iban'] ?? '')) ?>
+    IBAN <?= View::keep((string) ($primaryBank['iban'] ?? '')) ?>
     <?php if (($primaryBank['bank'] ?? '') !== '') : ?>
       · <?= View::escape((string) $primaryBank['bank']) ?>
     <?php endif; ?>
     <?php if (($primaryBank['bic'] ?? '') !== '') : ?>
-      · BIC <?= View::escape((string) $primaryBank['bic']) ?>
+      · BIC <?= View::keep((string) $primaryBank['bic']) ?>
     <?php endif; ?>
   </div>
 <?php endif; ?>
@@ -381,7 +392,7 @@ $paymentTermsText = trim((string) ($paymentTermsText ?? ''));
 <?php if ($mandatoryLines !== []) : ?>
   <div class="vd-mandatory"<?= !empty($forEmail) ? ' style="margin-top:12px;font-size:10px;color:#5c6678;"' : '' ?>>
     <?php foreach ($mandatoryLines as $line) : ?>
-      <div><?= View::escape((string) $line) ?></div>
+      <div><?= $keepDocLine((string) $line) ?></div>
     <?php endforeach; ?>
   </div>
 <?php endif; ?>
