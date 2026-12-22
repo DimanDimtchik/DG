@@ -17,14 +17,14 @@ final class KichelApi
         $user = AuthService::user();
         if (!$user || !RoleResolver::isStaff($user)) {
             http_response_code(403);
-            echo json_encode(['success' => false, 'message' => 'Keine Berechtigung.'], JSON_UNESCAPED_UNICODE);
+            echo json_encode(['success' => false, 'message' => KichelUiText::message('Keine Berechtigung.')], JSON_UNESCAPED_UNICODE);
 
             return;
         }
 
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !Csrf::verify($_POST['_csrf'] ?? null)) {
             http_response_code(403);
-            echo json_encode(['success' => false, 'message' => 'Ungültiges Formular.'], JSON_UNESCAPED_UNICODE);
+            echo json_encode(['success' => false, 'message' => KichelUiText::message('Ungültiges Formular.')], JSON_UNESCAPED_UNICODE);
 
             return;
         }
@@ -36,7 +36,7 @@ final class KichelApi
             $result = KichelQualityService::applyUserFeedback($logId, $rating, $user->id);
             echo json_encode([
                 'success' => $result['ok'],
-                'message' => $result['message'],
+                'message' => KichelUiText::message((string) $result['message']),
             ], JSON_UNESCAPED_UNICODE);
 
             return;
@@ -53,7 +53,7 @@ final class KichelApi
             $result
         );
 
-        $data = KichelRoleView::forUser($user, $result);
+        $data = KichelUiText::presentClientPayload(KichelRoleView::forUser($user, $result));
         if ($logId !== null) {
             $data['log_id'] = $logId;
         }

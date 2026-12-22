@@ -23,7 +23,7 @@ $kichelIconClass = str_ends_with($kichelIconPath, '.jpg') || str_ends_with($kich
       <span><?= View::escape(UiLocale::text('crm.kichel.lead', 'Schnelle Hilfe im CRM')) ?></span>
     </div>
     <span class="dg-kichel-panel__admin">
-      <a class="dg-kichel-action" href="/superkihel" data-kichel-super>Super-Kichel</a>
+      <a class="dg-kichel-action" href="/superkihel" data-kichel-super><?= KichelUiText::e('Super-Kichel') ?></a>
       <?php if ($kichelIsAdmin) : ?>
         <a href="/app?page=kichel-protokoll" data-kichel-protokoll><?= View::escape(UiLocale::text('crm.kichel.log', 'Protokoll')) ?></a>
       <?php endif; ?>
@@ -52,8 +52,9 @@ $kichelIconClass = str_ends_with($kichelIconPath, '.jpg') || str_ends_with($kich
   window.dgKichel = {
     apiUrl: '/api/kichel',
     csrf: <?= json_encode(Csrf::token(), JSON_THROW_ON_ERROR) ?>,
-    chatVersion: '5',
-    disclaimer: <?= json_encode(KichelDisclaimer::text(), JSON_THROW_ON_ERROR) ?>
+    chatVersion: '6',
+    disclaimer: <?= json_encode(KichelUiText::shown(KichelDisclaimer::text()), JSON_THROW_ON_ERROR) ?>,
+    i18n: <?= json_encode(KichelUiText::jsStrings(), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) ?>
   };
 </script>
 <script src="<?= View::escape(Asset::url('/assets/js/kichel.js')) ?>" defer></script>

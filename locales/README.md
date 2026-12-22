@@ -17,6 +17,7 @@ Laufzeit: JSON unter `locales/{sprache}/`. `UiLocale` führt alle `*.json` einer
 | `website.json` | Website-Verwaltung: Seiten, Formulare, Menü, Kopf & Fuß, Design, Statistik, Gutschein-Flyer |
 | `public.json` | Öffentlich: Terminbuchung, Kiosk, Recruiting `/rekrut`, Wartung, Installer |
 | `kdv.json` | KDV / Import: SaaS-Kunden, Bereitstellung, Rumpf-WJ, Umfirmierung, Import-Freigabe, Website-Import, Support-Freigabe |
+| `kichel.json` | Kichel: Widget-Rest, Protokoll, Super-Kichel |
 
 Welle 1: `de` und `en`. Fehlt ein englischer Text, zeigt die Oberfläche den deutschen Text. Der Schlüssel erscheint nicht.
 
