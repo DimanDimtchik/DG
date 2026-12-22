@@ -69,6 +69,13 @@ $documentLocale = DocumentLocale::normalize((string) ($documentLocale ?? ($vouch
 $docText = static function (string $key, string $german) use ($documentLocale): string {
     return DocumentLocale::text($documentLocale, $key, $german);
 };
+$printDateLabel = in_array((string) ($kind ?? ''), [
+    VoucherDocumentKind::INVOICE,
+    VoucherDocumentKind::PARTIAL_INVOICE,
+    VoucherDocumentKind::FINAL_INVOICE,
+], true) || (string) ($voucher['voucher_type'] ?? '') === 'credit'
+    ? $docText('crm.documents.invoice_date', 'Rechnungsdatum')
+    : $docText('crm.documents.date', 'Datum');
 $docFill = static function (string $key, array $vars, string $german) use ($documentLocale): string {
     return DocumentLocale::tf($documentLocale, $key, $vars, $german);
 };
@@ -93,6 +100,19 @@ $keepDocLine = static function (string $line) use ($docText): string {
 };
 ?>
 <?php if (empty($forEmail) && empty($forPdf)) : ?>
+  <?php
+    $printIdParts = [trim((string) $kindLabel)];
+    if ($number !== '') {
+        $printIdParts[] = $number;
+    }
+    if ($date !== '') {
+        $printIdParts[] = $printDateLabel . ' ' . View::formatDateDeLabel($date);
+    }
+    if ($delivery !== '' && !$isOffer) {
+        $printIdParts[] = $docText('crm.documents.delivery_date', 'Lieferdatum') . ' ' . View::formatDateDeLabel($delivery);
+    }
+  ?>
+  <div class="vd-print-id"><?= View::escape(implode(' · ', $printIdParts)) ?><span class="vd-print-id__page"></span></div>
   <div class="vd-fold-marks" aria-hidden="true"></div>
 <?php endif; ?>
 
@@ -136,7 +156,7 @@ $keepDocLine = static function (string $line) use ($docText): string {
 <p class="vd-doc-title"<?= !empty($forEmail) ? ' style="font-size:20px;font-weight:700;margin:0 0 8px;"' : '' ?>><?= View::escape($kindLabel) ?></p>
 <p class="vd-doc-meta"<?= !empty($forEmail) ? ' style="color:#5c6678;font-size:12px;margin:0 0 16px;"' : '' ?>>
   <?php if ($number !== '') : ?><?= View::escape($docText('crm.documents.nr', 'Nr.')) ?> <?= View::keep($number) ?> · <?php endif; ?>
-  <?php if ($date !== '') : ?><?= View::escape($docText('crm.documents.date', 'Datum')) ?> <?= View::keep(View::formatDateDeLabel($date)) ?><?php endif; ?>
+  <?php if ($date !== '') : ?><?= View::escape($printDateLabel ?? $docText('crm.documents.date', 'Datum')) ?> <?= View::keep(View::formatDateDeLabel($date)) ?><?php endif; ?>
   <?php if ($isOffer && $validUntilRaw !== '') : ?>
     · <?= View::escape($docText('crm.documents.valid_until', 'gültig bis')) ?> <?= View::keep(View::formatDateDeLabel($validUntilRaw)) ?>
   <?php elseif ($delivery !== '' && $delivery !== $date && !$isOffer) : ?>
@@ -248,7 +268,7 @@ $mailSumTdNumStyle = $mailOn
               $titleStyle = ' style="font-size:12px;line-height:1.35;"';
           }
         ?>
-        <tr>
+        <tr data-vd-gross="<?= View::escape(number_format(VoucherRepository::parseMoney($item['gross_amount'] ?? 0), 2, '.', '')) ?>">
           <td<?= $titleStyle ?>><?= nl2br(View::escape($title)) ?></td>
           <td class="num"<?= $mailTdNumStyle ?>><?= View::escape((string) ($item['quantity'] ?? '1')) ?> <?= View::escape((string) ($item['unit'] ?? '')) ?></td>
           <td class="num"<?= $mailTdNumStyle ?>><?= View::keep($fmt($item['unit_price_gross'] ?? 0) . ' €') ?></td>

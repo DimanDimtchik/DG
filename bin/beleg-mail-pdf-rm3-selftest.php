@@ -129,33 +129,16 @@ function rm3_pdf_html(array $context, string $title): string
 }
 
 /**
+ * @param array<string, mixed> $context
  * @return array{pdf: string, margin_pt: float}
  */
-function rm3_render_pdf(string $html): array
+function rm3_render_pdf(string $html, array $context): array
 {
-    $options = new Dompdf\Options();
-    $options->set('isRemoteEnabled', false);
-    $options->set('isHtml5ParserEnabled', true);
-    $options->set('defaultFont', 'DejaVu Sans');
-    $options->set('defaultMediaType', 'print');
-    $chroot = [];
-    foreach ([DG_ROOT, DG_STORAGE] as $dir) {
-        $real = realpath($dir);
-        if (is_string($real) && $real !== '') {
-            $chroot[] = $real;
-        }
-    }
-    $options->setChroot($chroot);
-    $dompdf = new Dompdf\Dompdf($options);
-    $dompdf->loadHtml($html, 'UTF-8');
-    $dompdf->setPaper('A4', 'portrait');
-    $dompdf->render();
-    $pdf = $dompdf->output();
+    $rendered = VoucherDocumentPdfService::renderHtml($html, VoucherDocumentPdfService::stampFromContext($context));
+    $pdf = $rendered['pdf'];
     ok(is_string($pdf) && str_starts_with($pdf, '%PDF'), 'PDF entsteht');
-    $page = $dompdf->getCss()->get_page_styles()['base'] ?? null;
-    $margin = is_object($page) ? (float) $page->margin_left : 0.0;
 
-    return ['pdf' => $pdf, 'margin_pt' => $margin];
+    return $rendered;
 }
 
 function rm3_page_count(string $pdf): int
@@ -222,6 +205,7 @@ ok(preg_match('/\|\s*RM1\s*\|\s*Beleglogo in Mail und PDF\s*\|\s*\[x\]/u', $plan
 ok(preg_match('/\|\s*RM2\s*\|\s*Positionen und Summen in der Belegmail als Tabelle\s*\|\s*\[x\]/u', $plan) === 1, 'Plan lässt RM2 abgehakt');
 ok(preg_match('/\|\s*RM3\s*\|\s*PDF für Dompdf: Logo, Spalten, Beträge, ohne Leerseiten\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt RM3 ab');
 ok(str_contains($plan, 'Viele Positionen dürfen mehrere Seiten füllen'), 'Plan erlaubt mehrere Seiten bei vielen Positionen');
+ok(str_contains($plan, 'Jede PDF-Seite trägt Belegnummer'), 'Plan verlangt eindeutige Angaben auf jeder PDF-Seite');
 ok(str_contains($todos, '**RM3 ✅**'), 'TODOS nennt RM3 als erledigt');
 ok(str_contains($todos, 'RM4'), 'TODOS zeigt als Nächstes RM4');
 ok(str_contains($printSrc, "'for_pdf' => true"), 'Anhang-HTML fordert die PDF-Hülle');
@@ -289,7 +273,7 @@ foreach (
     ok(str_contains($html, 'Tel. 030 123'), $label . '-PDF-HTML enthält die rechte Firmenspalte');
     ok(str_contains($html, 'USt-IdNr.') && str_contains($html, 'DE123456789'), $label . '-PDF-HTML enthält die USt-IdNr. rechts');
 
-    $rendered = rm3_render_pdf($html);
+    $rendered = rm3_render_pdf($html, $context);
     $pdf = $rendered['pdf'];
     ok(rm3_page_count($pdf) === 1, $label . '-PDF mit wenigen Positionen bleibt eine Seite ohne Leerseite');
     ok($rendered['margin_pt'] >= 36.0, $label . '-PDF hält den Seitenrand von 14 mm ein');
@@ -310,6 +294,10 @@ foreach (
     ok(str_contains($text, '178,50'), $label . '-PDF zeigt den Gesamtbetrag');
     ok(str_contains($text, 'Beratung vor Ort'), $label . '-PDF zeigt die Positionsbezeichnung');
     ok(!str_contains($text, 'DG CRM'), $label . '-PDF trägt keinen abgerutschten Bildschirmfuß');
+    ok(str_contains($text, 'Seite 1 von 1'), $label . '-PDF trägt den Seitenzähler');
+    ok(str_contains($text, $label === 'Rechnung' ? 'Rechnungsdatum' : 'Datum'), $label . '-PDF trägt das Belegdatum auf der Seite');
+    ok(!str_contains($text, 'Übertrag'), $label . '-PDF mit einer Seite braucht keinen Übertrag');
+    ok(str_contains($html, 'data-vd-gross='), $label . '-PDF-HTML kennzeichnet die Positionsbeträge für den Übertrag');
 }
 
 $manyItems = [];
@@ -335,6 +323,7 @@ foreach (
         'items' => $manyItems,
         'voucher' => array_merge(rm3_context($kind)['voucher'], [
             'gross_amount' => '428.40',
+            'delivery_date' => '2026-12-20',
         ]),
         'totalsBreakdown' => [
             'net' => 360.0,
@@ -344,7 +333,7 @@ foreach (
         ],
     ]);
     $manyHtml = rm3_pdf_html($many, (string) $many['pageTitle']);
-    $manyRendered = rm3_render_pdf($manyHtml);
+    $manyRendered = rm3_render_pdf($manyHtml, $many);
     $manyPdf = $manyRendered['pdf'];
     $manyPages = rm3_page_count($manyPdf);
     ok($manyPages >= 2, $label . '-PDF mit vielen Positionen darf mehrere Seiten haben');
@@ -354,7 +343,53 @@ foreach (
     ok(str_contains($manyText, 'Position 36 '), $label . '-PDF mit vielen Positionen zeigt die letzte Position');
     ok(str_contains($manyText, '428,40'), $label . '-PDF mit vielen Positionen zeigt den Gesamtbetrag');
     ok(str_contains($manyText, 'BRUTTO') || str_contains($manyText, 'Brutto'), $label . '-PDF mit vielen Positionen behält die Spalte Brutto');
+    ok(str_contains($manyText, 'Seite 1 von ' . $manyPages), $label . '-PDF mit vielen Positionen zählt die erste Seite');
+    ok(str_contains($manyText, 'Seite ' . $manyPages . ' von ' . $manyPages), $label . '-PDF mit vielen Positionen zählt die letzte Seite');
+    ok(str_contains($manyText, 'Lieferdatum 20.12.2026'), $label . '-PDF mit vielen Positionen nennt das Lieferdatum');
+    ok(str_contains($manyText, 'Übertrag'), $label . '-PDF mit vielen Positionen trägt den Übertrag');
 }
+
+$fiveItems = [];
+for ($i = 1; $i <= 90; $i++) {
+    $fiveItems[] = [
+        'title' => 'Position ' . $i . ' Montage und Material',
+        'quantity' => '1',
+        'unit' => 'Stück',
+        'unit_price_gross' => '11.90',
+        'tax_rate' => 19,
+        'gross_amount' => '11.90',
+    ];
+}
+$five = rm3_context(VoucherDocumentKind::INVOICE, [
+    'logoUrl' => $logoReal,
+    'logoAlt' => 'Firmenlogo',
+    'items' => $fiveItems,
+    'voucher' => array_merge(rm3_context(VoucherDocumentKind::INVOICE)['voucher'], [
+        'gross_amount' => '1071.00',
+        'delivery_date' => '2026-12-20',
+    ]),
+    'totalsBreakdown' => [
+        'net' => 900.0,
+        'tax' => 171.0,
+        'gross' => 1071.0,
+        'by_rate' => [['rate' => 19, 'net' => 900.0, 'tax' => 171.0, 'gross' => 1071.0]],
+    ],
+]);
+$fiveHtml = rm3_pdf_html($five, (string) $five['pageTitle']);
+$fiveRendered = rm3_render_pdf($fiveHtml, $five);
+$fivePdf = $fiveRendered['pdf'];
+$fivePages = rm3_page_count($fivePdf);
+ok($fivePages >= 5, 'Rechnung-PDF mit sehr vielen Positionen füllt mindestens fünf Seiten');
+$fiveText = rm3_pdf_text($fivePdf);
+ok(str_contains($fiveText, 'RE-2026-0012'), 'Fünfseitige Rechnung nennt die Rechnungsnummer');
+ok(str_contains($fiveText, 'Rechnungsdatum 21.12.2026'), 'Fünfseitige Rechnung nennt das Rechnungsdatum');
+ok(str_contains($fiveText, 'Lieferdatum 20.12.2026'), 'Fünfseitige Rechnung nennt das Lieferdatum');
+for ($page = 1; $page <= $fivePages; $page++) {
+    ok(str_contains($fiveText, 'Seite ' . $page . ' von ' . $fivePages), 'Fünfseitige Rechnung trägt Seite ' . $page . ' von ' . $fivePages);
+}
+ok(str_contains($fiveText, 'Übertrag'), 'Fünfseitige Rechnung trägt den Übertrag');
+ok(str_contains($fiveText, 'Position 90 '), 'Fünfseitige Rechnung zeigt die letzte Position');
+ok(str_contains($fiveText, '1.071,00'), 'Fünfseitige Rechnung zeigt den Gesamtbetrag');
 
 @unlink($pngPath);
 @rmdir($mediaDir);
