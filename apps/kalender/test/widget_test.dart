@@ -1,16 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:dg_kalender/app_locale.dart';
 import 'package:dg_kalender/main.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'catalog_harness.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUpAll(() async {
+    await bindTestCatalog();
+  });
+
   testWidgets('App baut MaterialApp', (WidgetTester tester) async {
-    await tester.pumpWidget(const DgKalenderApp());
+    SharedPreferences.setMockInitialValues({});
+    final locale = AppLocaleController();
+    await locale.load(device: const Locale('de'));
+    await tester.pumpWidget(DgKalenderApp(locale: locale));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(MaterialApp), findsOneWidget);
   });
 
   group('normalizeBaseUrl', () {
     test('ergänzt https und entfernt Slash', () {
-      expect(normalizeBaseUrl('dg.ganz-om.de/'), 'https://dg.ganz-om.de');
+      expect(normalizeBaseUrl('firma.example/'), 'https://firma.example');
       expect(normalizeBaseUrl('https://example.com'), 'https://example.com');
     });
 

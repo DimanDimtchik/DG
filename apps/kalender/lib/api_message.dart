@@ -1,12 +1,13 @@
 import 'dart:convert';
 
+import 'app_locale.dart';
+
 /// Mobile-API Fehlerformat (MA1a) + Netzhinweis (MA1d) — identisch in beiden Apps.
 ///
 /// Erfolg: `{ "ok": true, "data": {…} }`
 /// Fehler: `{ "ok": false, "error": "Menschliche Meldung", "code": "snake_case" }`
 
-const apiNetworkErrorMessage =
-    'Keine Verbindung zum Server. Bitte Internet prüfen und erneut versuchen.';
+String get apiNetworkErrorMessage => AppCopy.t('api.offline');
 
 bool apiIsOk(Map<String, dynamic>? res) => res != null && res['ok'] == true;
 
@@ -50,49 +51,39 @@ String apiCodeOf(Object? source) {
   return '';
 }
 
-/// Bekannte API-`code`-Werte → deutsche Fallback-Meldung (wenn `error` leer).
+/// Bekannte API-`code`-Werte → Katalogmeldung (wenn `error` leer).
 String? apiCodeMessage(String code) {
-  switch (code.trim()) {
-    case 'invalid_credentials':
-      return 'Anmeldung fehlgeschlagen. Bitte Zugangsdaten prüfen.';
-    case 'unauthorized':
-      return 'Sitzung abgelaufen. Bitte erneut anmelden.';
-    case 'forbidden':
-      return 'Keine Berechtigung für diese Aktion.';
-    case 'booking_disabled':
-      return 'Online-Terminbuchung ist derzeit ausgeschaltet.';
-    case 'slot_unavailable':
-      return 'Dieser Termin ist nicht mehr frei. Bitte eine andere Zeit wählen.';
-    case 'no_crm_user':
-      return 'Kein CRM-Benutzer mit Ihrem Kontakt verknüpft. Bitte Personal/HR melden.';
-    case 'not_found':
-      return 'Eintrag nicht gefunden.';
-    case 'bad_request':
-      return 'Angaben unvollständig oder ungültig.';
-    case 'method_not_allowed':
-      return 'Aktion so nicht erlaubt.';
-    case 'db_unavailable':
-      return 'Dienst vorübergehend nicht verfügbar.';
-    case 'server_error':
-      return 'Serverfehler. Bitte später erneut versuchen.';
-    case 'bad_response':
-      return 'Unerwartete Antwort vom Server.';
-    case 'rate_limited':
-      return 'Zu viele Versuche. Bitte kurz warten.';
-    case 'network_error':
-    case 'offline':
-      return apiNetworkErrorMessage;
-    default:
-      return null;
+  final key = switch (code.trim()) {
+    'invalid_credentials' => 'api.invalid_credentials',
+    'unauthorized' => 'api.unauthorized',
+    'forbidden' => 'api.forbidden',
+    'booking_disabled' => 'api.booking_disabled',
+    'slot_unavailable' => 'api.slot_unavailable',
+    'no_crm_user' => 'api.no_crm_user',
+    'not_found' => 'api.not_found',
+    'bad_request' => 'api.bad_request',
+    'method_not_allowed' => 'api.method_not_allowed',
+    'db_unavailable' => 'api.db_unavailable',
+    'server_error' => 'api.server_error',
+    'bad_response' => 'api.bad_response',
+    'rate_limited' => 'api.rate_limited',
+    'network_error' || 'offline' => 'api.offline',
+    _ => '',
+  };
+  if (key.isEmpty) {
+    return null;
   }
+  final text = AppCopy.t(key);
+  return text.isEmpty ? null : text;
 }
 
 /// Online-Buchung aus (Code oder bekannte Server-Meldung).
 bool apiIsBookingDisabled(Object? source) {
   if (apiCodeOf(source) == 'booking_disabled') return true;
   final msg = apiUserMessage(source).toLowerCase();
-  return msg.contains('online-terminbuchung') &&
-      (msg.contains('ausgeschaltet') || msg.contains('deaktiviert'));
+  return (msg.contains('online-terminbuchung') &&
+          (msg.contains('ausgeschaltet') || msg.contains('deaktiviert'))) ||
+      (msg.contains('online appointment booking') && msg.contains('switched off'));
 }
 
 /// Slot weg / Konflikt (Code oder bekannte Server-Meldung).
@@ -101,7 +92,9 @@ bool apiIsSlotUnavailable(Object? source) {
   final msg = apiUserMessage(source).toLowerCase();
   return msg.contains('nicht verfügbar') ||
       msg.contains('nicht mehr frei') ||
-      msg.contains('bereits belegt');
+      msg.contains('bereits belegt') ||
+      msg.contains('no longer free') ||
+      msg.contains('already taken');
 }
 
 /// Sitzung abgelaufen (401 / unauthorized).
@@ -115,23 +108,24 @@ bool apiIsSessionExpired(Object? source) {
 bool apiIsRateLimited(Object? source) {
   if (apiCodeOf(source) == 'rate_limited') return true;
   final msg = apiUserMessage(source).toLowerCase();
-  return msg.contains('zu viele versuche');
+  return msg.contains('zu viele versuche') || msg.contains('too many attempts');
 }
 
 /// Login / geschützte Screens: Rate-Limit und abgelaufene Sitzung immer klar.
 String apiAuthUserMessage(
   Object? source, {
-  String fallback = 'Etwas ist schiefgelaufen. Bitte erneut versuchen.',
+  String? fallback,
 }) {
+  final resolved = fallback ?? AppCopy.t('api.generic');
   if (apiIsRateLimited(source)) {
     return apiCodeMessage('rate_limited') ??
-        apiUserMessage(source, fallback: fallback);
+        apiUserMessage(source, fallback: resolved);
   }
   if (apiIsSessionExpired(source)) {
     return apiCodeMessage('unauthorized') ??
-        apiUserMessage(source, fallback: fallback);
+        apiUserMessage(source, fallback: resolved);
   }
-  return apiUserMessage(source, fallback: fallback);
+  return apiUserMessage(source, fallback: resolved);
 }
 
 String _sanitizeException(String raw) {
@@ -147,7 +141,7 @@ String _sanitizeException(String raw) {
     }
   }
   if (s.isEmpty) {
-    return 'Etwas ist schiefgelaufen. Bitte erneut versuchen.';
+    return AppCopy.t('api.generic');
   }
   return s;
 }
@@ -155,10 +149,11 @@ String _sanitizeException(String raw) {
 /// Menschliche Meldung aus API-Map, Exception oder String.
 String apiUserMessage(
   Object? source, {
-  String fallback = 'Etwas ist schiefgelaufen. Bitte erneut versuchen.',
+  String? fallback,
 }) {
+  final resolved = fallback ?? AppCopy.t('api.generic');
   if (source == null) {
-    return fallback;
+    return resolved;
   }
   if (source is Map) {
     final error = '${source['error'] ?? ''}'.trim();
@@ -167,19 +162,19 @@ String apiUserMessage(
     }
     final code = '${source['code'] ?? ''}'.trim();
     if (code.isNotEmpty) {
-      return apiCodeMessage(code) ?? fallback;
+      return apiCodeMessage(code) ?? resolved;
     }
     if (source['ok'] == true) {
       return '';
     }
-    return fallback;
+    return resolved;
   }
   if (apiIsNetworkException(source)) {
     return apiNetworkErrorMessage;
   }
   if (source is String) {
     final t = source.trim();
-    if (t.isEmpty) return fallback;
+    if (t.isEmpty) return resolved;
     if (apiIsNetworkException(t)) return apiNetworkErrorMessage;
     return _sanitizeException(t);
   }
@@ -199,7 +194,7 @@ Map<String, dynamic> apiParseJsonBody(List<int> bytes) {
   } catch (_) {
     // fall through
   }
-  return apiFailBody('Unerwartete Antwort vom Server.', 'bad_response');
+  return apiFailBody(AppCopy.t('api.bad_response'), 'bad_response');
 }
 
 Map<String, dynamic> apiNetworkFailBody() =>

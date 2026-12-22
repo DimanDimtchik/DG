@@ -7,24 +7,26 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'api_auth.dart';
-import 'api_base_url.dart';
 import 'api_message.dart';
+import 'app_locale.dart';
+import 'language_choice.dart';
 
 const Color _brandTeal = Color(0xFF0F766E);
 const Color _brandTealDark = Color(0xFF115E59);
 const Color _surfaceMist = Color(0xFFF3F7F6);
-const Locale _localeDe = Locale('de', 'DE');
 
-void main() {
-  runApp(const DgKalenderApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final locale = AppLocaleController();
+  await locale.load();
+  runApp(DgKalenderApp(locale: locale));
 }
 
 /// CRM-Basis-URL normalisieren (https:// ergänzen, Slash am Ende entfernen).
 String normalizeBaseUrl(String raw) {
   var u = raw.trim();
   if (u.isEmpty) {
-    throw ArgumentError('CRM-Adresse fehlt.');
+    throw ArgumentError(AppCopy.t('url.missing'));
   }
   if (!u.contains('://')) {
     u = 'https://$u';
@@ -32,7 +34,7 @@ String normalizeBaseUrl(String raw) {
   u = u.replaceAll(RegExp(r'/+$'), '');
   final parsed = Uri.tryParse(u);
   if (parsed == null || !parsed.hasScheme || parsed.host.isEmpty) {
-    throw ArgumentError('Ungültige CRM-Adresse. Beispiel: https://dg.ganz-om.de');
+    throw ArgumentError(AppCopy.t('url.invalid'));
   }
   return u;
 }
@@ -46,20 +48,33 @@ String formatSlotTime(String slot) {
 String formatSlotFull(String slot) {
   final m = RegExp(r'(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})').firstMatch(slot);
   if (m != null) {
-    return '${m.group(3)}.${m.group(2)}.${m.group(1)} · ${m.group(4)}:${m.group(5)} Uhr';
+    return AppCopy.fill('slot.full', {
+      'date': '${m.group(3)}.${m.group(2)}.${m.group(1)}',
+      'time': '${m.group(4)}:${m.group(5)}',
+    });
   }
   return slot;
 }
 
 String formatDayChip(DateTime d) {
-  const wd = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
   final day = d.day.toString().padLeft(2, '0');
   final month = d.month.toString().padLeft(2, '0');
-  return '${wd[d.weekday - 1]}\n$day.$month.';
+  return '${AppCopy.t('weekday.${d.weekday}')}\n$day.$month.';
 }
 
 String ymd(DateTime d) =>
     '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+String catalogDurationLine(String minutes, String price) {
+  final parts = <String>[];
+  if (minutes.isNotEmpty && minutes != 'null') {
+    parts.add(AppCopy.fill('catalog.duration', {'minutes': minutes}));
+  }
+  if (price.isNotEmpty) {
+    parts.add(price);
+  }
+  return parts.join('  ·  ');
+}
 
 /// M1d — stabile Geräte-ID für Push-Registrierung (FCM-Token folgt, wenn Instanz FCM aktiviert).
 Future<String> ensurePushDeviceId() async {
@@ -191,22 +206,78 @@ ThemeData buildKalenderTheme() {
   );
 }
 
-class DgKalenderApp extends StatelessWidget {
-  const DgKalenderApp({super.key});
+const _supportedLocales = <Locale>[Locale('de'), Locale('en')];
+
+class DgKalenderApp extends StatefulWidget {
+  const DgKalenderApp({super.key, this.locale});
+
+  final AppLocaleController? locale;
+
+  @override
+  State<DgKalenderApp> createState() => _DgKalenderAppState();
+}
+
+class _DgKalenderAppState extends State<DgKalenderApp> {
+  late final AppLocaleController _locale;
+  late final bool _ownsLocale;
+  bool _ready = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final given = widget.locale;
+    if (given != null) {
+      _locale = given;
+      _ownsLocale = false;
+      _ready = true;
+    } else {
+      _locale = AppLocaleController();
+      _ownsLocale = true;
+      _locale.load().whenComplete(() {
+        if (mounted) {
+          setState(() => _ready = true);
+        }
+      });
+    }
+    _locale.addListener(_onLocale);
+  }
+
+  @override
+  void dispose() {
+    _locale.removeListener(_onLocale);
+    if (_ownsLocale) {
+      _locale.dispose();
+    }
+    super.dispose();
+  }
+
+  void _onLocale() {
+    if (mounted) {
+      setState(() {});
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'DG Kalender',
-      locale: _localeDe,
-      supportedLocales: const [_localeDe],
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      theme: buildKalenderTheme(),
-      home: const BootstrapPage(),
+    if (!_ready) {
+      return const MaterialApp(
+        home: Scaffold(body: Center(child: CircularProgressIndicator())),
+      );
+    }
+    return AppLocaleScope(
+      controller: _locale,
+      child: MaterialApp(
+        title: _locale.t('app.title'),
+        locale: _locale.locale,
+        supportedLocales: _supportedLocales,
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        theme: buildKalenderTheme(),
+        home: const BootstrapPage(),
+      ),
     );
   }
 }
@@ -340,9 +411,9 @@ class BrandHero extends StatelessWidget {
                 color: Colors.white.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(999),
               ),
-              child: const Text(
-                'DG Kalender',
-                style: TextStyle(
+              child: Text(
+                appText(context, 'app.name'),
+                style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w600,
                   fontSize: 12,
@@ -393,6 +464,12 @@ class _BootstrapPageState extends State<BootstrapPage> {
   void initState() {
     super.initState();
     _load();
+  }
+
+  @override
+  void dispose() {
+    _url.dispose();
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -449,16 +526,18 @@ class _BootstrapPageState extends State<BootstrapPage> {
     return Scaffold(
       body: Column(
         children: [
-          const BrandHero(
-            title: 'Willkommen',
-            subtitle: 'Verbinden Sie die App mit Ihrem CRM, um Termine zu buchen.',
+          BrandHero(
+            title: appText(context, 'setup.welcome'),
+            subtitle: appText(context, 'setup.subtitle'),
           ),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
               children: [
+                const LanguageChoice(),
+                const SizedBox(height: 16),
                 Text(
-                  'CRM-Adresse',
+                  appText(context, 'setup.address'),
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w700,
                         color: const Color(0xFF134E4A),
@@ -467,15 +546,15 @@ class _BootstrapPageState extends State<BootstrapPage> {
                 const SizedBox(height: 8),
                 TextField(
                   controller: _url,
-                  decoration: const InputDecoration(
-                    hintText: 'https://dg.ganz-om.de',
-                    prefixIcon: Icon(Icons.language_rounded),
+                  decoration: InputDecoration(
+                    hintText: appText(context, 'setup.address_hint'),
+                    prefixIcon: const Icon(Icons.language_rounded),
                   ),
                   keyboardType: TextInputType.url,
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Ohne Slash am Ende. Beispiel: https://dg.ganz-om.de',
+                  appText(context, 'setup.address_help'),
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: const Color(0xFF64748B),
                       ),
@@ -483,7 +562,7 @@ class _BootstrapPageState extends State<BootstrapPage> {
                 const SizedBox(height: 24),
                 FilledButton(
                   onPressed: _saveUrl,
-                  child: const Text('Weiter zur Anmeldung'),
+                  child: Text(appText(context, 'setup.continue')),
                 ),
               ],
             ),
@@ -510,6 +589,14 @@ class _LoginPageState extends State<LoginPage> {
   String? _error;
   bool _busy = false;
 
+  @override
+  void dispose() {
+    _email.dispose();
+    _password.dispose();
+    _name.dispose();
+    super.dispose();
+  }
+
   Future<void> _submit() async {
     setState(() {
       _busy = true;
@@ -527,7 +614,7 @@ class _LoginPageState extends State<LoginPage> {
       };
       final res = await client.post(path, body);
       if (!apiIsOk(res)) {
-        setState(() => _error = apiUserMessage(res, fallback: 'Fehler'));
+        setState(() => _error = apiUserMessage(res, fallback: AppCopy.t('api.error')));
         return;
       }
       final data = res['data'] as Map<String, dynamic>;
@@ -557,39 +644,42 @@ class _LoginPageState extends State<LoginPage> {
       body: Column(
         children: [
           BrandHero(
-            title: _register ? 'Konto anlegen' : 'Anmelden',
-            subtitle: _register
-                ? 'Einmal registrieren, dann Termine direkt in der App buchen.'
-                : 'Melden Sie sich mit Ihrer Kunden-E-Mail an.',
+            title: appText(context, _register ? 'login.register_title' : 'login.title'),
+            subtitle: appText(
+              context,
+              _register ? 'login.register_subtitle' : 'login.subtitle',
+            ),
           ),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
               children: [
+                const LanguageChoice(),
+                const SizedBox(height: 16),
                 if (_register) ...[
                   TextField(
                     controller: _name,
-                    decoration: const InputDecoration(
-                      labelText: 'Name',
-                      prefixIcon: Icon(Icons.person_outline_rounded),
+                    decoration: InputDecoration(
+                      labelText: appText(context, 'login.name'),
+                      prefixIcon: const Icon(Icons.person_outline_rounded),
                     ),
                   ),
                   const SizedBox(height: 12),
                 ],
                 TextField(
                   controller: _email,
-                  decoration: const InputDecoration(
-                    labelText: 'E-Mail',
-                    prefixIcon: Icon(Icons.mail_outline_rounded),
+                  decoration: InputDecoration(
+                    labelText: appText(context, 'login.email'),
+                    prefixIcon: const Icon(Icons.mail_outline_rounded),
                   ),
                   keyboardType: TextInputType.emailAddress,
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: _password,
-                  decoration: const InputDecoration(
-                    labelText: 'Passwort',
-                    prefixIcon: Icon(Icons.lock_outline_rounded),
+                  decoration: InputDecoration(
+                    labelText: appText(context, 'login.password'),
+                    prefixIcon: const Icon(Icons.lock_outline_rounded),
                   ),
                   obscureText: true,
                 ),
@@ -616,12 +706,18 @@ class _LoginPageState extends State<LoginPage> {
                           height: 22,
                           child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                         )
-                      : Text(_register ? 'Konto anlegen' : 'Anmelden'),
+                      : Text(appText(
+                          context,
+                          _register ? 'login.register_title' : 'login.title',
+                        )),
                 ),
                 const SizedBox(height: 8),
                 TextButton(
                   onPressed: () => setState(() => _register = !_register),
-                  child: Text(_register ? 'Bereits Konto? Anmelden' : 'Neu hier? Registrieren'),
+                  child: Text(appText(
+                    context,
+                    _register ? 'login.have_account' : 'login.new_here',
+                  )),
                 ),
               ],
             ),
@@ -684,9 +780,9 @@ class _HomePageState extends State<HomePage> {
         _bookings = apiIsOk(b) ? ((bData?['bookings'] as List?) ?? []) : _bookings;
         _articles = apiIsOk(c) ? ((cData?['articles'] as List?) ?? []) : [];
         _bookingsError =
-            apiIsOk(b) ? null : apiUserMessage(b, fallback: 'Termine konnten nicht geladen werden.');
+            apiIsOk(b) ? null : apiUserMessage(b, fallback: AppCopy.t('bookings.load_failed'));
         _catalogError =
-            apiIsOk(c) ? null : apiUserMessage(c, fallback: 'Katalog konnte nicht geladen werden.');
+            apiIsOk(c) ? null : apiUserMessage(c, fallback: AppCopy.t('catalog.load_failed'));
         _loading = false;
       });
     } catch (e) {
@@ -722,7 +818,7 @@ class _HomePageState extends State<HomePage> {
       if (!mounted) return;
       setState(() => _pushEnabled = true);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Benachrichtigungen aktiviert.')),
+        SnackBar(content: Text(appText(context, 'push.on'))),
       );
     } else {
       await unregisterPushDevice(widget.client);
@@ -730,9 +826,25 @@ class _HomePageState extends State<HomePage> {
       if (!mounted) return;
       setState(() => _pushEnabled = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Benachrichtigungen aus.')),
+        SnackBar(content: Text(appText(context, 'push.off_done'))),
       );
     }
+  }
+
+  Future<void> _openLanguage() async {
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(appText(ctx, 'language.label')),
+        content: const LanguageChoice(),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(appText(ctx, 'common.close')),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<void> _openBooking(Map<String, dynamic> a) async {
@@ -759,7 +871,9 @@ class _HomePageState extends State<HomePage> {
     }
     return {
       'id': articleId,
-      'title': articleId > 0 ? 'Leistung #$articleId' : 'Termin',
+      'title': articleId > 0
+          ? AppCopy.fill('catalog.service', {'id': '$articleId'})
+          : AppCopy.t('catalog.appointment'),
       'duration_minutes': '',
       'price_label': '',
     };
@@ -796,7 +910,7 @@ class _HomePageState extends State<HomePage> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Termin stornieren?'),
+        title: Text(appText(ctx, 'bookings.cancel_ask')),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -805,26 +919,29 @@ class _HomePageState extends State<HomePage> {
             if ('${b['booking_code'] ?? ''}'.isNotEmpty) ...[
               const SizedBox(height: 6),
               Text(
-                'Code: ${b['booking_code']}',
+                appFill(ctx, 'bookings.code', {'code': '${b['booking_code']}'}),
                 style: const TextStyle(color: Color(0xFF64748B), fontWeight: FontWeight.w600),
               ),
             ],
             const SizedBox(height: 14),
             Text(
-              'Der Termin wird storniert und der Slot wieder freigegeben.',
+              appText(ctx, 'bookings.cancel_detail'),
               style: TextStyle(color: Colors.grey.shade700, height: 1.35),
             ),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Abbrechen')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(appText(ctx, 'common.cancel')),
+          ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: FilledButton.styleFrom(
               backgroundColor: const Color(0xFFB91C1C),
               minimumSize: const Size(0, 44),
             ),
-            child: const Text('Stornieren'),
+            child: Text(appText(ctx, 'bookings.cancel')),
           ),
         ],
       ),
@@ -837,12 +954,14 @@ class _HomePageState extends State<HomePage> {
       if (!mounted) return;
       if (apiIsOk(res)) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Termin storniert.')),
+          SnackBar(content: Text(appText(context, 'bookings.cancelled'))),
         );
         await _reload();
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(apiUserMessage(res, fallback: 'Storno fehlgeschlagen.'))),
+          SnackBar(
+            content: Text(apiUserMessage(res, fallback: AppCopy.t('bookings.cancel_failed'))),
+          ),
         );
       }
     } catch (e) {
@@ -855,13 +974,17 @@ class _HomePageState extends State<HomePage> {
 
   Widget _bookingsTab() {
     if (_bookingsError != null) {
-      return EmptyState(icon: Icons.cloud_off_rounded, title: 'Termine nicht ladbar', detail: _bookingsError!);
+      return EmptyState(
+        icon: Icons.cloud_off_rounded,
+        title: appText(context, 'bookings.unloadable'),
+        detail: _bookingsError!,
+      );
     }
     if (_bookings.isEmpty) {
-      return const EmptyState(
+      return EmptyState(
         icon: Icons.event_available_rounded,
-        title: 'Noch keine Termine',
-        detail: 'Unter „Buchen“ eine Leistung wählen und eine Uhrzeit bestätigen.',
+        title: appText(context, 'bookings.none_title'),
+        detail: appText(context, 'bookings.none_detail'),
       );
     }
     return ListView.separated(
@@ -937,7 +1060,7 @@ class _HomePageState extends State<HomePage> {
                       TextButton.icon(
                         onPressed: (_cancellingId != null) ? null : () => _openReschedule(b),
                         icon: const Icon(Icons.edit_calendar_rounded, size: 18),
-                        label: const Text('Umbuchen'),
+                        label: Text(appText(context, 'bookings.reschedule')),
                         style: TextButton.styleFrom(foregroundColor: _brandTealDark),
                       ),
                       TextButton.icon(
@@ -949,7 +1072,10 @@ class _HomePageState extends State<HomePage> {
                                 child: CircularProgressIndicator(strokeWidth: 2),
                               )
                             : const Icon(Icons.event_busy_rounded, size: 18),
-                        label: Text(cancelling ? 'Storniere …' : 'Stornieren'),
+                        label: Text(appText(
+                          context,
+                          cancelling ? 'bookings.cancelling' : 'bookings.cancel',
+                        )),
                         style: TextButton.styleFrom(
                           foregroundColor: const Color(0xFFB91C1C),
                         ),
@@ -967,13 +1093,17 @@ class _HomePageState extends State<HomePage> {
 
   Widget _catalogTab() {
     if (_catalogError != null) {
-      return EmptyState(icon: Icons.cloud_off_rounded, title: 'Buchen nicht möglich', detail: _catalogError!);
+      return EmptyState(
+        icon: Icons.cloud_off_rounded,
+        title: appText(context, 'catalog.blocked'),
+        detail: _catalogError!,
+      );
     }
     if (_articles.isEmpty) {
-      return const EmptyState(
+      return EmptyState(
         icon: Icons.spa_rounded,
-        title: 'Keine buchbaren Leistungen',
-        detail: 'Im CRM: Online-Buchung aktivieren und Leistungen anlegen.',
+        title: appText(context, 'catalog.none_title'),
+        detail: appText(context, 'catalog.none_detail'),
       );
     }
     return ListView.separated(
@@ -1021,7 +1151,7 @@ class _HomePageState extends State<HomePage> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '${a['duration_minutes']} Min.${price.isNotEmpty ? '  ·  $price' : ''}',
+                          catalogDurationLine('${a['duration_minutes']}', price),
                           style: const TextStyle(color: Color(0xFF64748B), fontSize: 14),
                         ),
                       ],
@@ -1049,22 +1179,27 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(_tab == 0 ? 'Meine Termine' : 'Termin buchen'),
+        title: Text(appText(context, _tab == 0 ? 'home.bookings' : 'home.book')),
         actions: [
+          IconButton(
+            onPressed: _openLanguage,
+            icon: const Icon(Icons.translate_rounded),
+            tooltip: appText(context, 'language.label'),
+          ),
           IconButton(
             onPressed: _loading ? null : () => _togglePush(!_pushEnabled),
             icon: Icon(_pushEnabled ? Icons.notifications_active_rounded : Icons.notifications_off_outlined),
-            tooltip: _pushEnabled ? 'Benachrichtigungen aus' : 'Benachrichtigungen an',
+            tooltip: appText(context, _pushEnabled ? 'push.turn_off' : 'push.turn_on'),
           ),
           IconButton(
             onPressed: _loading ? null : _reload,
             icon: const Icon(Icons.refresh_rounded),
-            tooltip: 'Aktualisieren',
+            tooltip: appText(context, 'common.refresh'),
           ),
           IconButton(
             onPressed: _logout,
             icon: const Icon(Icons.logout_rounded),
-            tooltip: 'Abmelden',
+            tooltip: appText(context, 'common.logout'),
           ),
         ],
       ),
@@ -1074,16 +1209,16 @@ class _HomePageState extends State<HomePage> {
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
         onDestinationSelected: (i) => setState(() => _tab = i),
-        destinations: const [
+        destinations: [
           NavigationDestination(
-            icon: Icon(Icons.event_outlined),
-            selectedIcon: Icon(Icons.event_rounded),
-            label: 'Termine',
+            icon: const Icon(Icons.event_outlined),
+            selectedIcon: const Icon(Icons.event_rounded),
+            label: appText(context, 'nav.bookings'),
           ),
           NavigationDestination(
-            icon: Icon(Icons.add_circle_outline),
-            selectedIcon: Icon(Icons.add_circle_rounded),
-            label: 'Buchen',
+            icon: const Icon(Icons.add_circle_outline),
+            selectedIcon: const Icon(Icons.add_circle_rounded),
+            label: appText(context, 'nav.book'),
           ),
         ],
       ),
@@ -1098,7 +1233,8 @@ class _StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final booked = label.toLowerCase().contains('gebucht');
+    final lower = label.toLowerCase();
+    final booked = lower.contains('gebucht') || lower.contains('booked');
     final color = booked ? _brandTeal : const Color(0xFF64748B);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -1176,7 +1312,7 @@ class _BookSlotPageState extends State<BookSlotPage> {
       if (!mounted) return;
       if (!apiIsOk(res)) {
         setState(() {
-          _error = apiUserMessage(res, fallback: 'Zeiten nicht ladbar.');
+          _error = apiUserMessage(res, fallback: AppCopy.t('slot.load_failed'));
           _loadingSlots = false;
         });
         return;
@@ -1202,7 +1338,10 @@ class _BookSlotPageState extends State<BookSlotPage> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(reschedule ? 'Termin umbuchen?' : 'Termin verbindlich buchen?'),
+        title: Text(appText(
+          ctx,
+          reschedule ? 'slot.confirm_reschedule' : 'slot.confirm_book',
+        )),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1212,19 +1351,20 @@ class _BookSlotPageState extends State<BookSlotPage> {
             Text(formatSlotFull(slot)),
             const SizedBox(height: 14),
             Text(
-              reschedule
-                  ? 'Der bisherige Termin wird auf die neue Uhrzeit verschoben.'
-                  : 'Erst nach „Jetzt buchen“ wird der Termin angelegt.',
+              appText(ctx, reschedule ? 'slot.reschedule_hint' : 'slot.book_hint'),
               style: TextStyle(color: Colors.grey.shade700, height: 1.35),
             ),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Abbrechen')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(appText(ctx, 'common.cancel')),
+          ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
-            child: Text(reschedule ? 'Umbuchen' : 'Jetzt buchen'),
+            child: Text(appText(ctx, reschedule ? 'bookings.reschedule' : 'slot.book_now')),
           ),
         ],
       ),
@@ -1250,11 +1390,11 @@ class _BookSlotPageState extends State<BookSlotPage> {
       if (apiIsOk(book)) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
-              reschedule
-                  ? 'Termin umgebucht: ${formatSlotFull(slot)}'
-                  : 'Termin gebucht: ${formatSlotFull(slot)}',
-            ),
+            content: Text(appFill(
+              context,
+              reschedule ? 'slot.rescheduled' : 'slot.booked',
+              {'slot': formatSlotFull(slot)},
+            )),
           ),
         );
         Navigator.of(context).pop(true);
@@ -1265,7 +1405,7 @@ class _BookSlotPageState extends State<BookSlotPage> {
           content: Text(
             apiUserMessage(
               book,
-              fallback: reschedule ? 'Umbuchen fehlgeschlagen' : 'Buchung fehlgeschlagen',
+              fallback: AppCopy.t(reschedule ? 'slot.reschedule_failed' : 'slot.book_failed'),
             ),
           ),
         ),
@@ -1284,14 +1424,15 @@ class _BookSlotPageState extends State<BookSlotPage> {
     final articleTitle = '${widget.article['title']}';
     final price = '${widget.article['price_label'] ?? ''}'.trim();
     final duration = '${widget.article['duration_minutes']}'.trim();
-    final subtitle = [
-      if (duration.isNotEmpty && duration != 'null') '$duration Min.',
-      if (price.isNotEmpty) price,
-      if (widget.isReschedule) 'Umbuchen',
-    ].join('  ·  ');
+    final subtitleParts = <String>[
+      catalogDurationLine(duration, price),
+      if (widget.isReschedule) appText(context, 'bookings.reschedule'),
+    ].where((part) => part.isNotEmpty).toList();
 
     return Scaffold(
-      appBar: AppBar(title: Text(widget.isReschedule ? 'Neuen Termin wählen' : 'Zeit wählen')),
+      appBar: AppBar(
+        title: Text(appText(context, widget.isReschedule ? 'slot.pick_new' : 'slot.pick')),
+      ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -1325,7 +1466,10 @@ class _BookSlotPageState extends State<BookSlotPage> {
                             ),
                           ),
                           const SizedBox(height: 4),
-                          Text(subtitle, style: const TextStyle(color: Color(0xFF64748B))),
+                          Text(
+                            subtitleParts.join('  ·  '),
+                            style: const TextStyle(color: Color(0xFF64748B)),
+                          ),
                         ],
                       ),
                     ),
@@ -1337,7 +1481,7 @@ class _BookSlotPageState extends State<BookSlotPage> {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
             child: Text(
-              'Datum',
+              appText(context, 'slot.date'),
               style: Theme.of(context).textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w700,
                     color: const Color(0xFF134E4A),
@@ -1388,7 +1532,7 @@ class _BookSlotPageState extends State<BookSlotPage> {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
             child: Text(
-              'Uhrzeit',
+              appText(context, 'slot.time'),
               style: Theme.of(context).textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w700,
                     color: const Color(0xFF134E4A),
@@ -1399,12 +1543,16 @@ class _BookSlotPageState extends State<BookSlotPage> {
             child: _loadingSlots
                 ? const Center(child: CircularProgressIndicator())
                 : _error != null
-                    ? EmptyState(icon: Icons.cloud_off_rounded, title: 'Zeiten nicht ladbar', detail: _error!)
+                    ? EmptyState(
+                        icon: Icons.cloud_off_rounded,
+                        title: appText(context, 'slot.unloadable'),
+                        detail: _error!,
+                      )
                     : _slots.isEmpty
-                        ? const EmptyState(
+                        ? EmptyState(
                             icon: Icons.schedule_rounded,
-                            title: 'Keine freien Zeiten',
-                            detail: 'An diesem Tag ist nichts verfügbar. Bitte anderes Datum wählen.',
+                            title: appText(context, 'slot.none_title'),
+                            detail: appText(context, 'slot.none_detail'),
                           )
                         : GridView.builder(
                             padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
