@@ -5,7 +5,7 @@
 > Auftrag: [`AUFTRAGSBEARBEITUNG-REST-PLAN.md`](AUFTRAGSBEARBEITUNG-REST-PLAN.md) · Mobile: [`MOBILE-APPS-PLAN.md`](MOBILE-APPS-PLAN.md) · bisherige App: [`MOBILE-MA-FLUTTER-REST-PLAN.md`](MOBILE-MA-FLUTTER-REST-PLAN.md) · CRM-Sprache: [`MEHRSPRACHIGKEIT-REST-PLAN.md`](MEHRSPRACHIGKEIT-REST-PLAN.md).  
 > **Nicht** diese Serie: CRM-Oberfläche neu übersetzen · Dokumentsprache · DATEV/ELSTER · stilles Buchen · Lagerabgang · AfA · GPS · Store-Upload · Kundenlogin in der Mitarbeiter-App · zweites Auftragsprodukt.
 
-Stand: **2026-12-22** — **MAA0 ✅** Plan · **MAA1a ✅** Schema · **MAA1b ✅** Zuweisung in der CRM-Akte · **MAA1c ✅** Staff-API Liste der eigenen Aufträge · **MAA2a ✅** Staff-API Akte ohne Beträge · **MAA2b ✅** App Liste und Akte · **MAA3a ✅** Staff-API Bemerkung · **MAA3b ✅** Staff-API Abnahme und Foto · **MAA3c ✅** Staff-API Standwechsel · **MAA3d ✅** App Abnahme, Foto, Bemerkung, Stand. Nächste Mini-ID: **MAA4a**. Letzte Migration auf diesem Stand: `195_order_job_event_contact.sql`. Die bauende Mini-ID nimmt die dann nächste freie Nummer.
+Stand: **2026-12-22** — **MAA0 ✅** Plan · **MAA1a ✅** Schema · **MAA1b ✅** Zuweisung in der CRM-Akte · **MAA1c ✅** Staff-API Liste der eigenen Aufträge · **MAA2a ✅** Staff-API Akte ohne Beträge · **MAA2b ✅** App Liste und Akte · **MAA3a ✅** Staff-API Bemerkung · **MAA3b ✅** Staff-API Abnahme und Foto · **MAA3c ✅** Staff-API Standwechsel · **MAA3d ✅** App Abnahme, Foto, Bemerkung, Stand · **MAA4a ✅** Schema Halter, Ort, Kennzeichen, Ortshistorie. Nächste Mini-ID: **MAA4b**. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Die bauende Mini-ID nimmt die dann nächste freie Nummer.
 
 ---
 
@@ -127,7 +127,7 @@ MAA4 darf parallel zu den Auftragswellen laufen, weil der Stamm das Team-Inventa
 | MAA3b | [x] 2026-12-22 Staff-API Abnahme und Foto | 🔴 | `bin/mitarbeiter-app-maa3b-selftest.php` |
 | MAA3c | [x] 2026-12-22 Staff-API Standwechsel ohne Abschluss und ohne Abbruch | 🔴 | `bin/mitarbeiter-app-maa3c-selftest.php` |
 | MAA3d | [x] 2026-12-22 App Abnahme, Foto, Bemerkung, Stand | 🔴 | `bin/mitarbeiter-app-maa3d-selftest.php` |
-| MAA4a | [ ] Schema Halter, Ort, Kennzeichen, Ortshistorie | 🟡 | `bin/mitarbeiter-app-maa4a-selftest.php` |
+| MAA4a | [x] 2026-12-22 Schema Halter, Ort, Kennzeichen, Ortshistorie | 🟡 | `bin/mitarbeiter-app-maa4a-selftest.php` |
 | MAA4b | [ ] CRM pflegt Halter, Kennzeichen und Ort | 🟡 | `bin/mitarbeiter-app-maa4b-selftest.php` |
 | MAA4c | [ ] Fundort lesen, Hinweistext | 🟡 | `bin/mitarbeiter-app-maa4c-selftest.php` |
 | MAA5a | [ ] Staff-API eigenes Inventar und Fundhinweis am Auftrag | 🟡 | `bin/mitarbeiter-app-maa5a-selftest.php` |
@@ -188,7 +188,22 @@ Ereignis am bestehenden `dg_order_job_events`, Art `note`. Text in `note`. `crea
 
 **`dg_team_asset_location_events`** — MAA4a
 
-Nur anhängen: Inventar, vorheriger Ort, neuer Ort, Kontakt oder CRM-Benutzer, Zeitpunkt, kurzer Text. Kein DELETE aus der Oberfläche.
+| Feld | Zweck |
+|------|--------|
+| `id` | PK |
+| `team_asset_id` | Inventareintrag |
+| `prev_location_kind` | vorheriger Ort |
+| `prev_stock_place_id` | vorheriger Lagerplatz |
+| `prev_location_vehicle_id` | vorheriges Fahrzeug |
+| `location_kind` | neuer Ort |
+| `stock_place_id` | neuer Lagerplatz |
+| `location_vehicle_id` | neues Fahrzeug |
+| `contact_id` | meldender Kontakt, leer wenn das Büro ändert |
+| `created_by` | CRM-Benutzer, leer wenn der Kontakt meldet |
+| `created_at` | Zeitpunkt |
+| `note` | kurzer Text |
+
+Nur anhängen. Kein `updated_at`. Kein DELETE aus der Oberfläche.
 
 ---
 
@@ -298,6 +313,7 @@ Chat-Prompt:
 - Ändern: `MigrationRunner`.
 - Bestehende Inventarzeilen: `location_kind = unknown`, Kennzeichen leer. Kein geratener Lagerplatz.
 - Selftest: Spalten da; unbekannter Ort ist der Start.
+- Erledigt. Migration `196_team_asset_location.sql`. Bestehende Inventarzeilen starten mit `location_kind = unknown` und leerem Kennzeichen. Lagerplatz und Fahrzeugort haben Fremdschlüssel. Die Paarung „nur bei warehouse“ und „nur bei vehicle“ setzt MAA4b beim Speichern, weil MariaDB CHECK und Fremdschlüssel auf derselben Spalte nicht zusammen zulässt.
 
 ### MAA4b — CRM pflegt Halter und Ort
 
