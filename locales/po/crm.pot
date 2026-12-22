@@ -13321,6 +13321,11 @@ msgctxt "crm.hr.begruendung_storno_korrektur"
 msgid "Begründung Storno/Korrektur"
 msgstr "Begründung Storno/Korrektur"
 
+#. crm.hr.beim_halter
+msgctxt "crm.hr.beim_halter"
+msgid "Beim Halter"
+msgstr "Beim Halter"
+
 #. crm.hr.beispiel_csv
 msgctxt "crm.hr.beispiel_csv"
 msgid "Beispiel-CSV"
@@ -13456,6 +13461,16 @@ msgctxt "crm.hr.bisherige_exporte"
 msgid "Bisherige Exporte"
 msgstr "Bisherige Exporte"
 
+#. crm.hr.bitte_ein_fahrzeug_fuer_den_ort_waehlen
+msgctxt "crm.hr.bitte_ein_fahrzeug_fuer_den_ort_waehlen"
+msgid "Bitte ein Fahrzeug für den Ort wählen."
+msgstr "Bitte ein Fahrzeug für den Ort wählen."
+
+#. crm.hr.bitte_einen_lagerplatz_waehlen
+msgctxt "crm.hr.bitte_einen_lagerplatz_waehlen"
+msgid "Bitte einen Lagerplatz wählen."
+msgstr "Bitte einen Lagerplatz wählen."
+
 #. crm.hr.bitte_mitarbeiter_und_jahr_waehlen
 msgctxt "crm.hr.bitte_mitarbeiter_und_jahr_waehlen"
 msgid "Bitte Mitarbeiter und Jahr wählen."
@@ -13581,6 +13596,16 @@ msgctxt "crm.hr.danach_export_starten_abbuchung_vom_konto_erst_beim_download"
 msgid "Danach Export starten — Abbuchung vom Konto erst beim Download."
 msgstr "Danach Export starten — Abbuchung vom Konto erst beim Download."
 
+#. crm.hr.das_fahrzeug_ist_noch_ort_eines_anderen_inventars
+msgctxt "crm.hr.das_fahrzeug_ist_noch_ort_eines_anderen_inventars"
+msgid "Das Fahrzeug ist noch Ort eines anderen Inventars."
+msgstr "Das Fahrzeug ist noch Ort eines anderen Inventars."
+
+#. crm.hr.das_team_kann_nicht_geloescht_werden_solange_inventar_einen_halter_oder
+msgctxt "crm.hr.das_team_kann_nicht_geloescht_werden_solange_inventar_einen_halter_oder"
+msgid "Das Team kann nicht gelöscht werden, solange Inventar einen Halter oder eine Ortshistorie hat."
+msgstr "Das Team kann nicht gelöscht werden, solange Inventar einen Halter oder eine Ortshistorie hat."
+
 #. crm.hr.datei
 msgctxt "crm.hr.datei"
 msgid "Datei"
@@ -13651,6 +13676,11 @@ msgctxt "crm.hr.der_abteilung_zugeordnet_aber_noch_keinem_team"
 msgid "Der Abteilung zugeordnet, aber noch keinem Team."
 msgstr "Der Abteilung zugeordnet, aber noch keinem Team."
 
+#. crm.hr.dieser_kontakt_kann_kein_inventar_halten
+msgctxt "crm.hr.dieser_kontakt_kann_kein_inventar_halten"
+msgid "Dieser Kontakt kann kein Inventar halten."
+msgstr "Dieser Kontakt kann kein Inventar halten."
+
 #. crm.hr.diff
 msgctxt "crm.hr.diff"
 msgid "Diff"
@@ -13675,6 +13705,11 @@ msgstr "E-Mail *"
 msgctxt "crm.hr.ein_3_stunden_kurs_in_einem_viertel_der_erwarteten_zeit_ist_auffaellig"
 msgid "Ein 3-Stunden-Kurs in einem Viertel der erwarteten Zeit ist auffällig und wird geprüft."
 msgstr "Ein 3-Stunden-Kurs in einem Viertel der erwarteten Zeit ist auffällig und wird geprüft."
+
+#. crm.hr.ein_inventareintrag_mit_halter_oder_ortshistorie_kann_nicht_entfernt_werden
+msgctxt "crm.hr.ein_inventareintrag_mit_halter_oder_ortshistorie_kann_nicht_entfernt_werden"
+msgid "Ein Inventareintrag mit Halter oder Ortshistorie kann nicht entfernt werden."
+msgstr "Ein Inventareintrag mit Halter oder Ortshistorie kann nicht entfernt werden."
 
 #. crm.hr.ein_storno_lauf_erzeugt_keine_auszahlungs_sepa
 msgctxt "crm.hr.ein_storno_lauf_erzeugt_keine_auszahlungs_sepa"
@@ -13826,6 +13861,16 @@ msgctxt "crm.hr.export_protokoll"
 msgid "Export-Protokoll"
 msgstr "Export-Protokoll"
 
+#. crm.hr.fahrzeug
+msgctxt "crm.hr.fahrzeug"
+msgid "Fahrzeug"
+msgstr "Fahrzeug"
+
+#. crm.hr.fahrzeug_als_eigener_eintrag_geraete_optional_einem_fahrzeug_zuordnen_das
+msgctxt "crm.hr.fahrzeug_als_eigener_eintrag_geraete_optional_einem_fahrzeug_zuordnen_das"
+msgid "Fahrzeug als eigener Eintrag. Geräte optional einem Fahrzeug zuordnen. Das ist die Team-Gliederung, nicht der aktuelle Ort."
+msgstr "Fahrzeug als eigener Eintrag. Geräte optional einem Fahrzeug zuordnen. Das ist die Team-Gliederung, nicht der aktuelle Ort."
+
 #. crm.hr.fest
 msgctxt "crm.hr.fest"
 msgid "· fest"
@@ -13916,6 +13961,11 @@ msgctxt "crm.hr.geplante_arbeitszeit_laut_schicht_vertrag"
 msgid "Geplante Arbeitszeit laut Schicht/Vertrag"
 msgstr "Geplante Arbeitszeit laut Schicht/Vertrag"
 
+#. crm.hr.geraet
+msgctxt "crm.hr.geraet"
+msgid "Gerät"
+msgstr "Gerät"
+
 #. crm.hr.gesperrter_lauf
 msgctxt "crm.hr.gesperrter_lauf"
 msgid "Gesperrter Lauf"
@@ -13955,6 +14005,16 @@ msgstr "Halber Tag"
 msgctxt "crm.hr.halber_tag_nur_urlaub_gleiches_von_bis"
 msgid "Halber Tag (nur Urlaub, gleiches Von/Bis)"
 msgstr "Halber Tag (nur Urlaub, gleiches Von/Bis)"
+
+#. crm.hr.halter
+msgctxt "crm.hr.halter"
+msgid "Halter"
+msgstr "Halter"
+
+#. crm.hr.halter_kennzeichen_und_ort_setzt_das_buero_der_ort_ist_lager_fahrzeug
+msgctxt "crm.hr.halter_kennzeichen_und_ort_setzt_das_buero_der_ort_ist_lager_fahrzeug"
+msgid "Halter, Kennzeichen und Ort setzt das Büro. Der Ort ist Lager, Fahrzeug, Halter oder unbekannt. Jede Ortsänderung bleibt mit Zeitpunkt lesbar."
+msgstr "Halter, Kennzeichen und Ort setzt das Büro. Der Ort ist Lager, Fahrzeug, Halter oder unbekannt. Jede Ortsänderung bleibt mit Zeitpunkt lesbar."
 
 #. crm.hr.heute
 msgctxt "crm.hr.heute"
@@ -14306,6 +14366,11 @@ msgctxt "crm.hr.kennung"
 msgid "Kennung"
 msgstr "Kennung"
 
+#. crm.hr.kennzeichen
+msgctxt "crm.hr.kennzeichen"
+msgid "Kennzeichen"
+msgstr "Kennzeichen"
+
 #. crm.hr.kist
 msgctxt "crm.hr.kist"
 msgid "KiSt"
@@ -14491,10 +14556,20 @@ msgctxt "crm.hr.label"
 msgid "Label"
 msgstr "Label"
 
+#. crm.hr.lager
+msgctxt "crm.hr.lager"
+msgid "Lager"
+msgstr "Lager"
+
 #. crm.hr.lager_modul_sperren_bis_schulung_abgeschlossen_hart_wenn_modus_hart
 msgctxt "crm.hr.lager_modul_sperren_bis_schulung_abgeschlossen_hart_wenn_modus_hart"
 msgid "Lager-Modul sperren bis Schulung abgeschlossen (hart, wenn Modus „hart“)"
 msgstr "Lager-Modul sperren bis Schulung abgeschlossen (hart, wenn Modus „hart“)"
+
+#. crm.hr.lagerplatz
+msgctxt "crm.hr.lagerplatz"
+msgid "Lagerplatz"
+msgstr "Lagerplatz"
 
 #. crm.hr.lauf_freigegeben
 msgctxt "crm.hr.lauf_freigegeben"
@@ -15085,6 +15160,21 @@ msgstr "Optional auf Xing oder LinkedIn ankündigen. Bewerben-URL bleibt immer d
 msgctxt "crm.hr.ort"
 msgid "Ort"
 msgstr "Ort"
+
+#. crm.hr.ort_beim_halter_braucht_einen_halter
+msgctxt "crm.hr.ort_beim_halter_braucht_einen_halter"
+msgid "Ort beim Halter braucht einen Halter."
+msgstr "Ort beim Halter braucht einen Halter."
+
+#. crm.hr.ort_im_buero_geaendert
+msgctxt "crm.hr.ort_im_buero_geaendert"
+msgid "Ort im Büro geändert"
+msgstr "Ort im Büro geändert"
+
+#. crm.hr.ort_im_fahrzeug
+msgctxt "crm.hr.ort_im_fahrzeug"
+msgid "Ort im Fahrzeug"
+msgstr "Ort im Fahrzeug"
 
 #. crm.hr.parameter_korrigiert_audit
 msgctxt "crm.hr.parameter_korrigiert_audit"
@@ -15871,6 +15961,11 @@ msgctxt "crm.hr.uestd_h"
 msgid "ÜStd h"
 msgstr "ÜStd h"
 
+#. crm.hr.unbekannt
+msgctxt "crm.hr.unbekannt"
+msgid "Unbekannt"
+msgstr "Unbekannt"
+
 #. crm.hr.unbekannte_keys_werden_abgelehnt_allowlist
 msgctxt "crm.hr.unbekannte_keys_werden_abgelehnt_allowlist"
 msgid ". Unbekannte Keys werden abgelehnt (Allowlist)."
@@ -15890,6 +15985,16 @@ msgstr "UngÃ¼ltiges Formular."
 msgctxt "crm.hr.unga1_4ltiges_formular_csrf"
 msgid "UngÃ¼ltiges Formular (CSRF)."
 msgstr "UngÃ¼ltiges Formular (CSRF)."
+
+#. crm.hr.ungueltiger_lagerplatz
+msgctxt "crm.hr.ungueltiger_lagerplatz"
+msgid "Ungültiger Lagerplatz."
+msgstr "Ungültiger Lagerplatz."
+
+#. crm.hr.ungueltiges_fahrzeug_fuer_den_ort
+msgctxt "crm.hr.ungueltiges_fahrzeug_fuer_den_ort"
+msgid "Ungültiges Fahrzeug für den Ort."
+msgstr "Ungültiges Fahrzeug für den Ort."
 
 #. crm.hr.ungueltiges_formular
 msgctxt "crm.hr.ungueltiges_formular"

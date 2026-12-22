@@ -21,7 +21,21 @@ if ($members === []) {
 }
 $assets = is_array($form['assets'] ?? null) ? $form['assets'] : [];
 if ($assets === []) {
-    $assets = [['temp_key' => 'a0', 'kind' => 'vehicle', 'name' => '', 'inventory_no' => '', 'notes' => '', 'parent_temp' => '', 'sort_order' => '0']];
+    $assets = [[
+        'temp_key' => 'a0',
+        'kind' => 'vehicle',
+        'name' => '',
+        'inventory_no' => '',
+        'license_plate' => '',
+        'notes' => '',
+        'parent_temp' => '',
+        'holder_contact_id' => 0,
+        'location_kind' => 'unknown',
+        'stock_place_id' => 0,
+        'location_vehicle_id' => 0,
+        'location_vehicle_temp' => '',
+        'sort_order' => '0',
+    ]];
 }
 $vehicleTemps = [];
 foreach ($assets as $i => $asset) {
@@ -29,6 +43,16 @@ foreach ($assets as $i => $asset) {
     $temp = (string) ($asset['temp_key'] ?? ('a' . $i));
     if ($kind === 'vehicle' || ($kind !== 'device' && trim((string) ($asset['parent_temp'] ?? '')) === '' && (int) ($asset['parent_asset_id'] ?? 0) < 1)) {
         $vehicleTemps[$temp] = trim((string) ($asset['name'] ?? '')) !== '' ? (string) $asset['name'] : ('Fahrzeug ' . ($i + 1));
+    }
+}
+$custodyReady = TeamRepository::locationSchemaReady();
+$stockPlaceOptions = $custodyReady ? TeamRepository::stockPlaceOptions() : [];
+$otherVehicleOptions = [];
+if ($custodyReady) {
+    foreach (TeamRepository::vehicleOptions() as $vehicleOption) {
+        if ((int) ($vehicleOption['team_id'] ?? 0) !== (int) ($teamId ?? 0)) {
+            $otherVehicleOptions[] = $vehicleOption;
+        }
     }
 }
 ?>
@@ -142,7 +166,10 @@ foreach ($assets as $i => $asset) {
 
     <section class="dg-form-section">
       <h2 class="dg-subsection-title"><?= HrUiText::e('Inventar') ?></h2>
-      <p class="dg-field-hint">Fahrzeug als eigener Eintrag; Geräte optional einem Fahrzeug zuordnen.</p>
+      <p class="dg-field-hint"><?= HrUiText::e('Fahrzeug als eigener Eintrag. Geräte optional einem Fahrzeug zuordnen. Das ist die Team-Gliederung, nicht der aktuelle Ort.') ?></p>
+      <?php if ($custodyReady) : ?>
+        <p class="dg-field-hint"><?= HrUiText::e('Halter, Kennzeichen und Ort setzt das Büro. Der Ort ist Lager, Fahrzeug, Halter oder unbekannt. Jede Ortsänderung bleibt mit Zeitpunkt lesbar.') ?></p>
+      <?php endif; ?>
       <div class="dg-table-wrap">
         <table class="dg-table dg-table--compact" id="dg-hr-team-assets">
           <thead>
@@ -150,26 +177,47 @@ foreach ($assets as $i => $asset) {
               <th><?= HrUiText::e('Art') ?></th>
               <th><?= HrUiText::e('Name') ?></th>
               <th><?= HrUiText::e('Inv.-Nr.') ?></th>
+              <?php if ($custodyReady) : ?>
+                <th><?= HrUiText::e('Kennzeichen') ?></th>
+              <?php endif; ?>
               <th><?= HrUiText::e('Im Fahrzeug') ?></th>
+              <?php if ($custodyReady) : ?>
+                <th><?= HrUiText::e('Halter') ?></th>
+                <th><?= HrUiText::e('Ort') ?></th>
+                <th><?= HrUiText::e('Lagerplatz') ?></th>
+                <th><?= HrUiText::e('Ort im Fahrzeug') ?></th>
+              <?php endif; ?>
               <th><?= HrUiText::e('Notiz') ?></th>
               <?php if (!$readOnly) : ?><th></th><?php endif; ?>
             </tr>
           </thead>
           <tbody>
             <?php foreach ($assets as $ai => $asset) : ?>
-              <?php $tempKey = (string) ($asset['temp_key'] ?? ('a' . $ai)); ?>
+              <?php
+                $tempKey = (string) ($asset['temp_key'] ?? ('a' . $ai));
+                $locationKind = TeamRepository::sanitizeLocationKind((string) ($asset['location_kind'] ?? 'unknown'));
+                $locationVehicleRef = '';
+                if (trim((string) ($asset['location_vehicle_temp'] ?? '')) !== '') {
+                    $locationVehicleRef = 'temp:' . (string) $asset['location_vehicle_temp'];
+                } elseif ((int) ($asset['location_vehicle_id'] ?? 0) > 0) {
+                    $locationVehicleRef = 'id:' . (int) $asset['location_vehicle_id'];
+                }
+              ?>
               <tr>
                 <td>
                   <input type="hidden" name="assets[<?= (int) $ai ?>][temp_key]" value="<?= View::escape($tempKey) ?>">
                   <input type="hidden" name="assets[<?= (int) $ai ?>][id]" value="<?= (int) ($asset['id'] ?? 0) ?>">
                   <select name="assets[<?= (int) $ai ?>][kind]"<?= $readOnly ? ' disabled' : '' ?>>
                     <?php foreach (TeamRepository::ASSET_KINDS as $kind => $kindLabel) : ?>
-                      <option value="<?= View::escape($kind) ?>"<?= (string) ($asset['kind'] ?? '') === $kind ? ' selected' : '' ?>><?= View::escape($kindLabel) ?></option>
+                      <option value="<?= View::escape($kind) ?>"<?= (string) ($asset['kind'] ?? '') === $kind ? ' selected' : '' ?>><?= HrUiText::e($kindLabel) ?></option>
                     <?php endforeach; ?>
                   </select>
                 </td>
                 <td><input type="text" name="assets[<?= (int) $ai ?>][name]" value="<?= View::escape((string) ($asset['name'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>></td>
                 <td><input type="text" name="assets[<?= (int) $ai ?>][inventory_no]" value="<?= View::escape((string) ($asset['inventory_no'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>></td>
+                <?php if ($custodyReady) : ?>
+                  <td><input type="text" name="assets[<?= (int) $ai ?>][license_plate]" value="<?= View::escape((string) ($asset['license_plate'] ?? '')) ?>" maxlength="32"<?= $readOnly ? ' readonly' : '' ?>></td>
+                <?php endif; ?>
                 <td>
                   <select name="assets[<?= (int) $ai ?>][parent_temp]"<?= $readOnly ? ' disabled' : '' ?>>
                     <option value="">—</option>
@@ -181,6 +229,45 @@ foreach ($assets as $i => $asset) {
                     <?php endforeach; ?>
                   </select>
                 </td>
+                <?php if ($custodyReady) : ?>
+                  <td>
+                    <select name="assets[<?= (int) $ai ?>][holder_contact_id]"<?= $readOnly ? ' disabled' : '' ?>>
+                      <option value="">—</option>
+                      <?php foreach ($employeeContactOptions as $cid => $label) : ?>
+                        <option value="<?= (int) $cid ?>"<?= (int) ($asset['holder_contact_id'] ?? 0) === (int) $cid ? ' selected' : '' ?>><?= View::escape($label) ?></option>
+                      <?php endforeach; ?>
+                    </select>
+                  </td>
+                  <td>
+                    <select name="assets[<?= (int) $ai ?>][location_kind]"<?= $readOnly ? ' disabled' : '' ?>>
+                      <?php foreach (TeamRepository::LOCATION_KINDS as $locKind => $locLabel) : ?>
+                        <option value="<?= View::escape($locKind) ?>"<?= $locationKind === $locKind ? ' selected' : '' ?>><?= HrUiText::e($locLabel) ?></option>
+                      <?php endforeach; ?>
+                    </select>
+                  </td>
+                  <td>
+                    <select name="assets[<?= (int) $ai ?>][stock_place_id]"<?= $readOnly ? ' disabled' : '' ?>>
+                      <option value="">—</option>
+                      <?php foreach ($stockPlaceOptions as $placeOption) : ?>
+                        <option value="<?= (int) ($placeOption['id'] ?? 0) ?>"<?= (int) ($asset['stock_place_id'] ?? 0) === (int) ($placeOption['id'] ?? 0) ? ' selected' : '' ?>><?= View::escape((string) ($placeOption['label'] ?? '')) ?></option>
+                      <?php endforeach; ?>
+                    </select>
+                  </td>
+                  <td>
+                    <select name="assets[<?= (int) $ai ?>][location_vehicle_ref]"<?= $readOnly ? ' disabled' : '' ?>>
+                      <option value="">—</option>
+                      <?php foreach ($vehicleTemps as $vTemp => $vName) : ?>
+                        <?php if ($vTemp === $tempKey) {
+                            continue;
+                        } ?>
+                        <option value="temp:<?= View::escape($vTemp) ?>"<?= $locationVehicleRef === 'temp:' . $vTemp ? ' selected' : '' ?>><?= View::escape($vName) ?></option>
+                      <?php endforeach; ?>
+                      <?php foreach ($otherVehicleOptions as $vehicleOption) : ?>
+                        <option value="id:<?= (int) ($vehicleOption['id'] ?? 0) ?>"<?= $locationVehicleRef === 'id:' . (int) ($vehicleOption['id'] ?? 0) ? ' selected' : '' ?>><?= View::escape((string) ($vehicleOption['label'] ?? '')) ?></option>
+                      <?php endforeach; ?>
+                    </select>
+                  </td>
+                <?php endif; ?>
                 <td><input type="text" name="assets[<?= (int) $ai ?>][notes]" value="<?= View::escape((string) ($asset['notes'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>></td>
                 <?php if (!$readOnly) : ?>
                   <td><button type="button" class="dg-button dg-button--small dg-button--danger" data-remove-row><?= HrUiText::e('Entfernen') ?></button></td>
