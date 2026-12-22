@@ -512,6 +512,13 @@ final class MigrationRunner
                 && self::columnExists($pdo, 'dg_order_job_step_links', 'job_id')
                 && self::columnExists($pdo, 'dg_order_job_step_links', 'predecessor_step_id')
                 && self::columnExists($pdo, 'dg_order_job_step_links', 'successor_step_id'),
+            '194_order_job_assignees.sql' => self::tableExists($pdo, 'dg_order_job_assignees')
+                && self::columnExists($pdo, 'dg_order_job_assignees', 'job_id')
+                && self::columnExists($pdo, 'dg_order_job_assignees', 'contact_id')
+                && self::columnExists($pdo, 'dg_order_job_assignees', 'assigned_at')
+                && self::columnExists($pdo, 'dg_order_job_assignees', 'released_at')
+                && self::columnExists($pdo, 'dg_order_job_assignees', 'created_by')
+                && self::columnExists($pdo, 'dg_order_job_assignees', 'open_assignment'),
             default => false,
         };
     }
@@ -706,6 +713,7 @@ final class MigrationRunner
             '189_article_property_sustainability_seed.sql' => true,
             '190_article_standard_import.sql' => true,
             '191_order_job_schedule.sql' => true,
+            '194_order_job_assignees.sql' => true,
         ];
     }
 

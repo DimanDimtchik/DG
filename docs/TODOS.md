@@ -123,7 +123,7 @@ Deploy: `bash bin/deploy-via-rsync.sh` (Cloud) oder `deploy.bat` (PC) → `bash 
 - [~] **Vor Hetzner Rest:** `VOR-HETZNER-CHECK.md` (A1–A4 ✅; PB1 Basis ✅; Stack = PB2+)
 - [x] **ARAP-Prozent-Vorschlag:** Code bereits vorhanden; Jahresabschluss nutzt die resultierenden Ledger-/Folgejahresbuchungen, kein separater ARAP-Abschlussprozess
 - [x] **Mobile Apps (Flutter):** Spec [`MOBILE-APPS-PLAN.md`](MOBILE-APPS-PLAN.md) — **M0 ✅** · **M1a–e ✅** · **M2 ✅** · Rest **MA0–MA6 ✅** · FCM-Key je Instanz Ops · MA-Vertiefung [`MOBILE-MA-FLUTTER-REST-PLAN.md`](MOBILE-MA-FLUTTER-REST-PLAN.md) (**MF0–MF7 ✅** · MF6d Mensch / Play Console)
-- [ ] **Mitarbeiter-App Auftrag, Inventar, Sprache:** Plan [`MITARBEITER-APP-AUFTRAG-REST-PLAN.md`](MITARBEITER-APP-AUFTRAG-REST-PLAN.md) — **MAA0 ✅** · weiter **MAA1a** · Android und iOS · Smoke Mensch im Plan
+- [ ] **Mitarbeiter-App Auftrag, Inventar, Sprache:** Plan [`MITARBEITER-APP-AUFTRAG-REST-PLAN.md`](MITARBEITER-APP-AUFTRAG-REST-PLAN.md) — **MAA0 ✅** · **MAA1a ✅** · weiter **MAA1b** · Android und iOS · Smoke Mensch im Plan
 - [x] **Multi-Firma Betrieb MB1–MB4** — SSO-Secret, Switcher-Smoke, Contact-Export/Import, Provision-Gates (`MULTI-FIRMA-KONZEPT.md` §15); **MB1–MB4 ✅** (KAS-Voll-Lauf nur auf expliziten Befehl)
 - [x] **LDAP Phase 2 Telefonbuch LT0–LT10:** [`LDAP-PHASE2-REST-PLAN.md`](LDAP-PHASE2-REST-PLAN.md) — Login-Abnahmen **LP0–LP10 ❌ FEHLERHAFT** · Technik-Ist php-ldap/OpenLDAP auf Hetzner gex45-1 · Telefonbuch **LT0–LT10 ✅** (Closeout Login≠Telefonbuch; Gerätetest Mensch LT9b–d offen) · Fach [`LDAP-INTEGRATION.md`](LDAP-INTEGRATION.md) · Spec [`LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md`](LDAP-OPENSTAGE-ATTRIBUT-DN-SPEC.md) · Checkliste [`LDAP-OPENSTAGE-PC-CHECKLISTE.md`](LDAP-OPENSTAGE-PC-CHECKLISTE.md) · Stub [`LDAP-TELEFONBUCH-REST-PLAN.md`](LDAP-TELEFONBUCH-REST-PLAN.md)
 - [~] **Amazon Business Stufe 2** — Code A0–A5 ✅ (Selftest `bin/amazon-business-stufe2-selftest.php`) · Fach: [`AMAZON-BUSINESS-STUFE2.md`](AMAZON-BUSINESS-STUFE2.md) · Plan: [`AMAZON-BUSINESS-REST-PLAN.md`](AMAZON-BUSINESS-REST-PLAN.md) · **[x] erst nach Live-Bestellung** · Onboarding API = Mensch parallel
@@ -257,7 +257,7 @@ Nur **1 Cloud-Chat** + **1 Lokal-Chat** behalten. Agent kann nicht archivieren �
 | `SERVER-MIGRATION.md` | Hetzner-Zielserver GEX45-1 · B20261107-3544202 (bestellt) |
 | `CONTACT-SIGNATURE-REST-PLAN.md` | Kontakt-Unterschriftsbild Brief/Mail (ES0–ES8, kein QES) |
 | `MOBILE-MA-FLUTTER-REST-PLAN.md` | Mitarbeiter-App Flutter Vertiefung **MF0–MF7 ✅** (MF6d Mensch; M1d Push ✅) |
-| `MITARBEITER-APP-AUFTRAG-REST-PLAN.md` | Mitarbeiter-App Auftrag, Inventar, Sprache **MAA0 ✅** · weiter **MAA1a** · Android und iOS · Smoke Mensch im Plan |
+| `MITARBEITER-APP-AUFTRAG-REST-PLAN.md` | Mitarbeiter-App Auftrag, Inventar, Sprache **MAA0 ✅** · **MAA1a ✅** · weiter **MAA1b** · Android und iOS · Smoke Mensch im Plan |
 | Kontakt-Akte KA0–KA7 | Mails+Dokumente am Kontakt (Cursor-Plan `kontakt-akte_mails_docs`) |
 | `SIGNATURE-IMPORT-PROVIDER.md` | ES7a Import-Service-Vertrag / Interface |
 | `ZUGFERD-AUSGANG-ENTSCHEIDUNG.md` | PA5b: PDF+XRechnung behalten; Factur-X = D2-Ticket |
