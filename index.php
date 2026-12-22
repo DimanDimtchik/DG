@@ -9380,6 +9380,46 @@ switch ($path) {
                 header('Location: ' . $redirect, true, 302);
                 exit;
             }
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_assignee_save'])) {
+                $redirect = '/app?page=auftrag&id=' . $orderJobId;
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
+                } else {
+                    try {
+                        OrderJobAssigneeService::assign(
+                            $orderJobId,
+                            (int) ($_POST['contact_id'] ?? 0),
+                            (int) $user->id,
+                            $orderJobOwnLocked
+                        );
+                        Flash::set('success', OrderUiText::message('Mitarbeiter zugewiesen.'));
+                    } catch (Throwable $e) {
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
+                exit;
+            }
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_assignee_release'])) {
+                $redirect = '/app?page=auftrag&id=' . $orderJobId;
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
+                } else {
+                    try {
+                        OrderJobAssigneeService::release(
+                            $orderJobId,
+                            (int) ($_POST['assignment_id'] ?? 0),
+                            (int) $user->id,
+                            $orderJobOwnLocked
+                        );
+                        Flash::set('success', OrderUiText::message('Zuweisung gelöst.'));
+                    } catch (Throwable $e) {
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
+                exit;
+            }
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_equipment_release'])) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
