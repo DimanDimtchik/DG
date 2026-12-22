@@ -170,6 +170,7 @@ spl_autoload_register(static function (string $class): void {
         'DefaultDepartments' => '/src/Department/DefaultDepartments.php',
         'TeamAccess' => '/src/Hr/TeamAccess.php',
         'TeamRepository' => '/src/Hr/TeamRepository.php',
+        'TeamAssetLocationService' => '/src/Hr/TeamAssetLocationService.php',
         'HrDepartmentBoard' => '/src/Hr/HrDepartmentBoard.php',
         'EmploymentContractRates' => '/src/Hr/EmploymentContractRates.php',
         'EmploymentContractContext' => '/src/Hr/EmploymentContractContext.php',
