@@ -14,22 +14,20 @@ $predId = (int) ($p['id'] ?? 0);
   <?php
     View::partial('partials/back-nav', [
         'href' => $predId > 0 ? '/app?page=kdv-kunden&action=edit&id=' . $predId : '/app?page=kdv-kunden',
-        'label' => 'Zurück zum SaaS-Kunden',
+        'label' => KdvUiText::shown('Zurück zum SaaS-Kunden'),
     ]);
   ?>
 
   <header class="dg-page-header">
-    <h1 class="dg-page-title">Umfirmierung starten</h1>
+    <h1 class="dg-page-title"><?= KdvUiText::e('Umfirmierung starten') ?></h1>
     <p class="dg-lead">
-      Vorgänger: <strong><?= View::escape((string) ($p['company_name'] ?? '')) ?></strong>
-      (<?= View::escape((string) ($p['domain'] ?? '')) ?>) —
-      legt Nachfolger-Slot an und setzt den Vorgänger auf Archiv (0 €). Keine Buchungsübernahme.
-      Die Bereitstellung erfolgt nur, wenn sie unten ausdrücklich aktiviert wird.
+      <?= KdvUiText::e('Vorgänger:') ?> <strong><?= View::escape((string) ($p['company_name'] ?? '')) ?></strong>
+      (<?= View::escape((string) ($p['domain'] ?? '')) ?><?= KdvUiText::e(') — legt Nachfolger-Slot an und setzt den Vorgänger auf Archiv (0 €). Keine Buchungsübernahme. Die Bereitstellung erfolgt nur, wenn sie unten ausdrücklich aktiviert wird.') ?>
     </p>
   </header>
 
   <?php if (!empty($formError)) : ?>
-    <div class="dg-flash dg-flash--error"><?= View::escape($formError) ?></div>
+    <div class="dg-flash dg-flash--error"><?= View::escape(KdvUiText::message($formError)) ?></div>
   <?php endif; ?>
 
   <form method="post" action="/app?page=kdv-umfirmierung&amp;from_id=<?= $predId ?>" class="dg-form">
@@ -37,90 +35,89 @@ $predId = (int) ($p['id'] ?? 0);
     <input type="hidden" name="mf_umfirmierung_start" value="1">
 
     <div class="dg-panel">
-      <h2>Stichtag &amp; Nachfolger</h2>
+      <h2><?= KdvUiText::e('Stichtag') ?> &amp; Nachfolger</h2>
       <div class="dg-form-grid">
-        <label class="dg-label">Stichtag *
+        <label class="dg-label"><?= KdvUiText::e('Stichtag *') ?>
           <input class="dg-input" type="date" name="stichtag" required value="<?= View::escape((string) ($form['stichtag'] ?? '')) ?>">
         </label>
-        <label class="dg-label">Neuer Firmenname *
-          <input class="dg-input" type="text" name="company_name" required value="<?= View::escape((string) ($form['company_name'] ?? '')) ?>" placeholder="z. B. Muster GmbH">
+        <label class="dg-label"><?= KdvUiText::e('Neuer Firmenname *') ?>
+          <input class="dg-input" type="text" name="company_name" required value="<?= View::escape((string) ($form['company_name'] ?? '')) ?>" placeholder="<?= KdvUiText::e('z. B. Muster GmbH') ?>">
         </label>
-        <label class="dg-label">Neue Domain *
+        <label class="dg-label"><?= KdvUiText::e('Neue Domain *') ?>
           <input class="dg-input" type="text" name="domain" required value="<?= View::escape((string) ($form['domain'] ?? '')) ?>" placeholder="muster-gmbh.de">
         </label>
-        <label class="dg-label">Rechtsform
-          <input class="dg-input" type="text" name="company_type" value="<?= View::escape((string) ($form['company_type'] ?? 'GmbH')) ?>" placeholder="GmbH, UG, …">
+        <label class="dg-label"><?= KdvUiText::e('Rechtsform') ?>
+          <input class="dg-input" type="text" name="company_type" value="<?= View::escape((string) ($form['company_type'] ?? 'GmbH')) ?>" placeholder="<?= KdvUiText::e('GmbH, UG, …') ?>">
         </label>
-        <label class="dg-label">Gewinnermittlung (Nachfolger)
+        <label class="dg-label"><?= KdvUiText::e('Gewinnermittlung (Nachfolger)') ?>
           <select class="dg-input" name="gewinnermittlung">
             <?php foreach (UmfirmierungService::GEWINNERMITTLUNG as $key => $label) : ?>
               <?php if ($key === '') {
                   continue;
               } ?>
-              <option value="<?= View::escape($key) ?>"<?= (($form['gewinnermittlung'] ?? 'bilanz') === $key) ? ' selected' : '' ?>><?= View::escape($label) ?></option>
+              <option value="<?= View::escape($key) ?>"<?= (($form['gewinnermittlung'] ?? 'bilanz') === $key) ? ' selected' : '' ?>><?= View::escape(KdvUiText::shown($label)) ?></option>
             <?php endforeach; ?>
           </select>
         </label>
-        <label class="dg-label">Steuernummer / USt-Id (Hinweis)
-          <input class="dg-input" type="text" name="tax_number_note" value="<?= View::escape((string) ($form['tax_number_note'] ?? '')) ?>" placeholder="sobald bekannt">
+        <label class="dg-label"><?= KdvUiText::e('Steuernummer / USt-Id (Hinweis)') ?>
+          <input class="dg-input" type="text" name="tax_number_note" value="<?= View::escape((string) ($form['tax_number_note'] ?? '')) ?>" placeholder="<?= KdvUiText::e('sobald bekannt') ?>">
         </label>
-        <label class="dg-label">Tarif Nachfolger
+        <label class="dg-label"><?= KdvUiText::e('Tarif Nachfolger') ?>
           <select class="dg-input" name="tariff">
             <?php foreach (KdvCustomerRepository::TARIFFS as $key => $label) : ?>
-              <option value="<?= View::escape($key) ?>"<?= (($form['tariff'] ?? ($p['tariff'] ?? 'basic')) === $key) ? ' selected' : '' ?>><?= View::escape($label) ?></option>
+              <option value="<?= View::escape($key) ?>"<?= (($form['tariff'] ?? ($p['tariff'] ?? 'basic')) === $key) ? ' selected' : '' ?>><?= View::escape(KdvUiText::shown($label)) ?></option>
             <?php endforeach; ?>
           </select>
         </label>
-        <label class="dg-label">DB-Name (optional)
+        <label class="dg-label"><?= KdvUiText::e('DB-Name (optional)') ?>
           <input class="dg-input" type="text" name="db_name" value="<?= View::escape((string) ($form['db_name'] ?? '')) ?>">
         </label>
-        <label class="dg-label">Ansprechpartner
+        <label class="dg-label"><?= KdvUiText::e('Ansprechpartner') ?>
           <input class="dg-input" type="text" name="contact_name" value="<?= View::escape((string) ($form['contact_name'] ?? $p['contact_name'] ?? '')) ?>">
         </label>
-        <label class="dg-label">E-Mail
+        <label class="dg-label"><?= KdvUiText::e('E-Mail') ?>
           <input class="dg-input" type="email" name="contact_email" value="<?= View::escape((string) ($form['contact_email'] ?? $p['contact_email'] ?? '')) ?>">
         </label>
-        <label class="dg-label">Telefon
+        <label class="dg-label"><?= KdvUiText::e('Telefon') ?>
           <input class="dg-input" type="tel" name="contact_phone" value="<?= View::escape((string) ($form['contact_phone'] ?? $p['contact_phone'] ?? '')) ?>">
         </label>
       </div>
     </div>
 
     <div class="dg-panel">
-      <h2>Checkliste (nach Speichern im Nachfolger-Notizfeld)</h2>
+      <h2><?= KdvUiText::e('Checkliste (nach Speichern im Nachfolger-Notizfeld)') ?></h2>
       <ul class="dg-muted">
         <?php foreach ($checklist as $item) : ?>
-          <li><?= View::escape((string) $item['label']) ?></li>
+          <li><?= View::escape(KdvUiText::shown((string) $item['label'])) ?></li>
         <?php endforeach; ?>
       </ul>
-      <p class="dg-field-hint">Nur Hinweise für die Übergabe — keine automatischen Buchungen.</p>
+      <p class="dg-field-hint"><?= KdvUiText::e('Nur Hinweise für die Übergabe — keine automatischen Buchungen.') ?></p>
     </div>
 
     <div class="dg-panel">
-      <h2>Optional: CRM jetzt bereitstellen</h2>
-      <p class="dg-field-hint">Standard aus — keine überraschende Bereitstellung. Vorher werden die Voraussetzungen geprüft; bei DNS-Einträgen ist eine Bestätigung nötig.
-        Ergebnis (Steps, Install-URL, Fehler) erscheint danach in der <strong>Nachfolger-Akte</strong>.</p>
+      <h2><?= KdvUiText::e('Optional: CRM jetzt bereitstellen') ?></h2>
+      <p class="dg-field-hint"><?= KdvUiText::e('Standard aus — keine überraschende Bereitstellung. Vorher werden die Voraussetzungen geprüft; bei DNS-Einträgen ist eine Bestätigung nötig. Ergebnis (Steps, Install-URL, Fehler) erscheint danach in der') ?> <strong><?= KdvUiText::e('Nachfolger-Akte') ?></strong>.</p>
       <label class="dg-field dg-field--checkbox">
         <input type="checkbox" name="provision_now" value="1"<?= !empty($form['provision_now']) ? ' checked' : '' ?>>
-        <span>Nachfolger-Instanz jetzt über KAS bereitstellen</span>
+        <span><?= KdvUiText::e('Nachfolger-Instanz jetzt über KAS bereitstellen') ?></span>
       </label>
       <div class="dg-form-grid dg-mt-3">
-        <label class="dg-label">KAS-Login
+        <label class="dg-label"><?= KdvUiText::e('KAS-Login') ?>
           <input class="dg-input" type="text" name="kas_login" value="<?= View::escape((string) ($form['kas_login'] ?? $p['kas_login'] ?? '')) ?>" autocomplete="off">
         </label>
-        <label class="dg-label">KAS-Passwort
+        <label class="dg-label"><?= KdvUiText::e('KAS-Passwort') ?>
           <input class="dg-input" type="password" name="kas_pass" value="" autocomplete="new-password">
         </label>
         <label class="dg-field dg-field--checkbox dg-field--wide">
           <input type="checkbox" name="confirm_dns" value="1"<?= !empty($form['confirm_dns']) ? ' checked' : '' ?>>
-          <span>DNS-Warnung bestätigen (Domain hat ggf. bereits Records)</span>
+          <span><?= KdvUiText::e('DNS-Warnung bestätigen (Domain hat ggf. bereits Records)') ?></span>
         </label>
       </div>
     </div>
 
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button dg-button--primary">Umfirmierung ausführen</button>
-      <a class="dg-button" href="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= $predId ?>">Abbrechen</a>
+      <button type="submit" class="dg-button dg-button--primary"><?= KdvUiText::e('Umfirmierung ausführen') ?></button>
+      <a class="dg-button" href="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= $predId ?>"><?= KdvUiText::e('Abbrechen') ?></a>
     </div>
   </form>
 </div>

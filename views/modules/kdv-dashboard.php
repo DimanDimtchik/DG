@@ -8,121 +8,122 @@ $licUrl = KdvConfig::licenseServerUrl();
 $licTokenSaved = KdvConfig::licenseAdminToken();
 $supportEmail = KdvConfig::supportEmail();
 $shopPublicUrl = KdvConfig::shopPublicUrl();
+$kdvApiConfirm = KdvUiText::confirmJs(KdvProvisionApi::hasApiKey() ? 'Neuen Schlüssel generieren? Der alte wird ungültig!' : 'API-Schlüssel generieren?');
 ?>
 <div class="dg-wrap">
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">SaaS-Kunden (KDV)</h1>
-      <p class="dg-lead">Ihre CRM-Instanzen auf Domains – nicht die Kontakte im Endkunden-CRM</p>
+      <h1 class="dg-page-title"><?= KdvUiText::e('SaaS-Kunden (KDV)') ?></h1>
+      <p class="dg-lead"><?= KdvUiText::e('Ihre CRM-Instanzen auf Domains – nicht die Kontakte im Endkunden-CRM') ?></p>
     </div>
     <div class="dg-toolbar">
-      <a class="dg-button dg-button--primary" href="/app?page=kdv-kunden&amp;action=new">Neuer SaaS-Kunde</a>
+      <a class="dg-button dg-button--primary" href="/app?page=kdv-kunden&amp;action=new"><?= KdvUiText::e('Neuer SaaS-Kunde') ?></a>
     </div>
   </header>
 
   <div class="dg-stats-grid dg-gap-4 dg-mb-5" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
     <div class="dg-panel" style="text-align:center; padding:20px;">
       <div style="font-size:2rem; font-weight:700; color:var(--dg-primary, #6e6258);"><?= $stats['total'] ?></div>
-      <div style="font-size:0.9rem; color:#888;">SaaS-Kunden gesamt</div>
+      <div style="font-size:0.9rem; color:#888;"><?= KdvUiText::e('SaaS-Kunden gesamt') ?></div>
     </div>
     <div class="dg-panel" style="text-align:center; padding:20px;">
       <div style="font-size:2rem; font-weight:700; color:#28a745;"><?= $stats['active'] ?></div>
-      <div style="font-size:0.9rem; color:#888;">Aktive Instanzen</div>
+      <div style="font-size:0.9rem; color:#888;"><?= KdvUiText::e('Aktive Instanzen') ?></div>
     </div>
     <div class="dg-panel" style="text-align:center; padding:20px;">
       <div style="font-size:2rem; font-weight:700; color:var(--dg-primary, #6e6258);"><?= number_format($stats['revenue'], 2, ',', '.') ?> €</div>
-      <div style="font-size:0.9rem; color:#888;">Monatl. Umsatz</div>
+      <div style="font-size:0.9rem; color:#888;"><?= KdvUiText::e('Monatl. Umsatz') ?></div>
     </div>
   </div>
 
   <div class="dg-panel dg-mb-5">
-    <h2>API & Automatisierung</h2>
-    <p class="dg-mt-2 dg-mb-2">Der Lizenz-/SaaS-Shop (shop.ganz-soft.de) nutzt diesen Endpoint nach Kaufabschluss:</p>
+    <h2><?= KdvUiText::e('API & Automatisierung') ?></h2>
+    <p class="dg-mt-2 dg-mb-2"><?= KdvUiText::e('Der Lizenz-/SaaS-Shop (shop.ganz-soft.de) nutzt diesen Endpoint nach Kaufabschluss:') ?></p>
     <code class="dg-mt-2 dg-mb-2" style="display:block;padding:8px 12px;background:#f5f5f5;border-radius:4px;font-size:0.9em;">POST <?= View::escape(App::publicBaseUrl()) ?>/api/kdv/provision</code>
-    <p class="dg-mt-2 dg-mb-2" style="font-size:0.9em;color:#666;">Shop-Konto (Status / Entsperr-Bitte): <code>/api/kdv/account/*</code></p>
+    <p class="dg-mt-2 dg-mb-2" style="font-size:0.9em;color:#666;"><?= KdvUiText::e('Shop-Konto (Status / Entsperr-Bitte):') ?> <code>/api/kdv/account/*</code></p>
     <?php if (KdvProvisionApi::hasApiKey()): ?>
-      <p style="color:#28a745;font-weight:600;">✓ API-Schlüssel konfiguriert</p>
+      <p style="color:#28a745;font-weight:600;"><?= KdvUiText::e('✓ API-Schlüssel konfiguriert') ?></p>
       <details class="dg-mt-2">
-        <summary style="cursor:pointer;color:#888;">Schlüssel anzeigen</summary>
+        <summary style="cursor:pointer;color:#888;"><?= KdvUiText::e('Schlüssel anzeigen') ?></summary>
         <code class="dg-mt-1" style="display:block;padding:8px 12px;background:#fff8e1;border-radius:4px;word-break:break-all;"><?= View::escape(KdvProvisionApi::getApiKey()) ?></code>
       </details>
     <?php else: ?>
-      <p style="color:#c60;">⚠ Kein API-Schlüssel vorhanden.</p>
+      <p style="color:#c60;"><?= KdvUiText::e('⚠ Kein API-Schlüssel vorhanden.') ?></p>
     <?php endif; ?>
     <form method="post" action="/app?page=kdv-dashboard" class="dg-form dg-mt-2">
       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
       <button type="submit" name="kdv_generate_api_key" value="1" class="dg-button"
-              onclick="return confirm('<?= KdvProvisionApi::hasApiKey() ? 'Neuen Schlüssel generieren? Der alte wird ungültig!' : 'API-Schlüssel generieren?' ?>')">
-        <?= KdvProvisionApi::hasApiKey() ? 'Neu generieren' : 'API-Schlüssel erstellen' ?>
+              onclick="return confirm(<?= $kdvApiConfirm ?>)">
+        <?= KdvProvisionApi::hasApiKey() ? KdvUiText::shown('Neu generieren') : KdvUiText::shown('API-Schlüssel erstellen') ?>
       </button>
     </form>
 
-    <h3 class="dg-mt-5">KAS-Zugangsdaten</h3>
-    <p class="dg-field-hint">Werden für die automatische Bereitstellung (Domain, DB, Mailbox) benötigt.</p>
+    <h3 class="dg-mt-5"><?= KdvUiText::e('KAS-Zugangsdaten') ?></h3>
+    <p class="dg-field-hint"><?= KdvUiText::e('Werden für die automatische Bereitstellung (Domain, DB, Mailbox) benötigt.') ?></p>
     <?php
       $kasLogin = KdvConfig::get('kas_login', '');
       $kasPassSaved = KdvConfig::get('kas_pass', '');
     ?>
     <?php if ($kasLogin !== '' && $kasPassSaved !== ''): ?>
-      <p style="color:#28a745;font-weight:600;">✓ KAS-Login: <?= View::escape($kasLogin) ?></p>
+      <p style="color:#28a745;font-weight:600;"><?= KdvUiText::e('✓ KAS-Login:') ?> <?= View::escape($kasLogin) ?></p>
     <?php else: ?>
-      <p style="color:#c60;">⚠ KAS-Zugangsdaten nicht hinterlegt.</p>
+      <p style="color:#c60;"><?= KdvUiText::e('⚠ KAS-Zugangsdaten nicht hinterlegt.') ?></p>
     <?php endif; ?>
     <form method="post" action="/app?page=kdv-dashboard" class="dg-form dg-mt-2">
       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
       <div class="dg-form-grid dg-mb-2">
-        <label class="dg-label">KAS-Login
+        <label class="dg-label"><?= KdvUiText::e('KAS-Login') ?>
           <input class="dg-input" type="text" name="kdv_kas_login" placeholder="w0217246" value="<?= View::escape($kasLogin) ?>">
         </label>
-        <label class="dg-label">KAS-Passwort
+        <label class="dg-label"><?= KdvUiText::e('KAS-Passwort') ?>
           <input class="dg-input" type="password" name="kdv_kas_pass" placeholder="<?= $kasPassSaved !== '' ? '••••••••' : '' ?>">
-          <?php if ($kasPassSaved !== ''): ?><small class="dg-field-hint">Leer lassen = bestehendes Passwort behalten</small><?php endif; ?>
+          <?php if ($kasPassSaved !== ''): ?><small class="dg-field-hint"><?= KdvUiText::e('Leer lassen = bestehendes Passwort behalten') ?></small><?php endif; ?>
         </label>
       </div>
-      <button type="submit" name="kdv_save_kas" value="1" class="dg-button">KAS-Daten speichern</button>
+      <button type="submit" name="kdv_save_kas" value="1" class="dg-button"><?= KdvUiText::e('KAS-Daten speichern') ?></button>
     </form>
 
-    <h3 class="dg-mt-5">Lizenzserver</h3>
-    <p class="dg-field-hint">Admin-API für Key anlegen / sperren / entsperren. Stripe-Rechnungen folgen später; Sperrgrund „unbezahlte Rechnung“ ist schon vorbereitet.</p>
+    <h3 class="dg-mt-5"><?= KdvUiText::e('Lizenzserver') ?></h3>
+    <p class="dg-field-hint"><?= KdvUiText::e('Admin-API für Key anlegen / sperren / entsperren. Stripe-Rechnungen folgen später; Sperrgrund „unbezahlte Rechnung“ ist schon vorbereitet.') ?></p>
     <?php if ($licTokenSaved !== ''): ?>
-      <p style="color:#28a745;font-weight:600;">✓ Admin-Token hinterlegt · <?= View::escape($licUrl) ?></p>
+      <p style="color:#28a745;font-weight:600;"><?= KdvUiText::e('✓ Admin-Token hinterlegt ·') ?> <?= View::escape($licUrl) ?></p>
     <?php else: ?>
-      <p style="color:#c60;">⚠ Admin-Token fehlt – Lizenz-Aktionen am Server sind deaktiviert.</p>
+      <p style="color:#c60;"><?= KdvUiText::e('⚠ Admin-Token fehlt – Lizenz-Aktionen am Server sind deaktiviert.') ?></p>
     <?php endif; ?>
     <form method="post" action="/app?page=kdv-dashboard" class="dg-form dg-mt-2">
       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
       <div class="dg-form-grid dg-mb-2">
-        <label class="dg-label">Lizenzserver-URL
+        <label class="dg-label"><?= KdvUiText::e('Lizenzserver-URL') ?>
           <input class="dg-input" type="url" name="kdv_license_server_url" value="<?= View::escape($licUrl) ?>">
         </label>
-        <label class="dg-label">Admin-Token
+        <label class="dg-label"><?= KdvUiText::e('Admin-Token') ?>
           <input class="dg-input" type="password" name="kdv_license_admin_token" placeholder="<?= $licTokenSaved !== '' ? '••••••••' : '' ?>" autocomplete="off">
-          <?php if ($licTokenSaved !== ''): ?><small class="dg-field-hint">Leer lassen = Token behalten</small><?php endif; ?>
+          <?php if ($licTokenSaved !== ''): ?><small class="dg-field-hint"><?= KdvUiText::e('Leer lassen = Token behalten') ?></small><?php endif; ?>
         </label>
-        <label class="dg-label">Support-E-Mail (Entsperr-Bitten)
+        <label class="dg-label"><?= KdvUiText::e('Support-E-Mail (Entsperr-Bitten)') ?>
           <input class="dg-input" type="email" name="kdv_support_email" value="<?= View::escape($supportEmail) ?>">
         </label>
-        <label class="dg-label">Shop-URL (Passwort-Reset-Links)
+        <label class="dg-label"><?= KdvUiText::e('Shop-URL (Passwort-Reset-Links)') ?>
           <input class="dg-input" type="url" name="kdv_shop_public_url" value="<?= View::escape($shopPublicUrl) ?>" placeholder="https://shop.ganz-soft.de">
         </label>
       </div>
-      <button type="submit" name="kdv_save_license_server" value="1" class="dg-button">Lizenzserver speichern</button>
+      <button type="submit" name="kdv_save_license_server" value="1" class="dg-button"><?= KdvUiText::e('Lizenzserver speichern') ?></button>
     </form>
   </div>
 
   <?php if (!empty($recent)): ?>
   <div class="dg-panel">
-    <h2 class="dg-mb-3">Letzte SaaS-Kunden</h2>
+    <h2 class="dg-mb-3"><?= KdvUiText::e('Letzte SaaS-Kunden') ?></h2>
     <div class="dg-table-wrap">
       <table class="dg-table">
         <thead>
           <tr>
-            <th>Firma</th>
-            <th>Domain</th>
-            <th>Lizenz</th>
-            <th>Status</th>
-            <th>Version</th>
-            <th>Letzter Heartbeat</th>
+            <th><?= KdvUiText::e('Firma') ?></th>
+            <th><?= KdvUiText::e('Domain') ?></th>
+            <th><?= KdvUiText::e('Lizenz') ?></th>
+            <th><?= KdvUiText::e('Status') ?></th>
+            <th><?= KdvUiText::e('Version') ?></th>
+            <th><?= KdvUiText::e('Letzter Heartbeat') ?></th>
           </tr>
         </thead>
         <tbody>
@@ -140,9 +141,9 @@ $shopPublicUrl = KdvConfig::shopPublicUrl();
                   default => 'color:#888;',
               };
               ?>
-              <span style="<?= $statusClass ?> font-weight:600;"><?= View::escape(KdvCustomerRepository::STATUSES[$c['status']] ?? $c['status']) ?></span>
+              <span style="<?= $statusClass ?> font-weight:600;"><?= View::escape(KdvUiText::shown((string) (KdvCustomerRepository::STATUSES[$c['status']] ?? $c['status']))) ?></span>
               <?php if (($c['status'] ?? '') === 'gesperrt' && !empty($c['block_reason'])): ?>
-                <div style="font-size:0.8em;color:#888;"><?= View::escape(KdvBlockReasons::label((string) $c['block_reason'])) ?></div>
+                <div style="font-size:0.8em;color:#888;"><?= View::escape(KdvUiText::shown(KdvBlockReasons::label((string) $c['block_reason']))) ?></div>
               <?php endif; ?>
             </td>
             <td><?= View::escape($c['crm_version'] ?? '–') ?></td>
@@ -155,8 +156,8 @@ $shopPublicUrl = KdvConfig::shopPublicUrl();
   </div>
   <?php else: ?>
   <div class="dg-panel" style="text-align:center; padding:40px;">
-    <p>Noch keine SaaS-Kunden vorhanden.</p>
-    <a class="dg-button dg-button--primary dg-mt-3" href="/app?page=kdv-kunden&amp;action=new">Ersten SaaS-Kunden anlegen</a>
+    <p><?= KdvUiText::e('Noch keine SaaS-Kunden vorhanden.') ?></p>
+    <a class="dg-button dg-button--primary dg-mt-3" href="/app?page=kdv-kunden&amp;action=new"><?= KdvUiText::e('Ersten SaaS-Kunden anlegen') ?></a>
   </div>
   <?php endif; ?>
 </div>

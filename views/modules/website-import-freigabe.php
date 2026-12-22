@@ -16,50 +16,48 @@ $formAction = WebsiteImportStagingService::pageHref();
 ?>
 <div class="dg-wrap">
   <header class="dg-page-header">
-    <h1 class="dg-page-title">Website-Import prüfen</h1>
+    <h1 class="dg-page-title"><?= KdvUiText::e('Website-Import prüfen') ?></h1>
     <p class="dg-lead">
-      Alte Seiten liegen als Vorschläge bereit. Übernehmen legt nur Entwürfe an —
-      veröffentlicht und öffentlich sichtbar werden sie erst in der Website-Verwaltung,
-      und nur wenn der Wartungsmodus aus ist.
+      <?= KdvUiText::e('Alte Seiten liegen als Vorschläge bereit. Übernehmen legt nur Entwürfe an — veröffentlicht und öffentlich sichtbar werden sie erst in der Website-Verwaltung, und nur wenn der Wartungsmodus aus ist.') ?>
     </p>
   </header>
 
   <div class="dg-btn-row dg-mb-4">
-    <a class="dg-button dg-button--back" href="<?= View::escape(ImportFreigabeHub::pageHref()) ?>">Zur Import-Freigabe</a>
-    <a class="dg-button" href="/app?page=website-seiten">Website-Seiten</a>
+    <a class="dg-button dg-button--back" href="<?= View::escape(ImportFreigabeHub::pageHref()) ?>"><?= KdvUiText::e('Zur Import-Freigabe') ?></a>
+    <a class="dg-button" href="/app?page=website-seiten"><?= KdvUiText::e('Website-Seiten') ?></a>
   </div>
 
   <?php if ($pending === []) : ?>
     <section class="dg-panel">
-      <p class="dg-lead">Derzeit keine offenen Website-Import-Vorschläge.</p>
+      <p class="dg-lead"><?= KdvUiText::e('Derzeit keine offenen Website-Import-Vorschläge.') ?></p>
       <p class="dg-muted">
-        Neue ZIP- oder URL-Importe kommen über die Installation oder erneut über den Website-Import.
+        <?= KdvUiText::e('Neue ZIP- oder URL-Importe kommen über die Installation oder erneut über den Website-Import.') ?>
       </p>
       <div class="dg-btn-row dg-mt-4">
-        <a class="dg-button dg-button--primary" href="/app?page=website-seiten">Zu den Website-Seiten</a>
+        <a class="dg-button dg-button--primary" href="/app?page=website-seiten"><?= KdvUiText::e('Zu den Website-Seiten') ?></a>
       </div>
     </section>
   <?php else : ?>
     <section class="dg-panel" id="website-import-freigabe">
-      <h2 class="dg-subsection-title">Offene Seiten-Vorschläge</h2>
+      <h2 class="dg-subsection-title"><?= KdvUiText::e('Offene Seiten-Vorschläge') ?></h2>
       <p class="dg-muted">
-        <?= count($pending) ?> Vorschlag<?= count($pending) === 1 ? '' : 'e' ?>
+        <?= View::escape(KdvUiText::message(count($pending) . (count($pending) === 1 ? ' Vorschlag' : ' Vorschläge'))) ?>
         <?php if ($filename !== '') : ?>
-          · Quelle <?= View::escape($filename) ?>
+          · <?= View::escape(KdvUiText::message('Quelle ' . $filename)) ?>
         <?php endif; ?>
       </p>
       <?php if ($warnings !== []) : ?>
         <div class="dg-flash dg-flash--warning dg-mt-3">
           <ul class="dg-list">
             <?php foreach (array_slice($warnings, 0, 8) as $warn) : ?>
-              <li><?= View::escape((string) $warn) ?></li>
+              <li><?= View::escape(KdvUiText::message((string) $warn)) ?></li>
             <?php endforeach; ?>
           </ul>
         </div>
       <?php endif; ?>
 
       <?php if (!$canEdit) : ?>
-        <p class="dg-muted dg-mt-3">Nur Leserecht — Übernehmen und Verwerfen sind dem Bearbeiten-Recht vorbehalten.</p>
+        <p class="dg-muted dg-mt-3"><?= KdvUiText::e('Nur Leserecht — Übernehmen und Verwerfen sind dem Bearbeiten-Recht vorbehalten.') ?></p>
       <?php endif; ?>
 
       <form class="dg-form dg-mt-4" method="post" action="<?= View::escape($formAction) ?>">
@@ -73,14 +71,14 @@ $formAction = WebsiteImportStagingService::pageHref();
                   <?php if ($canEdit) : ?>
                     <label class="dg-checkbox">
                       <input type="checkbox" data-check-all="website_import_ids">
-                      <span class="dg-sr-only">Alle wählen</span>
+                      <span class="dg-sr-only"><?= KdvUiText::e('Alle wählen') ?></span>
                     </label>
                   <?php endif; ?>
                 </th>
-                <th scope="col">Titel</th>
-                <th scope="col">URL (Slug)</th>
-                <th scope="col">Quelle</th>
-                <th scope="col">Aktionen</th>
+                <th scope="col"><?= KdvUiText::e('Titel') ?></th>
+                <th scope="col"><?= KdvUiText::e('URL (Slug)') ?></th>
+                <th scope="col"><?= KdvUiText::e('Quelle') ?></th>
+                <th scope="col"><?= KdvUiText::e('Aktionen') ?></th>
               </tr>
             </thead>
             <tbody>
@@ -99,14 +97,14 @@ $formAction = WebsiteImportStagingService::pageHref();
                     <?php if ($canEdit && $pid !== '') : ?>
                       <label class="dg-checkbox">
                         <input type="checkbox" name="website_import_ids[]" value="<?= View::escape($pid) ?>" data-check-group="website_import_ids">
-                        <span class="dg-sr-only">Auswählen</span>
+                        <span class="dg-sr-only"><?= KdvUiText::e('Auswählen') ?></span>
                       </label>
                     <?php endif; ?>
                   </td>
                   <td>
                     <?php if ($canEdit) : ?>
                       <label class="dg-field">
-                        <span class="dg-sr-only">Titel</span>
+                        <span class="dg-sr-only"><?= KdvUiText::e('Titel') ?></span>
                         <input type="text" name="titles[<?= View::escape($pid) ?>]" value="<?= View::escape($title) ?>" required>
                       </label>
                     <?php else : ?>
@@ -116,14 +114,14 @@ $formAction = WebsiteImportStagingService::pageHref();
                   <td>
                     <?php if ($canEdit) : ?>
                       <label class="dg-field">
-                        <span class="dg-sr-only">Slug</span>
+                        <span class="dg-sr-only"><?= KdvUiText::e('Slug') ?></span>
                         <input class="dg-input--mid" type="text" name="slugs[<?= View::escape($pid) ?>]" value="<?= View::escape($slug) ?>" required>
                       </label>
                     <?php else : ?>
                       <code><?= View::escape($slug) ?></code>
                     <?php endif; ?>
                     <?php if ($slugWarning !== '') : ?>
-                      <p class="dg-field-hint dg-field-hint--warn"><?= View::escape($slugWarning) ?></p>
+                      <p class="dg-field-hint dg-field-hint--warn"><?= View::escape(KdvUiText::message($slugWarning)) ?></p>
                     <?php endif; ?>
                   </td>
                   <td>
@@ -140,19 +138,19 @@ $formAction = WebsiteImportStagingService::pageHref();
                           class="dg-button dg-button--small dg-button--primary"
                           name="crm_website_import_accept_one"
                           value="<?= View::escape($pid) ?>"
-                        >Übernehmen</button>
+                        ><?= KdvUiText::e('Übernehmen') ?></button>
                         <button
                           type="submit"
                           class="dg-button dg-button--small"
                           name="crm_website_import_update_one"
                           value="<?= View::escape($pid) ?>"
-                        >Speichern</button>
+                        ><?= KdvUiText::e('Speichern') ?></button>
                         <button
                           type="submit"
                           class="dg-button dg-button--small dg-button--danger"
                           name="crm_website_import_reject_one"
                           value="<?= View::escape($pid) ?>"
-                        >Verwerfen</button>
+                        ><?= KdvUiText::e('Verwerfen') ?></button>
                       </div>
                     <?php else : ?>
                       <span class="dg-muted">—</span>
@@ -167,13 +165,13 @@ $formAction = WebsiteImportStagingService::pageHref();
         <?php if ($canEdit) : ?>
           <div class="dg-form-actions dg-mt-4">
             <button type="submit" class="dg-button dg-button--primary" name="crm_website_import_accept" value="1">
-              Markierte übernehmen
+              <?= KdvUiText::e('Markierte übernehmen') ?>
             </button>
             <button type="submit" class="dg-button dg-button--danger" name="crm_website_import_reject" value="1">
-              Markierte verwerfen
+              <?= KdvUiText::e('Markierte verwerfen') ?>
             </button>
             <button type="submit" class="dg-button" name="crm_website_import_update" value="1">
-              Änderungen speichern
+              <?= KdvUiText::e('Änderungen speichern') ?>
             </button>
           </div>
         <?php endif; ?>

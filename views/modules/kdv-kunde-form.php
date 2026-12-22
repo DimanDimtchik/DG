@@ -13,10 +13,10 @@ $autoLoginUrl = $isAutoHost ? ('https://' . $customerDomain . '/login') : null;
 $autoHintExample = $isEdit && (int) ($c['id'] ?? 0) > 0
     ? KdvKundeSubdomain::hostnameForId((int) $c['id'])
     : ('Nummer.' . $autoBase);
-$pageTitle = $isEdit ? 'Kundenakte' : 'Neuer SaaS-Kunde';
+$pageTitle = $isEdit ? KdvUiText::shown('Kundenakte') : KdvUiText::shown('Neuer SaaS-Kunde');
 $pageLead = $isEdit
     ? (string) ($c['company_name'] ?? '')
-    : 'Akte für eine CRM-Instanz (Hosting-Kunde)';
+    : KdvUiText::shown('Akte für eine CRM-Instanz (Hosting-Kunde)');
 ?>
 <div class="dg-wrap">
   <header class="dg-page-header<?= $isEdit ? ' dg-page-header--toolbar' : '' ?>">
@@ -26,41 +26,41 @@ $pageLead = $isEdit
     </div>
     <?php if ($isEdit) : ?>
       <div class="dg-page-header__actions">
-        <a class="dg-button dg-button--back" href="/app?page=kdv-kunden">Zur Kundenliste</a>
+        <a class="dg-button dg-button--back" href="/app?page=kdv-kunden"><?= KdvUiText::e('Zur Kundenliste') ?></a>
       </div>
     <?php endif; ?>
   </header>
 
   <?php if (!empty($formError)): ?>
-    <div class="dg-alert dg-alert--danger"><?= View::escape($formError) ?></div>
+    <div class="dg-alert dg-alert--danger"><?= View::escape(KdvUiText::message((string) $formError)) ?></div>
   <?php endif; ?>
 
   <form method="post" action="/app?page=kdv-kunden&amp;action=<?= $action ?><?= $isEdit ? '&amp;id=' . (int) $c['id'] : '' ?>" class="dg-form">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
 
     <div class="dg-panel" id="kdv-akte-stammdaten">
-      <h2>Stammdaten</h2>
+      <h2><?= KdvUiText::e('Stammdaten') ?></h2>
 
-      <h3 class="dg-subsection-title">Firmendaten</h3>
+      <h3 class="dg-subsection-title"><?= KdvUiText::e('Firmendaten') ?></h3>
       <div class="dg-form-grid">
-        <label class="dg-label">Firmenname *
+        <label class="dg-label"><?= KdvUiText::e('Firmenname *') ?>
           <input class="dg-input" type="text" name="company_name" value="<?= View::escape($c['company_name'] ?? '') ?>" required>
         </label>
-        <label class="dg-label">Domain
-          <input class="dg-input" type="text" name="domain" placeholder="kunde.de oder leer lassen" value="<?= View::escape($c['domain'] ?? '') ?>">
+        <label class="dg-label"><?= KdvUiText::e('Domain') ?>
+          <input class="dg-input" type="text" name="domain" placeholder="<?= KdvUiText::e('kunde.de oder leer lassen') ?>" value="<?= View::escape($c['domain'] ?? '') ?>">
         </label>
-        <label class="dg-label">Datenbank-Name
+        <label class="dg-label"><?= KdvUiText::e('Datenbank-Name') ?>
           <input class="dg-input" type="text" name="db_name" value="<?= View::escape($c['db_name'] ?? '') ?>">
         </label>
-        <label class="dg-label">KAS-Login
+        <label class="dg-label"><?= KdvUiText::e('KAS-Login') ?>
           <input class="dg-input" type="text" name="kas_login" placeholder="w0123456" value="<?= View::escape($c['kas_login'] ?? '') ?>">
         </label>
       </div>
       <p class="dg-field-hint dg-mt-2">
-        Ohne eigene Domain leer lassen — CRM erhält automatisch
+        <?= KdvUiText::e('Ohne eigene Domain leer lassen — CRM erhält automatisch') ?>
         <code><?= View::escape($autoHintExample) ?></code>.
         <?php if ($autoLoginUrl !== null) : ?>
-          Aktuelle Anmeldung:
+          <?= KdvUiText::e('Aktuelle Anmeldung:') ?>
           <a href="<?= View::escape($autoLoginUrl) ?>" target="_blank" rel="noopener"><?= View::escape($autoLoginUrl) ?></a>
         <?php endif; ?>
       </p>
@@ -75,30 +75,30 @@ $pageLead = $isEdit
             $orgSiblings = KdvCustomerRepository::listByOrgId($orgIdCurrent);
         }
       ?>
-      <h3 class="dg-subsection-title">Organisation / Multi-Firma</h3>
-      <p class="dg-field-hint">Verknüpfung im Betreiber-Register. Jede Domain = eigene CRM-Instanz und Datenbank.</p>
+      <h3 class="dg-subsection-title"><?= KdvUiText::e('Organisation / Multi-Firma') ?></h3>
+      <p class="dg-field-hint"><?= KdvUiText::e('Verknüpfung im Betreiber-Register. Jede Domain = eigene CRM-Instanz und Datenbank.') ?></p>
       <div class="dg-form-grid">
-        <label class="dg-label">Organisation
+        <label class="dg-label"><?= KdvUiText::e('Organisation') ?>
           <select class="dg-input" name="org_id">
-            <option value="0">— keine —</option>
+            <option value="0"><?= KdvUiText::e('— keine —') ?></option>
             <?php foreach ($kdvOrgOptions as $opt) : ?>
               <option value="<?= (int) $opt['id'] ?>"<?= $orgIdCurrent === (int) $opt['id'] ? ' selected' : '' ?>><?= View::escape((string) $opt['label']) ?></option>
             <?php endforeach; ?>
           </select>
         </label>
-        <label class="dg-label">Neue Organisation anlegen
-          <input class="dg-input" type="text" name="org_name_new" placeholder="z. B. Holding Muster GmbH" value="">
+        <label class="dg-label"><?= KdvUiText::e('Neue Organisation anlegen') ?>
+          <input class="dg-input" type="text" name="org_name_new" placeholder="<?= KdvUiText::e('z. B. Holding Muster GmbH') ?>" value="">
         </label>
-        <label class="dg-label">Beziehung
+        <label class="dg-label"><?= KdvUiText::e('Beziehung') ?>
           <select class="dg-input" name="firm_relation">
             <?php foreach (KdvCustomerRepository::FIRM_RELATIONS as $key => $label) : ?>
-              <option value="<?= View::escape($key) ?>"<?= ($c['firm_relation'] ?? 'standalone') === $key ? ' selected' : '' ?>><?= View::escape($label) ?></option>
+              <option value="<?= View::escape($key) ?>"<?= ($c['firm_relation'] ?? 'standalone') === $key ? ' selected' : '' ?>><?= View::escape(KdvUiText::shown($label)) ?></option>
             <?php endforeach; ?>
           </select>
         </label>
-        <label class="dg-label">Verknüpfte Firma
+        <label class="dg-label"><?= KdvUiText::e('Verknüpfte Firma') ?>
           <select class="dg-input" name="related_customer_id">
-            <option value="0">— keine —</option>
+            <option value="0"><?= KdvUiText::e('— keine —') ?></option>
             <?php foreach ($kdvFirmOptions as $firm) : ?>
               <?php
                 $fid = (int) ($firm['id'] ?? 0);
@@ -112,46 +112,46 @@ $pageLead = $isEdit
             <?php endforeach; ?>
           </select>
         </label>
-        <label class="dg-label">Slot-Status
+        <label class="dg-label"><?= KdvUiText::e('Slot-Status') ?>
           <select class="dg-input" name="firm_slot_status">
             <?php foreach (KdvCustomerRepository::FIRM_SLOT_STATUSES as $key => $label) : ?>
-              <option value="<?= View::escape($key) ?>"<?= ($c['firm_slot_status'] ?? 'active') === $key ? ' selected' : '' ?>><?= View::escape($label) ?></option>
+              <option value="<?= View::escape($key) ?>"<?= ($c['firm_slot_status'] ?? 'active') === $key ? ' selected' : '' ?>><?= View::escape(KdvUiText::shown($label)) ?></option>
             <?php endforeach; ?>
           </select>
         </label>
-        <label class="dg-label">Gültig ab
+        <label class="dg-label"><?= KdvUiText::e('Gültig ab') ?>
           <input class="dg-input" type="date" name="effective_from" value="<?= View::escape((string) ($c['effective_from'] ?? '')) ?>">
         </label>
-        <label class="dg-label">Gültig bis
+        <label class="dg-label"><?= KdvUiText::e('Gültig bis') ?>
           <input class="dg-input" type="date" name="effective_to" value="<?= View::escape((string) ($c['effective_to'] ?? '')) ?>">
         </label>
         <?php if (KdvCustomerRepository::gewinnermittlungColumnsReady()) : ?>
-          <label class="dg-label">Gewinnermittlung
+          <label class="dg-label"><?= KdvUiText::e('Gewinnermittlung') ?>
             <select class="dg-input" name="gewinnermittlung">
               <?php foreach (UmfirmierungService::GEWINNERMITTLUNG as $key => $label) : ?>
-                <option value="<?= View::escape($key) ?>"<?= (($c['gewinnermittlung'] ?? '') === $key) ? ' selected' : '' ?>><?= View::escape($label) ?></option>
+                <option value="<?= View::escape($key) ?>"<?= (($c['gewinnermittlung'] ?? '') === $key) ? ' selected' : '' ?>><?= View::escape(KdvUiText::shown($label)) ?></option>
               <?php endforeach; ?>
             </select>
           </label>
-          <label class="dg-label">Rechtsform
-            <input class="dg-input" type="text" name="company_type" value="<?= View::escape((string) ($c['company_type'] ?? '')) ?>" placeholder="GmbH, Einzelunternehmen, …">
+          <label class="dg-label"><?= KdvUiText::e('Rechtsform') ?>
+            <input class="dg-input" type="text" name="company_type" value="<?= View::escape((string) ($c['company_type'] ?? '')) ?>" placeholder="<?= KdvUiText::e('GmbH, Einzelunternehmen, …') ?>">
           </label>
-          <label class="dg-label">Steuernummer-Hinweis
+          <label class="dg-label"><?= KdvUiText::e('Steuernummer-Hinweis') ?>
             <input class="dg-input" type="text" name="tax_number_note" value="<?= View::escape((string) ($c['tax_number_note'] ?? '')) ?>">
           </label>
         <?php endif; ?>
       </div>
       <?php if ($isEdit && (($c['firm_slot_status'] ?? 'active') === 'active')) : ?>
         <p class="dg-mt-3">
-          <a class="dg-button" href="/app?page=kdv-umfirmierung&amp;from_id=<?= (int) ($c['id'] ?? 0) ?>">Umfirmierung starten…</a>
+          <a class="dg-button" href="/app?page=kdv-umfirmierung&amp;from_id=<?= (int) ($c['id'] ?? 0) ?>"><?= KdvUiText::e('Umfirmierung starten…') ?></a>
         </p>
         <label class="dg-field dg-field--checkbox dg-mt-3">
           <input type="checkbox" name="mf_make_archive_slot" value="1">
-          <span>Als <strong>Archiv-Slot</strong> setzen (Umfirmierung Vorgänger): Slot „Archiv“, Preis 0 €, Gültig bis +<?= (int) MultiFirmaPricingService::ARCHIVE_DEFAULT_MONTHS ?> Monate falls leer. Beziehung → Vorgänger.</span>
+          <span><?= View::escape(KdvUiText::message('Als Archiv-Slot setzen (Umfirmierung Vorgänger): Slot „Archiv“, Preis 0 €, Gültig bis +' . (int) MultiFirmaPricingService::ARCHIVE_DEFAULT_MONTHS . ' Monate falls leer. Beziehung → Vorgänger.')) ?></span>
         </label>
       <?php endif; ?>
       <?php if ($orgSiblings !== []) : ?>
-        <p class="dg-field-hint dg-mt-3"><strong>Weitere Firmen dieser Organisation:</strong></p>
+        <p class="dg-field-hint dg-mt-3"><strong><?= KdvUiText::e('Weitere Firmen dieser Organisation:') ?></strong></p>
         <ul class="dg-list dg-muted">
           <?php foreach ($orgSiblings as $sib) : ?>
             <?php if ((int) ($sib['id'] ?? 0) === (int) ($c['id'] ?? 0)) {
@@ -161,7 +161,7 @@ $pageLead = $isEdit
               <a class="dg-button dg-button--small" href="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $sib['id'] ?>">
                 <?= View::escape((string) ($sib['company_name'] ?? '') . ' — ' . (string) ($sib['domain'] ?? '')) ?>
               </a>
-              (<?= View::escape(KdvCustomerRepository::FIRM_SLOT_STATUSES[(string) ($sib['firm_slot_status'] ?? 'active')] ?? (string) ($sib['firm_slot_status'] ?? '')) ?>)
+              (<?= View::escape(KdvUiText::shown((string) (KdvCustomerRepository::FIRM_SLOT_STATUSES[(string) ($sib['firm_slot_status'] ?? 'active')] ?? (string) ($sib['firm_slot_status'] ?? '')))) ?>)
             </li>
           <?php endforeach; ?>
         </ul>
@@ -178,14 +178,14 @@ $pageLead = $isEdit
         if ($kdvCrmContact instanceof Contact) {
             $kdvCrmContactLabel = $kdvCrmContact->listLabel();
         } elseif ($kdvCrmContactId > 0) {
-            $kdvCrmContactLabel = 'Kontakt #' . $kdvCrmContactId;
+            $kdvCrmContactLabel = KdvUiText::message('Kontakt #' . $kdvCrmContactId);
         }
       ?>
-      <h3 class="dg-subsection-title">CRM-Kontakt</h3>
-      <p class="dg-field-hint">Verknüpfung mit dem Adressbuch dieser Instanz (Rechnungen, Anrufe, Post). Kein zweites Adressbuch.</p>
+      <h3 class="dg-subsection-title"><?= KdvUiText::e('CRM-Kontakt') ?></h3>
+      <p class="dg-field-hint"><?= KdvUiText::e('Verknüpfung mit dem Adressbuch dieser Instanz (Rechnungen, Anrufe, Post). Kein zweites Adressbuch.') ?></p>
       <div class="dg-form-grid">
         <div class="dg-field dg-field--wide">
-          <span>Kontakt suchen</span>
+          <span><?= KdvUiText::e('Kontakt suchen') ?></span>
           <input type="hidden" name="contact_id" id="dg-kdv-contact-id" value="<?= $kdvCrmContactId > 0 ? $kdvCrmContactId : '' ?>">
           <div class="dg-btn-row">
             <input
@@ -193,14 +193,14 @@ $pageLead = $isEdit
               id="dg-kdv-contact-search"
               class="dg-field-grow"
               value="<?= View::escape($kdvCrmContactLabel) ?>"
-              placeholder="Name, Firma oder E-Mail …"
+              placeholder="<?= KdvUiText::e('Name, Firma oder E-Mail …') ?>"
               autocomplete="off"
             >
-            <button type="button" class="dg-button" id="dg-kdv-contact-clear"<?= $kdvCrmContactId < 1 ? ' hidden' : '' ?>>Löschen</button>
+            <button type="button" class="dg-button" id="dg-kdv-contact-clear"<?= $kdvCrmContactId < 1 ? ' hidden' : '' ?>><?= KdvUiText::e('Löschen') ?></button>
             <?php if ($kdvCrmContactId > 0) : ?>
-              <a class="dg-button" id="dg-kdv-contact-open" href="/app?page=kontakte&amp;id=<?= $kdvCrmContactId ?>">Öffnen</a>
+              <a class="dg-button" id="dg-kdv-contact-open" href="/app?page=kontakte&amp;id=<?= $kdvCrmContactId ?>"><?= KdvUiText::e('Öffnen') ?></a>
             <?php else : ?>
-              <a class="dg-button" id="dg-kdv-contact-open" href="/app?page=kontakte" hidden>Öffnen</a>
+              <a class="dg-button" id="dg-kdv-contact-open" href="/app?page=kontakte" hidden><?= KdvUiText::e('Öffnen') ?></a>
             <?php endif; ?>
           </div>
           <div id="dg-kdv-contact-results" class="dg-voucher-contact-results" hidden></div>
@@ -208,20 +208,20 @@ $pageLead = $isEdit
       </div>
       <?php endif; ?>
 
-      <h3 class="dg-subsection-title">Ansprechpartner (Shop-Login = diese E-Mail)</h3>
+      <h3 class="dg-subsection-title"><?= KdvUiText::e('Ansprechpartner (Shop-Login = diese E-Mail)') ?></h3>
       <div class="dg-form-grid">
-        <label class="dg-label">Name
+        <label class="dg-label"><?= KdvUiText::e('Name') ?>
           <input class="dg-input" type="text" name="contact_name" value="<?= View::escape($c['contact_name'] ?? '') ?>">
         </label>
-        <label class="dg-label">E-Mail
+        <label class="dg-label"><?= KdvUiText::e('E-Mail') ?>
           <input class="dg-input" type="email" name="contact_email" value="<?= View::escape($c['contact_email'] ?? '') ?>">
         </label>
-        <label class="dg-label">Telefon
+        <label class="dg-label"><?= KdvUiText::e('Telefon') ?>
           <input class="dg-input" type="tel" name="contact_phone" value="<?= View::escape($c['contact_phone'] ?? '') ?>">
         </label>
       </div>
 
-      <h3 class="dg-subsection-title">Vertrag</h3>
+      <h3 class="dg-subsection-title"><?= KdvUiText::e('Vertrag') ?></h3>
       <?php
         $mfQuote = MultiFirmaPricingService::quote([
             'tariff' => (string) ($c['tariff'] ?? 'basic'),
@@ -232,72 +232,72 @@ $pageLead = $isEdit
         ]);
       ?>
       <p class="dg-field-hint" id="dg-mf-price-hint">
-        Preisvorschlag: <strong><?= View::escape(number_format((float) $mfQuote['monthly_net'], 2, ',', '.')) ?> €</strong>/Monat netto
-        · Listenpreis <?= View::escape(number_format((float) $mfQuote['list_monthly_net'], 2, ',', '.')) ?> €
-        · <?= View::escape((string) $mfQuote['label']) ?>
+        <?= KdvUiText::e('Preisvorschlag:') ?> <strong><?= View::escape(number_format((float) $mfQuote['monthly_net'], 2, ',', '.')) ?> €</strong><?= KdvUiText::e('/Monat netto') ?>
+        · <?= KdvUiText::e('Listenpreis') ?> <?= View::escape(number_format((float) $mfQuote['list_monthly_net'], 2, ',', '.')) ?> €
+        · <?= View::escape(KdvUiText::message((string) $mfQuote['label'])) ?>
       </p>
       <div class="dg-form-grid">
-        <label class="dg-label">Status
+        <label class="dg-label"><?= KdvUiText::e('Status') ?>
           <select class="dg-input" name="status">
             <?php foreach (KdvCustomerRepository::STATUSES as $key => $label): ?>
-              <option value="<?= $key ?>" <?= ($c['status'] ?? 'neu') === $key ? 'selected' : '' ?>><?= View::escape($label) ?></option>
+              <option value="<?= $key ?>" <?= ($c['status'] ?? 'neu') === $key ? 'selected' : '' ?>><?= View::escape(KdvUiText::shown($label)) ?></option>
             <?php endforeach; ?>
           </select>
         </label>
-        <label class="dg-label">Tarif
+        <label class="dg-label"><?= KdvUiText::e('Tarif') ?>
           <select class="dg-input" name="tariff" id="dg-kdv-tariff">
             <?php foreach (KdvCustomerRepository::TARIFFS as $key => $label): ?>
-              <option value="<?= $key ?>" <?= ($c['tariff'] ?? 'basic') === $key ? 'selected' : '' ?>><?= View::escape($label) ?></option>
+              <option value="<?= $key ?>" <?= ($c['tariff'] ?? 'basic') === $key ? 'selected' : '' ?>><?= View::escape(KdvUiText::shown($label)) ?></option>
             <?php endforeach; ?>
           </select>
         </label>
-        <label class="dg-label">Monatspreis (€)
+        <label class="dg-label"><?= KdvUiText::e('Monatspreis (€)') ?>
           <input class="dg-input" type="number" step="0.01" min="0" name="monthly_price" id="dg-kdv-monthly-price" value="<?= number_format((float) ($c['monthly_price'] ?? 0), 2, '.', '') ?>">
         </label>
-        <label class="dg-label">Abrechnungszyklus
+        <label class="dg-label"><?= KdvUiText::e('Abrechnungszyklus') ?>
           <select class="dg-input" name="billing_cycle">
-            <option value="monatlich" <?= ($c['billing_cycle'] ?? 'monatlich') === 'monatlich' ? 'selected' : '' ?>>Monatlich</option>
-            <option value="jaehrlich" <?= ($c['billing_cycle'] ?? '') === 'jaehrlich' ? 'selected' : '' ?>>Jährlich</option>
+            <option value="monatlich" <?= ($c['billing_cycle'] ?? 'monatlich') === 'monatlich' ? 'selected' : '' ?>><?= KdvUiText::e('Monatlich') ?></option>
+            <option value="jaehrlich" <?= ($c['billing_cycle'] ?? '') === 'jaehrlich' ? 'selected' : '' ?>><?= KdvUiText::e('Jährlich') ?></option>
           </select>
         </label>
-        <label class="dg-label">Vertragsbeginn
+        <label class="dg-label"><?= KdvUiText::e('Vertragsbeginn') ?>
           <input class="dg-input" type="date" name="contract_start" value="<?= View::escape($c['contract_start'] ?? '') ?>">
         </label>
-        <label class="dg-label">Vertragsende
+        <label class="dg-label"><?= KdvUiText::e('Vertragsende') ?>
           <input class="dg-input" type="date" name="contract_end" value="<?= View::escape($c['contract_end'] ?? '') ?>">
         </label>
       </div>
       <label class="dg-field dg-field--checkbox dg-mt-3">
         <input type="checkbox" name="mf_apply_price" value="1"<?= !$isEdit || (float) ($c['monthly_price'] ?? 0) <= 0 ? ' checked' : '' ?>>
-        <span>Beim Speichern <strong>Preisvorschlag übernehmen</strong> (Listenpreis bzw. −20 % Zusatzfirma / 0 € Archiv).</span>
+        <span><?= KdvUiText::e('Beim Speichern') ?> <strong><?= KdvUiText::e('Preisvorschlag übernehmen') ?></strong> <?= KdvUiText::e('(Listenpreis bzw. −20 % Zusatzfirma / 0 € Archiv).') ?></span>
       </label>
 
-      <h3 class="dg-subsection-title">Shop-Konto-Passwort</h3>
-      <p class="dg-field-hint"><?= View::escape(PasswordPolicy::hint()) ?> <?= $hasShopPw ? 'Es ist bereits ein Passwort gesetzt – leer lassen zum Behalten.' : 'Noch kein Shop-Login gesetzt.' ?></p>
+      <h3 class="dg-subsection-title"><?= KdvUiText::e('Shop-Konto-Passwort') ?></h3>
+      <p class="dg-field-hint"><?= View::escape(PasswordPolicy::hint()) ?> <?= $hasShopPw ? KdvUiText::shown('Es ist bereits ein Passwort gesetzt – leer lassen zum Behalten.') : KdvUiText::shown('Noch kein Shop-Login gesetzt.') ?></p>
       <div class="dg-form-grid">
-        <label class="dg-label">Neues Passwort
+        <label class="dg-label"><?= KdvUiText::e('Neues Passwort') ?>
           <input class="dg-input" type="password" name="shop_password" autocomplete="new-password">
         </label>
-        <label class="dg-label">Passwort wiederholen
+        <label class="dg-label"><?= KdvUiText::e('Passwort wiederholen') ?>
           <input class="dg-input" type="password" name="shop_password_confirm" autocomplete="new-password">
         </label>
       </div>
 
-      <h3 class="dg-subsection-title">Notizen</h3>
+      <h3 class="dg-subsection-title"><?= KdvUiText::e('Notizen') ?></h3>
       <div class="dg-field">
         <textarea class="dg-input" name="notes" rows="4"><?= View::escape($c['notes'] ?? '') ?></textarea>
       </div>
     </div>
 
     <div class="dg-form-actions">
-      <button class="dg-button dg-button--primary" type="submit">Speichern</button>
-      <a class="dg-button" href="/app?page=kdv-kunden">Abbrechen</a>
+      <button class="dg-button dg-button--primary" type="submit"><?= KdvUiText::e('Speichern') ?></button>
+      <a class="dg-button" href="/app?page=kdv-kunden"><?= KdvUiText::e('Abbrechen') ?></a>
       <?php if ($isEdit): ?>
         <?php if (in_array($c['status'] ?? '', ['neu', 'dns_pending'], true)): ?>
-          <a class="dg-button" href="/app?page=kdv-provision&amp;id=<?= (int) $c['id'] ?>">CRM bereitstellen</a>
+          <a class="dg-button" href="/app?page=kdv-provision&amp;id=<?= (int) $c['id'] ?>"><?= KdvUiText::e('CRM bereitstellen') ?></a>
         <?php endif; ?>
         <a class="dg-button dg-button--danger" href="/app?page=kdv-kunden&amp;action=delete&amp;id=<?= (int) $c['id'] ?>&amp;_csrf=<?= View::escape(Csrf::token()) ?>"
-           onclick="return confirm('SaaS-Kunde wirklich löschen?')">Löschen</a>
+           onclick="return confirm(<?= KdvUiText::confirmJs('SaaS-Kunde wirklich löschen?') ?>)"><?= KdvUiText::e('Löschen') ?></a>
       <?php endif; ?>
     </div>
   </form>
@@ -312,7 +312,7 @@ $pageLead = $isEdit
     $statusLabel = KdvCustomerRepository::STATUSES[(string) ($c['status'] ?? '')] ?? (string) ($c['status'] ?? '');
   ?>
   <div class="dg-panel dg-mt-5 dg-kdv-provision-status" id="kdv-akte-instanz">
-    <h2>Instanz</h2>
+    <h2><?= KdvUiText::e('Instanz') ?></h2>
     <?php
       /** @var array{ok?: bool, reachable?: bool, label?: string, login_url?: string, status?: int, error?: string|null}|null $kdvReachabilityResult */
       $reach = is_array($kdvReachabilityResult ?? null) ? $kdvReachabilityResult : null;
@@ -321,7 +321,7 @@ $pageLead = $isEdit
       $reachError = is_array($reach) ? trim((string) ($reach['error'] ?? '')) : '';
       $reachBadgeClass = $reachOk ? 'dg-badge dg-badge--ok' : 'dg-badge dg-badge--error';
       if ($reachLabel === '') {
-          $reachLabel = 'Nicht erreichbar';
+          $reachLabel = KdvUiText::shown('Nicht erreichbar');
       }
 
       /** @var array{ok?: bool, errors?: list<array{at?: string, message?: string}>, error?: string|null}|null $kdvCriticalErrorsResult */
@@ -331,40 +331,40 @@ $pageLead = $isEdit
       $critError = is_array($crit) ? trim((string) ($crit['error'] ?? '')) : '';
     ?>
     <p>
-      Erreichbarkeit:
-      <span class="<?= View::escape($reachBadgeClass) ?>"><?= View::escape($reachLabel) ?></span>
+      <?= KdvUiText::e('Erreichbarkeit:') ?>
+      <span class="<?= View::escape($reachBadgeClass) ?>"><?= View::escape(KdvUiText::shown($reachLabel)) ?></span>
       <?php if ($reachError !== '' && !$reachOk) : ?>
-        <span class="dg-muted"><?= View::escape($reachError) ?></span>
+        <span class="dg-muted"><?= View::escape(KdvUiText::message($reachError)) ?></span>
       <?php endif; ?>
     </p>
     <p>
-      Status:
-      <strong><?= View::escape($statusLabel) ?></strong>
+      <?= KdvUiText::e('Status:') ?>
+      <strong><?= View::escape(KdvUiText::shown($statusLabel)) ?></strong>
       <?php if (!empty($c['db_name'])) : ?>
-        · DB <code><?= View::escape((string) $c['db_name']) ?></code>
+        <?= KdvUiText::e('· DB') ?> <code><?= View::escape((string) $c['db_name']) ?></code>
       <?php endif; ?>
     </p>
     <p class="dg-field-hint">
-      Ablauf:
+      <?= KdvUiText::e('Ablauf:') ?>
       <?php
         $flowParts = [];
         $curStatus = (string) ($c['status'] ?? '');
         foreach (KdvCustomerRepository::STATUS_FLOW_UNTIL_INSTALLED as $flowKey) {
-            $lab = KdvCustomerRepository::STATUSES[$flowKey] ?? $flowKey;
+            $lab = KdvUiText::shown((string) (KdvCustomerRepository::STATUSES[$flowKey] ?? $flowKey));
             $flowParts[] = $flowKey === $curStatus ? '[' . $lab . ']' : $lab;
         }
-        echo View::escape(implode(' → ', $flowParts) . ' → Aktiv');
+        echo View::escape(implode(' → ', $flowParts) . ' → ' . KdvUiText::shown('Aktiv'));
       ?>
     </p>
-    <h3 class="dg-subsection-title">Kritische Fehlermeldungen</h3>
+    <h3 class="dg-subsection-title"><?= KdvUiText::e('Kritische Fehlermeldungen') ?></h3>
     <?php if ($critError !== '' && !$critOk) : ?>
-      <p class="dg-muted"><?= View::escape($critError) ?></p>
+      <p class="dg-muted"><?= View::escape(KdvUiText::message($critError)) ?></p>
     <?php elseif ($critList === []) : ?>
-      <p class="dg-muted">Keine kritischen Fehlermeldungen.</p>
+      <p class="dg-muted"><?= KdvUiText::e('Keine kritischen Fehlermeldungen.') ?></p>
     <?php else : ?>
       <div class="dg-table-wrap">
         <table class="dg-table">
-          <thead><tr><th>Zeit</th><th>Meldung</th></tr></thead>
+          <thead><tr><th><?= KdvUiText::e('Zeit') ?></th><th><?= KdvUiText::e('Meldung') ?></th></tr></thead>
           <tbody>
             <?php foreach ($critList as $errRow) : ?>
               <tr>
@@ -384,22 +384,22 @@ $pageLead = $isEdit
       $loginAttList = $loginAttOk && is_array($loginAtt['attempts'] ?? null) ? $loginAtt['attempts'] : [];
       $loginAttError = is_array($loginAtt) ? trim((string) ($loginAtt['error'] ?? '')) : '';
     ?>
-    <h3 class="dg-subsection-title">Login-Schutz</h3>
-    <p class="dg-field-hint">IP-Fehlversuche der Kundeninstanz (Sperre nur nach IP, nicht nach Benutzerkonto).</p>
+    <h3 class="dg-subsection-title"><?= KdvUiText::e('Login-Schutz') ?></h3>
+    <p class="dg-field-hint"><?= KdvUiText::e('IP-Fehlversuche der Kundeninstanz (Sperre nur nach IP, nicht nach Benutzerkonto).') ?></p>
     <?php if ($loginAttError !== '' && !$loginAttOk) : ?>
-      <p class="dg-muted"><?= View::escape($loginAttError) ?></p>
+      <p class="dg-muted"><?= View::escape(KdvUiText::message($loginAttError)) ?></p>
     <?php elseif ($loginAttList === []) : ?>
-      <p class="dg-muted">Keine IP-Fehlversuche.</p>
+      <p class="dg-muted"><?= KdvUiText::e('Keine IP-Fehlversuche.') ?></p>
     <?php else : ?>
       <div class="dg-table-wrap">
         <table class="dg-table">
           <thead>
             <tr>
               <th>IP</th>
-              <th>15 Min.</th>
-              <th>24 Std.</th>
-              <th>Status</th>
-              <th>Zuletzt</th>
+              <th><?= KdvUiText::e('15 Min.') ?></th>
+              <th><?= KdvUiText::e('24 Std.') ?></th>
+              <th><?= KdvUiText::e('Status') ?></th>
+              <th><?= KdvUiText::e('Zuletzt') ?></th>
             </tr>
           </thead>
           <tbody>
@@ -412,9 +412,9 @@ $pageLead = $isEdit
                   <?php
                     $attBlocked = !empty($attRow['blocked']);
                     $attBadge = $attBlocked ? 'dg-badge dg-badge--error' : 'dg-badge dg-badge--ok';
-                    $attLabel = trim((string) ($attRow['status_label'] ?? '')) ?: ($attBlocked ? 'Gesperrt' : 'OK');
+                    $attLabel = trim((string) ($attRow['status_label'] ?? '')) ?: ($attBlocked ? KdvUiText::shown('Gesperrt') : KdvUiText::shown('OK'));
                   ?>
-                  <span class="<?= View::escape($attBadge) ?>"><?= View::escape($attLabel) ?></span>
+                  <span class="<?= View::escape($attBadge) ?>"><?= View::escape(KdvUiText::shown($attLabel)) ?></span>
                 </td>
                 <td><?= View::escape(View::formatDateTimeLabel((string) ($attRow['last_at'] ?? ''))) ?></td>
               </tr>
@@ -435,8 +435,8 @@ $pageLead = $isEdit
           <button
             class="dg-button"
             type="submit"
-            onclick="return confirm('Alle IP-Fehlversuche der Kundeninstanz wirklich löschen und gesperrte IPs entsperren?')"
-          >Fehlversuche löschen / IP entsperren</button>
+            onclick="return confirm(<?= KdvUiText::confirmJs('Alle IP-Fehlversuche der Kundeninstanz wirklich löschen und gesperrte IPs entsperren?') ?>)"
+          ><?= KdvUiText::e('Fehlversuche löschen / IP entsperren') ?></button>
         </div>
       </form>
     <?php endif; ?>
@@ -457,31 +457,30 @@ $pageLead = $isEdit
     <?php if ($dnsShowWait) : ?>
       <div class="dg-panel dg-mt-3" id="kdv-dns-warte">
         <h3 class="dg-subsection-title">
-          <?= View::escape(KdvNeukundeCopy::labelDnsPendingTitle()) ?>
+          <?= View::escape(KdvUiText::shown(KdvNeukundeCopy::labelDnsPendingTitle())) ?>
           <?php if ($dnsInstallReady) : ?>
-            <span class="dg-badge dg-badge--ok">bereit</span>
+            <span class="dg-badge dg-badge--ok"><?= KdvUiText::e('bereit') ?></span>
           <?php else : ?>
-            <span class="dg-badge dg-badge--pending">ausstehend</span>
+            <span class="dg-badge dg-badge--pending"><?= KdvUiText::e('ausstehend') ?></span>
           <?php endif; ?>
         </h3>
         <?php if ($dnsInstallReady) : ?>
-          <p>Die Domain zeigt auf unseren Server. Die Installationsseite kann geöffnet werden.</p>
+          <p><?= KdvUiText::e('Die Domain zeigt auf unseren Server. Die Installationsseite kann geöffnet werden.') ?></p>
         <?php else : ?>
           <p>
-            Solange der A-Record noch nicht auf unseren Server zeigt, bleibt die Installation in einem
-            Wartezustand — das ist kein Fehler.
+            <?= KdvUiText::e('Solange der A-Record noch nicht auf unseren Server zeigt, bleibt die Installation in einem Wartezustand — das ist kein Fehler.') ?>
           </p>
           <?php if (is_array($dnsInstructions)) : ?>
-            <p class="dg-field-hint"><?= View::escape((string) ($dnsInstructions['summary'] ?? '')) ?></p>
+            <p class="dg-field-hint"><?= View::escape(KdvUiText::message((string) ($dnsInstructions['summary'] ?? ''))) ?></p>
             <ul class="dg-list">
               <?php foreach (($dnsInstructions['steps'] ?? []) as $dnsStep) : ?>
-                <li><?= View::escape((string) $dnsStep) ?></li>
+                <li><?= View::escape(KdvUiText::message((string) $dnsStep)) ?></li>
               <?php endforeach; ?>
             </ul>
             <p>
-              Ziel-IPv4: <code><?= View::escape((string) ($dnsInstructions['ipv4'] ?? '')) ?></code>
+              <?= KdvUiText::e('Ziel-IPv4:') ?> <code><?= View::escape((string) ($dnsInstructions['ipv4'] ?? '')) ?></code>
               <?php if (!empty($dnsInstructions['ipv6'])) : ?>
-                · IPv6: <code><?= View::escape((string) $dnsInstructions['ipv6']) ?></code>
+                <?= KdvUiText::e('· IPv6:') ?> <code><?= View::escape((string) $dnsInstructions['ipv6']) ?></code>
               <?php endif; ?>
             </p>
           <?php endif; ?>
@@ -490,7 +489,7 @@ $pageLead = $isEdit
           <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
           <input type="hidden" name="kdv_provision_action" value="dns_check">
           <div class="dg-form-actions">
-            <button class="dg-button dg-button--primary" type="submit"><?= View::escape(KdvNeukundeCopy::labelDnsCheck()) ?></button>
+            <button class="dg-button dg-button--primary" type="submit"><?= View::escape(KdvUiText::shown(KdvNeukundeCopy::labelDnsCheck())) ?></button>
           </div>
         </form>
       </div>
@@ -498,42 +497,42 @@ $pageLead = $isEdit
 
     <?php if ($provInstall !== null && in_array((string) ($c['status'] ?? ''), ['neu', 'dns_pending', 'installiert'], true)) : ?>
       <p>
-        <?= View::escape(KdvNeukundeCopy::labelInstallPage()) ?>:
+        <?= View::escape(KdvUiText::shown(KdvNeukundeCopy::labelInstallPage())) ?>:
         <?php if ($dnsShowWait && !$dnsInstallReady) : ?>
-          <span class="dg-badge dg-badge--pending">warten auf DNS</span>
+          <span class="dg-badge dg-badge--pending"><?= KdvUiText::e('warten auf DNS') ?></span>
           <code><?= View::escape($provInstall) ?></code>
         <?php else : ?>
-          <a class="dg-button dg-button--small" href="<?= View::escape($provInstall) ?>" target="_blank" rel="noopener"><?= View::escape(KdvNeukundeCopy::labelInstallCta()) ?></a>
+          <a class="dg-button dg-button--small" href="<?= View::escape($provInstall) ?>" target="_blank" rel="noopener"><?= View::escape(KdvUiText::shown(KdvNeukundeCopy::labelInstallCta())) ?></a>
           <span class="dg-muted"><?= View::escape($provInstall) ?></span>
         <?php endif; ?>
       </p>
     <?php endif; ?>
     <?php if ($provLast !== null) : ?>
       <p class="dg-field-hint">
-        Letzter Lauf<?= $provLast['at'] !== '' ? ' (' . View::escape($provLast['at']) . ')' : '' ?>:
-        <?= !empty($provLast['ok']) ? 'erfolgreich' : 'mit Fehlern / abgelehnt' ?>
-        — <?= View::escape($provLast['message']) ?>
+        <?= KdvUiText::e('Letzter Lauf') ?><?= $provLast['at'] !== '' ? ' (' . View::escape($provLast['at']) . ')' : '' ?>:
+        <?= !empty($provLast['ok']) ? KdvUiText::shown('erfolgreich') : KdvUiText::shown('mit Fehlern / abgelehnt') ?>
+        — <?= View::escape(KdvUiText::message((string) $provLast['message'])) ?>
         <?php if (!empty($dnsStatusKey) && $dnsStatusKey !== 'managed') : ?>
-          · DNS: <?= View::escape($dnsStatusKey === 'ready' ? 'bereit' : 'ausstehend') ?>
+          <?= KdvUiText::e('· DNS:') ?> <?= View::escape($dnsStatusKey === 'ready' ? KdvUiText::shown('bereit') : KdvUiText::shown('ausstehend')) ?>
         <?php endif; ?>
       </p>
       <?php if ($provLast['gate_failures'] !== []) : ?>
         <ul class="dg-list dg-muted">
           <?php foreach ($provLast['gate_failures'] as $gf) : ?>
-            <li><code><?= View::escape((string) ($gf['code'] ?? '')) ?></code> <?= View::escape((string) ($gf['message'] ?? '')) ?></li>
+            <li><code><?= View::escape((string) ($gf['code'] ?? '')) ?></code> <?= View::escape(KdvUiText::message((string) ($gf['message'] ?? ''))) ?></li>
           <?php endforeach; ?>
         </ul>
       <?php endif; ?>
       <?php if ($provLast['steps'] !== []) : ?>
         <div class="dg-table-wrap dg-mt-2">
         <table class="dg-table">
-          <thead><tr><th>Schritt</th><th>OK</th><th>Detail</th></tr></thead>
+          <thead><tr><th><?= KdvUiText::e('Schritt') ?></th><th><?= KdvUiText::e('OK') ?></th><th><?= KdvUiText::e('Detail') ?></th></tr></thead>
           <tbody>
             <?php foreach ($provLast['steps'] as $step) : ?>
               <tr>
-                <td><?= View::escape((string) ($step['step'] ?? '')) ?></td>
+                <td><?= View::escape(KdvUiText::shown((string) ($step['step'] ?? ''))) ?></td>
                 <td><?= !empty($step['ok']) ? '✓' : '✗' ?></td>
-                <td><?= View::escape((string) ($step['detail'] ?? '')) ?></td>
+                <td><?= View::escape(KdvUiText::message((string) ($step['detail'] ?? ''))) ?></td>
               </tr>
             <?php endforeach; ?>
           </tbody>
@@ -541,11 +540,11 @@ $pageLead = $isEdit
         </div>
       <?php endif; ?>
     <?php else : ?>
-      <p class="dg-field-hint">Noch kein Provision-Lauf gespeichert.</p>
+      <p class="dg-field-hint"><?= KdvUiText::e('Noch kein Provision-Lauf gespeichert.') ?></p>
     <?php endif; ?>
     <?php if (in_array((string) ($c['status'] ?? ''), ['neu', 'dns_pending'], true)) : ?>
       <p class="dg-mt-3">
-        <a class="dg-button" href="/app?page=kdv-provision&amp;id=<?= (int) $c['id'] ?>">CRM bereitstellen…</a>
+        <a class="dg-button" href="/app?page=kdv-provision&amp;id=<?= (int) $c['id'] ?>"><?= KdvUiText::e('CRM bereitstellen…') ?></a>
       </p>
       <form method="post" action="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $c['id'] ?>" class="dg-form dg-mt-2">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
@@ -554,31 +553,31 @@ $pageLead = $isEdit
           <button
             class="dg-button"
             type="submit"
-            onclick="return confirm('Status wirklich auf „CRM installiert“ setzen? (nach erfolgreichem Installations-Assistenten)')"
-          >Als CRM installiert markieren</button>
+            onclick="return confirm(<?= KdvUiText::confirmJs('Status wirklich auf „CRM installiert“ setzen? (nach erfolgreichem Installations-Assistenten)') ?>)"
+          ><?= KdvUiText::e('Als CRM installiert markieren') ?></button>
         </div>
       </form>
     <?php endif; ?>
 
     <?php if (!empty($c['mailbox_email']) || !empty($c['mailbox_password'])): ?>
-      <h3 class="dg-subsection-title">Info-Postfach (KAS)</h3>
-      <p class="dg-field-hint">Wird bei der automatischen Bereitstellung erzeugt und der Kundin per Install-Mail mitgeteilt.</p>
+      <h3 class="dg-subsection-title"><?= KdvUiText::e('Info-Postfach (KAS)') ?></h3>
+      <p class="dg-field-hint"><?= KdvUiText::e('Wird bei der automatischen Bereitstellung erzeugt und der Kundin per Install-Mail mitgeteilt.') ?></p>
       <div class="dg-form-grid">
-        <label class="dg-label">E-Mail
+        <label class="dg-label"><?= KdvUiText::e('E-Mail') ?>
           <input class="dg-input" type="text" readonly value="<?= View::escape((string) ($c['mailbox_email'] ?? '')) ?>">
         </label>
-        <label class="dg-label">Passwort
+        <label class="dg-label"><?= KdvUiText::e('Passwort') ?>
           <input class="dg-input" type="text" readonly value="<?= View::escape((string) ($c['mailbox_password'] ?? '')) ?>">
         </label>
       </div>
       <?php if (!empty($c['mailbox_created_at'])): ?>
-        <p class="dg-field-hint">Angelegt: <?= View::escape(View::formatDateTimeLabel((string) $c['mailbox_created_at'])) ?></p>
+        <p class="dg-field-hint"><?= KdvUiText::e('Angelegt:') ?> <?= View::escape(View::formatDateTimeLabel((string) $c['mailbox_created_at'])) ?></p>
       <?php endif; ?>
     <?php endif; ?>
   </div>
 
   <div class="dg-panel dg-mt-5" id="kdv-akte-pflichtluecken">
-    <h2>Pflichtlücken</h2>
+    <h2><?= KdvUiText::e('Pflichtlücken') ?></h2>
     <?php
       /** @var array{ok?: bool, gaps?: list<array{key?: string, label?: string, message?: string}>, error?: string|null}|null $kdvFieldGapsResult */
       $gapsResult = is_array($kdvFieldGapsResult ?? null) ? $kdvFieldGapsResult : null;
@@ -593,13 +592,13 @@ $pageLead = $isEdit
       $proofError = is_array($proofResult) ? trim((string) ($proofResult['error'] ?? '')) : '';
     ?>
 
-    <h3 class="dg-subsection-title">Pflichtfelder</h3>
+    <h3 class="dg-subsection-title"><?= KdvUiText::e('Pflichtfelder') ?></h3>
     <?php if ($gapsResult === null) : ?>
-      <p class="dg-muted">Keine Prüfung gelaufen.</p>
+      <p class="dg-muted"><?= KdvUiText::e('Keine Prüfung gelaufen.') ?></p>
     <?php elseif (!$gapsOk) : ?>
-      <p class="dg-alert dg-alert--warning"><?= View::escape($gapsError !== '' ? $gapsError : 'Pflichtfelder der Kundeninstanz konnten nicht geladen werden.') ?></p>
+      <p class="dg-alert dg-alert--warning"><?= View::escape(KdvUiText::message($gapsError !== '' ? $gapsError : 'Pflichtfelder der Kundeninstanz konnten nicht geladen werden.')) ?></p>
     <?php elseif ($gapsList === []) : ?>
-      <p class="dg-muted">Keine fehlenden Pflichtfelder.</p>
+      <p class="dg-muted"><?= KdvUiText::e('Keine fehlenden Pflichtfelder.') ?></p>
     <?php else : ?>
       <ul class="dg-list">
         <?php foreach ($gapsList as $gapRow) : ?>
@@ -613,18 +612,18 @@ $pageLead = $isEdit
                 continue;
             }
           ?>
-          <li><?= View::escape($gapMsg) ?></li>
+          <li><?= View::escape(KdvUiText::message($gapMsg)) ?></li>
         <?php endforeach; ?>
       </ul>
     <?php endif; ?>
 
-    <h3 class="dg-subsection-title dg-mt-4">Pflichtnachweise</h3>
+    <h3 class="dg-subsection-title dg-mt-4"><?= KdvUiText::e('Pflichtnachweise') ?></h3>
     <?php if ($proofResult === null) : ?>
-      <p class="dg-muted">Keine Prüfung gelaufen.</p>
+      <p class="dg-muted"><?= KdvUiText::e('Keine Prüfung gelaufen.') ?></p>
     <?php elseif (!$proofOk) : ?>
-      <p class="dg-alert dg-alert--warning"><?= View::escape($proofError !== '' ? $proofError : 'Pflichtnachweise der Kundeninstanz konnten nicht geladen werden.') ?></p>
+      <p class="dg-alert dg-alert--warning"><?= View::escape(KdvUiText::message($proofError !== '' ? $proofError : 'Pflichtnachweise der Kundeninstanz konnten nicht geladen werden.')) ?></p>
     <?php elseif ($proofList === []) : ?>
-      <p class="dg-muted">Keine fehlenden Pflichtnachweise.</p>
+      <p class="dg-muted"><?= KdvUiText::e('Keine fehlenden Pflichtnachweise.') ?></p>
     <?php else : ?>
       <ul class="dg-list">
         <?php foreach ($proofList as $proofRow) : ?>
@@ -638,129 +637,128 @@ $pageLead = $isEdit
                 continue;
             }
           ?>
-          <li><?= View::escape($proofMsg) ?></li>
+          <li><?= View::escape(KdvUiText::message($proofMsg)) ?></li>
         <?php endforeach; ?>
       </ul>
     <?php endif; ?>
   </div>
 
   <div class="dg-panel dg-mt-5" id="kdv-akte-lizenz">
-    <h2>Lizenz</h2>
+    <h2><?= KdvUiText::e('Lizenz') ?></h2>
     <?php
       $licBlocked = ((string) ($c['status'] ?? '')) === 'gesperrt';
-      $licStatusLabel = $licBlocked ? 'Gesperrt' : 'Aktiv';
+      $licStatusLabel = $licBlocked ? KdvUiText::shown('Gesperrt') : KdvUiText::shown('Aktiv');
       $licBadgeClass = $licBlocked ? 'dg-badge dg-badge--error' : 'dg-badge dg-badge--ok';
       $licBlockReason = trim((string) ($c['block_reason'] ?? ''));
       $licBlockNote = trim((string) ($c['block_note'] ?? ''));
     ?>
     <?php if (!$licenseConfigured): ?>
-      <p class="dg-alert dg-alert--warning">Lizenzserver-Token fehlt. Bitte unter KDV-Übersicht hinterlegen. Zuweisen lokal ist möglich; Sperre am Server braucht den Token.</p>
+      <p class="dg-alert dg-alert--warning"><?= KdvUiText::e('Lizenzserver-Token fehlt. Bitte unter KDV-Übersicht hinterlegen. Zuweisen lokal ist möglich; Sperre am Server braucht den Token.') ?></p>
     <?php endif; ?>
     <p>
-      Lizenzstatus:
+      <?= KdvUiText::e('Lizenzstatus:') ?>
       <span class="<?= View::escape($licBadgeClass) ?>"><?= View::escape($licStatusLabel) ?></span>
     </p>
     <?php if ($licBlocked): ?>
       <p class="dg-field-hint dg-field-hint--error">
-        Sperrgrund: <?= View::escape(KdvBlockReasons::label($licBlockReason)) ?>
+        <?= KdvUiText::e('Sperrgrund:') ?> <?= View::escape(KdvUiText::shown(KdvBlockReasons::label($licBlockReason))) ?>
         <?php if ($licBlockNote !== ''): ?> — <?= View::escape($licBlockNote) ?><?php endif; ?>
       </p>
-      <p class="dg-field-hint"><?= View::escape(KdvBlockReasons::customerMessage($licBlockReason, $licBlockNote)) ?></p>
+      <p class="dg-field-hint"><?= View::escape(KdvUiText::message(KdvBlockReasons::customerMessage($licBlockReason, $licBlockNote))) ?></p>
     <?php endif; ?>
-    <p>Aktueller Key: <code><?= View::escape((string) ($c['license_key'] ?? '')) ?: '– noch keiner –' ?></code></p>
+    <p><?= KdvUiText::e('Aktueller Key:') ?> <code><?= View::escape((string) ($c['license_key'] ?? '')) ?: KdvUiText::shown('– noch keiner –') ?></code></p>
 
     <form method="post" action="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $c['id'] ?>" class="dg-form dg-mt-3">
       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
       <input type="hidden" name="kdv_license_action" value="check">
       <div class="dg-form-actions">
-        <button class="dg-button" type="submit">Lizenz prüfen/reparieren</button>
+        <button class="dg-button" type="submit"><?= KdvUiText::e('Lizenz prüfen/reparieren') ?></button>
       </div>
     </form>
 
     <form method="post" action="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $c['id'] ?>" class="dg-form dg-mt-4">
       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
       <input type="hidden" name="kdv_license_action" value="suspend">
-      <h3 class="dg-subsection-title">Sperren</h3>
+      <h3 class="dg-subsection-title"><?= KdvUiText::e('Sperren') ?></h3>
       <div class="dg-form-grid">
-        <label class="dg-label">Sperrgrund *
+        <label class="dg-label"><?= KdvUiText::e('Sperrgrund *') ?>
           <select class="dg-input" name="block_reason" required>
             <?php foreach (KdvBlockReasons::all() as $code => $meta): ?>
-              <option value="<?= View::escape($code) ?>"<?= $licBlockReason === $code ? ' selected' : '' ?>><?= View::escape($meta['label']) ?><?= $meta['auto_reject'] ? ' (kein Entsperr-Mail)' : '' ?></option>
+              <option value="<?= View::escape($code) ?>"<?= $licBlockReason === $code ? ' selected' : '' ?>><?= View::escape(KdvUiText::shown((string) $meta['label'])) ?><?= $meta['auto_reject'] ? ' ' . KdvUiText::e('(kein Entsperr-Mail)') : '' ?></option>
             <?php endforeach; ?>
           </select>
         </label>
-        <label class="dg-label">Interne Notiz (optional)
+        <label class="dg-label"><?= KdvUiText::e('Interne Notiz (optional)') ?>
           <input class="dg-input" type="text" name="block_note" value="<?= View::escape($licBlockNote) ?>">
         </label>
       </div>
       <label class="dg-field dg-field--checkbox dg-mt-2 dg-mb-2">
-        <input type="checkbox" name="skip_license_suspend" value="1"> Nur Akte sperren, Lizenz am Server nicht ändern
+        <input type="checkbox" name="skip_license_suspend" value="1"> <?= KdvUiText::e('Nur Akte sperren, Lizenz am Server nicht ändern') ?>
       </label>
       <div class="dg-form-actions">
-        <button class="dg-button dg-button--danger" type="submit" onclick="return confirm('SaaS-Kunde wirklich sperren?')">Sperren</button>
+        <button class="dg-button dg-button--danger" type="submit" onclick="return confirm(<?= KdvUiText::confirmJs('SaaS-Kunde wirklich sperren?') ?>)"><?= KdvUiText::e('Sperren') ?></button>
       </div>
     </form>
 
     <form method="post" action="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $c['id'] ?>" class="dg-form dg-mt-4">
       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
       <input type="hidden" name="kdv_license_action" value="unsuspend">
-      <h3 class="dg-subsection-title">Entsperren</h3>
+      <h3 class="dg-subsection-title"><?= KdvUiText::e('Entsperren') ?></h3>
       <label class="dg-field dg-field--checkbox dg-mt-2 dg-mb-2">
-        <input type="checkbox" name="skip_license_activate" value="1"> Nur Akte entsperren, Lizenz am Server nicht ändern
+        <input type="checkbox" name="skip_license_activate" value="1"> <?= KdvUiText::e('Nur Akte entsperren, Lizenz am Server nicht ändern') ?>
       </label>
       <div class="dg-form-actions">
-        <button class="dg-button dg-button--primary" type="submit">Entsperren</button>
+        <button class="dg-button dg-button--primary" type="submit"><?= KdvUiText::e('Entsperren') ?></button>
       </div>
     </form>
 
     <form method="post" action="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $c['id'] ?>" class="dg-form dg-mt-4">
       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
       <input type="hidden" name="kdv_license_action" value="issue">
-      <h3 class="dg-subsection-title">Key erzeugen</h3>
-      <label class="dg-label">Gültig bis (optional)
+      <h3 class="dg-subsection-title"><?= KdvUiText::e('Key erzeugen') ?></h3>
+      <label class="dg-label"><?= KdvUiText::e('Gültig bis (optional)') ?>
         <input class="dg-input" type="date" name="valid_to">
       </label>
       <div class="dg-form-actions">
-        <button class="dg-button" type="submit" onclick="return confirm('Neuen Lizenzschlüssel am Server anlegen und zuweisen?')">Neuen Key erzeugen</button>
+        <button class="dg-button" type="submit" onclick="return confirm(<?= KdvUiText::confirmJs('Neuen Lizenzschlüssel am Server anlegen und zuweisen?') ?>)"><?= KdvUiText::e('Neuen Key erzeugen') ?></button>
       </div>
     </form>
 
     <form method="post" action="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $c['id'] ?>" class="dg-form dg-mt-4">
       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
       <input type="hidden" name="kdv_license_action" value="assign">
-      <h3 class="dg-subsection-title">Key zuweisen</h3>
-      <label class="dg-label">Bestehenden Key zuweisen
+      <h3 class="dg-subsection-title"><?= KdvUiText::e('Key zuweisen') ?></h3>
+      <label class="dg-label"><?= KdvUiText::e('Bestehenden Key zuweisen') ?>
         <input class="dg-input" type="text" name="license_key" placeholder="GS-XXXX-XXXX-XXXX-XXXX" value="<?= View::escape((string) ($c['license_key'] ?? '')) ?>">
       </label>
       <div class="dg-form-actions">
-        <button class="dg-button" type="submit">Key zuweisen</button>
+        <button class="dg-button" type="submit"><?= KdvUiText::e('Key zuweisen') ?></button>
       </div>
     </form>
   </div>
 
   <div class="dg-panel dg-mt-5" id="kdv-akte-rechnungen">
-    <h2>Rechnungen</h2>
+    <h2><?= KdvUiText::e('Rechnungen') ?></h2>
     <?php
       $hostingInvoices = is_array($kdvHostingInvoices ?? null) ? $kdvHostingInvoices : [];
       $crmContactIdForInvoices = (int) ($c['contact_id'] ?? 0);
     ?>
     <p class="dg-field-hint">
-      Hosting- und Lizenz-Rechnungen aus der Buchhaltung dieser Instanz zum verknüpften CRM-Kontakt
-      (Nummer, Beschreibung oder Notiz mit Hosting-/Lizenz-Bezug). Kein neues Rechnungsmodul.
+      <?= KdvUiText::e('Hosting- und Lizenz-Rechnungen aus der Buchhaltung dieser Instanz zum verknüpften CRM-Kontakt (Nummer, Beschreibung oder Notiz mit Hosting-/Lizenz-Bezug). Kein neues Rechnungsmodul.') ?>
     </p>
     <?php if ($crmContactIdForInvoices <= 0) : ?>
-      <p class="dg-muted">Kein CRM-Kontakt verknüpft — Rechnungen erscheinen erst nach Zuordnung im Panel Stammdaten.</p>
+      <p class="dg-muted"><?= KdvUiText::e('Kein CRM-Kontakt verknüpft — Rechnungen erscheinen erst nach Zuordnung im Panel Stammdaten.') ?></p>
     <?php elseif ($hostingInvoices === []) : ?>
-      <p class="dg-muted">Keine Hosting-/Lizenz-Rechnungen gefunden.</p>
+      <p class="dg-muted"><?= KdvUiText::e('Keine Hosting-/Lizenz-Rechnungen gefunden.') ?></p>
     <?php else : ?>
       <div class="dg-table-wrap">
         <table class="dg-table">
           <thead>
             <tr>
-              <th>Datum</th>
-              <th>Nummer / Bezug</th>
-              <th class="dg-table__num">Betrag</th>
-              <th>Status</th>
+              <th><?= KdvUiText::e('Datum') ?></th>
+              <th><?= KdvUiText::e('Nummer / Bezug') ?></th>
+              <th class="dg-table__num"><?= KdvUiText::e('Betrag') ?></th>
+              <th><?= KdvUiText::e('Status') ?></th>
               <th></th>
             </tr>
           </thead>
@@ -772,13 +770,13 @@ $pageLead = $isEdit
                 <td class="dg-table__num"><?= View::escape((string) ($invRow['amount_label'] ?? '')) ?></td>
                 <td>
                   <span class="dg-badge <?= View::escape((string) ($invRow['payment_badge_class'] ?? 'dg-badge--muted')) ?>">
-                    <?= View::escape((string) ($invRow['payment_label'] ?? '')) ?>
+                    <?= View::escape(KdvUiText::shown((string) ($invRow['payment_label'] ?? ''))) ?>
                   </span>
                 </td>
                 <td class="dg-table__actions">
                   <?php if (!empty($invRow['open_url'])) : ?>
                     <div class="dg-table__actions-group">
-                      <a class="dg-button dg-button--small" href="<?= View::escape((string) $invRow['open_url']) ?>">Öffnen</a>
+                      <a class="dg-button dg-button--small" href="<?= View::escape((string) $invRow['open_url']) ?>"><?= KdvUiText::e('Öffnen') ?></a>
                     </div>
                   <?php endif; ?>
                 </td>
@@ -791,7 +789,7 @@ $pageLead = $isEdit
   </div>
 
   <div class="dg-panel dg-mt-5" id="kdv-akte-kommunikation">
-    <h2>Kommunikation</h2>
+    <h2><?= KdvUiText::e('Kommunikation') ?></h2>
     <?php
       $komm = is_array($kdvCommunication ?? null) ? $kdvCommunication : [];
       $kommContactId = (int) ($komm['contact_id'] ?? $c['contact_id'] ?? 0);
@@ -800,30 +798,29 @@ $pageLead = $isEdit
       $kommDocs = is_array($komm['documents'] ?? null) ? $komm['documents'] : [];
       $kommEmpty = class_exists('KdvContactCommunicationService')
         ? KdvContactCommunicationService::EMPTY_LABEL
-        : 'Keine Einträge';
+        : KdvUiText::shown('Keine Einträge');
     ?>
     <p class="dg-field-hint">
-      Telefonate, Mails und Briefe/Dokumente zum verknüpften CRM-Kontakt. Kein separates Ticket-System —
-      Öffnen führt in die bestehende CRM-Ansicht.
+      <?= KdvUiText::e('Telefonate, Mails und Briefe/Dokumente zum verknüpften CRM-Kontakt. Kein separates Ticket-System — Öffnen führt in die bestehende CRM-Ansicht.') ?>
     </p>
     <?php if ($kommContactId <= 0) : ?>
-      <p class="dg-muted">Kein CRM-Kontakt verknüpft — Kommunikation erscheint erst nach Zuordnung im Panel Stammdaten.</p>
+      <p class="dg-muted"><?= KdvUiText::e('Kein CRM-Kontakt verknüpft — Kommunikation erscheint erst nach Zuordnung im Panel Stammdaten.') ?></p>
     <?php else : ?>
       <details class="dg-form-accordion" open>
-        <summary class="dg-subsection-title">Telefonate</summary>
+        <summary class="dg-subsection-title"><?= KdvUiText::e('Telefonate') ?></summary>
         <div class="dg-form-accordion__body">
           <?php if ($kommCalls === []) : ?>
-            <p class="dg-muted"><?= View::escape($kommEmpty) ?></p>
+            <p class="dg-muted"><?= View::escape(KdvUiText::shown($kommEmpty)) ?></p>
           <?php else : ?>
             <div class="dg-table-wrap">
               <table class="dg-table dg-table--compact">
                 <thead>
                   <tr>
-                    <th>Zeit</th>
-                    <th>Richtung</th>
-                    <th>Nummer</th>
-                    <th>Status</th>
-                    <th>Dauer</th>
+                    <th><?= KdvUiText::e('Zeit') ?></th>
+                    <th><?= KdvUiText::e('Richtung') ?></th>
+                    <th><?= KdvUiText::e('Nummer') ?></th>
+                    <th><?= KdvUiText::e('Status') ?></th>
+                    <th><?= KdvUiText::e('Dauer') ?></th>
                     <th></th>
                   </tr>
                 </thead>
@@ -831,14 +828,14 @@ $pageLead = $isEdit
                   <?php foreach ($kommCalls as $callRow) : ?>
                     <tr>
                       <td><?= View::escape(View::formatDateTimeLabel((string) ($callRow['started_at'] ?? ''))) ?></td>
-                      <td><?= View::escape((string) ($callRow['direction_label'] ?? '')) ?></td>
+                      <td><?= View::escape(KdvUiText::shown((string) ($callRow['direction_label'] ?? ''))) ?></td>
                       <td><?= View::escape((string) ($callRow['phone'] ?? '—')) ?></td>
                       <td><?= View::escape((string) ($callRow['status'] ?? '')) ?></td>
                       <td><?= View::escape((string) ($callRow['duration_label'] ?? '—')) ?></td>
                       <td class="dg-table__actions">
                         <?php if (!empty($callRow['open_url'])) : ?>
                           <div class="dg-table__actions-group">
-                            <a class="dg-button dg-button--small" href="<?= View::escape((string) $callRow['open_url']) ?>">Öffnen</a>
+                            <a class="dg-button dg-button--small" href="<?= View::escape((string) $callRow['open_url']) ?>"><?= KdvUiText::e('Öffnen') ?></a>
                           </div>
                         <?php endif; ?>
                       </td>
@@ -852,19 +849,19 @@ $pageLead = $isEdit
       </details>
 
       <details class="dg-form-accordion">
-        <summary class="dg-subsection-title">Mails</summary>
+        <summary class="dg-subsection-title"><?= KdvUiText::e('Mails') ?></summary>
         <div class="dg-form-accordion__body">
           <?php if ($kommMails === []) : ?>
-            <p class="dg-muted"><?= View::escape($kommEmpty) ?></p>
+            <p class="dg-muted"><?= View::escape(KdvUiText::shown($kommEmpty)) ?></p>
           <?php else : ?>
             <div class="dg-table-wrap">
               <table class="dg-table dg-table--compact">
                 <thead>
                   <tr>
-                    <th>Datum</th>
-                    <th>Richtung</th>
-                    <th>Betreff</th>
-                    <th>Gegenstelle</th>
+                    <th><?= KdvUiText::e('Datum') ?></th>
+                    <th><?= KdvUiText::e('Richtung') ?></th>
+                    <th><?= KdvUiText::e('Betreff') ?></th>
+                    <th><?= KdvUiText::e('Gegenstelle') ?></th>
                     <th></th>
                   </tr>
                 </thead>
@@ -872,13 +869,13 @@ $pageLead = $isEdit
                   <?php foreach ($kommMails as $mailRow) : ?>
                     <tr>
                       <td><?= View::escape(View::formatDateTimeLabel((string) ($mailRow['activity_at'] ?? ''))) ?></td>
-                      <td><?= View::escape((string) ($mailRow['direction_label'] ?? '')) ?></td>
+                      <td><?= View::escape(KdvUiText::shown((string) ($mailRow['direction_label'] ?? ''))) ?></td>
                       <td><?= View::escape((string) ($mailRow['subject'] ?? '')) ?></td>
                       <td><?= View::escape((string) ($mailRow['party'] ?? '—')) ?></td>
                       <td class="dg-table__actions">
                         <?php if (!empty($mailRow['open_url'])) : ?>
                           <div class="dg-table__actions-group">
-                            <a class="dg-button dg-button--small" href="<?= View::escape((string) $mailRow['open_url']) ?>">Öffnen</a>
+                            <a class="dg-button dg-button--small" href="<?= View::escape((string) $mailRow['open_url']) ?>"><?= KdvUiText::e('Öffnen') ?></a>
                           </div>
                         <?php endif; ?>
                       </td>
@@ -892,18 +889,18 @@ $pageLead = $isEdit
       </details>
 
       <details class="dg-form-accordion">
-        <summary class="dg-subsection-title">Briefe / Dokumente</summary>
+        <summary class="dg-subsection-title"><?= KdvUiText::e('Briefe / Dokumente') ?></summary>
         <div class="dg-form-accordion__body">
           <?php if ($kommDocs === []) : ?>
-            <p class="dg-muted"><?= View::escape($kommEmpty) ?></p>
+            <p class="dg-muted"><?= View::escape(KdvUiText::shown($kommEmpty)) ?></p>
           <?php else : ?>
             <div class="dg-table-wrap">
               <table class="dg-table dg-table--compact">
                 <thead>
                   <tr>
-                    <th>Datum</th>
-                    <th>Titel</th>
-                    <th>Status</th>
+                    <th><?= KdvUiText::e('Datum') ?></th>
+                    <th><?= KdvUiText::e('Titel') ?></th>
+                    <th><?= KdvUiText::e('Status') ?></th>
                     <th></th>
                   </tr>
                 </thead>
@@ -916,7 +913,7 @@ $pageLead = $isEdit
                       <td class="dg-table__actions">
                         <?php if (!empty($docRow['open_url'])) : ?>
                           <div class="dg-table__actions-group">
-                            <a class="dg-button dg-button--small" href="<?= View::escape((string) $docRow['open_url']) ?>">Öffnen</a>
+                            <a class="dg-button dg-button--small" href="<?= View::escape((string) $docRow['open_url']) ?>"><?= KdvUiText::e('Öffnen') ?></a>
                           </div>
                         <?php endif; ?>
                       </td>
@@ -932,7 +929,7 @@ $pageLead = $isEdit
   </div>
 
   <div class="dg-panel dg-mt-5" id="kdv-akte-support">
-    <h2>Support</h2>
+    <h2><?= KdvUiText::e('Support') ?></h2>
     <?php
       /** @var array{url?: string, source?: string}|null $kdvSupportView */
       $supportView = is_array($kdvSupportView ?? null) ? $kdvSupportView : null;
@@ -947,12 +944,10 @@ $pageLead = $isEdit
       <a class="dg-button dg-button--primary"
          href="<?= View::escape($supportViewUrl) ?>"
          target="_blank"
-         rel="noopener">Support-Ansicht öffnen</a>
+         rel="noopener"><?= KdvUiText::e('Support-Ansicht öffnen') ?></a>
     </div>
     <p class="dg-muted dg-mt-2">
-      Öffnet die Support-Ansicht zum Bildschirm zuschauen in einem neuen Tab.
-      Die Adresse kommt aus der Kundennotiz, der KDV-Einstellung oder dem Standard.
-      Live-Übertragung startet erst, wenn der Kunde die Freigabe erteilt hat.
+      <?= KdvUiText::e('Öffnet die Support-Ansicht zum Bildschirm zuschauen in einem neuen Tab. Die Adresse kommt aus der Kundennotiz, der KDV-Einstellung oder dem Standard. Live-Übertragung startet erst, wenn der Kunde die Freigabe erteilt hat.') ?>
     </p>
   </div>
   <?php endif; ?>

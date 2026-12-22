@@ -6,8 +6,8 @@ $sessions = $kdvSupportSessions ?? [];
   <?php View::render('partials/flash', compact('flash')); ?>
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">Support-Freigaben</h1>
-      <p class="dg-lead">Aktive Kunden-Freigaben — CRM öffnen und bei Bedarf Bildschirm zuschauen.</p>
+      <h1 class="dg-page-title"><?= KdvUiText::e('Support-Freigaben') ?></h1>
+      <p class="dg-lead"><?= KdvUiText::e('Aktive Kunden-Freigaben — CRM öffnen und bei Bedarf Bildschirm zuschauen.') ?></p>
     </div>
   </header>
 
@@ -15,15 +15,15 @@ $sessions = $kdvSupportSessions ?? [];
     <table class="dg-table">
       <thead>
         <tr>
-          <th>Kunde / Domain</th>
-          <th>Gültig bis</th>
-          <th>Status</th>
+          <th><?= KdvUiText::e('Kunde / Domain') ?></th>
+          <th><?= KdvUiText::e('Gültig bis') ?></th>
+          <th><?= KdvUiText::e('Status') ?></th>
           <th></th>
         </tr>
       </thead>
       <tbody>
         <?php if ($sessions === []) : ?>
-          <tr><td colspan="4" class="dg-table__empty">Keine aktiven Support-Freigaben.</td></tr>
+          <tr><td colspan="4" class="dg-table__empty"><?= KdvUiText::e('Keine aktiven Support-Freigaben.') ?></td></tr>
         <?php else : ?>
           <?php foreach ($sessions as $row) : ?>
             <?php
@@ -40,10 +40,10 @@ $sessions = $kdvSupportSessions ?? [];
                 <span class="dg-muted"><?= View::escape($domain) ?></span>
               </td>
               <td><?= View::escape(View::formatDateTimeLabel($exp)) ?></td>
-              <td><span class="dg-badge dg-badge--ok">Aktiv</span></td>
+              <td><span class="dg-badge dg-badge--ok"><?= KdvUiText::e('Aktiv') ?></span></td>
               <td class="dg-table__actions">
                 <?php if ($href !== '') : ?>
-                  <a class="dg-button dg-button--primary dg-button--small" href="<?= View::escape($href) ?>" target="_blank" rel="noopener">CRM öffnen</a>
+                  <a class="dg-button dg-button--primary dg-button--small" href="<?= View::escape($href) ?>" target="_blank" rel="noopener"><?= KdvUiText::e('CRM öffnen') ?></a>
                 <?php endif; ?>
               </td>
             </tr>

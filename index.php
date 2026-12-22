@@ -7517,22 +7517,22 @@ switch ($path) {
                         }
                         $upd = WebsiteImportStagingService::updatePageMeta($pid, $fields);
                         if (!$upd['ok']) {
-                            throw new RuntimeException((string) ($upd['error'] ?? 'Speichern fehlgeschlagen.'));
+                            throw new RuntimeException(KdvUiText::message((string) ($upd['error'] ?? 'Speichern fehlgeschlagen.')));
                         }
                         $updated++;
                     }
-                    Flash::set('success', $updated === 1
+                    Flash::set('success', KdvUiText::message($updated === 1
                         ? 'Vorschlag gespeichert.'
-                        : $updated . ' Vorschläge gespeichert.');
+                        : $updated . ' Vorschläge gespeichert.'));
                 } elseif (isset($_POST['crm_website_import_reject']) || isset($_POST['crm_website_import_reject_one'])) {
                     $rej = WebsiteImportStagingService::rejectPages($selectedIds);
                     if (!$rej['ok']) {
-                        throw new RuntimeException((string) ($rej['error'] ?? 'Verwerfen fehlgeschlagen.'));
+                        throw new RuntimeException(KdvUiText::message((string) ($rej['error'] ?? 'Verwerfen fehlgeschlagen.')));
                     }
                     $n = (int) ($rej['rejected'] ?? 0);
-                    Flash::set('success', $n === 1
+                    Flash::set('success', KdvUiText::message($n === 1
                         ? '1 Vorschlag verworfen.'
-                        : $n . ' Vorschläge verworfen.');
+                        : $n . ' Vorschläge verworfen.'));
                 } else {
                     $acc = WebsiteImportStagingService::acceptPages($selectedIds, [
                         'user_id' => (int) ($user->id ?? 0),
@@ -7540,22 +7540,24 @@ switch ($path) {
                         'slugs' => $slugs,
                     ]);
                     if (!$acc['ok']) {
-                        throw new RuntimeException((string) ($acc['error'] ?? 'Übernehmen fehlgeschlagen.'));
+                        throw new RuntimeException(KdvUiText::message((string) ($acc['error'] ?? 'Übernehmen fehlgeschlagen.')));
                     }
                     $n = (int) ($acc['accepted'] ?? 0);
                     Flash::set(
                         'success',
-                        ($n === 1
-                            ? '1 Seite als Entwurf übernommen.'
-                            : $n . ' Seiten als Entwurf übernommen.')
-                        . ' Wartungsmodus unverändert — Veröffentlichung nur unter Website → Seiten.'
+                        KdvUiText::message(
+                            ($n === 1
+                                ? '1 Seite als Entwurf übernommen.'
+                                : $n . ' Seiten als Entwurf übernommen.')
+                            . ' Wartungsmodus unverändert — Veröffentlichung nur unter Website → Seiten.'
+                        )
                     );
                     if ($n > 0) {
                         $redirectFreigabe = '/app?page=website-seiten';
                     }
                 }
             } catch (Throwable $e) {
-                Flash::set('error', WebsiteUiText::message($e->getMessage()));
+                Flash::set('error', KdvUiText::message($e->getMessage()));
             }
             header('Location: ' . $redirectFreigabe, true, 302);
             exit;
@@ -7570,16 +7572,16 @@ switch ($path) {
             try {
                 if (isset($_POST['support_access_stop'])) {
                     SupportAccessService::stop($user->id, 'manual');
-                    Flash::set('success', 'Support-Freigabe beendet.');
+                    Flash::set('success', KdvUiText::message('Support-Freigabe beendet.'));
                 } elseif (isset($_POST['support_access_start'])) {
                     $hours = (int) ($_POST['duration_hours'] ?? SupportAccessService::DEFAULT_HOURS);
                     $screen = !empty($_POST['screen_share']);
                     $started = SupportAccessService::start($hours, $user->id, $screen);
-                    Flash::set('success', 'Support-Freigabe gestartet (' . $hours . ' Std.).');
+                    Flash::set('success', KdvUiText::message('Support-Freigabe gestartet (' . $hours . ' Std.).'));
                     $supportTokenOnce = $started['token'];
                 }
             } catch (Throwable $e) {
-                Flash::set('error', WebsiteUiText::message($e->getMessage()));
+                Flash::set('error', KdvUiText::message($e->getMessage()));
             }
             if (!isset($supportTokenOnce)) {
                 header('Location: /app?page=support-freigabe', true, 302);
@@ -9038,7 +9040,7 @@ switch ($path) {
             ImportFreigabeHub::ensureVisible();
             $importFreigabeItems = ImportFreigabeHub::items();
             $contentTemplate = 'modules/import-freigabe';
-            $title = 'Import-Freigabe';
+            $title = KdvUiText::shown('Import-Freigabe');
             $currentPage = ImportFreigabeHub::PAGE_SLUG;
         } elseif ($page === 'website-import-freigabe' && MenuRegistry::canAccess($user, 'website-import-freigabe')) {
             ImportFreigabeHub::ensureVisible();
@@ -9046,7 +9048,7 @@ switch ($path) {
             $websiteImportPendingPages = WebsiteImportStagingService::pendingPages();
             $canEdit = RoleResolver::canEdit($user);
             $contentTemplate = 'modules/website-import-freigabe';
-            $title = 'Website-Import prüfen';
+            $title = KdvUiText::shown('Website-Import prüfen');
             $currentPage = 'website-import-freigabe';
         } elseif ($page === 'auftraege' && MenuRegistry::canAccess($user, 'auftraege')) {
             $orderJobStatusFilter = OrderJobService::normalizeStatusFilter((string) ($_GET['status'] ?? ''));
@@ -13082,18 +13084,18 @@ switch ($path) {
         } elseif ($page === 'support-freigabe' && MenuRegistry::canAccess($user, 'support-freigabe')) {
             $supportGrant = SupportAccessService::activeGrant();
             $contentTemplate = 'modules/support-freigabe';
-            $title = 'Support-Freigabe';
+            $title = KdvUiText::shown('Support-Freigabe');
             $currentPage = 'support-freigabe';
         } elseif ($page === 'support-zuschauen' && MenuRegistry::canAccess($user, 'support-zuschauen')) {
             $supportGrant = SupportSession::grant();
             $contentTemplate = 'modules/support-zuschauen';
-            $title = 'Bildschirm zuschauen';
+            $title = KdvUiText::shown('Bildschirm zuschauen');
             $currentPage = 'support-zuschauen';
         } elseif ($page === 'kdv-dashboard' && MenuRegistry::canAccessKdv($user)) {
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && Csrf::verify($_POST['_csrf'] ?? null)) {
                 if (isset($_POST['kdv_generate_api_key'])) {
                     KdvProvisionApi::generateApiKey();
-                    Flash::set('success', 'Neuer API-Schlüssel wurde generiert.');
+                    Flash::set('success', KdvUiText::message('Neuer API-Schlüssel wurde generiert.'));
                     header('Location: /app?page=kdv-dashboard', true, 302);
                     exit;
                 }
@@ -13106,7 +13108,7 @@ switch ($path) {
                     if ($kasP !== '') {
                         KdvConfig::set('kas_pass', $kasP);
                     }
-                    Flash::set('success', 'KAS-Zugangsdaten gespeichert.');
+                    Flash::set('success', KdvUiText::message('KAS-Zugangsdaten gespeichert.'));
                     header('Location: /app?page=kdv-dashboard', true, 302);
                     exit;
                 }
@@ -13127,7 +13129,7 @@ switch ($path) {
                     if ($shopPublicUrl !== '') {
                         KdvConfig::set('shop_public_url', rtrim($shopPublicUrl, '/'));
                     }
-                    Flash::set('success', 'Lizenzserver-Einstellungen gespeichert.');
+                    Flash::set('success', KdvUiText::message('Lizenzserver-Einstellungen gespeichert.'));
                     header('Location: /app?page=kdv-dashboard', true, 302);
                     exit;
                 }
@@ -13135,12 +13137,12 @@ switch ($path) {
             $customers = KdvCustomerRepository::list();
             $stats = KdvCustomerRepository::stats();
             $contentTemplate = 'modules/kdv-dashboard';
-            $title = 'KDV – SaaS-Kunden';
+            $title = KdvUiText::shown('KDV – SaaS-Kunden');
             $currentPage = 'kdv-dashboard';
         } elseif ($page === 'kdv-support' && MenuRegistry::canAccessKdv($user)) {
             $kdvSupportSessions = KdvSupportSessionRepository::listActive();
             $contentTemplate = 'modules/kdv-support';
-            $title = 'Support-Freigaben';
+            $title = KdvUiText::shown('Support-Freigaben');
             $currentPage = 'kdv-support';
         } elseif ($page === 'kdv-rumpf-wj' && MenuRegistry::canAccessKdv($user)) {
             $rumpfOrgId = (int) ($_GET['org_id'] ?? $_POST['org_id'] ?? 0);
@@ -13160,7 +13162,7 @@ switch ($path) {
                         'notes' => (string) ($orgRow['notes'] ?? ''),
                         'share_contacts' => !empty($_POST['share_contacts']) ? 1 : 0,
                     ], $rumpfOrgId);
-                    Flash::set('success', 'Shared-Contacts-Kennzeichnung gespeichert.');
+                    Flash::set('success', KdvUiText::message('Shared-Contacts-Kennzeichnung gespeichert.'));
                 }
                 header('Location: /app?page=kdv-rumpf-wj&org_id=' . $rumpfOrgId, true, 302);
                 exit;
@@ -13171,14 +13173,14 @@ switch ($path) {
             $rumpfPairs = $report['pairs'];
             $kdvOrgOptions = KdvOrgRepository::options();
             $contentTemplate = 'modules/kdv-rumpf-wj';
-            $title = 'Rumpf-WJ / Umfirmierung';
+            $title = KdvUiText::shown('Rumpf-WJ / Umfirmierung');
             $currentPage = 'kdv-kunden';
         } elseif ($page === 'kdv-umfirmierung' && MenuRegistry::canAccessKdv($user)) {
             $formError = null;
             $fromId = (int) ($_GET['from_id'] ?? $_POST['from_id'] ?? 0);
             $predecessor = $fromId > 0 ? KdvCustomerRepository::findById($fromId) : null;
             if ($predecessor === null) {
-                Flash::set('error', 'Vorgänger-Firma für Umfirmierung nicht gefunden.');
+                Flash::set('error', KdvUiText::message('Vorgänger-Firma für Umfirmierung nicht gefunden.'));
                 header('Location: /app?page=kdv-kunden', true, 302);
                 exit;
             }
@@ -13220,16 +13222,18 @@ switch ($path) {
                             if (!empty($prov['result']['install_url'])) {
                                 $flashMsg .= ' Install: ' . $prov['result']['install_url'];
                             }
-                            Flash::set('success', $flashMsg);
+                            Flash::set('success', KdvUiText::message($flashMsg));
                         } else {
                             Flash::set(
                                 'warning',
-                                $flashMsg . ' Provision nicht ausgeführt: ' . $prov['message']
-                                . ' — bitte unter CRM bereitstellen nachziehen.'
+                                KdvUiText::message(
+                                    $flashMsg . ' Provision nicht ausgeführt: ' . $prov['message']
+                                    . ' — bitte unter CRM bereitstellen nachziehen.'
+                                )
                             );
                         }
                     } else {
-                        Flash::set('success', $flashMsg . ' Bitte Instanz bei Bedarf manuell provisionieren.');
+                        Flash::set('success', KdvUiText::message($flashMsg . ' Bitte Instanz bei Bedarf manuell provisionieren.'));
                     }
                     header('Location: /app?page=kdv-kunden&action=edit&id=' . (int) $result['successor_id'], true, 302);
                     exit;
@@ -13239,7 +13243,7 @@ switch ($path) {
             }
             $umfirmChecklist = UmfirmierungService::checklist();
             $contentTemplate = 'modules/kdv-umfirmierung';
-            $title = 'Umfirmierung';
+            $title = KdvUiText::shown('Umfirmierung');
             $currentPage = 'kdv-kunden';
         } elseif ($page === 'kdv-kunden' && MenuRegistry::canAccessKdv($user)) {
             $formError = null;
@@ -13253,15 +13257,15 @@ switch ($path) {
                 if ($editId && $provisionAction === 'mark_installed') {
                     try {
                         if (!RoleResolver::canEdit($user)) {
-                            throw new RuntimeException('Keine Berechtigung.');
+                            throw new RuntimeException(KdvUiText::message('Keine Berechtigung.'));
                         }
                         $mark = KdvProvisionGateService::markCrmInstalled($editId);
                         if (empty($mark['ok'])) {
-                            throw new RuntimeException((string) ($mark['message'] ?? 'Status konnte nicht gesetzt werden.'));
+                            throw new RuntimeException(KdvUiText::message((string) ($mark['message'] ?? 'Status konnte nicht gesetzt werden.')));
                         }
-                        Flash::set('success', (string) ($mark['message'] ?? 'Status → CRM installiert.'));
+                        Flash::set('success', KdvUiText::message((string) ($mark['message'] ?? 'Status → CRM installiert.')));
                     } catch (Throwable $e) {
-                        Flash::set('error', $e->getMessage());
+                        Flash::set('error', KdvUiText::message($e->getMessage()));
                     }
                     header('Location: /app?page=kdv-kunden&action=edit&id=' . $editId, true, 302);
                     exit;
@@ -13270,16 +13274,16 @@ switch ($path) {
                 if ($editId && $provisionAction === 'dns_check') {
                     try {
                         if (!RoleResolver::canEdit($user)) {
-                            throw new RuntimeException('Keine Berechtigung.');
+                            throw new RuntimeException(KdvUiText::message('Keine Berechtigung.'));
                         }
                         $dnsCheck = KdvWegBDnsService::checkAndAdvance($editId);
                         if (!empty($dnsCheck['install_ready'])) {
-                            Flash::set('success', (string) ($dnsCheck['message'] ?? 'DNS OK — Installation freigegeben.'));
+                            Flash::set('success', KdvUiText::message((string) ($dnsCheck['message'] ?? 'DNS OK — Installation freigegeben.')));
                         } else {
-                            Flash::set('info', (string) ($dnsCheck['message'] ?? 'DNS noch ausstehend.'));
+                            Flash::set('info', KdvUiText::message((string) ($dnsCheck['message'] ?? 'DNS noch ausstehend.')));
                         }
                     } catch (Throwable $e) {
-                        Flash::set('error', $e->getMessage());
+                        Flash::set('error', KdvUiText::message($e->getMessage()));
                     }
                     header('Location: /app?page=kdv-kunden&action=edit&id=' . $editId . '#kdv-dns-warte', true, 302);
                     exit;
@@ -13290,15 +13294,15 @@ switch ($path) {
                         if ($licenseAction === 'issue') {
                             $res = KdvLicenseService::issueNew($editId, trim((string) ($_POST['valid_to'] ?? '')) ?: null);
                             if (!$res['ok']) {
-                                throw new RuntimeException($res['error'] ?? 'Lizenzanlage fehlgeschlagen.');
+                                throw new RuntimeException(KdvUiText::message((string) ($res['error'] ?? 'Lizenzanlage fehlgeschlagen.')));
                             }
-                            Flash::set('success', 'Neuer Lizenzschlüssel: ' . ($res['license_key'] ?? ''));
+                            Flash::set('success', KdvUiText::message('Neuer Lizenzschlüssel: ' . ($res['license_key'] ?? '')));
                         } elseif ($licenseAction === 'assign') {
                             $res = KdvLicenseService::assignExisting($editId, (string) ($_POST['license_key'] ?? ''));
                             if (!$res['ok']) {
-                                throw new RuntimeException($res['error'] ?? 'Zuweisung fehlgeschlagen.');
+                                throw new RuntimeException(KdvUiText::message((string) ($res['error'] ?? 'Zuweisung fehlgeschlagen.')));
                             }
-                            Flash::set('success', 'Lizenzschlüssel zugewiesen.');
+                            Flash::set('success', KdvUiText::message('Lizenzschlüssel zugewiesen.'));
                         } elseif ($licenseAction === 'suspend') {
                             $res = KdvLicenseService::suspend(
                                 $editId,
@@ -13307,23 +13311,23 @@ switch ($path) {
                                 !isset($_POST['skip_license_suspend'])
                             );
                             if (!$res['ok']) {
-                                throw new RuntimeException($res['error'] ?? 'Sperre fehlgeschlagen.');
+                                throw new RuntimeException(KdvUiText::message((string) ($res['error'] ?? 'Sperre fehlgeschlagen.')));
                             }
-                            Flash::set('success', 'SaaS-Kunde und Lizenz gesperrt.');
+                            Flash::set('success', KdvUiText::message('SaaS-Kunde und Lizenz gesperrt.'));
                         } elseif ($licenseAction === 'unsuspend') {
                             $res = KdvLicenseService::unsuspend($editId, !isset($_POST['skip_license_activate']));
                             if (!$res['ok']) {
-                                throw new RuntimeException($res['error'] ?? 'Entsperrung fehlgeschlagen.');
+                                throw new RuntimeException(KdvUiText::message((string) ($res['error'] ?? 'Entsperrung fehlgeschlagen.')));
                             }
-                            Flash::set('success', 'SaaS-Kunde und Lizenz entsperrt.');
+                            Flash::set('success', KdvUiText::message('SaaS-Kunde und Lizenz entsperrt.'));
                         } elseif ($licenseAction === 'check') {
                             $res = KdvLicenseService::checkOrRepair($editId);
                             if (!$res['ok']) {
-                                throw new RuntimeException($res['error'] ?? 'Lizenzprüfung fehlgeschlagen.');
+                                throw new RuntimeException(KdvUiText::message((string) ($res['error'] ?? 'Lizenzprüfung fehlgeschlagen.')));
                             }
-                            Flash::set('success', (string) ($res['message'] ?? 'Lizenz geprüft.'));
+                            Flash::set('success', KdvUiText::message((string) ($res['message'] ?? 'Lizenz geprüft.')));
                         } else {
-                            throw new InvalidArgumentException('Unbekannte Lizenz-Aktion.');
+                            throw new InvalidArgumentException(KdvUiText::message('Unbekannte Lizenz-Aktion.'));
                         }
                         header('Location: /app?page=kdv-kunden&action=edit&id=' . $editId, true, 302);
                         exit;
@@ -13334,18 +13338,20 @@ switch ($path) {
                     try {
                         $customerForClear = KdvCustomerRepository::findById($editId);
                         if ($customerForClear === null) {
-                            throw new RuntimeException('SaaS-Kunde nicht gefunden.');
+                            throw new RuntimeException(KdvUiText::message('SaaS-Kunde nicht gefunden.'));
                         }
                         $clearRes = KdvInstanceLoginAttemptsClient::clearForCustomer($customerForClear);
                         if (empty($clearRes['ok'])) {
-                            throw new RuntimeException($clearRes['error'] ?? 'Fehlversuche konnten nicht gelöscht werden.');
+                            throw new RuntimeException(KdvUiText::message((string) ($clearRes['error'] ?? 'Fehlversuche konnten nicht gelöscht werden.')));
                         }
                         $deleted = (int) ($clearRes['deleted'] ?? 0);
                         Flash::set(
                             'success',
-                            $deleted > 0
-                                ? ('Fehlversuche gelöscht / IP entsperrt (' . $deleted . ').')
-                                : 'Keine Fehlversuche zum Löschen gefunden.'
+                            KdvUiText::message(
+                                $deleted > 0
+                                    ? ('Fehlversuche gelöscht / IP entsperrt (' . $deleted . ').')
+                                    : 'Keine Fehlversuche zum Löschen gefunden.'
+                            )
                         );
                         header('Location: /app?page=kdv-kunden&action=edit&id=' . $editId, true, 302);
                         exit;
@@ -13355,7 +13361,7 @@ switch ($path) {
                 } else {
                     try {
                         KdvCustomerRepository::save($_POST, $editId);
-                        Flash::set('success', $editId ? 'SaaS-Kunde aktualisiert.' : 'SaaS-Kunde angelegt.');
+                        Flash::set('success', KdvUiText::message($editId ? 'SaaS-Kunde aktualisiert.' : 'SaaS-Kunde angelegt.'));
                         header('Location: /app?page=kdv-kunden', true, 302);
                         exit;
                     } catch (Throwable $e) {
@@ -13366,7 +13372,7 @@ switch ($path) {
 
             if ($action === 'delete' && !empty($_GET['id']) && Csrf::verify($_GET['_csrf'] ?? null)) {
                 KdvCustomerRepository::delete((int) $_GET['id']);
-                Flash::set('success', 'SaaS-Kunde gelöscht.');
+                Flash::set('success', KdvUiText::message('SaaS-Kunde gelöscht.'));
                 header('Location: /app?page=kdv-kunden', true, 302);
                 exit;
             }
@@ -13376,7 +13382,7 @@ switch ($path) {
                     ? KdvCustomerRepository::findById((int) $_GET['id'])
                     : null;
                 if ($action === 'edit' && $customer === null && empty($formError)) {
-                    Flash::set('error', 'SaaS-Kunde nicht gefunden.');
+                    Flash::set('error', KdvUiText::message('SaaS-Kunde nicht gefunden.'));
                     header('Location: /app?page=kdv-kunden', true, 302);
                     exit;
                 }
@@ -13417,7 +13423,7 @@ switch ($path) {
                     $kdvSupportView = KdvSupportViewService::buildForCustomer($customer);
                 }
                 $contentTemplate = 'modules/kdv-kunde-form';
-                $title = $action === 'edit' ? 'Kundenakte' : 'Neuer SaaS-Kunde';
+                $title = KdvUiText::shown($action === 'edit' ? 'Kundenakte' : 'Neuer SaaS-Kunde');
                 $currentPage = 'kdv-kunden';
             } else {
                 $kdvListPage = ListPagination::parsePage($_GET['paged'] ?? null);
@@ -13436,7 +13442,7 @@ switch ($path) {
                 );
                 $customers = $customersPaged['items'];
                 $contentTemplate = 'modules/kdv-kunden';
-                $title = 'SaaS-Kunden';
+                $title = KdvUiText::shown('SaaS-Kunden');
                 $currentPage = 'kdv-kunden';
             }
         } elseif ($page === 'kdv-provision' && MenuRegistry::canAccessKdv($user)) {
@@ -13446,7 +13452,7 @@ switch ($path) {
             $provisionGateError = null;
 
             if ($customer === null) {
-                Flash::set('error', 'SaaS-Kunde nicht gefunden.');
+                Flash::set('error', KdvUiText::message('SaaS-Kunde nicht gefunden.'));
                 header('Location: /app?page=kdv-kunden', true, 302);
                 exit;
             }
@@ -13480,7 +13486,7 @@ switch ($path) {
             }
 
             $contentTemplate = 'modules/kdv-provision';
-            $title = 'CRM bereitstellen';
+            $title = KdvUiText::shown('CRM bereitstellen');
             $currentPage = 'kdv-kunden';
         } elseif ($page === 'bilder' && RoleResolver::isAdmin($user)) {
             MediaRepository::ensureTables();

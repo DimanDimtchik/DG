@@ -593,6 +593,7 @@ spl_autoload_register(static function (string $class): void {
         'InstallOwnerBootstrap' => '/src/Install/InstallOwnerBootstrap.php',
         'InstallAuthGate' => '/src/Install/InstallAuthGate.php',
         'KdvCustomerRepository' => '/src/Kdv/KdvCustomerRepository.php',
+        'KdvUiText' => '/src/Kdv/KdvUiText.php',
         'KdvOrgRepository' => '/src/Kdv/KdvOrgRepository.php',
         'FirmSwitcherService' => '/src/MultiFirma/FirmSwitcherService.php',
         'MultiFirmaPricingService' => '/src/MultiFirma/MultiFirmaPricingService.php',
