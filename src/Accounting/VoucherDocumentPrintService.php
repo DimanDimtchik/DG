@@ -37,6 +37,7 @@ final class VoucherDocumentPrintService
         $context = self::buildContext($voucher, [
             'show_chain' => false,
             'for_email' => false,
+            'for_pdf' => true,
             'customer_facing' => true,
         ]);
 
@@ -117,7 +118,7 @@ final class VoucherDocumentPrintService
 
     /**
      * @param array<string, mixed> $voucher
-     * @param array{show_chain?: bool, for_email?: bool, customer_facing?: bool} $options
+     * @param array{show_chain?: bool, for_email?: bool, for_pdf?: bool, customer_facing?: bool} $options
      * @return array<string, mixed>
      */
     public static function buildContext(array $voucher, array $options = []): array
@@ -135,6 +136,7 @@ final class VoucherDocumentPrintService
 
         $showChain = !empty($options['show_chain']);
         $forEmail = !empty($options['for_email']);
+        $forPdf = !empty($options['for_pdf']);
         $customerFacing = array_key_exists('customer_facing', $options)
             ? !empty($options['customer_facing'])
             : !$showChain;
@@ -260,8 +262,8 @@ final class VoucherDocumentPrintService
                 $documentLocale
             ),
             'paymentTermsText' => self::paymentTermsText($voucher, $documentLocale),
-            'logoUrl' => AppearanceSettings::logoUrl(),
-            'logoAlt' => AppearanceSettings::logoAlt(),
+            'logoUrl' => self::documentLogoSrc($forEmail, $forPdf),
+            'logoAlt' => self::documentLogoAlt(),
             'logoShapeClass' => AppearanceSettings::logoShapeClass(),
             'mandatoryLines' => self::mandatoryLines($documentLocale),
             'totalsBreakdown' => self::totalsBreakdown($items, $voucher),
@@ -1029,5 +1031,44 @@ final class VoucherDocumentPrintService
         }
 
         return $hint;
+    }
+
+    /**
+     * Beleglogo: Bildschirm relativ, Mail absolut wie der Mailkopf, PDF als lokale Datei.
+     * Ohne Instanzlogo leer — dann bleibt nur der Firmenname.
+     */
+    public static function documentLogoSrc(bool $forEmail, bool $forPdf): string
+    {
+        $local = AppearanceSettings::logoAbsolutePath();
+        if ($local === null) {
+            return '';
+        }
+
+        if ($forPdf) {
+            return $local;
+        }
+
+        $url = AppearanceSettings::instanceLogoUrl();
+        if ($url === '') {
+            return '';
+        }
+
+        if ($forEmail) {
+            return EmailLayoutSettings::absoluteUrl($url);
+        }
+
+        return $url;
+    }
+
+    /**
+     * Alternativtext nur, wenn ein Instanzlogo wirklich geladen wird.
+     */
+    public static function documentLogoAlt(): string
+    {
+        if (AppearanceSettings::logoAbsolutePath() === null) {
+            return '';
+        }
+
+        return AppearanceSettings::logoAlt();
     }
 }

@@ -96,8 +96,8 @@ $keepDocLine = static function (string $line) use ($docText): string {
 <div class="vd-head"<?= !empty($forEmail) ? ' style="display:table;width:100%;margin-bottom:12px;"' : '' ?>>
   <div class="vd-head__brand"<?= !empty($forEmail) ? ' style="display:table-cell;vertical-align:top;text-align:right;"' : '' ?>>
     <?php if ($logoUrl !== '') : ?>
-      <div class="vd-logo vd-logo--<?= View::escape($logoShapeClass) ?>">
-        <img src="<?= View::escape($logoUrl) ?>" alt="<?= View::escape($logoAlt) ?>" class="vd-logo__img">
+      <div class="vd-logo vd-logo--<?= View::escape($logoShapeClass) ?>"<?= !empty($forEmail) ? ' style="margin:0 0 8px;text-align:right;"' : '' ?>>
+        <img src="<?= View::escape($logoUrl) ?>" alt="<?= View::escape($logoAlt) ?>" class="vd-logo__img"<?= !empty($forEmail) ? ' style="display:inline-block;max-height:64px;max-width:220px;width:auto;height:auto;border:0;"' : '' ?>>
       </div>
     <?php endif; ?>
     <?php if ($companyName !== '') : ?>

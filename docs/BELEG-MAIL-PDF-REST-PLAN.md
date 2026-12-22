@@ -4,7 +4,7 @@
 > Ziel: Rechnungsmail, Lieferschein-PDF und Terminmail auf Dev so, dass Logo, Positionen, Zahlung und Kalenderdatei beim Empfänger ankommen.  
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md). Keine Plan-Codes in Endnutzer-Texten.
 
-Stand: **2026-12-22** — **RM0 ✅** Plan. Als Nächstes **RM1**. Befund aus den Dev-Mails vom 21.12.2026 (Rechnung 12, Lieferschein 2, Terminbestätigung, Neue Buchung).
+Stand: **2026-12-22** — **RM0 ✅** Plan · **RM1 ✅** Logo. Als Nächstes **RM2**. Befund aus den Dev-Mails vom 21.12.2026 (Rechnung 12, Lieferschein 2, Terminbestätigung, Neue Buchung).
 
 ---
 
@@ -40,7 +40,7 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 | ID | Aufgabe | Status |
 |----|---------|--------|
 | RM0 | Plan und Befund festhalten | [x] |
-| RM1 | Beleglogo in Mail und PDF | [ ] |
+| RM1 | Beleglogo in Mail und PDF | [x] |
 | RM2 | Positionen und Summen in der Belegmail als Tabelle | [ ] |
 | RM3 | PDF für Dompdf: Logo, Spalten, Beträge, eine Seite | [ ] |
 | RM4 | Zahlungsblock und GiroCode auf der Rechnung | [ ] |
@@ -53,6 +53,7 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 - PDF: lokale Datei für Dompdf, kein Login-Link und kein Remote-Laden.
 - Ohne Instanzlogo nur der Firmenname, kein sichtbarer Alternativtext.
 - Fertig, wenn Mail und PDF das gesetzte Logo zeigen.
+- Selftest: `php bin/beleg-mail-pdf-rm1-selftest.php`
 
 ### RM2 — Positionstabelle in der Mail
 

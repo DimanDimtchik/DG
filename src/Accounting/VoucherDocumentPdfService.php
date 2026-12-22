@@ -26,6 +26,16 @@ final class VoucherDocumentPdfService
         $options->set('isRemoteEnabled', false);
         $options->set('isHtml5ParserEnabled', true);
         $options->set('defaultFont', 'DejaVu Sans');
+        $chroot = [];
+        foreach ([DG_ROOT, DG_STORAGE] as $dir) {
+            $real = is_string($dir) ? realpath($dir) : false;
+            if (is_string($real) && $real !== '') {
+                $chroot[] = $real;
+            }
+        }
+        if ($chroot !== []) {
+            $options->setChroot($chroot);
+        }
         $dompdf = new Dompdf($options);
         $dompdf->loadHtml($html, 'UTF-8');
         $dompdf->setPaper('A4', 'portrait');
