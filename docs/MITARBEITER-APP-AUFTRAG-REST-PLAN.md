@@ -5,7 +5,7 @@
 > Auftrag: [`AUFTRAGSBEARBEITUNG-REST-PLAN.md`](AUFTRAGSBEARBEITUNG-REST-PLAN.md) · Mobile: [`MOBILE-APPS-PLAN.md`](MOBILE-APPS-PLAN.md) · bisherige App: [`MOBILE-MA-FLUTTER-REST-PLAN.md`](MOBILE-MA-FLUTTER-REST-PLAN.md) · CRM-Sprache: [`MEHRSPRACHIGKEIT-REST-PLAN.md`](MEHRSPRACHIGKEIT-REST-PLAN.md).  
 > **Nicht** diese Serie: CRM-Oberfläche neu übersetzen · Dokumentsprache · DATEV/ELSTER · stilles Buchen · Lagerabgang · AfA · GPS · Store-Upload · Kundenlogin in der Mitarbeiter-App · zweites Auftragsprodukt.
 
-Stand: **2026-12-22** — **MAA0 ✅** Plan · **MAA1a ✅** Schema · **MAA1b ✅** Zuweisung in der CRM-Akte · **MAA1c ✅** Staff-API Liste der eigenen Aufträge · **MAA2a ✅** Staff-API Akte ohne Beträge · **MAA2b ✅** App Liste und Akte · **MAA3a ✅** Staff-API Bemerkung · **MAA3b ✅** Staff-API Abnahme und Foto. Nächste Mini-ID: **MAA3c**. Letzte Migration auf diesem Stand: `195_order_job_event_contact.sql`. Die bauende Mini-ID nimmt die dann nächste freie Nummer.
+Stand: **2026-12-22** — **MAA0 ✅** Plan · **MAA1a ✅** Schema · **MAA1b ✅** Zuweisung in der CRM-Akte · **MAA1c ✅** Staff-API Liste der eigenen Aufträge · **MAA2a ✅** Staff-API Akte ohne Beträge · **MAA2b ✅** App Liste und Akte · **MAA3a ✅** Staff-API Bemerkung · **MAA3b ✅** Staff-API Abnahme und Foto · **MAA3c ✅** Staff-API Standwechsel. Nächste Mini-ID: **MAA3d**. Letzte Migration auf diesem Stand: `195_order_job_event_contact.sql`. Die bauende Mini-ID nimmt die dann nächste freie Nummer.
 
 ---
 
@@ -125,7 +125,7 @@ MAA4 darf parallel zu den Auftragswellen laufen, weil der Stamm das Team-Inventa
 | MAA2b | [x] 2026-12-22 App Liste und Akte | 🟡 | `bin/mitarbeiter-app-maa2b-selftest.php` |
 | MAA3a | [x] 2026-12-22 Staff-API Bemerkung | 🟡 | `bin/mitarbeiter-app-maa3a-selftest.php` |
 | MAA3b | [x] 2026-12-22 Staff-API Abnahme und Foto | 🔴 | `bin/mitarbeiter-app-maa3b-selftest.php` |
-| MAA3c | [ ] Staff-API Standwechsel ohne Abschluss und ohne Abbruch | 🔴 | `bin/mitarbeiter-app-maa3c-selftest.php` |
+| MAA3c | [x] 2026-12-22 Staff-API Standwechsel ohne Abschluss und ohne Abbruch | 🔴 | `bin/mitarbeiter-app-maa3c-selftest.php` |
 | MAA3d | [ ] App Abnahme, Foto, Bemerkung, Stand | 🔴 | `bin/mitarbeiter-app-maa3d-selftest.php` |
 | MAA4a | [ ] Schema Halter, Ort, Kennzeichen, Ortshistorie | 🟡 | `bin/mitarbeiter-app-maa4a-selftest.php` |
 | MAA4b | [ ] CRM pflegt Halter, Kennzeichen und Ort | 🟡 | `bin/mitarbeiter-app-maa4b-selftest.php` |
@@ -282,6 +282,7 @@ Chat-Prompt:
 - Nur eigener offener Kopf. Abschluss und Abbruch werden abgelehnt, auch wenn der Katalog den Wechsel im CRM erlaubt.
 - Offene Pflicht sperrt wie AB16e.
 - Selftest: erlaubter Wechsel schreibt dasselbe Ereignis wie die Akte und lässt `document_status`; Abschluss aus der App abgelehnt; offene Pflicht sperrt; fremder Kopf abgelehnt.
+- Erledigt. `POST /api/mobile/staff/jobs/{id}/status` ruft denselben Standwechsel wie die CRM-Akte. Abschluss und Abbruch bleiben im Büro. Offene Pflicht sperrt. Der Kontakt steht am Ereignis.
 
 ### MAA3d — App Ausführung
 

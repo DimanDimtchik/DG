@@ -933,10 +933,11 @@ final class OrderJobService
      * Akte und Board nutzen denselben Wechsel.
      * Ändert keinen Belegstatus und bucht nicht.
      * Ein Stand mit der Rolle Abschluss hängt einen Snapshot an.
+     * Der Kontakt steht am Ereignis, wenn der Wechsel aus der Mitarbeiter-App kommt.
      *
      * @return array<string, mixed>
      */
-    public static function changeStatus(int $jobId, string $toStatus, ?int $userId = null): array
+    public static function changeStatus(int $jobId, string $toStatus, ?int $userId = null, ?int $contactId = null): array
     {
         $job = self::findById($jobId);
         if ($job === null || (int) ($job['id'] ?? 0) < 1) {
@@ -992,6 +993,7 @@ final class OrderJobService
                 'to_value' => $toStatus,
                 'note' => '',
                 'created_by' => $userId !== null ? $userId : 0,
+                'created_by_contact_id' => $contactId !== null ? $contactId : 0,
             ]);
             if (self::statusRole($toStatus) === OrderFulfillmentSettings::ROLE_CLOSE) {
                 self::appendResultSnapshot($jobId, $userId);
@@ -1011,6 +1013,21 @@ final class OrderJobService
         }
 
         return $fresh;
+    }
+
+    /**
+     * Abschluss oder Abbruch. Die Mitarbeiter-App setzt diese Rollen nicht.
+     */
+    public static function isCloseOrCancelStatus(string $status): bool
+    {
+        $status = self::normalizeStatusFilter($status);
+        if ($status === '') {
+            return false;
+        }
+        $role = self::statusRole($status);
+
+        return $role === OrderFulfillmentSettings::ROLE_CLOSE
+            || $role === OrderFulfillmentSettings::ROLE_CANCEL;
     }
 
     /**
