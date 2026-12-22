@@ -128,7 +128,10 @@ function rm3_pdf_html(array $context, string $title): string
     );
 }
 
-function rm3_render_pdf(string $html): string
+/**
+ * @return array{pdf: string, margin_pt: float}
+ */
+function rm3_render_pdf(string $html): array
 {
     $options = new Dompdf\Options();
     $options->set('isRemoteEnabled', false);
@@ -149,8 +152,10 @@ function rm3_render_pdf(string $html): string
     $dompdf->render();
     $pdf = $dompdf->output();
     ok(is_string($pdf) && str_starts_with($pdf, '%PDF'), 'PDF entsteht');
+    $page = $dompdf->getCss()->get_page_styles()['base'] ?? null;
+    $margin = is_object($page) ? (float) $page->margin_left : 0.0;
 
-    return $pdf;
+    return ['pdf' => $pdf, 'margin_pt' => $margin];
 }
 
 function rm3_page_count(string $pdf): int
@@ -159,6 +164,7 @@ function rm3_page_count(string $pdf): int
 
     return count($matches[0]);
 }
+
 
 function rm3_pdf_text(string $pdf): string
 {
@@ -220,6 +226,7 @@ ok(str_contains($todos, 'RM4'), 'TODOS zeigt als Nächstes RM4');
 ok(str_contains($printSrc, "'for_pdf' => true"), 'Anhang-HTML fordert die PDF-Hülle');
 ok(str_contains($printSrc, "'forPdf' => \$forPdf"), 'Druckkontext kennt die PDF-Ausgabe');
 ok(str_contains($wrapSrc, 'wrapPdfDocument'), 'Druckdienst hat eine eigene PDF-Hülle');
+ok(!preg_match('/html\s*,\s*body\s*\{[^}]*margin:\s*0/', $wrapSrc), 'PDF-Hülle setzt html-margin nicht auf 0');
 ok(str_contains($pdfSrc, "defaultMediaType', 'print'") || str_contains($pdfSrc, "set('defaultMediaType', 'print')"), 'Dompdf nutzt das Druckmedium');
 ok(str_contains($viewSrc, 'empty($forEmail) && empty($forPdf)'), 'PDF lässt die Faltmarken weg');
 
@@ -281,8 +288,10 @@ foreach (
     ok(str_contains($html, 'Tel. 030 123'), $label . '-PDF-HTML enthält die rechte Firmenspalte');
     ok(str_contains($html, 'USt-IdNr.') && str_contains($html, 'DE123456789'), $label . '-PDF-HTML enthält die USt-IdNr. rechts');
 
-    $pdf = rm3_render_pdf($html);
+    $rendered = rm3_render_pdf($html);
+    $pdf = $rendered['pdf'];
     ok(rm3_page_count($pdf) === 1, $label . '-PDF hat genau eine Seite');
+    ok($rendered['margin_pt'] >= 36.0, $label . '-PDF hält den Seitenrand von 14 mm ein');
     ok(str_contains($pdf, '/Subtype /Image') || str_contains($pdf, '/Subtype/Image'), $label . '-PDF bettet das Logo ein');
     ok(!str_contains($pdf, 'Firmenlogo'), $label . '-PDF zeigt den Alternativtext nicht als Ersatz');
 

@@ -357,8 +357,8 @@ HTML;
 <title>{$escapedTitle}</title>
 <style>
   @page { size: A4; margin: 14mm; }
-  html, body { margin: 0; padding: 0; background: #fff; }
-  body.vd-document { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10pt; color: #1c2330; background: #fff; }
+  /* html-margin 0 setzt in Dompdf den @page-Rand auf 0. Nur body zurücksetzen. */
+  body.vd-document { margin: 0; padding: 0; font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10pt; color: #1c2330; background: #fff; }
   h2 { font-size: 12pt; margin: 6mm 0 2mm; }
   table { width: 100%; border-collapse: collapse; margin-bottom: 5mm; }
   th, td { border-bottom: 1px solid #dfe3ea; padding: 2mm 1.5mm; text-align: left; }
@@ -366,11 +366,11 @@ HTML;
   .num { text-align: right; white-space: nowrap; }
   .total { font-weight: 700; border-top: 2px solid #b8942f; }
   .vd-fold-marks, .vd-page-footer, .vd-a4__page-mark, .no-print { display: none; }
-  .vd-head { display: table; width: 100%; margin-bottom: 2mm; }
+  .vd-head { display: table; width: 100%; margin-bottom: 2mm; min-height: 18mm; }
   .vd-head__brand { display: table-cell; text-align: right; vertical-align: top; }
   .vd-head__company { font-weight: 700; font-size: 11pt; color: #1c2330; }
   .vd-address-row { display: table; width: 100%; margin: 0 0 8mm; }
-  .vd-window { display: table-cell; vertical-align: top; width: 55%; padding: 2mm 0 0 0; }
+  .vd-window { display: table-cell; vertical-align: top; width: 55%; min-height: 40mm; padding: 2mm 0 0 2mm; }
   .vd-absender { font-size: 7.5pt; color: #5c6678; margin: 0 0 2.5mm; text-decoration: underline; line-height: 1.25; }
   .vd-empfaenger { font-size: 10pt; line-height: 1.35; color: #1c2330; }
   .vd-head__side { display: table-cell; vertical-align: top; width: 45%; text-align: right; font-size: 8pt; color: #5c6678; line-height: 1.35; padding-left: 6mm; }
