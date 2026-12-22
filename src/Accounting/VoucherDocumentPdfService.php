@@ -26,6 +26,7 @@ final class VoucherDocumentPdfService
         $options->set('isRemoteEnabled', false);
         $options->set('isHtml5ParserEnabled', true);
         $options->set('defaultFont', 'DejaVu Sans');
+        $options->set('defaultMediaType', 'print');
         $chroot = [];
         foreach ([DG_ROOT, DG_STORAGE] as $dir) {
             $real = is_string($dir) ? realpath($dir) : false;

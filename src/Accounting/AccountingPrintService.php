@@ -6,7 +6,7 @@ final class AccountingPrintService
 {
     /**
      * @param array<string, mixed> $data
-     * @param array{for_email?: bool, hide_print_button?: bool, document_styles?: bool, html_lang?: string} $wrapOptions
+     * @param array{for_email?: bool, for_pdf?: bool, hide_print_button?: bool, document_styles?: bool, html_lang?: string} $wrapOptions
      */
     public static function render(string $template, array $data, string $title, array $wrapOptions = []): string
     {
@@ -43,7 +43,7 @@ final class AccountingPrintService
     }
 
     /**
-     * @param array{for_email?: bool, hide_print_button?: bool, document_styles?: bool, html_lang?: string} $options
+     * @param array{for_email?: bool, for_pdf?: bool, hide_print_button?: bool, document_styles?: bool, html_lang?: string} $options
      */
     private static function wrapDocument(string $title, string $company, string $body, array $options = []): string
     {
@@ -52,10 +52,11 @@ final class AccountingPrintService
         $escapedCompany = '<span translate="no">' . htmlspecialchars($company, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</span>';
         $date = '<span translate="no">' . htmlspecialchars(date('d.m.Y H:i'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</span>';
         $forEmail = !empty($options['for_email']);
-        $translateGuard = ($forEmail || !empty($options['hide_print_button']))
+        $forPdf = !empty($options['for_pdf']);
+        $translateGuard = ($forEmail || $forPdf || !empty($options['hide_print_button']))
             ? ''
             : '<script src="' . htmlspecialchars(Asset::url('/assets/js/ui-translate-guard.js'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '" defer></script>';
-        $showPrintButton = !$forEmail && empty($options['hide_print_button']);
+        $showPrintButton = !$forEmail && !$forPdf && empty($options['hide_print_button']);
         $documentStyles = !empty($options['document_styles']);
 
         $extraCss = '';
@@ -222,6 +223,10 @@ final class AccountingPrintService
               . '<p style="margin:.5rem 0 0;font-size:12px;color:#64748b;">Speichert den Beleg nicht. Änderungen zuerst mit „Speichern &amp; PDF“ im Formular sichern.</p></div>'
             : '';
 
+        if ($documentStyles && $forPdf) {
+            return self::wrapPdfDocument($escapedTitle, $htmlLang, $body);
+        }
+
         if ($documentStyles) {
             $pageMarkScript = <<<'JS'
 <script>
@@ -334,6 +339,81 @@ HTML;
   <p class="meta">{$escapedCompany} · erstellt {$date}</p>
   {$body}
   {$translateGuard}
+</body>
+</html>
+HTML;
+    }
+
+    /**
+     * Dompdf-Hülle: Satzspiegel ohne Bildschirm-A4, ohne Faltmarken und ohne Seitenfuß.
+     */
+    private static function wrapPdfDocument(string $escapedTitle, string $htmlLang, string $body): string
+    {
+        return <<<HTML
+<!DOCTYPE html>
+<html lang="{$htmlLang}">
+<head>
+<meta charset="utf-8">
+<title>{$escapedTitle}</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  /* html-margin 0 setzt in Dompdf den @page-Rand auf 0. Nur body zurücksetzen. */
+  body.vd-document { margin: 0; padding: 0; font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10pt; color: #1c2330; background: #fff; }
+  h2 { font-size: 12pt; margin: 6mm 0 2mm; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 5mm; }
+  th, td { border-bottom: 1px solid #dfe3ea; padding: 2mm 1.5mm; text-align: left; }
+  th { font-size: 8.5pt; text-transform: uppercase; color: #5c6678; }
+  .num { text-align: right; white-space: nowrap; }
+  .total { font-weight: 700; border-top: 2px solid #b8942f; }
+  .vd-fold-marks, .vd-page-footer, .vd-a4__page-mark, .no-print { display: none; }
+  .vd-head { display: table; width: 100%; margin-bottom: 2mm; min-height: 18mm; }
+  .vd-head__brand { display: table-cell; text-align: right; vertical-align: top; }
+  .vd-head__company { font-weight: 700; font-size: 11pt; color: #1c2330; }
+  .vd-address-row { display: table; width: 100%; margin: 0 0 8mm; }
+  .vd-window { display: table-cell; vertical-align: top; width: 55%; min-height: 40mm; padding: 2mm 0 0 2mm; }
+  .vd-absender { font-size: 7.5pt; color: #5c6678; margin: 0 0 2.5mm; text-decoration: underline; line-height: 1.25; }
+  .vd-empfaenger { font-size: 10pt; line-height: 1.35; color: #1c2330; }
+  .vd-head__side { display: table-cell; vertical-align: top; width: 45%; text-align: right; font-size: 8pt; color: #5c6678; line-height: 1.35; padding-left: 6mm; }
+  .vd-doc-title { font-size: 18pt; font-weight: 700; margin: 0 0 2mm; color: #1c2330; }
+  .vd-doc-meta { margin: 0 0 6mm; color: #5c6678; font-size: 9pt; }
+  .vd-intro { margin: 4mm 0 5mm; font-size: 10pt; line-height: 1.45; color: #1c2330; }
+  .vd-document-footer { margin-top: 5mm; font-size: 9.5pt; line-height: 1.45; color: #1c2330; }
+  .vd-payment-terms { margin-top: 4mm; padding: 2.5mm 3mm; background: #fafbfc; border: 1px solid #e5e8ee; font-size: 9pt; line-height: 1.4; color: #1c2330; }
+  .vd-legal-clauses { margin-top: 4mm; }
+  .vd-legal-clause { margin: 0 0 3mm; padding: 2mm 3mm; background: #f8f9fb; border-left: 3px solid #b8942f; font-size: 9pt; line-height: 1.4; color: #1c2330; }
+  .vd-bank { margin-top: 5mm; font-size: 9pt; }
+  .vd-logo { margin: 0 0 4mm auto; max-width: 55mm; text-align: right; }
+  .vd-logo__img { max-width: 55mm; height: auto; max-height: 22mm; }
+  .vd-logo--wide .vd-logo__img { max-height: 16mm; }
+  .vd-logo--square .vd-logo__img { max-height: 22mm; }
+  .vd-mandatory { margin-top: 6mm; font-size: 8pt; color: #5c6678; border-top: 1px solid #dfe3ea; padding-top: 2mm; }
+  .vd-positions { width: 100%; table-layout: fixed; }
+  .vd-positions th:first-child, .vd-positions td:first-child { width: 38%; }
+  .vd-positions .num { width: 15.5%; }
+  .vd-totals { width: 62%; margin-left: auto; margin-top: 4mm; }
+  .vd-totals td { border-bottom: 1px solid #dfe3ea; padding: 1.5mm 1.5mm; }
+  .vd-totals td.num { width: 32%; }
+  .vd-totals .total td { border-top: 2px solid #b8942f; border-bottom: none; font-weight: 700; font-size: 11pt; }
+  .vd-deposit { margin-top: 4mm; padding: 2.5mm 3mm; background: #fafbfc; border: 1px solid #e5e8ee; font-size: 9pt; line-height: 1.4; }
+  .vd-kleinunternehmer { margin-top: 4mm; padding: 2mm 3mm; background: #f8f9fb; border-left: 3px solid #b8942f; font-size: 9pt; line-height: 1.4; }
+  .vd-provenance { margin-top: 5mm; font-size: 8.5pt; color: #5c6678; border-top: 1px solid #dfe3ea; padding-top: 2mm; }
+  .vd-signatures { margin-top: 10mm; font-size: 9.5pt; page-break-inside: avoid; }
+  .vd-signatures__place { margin: 0 0 6mm; }
+  .vd-signatures__cols { display: table; width: 100%; }
+  .vd-signatures__col { display: table-cell; width: 48%; vertical-align: top; padding-right: 4%; }
+  .vd-signatures__name { margin: 1mm 0 8mm; font-size: 9pt; color: #5c6678; }
+  .vd-signatures__line { border-bottom: 1px solid #1c2330; height: 14mm; margin-bottom: 1.5mm; }
+  .vd-signatures__caption { font-size: 8pt; color: #5c6678; }
+  .vd-tse { margin-top: 6mm; padding: 3mm 3mm 2mm; border: 1px solid #dfe3ea; page-break-inside: avoid; }
+  .vd-tse__title { font-size: 9pt; font-weight: 700; margin: 0 0 2mm; color: #1c2330; }
+  .vd-tse__row { display: table; width: 100%; }
+  .vd-tse__qr { display: table-cell; width: 28mm; vertical-align: top; }
+  .vd-tse__qr svg { width: 26mm; height: 26mm; display: block; }
+  .vd-tse__meta { display: table-cell; vertical-align: top; padding-left: 3mm; font-size: 8pt; line-height: 1.35; color: #1c2330; }
+</style>
+</head>
+<body class="vd-document">
+  {$body}
 </body>
 </html>
 HTML;
