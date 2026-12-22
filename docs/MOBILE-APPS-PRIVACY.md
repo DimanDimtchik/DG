@@ -1,6 +1,6 @@
 # DG CRM Mobile Apps — Privacy & Datenfluss (kurz)
 
-Stand: **2026-12-22** · Mini-ID **MA5b**, Nachzug iOS-Fotonachweis · Spec: [`MOBILE-APPS-PLAN.md`](MOBILE-APPS-PLAN.md) · Rest: [`MOBILE-APPS-REST-PLAN.md`](MOBILE-APPS-REST-PLAN.md)
+Stand: **2026-12-22** · Mini-ID **MA5b**, Nachzug iOS- und Android-Fotonachweis · Spec: [`MOBILE-APPS-PLAN.md`](MOBILE-APPS-PLAN.md) · Rest: [`MOBILE-APPS-REST-PLAN.md`](MOBILE-APPS-REST-PLAN.md)
 
 > **Kein Store-Upload hier.** Text für interne Freigabe / spätere Store-Privacy-Felder.  
 > **Kein Tenant im Kern:** Firmendaten kommen nur von der gewählten CRM-Instanz (Basis-URL).
@@ -85,13 +85,13 @@ Rate-Limit greift serverseitig bei Auth (IP); App zeigt verständliche Meldung (
 | Offline-Vollmodus | Nein (nur Netzfehler-Hinweis) |
 | Tracking/Analytics-SDK | Kein separates Analytics in den Apps |
 
-Android: im Manifest der Mitarbeiter-App steht **`INTERNET`**; keine `ACCESS_FINE_LOCATION`. Login braucht keine Kamera. Datei-Picker für Akte und Unterschrift nur bei Nutzeraktion.
+Android: im Manifest der Mitarbeiter-App stehen **`INTERNET`** und **`CAMERA`**. Die Kamera-Freigabe gilt nur für den Fotonachweis und wird erst nach dem Tipp des Mitarbeiters angefragt. Keine `ACCESS_FINE_LOCATION`. Login braucht keine Kamera. Die Bildwahl für den Fotonachweis und der Datei-Picker für Akte und Unterschrift öffnen sich nur bei Nutzeraktion.
 
 ### Kamera und Fotos (Mitarbeiter-App)
 
 Kamera und Fotomediathek öffnen sich nur, wenn der Mitarbeiter am **eigenen** Auftrag den Fotonachweis aufnimmt oder ein vorhandenes Foto wählt. Ohne diesen Tipp fragt die App weder Kamera noch Mediathek. Das gewählte Foto geht an die vom Nutzer eingetragene CRM-Instanz und hängt am Abnahmedurchgang. Es gibt keinen Standortzugriff und keine Aufnahme im Hintergrund.
 
-iOS zeigt dafür die Hinweise in `apps/mitarbeiter/ios/Runner/Info.plist` (Deutsch und Englisch). Die Kalender-App hat in diesem Stand keinen iOS-Ordner.
+iOS zeigt dafür die Hinweise in `apps/mitarbeiter/ios/Runner/Info.plist` (Deutsch und Englisch). Android erklärt `CAMERA` im Manifest der Mitarbeiter-App. Die Freigabe erscheint erst, wenn der Mitarbeiter den Fotonachweis aufnimmt. Die Kalender-App hat in diesem Stand keinen iOS-Ordner und keine Kamera-Freigabe.
 
 ---
 

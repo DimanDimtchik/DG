@@ -4,7 +4,7 @@
 > Kein Deploy außer „deploy“. Flutter erst nach **M0c**. Kalender (M1) und Mitarbeiter (M2) nicht mischen.
 
 Stand: **2026-12-04** — M0 API + M1/M2 Backend + Flutter · **M1e** Umbuchen · **M1d** Push-Fundament · Rest MA0–MA6 ✅ (Serie abgeschlossen) · MA-Vertiefung: [`MOBILE-MA-FLUTTER-REST-PLAN.md`](MOBILE-MA-FLUTTER-REST-PLAN.md) (**MF0–MF7 ✅** · MF6d Mensch / Play Console) · Tokenarm: [`MOBILE-APPS-REST-PLAN.md`](MOBILE-APPS-REST-PLAN.md).  
-Nächste App-Serie: [`MITARBEITER-APP-AUFTRAG-REST-PLAN.md`](MITARBEITER-APP-AUFTRAG-REST-PLAN.md) (**MAA0 ✅** Plan, **MAA1a ✅**, **MAA1b ✅**, **MAA1c ✅**, **MAA2a ✅**, **MAA2b ✅**, **MAA3a ✅**, **MAA3b ✅**, **MAA3c ✅**, **MAA3d ✅**, **MAA4a ✅**, **MAA4b ✅**, **MAA4c ✅**, **MAA5a ✅**, **MAA5b ✅**, **MAA5c ✅**, **MAA6a ✅**, **MAA6b ✅**, **MAA6c ✅**, **MAA6d ✅**, **MAA7a ✅**, weiter **MAA7b**). Auftrag, Inventar und Sprache. Android und iOS.
+Nächste App-Serie: [`MITARBEITER-APP-AUFTRAG-REST-PLAN.md`](MITARBEITER-APP-AUFTRAG-REST-PLAN.md) (**MAA0 ✅** Plan, **MAA1a ✅**, **MAA1b ✅**, **MAA1c ✅**, **MAA2a ✅**, **MAA2b ✅**, **MAA3a ✅**, **MAA3b ✅**, **MAA3c ✅**, **MAA3d ✅**, **MAA4a ✅**, **MAA4b ✅**, **MAA4c ✅**, **MAA5a ✅**, **MAA5b ✅**, **MAA5c ✅**, **MAA6a ✅**, **MAA6b ✅**, **MAA6c ✅**, **MAA6d ✅**, **MAA7a ✅**, **MAA7b ✅**, weiter **MAA8**). Auftrag, Inventar und Sprache. Android und iOS.
 
 ---
 

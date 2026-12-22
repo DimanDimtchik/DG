@@ -5,7 +5,7 @@
 > Auftrag: [`AUFTRAGSBEARBEITUNG-REST-PLAN.md`](AUFTRAGSBEARBEITUNG-REST-PLAN.md) · Mobile: [`MOBILE-APPS-PLAN.md`](MOBILE-APPS-PLAN.md) · bisherige App: [`MOBILE-MA-FLUTTER-REST-PLAN.md`](MOBILE-MA-FLUTTER-REST-PLAN.md) · CRM-Sprache: [`MEHRSPRACHIGKEIT-REST-PLAN.md`](MEHRSPRACHIGKEIT-REST-PLAN.md).  
 > **Nicht** diese Serie: CRM-Oberfläche neu übersetzen · Dokumentsprache · DATEV/ELSTER · stilles Buchen · Lagerabgang · AfA · GPS · Store-Upload · Kundenlogin in der Mitarbeiter-App · zweites Auftragsprodukt.
 
-Stand: **2026-12-22** — **MAA0 ✅** Plan · **MAA1a ✅** Schema · **MAA1b ✅** Zuweisung in der CRM-Akte · **MAA1c ✅** Staff-API Liste der eigenen Aufträge · **MAA2a ✅** Staff-API Akte ohne Beträge · **MAA2b ✅** App Liste und Akte · **MAA3a ✅** Staff-API Bemerkung · **MAA3b ✅** Staff-API Abnahme und Foto · **MAA3c ✅** Staff-API Standwechsel · **MAA3d ✅** App Abnahme, Foto, Bemerkung, Stand · **MAA4a ✅** Schema Halter, Ort, Kennzeichen, Ortshistorie · **MAA4b ✅** CRM pflegt Halter, Kennzeichen und Ort · **MAA4c ✅** Fundort lesen, Hinweistext · **MAA5a ✅** Staff-API eigenes Inventar und Fundhinweis am Auftrag · **MAA5b ✅** Staff-API Ort melden · **MAA5c ✅** App Inventar, Fundhinweis, Ort melden · **MAA6a ✅** Sprachkatalog und Wahl in der Mitarbeiter-App · **MAA6b ✅** Mitarbeiter-App vollständig Deutsch und Englisch · **MAA6c ✅** Kalender-App vollständig Deutsch und Englisch · **MAA6d ✅** API-Meldungen folgen der App-Sprache · **MAA7a ✅** iOS-Projekt Mitarbeiter-App, Kamera-Hinweis, Datenschutz. Nächste Mini-ID: **MAA7b**. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Die bauende Mini-ID nimmt die dann nächste freie Nummer.
+Stand: **2026-12-22** — **MAA0 ✅** Plan · **MAA1a ✅** Schema · **MAA1b ✅** Zuweisung in der CRM-Akte · **MAA1c ✅** Staff-API Liste der eigenen Aufträge · **MAA2a ✅** Staff-API Akte ohne Beträge · **MAA2b ✅** App Liste und Akte · **MAA3a ✅** Staff-API Bemerkung · **MAA3b ✅** Staff-API Abnahme und Foto · **MAA3c ✅** Staff-API Standwechsel · **MAA3d ✅** App Abnahme, Foto, Bemerkung, Stand · **MAA4a ✅** Schema Halter, Ort, Kennzeichen, Ortshistorie · **MAA4b ✅** CRM pflegt Halter, Kennzeichen und Ort · **MAA4c ✅** Fundort lesen, Hinweistext · **MAA5a ✅** Staff-API eigenes Inventar und Fundhinweis am Auftrag · **MAA5b ✅** Staff-API Ort melden · **MAA5c ✅** App Inventar, Fundhinweis, Ort melden · **MAA6a ✅** Sprachkatalog und Wahl in der Mitarbeiter-App · **MAA6b ✅** Mitarbeiter-App vollständig Deutsch und Englisch · **MAA6c ✅** Kalender-App vollständig Deutsch und Englisch · **MAA6d ✅** API-Meldungen folgen der App-Sprache · **MAA7a ✅** iOS-Projekt Mitarbeiter-App, Kamera-Hinweis, Datenschutz · **MAA7b ✅** Android-Kamera für den Fotonachweis. Nächste Mini-ID: **MAA8**. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Die bauende Mini-ID nimmt die dann nächste freie Nummer.
 
 ---
 
@@ -138,7 +138,7 @@ MAA4 darf parallel zu den Auftragswellen laufen, weil der Stamm das Team-Inventa
 | MAA6c | [x] 2026-12-22 Kalender-App vollständig Deutsch und Englisch | 🟡 | `bin/mitarbeiter-app-maa6c-selftest.php` |
 | MAA6d | [x] 2026-12-22 API-Meldungen folgen der App-Sprache | 🟡 | `bin/mitarbeiter-app-maa6d-selftest.php` |
 | MAA7a | [x] 2026-12-22 iOS-Projekt Mitarbeiter-App, Kamera-Hinweis, Datenschutz | 🔴 | `bin/mitarbeiter-app-maa7a-selftest.php` |
-| MAA7b | [ ] Android-Kamera für den Fotonachweis | 🔴 | `bin/mitarbeiter-app-maa7b-selftest.php` |
+| MAA7b | [x] 2026-12-22 Android-Kamera für den Fotonachweis | 🔴 | `bin/mitarbeiter-app-maa7b-selftest.php` |
 | MAA8 | [ ] Closeout, Smoke-Liste | 🟢 | — |
 
 ---
@@ -397,6 +397,7 @@ Chat-Prompt:
 - Ändern: Android-Manifest der Mitarbeiter-App nur für Kamera bzw. Bildwahl beim Fotonachweis. Kein Standort.
 - Datenschutz-Doc: Kamera nur bei Nutzeraktion.
 - Selftest: Manifest enthält die Freigabe; `ACCESS_FINE_LOCATION` fehlt weiter.
+- Erledigt. Das Android-Manifest der Mitarbeiter-App erklärt die Kamera nur für den Fotonachweis. Die Freigabe erscheint erst nach dem Tipp. `ACCESS_FINE_LOCATION` fehlt weiter. Die Bildwahl bleibt der Datei-Picker bei Nutzeraktion. Die Kalender-App bleibt ohne Kamera.
 
 ### MAA8 — Closeout
 
