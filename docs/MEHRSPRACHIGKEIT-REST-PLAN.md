@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md).  
 > **Nicht** diese Serie: DATEV/EXTF · ELSTER-XML · Mobile-App · Cloud-Übersetzer · freie Notizen und Mailtexte automatisch übersetzen.
 
-Stand: **2026-12-22** — **ML0 ✅** · **ML1 ✅** · **ML2 ✅** · **ML3 ✅** · **ML4 ✅** · **ML5 ✅** (`lang` und `translate="no"`). **ML6 ✅** übrige Masken und Skripte auf Kataloge. **ML7 ✅** Dokumentsprache an Instanz, Kontakt und Beleg. Nächste Session: ML8. Datumshelfer DF2 und Serie DF0–DF7 stehen.
+Stand: **2026-12-22** — **ML0 ✅** · **ML1 ✅** · **ML2 ✅** · **ML3 ✅** · **ML4 ✅** · **ML5 ✅** (`lang` und `translate="no"`). **ML6 ✅** übrige Masken und Skripte auf Kataloge. **ML7 ✅** Dokumentsprache an Instanz, Kontakt und Beleg. **ML8 ✅** Kundenbeleg, PDF und Begleitmail in der Dokumentsprache. Nächste Session: ML9. Datumshelfer DF2 und Serie DF0–DF7 stehen.
 
 ---
 
@@ -65,7 +65,7 @@ Sichtbar geschützt, auch in anderer Sprache: Name, Betrag, IBAN, Belegnummer, S
 | ML5 | [x] 2026-12-21 `lang` und `translate="no"` |
 | ML6 | [x] 2026-12-22 Übrige CRM-Masken und Skripte |
 | ML7 | [x] 2026-12-22 Dokumentsprache: Instanz, Kontakt, Beleg |
-| ML8 | [ ] Kundenbeleg, PDF und Begleitmail in Dokumentsprache |
+| ML8 | [x] 2026-12-22 Kundenbeleg, PDF und Begleitmail in Dokumentsprache |
 | ML9 | [ ] Guard + Akademie-Hinweis + Closeout |
 
 Token: 🟢 Docs · 🟡 PHP/UI · 🔴 Beleg/PDF/Mail
@@ -126,12 +126,12 @@ Poedit Pro und die Seitenübersetzung von Chrome, Edge und Safari gehören nicht
 |-----|--------|
 | Oberfläche | Rahmen, Login, Kontoseiten, Kontakte, Dienstleistungen / Auftrag, Warenwirtschaft, Buchhaltungsmasken, Registerkasse, HR / Zeit / Lohn, Kommunikation, Website-Verwaltung, Einstellungen, öffentliche Seiten (Termin, Kiosk, Rekrut, Wartung, Installer), KDV / Import, Kichel und die CRM-Skripte folgen der Oberflächensprache bzw. Cookie/Instanz. |
 | Sprachwahl | Widget in der Leiste, auf der Login-Seite und unter Mein Profil. Speichern mit CSRF, danach Seite neu laden. Dokumentsprache: Instanz unter Belegdarstellung, Vorgabe am Kontakt, Feld am Beleg. Ausgabe sperrt die Sprache |
-| Kataloge CRM | `locales/de/` und `locales/en/`, Rahmen in `frame.json`, Kontakte in `contacts.json`, Auftrag in `orders.json`, Warenwirtschaft in `warehouse.json`, Buchhaltung in `accounting.json`, Registerkasse in `cash.json`, HR / Zeit / Lohn in `hr.json`, Kommunikation in `communication.json`, Website in `website.json`, Einstellungen in `settings.json`, Öffentlich in `public.json`, KDV / Import in `kdv.json`, Kichel in `kichel.json`, Skripte in `scripts.json`. Menü, Login, Profil, Dashboard-Kacheln, die ML6-Masken und die Skripttexte folgen der Oberflächensprache |
+| Kataloge CRM | `locales/de/` und `locales/en/`, Rahmen in `frame.json`, Kontakte in `contacts.json`, Auftrag in `orders.json`, Warenwirtschaft in `warehouse.json`, Buchhaltung in `accounting.json`, Registerkasse in `cash.json`, HR / Zeit / Lohn in `hr.json`, Kommunikation in `communication.json`, Website in `website.json`, Einstellungen in `settings.json`, Öffentlich in `public.json`, KDV / Import in `kdv.json`, Kichel in `kichel.json`, Skripte in `scripts.json`, Kundenbeleg in `documents.json`. Menü, Login, Profil, Dashboard-Kacheln, die ML6-Masken und die Skripttexte folgen der Oberflächensprache. Der Kundenbeleg folgt der Dokumentsprache |
 | Profil | `views/modules/profile.php` mit Sprachwahl |
-| Belegdruck | `views/print/voucher-document.php`, feste deutsche Texte in `VoucherDocumentPrintService` |
+| Belegdruck | `views/print/voucher-document.php`, PDF und Begleitmail folgen der gespeicherten Dokumentsprache |
 | Briefpapier | `LetterheadRenderer` mit `lang="de"` |
 | Interne Drucke | UStVA, SuSa, BWA, Kassenbuch, Kontoauszug deutsch |
-| Mailvorlagen | deutsch, teils in Einstellungen editierbar |
+| Mailvorlagen | Begleitmail und unveränderte Mahnstufen folgen der Dokumentsprache. Andere Vorlagen bleiben deutsch bzw. gespeicherter Wortlaut |
 | Datum | `DateDisplay` / DF0–DF7. FiBu und Beleg bleiben `TT.MM.JJJJ` |
 | Geschützte Werte | `translate="no"` an Name, Betrag, Datum, IBAN, Belegnummer und Steuernummer. Browser-Übersetzung bleibt Lesehilfe |
 
@@ -316,7 +316,7 @@ Maskentitel wie „Kontakt bearbeiten“ und die Felder der Fachmasken bleiben d
 | Rahmen, Login, Kontoseiten | `lang` ist `de` oder `en`, je nach Wahl. |
 | Name, Betrag, Datum, IBAN, Belegnummer, Steuernummer | `translate="no"`. Der sichtbare Wert bleibt, auch wenn der Browser die Seite übersetzt. |
 | Datum | weiter `TT.MM.JJJJ`. Der Datumshelfer liefert weiter reinen Text. |
-| Druck | Kundenbeleg und interne Drucke bleiben `lang="de"`, bis ML8 die Dokumentsprache setzt. Geschützte Werte im Beleg sind trotzdem markiert. |
+| Druck | Kundenbeleg folgt der gespeicherten Dokumentsprache (ML8). Interne Drucke bleiben `lang="de"`. Geschützte Werte im Beleg sind markiert. |
 | Öffentliche Website, Kiosk, Wartung | folgen Cookie oder Instanzsprache (Block Öffentlich / ML6). |
 
 ---
@@ -481,7 +481,7 @@ Letzter Block der übrigen Masken. Selftest: `php bin/mehrsprachigkeit-ml6-scrip
 
 ## ML7 · Dokumentsprache (2026-12-22)
 
-Instanzstandard, Kontaktvorgabe und Belegfeld. Selftest: `php bin/mehrsprachigkeit-ml7-selftest.php`. Druck, PDF und Begleitmail folgen in ML8. Bis dahin bleibt der Kundenbeleg deutsch.
+Instanzstandard, Kontaktvorgabe und Belegfeld. Selftest: `php bin/mehrsprachigkeit-ml7-selftest.php`. Druck, PDF und Begleitmail folgen der gespeicherten Sprache seit ML8.
 
 | Ort | Wirkung |
 |-----|---------|
@@ -490,6 +490,19 @@ Instanzstandard, Kontaktvorgabe und Belegfeld. Selftest: `php bin/mehrsprachigke
 | Beleg | Feld am Einnahmenbeleg und an der Kundengutschrift. Neu: Kontaktvorgabe, sonst Instanz. Folgebeleg übernimmt den Vorgänger. |
 | Ausgabe | Druck, Mail, Mahnung und Status Versendet schreiben die Sprache fest. Späteres Speichern ändert sie nicht. |
 | Geschützt | Datum weiter `TT.MM.JJJJ`. Freitext am Beleg bleibt unverändert. |
+
+## ML8 · Kundenbeleg (2026-12-22)
+
+Druck, PDF und Begleitmail folgen der gespeicherten Dokumentsprache. Selftest: `php bin/mehrsprachigkeit-ml8-selftest.php`. Die Oberflächensprache ändert den Beleg nicht.
+
+| Ort | Wirkung |
+|-----|---------|
+| `views/print/voucher-document.php` | Feste Druckwörter, Artbezeichnung, Summen und Zahlungsblock lesen `locales/{sprache}/documents.json`. `html lang` ist die Dokumentsprache. |
+| PDF und Mailfragment | Dasselbe HTML. Dateiname der Art folgt der Dokumentsprache. |
+| Begleitmail | Leerer Betreff und leere Einleitung nehmen den Standard in der Dokumentsprache. Eigener Mailtext bleibt. |
+| Mahnung | Unveränderter Standardtext der drei Stufen folgt der Dokumentsprache. Geänderter Einstellungstext bleibt. Datum weiter `TT.MM.JJJJ`. |
+| Freitext | Einleitung, Nachsatz, Positionsbezeichnung und Kontaktnotiz bleiben, wie gespeichert. Nur der unveränderte Standardvor- und -nachsatz folgt der Dokumentsprache. |
+| Intern | UStVA, SuSa, BWA, Kassenbuch, Journal, DATEV und ELSTER bleiben deutsch (E8). Die interne Belegkette auf der Druckvorschau bleibt deutsch. |
 
 ## Abnahme (Mensch)
 

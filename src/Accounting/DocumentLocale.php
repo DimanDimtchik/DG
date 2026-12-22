@@ -6,7 +6,8 @@ declare(strict_types=1);
  *
  * Eigenes Feld, unabhängig von der Oberflächensprache.
  * Reihenfolge neuer Belege: Wahl am Beleg, sonst Vorgänger, sonst Kontakt, sonst Instanz.
- * Nach der Ausgabe bleibt die gespeicherte Sprache. Druck und Mail folgen in ML8.
+ * Nach der Ausgabe bleibt die gespeicherte Sprache. Druck, PDF und Begleitmail
+ * lesen diese Sprache, unabhängig von der Oberflächensprache.
  */
 final class DocumentLocale
 {
@@ -230,5 +231,79 @@ final class DocumentLocale
         $contact = ContactRepository::findById($contactId);
 
         return $contact !== null ? (string) $contact->documentLocale : '';
+    }
+
+    /**
+     * Gespeicherte Belegsprache. Fehlt sie, gilt Deutsch.
+     *
+     * @param array<string, mixed> $voucher
+     */
+    public static function ofVoucher(array $voucher): string
+    {
+        return self::normalize(isset($voucher['document_locale']) ? (string) $voucher['document_locale'] : null)
+            ?? self::DEFAULT;
+    }
+
+    /** Katalogtext der Dokumentsprache. Fehlt er, gilt Deutsch. Der Schlüssel erscheint nicht. */
+    public static function text(string $locale, string $key, string $german = ''): string
+    {
+        $locale = self::normalize($locale) ?? self::DEFAULT;
+        $shown = UiLocale::catalogText($locale, $key);
+        if ($shown !== '') {
+            return $shown;
+        }
+        if ($locale !== self::DEFAULT) {
+            $fallback = UiLocale::catalogText(self::DEFAULT, $key);
+            if ($fallback !== '') {
+                return $fallback;
+            }
+        }
+
+        return $german;
+    }
+
+    /**
+     * @param array<string, scalar|null> $vars
+     */
+    public static function tf(string $locale, string $key, array $vars, string $german = ''): string
+    {
+        $text = self::text($locale, $key, $german);
+        foreach ($vars as $name => $value) {
+            if (!is_string($name) || $name === '') {
+                continue;
+            }
+            $text = str_replace('{' . $name . '}', (string) $value, $text);
+        }
+
+        return $text;
+    }
+
+    /**
+     * Werkstext nur übersetzen, wenn er noch dem deutschen Standard entspricht.
+     * Abweichender Instanz- oder Belegtext bleibt unverändert.
+     */
+    public static function factoryText(string $locale, string $stored, string $germanFactory, string $key): string
+    {
+        if ($stored === '' || $stored !== $germanFactory) {
+            return $stored;
+        }
+
+        return self::text($locale, $key, $stored);
+    }
+
+    public static function kindLabel(string $locale, string $kind, string $voucherType = ''): string
+    {
+        $kind = VoucherDocumentKind::sanitize($kind);
+        if ($kind !== '') {
+            $german = VoucherDocumentKind::label($kind);
+
+            return self::text($locale, 'crm.documents.kind.' . $kind, $german !== '' ? $german : 'Beleg');
+        }
+        if (VoucherRepository::normalizeVoucherType($voucherType) === 'credit') {
+            return self::text($locale, 'crm.documents.kind.credit', 'Kundengutschrift');
+        }
+        $typeLabel = VoucherRepository::typeLabel($voucherType);
+
+        return $typeLabel !== '' ? $typeLabel : self::text($locale, 'crm.documents.kind.document', 'Beleg');
     }
 }

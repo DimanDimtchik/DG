@@ -62,15 +62,30 @@ foreach (array_slice($companyLines, 0, 2) as $line) {
 $senderLine = implode(' · ', $senderParts);
 $customerName = trim((string) ($customerBox['name'] ?? $customer));
 $customerLines = is_array($customerBox['lines'] ?? null) ? $customerBox['lines'] : [];
-$keepDocLine = static function (string $line): string {
+$documentLocale = DocumentLocale::normalize((string) ($documentLocale ?? ($voucher['document_locale'] ?? ''))) ?? DocumentLocale::DEFAULT;
+$docText = static function (string $key, string $german) use ($documentLocale): string {
+    return DocumentLocale::text($documentLocale, $key, $german);
+};
+$docFill = static function (string $key, array $vars, string $german) use ($documentLocale): string {
+    return DocumentLocale::tf($documentLocale, $key, $vars, $german);
+};
+$keepDocLine = static function (string $line) use ($docText): string {
     return View::keepAfter($line, [
+        $docText('crm.documents.vat_id_colon', 'USt-IdNr.:') . ' ',
+        $docText('crm.documents.vat_id', 'USt-IdNr.') . ' ',
         'USt-IdNr.: ',
         'USt-IdNr. ',
+        $docText('crm.documents.tax_number_colon', 'Steuernummer:') . ' ',
+        $docText('crm.documents.tax_number', 'Steuernummer') . ' ',
         'Steuernummer: ',
         'Steuernummer ',
+        $docText('crm.documents.business_id', 'Wirtschafts-ID') . ' ',
         'Wirtschafts-ID: ',
         'Wirtschafts-ID ',
+        $docText('crm.documents.management', 'Geschäftsführung / Inhaber:') . ' ',
         'Geschäftsführung / Inhaber: ',
+        $docText('crm.documents.trade_register', 'Handelsregister:') . ' ',
+        'Handelsregister: ',
     ]);
 };
 ?>
@@ -117,12 +132,12 @@ $keepDocLine = static function (string $line): string {
 
 <p class="vd-doc-title"<?= !empty($forEmail) ? ' style="font-size:20px;font-weight:700;margin:0 0 8px;"' : '' ?>><?= View::escape($kindLabel) ?></p>
 <p class="vd-doc-meta"<?= !empty($forEmail) ? ' style="color:#5c6678;font-size:12px;margin:0 0 16px;"' : '' ?>>
-  <?php if ($number !== '') : ?>Nr. <?= View::keep($number) ?> · <?php endif; ?>
-  <?php if ($date !== '') : ?>Datum <?= View::keep(View::formatDateDeLabel($date)) ?><?php endif; ?>
+  <?php if ($number !== '') : ?><?= View::escape($docText('crm.documents.nr', 'Nr.')) ?> <?= View::keep($number) ?> · <?php endif; ?>
+  <?php if ($date !== '') : ?><?= View::escape($docText('crm.documents.date', 'Datum')) ?> <?= View::keep(View::formatDateDeLabel($date)) ?><?php endif; ?>
   <?php if ($isOffer && $validUntilRaw !== '') : ?>
-    · gültig bis <?= View::keep(View::formatDateDeLabel($validUntilRaw)) ?>
+    · <?= View::escape($docText('crm.documents.valid_until', 'gültig bis')) ?> <?= View::keep(View::formatDateDeLabel($validUntilRaw)) ?>
   <?php elseif ($delivery !== '' && $delivery !== $date && !$isOffer) : ?>
-    · Lieferdatum <?= View::keep(View::formatDateDeLabel($delivery)) ?>
+    · <?= View::escape($docText('crm.documents.delivery_date', 'Lieferdatum')) ?> <?= View::keep(View::formatDateDeLabel($delivery)) ?>
   <?php endif; ?>
   <?php if (!$customerFacing && (string) ($documentStatusLabel ?? '') !== '') : ?>
     · Status <?= View::escape((string) $documentStatusLabel) ?>
@@ -130,7 +145,7 @@ $keepDocLine = static function (string $line): string {
 </p>
 
 <?php if ($description !== '') : ?>
-  <p><strong>Betreff:</strong> <?= View::escape($description) ?></p>
+  <p><strong><?= View::escape($docText('crm.documents.subject', 'Betreff:')) ?></strong> <?= View::escape($description) ?></p>
 <?php endif; ?>
 
 <?php if (!$customerFacing && ($legalNotice ?? '') !== '') : ?>
@@ -174,18 +189,18 @@ $keepDocLine = static function (string $line): string {
   </div>
 <?php endif; ?>
 
-<h2>Positionen</h2>
+<h2><?= View::escape($docText('crm.documents.positions', 'Positionen')) ?></h2>
 <?php if ($items === []) : ?>
-  <p>Keine Positionen erfasst.</p>
+  <p><?= View::escape($docText('crm.documents.no_positions', 'Keine Positionen erfasst.')) ?></p>
 <?php else : ?>
   <table class="vd-positions">
     <thead>
       <tr>
-        <th>Bezeichnung</th>
-        <th class="num">Menge</th>
-        <th class="num">Einzelpreis</th>
-        <th class="num">USt %</th>
-        <th class="num">Brutto</th>
+        <th><?= View::escape($docText('crm.documents.col.description', 'Bezeichnung')) ?></th>
+        <th class="num"><?= View::escape($docText('crm.documents.col.quantity', 'Menge')) ?></th>
+        <th class="num"><?= View::escape($docText('crm.documents.col.unit_price', 'Einzelpreis')) ?></th>
+        <th class="num"><?= View::escape($docText('crm.documents.col.vat', 'USt %')) ?></th>
+        <th class="num"><?= View::escape($docText('crm.documents.col.gross', 'Brutto')) ?></th>
       </tr>
     </thead>
     <tbody>
@@ -211,7 +226,7 @@ $keepDocLine = static function (string $line): string {
 <table class="vd-totals">
   <tbody>
     <tr>
-      <td>Zwischensumme (netto)</td>
+      <td><?= View::escape($docText('crm.documents.subtotal_net', 'Zwischensumme (netto)')) ?></td>
       <td class="num"><?= View::keep($fmt($totals['net'] ?? 0) . ' €') ?></td>
     </tr>
     <?php foreach (($totals['by_rate'] ?? []) as $taxRow) : ?>
@@ -219,8 +234,8 @@ $keepDocLine = static function (string $line): string {
         $rate = (int) ($taxRow['rate'] ?? 0);
         $taxAmt = VoucherRepository::parseMoney($taxRow['tax'] ?? 0);
         $label = $rate === 0
-          ? 'Umsatzsteuer 0 %'
-          : 'zzgl. ' . $rate . ' % USt.';
+          ? $docText('crm.documents.vat_zero', 'Umsatzsteuer 0 %')
+          : $docFill('crm.documents.vat_plus', ['rate' => (string) $rate], 'zzgl. ' . $rate . ' % USt.');
       ?>
       <tr>
         <td><?= View::escape($label) ?></td>
@@ -229,12 +244,12 @@ $keepDocLine = static function (string $line): string {
     <?php endforeach; ?>
     <?php if (($totals['by_rate'] ?? []) === [] && VoucherRepository::parseMoney($totals['tax'] ?? 0) > 0) : ?>
       <tr>
-        <td>zzgl. Umsatzsteuer</td>
+        <td><?= View::escape($docText('crm.documents.vat_plus_generic', 'zzgl. Umsatzsteuer')) ?></td>
         <td class="num"><?= View::keep($fmt($totals['tax'] ?? 0) . ' €') ?></td>
       </tr>
     <?php endif; ?>
     <tr class="total">
-      <td>Gesamtbetrag</td>
+      <td><?= View::escape($docText('crm.documents.total', 'Gesamtbetrag')) ?></td>
       <td class="num"><?= View::keep($fmt($totals['gross'] ?? 0) . ' €') ?></td>
     </tr>
     <?php
@@ -250,7 +265,7 @@ $keepDocLine = static function (string $line): string {
     ?>
     <?php if ($discountAmountPrint > 0.0) : ?>
       <tr>
-        <td>Abzgl. Rabatt / Skonto</td>
+        <td><?= View::escape($docText('crm.documents.discount', 'Abzgl. Rabatt / Skonto')) ?></td>
         <td class="num">− <?= View::keep($fmt($discountAmountPrint) . ' €') ?></td>
       </tr>
     <?php endif; ?>
@@ -262,19 +277,19 @@ $keepDocLine = static function (string $line): string {
         }
         $gCode = trim((string) ($gPrintRow['code'] ?? ''));
         $gTitle = trim((string) ($gPrintRow['title'] ?? ''));
-        $gLabel = $gCode !== '' ? $gCode : 'Gutschein';
+        $gLabel = $gCode !== '' ? $gCode : $docText('crm.documents.voucher', 'Gutschein');
         if ($gTitle !== '') {
             $gLabel .= ' — ' . $gTitle;
         }
       ?>
       <tr>
-        <td>Abzgl. Gutschein <?= View::escape($gLabel) ?></td>
+        <td><?= View::escape($docFill('crm.documents.voucher_deduct_named', ['label' => $gLabel], 'Abzgl. Gutschein ' . $gLabel)) ?></td>
         <td class="num">− <?= View::keep($fmt($gAmt) . ' €') ?></td>
       </tr>
     <?php endforeach; ?>
     <?php if ($giftRedeemedPrint > 0.0 && $giftRedemptionRows === []) : ?>
       <tr>
-        <td>Abzgl. Gutschein</td>
+        <td><?= View::escape($docText('crm.documents.voucher_deduct', 'Abzgl. Gutschein')) ?></td>
         <td class="num">− <?= View::keep($fmt($giftRedeemedPrint) . ' €') ?></td>
       </tr>
     <?php endif; ?>
@@ -288,7 +303,7 @@ $keepDocLine = static function (string $line): string {
     ?>
     <?php if ($showGiftDue) : ?>
       <tr class="total">
-        <td><strong>Zahlbetrag</strong></td>
+        <td><strong><?= View::escape($docText('crm.documents.amount_due', 'Zahlbetrag')) ?></strong></td>
         <td class="num"><strong><?= View::keep($fmt($amountDuePrint) . ' €') ?></strong></td>
       </tr>
     <?php endif; ?>
@@ -296,7 +311,7 @@ $keepDocLine = static function (string $line): string {
       <?php foreach ($finalSummary['partials'] as $partial) : ?>
         <tr>
           <td>
-            Abzgl. Anzahlung
+            <?= View::escape($docText('crm.documents.deposit_deduct', 'Abzgl. Anzahlung')) ?>
             <?= View::keep((string) (($partial['invoice_number'] ?? '') !== '' ? $partial['invoice_number'] : ('#' . (int) ($partial['id'] ?? 0)))) ?>
             <?php if (($partial['voucher_date'] ?? '') !== '') : ?>
               (<?= View::keep(View::formatDateDeLabel((string) $partial['voucher_date'])) ?>)
@@ -306,7 +321,7 @@ $keepDocLine = static function (string $line): string {
         </tr>
       <?php endforeach; ?>
       <tr class="total">
-        <td><strong>Restbetrag</strong></td>
+        <td><strong><?= View::escape($docText('crm.documents.remaining', 'Restbetrag')) ?></strong></td>
         <td class="num"><strong><?= View::keep(trim((string) ($finalSummary['remaining_display'] ?? '0,00')) . ' €') ?></strong></td>
       </tr>
     <?php endif; ?>
@@ -339,7 +354,7 @@ $keepDocLine = static function (string $line): string {
 
 <?php if ($books && $primaryBank !== null) : ?>
   <div class="vd-bank"<?= !empty($forEmail) ? ' style="margin-top:16px;font-size:12px;"' : '' ?>>
-    <strong>Zahlungsinformationen</strong><br>
+    <strong><?= View::escape($docText('crm.documents.payment_info', 'Zahlungsinformationen')) ?></strong><br>
     <?php if (($primaryBank['holder'] ?? '') !== '') : ?>
       <?= View::keep((string) $primaryBank['holder']) ?><br>
     <?php endif; ?>
@@ -413,26 +428,26 @@ $tseBlock = is_array($tseBlock ?? null) ? $tseBlock : null;
 ?>
 <?php if ($tseBlock !== null && ($tseBlock['qr_svg'] ?? '') !== '') : ?>
   <div class="vd-tse"<?= !empty($forEmail) ? ' style="margin-top:16px;padding:8px 12px;border:1px solid #dfe3ea;font-size:11px;"' : '' ?>>
-    <div class="vd-tse__title">TSE-Absicherung (KassenSichV)</div>
+    <div class="vd-tse__title"><?= View::escape($docText('crm.documents.tse_title', 'TSE-Absicherung (KassenSichV)')) ?></div>
     <div class="vd-tse__row"<?= !empty($forEmail) ? ' style="display:table;width:100%;"' : '' ?>>
       <div class="vd-tse__qr"<?= !empty($forEmail) ? ' style="display:table-cell;width:90px;vertical-align:top;"' : '' ?>>
         <?= $tseBlock['qr_svg'] ?>
       </div>
       <div class="vd-tse__meta"<?= !empty($forEmail) ? ' style="display:table-cell;vertical-align:top;padding-left:12px;"' : '' ?>>
         <?php if (($tseBlock['client_serial'] ?? '') !== '') : ?>
-          <div>Kasse: <?= View::escape((string) $tseBlock['client_serial']) ?></div>
+          <div><?= View::escape($docText('crm.documents.tse_register', 'Kasse:')) ?> <?= View::escape((string) $tseBlock['client_serial']) ?></div>
         <?php endif; ?>
         <?php if (($tseBlock['signature_counter'] ?? '') !== '') : ?>
-          <div>Signaturzähler: <?= View::escape((string) $tseBlock['signature_counter']) ?></div>
+          <div><?= View::escape($docText('crm.documents.tse_counter', 'Signaturzähler:')) ?> <?= View::escape((string) $tseBlock['signature_counter']) ?></div>
         <?php endif; ?>
         <?php if (($tseBlock['tx_number'] ?? '') !== '') : ?>
-          <div>Transaktion: <?= View::escape((string) $tseBlock['tx_number']) ?></div>
+          <div><?= View::escape($docText('crm.documents.tse_tx', 'Transaktion:')) ?> <?= View::escape((string) $tseBlock['tx_number']) ?></div>
         <?php endif; ?>
         <?php if (($tseBlock['time_label'] ?? '') !== '') : ?>
-          <div>Zeit: <?= View::escape((string) $tseBlock['time_label']) ?></div>
+          <div><?= View::escape($docText('crm.documents.tse_time', 'Zeit:')) ?> <?= View::escape((string) $tseBlock['time_label']) ?></div>
         <?php endif; ?>
         <?php if (($tseBlock['algorithm'] ?? '') !== '') : ?>
-          <div>Algorithmus: <?= View::escape((string) $tseBlock['algorithm']) ?></div>
+          <div><?= View::escape($docText('crm.documents.tse_algorithm', 'Algorithmus:')) ?> <?= View::escape((string) $tseBlock['algorithm']) ?></div>
         <?php endif; ?>
       </div>
     </div>
@@ -443,7 +458,14 @@ $tseBlock = is_array($tseBlock ?? null) ? $tseBlock : null;
   <?php
     $sigPlace = trim((string) ($signatureBlock['place'] ?? ''));
     $sigDate = trim((string) ($signatureBlock['date_label'] ?? ''));
-    $sigPlaceDate = trim(($sigPlace !== '' ? $sigPlace : 'Ort') . ', den ' . ($sigDate !== '' ? $sigDate : '…………'));
+    $sigPlaceDate = $docFill(
+        'crm.documents.place_date',
+        [
+            'place' => $sigPlace !== '' ? $sigPlace : $docText('crm.documents.place_fallback', 'Ort'),
+            'date' => $sigDate !== '' ? $sigDate : $docText('crm.documents.date_blank', '…………'),
+        ],
+        ($sigPlace !== '' ? $sigPlace : 'Ort') . ', den ' . ($sigDate !== '' ? $sigDate : '…………')
+    );
     $sigClient = trim((string) ($signatureBlock['client_name'] ?? ''));
     $sigContractor = trim((string) ($signatureBlock['contractor_name'] ?? ''));
   ?>
@@ -451,20 +473,20 @@ $tseBlock = is_array($tseBlock ?? null) ? $tseBlock : null;
     <p class="vd-signatures__place"><?= View::escape($sigPlaceDate) ?></p>
     <div class="vd-signatures__cols"<?= !empty($forEmail) ? ' style="display:table;width:100%;margin-top:16px;"' : '' ?>>
       <div class="vd-signatures__col"<?= !empty($forEmail) ? ' style="display:table-cell;width:48%;vertical-align:top;padding-right:4%;"' : '' ?>>
-        <strong>Auftraggeber</strong>
+        <strong><?= View::escape($docText('crm.documents.client', 'Auftraggeber')) ?></strong>
         <?php if ($sigClient !== '') : ?>
           <div class="vd-signatures__name"><?= View::escape($sigClient) ?></div>
         <?php endif; ?>
         <div class="vd-signatures__line"></div>
-        <div class="vd-signatures__caption">Unterschrift</div>
+        <div class="vd-signatures__caption"><?= View::escape($docText('crm.documents.signature', 'Unterschrift')) ?></div>
       </div>
       <div class="vd-signatures__col"<?= !empty($forEmail) ? ' style="display:table-cell;width:48%;vertical-align:top;"' : '' ?>>
-        <strong>Auftragnehmer</strong>
+        <strong><?= View::escape($docText('crm.documents.contractor', 'Auftragnehmer')) ?></strong>
         <?php if ($sigContractor !== '') : ?>
           <div class="vd-signatures__name"><?= View::escape($sigContractor) ?></div>
         <?php endif; ?>
         <div class="vd-signatures__line"></div>
-        <div class="vd-signatures__caption">Unterschrift</div>
+        <div class="vd-signatures__caption"><?= View::escape($docText('crm.documents.signature', 'Unterschrift')) ?></div>
       </div>
     </div>
   </div>

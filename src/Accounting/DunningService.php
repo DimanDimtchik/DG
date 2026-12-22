@@ -270,13 +270,17 @@ final class DunningService
         $feeAmount = round((float) ($level['fee_amount'] ?? 0), 2);
         $openBefore = self::openAmount($voucher);
         $tokens = self::buildTokens($voucher, $openBefore, $feeAmount);
+        $locale = DocumentLocale::ofVoucher($voucher);
+        $level = self::localizeLevel($level, $locale);
         $subject = self::replaceTokens((string) ($level['subject'] ?? ''), $tokens);
         $intro = self::replaceTokens((string) ($level['intro'] ?? ''), $tokens);
         if ($subject === '') {
-            $subject = (string) ($level['label'] ?? 'Mahnung') . ' — ' . $tokens['{RECHNUNGSNR}'];
+            $fallbackLabel = DocumentLocale::text($locale, 'crm.documents.dunning.fallback_label', 'Mahnung');
+            $subject = ((string) ($level['label'] ?? '') !== '' ? (string) $level['label'] : $fallbackLabel)
+                . ' — ' . $tokens['{RECHNUNGSNR}'];
         }
         if ($intro === '') {
-            $intro = 'Bitte begleichen Sie den offenen Betrag.';
+            $intro = DocumentLocale::text($locale, 'crm.documents.dunning.fallback_intro', 'Bitte begleichen Sie den offenen Betrag.');
         }
 
         $introHtml = nl2br(htmlspecialchars($intro, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'), false);
@@ -400,5 +404,40 @@ final class DunningService
         $formatted = DateDisplay::formatDateDe($date);
 
         return $formatted !== '' ? $formatted : $date;
+    }
+
+    /**
+     * Standardtexte der Mahnung folgen der Dokumentsprache.
+     * Ein in den Einstellungen geänderter Wortlaut bleibt.
+     *
+     * @param array<string, mixed> $level
+     * @return array<string, mixed>
+     */
+    private static function localizeLevel(array $level, string $locale): array
+    {
+        $defaults = AccountingPaymentSettings::defaults()['dunning']['levels'] ?? [];
+        $slots = ['reminder', 'first', 'second'];
+        foreach (['label', 'subject', 'intro'] as $field) {
+            $stored = (string) ($level[$field] ?? '');
+            if ($stored === '') {
+                continue;
+            }
+            foreach ($defaults as $index => $factory) {
+                if (!is_array($factory) || !isset($slots[$index])) {
+                    continue;
+                }
+                if ($stored !== (string) ($factory[$field] ?? '')) {
+                    continue;
+                }
+                $level[$field] = DocumentLocale::text(
+                    $locale,
+                    'crm.documents.dunning.' . $slots[$index] . '.' . $field,
+                    $stored
+                );
+                break;
+            }
+        }
+
+        return $level;
     }
 }

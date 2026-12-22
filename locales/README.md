@@ -19,6 +19,7 @@ Laufzeit: JSON unter `locales/{sprache}/`. `UiLocale` führt alle `*.json` einer
 | `kdv.json` | KDV / Import: SaaS-Kunden, Bereitstellung, Rumpf-WJ, Umfirmierung, Import-Freigabe, Website-Import, Support-Freigabe |
 | `kichel.json` | Kichel: Widget-Rest, Protokoll, Super-Kichel |
 | `scripts.json` | Skripte: Dialoge, Platzhalter und Fehler in den CRM-Skripten |
+| `documents.json` | Kundenbeleg: Druck, PDF, Begleitmail und Standard-Mahnung in der Dokumentsprache |
 
 Welle 1: `de` und `en`. Fehlt ein englischer Text, zeigt die Oberfläche den deutschen Text. Der Schlüssel erscheint nicht.
 

@@ -85,35 +85,52 @@ final class PaymentTermsService
     /**
      * @param list<array{days: int, adjustment_percent: float, label: string}> $tiers
      */
-    public static function composeText(array $tiers, string $voucherDate, string $dueDate): string
+    public static function composeText(array $tiers, string $voucherDate, string $dueDate, string $locale = 'de'): string
     {
         $tiers = self::sanitizeTiers($tiers);
         if ($tiers === []) {
             return '';
         }
 
-        $lines = ['Zahlungsbedingungen:'];
+        $locale = DocumentLocale::normalize($locale) ?? DocumentLocale::DEFAULT;
+        $lines = [DocumentLocale::text($locale, 'crm.documents.terms_heading', 'Zahlungsbedingungen:')];
         foreach ($tiers as $tier) {
             $days = (int) $tier['days'];
             $percent = (float) $tier['adjustment_percent'];
+            $daysText = (string) $days;
             if ($percent < 0) {
-                $lines[] = sprintf(
-                    'Bei Zahlung innerhalb von %d Tagen gewähren wir %s %% Skonto.',
-                    $days,
-                    number_format(abs($percent), 2, ',', '.')
+                $pct = number_format(abs($percent), 2, ',', '.');
+                $lines[] = DocumentLocale::tf(
+                    $locale,
+                    'crm.documents.terms_skonto',
+                    ['days' => $daysText, 'percent' => $pct],
+                    sprintf('Bei Zahlung innerhalb von %d Tagen gewähren wir %s %% Skonto.', $days, $pct)
                 );
             } elseif ($percent > 0) {
-                $lines[] = sprintf(
-                    'Bei Zahlung innerhalb von %d Tagen Verzugszinsen von %s %%.',
-                    $days,
-                    number_format($percent, 2, ',', '.')
+                $pct = number_format($percent, 2, ',', '.');
+                $lines[] = DocumentLocale::tf(
+                    $locale,
+                    'crm.documents.terms_interest',
+                    ['days' => $daysText, 'percent' => $pct],
+                    sprintf('Bei Zahlung innerhalb von %d Tagen Verzugszinsen von %s %%.', $days, $pct)
                 );
             } else {
-                $lines[] = sprintf('Bei Zahlung innerhalb von %d Tagen ohne Abzug.', $days);
+                $lines[] = DocumentLocale::tf(
+                    $locale,
+                    'crm.documents.terms_net',
+                    ['days' => $daysText],
+                    sprintf('Bei Zahlung innerhalb von %d Tagen ohne Abzug.', $days)
+                );
             }
         }
         if ($dueDate !== '') {
-            $lines[] = 'Fälligkeitsdatum: ' . self::formatDateGerman($dueDate);
+            $date = self::formatDateGerman($dueDate);
+            $lines[] = DocumentLocale::tf(
+                $locale,
+                'crm.documents.terms_due',
+                ['date' => $date],
+                'Fälligkeitsdatum: ' . $date
+            );
         }
 
         return implode("\n", $lines);

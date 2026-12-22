@@ -12246,6 +12246,671 @@ msgctxt "crm.document_locale.en"
 msgid "Englisch"
 msgstr "English"
 
+#. crm.documents.amount_due
+msgctxt "crm.documents.amount_due"
+msgid "Zahlbetrag"
+msgstr "Amount due"
+
+#. crm.documents.business_id
+msgctxt "crm.documents.business_id"
+msgid "Wirtschafts-ID"
+msgstr "Business ID"
+
+#. crm.documents.clause.export_4_1a.label
+msgctxt "crm.documents.clause.export_4_1a.label"
+msgid "Ausfuhrlieferung § 4 Nr. 1a"
+msgstr "Export supply § 4 no. 1a"
+
+#. crm.documents.clause.export_4_1a.text
+msgctxt "crm.documents.clause.export_4_1a.text"
+msgid "Ausfuhrlieferung gemäß § 4 Nr. 1a i. V. m. § 6 UStG — steuerfrei."
+msgstr "Export supply under § 4 no. 1a in conjunction with § 6 UStG — tax-exempt."
+
+#. crm.documents.clause.intra_community_4_1b.label
+msgctxt "crm.documents.clause.intra_community_4_1b.label"
+msgid "Innergemeinschaftliche Lieferung § 4 Nr. 1b"
+msgstr "Intra-Community supply § 4 no. 1b"
+
+#. crm.documents.clause.intra_community_4_1b.text
+msgctxt "crm.documents.clause.intra_community_4_1b.text"
+msgid "Innergemeinschaftliche Lieferung gemäß § 4 Nr. 1b i. V. m. § 6a UStG."
+msgstr "Intra-Community supply under § 4 no. 1b in conjunction with § 6a UStG."
+
+#. crm.documents.clause.margin_scheme_25a.label
+msgctxt "crm.documents.clause.margin_scheme_25a.label"
+msgid "Differenzbesteuerung § 25a UStG"
+msgstr "Margin scheme § 25a UStG"
+
+#. crm.documents.clause.margin_scheme_25a.text
+msgctxt "crm.documents.clause.margin_scheme_25a.text"
+msgid "Es gilt die Differenzbesteuerung gemäß § 25a UStG; die Umsatzsteuer ist in den Preisen enthalten und wird nicht gesondert ausgewiesen."
+msgstr "The margin scheme under § 25a UStG applies; VAT is included in the prices and is not shown separately."
+
+#. crm.documents.clause.photovoltaic_12_3.label
+msgctxt "crm.documents.clause.photovoltaic_12_3.label"
+msgid "Photovoltaik § 12 Abs. 3 UStG"
+msgstr "Photovoltaics § 12 (3) UStG"
+
+#. crm.documents.clause.photovoltaic_12_3.text
+msgctxt "crm.documents.clause.photovoltaic_12_3.text"
+msgid "Umsatzsteuersatz 0 % nach § 12 Abs. 3 UStG für die Lieferung und Installation der Photovoltaikanlage."
+msgstr "VAT rate 0 % under § 12 (3) UStG for the supply and installation of the photovoltaic system."
+
+#. crm.documents.clause.reverse_charge_13b.label
+msgctxt "crm.documents.clause.reverse_charge_13b.label"
+msgid "Reverse Charge § 13b UStG (allgemein)"
+msgstr "Reverse charge § 13b UStG (general)"
+
+#. crm.documents.clause.reverse_charge_13b.text
+msgctxt "crm.documents.clause.reverse_charge_13b.text"
+msgid "Steuerschuldner für die Umsatzsteuer ist der Leistungsempfänger gemäß § 13b UStG."
+msgstr "The recipient of the supply is liable for VAT under § 13b UStG."
+
+#. crm.documents.clause.reverse_charge_13b_construction.label
+msgctxt "crm.documents.clause.reverse_charge_13b_construction.label"
+msgid "Reverse Charge § 13b (Bauleistung)"
+msgstr "Reverse charge § 13b (construction)"
+
+#. crm.documents.clause.reverse_charge_13b_construction.text
+msgctxt "crm.documents.clause.reverse_charge_13b_construction.text"
+msgid "Bauleistung im Sinne des § 13b Abs. 2 Nr. 4 UStG — Steuerschuldnerschaft des Leistungsempfängers gemäß § 13b UStG."
+msgstr "Construction supply within the meaning of § 13b (2) no. 4 UStG — the recipient is liable for VAT under § 13b UStG."
+
+#. crm.documents.clause.reverse_charge_13b_eu.label
+msgctxt "crm.documents.clause.reverse_charge_13b_eu.label"
+msgid "Reverse Charge § 13b (EU-Leistung)"
+msgstr "Reverse charge § 13b (EU supply)"
+
+#. crm.documents.clause.reverse_charge_13b_eu.text
+msgctxt "crm.documents.clause.reverse_charge_13b_eu.text"
+msgid "Grenzüberschreitende sonstige Leistung — Steuerschuldnerschaft des Leistungsempfängers gemäß § 13b UStG (Reverse-Charge-Verfahren)."
+msgstr "Cross-border supply of services — the recipient is liable for VAT under § 13b UStG (reverse-charge procedure)."
+
+#. crm.documents.clause.small_business_19.label
+msgctxt "crm.documents.clause.small_business_19.label"
+msgid "Kleinunternehmer § 19 UStG"
+msgstr "Small business § 19 UStG"
+
+#. crm.documents.clause.small_business_19.text
+msgctxt "crm.documents.clause.small_business_19.text"
+msgid "Gemäß § 19 Abs. 1 UStG wird keine Umsatzsteuer berechnet und ausgewiesen (Kleinunternehmerregelung)."
+msgstr "Under § 19 (1) UStG, no VAT is charged or shown (small-business scheme)."
+
+#. crm.documents.clause.tax_exempt_4.label
+msgctxt "crm.documents.clause.tax_exempt_4.label"
+msgid "Steuerfreie Leistung § 4 UStG"
+msgstr "Tax-exempt supply § 4 UStG"
+
+#. crm.documents.clause.tax_exempt_4.text
+msgctxt "crm.documents.clause.tax_exempt_4.text"
+msgid "Die Leistung ist umsatzsteuerfrei gemäß § 4 UStG."
+msgstr "The supply is exempt from VAT under § 4 UStG."
+
+#. crm.documents.client
+msgctxt "crm.documents.client"
+msgid "Auftraggeber"
+msgstr "Client"
+
+#. crm.documents.col.description
+msgctxt "crm.documents.col.description"
+msgid "Bezeichnung"
+msgstr "Description"
+
+#. crm.documents.col.gross
+msgctxt "crm.documents.col.gross"
+msgid "Brutto"
+msgstr "Gross"
+
+#. crm.documents.col.quantity
+msgctxt "crm.documents.col.quantity"
+msgid "Menge"
+msgstr "Quantity"
+
+#. crm.documents.col.unit_price
+msgctxt "crm.documents.col.unit_price"
+msgid "Einzelpreis"
+msgstr "Unit price"
+
+#. crm.documents.col.vat
+msgctxt "crm.documents.col.vat"
+msgid "USt %"
+msgstr "VAT %"
+
+#. crm.documents.contractor
+msgctxt "crm.documents.contractor"
+msgid "Auftragnehmer"
+msgstr "Contractor"
+
+#. crm.documents.date
+msgctxt "crm.documents.date"
+msgid "Datum"
+msgstr "Date"
+
+#. crm.documents.date_blank
+msgctxt "crm.documents.date_blank"
+msgid "…………"
+msgstr "…………"
+
+#. crm.documents.delivery_date
+msgctxt "crm.documents.delivery_date"
+msgid "Lieferdatum"
+msgstr "Delivery date"
+
+#. crm.documents.deposit_deduct
+msgctxt "crm.documents.deposit_deduct"
+msgid "Abzgl. Anzahlung"
+msgstr "Less advance payment"
+
+#. crm.documents.deposit_fallback
+msgctxt "crm.documents.deposit_fallback"
+msgid "Anzahlung"
+msgstr "Advance payment"
+
+#. crm.documents.deposit_fixed
+msgctxt "crm.documents.deposit_fixed"
+msgid "fester Betrag"
+msgstr "fixed amount"
+
+#. crm.documents.deposit_hint
+msgctxt "crm.documents.deposit_hint"
+msgid "Hinweis: {hint}"
+msgstr "Note: {hint}"
+
+#. crm.documents.deposit_label
+msgctxt "crm.documents.deposit_label"
+msgid "Anzahlung / Abschlag"
+msgstr "Advance payment / deposit"
+
+#. crm.documents.deposit_material
+msgctxt "crm.documents.deposit_material"
+msgid "Material / EK"
+msgstr "material / purchase cost"
+
+#. crm.documents.deposit_material_amount
+msgctxt "crm.documents.deposit_material_amount"
+msgid "{amount} € (Material / EK)"
+msgstr "{amount} € (material / purchase cost)"
+
+#. crm.documents.deposit_material_missing
+msgctxt "crm.documents.deposit_material_missing"
+msgid "{count} Position(en) ohne Einkaufspreis"
+msgstr "{count} line(s) without purchase price"
+
+#. crm.documents.deposit_material_unknown
+msgctxt "crm.documents.deposit_material_unknown"
+msgid "Materialkosten nicht berechenbar"
+msgstr "Material costs cannot be calculated"
+
+#. crm.documents.deposit_material_unknown_full
+msgctxt "crm.documents.deposit_material_unknown_full"
+msgid "Materialkosten nicht berechenbar (keine EK-Preise)"
+msgstr "Material costs cannot be calculated (no purchase prices)"
+
+#. crm.documents.deposit_of_order
+msgctxt "crm.documents.deposit_of_order"
+msgid "{percent} % vom Auftrag"
+msgstr "{percent} % of the order"
+
+#. crm.documents.deposit_text
+msgctxt "crm.documents.deposit_text"
+msgid "Nach Auftragsbestätigung ist eine Anzahlung fällig. Der Restbetrag wird nach Leistungserbringung berechnet."
+msgstr "An advance payment is due after order confirmation. The remaining amount is invoiced after the service has been performed."
+
+#. crm.documents.deposit_zero
+msgctxt "crm.documents.deposit_zero"
+msgid "Anzahlung 0 €"
+msgstr "Advance payment 0 €"
+
+#. crm.documents.discount
+msgctxt "crm.documents.discount"
+msgid "Abzgl. Rabatt / Skonto"
+msgstr "Less discount / cash discount"
+
+#. crm.documents.dunning.fallback_intro
+msgctxt "crm.documents.dunning.fallback_intro"
+msgid "Bitte begleichen Sie den offenen Betrag."
+msgstr "Please settle the outstanding amount."
+
+#. crm.documents.dunning.fallback_label
+msgctxt "crm.documents.dunning.fallback_label"
+msgid "Mahnung"
+msgstr "Reminder"
+
+#. crm.documents.dunning.first.intro
+msgctxt "crm.documents.dunning.first.intro"
+msgid "Guten Tag,\n\ntrotz unserer Zahlungserinnerung ist die Rechnung {RECHNUNGSNR} vom {BELEGDATUM} weiterhin offen.\n\nOffener Betrag: {OFFEN} €\nMahngebühr: {MAHNGEBUEHR} €\n\nBitte begleichen Sie den Gesamtbetrag umgehend.\n\nMit freundlichen Grüßen\n{FIRMA}"
+msgstr "Hello,\n\ndespite our payment reminder, invoice {RECHNUNGSNR} dated {BELEGDATUM} is still open.\n\nOpen amount: {OFFEN} €\nReminder fee: {MAHNGEBUEHR} €\n\nPlease settle the total amount promptly.\n\nKind regards\n{FIRMA}"
+
+#. crm.documents.dunning.first.label
+msgctxt "crm.documents.dunning.first.label"
+msgid "1. Mahnung"
+msgstr "1st reminder"
+
+#. crm.documents.dunning.first.subject
+msgctxt "crm.documents.dunning.first.subject"
+msgid "1. Mahnung — Rechnung {RECHNUNGSNR}"
+msgstr "1st reminder — Invoice {RECHNUNGSNR}"
+
+#. crm.documents.dunning.reminder.intro
+msgctxt "crm.documents.dunning.reminder.intro"
+msgid "Guten Tag,\n\nwir haben zu unserer Rechnung {RECHNUNGSNR} vom {BELEGDATUM} noch keinen Zahlungseingang feststellen können.\n\nOffener Betrag: {OFFEN} €\nFällig seit: {FAELLIG}\n\nBitte überweisen Sie den Betrag zeitnah.\n\nMit freundlichen Grüßen\n{FIRMA}"
+msgstr "Hello,\n\nwe have not yet received payment for our invoice {RECHNUNGSNR} dated {BELEGDATUM}.\n\nOpen amount: {OFFEN} €\nDue since: {FAELLIG}\n\nPlease transfer the amount promptly.\n\nKind regards\n{FIRMA}"
+
+#. crm.documents.dunning.reminder.label
+msgctxt "crm.documents.dunning.reminder.label"
+msgid "Zahlungserinnerung"
+msgstr "Payment reminder"
+
+#. crm.documents.dunning.reminder.subject
+msgctxt "crm.documents.dunning.reminder.subject"
+msgid "Zahlungserinnerung — Rechnung {RECHNUNGSNR}"
+msgstr "Payment reminder — Invoice {RECHNUNGSNR}"
+
+#. crm.documents.dunning.second.intro
+msgctxt "crm.documents.dunning.second.intro"
+msgid "Guten Tag,\n\nwir mahnen die Rechnung {RECHNUNGSNR} vom {BELEGDATUM} erneut an.\n\nOffener Betrag: {OFFEN} €\nMahngebühr: {MAHNGEBUEHR} €\n\nSollte keine Zahlung eingehen, behalten wir uns weitere Schritte vor.\n\nMit freundlichen Grüßen\n{FIRMA}"
+msgstr "Hello,\n\nwe remind you again of invoice {RECHNUNGSNR} dated {BELEGDATUM}.\n\nOpen amount: {OFFEN} €\nReminder fee: {MAHNGEBUEHR} €\n\nIf payment is not received, we reserve the right to take further steps.\n\nKind regards\n{FIRMA}"
+
+#. crm.documents.dunning.second.label
+msgctxt "crm.documents.dunning.second.label"
+msgid "2. Mahnung"
+msgstr "2nd reminder"
+
+#. crm.documents.dunning.second.subject
+msgctxt "crm.documents.dunning.second.subject"
+msgid "2. Mahnung — Rechnung {RECHNUNGSNR}"
+msgstr "2nd reminder — Invoice {RECHNUNGSNR}"
+
+#. crm.documents.footer.delivery_note
+msgctxt "crm.documents.footer.delivery_note"
+msgid "Bitte prüfen Sie die Lieferung unverzüglich auf Vollständigkeit und Unversehrtheit."
+msgstr "Please check the delivery promptly for completeness and damage."
+
+#. crm.documents.footer.offer
+msgctxt "crm.documents.footer.offer"
+msgid "Dieses Angebot ist gültig bis zum {valid_until}. Bis dahin sind die genannten Preise verbindlich."
+msgstr "This offer is valid until {valid_until}. Until then, the prices stated are binding."
+
+#. crm.documents.footer.order_confirmation
+msgctxt "crm.documents.footer.order_confirmation"
+msgid "Wir freuen uns auf die Zusammenarbeit und stehen für Rückfragen gerne zur Verfügung."
+msgstr "We look forward to working with you and are happy to answer any questions."
+
+#. crm.documents.footer.work_order
+msgctxt "crm.documents.footer.work_order"
+msgid "Interner Auftrag. Bei Versand an den Kunden und Annahme folgt die Auftragsbestätigung."
+msgstr "Internal order. If it is sent to the customer and accepted, the order confirmation follows."
+
+#. crm.documents.gift_cash
+msgctxt "crm.documents.gift_cash"
+msgid "Es besteht kein gesetzlicher Anspruch auf Barauszahlung des Gutscheinwerts, es sei denn, die geschuldete Leistung kann dauerhaft nicht mehr erbracht werden (z. B. Geschäftsaufgabe ohne Insolvenz)."
+msgstr "There is no statutory right to cash payment of the voucher value unless the owed supply can permanently no longer be performed (for example, business closure without insolvency)."
+
+#. crm.documents.gift_tax
+msgctxt "crm.documents.gift_tax"
+msgid "Mehrzweckgutschein: Beim Verkauf fällt keine Umsatzsteuer an; die USt entsteht erst bei Einlösung nach dem dann geltenden Steuersatz der Leistung (§ 3 Abs. 13–15 UStG)."
+msgstr "Multi-purpose voucher: no VAT is due on sale; VAT arises only on redemption at the VAT rate then applicable to the supply (§ 3 (13–15) UStG)."
+
+#. crm.documents.gift_title
+msgctxt "crm.documents.gift_title"
+msgid "Mehrzweck-Gutschein"
+msgstr "Multi-purpose voucher"
+
+#. crm.documents.gift_valid
+msgctxt "crm.documents.gift_valid"
+msgid "Gültig bis {date} (§§ 195, 199 BGB)"
+msgstr "Valid until {date} (§§ 195, 199 BGB)"
+
+#. crm.documents.intro.delivery_note
+msgctxt "crm.documents.intro.delivery_note"
+msgid "Wir liefern Ihnen folgende Artikel bzw. Leistungen:"
+msgstr "We are delivering the following articles or services:"
+
+#. crm.documents.intro.final_invoice
+msgctxt "crm.documents.intro.final_invoice"
+msgid "Wir berechnen Ihnen folgende Artikel bzw. Dienstleistungen (Schlussrechnung):"
+msgstr "We invoice the following articles or services (final invoice):"
+
+#. crm.documents.intro.invoice
+msgctxt "crm.documents.intro.invoice"
+msgid "Wir berechnen Ihnen folgende Artikel bzw. Dienstleistungen:"
+msgstr "We invoice the following articles or services:"
+
+#. crm.documents.intro.offer
+msgctxt "crm.documents.intro.offer"
+msgid "Vielen Dank für Ihre Anfrage. Gerne unterbreiten wir Ihnen folgendes Angebot:"
+msgstr "Thank you for your inquiry. We are pleased to submit the following offer:"
+
+#. crm.documents.intro.order_confirmation
+msgctxt "crm.documents.intro.order_confirmation"
+msgid "Wir bestätigen Ihren Auftrag wie folgt:"
+msgstr "We confirm your order as follows:"
+
+#. crm.documents.intro.partial_invoice
+msgctxt "crm.documents.intro.partial_invoice"
+msgid "Wir berechnen Ihnen folgende Artikel bzw. Dienstleistungen (Abschlagsrechnung):"
+msgstr "We invoice the following articles or services (partial invoice):"
+
+#. crm.documents.intro.work_order
+msgctxt "crm.documents.intro.work_order"
+msgid "Interner Auftrag — Leistung und Einsatzplanung:"
+msgstr "Internal order — service and scheduling:"
+
+#. crm.documents.kind.credit
+msgctxt "crm.documents.kind.credit"
+msgid "Kundengutschrift"
+msgstr "Credit note"
+
+#. crm.documents.kind.delivery_note
+msgctxt "crm.documents.kind.delivery_note"
+msgid "Lieferschein"
+msgstr "Delivery note"
+
+#. crm.documents.kind.document
+msgctxt "crm.documents.kind.document"
+msgid "Beleg"
+msgstr "Document"
+
+#. crm.documents.kind.final_invoice
+msgctxt "crm.documents.kind.final_invoice"
+msgid "Schlussrechnung"
+msgstr "Final invoice"
+
+#. crm.documents.kind.invoice
+msgctxt "crm.documents.kind.invoice"
+msgid "Rechnung"
+msgstr "Invoice"
+
+#. crm.documents.kind.offer
+msgctxt "crm.documents.kind.offer"
+msgid "Angebot"
+msgstr "Offer"
+
+#. crm.documents.kind.order_confirmation
+msgctxt "crm.documents.kind.order_confirmation"
+msgid "Auftragsbestätigung"
+msgstr "Order confirmation"
+
+#. crm.documents.kind.partial_invoice
+msgctxt "crm.documents.kind.partial_invoice"
+msgid "Abschlagsrechnung"
+msgstr "Partial invoice"
+
+#. crm.documents.kind.work_order
+msgctxt "crm.documents.kind.work_order"
+msgid "Auftrag"
+msgstr "Order"
+
+#. crm.documents.kind.your_document
+msgctxt "crm.documents.kind.your_document"
+msgid "Ihr Beleg"
+msgstr "Your document"
+
+#. crm.documents.mail_enclosed
+msgctxt "crm.documents.mail_enclosed"
+msgid "anbei erhalten Sie {label}{number}."
+msgstr "Please find enclosed {label}{number}."
+
+#. crm.documents.mail_hello
+msgctxt "crm.documents.mail_hello"
+msgid "Guten Tag,"
+msgstr "Hello,"
+
+#. crm.documents.mail_number
+msgctxt "crm.documents.mail_number"
+msgid " (Nr. {number})"
+msgstr " (No. {number})"
+
+#. crm.documents.mail_offer_accept
+msgctxt "crm.documents.mail_offer_accept"
+msgid "Wenn Sie das Angebot annehmen möchten, antworten Sie bitte einfach auf diese E-Mail (Antwort bewirkt die Auftragsbestätigung)."
+msgstr "If you would like to accept this offer, please simply reply to this email (your reply confirms the order)."
+
+#. crm.documents.mail_questions
+msgctxt "crm.documents.mail_questions"
+msgid "Bei Rückfragen stehen wir Ihnen gerne zur Verfügung."
+msgstr "If you have any questions, we will be happy to help."
+
+#. crm.documents.mail_regards
+msgctxt "crm.documents.mail_regards"
+msgid "Mit freundlichen Grüßen"
+msgstr "Kind regards"
+
+#. crm.documents.management
+msgctxt "crm.documents.management"
+msgid "Geschäftsführung / Inhaber:"
+msgstr "Management / owner:"
+
+#. crm.documents.no_positions
+msgctxt "crm.documents.no_positions"
+msgid "Keine Positionen erfasst."
+msgstr "No line items entered."
+
+#. crm.documents.nr
+msgctxt "crm.documents.nr"
+msgid "Nr."
+msgstr "No."
+
+#. crm.documents.payment_info
+msgctxt "crm.documents.payment_info"
+msgid "Zahlungsinformationen"
+msgstr "Payment details"
+
+#. crm.documents.place_date
+msgctxt "crm.documents.place_date"
+msgid "{place}, den {date}"
+msgstr "{place}, {date}"
+
+#. crm.documents.place_fallback
+msgctxt "crm.documents.place_fallback"
+msgid "Ort"
+msgstr "Place"
+
+#. crm.documents.positions
+msgctxt "crm.documents.positions"
+msgid "Positionen"
+msgstr "Line items"
+
+#. crm.documents.provenance.accepted
+msgctxt "crm.documents.provenance.accepted"
+msgid "Angebot angenommen"
+msgstr "Offer accepted"
+
+#. crm.documents.provenance.accepted_by
+msgctxt "crm.documents.provenance.accepted_by"
+msgid " von {who}"
+msgstr " by {who}"
+
+#. crm.documents.provenance.accepted_on
+msgctxt "crm.documents.provenance.accepted_on"
+msgid " am {when}"
+msgstr " on {when}"
+
+#. crm.documents.provenance.accepted_via
+msgctxt "crm.documents.provenance.accepted_via"
+msgid " per {how}"
+msgstr " via {how}"
+
+#. crm.documents.provenance.confirmation_created
+msgctxt "crm.documents.provenance.confirmation_created"
+msgid "Auftragsbestätigung manuell erstellt"
+msgstr "Order confirmation created manually"
+
+#. crm.documents.provenance.created_by
+msgctxt "crm.documents.provenance.created_by"
+msgid " von {who}"
+msgstr " by {who}"
+
+#. crm.documents.provenance.created_on
+msgctxt "crm.documents.provenance.created_on"
+msgid " am {when}"
+msgstr " on {when}"
+
+#. crm.documents.provenance.mail
+msgctxt "crm.documents.provenance.mail"
+msgid "E-Mail"
+msgstr "Email"
+
+#. crm.documents.provenance.manual
+msgctxt "crm.documents.provenance.manual"
+msgid "manuelle Erfassung"
+msgstr "manual entry"
+
+#. crm.documents.provenance.offer_created
+msgctxt "crm.documents.provenance.offer_created"
+msgid "Angebot erstellt"
+msgstr "Offer created"
+
+#. crm.documents.provenance.order_created
+msgctxt "crm.documents.provenance.order_created"
+msgid "Auftrag erstellt"
+msgstr "Order created"
+
+#. crm.documents.remaining
+msgctxt "crm.documents.remaining"
+msgid "Restbetrag"
+msgstr "Remaining amount"
+
+#. crm.documents.signature
+msgctxt "crm.documents.signature"
+msgid "Unterschrift"
+msgstr "Signature"
+
+#. crm.documents.subject
+msgctxt "crm.documents.subject"
+msgid "Betreff:"
+msgstr "Subject:"
+
+#. crm.documents.subtotal_net
+msgctxt "crm.documents.subtotal_net"
+msgid "Zwischensumme (netto)"
+msgstr "Subtotal (net)"
+
+#. crm.documents.tax_number
+msgctxt "crm.documents.tax_number"
+msgid "Steuernummer"
+msgstr "Tax number"
+
+#. crm.documents.tax_number_colon
+msgctxt "crm.documents.tax_number_colon"
+msgid "Steuernummer:"
+msgstr "Tax number:"
+
+#. crm.documents.tel
+msgctxt "crm.documents.tel"
+msgid "Tel."
+msgstr "Tel."
+
+#. crm.documents.terms_due
+msgctxt "crm.documents.terms_due"
+msgid "Fälligkeitsdatum: {date}"
+msgstr "Due date: {date}"
+
+#. crm.documents.terms_heading
+msgctxt "crm.documents.terms_heading"
+msgid "Zahlungsbedingungen:"
+msgstr "Payment terms:"
+
+#. crm.documents.terms_interest
+msgctxt "crm.documents.terms_interest"
+msgid "Bei Zahlung innerhalb von {days} Tagen Verzugszinsen von {percent} %."
+msgstr "If payment is received within {days} days, default interest of {percent} % applies."
+
+#. crm.documents.terms_net
+msgctxt "crm.documents.terms_net"
+msgid "Bei Zahlung innerhalb von {days} Tagen ohne Abzug."
+msgstr "Payment within {days} days without deduction."
+
+#. crm.documents.terms_skonto
+msgctxt "crm.documents.terms_skonto"
+msgid "Bei Zahlung innerhalb von {days} Tagen gewähren wir {percent} % Skonto."
+msgstr "If payment is received within {days} days, we grant a {percent} % cash discount."
+
+#. crm.documents.total
+msgctxt "crm.documents.total"
+msgid "Gesamtbetrag"
+msgstr "Total"
+
+#. crm.documents.trade_register
+msgctxt "crm.documents.trade_register"
+msgid "Handelsregister:"
+msgstr "Commercial register:"
+
+#. crm.documents.tse_algorithm
+msgctxt "crm.documents.tse_algorithm"
+msgid "Algorithmus:"
+msgstr "Algorithm:"
+
+#. crm.documents.tse_counter
+msgctxt "crm.documents.tse_counter"
+msgid "Signaturzähler:"
+msgstr "Signature counter:"
+
+#. crm.documents.tse_register
+msgctxt "crm.documents.tse_register"
+msgid "Kasse:"
+msgstr "Register:"
+
+#. crm.documents.tse_time
+msgctxt "crm.documents.tse_time"
+msgid "Zeit:"
+msgstr "Time:"
+
+#. crm.documents.tse_title
+msgctxt "crm.documents.tse_title"
+msgid "TSE-Absicherung (KassenSichV)"
+msgstr "TSE protection (KassenSichV)"
+
+#. crm.documents.tse_tx
+msgctxt "crm.documents.tse_tx"
+msgid "Transaktion:"
+msgstr "Transaction:"
+
+#. crm.documents.valid_until
+msgctxt "crm.documents.valid_until"
+msgid "gültig bis"
+msgstr "valid until"
+
+#. crm.documents.vat_id
+msgctxt "crm.documents.vat_id"
+msgid "USt-IdNr."
+msgstr "VAT ID"
+
+#. crm.documents.vat_id_colon
+msgctxt "crm.documents.vat_id_colon"
+msgid "USt-IdNr.:"
+msgstr "VAT ID:"
+
+#. crm.documents.vat_plus
+msgctxt "crm.documents.vat_plus"
+msgid "zzgl. {rate} % USt."
+msgstr "plus {rate} % VAT"
+
+#. crm.documents.vat_plus_generic
+msgctxt "crm.documents.vat_plus_generic"
+msgid "zzgl. Umsatzsteuer"
+msgstr "plus VAT"
+
+#. crm.documents.vat_zero
+msgctxt "crm.documents.vat_zero"
+msgid "Umsatzsteuer 0 %"
+msgstr "VAT 0 %"
+
+#. crm.documents.voucher
+msgctxt "crm.documents.voucher"
+msgid "Gutschein"
+msgstr "Voucher"
+
+#. crm.documents.voucher_deduct
+msgctxt "crm.documents.voucher_deduct"
+msgid "Abzgl. Gutschein"
+msgstr "Less voucher"
+
+#. crm.documents.voucher_deduct_named
+msgctxt "crm.documents.voucher_deduct_named"
+msgid "Abzgl. Gutschein {label}"
+msgstr "Less voucher {label}"
+
 #. crm.forgot.back
 msgctxt "crm.forgot.back"
 msgid "Zurück zur Anmeldung"

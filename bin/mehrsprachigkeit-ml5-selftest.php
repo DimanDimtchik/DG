@@ -81,7 +81,8 @@ ok(str_contains($company, 'tax_numbers[est]') && str_contains($company, 'transla
 ok(str_contains($profile, 'View::keep($user->displayName)'), 'Profilname bleibt unübersetzt');
 
 $printShell = (string) file_get_contents(DG_ROOT . '/src/Accounting/AccountingPrintService.php');
-ok(str_contains($printShell, 'lang="de"'), 'interner und Belegdruck bleiben bis zur Dokumentsprache deutsch');
+ok(str_contains($printShell, 'lang="de"'), 'interne Drucke bleiben deutsch');
+ok(str_contains($printShell, 'html_lang'), 'Kundenbeleg setzt die Seitensprache aus der Dokumentsprache');
 ok(str_contains($printShell, 'ui-translate-guard.js'), 'Druckvorschau lädt den Übersetzungsschutz');
 
 UiLocale::reset();

@@ -92,24 +92,32 @@ final class GiftVoucherLegal
     /**
      * Positionsbezeichnung auf der Rechnung (Artikel Gutschein).
      */
-    public static function invoiceLineDescription(string $title, string $code, string $validUntil): string
+    public static function invoiceLineDescription(string $title, string $code, string $validUntil, string $locale = 'de'): string
     {
+        $locale = DocumentLocale::normalize($locale) ?? DocumentLocale::DEFAULT;
         $title = trim($title);
-        if ($title === '') {
-            $title = 'Mehrzweck-Gutschein';
+        if ($title === '' || $title === self::CATALOG_ARTICLE_TITLE) {
+            $title = DocumentLocale::text($locale, 'crm.documents.gift_title', self::CATALOG_ARTICLE_TITLE);
         }
         $parts = [$title];
         $code = strtoupper(trim($code));
         if ($code !== '') {
-            $parts[] = 'Nr. ' . $code;
+            $parts[] = DocumentLocale::text($locale, 'crm.documents.nr', 'Nr.') . ' ' . $code;
         }
         $display = self::formatValidUntilDisplay($validUntil);
         if ($display !== '') {
-            $parts[] = 'Gültig bis ' . $display . ' (§§ 195, 199 BGB)';
+            $parts[] = DocumentLocale::tf(
+                $locale,
+                'crm.documents.gift_valid',
+                ['date' => $display],
+                'Gültig bis ' . $display . ' (§§ 195, 199 BGB)'
+            );
         }
         $line = implode(' — ', $parts);
+        $tax = DocumentLocale::factoryText($locale, self::taxHint(), self::taxHint(), 'crm.documents.gift_tax');
+        $cash = DocumentLocale::factoryText($locale, self::cashPayoutHint(), self::cashPayoutHint(), 'crm.documents.gift_cash');
 
-        return $line . '. ' . self::taxHint() . ' ' . self::cashPayoutHint();
+        return $line . '. ' . $tax . ' ' . $cash;
     }
 
     private static function parseDate(?string $value): ?DateTimeImmutable
