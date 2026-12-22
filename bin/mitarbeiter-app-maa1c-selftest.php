@@ -96,7 +96,7 @@ if (is_dir($appDir)) {
         }
     }
 }
-assertMaa1c(!$appHit, 'noch keine App-Maske für die Auftragsliste');
+assertMaa1c($appHit, 'Mitarbeiter-App liest die Auftragsliste');
 
 require $root . '/src/Settings/OrderFulfillmentSettings.php';
 require $root . '/src/Order/OrderJobRepository.php';
