@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'api_client.dart';
+import 'language_choice.dart';
 import 'push_device.dart';
 import 'shell_page.dart';
 
@@ -68,6 +69,8 @@ class _LoginPageState extends State<LoginPage> {
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
+          const LanguageChoice(),
+          const SizedBox(height: 16),
           TextField(
             controller: _id,
             decoration: const InputDecoration(
