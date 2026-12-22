@@ -311,6 +311,62 @@ final class MobileStaffApi
             MobileApi::ok($file);
         }
 
+        // MAA3b — Abnahme und Foto am eigenen Kopf. Dieselben Dienste wie die CRM-Akte.
+        $jobItem = $parts[3] ?? '';
+        $jobPhoto = $parts[4] ?? '';
+        if ($head === 'jobs' && $sub !== '' && ctype_digit($sub) && $jobPath === 'acceptance') {
+            $jobId = (int) $sub;
+            $method = (string) ($_SERVER['REQUEST_METHOD'] ?? '');
+            try {
+                if ($jobItem === '' && $method === 'GET') {
+                    $acceptance = self::jobAcceptancePayload($contactId, $jobId);
+                    if ($acceptance === null) {
+                        MobileApi::fail(404, 'Auftrag nicht gefunden.', 'not_found');
+                    }
+                    MobileApi::ok($acceptance);
+                }
+                if ($jobItem === 'photo' && $method === 'POST') {
+                    $itemId = self::acceptanceItemId();
+                    $saved = self::attachStaffAcceptancePhoto(
+                        $contactId,
+                        $jobId,
+                        $itemId,
+                        self::acceptanceUploadField()
+                    );
+                    if ($saved === null) {
+                        MobileApi::fail(404, 'Auftrag nicht gefunden.', 'not_found');
+                    }
+                    MobileApi::ok($saved);
+                }
+                if ($jobItem === 'fulfill' && $method === 'POST') {
+                    $itemId = self::acceptanceItemId();
+                    $saved = self::fulfillStaffAcceptance(
+                        $contactId,
+                        $jobId,
+                        $itemId,
+                        self::acceptanceUploadField()
+                    );
+                    if ($saved === null) {
+                        MobileApi::fail(404, 'Auftrag nicht gefunden.', 'not_found');
+                    }
+                    MobileApi::ok($saved);
+                }
+                if ($jobItem === 'photos' && ctype_digit($jobPhoto) && $method === 'GET') {
+                    $photo = self::staffAcceptancePhoto($contactId, $jobId, (int) $jobPhoto);
+                    if ($photo === null) {
+                        MobileApi::fail(404, 'Foto nicht gefunden.', 'not_found');
+                    }
+                    try {
+                        OrderJobAcceptancePhotoStorage::sendDownload($jobId, (int) $jobPhoto);
+                    } catch (RuntimeException) {
+                        MobileApi::fail(404, 'Foto nicht gefunden.', 'not_found');
+                    }
+                }
+            } catch (InvalidArgumentException $e) {
+                MobileApi::fail(400, $e->getMessage(), 'bad_request');
+            }
+        }
+
         // MAA3a — Bemerkung nur am eigenen offenen Kopf. Nur anhängen.
         if (
             $head === 'jobs'
@@ -882,6 +938,172 @@ final class MobileStaffApi
         return $payload;
     }
 
+    /**
+     * Kriterien des aktuellen Durchgangs. Legt den fehlenden Durchgang an, wie die CRM-Akte.
+     * Fremd, gelöst oder Hauptswitch aus: null. Checkliste aus: Ablehnung.
+     *
+     * @return array{items: list<array<string, mixed>>}|null
+     */
+    public static function jobAcceptancePayload(int $contactId, int $jobId): ?array
+    {
+        if (self::requireStaffAcceptance($contactId, $jobId, false) === null) {
+            return null;
+        }
+
+        OrderJobAcceptanceService::ensureCurrentPassage($jobId, null);
+
+        return self::jobAcceptance($jobId);
+    }
+
+    /**
+     * Foto am Kriterium anhängen. Nur eigener offener Kopf. Löscht kein früheres Foto.
+     *
+     * @param array<string, mixed> $fileField
+     * @return array{items: list<array<string, mixed>>}|null
+     */
+    public static function attachStaffAcceptancePhoto(
+        int $contactId,
+        int $jobId,
+        int $itemId,
+        array $fileField
+    ): ?array {
+        if (self::requireStaffAcceptance($contactId, $jobId, true) === null) {
+            return null;
+        }
+
+        OrderJobAcceptanceService::attachPhoto($jobId, $itemId, $fileField, null);
+
+        return self::jobAcceptance($jobId);
+    }
+
+    /**
+     * Kriterium erfüllen. Ohne Foto lehnt der Abnahmedienst ab.
+     *
+     * @param array<string, mixed> $fileField
+     * @return array{items: list<array<string, mixed>>}|null
+     */
+    public static function fulfillStaffAcceptance(
+        int $contactId,
+        int $jobId,
+        int $itemId,
+        array $fileField = []
+    ): ?array {
+        if (self::requireStaffAcceptance($contactId, $jobId, true) === null) {
+            return null;
+        }
+
+        OrderJobAcceptanceService::fulfill($jobId, $itemId, $fileField, null);
+
+        return self::jobAcceptance($jobId);
+    }
+
+    /**
+     * Foto nur am eigenen Kopf. Fremdes Foto oder fremder Kopf: null.
+     * Die Antwort nennt keinen Ablagepfad.
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function staffAcceptancePhoto(int $contactId, int $jobId, int $photoId): ?array
+    {
+        if ($photoId < 1 || self::requireStaffAcceptance($contactId, $jobId, false) === null) {
+            return null;
+        }
+
+        $row = OrderJobAcceptancePhotoStorage::findForJob($jobId, $photoId);
+        if ($row === null) {
+            return null;
+        }
+
+        return [
+            'id' => (int) ($row['id'] ?? 0),
+            'item_id' => (int) ($row['item_id'] ?? 0),
+            'original_name' => (string) ($row['original_name'] ?? ''),
+            'created_at' => (string) ($row['created_at'] ?? ''),
+        ];
+    }
+
+    /**
+     * Sichtbarer eigener Kopf und eingeschaltete Abnahme. Schreiben nur am offenen Stand.
+     *
+     * @return array<string, mixed>|null
+     */
+    private static function requireStaffAcceptance(int $contactId, int $jobId, bool $write): ?array
+    {
+        if ($contactId < 1 || $jobId < 1 || !Database::isConfigured()) {
+            return null;
+        }
+        if (!OrderFulfillmentSettings::isEnabled()) {
+            return null;
+        }
+        if (!self::hasOpenAssignment($contactId, $jobId)) {
+            return null;
+        }
+
+        $job = OrderJobRepository::findById($jobId);
+        if ($job === null || (int) ($job['id'] ?? 0) < 1) {
+            return null;
+        }
+        if (!OrderJobAcceptanceService::moduleOn()) {
+            throw new InvalidArgumentException('Die Abnahme ist ausgeschaltet.');
+        }
+        if ($write && self::staffJobIsClosed($job)) {
+            throw new InvalidArgumentException('An diesem Auftrag kann die Abnahme nicht mehr geändert werden.');
+        }
+
+        return $job;
+    }
+
+    /**
+     * @param array<string, mixed> $job
+     */
+    private static function staffJobIsClosed(array $job): bool
+    {
+        $status = strtolower(trim((string) ($job['fulfillment_status'] ?? '')));
+        if ($status === '') {
+            return false;
+        }
+        foreach (OrderJobService::statusCatalog() as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            if (strtolower(trim((string) ($row['key'] ?? ''))) !== $status) {
+                continue;
+            }
+            $role = (string) ($row['role'] ?? '');
+
+            return $role === OrderFulfillmentSettings::ROLE_CLOSE
+                || $role === OrderFulfillmentSettings::ROLE_CANCEL;
+        }
+
+        return $status === 'closed' || $status === 'cancelled';
+    }
+
+    private static function acceptanceItemId(): int
+    {
+        $raw = $_POST['item_id'] ?? $_POST['acceptance_item_id'] ?? null;
+        if ($raw === null || $raw === '') {
+            $body = MobileApi::jsonBody();
+            $raw = $body['item_id'] ?? $body['acceptance_item_id'] ?? 0;
+        }
+
+        return (int) $raw;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function acceptanceUploadField(): array
+    {
+        if (isset($_FILES['acceptance_photo']) && is_array($_FILES['acceptance_photo'])) {
+            return $_FILES['acceptance_photo'];
+        }
+        if (isset($_FILES['file']) && is_array($_FILES['file'])) {
+            return $_FILES['file'];
+        }
+
+        return [];
+    }
+
     private static function hasOpenAssignment(int $contactId, int $jobId): bool
     {
         try {
@@ -1132,10 +1354,11 @@ final class MobileStaffApi
             return $empty;
         }
 
-        $photoCounts = self::jobAcceptancePhotoCounts(array_map(
+        $itemIds = array_map(
             static fn (array $row): int => (int) ($row['id'] ?? 0),
             array_values(array_filter($rows, 'is_array'))
-        ));
+        );
+        $photosByItem = self::jobAcceptancePhotos($itemIds);
 
         $items = [];
         foreach ($rows as $row) {
@@ -1143,12 +1366,14 @@ final class MobileStaffApi
                 continue;
             }
             $itemId = (int) ($row['id'] ?? 0);
+            $photos = $photosByItem[$itemId] ?? [];
             $items[] = [
                 'id' => $itemId,
                 'label' => (string) ($row['label'] ?? ''),
                 'is_required' => (int) ($row['is_required'] ?? 0) === 1,
                 'is_fulfilled' => (int) ($row['is_fulfilled'] ?? 0) === 1,
-                'photo_count' => $photoCounts[$itemId] ?? 0,
+                'photo_count' => count($photos),
+                'photos' => $photos,
             ];
         }
 
@@ -1156,10 +1381,12 @@ final class MobileStaffApi
     }
 
     /**
+     * Fotos ohne Ablagepfad. Der Pfad bleibt auf dem Server.
+     *
      * @param list<int> $itemIds
-     * @return array<int, int>
+     * @return array<int, list<array{id: int, original_name: string, created_at: string}>>
      */
-    private static function jobAcceptancePhotoCounts(array $itemIds): array
+    private static function jobAcceptancePhotos(array $itemIds): array
     {
         $ids = [];
         foreach ($itemIds as $itemId) {
@@ -1176,10 +1403,10 @@ final class MobileStaffApi
         try {
             $placeholders = implode(',', array_fill(0, count($ids), '?'));
             $stmt = Database::pdo()->prepare(
-                "SELECT item_id, COUNT(*) AS photo_count
+                "SELECT id, item_id, original_name, created_at
                  FROM dg_order_job_acceptance_photos
                  WHERE item_id IN ({$placeholders})
-                 GROUP BY item_id"
+                 ORDER BY id ASC"
             );
             $stmt->execute($ids);
             $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -1192,7 +1419,15 @@ final class MobileStaffApi
             if (!is_array($row)) {
                 continue;
             }
-            $out[(int) ($row['item_id'] ?? 0)] = (int) ($row['photo_count'] ?? 0);
+            $itemId = (int) ($row['item_id'] ?? 0);
+            if ($itemId < 1) {
+                continue;
+            }
+            $out[$itemId][] = [
+                'id' => (int) ($row['id'] ?? 0),
+                'original_name' => (string) ($row['original_name'] ?? ''),
+                'created_at' => (string) ($row['created_at'] ?? ''),
+            ];
         }
 
         return $out;
