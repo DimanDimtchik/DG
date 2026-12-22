@@ -87,7 +87,6 @@ assertMaa3a(str_contains($api, 'OrderJobService::appendStaffNote'), 'POST schrei
 assertMaa3a(str_contains($api, "MobileApi::fail(404, 'Auftrag nicht gefunden.'"), 'fremder Kopf antwortet mit 404');
 assertMaa3a(!preg_match('/DELETE\s+FROM\s+dg_order_job_events/i', $api), 'App löscht keine Bemerkung');
 assertMaa3a(!str_contains($api, 'changeStatus'), 'noch kein Standwechsel');
-assertMaa3a(!str_contains($api, 'ensureCurrentPassage'), 'noch keine Abnahme');
 assertMaa3a(!preg_match('/ganz-om|iqstrom|kontur-cosmetics|ganz-soft/i', $api), 'Staff-API ohne Tenant-Hardcode');
 
 $service = (string) file_get_contents($root . '/src/Order/OrderJobService.php');
@@ -110,7 +109,7 @@ assertMaa3a(trim((string) ($en['crm.orders.bemerkung'] ?? '')) !== '' && ($en['c
 
 $plan = (string) file_get_contents($root . '/docs/MITARBEITER-APP-AUFTRAG-REST-PLAN.md');
 assertMaa3a(preg_match('/\|\s*MAA3a\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt MAA3a ab');
-assertMaa3a(str_contains($plan, 'Nächste Mini-ID: **MAA3b**'), 'Plan nennt MAA3b als nächsten Schritt');
+assertMaa3a(preg_match('/\|\s*MAA3b\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt die Abnahme der Staff-API ab');
 
 $app = (string) file_get_contents($root . '/apps/mitarbeiter/lib/jobs_tab.dart');
 assertMaa3a(!str_contains($app, '.post('), 'App schreibt die Bemerkung in diesem Schritt noch nicht');

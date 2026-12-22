@@ -81,16 +81,19 @@ assertMaa2a(str_contains($api, 'ctype_digit($sub)'), 'Akte nimmt die Auftragsken
 assertMaa2a(str_contains($api, "REQUEST_METHOD'] ?? '') === 'GET'"), 'Akte ist ein GET');
 assertMaa2a(str_contains($api, "MobileApi::fail(404, 'Auftrag nicht gefunden.'"), 'fremder oder gelöster Kopf antwortet mit 404');
 assertMaa2a(str_contains($api, 'released_at IS NULL'), 'nur offene Zuweisung');
-assertMaa2a(!str_contains($api, 'ensureCurrentPassage'), 'Akte legt keinen Abnahmedurchgang an');
-assertMaa2a(!str_contains($api, 'fileForJob'), 'Akte nutzt nicht den schreibenden Abnahmeaufruf');
 assertMaa2a(!str_contains($api, 'location_hint'), 'noch kein Fundhinweis');
 assertMaa2a(!str_contains($api, 'Fundort'), 'Akte nennt noch keinen Fundort');
 assertMaa2a(!preg_match('/ganz-om|iqstrom|kontur-cosmetics|ganz-soft/i', $api), 'Staff-API ohne Tenant-Hardcode');
 assertMaa2a(str_contains($api, 'function jobFilePayload('), 'Lesen der Akte bleibt ein eigener Aufruf');
 
 $fileStart = strpos($api, 'function jobFilePayload(');
-$fileSlice = $fileStart === false ? '' : substr($api, $fileStart);
+$fileEnd = strpos($api, 'function jobAcceptancePayload(');
+$fileSlice = $fileStart === false
+    ? ''
+    : substr($api, $fileStart, $fileEnd === false ? null : $fileEnd - $fileStart);
 assertMaa2a($fileSlice !== '', 'Aktenantwort ist vorhanden');
+assertMaa2a(!str_contains($fileSlice, 'ensureCurrentPassage'), 'Akte legt keinen Abnahmedurchgang an');
+assertMaa2a(!str_contains($fileSlice, 'fileForJob'), 'Akte nutzt nicht den schreibenden Abnahmeaufruf');
 assertMaa2a(!preg_match('/\b(unit_price|gross_amount|labor_rate|signed_net)\b/', $fileSlice), 'Akte liest keine Betragsspalten');
 assertMaa2a(!str_contains($fileSlice, "'chain'"), 'Akte liefert keine Belegkette');
 assertMaa2a(!str_contains($fileSlice, 'stored_path'), 'Akte gibt keinen Fotopfad weiter');
