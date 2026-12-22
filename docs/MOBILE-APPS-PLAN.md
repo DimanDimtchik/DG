@@ -4,7 +4,7 @@
 > Kein Deploy außer „deploy“. Flutter erst nach **M0c**. Kalender (M1) und Mitarbeiter (M2) nicht mischen.
 
 Stand: **2026-12-04** — M0 API + M1/M2 Backend + Flutter · **M1e** Umbuchen · **M1d** Push-Fundament · Rest MA0–MA6 ✅ (Serie abgeschlossen) · MA-Vertiefung: [`MOBILE-MA-FLUTTER-REST-PLAN.md`](MOBILE-MA-FLUTTER-REST-PLAN.md) (**MF0–MF7 ✅** · MF6d Mensch / Play Console) · Tokenarm: [`MOBILE-APPS-REST-PLAN.md`](MOBILE-APPS-REST-PLAN.md).  
-Nächste App-Serie: [`MITARBEITER-APP-AUFTRAG-REST-PLAN.md`](MITARBEITER-APP-AUFTRAG-REST-PLAN.md) (**MAA0 ✅** Plan, **MAA1a ✅**, **MAA1b ✅**, weiter **MAA1c**). Auftrag, Inventar und Sprache. Android und iOS.
+Nächste App-Serie: [`MITARBEITER-APP-AUFTRAG-REST-PLAN.md`](MITARBEITER-APP-AUFTRAG-REST-PLAN.md) (**MAA0 ✅** Plan, **MAA1a ✅**, **MAA1b ✅**, **MAA1c ✅**, weiter **MAA2a**). Auftrag, Inventar und Sprache. Android und iOS.
 
 ---
 
