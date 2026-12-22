@@ -81,8 +81,9 @@ String? apiCodeMessage(String code) {
 bool apiIsBookingDisabled(Object? source) {
   if (apiCodeOf(source) == 'booking_disabled') return true;
   final msg = apiUserMessage(source).toLowerCase();
-  return msg.contains('online-terminbuchung') &&
-      (msg.contains('ausgeschaltet') || msg.contains('deaktiviert'));
+  return (msg.contains('online-terminbuchung') &&
+          (msg.contains('ausgeschaltet') || msg.contains('deaktiviert'))) ||
+      (msg.contains('online appointment booking') && msg.contains('switched off'));
 }
 
 /// Slot weg / Konflikt (Code oder bekannte Server-Meldung).
@@ -91,21 +92,27 @@ bool apiIsSlotUnavailable(Object? source) {
   final msg = apiUserMessage(source).toLowerCase();
   return msg.contains('nicht verfügbar') ||
       msg.contains('nicht mehr frei') ||
-      msg.contains('bereits belegt');
+      msg.contains('bereits belegt') ||
+      msg.contains('no longer free') ||
+      msg.contains('already taken');
 }
 
 /// Sitzung abgelaufen (401 / unauthorized).
 bool apiIsSessionExpired(Object? source) {
   if (apiCodeOf(source) == 'unauthorized') return true;
   final msg = (source is Map ? '${source['error'] ?? ''}' : '').toLowerCase();
-  return msg.contains('token ungültig') || msg.contains('token abgelaufen');
+  return msg.contains('token ungültig') ||
+      msg.contains('token abgelaufen') ||
+      msg.contains('token is invalid') ||
+      msg.contains('token has expired') ||
+      msg.contains('token is invalid or expired');
 }
 
 /// Rate-Limit (429 / rate_limited) — Auth oder API.
 bool apiIsRateLimited(Object? source) {
   if (apiCodeOf(source) == 'rate_limited') return true;
   final msg = apiUserMessage(source).toLowerCase();
-  return msg.contains('zu viele versuche');
+  return msg.contains('zu viele versuche') || msg.contains('too many attempts');
 }
 
 /// Login / geschützte Screens: Rate-Limit und abgelaufene Sitzung immer klar.

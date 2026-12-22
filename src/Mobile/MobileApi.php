@@ -9,6 +9,7 @@ final class MobileApi
     {
         header('Content-Type: application/json; charset=utf-8');
         header('Cache-Control: no-store');
+        MobileApiLocale::bootFromRequest();
 
         if (!Database::isConfigured()) {
             self::fail(503, 'Datenbank nicht konfiguriert.', 'db_unavailable');
@@ -49,7 +50,7 @@ final class MobileApi
      */
     public static function ok(array $data = []): void
     {
-        echo json_encode(['ok' => true, 'data' => $data], JSON_UNESCAPED_UNICODE);
+        echo json_encode(['ok' => true, 'data' => MobileApiLocale::localizeData($data)], JSON_UNESCAPED_UNICODE);
         exit;
     }
 
@@ -59,7 +60,7 @@ final class MobileApi
         http_response_code($http);
         echo json_encode([
             'ok' => false,
-            'error' => $error,
+            'error' => MobileApiLocale::message($error),
             'code' => $code,
         ], JSON_UNESCAPED_UNICODE);
         exit;

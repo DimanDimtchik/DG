@@ -420,6 +420,7 @@ spl_autoload_register(static function (string $class): void {
         'MobileAuthService' => '/src/Mobile/MobileAuthService.php',
         'MobileAppDownloadService' => '/src/Mobile/MobileAppDownloadService.php',
         'MobileApi' => '/src/Mobile/MobileApi.php',
+        'MobileApiLocale' => '/src/Mobile/MobileApiLocale.php',
         'MobileAuthApi' => '/src/Mobile/MobileAuthApi.php',
         'MobileCustomerApi' => '/src/Mobile/MobileCustomerApi.php',
         'MobilePushSettings' => '/src/Mobile/MobilePushSettings.php',

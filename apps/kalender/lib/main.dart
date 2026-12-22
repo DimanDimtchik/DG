@@ -300,6 +300,7 @@ class ApiClient {
       _u(path),
       headers: {
         'Content-Type': 'application/json',
+        'X-App-Language': AppCopy.language,
         if (token != null) 'Authorization': 'Bearer $token',
       },
       body: jsonEncode(body),
@@ -310,7 +311,10 @@ class ApiClient {
   Future<Map<String, dynamic>> get(String path, [Map<String, String>? q]) async {
     final res = await http.get(
       _u(path, q),
-      headers: {if (token != null) 'Authorization': 'Bearer $token'},
+      headers: {
+        'X-App-Language': AppCopy.language,
+        if (token != null) 'Authorization': 'Bearer $token',
+      },
     );
     return jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
   }
