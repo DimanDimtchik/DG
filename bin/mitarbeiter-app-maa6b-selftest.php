@@ -27,7 +27,7 @@ $testPath = $root . '/apps/mitarbeiter/test/maa6b_language_test.dart';
 assertMaa6b(is_file($dePath) && is_file($enPath), 'beide Kataloge sind vorhanden');
 assertMaa6b(is_file($testPath), 'Flutter-Test für die englische App ist vorhanden');
 assertMaa6b(preg_match('/\|\s*MAA6b\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt MAA6b ab');
-assertMaa6b(str_contains($plan, 'Nächste Mini-ID: **MAA6c**'), 'Plan nennt MAA6c als nächsten Schritt');
+assertMaa6b(preg_match('/\|\s*MAA6c\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt die Kalender-App-Sprache ab');
 
 $de = json_decode((string) file_get_contents($dePath), true);
 $en = json_decode((string) file_get_contents($enPath), true);

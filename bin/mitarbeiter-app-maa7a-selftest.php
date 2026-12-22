@@ -33,7 +33,7 @@ assertMaa7a(is_file($pbxPath), 'Xcode-Projekt ist vorhanden');
 assertMaa7a(is_file($ios . '/Runner/AppDelegate.swift'), 'iOS-AppDelegate ist vorhanden');
 assertMaa7a(!is_dir($root . '/apps/kalender/ios'), 'Kalender-App bleibt ohne iOS-Ordner');
 assertMaa7a(preg_match('/\|\s*MAA7a\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt MAA7a ab');
-assertMaa7a(str_contains($plan, 'Nächste Mini-ID: **MAA7b**'), 'Plan nennt MAA7b als nächsten Schritt');
+assertMaa7a(preg_match('/\|\s*MAA7b\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt die Android-Kamera ab');
 
 $plist = (string) file_get_contents($plistPath);
 $pbx = (string) file_get_contents($pbxPath);

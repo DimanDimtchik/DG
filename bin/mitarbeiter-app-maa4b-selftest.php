@@ -69,7 +69,7 @@ function assertMaa4b(bool $ok, string $msg): void
 
 $plan = (string) file_get_contents($root . '/docs/MITARBEITER-APP-AUFTRAG-REST-PLAN.md');
 assertMaa4b(preg_match('/\|\s*MAA4b\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt MAA4b ab');
-assertMaa4b(str_contains($plan, 'Nächste Mini-ID: **MAA4c**'), 'Plan nennt MAA4c als nächsten Schritt');
+assertMaa4b(preg_match('/\|\s*MAA4c\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt den Fundort ab');
 assertMaa4b(is_file($root . '/database/migrations/196_team_asset_location.sql'), 'Schema Halter und Ort ist vorhanden');
 
 $teamSrc = (string) file_get_contents($root . '/src/Hr/TeamRepository.php');

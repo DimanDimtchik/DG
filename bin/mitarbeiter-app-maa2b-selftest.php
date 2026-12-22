@@ -30,15 +30,16 @@ assertMaa2b(preg_match('/\|\s*MAA3a\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt di
 
 assertMaa2b(str_contains($shell, "import 'jobs_tab.dart'"), 'Shell bindet den Auftragsbereich ein');
 assertMaa2b(str_contains($shell, 'JobsTab('), 'Shell zeigt die Auftragsliste');
-assertMaa2b(str_contains($shell, "label: 'Aufträge'"), 'Shell nennt den Bereich Aufträge');
+assertMaa2b(str_contains($shell, "appText(context, 'nav.jobs')"), 'Shell nennt den Bereich Aufträge');
 
 $jobs = (string) file_get_contents($jobsPath);
+$deCatalog = (string) file_get_contents($root . '/apps/mitarbeiter/assets/locales/de.json');
 assertMaa2b(str_contains($jobs, "/api/mobile/staff/jobs'"), 'Liste liest die eigenen Aufträge');
 assertMaa2b(str_contains($jobs, '/api/mobile/staff/jobs/${widget.jobId}'), 'Akte liest den gewählten Auftrag');
-assertMaa2b(str_contains($jobs, 'Keine offenen Aufträge.'), 'Leere Liste hat einen kurzen Satz');
+assertMaa2b(str_contains($jobs, "appText(context, 'jobs.none')") && str_contains($deCatalog, 'Keine offenen Aufträge.'), 'Leere Liste hat einen kurzen Satz');
 assertMaa2b(str_contains($jobs, 'JobFilePage'), 'Tipp öffnet die Akte');
 assertMaa2b(str_contains($jobs, 'formatDeDate'), 'Frist erscheint als TT.MM.JJJJ');
-assertMaa2b(str_contains($jobs, 'Positionen'), 'Akte zeigt die Positionen');
+assertMaa2b(str_contains($jobs, "appText(context, 'jobs.positions')") && str_contains($deCatalog, '"jobs.positions": "Positionen"'), 'Akte zeigt die Positionen');
 assertMaa2b(!preg_match('/\b(amount|price|margin|labor_rate|unit_price|EUR|€)\b/u', $jobs), 'App-Maske nennt keine Beträge');
 assertMaa2b(preg_match('/\|\s*MAA3d\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt die Ausführung in der App ab');
 assertMaa2b(preg_match('/\|\s*MAA5c\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt das Inventar in der App ab');
