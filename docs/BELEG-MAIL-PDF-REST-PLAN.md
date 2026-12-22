@@ -42,7 +42,7 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 | RM0 | Plan und Befund festhalten | [x] |
 | RM1 | Beleglogo in Mail und PDF | [x] |
 | RM2 | Positionen und Summen in der Belegmail als Tabelle | [x] |
-| RM3 | PDF für Dompdf: Logo, Spalten, Beträge, eine Seite | [x] |
+| RM3 | PDF für Dompdf: Logo, Spalten, Beträge, ohne Leerseiten | [x] |
 | RM4 | Zahlungsblock und GiroCode auf der Rechnung | [ ] |
 | RM5 | `.ics` an Terminbestätigung, Absage und interne Buchungsmail | [ ] |
 | RM6 | Selftests und erneuter Versand auf Dev | [ ] |
@@ -67,7 +67,7 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 
 - Kein Bildschirm-A4, keine Faltmarken, keine Leerseiten.
 - Logo eingebettet. Rechte Firmenspalte, Spalte Brutto und Summenbeträge vollständig.
-- Fertig, wenn Rechnung und Lieferschein als einseitige, vollständige PDFs entstehen.
+- Fertig, wenn Rechnung und Lieferschein als vollständige PDFs entstehen. Kurze Belege bleiben eine Seite. Viele Positionen dürfen mehrere Seiten füllen, ohne leere Folgeseite.
 - Selftest: `php bin/beleg-mail-pdf-rm3-selftest.php`
 
 ### RM4 — Bank und GiroCode
@@ -90,7 +90,7 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 Nach dem Hochladen erneut senden: Rechnung, Lieferschein, Buchung.
 
 1. Rechnungsmail: Logo, Positionstabelle, und bei gespeicherter IBAN Bank plus QR.
-2. PDF-Anhang: Logo, alle Spalten, alle Beträge, eine Seite.
+2. PDF-Anhang: Logo, alle Spalten, alle Beträge, ohne Leerseiten. Viele Positionen dürfen mehrere Seiten füllen.
 3. Buchungsmail: `.ics` öffnet den Termin.
 4. Ohne IBAN: Rechnung ohne Zahlungsblock und ohne QR.
 

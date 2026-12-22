@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * RM3 — PDF für Dompdf: Logo, Spalten, Beträge, eine Seite.
+ * RM3 — PDF für Dompdf: Logo, Spalten, Beträge, ohne Leerseiten.
  *
  * Usage: php bin/beleg-mail-pdf-rm3-selftest.php
  */
@@ -220,7 +220,8 @@ $viewSrc = (string) file_get_contents(DG_ROOT . '/views/print/voucher-document.p
 
 ok(preg_match('/\|\s*RM1\s*\|\s*Beleglogo in Mail und PDF\s*\|\s*\[x\]/u', $plan) === 1, 'Plan lässt RM1 abgehakt');
 ok(preg_match('/\|\s*RM2\s*\|\s*Positionen und Summen in der Belegmail als Tabelle\s*\|\s*\[x\]/u', $plan) === 1, 'Plan lässt RM2 abgehakt');
-ok(preg_match('/\|\s*RM3\s*\|\s*PDF für Dompdf: Logo, Spalten, Beträge, eine Seite\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt RM3 ab');
+ok(preg_match('/\|\s*RM3\s*\|\s*PDF für Dompdf: Logo, Spalten, Beträge, ohne Leerseiten\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt RM3 ab');
+ok(str_contains($plan, 'Viele Positionen dürfen mehrere Seiten füllen'), 'Plan erlaubt mehrere Seiten bei vielen Positionen');
 ok(str_contains($todos, '**RM3 ✅**'), 'TODOS nennt RM3 als erledigt');
 ok(str_contains($todos, 'RM4'), 'TODOS zeigt als Nächstes RM4');
 ok(str_contains($printSrc, "'for_pdf' => true"), 'Anhang-HTML fordert die PDF-Hülle');
@@ -290,7 +291,7 @@ foreach (
 
     $rendered = rm3_render_pdf($html);
     $pdf = $rendered['pdf'];
-    ok(rm3_page_count($pdf) === 1, $label . '-PDF hat genau eine Seite');
+    ok(rm3_page_count($pdf) === 1, $label . '-PDF mit wenigen Positionen bleibt eine Seite ohne Leerseite');
     ok($rendered['margin_pt'] >= 36.0, $label . '-PDF hält den Seitenrand von 14 mm ein');
     ok(str_contains($pdf, '/Subtype /Image') || str_contains($pdf, '/Subtype/Image'), $label . '-PDF bettet das Logo ein');
     ok(!str_contains($pdf, 'Firmenlogo'), $label . '-PDF zeigt den Alternativtext nicht als Ersatz');
@@ -309,6 +310,50 @@ foreach (
     ok(str_contains($text, '178,50'), $label . '-PDF zeigt den Gesamtbetrag');
     ok(str_contains($text, 'Beratung vor Ort'), $label . '-PDF zeigt die Positionsbezeichnung');
     ok(!str_contains($text, 'DG CRM'), $label . '-PDF trägt keinen abgerutschten Bildschirmfuß');
+}
+
+$manyItems = [];
+for ($i = 1; $i <= 36; $i++) {
+    $manyItems[] = [
+        'title' => 'Position ' . $i . ' Montage und Material',
+        'quantity' => '1',
+        'unit' => 'Stück',
+        'unit_price_gross' => '11.90',
+        'tax_rate' => 19,
+        'gross_amount' => '11.90',
+    ];
+}
+foreach (
+    [
+        'Rechnung' => VoucherDocumentKind::INVOICE,
+        'Lieferschein' => VoucherDocumentKind::DELIVERY_NOTE,
+    ] as $label => $kind
+) {
+    $many = rm3_context($kind, [
+        'logoUrl' => $logoReal,
+        'logoAlt' => 'Firmenlogo',
+        'items' => $manyItems,
+        'voucher' => array_merge(rm3_context($kind)['voucher'], [
+            'gross_amount' => '428.40',
+        ]),
+        'totalsBreakdown' => [
+            'net' => 360.0,
+            'tax' => 68.4,
+            'gross' => 428.4,
+            'by_rate' => [['rate' => 19, 'net' => 360.0, 'tax' => 68.4, 'gross' => 428.4]],
+        ],
+    ]);
+    $manyHtml = rm3_pdf_html($many, (string) $many['pageTitle']);
+    $manyRendered = rm3_render_pdf($manyHtml);
+    $manyPdf = $manyRendered['pdf'];
+    $manyPages = rm3_page_count($manyPdf);
+    ok($manyPages >= 2, $label . '-PDF mit vielen Positionen darf mehrere Seiten haben');
+    ok($manyPages <= 3, $label . '-PDF mit vielen Positionen erzeugt keine Leerseite');
+    $manyText = rm3_pdf_text($manyPdf);
+    ok(str_contains($manyText, 'Position 1 '), $label . '-PDF mit vielen Positionen zeigt die erste Position');
+    ok(str_contains($manyText, 'Position 36 '), $label . '-PDF mit vielen Positionen zeigt die letzte Position');
+    ok(str_contains($manyText, '428,40'), $label . '-PDF mit vielen Positionen zeigt den Gesamtbetrag');
+    ok(str_contains($manyText, 'BRUTTO') || str_contains($manyText, 'Brutto'), $label . '-PDF mit vielen Positionen behält die Spalte Brutto');
 }
 
 @unlink($pngPath);
