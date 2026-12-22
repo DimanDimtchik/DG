@@ -30,6 +30,8 @@ flutter:
   uses-material-design: true
   assets:
     - assets/branding/app_icon.png
+    - assets/locales/de.json
+    - assets/locales/en.json
 
 flutter_launcher_icons:
   android: true

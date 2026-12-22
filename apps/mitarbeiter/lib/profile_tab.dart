@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'api_client.dart';
 import 'format_de.dart';
+import 'language_choice.dart';
 import 'signature_page.dart';
 
 String signatureCtaLabel({required bool hasActive}) =>
@@ -282,6 +283,13 @@ class _ProfileTabState extends State<ProfileTab> {
               'Kennung: ${c['login']}',
               style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
+          const SizedBox(height: 12),
+          const Card(
+            child: Padding(
+              padding: EdgeInsets.all(14),
+              child: LanguageChoice(),
+            ),
+          ),
           const SizedBox(height: 12),
           _signatureStatusCard(theme),
           const SizedBox(height: 12),
