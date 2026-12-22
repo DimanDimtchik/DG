@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md).  
 > **Nicht** diese Serie: DATEV/EXTF · ELSTER-XML · Mobile-App · Cloud-Übersetzer · freie Notizen und Mailtexte automatisch übersetzen.
 
-Stand: **2026-12-22** — **ML0 ✅** · **ML1 ✅** · **ML2 ✅** · **ML3 ✅** · **ML4 ✅** · **ML5 ✅** (`lang` und `translate="no"`). **ML6 ✅** übrige Masken und Skripte auf Kataloge. Nächste Session: ML7. Datumshelfer DF2 und Serie DF0–DF7 stehen.
+Stand: **2026-12-22** — **ML0 ✅** · **ML1 ✅** · **ML2 ✅** · **ML3 ✅** · **ML4 ✅** · **ML5 ✅** (`lang` und `translate="no"`). **ML6 ✅** übrige Masken und Skripte auf Kataloge. **ML7 ✅** Dokumentsprache an Instanz, Kontakt und Beleg. Nächste Session: ML8. Datumshelfer DF2 und Serie DF0–DF7 stehen.
 
 ---
 
@@ -64,7 +64,7 @@ Sichtbar geschützt, auch in anderer Sprache: Name, Betrag, IBAN, Belegnummer, S
 | ML4 | [x] 2026-12-21 Rahmen übersetzen: Menü, Buttons, Login, Profil · Kataloge `de` + `en` |
 | ML5 | [x] 2026-12-21 `lang` und `translate="no"` |
 | ML6 | [x] 2026-12-22 Übrige CRM-Masken und Skripte |
-| ML7 | [ ] Dokumentsprache: Instanz, Kontakt, Beleg |
+| ML7 | [x] 2026-12-22 Dokumentsprache: Instanz, Kontakt, Beleg |
 | ML8 | [ ] Kundenbeleg, PDF und Begleitmail in Dokumentsprache |
 | ML9 | [ ] Guard + Akademie-Hinweis + Closeout |
 
@@ -125,7 +125,7 @@ Poedit Pro und die Seitenübersetzung von Chrome, Edge und Safari gehören nicht
 | Ort | Stand |
 |-----|--------|
 | Oberfläche | Rahmen, Login, Kontoseiten, Kontakte, Dienstleistungen / Auftrag, Warenwirtschaft, Buchhaltungsmasken, Registerkasse, HR / Zeit / Lohn, Kommunikation, Website-Verwaltung, Einstellungen, öffentliche Seiten (Termin, Kiosk, Rekrut, Wartung, Installer), KDV / Import, Kichel und die CRM-Skripte folgen der Oberflächensprache bzw. Cookie/Instanz. |
-| Sprachwahl | Widget in der Leiste, auf der Login-Seite und unter Mein Profil. Speichern mit CSRF, danach Seite neu laden. `dg_contacts` ohne Dokumentsprache |
+| Sprachwahl | Widget in der Leiste, auf der Login-Seite und unter Mein Profil. Speichern mit CSRF, danach Seite neu laden. Dokumentsprache: Instanz unter Belegdarstellung, Vorgabe am Kontakt, Feld am Beleg. Ausgabe sperrt die Sprache |
 | Kataloge CRM | `locales/de/` und `locales/en/`, Rahmen in `frame.json`, Kontakte in `contacts.json`, Auftrag in `orders.json`, Warenwirtschaft in `warehouse.json`, Buchhaltung in `accounting.json`, Registerkasse in `cash.json`, HR / Zeit / Lohn in `hr.json`, Kommunikation in `communication.json`, Website in `website.json`, Einstellungen in `settings.json`, Öffentlich in `public.json`, KDV / Import in `kdv.json`, Kichel in `kichel.json`, Skripte in `scripts.json`. Menü, Login, Profil, Dashboard-Kacheln, die ML6-Masken und die Skripttexte folgen der Oberflächensprache |
 | Profil | `views/modules/profile.php` mit Sprachwahl |
 | Belegdruck | `views/print/voucher-document.php`, feste deutsche Texte in `VoucherDocumentPrintService` |
@@ -478,6 +478,18 @@ Letzter Block der übrigen Masken. Selftest: `php bin/mehrsprachigkeit-ml6-scrip
 | Seiten ohne Rahmenkopf | Installer und Gerätevorschau geben dieselbe Karte aus. Kichel und die öffentliche Terminbuchung bleiben bei ihren eigenen Katalogtexten. |
 | Geschützt | Datum weiter `TT.MM.JJJJ`. Gespeicherte Einheit `Stück`, Website- und Formular-Starttexte, Zahlungsbedingungen am Beleg und die Briefanrede bleiben deutsch. Kichel-Stichwortfragen bleiben deutsch. |
 | Rückfall | Unbekannter Wortlaut bleibt deutsch. Der Schlüssel erscheint nicht. |
+
+## ML7 · Dokumentsprache (2026-12-22)
+
+Instanzstandard, Kontaktvorgabe und Belegfeld. Selftest: `php bin/mehrsprachigkeit-ml7-selftest.php`. Druck, PDF und Begleitmail folgen in ML8. Bis dahin bleibt der Kundenbeleg deutsch.
+
+| Ort | Wirkung |
+|-----|---------|
+| Einstellungen → Belegdarstellung | Instanzstandard Deutsch oder Englisch. Unabhängig von der Oberflächensprache. |
+| Kontakt | Vorgabe Deutsch, Englisch oder Instanzstandard. Die Akte zeigt die Wahl. |
+| Beleg | Feld am Einnahmenbeleg und an der Kundengutschrift. Neu: Kontaktvorgabe, sonst Instanz. Folgebeleg übernimmt den Vorgänger. |
+| Ausgabe | Druck, Mail, Mahnung und Status Versendet schreiben die Sprache fest. Späteres Speichern ändert sie nicht. |
+| Geschützt | Datum weiter `TT.MM.JJJJ`. Freitext am Beleg bleibt unverändert. |
 
 ## Abnahme (Mensch)
 

@@ -264,6 +264,9 @@ final class DunningService
             throw new InvalidArgumentException('Keine E-Mail-Adresse beim Kontakt hinterlegt.');
         }
 
+        DocumentLocale::freezeOnIssue($voucherId);
+        $voucher = VoucherRepository::findById($voucherId) ?? $voucher;
+
         $feeAmount = round((float) ($level['fee_amount'] ?? 0), 2);
         $openBefore = self::openAmount($voucher);
         $tokens = self::buildTokens($voucher, $openBefore, $feeAmount);

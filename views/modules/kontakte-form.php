@@ -210,6 +210,16 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
           </label>
           <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.tax_number', 'Steuernummer')) ?></span><input name="tax_number" value="<?= View::escape($form['tax_number']) ?>" translate="no"></label>
           <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.vat_id', 'USt-IdNr.')) ?></span><input name="vat_id" value="<?= View::escape($form['vat_id']) ?>" translate="no"></label>
+          <label class="dg-field">
+            <span><?= View::escape(UiLocale::text('crm.contacts.field.document_locale', 'Dokumentsprache')) ?></span>
+            <select name="document_locale">
+              <option value=""<?= ($form['document_locale'] ?? '') === '' ? ' selected' : '' ?>><?= View::escape(UiLocale::text('crm.contacts.document_locale.instance', 'Instanzstandard')) ?></option>
+              <?php foreach (DocumentLocale::choices() as $localeCode => $localeLabel) : ?>
+                <option value="<?= View::escape($localeCode) ?>"<?= ($form['document_locale'] ?? '') === $localeCode ? ' selected' : '' ?>><?= View::escape($localeLabel) ?></option>
+              <?php endforeach; ?>
+            </select>
+            <small class="dg-field-hint"><?= View::escape(UiLocale::text('crm.contacts.document_locale.hint', 'Vorgabe für neue Belege dieses Kontakts. Ohne Wahl gilt der Instanzstandard.')) ?></small>
+          </label>
           <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.register', 'Handelsregister')) ?></span><input name="commercial_register" value="<?= View::escape($form['commercial_register'] ?? '') ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.register', 'z. B. Amtsgericht Stuttgart HRA 590261')) ?>"></label>
           <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.weee', 'WEEE-Registrierungsnr.')) ?></span><input name="weee_registration" value="<?= View::escape($form['weee_registration'] ?? '') ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.weee', 'z. B. DE 69804700')) ?>"></label>
         </div>

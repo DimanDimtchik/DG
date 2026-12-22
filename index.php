@@ -2056,6 +2056,28 @@ switch ($path) {
             exit;
         }
 
+        // POST: Einstellungen Dokumentsprache
+        if (
+            $page === 'einstellungen'
+            && $_SERVER['REQUEST_METHOD'] === 'POST'
+            && RoleResolver::isAdmin($user)
+            && isset($_POST['document_locale_save'])
+        ) {
+            $redirect = SettingsRegistry::tabUrl('belegdarstellung');
+            if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                Flash::set('error', SettingsUiText::message('Ungültiges Formular (CSRF).'));
+            } else {
+                try {
+                    DocumentLocale::saveInstance($_POST);
+                    Flash::set('success', SettingsUiText::message('Dokumentsprache gespeichert.'));
+                } catch (Throwable $e) {
+                    Flash::set('error', SettingsUiText::message($e->getMessage()));
+                }
+            }
+            header('Location: ' . $redirect, true, 302);
+            exit;
+        }
+
         // POST: Einstellungen Belegdarstellung (Kette)
         if (
             $page === 'einstellungen'
@@ -11368,6 +11390,9 @@ switch ($path) {
                 }
                 $form['contact_id'] = (string) $prefillContactId;
                 $form['contact_label'] = $label;
+                if (trim((string) ($form['document_locale'] ?? '')) === '') {
+                    $form['document_locale'] = DocumentLocale::forContact($prefillContact->documentLocale);
+                }
                 $supplierName = trim((string) ($form['supplier_name'] ?? ''));
                 $getLabel = trim((string) ($_GET['contact_label'] ?? ''));
                 if ($supplierName === '' || ($getLabel !== '' && strcasecmp($supplierName, $getLabel) === 0)) {
@@ -11463,6 +11488,7 @@ switch ($path) {
                 $voucher = VoucherDocumentStatus::markOfferExpiredIfDue($voucher);
                 if (trim((string) ($_GET['download'] ?? '')) === 'print') {
                     try {
+                        DocumentLocale::freezeOnIssue($voucherId);
                         VoucherDocumentRevisionService::markSentOnPrint($voucherId, $user->id);
                         $voucher = VoucherRepository::findById($voucherId) ?? $voucher;
                         $showChainInternal = trim((string) ($_GET['show_chain'] ?? '')) === '1';

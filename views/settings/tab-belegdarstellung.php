@@ -14,7 +14,27 @@ $kindLabels = [
     VoucherDocumentKind::INVOICE => 'Rechnung',
     VoucherDocumentKind::FINAL_INVOICE => 'Schlussrechnung',
 ];
+$documentLocale = DocumentLocale::instance();
 ?>
+<form class="dg-form" method="post" action="<?= View::escape(SettingsRegistry::tabUrl('belegdarstellung')) ?>">
+  <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+  <input type="hidden" name="document_locale_save" value="1">
+  <section class="dg-form-section">
+    <h3 class="dg-subsection-title"><?= SettingsUiText::e('Dokumentsprache') ?></h3>
+    <p class="dg-field-hint"><?= SettingsUiText::e('Standard für neue Kundenbelege. Unabhängig von der Oberflächensprache. Bereits ausgegebene Belege behalten ihre Sprache.') ?></p>
+    <label class="dg-field">
+      <span><?= SettingsUiText::e('Dokumentsprache') ?></span>
+      <select name="document_locale"<?= !$dbConnected ? ' disabled' : '' ?>>
+        <?php foreach (DocumentLocale::choices() as $localeCode => $localeLabel) : ?>
+          <option value="<?= View::escape($localeCode) ?>"<?= $documentLocale === $localeCode ? ' selected' : '' ?>><?= View::escape($localeLabel) ?></option>
+        <?php endforeach; ?>
+      </select>
+    </label>
+  </section>
+  <div class="dg-form-actions">
+    <button type="submit" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= SettingsUiText::e('Dokumentsprache speichern') ?></button>
+  </div>
+</form>
 <form class="dg-form" method="post" action="<?= View::escape(SettingsRegistry::tabUrl('belegdarstellung')) ?>">
   <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
 

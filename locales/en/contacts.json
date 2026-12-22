@@ -893,5 +893,8 @@
     "crm.contacts.wage_unit": "Unit",
     "crm.contacts.wage_valid": "Valid",
     "crm.contacts.word": "Contact",
-    "crm.contacts.yes": "Yes"
+    "crm.contacts.yes": "Yes",
+    "crm.contacts.field.document_locale": "Document language",
+    "crm.contacts.document_locale.instance": "Instance default",
+    "crm.contacts.document_locale.hint": "Default for new documents of this contact. Without a choice, the instance default applies."
 }

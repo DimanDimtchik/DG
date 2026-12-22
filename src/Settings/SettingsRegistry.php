@@ -433,6 +433,9 @@ final class SettingsRegistry
             if (isset($_POST['company_save'])) {
                 return 'firmendaten';
             }
+            if (isset($_POST['document_locale_save']) || isset($_POST['document_presentation_save'])) {
+                return 'belegdarstellung';
+            }
             if (isset($_POST['chart_of_accounts_save'])) {
                 return 'chart-of-accounts';
             }

@@ -382,10 +382,10 @@ final class VoucherRepository
 
         $stmt = Database::pdo()->prepare(
             'INSERT INTO dg_vouchers (
-                voucher_type, document_kind, document_status, is_draft, voucher_date, contact_id, supplier_name, invoice_number, description,
+                voucher_type, document_kind, document_status, document_locale, is_draft, voucher_date, contact_id, supplier_name, invoice_number, description,
                 gross_amount, net_amount, tax_amount, tax_rate, tax_key, account_number, payment_status, notes, created_by
             ) VALUES (
-                :voucher_type, :document_kind, :document_status, 1, :voucher_date, :contact_id, :supplier_name, :invoice_number, :description,
+                :voucher_type, :document_kind, :document_status, :document_locale, 1, :voucher_date, :contact_id, :supplier_name, :invoice_number, :description,
                 :gross_amount, :net_amount, :tax_amount, :tax_rate, \'\', :account_number, :payment_status, :notes, :created_by
             )'
         );
@@ -393,6 +393,7 @@ final class VoucherRepository
             'voucher_type' => $voucherType,
             'document_kind' => $documentKind,
             'document_status' => $documentStatus,
+            'document_locale' => DocumentLocale::forSave($data, null, $contactId > 0 ? $contactId : null, 0),
             'voucher_date' => $voucherDate,
             'contact_id' => $contactId > 0 ? $contactId : null,
             'supplier_name' => mb_substr($supplierName, 0, 191),
@@ -1106,6 +1107,12 @@ final class VoucherRepository
             'document_legal_clauses' => VoucherDocumentLegalClause::encodeSelection($documentLegalClauses),
             'payment_due_date' => $paymentDueDate !== '' ? $paymentDueDate : null,
             'payment_term_tiers' => PaymentTermsService::encodeTiers($paymentTermTiers),
+            'document_locale' => DocumentLocale::forSave(
+                $data,
+                $id ? self::findById((int) $id) : null,
+                $contactId,
+                $parentVoucherId
+            ),
         ];
 
         if ($contactId !== null) {
@@ -1151,7 +1158,8 @@ final class VoucherRepository
                     document_footer_text = :document_footer_text,
                     document_legal_clauses = :document_legal_clauses,
                     payment_due_date = :payment_due_date,
-                    payment_term_tiers = :payment_term_tiers
+                    payment_term_tiers = :payment_term_tiers,
+                    document_locale = :document_locale
                  WHERE id = :id'
             );
             $fields['id'] = $id;
@@ -1175,14 +1183,14 @@ final class VoucherRepository
                 gross_amount, discount_percent, discount_amount, gift_redeemed_amount, paid_amount, paid_at,
                 net_amount, tax_amount, tax_rate, tax_key, reverse_charge_type, ustva_snapshot,
                 account_number, payment_status, notes, document_intro_text, document_footer_text, document_legal_clauses,
-                payment_due_date, payment_term_tiers, created_by
+                payment_due_date, payment_term_tiers, document_locale, created_by
             ) VALUES (
                 :voucher_type, :document_kind, :document_status, :parent_voucher_id, :voucher_date, :delivery_date, :arap_enabled, :arap_current_year_percent, :arap_next_year_percent,
                 :contact_id, :supplier_name, :invoice_number, :description,
                 :gross_amount, :discount_percent, :discount_amount, :gift_redeemed_amount, :paid_amount, :paid_at,
                 :net_amount, :tax_amount, :tax_rate, :tax_key, :reverse_charge_type, :ustva_snapshot,
                 :account_number, :payment_status, :notes, :document_intro_text, :document_footer_text, :document_legal_clauses,
-                :payment_due_date, :payment_term_tiers, :created_by
+                :payment_due_date, :payment_term_tiers, :document_locale, :created_by
             )'
         );
         $stmt->execute($fields);
@@ -1524,6 +1532,8 @@ final class VoucherRepository
             'voucher_type' => 'expense',
             'document_kind' => '',
             'document_status' => '',
+            'document_locale' => '',
+            'document_locale_locked' => '0',
             'parent_voucher_id' => '',
             'voucher_date' => date('Y-m-d'),
             'delivery_date' => date('Y-m-d'),
@@ -1650,6 +1660,8 @@ final class VoucherRepository
             'voucher_type' => self::sanitizeVoucherType((string) ($row['voucher_type'] ?? 'expense')),
             'document_kind' => (string) ($row['document_kind'] ?? ''),
             'document_status' => (string) ($row['document_status'] ?? ''),
+            'document_locale' => (string) ($row['document_locale'] ?? ''),
+            'document_locale_locked' => !empty($row['document_locale_locked']) ? '1' : '0',
             'parent_voucher_id' => $row['parent_voucher_id'] !== null ? (string) $row['parent_voucher_id'] : '',
             'created_at' => (string) ($row['created_at'] ?? ''),
             'created_by' => $row['created_by'] !== null ? (string) $row['created_by'] : '',
@@ -1921,6 +1933,9 @@ final class VoucherRepository
 
         StockMovementService::syncForVoucher($voucherId, null);
         StockReservationService::syncForVoucher($voucherId);
+        if (in_array($status, VoucherDocumentRevisionService::immutableStatuses(), true)) {
+            DocumentLocale::freezeOnIssue($voucherId);
+        }
         if ($previousStatus !== $status) {
             $details = [
                 'voucher_id' => $voucherId,

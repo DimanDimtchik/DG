@@ -609,5 +609,8 @@
   "crm.accounting.zurueck": "← Zurück",
   "crm.accounting.zurueck_auf_vorbereitet": "Zurück auf „vorbereitet“",
   "crm.accounting.zurueck_zur_liste": "← Zurück zur Liste",
-  "crm.accounting.zusaetzlicher_freitext_nach_den_positionen": "Zusätzlicher Freitext (nach den Positionen)"
+  "crm.accounting.zusaetzlicher_freitext_nach_den_positionen": "Zusätzlicher Freitext (nach den Positionen)",
+  "crm.accounting.dokumentsprache": "Document language",
+  "crm.accounting.ausgegeben_die_dokumentsprache_bleibt": "Issued — the document language stays.",
+  "crm.accounting.gilt_fuer_druck_pdf_und_begleitmail": "Applies to print, PDF and the accompanying email. It cannot be changed after issue."
 }

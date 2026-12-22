@@ -77,6 +77,9 @@ final class VoucherDocumentMailService
             throw new InvalidArgumentException('Bitte eine gültige E-Mail-Adresse eingeben.');
         }
 
+        DocumentLocale::freezeOnIssue($voucherId);
+        $voucher = VoucherRepository::findById($voucherId) ?? $voucher;
+
         $subject = trim($subject);
         if ($subject === '') {
             $subject = VoucherDocumentPrintService::defaultEmailSubject($voucher);
