@@ -13,8 +13,13 @@
  * } $maintenance
  */
 $m = WebsiteMaintenanceRenderer::normalize($maintenance ?? []);
-$headline = (string) ($m['headline'] ?? 'Die Seite befindet sich im Aufbau');
-$message = (string) ($m['message'] ?? '');
+$defaults = WebsiteMaintenanceSettings::defaults();
+$headlineRaw = (string) ($m['headline'] ?? $defaults['headline']);
+$messageRaw = (string) ($m['message'] ?? '');
+$headline = PublicUiText::defaultOrStored($headlineRaw, (string) $defaults['headline']);
+$message = $messageRaw === ''
+    ? ''
+    : PublicUiText::defaultOrStored($messageRaw, (string) ($defaults['message'] ?? ''));
 $email = (string) ($m['email'] ?? '');
 $useInlineArt = !empty($m['use_inline_art']);
 $imageUrl = (string) ($m['image_url'] ?? '/assets/img/maintenance-aufbau.svg');
@@ -22,7 +27,7 @@ $pageTitle = View::escape($headline);
 $imgSrc = View::escape(Asset::url($imageUrl));
 ?>
 <!DOCTYPE html>
-<html lang="de">
+<html lang="<?= View::escape(UiLocale::htmlLang()) ?>">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -114,7 +119,7 @@ $imgSrc = View::escape(Asset::url($imageUrl));
   <main class="wm-wrap">
     <?php if ($useInlineArt) : ?>
       <div class="wm-art" aria-hidden="true">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Website im Aufbau">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="<?= PublicUiText::e('Website im Aufbau') ?>">
           <rect width="640" height="420" fill="#f4efe8"/>
           <g fill="none" stroke="#6e6258" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M40 340 H600" opacity="0.9"/>
@@ -135,7 +140,7 @@ $imgSrc = View::escape(Asset::url($imageUrl));
       <img
         class="wm-art wm-art--custom"
         src="<?= $imgSrc ?>"
-        alt="Seite im Aufbau"
+        alt="<?= PublicUiText::e('Seite im Aufbau') ?>"
         width="640"
         height="420"
       >
@@ -146,10 +151,10 @@ $imgSrc = View::escape(Asset::url($imageUrl));
         <p><?= View::escape($message) ?></p>
       <?php endif; ?>
       <?php if ($email !== '') : ?>
-        <p class="wm-label">Fragen? Schreiben Sie uns:</p>
+        <p class="wm-label"><?= PublicUiText::e('Fragen? Schreiben Sie uns:') ?></p>
         <p><?= ContactChannelLink::emailHtml((string) $email) ?></p>
       <?php else : ?>
-        <p class="wm-label wm-label--unset"><?= View::escape(WebsiteMaintenanceSettings::NO_PUBLIC_CONTACT_MESSAGE) ?></p>
+        <p class="wm-label wm-label--unset"><?= PublicUiText::e(WebsiteMaintenanceSettings::NO_PUBLIC_CONTACT_MESSAGE) ?></p>
       <?php endif; ?>
     </div>
   </main>

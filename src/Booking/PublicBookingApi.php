@@ -14,25 +14,25 @@ final class PublicBookingApi
 
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
             http_response_code(405);
-            echo json_encode(['success' => false, 'message' => 'Nur POST erlaubt.'], JSON_UNESCAPED_UNICODE);
+            echo json_encode(['success' => false, 'message' => PublicUiText::message('Nur POST erlaubt.')], JSON_UNESCAPED_UNICODE);
             return;
         }
 
         if (!CalendarEmbedSettings::isOnlineBookingEnabled()) {
             http_response_code(403);
-            echo json_encode(['success' => false, 'message' => 'Online-Terminbuchung ist derzeit deaktiviert.'], JSON_UNESCAPED_UNICODE);
+            echo json_encode(['success' => false, 'message' => PublicUiText::message('Online-Terminbuchung ist derzeit deaktiviert.')], JSON_UNESCAPED_UNICODE);
             return;
         }
 
         if (!Database::isConfigured()) {
             http_response_code(503);
-            echo json_encode(['success' => false, 'message' => 'Buchung vorübergehend nicht möglich.'], JSON_UNESCAPED_UNICODE);
+            echo json_encode(['success' => false, 'message' => PublicUiText::message('Buchung vorübergehend nicht möglich.')], JSON_UNESCAPED_UNICODE);
             return;
         }
 
         if (!Csrf::verify($_POST['_csrf'] ?? null)) {
             http_response_code(403);
-            echo json_encode(['success' => false, 'message' => 'Sitzung abgelaufen — bitte Seite neu laden.'], JSON_UNESCAPED_UNICODE);
+            echo json_encode(['success' => false, 'message' => PublicUiText::message('Sitzung abgelaufen — bitte Seite neu laden.')], JSON_UNESCAPED_UNICODE);
             return;
         }
 
@@ -60,7 +60,7 @@ final class PublicBookingApi
             ], JSON_UNESCAPED_UNICODE);
         } catch (Throwable $e) {
             http_response_code(400);
-            echo json_encode(['success' => false, 'message' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+            echo json_encode(['success' => false, 'message' => PublicUiText::message($e->getMessage())], JSON_UNESCAPED_UNICODE);
         }
     }
 

@@ -5,7 +5,7 @@
 $pageTitle = CalendarEmbedSettings::pageTitle() . ' – ' . CompanySettings::displayName();
 ?>
 <!DOCTYPE html>
-<html lang="de">
+<html lang="<?= View::escape(UiLocale::htmlLang()) ?>">
 <head>
 <?php View::render('partials/head', compact('pageTitle')); ?>
 <style><?= CalendarFrontendTheme::inlineCss() ?></style>

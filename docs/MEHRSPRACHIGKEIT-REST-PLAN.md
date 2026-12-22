@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md).  
 > **Nicht** diese Serie: DATEV/EXTF · ELSTER-XML · Mobile-App · Cloud-Übersetzer · freie Notizen und Mailtexte automatisch übersetzen.
 
-Stand: **2026-12-21** — **ML0 ✅** · **ML1 ✅** · **ML2 ✅** · **ML3 ✅** · **ML4 ✅** · **ML5 ✅** (`lang` und `translate="no"`). **ML6 [~]** Blöcke Kontakte bis Einstellungen auf Kataloge. Nächste ML6-Session: Öffentlich. Datumshelfer DF2 und Serie DF0–DF7 stehen.
+Stand: **2026-12-21** — **ML0 ✅** · **ML1 ✅** · **ML2 ✅** · **ML3 ✅** · **ML4 ✅** · **ML5 ✅** (`lang` und `translate="no"`). **ML6 [~]** Blöcke Kontakte bis Öffentlich auf Kataloge. Nächste ML6-Session: KDV / Import. Datumshelfer DF2 und Serie DF0–DF7 stehen.
 
 ---
 
@@ -63,7 +63,7 @@ Sichtbar geschützt, auch in anderer Sprache: Name, Betrag, IBAN, Belegnummer, S
 | ML3 | [x] 2026-12-21 Widget, Login, Profil, Speichern je Benutzer |
 | ML4 | [x] 2026-12-21 Rahmen übersetzen: Menü, Buttons, Login, Profil · Kataloge `de` + `en` |
 | ML5 | [x] 2026-12-21 `lang` und `translate="no"` |
-| ML6 | [~] Übrige CRM-Masken · Kontakte bis Einstellungen 2026-12-21 |
+| ML6 | [~] Übrige CRM-Masken · Kontakte bis Öffentlich 2026-12-21 |
 | ML7 | [ ] Dokumentsprache: Instanz, Kontakt, Beleg |
 | ML8 | [ ] Kundenbeleg, PDF und Begleitmail in Dokumentsprache |
 | ML9 | [ ] Guard + Akademie-Hinweis + Closeout |
@@ -124,9 +124,9 @@ Poedit Pro und die Seitenübersetzung von Chrome, Edge und Safari gehören nicht
 
 | Ort | Stand |
 |-----|--------|
-| Oberfläche | Rahmen, Login, Kontoseiten, Kontakte, Dienstleistungen / Auftrag, Warenwirtschaft, Buchhaltungsmasken, Registerkasse, HR / Zeit / Lohn, Kommunikation, Website-Verwaltung und Einstellungen folgen der Oberflächensprache. Die übrigen Masken bleiben deutsch bis zu den weiteren ML6-Blöcken |
+| Oberfläche | Rahmen, Login, Kontoseiten, Kontakte, Dienstleistungen / Auftrag, Warenwirtschaft, Buchhaltungsmasken, Registerkasse, HR / Zeit / Lohn, Kommunikation, Website-Verwaltung, Einstellungen und öffentliche Seiten (Termin, Kiosk, Rekrut, Wartung, Installer) folgen der Oberflächensprache bzw. Cookie/Instanz. Die übrigen Masken bleiben deutsch bis zu den weiteren ML6-Blöcken |
 | Sprachwahl | Widget in der Leiste, auf der Login-Seite und unter Mein Profil. Speichern mit CSRF, danach Seite neu laden. `dg_contacts` ohne Dokumentsprache |
-| Kataloge CRM | `locales/de/` und `locales/en/`, Rahmen in `frame.json`, Kontakte in `contacts.json`, Auftrag in `orders.json`, Warenwirtschaft in `warehouse.json`, Buchhaltung in `accounting.json`, Registerkasse in `cash.json`, HR / Zeit / Lohn in `hr.json`, Kommunikation in `communication.json`, Website in `website.json`, Einstellungen in `settings.json`. Menü, Login, Profil, Dashboard-Kacheln und die bisherigen ML6-Masken folgen der Oberflächensprache |
+| Kataloge CRM | `locales/de/` und `locales/en/`, Rahmen in `frame.json`, Kontakte in `contacts.json`, Auftrag in `orders.json`, Warenwirtschaft in `warehouse.json`, Buchhaltung in `accounting.json`, Registerkasse in `cash.json`, HR / Zeit / Lohn in `hr.json`, Kommunikation in `communication.json`, Website in `website.json`, Einstellungen in `settings.json`, Öffentlich in `public.json`. Menü, Login, Profil, Dashboard-Kacheln und die bisherigen ML6-Masken folgen der Oberflächensprache |
 | Profil | `views/modules/profile.php` mit Sprachwahl |
 | Belegdruck | `views/print/voucher-document.php`, feste deutsche Texte in `VoucherDocumentPrintService` |
 | Briefpapier | `LetterheadRenderer` mit `lang="de"` |
@@ -317,7 +317,7 @@ Maskentitel wie „Kontakt bearbeiten“ und die Felder der Fachmasken bleiben d
 | Name, Betrag, Datum, IBAN, Belegnummer, Steuernummer | `translate="no"`. Der sichtbare Wert bleibt, auch wenn der Browser die Seite übersetzt. |
 | Datum | weiter `TT.MM.JJJJ`. Der Datumshelfer liefert weiter reinen Text. |
 | Druck | Kundenbeleg und interne Drucke bleiben `lang="de"`, bis ML8 die Dokumentsprache setzt. Geschützte Werte im Beleg sind trotzdem markiert. |
-| Öffentliche Website, Kiosk, Wartung | bleiben deutsch. Diese Seiten folgen nicht der CRM-Oberflächensprache. |
+| Öffentliche Website, Kiosk, Wartung | folgen Cookie oder Instanzsprache (Block Öffentlich / ML6). |
 
 ---
 
@@ -331,7 +331,7 @@ Erster Block der übrigen Masken. Selftest: `php bin/mehrsprachigkeit-ml6-selfte
 | Mitarbeiterdaten, Unterschrift, Akte, Zugang, Vertrag erzeugen | Beschriftungen folgen der Oberflächensprache. Gespeicherte Anredewerte bleiben `Herr`, `Frau`, `Divers`, `Firma`, `Team`. |
 | Rückmeldungen | Feste Kontakthinweise und bekannte Fachmeldungen folgen der Oberflächensprache. Unbekannter Wortlaut bleibt deutsch. |
 | Geschützt | Name, Steuernummer, IBAN und Datum bleiben Werte. Anzeige weiter `TT.MM.JJJJ`. |
-| Offen in ML6 | Öffentlich, KDV / Import, Kichel, Skripte. |
+| Offen in ML6 | KDV / Import, Kichel, Skripte. |
 
 Arbeitsvertrag, Abmahnung und Kündigung bleiben als Dokument deutsch. Die Dokumentsprache folgt in ML7 und ML8.
 
@@ -345,7 +345,7 @@ Zweiter Block der übrigen Masken. Selftest: `php bin/mehrsprachigkeit-ml6-order
 | Kundenstand | Öffentliche Seite folgt Cookie oder Instanzsprache. Bezeichnung des Auftrags bleibt gespeicherter Text. |
 | Rückmeldungen | Bekannte Auftragshinweise folgen der Oberflächensprache. Unbekannter Wortlaut bleibt deutsch. |
 | Geschützt | Eigene Standbezeichnung der Instanz, Name, Nummer und Datum bleiben. Anzeige weiter `TT.MM.JJJJ`. CSV bleibt deutsch. |
-| Offen in ML6 | Öffentlich, KDV / Import, Kichel, Skripte. |
+| Offen in ML6 | KDV / Import, Kichel, Skripte. |
 
 ## ML6 · Warenwirtschaft (2026-12-21)
 
@@ -357,7 +357,7 @@ Dritter Block der übrigen Masken. Selftest: `php bin/mehrsprachigkeit-ml6-wareh
 | Rückmeldungen | Bekannte Warenwirtschaftshinweise folgen der Oberflächensprache. Unbekannter Wortlaut bleibt deutsch. |
 | Geschützt | Artikelname, Nummer, eigener Merkmalstext und Datum bleiben. Anzeige weiter `TT.MM.JJJJ`. Lager-CSV und Maschinen-CSV bleiben deutsch. Inventurdruck bleibt deutsch. |
 | Später | Lagerstruktur und Einheiten folgen im Block Einstellungen. Sichtbare Skripttexte folgen im Block Skripte. |
-| Offen in ML6 | Öffentlich, KDV / Import, Kichel, Skripte. |
+| Offen in ML6 | KDV / Import, Kichel, Skripte. |
 
 ## ML6 · Buchhaltung Masken (2026-12-21)
 
@@ -368,7 +368,7 @@ Vierter Block der übrigen Masken. Selftest: `php bin/mehrsprachigkeit-ml6-accou
 | Belegformular, OPOS, Bank, Kassenbuch, Journal, Anlagenbuch, Anschaffungsrechner, Gutscheine, Auswertungsseiten im CRM | Feste Wörter, Hinweise und Maskentitel lesen `locales/{sprache}/accounting.json`. |
 | Rückmeldungen | Bekannte Buchhaltungshinweise folgen der Oberflächensprache. Unbekannter Wortlaut bleibt deutsch. |
 | Geschützt | Name, Betrag, IBAN, Belegnummer und Datum bleiben. Anzeige weiter `TT.MM.JJJJ`. Interne Drucke (UStVA, SuSa, BWA, Kassenbuch, Journal) bleiben deutsch (E8). |
-| Offen in ML6 | Öffentlich, KDV / Import, Kichel, Skripte. |
+| Offen in ML6 | KDV / Import, Kichel, Skripte. |
 
 ## ML6 · Registerkasse (2026-12-21)
 
@@ -379,7 +379,7 @@ Fünfter Block der übrigen Masken. Selftest: `php bin/mehrsprachigkeit-ml6-cash
 | Filialen, Kassen, Bons, Journal, Sitzung, Tagesabschluss, TSE, Meldung, Registerkasse-FiBu | Feste Wörter, Hinweise und Maskentitel lesen `locales/{sprache}/cash.json`. |
 | Rückmeldungen | Bekannte Registerkassenhinweise folgen der Oberflächensprache. Unbekannter Wortlaut bleibt deutsch. |
 | Geschützt | Name, Betrag, Bonnummer und Datum bleiben. Anzeige weiter `TT.MM.JJJJ`. Bon-Druck und DSFinV-K bleiben deutsch. |
-| Offen in ML6 | Öffentlich, KDV / Import, Kichel, Skripte. |
+| Offen in ML6 | KDV / Import, Kichel, Skripte. |
 
 ## ML6 · HR / Zeit / Lohn (2026-12-21)
 
@@ -390,8 +390,8 @@ Sechster Block der übrigen Masken. Selftest: `php bin/mehrsprachigkeit-ml6-hr-s
 | Akademie, Abteilung, Team, Stellen, Bewerber, Vertragsvorlagen, Zeiterfassung, Lohnmasken | Feste Wörter, Hinweise und Maskentitel lesen `locales/{sprache}/hr.json`. |
 | Rückmeldungen | Bekannte HR-/Zeit-/Lohn-Hinweise folgen der Oberflächensprache. Unbekannter Wortlaut bleibt deutsch. |
 | Geschützt | Name, Betrag, Personalnummer, IBAN und Datum bleiben. Anzeige weiter `TT.MM.JJJJ`. Lohnzettel, Arbeitsvertrag und Personalereignis-Druck bleiben deutsch. |
-| Später | Recruiting-Einstellungen und Lohn-Einstellungen folgen im Block Einstellungen. Öffentliche Bewerbungsseite und Kiosk folgen im Block Öffentlich. |
-| Offen in ML6 | Öffentlich, KDV / Import, Kichel, Skripte. |
+| Später | Recruiting-Einstellungen und Lohn-Einstellungen folgen im Block Einstellungen. Öffentliche Bewerbungsseite und Kiosk: Block Öffentlich ✅. |
+| Offen in ML6 | KDV / Import, Kichel, Skripte. |
 
 
 ## ML6 · Kommunikation (2026-12-21)
@@ -404,7 +404,7 @@ Siebter Block der übrigen Masken. Selftest: `php bin/mehrsprachigkeit-ml6-commu
 | IMAP-Ordnerlabels | `MailFolderLabels` zeigt bekannte Ordnernamen in der Oberflächensprache. |
 | Rückmeldungen | Bekannte Kommunikationshinweise folgen der Oberflächensprache. Unbekannter Wortlaut bleibt deutsch. |
 | Geschützt | Name, E-Mail-Adresse, Betreff-Freitext, Nachrichteninhalt und Datum bleiben. Anzeige weiter `TT.MM.JJJJ`. Eingehende Mails und Briefdruck bleiben deutsch bzw. Original. |
-| Offen in ML6 | Öffentlich, KDV / Import, Kichel, Skripte. |
+| Offen in ML6 | KDV / Import, Kichel, Skripte. |
 
 
 ## ML6 · Website-Verwaltung (2026-12-21)
@@ -416,8 +416,8 @@ Achter Block der übrigen Masken. Selftest: `php bin/mehrsprachigkeit-ml6-websit
 | Seiten, Seitenformular, Rechtstext-Variante, Formulare, Formular-Editor, Eingänge, Menü, Kopf & Fuß, Design, Statistik, Gutschein-Flyer | Feste Wörter, Hinweise und Maskentitel lesen `locales/{sprache}/website.json`. |
 | Rückmeldungen | Bekannte Website-Hinweise folgen der Oberflächensprache. Unbekannter Wortlaut bleibt deutsch. |
 | Geschützt | Seiteninhalt, Formulardefinitionen, Menübeschriftungen der Instanz und Datum bleiben. Anzeige weiter `TT.MM.JJJJ`. |
-| Öffentlich | Öffentliche Website, Wartung und Kiosk bleiben deutsch (Block Öffentlich). Website-Import-Freigabe folgt im Block KDV / Import. Skript-Dialoge folgen im Block Skripte. |
-| Offen in ML6 | Öffentlich, KDV / Import, Kichel, Skripte. |
+| Öffentlich | Öffentliche Website, Wartung und Kiosk folgen Cookie/Instanz (Block Öffentlich ✅). Website-Import-Freigabe folgt im Block KDV / Import. Skript-Dialoge folgen im Block Skripte. |
+| Offen in ML6 | KDV / Import, Kichel, Skripte. |
 
 ## ML6 · Einstellungen (2026-12-21)
 
@@ -429,7 +429,19 @@ Neunter Block der übrigen Masken. Selftest: `php bin/mehrsprachigkeit-ml6-setti
 | Bereits Modul | TSE und Registerkasse-FiBu bleiben bei `CashRegisterUiText` / `cash.json`. Artikelkatalog bleibt bei `WarehouseUiText` / `warehouse.json`. |
 | Rückmeldungen | Bekannte Einstellungshinweise folgen der Oberflächensprache. Unbekannter Wortlaut bleibt deutsch. |
 | Geschützt | Firmendaten, Nummern, Instanztexte, gespeicherte Vorlagen und Datum bleiben. Anzeige weiter `TT.MM.JJJJ`. |
-| Offen in ML6 | Öffentlich, KDV / Import, Kichel, Skripte. |
+| Offen in ML6 | KDV / Import, Kichel, Skripte. |
+
+## ML6 · Öffentlich CRM (2026-12-21)
+
+Zehnter Block der übrigen Masken. Selftest: `php bin/mehrsprachigkeit-ml6-public-selftest.php`. ML6 bleibt offen, bis die weiteren Blöcke folgen.
+
+| Ort | Wirkung |
+|-----|---------|
+| Terminbuchung, Kiosk `/stempeluhr`, Recruiting `/rekrut`, Wartung, Installer `bin/install.php` | Feste Wörter, Hinweise und Maskentitel lesen `locales/{sprache}/public.json`. |
+| Sprache | Cookie oder Instanzstandard — ohne CRM-Login. `html lang` folgt. |
+| Rückmeldungen | Bekannte öffentliche Hinweise und API-Meldungen folgen der Sprache. Unbekannter Wortlaut bleibt deutsch. |
+| Geschützt | Stelleninhalt, Firmenname, Instanz-Wartungstext (wenn abweichend vom Standard), Erfolgskommentar der Buchung und Datum bleiben. Anzeige weiter `TT.MM.JJJJ`. |
+| Offen in ML6 | KDV / Import, Kichel, Skripte. |
 
 ## Abnahme (Mensch)
 

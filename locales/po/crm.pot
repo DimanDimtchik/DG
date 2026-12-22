@@ -18746,6 +18746,1126 @@ msgctxt "crm.profile.username"
 msgid "Benutzername"
 msgstr "Benutzername"
 
+#. crm.public.1_db
+msgctxt "crm.public.1_db"
+msgid "1. DB"
+msgstr "1. DB"
+
+#. crm.public.2_domain
+msgctxt "crm.public.2_domain"
+msgid "2. Domain"
+msgstr "2. Domain"
+
+#. crm.public.3_firma
+msgctxt "crm.public.3_firma"
+msgid "3. Firma"
+msgstr "3. Firma"
+
+#. crm.public.4_recht
+msgctxt "crm.public.4_recht"
+msgid "4. Recht"
+msgstr "4. Recht"
+
+#. crm.public.5_import
+msgctxt "crm.public.5_import"
+msgid "5. Import"
+msgstr "5. Import"
+
+#. crm.public.6_benutzer
+msgctxt "crm.public.6_benutzer"
+msgid "6. Benutzer"
+msgstr "6. Benutzer"
+
+#. crm.public.abbrechen
+msgctxt "crm.public.abbrechen"
+msgid "Abbrechen"
+msgstr "Abbrechen"
+
+#. crm.public.abgemeldet
+msgctxt "crm.public.abgemeldet"
+msgid "Abgemeldet."
+msgstr "Abgemeldet."
+
+#. crm.public.abmelden
+msgctxt "crm.public.abmelden"
+msgid "Abmelden"
+msgstr "Abmelden"
+
+#. crm.public.abschluss
+msgctxt "crm.public.abschluss"
+msgid "Abschluss"
+msgstr "Abschluss"
+
+#. crm.public.abwesenheit
+msgctxt "crm.public.abwesenheit"
+msgid "Abwesenheit"
+msgstr "Abwesenheit"
+
+#. crm.public.alle_stellen
+msgctxt "crm.public.alle_stellen"
+msgid "Alle Stellen"
+msgstr "Alle Stellen"
+
+#. crm.public.an_diesem_tag_sind_keine_termine_frei
+msgctxt "crm.public.an_diesem_tag_sind_keine_termine_frei"
+msgid "An diesem Tag sind keine Termine frei."
+msgstr "An diesem Tag sind keine Termine frei."
+
+#. crm.public.anfrage_blockiert
+msgctxt "crm.public.anfrage_blockiert"
+msgid "Anfrage blockiert."
+msgstr "Anfrage blockiert."
+
+#. crm.public.angemeldet
+msgctxt "crm.public.angemeldet"
+msgid "Angemeldet."
+msgstr "Angemeldet."
+
+#. crm.public.anmelden
+msgctxt "crm.public.anmelden"
+msgid "Anmelden"
+msgstr "Anmelden"
+
+#. crm.public.anmeldung
+msgctxt "crm.public.anmeldung"
+msgid "Anmeldung:"
+msgstr "Anmeldung:"
+
+#. crm.public.anmeldung_erforderlich
+msgctxt "crm.public.anmeldung_erforderlich"
+msgid "Anmeldung erforderlich."
+msgstr "Anmeldung erforderlich."
+
+#. crm.public.anmeldung_fuer_die_einrichtung
+msgctxt "crm.public.anmeldung_fuer_die_einrichtung"
+msgid "Anmeldung für die Einrichtung"
+msgstr "Anmeldung für die Einrichtung"
+
+#. crm.public.anschreiben_nachricht
+msgctxt "crm.public.anschreiben_nachricht"
+msgid "Anschreiben / Nachricht"
+msgstr "Anschreiben / Nachricht"
+
+#. crm.public.antrag_geht_an_hr_zur_bestaetigung
+msgctxt "crm.public.antrag_geht_an_hr_zur_bestaetigung"
+msgid "Antrag geht an HR zur Bestätigung."
+msgstr "Antrag geht an HR zur Bestätigung."
+
+#. crm.public.antrag_geht_an_hr_zur_bestaetigung_bei_freigabe_abbuchung_vom_zeitkonto
+msgctxt "crm.public.antrag_geht_an_hr_zur_bestaetigung_bei_freigabe_abbuchung_vom_zeitkonto"
+msgid "Antrag geht an HR zur Bestätigung. Bei Freigabe: Abbuchung vom Zeitkonto → Ist-Stunden."
+msgstr "Antrag geht an HR zur Bestätigung. Bei Freigabe: Abbuchung vom Zeitkonto → Ist-Stunden."
+
+#. crm.public.anzeigen_bewerben
+msgctxt "crm.public.anzeigen_bewerben"
+msgid "Anzeigen & bewerben"
+msgstr "Anzeigen & bewerben"
+
+#. crm.public.auch_nur_nachname_moeglich_wenn_eindeutig
+msgctxt "crm.public.auch_nur_nachname_moeglich_wenn_eindeutig"
+msgid "Auch nur Nachname möglich, wenn eindeutig."
+msgstr "Auch nur Nachname möglich, wenn eindeutig."
+
+#. crm.public.ausgestempelt
+msgctxt "crm.public.ausgestempelt"
+msgid "Ausgestempelt"
+msgstr "Ausgestempelt"
+
+#. crm.public.ausstempeln
+msgctxt "crm.public.ausstempeln"
+msgid "Ausstempeln"
+msgstr "Ausstempeln"
+
+#. crm.public.beantragen
+msgctxt "crm.public.beantragen"
+msgid "Beantragen"
+msgstr "Beantragen"
+
+#. crm.public.beispiel_vorlage
+msgctxt "crm.public.beispiel_vorlage"
+msgid "Beispiel-Vorlage"
+msgstr "Beispiel-Vorlage"
+
+#. crm.public.beliebiger_verfuegbarer_mitarbeiter
+msgctxt "crm.public.beliebiger_verfuegbarer_mitarbeiter"
+msgid "— Beliebiger verfügbarer Mitarbeiter —"
+msgstr "— Beliebiger verfügbarer Mitarbeiter —"
+
+#. crm.public.beschreibung
+msgctxt "crm.public.beschreibung"
+msgid "Beschreibung"
+msgstr "Beschreibung"
+
+#. crm.public.bewerbung_absenden
+msgctxt "crm.public.bewerbung_absenden"
+msgid "Bewerbung absenden"
+msgstr "Bewerbung absenden"
+
+#. crm.public.bewerbungen_nehmen_wir_ueber_diese_seite_entgegen_ihre_daten_bleiben_bei
+msgctxt "crm.public.bewerbungen_nehmen_wir_ueber_diese_seite_entgegen_ihre_daten_bleiben_bei"
+msgid "Bewerbungen nehmen wir über diese Seite entgegen — Ihre Daten bleiben bei uns."
+msgstr "Bewerbungen nehmen wir über diese Seite entgegen — Ihre Daten bleiben bei uns."
+
+#. crm.public.bewerbungsseite_nicht_verfuegbar_keine_datenbank
+msgctxt "crm.public.bewerbungsseite_nicht_verfuegbar_keine_datenbank"
+msgid "Bewerbungsseite nicht verfügbar (keine Datenbank)."
+msgstr "Bewerbungsseite nicht verfügbar (keine Datenbank)."
+
+#. crm.public.bis
+msgctxt "crm.public.bis"
+msgid "Bis"
+msgstr "Bis"
+
+#. crm.public.bitte_art_waehlen
+msgctxt "crm.public.bitte_art_waehlen"
+msgid "Bitte Art wählen:"
+msgstr "Bitte Art wählen:"
+
+#. crm.public.bitte_den_hinweis_bestaetigen_checkbox
+msgctxt "crm.public.bitte_den_hinweis_bestaetigen_checkbox"
+msgid "Bitte den Hinweis bestätigen (Checkbox)."
+msgstr "Bitte den Hinweis bestätigen (Checkbox)."
+
+#. crm.public.bitte_eine_gueltige_e_mail_adresse_angeben
+msgctxt "crm.public.bitte_eine_gueltige_e_mail_adresse_angeben"
+msgid "Bitte eine gültige E-Mail-Adresse angeben."
+msgstr "Bitte eine gültige E-Mail-Adresse angeben."
+
+#. crm.public.bitte_eine_leistung_waehlen
+msgctxt "crm.public.bitte_eine_leistung_waehlen"
+msgid "Bitte eine Leistung wählen."
+msgstr "Bitte eine Leistung wählen."
+
+#. crm.public.bitte_einen_termin_waehlen
+msgctxt "crm.public.bitte_einen_termin_waehlen"
+msgid "Bitte einen Termin wählen."
+msgstr "Bitte einen Termin wählen."
+
+#. crm.public.bitte_ihren_namen_angeben
+msgctxt "crm.public.bitte_ihren_namen_angeben"
+msgid "Bitte Ihren Namen angeben."
+msgstr "Bitte Ihren Namen angeben."
+
+#. crm.public.bitte_melden_sie_sich_an_den_zugang_erhalten_sie_ueber_die_einladungs_e
+msgctxt "crm.public.bitte_melden_sie_sich_an_den_zugang_erhalten_sie_ueber_die_einladungs_e"
+msgid "Bitte melden Sie sich an. Den Zugang erhalten Sie über die Einladungs-E-Mail (Passwort festlegen). Danach setzen Sie die Einrichtung fort."
+msgstr "Bitte melden Sie sich an. Den Zugang erhalten Sie über die Einladungs-E-Mail (Passwort festlegen). Danach setzen Sie die Einrichtung fort."
+
+#. crm.public.bitte_zuerst_anmelden
+msgctxt "crm.public.bitte_zuerst_anmelden"
+msgid "Bitte zuerst anmelden."
+msgstr "Bitte zuerst anmelden."
+
+#. crm.public.bitte_zuerst_ein_datum_waehlen
+msgctxt "crm.public.bitte_zuerst_ein_datum_waehlen"
+msgid "Bitte zuerst ein Datum wählen."
+msgstr "Bitte zuerst ein Datum wählen."
+
+#. crm.public.blockieren
+msgctxt "crm.public.blockieren"
+msgid "Blockieren"
+msgstr "Blockieren"
+
+#. crm.public.buchung_fehlgeschlagen
+msgctxt "crm.public.buchung_fehlgeschlagen"
+msgid "Buchung fehlgeschlagen."
+msgstr "Buchung fehlgeschlagen."
+
+#. crm.public.buchung_voruebergehend_nicht_moeglich
+msgctxt "crm.public.buchung_voruebergehend_nicht_moeglich"
+msgid "Buchung vorübergehend nicht möglich."
+msgstr "Buchung vorübergehend nicht möglich."
+
+#. crm.public.buchungsschritte
+msgctxt "crm.public.buchungsschritte"
+msgid "Buchungsschritte"
+msgstr "Buchungsschritte"
+
+#. crm.public.crm_adresse
+msgctxt "crm.public.crm_adresse"
+msgid "CRM-Adresse:"
+msgstr "CRM-Adresse:"
+
+#. crm.public.crm_installation
+msgctxt "crm.public.crm_installation"
+msgid "CRM Installation"
+msgstr "CRM Installation"
+
+#. crm.public.daten_werden_importiert
+msgctxt "crm.public.daten_werden_importiert"
+msgid "Daten werden importiert …"
+msgstr "Daten werden importiert …"
+
+#. crm.public.datenbank
+msgctxt "crm.public.datenbank"
+msgid "Datenbank"
+msgstr "Datenbank"
+
+#. crm.public.datenbank_nicht_konfiguriert
+msgctxt "crm.public.datenbank_nicht_konfiguriert"
+msgid "Datenbank nicht konfiguriert."
+msgstr "Datenbank nicht konfiguriert."
+
+#. crm.public.datenschutz
+msgctxt "crm.public.datenschutz"
+msgid "Datenschutz"
+msgstr "Datenschutz"
+
+#. crm.public.datum
+msgctxt "crm.public.datum"
+msgid "Datum"
+msgstr "Datum"
+
+#. crm.public.derzeit_sind_keine_leistungen_fuer_die_online_buchung_hinterlegt
+msgctxt "crm.public.derzeit_sind_keine_leistungen_fuer_die_online_buchung_hinterlegt"
+msgid "Derzeit sind keine Leistungen für die Online-Buchung hinterlegt."
+msgstr "Derzeit sind keine Leistungen für die Online-Buchung hinterlegt."
+
+#. crm.public.derzeit_sind_keine_stellen_veroeffentlicht
+msgctxt "crm.public.derzeit_sind_keine_stellen_veroeffentlicht"
+msgid "Derzeit sind keine Stellen veröffentlicht."
+msgstr "Derzeit sind keine Stellen veröffentlicht."
+
+#. crm.public.details
+msgctxt "crm.public.details"
+msgid "Details:"
+msgstr "Details:"
+
+#. crm.public.die_einladung_fuer_ihren_zugang_wird_vorbereitet_bzw_wurde_per_e_mail_ve
+msgctxt "crm.public.die_einladung_fuer_ihren_zugang_wird_vorbereitet_bzw_wurde_per_e_mail_ve"
+msgid "Die Einladung für Ihren Zugang wird vorbereitet bzw. wurde per E-Mail versendet. Ohne Anmeldung ist die Installationsseite gesperrt."
+msgstr "Die Einladung für Ihren Zugang wird vorbereitet bzw. wurde per E-Mail versendet. Ohne Anmeldung ist die Installationsseite gesperrt."
+
+#. crm.public.die_gewaehlte_leistung_ist_nicht_mehr_verfuegbar
+msgctxt "crm.public.die_gewaehlte_leistung_ist_nicht_mehr_verfuegbar"
+msgid "Die gewählte Leistung ist nicht mehr verfügbar."
+msgstr "Die gewählte Leistung ist nicht mehr verfügbar."
+
+#. crm.public.die_installation_ist_abgeschlossen_ihre_daten_werden_jetzt_importiert_bi
+msgctxt "crm.public.die_installation_ist_abgeschlossen_ihre_daten_werden_jetzt_importiert_bi"
+msgid "Die Installation ist abgeschlossen. Ihre Daten werden jetzt importiert — bitte dieses Fenster geöffnet lassen."
+msgstr "Die Installation ist abgeschlossen. Ihre Daten werden jetzt importiert — bitte dieses Fenster geöffnet lassen."
+
+#. crm.public.die_oeffentliche_website_ist_im_wartungsmodus_besucher_sehen_eine_aufbau
+msgctxt "crm.public.die_oeffentliche_website_ist_im_wartungsmodus_besucher_sehen_eine_aufbau"
+msgid "Die öffentliche Website ist im Wartungsmodus – Besucher sehen eine Aufbau-Seite, bis Sie im CRM unter Website → Seiten den Wartungsmodus ausschalten."
+msgstr "Die öffentliche Website ist im Wartungsmodus – Besucher sehen eine Aufbau-Seite, bis Sie im CRM unter Website → Seiten den Wartungsmodus ausschalten."
+
+#. crm.public.die_online_terminbuchung_ist_derzeit_nicht_verfuegbar
+msgctxt "crm.public.die_online_terminbuchung_ist_derzeit_nicht_verfuegbar"
+msgid "Die Online-Terminbuchung ist derzeit nicht verfügbar."
+msgstr "Die Online-Terminbuchung ist derzeit nicht verfügbar."
+
+#. crm.public.die_seite_befindet_sich_im_aufbau
+msgctxt "crm.public.die_seite_befindet_sich_im_aufbau"
+msgid "Die Seite befindet sich im Aufbau"
+msgstr "Die Seite befindet sich im Aufbau"
+
+#. crm.public.diese_seite_ist_gesperrt
+msgctxt "crm.public.diese_seite_ist_gesperrt"
+msgid "Diese Seite ist gesperrt."
+msgstr "Diese Seite ist gesperrt."
+
+#. crm.public.e_mail
+msgctxt "crm.public.e_mail"
+msgid "E-Mail *"
+msgstr "E-Mail *"
+
+#. crm.public.e_mail_versand
+msgctxt "crm.public.e_mail_versand"
+msgid "E-Mail-Versand"
+msgstr "E-Mail-Versand"
+
+#. crm.public.e_mail_versand_spaeter_einrichten
+msgctxt "crm.public.e_mail_versand_spaeter_einrichten"
+msgid "E-Mail-Versand später einrichten"
+msgstr "E-Mail-Versand später einrichten"
+
+#. crm.public.eingestempelt
+msgctxt "crm.public.eingestempelt"
+msgid "Eingestempelt"
+msgstr "Eingestempelt"
+
+#. crm.public.eingestempelt_nach_pause
+msgctxt "crm.public.eingestempelt_nach_pause"
+msgid "Eingestempelt (nach Pause)"
+msgstr "Eingestempelt (nach Pause)"
+
+#. crm.public.einladungen_wurden_an_folgende_e_mail_adressen_gesendet
+msgctxt "crm.public.einladungen_wurden_an_folgende_e_mail_adressen_gesendet"
+msgid "Einladungen wurden an folgende E-Mail-Adressen gesendet:"
+msgstr "Einladungen wurden an folgende E-Mail-Adressen gesendet:"
+
+#. crm.public.einrichtung_anmeldung_noetig
+msgctxt "crm.public.einrichtung_anmeldung_noetig"
+msgid "Einrichtung — Anmeldung nötig"
+msgstr "Einrichtung — Anmeldung nötig"
+
+#. crm.public.einstempeln
+msgctxt "crm.public.einstempeln"
+msgid "Einstempeln"
+msgstr "Einstempeln"
+
+#. crm.public.entfernen
+msgctxt "crm.public.entfernen"
+msgid "Entfernen"
+msgstr "Entfernen"
+
+#. crm.public.erlauben
+msgctxt "crm.public.erlauben"
+msgid "Erlauben"
+msgstr "Erlauben"
+
+#. crm.public.erlauben_sendet_dem_mitarbeiter_eine_e_mail_mit_link_zur_neuen_pin
+msgctxt "crm.public.erlauben_sendet_dem_mitarbeiter_eine_e_mail_mit_link_zur_neuen_pin"
+msgid "Erlauben sendet dem Mitarbeiter eine E-Mail mit Link zur neuen PIN."
+msgstr "Erlauben sendet dem Mitarbeiter eine E-Mail mit Link zur neuen PIN."
+
+#. crm.public.erlaubt_der_mitarbeiter_erhaelt_eine_e_mail_mit_link_zur_neuen_pin
+msgctxt "crm.public.erlaubt_der_mitarbeiter_erhaelt_eine_e_mail_mit_link_zur_neuen_pin"
+msgid "Erlaubt. Der Mitarbeiter erhält eine E-Mail mit Link zur neuen PIN."
+msgstr "Erlaubt. Der Mitarbeiter erhält eine E-Mail mit Link zur neuen PIN."
+
+#. crm.public.fehlende_angaben_bitte_spaeter_ergaenzen
+msgctxt "crm.public.fehlende_angaben_bitte_spaeter_ergaenzen"
+msgid "Fehlende Angaben – bitte später ergänzen"
+msgstr "Fehlende Angaben – bitte später ergänzen"
+
+#. crm.public.fragen_schreiben_sie_uns
+msgctxt "crm.public.fragen_schreiben_sie_uns"
+msgid "Fragen? Schreiben Sie uns:"
+msgstr "Fragen? Schreiben Sie uns:"
+
+#. crm.public.freie_zeiten_werden_geladen
+msgctxt "crm.public.freie_zeiten_werden_geladen"
+msgid "Freie Zeiten werden geladen …"
+msgstr "Freie Zeiten werden geladen …"
+
+#. crm.public.fuer_die_einrichtung_ist_eine_anmeldung_erforderlich_nutzen_sie_den_link
+msgctxt "crm.public.fuer_die_einrichtung_ist_eine_anmeldung_erforderlich_nutzen_sie_den_link"
+msgid "Für die Einrichtung ist eine Anmeldung erforderlich. Nutzen Sie den Link aus Ihrer Einladungs-E-Mail, um ein Passwort zu vergeben."
+msgstr "Für die Einrichtung ist eine Anmeldung erforderlich. Nutzen Sie den Link aus Ihrer Einladungs-E-Mail, um ein Passwort zu vergeben."
+
+#. crm.public.gesperrt
+msgctxt "crm.public.gesperrt"
+msgid "Gesperrt"
+msgstr "Gesperrt"
+
+#. crm.public.grund
+msgctxt "crm.public.grund"
+msgid "Grund"
+msgstr "Grund"
+
+#. crm.public.h
+msgctxt "crm.public.h"
+msgid "h"
+msgstr "h"
+
+#. crm.public.halber_tag_gleiches_von_bis
+msgctxt "crm.public.halber_tag_gleiches_von_bis"
+msgid "Halber Tag (gleiches Von/Bis)"
+msgstr "Halber Tag (gleiches Von/Bis)"
+
+#. crm.public.heute
+msgctxt "crm.public.heute"
+msgid "Heute:"
+msgstr "Heute:"
+
+#. crm.public.hr_erhaelt_eine_e_mail_und_kann_die_anfrage_erlauben_oder_blockieren_dan
+msgctxt "crm.public.hr_erhaelt_eine_e_mail_und_kann_die_anfrage_erlauben_oder_blockieren_dan"
+msgid "HR erhält eine E-Mail und kann die Anfrage erlauben oder blockieren. Danach bekommen Sie einen Link zur neuen PIN."
+msgstr "HR erhält eine E-Mail und kann die Anfrage erlauben oder blockieren. Danach bekommen Sie einen Link zur neuen PIN."
+
+#. crm.public.ich_bestaetige_das_zeitkonto_wird_fuer_diesen_abbau_angepasst
+msgctxt "crm.public.ich_bestaetige_das_zeitkonto_wird_fuer_diesen_abbau_angepasst"
+msgid "Ich bestätige: Das Zeitkonto wird für diesen Abbau angepasst."
+msgstr "Ich bestätige: Das Zeitkonto wird für diesen Abbau angepasst."
+
+#. crm.public.ich_bestaetige_die_krankmeldung_gilt_erst_wenn_die_krankenkasse_bestaeti
+msgctxt "crm.public.ich_bestaetige_die_krankmeldung_gilt_erst_wenn_die_krankenkasse_bestaeti"
+msgid "Ich bestätige: Die Krankmeldung gilt erst, wenn die Krankenkasse bestätigt hat."
+msgstr "Ich bestätige: Die Krankmeldung gilt erst, wenn die Krankenkasse bestätigt hat."
+
+#. crm.public.ich_bestaetige_dieser_antrag_gilt_erst_wenn_er_genehmigt_ist
+msgctxt "crm.public.ich_bestaetige_dieser_antrag_gilt_erst_wenn_er_genehmigt_ist"
+msgid "Ich bestätige: Dieser Antrag gilt erst, wenn er genehmigt ist."
+msgstr "Ich bestätige: Dieser Antrag gilt erst, wenn er genehmigt ist."
+
+#. crm.public.ich_bestaetige_fuer_diesen_tag_bzw_zeitraum_wird_kein_entgelt_gezahlt
+msgctxt "crm.public.ich_bestaetige_fuer_diesen_tag_bzw_zeitraum_wird_kein_entgelt_gezahlt"
+msgid "Ich bestätige: Für diesen Tag bzw. Zeitraum wird kein Entgelt gezahlt."
+msgstr "Ich bestätige: Für diesen Tag bzw. Zeitraum wird kein Entgelt gezahlt."
+
+#. crm.public.ich_willige_ein_dass_meine_bewerbungsdaten_fuer_dieses_bewerbungsverfahr
+msgctxt "crm.public.ich_willige_ein_dass_meine_bewerbungsdaten_fuer_dieses_bewerbungsverfahr"
+msgid "Ich willige ein, dass meine Bewerbungsdaten für dieses Bewerbungsverfahren gespeichert und verarbeitet werden. *"
+msgstr "Ich willige ein, dass meine Bewerbungsdaten für dieses Bewerbungsverfahren gespeichert und verarbeitet werden. *"
+
+#. crm.public.ihre_kontaktdaten
+msgctxt "crm.public.ihre_kontaktdaten"
+msgid "Ihre Kontaktdaten"
+msgstr "Ihre Kontaktdaten"
+
+#. crm.public.ihre_website
+msgctxt "crm.public.ihre_website"
+msgid "Ihre Website"
+msgstr "Ihre Website"
+
+#. crm.public.import
+msgctxt "crm.public.import"
+msgid "Import"
+msgstr "Import"
+
+#. crm.public.import_wird_vorbereitet
+msgctxt "crm.public.import_wird_vorbereitet"
+msgid "Import wird vorbereitet …"
+msgstr "Import wird vorbereitet …"
+
+#. crm.public.impressum_datenschutz_agb_startseite_und_kontaktformular_wurden_automati
+msgctxt "crm.public.impressum_datenschutz_agb_startseite_und_kontaktformular_wurden_automati"
+msgid "Impressum, Datenschutz, AGB, Startseite und Kontaktformular wurden automatisch angelegt."
+msgstr "Impressum, Datenschutz, AGB, Startseite und Kontaktformular wurden automatisch angelegt."
+
+#. crm.public.installation
+msgctxt "crm.public.installation"
+msgid "Installation"
+msgstr "Installation"
+
+#. crm.public.installation_abschliessen
+msgctxt "crm.public.installation_abschliessen"
+msgid "Installation abschließen"
+msgstr "Installation abschließen"
+
+#. crm.public.installation_bereits_abgeschlossen
+msgctxt "crm.public.installation_bereits_abgeschlossen"
+msgid "Installation bereits abgeschlossen"
+msgstr "Installation bereits abgeschlossen"
+
+#. crm.public.installation_erfolgreich
+msgctxt "crm.public.installation_erfolgreich"
+msgid "Installation erfolgreich!"
+msgstr "Installation erfolgreich!"
+
+#. crm.public.installation_nicht_bereit
+msgctxt "crm.public.installation_nicht_bereit"
+msgid "Installation nicht bereit."
+msgstr "Installation nicht bereit."
+
+#. crm.public.jeder_eingeladene_benutzer_erhaelt_eine_e_mail_mit_einem_bestaetigungsli
+msgctxt "crm.public.jeder_eingeladene_benutzer_erhaelt_eine_e_mail_mit_einem_bestaetigungsli"
+msgid "Jeder eingeladene Benutzer erhält eine E-Mail mit einem Bestätigungslink. Nach Klick auf den Link wird ein Passwort vergeben und das Konto aktiviert."
+msgstr "Jeder eingeladene Benutzer erhält eine E-Mail mit einem Bestätigungslink. Nach Klick auf den Link wird ein Passwort vergeben und das Konto aktiviert."
+
+#. crm.public.jetzt_bewerben
+msgctxt "crm.public.jetzt_bewerben"
+msgid "Jetzt bewerben"
+msgstr "Jetzt bewerben"
+
+#. crm.public.karriere
+msgctxt "crm.public.karriere"
+msgid "Karriere"
+msgstr "Karriere"
+
+#. crm.public.keine_berechtigung
+msgctxt "crm.public.keine_berechtigung"
+msgid "Keine Berechtigung."
+msgstr "Keine Berechtigung."
+
+#. crm.public.kontakt
+msgctxt "crm.public.kontakt"
+msgid "Kontakt"
+msgstr "Kontakt"
+
+#. crm.public.krankheit
+msgctxt "crm.public.krankheit"
+msgid "Krankheit"
+msgstr "Krankheit"
+
+#. crm.public.krankheit_beantragt
+msgctxt "crm.public.krankheit_beantragt"
+msgid "Krankheit beantragt"
+msgstr "Krankheit beantragt"
+
+#. crm.public.kurz_begruenden
+msgctxt "crm.public.kurz_begruenden"
+msgid "Kurz begründen"
+msgstr "Kurz begründen"
+
+#. crm.public.lassen_sie_alle_haekchen_weg_und_klicken_sie_auf_weiter_der_import_ist_f
+msgctxt "crm.public.lassen_sie_alle_haekchen_weg_und_klicken_sie_auf_weiter_der_import_ist_f"
+msgid "Lassen Sie alle Häkchen weg und klicken Sie auf Weiter — der Import ist freiwillig."
+msgstr "Lassen Sie alle Häkchen weg und klicken Sie auf Weiter — der Import ist freiwillig."
+
+#. crm.public.lebenslauf_unterlagen_optional
+msgctxt "crm.public.lebenslauf_unterlagen_optional"
+msgid "Lebenslauf / Unterlagen (optional)"
+msgstr "Lebenslauf / Unterlagen (optional)"
+
+#. crm.public.leistung
+msgctxt "crm.public.leistung"
+msgid "Leistung"
+msgstr "Leistung"
+
+#. crm.public.leistung_waehlen
+msgctxt "crm.public.leistung_waehlen"
+msgid "Leistung wählen"
+msgstr "Leistung wählen"
+
+#. crm.public.leistungen
+msgctxt "crm.public.leistungen"
+msgid "Leistungen"
+msgstr "Leistungen"
+
+#. crm.public.link_ungueltig
+msgctxt "crm.public.link_ungueltig"
+msgid "Link ungültig."
+msgstr "Link ungültig."
+
+#. crm.public.login_e_mail_nachname_oder_mitarbeiternummer
+msgctxt "crm.public.login_e_mail_nachname_oder_mitarbeiternummer"
+msgid "Login, E-Mail, Nachname oder Mitarbeiternummer"
+msgstr "Login, E-Mail, Nachname oder Mitarbeiternummer"
+
+#. crm.public.minijob
+msgctxt "crm.public.minijob"
+msgid "Minijob"
+msgstr "Minijob"
+
+#. crm.public.mitarbeiter
+msgctxt "crm.public.mitarbeiter"
+msgid "Mitarbeiter:"
+msgstr "Mitarbeiter:"
+
+#. crm.public.mitarbeiter_optional
+msgctxt "crm.public.mitarbeiter_optional"
+msgid "Mitarbeiter (optional)"
+msgstr "Mitarbeiter (optional)"
+
+#. crm.public.nachname
+msgctxt "crm.public.nachname"
+msgid "Nachname *"
+msgstr "Nachname *"
+
+#. crm.public.nachweis_optional_foto_scan_pdf
+msgctxt "crm.public.nachweis_optional_foto_scan_pdf"
+msgid "Nachweis (optional) — Foto/Scan/PDF"
+msgstr "Nachweis (optional) — Foto/Scan/PDF"
+
+#. crm.public.name
+msgctxt "crm.public.name"
+msgid "Name *"
+msgstr "Name *"
+
+#. crm.public.neue_pin_4_8_ziffern
+msgctxt "crm.public.neue_pin_4_8_ziffern"
+msgid "Neue PIN (4–8 Ziffern)"
+msgstr "Neue PIN (4–8 Ziffern)"
+
+#. crm.public.neue_pin_festlegen
+msgctxt "crm.public.neue_pin_festlegen"
+msgid "Neue PIN festlegen"
+msgstr "Neue PIN festlegen"
+
+#. crm.public.neue_stempel_pin
+msgctxt "crm.public.neue_stempel_pin"
+msgid "Neue Stempel-PIN"
+msgstr "Neue Stempel-PIN"
+
+#. crm.public.nicht_eingestempelt
+msgctxt "crm.public.nicht_eingestempelt"
+msgid "Nicht eingestempelt"
+msgstr "Nicht eingestempelt"
+
+#. crm.public.nicht_gefunden
+msgctxt "crm.public.nicht_gefunden"
+msgid "Nicht gefunden."
+msgstr "Nicht gefunden."
+
+#. crm.public.nichts_zu_importieren
+msgctxt "crm.public.nichts_zu_importieren"
+msgid "Nichts zu importieren?"
+msgstr "Nichts zu importieren?"
+
+#. crm.public.nur_get_erlaubt
+msgctxt "crm.public.nur_get_erlaubt"
+msgid "Nur GET erlaubt."
+msgstr "Nur GET erlaubt."
+
+#. crm.public.nur_hier_sichtbar
+msgctxt "crm.public.nur_hier_sichtbar"
+msgid "nur hier sichtbar"
+msgstr "nur hier sichtbar"
+
+#. crm.public.nur_post_erlaubt
+msgctxt "crm.public.nur_post_erlaubt"
+msgid "Nur POST erlaubt."
+msgstr "Nur POST erlaubt."
+
+#. crm.public.oeffentlich_deaktiviert
+msgctxt "crm.public.oeffentlich_deaktiviert"
+msgid "Öffentlich deaktiviert"
+msgstr "Öffentlich deaktiviert"
+
+#. crm.public.oeffentliche_kontaktdaten_noch_nicht_gesetzt
+msgctxt "crm.public.oeffentliche_kontaktdaten_noch_nicht_gesetzt"
+msgid "Öffentliche Kontaktdaten noch nicht gesetzt."
+msgstr "Öffentliche Kontaktdaten noch nicht gesetzt."
+
+#. crm.public.offene_stellen
+msgctxt "crm.public.offene_stellen"
+msgid "Offene Stellen"
+msgstr "Offene Stellen"
+
+#. crm.public.ohne_crm_anmeldung
+msgctxt "crm.public.ohne_crm_anmeldung"
+msgid "ohne CRM-Anmeldung"
+msgstr "ohne CRM-Anmeldung"
+
+#. crm.public.ohne_import_weiter
+msgctxt "crm.public.ohne_import_weiter"
+msgid "Ohne Import weiter →"
+msgstr "Ohne Import weiter →"
+
+#. crm.public.online_terminbuchung
+msgctxt "crm.public.online_terminbuchung"
+msgid "Online-Terminbuchung"
+msgstr "Online-Terminbuchung"
+
+#. crm.public.online_terminbuchung_ist_derzeit_deaktiviert
+msgctxt "crm.public.online_terminbuchung_ist_derzeit_deaktiviert"
+msgid "Online-Terminbuchung ist derzeit deaktiviert."
+msgstr "Online-Terminbuchung ist derzeit deaktiviert."
+
+#. crm.public.ort
+msgctxt "crm.public.ort"
+msgid "Ort"
+msgstr "Ort"
+
+#. crm.public.pause
+msgctxt "crm.public.pause"
+msgid "Pause"
+msgstr "Pause"
+
+#. crm.public.pause_beenden
+msgctxt "crm.public.pause_beenden"
+msgid "Pause beenden"
+msgstr "Pause beenden"
+
+#. crm.public.pause_paren
+msgctxt "crm.public.pause_paren"
+msgid "(Pause"
+msgstr "(Pause"
+
+#. crm.public.pause_starten
+msgctxt "crm.public.pause_starten"
+msgid "Pause starten"
+msgstr "Pause starten"
+
+#. crm.public.pdf_bild_oder_word_max_10_dateien_10_mb
+msgctxt "crm.public.pdf_bild_oder_word_max_10_dateien_10_mb"
+msgid "PDF, Bild oder Word — max. 10 Dateien à 10 MB."
+msgstr "PDF, Bild oder Word — max. 10 Dateien à 10 MB."
+
+#. crm.public.pin
+msgctxt "crm.public.pin"
+msgid "PIN"
+msgstr "PIN"
+
+#. crm.public.pin_anfrage_pruefen
+msgctxt "crm.public.pin_anfrage_pruefen"
+msgid "PIN-Anfrage prüfen"
+msgstr "PIN-Anfrage prüfen"
+
+#. crm.public.pin_gespeichert_sie_koennen_sich_an_der_stempeluhr_anmelden
+msgctxt "crm.public.pin_gespeichert_sie_koennen_sich_an_der_stempeluhr_anmelden"
+msgid "PIN gespeichert. Sie können sich an der Stempeluhr anmelden."
+msgstr "PIN gespeichert. Sie können sich an der Stempeluhr anmelden."
+
+#. crm.public.pin_hilfe_anfordern
+msgctxt "crm.public.pin_hilfe_anfordern"
+msgid "PIN-Hilfe anfordern"
+msgstr "PIN-Hilfe anfordern"
+
+#. crm.public.pin_speichern
+msgctxt "crm.public.pin_speichern"
+msgid "PIN speichern"
+msgstr "PIN speichern"
+
+#. crm.public.pin_vergessen
+msgctxt "crm.public.pin_vergessen"
+msgid "PIN vergessen?"
+msgstr "PIN vergessen?"
+
+#. crm.public.pin_wiederholen
+msgctxt "crm.public.pin_wiederholen"
+msgid "PIN wiederholen"
+msgstr "PIN wiederholen"
+
+#. crm.public.pins_stimmen_nicht_ueberein
+msgctxt "crm.public.pins_stimmen_nicht_ueberein"
+msgid "PINs stimmen nicht überein."
+msgstr "PINs stimmen nicht überein."
+
+#. crm.public.praktikum_ausbildung
+msgctxt "crm.public.praktikum_ausbildung"
+msgid "Praktikum / Ausbildung"
+msgstr "Praktikum / Ausbildung"
+
+#. crm.public.rechtstexte_sind_generator_entwuerfe_bitte_pruefen_und_bei_bedarf_anpass
+msgctxt "crm.public.rechtstexte_sind_generator_entwuerfe_bitte_pruefen_und_bei_bedarf_anpass"
+msgid "Rechtstexte sind Generator-Entwürfe. Bitte prüfen und bei Bedarf anpassen."
+msgstr "Rechtstexte sind Generator-Entwürfe. Bitte prüfen und bei Bedarf anpassen."
+
+#. crm.public.retention_hint
+msgctxt "crm.public.retention_hint"
+msgid "Ihre Angaben speichern wir nur für dieses Bewerbungsverfahren. Nach Absage oder Verfahrensende löschen wir sie in der Regel nach {months} Monaten (laufende Verfahren ausgenommen)."
+msgstr "Ihre Angaben speichern wir nur für dieses Bewerbungsverfahren. Nach Absage oder Verfahrensende löschen wir sie in der Regel nach {months} Monaten (laufende Verfahren ausgenommen)."
+
+#. crm.public.seit
+msgctxt "crm.public.seit"
+msgid "seit"
+msgstr "seit"
+
+#. crm.public.seite_im_aufbau
+msgctxt "crm.public.seite_im_aufbau"
+msgid "Seite im Aufbau"
+msgstr "Seite im Aufbau"
+
+#. crm.public.service_selected
+msgctxt "crm.public.service_selected"
+msgid "Leistung: {title}"
+msgstr "Leistung: {title}"
+
+#. crm.public.sie_koennen_die_einrichtung_jederzeit_unterbrechen_und_spaeter_nach_der
+msgctxt "crm.public.sie_koennen_die_einrichtung_jederzeit_unterbrechen_und_spaeter_nach_der"
+msgid "Sie können die Einrichtung jederzeit unterbrechen und später nach der Anmeldung fortsetzen. Ein Abbruch hinterlässt keine kaputte Installation."
+msgstr "Sie können die Einrichtung jederzeit unterbrechen und später nach der Anmeldung fortsetzen. Ein Abbruch hinterlässt keine kaputte Installation."
+
+#. crm.public.sie_koennen_jederzeit_abbrechen_und_spaeter_nach_der_anmeldung_weitermac
+msgctxt "crm.public.sie_koennen_jederzeit_abbrechen_und_spaeter_nach_der_anmeldung_weitermac"
+msgid "Sie können jederzeit abbrechen und später nach der Anmeldung weitermachen. Ein Abbruch hinterlässt keine kaputte Installation — Ihr Zwischenstand wird gespeichert."
+msgstr "Sie können jederzeit abbrechen und später nach der Anmeldung weitermachen. Ein Abbruch hinterlässt keine kaputte Installation — Ihr Zwischenstand wird gespeichert."
+
+#. crm.public.sitzung_abgelaufen_bitte_seite_neu_laden
+msgctxt "crm.public.sitzung_abgelaufen_bitte_seite_neu_laden"
+msgid "Sitzung abgelaufen — bitte Seite neu laden."
+msgstr "Sitzung abgelaufen — bitte Seite neu laden."
+
+#. crm.public.slots_count
+msgctxt "crm.public.slots_count"
+msgid "{count} freie Zeiten — bitte eine auswählen:"
+msgstr "{count} freie Zeiten — bitte eine auswählen:"
+
+#. crm.public.sonderurlaub
+msgctxt "crm.public.sonderurlaub"
+msgid "Sonderurlaub"
+msgstr "Sonderurlaub"
+
+#. crm.public.sonderurlaub_beantragt
+msgctxt "crm.public.sonderurlaub_beantragt"
+msgid "Sonderurlaub beantragt"
+msgstr "Sonderurlaub beantragt"
+
+#. crm.public.sonstiges
+msgctxt "crm.public.sonstiges"
+msgid "Sonstiges"
+msgstr "Sonstiges"
+
+#. crm.public.sonstiges_beantragt
+msgctxt "crm.public.sonstiges_beantragt"
+msgid "Sonstiges beantragt"
+msgstr "Sonstiges beantragt"
+
+#. crm.public.status
+msgctxt "crm.public.status"
+msgid "Status:"
+msgstr "Status:"
+
+#. crm.public.stelle
+msgctxt "crm.public.stelle"
+msgid "Stelle"
+msgstr "Stelle"
+
+#. crm.public.stelle_nicht_gefunden_oder_nicht_veroeffentlicht
+msgctxt "crm.public.stelle_nicht_gefunden_oder_nicht_veroeffentlicht"
+msgid "Stelle nicht gefunden oder nicht veröffentlicht."
+msgstr "Stelle nicht gefunden oder nicht veröffentlicht."
+
+#. crm.public.stellenangebote
+msgctxt "crm.public.stellenangebote"
+msgid "Stellenangebote"
+msgstr "Stellenangebote"
+
+#. crm.public.stempeluhr
+msgctxt "crm.public.stempeluhr"
+msgid "Stempeluhr"
+msgstr "Stempeluhr"
+
+#. crm.public.stempeluhr_nicht_verfuegbar_keine_datenbank
+msgctxt "crm.public.stempeluhr_nicht_verfuegbar_keine_datenbank"
+msgid "Stempeluhr nicht verfügbar (keine Datenbank)."
+msgstr "Stempeluhr nicht verfügbar (keine Datenbank)."
+
+#. crm.public.stempeluhr_pin_anfrage
+msgctxt "crm.public.stempeluhr_pin_anfrage"
+msgid "Stempeluhr — PIN-Anfrage"
+msgstr "Stempeluhr — PIN-Anfrage"
+
+#. crm.public.stempelung_erfasst
+msgctxt "crm.public.stempelung_erfasst"
+msgid "Stempelung erfasst."
+msgstr "Stempelung erfasst."
+
+#. crm.public.step_of
+msgctxt "crm.public.step_of"
+msgid "Schritt {step} von 6"
+msgstr "Schritt {step} von 6"
+
+#. crm.public.systempruefung
+msgctxt "crm.public.systempruefung"
+msgid "Systemprüfung"
+msgstr "Systemprüfung"
+
+#. crm.public.teilzeit
+msgctxt "crm.public.teilzeit"
+msgid "Teilzeit"
+msgstr "Teilzeit"
+
+#. crm.public.telefon
+msgctxt "crm.public.telefon"
+msgid "Telefon"
+msgstr "Telefon"
+
+#. crm.public.telefon_2
+msgctxt "crm.public.telefon_2"
+msgid "Telefon:"
+msgstr "Telefon:"
+
+#. crm.public.telefon_optional
+msgctxt "crm.public.telefon_optional"
+msgid "Telefon (optional)"
+msgstr "Telefon (optional)"
+
+#. crm.public.termin
+msgctxt "crm.public.termin"
+msgid "Termin"
+msgstr "Termin"
+
+#. crm.public.termin_gebucht
+msgctxt "crm.public.termin_gebucht"
+msgid "Termin gebucht"
+msgstr "Termin gebucht"
+
+#. crm.public.termin_verbindlich_buchen
+msgctxt "crm.public.termin_verbindlich_buchen"
+msgid "Termin verbindlich buchen"
+msgstr "Termin verbindlich buchen"
+
+#. crm.public.termin_waehlen
+msgctxt "crm.public.termin_waehlen"
+msgid "Termin wählen"
+msgstr "Termin wählen"
+
+#. crm.public.terminbuchung
+msgctxt "crm.public.terminbuchung"
+msgid "Terminbuchung"
+msgstr "Terminbuchung"
+
+#. crm.public.token_fehlt
+msgctxt "crm.public.token_fehlt"
+msgid "Token fehlt."
+msgstr "Token fehlt."
+
+#. crm.public.ueberstundenabbau
+msgctxt "crm.public.ueberstundenabbau"
+msgid "Überstundenabbau"
+msgstr "Überstundenabbau"
+
+#. crm.public.ueberstundenabbau_beantragt
+msgctxt "crm.public.ueberstundenabbau_beantragt"
+msgid "Überstundenabbau beantragt"
+msgstr "Überstundenabbau beantragt"
+
+#. crm.public.uhr
+msgctxt "crm.public.uhr"
+msgid "Uhr"
+msgstr "Uhr"
+
+#. crm.public.unbekannte_aktion
+msgctxt "crm.public.unbekannte_aktion"
+msgid "Unbekannte Aktion."
+msgstr "Unbekannte Aktion."
+
+#. crm.public.unbezahlter_urlaub
+msgctxt "crm.public.unbezahlter_urlaub"
+msgid "Unbezahlter Urlaub"
+msgstr "Unbezahlter Urlaub"
+
+#. crm.public.unbezahlter_urlaub_beantragt
+msgctxt "crm.public.unbezahlter_urlaub_beantragt"
+msgid "Unbezahlter Urlaub beantragt"
+msgstr "Unbezahlter Urlaub beantragt"
+
+#. crm.public.ungueltiges_datum
+msgctxt "crm.public.ungueltiges_datum"
+msgid "Ungültiges Datum."
+msgstr "Ungültiges Datum."
+
+#. crm.public.ungueltiges_formular_bitte_erneut_absenden
+msgctxt "crm.public.ungueltiges_formular_bitte_erneut_absenden"
+msgid "Ungültiges Formular. Bitte erneut absenden."
+msgstr "Ungültiges Formular. Bitte erneut absenden."
+
+#. crm.public.urlaub
+msgctxt "crm.public.urlaub"
+msgid "Urlaub"
+msgstr "Urlaub"
+
+#. crm.public.urlaub_beantragt
+msgctxt "crm.public.urlaub_beantragt"
+msgid "Urlaub beantragt"
+msgstr "Urlaub beantragt"
+
+#. crm.public.verfuegbare_zeiten
+msgctxt "crm.public.verfuegbare_zeiten"
+msgid "Verfügbare Zeiten"
+msgstr "Verfügbare Zeiten"
+
+#. crm.public.vielen_dank_ihre_bewerbung_ist_eingegangen_wir_melden_uns_bei_ihnen
+msgctxt "crm.public.vielen_dank_ihre_bewerbung_ist_eingegangen_wir_melden_uns_bei_ihnen"
+msgid "Vielen Dank — Ihre Bewerbung ist eingegangen. Wir melden uns bei Ihnen."
+msgstr "Vielen Dank — Ihre Bewerbung ist eingegangen. Wir melden uns bei Ihnen."
+
+#. crm.public.vollzeit
+msgctxt "crm.public.vollzeit"
+msgid "Vollzeit"
+msgstr "Vollzeit"
+
+#. crm.public.von
+msgctxt "crm.public.von"
+msgid "Von"
+msgstr "Von"
+
+#. crm.public.vorlage_nicht_verfuegbar
+msgctxt "crm.public.vorlage_nicht_verfuegbar"
+msgid "Vorlage nicht verfügbar."
+msgstr "Vorlage nicht verfügbar."
+
+#. crm.public.vorname
+msgctxt "crm.public.vorname"
+msgid "Vorname *"
+msgstr "Vorname *"
+
+#. crm.public.vorschau_das_formular_sehen_sie_hier_trotzdem_fuer_besucher_ist_die_onli
+msgctxt "crm.public.vorschau_das_formular_sehen_sie_hier_trotzdem_fuer_besucher_ist_die_onli"
+msgid "Vorschau: Das Formular sehen Sie hier trotzdem — für Besucher ist die Online-Buchung derzeit deaktiviert (Einstellungen → Kalender-Einbindung)."
+msgstr "Vorschau: Das Formular sehen Sie hier trotzdem — für Besucher ist die Online-Buchung derzeit deaktiviert (Einstellungen → Kalender-Einbindung)."
+
+#. crm.public.vorschau_online_terminbuchung
+msgctxt "crm.public.vorschau_online_terminbuchung"
+msgid "Vorschau · Online-Terminbuchung"
+msgstr "Vorschau · Online-Terminbuchung"
+
+#. crm.public.wartet_auf_hr_bestaetigung
+msgctxt "crm.public.wartet_auf_hr_bestaetigung"
+msgid "— wartet auf HR-Bestätigung."
+msgstr "— wartet auf HR-Bestätigung."
+
+#. crm.public.website
+msgctxt "crm.public.website"
+msgid "Website"
+msgstr "Website"
+
+#. crm.public.website_im_aufbau
+msgctxt "crm.public.website_im_aufbau"
+msgid "Website im Aufbau"
+msgstr "Website im Aufbau"
+
+#. crm.public.weiter
+msgctxt "crm.public.weiter"
+msgid "Weiter →"
+msgstr "Weiter →"
+
+#. crm.public.weiter_mit_auswahl
+msgctxt "crm.public.weiter_mit_auswahl"
+msgid "Weiter mit Auswahl →"
+msgstr "Weiter mit Auswahl →"
+
+#. crm.public.weitere_benutzer_optional
+msgctxt "crm.public.weitere_benutzer_optional"
+msgid "Weitere Benutzer (optional)"
+msgstr "Weitere Benutzer (optional)"
+
+#. crm.public.weiteren_benutzer_hinzufuegen
+msgctxt "crm.public.weiteren_benutzer_hinzufuegen"
+msgid "+ Weiteren Benutzer hinzufügen"
+msgstr "+ Weiteren Benutzer hinzufügen"
+
+#. crm.public.weiteren_inhaber_hinzufuegen
+msgctxt "crm.public.weiteren_inhaber_hinzufuegen"
+msgid "+ Weiteren Inhaber hinzufügen"
+msgstr "+ Weiteren Inhaber hinzufügen"
+
+#. crm.public.wenn_der_mitarbeiter_bekannt_ist_wurde_die_personalabteilung_benachricht
+msgctxt "crm.public.wenn_der_mitarbeiter_bekannt_ist_wurde_die_personalabteilung_benachricht"
+msgid "Wenn der Mitarbeiter bekannt ist, wurde die Personalabteilung benachrichtigt."
+msgstr "Wenn der Mitarbeiter bekannt ist, wurde die Personalabteilung benachrichtigt."
+
+#. crm.public.wir_bereiten_die_website_vor_bitte_schauen_sie_bald_wieder_vorbei
+msgctxt "crm.public.wir_bereiten_die_website_vor_bitte_schauen_sie_bald_wieder_vorbei"
+msgid "Wir bereiten die Website vor. Bitte schauen Sie bald wieder vorbei."
+msgstr "Wir bereiten die Website vor. Bitte schauen Sie bald wieder vorbei."
+
+#. crm.public.wird_gesendet
+msgctxt "crm.public.wird_gesendet"
+msgid "Wird gesendet …"
+msgstr "Wird gesendet …"
+
+#. crm.public.z_b_attest_fotografieren_jpg_png_webp_pdf_max_5_dateien_10_mb
+msgctxt "crm.public.z_b_attest_fotografieren_jpg_png_webp_pdf_max_5_dateien_10_mb"
+msgid "z. B. Attest fotografieren. JPG/PNG/WebP/PDF, max. 5 Dateien à 10 MB."
+msgstr "z. B. Attest fotografieren. JPG/PNG/WebP/PDF, max. 5 Dateien à 10 MB."
+
+#. crm.public.zeiten_konnten_nicht_geladen_werden
+msgctxt "crm.public.zeiten_konnten_nicht_geladen_werden"
+msgid "Zeiten konnten nicht geladen werden."
+msgstr "Zeiten konnten nicht geladen werden."
+
+#. crm.public.zu_allen_stellen
+msgctxt "crm.public.zu_allen_stellen"
+msgid "Zu allen Stellen"
+msgstr "Zu allen Stellen"
+
+#. crm.public.zum_login
+msgctxt "crm.public.zum_login"
+msgid "Zum Login"
+msgstr "Zum Login"
+
+#. crm.public.zur_anmeldung
+msgctxt "crm.public.zur_anmeldung"
+msgid "Zur Anmeldung"
+msgstr "Zur Anmeldung"
+
+#. crm.public.zur_stempeluhr
+msgctxt "crm.public.zur_stempeluhr"
+msgid "Zur Stempeluhr"
+msgstr "Zur Stempeluhr"
+
+#. crm.public.zurueck
+msgctxt "crm.public.zurueck"
+msgid "Zurück"
+msgstr "Zurück"
+
+#. crm.public.zurueck_2
+msgctxt "crm.public.zurueck_2"
+msgid "← Zurück"
+msgstr "← Zurück"
+
+#. crm.public.zurueck_zu_website_seiten
+msgctxt "crm.public.zurueck_zu_website_seiten"
+msgid "Zurück zu Website → Seiten"
+msgstr "Zurück zu Website → Seiten"
+
 #. crm.register.email_hint
 msgctxt "crm.register.email_hint"
 msgid "Die Domain muss per DNS erreichbar sein (MX/A)."

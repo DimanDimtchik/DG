@@ -59,6 +59,10 @@ if (!function_exists('dg_storage_path')) {
 
 require_once DG_ROOT . '/src/autoload.php';
 
+if (class_exists('UiLocale')) {
+    UiLocale::boot();
+}
+
 // Session-Name wie Login/App::boot — sonst sieht /install.php die Anmeldung nicht.
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_name(InstallAuthGate::resolveSessionName());
@@ -82,7 +86,7 @@ if ($apiAction !== '') {
         if (InstallOwnerBootstrap::requiresAuthGate() && InstallAuthGate::currentAdmin() === null) {
             http_response_code(403);
             header('Content-Type: application/json; charset=utf-8');
-            echo json_encode(['ok' => false, 'error' => 'Anmeldung erforderlich.']);
+            echo json_encode(['ok' => false, 'error' => PublicUiText::message('Anmeldung erforderlich.')]);
             exit;
         }
         $type = (string) ($_GET['type'] ?? '');
@@ -90,7 +94,7 @@ if ($apiAction !== '') {
         if ($csv === null) {
             http_response_code(404);
             header('Content-Type: application/json; charset=utf-8');
-            echo json_encode(['ok' => false, 'error' => 'Vorlage nicht verfügbar.']);
+            echo json_encode(['ok' => false, 'error' => PublicUiText::message('Vorlage nicht verfügbar.')]);
             exit;
         }
         header('Content-Type: text/csv; charset=utf-8');
@@ -102,13 +106,13 @@ if ($apiAction !== '') {
     header('Content-Type: application/json; charset=utf-8');
     if (InstallOwnerBootstrap::requiresAuthGate() && InstallAuthGate::currentAdmin() === null) {
         http_response_code(403);
-        echo json_encode(['ok' => false, 'error' => 'Anmeldung erforderlich.']);
+        echo json_encode(['ok' => false, 'error' => PublicUiText::message('Anmeldung erforderlich.')]);
         exit;
     }
     $wizardSession = $_SESSION['install_wizard'] ?? [];
     if (empty($wizardSession['install_ready'])) {
         http_response_code(403);
-        echo json_encode(['ok' => false, 'error' => 'Installation nicht bereit.']);
+        echo json_encode(['ok' => false, 'error' => PublicUiText::message('Installation nicht bereit.')]);
         exit;
     }
 
@@ -134,17 +138,18 @@ if ($apiAction !== '') {
     }
 
     http_response_code(404);
-    echo json_encode(['ok' => false, 'error' => 'Unbekannte Aktion.']);
+    echo json_encode(['ok' => false, 'error' => PublicUiText::message('Unbekannte Aktion.')]);
     exit;
 }
 
 $lockFile = DG_STORAGE . '/.installed';
 if (is_file($lockFile)) {
     http_response_code(403);
-    echo '<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Gesperrt</title></head>';
+    $lang = htmlspecialchars(UiLocale::htmlLang(), ENT_QUOTES, 'UTF-8');
+    echo '<!doctype html><html lang="' . $lang . '"><head><meta charset="utf-8"><title>' . htmlspecialchars(PublicUiText::shown('Gesperrt'), ENT_QUOTES, 'UTF-8') . '</title></head>';
     echo '<body style="font-family:sans-serif;padding:3rem;text-align:center">';
-    echo '<h1>Installation bereits abgeschlossen</h1>';
-    echo '<p>Diese Seite ist gesperrt. <a href="/login">Zum Login</a></p></body></html>';
+    echo '<h1>' . htmlspecialchars(PublicUiText::shown('Installation bereits abgeschlossen'), ENT_QUOTES, 'UTF-8') . '</h1>';
+    echo '<p>' . htmlspecialchars(PublicUiText::shown('Diese Seite ist gesperrt.'), ENT_QUOTES, 'UTF-8') . ' <a href="/login">' . htmlspecialchars(PublicUiText::shown('Zum Login'), ENT_QUOTES, 'UTF-8') . '</a></p></body></html>';
     exit;
 }
 
@@ -1149,11 +1154,11 @@ $installSuccessShowCrm = $installSuccessHost !== '' && (
 );
 
 ?><!doctype html>
-<html lang="de">
+<html lang="<?= View::escape(UiLocale::htmlLang()) ?>">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CRM Installation<?= $done ? '' : (' – Schritt ' . $step . ' von 6') ?></title>
+<title><?= View::escape(PublicUiText::shown('CRM Installation') . ($done ? '' : (' – ' . UiLocale::tf('crm.public.step_of', ['step' => (string) $step], 'Schritt ' . $step . ' von 6')))) ?></title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,sans-serif;background:#f4f5f7;color:#1e293b;line-height:1.6}
@@ -1222,35 +1227,34 @@ input:focus,select:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px 
 <div class="wrap">
 
 <div class="card" style="padding:1.25rem 2rem">
-<h1>CRM Installation</h1>
+<h1><?= PublicUiText::e('CRM Installation') ?></h1>
 <p style="color:#64748b;font-size:.85rem">Version <?= htmlspecialchars($version) ?></p>
 <?php if (!$done && !$importRunning): ?>
-<p style="color:#64748b;font-size:.85rem;margin-top:.5rem">Sie können jederzeit abbrechen und später nach der Anmeldung weitermachen.
-Ein Abbruch hinterlässt keine kaputte Installation — Ihr Zwischenstand wird gespeichert.</p>
+<p style="color:#64748b;font-size:.85rem;margin-top:.5rem"><?= PublicUiText::e('Sie können jederzeit abbrechen und später nach der Anmeldung weitermachen. Ein Abbruch hinterlässt keine kaputte Installation — Ihr Zwischenstand wird gespeichert.') ?></p>
 <?php endif; ?>
 </div>
 
 <?php if (!$done && !$importRunning): ?>
 <div class="steps">
-    <div class="step-indicator <?= $step === 1 ? 'active' : ($step > 1 ? 'done' : '') ?>">1. DB</div>
-    <div class="step-indicator <?= $step === 2 ? 'active' : ($step > 2 ? 'done' : '') ?>">2. Domain</div>
-    <div class="step-indicator <?= $step === 3 ? 'active' : ($step > 3 ? 'done' : '') ?>">3. Firma</div>
-    <div class="step-indicator <?= $step === 4 ? 'active' : ($step > 4 ? 'done' : '') ?>">4. Recht</div>
-    <div class="step-indicator <?= $step === 5 ? 'active' : ($step > 5 ? 'done' : '') ?>">5. Import</div>
-    <div class="step-indicator <?= $step === 6 ? 'active' : '' ?>">6. Benutzer</div>
+    <div class="step-indicator <?= $step === 1 ? 'active' : ($step > 1 ? 'done' : '') ?>"><?= PublicUiText::e('1. DB') ?></div>
+    <div class="step-indicator <?= $step === 2 ? 'active' : ($step > 2 ? 'done' : '') ?>"><?= PublicUiText::e('2. Domain') ?></div>
+    <div class="step-indicator <?= $step === 3 ? 'active' : ($step > 3 ? 'done' : '') ?>"><?= PublicUiText::e('3. Firma') ?></div>
+    <div class="step-indicator <?= $step === 4 ? 'active' : ($step > 4 ? 'done' : '') ?>"><?= PublicUiText::e('4. Recht') ?></div>
+    <div class="step-indicator <?= $step === 5 ? 'active' : ($step > 5 ? 'done' : '') ?>"><?= PublicUiText::e('5. Import') ?></div>
+    <div class="step-indicator <?= $step === 6 ? 'active' : '' ?>"><?= PublicUiText::e('6. Benutzer') ?></div>
 </div>
 <?php endif; ?>
 
 <?php if (!empty($errors)): ?>
 <div class="errors"><ul>
-<?php foreach ($errors as $e): ?><li><?= htmlspecialchars($e) ?></li><?php endforeach; ?>
+<?php foreach ($errors as $e): ?><li><?= htmlspecialchars(PublicUiText::message((string) $e)) ?></li><?php endforeach; ?>
 </ul></div>
 <?php endif; ?>
 
 <?php if ($importRunning): ?>
 <div class="card" data-install-import-root data-install-import="1">
-    <h2>Daten werden importiert …</h2>
-    <p class="hint">Die Installation ist abgeschlossen. Ihre Daten werden jetzt importiert — bitte dieses Fenster geöffnet lassen.</p>
+    <h2><?= PublicUiText::e('Daten werden importiert …') ?></h2>
+    <p class="hint"><?= PublicUiText::e('Die Installation ist abgeschlossen. Ihre Daten werden jetzt importiert — bitte dieses Fenster geöffnet lassen.') ?></p>
 
     <div class="dg-install-sync" data-install-sync-panel aria-live="polite">
         <div class="dg-install-sync__bar" aria-hidden="true">
@@ -1262,17 +1266,17 @@ Ein Abbruch hinterlässt keine kaputte Installation — Ihr Zwischenstand wird g
                 <?= htmlspecialchars((string) ($job['label'] ?? 'Import')) ?>
             </li>
             <?php endforeach; ?>
-            <li class="dg-install-sync__step" data-job="done">Abschluss</li>
+            <li class="dg-install-sync__step" data-job="done"><?= PublicUiText::e('Abschluss') ?></li>
         </ol>
-        <p class="dg-install-sync__status" data-install-sync-status>Import wird vorbereitet …</p>
+        <p class="dg-install-sync__status" data-install-sync-status><?= PublicUiText::e('Import wird vorbereitet …') ?></p>
         <p class="dg-install-sync__error" data-install-sync-error hidden></p>
     </div>
 </div>
 
 <div class="card" id="install-success-panel" hidden>
     <div class="success" style="border:none;background:transparent;padding:0">
-        <h2>Installation erfolgreich!</h2>
-        <p style="margin-bottom:1rem">Einladungen wurden an folgende E-Mail-Adressen gesendet:</p>
+        <h2><?= PublicUiText::e('Installation erfolgreich!') ?></h2>
+        <p style="margin-bottom:1rem"><?= PublicUiText::e('Einladungen wurden an folgende E-Mail-Adressen gesendet:') ?></p>
         <?php foreach ($wizard['invited'] ?? [] as $inv): ?>
         <p><strong><?= htmlspecialchars($inv['name']) ?></strong> – <?= htmlspecialchars($inv['email']) ?></p>
         <?php endforeach; ?>
@@ -1285,19 +1289,19 @@ Ein Abbruch hinterlässt keine kaputte Installation — Ihr Zwischenstand wird g
             <?php endif; ?>
         </div>
         <?php endif; ?>
-        <p style="margin-top:1rem"><a href="/login" class="btn">Zum Login</a></p>
+        <p style="margin-top:1rem"><a href="/login" class="btn"><?= PublicUiText::e('Zum Login') ?></a></p>
     </div>
 </div>
 <script src="/assets/js/install-import.js" defer></script>
 
 <?php elseif ($done): ?>
 <div class="success">
-    <h2>Installation erfolgreich!</h2>
-    <p style="margin-bottom:1rem">Einladungen wurden an folgende E-Mail-Adressen gesendet:</p>
+    <h2><?= PublicUiText::e('Installation erfolgreich!') ?></h2>
+    <p style="margin-bottom:1rem"><?= PublicUiText::e('Einladungen wurden an folgende E-Mail-Adressen gesendet:') ?></p>
     <?php foreach ($wizard['invited'] ?? [] as $inv): ?>
     <p><strong><?= htmlspecialchars($inv['name']) ?></strong> – <?= htmlspecialchars($inv['email']) ?></p>
     <?php endforeach; ?>
-    <p style="margin-top:1rem;font-size:.85rem;color:#64748b">Jeder eingeladene Benutzer erhält eine E-Mail mit einem Bestätigungslink. Nach Klick auf den Link wird ein Passwort vergeben und das Konto aktiviert.</p>
+    <p style="margin-top:1rem;font-size:.85rem;color:#64748b"><?= PublicUiText::e('Jeder eingeladene Benutzer erhält eine E-Mail mit einem Bestätigungslink. Nach Klick auf den Link wird ein Passwort vergeben und das Konto aktiviert.') ?></p>
 
     <?php if ($installSuccessShowCrm): ?>
     <div class="hint-box" style="text-align:left;margin-top:1.5rem">
@@ -1313,28 +1317,28 @@ Ein Abbruch hinterlässt keine kaputte Installation — Ihr Zwischenstand wird g
     <?php endif; ?>
 
     <div class="hint-box" style="text-align:left;margin-top:1.5rem">
-        <h3>Ihre Website</h3>
-        <p>Impressum, Datenschutz, AGB, Startseite und Kontaktformular wurden automatisch angelegt.</p>
-        <p>Die öffentliche Website ist im <strong>Wartungsmodus</strong> – Besucher sehen eine Aufbau-Seite, bis Sie im CRM unter <strong>Website → Seiten</strong> den Wartungsmodus ausschalten.</p>
-        <p style="font-size:.85rem;color:#64748b">Rechtstexte sind Generator-Entwürfe. Bitte prüfen und bei Bedarf anpassen.</p>
+        <h3><?= PublicUiText::e('Ihre Website') ?></h3>
+        <p><?= PublicUiText::e('Impressum, Datenschutz, AGB, Startseite und Kontaktformular wurden automatisch angelegt.') ?></p>
+        <p><?= PublicUiText::e('Die öffentliche Website ist im Wartungsmodus – Besucher sehen eine Aufbau-Seite, bis Sie im CRM unter Website → Seiten den Wartungsmodus ausschalten.') ?></p>
+        <p style="font-size:.85rem;color:#64748b"><?= PublicUiText::e('Rechtstexte sind Generator-Entwürfe. Bitte prüfen und bei Bedarf anpassen.') ?></p>
     </div>
 
     <?php if (!empty($wizard['hints'])): ?>
     <div class="hint-box" style="text-align:left;margin-top:1.5rem">
-        <h3>Fehlende Angaben – bitte später ergänzen</h3>
+        <h3><?= PublicUiText::e('Fehlende Angaben – bitte später ergänzen') ?></h3>
         <?php foreach ($wizard['hints'] as $h): ?>
         <p><strong><?= htmlspecialchars($h['field']) ?>:</strong> <?= $h['text'] ?></p>
         <?php endforeach; ?>
     </div>
     <?php endif; ?>
 
-    <p style="margin-top:1.5rem"><a href="/login" class="btn">Zum Login</a></p>
+    <p style="margin-top:1.5rem"><a href="/login" class="btn"><?= PublicUiText::e('Zum Login') ?></a></p>
 </div>
 
 <?php elseif ($step === 1): ?>
 
 <div class="card">
-<h2>Systemprüfung</h2>
+<h2><?= PublicUiText::e('Systemprüfung') ?></h2>
 <?php foreach ($checks as $label => $ok): ?>
 <div class="check">
     <span class="<?= $ok ? 'ok' : 'fail' ?>"><?= $ok ? '&#10003;' : '&#10007;' ?></span>
@@ -1346,7 +1350,7 @@ Ein Abbruch hinterlässt keine kaputte Installation — Ihr Zwischenstand wird g
 <form method="post" class="card">
 <input type="hidden" name="step" value="1">
 <?php if ($installSharedCore): ?>
-<h2>Datenbank</h2>
+<h2><?= PublicUiText::e('Datenbank') ?></h2>
 <input type="hidden" name="use_existing_db" value="1">
 <?php if ($preparedDbUi !== null): ?>
 <input type="hidden" name="use_prepared_db" value="1">
@@ -1365,7 +1369,7 @@ Ein Abbruch hinterlässt keine kaputte Installation — Ihr Zwischenstand wird g
 </div>
 <?php endif; ?>
 <?php elseif ($kasHidden): ?>
-<h2>Datenbank</h2>
+<h2><?= PublicUiText::e('Datenbank') ?></h2>
 <p class="hint">Die Datenbank wird im Hintergrund über Ihr Hosting eingerichtet. Sie brauchen keine Server-Zugangsdaten.</p>
 <label>
     <input type="radio" name="use_existing_db" value="0" <?= !$dbUseExistingDefault ? 'checked' : '' ?>
@@ -1464,7 +1468,7 @@ Ein Abbruch hinterlässt keine kaputte Installation — Ihr Zwischenstand wird g
 </div>
 
 <div class="nav-buttons">
-    <button type="submit" class="btn" <?= $allPassed ? '' : 'disabled' ?>>Weiter →</button>
+    <button type="submit" class="btn" <?= $allPassed ? '' : 'disabled' ?>><?= PublicUiText::e('Weiter →') ?></button>
 </div>
 </form>
 
@@ -1621,7 +1625,7 @@ if ($hasDomain || $hasEmail) {
 ?>
 
 <div style="margin-top:16px; display:flex; gap:8px;">
-    <button type="submit" class="btn">Weiter →</button>
+    <button type="submit" class="btn"><?= PublicUiText::e('Weiter →') ?></button>
 </div>
 </form>
 
@@ -1682,8 +1686,8 @@ if ($hasDomain || $hasEmail) {
 <input type="tel" name="company_phone" value="<?= htmlspecialchars($wizard['company']['phone'] ?? '') ?>">
 
 <div class="nav-buttons">
-    <a href="?step=1" class="btn btn-secondary">← Zurück</a>
-    <button type="submit" class="btn">Weiter →</button>
+    <a href="?step=1" class="btn btn-secondary"><?= PublicUiText::e('← Zurück') ?></a>
+    <button type="submit" class="btn"><?= PublicUiText::e('Weiter →') ?></button>
 </div>
 </form>
 
@@ -1763,8 +1767,8 @@ foreach ($owners as $i => $o):
 <input type="text" name="chamber_name" value="<?= htmlspecialchars($wizard['legal']['chamber_name'] ?? '') ?>" placeholder="z.B. BRAO, StBerG – www.brak.de">
 
 <div class="nav-buttons">
-    <a href="?step=2" class="btn btn-secondary">← Zurück</a>
-    <button type="submit" class="btn">Weiter →</button>
+    <a href="?step=2" class="btn btn-secondary"><?= PublicUiText::e('← Zurück') ?></a>
+    <button type="submit" class="btn"><?= PublicUiText::e('Weiter →') ?></button>
 </div>
 </form>
 
@@ -1850,9 +1854,9 @@ $selectedSource = InstallImportSourcePresets::normalize($wizard['import']['sourc
 <?php endforeach; ?>
 
 <div class="nav-buttons">
-    <a href="?step=4" class="btn btn-secondary">← Zurück</a>
-    <button type="submit" class="btn" name="import_skip" value="1">Ohne Import weiter →</button>
-    <button type="submit" class="btn btn-secondary" name="import_continue" value="1">Weiter mit Auswahl →</button>
+    <a href="?step=4" class="btn btn-secondary"><?= PublicUiText::e('← Zurück') ?></a>
+    <button type="submit" class="btn" name="import_skip" value="1"><?= PublicUiText::e('Ohne Import weiter →') ?></button>
+    <button type="submit" class="btn btn-secondary" name="import_continue" value="1"><?= PublicUiText::e('Weiter mit Auswahl →') ?></button>
 </div>
 </form>
 
@@ -1927,7 +1931,7 @@ $ownerAlreadyActive = is_array($ownerMarker ?? null) && !empty($ownerMarker['ema
 </div>
 <?php endif; ?>
 
-<h2>Weitere Benutzer (optional)</h2>
+<h2><?= PublicUiText::e('Weitere Benutzer (optional)') ?></h2>
 <p class="hint">Weitere Mitarbeiter können hier eingeladen oder später im CRM angelegt werden.</p>
 
 <div id="users">
@@ -1959,8 +1963,8 @@ foreach ($extraUsers as $i => $u):
 <button type="button" class="add-btn" onclick="addUser()">+ Weiteren Benutzer hinzufügen</button>
 
 <div class="nav-buttons">
-    <a href="?step=5" class="btn btn-secondary">← Zurück</a>
-    <button type="submit" class="btn">Installation abschließen</button>
+    <a href="?step=5" class="btn btn-secondary"><?= PublicUiText::e('← Zurück') ?></a>
+    <button type="submit" class="btn"><?= PublicUiText::e('Installation abschließen') ?></button>
 </div>
 </form>
 

@@ -540,6 +540,7 @@ spl_autoload_register(static function (string $class): void {
         'WebsiteMenuIcons' => '/src/Website/WebsiteMenuIcons.php',
         'WebsiteMaintenanceSettings' => '/src/Website/WebsiteMaintenanceSettings.php',
         'WebsiteUiText' => '/src/Website/WebsiteUiText.php',
+        'PublicUiText' => '/src/Website/PublicUiText.php',
         'WebsiteMaintenanceRenderer' => '/src/Website/WebsiteMaintenanceRenderer.php',
         'SupportAccessService' => '/src/Support/SupportAccessService.php',
         'SupportHubClient' => '/src/Support/SupportHubClient.php',

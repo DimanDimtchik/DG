@@ -9,6 +9,18 @@
   var config = window.tkPublicBooking || {};
   var articles = Array.isArray(config.articles) ? config.articles : [];
   var employees = Array.isArray(config.employees) ? config.employees : [];
+  var i18n = config.i18n || {};
+
+  function t(key, fallback) {
+    var value = i18n[key];
+    return (typeof value === 'string' && value !== '') ? value : fallback;
+  }
+
+  function tpl(template, vars) {
+    return String(template || '').replace(/\{(\w+)\}/g, function (_, name) {
+      return Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name]) : '';
+    });
+  }
 
   var state = {
     step: 1,
@@ -77,7 +89,7 @@
     var dateParts = parts[0].split('-');
     var time = parts[1].slice(0, 5);
     if (dateParts.length === 3) {
-      return dateParts[2] + '.' + dateParts[1] + '.' + dateParts[0] + ', ' + time + ' Uhr';
+      return dateParts[2] + '.' + dateParts[1] + '.' + dateParts[0] + ', ' + time + ' ' + t('uhr', 'Uhr');
     }
     return parts[0] + ' ' + time;
   }
@@ -102,12 +114,12 @@
     slotsEl.innerHTML = '';
     if (!slots || slots.length === 0) {
       if (slotsHint) {
-        slotsHint.textContent = 'An diesem Tag sind keine Termine frei.';
+        slotsHint.textContent = t('noSlots', 'An diesem Tag sind keine Termine frei.');
       }
       return;
     }
     if (slotsHint) {
-      slotsHint.textContent = slots.length + ' freie Zeiten — bitte eine auswählen:';
+      slotsHint.textContent = tpl(t('slotsCount', '{count} freie Zeiten — bitte eine auswählen:'), { count: slots.length });
     }
     slots.forEach(function (slot) {
       var btn = document.createElement('button');
@@ -141,7 +153,7 @@
       return;
     }
     if (slotsHint) {
-      slotsHint.textContent = 'Freie Zeiten werden geladen …';
+      slotsHint.textContent = t('loadingSlots', 'Freie Zeiten werden geladen …');
     }
     var params = new URLSearchParams({
       date: dateInput.value,
@@ -154,7 +166,7 @@
         if (!data.success) {
           renderSlots([]);
           if (slotsHint) {
-            slotsHint.textContent = data.message || 'Zeiten konnten nicht geladen werden.';
+            slotsHint.textContent = data.message || t('slotsFailed', 'Zeiten konnten nicht geladen werden.');
           }
           return;
         }
@@ -163,7 +175,7 @@
       .catch(function () {
         renderSlots([]);
         if (slotsHint) {
-          slotsHint.textContent = 'Zeiten konnten nicht geladen werden.';
+          slotsHint.textContent = t('slotsFailed', 'Zeiten konnten nicht geladen werden.');
         }
       });
   }
@@ -197,7 +209,7 @@
       document.getElementById('tk-book-article-id').value = String(id);
       if (selectedServiceEl) {
         selectedServiceEl.hidden = false;
-        selectedServiceEl.textContent = 'Leistung: ' + state.articleTitle;
+        selectedServiceEl.textContent = tpl(t('servicePrefix', 'Leistung: {title}'), { title: state.articleTitle });
       }
       if (employeeField) {
         employeeField.hidden = !state.usesEmployees;
@@ -240,7 +252,7 @@
       setError('');
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Wird gesendet …';
+        submitBtn.textContent = t('sending', 'Wird gesendet …');
       }
       var body = new FormData(form);
       fetch(config.apiBook || '/api/public-booking', {
@@ -255,7 +267,7 @@
         })
         .then(function (result) {
           if (!result.ok || !result.data.success) {
-            throw new Error((result.data && result.data.message) || 'Buchung fehlgeschlagen.');
+            throw new Error((result.data && result.data.message) || t('bookFailed', 'Buchung fehlgeschlagen.'));
           }
           if (successMessageEl && result.data.message) {
             successMessageEl.textContent = result.data.message;
@@ -263,12 +275,12 @@
           showStep('done');
         })
         .catch(function (error) {
-          setError(error && error.message ? error.message : 'Buchung fehlgeschlagen.');
+          setError(error && error.message ? error.message : t('bookFailed', 'Buchung fehlgeschlagen.'));
         })
         .finally(function () {
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.textContent = 'Termin verbindlich buchen';
+            submitBtn.textContent = t('bookSubmit', 'Termin verbindlich buchen');
           }
         });
     });
