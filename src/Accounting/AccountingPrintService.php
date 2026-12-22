@@ -215,7 +215,19 @@ final class AccountingPrintService
     .vd-fold-marks::before { top: 87mm; }
     .vd-fold-marks::after { top: 192mm; }
     .vd-page-footer { display: none; }
-  }';
+    .vd-print-id {
+      display: block;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      font-size: 8pt;
+      color: #5c6678;
+    }
+    .vd-print-id__page::after { content: " · Seite " counter(page) " von " counter(pages); }
+    html[lang="en"] .vd-print-id__page::after { content: " · Page " counter(page) " of " counter(pages); }
+  }
+  .vd-print-id { display: none; }';
         }
 
         $printButton = $showPrintButton
@@ -356,8 +368,10 @@ HTML;
 <meta charset="utf-8">
 <title>{$escapedTitle}</title>
 <style>
-  @page { size: A4; margin: 14mm; }
+  @page { size: A4; margin: 20mm 14mm 18mm 14mm; }
   /* html-margin 0 setzt in Dompdf den @page-Rand auf 0. Nur body zurücksetzen. */
+  /* Oben und unten bleibt Platz für Belegkopf, Seitenzähler und Übertrag. */
+  .vd-positions tr { page-break-inside: avoid; }
   body.vd-document { margin: 0; padding: 0; font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10pt; color: #1c2330; background: #fff; }
   h2 { font-size: 12pt; margin: 6mm 0 2mm; }
   table { width: 100%; border-collapse: collapse; margin-bottom: 5mm; }

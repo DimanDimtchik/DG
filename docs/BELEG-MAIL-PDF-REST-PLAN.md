@@ -68,6 +68,7 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 - Kein Bildschirm-A4, keine Faltmarken, keine Leerseiten.
 - Logo eingebettet. Rechte Firmenspalte, Spalte Brutto und Summenbeträge vollständig.
 - Fertig, wenn Rechnung und Lieferschein als vollständige PDFs entstehen. Kurze Belege bleiben eine Seite. Viele Positionen dürfen mehrere Seiten füllen, ohne leere Folgeseite.
+- Jede PDF-Seite trägt Belegnummer, Datum, Lieferdatum falls gesetzt und Seite x von y. Folgeseiten tragen den Übertrag der Positionsbeträge, damit ein ausgedrucktes Blatt allein zuordenbar bleibt.
 - Selftest: `php bin/beleg-mail-pdf-rm3-selftest.php`
 
 ### RM4 — Bank und GiroCode
