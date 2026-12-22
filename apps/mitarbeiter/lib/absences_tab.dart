@@ -2,9 +2,8 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
 import 'api_client.dart';
+import 'app_locale.dart';
 import 'format_de.dart';
-
-const _localeDe = Locale('de', 'DE');
 
 /// Lokale Antragsprüfung (ohne API). Rückgabe = erste Fehlermeldung oder null.
 String? validateAbsenceDraft({
@@ -18,36 +17,36 @@ String? validateAbsenceDraft({
   required bool allowsHalfDay,
 }) {
   if (type == null || type.isEmpty) {
-    return 'Bitte Abwesenheitsart wählen.';
+    return AppCopy.t('absence.need_type');
   }
   if (fromText.trim().isEmpty) {
-    return 'Bitte „Von“-Datum wählen.';
+    return AppCopy.t('absence.need_from');
   }
   if (toText.trim().isEmpty) {
-    return 'Bitte „Bis“-Datum wählen.';
+    return AppCopy.t('absence.need_to');
   }
   final fromDt = parseFlexibleDate(fromText);
   final toDt = parseFlexibleDate(toText);
   if (fromDt == null || toDt == null) {
-    return 'Bitte Datum als TT.MM.JJJJ wählen.';
+    return AppCopy.t('absence.need_date');
   }
   if (toDt.isBefore(fromDt)) {
-    return '„Bis“ darf nicht vor „Von“ liegen.';
+    return AppCopy.t('absence.to_before_from');
   }
   if (halfDay && !allowsHalfDay) {
-    return 'Halber Tag ist für diese Art nicht möglich.';
+    return AppCopy.t('absence.half_not_allowed');
   }
   if (halfDay && (fromDt.year != toDt.year || fromDt.month != toDt.month || fromDt.day != toDt.day)) {
-    return 'Bei halbem Tag müssen Von und Bis derselbe Tag sein.';
+    return AppCopy.t('absence.half_same_day');
   }
   if (reason.trim().isEmpty) {
-    return 'Bitte einen kurzen Grund angeben.';
+    return AppCopy.t('absence.need_reason');
   }
   if (reason.trim().length > 500) {
-    return 'Der Grund darf höchstens 500 Zeichen haben.';
+    return AppCopy.t('absence.reason_long');
   }
   if (needsAcknowledge && !acknowledged) {
-    return 'Bitte den Hinweis bestätigen.';
+    return AppCopy.t('absence.need_ack');
   }
   return null;
 }
@@ -99,21 +98,7 @@ class _AbsencesTabState extends State<AbsencesTab> {
       '${_month.year.toString().padLeft(4, '0')}-${_month.month.toString().padLeft(2, '0')}';
 
   String get _monthFallbackLabel {
-    const names = [
-      'Januar',
-      'Februar',
-      'März',
-      'April',
-      'Mai',
-      'Juni',
-      'Juli',
-      'August',
-      'September',
-      'Oktober',
-      'November',
-      'Dezember',
-    ];
-    return '${names[_month.month - 1]} ${_month.year}';
+    return '${AppCopy.t('month.${_month.month}')} ${_month.year}';
   }
 
   Future<void> _load() async {
@@ -135,7 +120,7 @@ class _AbsencesTabState extends State<AbsencesTab> {
           _loadError = null;
         } else {
           _data = null;
-          _loadError = res['error']?.toString() ?? 'Abwesenheiten nicht ladbar.';
+          _loadError = res['error']?.toString() ?? AppCopy.t('absence.load_failed');
         }
       });
     } catch (e) {
@@ -219,7 +204,9 @@ class _AbsencesTabState extends State<AbsencesTab> {
     final initial = parseFlexibleDate(ctrl.text) ?? now;
     final picked = await showDatePicker(
       context: context,
-      locale: _localeDe,
+      locale: localeForAppLanguage(
+        AppLocaleScope.maybeOf(context)?.language ?? AppCopy.language,
+      ),
       initialDate: initial,
       firstDate: DateTime(now.year - 1),
       lastDate: DateTime(now.year + 2),
@@ -245,7 +232,7 @@ class _AbsencesTabState extends State<AbsencesTab> {
         setState(() {
           _evidencePath = null;
           _evidenceName = null;
-          _uploadError = 'Die ausgewählte Datei konnte nicht gelesen werden.';
+          _uploadError = AppCopy.t('absence.file_unreadable');
         });
         return;
       }
@@ -260,13 +247,13 @@ class _AbsencesTabState extends State<AbsencesTab> {
         setState(() {
           _evidencePath = null;
           _evidenceName = null;
-          _uploadError = 'Nur PDF, JPG, PNG oder WEBP sind erlaubt.';
+          _uploadError = AppCopy.t('absence.file_types');
         });
         return;
       }
       setState(() {
         _evidencePath = path;
-        _evidenceName = name.isEmpty ? 'Nachweis' : name;
+        _evidenceName = name.isEmpty ? AppCopy.t('absence.evidence') : name;
         _uploadError = null;
       });
     } catch (e) {
@@ -347,8 +334,8 @@ class _AbsencesTabState extends State<AbsencesTab> {
       setState(() => _submitting = false);
       if (res['ok'] == true) {
         final okMsg = (res['data'] is Map)
-            ? ((res['data'] as Map)['message']?.toString() ?? 'Antrag gestellt.')
-            : 'Antrag gestellt.';
+            ? ((res['data'] as Map)['message']?.toString() ?? AppCopy.t('absence.submitted'))
+            : AppCopy.t('absence.submitted');
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(okMsg)));
         setState(() {
           _formType = null;
@@ -364,7 +351,7 @@ class _AbsencesTabState extends State<AbsencesTab> {
         });
         await _load();
       } else {
-        final err = res['error']?.toString() ?? 'Antrag fehlgeschlagen.';
+        final err = res['error']?.toString() ?? AppCopy.t('absence.submit_failed');
         // Upload-/Serverfehler am Formular sichtbar, nicht nur SnackBar.
         setState(() {
           if (_evidencePath != null) {
@@ -416,12 +403,12 @@ class _AbsencesTabState extends State<AbsencesTab> {
               TextButton(
                 onPressed: onRetry,
                 child: Text(
-                  'Erneut',
+                  appText(context, 'common.retry'),
                   style: TextStyle(color: theme.colorScheme.onErrorContainer),
                 ),
               ),
             IconButton(
-              tooltip: 'Schließen',
+              tooltip: appText(context, 'common.close'),
               onPressed: onDismiss,
               icon: Icon(Icons.close, color: theme.colorScheme.onErrorContainer),
             ),
@@ -492,7 +479,7 @@ class _AbsencesTabState extends State<AbsencesTab> {
                   Row(
                     children: [
                       IconButton(
-                        tooltip: 'Vorheriger Monat',
+                        tooltip: appText(context, 'absence.prev_month'),
                         onPressed: _loading ? null : () => _shiftMonth(-1),
                         icon: const Icon(Icons.chevron_left),
                       ),
@@ -504,7 +491,7 @@ class _AbsencesTabState extends State<AbsencesTab> {
                         ),
                       ),
                       IconButton(
-                        tooltip: 'Nächster Monat',
+                        tooltip: appText(context, 'absence.next_month'),
                         onPressed: _loading ? null : () => _shiftMonth(1),
                         icon: const Icon(Icons.chevron_right),
                       ),
@@ -512,7 +499,9 @@ class _AbsencesTabState extends State<AbsencesTab> {
                   ),
                   const SizedBox(height: 4),
                   Row(
-                    children: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
+                    children: [
+                      for (var day = 1; day <= 7; day++) appText(context, 'weekday.$day'),
+                    ]
                         .map(
                           (w) => Expanded(
                             child: Text(
@@ -537,9 +526,10 @@ class _AbsencesTabState extends State<AbsencesTab> {
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
                       child: Text(
-                        _loadError != null
-                            ? 'Kalender für diesen Monat nicht geladen.'
-                            : 'Für diesen Monat liegen keine Kalendertage vor.',
+                        appText(
+                          context,
+                          _loadError != null ? 'absence.calendar_failed' : 'absence.calendar_empty',
+                        ),
                         textAlign: TextAlign.center,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
@@ -643,7 +633,7 @@ class _AbsencesTabState extends State<AbsencesTab> {
                     ),
                   const SizedBox(height: 8),
                   Text(
-                    'Rahmen = beantragt · volle Farbe = freigegeben · Wischen oder Pfeile',
+                    appText(context, 'absence.legend_hint'),
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
@@ -655,7 +645,7 @@ class _AbsencesTabState extends State<AbsencesTab> {
         ),
         if (_data != null) ...[
           const SizedBox(height: 12),
-          Text('Legende', style: theme.textTheme.titleSmall),
+          Text(appText(context, 'absence.legend'), style: theme.textTheme.titleSmall),
           const SizedBox(height: 6),
           Wrap(
             spacing: 8,
@@ -681,16 +671,16 @@ class _AbsencesTabState extends State<AbsencesTab> {
                   backgroundColor: theme.colorScheme.surfaceContainerHighest,
                   radius: 8,
                 ),
-                label: const Text('Sollzeit (h)'),
+                label: Text(appText(context, 'absence.planned_hours')),
                 visualDensity: VisualDensity.compact,
               ),
             ],
           ),
           const SizedBox(height: 18),
-          Text('Abwesenheitsantrag', style: theme.textTheme.titleMedium),
+          Text(appText(context, 'absence.request'), style: theme.textTheme.titleMedium),
           const SizedBox(height: 4),
           Text(
-            'Wie auf der Stempeluhr: Art wählen, Zeitraum, Grund — HR bestätigt.',
+            appText(context, 'absence.request_hint'),
             style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
           ),
           if (_formError != null) ...[
@@ -735,11 +725,11 @@ class _AbsencesTabState extends State<AbsencesTab> {
                   child: TextField(
                     controller: _fromCtrl,
                     readOnly: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Von',
-                      hintText: 'TT.MM.JJJJ',
-                      border: OutlineInputBorder(),
-                      suffixIcon: Icon(Icons.event),
+                    decoration: InputDecoration(
+                      labelText: appText(context, 'absence.from'),
+                      hintText: appText(context, 'date.hint'),
+                      border: const OutlineInputBorder(),
+                      suffixIcon: const Icon(Icons.event),
                     ),
                     onTap: () => _pickDate(_fromCtrl),
                   ),
@@ -749,11 +739,11 @@ class _AbsencesTabState extends State<AbsencesTab> {
                   child: TextField(
                     controller: _toCtrl,
                     readOnly: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Bis',
-                      hintText: 'TT.MM.JJJJ',
-                      border: OutlineInputBorder(),
-                      suffixIcon: Icon(Icons.event),
+                    decoration: InputDecoration(
+                      labelText: appText(context, 'absence.to'),
+                      hintText: appText(context, 'date.hint'),
+                      border: const OutlineInputBorder(),
+                      suffixIcon: const Icon(Icons.event),
                     ),
                     onTap: () => _pickDate(_toCtrl),
                   ),
@@ -768,10 +758,10 @@ class _AbsencesTabState extends State<AbsencesTab> {
               onChanged: (_) {
                 if (_formError != null) setState(() => _formError = null);
               },
-              decoration: const InputDecoration(
-                labelText: 'Grund',
-                hintText: 'Kurz begründen',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: appText(context, 'absence.reason'),
+                hintText: appText(context, 'absence.reason_hint'),
+                border: const OutlineInputBorder(),
               ),
             ),
             if (typeMeta?['allows_half_day'] == true)
@@ -782,7 +772,7 @@ class _AbsencesTabState extends State<AbsencesTab> {
                   _halfDay = v ?? false;
                   _formError = null;
                 }),
-                title: const Text('Halber Tag (gleiches Von/Bis)'),
+                title: Text(appText(context, 'absence.half_day')),
               ),
             if (typeMeta?['needs_evidence'] == true) ...[
               const SizedBox(height: 4),
@@ -797,18 +787,18 @@ class _AbsencesTabState extends State<AbsencesTab> {
               OutlinedButton.icon(
                 onPressed: _submitting ? null : _pickEvidence,
                 icon: const Icon(Icons.attach_file),
-                label: Text(_evidenceName ?? 'Nachweis anhängen (optional)'),
+                label: Text(_evidenceName ?? appText(context, 'absence.attach')),
               ),
               if (_evidenceName != null) ...[
                 const SizedBox(height: 4),
                 TextButton.icon(
                   onPressed: _submitting ? null : _clearEvidence,
                   icon: const Icon(Icons.close, size: 18),
-                  label: const Text('Anhang entfernen'),
+                  label: Text(appText(context, 'absence.remove_attach')),
                 ),
               ],
               Text(
-                'z. B. Attest — JPG/PNG/PDF/WEBP',
+                appText(context, 'absence.evidence_hint'),
                 style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
               ),
             ],
@@ -836,15 +826,15 @@ class _AbsencesTabState extends State<AbsencesTab> {
                       height: 22,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text('Beantragen'),
+                  : Text(appText(context, 'absence.submit')),
             ),
           ],
           const SizedBox(height: 20),
-          Text('Meine Anträge (${_month.year})', style: theme.textTheme.titleSmall),
+          Text(appFill(context, 'absence.mine', {'year': '${_month.year}'}), style: theme.textTheme.titleSmall),
           const SizedBox(height: 6),
           if (absences.isEmpty)
             Text(
-              'Noch keine Einträge.',
+              appText(context, 'absence.none'),
               style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             )
           else
@@ -860,7 +850,11 @@ class _AbsencesTabState extends State<AbsencesTab> {
                   ),
                   title: Text('${r['type_label']} · ${r['status_label']}'),
                   subtitle: Text(
-                    '${formatDeDate(r['date_from'])} – ${formatDeDate(r['date_to'])} (${r['days_count']} T.)',
+                    appFill(context, 'absence.days', {
+                      'from': formatDeDate(r['date_from']),
+                      'until': formatDeDate(r['date_to']),
+                      'days': '${r['days_count']}',
+                    }),
                   ),
                 ),
               );

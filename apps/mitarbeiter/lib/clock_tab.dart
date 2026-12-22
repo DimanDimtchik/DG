@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'api_client.dart';
+import 'app_locale.dart';
 
 class ClockTab extends StatefulWidget {
   const ClockTab({super.key, required this.client});
@@ -60,7 +61,7 @@ class _ClockTabState extends State<ClockTab> {
           _loadError = null;
         } else {
           _data = null;
-          _loadError = res['error']?.toString() ?? 'Stempelstatus nicht ladbar.';
+          _loadError = res['error']?.toString() ?? AppCopy.t('clock.load_failed');
         }
       });
     } catch (e) {
@@ -106,7 +107,7 @@ class _ClockTabState extends State<ClockTab> {
           _actionError = null;
           _loadError = null;
         } else {
-          _actionError = res['error']?.toString() ?? 'Aktion fehlgeschlagen.';
+          _actionError = res['error']?.toString() ?? AppCopy.t('clock.action_failed');
         }
       });
     } catch (e) {
@@ -152,22 +153,22 @@ class _ClockTabState extends State<ClockTab> {
     if (label.isNotEmpty) return label;
     switch (state) {
       case 'working':
-        return 'Eingestempelt';
+        return AppCopy.t('clock.working');
       case 'break':
-        return 'Pause';
+        return AppCopy.t('clock.break');
       default:
-        return 'Ausgestempelt';
+        return AppCopy.t('clock.off');
     }
   }
 
   String _stateHint(String state) {
     switch (state) {
       case 'working':
-        return 'Sie sind eingestempelt und arbeiten.';
+        return AppCopy.t('clock.hint_working');
       case 'break':
-        return 'Pause läuft — danach weiterarbeiten oder ausstempeln.';
+        return AppCopy.t('clock.hint_break');
       default:
-        return 'Nicht eingestempelt. Zum Starten einstempeln.';
+        return AppCopy.t('clock.hint_off');
     }
   }
 
@@ -221,12 +222,12 @@ class _ClockTabState extends State<ClockTab> {
               TextButton(
                 onPressed: onRetry,
                 child: Text(
-                  'Erneut',
+                  appText(context, 'common.retry'),
                   style: TextStyle(color: theme.colorScheme.onErrorContainer),
                 ),
               ),
             IconButton(
-              tooltip: 'Schließen',
+              tooltip: appText(context, 'common.close'),
               onPressed: onDismiss,
               icon: Icon(Icons.close, color: theme.colorScheme.onErrorContainer),
             ),
@@ -272,7 +273,7 @@ class _ClockTabState extends State<ClockTab> {
             const SizedBox(height: 16),
           ],
           Text(
-            'Zum Aktualisieren nach unten ziehen.',
+            appText(context, 'common.pull'),
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
           ),
@@ -281,7 +282,7 @@ class _ClockTabState extends State<ClockTab> {
             child: FilledButton.icon(
               onPressed: () => _load(),
               icon: const Icon(Icons.refresh),
-              label: const Text('Erneut laden'),
+              label: Text(appText(context, 'common.retry_load')),
             ),
           ),
         ],
@@ -325,7 +326,8 @@ class _ClockTabState extends State<ClockTab> {
     final shiftEnd = (summary['shift_end'] ?? '').toString().trim();
     final shiftLine = [
       if (shiftName.isNotEmpty) shiftName,
-      if (shiftStart.isNotEmpty && shiftEnd.isNotEmpty) '$shiftStart–$shiftEnd Uhr',
+      if (shiftStart.isNotEmpty && shiftEnd.isNotEmpty)
+        AppCopy.fill('clock.shift_hours', {'start': shiftStart, 'end': shiftEnd}),
     ].join(' · ');
 
     final stateColor = _stateColor(state);
@@ -374,7 +376,7 @@ class _ClockTabState extends State<ClockTab> {
                 ),
               ),
             IconButton(
-              tooltip: 'Aktualisieren',
+              tooltip: appText(context, 'common.refresh'),
               onPressed: _actionBusy ? null : () => _load(),
               icon: const Icon(Icons.refresh),
             ),
@@ -435,19 +437,19 @@ class _ClockTabState extends State<ClockTab> {
                   children: [
                     _StateChip(
                       selected: state == 'working',
-                      label: 'Eingestempelt',
+                      label: appText(context, 'clock.working'),
                       color: _stateColor('working'),
                       icon: Icons.work_outline,
                     ),
                     _StateChip(
                       selected: state == 'break',
-                      label: 'Pause',
+                      label: appText(context, 'clock.break'),
                       color: _stateColor('break'),
                       icon: Icons.coffee_outlined,
                     ),
                     _StateChip(
                       selected: state == 'off',
-                      label: 'Ausgestempelt',
+                      label: appText(context, 'clock.off'),
                       color: _stateColor('off'),
                       icon: Icons.logout,
                     ),
@@ -456,23 +458,25 @@ class _ClockTabState extends State<ClockTab> {
                 if (segmentElapsed != null) ...[
                   const SizedBox(height: 12),
                   Text(
-                    state == 'break'
-                        ? 'Pause seit ${_fmtDuration(segmentElapsed)}'
-                        : 'Aktueller Abschnitt seit ${_fmtDuration(segmentElapsed)}',
+                    appFill(
+                      context,
+                      state == 'break' ? 'clock.break_since' : 'clock.segment_since',
+                      {'duration': _fmtDuration(segmentElapsed)},
+                    ),
                     style: theme.textTheme.titleMedium,
                   ),
                 ],
                 if (workStartDisplay != null) ...[
                   const SizedBox(height: 4),
                   Text(
-                    'Arbeitsbeginn: $workStartDisplay'
-                    '${workElapsed != null ? '  ·  ${_fmtDuration(workElapsed)} insgesamt' : ''}',
+                    '${appFill(context, 'clock.work_start', {'time': workStartDisplay})}'
+                    '${workElapsed != null ? appFill(context, 'clock.work_total', {'duration': _fmtDuration(workElapsed)}) : ''}',
                     style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                   ),
                 ] else if (status['since_display'] != null) ...[
                   const SizedBox(height: 4),
                   Text(
-                    'Seit ${status['since_display']}',
+                    appFill(context, 'clock.since', {'time': '${status['since_display']}'}),
                     style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                   ),
                 ],
@@ -500,22 +504,25 @@ class _ClockTabState extends State<ClockTab> {
           childAspectRatio: 1.55,
           children: [
             _MetricTile(
-              label: 'Gearbeitet',
+              label: appText(context, 'clock.worked'),
               value: '${_fmtHm(workedMin)} h',
               icon: Icons.timer_outlined,
             ),
             _MetricTile(
-              label: 'Pause',
+              label: appText(context, 'clock.break'),
               value: '${_fmtHm(breakMin)} h',
               icon: Icons.coffee_outlined,
             ),
             _MetricTile(
-              label: 'Soll heute',
+              label: appText(context, 'clock.planned_today'),
               value: '${summary['scheduled_display'] ?? _fmtHm(scheduledMin)} h',
               icon: Icons.flag_outlined,
             ),
             _MetricTile(
-              label: scheduledMin > 0 && workedMin >= scheduledMin ? 'Über Soll' : 'Noch bis Soll',
+              label: appText(
+                context,
+                scheduledMin > 0 && workedMin >= scheduledMin ? 'clock.over_plan' : 'clock.until_plan',
+              ),
               value: scheduledMin < 1
                   ? '—'
                   : '${_fmtHm(workedMin >= scheduledMin ? workedMin - scheduledMin : remaining)} h',
@@ -525,7 +532,7 @@ class _ClockTabState extends State<ClockTab> {
         ),
         if (scheduledMin > 0) ...[
           const SizedBox(height: 12),
-          Text('Tagesfortschritt', style: theme.textTheme.labelLarge),
+          Text(appText(context, 'clock.progress'), style: theme.textTheme.labelLarge),
           const SizedBox(height: 6),
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
@@ -539,7 +546,7 @@ class _ClockTabState extends State<ClockTab> {
           const SizedBox(height: 4),
           Text(
             '${_fmtHm(workedMin)} / ${_fmtHm(scheduledMin)} h'
-            '${progress > 1 ? '  (+${_fmtHm(workedMin - scheduledMin)} über Soll)' : ''}',
+            '${progress > 1 ? appFill(context, 'clock.over_plan_extra', {'duration': _fmtHm(workedMin - scheduledMin)}) : ''}',
             style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
           ),
         ],
@@ -563,21 +570,21 @@ class _ClockTabState extends State<ClockTab> {
           FilledButton.icon(
             onPressed: canAct ? () => _event('clock_in') : null,
             icon: const Icon(Icons.login),
-            label: const Text('Einstempeln'),
+            label: Text(appText(context, 'clock.in')),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
           ),
         if (state == 'working') ...[
           FilledButton.icon(
             onPressed: canAct ? () => _event('break_start') : null,
             icon: const Icon(Icons.coffee),
-            label: const Text('Pause starten'),
+            label: Text(appText(context, 'clock.break_start')),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
           ),
           const SizedBox(height: 8),
           FilledButton.tonalIcon(
             onPressed: canAct ? () => _event('clock_out') : null,
             icon: const Icon(Icons.logout),
-            label: const Text('Ausstempeln'),
+            label: Text(appText(context, 'clock.out')),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
           ),
         ],
@@ -585,15 +592,15 @@ class _ClockTabState extends State<ClockTab> {
           FilledButton.icon(
             onPressed: canAct ? () => _event('break_end') : null,
             icon: const Icon(Icons.play_arrow),
-            label: const Text('Pause beenden'),
+            label: Text(appText(context, 'clock.break_end')),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
           ),
         const SizedBox(height: 22),
-        Text('Heutige Stempel', style: theme.textTheme.titleMedium),
+        Text(appText(context, 'clock.today'), style: theme.textTheme.titleMedium),
         const SizedBox(height: 8),
         if (events.isEmpty)
           Text(
-            'Noch keine Stempel heute.',
+            appText(context, 'clock.none_today'),
             style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
           )
         else

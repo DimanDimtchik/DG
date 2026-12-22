@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'api_client.dart';
+import 'app_locale.dart';
 import 'format_de.dart';
 
 List<Map<String, dynamic>> mapList(Object? raw) {
@@ -74,7 +75,7 @@ class _InventoryTabState extends State<InventoryTab> {
       } else {
         setState(() {
           _loading = false;
-          _loadError = res['error']?.toString() ?? 'Inventar konnte nicht gelesen werden.';
+          _loadError = res['error']?.toString() ?? AppCopy.t('inventory.load_failed');
         });
       }
     } catch (e) {
@@ -98,7 +99,7 @@ class _InventoryTabState extends State<InventoryTab> {
         context,
         client: widget.client,
         assetId: assetId,
-        title: item['name']?.toString().trim().isNotEmpty == true ? item['name'].toString() : 'Inventar',
+        title: item['name']?.toString().trim().isNotEmpty == true ? item['name'].toString() : AppCopy.t('inventory.fallback'),
         places: _places,
         vehicles: _vehicles,
       );
@@ -138,12 +139,12 @@ class _InventoryTabState extends State<InventoryTab> {
             child: _items.isEmpty
                 ? ListView(
                     physics: const AlwaysScrollableScrollPhysics(),
-                    children: const [
-                      SizedBox(height: 120),
+                    children: [
+                      const SizedBox(height: 120),
                       Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 24),
+                        padding: const EdgeInsets.symmetric(horizontal: 24),
                         child: Text(
-                          'Dir ist kein Inventar zugewiesen.',
+                          appText(context, 'inventory.none'),
                           textAlign: TextAlign.center,
                         ),
                       ),
@@ -157,7 +158,7 @@ class _InventoryTabState extends State<InventoryTab> {
                       final item = _items[i];
                       final name = item['name']?.toString().trim().isNotEmpty == true
                           ? item['name'].toString()
-                          : 'Inventar';
+                          : appText(context, 'inventory.fallback');
                       final kind = item['kind_label']?.toString().trim() ?? '';
                       final inventoryNo = item['inventory_no']?.toString().trim() ?? '';
                       final plate = item['license_plate']?.toString().trim() ?? '';
@@ -165,10 +166,11 @@ class _InventoryTabState extends State<InventoryTab> {
                       final held = formatDeDate(item['held_from']);
                       final bits = <String>[
                         if (kind.isNotEmpty) kind,
-                        if (inventoryNo.isNotEmpty) 'Inventarnummer $inventoryNo',
-                        if (plate.isNotEmpty) 'Kennzeichen $plate',
-                        if (held.isNotEmpty) 'seit $held',
-                        if (hint.isNotEmpty) hint else 'Ort noch nicht erfasst.',
+                        if (inventoryNo.isNotEmpty)
+                          appFill(context, 'inventory.number', {'number': inventoryNo}),
+                        if (plate.isNotEmpty) appFill(context, 'inventory.plate', {'plate': plate}),
+                        if (held.isNotEmpty) appFill(context, 'inventory.since', {'date': held}),
+                        if (hint.isNotEmpty) hint else appText(context, 'inventory.location_unknown'),
                       ];
                       return Padding(
                         padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
@@ -182,7 +184,7 @@ class _InventoryTabState extends State<InventoryTab> {
                               alignment: Alignment.centerLeft,
                               child: TextButton(
                                 onPressed: _busy ? null : () => _report(item),
-                                child: const Text('Ort melden'),
+                                child: Text(appText(context, 'inventory.report')),
                               ),
                             ),
                           ],
@@ -226,11 +228,11 @@ class _LocationReportSheetState extends State<_LocationReportSheet> {
   Future<void> _save() async {
     if (_busy) return;
     if (_kind == 'warehouse' && (_placeId == null || _placeId! < 1)) {
-      setState(() => _error = 'Bitte einen Lagerplatz wählen.');
+      setState(() => _error = AppCopy.t('inventory.need_place'));
       return;
     }
     if (_kind == 'vehicle' && (_vehicleId == null || _vehicleId! < 1)) {
-      setState(() => _error = 'Bitte ein Fahrzeug wählen.');
+      setState(() => _error = AppCopy.t('inventory.need_vehicle'));
       return;
     }
     setState(() {
@@ -251,7 +253,7 @@ class _LocationReportSheetState extends State<_LocationReportSheet> {
         return;
       }
       setState(() {
-        _error = res['error']?.toString() ?? 'Der Ort wurde nicht gespeichert.';
+        _error = res['error']?.toString() ?? AppCopy.t('inventory.save_failed');
       });
     } catch (e) {
       if (!mounted) return;
@@ -270,20 +272,20 @@ class _LocationReportSheetState extends State<_LocationReportSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Ort melden', style: Theme.of(context).textTheme.titleMedium),
+          Text(appText(context, 'inventory.report'), style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 4),
           Text(widget.title),
           const SizedBox(height: 12),
           RadioListTile<String>(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Mitgenommen'),
+            title: Text(appText(context, 'inventory.taken')),
             value: 'holder',
             groupValue: _kind,
             onChanged: _busy ? null : (value) => setState(() => _kind = value ?? 'holder'),
           ),
           RadioListTile<String>(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Im Fahrzeug belassen'),
+            title: Text(appText(context, 'inventory.left_vehicle')),
             value: 'vehicle',
             groupValue: _kind,
             onChanged: _busy ? null : (value) => setState(() => _kind = value ?? 'vehicle'),
@@ -292,14 +294,14 @@ class _LocationReportSheetState extends State<_LocationReportSheet> {
             DropdownButtonFormField<int>(
               initialValue: _vehicleId,
               isExpanded: true,
-              decoration: const InputDecoration(labelText: 'Fahrzeug'),
+              decoration: InputDecoration(labelText: appText(context, 'inventory.vehicle')),
               items: [
                 for (final row in widget.vehicles)
                   if ((int.tryParse('${row['id'] ?? ''}') ?? 0) > 0)
                     DropdownMenuItem(
                       value: int.parse('${row['id']}'),
                       child: Text(
-                        row['label']?.toString() ?? 'Fahrzeug',
+                        row['label']?.toString() ?? appText(context, 'inventory.vehicle'),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
@@ -308,7 +310,7 @@ class _LocationReportSheetState extends State<_LocationReportSheet> {
             ),
           RadioListTile<String>(
             contentPadding: EdgeInsets.zero,
-            title: const Text('An den Lagerplatz zurück'),
+            title: Text(appText(context, 'inventory.return_place')),
             value: 'warehouse',
             groupValue: _kind,
             onChanged: _busy ? null : (value) => setState(() => _kind = value ?? 'warehouse'),
@@ -317,14 +319,14 @@ class _LocationReportSheetState extends State<_LocationReportSheet> {
             DropdownButtonFormField<int>(
               initialValue: _placeId,
               isExpanded: true,
-              decoration: const InputDecoration(labelText: 'Lagerplatz'),
+              decoration: InputDecoration(labelText: appText(context, 'inventory.place')),
               items: [
                 for (final row in widget.places)
                   if ((int.tryParse('${row['id'] ?? ''}') ?? 0) > 0)
                     DropdownMenuItem(
                       value: int.parse('${row['id']}'),
                       child: Text(
-                        row['label']?.toString() ?? 'Lagerplatz',
+                        row['label']?.toString() ?? appText(context, 'inventory.place'),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
@@ -338,7 +340,7 @@ class _LocationReportSheetState extends State<_LocationReportSheet> {
           const SizedBox(height: 12),
           FilledButton(
             onPressed: _busy ? null : _save,
-            child: const Text('Ort speichern'),
+            child: Text(appText(context, 'inventory.save')),
           ),
         ],
       ),
@@ -361,7 +363,7 @@ class _InventoryMessage extends StatelessWidget {
           children: [
             Text(text, textAlign: TextAlign.center),
             const SizedBox(height: 12),
-            FilledButton(onPressed: onRetry, child: const Text('Erneut versuchen')),
+            FilledButton(onPressed: onRetry, child: Text(appText(context, 'common.retry_try'))),
           ],
         ),
       ),

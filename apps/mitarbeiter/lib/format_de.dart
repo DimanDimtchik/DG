@@ -1,5 +1,7 @@
 import 'package:intl/intl.dart';
 
+import 'app_locale.dart';
+
 final _deDate = DateFormat('dd.MM.yyyy', 'de_DE');
 final _deDateTime = DateFormat('dd.MM.yyyy HH:mm', 'de_DE');
 
@@ -55,7 +57,7 @@ String toApiDate(DateTime d) =>
 String normalizeBaseUrl(String raw) {
   var u = raw.trim();
   if (u.isEmpty) {
-    throw ArgumentError('CRM-Adresse fehlt.');
+    throw ArgumentError(AppCopy.t('url.missing'));
   }
   if (!u.contains('://')) {
     u = 'https://$u';
@@ -63,7 +65,7 @@ String normalizeBaseUrl(String raw) {
   u = u.replaceAll(RegExp(r'/+$'), '');
   final parsed = Uri.tryParse(u);
   if (parsed == null || !parsed.hasScheme || parsed.host.isEmpty) {
-    throw ArgumentError('Ungültige CRM-Adresse. Beispiel: https://dg.ganz-om.de');
+    throw ArgumentError(AppCopy.t('url.invalid'));
   }
   return u;
 }

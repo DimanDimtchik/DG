@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'api_client.dart';
+import 'app_locale.dart';
 import 'format_de.dart';
 import 'login_page.dart';
 import 'push_device.dart';
@@ -59,7 +60,7 @@ class _BootstrapPageState extends State<BootstrapPage> {
       if (!mounted) return;
       setState(() => _url.text = normalized);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('CRM verbunden: $normalized')),
+        SnackBar(content: Text(appFill(context, 'setup.connected', {'url': normalized}))),
       );
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(builder: (_) => LoginPage(baseUrl: normalized)),
@@ -106,7 +107,7 @@ class _BootstrapPageState extends State<BootstrapPage> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('DG Mitarbeiter — Setup')),
+      appBar: AppBar(title: Text(appText(context, 'app.setup_title'))),
       body: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -125,13 +126,13 @@ class _BootstrapPageState extends State<BootstrapPage> {
             ),
             const SizedBox(height: 12),
             Text(
-              'Mitarbeiter-App',
+              appText(context, 'app.name'),
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 4),
             Text(
-              'Stempel · Schichten · Abwesenheiten · Akte · Unterschrift',
+              appText(context, 'app.tagline'),
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -140,10 +141,10 @@ class _BootstrapPageState extends State<BootstrapPage> {
             const SizedBox(height: 24),
             TextField(
               controller: _url,
-              decoration: const InputDecoration(
-                labelText: 'CRM-Adresse',
-                hintText: 'https://dg.ganz-om.de',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: appText(context, 'setup.address'),
+                hintText: appText(context, 'setup.address_hint'),
+                border: const OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 16),
@@ -168,7 +169,7 @@ class _BootstrapPageState extends State<BootstrapPage> {
                   );
                 }
               },
-              child: const Text('Weiter'),
+              child: Text(appText(context, 'common.continue')),
             ),
           ],
         ),

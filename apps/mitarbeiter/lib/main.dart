@@ -8,8 +8,8 @@ import 'app_locale.dart';
 import 'bootstrap_page.dart';
 
 /// Einheitliche API-Fehlertexte (Tabs/Signature nutzen dieselben Helfer).
-String maApiUserMessage(Object? source, {String fallback = 'Fehler'}) =>
-    apiUserMessage(source, fallback: fallback);
+String maApiUserMessage(Object? source, {String? fallback}) =>
+    apiUserMessage(source, fallback: fallback ?? AppCopy.t('api.error'));
 
 bool maApiIsOk(Object? source) =>
     source is Map<String, dynamic> && apiIsOk(source);
@@ -82,7 +82,7 @@ class _DgMitarbeiterAppState extends State<DgMitarbeiterApp> {
     return AppLocaleScope(
       controller: _locale,
       child: MaterialApp(
-        title: 'DG Mitarbeiter',
+        title: _locale.t('app.title'),
         locale: _locale.locale,
         supportedLocales: _supportedLocales,
         localizationsDelegates: const [

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 import 'api_client.dart';
+import 'app_locale.dart';
 import 'format_de.dart';
 import 'inventory_tab.dart';
 
@@ -39,7 +40,7 @@ Future<JobPickedPhoto?> pickJobPhoto(JobPhotoSource source) async {
   final file = picked.files.first;
   final path = file.path;
   if (path == null || path.isEmpty) {
-    throw ApiException('Die ausgewählte Datei konnte nicht gelesen werden.');
+    throw ApiException(AppCopy.t('absence.file_unreadable'));
   }
   final name = file.name.trim().isNotEmpty ? file.name.trim() : 'foto.jpg';
   return JobPickedPhoto(path: path, name: name);
@@ -86,7 +87,7 @@ class _JobsTabState extends State<JobsTab> {
               ? null
               : (data['message']?.toString().trim().isNotEmpty == true
                   ? data['message'].toString()
-                  : 'Die Auftragsbearbeitung ist aus.');
+                  : AppCopy.t('jobs.disabled'));
           _jobs = enabled
               ? raw
                   .whereType<Map>()
@@ -99,7 +100,7 @@ class _JobsTabState extends State<JobsTab> {
           _loading = false;
           _jobs = [];
           _disabledMessage = null;
-          _loadError = res['error']?.toString() ?? 'Aufträge nicht ladbar.';
+          _loadError = res['error']?.toString() ?? AppCopy.t('jobs.load_failed');
         });
       }
     } catch (e) {
@@ -149,12 +150,12 @@ class _JobsTabState extends State<JobsTab> {
         onRefresh: _load,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          children: const [
-            SizedBox(height: 120),
+          children: [
+            const SizedBox(height: 120),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 24),
+              padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Text(
-                'Keine offenen Aufträge.',
+                appText(context, 'jobs.none'),
                 textAlign: TextAlign.center,
               ),
             ),
@@ -172,14 +173,14 @@ class _JobsTabState extends State<JobsTab> {
           final job = _jobs[i];
           final title = (job['title']?.toString().trim().isNotEmpty == true)
               ? job['title'].toString()
-              : 'Auftrag';
+              : appText(context, 'jobs.fallback');
           final status = job['status_label']?.toString().trim() ?? '';
           final customer = job['customer']?.toString().trim() ?? '';
           final due = formatDeDate(job['due_date']);
           final bits = <String>[
             if (status.isNotEmpty) status,
             if (customer.isNotEmpty) customer,
-            if (due.isNotEmpty) 'Frist $due',
+            if (due.isNotEmpty) appFill(context, 'jobs.due', {'date': due}),
           ];
           return ListTile(
             title: Text(title),
@@ -268,7 +269,7 @@ class _JobFilePageState extends State<JobFilePage> {
         setState(() {
           _loading = false;
           _file = null;
-          _loadError = res['error']?.toString() ?? 'Auftrag nicht gefunden.';
+          _loadError = res['error']?.toString() ?? AppCopy.t('jobs.not_found');
         });
       }
     } catch (e) {
@@ -293,7 +294,7 @@ class _JobFilePageState extends State<JobFilePage> {
       if (!mounted) return;
       if (res['ok'] != true || res['data'] is! Map) {
         setState(() {
-          _actionError = res['error']?.toString() ?? 'Inventar konnte nicht gelesen werden.';
+          _actionError = res['error']?.toString() ?? AppCopy.t('inventory.load_failed');
         });
         return;
       }
@@ -302,7 +303,7 @@ class _JobFilePageState extends State<JobFilePage> {
         context,
         client: widget.client,
         assetId: assetId,
-        title: row['label']?.toString().trim().isNotEmpty == true ? row['label'].toString() : 'Mittel',
+        title: row['label']?.toString().trim().isNotEmpty == true ? row['label'].toString() : AppCopy.t('jobs.equipment_fallback'),
         places: mapList(data['places']),
         vehicles: mapList(data['vehicles']),
       );
@@ -335,7 +336,7 @@ class _JobFilePageState extends State<JobFilePage> {
         await _load();
       } else {
         setState(() {
-          _actionError = res['error']?.toString() ?? 'Die Aktion wurde abgelehnt.';
+          _actionError = res['error']?.toString() ?? AppCopy.t('jobs.action_denied');
         });
       }
     } catch (e) {
@@ -353,7 +354,7 @@ class _JobFilePageState extends State<JobFilePage> {
   Future<void> _saveNote() async {
     final text = _noteCtrl.text.trim();
     if (text.isEmpty) {
-      setState(() => _actionError = 'Bitte eine Bemerkung schreiben.');
+      setState(() => _actionError = AppCopy.t('jobs.need_note'));
       return;
     }
     await _run(() => widget.client.post(
@@ -381,12 +382,12 @@ class _JobFilePageState extends State<JobFilePage> {
           children: [
             ListTile(
               leading: const Icon(Icons.photo_camera_outlined),
-              title: const Text('Kamera'),
+              title: Text(appText(ctx, 'jobs.camera')),
               onTap: () => Navigator.of(ctx).pop(JobPhotoSource.camera),
             ),
             ListTile(
               leading: const Icon(Icons.photo_outlined),
-              title: const Text('Galerie'),
+              title: Text(appText(ctx, 'jobs.gallery')),
               onTap: () => Navigator.of(ctx).pop(JobPhotoSource.gallery),
             ),
           ],
@@ -424,13 +425,13 @@ class _JobFilePageState extends State<JobFilePage> {
       setState(() {
         _actionError = reason.isNotEmpty
             ? reason
-            : 'Standwechsel ist gesperrt, solange ein Pflichtkriterium offen ist oder kein Foto hat.';
+            : AppCopy.t('jobs.status_blocked');
       });
       return;
     }
     final next = _chosenStatus?.trim() ?? '';
     if (next.isEmpty) {
-      setState(() => _actionError = 'Bitte einen Stand wählen.');
+      setState(() => _actionError = AppCopy.t('jobs.need_status'));
       return;
     }
     await _run(() => widget.client.post(
@@ -444,7 +445,7 @@ class _JobFilePageState extends State<JobFilePage> {
     final title = _file?['title']?.toString().trim();
     return Scaffold(
       appBar: AppBar(
-        title: Text((title != null && title.isNotEmpty) ? title : 'Auftrag'),
+        title: Text((title != null && title.isNotEmpty) ? title : appText(context, 'jobs.fallback')),
       ),
       body: _body(),
     );
@@ -456,7 +457,7 @@ class _JobFilePageState extends State<JobFilePage> {
     }
     if (_loadError != null || _file == null) {
       return _MessagePane(
-        text: _loadError ?? 'Auftrag nicht gefunden.',
+        text: _loadError ?? appText(context, 'jobs.not_found'),
         onRetry: _load,
       );
     }
@@ -497,20 +498,20 @@ class _JobFilePageState extends State<JobFilePage> {
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
               children: [
-          _Fact(label: 'Bezeichnung', value: file['title']?.toString() ?? ''),
-          if (number.isNotEmpty) _Fact(label: 'Nummer', value: number),
-          if (status.isNotEmpty) _Fact(label: 'Stand', value: status),
-          if (due.isNotEmpty) _Fact(label: 'Frist', value: due),
-          if (customer.isNotEmpty) _Fact(label: 'Kunde', value: customer),
-          if (address.isNotEmpty) _Fact(label: 'Einsatzadresse', value: address.join('\n')),
-          if (phone.isNotEmpty) _Fact(label: 'Telefon', value: phone),
+          _Fact(label: appText(context, 'jobs.title'), value: file['title']?.toString() ?? ''),
+          if (number.isNotEmpty) _Fact(label: appText(context, 'jobs.number'), value: number),
+          if (status.isNotEmpty) _Fact(label: appText(context, 'jobs.status'), value: status),
+          if (due.isNotEmpty) _Fact(label: appText(context, 'jobs.due_label'), value: due),
+          if (customer.isNotEmpty) _Fact(label: appText(context, 'jobs.customer'), value: customer),
+          if (address.isNotEmpty) _Fact(label: appText(context, 'jobs.address'), value: address.join('\n')),
+          if (phone.isNotEmpty) _Fact(label: appText(context, 'jobs.phone'), value: phone),
           if (appointments.isNotEmpty) ...[
-            const _SectionTitle('Termin'),
+            _SectionTitle(appText(context, 'jobs.appointment')),
             for (final row in appointments)
               _Fact(
                 label: row['slot_label']?.toString().trim().isNotEmpty == true
                     ? row['slot_label'].toString()
-                    : 'Termin',
+                    : appText(context, 'jobs.appointment'),
                 value: [
                   if ((row['slot']?.toString().trim() ?? '').isNotEmpty) row['slot'].toString(),
                   if ((row['person']?.toString().trim() ?? '').isNotEmpty) row['person'].toString(),
@@ -518,20 +519,20 @@ class _JobFilePageState extends State<JobFilePage> {
                 ].join(' · '),
               ),
           ],
-          const _SectionTitle('Positionen'),
+          _SectionTitle(appText(context, 'jobs.positions')),
           if (positions.isEmpty)
-            const Padding(
-              padding: EdgeInsets.only(bottom: 8),
-              child: Text('Keine Positionen.'),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(appText(context, 'jobs.no_positions')),
             )
           else
             for (final row in positions) _PositionLine(row: row),
           if (equipmentEnabled) ...[
-            const _SectionTitle('Mittel'),
+            _SectionTitle(appText(context, 'jobs.equipment')),
             if (equipment.isEmpty)
-              const Padding(
-                padding: EdgeInsets.only(bottom: 8),
-                child: Text('Am Auftrag ist noch kein Gerät zugeordnet.'),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(appText(context, 'jobs.no_equipment')),
               )
             else
               for (final row in equipment)
@@ -542,11 +543,11 @@ class _JobFilePageState extends State<JobFilePage> {
                 ),
           ],
           if (acceptance is Map) ...[
-            const _SectionTitle('Abnahme'),
+            _SectionTitle(appText(context, 'jobs.acceptance')),
             if (acceptanceItems.isEmpty)
-              const Padding(
-                padding: EdgeInsets.only(bottom: 8),
-                child: Text('Keine Abnahmekriterien.'),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(appText(context, 'jobs.no_acceptance')),
               )
             else
               for (final row in acceptanceItems)
@@ -557,11 +558,11 @@ class _JobFilePageState extends State<JobFilePage> {
                   onPhoto: _addPhoto,
                 ),
           ],
-          const _SectionTitle('Bemerkungen'),
+          _SectionTitle(appText(context, 'jobs.notes')),
           if (notes.isEmpty)
-            const Padding(
-              padding: EdgeInsets.only(bottom: 8),
-              child: Text('Keine Bemerkungen.'),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(appText(context, 'jobs.no_notes')),
             )
           else
             for (final row in notes)
@@ -578,10 +579,10 @@ class _JobFilePageState extends State<JobFilePage> {
             minLines: 2,
             maxLines: 4,
             maxLength: 1000,
-            decoration: const InputDecoration(
-              labelText: 'Bemerkung',
-              hintText: 'Kurzer Hinweis zur Ausführung',
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(
+              labelText: appText(context, 'jobs.note'),
+              hintText: appText(context, 'jobs.note_hint'),
+              border: const OutlineInputBorder(),
             ),
           ),
           const SizedBox(height: 8),
@@ -589,11 +590,11 @@ class _JobFilePageState extends State<JobFilePage> {
             alignment: Alignment.centerLeft,
             child: FilledButton(
               onPressed: _busy ? null : _saveNote,
-              child: const Text('Bemerkung speichern'),
+              child: Text(appText(context, 'jobs.note_save')),
             ),
           ),
           if (nextStatuses.isNotEmpty || blocked) ...[
-            const _SectionTitle('Nächster Stand'),
+            _SectionTitle(appText(context, 'jobs.next_status')),
             if (blocked && blockReason.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
@@ -602,9 +603,9 @@ class _JobFilePageState extends State<JobFilePage> {
             if (nextStatuses.isNotEmpty)
               DropdownButtonFormField<String>(
                 value: _chosenStatus,
-                decoration: const InputDecoration(
-                  labelText: 'Stand wählen',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: appText(context, 'jobs.choose_status'),
+                  border: const OutlineInputBorder(),
                 ),
                 items: [
                   for (final row in nextStatuses)
@@ -625,22 +626,22 @@ class _JobFilePageState extends State<JobFilePage> {
               alignment: Alignment.centerLeft,
               child: FilledButton(
                 onPressed: _busy ? null : _changeStatus,
-                child: const Text('Stand setzen'),
+                child: Text(appText(context, 'jobs.set_status')),
               ),
             ),
           ],
           if (hours.isNotEmpty) ...[
-            const _SectionTitle('Eigene Stunden'),
+            _SectionTitle(appText(context, 'jobs.hours')),
             for (final row in hours)
               _Fact(
                 label: formatDeDate(row['work_date']).isNotEmpty
                     ? formatDeDate(row['work_date'])
-                    : 'Stunden',
+                    : appText(context, 'jobs.hours_fallback'),
                 value: [
                   if ((row['hours_label']?.toString().trim() ?? '').isNotEmpty)
                     row['hours_label'].toString()
                   else if (row['minutes'] != null)
-                    '${row['minutes']} Min.',
+                    appFill(context, 'jobs.minutes', {'minutes': '${row['minutes']}'}),
                   if ((row['note']?.toString().trim() ?? '').isNotEmpty) row['note'].toString(),
                 ].join(' · '),
               ),
@@ -674,22 +675,24 @@ class _AcceptanceLine extends StatelessWidget {
     final fulfilled = row['is_fulfilled'] == true || row['is_fulfilled'] == 1;
     final photos = int.tryParse('${row['photo_count'] ?? 0}') ?? 0;
     final bits = <String>[
-      required ? 'Pflicht' : 'Zusatz',
-      fulfilled ? 'erfüllt' : 'offen',
-      photos == 1 ? '1 Foto' : '$photos Fotos',
+      appText(context, required ? 'jobs.required' : 'jobs.optional'),
+      appText(context, fulfilled ? 'jobs.fulfilled' : 'jobs.open'),
+      photos == 1
+          ? appText(context, 'jobs.photo_one')
+          : appFill(context, 'jobs.photo_many', {'count': '$photos'}),
     ];
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label.isNotEmpty ? label : 'Kriterium'),
+          Text(label.isNotEmpty ? label : appText(context, 'jobs.criterion')),
           Text(bits.join(' · '), style: Theme.of(context).textTheme.bodySmall),
           CheckboxListTile(
             contentPadding: EdgeInsets.zero,
             value: fulfilled,
             onChanged: fulfilled || busy || id < 1 ? null : (_) => onFulfill(id),
-            title: const Text('Erfüllt'),
+            title: Text(appText(context, 'jobs.mark_done')),
             controlAffinity: ListTileControlAffinity.leading,
           ),
           Align(
@@ -697,7 +700,7 @@ class _AcceptanceLine extends StatelessWidget {
             child: OutlinedButton.icon(
               onPressed: busy || id < 1 ? null : () => onPhoto(id),
               icon: const Icon(Icons.add_a_photo_outlined),
-              label: const Text('Foto'),
+              label: Text(appText(context, 'jobs.photo')),
             ),
           ),
         ],
@@ -722,7 +725,7 @@ class _PositionLine extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title.isNotEmpty ? title : 'Position'),
+          Text(title.isNotEmpty ? title : appText(context, 'jobs.position')),
           if (number.isNotEmpty || qtyText.isNotEmpty)
             Text(
               [if (number.isNotEmpty) number, if (qtyText.isNotEmpty) qtyText].join(' · '),
@@ -771,12 +774,14 @@ class _EquipmentLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = row['label']?.toString().trim().isNotEmpty == true ? row['label'].toString() : 'Mittel';
+    final label = row['label']?.toString().trim().isNotEmpty == true ? row['label'].toString() : appText(context, 'jobs.equipment_fallback');
     final hint = row['location_hint']?.toString().trim() ?? '';
     final assetId = int.tryParse('${row['team_asset_id'] ?? ''}') ?? 0;
     final bits = [
-      if (formatDeDate(row['start_date']).isNotEmpty) 'ab ${formatDeDate(row['start_date'])}',
-      if (formatDeDate(row['end_date']).isNotEmpty) 'bis ${formatDeDate(row['end_date'])}',
+      if (formatDeDate(row['start_date']).isNotEmpty)
+        appFill(context, 'jobs.from_date', {'date': formatDeDate(row['start_date'])}),
+      if (formatDeDate(row['end_date']).isNotEmpty)
+        appFill(context, 'jobs.until_date', {'date': formatDeDate(row['end_date'])}),
       if ((row['note']?.toString().trim() ?? '').isNotEmpty) row['note'].toString(),
       if (hint.isNotEmpty) hint,
     ];
@@ -792,7 +797,7 @@ class _EquipmentLine extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: TextButton(
                 onPressed: busy ? null : () => onReport(row),
-                child: const Text('Ort melden'),
+                child: Text(appText(context, 'inventory.report')),
               ),
             ),
         ],
@@ -830,7 +835,7 @@ class _MessagePane extends StatelessWidget {
             Text(text, textAlign: TextAlign.center),
             if (onRetry != null) ...[
               const SizedBox(height: 12),
-              TextButton(onPressed: onRetry, child: const Text('Erneut laden')),
+              TextButton(onPressed: onRetry, child: Text(appText(context, 'common.retry_load'))),
             ],
           ],
         ),
@@ -843,15 +848,15 @@ String? _photoProblem(JobPickedPhoto photo) {
   final lower = photo.name.toLowerCase();
   final okExt = _photoExtensions.any((ext) => lower.endsWith('.$ext'));
   if (!okExt) {
-    return 'Nur JPEG, PNG oder WebP sind erlaubt.';
+    return AppCopy.t('jobs.photo_types');
   }
   try {
     final size = File(photo.path).lengthSync();
     if (size > _photoMaxBytes) {
-      return 'Das Foto ist größer als 25 MB.';
+      return AppCopy.t('jobs.photo_large');
     }
   } catch (_) {
-    return 'Die ausgewählte Datei konnte nicht gelesen werden.';
+    return AppCopy.t('absence.file_unreadable');
   }
   return null;
 }

@@ -1,7 +1,13 @@
 import 'package:dg_mitarbeiter/absences_tab.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'catalog_harness.dart';
+
 void main() {
+  setUpAll(() async {
+    await bindTestCatalog();
+  });
+
   group('validateAbsenceDraft', () {
     test('fehlt Art', () {
       expect(

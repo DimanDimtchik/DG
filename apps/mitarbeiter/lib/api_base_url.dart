@@ -1,6 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'api_auth.dart';
+import 'app_locale.dart';
 
 /// MA1c — CRM-Basis-URL: Validierung, Speichern, Connect-/Deep-Link erkennen.
 /// Identisch in Kalender- und Mitarbeiter-App.
@@ -12,7 +13,7 @@ import 'api_auth.dart';
 String normalizeBaseUrl(String raw) {
   var u = raw.trim();
   if (u.isEmpty) {
-    throw ArgumentError('CRM-Adresse fehlt.');
+    throw ArgumentError(AppCopy.t('url.missing'));
   }
   if (!u.contains('://')) {
     u = 'https://$u';
@@ -20,10 +21,10 @@ String normalizeBaseUrl(String raw) {
   u = u.replaceAll(RegExp(r'/+$'), '');
   final parsed = Uri.tryParse(u);
   if (parsed == null || !parsed.hasScheme || parsed.host.isEmpty) {
-    throw ArgumentError('Ungültige CRM-Adresse. Beispiel: https://firma.example');
+    throw ArgumentError(AppCopy.t('url.invalid'));
   }
   if (parsed.scheme != 'http' && parsed.scheme != 'https') {
-    throw ArgumentError('CRM-Adresse muss mit http:// oder https:// beginnen.');
+    throw ArgumentError(AppCopy.t('url.scheme'));
   }
   return '${parsed.scheme}://${parsed.host}${parsed.hasPort ? ':${parsed.port}' : ''}';
 }
@@ -32,7 +33,7 @@ String normalizeBaseUrl(String raw) {
 String resolveCrmBaseUrl(String raw) {
   final trimmed = raw.trim();
   if (trimmed.isEmpty) {
-    throw ArgumentError('CRM-Adresse fehlt.');
+    throw ArgumentError(AppCopy.t('url.missing'));
   }
 
   final uri = Uri.tryParse(trimmed);
@@ -45,7 +46,7 @@ String resolveCrmBaseUrl(String raw) {
     // Deep-Link z. B. dg-mitarbeiter://setup?base=… (base oben schon geprüft)
     if (uri.scheme.startsWith('dg-')) {
       throw ArgumentError(
-        'Deep-Link ohne CRM-Adresse. Bitte die Verbindungsseite erneut öffnen.',
+        AppCopy.t('url.deeplink'),
       );
     }
 

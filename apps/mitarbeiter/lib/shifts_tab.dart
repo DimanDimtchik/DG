@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'api_client.dart';
+import 'app_locale.dart';
 import 'format_de.dart';
 
 class ShiftsTab extends StatefulWidget {
@@ -31,7 +32,7 @@ class _ShiftsTabState extends State<ShiftsTab> {
           _shifts = (res['data']?['shifts'] as List?) ?? [];
           _error = null;
         } else {
-          _error = res['error']?.toString() ?? 'Schichten nicht ladbar';
+          _error = res['error']?.toString() ?? AppCopy.t('shift.load_failed');
         }
       });
     } catch (e) {
@@ -55,7 +56,7 @@ class _ShiftsTabState extends State<ShiftsTab> {
       );
     }
     if (_shifts.isEmpty) {
-      return const Center(child: Text('Keine Schichten diese Woche.'));
+      return Center(child: Text(appText(context, 'shift.none')));
     }
     return ListView.builder(
       itemCount: _shifts.length,
@@ -63,7 +64,10 @@ class _ShiftsTabState extends State<ShiftsTab> {
         final s = _shifts[i] as Map;
         return ListTile(
           title: Text('${formatDeDate(s['date'])} · ${s['template_name']}'),
-          subtitle: Text('${s['start_time']} – ${s['end_time']} Uhr'),
+          subtitle: Text(appFill(context, 'shift.hours', {
+            'start': '${s['start_time']}',
+            'end': '${s['end_time']}',
+          })),
         );
       },
     );

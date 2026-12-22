@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'absences_tab.dart';
 import 'api_client.dart';
+import 'app_locale.dart';
 import 'bootstrap_page.dart';
 import 'clock_tab.dart';
 import 'docs_tab.dart';
@@ -67,7 +68,7 @@ class _ShellPageState extends State<ShellPage> {
       if (!mounted) return;
       setState(() => _pushEnabled = true);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Benachrichtigungen aktiviert.')),
+        SnackBar(content: Text(appText(context, 'push.on'))),
       );
     } else {
       await unregisterPushDevice(widget.client);
@@ -75,7 +76,7 @@ class _ShellPageState extends State<ShellPage> {
       if (!mounted) return;
       setState(() => _pushEnabled = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Benachrichtigungen aus.')),
+        SnackBar(content: Text(appText(context, 'push.off_done'))),
       );
     }
   }
@@ -118,14 +119,14 @@ class _ShellPageState extends State<ShellPage> {
     ];
     return Scaffold(
       appBar: AppBar(
-        title: const Text('DG Mitarbeiter'),
+        title: Text(appText(context, 'app.title')),
         actions: [
           IconButton(
             onPressed: () => _togglePush(!_pushEnabled),
             icon: Icon(
               _pushEnabled ? Icons.notifications_active_rounded : Icons.notifications_off_outlined,
             ),
-            tooltip: _pushEnabled ? 'Benachrichtigungen aus' : 'Benachrichtigungen an',
+            tooltip: appText(context, _pushEnabled ? 'push.turn_off' : 'push.turn_on'),
           ),
           IconButton(onPressed: _logout, icon: const Icon(Icons.logout)),
         ],
@@ -134,15 +135,15 @@ class _ShellPageState extends State<ShellPage> {
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
         onDestinationSelected: (i) => setState(() => _tab = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.fingerprint), label: 'Stempel'),
-          NavigationDestination(icon: Icon(Icons.account_balance_wallet), label: 'Konto'),
-          NavigationDestination(icon: Icon(Icons.beach_access), label: 'Abwesend'),
-          NavigationDestination(icon: Icon(Icons.calendar_view_week), label: 'Schicht'),
-          NavigationDestination(icon: Icon(Icons.assignment_outlined), label: 'Aufträge'),
-          NavigationDestination(icon: Icon(Icons.inventory_2_outlined), label: 'Inventar'),
-          NavigationDestination(icon: Icon(Icons.folder), label: 'Akte'),
-          NavigationDestination(icon: Icon(Icons.person), label: 'Profil'),
+        destinations: [
+          NavigationDestination(icon: const Icon(Icons.fingerprint), label: appText(context, 'nav.clock')),
+          NavigationDestination(icon: const Icon(Icons.account_balance_wallet), label: appText(context, 'nav.account')),
+          NavigationDestination(icon: const Icon(Icons.beach_access), label: appText(context, 'nav.absence')),
+          NavigationDestination(icon: const Icon(Icons.calendar_view_week), label: appText(context, 'nav.shift')),
+          NavigationDestination(icon: const Icon(Icons.assignment_outlined), label: appText(context, 'nav.jobs')),
+          NavigationDestination(icon: const Icon(Icons.inventory_2_outlined), label: appText(context, 'nav.inventory')),
+          NavigationDestination(icon: const Icon(Icons.folder), label: appText(context, 'nav.docs')),
+          NavigationDestination(icon: const Icon(Icons.person), label: appText(context, 'nav.profile')),
         ],
       ),
     );

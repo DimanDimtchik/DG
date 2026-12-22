@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 
 import 'api_client.dart';
+import 'app_locale.dart';
 import 'format_de.dart';
 import 'language_choice.dart';
 import 'signature_page.dart';
 
 String signatureCtaLabel({required bool hasActive}) =>
-    hasActive ? 'Unterschrift ändern' : 'Unterschrift aufnehmen';
+    AppCopy.t(hasActive ? 'signature.cta_change' : 'signature.cta_new');
 
 String signatureStatusLine({
   required bool hasCrmUser,
@@ -14,14 +15,14 @@ String signatureStatusLine({
   required String sinceDisplay,
 }) {
   if (!hasCrmUser) {
-    return 'Kein CRM-Benutzer verknüpft — Unterschrift nicht möglich.';
+    return AppCopy.t('signature.no_user');
   }
   if (hasActive) {
     return sinceDisplay.isEmpty
-        ? 'Aktive Unterschrift vorhanden.'
-        : 'Aktive Unterschrift vorhanden (seit $sinceDisplay).';
+        ? AppCopy.t('signature.active')
+        : AppCopy.fill('signature.active_since', {'since': sinceDisplay});
   }
-  return 'Noch keine aktive Unterschrift.';
+  return AppCopy.t('signature.none');
 }
 
 class ProfileTab extends StatefulWidget {
@@ -66,7 +67,7 @@ class _ProfileTabState extends State<ProfileTab> {
           _error = null;
         } else {
           _data = null;
-          _error = res['error']?.toString() ?? 'Profil nicht ladbar.';
+          _error = res['error']?.toString() ?? AppCopy.t('profile.load_failed');
         }
       });
     } catch (e) {
@@ -98,7 +99,7 @@ class _ProfileTabState extends State<ProfileTab> {
           _sigError = null;
         } else {
           _activeSignature = null;
-          _sigError = res['error']?.toString() ?? 'Unterschrift-Status nicht ladbar.';
+          _sigError = res['error']?.toString() ?? AppCopy.t('profile.signature_load_failed');
         }
       });
     } catch (e) {
@@ -150,7 +151,7 @@ class _ProfileTabState extends State<ProfileTab> {
     final Color statusColor;
     final IconData statusIcon;
     if (_sigLoading) {
-      statusText = 'Unterschrift-Status wird geladen …';
+      statusText = appText(context, 'profile.signature_loading');
       statusColor = theme.colorScheme.onSurfaceVariant;
       statusIcon = Icons.hourglass_empty;
     } else if (!_hasCrmUser) {
@@ -176,10 +177,10 @@ class _ProfileTabState extends State<ProfileTab> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Unterschrift', style: theme.textTheme.titleMedium),
+            Text(appText(context, 'profile.signature'), style: theme.textTheme.titleMedium),
             const SizedBox(height: 6),
             Text(
-              'Zeichnen oder PNG/WebP speichern — Zweck: Briefe und E-Mails im CRM (kein QES, Historie ohne Löschen).',
+              appText(context, 'profile.signature_hint'),
               style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 10),
@@ -202,7 +203,7 @@ class _ProfileTabState extends State<ProfileTab> {
             if (hasActive && source.isNotEmpty) ...[
               const SizedBox(height: 4),
               Text(
-                'Quelle: $source',
+                appFill(context, 'profile.source', {'source': source}),
                 style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
               ),
             ],
@@ -211,7 +212,7 @@ class _ProfileTabState extends State<ProfileTab> {
               Text(_sigError!, style: TextStyle(color: theme.colorScheme.error, fontSize: 13)),
               TextButton(
                 onPressed: _loadSignatureStatus,
-                child: const Text('Status erneut laden'),
+                child: Text(appText(context, 'profile.signature_reload')),
               ),
             ],
             const SizedBox(height: 10),
@@ -251,7 +252,7 @@ class _ProfileTabState extends State<ProfileTab> {
             Text(_error!, textAlign: TextAlign.center),
             const SizedBox(height: 12),
             Center(
-              child: FilledButton(onPressed: _loadAll, child: const Text('Erneut laden')),
+              child: FilledButton(onPressed: _loadAll, child: Text(appText(context, 'common.retry_load'))),
             ),
           ],
         ),
@@ -277,10 +278,10 @@ class _ProfileTabState extends State<ProfileTab> {
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
         children: [
-          Text('${c['label'] ?? 'Mitarbeiter'}', style: theme.textTheme.headlineSmall),
+          Text('${c['label'] ?? appText(context, 'profile.employee')}', style: theme.textTheme.headlineSmall),
           if ('${c['login'] ?? ''}'.trim().isNotEmpty)
             Text(
-              'Kennung: ${c['login']}',
+              appFill(context, 'profile.login', {'login': '${c['login']}'}),
               style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
           const SizedBox(height: 12),
@@ -299,17 +300,17 @@ class _ProfileTabState extends State<ProfileTab> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Kontaktdaten', style: theme.textTheme.titleMedium),
-                  _kv('Anrede', c['salutation']?.toString()),
-                  _kv('Vorname', c['first_name']?.toString()),
-                  _kv('Nachname', c['last_name']?.toString()),
-                  _kv('Anzeigename', c['display_name']?.toString()),
-                  _kv('E-Mail', c['email']?.toString()),
-                  _kv('E-Mail 2', c['email2']?.toString()),
-                  _kv('Telefon', c['phone']?.toString()),
-                  _kv('Telefon 2', c['phone2']?.toString()),
-                  _kv('Kunden-/Personalnr.', c['customer_number']?.toString()),
-                  _kv('Adresse', addressLines.isEmpty ? null : addressLines.join('\n')),
+                  Text(appText(context, 'profile.contact'), style: theme.textTheme.titleMedium),
+                  _kv(appText(context, 'profile.salutation'), c['salutation']?.toString()),
+                  _kv(appText(context, 'profile.first_name'), c['first_name']?.toString()),
+                  _kv(appText(context, 'profile.last_name'), c['last_name']?.toString()),
+                  _kv(appText(context, 'profile.display_name'), c['display_name']?.toString()),
+                  _kv(appText(context, 'profile.email'), c['email']?.toString()),
+                  _kv(appText(context, 'profile.email2'), c['email2']?.toString()),
+                  _kv(appText(context, 'profile.phone'), c['phone']?.toString()),
+                  _kv(appText(context, 'profile.phone2'), c['phone2']?.toString()),
+                  _kv(appText(context, 'profile.number'), c['customer_number']?.toString()),
+                  _kv(appText(context, 'profile.address'), addressLines.isEmpty ? null : addressLines.join('\n')),
                 ],
               ),
             ),
@@ -322,16 +323,16 @@ class _ProfileTabState extends State<ProfileTab> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Mitarbeiterdaten', style: theme.textTheme.titleMedium),
+                    Text(appText(context, 'profile.employee_data'), style: theme.textTheme.titleMedium),
                     ...(() {
                       final e = Map<String, dynamic>.from(_data!['employee'] as Map? ?? {});
                       return [
-                        _kv('Tätigkeit', e['job_type']?.toString()),
-                        _kv('Arbeitszeit', e['working_hours']?.toString()),
-                        _kv('Eintritt', formatDeIfDate(e['entry_date'])),
-                        _kv('Vertragsbeginn', formatDeIfDate(e['contract_start'])),
-                        _kv('Beschäftigungsverhältnis', e['employment_relationship']?.toString()),
-                        _kv('Arbeitsort', e['work_location']?.toString()),
+                        _kv(appText(context, 'profile.job'), e['job_type']?.toString()),
+                        _kv(appText(context, 'profile.hours'), e['working_hours']?.toString()),
+                        _kv(appText(context, 'profile.entry'), formatDeIfDate(e['entry_date'])),
+                        _kv(appText(context, 'profile.contract'), formatDeIfDate(e['contract_start'])),
+                        _kv(appText(context, 'profile.employment'), e['employment_relationship']?.toString()),
+                        _kv(appText(context, 'profile.workplace'), e['work_location']?.toString()),
                       ];
                     })(),
                   ],
@@ -374,7 +375,7 @@ class _ProfileTabState extends State<ProfileTab> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('${bank['type_label'] ?? 'Bankkonto'}', style: theme.textTheme.titleMedium),
+                        Text('${bank['type_label'] ?? appText(context, 'profile.bank')}', style: theme.textTheme.titleMedium),
                         ...fields.map((fRaw) {
                           final f = Map<String, dynamic>.from(fRaw as Map);
                           return _kv('${f['label']}', formatDeIfDate(f['value']));
@@ -388,7 +389,7 @@ class _ProfileTabState extends State<ProfileTab> {
           ],
           const SizedBox(height: 8),
           Text(
-            'Änderungen bitte über Personal/HR im CRM melden. Hier sehen Sie Ihre hinterlegten Stammdaten.',
+            appText(context, 'profile.hr_hint'),
             style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
           ),
         ],

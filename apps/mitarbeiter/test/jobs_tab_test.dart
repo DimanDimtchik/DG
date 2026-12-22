@@ -1,10 +1,14 @@
 import 'dart:io';
 
 import 'package:dg_mitarbeiter/api_client.dart';
+import 'package:dg_mitarbeiter/app_locale.dart';
 import 'package:dg_mitarbeiter/jobs_tab.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'catalog_harness.dart';
+
+late AppLocaleController _locale;
 
 class _JobsClient extends ApiClient {
   _JobsClient(this.responses) : super('http://127.0.0.1:1');
@@ -164,16 +168,7 @@ Map<String, dynamic> _fileBody({
 }
 
 Widget _app(Widget child) {
-  return MaterialApp(
-    locale: const Locale('de', 'DE'),
-    supportedLocales: const [Locale('de', 'DE')],
-    localizationsDelegates: const [
-      GlobalMaterialLocalizations.delegate,
-      GlobalWidgetsLocalizations.delegate,
-      GlobalCupertinoLocalizations.delegate,
-    ],
-    home: Scaffold(body: child),
-  );
+  return catalogApp(child, locale: _locale);
 }
 
 Future<void> _openFile(WidgetTester tester) async {
@@ -182,6 +177,10 @@ Future<void> _openFile(WidgetTester tester) async {
 }
 
 void main() {
+  setUpAll(() async {
+    _locale = await bindTestCatalog();
+  });
+
   testWidgets('Leere Auftragsliste zeigt einen kurzen Satz', (tester) async {
     final client = _JobsClient({
       '/api/mobile/staff/jobs': _listBody(),
