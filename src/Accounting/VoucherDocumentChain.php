@@ -166,6 +166,7 @@ final class VoucherDocumentChain
 
         $form = VoucherRepository::toForm($parent);
         $form['id'] = '';
+        $form['document_locale_locked'] = '0';
         $form['voucher_type'] = 'credit';
         $form['document_kind'] = '';
         $form['document_status'] = '';
@@ -236,6 +237,7 @@ final class VoucherDocumentChain
         }
 
         $form = VoucherRepository::toForm($parent);
+        $form['document_locale_locked'] = '0';
         $form['voucher_type'] = 'income';
         $form['document_kind'] = $documentKind;
         $form['document_status'] = VoucherDocumentStatus::defaultForKind($documentKind);

@@ -45,6 +45,7 @@ final class Contact
         /** @var array<string, array<string, string>> */
         public readonly array $employeeFiles,
         public readonly array $contactPersons,
+        public readonly string $documentLocale = '',
     ) {
     }
 

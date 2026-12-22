@@ -224,6 +224,7 @@ final class ContactRepository
                 'customer_name' => $label,
                 'email' => trim($contact->email),
                 'phone' => $phone,
+                'document_locale' => DocumentLocale::forContact($contact->documentLocale),
             ];
         }
 
@@ -279,6 +280,7 @@ final class ContactRepository
                 'customer_name' => $label,
                 'email' => trim($contact->email),
                 'phone' => $phone,
+                'document_locale' => DocumentLocale::forContact($contact->documentLocale),
             ];
         }
 
@@ -732,12 +734,18 @@ final class ContactRepository
             'social_tiktok' => WebsiteUrlNormalizer::normalize((string) ($data['social_tiktok'] ?? '')),
             'social_github' => WebsiteUrlNormalizer::normalize((string) ($data['social_github'] ?? '')),
             'bank_accounts' => json_encode(self::parseBankAccountsFromPost($data), JSON_UNESCAPED_UNICODE),
+            'document_locale' => DocumentLocale::normalize(isset($data['document_locale']) ? (string) $data['document_locale'] : null),
         ];
 
         $role = $fields['contact_role'];
         $hasEmployee = CrmRole::hasEmployeeProfile($role);
         $existingContact = $id ? self::findById($id) : null;
         $existingFiles = $existingContact ? $existingContact->employeeFiles : ContactFileStorage::emptyFiles();
+        if (!array_key_exists('document_locale', $data)) {
+            $fields['document_locale'] = $existingContact !== null && $existingContact->documentLocale !== ''
+                ? $existingContact->documentLocale
+                : null;
+        }
 
         self::ensureContactNumbers($fields);
 
@@ -787,6 +795,7 @@ final class ContactRepository
                 social_linkedin=:social_linkedin, social_xing=:social_xing, social_facebook=:social_facebook,
                 social_instagram=:social_instagram, social_x=:social_x, social_youtube=:social_youtube,
                 social_tiktok=:social_tiktok, social_github=:social_github, bank_accounts=:bank_accounts,
+                document_locale=:document_locale,
                 employee_data=:employee_data, employee_files=:employee_files
                 WHERE id=:id';
             $fields['id'] = $id;
@@ -799,14 +808,14 @@ final class ContactRepository
             address1_extra, address1_street, address1_postal, address1_city, address1_country,
             address2_extra, address2_street, address2_postal, address2_city, address2_country,
             website, contact_role, social_linkedin, social_xing, social_facebook, social_instagram,
-            social_x, social_youtube, social_tiktok, social_github, bank_accounts, employee_data, employee_files) VALUES (
+            social_x, social_youtube, social_tiktok, social_github, bank_accounts, document_locale, employee_data, employee_files) VALUES (
             :login, :salutation, :first_name, :last_name, :display_name, :company_name,
             :email, :email_2, :email_existence_status, :email_existence_detail, :email_existence_checked_at,
             :phone_1, :phone_2, :customer_number, :supplier_number, :tax_number, :vat_id, :contact_note,
             :address1_extra, :address1_street, :address1_postal, :address1_city, :address1_country,
             :address2_extra, :address2_street, :address2_postal, :address2_city, :address2_country,
             :website, :contact_role, :social_linkedin, :social_xing, :social_facebook, :social_instagram,
-            :social_x, :social_youtube, :social_tiktok, :social_github, :bank_accounts, :employee_data, :employee_files)';
+            :social_x, :social_youtube, :social_tiktok, :social_github, :bank_accounts, :document_locale, :employee_data, :employee_files)';
             $pdo->prepare($sql)->execute($fields);
             $contactId = (int) $pdo->lastInsertId();
         }
@@ -1353,7 +1362,7 @@ final class ContactRepository
             'origin_firm_note' => '',
             'address1_extra' => '', 'address1_street' => '', 'address1_postal' => '', 'address1_city' => '', 'address1_country' => 'DE',
             'address2_extra' => '', 'address2_street' => '', 'address2_postal' => '', 'address2_city' => '', 'address2_country' => 'DE',
-            'website' => '', 'contact_role' => 'dg_kunde',
+            'website' => '', 'contact_role' => 'dg_kunde', 'document_locale' => '',
             'social_linkedin' => '', 'social_xing' => '', 'social_facebook' => '', 'social_instagram' => '',
             'social_x' => '', 'social_youtube' => '', 'social_tiktok' => '', 'social_github' => '',
         ];
@@ -1378,6 +1387,7 @@ final class ContactRepository
             'address2_extra' => $c->address2Extra, 'address2_street' => $c->address2Street,
             'address2_postal' => $c->address2Postal, 'address2_city' => $c->address2City, 'address2_country' => $c->address2Country,
             'website' => $c->website, 'contact_role' => CrmRole::normalize($c->contactRole),
+            'document_locale' => $c->documentLocale,
         ];
         foreach ($c->social as $key => $value) {
             $form['social_' . $key] = $value;
@@ -1516,6 +1526,7 @@ final class ContactRepository
             self::mapEmployeeData($row),
             self::mapEmployeeFiles($row),
             $persons,
+            DocumentLocale::normalize(isset($row['document_locale']) ? (string) $row['document_locale'] : null) ?? '',
         );
     }
 

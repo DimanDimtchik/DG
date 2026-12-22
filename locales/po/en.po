@@ -401,6 +401,11 @@ msgctxt "crm.accounting.ausgefuehrt_am"
 msgid "Ausgeführt am"
 msgstr "Ausgeführt am"
 
+#. crm.accounting.ausgegeben_die_dokumentsprache_bleibt
+msgctxt "crm.accounting.ausgegeben_die_dokumentsprache_bleibt"
+msgid "Ausgegeben — die Dokumentsprache bleibt."
+msgstr "Issued — the document language stays."
+
 #. crm.accounting.ausstellen
 msgctxt "crm.accounting.ausstellen"
 msgid "Ausstellen"
@@ -906,6 +911,11 @@ msgctxt "crm.accounting.dokumente_zeichnungen"
 msgid "Dokumente / Zeichnungen"
 msgstr "Dokumente / Zeichnungen"
 
+#. crm.accounting.dokumentsprache
+msgctxt "crm.accounting.dokumentsprache"
+msgid "Dokumentsprache"
+msgstr "Document language"
+
 #. crm.accounting.dokumentstatus
 msgctxt "crm.accounting.dokumentstatus"
 msgid "Dokumentstatus"
@@ -1320,6 +1330,11 @@ msgstr "Gewinn- and Verlustrechnung"
 msgctxt "crm.accounting.gezaehlter_bestand"
 msgid "Gezählter Bestand"
 msgstr "Gezählter Bestand"
+
+#. crm.accounting.gilt_fuer_druck_pdf_und_begleitmail
+msgctxt "crm.accounting.gilt_fuer_druck_pdf_und_begleitmail"
+msgid "Gilt für Druck, PDF und Begleitmail. Nach der Ausgabe nicht mehr änderbar."
+msgstr "Applies to print, PDF and the accompanying email. It cannot be changed after issue."
 
 #. crm.accounting.girocode_in_der_banking_app_scannen
 msgctxt "crm.accounting.girocode_in_der_banking_app_scannen"
@@ -8486,6 +8501,16 @@ msgctxt "crm.contacts.delete_lead"
 msgid "Dieser Vorgang kann nicht rückgängig gemacht werden."
 msgstr "This cannot be undone."
 
+#. crm.contacts.document_locale.hint
+msgctxt "crm.contacts.document_locale.hint"
+msgid "Vorgabe für neue Belege dieses Kontakts. Ohne Wahl gilt der Instanzstandard."
+msgstr "Default for new documents of this contact. Without a choice, the instance default applies."
+
+#. crm.contacts.document_locale.instance
+msgctxt "crm.contacts.document_locale.instance"
+msgid "Instanzstandard"
+msgstr "Instance default"
+
 #. crm.contacts.edit
 msgctxt "crm.contacts.edit"
 msgid "Kontakt bearbeiten"
@@ -9445,6 +9470,11 @@ msgstr "Country"
 msgctxt "crm.contacts.field.display_name"
 msgid "Anzeigename"
 msgstr "Display name"
+
+#. crm.contacts.field.document_locale
+msgctxt "crm.contacts.field.document_locale"
+msgid "Dokumentsprache"
+msgstr "Document language"
 
 #. crm.contacts.field.email2
 msgctxt "crm.contacts.field.email2"
@@ -12205,6 +12235,16 @@ msgstr "No modules are enabled for your account at the moment."
 msgctxt "crm.dashboard.welcome"
 msgid "Willkommen, {name}"
 msgstr "Welcome, {name}"
+
+#. crm.document_locale.de
+msgctxt "crm.document_locale.de"
+msgid "Deutsch"
+msgstr "German"
+
+#. crm.document_locale.en
+msgctxt "crm.document_locale.en"
+msgid "Englisch"
+msgstr "English"
 
 #. crm.forgot.back
 msgctxt "crm.forgot.back"
@@ -29415,6 +29455,31 @@ msgstr "Doku:"
 msgctxt "crm.settings.dokumentdatum"
 msgid "Dokumentdatum"
 msgstr "Dokumentdatum"
+
+#. crm.settings.dokumentsprache
+msgctxt "crm.settings.dokumentsprache"
+msgid "Dokumentsprache"
+msgstr "Document language"
+
+#. crm.settings.dokumentsprache_gespeichert
+msgctxt "crm.settings.dokumentsprache_gespeichert"
+msgid "Dokumentsprache gespeichert."
+msgstr "Document language saved."
+
+#. crm.settings.dokumentsprache_speichern
+msgctxt "crm.settings.dokumentsprache_speichern"
+msgid "Dokumentsprache speichern"
+msgstr "Save document language"
+
+#. crm.settings.dokumentsprache_standard
+msgctxt "crm.settings.dokumentsprache_standard"
+msgid "Standard für neue Kundenbelege. Unabhängig von der Oberflächensprache. Bereits ausgegebene Belege behalten ihre Sprache."
+msgstr "Default for new customer documents. Independent of the interface language. Documents already issued keep their language."
+
+#. crm.settings.dokumentsprache_wahl
+msgctxt "crm.settings.dokumentsprache_wahl"
+msgid "Bitte Deutsch oder Englisch als Dokumentsprache wählen."
+msgstr "Please choose German or English as the document language."
 
 #. crm.settings.domain
 msgctxt "crm.settings.domain"

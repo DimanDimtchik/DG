@@ -1443,5 +1443,10 @@
   "crm.settings.zustaendige_finanzaemter": "Zuständige Finanzämter",
   "crm.settings.zustaendigkeit": "Zuständigkeit",
   "crm.settings.zwang_bei_ein_und_ausgang_oder": "(Zwang bei Ein- und Ausgang) oder",
-  "crm.settings.zwangspause_ausstempeln_nur_nach_ausreichender_manueller_pause": "Zwangspause: Ausstempeln nur nach ausreichender manueller Pause"
+  "crm.settings.zwangspause_ausstempeln_nur_nach_ausreichender_manueller_pause": "Zwangspause: Ausstempeln nur nach ausreichender manueller Pause",
+  "crm.settings.dokumentsprache": "Document language",
+  "crm.settings.dokumentsprache_standard": "Default for new customer documents. Independent of the interface language. Documents already issued keep their language.",
+  "crm.settings.dokumentsprache_speichern": "Save document language",
+  "crm.settings.dokumentsprache_gespeichert": "Document language saved.",
+  "crm.settings.dokumentsprache_wahl": "Please choose German or English as the document language."
 }

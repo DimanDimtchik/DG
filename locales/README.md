@@ -4,7 +4,7 @@ Laufzeit: JSON unter `locales/{sprache}/`. `UiLocale` führt alle `*.json` einer
 
 | Datei | Inhalt |
 |-------|--------|
-| `crm.json` | Katalogladen und Sprachwahl |
+| `crm.json` | Katalogladen, Sprachwahl und Namen der Dokumentsprache |
 | `frame.json` | Rahmen: Menü, Einstellungsnavigation, Login, Kontoseiten, Profil, Dashboard, Kichel-Rahmen |
 | `contacts.json` | Kontaktmasken: Liste, Formular, Detail, Import, Unterschrift, Akte, Mitarbeiterdaten am Kontakt |
 | `orders.json` | Dienstleistungen und Auftrag: Belegliste mit Fokus, Auftragsliste, Akte, Board, Auswertung, Pipeline, Zeitplan, Kundenstand |

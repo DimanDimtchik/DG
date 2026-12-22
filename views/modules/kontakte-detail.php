@@ -154,6 +154,8 @@ $svStepKeys = [
         <dd><?= View::keep($contact->taxNumber !== '' ? $contact->taxNumber : '—') ?></dd>
         <dt><?= View::escape(UiLocale::text('crm.contacts.field.vat_id', 'USt-IdNr.')) ?></dt>
         <dd><?= View::keep($contact->vatId !== '' ? $contact->vatId : '—') ?></dd>
+        <dt><?= View::escape(UiLocale::text('crm.contacts.field.document_locale', 'Dokumentsprache')) ?></dt>
+        <dd><?= View::escape($contact->documentLocale !== '' ? DocumentLocale::label($contact->documentLocale) : UiLocale::text('crm.contacts.document_locale.instance', 'Instanzstandard')) ?></dd>
       </dl>
     </section>
 

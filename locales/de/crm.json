@@ -7,5 +7,7 @@
   "crm.locale.apply": "Übernehmen",
   "crm.locale.saved": "Sprache gespeichert.",
   "crm.locale.invalid": "Diese Sprache ist nicht verfügbar.",
-  "crm.locale.csrf": "Sitzung abgelaufen. Bitte erneut versuchen."
+  "crm.locale.csrf": "Sitzung abgelaufen. Bitte erneut versuchen.",
+  "crm.document_locale.de": "Deutsch",
+  "crm.document_locale.en": "Englisch"
 }

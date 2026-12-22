@@ -6,5 +6,7 @@
   "crm.locale.apply": "Apply",
   "crm.locale.saved": "Language saved.",
   "crm.locale.invalid": "This language is not available.",
-  "crm.locale.csrf": "Session expired. Please try again."
+  "crm.locale.csrf": "Session expired. Please try again.",
+  "crm.document_locale.de": "German",
+  "crm.document_locale.en": "English"
 }

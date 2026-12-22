@@ -243,7 +243,22 @@
     }
   }
 
+  function syncDocumentLocaleField() {
+    var field = document.getElementById('dg-voucher-document-locale-field');
+    if (!field) {
+      return;
+    }
+    var voucherType = getVoucherType();
+    var show = voucherType === 'income' || voucherType === 'credit';
+    field.hidden = !show;
+    var select = document.getElementById('dg-voucher-document-locale');
+    if (select) {
+      select.disabled = !show;
+    }
+  }
+
   function syncDocumentKindField() {
+    syncDocumentLocaleField();
     if (!documentKindField) {
       return;
     }
@@ -2666,10 +2681,14 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
       });
   }
 
-  function applyContactChoice(id, label) {
+  function applyContactChoice(id, label, documentLocale) {
     if (contactIdInput) {
       contactIdInput.value = id || '';
       contactIdInput.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    var localeSelect = document.getElementById('dg-voucher-document-locale');
+    if (localeSelect && localeSelect.getAttribute('data-manual') !== '1' && documentLocale) {
+      localeSelect.value = documentLocale;
     }
     if (contactSearch) {
       contactSearch.value = label || '';
@@ -2704,7 +2723,7 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
     contactResults.hidden = false;
     contactResults.innerHTML = items.map(function (item) {
       return (
-        '<button type="button" class="dg-voucher-contact-results__item" data-id="' + item.id + '" data-label="' + escapeHtml(item.label) + '">' +
+        '<button type="button" class="dg-voucher-contact-results__item" data-id="' + item.id + '" data-label="' + escapeHtml(item.label) + '" data-document-locale="' + escapeHtml(item.document_locale || '') + '">' +
           '<span class="dg-voucher-contact-results__label">' + escapeHtml(item.label) + '</span>' +
           (item.meta ? '<span class="dg-voucher-contact-results__meta">' + escapeHtml(item.meta) + '</span>' : '') +
         '</button>'
@@ -2713,7 +2732,7 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
 
     contactResults.querySelectorAll('.dg-voucher-contact-results__item').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        applyContactChoice(btn.getAttribute('data-id') || '', btn.getAttribute('data-label') || '');
+        applyContactChoice(btn.getAttribute('data-id') || '', btn.getAttribute('data-label') || '', btn.getAttribute('data-document-locale') || '');
       });
     });
   }
@@ -2769,7 +2788,7 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
         ? ' dg-voucher-contact-results__item--suggest'
         : '';
       return (
-        '<button type="button" class="dg-voucher-contact-results__item' + highlight + '" data-id="' + item.id + '" data-label="' + escapeHtml(item.label) + '">' +
+        '<button type="button" class="dg-voucher-contact-results__item' + highlight + '" data-id="' + item.id + '" data-label="' + escapeHtml(item.label) + '" data-document-locale="' + escapeHtml(item.document_locale || '') + '">' +
           '<span class="dg-voucher-contact-results__label">' + escapeHtml(item.label) + '</span>' +
           (item.meta ? '<span class="dg-voucher-contact-results__meta">' + escapeHtml(item.meta) + '</span>' : '') +
         '</button>'
@@ -2778,7 +2797,7 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
 
     contactMatchList.querySelectorAll('.dg-voucher-contact-results__item').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        applyContactChoice(btn.getAttribute('data-id') || '', btn.getAttribute('data-label') || '');
+        applyContactChoice(btn.getAttribute('data-id') || '', btn.getAttribute('data-label') || '', btn.getAttribute('data-document-locale') || '');
       });
     });
   }
@@ -3202,6 +3221,13 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
     });
   }
   syncPaymentStatusOptions();
+
+  var documentLocaleSelect = document.getElementById('dg-voucher-document-locale');
+  if (documentLocaleSelect) {
+    documentLocaleSelect.addEventListener('change', function () {
+      documentLocaleSelect.setAttribute('data-manual', '1');
+    });
+  }
 
   if (contactSearch && !readOnly) {
     contactSearch.addEventListener('input', debounce(function () {

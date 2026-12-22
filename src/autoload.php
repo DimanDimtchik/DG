@@ -111,6 +111,7 @@ spl_autoload_register(static function (string $class): void {
         'View' => '/src/View/View.php',
         'DateDisplay' => '/src/Ui/DateDisplay.php',
         'UiLocale' => '/src/Ui/UiLocale.php',
+        'DocumentLocale' => '/src/Accounting/DocumentLocale.php',
         'ScriptUiText' => '/src/Ui/ScriptUiText.php',
         'DateDisplaySettings' => '/src/Settings/DateDisplaySettings.php',
         'MailSettings' => '/src/Mail/MailSettings.php',

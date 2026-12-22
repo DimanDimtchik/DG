@@ -893,5 +893,8 @@
     "crm.contacts.wage_unit": "Einheit",
     "crm.contacts.wage_valid": "Gültig",
     "crm.contacts.word": "Kontakt",
-    "crm.contacts.yes": "Ja"
+    "crm.contacts.yes": "Ja",
+    "crm.contacts.field.document_locale": "Dokumentsprache",
+    "crm.contacts.document_locale.instance": "Instanzstandard",
+    "crm.contacts.document_locale.hint": "Vorgabe für neue Belege dieses Kontakts. Ohne Wahl gilt der Instanzstandard."
 }

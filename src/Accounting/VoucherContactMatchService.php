@@ -147,11 +147,19 @@ final class VoucherContactMatchService
             ];
         }
 
-        $stmt = Database::pdo()->query(
-            'SELECT id, company_name, display_name, first_name, last_name, vat_id, supplier_number
-             FROM dg_contacts
-             ORDER BY id ASC'
-        );
+        try {
+            $stmt = Database::pdo()->query(
+                'SELECT id, company_name, display_name, first_name, last_name, vat_id, supplier_number, document_locale
+                 FROM dg_contacts
+                 ORDER BY id ASC'
+            );
+        } catch (Throwable) {
+            $stmt = Database::pdo()->query(
+                'SELECT id, company_name, display_name, first_name, last_name, vat_id, supplier_number
+                 FROM dg_contacts
+                 ORDER BY id ASC'
+            );
+        }
         /** @var list<array<string, mixed>> $rows */
         $rows = $stmt ? $stmt->fetchAll(PDO::FETCH_ASSOC) : [];
 
@@ -246,6 +254,9 @@ final class VoucherContactMatchService
                 'match_value_preview' => $preview,
                 'meta' => implode(': ', $metaParts),
             ];
+            if (array_key_exists('document_locale', $row)) {
+                $items[count($items) - 1]['document_locale'] = DocumentLocale::forContact((string) $row['document_locale']);
+            }
         }
 
         $count = count($items);

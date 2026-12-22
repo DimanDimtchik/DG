@@ -583,6 +583,33 @@ $paymentTermsPreview = PaymentTermsService::composeText(
             <small class="dg-field-hint"><?= AccountingUiText::e('Workflow: z. B. Angebot versendet → angenommen. Abgelaufen wird automatisch nach „gültig bis“.') ?></small>
           <?php endif; ?>
         </label>
+        <?php
+          $showDocumentLocale = in_array($selectedType, ['income', 'credit'], true);
+          $documentLocaleLocked = $readOnly
+            || !empty($form['document_locale_locked'])
+            || $revisionLocked;
+          $documentLocaleValue = DocumentLocale::normalize((string) ($form['document_locale'] ?? ''));
+          if ($documentLocaleValue === null) {
+              $documentLocaleValue = DocumentLocale::forContact(
+                  DocumentLocale::contactLocaleFromId((int) ($form['contact_id'] ?? 0))
+              );
+          }
+        ?>
+        <label class="dg-field" id="dg-voucher-document-locale-field"<?= $showDocumentLocale ? '' : ' hidden' ?>>
+          <span><?= AccountingUiText::e('Dokumentsprache') ?></span>
+          <?php if ($documentLocaleLocked) : ?>
+            <input type="hidden" name="document_locale" value="<?= View::escape($documentLocaleValue) ?>">
+            <input type="text" value="<?= View::escape(DocumentLocale::label($documentLocaleValue)) ?>" readonly class="dg-input--computed">
+            <small class="dg-field-hint"><?= AccountingUiText::e('Ausgegeben — die Dokumentsprache bleibt.') ?></small>
+          <?php else : ?>
+            <select name="document_locale" id="dg-voucher-document-locale" data-manual="<?= ($isEdit || (int) ($form['parent_voucher_id'] ?? 0) > 0) ? '1' : '0' ?>"<?= $showDocumentLocale ? '' : ' disabled' ?>>
+              <?php foreach (DocumentLocale::choices() as $localeCode => $localeLabel) : ?>
+                <option value="<?= View::escape($localeCode) ?>"<?= $documentLocaleValue === $localeCode ? ' selected' : '' ?>><?= View::escape($localeLabel) ?></option>
+              <?php endforeach; ?>
+            </select>
+            <small class="dg-field-hint"><?= AccountingUiText::e('Gilt für Druck, PDF und Begleitmail. Nach der Ausgabe nicht mehr änderbar.') ?></small>
+          <?php endif; ?>
+        </label>
         <label class="dg-field">
           <span><?= AccountingUiText::e('Belegdatum *') ?></span>
           <?= View::dateInputDe('voucher_date', (string) ($form['voucher_date'] ?? ''), [
