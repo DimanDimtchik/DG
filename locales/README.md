@@ -23,6 +23,8 @@ Laufzeit: JSON unter `locales/{sprache}/`. `UiLocale` führt alle `*.json` einer
 
 Welle 1: `de` und `en`. Fehlt ein englischer Text, zeigt die Oberfläche den deutschen Text. Der Schlüssel erscheint nicht.
 
+Guard: `php bin/mehrsprachigkeit-ml9-selftest.php`. Er hält sichtbare Katalogschlüssel fern und prüft, dass Belegdatum und Datumshelfer `TT.MM.JJJJ` bleiben, auch bei englischer Oberfläche oder Dokumentsprache.
+
 ## Pflege mit freiem Poedit
 
 Poedit bearbeitet Gettext-Dateien, nicht das Laufzeit-JSON. Kostenlos, ohne Konto:
