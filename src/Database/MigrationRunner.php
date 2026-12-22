@@ -520,6 +520,22 @@ final class MigrationRunner
                 && self::columnExists($pdo, 'dg_order_job_assignees', 'created_by')
                 && self::columnExists($pdo, 'dg_order_job_assignees', 'open_assignment'),
             '195_order_job_event_contact.sql' => self::columnExists($pdo, 'dg_order_job_events', 'created_by_contact_id'),
+            '196_team_asset_location.sql' => self::tableExists($pdo, 'dg_team_asset_holders')
+                && self::tableExists($pdo, 'dg_team_asset_location_events')
+                && self::columnExists($pdo, 'dg_team_assets', 'license_plate')
+                && self::columnExists($pdo, 'dg_team_assets', 'location_kind')
+                && self::columnExists($pdo, 'dg_team_assets', 'stock_place_id')
+                && self::columnExists($pdo, 'dg_team_assets', 'location_vehicle_id')
+                && self::columnExists($pdo, 'dg_team_asset_holders', 'team_asset_id')
+                && self::columnExists($pdo, 'dg_team_asset_holders', 'contact_id')
+                && self::columnExists($pdo, 'dg_team_asset_holders', 'held_from')
+                && self::columnExists($pdo, 'dg_team_asset_holders', 'held_until')
+                && self::columnExists($pdo, 'dg_team_asset_holders', 'created_by')
+                && self::columnExists($pdo, 'dg_team_asset_location_events', 'team_asset_id')
+                && self::columnExists($pdo, 'dg_team_asset_location_events', 'prev_location_kind')
+                && self::columnExists($pdo, 'dg_team_asset_location_events', 'location_kind')
+                && self::columnExists($pdo, 'dg_team_asset_location_events', 'created_at')
+                && self::columnExists($pdo, 'dg_team_asset_location_events', 'note'),
             default => false,
         };
     }
@@ -716,6 +732,7 @@ final class MigrationRunner
             '191_order_job_schedule.sql' => true,
             '194_order_job_assignees.sql' => true,
             '195_order_job_event_contact.sql' => true,
+            '196_team_asset_location.sql' => true,
         ];
     }
 
