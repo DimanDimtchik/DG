@@ -1,17 +1,21 @@
 # DG Mitarbeiter (Flutter)
 
 API-Spec: [`docs/MOBILE-APPS-PLAN.md`](../../docs/MOBILE-APPS-PLAN.md) · Serie **M2**.  
-Vertiefung (Abhackplan): [`docs/MOBILE-MA-FLUTTER-REST-PLAN.md`](../../docs/MOBILE-MA-FLUTTER-REST-PLAN.md).
+Vertiefung (Abhackplan): [`docs/MOBILE-MA-FLUTTER-REST-PLAN.md`](../../docs/MOBILE-MA-FLUTTER-REST-PLAN.md).  
+Auftrag, Inventar und Sprache: [`docs/MITARBEITER-APP-AUFTRAG-REST-PLAN.md`](../../docs/MITARBEITER-APP-AUFTRAG-REST-PLAN.md).
 
-Mitarbeiter-App für Stempel, Konto, Abwesenheit, Schicht, Akte und Profil/Unterschrift — nur **eigene** Daten (Staff-API). Kein CRM-Login, kein Tenant-Hardcode.
+Mitarbeiter-App für Stempel, Konto, Abwesenheit, Schicht, Akte, Profil/Unterschrift, **Auftrag** und **Inventar** — nur **eigene** Daten (Staff-API). Kein CRM-Login, kein Tenant-Hardcode. Die App läuft auf **Android und iOS**. Die Oberfläche ist **Deutsch und Englisch**; die Wahl bleibt am Gerät. Fehlt ein englischer Text, erscheint Deutsch. Datum bleibt `TT.MM.JJJJ`. Name, Kennzeichen, Inventarnummer und Belegnummer bleiben unverändert.
+
+Der zugewiesene Mitarbeiter sieht die eigenen offenen Aufträge, öffnet die Akte ohne Beträge, hakt die Abnahme ab, hängt den Fotonachweis aus Kamera oder Galerie an, schreibt eine Bemerkung und setzt den nächsten erlaubten Stand. Abschluss und Abbruch bleiben im Büro. Unter Inventar sieht er, was ihm zugewiesen ist, und am Auftrag, wo ein benötigtes Mittel liegt: Lagerplatz oder Kennzeichen.
 
 ## Setup
 
 ```bash
 cd apps/mitarbeiter
 flutter pub get
-flutter run            # Gerät/Emulator
+flutter run            # Android-Gerät oder Emulator
 flutter run -d linux   # Desktop-Smoke (Linux-Plattform vorhanden)
+flutter run -d ios     # iOS, sobald ein Mac und ein Gerät da sind
 flutter test
 ```
 
@@ -57,7 +61,7 @@ Selftests (CRM-Root): `php bin/mobile-push-mf4-selftest.php` · Fundament `php b
 | Plattform | Stand |
 |-----------|--------|
 | Android / Windows / Web | Icons aus `assets/branding/` |
-| **iOS** | **Flag:** Ordner `ios/` fehlt — vor App Store `flutter create --platforms=ios .` |
+| **iOS** | Flutter-Projekt `ios/` vorhanden, Bundle-ID `de.dgcrm.mitarbeiter`. Branding-Icons vor dem Store setzen. Kein Zertifikat und kein Upload in diesem Stand |
 
 Details + Release-Signing-Checkliste (Secrets lokal): [`STORE-PREP.md`](STORE-PREP.md).  
 Vorlage: [`android/key.properties.example`](android/key.properties.example).
@@ -65,4 +69,5 @@ Vorlage: [`android/key.properties.example`](android/key.properties.example).
 ## Status
 
 Vertiefung laut Rest-Plan: **MF0–MF6c ✅** · weiter **MF6d** (Play Console, Mensch) bzw. **MF7** Abschluss-Docs.  
-Android-Package: `de.dgcrm.mitarbeiter` (MF6a).
+Auftrag, Inventar und Sprache: Serie **MAA0–MAA8 ✅**. Smoke Mensch nach dem Hochladen, Liste im Plan. Kein Store-Upload in dieser Serie.  
+Android-Package: `de.dgcrm.mitarbeiter`. iOS-Bundle-ID: `de.dgcrm.mitarbeiter`.

@@ -35,7 +35,8 @@ assertMaa3d(str_contains($jobs, '/acceptance/fulfill'), 'Akte erfüllt ein Abnah
 assertMaa3d(str_contains($jobs, 'Checkbox'), 'Abnahme lässt sich abhaken');
 assertMaa3d(str_contains($jobs, '/acceptance/photo'), 'Akte hängt ein Foto an');
 assertMaa3d(str_contains($jobs, 'acceptance_photo'), 'Foto nutzt dasselbe Feld wie die CRM-Abnahme');
-assertMaa3d(str_contains($jobs, 'Kamera') && str_contains($jobs, 'Galerie'), 'Foto kommt aus Kamera oder Galerie');
+$deCatalog = (string) file_get_contents($root . '/apps/mitarbeiter/assets/locales/de.json');
+assertMaa3d(str_contains($jobs, "appText(ctx, 'jobs.camera')") && str_contains($jobs, "appText(ctx, 'jobs.gallery')") && str_contains($deCatalog, '"jobs.camera": "Kamera"') && str_contains($deCatalog, '"jobs.gallery": "Galerie"'), 'Foto kommt aus Kamera oder Galerie');
 assertMaa3d(str_contains($jobs, '/notes'), 'Akte schreibt eine Bemerkung');
 assertMaa3d(str_contains($jobs, '/status'), 'Akte setzt den nächsten Stand');
 assertMaa3d(str_contains($jobs, 'next_statuses'), 'Akte liest die erlaubten Folgestände');

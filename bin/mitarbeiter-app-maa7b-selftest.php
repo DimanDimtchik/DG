@@ -28,7 +28,8 @@ $jobsPath = $root . '/apps/mitarbeiter/lib/jobs_tab.dart';
 
 assertMaa7b(is_file($manifestPath), 'Android-Manifest der Mitarbeiter-App ist vorhanden');
 assertMaa7b(preg_match('/\|\s*MAA7b\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt MAA7b ab');
-assertMaa7b(str_contains($plan, 'Nächste Mini-ID: **MAA8**'), 'Plan nennt MAA8 als nächsten Schritt');
+assertMaa7b(preg_match('/\|\s*MAA8\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt den Closeout ab');
+assertMaa7b(str_contains($plan, 'Serie **MAA0–MAA8 ✅**'), 'Plan nennt die Serie als abgeschlossen');
 
 $manifest = (string) file_get_contents($manifestPath);
 assertMaa7b(str_contains($manifest, 'android.permission.CAMERA'), 'Manifest enthält die Kamera-Freigabe');

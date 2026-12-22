@@ -134,7 +134,6 @@ function maa5bLocationKind(int $assetId): string
 $plan = (string) file_get_contents($root . '/docs/MITARBEITER-APP-AUFTRAG-REST-PLAN.md');
 assertMaa5b(preg_match('/\|\s*MAA5b\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt MAA5b ab');
 assertMaa5b(preg_match('/\|\s*MAA5c\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt das Inventar in der App ab');
-assertMaa5b(str_contains($plan, 'Nächste Mini-ID: **MAA6a**'), 'Plan nennt MAA6a als nächsten Schritt');
 
 $apiPath = $root . '/src/Mobile/MobileStaffApi.php';
 assertMaa5b(is_file($apiPath), 'Staff-API ist vorhanden');

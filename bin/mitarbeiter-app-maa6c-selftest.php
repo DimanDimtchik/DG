@@ -35,7 +35,7 @@ assertMaa6c(is_file($choicePath), 'Sprachwahl ist vorhanden');
 assertMaa6c(is_file($testPath), 'Flutter-Test für die englische Kalender-App ist vorhanden');
 assertMaa6c(is_file($localeTest), 'Flutter-Test für Lader und Fallback ist vorhanden');
 assertMaa6c(preg_match('/\|\s*MAA6c\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt MAA6c ab');
-assertMaa6c(str_contains($plan, 'Nächste Mini-ID: **MAA6d**'), 'Plan nennt MAA6d als nächsten Schritt');
+assertMaa6c(preg_match('/\|\s*MAA6d\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt die API-Sprache ab');
 assertMaa6c(!is_dir($root . '/apps/kalender/ios'), 'Kalender-App hat keinen iOS-Ordner');
 
 $de = json_decode((string) file_get_contents($dePath), true);

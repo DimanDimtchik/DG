@@ -33,7 +33,7 @@ $autoload = (string) file_get_contents($root . '/src/autoload.php');
 assertMaa6d(is_file($root . '/src/Mobile/MobileApiLocale.php'), 'Sprachklasse der Mobile-API ist vorhanden');
 assertMaa6d(str_contains($autoload, 'MobileApiLocale'), 'Autoload kennt die Sprachklasse');
 assertMaa6d(preg_match('/\|\s*MAA6d\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt MAA6d ab');
-assertMaa6d(str_contains($plan, 'Nächste Mini-ID: **MAA7a**'), 'Plan nennt MAA7a als nächsten Schritt');
+assertMaa6d(preg_match('/\|\s*MAA7a\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt das iOS-Projekt ab');
 assertMaa6d(str_contains($api, 'MobileApiLocale::bootFromRequest()'), 'API liest die Sprache aus der Anfrage');
 assertMaa6d(str_contains($api, 'MobileApiLocale::message($error)'), 'Fehlermeldung folgt der Sprache');
 assertMaa6d(str_contains($api, 'MobileApiLocale::localizeData($data)'), 'feste Erfolgsmeldung folgt der Sprache');

@@ -35,7 +35,7 @@ assertMaa6a(is_file($loaderPath), 'Lader ist vorhanden');
 assertMaa6a(is_file($choicePath), 'Sprachwahl ist vorhanden');
 assertMaa6a(is_file($testPath), 'Flutter-Test für Lader und Fallback ist vorhanden');
 assertMaa6a(preg_match('/\|\s*MAA6a\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt MAA6a ab');
-assertMaa6a(str_contains($plan, 'Nächste Mini-ID: **MAA6b**'), 'Plan nennt MAA6b als nächsten Schritt');
+assertMaa6a(preg_match('/\|\s*MAA6b\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt die Mitarbeiter-App-Sprache ab');
 
 $de = json_decode((string) file_get_contents($dePath), true);
 $en = json_decode((string) file_get_contents($enPath), true);
