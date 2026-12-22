@@ -2,7 +2,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:dg_kalender/api_message.dart';
 import 'package:dg_kalender/api_base_url.dart';
 
+import 'catalog_harness.dart';
+
 void main() {
+  setUpAll(() async {
+    await bindTestCatalog();
+  });
+
   group('api_message', () {
     test('apiIsOk', () {
       expect(apiIsOk({'ok': true, 'data': {}}), isTrue);
@@ -33,7 +39,7 @@ void main() {
       expect(apiIsSlotUnavailable({'code': 'slot_unavailable'}), isTrue);
     });
 
-    test('MA4c rate_limited + auth helpers', () {
+    test('rate_limited + auth helpers', () {
       expect(apiIsRateLimited({'ok': false, 'code': 'rate_limited', 'error': ''}), isTrue);
       expect(
         apiIsRateLimited({'ok': false, 'code': 'forbidden', 'error': 'Zu viele Versuche — bitte später erneut.'}),
