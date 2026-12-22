@@ -11,6 +11,10 @@ void main() {
   testWidgets('NavigationBar zeigt alle Tab-Labels', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final client = ApiClient('http://127.0.0.1:1');
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
       MaterialApp(
@@ -26,6 +30,7 @@ void main() {
       'Konto',
       'Abwesend',
       'Schicht',
+      'Aufträge',
       'Akte',
       'Profil',
     ];

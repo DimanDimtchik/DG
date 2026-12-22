@@ -6,6 +6,7 @@ import 'api_client.dart';
 import 'bootstrap_page.dart';
 import 'clock_tab.dart';
 import 'docs_tab.dart';
+import 'jobs_tab.dart';
 import 'konto_tab.dart';
 import 'profile_tab.dart';
 import 'push_device.dart';
@@ -109,6 +110,7 @@ class _ShellPageState extends State<ShellPage> {
       KontoTab(client: widget.client),
       AbsencesTab(client: widget.client),
       ShiftsTab(client: widget.client),
+      JobsTab(client: widget.client),
       DocsTab(client: widget.client),
       ProfileTab(client: widget.client),
     ];
@@ -135,6 +137,7 @@ class _ShellPageState extends State<ShellPage> {
           NavigationDestination(icon: Icon(Icons.account_balance_wallet), label: 'Konto'),
           NavigationDestination(icon: Icon(Icons.beach_access), label: 'Abwesend'),
           NavigationDestination(icon: Icon(Icons.calendar_view_week), label: 'Schicht'),
+          NavigationDestination(icon: Icon(Icons.assignment_outlined), label: 'Aufträge'),
           NavigationDestination(icon: Icon(Icons.folder), label: 'Akte'),
           NavigationDestination(icon: Icon(Icons.person), label: 'Profil'),
         ],

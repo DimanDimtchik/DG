@@ -113,7 +113,7 @@ if (is_dir($appDir)) {
         }
     }
 }
-assertMaa2a(!$appHit, 'noch keine App-Maske für die Auftragsakte');
+assertMaa2a($appHit, 'Mitarbeiter-App liest die Auftragsakte');
 
 require $root . '/src/Settings/OrderFulfillmentSettings.php';
 require $root . '/src/Order/OrderJobRepository.php';
