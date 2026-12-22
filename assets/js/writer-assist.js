@@ -41,10 +41,10 @@
   function postAssist(action) {
     var text = plainText();
     if (!text) {
-      showError('Kein Text im Editor.');
+      showError(dgScriptText('Kein Text im Editor.'));
       return;
     }
-    showLoading(action === 'klartext' ? 'Klartext wird geprüft' : 'LanguageTool läuft');
+    showLoading(action === 'klartext' ? dgScriptText('Klartext wird geprüft') : dgScriptText('LanguageTool läuft'));
     var body = new URLSearchParams();
     body.set('action', action);
     body.set('text', text);
@@ -62,7 +62,7 @@
       })
       .then(function (pack) {
         if (!pack.data || !pack.data.ok) {
-          showError((pack.data && pack.data.error) || 'Assist fehlgeschlagen.');
+          showError((pack.data && pack.data.error) || dgScriptText('Assist fehlgeschlagen.'));
           return;
         }
         if (action === 'klartext') {
@@ -72,7 +72,7 @@
         }
       })
       .catch(function () {
-        showError('Netzwerkfehler beim Assist.');
+        showError(dgScriptText('Netzwerkfehler beim Assist.'));
       });
   }
 
@@ -81,18 +81,18 @@
     var metrics = res.metrics || {};
     var html =
       '<div class="dg-writer-assist__card">' +
-      '<p><strong>Klartext-Score: ' +
+      '<p><strong>' + dgScriptText('Klartext-Score: ') +
       escapeHtml(String(res.score != null ? res.score : '—')) +
       '/100</strong> — ' +
       escapeHtml(res.summary || '') +
       '</p>' +
-      '<p class="dg-field-hint">Wörter: ' +
+      '<p class="dg-field-hint">' + dgScriptText('Wörter:') + ' ' +
       escapeHtml(String(metrics.words || 0)) +
-      ' · Sätze: ' +
+      ' ' + dgScriptText('· Sätze:') + ' ' +
       escapeHtml(String(metrics.sentences || 0)) +
-      ' · Ø Wörter/Satz: ' +
+      ' ' + dgScriptText('· Ø Wörter/Satz:') + ' ' +
       escapeHtml(String(metrics.avg_sentence_words || 0)) +
-      ' · Lesbarkeit: ' +
+      ' ' + dgScriptText('· Lesbarkeit:') + ' ' +
       escapeHtml(String(metrics.reading_ease || 0)) +
       '</p>';
     if (tips.length) {
@@ -116,7 +116,7 @@
 
   function renderLanguageTool(res) {
     if (!res.ok) {
-      showError(res.message || 'LanguageTool fehlgeschlagen.');
+      showError(res.message || dgScriptText('LanguageTool fehlgeschlagen.'));
       return;
     }
     var matches = res.matches || [];
@@ -130,10 +130,10 @@
         var repl = (m.replacements || []).slice(0, 3).join(', ');
         html +=
           '<li class="dg-writer-assist__tip dg-writer-assist__tip--warn"><strong>' +
-          escapeHtml(m.short || m.message || 'Hinweis') +
+          escapeHtml(m.short || m.message || dgScriptText('Hinweis')) +
           '</strong> ' +
           escapeHtml(m.message || '') +
-          (repl ? ' <em>Vorschläge: ' + escapeHtml(repl) + '</em>' : '') +
+          (repl ? ' <em>' + dgScriptText('Vorschläge:') + ' ' + escapeHtml(repl) + '</em>' : '') +
           '</li>';
       });
       html += '</ul>';

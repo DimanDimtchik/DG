@@ -50,7 +50,7 @@
     var id = currentContactId();
     openBtn.setAttribute('data-has-contact', id > 0 ? '1' : '0');
     openBtn.setAttribute('data-contact-id', String(id));
-    openBtn.textContent = id > 0 ? 'Kontakt öffnen' : 'Kontakt wählen';
+    openBtn.textContent = id > 0 ? dgScriptText('Kontakt öffnen') : dgScriptText('Kontakt wählen');
     if (clearBtn) {
       clearBtn.hidden = id < 1;
     }
@@ -92,7 +92,7 @@
     if (!greetingSelect || !list || !list.length) {
       return;
     }
-    var html = '<option value="">Vorlage übernehmen …</option>';
+    var html = '<option value="">' + dgScriptText('Vorlage übernehmen …') + '</option>';
     list.forEach(function (item) {
       html +=
         '<option value="' +
@@ -139,7 +139,7 @@
   function renderItems(items) {
     results.innerHTML = '';
     if (!items || !items.length) {
-      results.innerHTML = '<div class="dg-voucher-contact-results__empty">Keine Kontakte gefunden.</div>';
+      results.innerHTML = '<div class="dg-voucher-contact-results__empty">' + dgScriptText('Keine Kontakte gefunden.') + '</div>';
       results.hidden = false;
       return;
     }
@@ -158,13 +158,13 @@
         fetchAddress(item.id)
           .then(function (payload) {
             if (!payload || !payload.ok) {
-              window.alert((payload && payload.error) || 'Kontakt konnte nicht geladen werden.');
+              window.alert((payload && payload.error) || dgScriptText('Kontakt konnte nicht geladen werden.'));
               return;
             }
             applyContact(payload);
           })
           .catch(function () {
-            window.alert('Kontakt konnte nicht geladen werden.');
+            window.alert(dgScriptText('Kontakt konnte nicht geladen werden.'));
           });
       });
       results.appendChild(btn);
@@ -198,7 +198,7 @@
   }
 
   function browseContacts() {
-    results.innerHTML = '<div class="dg-voucher-contact-results__empty">Kontakte werden geladen …</div>';
+    results.innerHTML = '<div class="dg-voucher-contact-results__empty">' + dgScriptText('Kontakte werden geladen …') + '</div>';
     results.hidden = false;
     search.focus();
     fetch(apiUrl + '?action=contacts&browse=1', {
@@ -283,7 +283,7 @@
       }
       fetchAddress(id).then(function (payload) {
         if (!payload || !payload.ok) {
-          window.alert((payload && payload.error) || 'Adresse konnte nicht geladen werden.');
+          window.alert((payload && payload.error) || dgScriptText('Adresse konnte nicht geladen werden.'));
           return;
         }
         applyContact(payload);

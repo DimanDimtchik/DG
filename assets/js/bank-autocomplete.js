@@ -106,8 +106,8 @@
             const label = data.suggestion.bankName + (data.suggestion.bic ? ' (' + data.suggestion.bic + ')' : '');
             hint.innerHTML =
               '<p class="dg-bank-hint">' +
-              escapeHtml((changed ? 'Aus IBAN übernommen: ' : 'Aus IBAN erkannt: ') + label) +
-              ' <button type="button" class="dg-bank-apply">Erneut übernehmen</button></p>';
+              escapeHtml((changed ? dgScriptText('Aus IBAN übernommen:') + ' ' : dgScriptText('Aus IBAN erkannt:') + ' ') + label) +
+              ' <button type="button" class="dg-bank-apply">' + dgScriptText('Erneut übernehmen') + '</button></p>';
             hint.hidden = false;
             hint.querySelector('.dg-bank-apply')?.addEventListener('click', (e) => {
               e.preventDefault();
@@ -126,7 +126,7 @@
       if (!opts.silent) {
         const hint = findSuggest(card, 'dg-bank-iban-suggest');
         if (hint) {
-          hint.innerHTML = '<p class="dg-bank-hint dg-bank-hint-warn">Keine Bank zur IBAN gefunden.</p>';
+          hint.innerHTML = '<p class="dg-bank-hint dg-bank-hint-warn">' + dgScriptText('Keine Bank zur IBAN gefunden.') + '</p>';
           hint.hidden = false;
         }
       }
@@ -176,7 +176,7 @@
         }
       });
       if (!matches.length) {
-        container.innerHTML = '<p class="dg-bank-hint dg-bank-hint-warn">Keine passende Bank gefunden.</p>';
+        container.innerHTML = '<p class="dg-bank-hint dg-bank-hint-warn">' + dgScriptText('Keine passende Bank gefunden.') + '</p>';
         container.hidden = false;
       }
     });
@@ -207,7 +207,7 @@
         input.value = bank.bic;
       });
       if (!matches.length) {
-        container.innerHTML = '<p class="dg-bank-hint dg-bank-hint-warn">Kein passender BIC gefunden.</p>';
+        container.innerHTML = '<p class="dg-bank-hint dg-bank-hint-warn">' + dgScriptText('Kein passender BIC gefunden.') + '</p>';
         container.hidden = false;
       }
     });

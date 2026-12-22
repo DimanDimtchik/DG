@@ -83,7 +83,7 @@
     var maxRate = parseFloat(video.getAttribute('data-max-rate') || '2') || 2;
     if (video.playbackRate > maxRate) {
       video.playbackRate = maxRate;
-      showMessage('Max. ' + maxRate + '× Geschwindigkeit erlaubt.', 'warning');
+      showMessage(dgScriptText('Max. ') + maxRate + dgScriptText('× Geschwindigkeit erlaubt.'), 'warning');
     }
   }
 
@@ -104,7 +104,7 @@
       })
       .then(function (result) {
         if (!result.success || !result.data) {
-          throw new Error((result && result.message) || 'Sitzung konnte nicht gestartet werden.');
+          throw new Error((result && result.message) || dgScriptText('Sitzung konnte nicht gestartet werden.'));
         }
         sessionUuid = result.data.session_uuid;
         startHeartbeat();
@@ -117,14 +117,14 @@
   }
 
   startSession().catch(function (err) {
-    showMessage(err.message || 'Fehler beim Start.', 'error');
+    showMessage(err.message || dgScriptText('Fehler beim Start.'), 'error');
   });
 
   if (completeBtn) {
     completeBtn.addEventListener('click', function () {
       function postComplete() {
         if (!sessionUuid) {
-          showMessage('Bitte warten — Sitzung wird gestartet …', 'info');
+          showMessage(dgScriptText('Bitte warten — Sitzung wird gestartet …'), 'info');
           return startSession().then(function () {
             return postComplete();
           });
@@ -150,7 +150,7 @@
           })
           .then(function (result) {
             if (!result.success) {
-              var msg = (result && result.message) || 'Abschluss fehlgeschlagen.';
+              var msg = (result && result.message) || dgScriptText('Abschluss fehlgeschlagen.');
               // Nach SQL-/Netzfehler: neue Sitzung und einmal erneut versuchen
               if (/sitzung nicht gefunden/i.test(msg) && !completeBtn.dataset.retrying) {
                 completeBtn.dataset.retrying = '1';
@@ -166,18 +166,18 @@
             }
             var data = result.data || {};
             if (data.completed) {
-              showMessage('Modul abgeschlossen.', 'success');
+              showMessage(dgScriptText('Modul abgeschlossen.'), 'success');
               setTimeout(function () {
                 window.location.href = completeBtn.closest('.dg-academy-player-wrap')
                   ? '/app?page=akademie&view=kurs&slug=' + encodeURIComponent(new URLSearchParams(window.location.search).get('slug') || '')
                   : '/app?page=akademie&view=meine';
               }, 800);
             } else {
-              showMessage('Noch nicht ausreichend angesehen. Bitte Modul vollständig durcharbeiten.', 'warning');
+              showMessage(dgScriptText('Noch nicht ausreichend angesehen. Bitte Modul vollständig durcharbeiten.'), 'warning');
             }
           })
           .catch(function () {
-            showMessage('Netzwerkfehler.', 'error');
+            showMessage(dgScriptText('Netzwerkfehler.'), 'error');
           });
       }
       postComplete();

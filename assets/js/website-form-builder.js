@@ -13,21 +13,21 @@
   var pendingInsert = null;
 
   var typeLabels = {
-    text: 'Text',
+    text: dgScriptText('Text'),
     email: 'E-Mail',
-    tel: 'Telefon',
+    tel: dgScriptText('Telefon'),
     textarea: 'Textarea',
     select: 'Dropdown',
-    checkbox: 'Checkboxen',
+    checkbox: dgScriptText('Checkboxen'),
     radio: 'Radio',
-    file: 'Datei-Upload',
-    consent: 'Datenschutz',
-    intent: 'Anliegen',
-    article: 'Artikel / DL',
-    appointment: 'Buchungsnummer',
-    heading: 'Überschrift',
-    paragraph: 'Hinweistext',
-    submit: 'Absenden'
+    file: dgScriptText('Datei-Upload'),
+    consent: dgScriptText('Datenschutz'),
+    intent: dgScriptText('Anliegen'),
+    article: dgScriptText('Artikel / DL'),
+    appointment: dgScriptText('Buchungsnummer'),
+    heading: dgScriptText('Überschrift'),
+    paragraph: dgScriptText('Hinweistext'),
+    submit: dgScriptText('Absenden')
   };
 
   function uid(prefix) {
@@ -183,7 +183,7 @@
     var req = field.required ? ' *' : '';
     if (type === 'heading') return '<h3 class="dg-website-form-preview__heading">' + label + '</h3>';
     if (type === 'paragraph') return '<p class="dg-website-form-preview__p">' + label + '</p>';
-    if (type === 'submit') return '<button type="button" class="dg-button dg-button--primary" disabled>' + (label || 'Absenden') + '</button>';
+    if (type === 'submit') return '<button type="button" class="dg-button dg-button--primary" disabled>' + (label || dgScriptText('Absenden')) + '</button>';
     if (type === 'textarea') return '<label><span>' + label + req + '</span><textarea rows="' + (field.rows || 4) + '" placeholder="' + ph + '" disabled></textarea></label>';
     if (type === 'checkbox' || type === 'radio') {
       var html = '<div><span class="dg-website-form-preview__label">' + label + req + '</span>';
@@ -205,7 +205,7 @@
       var selOpts = (field.options || []).map(function (o) {
         return '<option>' + escapeHtml(o.label || o.value) + '</option>';
       }).join('');
-      return '<label><span>' + label + req + '</span><select disabled><option>— Bitte wählen —</option>' + selOpts + '</select></label>';
+      return '<label><span>' + label + req + '</span><select disabled><option>' + dgScriptText('— Bitte wählen —') + '</option>' + selOpts + '</select></label>';
     }
     if (type === 'appointment') {
       return '<label><span>' + label + req + '</span><input type="text" placeholder="' +
@@ -221,7 +221,7 @@
   function renderCanvas() {
     var def = parseDefinition();
     if (!def.fields.length) {
-      canvas.innerHTML = '<div class="dg-website-canvas-empty">Noch keine Felder — links Bausteine hinzufügen.</div>';
+      canvas.innerHTML = '<div class="dg-website-canvas-empty">' + dgScriptText('Noch keine Felder — links Bausteine hinzufügen.') + '</div>';
       return;
     }
     var html = '<div class="dg-website-form-preview">';
@@ -230,7 +230,7 @@
       html += '<div class="dg-website-form-field' + selected + '" data-field-id="' + escapeHtml(field.id) + '">';
       if (!readOnly) {
         html += '<div class="dg-website-form-field__plus dg-website-form-field__plus--before">' +
-          '<button type="button" class="dg-website-plus" data-insert-at="before" data-field-id="' + escapeHtml(field.id) + '" title="Feld darüber">+</button></div>';
+          '<button type="button" class="dg-website-plus" data-insert-at="before" data-field-id="' + escapeHtml(field.id) + '" title="' + dgScriptText('Feld darüber') + '">+</button></div>';
       }
       html += '<div class="dg-website-form-field__body">' +
         '<div class="dg-website-form-field__meta">' + escapeHtml(typeLabels[field.type] || field.type) + '</div>' +
@@ -238,7 +238,7 @@
         '</div>';
       if (!readOnly && index === def.fields.length - 1) {
         html += '<div class="dg-website-form-field__plus dg-website-form-field__plus--after">' +
-          '<button type="button" class="dg-website-plus" data-insert-at="after" data-field-id="' + escapeHtml(field.id) + '" title="Feld darunter">+</button></div>';
+          '<button type="button" class="dg-website-plus" data-insert-at="after" data-field-id="' + escapeHtml(field.id) + '" title="' + dgScriptText('Feld darunter') + '">+</button></div>';
       }
       html += '</div>';
     });
@@ -260,27 +260,27 @@
       var s = def.settings || {};
       var emails = recipientEmailSuggestions();
       var listId = 'dg-recipient-email-list';
-      html += '<p class="dg-field-hint">Formular</p>';
-      html += '<label class="dg-field"><span>Empfänger-E-Mail</span>' +
-        '<input name="recipient_email" type="email" list="' + listId + '" value="' + escapeHtml(s.recipient_email || '') + '" placeholder="frei eingeben oder Vorschlag wählen">' +
+      html += '<p class="dg-field-hint">' + dgScriptText('Formular') + '</p>';
+      html += '<label class="dg-field"><span>' + dgScriptText('Empfänger-E-Mail') + '</span>' +
+        '<input name="recipient_email" type="email" list="' + listId + '" value="' + escapeHtml(s.recipient_email || '') + '" placeholder="' + dgScriptText('frei eingeben oder Vorschlag wählen') + '">' +
         '<datalist id="' + listId + '">';
       emails.forEach(function (row) {
         html += '<option value="' + escapeHtml(row.email) + '">' + escapeHtml((row.label || '') + (row.email ? ' <' + row.email + '>' : '')) + '</option>';
       });
-      html += '</datalist><span class="dg-field-hint">Vorschläge aus CRM-Benutzern — oder eigene Adresse tippen.</span></label>';
-      html += fieldHtml('E-Mail-Betreff', 'mail_subject', s.mail_subject || 'Formularanfrage');
-      html += '<label class="dg-field"><span>Danke-Text</span><textarea name="success_message" rows="3">' + escapeHtml(s.success_message || '') + '</textarea></label>';
-      html += '<label class="dg-field"><span><input type="checkbox" name="send_email" value="1"' + (s.send_email !== false ? ' checked' : '') + '> E-Mail senden</span></label>';
-      html += '<label class="dg-field"><span><input type="checkbox" name="store_submissions" value="1"' + (s.store_submissions !== false ? ' checked' : '') + '> Eingänge speichern</span></label>';
-      html += '<label class="dg-field"><span><input type="checkbox" name="honeypot" value="1"' + (s.honeypot !== false ? ' checked' : '') + '> Spam-Honeypot</span></label>';
-      html += '<label class="dg-field"><span><input type="checkbox" name="captcha" value="1"' + (s.captcha !== false ? ' checked' : '') + '> Rechen-Captcha</span></label>';
+      html += '</datalist><span class="dg-field-hint">' + dgScriptText('Vorschläge aus CRM-Benutzern — oder eigene Adresse tippen.') + '</span></label>';
+      html += fieldHtml(dgScriptText('E-Mail-Betreff'), 'mail_subject', s.mail_subject || 'Formularanfrage');
+      html += '<label class="dg-field"><span>' + dgScriptText('Danke-Text') + '</span><textarea name="success_message" rows="3">' + escapeHtml(s.success_message || '') + '</textarea></label>';
+      html += '<label class="dg-field"><span><input type="checkbox" name="send_email" value="1"' + (s.send_email !== false ? ' checked' : '') + '> ' + dgScriptText('E-Mail senden') + '</span></label>';
+      html += '<label class="dg-field"><span><input type="checkbox" name="store_submissions" value="1"' + (s.store_submissions !== false ? ' checked' : '') + '> ' + dgScriptText('Eingänge speichern') + '</span></label>';
+      html += '<label class="dg-field"><span><input type="checkbox" name="honeypot" value="1"' + (s.honeypot !== false ? ' checked' : '') + '> ' + dgScriptText('Spam-Honeypot') + '</span></label>';
+      html += '<label class="dg-field"><span><input type="checkbox" name="captcha" value="1"' + (s.captcha !== false ? ' checked' : '') + '> ' + dgScriptText('Rechen-Captcha') + '</span></label>';
       inspector.innerHTML = html;
       return;
     }
 
     var pos = findField(def, selectedId);
     if (!pos) {
-      inspector.innerHTML = '<p class="dg-field-hint">Feld nicht gefunden.</p>';
+      inspector.innerHTML = '<p class="dg-field-hint">' + dgScriptText('Feld nicht gefunden.') + '</p>';
       return;
     }
     var field = pos.field;
@@ -290,51 +290,51 @@
       '<button type="button" class="dg-button" data-move-field="down">↓</button></div>';
 
     if (field.type !== 'submit') {
-      html += fieldHtml('Beschriftung', 'label', field.label);
+      html += fieldHtml(dgScriptText('Beschriftung'), 'label', field.label);
     } else {
-      html += fieldHtml('Button-Text', 'label', field.label);
+      html += fieldHtml(dgScriptText('Button-Text'), 'label', field.label);
     }
     if (['heading', 'paragraph', 'submit', 'consent'].indexOf(field.type) === -1) {
-      html += fieldHtml('Name (technisch)', 'name', field.name);
-      html += fieldHtml('Platzhalter', 'placeholder', field.placeholder || '');
-      html += fieldHtml('Hilfe-Text', 'help', field.help || '');
+      html += fieldHtml(dgScriptText('Name (technisch)'), 'name', field.name);
+      html += fieldHtml(dgScriptText('Platzhalter'), 'placeholder', field.placeholder || '');
+      html += fieldHtml(dgScriptText('Hilfe-Text'), 'help', field.help || '');
     }
     if (field.type === 'consent' || field.type === 'heading' || field.type === 'paragraph') {
-      html += fieldHtml('Text', 'label', field.label);
+      html += fieldHtml(dgScriptText('Text'), 'label', field.label);
     }
     if (['heading', 'paragraph', 'submit'].indexOf(field.type) === -1) {
-      html += '<label class="dg-field"><span><input type="checkbox" name="required" value="1"' + (field.required ? ' checked' : '') + '> Pflichtfeld</span></label>';
+      html += '<label class="dg-field"><span><input type="checkbox" name="required" value="1"' + (field.required ? ' checked' : '') + '> ' + dgScriptText('Pflichtfeld') + '</span></label>';
     }
-    html += fieldHtml('Breite (3–12)', 'width', String(field.width || 12), 'type="number" min="3" max="12"');
+    html += fieldHtml(dgScriptText('Breite (3–12)'), 'width', String(field.width || 12), 'type="number" min="3" max="12"');
     if (field.type === 'textarea') {
-      html += fieldHtml('Zeilen', 'rows', String(field.rows || 4), 'type="number" min="2" max="20"');
+      html += fieldHtml(dgScriptText('Zeilen'), 'rows', String(field.rows || 4), 'type="number" min="2" max="20"');
     }
     if (field.type === 'select' || field.type === 'checkbox' || field.type === 'radio' || field.type === 'intent' || field.type === 'article') {
       var lines = (field.options || []).map(function (o) {
         return (o.value || '') + (o.label && o.label !== o.value ? '|' + o.label : '');
       }).join('\n');
-      html += '<label class="dg-field"><span>Optionen (Wert|Label je Zeile)</span><textarea name="options_text" rows="5">' + escapeHtml(lines) + '</textarea></label>';
+      html += '<label class="dg-field"><span>' + dgScriptText('Optionen (Wert|Label je Zeile)') + '</span><textarea name="options_text" rows="5">' + escapeHtml(lines) + '</textarea></label>';
       if (field.type === 'article') {
-        html += '<p class="dg-field-hint">Standard: aktive Artikel/Leistungen. Optionen können überschrieben werden.</p>';
+        html += '<p class="dg-field-hint">' + dgScriptText('Standard: aktive Artikel/Leistungen. Optionen können überschrieben werden.') + '</p>';
       }
     }
     if (field.type === 'appointment') {
-      html += fieldHtml('Platzhalter', 'placeholder', field.placeholder || 'z. B. DG-7K2M9P4Q');
-      html += '<p class="dg-field-hint">Kunde gibt die Buchungsnummer aus der Bestätigungsmail ein. Prüfung beim Verlassen des Feldes.</p>';
+      html += fieldHtml(dgScriptText('Platzhalter'), 'placeholder', field.placeholder || 'z. B. DG-7K2M9P4Q');
+      html += '<p class="dg-field-hint">' + dgScriptText('Kunde gibt die Buchungsnummer aus der Bestätigungsmail ein. Prüfung beim Verlassen des Feldes.') + '</p>';
     }
     if (field.type === 'file') {
-      html += fieldHtml('Erlaubte Typen', 'accept', field.accept || '.pdf,.jpg,.jpeg,.png,.webp');
-      html += fieldHtml('Max. MB', 'max_mb', String(field.max_mb || 5), 'type="number" min="1" max="20"');
+      html += fieldHtml(dgScriptText('Erlaubte Typen'), 'accept', field.accept || '.pdf,.jpg,.jpeg,.png,.webp');
+      html += fieldHtml(dgScriptText('Max. MB'), 'max_mb', String(field.max_mb || 5), 'type="number" min="1" max="20"');
     }
     if (field.type !== 'submit') {
       html += '<div class="dg-form-actions dg-website-inspector-actions">' +
-        '<button type="button" class="dg-button dg-button--danger" data-remove-field>Feld entfernen</button></div>';
+        '<button type="button" class="dg-button dg-button--danger" data-remove-field>' + dgScriptText('Feld entfernen') + '</button></div>';
     } else {
-      html += '<p class="dg-field-hint">Absenden-Button kann nicht entfernt werden.</p>';
+      html += '<p class="dg-field-hint">' + dgScriptText('Absenden-Button kann nicht entfernt werden.') + '</p>';
     }
 
     html += '<hr style="margin:16px 0;border:none;border-top:1px solid var(--dg-border);">';
-    html += '<button type="button" class="dg-button" data-show-form-settings>Formular-Einstellungen</button>';
+    html += '<button type="button" class="dg-button" data-show-form-settings>' + dgScriptText('Formular-Einstellungen') + '</button>';
     inspector.innerHTML = html;
   }
 

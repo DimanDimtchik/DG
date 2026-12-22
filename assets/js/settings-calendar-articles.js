@@ -109,7 +109,7 @@
   const defaultNumber = numberInput ? numberInput.value : '';
 
   function kindLabel(kind) {
-    return kind === 'product' ? 'Artikel' : 'Leistung';
+    return kind === 'product' ? dgScriptText('Artikel') : dgScriptText('Leistung');
   }
 
   function isProductKind() {
@@ -122,13 +122,13 @@
       workSelect.required = !isProduct;
     }
     if (workLabel) {
-      workLabel.textContent = isProduct ? 'Arbeitszeit' : 'Arbeitszeit *';
+      workLabel.textContent = isProduct ? dgScriptText('Arbeitszeit') : dgScriptText('Arbeitszeit *');
     }
     if (areaSelect) {
       const needArea = !isProduct && areaSelect.getAttribute('data-staff-required') === '1';
       areaSelect.required = needArea;
       if (areaLabel) {
-        areaLabel.textContent = needArea ? 'Bereich *' : 'Bereich';
+        areaLabel.textContent = needArea ? dgScriptText('Bereich *') : dgScriptText('Bereich');
       }
     }
     toggleCustomMinutes();
@@ -151,7 +151,7 @@
     select.innerHTML = '';
     const empty = document.createElement('option');
     empty.value = '';
-    empty.textContent = emptyLabel || '— optional —';
+    empty.textContent = emptyLabel || dgScriptText('— optional —');
     select.appendChild(empty);
     options.forEach(function (opt) {
       const option = document.createElement('option');
@@ -211,7 +211,7 @@
       }
       return !activeHallId ? false : true;
     }).map(function (s) {
-      const cap = s.capacity_summary || 'Regal';
+      const cap = s.capacity_summary || dgScriptText('Regal');
       return {
         id: s.id,
         label: (s.location_code || '') + ' / ' + (s.hall_code || '') + ' / ' + (s.code || '') + ' (' + cap + ')',
@@ -337,7 +337,7 @@
   function renderPackSuggestion(suggestion) {
     const data = suggestion && typeof suggestion === 'object' ? suggestion : {};
     const rows = Array.isArray(data.rows) ? data.rows : [];
-    const emptyNote = data.empty_note ? String(data.empty_note) : 'Nur die Lagereinheit ist da.';
+    const emptyNote = data.empty_note ? String(data.empty_note) : dgScriptText('Nur die Lagereinheit ist da.');
     if (packSuggestionEmpty) {
       packSuggestionEmpty.hidden = rows.length > 0;
       packSuggestionEmpty.textContent = rows.length > 0 ? '' : emptyNote;
@@ -396,7 +396,7 @@
       }
       const ownCode = choices[index] ? choices[index].code : '';
       const previous = select.value || select.getAttribute('data-parent') || '';
-      let html = '<option value="">Lagereinheit</option>';
+      let html = '<option value="">' + dgScriptText('Lagereinheit') + '</option>';
       choices.forEach(function (choice) {
         if (!choice.code || choice.code === ownCode) {
           return;
@@ -421,11 +421,11 @@
       stockLotsWrap.hidden = rows.length === 0;
     }
     if (!rows.length) {
-      stockLotsBody.innerHTML = '<tr><td colspan="4" class="dg-muted">Keine Einträge.</td></tr>';
+      stockLotsBody.innerHTML = '<tr><td colspan="4" class="dg-muted">' + dgScriptText('Keine Einträge.') + '</td></tr>';
       return;
     }
     stockLotsBody.innerHTML = rows.map(function (lot) {
-      const kind = (lot.lot_kind || 'batch') === 'serial' ? 'Serie' : 'Charge';
+      const kind = (lot.lot_kind || 'batch') === 'serial' ? dgScriptText('Serie') : dgScriptText('Charge');
       const qty = lot.qty != null ? String(lot.qty).replace('.', ',') : '0';
       return '<tr><td>' + escapeHtml(kind) + '</td><td>' + escapeHtml(lot.lot_code || '') +
         '</td><td>' + escapeHtml(lot.expiry_date || '—') + '</td><td>' + escapeHtml(qty) + '</td></tr>';
@@ -439,19 +439,19 @@
     const factor = formatFactorForInput(unit.factor_to_stock);
     const parentCode = unit.parent_pack_unit_code || '';
     wrap.innerHTML =
-      '<label class="dg-field"><span>Code</span>' +
+      '<label class="dg-field"><span>' + dgScriptText('Code') + '</span>' +
       '<input type="text" class="dg-pack-unit-code" name="pack_units[' + index + '][code]" value="' + escapeHtml(unit.code || '') + '" maxlength="32" placeholder="carton"></label>' +
-      '<label class="dg-field"><span>Bezeichnung</span>' +
-      '<input type="text" class="dg-pack-unit-label" name="pack_units[' + index + '][label]" value="' + escapeHtml(unit.label || '') + '" maxlength="64" placeholder="Karton"></label>' +
-      '<label class="dg-field"><span>Faktor zur Lagereinheit</span>' +
+      '<label class="dg-field"><span>' + dgScriptText('Bezeichnung') + '</span>' +
+      '<input type="text" class="dg-pack-unit-label" name="pack_units[' + index + '][label]" value="' + escapeHtml(unit.label || '') + '" maxlength="64" placeholder="' + dgScriptText('Karton') + '"></label>' +
+      '<label class="dg-field"><span>' + dgScriptText('Faktor zur Lagereinheit') + '</span>' +
       '<input type="text" name="pack_units[' + index + '][factor_to_stock]" inputmode="decimal" value="' + escapeHtml(factor) + '" placeholder="12"></label>' +
-      '<label class="dg-field"><span>Übergeordnete Einheit</span>' +
+      '<label class="dg-field"><span>' + dgScriptText('Übergeordnete Einheit') + '</span>' +
       '<select class="dg-pack-unit-parent" name="pack_units[' + index + '][parent_pack_unit_code]" data-parent="' + escapeHtml(parentCode) + '">' +
-      '<option value="">Lagereinheit</option></select></label>' +
-      '<label class="dg-field"><span>Barcode (optional)</span>' +
+      '<option value="">' + dgScriptText('Lagereinheit') + '</option></select></label>' +
+      '<label class="dg-field"><span>' + dgScriptText('Barcode (optional)') + '</span>' +
       '<input type="text" name="pack_units[' + index + '][barcode]" value="' + escapeHtml(unit.barcode || '') + '" maxlength="32" inputmode="numeric"></label>' +
-      '<label class="dg-field"><span><input type="checkbox" name="pack_units[' + index + '][is_sales_default]" value="1"' + salesChecked + '> Standard für Verkauf</span></label>' +
-      '<div class="dg-field dg-field--actions"><button type="button" class="dg-button dg-button--small dg-pack-unit-remove">Entfernen</button></div>';
+      '<label class="dg-field"><span><input type="checkbox" name="pack_units[' + index + '][is_sales_default]" value="1"' + salesChecked + '> ' + dgScriptText('Standard für Verkauf') + '</span></label>' +
+      '<div class="dg-field dg-field--actions"><button type="button" class="dg-button dg-button--small dg-pack-unit-remove">' + dgScriptText('Entfernen') + '</button></div>';
     const removeBtn = wrap.querySelector('.dg-pack-unit-remove');
     if (removeBtn) {
       removeBtn.addEventListener('click', function () {
@@ -488,7 +488,7 @@
     wrap.className = 'dg-form-grid dg-purchase-source-row';
     wrap.dataset.index = String(index);
 
-    let supplierOptionsHtml = '<option value="">— Freitext / kein Kontakt —</option>';
+    let supplierOptionsHtml = '<option value="">' + dgScriptText('— Freitext / kein Kontakt —') + '</option>';
     supplierOptions.forEach(function (opt) {
       const selected = Number(source.supplier_contact_id || 0) === Number(opt.id) ? ' selected' : '';
       supplierOptionsHtml += '<option value="' + String(opt.id) + '"' + selected + '>' + escapeHtml(opt.label) + '</option>';
@@ -507,33 +507,33 @@
     const orderUnitCode = source.order_unit_code != null ? String(source.order_unit_code) : '';
 
     wrap.innerHTML =
-      '<label class="dg-field dg-field--wide"><span>Firma / Lieferant (Kontakt)</span>' +
+      '<label class="dg-field dg-field--wide"><span>' + dgScriptText('Firma / Lieferant (Kontakt)') + '</span>' +
       '<select name="purchase_sources[' + index + '][supplier_contact_id]" data-purchase-supplier-contact>' + supplierOptionsHtml + '</select></label>' +
-      '<label class="dg-field"><span>Lieferant (Freitext, falls nicht in Kontakten)</span>' +
+      '<label class="dg-field"><span>' + dgScriptText('Lieferant (Freitext, falls nicht in Kontakten)') + '</span>' +
       '<input type="text" name="purchase_sources[' + index + '][supplier_name]" value="' + escapeHtml(source.supplier_name || '') + '" maxlength="191" data-purchase-supplier-name></label>' +
-      '<p class="dg-field-hint dg-field--wide" data-purchase-amazon-hint hidden>Amazon erkannt: ASIN unter Lieferanten-Artikelnr. eintragen und diese Quelle als bevorzugt markieren.</p>' +
-      '<label class="dg-field"><span>EK-Preis (netto)</span>' +
+      '<p class="dg-field-hint dg-field--wide" data-purchase-amazon-hint hidden>' + dgScriptText('Amazon erkannt: ASIN unter Lieferanten-Artikelnr. eintragen und diese Quelle als bevorzugt markieren.') + '</p>' +
+      '<label class="dg-field"><span>' + dgScriptText('EK-Preis (netto)') + '</span>' +
       '<input type="text" name="purchase_sources[' + index + '][purchase_price]" inputmode="decimal" value="' + escapeHtml(price) + '" placeholder="0,00"></label>' +
-      '<label class="dg-field"><span>Währung</span>' +
+      '<label class="dg-field"><span>' + dgScriptText('Währung') + '</span>' +
       '<input type="text" name="purchase_sources[' + index + '][currency]" value="' + escapeHtml(source.currency || 'EUR') + '" maxlength="3"></label>' +
-      '<label class="dg-field dg-field--wide"><span>Bestell-URL / Shop</span>' +
+      '<label class="dg-field dg-field--wide"><span>' + dgScriptText('Bestell-URL / Shop') + '</span>' +
       '<input type="url" name="purchase_sources[' + index + '][order_url]" value="' + escapeHtml(source.order_url || '') + '" placeholder="https://…" maxlength="500"></label>' +
-      '<label class="dg-field"><span>Lieferanten-Artikelnr.</span>' +
-      '<input type="text" name="purchase_sources[' + index + '][external_sku]" value="' + escapeHtml(source.external_sku || '') + '" maxlength="100" placeholder="z. B. ASIN">' +
-      '<span class="dg-field-hint">Bei Amazon Business: ASIN hier eintragen (10 Zeichen).</span></label>' +
-      '<label class="dg-field"><span>Notiz</span>' +
+      '<label class="dg-field"><span>' + dgScriptText('Lieferanten-Artikelnr.') + '</span>' +
+      '<input type="text" name="purchase_sources[' + index + '][external_sku]" value="' + escapeHtml(source.external_sku || '') + '" maxlength="100" placeholder="' + dgScriptText('z. B. ASIN') + '">' +
+      '<span class="dg-field-hint">' + dgScriptText('Bei Amazon Business: ASIN hier eintragen (10 Zeichen).') + '</span></label>' +
+      '<label class="dg-field"><span>' + dgScriptText('Notiz') + '</span>' +
       '<input type="text" name="purchase_sources[' + index + '][note]" value="' + escapeHtml(source.note || '') + '" maxlength="500"></label>' +
-      '<label class="dg-field"><span>Mindestmenge</span>' +
-      '<input type="text" name="purchase_sources[' + index + '][min_order_qty]" inputmode="decimal" value="' + escapeHtml(minOrderQty) + '" placeholder="leer = keine Angabe">' +
-      '<span class="dg-field-hint">Optional. Leer bleibt leer.</span></label>' +
-      '<label class="dg-field"><span>Lieferzeit (Tage)</span>' +
-      '<input type="text" name="purchase_sources[' + index + '][lead_time_days]" inputmode="numeric" value="' + escapeHtml(leadTimeDays) + '" placeholder="leer = keine Angabe">' +
-      '<span class="dg-field-hint">Optional. Leer bleibt leer.</span></label>' +
-      '<label class="dg-field"><span>Bestelleinheit</span>' +
-      '<input type="text" name="purchase_sources[' + index + '][order_unit_code]" value="' + escapeHtml(orderUnitCode) + '" maxlength="32" placeholder="leer = Lagereinheit">' +
-      '<span class="dg-field-hint">Leer = Lagereinheit.</span></label>' +
-      '<label class="dg-field"><span><input type="checkbox" name="purchase_sources[' + index + '][is_preferred]" value="1"' + preferredChecked + '> Bevorzugt (Nachbestellen)</span></label>' +
-      '<div class="dg-field dg-field--actions"><button type="button" class="dg-button dg-button--small dg-purchase-source-remove">Entfernen</button></div>';
+      '<label class="dg-field"><span>' + dgScriptText('Mindestmenge') + '</span>' +
+      '<input type="text" name="purchase_sources[' + index + '][min_order_qty]" inputmode="decimal" value="' + escapeHtml(minOrderQty) + '" placeholder="' + dgScriptText('leer = keine Angabe') + '">' +
+      '<span class="dg-field-hint">' + dgScriptText('Optional. Leer bleibt leer.') + '</span></label>' +
+      '<label class="dg-field"><span>' + dgScriptText('Lieferzeit (Tage)') + '</span>' +
+      '<input type="text" name="purchase_sources[' + index + '][lead_time_days]" inputmode="numeric" value="' + escapeHtml(leadTimeDays) + '" placeholder="' + dgScriptText('leer = keine Angabe') + '">' +
+      '<span class="dg-field-hint">' + dgScriptText('Optional. Leer bleibt leer.') + '</span></label>' +
+      '<label class="dg-field"><span>' + dgScriptText('Bestelleinheit') + '</span>' +
+      '<input type="text" name="purchase_sources[' + index + '][order_unit_code]" value="' + escapeHtml(orderUnitCode) + '" maxlength="32" placeholder="' + dgScriptText('leer = Lagereinheit') + '">' +
+      '<span class="dg-field-hint">' + dgScriptText('Leer = Lagereinheit.') + '</span></label>' +
+      '<label class="dg-field"><span><input type="checkbox" name="purchase_sources[' + index + '][is_preferred]" value="1"' + preferredChecked + '> ' + dgScriptText('Bevorzugt (Nachbestellen)') + '</span></label>' +
+      '<div class="dg-field dg-field--actions"><button type="button" class="dg-button dg-button--small dg-purchase-source-remove">' + dgScriptText('Entfernen') + '</button></div>';
 
     const removeBtn = wrap.querySelector('.dg-purchase-source-remove');
     if (removeBtn) {
@@ -651,10 +651,10 @@
       priceListOnlineInput.checked = true;
     }
     if (formTitle) {
-      formTitle.textContent = 'Neu anlegen';
+      formTitle.textContent = dgScriptText('Neu anlegen');
     }
     if (submitBtn) {
-      submitBtn.textContent = 'Speichern';
+      submitBtn.textContent = dgScriptText('Speichern');
     }
     if (cancelBtn) {
       cancelBtn.hidden = true;
@@ -869,10 +869,10 @@
       renderPackSuggestion(data.pack_suggestion || null);
       fillPropertyValues(data.property_values || {});
       if (formTitle) {
-        formTitle.textContent = kindLabel(kind) + ' bearbeiten';
+        formTitle.textContent = kindLabel(kind) + ' ' + dgScriptText('bearbeiten');
       }
       if (submitBtn) {
-        submitBtn.textContent = 'Änderungen speichern';
+        submitBtn.textContent = dgScriptText('Änderungen speichern');
       }
       if (cancelBtn) {
         cancelBtn.hidden = false;
@@ -947,7 +947,7 @@
     }
     toggleStockFields();
     if (formTitle) {
-      formTitle.textContent = 'Artikel mit Lagerführung anlegen';
+      formTitle.textContent = dgScriptText('Artikel mit Lagerführung anlegen');
     }
     if (formPanel) {
       formPanel.open = true;

@@ -39,7 +39,7 @@
 
     if (!suggest || (pet === 'managing_director' && svExempt && svExempt.checked)) {
       if (hint) {
-        hint.textContent = 'Wird aus der Beschäftigungsart (Lohn) vorgeschlagen, wenn leer oder Standardwert.';
+        hint.textContent = dgScriptText('Wird aus der Beschäftigungsart (Lohn) vorgeschlagen, wenn leer oder Standardwert.');
       }
       return;
     }

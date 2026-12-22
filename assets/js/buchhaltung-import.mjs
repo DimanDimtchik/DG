@@ -154,9 +154,9 @@ function renderAttachedFiles(files) {
   }
   container.hidden = false;
   const allowReread = !isNotesAttachmentMode();
-  container.innerHTML = '<h3 class="dg-subsection-title">Gespeicherte Dateien</h3><ul class="dg-voucher-attachments__list">'
+  container.innerHTML = '<h3 class="dg-subsection-title">' + dgScriptText('Gespeicherte Dateien') + '</h3><ul class="dg-voucher-attachments__list">'
     + storedFilesCache.map((file, idx) => {
-      const name = escapeHtml(file.original_name || 'Datei');
+      const name = escapeHtml(file.original_name || dgScriptText('Datei'));
       const size = escapeHtml(file.size_label || '');
       const viewUrl = escapeHtml(file.view_url || '#');
       const downloadUrl = escapeHtml(file.download_url || viewUrl);
@@ -164,7 +164,7 @@ function renderAttachedFiles(files) {
         ? `<a href="${viewUrl}" target="_blank" rel="noopener" class="dg-voucher-attachments__thumb"><img src="${viewUrl}" alt="${name}" loading="lazy"></a>`
         : `<a href="${viewUrl}" target="_blank" rel="noopener" class="dg-voucher-attachments__thumb dg-voucher-attachments__thumb--file">PDF</a>`;
       const rereadBtn = allowReread && canAnalyzeFileMeta(file)
-        ? `<button type="button" class="dg-button dg-button--small" data-voucher-reread="${idx}">Erneut auslesen</button>`
+        ? `<button type="button" class="dg-button dg-button--small" data-voucher-reread="${idx}">${dgScriptText('Erneut auslesen')}</button>`
         : '';
       return `<li class="dg-voucher-attachments__item">${thumb}<div class="dg-voucher-attachments__meta"><a href="${viewUrl}" target="_blank" rel="noopener" class="dg-voucher-attachments__name">${name}</a><span class="dg-muted">${size}</span><span class="dg-voucher-attachments__links dg-table__actions-group"><a class="dg-button dg-button--small" href="${downloadUrl}">Herunterladen</a>${rereadBtn}</span></div></li>`;
     }).join('')
@@ -174,21 +174,21 @@ function renderAttachedFiles(files) {
 
 async function rereadStoredAttachment(fileMeta) {
   if (isNotesAttachmentMode()) {
-    setNotesUploadStatus('error', 'Bei Auftrag/Angebot gibt es kein automatisches Auslesen.');
+    setNotesUploadStatus('error', dgScriptText('Bei Auftrag/Angebot gibt es kein automatisches Auslesen.'));
     return;
   }
   if (!canAnalyzeFileMeta(fileMeta)) {
-    setStatus('warn', 'Dieser Dateityp kann nicht automatisch ausgelesen werden.');
+    setStatus('warn', dgScriptText('Dieser Dateityp kann nicht automatisch ausgelesen werden.'));
     return;
   }
-  showServerFilePreview(fileMeta, fileMeta.original_name || 'Beleg');
+  showServerFilePreview(fileMeta, fileMeta.original_name || dgScriptText('Beleg'));
   try {
-    setStatus('working', `${spinner()} Gespeicherte Datei wird erneut ausgelesen …`);
+    setStatus('working', `${spinner()} ${dgScriptText('Gespeicherte Datei wird erneut ausgelesen …')}`);
     const suggestion = await analyzeStoredFile(fileMeta, null);
     renderSuggestion(suggestion);
   } catch (error) {
-    setStatus('warn', 'Erneutes Auslesen fehlgeschlagen: ' + escapeHtml(error.message || String(error))
-      + ' — Felder bitte manuell ausfüllen.');
+    setStatus('warn', dgScriptText('Erneutes Auslesen fehlgeschlagen:') + ' ' + escapeHtml(error.message || String(error))
+      + ' ' + dgScriptText('— Felder bitte manuell ausfüllen.'));
     const actionsEl = $('dg-voucher-extract-actions');
     if (actionsEl) actionsEl.hidden = true;
   }
@@ -217,7 +217,7 @@ async function uploadFileImmediate(file) {
   });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok || !payload.success) {
-    throw new Error(payload.message || 'Datei konnte nicht gespeichert werden.');
+    throw new Error(payload.message || dgScriptText('Datei konnte nicht gespeichert werden.'));
   }
   const data = payload.data || {};
   if (data.voucher_id) {
@@ -237,16 +237,16 @@ function showServerFilePreview(fileMeta, fileName) {
   previewEl.hidden = false;
   const name = fileName || fileMeta.original_name || 'beleg';
   const viewUrl = fileMeta.view_url || '';
-  const head = `<div class="dg-voucher-extract__preview-head"><span class="dg-voucher-extract__preview-name">${escapeHtml(name)}</span><a href="${escapeHtml(viewUrl)}" target="_blank" rel="noopener">Vollbild</a></div>`;
+  const head = `<div class="dg-voucher-extract__preview-head"><span class="dg-voucher-extract__preview-name">${escapeHtml(name)}</span><a href="${escapeHtml(viewUrl)}" target="_blank" rel="noopener">${dgScriptText('Vollbild')}</a></div>`;
   if (fileMeta.is_pdf && viewUrl) {
-    previewEl.innerHTML = head + `<iframe class="dg-voucher-extract__preview-frame" src="${escapeHtml(viewUrl)}" title="Belegvorschau: ${escapeHtml(name)}"></iframe>`;
+    previewEl.innerHTML = head + `<iframe class="dg-voucher-extract__preview-frame" src="${escapeHtml(viewUrl)}" title="${dgScriptTpl('Belegvorschau: {name}', { name: escapeHtml(name) })}"></iframe>`;
     return;
   }
   if (fileMeta.is_image && viewUrl) {
     previewEl.innerHTML = head + `<img class="dg-voucher-extract__preview-img" src="${escapeHtml(viewUrl)}" alt="${escapeHtml(name)}">`;
     return;
   }
-  previewEl.innerHTML = head + '<p class="dg-voucher-extract__preview-hint dg-field-hint">Datei gespeichert — Vorschau im Browser nicht verfügbar.</p>';
+  previewEl.innerHTML = head + '<p class="dg-voucher-extract__preview-hint dg-field-hint">' + dgScriptText('Datei gespeichert — Vorschau im Browser nicht verfügbar.') + '</p>';
 }
 
 async function fetchFileBlobFromServer(fileMeta) {
@@ -263,7 +263,7 @@ async function analyzeStoredFile(fileMeta, originalFile) {
   }
   const blob = await fetchFileBlobFromServer(fileMeta);
   if (!blob) {
-    throw new Error('Gespeicherte Datei konnte für die Erkennung nicht geladen werden.');
+    throw new Error(dgScriptText('Gespeicherte Datei konnte für die Erkennung nicht geladen werden.'));
   }
   const name = fileMeta?.original_name || 'beleg';
   const file = new File([blob], name, { type: blob.type || fileMeta?.mime || 'application/octet-stream' });
@@ -308,16 +308,16 @@ function showFilePreview(file) {
 
   if (ext === 'pdf' || type === 'application/pdf') {
     previewObjectUrl = URL.createObjectURL(file);
-    const openLink = `<a href="${previewObjectUrl}" target="_blank" rel="noopener">Vollbild</a>`;
+    const openLink = `<a href="${previewObjectUrl}" target="_blank" rel="noopener">${dgScriptText('Vollbild')}</a>`;
     previewEl.innerHTML =
       head(openLink) +
-      `<iframe class="dg-voucher-extract__preview-frame" src="${previewObjectUrl}" title="Belegvorschau: ${escapeHtml(name)}"></iframe>`;
+      `<iframe class="dg-voucher-extract__preview-frame" src="${previewObjectUrl}" title="${dgScriptTpl('Belegvorschau: {name}', { name: escapeHtml(name) })}"></iframe>`;
     return;
   }
 
   if (type.startsWith('image/') || ['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(ext)) {
     previewObjectUrl = URL.createObjectURL(file);
-    const openLink = `<a href="${previewObjectUrl}" target="_blank" rel="noopener">Vollbild</a>`;
+    const openLink = `<a href="${previewObjectUrl}" target="_blank" rel="noopener">${dgScriptText('Vollbild')}</a>`;
     previewEl.innerHTML =
       head(openLink) +
       `<img class="dg-voucher-extract__preview-img" src="${previewObjectUrl}" alt="${escapeHtml(name)}">`;
@@ -327,7 +327,7 @@ function showFilePreview(file) {
   if (ext === 'xml' || type.includes('xml')) {
     previewEl.innerHTML =
       head('') +
-      '<p class="dg-voucher-extract__preview-hint dg-field-hint">E-Rechnung (XML) — keine Bildvorschau. Die Felder werden direkt aus dem XML gelesen.</p>';
+      '<p class="dg-voucher-extract__preview-hint dg-field-hint">' + dgScriptText('E-Rechnung (XML) — keine Bildvorschau. Die Felder werden direkt aus dem XML gelesen.') + '</p>';
   }
 }
 
@@ -361,8 +361,8 @@ function loadTesseract() {
   tesseractLoading = new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = TESSERACT_URL;
-    script.onload = () => (window.Tesseract ? resolve(window.Tesseract) : reject(new Error('Tesseract nicht geladen')));
-    script.onerror = () => reject(new Error('Tesseract konnte nicht geladen werden'));
+    script.onload = () => (window.Tesseract ? resolve(window.Tesseract) : reject(new Error(dgScriptText('Tesseract nicht geladen'))));
+    script.onerror = () => reject(new Error(dgScriptText('Tesseract konnte nicht geladen werden')));
     document.head.appendChild(script);
   });
   return tesseractLoading;
@@ -468,8 +468,8 @@ async function ocrPdfPages(pdf) {
   for (let pageNo = 1; pageNo <= pagesUsed; pageNo += 1) {
     setStatus(
       'working',
-      `${spinner()} Scan-PDF OCR: Seite ${pageNo} von ${pagesUsed}`
-        + (pagesTotal > pagesUsed ? ` (von ${pagesTotal}, Limit ${OCR_PDF_MAX_PAGES})` : '')
+      `${spinner()} ${dgScriptTpl('Scan-PDF OCR: Seite {page} von {total}', { page: pageNo, total: pagesUsed })}`
+        + (pagesTotal > pagesUsed ? ` (${dgScriptTpl('von {total}, Limit {limit}', { total: pagesTotal, limit: OCR_PDF_MAX_PAGES })})` : '')
         + ' …',
     );
     const canvas = await renderPdfPageToCanvas(pdf, pageNo);
@@ -669,7 +669,7 @@ async function enrichWithAssistenz(suggestion, rawText, fileName) {
     return suggestion;
   }
 
-  setStatus('working', `${spinner()} Assistenz ordnet den Text …`);
+  setStatus('working', `${spinner()} ${dgScriptText('Assistenz ordnet den Text …')}`);
 
   const body = new FormData();
   body.set('_csrf', csrf);
@@ -699,7 +699,7 @@ async function enrichWithAssistenz(suggestion, rawText, fileName) {
       suggestion.assistenz = {
         ollama_used: false,
         soft_fail: true,
-        soft_fail_reason: payload.message || 'Assistenz nicht erreichbar',
+        soft_fail_reason: payload.message || dgScriptText('Assistenz nicht erreichbar'),
       };
       return suggestion;
     }
@@ -715,7 +715,7 @@ async function enrichWithAssistenz(suggestion, rawText, fileName) {
       suggestion.extract = data.extract;
       syncSuggestionFromExtract(suggestion);
       if (meta.ollama_used) {
-        suggestion.sourceLabel = `${suggestion.sourceLabel || 'Beleg'} · geordnet durch Assistenz`;
+        suggestion.sourceLabel = `${suggestion.sourceLabel || dgScriptText('Beleg')} ${dgScriptText('· geordnet durch Assistenz')}`;
       }
     }
     return suggestion;
@@ -723,7 +723,7 @@ async function enrichWithAssistenz(suggestion, rawText, fileName) {
     suggestion.assistenz = {
       ollama_used: false,
       soft_fail: true,
-      soft_fail_reason: 'Assistenz nicht erreichbar — Text-Hinweise behalten.',
+      soft_fail_reason: dgScriptText('Assistenz nicht erreichbar — Text-Hinweise behalten.'),
     };
     return suggestion;
   } finally {
@@ -748,7 +748,7 @@ async function finalizeSuggestion(suggestion, sourceLabel, rawText, fileName = '
     if (!next.extract.lines.length && rawText) {
       const hints = mapReceiptHintsToBo2Extract({ ...next, source: 'textlayer' }, rawText, 'pdf_text');
       if (hints.lines.length) {
-        next.extract = { ...hints, source: 'einvoice_xml', warnings: [...(hints.warnings || []), 'Positionen aus Text-Hints ergänzt.'] };
+        next.extract = { ...hints, source: 'einvoice_xml', warnings: [...(hints.warnings || []), dgScriptText('Positionen aus Text-Hints ergänzt.')] };
       }
     }
   }
@@ -804,22 +804,22 @@ async function analyzeFile(file) {
   if (ext === 'xml' || type.includes('xml')) {
     const text = await file.text();
     if (looksLikeEInvoiceXml(text)) {
-      return finalizeSuggestion(parseEInvoiceXml(text, name), 'E-Rechnung (XML)', text, name);
+      return finalizeSuggestion(parseEInvoiceXml(text, name), dgScriptText('E-Rechnung (XML)'), text, name);
     }
-    throw new Error('XML ist keine erkennbare E-Rechnung.');
+    throw new Error(dgScriptText('XML ist keine erkennbare E-Rechnung.'));
   }
 
   if (ext === 'pdf' || type === 'application/pdf') {
     const bytes = new Uint8Array(await file.arrayBuffer());
     const pdf = await getPdfDocument(bytes);
 
-    setStatus('working', `${spinner()} PDF wird geprüft (E-Rechnung / Textebene) …`);
+    setStatus('working', `${spinner()} ${dgScriptText('PDF wird geprüft (E-Rechnung / Textebene) …')}`);
     const xml = await findEInvoiceXmlInPdf(pdf, bytes);
     if (xml) {
       const pdfText = await extractPdfText(pdf);
       return finalizeSuggestion(
         parseEInvoiceXml(xml, name),
-        'E-Rechnung (ZUGFeRD/XRechnung im PDF)',
+        dgScriptText('E-Rechnung (ZUGFeRD/XRechnung im PDF)'),
         `${xml}\n${pdfText}`,
         name,
       );
@@ -829,19 +829,19 @@ async function analyzeFile(file) {
     if (hasEnoughText(text)) {
       return finalizeSuggestion(
         suggestionFromAnalysis(analyzeInvoiceText(text), 'textlayer'),
-        'Digitales PDF (Textebene)',
+        dgScriptText('Digitales PDF (Textebene)'),
         text,
         name,
       );
     }
 
-    setStatus('working', `${spinner()} Kein Textlayer gefunden – OCR über Seiten (kann etwas dauern) …`);
+    setStatus('working', `${spinner()} ${dgScriptText('Kein Textlayer gefunden – OCR über Seiten (kann etwas dauern) …')}`);
     const ocr = await ocrPdfPages(pdf);
     const sourceLabel = ocr.truncated
-      ? `Scan-PDF (OCR, ${ocr.pagesUsed}/${ocr.pagesTotal} Seiten)`
+      ? dgScriptTpl('Scan-PDF (OCR, {used}/{total} Seiten)', { used: ocr.pagesUsed, total: ocr.pagesTotal })
       : (ocr.pagesUsed > 1
-        ? `Scan-PDF (OCR, ${ocr.pagesUsed} Seiten)`
-        : 'Scan-PDF (OCR)');
+        ? dgScriptTpl('Scan-PDF (OCR, {used} Seiten)', { used: ocr.pagesUsed })
+        : dgScriptText('Scan-PDF (OCR)'));
     return finalizeSuggestion(
       suggestionFromAnalysis(analyzeInvoiceText(ocr.text), 'ocr'),
       sourceLabel,
@@ -851,13 +851,13 @@ async function analyzeFile(file) {
   }
 
   if (type.startsWith('image/') || ['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(ext)) {
-    setStatus('working', `${spinner()} Foto wird per OCR gelesen (kann etwas dauern) …`);
+    setStatus('working', `${spinner()} ${dgScriptText('Foto wird per OCR gelesen (kann etwas dauern) …')}`);
     const url = URL.createObjectURL(file);
     try {
       const ocrText = await ocrCanvasOrImage(url);
       return finalizeSuggestion(
         suggestionFromAnalysis(analyzeInvoiceText(ocrText), 'ocr'),
-        'Foto (OCR)',
+        dgScriptText('Foto (OCR)'),
         ocrText,
         name,
       );
@@ -866,7 +866,7 @@ async function analyzeFile(file) {
     }
   }
 
-  throw new Error('Dateityp wird für die automatische Erkennung nicht unterstützt.');
+  throw new Error(dgScriptText('Dateityp wird für die automatische Erkennung nicht unterstützt.'));
 }
 
 function persistSuggestion(suggestion) {
@@ -973,7 +973,7 @@ async function savePurchaseSourceFromExtract(suggestion, matchRows, lineIdx, but
     || document.querySelector('#dg-voucher-form input[name="_csrf"]')?.value
     || '';
   if (!csrf) {
-    setStatus('warn', 'Einkaufspreis nicht speicherbar — Sicherheitstoken fehlt. Bitte Seite neu laden.');
+    setStatus('warn', dgScriptText('Einkaufspreis nicht speicherbar — Sicherheitstoken fehlt. Bitte Seite neu laden.'));
     return;
   }
 
@@ -986,7 +986,7 @@ async function savePurchaseSourceFromExtract(suggestion, matchRows, lineIdx, but
   ).trim();
   const price = extractUnitPurchasePrice(line);
   if (contactId < 1 && !supplierName && price <= 0) {
-    setStatus('warn', 'Lieferant oder Einkaufspreis fehlt — bitte Kontakt wählen oder Preis prüfen.');
+    setStatus('warn', dgScriptText('Lieferant oder Einkaufspreis fehlt — bitte Kontakt wählen oder Preis prüfen.'));
     return;
   }
 
@@ -995,7 +995,7 @@ async function savePurchaseSourceFromExtract(suggestion, matchRows, lineIdx, but
   const prevLabel = buttonEl ? buttonEl.textContent : '';
   if (buttonEl) {
     buttonEl.disabled = true;
-    buttonEl.textContent = 'Wird gespeichert …';
+    buttonEl.textContent = dgScriptText('Wird gespeichert …');
   }
 
   const body = new FormData();
@@ -1007,7 +1007,7 @@ async function savePurchaseSourceFromExtract(suggestion, matchRows, lineIdx, but
   body.set('currency', String(suggestion.extract?.currency || suggestion.currency || 'EUR'));
   if (line.sku) body.set('external_sku', String(line.sku));
   if (isPreferred) body.set('is_preferred', '1');
-  body.set('note', 'Aus Beleg-Vorschlag');
+  body.set('note', dgScriptText('Aus Beleg-Vorschlag'));
 
   try {
     const response = await fetch('/api/voucher?action=article_purchase_source', {
@@ -1017,7 +1017,7 @@ async function savePurchaseSourceFromExtract(suggestion, matchRows, lineIdx, but
     });
     const json = await response.json().catch(() => ({}));
     if (!response.ok || !json.success || !json.data?.purchase_source) {
-      throw new Error(json.message || 'Speichern fehlgeschlagen.');
+      throw new Error(json.message || dgScriptText('Speichern fehlgeschlagen.'));
     }
     const idx = extractIdx >= 0 ? extractIdx : lineIdx;
     lines[idx].purchase_source_saved = true;
@@ -1027,12 +1027,12 @@ async function savePurchaseSourceFromExtract(suggestion, matchRows, lineIdx, but
     const savedPrice = formatPurchasePriceDe(json.data.purchase_source.purchase_price ?? price);
     setStatus(
       'ok',
-      `Einkaufspreis ${escapeHtml(savedPrice)} € am Artikel gespeichert`
-        + (isPreferred ? ' (bevorzugte Quelle).' : '.')
-        + ' Kein Wareneingang gebucht.',
+      dgScriptTpl('Einkaufspreis {price} € am Artikel gespeichert', { price: escapeHtml(savedPrice) })
+        + (isPreferred ? ' ' + dgScriptText('(bevorzugte Quelle).') : '.')
+        + ' ' + dgScriptText('Kein Wareneingang gebucht.'),
     );
   } catch (error) {
-    setStatus('warn', 'Einkaufspreis nicht gespeichert: ' + escapeHtml(error.message || String(error)));
+    setStatus('warn', dgScriptText('Einkaufspreis nicht gespeichert:') + ' ' + escapeHtml(error.message || String(error)));
     if (buttonEl) {
       buttonEl.disabled = false;
       buttonEl.textContent = prevLabel;
@@ -1059,22 +1059,22 @@ function renderMatchPanel(suggestion, matchRows) {
   }
   wrap.hidden = false;
   if (!Array.isArray(matchRows) || matchRows.length === 0) {
-    body.innerHTML = '<p class="dg-field-hint">Keine Katalog-Treffer zu den Positionen.</p>';
+    body.innerHTML = '<p class="dg-field-hint">' + dgScriptText('Keine Katalog-Treffer zu den Positionen.') + '</p>';
     refreshReceiptProposal(suggestion);
     return;
   }
 
   body.innerHTML = matchRows.map((row, idx) => {
     const line = lines.find((l) => Number(l.line_no) === Number(row.line_no)) || lines[idx] || {};
-    const kind = (row.catalog_kind || line.catalog_kind) === 'product' ? 'Artikel' : 'Leistung';
+    const kind = (row.catalog_kind || line.catalog_kind) === 'product' ? dgScriptText('Artikel') : dgScriptText('Leistung');
     const chosenId = Number(line.match_article_id || 0);
     const chosenLabel = line.match_label
-      ? `<p class="dg-voucher-extract__match-chosen">Zugeordnet: ${escapeHtml(line.match_label)}</p>`
+      ? `<p class="dg-voucher-extract__match-chosen">${dgScriptText('Zugeordnet: ')}${escapeHtml(line.match_label)}</p>`
       : '';
     const candidates = Array.isArray(row.candidates) ? row.candidates : [];
     let listHtml;
     if (!candidates.length) {
-      listHtml = '<p class="dg-muted">Kein Treffer im Katalog.</p>';
+      listHtml = '<p class="dg-muted">' + dgScriptText('Kein Treffer im Katalog.') + '</p>';
     } else {
       listHtml = `<ul class="dg-voucher-extract__match-list">${candidates.map((c) => {
         const label = c.article_number ? `${c.article_number} — ${c.title}` : c.title;
@@ -1083,35 +1083,35 @@ function renderMatchPanel(suggestion, matchRows) {
           + (c.score != null ? ` · ${Math.round(Number(c.score) * 100)} %` : '');
         const isChosen = chosenId > 0 && chosenId === Number(c.id);
         const btn = isChosen
-          ? `<button type="button" class="dg-button dg-button--small dg-button--ghost" data-match-clear="${idx}">Entfernen</button>`
-          : `<button type="button" class="dg-button dg-button--small" data-match-confirm="${idx}" data-article-id="${Number(c.id)}">Zuordnen</button>`;
+          ? `<button type="button" class="dg-button dg-button--small dg-button--ghost" data-match-clear="${idx}">${dgScriptText('Entfernen')}</button>`
+          : `<button type="button" class="dg-button dg-button--small" data-match-confirm="${idx}" data-article-id="${Number(c.id)}">${dgScriptText('Zuordnen')}</button>`;
         return `<li class="dg-voucher-extract__match-item"><div class="dg-voucher-extract__match-meta"><strong>${escapeHtml(label)}</strong><br><span class="dg-muted">${escapeHtml(meta)}</span></div><span class="dg-table__actions-group">${btn}</span></li>`;
       }).join('')}</ul>`;
     }
     const createHtml = chosenId > 0
       ? ''
       : `<div class="dg-btn-row dg-mt-2">
-          <button type="button" class="dg-button dg-button--small" data-match-create="${idx}" data-create-kind="product">Als Artikel anlegen</button>
-          <button type="button" class="dg-button dg-button--small" data-match-create="${idx}" data-create-kind="service">Als Leistung anlegen</button>
+          <button type="button" class="dg-button dg-button--small" data-match-create="${idx}" data-create-kind="product">${dgScriptText('Als Artikel anlegen')}</button>
+          <button type="button" class="dg-button dg-button--small" data-match-create="${idx}" data-create-kind="service">${dgScriptText('Als Leistung anlegen')}</button>
         </div>
-        <p class="dg-field-hint">Nur nach Klick — ohne Lagerbuchung. Einkaufspreis danach zuordnen.</p>`;
+        <p class="dg-field-hint">${dgScriptText('Nur nach Klick — ohne Lagerbuchung. Einkaufspreis danach zuordnen.')}</p>`;
     const ekPrice = extractUnitPurchasePrice(line);
     let ekHtml = '';
     if (chosenId > 0) {
       if (line.purchase_source_saved) {
-        ekHtml = `<p class="dg-field-hint">Einkaufspreis am Artikel gespeichert.</p>`;
+        ekHtml = `<p class="dg-field-hint">${dgScriptText('Einkaufspreis am Artikel gespeichert.')}</p>`;
       } else {
         const priceLabel = ekPrice > 0
-          ? `${formatPurchasePriceDe(ekPrice)} € netto`
-          : 'Preis aus Beleg prüfen';
+          ? `${formatPurchasePriceDe(ekPrice)} ${dgScriptText('€ netto')}`
+          : dgScriptText('Preis aus Beleg prüfen');
         ekHtml = `<div class="dg-voucher-extract__ek dg-mt-2">
-          <p class="dg-field-hint">Einkaufspreis vom Beleg: ${escapeHtml(priceLabel)} — Lieferant aus Kontaktfeld.</p>
+          <p class="dg-field-hint">${dgScriptText('Einkaufspreis vom Beleg: ')}${escapeHtml(priceLabel)}${dgScriptText(' — Lieferant aus Kontaktfeld.')}</p>
           <label class="dg-voucher-extract__contact-sync">
             <input type="checkbox" data-ek-preferred="${idx}">
-            Als bevorzugte Einkaufsquelle setzen
+            ${dgScriptText('Als bevorzugte Einkaufsquelle setzen')}
           </label>
           <div class="dg-btn-row">
-            <button type="button" class="dg-button dg-button--small" data-ek-save="${idx}">Einkaufspreis speichern</button>
+            <button type="button" class="dg-button dg-button--small" data-ek-save="${idx}">${dgScriptText('Einkaufspreis speichern')}</button>
           </div>
         </div>`;
       }
@@ -1179,7 +1179,7 @@ async function refreshReceiptProposal(suggestion) {
   }
 
   wrap.hidden = false;
-  body.innerHTML = `<p class="dg-field-hint">${spinner()} Wareneingang wird geprüft …</p>`;
+  body.innerHTML = `<p class="dg-field-hint">${spinner()} ${dgScriptText('Wareneingang wird geprüft …')}</p>`;
 
   const payload = matched.map((line, i) => ({
     line_no: line.line_no || i + 1,
@@ -1197,12 +1197,12 @@ async function refreshReceiptProposal(suggestion) {
     const response = await fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' } });
     const json = await response.json().catch(() => ({}));
     if (!response.ok || !json.success || !json.data) {
-      body.innerHTML = '<p class="dg-field-hint">Wareneingang-Vorschlag nicht geladen.</p>';
+      body.innerHTML = '<p class="dg-field-hint">' + dgScriptText('Wareneingang-Vorschlag nicht geladen.') + '</p>';
       return;
     }
     renderReceiptProposal(suggestion, json.data);
   } catch {
-    body.innerHTML = '<p class="dg-field-hint">Wareneingang-Vorschlag nicht geladen.</p>';
+    body.innerHTML = '<p class="dg-field-hint">' + dgScriptText('Wareneingang-Vorschlag nicht geladen.') + '</p>';
   }
 }
 
@@ -1219,31 +1219,31 @@ function renderReceiptProposal(suggestion, proposal) {
 
   let html = '';
   if (already) {
-    html += '<p class="dg-field-hint dg-field-hint--ok">Für diesen Beleg ist bereits ein Wareneingang gebucht.</p>';
+    html += '<p class="dg-field-hint dg-field-hint--ok">' + dgScriptText('Für diesen Beleg ist bereits ein Wareneingang gebucht.') + '</p>';
   }
   if (bookable.length) {
     html += `<ul class="dg-voucher-extract__match-list">${bookable.map((row) => {
       const label = row.article_number
         ? `${row.article_number} — ${row.title}`
-        : (row.title || 'Artikel');
+        : (row.title || dgScriptText('Artikel'));
       const qty = `${row.quantity} ${row.unit || ''}`.trim();
       return `<li class="dg-voucher-extract__match-item"><div class="dg-voucher-extract__match-meta"><strong>${escapeHtml(label)}</strong><br><span class="dg-muted">${escapeHtml(qty)}</span></div></li>`;
     }).join('')}</ul>`;
   } else if (!already) {
-    html += '<p class="dg-muted">Keine lagergeführten Artikel zum Buchen (Lagerführung am Artikel prüfen).</p>';
+    html += '<p class="dg-muted">' + dgScriptText('Keine lagergeführten Artikel zum Buchen (Lagerführung am Artikel prüfen).') + '</p>';
   }
   if (skipped.length) {
-    html += `<p class="dg-field-hint">Übersprungen:</p><ul class="dg-voucher-extract__match-list">${skipped.map((row) => (
+    html += `<p class="dg-field-hint">${dgScriptText('Übersprungen:')}</p><ul class="dg-voucher-extract__match-list">${skipped.map((row) => (
       `<li class="dg-voucher-extract__match-item"><div class="dg-voucher-extract__match-meta"><strong>${escapeHtml(row.title || '—')}</strong><br><span class="dg-muted">${escapeHtml(row.reason || '')}</span></div></li>`
     )).join('')}</ul>`;
   }
 
   if (!already && bookable.length) {
     if (voucherId < 1) {
-      html += '<p class="dg-field-hint">Beleg zuerst speichern — danach Wareneingang buchen.</p>';
+      html += '<p class="dg-field-hint">' + dgScriptText('Beleg zuerst speichern — danach Wareneingang buchen.') + '</p>';
     } else {
       html += `<div class="dg-btn-row dg-mt-2">
-        <button type="button" class="dg-button dg-button--small" id="dg-voucher-extract-receipt-book">Wareneingang buchen</button>
+        <button type="button" class="dg-button dg-button--small" id="dg-voucher-extract-receipt-book">${dgScriptText('Wareneingang buchen')}</button>
       </div>`;
     }
   }
@@ -1258,14 +1258,14 @@ function renderReceiptProposal(suggestion, proposal) {
 async function bookReceiptFromExtract(suggestion, buttonEl) {
   const voucherId = getVoucherId();
   if (voucherId < 1) {
-    setStatus('warn', 'Beleg zuerst speichern — dann Wareneingang buchen.');
+    setStatus('warn', dgScriptText('Beleg zuerst speichern — dann Wareneingang buchen.'));
     return;
   }
   const csrf = importConfig.csrf
     || document.querySelector('#dg-voucher-form input[name="_csrf"]')?.value
     || '';
   if (!csrf) {
-    setStatus('warn', 'Wareneingang nicht möglich — Sicherheitstoken fehlt. Bitte Seite neu laden.');
+    setStatus('warn', dgScriptText('Wareneingang nicht möglich — Sicherheitstoken fehlt. Bitte Seite neu laden.'));
     return;
   }
 
@@ -1273,7 +1273,7 @@ async function bookReceiptFromExtract(suggestion, buttonEl) {
   const prevLabel = buttonEl ? buttonEl.textContent : '';
   if (buttonEl) {
     buttonEl.disabled = true;
-    buttonEl.textContent = 'Wird gebucht …';
+    buttonEl.textContent = dgScriptText('Wird gebucht …');
   }
 
   const body = new FormData();
@@ -1286,7 +1286,7 @@ async function bookReceiptFromExtract(suggestion, buttonEl) {
     quantity: line.quantity || '1',
     unit: line.unit || 'Stück',
   }))));
-  body.set('note', 'Wareneingang aus Beleg-Vorschlag');
+  body.set('note', dgScriptText('Wareneingang aus Beleg-Vorschlag'));
 
   try {
     const response = await fetch('/api/voucher?action=stock_receipt', {
@@ -1296,17 +1296,17 @@ async function bookReceiptFromExtract(suggestion, buttonEl) {
     });
     const json = await response.json().catch(() => ({}));
     if (!response.ok || !json.success) {
-      throw new Error(json.message || 'Wareneingang fehlgeschlagen.');
+      throw new Error(json.message || dgScriptText('Wareneingang fehlgeschlagen.'));
     }
     const count = Number(json.data?.count || 0);
-    setStatus('ok', `Wareneingang gebucht (${count} Position${count === 1 ? '' : 'en'}). Bitte Bestand prüfen.`);
+    setStatus('ok', dgScriptTpl('Wareneingang gebucht ({count} Position{suffix}). Bitte Bestand prüfen.', { count: count, suffix: count === 1 ? '' : 'en' }));
     if (json.data?.proposal) {
       renderReceiptProposal(suggestion, json.data.proposal);
     } else {
       refreshReceiptProposal(suggestion);
     }
   } catch (error) {
-    setStatus('warn', 'Wareneingang nicht gebucht: ' + escapeHtml(error.message || String(error)));
+    setStatus('warn', dgScriptText('Wareneingang nicht gebucht:') + ' ' + escapeHtml(error.message || String(error)));
     if (buttonEl) {
       buttonEl.disabled = false;
       buttonEl.textContent = prevLabel;
@@ -1325,13 +1325,13 @@ async function createArticleFromExtract(suggestion, matchRows, lineIdx, forceKin
     || document.querySelector('#dg-voucher-form input[name="_csrf"]')?.value
     || '';
   if (!csrf) {
-    setStatus('warn', 'Neuanlage nicht möglich — Sicherheitstoken fehlt. Bitte Seite neu laden.');
+    setStatus('warn', dgScriptText('Neuanlage nicht möglich — Sicherheitstoken fehlt. Bitte Seite neu laden.'));
     return;
   }
 
   const prevLabel = buttonEl ? buttonEl.textContent : '';
   bodyQueryDisableCreate(true);
-  if (buttonEl) buttonEl.textContent = 'Wird angelegt …';
+  if (buttonEl) buttonEl.textContent = dgScriptText('Wird angelegt …');
 
   const body = new FormData();
   body.set('_csrf', csrf);
@@ -1350,16 +1350,16 @@ async function createArticleFromExtract(suggestion, matchRows, lineIdx, forceKin
     });
     const json = await response.json().catch(() => ({}));
     if (!response.ok || !json.success || !json.data?.article) {
-      throw new Error(json.message || 'Neuanlage fehlgeschlagen.');
+      throw new Error(json.message || dgScriptText('Neuanlage fehlgeschlagen.'));
     }
     const article = json.data.article;
     confirmArticleMatch(extractIdx >= 0 ? extractIdx : lineIdx, article);
     setStatus(
       'ok',
-      `${forceKind === 'product' ? 'Artikel' : 'Leistung'} „${escapeHtml(article.title || '')}“ angelegt und zugeordnet. Bitte prüfen — kein Wareneingang gebucht.`,
+      dgScriptTpl('{kind} „{title}“ angelegt und zugeordnet. Bitte prüfen — kein Wareneingang gebucht.', { kind: dgScriptText(forceKind === 'product' ? 'Artikel' : 'Leistung'), title: escapeHtml(article.title || '') }),
     );
   } catch (error) {
-    setStatus('warn', 'Neuanlage fehlgeschlagen: ' + escapeHtml(error.message || String(error)));
+    setStatus('warn', dgScriptText('Neuanlage fehlgeschlagen:') + ' ' + escapeHtml(error.message || String(error)));
     if (buttonEl) buttonEl.textContent = prevLabel;
     bodyQueryDisableCreate(false);
   }
@@ -1384,7 +1384,7 @@ async function loadArticleMatches(suggestion) {
   }
   if (wrap) wrap.hidden = false;
   if (body) {
-    body.innerHTML = `<p class="dg-field-hint">${spinner()} Katalog wird durchsucht …</p>`;
+    body.innerHTML = `<p class="dg-field-hint">${spinner()} ${dgScriptText('Katalog wird durchsucht …')}</p>`;
   }
   const payload = lines.map((line, i) => ({
     line_no: line.line_no || i + 1,
@@ -1399,14 +1399,14 @@ async function loadArticleMatches(suggestion) {
     const matches = json?.data?.matches;
     if (!response.ok || !json.success || !Array.isArray(matches)) {
       if (body) {
-        body.innerHTML = '<p class="dg-field-hint">Katalog-Vorschläge nicht geladen — Zuordnung später möglich.</p>';
+        body.innerHTML = '<p class="dg-field-hint">' + dgScriptText('Katalog-Vorschläge nicht geladen — Zuordnung später möglich.') + '</p>';
       }
       return;
     }
     renderMatchPanel(suggestion, matches);
   } catch {
     if (body) {
-      body.innerHTML = '<p class="dg-field-hint">Katalog-Vorschläge nicht geladen — Zuordnung später möglich.</p>';
+      body.innerHTML = '<p class="dg-field-hint">' + dgScriptText('Katalog-Vorschläge nicht geladen — Zuordnung später möglich.') + '</p>';
     }
   }
 }
@@ -1420,7 +1420,7 @@ function renderSuggestion(suggestion) {
 
   const lines = suggestionExtractLines(suggestion);
   const linePreview = lines.slice(0, 8).map((line) => {
-    const kind = line.catalog_kind === 'product' ? 'Artikel' : 'Leistung';
+    const kind = line.catalog_kind === 'product' ? dgScriptText('Artikel') : dgScriptText('Leistung');
     const qty = line.quantity ? `${line.quantity} ${line.unit || ''}`.trim() : '';
     const net = line.line_net ? `${line.line_net} €` : '';
     const match = line.match_label ? ` → ${line.match_label}` : '';
@@ -1428,27 +1428,27 @@ function renderSuggestion(suggestion) {
   }).join(' | ');
   const amountCheck = suggestion.extract?.amount_check;
   const rows = [
-    ['Lieferant', suggestion.supplier],
-    ['Rechnungsnummer', suggestion.invoiceNumber],
-    ['Rechnungsdatum', suggestion.invoiceDate],
-    ['Betrag (brutto)', suggestion.grossAmount ? suggestion.grossAmount + ' €' : ''],
-    ['Betrag (netto)', suggestion.netAmount ? suggestion.netAmount + ' €' : ''],
-    ['MwSt-Betrag', suggestion.vatAmount ? suggestion.vatAmount + ' €' : ''],
-    ['MwSt-Satz', suggestion.taxPercent ? suggestion.taxPercent + ' %' : ''],
+    [dgScriptText('Lieferant'), suggestion.supplier],
+    [dgScriptText('Rechnungsnummer'), suggestion.invoiceNumber],
+    [dgScriptText('Rechnungsdatum'), suggestion.invoiceDate],
+    [dgScriptText('Betrag (brutto)'), suggestion.grossAmount ? suggestion.grossAmount + ' €' : ''],
+    [dgScriptText('Betrag (netto)'), suggestion.netAmount ? suggestion.netAmount + ' €' : ''],
+    [dgScriptText('MwSt-Betrag'), suggestion.vatAmount ? suggestion.vatAmount + ' €' : ''],
+    [dgScriptText('MwSt-Satz'), suggestion.taxPercent ? suggestion.taxPercent + ' %' : ''],
     ['IBAN', suggestion.iban],
     ['BIC', suggestion.bic],
     ['USt-ID', suggestion.vatId],
-    ['Steuer-Nr.', suggestion.taxNumber],
-    ['Kundennummer (beim Lieferanten)', suggestion.customerNumber],
-    ['WEEE-Registrierungsnr.', suggestion.weeeRegistration],
-    ['Handelsregister', suggestion.commercialRegister],
-    ['Internetadresse', suggestion.website],
-    ['Straße', suggestion.street],
-    ['Ort', suggestion.city ? [suggestion.postal, suggestion.city].filter(Boolean).join(' ') : suggestion.postal],
-    ['Telefon', suggestion.phone],
-    ['Positionen', lines.length ? String(lines.length) : ((suggestion.items && suggestion.items.length) || suggestion.itemCount ? String((suggestion.items && suggestion.items.length) || suggestion.itemCount) : '')],
-    ['Positionsvorschau', linePreview],
-    ['Summenprüfung', amountCheck && amountCheck.ok === false ? (amountCheck.detail || 'Abweichung') : ''],
+    [dgScriptText('Steuer-Nr.'), suggestion.taxNumber],
+    [dgScriptText('Kundennummer (beim Lieferanten)'), suggestion.customerNumber],
+    [dgScriptText('WEEE-Registrierungsnr.'), suggestion.weeeRegistration],
+    [dgScriptText('Handelsregister'), suggestion.commercialRegister],
+    [dgScriptText('Internetadresse'), suggestion.website],
+    [dgScriptText('Straße'), suggestion.street],
+    [dgScriptText('Ort'), suggestion.city ? [suggestion.postal, suggestion.city].filter(Boolean).join(' ') : suggestion.postal],
+    [dgScriptText('Telefon'), suggestion.phone],
+    [dgScriptText('Positionen'), lines.length ? String(lines.length) : ((suggestion.items && suggestion.items.length) || suggestion.itemCount ? String((suggestion.items && suggestion.items.length) || suggestion.itemCount) : '')],
+    [dgScriptText('Positionsvorschau'), linePreview],
+    [dgScriptText('Summenprüfung'), amountCheck && amountCheck.ok === false ? (amountCheck.detail || dgScriptText('Abweichung')) : ''],
   ].filter(([, value]) => value);
 
   fieldsEl.innerHTML = rows
@@ -1459,11 +1459,11 @@ function renderSuggestion(suggestion) {
   const assistenz = suggestion.assistenz || null;
   let statusHtml;
   if (!found) {
-    statusHtml = `Aus <em>${escapeHtml(suggestion.sourceLabel)}</em> konnten keine Felder sicher erkannt werden.`;
+    statusHtml = dgScriptText('Aus') + ' <em>' + escapeHtml(suggestion.sourceLabel) + '</em> ' + dgScriptText('konnten keine Felder sicher erkannt werden.');
   } else if (assistenz?.ollama_used) {
-    statusHtml = `Erkannt aus <em>${escapeHtml(suggestion.sourceLabel)}</em> — Text geordnet durch Assistenz, bitte prüfen.`;
+    statusHtml = dgScriptText('Erkannt aus') + ' <em>' + escapeHtml(suggestion.sourceLabel) + '</em> ' + dgScriptText('— Text geordnet durch Assistenz, bitte prüfen.');
   } else {
-    statusHtml = `Erkannt aus <em>${escapeHtml(suggestion.sourceLabel)}</em> — bitte prüfen.`;
+    statusHtml = dgScriptText('Erkannt aus') + ' <em>' + escapeHtml(suggestion.sourceLabel) + '</em> ' + dgScriptText('— bitte prüfen.');
     if (assistenz?.soft_fail && assistenz.soft_fail_reason) {
       statusHtml += ` ${escapeHtml(assistenz.soft_fail_reason)}`;
     }
@@ -1534,7 +1534,7 @@ async function patchContactMasterData(suggestion) {
   });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok || !payload.success) {
-    throw new Error(payload.message || 'Kontakt konnte nicht aktualisiert werden.');
+    throw new Error(payload.message || dgScriptText('Kontakt konnte nicht aktualisiert werden.'));
   }
   return payload.updated || [];
 }
@@ -1569,7 +1569,7 @@ async function fetchAccountTaxSuggestion(taxPercent) {
   });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok || !payload.success) {
-    throw new Error(payload.message || 'Konto-/Steuer-Hinweis nicht verfügbar.');
+    throw new Error(payload.message || dgScriptText('Konto-/Steuer-Hinweis nicht verfügbar.'));
   }
   return payload.data || {};
 }
@@ -1617,9 +1617,9 @@ function appendAccountTaxHintRows(rows, data) {
     const label = data.account.name
       ? data.account.number + ' — ' + data.account.name
       : data.account.number;
-    rows.push(['Konto-Vorschlag', label]);
+    rows.push([dgScriptText('Konto-Vorschlag'), label]);
   } else if (hints.account) {
-    rows.push(['Konto', hints.account]);
+    rows.push([dgScriptText('Konto'), hints.account]);
   }
   if (data.tax_rate != null && data.tax_rate !== '') {
     rows.push(['Steuersatz-Vorschlag', String(data.tax_rate) + ' %']);
@@ -1696,26 +1696,26 @@ function applySuggestion() {
     const notes = document.querySelector('textarea[name="notes"]');
     if (notes) {
       const parts = [];
-      if (s.netAmount) parts.push('Netto: ' + formatMoneyDe(s.netAmount) + ' €');
-      if (s.vatAmount) parts.push('MwSt: ' + formatMoneyDe(s.vatAmount) + ' €');
-      if (s.taxPercent) parts.push('MwSt-Satz: ' + normalizeTaxRate(s.taxPercent) + ' %');
+      if (s.netAmount) parts.push(dgScriptText('Netto: ') + formatMoneyDe(s.netAmount) + ' €');
+      if (s.vatAmount) parts.push(dgScriptText('MwSt: ') + formatMoneyDe(s.vatAmount) + ' €');
+      if (s.taxPercent) parts.push(dgScriptText('MwSt-Satz: ') + normalizeTaxRate(s.taxPercent) + ' %');
       if (s.iban) parts.push('IBAN: ' + s.iban);
       if (s.bic) parts.push('BIC: ' + s.bic);
       if (s.vatId) parts.push('USt-ID: ' + s.vatId);
-      if (s.customerNumber) parts.push('Kundennummer (beim Lieferant): ' + s.customerNumber);
-      if (s.taxNumber) parts.push('Steuer-Nr.: ' + s.taxNumber);
-      if (s.weeeRegistration) parts.push('WEEE: ' + s.weeeRegistration);
-      if (s.commercialRegister) parts.push('Handelsregister: ' + s.commercialRegister);
-      if (s.website) parts.push('Website: ' + s.website);
-      if (s.street) parts.push('Straße: ' + s.street);
-      if (s.postal || s.city) parts.push('Ort: ' + [s.postal, s.city].filter(Boolean).join(' '));
-      if (s.phone) parts.push('Telefon: ' + s.phone);
+      if (s.customerNumber) parts.push(dgScriptText('Kundennummer (beim Lieferant):') + ' ' + s.customerNumber);
+      if (s.taxNumber) parts.push(dgScriptText('Steuer-Nr.: ') + s.taxNumber);
+      if (s.weeeRegistration) parts.push(dgScriptText('WEEE: ') + s.weeeRegistration);
+      if (s.commercialRegister) parts.push(dgScriptText('Handelsregister: ') + s.commercialRegister);
+      if (s.website) parts.push(dgScriptText('Website: ') + s.website);
+      if (s.street) parts.push(dgScriptText('Straße:') + ' ' + s.street);
+      if (s.postal || s.city) parts.push(dgScriptText('Ort: ') + [s.postal, s.city].filter(Boolean).join(' '));
+      if (s.phone) parts.push(dgScriptText('Telefon:') + ' ' + s.phone);
       const chunks = [];
       if (parts.length) {
-        chunks.push('Aus Beleg erkannt — ' + parts.join(', '));
+        chunks.push(dgScriptText('Aus Beleg erkannt —') + ' ' + parts.join(', '));
       }
       if (lineApply.summaryLines && lineApply.summaryLines.length) {
-        chunks.push('Positionen aus Beleg:\n' + lineApply.summaryLines.join('\n'));
+        chunks.push(dgScriptText('Positionen aus Beleg:') + '\n' + lineApply.summaryLines.join('\n'));
       }
       if (chunks.length) {
         const addition = chunks.join('\n');
@@ -1727,16 +1727,16 @@ function applySuggestion() {
     const status = buildApplyStatus(s, lineApply, extractLines.length);
     let statusMsg = status.message;
     if (lineApply._error) {
-      statusMsg = `Kopfdaten übernommen. Positionen konnten nicht übernommen werden: ${lineApply._error}`;
+      statusMsg = `${dgScriptText('Kopfdaten übernommen. Positionen konnten nicht übernommen werden:')} ${lineApply._error}`;
       status.kind = 'warn';
     }
     try {
       const updated = await patchContactMasterData(s);
       if (updated && updated.length > 0) {
-        statusMsg += ` Beim Kontakt ergänzt: ${updated.join(', ')}.`;
+        statusMsg += ' ' + dgScriptTpl('Beim Kontakt ergänzt: {fields}.', { fields: updated.join(', ') });
       }
     } catch (error) {
-      statusMsg += ' Kontakt-Stammdaten konnten nicht gespeichert werden: '
+      statusMsg += ' ' + dgScriptText('Kontakt-Stammdaten konnten nicht gespeichert werden:') + ' '
         + (error.message || String(error));
       status.kind = 'warn';
     }
@@ -1762,18 +1762,18 @@ async function handleFiles(files) {
     for (let i = 0; i < list.length; i += 1) {
       const file = list[i];
       try {
-        setNotesUploadStatus('working', `Speichere ${file.name || 'Datei'} (${i + 1}/${list.length}) …`);
+        setNotesUploadStatus('working', dgScriptTpl('Speichere {name} ({i}/{n}) …', { name: file.name || dgScriptText('Datei'), i: i + 1, n: list.length }));
         lastData = await uploadFileImmediate(file);
       } catch (error) {
-        setNotesUploadStatus('error', 'Datei konnte nicht gespeichert werden: ' + (error.message || String(error)));
+        setNotesUploadStatus('error', dgScriptText('Datei konnte nicht gespeichert werden:') + ' ' + (error.message || String(error)));
         if (input) input.value = '';
         return;
       }
     }
     const count = Array.isArray(lastData?.files) ? lastData.files.length : list.length;
     setNotesUploadStatus('ok', count === 1
-      ? '1 Datei gespeichert (intern).'
-      : `${count} Dateien gespeichert (intern).`);
+      ? dgScriptText('1 Datei gespeichert (intern).')
+      : `${count} ${dgScriptText('Dateien gespeichert (intern).')}`);
     if (input) input.value = '';
     return;
   }
@@ -1782,10 +1782,10 @@ async function handleFiles(files) {
   showFilePreview(file);
   let uploadData = null;
   try {
-    setStatus('working', `${spinner()} Datei wird gespeichert …`);
+    setStatus('working', `${spinner()} ${dgScriptText('Datei wird gespeichert …')}`);
     uploadData = await uploadFileImmediate(file);
   } catch (error) {
-    setStatus('error', 'Datei konnte nicht gespeichert werden: ' + escapeHtml(error.message || String(error)));
+    setStatus('error', dgScriptText('Datei konnte nicht gespeichert werden:') + ' ' + escapeHtml(error.message || String(error)));
     return;
   }
 
@@ -1799,12 +1799,12 @@ async function handleFiles(files) {
   }
 
   try {
-    setStatus('working', `${spinner()} Datei wird analysiert …`);
+    setStatus('working', `${spinner()} ${dgScriptText('Datei wird analysiert …')}`);
     const suggestion = await analyzeStoredFile(latestFile, file);
     renderSuggestion(suggestion);
   } catch (error) {
-    setStatus('warn', 'Datei gespeichert, aber Erkennung fehlgeschlagen: ' + escapeHtml(error.message || String(error))
-      + ' — Felder bitte manuell ausfüllen.');
+    setStatus('warn', dgScriptText('Datei gespeichert, aber Erkennung fehlgeschlagen:') + ' ' + escapeHtml(error.message || String(error))
+      + ' ' + dgScriptText('— Felder bitte manuell ausfüllen.'));
     const actionsEl = $('dg-voucher-extract-actions');
     if (actionsEl) actionsEl.hidden = true;
   }
@@ -1819,12 +1819,12 @@ function init() {
     const latestFile = latestAnalyzableStoredFile()
       || importConfig.initialFiles[importConfig.initialFiles.length - 1];
     if (latestFile && !isNotesAttachmentMode()) {
-      showServerFilePreview(latestFile, latestFile.original_name || 'Beleg');
+      showServerFilePreview(latestFile, latestFile.original_name || dgScriptText('Beleg'));
       const panel = $('dg-voucher-extract');
       if (panel) panel.hidden = false;
       setStatus(
         'ok',
-        'Gespeicherte Datei bereit. Mit <strong>Erneut auslesen</strong> Felder vorschlagen.',
+        dgScriptTpl('Gespeicherte Datei bereit. Mit {action} Felder vorschlagen.', { action: '<strong>' + dgScriptText('Erneut auslesen') + '</strong>' }),
       );
     }
   } else {
@@ -1857,7 +1857,7 @@ function init() {
     rereadBtn.addEventListener('click', () => {
       const fileMeta = latestAnalyzableStoredFile();
       if (!fileMeta) {
-        setStatus('warn', 'Keine gespeicherte Datei zum Auslesen gefunden.');
+        setStatus('warn', dgScriptText('Keine gespeicherte Datei zum Auslesen gefunden.'));
         return;
       }
       rereadStoredAttachment(fileMeta);

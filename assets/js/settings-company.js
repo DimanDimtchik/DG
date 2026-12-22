@@ -53,7 +53,7 @@
 
       const label = document.createElement('span');
       label.className = 'dg-url-suggest__label';
-      label.textContent = 'Vorschlag:';
+      label.textContent = dgScriptText('Vorschlag:');
 
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -106,10 +106,10 @@
       try {
         response = await r.json();
       } catch (error) {
-        throw new Error('Antwort vom Server war ungültig (HTTP ' + r.status + ').');
+        throw new Error(dgScriptText('Antwort vom Server war ungültig (HTTP') + ' ' + r.status + ').');
       }
       if (!r.ok || !response.success) {
-        throw new Error((response && response.message) || 'Finanzamt-Suche fehlgeschlagen (HTTP ' + r.status + ').');
+        throw new Error((response && response.message) || dgScriptText('Finanzamt-Suche fehlgeschlagen (HTTP') + ' ' + r.status + ').');
       }
       return response;
     });
@@ -147,7 +147,7 @@
     if (!lines.length) {
       return '';
     }
-    let html = '<div class="dg-opening-hours"><p class="dg-opening-hours__title">Öffnungszeiten</p><ul class="dg-opening-hours__list">';
+    let html = '<div class="dg-opening-hours"><p class="dg-opening-hours__title">' + dgScriptText('Öffnungszeiten') + '</p><ul class="dg-opening-hours__list">';
     lines.forEach((line) => {
       const match = String(line).match(/^((?:Mo|Di|Mi|Do|Fr|Sa|So)(?:\s*[–-]\s*(?:Mo|Di|Mi|Do|Fr|Sa|So))?)\s*:\s*(.+)$/u);
       if (match) {
@@ -184,7 +184,7 @@
     if (data.found && office.name) {
       html += '<p><strong>' + escapeHtml(office.name) + '</strong>';
       if (data.bufo_nr) {
-        html += ' (BuFa ' + escapeHtml(data.bufo_nr) + ')';
+        html += ' ' + dgScriptText('(BuFa ') + escapeHtml(data.bufo_nr) + ')';
       }
       html += '</p>';
       const addr = [office.street, office.postal_code, office.city].filter(Boolean).join(', ');
@@ -192,15 +192,15 @@
         html += '<p>' + escapeHtml(addr) + '</p>';
       }
       if (office.phone) {
-        html += '<p>Telefon: ' + escapeHtml(office.phone) + '</p>';
+        html += '<p>' + dgScriptText('Telefon:') + ' ' + escapeHtml(office.phone) + '</p>';
       }
       const channels = normalizeFaChannels(office.email || '', office.website || '');
       if (channels.email) {
-        html += '<p>E-Mail: ' + escapeHtml(channels.email) + '</p>';
+        html += '<p>' + dgScriptText('E-Mail: ') + escapeHtml(channels.email) + '</p>';
       }
       if (channels.website) {
         html +=
-          '<p>Website: <a href="' +
+          '<p>' + dgScriptText('Website: ') + '<a href="' +
           escapeHtml(channels.website) +
           '" target="_blank" rel="noopener noreferrer">' +
           escapeHtml(channels.website) +
@@ -212,14 +212,14 @@
     }
 
     if (data.elster_number) {
-      html += '<p>ELSTER-Steuernummer: <code>' + escapeHtml(data.elster_number) + '</code></p>';
+      html += '<p>' + dgScriptText('ELSTER-Steuernummer: ') + '<code>' + escapeHtml(data.elster_number) + '</code></p>';
     }
     if (data.deadlines && data.deadlines.summary) {
       html += '<p>' + escapeHtml(data.deadlines.summary) + '</p>';
     }
 
     if (Array.isArray(data.alternatives) && data.alternatives.length) {
-      html += '<p class="dg-field-hint">Weitere Treffer:</p><ul>';
+      html += '<p class="dg-field-hint">' + dgScriptText('Weitere Treffer:') + '</p><ul>';
       data.alternatives.forEach((alt) => {
         html +=
           '<li><button type="button" class="dg-link-button" data-bufo="' +
@@ -231,7 +231,7 @@
       html += '</ul>';
     }
 
-    panel.innerHTML = html || '<p class="dg-field-hint">Kein Finanzamt gefunden.</p>';
+    panel.innerHTML = html || '<p class="dg-field-hint">' + dgScriptText('Kein Finanzamt gefunden.') + '</p>';
 
     panel.querySelectorAll('[data-bufo]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -335,7 +335,7 @@
           renderFinanzamtPanel(response.data);
         })
         .catch((error) => {
-          showFinanzamtMessage(error && error.message ? error.message : 'Finanzamt-Suche fehlgeschlagen.');
+          showFinanzamtMessage(error && error.message ? error.message : dgScriptText('Finanzamt-Suche fehlgeschlagen.'));
         })
         .finally(() => {
           if (btn) {
@@ -550,7 +550,7 @@
         total += value;
       }
     });
-    totalEl.textContent = 'Summe Anteile: ' + total.toLocaleString('de-DE', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' %';
+    totalEl.textContent = dgScriptText('Summe Anteile:') + ' ' + total.toLocaleString('de-DE', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' %';
     totalEl.classList.toggle('dg-owners-share-warning', total > 0 && Math.abs(total - 100) > 0.01);
   }
 
@@ -616,14 +616,14 @@
         if (email && email.value.trim()) {
           parts.push(email.value.trim());
         }
-        text = parts.length > 0 ? parts.join(' · ') : 'Noch nicht ausgefüllt';
+        text = parts.length > 0 ? parts.join(' · ') : dgScriptText('Noch nicht ausgefüllt');
         break;
       }
       case 'owners': {
         const filled = countFilledNames(card, '[data-owner-name]');
         const parts = [];
         if (filled > 0) {
-          parts.push(filled === 1 ? '1 Inhaber' : filled + ' Inhaber');
+          parts.push(filled === 1 ? dgScriptText('1 Inhaber') : filled + ' ' + dgScriptText('Inhaber'));
         }
         let total = 0;
         card.querySelectorAll('[data-owner-share]').forEach((input) => {
@@ -634,12 +634,12 @@
         });
         if (total > 0) {
           parts.push(
-            'Summe ' +
+            dgScriptText('Summe ') +
               total.toLocaleString('de-DE', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) +
               ' %'
           );
         }
-        text = parts.length > 0 ? parts.join(' · ') : 'Keine Inhaber';
+        text = parts.length > 0 ? parts.join(' · ') : dgScriptText('Keine Inhaber');
         break;
       }
       case 'addresses': {
@@ -657,31 +657,31 @@
         text =
           filled > 0
             ? filled === 1
-              ? '1 Standort'
-              : filled + ' Standorte'
-            : 'Keine Standorte';
+              ? dgScriptText('1 Standort')
+              : filled + ' ' + dgScriptText('Standorte')
+            : dgScriptText('Keine Standorte');
         break;
       }
       case 'tax': {
         const parts = [];
         const est = card.querySelector('#dg-tax-number-est, [data-tax-est]');
         if (est && est.value.trim()) {
-          parts.push('ESt: ' + est.value.trim());
+          parts.push(dgScriptText('ESt: ') + est.value.trim());
         }
         const faCount = countFilledNames(card, '#dg-finanzaemter-repeater input[name*="[name]"]');
         if (faCount > 0) {
-          parts.push(faCount === 1 ? '1 Finanzamt' : faCount + ' Finanzämter');
+          parts.push(faCount === 1 ? dgScriptText('1 Finanzamt') : faCount + ' ' + dgScriptText('Finanzämter'));
         }
-        text = parts.length > 0 ? parts.join(' · ') : 'Noch keine Steuerdaten';
+        text = parts.length > 0 ? parts.join(' · ') : dgScriptText('Noch keine Steuerdaten');
         break;
       }
       case 'uv': {
         const select = card.querySelector('#dg-uv-carrier');
         if (select && select.value) {
           const option = select.options[select.selectedIndex];
-          text = option ? option.textContent.trim() : 'Nicht zugeordnet';
+          text = option ? option.textContent.trim() : dgScriptText('Nicht zugeordnet');
         } else {
-          text = 'Nicht zugeordnet';
+          text = dgScriptText('Nicht zugeordnet');
         }
         break;
       }
@@ -693,9 +693,9 @@
           parts.push(name.value.trim());
         }
         if (bn && bn.value.trim()) {
-          parts.push('BN ' + bn.value.trim());
+          parts.push(dgScriptText('BN ') + bn.value.trim());
         }
-        text = parts.length > 0 ? parts.join(' · ') : 'Noch nicht ausgefüllt';
+        text = parts.length > 0 ? parts.join(' · ') : dgScriptText('Noch nicht ausgefüllt');
         break;
       }
       case 'institutions': {
@@ -703,9 +703,9 @@
         text =
           filled > 0
             ? filled === 1
-              ? '1 Eintrag'
-              : filled + ' Einträge'
-            : 'Keine Kammern hinterlegt';
+              ? dgScriptText('1 Eintrag')
+              : filled + ' ' + dgScriptText('Einträge')
+            : dgScriptText('Keine Kammern hinterlegt');
         break;
       }
       case 'professional_chambers': {
@@ -713,9 +713,9 @@
         text =
           filled > 0
             ? filled === 1
-              ? '1 Kammer'
-              : filled + ' Kammern'
-            : 'Keine Kammern';
+              ? dgScriptText('1 Kammer')
+              : filled + ' ' + dgScriptText('Kammern')
+            : dgScriptText('Keine Kammern');
         break;
       }
       case 'trade_associations': {
@@ -723,9 +723,9 @@
         text =
           filled > 0
             ? filled === 1
-              ? '1 Verband'
-              : filled + ' Verbände'
-            : 'Keine Verbände';
+              ? dgScriptText('1 Verband')
+              : filled + ' ' + dgScriptText('Verbände')
+            : dgScriptText('Keine Verbände');
         break;
       }
       case 'memberships': {
@@ -733,9 +733,9 @@
         text =
           filled > 0
             ? filled === 1
-              ? '1 Mitgliedschaft'
-              : filled + ' Mitgliedschaften'
-            : 'Keine Mitgliedschaften';
+              ? dgScriptText('1 Mitgliedschaft')
+              : filled + ' ' + dgScriptText('Mitgliedschaften')
+            : dgScriptText('Keine Mitgliedschaften');
         break;
       }
       case 'bank': {
@@ -753,9 +753,9 @@
         text =
           filled > 0
             ? filled === 1
-              ? '1 Konto'
-              : filled + ' Konten'
-            : 'Keine Bankverbindung';
+              ? dgScriptText('1 Konto')
+              : filled + ' ' + dgScriptText('Konten')
+            : dgScriptText('Keine Bankverbindung');
         break;
       }
       default:

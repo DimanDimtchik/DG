@@ -57,7 +57,7 @@
     html += '</header>';
 
     if (data.reservation) {
-      html += '<section class="dg-audit-block"><h3 class="dg-subsection-title">Reservierung / Modus</h3><p>';
+      html += '<section class="dg-audit-block"><h3 class="dg-subsection-title">' + dgScriptText('Reservierung / Modus') + '</h3><p>';
       html += esc(data.reservation.label || '');
       if (data.reservation.article_number) {
         html += '<br>' + esc(data.reservation.article_number) + ' — ' + esc(data.reservation.title || '');
@@ -69,7 +69,7 @@
     }
 
     if (data.property_hints && data.property_hints.has_data) {
-      html += '<section class="dg-audit-block"><h3 class="dg-subsection-title">Lagerhinweise (Merkmale)</h3>';
+      html += '<section class="dg-audit-block"><h3 class="dg-subsection-title">' + dgScriptText('Lagerhinweise (Merkmale)') + '</h3>';
       if (data.property_hints.warnings && data.property_hints.warnings.length) {
         data.property_hints.warnings.forEach(function (warn) {
           html += '<p class="dg-field-hint dg-field-hint--warn">' + esc(warn) + '</p>';
@@ -83,12 +83,12 @@
         html += '</ul>';
       }
       if (data.property_hints.label_hint) {
-        html += '<p class="dg-muted">Etikett-Hinweis: ' + esc(data.property_hints.label_hint) + '</p>';
+        html += '<p class="dg-muted">' + dgScriptText('Etikett-Hinweis:') + ' ' + esc(data.property_hints.label_hint) + '</p>';
       }
       html += '</section>';
     }
 
-    html += renderList('Aktuelle Belegung', data.occupancy, function (item) {
+    html += renderList(dgScriptText('Aktuelle Belegung'), data.occupancy, function (item) {
       var line = esc(item.article_number) + ' — ' + esc(item.title) + ': ' + fmtQty(item.quantity) + ' ' + esc(item.unit);
       if (item.property_hint) {
         line += '<br><span class="dg-field-hint' + (item.is_hazardous ? ' dg-field-hint--warn' : '') + '">' + esc(item.property_hint) + '</span>';
@@ -96,12 +96,12 @@
       return line;
     });
 
-    html += renderList('Kartons auf Platz', data.packages, function (item) {
+    html += renderList(dgScriptText('Kartons auf Platz'), data.packages, function (item) {
       return esc(item.barcode) + ' · ' + esc(item.article_number) + ' — ' + esc(item.title) + ': ' + fmtQty(item.quantity) + ' ' + esc(item.unit);
     });
 
-    html += renderList('Artikel-Stammplatz', data.article_links, function (item) {
-      var line = esc(item.article_number) + ' — ' + esc(item.title) + ' (Bestand ' + fmtQty(item.stock_qty) + ' ' + esc(item.unit) + ')';
+    html += renderList(dgScriptText('Artikel-Stammplatz'), data.article_links, function (item) {
+      var line = esc(item.article_number) + ' — ' + esc(item.title) + dgScriptText(' (Bestand ') + fmtQty(item.stock_qty) + ' ' + esc(item.unit) + ')';
       if (item.property_hint) {
         line += '<br><span class="dg-field-hint' + (item.is_hazardous ? ' dg-field-hint--warn' : '') + '">' + esc(item.property_hint) + '</span>';
       }
@@ -109,7 +109,7 @@
     });
 
     if (data.lots && data.lots.length) {
-      html += '<section class="dg-audit-block"><h3 class="dg-subsection-title">Chargen / Serien</h3><div class="dg-table-wrap"><table class="dg-table dg-table--compact"><thead><tr><th>Art</th><th>Nummer</th><th>MHD</th><th>Bestand</th></tr></thead><tbody>';
+      html += '<section class="dg-audit-block"><h3 class="dg-subsection-title">' + dgScriptText('Chargen / Serien') + '</h3><div class="dg-table-wrap"><table class="dg-table dg-table--compact"><thead><tr><th>' + dgScriptText('Art') + '</th><th>' + dgScriptText('Nummer') + '</th><th>' + dgScriptText('MHD') + '</th><th>' + dgScriptText('Bestand') + '</th></tr></thead><tbody>';
       data.lots.forEach(function (lot) {
         html += '<tr><td>' + esc(lot.kind_label || lot.lot_kind || '') + '</td><td>' + esc(lot.lot_code || '') +
           '</td><td>' + esc(lot.expiry_date || '—') + '</td><td>' + fmtQty(lot.qty) + '</td></tr>';
@@ -118,18 +118,18 @@
     }
 
     if (data.places_overview && data.places_overview.length) {
-      html += '<section class="dg-audit-block"><h3 class="dg-subsection-title">Stellplätze</h3><div class="dg-table-wrap"><table class="dg-table dg-table--compact"><thead><tr><th>Code</th><th>Art</th><th>Modus</th><th>Status</th></tr></thead><tbody>';
+      html += '<section class="dg-audit-block"><h3 class="dg-subsection-title">' + dgScriptText('Stellplätze') + '</h3><div class="dg-table-wrap"><table class="dg-table dg-table--compact"><thead><tr><th>' + dgScriptText('Code') + '</th><th>' + dgScriptText('Art') + '</th><th>' + dgScriptText('Modus') + '</th><th>' + dgScriptText('Status') + '</th></tr></thead><tbody>';
       data.places_overview.forEach(function (place) {
-        html += '<tr><td>' + esc(place.position_code) + '</td><td>' + esc(place.kind_label) + '</td><td>' + esc(place.mode_label) + '</td><td>' + (place.is_occupied ? 'belegt' : 'frei') + '</td></tr>';
+        html += '<tr><td>' + esc(place.position_code) + '</td><td>' + esc(place.kind_label) + '</td><td>' + esc(place.mode_label) + '</td><td>' + (place.is_occupied ? dgScriptText('belegt') : dgScriptText('frei')) + '</td></tr>';
       });
       html += '</tbody></table></div></section>';
     }
 
     if (data.movements && data.movements.length) {
-      html += '<section class="dg-audit-block"><h3 class="dg-subsection-title">Letzte Bewegungen</h3><div class="dg-table-wrap"><table class="dg-table dg-table--compact"><thead><tr><th>Datum</th><th>Artikel</th><th>Charge</th><th>Menge</th><th>Art</th><th>Notiz</th></tr></thead><tbody>';
+      html += '<section class="dg-audit-block"><h3 class="dg-subsection-title">' + dgScriptText('Letzte Bewegungen') + '</h3><div class="dg-table-wrap"><table class="dg-table dg-table--compact"><thead><tr><th>' + dgScriptText('Datum') + '</th><th>' + dgScriptText('Artikel') + '</th><th>' + dgScriptText('Charge') + '</th><th>' + dgScriptText('Menge') + '</th><th>' + dgScriptText('Art') + '</th><th>' + dgScriptText('Notiz') + '</th></tr></thead><tbody>';
       data.movements.forEach(function (mov) {
         var lotCell = mov.lot_code
-          ? (esc(mov.lot_code) + (mov.lot_expiry_date ? ' · MHD ' + esc(mov.lot_expiry_date) : ''))
+          ? (esc(mov.lot_code) + (mov.lot_expiry_date ? ' ' + dgScriptText('· MHD') + ' ' + esc(mov.lot_expiry_date) : ''))
           : '—';
         html += '<tr><td>' + esc(mov.movement_date) + '</td><td>' + esc(mov.article_number) + ' — ' + esc(mov.title) +
           '</td><td>' + lotCell + '</td><td>' + fmtQty(mov.quantity) + ' ' + esc(mov.unit) + '</td><td>' + esc(mov.reason) +
@@ -144,7 +144,7 @@
   }
 
   function fetchAudit(url) {
-    showMessage('Prüfe Platz …', 'info');
+    showMessage(dgScriptText('Prüfe Platz …'), 'info');
     return fetch(url, {
       credentials: 'same-origin',
       headers: { Accept: 'application/json' },
@@ -156,21 +156,21 @@
       })
       .then(function (result) {
         if (!result.ok || !result.body.success) {
-          showMessage((result.body && result.body.message) || 'Nicht gefunden.', 'error');
+          showMessage((result.body && result.body.message) || dgScriptText('Nicht gefunden.'), 'error');
           return;
         }
         showMessage('', '');
         renderAudit(result.body.data || {});
       })
       .catch(function () {
-        showMessage('Netzwerkfehler beim Platz-Check.', 'error');
+        showMessage(dgScriptText('Netzwerkfehler beim Platz-Check.'), 'error');
       });
   }
 
   function runAudit(code) {
     code = (code || '').trim();
     if (code === '') {
-      showMessage('Bitte Strichcode eingeben oder scannen.', 'warning');
+      showMessage(dgScriptText('Bitte Strichcode eingeben oder scannen.'), 'warning');
       return;
     }
     fetchAudit(scanApiUrl + '?action=audit&code=' + encodeURIComponent(code));
@@ -178,7 +178,7 @@
 
   function runManualAudit(level, entityId) {
     if (!level || !entityId) {
-      showMessage('Bitte Ebene und Eintrag auswählen.', 'warning');
+      showMessage(dgScriptText('Bitte Ebene und Eintrag auswählen.'), 'warning');
       return;
     }
     fetchAudit(scanApiUrl + '?action=audit&level=' + encodeURIComponent(level) + '&entity_id=' + encodeURIComponent(String(entityId)));
@@ -307,7 +307,7 @@
       return;
     }
     var locationId = locationSelect.value;
-    rebuildSelect(hallSelect, hallOptions, '— wählen —', function (opt) {
+    rebuildSelect(hallSelect, hallOptions, dgScriptText('— wählen —'), function (opt) {
       return !locationId || opt.locationId === locationId;
     }, hallSelect.value);
     filterShelves();
@@ -319,7 +319,7 @@
     }
     var locationId = locationSelect ? locationSelect.value : '';
     var hallId = hallSelect ? hallSelect.value : '';
-    rebuildSelect(shelfSelect, shelfOptions, '— wählen —', function (opt) {
+    rebuildSelect(shelfSelect, shelfOptions, dgScriptText('— wählen —'), function (opt) {
       if (locationId && opt.locationId !== locationId) {
         return false;
       }
@@ -338,7 +338,7 @@
     var locationId = locationSelect ? locationSelect.value : '';
     var hallId = hallSelect ? hallSelect.value : '';
     var shelfId = shelfSelect ? shelfSelect.value : '';
-    rebuildSelect(placeSelect, placeOptions, '— wählen —', function (opt) {
+    rebuildSelect(placeSelect, placeOptions, dgScriptText('— wählen —'), function (opt) {
       if (locationId && opt.locationId !== locationId) {
         return false;
       }

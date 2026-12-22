@@ -110,7 +110,7 @@
         other.classList.remove('is-active');
       });
       button.classList.add('is-active');
-      showNotice('Vorlage angewendet. Bitte auf „Software Design speichern“ klicken, um die Änderung zu übernehmen.');
+      showNotice(dgScriptText('Vorlage angewendet. Bitte auf „Software Design speichern“ klicken, um die Änderung zu übernehmen.'));
     });
   });
 

@@ -19,20 +19,20 @@
   var pendingInsert = null;
   var slugTouched = Boolean(slugInput && slugInput.value);
   var typeLabels = {
-    heading: 'Überschrift',
-    text: 'Text',
-    list: 'Liste',
-    image: 'Bild',
-    button: 'Button',
-    spacer: 'Abstand',
-    video: 'Video',
-    divider: 'Trennlinie',
+    heading: dgScriptText('Überschrift'),
+    text: dgScriptText('Text'),
+    list: dgScriptText('Liste'),
+    image: dgScriptText('Bild'),
+    button: dgScriptText('Button'),
+    spacer: dgScriptText('Abstand'),
+    video: dgScriptText('Video'),
+    divider: dgScriptText('Trennlinie'),
     html: 'HTML',
-    contact: 'Kontakt (wird zu Formular)',
-    form: 'Formular',
-    gallery: 'Galerie',
-    online_booking: 'Online-Terminbuchung',
-    price_list: 'Preisliste (live)',
+    contact: dgScriptText('Kontakt (wird zu Formular)'),
+    form: dgScriptText('Formular'),
+    gallery: dgScriptText('Galerie'),
+    online_booking: dgScriptText('Online-Terminbuchung'),
+    price_list: dgScriptText('Preisliste (live)'),
   };
   // Contact / system blocks not in generic insert menu.
   var blockTypes = Object.keys(typeLabels).filter(function (t) {
@@ -248,7 +248,7 @@
       return normalizeHeadingLevel(h.level) === 'h1';
     }).length;
     if (level === 'h1' && h1Count > 1) {
-      hints.push('Mehrere H1 auf dieser Seite — Suchmaschinen erwarten meist nur eine.');
+      hints.push(dgScriptText('Mehrere H1 auf dieser Seite — Suchmaschinen erwarten meist nur eine.'));
     }
     var prev = null;
     for (var i = 0; i < headings.length; i++) {
@@ -261,10 +261,10 @@
       var prevN = headingLevelNumber(prev.level);
       var curN = headingLevelNumber(level);
       if (curN > prevN + 1) {
-        hints.push('Stufe übersprungen (nach H' + prevN + ' kommt meist H' + (prevN + 1) + ').');
+        hints.push(dgScriptTpl('Stufe übersprungen (nach H{prev} kommt meist H{next}).', { prev: prevN, next: prevN + 1 }));
       }
     } else if (level !== 'h1' && h1Count === 0) {
-      hints.push('Erste Überschrift ist oft H1 (Seitentitel).');
+      hints.push(dgScriptText('Erste Überschrift ist oft H1 (Seitentitel).'));
     }
     return hints;
   }
@@ -384,34 +384,34 @@
     var bgRepeat = getPageStyleValue(layout, target, 'backgroundRepeat');
     var html = '<div class="dg-website-page-style" data-page-style-panel="' + escapeHtml(target) + '">';
     html += '<h3 class="dg-subsection-title">' + escapeHtml(title) + '</h3>';
-    html += '<label class="dg-field"><span>Hintergrund</span>' +
+    html += '<label class="dg-field"><span>' + dgScriptText('Hintergrund') + '</span>' +
       '<input type="color" data-page-style-target="' + escapeHtml(target) + '" data-page-style-key="background" value="' +
       escapeHtml(bg || '#ffffff') + '"></label>';
-    html += '<label class="dg-field"><span>Hintergrund (Hex / RGBA)</span>' +
+    html += '<label class="dg-field"><span>' + dgScriptText('Hintergrund (Hex / RGBA)') + '</span>' +
       '<input data-page-style-target="' + escapeHtml(target) + '" data-page-style-key="background" value="' +
-      escapeHtml(bg) + '" placeholder="#fff oder rgba(255,255,255,0.8)">' +
-      '<small class="dg-field-hint">Hex oder rgba — benannte Farben werden verworfen</small></label>';
-    html += '<p class="dg-field-hint" style="margin-top:8px;font-weight:600;">Hintergrundbild</p>';
-    html += '<label class="dg-field"><span>Bild-URL</span>' +
+      escapeHtml(bg) + '" placeholder="' + dgScriptText('#fff oder rgba(255,255,255,0.8)') + '">' +
+      '<small class="dg-field-hint">' + dgScriptText('Hex oder rgba — benannte Farben werden verworfen') + '</small></label>';
+    html += '<p class="dg-field-hint" style="margin-top:8px;font-weight:600;">' + dgScriptText('Hintergrundbild') + '</p>';
+    html += '<label class="dg-field"><span>' + dgScriptText('Bild-URL') + '</span>' +
       '<input data-page-style-target="' + escapeHtml(target) + '" data-page-style-key="backgroundImage" value="' +
-      escapeHtml(bgImage) + '" placeholder="/media/… oder https://…">' +
-      '<small class="dg-field-hint">Nur /media/…, /app/media… oder http(s)-URL</small></label>';
+      escapeHtml(bgImage) + '" placeholder="' + dgScriptText('/media/… oder https://…') + '">' +
+      '<small class="dg-field-hint">' + dgScriptText('Nur /media/…, /app/media… oder http(s)-URL') + '</small></label>';
     html += '<div class="dg-website-image-tools" style="margin-bottom:10px;">' +
-      '<button type="button" class="dg-button" data-media-pick="page_style.' + escapeHtml(target) + '.backgroundImage">Aus Mediathek</button>' +
-      '<button type="button" class="dg-button" data-page-style-clear-bg="' + escapeHtml(target) + '" style="margin-left:6px;">Bild entfernen</button>' +
+      '<button type="button" class="dg-button" data-media-pick="page_style.' + escapeHtml(target) + '.backgroundImage">' + dgScriptText('Aus Mediathek') + '</button>' +
+      '<button type="button" class="dg-button" data-page-style-clear-bg="' + escapeHtml(target) + '" style="margin-left:6px;">' + dgScriptText('Bild entfernen') + '</button>' +
       '</div>';
-    html += '<label class="dg-field"><span>Größe</span><select data-page-style-target="' + escapeHtml(target) + '" data-page-style-key="backgroundSize">' +
-      '<option value=""' + (bgSize === '' ? ' selected' : '') + '>— Standard —</option>' +
-      '<option value="cover"' + (bgSize === 'cover' ? ' selected' : '') + '>cover (ausfüllen)</option>' +
-      '<option value="contain"' + (bgSize === 'contain' ? ' selected' : '') + '>contain (einpassen)</option>' +
+    html += '<label class="dg-field"><span>' + dgScriptText('Größe') + '</span><select data-page-style-target="' + escapeHtml(target) + '" data-page-style-key="backgroundSize">' +
+      '<option value=""' + (bgSize === '' ? ' selected' : '') + '>' + dgScriptText('— Standard —') + '</option>' +
+      '<option value="cover"' + (bgSize === 'cover' ? ' selected' : '') + '>' + dgScriptText('cover (ausfüllen)') + '</option>' +
+      '<option value="contain"' + (bgSize === 'contain' ? ' selected' : '') + '>' + dgScriptText('contain (einpassen)') + '</option>' +
       '<option value="auto"' + (bgSize === 'auto' ? ' selected' : '') + '>auto</option>' +
       '</select></label>';
-    html += '<label class="dg-field"><span>Größe (frei)</span>' +
+    html += '<label class="dg-field"><span>' + dgScriptText('Größe (frei)') + '</span>' +
       '<input data-page-style-target="' + escapeHtml(target) + '" data-page-style-key="backgroundSize" value="' +
-      escapeHtml(bgSize) + '" placeholder="cover oder 100% 50%">' +
-      '<small class="dg-field-hint">cover / contain / auto oder 1–2 Längen</small></label>';
-    html += '<label class="dg-field"><span>Position</span><select data-page-style-target="' + escapeHtml(target) + '" data-page-style-key="backgroundPosition">' +
-      '<option value=""' + (bgPos === '' ? ' selected' : '') + '>— Standard —</option>' +
+      escapeHtml(bgSize) + '" placeholder="' + dgScriptText('cover oder 100% 50%') + '">' +
+      '<small class="dg-field-hint">' + dgScriptText('cover / contain / auto oder 1–2 Längen') + '</small></label>';
+    html += '<label class="dg-field"><span>' + dgScriptText('Position') + '</span><select data-page-style-target="' + escapeHtml(target) + '" data-page-style-key="backgroundPosition">' +
+      '<option value=""' + (bgPos === '' ? ' selected' : '') + '>' + dgScriptText('— Standard —') + '</option>' +
       '<option value="center"' + (bgPos === 'center' ? ' selected' : '') + '>center</option>' +
       '<option value="top"' + (bgPos === 'top' ? ' selected' : '') + '>top</option>' +
       '<option value="bottom"' + (bgPos === 'bottom' ? ' selected' : '') + '>bottom</option>' +
@@ -421,8 +421,8 @@
       '<option value="left top"' + (bgPos === 'left top' ? ' selected' : '') + '>left top</option>' +
       '<option value="right bottom"' + (bgPos === 'right bottom' ? ' selected' : '') + '>right bottom</option>' +
       '</select></label>';
-    html += '<label class="dg-field"><span>Wiederholen</span><select data-page-style-target="' + escapeHtml(target) + '" data-page-style-key="backgroundRepeat">' +
-      '<option value=""' + (bgRepeat === '' ? ' selected' : '') + '>— Standard —</option>' +
+    html += '<label class="dg-field"><span>' + dgScriptText('Wiederholen') + '</span><select data-page-style-target="' + escapeHtml(target) + '" data-page-style-key="backgroundRepeat">' +
+      '<option value=""' + (bgRepeat === '' ? ' selected' : '') + '>' + dgScriptText('— Standard —') + '</option>' +
       '<option value="no-repeat"' + (bgRepeat === 'no-repeat' ? ' selected' : '') + '>no-repeat</option>' +
       '<option value="repeat"' + (bgRepeat === 'repeat' ? ' selected' : '') + '>repeat</option>' +
       '<option value="repeat-x"' + (bgRepeat === 'repeat-x' ? ' selected' : '') + '>repeat-x</option>' +
@@ -433,9 +433,9 @@
   }
 
   function pageStyleInspectorHtml() {
-    return '<p class="dg-field-hint">Hintergrund für die gesamte Seite (Browserfläche) und den Content-Bereich. Ohne Angabe gilt Website → Design.</p>' +
-      pageStyleBgFieldsHtml('page', 'Seitenhintergrund') +
-      pageStyleBgFieldsHtml('content', 'Content-Hintergrund');
+    return '<p class="dg-field-hint">' + dgScriptText('Hintergrund für die gesamte Seite (Browserfläche) und den Content-Bereich. Ohne Angabe gilt Website → Design.') + '</p>' +
+      pageStyleBgFieldsHtml('page', dgScriptText('Seitenhintergrund')) +
+      pageStyleBgFieldsHtml('content', dgScriptText('Content-Hintergrund'));
   }
 
   function syncPageStyleFieldPeers(target, key, stored) {
@@ -515,18 +515,18 @@
 
   /** Spiegel zu src/Website/WebsiteListMarkers.php */
   var LIST_MARKER_UL_CSS = [
-    ['disc', 'Punkt'],
-    ['circle', 'Kreis'],
-    ['square', 'Quadrat'],
-    ['none', 'Ohne Zeichen'],
+    ['disc', dgScriptText('Punkt')],
+    ['circle', dgScriptText('Kreis')],
+    ['square', dgScriptText('Quadrat')],
+    ['none', dgScriptText('Ohne Zeichen')],
   ];
   var LIST_MARKER_UL_SYMBOLS = [
-    ['symbol:heart', 'Herz ♥'],
-    ['symbol:arrow', 'Pfeil →'],
-    ['symbol:arrow-bold', 'Pfeil fett ➤'],
-    ['symbol:diamond', 'Raute ◆'],
-    ['symbol:check', 'Häkchen ✓'],
-    ['symbol:star', 'Stern ★'],
+    ['symbol:heart', dgScriptText('Herz ♥')],
+    ['symbol:arrow', dgScriptText('Pfeil →')],
+    ['symbol:arrow-bold', dgScriptText('Pfeil fett ➤')],
+    ['symbol:diamond', dgScriptText('Raute ◆')],
+    ['symbol:check', dgScriptText('Häkchen ✓')],
+    ['symbol:star', dgScriptText('Stern ★')],
   ];
   var LIST_MARKER_OL = [
     ['decimal', '1, 2, 3'],
@@ -600,7 +600,7 @@
   function listMarkerSelectHtml(type, marker) {
     var listType = normalizeListType(type);
     var selected = normalizeListMarker(listType, marker);
-    var html = '<label class="dg-field"><span>Auflistungszeichen</span><select name="marker">';
+    var html = '<label class="dg-field"><span>' + dgScriptText('Auflistungszeichen') + '</span><select name="marker">';
     function addOptions(rows) {
       rows.forEach(function (option) {
         html += '<option value="' + escapeHtml(option[0]) + '"' + (option[0] === selected ? ' selected' : '') + '>' + escapeHtml(option[1]) + '</option>';
@@ -609,12 +609,12 @@
     if (listType === 'ol') {
       addOptions(LIST_MARKER_OL);
     } else {
-      html += '<optgroup label="Standard">';
+      html += '<optgroup label="' + dgScriptText('Standard') + '">';
       addOptions(LIST_MARKER_UL_CSS);
-      html += '</optgroup><optgroup label="Symbole">';
+      html += '</optgroup><optgroup label="' + dgScriptText('Symbole') + '">';
       addOptions(LIST_MARKER_UL_SYMBOLS);
-      html += '</optgroup><optgroup label="Medien">';
-      html += '<option value="image"' + (selected === 'image' ? ' selected' : '') + '>Eigenes Bild …</option>';
+      html += '</optgroup><optgroup label="' + dgScriptText('Medien') + '">';
+      html += '<option value="image"' + (selected === 'image' ? ' selected' : '') + '>' + dgScriptText('Eigenes Bild …') + '</option>';
       html += '</optgroup>';
     }
     return html + '</select></label>';
@@ -1037,7 +1037,7 @@
     advancedPopoverEl.hidden = true;
     advancedPopoverEl.setAttribute('role', 'dialog');
     advancedPopoverEl.setAttribute('aria-modal', 'false');
-    advancedPopoverEl.setAttribute('aria-label', 'Erweiterte Einstellungen');
+    advancedPopoverEl.setAttribute('aria-label', dgScriptText('Erweiterte Einstellungen'));
     advancedPopoverEl.setAttribute('aria-hidden', 'true');
     document.body.appendChild(advancedPopoverEl);
 
@@ -1139,9 +1139,9 @@
       }
       if (data.type === 'advanced-preview-result' && status) {
         if (data.found) {
-          status.textContent = 'Nur gewählter Block (echte Website-Styles).';
+          status.textContent = dgScriptText('Nur gewählter Block (echte Website-Styles).');
         } else {
-          status.textContent = 'Block in gespeicherter Vorschau nicht gefunden — Seite speichern.';
+          status.textContent = dgScriptText('Block in gespeicherter Vorschau nicht gefunden — Seite speichern.');
         }
       }
     });
@@ -1192,7 +1192,7 @@
     if (!swatch) return;
     var css = advancedToInlineCss(block && block.advanced);
     swatch.setAttribute('style', css || 'background:#fff;border:1px dashed #ccc;');
-    swatch.textContent = advancedIsActive(block && block.advanced) ? 'Stil' : 'Standard';
+    swatch.textContent = advancedIsActive(block && block.advanced) ? dgScriptText('Stil') : dgScriptText('Standard');
   }
 
   function getAdvancedPreviewUrl() {
@@ -1232,7 +1232,7 @@
     var url = getAdvancedPreviewUrl();
     if (!url) {
       if (status) {
-        status.textContent = 'Keine Vorschau-URL — bitte Slug setzen und Seite speichern.';
+        status.textContent = dgScriptText('Keine Vorschau-URL — bitte Slug setzen und Seite speichern.');
         status.hidden = false;
       }
       return;
@@ -1272,7 +1272,7 @@
       if (frame) frame.hidden = true;
       if (status) {
         status.hidden = false;
-        status.textContent = 'Echte Website-Vorschau erst nach gesetztem Slug und Speichern.';
+        status.textContent = dgScriptText('Echte Website-Vorschau erst nach gesetztem Slug und Speichern.');
       }
       if (openLink) openLink.hidden = true;
       return;
@@ -1287,7 +1287,7 @@
       frame = document.createElement('iframe');
       frame.className = 'dg-website-advanced-popover__frame';
       frame.setAttribute('data-adv-live-frame', '1');
-      frame.setAttribute('title', 'Echte Website-Vorschau');
+      frame.setAttribute('title', dgScriptText('Echte Website-Vorschau'));
       frame.setAttribute('loading', 'lazy');
       wrap.appendChild(frame);
     }
@@ -1295,7 +1295,7 @@
     frame.hidden = false;
     if (status) {
       status.hidden = false;
-      status.textContent = 'Nur gewählter Block — Live-Styles (Texte/neue Blöcke erst nach Speichern).';
+      status.textContent = dgScriptText('Nur gewählter Block — Live-Styles (Texte/neue Blöcke erst nach Speichern).');
     }
 
     var currentSrc = frame.getAttribute('src') || '';
@@ -1328,15 +1328,15 @@
     var adv = block.advanced || {};
     var tab = advancedPopoverTab;
     var tabs = [
-      { id: 'display', label: 'Anzeige' },
-      { id: 'colors', label: 'Farben' },
-      { id: 'border', label: 'Rahmen' },
-      { id: 'attrs', label: 'Attribute' },
+      { id: 'display', label: dgScriptText('Anzeige') },
+      { id: 'colors', label: dgScriptText('Farben') },
+      { id: 'border', label: dgScriptText('Rahmen') },
+      { id: 'attrs', label: dgScriptText('Attribute') },
     ];
     var blockType = block && block.type;
     var showHoverTab = blockType === 'button' || blockType === 'text' || blockType === 'heading';
     if (showHoverTab) {
-      tabs.push({ id: 'hover', label: 'Hover' });
+      tabs.push({ id: 'hover', label: dgScriptText('Hover') });
     }
     if (tab === 'hover' && !showHoverTab) {
       tab = 'display';
@@ -1347,15 +1347,15 @@
       advancedPopoverEl.innerHTML =
         '<div data-adv-shell="1">' +
           '<div class="dg-website-advanced-popover__head">' +
-            '<strong>Erweiterte Einstellungen</strong>' +
-            '<button type="button" class="dg-website-advanced-popover__close" data-adv-close aria-label="Schließen">&times;</button>' +
+            '<strong>' + dgScriptText('Erweiterte Einstellungen') + '</strong>' +
+            '<button type="button" class="dg-website-advanced-popover__close" data-adv-close aria-label="' + dgScriptText('Schließen') + '">&times;</button>' +
           '</div>' +
           '<div class="dg-website-advanced-popover__tabs" role="tablist" data-adv-tabs></div>' +
           '<div class="dg-website-advanced-popover__preview">' +
-            '<div class="dg-website-advanced-popover__swatch" data-adv-swatch>Stil</div>' +
+            '<div class="dg-website-advanced-popover__swatch" data-adv-swatch>' + dgScriptText('Stil') + '</div>' +
             '<div class="dg-website-advanced-popover__live" data-adv-live-wrap>' +
               '<p class="dg-field-hint" data-adv-live-status></p>' +
-              '<a class="dg-website-advanced-popover__open" data-adv-open-preview href="#" target="_blank" rel="noopener">Vorschau in neuem Tab</a>' +
+              '<a class="dg-website-advanced-popover__open" data-adv-open-preview href="#" target="_blank" rel="noopener">' + dgScriptText('Vorschau in neuem Tab') + '</a>' +
             '</div>' +
           '</div>' +
           '<div class="dg-website-advanced-popover__body" data-adv-body></div>' +
@@ -1377,90 +1377,90 @@
     var html = '';
     if (tab === 'display') {
       html += advSelectHtml('display', 'display', getAdvancedValue(adv, 'display', 'display'), {
-        label: 'Display',
+        label: dgScriptText('Display'),
         choices: [
-          { value: '', label: '— Standard —' },
+          { value: '', label: dgScriptText('— Standard —') },
           { value: 'block', label: 'block' },
           { value: 'inline', label: 'inline' },
           { value: 'inline-block', label: 'inline-block' },
           { value: 'flex', label: 'flex' },
-          { value: 'none', label: 'none (verstecken)' },
+          { value: 'none', label: dgScriptText('none (verstecken)') },
         ],
       });
       html += advSelectHtml('display', 'visibility', getAdvancedValue(adv, 'display', 'visibility'), {
-        label: 'Sichtbarkeit',
+        label: dgScriptText('Sichtbarkeit'),
         choices: [
-          { value: '', label: '— Standard —' },
-          { value: 'visible', label: 'sichtbar' },
-          { value: 'hidden', label: 'versteckt' },
+          { value: '', label: dgScriptText('— Standard —') },
+          { value: 'visible', label: dgScriptText('sichtbar') },
+          { value: 'hidden', label: dgScriptText('versteckt') },
         ],
       });
       html += advInputHtml('display', 'opacity', getAdvancedValue(adv, 'display', 'opacity'), {
-        label: 'Deckkraft (0–1)', type: 'number', min: '0', max: '1', step: '0.05', placeholder: '1',
+        label: dgScriptText('Deckkraft (0–1)'), type: 'number', min: '0', max: '1', step: '0.05', placeholder: '1',
       });
       html += advInputHtml('display', 'width', getAdvancedValue(adv, 'display', 'width'), {
-        label: 'Breite', placeholder: 'z. B. 100% oder 320px', hint: 'Einheiten: px, %, rem, em, auto',
+        label: dgScriptText('Breite'), placeholder: dgScriptText('z. B. 100% oder 320px'), hint: dgScriptText('Einheiten: px, %, rem, em, auto'),
       });
       html += advInputHtml('display', 'maxWidth', getAdvancedValue(adv, 'display', 'maxWidth'), {
-        label: 'Max. Breite', placeholder: 'z. B. 720px',
+        label: dgScriptText('Max. Breite'), placeholder: dgScriptText('z. B. 720px'),
       });
       html += advInputHtml('display', 'margin', getAdvancedValue(adv, 'display', 'margin'), {
-        label: 'Außenabstand', placeholder: 'z. B. 16px oder 8px 0',
+        label: dgScriptText('Außenabstand'), placeholder: dgScriptText('z. B. 16px oder 8px 0'),
       });
       html += advInputHtml('display', 'padding', getAdvancedValue(adv, 'display', 'padding'), {
-        label: 'Innenabstand', placeholder: 'z. B. 12px',
+        label: dgScriptText('Innenabstand'), placeholder: dgScriptText('z. B. 12px'),
       });
       html += advSelectHtml('display', 'textAlign', getAdvancedValue(adv, 'display', 'textAlign'), {
-        label: 'Textausrichtung',
+        label: dgScriptText('Textausrichtung'),
         choices: [
-          { value: '', label: '— Standard —' },
-          { value: 'left', label: 'links' },
-          { value: 'center', label: 'zentriert' },
-          { value: 'right', label: 'rechts' },
-          { value: 'justify', label: 'blocksatz' },
+          { value: '', label: dgScriptText('— Standard —') },
+          { value: 'left', label: dgScriptText('links') },
+          { value: 'center', label: dgScriptText('zentriert') },
+          { value: 'right', label: dgScriptText('rechts') },
+          { value: 'justify', label: dgScriptText('blocksatz') },
         ],
       });
     } else if (tab === 'colors') {
       html += advInputHtml('colors', 'color', getAdvancedValue(adv, 'colors', 'color') || '#333333', {
-        label: 'Textfarbe', type: 'color',
+        label: dgScriptText('Textfarbe'), type: 'color',
       });
       html += advInputHtml('colors', 'color', getAdvancedValue(adv, 'colors', 'color'), {
-        label: 'Textfarbe (Hex / RGBA)', placeholder: '#333 oder rgba(0,0,0,0.5)',
-        hint: 'Hex (#rgb, #rrggbb, #rrggbbaa) oder rgba(r,g,b,a)',
+        label: dgScriptText('Textfarbe (Hex / RGBA)'), placeholder: dgScriptText('#333 oder rgba(0,0,0,0.5)'),
+        hint: dgScriptText('Hex (#rgb, #rrggbb, #rrggbbaa) oder rgba(r,g,b,a)'),
       });
       html += advInputHtml('colors', 'background', getAdvancedValue(adv, 'colors', 'background') || '#ffffff', {
-        label: 'Hintergrund', type: 'color',
+        label: dgScriptText('Hintergrund'), type: 'color',
       });
       html += advInputHtml('colors', 'background', getAdvancedValue(adv, 'colors', 'background'), {
-        label: 'Hintergrund (Hex / RGBA)', placeholder: '#fff oder rgba(255,255,255,0.8)',
-        hint: 'Hex oder rgba — benannte Farben (red) werden verworfen',
+        label: dgScriptText('Hintergrund (Hex / RGBA)'), placeholder: dgScriptText('#fff oder rgba(255,255,255,0.8)'),
+        hint: dgScriptText('Hex oder rgba — benannte Farben (red) werden verworfen'),
       });
-      html += '<p class="dg-field-hint" style="margin-top:8px;font-weight:600;">Hintergrundbild</p>';
+      html += '<p class="dg-field-hint" style="margin-top:8px;font-weight:600;">' + dgScriptText('Hintergrundbild') + '</p>';
       html += advInputHtml('colors', 'backgroundImage', getAdvancedValue(adv, 'colors', 'backgroundImage'), {
-        label: 'Bild-URL', placeholder: '/media/… oder https://…',
-        hint: 'Nur /media/…, /app/media… oder http(s)-URL',
+        label: dgScriptText('Bild-URL'), placeholder: dgScriptText('/media/… oder https://…'),
+        hint: dgScriptText('Nur /media/…, /app/media… oder http(s)-URL'),
       });
       html += '<div class="dg-website-image-tools" style="margin-bottom:10px;">' +
-        '<button type="button" class="dg-button" data-media-pick="adv.backgroundImage">Aus Mediathek</button>' +
-        '<button type="button" class="dg-button" data-adv-clear-bg-image style="margin-left:6px;">Bild entfernen</button>' +
+        '<button type="button" class="dg-button" data-media-pick="adv.backgroundImage">' + dgScriptText('Aus Mediathek') + '</button>' +
+        '<button type="button" class="dg-button" data-adv-clear-bg-image style="margin-left:6px;">' + dgScriptText('Bild entfernen') + '</button>' +
         '</div>';
       html += advSelectHtml('colors', 'backgroundSize', getAdvancedValue(adv, 'colors', 'backgroundSize'), {
-        label: 'Größe',
+        label: dgScriptText('Größe'),
         choices: [
-          { value: '', label: '— Standard —' },
-          { value: 'cover', label: 'cover (ausfüllen)' },
-          { value: 'contain', label: 'contain (einpassen)' },
+          { value: '', label: dgScriptText('— Standard —') },
+          { value: 'cover', label: dgScriptText('cover (ausfüllen)') },
+          { value: 'contain', label: dgScriptText('contain (einpassen)') },
           { value: 'auto', label: 'auto' },
         ],
       });
       html += advInputHtml('colors', 'backgroundSize', getAdvancedValue(adv, 'colors', 'backgroundSize'), {
-        label: 'Größe (frei)', placeholder: 'cover oder 100% 50%',
-        hint: 'cover / contain / auto oder 1–2 Längen (px/%)',
+        label: dgScriptText('Größe (frei)'), placeholder: dgScriptText('cover oder 100% 50%'),
+        hint: dgScriptText('cover / contain / auto oder 1–2 Längen (px/%)'),
       });
       html += advSelectHtml('colors', 'backgroundPosition', getAdvancedValue(adv, 'colors', 'backgroundPosition'), {
-        label: 'Position',
+        label: dgScriptText('Position'),
         choices: [
-          { value: '', label: '— Standard —' },
+          { value: '', label: dgScriptText('— Standard —') },
           { value: 'center', label: 'center' },
           { value: 'top', label: 'top' },
           { value: 'bottom', label: 'bottom' },
@@ -1472,9 +1472,9 @@
         ],
       });
       html += advSelectHtml('colors', 'backgroundRepeat', getAdvancedValue(adv, 'colors', 'backgroundRepeat'), {
-        label: 'Wiederholen',
+        label: dgScriptText('Wiederholen'),
         choices: [
-          { value: '', label: '— Standard —' },
+          { value: '', label: dgScriptText('— Standard —') },
           { value: 'no-repeat', label: 'no-repeat' },
           { value: 'repeat', label: 'repeat' },
           { value: 'repeat-x', label: 'repeat-x' },
@@ -1483,118 +1483,118 @@
       });
     } else if (tab === 'border') {
       var borderStyleChoices = [
-        { value: '', label: '— Standard —' },
-        { value: 'none', label: 'ohne' },
-        { value: 'solid', label: 'durchgezogen' },
-        { value: 'dashed', label: 'gestrichelt' },
-        { value: 'dotted', label: 'gepunktet' },
+        { value: '', label: dgScriptText('— Standard —') },
+        { value: 'none', label: dgScriptText('ohne') },
+        { value: 'solid', label: dgScriptText('durchgezogen') },
+        { value: 'dashed', label: dgScriptText('gestrichelt') },
+        { value: 'dotted', label: dgScriptText('gepunktet') },
       ];
-      html += '<p class="dg-field-hint">Alle Seiten (wird ignoriert, wenn Einzel-Seiten gesetzt sind)</p>';
+      html += '<p class="dg-field-hint">' + dgScriptText('Alle Seiten (wird ignoriert, wenn Einzel-Seiten gesetzt sind)') + '</p>';
       html += advInputHtml('border', 'width', getAdvancedValue(adv, 'border', 'width'), {
-        label: 'Stärke alle', placeholder: '1px',
+        label: dgScriptText('Stärke alle'), placeholder: '1px',
       });
       html += advSelectHtml('border', 'style', getAdvancedValue(adv, 'border', 'style'), {
-        label: 'Stil alle', choices: borderStyleChoices,
+        label: dgScriptText('Stil alle'), choices: borderStyleChoices,
       });
       html += advInputHtml('border', 'color', getAdvancedValue(adv, 'border', 'color'), {
-        label: 'Farbe alle (Hex / RGBA)', placeholder: '#ccc oder rgba(0,0,0,0.2)',
+        label: dgScriptText('Farbe alle (Hex / RGBA)'), placeholder: dgScriptText('#ccc oder rgba(0,0,0,0.2)'),
       });
       html += advInputHtml('border', 'radius', getAdvancedValue(adv, 'border', 'radius'), {
-        label: 'Radius alle / Shorthand', placeholder: '8px oder 8px 4px',
-        hint: '1–4 Längen (oben-links → oben-rechts → unten-rechts → unten-links)',
+        label: dgScriptText('Radius alle / Shorthand'), placeholder: dgScriptText('8px oder 8px 4px'),
+        hint: dgScriptText('1–4 Längen (oben-links → oben-rechts → unten-rechts → unten-links)'),
       });
-      html += '<p class="dg-field-hint" style="margin-top:10px;">Radius je Ecke (überschreibt „Radius alle“, wenn gesetzt)</p>';
+      html += '<p class="dg-field-hint" style="margin-top:10px;">' + dgScriptText('Radius je Ecke (überschreibt „Radius alle“, wenn gesetzt)') + '</p>';
       html += advInputHtml('border', 'radiusTL', getAdvancedValue(adv, 'border', 'radiusTL'), {
-        label: 'Radius oben links', placeholder: '8px',
+        label: dgScriptText('Radius oben links'), placeholder: '8px',
       });
       html += advInputHtml('border', 'radiusTR', getAdvancedValue(adv, 'border', 'radiusTR'), {
-        label: 'Radius oben rechts', placeholder: '8px',
+        label: dgScriptText('Radius oben rechts'), placeholder: '8px',
       });
       html += advInputHtml('border', 'radiusBR', getAdvancedValue(adv, 'border', 'radiusBR'), {
-        label: 'Radius unten rechts', placeholder: '8px',
+        label: dgScriptText('Radius unten rechts'), placeholder: '8px',
       });
       html += advInputHtml('border', 'radiusBL', getAdvancedValue(adv, 'border', 'radiusBL'), {
-        label: 'Radius unten links', placeholder: '8px',
+        label: dgScriptText('Radius unten links'), placeholder: '8px',
       });
       [
-        { side: 'top', label: 'Oben' },
-        { side: 'right', label: 'Rechts' },
-        { side: 'bottom', label: 'Unten' },
-        { side: 'left', label: 'Links' },
+        { side: 'top', label: dgScriptText('Oben') },
+        { side: 'right', label: dgScriptText('Rechts') },
+        { side: 'bottom', label: dgScriptText('Unten') },
+        { side: 'left', label: dgScriptText('Links') },
       ].forEach(function (sideDef) {
-        html += '<p class="dg-field-hint" style="margin-top:10px;font-weight:600;">Seite ' + escapeHtml(sideDef.label) + '</p>';
+        html += '<p class="dg-field-hint" style="margin-top:10px;font-weight:600;">' + dgScriptText('Seite ') + escapeHtml(sideDef.label) + '</p>';
         html += advInputHtml('border', sideDef.side + 'Width', getAdvancedValue(adv, 'border', sideDef.side + 'Width'), {
-          label: 'Stärke ' + sideDef.label, placeholder: '1px',
+          label: dgScriptText('Stärke') + ' ' + sideDef.label, placeholder: '1px',
         });
         html += advSelectHtml('border', sideDef.side + 'Style', getAdvancedValue(adv, 'border', sideDef.side + 'Style'), {
-          label: 'Stil ' + sideDef.label, choices: borderStyleChoices,
+          label: dgScriptText('Stil') + ' ' + sideDef.label, choices: borderStyleChoices,
         });
         html += advInputHtml('border', sideDef.side + 'Color', getAdvancedValue(adv, 'border', sideDef.side + 'Color'), {
-          label: 'Farbe ' + sideDef.label, placeholder: '#ccc oder rgba(…)',
+          label: dgScriptText('Farbe') + ' ' + sideDef.label, placeholder: dgScriptText('#ccc oder rgba(…)'),
         });
       });
     } else if (tab === 'hover') {
       var decoChoices = [
-        { value: '', label: '— Standard —' },
-        { value: 'none', label: 'keine' },
-        { value: 'underline', label: 'unterstrichen' },
-        { value: 'line-through', label: 'durchgestrichen' },
-        { value: 'overline', label: 'überstrichen' },
+        { value: '', label: dgScriptText('— Standard —') },
+        { value: 'none', label: dgScriptText('keine') },
+        { value: 'underline', label: dgScriptText('unterstrichen') },
+        { value: 'line-through', label: dgScriptText('durchgestrichen') },
+        { value: 'overline', label: dgScriptText('überstrichen') },
       ];
-      html += '<p class="dg-field-hint">Wirkt auf Buttons und Links im Block (nicht auf den ganzen Wrapper).</p>';
-      html += '<p class="dg-field-hint" style="margin-top:8px;font-weight:600;">Hover</p>';
+      html += '<p class="dg-field-hint">' + dgScriptText('Wirkt auf Buttons und Links im Block (nicht auf den ganzen Wrapper).') + '</p>';
+      html += '<p class="dg-field-hint" style="margin-top:8px;font-weight:600;">' + dgScriptText('Hover') + '</p>';
       html += advInputHtml('hover', 'color', getAdvancedValue(adv, 'hover', 'color') || '#0066cc', {
-        label: 'Textfarbe', type: 'color',
+        label: dgScriptText('Textfarbe'), type: 'color',
       });
       html += advInputHtml('hover', 'color', getAdvancedValue(adv, 'hover', 'color'), {
-        label: 'Textfarbe (Hex / RGBA)', placeholder: '#06c oder rgba(…)',
+        label: dgScriptText('Textfarbe (Hex / RGBA)'), placeholder: dgScriptText('#06c oder rgba(…)'),
       });
       html += advInputHtml('hover', 'background', getAdvancedValue(adv, 'hover', 'background') || '#ffffff', {
-        label: 'Hintergrund', type: 'color',
+        label: dgScriptText('Hintergrund'), type: 'color',
       });
       html += advInputHtml('hover', 'background', getAdvancedValue(adv, 'hover', 'background'), {
-        label: 'Hintergrund (Hex / RGBA)', placeholder: '#fff oder rgba(…)',
+        label: dgScriptText('Hintergrund (Hex / RGBA)'), placeholder: dgScriptText('#fff oder rgba(…)'),
       });
       html += advInputHtml('hover', 'borderColor', getAdvancedValue(adv, 'hover', 'borderColor'), {
-        label: 'Rahmenfarbe', placeholder: '#ccc oder rgba(…)',
+        label: dgScriptText('Rahmenfarbe'), placeholder: dgScriptText('#ccc oder rgba(…)'),
       });
       html += advSelectHtml('hover', 'textDecoration', getAdvancedValue(adv, 'hover', 'textDecoration'), {
-        label: 'Textverzierung', choices: decoChoices,
+        label: dgScriptText('Textverzierung'), choices: decoChoices,
       });
       html += advInputHtml('hover', 'opacity', getAdvancedValue(adv, 'hover', 'opacity'), {
-        label: 'Deckkraft (0–1)', type: 'number', min: '0', max: '1', step: '0.05', placeholder: '1',
+        label: dgScriptText('Deckkraft (0–1)'), type: 'number', min: '0', max: '1', step: '0.05', placeholder: '1',
       });
-      html += '<p class="dg-field-hint" style="margin-top:12px;font-weight:600;">Visited (besuchter Link)</p>';
+      html += '<p class="dg-field-hint" style="margin-top:12px;font-weight:600;">' + dgScriptText('Visited (besuchter Link)') + '</p>';
       html += advInputHtml('visited', 'color', getAdvancedValue(adv, 'visited', 'color') || '#551a8b', {
-        label: 'Textfarbe', type: 'color',
+        label: dgScriptText('Textfarbe'), type: 'color',
       });
       html += advInputHtml('visited', 'color', getAdvancedValue(adv, 'visited', 'color'), {
-        label: 'Textfarbe (Hex / RGBA)', placeholder: '#551a8b',
+        label: dgScriptText('Textfarbe (Hex / RGBA)'), placeholder: '#551a8b',
       });
       html += advInputHtml('visited', 'background', getAdvancedValue(adv, 'visited', 'background'), {
-        label: 'Hintergrund (Hex / RGBA)', placeholder: '#fff oder rgba(…)',
+        label: dgScriptText('Hintergrund (Hex / RGBA)'), placeholder: dgScriptText('#fff oder rgba(…)'),
       });
       html += advInputHtml('visited', 'borderColor', getAdvancedValue(adv, 'visited', 'borderColor'), {
-        label: 'Rahmenfarbe', placeholder: '#ccc',
+        label: dgScriptText('Rahmenfarbe'), placeholder: '#ccc',
       });
       html += advSelectHtml('visited', 'textDecoration', getAdvancedValue(adv, 'visited', 'textDecoration'), {
-        label: 'Textverzierung', choices: decoChoices,
+        label: dgScriptText('Textverzierung'), choices: decoChoices,
       });
       html += advInputHtml('visited', 'opacity', getAdvancedValue(adv, 'visited', 'opacity'), {
-        label: 'Deckkraft (0–1)', type: 'number', min: '0', max: '1', step: '0.05', placeholder: '1',
+        label: dgScriptText('Deckkraft (0–1)'), type: 'number', min: '0', max: '1', step: '0.05', placeholder: '1',
       });
     } else {
       html += advInputHtml('attrs', 'id', getAdvancedValue(adv, 'attrs', 'id'), {
-        label: 'HTML-ID', placeholder: 'mein-block', hint: 'Buchstabe am Anfang, dann Buchstaben/Zahlen/_/-/:',
+        label: dgScriptText('HTML-ID'), placeholder: 'mein-block', hint: dgScriptText('Buchstabe am Anfang, dann Buchstaben/Zahlen/_/-/:'),
       });
       html += advInputHtml('attrs', 'className', getAdvancedValue(adv, 'attrs', 'className'), {
-        label: 'CSS-Klassen', placeholder: 'mein-block highlight', hint: 'Nur sichere Klassen-Namen, leerzeichengetrennt',
+        label: dgScriptText('CSS-Klassen'), placeholder: 'mein-block highlight', hint: dgScriptText('Nur sichere Klassen-Namen, leerzeichengetrennt'),
       });
       html += advInputHtml('attrs', 'title', getAdvancedValue(adv, 'attrs', 'title'), {
-        label: 'title', placeholder: 'Hinweistext',
+        label: 'title', placeholder: dgScriptText('Hinweistext'),
       });
       html += advInputHtml('attrs', 'ariaLabel', getAdvancedValue(adv, 'attrs', 'ariaLabel'), {
-        label: 'aria-label', placeholder: 'Barrierefreier Name',
+        label: 'aria-label', placeholder: dgScriptText('Barrierefreier Name'),
       });
     }
 
@@ -1625,8 +1625,8 @@
     var active = advancedIsActive(block && block.advanced);
     return '<div class="dg-form-actions dg-website-inspector-actions" style="margin-top:4px;padding-top:8px;">' +
       '<button type="button" class="dg-button" data-open-advanced>' +
-      'Erweiterte Einstellungen' +
-      '<span class="dg-website-advanced-badge" data-adv-badge' + (active ? '' : ' hidden') + '>aktiv</span>' +
+      dgScriptText('Erweiterte Einstellungen') +
+      '<span class="dg-website-advanced-badge" data-adv-badge' + (active ? '' : ' hidden') + '>' + dgScriptText('aktiv') + '</span>' +
       '</button></div>';
   }
 
@@ -1664,7 +1664,7 @@
   }
 
   function plusBtn(side, attrs) {
-    return '<button type="button" class="dg-website-plus dg-website-plus--' + side + '" ' + attrs + ' title="Hier einfügen" aria-label="Hier einfügen">+</button>';
+    return '<button type="button" class="dg-website-plus dg-website-plus--' + side + '" ' + attrs + ' title="' + dgScriptText('Hier einfügen') + '" aria-label="' + dgScriptText('Hier einfügen') + '">+</button>';
   }
 
   function pickerMenuHtml() {
@@ -1703,7 +1703,7 @@
         var headingStyle = headingFontSizeStyle(block);
         html += '<p class="dg-website-block__heading dg-website-block__heading--' + level + '"' +
           (headingStyle ? ' style="' + escapeHtml(headingStyle) + '"' : '') + '>' +
-          (renderInlineMarkupHtml(block.text) || '<span class="dg-field-hint">Überschrift</span>') + '</p>';
+          (renderInlineMarkupHtml(block.text) || '<span class="dg-field-hint">' + dgScriptText('Überschrift') + '</span>') + '</p>';
         break;
       case 'list':
         var listType = normalizeListType(block.list_type);
@@ -1720,19 +1720,19 @@
           });
           html += '</' + listType + '>';
         } else {
-          html += '<div class="dg-website-block__image-placeholder">Liste — Einträge rechts zeilenweise pflegen</div>';
+          html += '<div class="dg-website-block__image-placeholder">' + dgScriptText('Liste — Einträge rechts zeilenweise pflegen') + '</div>';
         }
         break;
       case 'image':
         html += block.src
           ? '<img class="dg-website-block__image" src="' + escapeHtml(block.src) + '" alt="' + escapeHtml(block.alt) + '">'
-          : '<div class="dg-website-block__image-placeholder">Bild — Mediathek, URL oder Upload rechts</div>';
+          : '<div class="dg-website-block__image-placeholder">' + dgScriptText('Bild — Mediathek, URL oder Upload rechts') + '</div>';
         break;
       case 'button':
         var btnPending = !!block.pending || !String(block.url || '').trim() || String(block.url || '') === '#' || String(block.url || '').toLowerCase() === 'pending';
-        html += '<span class="dg-website-block__btn"' + (btnPending ? ' style="opacity:0.45;border-style:dashed;" title="Öffentlich unsichtbar (kein Link)"' : '') + '>'
-          + escapeHtml(block.label || block.text || 'Button')
-          + (btnPending ? ' · versteckt' : '')
+        html += '<span class="dg-website-block__btn"' + (btnPending ? ' style="opacity:0.45;border-style:dashed;" title="' + dgScriptText('Öffentlich unsichtbar (kein Link)') + '"' : '') + '>'
+          + escapeHtml(block.label || block.text || dgScriptText('Button'))
+          + (btnPending ? ' ' + dgScriptText('· versteckt') : '')
           + '</span>';
         break;
       case 'spacer':
@@ -1750,7 +1750,7 @@
           var embed = embedUrl(block.url);
           html += embed
             ? '<div class="dg-website-block__video"><iframe src="' + escapeHtml(embed) + '" frameborder="0" allowfullscreen style="width:100%;aspect-ratio:16/9;border-radius:6px;"></iframe></div>'
-            : '<div class="dg-website-block__image-placeholder">Video — aus Videobibliothek wählen oder URL eintragen</div>';
+            : '<div class="dg-website-block__image-placeholder">' + dgScriptText('Video — aus Videobibliothek wählen oder URL eintragen') + '</div>';
         }
         if ((block.caption || '').trim()) {
           html += '<p class="dg-field-hint" style="margin-top:6px;">' + escapeHtml(block.caption) + '</p>';
@@ -1758,13 +1758,13 @@
         break;
       case 'online_booking':
         html += '<div class="dg-website-block__booking-preview" style="padding:16px;background:#f0f4f8;border:2px dashed #94a3b8;border-radius:8px;text-align:center;">'
-          + '<strong>Online-Terminbuchung</strong><br>'
-          + '<span style="color:#64748b;font-size:0.9em;">Leistung · Termin · Kontakt — live auf der Website</span></div>';
+          + '<strong>' + dgScriptText('Online-Terminbuchung') + '</strong><br>'
+          + '<span style="color:#64748b;font-size:0.9em;">' + dgScriptText('Leistung · Termin · Kontakt — live auf der Website') + '</span></div>';
         break;
       case 'price_list':
         html += '<div class="dg-website-block__booking-preview" style="padding:16px;background:#f0f4f8;border:2px dashed #94a3b8;border-radius:8px;text-align:center;">'
-          + '<strong>Preisliste (live)</strong><br>'
-          + '<span style="color:#64748b;font-size:0.9em;">Artikel &amp; Leistungen aus dem CRM — gruppiert nach Bereich</span></div>';
+          + '<strong>' + dgScriptText('Preisliste (live)') + '</strong><br>'
+          + '<span style="color:#64748b;font-size:0.9em;">' + dgScriptText('Artikel &amp; Leistungen aus dem CRM — gruppiert nach Bereich') + '</span></div>';
         break;
       case 'divider':
         var style = block.style || 'solid';
@@ -1774,15 +1774,15 @@
       case 'html':
         html += block.code
           ? '<div class="dg-website-block__html-preview" style="padding:8px;background:#f8f8f8;border:1px dashed #ccc;border-radius:4px;font-size:0.85em;font-family:monospace;white-space:pre-wrap;">' + escapeHtml(block.code).substring(0, 200) + '</div>'
-          : '<div class="dg-website-block__image-placeholder">HTML — Code rechts eingeben</div>';
+          : '<div class="dg-website-block__image-placeholder">' + dgScriptText('HTML — Code rechts eingeben') + '</div>';
         break;
       case 'contact':
         html += '<div class="dg-website-block__contact-preview" style="padding:12px;background:#f5f5f5;border:1px solid #ddd;border-radius:6px;text-align:center;color:#888;">'
-          + 'Altes Kontaktformular — beim Speichern → Formular' + (block.email ? ' (' + escapeHtml(block.email) + ')' : '') + '</div>';
+          + dgScriptText('Altes Kontaktformular — beim Speichern → Formular') + (block.email ? ' (' + escapeHtml(block.email) + ')' : '') + '</div>';
         break;
       case 'form':
         html += '<div class="dg-website-block__contact-preview" style="padding:12px;background:#f5f5f5;border:1px solid #ddd;border-radius:6px;text-align:center;color:#888;">'
-          + 'Formular' + (block.form_id ? ' #' + escapeHtml(String(block.form_id)) : ' — bitte rechts auswählen') + '</div>';
+          + dgScriptText('Formular') + (block.form_id ? ' #' + escapeHtml(String(block.form_id)) : ' ' + dgScriptText('— bitte rechts auswählen')) + '</div>';
         break;
       case 'gallery':
         var imgs = block.images || [];
@@ -1792,12 +1792,12 @@
             html += '<img src="' + escapeHtml(img.src) + '" alt="' + escapeHtml(img.alt || '') + '" style="width:80px;height:60px;object-fit:cover;border-radius:4px;">';
           });
         } else {
-          html += '<div class="dg-website-block__image-placeholder" style="width:100%;">Galerie — Bilder rechts hinzufügen</div>';
+          html += '<div class="dg-website-block__image-placeholder" style="width:100%;">' + dgScriptText('Galerie — Bilder rechts hinzufügen') + '</div>';
         }
         html += '</div>';
         break;
       default:
-        var textHtml = renderInlineMarkupHtml(block.text) || '<span class="dg-field-hint">Text</span>';
+        var textHtml = renderInlineMarkupHtml(block.text) || '<span class="dg-field-hint">' + dgScriptText('Text') + '</span>';
         if (block.quote) {
           html += '<blockquote class="dg-website-block__quote">' + textHtml + '</blockquote>';
         } else {
@@ -1810,7 +1810,7 @@
   function render(options) {
     var layout = parseLayout();
     if (!layout.rows.length) {
-      canvas.innerHTML = '<div class="dg-website-canvas-empty">Noch keine Zeile. Links unter „Zeile“ eine Spaltenanzahl wählen — oder hier starten.</div>';
+      canvas.innerHTML = '<div class="dg-website-canvas-empty">' + dgScriptText('Noch keine Zeile. Links unter „Zeile“ eine Spaltenanzahl wählen — oder hier starten.') + '</div>';
     } else {
       var ixCss = collectInteractionCss(layout);
       canvas.innerHTML = (ixCss ? '<style data-ws-adv-ix>' + ixCss + '</style>' : '') + layout.rows.map(function (row, rowIndex) {
@@ -1827,7 +1827,7 @@
             var blocks = col.blocks || [];
             var inner = blocks.length
               ? blocks.map(renderBlock).join('')
-              : '<p class="dg-website-col__hint">Leere Spalte — Block links wählen oder + nutzen</p>';
+              : '<p class="dg-website-col__hint">' + dgScriptText('Leere Spalte — Block links wählen oder + nutzen') + '</p>';
             var colHtml = '<div class="dg-website-col' + selectedClass + '" data-col-id="' + escapeHtml(col.id) + '" style="flex:' + (col.width || 12) + '">';
             if (!readOnly && colSelected) {
               colHtml += '<div class="dg-website-plus-wrap dg-website-plus-wrap--col" data-plus-wrap>';
@@ -1862,18 +1862,18 @@
     var hint = builder.querySelector('[data-palette-hint]');
     if (!hint) return;
     if (pendingInsert) {
-      hint.textContent = 'Einfügestelle aktiv — jetzt links einen Blocktyp wählen.';
+      hint.textContent = dgScriptText('Einfügestelle aktiv — jetzt links einen Blocktyp wählen.');
       return;
     }
     if (selected.blockId) {
-      hint.textContent = 'Block markiert: Plus-Zeichen nutzen oder Block links wählen (wird darunter eingefügt).';
+      hint.textContent = dgScriptText('Block markiert: Plus-Zeichen nutzen oder Block links wählen (wird darunter eingefügt).');
       return;
     }
     if (selected.colId) {
-      hint.textContent = 'Spalte markiert: Block links wählen oder Plus in der Mitte.';
+      hint.textContent = dgScriptText('Spalte markiert: Block links wählen oder Plus in der Mitte.');
       return;
     }
-    hint.textContent = 'Spalte oder Block in der Vorschau anklicken, dann Block wählen — oder Plus-Zeichen nutzen.';
+    hint.textContent = dgScriptText('Spalte oder Block in der Vorschau anklicken, dann Block wählen — oder Plus-Zeichen nutzen.');
   }
 
   function fieldHtml(label, name, value, extra) {
@@ -1892,7 +1892,7 @@
   var CHAR_PICKER_GROUPS = [
     {
       id: 'symbols',
-      label: 'HTML-Symbole',
+      label: dgScriptText('HTML-Symbole'),
       chars: [
         '©', '®', '™', '€', '£', '¥', '§', '¶', '†', '‡', '•', '…', '–', '—',
         '′', '″', '°', '±', '×', '÷', '≠', '≤', '≥', '∞', '≈', '√', '∑',
@@ -1901,7 +1901,7 @@
     },
     {
       id: 'entities',
-      label: 'Sonderzeichen',
+      label: dgScriptText('Sonderzeichen'),
       chars: [
         '«', '»', '‹', '›', '„', '“', '”', '‘', '’', '‚', '‛',
         '¡', '¿', '¢', '¤', '¦', '¨', '´', '¸', '¯', '¬',
@@ -1910,7 +1910,7 @@
     },
     {
       id: 'emoji',
-      label: 'Emojis',
+      label: dgScriptText('Emojis'),
       chars: [
         '😀', '😊', '🙂', '😉', '👍', '👋', '🙏', '💪',
         '✅', '❌', '⚠️', '❗', '❓', 'ℹ️', '💡', '📌',
@@ -1923,7 +1923,7 @@
 
   function charPickerToolbarHtml(fieldName) {
     var html = '<div class="dg-website-char-picker" data-char-picker-for="' + escapeHtml(fieldName) + '">' +
-      '<button type="button" class="dg-button dg-website-char-picker__btn" data-char-picker-toggle title="Zeichen einfügen" aria-expanded="false" aria-haspopup="true">Ω</button>' +
+      '<button type="button" class="dg-button dg-website-char-picker__btn" data-char-picker-toggle title="' + dgScriptText('Zeichen einfügen') + '" aria-expanded="false" aria-haspopup="true">Ω</button>' +
       '<div class="dg-website-char-picker__menu" data-char-picker-menu hidden>';
     CHAR_PICKER_GROUPS.forEach(function (group) {
       html += '<div class="dg-website-char-picker__group">' +
@@ -1978,8 +1978,8 @@
 
   function formatToolbarHtml(fieldName) {
     return '<div class="dg-website-format-toolbar" data-format-for="' + escapeHtml(fieldName) + '">' +
-      '<button type="button" class="dg-button dg-website-format-toolbar__btn" data-format-bold title="Fett (**…**)" aria-label="Fett"><strong>B</strong></button>' +
-      '<button type="button" class="dg-button dg-website-format-toolbar__btn" data-format-link title="Link ([Text](URL))" aria-label="Link">Link</button>' +
+      '<button type="button" class="dg-button dg-website-format-toolbar__btn" data-format-bold title="' + dgScriptText('Fett (**…**)') + '" aria-label="' + dgScriptText('Fett') + '"><strong>B</strong></button>' +
+      '<button type="button" class="dg-button dg-website-format-toolbar__btn" data-format-link title="' + dgScriptText('Link ([Text](URL))') + '" aria-label="' + dgScriptText('Link') + '">' + dgScriptText('Link') + '</button>' +
       '</div>';
   }
 
@@ -1990,9 +1990,9 @@
       : fieldHtml(label, name, value, options.extra || '');
     return '<div class="dg-website-char-field">' +
       '<div class="dg-website-char-field__toolbar">' +
-      '<span class="dg-website-char-field__toolbar-label">Format</span>' +
+      '<span class="dg-website-char-field__toolbar-label">' + dgScriptText('Format') + '</span>' +
       formatToolbarHtml(name) +
-      '<span class="dg-website-char-field__toolbar-label">Zeichen</span>' +
+      '<span class="dg-website-char-field__toolbar-label">' + dgScriptText('Zeichen') + '</span>' +
       charPickerToolbarHtml(name) +
       '</div>' +
       field +
@@ -2036,11 +2036,11 @@
     var field = inspector.querySelector('input[name="' + fieldName + '"], textarea[name="' + fieldName + '"]');
     if (!field) return;
     rememberCharPickerSelection(field);
-    var url = window.prompt('Link-URL (https://, mailto: oder /pfad):', 'https://');
+    var url = window.prompt(dgScriptText('Link-URL (https://, mailto: oder /pfad):'), 'https://');
     if (url == null) return;
     url = String(url).trim();
     if (!isSafeContentHref(url)) {
-      window.alert('Nur http(s)://, mailto: oder relative Pfade ab / sind erlaubt.');
+      window.alert(dgScriptText('Nur http(s)://, mailto: oder relative Pfade ab / sind erlaubt.'));
       return;
     }
     var value = String(field.value || '');
@@ -2108,23 +2108,23 @@
 
   function moveButtons() {
     return '<div class="dg-form-actions dg-website-inspector-actions" style="margin-bottom:8px;">' +
-      '<button type="button" class="dg-button" data-move-block="up" title="Nach oben">↑</button>' +
-      '<button type="button" class="dg-button" data-move-block="down" title="Nach unten">↓</button>' +
+      '<button type="button" class="dg-button" data-move-block="up" title="' + dgScriptText('Nach oben') + '">↑</button>' +
+      '<button type="button" class="dg-button" data-move-block="down" title="' + dgScriptText('Nach unten') + '">↓</button>' +
       '</div>';
   }
 
   function imageUploadHtml(name) {
     return '<div class="dg-website-image-tools">' +
-      '<label class="dg-field"><span>Bild hochladen</span>' +
+      '<label class="dg-field"><span>' + dgScriptText('Bild hochladen') + '</span>' +
       '<input type="file" accept="image/*" data-upload-image="' + escapeHtml(name) + '" style="font-size:0.9rem;">' +
       '</label>' +
-      '<button type="button" class="dg-button" data-media-pick="' + escapeHtml(name) + '">Aus Mediathek</button>' +
+      '<button type="button" class="dg-button" data-media-pick="' + escapeHtml(name) + '">' + dgScriptText('Aus Mediathek') + '</button>' +
       '</div>';
   }
 
   function videoPickerHtml(name) {
     return '<div class="dg-website-image-tools">' +
-      '<button type="button" class="dg-button" data-video-pick="' + escapeHtml(name) + '">Aus Videobibliothek</button>' +
+      '<button type="button" class="dg-button" data-video-pick="' + escapeHtml(name) + '">' + dgScriptText('Aus Videobibliothek') + '</button>' +
       '</div>';
   }
 
@@ -2197,20 +2197,20 @@
       '<div class="dg-modal__backdrop" data-media-picker-close></div>' +
       '<div class="dg-modal__dialog dg-website-media-picker__dialog" role="dialog" aria-modal="true" aria-labelledby="dg-website-media-picker-title">' +
         '<header class="dg-modal__head">' +
-          '<h2 id="dg-website-media-picker-title">Mediathek</h2>' +
-          '<button type="button" class="dg-modal__close" data-media-picker-close aria-label="Schließen">&times;</button>' +
+          '<h2 id="dg-website-media-picker-title">' + dgScriptText('Mediathek') + '</h2>' +
+          '<button type="button" class="dg-modal__close" data-media-picker-close aria-label="' + dgScriptText('Schließen') + '">&times;</button>' +
         '</header>' +
         '<div class="dg-website-media-picker__toolbar">' +
-          '<label class="dg-field dg-website-media-picker__search"><span class="dg-visually-hidden">Suchen</span>' +
-            '<input type="search" placeholder="Suchen …" data-media-picker-search>' +
+          '<label class="dg-field dg-website-media-picker__search"><span class="dg-visually-hidden">' + dgScriptText('Suchen') + '</span>' +
+            '<input type="search" placeholder="' + dgScriptText('Suchen …') + '" data-media-picker-search>' +
           '</label>' +
-          '<a class="dg-button" href="/app?page=bilder" target="_blank" rel="noopener">Zur Media-Bibliothek</a>' +
+          '<a class="dg-button" href="/app?page=bilder" target="_blank" rel="noopener">' + dgScriptText('Zur Media-Bibliothek') + '</a>' +
         '</div>' +
         '<div class="dg-website-media-picker__body" data-media-picker-body>' +
-          '<p class="dg-field-hint">Lade Mediathek …</p>' +
+          '<p class="dg-field-hint">' + dgScriptText('Lade Mediathek …') + '</p>' +
         '</div>' +
         '<footer class="dg-modal__foot">' +
-          '<button type="button" class="dg-button" data-media-picker-close>Abbrechen</button>' +
+          '<button type="button" class="dg-button" data-media-picker-close>' + dgScriptText('Abbrechen') + '</button>' +
         '</footer>' +
       '</div>';
     document.body.appendChild(modal);
@@ -2269,13 +2269,13 @@
   function loadMediaPickerItems() {
     var body = document.querySelector('[data-media-picker-body]');
     if (!body) return;
-    body.innerHTML = '<p class="dg-field-hint">Lade Mediathek …</p>';
+    body.innerHTML = '<p class="dg-field-hint">' + dgScriptText('Lade Mediathek …') + '</p>';
 
     var cfg = window.dgWebsiteBuilder || {};
     var url = cfg.mediaListUrl || '/api/media?action=list';
     fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
       .then(function (res) {
-        if (!res.ok) throw new Error('Liste nicht ladbar');
+        if (!res.ok) throw new Error(dgScriptText('Liste nicht ladbar'));
         return res.json();
       })
       .then(function (data) {
@@ -2284,7 +2284,7 @@
         renderMediaPickerItems('');
       })
       .catch(function () {
-        body.innerHTML = '<p class="dg-field-hint">Mediathek konnte nicht geladen werden. Haben Sie Admin-Rechte?</p>';
+        body.innerHTML = '<p class="dg-field-hint">' + dgScriptText('Mediathek konnte nicht geladen werden. Haben Sie Admin-Rechte?') + '</p>';
       });
   }
 
@@ -2300,7 +2300,7 @@
       });
     }
     if (!items.length) {
-      body.innerHTML = '<p class="dg-field-hint">Keine Bilder gefunden. Laden Sie welche unter Media hoch.</p>';
+      body.innerHTML = '<p class="dg-field-hint">' + dgScriptText('Keine Bilder gefunden. Laden Sie welche unter Media hoch.') + '</p>';
       return;
     }
     var html = '<div class="dg-website-media-picker__grid">';
@@ -2337,20 +2337,20 @@
       '<div class="dg-modal__backdrop" data-video-picker-close></div>' +
       '<div class="dg-modal__dialog dg-website-media-picker__dialog" role="dialog" aria-modal="true" aria-labelledby="dg-website-video-picker-title">' +
         '<header class="dg-modal__head">' +
-          '<h2 id="dg-website-video-picker-title">Videobibliothek</h2>' +
-          '<button type="button" class="dg-modal__close" data-video-picker-close aria-label="Schließen">&times;</button>' +
+          '<h2 id="dg-website-video-picker-title">' + dgScriptText('Videobibliothek') + '</h2>' +
+          '<button type="button" class="dg-modal__close" data-video-picker-close aria-label="' + dgScriptText('Schließen') + '">&times;</button>' +
         '</header>' +
         '<div class="dg-website-media-picker__toolbar">' +
-          '<label class="dg-field dg-website-media-picker__search"><span class="dg-visually-hidden">Suchen</span>' +
-            '<input type="search" placeholder="Suchen …" data-video-picker-search>' +
+          '<label class="dg-field dg-website-media-picker__search"><span class="dg-visually-hidden">' + dgScriptText('Suchen') + '</span>' +
+            '<input type="search" placeholder="' + dgScriptText('Suchen …') + '" data-video-picker-search>' +
           '</label>' +
-          '<a class="dg-button" href="/app?page=akademie&view=admin" target="_blank" rel="noopener">Zur Akademie</a>' +
+          '<a class="dg-button" href="/app?page=akademie&view=admin" target="_blank" rel="noopener">' + dgScriptText('Zur Akademie') + '</a>' +
         '</div>' +
         '<div class="dg-website-media-picker__body" data-video-picker-body>' +
-          '<p class="dg-field-hint">Lade Videobibliothek …</p>' +
+          '<p class="dg-field-hint">' + dgScriptText('Lade Videobibliothek …') + '</p>' +
         '</div>' +
         '<footer class="dg-modal__foot">' +
-          '<button type="button" class="dg-button" data-video-picker-close>Abbrechen</button>' +
+          '<button type="button" class="dg-button" data-video-picker-close>' + dgScriptText('Abbrechen') + '</button>' +
         '</footer>' +
       '</div>';
     document.body.appendChild(modal);
@@ -2396,13 +2396,13 @@
   function loadVideoPickerItems() {
     var body = document.querySelector('[data-video-picker-body]');
     if (!body) return;
-    body.innerHTML = '<p class="dg-field-hint">Lade Videobibliothek …</p>';
+    body.innerHTML = '<p class="dg-field-hint">' + dgScriptText('Lade Videobibliothek …') + '</p>';
 
     var cfg = window.dgWebsiteBuilder || {};
     var url = cfg.videoListUrl || '/api/website-videos?action=list';
     fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
       .then(function (res) {
-        if (!res.ok) throw new Error('Liste nicht ladbar');
+        if (!res.ok) throw new Error(dgScriptText('Liste nicht ladbar'));
         return res.json();
       })
       .then(function (data) {
@@ -2410,7 +2410,7 @@
         renderVideoPickerItems('');
       })
       .catch(function () {
-        body.innerHTML = '<p class="dg-field-hint">Videobibliothek konnte nicht geladen werden.</p>';
+        body.innerHTML = '<p class="dg-field-hint">' + dgScriptText('Videobibliothek konnte nicht geladen werden.') + '</p>';
       });
   }
 
@@ -2434,16 +2434,16 @@
       });
     }
     if (!items.length) {
-      body.innerHTML = '<p class="dg-field-hint">Keine Videos gefunden. Akademie-Videos unter Akademie → Admin oder MP4 in der Mediathek.</p>';
+      body.innerHTML = '<p class="dg-field-hint">' + dgScriptText('Keine Videos gefunden. Akademie-Videos unter Akademie → Admin oder MP4 in der Mediathek.') + '</p>';
       return;
     }
     var html = '<div class="dg-website-media-picker__grid dg-website-video-picker__grid">';
     items.forEach(function (item) {
-      var label = item.title || 'Video';
-      var meta = 'Mediathek';
-      if (item.source === 'academy' || item.source === 'academy-missing') meta = 'Akademie';
-      if (item.source === 'kern' || item.source === 'kern-missing') meta = 'Kern-Katalog';
-      if (item.playable === false) meta += ' · Datei fehlt';
+      var label = item.title || dgScriptText('Video');
+      var meta = dgScriptText('Mediathek');
+      if (item.source === 'academy' || item.source === 'academy-missing') meta = dgScriptText('Akademie');
+      if (item.source === 'kern' || item.source === 'kern-missing') meta = dgScriptText('Kern-Katalog');
+      if (item.playable === false) meta += ' ' + dgScriptText('· Datei fehlt');
       var dur = formatVideoDuration(item.duration_sec);
       if (dur) meta += ' · ' + dur;
       html += '<button type="button" class="dg-website-media-picker__item dg-website-video-picker__item" data-video-pick-id="' + escapeHtml(item.id) + '" title="' + escapeHtml(label) + '">' +
@@ -2476,7 +2476,7 @@
     if (selected.blockId) {
       var block = findBlock(layout, selected.blockId);
       if (!block) {
-        inspector.innerHTML = '<p class="dg-field-hint">Block nicht gefunden.</p>';
+        inspector.innerHTML = '<p class="dg-field-hint">' + dgScriptText('Block nicht gefunden.') + '</p>';
         return;
       }
       var html = '<p class="dg-field-hint">' + escapeHtml(typeLabels[block.type] || block.type) + '</p>';
@@ -2484,7 +2484,7 @@
 
       switch (block.type) {
         case 'heading':
-          html += textFieldWithCharPicker('Text', 'text', block.text);
+          html += textFieldWithCharPicker(dgScriptText('Text'), 'text', block.text);
           var curLevel = normalizeHeadingLevel(block.level);
           var prevForSuggest = null;
           flattenBlocks(layout).some(function (b) {
@@ -2493,67 +2493,67 @@
             return false;
           });
           var suggested = suggestHeadingLevel(prevForSuggest, layout, block.id);
-          html += '<label class="dg-field"><span>Überschriften-Ebene</span><select name="level">';
+          html += '<label class="dg-field"><span>' + dgScriptText('Überschriften-Ebene') + '</span><select name="level">';
           HEADING_LEVELS.forEach(function (lv) {
             var label = lv.toUpperCase();
-            if (lv === 'h1') label += ' — Seitentitel';
+            if (lv === 'h1') label += ' ' + dgScriptText('— Seitentitel');
             html += '<option value="' + lv + '"' + (curLevel === lv ? ' selected' : '') + '>' + label + '</option>';
           });
           html += '</select></label>';
           if (suggested !== curLevel) {
-            html += '<p class="dg-field-hint">Vorschlag (Suchmaschinen): <strong>' + suggested.toUpperCase() + '</strong> ' +
+            html += '<p class="dg-field-hint">' + dgScriptText('Vorschlag (Suchmaschinen):') + ' <strong>' + suggested.toUpperCase() + '</strong> ' +
               '<button type="button" class="dg-button dg-button--small" data-apply-heading-suggest="' +
-              escapeHtml(suggested) + '">Übernehmen</button></p>';
+              escapeHtml(suggested) + '">' + dgScriptText('Übernehmen') + '</button></p>';
           } else {
-            html += '<p class="dg-field-hint">Ebene passt zum üblichen Aufbau (eine H1, danach ohne Sprung).</p>';
+            html += '<p class="dg-field-hint">' + dgScriptText('Ebene passt zum üblichen Aufbau (eine H1, danach ohne Sprung).') + '</p>';
           }
           headingSeoHints(layout, block).forEach(function (hint) {
             html += '<p class="dg-field-hint">' + escapeHtml(hint) + '</p>';
           });
           var sizePreset = normalizeHeadingSizePreset(block.size_preset);
-          html += '<label class="dg-field"><span>Textgröße</span><select name="size_preset">' +
-            '<option value=""' + (sizePreset === '' ? ' selected' : '') + '>Standard (für diese Ebene)</option>' +
-            '<option value="large"' + (sizePreset === 'large' ? ' selected' : '') + '>Groß (125 %)</option>' +
-            '<option value="medium"' + (sizePreset === 'medium' ? ' selected' : '') + '>Mittel (100 %)</option>' +
-            '<option value="small"' + (sizePreset === 'small' ? ' selected' : '') + '>Klein (80 %)</option>' +
-            '<option value="custom"' + (sizePreset === 'custom' ? ' selected' : '') + '>Eigene Größe</option>' +
+          html += '<label class="dg-field"><span>' + dgScriptText('Textgröße') + '</span><select name="size_preset">' +
+            '<option value=""' + (sizePreset === '' ? ' selected' : '') + '>' + dgScriptText('Standard (für diese Ebene)') + '</option>' +
+            '<option value="large"' + (sizePreset === 'large' ? ' selected' : '') + '>' + dgScriptText('Groß (125 %)') + '</option>' +
+            '<option value="medium"' + (sizePreset === 'medium' ? ' selected' : '') + '>' + dgScriptText('Mittel (100 %)') + '</option>' +
+            '<option value="small"' + (sizePreset === 'small' ? ' selected' : '') + '>' + dgScriptText('Klein (80 %)') + '</option>' +
+            '<option value="custom"' + (sizePreset === 'custom' ? ' selected' : '') + '>' + dgScriptText('Eigene Größe') + '</option>' +
             '</select></label>';
           if (sizePreset === 'custom') {
             var sizeUnit = String(block.font_size_unit || '%').toLowerCase() === 'px' ? 'px' : '%';
             html += '<div class="dg-form-grid">' +
-              '<label class="dg-field"><span>Wert</span><input type="number" name="font_size" min="1" max="500" step="any" value="' +
+              '<label class="dg-field"><span>' + dgScriptText('Wert') + '</span><input type="number" name="font_size" min="1" max="500" step="any" value="' +
               escapeHtml(String(block.font_size || '')) + '"></label>' +
-              '<label class="dg-field"><span>Einheit</span><select name="font_size_unit">' +
-              '<option value="%"' + (sizeUnit === '%' ? ' selected' : '') + '>% der Ebenen-Größe</option>' +
-              '<option value="px"' + (sizeUnit === 'px' ? ' selected' : '') + '>Pixel (px)</option>' +
+              '<label class="dg-field"><span>' + dgScriptText('Einheit') + '</span><select name="font_size_unit">' +
+              '<option value="%"' + (sizeUnit === '%' ? ' selected' : '') + '>' + dgScriptText('% der Ebenen-Größe') + '</option>' +
+              '<option value="px"' + (sizeUnit === 'px' ? ' selected' : '') + '>' + dgScriptText('Pixel (px)') + '</option>' +
               '</select></label></div>' +
-              '<p class="dg-field-hint">Prozent bezieht sich auf die Standardgröße von ' + curLevel.toUpperCase() + '.</p>';
+              '<p class="dg-field-hint">' + dgScriptText('Prozent bezieht sich auf die Standardgröße von') + ' ' + curLevel.toUpperCase() + '.</p>';
           }
           break;
         case 'list':
           var inspectorListType = normalizeListType(block.list_type);
-          html += textareaHtml('Einträge (eine Zeile je Punkt)', 'items', block.items || '', 8);
-          html += '<label class="dg-field"><span>Listentyp</span><select name="list_type">' +
-            '<option value="ul"' + (inspectorListType === 'ul' ? ' selected' : '') + '>Aufzählung</option>' +
-            '<option value="ol"' + (inspectorListType === 'ol' ? ' selected' : '') + '>Nummeriert</option>' +
+          html += textareaHtml(dgScriptText('Einträge (eine Zeile je Punkt)'), 'items', block.items || '', 8);
+          html += '<label class="dg-field"><span>' + dgScriptText('Listentyp') + '</span><select name="list_type">' +
+            '<option value="ul"' + (inspectorListType === 'ul' ? ' selected' : '') + '>' + dgScriptText('Aufzählung') + '</option>' +
+            '<option value="ol"' + (inspectorListType === 'ol' ? ' selected' : '') + '>' + dgScriptText('Nummeriert') + '</option>' +
             '</select></label>';
           html += listMarkerSelectHtml(inspectorListType, block.marker);
           if (normalizeListMarker(inspectorListType, block.marker) === 'image') {
-            html += fieldHtml('Marker-Bild (URL)', 'marker_image', block.marker_image || '');
+            html += fieldHtml(dgScriptText('Marker-Bild (URL)'), 'marker_image', block.marker_image || '');
             html += imageUploadHtml('marker_image');
-            html += '<p class="dg-field-hint">Kleines Bild als Aufzählungszeichen (Mediathek oder Upload). Empfohlen: quadratisch, ca. 32–64 px.</p>';
+            html += '<p class="dg-field-hint">' + dgScriptText('Kleines Bild als Aufzählungszeichen (Mediathek oder Upload). Empfohlen: quadratisch, ca. 32–64 px.') + '</p>';
           }
-          html += '<p class="dg-field-hint">Jede Zeile wird als eigener Listenpunkt ausgegeben. **Fett** und [Link](https://…) sind wie im Textblock möglich.</p>';
+          html += '<p class="dg-field-hint">' + dgScriptText('Jede Zeile wird als eigener Listenpunkt ausgegeben. **Fett** und [Link](https://…) sind wie im Textblock möglich.') + '</p>';
           break;
         case 'image':
-          html += fieldHtml('Bild-URL', 'src', block.src);
+          html += fieldHtml(dgScriptText('Bild-URL'), 'src', block.src);
           html += imageUploadHtml('src');
-          html += fieldHtml('Alternativtext', 'alt', block.alt);
+          html += fieldHtml(dgScriptText('Alternativtext'), 'alt', block.alt);
           break;
         case 'button':
-          html += textFieldWithCharPicker('Beschriftung', 'label', block.label || block.text);
-          html += fieldHtml('Link', 'url', block.url);
-          html += '<label class="dg-field">Plattform<select name="platform">'
+          html += textFieldWithCharPicker(dgScriptText('Beschriftung'), 'label', block.label || block.text);
+          html += fieldHtml(dgScriptText('Link'), 'url', block.url);
+          html += '<label class="dg-field">' + dgScriptText('Plattform') + '<select name="platform">'
             + '<option value=""' + (!block.platform ? ' selected' : '') + '>—</option>'
             + '<option value="android"' + (block.platform === 'android' ? ' selected' : '') + '>Android</option>'
             + '<option value="ios"' + (block.platform === 'ios' ? ' selected' : '') + '>Apple</option>'
@@ -2561,62 +2561,62 @@
             + '</select></label>';
           html += '<label class="dg-field dg-field--inline"><span>'
             + '<input type="checkbox" name="pending" value="1"' + (block.pending || !String(block.url || '').trim() || String(block.url || '').toLowerCase() === 'pending' ? ' checked' : '') + '> '
-            + 'Öffentlich unsichtbar (kein Store-Link)</span></label>';
-          html += '<p class="dg-field-hint">Apple-/Android-Buttons ohne Link bleiben auf der Website unsichtbar, bis die URL gesetzt und „unsichtbar“ aus ist.</p>';
+            + dgScriptText('Öffentlich unsichtbar (kein Store-Link)') + '</span></label>';
+          html += '<p class="dg-field-hint">' + dgScriptText('Apple-/Android-Buttons ohne Link bleiben auf der Website unsichtbar, bis die URL gesetzt und „unsichtbar“ aus ist.') + '</p>';
           break;
         case 'spacer':
-          html += fieldHtml('Höhe (px)', 'height', String(block.height || 24), 'type="number" min="8" max="160"');
+          html += fieldHtml(dgScriptText('Höhe (px)'), 'height', String(block.height || 24), 'type="number" min="8" max="160"');
           break;
         case 'video':
-          html += fieldHtml('Label (optional)', 'label', block.label);
-          html += fieldHtml('Video-URL (YouTube, Vimeo oder MP4)', 'url', block.url);
+          html += fieldHtml(dgScriptText('Label (optional)'), 'label', block.label);
+          html += fieldHtml(dgScriptText('Video-URL (YouTube, Vimeo oder MP4)'), 'url', block.url);
           html += videoPickerHtml('url');
-          html += fieldHtml('Beschriftung unter dem Video', 'caption', block.caption);
-          html += '<p class="dg-field-hint">Akademie-Videos über „Aus Videobibliothek“ — oder URL manuell eintragen.</p>';
+          html += fieldHtml(dgScriptText('Beschriftung unter dem Video'), 'caption', block.caption);
+          html += '<p class="dg-field-hint">' + dgScriptText('Akademie-Videos über „Aus Videobibliothek“ — oder URL manuell eintragen.') + '</p>';
           break;
         case 'online_booking':
-          html += '<p class="dg-field-hint">Systemblock: zeigt das öffentliche Buchungsformular. Auf Terminkalender-Seiten bitte nicht entfernen.</p>';
+          html += '<p class="dg-field-hint">' + dgScriptText('Systemblock: zeigt das öffentliche Buchungsformular. Auf Terminkalender-Seiten bitte nicht entfernen.') + '</p>';
           break;
         case 'price_list':
-          html += '<p class="dg-field-hint">Systemblock: zeigt aktive Artikel und Leistungen live aus dem Katalog. '
-            + 'Gruppierung nach Kalender-Bereich; ohne Bereich in Tabellen „Artikel“ und „Leistungen“. '
-            + 'Änderungen im CRM erscheinen automatisch auf der Website.</p>';
+          html += '<p class="dg-field-hint">' + dgScriptText('Systemblock: zeigt aktive Artikel und Leistungen live aus dem Katalog.') + ' '
+            + dgScriptText('Gruppierung nach Kalender-Bereich; ohne Bereich in Tabellen „Artikel“ und „Leistungen“.') + ' '
+            + dgScriptText('Änderungen im CRM erscheinen automatisch auf der Website.') + '</p>';
           break;
         case 'divider':
-          html += '<label class="dg-field"><span>Stil</span><select name="style">' +
-            '<option value="solid"' + (block.style === 'solid' ? ' selected' : '') + '>Durchgezogen</option>' +
-            '<option value="dashed"' + (block.style === 'dashed' ? ' selected' : '') + '>Gestrichelt</option>' +
-            '<option value="dotted"' + (block.style === 'dotted' ? ' selected' : '') + '>Gepunktet</option>' +
+          html += '<label class="dg-field"><span>' + dgScriptText('Stil') + '</span><select name="style">' +
+            '<option value="solid"' + (block.style === 'solid' ? ' selected' : '') + '>' + dgScriptText('Durchgezogen') + '</option>' +
+            '<option value="dashed"' + (block.style === 'dashed' ? ' selected' : '') + '>' + dgScriptText('Gestrichelt') + '</option>' +
+            '<option value="dotted"' + (block.style === 'dotted' ? ' selected' : '') + '>' + dgScriptText('Gepunktet') + '</option>' +
             '</select></label>';
-          html += fieldHtml('Farbe', 'color', block.color || '#ddd', 'type="color"');
+          html += fieldHtml(dgScriptText('Farbe'), 'color', block.color || '#ddd', 'type="color"');
           break;
         case 'html':
-          html += textareaHtml('HTML-Code', 'code', block.code, 8);
+          html += textareaHtml(dgScriptText('HTML-Code'), 'code', block.code, 8);
           break;
         case 'contact':
-          html += '<p class="dg-field-hint">Dieses klassische Kontaktformular wird beim Speichern der Seite automatisch in einen Formular-Block überführt.</p>';
-          html += fieldHtml('Empfänger-E-Mail', 'email', block.email, 'type="email"');
-          html += fieldHtml('Betreff', 'subject', block.subject);
+          html += '<p class="dg-field-hint">' + dgScriptText('Dieses klassische Kontaktformular wird beim Speichern der Seite automatisch in einen Formular-Block überführt.') + '</p>';
+          html += fieldHtml(dgScriptText('Empfänger-E-Mail'), 'email', block.email, 'type="email"');
+          html += fieldHtml(dgScriptText('Betreff'), 'subject', block.subject);
           break;
         case 'form':
-          html += '<label class="dg-field"><span>Formular</span><select name="form_id">';
-          html += '<option value="0">— Bitte wählen —</option>';
+          html += '<label class="dg-field"><span>' + dgScriptText('Formular') + '</span><select name="form_id">';
+          html += '<option value="0">' + dgScriptText('— Bitte wählen —') + '</option>';
           var forms = (window.dgWebsiteBuilder && window.dgWebsiteBuilder.forms) || [];
           forms.forEach(function (f) {
             html += '<option value="' + escapeHtml(String(f.id)) + '"' + (String(block.form_id) === String(f.id) ? ' selected' : '') + '>'
               + escapeHtml(f.title || ('#' + f.id)) + '</option>';
           });
           html += '</select></label>';
-          html += '<p class="dg-field-hint"><a href="/app?page=website-formulare" target="_blank" rel="noopener">Formulare verwalten</a></p>';
+          html += '<p class="dg-field-hint"><a href="/app?page=website-formulare" target="_blank" rel="noopener">' + dgScriptText('Formulare verwalten') + '</a></p>';
           break;
         case 'gallery':
           var imgs = block.images || [];
-          html += '<p class="dg-field-hint">' + imgs.length + ' Bilder</p>';
-          html += '<label class="dg-field"><span>Bild hinzufügen (URL)</span>' +
+          html += '<p class="dg-field-hint">' + dgScriptTpl('{count} Bilder', { count: imgs.length }) + '</p>';
+          html += '<label class="dg-field"><span>' + dgScriptText('Bild hinzufügen (URL)') + '</span>' +
             '<input name="gallery_add_url" placeholder="https://...">' +
             '</label>';
           html += imageUploadHtml('gallery_add');
-          html += '<button type="button" class="dg-button" data-gallery-add style="margin-top:4px;">Bild hinzufügen</button>';
+          html += '<button type="button" class="dg-button" data-gallery-add style="margin-top:4px;">' + dgScriptText('Bild hinzufügen') + '</button>';
           if (imgs.length) {
             html += '<div style="margin-top:8px;">';
             imgs.forEach(function (img, i) {
@@ -2630,9 +2630,9 @@
           }
           break;
         default:
-          html += textFieldWithCharPicker('Text', 'text', block.text, { textarea: true, rows: 6 });
+          html += textFieldWithCharPicker(dgScriptText('Text'), 'text', block.text, { textarea: true, rows: 6 });
           html += '<label class="dg-field dg-field--inline"><span>' +
-            '<input type="checkbox" name="quote" value="1"' + (block.quote ? ' checked' : '') + '> Als Zitat darstellen' +
+            '<input type="checkbox" name="quote" value="1"' + (block.quote ? ' checked' : '') + '> ' + dgScriptText('Als Zitat darstellen') + '' +
             '</span></label>';
       }
 
@@ -2640,7 +2640,7 @@
       html += advancedButtonHtml(block);
       if (!protectBooking) {
         html += '<div class="dg-form-actions dg-website-inspector-actions">' +
-          '<button type="button" class="dg-button dg-button--danger" data-remove-block>Block entfernen</button>' +
+          '<button type="button" class="dg-button dg-button--danger" data-remove-block>' + dgScriptText('Block entfernen') + '</button>' +
           '</div>';
       }
       inspector.innerHTML = html;
@@ -2651,24 +2651,24 @@
       var colBlockCount = colPosHint && colPosHint.col.blocks ? colPosHint.col.blocks.length : 0;
       var rowColCount = colPosHint && colPosHint.row.columns ? colPosHint.row.columns.length : 0;
       var colHint = colBlockCount
-        ? 'Spalte ausgewählt (' + colBlockCount + ' Block' + (colBlockCount === 1 ? '' : 'e') + '). Plus nutzen oder links einen Block wählen.'
-        : 'Leere Spalte ausgewählt. Plus in der Mitte nutzen oder links einen Block wählen.';
+        ? (colBlockCount === 1 ? dgScriptTpl('Spalte ausgewählt ({count} Block). Plus nutzen oder links einen Block wählen.', { count: colBlockCount }) : dgScriptTpl('Spalte ausgewählt ({count} Blöcke). Plus nutzen oder links einen Block wählen.', { count: colBlockCount }))
+        : dgScriptText('Leere Spalte ausgewählt. Plus in der Mitte nutzen oder links einen Block wählen.');
       var colRemoveLabel = rowColCount <= 1
-        ? 'Spalte entfernen (entfernt auch die Zeile)'
-        : 'Spalte entfernen';
+        ? dgScriptText('Spalte entfernen (entfernt auch die Zeile)')
+        : dgScriptText('Spalte entfernen');
       inspector.innerHTML = pageStyleInspectorHtml() +
-        '<h3 class="dg-subsection-title">Spalte</h3>' +
+        '<h3 class="dg-subsection-title">' + dgScriptText('Spalte') + '</h3>' +
         '<p class="dg-field-hint">' + escapeHtml(colHint) + '</p>' +
         '<div class="dg-form-actions dg-website-inspector-actions">' +
         '<button type="button" class="dg-button dg-button--danger" data-remove-col>' + escapeHtml(colRemoveLabel) + '</button>' +
         (rowColCount > 1
-          ? '<button type="button" class="dg-button dg-button--ghost" data-remove-row>Ganze Zeile entfernen</button>'
+          ? '<button type="button" class="dg-button dg-button--ghost" data-remove-row>' + dgScriptText('Ganze Zeile entfernen') + '</button>'
           : '') +
         '</div>';
       return;
     }
     inspector.innerHTML = pageStyleInspectorHtml() +
-      '<p class="dg-field-hint" style="margin-top:12px;">Oder einen Block bzw. eine Spalte in der Vorschau auswählen.</p>';
+      '<p class="dg-field-hint" style="margin-top:12px;">' + dgScriptText('Oder einen Block bzw. eine Spalte in der Vorschau auswählen.') + '</p>';
   }
 
   function ensureSelection(layout) {
@@ -3000,7 +3000,7 @@
     if (removeBlock && selected.blockId) {
       var doomed = findBlock(layout, selected.blockId);
       if (doomed && doomed.type === 'online_booking' && builderCfg.isOnlineBookingPage) {
-        window.alert('Der Block Online-Terminbuchung kann auf dieser Seite nicht entfernt werden.');
+        window.alert(dgScriptText('Der Block Online-Terminbuchung kann auf dieser Seite nicht entfernt werden.'));
         return;
       }
       layout.rows.forEach(function (row) {
@@ -3025,11 +3025,11 @@
           return block && block.type === 'online_booking';
         });
         if (hasProtected) {
-          window.alert('Diese Spalte enthält die Online-Terminbuchung und kann auf dieser Seite nicht entfernt werden.');
+          window.alert(dgScriptText('Diese Spalte enthält die Online-Terminbuchung und kann auf dieser Seite nicht entfernt werden.'));
           return;
         }
       }
-      if (colBlocks.length && !window.confirm('Spalte mit ' + colBlocks.length + ' Block' + (colBlocks.length === 1 ? '' : 'en') + ' wirklich entfernen?')) {
+      if (colBlocks.length && !window.confirm(dgScriptTpl(colBlocks.length === 1 ? 'Spalte mit {count} Block wirklich entfernen?' : 'Spalte mit {count} Blöcken wirklich entfernen?', { count: colBlocks.length }))) {
         return;
       }
       if (colPos.row.columns.length <= 1) {
@@ -3065,7 +3065,7 @@
           });
         });
         if (rowHasProtected) {
-          window.alert('Diese Zeile enthält die Online-Terminbuchung und kann auf dieser Seite nicht entfernt werden.');
+          window.alert(dgScriptText('Diese Zeile enthält die Online-Terminbuchung und kann auf dieser Seite nicht entfernt werden.'));
           return;
         }
       }

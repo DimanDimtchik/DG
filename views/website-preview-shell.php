@@ -12,7 +12,7 @@ $editId = (int) ($page['id'] ?? 0);
 $pageTitle = (string) ($page['title'] ?? 'Vorschau');
 ?>
 <!DOCTYPE html>
-<html lang="de">
+<html lang="<?= View::escape(UiLocale::htmlLang()) ?>">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -79,6 +79,10 @@ $pageTitle = (string) ($page['title'] ?? 'Vorschau');
     </div>
   </div>
 
+  <script>
+    window.dgScriptMap = <?= json_encode(ScriptUiText::jsMap(), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS) ?>;
+  </script>
+  <script src="<?= View::escape(Asset::url('/assets/js/ui-script-text.js')) ?>"></script>
   <script src="<?= View::escape(Asset::url('/assets/js/website-preview-device.js')) ?>" defer></script>
 </body>
 </html>

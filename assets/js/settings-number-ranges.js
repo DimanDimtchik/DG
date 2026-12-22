@@ -64,9 +64,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (counterHint) {
           counterHint.textContent =
-            'Dezimal ' +
+            dgScriptText('Dezimal ') +
             String(payload.data.sequence) +
-            ' → Anzeige für {NR}: ' +
+            ' ' + dgScriptText('→ Anzeige für {NR}:') + ' '
             String(payload.data.sequence_display);
         }
         if (countryHint) {

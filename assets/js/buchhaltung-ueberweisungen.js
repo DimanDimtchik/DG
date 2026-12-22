@@ -27,7 +27,7 @@
     try {
       url = makeQrDataUrl(payload);
     } catch (e) {
-      node.textContent = 'QR-Code konnte nicht erzeugt werden.';
+      node.textContent = dgScriptText('QR-Code konnte nicht erzeugt werden.');
       return;
     }
     if (!url) {
@@ -35,7 +35,7 @@
     }
     var img = document.createElement('img');
     img.src = url;
-    img.alt = 'GiroCode / QR-Code für Überweisung';
+    img.alt = dgScriptText('GiroCode / QR-Code für Überweisung');
     img.className = 'dg-transfer-qr__img';
     node.innerHTML = '';
     node.appendChild(img);
@@ -81,7 +81,7 @@
 
     var html =
       '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">' +
-      '<title>Überweisung ' + esc(recipient) + '</title>' +
+      '<title>' + dgScriptText('Überweisung') + ' ' + esc(recipient) + '</title>' +
       '<style>' +
       'body{font-family:Arial,Helvetica,sans-serif;color:#111;margin:24px;}' +
       '.slip{max-width:640px;border:2px solid #111;border-radius:8px;padding:20px 24px;}' +
@@ -97,16 +97,16 @@
       '.qr .cap{font-size:11px;color:#666;margin-top:6px;}' +
       '@media print{body{margin:0;}.slip{border-color:#000;}}' +
       '</style></head><body>' +
-      '<div class="slip"><h1>Überweisung</h1>' +
-      '<p class="sub">Fotoüberweisung / GiroCode — mit der Banking-App abfotografieren oder QR scannen.</p>' +
+      '<div class="slip"><h1>' + dgScriptText('Überweisung') + '</h1>' +
+      '<p class="sub">' + dgScriptText('Fotoüberweisung / GiroCode — mit der Banking-App abfotografieren oder QR scannen.') + '</p>' +
       '<div class="grid"><div class="fields">' +
-      '<div class="row"><div class="lbl">Empfänger</div><div class="val">' + esc(recipient) + '</div></div>' +
+      '<div class="row"><div class="lbl">' + dgScriptText('Empfänger') + '</div><div class="val">' + esc(recipient) + '</div></div>' +
       '<div class="row"><div class="lbl">IBAN</div><div class="val">' + esc(iban) + '</div></div>' +
       '<div class="row"><div class="lbl">BIC</div><div class="val">' + esc(bic || '—') + '</div></div>' +
-      '<div class="row"><div class="lbl">Betrag</div><div class="val">' + esc(amount) + '</div></div>' +
-      '<div class="row"><div class="lbl">Verwendungszweck</div><div class="val">' + esc(purpose) + '</div></div>' +
+      '<div class="row"><div class="lbl">' + dgScriptText('Betrag') + '</div><div class="val">' + esc(amount) + '</div></div>' +
+      '<div class="row"><div class="lbl">' + dgScriptText('Verwendungszweck') + '</div><div class="val">' + esc(purpose) + '</div></div>' +
       '</div>' +
-      (qrUrl ? '<div class="qr"><img src="' + qrUrl + '" alt="GiroCode"><div class="cap">GiroCode (EPC-QR)</div></div>' : '') +
+      (qrUrl ? '<div class="qr"><img src="' + qrUrl + '" alt="GiroCode"><div class="cap">' + dgScriptText('GiroCode (EPC-QR)') + '</div></div>' : '') +
       '</div></div></body></html>';
 
     var win = window.open('', '_blank', 'width=760,height=800');

@@ -26,7 +26,9 @@
       passwordShow: <?= json_encode(View::text('crm.password.show', 'Passwort anzeigen'), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) ?>,
       passwordHide: <?= json_encode(View::text('crm.password.hide', 'Passwort verbergen'), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) ?>
     };
+    window.dgScriptMap = <?= json_encode(ScriptUiText::jsMap(), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS) ?>;
   </script>
+  <script src="<?= View::escape(Asset::url('/assets/js/ui-script-text.js')) ?>"></script>
   <script src="<?= View::escape(Asset::url('/assets/js/password-reveal.js')) ?>" defer></script>
   <script src="<?= View::escape(Asset::url('/assets/js/date-de.js')) ?>"></script>
   <script src="<?= View::escape(Asset::url('/assets/js/ui-locale.js')) ?>" defer></script>

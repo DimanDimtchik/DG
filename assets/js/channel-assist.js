@@ -150,7 +150,7 @@
       return;
     }
     if (!emailLooksValid(after)) {
-      var msg = after.indexOf('@') < 0 ? 'E-Mail braucht ein @ (z. B. name@firma.de).' : 'E-Mail-Format scheint ungültig.';
+      var msg = after.indexOf('@') < 0 ? dgScriptText('E-Mail braucht ein @ (z. B. name@firma.de).') : dgScriptText('E-Mail-Format scheint ungültig.');
       setHint(input, 'dg-channel-email-hint', msg, 'warn');
     } else {
       setHint(input, 'dg-channel-email-hint', '', 'none');
@@ -174,8 +174,8 @@
     var digits = String(before).replace(/\D/g, '');
     var msg =
       digits.length < 6
-        ? 'Telefonnummer wirkt zu kurz.'
-        : 'Nummer ungewöhnlich — wird trotzdem gespeichert.';
+        ? dgScriptText('Telefonnummer wirkt zu kurz.')
+        : dgScriptText('Nummer ungewöhnlich — wird trotzdem gespeichert.');
     setHint(input, 'dg-channel-phone-hint', msg, 'warn');
   }
 

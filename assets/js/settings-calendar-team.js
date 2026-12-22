@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
       .then((response) => response.json())
       .then((json) => {
         if (!json.success) {
-          throw new Error(json.message || 'Anfrage fehlgeschlagen.');
+          throw new Error(json.message || dgScriptText('Anfrage fehlgeschlagen.'));
         }
         if (json.data && json.data.reload) {
           window.location.reload();
@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!Array.from(select.options).some((option) => Number(option.value) === Number(contactId))) {
       const option = document.createElement('option');
       option.value = String(contactId);
-      option.textContent = label || ('Kontakt #' + contactId);
+      option.textContent = label || (dgScriptText('Kontakt #') + contactId);
       select.appendChild(option);
     }
     select.value = String(contactId);
@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!Array.from(select.options).some((option) => Number(option.value) === Number(userId))) {
       const option = document.createElement('option');
       option.value = String(userId);
-      option.textContent = label || ('Benutzer #' + userId);
+      option.textContent = label || (dgScriptText('Benutzer #') + userId);
       select.appendChild(option);
     }
     select.value = String(userId);
@@ -118,11 +118,11 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    select.innerHTML = '<option value="0">— Kein Kontakt —</option>';
+    select.innerHTML = '<option value="0">' + dgScriptText('— Kein Kontakt —') + '</option>';
 
     if (suggestedContactIds.size > 0) {
       const optgroup = document.createElement('optgroup');
-      optgroup.label = 'Aus Abteilungsmitgliedern';
+      optgroup.label = dgScriptText('Aus Abteilungsmitgliedern');
       linkContacts.forEach((contact) => {
         if (!suggestedContactIds.has(Number(contact.id))) {
           return;
@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const otherGroup = document.createElement('optgroup');
-    otherGroup.label = suggestedContactIds.size > 0 ? 'Weitere Kontakte' : 'Alle Kontakte';
+    otherGroup.label = suggestedContactIds.size > 0 ? dgScriptText('Weitere Kontakte') : dgScriptText('Alle Kontakte');
     linkContacts.forEach((contact) => {
       if (suggestedContactIds.has(Number(contact.id))) {
         return;
@@ -182,8 +182,8 @@ document.addEventListener('DOMContentLoaded', () => {
     ensureContactOption(suggestion.contact_id || 0, suggestion.contact_label || '');
     ensureUserOption(suggestion.user_id || 0, suggestion.user_label || '');
 
-    document.getElementById('dg-employee-form-title').textContent = 'Neuen Mitarbeiter anlegen';
-    document.getElementById('dg-employee-submit').textContent = 'Mitarbeiter speichern';
+    document.getElementById('dg-employee-form-title').textContent = dgScriptText('Neuen Mitarbeiter anlegen');
+    document.getElementById('dg-employee-submit').textContent = dgScriptText('Mitarbeiter speichern');
     document.getElementById('dg-employee-cancel').hidden = true;
 
     form.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -194,7 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         applyEmployeeSuggestion(JSON.parse(button.getAttribute('data-suggestion') || '{}'));
       } catch (error) {
-        alert('Vorschlag konnte nicht geladen werden.');
+        alert(dgScriptText('Vorschlag konnte nicht geladen werden.'));
       }
     });
   });
@@ -219,8 +219,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (document.getElementById('dg_area_department')) {
         document.getElementById('dg_area_department').value = '';
       }
-      document.getElementById('dg-area-form-title').textContent = 'Neuen Bereich anlegen';
-      document.getElementById('dg-area-submit').textContent = 'Bereich speichern';
+      document.getElementById('dg-area-form-title').textContent = dgScriptText('Neuen Bereich anlegen');
+      document.getElementById('dg-area-submit').textContent = dgScriptText('Bereich speichern');
       document.getElementById('dg-area-cancel').hidden = true;
     });
 
@@ -232,8 +232,8 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('dg_area_department').value = data.department_id || '';
         document.getElementById('dg_area_sort').value = data.sort_order || 0;
         document.getElementById('dg_area_active').checked = !!parseInt(data.is_active, 10);
-        document.getElementById('dg-area-form-title').textContent = 'Bereich bearbeiten';
-        document.getElementById('dg-area-submit').textContent = 'Änderungen speichern';
+        document.getElementById('dg-area-form-title').textContent = dgScriptText('Bereich bearbeiten');
+        document.getElementById('dg-area-submit').textContent = dgScriptText('Änderungen speichern');
         document.getElementById('dg-area-cancel').hidden = false;
         areaForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
@@ -241,7 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.dg-cal-delete-area').forEach((button) => {
       button.addEventListener('click', () => {
-        if (!confirm('Bereich wirklich löschen?')) {
+        if (!confirm(dgScriptText('Bereich wirklich löschen?'))) {
           return;
         }
         postStaff('delete_area', { id: button.getAttribute('data-id') }).catch((error) => alert(error.message));
@@ -262,12 +262,12 @@ document.addEventListener('DOMContentLoaded', () => {
         areaIds.push(input.value);
       });
       if (!areaIds.length) {
-        alert('Bitte wählen Sie mindestens einen Bereich aus.');
+        alert(dgScriptText('Bitte wählen Sie mindestens einen Bereich aus.'));
         return;
       }
       const contactId = document.getElementById('dg_employee_contact').value;
       if (!contactId || contactId === '0') {
-        alert('Bitte einen Mitarbeiter-Kontakt wählen.');
+        alert(dgScriptText('Bitte einen Mitarbeiter-Kontakt wählen.'));
         return;
       }
       postStaff('save_employee', {
@@ -293,8 +293,8 @@ document.addEventListener('DOMContentLoaded', () => {
         input.checked = false;
       });
       refreshContactSelectForAreas(employeeForm);
-      document.getElementById('dg-employee-form-title').textContent = 'Neuen Mitarbeiter anlegen';
-      document.getElementById('dg-employee-submit').textContent = 'Mitarbeiter speichern';
+      document.getElementById('dg-employee-form-title').textContent = dgScriptText('Neuen Mitarbeiter anlegen');
+      document.getElementById('dg-employee-submit').textContent = dgScriptText('Mitarbeiter speichern');
       document.getElementById('dg-employee-cancel').hidden = true;
     });
 
@@ -317,8 +317,8 @@ document.addEventListener('DOMContentLoaded', () => {
         employeeForm.querySelectorAll('input[name="area_ids[]"]').forEach((input) => {
           input.checked = (data.area_ids || []).includes(parseInt(input.value, 10));
         });
-        document.getElementById('dg-employee-form-title').textContent = 'Mitarbeiter bearbeiten';
-        document.getElementById('dg-employee-submit').textContent = 'Änderungen speichern';
+        document.getElementById('dg-employee-form-title').textContent = dgScriptText('Mitarbeiter bearbeiten');
+        document.getElementById('dg-employee-submit').textContent = dgScriptText('Änderungen speichern');
         document.getElementById('dg-employee-cancel').hidden = false;
         employeeForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
@@ -339,7 +339,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.dg-cal-delete-employee').forEach((button) => {
       button.addEventListener('click', () => {
-        if (!confirm('Mitarbeiter wirklich löschen?')) {
+        if (!confirm(dgScriptText('Mitarbeiter wirklich löschen?'))) {
           return;
         }
         postStaff('delete_employee', { id: button.getAttribute('data-id') }).catch((error) => alert(error.message));
@@ -386,7 +386,7 @@ document.addEventListener('DOMContentLoaded', () => {
         row.innerHTML = timeSelectHtml('schedule-start', '') +
           '<span class="dg-cal-schedule-sep">–</span>' +
           timeSelectHtml('schedule-end', '') +
-          '<button type="button" class="dg-button dg-button--small dg-cal-remove-window" title="Fenster entfernen">&times;</button>';
+          '<button type="button" class="dg-button dg-button--small dg-cal-remove-window" title="' + dgScriptText('Fenster entfernen') + '">&times;</button>';
         windows.appendChild(row);
         const removeBtn = row.querySelector('.dg-cal-remove-window');
         if (removeBtn) {
@@ -456,7 +456,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.dg-cal-delete-absence').forEach((button) => {
       button.addEventListener('click', () => {
-        if (!confirm('Abwesenheit wirklich löschen?')) {
+        if (!confirm(dgScriptText('Abwesenheit wirklich löschen?'))) {
           return;
         }
         postStaff('delete_employee_absence', { id: button.getAttribute('data-id') }).catch((error) => alert(error.message));

@@ -24,11 +24,11 @@
       '<div class="dg-modal__backdrop" data-close></div>' +
       '<div class="dg-modal__dialog dg-website-media-picker__dialog" role="dialog" aria-modal="true">' +
       '<header class="dg-modal__head"><h2>' +
-      escapeHtml(opts.title || 'Bild aus Mediathek') +
+      escapeHtml(opts.title || dgScriptText('Bild aus Mediathek')) +
       '</h2>' +
-      '<button type="button" class="dg-modal__close" data-close aria-label="Schließen">&times;</button></header>' +
-      '<div class="dg-modal__body" data-body><p class="dg-field-hint">Laden …</p></div>' +
-      '<footer class="dg-modal__foot"><button type="button" class="dg-button" data-close>Abbrechen</button></footer>' +
+      '<button type="button" class="dg-modal__close" data-close aria-label="' + dgScriptText('Schließen') + '">&times;</button></header>' +
+      '<div class="dg-modal__body" data-body><p class="dg-field-hint">' + dgScriptText('Laden …') + '</p></div>' +
+      '<footer class="dg-modal__foot"><button type="button" class="dg-button" data-close>' + dgScriptText('Abbrechen') + '</button></footer>' +
       '</div>';
     document.body.appendChild(modal);
     modal.addEventListener('click', function (ev) {
@@ -51,7 +51,7 @@
         }
         if (!items.length) {
           body.innerHTML =
-            '<p>Keine Bilder in der Mediathek. Bitte unter „Bilder“ hochladen.</p>';
+            '<p>' + dgScriptText('Keine Bilder in der Mediathek. Bitte unter „Bilder“ hochladen.') + '</p>';
           return;
         }
         var html = '<div class="dg-website-media-picker__grid">';
@@ -84,7 +84,7 @@
       .catch(function () {
         var body = modal.querySelector('[data-body]');
         if (body) {
-          body.innerHTML = '<p>Mediathek konnte nicht geladen werden.</p>';
+          body.innerHTML = '<p>' + dgScriptText('Mediathek konnte nicht geladen werden.') + '</p>';
         }
       });
   }
@@ -104,10 +104,10 @@
     } else if (preview.getAttribute('data-fallback-url')) {
       preview.innerHTML =
         '<img src="' + escapeAttr(preview.getAttribute('data-fallback-url')) + '" alt=""> ' +
-        '<span class="dg-field-hint">CRM-Logo</span>';
+        '<span class="dg-field-hint">' + dgScriptText('CRM-Logo') + '</span>';
       preview.hidden = false;
     } else {
-      preview.innerHTML = '<span class="dg-field-hint">Kein Bild gewählt</span>';
+      preview.innerHTML = '<span class="dg-field-hint">' + dgScriptText('Kein Bild gewählt') + '</span>';
     }
   }
 
@@ -134,7 +134,7 @@
         return;
       }
       openPicker({
-        title: openBtn.getAttribute('data-title') || 'Bild aus Mediathek',
+        title: openBtn.getAttribute('data-title') || dgScriptText('Bild aus Mediathek'),
         inputId: openBtn.getAttribute('data-input') || '',
         previewId: openBtn.getAttribute('data-preview') || '',
       });

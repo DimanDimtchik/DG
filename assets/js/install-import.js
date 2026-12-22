@@ -119,11 +119,11 @@
       })
       .then(function (result) {
         if (!result.response.ok || !result.data.ok) {
-          throw new Error((result.data && result.data.error) || 'Abschluss fehlgeschlagen');
+          throw new Error((result.data && result.data.error) || dgScriptText('Abschluss fehlgeschlagen'));
         }
         stopProgress();
         setBar(100);
-        setStatus('Import abgeschlossen.');
+        setStatus(dgScriptText('Import abgeschlossen.'));
         setError('');
         if (panel) {
           panel.classList.remove('is-error');
@@ -156,8 +156,8 @@
           if (panel) {
             panel.classList.add('is-error');
           }
-          setStatus('Import fehlgeschlagen');
-          setError((data && data.error) || (data && data.message) || 'Unbekannter Fehler');
+          setStatus(dgScriptText('Import fehlgeschlagen'));
+          setError((data && data.error) || (data && data.message) || dgScriptText('Unbekannter Fehler'));
           updateSteps(data.state || {});
           return;
         }
@@ -182,12 +182,12 @@
         if (panel) {
           panel.classList.add('is-error');
         }
-        setStatus('Import fehlgeschlagen');
-        setError(error && error.message ? error.message : 'Netzwerkfehler');
+        setStatus(dgScriptText('Import fehlgeschlagen'));
+        setError(error && error.message ? error.message : dgScriptText('Netzwerkfehler'));
       });
   }
 
   startProgress();
-  setStatus('Import wird gestartet …');
+  setStatus(dgScriptText('Import wird gestartet …'));
   runBatch();
 })();

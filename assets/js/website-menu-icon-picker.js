@@ -149,10 +149,10 @@
     var hint = field.querySelector('[data-menu-icon-hint]');
     if (hint) {
       if (q && items.length === 0) {
-        hint.textContent = 'Kein Icon gefunden.';
+        hint.textContent = dgScriptText('Kein Icon gefunden.');
         hint.hidden = false;
       } else if (q && items.length >= 80) {
-        hint.textContent = 'Mehr Treffer — Suche verfeinern.';
+        hint.textContent = dgScriptText('Mehr Treffer — Suche verfeinern.');
         hint.hidden = false;
       } else {
         hint.hidden = true;

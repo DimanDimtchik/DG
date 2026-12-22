@@ -141,7 +141,7 @@ function detectCardBrand(digits) {
   if (two === 62) {
     return { code: 'unionpay', label: 'UnionPay' };
   }
-  return { code: 'unknown', label: 'Unbekanntes Kartennetz' };
+  return { code: 'unknown', label: dgScriptText('Unbekanntes Kartennetz') };
 }
 
 function maskCardDigits(digits) {
@@ -167,7 +167,7 @@ const cardIssuerHints = {
   '545708': 'ING',
   '375987': 'American Express',
   '545230': 'Sparkasse',
-  '547651': 'VR-Bank / genossenschaftlich',
+  '547651': dgScriptText('VR-Bank / genossenschaftlich'),
 };
 
 function suggestCardIssuer(digits) {
@@ -209,8 +209,8 @@ function applyCardEntry(card, raw) {
   if (entry) {
     entry.value = '';
     entry.placeholder = luhnOk(digits)
-      ? (card.getAttribute('data-card-detected') || 'Erkannt und maskiert — Vollnummer nicht gespeichert')
-      : (card.getAttribute('data-card-check') || 'Prüfziffer ungewöhnlich — bitte Nummer prüfen, Maske gesetzt');
+      ? (card.getAttribute('data-card-detected') || dgScriptText('Erkannt und maskiert — Vollnummer nicht gespeichert'))
+      : (card.getAttribute('data-card-check') || dgScriptText('Prüfziffer ungewöhnlich — bitte Nummer prüfen, Maske gesetzt'));
   }
 }
 
@@ -227,7 +227,7 @@ function reindexBankCards(repeater) {
   repeater.querySelectorAll('[data-bank-card]').forEach((card, index) => {
     const title = card.querySelector('[data-bank-title]');
     if (title) {
-      const template = repeater.getAttribute('data-bank-title') || 'Konto / Zahlungsdienst #{n}';
+      const template = repeater.getAttribute('data-bank-title') || dgScriptText('Konto / Zahlungsdienst #{n}');
       title.textContent = template.replace('{n}', String(index + 1));
     }
     card.querySelectorAll('[name]').forEach((input) => {
@@ -495,9 +495,9 @@ function syncSocialInsuranceFields() {
       const officeSteps = stepsByOffice[filing.value] || [];
       const steps = [...officeSteps];
       if (status.value === 'requested') {
-        steps.unshift(section.getAttribute('data-sv-requested') || 'Anmeldung läuft bereits — SV-Nummer abwarten und nach Erhalt unten eintragen.');
+        steps.unshift(section.getAttribute('data-sv-requested') || dgScriptText('Anmeldung läuft bereits — SV-Nummer abwarten und nach Erhalt unten eintragen.'));
       } else {
-        steps.unshift(section.getAttribute('data-sv-pending') || 'SV-Nummer fehlt noch — Mitarbeiter beim Arbeitgeber anmelden (siehe Schritte).');
+        steps.unshift(section.getAttribute('data-sv-pending') || dgScriptText('SV-Nummer fehlt noch — Mitarbeiter beim Arbeitgeber anmelden (siehe Schritte).'));
       }
       guideSteps.innerHTML = '';
       steps.forEach((step) => {

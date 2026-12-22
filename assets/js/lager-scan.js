@@ -30,18 +30,18 @@
     let lotCell = '<input type="hidden" name="lines[' + index + '][lot_id]" value="' + lotId + '">';
     if (mode === 'issue' && openLots.length) {
       lotCell += '<select class="dg-input--compact" name="lines[' + index + '][lot_code]">';
-      lotCell += '<option value="">— wählen —</option>';
+      lotCell += '<option value="">' + dgScriptText('— wählen —') + '</option>';
       openLots.forEach(function (lot) {
         const code = lot.lot_code || '';
         const selected = code === lotCode || String(lot.id) === String(lotId) ? ' selected' : '';
-        const label = code + (lot.expiry_date ? ' · MHD ' + lot.expiry_date : '') +
+        const label = code + (lot.expiry_date ? ' ' + dgScriptText('· MHD') + ' ' + lot.expiry_date : '') +
           (lot.qty != null ? ' (' + fmtQty(lot.qty) + ')' : '');
         lotCell += '<option value="' + code + '" data-lot-id="' + (lot.id || '') + '"' + selected + '>' + label + '</option>';
       });
       lotCell += '</select>';
     } else {
       lotCell += '<input type="text" class="dg-input--compact" name="lines[' + index + '][lot_code]" value="' + lotCode + '"' +
-        (needsLot ? ' required' : '') + ' placeholder="' + (needsLot ? 'Pflicht' : 'optional') + '">';
+        (needsLot ? ' required' : '') + ' placeholder="' + (needsLot ? dgScriptText('Pflicht') : dgScriptText('optional')) + '">';
     }
     if (lineData.lot_kind) {
       lotCell += '<input type="hidden" name="lines[' + index + '][lot_kind]" value="' + lineData.lot_kind + '">';
@@ -74,12 +74,12 @@
       '<td>' + lots.expiryCell + '</td>' +
       (mode === 'receipt'
         ? '<td><input type="hidden" name="lines[' + index + '][place_id]" value="' + placeId + '">' +
-          (placeId ? 'Platz #' + placeId : '—') +
+          (placeId ? dgScriptText('Platz #') + placeId : '—') +
           '</td>' +
-          '<td><label><input type="checkbox" name="lines[' + index + '][create_package]" value="1"' + (createPackage ? ' checked' : '') + '> Karton</label></td>' +
-          '<td><input type="text" class="dg-input--compact" name="lines[' + index + '][package_barcode]" value="' + packageBarcode + '" placeholder="optional"></td>'
-        : '<td><input type="text" class="dg-input--compact" name="lines[' + index + '][note]" placeholder="bei FEFO-Abweichung"></td>' +
-          '<td><input type="text" class="dg-input--compact" name="lines[' + index + '][package_barcode]" value="' + packageBarcode + '" placeholder="Karton-Scan"></td>') +
+          '<td><label><input type="checkbox" name="lines[' + index + '][create_package]" value="1"' + (createPackage ? ' checked' : '') + '> ' + dgScriptText('Karton') + '</label></td>' +
+          '<td><input type="text" class="dg-input--compact" name="lines[' + index + '][package_barcode]" value="' + packageBarcode + '" placeholder="' + dgScriptText('optional') + '"></td>'
+        : '<td><input type="text" class="dg-input--compact" name="lines[' + index + '][note]" placeholder="' + dgScriptText('bei FEFO-Abweichung') + '"></td>' +
+          '<td><input type="text" class="dg-input--compact" name="lines[' + index + '][package_barcode]" value="' + packageBarcode + '" placeholder="' + dgScriptText('Karton-Scan') + '"></td>') +
       '<td><button type="button" class="dg-button dg-button--small dg-line-remove">×</button></td>';
 
     tbody.appendChild(tr);
@@ -125,12 +125,12 @@
         fefo_lot_code: article ? article.fefo_lot_code : '',
         fefo_expiry_date: article ? article.fefo_expiry_date : '',
       }, mode);
-      showScanMessage(messageEl, data.label + ' — Karton zur Liste hinzugefügt.', 'success');
+      showScanMessage(messageEl, data.label + ' ' + dgScriptText('— Karton zur Liste hinzugefügt.'), 'success');
       return;
     }
 
     if (type === 'place' && place) {
-      showScanMessage(messageEl, 'Platz gescannt: ' + (place.position_code || place.code) + '. Nächsten Artikel scannen.', 'info');
+      showScanMessage(messageEl, dgScriptText('Platz gescannt:') + ' ' + (place.position_code || place.code) + '' + dgScriptText('. Nächsten Artikel scannen.'), 'info');
       window.dgLagerPendingPlaceId = place.id;
       return;
     }
@@ -156,7 +156,7 @@
         fefo_expiry_date: article.fefo_expiry_date || '',
       }, mode);
       window.dgLagerPendingPlaceId = null;
-      showScanMessage(messageEl, data.label + ' — Charge/Serie hinzugefügt.', 'success');
+      showScanMessage(messageEl, data.label + ' ' + dgScriptText('— Charge/Serie hinzugefügt.'), 'success');
       return;
     }
 
@@ -180,18 +180,18 @@
         fefo_lot_id: article.fefo_lot_id || 0,
       }, mode);
       window.dgLagerPendingPlaceId = null;
-      var msg = 'Artikel hinzugefügt: ' + article.title;
+      var msg = dgScriptText('Artikel hinzugefügt:') + ' ' + article.title;
       if (article.property_hint) {
         msg += ' · ' + article.property_hint;
       }
       if (mode === 'issue' && article.fefo_lot_code) {
-        msg += ' · FEFO-Vorschlag: ' + article.fefo_lot_code;
+        msg += ' ' + dgScriptText('· FEFO-Vorschlag:') + ' ' + article.fefo_lot_code;
       }
       showScanMessage(messageEl, msg, article.is_hazardous ? 'warning' : 'success');
       return;
     }
 
-    showScanMessage(messageEl, 'Scan nicht zuordenbar.', 'warning');
+    showScanMessage(messageEl, dgScriptText('Scan nicht zuordenbar.'), 'warning');
   }
 
   function attachCameraButton(form) {
@@ -207,7 +207,7 @@
     btn.type = 'button';
     btn.className = 'dg-button dg-button--small dg-camera-scan-btn';
     btn.setAttribute('data-camera-scan-trigger', '1');
-    btn.textContent = 'Kamera';
+    btn.textContent = dgScriptText('Kamera');
     btn.addEventListener('click', function () {
       window.dgLagerCameraScan.open(function (code) {
         input.value = code;
@@ -230,11 +230,11 @@
       event.preventDefault();
       const code = (input.value || '').trim();
       if (code === '') {
-        showScanMessage(messageEl, 'Bitte Strichcode eingeben oder scannen.', 'warning');
+        showScanMessage(messageEl, dgScriptText('Bitte Strichcode eingeben oder scannen.'), 'warning');
         return;
       }
 
-      showScanMessage(messageEl, 'Suche …', 'info');
+      showScanMessage(messageEl, dgScriptText('Suche …'), 'info');
       const url = scanApiUrl + '?action=scan&code=' + encodeURIComponent(code);
       fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
         .then(function (res) {
@@ -244,7 +244,7 @@
         })
         .then(function (result) {
           if (!result.ok || !result.body.success) {
-            showScanMessage(messageEl, (result.body && result.body.message) || 'Strichcode nicht gefunden.', 'error');
+            showScanMessage(messageEl, (result.body && result.body.message) || dgScriptText('Strichcode nicht gefunden.'), 'error');
             return;
           }
           applyScanResult(result.body.data, tbody, mode, messageEl);
@@ -252,7 +252,7 @@
           input.focus();
         })
         .catch(function () {
-          showScanMessage(messageEl, 'Netzwerkfehler beim Scan.', 'error');
+          showScanMessage(messageEl, dgScriptText('Netzwerkfehler beim Scan.'), 'error');
         });
     });
   }

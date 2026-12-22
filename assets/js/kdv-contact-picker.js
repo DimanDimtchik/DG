@@ -66,7 +66,7 @@
   function renderItems(items) {
     if (!items || !items.length) {
       contactResults.innerHTML =
-        '<div class="dg-voucher-contact-results__empty">Keine Kontakte gefunden.</div>';
+        '<div class="dg-voucher-contact-results__empty">' + dgScriptText('Keine Kontakte gefunden.') + '</div>';
       contactResults.hidden = false;
       return;
     }
