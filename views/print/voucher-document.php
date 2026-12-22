@@ -15,6 +15,7 @@
 /** @var string $legalNotice */
 /** @var string $footerNotice */
 /** @var array{holder: string, iban: string, bank: string, bic: string}|null $primaryBank */
+/** @var array{holder: string, iban: string, bank: string, bic: string, amount_display?: string, purpose?: string, qr_svg?: string, qr_src?: string}|null $paymentBlock */
 /** @var string $documentStatusLabel */
 /** @var array{net: float, tax: float, gross: float, by_rate: list<array{rate: int, net: float, tax: float, gross: float}>}|null $totalsBreakdown */
 /** @var string $introTextResolved */
@@ -388,19 +389,62 @@ $mailSumTdNumStyle = $mailOn
   </div>
 <?php endif; ?>
 
-<?php if ($books && $primaryBank !== null) : ?>
+<?php
+$paymentBlock = is_array($paymentBlock ?? null) ? $paymentBlock : null;
+$showPayment = $paymentBlock !== null || ($books && is_array($primaryBank ?? null));
+$pay = $paymentBlock ?? (is_array($primaryBank ?? null) ? $primaryBank : []);
+$qrSrc = trim((string) ($paymentBlock['qr_src'] ?? ''));
+$qrSvg = (string) ($paymentBlock['qr_svg'] ?? '');
+$mailBankTable = !empty($forEmail)
+    ? ' style="margin-top:8px;border-collapse:collapse;"'
+    : '';
+$mailBankTd = !empty($forEmail)
+    ? ' style="border:none;padding:0;vertical-align:top;"'
+    : '';
+$mailBankQrTd = !empty($forEmail)
+    ? ' style="border:none;padding:0 0 0 12px;vertical-align:top;"'
+    : '';
+?>
+<?php if ($showPayment) : ?>
   <div class="vd-bank"<?= !empty($forEmail) ? ' style="margin-top:16px;font-size:12px;"' : '' ?>>
-    <strong><?= View::escape($docText('crm.documents.payment_info', 'Zahlungsinformationen')) ?></strong><br>
-    <?php if (($primaryBank['holder'] ?? '') !== '') : ?>
-      <?= View::keep((string) $primaryBank['holder']) ?><br>
-    <?php endif; ?>
-    IBAN <?= View::keep((string) ($primaryBank['iban'] ?? '')) ?>
-    <?php if (($primaryBank['bank'] ?? '') !== '') : ?>
-      · <?= View::escape((string) $primaryBank['bank']) ?>
-    <?php endif; ?>
-    <?php if (($primaryBank['bic'] ?? '') !== '') : ?>
-      · BIC <?= View::keep((string) $primaryBank['bic']) ?>
-    <?php endif; ?>
+    <strong><?= View::escape($docText('crm.documents.payment_info', 'Zahlungsinformationen')) ?></strong>
+    <table class="vd-bank__layout"<?= $mailBankTable ?>>
+      <tr>
+        <td<?= $mailBankTd ?>>
+          <?php if (($pay['holder'] ?? '') !== '') : ?>
+            <?= View::escape($docText('crm.documents.account_holder', 'Kontoinhaber')) ?>:
+            <?= View::keep((string) $pay['holder']) ?><br>
+          <?php endif; ?>
+          IBAN <?= View::keep((string) ($primaryBank['iban'] ?? ($pay['iban'] ?? ''))) ?><br>
+          <?php if (($pay['bank'] ?? '') !== '') : ?>
+            <?= View::escape((string) $pay['bank']) ?><br>
+          <?php endif; ?>
+          <?php if (($pay['bic'] ?? '') !== '') : ?>
+            BIC <?= View::keep((string) $pay['bic']) ?><br>
+          <?php endif; ?>
+          <?php if ($paymentBlock !== null && ($paymentBlock['amount_display'] ?? '') !== '') : ?>
+            <?= View::escape($docText('crm.documents.payment_amount', 'Betrag')) ?>:
+            <?= View::keep((string) $paymentBlock['amount_display']) ?><br>
+          <?php endif; ?>
+          <?php if ($paymentBlock !== null && ($paymentBlock['purpose'] ?? '') !== '') : ?>
+            <?= View::escape($docText('crm.documents.payment_reference', 'Verwendungszweck')) ?>:
+            <?= View::keep((string) $paymentBlock['purpose']) ?>
+          <?php endif; ?>
+        </td>
+        <?php if ($qrSrc !== '' || $qrSvg !== '') : ?>
+          <td class="vd-bank__qr"<?= $mailBankQrTd ?>>
+            <?php if ($qrSrc !== '') : ?>
+              <img src="<?= View::escape($qrSrc) ?>" width="120" height="120" alt="GiroCode"<?= !empty($forEmail) ? ' style="display:block;width:120px;height:120px;"' : '' ?>>
+            <?php else : ?>
+              <?= $qrSvg ?>
+            <?php endif; ?>
+            <div class="vd-bank__hint"<?= !empty($forEmail) ? ' style="margin-top:4px;font-size:11px;color:#5c6678;"' : '' ?>>
+              <?= View::escape($docText('crm.documents.girocode_hint', 'GiroCode — in der Banking-App scannen.')) ?>
+            </div>
+          </td>
+        <?php endif; ?>
+      </tr>
+    </table>
   </div>
 <?php endif; ?>
 

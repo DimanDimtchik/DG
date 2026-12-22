@@ -4,6 +4,8 @@ declare(strict_types=1);
 /** Druck/PDF und E-Mail-HTML für Ausgangsbelege. */
 final class VoucherDocumentPrintService
 {
+    public const GIRO_CID = 'dg-beleg-girocode';
+
     /**
      * @param array<string, mixed> $voucher
      * @param array{show_chain?: bool, for_email?: bool, customer_facing?: bool} $options
@@ -202,6 +204,24 @@ final class VoucherDocumentPrintService
             $footerNotice = '';
         }
 
+        $totalsBreakdown = self::totalsBreakdown($items, $voucher);
+        $giftRedemptions = GiftVoucherRepository::redemptionsForVoucher((int) ($voucher['id'] ?? 0));
+        $paymentBlock = self::invoicePaymentBlock(
+            $voucher,
+            $books,
+            $totalsBreakdown,
+            $finalSummary,
+            $giftRedemptions,
+            $forEmail,
+            $forPdf
+        );
+        $primaryBank = $paymentBlock === null ? null : [
+            'holder' => (string) $paymentBlock['holder'],
+            'iban' => (string) $paymentBlock['iban'],
+            'bank' => (string) $paymentBlock['bank'],
+            'bic' => (string) $paymentBlock['bic'],
+        ];
+
         $kleinunternehmerHint = '';
         if ($books && $customerFacing) {
             $kleinunternehmerHint = DocumentLocale::factoryText(
@@ -257,7 +277,8 @@ final class VoucherDocumentPrintService
             'customerBlock' => self::customerBlock($voucher, $contact, $documentLocale),
             'legalNotice' => $legalNotice,
             'footerNotice' => $footerNotice,
-            'primaryBank' => self::primaryBankAccount(),
+            'primaryBank' => $primaryBank,
+            'paymentBlock' => $paymentBlock,
             'documentStatusLabel' => $customerFacing
                 ? ''
                 : VoucherDocumentStatus::label((string) ($voucher['document_status'] ?? '')),
@@ -272,8 +293,8 @@ final class VoucherDocumentPrintService
             'logoAlt' => self::documentLogoAlt(),
             'logoShapeClass' => AppearanceSettings::logoShapeClass(),
             'mandatoryLines' => self::mandatoryLines($documentLocale),
-            'totalsBreakdown' => self::totalsBreakdown($items, $voucher),
-            'giftRedemptions' => GiftVoucherRepository::redemptionsForVoucher((int) ($voucher['id'] ?? 0)),
+            'totalsBreakdown' => $totalsBreakdown,
+            'giftRedemptions' => $giftRedemptions,
             'introTextResolved' => $introText,
             'footerTextResolved' => $footerText,
             'validUntil' => $validUntil,
@@ -867,7 +888,7 @@ final class VoucherDocumentPrintService
                 continue;
             }
             $iban = strtoupper(str_replace(' ', '', trim((string) ($row['iban'] ?? ''))));
-            if ($iban === '') {
+            if ($iban === '' || !EpcQrCode::isValidIban($iban)) {
                 continue;
             }
             $withIban[] = $row;
@@ -884,7 +905,7 @@ final class VoucherDocumentPrintService
             }
         }
         if ($chosen === null) {
-            // Erstes Giro mit IBAN, sonst erste IBAN (auch Kreditkarte mit IBAN).
+            // Erstes gültiges Giro, sonst erste gültige IBAN.
             foreach ($withIban as $row) {
                 if (($row['type'] ?? '') === 'giro') {
                     $chosen = $row;
@@ -900,6 +921,208 @@ final class VoucherDocumentPrintService
             'bank' => trim((string) ($chosen['bank_name'] ?? '')),
             'bic' => trim((string) ($chosen['bic'] ?? '')),
         ];
+    }
+
+    /**
+     * Zahlungsbetrag wie auf dem Beleg: Restbetrag der Schlussrechnung, sonst Zahlbetrag.
+     *
+     * @param array<string, mixed> $voucher
+     * @param array{gross?: float|int|string} $totals
+     * @param array<string, mixed>|null $finalSummary
+     * @param list<array<string, mixed>> $giftRedemptions
+     */
+    public static function payableAmount(
+        array $voucher,
+        array $totals,
+        ?array $finalSummary,
+        array $giftRedemptions
+    ): float {
+        if (is_array($finalSummary) && ($finalSummary['partials'] ?? []) !== []) {
+            return round(max(0.0, (float) ($finalSummary['remaining'] ?? 0)), 2);
+        }
+
+        $gross = VoucherRepository::parseMoney($totals['gross'] ?? ($voucher['gross_amount'] ?? 0));
+        $discount = VoucherRepository::parseMoney($voucher['discount_amount'] ?? 0);
+        $gift = VoucherRepository::parseMoney($voucher['gift_redeemed_amount'] ?? 0);
+        if ($gift <= 0.0 && $giftRedemptions !== []) {
+            foreach ($giftRedemptions as $row) {
+                if (!is_array($row)) {
+                    continue;
+                }
+                $gift += VoucherRepository::parseMoney($row['amount_gross'] ?? 0);
+            }
+            $gift = round($gift, 2);
+        }
+
+        return round(max(0.0, $gross - $discount - $gift), 2);
+    }
+
+    /**
+     * Zahlungsblock nur für buchbare Ausgangsrechnung mit gültiger IBAN und Betrag.
+     *
+     * @param array<string, mixed> $voucher
+     * @param array{gross?: float|int|string} $totals
+     * @param array<string, mixed>|null $finalSummary
+     * @param list<array<string, mixed>> $giftRedemptions
+     * @param array{holder?: string, iban?: string, bank?: string, bic?: string}|null $bank
+     * @return array{
+     *   holder: string,
+     *   iban: string,
+     *   bank: string,
+     *   bic: string,
+     *   amount: float,
+     *   amount_display: string,
+     *   purpose: string,
+     *   qr_payload: string,
+     *   qr_svg: string,
+     *   qr_png: string,
+     *   qr_src: string,
+     *   qr_cid: string
+     * }|null
+     */
+    public static function invoicePaymentBlock(
+        array $voucher,
+        bool $books,
+        array $totals,
+        ?array $finalSummary,
+        array $giftRedemptions,
+        bool $forEmail,
+        bool $forPdf,
+        ?array $bank = null
+    ): ?array {
+        $voucherType = VoucherRepository::normalizeVoucherType((string) ($voucher['voucher_type'] ?? 'income'));
+        if (!$books || $voucherType !== 'income') {
+            return null;
+        }
+
+        $bank = $bank ?? self::primaryBankAccount();
+        if ($bank === null) {
+            return null;
+        }
+
+        $iban = strtoupper(str_replace(' ', '', trim((string) ($bank['iban'] ?? ''))));
+        if ($iban === '' || !EpcQrCode::isValidIban($iban)) {
+            return null;
+        }
+
+        $amount = self::payableAmount($voucher, $totals, $finalSummary, $giftRedemptions);
+        if ($amount <= 0.0) {
+            return null;
+        }
+
+        $holder = trim((string) ($bank['holder'] ?? ''));
+        if ($holder === '') {
+            $holder = CompanySettings::displayName();
+        }
+        $bic = strtoupper(str_replace(' ', '', trim((string) ($bank['bic'] ?? ''))));
+        $purpose = trim((string) ($voucher['invoice_number'] ?? ''));
+
+        $transfer = [
+            'recipient_name' => $holder,
+            'recipient_iban' => $iban,
+            'recipient_bic' => $bic,
+            'amount' => $amount,
+            'currency' => 'EUR',
+            'purpose' => $purpose,
+        ];
+        $payload = '';
+        $svg = '';
+        $png = '';
+        $src = '';
+        if (EpcQrCode::isPayable($transfer)) {
+            $payload = EpcQrCode::payload($transfer);
+            $svg = QrCodeSvg::render($payload, 3, 2, 'GiroCode');
+            $png = self::giroQrPng($payload);
+            if ($forEmail) {
+                $src = $png !== ''
+                    ? 'cid:' . self::GIRO_CID
+                    : ($svg !== '' ? 'data:image/svg+xml;base64,' . base64_encode($svg) : '');
+            } elseif ($forPdf) {
+                $src = $svg !== '' ? 'data:image/svg+xml;base64,' . base64_encode($svg) : '';
+            }
+        }
+
+        return [
+            'holder' => $holder,
+            'iban' => $iban,
+            'bank' => trim((string) ($bank['bank'] ?? '')),
+            'bic' => $bic,
+            'amount' => $amount,
+            'amount_display' => number_format($amount, 2, ',', '.') . ' €',
+            'purpose' => $purpose,
+            'qr_payload' => $payload,
+            'qr_svg' => $svg,
+            'qr_png' => $png,
+            'qr_src' => $src,
+            'qr_cid' => self::GIRO_CID,
+        ];
+    }
+
+    /**
+     * PNG desselben GiroCodes für Mailprogramme, die SVG nicht anzeigen.
+     */
+    public static function giroQrPng(string $payload): string
+    {
+        $payload = trim($payload);
+        if ($payload === '' || !extension_loaded('gd') || !function_exists('imagepng')) {
+            return '';
+        }
+        $file = DG_ROOT . '/vendor/phpqrcode/phpqrcode.php';
+        if (!is_readable($file)) {
+            return '';
+        }
+        require_once $file;
+        if (!class_exists('QRcode')) {
+            return '';
+        }
+
+        $tmp = tempnam(sys_get_temp_dir(), 'dgqr');
+        if (!is_string($tmp) || $tmp === '') {
+            return '';
+        }
+        try {
+            $level = defined('QR_ECLEVEL_M') ? QR_ECLEVEL_M : 1;
+            QRcode::png($payload, $tmp, $level, 4, 2);
+            $png = (string) file_get_contents($tmp);
+        } catch (Throwable) {
+            $png = '';
+        } finally {
+            @unlink($tmp);
+        }
+
+        return str_starts_with($png, "\x89PNG") ? $png : '';
+    }
+
+    /**
+     * Eingebetteter GiroCode für die Belegmail.
+     *
+     * @param array<string, mixed> $voucher
+     * @return list<array{filename: string, content: string, mime: string, disposition: string, cid: string}>
+     */
+    public static function emailGiroAttachments(array $voucher): array
+    {
+        $context = self::buildContext($voucher, [
+            'show_chain' => false,
+            'for_email' => true,
+            'customer_facing' => true,
+        ]);
+        $block = $context['paymentBlock'] ?? null;
+        if (!is_array($block)) {
+            return [];
+        }
+        $png = (string) ($block['qr_png'] ?? '');
+        $src = (string) ($block['qr_src'] ?? '');
+        if ($png === '' || $src !== 'cid:' . self::GIRO_CID) {
+            return [];
+        }
+
+        return [[
+            'filename' => 'girocode.png',
+            'content' => $png,
+            'mime' => 'image/png',
+            'disposition' => 'inline',
+            'cid' => self::GIRO_CID,
+        ]];
     }
 
     public static function legalNotice(string $kind, bool $books): string
