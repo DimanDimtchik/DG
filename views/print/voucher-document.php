@@ -7,6 +7,7 @@
 /** @var array<string, mixed>|null $finalSummary */
 /** @var bool $books */
 /** @var bool $forEmail */
+/** @var bool $forPdf */
 /** @var bool $showChain */
 /** @var bool $customerFacing */
 /** @var array{name: string, lines: list<string>} $companyBlock */
@@ -26,6 +27,7 @@ $date = (string) ($voucher['voucher_date'] ?? '');
 $delivery = (string) ($voucher['delivery_date'] ?? '');
 $description = trim((string) ($voucher['description'] ?? ''));
 $customerFacing = !empty($customerFacing);
+$forPdf = !empty($forPdf);
 $introText = trim((string) ($introTextResolved ?? ($voucher['document_intro_text'] ?? '')));
 $footerText = trim((string) ($footerTextResolved ?? ($voucher['document_footer_text'] ?? '')));
 $notes = trim((string) ($internalNotes ?? ''));
@@ -89,7 +91,7 @@ $keepDocLine = static function (string $line) use ($docText): string {
     ]);
 };
 ?>
-<?php if (empty($forEmail)) : ?>
+<?php if (empty($forEmail) && empty($forPdf)) : ?>
   <div class="vd-fold-marks" aria-hidden="true"></div>
 <?php endif; ?>
 

@@ -4,7 +4,7 @@
 > Ziel: Rechnungsmail, Lieferschein-PDF und Terminmail auf Dev so, dass Logo, Positionen, Zahlung und Kalenderdatei beim Empfänger ankommen.  
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md). Keine Plan-Codes in Endnutzer-Texten.
 
-Stand: **2026-12-22** — **RM0 ✅** Plan · **RM1 ✅** Logo · **RM2 ✅** Tabelle. Als Nächstes **RM3**. Befund aus den Dev-Mails vom 21.12.2026 (Rechnung 12, Lieferschein 2, Terminbestätigung, Neue Buchung).
+Stand: **2026-12-22** — **RM0 ✅** Plan · **RM1 ✅** Logo · **RM2 ✅** Tabelle · **RM3 ✅** PDF. Als Nächstes **RM4**. Befund aus den Dev-Mails vom 21.12.2026 (Rechnung 12, Lieferschein 2, Terminbestätigung, Neue Buchung).
 
 ---
 
@@ -29,7 +29,7 @@ Stand: **2026-12-22** — **RM0 ✅** Plan · **RM1 ✅** Logo · **RM2 ✅** Ta
 5. Kein Tenant-Hardcode. Firmendaten nur aus der Instanz.
 6. Agent: Commit + PR, **nicht** mergen.
 
-**Chat-Prompt:** `Nur Mini-ID RM3 laut docs/BELEG-MAIL-PDF-REST-PLAN.md. Keine anderen Dateien außer den genannten. Am Ende Selftest nennen.`
+**Chat-Prompt:** `Nur Mini-ID RM4 laut docs/BELEG-MAIL-PDF-REST-PLAN.md. Keine anderen Dateien außer den genannten. Am Ende Selftest nennen.`
 
 ---
 
@@ -42,7 +42,7 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 | RM0 | Plan und Befund festhalten | [x] |
 | RM1 | Beleglogo in Mail und PDF | [x] |
 | RM2 | Positionen und Summen in der Belegmail als Tabelle | [x] |
-| RM3 | PDF für Dompdf: Logo, Spalten, Beträge, eine Seite | [ ] |
+| RM3 | PDF für Dompdf: Logo, Spalten, Beträge, eine Seite | [x] |
 | RM4 | Zahlungsblock und GiroCode auf der Rechnung | [ ] |
 | RM5 | `.ics` an Terminbestätigung, Absage und interne Buchungsmail | [ ] |
 | RM6 | Selftests und erneuter Versand auf Dev | [ ] |
@@ -68,6 +68,7 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 - Kein Bildschirm-A4, keine Faltmarken, keine Leerseiten.
 - Logo eingebettet. Rechte Firmenspalte, Spalte Brutto und Summenbeträge vollständig.
 - Fertig, wenn Rechnung und Lieferschein als einseitige, vollständige PDFs entstehen.
+- Selftest: `php bin/beleg-mail-pdf-rm3-selftest.php`
 
 ### RM4 — Bank und GiroCode
 

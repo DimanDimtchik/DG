@@ -45,7 +45,12 @@ final class VoucherDocumentPrintService
             'voucher-document',
             $context,
             (string) $context['pageTitle'],
-            ['document_styles' => true, 'hide_print_button' => true, 'html_lang' => (string) ($context['documentLocale'] ?? 'de')]
+            [
+                'document_styles' => true,
+                'hide_print_button' => true,
+                'for_pdf' => true,
+                'html_lang' => (string) ($context['documentLocale'] ?? 'de'),
+            ]
         );
     }
 
@@ -244,6 +249,7 @@ final class VoucherDocumentPrintService
             'finalSummary' => $finalSummary,
             'books' => $books,
             'forEmail' => $forEmail,
+            'forPdf' => $forPdf,
             'showChain' => $showChain,
             'customerFacing' => $customerFacing,
             'pageTitle' => $pageTitle,
