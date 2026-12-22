@@ -132,9 +132,9 @@ $plan = (string) file_get_contents($root . '/docs/MITARBEITER-APP-AUFTRAG-REST-P
 assertMaa3b(preg_match('/\|\s*MAA3b\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt MAA3b ab');
 assertMaa3b(preg_match('/\|\s*MAA3c\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt den Standwechsel der Staff-API ab');
 
+assertMaa3b(preg_match('/\|\s*MAA3d\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt die Ausführung in der App ab');
 $app = (string) file_get_contents($root . '/apps/mitarbeiter/lib/jobs_tab.dart');
-assertMaa3b(!str_contains($app, 'acceptance/photo') && !str_contains($app, 'acceptance/fulfill'), 'App schreibt die Abnahme in diesem Schritt noch nicht');
-assertMaa3b(!str_contains($app, 'image_picker'), 'App wählt in diesem Schritt noch kein Foto');
+assertMaa3b(str_contains($app, 'acceptance/photo') && str_contains($app, 'acceptance/fulfill'), 'App schreibt Abnahme und Foto');
 
 require $root . '/src/Settings/OrderFulfillmentSettings.php';
 require $root . '/src/Order/OrderJobRepository.php';

@@ -124,6 +124,7 @@ require $root . '/src/Order/OrderJobService.php';
 require $root . '/src/Order/OrderJobEquipmentService.php';
 require $root . '/src/Order/OrderJobTimeService.php';
 require $root . '/src/Order/OrderJobAcceptanceService.php';
+require $root . '/src/Order/OrderJobAcceptancePhotoStorage.php';
 require $root . '/src/Order/OrderJobDispatchService.php';
 require $root . '/src/Mobile/MobileStaffApi.php';
 

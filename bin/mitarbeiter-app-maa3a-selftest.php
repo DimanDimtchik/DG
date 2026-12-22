@@ -110,12 +110,15 @@ $plan = (string) file_get_contents($root . '/docs/MITARBEITER-APP-AUFTRAG-REST-P
 assertMaa3a(preg_match('/\|\s*MAA3a\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt MAA3a ab');
 assertMaa3a(preg_match('/\|\s*MAA3b\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt die Abnahme der Staff-API ab');
 
+assertMaa3a(preg_match('/\|\s*MAA3d\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt die Ausführung in der App ab');
 $app = (string) file_get_contents($root . '/apps/mitarbeiter/lib/jobs_tab.dart');
-assertMaa3a(!str_contains($app, '.post('), 'App schreibt die Bemerkung in diesem Schritt noch nicht');
+assertMaa3a(str_contains($app, '/notes'), 'App schreibt die Bemerkung am eigenen Auftrag');
 
 require $root . '/src/Settings/OrderFulfillmentSettings.php';
 require $root . '/src/Order/OrderJobRepository.php';
 require $root . '/src/Order/OrderJobService.php';
+require $root . '/src/Order/OrderJobAcceptanceService.php';
+require $root . '/src/Order/OrderJobAcceptancePhotoStorage.php';
 require $root . '/src/Mobile/MobileStaffApi.php';
 
 Database::$pdo = new PDO('sqlite::memory:');

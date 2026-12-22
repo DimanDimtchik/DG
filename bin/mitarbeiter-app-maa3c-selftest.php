@@ -130,11 +130,11 @@ assertMaa3c(str_contains($service, 'function isCloseOrCancelStatus('), 'Auftragd
 
 $plan = (string) file_get_contents($root . '/docs/MITARBEITER-APP-AUFTRAG-REST-PLAN.md');
 assertMaa3c(preg_match('/\|\s*MAA3c\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt MAA3c ab');
-assertMaa3c(str_contains($plan, 'Nächste Mini-ID: **MAA3d**'), 'Plan nennt MAA3d als nächsten Schritt');
+assertMaa3c(preg_match('/\|\s*MAA3d\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt die Ausführung in der App ab');
 
 $app = (string) file_get_contents($root . '/apps/mitarbeiter/lib/jobs_tab.dart');
-assertMaa3c(!str_contains($app, '/status'), 'App wechselt den Stand in diesem Schritt noch nicht');
-assertMaa3c(!str_contains($app, 'changeStatus'), 'App ruft den Standwechsel in diesem Schritt noch nicht');
+assertMaa3c(str_contains($app, '/status'), 'App setzt den nächsten Stand');
+assertMaa3c(!str_contains($app, 'Abschließen') && !str_contains($app, 'Abbrechen'), 'App bietet Abschluss und Abbruch nicht an');
 
 require $root . '/src/Settings/OrderFulfillmentSettings.php';
 require $root . '/src/Accounting/VoucherDocumentKind.php';
@@ -337,6 +337,14 @@ assertMaa3c(maa3cStatusEventCount(21) === 0, 'fremder Kopf schreibt kein Ereigni
 $changed = MobileStaffApi::changeStaffJobStatus(1, 20, 'waiting');
 assertMaa3c(is_array($changed), 'erlaubter Wechsel liefert die Akte');
 assertMaa3c(($changed['status'] ?? '') === 'waiting', 'Akte zeigt den neuen Stand');
+$nextKeys = [];
+foreach (($changed['next_statuses'] ?? []) as $nextRow) {
+    if (is_array($nextRow)) {
+        $nextKeys[] = strtolower(trim((string) ($nextRow['key'] ?? '')));
+    }
+}
+assertMaa3c($nextKeys !== [], 'Akte nennt die Folgestände');
+assertMaa3c(!in_array('closed', $nextKeys, true) && !in_array('cancelled', $nextKeys, true), 'Folgestände ohne Abschluss und ohne Abbruch');
 assertMaa3c(($changed['status_label'] ?? '') === 'Wartet', 'Akte zeigt die Bezeichnung');
 assertMaa3c(
     (string) Database::pdo()->query('SELECT fulfillment_status FROM dg_order_jobs WHERE id = 20')->fetchColumn() === 'waiting',
@@ -417,6 +425,20 @@ try {
 assertMaa3c($closedWrite, 'abgeschlossener Kopf wechselt den Stand nicht');
 
 SettingsStore::$values['order_fulfillment'] = $modulesOn;
+$blockedFile = MobileStaffApi::jobFilePayload(1, 24);
+assertMaa3c(is_array($blockedFile) && ($blockedFile['status_change_blocked'] ?? false) === true, 'offene Pflicht markiert den Wechsel als gesperrt');
+assertMaa3c(
+    ($blockedFile['status_change_block_reason'] ?? '') === OrderJobService::acceptanceBlockMessage(),
+    'gesperrte Akte nennt den Grund'
+);
+$blockedNext = [];
+foreach (($blockedFile['next_statuses'] ?? []) as $nextRow) {
+    if (is_array($nextRow)) {
+        $blockedNext[] = strtolower(trim((string) ($nextRow['key'] ?? '')));
+    }
+}
+assertMaa3c($blockedNext !== [], 'gesperrte Akte zeigt weiter die Folgestände');
+assertMaa3c(!in_array('cancelled', $blockedNext, true), 'gesperrte Akte bietet den Abbruch nicht an');
 $blocked = false;
 try {
     MobileStaffApi::changeStaffJobStatus(1, 24, 'waiting');

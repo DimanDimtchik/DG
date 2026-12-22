@@ -1,12 +1,54 @@
+import 'dart:io' show File;
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 import 'api_client.dart';
 import 'format_de.dart';
 
+/// Woher der Fotonachweis kommt. Die Wahl startet erst nach einem Tipp.
+enum JobPhotoSource { camera, gallery }
+
+/// Ausgewähltes Foto. Der Pfad bleibt lokal, bis die App ihn hochlädt.
+class JobPickedPhoto {
+  const JobPickedPhoto({required this.path, required this.name});
+  final String path;
+  final String name;
+}
+
+typedef JobPhotoPicker = Future<JobPickedPhoto?> Function(JobPhotoSource source);
+
+const _photoExtensions = ['jpg', 'jpeg', 'png', 'webp'];
+const _photoMaxBytes = 25 * 1024 * 1024;
+
+/// Kamera oder Galerie. Ohne Nutzeraktion wird nichts geöffnet.
+Future<JobPickedPhoto?> pickJobPhoto(JobPhotoSource source) async {
+  if (source == JobPhotoSource.camera) {
+    final shot = await ImagePicker().pickImage(source: ImageSource.camera);
+    if (shot == null) return null;
+    final name = shot.name.trim().isNotEmpty ? shot.name.trim() : 'foto.jpg';
+    return JobPickedPhoto(path: shot.path, name: name);
+  }
+  final picked = await FilePicker.platform.pickFiles(
+    type: FileType.custom,
+    allowedExtensions: _photoExtensions,
+  );
+  if (picked == null || picked.files.isEmpty) return null;
+  final file = picked.files.first;
+  final path = file.path;
+  if (path == null || path.isEmpty) {
+    throw ApiException('Die ausgewählte Datei konnte nicht gelesen werden.');
+  }
+  final name = file.name.trim().isNotEmpty ? file.name.trim() : 'foto.jpg';
+  return JobPickedPhoto(path: path, name: name);
+}
+
 /// Liste der eigenen offenen Aufträge. Tipp öffnet die Akte.
 class JobsTab extends StatefulWidget {
-  const JobsTab({super.key, required this.client});
+  const JobsTab({super.key, required this.client, this.pickPhoto});
   final ApiClient client;
+  final JobPhotoPicker? pickPhoto;
 
   @override
   State<JobsTab> createState() => _JobsTabState();
@@ -75,7 +117,11 @@ class _JobsTabState extends State<JobsTab> {
     if (id < 1) return;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => JobFilePage(client: widget.client, jobId: id),
+        builder: (_) => JobFilePage(
+          client: widget.client,
+          jobId: id,
+          pickPhoto: widget.pickPhoto,
+        ),
       ),
     );
     if (mounted) {
@@ -146,20 +192,30 @@ class _JobsTabState extends State<JobsTab> {
   }
 }
 
-/// Akte eines zugewiesenen Auftrags. Nur lesen.
+/// Akte eines zugewiesenen Auftrags. Abnahme, Foto, Bemerkung und Stand.
 class JobFilePage extends StatefulWidget {
-  const JobFilePage({super.key, required this.client, required this.jobId});
+  const JobFilePage({
+    super.key,
+    required this.client,
+    required this.jobId,
+    this.pickPhoto,
+  });
   final ApiClient client;
   final int jobId;
+  final JobPhotoPicker? pickPhoto;
 
   @override
   State<JobFilePage> createState() => _JobFilePageState();
 }
 
 class _JobFilePageState extends State<JobFilePage> {
+  final _noteCtrl = TextEditingController();
   Map<String, dynamic>? _file;
   String? _loadError;
+  String? _actionError;
+  String? _chosenStatus;
   bool _loading = true;
+  bool _busy = false;
 
   @override
   void initState() {
@@ -167,19 +223,45 @@ class _JobFilePageState extends State<JobFilePage> {
     _load();
   }
 
-  Future<void> _load() async {
+  @override
+  void dispose() {
+    _noteCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _load({bool keepError = false}) async {
     setState(() {
       _loading = true;
       _loadError = null;
+      if (!keepError) _actionError = null;
     });
     try {
       final res = await widget.client.get('/api/mobile/staff/jobs/${widget.jobId}');
       if (!mounted) return;
       if (res['ok'] == true && res['data'] is Map) {
+        var file = Map<String, dynamic>.from(res['data'] as Map);
+        if (file['acceptance'] is Map) {
+          final acceptance = await widget.client.get('/api/mobile/staff/jobs/${widget.jobId}/acceptance');
+          if (!mounted) return;
+          if (acceptance['ok'] == true && acceptance['data'] is Map) {
+            file['acceptance'] = Map<String, dynamic>.from(acceptance['data'] as Map);
+            final again = await widget.client.get('/api/mobile/staff/jobs/${widget.jobId}');
+            if (!mounted) return;
+            if (again['ok'] == true && again['data'] is Map) {
+              final fresh = Map<String, dynamic>.from(again['data'] as Map);
+              fresh['acceptance'] = file['acceptance'];
+              file = fresh;
+            }
+          }
+        }
         setState(() {
           _loading = false;
-          _file = Map<String, dynamic>.from(res['data'] as Map);
+          _file = file;
           _loadError = null;
+          final keys = _nextStatuses(file).map((row) => row['key']!).toSet();
+          if (_chosenStatus != null && !keys.contains(_chosenStatus)) {
+            _chosenStatus = null;
+          }
         });
       } else {
         setState(() {
@@ -196,6 +278,123 @@ class _JobFilePageState extends State<JobFilePage> {
         _loadError = ApiClient.userFacingError(e);
       });
     }
+  }
+
+  Future<void> _run(Future<Map<String, dynamic>> Function() action) async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _actionError = null;
+    });
+    try {
+      final res = await action();
+      if (!mounted) return;
+      if (res['ok'] == true) {
+        await _load();
+      } else {
+        setState(() {
+          _actionError = res['error']?.toString() ?? 'Die Aktion wurde abgelehnt.';
+        });
+      }
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _actionError = ApiClient.userFacingError(e);
+      });
+    } finally {
+      if (mounted) {
+        setState(() => _busy = false);
+      }
+    }
+  }
+
+  Future<void> _saveNote() async {
+    final text = _noteCtrl.text.trim();
+    if (text.isEmpty) {
+      setState(() => _actionError = 'Bitte eine Bemerkung schreiben.');
+      return;
+    }
+    await _run(() => widget.client.post(
+          '/api/mobile/staff/jobs/${widget.jobId}/notes',
+          {'text': text},
+        ));
+    if (mounted && _actionError == null) {
+      _noteCtrl.clear();
+    }
+  }
+
+  Future<void> _fulfill(int itemId) async {
+    await _run(() => widget.client.post(
+          '/api/mobile/staff/jobs/${widget.jobId}/acceptance/fulfill',
+          {'item_id': itemId},
+        ));
+  }
+
+  Future<void> _addPhoto(int itemId) async {
+    final source = await showModalBottomSheet<JobPhotoSource>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: const Text('Kamera'),
+              onTap: () => Navigator.of(ctx).pop(JobPhotoSource.camera),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_outlined),
+              title: const Text('Galerie'),
+              onTap: () => Navigator.of(ctx).pop(JobPhotoSource.gallery),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (source == null || !mounted) return;
+    try {
+      final picker = widget.pickPhoto ?? pickJobPhoto;
+      final photo = await picker(source);
+      if (photo == null || !mounted) return;
+      final problem = _photoProblem(photo);
+      if (problem != null) {
+        setState(() => _actionError = problem);
+        return;
+      }
+      await _run(() => widget.client.postMultipart(
+            '/api/mobile/staff/jobs/${widget.jobId}/acceptance/photo',
+            fields: {'item_id': '$itemId'},
+            fileField: 'acceptance_photo',
+            filePath: photo.path,
+            filename: photo.name,
+          ));
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _actionError = ApiClient.userFacingError(e));
+    }
+  }
+
+  Future<void> _changeStatus() async {
+    final file = _file;
+    if (file == null) return;
+    if (file['status_change_blocked'] == true) {
+      final reason = file['status_change_block_reason']?.toString().trim() ?? '';
+      setState(() {
+        _actionError = reason.isNotEmpty
+            ? reason
+            : 'Standwechsel ist gesperrt, solange ein Pflichtkriterium offen ist oder kein Foto hat.';
+      });
+      return;
+    }
+    final next = _chosenStatus?.trim() ?? '';
+    if (next.isEmpty) {
+      setState(() => _actionError = 'Bitte einen Stand wählen.');
+      return;
+    }
+    await _run(() => widget.client.post(
+          '/api/mobile/staff/jobs/${widget.jobId}/status',
+          {'status': next},
+        ));
   }
 
   @override
@@ -233,13 +432,28 @@ class _JobFilePageState extends State<JobFilePage> {
     final hours = _mapList(file['hours']);
     final acceptance = file['acceptance'];
     final acceptanceItems = acceptance is Map ? _mapList(acceptance['items']) : const <Map<String, dynamic>>[];
+    final nextStatuses = _nextStatuses(file);
+    final blocked = file['status_change_blocked'] == true;
+    final blockReason = file['status_change_block_reason']?.toString().trim() ?? '';
 
-    return RefreshIndicator(
-      onRefresh: _load,
-      child: ListView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-        children: [
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (_actionError != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: Text(
+              _actionError!,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+          ),
+        Expanded(
+          child: RefreshIndicator(
+            onRefresh: _load,
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+              children: [
           _Fact(label: 'Bezeichnung', value: file['title']?.toString() ?? ''),
           if (number.isNotEmpty) _Fact(label: 'Nummer', value: number),
           if (status.isNotEmpty) _Fact(label: 'Stand', value: status),
@@ -291,7 +505,13 @@ class _JobFilePageState extends State<JobFilePage> {
                 child: Text('Keine Abnahmekriterien.'),
               )
             else
-              for (final row in acceptanceItems) _AcceptanceLine(row: row),
+              for (final row in acceptanceItems)
+                _AcceptanceLine(
+                  row: row,
+                  busy: _busy,
+                  onFulfill: _fulfill,
+                  onPhoto: _addPhoto,
+                ),
           ],
           const _SectionTitle('Bemerkungen'),
           if (notes.isEmpty)
@@ -308,6 +528,63 @@ class _JobFilePageState extends State<JobFilePage> {
                 ].join(' · '),
                 value: row['text']?.toString() ?? '',
               ),
+          TextField(
+            controller: _noteCtrl,
+            enabled: !_busy,
+            minLines: 2,
+            maxLines: 4,
+            maxLength: 1000,
+            decoration: const InputDecoration(
+              labelText: 'Bemerkung',
+              hintText: 'Kurzer Hinweis zur Ausführung',
+              border: OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: FilledButton(
+              onPressed: _busy ? null : _saveNote,
+              child: const Text('Bemerkung speichern'),
+            ),
+          ),
+          if (nextStatuses.isNotEmpty || blocked) ...[
+            const _SectionTitle('Nächster Stand'),
+            if (blocked && blockReason.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(blockReason),
+              ),
+            if (nextStatuses.isNotEmpty)
+              DropdownButtonFormField<String>(
+                value: _chosenStatus,
+                decoration: const InputDecoration(
+                  labelText: 'Stand wählen',
+                  border: OutlineInputBorder(),
+                ),
+                items: [
+                  for (final row in nextStatuses)
+                    DropdownMenuItem<String>(
+                      value: row['key'],
+                      child: Text(row['label'] ?? row['key'] ?? ''),
+                    ),
+                ],
+                onChanged: _busy || blocked
+                    ? null
+                    : (value) => setState(() {
+                          _chosenStatus = value;
+                          _actionError = null;
+                        }),
+              ),
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: FilledButton(
+                onPressed: _busy ? null : _changeStatus,
+                child: const Text('Stand setzen'),
+              ),
+            ),
+          ],
           if (hours.isNotEmpty) ...[
             const _SectionTitle('Eigene Stunden'),
             for (final row in hours)
@@ -324,6 +601,61 @@ class _JobFilePageState extends State<JobFilePage> {
                 ].join(' · '),
               ),
           ],
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _AcceptanceLine extends StatelessWidget {
+  const _AcceptanceLine({
+    required this.row,
+    required this.busy,
+    required this.onFulfill,
+    required this.onPhoto,
+  });
+  final Map<String, dynamic> row;
+  final bool busy;
+  final Future<void> Function(int itemId) onFulfill;
+  final Future<void> Function(int itemId) onPhoto;
+
+  @override
+  Widget build(BuildContext context) {
+    final id = int.tryParse('${row['id'] ?? ''}') ?? 0;
+    final label = row['label']?.toString().trim() ?? '';
+    final required = row['is_required'] == true || row['is_required'] == 1;
+    final fulfilled = row['is_fulfilled'] == true || row['is_fulfilled'] == 1;
+    final photos = int.tryParse('${row['photo_count'] ?? 0}') ?? 0;
+    final bits = <String>[
+      required ? 'Pflicht' : 'Zusatz',
+      fulfilled ? 'erfüllt' : 'offen',
+      photos == 1 ? '1 Foto' : '$photos Fotos',
+    ];
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label.isNotEmpty ? label : 'Kriterium'),
+          Text(bits.join(' · '), style: Theme.of(context).textTheme.bodySmall),
+          CheckboxListTile(
+            contentPadding: EdgeInsets.zero,
+            value: fulfilled,
+            onChanged: fulfilled || busy || id < 1 ? null : (_) => onFulfill(id),
+            title: const Text('Erfüllt'),
+            controlAffinity: ListTileControlAffinity.leading,
+          ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: OutlinedButton.icon(
+              onPressed: busy || id < 1 ? null : () => onPhoto(id),
+              icon: const Icon(Icons.add_a_photo_outlined),
+              label: const Text('Foto'),
+            ),
+          ),
         ],
       ),
     );
@@ -352,34 +684,6 @@ class _PositionLine extends StatelessWidget {
               [if (number.isNotEmpty) number, if (qtyText.isNotEmpty) qtyText].join(' · '),
               style: Theme.of(context).textTheme.bodySmall,
             ),
-        ],
-      ),
-    );
-  }
-}
-
-class _AcceptanceLine extends StatelessWidget {
-  const _AcceptanceLine({required this.row});
-  final Map<String, dynamic> row;
-
-  @override
-  Widget build(BuildContext context) {
-    final label = row['label']?.toString().trim() ?? '';
-    final required = row['is_required'] == true || row['is_required'] == 1;
-    final fulfilled = row['is_fulfilled'] == true || row['is_fulfilled'] == 1;
-    final photos = int.tryParse('${row['photo_count'] ?? 0}') ?? 0;
-    final bits = <String>[
-      required ? 'Pflicht' : 'Zusatz',
-      fulfilled ? 'erfüllt' : 'offen',
-      photos == 1 ? '1 Foto' : '$photos Fotos',
-    ];
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label.isNotEmpty ? label : 'Kriterium'),
-          Text(bits.join(' · '), style: Theme.of(context).textTheme.bodySmall),
         ],
       ),
     );
@@ -446,6 +750,37 @@ class _MessagePane extends StatelessWidget {
       ),
     );
   }
+}
+
+String? _photoProblem(JobPickedPhoto photo) {
+  final lower = photo.name.toLowerCase();
+  final okExt = _photoExtensions.any((ext) => lower.endsWith('.$ext'));
+  if (!okExt) {
+    return 'Nur JPEG, PNG oder WebP sind erlaubt.';
+  }
+  try {
+    final size = File(photo.path).lengthSync();
+    if (size > _photoMaxBytes) {
+      return 'Das Foto ist größer als 25 MB.';
+    }
+  } catch (_) {
+    return 'Die ausgewählte Datei konnte nicht gelesen werden.';
+  }
+  return null;
+}
+
+List<Map<String, String>> _nextStatuses(Map<String, dynamic> file) {
+  final raw = file['next_statuses'];
+  if (raw is! List) return const [];
+  final out = <Map<String, String>>[];
+  for (final row in raw) {
+    if (row is! Map) continue;
+    final key = row['key']?.toString().trim() ?? '';
+    if (key.isEmpty) continue;
+    final label = row['label']?.toString().trim() ?? '';
+    out.add({'key': key, 'label': label.isNotEmpty ? label : key});
+  }
+  return out;
 }
 
 List<String> _stringList(Object? raw) {
