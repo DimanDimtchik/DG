@@ -69,7 +69,6 @@ assertMaa1b(str_contains($index, 'order_job_assignee_release'), 'Akte nimmt das 
 assertMaa1b(str_contains($index, 'OrderJobAssigneeService::assign'), 'POST ruft das Zuweisen auf');
 assertMaa1b(str_contains($index, 'OrderJobAssigneeService::release'), 'POST ruft das Lösen auf');
 assertMaa1b(str_contains($index, '$orderJobOwnLocked'), 'Teilrecht bleibt am eigenen Kopf');
-assertMaa1b(!str_contains($index, '/api/mobile/staff/jobs'), 'noch keine Staff-Liste der Aufträge');
 
 $view = (string) file_get_contents($root . '/views/modules/auftrag.php');
 assertMaa1b(str_contains($view, 'OrderJobAssigneeService::listForJob'), 'Akte liest die Zuweisungen');
@@ -85,9 +84,6 @@ $assigneePanel = ($assigneeStart !== false && $assigneeEnd !== false && $assigne
     : '';
 assertMaa1b($assigneePanel !== '', 'Akte hat den Bereich der Zuweisung');
 assertMaa1b(!preg_match('/\b(€|EUR|Betrag|Marge|Preis)\b/u', $assigneePanel), 'Zuweisung in der Akte zeigt keine Beträge');
-
-$mobile = (string) file_get_contents($root . '/src/Mobile/MobileStaffApi.php');
-assertMaa1b(!str_contains($mobile, 'dg_order_job_assignees'), 'Staff-API liest die Zuweisung in diesem Schritt noch nicht');
 
 $de = json_decode((string) file_get_contents($root . '/locales/de/orders.json'), true);
 $en = json_decode((string) file_get_contents($root . '/locales/en/orders.json'), true);

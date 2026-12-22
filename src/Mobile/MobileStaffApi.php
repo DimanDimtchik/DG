@@ -290,6 +290,11 @@ final class MobileStaffApi
             MobileApi::ok(self::signaturePayload($contactId));
         }
 
+        // MAA1c — Liste der eigenen offenen Zuweisungen. Noch keine Akte.
+        if ($head === 'jobs' && $sub === '' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
+            MobileApi::ok(self::jobsPayload($contactId));
+        }
+
         MobileApi::fail(404, 'Unbekannter Mitarbeiter-Endpunkt.', 'not_found');
     }
 
@@ -638,5 +643,122 @@ final class MobileStaffApi
         }
 
         return [];
+    }
+
+    /**
+     * Eigene offene Aufträge des angemeldeten Kontakts.
+     * Hauptswitch aus: leere Liste und Hinweis. Keine Beträge. Noch keine Akte.
+     *
+     * @return array<string, mixed>
+     */
+    public static function jobsPayload(int $contactId): array
+    {
+        if (!OrderFulfillmentSettings::isEnabled()) {
+            return [
+                'enabled' => false,
+                'jobs' => [],
+                'message' => 'Die Auftragsbearbeitung ist aus.',
+            ];
+        }
+
+        return [
+            'enabled' => true,
+            'jobs' => self::listOwnOpenJobs($contactId),
+        ];
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    private static function listOwnOpenJobs(int $contactId): array
+    {
+        if ($contactId < 1 || !Database::isConfigured()) {
+            return [];
+        }
+
+        try {
+            $stmt = Database::pdo()->prepare(
+                'SELECT j.id,
+                        j.title,
+                        j.fulfillment_status,
+                        j.due_date,
+                        j.contact_id,
+                        v.delivery_date,
+                        c.company_name,
+                        c.display_name AS contact_display_name,
+                        c.first_name,
+                        c.last_name
+                 FROM dg_order_job_assignees a
+                 INNER JOIN dg_order_jobs j ON j.id = a.job_id
+                 LEFT JOIN dg_vouchers v ON v.id = j.root_voucher_id
+                 LEFT JOIN dg_contacts c ON c.id = j.contact_id
+                 WHERE a.contact_id = :contact
+                   AND a.released_at IS NULL
+                 ORDER BY j.id DESC'
+            );
+            $stmt->execute(['contact' => $contactId]);
+            $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (Throwable) {
+            return [];
+        }
+
+        $closed = [];
+        foreach (OrderJobService::statusCatalog() as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $role = (string) ($row['role'] ?? '');
+            if ($role === OrderFulfillmentSettings::ROLE_CLOSE || $role === OrderFulfillmentSettings::ROLE_CANCEL) {
+                $key = strtolower(trim((string) ($row['key'] ?? '')));
+                if ($key !== '') {
+                    $closed[$key] = true;
+                }
+            }
+        }
+
+        $out = [];
+        foreach ($rows as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $status = strtolower(trim((string) ($row['fulfillment_status'] ?? '')));
+            if ($status !== '' && isset($closed[$status])) {
+                continue;
+            }
+            $id = (int) ($row['id'] ?? 0);
+            if ($id < 1) {
+                continue;
+            }
+            $out[] = [
+                'id' => $id,
+                'title' => trim((string) ($row['title'] ?? '')),
+                'status' => $status,
+                'status_label' => OrderJobService::catalogStatusLabel($status),
+                'due_date' => OrderJobService::effectiveDueDate(
+                    (string) ($row['due_date'] ?? ''),
+                    (string) ($row['delivery_date'] ?? '')
+                ),
+                'customer' => self::jobCustomerLabel($row),
+            ];
+        }
+
+        return $out;
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     */
+    private static function jobCustomerLabel(array $row): string
+    {
+        $company = trim((string) ($row['company_name'] ?? ''));
+        if ($company !== '') {
+            return $company;
+        }
+        $display = trim((string) ($row['contact_display_name'] ?? ''));
+        if ($display !== '') {
+            return $display;
+        }
+
+        return trim((string) ($row['first_name'] ?? '') . ' ' . (string) ($row['last_name'] ?? ''));
     }
 }
