@@ -801,13 +801,118 @@ final class MobileStaffApi
      * Persönliches Inventar hängt am Team, nicht am Auftragsschalter.
      * Fremdes Inventar fehlt. Der Ort wird getrennt gemeldet.
      *
-     * @return array{items: list<array<string, mixed>>}
+     * @return array{
+     *   items: list<array<string, mixed>>,
+     *   places: list<array{id: int, label: string}>,
+     *   vehicles: list<array{id: int, label: string}>
+     * }
      */
     public static function inventoryPayload(int $contactId): array
     {
         return [
             'items' => self::listOwnHeldInventory($contactId),
+            'places' => self::inventoryPlaceOptions(),
+            'vehicles' => self::inventoryVehicleOptions(),
         ];
+    }
+
+    /**
+     * Lagerplätze der bestehenden Lagerstruktur, damit die App den Ort melden kann.
+     *
+     * @return list<array{id: int, label: string}>
+     */
+    private static function inventoryPlaceOptions(): array
+    {
+        if (!Database::isConfigured()) {
+            return [];
+        }
+        try {
+            $stmt = Database::pdo()->query(
+                'SELECT p.id, l.code AS location_code, l.name AS location_name,
+                        s.code AS shelf_code, p.code AS place_code
+                 FROM dg_stock_places p
+                 INNER JOIN dg_stock_locations l ON l.id = p.location_id
+                 INNER JOIN dg_stock_shelves s ON s.id = p.shelf_id
+                 WHERE p.is_active = 1
+                 ORDER BY l.code ASC, s.code ASC, p.code ASC'
+            );
+            $rows = $stmt === false ? [] : $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (Throwable) {
+            return [];
+        }
+
+        $out = [];
+        foreach ($rows as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $id = (int) ($row['id'] ?? 0);
+            if ($id < 1) {
+                continue;
+            }
+            $location = trim((string) ($row['location_name'] ?? ''));
+            if ($location === '') {
+                $location = trim((string) ($row['location_code'] ?? ''));
+            }
+            $out[] = [
+                'id' => $id,
+                'label' => 'Lager ' . $location
+                    . ', Regal ' . trim((string) ($row['shelf_code'] ?? ''))
+                    . ', Platz ' . trim((string) ($row['place_code'] ?? '')),
+            ];
+        }
+
+        return $out;
+    }
+
+    /**
+     * Fahrzeuge, die beim Melden des Orts genannt werden können.
+     *
+     * @return list<array{id: int, label: string}>
+     */
+    private static function inventoryVehicleOptions(): array
+    {
+        if (!Database::isConfigured() || !TeamAssetLocationService::schemaReady()) {
+            return [];
+        }
+        try {
+            $stmt = Database::pdo()->query(
+                'SELECT a.id, a.name, a.inventory_no, a.license_plate, t.name AS team_name
+                 FROM dg_team_assets a
+                 LEFT JOIN dg_teams t ON t.id = a.team_id
+                 WHERE a.kind = \'vehicle\'
+                 ORDER BY a.name ASC, a.id ASC'
+            );
+            $rows = $stmt === false ? [] : $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (Throwable) {
+            return [];
+        }
+
+        $out = [];
+        foreach ($rows as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $id = (int) ($row['id'] ?? 0);
+            if ($id < 1) {
+                continue;
+            }
+            $name = trim((string) ($row['name'] ?? ''));
+            $plate = trim((string) ($row['license_plate'] ?? ''));
+            $inventoryNo = trim((string) ($row['inventory_no'] ?? ''));
+            $label = $name !== '' ? $name : 'Fahrzeug';
+            if ($plate !== '') {
+                $label .= ' · ' . $plate;
+            } elseif ($inventoryNo !== '') {
+                $label .= ' · ' . $inventoryNo;
+            }
+            $out[] = [
+                'id' => $id,
+                'label' => $label,
+            ];
+        }
+
+        return $out;
     }
 
     /**
@@ -1160,6 +1265,7 @@ final class MobileStaffApi
             'notes' => self::jobNotes($jobId),
             'appointments' => [],
             'equipment' => [],
+            'equipment_enabled' => false,
             'acceptance' => null,
             'hours' => [],
             'next_statuses' => self::staffNextStatuses($jobId, $status, $job),
@@ -1175,6 +1281,7 @@ final class MobileStaffApi
         }
         if (OrderFulfillmentSettings::moduleEnabled('equipment')) {
             $payload['equipment'] = self::jobEquipment($jobId);
+            $payload['equipment_enabled'] = true;
         }
         if (OrderFulfillmentSettings::moduleEnabled('checklist')) {
             $payload['acceptance'] = self::jobAcceptance($jobId);
@@ -1621,6 +1728,7 @@ final class MobileStaffApi
             $assetId = (int) ($row['team_asset_id'] ?? 0);
             $out[] = [
                 'id' => (int) ($row['id'] ?? 0),
+                'team_asset_id' => $assetId > 0 ? $assetId : 0,
                 'label' => (string) ($row['label'] ?? ''),
                 'start_date' => (string) ($row['start_date'] ?? ''),
                 'end_date' => (string) ($row['end_date'] ?? ''),
