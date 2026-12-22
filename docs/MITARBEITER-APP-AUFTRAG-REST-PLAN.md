@@ -5,7 +5,7 @@
 > Auftrag: [`AUFTRAGSBEARBEITUNG-REST-PLAN.md`](AUFTRAGSBEARBEITUNG-REST-PLAN.md) · Mobile: [`MOBILE-APPS-PLAN.md`](MOBILE-APPS-PLAN.md) · bisherige App: [`MOBILE-MA-FLUTTER-REST-PLAN.md`](MOBILE-MA-FLUTTER-REST-PLAN.md) · CRM-Sprache: [`MEHRSPRACHIGKEIT-REST-PLAN.md`](MEHRSPRACHIGKEIT-REST-PLAN.md).  
 > **Nicht** diese Serie: CRM-Oberfläche neu übersetzen · Dokumentsprache · DATEV/ELSTER · stilles Buchen · Lagerabgang · AfA · GPS · Store-Upload · Kundenlogin in der Mitarbeiter-App · zweites Auftragsprodukt.
 
-Stand: **2026-12-22** — **MAA0 ✅** Plan · **MAA1a ✅** Schema · **MAA1b ✅** Zuweisung in der CRM-Akte · **MAA1c ✅** Staff-API Liste der eigenen Aufträge · **MAA2a ✅** Staff-API Akte ohne Beträge · **MAA2b ✅** App Liste und Akte · **MAA3a ✅** Staff-API Bemerkung · **MAA3b ✅** Staff-API Abnahme und Foto · **MAA3c ✅** Staff-API Standwechsel · **MAA3d ✅** App Abnahme, Foto, Bemerkung, Stand · **MAA4a ✅** Schema Halter, Ort, Kennzeichen, Ortshistorie · **MAA4b ✅** CRM pflegt Halter, Kennzeichen und Ort · **MAA4c ✅** Fundort lesen, Hinweistext · **MAA5a ✅** Staff-API eigenes Inventar und Fundhinweis am Auftrag · **MAA5b ✅** Staff-API Ort melden · **MAA5c ✅** App Inventar, Fundhinweis, Ort melden · **MAA6a ✅** Sprachkatalog und Wahl in der Mitarbeiter-App · **MAA6b ✅** Mitarbeiter-App vollständig Deutsch und Englisch · **MAA6c ✅** Kalender-App vollständig Deutsch und Englisch · **MAA6d ✅** API-Meldungen folgen der App-Sprache. Nächste Mini-ID: **MAA7a**. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Die bauende Mini-ID nimmt die dann nächste freie Nummer.
+Stand: **2026-12-22** — **MAA0 ✅** Plan · **MAA1a ✅** Schema · **MAA1b ✅** Zuweisung in der CRM-Akte · **MAA1c ✅** Staff-API Liste der eigenen Aufträge · **MAA2a ✅** Staff-API Akte ohne Beträge · **MAA2b ✅** App Liste und Akte · **MAA3a ✅** Staff-API Bemerkung · **MAA3b ✅** Staff-API Abnahme und Foto · **MAA3c ✅** Staff-API Standwechsel · **MAA3d ✅** App Abnahme, Foto, Bemerkung, Stand · **MAA4a ✅** Schema Halter, Ort, Kennzeichen, Ortshistorie · **MAA4b ✅** CRM pflegt Halter, Kennzeichen und Ort · **MAA4c ✅** Fundort lesen, Hinweistext · **MAA5a ✅** Staff-API eigenes Inventar und Fundhinweis am Auftrag · **MAA5b ✅** Staff-API Ort melden · **MAA5c ✅** App Inventar, Fundhinweis, Ort melden · **MAA6a ✅** Sprachkatalog und Wahl in der Mitarbeiter-App · **MAA6b ✅** Mitarbeiter-App vollständig Deutsch und Englisch · **MAA6c ✅** Kalender-App vollständig Deutsch und Englisch · **MAA6d ✅** API-Meldungen folgen der App-Sprache · **MAA7a ✅** iOS-Projekt Mitarbeiter-App, Kamera-Hinweis, Datenschutz. Nächste Mini-ID: **MAA7b**. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Die bauende Mini-ID nimmt die dann nächste freie Nummer.
 
 ---
 
@@ -137,7 +137,7 @@ MAA4 darf parallel zu den Auftragswellen laufen, weil der Stamm das Team-Inventa
 | MAA6b | [x] 2026-12-22 Mitarbeiter-App vollständig Deutsch und Englisch | 🟡 | `bin/mitarbeiter-app-maa6b-selftest.php` |
 | MAA6c | [x] 2026-12-22 Kalender-App vollständig Deutsch und Englisch | 🟡 | `bin/mitarbeiter-app-maa6c-selftest.php` |
 | MAA6d | [x] 2026-12-22 API-Meldungen folgen der App-Sprache | 🟡 | `bin/mitarbeiter-app-maa6d-selftest.php` |
-| MAA7a | [ ] iOS-Projekt Mitarbeiter-App, Kamera-Hinweis, Datenschutz | 🔴 | `bin/mitarbeiter-app-maa7a-selftest.php` |
+| MAA7a | [x] 2026-12-22 iOS-Projekt Mitarbeiter-App, Kamera-Hinweis, Datenschutz | 🔴 | `bin/mitarbeiter-app-maa7a-selftest.php` |
 | MAA7b | [ ] Android-Kamera für den Fotonachweis | 🔴 | `bin/mitarbeiter-app-maa7b-selftest.php` |
 | MAA8 | [ ] Closeout, Smoke-Liste | 🟢 | — |
 
@@ -390,6 +390,7 @@ Chat-Prompt:
 - Ändern: `apps/mitarbeiter/STORE-PREP.md`, `docs/MOBILE-APPS-PRIVACY.md`.
 - Kein Zertifikat, kein Upload, keine Secrets.
 - Selftest: `ios/` vorhanden, Bundle-ID gesetzt, Hinweistext vorhanden.
+- Erledigt. Das Flutter-Projekt `ios/` liegt mit Bundle-ID `de.dgcrm.mitarbeiter`. Die iOS-Info nennt Kamera und Fotomediathek nur für den Fotonachweis am eigenen Auftrag. Kein Zertifikat, kein Upload, keine Secrets. Die Kalender-App bleibt ohne iOS-Ordner.
 
 ### MAA7b — Android Fotonachweis
 
