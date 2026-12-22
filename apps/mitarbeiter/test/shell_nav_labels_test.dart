@@ -31,6 +31,7 @@ void main() {
       'Abwesend',
       'Schicht',
       'Aufträge',
+      'Inventar',
       'Akte',
       'Profil',
     ];

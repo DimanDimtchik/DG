@@ -28,7 +28,7 @@ $manifest = (string) file_get_contents($root . '/apps/mitarbeiter/android/app/sr
 assertMaa3d(is_file($jobsPath), 'Akte der Mitarbeiter-App ist vorhanden');
 assertMaa3d(is_file($testPath), 'Flutter-Test für die Ausführung ist vorhanden');
 assertMaa3d(preg_match('/\|\s*MAA3d\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt MAA3d ab');
-assertMaa3d(str_contains($plan, 'Nächste Mini-ID: **MAA4a**'), 'Plan nennt MAA4a als nächsten Schritt');
+assertMaa3d(preg_match('/\|\s*MAA5c\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt das Inventar in der App ab');
 
 $jobs = (string) file_get_contents($jobsPath);
 assertMaa3d(str_contains($jobs, '/acceptance/fulfill'), 'Akte erfüllt ein Abnahmekriterium');
@@ -43,8 +43,7 @@ assertMaa3d(str_contains($jobs, 'status_change_block_reason'), 'gesperrter Wechs
 assertMaa3d(str_contains($jobs, 'await _load()'), 'Erfolg lädt die Akte neu');
 assertMaa3d(!str_contains($jobs, 'Abschließen') && !str_contains($jobs, 'Abbrechen'), 'Abschluss und Abbruch fehlen');
 assertMaa3d(!preg_match('/\b(amount|price|margin|labor_rate|unit_price|EUR|€)\b/u', $jobs), 'App-Maske nennt keine Beträge');
-assertMaa3d(!str_contains($jobs, '/api/mobile/staff/inventory'), 'noch kein Inventar');
-assertMaa3d(!str_contains($jobs, 'Fundhinweis') && !str_contains($jobs, 'location_hint'), 'noch kein Fundhinweis');
+assertMaa3d(str_contains($jobs, 'location_hint'), 'Akte zeigt den Fundhinweis');
 assertMaa3d(!preg_match('/ganz-om|iqstrom|kontur-cosmetics|ganz-soft/i', $jobs), 'App ohne Tenant-Hardcode');
 assertMaa3d(!preg_match('/\bMAA[0-9]/', $jobs), 'Endnutzertext ohne Plan-Code');
 

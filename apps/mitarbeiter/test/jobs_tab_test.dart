@@ -119,13 +119,16 @@ Map<String, dynamic> _fileBody({
           'status_label': 'geplant',
         },
       ],
+      'equipment_enabled': true,
       'equipment': [
         {
           'id': 4,
+          'team_asset_id': 41,
           'label': 'Messgerät',
           'start_date': '2026-12-23',
           'end_date': '',
           'note': '',
+          'location_hint': 'Das benötigte Gerät liegt im Fahrzeug B-DG 40.',
         },
       ],
       'acceptance': {
@@ -250,6 +253,8 @@ void main() {
     expect(find.textContaining('2 Stk'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Messgerät'), 200, scrollable: find.byType(Scrollable).first);
     expect(find.text('Messgerät'), findsOneWidget);
+    expect(find.textContaining('Das benötigte Gerät liegt im Fahrzeug B-DG 40.'), findsOneWidget);
+    expect(find.text('Ort melden'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Dichtung prüfen'), 200, scrollable: find.byType(Scrollable).first);
     expect(find.text('Dichtung prüfen'), findsOneWidget);
     expect(find.byType(Checkbox), findsOneWidget);
@@ -307,6 +312,8 @@ void main() {
     await _openFile(tester);
 
     await tester.scrollUntilVisible(find.text('Foto'), 240, scrollable: find.byType(Scrollable).first);
+    await tester.ensureVisible(find.text('Foto'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Foto'));
     await tester.pumpAndSettle();
     expect(find.text('Kamera'), findsOneWidget);
@@ -364,6 +371,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Wartet').last);
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Stand setzen'), 240, scrollable: find.byType(Scrollable).first);
+    await tester.ensureVisible(find.text('Stand setzen'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Stand setzen'));
     await tester.pumpAndSettle();
     expect(
@@ -415,6 +425,9 @@ void main() {
       find.text('Standwechsel ist gesperrt, solange ein Pflichtkriterium offen ist oder kein Foto hat.'),
       findsOneWidget,
     );
+    await tester.scrollUntilVisible(find.text('Stand setzen'), 240, scrollable: find.byType(Scrollable).first);
+    await tester.ensureVisible(find.text('Stand setzen'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Stand setzen'));
     await tester.pumpAndSettle();
     expect(

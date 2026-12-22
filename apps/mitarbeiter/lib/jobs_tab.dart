@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 
 import 'api_client.dart';
 import 'format_de.dart';
+import 'inventory_tab.dart';
 
 /// Woher der Fotonachweis kommt. Die Wahl startet erst nach einem Tipp.
 enum JobPhotoSource { camera, gallery }
@@ -280,6 +281,47 @@ class _JobFilePageState extends State<JobFilePage> {
     }
   }
 
+  Future<void> _reportEquipment(Map<String, dynamic> row) async {
+    final assetId = int.tryParse('${row['team_asset_id'] ?? ''}') ?? 0;
+    if (assetId < 1 || _busy) return;
+    setState(() {
+      _busy = true;
+      _actionError = null;
+    });
+    try {
+      final res = await widget.client.get('/api/mobile/staff/inventory');
+      if (!mounted) return;
+      if (res['ok'] != true || res['data'] is! Map) {
+        setState(() {
+          _actionError = res['error']?.toString() ?? 'Inventar konnte nicht gelesen werden.';
+        });
+        return;
+      }
+      final data = Map<String, dynamic>.from(res['data'] as Map);
+      final saved = await showLocationReport(
+        context,
+        client: widget.client,
+        assetId: assetId,
+        title: row['label']?.toString().trim().isNotEmpty == true ? row['label'].toString() : 'Mittel',
+        places: mapList(data['places']),
+        vehicles: mapList(data['vehicles']),
+      );
+      if (!mounted) return;
+      if (saved) {
+        await _load();
+      }
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _actionError = ApiClient.userFacingError(e);
+      });
+    } finally {
+      if (mounted) {
+        setState(() => _busy = false);
+      }
+    }
+  }
+
   Future<void> _run(Future<Map<String, dynamic>> Function() action) async {
     if (_busy) return;
     setState(() {
@@ -429,6 +471,7 @@ class _JobFilePageState extends State<JobFilePage> {
     final notes = _mapList(file['notes']);
     final appointments = _mapList(file['appointments']);
     final equipment = _mapList(file['equipment']);
+    final equipmentEnabled = file['equipment_enabled'] == true || equipment.isNotEmpty;
     final hours = _mapList(file['hours']);
     final acceptance = file['acceptance'];
     final acceptanceItems = acceptance is Map ? _mapList(acceptance['items']) : const <Map<String, dynamic>>[];
@@ -483,19 +526,20 @@ class _JobFilePageState extends State<JobFilePage> {
             )
           else
             for (final row in positions) _PositionLine(row: row),
-          if (equipment.isNotEmpty) ...[
+          if (equipmentEnabled) ...[
             const _SectionTitle('Mittel'),
-            for (final row in equipment)
-              _Fact(
-                label: row['label']?.toString().trim().isNotEmpty == true
-                    ? row['label'].toString()
-                    : 'Mittel',
-                value: [
-                  if (formatDeDate(row['start_date']).isNotEmpty) 'ab ${formatDeDate(row['start_date'])}',
-                  if (formatDeDate(row['end_date']).isNotEmpty) 'bis ${formatDeDate(row['end_date'])}',
-                  if ((row['note']?.toString().trim() ?? '').isNotEmpty) row['note'].toString(),
-                ].join(' · '),
-              ),
+            if (equipment.isEmpty)
+              const Padding(
+                padding: EdgeInsets.only(bottom: 8),
+                child: Text('Am Auftrag ist noch kein Gerät zugeordnet.'),
+              )
+            else
+              for (final row in equipment)
+                _EquipmentLine(
+                  row: row,
+                  busy: _busy,
+                  onReport: _reportEquipment,
+                ),
           ],
           if (acceptance is Map) ...[
             const _SectionTitle('Abnahme'),
@@ -708,6 +752,49 @@ class _Fact extends StatelessWidget {
           if (label.trim().isNotEmpty)
             Text(label, style: Theme.of(context).textTheme.labelMedium),
           Text(value),
+        ],
+      ),
+    );
+  }
+}
+
+class _EquipmentLine extends StatelessWidget {
+  const _EquipmentLine({
+    required this.row,
+    required this.busy,
+    required this.onReport,
+  });
+
+  final Map<String, dynamic> row;
+  final bool busy;
+  final Future<void> Function(Map<String, dynamic> row) onReport;
+
+  @override
+  Widget build(BuildContext context) {
+    final label = row['label']?.toString().trim().isNotEmpty == true ? row['label'].toString() : 'Mittel';
+    final hint = row['location_hint']?.toString().trim() ?? '';
+    final assetId = int.tryParse('${row['team_asset_id'] ?? ''}') ?? 0;
+    final bits = [
+      if (formatDeDate(row['start_date']).isNotEmpty) 'ab ${formatDeDate(row['start_date'])}',
+      if (formatDeDate(row['end_date']).isNotEmpty) 'bis ${formatDeDate(row['end_date'])}',
+      if ((row['note']?.toString().trim() ?? '').isNotEmpty) row['note'].toString(),
+      if (hint.isNotEmpty) hint,
+    ];
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: Theme.of(context).textTheme.labelMedium),
+          if (bits.isNotEmpty) Text(bits.join(' · ')),
+          if (assetId > 0)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                onPressed: busy ? null : () => onReport(row),
+                child: const Text('Ort melden'),
+              ),
+            ),
         ],
       ),
     );

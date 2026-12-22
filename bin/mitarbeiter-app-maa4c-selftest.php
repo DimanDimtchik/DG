@@ -103,7 +103,7 @@ foreach (glob($appDir . '/*.dart') ?: [] as $dart) {
         break;
     }
 }
-assertMaa4c(!$appHit, 'Mitarbeiter-App zeigt den Fundort noch nicht');
+assertMaa4c($appHit, 'Mitarbeiter-App zeigt den Fundort');
 
 require $root . '/src/autoload.php';
 

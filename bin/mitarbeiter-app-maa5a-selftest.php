@@ -143,7 +143,8 @@ if (is_dir($appDir)) {
         }
     }
 }
-assertMaa5a(!$appHit, 'Mitarbeiter-App zeigt das Inventar noch nicht');
+assertMaa5a($appHit, 'Mitarbeiter-App zeigt das Inventar');
+assertMaa5a(preg_match('/\|\s*MAA5c\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt das Inventar in der App ab');
 
 require $root . '/src/Settings/OrderFulfillmentSettings.php';
 require $root . '/src/Order/OrderJobRepository.php';

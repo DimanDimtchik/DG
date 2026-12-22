@@ -41,8 +41,8 @@ assertMaa2b(str_contains($jobs, 'formatDeDate'), 'Frist erscheint als TT.MM.JJJJ
 assertMaa2b(str_contains($jobs, 'Positionen'), 'Akte zeigt die Positionen');
 assertMaa2b(!preg_match('/\b(amount|price|margin|labor_rate|unit_price|EUR|€)\b/u', $jobs), 'App-Maske nennt keine Beträge');
 assertMaa2b(preg_match('/\|\s*MAA3d\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt die Ausführung in der App ab');
-assertMaa2b(!str_contains($jobs, '/api/mobile/staff/inventory'), 'noch kein Inventar');
-assertMaa2b(!str_contains($jobs, 'Fundhinweis') && !str_contains($jobs, 'location_hint'), 'noch kein Fundhinweis');
+assertMaa2b(preg_match('/\|\s*MAA5c\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt das Inventar in der App ab');
+assertMaa2b(str_contains($jobs, 'location_hint'), 'Akte zeigt den Fundhinweis');
 assertMaa2b(!preg_match('/ganz-om|iqstrom|kontur-cosmetics|ganz-soft/i', $jobs), 'App ohne Tenant-Hardcode');
 assertMaa2b(!preg_match('/\bMAA[0-9]/', $jobs), 'Endnutzertext ohne Plan-Code');
 
