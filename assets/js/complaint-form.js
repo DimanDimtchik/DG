@@ -49,7 +49,7 @@
       return;
     }
     if (!items || !items.length) {
-      box.innerHTML = '<div class="dg-voucher-contact-results__empty">Keine Treffer.</div>';
+      box.innerHTML = '<div class="dg-voucher-contact-results__empty">' + dgScriptText('Keine Treffer.') + '</div>';
       box.hidden = false;
       return;
     }
@@ -154,12 +154,12 @@
     }
     var cid = currentContactId();
     if (cid < 1) {
-      voucherRecent.innerHTML = '<option value="">Zuerst Kunde wählen …</option>';
+      voucherRecent.innerHTML = '<option value="">' + dgScriptText('Zuerst Kunde wählen …') + '</option>';
       voucherRecent.disabled = true;
       return;
     }
     voucherRecent.disabled = true;
-    voucherRecent.innerHTML = '<option value="">Lade Belege …</option>';
+    voucherRecent.innerHTML = '<option value="">' + dgScriptText('Lade Belege …') + '</option>';
     fetch(api + '?action=vouchers&contact_id=' + encodeURIComponent(String(cid)), {
       credentials: 'same-origin',
       headers: { Accept: 'application/json' },
@@ -170,12 +170,12 @@
       .then(function (data) {
         var items = (data && data.items) || [];
         if (!items.length) {
-          voucherRecent.innerHTML = '<option value="">Keine Belege der letzten 24 Monate</option>';
+          voucherRecent.innerHTML = '<option value="">' + dgScriptText('Keine Belege der letzten 24 Monate') + '</option>';
           voucherRecent.disabled = true;
           return;
         }
         voucherRecent.innerHTML =
-          '<option value="">— Beleg wählen —</option>' +
+          '<option value="">' + dgScriptText('— Beleg wählen —') + '</option>' +
           items
             .map(function (item) {
               return (
@@ -197,7 +197,7 @@
         voucherRecent.disabled = false;
       })
       .catch(function () {
-        voucherRecent.innerHTML = '<option value="">Belege nicht ladbar</option>';
+        voucherRecent.innerHTML = '<option value="">' + dgScriptText('Belege nicht ladbar') + '</option>';
       });
   }
 

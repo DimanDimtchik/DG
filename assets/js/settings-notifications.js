@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const summaryName = card.querySelector('[data-tpl-summary-name]');
     if (nameInput && summaryName) {
       nameInput.addEventListener('input', () => {
-        summaryName.textContent = nameInput.value.trim() || 'Neue Vorlage';
+        summaryName.textContent = nameInput.value.trim() || dgScriptText('Neue Vorlage');
       });
     }
 
@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const list = ownerList(ownerId);
 
     if (!list) {
-      window.alert('Der gewählten Einheit ist kein Vorlagen-Bereich zugeordnet.');
+      window.alert(dgScriptText('Der gewählten Einheit ist kein Vorlagen-Bereich zugeordnet.'));
       return null;
     }
 
@@ -173,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const summaryName = clone.querySelector('[data-tpl-summary-name]');
     if (summaryName) {
-      summaryName.textContent = 'Neue Vorlage';
+      summaryName.textContent = dgScriptText('Neue Vorlage');
     }
 
     wireTemplateCard(clone);
@@ -197,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function confirmOwnerSelection() {
     const ownerId = ownerSelect?.value ?? '';
     if (!ownerId) {
-      window.alert('Bitte wählen Sie Terminkalender oder eine Abteilung.');
+      window.alert(dgScriptText('Bitte wählen Sie Terminkalender oder eine Abteilung.'));
       return;
     }
 
@@ -276,7 +276,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const payload = await response.json();
       if (!payload.success || !payload.data) {
-        throw new Error(payload.message || 'Vorschau fehlgeschlagen.');
+        throw new Error(payload.message || dgScriptText('Vorschau fehlgeschlagen.'));
       }
 
       if (subjectOut) {
@@ -285,7 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
       frame.srcdoc = payload.data.html || '';
       previewBox.hidden = false;
     } catch (error) {
-      window.alert(error instanceof Error ? error.message : 'Vorschau fehlgeschlagen.');
+      window.alert(error instanceof Error ? error.message : dgScriptText('Vorschau fehlgeschlagen.'));
     } finally {
       button.disabled = false;
     }

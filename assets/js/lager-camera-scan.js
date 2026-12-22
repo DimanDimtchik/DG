@@ -15,12 +15,12 @@
     modal.hidden = true;
     modal.innerHTML =
       '<div class="dg-camera-scan-modal__backdrop"></div>' +
-      '<div class="dg-camera-scan-modal__panel" role="dialog" aria-modal="true" aria-label="Kamera-Scan">' +
+      '<div class="dg-camera-scan-modal__panel" role="dialog" aria-modal="true" aria-label="' + dgScriptText('Kamera-Scan') + '">' +
       '<header class="dg-camera-scan-modal__head">' +
-      '<strong>Kamera-Scan</strong>' +
-      '<button type="button" class="dg-button dg-button--small" data-camera-close>Schließen</button>' +
+      '<strong>' + dgScriptText('Kamera-Scan') + '</strong>' +
+      '<button type="button" class="dg-button dg-button--small" data-camera-close>' + dgScriptText('Schließen') + '</button>' +
       '</header>' +
-      '<p class="dg-field-hint">CODE128 / EAN — Kamera auf Strichcode richten. HTTPS erforderlich.</p>' +
+      '<p class="dg-field-hint">' + dgScriptText('CODE128 / EAN — Kamera auf Strichcode richten. HTTPS erforderlich.') + '</p>' +
       '<div id="dg-camera-scan-reader" class="dg-camera-scan-modal__reader"></div>' +
       '<div class="dg-camera-scan-modal__status dg-muted" data-camera-status></div>' +
       '</div>';
@@ -89,7 +89,7 @@
       modal.hidden = false;
       var statusEl = modal.querySelector('[data-camera-status]');
       if (statusEl) {
-        statusEl.textContent = 'Kamera wird gestartet …';
+        statusEl.textContent = dgScriptText('Kamera wird gestartet …');
       }
 
       stopScanner().then(function () {
@@ -112,7 +112,7 @@
           config,
           function (decodedText) {
             if (statusEl) {
-              statusEl.textContent = 'Erkannt: ' + decodedText;
+              statusEl.textContent = dgScriptText('Erkannt: ') + decodedText;
             }
             close();
             if (typeof onCode === 'function') {
@@ -125,7 +125,7 @@
         );
       }).catch(function (err) {
         if (statusEl) {
-          statusEl.textContent = 'Kamera nicht verfügbar: ' + (err && err.message ? err.message : 'Berechtigung prüfen');
+          statusEl.textContent = dgScriptText('Kamera nicht verfügbar:') + ' ' + (err && err.message ? err.message : dgScriptText('Berechtigung prüfen'));
         }
       });
     },

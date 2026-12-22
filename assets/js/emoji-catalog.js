@@ -8,7 +8,7 @@ window.DgEmojiCatalog = (function () {
   var GROUPS = [
     {
       id: 'smileys',
-      label: 'Smileys',
+      label: dgScriptText('Smileys'),
       chars: [
         '😀', '😃', '😄', '😁', '😆', '😅', '🤣', '😂', '🙂', '🙃', '😉', '😊', '😇', '🥰', '😍', '🤩',
         '😘', '😗', '😚', '😙', '🥲', '😋', '😛', '😜', '🤪', '😝', '🤑', '🤗', '🤭', '🤫', '🤔', '🤐',
@@ -21,7 +21,7 @@ window.DgEmojiCatalog = (function () {
     },
     {
       id: 'gestures',
-      label: 'Gesten',
+      label: dgScriptText('Gesten'),
       chars: [
         '👋', '🤚', '🖐️', '✋', '🖖', '👌', '🤌', '🤏', '✌️', '🤞', '🤟', '🤘', '🤙', '👈', '👉', '👆',
         '🖕', '👇', '☝️', '👍', '👎', '✊', '👊', '🤛', '🤜', '👏', '🙌', '👐', '🤲', '🤝', '🙏', '✍️',
@@ -31,7 +31,7 @@ window.DgEmojiCatalog = (function () {
     },
     {
       id: 'people',
-      label: 'Personen',
+      label: dgScriptText('Personen'),
       chars: [
         '👶', '🧒', '👦', '👧', '🧑', '👱', '👨', '🧔', '👩', '🧓', '👴', '👵', '🙍', '🙎', '🙅', '🙆',
         '💁', '🙋', '🧏', '🙇', '🤦', '🤷', '👮', '🕵️', '💂', '🥷', '👷', '🤴', '👸', '👳', '👲', '🧕',
@@ -43,7 +43,7 @@ window.DgEmojiCatalog = (function () {
     },
     {
       id: 'animals',
-      label: 'Tiere',
+      label: dgScriptText('Tiere'),
       chars: [
         '🐶', '🐱', '🐭', '🐹', '🐰', '🦊', '🐻', '🐼', '🐻‍❄️', '🐨', '🐯', '🦁', '🐮', '🐷', '🐽', '🐸',
         '🐵', '🙈', '🙉', '🙊', '🐒', '🐔', '🐧', '🐦', '🐤', '🐣', '🐥', '🦆', '🦅', '🦉', '🦇', '🐺',
@@ -57,7 +57,7 @@ window.DgEmojiCatalog = (function () {
     },
     {
       id: 'nature',
-      label: 'Natur',
+      label: dgScriptText('Natur'),
       chars: [
         '🌵', '🎄', '🌲', '🌳', '🌴', '🪵', '🪵‍⬛', '🌱', '🌿', '☘️', '🍀', '🎍', '🪴', '🎋', '🍃', '🍂',
         '🍁', '🍄', '🐚', '🪸', '🪨', '🌾', '💐', '🌷', '🌹', '🥀', '🌺', '🌸', '🌼', '🌻', '🌞', '🌝',
@@ -68,7 +68,7 @@ window.DgEmojiCatalog = (function () {
     },
     {
       id: 'food',
-      label: 'Essen',
+      label: dgScriptText('Essen'),
       chars: [
         '🍇', '🍈', '🍉', '🍊', '🍋', '🍌', '🍍', '🥭', '🍎', '🍏', '🍐', '🍑', '🍒', '🍓', '🫐', '🥝',
         '🍅', '🫒', '🥥', '🥑', '🍆', '🥔', '🥕', '🌽', '🌶️', '🫑', '🥒', '🥬', '🥦', '🧄', '🧅', '🍄',
@@ -83,7 +83,7 @@ window.DgEmojiCatalog = (function () {
     },
     {
       id: 'travel',
-      label: 'Reisen',
+      label: dgScriptText('Reisen'),
       chars: [
         '🚗', '🚕', '🚙', '🚌', '🚎', '🏎️', '🚓', '🚑', '🚒', '🚐', '🛻', '🚚', '🚛', '🚜', '🏍️', '🛵',
         '🚲', '🛴', '🛹', '🛼', '🚏', '🛣️', '🛤️', '🛢️', '⛽', '🚨', '🚥', '🚦', '🛑', '🚧', '⚓', '🛟',
@@ -99,7 +99,7 @@ window.DgEmojiCatalog = (function () {
     },
     {
       id: 'activities',
-      label: 'Freizeit',
+      label: dgScriptText('Freizeit'),
       chars: [
         '🎃', '🎄', '🎆', '🎇', '🧨', '✨', '🎈', '🎉', '🎊', '🎋', '🎍', '🎎', '🎏', '🎐', '🎑', '🧧',
         '🎀', '🎁', '🎗️', '🎟️', '🎫', '🎖️', '🏆', '🏅', '🥇', '🥈', '🥉', '⚽', '⚾', '🥎', '🏀', '🏐',
@@ -111,7 +111,7 @@ window.DgEmojiCatalog = (function () {
     },
     {
       id: 'objects',
-      label: 'Objekte',
+      label: dgScriptText('Objekte'),
       chars: [
         '👓', '🕶️', '🥽', '🥼', '🦺', '👔', '👕', '👖', '🧣', '🧤', '🧥', '🧦', '👗', '👘', '🥻', '🩱',
         '🩲', '🩳', '👙', '👚', '👛', '👜', '👝', '🛍️', '🎒', '🩴', '👞', '👟', '🥾', '🥿', '👠', '👡',
@@ -133,7 +133,7 @@ window.DgEmojiCatalog = (function () {
     },
     {
       id: 'symbols',
-      label: 'Symbole',
+      label: dgScriptText('Symbole'),
       chars: [
         '❤️', '🧡', '💛', '💚', '💙', '💜', '🖤', '🤍', '🤎', '💔', '❣️', '💕', '💞', '💓', '💗', '💖',
         '💘', '💝', '💟', '☮️', '✝️', '☪️', '🕉️', '☸️', '✡️', '🔯', '🕎', '☯️', '☦️', '🛐', '⛎', '♈',
@@ -156,7 +156,7 @@ window.DgEmojiCatalog = (function () {
     },
     {
       id: 'flags',
-      label: 'Flaggen',
+      label: dgScriptText('Flaggen'),
       chars: [
         '🏳️', '🏴', '🏁', '🚩', '🏳️‍🌈', '🏳️‍⚧️', '🇺🇳', '🇪🇺', '🇩🇪', '🇦🇹', '🇨🇭', '🇱🇮', '🇱🇺', '🇧🇪', '🇳🇱', '🇫🇷',
         '🇮🇹', '🇪🇸', '🇵🇹', '🇬🇧', '🇮🇪', '🇵🇱', '🇨🇿', '🇸🇰', '🇭🇺', '🇷🇴', '🇧🇬', '🇬🇷', '🇹🇷', '🇺🇦', '🇷🇺', '🇺🇸',

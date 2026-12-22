@@ -48,7 +48,7 @@
       .then(function (data) {
         var items = (data && data.items) || [];
         if (!items.length) {
-          results.innerHTML = '<div class="dg-voucher-contact-results__empty">Keine Kontakte.</div>';
+          results.innerHTML = '<div class="dg-voucher-contact-results__empty">' + dgScriptText('Keine Kontakte.') + '</div>';
           results.hidden = false;
           return;
         }

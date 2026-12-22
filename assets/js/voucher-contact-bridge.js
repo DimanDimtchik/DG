@@ -117,7 +117,7 @@
       ['bank_accounts[0][iban]', prefill.bank_iban],
       ['bank_accounts[0][bic]', prefill.bank_bic],
       ['bank_accounts[0][account_holder]', prefill.bank_holder],
-      ['bank_accounts[0][label]', 'Girokonto'],
+      ['bank_accounts[0][label]', dgScriptText('Girokonto')],
       ['bank_accounts[0][type]', 'giro'],
     ];
     var filled = false;
@@ -164,7 +164,7 @@
     }
     var hint = document.createElement('p');
     hint.className = 'dg-flash dg-flash--warning dg-voucher-contact-prefill-hint';
-    hint.textContent = 'Stammdaten aus der Belegerfassung wurden übernommen (Lieferantennummer-Vorschau, Kundennummer beim Lieferanten, Bankverbindung). Bitte prüfen und Kontakt speichern — danach kehren Sie automatisch zum Beleg zurück.';
+    hint.textContent = dgScriptText('Stammdaten aus der Belegerfassung wurden übernommen (Lieferantennummer-Vorschau, Kundennummer beim Lieferanten, Bankverbindung). Bitte prüfen und Kontakt speichern — danach kehren Sie automatisch zum Beleg zurück.');
     var header = document.querySelector('.dg-wrap > header');
     if (header && header.nextElementSibling) {
       header.parentNode.insertBefore(hint, header.nextElementSibling);
@@ -320,8 +320,8 @@
       if (status) {
         status.className = 'dg-voucher-extract__status dg-voucher-extract__status--ok';
         status.innerHTML = params.get('contact_id')
-          ? 'Beleg-Entwurf wiederhergestellt. Der neue Kontakt wurde verknüpft — bitte Beleg speichern.'
-          : 'Beleg-Entwurf wiederhergestellt.';
+          ? dgScriptText('Beleg-Entwurf wiederhergestellt. Der neue Kontakt wurde verknüpft — bitte Beleg speichern.')
+          : dgScriptText('Beleg-Entwurf wiederhergestellt.');
       }
 
       if (draftKey > 0) {

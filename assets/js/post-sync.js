@@ -103,7 +103,7 @@
         el.classList.add('is-error');
       }
     });
-    setStatus('Abruf fehlgeschlagen');
+    setStatus(dgScriptText('Abruf fehlgeschlagen'));
     setError(hint ? message + ' ' + hint : message);
   }
 
@@ -113,7 +113,7 @@
   }
 
   startProgress();
-  setStatus('Verbindung zum Mailserver wird aufgebaut …');
+  setStatus(dgScriptText('Verbindung zum Mailserver wird aufgebaut …'));
 
   var url =
     '/api/post-sync?mailbox=' +
@@ -134,18 +134,18 @@
     .then(function (result) {
       var data = result.data || {};
       if (!result.response.ok || !data.ok) {
-        finishError((data && data.error) || 'Abruf fehlgeschlagen', data.hint || data.imap_error || '');
+        finishError((data && data.error) || dgScriptText('Abruf fehlgeschlagen'), data.hint || data.imap_error || '');
         return;
       }
       stopProgress();
       step('done');
       setBar(100);
-      setStatus('Aktualisiert — Liste wird geladen …');
+      setStatus(dgScriptText('Aktualisiert — Liste wird geladen …'));
       setError('');
       var target = listUrl || '/app?page=post&mailbox=' + encodeURIComponent(String(mailboxId));
       window.location.replace(target);
     })
     .catch(function (error) {
-      finishError(error && error.message ? error.message : 'Unbekannter Fehler', '');
+      finishError(error && error.message ? error.message : dgScriptText('Unbekannter Fehler'), '');
     });
 })();

@@ -49,13 +49,13 @@
       .then(function (r) { return r.json(); })
       .then(function (data) {
         if (data.ok) {
-          previewEl.textContent = 'Vorschau: ' + data.email;
+          previewEl.textContent = dgScriptText('Vorschau: ') + data.email;
         } else {
-          previewEl.textContent = 'Vorschau: —';
+          previewEl.textContent = dgScriptText('Vorschau: —');
         }
       })
       .catch(function () {
-        previewEl.textContent = 'Vorschau: —';
+        previewEl.textContent = dgScriptText('Vorschau: —');
       });
   }
 

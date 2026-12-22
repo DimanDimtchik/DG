@@ -28,13 +28,13 @@
           } catch (err) {
             throw new Error(
               r.status >= 500
-                ? 'Serverfehler beim Speichern (HTTP ' + r.status + ').'
-                : 'Unerwartete Antwort vom Server (kein JSON).'
+                ? dgScriptText('Serverfehler beim Speichern (HTTP') + ' ' + r.status + ').'
+                : dgScriptText('Unerwartete Antwort vom Server (kein JSON).')
             );
           }
         }
         if (!data || typeof data !== 'object') {
-          throw new Error('Leere Antwort vom Server.');
+          throw new Error(dgScriptText('Leere Antwort vom Server.'));
         }
         if (!r.ok && data.success !== false) {
           data.success = false;
@@ -47,7 +47,7 @@
 
   function handleResponse(res, onRedirect) {
     if (!res || !res.success) {
-      alert((res && res.message) || 'Aktion fehlgeschlagen.');
+      alert((res && res.message) || dgScriptText('Aktion fehlgeschlagen.'));
       return;
     }
     if (res.data && res.data.message) {
@@ -69,15 +69,15 @@
   function scanMessage(data) {
     var refs = data.references || 0;
     var closed = data.closed || 0;
-    var lines = ['Scan abgeschlossen.', ''];
+    var lines = [dgScriptText('Scan abgeschlossen.'), ''];
     if (refs === 0) {
-      lines.push('Keine Verwendung dieses Bildes im CRM gefunden.');
-      lines.push('(Das Bild ist in keiner Seite oder Einstellung referenziert.)');
+      lines.push(dgScriptText('Keine Verwendung dieses Bildes im CRM gefunden.'));
+      lines.push(dgScriptText('(Das Bild ist in keiner Seite oder Einstellung referenziert.)'));
     } else {
-      lines.push('Gefundene Referenzen: ' + refs);
+      lines.push(dgScriptText('Gefundene Referenzen:') + ' ' + refs);
     }
     if (closed > 0) {
-      lines.push('Beendete frühere Nutzungen: ' + closed);
+      lines.push(dgScriptText('Beendete frühere Nutzungen:') + ' ' + closed);
     }
     return lines.join('\n');
   }
@@ -90,7 +90,7 @@
         .then(function (res) {
           button.disabled = false;
           if (!res.success) {
-            alert(res.message || 'Scan fehlgeschlagen.');
+            alert(res.message || dgScriptText('Scan fehlgeschlagen.'));
             return;
           }
           alert(scanMessage(res.data || {}));
@@ -98,7 +98,7 @@
         })
         .catch(function () {
           button.disabled = false;
-          alert('Netzwerkfehler.');
+          alert(dgScriptText('Netzwerkfehler.'));
         });
     });
   }
@@ -157,7 +157,7 @@
     var saveLabel = saveBtn ? saveBtn.textContent : '';
     if (saveBtn) {
       saveBtn.disabled = true;
-      saveBtn.textContent = 'Wird hochgeladen …';
+      saveBtn.textContent = dgScriptText('Wird hochgeladen …');
     }
     maybeShrinkBeforeUpload(file)
       .then(function (prepared) {
@@ -179,7 +179,7 @@
           saveBtn.disabled = false;
           saveBtn.textContent = saveLabel;
         }
-        alert((err && err.message) || 'Netzwerkfehler beim Hochladen.');
+        alert((err && err.message) || dgScriptText('Netzwerkfehler beim Hochladen.'));
       });
   }
 
@@ -214,7 +214,7 @@
       if (isNew) {
         var file = uploadInput && uploadInput.files && uploadInput.files[0];
         if (!file) {
-          alert('Bitte zuerst eine Bilddatei wählen.');
+          alert(dgScriptText('Bitte zuerst eine Bilddatei wählen.'));
           return;
         }
         runUpload(file, payload);
@@ -225,7 +225,7 @@
       var saveLabel = saveBtn ? saveBtn.textContent : '';
       if (saveBtn) {
         saveBtn.disabled = true;
-        saveBtn.textContent = 'Wird gespeichert …';
+        saveBtn.textContent = dgScriptText('Wird gespeichert …');
       }
       post('save_meta', {
         media_id: fd.get('media_id'),
@@ -245,7 +245,7 @@
             saveBtn.disabled = false;
             saveBtn.textContent = saveLabel;
           }
-          alert((err && err.message) || 'Netzwerkfehler beim Speichern.');
+          alert((err && err.message) || dgScriptText('Netzwerkfehler beim Speichern.'));
         });
     });
   }
@@ -282,7 +282,7 @@
       }
       if (changed === 'width') {
         transformCalc.textContent =
-          'Höhe berechnet: ' +
+          dgScriptText('Höhe berechnet:') + ' ' +
           origH +
           ' × (' +
           value +
@@ -293,7 +293,7 @@
           ' px';
       } else {
         transformCalc.textContent =
-          'Breite berechnet: ' +
+          dgScriptText('Breite berechnet:') + ' ' +
           origW +
           ' × (' +
           value +
@@ -381,7 +381,7 @@
           logoCheckbox.disabled = false;
           if (!res.success) {
             logoCheckbox.checked = !logoCheckbox.checked;
-            alert(res.message || 'Logo konnte nicht gespeichert werden.');
+            alert(res.message || dgScriptText('Logo konnte nicht gespeichert werden.'));
             return;
           }
           if (res.data && res.data.message) {
@@ -392,7 +392,7 @@
         .catch(function () {
           logoCheckbox.disabled = false;
           logoCheckbox.checked = !logoCheckbox.checked;
-          alert('Netzwerkfehler.');
+          alert(dgScriptText('Netzwerkfehler.'));
         });
     });
   }
@@ -412,7 +412,7 @@
           faviconCheckbox.disabled = false;
           if (!res.success) {
             faviconCheckbox.checked = !faviconCheckbox.checked;
-            alert(res.message || 'Favicon konnte nicht gespeichert werden.');
+            alert(res.message || dgScriptText('Favicon konnte nicht gespeichert werden.'));
             return;
           }
           if (res.data && res.data.message) {
@@ -423,7 +423,7 @@
         .catch(function () {
           faviconCheckbox.disabled = false;
           faviconCheckbox.checked = !faviconCheckbox.checked;
-          alert('Netzwerkfehler.');
+          alert(dgScriptText('Netzwerkfehler.'));
         });
     });
   }
@@ -431,7 +431,7 @@
   var deleteBtn = document.getElementById('dg-media-delete');
   if (deleteBtn) {
     deleteBtn.addEventListener('click', function () {
-      if (!confirm('Bild wirklich löschen?')) return;
+      if (!confirm(dgScriptText('Bild wirklich löschen?'))) return;
       var mediaId = (document.querySelector('input[name="media_id"]') || {}).value;
       post('delete', { media_id: mediaId }).then(function (res) {
         handleResponse(res, function (data) {
@@ -466,7 +466,7 @@
   if (cropOpen && cropModal && cropImage) {
     cropOpen.addEventListener('click', function () {
       if (typeof window.Cropper === 'undefined') {
-        alert('Cropper.js nicht geladen.');
+        alert(dgScriptText('Cropper.js nicht geladen.'));
         return;
       }
       var preview = document.getElementById('dg-media-preview');
@@ -496,14 +496,14 @@
         if (!cropper) return;
         var canvas = cropper.getCroppedCanvas({ imageSmoothingQuality: 'high' });
         if (!canvas) {
-          alert('Zuschnitt fehlgeschlagen.');
+          alert(dgScriptText('Zuschnitt fehlgeschlagen.'));
           return;
         }
         cropApply.disabled = true;
         canvas.toBlob(function (blob) {
           if (!blob) {
             cropApply.disabled = false;
-            alert('Zuschnitt fehlgeschlagen.');
+            alert(dgScriptText('Zuschnitt fehlgeschlagen.'));
             return;
           }
           var mediaId = (document.querySelector('input[name="media_id"]') || {}).value;
@@ -526,7 +526,7 @@
     return import(BG_REMOVAL_URL).then(function (mod) {
       var fn = mod.removeBackground || mod.default;
       if (typeof fn !== 'function') {
-        throw new Error('Freistellen-Modul konnte nicht geladen werden.');
+        throw new Error(dgScriptText('Freistellen-Modul konnte nicht geladen werden.'));
       }
       return fn;
     });
@@ -538,21 +538,21 @@
     bgBtn.addEventListener('click', function () {
       var preview = document.getElementById('dg-media-preview');
       if (!preview || !preview.src) {
-        alert('Kein Bild geladen.');
+        alert(dgScriptText('Kein Bild geladen.'));
         return;
       }
       bgBtn.disabled = true;
-      if (bgStatus) bgStatus.textContent = 'Modell wird geladen — bitte warten …';
+      if (bgStatus) bgStatus.textContent = dgScriptText('Modell wird geladen — bitte warten …');
       fetch(preview.src, { credentials: 'same-origin' })
         .then(function (r) {
           if (!r.ok) {
-            throw new Error('Bild konnte nicht geladen werden.');
+            throw new Error(dgScriptText('Bild konnte nicht geladen werden.'));
           }
           return r.blob();
         })
         .then(function (blob) {
           return loadBackgroundRemoval().then(function (removeBackground) {
-            if (bgStatus) bgStatus.textContent = 'Hintergrund wird entfernt …';
+            if (bgStatus) bgStatus.textContent = dgScriptText('Hintergrund wird entfernt …');
             return removeBackground(blob, {
               publicPath: BG_REMOVAL_PUBLIC_PATH,
               output: { format: 'image/png' },
@@ -566,14 +566,14 @@
         .then(function (res) {
           bgBtn.disabled = false;
           if (bgStatus) {
-            bgStatus.textContent = res.success ? 'Freistellen abgeschlossen.' : res.message || 'Fehler.';
+            bgStatus.textContent = res.success ? dgScriptText('Freistellen abgeschlossen.') : res.message || dgScriptText('Fehler.');
           }
           handleResponse(res);
         })
         .catch(function (err) {
           bgBtn.disabled = false;
-          if (bgStatus) bgStatus.textContent = 'Freistellen fehlgeschlagen.';
-          alert((err && err.message) || 'Freistellen fehlgeschlagen.');
+          if (bgStatus) bgStatus.textContent = dgScriptText('Freistellen fehlgeschlagen.');
+          alert((err && err.message) || dgScriptText('Freistellen fehlgeschlagen.'));
         });
     });
   }
@@ -644,10 +644,10 @@
       }
       var preview = document.getElementById('dg-media-preview');
       if (!preview || !preview.src) {
-        return Promise.reject(new Error('SVG konnte nicht geladen werden.'));
+        return Promise.reject(new Error(dgScriptText('SVG konnte nicht geladen werden.')));
       }
       return fetch(preview.src, { credentials: 'same-origin' }).then(function (r) {
-        if (!r.ok) throw new Error('SVG konnte nicht geladen werden.');
+        if (!r.ok) throw new Error(dgScriptText('SVG konnte nicht geladen werden.'));
         return r.text();
       });
     }
@@ -666,7 +666,7 @@
             var ctx = canvas.getContext('2d');
             if (!ctx) {
               URL.revokeObjectURL(url);
-              reject(new Error('Canvas nicht verfügbar.'));
+              reject(new Error(dgScriptText('Canvas nicht verfügbar.')));
               return;
             }
             if (mime === 'image/jpeg') {
@@ -679,7 +679,7 @@
             canvas.toBlob(
               function (out) {
                 if (!out) {
-                  reject(new Error('Export fehlgeschlagen (Browser unterstützt das Format ggf. nicht).'));
+                  reject(new Error(dgScriptText('Export fehlgeschlagen (Browser unterstützt das Format ggf. nicht).')));
                   return;
                 }
                 resolve(out);
@@ -694,7 +694,7 @@
         };
         img.onerror = function () {
           URL.revokeObjectURL(url);
-          reject(new Error('SVG konnte nicht gerendert werden.'));
+          reject(new Error(dgScriptText('SVG konnte nicht gerendert werden.')));
         };
         img.src = url;
       });
@@ -705,7 +705,7 @@
       var w = parseInt(widthInput && widthInput.value, 10);
       var h = parseInt(heightInput && heightInput.value, 10);
       if (!(w > 0) || !(h > 0) || w > 10000 || h > 10000) {
-        alert('Breite und Höhe müssen zwischen 1 und 10000 Pixel liegen.');
+        alert(dgScriptText('Breite und Höhe müssen zwischen 1 und 10000 Pixel liegen.'));
         return;
       }
       var formatKey = (formatSelect && formatSelect.value) || 'png';
@@ -731,7 +731,7 @@
         })
         .catch(function (err) {
           if (submitBtn) submitBtn.disabled = false;
-          alert((err && err.message) || 'Export fehlgeschlagen.');
+          alert((err && err.message) || dgScriptText('Export fehlgeschlagen.'));
         });
     });
   })();
@@ -1028,11 +1028,11 @@
         Object.keys(maps.widths).length === 0 &&
         !maps.size
       ) {
-        alert('Keine Änderungen zum Speichern.');
+        alert(dgScriptText('Keine Änderungen zum Speichern.'));
         return;
       }
       if (sizeW && sizeH && (clampSize(sizeW.value) === null || clampSize(sizeH.value) === null)) {
-        alert('Größe muss zwischen ' + sizeMin + ' und ' + sizeMax + ' Pixel liegen.');
+        alert(dgScriptTpl('Größe muss zwischen {min} und {max} Pixel liegen.', { min: sizeMin, max: sizeMax }));
         return;
       }
       var mediaId = form.getAttribute('data-media-id') || '';
@@ -1053,7 +1053,7 @@
         })
         .catch(function () {
           if (saveBtn) saveBtn.disabled = false;
-          alert('Netzwerkfehler.');
+          alert(dgScriptText('Netzwerkfehler.'));
         });
     });
   })();

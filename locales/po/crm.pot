@@ -23181,6 +23181,4526 @@ msgctxt "crm.role.dg_kunde"
 msgid "Kunde"
 msgstr "Kunde"
 
+#. crm.scripts.06c_oder_rgba
+msgctxt "crm.scripts.06c_oder_rgba"
+msgid "#06c oder rgba(…)"
+msgstr "#06c oder rgba(…)"
+
+#. crm.scripts.1_4_laengen_oben_links_oben_rechts_unten_rechts_unten_links
+msgctxt "crm.scripts.1_4_laengen_oben_links_oben_rechts_unten_rechts_unten_links"
+msgid "1–4 Längen (oben-links → oben-rechts → unten-rechts → unten-links)"
+msgstr "1–4 Längen (oben-links → oben-rechts → unten-rechts → unten-links)"
+
+#. crm.scripts.1_datei_gespeichert_intern
+msgctxt "crm.scripts.1_datei_gespeichert_intern"
+msgid "1 Datei gespeichert (intern)."
+msgstr "1 Datei gespeichert (intern)."
+
+#. crm.scripts.1_eintrag
+msgctxt "crm.scripts.1_eintrag"
+msgid "1 Eintrag"
+msgstr "1 Eintrag"
+
+#. crm.scripts.1_finanzamt
+msgctxt "crm.scripts.1_finanzamt"
+msgid "1 Finanzamt"
+msgstr "1 Finanzamt"
+
+#. crm.scripts.1_inhaber
+msgctxt "crm.scripts.1_inhaber"
+msgid "1 Inhaber"
+msgstr "1 Inhaber"
+
+#. crm.scripts.1_kammer
+msgctxt "crm.scripts.1_kammer"
+msgid "1 Kammer"
+msgstr "1 Kammer"
+
+#. crm.scripts.1_konto
+msgctxt "crm.scripts.1_konto"
+msgid "1 Konto"
+msgstr "1 Konto"
+
+#. crm.scripts.1_mitglied
+msgctxt "crm.scripts.1_mitglied"
+msgid "1 Mitglied"
+msgstr "1 Mitglied"
+
+#. crm.scripts.1_mitgliedschaft
+msgctxt "crm.scripts.1_mitgliedschaft"
+msgid "1 Mitgliedschaft"
+msgstr "1 Mitgliedschaft"
+
+#. crm.scripts.1_standort
+msgctxt "crm.scripts.1_standort"
+msgid "1 Standort"
+msgstr "1 Standort"
+
+#. crm.scripts.1_verband
+msgctxt "crm.scripts.1_verband"
+msgid "1 Verband"
+msgstr "1 Verband"
+
+#. crm.scripts.333_oder_rgba_0_0_0_0_5
+msgctxt "crm.scripts.333_oder_rgba_0_0_0_0_5"
+msgid "#333 oder rgba(0,0,0,0.5)"
+msgstr "#333 oder rgba(0,0,0,0.5)"
+
+#. crm.scripts.8px_oder_8px_4px
+msgctxt "crm.scripts.8px_oder_8px_4px"
+msgid "8px oder 8px 4px"
+msgstr "8px oder 8px 4px"
+
+#. crm.scripts.abbrechen
+msgctxt "crm.scripts.abbrechen"
+msgid "Abbrechen"
+msgstr "Abbrechen"
+
+#. crm.scripts.abfrage_fehlgeschlagen
+msgctxt "crm.scripts.abfrage_fehlgeschlagen"
+msgid "Abfrage fehlgeschlagen."
+msgstr "Abfrage fehlgeschlagen."
+
+#. crm.scripts.ablaufgraph_rezeptur
+msgctxt "crm.scripts.ablaufgraph_rezeptur"
+msgid "Ablaufgraph Rezeptur"
+msgstr "Ablaufgraph Rezeptur"
+
+#. crm.scripts.abruf_fehlgeschlagen
+msgctxt "crm.scripts.abruf_fehlgeschlagen"
+msgid "Abruf fehlgeschlagen"
+msgstr "Abruf fehlgeschlagen"
+
+#. crm.scripts.abschluss_fehlgeschlagen
+msgctxt "crm.scripts.abschluss_fehlgeschlagen"
+msgid "Abschluss fehlgeschlagen"
+msgstr "Abschluss fehlgeschlagen"
+
+#. crm.scripts.abschluss_fehlgeschlagen_2
+msgctxt "crm.scripts.abschluss_fehlgeschlagen_2"
+msgid "Abschluss fehlgeschlagen."
+msgstr "Abschluss fehlgeschlagen."
+
+#. crm.scripts.absenden
+msgctxt "crm.scripts.absenden"
+msgid "Absenden"
+msgstr "Absenden"
+
+#. crm.scripts.absenden_button_kann_nicht_entfernt_werden
+msgctxt "crm.scripts.absenden_button_kann_nicht_entfernt_werden"
+msgid "Absenden-Button kann nicht entfernt werden."
+msgstr "Absenden-Button kann nicht entfernt werden."
+
+#. crm.scripts.abstand
+msgctxt "crm.scripts.abstand"
+msgid "Abstand"
+msgstr "Abstand"
+
+#. crm.scripts.abteilung
+msgctxt "crm.scripts.abteilung"
+msgid "Abteilung #"
+msgstr "Abteilung #"
+
+#. crm.scripts.abweichung
+msgctxt "crm.scripts.abweichung"
+msgid "Abweichung"
+msgstr "Abweichung"
+
+#. crm.scripts.abwesenheit_wirklich_loeschen
+msgctxt "crm.scripts.abwesenheit_wirklich_loeschen"
+msgid "Abwesenheit wirklich löschen?"
+msgstr "Abwesenheit wirklich löschen?"
+
+#. crm.scripts.adresse_konnte_nicht_geladen_werden
+msgctxt "crm.scripts.adresse_konnte_nicht_geladen_werden"
+msgid "Adresse konnte nicht geladen werden."
+msgstr "Adresse konnte nicht geladen werden."
+
+#. crm.scripts.aenderungen_im_crm_erscheinen_automatisch_auf_der_website
+msgctxt "crm.scripts.aenderungen_im_crm_erscheinen_automatisch_auf_der_website"
+msgid "Änderungen im CRM erscheinen automatisch auf der Website."
+msgstr "Änderungen im CRM erscheinen automatisch auf der Website."
+
+#. crm.scripts.aenderungen_speichern
+msgctxt "crm.scripts.aenderungen_speichern"
+msgid "Änderungen speichern"
+msgstr "Änderungen speichern"
+
+#. crm.scripts.akademie
+msgctxt "crm.scripts.akademie"
+msgid "Akademie"
+msgstr "Akademie"
+
+#. crm.scripts.akademie_videos_ueber_aus_videobibliothek_oder_url_manuell_e
+msgctxt "crm.scripts.akademie_videos_ueber_aus_videobibliothek_oder_url_manuell_e"
+msgid "Akademie-Videos über „Aus Videobibliothek“ — oder URL manuell eintragen."
+msgstr "Akademie-Videos über „Aus Videobibliothek“ — oder URL manuell eintragen."
+
+#. crm.scripts.aktion_fehlgeschlagen
+msgctxt "crm.scripts.aktion_fehlgeschlagen"
+msgid "Aktion fehlgeschlagen."
+msgstr "Aktion fehlgeschlagen."
+
+#. crm.scripts.aktiv
+msgctxt "crm.scripts.aktiv"
+msgid "aktiv"
+msgstr "aktiv"
+
+#. crm.scripts.aktive_rechnungsabgrenzung_arap
+msgctxt "crm.scripts.aktive_rechnungsabgrenzung_arap"
+msgid "Aktive Rechnungsabgrenzung (ARAP)"
+msgstr "Aktive Rechnungsabgrenzung (ARAP)"
+
+#. crm.scripts.aktualisiert_liste_wird_geladen
+msgctxt "crm.scripts.aktualisiert_liste_wird_geladen"
+msgid "Aktualisiert — Liste wird geladen …"
+msgstr "Aktualisiert — Liste wird geladen …"
+
+#. crm.scripts.aktuelle_belegung
+msgctxt "crm.scripts.aktuelle_belegung"
+msgid "Aktuelle Belegung"
+msgstr "Aktuelle Belegung"
+
+#. crm.scripts.alle_kontakte
+msgctxt "crm.scripts.alle_kontakte"
+msgid "Alle Kontakte"
+msgstr "Alle Kontakte"
+
+#. crm.scripts.alle_seiten_wird_ignoriert_wenn_einzel_seiten_gesetzt_sind
+msgctxt "crm.scripts.alle_seiten_wird_ignoriert_wenn_einzel_seiten_gesetzt_sind"
+msgid "Alle Seiten (wird ignoriert, wenn Einzel-Seiten gesetzt sind)"
+msgstr "Alle Seiten (wird ignoriert, wenn Einzel-Seiten gesetzt sind)"
+
+#. crm.scripts.als_artikel_anlegen
+msgctxt "crm.scripts.als_artikel_anlegen"
+msgid "Als Artikel anlegen"
+msgstr "Als Artikel anlegen"
+
+#. crm.scripts.als_bevorzugte_einkaufsquelle_setzen
+msgctxt "crm.scripts.als_bevorzugte_einkaufsquelle_setzen"
+msgid "Als bevorzugte Einkaufsquelle setzen"
+msgstr "Als bevorzugte Einkaufsquelle setzen"
+
+#. crm.scripts.als_leistung_anlegen
+msgctxt "crm.scripts.als_leistung_anlegen"
+msgid "Als Leistung anlegen"
+msgstr "Als Leistung anlegen"
+
+#. crm.scripts.als_zitat_darstellen
+msgctxt "crm.scripts.als_zitat_darstellen"
+msgid "Als Zitat darstellen"
+msgstr "Als Zitat darstellen"
+
+#. crm.scripts.alte_verteilung_beibehalten
+msgctxt "crm.scripts.alte_verteilung_beibehalten"
+msgid "Alte Verteilung beibehalten"
+msgstr "Alte Verteilung beibehalten"
+
+#. crm.scripts.alternativtext
+msgctxt "crm.scripts.alternativtext"
+msgid "Alternativtext"
+msgstr "Alternativtext"
+
+#. crm.scripts.altes_kontaktformular_beim_speichern_formular
+msgctxt "crm.scripts.altes_kontaktformular_beim_speichern_formular"
+msgid "Altes Kontaktformular — beim Speichern → Formular"
+msgstr "Altes Kontaktformular — beim Speichern → Formular"
+
+#. crm.scripts.amazon_erkannt_asin_unter_lieferanten_artikelnr_eintragen_un
+msgctxt "crm.scripts.amazon_erkannt_asin_unter_lieferanten_artikelnr_eintragen_un"
+msgid "Amazon erkannt: ASIN unter Lieferanten-Artikelnr. eintragen und diese Quelle als bevorzugt markieren."
+msgstr "Amazon erkannt: ASIN unter Lieferanten-Artikelnr. eintragen und diese Quelle als bevorzugt markieren."
+
+#. crm.scripts.anfrage_fehlgeschlagen
+msgctxt "crm.scripts.anfrage_fehlgeschlagen"
+msgid "Anfrage fehlgeschlagen."
+msgstr "Anfrage fehlgeschlagen."
+
+#. crm.scripts.angebot_gesendet_support_verbindet
+msgctxt "crm.scripts.angebot_gesendet_support_verbindet"
+msgid "Angebot gesendet – Support verbindet…"
+msgstr "Angebot gesendet – Support verbindet…"
+
+#. crm.scripts.anliegen
+msgctxt "crm.scripts.anliegen"
+msgid "Anliegen"
+msgstr "Anliegen"
+
+#. crm.scripts.anmeldung_laeuft_bereits_sv_nummer_abwarten_und_nach_erhalt_
+msgctxt "crm.scripts.anmeldung_laeuft_bereits_sv_nummer_abwarten_und_nach_erhalt_"
+msgid "Anmeldung läuft bereits — SV-Nummer abwarten und nach Erhalt unten eintragen."
+msgstr "Anmeldung läuft bereits — SV-Nummer abwarten und nach Erhalt unten eintragen."
+
+#. crm.scripts.anruf
+msgctxt "crm.scripts.anruf"
+msgid "Anruf: "
+msgstr "Anruf: "
+
+#. crm.scripts.antwort_gesendet_warte_auf_stream
+msgctxt "crm.scripts.antwort_gesendet_warte_auf_stream"
+msgid "Antwort gesendet – warte auf Stream…"
+msgstr "Antwort gesendet – warte auf Stream…"
+
+#. crm.scripts.antwort_vom_server_war_ungueltig_http
+msgctxt "crm.scripts.antwort_vom_server_war_ungueltig_http"
+msgid "Antwort vom Server war ungültig (HTTP"
+msgstr "Antwort vom Server war ungültig (HTTP"
+
+#. crm.scripts.anzeige
+msgctxt "crm.scripts.anzeige"
+msgid "Anzeige"
+msgstr "Anzeige"
+
+#. crm.scripts.anzeige_fuer_nr
+msgctxt "crm.scripts.anzeige_fuer_nr"
+msgid "→ Anzeige für {NR}:"
+msgstr "→ Anzeige für {NR}:"
+
+#. crm.scripts.apple_android_buttons_ohne_link_bleiben_auf_der_website_unsi
+msgctxt "crm.scripts.apple_android_buttons_ohne_link_bleiben_auf_der_website_unsi"
+msgid "Apple-/Android-Buttons ohne Link bleiben auf der Website unsichtbar, bis die URL gesetzt und „unsichtbar“ aus ist."
+msgstr "Apple-/Android-Buttons ohne Link bleiben auf der Website unsichtbar, bis die URL gesetzt und „unsichtbar“ aus ist."
+
+#. crm.scripts.arbeitszeit
+msgctxt "crm.scripts.arbeitszeit"
+msgid "Arbeitszeit *"
+msgstr "Arbeitszeit *"
+
+#. crm.scripts.arbeitszeit_2
+msgctxt "crm.scripts.arbeitszeit_2"
+msgid "Arbeitszeit"
+msgstr "Arbeitszeit"
+
+#. crm.scripts.art
+msgctxt "crm.scripts.art"
+msgid "Art"
+msgstr "Art"
+
+#. crm.scripts.artikel
+msgctxt "crm.scripts.artikel"
+msgid "Artikel"
+msgstr "Artikel"
+
+#. crm.scripts.artikel_amp_leistungen_aus_dem_crm_gruppiert_nach_bereich
+msgctxt "crm.scripts.artikel_amp_leistungen_aus_dem_crm_gruppiert_nach_bereich"
+msgid "Artikel &amp; Leistungen aus dem CRM — gruppiert nach Bereich"
+msgstr "Artikel &amp; Leistungen aus dem CRM — gruppiert nach Bereich"
+
+#. crm.scripts.artikel_angelegt
+msgctxt "crm.scripts.artikel_angelegt"
+msgid "{kind} „{title}“ angelegt und zugeordnet. Bitte prüfen — kein Wareneingang gebucht."
+msgstr "{kind} „{title}“ angelegt und zugeordnet. Bitte prüfen — kein Wareneingang gebucht."
+
+#. crm.scripts.artikel_dienstleistung
+msgctxt "crm.scripts.artikel_dienstleistung"
+msgid "Artikel / Dienstleistung"
+msgstr "Artikel / Dienstleistung"
+
+#. crm.scripts.artikel_dl
+msgctxt "crm.scripts.artikel_dl"
+msgid "Artikel / DL"
+msgstr "Artikel / DL"
+
+#. crm.scripts.artikel_hinzugefuegt
+msgctxt "crm.scripts.artikel_hinzugefuegt"
+msgid "Artikel hinzugefügt:"
+msgstr "Artikel hinzugefügt:"
+
+#. crm.scripts.artikel_leistungen
+msgctxt "crm.scripts.artikel_leistungen"
+msgid "Artikel/Leistungen"
+msgstr "Artikel/Leistungen"
+
+#. crm.scripts.artikel_mit_lagerfuehrung_anlegen
+msgctxt "crm.scripts.artikel_mit_lagerfuehrung_anlegen"
+msgid "Artikel mit Lagerführung anlegen"
+msgstr "Artikel mit Lagerführung anlegen"
+
+#. crm.scripts.artikel_stammplatz
+msgctxt "crm.scripts.artikel_stammplatz"
+msgid "Artikel-Stammplatz"
+msgstr "Artikel-Stammplatz"
+
+#. crm.scripts.artikel_und_leistungen_aus_dem_katalog_buchungszeilen_werden
+msgctxt "crm.scripts.artikel_und_leistungen_aus_dem_katalog_buchungszeilen_werden"
+msgid "Artikel und Leistungen aus dem Katalog — Buchungszeilen werden daraus automatisch erzeugt."
+msgstr "Artikel und Leistungen aus dem Katalog — Buchungszeilen werden daraus automatisch erzeugt."
+
+#. crm.scripts.assist_fehlgeschlagen
+msgctxt "crm.scripts.assist_fehlgeschlagen"
+msgid "Assist fehlgeschlagen."
+msgstr "Assist fehlgeschlagen."
+
+#. crm.scripts.assistenz_nicht_erreichbar
+msgctxt "crm.scripts.assistenz_nicht_erreichbar"
+msgid "Assistenz nicht erreichbar"
+msgstr "Assistenz nicht erreichbar"
+
+#. crm.scripts.assistenz_nicht_erreichbar_text_hinweise_behalten
+msgctxt "crm.scripts.assistenz_nicht_erreichbar_text_hinweise_behalten"
+msgid "Assistenz nicht erreichbar — Text-Hinweise behalten."
+msgstr "Assistenz nicht erreichbar — Text-Hinweise behalten."
+
+#. crm.scripts.assistenz_ordnet_den_text
+msgctxt "crm.scripts.assistenz_ordnet_den_text"
+msgid "Assistenz ordnet den Text …"
+msgstr "Assistenz ordnet den Text …"
+
+#. crm.scripts.attribute
+msgctxt "crm.scripts.attribute"
+msgid "Attribute"
+msgstr "Attribute"
+
+#. crm.scripts.auflistungszeichen
+msgctxt "crm.scripts.auflistungszeichen"
+msgid "Auflistungszeichen"
+msgstr "Auflistungszeichen"
+
+#. crm.scripts.aufzaehlung
+msgctxt "crm.scripts.aufzaehlung"
+msgid "Aufzählung"
+msgstr "Aufzählung"
+
+#. crm.scripts.aus
+msgctxt "crm.scripts.aus"
+msgid "Aus"
+msgstr "Aus"
+
+#. crm.scripts.aus_abteilungsmitgliedern
+msgctxt "crm.scripts.aus_abteilungsmitgliedern"
+msgid "Aus Abteilungsmitgliedern"
+msgstr "Aus Abteilungsmitgliedern"
+
+#. crm.scripts.aus_beleg
+msgctxt "crm.scripts.aus_beleg"
+msgid ", aus Beleg)"
+msgstr ", aus Beleg)"
+
+#. crm.scripts.aus_beleg_erkannt
+msgctxt "crm.scripts.aus_beleg_erkannt"
+msgid "Aus Beleg erkannt —"
+msgstr "Aus Beleg erkannt —"
+
+#. crm.scripts.aus_beleg_vorschlag
+msgctxt "crm.scripts.aus_beleg_vorschlag"
+msgid "Aus Beleg-Vorschlag"
+msgstr "Aus Beleg-Vorschlag"
+
+#. crm.scripts.aus_dem_nummernkreis
+msgctxt "crm.scripts.aus_dem_nummernkreis"
+msgid "Aus dem Nummernkreis „"
+msgstr "Aus dem Nummernkreis „"
+
+#. crm.scripts.aus_iban_erkannt
+msgctxt "crm.scripts.aus_iban_erkannt"
+msgid "Aus IBAN erkannt:"
+msgstr "Aus IBAN erkannt:"
+
+#. crm.scripts.aus_iban_uebernommen
+msgctxt "crm.scripts.aus_iban_uebernommen"
+msgid "Aus IBAN übernommen:"
+msgstr "Aus IBAN übernommen:"
+
+#. crm.scripts.aus_mediathek
+msgctxt "crm.scripts.aus_mediathek"
+msgid "Aus Mediathek"
+msgstr "Aus Mediathek"
+
+#. crm.scripts.aus_videobibliothek
+msgctxt "crm.scripts.aus_videobibliothek"
+msgid "Aus Videobibliothek"
+msgstr "Aus Videobibliothek"
+
+#. crm.scripts.ausgegebene_geschenkgutscheine
+msgctxt "crm.scripts.ausgegebene_geschenkgutscheine"
+msgid "Ausgegebene Geschenkgutscheine"
+msgstr "Ausgegebene Geschenkgutscheine"
+
+#. crm.scripts.aussenabstand
+msgctxt "crm.scripts.aussenabstand"
+msgid "Außenabstand"
+msgstr "Außenabstand"
+
+#. crm.scripts.auswahl
+msgctxt "crm.scripts.auswahl"
+msgid "Auswahl"
+msgstr "Auswahl"
+
+#. crm.scripts.barcode_optional
+msgctxt "crm.scripts.barcode_optional"
+msgid "Barcode (optional)"
+msgstr "Barcode (optional)"
+
+#. crm.scripts.barrierefreier_name
+msgctxt "crm.scripts.barrierefreier_name"
+msgid "Barrierefreier Name"
+msgstr "Barrierefreier Name"
+
+#. crm.scripts.bearbeiten
+msgctxt "crm.scripts.bearbeiten"
+msgid "bearbeiten"
+msgstr "bearbeiten"
+
+#. crm.scripts.beendete_fruehere_nutzungen
+msgctxt "crm.scripts.beendete_fruehere_nutzungen"
+msgid "Beendete frühere Nutzungen:"
+msgstr "Beendete frühere Nutzungen:"
+
+#. crm.scripts.begriff_entfernen
+msgctxt "crm.scripts.begriff_entfernen"
+msgid "Begriff entfernen"
+msgstr "Begriff entfernen"
+
+#. crm.scripts.begriff_hinzugefuegt_bitte_speichern
+msgctxt "crm.scripts.begriff_hinzugefuegt_bitte_speichern"
+msgid "Begriff hinzugefügt — bitte speichern."
+msgstr "Begriff hinzugefügt — bitte speichern."
+
+#. crm.scripts.begriff_ist_bereits_vorhanden
+msgctxt "crm.scripts.begriff_ist_bereits_vorhanden"
+msgid "Begriff ist bereits vorhanden."
+msgstr "Begriff ist bereits vorhanden."
+
+#. crm.scripts.bei_13b_entspricht_der_nettobetrag_der_summe_der_zeilenbetra
+msgctxt "crm.scripts.bei_13b_entspricht_der_nettobetrag_der_summe_der_zeilenbetra"
+msgid "Bei §13b entspricht der Nettobetrag der Summe der Zeilenbeträge."
+msgstr "Bei §13b entspricht der Nettobetrag der Summe der Zeilenbeträge."
+
+#. crm.scripts.bei_13b_geschuldete_umsatzsteuer_je_satz_vorsteuer_verrechne
+msgctxt "crm.scripts.bei_13b_geschuldete_umsatzsteuer_je_satz_vorsteuer_verrechne"
+msgid "Bei §13b: geschuldete Umsatzsteuer je Satz (Vorsteuer verrechnet sich)."
+msgstr "Bei §13b: geschuldete Umsatzsteuer je Satz (Vorsteuer verrechnet sich)."
+
+#. crm.scripts.bei_amazon_business_asin_hier_eintragen_10_zeichen
+msgctxt "crm.scripts.bei_amazon_business_asin_hier_eintragen_10_zeichen"
+msgid "Bei Amazon Business: ASIN hier eintragen (10 Zeichen)."
+msgstr "Bei Amazon Business: ASIN hier eintragen (10 Zeichen)."
+
+#. crm.scripts.bei_auftrag_angebot_gibt_es_kein_automatisches_auslesen
+msgctxt "crm.scripts.bei_auftrag_angebot_gibt_es_kein_automatisches_auslesen"
+msgid "Bei Auftrag/Angebot gibt es kein automatisches Auslesen."
+msgstr "Bei Auftrag/Angebot gibt es kein automatisches Auslesen."
+
+#. crm.scripts.bei_eu_drittlandsleistungen_oder_bauleistungen_mit_steuersch
+msgctxt "crm.scripts.bei_eu_drittlandsleistungen_oder_bauleistungen_mit_steuersch"
+msgid "Bei EU-/Drittlandsleistungen oder Bauleistungen mit Steuerschuldnerschaft des Leistungsempfängers wählen."
+msgstr "Bei EU-/Drittlandsleistungen oder Bauleistungen mit Steuerschuldnerschaft des Leistungsempfängers wählen."
+
+#. crm.scripts.bei_fefo_abweichung
+msgctxt "crm.scripts.bei_fefo_abweichung"
+msgid "bei FEFO-Abweichung"
+msgstr "bei FEFO-Abweichung"
+
+#. crm.scripts.bei_leistungen_ohne_bereich_oder_ohne_mitarbeiter_im_bereich
+msgctxt "crm.scripts.bei_leistungen_ohne_bereich_oder_ohne_mitarbeiter_im_bereich"
+msgid "Bei Leistungen ohne Bereich oder ohne Mitarbeiter im Bereich nicht relevant."
+msgstr "Bei Leistungen ohne Bereich oder ohne Mitarbeiter im Bereich nicht relevant."
+
+#. crm.scripts.bei_stornierten_terminen_werden_keine_arbeitszeiten_geprueft
+msgctxt "crm.scripts.bei_stornierten_terminen_werden_keine_arbeitszeiten_geprueft"
+msgid "Bei stornierten Terminen werden keine Arbeitszeiten geprüft."
+msgstr "Bei stornierten Terminen werden keine Arbeitszeiten geprüft."
+
+#. crm.scripts.beim_kontakt_ergaenzt
+msgctxt "crm.scripts.beim_kontakt_ergaenzt"
+msgid "Beim Kontakt ergänzt: {fields}."
+msgstr "Beim Kontakt ergänzt: {fields}."
+
+#. crm.scripts.beleg
+msgctxt "crm.scripts.beleg"
+msgid "Beleg"
+msgstr "Beleg"
+
+#. crm.scripts.beleg_2
+msgctxt "crm.scripts.beleg_2"
+msgid "Beleg #"
+msgstr "Beleg #"
+
+#. crm.scripts.beleg_auswaehlen
+msgctxt "crm.scripts.beleg_auswaehlen"
+msgid "Beleg auswählen…"
+msgstr "Beleg auswählen…"
+
+#. crm.scripts.beleg_entwurf_wiederhergestellt
+msgctxt "crm.scripts.beleg_entwurf_wiederhergestellt"
+msgid "Beleg-Entwurf wiederhergestellt."
+msgstr "Beleg-Entwurf wiederhergestellt."
+
+#. crm.scripts.beleg_entwurf_wiederhergestellt_der_neue_kontakt_wurde_verkn
+msgctxt "crm.scripts.beleg_entwurf_wiederhergestellt_der_neue_kontakt_wurde_verkn"
+msgid "Beleg-Entwurf wiederhergestellt. Der neue Kontakt wurde verknüpft — bitte Beleg speichern."
+msgstr "Beleg-Entwurf wiederhergestellt. Der neue Kontakt wurde verknüpft — bitte Beleg speichern."
+
+#. crm.scripts.beleg_speichern_nicht_moeglich_bitte_unter_lieferant_kontakt
+msgctxt "crm.scripts.beleg_speichern_nicht_moeglich_bitte_unter_lieferant_kontakt"
+msgid "Beleg speichern nicht möglich: Bitte unter „Lieferant / Kontakt“ einen gespeicherten Kontakt aus der Vorschlagsliste wählen."
+msgstr "Beleg speichern nicht möglich: Bitte unter „Lieferant / Kontakt“ einen gespeicherten Kontakt aus der Vorschlagsliste wählen."
+
+#. crm.scripts.beleg_waehlen
+msgctxt "crm.scripts.beleg_waehlen"
+msgid "— Beleg wählen —"
+msgstr "— Beleg wählen —"
+
+#. crm.scripts.beleg_zuerst_speichern_danach_wareneingang_buchen
+msgctxt "crm.scripts.beleg_zuerst_speichern_danach_wareneingang_buchen"
+msgid "Beleg zuerst speichern — danach Wareneingang buchen."
+msgstr "Beleg zuerst speichern — danach Wareneingang buchen."
+
+#. crm.scripts.beleg_zuerst_speichern_dann_wareneingang_buchen
+msgctxt "crm.scripts.beleg_zuerst_speichern_dann_wareneingang_buchen"
+msgid "Beleg zuerst speichern — dann Wareneingang buchen."
+msgstr "Beleg zuerst speichern — dann Wareneingang buchen."
+
+#. crm.scripts.belege_konnten_nicht_geladen_werden
+msgctxt "crm.scripts.belege_konnten_nicht_geladen_werden"
+msgid "Belege konnten nicht geladen werden"
+msgstr "Belege konnten nicht geladen werden"
+
+#. crm.scripts.belege_nicht_ladbar
+msgctxt "crm.scripts.belege_nicht_ladbar"
+msgid "Belege nicht ladbar"
+msgstr "Belege nicht ladbar"
+
+#. crm.scripts.belegt
+msgctxt "crm.scripts.belegt"
+msgid "belegt"
+msgstr "belegt"
+
+#. crm.scripts.belegvorschau_name
+msgctxt "crm.scripts.belegvorschau_name"
+msgid "Belegvorschau: {name}"
+msgstr "Belegvorschau: {name}"
+
+#. crm.scripts.beliebiger_mitarbeiter_im_bereich
+msgctxt "crm.scripts.beliebiger_mitarbeiter_im_bereich"
+msgid "— Beliebiger Mitarbeiter im Bereich —"
+msgstr "— Beliebiger Mitarbeiter im Bereich —"
+
+#. crm.scripts.benutzer
+msgctxt "crm.scripts.benutzer"
+msgid "Benutzer #"
+msgstr "Benutzer #"
+
+#. crm.scripts.berechtigung_pruefen
+msgctxt "crm.scripts.berechtigung_pruefen"
+msgid "Berechtigung prüfen"
+msgstr "Berechtigung prüfen"
+
+#. crm.scripts.bereich
+msgctxt "crm.scripts.bereich"
+msgid "Bereich *"
+msgstr "Bereich *"
+
+#. crm.scripts.bereich_2
+msgctxt "crm.scripts.bereich_2"
+msgid "Bereich"
+msgstr "Bereich"
+
+#. crm.scripts.bereich_bearbeiten
+msgctxt "crm.scripts.bereich_bearbeiten"
+msgid "Bereich bearbeiten"
+msgstr "Bereich bearbeiten"
+
+#. crm.scripts.bereich_speichern
+msgctxt "crm.scripts.bereich_speichern"
+msgid "Bereich speichern"
+msgstr "Bereich speichern"
+
+#. crm.scripts.bereich_wirklich_loeschen
+msgctxt "crm.scripts.bereich_wirklich_loeschen"
+msgid "Bereich wirklich löschen?"
+msgstr "Bereich wirklich löschen?"
+
+#. crm.scripts.beschriftung
+msgctxt "crm.scripts.beschriftung"
+msgid "Beschriftung"
+msgstr "Beschriftung"
+
+#. crm.scripts.beschriftung_unter_dem_video
+msgctxt "crm.scripts.beschriftung_unter_dem_video"
+msgid "Beschriftung unter dem Video"
+msgstr "Beschriftung unter dem Video"
+
+#. crm.scripts.bestand
+msgctxt "crm.scripts.bestand"
+msgid "Bestand"
+msgstr "Bestand"
+
+#. crm.scripts.bestand_2
+msgctxt "crm.scripts.bestand_2"
+msgid " (Bestand "
+msgstr " (Bestand "
+
+#. crm.scripts.bestell_url_shop
+msgctxt "crm.scripts.bestell_url_shop"
+msgid "Bestell-URL / Shop"
+msgstr "Bestell-URL / Shop"
+
+#. crm.scripts.bestelleinheit
+msgctxt "crm.scripts.bestelleinheit"
+msgid "Bestelleinheit"
+msgstr "Bestelleinheit"
+
+#. crm.scripts.betrag
+msgctxt "crm.scripts.betrag"
+msgid "Betrag"
+msgstr "Betrag"
+
+#. crm.scripts.betrag_brutto
+msgctxt "crm.scripts.betrag_brutto"
+msgid "Betrag (brutto)"
+msgstr "Betrag (brutto)"
+
+#. crm.scripts.betrag_netto
+msgctxt "crm.scripts.betrag_netto"
+msgid "Betrag (netto)"
+msgstr "Betrag (netto)"
+
+#. crm.scripts.betrag_netto_2
+msgctxt "crm.scripts.betrag_netto_2"
+msgid "Betrag netto"
+msgstr "Betrag netto"
+
+#. crm.scripts.betrag_unter_einzelpreis_oder_direkt_unter_summe_eintragen
+msgctxt "crm.scripts.betrag_unter_einzelpreis_oder_direkt_unter_summe_eintragen"
+msgid "Betrag unter Einzelpreis oder direkt unter Summe eintragen."
+msgstr "Betrag unter Einzelpreis oder direkt unter Summe eintragen."
+
+#. crm.scripts.betreff
+msgctxt "crm.scripts.betreff"
+msgid "Betreff"
+msgstr "Betreff"
+
+#. crm.scripts.bevorzugt_nachbestellen
+msgctxt "crm.scripts.bevorzugt_nachbestellen"
+msgid "Bevorzugt (Nachbestellen)"
+msgstr "Bevorzugt (Nachbestellen)"
+
+#. crm.scripts.bevorzugte_quelle
+msgctxt "crm.scripts.bevorzugte_quelle"
+msgid "(bevorzugte Quelle)."
+msgstr "(bevorzugte Quelle)."
+
+#. crm.scripts.bezeichnung
+msgctxt "crm.scripts.bezeichnung"
+msgid "Bezeichnung"
+msgstr "Bezeichnung"
+
+#. crm.scripts.bild
+msgctxt "crm.scripts.bild"
+msgid "Bild"
+msgstr "Bild"
+
+#. crm.scripts.bild_aus_mediathek
+msgctxt "crm.scripts.bild_aus_mediathek"
+msgid "Bild aus Mediathek"
+msgstr "Bild aus Mediathek"
+
+#. crm.scripts.bild_entfernen
+msgctxt "crm.scripts.bild_entfernen"
+msgid "Bild entfernen"
+msgstr "Bild entfernen"
+
+#. crm.scripts.bild_fuer_qr_mitte
+msgctxt "crm.scripts.bild_fuer_qr_mitte"
+msgid "Bild für QR-Mitte"
+msgstr "Bild für QR-Mitte"
+
+#. crm.scripts.bild_hinzufuegen
+msgctxt "crm.scripts.bild_hinzufuegen"
+msgid "Bild hinzufügen"
+msgstr "Bild hinzufügen"
+
+#. crm.scripts.bild_hinzufuegen_url
+msgctxt "crm.scripts.bild_hinzufuegen_url"
+msgid "Bild hinzufügen (URL)"
+msgstr "Bild hinzufügen (URL)"
+
+#. crm.scripts.bild_hochladen
+msgctxt "crm.scripts.bild_hochladen"
+msgid "Bild hochladen"
+msgstr "Bild hochladen"
+
+#. crm.scripts.bild_konnte_nicht_geladen_werden
+msgctxt "crm.scripts.bild_konnte_nicht_geladen_werden"
+msgid "Bild konnte nicht geladen werden."
+msgstr "Bild konnte nicht geladen werden."
+
+#. crm.scripts.bild_mediathek_url_oder_upload_rechts
+msgctxt "crm.scripts.bild_mediathek_url_oder_upload_rechts"
+msgid "Bild — Mediathek, URL oder Upload rechts"
+msgstr "Bild — Mediathek, URL oder Upload rechts"
+
+#. crm.scripts.bild_url
+msgctxt "crm.scripts.bild_url"
+msgid "Bild-URL"
+msgstr "Bild-URL"
+
+#. crm.scripts.bild_wirklich_loeschen
+msgctxt "crm.scripts.bild_wirklich_loeschen"
+msgid "Bild wirklich löschen?"
+msgstr "Bild wirklich löschen?"
+
+#. crm.scripts.bilder
+msgctxt "crm.scripts.bilder"
+msgid "Bilder"
+msgstr "Bilder"
+
+#. crm.scripts.bildschirm_empfangen
+msgctxt "crm.scripts.bildschirm_empfangen"
+msgid "Bildschirm empfangen"
+msgstr "Bildschirm empfangen"
+
+#. crm.scripts.bildschirmfreigabe_abgebrochen_oder_nicht_erlaubt
+msgctxt "crm.scripts.bildschirmfreigabe_abgebrochen_oder_nicht_erlaubt"
+msgid "Bildschirmfreigabe abgebrochen oder nicht erlaubt."
+msgstr "Bildschirmfreigabe abgebrochen oder nicht erlaubt."
+
+#. crm.scripts.bitte_datum_und_uhrzeit_waehlen
+msgctxt "crm.scripts.bitte_datum_und_uhrzeit_waehlen"
+msgid "Bitte Datum und Uhrzeit wählen."
+msgstr "Bitte Datum und Uhrzeit wählen."
+
+#. crm.scripts.bitte_ebene_und_eintrag_auswaehlen
+msgctxt "crm.scripts.bitte_ebene_und_eintrag_auswaehlen"
+msgid "Bitte Ebene und Eintrag auswählen."
+msgstr "Bitte Ebene und Eintrag auswählen."
+
+#. crm.scripts.bitte_ein_bild_aus_der_mediathek_waehlen
+msgctxt "crm.scripts.bitte_ein_bild_aus_der_mediathek_waehlen"
+msgid "Bitte ein Bild aus der Mediathek wählen."
+msgstr "Bitte ein Bild aus der Mediathek wählen."
+
+#. crm.scripts.bitte_ein_icon_waehlen
+msgctxt "crm.scripts.bitte_ein_icon_waehlen"
+msgid "Bitte ein Icon wählen."
+msgstr "Bitte ein Icon wählen."
+
+#. crm.scripts.bitte_einen_mitarbeiter_kontakt_waehlen
+msgctxt "crm.scripts.bitte_einen_mitarbeiter_kontakt_waehlen"
+msgid "Bitte einen Mitarbeiter-Kontakt wählen."
+msgstr "Bitte einen Mitarbeiter-Kontakt wählen."
+
+#. crm.scripts.bitte_mindestens_eine_rechnungsposition_mit_artikel_leistung
+msgctxt "crm.scripts.bitte_mindestens_eine_rechnungsposition_mit_artikel_leistung"
+msgid "Bitte mindestens eine Rechnungsposition mit Artikel/Leistung und Betrag erfassen (Artikel aus der Suche auswählen)."
+msgstr "Bitte mindestens eine Rechnungsposition mit Artikel/Leistung und Betrag erfassen (Artikel aus der Suche auswählen)."
+
+#. crm.scripts.bitte_nur_den_einzelpreis_oder_die_summe_eintragen
+msgctxt "crm.scripts.bitte_nur_den_einzelpreis_oder_die_summe_eintragen"
+msgid "Bitte nur den Einzelpreis (oder die Summe) eintragen."
+msgstr "Bitte nur den Einzelpreis (oder die Summe) eintragen."
+
+#. crm.scripts.bitte_pruefen
+msgctxt "crm.scripts.bitte_pruefen"
+msgid "— bitte prüfen."
+msgstr "— bitte prüfen."
+
+#. crm.scripts.bitte_rechts_auswaehlen
+msgctxt "crm.scripts.bitte_rechts_auswaehlen"
+msgid "— bitte rechts auswählen"
+msgstr "— bitte rechts auswählen"
+
+#. crm.scripts.bitte_strichcode_eingeben_oder_scannen
+msgctxt "crm.scripts.bitte_strichcode_eingeben_oder_scannen"
+msgid "Bitte Strichcode eingeben oder scannen."
+msgstr "Bitte Strichcode eingeben oder scannen."
+
+#. crm.scripts.bitte_waehlen
+msgctxt "crm.scripts.bitte_waehlen"
+msgid "— Bitte wählen —"
+msgstr "— Bitte wählen —"
+
+#. crm.scripts.bitte_waehlen_sie_mindestens_einen_bereich_aus
+msgctxt "crm.scripts.bitte_waehlen_sie_mindestens_einen_bereich_aus"
+msgid "Bitte wählen Sie mindestens einen Bereich aus."
+msgstr "Bitte wählen Sie mindestens einen Bereich aus."
+
+#. crm.scripts.bitte_waehlen_sie_terminkalender_oder_eine_abteilung
+msgctxt "crm.scripts.bitte_waehlen_sie_terminkalender_oder_eine_abteilung"
+msgid "Bitte wählen Sie Terminkalender oder eine Abteilung."
+msgstr "Bitte wählen Sie Terminkalender oder eine Abteilung."
+
+#. crm.scripts.bitte_warten_sitzung_wird_gestartet
+msgctxt "crm.scripts.bitte_warten_sitzung_wird_gestartet"
+msgid "Bitte warten — Sitzung wird gestartet …"
+msgstr "Bitte warten — Sitzung wird gestartet …"
+
+#. crm.scripts.bitte_zuerst_eine_bilddatei_waehlen
+msgctxt "crm.scripts.bitte_zuerst_eine_bilddatei_waehlen"
+msgid "Bitte zuerst eine Bilddatei wählen."
+msgstr "Bitte zuerst eine Bilddatei wählen."
+
+#. crm.scripts.bitte_zuerst_eine_unterschrift_zeichnen
+msgctxt "crm.scripts.bitte_zuerst_eine_unterschrift_zeichnen"
+msgid "Bitte zuerst eine Unterschrift zeichnen."
+msgstr "Bitte zuerst eine Unterschrift zeichnen."
+
+#. crm.scripts.block_entfernen
+msgctxt "crm.scripts.block_entfernen"
+msgid "Block entfernen"
+msgstr "Block entfernen"
+
+#. crm.scripts.block_in_gespeicherter_vorschau_nicht_gefunden_seite_speiche
+msgctxt "crm.scripts.block_in_gespeicherter_vorschau_nicht_gefunden_seite_speiche"
+msgid "Block in gespeicherter Vorschau nicht gefunden — Seite speichern."
+msgstr "Block in gespeicherter Vorschau nicht gefunden — Seite speichern."
+
+#. crm.scripts.block_markiert_plus_zeichen_nutzen_oder_block_links_waehlen_
+msgctxt "crm.scripts.block_markiert_plus_zeichen_nutzen_oder_block_links_waehlen_"
+msgid "Block markiert: Plus-Zeichen nutzen oder Block links wählen (wird darunter eingefügt)."
+msgstr "Block markiert: Plus-Zeichen nutzen oder Block links wählen (wird darunter eingefügt)."
+
+#. crm.scripts.block_nicht_gefunden
+msgctxt "crm.scripts.block_nicht_gefunden"
+msgid "Block nicht gefunden."
+msgstr "Block nicht gefunden."
+
+#. crm.scripts.blocksatz
+msgctxt "crm.scripts.blocksatz"
+msgid "blocksatz"
+msgstr "blocksatz"
+
+#. crm.scripts.bn
+msgctxt "crm.scripts.bn"
+msgid "BN "
+msgstr "BN "
+
+#. crm.scripts.bom_leer
+msgctxt "crm.scripts.bom_leer"
+msgid "BOM leer"
+msgstr "BOM leer"
+
+#. crm.scripts.breite
+msgctxt "crm.scripts.breite"
+msgid "Breite"
+msgstr "Breite"
+
+#. crm.scripts.breite_3_12
+msgctxt "crm.scripts.breite_3_12"
+msgid "Breite (3–12)"
+msgstr "Breite (3–12)"
+
+#. crm.scripts.breite_berechnet
+msgctxt "crm.scripts.breite_berechnet"
+msgid "Breite berechnet:"
+msgstr "Breite berechnet:"
+
+#. crm.scripts.breite_und_hoehe_muessen_zwischen_1_und_10000_pixel_liegen
+msgctxt "crm.scripts.breite_und_hoehe_muessen_zwischen_1_und_10000_pixel_liegen"
+msgid "Breite und Höhe müssen zwischen 1 und 10000 Pixel liegen."
+msgstr "Breite und Höhe müssen zwischen 1 und 10000 Pixel liegen."
+
+#. crm.scripts.brutto
+msgctxt "crm.scripts.brutto"
+msgid "Brutto"
+msgstr "Brutto"
+
+#. crm.scripts.buchstabe_am_anfang_dann_buchstaben_zahlen
+msgctxt "crm.scripts.buchstabe_am_anfang_dann_buchstaben_zahlen"
+msgid "Buchstabe am Anfang, dann Buchstaben/Zahlen/_/-/:"
+msgstr "Buchstabe am Anfang, dann Buchstaben/Zahlen/_/-/:"
+
+#. crm.scripts.buchungsnummer
+msgctxt "crm.scripts.buchungsnummer"
+msgid "Buchungsnummer"
+msgstr "Buchungsnummer"
+
+#. crm.scripts.buchungszeilen_erfassen_dann_erscheint_die_verteilung
+msgctxt "crm.scripts.buchungszeilen_erfassen_dann_erscheint_die_verteilung"
+msgid "Buchungszeilen erfassen, dann erscheint die Verteilung."
+msgstr "Buchungszeilen erfassen, dann erscheint die Verteilung."
+
+#. crm.scripts.bufa
+msgctxt "crm.scripts.bufa"
+msgid "(BuFa "
+msgstr "(BuFa "
+
+#. crm.scripts.button
+msgctxt "crm.scripts.button"
+msgid "Button"
+msgstr "Button"
+
+#. crm.scripts.button_text
+msgctxt "crm.scripts.button_text"
+msgid "Button-Text"
+msgstr "Button-Text"
+
+#. crm.scripts.canvas_nicht_verfuegbar
+msgctxt "crm.scripts.canvas_nicht_verfuegbar"
+msgid "Canvas nicht verfügbar."
+msgstr "Canvas nicht verfügbar."
+
+#. crm.scripts.ccc_oder_rgba
+msgctxt "crm.scripts.ccc_oder_rgba"
+msgid "#ccc oder rgba(…)"
+msgstr "#ccc oder rgba(…)"
+
+#. crm.scripts.ccc_oder_rgba_0_0_0_0_2
+msgctxt "crm.scripts.ccc_oder_rgba_0_0_0_0_2"
+msgid "#ccc oder rgba(0,0,0,0.2)"
+msgstr "#ccc oder rgba(0,0,0,0.2)"
+
+#. crm.scripts.charge
+msgctxt "crm.scripts.charge"
+msgid "Charge"
+msgstr "Charge"
+
+#. crm.scripts.charge_serie_hinzugefuegt
+msgctxt "crm.scripts.charge_serie_hinzugefuegt"
+msgid "— Charge/Serie hinzugefügt."
+msgstr "— Charge/Serie hinzugefügt."
+
+#. crm.scripts.chargen_serien
+msgctxt "crm.scripts.chargen_serien"
+msgid "Chargen / Serien"
+msgstr "Chargen / Serien"
+
+#. crm.scripts.checkboxen
+msgctxt "crm.scripts.checkboxen"
+msgid "Checkboxen"
+msgstr "Checkboxen"
+
+#. crm.scripts.code
+msgctxt "crm.scripts.code"
+msgid "Code"
+msgstr "Code"
+
+#. crm.scripts.code128_ean_kamera_auf_strichcode_richten_https_erforderlich
+msgctxt "crm.scripts.code128_ean_kamera_auf_strichcode_richten_https_erforderlich"
+msgid "CODE128 / EAN — Kamera auf Strichcode richten. HTTPS erforderlich."
+msgstr "CODE128 / EAN — Kamera auf Strichcode richten. HTTPS erforderlich."
+
+#. crm.scripts.code_scannen_termin_buchen
+msgctxt "crm.scripts.code_scannen_termin_buchen"
+msgid "Code scannen & Termin buchen"
+msgstr "Code scannen & Termin buchen"
+
+#. crm.scripts.contain_einpassen
+msgctxt "crm.scripts.contain_einpassen"
+msgid "contain (einpassen)"
+msgstr "contain (einpassen)"
+
+#. crm.scripts.content_hintergrund
+msgctxt "crm.scripts.content_hintergrund"
+msgid "Content-Hintergrund"
+msgstr "Content-Hintergrund"
+
+#. crm.scripts.count_bilder
+msgctxt "crm.scripts.count_bilder"
+msgid "{count} Bilder"
+msgstr "{count} Bilder"
+
+#. crm.scripts.cover_ausfuellen
+msgctxt "crm.scripts.cover_ausfuellen"
+msgid "cover (ausfüllen)"
+msgstr "cover (ausfüllen)"
+
+#. crm.scripts.cover_contain_auto_oder_1_2_laengen
+msgctxt "crm.scripts.cover_contain_auto_oder_1_2_laengen"
+msgid "cover / contain / auto oder 1–2 Längen"
+msgstr "cover / contain / auto oder 1–2 Längen"
+
+#. crm.scripts.cover_contain_auto_oder_1_2_laengen_px
+msgctxt "crm.scripts.cover_contain_auto_oder_1_2_laengen_px"
+msgid "cover / contain / auto oder 1–2 Längen (px/%)"
+msgstr "cover / contain / auto oder 1–2 Längen (px/%)"
+
+#. crm.scripts.cover_oder_100_50
+msgctxt "crm.scripts.cover_oder_100_50"
+msgid "cover oder 100% 50%"
+msgstr "cover oder 100% 50%"
+
+#. crm.scripts.crm_logo
+msgctxt "crm.scripts.crm_logo"
+msgid "CRM-Logo"
+msgstr "CRM-Logo"
+
+#. crm.scripts.cropper_js_nicht_geladen
+msgctxt "crm.scripts.cropper_js_nicht_geladen"
+msgid "Cropper.js nicht geladen."
+msgstr "Cropper.js nicht geladen."
+
+#. crm.scripts.css_klassen
+msgctxt "crm.scripts.css_klassen"
+msgid "CSS-Klassen"
+msgstr "CSS-Klassen"
+
+#. crm.scripts.danke_text
+msgctxt "crm.scripts.danke_text"
+msgid "Danke-Text"
+msgstr "Danke-Text"
+
+#. crm.scripts.das_bild_ist_in_keiner_seite_oder_einstellung_referenziert
+msgctxt "crm.scripts.das_bild_ist_in_keiner_seite_oder_einstellung_referenziert"
+msgid "(Das Bild ist in keiner Seite oder Einstellung referenziert.)"
+msgstr "(Das Bild ist in keiner Seite oder Einstellung referenziert.)"
+
+#. crm.scripts.das_datum_wurde_geaendert_moechten_sie_die_gespeicherte_arap
+msgctxt "crm.scripts.das_datum_wurde_geaendert_moechten_sie_die_gespeicherte_arap"
+msgid "Das Datum wurde geändert. Möchten Sie die gespeicherte ARAP-Verteilung beibehalten oder anhand des neuen Lieferdatums neu berechnen?"
+msgstr "Das Datum wurde geändert. Möchten Sie die gespeicherte ARAP-Verteilung beibehalten oder anhand des neuen Lieferdatums neu berechnen?"
+
+#. crm.scripts.datei
+msgctxt "crm.scripts.datei"
+msgid "Datei"
+msgstr "Datei"
+
+#. crm.scripts.datei_fehlt
+msgctxt "crm.scripts.datei_fehlt"
+msgid "· Datei fehlt"
+msgstr "· Datei fehlt"
+
+#. crm.scripts.datei_gespeichert_aber_erkennung_fehlgeschlagen
+msgctxt "crm.scripts.datei_gespeichert_aber_erkennung_fehlgeschlagen"
+msgid "Datei gespeichert, aber Erkennung fehlgeschlagen:"
+msgstr "Datei gespeichert, aber Erkennung fehlgeschlagen:"
+
+#. crm.scripts.datei_gespeichert_vorschau_im_browser_nicht_verfuegbar
+msgctxt "crm.scripts.datei_gespeichert_vorschau_im_browser_nicht_verfuegbar"
+msgid "Datei gespeichert — Vorschau im Browser nicht verfügbar."
+msgstr "Datei gespeichert — Vorschau im Browser nicht verfügbar."
+
+#. crm.scripts.datei_konnte_nicht_gespeichert_werden
+msgctxt "crm.scripts.datei_konnte_nicht_gespeichert_werden"
+msgid "Datei konnte nicht gespeichert werden."
+msgstr "Datei konnte nicht gespeichert werden."
+
+#. crm.scripts.datei_konnte_nicht_gespeichert_werden_2
+msgctxt "crm.scripts.datei_konnte_nicht_gespeichert_werden_2"
+msgid "Datei konnte nicht gespeichert werden:"
+msgstr "Datei konnte nicht gespeichert werden:"
+
+#. crm.scripts.datei_upload
+msgctxt "crm.scripts.datei_upload"
+msgid "Datei-Upload"
+msgstr "Datei-Upload"
+
+#. crm.scripts.datei_wird_analysiert
+msgctxt "crm.scripts.datei_wird_analysiert"
+msgid "Datei wird analysiert …"
+msgstr "Datei wird analysiert …"
+
+#. crm.scripts.datei_wird_gespeichert
+msgctxt "crm.scripts.datei_wird_gespeichert"
+msgid "Datei wird gespeichert …"
+msgstr "Datei wird gespeichert …"
+
+#. crm.scripts.dateien_gespeichert_intern
+msgctxt "crm.scripts.dateien_gespeichert_intern"
+msgid "Dateien gespeichert (intern)."
+msgstr "Dateien gespeichert (intern)."
+
+#. crm.scripts.dateityp_wird_fuer_die_automatische_erkennung_nicht_unterstu
+msgctxt "crm.scripts.dateityp_wird_fuer_die_automatische_erkennung_nicht_unterstu"
+msgid "Dateityp wird für die automatische Erkennung nicht unterstützt."
+msgstr "Dateityp wird für die automatische Erkennung nicht unterstützt."
+
+#. crm.scripts.datenschutz
+msgctxt "crm.scripts.datenschutz"
+msgid "Datenschutz"
+msgstr "Datenschutz"
+
+#. crm.scripts.datum
+msgctxt "crm.scripts.datum"
+msgid "Datum"
+msgstr "Datum"
+
+#. crm.scripts.dauer
+msgctxt "crm.scripts.dauer"
+msgid "Dauer: "
+msgstr "Dauer: "
+
+#. crm.scripts.deckkraft_0_1
+msgctxt "crm.scripts.deckkraft_0_1"
+msgid "Deckkraft (0–1)"
+msgstr "Deckkraft (0–1)"
+
+#. crm.scripts.der_block_online_terminbuchung_kann_auf_dieser_seite_nicht_e
+msgctxt "crm.scripts.der_block_online_terminbuchung_kann_auf_dieser_seite_nicht_e"
+msgid "Der Block Online-Terminbuchung kann auf dieser Seite nicht entfernt werden."
+msgstr "Der Block Online-Terminbuchung kann auf dieser Seite nicht entfernt werden."
+
+#. crm.scripts.der_ebenen_groesse
+msgctxt "crm.scripts.der_ebenen_groesse"
+msgid "% der Ebenen-Größe"
+msgstr "% der Ebenen-Größe"
+
+#. crm.scripts.der_gewaehlten_einheit_ist_kein_vorlagen_bereich_zugeordnet
+msgctxt "crm.scripts.der_gewaehlten_einheit_ist_kein_vorlagen_bereich_zugeordnet"
+msgid "Der gewählten Einheit ist kein Vorlagen-Bereich zugeordnet."
+msgstr "Der gewählten Einheit ist kein Vorlagen-Bereich zugeordnet."
+
+#. crm.scripts.dezimal
+msgctxt "crm.scripts.dezimal"
+msgid "Dezimal "
+msgstr "Dezimal "
+
+#. crm.scripts.diese_spalte_enthaelt_die_online_terminbuchung_und_kann_auf_
+msgctxt "crm.scripts.diese_spalte_enthaelt_die_online_terminbuchung_und_kann_auf_"
+msgid "Diese Spalte enthält die Online-Terminbuchung und kann auf dieser Seite nicht entfernt werden."
+msgstr "Diese Spalte enthält die Online-Terminbuchung und kann auf dieser Seite nicht entfernt werden."
+
+#. crm.scripts.diese_zeile_enthaelt_die_online_terminbuchung_und_kann_auf_d
+msgctxt "crm.scripts.diese_zeile_enthaelt_die_online_terminbuchung_und_kann_auf_d"
+msgid "Diese Zeile enthält die Online-Terminbuchung und kann auf dieser Seite nicht entfernt werden."
+msgstr "Diese Zeile enthält die Online-Terminbuchung und kann auf dieser Seite nicht entfernt werden."
+
+#. crm.scripts.dieser_dateityp_kann_nicht_automatisch_ausgelesen_werden
+msgctxt "crm.scripts.dieser_dateityp_kann_nicht_automatisch_ausgelesen_werden"
+msgid "Dieser Dateityp kann nicht automatisch ausgelesen werden."
+msgstr "Dieser Dateityp kann nicht automatisch ausgelesen werden."
+
+#. crm.scripts.dieses_klassische_kontaktformular_wird_beim_speichern_der_se
+msgctxt "crm.scripts.dieses_klassische_kontaktformular_wird_beim_speichern_der_se"
+msgid "Dieses klassische Kontaktformular wird beim Speichern der Seite automatisch in einen Formular-Block überführt."
+msgstr "Dieses klassische Kontaktformular wird beim Speichern der Seite automatisch in einen Formular-Block überführt."
+
+#. crm.scripts.digitales_pdf_textebene
+msgctxt "crm.scripts.digitales_pdf_textebene"
+msgid "Digitales PDF (Textebene)"
+msgstr "Digitales PDF (Textebene)"
+
+#. crm.scripts.display
+msgctxt "crm.scripts.display"
+msgid "Display"
+msgstr "Display"
+
+#. crm.scripts.download_fehlgeschlagen
+msgctxt "crm.scripts.download_fehlgeschlagen"
+msgid "Download fehlgeschlagen."
+msgstr "Download fehlgeschlagen."
+
+#. crm.scripts.druckvorschau_fehlgeschlagen_bitte_png_laden_und_daraus_druc
+msgctxt "crm.scripts.druckvorschau_fehlgeschlagen_bitte_png_laden_und_daraus_druc"
+msgid "Druckvorschau fehlgeschlagen — bitte PNG laden und daraus drucken."
+msgstr "Druckvorschau fehlgeschlagen — bitte PNG laden und daraus drucken."
+
+#. crm.scripts.druckvorschau_geoeffnet
+msgctxt "crm.scripts.druckvorschau_geoeffnet"
+msgid "Druckvorschau geöffnet."
+msgstr "Druckvorschau geöffnet."
+
+#. crm.scripts.durchgestrichen
+msgctxt "crm.scripts.durchgestrichen"
+msgid "durchgestrichen"
+msgstr "durchgestrichen"
+
+#. crm.scripts.durchgezogen
+msgctxt "crm.scripts.durchgezogen"
+msgid "durchgezogen"
+msgstr "durchgezogen"
+
+#. crm.scripts.durchgezogen_2
+msgctxt "crm.scripts.durchgezogen_2"
+msgid "Durchgezogen"
+msgstr "Durchgezogen"
+
+#. crm.scripts.e_mail
+msgctxt "crm.scripts.e_mail"
+msgid "E-Mail: "
+msgstr "E-Mail: "
+
+#. crm.scripts.e_mail_betreff
+msgctxt "crm.scripts.e_mail_betreff"
+msgid "E-Mail-Betreff"
+msgstr "E-Mail-Betreff"
+
+#. crm.scripts.e_mail_braucht_ein_z_b_name_firma_de
+msgctxt "crm.scripts.e_mail_braucht_ein_z_b_name_firma_de"
+msgid "E-Mail braucht ein @ (z. B. name@firma.de)."
+msgstr "E-Mail braucht ein @ (z. B. name@firma.de)."
+
+#. crm.scripts.e_mail_format_scheint_ungueltig
+msgctxt "crm.scripts.e_mail_format_scheint_ungueltig"
+msgid "E-Mail-Format scheint ungültig."
+msgstr "E-Mail-Format scheint ungültig."
+
+#. crm.scripts.e_mail_senden
+msgctxt "crm.scripts.e_mail_senden"
+msgid "E-Mail senden"
+msgstr "E-Mail senden"
+
+#. crm.scripts.e_rechnung_xml
+msgctxt "crm.scripts.e_rechnung_xml"
+msgid "E-Rechnung (XML)"
+msgstr "E-Rechnung (XML)"
+
+#. crm.scripts.e_rechnung_xml_keine_bildvorschau_die_felder_werden_direkt_a
+msgctxt "crm.scripts.e_rechnung_xml_keine_bildvorschau_die_felder_werden_direkt_a"
+msgid "E-Rechnung (XML) — keine Bildvorschau. Die Felder werden direkt aus dem XML gelesen."
+msgstr "E-Rechnung (XML) — keine Bildvorschau. Die Felder werden direkt aus dem XML gelesen."
+
+#. crm.scripts.e_rechnung_zugferd_xrechnung_im_pdf
+msgctxt "crm.scripts.e_rechnung_zugferd_xrechnung_im_pdf"
+msgid "E-Rechnung (ZUGFeRD/XRechnung im PDF)"
+msgstr "E-Rechnung (ZUGFeRD/XRechnung im PDF)"
+
+#. crm.scripts.ebene_passt_zum_ueblichen_aufbau_eine_h1_danach_ohne_sprung
+msgctxt "crm.scripts.ebene_passt_zum_ueblichen_aufbau_eine_h1_danach_ohne_sprung"
+msgid "Ebene passt zum üblichen Aufbau (eine H1, danach ohne Sprung)."
+msgstr "Ebene passt zum üblichen Aufbau (eine H1, danach ohne Sprung)."
+
+#. crm.scripts.echte_website_vorschau
+msgctxt "crm.scripts.echte_website_vorschau"
+msgid "Echte Website-Vorschau"
+msgstr "Echte Website-Vorschau"
+
+#. crm.scripts.echte_website_vorschau_erst_nach_gesetztem_slug_und_speicher
+msgctxt "crm.scripts.echte_website_vorschau_erst_nach_gesetztem_slug_und_speicher"
+msgid "Echte Website-Vorschau erst nach gesetztem Slug und Speichern."
+msgstr "Echte Website-Vorschau erst nach gesetztem Slug und Speichern."
+
+#. crm.scripts.eigene_groesse
+msgctxt "crm.scripts.eigene_groesse"
+msgid "Eigene Größe"
+msgstr "Eigene Größe"
+
+#. crm.scripts.eigener_schlussabsatz
+msgctxt "crm.scripts.eigener_schlussabsatz"
+msgid "Eigener Schlussabsatz:"
+msgstr "Eigener Schlussabsatz:"
+
+#. crm.scripts.eigenes_bild
+msgctxt "crm.scripts.eigenes_bild"
+msgid "Eigenes Bild …"
+msgstr "Eigenes Bild …"
+
+#. crm.scripts.einfuegestelle_aktiv_jetzt_links_einen_blocktyp_waehlen
+msgctxt "crm.scripts.einfuegestelle_aktiv_jetzt_links_einen_blocktyp_waehlen"
+msgid "Einfügestelle aktiv — jetzt links einen Blocktyp wählen."
+msgstr "Einfügestelle aktiv — jetzt links einen Blocktyp wählen."
+
+#. crm.scripts.eingaenge_speichern
+msgctxt "crm.scripts.eingaenge_speichern"
+msgid "Eingänge speichern"
+msgstr "Eingänge speichern"
+
+#. crm.scripts.eingehender_anruf
+msgctxt "crm.scripts.eingehender_anruf"
+msgid "Eingehender Anruf"
+msgstr "Eingehender Anruf"
+
+#. crm.scripts.einheit
+msgctxt "crm.scripts.einheit"
+msgid "Einheit"
+msgstr "Einheit"
+
+#. crm.scripts.einheiten_px_rem_em_auto
+msgctxt "crm.scripts.einheiten_px_rem_em_auto"
+msgid "Einheiten: px, %, rem, em, auto"
+msgstr "Einheiten: px, %, rem, em, auto"
+
+#. crm.scripts.einkaufspreis_am_artikel_gespeichert
+msgctxt "crm.scripts.einkaufspreis_am_artikel_gespeichert"
+msgid "Einkaufspreis am Artikel gespeichert."
+msgstr "Einkaufspreis am Artikel gespeichert."
+
+#. crm.scripts.einkaufspreis_gespeichert_betrag
+msgctxt "crm.scripts.einkaufspreis_gespeichert_betrag"
+msgid "Einkaufspreis {price} € am Artikel gespeichert"
+msgstr "Einkaufspreis {price} € am Artikel gespeichert"
+
+#. crm.scripts.einkaufspreis_nicht_gespeichert
+msgctxt "crm.scripts.einkaufspreis_nicht_gespeichert"
+msgid "Einkaufspreis nicht gespeichert:"
+msgstr "Einkaufspreis nicht gespeichert:"
+
+#. crm.scripts.einkaufspreis_nicht_speicherbar_sicherheitstoken_fehlt_bitte
+msgctxt "crm.scripts.einkaufspreis_nicht_speicherbar_sicherheitstoken_fehlt_bitte"
+msgid "Einkaufspreis nicht speicherbar — Sicherheitstoken fehlt. Bitte Seite neu laden."
+msgstr "Einkaufspreis nicht speicherbar — Sicherheitstoken fehlt. Bitte Seite neu laden."
+
+#. crm.scripts.einkaufspreis_speichern
+msgctxt "crm.scripts.einkaufspreis_speichern"
+msgid "Einkaufspreis speichern"
+msgstr "Einkaufspreis speichern"
+
+#. crm.scripts.einkaufspreis_vom_beleg
+msgctxt "crm.scripts.einkaufspreis_vom_beleg"
+msgid "Einkaufspreis vom Beleg: "
+msgstr "Einkaufspreis vom Beleg: "
+
+#. crm.scripts.einkaufspreis_vom_beleg_lieferant_aus_kontaktfeld
+msgctxt "crm.scripts.einkaufspreis_vom_beleg_lieferant_aus_kontaktfeld"
+msgid "Einkaufspreis vom Beleg: — Lieferant aus Kontaktfeld."
+msgstr "Einkaufspreis vom Beleg: — Lieferant aus Kontaktfeld."
+
+#. crm.scripts.eintraege
+msgctxt "crm.scripts.eintraege"
+msgid "Einträge"
+msgstr "Einträge"
+
+#. crm.scripts.eintraege_eine_zeile_je_punkt
+msgctxt "crm.scripts.eintraege_eine_zeile_je_punkt"
+msgid "Einträge (eine Zeile je Punkt)"
+msgstr "Einträge (eine Zeile je Punkt)"
+
+#. crm.scripts.ek_preis_netto
+msgctxt "crm.scripts.ek_preis_netto"
+msgid "EK-Preis (netto)"
+msgstr "EK-Preis (netto)"
+
+#. crm.scripts.elster_steuernummer
+msgctxt "crm.scripts.elster_steuernummer"
+msgid "ELSTER-Steuernummer: "
+msgstr "ELSTER-Steuernummer: "
+
+#. crm.scripts.emoji_katalog_nicht_geladen
+msgctxt "crm.scripts.emoji_katalog_nicht_geladen"
+msgid "Emoji-Katalog nicht geladen."
+msgstr "Emoji-Katalog nicht geladen."
+
+#. crm.scripts.emojis
+msgctxt "crm.scripts.emojis"
+msgid "Emojis"
+msgstr "Emojis"
+
+#. crm.scripts.empfaenger
+msgctxt "crm.scripts.empfaenger"
+msgid "Empfänger"
+msgstr "Empfänger"
+
+#. crm.scripts.empfaenger_e_mail
+msgctxt "crm.scripts.empfaenger_e_mail"
+msgid "Empfänger-E-Mail"
+msgstr "Empfänger-E-Mail"
+
+#. crm.scripts.entfernen
+msgctxt "crm.scripts.entfernen"
+msgid "Entfernen"
+msgstr "Entfernen"
+
+#. crm.scripts.enthaltene_umsatzsteuer_je_steuersatz_aus_den_buchungszeilen
+msgctxt "crm.scripts.enthaltene_umsatzsteuer_je_steuersatz_aus_den_buchungszeilen"
+msgid "Enthaltene Umsatzsteuer je Steuersatz aus den Buchungszeilen."
+msgstr "Enthaltene Umsatzsteuer je Steuersatz aus den Buchungszeilen."
+
+#. crm.scripts.erkannt
+msgctxt "crm.scripts.erkannt"
+msgid "Erkannt: "
+msgstr "Erkannt: "
+
+#. crm.scripts.erkannt_aus
+msgctxt "crm.scripts.erkannt_aus"
+msgid "Erkannt aus"
+msgstr "Erkannt aus"
+
+#. crm.scripts.erkannt_und_maskiert_vollnummer_nicht_gespeichert
+msgctxt "crm.scripts.erkannt_und_maskiert_vollnummer_nicht_gespeichert"
+msgid "Erkannt und maskiert — Vollnummer nicht gespeichert"
+msgstr "Erkannt und maskiert — Vollnummer nicht gespeichert"
+
+#. crm.scripts.erlaubte_typen
+msgctxt "crm.scripts.erlaubte_typen"
+msgid "Erlaubte Typen"
+msgstr "Erlaubte Typen"
+
+#. crm.scripts.erneut_auslesen
+msgctxt "crm.scripts.erneut_auslesen"
+msgid "Erneut auslesen"
+msgstr "Erneut auslesen"
+
+#. crm.scripts.erneut_uebernehmen
+msgctxt "crm.scripts.erneut_uebernehmen"
+msgid "Erneut übernehmen"
+msgstr "Erneut übernehmen"
+
+#. crm.scripts.erneutes_auslesen_fehlgeschlagen
+msgctxt "crm.scripts.erneutes_auslesen_fehlgeschlagen"
+msgid "Erneutes Auslesen fehlgeschlagen:"
+msgstr "Erneutes Auslesen fehlgeschlagen:"
+
+#. crm.scripts.erste_ueberschrift_ist_oft_h1_seitentitel
+msgctxt "crm.scripts.erste_ueberschrift_ist_oft_h1_seitentitel"
+msgid "Erste Überschrift ist oft H1 (Seitentitel)."
+msgstr "Erste Überschrift ist oft H1 (Seitentitel)."
+
+#. crm.scripts.erweiterte_einstellungen
+msgctxt "crm.scripts.erweiterte_einstellungen"
+msgid "Erweiterte Einstellungen"
+msgstr "Erweiterte Einstellungen"
+
+#. crm.scripts.essen
+msgctxt "crm.scripts.essen"
+msgid "Essen"
+msgstr "Essen"
+
+#. crm.scripts.est
+msgctxt "crm.scripts.est"
+msgid "ESt: "
+msgstr "ESt: "
+
+#. crm.scripts.etikett_hinweis
+msgctxt "crm.scripts.etikett_hinweis"
+msgid "Etikett-Hinweis:"
+msgstr "Etikett-Hinweis:"
+
+#. crm.scripts.eur_netto
+msgctxt "crm.scripts.eur_netto"
+msgid "€ netto"
+msgstr "€ netto"
+
+#. crm.scripts.eur_offen
+msgctxt "crm.scripts.eur_offen"
+msgid "€ offen"
+msgstr "€ offen"
+
+#. crm.scripts.export_fehlgeschlagen
+msgctxt "crm.scripts.export_fehlgeschlagen"
+msgid "Export fehlgeschlagen."
+msgstr "Export fehlgeschlagen."
+
+#. crm.scripts.export_fehlgeschlagen_browser_unterstuetzt_das_format_ggf_ni
+msgctxt "crm.scripts.export_fehlgeschlagen_browser_unterstuetzt_das_format_ggf_ni"
+msgid "Export fehlgeschlagen (Browser unterstützt das Format ggf. nicht)."
+msgstr "Export fehlgeschlagen (Browser unterstützt das Format ggf. nicht)."
+
+#. crm.scripts.faktor_zur_lagereinheit
+msgctxt "crm.scripts.faktor_zur_lagereinheit"
+msgid "Faktor zur Lagereinheit"
+msgstr "Faktor zur Lagereinheit"
+
+#. crm.scripts.farbe
+msgctxt "crm.scripts.farbe"
+msgid "Farbe"
+msgstr "Farbe"
+
+#. crm.scripts.farbe_alle_hex_rgba
+msgctxt "crm.scripts.farbe_alle_hex_rgba"
+msgid "Farbe alle (Hex / RGBA)"
+msgstr "Farbe alle (Hex / RGBA)"
+
+#. crm.scripts.farben
+msgctxt "crm.scripts.farben"
+msgid "Farben"
+msgstr "Farben"
+
+#. crm.scripts.favicon_konnte_nicht_gespeichert_werden
+msgctxt "crm.scripts.favicon_konnte_nicht_gespeichert_werden"
+msgid "Favicon konnte nicht gespeichert werden."
+msgstr "Favicon konnte nicht gespeichert werden."
+
+#. crm.scripts.fefo_vorschlag
+msgctxt "crm.scripts.fefo_vorschlag"
+msgid "· FEFO-Vorschlag:"
+msgstr "· FEFO-Vorschlag:"
+
+#. crm.scripts.fehler
+msgctxt "crm.scripts.fehler"
+msgid "Fehler."
+msgstr "Fehler."
+
+#. crm.scripts.fehler_beim_laden_der_termine
+msgctxt "crm.scripts.fehler_beim_laden_der_termine"
+msgid "Fehler beim Laden der Termine."
+msgstr "Fehler beim Laden der Termine."
+
+#. crm.scripts.fehler_beim_start
+msgctxt "crm.scripts.fehler_beim_start"
+msgid "Fehler beim Start."
+msgstr "Fehler beim Start."
+
+#. crm.scripts.feld_darueber
+msgctxt "crm.scripts.feld_darueber"
+msgid "Feld darüber"
+msgstr "Feld darüber"
+
+#. crm.scripts.feld_darunter
+msgctxt "crm.scripts.feld_darunter"
+msgid "Feld darunter"
+msgstr "Feld darunter"
+
+#. crm.scripts.feld_entfernen
+msgctxt "crm.scripts.feld_entfernen"
+msgid "Feld entfernen"
+msgstr "Feld entfernen"
+
+#. crm.scripts.feld_nicht_gefunden
+msgctxt "crm.scripts.feld_nicht_gefunden"
+msgid "Feld nicht gefunden."
+msgstr "Feld nicht gefunden."
+
+#. crm.scripts.felder_bitte_manuell_ausfuellen
+msgctxt "crm.scripts.felder_bitte_manuell_ausfuellen"
+msgid "— Felder bitte manuell ausfüllen."
+msgstr "— Felder bitte manuell ausfüllen."
+
+#. crm.scripts.fenster_entfernen
+msgctxt "crm.scripts.fenster_entfernen"
+msgid "Fenster entfernen"
+msgstr "Fenster entfernen"
+
+#. crm.scripts.fertig
+msgctxt "crm.scripts.fertig"
+msgid "Fertig"
+msgstr "Fertig"
+
+#. crm.scripts.fertigprodukt
+msgctxt "crm.scripts.fertigprodukt"
+msgid "Fertigprodukt"
+msgstr "Fertigprodukt"
+
+#. crm.scripts.fett
+msgctxt "crm.scripts.fett"
+msgid "Fett (**…**)"
+msgstr "Fett (**…**)"
+
+#. crm.scripts.fett_2
+msgctxt "crm.scripts.fett_2"
+msgid "Fett"
+msgstr "Fett"
+
+#. crm.scripts.fff_oder_rgba
+msgctxt "crm.scripts.fff_oder_rgba"
+msgid "#fff oder rgba(…)"
+msgstr "#fff oder rgba(…)"
+
+#. crm.scripts.fff_oder_rgba_255_255_255_0_8
+msgctxt "crm.scripts.fff_oder_rgba_255_255_255_0_8"
+msgid "#fff oder rgba(255,255,255,0.8)"
+msgstr "#fff oder rgba(255,255,255,0.8)"
+
+#. crm.scripts.finanzaemter
+msgctxt "crm.scripts.finanzaemter"
+msgid "Finanzämter"
+msgstr "Finanzämter"
+
+#. crm.scripts.finanzamt_suche_fehlgeschlagen
+msgctxt "crm.scripts.finanzamt_suche_fehlgeschlagen"
+msgid "Finanzamt-Suche fehlgeschlagen."
+msgstr "Finanzamt-Suche fehlgeschlagen."
+
+#. crm.scripts.finanzamt_suche_fehlgeschlagen_http
+msgctxt "crm.scripts.finanzamt_suche_fehlgeschlagen_http"
+msgid "Finanzamt-Suche fehlgeschlagen (HTTP"
+msgstr "Finanzamt-Suche fehlgeschlagen (HTTP"
+
+#. crm.scripts.firma_lieferant_kontakt
+msgctxt "crm.scripts.firma_lieferant_kontakt"
+msgid "Firma / Lieferant (Kontakt)"
+msgstr "Firma / Lieferant (Kontakt)"
+
+#. crm.scripts.flaggen
+msgctxt "crm.scripts.flaggen"
+msgid "Flaggen"
+msgstr "Flaggen"
+
+#. crm.scripts.flyer_druck
+msgctxt "crm.scripts.flyer_druck"
+msgid "Flyer Druck"
+msgstr "Flyer Druck"
+
+#. crm.scripts.flyer_druck_fehlgeschlagen
+msgctxt "crm.scripts.flyer_druck_fehlgeschlagen"
+msgid "Flyer-Druck fehlgeschlagen."
+msgstr "Flyer-Druck fehlgeschlagen."
+
+#. crm.scripts.flyer_druckvorschau_geoeffnet
+msgctxt "crm.scripts.flyer_druckvorschau_geoeffnet"
+msgid "Flyer-Druckvorschau geöffnet."
+msgstr "Flyer-Druckvorschau geöffnet."
+
+#. crm.scripts.flyer_png_fehlgeschlagen
+msgctxt "crm.scripts.flyer_png_fehlgeschlagen"
+msgid "Flyer-PNG fehlgeschlagen."
+msgstr "Flyer-PNG fehlgeschlagen."
+
+#. crm.scripts.flyer_png_heruntergeladen
+msgctxt "crm.scripts.flyer_png_heruntergeladen"
+msgid "Flyer-PNG heruntergeladen."
+msgstr "Flyer-PNG heruntergeladen."
+
+#. crm.scripts.format
+msgctxt "crm.scripts.format"
+msgid "Format"
+msgstr "Format"
+
+#. crm.scripts.formular
+msgctxt "crm.scripts.formular"
+msgid "Formular"
+msgstr "Formular"
+
+#. crm.scripts.formular_einstellungen
+msgctxt "crm.scripts.formular_einstellungen"
+msgid "Formular-Einstellungen"
+msgstr "Formular-Einstellungen"
+
+#. crm.scripts.formulare_verwalten
+msgctxt "crm.scripts.formulare_verwalten"
+msgid "Formulare verwalten"
+msgstr "Formulare verwalten"
+
+#. crm.scripts.foto_ocr
+msgctxt "crm.scripts.foto_ocr"
+msgid "Foto (OCR)"
+msgstr "Foto (OCR)"
+
+#. crm.scripts.foto_wird_per_ocr_gelesen_kann_etwas_dauern
+msgctxt "crm.scripts.foto_wird_per_ocr_gelesen_kann_etwas_dauern"
+msgid "Foto wird per OCR gelesen (kann etwas dauern) …"
+msgstr "Foto wird per OCR gelesen (kann etwas dauern) …"
+
+#. crm.scripts.fotoueberweisung_girocode_mit_der_banking_app_abfotografiere
+msgctxt "crm.scripts.fotoueberweisung_girocode_mit_der_banking_app_abfotografiere"
+msgid "Fotoüberweisung / GiroCode — mit der Banking-App abfotografieren oder QR scannen."
+msgstr "Fotoüberweisung / GiroCode — mit der Banking-App abfotografieren oder QR scannen."
+
+#. crm.scripts.frei
+msgctxt "crm.scripts.frei"
+msgid "frei"
+msgstr "frei"
+
+#. crm.scripts.frei_eingeben_oder_vorschlag_waehlen
+msgctxt "crm.scripts.frei_eingeben_oder_vorschlag_waehlen"
+msgid "frei eingeben oder Vorschlag wählen"
+msgstr "frei eingeben oder Vorschlag wählen"
+
+#. crm.scripts.freie_termine_dauer
+msgctxt "crm.scripts.freie_termine_dauer"
+msgid "freie Termine · Dauer"
+msgstr "freie Termine · Dauer"
+
+#. crm.scripts.freie_termine_werden_geladen
+msgctxt "crm.scripts.freie_termine_werden_geladen"
+msgid "Freie Termine werden geladen …"
+msgstr "Freie Termine werden geladen …"
+
+#. crm.scripts.freistellen_abgeschlossen
+msgctxt "crm.scripts.freistellen_abgeschlossen"
+msgid "Freistellen abgeschlossen."
+msgstr "Freistellen abgeschlossen."
+
+#. crm.scripts.freistellen_fehlgeschlagen
+msgctxt "crm.scripts.freistellen_fehlgeschlagen"
+msgid "Freistellen fehlgeschlagen."
+msgstr "Freistellen fehlgeschlagen."
+
+#. crm.scripts.freistellen_modul_konnte_nicht_geladen_werden
+msgctxt "crm.scripts.freistellen_modul_konnte_nicht_geladen_werden"
+msgid "Freistellen-Modul konnte nicht geladen werden."
+msgstr "Freistellen-Modul konnte nicht geladen werden."
+
+#. crm.scripts.freitext_kein_kontakt
+msgctxt "crm.scripts.freitext_kein_kontakt"
+msgid "— Freitext / kein Kontakt —"
+msgstr "— Freitext / kein Kontakt —"
+
+#. crm.scripts.freizeit
+msgctxt "crm.scripts.freizeit"
+msgid "Freizeit"
+msgstr "Freizeit"
+
+#. crm.scripts.fuer_die_abgrenzung_muss_ein_anteil_fuers_folgejahr_uebrig_b
+msgctxt "crm.scripts.fuer_die_abgrenzung_muss_ein_anteil_fuers_folgejahr_uebrig_b"
+msgid "Für die Abgrenzung muss ein Anteil fürs Folgejahr übrig bleiben (max. 99 % im aktuellen Jahr)."
+msgstr "Für die Abgrenzung muss ein Anteil fürs Folgejahr übrig bleiben (max. 99 % im aktuellen Jahr)."
+
+#. crm.scripts.fuer_diesen_beleg_ist_bereits_ein_wareneingang_gebucht
+msgctxt "crm.scripts.fuer_diesen_beleg_ist_bereits_ein_wareneingang_gebucht"
+msgid "Für diesen Beleg ist bereits ein Wareneingang gebucht."
+msgstr "Für diesen Beleg ist bereits ein Wareneingang gebucht."
+
+#. crm.scripts.fuer_diesen_beleg_ist_bereits_eine_arap_verteilung_gespeiche
+msgctxt "crm.scripts.fuer_diesen_beleg_ist_bereits_eine_arap_verteilung_gespeiche"
+msgid "Für diesen Beleg ist bereits eine ARAP-Verteilung gespeichert. Möchten Sie die gespeicherte Verteilung beibehalten oder anhand des Lieferdatums neu berechnen?"
+msgstr "Für diesen Beleg ist bereits eine ARAP-Verteilung gespeichert. Möchten Sie die gespeicherte Verteilung beibehalten oder anhand des Lieferdatums neu berechnen?"
+
+#. crm.scripts.galerie
+msgctxt "crm.scripts.galerie"
+msgid "Galerie"
+msgstr "Galerie"
+
+#. crm.scripts.galerie_bilder_rechts_hinzufuegen
+msgctxt "crm.scripts.galerie_bilder_rechts_hinzufuegen"
+msgid "Galerie — Bilder rechts hinzufügen"
+msgstr "Galerie — Bilder rechts hinzufügen"
+
+#. crm.scripts.ganze_zeile_entfernen
+msgctxt "crm.scripts.ganze_zeile_entfernen"
+msgid "Ganze Zeile entfernen"
+msgstr "Ganze Zeile entfernen"
+
+#. crm.scripts.gefundene_referenzen
+msgctxt "crm.scripts.gefundene_referenzen"
+msgid "Gefundene Referenzen:"
+msgstr "Gefundene Referenzen:"
+
+#. crm.scripts.geordnet_durch_assistenz
+msgctxt "crm.scripts.geordnet_durch_assistenz"
+msgid "· geordnet durch Assistenz"
+msgstr "· geordnet durch Assistenz"
+
+#. crm.scripts.gepunktet
+msgctxt "crm.scripts.gepunktet"
+msgid "gepunktet"
+msgstr "gepunktet"
+
+#. crm.scripts.gepunktet_2
+msgctxt "crm.scripts.gepunktet_2"
+msgid "Gepunktet"
+msgstr "Gepunktet"
+
+#. crm.scripts.gespeicherte_datei_bereit_mit_action_felder_vorschlagen
+msgctxt "crm.scripts.gespeicherte_datei_bereit_mit_action_felder_vorschlagen"
+msgid "Gespeicherte Datei bereit. Mit {action} Felder vorschlagen."
+msgstr "Gespeicherte Datei bereit. Mit {action} Felder vorschlagen."
+
+#. crm.scripts.gespeicherte_datei_konnte_fuer_die_erkennung_nicht_geladen_w
+msgctxt "crm.scripts.gespeicherte_datei_konnte_fuer_die_erkennung_nicht_geladen_w"
+msgid "Gespeicherte Datei konnte für die Erkennung nicht geladen werden."
+msgstr "Gespeicherte Datei konnte für die Erkennung nicht geladen werden."
+
+#. crm.scripts.gespeicherte_datei_wird_erneut_ausgelesen
+msgctxt "crm.scripts.gespeicherte_datei_wird_erneut_ausgelesen"
+msgid "Gespeicherte Datei wird erneut ausgelesen …"
+msgstr "Gespeicherte Datei wird erneut ausgelesen …"
+
+#. crm.scripts.gespeicherte_dateien
+msgctxt "crm.scripts.gespeicherte_dateien"
+msgid "Gespeicherte Dateien"
+msgstr "Gespeicherte Dateien"
+
+#. crm.scripts.gesten
+msgctxt "crm.scripts.gesten"
+msgid "Gesten"
+msgstr "Gesten"
+
+#. crm.scripts.gestrichelt
+msgctxt "crm.scripts.gestrichelt"
+msgid "gestrichelt"
+msgstr "gestrichelt"
+
+#. crm.scripts.gestrichelt_2
+msgctxt "crm.scripts.gestrichelt_2"
+msgid "Gestrichelt"
+msgstr "Gestrichelt"
+
+#. crm.scripts.girocode_epc_qr
+msgctxt "crm.scripts.girocode_epc_qr"
+msgid "GiroCode (EPC-QR)"
+msgstr "GiroCode (EPC-QR)"
+
+#. crm.scripts.girocode_qr_code_fuer_ueberweisung
+msgctxt "crm.scripts.girocode_qr_code_fuer_ueberweisung"
+msgid "GiroCode / QR-Code für Überweisung"
+msgstr "GiroCode / QR-Code für Überweisung"
+
+#. crm.scripts.girokonto
+msgctxt "crm.scripts.girokonto"
+msgid "Girokonto"
+msgstr "Girokonto"
+
+#. crm.scripts.groesse
+msgctxt "crm.scripts.groesse"
+msgid "Größe"
+msgstr "Größe"
+
+#. crm.scripts.groesse_frei
+msgctxt "crm.scripts.groesse_frei"
+msgid "Größe (frei)"
+msgstr "Größe (frei)"
+
+#. crm.scripts.groesse_muss_zwischen
+msgctxt "crm.scripts.groesse_muss_zwischen"
+msgid "Größe muss zwischen"
+msgstr "Größe muss zwischen"
+
+#. crm.scripts.groesse_zwischen
+msgctxt "crm.scripts.groesse_zwischen"
+msgid "Größe muss zwischen {min} und {max} Pixel liegen."
+msgstr "Größe muss zwischen {min} und {max} Pixel liegen."
+
+#. crm.scripts.gross_125
+msgctxt "crm.scripts.gross_125"
+msgid "Groß (125 %)"
+msgstr "Groß (125 %)"
+
+#. crm.scripts.gruppierung_nach_kalender_bereich_ohne_bereich_in_tabellen_a
+msgctxt "crm.scripts.gruppierung_nach_kalender_bereich_ohne_bereich_in_tabellen_a"
+msgid "Gruppierung nach Kalender-Bereich; ohne Bereich in Tabellen „Artikel“ und „Leistungen“."
+msgstr "Gruppierung nach Kalender-Bereich; ohne Bereich in Tabellen „Artikel“ und „Leistungen“."
+
+#. crm.scripts.haben_oft_keinen_festpreis_0_00_eur_summe_oder_einzelpreis_m
+msgctxt "crm.scripts.haben_oft_keinen_festpreis_0_00_eur_summe_oder_einzelpreis_m"
+msgid "haben oft keinen Festpreis (0,00 €) — Summe oder Einzelpreis manuell setzen."
+msgstr "haben oft keinen Festpreis (0,00 €) — Summe oder Einzelpreis manuell setzen."
+
+#. crm.scripts.haekchen
+msgctxt "crm.scripts.haekchen"
+msgid "Häkchen ✓"
+msgstr "Häkchen ✓"
+
+#. crm.scripts.handelsregister
+msgctxt "crm.scripts.handelsregister"
+msgid "Handelsregister"
+msgstr "Handelsregister"
+
+#. crm.scripts.handelsregister_prefix
+msgctxt "crm.scripts.handelsregister_prefix"
+msgid "Handelsregister: "
+msgstr "Handelsregister: "
+
+#. crm.scripts.handy_ca_360_px_breit
+msgctxt "crm.scripts.handy_ca_360_px_breit"
+msgid "Handy · ca. 360 px breit"
+msgstr "Handy · ca. 360 px breit"
+
+#. crm.scripts.handy_ca_375_px_breit
+msgctxt "crm.scripts.handy_ca_375_px_breit"
+msgid "Handy · ca. 375 px breit"
+msgstr "Handy · ca. 375 px breit"
+
+#. crm.scripts.handy_ca_390_px_breit
+msgctxt "crm.scripts.handy_ca_390_px_breit"
+msgid "Handy · ca. 390 px breit"
+msgstr "Handy · ca. 390 px breit"
+
+#. crm.scripts.handy_ca_412_430_px_breit
+msgctxt "crm.scripts.handy_ca_412_430_px_breit"
+msgid "Handy · ca. 412–430 px breit"
+msgstr "Handy · ca. 412–430 px breit"
+
+#. crm.scripts.herz
+msgctxt "crm.scripts.herz"
+msgid "Herz ♥"
+msgstr "Herz ♥"
+
+#. crm.scripts.hex_oder_rgba_benannte_farben_red_werden_verworfen
+msgctxt "crm.scripts.hex_oder_rgba_benannte_farben_red_werden_verworfen"
+msgid "Hex oder rgba — benannte Farben (red) werden verworfen"
+msgstr "Hex oder rgba — benannte Farben (red) werden verworfen"
+
+#. crm.scripts.hex_oder_rgba_benannte_farben_werden_verworfen
+msgctxt "crm.scripts.hex_oder_rgba_benannte_farben_werden_verworfen"
+msgid "Hex oder rgba — benannte Farben werden verworfen"
+msgstr "Hex oder rgba — benannte Farben werden verworfen"
+
+#. crm.scripts.hex_rgb_rrggbb_rrggbbaa_oder_rgba_r_g_b_a
+msgctxt "crm.scripts.hex_rgb_rrggbb_rrggbbaa_oder_rgba_r_g_b_a"
+msgid "Hex (#rgb, #rrggbb, #rrggbbaa) oder rgba(r,g,b,a)"
+msgstr "Hex (#rgb, #rrggbb, #rrggbbaa) oder rgba(r,g,b,a)"
+
+#. crm.scripts.hier_einfuegen
+msgctxt "crm.scripts.hier_einfuegen"
+msgid "Hier einfügen"
+msgstr "Hier einfügen"
+
+#. crm.scripts.hilfe_text
+msgctxt "crm.scripts.hilfe_text"
+msgid "Hilfe-Text"
+msgstr "Hilfe-Text"
+
+#. crm.scripts.hintergrund
+msgctxt "crm.scripts.hintergrund"
+msgid "Hintergrund"
+msgstr "Hintergrund"
+
+#. crm.scripts.hintergrund_fuer_die_gesamte_seite_browserflaeche_und_den_co
+msgctxt "crm.scripts.hintergrund_fuer_die_gesamte_seite_browserflaeche_und_den_co"
+msgid "Hintergrund für die gesamte Seite (Browserfläche) und den Content-Bereich. Ohne Angabe gilt Website → Design."
+msgstr "Hintergrund für die gesamte Seite (Browserfläche) und den Content-Bereich. Ohne Angabe gilt Website → Design."
+
+#. crm.scripts.hintergrund_hex_rgba
+msgctxt "crm.scripts.hintergrund_hex_rgba"
+msgid "Hintergrund (Hex / RGBA)"
+msgstr "Hintergrund (Hex / RGBA)"
+
+#. crm.scripts.hintergrund_wird_entfernt
+msgctxt "crm.scripts.hintergrund_wird_entfernt"
+msgid "Hintergrund wird entfernt …"
+msgstr "Hintergrund wird entfernt …"
+
+#. crm.scripts.hintergrundbild
+msgctxt "crm.scripts.hintergrundbild"
+msgid "Hintergrundbild"
+msgstr "Hintergrundbild"
+
+#. crm.scripts.hintergrundbild_fuer_flyer
+msgctxt "crm.scripts.hintergrundbild_fuer_flyer"
+msgid "Hintergrundbild für Flyer"
+msgstr "Hintergrundbild für Flyer"
+
+#. crm.scripts.hinweis
+msgctxt "crm.scripts.hinweis"
+msgid "Hinweis"
+msgstr "Hinweis"
+
+#. crm.scripts.hinweistext
+msgctxt "crm.scripts.hinweistext"
+msgid "Hinweistext"
+msgstr "Hinweistext"
+
+#. crm.scripts.hoehe_berechnet
+msgctxt "crm.scripts.hoehe_berechnet"
+msgid "Höhe berechnet:"
+msgstr "Höhe berechnet:"
+
+#. crm.scripts.hoehe_px
+msgctxt "crm.scripts.hoehe_px"
+msgid "Höhe (px)"
+msgstr "Höhe (px)"
+
+#. crm.scripts.hover
+msgctxt "crm.scripts.hover"
+msgid "Hover"
+msgstr "Hover"
+
+#. crm.scripts.hr_rechte
+msgctxt "crm.scripts.hr_rechte"
+msgid "HR-Rechte"
+msgstr "HR-Rechte"
+
+#. crm.scripts.html_code
+msgctxt "crm.scripts.html_code"
+msgid "HTML-Code"
+msgstr "HTML-Code"
+
+#. crm.scripts.html_code_rechts_eingeben
+msgctxt "crm.scripts.html_code_rechts_eingeben"
+msgid "HTML — Code rechts eingeben"
+msgstr "HTML — Code rechts eingeben"
+
+#. crm.scripts.html_id
+msgctxt "crm.scripts.html_id"
+msgid "HTML-ID"
+msgstr "HTML-ID"
+
+#. crm.scripts.html_symbole
+msgctxt "crm.scripts.html_symbole"
+msgid "HTML-Symbole"
+msgstr "HTML-Symbole"
+
+#. crm.scripts.icon_konnte_nicht_geladen_werden
+msgctxt "crm.scripts.icon_konnte_nicht_geladen_werden"
+msgid "Icon konnte nicht geladen werden."
+msgstr "Icon konnte nicht geladen werden."
+
+#. crm.scripts.icon_suchen
+msgctxt "crm.scripts.icon_suchen"
+msgid "Icon suchen"
+msgstr "Icon suchen"
+
+#. crm.scripts.import_abgeschlossen
+msgctxt "crm.scripts.import_abgeschlossen"
+msgid "Import abgeschlossen."
+msgstr "Import abgeschlossen."
+
+#. crm.scripts.import_fehlgeschlagen
+msgctxt "crm.scripts.import_fehlgeschlagen"
+msgid "Import fehlgeschlagen"
+msgstr "Import fehlgeschlagen"
+
+#. crm.scripts.import_wird_gestartet
+msgctxt "crm.scripts.import_wird_gestartet"
+msgid "Import wird gestartet …"
+msgstr "Import wird gestartet …"
+
+#. crm.scripts.inhaber
+msgctxt "crm.scripts.inhaber"
+msgid "Inhaber"
+msgstr "Inhaber"
+
+#. crm.scripts.innenabstand
+msgctxt "crm.scripts.innenabstand"
+msgid "Innenabstand"
+msgstr "Innenabstand"
+
+#. crm.scripts.internetadresse
+msgctxt "crm.scripts.internetadresse"
+msgid "Internetadresse"
+msgstr "Internetadresse"
+
+#. crm.scripts.jede_zeile_wird_als_eigener_listenpunkt_ausgegeben_fett_und_
+msgctxt "crm.scripts.jede_zeile_wird_als_eigener_listenpunkt_ausgegeben_fett_und_"
+msgid "Jede Zeile wird als eigener Listenpunkt ausgegeben. **Fett** und [Link](https://…) sind wie im Textblock möglich."
+msgstr "Jede Zeile wird als eigener Listenpunkt ausgegeben. **Fett** und [Link](https://…) sind wie im Textblock möglich."
+
+#. crm.scripts.jetzt_online_termin_buchen
+msgctxt "crm.scripts.jetzt_online_termin_buchen"
+msgid "Jetzt online Termin buchen"
+msgstr "Jetzt online Termin buchen"
+
+#. crm.scripts.kamera
+msgctxt "crm.scripts.kamera"
+msgid "Kamera"
+msgstr "Kamera"
+
+#. crm.scripts.kamera_nicht_verfuegbar
+msgctxt "crm.scripts.kamera_nicht_verfuegbar"
+msgid "Kamera nicht verfügbar:"
+msgstr "Kamera nicht verfügbar:"
+
+#. crm.scripts.kamera_scan
+msgctxt "crm.scripts.kamera_scan"
+msgid "Kamera-Scan"
+msgstr "Kamera-Scan"
+
+#. crm.scripts.kamera_wird_gestartet
+msgctxt "crm.scripts.kamera_wird_gestartet"
+msgid "Kamera wird gestartet …"
+msgstr "Kamera wird gestartet …"
+
+#. crm.scripts.kammern
+msgctxt "crm.scripts.kammern"
+msgid "Kammern"
+msgstr "Kammern"
+
+#. crm.scripts.karton
+msgctxt "crm.scripts.karton"
+msgid "Karton"
+msgstr "Karton"
+
+#. crm.scripts.karton_scan
+msgctxt "crm.scripts.karton_scan"
+msgid "Karton-Scan"
+msgstr "Karton-Scan"
+
+#. crm.scripts.karton_zur_liste_hinzugefuegt
+msgctxt "crm.scripts.karton_zur_liste_hinzugefuegt"
+msgid "— Karton zur Liste hinzugefügt."
+msgstr "— Karton zur Liste hinzugefügt."
+
+#. crm.scripts.kartons_auf_platz
+msgctxt "crm.scripts.kartons_auf_platz"
+msgid "Kartons auf Platz"
+msgstr "Kartons auf Platz"
+
+#. crm.scripts.katalog_vorschlaege_nicht_geladen_zuordnung_spaeter_moeglich
+msgctxt "crm.scripts.katalog_vorschlaege_nicht_geladen_zuordnung_spaeter_moeglich"
+msgid "Katalog-Vorschläge nicht geladen — Zuordnung später möglich."
+msgstr "Katalog-Vorschläge nicht geladen — Zuordnung später möglich."
+
+#. crm.scripts.katalog_wird_durchsucht
+msgctxt "crm.scripts.katalog_wird_durchsucht"
+msgid "Katalog wird durchsucht …"
+msgstr "Katalog wird durchsucht …"
+
+#. crm.scripts.kein_arbeitsplan
+msgctxt "crm.scripts.kein_arbeitsplan"
+msgid "Kein Arbeitsplan"
+msgstr "Kein Arbeitsplan"
+
+#. crm.scripts.kein_bild_geladen
+msgctxt "crm.scripts.kein_bild_geladen"
+msgid "Kein Bild geladen."
+msgstr "Kein Bild geladen."
+
+#. crm.scripts.kein_bild_gewaehlt
+msgctxt "crm.scripts.kein_bild_gewaehlt"
+msgid "Kein Bild gewählt"
+msgstr "Kein Bild gewählt"
+
+#. crm.scripts.kein_crm_logo_hinterlegt_einstellungen_schriften_darstellung
+msgctxt "crm.scripts.kein_crm_logo_hinterlegt_einstellungen_schriften_darstellung"
+msgid "Kein CRM-Logo hinterlegt (Einstellungen → Schriften/Darstellung)."
+msgstr "Kein CRM-Logo hinterlegt (Einstellungen → Schriften/Darstellung)."
+
+#. crm.scripts.kein_favicon_hinterlegt_bilder_als_favicon_setzen
+msgctxt "crm.scripts.kein_favicon_hinterlegt_bilder_als_favicon_setzen"
+msgid "Kein Favicon hinterlegt (Bilder → als Favicon setzen)."
+msgstr "Kein Favicon hinterlegt (Bilder → als Favicon setzen)."
+
+#. crm.scripts.kein_finanzamt_gefunden
+msgctxt "crm.scripts.kein_finanzamt_gefunden"
+msgid "Kein Finanzamt gefunden."
+msgstr "Kein Finanzamt gefunden."
+
+#. crm.scripts.kein_gueltiger_kontakt_bitte_einen_vorschlag_aus_der_liste_w
+msgctxt "crm.scripts.kein_gueltiger_kontakt_bitte_einen_vorschlag_aus_der_liste_w"
+msgid "Kein gültiger Kontakt — bitte einen Vorschlag aus der Liste wählen oder zuerst unter Kontakte anlegen."
+msgstr "Kein gültiger Kontakt — bitte einen Vorschlag aus der Liste wählen oder zuerst unter Kontakte anlegen."
+
+#. crm.scripts.kein_icon_gefunden
+msgctxt "crm.scripts.kein_icon_gefunden"
+msgid "Kein Icon gefunden."
+msgstr "Kein Icon gefunden."
+
+#. crm.scripts.kein_kontakt
+msgctxt "crm.scripts.kein_kontakt"
+msgid "— Kein Kontakt —"
+msgstr "— Kein Kontakt —"
+
+#. crm.scripts.kein_passender_bic_gefunden
+msgctxt "crm.scripts.kein_passender_bic_gefunden"
+msgid "Kein passender BIC gefunden."
+msgstr "Kein passender BIC gefunden."
+
+#. crm.scripts.kein_passender_kontakt_bitte_waehlen_oder_spaeter_anlegen
+msgctxt "crm.scripts.kein_passender_kontakt_bitte_waehlen_oder_spaeter_anlegen"
+msgid "Kein passender Kontakt — bitte wählen oder später anlegen."
+msgstr "Kein passender Kontakt — bitte wählen oder später anlegen."
+
+#. crm.scripts.kein_text_im_editor
+msgctxt "crm.scripts.kein_text_im_editor"
+msgid "Kein Text im Editor."
+msgstr "Kein Text im Editor."
+
+#. crm.scripts.kein_textlayer_gefunden_ocr_ueber_seiten_kann_etwas_dauern
+msgctxt "crm.scripts.kein_textlayer_gefunden_ocr_ueber_seiten_kann_etwas_dauern"
+msgid "Kein Textlayer gefunden – OCR über Seiten (kann etwas dauern) …"
+msgstr "Kein Textlayer gefunden – OCR über Seiten (kann etwas dauern) …"
+
+#. crm.scripts.kein_treffer_im_katalog
+msgctxt "crm.scripts.kein_treffer_im_katalog"
+msgid "Kein Treffer im Katalog."
+msgstr "Kein Treffer im Katalog."
+
+#. crm.scripts.kein_wareneingang_gebucht
+msgctxt "crm.scripts.kein_wareneingang_gebucht"
+msgid "Kein Wareneingang gebucht."
+msgstr "Kein Wareneingang gebucht."
+
+#. crm.scripts.keine
+msgctxt "crm.scripts.keine"
+msgid "keine"
+msgstr "keine"
+
+#. crm.scripts.keine_aenderungen_zum_speichern
+msgctxt "crm.scripts.keine_aenderungen_zum_speichern"
+msgid "Keine Änderungen zum Speichern."
+msgstr "Keine Änderungen zum Speichern."
+
+#. crm.scripts.keine_bank_zur_iban_gefunden
+msgctxt "crm.scripts.keine_bank_zur_iban_gefunden"
+msgid "Keine Bank zur IBAN gefunden."
+msgstr "Keine Bank zur IBAN gefunden."
+
+#. crm.scripts.keine_bankverbindung
+msgctxt "crm.scripts.keine_bankverbindung"
+msgid "Keine Bankverbindung"
+msgstr "Keine Bankverbindung"
+
+#. crm.scripts.keine_belege
+msgctxt "crm.scripts.keine_belege"
+msgid "Keine Belege."
+msgstr "Keine Belege."
+
+#. crm.scripts.keine_belege_der_letzten_24_monate
+msgctxt "crm.scripts.keine_belege_der_letzten_24_monate"
+msgid "Keine Belege der letzten 24 Monate"
+msgstr "Keine Belege der letzten 24 Monate"
+
+#. crm.scripts.keine_belege_in_den_letzten_12_monaten
+msgctxt "crm.scripts.keine_belege_in_den_letzten_12_monaten"
+msgid "Keine Belege in den letzten 12 Monaten"
+msgstr "Keine Belege in den letzten 12 Monaten"
+
+#. crm.scripts.keine_berechtigung_fuer_kontenabfragen
+msgctxt "crm.scripts.keine_berechtigung_fuer_kontenabfragen"
+msgid "Keine Berechtigung für Kontenabfragen."
+msgstr "Keine Berechtigung für Kontenabfragen."
+
+#. crm.scripts.keine_bilder_gefunden_laden_sie_welche_unter_media_hoch
+msgctxt "crm.scripts.keine_bilder_gefunden_laden_sie_welche_unter_media_hoch"
+msgid "Keine Bilder gefunden. Laden Sie welche unter Media hoch."
+msgstr "Keine Bilder gefunden. Laden Sie welche unter Media hoch."
+
+#. crm.scripts.keine_bilder_in_der_mediathek_bitte_unter_bilder_hochladen
+msgctxt "crm.scripts.keine_bilder_in_der_mediathek_bitte_unter_bilder_hochladen"
+msgid "Keine Bilder in der Mediathek. Bitte unter „Bilder“ hochladen."
+msgstr "Keine Bilder in der Mediathek. Bitte unter „Bilder“ hochladen."
+
+#. crm.scripts.keine_bilder_in_der_mediathek_unter_bilder_hochladen
+msgctxt "crm.scripts.keine_bilder_in_der_mediathek_unter_bilder_hochladen"
+msgid "Keine Bilder in der Mediathek. Unter „Bilder“ hochladen."
+msgstr "Keine Bilder in der Mediathek. Unter „Bilder“ hochladen."
+
+#. crm.scripts.keine_buchungs_url
+msgctxt "crm.scripts.keine_buchungs_url"
+msgid "Keine Buchungs-URL."
+msgstr "Keine Buchungs-URL."
+
+#. crm.scripts.keine_eintraege
+msgctxt "crm.scripts.keine_eintraege"
+msgid "Keine Einträge."
+msgstr "Keine Einträge."
+
+#. crm.scripts.keine_freien_termine_an_diesem_tag
+msgctxt "crm.scripts.keine_freien_termine_an_diesem_tag"
+msgid "Keine freien Termine an diesem Tag"
+msgstr "Keine freien Termine an diesem Tag"
+
+#. crm.scripts.keine_freien_termine_an_diesem_tag_2
+msgctxt "crm.scripts.keine_freien_termine_an_diesem_tag_2"
+msgid "Keine freien Termine an diesem Tag."
+msgstr "Keine freien Termine an diesem Tag."
+
+#. crm.scripts.keine_gespeicherte_datei_zum_auslesen_gefunden
+msgctxt "crm.scripts.keine_gespeicherte_datei_zum_auslesen_gefunden"
+msgid "Keine gespeicherte Datei zum Auslesen gefunden."
+msgstr "Keine gespeicherte Datei zum Auslesen gefunden."
+
+#. crm.scripts.keine_gutscheine_gefunden
+msgctxt "crm.scripts.keine_gutscheine_gefunden"
+msgid "Keine Gutscheine gefunden."
+msgstr "Keine Gutscheine gefunden."
+
+#. crm.scripts.keine_inhaber
+msgctxt "crm.scripts.keine_inhaber"
+msgid "Keine Inhaber"
+msgstr "Keine Inhaber"
+
+#. crm.scripts.keine_kammern
+msgctxt "crm.scripts.keine_kammern"
+msgid "Keine Kammern"
+msgstr "Keine Kammern"
+
+#. crm.scripts.keine_kammern_hinterlegt
+msgctxt "crm.scripts.keine_kammern_hinterlegt"
+msgid "Keine Kammern hinterlegt"
+msgstr "Keine Kammern hinterlegt"
+
+#. crm.scripts.keine_katalog_treffer_zu_den_positionen
+msgctxt "crm.scripts.keine_katalog_treffer_zu_den_positionen"
+msgid "Keine Katalog-Treffer zu den Positionen."
+msgstr "Keine Katalog-Treffer zu den Positionen."
+
+#. crm.scripts.keine_kontakte
+msgctxt "crm.scripts.keine_kontakte"
+msgid "Keine Kontakte."
+msgstr "Keine Kontakte."
+
+#. crm.scripts.keine_kontakte_gefunden
+msgctxt "crm.scripts.keine_kontakte_gefunden"
+msgid "Keine Kontakte gefunden."
+msgstr "Keine Kontakte gefunden."
+
+#. crm.scripts.keine_lagergefuehrten_artikel_zum_buchen_lagerfuehrung_am_ar
+msgctxt "crm.scripts.keine_lagergefuehrten_artikel_zum_buchen_lagerfuehrung_am_ar"
+msgid "Keine lagergeführten Artikel zum Buchen (Lagerführung am Artikel prüfen)."
+msgstr "Keine lagergeführten Artikel zum Buchen (Lagerführung am Artikel prüfen)."
+
+#. crm.scripts.keine_materialien
+msgctxt "crm.scripts.keine_materialien"
+msgid "Keine Materialien"
+msgstr "Keine Materialien"
+
+#. crm.scripts.keine_mitglieder
+msgctxt "crm.scripts.keine_mitglieder"
+msgid "Keine Mitglieder"
+msgstr "Keine Mitglieder"
+
+#. crm.scripts.keine_mitgliedschaften
+msgctxt "crm.scripts.keine_mitgliedschaften"
+msgid "Keine Mitgliedschaften"
+msgstr "Keine Mitgliedschaften"
+
+#. crm.scripts.keine_passende_bank_gefunden
+msgctxt "crm.scripts.keine_passende_bank_gefunden"
+msgid "Keine passende Bank gefunden."
+msgstr "Keine passende Bank gefunden."
+
+#. crm.scripts.keine_passende_krankenkasse_gefunden
+msgctxt "crm.scripts.keine_passende_krankenkasse_gefunden"
+msgid "Keine passende Krankenkasse gefunden."
+msgstr "Keine passende Krankenkasse gefunden."
+
+#. crm.scripts.keine_passenden_kontakte_gefunden
+msgctxt "crm.scripts.keine_passenden_kontakte_gefunden"
+msgid "Keine passenden Kontakte gefunden."
+msgstr "Keine passenden Kontakte gefunden."
+
+#. crm.scripts.keine_passenden_konten_gefunden
+msgctxt "crm.scripts.keine_passenden_konten_gefunden"
+msgid "Keine passenden Konten gefunden."
+msgstr "Keine passenden Konten gefunden."
+
+#. crm.scripts.keine_standorte
+msgctxt "crm.scripts.keine_standorte"
+msgid "Keine Standorte"
+msgstr "Keine Standorte"
+
+#. crm.scripts.keine_treffer
+msgctxt "crm.scripts.keine_treffer"
+msgid "Keine Treffer"
+msgstr "Keine Treffer"
+
+#. crm.scripts.keine_treffer_2
+msgctxt "crm.scripts.keine_treffer_2"
+msgid "Keine Treffer."
+msgstr "Keine Treffer."
+
+#. crm.scripts.keine_verbaende
+msgctxt "crm.scripts.keine_verbaende"
+msgid "Keine Verbände"
+msgstr "Keine Verbände"
+
+#. crm.scripts.keine_verwendung_dieses_bildes_im_crm_gefunden
+msgctxt "crm.scripts.keine_verwendung_dieses_bildes_im_crm_gefunden"
+msgid "Keine Verwendung dieses Bildes im CRM gefunden."
+msgstr "Keine Verwendung dieses Bildes im CRM gefunden."
+
+#. crm.scripts.keine_videos_gefunden_akademie_videos_unter_akademie_admin_o
+msgctxt "crm.scripts.keine_videos_gefunden_akademie_videos_unter_akademie_admin_o"
+msgid "Keine Videos gefunden. Akademie-Videos unter Akademie → Admin oder MP4 in der Mediathek."
+msgstr "Keine Videos gefunden. Akademie-Videos unter Akademie → Admin oder MP4 in der Mediathek."
+
+#. crm.scripts.keine_vorschau_url_bitte_slug_setzen_und_seite_speichern
+msgctxt "crm.scripts.keine_vorschau_url_bitte_slug_setzen_und_seite_speichern"
+msgid "Keine Vorschau-URL — bitte Slug setzen und Seite speichern."
+msgstr "Keine Vorschau-URL — bitte Slug setzen und Seite speichern."
+
+#. crm.scripts.keine_ziffernerklaerung_vorhanden
+msgctxt "crm.scripts.keine_ziffernerklaerung_vorhanden"
+msgid "Keine Ziffernerklärung vorhanden."
+msgstr "Keine Ziffernerklärung vorhanden."
+
+#. crm.scripts.kern_katalog
+msgctxt "crm.scripts.kern_katalog"
+msgid "Kern-Katalog"
+msgstr "Kern-Katalog"
+
+#. crm.scripts.klartext_score
+msgctxt "crm.scripts.klartext_score"
+msgid "Klartext-Score: "
+msgstr "Klartext-Score: "
+
+#. crm.scripts.klartext_wird_geprueft
+msgctxt "crm.scripts.klartext_wird_geprueft"
+msgid "Klartext wird geprüft"
+msgstr "Klartext wird geprüft"
+
+#. crm.scripts.klein_80
+msgctxt "crm.scripts.klein_80"
+msgid "Klein (80 %)"
+msgstr "Klein (80 %)"
+
+#. crm.scripts.kleines_bild_als_aufzaehlungszeichen_mediathek_oder_upload_e
+msgctxt "crm.scripts.kleines_bild_als_aufzaehlungszeichen_mediathek_oder_upload_e"
+msgid "Kleines Bild als Aufzählungszeichen (Mediathek oder Upload). Empfohlen: quadratisch, ca. 32–64 px."
+msgstr "Kleines Bild als Aufzählungszeichen (Mediathek oder Upload). Empfohlen: quadratisch, ca. 32–64 px."
+
+#. crm.scripts.klick_zum_uebernehmen
+msgctxt "crm.scripts.klick_zum_uebernehmen"
+msgid "Klick zum Übernehmen."
+msgstr "Klick zum Übernehmen."
+
+#. crm.scripts.koerperschaftsteuer
+msgctxt "crm.scripts.koerperschaftsteuer"
+msgid "Körperschaftsteuer"
+msgstr "Körperschaftsteuer"
+
+#. crm.scripts.konnten_keine_felder_sicher_erkannt_werden
+msgctxt "crm.scripts.konnten_keine_felder_sicher_erkannt_werden"
+msgid "konnten keine Felder sicher erkannt werden."
+msgstr "konnten keine Felder sicher erkannt werden."
+
+#. crm.scripts.kontakt
+msgctxt "crm.scripts.kontakt"
+msgid "Kontakt #"
+msgstr "Kontakt #"
+
+#. crm.scripts.kontakt_aus_dem_crm_verknuepft
+msgctxt "crm.scripts.kontakt_aus_dem_crm_verknuepft"
+msgid "Kontakt aus dem CRM verknüpft."
+msgstr "Kontakt aus dem CRM verknüpft."
+
+#. crm.scripts.kontakt_konnte_nicht_aktualisiert_werden
+msgctxt "crm.scripts.kontakt_konnte_nicht_aktualisiert_werden"
+msgid "Kontakt konnte nicht aktualisiert werden."
+msgstr "Kontakt konnte nicht aktualisiert werden."
+
+#. crm.scripts.kontakt_konnte_nicht_geladen_werden
+msgctxt "crm.scripts.kontakt_konnte_nicht_geladen_werden"
+msgid "Kontakt konnte nicht geladen werden."
+msgstr "Kontakt konnte nicht geladen werden."
+
+#. crm.scripts.kontakt_oeffnen
+msgctxt "crm.scripts.kontakt_oeffnen"
+msgid "Kontakt öffnen"
+msgstr "Kontakt öffnen"
+
+#. crm.scripts.kontakt_stammdaten_konnten_nicht_gespeichert_werden
+msgctxt "crm.scripts.kontakt_stammdaten_konnten_nicht_gespeichert_werden"
+msgid "Kontakt-Stammdaten konnten nicht gespeichert werden:"
+msgstr "Kontakt-Stammdaten konnten nicht gespeichert werden:"
+
+#. crm.scripts.kontakt_waehlen
+msgctxt "crm.scripts.kontakt_waehlen"
+msgid "Kontakt wählen"
+msgstr "Kontakt wählen"
+
+#. crm.scripts.kontakt_wird_zu_formular
+msgctxt "crm.scripts.kontakt_wird_zu_formular"
+msgid "Kontakt (wird zu Formular)"
+msgstr "Kontakt (wird zu Formular)"
+
+#. crm.scripts.kontakte_konnten_nicht_geladen_werden
+msgctxt "crm.scripts.kontakte_konnten_nicht_geladen_werden"
+msgid "Kontakte konnten nicht geladen werden."
+msgstr "Kontakte konnten nicht geladen werden."
+
+#. crm.scripts.kontakte_werden_geladen
+msgctxt "crm.scripts.kontakte_werden_geladen"
+msgid "Kontakte werden geladen …"
+msgstr "Kontakte werden geladen …"
+
+#. crm.scripts.kontaktvorschlag_konnte_nicht_geladen_werden
+msgctxt "crm.scripts.kontaktvorschlag_konnte_nicht_geladen_werden"
+msgid "Kontaktvorschlag konnte nicht geladen werden."
+msgstr "Kontaktvorschlag konnte nicht geladen werden."
+
+#. crm.scripts.konten
+msgctxt "crm.scripts.konten"
+msgid "Konten"
+msgstr "Konten"
+
+#. crm.scripts.konten_gefunden
+msgctxt "crm.scripts.konten_gefunden"
+msgid "Konten gefunden."
+msgstr "Konten gefunden."
+
+#. crm.scripts.konto
+msgctxt "crm.scripts.konto"
+msgid "Konto"
+msgstr "Konto"
+
+#. crm.scripts.konto_gefunden
+msgctxt "crm.scripts.konto_gefunden"
+msgid "Konto gefunden."
+msgstr "Konto gefunden."
+
+#. crm.scripts.konto_konnte_nicht_geladen_werden
+msgctxt "crm.scripts.konto_konnte_nicht_geladen_werden"
+msgid "Konto konnte nicht geladen werden."
+msgstr "Konto konnte nicht geladen werden."
+
+#. crm.scripts.konto_nicht_gefunden
+msgctxt "crm.scripts.konto_nicht_gefunden"
+msgid "Konto nicht gefunden."
+msgstr "Konto nicht gefunden."
+
+#. crm.scripts.konto_steuer_hinweis_nicht_verfuegbar
+msgctxt "crm.scripts.konto_steuer_hinweis_nicht_verfuegbar"
+msgid "Konto-/Steuer-Hinweis nicht verfügbar."
+msgstr "Konto-/Steuer-Hinweis nicht verfügbar."
+
+#. crm.scripts.konto_vorschlag
+msgctxt "crm.scripts.konto_vorschlag"
+msgid "Konto-Vorschlag"
+msgstr "Konto-Vorschlag"
+
+#. crm.scripts.konto_wird_geladen
+msgctxt "crm.scripts.konto_wird_geladen"
+msgid "Konto wird geladen …"
+msgstr "Konto wird geladen …"
+
+#. crm.scripts.konto_zahlungsdienst_n
+msgctxt "crm.scripts.konto_zahlungsdienst_n"
+msgid "Konto / Zahlungsdienst #{n}"
+msgstr "Konto / Zahlungsdienst #{n}"
+
+#. crm.scripts.kopfdaten_uebernommen_positionen_konnten_nicht_uebernommen_w
+msgctxt "crm.scripts.kopfdaten_uebernommen_positionen_konnten_nicht_uebernommen_w"
+msgid "Kopfdaten übernommen. Positionen konnten nicht übernommen werden:"
+msgstr "Kopfdaten übernommen. Positionen konnten nicht übernommen werden:"
+
+#. crm.scripts.kreis
+msgctxt "crm.scripts.kreis"
+msgid "Kreis"
+msgstr "Kreis"
+
+#. crm.scripts.kreis_form_module_und_ecken_wurden_weicher_gesetzt
+msgctxt "crm.scripts.kreis_form_module_und_ecken_wurden_weicher_gesetzt"
+msgid "Kreis-Form: Module und Ecken wurden weicher gesetzt."
+msgstr "Kreis-Form: Module und Ecken wurden weicher gesetzt."
+
+#. crm.scripts.kunde_gibt_die_buchungsnummer_aus_der_bestaetigungsmail_ein_
+msgctxt "crm.scripts.kunde_gibt_die_buchungsnummer_aus_der_bestaetigungsmail_ein_"
+msgid "Kunde gibt die Buchungsnummer aus der Bestätigungsmail ein. Prüfung beim Verlassen des Feldes."
+msgstr "Kunde gibt die Buchungsnummer aus der Bestätigungsmail ein. Prüfung beim Verlassen des Feldes."
+
+#. crm.scripts.kunde_traegt_die_buchungsnummer_aus_der_bestaetigungsmail_ei
+msgctxt "crm.scripts.kunde_traegt_die_buchungsnummer_aus_der_bestaetigungsmail_ei"
+msgid "Kunde trägt die Buchungsnummer aus der Bestätigungsmail ein. Die Nummer wird beim Verlassen des Feldes geprüft."
+msgstr "Kunde trägt die Buchungsnummer aus der Bestätigungsmail ein. Die Nummer wird beim Verlassen des Feldes geprüft."
+
+#. crm.scripts.kundengutschrift_position_ist_mit_gutschein_vorbelegt_menge_
+msgctxt "crm.scripts.kundengutschrift_position_ist_mit_gutschein_vorbelegt_menge_"
+msgid "Kundengutschrift: Position ist mit Gutschein vorbelegt (Menge 1, Stück, USt 0 %)."
+msgstr "Kundengutschrift: Position ist mit Gutschein vorbelegt (Menge 1, Stück, USt 0 %)."
+
+#. crm.scripts.kundennummer_beim_lieferant
+msgctxt "crm.scripts.kundennummer_beim_lieferant"
+msgid "Kundennummer (beim Lieferant):"
+msgstr "Kundennummer (beim Lieferant):"
+
+#. crm.scripts.kundennummer_beim_lieferanten
+msgctxt "crm.scripts.kundennummer_beim_lieferanten"
+msgid "Kundennummer (beim Lieferanten)"
+msgstr "Kundennummer (beim Lieferanten)"
+
+#. crm.scripts.label_optional
+msgctxt "crm.scripts.label_optional"
+msgid "Label (optional)"
+msgstr "Label (optional)"
+
+#. crm.scripts.lade_belege
+msgctxt "crm.scripts.lade_belege"
+msgid "Lade Belege …"
+msgstr "Lade Belege …"
+
+#. crm.scripts.lade_belege_2
+msgctxt "crm.scripts.lade_belege_2"
+msgid "Lade Belege…"
+msgstr "Lade Belege…"
+
+#. crm.scripts.lade_mediathek
+msgctxt "crm.scripts.lade_mediathek"
+msgid "Lade Mediathek …"
+msgstr "Lade Mediathek …"
+
+#. crm.scripts.lade_videobibliothek
+msgctxt "crm.scripts.lade_videobibliothek"
+msgid "Lade Videobibliothek …"
+msgstr "Lade Videobibliothek …"
+
+#. crm.scripts.laden
+msgctxt "crm.scripts.laden"
+msgid "Laden …"
+msgstr "Laden …"
+
+#. crm.scripts.lagereinheit
+msgctxt "crm.scripts.lagereinheit"
+msgid "Lagereinheit"
+msgstr "Lagereinheit"
+
+#. crm.scripts.lagerhinweise_merkmale
+msgctxt "crm.scripts.lagerhinweise_merkmale"
+msgid "Lagerhinweise (Merkmale)"
+msgstr "Lagerhinweise (Merkmale)"
+
+#. crm.scripts.languagetool_fehlgeschlagen
+msgctxt "crm.scripts.languagetool_fehlgeschlagen"
+msgid "LanguageTool fehlgeschlagen."
+msgstr "LanguageTool fehlgeschlagen."
+
+#. crm.scripts.languagetool_laeuft
+msgctxt "crm.scripts.languagetool_laeuft"
+msgid "LanguageTool läuft"
+msgstr "LanguageTool läuft"
+
+#. crm.scripts.leer_keine_angabe
+msgctxt "crm.scripts.leer_keine_angabe"
+msgid "leer = keine Angabe"
+msgstr "leer = keine Angabe"
+
+#. crm.scripts.leer_lagereinheit
+msgctxt "crm.scripts.leer_lagereinheit"
+msgid "Leer = Lagereinheit."
+msgstr "Leer = Lagereinheit."
+
+#. crm.scripts.leer_lagereinheit_2
+msgctxt "crm.scripts.leer_lagereinheit_2"
+msgid "leer = Lagereinheit"
+msgstr "leer = Lagereinheit"
+
+#. crm.scripts.leere_antwort_vom_server
+msgctxt "crm.scripts.leere_antwort_vom_server"
+msgid "Leere Antwort vom Server."
+msgstr "Leere Antwort vom Server."
+
+#. crm.scripts.leere_spalte_ausgewaehlt_plus_in_der_mitte_nutzen_oder_links
+msgctxt "crm.scripts.leere_spalte_ausgewaehlt_plus_in_der_mitte_nutzen_oder_links"
+msgid "Leere Spalte ausgewählt. Plus in der Mitte nutzen oder links einen Block wählen."
+msgstr "Leere Spalte ausgewählt. Plus in der Mitte nutzen oder links einen Block wählen."
+
+#. crm.scripts.leere_spalte_block_links_waehlen_oder_nutzen
+msgctxt "crm.scripts.leere_spalte_block_links_waehlen_oder_nutzen"
+msgid "Leere Spalte — Block links wählen oder + nutzen"
+msgstr "Leere Spalte — Block links wählen oder + nutzen"
+
+#. crm.scripts.leistung
+msgctxt "crm.scripts.leistung"
+msgid "Leistung"
+msgstr "Leistung"
+
+#. crm.scripts.leistung_termin_kontakt_live_auf_der_website
+msgctxt "crm.scripts.leistung_termin_kontakt_live_auf_der_website"
+msgid "Leistung · Termin · Kontakt — live auf der Website"
+msgstr "Leistung · Termin · Kontakt — live auf der Website"
+
+#. crm.scripts.leistungen_mit
+msgctxt "crm.scripts.leistungen_mit"
+msgid "Leistungen mit"
+msgstr "Leistungen mit"
+
+#. crm.scripts.lesbarkeit
+msgctxt "crm.scripts.lesbarkeit"
+msgid "· Lesbarkeit:"
+msgstr "· Lesbarkeit:"
+
+#. crm.scripts.letzte_bewegungen
+msgctxt "crm.scripts.letzte_bewegungen"
+msgid "Letzte Bewegungen"
+msgstr "Letzte Bewegungen"
+
+#. crm.scripts.lieferant
+msgctxt "crm.scripts.lieferant"
+msgid "Lieferant"
+msgstr "Lieferant"
+
+#. crm.scripts.lieferant_aus_kontaktfeld
+msgctxt "crm.scripts.lieferant_aus_kontaktfeld"
+msgid " — Lieferant aus Kontaktfeld."
+msgstr " — Lieferant aus Kontaktfeld."
+
+#. crm.scripts.lieferant_freitext_falls_nicht_in_kontakten
+msgctxt "crm.scripts.lieferant_freitext_falls_nicht_in_kontakten"
+msgid "Lieferant (Freitext, falls nicht in Kontakten)"
+msgstr "Lieferant (Freitext, falls nicht in Kontakten)"
+
+#. crm.scripts.lieferant_oder_einkaufspreis_fehlt_bitte_kontakt_waehlen_ode
+msgctxt "crm.scripts.lieferant_oder_einkaufspreis_fehlt_bitte_kontakt_waehlen_ode"
+msgid "Lieferant oder Einkaufspreis fehlt — bitte Kontakt wählen oder Preis prüfen."
+msgstr "Lieferant oder Einkaufspreis fehlt — bitte Kontakt wählen oder Preis prüfen."
+
+#. crm.scripts.lieferanten_artikelnr
+msgctxt "crm.scripts.lieferanten_artikelnr"
+msgid "Lieferanten-Artikelnr."
+msgstr "Lieferanten-Artikelnr."
+
+#. crm.scripts.lieferzeit_tage
+msgctxt "crm.scripts.lieferzeit_tage"
+msgid "Lieferzeit (Tage)"
+msgstr "Lieferzeit (Tage)"
+
+#. crm.scripts.link
+msgctxt "crm.scripts.link"
+msgid "Link"
+msgstr "Link"
+
+#. crm.scripts.link_adresse_url
+msgctxt "crm.scripts.link_adresse_url"
+msgid "Link-Adresse (URL):"
+msgstr "Link-Adresse (URL):"
+
+#. crm.scripts.link_text_url
+msgctxt "crm.scripts.link_text_url"
+msgid "Link ([Text](URL))"
+msgstr "Link ([Text](URL))"
+
+#. crm.scripts.link_url_https_mailto_oder_pfad
+msgctxt "crm.scripts.link_url_https_mailto_oder_pfad"
+msgid "Link-URL (https://, mailto: oder /pfad):"
+msgstr "Link-URL (https://, mailto: oder /pfad):"
+
+#. crm.scripts.links
+msgctxt "crm.scripts.links"
+msgid "Links"
+msgstr "Links"
+
+#. crm.scripts.links_2
+msgctxt "crm.scripts.links_2"
+msgid "links"
+msgstr "links"
+
+#. crm.scripts.liste
+msgctxt "crm.scripts.liste"
+msgid "Liste"
+msgstr "Liste"
+
+#. crm.scripts.liste_aus_artikel_leistungen_aktive_eintraege
+msgctxt "crm.scripts.liste_aus_artikel_leistungen_aktive_eintraege"
+msgid "Liste aus Artikel & Leistungen (aktive Einträge)."
+msgstr "Liste aus Artikel & Leistungen (aktive Einträge)."
+
+#. crm.scripts.liste_eintraege_rechts_zeilenweise_pflegen
+msgctxt "crm.scripts.liste_eintraege_rechts_zeilenweise_pflegen"
+msgid "Liste — Einträge rechts zeilenweise pflegen"
+msgstr "Liste — Einträge rechts zeilenweise pflegen"
+
+#. crm.scripts.liste_nicht_ladbar
+msgctxt "crm.scripts.liste_nicht_ladbar"
+msgid "Liste nicht ladbar"
+msgstr "Liste nicht ladbar"
+
+#. crm.scripts.listentyp
+msgctxt "crm.scripts.listentyp"
+msgid "Listentyp"
+msgstr "Listentyp"
+
+#. crm.scripts.logo_konnte_nicht_gespeichert_werden
+msgctxt "crm.scripts.logo_konnte_nicht_gespeichert_werden"
+msgid "Logo konnte nicht gespeichert werden."
+msgstr "Logo konnte nicht gespeichert werden."
+
+#. crm.scripts.marker_bild_url
+msgctxt "crm.scripts.marker_bild_url"
+msgid "Marker-Bild (URL)"
+msgstr "Marker-Bild (URL)"
+
+#. crm.scripts.maschine
+msgctxt "crm.scripts.maschine"
+msgid "Maschine #"
+msgstr "Maschine #"
+
+#. crm.scripts.max
+msgctxt "crm.scripts.max"
+msgid "Max. "
+msgstr "Max. "
+
+#. crm.scripts.max_breite
+msgctxt "crm.scripts.max_breite"
+msgid "Max. Breite"
+msgstr "Max. Breite"
+
+#. crm.scripts.max_mb
+msgctxt "crm.scripts.max_mb"
+msgid "Max. MB"
+msgstr "Max. MB"
+
+#. crm.scripts.media_oder_https
+msgctxt "crm.scripts.media_oder_https"
+msgid "/media/… oder https://…"
+msgstr "/media/… oder https://…"
+
+#. crm.scripts.mediathek
+msgctxt "crm.scripts.mediathek"
+msgid "Mediathek"
+msgstr "Mediathek"
+
+#. crm.scripts.mediathek_konnte_nicht_geladen_werden
+msgctxt "crm.scripts.mediathek_konnte_nicht_geladen_werden"
+msgid "Mediathek konnte nicht geladen werden."
+msgstr "Mediathek konnte nicht geladen werden."
+
+#. crm.scripts.mediathek_konnte_nicht_geladen_werden_haben_sie_admin_rechte
+msgctxt "crm.scripts.mediathek_konnte_nicht_geladen_werden_haben_sie_admin_rechte"
+msgid "Mediathek konnte nicht geladen werden. Haben Sie Admin-Rechte?"
+msgstr "Mediathek konnte nicht geladen werden. Haben Sie Admin-Rechte?"
+
+#. crm.scripts.mediathek_nicht_erreichbar_rechte_oder_netzwerk
+msgctxt "crm.scripts.mediathek_nicht_erreichbar_rechte_oder_netzwerk"
+msgid "Mediathek nicht erreichbar (Rechte oder Netzwerk)."
+msgstr "Mediathek nicht erreichbar (Rechte oder Netzwerk)."
+
+#. crm.scripts.mediathek_wird_geladen
+msgctxt "crm.scripts.mediathek_wird_geladen"
+msgid "Mediathek wird geladen …"
+msgstr "Mediathek wird geladen …"
+
+#. crm.scripts.medien
+msgctxt "crm.scripts.medien"
+msgid "Medien"
+msgstr "Medien"
+
+#. crm.scripts.mehr_erfahren
+msgctxt "crm.scripts.mehr_erfahren"
+msgid "Mehr erfahren"
+msgstr "Mehr erfahren"
+
+#. crm.scripts.mehr_treffer_suche_verfeinern
+msgctxt "crm.scripts.mehr_treffer_suche_verfeinern"
+msgid "Mehr Treffer — Suche verfeinern."
+msgstr "Mehr Treffer — Suche verfeinern."
+
+#. crm.scripts.mehrere_h1_auf_dieser_seite_suchmaschinen_erwarten_meist_nur
+msgctxt "crm.scripts.mehrere_h1_auf_dieser_seite_suchmaschinen_erwarten_meist_nur"
+msgid "Mehrere H1 auf dieser Seite — Suchmaschinen erwarten meist nur eine."
+msgstr "Mehrere H1 auf dieser Seite — Suchmaschinen erwarten meist nur eine."
+
+#. crm.scripts.menge
+msgctxt "crm.scripts.menge"
+msgid "Menge"
+msgstr "Menge"
+
+#. crm.scripts.mhd
+msgctxt "crm.scripts.mhd"
+msgid "· MHD"
+msgstr "· MHD"
+
+#. crm.scripts.mhd_2
+msgctxt "crm.scripts.mhd_2"
+msgid "MHD"
+msgstr "MHD"
+
+#. crm.scripts.min
+msgctxt "crm.scripts.min"
+msgid "· Min."
+msgstr "· Min."
+
+#. crm.scripts.min_2
+msgctxt "crm.scripts.min_2"
+msgid "Min."
+msgstr "Min."
+
+#. crm.scripts.min_raster
+msgctxt "crm.scripts.min_raster"
+msgid "Min. · Raster:"
+msgstr "Min. · Raster:"
+
+#. crm.scripts.mindestens_2_zeichen
+msgctxt "crm.scripts.mindestens_2_zeichen"
+msgid "Mindestens 2 Zeichen."
+msgstr "Mindestens 2 Zeichen."
+
+#. crm.scripts.mindestens_2_zeichen_eingeben
+msgctxt "crm.scripts.mindestens_2_zeichen_eingeben"
+msgid "Mindestens 2 Zeichen eingeben."
+msgstr "Mindestens 2 Zeichen eingeben."
+
+#. crm.scripts.mindestmenge
+msgctxt "crm.scripts.mindestmenge"
+msgid "Mindestmenge"
+msgstr "Mindestmenge"
+
+#. crm.scripts.mitarbeiter_bearbeiten
+msgctxt "crm.scripts.mitarbeiter_bearbeiten"
+msgid "Mitarbeiter bearbeiten"
+msgstr "Mitarbeiter bearbeiten"
+
+#. crm.scripts.mitarbeiter_n
+msgctxt "crm.scripts.mitarbeiter_n"
+msgid "Mitarbeiter {n}"
+msgstr "Mitarbeiter {n}"
+
+#. crm.scripts.mitarbeiter_speichern
+msgctxt "crm.scripts.mitarbeiter_speichern"
+msgid "Mitarbeiter speichern"
+msgstr "Mitarbeiter speichern"
+
+#. crm.scripts.mitarbeiter_wirklich_loeschen
+msgctxt "crm.scripts.mitarbeiter_wirklich_loeschen"
+msgid "Mitarbeiter wirklich löschen?"
+msgstr "Mitarbeiter wirklich löschen?"
+
+#. crm.scripts.mitglieder
+msgctxt "crm.scripts.mitglieder"
+msgid "Mitglieder"
+msgstr "Mitglieder"
+
+#. crm.scripts.mitgliedschaften
+msgctxt "crm.scripts.mitgliedschaften"
+msgid "Mitgliedschaften"
+msgstr "Mitgliedschaften"
+
+#. crm.scripts.mittel_100
+msgctxt "crm.scripts.mittel_100"
+msgid "Mittel (100 %)"
+msgstr "Mittel (100 %)"
+
+#. crm.scripts.modell_wird_geladen_bitte_warten
+msgctxt "crm.scripts.modell_wird_geladen_bitte_warten"
+msgid "Modell wird geladen — bitte warten …"
+msgstr "Modell wird geladen — bitte warten …"
+
+#. crm.scripts.modul_abgeschlossen
+msgctxt "crm.scripts.modul_abgeschlossen"
+msgid "Modul abgeschlossen."
+msgstr "Modul abgeschlossen."
+
+#. crm.scripts.modus
+msgctxt "crm.scripts.modus"
+msgid "Modus"
+msgstr "Modus"
+
+#. crm.scripts.mwst
+msgctxt "crm.scripts.mwst"
+msgid "MwSt: "
+msgstr "MwSt: "
+
+#. crm.scripts.mwst_betrag
+msgctxt "crm.scripts.mwst_betrag"
+msgid "MwSt-Betrag"
+msgstr "MwSt-Betrag"
+
+#. crm.scripts.mwst_satz
+msgctxt "crm.scripts.mwst_satz"
+msgid "MwSt-Satz"
+msgstr "MwSt-Satz"
+
+#. crm.scripts.mwst_satz_2
+msgctxt "crm.scripts.mwst_satz_2"
+msgid "MwSt-Satz: "
+msgstr "MwSt-Satz: "
+
+#. crm.scripts.nach_oben
+msgctxt "crm.scripts.nach_oben"
+msgid "Nach oben"
+msgstr "Nach oben"
+
+#. crm.scripts.nach_unten
+msgctxt "crm.scripts.nach_unten"
+msgid "Nach unten"
+msgstr "Nach unten"
+
+#. crm.scripts.nachricht
+msgctxt "crm.scripts.nachricht"
+msgid "Nachricht"
+msgstr "Nachricht"
+
+#. crm.scripts.nachtraeglich_nicht_aenderbar
+msgctxt "crm.scripts.nachtraeglich_nicht_aenderbar"
+msgid "“, nachträglich nicht änderbar."
+msgstr "“, nachträglich nicht änderbar."
+
+#. crm.scripts.naechsten_artikel_scannen
+msgctxt "crm.scripts.naechsten_artikel_scannen"
+msgid ". Nächsten Artikel scannen."
+msgstr ". Nächsten Artikel scannen."
+
+#. crm.scripts.name_technisch
+msgctxt "crm.scripts.name_technisch"
+msgid "Name (technisch)"
+msgstr "Name (technisch)"
+
+#. crm.scripts.natur
+msgctxt "crm.scripts.natur"
+msgid "Natur"
+msgstr "Natur"
+
+#. crm.scripts.netto
+msgctxt "crm.scripts.netto"
+msgid "Netto: "
+msgstr "Netto: "
+
+#. crm.scripts.netzwerkfehler
+msgctxt "crm.scripts.netzwerkfehler"
+msgid "Netzwerkfehler"
+msgstr "Netzwerkfehler"
+
+#. crm.scripts.netzwerkfehler_2
+msgctxt "crm.scripts.netzwerkfehler_2"
+msgid "Netzwerkfehler."
+msgstr "Netzwerkfehler."
+
+#. crm.scripts.netzwerkfehler_beim_assist
+msgctxt "crm.scripts.netzwerkfehler_beim_assist"
+msgid "Netzwerkfehler beim Assist."
+msgstr "Netzwerkfehler beim Assist."
+
+#. crm.scripts.netzwerkfehler_beim_hochladen
+msgctxt "crm.scripts.netzwerkfehler_beim_hochladen"
+msgid "Netzwerkfehler beim Hochladen."
+msgstr "Netzwerkfehler beim Hochladen."
+
+#. crm.scripts.netzwerkfehler_beim_platz_check
+msgctxt "crm.scripts.netzwerkfehler_beim_platz_check"
+msgid "Netzwerkfehler beim Platz-Check."
+msgstr "Netzwerkfehler beim Platz-Check."
+
+#. crm.scripts.netzwerkfehler_beim_scan
+msgctxt "crm.scripts.netzwerkfehler_beim_scan"
+msgid "Netzwerkfehler beim Scan."
+msgstr "Netzwerkfehler beim Scan."
+
+#. crm.scripts.netzwerkfehler_beim_speichern
+msgctxt "crm.scripts.netzwerkfehler_beim_speichern"
+msgid "Netzwerkfehler beim Speichern."
+msgstr "Netzwerkfehler beim Speichern."
+
+#. crm.scripts.neu_anlegen
+msgctxt "crm.scripts.neu_anlegen"
+msgid "Neu anlegen"
+msgstr "Neu anlegen"
+
+#. crm.scripts.neuanlage_fehlgeschlagen
+msgctxt "crm.scripts.neuanlage_fehlgeschlagen"
+msgid "Neuanlage fehlgeschlagen."
+msgstr "Neuanlage fehlgeschlagen."
+
+#. crm.scripts.neuanlage_fehlgeschlagen_2
+msgctxt "crm.scripts.neuanlage_fehlgeschlagen_2"
+msgid "Neuanlage fehlgeschlagen:"
+msgstr "Neuanlage fehlgeschlagen:"
+
+#. crm.scripts.neuanlage_nicht_moeglich_sicherheitstoken_fehlt_bitte_seite_
+msgctxt "crm.scripts.neuanlage_nicht_moeglich_sicherheitstoken_fehlt_bitte_seite_"
+msgid "Neuanlage nicht möglich — Sicherheitstoken fehlt. Bitte Seite neu laden."
+msgstr "Neuanlage nicht möglich — Sicherheitstoken fehlt. Bitte Seite neu laden."
+
+#. crm.scripts.neue_vorlage
+msgctxt "crm.scripts.neue_vorlage"
+msgid "Neue Vorlage"
+msgstr "Neue Vorlage"
+
+#. crm.scripts.neuen_bereich_anlegen
+msgctxt "crm.scripts.neuen_bereich_anlegen"
+msgid "Neuen Bereich anlegen"
+msgstr "Neuen Bereich anlegen"
+
+#. crm.scripts.neuen_mitarbeiter_anlegen
+msgctxt "crm.scripts.neuen_mitarbeiter_anlegen"
+msgid "Neuen Mitarbeiter anlegen"
+msgstr "Neuen Mitarbeiter anlegen"
+
+#. crm.scripts.nicht_gefunden
+msgctxt "crm.scripts.nicht_gefunden"
+msgid "Nicht gefunden."
+msgstr "Nicht gefunden."
+
+#. crm.scripts.nicht_zugeordnet
+msgctxt "crm.scripts.nicht_zugeordnet"
+msgid "Nicht zugeordnet"
+msgstr "Nicht zugeordnet"
+
+#. crm.scripts.nicht_zugeordnet_2
+msgctxt "crm.scripts.nicht_zugeordnet_2"
+msgid "— Nicht zugeordnet —"
+msgstr "— Nicht zugeordnet —"
+
+#. crm.scripts.noch_keine_buchungszeilen_erfasst
+msgctxt "crm.scripts.noch_keine_buchungszeilen_erfasst"
+msgid "Noch keine Buchungszeilen erfasst."
+msgstr "Noch keine Buchungszeilen erfasst."
+
+#. crm.scripts.noch_keine_felder_links_bausteine_hinzufuegen
+msgctxt "crm.scripts.noch_keine_felder_links_bausteine_hinzufuegen"
+msgid "Noch keine Felder — links Bausteine hinzufügen."
+msgstr "Noch keine Felder — links Bausteine hinzufügen."
+
+#. crm.scripts.noch_keine_steuerdaten
+msgctxt "crm.scripts.noch_keine_steuerdaten"
+msgid "Noch keine Steuerdaten"
+msgstr "Noch keine Steuerdaten"
+
+#. crm.scripts.noch_keine_suchbegriffe_hinterlegt
+msgctxt "crm.scripts.noch_keine_suchbegriffe_hinterlegt"
+msgid "Noch keine Suchbegriffe hinterlegt."
+msgstr "Noch keine Suchbegriffe hinterlegt."
+
+#. crm.scripts.noch_keine_zeile_links_unter_zeile_eine_spaltenanzahl_waehle
+msgctxt "crm.scripts.noch_keine_zeile_links_unter_zeile_eine_spaltenanzahl_waehle"
+msgid "Noch keine Zeile. Links unter „Zeile“ eine Spaltenanzahl wählen — oder hier starten."
+msgstr "Noch keine Zeile. Links unter „Zeile“ eine Spaltenanzahl wählen — oder hier starten."
+
+#. crm.scripts.noch_nicht_ausgefuellt
+msgctxt "crm.scripts.noch_nicht_ausgefuellt"
+msgid "Noch nicht ausgefüllt"
+msgstr "Noch nicht ausgefüllt"
+
+#. crm.scripts.noch_nicht_ausreichend_angesehen_bitte_modul_vollstaendig_du
+msgctxt "crm.scripts.noch_nicht_ausreichend_angesehen_bitte_modul_vollstaendig_du"
+msgid "Noch nicht ausreichend angesehen. Bitte Modul vollständig durcharbeiten."
+msgstr "Noch nicht ausreichend angesehen. Bitte Modul vollständig durcharbeiten."
+
+#. crm.scripts.noch_ziffern_konto
+msgctxt "crm.scripts.noch_ziffern_konto"
+msgid "Noch {n} Ziffer(n) bis zur Kontonummer."
+msgstr "Noch {n} Ziffer(n) bis zur Kontonummer."
+
+#. crm.scripts.none_verstecken
+msgctxt "crm.scripts.none_verstecken"
+msgid "none (verstecken)"
+msgstr "none (verstecken)"
+
+#. crm.scripts.notiz
+msgctxt "crm.scripts.notiz"
+msgid "Notiz"
+msgstr "Notiz"
+
+#. crm.scripts.nummer
+msgctxt "crm.scripts.nummer"
+msgid "Nummer"
+msgstr "Nummer"
+
+#. crm.scripts.nummer_ungewoehnlich_wird_trotzdem_gespeichert
+msgctxt "crm.scripts.nummer_ungewoehnlich_wird_trotzdem_gespeichert"
+msgid "Nummer ungewöhnlich — wird trotzdem gespeichert."
+msgstr "Nummer ungewöhnlich — wird trotzdem gespeichert."
+
+#. crm.scripts.nummeriert
+msgctxt "crm.scripts.nummeriert"
+msgid "Nummeriert"
+msgstr "Nummeriert"
+
+#. crm.scripts.nur_die_lagereinheit_ist_da
+msgctxt "crm.scripts.nur_die_lagereinheit_ist_da"
+msgid "Nur die Lagereinheit ist da."
+msgstr "Nur die Lagereinheit ist da."
+
+#. crm.scripts.nur_gewaehlter_block_echte_website_styles
+msgctxt "crm.scripts.nur_gewaehlter_block_echte_website_styles"
+msgid "Nur gewählter Block (echte Website-Styles)."
+msgstr "Nur gewählter Block (echte Website-Styles)."
+
+#. crm.scripts.nur_gewaehlter_block_live_styles_texte_neue_bloecke_erst_nac
+msgctxt "crm.scripts.nur_gewaehlter_block_live_styles_texte_neue_bloecke_erst_nac"
+msgid "Nur gewählter Block — Live-Styles (Texte/neue Blöcke erst nach Speichern)."
+msgstr "Nur gewählter Block — Live-Styles (Texte/neue Blöcke erst nach Speichern)."
+
+#. crm.scripts.nur_http_s_mailto_oder_relative_pfade_ab_sind_erlaubt
+msgctxt "crm.scripts.nur_http_s_mailto_oder_relative_pfade_ab_sind_erlaubt"
+msgid "Nur http(s)://, mailto: oder relative Pfade ab / sind erlaubt."
+msgstr "Nur http(s)://, mailto: oder relative Pfade ab / sind erlaubt."
+
+#. crm.scripts.nur_media_app_media_oder_http_s_url
+msgctxt "crm.scripts.nur_media_app_media_oder_http_s_url"
+msgid "Nur /media/…, /app/media… oder http(s)-URL"
+msgstr "Nur /media/…, /app/media… oder http(s)-URL"
+
+#. crm.scripts.nur_mitarbeiter_aus_dem_bereich_der_leistung_ohne_auswahl_wi
+msgctxt "crm.scripts.nur_mitarbeiter_aus_dem_bereich_der_leistung_ohne_auswahl_wi"
+msgid "Nur Mitarbeiter aus dem Bereich der Leistung. Ohne Auswahl wird ein freier Mitarbeiter gesucht."
+msgstr "Nur Mitarbeiter aus dem Bereich der Leistung. Ohne Auswahl wird ein freier Mitarbeiter gesucht."
+
+#. crm.scripts.nur_nach_klick_ohne_lagerbuchung_einkaufspreis_danach_zuordn
+msgctxt "crm.scripts.nur_nach_klick_ohne_lagerbuchung_einkaufspreis_danach_zuordn"
+msgid "Nur nach Klick — ohne Lagerbuchung. Einkaufspreis danach zuordnen."
+msgstr "Nur nach Klick — ohne Lagerbuchung. Einkaufspreis danach zuordnen."
+
+#. crm.scripts.nur_sichere_klassen_namen_leerzeichengetrennt
+msgctxt "crm.scripts.nur_sichere_klassen_namen_leerzeichengetrennt"
+msgid "Nur sichere Klassen-Namen, leerzeichengetrennt"
+msgstr "Nur sichere Klassen-Namen, leerzeichengetrennt"
+
+#. crm.scripts.oben
+msgctxt "crm.scripts.oben"
+msgid "Oben"
+msgstr "Oben"
+
+#. crm.scripts.objekte
+msgctxt "crm.scripts.objekte"
+msgid "Objekte"
+msgstr "Objekte"
+
+#. crm.scripts.oder_einen_block_bzw_eine_spalte_in_der_vorschau_auswaehlen
+msgctxt "crm.scripts.oder_einen_block_bzw_eine_spalte_in_der_vorschau_auswaehlen"
+msgid "Oder einen Block bzw. eine Spalte in der Vorschau auswählen."
+msgstr "Oder einen Block bzw. eine Spalte in der Vorschau auswählen."
+
+#. crm.scripts.oeffentlich_unsichtbar_kein_link
+msgctxt "crm.scripts.oeffentlich_unsichtbar_kein_link"
+msgid "Öffentlich unsichtbar (kein Link)"
+msgstr "Öffentlich unsichtbar (kein Link)"
+
+#. crm.scripts.oeffentlich_unsichtbar_kein_store_link
+msgctxt "crm.scripts.oeffentlich_unsichtbar_kein_store_link"
+msgid "Öffentlich unsichtbar (kein Store-Link)"
+msgstr "Öffentlich unsichtbar (kein Store-Link)"
+
+#. crm.scripts.oeffnungszeiten
+msgctxt "crm.scripts.oeffnungszeiten"
+msgid "Öffnungszeiten"
+msgstr "Öffnungszeiten"
+
+#. crm.scripts.ohne
+msgctxt "crm.scripts.ohne"
+msgid "ohne"
+msgstr "ohne"
+
+#. crm.scripts.ohne_zeichen
+msgctxt "crm.scripts.ohne_zeichen"
+msgid "Ohne Zeichen"
+msgstr "Ohne Zeichen"
+
+#. crm.scripts.online_terminbuchung
+msgctxt "crm.scripts.online_terminbuchung"
+msgid "Online-Terminbuchung"
+msgstr "Online-Terminbuchung"
+
+#. crm.scripts.optional
+msgctxt "crm.scripts.optional"
+msgid "— optional —"
+msgstr "— optional —"
+
+#. crm.scripts.optional_2
+msgctxt "crm.scripts.optional_2"
+msgid "optional"
+msgstr "optional"
+
+#. crm.scripts.optional_leer_bleibt_leer
+msgctxt "crm.scripts.optional_leer_bleibt_leer"
+msgid "Optional. Leer bleibt leer."
+msgstr "Optional. Leer bleibt leer."
+
+#. crm.scripts.optionen_wert_label_je_zeile
+msgctxt "crm.scripts.optionen_wert_label_je_zeile"
+msgid "Optionen (Wert|Label je Zeile)"
+msgstr "Optionen (Wert|Label je Zeile)"
+
+#. crm.scripts.ort
+msgctxt "crm.scripts.ort"
+msgid "Ort"
+msgstr "Ort"
+
+#. crm.scripts.ort_2
+msgctxt "crm.scripts.ort_2"
+msgid "Ort: "
+msgstr "Ort: "
+
+#. crm.scripts.passive_rechnungsabgrenzung_prap
+msgctxt "crm.scripts.passive_rechnungsabgrenzung_prap"
+msgid "Passive Rechnungsabgrenzung (PRAP)"
+msgstr "Passive Rechnungsabgrenzung (PRAP)"
+
+#. crm.scripts.pdf_wird_geprueft_e_rechnung_textebene
+msgctxt "crm.scripts.pdf_wird_geprueft_e_rechnung_textebene"
+msgid "PDF wird geprüft (E-Rechnung / Textebene) …"
+msgstr "PDF wird geprüft (E-Rechnung / Textebene) …"
+
+#. crm.scripts.personen
+msgctxt "crm.scripts.personen"
+msgid "Personen"
+msgstr "Personen"
+
+#. crm.scripts.pfeil
+msgctxt "crm.scripts.pfeil"
+msgid "Pfeil →"
+msgstr "Pfeil →"
+
+#. crm.scripts.pfeil_fett
+msgctxt "crm.scripts.pfeil_fett"
+msgid "Pfeil fett ➤"
+msgstr "Pfeil fett ➤"
+
+#. crm.scripts.pflicht
+msgctxt "crm.scripts.pflicht"
+msgid "Pflicht"
+msgstr "Pflicht"
+
+#. crm.scripts.pflicht_einen_gespeicherten_kontakt_aus_der_liste_waehlen_ti
+msgctxt "crm.scripts.pflicht_einen_gespeicherten_kontakt_aus_der_liste_waehlen_ti"
+msgid "Pflicht: einen gespeicherten Kontakt aus der Liste wählen (Tippen und Eintrag anklicken)."
+msgstr "Pflicht: einen gespeicherten Kontakt aus der Liste wählen (Tippen und Eintrag anklicken)."
+
+#. crm.scripts.pflichtfeld
+msgctxt "crm.scripts.pflichtfeld"
+msgid "Pflichtfeld"
+msgstr "Pflichtfeld"
+
+#. crm.scripts.pixel_liegen
+msgctxt "crm.scripts.pixel_liegen"
+msgid "Pixel liegen."
+msgstr "Pixel liegen."
+
+#. crm.scripts.pixel_px
+msgctxt "crm.scripts.pixel_px"
+msgid "Pixel (px)"
+msgstr "Pixel (px)"
+
+#. crm.scripts.plattform
+msgctxt "crm.scripts.plattform"
+msgid "Plattform"
+msgstr "Plattform"
+
+#. crm.scripts.platz
+msgctxt "crm.scripts.platz"
+msgid "Platz #"
+msgstr "Platz #"
+
+#. crm.scripts.platz_gescannt
+msgctxt "crm.scripts.platz_gescannt"
+msgid "Platz gescannt:"
+msgstr "Platz gescannt:"
+
+#. crm.scripts.platzhalter
+msgctxt "crm.scripts.platzhalter"
+msgid "Platzhalter"
+msgstr "Platzhalter"
+
+#. crm.scripts.png_heruntergeladen
+msgctxt "crm.scripts.png_heruntergeladen"
+msgid "PNG heruntergeladen."
+msgstr "PNG heruntergeladen."
+
+#. crm.scripts.popup_blockiert_druckfenster_erlauben
+msgctxt "crm.scripts.popup_blockiert_druckfenster_erlauben"
+msgid "Popup blockiert — Druckfenster erlauben."
+msgstr "Popup blockiert — Druckfenster erlauben."
+
+#. crm.scripts.position
+msgctxt "crm.scripts.position"
+msgid "Position"
+msgstr "Position"
+
+#. crm.scripts.positionen
+msgctxt "crm.scripts.positionen"
+msgid "Positionen"
+msgstr "Positionen"
+
+#. crm.scripts.positionen_aus_beleg
+msgctxt "crm.scripts.positionen_aus_beleg"
+msgid "Positionen aus Beleg:"
+msgstr "Positionen aus Beleg:"
+
+#. crm.scripts.positionen_aus_beleg_n
+msgctxt "crm.scripts.positionen_aus_beleg_n"
+msgid "Positionen aus Beleg:\\n"
+msgstr "Positionen aus Beleg:\\n"
+
+#. crm.scripts.positionen_aus_text_hints_ergaenzt
+msgctxt "crm.scripts.positionen_aus_text_hints_ergaenzt"
+msgid "Positionen aus Text-Hints ergänzt."
+msgstr "Positionen aus Text-Hints ergänzt."
+
+#. crm.scripts.positionsvorschau
+msgctxt "crm.scripts.positionsvorschau"
+msgid "Positionsvorschau"
+msgstr "Positionsvorschau"
+
+#. crm.scripts.preis_aus_beleg_pruefen
+msgctxt "crm.scripts.preis_aus_beleg_pruefen"
+msgid "Preis aus Beleg prüfen"
+msgstr "Preis aus Beleg prüfen"
+
+#. crm.scripts.preisliste_live
+msgctxt "crm.scripts.preisliste_live"
+msgid "Preisliste (live)"
+msgstr "Preisliste (live)"
+
+#. crm.scripts.prozent_bezieht_sich_auf_die_standardgroesse_von
+msgctxt "crm.scripts.prozent_bezieht_sich_auf_die_standardgroesse_von"
+msgid "Prozent bezieht sich auf die Standardgröße von"
+msgstr "Prozent bezieht sich auf die Standardgröße von"
+
+#. crm.scripts.pruefe_domain
+msgctxt "crm.scripts.pruefe_domain"
+msgid "Prüfe Domain …"
+msgstr "Prüfe Domain …"
+
+#. crm.scripts.pruefe_platz
+msgctxt "crm.scripts.pruefe_platz"
+msgid "Prüfe Platz …"
+msgstr "Prüfe Platz …"
+
+#. crm.scripts.pruefziffer_ungewoehnlich_bitte_nummer_pruefen_maske_gesetzt
+msgctxt "crm.scripts.pruefziffer_ungewoehnlich_bitte_nummer_pruefen_maske_gesetzt"
+msgid "Prüfziffer ungewöhnlich — bitte Nummer prüfen, Maske gesetzt"
+msgstr "Prüfziffer ungewöhnlich — bitte Nummer prüfen, Maske gesetzt"
+
+#. crm.scripts.punkt
+msgctxt "crm.scripts.punkt"
+msgid "Punkt"
+msgstr "Punkt"
+
+#. crm.scripts.qr_bibliothek_nicht_geladen
+msgctxt "crm.scripts.qr_bibliothek_nicht_geladen"
+msgid "QR-Bibliothek nicht geladen."
+msgstr "QR-Bibliothek nicht geladen."
+
+#. crm.scripts.qr_code_druck
+msgctxt "crm.scripts.qr_code_druck"
+msgid "QR-Code Druck"
+msgstr "QR-Code Druck"
+
+#. crm.scripts.qr_code_konnte_nicht_erzeugt_werden
+msgctxt "crm.scripts.qr_code_konnte_nicht_erzeugt_werden"
+msgid "QR-Code konnte nicht erzeugt werden."
+msgstr "QR-Code konnte nicht erzeugt werden."
+
+#. crm.scripts.qr_nicht_darstellbar
+msgctxt "crm.scripts.qr_nicht_darstellbar"
+msgid "QR nicht darstellbar"
+msgstr "QR nicht darstellbar"
+
+#. crm.scripts.qr_wird_vorbereitet
+msgctxt "crm.scripts.qr_wird_vorbereitet"
+msgid "QR wird vorbereitet …"
+msgstr "QR wird vorbereitet …"
+
+#. crm.scripts.quadrat
+msgctxt "crm.scripts.quadrat"
+msgid "Quadrat"
+msgstr "Quadrat"
+
+#. crm.scripts.radius_alle_shorthand
+msgctxt "crm.scripts.radius_alle_shorthand"
+msgid "Radius alle / Shorthand"
+msgstr "Radius alle / Shorthand"
+
+#. crm.scripts.radius_je_ecke_ueberschreibt_radius_alle_wenn_gesetzt
+msgctxt "crm.scripts.radius_je_ecke_ueberschreibt_radius_alle_wenn_gesetzt"
+msgid "Radius je Ecke (überschreibt „Radius alle“, wenn gesetzt)"
+msgstr "Radius je Ecke (überschreibt „Radius alle“, wenn gesetzt)"
+
+#. crm.scripts.radius_oben_links
+msgctxt "crm.scripts.radius_oben_links"
+msgid "Radius oben links"
+msgstr "Radius oben links"
+
+#. crm.scripts.radius_oben_rechts
+msgctxt "crm.scripts.radius_oben_rechts"
+msgid "Radius oben rechts"
+msgstr "Radius oben rechts"
+
+#. crm.scripts.radius_unten_links
+msgctxt "crm.scripts.radius_unten_links"
+msgid "Radius unten links"
+msgstr "Radius unten links"
+
+#. crm.scripts.radius_unten_rechts
+msgctxt "crm.scripts.radius_unten_rechts"
+msgid "Radius unten rechts"
+msgstr "Radius unten rechts"
+
+#. crm.scripts.rahmen
+msgctxt "crm.scripts.rahmen"
+msgid "Rahmen"
+msgstr "Rahmen"
+
+#. crm.scripts.rahmenfarbe
+msgctxt "crm.scripts.rahmenfarbe"
+msgid "Rahmenfarbe"
+msgstr "Rahmenfarbe"
+
+#. crm.scripts.raute
+msgctxt "crm.scripts.raute"
+msgid "Raute ◆"
+msgstr "Raute ◆"
+
+#. crm.scripts.rechen_captcha
+msgctxt "crm.scripts.rechen_captcha"
+msgid "Rechen-Captcha"
+msgstr "Rechen-Captcha"
+
+#. crm.scripts.rechnungsabgrenzung
+msgctxt "crm.scripts.rechnungsabgrenzung"
+msgid "Rechnungsabgrenzung"
+msgstr "Rechnungsabgrenzung"
+
+#. crm.scripts.rechnungsabgrenzung_arap
+msgctxt "crm.scripts.rechnungsabgrenzung_arap"
+msgid "Rechnungsabgrenzung (ARAP)"
+msgstr "Rechnungsabgrenzung (ARAP)"
+
+#. crm.scripts.rechnungsdatum
+msgctxt "crm.scripts.rechnungsdatum"
+msgid "Rechnungsdatum"
+msgstr "Rechnungsdatum"
+
+#. crm.scripts.rechnungsnummer
+msgctxt "crm.scripts.rechnungsnummer"
+msgid "Rechnungsnummer *"
+msgstr "Rechnungsnummer *"
+
+#. crm.scripts.rechnungsnummer_2
+msgctxt "crm.scripts.rechnungsnummer_2"
+msgid "Rechnungsnummer"
+msgstr "Rechnungsnummer"
+
+#. crm.scripts.rechts
+msgctxt "crm.scripts.rechts"
+msgid "Rechts"
+msgstr "Rechts"
+
+#. crm.scripts.rechts_2
+msgctxt "crm.scripts.rechts_2"
+msgid "rechts"
+msgstr "rechts"
+
+#. crm.scripts.regal
+msgctxt "crm.scripts.regal"
+msgid "Regal"
+msgstr "Regal"
+
+#. crm.scripts.reisen
+msgctxt "crm.scripts.reisen"
+msgid "Reisen"
+msgstr "Reisen"
+
+#. crm.scripts.reservierung_modus
+msgctxt "crm.scripts.reservierung_modus"
+msgid "Reservierung / Modus"
+msgstr "Reservierung / Modus"
+
+#. crm.scripts.rest
+msgctxt "crm.scripts.rest"
+msgid "Rest "
+msgstr "Rest "
+
+#. crm.scripts.routing_leer
+msgctxt "crm.scripts.routing_leer"
+msgid "Routing leer"
+msgstr "Routing leer"
+
+#. crm.scripts.saetze
+msgctxt "crm.scripts.saetze"
+msgid "· Sätze:"
+msgstr "· Sätze:"
+
+#. crm.scripts.scan_abgeschlossen
+msgctxt "crm.scripts.scan_abgeschlossen"
+msgid "Scan abgeschlossen."
+msgstr "Scan abgeschlossen."
+
+#. crm.scripts.scan_fehlgeschlagen
+msgctxt "crm.scripts.scan_fehlgeschlagen"
+msgid "Scan fehlgeschlagen."
+msgstr "Scan fehlgeschlagen."
+
+#. crm.scripts.scan_nicht_zuordenbar
+msgctxt "crm.scripts.scan_nicht_zuordenbar"
+msgid "Scan nicht zuordenbar."
+msgstr "Scan nicht zuordenbar."
+
+#. crm.scripts.scan_pdf_ocr
+msgctxt "crm.scripts.scan_pdf_ocr"
+msgid "Scan-PDF (OCR)"
+msgstr "Scan-PDF (OCR)"
+
+#. crm.scripts.scan_pdf_ocr_seite
+msgctxt "crm.scripts.scan_pdf_ocr_seite"
+msgid "Scan-PDF OCR: Seite {page} von {total}"
+msgstr "Scan-PDF OCR: Seite {page} von {total}"
+
+#. crm.scripts.scan_pdf_seiten
+msgctxt "crm.scripts.scan_pdf_seiten"
+msgid "Scan-PDF (OCR, {used}/{total} Seiten)"
+msgstr "Scan-PDF (OCR, {used}/{total} Seiten)"
+
+#. crm.scripts.scan_pdf_seiten_genutzt
+msgctxt "crm.scripts.scan_pdf_seiten_genutzt"
+msgid "Scan-PDF (OCR, {used} Seiten)"
+msgstr "Scan-PDF (OCR, {used} Seiten)"
+
+#. crm.scripts.schliessen
+msgctxt "crm.scripts.schliessen"
+msgid "Schließen"
+msgstr "Schließen"
+
+#. crm.scripts.schritt_n
+msgctxt "crm.scripts.schritt_n"
+msgid "Schritt {n}"
+msgstr "Schritt {n}"
+
+#. crm.scripts.seite_prefix
+msgctxt "crm.scripts.seite_prefix"
+msgid "Seite "
+msgstr "Seite "
+
+#. crm.scripts.seitenhintergrund
+msgctxt "crm.scripts.seitenhintergrund"
+msgid "Seitenhintergrund"
+msgstr "Seitenhintergrund"
+
+#. crm.scripts.seitentitel
+msgctxt "crm.scripts.seitentitel"
+msgid "— Seitentitel"
+msgstr "— Seitentitel"
+
+#. crm.scripts.serie
+msgctxt "crm.scripts.serie"
+msgid "Serie"
+msgstr "Serie"
+
+#. crm.scripts.serverfehler_beim_speichern_http
+msgctxt "crm.scripts.serverfehler_beim_speichern_http"
+msgid "Serverfehler beim Speichern (HTTP"
+msgstr "Serverfehler beim Speichern (HTTP"
+
+#. crm.scripts.sichtbar
+msgctxt "crm.scripts.sichtbar"
+msgid "sichtbar"
+msgstr "sichtbar"
+
+#. crm.scripts.sichtbarkeit
+msgctxt "crm.scripts.sichtbarkeit"
+msgid "Sichtbarkeit"
+msgstr "Sichtbarkeit"
+
+#. crm.scripts.sitzung_abgelaufen_bitte_seite_neu_laden
+msgctxt "crm.scripts.sitzung_abgelaufen_bitte_seite_neu_laden"
+msgid "Sitzung abgelaufen. Bitte Seite neu laden."
+msgstr "Sitzung abgelaufen. Bitte Seite neu laden."
+
+#. crm.scripts.sitzung_konnte_nicht_gestartet_werden
+msgctxt "crm.scripts.sitzung_konnte_nicht_gestartet_werden"
+msgid "Sitzung konnte nicht gestartet werden."
+msgstr "Sitzung konnte nicht gestartet werden."
+
+#. crm.scripts.slots_konnten_nicht_geladen_werden
+msgctxt "crm.scripts.slots_konnten_nicht_geladen_werden"
+msgid "Slots konnten nicht geladen werden."
+msgstr "Slots konnten nicht geladen werden."
+
+#. crm.scripts.smileys
+msgctxt "crm.scripts.smileys"
+msgid "Smileys"
+msgstr "Smileys"
+
+#. crm.scripts.sonderzeichen
+msgctxt "crm.scripts.sonderzeichen"
+msgid "Sonderzeichen"
+msgstr "Sonderzeichen"
+
+#. crm.scripts.spalte
+msgctxt "crm.scripts.spalte"
+msgid "Spalte"
+msgstr "Spalte"
+
+#. crm.scripts.spalte_ausgewaehlt
+msgctxt "crm.scripts.spalte_ausgewaehlt"
+msgid "Spalte ausgewählt ("
+msgstr "Spalte ausgewählt ("
+
+#. crm.scripts.spalte_ausgewaehlt_count_block_plus_nutzen_oder_links_ei
+msgctxt "crm.scripts.spalte_ausgewaehlt_count_block_plus_nutzen_oder_links_ei"
+msgid "Spalte ausgewählt ({count} Block). Plus nutzen oder links einen Block wählen."
+msgstr "Spalte ausgewählt ({count} Block). Plus nutzen oder links einen Block wählen."
+
+#. crm.scripts.spalte_ausgewaehlt_count_bloecke_plus_nutzen_oder_links
+msgctxt "crm.scripts.spalte_ausgewaehlt_count_bloecke_plus_nutzen_oder_links"
+msgid "Spalte ausgewählt ({count} Blöcke). Plus nutzen oder links einen Block wählen."
+msgstr "Spalte ausgewählt ({count} Blöcke). Plus nutzen oder links einen Block wählen."
+
+#. crm.scripts.spalte_entfernen
+msgctxt "crm.scripts.spalte_entfernen"
+msgid "Spalte entfernen"
+msgstr "Spalte entfernen"
+
+#. crm.scripts.spalte_entfernen_eins
+msgctxt "crm.scripts.spalte_entfernen_eins"
+msgid "Spalte mit {count} Block wirklich entfernen?"
+msgstr "Spalte mit {count} Block wirklich entfernen?"
+
+#. crm.scripts.spalte_entfernen_entfernt_auch_die_zeile
+msgctxt "crm.scripts.spalte_entfernen_entfernt_auch_die_zeile"
+msgid "Spalte entfernen (entfernt auch die Zeile)"
+msgstr "Spalte entfernen (entfernt auch die Zeile)"
+
+#. crm.scripts.spalte_entfernen_mehr
+msgctxt "crm.scripts.spalte_entfernen_mehr"
+msgid "Spalte mit {count} Blöcken wirklich entfernen?"
+msgstr "Spalte mit {count} Blöcken wirklich entfernen?"
+
+#. crm.scripts.spalte_markiert_block_links_waehlen_oder_plus_in_der_mitte
+msgctxt "crm.scripts.spalte_markiert_block_links_waehlen_oder_plus_in_der_mitte"
+msgid "Spalte markiert: Block links wählen oder Plus in der Mitte."
+msgstr "Spalte markiert: Block links wählen oder Plus in der Mitte."
+
+#. crm.scripts.spalte_mit
+msgctxt "crm.scripts.spalte_mit"
+msgid "Spalte mit"
+msgstr "Spalte mit"
+
+#. crm.scripts.spalte_oder_block_in_der_vorschau_anklicken_dann_block_waehl
+msgctxt "crm.scripts.spalte_oder_block_in_der_vorschau_anklicken_dann_block_waehl"
+msgid "Spalte oder Block in der Vorschau anklicken, dann Block wählen — oder Plus-Zeichen nutzen."
+msgstr "Spalte oder Block in der Vorschau anklicken, dann Block wählen — oder Plus-Zeichen nutzen."
+
+#. crm.scripts.spam_honeypot
+msgctxt "crm.scripts.spam_honeypot"
+msgid "Spam-Honeypot"
+msgstr "Spam-Honeypot"
+
+#. crm.scripts.speichere_datei
+msgctxt "crm.scripts.speichere_datei"
+msgid "Speichere {name} ({i}/{n}) …"
+msgstr "Speichere {name} ({i}/{n}) …"
+
+#. crm.scripts.speichern
+msgctxt "crm.scripts.speichern"
+msgid "Speichern"
+msgstr "Speichern"
+
+#. crm.scripts.speichern_2
+msgctxt "crm.scripts.speichern_2"
+msgid "Speichern …"
+msgstr "Speichern …"
+
+#. crm.scripts.speichern_fehlgeschlagen
+msgctxt "crm.scripts.speichern_fehlgeschlagen"
+msgid "Speichern fehlgeschlagen."
+msgstr "Speichern fehlgeschlagen."
+
+#. crm.scripts.staerke
+msgctxt "crm.scripts.staerke"
+msgid "Stärke"
+msgstr "Stärke"
+
+#. crm.scripts.staerke_alle
+msgctxt "crm.scripts.staerke_alle"
+msgid "Stärke alle"
+msgstr "Stärke alle"
+
+#. crm.scripts.stammdaten_aus_der_belegerfassung_wurden_uebernommen_liefera
+msgctxt "crm.scripts.stammdaten_aus_der_belegerfassung_wurden_uebernommen_liefera"
+msgid "Stammdaten aus der Belegerfassung wurden übernommen (Lieferantennummer-Vorschau, Kundennummer beim Lieferanten, Bankverbindung). Bitte prüfen und Kontakt speichern — danach kehren Sie automatisch zum Beleg zurück."
+msgstr "Stammdaten aus der Belegerfassung wurden übernommen (Lieferantennummer-Vorschau, Kundennummer beim Lieferanten, Bankverbindung). Bitte prüfen und Kontakt speichern — danach kehren Sie automatisch zum Beleg zurück."
+
+#. crm.scripts.standard
+msgctxt "crm.scripts.standard"
+msgid "— Standard —"
+msgstr "— Standard —"
+
+#. crm.scripts.standard_2
+msgctxt "crm.scripts.standard_2"
+msgid "Standard"
+msgstr "Standard"
+
+#. crm.scripts.standard_aktive_artikel_leistungen_optionen_koennen_uebersch
+msgctxt "crm.scripts.standard_aktive_artikel_leistungen_optionen_koennen_uebersch"
+msgid "Standard: aktive Artikel/Leistungen. Optionen können überschrieben werden."
+msgstr "Standard: aktive Artikel/Leistungen. Optionen können überschrieben werden."
+
+#. crm.scripts.standard_fuer_diese_ebene
+msgctxt "crm.scripts.standard_fuer_diese_ebene"
+msgid "Standard (für diese Ebene)"
+msgstr "Standard (für diese Ebene)"
+
+#. crm.scripts.standard_fuer_verkauf
+msgctxt "crm.scripts.standard_fuer_verkauf"
+msgid "Standard für Verkauf"
+msgstr "Standard für Verkauf"
+
+#. crm.scripts.standorte
+msgctxt "crm.scripts.standorte"
+msgid "Standorte"
+msgstr "Standorte"
+
+#. crm.scripts.status
+msgctxt "crm.scripts.status"
+msgid "Status"
+msgstr "Status"
+
+#. crm.scripts.stellplaetze
+msgctxt "crm.scripts.stellplaetze"
+msgid "Stellplätze"
+msgstr "Stellplätze"
+
+#. crm.scripts.stern
+msgctxt "crm.scripts.stern"
+msgid "Stern ★"
+msgstr "Stern ★"
+
+#. crm.scripts.steuer_nr
+msgctxt "crm.scripts.steuer_nr"
+msgid "Steuer-Nr."
+msgstr "Steuer-Nr."
+
+#. crm.scripts.steuer_nr_2
+msgctxt "crm.scripts.steuer_nr_2"
+msgid "Steuer-Nr.: "
+msgstr "Steuer-Nr.: "
+
+#. crm.scripts.stil
+msgctxt "crm.scripts.stil"
+msgid "Stil"
+msgstr "Stil"
+
+#. crm.scripts.stil_alle
+msgctxt "crm.scripts.stil_alle"
+msgid "Stil alle"
+msgstr "Stil alle"
+
+#. crm.scripts.strasse
+msgctxt "crm.scripts.strasse"
+msgid "Straße"
+msgstr "Straße"
+
+#. crm.scripts.strasse_2
+msgctxt "crm.scripts.strasse_2"
+msgid "Straße:"
+msgstr "Straße:"
+
+#. crm.scripts.strichcode_nicht_gefunden
+msgctxt "crm.scripts.strichcode_nicht_gefunden"
+msgid "Strichcode nicht gefunden."
+msgstr "Strichcode nicht gefunden."
+
+#. crm.scripts.stufe_uebersprungen_nach_h
+msgctxt "crm.scripts.stufe_uebersprungen_nach_h"
+msgid "Stufe übersprungen (nach H"
+msgstr "Stufe übersprungen (nach H"
+
+#. crm.scripts.stufe_uebersprungen_nach_h_prev_kommt_meist_h_next
+msgctxt "crm.scripts.stufe_uebersprungen_nach_h_prev_kommt_meist_h_next"
+msgid "Stufe übersprungen (nach H{prev} kommt meist H{next})."
+msgstr "Stufe übersprungen (nach H{prev} kommt meist H{next})."
+
+#. crm.scripts.suche
+msgctxt "crm.scripts.suche"
+msgid "Suche …"
+msgstr "Suche …"
+
+#. crm.scripts.suche_fehlgeschlagen
+msgctxt "crm.scripts.suche_fehlgeschlagen"
+msgid "Suche fehlgeschlagen."
+msgstr "Suche fehlgeschlagen."
+
+#. crm.scripts.suche_laeuft
+msgctxt "crm.scripts.suche_laeuft"
+msgid "Suche läuft …"
+msgstr "Suche läuft …"
+
+#. crm.scripts.suchen
+msgctxt "crm.scripts.suchen"
+msgid "Suchen …"
+msgstr "Suchen …"
+
+#. crm.scripts.suchen_2
+msgctxt "crm.scripts.suchen_2"
+msgid "Suchen"
+msgstr "Suchen"
+
+#. crm.scripts.summe
+msgctxt "crm.scripts.summe"
+msgid "Summe "
+msgstr "Summe "
+
+#. crm.scripts.summe_anteile
+msgctxt "crm.scripts.summe_anteile"
+msgid "Summe Anteile:"
+msgstr "Summe Anteile:"
+
+#. crm.scripts.summe_der_rechnungsbetraege_netto_wie_auf_der_lieferantenrec
+msgctxt "crm.scripts.summe_der_rechnungsbetraege_netto_wie_auf_der_lieferantenrec"
+msgid "Summe der Rechnungsbeträge (netto, wie auf der Lieferantenrechnung)."
+msgstr "Summe der Rechnungsbeträge (netto, wie auf der Lieferantenrechnung)."
+
+#. crm.scripts.summenpruefung
+msgctxt "crm.scripts.summenpruefung"
+msgid "Summenprüfung"
+msgstr "Summenprüfung"
+
+#. crm.scripts.sv_nummer_fehlt_noch_mitarbeiter_beim_arbeitgeber_anmelden_s
+msgctxt "crm.scripts.sv_nummer_fehlt_noch_mitarbeiter_beim_arbeitgeber_anmelden_s"
+msgid "SV-Nummer fehlt noch — Mitarbeiter beim Arbeitgeber anmelden (siehe Schritte)."
+msgstr "SV-Nummer fehlt noch — Mitarbeiter beim Arbeitgeber anmelden (siehe Schritte)."
+
+#. crm.scripts.svg_heruntergeladen
+msgctxt "crm.scripts.svg_heruntergeladen"
+msgid "SVG heruntergeladen."
+msgstr "SVG heruntergeladen."
+
+#. crm.scripts.svg_konnte_nicht_geladen_werden
+msgctxt "crm.scripts.svg_konnte_nicht_geladen_werden"
+msgid "SVG konnte nicht geladen werden."
+msgstr "SVG konnte nicht geladen werden."
+
+#. crm.scripts.svg_konnte_nicht_gerendert_werden
+msgctxt "crm.scripts.svg_konnte_nicht_gerendert_werden"
+msgid "SVG konnte nicht gerendert werden."
+msgstr "SVG konnte nicht gerendert werden."
+
+#. crm.scripts.symbole
+msgctxt "crm.scripts.symbole"
+msgid "Symbole"
+msgstr "Symbole"
+
+#. crm.scripts.systemblock_zeigt_aktive_artikel_und_leistungen_live_aus_dem
+msgctxt "crm.scripts.systemblock_zeigt_aktive_artikel_und_leistungen_live_aus_dem"
+msgid "Systemblock: zeigt aktive Artikel und Leistungen live aus dem Katalog."
+msgstr "Systemblock: zeigt aktive Artikel und Leistungen live aus dem Katalog."
+
+#. crm.scripts.systemblock_zeigt_das_oeffentliche_buchungsformular_auf_term
+msgctxt "crm.scripts.systemblock_zeigt_das_oeffentliche_buchungsformular_auf_term"
+msgid "Systemblock: zeigt das öffentliche Buchungsformular. Auf Terminkalender-Seiten bitte nicht entfernen."
+msgstr "Systemblock: zeigt das öffentliche Buchungsformular. Auf Terminkalender-Seiten bitte nicht entfernen."
+
+#. crm.scripts.tablet_1024_px_und_breiter
+msgctxt "crm.scripts.tablet_1024_px_und_breiter"
+msgid "Tablet · 1024 px und breiter"
+msgstr "Tablet · 1024 px und breiter"
+
+#. crm.scripts.tablet_768_px_breit
+msgctxt "crm.scripts.tablet_768_px_breit"
+msgid "Tablet · 768 px breit"
+msgstr "Tablet · 768 px breit"
+
+#. crm.scripts.tablet_ca_800_820_px_breit
+msgctxt "crm.scripts.tablet_ca_800_820_px_breit"
+msgid "Tablet · ca. 800–820 px breit"
+msgstr "Tablet · ca. 800–820 px breit"
+
+#. crm.scripts.tablet_ca_834_912_px_breit
+msgctxt "crm.scripts.tablet_ca_834_912_px_breit"
+msgid "Tablet · ca. 834–912 px breit"
+msgstr "Tablet · ca. 834–912 px breit"
+
+#. crm.scripts.teilen_beendet
+msgctxt "crm.scripts.teilen_beendet"
+msgid "Teilen beendet."
+msgstr "Teilen beendet."
+
+#. crm.scripts.telefon
+msgctxt "crm.scripts.telefon"
+msgid "Telefon"
+msgstr "Telefon"
+
+#. crm.scripts.telefon_2
+msgctxt "crm.scripts.telefon_2"
+msgid "Telefon:"
+msgstr "Telefon:"
+
+#. crm.scripts.telefonnummer_wirkt_zu_kurz
+msgctxt "crm.scripts.telefonnummer_wirkt_zu_kurz"
+msgid "Telefonnummer wirkt zu kurz."
+msgstr "Telefonnummer wirkt zu kurz."
+
+#. crm.scripts.tesseract_konnte_nicht_geladen_werden
+msgctxt "crm.scripts.tesseract_konnte_nicht_geladen_werden"
+msgid "Tesseract konnte nicht geladen werden"
+msgstr "Tesseract konnte nicht geladen werden"
+
+#. crm.scripts.tesseract_nicht_geladen
+msgctxt "crm.scripts.tesseract_nicht_geladen"
+msgid "Tesseract nicht geladen"
+msgstr "Tesseract nicht geladen"
+
+#. crm.scripts.text
+msgctxt "crm.scripts.text"
+msgid "Text"
+msgstr "Text"
+
+#. crm.scripts.text_geordnet_durch_assistenz_bitte_pruefen
+msgctxt "crm.scripts.text_geordnet_durch_assistenz_bitte_pruefen"
+msgid "— Text geordnet durch Assistenz, bitte prüfen."
+msgstr "— Text geordnet durch Assistenz, bitte prüfen."
+
+#. crm.scripts.text_schreiben_absaetze_mit_enter_formatierung_und_medien_ue
+msgctxt "crm.scripts.text_schreiben_absaetze_mit_enter_formatierung_und_medien_ue"
+msgid "Text schreiben … Absätze mit Enter. Formatierung und Medien über die Leiste."
+msgstr "Text schreiben … Absätze mit Enter. Formatierung und Medien über die Leiste."
+
+#. crm.scripts.textausrichtung
+msgctxt "crm.scripts.textausrichtung"
+msgid "Textausrichtung"
+msgstr "Textausrichtung"
+
+#. crm.scripts.textfarbe
+msgctxt "crm.scripts.textfarbe"
+msgid "Textfarbe"
+msgstr "Textfarbe"
+
+#. crm.scripts.textfarbe_hex_rgba
+msgctxt "crm.scripts.textfarbe_hex_rgba"
+msgid "Textfarbe (Hex / RGBA)"
+msgstr "Textfarbe (Hex / RGBA)"
+
+#. crm.scripts.textfeld
+msgctxt "crm.scripts.textfeld"
+msgid "Textfeld"
+msgstr "Textfeld"
+
+#. crm.scripts.textgroesse
+msgctxt "crm.scripts.textgroesse"
+msgid "Textgröße"
+msgstr "Textgröße"
+
+#. crm.scripts.textverzierung
+msgctxt "crm.scripts.textverzierung"
+msgid "Textverzierung"
+msgstr "Textverzierung"
+
+#. crm.scripts.tiere
+msgctxt "crm.scripts.tiere"
+msgid "Tiere"
+msgstr "Tiere"
+
+#. crm.scripts.tipp_mit_dem_handy_scannen_und_lesbarkeit_pruefen
+msgctxt "crm.scripts.tipp_mit_dem_handy_scannen_und_lesbarkeit_pruefen"
+msgid "Tipp: Mit dem Handy scannen und Lesbarkeit prüfen."
+msgstr "Tipp: Mit dem Handy scannen und Lesbarkeit prüfen."
+
+#. crm.scripts.trennlinie
+msgctxt "crm.scripts.trennlinie"
+msgid "Trennlinie"
+msgstr "Trennlinie"
+
+#. crm.scripts.uebergeordnete_einheit
+msgctxt "crm.scripts.uebergeordnete_einheit"
+msgid "Übergeordnete Einheit"
+msgstr "Übergeordnete Einheit"
+
+#. crm.scripts.uebernehmen
+msgctxt "crm.scripts.uebernehmen"
+msgid "Übernehmen"
+msgstr "Übernehmen"
+
+#. crm.scripts.uebernommen
+msgctxt "crm.scripts.uebernommen"
+msgid "Übernommen:"
+msgstr "Übernommen:"
+
+#. crm.scripts.ueberschrift
+msgctxt "crm.scripts.ueberschrift"
+msgid "Überschrift"
+msgstr "Überschrift"
+
+#. crm.scripts.ueberschriften_ebene
+msgctxt "crm.scripts.ueberschriften_ebene"
+msgid "Überschriften-Ebene"
+msgstr "Überschriften-Ebene"
+
+#. crm.scripts.uebersprungen
+msgctxt "crm.scripts.uebersprungen"
+msgid "Übersprungen:"
+msgstr "Übersprungen:"
+
+#. crm.scripts.ueberstrichen
+msgctxt "crm.scripts.ueberstrichen"
+msgid "überstrichen"
+msgstr "überstrichen"
+
+#. crm.scripts.ueberweisung
+msgctxt "crm.scripts.ueberweisung"
+msgid "Überweisung"
+msgstr "Überweisung"
+
+#. crm.scripts.unbekannter_fehler
+msgctxt "crm.scripts.unbekannter_fehler"
+msgid "Unbekannter Fehler"
+msgstr "Unbekannter Fehler"
+
+#. crm.scripts.unbekanntes_kartennetz
+msgctxt "crm.scripts.unbekanntes_kartennetz"
+msgid "Unbekanntes Kartennetz"
+msgstr "Unbekanntes Kartennetz"
+
+#. crm.scripts.unerwartete_antwort_vom_server_kein_json
+msgctxt "crm.scripts.unerwartete_antwort_vom_server_kein_json"
+msgid "Unerwartete Antwort vom Server (kein JSON)."
+msgstr "Unerwartete Antwort vom Server (kein JSON)."
+
+#. crm.scripts.ungueltige_server_antwort
+msgctxt "crm.scripts.ungueltige_server_antwort"
+msgid "Ungültige Server-Antwort."
+msgstr "Ungültige Server-Antwort."
+
+#. crm.scripts.unten
+msgctxt "crm.scripts.unten"
+msgid "Unten"
+msgstr "Unten"
+
+#. crm.scripts.unter_mindestbestand
+msgctxt "crm.scripts.unter_mindestbestand"
+msgid "— unter Mindestbestand"
+msgstr "— unter Mindestbestand"
+
+#. crm.scripts.unterbestand
+msgctxt "crm.scripts.unterbestand"
+msgid "— Unterbestand"
+msgstr "— Unterbestand"
+
+#. crm.scripts.unterstrichen
+msgctxt "crm.scripts.unterstrichen"
+msgid "unterstrichen"
+msgstr "unterstrichen"
+
+#. crm.scripts.verbaende
+msgctxt "crm.scripts.verbaende"
+msgid "Verbände"
+msgstr "Verbände"
+
+#. crm.scripts.verbindung
+msgctxt "crm.scripts.verbindung"
+msgid "Verbindung: "
+msgstr "Verbindung: "
+
+#. crm.scripts.verbindung_zum_mailserver_wird_aufgebaut
+msgctxt "crm.scripts.verbindung_zum_mailserver_wird_aufgebaut"
+msgid "Verbindung zum Mailserver wird aufgebaut …"
+msgstr "Verbindung zum Mailserver wird aufgebaut …"
+
+#. crm.scripts.verf
+msgctxt "crm.scripts.verf"
+msgid "Verf. "
+msgstr "Verf. "
+
+#. crm.scripts.verfuegbar
+msgctxt "crm.scripts.verfuegbar"
+msgid "Verfügbar:"
+msgstr "Verfügbar:"
+
+#. crm.scripts.vergeben_vorschau
+msgctxt "crm.scripts.vergeben_vorschau"
+msgid "“ vergeben (Vorschau)."
+msgstr "“ vergeben (Vorschau)."
+
+#. crm.scripts.versteckt
+msgctxt "crm.scripts.versteckt"
+msgid "· versteckt"
+msgstr "· versteckt"
+
+#. crm.scripts.versteckt_2
+msgctxt "crm.scripts.versteckt_2"
+msgid "versteckt"
+msgstr "versteckt"
+
+#. crm.scripts.verteilung_neu_berechnen
+msgctxt "crm.scripts.verteilung_neu_berechnen"
+msgid "Verteilung neu berechnen"
+msgstr "Verteilung neu berechnen"
+
+#. crm.scripts.verwendungszweck
+msgctxt "crm.scripts.verwendungszweck"
+msgid "Verwendungszweck"
+msgstr "Verwendungszweck"
+
+#. crm.scripts.video
+msgctxt "crm.scripts.video"
+msgid "Video"
+msgstr "Video"
+
+#. crm.scripts.video_aus_videobibliothek_waehlen_oder_url_eintragen
+msgctxt "crm.scripts.video_aus_videobibliothek_waehlen_oder_url_eintragen"
+msgid "Video — aus Videobibliothek wählen oder URL eintragen"
+msgstr "Video — aus Videobibliothek wählen oder URL eintragen"
+
+#. crm.scripts.video_url_youtube_vimeo_oder_mp4
+msgctxt "crm.scripts.video_url_youtube_vimeo_oder_mp4"
+msgid "Video-URL (YouTube, Vimeo oder MP4)"
+msgstr "Video-URL (YouTube, Vimeo oder MP4)"
+
+#. crm.scripts.videobibliothek
+msgctxt "crm.scripts.videobibliothek"
+msgid "Videobibliothek"
+msgstr "Videobibliothek"
+
+#. crm.scripts.videobibliothek_konnte_nicht_geladen_werden
+msgctxt "crm.scripts.videobibliothek_konnte_nicht_geladen_werden"
+msgid "Videobibliothek konnte nicht geladen werden."
+msgstr "Videobibliothek konnte nicht geladen werden."
+
+#. crm.scripts.visited_besuchter_link
+msgctxt "crm.scripts.visited_besuchter_link"
+msgid "Visited (besuchter Link)"
+msgstr "Visited (besuchter Link)"
+
+#. crm.scripts.vollbild
+msgctxt "crm.scripts.vollbild"
+msgid "Vollbild"
+msgstr "Vollbild"
+
+#. crm.scripts.von_total_limit_limit
+msgctxt "crm.scripts.von_total_limit_limit"
+msgid "von {total}, Limit {limit}"
+msgstr "von {total}, Limit {limit}"
+
+#. crm.scripts.vorlage_angewendet_bitte_auf_kalender_design_speichern_klick
+msgctxt "crm.scripts.vorlage_angewendet_bitte_auf_kalender_design_speichern_klick"
+msgid "Vorlage angewendet. Bitte auf „Kalender Design speichern“ klicken, um die Änderung zu übernehmen."
+msgstr "Vorlage angewendet. Bitte auf „Kalender Design speichern“ klicken, um die Änderung zu übernehmen."
+
+#. crm.scripts.vorlage_angewendet_bitte_auf_software_design_speichern_klick
+msgctxt "crm.scripts.vorlage_angewendet_bitte_auf_software_design_speichern_klick"
+msgid "Vorlage angewendet. Bitte auf „Software Design speichern“ klicken, um die Änderung zu übernehmen."
+msgstr "Vorlage angewendet. Bitte auf „Software Design speichern“ klicken, um die Änderung zu übernehmen."
+
+#. crm.scripts.vorlage_uebernehmen
+msgctxt "crm.scripts.vorlage_uebernehmen"
+msgid "Vorlage übernehmen …"
+msgstr "Vorlage übernehmen …"
+
+#. crm.scripts.vorschau
+msgctxt "crm.scripts.vorschau"
+msgid "Vorschau: —"
+msgstr "Vorschau: —"
+
+#. crm.scripts.vorschau_2
+msgctxt "crm.scripts.vorschau_2"
+msgid "Vorschau: "
+msgstr "Vorschau: "
+
+#. crm.scripts.vorschau_fehlgeschlagen
+msgctxt "crm.scripts.vorschau_fehlgeschlagen"
+msgid "Vorschau fehlgeschlagen."
+msgstr "Vorschau fehlgeschlagen."
+
+#. crm.scripts.vorschau_in_neuem_tab
+msgctxt "crm.scripts.vorschau_in_neuem_tab"
+msgid "Vorschau in neuem Tab"
+msgstr "Vorschau in neuem Tab"
+
+#. crm.scripts.vorschlaege
+msgctxt "crm.scripts.vorschlaege"
+msgid "Vorschläge:"
+msgstr "Vorschläge:"
+
+#. crm.scripts.vorschlaege_aus_crm_benutzern_oder_eigene_adresse_tippen
+msgctxt "crm.scripts.vorschlaege_aus_crm_benutzern_oder_eigene_adresse_tippen"
+msgid "Vorschläge aus CRM-Benutzern — oder eigene Adresse tippen."
+msgstr "Vorschläge aus CRM-Benutzern — oder eigene Adresse tippen."
+
+#. crm.scripts.vorschlag
+msgctxt "crm.scripts.vorschlag"
+msgid "Vorschlag"
+msgstr "Vorschlag"
+
+#. crm.scripts.vorschlag_2
+msgctxt "crm.scripts.vorschlag_2"
+msgid "Vorschlag: "
+msgstr "Vorschlag: "
+
+#. crm.scripts.vorschlag_konnte_nicht_geladen_werden
+msgctxt "crm.scripts.vorschlag_konnte_nicht_geladen_werden"
+msgid "Vorschlag konnte nicht geladen werden."
+msgstr "Vorschlag konnte nicht geladen werden."
+
+#. crm.scripts.vorschlag_label
+msgctxt "crm.scripts.vorschlag_label"
+msgid "Vorschlag:"
+msgstr "Vorschlag:"
+
+#. crm.scripts.vorschlag_suchmaschinen
+msgctxt "crm.scripts.vorschlag_suchmaschinen"
+msgid "Vorschlag (Suchmaschinen):"
+msgstr "Vorschlag (Suchmaschinen):"
+
+#. crm.scripts.vr_bank_genossenschaftlich
+msgctxt "crm.scripts.vr_bank_genossenschaftlich"
+msgid "VR-Bank / genossenschaftlich"
+msgstr "VR-Bank / genossenschaftlich"
+
+#. crm.scripts.waehlen
+msgctxt "crm.scripts.waehlen"
+msgid "— wählen —"
+msgstr "— wählen —"
+
+#. crm.scripts.waehrung
+msgctxt "crm.scripts.waehrung"
+msgid "Währung"
+msgstr "Währung"
+
+#. crm.scripts.wahl_fehlgeschlagen
+msgctxt "crm.scripts.wahl_fehlgeschlagen"
+msgid "Wahl fehlgeschlagen"
+msgstr "Wahl fehlgeschlagen"
+
+#. crm.scripts.wareneingang_aus_beleg_vorschlag
+msgctxt "crm.scripts.wareneingang_aus_beleg_vorschlag"
+msgid "Wareneingang aus Beleg-Vorschlag"
+msgstr "Wareneingang aus Beleg-Vorschlag"
+
+#. crm.scripts.wareneingang_buchen
+msgctxt "crm.scripts.wareneingang_buchen"
+msgid "Wareneingang buchen"
+msgstr "Wareneingang buchen"
+
+#. crm.scripts.wareneingang_fehlgeschlagen
+msgctxt "crm.scripts.wareneingang_fehlgeschlagen"
+msgid "Wareneingang fehlgeschlagen."
+msgstr "Wareneingang fehlgeschlagen."
+
+#. crm.scripts.wareneingang_gebucht
+msgctxt "crm.scripts.wareneingang_gebucht"
+msgid "Wareneingang gebucht ({count} Position{suffix}). Bitte Bestand prüfen."
+msgstr "Wareneingang gebucht ({count} Position{suffix}). Bitte Bestand prüfen."
+
+#. crm.scripts.wareneingang_nicht_gebucht
+msgctxt "crm.scripts.wareneingang_nicht_gebucht"
+msgid "Wareneingang nicht gebucht:"
+msgstr "Wareneingang nicht gebucht:"
+
+#. crm.scripts.wareneingang_nicht_moeglich_sicherheitstoken_fehlt_bitte_sei
+msgctxt "crm.scripts.wareneingang_nicht_moeglich_sicherheitstoken_fehlt_bitte_sei"
+msgid "Wareneingang nicht möglich — Sicherheitstoken fehlt. Bitte Seite neu laden."
+msgstr "Wareneingang nicht möglich — Sicherheitstoken fehlt. Bitte Seite neu laden."
+
+#. crm.scripts.wareneingang_vorschlag_nicht_geladen
+msgctxt "crm.scripts.wareneingang_vorschlag_nicht_geladen"
+msgid "Wareneingang-Vorschlag nicht geladen."
+msgstr "Wareneingang-Vorschlag nicht geladen."
+
+#. crm.scripts.wareneingang_wird_geprueft
+msgctxt "crm.scripts.wareneingang_wird_geprueft"
+msgid "Wareneingang wird geprüft …"
+msgstr "Wareneingang wird geprüft …"
+
+#. crm.scripts.warte_auf_bildschirmfreigabe_durch_den_kunden
+msgctxt "crm.scripts.warte_auf_bildschirmfreigabe_durch_den_kunden"
+msgid "Warte auf Bildschirmfreigabe durch den Kunden…"
+msgstr "Warte auf Bildschirmfreigabe durch den Kunden…"
+
+#. crm.scripts.website
+msgctxt "crm.scripts.website"
+msgid "Website: "
+msgstr "Website: "
+
+#. crm.scripts.weee_prefix
+msgctxt "crm.scripts.weee_prefix"
+msgid "WEEE: "
+msgstr "WEEE: "
+
+#. crm.scripts.weee_registrierungsnr
+msgctxt "crm.scripts.weee_registrierungsnr"
+msgid "WEEE-Registrierungsnr."
+msgstr "WEEE-Registrierungsnr."
+
+#. crm.scripts.weitere_geraete
+msgctxt "crm.scripts.weitere_geraete"
+msgid "Weitere Geräte …"
+msgstr "Weitere Geräte …"
+
+#. crm.scripts.weitere_kontakte
+msgctxt "crm.scripts.weitere_kontakte"
+msgid "Weitere Kontakte"
+msgstr "Weitere Kontakte"
+
+#. crm.scripts.weitere_treffer
+msgctxt "crm.scripts.weitere_treffer"
+msgid "Weitere Treffer:"
+msgstr "Weitere Treffer:"
+
+#. crm.scripts.wert
+msgctxt "crm.scripts.wert"
+msgid "Wert"
+msgstr "Wert"
+
+#. crm.scripts.wiederholen
+msgctxt "crm.scripts.wiederholen"
+msgid "Wiederholen"
+msgstr "Wiederholen"
+
+#. crm.scripts.wird_angelegt
+msgctxt "crm.scripts.wird_angelegt"
+msgid "Wird angelegt …"
+msgstr "Wird angelegt …"
+
+#. crm.scripts.wird_aus_den_buchungszeilen_berechnet
+msgctxt "crm.scripts.wird_aus_den_buchungszeilen_berechnet"
+msgid "Wird aus den Buchungszeilen berechnet."
+msgstr "Wird aus den Buchungszeilen berechnet."
+
+#. crm.scripts.wird_aus_der_beschaeftigungsart_lohn_vorgeschlagen_wenn_leer
+msgctxt "crm.scripts.wird_aus_der_beschaeftigungsart_lohn_vorgeschlagen_wenn_leer"
+msgid "Wird aus der Beschäftigungsart (Lohn) vorgeschlagen, wenn leer oder Standardwert."
+msgstr "Wird aus der Beschäftigungsart (Lohn) vorgeschlagen, wenn leer oder Standardwert."
+
+#. crm.scripts.wird_beim_speichern_automatisch_aus_dem_nummernkreis
+msgctxt "crm.scripts.wird_beim_speichern_automatisch_aus_dem_nummernkreis"
+msgid "Wird beim Speichern automatisch aus dem Nummernkreis „"
+msgstr "Wird beim Speichern automatisch aus dem Nummernkreis „"
+
+#. crm.scripts.wird_gebucht
+msgctxt "crm.scripts.wird_gebucht"
+msgid "Wird gebucht …"
+msgstr "Wird gebucht …"
+
+#. crm.scripts.wird_gespeichert
+msgctxt "crm.scripts.wird_gespeichert"
+msgid "Wird gespeichert …"
+msgstr "Wird gespeichert …"
+
+#. crm.scripts.wird_hochgeladen
+msgctxt "crm.scripts.wird_hochgeladen"
+msgid "Wird hochgeladen …"
+msgstr "Wird hochgeladen …"
+
+#. crm.scripts.wirklich_entfernen
+msgctxt "crm.scripts.wirklich_entfernen"
+msgid "wirklich entfernen?"
+msgstr "wirklich entfernen?"
+
+#. crm.scripts.wirkt_auf_buttons_und_links_im_block_nicht_auf_den_ganzen_wr
+msgctxt "crm.scripts.wirkt_auf_buttons_und_links_im_block_nicht_auf_den_ganzen_wr"
+msgid "Wirkt auf Buttons und Links im Block (nicht auf den ganzen Wrapper)."
+msgstr "Wirkt auf Buttons und Links im Block (nicht auf den ganzen Wrapper)."
+
+#. crm.scripts.woerter
+msgctxt "crm.scripts.woerter"
+msgid "Wörter:"
+msgstr "Wörter:"
+
+#. crm.scripts.woerter_satz
+msgctxt "crm.scripts.woerter_satz"
+msgid "· Ø Wörter/Satz:"
+msgstr "· Ø Wörter/Satz:"
+
+#. crm.scripts.x_geschwindigkeit_erlaubt
+msgctxt "crm.scripts.x_geschwindigkeit_erlaubt"
+msgid "× Geschwindigkeit erlaubt."
+msgstr "× Geschwindigkeit erlaubt."
+
+#. crm.scripts.xml_ist_keine_erkennbare_e_rechnung
+msgctxt "crm.scripts.xml_ist_keine_erkennbare_e_rechnung"
+msgid "XML ist keine erkennbare E-Rechnung."
+msgstr "XML ist keine erkennbare E-Rechnung."
+
+#. crm.scripts.z_b_100_oder_320px
+msgctxt "crm.scripts.z_b_100_oder_320px"
+msgid "z. B. 100% oder 320px"
+msgstr "z. B. 100% oder 320px"
+
+#. crm.scripts.z_b_12px
+msgctxt "crm.scripts.z_b_12px"
+msgid "z. B. 12px"
+msgstr "z. B. 12px"
+
+#. crm.scripts.z_b_16px_oder_8px_0
+msgctxt "crm.scripts.z_b_16px_oder_8px_0"
+msgid "z. B. 16px oder 8px 0"
+msgstr "z. B. 16px oder 8px 0"
+
+#. crm.scripts.z_b_720px
+msgctxt "crm.scripts.z_b_720px"
+msgid "z. B. 720px"
+msgstr "z. B. 720px"
+
+#. crm.scripts.z_b_asin
+msgctxt "crm.scripts.z_b_asin"
+msgid "z. B. ASIN"
+msgstr "z. B. ASIN"
+
+#. crm.scripts.z_b_mail_face_check
+msgctxt "crm.scripts.z_b_mail_face_check"
+msgid "z. B. mail, face, check"
+msgstr "z. B. mail, face, check"
+
+#. crm.scripts.zeichen
+msgctxt "crm.scripts.zeichen"
+msgid "Zeichen"
+msgstr "Zeichen"
+
+#. crm.scripts.zeichen_einfuegen
+msgctxt "crm.scripts.zeichen_einfuegen"
+msgid "Zeichen einfügen"
+msgstr "Zeichen einfügen"
+
+#. crm.scripts.zeilen
+msgctxt "crm.scripts.zeilen"
+msgid "Zeilen"
+msgstr "Zeilen"
+
+#. crm.scripts.zentriert
+msgctxt "crm.scripts.zentriert"
+msgid "zentriert"
+msgstr "zentriert"
+
+#. crm.scripts.ziffer
+msgctxt "crm.scripts.ziffer"
+msgid "Ziffer "
+msgstr "Ziffer "
+
+#. crm.scripts.ziffer_n_bis_zur_kontonummer
+msgctxt "crm.scripts.ziffer_n_bis_zur_kontonummer"
+msgid "Ziffer(n) bis zur Kontonummer."
+msgstr "Ziffer(n) bis zur Kontonummer."
+
+#. crm.scripts.zuerst_kontakt_waehlen
+msgctxt "crm.scripts.zuerst_kontakt_waehlen"
+msgid "Zuerst Kontakt wählen…"
+msgstr "Zuerst Kontakt wählen…"
+
+#. crm.scripts.zuerst_kunde_waehlen
+msgctxt "crm.scripts.zuerst_kunde_waehlen"
+msgid "Zuerst Kunde wählen …"
+msgstr "Zuerst Kunde wählen …"
+
+#. crm.scripts.zuerst_unter_lieferant_kontakt_einen_gespeicherten_kontakt_a
+msgctxt "crm.scripts.zuerst_unter_lieferant_kontakt_einen_gespeicherten_kontakt_a"
+msgid "Zuerst unter „Lieferant / Kontakt“ einen gespeicherten Kontakt aus der Liste wählen."
+msgstr "Zuerst unter „Lieferant / Kontakt“ einen gespeicherten Kontakt aus der Liste wählen."
+
+#. crm.scripts.zugeordnet
+msgctxt "crm.scripts.zugeordnet"
+msgid "Zugeordnet: "
+msgstr "Zugeordnet: "
+
+#. crm.scripts.zuordnen
+msgctxt "crm.scripts.zuordnen"
+msgid "Zuordnen"
+msgstr "Zuordnen"
+
+#. crm.scripts.zur_akademie
+msgctxt "crm.scripts.zur_akademie"
+msgid "Zur Akademie"
+msgstr "Zur Akademie"
+
+#. crm.scripts.zur_media_bibliothek
+msgctxt "crm.scripts.zur_media_bibliothek"
+msgid "Zur Media-Bibliothek"
+msgstr "Zur Media-Bibliothek"
+
+#. crm.scripts.zuschnitt_fehlgeschlagen
+msgctxt "crm.scripts.zuschnitt_fehlgeschlagen"
+msgid "Zuschnitt fehlgeschlagen."
+msgstr "Zuschnitt fehlgeschlagen."
+
 #. crm.section.attention
 msgctxt "crm.section.attention"
 msgid "Offene Import-Prüfungen"

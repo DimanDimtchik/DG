@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md).  
 > **Nicht** diese Serie: DATEV/EXTF · ELSTER-XML · Mobile-App · Cloud-Übersetzer · freie Notizen und Mailtexte automatisch übersetzen.
 
-Stand: **2026-12-22** — **ML0 ✅** · **ML1 ✅** · **ML2 ✅** · **ML3 ✅** · **ML4 ✅** · **ML5 ✅** (`lang` und `translate="no"`). **ML6 [~]** Blöcke Kontakte bis Kichel auf Kataloge. Nächste ML6-Session: Skripte. Datumshelfer DF2 und Serie DF0–DF7 stehen.
+Stand: **2026-12-22** — **ML0 ✅** · **ML1 ✅** · **ML2 ✅** · **ML3 ✅** · **ML4 ✅** · **ML5 ✅** (`lang` und `translate="no"`). **ML6 ✅** übrige Masken und Skripte auf Kataloge. Nächste Session: ML7. Datumshelfer DF2 und Serie DF0–DF7 stehen.
 
 ---
 
@@ -63,7 +63,7 @@ Sichtbar geschützt, auch in anderer Sprache: Name, Betrag, IBAN, Belegnummer, S
 | ML3 | [x] 2026-12-21 Widget, Login, Profil, Speichern je Benutzer |
 | ML4 | [x] 2026-12-21 Rahmen übersetzen: Menü, Buttons, Login, Profil · Kataloge `de` + `en` |
 | ML5 | [x] 2026-12-21 `lang` und `translate="no"` |
-| ML6 | [~] Übrige CRM-Masken · Kontakte bis Kichel 2026-12-22 |
+| ML6 | [x] 2026-12-22 Übrige CRM-Masken und Skripte |
 | ML7 | [ ] Dokumentsprache: Instanz, Kontakt, Beleg |
 | ML8 | [ ] Kundenbeleg, PDF und Begleitmail in Dokumentsprache |
 | ML9 | [ ] Guard + Akademie-Hinweis + Closeout |
@@ -124,9 +124,9 @@ Poedit Pro und die Seitenübersetzung von Chrome, Edge und Safari gehören nicht
 
 | Ort | Stand |
 |-----|--------|
-| Oberfläche | Rahmen, Login, Kontoseiten, Kontakte, Dienstleistungen / Auftrag, Warenwirtschaft, Buchhaltungsmasken, Registerkasse, HR / Zeit / Lohn, Kommunikation, Website-Verwaltung, Einstellungen, öffentliche Seiten (Termin, Kiosk, Rekrut, Wartung, Installer), KDV / Import und Kichel (Widget-Rest, Protokoll, Super-Kichel) folgen der Oberflächensprache bzw. Cookie/Instanz. Die übrigen Skripttexte bleiben deutsch bis zum Block Skripte |
+| Oberfläche | Rahmen, Login, Kontoseiten, Kontakte, Dienstleistungen / Auftrag, Warenwirtschaft, Buchhaltungsmasken, Registerkasse, HR / Zeit / Lohn, Kommunikation, Website-Verwaltung, Einstellungen, öffentliche Seiten (Termin, Kiosk, Rekrut, Wartung, Installer), KDV / Import, Kichel und die CRM-Skripte folgen der Oberflächensprache bzw. Cookie/Instanz. |
 | Sprachwahl | Widget in der Leiste, auf der Login-Seite und unter Mein Profil. Speichern mit CSRF, danach Seite neu laden. `dg_contacts` ohne Dokumentsprache |
-| Kataloge CRM | `locales/de/` und `locales/en/`, Rahmen in `frame.json`, Kontakte in `contacts.json`, Auftrag in `orders.json`, Warenwirtschaft in `warehouse.json`, Buchhaltung in `accounting.json`, Registerkasse in `cash.json`, HR / Zeit / Lohn in `hr.json`, Kommunikation in `communication.json`, Website in `website.json`, Einstellungen in `settings.json`, Öffentlich in `public.json`, KDV / Import in `kdv.json`, Kichel in `kichel.json`. Menü, Login, Profil, Dashboard-Kacheln und die bisherigen ML6-Masken folgen der Oberflächensprache |
+| Kataloge CRM | `locales/de/` und `locales/en/`, Rahmen in `frame.json`, Kontakte in `contacts.json`, Auftrag in `orders.json`, Warenwirtschaft in `warehouse.json`, Buchhaltung in `accounting.json`, Registerkasse in `cash.json`, HR / Zeit / Lohn in `hr.json`, Kommunikation in `communication.json`, Website in `website.json`, Einstellungen in `settings.json`, Öffentlich in `public.json`, KDV / Import in `kdv.json`, Kichel in `kichel.json`, Skripte in `scripts.json`. Menü, Login, Profil, Dashboard-Kacheln, die ML6-Masken und die Skripttexte folgen der Oberflächensprache |
 | Profil | `views/modules/profile.php` mit Sprachwahl |
 | Belegdruck | `views/print/voucher-document.php`, feste deutsche Texte in `VoucherDocumentPrintService` |
 | Briefpapier | `LetterheadRenderer` mit `lang="de"` |
@@ -466,7 +466,18 @@ Zwölfter Block der übrigen Masken. Selftest: `php bin/mehrsprachigkeit-ml6-kic
 | Hilfe-Chrome | Feste Rückfragen, Ladehinweise, Quellenüberschrift und Aktionsbeschriftungen folgen der Oberflächensprache. Stichwortfragen bleiben deutsch, damit die Wissenssuche trifft. |
 | Rückmeldungen | Bekannte Kichel- und Protokollhinweise folgen der Oberflächensprache. Unbekannter Wortlaut bleibt deutsch. |
 | Geschützt | Frage, Antworttext, Benutzername, Wissensantwort und Datum bleiben. Anzeige weiter `TT.MM.JJJJ`. Das Protokoll speichert weiter den deutschen Fachwortlaut. |
-| Offen in ML6 | Skripte. |
+| Danach | Skripte. |
+
+## ML6 · Skripte (2026-12-22)
+
+Letzter Block der übrigen Masken. Selftest: `php bin/mehrsprachigkeit-ml6-scripts-selftest.php`. Damit ist ML6 geschlossen.
+
+| Ort | Wirkung |
+|-----|---------|
+| CRM-Skripte unter `assets/js/` | Dialoge, Platzhalter, Leerzustände und Fehler lesen `locales/{sprache}/scripts.json` über `dgScriptText`. Fehlt Englisch, bleibt der deutsche Rückfall. |
+| Seiten ohne Rahmenkopf | Installer und Gerätevorschau geben dieselbe Karte aus. Kichel und die öffentliche Terminbuchung bleiben bei ihren eigenen Katalogtexten. |
+| Geschützt | Datum weiter `TT.MM.JJJJ`. Gespeicherte Einheit `Stück`, Website- und Formular-Starttexte, Zahlungsbedingungen am Beleg und die Briefanrede bleiben deutsch. Kichel-Stichwortfragen bleiben deutsch. |
+| Rückfall | Unbekannter Wortlaut bleibt deutsch. Der Schlüssel erscheint nicht. |
 
 ## Abnahme (Mensch)
 

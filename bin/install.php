@@ -1292,6 +1292,10 @@ input:focus,select:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px 
         <p style="margin-top:1rem"><a href="/login" class="btn"><?= PublicUiText::e('Zum Login') ?></a></p>
     </div>
 </div>
+<script>
+window.dgScriptMap = <?= json_encode(ScriptUiText::jsMap(), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS) ?>;
+</script>
+<script src="/assets/js/ui-script-text.js"></script>
 <script src="/assets/js/install-import.js" defer></script>
 
 <?php elseif ($done): ?>

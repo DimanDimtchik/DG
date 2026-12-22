@@ -88,7 +88,7 @@
       });
       if (!matches.length) {
         container.innerHTML =
-          '<p class="dg-bank-hint dg-bank-hint-warn">Keine passende Krankenkasse gefunden.</p>';
+          '<p class="dg-bank-hint dg-bank-hint-warn">' + dgScriptText('Keine passende Krankenkasse gefunden.') + '</p>';
         container.hidden = false;
       }
     });

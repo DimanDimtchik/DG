@@ -149,7 +149,7 @@
   var incomeVoucherTypes = config.incomeVoucherTypes || ['income', 'income_reduction', 'credit'];
   var revenueAccounts = config.revenueAccounts || { 19: '8410', 7: '8334', 0: '8192' };
   var giftLiabilityAccount = String(config.giftLiabilityAccount || '1796');
-  var giftLiabilityAccountName = String(config.giftLiabilityAccountName || 'Ausgegebene Geschenkgutscheine');
+  var giftLiabilityAccountName = String(config.giftLiabilityAccountName || dgScriptText('Ausgegebene Geschenkgutscheine'));
   var articleSearchTimer = null;
   var syncingBookingFromItems = false;
 
@@ -322,7 +322,7 @@
       if (isSuggested && !existingBadge) {
         var badge = document.createElement('span');
         badge.className = 'dg-badge dg-badge--pending dg-badge--suggestion';
-        badge.textContent = 'Vorschlag';
+        badge.textContent = dgScriptText('Vorschlag');
         var label = item.querySelector('.dg-voucher-legal-clause');
         if (label) {
           label.appendChild(badge);
@@ -1011,7 +1011,7 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
             .then(function (payload) {
               var items = (payload && payload.data && payload.data.items) || [];
               if (!items.length) {
-                results.innerHTML = '<div class="dg-voucher-contact-results__empty">Keine Gutscheine gefunden.</div>';
+                results.innerHTML = '<div class="dg-voucher-contact-results__empty">' + dgScriptText('Keine Gutscheine gefunden.') + '</div>';
                 results.hidden = false;
                 return;
               }
@@ -1021,7 +1021,7 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
                   String(item.id || '') +
                   '"><span>' +
                   escapeHtml(item.label || item.code || '') +
-                  '</span><span class="dg-voucher-contact-results__meta">Rest ' +
+                  '</span><span class="dg-voucher-contact-results__meta">' + dgScriptText('Rest ') +
                   escapeHtml(item.remaining_label || '') +
                   '</span></button>'
                 );
@@ -1036,7 +1036,7 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
               });
             })
             .catch(function () {
-              results.innerHTML = '<div class="dg-voucher-contact-results__empty">Suche fehlgeschlagen.</div>';
+              results.innerHTML = '<div class="dg-voucher-contact-results__empty">' + dgScriptText('Suche fehlgeschlagen.') + '</div>';
               results.hidden = false;
             });
         }, 220);
@@ -1320,12 +1320,12 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
       return;
     }
     var unit = article.unit || 'Stück';
-    var text = 'Verfügbar: ' + String(available).replace('.', ',') + ' ' + unit;
+    var text = dgScriptText('Verfügbar:') + ' ' + String(available).replace('.', ',') + ' ' + unit;
     if (!isNaN(minStock) && minStock > 0) {
-      text += ' · Min. ' + String(minStock).replace('.', ',') + ' ' + unit;
+      text += ' ' + dgScriptText('· Min.') + ' ' + String(minStock).replace('.', ',') + ' ' + unit;
       if (available <= minStock) {
         hint.classList.add('dg-badge--warning');
-        text += ' — unter Mindestbestand';
+        text += ' ' + dgScriptText('— unter Mindestbestand');
       } else {
         hint.classList.remove('dg-badge--warning');
       }
@@ -1334,7 +1334,7 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
     }
     if (available < 0) {
       hint.classList.add('dg-badge--warning');
-      text += ' — Unterbestand';
+      text += ' ' + dgScriptText('— Unterbestand');
     }
     hint.textContent = text;
     hint.hidden = false;
@@ -1345,14 +1345,14 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
       return;
     }
     if (!items || items.length === 0) {
-      container.innerHTML = '<div class="dg-account-search-results__item dg-account-search-results__item--empty">Keine Treffer</div>';
+      container.innerHTML = '<div class="dg-account-search-results__item dg-account-search-results__item--empty">' + dgScriptText('Keine Treffer') + '</div>';
       container.hidden = false;
       return;
     }
     container.innerHTML = items.map(function (item) {
       var metaParts = [item.kind_label || '', item.tax_label || '', item.price_label || ''].filter(Boolean);
       if (item.track_stock && item.available_qty != null) {
-        metaParts.push('Verf. ' + String(item.available_qty));
+        metaParts.push(dgScriptText('Verf. ') + String(item.available_qty));
       }
       var meta = metaParts.join(' · ');
       var area = item.area_name ? ' · ' + item.area_name : '';
@@ -1579,13 +1579,13 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
       return;
     }
     if (getVoucherType() === 'credit') {
-      hint.innerHTML = 'Kundengutschrift: Position ist mit <strong>Gutschein</strong> vorbelegt (Menge 1, Stück, USt 0&nbsp;%). '
-        + 'Bitte nur den <strong>Einzelpreis</strong> (oder die Summe) eintragen.';
+      hint.innerHTML = dgScriptText('Kundengutschrift: Position ist mit Gutschein vorbelegt (Menge 1, Stück, USt 0 %).') + ' '
+        + dgScriptText('Bitte nur den Einzelpreis (oder die Summe) eintragen.');
       return;
     }
-    hint.innerHTML = 'Artikel und Leistungen aus dem Katalog — Buchungszeilen werden daraus automatisch erzeugt. '
-      + 'Betrag unter <strong>Einzelpreis</strong> oder direkt unter <strong>Summe</strong> eintragen. '
-      + '<span class="dg-muted">Leistungen mit <strong>IMP-*</strong> haben oft keinen Festpreis (0,00 €) — Summe oder Einzelpreis manuell setzen.</span>';
+    hint.innerHTML = dgScriptText('Artikel und Leistungen aus dem Katalog — Buchungszeilen werden daraus automatisch erzeugt.') + ' '
+      + dgScriptText('Betrag unter Einzelpreis oder direkt unter Summe eintragen.') + ' '
+      + '<span class="dg-muted">' + dgScriptText('Leistungen mit') + ' <strong>IMP-*</strong> ' + dgScriptText('haben oft keinen Festpreis (0,00 €) — Summe oder Einzelpreis manuell setzen.') + '</span>';
   }
 
   function syncIncomeMode() {
@@ -1700,7 +1700,7 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
       saveButton.disabled = false;
       saveButton.title = valid
         ? ''
-        : 'Zuerst unter „Lieferant / Kontakt“ einen gespeicherten Kontakt aus der Liste wählen.';
+        : dgScriptText('Zuerst unter „Lieferant / Kontakt“ einen gespeicherten Kontakt aus der Liste wählen.');
       saveButton.classList.toggle('dg-button--needs-contact', !valid);
     }
     if (contactSearch) {
@@ -1709,13 +1709,13 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
     }
     if (contactHint) {
       if (valid) {
-        contactHint.textContent = 'Kontakt aus dem CRM verknüpft.';
+        contactHint.textContent = dgScriptText('Kontakt aus dem CRM verknüpft.');
         contactHint.classList.remove('dg-field-hint--error');
       } else if (searchVal !== '') {
-        contactHint.textContent = 'Kein gültiger Kontakt — bitte einen Vorschlag aus der Liste wählen oder zuerst unter Kontakte anlegen.';
+        contactHint.textContent = dgScriptText('Kein gültiger Kontakt — bitte einen Vorschlag aus der Liste wählen oder zuerst unter Kontakte anlegen.');
         contactHint.classList.add('dg-field-hint--error');
       } else {
-        contactHint.textContent = 'Pflicht: einen gespeicherten Kontakt aus der Liste wählen (Tippen und Eintrag anklicken).';
+        contactHint.textContent = dgScriptText('Pflicht: einen gespeicherten Kontakt aus der Liste wählen (Tippen und Eintrag anklicken).');
         contactHint.classList.add('dg-field-hint--error');
       }
     }
@@ -1832,7 +1832,7 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
           try {
             data = JSON.parse(text);
           } catch (e) {
-            throw new Error('Ungültige Server-Antwort.');
+            throw new Error(dgScriptText('Ungültige Server-Antwort.'));
           }
         }
         return { ok: response.ok, data: data };
@@ -1936,7 +1936,7 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
     if (rcPostingsBody) {
       var rows = (data && data.lines) || [];
       if (rows.length === 0) {
-        rcPostingsBody.innerHTML = '<tr><td colspan="5" class="dg-table__empty">Noch keine Buchungszeilen erfasst.</td></tr>';
+        rcPostingsBody.innerHTML = '<tr><td colspan="5" class="dg-table__empty">' + dgScriptText('Noch keine Buchungszeilen erfasst.') + '</td></tr>';
       } else {
         rcPostingsBody.innerHTML = rows.map(function (line) {
           var side = line.posting_side === 'credit' ? 'H' : 'S';
@@ -2037,27 +2037,27 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
       taxKeyInput.value = reverse ? (rcConfig.taxKey || '94') : '';
     }
     if (bookingAmountHeader) {
-      bookingAmountHeader.textContent = reverse ? 'Betrag netto' : 'Brutto';
+      bookingAmountHeader.textContent = reverse ? dgScriptText('Betrag netto') : dgScriptText('Brutto');
     }
     if (reverseChargeHint) {
       reverseChargeHint.textContent = typeCfg
         ? (typeCfg.hint || '')
-        : 'Bei EU-/Drittlandsleistungen oder Bauleistungen mit Steuerschuldnerschaft des Leistungsempfängers wählen.';
+        : dgScriptText('Bei EU-/Drittlandsleistungen oder Bauleistungen mit Steuerschuldnerschaft des Leistungsempfängers wählen.');
     }
     if (grossHint) {
       grossHint.textContent = reverse
-        ? 'Summe der Rechnungsbeträge (netto, wie auf der Lieferantenrechnung).'
-        : 'Wird aus den Buchungszeilen berechnet.';
+        ? dgScriptText('Summe der Rechnungsbeträge (netto, wie auf der Lieferantenrechnung).')
+        : dgScriptText('Wird aus den Buchungszeilen berechnet.');
     }
     if (netHint) {
       netHint.textContent = reverse
-        ? 'Bei §13b entspricht der Nettobetrag der Summe der Zeilenbeträge.'
-        : 'Wird aus den Buchungszeilen berechnet.';
+        ? dgScriptText('Bei §13b entspricht der Nettobetrag der Summe der Zeilenbeträge.')
+        : dgScriptText('Wird aus den Buchungszeilen berechnet.');
     }
     if (taxHint) {
       taxHint.textContent = reverse
-        ? 'Bei §13b: geschuldete Umsatzsteuer je Satz (Vorsteuer verrechnet sich).'
-        : 'Enthaltene Umsatzsteuer je Steuersatz aus den Buchungszeilen.';
+        ? dgScriptText('Bei §13b: geschuldete Umsatzsteuer je Satz (Vorsteuer verrechnet sich).')
+        : dgScriptText('Enthaltene Umsatzsteuer je Steuersatz aus den Buchungszeilen.');
     }
     applyLineTaxRateOptions();
   }
@@ -2299,16 +2299,16 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
     modal.className = 'dg-modal dg-arap-recalc-modal';
     modal.innerHTML =
       '<div class="dg-modal__backdrop" data-arap-keep></div>' +
-      '<div class="dg-modal__dialog" role="dialog" aria-modal="true" aria-label="Rechnungsabgrenzung" ' +
+      '<div class="dg-modal__dialog" role="dialog" aria-modal="true" aria-label="' + dgScriptText('Rechnungsabgrenzung') + '" ' +
         'style="width:min(520px,calc(100vw - 32px));grid-template-rows:auto auto auto;">' +
         '<div class="dg-modal__head">' +
-          '<strong>Rechnungsabgrenzung (ARAP)</strong>' +
-          '<button type="button" class="dg-modal__close" data-arap-keep aria-label="Schließen">&times;</button>' +
+          '<strong>' + dgScriptText('Rechnungsabgrenzung (ARAP)') + '</strong>' +
+          '<button type="button" class="dg-modal__close" data-arap-keep aria-label="' + dgScriptText('Schließen') + '">&times;</button>' +
         '</div>' +
         '<div style="padding:16px;line-height:1.5;">' + escapeHtml(message) + '</div>' +
         '<div class="dg-modal__foot">' +
-          '<button type="button" class="dg-button" data-arap-keep>Alte Verteilung beibehalten</button>' +
-          '<button type="button" class="dg-button dg-button--primary" data-arap-recalc>Verteilung neu berechnen</button>' +
+          '<button type="button" class="dg-button" data-arap-keep>' + dgScriptText('Alte Verteilung beibehalten') + '</button>' +
+          '<button type="button" class="dg-button dg-button--primary" data-arap-recalc>' + dgScriptText('Verteilung neu berechnen') + '</button>' +
         '</div>' +
       '</div>';
     document.body.appendChild(modal);
@@ -2387,12 +2387,12 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
     var currentPercent = arapCurrentInput ? parseInt(arapCurrentInput.value, 10) || 0 : 0;
     var nextPercent = 100 - currentPercent;
     if (nextPercent < 1) {
-      arapPreviewBody.innerHTML = '<tr><td colspan="4" class="dg-muted">Für die Abgrenzung muss ein Anteil fürs Folgejahr übrig bleiben (max. 99 % im aktuellen Jahr).</td></tr>';
+      arapPreviewBody.innerHTML = '<tr><td colspan="4" class="dg-muted">' + dgScriptText('Für die Abgrenzung muss ein Anteil fürs Folgejahr übrig bleiben (max. 99 % im aktuellen Jahr).') + '</td></tr>';
       return;
     }
     var lines = collectBookingLinesForPreview();
     if (lines.length === 0) {
-      arapPreviewBody.innerHTML = '<tr><td colspan="4" class="dg-muted">Buchungszeilen erfassen, dann erscheint die Verteilung.</td></tr>';
+      arapPreviewBody.innerHTML = '<tr><td colspan="4" class="dg-muted">' + dgScriptText('Buchungszeilen erfassen, dann erscheint die Verteilung.') + '</td></tr>';
       return;
     }
     var year = fiscalYearFromDate(voucherDateInput ? voucherDateInput.value : '');
@@ -2415,7 +2415,7 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
           '<tr>' +
             '<td>' + escapeHtml(nextPercent + ' % ' + nextYear) + '</td>' +
             '<td>' + escapeHtml(accrualAccount) + '</td>' +
-            '<td>' + escapeHtml(incomeVoucherTypes.indexOf(getVoucherType()) !== -1 ? 'Passive Rechnungsabgrenzung (PRAP)' : 'Aktive Rechnungsabgrenzung (ARAP)') + '</td>' +
+            '<td>' + escapeHtml(incomeVoucherTypes.indexOf(getVoucherType()) !== -1 ? dgScriptText('Passive Rechnungsabgrenzung (PRAP)') : dgScriptText('Aktive Rechnungsabgrenzung (ARAP)')) + '</td>' +
             '<td class="dg-table__num">' + escapeHtml(formatAmount(nextGross)) + ' €</td>' +
           '</tr>'
         );
@@ -2445,7 +2445,7 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
       if (hasStoredArapDistribution()) {
         syncArapUi();
         showArapRecalcDialog(
-          'Für diesen Beleg ist bereits eine ARAP-Verteilung gespeichert. Möchten Sie die gespeicherte Verteilung beibehalten oder anhand des Lieferdatums neu berechnen?',
+          dgScriptText('Für diesen Beleg ist bereits eine ARAP-Verteilung gespeichert. Möchten Sie die gespeicherte Verteilung beibehalten oder anhand des Lieferdatums neu berechnen?'),
           function () { proposeArapDistribution(); refreshArapPreview(); },
           function () { refreshArapPreview(); }
         );
@@ -2461,7 +2461,7 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
     if (arapEnabledInput && arapEnabledInput.checked) {
       if (hasStoredArapDistribution()) {
         showArapRecalcDialog(
-          'Das Datum wurde geändert. Möchten Sie die gespeicherte ARAP-Verteilung beibehalten oder anhand des neuen Lieferdatums neu berechnen?',
+          dgScriptText('Das Datum wurde geändert. Möchten Sie die gespeicherte ARAP-Verteilung beibehalten oder anhand des neuen Lieferdatums neu berechnen?'),
           function () { proposeArapDistribution(); refreshArapPreview(); },
           function () { refreshArapPreview(); }
         );
@@ -2698,7 +2698,7 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
     }
     if (!items || items.length === 0) {
       contactResults.hidden = false;
-      contactResults.innerHTML = '<div class="dg-voucher-contact-results__empty">Keine passenden Kontakte gefunden.</div>';
+      contactResults.innerHTML = '<div class="dg-voucher-contact-results__empty">' + dgScriptText('Keine passenden Kontakte gefunden.') + '</div>';
       return;
     }
     contactResults.hidden = false;
@@ -2819,7 +2819,7 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
     if (!vatId && !name && !supplierNumber && voucherId <= 0) {
       renderContactMatch({
         items: [],
-        hint: 'Kein passender Kontakt — bitte wählen oder später anlegen.',
+        hint: dgScriptText('Kein passender Kontakt — bitte wählen oder später anlegen.'),
       });
       return Promise.resolve(null);
     }
@@ -2832,14 +2832,14 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
         }
         renderContactMatch({
           items: [],
-          hint: 'Kontaktvorschlag konnte nicht geladen werden.',
+          hint: dgScriptText('Kontaktvorschlag konnte nicht geladen werden.'),
         });
         return null;
       })
       .catch(function () {
         renderContactMatch({
           items: [],
-          hint: 'Kontaktvorschlag konnte nicht geladen werden.',
+          hint: dgScriptText('Kontaktvorschlag konnte nicht geladen werden.'),
         });
         return null;
       });
@@ -3071,7 +3071,7 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
       }
     }
     if (invoiceLabel) {
-      invoiceLabel.textContent = required ? 'Rechnungsnummer *' : 'Rechnungsnummer';
+      invoiceLabel.textContent = required ? dgScriptText('Rechnungsnummer *') : dgScriptText('Rechnungsnummer');
     }
   }
 
@@ -3106,9 +3106,9 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
       if (invoiceHint) {
         invoiceHint.hidden = false;
         if (isSaved) {
-          invoiceHint.innerHTML = 'Aus dem Nummernkreis „' + escapeHtml(rangeLabel) + '“, nachträglich nicht änderbar.';
+          invoiceHint.innerHTML = dgScriptText('Aus dem Nummernkreis „') + escapeHtml(rangeLabel) + dgScriptText('“, nachträglich nicht änderbar.');
         } else {
-          invoiceHint.innerHTML = 'Wird beim Speichern automatisch aus dem Nummernkreis „' + escapeHtml(rangeLabel) + '“ vergeben (Vorschau).';
+          invoiceHint.innerHTML = dgScriptText('Wird beim Speichern automatisch aus dem Nummernkreis „') + escapeHtml(rangeLabel) + dgScriptText('“ vergeben (Vorschau).');
         }
       }
       if (!isSaved) {
@@ -3271,7 +3271,7 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
       event.preventDefault();
       syncContactValidation();
       showSaveBlocked(
-        'Beleg speichern nicht möglich: Bitte unter „Lieferant / Kontakt“ einen gespeicherten Kontakt aus der Vorschlagsliste wählen.',
+        dgScriptText('Beleg speichern nicht möglich: Bitte unter „Lieferant / Kontakt“ einen gespeicherten Kontakt aus der Vorschlagsliste wählen.'),
         contactSearch
       );
       return;
@@ -3283,7 +3283,7 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
     if (grossInput && !String(grossInput.value || '').trim()) {
       event.preventDefault();
       showSaveBlocked(
-        'Bitte mindestens eine Rechnungsposition mit Artikel/Leistung und Betrag erfassen (Artikel aus der Suche auswählen).',
+        dgScriptText('Bitte mindestens eine Rechnungsposition mit Artikel/Leistung und Betrag erfassen (Artikel aus der Suche auswählen).'),
         invoiceItemsSection || grossInput
       );
       return;
@@ -3342,7 +3342,7 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
   }
 
   function ocrLineSummary(line) {
-    var kindLabel = line.catalog_kind === 'product' ? 'Artikel' : 'Leistung';
+    var kindLabel = line.catalog_kind === 'product' ? dgScriptText('Artikel') : dgScriptText('Leistung');
     var qty = formatAmount(line.quantity).replace(/,00$/, '');
     return kindLabel + ': ' + line.title
       + ' · ' + qty + ' ' + line.unit
@@ -3385,11 +3385,11 @@ function updateInvoiceItemLineTotal(row, fromGrossField) {
         titleField.value = line.title;
       }
       if (queryField) {
-        var kindLabel = line.catalog_kind === 'product' ? 'Artikel' : 'Leistung';
+        var kindLabel = line.catalog_kind === 'product' ? dgScriptText('Artikel') : dgScriptText('Leistung');
         if (line.match_article_id && line.match_label) {
           queryField.value = line.match_label;
         } else {
-          queryField.value = (line.sku ? line.sku + ' — ' : '') + line.title + ' (' + kindLabel + ', aus Beleg)';
+          queryField.value = (line.sku ? line.sku + ' — ' : '') + line.title + ' (' + kindLabel + dgScriptText(', aus Beleg)');
         }
       }
       if (qtyField) {

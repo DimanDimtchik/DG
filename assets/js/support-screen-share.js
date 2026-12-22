@@ -51,14 +51,14 @@
       }
     };
     pc.onconnectionstatechange = function () {
-      setStatus('Verbindung: ' + (pc.connectionState || ''));
+      setStatus(dgScriptText('Verbindung: ') + (pc.connectionState || ''));
     };
     if (role === 'support') {
       pc.ontrack = function (ev) {
         var video = document.getElementById('dg-support-remote-video');
         if (video) {
           video.srcObject = ev.streams[0] || new MediaStream([ev.track]);
-          setStatus('Bildschirm empfangen');
+          setStatus(dgScriptText('Bildschirm empfangen'));
         }
       };
     }
@@ -75,7 +75,7 @@
       var answer = await conn.createAnswer();
       await conn.setLocalDescription(answer);
       await postSignal({ type: 'answer', sdp: conn.localDescription });
-      setStatus('Antwort gesendet – warte auf Stream…');
+      setStatus(dgScriptText('Antwort gesendet – warte auf Stream…'));
     } else if (type === 'answer' && role === 'customer') {
       await conn.setRemoteDescription(payload.sdp);
     } else if (type === 'ice' && payload.candidate) {
@@ -92,7 +92,7 @@
     var offer = await conn.createOffer();
     await conn.setLocalDescription(offer);
     await postSignal({ type: 'offer', sdp: conn.localDescription });
-    setStatus('Angebot gesendet – Support verbindet…');
+    setStatus(dgScriptText('Angebot gesendet – Support verbindet…'));
   }
 
   async function startShare() {
@@ -102,7 +102,7 @@
         audio: false
       });
     } catch (e) {
-      setStatus('Bildschirmfreigabe abgebrochen oder nicht erlaubt.');
+      setStatus(dgScriptText('Bildschirmfreigabe abgebrochen oder nicht erlaubt.'));
       return;
     }
     var preview = document.getElementById('dg-support-local-preview');
@@ -140,7 +140,7 @@
     var stopBtn = document.getElementById('dg-support-share-stop');
     if (startBtn) startBtn.hidden = false;
     if (stopBtn) stopBtn.hidden = true;
-    setStatus('Teilen beendet.');
+    setStatus(dgScriptText('Teilen beendet.'));
   }
 
   if (role === 'customer') {
@@ -151,7 +151,7 @@
   } else {
     ensurePc();
     postSignal({ type: 'viewer_waiting' });
-    setStatus('Warte auf Bildschirmfreigabe durch den Kunden…');
+    setStatus(dgScriptText('Warte auf Bildschirmfreigabe durch den Kunden…'));
   }
 
   pollTimer = setInterval(pullSignals, 1500);

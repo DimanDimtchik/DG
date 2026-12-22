@@ -80,7 +80,7 @@
           try {
             data = JSON.parse(text);
           } catch (parseError) {
-            throw new Error('Ungültige Server-Antwort.');
+            throw new Error(dgScriptText('Ungültige Server-Antwort.'));
           }
         }
         return { ok: response.ok, status: response.status, data: data };
@@ -193,13 +193,13 @@
     }
 
     if (!editableSearchTerms.length) {
-      searchTermsTags.innerHTML = '<p class="dg-field-hint">Noch keine Suchbegriffe hinterlegt.</p>';
+      searchTermsTags.innerHTML = '<p class="dg-field-hint">' + dgScriptText('Noch keine Suchbegriffe hinterlegt.') + '</p>';
     } else {
       searchTermsTags.innerHTML = editableSearchTerms.map(function (term, index) {
         return (
           '<span class="dg-account-hint__tag dg-account-hint__tag--editable">' +
             '<span>' + escapeHtml(term) + '</span>' +
-            '<button type="button" class="dg-account-hint__tag-remove" data-index="' + index + '" aria-label="Begriff entfernen">×</button>' +
+            '<button type="button" class="dg-account-hint__tag-remove" data-index="' + index + '" aria-label="' + dgScriptText('Begriff entfernen') + '">×</button>' +
           '</span>'
         );
       }).join('');
@@ -228,17 +228,17 @@
     }
     var value = normalizeSearchTerm(searchTermsInput.value);
     if (value.length < 2) {
-      setSearchTermsStatus('Mindestens 2 Zeichen.', 'info');
+      setSearchTermsStatus(dgScriptText('Mindestens 2 Zeichen.'), 'info');
       return;
     }
     if (editableSearchTerms.indexOf(value) !== -1) {
-      setSearchTermsStatus('Begriff ist bereits vorhanden.', 'info');
+      setSearchTermsStatus(dgScriptText('Begriff ist bereits vorhanden.'), 'info');
       return;
     }
     editableSearchTerms.push(value);
     searchTermsInput.value = '';
     renderSearchTermsEditor(Object.assign({}, currentAccount, { search_terms: editableSearchTerms }));
-    setSearchTermsStatus('Begriff hinzugefügt — bitte speichern.', 'info');
+    setSearchTermsStatus(dgScriptText('Begriff hinzugefügt — bitte speichern.'), 'info');
   }
 
   function saveSearchTerms() {
@@ -246,12 +246,12 @@
       return;
     }
     if (!csrfToken) {
-      setSearchTermsStatus('Sitzung abgelaufen. Bitte Seite neu laden.', 'error');
+      setSearchTermsStatus(dgScriptText('Sitzung abgelaufen. Bitte Seite neu laden.'), 'error');
       return;
     }
 
     searchTermsSaveBtn.disabled = true;
-    setSearchTermsStatus('Speichern …', 'loading');
+    setSearchTermsStatus(dgScriptText('Speichern …'), 'loading');
 
     fetch(apiUrl, {
       method: 'POST',
@@ -273,7 +273,7 @@
           try {
             data = JSON.parse(text);
           } catch (parseError) {
-            throw new Error('Ungültige Server-Antwort.');
+            throw new Error(dgScriptText('Ungültige Server-Antwort.'));
           }
         }
         return { ok: response.ok, status: response.status, data: data };
@@ -284,9 +284,9 @@
         setSearchTermsStatus(result.data.message || 'Gespeichert.', 'success');
         return;
       }
-      setSearchTermsStatus((result.data && result.data.message) || 'Speichern fehlgeschlagen.', 'error');
+      setSearchTermsStatus((result.data && result.data.message) || dgScriptText('Speichern fehlgeschlagen.'), 'error');
     }).catch(function (err) {
-      setSearchTermsStatus(err.message || 'Speichern fehlgeschlagen.', 'error');
+      setSearchTermsStatus(err.message || dgScriptText('Speichern fehlgeschlagen.'), 'error');
     }).finally(function () {
       if (searchTermsSaveBtn) {
         searchTermsSaveBtn.disabled = false;
@@ -302,7 +302,7 @@
     }
 
     if (!breakdown.length) {
-      container.innerHTML = '<p class="dg-field-hint">Keine Ziffernerklärung vorhanden.</p>';
+      container.innerHTML = '<p class="dg-field-hint">' + dgScriptText('Keine Ziffernerklärung vorhanden.') + '</p>';
       return;
     }
 
@@ -312,7 +312,7 @@
         '<div class="dg-account-hint__digit">' +
           '<span class="dg-account-hint__digit-value">' + escapeHtml(item.value) + '</span>' +
           '<div class="dg-account-hint__digit-text">' +
-            '<strong>Ziffer ' + escapeHtml(String(item.digit)) + '</strong>' +
+            '<strong>' + dgScriptText('Ziffer ') + escapeHtml(String(item.digit)) + '</strong>' +
             (item.meaning ? '<span>' + escapeHtml(item.meaning) + '</span>' : '') +
             detail +
           '</div>' +
@@ -388,7 +388,7 @@
     var labels = {
       ust: 'Umsatzsteuer',
       gewst: 'Gewerbesteuer',
-      kst: 'Körperschaftsteuer',
+      kst: dgScriptText('Körperschaftsteuer'),
       est: 'Einkommensteuer',
     };
 
@@ -434,9 +434,9 @@
       return String(result.data.message);
     }
     if (result && result.status === 403) {
-      return 'Keine Berechtigung für Kontenabfragen.';
+      return dgScriptText('Keine Berechtigung für Kontenabfragen.');
     }
-    return 'Abfrage fehlgeschlagen.';
+    return dgScriptText('Abfrage fehlgeschlagen.');
   }
 
   function loadAccountByNumber(number) {
@@ -446,7 +446,7 @@
       return;
     }
 
-    setStatus('Konto wird geladen …', 'loading');
+    setStatus(dgScriptText('Konto wird geladen …'), 'loading');
 
     fetchJson(apiUrl + '?number=' + encodeURIComponent(clean))
       .then(function (result) {
@@ -454,11 +454,11 @@
           showHint(result.data.data.account);
           return;
         }
-        showEmpty(result.status === 404 ? 'Konto nicht gefunden.' : apiMessage(result));
+        showEmpty(result.status === 404 ? dgScriptText('Konto nicht gefunden.') : apiMessage(result));
       })
       .catch(function (err) {
         if (err.name !== 'AbortError') {
-          showEmpty(err.message || 'Konto konnte nicht geladen werden.');
+          showEmpty(err.message || dgScriptText('Konto konnte nicht geladen werden.'));
         }
       });
   }
@@ -471,11 +471,11 @@
     if (!items.length) {
       searchResults.hidden = true;
       searchResults.innerHTML = '';
-      setStatus('Keine passenden Konten gefunden.', 'info');
+      setStatus(dgScriptText('Keine passenden Konten gefunden.'), 'info');
       return;
     }
 
-    setStatus(items.length + (items.length === 1 ? ' Konto gefunden.' : ' Konten gefunden.'), 'info');
+    setStatus(items.length + (items.length === 1 ? ' ' + dgScriptText('Konto gefunden.') : ' ' + dgScriptText('Konten gefunden.')), 'info');
     searchResults.hidden = false;
     searchResults.innerHTML = items.map(function (item) {
       return (
@@ -510,11 +510,11 @@
     }
 
     if (trimmed.length < 2) {
-      setStatus('Mindestens 2 Zeichen eingeben.', 'info');
+      setStatus(dgScriptText('Mindestens 2 Zeichen eingeben.'), 'info');
       return;
     }
 
-    setStatus('Suche läuft …', 'loading');
+    setStatus(dgScriptText('Suche läuft …'), 'loading');
 
     fetchJson(apiUrl + '?q=' + encodeURIComponent(trimmed))
       .then(function (result) {
@@ -528,7 +528,7 @@
       .catch(function (err) {
         if (err.name !== 'AbortError') {
           renderSearchResults([]);
-          setStatus(err.message || 'Suche fehlgeschlagen.', 'error');
+          setStatus(err.message || dgScriptText('Suche fehlgeschlagen.'), 'error');
         }
       });
   }
@@ -543,7 +543,7 @@
       } else if (!clean) {
         showEmpty();
       } else {
-        setStatus('Noch ' + (accountDigits - clean.length) + ' Ziffer(n) bis zur Kontonummer.', 'info');
+        setStatus(dgScriptTpl('Noch {n} Ziffer(n) bis zur Kontonummer.', { n: accountDigits - clean.length }), 'info');
       }
     }, 300);
   });

@@ -64,7 +64,7 @@
 
   function openCustomClosing() {
     if (!closingDialog || !closingCustom) {
-      var entered = window.prompt('Eigener Schlussabsatz:', customClosingText || '');
+      var entered = window.prompt(dgScriptText('Eigener Schlussabsatz:'), customClosingText || '');
       if (entered === null) {
         if (closing) {
           closing.value = closingPrevValue || 'vertrauen';
@@ -123,7 +123,7 @@
         }
         var items = (data && data.items) || [];
         if (!items.length) {
-          contactResults.innerHTML = '<div class="dg-voucher-contact-results__empty">Keine Kontakte.</div>';
+          contactResults.innerHTML = '<div class="dg-voucher-contact-results__empty">' + dgScriptText('Keine Kontakte.') + '</div>';
           contactResults.hidden = false;
           return;
         }
@@ -154,7 +154,7 @@
     if (!voucherRecent) {
       return;
     }
-    voucherRecent.innerHTML = '<option value="">' + escapeHtml(placeholder || 'Zuerst Kontakt wählen…') + '</option>';
+    voucherRecent.innerHTML = '<option value="">' + escapeHtml(placeholder || dgScriptText('Zuerst Kontakt wählen…')) + '</option>';
     voucherRecent.disabled = true;
   }
 
@@ -163,12 +163,12 @@
       return;
     }
     if (!items || !items.length) {
-      voucherRecent.innerHTML = '<option value="">Keine Belege in den letzten 12 Monaten</option>';
+      voucherRecent.innerHTML = '<option value="">' + dgScriptText('Keine Belege in den letzten 12 Monaten') + '</option>';
       voucherRecent.disabled = true;
       return;
     }
     voucherRecent.innerHTML =
-      '<option value="">Beleg auswählen…</option>' +
+      '<option value="">' + dgScriptText('Beleg auswählen…') + '</option>' +
       items
         .map(function (item) {
           return (
@@ -191,7 +191,7 @@
       return;
     }
     voucherRecent.disabled = true;
-    voucherRecent.innerHTML = '<option value="">Lade Belege…</option>';
+    voucherRecent.innerHTML = '<option value="">' + dgScriptText('Lade Belege…') + '</option>';
     fetch(api + '?action=vouchers&contact_id=' + encodeURIComponent(String(cid)) + '&months=12', {
       credentials: 'same-origin',
       headers: { Accept: 'application/json' }
@@ -203,7 +203,7 @@
         fillVoucherRecent((data && data.items) || []);
       })
       .catch(function () {
-        resetVoucherRecent('Belege konnten nicht geladen werden');
+        resetVoucherRecent(dgScriptText('Belege konnten nicht geladen werden'));
       });
   }
 
@@ -304,7 +304,7 @@
     if (!id) {
       return;
     }
-    voucherIds[String(id)] = label || ('Beleg #' + id);
+    voucherIds[String(id)] = label || (dgScriptText('Beleg #') + id);
     renderVoucherChips();
   }
 
@@ -354,7 +354,7 @@
         }
         var items = (data && data.items) || [];
         if (!items.length) {
-          voucherResults.innerHTML = '<div class="dg-voucher-contact-results__empty">Keine Belege.</div>';
+          voucherResults.innerHTML = '<div class="dg-voucher-contact-results__empty">' + dgScriptText('Keine Belege.') + '</div>';
           voucherResults.hidden = false;
           return;
         }
@@ -377,7 +377,7 @@
         voucherResults.querySelectorAll('[data-id]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var id = btn.getAttribute('data-id');
-            addVoucher(id, btn.getAttribute('data-label') || ('Beleg #' + id));
+            addVoucher(id, btn.getAttribute('data-label') || (dgScriptText('Beleg #') + id));
             if (voucherSearch) {
               voucherSearch.value = '';
             }
@@ -395,7 +395,7 @@
       if (!id || !opt) {
         return;
       }
-      addVoucher(id, opt.getAttribute('data-label') || opt.textContent || ('Beleg #' + id));
+      addVoucher(id, opt.getAttribute('data-label') || opt.textContent || (dgScriptText('Beleg #') + id));
       voucherRecent.value = '';
     });
   }

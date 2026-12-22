@@ -23,48 +23,48 @@
    */
   var DEVICE_CATALOG = [
     // —— Handys: ~360 CSS-px ——
-    { group: 'Handy · ca. 360 px breit', kind: 'phone', id: 'galaxy-s10', name: 'Samsung Galaxy S10', w: 360, h: 760 },
-    { group: 'Handy · ca. 360 px breit', kind: 'phone', id: 'galaxy-s21', name: 'Samsung Galaxy S21 / S22 / S23', w: 360, h: 800 },
-    { group: 'Handy · ca. 360 px breit', kind: 'phone', id: 'galaxy-s24', name: 'Samsung Galaxy S24', w: 360, h: 780 },
-    { group: 'Handy · ca. 360 px breit', kind: 'phone', id: 'galaxy-a54', name: 'Samsung Galaxy A54', w: 360, h: 800 },
+    { group: dgScriptText('Handy · ca. 360 px breit'), kind: 'phone', id: 'galaxy-s10', name: 'Samsung Galaxy S10', w: 360, h: 760 },
+    { group: dgScriptText('Handy · ca. 360 px breit'), kind: 'phone', id: 'galaxy-s21', name: 'Samsung Galaxy S21 / S22 / S23', w: 360, h: 800 },
+    { group: dgScriptText('Handy · ca. 360 px breit'), kind: 'phone', id: 'galaxy-s24', name: 'Samsung Galaxy S24', w: 360, h: 780 },
+    { group: dgScriptText('Handy · ca. 360 px breit'), kind: 'phone', id: 'galaxy-a54', name: 'Samsung Galaxy A54', w: 360, h: 800 },
 
     // —— Handys: ~375 ——
-    { group: 'Handy · ca. 375 px breit', kind: 'phone', id: 'iphone-se', name: 'iPhone SE (3. Gen.)', w: 375, h: 667 },
-    { group: 'Handy · ca. 375 px breit', kind: 'phone', id: 'iphone-13-mini', name: 'iPhone 12 / 13 mini', w: 375, h: 812 },
-    { group: 'Handy · ca. 375 px breit', kind: 'phone', id: 'iphone-x', name: 'iPhone X / XS / 11 Pro', w: 375, h: 812 },
+    { group: dgScriptText('Handy · ca. 375 px breit'), kind: 'phone', id: 'iphone-se', name: 'iPhone SE (3. Gen.)', w: 375, h: 667 },
+    { group: dgScriptText('Handy · ca. 375 px breit'), kind: 'phone', id: 'iphone-13-mini', name: 'iPhone 12 / 13 mini', w: 375, h: 812 },
+    { group: dgScriptText('Handy · ca. 375 px breit'), kind: 'phone', id: 'iphone-x', name: 'iPhone X / XS / 11 Pro', w: 375, h: 812 },
 
     // —— Handys: ~390–393 ——
-    { group: 'Handy · ca. 390 px breit', kind: 'phone', id: 'iphone-14', name: 'iPhone 14 / 15', w: 390, h: 844 },
-    { group: 'Handy · ca. 390 px breit', kind: 'phone', id: 'iphone-14-pro', name: 'iPhone 14 Pro / 15 Pro', w: 393, h: 852 },
-    { group: 'Handy · ca. 390 px breit', kind: 'phone', id: 'pixel-7a', name: 'Google Pixel 7a', w: 393, h: 851 },
+    { group: dgScriptText('Handy · ca. 390 px breit'), kind: 'phone', id: 'iphone-14', name: 'iPhone 14 / 15', w: 390, h: 844 },
+    { group: dgScriptText('Handy · ca. 390 px breit'), kind: 'phone', id: 'iphone-14-pro', name: 'iPhone 14 Pro / 15 Pro', w: 393, h: 852 },
+    { group: dgScriptText('Handy · ca. 390 px breit'), kind: 'phone', id: 'pixel-7a', name: 'Google Pixel 7a', w: 393, h: 851 },
 
     // —— Handys: ~412–430 ——
-    { group: 'Handy · ca. 412–430 px breit', kind: 'phone', id: 'pixel-7', name: 'Google Pixel 7 / 8', w: 412, h: 915 },
-    { group: 'Handy · ca. 412–430 px breit', kind: 'phone', id: 'pixel-8-pro', name: 'Google Pixel 8 Pro', w: 412, h: 892 },
-    { group: 'Handy · ca. 412–430 px breit', kind: 'phone', id: 'oneplus-12', name: 'OnePlus 12', w: 412, h: 919 },
-    { group: 'Handy · ca. 412–430 px breit', kind: 'phone', id: 'iphone-14-plus', name: 'iPhone 14 Plus / 15 Plus', w: 428, h: 926 },
-    { group: 'Handy · ca. 412–430 px breit', kind: 'phone', id: 'iphone-15-pro-max', name: 'iPhone 15 Pro Max', w: 430, h: 932 },
+    { group: dgScriptText('Handy · ca. 412–430 px breit'), kind: 'phone', id: 'pixel-7', name: 'Google Pixel 7 / 8', w: 412, h: 915 },
+    { group: dgScriptText('Handy · ca. 412–430 px breit'), kind: 'phone', id: 'pixel-8-pro', name: 'Google Pixel 8 Pro', w: 412, h: 892 },
+    { group: dgScriptText('Handy · ca. 412–430 px breit'), kind: 'phone', id: 'oneplus-12', name: 'OnePlus 12', w: 412, h: 919 },
+    { group: dgScriptText('Handy · ca. 412–430 px breit'), kind: 'phone', id: 'iphone-14-plus', name: 'iPhone 14 Plus / 15 Plus', w: 428, h: 926 },
+    { group: dgScriptText('Handy · ca. 412–430 px breit'), kind: 'phone', id: 'iphone-15-pro-max', name: 'iPhone 15 Pro Max', w: 430, h: 932 },
 
     // —— Tablets: 768 ——
-    { group: 'Tablet · 768 px breit', kind: 'tablet', id: 'ipad-mini', name: 'iPad mini / iPad (klassisch)', w: 768, h: 1024 },
-    { group: 'Tablet · 768 px breit', kind: 'tablet', id: 'ipad-9', name: 'iPad (9. Gen.)', w: 768, h: 1024 },
+    { group: dgScriptText('Tablet · 768 px breit'), kind: 'tablet', id: 'ipad-mini', name: 'iPad mini / iPad (klassisch)', w: 768, h: 1024 },
+    { group: dgScriptText('Tablet · 768 px breit'), kind: 'tablet', id: 'ipad-9', name: 'iPad (9. Gen.)', w: 768, h: 1024 },
 
     // —— Tablets: ~800–820 ——
-    { group: 'Tablet · ca. 800–820 px breit', kind: 'tablet', id: 'galaxy-tab-s8', name: 'Samsung Galaxy Tab S8', w: 800, h: 1280 },
-    { group: 'Tablet · ca. 800–820 px breit', kind: 'tablet', id: 'galaxy-tab-a8', name: 'Samsung Galaxy Tab A8', w: 800, h: 1280 },
-    { group: 'Tablet · ca. 800–820 px breit', kind: 'tablet', id: 'fire-hd-10', name: 'Amazon Fire HD 10', w: 800, h: 1280 },
-    { group: 'Tablet · ca. 800–820 px breit', kind: 'tablet', id: 'lenovo-tab-m10', name: 'Lenovo Tab M10', w: 800, h: 1280 },
-    { group: 'Tablet · ca. 800–820 px breit', kind: 'tablet', id: 'ipad-air', name: 'iPad Air (10,9″)', w: 820, h: 1180 },
-    { group: 'Tablet · ca. 800–820 px breit', kind: 'tablet', id: 'ipad-10', name: 'iPad (10. Gen.)', w: 820, h: 1180 },
+    { group: dgScriptText('Tablet · ca. 800–820 px breit'), kind: 'tablet', id: 'galaxy-tab-s8', name: 'Samsung Galaxy Tab S8', w: 800, h: 1280 },
+    { group: dgScriptText('Tablet · ca. 800–820 px breit'), kind: 'tablet', id: 'galaxy-tab-a8', name: 'Samsung Galaxy Tab A8', w: 800, h: 1280 },
+    { group: dgScriptText('Tablet · ca. 800–820 px breit'), kind: 'tablet', id: 'fire-hd-10', name: 'Amazon Fire HD 10', w: 800, h: 1280 },
+    { group: dgScriptText('Tablet · ca. 800–820 px breit'), kind: 'tablet', id: 'lenovo-tab-m10', name: 'Lenovo Tab M10', w: 800, h: 1280 },
+    { group: dgScriptText('Tablet · ca. 800–820 px breit'), kind: 'tablet', id: 'ipad-air', name: 'iPad Air (10,9″)', w: 820, h: 1180 },
+    { group: dgScriptText('Tablet · ca. 800–820 px breit'), kind: 'tablet', id: 'ipad-10', name: 'iPad (10. Gen.)', w: 820, h: 1180 },
 
     // —— Tablets: ~834–912 ——
-    { group: 'Tablet · ca. 834–912 px breit', kind: 'tablet', id: 'ipad-pro-11', name: 'iPad Pro 11″', w: 834, h: 1194 },
-    { group: 'Tablet · ca. 834–912 px breit', kind: 'tablet', id: 'surface-go', name: 'Microsoft Surface Go 3', w: 922, h: 1344 },
-    { group: 'Tablet · ca. 834–912 px breit', kind: 'tablet', id: 'surface-pro-7', name: 'Microsoft Surface Pro 7', w: 912, h: 1368 },
+    { group: dgScriptText('Tablet · ca. 834–912 px breit'), kind: 'tablet', id: 'ipad-pro-11', name: 'iPad Pro 11″', w: 834, h: 1194 },
+    { group: dgScriptText('Tablet · ca. 834–912 px breit'), kind: 'tablet', id: 'surface-go', name: 'Microsoft Surface Go 3', w: 922, h: 1344 },
+    { group: dgScriptText('Tablet · ca. 834–912 px breit'), kind: 'tablet', id: 'surface-pro-7', name: 'Microsoft Surface Pro 7', w: 912, h: 1368 },
 
     // —— Tablets: 1024+ ——
-    { group: 'Tablet · 1024 px und breiter', kind: 'tablet', id: 'ipad-pro-129', name: 'iPad Pro 12,9″', w: 1024, h: 1366 },
-    { group: 'Tablet · 1024 px und breiter', kind: 'tablet', id: 'galaxy-tab-s9-plus', name: 'Samsung Galaxy Tab S9+', w: 1024, h: 1600 },
+    { group: dgScriptText('Tablet · 1024 px und breiter'), kind: 'tablet', id: 'ipad-pro-129', name: 'iPad Pro 12,9″', w: 1024, h: 1366 },
+    { group: dgScriptText('Tablet · 1024 px und breiter'), kind: 'tablet', id: 'galaxy-tab-s9-plus', name: 'Samsung Galaxy Tab S9+', w: 1024, h: 1600 },
   ];
 
   function clamp(n, min, max) {
@@ -114,7 +114,7 @@
       groups[d.group].push(d);
     });
 
-    var html = '<option value="">Weitere Geräte …</option>';
+    var html = '<option value="">' + dgScriptText('Weitere Geräte …') + '</option>';
     order.forEach(function (groupName) {
       html += '<optgroup label="' + escapeAttr(groupName) + '">';
       groups[groupName].forEach(function (d) {

@@ -109,7 +109,7 @@ import {
       }),
       Highlight.configure({ multicolor: true }),
       Placeholder.configure({
-        placeholder: 'Text schreiben … Absätze mit Enter. Formatierung und Medien über die Leiste.',
+        placeholder: dgScriptText('Text schreiben … Absätze mit Enter. Formatierung und Medien über die Leiste.'),
       }),
       Image.configure({
         inline: true,
@@ -243,7 +243,7 @@ import {
       var img = editor.getAttributes('image') || {};
       var lucide = isLucideSrc(img.src || '');
       bar.hidden = false;
-      if (label) label.textContent = lucide ? 'Icon' : 'Bild';
+      if (label) label.textContent = lucide ? 'Icon' : dgScriptText('Bild');
       if (sizeWrap) sizeWrap.hidden = !lucide;
       if (widthWrap) widthWrap.hidden = !!lucide;
       if (colorWrap) colorWrap.hidden = !lucide;
@@ -406,7 +406,7 @@ import {
   });
   btn('dg-writer-cmd-link', function () {
     var prev = editor.getAttributes('link').href || 'https://';
-    var url = window.prompt('Link-Adresse (URL):', prev);
+    var url = window.prompt(dgScriptText('Link-Adresse (URL):'), prev);
     if (url === null) return;
     url = String(url).trim();
     if (url === '') {
@@ -595,9 +595,9 @@ import {
     var search = document.getElementById('dg-writer-lucide-search');
     if (!search) {
       lucidePanel.innerHTML =
-        '<label class="dg-field"><span>Icon suchen</span>' +
+        '<label class="dg-field"><span>' + dgScriptText('Icon suchen') + '</span>' +
         '<input type="search" id="dg-writer-lucide-search" dir="ltr" autocomplete="off" spellcheck="false" ' +
-        'inputmode="search" placeholder="z. B. mail, face, check" value="' +
+        'inputmode="search" placeholder="' + dgScriptText('z. B. mail, face, check') + '" value="' +
         escapeHtml(query || '') +
         '"></label>' +
         '<div class="dg-writer-picker__grid dg-writer-lucide-grid" id="dg-writer-lucide-grid"></div>';
@@ -661,7 +661,7 @@ import {
 
   function loadMediaPanel() {
     if (!mediaPanel) return;
-    mediaPanel.innerHTML = '<p class="dg-field-hint">Mediathek wird geladen …</p>';
+    mediaPanel.innerHTML = '<p class="dg-field-hint">' + dgScriptText('Mediathek wird geladen …') + '</p>';
     var url = cfg.mediaListUrl || '/api/media?action=list';
     fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
       .then(function (r) {
@@ -673,14 +673,14 @@ import {
         if (!res.ok) {
           var msg =
             (res.data && (res.data.message || res.data.error)) ||
-            'Mediathek nicht erreichbar (Rechte oder Netzwerk).';
+            dgScriptText('Mediathek nicht erreichbar (Rechte oder Netzwerk).');
           mediaPanel.innerHTML = '<p class="dg-field-hint">' + escapeHtml(msg) + '</p>';
           return;
         }
         var items = mediaItemsFromPayload(res.data);
         if (!items.length) {
           mediaPanel.innerHTML =
-            '<p class="dg-field-hint">Keine Bilder in der Mediathek. Unter „Bilder“ hochladen.</p>';
+            '<p class="dg-field-hint">' + dgScriptText('Keine Bilder in der Mediathek. Unter „Bilder“ hochladen.') + '</p>';
           return;
         }
         mediaPanel.innerHTML =
@@ -718,7 +718,7 @@ import {
       })
       .catch(function () {
         mediaPanel.innerHTML =
-          '<p class="dg-field-hint">Mediathek nicht erreichbar (Rechte oder Netzwerk).</p>';
+          '<p class="dg-field-hint">' + dgScriptText('Mediathek nicht erreichbar (Rechte oder Netzwerk).') + '</p>';
       });
   }
 

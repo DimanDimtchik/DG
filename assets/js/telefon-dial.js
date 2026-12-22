@@ -27,14 +27,14 @@
       .then(function (res) {
         btn.disabled = false;
         if (!res.ok || !res.data || !res.data.href) {
-          window.alert((res.data && res.data.error) || 'Wahl fehlgeschlagen');
+          window.alert((res.data && res.data.error) || dgScriptText('Wahl fehlgeschlagen'));
           return;
         }
         window.location.href = res.data.href;
       })
       .catch(function () {
         btn.disabled = false;
-        window.alert('Netzwerkfehler');
+        window.alert(dgScriptText('Netzwerkfehler'));
       });
   });
 })();

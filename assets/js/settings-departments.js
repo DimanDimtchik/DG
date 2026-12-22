@@ -46,22 +46,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const cards = Array.from(repeater.querySelectorAll('[data-dept-card]'));
     const deptIndex = cards.indexOf(card);
     const name = nameInput ? nameInput.value.trim() : '';
-    title.textContent = name !== '' ? name : 'Abteilung #' + (deptIndex + 1);
+    title.textContent = name !== '' ? name : dgScriptText('Abteilung #') + (deptIndex + 1);
 
     const parts = [];
     const count = memberCount(card);
     if (count > 0) {
-      parts.push(count === 1 ? '1 Mitglied' : count + ' Mitglieder');
+      parts.push(count === 1 ? dgScriptText('1 Mitglied') : count + ' ' + dgScriptText('Mitglieder'));
     }
     const isHr = card.querySelector('[data-dept-is-hr]');
     if (isHr && isHr.checked) {
-      parts.push('HR-Rechte');
+      parts.push(dgScriptText('HR-Rechte'));
     }
     const allowCatalog = card.querySelector('[data-dept-allow-catalog]');
     if (allowCatalog && allowCatalog.checked) {
-      parts.push('Artikel/Leistungen');
+      parts.push(dgScriptText('Artikel/Leistungen'));
     }
-    summary.textContent = parts.length > 0 ? parts.join(' · ') : 'Keine Mitglieder';
+    summary.textContent = parts.length > 0 ? parts.join(' · ') : dgScriptText('Keine Mitglieder');
   }
 
   function setDeptOpen(card, open) {

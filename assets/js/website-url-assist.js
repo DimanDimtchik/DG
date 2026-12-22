@@ -85,7 +85,7 @@
       setHint(input, '', 'none');
       return;
     }
-    setHint(input, 'Prüfe Domain …', 'info');
+    setHint(input, dgScriptText('Prüfe Domain …'), 'info');
     postCheck(value)
       .then(function (json) {
         if (!json || !json.success || !json.data) {
@@ -97,7 +97,7 @@
           input.value = d.normalized;
         }
         if (d.suggestion && d.message) {
-          setHint(input, d.message + ' Klick zum Übernehmen.', d.severity || 'warn');
+          setHint(input, d.message + ' ' + dgScriptText('Klick zum Übernehmen.'), d.severity || 'warn');
           ensureHint(input).setAttribute('data-suggestion', d.suggestion);
           ensureHint(input).style.cursor = 'pointer';
           return;
@@ -147,7 +147,7 @@
     var input = hint.previousElementSibling;
     if (!input || input.tagName !== 'INPUT') return;
     input.value = suggestion;
-    setHint(input, 'Übernommen: ' + suggestion, 'info');
+    setHint(input, dgScriptText('Übernommen:') + ' ' + suggestion, 'info');
     runCheck(input);
   }
 

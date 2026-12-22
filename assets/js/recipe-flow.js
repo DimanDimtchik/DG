@@ -71,13 +71,13 @@
       var runEl = tr.querySelector('[name*="[run_min]"]');
       var wcId = wcEl ? parseInt(wcEl.value, 10) || 0 : 0;
       var label = labelEl ? String(labelEl.value || '').trim() : '';
-      var wcName = wcId > 0 ? (wcNames[String(wcId)] || ('Maschine #' + wcId)) : '';
+      var wcName = wcId > 0 ? (wcNames[String(wcId)] || (dgScriptText('Maschine #') + wcId)) : '';
       if (!label && !wcName && !(setupEl && setupEl.value) && !(runEl && runEl.value)) {
         return;
       }
       steps.push({
         index: idx + 1,
-        label: label || ('Schritt ' + (idx + 1)),
+        label: label || dgScriptTpl('Schritt {n}', { n: idx + 1 }),
         machine: wcName || '—',
         setup: setupEl ? String(setupEl.value || '0') : '0',
         run: runEl ? String(runEl.value || '0') : '0'
@@ -89,7 +89,7 @@
   function titleOfRecipe() {
     var el = form.querySelector('[name="title"]');
     var t = el ? String(el.value || '').trim() : '';
-    return t || 'Fertigprodukt';
+    return t || dgScriptText('Fertigprodukt');
   }
 
   function layout(bom, steps) {
@@ -117,8 +117,8 @@
         kind: 'mat',
         x: matColX,
         y: centerY - nodeH / 2,
-        title: 'Keine Materialien',
-        meta: 'BOM leer'
+        title: dgScriptText('Keine Materialien'),
+        meta: dgScriptText('BOM leer')
       });
     } else {
       var startY = centerY - matBlockH / 2;
@@ -145,8 +145,8 @@
         kind: 'step',
         x: stepStartX,
         y: centerY - nodeH / 2,
-        title: 'Kein Arbeitsplan',
-        meta: 'Routing leer'
+        title: dgScriptText('Kein Arbeitsplan'),
+        meta: dgScriptText('Routing leer')
       });
     } else {
       steps.forEach(function (s, i) {
@@ -170,7 +170,7 @@
       x: lastStep.x + nodeW + gapX,
       y: centerY - nodeH / 2,
       title: truncate(titleOfRecipe(), 22),
-      meta: 'Fertig'
+      meta: dgScriptText('Fertig')
     };
     nodes.push(endNode);
 
@@ -218,7 +218,7 @@
     }
     var L = layout(bom, steps);
     var parts = [];
-    parts.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + L.width + '" height="' + L.height + '" viewBox="0 0 ' + L.width + ' ' + L.height + '" role="img" aria-label="Ablaufgraph Rezeptur">');
+    parts.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + L.width + '" height="' + L.height + '" viewBox="0 0 ' + L.width + ' ' + L.height + '" role="img" aria-label="' + dgScriptText('Ablaufgraph Rezeptur') + '">');
     parts.push('<defs><marker id="dg-rf-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#8a93a3"/></marker></defs>');
     L.edges.forEach(function (e) {
       var mx = (e.x1 + e.x2) / 2;

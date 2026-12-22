@@ -82,8 +82,8 @@
     const defaultOption = document.createElement('option');
     defaultOption.value = '0';
     defaultOption.textContent = article && article.uses_employees
-      ? '— Beliebiger Mitarbeiter im Bereich —'
-      : '— Nicht zugeordnet —';
+      ? dgScriptText('— Beliebiger Mitarbeiter im Bereich —')
+      : dgScriptText('— Nicht zugeordnet —');
     employeeSelect.appendChild(defaultOption);
 
     let qualified = employees;
@@ -114,8 +114,8 @@
     }
     if (employeeHint) {
       employeeHint.textContent = showEmployees
-        ? 'Nur Mitarbeiter aus dem Bereich der Leistung. Ohne Auswahl wird ein freier Mitarbeiter gesucht.'
-        : 'Bei Leistungen ohne Bereich oder ohne Mitarbeiter im Bereich nicht relevant.';
+        ? dgScriptText('Nur Mitarbeiter aus dem Bereich der Leistung. Ohne Auswahl wird ein freier Mitarbeiter gesucht.')
+        : dgScriptText('Bei Leistungen ohne Bereich oder ohne Mitarbeiter im Bereich nicht relevant.');
     }
   }
 
@@ -125,7 +125,7 @@
       const option = document.createElement('option');
       option.value = '';
       option.textContent = isAvailabilityRequired()
-        ? 'Keine freien Termine an diesem Tag'
+        ? dgScriptText('Keine freien Termine an diesem Tag')
         : '—';
       timeSelect.appendChild(option);
       timeSelect.disabled = !isAvailabilityRequired();
@@ -164,7 +164,7 @@
       renderOptions([], '');
       const article = selectedArticle();
       const duration = article ? Number(article.work_minutes || 15) : 15;
-      setHint('Dauer: ' + duration + ' Min. · Raster: ' + (config.slotStepMinutes || 15) + ' Min.');
+      setHint(dgScriptText('Dauer: ') + duration + ' ' + dgScriptText('Min. · Raster:') + ' ' + (config.slotStepMinutes || 15) + ' ' + dgScriptText('Min.'));
       return;
     }
 
@@ -173,7 +173,7 @@
       if (!timeSelect.options.length || timeSelect.options[0].value === '') {
         renderOptions([], initialTime);
       }
-      setHint('Bei stornierten Terminen werden keine Arbeitszeiten geprüft.');
+      setHint(dgScriptText('Bei stornierten Terminen werden keine Arbeitszeiten geprüft.'));
       return;
     }
 
@@ -186,14 +186,14 @@
       params.set('exclude_booking_id', String(excludeBookingId));
     }
 
-    setHint('Freie Termine werden geladen …');
+    setHint(dgScriptText('Freie Termine werden geladen …'));
     timeSelect.disabled = true;
 
     fetch(apiUrl + '?' + params.toString(), { credentials: 'same-origin' })
       .then(function (response) { return response.json(); })
       .then(function (payload) {
         if (!payload || !payload.success) {
-          throw new Error((payload && payload.message) || 'Slots konnten nicht geladen werden.');
+          throw new Error((payload && payload.message) || dgScriptText('Slots konnten nicht geladen werden.'));
         }
         const data = payload.data || {};
         const slots = data.slots || [];
@@ -202,14 +202,14 @@
         const duration = data.duration_minutes || 15;
         setHint(
           slots.length
-            ? slots.length + ' freie Termine · Dauer ' + duration + ' Min.'
-            : 'Keine freien Termine an diesem Tag.',
+            ? slots.length + ' ' + dgScriptText('freie Termine · Dauer') + ' ' + duration + ' Min.'
+            : dgScriptText('Keine freien Termine an diesem Tag.'),
           slots.length === 0
         );
       })
       .catch(function (error) {
         renderOptions([], '');
-        setHint(error.message || 'Fehler beim Laden der Termine.', true);
+        setHint(error.message || dgScriptText('Fehler beim Laden der Termine.'), true);
       });
   }
 
@@ -238,7 +238,7 @@
     }
     if (!hiddenDatetime.value) {
       event.preventDefault();
-      setHint('Bitte Datum und Uhrzeit wählen.', true);
+      setHint(dgScriptText('Bitte Datum und Uhrzeit wählen.'), true);
     }
   });
 
@@ -256,7 +256,7 @@
     }
     if (!items || items.length === 0) {
       customerResults.hidden = false;
-      customerResults.innerHTML = '<div class="dg-voucher-contact-results__empty">Keine passenden Kontakte gefunden.</div>';
+      customerResults.innerHTML = '<div class="dg-voucher-contact-results__empty">' + dgScriptText('Keine passenden Kontakte gefunden.') + '</div>';
       return;
     }
     customerResults.hidden = false;
@@ -299,7 +299,7 @@
       .then(function (response) { return response.json(); })
       .then(function (payload) {
         if (!payload || !payload.success) {
-          throw new Error((payload && payload.message) || 'Kontakte konnten nicht geladen werden.');
+          throw new Error((payload && payload.message) || dgScriptText('Kontakte konnten nicht geladen werden.'));
         }
         renderCustomerResults((payload.data && payload.data.items) || []);
       })

@@ -19,7 +19,7 @@
     hallSelect.innerHTML = '';
     const empty = document.createElement('option');
     empty.value = '';
-    empty.textContent = '— wählen —';
+    empty.textContent = dgScriptText('— wählen —');
     hallSelect.appendChild(empty);
 
     allHallOptions.forEach(function (opt) {

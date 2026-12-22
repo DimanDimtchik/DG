@@ -29,17 +29,17 @@
     el.innerHTML = list
       .map(function (row) {
         var title = row.contact_name
-          ? 'Anruf: ' + row.contact_name
-          : 'Eingehender Anruf';
+          ? dgScriptText('Anruf: ') + row.contact_name
+          : dgScriptText('Eingehender Anruf');
         var phone = row.phone_display || row.phone || '';
         var link =
           row.contact_id > 0
             ? '<a class="dg-button dg-button--primary" href="/app?page=kontakte&action=edit&id=' +
               encodeURIComponent(String(row.contact_id)) +
-              '">Kontakt öffnen</a>'
+              '">' + dgScriptText('Kontakt öffnen') + '</a>'
             : '<a class="dg-button" href="/app?page=telefon&dial=' +
               encodeURIComponent(row.phone || '') +
-              '">Telefon</a>';
+              '">' + dgScriptText('Telefon') + '</a>';
         return (
           '<div class="dg-cti-popup" data-call-id="' +
           String(row.id) +
@@ -49,7 +49,7 @@
           escapeHtml(phone) +
           '</div><div class="dg-cti-popup__actions">' +
           link +
-          '<button type="button" class="dg-button dg-cti-popup__dismiss">Schließen</button></div></div>'
+          '<button type="button" class="dg-button dg-cti-popup__dismiss">' + dgScriptText('Schließen') + '</button></div></div>'
         );
       })
       .join('');

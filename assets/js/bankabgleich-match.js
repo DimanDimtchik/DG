@@ -49,7 +49,7 @@
         }
       }
       if (item.open_amount_display) {
-        meta.push(item.open_amount_display + ' € offen');
+        meta.push(item.open_amount_display + ' ' + dgScriptText('€ offen'));
       }
       btn.innerHTML =
         '<span class="dg-bank-match-results__main">' +

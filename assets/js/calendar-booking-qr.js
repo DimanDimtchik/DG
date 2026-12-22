@@ -38,7 +38,7 @@
       return;
     }
     if (!cat) {
-      picks.innerHTML = '<p class="dg-field-hint">Emoji-Katalog nicht geladen.</p>';
+      picks.innerHTML = '<p class="dg-field-hint">' + dgScriptText('Emoji-Katalog nicht geladen.') + '</p>';
       return;
     }
     if (countEl) {
@@ -47,7 +47,7 @@
     var groups = emojiSearchQuery ? cat.search(emojiSearchQuery) : cat.groups;
     if (!groups.length) {
       tabs.innerHTML = '';
-      picks.innerHTML = '<p class="dg-field-hint">Keine Treffer.</p>';
+      picks.innerHTML = '<p class="dg-field-hint">' + dgScriptText('Keine Treffer.') + '</p>';
       return;
     }
     if (!groups.some(function (g) { return g.id === emojiActiveGroup; })) {
@@ -358,37 +358,37 @@
 
   function renderPreview() {
     if (typeof window.QRCodeStyling === 'undefined') {
-      setStatus('QR-Bibliothek nicht geladen.', true);
+      setStatus(dgScriptText('QR-Bibliothek nicht geladen.'), true);
       return;
     }
     toggleCenterUi();
     harmonizeCircleStyles();
     var url = root.getAttribute('data-public-url') || '';
     if (!url) {
-      setStatus('Keine Buchungs-URL.', true);
+      setStatus(dgScriptText('Keine Buchungs-URL.'), true);
       return;
     }
     var source = centerSource();
     if (source === 'logo' && !root.getAttribute('data-logo-url')) {
-      setStatus('Kein CRM-Logo hinterlegt (Einstellungen → Schriften/Darstellung).', true);
+      setStatus(dgScriptText('Kein CRM-Logo hinterlegt (Einstellungen → Schriften/Darstellung).'), true);
       return;
     }
     if (source === 'favicon' && !root.getAttribute('data-favicon-url')) {
-      setStatus('Kein Favicon hinterlegt (Bilder → als Favicon setzen).', true);
+      setStatus(dgScriptText('Kein Favicon hinterlegt (Bilder → als Favicon setzen).'), true);
       return;
     }
     if (source === 'custom' && !customUrl) {
-      setStatus('Bitte ein Bild aus der Mediathek wählen.', true);
+      setStatus(dgScriptText('Bitte ein Bild aus der Mediathek wählen.'), true);
       return;
     }
     if (source === 'lucide' && !lucideIconId()) {
-      setStatus('Bitte ein Icon wählen.', true);
+      setStatus(dgScriptText('Bitte ein Icon wählen.'), true);
       return;
     }
 
     resolveCenterImageUrl().then(function (imageUrl) {
       if (source === 'lucide' && !imageUrl) {
-        setStatus('Icon konnte nicht geladen werden.', true);
+        setStatus(dgScriptText('Icon konnte nicht geladen werden.'), true);
         return;
       }
       var opts = readOptions(previewPixelSize(), imageUrl);
@@ -405,14 +405,14 @@
       try {
         qrInstance = new window.QRCodeStyling(opts.styling);
         qrInstance.append(host);
-        var tip = imageUrl ? 'Tipp: Mit dem Handy scannen und Lesbarkeit prüfen.' : '';
+        var tip = imageUrl ? dgScriptText('Tipp: Mit dem Handy scannen und Lesbarkeit prüfen.') : '';
         if (val('dg-qr-shape', 'square') === 'circle') {
-          tip = (tip ? tip + ' ' : '') + 'Kreis-Form: Module und Ecken wurden weicher gesetzt.';
+          tip = (tip ? tip + ' ' : '') + dgScriptText('Kreis-Form: Module und Ecken wurden weicher gesetzt.');
         }
         setStatus(tip);
         updateFlyerSheet();
       } catch (e) {
-        setStatus('QR-Code konnte nicht erzeugt werden.', true);
+        setStatus(dgScriptText('QR-Code konnte nicht erzeugt werden.'), true);
       }
     });
   }
@@ -473,13 +473,13 @@
       }
     }
 
-    var headline = val('dg-flyer-headline', 'Jetzt online Termin buchen');
+    var headline = val('dg-flyer-headline', dgScriptText('Jetzt online Termin buchen'));
     var headlineEl = document.getElementById('dg-flyer-headline-preview');
     if (headlineEl) {
       headlineEl.textContent = headline;
     }
 
-    var cta = val('dg-flyer-cta', 'Code scannen & Termin buchen');
+    var cta = val('dg-flyer-cta', dgScriptText('Code scannen & Termin buchen'));
     var pos = val('dg-flyer-cta-pos', 'below');
     var above = document.getElementById('dg-flyer-cta-above');
     var below = document.getElementById('dg-flyer-cta-below');
@@ -513,7 +513,7 @@
         flyerQrInstance = new window.QRCodeStyling(opts.styling);
         flyerQrInstance.append(host);
       } catch (ignore) {
-        host.textContent = 'QR nicht darstellbar';
+        host.textContent = dgScriptText('QR nicht darstellbar');
       }
     });
   }
@@ -550,7 +550,7 @@
       .then(function (qrUrl) {
         var win = window.open('', '_blank', 'width=900,height=1200');
         if (!win) {
-          setStatus('Popup blockiert — Druckfenster erlauben.', true);
+          setStatus(dgScriptText('Popup blockiert — Druckfenster erlauben.'), true);
           return;
         }
         var format = val('dg-flyer-format', 'a6');
@@ -567,7 +567,7 @@
             ? '<img class="logo" src="' + escapeHtml(logoUrl) + '" alt="">'
             : '';
         var pos = val('dg-flyer-cta-pos', 'below');
-        var cta = escapeHtml(val('dg-flyer-cta', 'Code scannen & Termin buchen'));
+        var cta = escapeHtml(val('dg-flyer-cta', dgScriptText('Code scannen & Termin buchen')));
         var ctaAbove = pos === 'above' ? '<p class="cta">' + cta + '</p>' : '';
         var ctaBelow = pos === 'below' ? '<p class="cta">' + cta + '</p>' : '';
         var bgCss =
@@ -580,7 +580,7 @@
               '");background-size:cover;background-position:center;'
             : '');
         win.document.write(
-          '<!doctype html><html><head><title>Flyer Druck</title><style>' +
+          '<!doctype html><html><head><title>' + dgScriptText('Flyer Druck') + '</title><style>' +
             '@page{size:' +
             pageSize +
             ';margin:0;}' +
@@ -642,10 +642,10 @@
             win.print();
           } catch (ignore) {}
         }, 400);
-        setStatus('Flyer-Druckvorschau geöffnet.');
+        setStatus(dgScriptText('Flyer-Druckvorschau geöffnet.'));
       })
       .catch(function () {
-        setStatus('Flyer-Druck fehlgeschlagen.', true);
+        setStatus(dgScriptText('Flyer-Druck fehlgeschlagen.'), true);
       });
   }
 
@@ -765,11 +765,11 @@
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          setStatus('Flyer-PNG heruntergeladen.');
+          setStatus(dgScriptText('Flyer-PNG heruntergeladen.'));
         });
       })
       .catch(function () {
-        setStatus('Flyer-PNG fehlgeschlagen.', true);
+        setStatus(dgScriptText('Flyer-PNG fehlgeschlagen.'), true);
       });
   }
 
@@ -832,7 +832,7 @@
 
   function download(extension) {
     if (typeof window.QRCodeStyling === 'undefined') {
-      setStatus('QR-Bibliothek nicht geladen.', true);
+      setStatus(dgScriptText('QR-Bibliothek nicht geladen.'), true);
       return;
     }
     harmonizeCircleStyles();
@@ -848,10 +848,10 @@
           })
         );
         instance.download({ name: opts.downloadName, extension: extension });
-        setStatus(extension === 'png' ? 'PNG heruntergeladen.' : 'SVG heruntergeladen.');
+        setStatus(extension === 'png' ? dgScriptText('PNG heruntergeladen.') : dgScriptText('SVG heruntergeladen.'));
       })
       .catch(function () {
-        setStatus('Download fehlgeschlagen.', true);
+        setStatus(dgScriptText('Download fehlgeschlagen.'), true);
       });
   }
 
@@ -868,18 +868,18 @@
 
   function printQr() {
     if (typeof window.QRCodeStyling === 'undefined') {
-      setStatus('QR-Bibliothek nicht geladen.', true);
+      setStatus(dgScriptText('QR-Bibliothek nicht geladen.'), true);
       return;
     }
     harmonizeCircleStyles();
     var win = window.open('', '_blank', 'width=800,height=900');
     if (!win) {
-      setStatus('Popup blockiert — Druckfenster erlauben.', true);
+      setStatus(dgScriptText('Popup blockiert — Druckfenster erlauben.'), true);
       return;
     }
     win.document.write(
-      '<!doctype html><html><head><title>QR-Code Druck</title></head><body>' +
-        '<p style="font-family:system-ui;text-align:center;margin-top:40px">QR wird vorbereitet …</p>' +
+      '<!doctype html><html><head><title>' + dgScriptText('QR-Code Druck') + '</title></head><body>' +
+        '<p style="font-family:system-ui;text-align:center;margin-top:40px">' + dgScriptText('QR wird vorbereitet …') + '</p>' +
         '</body></html>'
     );
     win.document.close();
@@ -942,7 +942,7 @@
           : '';
         win.document.open();
         win.document.write(
-          '<!doctype html><html><head><title>QR-Code Druck</title><style>' +
+          '<!doctype html><html><head><title>' + dgScriptText('QR-Code Druck') + '</title><style>' +
             'body{font-family:system-ui,sans-serif;text-align:center;padding:24px;color:#111;}' +
             '.frame{margin:0 auto;}' +
             '.frame img{display:block;max-width:min(90vw,520px);height:auto;}' +
@@ -964,13 +964,13 @@
             win.print();
           } catch (ignore) {}
         }, 350);
-        setStatus('Druckvorschau geöffnet.');
+        setStatus(dgScriptText('Druckvorschau geöffnet.'));
       })
       .catch(function () {
         try {
           win.close();
         } catch (ignore) {}
-        setStatus('Druckvorschau fehlgeschlagen — bitte PNG laden und daraus drucken.', true);
+        setStatus(dgScriptText('Druckvorschau fehlgeschlagen — bitte PNG laden und daraus drucken.'), true);
       });
   }
 
@@ -984,16 +984,16 @@
     var modal = document.createElement('div');
     modal.id = 'dg-qr-media-picker';
     modal.className = 'dg-modal';
-    var title = mode === 'flyer-bg' ? 'Hintergrundbild für Flyer' : 'Bild für QR-Mitte';
+    var title = mode === 'flyer-bg' ? dgScriptText('Hintergrundbild für Flyer') : dgScriptText('Bild für QR-Mitte');
     modal.innerHTML =
       '<div class="dg-modal__backdrop" data-close></div>' +
       '<div class="dg-modal__dialog dg-website-media-picker__dialog" role="dialog" aria-modal="true">' +
       '<header class="dg-modal__head"><h2>' +
       title +
       '</h2>' +
-      '<button type="button" class="dg-modal__close" data-close aria-label="Schließen">&times;</button></header>' +
-      '<div class="dg-modal__body" data-body><p class="dg-field-hint">Laden …</p></div>' +
-      '<footer class="dg-modal__foot"><button type="button" class="dg-button" data-close>Abbrechen</button></footer>' +
+      '<button type="button" class="dg-modal__close" data-close aria-label="' + dgScriptText('Schließen') + '">&times;</button></header>' +
+      '<div class="dg-modal__body" data-body><p class="dg-field-hint">' + dgScriptText('Laden …') + '</p></div>' +
+      '<footer class="dg-modal__foot"><button type="button" class="dg-button" data-close>' + dgScriptText('Abbrechen') + '</button></footer>' +
       '</div>';
     document.body.appendChild(modal);
     modal.addEventListener('click', function (ev) {
@@ -1014,7 +1014,7 @@
           items = payload.items;
         }
         if (!items.length) {
-          body.innerHTML = '<p>Keine Bilder in der Mediathek. Bitte unter „Bilder“ hochladen.</p>';
+          body.innerHTML = '<p>' + dgScriptText('Keine Bilder in der Mediathek. Bitte unter „Bilder“ hochladen.') + '</p>';
           return;
         }
         var html = '<div class="dg-website-media-picker__grid">';
@@ -1078,7 +1078,7 @@
       .catch(function () {
         var body = modal.querySelector('[data-body]');
         if (body) {
-          body.innerHTML = '<p>Mediathek konnte nicht geladen werden.</p>';
+          body.innerHTML = '<p>' + dgScriptText('Mediathek konnte nicht geladen werden.') + '</p>';
         }
       });
   }
