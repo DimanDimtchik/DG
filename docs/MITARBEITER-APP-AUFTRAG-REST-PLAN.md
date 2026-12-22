@@ -5,7 +5,7 @@
 > Auftrag: [`AUFTRAGSBEARBEITUNG-REST-PLAN.md`](AUFTRAGSBEARBEITUNG-REST-PLAN.md) · Mobile: [`MOBILE-APPS-PLAN.md`](MOBILE-APPS-PLAN.md) · bisherige App: [`MOBILE-MA-FLUTTER-REST-PLAN.md`](MOBILE-MA-FLUTTER-REST-PLAN.md) · CRM-Sprache: [`MEHRSPRACHIGKEIT-REST-PLAN.md`](MEHRSPRACHIGKEIT-REST-PLAN.md).  
 > **Nicht** diese Serie: CRM-Oberfläche neu übersetzen · Dokumentsprache · DATEV/ELSTER · stilles Buchen · Lagerabgang · AfA · GPS · Store-Upload · Kundenlogin in der Mitarbeiter-App · zweites Auftragsprodukt.
 
-Stand: **2026-12-22** — **MAA0 ✅** Plan · **MAA1a ✅** Schema · **MAA1b ✅** Zuweisung in der CRM-Akte · **MAA1c ✅** Staff-API Liste der eigenen Aufträge · **MAA2a ✅** Staff-API Akte ohne Beträge · **MAA2b ✅** App Liste und Akte · **MAA3a ✅** Staff-API Bemerkung · **MAA3b ✅** Staff-API Abnahme und Foto · **MAA3c ✅** Staff-API Standwechsel. Nächste Mini-ID: **MAA3d**. Letzte Migration auf diesem Stand: `195_order_job_event_contact.sql`. Die bauende Mini-ID nimmt die dann nächste freie Nummer.
+Stand: **2026-12-22** — **MAA0 ✅** Plan · **MAA1a ✅** Schema · **MAA1b ✅** Zuweisung in der CRM-Akte · **MAA1c ✅** Staff-API Liste der eigenen Aufträge · **MAA2a ✅** Staff-API Akte ohne Beträge · **MAA2b ✅** App Liste und Akte · **MAA3a ✅** Staff-API Bemerkung · **MAA3b ✅** Staff-API Abnahme und Foto · **MAA3c ✅** Staff-API Standwechsel · **MAA3d ✅** App Abnahme, Foto, Bemerkung, Stand. Nächste Mini-ID: **MAA4a**. Letzte Migration auf diesem Stand: `195_order_job_event_contact.sql`. Die bauende Mini-ID nimmt die dann nächste freie Nummer.
 
 ---
 
@@ -126,7 +126,7 @@ MAA4 darf parallel zu den Auftragswellen laufen, weil der Stamm das Team-Inventa
 | MAA3a | [x] 2026-12-22 Staff-API Bemerkung | 🟡 | `bin/mitarbeiter-app-maa3a-selftest.php` |
 | MAA3b | [x] 2026-12-22 Staff-API Abnahme und Foto | 🔴 | `bin/mitarbeiter-app-maa3b-selftest.php` |
 | MAA3c | [x] 2026-12-22 Staff-API Standwechsel ohne Abschluss und ohne Abbruch | 🔴 | `bin/mitarbeiter-app-maa3c-selftest.php` |
-| MAA3d | [ ] App Abnahme, Foto, Bemerkung, Stand | 🔴 | `bin/mitarbeiter-app-maa3d-selftest.php` |
+| MAA3d | [x] 2026-12-22 App Abnahme, Foto, Bemerkung, Stand | 🔴 | `bin/mitarbeiter-app-maa3d-selftest.php` |
 | MAA4a | [ ] Schema Halter, Ort, Kennzeichen, Ortshistorie | 🟡 | `bin/mitarbeiter-app-maa4a-selftest.php` |
 | MAA4b | [ ] CRM pflegt Halter, Kennzeichen und Ort | 🟡 | `bin/mitarbeiter-app-maa4b-selftest.php` |
 | MAA4c | [ ] Fundort lesen, Hinweistext | 🟡 | `bin/mitarbeiter-app-maa4c-selftest.php` |
@@ -290,6 +290,7 @@ Chat-Prompt:
 - Abnahme abhaken, Foto aus Kamera oder Galerie, Bemerkung, nächsten Stand wählen.
 - Gesperrter Wechsel zeigt den Grund. Erfolg lädt die Akte neu.
 - Android-Manifest in dieser ID nur, soweit der gewählte Bildweg es schon ohne neue Plattform-ID braucht. Die eigene Kamera-Freigabe bleibt MAA7b.
+- Erledigt. Die Akte hakt die Abnahme ab, hängt ein Foto aus Kamera oder Galerie an, schreibt eine Bemerkung und setzt den nächsten Stand ohne Abschluss und ohne Abbruch. Gesperrter Wechsel zeigt den Grund. Erfolg lädt die Akte neu.
 
 ### MAA4a — Schema Inventarort
 

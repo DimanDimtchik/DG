@@ -941,7 +941,13 @@ final class MobileStaffApi
             'equipment' => [],
             'acceptance' => null,
             'hours' => [],
+            'next_statuses' => self::staffNextStatuses($jobId, $status, $job),
+            'status_change_blocked' => false,
+            'status_change_block_reason' => '',
         ];
+        $blocked = OrderJobService::acceptanceBlocksChange($jobId);
+        $payload['status_change_blocked'] = $blocked;
+        $payload['status_change_block_reason'] = $blocked ? OrderJobService::acceptanceBlockMessage() : '';
 
         if (OrderFulfillmentSettings::moduleEnabled('dispatch')) {
             $payload['appointments'] = self::jobAppointments($jobId);
@@ -1041,6 +1047,35 @@ final class MobileStaffApi
             'original_name' => (string) ($row['original_name'] ?? ''),
             'created_at' => (string) ($row['created_at'] ?? ''),
         ];
+    }
+
+    /**
+     * Folgestände für die App. Abschluss und Abbruch fehlen. Offene Pflicht blendet die Liste nicht aus,
+     * damit der gesperrte Wechsel den Grund zeigen kann.
+     *
+     * @param array<string, mixed> $job
+     * @return list<array{key: string, label: string}>
+     */
+    private static function staffNextStatuses(int $jobId, string $fromStatus, array $job): array
+    {
+        if ($jobId < 1 || self::staffJobIsClosed($job)) {
+            return [];
+        }
+
+        $out = [];
+        foreach (OrderJobService::nextStatusLabels($fromStatus) as $key => $label) {
+            $status = strtolower(trim((string) $key));
+            if ($status === '' || OrderJobService::isCloseOrCancelStatus($status)) {
+                continue;
+            }
+            $text = trim((string) $label);
+            $out[] = [
+                'key' => $status,
+                'label' => $text !== '' ? $text : $status,
+            ];
+        }
+
+        return $out;
     }
 
     /**
