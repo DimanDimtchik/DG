@@ -295,6 +295,30 @@ final class MobileStaffApi
             MobileApi::ok(self::inventoryPayload($contactId));
         }
 
+        // MAA5b — Ort melden. Nur gehaltenes Mittel oder Mittel am eigenen offenen Auftrag.
+        $inventoryAction = $parts[2] ?? '';
+        if (
+            $head === 'inventory'
+            && $sub !== ''
+            && ctype_digit($sub)
+            && $inventoryAction === 'location'
+            && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST'
+        ) {
+            try {
+                $saved = self::reportInventoryLocation($contactId, (int) $sub, MobileApi::jsonBody());
+                if ($saved === null) {
+                    MobileApi::fail(404, 'Inventar nicht gefunden.', 'not_found');
+                }
+                MobileApi::ok($saved);
+            } catch (InvalidArgumentException $e) {
+                $message = $e->getMessage();
+                if ($message === 'Inventar nicht gefunden.') {
+                    MobileApi::fail(404, $message, 'not_found');
+                }
+                MobileApi::fail(400, $message, 'bad_request');
+            }
+        }
+
         // MAA1c — Liste der eigenen offenen Zuweisungen.
         if ($head === 'jobs' && $sub === '' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
             MobileApi::ok(self::jobsPayload($contactId));
@@ -775,7 +799,7 @@ final class MobileStaffApi
     /**
      * Offene Halter-Zuweisungen des angemeldeten Kontakts.
      * Persönliches Inventar hängt am Team, nicht am Auftragsschalter.
-     * Fremdes Inventar fehlt. Kein Melden des Orts.
+     * Fremdes Inventar fehlt. Der Ort wird getrennt gemeldet.
      *
      * @return array{items: list<array<string, mixed>>}
      */
@@ -848,6 +872,120 @@ final class MobileStaffApi
             'device' => 'Gerät',
             default => 'Sonstiges',
         };
+    }
+
+    /**
+     * Ort eines Mittels melden, das der Kontakt hält oder das an seinem offenen Auftrag hängt.
+     * Fremdes Mittel: null. Die Meldung bucht nicht und ändert keinen Artikelbestand.
+     *
+     * @param array<string, mixed> $input
+     * @return array<string, mixed>|null
+     */
+    public static function reportInventoryLocation(int $contactId, int $assetId, array $input): ?array
+    {
+        if ($contactId < 1 || $assetId < 1 || !Database::isConfigured()) {
+            return null;
+        }
+        if (!TeamAssetLocationService::schemaReady() || !self::staffMayReportLocation($contactId, $assetId)) {
+            return null;
+        }
+
+        $kind = strtolower(trim((string) ($input['location_kind'] ?? '')));
+        $placeId = isset($input['stock_place_id']) ? (int) $input['stock_place_id'] : 0;
+        $vehicleId = isset($input['location_vehicle_id']) ? (int) $input['location_vehicle_id'] : 0;
+        $note = (string) ($input['note'] ?? '');
+
+        $saved = TeamRepository::reportLocationByContact(
+            $assetId,
+            $contactId,
+            $kind,
+            $placeId > 0 ? $placeId : null,
+            $vehicleId > 0 ? $vehicleId : null,
+            $note
+        );
+
+        $read = TeamAssetLocationService::read($assetId);
+
+        return [
+            'item' => [
+                'id' => $assetId,
+                'location_kind' => is_array($read) ? (string) ($read['location_kind'] ?? $saved['location_kind']) : $saved['location_kind'],
+                'location_hint' => is_array($read)
+                    ? (string) ($read['hint'] ?? TeamAssetLocationService::HINT_UNKNOWN)
+                    : TeamAssetLocationService::HINT_UNKNOWN,
+                'stock_place_id' => $saved['stock_place_id'],
+                'location_vehicle_id' => $saved['location_vehicle_id'],
+            ],
+            'history_id' => (int) ($saved['history_id'] ?? 0),
+        ];
+    }
+
+    private static function staffMayReportLocation(int $contactId, int $assetId): bool
+    {
+        if (self::staffHoldsAsset($contactId, $assetId)) {
+            return true;
+        }
+
+        return self::staffOpenJobHasAsset($contactId, $assetId);
+    }
+
+    private static function staffHoldsAsset(int $contactId, int $assetId): bool
+    {
+        try {
+            $stmt = Database::pdo()->prepare(
+                'SELECT id FROM dg_team_asset_holders
+                 WHERE team_asset_id = :asset
+                   AND contact_id = :contact
+                   AND held_until IS NULL
+                 LIMIT 1'
+            );
+            $stmt->execute([
+                'asset' => $assetId,
+                'contact' => $contactId,
+            ]);
+
+            return (int) $stmt->fetchColumn() > 0;
+        } catch (Throwable) {
+            return false;
+        }
+    }
+
+    private static function staffOpenJobHasAsset(int $contactId, int $assetId): bool
+    {
+        if (!OrderFulfillmentSettings::isEnabled() || !OrderFulfillmentSettings::moduleEnabled('equipment')) {
+            return false;
+        }
+
+        try {
+            $stmt = Database::pdo()->prepare(
+                'SELECT e.job_id
+                 FROM dg_order_job_equipment e
+                 INNER JOIN dg_order_job_assignees a ON a.job_id = e.job_id
+                 WHERE e.team_asset_id = :asset
+                   AND a.contact_id = :contact
+                   AND a.released_at IS NULL
+                   AND e.end_date IS NULL'
+            );
+            $stmt->execute([
+                'asset' => $assetId,
+                'contact' => $contactId,
+            ]);
+            $jobIds = $stmt->fetchAll(PDO::FETCH_COLUMN);
+        } catch (Throwable) {
+            return false;
+        }
+
+        foreach ($jobIds as $jobId) {
+            $job = OrderJobRepository::findById((int) $jobId);
+            if ($job === null || (int) ($job['id'] ?? 0) < 1) {
+                continue;
+            }
+            if (!self::staffJobIsClosed($job)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
