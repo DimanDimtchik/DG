@@ -290,6 +290,11 @@ final class MobileStaffApi
             MobileApi::ok(self::signaturePayload($contactId));
         }
 
+        // MAA5a — eigenes Inventar. Nur offene Halterschaft des angemeldeten Kontakts.
+        if ($head === 'inventory' && $sub === '' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
+            MobileApi::ok(self::inventoryPayload($contactId));
+        }
+
         // MAA1c — Liste der eigenen offenen Zuweisungen.
         if ($head === 'jobs' && $sub === '' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
             MobileApi::ok(self::jobsPayload($contactId));
@@ -768,6 +773,84 @@ final class MobileStaffApi
     }
 
     /**
+     * Offene Halter-Zuweisungen des angemeldeten Kontakts.
+     * Persönliches Inventar hängt am Team, nicht am Auftragsschalter.
+     * Fremdes Inventar fehlt. Kein Melden des Orts.
+     *
+     * @return array{items: list<array<string, mixed>>}
+     */
+    public static function inventoryPayload(int $contactId): array
+    {
+        return [
+            'items' => self::listOwnHeldInventory($contactId),
+        ];
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    private static function listOwnHeldInventory(int $contactId): array
+    {
+        if ($contactId < 1 || !Database::isConfigured() || !TeamAssetLocationService::schemaReady()) {
+            return [];
+        }
+
+        try {
+            $stmt = Database::pdo()->prepare(
+                'SELECT a.id, a.kind, a.name, a.inventory_no, a.license_plate, h.held_from
+                 FROM dg_team_asset_holders h
+                 INNER JOIN dg_team_assets a ON a.id = h.team_asset_id
+                 WHERE h.contact_id = :contact AND h.held_until IS NULL
+                 ORDER BY a.name ASC, a.id ASC'
+            );
+            $stmt->execute(['contact' => $contactId]);
+            $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (Throwable) {
+            return [];
+        }
+
+        $out = [];
+        foreach ($rows as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $assetId = (int) ($row['id'] ?? 0);
+            if ($assetId < 1) {
+                continue;
+            }
+            $kind = strtolower(trim((string) ($row['kind'] ?? 'other')));
+            if (!in_array($kind, ['vehicle', 'device', 'other'], true)) {
+                $kind = 'other';
+            }
+            $read = TeamAssetLocationService::read($assetId);
+            $out[] = [
+                'id' => $assetId,
+                'kind' => $kind,
+                'kind_label' => self::inventoryKindLabel($kind),
+                'name' => (string) ($row['name'] ?? ''),
+                'inventory_no' => (string) ($row['inventory_no'] ?? ''),
+                'license_plate' => $kind === 'vehicle' ? trim((string) ($row['license_plate'] ?? '')) : '',
+                'held_from' => (string) ($row['held_from'] ?? ''),
+                'location_kind' => is_array($read) ? (string) ($read['location_kind'] ?? 'unknown') : 'unknown',
+                'location_hint' => is_array($read)
+                    ? (string) ($read['hint'] ?? TeamAssetLocationService::HINT_UNKNOWN)
+                    : TeamAssetLocationService::HINT_UNKNOWN,
+            ];
+        }
+
+        return $out;
+    }
+
+    private static function inventoryKindLabel(string $kind): string
+    {
+        return match ($kind) {
+            'vehicle' => 'Fahrzeug',
+            'device' => 'Gerät',
+            default => 'Sonstiges',
+        };
+    }
+
+    /**
      * Eigene offene Aufträge des angemeldeten Kontakts.
      * Hauptswitch aus: leere Liste und Hinweis. Keine Beträge. Noch keine Akte.
      *
@@ -886,7 +969,7 @@ final class MobileStaffApi
 
     /**
      * Akte eines eigenen Kopfes. Fremd, gelöst oder Hauptswitch aus: null.
-     * Keine Beträge, keine Belegkette, kein Snapshot, kein Fundhinweis. Legt nichts an.
+     * Keine Beträge, keine Belegkette, kein Snapshot. Legt nichts an.
      *
      * @return array<string, mixed>|null
      */
@@ -1379,7 +1462,8 @@ final class MobileStaffApi
     }
 
     /**
-     * Zugewiesene Mittel ohne Fundhinweis. Der Hinweis folgt in einer späteren Mini-ID.
+     * Zugewiesene Mittel mit Fundhinweis aus dem gespeicherten Ort.
+     * Einsatzmittel aus: der Aufrufer liefert eine leere Liste.
      *
      * @return list<array<string, mixed>>
      */
@@ -1396,12 +1480,14 @@ final class MobileStaffApi
             if (!is_array($row)) {
                 continue;
             }
+            $assetId = (int) ($row['team_asset_id'] ?? 0);
             $out[] = [
                 'id' => (int) ($row['id'] ?? 0),
                 'label' => (string) ($row['label'] ?? ''),
                 'start_date' => (string) ($row['start_date'] ?? ''),
                 'end_date' => (string) ($row['end_date'] ?? ''),
                 'note' => (string) ($row['note'] ?? ''),
+                'location_hint' => TeamAssetLocationService::hintForEquipment($assetId > 0 ? $assetId : null),
             ];
         }
 

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * MAA2a — Staff-API liest die Akte ohne Beträge. Ohne fremde Instanz-DB.
- * Kein Schreiben, kein Fundhinweis, keine App-Maske.
+ * Kein Schreiben, keine App-Maske. Der Fundhinweis folgt in der Inventar-ID.
  *
  * Usage: php bin/mitarbeiter-app-maa2a-selftest.php
  */
@@ -81,8 +81,8 @@ assertMaa2a(str_contains($api, 'ctype_digit($sub)'), 'Akte nimmt die Auftragsken
 assertMaa2a(str_contains($api, "REQUEST_METHOD'] ?? '') === 'GET'"), 'Akte ist ein GET');
 assertMaa2a(str_contains($api, "MobileApi::fail(404, 'Auftrag nicht gefunden.'"), 'fremder oder gelöster Kopf antwortet mit 404');
 assertMaa2a(str_contains($api, 'released_at IS NULL'), 'nur offene Zuweisung');
-assertMaa2a(!str_contains($api, 'location_hint'), 'noch kein Fundhinweis');
-assertMaa2a(!str_contains($api, 'Fundort'), 'Akte nennt noch keinen Fundort');
+assertMaa2a(str_contains($api, 'location_hint'), 'Akte liefert den Fundhinweis');
+assertMaa2a(str_contains($api, 'TeamAssetLocationService::hintForEquipment'), 'Hinweis kommt aus dem Lesedienst');
 assertMaa2a(!preg_match('/ganz-om|iqstrom|kontur-cosmetics|ganz-soft/i', $api), 'Staff-API ohne Tenant-Hardcode');
 assertMaa2a(str_contains($api, 'function jobFilePayload('), 'Lesen der Akte bleibt ein eigener Aufruf');
 
@@ -126,6 +126,7 @@ require $root . '/src/Order/OrderJobTimeService.php';
 require $root . '/src/Order/OrderJobAcceptanceService.php';
 require $root . '/src/Order/OrderJobAcceptancePhotoStorage.php';
 require $root . '/src/Order/OrderJobDispatchService.php';
+require $root . '/src/Hr/TeamAssetLocationService.php';
 require $root . '/src/Mobile/MobileStaffApi.php';
 
 Database::$pdo = new PDO('sqlite::memory:');
@@ -426,8 +427,8 @@ $equipment = $file['equipment'] ?? null;
 assertMaa2a(is_array($equipment) && count($equipment) === 1, 'zugewiesenes Mittel');
 assertMaa2a(str_contains((string) ($equipment[0]['label'] ?? ''), 'Messgeraet'), 'Mittel nennt den Namen');
 assertMaa2a(str_contains((string) ($equipment[0]['label'] ?? ''), 'INV-5'), 'Mittel nennt die Inventarnummer');
-assertMaa2a(!array_key_exists('location_hint', $equipment[0]), 'Mittel ohne Fundhinweis');
-assertMaa2a(!str_contains((string) json_encode($equipment, JSON_UNESCAPED_UNICODE), 'Lager'), 'Mittel nennt noch keinen Lagerort');
+assertMaa2a(array_key_exists('location_hint', $equipment[0]), 'Mittel hat den Fundhinweis');
+assertMaa2a(($equipment[0]['location_hint'] ?? '') === 'Ort noch nicht erfasst.', 'ohne Ortsschema sagt der Hinweis, dass der Ort fehlt');
 
 $acceptance = $file['acceptance'] ?? null;
 assertMaa2a(is_array($acceptance), 'Abnahme ist lesbar');

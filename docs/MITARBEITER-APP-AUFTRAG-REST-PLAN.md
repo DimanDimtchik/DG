@@ -5,7 +5,7 @@
 > Auftrag: [`AUFTRAGSBEARBEITUNG-REST-PLAN.md`](AUFTRAGSBEARBEITUNG-REST-PLAN.md) · Mobile: [`MOBILE-APPS-PLAN.md`](MOBILE-APPS-PLAN.md) · bisherige App: [`MOBILE-MA-FLUTTER-REST-PLAN.md`](MOBILE-MA-FLUTTER-REST-PLAN.md) · CRM-Sprache: [`MEHRSPRACHIGKEIT-REST-PLAN.md`](MEHRSPRACHIGKEIT-REST-PLAN.md).  
 > **Nicht** diese Serie: CRM-Oberfläche neu übersetzen · Dokumentsprache · DATEV/ELSTER · stilles Buchen · Lagerabgang · AfA · GPS · Store-Upload · Kundenlogin in der Mitarbeiter-App · zweites Auftragsprodukt.
 
-Stand: **2026-12-22** — **MAA0 ✅** Plan · **MAA1a ✅** Schema · **MAA1b ✅** Zuweisung in der CRM-Akte · **MAA1c ✅** Staff-API Liste der eigenen Aufträge · **MAA2a ✅** Staff-API Akte ohne Beträge · **MAA2b ✅** App Liste und Akte · **MAA3a ✅** Staff-API Bemerkung · **MAA3b ✅** Staff-API Abnahme und Foto · **MAA3c ✅** Staff-API Standwechsel · **MAA3d ✅** App Abnahme, Foto, Bemerkung, Stand · **MAA4a ✅** Schema Halter, Ort, Kennzeichen, Ortshistorie · **MAA4b ✅** CRM pflegt Halter, Kennzeichen und Ort · **MAA4c ✅** Fundort lesen, Hinweistext. Nächste Mini-ID: **MAA5a**. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Die bauende Mini-ID nimmt die dann nächste freie Nummer.
+Stand: **2026-12-22** — **MAA0 ✅** Plan · **MAA1a ✅** Schema · **MAA1b ✅** Zuweisung in der CRM-Akte · **MAA1c ✅** Staff-API Liste der eigenen Aufträge · **MAA2a ✅** Staff-API Akte ohne Beträge · **MAA2b ✅** App Liste und Akte · **MAA3a ✅** Staff-API Bemerkung · **MAA3b ✅** Staff-API Abnahme und Foto · **MAA3c ✅** Staff-API Standwechsel · **MAA3d ✅** App Abnahme, Foto, Bemerkung, Stand · **MAA4a ✅** Schema Halter, Ort, Kennzeichen, Ortshistorie · **MAA4b ✅** CRM pflegt Halter, Kennzeichen und Ort · **MAA4c ✅** Fundort lesen, Hinweistext · **MAA5a ✅** Staff-API eigenes Inventar und Fundhinweis am Auftrag. Nächste Mini-ID: **MAA5b**. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Die bauende Mini-ID nimmt die dann nächste freie Nummer.
 
 ---
 
@@ -130,7 +130,7 @@ MAA4 darf parallel zu den Auftragswellen laufen, weil der Stamm das Team-Inventa
 | MAA4a | [x] 2026-12-22 Schema Halter, Ort, Kennzeichen, Ortshistorie | 🟡 | `bin/mitarbeiter-app-maa4a-selftest.php` |
 | MAA4b | [x] 2026-12-22 CRM pflegt Halter, Kennzeichen und Ort | 🟡 | `bin/mitarbeiter-app-maa4b-selftest.php` |
 | MAA4c | [x] 2026-12-22 Fundort lesen, Hinweistext | 🟡 | `bin/mitarbeiter-app-maa4c-selftest.php` |
-| MAA5a | [ ] Staff-API eigenes Inventar und Fundhinweis am Auftrag | 🟡 | `bin/mitarbeiter-app-maa5a-selftest.php` |
+| MAA5a | [x] 2026-12-22 Staff-API eigenes Inventar und Fundhinweis am Auftrag | 🟡 | `bin/mitarbeiter-app-maa5a-selftest.php` |
 | MAA5b | [ ] Staff-API Ort melden | 🟡 | `bin/mitarbeiter-app-maa5b-selftest.php` |
 | MAA5c | [ ] App Inventar, Fundhinweis, Ort melden | 🟡 | `bin/mitarbeiter-app-maa5c-selftest.php` |
 | MAA6a | [ ] Sprachkatalog und Wahl in der Mitarbeiter-App | 🟡 | `bin/mitarbeiter-app-maa6a-selftest.php` |
@@ -339,6 +339,7 @@ Chat-Prompt:
 - `GET /api/mobile/staff/inventory` listet offene Halter-Zuweisungen des Kontakts.
 - Am eigenen Auftrag steht je Einsatzmittel der Hinweis aus MAA4c.
 - Fremdes Inventar ohne eigenen Auftrag und ohne eigene Halterschaft fehlt.
+- Erledigt. `GET /api/mobile/staff/inventory` listet nur offene eigene Halterschaft. Am eigenen Auftrag steht je Einsatzmittel der Hinweis aus dem Lesedienst. Persönliches Inventar bleibt sichtbar, wenn die Auftragsbearbeitung oder die Einsatzmittel aus sind. Noch kein Melden des Orts, noch keine App-Maske.
 
 ### MAA5b — Ort melden
 
