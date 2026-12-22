@@ -189,18 +189,44 @@ $keepDocLine = static function (string $line) use ($docText): string {
   </div>
 <?php endif; ?>
 
-<h2><?= View::escape($docText('crm.documents.positions', 'Positionen')) ?></h2>
+<?php
+$mailOn = !empty($forEmail);
+$mailPosTableAttr = $mailOn
+    ? ' cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;width:100%;border:1px solid #dfe3ea;margin:8px 0 12px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#1c2330;"'
+    : '';
+$mailThStyle = $mailOn
+    ? ' style="padding:8px 10px;background-color:#f4f6f9;border-bottom:1px solid #dfe3ea;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:600;color:#5c6678;text-align:left;vertical-align:bottom;"'
+    : '';
+$mailThNumStyle = $mailOn
+    ? ' style="padding:8px 10px;background-color:#f4f6f9;border-bottom:1px solid #dfe3ea;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:600;color:#5c6678;text-align:right;white-space:nowrap;vertical-align:bottom;"'
+    : '';
+$mailTdBase = 'padding:8px 10px;border-bottom:1px solid #dfe3ea;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#1c2330;text-align:left;vertical-align:top;';
+$mailTdStyle = $mailOn ? ' style="' . $mailTdBase . '"' : '';
+$mailTdNumStyle = $mailOn
+    ? ' style="padding:8px 10px;border-bottom:1px solid #dfe3ea;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#1c2330;text-align:right;white-space:nowrap;vertical-align:top;"'
+    : '';
+$mailTotalsAttr = $mailOn
+    ? ' cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;width:100%;margin:0 0 12px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#1c2330;"'
+    : '';
+$mailSumTdStyle = $mailOn
+    ? ' style="padding:8px 10px;border-top:2px solid #b8942f;border-bottom:none;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;color:#1c2330;text-align:left;vertical-align:top;"'
+    : '';
+$mailSumTdNumStyle = $mailOn
+    ? ' style="padding:8px 10px;border-top:2px solid #b8942f;border-bottom:none;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;color:#1c2330;text-align:right;white-space:nowrap;vertical-align:top;"'
+    : '';
+?>
+<h2<?= $mailOn ? ' style="font-size:16px;font-weight:700;margin:16px 0 8px;color:#1c2330;font-family:Arial,Helvetica,sans-serif;"' : '' ?>><?= View::escape($docText('crm.documents.positions', 'Positionen')) ?></h2>
 <?php if ($items === []) : ?>
   <p><?= View::escape($docText('crm.documents.no_positions', 'Keine Positionen erfasst.')) ?></p>
 <?php else : ?>
-  <table class="vd-positions">
+  <table class="vd-positions"<?= $mailPosTableAttr ?>>
     <thead>
       <tr>
-        <th><?= View::escape($docText('crm.documents.col.description', 'Bezeichnung')) ?></th>
-        <th class="num"><?= View::escape($docText('crm.documents.col.quantity', 'Menge')) ?></th>
-        <th class="num"><?= View::escape($docText('crm.documents.col.unit_price', 'Einzelpreis')) ?></th>
-        <th class="num"><?= View::escape($docText('crm.documents.col.vat', 'USt %')) ?></th>
-        <th class="num"><?= View::escape($docText('crm.documents.col.gross', 'Brutto')) ?></th>
+        <th<?= $mailThStyle ?>><?= View::escape($docText('crm.documents.col.description', 'Bezeichnung')) ?></th>
+        <th class="num"<?= $mailThNumStyle ?>><?= View::escape($docText('crm.documents.col.quantity', 'Menge')) ?></th>
+        <th class="num"<?= $mailThNumStyle ?>><?= View::escape($docText('crm.documents.col.unit_price', 'Einzelpreis')) ?></th>
+        <th class="num"<?= $mailThNumStyle ?>><?= View::escape($docText('crm.documents.col.vat', 'USt %')) ?></th>
+        <th class="num"<?= $mailThNumStyle ?>><?= View::escape($docText('crm.documents.col.gross', 'Brutto')) ?></th>
       </tr>
     </thead>
     <tbody>
@@ -210,24 +236,32 @@ $keepDocLine = static function (string $line) use ($docText): string {
           if ($title === '') {
               continue;
           }
+          $titleStyle = '';
+          if ($mailOn) {
+              $titleStyle = ' style="' . $mailTdBase
+                  . (!empty($item['is_gift_sale']) ? 'font-size:12px;line-height:1.35;' : '')
+                  . '"';
+          } elseif (!empty($item['is_gift_sale'])) {
+              $titleStyle = ' style="font-size:12px;line-height:1.35;"';
+          }
         ?>
         <tr>
-          <td<?= !empty($item['is_gift_sale']) ? ' style="font-size:12px;line-height:1.35;"' : '' ?>><?= nl2br(View::escape($title)) ?></td>
-          <td class="num"><?= View::escape((string) ($item['quantity'] ?? '1')) ?> <?= View::escape((string) ($item['unit'] ?? '')) ?></td>
-          <td class="num"><?= View::keep($fmt($item['unit_price_gross'] ?? 0) . ' €') ?></td>
-          <td class="num"><?= (int) ($item['tax_rate'] ?? 19) ?> %</td>
-          <td class="num"><?= View::keep($fmt($item['gross_amount'] ?? 0) . ' €') ?></td>
+          <td<?= $titleStyle ?>><?= nl2br(View::escape($title)) ?></td>
+          <td class="num"<?= $mailTdNumStyle ?>><?= View::escape((string) ($item['quantity'] ?? '1')) ?> <?= View::escape((string) ($item['unit'] ?? '')) ?></td>
+          <td class="num"<?= $mailTdNumStyle ?>><?= View::keep($fmt($item['unit_price_gross'] ?? 0) . ' €') ?></td>
+          <td class="num"<?= $mailTdNumStyle ?>><?= (int) ($item['tax_rate'] ?? 19) ?> %</td>
+          <td class="num"<?= $mailTdNumStyle ?>><?= View::keep($fmt($item['gross_amount'] ?? 0) . ' €') ?></td>
         </tr>
       <?php endforeach; ?>
     </tbody>
   </table>
 <?php endif; ?>
 
-<table class="vd-totals">
+<table class="vd-totals"<?= $mailTotalsAttr ?>>
   <tbody>
     <tr>
-      <td><?= View::escape($docText('crm.documents.subtotal_net', 'Zwischensumme (netto)')) ?></td>
-      <td class="num"><?= View::keep($fmt($totals['net'] ?? 0) . ' €') ?></td>
+      <td<?= $mailTdStyle ?>><?= View::escape($docText('crm.documents.subtotal_net', 'Zwischensumme (netto)')) ?></td>
+      <td class="num"<?= $mailTdNumStyle ?>><?= View::keep($fmt($totals['net'] ?? 0) . ' €') ?></td>
     </tr>
     <?php foreach (($totals['by_rate'] ?? []) as $taxRow) : ?>
       <?php
@@ -238,19 +272,19 @@ $keepDocLine = static function (string $line) use ($docText): string {
           : $docFill('crm.documents.vat_plus', ['rate' => (string) $rate], 'zzgl. ' . $rate . ' % USt.');
       ?>
       <tr>
-        <td><?= View::escape($label) ?></td>
-        <td class="num"><?= $taxAmt == 0.0 && $rate === 0 ? '—' : View::keep($fmt($taxAmt) . ' €') ?></td>
+        <td<?= $mailTdStyle ?>><?= View::escape($label) ?></td>
+        <td class="num"<?= $mailTdNumStyle ?>><?= $taxAmt == 0.0 && $rate === 0 ? '—' : View::keep($fmt($taxAmt) . ' €') ?></td>
       </tr>
     <?php endforeach; ?>
     <?php if (($totals['by_rate'] ?? []) === [] && VoucherRepository::parseMoney($totals['tax'] ?? 0) > 0) : ?>
       <tr>
-        <td><?= View::escape($docText('crm.documents.vat_plus_generic', 'zzgl. Umsatzsteuer')) ?></td>
-        <td class="num"><?= View::keep($fmt($totals['tax'] ?? 0) . ' €') ?></td>
+        <td<?= $mailTdStyle ?>><?= View::escape($docText('crm.documents.vat_plus_generic', 'zzgl. Umsatzsteuer')) ?></td>
+        <td class="num"<?= $mailTdNumStyle ?>><?= View::keep($fmt($totals['tax'] ?? 0) . ' €') ?></td>
       </tr>
     <?php endif; ?>
     <tr class="total">
-      <td><?= View::escape($docText('crm.documents.total', 'Gesamtbetrag')) ?></td>
-      <td class="num"><?= View::keep($fmt($totals['gross'] ?? 0) . ' €') ?></td>
+      <td<?= $mailSumTdStyle ?>><?= View::escape($docText('crm.documents.total', 'Gesamtbetrag')) ?></td>
+      <td class="num"<?= $mailSumTdNumStyle ?>><?= View::keep($fmt($totals['gross'] ?? 0) . ' €') ?></td>
     </tr>
     <?php
       $discountAmountPrint = VoucherRepository::parseMoney($voucher['discount_amount'] ?? 0);
@@ -265,8 +299,8 @@ $keepDocLine = static function (string $line) use ($docText): string {
     ?>
     <?php if ($discountAmountPrint > 0.0) : ?>
       <tr>
-        <td><?= View::escape($docText('crm.documents.discount', 'Abzgl. Rabatt / Skonto')) ?></td>
-        <td class="num">− <?= View::keep($fmt($discountAmountPrint) . ' €') ?></td>
+        <td<?= $mailTdStyle ?>><?= View::escape($docText('crm.documents.discount', 'Abzgl. Rabatt / Skonto')) ?></td>
+        <td class="num"<?= $mailTdNumStyle ?>>− <?= View::keep($fmt($discountAmountPrint) . ' €') ?></td>
       </tr>
     <?php endif; ?>
     <?php foreach ($giftRedemptionRows as $gPrintRow) : ?>
@@ -283,14 +317,14 @@ $keepDocLine = static function (string $line) use ($docText): string {
         }
       ?>
       <tr>
-        <td><?= View::escape($docFill('crm.documents.voucher_deduct_named', ['label' => $gLabel], 'Abzgl. Gutschein ' . $gLabel)) ?></td>
-        <td class="num">− <?= View::keep($fmt($gAmt) . ' €') ?></td>
+        <td<?= $mailTdStyle ?>><?= View::escape($docFill('crm.documents.voucher_deduct_named', ['label' => $gLabel], 'Abzgl. Gutschein ' . $gLabel)) ?></td>
+        <td class="num"<?= $mailTdNumStyle ?>>− <?= View::keep($fmt($gAmt) . ' €') ?></td>
       </tr>
     <?php endforeach; ?>
     <?php if ($giftRedeemedPrint > 0.0 && $giftRedemptionRows === []) : ?>
       <tr>
-        <td><?= View::escape($docText('crm.documents.voucher_deduct', 'Abzgl. Gutschein')) ?></td>
-        <td class="num">− <?= View::keep($fmt($giftRedeemedPrint) . ' €') ?></td>
+        <td<?= $mailTdStyle ?>><?= View::escape($docText('crm.documents.voucher_deduct', 'Abzgl. Gutschein')) ?></td>
+        <td class="num"<?= $mailTdNumStyle ?>>− <?= View::keep($fmt($giftRedeemedPrint) . ' €') ?></td>
       </tr>
     <?php endif; ?>
     <?php
@@ -303,26 +337,26 @@ $keepDocLine = static function (string $line) use ($docText): string {
     ?>
     <?php if ($showGiftDue) : ?>
       <tr class="total">
-        <td><strong><?= View::escape($docText('crm.documents.amount_due', 'Zahlbetrag')) ?></strong></td>
-        <td class="num"><strong><?= View::keep($fmt($amountDuePrint) . ' €') ?></strong></td>
+        <td<?= $mailSumTdStyle ?>><strong><?= View::escape($docText('crm.documents.amount_due', 'Zahlbetrag')) ?></strong></td>
+        <td class="num"<?= $mailSumTdNumStyle ?>><strong><?= View::keep($fmt($amountDuePrint) . ' €') ?></strong></td>
       </tr>
     <?php endif; ?>
     <?php if (is_array($finalSummary) && ($finalSummary['partials'] ?? []) !== []) : ?>
       <?php foreach ($finalSummary['partials'] as $partial) : ?>
         <tr>
-          <td>
+          <td<?= $mailTdStyle ?>>
             <?= View::escape($docText('crm.documents.deposit_deduct', 'Abzgl. Anzahlung')) ?>
             <?= View::keep((string) (($partial['invoice_number'] ?? '') !== '' ? $partial['invoice_number'] : ('#' . (int) ($partial['id'] ?? 0)))) ?>
             <?php if (($partial['voucher_date'] ?? '') !== '') : ?>
               (<?= View::keep(View::formatDateDeLabel((string) $partial['voucher_date'])) ?>)
             <?php endif; ?>
           </td>
-          <td class="num">− <?= View::keep(trim((string) ($partial['gross_display'] ?? '')) . ' €') ?></td>
+          <td class="num"<?= $mailTdNumStyle ?>>− <?= View::keep(trim((string) ($partial['gross_display'] ?? '')) . ' €') ?></td>
         </tr>
       <?php endforeach; ?>
       <tr class="total">
-        <td><strong><?= View::escape($docText('crm.documents.remaining', 'Restbetrag')) ?></strong></td>
-        <td class="num"><strong><?= View::keep(trim((string) ($finalSummary['remaining_display'] ?? '0,00')) . ' €') ?></strong></td>
+        <td<?= $mailSumTdStyle ?>><strong><?= View::escape($docText('crm.documents.remaining', 'Restbetrag')) ?></strong></td>
+        <td class="num"<?= $mailSumTdNumStyle ?>><strong><?= View::keep(trim((string) ($finalSummary['remaining_display'] ?? '0,00')) . ' €') ?></strong></td>
       </tr>
     <?php endif; ?>
   </tbody>
