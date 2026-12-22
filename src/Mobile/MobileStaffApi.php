@@ -290,9 +290,25 @@ final class MobileStaffApi
             MobileApi::ok(self::signaturePayload($contactId));
         }
 
-        // MAA1c — Liste der eigenen offenen Zuweisungen. Noch keine Akte.
+        // MAA1c — Liste der eigenen offenen Zuweisungen.
         if ($head === 'jobs' && $sub === '' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
             MobileApi::ok(self::jobsPayload($contactId));
+        }
+
+        // MAA2a — Akte nur bei offener eigener Zuweisung. Kein Schreiben.
+        $jobPath = $parts[2] ?? '';
+        if (
+            $head === 'jobs'
+            && $sub !== ''
+            && $jobPath === ''
+            && ctype_digit($sub)
+            && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET'
+        ) {
+            $file = self::jobFilePayload($contactId, (int) $sub);
+            if ($file === null) {
+                MobileApi::fail(404, 'Auftrag nicht gefunden.', 'not_found');
+            }
+            MobileApi::ok($file);
         }
 
         MobileApi::fail(404, 'Unbekannter Mitarbeiter-Endpunkt.', 'not_found');
@@ -760,5 +776,430 @@ final class MobileStaffApi
         }
 
         return trim((string) ($row['first_name'] ?? '') . ' ' . (string) ($row['last_name'] ?? ''));
+    }
+
+    /**
+     * Akte eines eigenen Kopfes. Fremd, gelöst oder Hauptswitch aus: null.
+     * Keine Beträge, keine Belegkette, kein Snapshot, kein Fundhinweis. Legt nichts an.
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function jobFilePayload(int $contactId, int $jobId): ?array
+    {
+        if ($contactId < 1 || $jobId < 1 || !Database::isConfigured()) {
+            return null;
+        }
+        if (!OrderFulfillmentSettings::isEnabled()) {
+            return null;
+        }
+        if (!self::hasOpenAssignment($contactId, $jobId)) {
+            return null;
+        }
+
+        $job = OrderJobRepository::findById($jobId);
+        if ($job === null || (int) ($job['id'] ?? 0) < 1) {
+            return null;
+        }
+
+        $rootId = (int) ($job['root_voucher_id'] ?? 0);
+        $root = $rootId > 0 ? OrderJobRepository::findVoucher($rootId) : null;
+        $status = strtolower(trim((string) ($job['fulfillment_status'] ?? OrderJobService::STATUS_NEW)));
+        $title = trim((string) ($job['title'] ?? ''));
+        if ($title === '' && is_array($root)) {
+            $title = trim((string) ($root['description'] ?? ''));
+        }
+        $number = is_array($root) ? trim((string) ($root['invoice_number'] ?? '')) : '';
+        if ($number === '' && $rootId > 0) {
+            $number = (string) $rootId;
+        }
+
+        $customerId = (int) ($job['contact_id'] ?? 0);
+        $customer = self::jobCustomerContact($customerId);
+
+        $payload = [
+            'id' => (int) $job['id'],
+            'title' => $title,
+            'number' => $number,
+            'status' => $status,
+            'status_label' => OrderJobService::catalogStatusLabel($status),
+            'due_date' => OrderJobService::effectiveDueDate(
+                (string) ($job['due_date'] ?? ''),
+                is_array($root) ? (string) ($root['delivery_date'] ?? '') : ''
+            ),
+            'customer' => $customer['label'],
+            'address_lines' => $customer['address_lines'],
+            'phone' => $customer['phone'],
+            'positions' => self::jobRootPositions($rootId),
+            'notes' => self::jobNotes($jobId),
+            'appointments' => [],
+            'equipment' => [],
+            'acceptance' => null,
+            'hours' => [],
+        ];
+
+        if (OrderFulfillmentSettings::moduleEnabled('dispatch')) {
+            $payload['appointments'] = self::jobAppointments($jobId);
+        }
+        if (OrderFulfillmentSettings::moduleEnabled('equipment')) {
+            $payload['equipment'] = self::jobEquipment($jobId);
+        }
+        if (OrderFulfillmentSettings::moduleEnabled('checklist')) {
+            $payload['acceptance'] = self::jobAcceptance($jobId);
+        }
+        if (OrderFulfillmentSettings::moduleEnabled('time_material')) {
+            $payload['hours'] = self::jobOwnHours($jobId, $contactId);
+        }
+
+        return $payload;
+    }
+
+    private static function hasOpenAssignment(int $contactId, int $jobId): bool
+    {
+        try {
+            $stmt = Database::pdo()->prepare(
+                'SELECT id FROM dg_order_job_assignees
+                 WHERE job_id = :job
+                   AND contact_id = :contact
+                   AND released_at IS NULL
+                 LIMIT 1'
+            );
+            $stmt->execute([
+                'job' => $jobId,
+                'contact' => $contactId,
+            ]);
+
+            return (int) $stmt->fetchColumn() > 0;
+        } catch (Throwable) {
+            return false;
+        }
+    }
+
+    /**
+     * @return array{label: string, address_lines: list<string>, phone: string}
+     */
+    private static function jobCustomerContact(int $contactId): array
+    {
+        $empty = ['label' => '', 'address_lines' => [], 'phone' => ''];
+        if ($contactId < 1) {
+            return $empty;
+        }
+
+        try {
+            $stmt = Database::pdo()->prepare(
+                'SELECT company_name, display_name, first_name, last_name,
+                        phone_1, phone_2,
+                        address1_extra, address1_street, address1_postal, address1_city, address1_country
+                 FROM dg_contacts
+                 WHERE id = :id
+                 LIMIT 1'
+            );
+            $stmt->execute(['id' => $contactId]);
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        } catch (Throwable) {
+            return $empty;
+        }
+        if (!is_array($row)) {
+            return $empty;
+        }
+
+        $phone = trim((string) ($row['phone_1'] ?? ''));
+        if ($phone === '') {
+            $phone = trim((string) ($row['phone_2'] ?? ''));
+        }
+
+        return [
+            'label' => self::jobCustomerLabel([
+                'company_name' => $row['company_name'] ?? '',
+                'contact_display_name' => $row['display_name'] ?? '',
+                'first_name' => $row['first_name'] ?? '',
+                'last_name' => $row['last_name'] ?? '',
+            ]),
+            'address_lines' => self::jobAddressLines($row),
+            'phone' => $phone,
+        ];
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     * @return list<string>
+     */
+    private static function jobAddressLines(array $row): array
+    {
+        $extra = trim((string) ($row['address1_extra'] ?? ''));
+        $street = trim((string) ($row['address1_street'] ?? ''));
+        $postal = trim((string) ($row['address1_postal'] ?? ''));
+        $city = trim((string) ($row['address1_city'] ?? ''));
+        $country = trim((string) ($row['address1_country'] ?? ''));
+        if ($extra === '' && $street === '' && $postal === '' && $city === '') {
+            return [];
+        }
+
+        $place = trim($postal . ' ' . $city);
+
+        return array_values(array_filter(
+            [$extra, $street, $place, $country],
+            static fn (string $part): bool => $part !== ''
+        ));
+    }
+
+    /**
+     * Positionen des Kopfbelegs. Menge und Bezeichnung, ohne Betrag.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function jobRootPositions(int $rootId): array
+    {
+        if ($rootId < 1) {
+            return [];
+        }
+
+        try {
+            $stmt = Database::pdo()->prepare(
+                'SELECT line_no, article_number, title, quantity, unit
+                 FROM dg_voucher_items
+                 WHERE voucher_id = :voucher
+                 ORDER BY line_no ASC, id ASC'
+            );
+            $stmt->execute(['voucher' => $rootId]);
+            $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (Throwable) {
+            return [];
+        }
+
+        $out = [];
+        foreach ($rows as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $out[] = [
+                'line_no' => (int) ($row['line_no'] ?? 0),
+                'article_number' => trim((string) ($row['article_number'] ?? '')),
+                'title' => trim((string) ($row['title'] ?? '')),
+                'quantity' => (string) ($row['quantity'] ?? ''),
+                'unit' => trim((string) ($row['unit'] ?? '')),
+            ];
+        }
+
+        return $out;
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    private static function jobNotes(int $jobId): array
+    {
+        $out = [];
+        foreach (OrderJobRepository::listEvents($jobId) as $event) {
+            if ((string) ($event['kind'] ?? '') !== 'note') {
+                continue;
+            }
+            $actor = trim((string) ($event['actor_display_name'] ?? ''));
+            if ($actor === '') {
+                $actor = trim((string) ($event['actor_username'] ?? ''));
+            }
+            $out[] = [
+                'id' => (int) ($event['id'] ?? 0),
+                'text' => (string) ($event['note'] ?? ''),
+                'created_at' => (string) ($event['created_at'] ?? ''),
+                'actor' => $actor,
+            ];
+        }
+
+        return $out;
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    private static function jobAppointments(int $jobId): array
+    {
+        try {
+            $rows = OrderJobDispatchService::listForJob($jobId);
+        } catch (Throwable) {
+            return [];
+        }
+
+        $out = [];
+        foreach ($rows as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $out[] = [
+                'id' => (int) ($row['id'] ?? 0),
+                'slot' => (string) ($row['slot'] ?? ''),
+                'slot_label' => (string) ($row['slot_label'] ?? ''),
+                'person' => (string) ($row['person'] ?? ''),
+                'status_label' => (string) ($row['status_label'] ?? ''),
+            ];
+        }
+
+        return $out;
+    }
+
+    /**
+     * Zugewiesene Mittel ohne Fundhinweis. Der Hinweis folgt in einer späteren Mini-ID.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function jobEquipment(int $jobId): array
+    {
+        try {
+            $rows = OrderJobEquipmentService::listForJob($jobId);
+        } catch (Throwable) {
+            return [];
+        }
+
+        $out = [];
+        foreach ($rows as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $out[] = [
+                'id' => (int) ($row['id'] ?? 0),
+                'label' => (string) ($row['label'] ?? ''),
+                'start_date' => (string) ($row['start_date'] ?? ''),
+                'end_date' => (string) ($row['end_date'] ?? ''),
+                'note' => (string) ($row['note'] ?? ''),
+            ];
+        }
+
+        return $out;
+    }
+
+    /**
+     * Aktueller Durchgang, nur lesen. Legt keinen Durchgang an.
+     *
+     * @return array{items: list<array<string, mixed>>}
+     */
+    private static function jobAcceptance(int $jobId): array
+    {
+        $empty = ['items' => []];
+        if ($jobId < 1 || !OrderJobAcceptanceService::tablesReady()) {
+            return $empty;
+        }
+
+        try {
+            $stmt = Database::pdo()->prepare(
+                'SELECT id FROM dg_order_job_passages
+                 WHERE job_id = :job AND ended_at IS NULL
+                 ORDER BY id DESC
+                 LIMIT 1'
+            );
+            $stmt->execute(['job' => $jobId]);
+            $passageId = (int) $stmt->fetchColumn();
+        } catch (Throwable) {
+            return $empty;
+        }
+        if ($passageId < 1) {
+            return $empty;
+        }
+
+        try {
+            $stmt = Database::pdo()->prepare(
+                'SELECT id, label, is_required, is_fulfilled
+                 FROM dg_order_job_acceptance_items
+                 WHERE passage_id = :passage
+                 ORDER BY id ASC'
+            );
+            $stmt->execute(['passage' => $passageId]);
+            $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (Throwable) {
+            return $empty;
+        }
+
+        $photoCounts = self::jobAcceptancePhotoCounts(array_map(
+            static fn (array $row): int => (int) ($row['id'] ?? 0),
+            array_values(array_filter($rows, 'is_array'))
+        ));
+
+        $items = [];
+        foreach ($rows as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $itemId = (int) ($row['id'] ?? 0);
+            $items[] = [
+                'id' => $itemId,
+                'label' => (string) ($row['label'] ?? ''),
+                'is_required' => (int) ($row['is_required'] ?? 0) === 1,
+                'is_fulfilled' => (int) ($row['is_fulfilled'] ?? 0) === 1,
+                'photo_count' => $photoCounts[$itemId] ?? 0,
+            ];
+        }
+
+        return ['items' => $items];
+    }
+
+    /**
+     * @param list<int> $itemIds
+     * @return array<int, int>
+     */
+    private static function jobAcceptancePhotoCounts(array $itemIds): array
+    {
+        $ids = [];
+        foreach ($itemIds as $itemId) {
+            $id = (int) $itemId;
+            if ($id > 0) {
+                $ids[$id] = $id;
+            }
+        }
+        $ids = array_values($ids);
+        if ($ids === []) {
+            return [];
+        }
+
+        try {
+            $placeholders = implode(',', array_fill(0, count($ids), '?'));
+            $stmt = Database::pdo()->prepare(
+                "SELECT item_id, COUNT(*) AS photo_count
+                 FROM dg_order_job_acceptance_photos
+                 WHERE item_id IN ({$placeholders})
+                 GROUP BY item_id"
+            );
+            $stmt->execute($ids);
+            $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (Throwable) {
+            return [];
+        }
+
+        $out = [];
+        foreach ($rows as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $out[(int) ($row['item_id'] ?? 0)] = (int) ($row['photo_count'] ?? 0);
+        }
+
+        return $out;
+    }
+
+    /**
+     * Eigene Stunden. Satz und Personalkosten bleiben weg.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function jobOwnHours(int $jobId, int $contactId): array
+    {
+        try {
+            $rows = OrderJobTimeService::listForJob($jobId);
+        } catch (Throwable) {
+            return [];
+        }
+
+        $out = [];
+        foreach ($rows as $row) {
+            if (!is_array($row) || (int) ($row['contact_id'] ?? 0) !== $contactId) {
+                continue;
+            }
+            $out[] = [
+                'id' => (int) ($row['id'] ?? 0),
+                'work_date' => (string) ($row['work_date'] ?? ''),
+                'minutes' => (int) ($row['minutes'] ?? 0),
+                'hours_label' => (string) ($row['hours_label'] ?? ''),
+                'note' => (string) ($row['note'] ?? ''),
+            ];
+        }
+
+        return $out;
     }
 }

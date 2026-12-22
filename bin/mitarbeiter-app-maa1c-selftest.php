@@ -69,10 +69,11 @@ assertMaa1c(str_contains($api, 'OrderFulfillmentSettings::isEnabled'), 'Hauptswi
 assertMaa1c(str_contains($api, 'Die Auftragsbearbeitung ist aus.'), 'Hinweis bei ausgeschaltetem Hauptswitch');
 assertMaa1c(str_contains($api, 'released_at IS NULL'), 'nur offene Zuweisungen');
 assertMaa1c(str_contains($api, 'a.contact_id = :contact'), 'nur der angemeldete Kontakt');
-assertMaa1c(!str_contains($api, "jobs/{id}"), 'noch keine Akte');
-assertMaa1c(!preg_match('/\$head === \'jobs\' && \$sub !== \'\'/', $api), 'Aktenroute fehlt in diesem Schritt');
 $jobsStart = strpos($api, 'function jobsPayload(');
-$jobsSlice = $jobsStart === false ? '' : substr($api, $jobsStart);
+$jobsEnd = strpos($api, 'function jobFilePayload(');
+$jobsSlice = $jobsStart === false
+    ? ''
+    : substr($api, $jobsStart, $jobsEnd === false ? null : $jobsEnd - $jobsStart);
 assertMaa1c($jobsSlice !== '', 'Listenantwort ist vorhanden');
 assertMaa1c(!preg_match('/\b(amount|price|margin|labor_rate|netto|brutto)\b/i', $jobsSlice), 'Auftragsliste nennt keine Beträge');
 assertMaa1c(!preg_match('/ganz-om|iqstrom|kontur-cosmetics|ganz-soft/i', $api), 'Staff-API ohne Tenant-Hardcode');
