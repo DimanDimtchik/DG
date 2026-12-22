@@ -109,7 +109,7 @@ function maa5aHasAsset(array $items, int $assetId): bool
 
 $plan = (string) file_get_contents($root . '/docs/MITARBEITER-APP-AUFTRAG-REST-PLAN.md');
 assertMaa5a(preg_match('/\|\s*MAA5a\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt MAA5a ab');
-assertMaa5a(str_contains($plan, 'Nächste Mini-ID: **MAA5b**'), 'Plan nennt MAA5b als nächsten Schritt');
+assertMaa5a(preg_match('/\|\s*MAA5b\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt das Melden des Orts ab');
 
 $apiPath = $root . '/src/Mobile/MobileStaffApi.php';
 assertMaa5a(is_file($apiPath), 'Staff-API ist vorhanden');
@@ -121,7 +121,7 @@ assertMaa5a(str_contains($api, 'h.contact_id = :contact'), 'nur der angemeldete 
 assertMaa5a(str_contains($api, 'location_hint'), 'Akte und Inventar liefern den Fundhinweis');
 assertMaa5a(str_contains($api, 'TeamAssetLocationService::hintForEquipment'), 'Hinweis kommt aus dem Lesedienst');
 assertMaa5a(str_contains($api, "REQUEST_METHOD'] ?? '') === 'GET'"), 'Inventar ist ein GET');
-assertMaa5a(!str_contains($api, "/inventory/") && !str_contains($api, 'reportLocation'), 'Inventar meldet den Ort noch nicht');
+assertMaa5a(str_contains($api, 'reportInventoryLocation'), 'Staff-API meldet den Ort');
 assertMaa5a(!preg_match('/ganz-om|iqstrom|kontur-cosmetics|ganz-soft/i', $api), 'Staff-API ohne Tenant-Hardcode');
 assertMaa5a(!preg_match("/'(message|location_hint|kind_label)'\s*=>\s*'[^']*MAA[0-9]/", $api), 'Antworttext ohne Plan-Code');
 

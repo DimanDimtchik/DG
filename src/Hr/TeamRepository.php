@@ -203,6 +203,114 @@ final class TeamRepository
     }
 
     /**
+     * Mitarbeiter meldet den aktuellen Ort. Schreibt Ort und anhängende Historie mit Kontakt.
+     * Ändert keinen Halter, keine Team-Gliederung und keinen Artikelbestand.
+     *
+     * @return array{
+     *   history_id: int,
+     *   location_kind: string,
+     *   stock_place_id: int|null,
+     *   location_vehicle_id: int|null
+     * }
+     */
+    public static function reportLocationByContact(
+        int $assetId,
+        int $contactId,
+        string $kind,
+        ?int $stockPlaceId,
+        ?int $locationVehicleId,
+        string $note
+    ): array {
+        if ($assetId < 1 || $contactId < 1 || !self::locationSchemaReady()) {
+            throw new InvalidArgumentException('Inventar nicht gefunden.');
+        }
+
+        $exists = Database::pdo()->prepare('SELECT id FROM dg_team_assets WHERE id = :id LIMIT 1');
+        $exists->execute(['id' => $assetId]);
+        if ($exists->fetchColumn() === false) {
+            throw new InvalidArgumentException('Inventar nicht gefunden.');
+        }
+
+        $kind = self::sanitizeLocationKind($kind);
+        if (!in_array($kind, ['warehouse', 'vehicle', 'holder'], true)) {
+            throw new InvalidArgumentException('Bitte einen Ort wählen: mitgenommen, Fahrzeug oder Lagerplatz.');
+        }
+
+        $placeId = null;
+        $vehicleId = null;
+        if ($kind === 'warehouse') {
+            $placeId = $stockPlaceId !== null ? $stockPlaceId : 0;
+            if ($placeId < 1) {
+                throw new InvalidArgumentException('Bitte einen Lagerplatz wählen.');
+            }
+            if (!self::stockPlaceExists($placeId)) {
+                throw new InvalidArgumentException('Ungültiger Lagerplatz.');
+            }
+        } elseif ($kind === 'vehicle') {
+            $vehicleId = $locationVehicleId !== null ? $locationVehicleId : 0;
+            if ($vehicleId < 1 || $vehicleId === $assetId || !self::assetIsVehicle($vehicleId)) {
+                throw new InvalidArgumentException('Bitte ein Fahrzeug für den Ort wählen.');
+            }
+        } elseif (self::openHolderContactId($assetId) < 1) {
+            throw new InvalidArgumentException('Ort beim Halter braucht einen Halter.');
+        }
+
+        $note = trim($note);
+        if ($note === '') {
+            $note = 'Ort gemeldet';
+        }
+        $note = mb_substr($note, 0, 1000);
+
+        $pdo = Database::pdo();
+        $pdo->beginTransaction();
+        try {
+            $previous = self::currentLocation($assetId);
+            $pdo->prepare(
+                'UPDATE dg_team_assets
+                 SET location_kind = :location_kind, stock_place_id = :stock_place_id, location_vehicle_id = :location_vehicle_id
+                 WHERE id = :id'
+            )->execute([
+                'location_kind' => $kind,
+                'stock_place_id' => $placeId,
+                'location_vehicle_id' => $vehicleId,
+                'id' => $assetId,
+            ]);
+            $pdo->prepare(
+                'INSERT INTO dg_team_asset_location_events
+                    (team_asset_id, prev_location_kind, prev_stock_place_id, prev_location_vehicle_id,
+                     location_kind, stock_place_id, location_vehicle_id, contact_id, created_by, note)
+                 VALUES
+                    (:team_asset_id, :prev_location_kind, :prev_stock_place_id, :prev_location_vehicle_id,
+                     :location_kind, :stock_place_id, :location_vehicle_id, :contact_id, NULL, :note)'
+            )->execute([
+                'team_asset_id' => $assetId,
+                'prev_location_kind' => $previous['location_kind'],
+                'prev_stock_place_id' => $previous['stock_place_id'],
+                'prev_location_vehicle_id' => $previous['location_vehicle_id'],
+                'location_kind' => $kind,
+                'stock_place_id' => $placeId,
+                'location_vehicle_id' => $vehicleId,
+                'contact_id' => $contactId,
+                'note' => $note,
+            ]);
+            $historyId = (int) $pdo->lastInsertId();
+            $pdo->commit();
+        } catch (Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $e;
+        }
+
+        return [
+            'history_id' => $historyId,
+            'location_kind' => $kind,
+            'stock_place_id' => $placeId,
+            'location_vehicle_id' => $vehicleId,
+        ];
+    }
+
+    /**
      * Fahrzeuge aller Teams für den aktuellen Ort. Liest nur.
      *
      * @return list<array{id: int, team_id: int, label: string}>
