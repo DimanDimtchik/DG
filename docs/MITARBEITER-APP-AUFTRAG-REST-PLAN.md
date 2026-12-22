@@ -5,7 +5,7 @@
 > Auftrag: [`AUFTRAGSBEARBEITUNG-REST-PLAN.md`](AUFTRAGSBEARBEITUNG-REST-PLAN.md) · Mobile: [`MOBILE-APPS-PLAN.md`](MOBILE-APPS-PLAN.md) · bisherige App: [`MOBILE-MA-FLUTTER-REST-PLAN.md`](MOBILE-MA-FLUTTER-REST-PLAN.md) · CRM-Sprache: [`MEHRSPRACHIGKEIT-REST-PLAN.md`](MEHRSPRACHIGKEIT-REST-PLAN.md).  
 > **Nicht** diese Serie: CRM-Oberfläche neu übersetzen · Dokumentsprache · DATEV/ELSTER · stilles Buchen · Lagerabgang · AfA · GPS · Store-Upload · Kundenlogin in der Mitarbeiter-App · zweites Auftragsprodukt.
 
-Stand: **2026-12-22** — **MAA0 ✅** Plan · **MAA1a ✅** Schema · **MAA1b ✅** Zuweisung in der CRM-Akte · **MAA1c ✅** Staff-API Liste der eigenen Aufträge · **MAA2a ✅** Staff-API Akte ohne Beträge · **MAA2b ✅** App Liste und Akte · **MAA3a ✅** Staff-API Bemerkung · **MAA3b ✅** Staff-API Abnahme und Foto · **MAA3c ✅** Staff-API Standwechsel · **MAA3d ✅** App Abnahme, Foto, Bemerkung, Stand · **MAA4a ✅** Schema Halter, Ort, Kennzeichen, Ortshistorie. Nächste Mini-ID: **MAA4b**. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Die bauende Mini-ID nimmt die dann nächste freie Nummer.
+Stand: **2026-12-22** — **MAA0 ✅** Plan · **MAA1a ✅** Schema · **MAA1b ✅** Zuweisung in der CRM-Akte · **MAA1c ✅** Staff-API Liste der eigenen Aufträge · **MAA2a ✅** Staff-API Akte ohne Beträge · **MAA2b ✅** App Liste und Akte · **MAA3a ✅** Staff-API Bemerkung · **MAA3b ✅** Staff-API Abnahme und Foto · **MAA3c ✅** Staff-API Standwechsel · **MAA3d ✅** App Abnahme, Foto, Bemerkung, Stand · **MAA4a ✅** Schema Halter, Ort, Kennzeichen, Ortshistorie · **MAA4b ✅** CRM pflegt Halter, Kennzeichen und Ort. Nächste Mini-ID: **MAA4c**. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Die bauende Mini-ID nimmt die dann nächste freie Nummer.
 
 ---
 
@@ -48,7 +48,7 @@ Die Mitarbeiter-App und die Kalender-App sind vollständig mehrsprachig. Erste S
 | Einsatz | Termin und Person kommen aus dem Kalender. Der Kalender bleibt die Quelle. |
 | Abnahme | Kriterien, Pflicht, Fotonachweis, Sperre beim Wechsel. Foto JPEG, PNG, WebP, höchstens 25 MB. Nur anhängen. |
 | Bemerkung | Ereignisart `note` ist im Schema vorgesehen. Eine eigene Bemerkungsmaske fehlt. |
-| Team-Inventar | `dg_team_assets`: Team, Art Fahrzeug/Gerät/Sonstiges, Name, Inventarnummer, Notiz, `parent_asset_id`. Kein Halter, kein aktueller Ort, kein Kennzeichen. |
+| Team-Inventar | `dg_team_assets`: Team, Art Fahrzeug/Gerät/Sonstiges, Name, Inventarnummer, Notiz, `parent_asset_id`. Halter, aktueller Ort und Kennzeichen pflegt das Büro in der Team-Maske. |
 | Einsatzmittel am Auftrag | Konkreter Inventareintrag am Kopf, Beginn, Ende, Notiz. Kein Fundort. |
 | Lagerplatz | Ort, Halle, Regal, Platz gibt es für Artikelbestand. Team-Inventar hängt nicht daran. |
 | iOS Mitarbeiter | Ordner `ios/` fehlt. Android-Package `de.dgcrm.mitarbeiter`. |
@@ -128,7 +128,7 @@ MAA4 darf parallel zu den Auftragswellen laufen, weil der Stamm das Team-Inventa
 | MAA3c | [x] 2026-12-22 Staff-API Standwechsel ohne Abschluss und ohne Abbruch | 🔴 | `bin/mitarbeiter-app-maa3c-selftest.php` |
 | MAA3d | [x] 2026-12-22 App Abnahme, Foto, Bemerkung, Stand | 🔴 | `bin/mitarbeiter-app-maa3d-selftest.php` |
 | MAA4a | [x] 2026-12-22 Schema Halter, Ort, Kennzeichen, Ortshistorie | 🟡 | `bin/mitarbeiter-app-maa4a-selftest.php` |
-| MAA4b | [ ] CRM pflegt Halter, Kennzeichen und Ort | 🟡 | `bin/mitarbeiter-app-maa4b-selftest.php` |
+| MAA4b | [x] 2026-12-22 CRM pflegt Halter, Kennzeichen und Ort | 🟡 | `bin/mitarbeiter-app-maa4b-selftest.php` |
 | MAA4c | [ ] Fundort lesen, Hinweistext | 🟡 | `bin/mitarbeiter-app-maa4c-selftest.php` |
 | MAA5a | [ ] Staff-API eigenes Inventar und Fundhinweis am Auftrag | 🟡 | `bin/mitarbeiter-app-maa5a-selftest.php` |
 | MAA5b | [ ] Staff-API Ort melden | 🟡 | `bin/mitarbeiter-app-maa5b-selftest.php` |
@@ -322,6 +322,7 @@ Chat-Prompt:
 - Jede Ortsänderung schreibt die Historie.
 - UI nur Katalog-Klassen. Guard `php bin/ui-form-spacing-selftest.php`.
 - Sichtbare Texte über den HR-Katalog, Deutsch und Englisch.
+- Erledigt. Die Team-Maske setzt Halter, Kennzeichen am Fahrzeug und den Ort Lagerplatz, Fahrzeug, Halter oder unbekannt. Jede Ortsänderung schreibt die Historie. Die Rückkehr des Fahrzeugs ändert den Ort der Geräte nicht.
 
 ### MAA4c — Fundort lesen
 
