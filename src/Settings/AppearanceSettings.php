@@ -97,6 +97,59 @@ final class AppearanceSettings
     }
 
     /**
+     * Öffentliche Adresse nur des Instanzlogos. Leer, wenn keines gesetzt oder die Datei fehlt.
+     * Kein Produkt-Fallback — Kundenbelege zeigen dann nur den Firmennamen.
+     */
+    public static function instanceLogoUrl(): string
+    {
+        if (self::logoAbsolutePath() === null) {
+            return '';
+        }
+
+        try {
+            $item = MediaRepository::find(self::logoMediaId());
+            if ($item !== null) {
+                return MediaStorage::publicUrlForItem($item);
+            }
+        } catch (Throwable) {
+        }
+
+        return '';
+    }
+
+    /**
+     * Lokale Datei des Instanzlogos, oder null wenn keines gesetzt bzw. die Datei fehlt.
+     */
+    public static function logoAbsolutePath(): ?string
+    {
+        $id = self::logoMediaId();
+        if ($id === '' || !MediaId::isValid($id) || !Database::isConfigured()) {
+            return null;
+        }
+
+        try {
+            MediaRepository::ensureTables();
+            $item = MediaRepository::find($id);
+            if ($item === null) {
+                return null;
+            }
+            $stored = trim((string) ($item['stored_name'] ?? ''));
+            if ($stored === '') {
+                return null;
+            }
+            $path = MediaStorage::absolutePath($id, $stored);
+            if (!is_file($path) || !is_readable($path)) {
+                return null;
+            }
+            $real = realpath($path);
+
+            return is_string($real) && $real !== '' ? $real : $path;
+        } catch (Throwable) {
+            return null;
+        }
+    }
+
+    /**
      * Aspect hint for CSS: square | wide | tall.
      * Wide logos (e.g. wordmark) should not be forced into a square box.
      */
