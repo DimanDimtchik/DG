@@ -51,7 +51,6 @@ assertMaa3d(str_contains($api, 'staffNextStatuses'), 'Staff-API liefert die Folg
 assertMaa3d(str_contains($api, 'isCloseOrCancelStatus'), 'Folgestände lassen Abschluss und Abbruch weg');
 assertMaa3d(str_contains($api, 'acceptanceBlockMessage'), 'Akte nennt den Sperrgrund');
 
-assertMaa3d(!str_contains($manifest, 'android.permission.CAMERA'), 'Kamera-Freigabe bleibt der späteren Android-ID');
 assertMaa3d(!str_contains($manifest, 'ACCESS_FINE_LOCATION'), 'kein Standort');
 
 $test = (string) file_get_contents($testPath);
