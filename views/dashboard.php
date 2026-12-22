@@ -24,8 +24,8 @@ if (class_exists('ImportFreigabeHub') && ImportFreigabeHub::canAccess($user)) {
       <ul class="dg-list dg-mt-3">
         <?php foreach ($importFreigabeItems as $hubItem) : ?>
           <li>
-            <?= View::escape((string) ($hubItem['title'] ?? '')) ?>
-            — <?= View::escape((string) ($hubItem['detail'] ?? '')) ?>
+            <?= View::escape(KdvUiText::shown((string) ($hubItem['title'] ?? ''))) ?>
+            — <?= View::escape(KdvUiText::message((string) ($hubItem['detail'] ?? ''))) ?>
           </li>
         <?php endforeach; ?>
       </ul>

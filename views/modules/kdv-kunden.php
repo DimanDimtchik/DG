@@ -40,14 +40,14 @@ $kdvExtraQuery = $kdvTableSort->queryParams();
 <div class="dg-wrap">
   <header class="dg-page-header dg-page-header--toolbar">
     <div>
-      <h1 class="dg-page-title">SaaS-Kunden</h1>
-      <p class="dg-lead"><?= $kdvTotal ?> CRM-Instanzen (Ihre Hosting-Kunden – nicht CRM-Kontakte)</p>
+      <h1 class="dg-page-title"><?= KdvUiText::e('SaaS-Kunden') ?></h1>
+      <p class="dg-lead"><?= View::escape(KdvUiText::message($kdvTotal . ' CRM-Instanzen (Ihre Hosting-Kunden – nicht CRM-Kontakte)')) ?></p>
     </div>
     <div class="dg-toolbar">
       <?php if ($multiFirma) : ?>
-        <a class="dg-button" href="/app?page=kdv-rumpf-wj">Rumpf-WJ / Umfirmierung</a>
+        <a class="dg-button" href="/app?page=kdv-rumpf-wj"><?= KdvUiText::e('Rumpf-WJ / Umfirmierung') ?></a>
       <?php endif; ?>
-      <a class="dg-button dg-button--primary" href="/app?page=kdv-kunden&amp;action=new">Neuer SaaS-Kunde</a>
+      <a class="dg-button dg-button--primary" href="/app?page=kdv-kunden&amp;action=new"><?= KdvUiText::e('Neuer SaaS-Kunde') ?></a>
     </div>
   </header>
 
@@ -67,8 +67,8 @@ $kdvExtraQuery = $kdvTableSort->queryParams();
           <tr>
             <?php
               $kdvHeaders = [
-                  'company' => 'Firma',
-                  'domain' => 'Domain',
+                  'company' => KdvUiText::shown('Firma'),
+                  'domain' => KdvUiText::shown('Domain'),
               ];
               foreach ($kdvHeaders as $hk => $hl) :
                   $aria = $kdvTableSort->ariaSort($hk);
@@ -76,14 +76,14 @@ $kdvExtraQuery = $kdvTableSort->queryParams();
             <th<?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
               <a class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
                  href="<?= View::escape($kdvTableSort->columnUrl($hk, ['paged' => null])) ?>"
-                 title="Sortierung umschalten"><?= View::escape($hl) ?></a>
+                 title="<?= KdvUiText::e('Sortierung umschalten') ?>"><?= View::escape($hl) ?></a>
             </th>
             <?php endforeach; ?>
-            <?php if ($multiFirma): ?><th>Organisation</th><?php endif; ?>
+            <?php if ($multiFirma): ?><th><?= KdvUiText::e('Organisation') ?></th><?php endif; ?>
             <?php
               $kdvHeaders2 = [
-                  'contact' => 'Ansprechpartner',
-                  'tariff' => 'Tarif',
+                  'contact' => KdvUiText::shown('Ansprechpartner'),
+                  'tariff' => KdvUiText::shown('Tarif'),
               ];
               foreach ($kdvHeaders2 as $hk => $hl) :
                   $aria = $kdvTableSort->ariaSort($hk);
@@ -91,15 +91,15 @@ $kdvExtraQuery = $kdvTableSort->queryParams();
             <th<?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
               <a class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
                  href="<?= View::escape($kdvTableSort->columnUrl($hk, ['paged' => null])) ?>"
-                 title="Sortierung umschalten"><?= View::escape($hl) ?></a>
+                 title="<?= KdvUiText::e('Sortierung umschalten') ?>"><?= View::escape($hl) ?></a>
             </th>
             <?php endforeach; ?>
-            <th>Lizenz</th>
+            <th><?= KdvUiText::e('Lizenz') ?></th>
             <?php
               $kdvHeaders3 = [
-                  'price' => 'Preis/Monat',
-                  'status' => 'Status',
-                  'version' => 'Version',
+                  'price' => KdvUiText::shown('Preis/Monat'),
+                  'status' => KdvUiText::shown('Status'),
+                  'version' => KdvUiText::shown('Version'),
               ];
               foreach ($kdvHeaders3 as $hk => $hl) :
                   $aria = $kdvTableSort->ariaSort($hk);
@@ -107,7 +107,7 @@ $kdvExtraQuery = $kdvTableSort->queryParams();
             <th<?= $aria !== null ? ' aria-sort="' . View::escape($aria) . '"' : '' ?>>
               <a class="dg-table__sort<?= $aria !== null ? ' is-active' : '' ?>"
                  href="<?= View::escape($kdvTableSort->columnUrl($hk, ['paged' => null])) ?>"
-                 title="Sortierung umschalten"><?= View::escape($hl) ?></a>
+                 title="<?= KdvUiText::e('Sortierung umschalten') ?>"><?= View::escape($hl) ?></a>
             </th>
             <?php endforeach; ?>
           </tr>
@@ -126,12 +126,12 @@ $kdvExtraQuery = $kdvTableSort->queryParams();
               ?>
               <?= $oid > 0 ? View::escape($orgNameById[$oid] ?? ('#' . $oid)) : '–' ?>
               <?php if ($rel !== 'standalone'): ?>
-                <div style="font-size:0.8em;color:#888;"><?= View::escape($relLabel) ?></div>
+                <div style="font-size:0.8em;color:#888;"><?= View::escape(KdvUiText::shown($relLabel)) ?></div>
               <?php endif; ?>
             </td>
             <?php endif; ?>
             <td><?= View::escape($c['contact_name'] ?? '–') ?></td>
-            <td><?= View::escape(KdvCustomerRepository::TARIFFS[$c['tariff']] ?? $c['tariff']) ?></td>
+            <td><?= View::escape(KdvUiText::shown((string) (KdvCustomerRepository::TARIFFS[$c['tariff']] ?? $c['tariff']))) ?></td>
             <td><code style="font-size:0.85em;"><?= View::escape(KdvCustomerRepository::maskLicense((string) ($c['license_key'] ?? ''))) ?: '–' ?></code></td>
             <td><?= number_format((float) $c['monthly_price'], 2, ',', '.') ?> €</td>
             <td>
@@ -142,14 +142,14 @@ $kdvExtraQuery = $kdvTableSort->queryParams();
                   default => 'color:#888;',
               };
               ?>
-              <span style="<?= $statusClass ?> font-weight:600;"><?= View::escape(KdvCustomerRepository::STATUSES[$c['status']] ?? $c['status']) ?></span>
+              <span style="<?= $statusClass ?> font-weight:600;"><?= View::escape(KdvUiText::shown((string) (KdvCustomerRepository::STATUSES[$c['status']] ?? $c['status']))) ?></span>
               <?php if (($c['status'] ?? '') === 'gesperrt' && !empty($c['block_reason'])): ?>
-                <div style="font-size:0.8em;color:#888;"><?= View::escape(KdvBlockReasons::label((string) $c['block_reason'])) ?></div>
+                <div style="font-size:0.8em;color:#888;"><?= View::escape(KdvUiText::shown(KdvBlockReasons::label((string) $c['block_reason']))) ?></div>
               <?php endif; ?>
               <?php if (in_array($c['status'], ['neu', 'dns_pending'], true)): ?>
-                <a href="/app?page=kdv-provision&amp;id=<?= (int) $c['id'] ?>" style="font-size:0.85em; margin-left:6px;">bereitstellen →</a>
+                <a href="/app?page=kdv-provision&amp;id=<?= (int) $c['id'] ?>" style="font-size:0.85em; margin-left:6px;"><?= KdvUiText::e('bereitstellen →') ?></a>
               <?php elseif (($c['status'] ?? '') === 'installiert'): ?>
-                <a href="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $c['id'] ?>" style="font-size:0.85em; margin-left:6px;">Install-URL →</a>
+                <a href="/app?page=kdv-kunden&amp;action=edit&amp;id=<?= (int) $c['id'] ?>" style="font-size:0.85em; margin-left:6px;"><?= KdvUiText::e('Install-URL →') ?></a>
               <?php endif; ?>
             </td>
             <td><?= View::escape($c['crm_version'] ?? '–') ?></td>
@@ -171,8 +171,8 @@ $kdvExtraQuery = $kdvTableSort->queryParams();
   </div>
   <?php else: ?>
   <div class="dg-panel" style="text-align:center; padding:40px;">
-    <p>Noch keine SaaS-Kunden vorhanden.</p>
-    <a class="dg-button dg-button--primary" href="/app?page=kdv-kunden&amp;action=new">Ersten SaaS-Kunden anlegen</a>
+    <p><?= KdvUiText::e('Noch keine SaaS-Kunden vorhanden.') ?></p>
+    <a class="dg-button dg-button--primary" href="/app?page=kdv-kunden&amp;action=new"><?= KdvUiText::e('Ersten SaaS-Kunden anlegen') ?></a>
   </div>
   <?php endif; ?>
 </div>

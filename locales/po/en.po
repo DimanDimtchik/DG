@@ -15616,6 +15616,2846 @@ msgctxt "crm.hr.zuweisen"
 msgid "Zuweisen"
 msgstr "Assign"
 
+#. crm.kdv.12_stunden
+msgctxt "crm.kdv.12_stunden"
+msgid "12 Stunden"
+msgstr "12 hours"
+
+#. crm.kdv.15_min
+msgctxt "crm.kdv.15_min"
+msgid "15 Min."
+msgstr "15 min"
+
+#. crm.kdv.1_seite_als_entwurf_uebernommen_wartungsmodus_unveraendert_v
+msgctxt "crm.kdv.1_seite_als_entwurf_uebernommen_wartungsmodus_unveraendert_v"
+msgid "1 Seite als Entwurf übernommen. Wartungsmodus unverändert — Veröffentlichung nur unter Website → Seiten."
+msgstr "1 page taken over as draft. Maintenance mode unchanged — publishing only under Website → Pages."
+
+#. crm.kdv.1_vorschlag_verworfen
+msgctxt "crm.kdv.1_vorschlag_verworfen"
+msgid "1 Vorschlag verworfen."
+msgstr "1 suggestion discarded."
+
+#. crm.kdv.24_std
+msgctxt "crm.kdv.24_std"
+msgid "24 Std."
+msgstr "24 h"
+
+#. crm.kdv.24_stunden
+msgctxt "crm.kdv.24_stunden"
+msgid "24 Stunden"
+msgstr "24 hours"
+
+#. crm.kdv.48_stunden
+msgctxt "crm.kdv.48_stunden"
+msgid "48 Stunden"
+msgstr "48 hours"
+
+#. crm.kdv.4_stunden
+msgctxt "crm.kdv.4_stunden"
+msgid "4 Stunden"
+msgstr "4 hours"
+
+#. crm.kdv.72_stunden
+msgctxt "crm.kdv.72_stunden"
+msgid "72 Stunden"
+msgstr "72 hours"
+
+#. crm.kdv.abbrechen
+msgctxt "crm.kdv.abbrechen"
+msgid "Abbrechen"
+msgstr "Cancel"
+
+#. crm.kdv.abbuchung_fehlgeschlagen
+msgctxt "crm.kdv.abbuchung_fehlgeschlagen"
+msgid "Abbuchung fehlgeschlagen"
+msgstr "Charge failed"
+
+#. crm.kdv.ablauf
+msgctxt "crm.kdv.ablauf"
+msgid "Ablauf:"
+msgstr "Flow:"
+
+#. crm.kdv.abrechnungszyklus
+msgctxt "crm.kdv.abrechnungszyklus"
+msgid "Abrechnungszyklus"
+msgstr "Billing cycle"
+
+#. crm.kdv.abschluss_vorgaenger_rumpf_wj_vorbereiten
+msgctxt "crm.kdv.abschluss_vorgaenger_rumpf_wj_vorbereiten"
+msgid "Abschluss Vorgänger (Rumpf-WJ) vorbereiten"
+msgstr "Prepare predecessor closing (short year)"
+
+#. crm.kdv.accept_failed_detail
+msgctxt "crm.kdv.accept_failed_detail"
+msgid "Übernehmen fehlgeschlagen: {detail}"
+msgstr "Take-over failed: {detail}"
+
+#. crm.kdv.account_gesperrt_support
+msgctxt "crm.kdv.account_gesperrt_support"
+msgid "Ihr Account ist gesperrt. Bei Fragen wenden Sie sich an den Support."
+msgstr "Your account is locked. If you have questions, contact support."
+
+#. crm.kdv.admin_api_fuer_key_anlegen_sperren_entsperren_stripe_rechnun
+msgctxt "crm.kdv.admin_api_fuer_key_anlegen_sperren_entsperren_stripe_rechnun"
+msgid "Admin-API für Key anlegen / sperren / entsperren. Stripe-Rechnungen folgen später; Sperrgrund „unbezahlte Rechnung“ ist schon vorbereitet."
+msgstr "Admin API to create, lock or unlock a key. Stripe invoices come later; the lock reason “unpaid invoice” is already prepared."
+
+#. crm.kdv.admin_token
+msgctxt "crm.kdv.admin_token"
+msgid "Admin-Token"
+msgstr "Admin token"
+
+#. crm.kdv.admin_token_fehlt_lizenz_aktionen_am_server_sind_deaktiviert
+msgctxt "crm.kdv.admin_token_fehlt_lizenz_aktionen_am_server_sind_deaktiviert"
+msgid "⚠ Admin-Token fehlt – Lizenz-Aktionen am Server sind deaktiviert."
+msgstr "⚠ Admin token is missing — licence actions on the server are disabled."
+
+#. crm.kdv.admin_token_hinterlegt
+msgctxt "crm.kdv.admin_token_hinterlegt"
+msgid "✓ Admin-Token hinterlegt ·"
+msgstr "✓ Admin token stored ·"
+
+#. crm.kdv.adresse
+msgctxt "crm.kdv.adresse"
+msgid "Adresse:"
+msgstr "Address:"
+
+#. crm.kdv.aenderungen_koennen_einige_minuten_bis_wenige_stunden_brauch
+msgctxt "crm.kdv.aenderungen_koennen_einige_minuten_bis_wenige_stunden_brauch"
+msgid "Änderungen können einige Minuten bis wenige Stunden brauchen. Danach „DNS prüfen“ klicken."
+msgstr "Changes can take a few minutes to a few hours. Then click “Check DNS”."
+
+#. crm.kdv.aenderungen_speichern
+msgctxt "crm.kdv.aenderungen_speichern"
+msgid "Änderungen speichern"
+msgstr "Save changes"
+
+#. crm.kdv.akte_fuer_eine_crm_instanz_hosting_kunde
+msgctxt "crm.kdv.akte_fuer_eine_crm_instanz_hosting_kunde"
+msgid "Akte für eine CRM-Instanz (Hosting-Kunde)"
+msgstr "File for one CRM instance (hosting customer)"
+
+#. crm.kdv.aktionen
+msgctxt "crm.kdv.aktionen"
+msgid "Aktionen"
+msgstr "Actions"
+
+#. crm.kdv.aktiv
+msgctxt "crm.kdv.aktiv"
+msgid "Aktiv"
+msgstr "Active"
+
+#. crm.kdv.aktiv_2
+msgctxt "crm.kdv.aktiv_2"
+msgid "→ Aktiv"
+msgstr "→ Active"
+
+#. crm.kdv.aktive_instanzen
+msgctxt "crm.kdv.aktive_instanzen"
+msgid "Aktive Instanzen"
+msgstr "Active instances"
+
+#. crm.kdv.aktive_kunden_freigaben_crm_oeffnen_und_bei_bedarf_bildschir
+msgctxt "crm.kdv.aktive_kunden_freigaben_crm_oeffnen_und_bei_bedarf_bildschir"
+msgid "Aktive Kunden-Freigaben — CRM öffnen und bei Bedarf Bildschirm zuschauen."
+msgstr "Active customer grants — open the CRM and watch the screen if needed."
+
+#. crm.kdv.aktuelle_anmeldung
+msgctxt "crm.kdv.aktuelle_anmeldung"
+msgid "Aktuelle Anmeldung:"
+msgstr "Current sign-in:"
+
+#. crm.kdv.aktueller_key
+msgctxt "crm.kdv.aktueller_key"
+msgid "Aktueller Key:"
+msgstr "Current key:"
+
+#. crm.kdv.alle_firmen_slots
+msgctxt "crm.kdv.alle_firmen_slots"
+msgid "Alle Firmen-Slots"
+msgstr "All company slots"
+
+#. crm.kdv.alle_ip_fehlversuche_der_kundeninstanz_wirklich_loeschen_und
+msgctxt "crm.kdv.alle_ip_fehlversuche_der_kundeninstanz_wirklich_loeschen_und"
+msgid "Alle IP-Fehlversuche der Kundeninstanz wirklich löschen und gesperrte IPs entsperren?"
+msgstr "Really delete all failed IP attempts of the customer instance and unlock blocked IPs?"
+
+#. crm.kdv.alle_waehlen
+msgctxt "crm.kdv.alle_waehlen"
+msgid "Alle wählen"
+msgstr "Select all"
+
+#. crm.kdv.als
+msgctxt "crm.kdv.als"
+msgid "Als"
+msgstr "As"
+
+#. crm.kdv.als_crm_installiert_markieren
+msgctxt "crm.kdv.als_crm_installiert_markieren"
+msgid "Als CRM installiert markieren"
+msgstr "Mark as CRM installed"
+
+#. crm.kdv.alte_seiten_liegen_als_vorschlaege_bereit_uebernehmen_legt_n
+msgctxt "crm.kdv.alte_seiten_liegen_als_vorschlaege_bereit_uebernehmen_legt_n"
+msgid "Alte Seiten liegen als Vorschläge bereit. Übernehmen legt nur Entwürfe an — veröffentlicht und öffentlich sichtbar werden sie erst in der Website-Verwaltung, und nur wenn der Wartungsmodus aus ist."
+msgstr "Old pages wait as suggestions. Takeover only creates drafts — they are published and publicly visible only in website administration, and only when maintenance mode is off."
+
+#. crm.kdv.angelegt
+msgctxt "crm.kdv.angelegt"
+msgid "Angelegt:"
+msgstr "Created:"
+
+#. crm.kdv.anmeldung
+msgctxt "crm.kdv.anmeldung"
+msgid "Anmeldung:"
+msgstr "Sign-in:"
+
+#. crm.kdv.ansprechpartner
+msgctxt "crm.kdv.ansprechpartner"
+msgid "Ansprechpartner"
+msgstr "Contact person"
+
+#. crm.kdv.ansprechpartner_shop_login_diese_e_mail
+msgctxt "crm.kdv.ansprechpartner_shop_login_diese_e_mail"
+msgid "Ansprechpartner (Shop-Login = diese E-Mail)"
+msgstr "Contact person (shop login = this email)"
+
+#. crm.kdv.api_automatisierung
+msgctxt "crm.kdv.api_automatisierung"
+msgid "API & Automatisierung"
+msgstr "API & automation"
+
+#. crm.kdv.api_schluessel_erstellen
+msgctxt "crm.kdv.api_schluessel_erstellen"
+msgid "API-Schlüssel erstellen"
+msgstr "Create API key"
+
+#. crm.kdv.api_schluessel_generieren
+msgctxt "crm.kdv.api_schluessel_generieren"
+msgid "API-Schlüssel generieren?"
+msgstr "Generate API key?"
+
+#. crm.kdv.api_schluessel_konfiguriert
+msgctxt "crm.kdv.api_schluessel_konfiguriert"
+msgid "✓ API-Schlüssel konfiguriert"
+msgstr "✓ API key configured"
+
+#. crm.kdv.archiv
+msgctxt "crm.kdv.archiv"
+msgid "Archiv"
+msgstr "Archive"
+
+#. crm.kdv.archiv_nur_lesen
+msgctxt "crm.kdv.archiv_nur_lesen"
+msgid "Archiv (nur lesen)"
+msgstr "Archive (read only)"
+
+#. crm.kdv.archiv_ohne_stichtag
+msgctxt "crm.kdv.archiv_ohne_stichtag"
+msgid "Archiv (ohne Stichtag)"
+msgstr "Archive (no cut-off date)"
+
+#. crm.kdv.archiv_slot
+msgctxt "crm.kdv.archiv_slot"
+msgid "Archiv-Slot"
+msgstr "archive slot"
+
+#. crm.kdv.archiv_slot_umfirmierung_kostenlos
+msgctxt "crm.kdv.archiv_slot_umfirmierung_kostenlos"
+msgid "Archiv-Slot (Umfirmierung) — kostenlos"
+msgstr "Archive slot (renaming) — free"
+
+#. crm.kdv.archive_slot_hint
+msgctxt "crm.kdv.archive_slot_hint"
+msgid "Als Archiv-Slot setzen (Umfirmierung Vorgänger): Slot „Archiv“, Preis 0 €, Gültig bis +{months} Monate falls leer. Beziehung → Vorgänger."
+msgstr "Set as archive slot (renaming predecessor): slot “Archive”, price €0, valid until +{months} months if empty. Relation → predecessor."
+
+#. crm.kdv.aus
+msgctxt "crm.kdv.aus"
+msgid "aus"
+msgstr "off"
+
+#. crm.kdv.ausstehend
+msgctxt "crm.kdv.ausstehend"
+msgid "ausstehend"
+msgstr "pending"
+
+#. crm.kdv.auswaehlen
+msgctxt "crm.kdv.auswaehlen"
+msgid "Auswählen"
+msgstr "Select"
+
+#. crm.kdv.auto_host_ist_kein_gueltiger_fqdn
+msgctxt "crm.kdv.auto_host_ist_kein_gueltiger_fqdn"
+msgid "Auto-Host ist kein gültiger FQDN."
+msgstr "Auto host is not a valid host name."
+
+#. crm.kdv.auto_provision_nur_fuer_umfirmierungs_nachfolger_firm_relati
+msgctxt "crm.kdv.auto_provision_nur_fuer_umfirmierungs_nachfolger_firm_relati"
+msgid "Auto-Provision nur für Umfirmierungs-Nachfolger (firm_relation=nachfolger)."
+msgstr "Automatic setup only for renaming successors."
+
+#. crm.kdv.bankkonten_lastschriften_umstellen
+msgctxt "crm.kdv.bankkonten_lastschriften_umstellen"
+msgid "Bankkonten / Lastschriften umstellen"
+msgstr "Switch bank accounts / direct debits"
+
+#. crm.kdv.basic
+msgctxt "crm.kdv.basic"
+msgid "Basic"
+msgstr "Basic"
+
+#. crm.kdv.beim_speichern
+msgctxt "crm.kdv.beim_speichern"
+msgid "Beim Speichern"
+msgstr "On save"
+
+#. crm.kdv.beim_speichern_preisvorschlag_uebernehmen_listenpreis_bzw_20
+msgctxt "crm.kdv.beim_speichern_preisvorschlag_uebernehmen_listenpreis_bzw_20"
+msgid "Beim Speichern Preisvorschlag übernehmen (Listenpreis bzw. −20 % Zusatzfirma / 0 € Archiv)."
+msgstr "On save, take the price suggestion (list price, or −20 % extra company / €0 archive)."
+
+#. crm.kdv.beleg_entwuerfe_aus_dateiimport
+msgctxt "crm.kdv.beleg_entwuerfe_aus_dateiimport"
+msgid "Beleg-Entwürfe aus Dateiimport"
+msgstr "Voucher drafts from file import"
+
+#. crm.kdv.belege_aus_tabelle
+msgctxt "crm.kdv.belege_aus_tabelle"
+msgid "Belege aus Tabelle"
+msgstr "Vouchers from table"
+
+#. crm.kdv.belegtabelle_bereit_bitte_uebernehmen_oder_verwerfen
+msgctxt "crm.kdv.belegtabelle_bereit_bitte_uebernehmen_oder_verwerfen"
+msgid "Belegtabelle bereit — bitte übernehmen oder verwerfen."
+msgstr "Voucher table ready — please take over or discard."
+
+#. crm.kdv.belegtabelle_noch_in_pruefung
+msgctxt "crm.kdv.belegtabelle_noch_in_pruefung"
+msgid "Belegtabelle noch in Prüfung."
+msgstr "Voucher table still under review."
+
+#. crm.kdv.bereit
+msgctxt "crm.kdv.bereit"
+msgid "bereit"
+msgstr "ready"
+
+#. crm.kdv.bereitstellen
+msgctxt "crm.kdv.bereitstellen"
+msgid "bereitstellen →"
+msgstr "set up →"
+
+#. crm.kdv.bereitstellung_erfolgreich
+msgctxt "crm.kdv.bereitstellung_erfolgreich"
+msgid "Bereitstellung erfolgreich"
+msgstr "Setup successful"
+
+#. crm.kdv.bereitstellung_mit_fehlern
+msgctxt "crm.kdv.bereitstellung_mit_fehlern"
+msgid "Bereitstellung mit Fehlern"
+msgstr "Setup with errors"
+
+#. crm.kdv.bestehenden_key_zuweisen
+msgctxt "crm.kdv.bestehenden_key_zuweisen"
+msgid "Bestehenden Key zuweisen"
+msgstr "Assign existing key"
+
+#. crm.kdv.betrag
+msgctxt "crm.kdv.betrag"
+msgid "Betrag"
+msgstr "Amount"
+
+#. crm.kdv.betreff
+msgctxt "crm.kdv.betreff"
+msgid "Betreff"
+msgstr "Subject"
+
+#. crm.kdv.betriebsvermoegensvergleich_bilanz_4_abs_1_estg
+msgctxt "crm.kdv.betriebsvermoegensvergleich_bilanz_4_abs_1_estg"
+msgid "Betriebsvermögensvergleich / Bilanz (§ 4 Abs. 1 EStG)"
+msgstr "Balance-sheet comparison (§ 4 (1) EStG)"
+
+#. crm.kdv.bezahlt
+msgctxt "crm.kdv.bezahlt"
+msgid "Bezahlt"
+msgstr "Paid"
+
+#. crm.kdv.beziehung
+msgctxt "crm.kdv.beziehung"
+msgid "Beziehung"
+msgstr "Relation"
+
+#. crm.kdv.bildschirm_fuer_support_freigeben
+msgctxt "crm.kdv.bildschirm_fuer_support_freigeben"
+msgid "Bildschirm für Support freigeben"
+msgstr "Share screen with support"
+
+#. crm.kdv.bildschirm_teilen
+msgctxt "crm.kdv.bildschirm_teilen"
+msgid "Bildschirm teilen"
+msgstr "Share screen"
+
+#. crm.kdv.bildschirm_zuschauen
+msgctxt "crm.kdv.bildschirm_zuschauen"
+msgid "Bildschirm zuschauen"
+msgstr "Watch screen"
+
+#. crm.kdv.bildschirm_zuschauen_erlauben_support_sieht_bildschirm_maus
+msgctxt "crm.kdv.bildschirm_zuschauen_erlauben_support_sieht_bildschirm_maus"
+msgid "Bildschirm-Zuschauen erlauben (Support sieht Bildschirm + Maus, steuert nicht)"
+msgstr "Allow screen watching (support sees screen and pointer, does not control)"
+
+#. crm.kdv.bildschirmfreigabe
+msgctxt "crm.kdv.bildschirmfreigabe"
+msgid "Bildschirmfreigabe:"
+msgstr "Screen sharing:"
+
+#. crm.kdv.bildschirmfreigabe_ist_fuer_diese_session_nicht_freigeschalt
+msgctxt "crm.kdv.bildschirmfreigabe_ist_fuer_diese_session_nicht_freigeschalt"
+msgid "Bildschirmfreigabe ist für diese Session nicht freigeschaltet."
+msgstr "Screen sharing is not enabled for this session."
+
+#. crm.kdv.bis
+msgctxt "crm.kdv.bis"
+msgid "bis"
+msgstr "until"
+
+#. crm.kdv.bitte_gueltigen_slug
+msgctxt "crm.kdv.bitte_gueltigen_slug"
+msgid "Bitte eine gültige URL (Slug) angeben."
+msgstr "Please enter a valid URL (slug)."
+
+#. crm.kdv.bitte_seitentitel
+msgctxt "crm.kdv.bitte_seitentitel"
+msgid "Bitte einen Seitentitel angeben."
+msgstr "Please enter a page title."
+
+#. crm.kdv.bitte_setzen_sie_den_a_record_ihrer_domain_auf_unseren_serve
+msgctxt "crm.kdv.bitte_setzen_sie_den_a_record_ihrer_domain_auf_unseren_serve"
+msgid "Bitte setzen Sie den A-Record Ihrer Domain auf unseren Server. Solange das noch nicht wirkt, ist die Installation nicht kaputt — nur noch nicht erreichbar."
+msgstr "Please point your domain’s A record to our server. Until that takes effect, the installation is not broken — only not reachable yet."
+
+#. crm.kdv.bitte_vorschlag_waehlen
+msgctxt "crm.kdv.bitte_vorschlag_waehlen"
+msgid "Bitte mindestens einen Vorschlag wählen."
+msgstr "Please select at least one suggestion."
+
+#. crm.kdv.briefe_dokumente
+msgctxt "crm.kdv.briefe_dokumente"
+msgid "Briefe / Dokumente"
+msgstr "Letters / documents"
+
+#. crm.kdv.business
+msgctxt "crm.kdv.business"
+msgid "Business"
+msgstr "Business"
+
+#. crm.kdv.checkliste_nach_speichern_im_nachfolger_notizfeld
+msgctxt "crm.kdv.checkliste_nach_speichern_im_nachfolger_notizfeld"
+msgid "Checkliste (nach Speichern im Nachfolger-Notizfeld)"
+msgstr "Checklist (after save in the successor note field)"
+
+#. crm.kdv.confirm_gex
+msgctxt "crm.kdv.confirm_gex"
+msgid "GEX-Hülle für {host} bereitstellen?"
+msgstr "Set up shared-core shell for {host}?"
+
+#. crm.kdv.confirm_gex_auto
+msgctxt "crm.kdv.confirm_gex_auto"
+msgid "GEX-Hülle für {host} bereitstellen / Adresse zuweisen?"
+msgstr "Set up shared-core shell for {host} / assign address?"
+
+#. crm.kdv.confirm_legacy
+msgctxt "crm.kdv.confirm_legacy"
+msgid "Legacy-All-Inkl für {host} starten?"
+msgstr "Start legacy full-tree for {host}?"
+
+#. crm.kdv.contact_num
+msgctxt "crm.kdv.contact_num"
+msgid "Kontakt #{id}"
+msgstr "Contact #{id}"
+
+#. crm.kdv.crm_adresse
+msgctxt "crm.kdv.crm_adresse"
+msgid "CRM-Adresse:"
+msgstr "CRM address:"
+
+#. crm.kdv.crm_bereitstellen
+msgctxt "crm.kdv.crm_bereitstellen"
+msgid "CRM bereitstellen"
+msgstr "Set up CRM"
+
+#. crm.kdv.crm_bereitstellen_2
+msgctxt "crm.kdv.crm_bereitstellen_2"
+msgid "CRM bereitstellen…"
+msgstr "Set up CRM…"
+
+#. crm.kdv.crm_installiert
+msgctxt "crm.kdv.crm_installiert"
+msgid "CRM installiert"
+msgstr "CRM installed"
+
+#. crm.kdv.crm_instanz_nachfolger_provisionieren_optional_direkt_nach_u
+msgctxt "crm.kdv.crm_instanz_nachfolger_provisionieren_optional_direkt_nach_u"
+msgid "CRM-Instanz Nachfolger provisionieren (optional direkt nach Umfirmierung oder manuell)"
+msgstr "Provision successor CRM instance (optional right after renaming or manually)"
+
+#. crm.kdv.crm_kontakt
+msgctxt "crm.kdv.crm_kontakt"
+msgid "CRM-Kontakt"
+msgstr "CRM contact"
+
+#. crm.kdv.crm_oeffnen
+msgctxt "crm.kdv.crm_oeffnen"
+msgid "CRM öffnen"
+msgstr "Open CRM"
+
+#. crm.kdv.customer_dns_domain
+msgctxt "crm.kdv.customer_dns_domain"
+msgid "Für {domain} fehlt noch der DNS-Eintrag. Setzen Sie den A-Record und prüfen Sie danach — die Installation ist nicht kaputt."
+msgstr "The DNS record for {domain} is still missing. Set the A record and check again — the installation is not broken."
+
+#. crm.kdv.customer_ready_domain
+msgctxt "crm.kdv.customer_ready_domain"
+msgid "Ihre CRM-Adresse {domain} ist bereit. Öffnen Sie die Installationsseite."
+msgstr "Your CRM address {domain} is ready. Open the installation page."
+
+#. crm.kdv.dateien_aus_der_installation_oder_dem_massenimport_liegen_al
+msgctxt "crm.kdv.dateien_aus_der_installation_oder_dem_massenimport_liegen_al"
+msgid "Dateien aus der Installation oder dem Massenimport liegen als Vorschläge bereit. Speichern oder Übernehmen geschieht erst hier im CRM — nichts wird still gebucht."
+msgstr "Files from installation or bulk import wait as suggestions. Saving or taking them over happens here in the CRM — nothing is posted quietly."
+
+#. crm.kdv.datenbank_name
+msgctxt "crm.kdv.datenbank_name"
+msgid "Datenbank-Name"
+msgstr "Database name"
+
+#. crm.kdv.datenbank_nicht_verbunden
+msgctxt "crm.kdv.datenbank_nicht_verbunden"
+msgid "Datenbank nicht verbunden."
+msgstr "Database not connected."
+
+#. crm.kdv.datenbankverbindung_erforderlich
+msgctxt "crm.kdv.datenbankverbindung_erforderlich"
+msgid "Datenbankverbindung erforderlich."
+msgstr "Database connection required."
+
+#. crm.kdv.datev_mandant_beraternummer_nachfolger
+msgctxt "crm.kdv.datev_mandant_beraternummer_nachfolger"
+msgid "DATEV-Mandant / Beraternummer Nachfolger"
+msgstr "DATEV client / adviser number successor"
+
+#. crm.kdv.datum
+msgctxt "crm.kdv.datum"
+msgid "Datum"
+msgstr "Date"
+
+#. crm.kdv.dauer
+msgctxt "crm.kdv.dauer"
+msgid "Dauer"
+msgstr "Duration"
+
+#. crm.kdv.db
+msgctxt "crm.kdv.db"
+msgid "· DB"
+msgstr "· DB"
+
+#. crm.kdv.db_name_optional
+msgctxt "crm.kdv.db_name_optional"
+msgid "DB-Name (optional)"
+msgstr "Database name (optional)"
+
+#. crm.kdv.der_dns_eintrag_fehlt_noch_setzen_sie_den_a_record_und_pruef
+msgctxt "crm.kdv.der_dns_eintrag_fehlt_noch_setzen_sie_den_a_record_und_pruef"
+msgid "Der DNS-Eintrag fehlt noch. Setzen Sie den A-Record und prüfen Sie danach — die Installation ist nicht kaputt."
+msgstr "The DNS record is still missing. Set the A record and check again — the installation is not broken."
+
+#. crm.kdv.der_lizenz_saas_shop_shop_ganz_soft_de_nutzt_diesen_endpoint
+msgctxt "crm.kdv.der_lizenz_saas_shop_shop_ganz_soft_de_nutzt_diesen_endpoint"
+msgid "Der Lizenz-/SaaS-Shop (shop.ganz-soft.de) nutzt diesen Endpoint nach Kaufabschluss:"
+msgstr "The licence/SaaS shop (shop.ganz-soft.de) uses this endpoint after purchase:"
+
+#. crm.kdv.der_support_sieht_ihren_bildschirm_und_mauszeiger_die_steuer
+msgctxt "crm.kdv.der_support_sieht_ihren_bildschirm_und_mauszeiger_die_steuer"
+msgid "Der Support sieht Ihren Bildschirm und Mauszeiger. Die Steuerung bleibt bei Ihnen. Der Browser fragt Sie um Erlaubnis."
+msgstr "Support sees your screen and pointer. Control stays with you. The browser will ask for permission."
+
+#. crm.kdv.derzeit_keine_offenen_import_pruefungen
+msgctxt "crm.kdv.derzeit_keine_offenen_import_pruefungen"
+msgid "Derzeit keine offenen Import-Prüfungen."
+msgstr "No open import reviews at the moment."
+
+#. crm.kdv.derzeit_keine_offenen_website_import_vorschlaege
+msgctxt "crm.kdv.derzeit_keine_offenen_website_import_vorschlaege"
+msgid "Derzeit keine offenen Website-Import-Vorschläge."
+msgstr "No open website import suggestions at the moment."
+
+#. crm.kdv.detail
+msgctxt "crm.kdv.detail"
+msgid "Detail"
+msgstr "Detail"
+
+#. crm.kdv.details
+msgctxt "crm.kdv.details"
+msgid "Details"
+msgstr "Details"
+
+#. crm.kdv.die_domain_zeigt_auf_unseren_server_die_installationsseite_k
+msgctxt "crm.kdv.die_domain_zeigt_auf_unseren_server_die_installationsseite_k"
+msgid "Die Domain zeigt auf unseren Server. Die Installationsseite kann geöffnet werden."
+msgstr "The domain points to our server. The installation page can be opened."
+
+#. crm.kdv.die_domain_zeigt_auf_unseren_server_sie_koennen_die_installa
+msgctxt "crm.kdv.die_domain_zeigt_auf_unseren_server_sie_koennen_die_installa"
+msgid "Die Domain zeigt auf unseren Server. Sie können die Installation starten."
+msgstr "The domain points to our server. You can start the installation."
+
+#. crm.kdv.die_letzte_abbuchung_ist_fehlgeschlagen_bitte_aktualisieren
+msgctxt "crm.kdv.die_letzte_abbuchung_ist_fehlgeschlagen_bitte_aktualisieren"
+msgid "Die letzte Abbuchung ist fehlgeschlagen. Bitte aktualisieren Sie Ihr Zahlungsmittel. Die Entsperrung erfolgt automatisch nach erfolgreicher Zahlung."
+msgstr "The last charge failed. Please update your payment method. Unlocking happens automatically after successful payment."
+
+#. crm.kdv.dns
+msgctxt "crm.kdv.dns"
+msgid "· DNS:"
+msgstr "· DNS:"
+
+#. crm.kdv.dns_aaaa_note
+msgctxt "crm.kdv.dns_aaaa_note"
+msgid "(AAAA: {ipv6})"
+msgstr "(AAAA: {ipv6})"
+
+#. crm.kdv.dns_ausstehend
+msgctxt "crm.kdv.dns_ausstehend"
+msgid "DNS ausstehend"
+msgstr "DNS pending"
+
+#. crm.kdv.dns_ausstehend_2
+msgctxt "crm.kdv.dns_ausstehend_2"
+msgid "DNS ausstehend."
+msgstr "DNS pending."
+
+#. crm.kdv.dns_noch_ausstehend
+msgctxt "crm.kdv.dns_noch_ausstehend"
+msgid "DNS noch ausstehend."
+msgstr "DNS still pending."
+
+#. crm.kdv.dns_noch_nicht_gesetzt_oder_noch_nicht_wirksam_das_ist_norma
+msgctxt "crm.kdv.dns_noch_nicht_gesetzt_oder_noch_nicht_wirksam_das_ist_norma"
+msgid "DNS noch nicht gesetzt oder noch nicht wirksam. Das ist normal — die Installation ist nicht kaputt. Bitte A-Record (und bei Bedarf AAAA) auf unsere Server-IP setzen und später erneut prüfen."
+msgstr "DNS is not set yet or not yet effective. This is normal — the installation is not broken. Please set the A record (and AAAA if needed) to our server IP and check again later."
+
+#. crm.kdv.dns_ok_installation_freigegeben
+msgctxt "crm.kdv.dns_ok_installation_freigegeben"
+msgid "DNS OK — Installation freigegeben."
+msgstr "DNS OK — installation released."
+
+#. crm.kdv.dns_pruefen
+msgctxt "crm.kdv.dns_pruefen"
+msgid "DNS prüfen"
+msgstr "Check DNS"
+
+#. crm.kdv.dns_step_a
+msgctxt "crm.kdv.dns_step_a"
+msgid "Legen Sie für „{host}“ einen A-Eintrag mit der IPv4-Adresse {ipv4} an (bestehenden A-Eintrag auf diese IP ändern)."
+msgstr "Create an A record for “{host}” with IPv4 address {ipv4} (change an existing A record to this IP)."
+
+#. crm.kdv.dns_step_aaaa
+msgctxt "crm.kdv.dns_step_aaaa"
+msgid "Optional: AAAA-Eintrag mit {ipv6} setzen."
+msgstr "Optional: set an AAAA record with {ipv6}."
+
+#. crm.kdv.dns_step_www
+msgctxt "crm.kdv.dns_step_www"
+msgid "Wenn Sie auch „{host}“ nutzen wollen: denselben A-/AAAA-Eintrag für www setzen."
+msgstr "If you also want to use “{host}”: set the same A/AAAA record for www."
+
+#. crm.kdv.dns_summary
+msgctxt "crm.kdv.dns_summary"
+msgid "Setzen Sie den A-Record für {host} auf {ipv4}. E-Mail-Einträge (MX/TXT) der Hauptdomain meist lassen."
+msgstr "Point the A record for {host} to {ipv4}. Usually leave email records (MX/TXT) of the main domain."
+
+#. crm.kdv.dns_warnung_bestaetigen_confirm_dns_bevor_provisioniert_wird
+msgctxt "crm.kdv.dns_warnung_bestaetigen_confirm_dns_bevor_provisioniert_wird"
+msgid "DNS-Warnung bestätigen (confirm_dns), bevor provisioniert wird."
+msgstr "Confirm the DNS warning before setup."
+
+#. crm.kdv.dns_warnung_bestaetigen_domain_hat_ggf_bereits_records
+msgctxt "crm.kdv.dns_warnung_bestaetigen_domain_hat_ggf_bereits_records"
+msgid "DNS-Warnung bestätigen (Domain hat ggf. bereits Records)"
+msgstr "Confirm DNS warning (the domain may already have records)"
+
+#. crm.kdv.dns_warnung_bestaetigen_falls_domain_bereits_records_hat
+msgctxt "crm.kdv.dns_warnung_bestaetigen_falls_domain_bereits_records_hat"
+msgid "DNS-Warnung bestätigen (falls Domain bereits Records hat)"
+msgstr "Confirm DNS warning (if the domain already has records)"
+
+#. crm.kdv.domain
+msgctxt "crm.kdv.domain"
+msgid "Domain"
+msgstr "Domain"
+
+#. crm.kdv.domain_der_nachfolger_firma_ist_erforderlich
+msgctxt "crm.kdv.domain_der_nachfolger_firma_ist_erforderlich"
+msgid "Domain der Nachfolger-Firma ist erforderlich."
+msgstr "Successor company domain is required."
+
+#. crm.kdv.domain_fehlt_oder_ist_kein_gueltiger_fqdn
+msgctxt "crm.kdv.domain_fehlt_oder_ist_kein_gueltiger_fqdn"
+msgid "Domain fehlt oder ist kein gültiger FQDN."
+msgstr "Domain is missing or not a valid host name."
+
+#. crm.kdv.domain_hat_bereits_dns_records_fremde_nutzung_moeglich
+msgctxt "crm.kdv.domain_hat_bereits_dns_records_fremde_nutzung_moeglich"
+msgid "Domain hat bereits DNS-Records (fremde Nutzung möglich)."
+msgstr "Domain already has DNS records (other use possible)."
+
+#. crm.kdv.domain_ist_erforderlich
+msgctxt "crm.kdv.domain_ist_erforderlich"
+msgid "Domain ist erforderlich."
+msgstr "Domain is required."
+
+#. crm.kdv.domain_noch_nicht_verbunden
+msgctxt "crm.kdv.domain_noch_nicht_verbunden"
+msgid "Domain noch nicht verbunden"
+msgstr "Domain not connected yet"
+
+#. crm.kdv.e_mail
+msgctxt "crm.kdv.e_mail"
+msgid "E-Mail"
+msgstr "Email"
+
+#. crm.kdv.e_mail_2
+msgctxt "crm.kdv.e_mail_2"
+msgid "E-Mail:"
+msgstr "Email:"
+
+#. crm.kdv.eigenstaendig
+msgctxt "crm.kdv.eigenstaendig"
+msgid "Eigenständig"
+msgstr "Standalone"
+
+#. crm.kdv.einnahmen_ueberschuss_rechnung_4_abs_3_estg
+msgctxt "crm.kdv.einnahmen_ueberschuss_rechnung_4_abs_3_estg"
+msgid "Einnahmen-Überschuss-Rechnung (§ 4 Abs. 3 EStG)"
+msgstr "Cash-basis accounts (§ 4 (3) EStG)"
+
+#. crm.kdv.enterprise
+msgctxt "crm.kdv.enterprise"
+msgid "Enterprise"
+msgstr "Enterprise"
+
+#. crm.kdv.entsperren
+msgctxt "crm.kdv.entsperren"
+msgid "Entsperren"
+msgstr "Unlock"
+
+#. crm.kdv.entsperrung_fehlgeschlagen
+msgctxt "crm.kdv.entsperrung_fehlgeschlagen"
+msgid "Entsperrung fehlgeschlagen."
+msgstr "Unlock failed."
+
+#. crm.kdv.erfolgreich
+msgctxt "crm.kdv.erfolgreich"
+msgid "erfolgreich"
+msgstr "successful"
+
+#. crm.kdv.erlaubt
+msgctxt "crm.kdv.erlaubt"
+msgid "erlaubt"
+msgstr "allowed"
+
+#. crm.kdv.eroeffnungsbilanz_anfangswerte_nachfolger
+msgctxt "crm.kdv.eroeffnungsbilanz_anfangswerte_nachfolger"
+msgid "Eröffnungsbilanz / Anfangswerte Nachfolger"
+msgstr "Opening balance / successor opening values"
+
+#. crm.kdv.erreichbar
+msgctxt "crm.kdv.erreichbar"
+msgid "Erreichbar"
+msgstr "Reachable"
+
+#. crm.kdv.erreichbarkeit
+msgctxt "crm.kdv.erreichbarkeit"
+msgid "Erreichbarkeit:"
+msgstr "Reachability:"
+
+#. crm.kdv.erste_aktive_firma_listenpreis
+msgctxt "crm.kdv.erste_aktive_firma_listenpreis"
+msgid "Erste aktive Firma — Listenpreis"
+msgstr "First active company — list price"
+
+#. crm.kdv.ersten_saas_kunden_anlegen
+msgctxt "crm.kdv.ersten_saas_kunden_anlegen"
+msgid "Ersten SaaS-Kunden anlegen"
+msgstr "Create the first SaaS customer"
+
+#. crm.kdv.es_ist_bereits_ein_passwort_gesetzt_leer_lassen_zum_behalten
+msgctxt "crm.kdv.es_ist_bereits_ein_passwort_gesetzt_leer_lassen_zum_behalten"
+msgid "Es ist bereits ein Passwort gesetzt – leer lassen zum Behalten."
+msgstr "A password is already set — leave empty to keep it."
+
+#. crm.kdv.fehlversuche_konnten_nicht_geloescht_werden
+msgctxt "crm.kdv.fehlversuche_konnten_nicht_geloescht_werden"
+msgid "Fehlversuche konnten nicht gelöscht werden."
+msgstr "Failed attempts could not be cleared."
+
+#. crm.kdv.fehlversuche_loeschen_ip_entsperren
+msgctxt "crm.kdv.fehlversuche_loeschen_ip_entsperren"
+msgid "Fehlversuche löschen / IP entsperren"
+msgstr "Clear failed attempts / unlock IP"
+
+#. crm.kdv.fetch_failed
+msgctxt "crm.kdv.fetch_failed"
+msgid "Abruf fehlgeschlagen ({url}): {detail}"
+msgstr "Fetch failed ({url}): {detail}"
+
+#. crm.kdv.firma
+msgctxt "crm.kdv.firma"
+msgid "Firma"
+msgstr "Company"
+
+#. crm.kdv.firmendaten
+msgctxt "crm.kdv.firmendaten"
+msgid "Firmendaten"
+msgstr "Company data"
+
+#. crm.kdv.firmenname
+msgctxt "crm.kdv.firmenname"
+msgid "Firmenname *"
+msgstr "Company name *"
+
+#. crm.kdv.firmenname_ist_erforderlich
+msgctxt "crm.kdv.firmenname_ist_erforderlich"
+msgid "Firmenname ist erforderlich."
+msgstr "Company name is required."
+
+#. crm.kdv.flash.attempts_cleared
+msgctxt "crm.kdv.flash.attempts_cleared"
+msgid "Fehlversuche gelöscht / IP entsperrt ({count})."
+msgstr "Failed attempts cleared / IP unlocked ({count})."
+
+#. crm.kdv.flash.install_url
+msgctxt "crm.kdv.flash.install_url"
+msgid "Install: {url}"
+msgstr "Install: {url}"
+
+#. crm.kdv.flash.license_new
+msgctxt "crm.kdv.flash.license_new"
+msgid "Neuer Lizenzschlüssel: {key}"
+msgstr "New licence key: {key}"
+
+#. crm.kdv.flash.pages_accepted
+msgctxt "crm.kdv.flash.pages_accepted"
+msgid "{count} Seiten als Entwurf übernommen. Wartungsmodus unverändert — Veröffentlichung nur unter Website → Seiten."
+msgstr "{count} pages taken over as drafts. Maintenance mode unchanged — publishing only under Website → Pages."
+
+#. crm.kdv.flash.provision_manual
+msgctxt "crm.kdv.flash.provision_manual"
+msgid "Bitte Instanz bei Bedarf manuell provisionieren."
+msgstr "Please set up the instance manually if needed."
+
+#. crm.kdv.flash.provision_ok
+msgctxt "crm.kdv.flash.provision_ok"
+msgid "Provision OK."
+msgstr "Setup OK."
+
+#. crm.kdv.flash.provision_skipped
+msgctxt "crm.kdv.flash.provision_skipped"
+msgid "Provision nicht ausgeführt: {reason} — bitte unter CRM bereitstellen nachziehen."
+msgstr "Setup was not run: {reason} — please finish it under Set up CRM."
+
+#. crm.kdv.flash.suggestions_rejected
+msgctxt "crm.kdv.flash.suggestions_rejected"
+msgid "{count} Vorschläge verworfen."
+msgstr "{count} suggestions discarded."
+
+#. crm.kdv.flash.suggestions_saved
+msgctxt "crm.kdv.flash.suggestions_saved"
+msgid "{count} Vorschläge gespeichert."
+msgstr "{count} suggestions saved."
+
+#. crm.kdv.flash.support_started
+msgctxt "crm.kdv.flash.support_started"
+msgid "Support-Freigabe gestartet ({hours} Std.)."
+msgstr "Support grant started ({hours} h)."
+
+#. crm.kdv.flash.umfirm_done
+msgctxt "crm.kdv.flash.umfirm_done"
+msgid "Umfirmierung angelegt: Nachfolger #{successor} · Vorgänger #{predecessor} ist Archiv-Slot."
+msgstr "Renaming created: successor #{successor} · predecessor #{predecessor} is the archive slot."
+
+#. crm.kdv.freigabe_aktiv
+msgctxt "crm.kdv.freigabe_aktiv"
+msgid "Freigabe aktiv"
+msgstr "Grant active"
+
+#. crm.kdv.freigabe_bis
+msgctxt "crm.kdv.freigabe_bis"
+msgid "Freigabe bis"
+msgstr "Grant until"
+
+#. crm.kdv.freigabe_gestartet_der_support_kann_die_session_jetzt_ueber
+msgctxt "crm.kdv.freigabe_gestartet_der_support_kann_die_session_jetzt_ueber"
+msgid "Freigabe gestartet. Der Support kann die Session jetzt über den KDV-Hub öffnen."
+msgstr "Grant started. Support can now open the session from the KDV hub."
+
+#. crm.kdv.freigabe_jetzt_beenden
+msgctxt "crm.kdv.freigabe_jetzt_beenden"
+msgid "Freigabe jetzt beenden"
+msgstr "End grant now"
+
+#. crm.kdv.freigabe_nicht_angelegt
+msgctxt "crm.kdv.freigabe_nicht_angelegt"
+msgid "Freigabe konnte nicht angelegt werden."
+msgstr "The grant could not be created."
+
+#. crm.kdv.fuer_diesen_kunden_wird_keine_eigene_domain_benoetigt_die_cr
+msgctxt "crm.kdv.fuer_diesen_kunden_wird_keine_eigene_domain_benoetigt_die_cr"
+msgid "Für diesen Kunden wird keine eigene Domain benötigt. Die CRM-Adresse lautet:"
+msgstr "This customer does not need an own domain. The CRM address is:"
+
+#. crm.kdv.gap_missing
+msgctxt "crm.kdv.gap_missing"
+msgid "{label} fehlt"
+msgstr "{label} is missing"
+
+#. crm.kdv.gate_domain_taken
+msgctxt "crm.kdv.gate_domain_taken"
+msgid "Domain bereits bei anderem KDV-Kunden #{id} vergeben."
+msgstr "Domain already assigned to another KDV customer #{id}."
+
+#. crm.kdv.gate_pred_rel
+msgctxt "crm.kdv.gate_pred_rel"
+msgid "Vorgänger muss firm_relation=vorgaenger haben (aktuell: {rel})."
+msgstr "Predecessor must have relation predecessor (currently: {rel})."
+
+#. crm.kdv.gate_pred_slot
+msgctxt "crm.kdv.gate_pred_slot"
+msgid "Vorgänger-Slot ist nicht archiviert/geschlossen (aktuell: {slot})."
+msgstr "Predecessor slot is not archived/closed (currently: {slot})."
+
+#. crm.kdv.gate_rejected
+msgctxt "crm.kdv.gate_rejected"
+msgid "Provision abgelehnt — {codes}"
+msgstr "Setup rejected — {codes}"
+
+#. crm.kdv.gate_slot
+msgctxt "crm.kdv.gate_slot"
+msgid "firm_slot_status muss active sein (aktuell: {slot})."
+msgstr "firm_slot_status must be active (currently: {slot})."
+
+#. crm.kdv.gate_status
+msgctxt "crm.kdv.gate_status"
+msgid "Status muss neu oder dns_pending sein (aktuell: {status})."
+msgstr "Status must be new or dns_pending (currently: {status})."
+
+#. crm.kdv.geben_sie_ganz_soft_zeitlich_begrenzt_zugang_zu_diesem_crm_u
+msgctxt "crm.kdv.geben_sie_ganz_soft_zeitlich_begrenzt_zugang_zu_diesem_crm_u"
+msgid "Geben Sie Ganz Soft zeitlich begrenzt Zugang zu diesem CRM und optional Ihren Bildschirm (nur Zuschauen). Sie können die Freigabe jederzeit beenden."
+msgstr "Give Ganz Soft time-limited access to this CRM and optionally your screen (view only). You can end the grant at any time."
+
+#. crm.kdv.gegenstelle
+msgctxt "crm.kdv.gegenstelle"
+msgid "Gegenstelle"
+msgstr "Counterparty"
+
+#. crm.kdv.gekuendigt
+msgctxt "crm.kdv.gekuendigt"
+msgid "Gekündigt"
+msgstr "Cancelled"
+
+#. crm.kdv.geschlossen
+msgctxt "crm.kdv.geschlossen"
+msgid "Geschlossen"
+msgstr "Closed"
+
+#. crm.kdv.gesperrt
+msgctxt "crm.kdv.gesperrt"
+msgid "Gesperrt"
+msgstr "Locked"
+
+#. crm.kdv.gewaehlter_crm_kontakt_wurde_nicht_gefunden
+msgctxt "crm.kdv.gewaehlter_crm_kontakt_wurde_nicht_gefunden"
+msgid "Gewählter CRM-Kontakt wurde nicht gefunden."
+msgstr "Selected CRM contact was not found."
+
+#. crm.kdv.gewinnermittlung
+msgctxt "crm.kdv.gewinnermittlung"
+msgid "Gewinnermittlung"
+msgstr "Profit method"
+
+#. crm.kdv.gewinnermittlung_nachfolger
+msgctxt "crm.kdv.gewinnermittlung_nachfolger"
+msgid "Gewinnermittlung (Nachfolger)"
+msgstr "Profit method (successor)"
+
+#. crm.kdv.gewuenscht
+msgctxt "crm.kdv.gewuenscht"
+msgid "gewünscht"
+msgstr "requested"
+
+#. crm.kdv.gex_auto_fail
+msgctxt "crm.kdv.gex_auto_fail"
+msgid "GEX-Auto-Host fehlgeschlagen: {detail}"
+msgstr "Auto host setup failed: {detail}"
+
+#. crm.kdv.gex_bereitstellung_starten
+msgctxt "crm.kdv.gex_bereitstellung_starten"
+msgid "GEX-Bereitstellung starten"
+msgstr "Start setup"
+
+#. crm.kdv.gex_fail
+msgctxt "crm.kdv.gex_fail"
+msgid "GEX-Provision fehlgeschlagen: {detail}"
+msgstr "Setup failed: {detail}"
+
+#. crm.kdv.gex_shared_core_standard
+msgctxt "crm.kdv.gex_shared_core_standard"
+msgid "GEX Shared-Core (Standard)"
+msgstr "Shared core (default)"
+
+#. crm.kdv.gmbh_einzelunternehmen
+msgctxt "crm.kdv.gmbh_einzelunternehmen"
+msgid "GmbH, Einzelunternehmen, …"
+msgstr "Ltd, sole trader, …"
+
+#. crm.kdv.gmbh_ug
+msgctxt "crm.kdv.gmbh_ug"
+msgid "GmbH, UG, …"
+msgstr "Ltd, UG, …"
+
+#. crm.kdv.gueltig_ab
+msgctxt "crm.kdv.gueltig_ab"
+msgid "Gültig ab"
+msgstr "Valid from"
+
+#. crm.kdv.gueltig_bis
+msgctxt "crm.kdv.gueltig_bis"
+msgid "Gültig bis"
+msgstr "Valid until"
+
+#. crm.kdv.gueltig_bis_optional
+msgctxt "crm.kdv.gueltig_bis_optional"
+msgid "Gültig bis (optional)"
+msgstr "Valid until (optional)"
+
+#. crm.kdv.hosting_und_lizenz_rechnungen_aus_der_buchhaltung_dieser_ins
+msgctxt "crm.kdv.hosting_und_lizenz_rechnungen_aus_der_buchhaltung_dieser_ins"
+msgid "Hosting- und Lizenz-Rechnungen aus der Buchhaltung dieser Instanz zum verknüpften CRM-Kontakt (Nummer, Beschreibung oder Notiz mit Hosting-/Lizenz-Bezug). Kein neues Rechnungsmodul."
+msgstr "Hosting and licence invoices from this instance’s books for the linked CRM contact (number, description or note with a hosting/licence reference). No new invoice module."
+
+#. crm.kdv.hub.draft_many
+msgctxt "crm.kdv.hub.draft_many"
+msgid "{count} Entwürfe warten auf Prüfung (Kontakt, Betrag, Konto)."
+msgstr "{count} drafts wait for review (contact, amount, account)."
+
+#. crm.kdv.hub.draft_one
+msgctxt "crm.kdv.hub.draft_one"
+msgid "1 Entwurf wartet auf Prüfung (Kontakt, Betrag, Konto)."
+msgstr "1 draft waits for review (contact, amount, account)."
+
+#. crm.kdv.hub.file
+msgctxt "crm.kdv.hub.file"
+msgid "Datei: {name}"
+msgstr "File: {name}"
+
+#. crm.kdv.hub.soft_many
+msgctxt "crm.kdv.hub.soft_many"
+msgid "{count} mögliche Treffer warten auf Entscheidung."
+msgstr "{count} possible matches wait for a decision."
+
+#. crm.kdv.hub.soft_one
+msgctxt "crm.kdv.hub.soft_one"
+msgid "1 möglicher Treffer wartet auf Entscheidung."
+msgstr "1 possible match waits for a decision."
+
+#. crm.kdv.hub.table_many
+msgctxt "crm.kdv.hub.table_many"
+msgid "{count} offene Prüfpunkte in der Belegtabelle."
+msgstr "{count} open review points in the voucher table."
+
+#. crm.kdv.hub.table_one
+msgctxt "crm.kdv.hub.table_one"
+msgid "1 offener Prüfpunkt in der Belegtabelle."
+msgstr "1 open review point in the voucher table."
+
+#. crm.kdv.hub.website_many
+msgctxt "crm.kdv.hub.website_many"
+msgid "{count} Seiten-Vorschläge warten auf Prüfung (noch nicht veröffentlicht)."
+msgstr "{count} page suggestions wait for review (not published yet)."
+
+#. crm.kdv.hub.website_one
+msgctxt "crm.kdv.hub.website_one"
+msgid "1 Seiten-Vorschlag wartet auf Prüfung (noch nicht veröffentlicht)."
+msgstr "1 page suggestion waits for review (not published yet)."
+
+#. crm.kdv.huelle_vhost_werden_angelegt_tls_sobald_die_domain_auf_den_s
+msgctxt "crm.kdv.huelle_vhost_werden_angelegt_tls_sobald_die_domain_auf_den_s"
+msgid "Hülle/vHost werden angelegt. TLS, sobald die Domain auf den Server zeigt. Bei bestehendem Produktiv-Host vorsichtig — bei Bedarf „Nur planen“ nutzen. Ablauf: Neu → DNS ausstehend → CRM installiert."
+msgstr "Shell and vHost are created. TLS once the domain points to the server. Be careful with an existing live host — use “Plan only” if needed. Flow: New → DNS pending → CRM installed."
+
+#. crm.kdv.ihr_account_ist_aus_rechtlichen_gruenden_gesperrt_eine_entsp
+msgctxt "crm.kdv.ihr_account_ist_aus_rechtlichen_gruenden_gesperrt_eine_entsp"
+msgid "Ihr Account ist aus rechtlichen Gründen gesperrt. Eine Entsperrung über dieses Formular ist nicht möglich."
+msgstr "Your account is locked for legal reasons. Unlocking via this form is not possible."
+
+#. crm.kdv.ihr_account_ist_voruebergehend_aus_technischen_gruenden_gesp
+msgctxt "crm.kdv.ihr_account_ist_voruebergehend_aus_technischen_gruenden_gesp"
+msgid "Ihr Account ist vorübergehend aus technischen Gründen gesperrt. Bitte schildern Sie das Problem – wir melden uns."
+msgstr "Your account is temporarily locked for technical reasons. Please describe the problem — we will get back to you."
+
+#. crm.kdv.ihr_account_ist_voruebergehend_gesperrt_sie_koennen_eine_ent
+msgctxt "crm.kdv.ihr_account_ist_voruebergehend_gesperrt_sie_koennen_eine_ent"
+msgid "Ihr Account ist vorübergehend gesperrt. Sie können eine Entsperrung anfragen; wir prüfen das manuell."
+msgstr "Your account is temporarily locked. You can request unlocking; we review this manually."
+
+#. crm.kdv.ihr_account_ist_wegen_einer_offenen_mahnung_gesperrt_bitte_b
+msgctxt "crm.kdv.ihr_account_ist_wegen_einer_offenen_mahnung_gesperrt_bitte_b"
+msgid "Ihr Account ist wegen einer offenen Mahnung gesperrt. Bitte begleichen Sie die offenen Posten; danach wird die Sperre automatisch aufgehoben."
+msgstr "Your account is locked because of an open reminder. Please settle the open items; the lock is then lifted automatically."
+
+#. crm.kdv.ihr_account_ist_wegen_einer_unbezahlten_rechnung_gesperrt_di
+msgctxt "crm.kdv.ihr_account_ist_wegen_einer_unbezahlten_rechnung_gesperrt_di"
+msgid "Ihr Account ist wegen einer unbezahlten Rechnung gesperrt. Die Entsperrung erfolgt automatisch, sobald der Zahlungseingang gebucht ist."
+msgstr "Your account is locked because of an unpaid invoice. It unlocks automatically once payment is booked."
+
+#. crm.kdv.ihr_account_wurde_wegen_eines_vermuteten_verstosses_gegen_di
+msgctxt "crm.kdv.ihr_account_wurde_wegen_eines_vermuteten_verstosses_gegen_di"
+msgid "Ihr Account wurde wegen eines vermuteten Verstoßes gegen die Nutzungsbedingungen gesperrt. Wir prüfen Ihre Nachricht manuell."
+msgstr "Your account was locked because of a suspected breach of the terms. We review your message manually."
+
+#. crm.kdv.ihr_vertrag_ist_beendet_eine_reaktivierung_ueber_dieses_form
+msgctxt "crm.kdv.ihr_vertrag_ist_beendet_eine_reaktivierung_ueber_dieses_form"
+msgid "Ihr Vertrag ist beendet. Eine Reaktivierung über dieses Formular ist nicht möglich. Bitte kontaktieren Sie den Vertrieb für ein neues Angebot."
+msgstr "Your contract has ended. Reactivation via this form is not possible. Please contact sales for a new offer."
+
+#. crm.kdv.ihre_crm_adresse_ist_bereit_oeffnen_sie_die_installationssei
+msgctxt "crm.kdv.ihre_crm_adresse_ist_bereit_oeffnen_sie_die_installationssei"
+msgid "Ihre CRM-Adresse ist bereit. Öffnen Sie die Installationsseite."
+msgstr "Your CRM address is ready. Open the installation page."
+
+#. crm.kdv.ihre_crm_instanzen_auf_domains_nicht_die_kontakte_im_endkund
+msgctxt "crm.kdv.ihre_crm_instanzen_auf_domains_nicht_die_kontakte_im_endkund"
+msgid "Ihre CRM-Instanzen auf Domains – nicht die Kontakte im Endkunden-CRM"
+msgstr "Your CRM instances on domains — not the contacts in the customer CRM"
+
+#. crm.kdv.ihre_testphase_ist_beendet_bitte_waehlen_sie_einen_tarif_und
+msgctxt "crm.kdv.ihre_testphase_ist_beendet_bitte_waehlen_sie_einen_tarif_und"
+msgid "Ihre Testphase ist beendet. Bitte wählen Sie einen Tarif und schließen Sie die Bestellung ab. Eine manuelle Entsperrung per Formular ist nicht möglich."
+msgstr "Your trial has ended. Please choose a plan and complete the order. Manual unlock via the form is not possible."
+
+#. crm.kdv.import_freigabe
+msgctxt "crm.kdv.import_freigabe"
+msgid "Import-Freigabe"
+msgstr "Import approval"
+
+#. crm.kdv.impressum_website_briefkoepfe
+msgctxt "crm.kdv.impressum_website_briefkoepfe"
+msgid "Impressum / Website / Briefköpfe"
+msgstr "Imprint / website / letterheads"
+
+#. crm.kdv.info_postfach_bitte_sicher_notieren_an_kundin_weitergeben
+msgctxt "crm.kdv.info_postfach_bitte_sicher_notieren_an_kundin_weitergeben"
+msgid "Info-Postfach (bitte sicher notieren / an Kundin weitergeben):"
+msgstr "Info mailbox (please note securely / pass to the customer):"
+
+#. crm.kdv.info_postfach_kas
+msgctxt "crm.kdv.info_postfach_kas"
+msgid "Info-Postfach (KAS)"
+msgstr "Info mailbox (KAS)"
+
+#. crm.kdv.install_url
+msgctxt "crm.kdv.install_url"
+msgid "Install-URL →"
+msgstr "Install URL →"
+
+#. crm.kdv.install_url_2
+msgctxt "crm.kdv.install_url_2"
+msgid "Install-URL:"
+msgstr "Install URL:"
+
+#. crm.kdv.installationsseite
+msgctxt "crm.kdv.installationsseite"
+msgid "Installationsseite"
+msgstr "Installation page"
+
+#. crm.kdv.installationsseite_freigegeben
+msgctxt "crm.kdv.installationsseite_freigegeben"
+msgid "Installationsseite freigegeben."
+msgstr "Installation page released."
+
+#. crm.kdv.instances_count
+msgctxt "crm.kdv.instances_count"
+msgid "{count} CRM-Instanzen (Ihre Hosting-Kunden – nicht CRM-Kontakte)"
+msgstr "{count} CRM instances (your hosting customers — not CRM contacts)"
+
+#. crm.kdv.instanz
+msgctxt "crm.kdv.instanz"
+msgid "Instanz"
+msgstr "Instance"
+
+#. crm.kdv.interne_notiz_optional
+msgctxt "crm.kdv.interne_notiz_optional"
+msgid "Interne Notiz (optional)"
+msgstr "Internal note (optional)"
+
+#. crm.kdv.ip_fehlversuche_der_kundeninstanz_sperre_nur_nach_ip_nicht_n
+msgctxt "crm.kdv.ip_fehlversuche_der_kundeninstanz_sperre_nur_nach_ip_nicht_n"
+msgid "IP-Fehlversuche der Kundeninstanz (Sperre nur nach IP, nicht nach Benutzerkonto)."
+msgstr "Failed IP attempts of the customer instance (lock by IP only, not by user account)."
+
+#. crm.kdv.ipv6
+msgctxt "crm.kdv.ipv6"
+msgid "· IPv6:"
+msgstr "· IPv6:"
+
+#. crm.kdv.jaehrlich
+msgctxt "crm.kdv.jaehrlich"
+msgid "Jährlich"
+msgstr "Yearly"
+
+#. crm.kdv.kas_daten_speichern
+msgctxt "crm.kdv.kas_daten_speichern"
+msgid "KAS-Daten speichern"
+msgstr "Save KAS data"
+
+#. crm.kdv.kas_login
+msgctxt "crm.kdv.kas_login"
+msgid "✓ KAS-Login:"
+msgstr "✓ KAS login:"
+
+#. crm.kdv.kas_login_2
+msgctxt "crm.kdv.kas_login_2"
+msgid "KAS-Login"
+msgstr "KAS login"
+
+#. crm.kdv.kas_login_3
+msgctxt "crm.kdv.kas_login_3"
+msgid "KAS-Login *"
+msgstr "KAS login *"
+
+#. crm.kdv.kas_passwort
+msgctxt "crm.kdv.kas_passwort"
+msgid "KAS-Passwort"
+msgstr "KAS password"
+
+#. crm.kdv.kas_passwort_2
+msgctxt "crm.kdv.kas_passwort_2"
+msgid "KAS-Passwort *"
+msgstr "KAS password *"
+
+#. crm.kdv.kas_zugangsdaten
+msgctxt "crm.kdv.kas_zugangsdaten"
+msgid "KAS-Zugangsdaten"
+msgstr "KAS credentials"
+
+#. crm.kdv.kas_zugangsdaten_erforderlich_login_passwort_fuer_legacy_all
+msgctxt "crm.kdv.kas_zugangsdaten_erforderlich_login_passwort_fuer_legacy_all"
+msgid "KAS-Zugangsdaten erforderlich (Login + Passwort) für Legacy-All-Inkl."
+msgstr "KAS credentials (login + password) are required for legacy full-tree."
+
+#. crm.kdv.kas_zugangsdaten_gespeichert
+msgctxt "crm.kdv.kas_zugangsdaten_gespeichert"
+msgid "KAS-Zugangsdaten gespeichert."
+msgstr "KAS credentials saved."
+
+#. crm.kdv.kas_zugangsdaten_nicht_hinterlegt
+msgctxt "crm.kdv.kas_zugangsdaten_nicht_hinterlegt"
+msgid "⚠ KAS-Zugangsdaten nicht hinterlegt."
+msgstr "⚠ KAS credentials are not stored."
+
+#. crm.kdv.kdv_kunde_nicht_gefunden
+msgctxt "crm.kdv.kdv_kunde_nicht_gefunden"
+msgid "KDV-Kunde nicht gefunden."
+msgstr "KDV customer not found."
+
+#. crm.kdv.kdv_saas_kunden
+msgctxt "crm.kdv.kdv_saas_kunden"
+msgid "KDV – SaaS-Kunden"
+msgstr "KDV – SaaS customers"
+
+#. crm.kdv.kein_abgleich_ueber_datenbanken_hinweg_nur_kennzeichnung
+msgctxt "crm.kdv.kein_abgleich_ueber_datenbanken_hinweg_nur_kennzeichnung"
+msgid "(kein Abgleich über Datenbanken hinweg — nur Kennzeichnung)."
+msgstr "(no matching across databases — marking only)."
+
+#. crm.kdv.kein_api_schluessel_vorhanden
+msgctxt "crm.kdv.kein_api_schluessel_vorhanden"
+msgid "⚠ Kein API-Schlüssel vorhanden."
+msgstr "⚠ No API key is set."
+
+#. crm.kdv.kein_crm_kontakt_verknuepft_kommunikation_erscheint_erst_nac
+msgctxt "crm.kdv.kein_crm_kontakt_verknuepft_kommunikation_erscheint_erst_nac"
+msgid "Kein CRM-Kontakt verknüpft — Kommunikation erscheint erst nach Zuordnung im Panel Stammdaten."
+msgstr "No CRM contact linked — communication appears after assignment in Master data."
+
+#. crm.kdv.kein_crm_kontakt_verknuepft_rechnungen_erscheinen_erst_nach
+msgctxt "crm.kdv.kein_crm_kontakt_verknuepft_rechnungen_erscheinen_erst_nach"
+msgid "Kein CRM-Kontakt verknüpft — Rechnungen erscheinen erst nach Zuordnung im Panel Stammdaten."
+msgstr "No CRM contact linked — invoices appear after assignment in Master data."
+
+#. crm.kdv.kein_entsperr_mail
+msgctxt "crm.kdv.kein_entsperr_mail"
+msgid "(kein Entsperr-Mail)"
+msgstr "(no unlock email)"
+
+#. crm.kdv.kein_full_tree_copy_als_default
+msgctxt "crm.kdv.kein_full_tree_copy_als_default"
+msgid ") — kein Full-Tree-Copy als Default."
+msgstr ") — no full-tree copy as default."
+
+#. crm.kdv.kein_lizenz_fehler
+msgctxt "crm.kdv.kein_lizenz_fehler"
+msgid "Kein Lizenzschlüssel — Fehlermeldungen der Kundeninstanz nicht abrufbar."
+msgstr "No license key — error messages of the customer instance cannot be loaded."
+
+#. crm.kdv.kein_lizenz_login
+msgctxt "crm.kdv.kein_lizenz_login"
+msgid "Kein Lizenzschlüssel — Login-Schutz der Kundeninstanz nicht abrufbar."
+msgstr "No license key — login protection of the customer instance cannot be loaded."
+
+#. crm.kdv.kein_lizenz_luecken
+msgctxt "crm.kdv.kein_lizenz_luecken"
+msgid "Kein Lizenzschlüssel — Lücken der Kundeninstanz nicht abrufbar."
+msgstr "No license key — gaps of the customer instance cannot be loaded."
+
+#. crm.kdv.kein_lizenz_nachweise
+msgctxt "crm.kdv.kein_lizenz_nachweise"
+msgid "Kein Lizenzschlüssel — Nachweise der Kundeninstanz nicht abrufbar."
+msgstr "No license key — proofs of the customer instance cannot be loaded."
+
+#. crm.kdv.kein_website_staging
+msgctxt "crm.kdv.kein_website_staging"
+msgid "Kein Website-Import-Staging gefunden."
+msgstr "No website import staging found."
+
+#. crm.kdv.keine
+msgctxt "crm.kdv.keine"
+msgid "— keine —"
+msgstr "— none —"
+
+#. crm.kdv.keine_aktive_support_freigabe
+msgctxt "crm.kdv.keine_aktive_support_freigabe"
+msgid "Keine aktive Support-Freigabe."
+msgstr "No active support grant."
+
+#. crm.kdv.keine_aktiven_support_freigaben
+msgctxt "crm.kdv.keine_aktiven_support_freigaben"
+msgid "Keine aktiven Support-Freigaben."
+msgstr "No active support grants."
+
+#. crm.kdv.keine_berechtigung
+msgctxt "crm.kdv.keine_berechtigung"
+msgid "Keine Berechtigung."
+msgstr "No permission."
+
+#. crm.kdv.keine_domain_erreichbarkeit
+msgctxt "crm.kdv.keine_domain_erreichbarkeit"
+msgid "Keine Domain hinterlegt — Erreichbarkeit nicht prüfbar."
+msgstr "No domain stored — reachability cannot be checked."
+
+#. crm.kdv.keine_domain_fehler
+msgctxt "crm.kdv.keine_domain_fehler"
+msgid "Keine Domain hinterlegt — Fehlermeldungen der Kundeninstanz nicht abrufbar."
+msgstr "No domain stored — error messages of the customer instance cannot be loaded."
+
+#. crm.kdv.keine_domain_login
+msgctxt "crm.kdv.keine_domain_login"
+msgid "Keine Domain hinterlegt — Login-Schutz der Kundeninstanz nicht abrufbar."
+msgstr "No domain stored — login protection of the customer instance cannot be loaded."
+
+#. crm.kdv.keine_domain_luecken
+msgctxt "crm.kdv.keine_domain_luecken"
+msgid "Keine Domain hinterlegt — Lücken der Kundeninstanz nicht abrufbar."
+msgstr "No domain stored — gaps of the customer instance cannot be loaded."
+
+#. crm.kdv.keine_domain_nachweise
+msgctxt "crm.kdv.keine_domain_nachweise"
+msgid "Keine Domain hinterlegt — Nachweise der Kundeninstanz nicht abrufbar."
+msgstr "No domain stored — proofs of the customer instance cannot be loaded."
+
+#. crm.kdv.keine_eintraege
+msgctxt "crm.kdv.keine_eintraege"
+msgid "Keine Einträge"
+msgstr "No entries"
+
+#. crm.kdv.keine_fehlenden_pflichtfelder
+msgctxt "crm.kdv.keine_fehlenden_pflichtfelder"
+msgid "Keine fehlenden Pflichtfelder."
+msgstr "No missing required fields."
+
+#. crm.kdv.keine_fehlenden_pflichtnachweise
+msgctxt "crm.kdv.keine_fehlenden_pflichtnachweise"
+msgid "Keine fehlenden Pflichtnachweise."
+msgstr "No missing required proofs."
+
+#. crm.kdv.keine_fehlversuche_zum_loeschen_gefunden
+msgctxt "crm.kdv.keine_fehlversuche_zum_loeschen_gefunden"
+msgid "Keine Fehlversuche zum Löschen gefunden."
+msgstr "No failed attempts found to clear."
+
+#. crm.kdv.keine_firmen_in_dieser_organisation
+msgctxt "crm.kdv.keine_firmen_in_dieser_organisation"
+msgid "Keine Firmen in dieser Organisation."
+msgstr "No companies in this organisation."
+
+#. crm.kdv.keine_hosting_lizenz_rechnungen_gefunden
+msgctxt "crm.kdv.keine_hosting_lizenz_rechnungen_gefunden"
+msgid "Keine Hosting-/Lizenz-Rechnungen gefunden."
+msgstr "No hosting/licence invoices found."
+
+#. crm.kdv.keine_ip_fehlversuche
+msgctxt "crm.kdv.keine_ip_fehlversuche"
+msgid "Keine IP-Fehlversuche."
+msgstr "No failed IP attempts."
+
+#. crm.kdv.keine_kritischen_fehlermeldungen
+msgctxt "crm.kdv.keine_kritischen_fehlermeldungen"
+msgid "Keine kritischen Fehlermeldungen."
+msgstr "No critical error messages."
+
+#. crm.kdv.keine_offenen_uebernehmen
+msgctxt "crm.kdv.keine_offenen_uebernehmen"
+msgid "Keine offenen Vorschläge zum Übernehmen."
+msgstr "No open suggestions to take over."
+
+#. crm.kdv.keine_offenen_verwerfen
+msgctxt "crm.kdv.keine_offenen_verwerfen"
+msgid "Keine offenen Vorschläge zum Verwerfen."
+msgstr "No open suggestions to discard."
+
+#. crm.kdv.keine_pruefung_gelaufen
+msgctxt "crm.kdv.keine_pruefung_gelaufen"
+msgid "Keine Prüfung gelaufen."
+msgstr "No check has run."
+
+#. crm.kdv.key_erzeugen
+msgctxt "crm.kdv.key_erzeugen"
+msgid "Key erzeugen"
+msgstr "Create key"
+
+#. crm.kdv.key_zuweisen
+msgctxt "crm.kdv.key_zuweisen"
+msgid "Key zuweisen"
+msgstr "Assign key"
+
+#. crm.kdv.kommunikation
+msgctxt "crm.kdv.kommunikation"
+msgid "Kommunikation"
+msgstr "Communication"
+
+#. crm.kdv.kontakt_suchen
+msgctxt "crm.kdv.kontakt_suchen"
+msgid "Kontakt suchen"
+msgstr "Search contact"
+
+#. crm.kdv.kontakte
+msgctxt "crm.kdv.kontakte"
+msgid "Kontakte"
+msgstr "Contacts"
+
+#. crm.kdv.kontakte_moegliche_dubletten
+msgctxt "crm.kdv.kontakte_moegliche_dubletten"
+msgid "Kontakte — mögliche Dubletten"
+msgstr "Contacts — possible duplicates"
+
+#. crm.kdv.kontaktvorschlaege_warten_auf_pruefung_und_speichern
+msgctxt "crm.kdv.kontaktvorschlaege_warten_auf_pruefung_und_speichern"
+msgid "Kontaktvorschläge warten auf Prüfung und Speichern."
+msgstr "Contact suggestions wait for review and saving."
+
+#. crm.kdv.kritische_fehlermeldungen
+msgctxt "crm.kdv.kritische_fehlermeldungen"
+msgid "Kritische Fehlermeldungen"
+msgstr "Critical error messages"
+
+#. crm.kdv.kunde_de_oder_leer_lassen
+msgctxt "crm.kdv.kunde_de_oder_leer_lassen"
+msgid "kunde.de oder leer lassen"
+msgstr "customer.example or leave empty"
+
+#. crm.kdv.kunde_domain
+msgctxt "crm.kdv.kunde_domain"
+msgid "Kunde / Domain"
+msgstr "Customer / domain"
+
+#. crm.kdv.kunde_nicht_gefunden
+msgctxt "crm.kdv.kunde_nicht_gefunden"
+msgid "Kunde nicht gefunden."
+msgstr "Customer not found."
+
+#. crm.kdv.kundenakte
+msgctxt "crm.kdv.kundenakte"
+msgid "Kundenakte"
+msgstr "Customer file"
+
+#. crm.kdv.kundeninstanz_nicht_erreichbar
+msgctxt "crm.kdv.kundeninstanz_nicht_erreichbar"
+msgid "Kundeninstanz nicht erreichbar."
+msgstr "Customer instance is not reachable."
+
+#. crm.kdv.laeuft_noch_ca
+msgctxt "crm.kdv.laeuft_noch_ca"
+msgid "Läuft noch ca."
+msgstr "Still running for about"
+
+#. crm.kdv.last_run_at
+msgctxt "crm.kdv.last_run_at"
+msgid "Letzter Lauf ({at})"
+msgstr "Last run ({at})"
+
+#. crm.kdv.leer_lassen_bestehendes_passwort_behalten
+msgctxt "crm.kdv.leer_lassen_bestehendes_passwort_behalten"
+msgid "Leer lassen = bestehendes Passwort behalten"
+msgstr "Leave empty to keep the current password"
+
+#. crm.kdv.leer_lassen_token_behalten
+msgctxt "crm.kdv.leer_lassen_token_behalten"
+msgid "Leer lassen = Token behalten"
+msgstr "Leave empty to keep the token"
+
+#. crm.kdv.legacy_all_inkl_full_tree
+msgctxt "crm.kdv.legacy_all_inkl_full_tree"
+msgid "Legacy: All-Inkl Full-Tree"
+msgstr "Legacy: full-tree host"
+
+#. crm.kdv.legacy_all_inkl_starten
+msgctxt "crm.kdv.legacy_all_inkl_starten"
+msgid "Legacy-All-Inkl starten"
+msgstr "Start legacy full-tree"
+
+#. crm.kdv.legt_nachfolger_slot_an_und_setzt_den_vorgaenger_auf_archiv
+msgctxt "crm.kdv.legt_nachfolger_slot_an_und_setzt_den_vorgaenger_auf_archiv"
+msgid "legt Nachfolger-Slot an und setzt den Vorgänger auf Archiv (0 €). Keine Buchungsübernahme. Die Bereitstellung erfolgt nur, wenn sie unten ausdrücklich aktiviert wird."
+msgstr "creates the successor slot and sets the predecessor to archive (€0). No booking transfer. Setup runs only if it is switched on below."
+
+#. crm.kdv.legt_nachfolger_slot_an_und_setzt_den_vorgaenger_auf_archiv_2
+msgctxt "crm.kdv.legt_nachfolger_slot_an_und_setzt_den_vorgaenger_auf_archiv_2"
+msgid ") — legt Nachfolger-Slot an und setzt den Vorgänger auf Archiv (0 €). Keine Buchungsübernahme. Die Bereitstellung erfolgt nur, wenn sie unten ausdrücklich aktiviert wird."
+msgstr ") — creates the successor slot and sets the predecessor to archive (€0). No booking transfer. Setup runs only if it is switched on below."
+
+#. crm.kdv.letzte_saas_kunden
+msgctxt "crm.kdv.letzte_saas_kunden"
+msgid "Letzte SaaS-Kunden"
+msgstr "Latest SaaS customers"
+
+#. crm.kdv.letzter_heartbeat
+msgctxt "crm.kdv.letzter_heartbeat"
+msgid "Letzter Heartbeat"
+msgstr "Last heartbeat"
+
+#. crm.kdv.letzter_lauf
+msgctxt "crm.kdv.letzter_lauf"
+msgid "Letzter Lauf"
+msgstr "Last run"
+
+#. crm.kdv.license_repair_fail
+msgctxt "crm.kdv.license_repair_fail"
+msgid "Status-Reparatur fehlgeschlagen: {detail}"
+msgstr "Status repair failed: {detail}"
+
+#. crm.kdv.license_suspend_fail
+msgctxt "crm.kdv.license_suspend_fail"
+msgid "Lizenzsperre fehlgeschlagen: {detail}"
+msgstr "Licence lock failed: {detail}"
+
+#. crm.kdv.license_unsuspend_fail
+msgctxt "crm.kdv.license_unsuspend_fail"
+msgid "Lizenz-Entsperrung fehlgeschlagen: {detail}"
+msgstr "Licence unlock failed: {detail}"
+
+#. crm.kdv.listenpreis
+msgctxt "crm.kdv.listenpreis"
+msgid "Listenpreis"
+msgstr "list price"
+
+#. crm.kdv.listenpreis_bzw_20_zusatzfirma_0_archiv
+msgctxt "crm.kdv.listenpreis_bzw_20_zusatzfirma_0_archiv"
+msgid "(Listenpreis bzw. −20 % Zusatzfirma / 0 € Archiv)."
+msgstr "(list price, or −20 % extra company / €0 archive)."
+
+#. crm.kdv.live_bildschirm_des_kunden_nur_anzeige_der_kunde_muss_bildsc
+msgctxt "crm.kdv.live_bildschirm_des_kunden_nur_anzeige_der_kunde_muss_bildsc"
+msgid "Live-Bildschirm des Kunden (nur Anzeige). Der Kunde muss „Bildschirm teilen“ starten."
+msgstr "Live customer screen (view only). The customer must start “Share screen”."
+
+#. crm.kdv.lizenz
+msgctxt "crm.kdv.lizenz"
+msgid "Lizenz"
+msgstr "Licence"
+
+#. crm.kdv.lizenz_am_server_nicht_gefunden
+msgctxt "crm.kdv.lizenz_am_server_nicht_gefunden"
+msgid "Lizenz am Server nicht gefunden."
+msgstr "Licence not found on the server."
+
+#. crm.kdv.lizenz_geprueft
+msgctxt "crm.kdv.lizenz_geprueft"
+msgid "Lizenz geprüft."
+msgstr "Licence checked."
+
+#. crm.kdv.lizenz_pruefen_reparieren
+msgctxt "crm.kdv.lizenz_pruefen_reparieren"
+msgid "Lizenz prüfen/reparieren"
+msgstr "Check/repair licence"
+
+#. crm.kdv.lizenzabfrage_fehlgeschlagen
+msgctxt "crm.kdv.lizenzabfrage_fehlgeschlagen"
+msgid "Lizenzabfrage fehlgeschlagen."
+msgstr "Licence query failed."
+
+#. crm.kdv.lizenzanlage_fehlgeschlagen
+msgctxt "crm.kdv.lizenzanlage_fehlgeschlagen"
+msgid "Lizenzanlage fehlgeschlagen."
+msgstr "Licence creation failed."
+
+#. crm.kdv.lizenzpruefung_fehlgeschlagen
+msgctxt "crm.kdv.lizenzpruefung_fehlgeschlagen"
+msgid "Lizenzprüfung fehlgeschlagen."
+msgstr "Licence check failed."
+
+#. crm.kdv.lizenzschluessel_zugewiesen
+msgctxt "crm.kdv.lizenzschluessel_zugewiesen"
+msgid "Lizenzschlüssel zugewiesen."
+msgstr "Licence key assigned."
+
+#. crm.kdv.lizenzserver
+msgctxt "crm.kdv.lizenzserver"
+msgid "Lizenzserver"
+msgstr "Licence server"
+
+#. crm.kdv.lizenzserver_einstellungen_gespeichert
+msgctxt "crm.kdv.lizenzserver_einstellungen_gespeichert"
+msgid "Lizenzserver-Einstellungen gespeichert."
+msgstr "Licence server settings saved."
+
+#. crm.kdv.lizenzserver_speichern
+msgctxt "crm.kdv.lizenzserver_speichern"
+msgid "Lizenzserver speichern"
+msgstr "Save licence server"
+
+#. crm.kdv.lizenzserver_token_fehlt_bitte_unter_kdv_uebersicht_hinterle
+msgctxt "crm.kdv.lizenzserver_token_fehlt_bitte_unter_kdv_uebersicht_hinterle"
+msgid "Lizenzserver-Token fehlt. Bitte unter KDV-Übersicht hinterlegen. Zuweisen lokal ist möglich; Sperre am Server braucht den Token."
+msgstr "Licence server token is missing. Please store it on the KDV overview. Local assignment is possible; locking on the server needs the token."
+
+#. crm.kdv.lizenzserver_url
+msgctxt "crm.kdv.lizenzserver_url"
+msgid "Lizenzserver-URL"
+msgstr "Licence server URL"
+
+#. crm.kdv.lizenzstatus
+msgctxt "crm.kdv.lizenzstatus"
+msgid "Lizenzstatus:"
+msgstr "Licence status:"
+
+#. crm.kdv.loeschen
+msgctxt "crm.kdv.loeschen"
+msgid "Löschen"
+msgstr "Delete"
+
+#. crm.kdv.login_schutz
+msgctxt "crm.kdv.login_schutz"
+msgid "Login-Schutz"
+msgstr "Login protection"
+
+#. crm.kdv.mails
+msgctxt "crm.kdv.mails"
+msgid "Mails"
+msgstr "Emails"
+
+#. crm.kdv.manuelle_sperre
+msgctxt "crm.kdv.manuelle_sperre"
+msgid "Manuelle Sperre"
+msgstr "Manual lock"
+
+#. crm.kdv.markierte_uebernehmen
+msgctxt "crm.kdv.markierte_uebernehmen"
+msgid "Markierte übernehmen"
+msgstr "Take over selected"
+
+#. crm.kdv.markierte_verwerfen
+msgctxt "crm.kdv.markierte_verwerfen"
+msgid "Markierte verwerfen"
+msgstr "Discard selected"
+
+#. crm.kdv.meldung
+msgctxt "crm.kdv.meldung"
+msgid "Meldung"
+msgstr "Message"
+
+#. crm.kdv.mit_der_freigabe_erlauben_sie_ganz_soft_den_zugang_zu_diesem
+msgctxt "crm.kdv.mit_der_freigabe_erlauben_sie_ganz_soft_den_zugang_zu_diesem"
+msgid "Mit der Freigabe erlauben Sie Ganz Soft den Zugang zu diesem CRM für die gewählte Dauer. Sensible Daten können eingesehen werden. Beenden Sie die Freigabe, sobald der Support fertig ist."
+msgstr "With the grant you allow Ganz Soft access to this CRM for the chosen duration. Sensitive data may be viewed. End the grant as soon as support is finished."
+
+#. crm.kdv.mit_fehlern_abgelehnt
+msgctxt "crm.kdv.mit_fehlern_abgelehnt"
+msgid "mit Fehlern / abgelehnt"
+msgstr "with errors / rejected"
+
+#. crm.kdv.monat_netto
+msgctxt "crm.kdv.monat_netto"
+msgid "/Monat netto"
+msgstr "/month net"
+
+#. crm.kdv.monate_falls_leer_beziehung_vorgaenger
+msgctxt "crm.kdv.monate_falls_leer_beziehung_vorgaenger"
+msgid "Monate falls leer. Beziehung → Vorgänger."
+msgstr "months if empty. Relation → predecessor."
+
+#. crm.kdv.monatl_umsatz
+msgctxt "crm.kdv.monatl_umsatz"
+msgid "Monatl. Umsatz"
+msgstr "Monthly revenue"
+
+#. crm.kdv.monatlich
+msgctxt "crm.kdv.monatlich"
+msgid "Monatlich"
+msgstr "Monthly"
+
+#. crm.kdv.monatspreis
+msgctxt "crm.kdv.monatspreis"
+msgid "Monatspreis (€)"
+msgstr "Monthly price (€)"
+
+#. crm.kdv.multi_firma_spalten_fehlen_migration_082_ausfuehren
+msgctxt "crm.kdv.multi_firma_spalten_fehlen_migration_082_ausfuehren"
+msgid "Multi-Firma-Spalten fehlen — Migration 082 ausführen."
+msgstr "Multi-company columns are missing — run migration 082."
+
+#. crm.kdv.mx_und_txt_eintraege_der_hauptdomain_e_mail_in_der_regel_unv
+msgctxt "crm.kdv.mx_und_txt_eintraege_der_hauptdomain_e_mail_in_der_regel_unv"
+msgid "MX- und TXT-Einträge der Hauptdomain (E-Mail) in der Regel unverändert lassen."
+msgstr "Usually leave MX and TXT records of the main domain (email) unchanged."
+
+#. crm.kdv.nach_dem_installations_assistenten_in_der_kundenakte_als_crm
+msgctxt "crm.kdv.nach_dem_installations_assistenten_in_der_kundenakte_als_crm"
+msgid "Nach dem Installations-Assistenten in der Kundenakte „Als CRM installiert markieren“ setzen."
+msgstr "After the installation assistant, set “Mark as CRM installed” in the customer file."
+
+#. crm.kdv.nachfolger_akte
+msgctxt "crm.kdv.nachfolger_akte"
+msgid "Nachfolger-Akte"
+msgstr "successor file"
+
+#. crm.kdv.nachfolger_braucht_eine_andere_domain_als_der_vorgaenger
+msgctxt "crm.kdv.nachfolger_braucht_eine_andere_domain_als_der_vorgaenger"
+msgid "Nachfolger braucht eine andere Domain als der Vorgänger."
+msgstr "Successor needs a different domain from the predecessor."
+
+#. crm.kdv.nachfolger_domain_darf_nicht_der_vorgaenger_domain_entsprech
+msgctxt "crm.kdv.nachfolger_domain_darf_nicht_der_vorgaenger_domain_entsprech"
+msgid "Nachfolger-Domain darf nicht der Vorgänger-Domain entsprechen."
+msgstr "Successor domain must not match the predecessor domain."
+
+#. crm.kdv.nachfolger_instanz_jetzt_ueber_kas_bereitstellen
+msgctxt "crm.kdv.nachfolger_instanz_jetzt_ueber_kas_bereitstellen"
+msgid "Nachfolger-Instanz jetzt über KAS bereitstellen"
+msgstr "Set up the successor instance now via KAS"
+
+#. crm.kdv.nachfolger_umfirmierung
+msgctxt "crm.kdv.nachfolger_umfirmierung"
+msgid "Nachfolger (Umfirmierung)"
+msgstr "Successor (renaming)"
+
+#. crm.kdv.name
+msgctxt "crm.kdv.name"
+msgid "Name"
+msgstr "Name"
+
+#. crm.kdv.name_der_nachfolger_firma_ist_erforderlich
+msgctxt "crm.kdv.name_der_nachfolger_firma_ist_erforderlich"
+msgid "Name der Nachfolger-Firma ist erforderlich."
+msgstr "Successor company name is required."
+
+#. crm.kdv.name_firma_oder_e_mail
+msgctxt "crm.kdv.name_firma_oder_e_mail"
+msgid "Name, Firma oder E-Mail …"
+msgstr "Name, company or email …"
+
+#. crm.kdv.neu
+msgctxt "crm.kdv.neu"
+msgid "Neu"
+msgstr "New"
+
+#. crm.kdv.neu_generieren
+msgctxt "crm.kdv.neu_generieren"
+msgid "Neu generieren"
+msgstr "Generate again"
+
+#. crm.kdv.neue_dateien_koennen_sie_unter_kontakte_bzw_buchhaltung_bele
+msgctxt "crm.kdv.neue_dateien_koennen_sie_unter_kontakte_bzw_buchhaltung_bele"
+msgid "Neue Dateien können Sie unter Kontakte bzw. Buchhaltung → Belege hochladen."
+msgstr "You can upload new files under Contacts or Accounting → Vouchers."
+
+#. crm.kdv.neue_domain
+msgctxt "crm.kdv.neue_domain"
+msgid "Neue Domain *"
+msgstr "New domain *"
+
+#. crm.kdv.neue_freigabe_starten
+msgctxt "crm.kdv.neue_freigabe_starten"
+msgid "Neue Freigabe starten"
+msgstr "Start a new grant"
+
+#. crm.kdv.neue_organisation_anlegen
+msgctxt "crm.kdv.neue_organisation_anlegen"
+msgid "Neue Organisation anlegen"
+msgstr "Create new organisation"
+
+#. crm.kdv.neue_zip_oder_url_importe_kommen_ueber_die_installation_oder
+msgctxt "crm.kdv.neue_zip_oder_url_importe_kommen_ueber_die_installation_oder"
+msgid "Neue ZIP- oder URL-Importe kommen über die Installation oder erneut über den Website-Import."
+msgstr "New ZIP or URL imports come through installation or again through website import."
+
+#. crm.kdv.neuen_key_erzeugen
+msgctxt "crm.kdv.neuen_key_erzeugen"
+msgid "Neuen Key erzeugen"
+msgstr "Create new key"
+
+#. crm.kdv.neuen_lizenzschluessel_am_server_anlegen_und_zuweisen
+msgctxt "crm.kdv.neuen_lizenzschluessel_am_server_anlegen_und_zuweisen"
+msgid "Neuen Lizenzschlüssel am Server anlegen und zuweisen?"
+msgstr "Create a new licence key on the server and assign it?"
+
+#. crm.kdv.neuen_schluessel_generieren_der_alte_wird_ungueltig
+msgctxt "crm.kdv.neuen_schluessel_generieren_der_alte_wird_ungueltig"
+msgid "Neuen Schlüssel generieren? Der alte wird ungültig!"
+msgstr "Generate a new key? The old one will stop working."
+
+#. crm.kdv.neuer_api_schluessel_wurde_generiert
+msgctxt "crm.kdv.neuer_api_schluessel_wurde_generiert"
+msgid "Neuer API-Schlüssel wurde generiert."
+msgstr "A new API key was generated."
+
+#. crm.kdv.neuer_firmenname
+msgctxt "crm.kdv.neuer_firmenname"
+msgid "Neuer Firmenname *"
+msgstr "New company name *"
+
+#. crm.kdv.neuer_saas_kunde
+msgctxt "crm.kdv.neuer_saas_kunde"
+msgid "Neuer SaaS-Kunde"
+msgstr "New SaaS customer"
+
+#. crm.kdv.neues_passwort
+msgctxt "crm.kdv.neues_passwort"
+msgid "Neues Passwort"
+msgstr "New password"
+
+#. crm.kdv.nicht_erreichbar
+msgctxt "crm.kdv.nicht_erreichbar"
+msgid "Nicht erreichbar"
+msgstr "Not reachable"
+
+#. crm.kdv.no_html
+msgctxt "crm.kdv.no_html"
+msgid "Keine HTML-Antwort für {url}."
+msgstr "No HTML response for {url}."
+
+#. crm.kdv.noch_kein_provision_lauf_gespeichert
+msgctxt "crm.kdv.noch_kein_provision_lauf_gespeichert"
+msgid "Noch kein Provision-Lauf gespeichert."
+msgstr "No setup run saved yet."
+
+#. crm.kdv.noch_kein_shop_login_gesetzt
+msgctxt "crm.kdv.noch_kein_shop_login_gesetzt"
+msgid "Noch kein Shop-Login gesetzt."
+msgstr "No shop login is set yet."
+
+#. crm.kdv.noch_keine_saas_kunden_vorhanden
+msgctxt "crm.kdv.noch_keine_saas_kunden_vorhanden"
+msgid "Noch keine SaaS-Kunden vorhanden."
+msgstr "No SaaS customers yet."
+
+#. crm.kdv.noch_keiner
+msgctxt "crm.kdv.noch_keiner"
+msgid "– noch keiner –"
+msgstr "– none yet –"
+
+#. crm.kdv.noch_nicht_gesetzt
+msgctxt "crm.kdv.noch_nicht_gesetzt"
+msgid "— noch nicht gesetzt —"
+msgstr "— not set yet —"
+
+#. crm.kdv.notizen
+msgctxt "crm.kdv.notizen"
+msgid "Notizen"
+msgstr "Notes"
+
+#. crm.kdv.nummer
+msgctxt "crm.kdv.nummer"
+msgid "Nummer"
+msgstr "Number"
+
+#. crm.kdv.nummer_bezug
+msgctxt "crm.kdv.nummer_bezug"
+msgid "Nummer / Bezug"
+msgstr "Number / reference"
+
+#. crm.kdv.nur_akte_entsperren_lizenz_am_server_nicht_aendern
+msgctxt "crm.kdv.nur_akte_entsperren_lizenz_am_server_nicht_aendern"
+msgid "Nur Akte entsperren, Lizenz am Server nicht ändern"
+msgstr "Unlock the file only; do not change the licence on the server"
+
+#. crm.kdv.nur_akte_sperren_lizenz_am_server_nicht_aendern
+msgctxt "crm.kdv.nur_akte_sperren_lizenz_am_server_nicht_aendern"
+msgid "Nur Akte sperren, Lizenz am Server nicht ändern"
+msgstr "Lock the file only; do not change the licence on the server"
+
+#. crm.kdv.nur_aktive_slots_koennen_umfirmiert_werden
+msgctxt "crm.kdv.nur_aktive_slots_koennen_umfirmiert_werden"
+msgid "Nur aktive Slots können umfirmiert werden."
+msgstr "Only active slots can be renamed."
+
+#. crm.kdv.nur_hinweise_fuer_die_uebergabe_keine_automatischen_buchunge
+msgctxt "crm.kdv.nur_hinweise_fuer_die_uebergabe_keine_automatischen_buchunge"
+msgid "Nur Hinweise für die Übergabe — keine automatischen Buchungen."
+msgstr "Hints for the handover only — no automatic bookings."
+
+#. crm.kdv.nur_leserecht_uebernehmen_und_verwerfen_sind_dem_bearbeiten
+msgctxt "crm.kdv.nur_leserecht_uebernehmen_und_verwerfen_sind_dem_bearbeiten"
+msgid "Nur Leserecht — Übernehmen und Verwerfen sind dem Bearbeiten-Recht vorbehalten."
+msgstr "Read only — takeover and discard need edit rights."
+
+#. crm.kdv.nur_offene_vorschlaege_bearbeiten
+msgctxt "crm.kdv.nur_offene_vorschlaege_bearbeiten"
+msgid "Nur offene Vorschläge können bearbeitet werden."
+msgstr "Only open suggestions can be edited."
+
+#. crm.kdv.nur_planen_kein_anlegen_auf_dem_server
+msgctxt "crm.kdv.nur_planen_kein_anlegen_auf_dem_server"
+msgid "Nur planen (kein Anlegen auf dem Server)"
+msgstr "Plan only (do not create on the server)"
+
+#. crm.kdv.nur_uebergang_domain_db_dateien_ueber_kas_nicht_der_standard
+msgctxt "crm.kdv.nur_uebergang_domain_db_dateien_ueber_kas_nicht_der_standard"
+msgid "Nur Übergang — Domain/DB/Dateien über KAS. Nicht der Standardweg."
+msgstr "Transition only — domain/database/files via KAS. Not the default path."
+
+#. crm.kdv.nutzungsverstoss
+msgctxt "crm.kdv.nutzungsverstoss"
+msgid "Nutzungsverstoß"
+msgstr "Terms breach"
+
+#. crm.kdv.oeffnen
+msgctxt "crm.kdv.oeffnen"
+msgid "Öffnen"
+msgstr "Open"
+
+#. crm.kdv.oeffnen_sie_die_dns_verwaltung_bei_ihrem_domain_anbieter
+msgctxt "crm.kdv.oeffnen_sie_die_dns_verwaltung_bei_ihrem_domain_anbieter"
+msgid "Öffnen Sie die DNS-Verwaltung bei Ihrem Domain-Anbieter."
+msgstr "Open DNS management at your domain provider."
+
+#. crm.kdv.oeffnet_die_support_ansicht_zum_bildschirm_zuschauen_in_eine
+msgctxt "crm.kdv.oeffnet_die_support_ansicht_zum_bildschirm_zuschauen_in_eine"
+msgid "Öffnet die Support-Ansicht zum Bildschirm zuschauen in einem neuen Tab. Die Adresse kommt aus der Kundennotiz, der KDV-Einstellung oder dem Standard. Live-Übertragung startet erst, wenn der Kunde die Freigabe erteilt hat."
+msgstr "Opens the support view for watching the screen in a new tab. The address comes from the customer note, the KDV setting or the default. Live transfer starts only after the customer grants access."
+
+#. crm.kdv.offen
+msgctxt "crm.kdv.offen"
+msgid "offen"
+msgstr "open"
+
+#. crm.kdv.offen_invoice
+msgctxt "crm.kdv.offen_invoice"
+msgid "Offen"
+msgstr "Open"
+
+#. crm.kdv.offene_import_pruefungen
+msgctxt "crm.kdv.offene_import_pruefungen"
+msgid "Offene Import-Prüfungen"
+msgstr "Open import reviews"
+
+#. crm.kdv.offene_mahnung
+msgctxt "crm.kdv.offene_mahnung"
+msgid "Offene Mahnung"
+msgstr "Open reminder"
+
+#. crm.kdv.offene_seiten_vorschlaege
+msgctxt "crm.kdv.offene_seiten_vorschlaege"
+msgid "Offene Seiten-Vorschläge"
+msgstr "Open page suggestions"
+
+#. crm.kdv.ohne_eigene_domain_leer_lassen_crm_erhaelt_automatisch
+msgctxt "crm.kdv.ohne_eigene_domain_leer_lassen_crm_erhaelt_automatisch"
+msgid "Ohne eigene Domain leer lassen — CRM erhält automatisch"
+msgstr "Leave empty without an own domain — the CRM then receives"
+
+#. crm.kdv.ohne_stichtagsangabe
+msgctxt "crm.kdv.ohne_stichtagsangabe"
+msgid "ohne Stichtagsangabe"
+msgstr "no cut-off date given"
+
+#. crm.kdv.ok
+msgctxt "crm.kdv.ok"
+msgid "OK"
+msgstr "OK"
+
+#. crm.kdv.open_ended
+msgctxt "crm.kdv.open_ended"
+msgid "offen"
+msgstr "open"
+
+#. crm.kdv.optional_crm_jetzt_bereitstellen
+msgctxt "crm.kdv.optional_crm_jetzt_bereitstellen"
+msgid "Optional: CRM jetzt bereitstellen"
+msgstr "Optional: set up CRM now"
+
+#. crm.kdv.organisation
+msgctxt "crm.kdv.organisation"
+msgid "Organisation"
+msgstr "Organisation"
+
+#. crm.kdv.organisation_multi_firma
+msgctxt "crm.kdv.organisation_multi_firma"
+msgid "Organisation / Multi-Firma"
+msgstr "Organisation / multi-company"
+
+#. crm.kdv.organisation_nicht_gefunden
+msgctxt "crm.kdv.organisation_nicht_gefunden"
+msgid "Organisation nicht gefunden."
+msgstr "Organisation not found."
+
+#. crm.kdv.organisation_waehlen_um_rumpfwirtschaftsjahre_und_umfirmieru
+msgctxt "crm.kdv.organisation_waehlen_um_rumpfwirtschaftsjahre_und_umfirmieru"
+msgid "Organisation wählen, um Rumpfwirtschaftsjahre und Umfirmierungspaare zu sehen."
+msgstr "Choose an organisation to see short financial years and renaming pairs."
+
+#. crm.kdv.passwort
+msgctxt "crm.kdv.passwort"
+msgid "Passwort"
+msgstr "Password"
+
+#. crm.kdv.passwort_2
+msgctxt "crm.kdv.passwort_2"
+msgid "Passwort:"
+msgstr "Password:"
+
+#. crm.kdv.passwort_wiederholen
+msgctxt "crm.kdv.passwort_wiederholen"
+msgid "Passwort wiederholen"
+msgstr "Repeat password"
+
+#. crm.kdv.pflichtfelder
+msgctxt "crm.kdv.pflichtfelder"
+msgid "Pflichtfelder"
+msgstr "Required fields"
+
+#. crm.kdv.pflichtfelder_der_kundeninstanz_konnten_nicht_geladen_werden
+msgctxt "crm.kdv.pflichtfelder_der_kundeninstanz_konnten_nicht_geladen_werden"
+msgid "Pflichtfelder der Kundeninstanz konnten nicht geladen werden."
+msgstr "Required fields of the customer instance could not be loaded."
+
+#. crm.kdv.pflichtluecken
+msgctxt "crm.kdv.pflichtluecken"
+msgid "Pflichtlücken"
+msgstr "Required gaps"
+
+#. crm.kdv.pflichtnachweise
+msgctxt "crm.kdv.pflichtnachweise"
+msgid "Pflichtnachweise"
+msgstr "Required proofs"
+
+#. crm.kdv.pflichtnachweise_der_kundeninstanz_konnten_nicht_geladen_wer
+msgctxt "crm.kdv.pflichtnachweise_der_kundeninstanz_konnten_nicht_geladen_wer"
+msgid "Pflichtnachweise der Kundeninstanz konnten nicht geladen werden."
+msgstr "Required proofs of the customer instance could not be loaded."
+
+#. crm.kdv.preis_monat
+msgctxt "crm.kdv.preis_monat"
+msgid "Preis/Monat"
+msgstr "Price/month"
+
+#. crm.kdv.preisvorschlag
+msgctxt "crm.kdv.preisvorschlag"
+msgid "Preisvorschlag:"
+msgstr "Price suggestion:"
+
+#. crm.kdv.preisvorschlag_uebernehmen
+msgctxt "crm.kdv.preisvorschlag_uebernehmen"
+msgid "Preisvorschlag übernehmen"
+msgstr "take the price suggestion"
+
+#. crm.kdv.price_additional
+msgctxt "crm.kdv.price_additional"
+msgid "Zusatzfirma −{pct} % (Org hat bereits {count} aktive Firmen)"
+msgstr "Extra company −{pct} % (organisation already has {count} active companies)"
+
+#. crm.kdv.price_additional_one
+msgctxt "crm.kdv.price_additional_one"
+msgid "Zusatzfirma −{pct} % (Org hat bereits {count} aktive Firma)"
+msgstr "Additional company −{pct} % (org already has {count} active company)"
+
+#. crm.kdv.price_hint
+msgctxt "crm.kdv.price_hint"
+msgid "Preisvorschlag: {price} €/Monat netto · Listenpreis {list} € · {label}"
+msgstr "Price suggestion: €{price}/month net · list price €{list} · {label}"
+
+#. crm.kdv.provision_laeuft_bereits_oder_lock_aktiv_max_30_min
+msgctxt "crm.kdv.provision_laeuft_bereits_oder_lock_aktiv_max_30_min"
+msgid "Provision läuft bereits oder Lock aktiv (max. 30 Min.)."
+msgstr "Setup is already running or a lock is active (max. 30 min)."
+
+#. crm.kdv.quelle
+msgctxt "crm.kdv.quelle"
+msgid "Quelle"
+msgstr "Source"
+
+#. crm.kdv.rechnungen
+msgctxt "crm.kdv.rechnungen"
+msgid "Rechnungen"
+msgstr "Invoices"
+
+#. crm.kdv.rechtliche_sperre
+msgctxt "crm.kdv.rechtliche_sperre"
+msgid "Rechtliche Sperre"
+msgstr "Legal lock"
+
+#. crm.kdv.rechtsform
+msgctxt "crm.kdv.rechtsform"
+msgid "Rechtsform"
+msgstr "Legal form"
+
+#. crm.kdv.richtung
+msgctxt "crm.kdv.richtung"
+msgid "Richtung"
+msgstr "Direction"
+
+#. crm.kdv.rumpf_wj_umfirmierung
+msgctxt "crm.kdv.rumpf_wj_umfirmierung"
+msgid "Rumpf-WJ / Umfirmierung"
+msgstr "Short year / renaming"
+
+#. crm.kdv.saas_kunde_aktualisiert
+msgctxt "crm.kdv.saas_kunde_aktualisiert"
+msgid "SaaS-Kunde aktualisiert."
+msgstr "SaaS customer updated."
+
+#. crm.kdv.saas_kunde_angelegt
+msgctxt "crm.kdv.saas_kunde_angelegt"
+msgid "SaaS-Kunde angelegt."
+msgstr "SaaS customer created."
+
+#. crm.kdv.saas_kunde_geloescht
+msgctxt "crm.kdv.saas_kunde_geloescht"
+msgid "SaaS-Kunde gelöscht."
+msgstr "SaaS customer deleted."
+
+#. crm.kdv.saas_kunde_nicht_gefunden
+msgctxt "crm.kdv.saas_kunde_nicht_gefunden"
+msgid "SaaS-Kunde nicht gefunden."
+msgstr "SaaS customer not found."
+
+#. crm.kdv.saas_kunde_und_lizenz_entsperrt
+msgctxt "crm.kdv.saas_kunde_und_lizenz_entsperrt"
+msgid "SaaS-Kunde und Lizenz entsperrt."
+msgstr "SaaS customer and licence unlocked."
+
+#. crm.kdv.saas_kunde_und_lizenz_gesperrt
+msgctxt "crm.kdv.saas_kunde_und_lizenz_gesperrt"
+msgid "SaaS-Kunde und Lizenz gesperrt."
+msgstr "SaaS customer and licence locked."
+
+#. crm.kdv.saas_kunde_wirklich_loeschen
+msgctxt "crm.kdv.saas_kunde_wirklich_loeschen"
+msgid "SaaS-Kunde wirklich löschen?"
+msgstr "Really delete this SaaS customer?"
+
+#. crm.kdv.saas_kunde_wirklich_sperren
+msgctxt "crm.kdv.saas_kunde_wirklich_sperren"
+msgid "SaaS-Kunde wirklich sperren?"
+msgstr "Really lock this SaaS customer?"
+
+#. crm.kdv.saas_kunden
+msgctxt "crm.kdv.saas_kunden"
+msgid "SaaS-Kunden"
+msgstr "SaaS customers"
+
+#. crm.kdv.saas_kunden_gesamt
+msgctxt "crm.kdv.saas_kunden_gesamt"
+msgid "SaaS-Kunden gesamt"
+msgstr "SaaS customers total"
+
+#. crm.kdv.saas_kunden_kdv
+msgctxt "crm.kdv.saas_kunden_kdv"
+msgid "SaaS-Kunden (KDV)"
+msgstr "SaaS customers (KDV)"
+
+#. crm.kdv.schluessel_anzeigen
+msgctxt "crm.kdv.schluessel_anzeigen"
+msgid "Schlüssel anzeigen"
+msgstr "Show key"
+
+#. crm.kdv.schritt
+msgctxt "crm.kdv.schritt"
+msgid "Schritt"
+msgstr "Step"
+
+#. crm.kdv.schwester
+msgctxt "crm.kdv.schwester"
+msgid "Schwester"
+msgstr "Sister company"
+
+#. crm.kdv.seiten_id_fehlt
+msgctxt "crm.kdv.seiten_id_fehlt"
+msgid "Seiten-ID fehlt."
+msgstr "Page ID is missing."
+
+#. crm.kdv.seiten_vorschlag_nicht_gefunden
+msgctxt "crm.kdv.seiten_vorschlag_nicht_gefunden"
+msgid "Seiten-Vorschlag nicht gefunden."
+msgstr "Page suggestion not found."
+
+#. crm.kdv.setzen_umfirmierung_vorgaenger_slot_archiv_preis_0_gueltig_b
+msgctxt "crm.kdv.setzen_umfirmierung_vorgaenger_slot_archiv_preis_0_gueltig_b"
+msgid "setzen (Umfirmierung Vorgänger): Slot „Archiv“, Preis 0 €, Gültig bis +"
+msgstr "(renaming predecessor): slot “Archive”, price €0, valid until +"
+
+#. crm.kdv.shared_contacts
+msgctxt "crm.kdv.shared_contacts"
+msgid "Shared Contacts:"
+msgstr "Shared contacts:"
+
+#. crm.kdv.shared_contacts_fuer_diese_org_markieren
+msgctxt "crm.kdv.shared_contacts_fuer_diese_org_markieren"
+msgid "Shared Contacts für diese Org markieren"
+msgstr "Mark shared contacts for this organisation"
+
+#. crm.kdv.shared_contacts_kennzeichnung_gespeichert
+msgctxt "crm.kdv.shared_contacts_kennzeichnung_gespeichert"
+msgid "Shared-Contacts-Kennzeichnung gespeichert."
+msgstr "Shared-contacts marking saved."
+
+#. crm.kdv.shop_konto_passwort
+msgctxt "crm.kdv.shop_konto_passwort"
+msgid "Shop-Konto-Passwort"
+msgstr "Shop account password"
+
+#. crm.kdv.shop_konto_status_entsperr_bitte
+msgctxt "crm.kdv.shop_konto_status_entsperr_bitte"
+msgid "Shop-Konto (Status / Entsperr-Bitte):"
+msgstr "Shop account (status / unlock request):"
+
+#. crm.kdv.shop_url_passwort_reset_links
+msgctxt "crm.kdv.shop_url_passwort_reset_links"
+msgid "Shop-URL (Passwort-Reset-Links)"
+msgstr "Shop URL (password reset links)"
+
+#. crm.kdv.slot
+msgctxt "crm.kdv.slot"
+msgid "Slot"
+msgstr "Slot"
+
+#. crm.kdv.slot_status
+msgctxt "crm.kdv.slot_status"
+msgid "Slot-Status"
+msgstr "Slot status"
+
+#. crm.kdv.slug
+msgctxt "crm.kdv.slug"
+msgid "Slug"
+msgstr "Slug"
+
+#. crm.kdv.slug_reserved
+msgctxt "crm.kdv.slug_reserved"
+msgid "System-Slug „{slug}“ ist reserviert — bitte anderen wählen."
+msgstr "System slug “{slug}” is reserved — please choose another."
+
+#. crm.kdv.slug_reserved_alt
+msgctxt "crm.kdv.slug_reserved_alt"
+msgid "System-Slug „{slug}“ ist reserviert — alternativer Vorschlag."
+msgstr "System slug “{slug}” is reserved — alternative suggestion."
+
+#. crm.kdv.slug_taken
+msgctxt "crm.kdv.slug_taken"
+msgid "Slug „{slug}“ ist bereits einem anderen Vorschlag zugeordnet."
+msgstr "Slug “{slug}” is already assigned to another suggestion."
+
+#. crm.kdv.sobald_bekannt
+msgctxt "crm.kdv.sobald_bekannt"
+msgid "sobald bekannt"
+msgstr "once known"
+
+#. crm.kdv.solange_der_a_record_noch_nicht_auf_unseren_server_zeigt_ble
+msgctxt "crm.kdv.solange_der_a_record_noch_nicht_auf_unseren_server_zeigt_ble"
+msgid "Solange der A-Record noch nicht auf unseren Server zeigt, bleibt die Installation in einem Wartezustand — das ist kein Fehler."
+msgstr "While the A record does not yet point to our server, installation stays waiting — this is not an error."
+
+#. crm.kdv.sortierung_umschalten
+msgctxt "crm.kdv.sortierung_umschalten"
+msgid "Sortierung umschalten"
+msgstr "Toggle sorting"
+
+#. crm.kdv.source_named
+msgctxt "crm.kdv.source_named"
+msgid "Quelle {name}"
+msgstr "Source {name}"
+
+#. crm.kdv.speichern
+msgctxt "crm.kdv.speichern"
+msgid "Speichern"
+msgstr "Save"
+
+#. crm.kdv.speichern_fehlgeschlagen
+msgctxt "crm.kdv.speichern_fehlgeschlagen"
+msgid "Speichern fehlgeschlagen."
+msgstr "Save failed."
+
+#. crm.kdv.sperre_fehlgeschlagen
+msgctxt "crm.kdv.sperre_fehlgeschlagen"
+msgid "Sperre fehlgeschlagen."
+msgstr "Lock failed."
+
+#. crm.kdv.sperren
+msgctxt "crm.kdv.sperren"
+msgid "Sperren"
+msgstr "Lock"
+
+#. crm.kdv.sperrgrund
+msgctxt "crm.kdv.sperrgrund"
+msgid "Sperrgrund:"
+msgstr "Lock reason:"
+
+#. crm.kdv.sperrgrund_2
+msgctxt "crm.kdv.sperrgrund_2"
+msgid "Sperrgrund *"
+msgstr "Lock reason *"
+
+#. crm.kdv.stammdaten
+msgctxt "crm.kdv.stammdaten"
+msgid "Stammdaten"
+msgstr "Master data"
+
+#. crm.kdv.standard_aus_keine_ueberraschende_bereitstellung_vorher_werd
+msgctxt "crm.kdv.standard_aus_keine_ueberraschende_bereitstellung_vorher_werd"
+msgid "Standard aus — keine überraschende Bereitstellung. Vorher werden die Voraussetzungen geprüft; bei DNS-Einträgen ist eine Bestätigung nötig. Ergebnis (Steps, Install-URL, Fehler) erscheint danach in der"
+msgstr "Off by default — no surprise setup. Requirements are checked first; DNS records need confirmation. The result (steps, install URL, errors) then appears in the"
+
+#. crm.kdv.standardweg_instanz_huelle_auf_gex_anlegen_inkl_datenbank_tl
+msgctxt "crm.kdv.standardweg_instanz_huelle_auf_gex_anlegen_inkl_datenbank_tl"
+msgid "Standardweg: Instanz-Hülle auf GEX anlegen (inkl. Datenbank). TLS, sobald die Adresse auf den Server zeigt. KAS/Full-Tree entfällt. Ablauf: Neu → DNS ausstehend → CRM installiert."
+msgstr "Default path: create the instance shell (including database). TLS once the address points to the server. Full-tree copy is not used. Flow: New → DNS pending → CRM installed."
+
+#. crm.kdv.status
+msgctxt "crm.kdv.status"
+msgid "Status"
+msgstr "Status"
+
+#. crm.kdv.status_2
+msgctxt "crm.kdv.status_2"
+msgid "Status:"
+msgstr "Status:"
+
+#. crm.kdv.status_crm_installiert
+msgctxt "crm.kdv.status_crm_installiert"
+msgid "Status → CRM installiert."
+msgstr "Status → CRM installed."
+
+#. crm.kdv.status_konnte_nicht_gesetzt_werden
+msgctxt "crm.kdv.status_konnte_nicht_gesetzt_werden"
+msgid "Status konnte nicht gesetzt werden."
+msgstr "Status could not be set."
+
+#. crm.kdv.status_wirklich_auf_crm_installiert_setzen_nach_erfolgreiche
+msgctxt "crm.kdv.status_wirklich_auf_crm_installiert_setzen_nach_erfolgreiche"
+msgid "Status wirklich auf „CRM installiert“ setzen? (nach erfolgreichem Installations-Assistenten)"
+msgstr "Really set the status to “CRM installed”? (after a successful installation assistant)"
+
+#. crm.kdv.steuernummer_hinweis
+msgctxt "crm.kdv.steuernummer_hinweis"
+msgid "Steuernummer-Hinweis"
+msgstr "Tax number note"
+
+#. crm.kdv.steuernummer_ust_id_hinweis
+msgctxt "crm.kdv.steuernummer_ust_id_hinweis"
+msgid "Steuernummer / USt-Id (Hinweis)"
+msgstr "Tax number / VAT ID (note)"
+
+#. crm.kdv.stichtag
+msgctxt "crm.kdv.stichtag"
+msgid "Stichtag"
+msgstr "Cut-off date"
+
+#. crm.kdv.stichtag_2
+msgctxt "crm.kdv.stichtag_2"
+msgid "Stichtag *"
+msgstr "Cut-off date *"
+
+#. crm.kdv.stichtag_nachfolger
+msgctxt "crm.kdv.stichtag_nachfolger"
+msgid "Stichtag & Nachfolger"
+msgstr "Cut-off date & successor"
+
+#. crm.kdv.stichtag_yyyy_mm_dd_ist_erforderlich
+msgctxt "crm.kdv.stichtag_yyyy_mm_dd_ist_erforderlich"
+msgid "Stichtag (YYYY-MM-DD) ist erforderlich."
+msgstr "Cut-off date (YYYY-MM-DD) is required."
+
+#. crm.kdv.suggestion_many
+msgctxt "crm.kdv.suggestion_many"
+msgid "{count} Vorschläge"
+msgstr "{count} suggestions"
+
+#. crm.kdv.suggestion_one
+msgctxt "crm.kdv.suggestion_one"
+msgid "{count} Vorschlag"
+msgstr "{count} suggestion"
+
+#. crm.kdv.support
+msgctxt "crm.kdv.support"
+msgid "Support"
+msgstr "Support"
+
+#. crm.kdv.support_ansicht_oeffnen
+msgctxt "crm.kdv.support_ansicht_oeffnen"
+msgid "Support-Ansicht öffnen"
+msgstr "Open support view"
+
+#. crm.kdv.support_bereits_aktiv
+msgctxt "crm.kdv.support_bereits_aktiv"
+msgid "Es ist bereits eine Support-Freigabe aktiv."
+msgstr "A support grant is already active."
+
+#. crm.kdv.support_e_mail_entsperr_bitten
+msgctxt "crm.kdv.support_e_mail_entsperr_bitten"
+msgid "Support-E-Mail (Entsperr-Bitten)"
+msgstr "Support email (unlock requests)"
+
+#. crm.kdv.support_freigabe
+msgctxt "crm.kdv.support_freigabe"
+msgid "Support-Freigabe"
+msgstr "Support grant"
+
+#. crm.kdv.support_freigabe_beendet
+msgctxt "crm.kdv.support_freigabe_beendet"
+msgid "Support-Freigabe beendet."
+msgstr "Support grant ended."
+
+#. crm.kdv.support_freigabe_starten
+msgctxt "crm.kdv.support_freigabe_starten"
+msgid "Support-Freigabe starten"
+msgstr "Start support grant"
+
+#. crm.kdv.support_freigaben
+msgctxt "crm.kdv.support_freigaben"
+msgid "Support-Freigaben"
+msgstr "Support grants"
+
+#. crm.kdv.support_zuschauen
+msgctxt "crm.kdv.support_zuschauen"
+msgid "Support-Zuschauen"
+msgstr "Support viewing"
+
+#. crm.kdv.tarif
+msgctxt "crm.kdv.tarif"
+msgid "Tarif"
+msgstr "Plan"
+
+#. crm.kdv.tarif_nachfolger
+msgctxt "crm.kdv.tarif_nachfolger"
+msgid "Tarif Nachfolger"
+msgstr "Successor plan"
+
+#. crm.kdv.technisch_pruefung
+msgctxt "crm.kdv.technisch_pruefung"
+msgid "Technisch / Prüfung"
+msgstr "Technical / review"
+
+#. crm.kdv.teilen_beenden
+msgctxt "crm.kdv.teilen_beenden"
+msgid "Teilen beenden"
+msgstr "Stop sharing"
+
+#. crm.kdv.teilweise_bezahlt
+msgctxt "crm.kdv.teilweise_bezahlt"
+msgid "Teilweise bezahlt"
+msgstr "Partly paid"
+
+#. crm.kdv.telefon
+msgctxt "crm.kdv.telefon"
+msgid "Telefon"
+msgstr "Phone"
+
+#. crm.kdv.telefonate
+msgctxt "crm.kdv.telefonate"
+msgid "Telefonate"
+msgstr "Calls"
+
+#. crm.kdv.telefonate_mails_und_briefe_dokumente_zum_verknuepften_crm_k
+msgctxt "crm.kdv.telefonate_mails_und_briefe_dokumente_zum_verknuepften_crm_k"
+msgid "Telefonate, Mails und Briefe/Dokumente zum verknüpften CRM-Kontakt. Kein separates Ticket-System — Öffnen führt in die bestehende CRM-Ansicht."
+msgstr "Calls, emails and letters/documents for the linked CRM contact. No separate ticket system — Open leads to the existing CRM view."
+
+#. crm.kdv.testphase_beendet
+msgctxt "crm.kdv.testphase_beendet"
+msgid "Testphase beendet"
+msgstr "Trial ended"
+
+#. crm.kdv.titel
+msgctxt "crm.kdv.titel"
+msgid "Titel"
+msgstr "Title"
+
+#. crm.kdv.titel_slug_nicht_gespeichert
+msgctxt "crm.kdv.titel_slug_nicht_gespeichert"
+msgid "Titel/Slug konnte nicht gespeichert werden."
+msgstr "Title/slug could not be saved."
+
+#. crm.kdv.titel_slug_pflicht
+msgctxt "crm.kdv.titel_slug_pflicht"
+msgid "Titel und Slug sind Pflicht vor dem Übernehmen."
+msgstr "Title and slug are required before taking over."
+
+#. crm.kdv.tochter
+msgctxt "crm.kdv.tochter"
+msgid "Tochter"
+msgstr "Subsidiary"
+
+#. crm.kdv.uebergangsgewinn_verlust_pruefen_hinweis_an_steuerberater
+msgctxt "crm.kdv.uebergangsgewinn_verlust_pruefen_hinweis_an_steuerberater"
+msgid "Übergangsgewinn/-verlust prüfen (Hinweis an Steuerberater)"
+msgstr "Check transition profit/loss (note to tax adviser)"
+
+#. crm.kdv.uebernehmen
+msgctxt "crm.kdv.uebernehmen"
+msgid "Übernehmen"
+msgstr "Take over"
+
+#. crm.kdv.uebernehmen_fehlgeschlagen
+msgctxt "crm.kdv.uebernehmen_fehlgeschlagen"
+msgid "Übernehmen fehlgeschlagen."
+msgstr "Takeover failed."
+
+#. crm.kdv.uebernehmen_keine_id
+msgctxt "crm.kdv.uebernehmen_keine_id"
+msgid "Übernehmen lieferte keine Seiten-ID."
+msgstr "Take-over returned no page ID."
+
+#. crm.kdv.uebersicht_stichtage_und_slot_status_je_organisation_informa
+msgctxt "crm.kdv.uebersicht_stichtage_und_slot_status_je_organisation_informa"
+msgid "Übersicht Stichtage und Slot-Status je Organisation — informationspflichtig, ohne Konsolidierung."
+msgstr "Overview of cut-off dates and slot status per organisation — for information, without consolidation."
+
+#. crm.kdv.uhr
+msgctxt "crm.kdv.uhr"
+msgid "Uhr)."
+msgstr ")"
+
+#. crm.kdv.uhr_2
+msgctxt "crm.kdv.uhr_2"
+msgid "Uhr"
+msgstr "h"
+
+#. crm.kdv.umfirmierung
+msgctxt "crm.kdv.umfirmierung"
+msgid "Umfirmierung"
+msgstr "Renaming"
+
+#. crm.kdv.umfirmierung_ausfuehren
+msgctxt "crm.kdv.umfirmierung_ausfuehren"
+msgid "Umfirmierung ausführen"
+msgstr "Run renaming"
+
+#. crm.kdv.umfirmierung_starten
+msgctxt "crm.kdv.umfirmierung_starten"
+msgid "Umfirmierung starten…"
+msgstr "Start renaming…"
+
+#. crm.kdv.umfirmierung_starten_2
+msgctxt "crm.kdv.umfirmierung_starten_2"
+msgid "Umfirmierung starten"
+msgstr "Start renaming"
+
+#. crm.kdv.umfirmierungspaare
+msgctxt "crm.kdv.umfirmierungspaare"
+msgid "Umfirmierungspaare"
+msgstr "Renaming pairs"
+
+#. crm.kdv.unbekannte_lizenz_aktion
+msgctxt "crm.kdv.unbekannte_lizenz_aktion"
+msgid "Unbekannte Lizenz-Aktion."
+msgstr "Unknown licence action."
+
+#. crm.kdv.unbezahlte_rechnung
+msgctxt "crm.kdv.unbezahlte_rechnung"
+msgid "Unbezahlte Rechnung"
+msgstr "Unpaid invoice"
+
+#. crm.kdv.ungueltige_antwort_kundeninstanz
+msgctxt "crm.kdv.ungueltige_antwort_kundeninstanz"
+msgid "Ungültige Antwort der Kundeninstanz."
+msgstr "Invalid response from the customer instance."
+
+#. crm.kdv.ungueltige_kunden_id
+msgctxt "crm.kdv.ungueltige_kunden_id"
+msgid "Ungültige Kunden-ID."
+msgstr "Invalid customer ID."
+
+#. crm.kdv.url_slug
+msgctxt "crm.kdv.url_slug"
+msgid "URL (Slug)"
+msgstr "URL (slug)"
+
+#. crm.kdv.ust_steuernummer_elster_zertifikat_nachfolger
+msgctxt "crm.kdv.ust_steuernummer_elster_zertifikat_nachfolger"
+msgid "USt / Steuernummer / ELSTER-Zertifikat Nachfolger"
+msgstr "VAT / tax number / ELSTER certificate successor"
+
+#. crm.kdv.verknuepft
+msgctxt "crm.kdv.verknuepft"
+msgid "verknüpft"
+msgstr "linked"
+
+#. crm.kdv.verknuepfte_firma
+msgctxt "crm.kdv.verknuepfte_firma"
+msgid "Verknüpfte Firma"
+msgstr "Linked company"
+
+#. crm.kdv.verknuepfung_im_betreiber_register_jede_domain_eigene_crm_in
+msgctxt "crm.kdv.verknuepfung_im_betreiber_register_jede_domain_eigene_crm_in"
+msgid "Verknüpfung im Betreiber-Register. Jede Domain = eigene CRM-Instanz und Datenbank."
+msgstr "Link in the operator register. Each domain is its own CRM instance and database."
+
+#. crm.kdv.verknuepfung_mit_dem_adressbuch_dieser_instanz_rechnungen_an
+msgctxt "crm.kdv.verknuepfung_mit_dem_adressbuch_dieser_instanz_rechnungen_an"
+msgid "Verknüpfung mit dem Adressbuch dieser Instanz (Rechnungen, Anrufe, Post). Kein zweites Adressbuch."
+msgstr "Link to this instance’s address book (invoices, calls, mail). No second address book."
+
+#. crm.kdv.version
+msgctxt "crm.kdv.version"
+msgid "Version"
+msgstr "Version"
+
+#. crm.kdv.vertraege_versicherungen_mandate
+msgctxt "crm.kdv.vertraege_versicherungen_mandate"
+msgid "Verträge, Versicherungen, Mandate"
+msgstr "Contracts, insurance, mandates"
+
+#. crm.kdv.vertrag
+msgctxt "crm.kdv.vertrag"
+msgid "Vertrag"
+msgstr "Contract"
+
+#. crm.kdv.vertrag_beendet
+msgctxt "crm.kdv.vertrag_beendet"
+msgid "Vertrag beendet"
+msgstr "Contract ended"
+
+#. crm.kdv.vertragsbeginn
+msgctxt "crm.kdv.vertragsbeginn"
+msgid "Vertragsbeginn"
+msgstr "Contract start"
+
+#. crm.kdv.vertragsende
+msgctxt "crm.kdv.vertragsende"
+msgid "Vertragsende"
+msgstr "Contract end"
+
+#. crm.kdv.verwerfen
+msgctxt "crm.kdv.verwerfen"
+msgid "Verwerfen"
+msgstr "Discard"
+
+#. crm.kdv.verwerfen_fehlgeschlagen
+msgctxt "crm.kdv.verwerfen_fehlgeschlagen"
+msgid "Verwerfen fehlgeschlagen."
+msgstr "Discard failed."
+
+#. crm.kdv.vorgaenger
+msgctxt "crm.kdv.vorgaenger"
+msgid "Vorgänger:"
+msgstr "Predecessor:"
+
+#. crm.kdv.vorgaenger_firma_fuer_umfirmierung_nicht_gefunden
+msgctxt "crm.kdv.vorgaenger_firma_fuer_umfirmierung_nicht_gefunden"
+msgid "Vorgänger-Firma für Umfirmierung nicht gefunden."
+msgstr "Predecessor company for renaming was not found."
+
+#. crm.kdv.vorgaenger_firma_ungueltig
+msgctxt "crm.kdv.vorgaenger_firma_ungueltig"
+msgid "Vorgänger-Firma ungültig."
+msgstr "Predecessor company invalid."
+
+#. crm.kdv.vorgaenger_nicht_gefunden
+msgctxt "crm.kdv.vorgaenger_nicht_gefunden"
+msgid "Vorgänger nicht gefunden."
+msgstr "Predecessor not found."
+
+#. crm.kdv.vorgaenger_related_customer_id_fehlt_oder_nicht_gefunden
+msgctxt "crm.kdv.vorgaenger_related_customer_id_fehlt_oder_nicht_gefunden"
+msgid "Vorgänger (related_customer_id) fehlt oder nicht gefunden."
+msgstr "Predecessor is missing or not found."
+
+#. crm.kdv.vorgaenger_umfirmierung
+msgctxt "crm.kdv.vorgaenger_umfirmierung"
+msgid "Vorgänger (Umfirmierung)"
+msgstr "Predecessor (renaming)"
+
+#. crm.kdv.vorschlag_gespeichert
+msgctxt "crm.kdv.vorschlag_gespeichert"
+msgid "Vorschlag gespeichert."
+msgstr "Suggestion saved."
+
+#. crm.kdv.waehlen
+msgctxt "crm.kdv.waehlen"
+msgid "— wählen —"
+msgstr "— choose —"
+
+#. crm.kdv.warte_auf_bildschirmfreigabe_durch_den_kunden
+msgctxt "crm.kdv.warte_auf_bildschirmfreigabe_durch_den_kunden"
+msgid "Warte auf Bildschirmfreigabe durch den Kunden…"
+msgstr "Waiting for the customer to share the screen…"
+
+#. crm.kdv.warten_auf_dns
+msgctxt "crm.kdv.warten_auf_dns"
+msgid "warten auf DNS"
+msgstr "waiting for DNS"
+
+#. crm.kdv.website_import
+msgctxt "crm.kdv.website_import"
+msgid "Website-Import"
+msgstr "Website import"
+
+#. crm.kdv.website_import_pruefen
+msgctxt "crm.kdv.website_import_pruefen"
+msgid "Website-Import prüfen"
+msgstr "Review website import"
+
+#. crm.kdv.website_seiten
+msgctxt "crm.kdv.website_seiten"
+msgid "Website-Seiten"
+msgstr "Website pages"
+
+#. crm.kdv.weg_gex_shared_core_huelle_kein_full_tree_copy
+msgctxt "crm.kdv.weg_gex_shared_core_huelle_kein_full_tree_copy"
+msgid "Weg: GEX Shared-Core-Hülle (kein Full-Tree-Copy)."
+msgstr "Path: shared-core shell (no full-tree copy)."
+
+#. crm.kdv.weg_legacy_all_inkl_full_tree
+msgctxt "crm.kdv.weg_legacy_all_inkl_full_tree"
+msgid "Weg: Legacy All-Inkl (Full-Tree)."
+msgstr "Path: legacy full-tree host."
+
+#. crm.kdv.weitere_firmen_dieser_organisation
+msgctxt "crm.kdv.weitere_firmen_dieser_organisation"
+msgid "Weitere Firmen dieser Organisation:"
+msgstr "Other companies in this organisation:"
+
+#. crm.kdv.werden_fuer_die_automatische_bereitstellung_domain_db_mailbo
+msgctxt "crm.kdv.werden_fuer_die_automatische_bereitstellung_domain_db_mailbo"
+msgid "Werden für die automatische Bereitstellung (Domain, DB, Mailbox) benötigt."
+msgstr "Needed for automatic setup (domain, database, mailbox)."
+
+#. crm.kdv.wird_als_shared_core_huelle_geplant_install_unter
+msgctxt "crm.kdv.wird_als_shared_core_huelle_geplant_install_unter"
+msgid "wird als Shared-Core-Hülle geplant (Install unter"
+msgstr "is planned as a shared-core shell (install at"
+
+#. crm.kdv.wird_bei_der_automatischen_bereitstellung_erzeugt_und_der_ku
+msgctxt "crm.kdv.wird_bei_der_automatischen_bereitstellung_erzeugt_und_der_ku"
+msgid "Wird bei der automatischen Bereitstellung erzeugt und der Kundin per Install-Mail mitgeteilt."
+msgstr "Created during automatic setup and sent to the customer in the install email."
+
+#. crm.kdv.wurde_auch_in_der_installations_e_mail_mitgeschickt_und_in_d
+msgctxt "crm.kdv.wurde_auch_in_der_installations_e_mail_mitgeschickt_und_in_d"
+msgid "Wurde auch in der Installations-E-Mail mitgeschickt und in der SaaS-Akte gespeichert."
+msgstr "Also sent in the installation email and stored in the SaaS file."
+
+#. crm.kdv.z_b_holding_muster_gmbh
+msgctxt "crm.kdv.z_b_holding_muster_gmbh"
+msgid "z. B. Holding Muster GmbH"
+msgstr "e.g. Sample Holding Ltd"
+
+#. crm.kdv.z_b_muster_gmbh
+msgctxt "crm.kdv.z_b_muster_gmbh"
+msgid "z. B. Muster GmbH"
+msgstr "e.g. Sample Ltd"
+
+#. crm.kdv.zeit
+msgctxt "crm.kdv.zeit"
+msgid "Zeit"
+msgstr "Time"
+
+#. crm.kdv.zeitraum
+msgctxt "crm.kdv.zeitraum"
+msgid "Zeitraum"
+msgstr "Period"
+
+#. crm.kdv.ziel_ipv4
+msgctxt "crm.kdv.ziel_ipv4"
+msgid "Ziel-IPv4:"
+msgstr "Target IPv4:"
+
+#. crm.kdv.zu_den_entwuerfen
+msgctxt "crm.kdv.zu_den_entwuerfen"
+msgid "Zu den Entwürfen"
+msgstr "Go to drafts"
+
+#. crm.kdv.zu_den_website_seiten
+msgctxt "crm.kdv.zu_den_website_seiten"
+msgid "Zu den Website-Seiten"
+msgstr "Go to website pages"
+
+#. crm.kdv.zuletzt
+msgctxt "crm.kdv.zuletzt"
+msgid "Zuletzt"
+msgstr "Last"
+
+#. crm.kdv.zum_dashboard
+msgctxt "crm.kdv.zum_dashboard"
+msgid "Zum Dashboard"
+msgstr "Go to dashboard"
+
+#. crm.kdv.zur_import_freigabe
+msgctxt "crm.kdv.zur_import_freigabe"
+msgid "Zur Import-Freigabe"
+msgstr "Back to import approval"
+
+#. crm.kdv.zur_installation
+msgctxt "crm.kdv.zur_installation"
+msgid "Zur Installation"
+msgstr "Go to installation"
+
+#. crm.kdv.zur_kundenakte_status_steps
+msgctxt "crm.kdv.zur_kundenakte_status_steps"
+msgid "← Zur Kundenakte (Status/Steps)"
+msgstr "← Back to customer file (status/steps)"
+
+#. crm.kdv.zur_kundenliste
+msgctxt "crm.kdv.zur_kundenliste"
+msgid "Zur Kundenliste"
+msgstr "Back to customer list"
+
+#. crm.kdv.zur_pruefung
+msgctxt "crm.kdv.zur_pruefung"
+msgid "Zur Prüfung"
+msgstr "Go to review"
+
+#. crm.kdv.zur_uebernahme
+msgctxt "crm.kdv.zur_uebernahme"
+msgid "Zur Übernahme"
+msgstr "Go to takeover"
+
+#. crm.kdv.zurueck_zu_saas_kunden
+msgctxt "crm.kdv.zurueck_zu_saas_kunden"
+msgid "Zurück zu SaaS-Kunden"
+msgstr "Back to SaaS customers"
+
+#. crm.kdv.zurueck_zum_saas_kunden
+msgctxt "crm.kdv.zurueck_zum_saas_kunden"
+msgid "Zurück zum SaaS-Kunden"
+msgstr "Back to SaaS customer"
+
+#. crm.kdv.zuweisung_fehlgeschlagen
+msgctxt "crm.kdv.zuweisung_fehlgeschlagen"
+msgid "Zuweisung fehlgeschlagen."
+msgstr "Assignment failed."
+
 #. crm.kichel.ask
 msgctxt "crm.kichel.ask"
 msgid "Frage an Kichel"
