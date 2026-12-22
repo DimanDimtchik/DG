@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "DG Mitarbeiter";
+"NSCameraUsageDescription" = "Die Kamera öffnet sich nur, wenn Sie den Fotonachweis am eigenen Auftrag aufnehmen.";
+"NSPhotoLibraryUsageDescription" = "Ein Foto aus der Mediathek wird nur gewählt, wenn Sie den Fotonachweis am eigenen Auftrag anhängen.";

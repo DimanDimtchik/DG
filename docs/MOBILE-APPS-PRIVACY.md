@@ -1,6 +1,6 @@
 # DG CRM Mobile Apps — Privacy & Datenfluss (kurz)
 
-Stand: **2026-11-27** · Mini-ID **MA5b** · Spec: [`MOBILE-APPS-PLAN.md`](MOBILE-APPS-PLAN.md) · Rest: [`MOBILE-APPS-REST-PLAN.md`](MOBILE-APPS-REST-PLAN.md)
+Stand: **2026-12-22** · Mini-ID **MA5b**, Nachzug iOS-Fotonachweis · Spec: [`MOBILE-APPS-PLAN.md`](MOBILE-APPS-PLAN.md) · Rest: [`MOBILE-APPS-REST-PLAN.md`](MOBILE-APPS-REST-PLAN.md)
 
 > **Kein Store-Upload hier.** Text für interne Freigabe / spätere Store-Privacy-Felder.  
 > **Kein Tenant im Kern:** Firmendaten kommen nur von der gewählten CRM-Instanz (Basis-URL).
@@ -12,7 +12,7 @@ Stand: **2026-11-27** · Mini-ID **MA5b** · Spec: [`MOBILE-APPS-PLAN.md`](MOBIL
 | App | Zweck | Wer |
 |-----|--------|-----|
 | **DG Kalender** (`de.ganzsoft.dgkalender`) | Online-Termine ansehen, buchen, umbuchen, stornieren | Kunden / Kontakte |
-| **DG Mitarbeiter** (`de.ganzsoft.dgmitarbeiter`) | Stempel, Schichten, Abwesenheit, Profil, Akte, Unterschrift | Eigenmitarbeiter |
+| **DG Mitarbeiter** (Android `de.ganzsoft.dgmitarbeiter`, iOS `de.dgcrm.mitarbeiter`) | Stempel, Schichten, Abwesenheit, Profil, Akte, Unterschrift, eigener Auftrag, Inventar, Fotonachweis | Eigenmitarbeiter |
 
 Beide Apps sprechen nur die **Mobile-API** der vom Nutzer eingetragenen CRM-Instanz an (`https://…/api/mobile/*`). Es gibt **keinen** zentralen Cloud-Login bei Ganz Soft und **keinen** CRM-Admin in der App.
 
@@ -61,12 +61,12 @@ Gerät (App)
   └─ HTTPS → CRM-Instanz /api/mobile/*
         ├─ auth (login / register / me / refresh / logout)
         ├─ customer/*  (Kalender: Katalog, Slots, Buchungen)
-        └─ staff/*     (Mitarbeiter: Stempel, Abwesenheit, Profil, Akte, Unterschrift)
+        └─ staff/*     (Mitarbeiter: Stempel, Abwesenheit, Profil, Akte, Unterschrift, Auftrag, Inventar, Fotonachweis)
 CRM-Instanz
   └─ eigene Datenbank + Dateien (keine fremde Instanz-DB)
 ```
 
-**Übertragen (je nach Aktion, Beispiele):** E-Mail/Passwort oder Kennung/PIN; Buchungsdaten; Stempel-Ereignisse; Abwesenheitsanträge; Profilfelder; Dokument-Upload/Download; Unterschriftsbild (PNG/WebP).  
+**Übertragen (je nach Aktion, Beispiele):** E-Mail/Passwort oder Kennung/PIN; Buchungsdaten; Stempel-Ereignisse; Abwesenheitsanträge; Profilfelder; Dokument-Upload/Download; Unterschriftsbild (PNG/WebP); Fotonachweis am eigenen Auftrag (JPEG, PNG, WebP).  
 **Antworten:** JSON `ok` / `error` / `code` bzw. Datei-Bytes bei Download.
 
 Rate-Limit greift serverseitig bei Auth (IP); App zeigt verständliche Meldung (`rate_limited`).
@@ -85,7 +85,13 @@ Rate-Limit greift serverseitig bei Auth (IP); App zeigt verständliche Meldung (
 | Offline-Vollmodus | Nein (nur Netzfehler-Hinweis) |
 | Tracking/Analytics-SDK | Kein separates Analytics in den Apps |
 
-Android: im Manifest der Mitarbeiter-App steht **`INTERNET`**; keine `ACCESS_FINE_LOCATION` / Kamera-Pflicht für Login. (Datei-Picker für Akte/Unterschrift nur bei Nutzeraktion.)
+Android: im Manifest der Mitarbeiter-App steht **`INTERNET`**; keine `ACCESS_FINE_LOCATION`. Login braucht keine Kamera. Datei-Picker für Akte und Unterschrift nur bei Nutzeraktion.
+
+### Kamera und Fotos (Mitarbeiter-App)
+
+Kamera und Fotomediathek öffnen sich nur, wenn der Mitarbeiter am **eigenen** Auftrag den Fotonachweis aufnimmt oder ein vorhandenes Foto wählt. Ohne diesen Tipp fragt die App weder Kamera noch Mediathek. Das gewählte Foto geht an die vom Nutzer eingetragene CRM-Instanz und hängt am Abnahmedurchgang. Es gibt keinen Standortzugriff und keine Aufnahme im Hintergrund.
+
+iOS zeigt dafür die Hinweise in `apps/mitarbeiter/ios/Runner/Info.plist` (Deutsch und Englisch). Die Kalender-App hat in diesem Stand keinen iOS-Ordner.
 
 ---
 
@@ -106,6 +112,7 @@ Für Play Console / App Store Privacy-Fragen grob:
 - **Account / Login:** Ja (E-Mail oder Kennung)
 - **Identifiers:** App-eigene Session (Bearer), keine Werbe-ID-Nutzung vorgesehen
 - **Location:** Nein
+- **Camera / Photos:** Ja, nur Mitarbeiter-App, nur Fotonachweis am eigenen Auftrag, erst bei Nutzeraktion
 - **Diagnostics/Tracking:** Nein (Phase 1)
 - Daten gehen an die **vom Nutzer konfigurierte CRM-URL** (Instanz-Betreiber = Verantwortlicher der Fachdaten)
 

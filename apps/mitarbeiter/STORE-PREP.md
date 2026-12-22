@@ -13,7 +13,7 @@
 | **Windows** | ✅ ICO aus Branding | `windows/runner/resources/app_icon.ico` |
 | **Web** | ✅ Favicon / PWA-Icons | `web/favicon.png`, `web/icons/` |
 | **Quelle** | ✅ 1024² Branding | `assets/branding/app_icon.png` (+ `app_icon_rgb.png`) |
-| **iOS** | ❌ **Flag:** Ordner `ios/` fehlt — kein Xcode-Projekt, keine `AppIcon.appiconset` | siehe §2 |
+| **iOS** | ✅ Flutter-Projekt `ios/` mit Standard-`AppIcon.appiconset`. Branding-Icons vor dem Store aus `assets/branding/app_icon.png` setzen | siehe §2 |
 
 ### Icons neu erzeugen (lokal)
 
@@ -27,21 +27,24 @@ Produktneutral: kein Kundenlogo als Default-Icon im Kern-Repo.
 
 ---
 
-## 2. iOS-Flag (verbindlich)
+## 2. iOS (verbindlich)
 
 | Punkt | Status |
 |-------|--------|
-| Flutter-Plattform `ios/` im Repo | **fehlt** (Stand MF6b) |
-| App-Store / TestFlight | blockiert bis Plattform angelegt |
-| Bundle-ID-Vorschlag (wenn angelegt) | `de.dgcrm.mitarbeiter` (analog Android MF6a; kein Kundenfirma-Bundle) |
+| Flutter-Plattform `ios/` im Repo | **vorhanden** |
+| Bundle-ID | `de.dgcrm.mitarbeiter` (produktneutral, kein Kundenfirma-Bundle) |
+| Kamera und Fotos | Hinweis in `ios/Runner/Info.plist`, nur für den Fotonachweis am eigenen Auftrag, erst bei Nutzeraktion |
+| App-Store / TestFlight | beim Menschen. Kein Zertifikat und kein Upload in diesem Stand |
+| Gerätetest | Mensch, sobald ein Mac und ein Gerät da sind |
 
-**Ops / lokal (nicht in diesem Ticket):**
+**Ops / lokal (Secrets nur lokal):**
 
 ```bash
 cd apps/mitarbeiter
-flutter create --platforms=ios .
-# danach: AppIcon in ios/Runner/Assets.xcassets setzen (Quelle: assets/branding/app_icon.png)
+# Plattform liegt bereits unter ios/
+# AppIcon in ios/Runner/Assets.xcassets setzen (Quelle: assets/branding/app_icon.png)
 # Signing: Xcode → Team / Distribution Certificate — Secrets nur lokal / CI-Vault
+# Kein Zertifikat, kein Profil und kein Passwort in Git
 ```
 
 ---
