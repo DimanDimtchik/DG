@@ -18456,10 +18456,85 @@ msgctxt "crm.kdv.zuweisung_fehlgeschlagen"
 msgid "Zuweisung fehlgeschlagen."
 msgstr "Assignment failed."
 
+#. crm.kichel.actions
+msgctxt "crm.kichel.actions"
+msgid "Aktionen"
+msgstr "Actions"
+
+#. crm.kichel.agent_hint
+msgctxt "crm.kichel.agent_hint"
+msgid "„Agent öffnen“ führt zu agent.ganz-soft.de. Dort melden Sie sich mit den Agent-Zugangsdaten an (Browser-Login). Passwort nicht im CRM hinterlegt. Optional bleibt ein SSH-Tunnel nur für Spezialfälle (Ops-Doku)."
+msgstr "“Open agent” goes to agent.ganz-soft.de. Sign in there with the agent credentials (browser login). The password is not stored in the CRM. An SSH tunnel remains optional for special cases (ops docs)."
+
+#. crm.kichel.agent_lead
+msgctxt "crm.kichel.agent_lead"
+msgid "Programmier-Agent im Browser — erreichbar über HTTPS, ohne Tunnel auf dem PC."
+msgstr "Programming agent in the browser — reachable over HTTPS, without a tunnel on the PC."
+
+#. crm.kichel.agent_open
+msgctxt "crm.kichel.agent_open"
+msgid "Agent öffnen"
+msgstr "Open agent"
+
+#. crm.kichel.already_in_progress
+msgctxt "crm.kichel.already_in_progress"
+msgid "Bereits in Bearbeitung."
+msgstr "Already being handled."
+
+#. crm.kichel.anlegen
+msgctxt "crm.kichel.anlegen"
+msgid "Anlegen"
+msgstr "Create"
+
+#. crm.kichel.ansehen
+msgctxt "crm.kichel.ansehen"
+msgid "Ansehen"
+msgstr "View"
+
+#. crm.kichel.answer_excerpt
+msgctxt "crm.kichel.answer_excerpt"
+msgid "Antwort (Auszug)"
+msgstr "Answer (excerpt)"
+
+#. crm.kichel.answer_text
+msgctxt "crm.kichel.answer_text"
+msgid "Antworttext"
+msgstr "Answer text"
+
+#. crm.kichel.applied_status_failed
+msgctxt "crm.kichel.applied_status_failed"
+msgid "Übernommen, Status konnte nicht gesetzt werden."
+msgstr "Added, but the status could not be set."
+
+#. crm.kichel.applied_to_kb
+msgctxt "crm.kichel.applied_to_kb"
+msgid "In die Hilfe-Wissensbasis der Instanz übernommen."
+msgstr "Added to this instance’s help knowledge base."
+
+#. crm.kichel.apply_help
+msgctxt "crm.kichel.apply_help"
+msgid "In Hilfe übernehmen"
+msgstr "Add to help"
+
 #. crm.kichel.ask
 msgctxt "crm.kichel.ask"
 msgid "Frage an Kichel"
 msgstr "Question for Kichel"
+
+#. crm.kichel.ask_empty
+msgctxt "crm.kichel.ask_empty"
+msgid "Stell mir eine Frage — zum Beispiel „Wo trage ich die USt-ID ein?“ oder „Pflichtseiten“."
+msgstr "Ask me a question — for example “Where do I enter the VAT ID?” or “Required pages”."
+
+#. crm.kichel.bad
+msgctxt "crm.kichel.bad"
+msgid "Schlecht"
+msgstr "Poor"
+
+#. crm.kichel.bearbeiten
+msgctxt "crm.kichel.bearbeiten"
+msgid "Bearbeiten"
+msgstr "Edit"
 
 #. crm.kichel.chip.discount
 msgctxt "crm.kichel.chip.discount"
@@ -18491,35 +18566,360 @@ msgctxt "crm.kichel.close"
 msgid "Schließen"
 msgstr "Close"
 
+#. crm.kichel.connection_super
+msgctxt "crm.kichel.connection_super"
+msgid "Keine Verbindung zum Server. Bitte prüfen Sie das Netz und versuchen Sie es erneut."
+msgstr "No connection to the server. Please check the network and try again."
+
+#. crm.kichel.connection_widget
+msgctxt "crm.kichel.connection_widget"
+msgid "Verbindungsfehler — bitte erneut versuchen."
+msgstr "Connection error — please try again."
+
 #. crm.kichel.dialog
 msgctxt "crm.kichel.dialog"
 msgid "Kichel Hilfe"
 msgstr "Kichel help"
+
+#. crm.kichel.disclaimer
+msgctxt "crm.kichel.disclaimer"
+msgid "Unterstützung im CRM — keine Rechtsberatung. Bitte Quellen prüfen."
+msgstr "CRM support — not legal advice. Please check the sources."
+
+#. crm.kichel.done
+msgctxt "crm.kichel.done"
+msgid "Erledigt"
+msgstr "Done"
+
+#. crm.kichel.draft_needed
+msgctxt "crm.kichel.draft_needed"
+msgid "Titel und Antworttext sind nötig."
+msgstr "Title and answer text are required."
+
+#. crm.kichel.entry_missing
+msgctxt "crm.kichel.entry_missing"
+msgid "Eintrag nicht gefunden."
+msgstr "Entry not found."
+
+#. crm.kichel.feedback_invalid
+msgctxt "crm.kichel.feedback_invalid"
+msgid "Ungültiges Feedback."
+msgstr "Invalid feedback."
+
+#. crm.kichel.feedback_no
+msgctxt "crm.kichel.feedback_no"
+msgid "Nein, nochmal"
+msgstr "No, try again"
+
+#. crm.kichel.feedback_yes
+msgctxt "crm.kichel.feedback_yes"
+msgid "Ja, passt"
+msgstr "Yes, that helps"
+
+#. crm.kichel.filter
+msgctxt "crm.kichel.filter"
+msgid "Filter:"
+msgstr "Filter:"
+
+#. crm.kichel.filter_all
+msgctxt "crm.kichel.filter_all"
+msgid "Alle"
+msgstr "All"
+
+#. crm.kichel.form_invalid
+msgctxt "crm.kichel.form_invalid"
+msgid "Ungültiges Formular."
+msgstr "Invalid form."
+
+#. crm.kichel.frage
+msgctxt "crm.kichel.frage"
+msgid "Frage"
+msgstr "Question"
+
+#. crm.kichel.frage_prefix
+msgctxt "crm.kichel.frage_prefix"
+msgid "Frage:"
+msgstr "Question:"
 
 #. crm.kichel.hello
 msgctxt "crm.kichel.hello"
 msgid "Hallo! Ich helfe dir, im CRM schnell den richtigen Weg zu finden — stell einfach deine Frage oder wähle ein Stichwort."
 msgstr "Hello! I help you find the right place in the CRM — just ask your question or choose a keyword."
 
+#. crm.kichel.help_in_crm
+msgctxt "crm.kichel.help_in_crm"
+msgid "Hilfe im CRM"
+msgstr "Help in the CRM"
+
+#. crm.kichel.help_log
+msgctxt "crm.kichel.help_log"
+msgid "Hilfe-Protokoll"
+msgstr "Help log"
+
+#. crm.kichel.helpful
+msgctxt "crm.kichel.helpful"
+msgid "War das hilfreich?"
+msgstr "Was that helpful?"
+
+#. crm.kichel.href
+msgctxt "crm.kichel.href"
+msgid "Link im CRM (optional)"
+msgstr "Link in the CRM (optional)"
+
+#. crm.kichel.ja
+msgctxt "crm.kichel.ja"
+msgid "ja"
+msgstr "yes"
+
+#. crm.kichel.keywords
+msgctxt "crm.kichel.keywords"
+msgid "Stichworte (Komma)"
+msgstr "Keywords (comma)"
+
+#. crm.kichel.knowledge_draft
+msgctxt "crm.kichel.knowledge_draft"
+msgid "Knowledge-Entwurf #{id}"
+msgstr "Knowledge draft #{id}"
+
+#. crm.kichel.knowledge_write_failed
+msgctxt "crm.kichel.knowledge_write_failed"
+msgid "Knowledge-Datei konnte nicht geschrieben werden."
+msgstr "The knowledge file could not be written."
+
 #. crm.kichel.lead
 msgctxt "crm.kichel.lead"
 msgid "Schnelle Hilfe im CRM"
 msgstr "Quick help in the CRM"
+
+#. crm.kichel.loading_super
+msgctxt "crm.kichel.loading_super"
+msgid "Antwort wird vorbereitet …"
+msgstr "Preparing the answer …"
+
+#. crm.kichel.loading_widget
+msgctxt "crm.kichel.loading_widget"
+msgid "Einen Moment …"
+msgstr "One moment …"
 
 #. crm.kichel.log
 msgctxt "crm.kichel.log"
 msgid "Protokoll"
 msgstr "Log"
 
+#. crm.kichel.mark_bad
+msgctxt "crm.kichel.mark_bad"
+msgid "Als schlecht markieren"
+msgstr "Mark as poor"
+
+#. crm.kichel.marked_bad
+msgctxt "crm.kichel.marked_bad"
+msgid "Als schlecht markiert."
+msgstr "Marked as poor."
+
+#. crm.kichel.marked_done
+msgctxt "crm.kichel.marked_done"
+msgid "Als erledigt markiert."
+msgstr "Marked as done."
+
+#. crm.kichel.nein
+msgctxt "crm.kichel.nein"
+msgid "nein"
+msgstr "no"
+
+#. crm.kichel.no_answer
+msgctxt "crm.kichel.no_answer"
+msgid "Keine Antwort."
+msgstr "No answer."
+
+#. crm.kichel.no_facts
+msgctxt "crm.kichel.no_facts"
+msgid "Dazu liegen keine gesicherten Fakten vor. Bitte die Frage mit einem klaren Stichwort erneut stellen."
+msgstr "No confirmed facts are available. Please ask again with a clear keyword."
+
+#. crm.kichel.no_permission
+msgctxt "crm.kichel.no_permission"
+msgid "Keine Berechtigung."
+msgstr "No permission."
+
+#. crm.kichel.no_rows
+msgctxt "crm.kichel.no_rows"
+msgid "Keine Einträge für diesen Filter — stellen Sie Kichel im CRM eine Frage oder wählen Sie einen anderen Filter."
+msgstr "No entries for this filter — ask Kichel a question in the CRM or choose another filter."
+
+#. crm.kichel.oeffnen
+msgctxt "crm.kichel.oeffnen"
+msgid "Öffnen"
+msgstr "Open"
+
 #. crm.kichel.open
 msgctxt "crm.kichel.open"
 msgid "Kichel — CRM-Hilfe"
 msgstr "Kichel — CRM help"
 
+#. crm.kichel.open_payment_terms
+msgctxt "crm.kichel.open_payment_terms"
+msgid "Zahlungsbedingungen öffnen"
+msgstr "Open payment terms"
+
 #. crm.kichel.placeholder
 msgctxt "crm.kichel.placeholder"
 msgid "Frage stellen …"
 msgstr "Ask a question …"
+
+#. crm.kichel.programmieren
+msgctxt "crm.kichel.programmieren"
+msgid "Programmieren"
+msgstr "Programming"
+
+#. crm.kichel.protokoll_lead
+msgctxt "crm.kichel.protokoll_lead"
+msgid "Letzte Anfragen an den CRM-Helfer — schlecht markieren und in die Hilfe-Wissensbasis der Instanz übernehmen. Hier sehen Sie die vollständigen Details; Mitarbeitende erhalten in der Hilfe nur Antwort und verständliche Quellen."
+msgstr "Recent questions to the CRM helper — mark poor answers and add them to this instance’s help knowledge base. You see the full details here; staff only receive the answer and understandable sources in the help."
+
+#. crm.kichel.protokoll_title
+msgctxt "crm.kichel.protokoll_title"
+msgid "Kichel-Protokoll"
+msgstr "Kichel log"
+
+#. crm.kichel.quality
+msgctxt "crm.kichel.quality"
+msgid "Qualität"
+msgstr "Quality"
+
+#. crm.kichel.quelle
+msgctxt "crm.kichel.quelle"
+msgid "Quelle"
+msgstr "Source"
+
+#. crm.kichel.quellen
+msgctxt "crm.kichel.quellen"
+msgid "Quellen"
+msgstr "Sources"
+
+#. crm.kichel.queue_action
+msgctxt "crm.kichel.queue_action"
+msgid "In Warteschlange"
+msgstr "Add to queue"
+
+#. crm.kichel.queued
+msgctxt "crm.kichel.queued"
+msgid "Warteschlange"
+msgstr "Queue"
+
+#. crm.kichel.queued_ok
+msgctxt "crm.kichel.queued_ok"
+msgid "In die Knowledge-Warteschlange gelegt."
+msgstr "Placed in the knowledge queue."
+
+#. crm.kichel.rag
+msgctxt "crm.kichel.rag"
+msgid "RAG"
+msgstr "RAG"
+
+#. crm.kichel.request_failed
+msgctxt "crm.kichel.request_failed"
+msgid "Fehler bei der Anfrage."
+msgstr "The request failed."
+
+#. crm.kichel.retry
+msgctxt "crm.kichel.retry"
+msgid "Soll ich es noch einmal versuchen?"
+msgstr "Shall I try again?"
+
+#. crm.kichel.save_failed
+msgctxt "crm.kichel.save_failed"
+msgid "Speichern fehlgeschlagen."
+msgstr "Saving failed."
+
+#. crm.kichel.saved
+msgctxt "crm.kichel.saved"
+msgid "Gespeichert."
+msgstr "Saved."
+
+#. crm.kichel.senden
+msgctxt "crm.kichel.senden"
+msgid "Senden"
+msgstr "Send"
+
+#. crm.kichel.super_hello
+msgctxt "crm.kichel.super_hello"
+msgid "Hallo! Schreiben Sie Ihre Frage unten und senden Sie ab."
+msgstr "Hello! Write your question below and send it."
+
+#. crm.kichel.super_lead
+msgctxt "crm.kichel.super_lead"
+msgid "Längere Hilfe-Sitzungen mit dem CRM-Helfer — dieselbe Hilfe wie im kleinen Kichel-Fenster."
+msgstr "Longer help sessions with the CRM helper — the same help as in the small Kichel window."
+
+#. crm.kichel.super_title
+msgctxt "crm.kichel.super_title"
+msgid "Super-Kichel"
+msgstr "Super-Kichel"
+
+#. crm.kichel.thanks
+msgctxt "crm.kichel.thanks"
+msgid "Danke."
+msgstr "Thank you."
+
+#. crm.kichel.thanks_no_super
+msgctxt "crm.kichel.thanks_no_super"
+msgid "Alles klar — formulieren Sie die Frage gerne noch einmal."
+msgstr "All right — please rephrase the question."
+
+#. crm.kichel.thanks_no_widget
+msgctxt "crm.kichel.thanks_no_widget"
+msgid "Alles klar — formuliere die Frage gerne noch einmal."
+msgstr "All right — please rephrase the question."
+
+#. crm.kichel.thanks_yes
+msgctxt "crm.kichel.thanks_yes"
+msgid "Freut mich! Bei weiteren Fragen einfach melden."
+msgstr "Glad it helped! Ask again whenever you need."
+
+#. crm.kichel.time
+msgctxt "crm.kichel.time"
+msgid "Zeit"
+msgstr "Time"
+
+#. crm.kichel.title
+msgctxt "crm.kichel.title"
+msgid "Titel"
+msgstr "Title"
+
+#. crm.kichel.unanswered
+msgctxt "crm.kichel.unanswered"
+msgid "Die Anfrage konnte nicht beantwortet werden."
+msgstr "The request could not be answered."
+
+#. crm.kichel.unknown_action
+msgctxt "crm.kichel.unknown_action"
+msgid "Unbekannte Aktion."
+msgstr "Unknown action."
+
+#. crm.kichel.unknown_status
+msgctxt "crm.kichel.unknown_status"
+msgid "Unbekannter Status."
+msgstr "Unknown status."
+
+#. crm.kichel.unmarked
+msgctxt "crm.kichel.unmarked"
+msgid "Unmarkiert"
+msgstr "Unmarked"
+
+#. crm.kichel.unreadable
+msgctxt "crm.kichel.unreadable"
+msgid "Die Antwort war unverständlich. Bitte versuchen Sie es erneut."
+msgstr "The answer could not be read. Please try again."
+
+#. crm.kichel.user
+msgctxt "crm.kichel.user"
+msgid "Benutzer"
+msgstr "User"
+
+#. crm.kichel.your_question
+msgctxt "crm.kichel.your_question"
+msgid "Ihre Frage"
+msgstr "Your question"
 
 #. crm.locale.apply
 msgctxt "crm.locale.apply"

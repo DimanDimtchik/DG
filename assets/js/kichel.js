@@ -7,6 +7,12 @@
   }
 
   var CHAT_VERSION = String(cfg.chatVersion || '4');
+  var i18n = cfg.i18n && typeof cfg.i18n === 'object' ? cfg.i18n : {};
+
+  function t(key, fallback) {
+    var value = i18n[key];
+    return typeof value === 'string' && value !== '' ? value : fallback;
+  }
   var STORAGE_MESSAGES = 'dgKichelMessagesV' + CHAT_VERSION;
   var STORAGE_OPEN = 'dgKichelPanelOpen';
   var STORAGE_CLOSE_NEXT = 'dgKichelCloseNext';
@@ -144,9 +150,9 @@
       var rating = feedbackBtn.getAttribute('data-kichel-feedback') === 'yes' ? 'yes' : 'no';
       sendFeedback(rating);
       if (rating === 'yes') {
-        appendMessage('Freut mich! Bei weiteren Fragen einfach melden.', 'bot');
+        appendMessage(t('thanksYes', 'Freut mich! Bei weiteren Fragen einfach melden.'), 'bot');
       } else {
-        appendMessage('Alles klar — formuliere die Frage gerne noch einmal.', 'bot');
+        appendMessage(t('thanksNoWidget', 'Alles klar — formuliere die Frage gerne noch einmal.'), 'bot');
       }
       return;
     }
@@ -192,9 +198,9 @@
     if (!items || !items.length) {
       return;
     }
-    var html = '<h4>Quellen</h4><ul class="dg-kichel-sources">';
+    var html = '<h4>' + escapeHtml(t('sources', 'Quellen')) + '</h4><ul class="dg-kichel-sources">';
     items.forEach(function (item) {
-      var label = escapeHtml(item.label || item.ref || 'Quelle');
+      var label = escapeHtml(item.label || item.ref || t('source', 'Quelle'));
       var ref = item.ref ? escapeHtml(item.ref) : '';
       var href = item.href ? String(item.href) : '';
       html += '<li class="dg-kichel-source">';
@@ -246,10 +252,10 @@
       html += '<strong>' + (page.title || page.slug) + '</strong>';
       html += '<ul class="dg-kichel-links">';
       if (page.view_href) {
-        html += '<li><a href="' + page.view_href + '" target="_blank" rel="noopener">' + (page.view_label || 'Ansehen') + '</a></li>';
+        html += '<li><a href="' + page.view_href + '" target="_blank" rel="noopener">' + (page.view_label || t('view', 'Ansehen')) + '</a></li>';
       }
       if (page.edit_href) {
-        html += '<li><a href="' + page.edit_href + '">' + (page.edit_label || 'Bearbeiten') + '</a></li>';
+        html += '<li><a href="' + page.edit_href + '">' + (page.edit_label || t('edit', 'Bearbeiten')) + '</a></li>';
       }
       html += '</ul></div>';
     });
@@ -262,8 +268,8 @@
     }
     var html = '<p class="dg-kichel-followup__text">' + text + '</p>';
     html += '<div class="dg-kichel-feedback">';
-    html += '<button type="button" data-kichel-feedback="yes">Ja, passt</button>';
-    html += '<button type="button" data-kichel-feedback="no">Nein, nochmal</button>';
+    html += '<button type="button" data-kichel-feedback="yes">' + escapeHtml(t('feedbackYes', 'Ja, passt')) + '</button>';
+    html += '<button type="button" data-kichel-feedback="no">' + escapeHtml(t('feedbackNo', 'Nein, nochmal')) + '</button>';
     html += '</div>';
     appendHtmlSection('dg-kichel-followup', html);
   }
@@ -283,7 +289,7 @@
       submitBtn.disabled = true;
     }
 
-    var loading = appendMessage('Einen Moment …', 'bot');
+    var loading = appendMessage(t('loadingWidget', 'Einen Moment …'), 'bot');
 
     var fd = new FormData();
     fd.append('_csrf', cfg.csrf);
@@ -297,13 +303,13 @@
         loading.remove();
         saveState();
         if (!json.success) {
-          appendMessage(json.message || 'Fehler bei der Anfrage.', 'bot');
-          renderFollowUp('Soll ich es noch einmal versuchen?');
+          appendMessage(json.message || t('requestFailed', 'Fehler bei der Anfrage.'), 'bot');
+          renderFollowUp(t('retry', 'Soll ich es noch einmal versuchen?'));
           return;
         }
         var data = json.data || {};
         lastLogId = data.log_id || null;
-        appendMessage(data.answer || 'Keine Antwort.', 'bot');
+        appendMessage(data.answer || t('noAnswer', 'Keine Antwort.'), 'bot');
         renderSources(data.sources || []);
         renderPageLinks(data.page_links || []);
         renderActionLinks(data.action_links || []);
@@ -312,8 +318,8 @@
       .catch(function () {
         loading.remove();
         saveState();
-        appendMessage('Verbindungsfehler — bitte erneut versuchen.', 'bot');
-        renderFollowUp('Soll ich es noch einmal versuchen?');
+        appendMessage(t('connectionWidget', 'Verbindungsfehler — bitte erneut versuchen.'), 'bot');
+        renderFollowUp(t('retry', 'Soll ich es noch einmal versuchen?'));
       })
       .finally(function () {
         if (submitBtn) {

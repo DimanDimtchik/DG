@@ -13,6 +13,12 @@
   var submitBtn = form.querySelector('button[type="submit"]');
   var busy = false;
   var lastLogId = null;
+  var i18n = cfg.i18n && typeof cfg.i18n === 'object' ? cfg.i18n : {};
+
+  function t(key, fallback) {
+    var value = i18n[key];
+    return typeof value === 'string' && value !== '' ? value : fallback;
+  }
 
   function sendFeedback(rating) {
     if (!lastLogId || !cfg.apiUrl || !cfg.csrf) {
@@ -65,9 +71,9 @@
     if (!items || !items.length) {
       return;
     }
-    var html = '<h4>Quellen</h4><ul class="dg-kichel-sources">';
+    var html = '<h4>' + escapeHtml(t('sources', 'Quellen')) + '</h4><ul class="dg-kichel-sources">';
     items.forEach(function (item) {
-      var label = escapeHtml(item.label || item.ref || 'Quelle');
+      var label = escapeHtml(item.label || item.ref || t('source', 'Quelle'));
       var ref = item.ref ? escapeHtml(item.ref) : '';
       var href = item.href ? String(item.href) : '';
       html += '<li class="dg-kichel-source">';
@@ -123,7 +129,7 @@
           '<li><a href="' +
           escapeHtml(page.view_href) +
           '" target="_blank" rel="noopener">' +
-          escapeHtml(page.view_label || 'Ansehen') +
+          escapeHtml(page.view_label || t('view', 'Ansehen')) +
           '</a></li>';
       }
       if (page.edit_href) {
@@ -131,7 +137,7 @@
           '<li><a href="' +
           escapeHtml(page.edit_href) +
           '">' +
-          escapeHtml(page.edit_label || 'Bearbeiten') +
+          escapeHtml(page.edit_label || t('edit', 'Bearbeiten')) +
           '</a></li>';
       }
       html += '</ul></div>';
@@ -145,14 +151,14 @@
     }
     var html = '<p class="dg-kichel-followup__text">' + escapeHtml(text) + '</p>';
     html += '<div class="dg-kichel-feedback">';
-    html += '<button type="button" data-superkihel-feedback="yes">Ja, passt</button>';
-    html += '<button type="button" data-superkihel-feedback="no">Nein, nochmal</button>';
+    html += '<button type="button" data-superkihel-feedback="yes">' + escapeHtml(t('feedbackYes', 'Ja, passt')) + '</button>';
+    html += '<button type="button" data-superkihel-feedback="no">' + escapeHtml(t('feedbackNo', 'Nein, nochmal')) + '</button>';
     html += '</div>';
     appendHtmlSection('dg-kichel-followup', html);
   }
 
   function showRetryPrompt() {
-    renderFollowUp('Soll ich es noch einmal versuchen?');
+    renderFollowUp(t('retry', 'Soll ich es noch einmal versuchen?'));
   }
 
   messages.addEventListener('click', function (ev) {
@@ -171,9 +177,9 @@
     var rating = feedbackBtn.getAttribute('data-superkihel-feedback') === 'yes' ? 'yes' : 'no';
     sendFeedback(rating);
     if (rating === 'yes') {
-      appendMessage('Freut mich! Bei weiteren Fragen einfach melden.', 'bot');
+      appendMessage(t('thanksYes', 'Freut mich! Bei weiteren Fragen einfach melden.'), 'bot');
     } else {
-      appendMessage('Alles klar — formulieren Sie die Frage gerne noch einmal.', 'bot');
+      appendMessage(t('thanksNoSuper', 'Alles klar — formulieren Sie die Frage gerne noch einmal.'), 'bot');
       input.focus();
     }
   });
@@ -193,7 +199,7 @@
     input.value = '';
     setBusy(true);
 
-    var loading = appendMessage('Antwort wird vorbereitet …', 'bot');
+    var loading = appendMessage(t('loadingSuper', 'Antwort wird vorbereitet …'), 'bot');
 
     var fd = new FormData();
     fd.append('_csrf', cfg.csrf);
@@ -216,13 +222,13 @@
       .then(function (result) {
         loading.remove();
         if (!result.json) {
-          appendMessage('Die Antwort war unverständlich. Bitte versuchen Sie es erneut.', 'bot');
+          appendMessage(t('unreadable', 'Die Antwort war unverständlich. Bitte versuchen Sie es erneut.'), 'bot');
           showRetryPrompt();
           return;
         }
         if (!result.json.success) {
           appendMessage(
-            result.json.message || 'Die Anfrage konnte nicht beantwortet werden.',
+            result.json.message || t('unanswered', 'Die Anfrage konnte nicht beantwortet werden.'),
             'bot'
           );
           showRetryPrompt();
@@ -230,7 +236,7 @@
         }
         var data = result.json.data || {};
         lastLogId = data.log_id || null;
-        appendMessage(data.answer || 'Keine Antwort.', 'bot');
+        appendMessage(data.answer || t('noAnswer', 'Keine Antwort.'), 'bot');
         renderSources(data.sources || []);
         renderPageLinks(data.page_links || []);
         renderActionLinks(data.action_links || []);
@@ -238,7 +244,7 @@
       })
       .catch(function () {
         loading.remove();
-        appendMessage('Keine Verbindung zum Server. Bitte prüfen Sie das Netz und versuchen Sie es erneut.', 'bot');
+        appendMessage(t('connectionSuper', 'Keine Verbindung zum Server. Bitte prüfen Sie das Netz und versuchen Sie es erneut.'), 'bot');
         showRetryPrompt();
       })
       .finally(function () {

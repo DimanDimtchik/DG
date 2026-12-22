@@ -13052,7 +13052,7 @@ switch ($path) {
                     'bad', 'queued', 'done' => KichelQualityService::mark($qualityId, $qualityAction, $user->id, $qualityInput),
                     default => ['ok' => false, 'message' => 'Unbekannte Aktion.'],
                 };
-                Flash::set($qualityResult['ok'] ? 'success' : 'error', $qualityResult['message']);
+                Flash::set($qualityResult['ok'] ? 'success' : 'error', KichelUiText::message((string) $qualityResult['message']));
                 $redir = '/app?page=kichel-protokoll';
                 if ($kichelQualityFilter !== 'all') {
                     $redir .= '&quality=' . rawurlencode($kichelQualityFilter);
@@ -13075,11 +13075,11 @@ switch ($path) {
             $kichelEditId = (int) ($_GET['edit'] ?? 0);
             $kichelEditRow = $kichelEditId > 0 ? KichelProtocolRepository::find($kichelEditId) : null;
             $contentTemplate = 'modules/kichel-protokoll';
-            $title = 'Kichel-Protokoll';
+            $title = KichelUiText::shown('Kichel-Protokoll');
             $currentPage = 'kichel-protokoll';
         } elseif ($page === 'superkihel' && RoleResolver::isStaff($user)) {
             $contentTemplate = 'modules/superkihel';
-            $title = 'Super-Kichel';
+            $title = KichelUiText::shown('Super-Kichel');
             $currentPage = 'superkihel';
         } elseif ($page === 'support-freigabe' && MenuRegistry::canAccess($user, 'support-freigabe')) {
             $supportGrant = SupportAccessService::activeGrant();
