@@ -5,7 +5,7 @@
 > Auftrag: [`AUFTRAGSBEARBEITUNG-REST-PLAN.md`](AUFTRAGSBEARBEITUNG-REST-PLAN.md) · Mobile: [`MOBILE-APPS-PLAN.md`](MOBILE-APPS-PLAN.md) · bisherige App: [`MOBILE-MA-FLUTTER-REST-PLAN.md`](MOBILE-MA-FLUTTER-REST-PLAN.md) · CRM-Sprache: [`MEHRSPRACHIGKEIT-REST-PLAN.md`](MEHRSPRACHIGKEIT-REST-PLAN.md).  
 > **Nicht** diese Serie: CRM-Oberfläche neu übersetzen · Dokumentsprache · DATEV/ELSTER · stilles Buchen · Lagerabgang · AfA · GPS · Store-Upload · Kundenlogin in der Mitarbeiter-App · zweites Auftragsprodukt.
 
-Stand: **2026-12-22** — **MAA0 ✅** Plan · **MAA1a ✅** Schema · **MAA1b ✅** Zuweisung in der CRM-Akte · **MAA1c ✅** Staff-API Liste der eigenen Aufträge · **MAA2a ✅** Staff-API Akte ohne Beträge · **MAA2b ✅** App Liste und Akte. Nächste Mini-ID: **MAA3a**. Letzte Migration auf diesem Stand: `194_order_job_assignees.sql`. Die bauende Mini-ID nimmt die dann nächste freie Nummer.
+Stand: **2026-12-22** — **MAA0 ✅** Plan · **MAA1a ✅** Schema · **MAA1b ✅** Zuweisung in der CRM-Akte · **MAA1c ✅** Staff-API Liste der eigenen Aufträge · **MAA2a ✅** Staff-API Akte ohne Beträge · **MAA2b ✅** App Liste und Akte · **MAA3a ✅** Staff-API Bemerkung. Nächste Mini-ID: **MAA3b**. Letzte Migration auf diesem Stand: `195_order_job_event_contact.sql`. Die bauende Mini-ID nimmt die dann nächste freie Nummer.
 
 ---
 
@@ -123,7 +123,7 @@ MAA4 darf parallel zu den Auftragswellen laufen, weil der Stamm das Team-Inventa
 | MAA1c | [x] 2026-12-22 Staff-API Liste der eigenen Aufträge | 🟡 | `bin/mitarbeiter-app-maa1c-selftest.php` |
 | MAA2a | [x] 2026-12-22 Staff-API Akte ohne Beträge | 🟡 | `bin/mitarbeiter-app-maa2a-selftest.php` |
 | MAA2b | [x] 2026-12-22 App Liste und Akte | 🟡 | `bin/mitarbeiter-app-maa2b-selftest.php` |
-| MAA3a | [ ] Staff-API Bemerkung | 🟡 | `bin/mitarbeiter-app-maa3a-selftest.php` |
+| MAA3a | [x] 2026-12-22 Staff-API Bemerkung | 🟡 | `bin/mitarbeiter-app-maa3a-selftest.php` |
 | MAA3b | [ ] Staff-API Abnahme und Foto | 🔴 | `bin/mitarbeiter-app-maa3b-selftest.php` |
 | MAA3c | [ ] Staff-API Standwechsel ohne Abschluss und ohne Abbruch | 🔴 | `bin/mitarbeiter-app-maa3c-selftest.php` |
 | MAA3d | [ ] App Abnahme, Foto, Bemerkung, Stand | 🔴 | `bin/mitarbeiter-app-maa3d-selftest.php` |
@@ -162,7 +162,7 @@ Eine offene Zuweisung je Kopf und Kontakt. Erneutes Zuweisen nach dem Lösen ist
 
 **Bemerkung** — MAA3a
 
-Ereignis am bestehenden `dg_order_job_events`, Art `note`. Text in `note`. Der Kontakt steht in der Ereignisnotiz oder in einem eigenen Feld, das MAA3a anlegt, falls `created_by` nur CRM-Benutzer tragen kann. Kein `updated_at`. Kein DELETE aus der App.
+Ereignis am bestehenden `dg_order_job_events`, Art `note`. Text in `note`. `created_by` bleibt der CRM-Benutzer. Der Kontakt steht in `created_by_contact_id` (`195_order_job_event_contact.sql`). Kein `updated_at`. Kein DELETE aus der App.
 
 **`dg_team_asset_holders`** — MAA4a
 
@@ -265,6 +265,7 @@ Chat-Prompt:
 - Ändern: `MobileStaffApi`, `OrderJobService` oder der Dienst, der die Historie schreibt, CRM-Akte zeigt die Bemerkung, Selftest.
 - `POST` nur am eigenen offenen Kopf. Leerer Text wird abgelehnt.
 - Selftest: Bemerkung steht in der Historie; fremder Kopf wird abgelehnt; zweiter Text lässt den ersten stehen.
+- Erledigt. `POST /api/mobile/staff/jobs/{id}/notes`. Kontakt in `created_by_contact_id`. CRM-Historie zeigt Text, Person und Zeitpunkt.
 
 ### MAA3b — Abnahme und Foto
 

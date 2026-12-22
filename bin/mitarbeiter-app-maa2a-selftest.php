@@ -86,7 +86,7 @@ assertMaa2a(!str_contains($api, 'fileForJob'), 'Akte nutzt nicht den schreibende
 assertMaa2a(!str_contains($api, 'location_hint'), 'noch kein Fundhinweis');
 assertMaa2a(!str_contains($api, 'Fundort'), 'Akte nennt noch keinen Fundort');
 assertMaa2a(!preg_match('/ganz-om|iqstrom|kontur-cosmetics|ganz-soft/i', $api), 'Staff-API ohne Tenant-Hardcode');
-assertMaa2a(!preg_match('/\$head === \'jobs\'[\s\S]{0,400}POST/', $api), 'Auftragsbereich schreibt in diesem Schritt nicht');
+assertMaa2a(str_contains($api, 'function jobFilePayload('), 'Lesen der Akte bleibt ein eigener Aufruf');
 
 $fileStart = strpos($api, 'function jobFilePayload(');
 $fileSlice = $fileStart === false ? '' : substr($api, $fileStart);

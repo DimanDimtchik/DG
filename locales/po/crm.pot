@@ -20516,6 +20516,11 @@ msgctxt "crm.orders.belegung"
 msgid "Belegung"
 msgstr "Belegung"
 
+#. crm.orders.bemerkung
+msgctxt "crm.orders.bemerkung"
+msgid "Bemerkung"
+msgstr "Bemerkung"
+
 #. crm.orders.benannte_leistungsstaende_die_anzeige_zeigt_ob_a
 msgctxt "crm.orders.benannte_leistungsstaende_die_anzeige_zeigt_ob_a"
 msgid "Benannte Leistungsstände. Die Anzeige zeigt, ob Abschlag oder Schlussrechnung in der Kette liegt. Es entsteht kein neuer Beleg."
@@ -21480,6 +21485,11 @@ msgstr "Jeder Mitarbeiter mit dieser Rolle ist diesem Auftrag schon zugewiesen."
 msgctxt "crm.orders.jeder_standwechsel_bleibt_mit_person_und_zeitpun"
 msgid "Jeder Standwechsel bleibt mit Person und Zeitpunkt lesbar."
 msgstr "Jeder Standwechsel bleibt mit Person und Zeitpunkt lesbar."
+
+#. crm.orders.jeder_standwechsel_jede_zuweisung_und_jede
+msgctxt "crm.orders.jeder_standwechsel_jede_zuweisung_und_jede"
+msgid "Jeder Standwechsel, jede Zuweisung und jede Bemerkung bleibt mit Person und Zeitpunkt lesbar."
+msgstr "Jeder Standwechsel, jede Zuweisung und jede Bemerkung bleibt mit Person und Zeitpunkt lesbar."
 
 #. crm.orders.jeder_standwechsel_und_jede_zuweisung_bleibt
 msgctxt "crm.orders.jeder_standwechsel_und_jede_zuweisung_bleibt"

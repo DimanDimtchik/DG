@@ -26,7 +26,7 @@ $testPath = $root . '/apps/mitarbeiter/test/jobs_tab_test.dart';
 assertMaa2b(is_file($jobsPath), 'Liste und Akte liegen in der Mitarbeiter-App');
 assertMaa2b(is_file($testPath), 'Flutter-Test für Liste und Akte ist vorhanden');
 assertMaa2b(preg_match('/\|\s*MAA2b\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt MAA2b ab');
-assertMaa2b(str_contains($plan, 'Nächste Mini-ID: **MAA3a**'), 'Plan nennt MAA3a als nächsten Schritt');
+assertMaa2b(preg_match('/\|\s*MAA3a\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt die Bemerkung der Staff-API ab');
 
 assertMaa2b(str_contains($shell, "import 'jobs_tab.dart'"), 'Shell bindet den Auftragsbereich ein');
 assertMaa2b(str_contains($shell, 'JobsTab('), 'Shell zeigt die Auftragsliste');

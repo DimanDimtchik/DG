@@ -311,6 +311,35 @@ final class MobileStaffApi
             MobileApi::ok($file);
         }
 
+        // MAA3a — Bemerkung nur am eigenen offenen Kopf. Nur anhängen.
+        if (
+            $head === 'jobs'
+            && $sub !== ''
+            && $jobPath === 'notes'
+            && ctype_digit($sub)
+            && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST'
+        ) {
+            try {
+                $body = MobileApi::jsonBody();
+                $text = (string) ($body['text'] ?? $body['note'] ?? '');
+                $saved = OrderJobService::appendStaffNote((int) $sub, $contactId, $text);
+                if ($saved === null) {
+                    MobileApi::fail(404, 'Auftrag nicht gefunden.', 'not_found');
+                }
+                MobileApi::ok([
+                    'note' => [
+                        'id' => (int) ($saved['id'] ?? 0),
+                        'text' => (string) ($saved['note'] ?? ''),
+                        'created_at' => (string) ($saved['created_at'] ?? ''),
+                        'actor' => (string) ($saved['actor'] ?? ''),
+                    ],
+                    'notes' => self::jobNotes((int) $sub),
+                ]);
+            } catch (InvalidArgumentException $e) {
+                MobileApi::fail(400, $e->getMessage(), 'bad_request');
+            }
+        }
+
         MobileApi::fail(404, 'Unbekannter Mitarbeiter-Endpunkt.', 'not_found');
     }
 
@@ -993,15 +1022,11 @@ final class MobileStaffApi
             if ((string) ($event['kind'] ?? '') !== 'note') {
                 continue;
             }
-            $actor = trim((string) ($event['actor_display_name'] ?? ''));
-            if ($actor === '') {
-                $actor = trim((string) ($event['actor_username'] ?? ''));
-            }
             $out[] = [
                 'id' => (int) ($event['id'] ?? 0),
                 'text' => (string) ($event['note'] ?? ''),
                 'created_at' => (string) ($event['created_at'] ?? ''),
-                'actor' => $actor,
+                'actor' => OrderJobService::historyActor($event),
             ];
         }
 

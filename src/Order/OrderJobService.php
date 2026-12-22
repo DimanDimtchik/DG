@@ -1037,14 +1037,11 @@ final class OrderJobService
                 $fromLabel = self::stepEventLabel($from);
                 $toLabel = self::stepEventLabel($to);
             }
-            $actor = trim((string) ($event['actor_display_name'] ?? ''));
-            if ($actor === '') {
-                $actor = trim((string) ($event['actor_username'] ?? ''));
-            }
+            $actor = self::historyActor($event);
             $rows[] = [
                 'id' => (int) ($event['id'] ?? 0),
                 'kind' => $kind,
-                'kind_label' => $kind === 'status' ? 'Stand' : ($kind === 'schedule' ? 'Zeitplan' : ($kind === 'step' ? 'Schritt' : 'Änderung')),
+                'kind_label' => $kind === 'status' ? 'Stand' : ($kind === 'schedule' ? 'Zeitplan' : ($kind === 'step' ? 'Schritt' : ($kind === 'note' ? 'Bemerkung' : 'Änderung'))),
                 'from_value' => $from,
                 'to_value' => $to,
                 'from_label' => $fromLabel,
@@ -1057,6 +1054,117 @@ final class OrderJobService
         }
 
         return $rows;
+    }
+
+    /**
+     * Bemerkung des zugewiesenen Kontakts. Nur anhängen. Kein Löschen, kein Belegstatus.
+     * Fremder, gelöster oder ausgeschalteter Kopf: null. Leerer Text wird abgelehnt.
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function appendStaffNote(int $jobId, int $contactId, string $text): ?array
+    {
+        if ($jobId < 1 || $contactId < 1) {
+            return null;
+        }
+        if (!OrderFulfillmentSettings::isEnabled()) {
+            return null;
+        }
+
+        OrderJobRepository::ensureReady();
+        if (!self::hasOpenStaffAssignment($jobId, $contactId)) {
+            return null;
+        }
+
+        $job = OrderJobRepository::findById($jobId);
+        if ($job === null) {
+            return null;
+        }
+
+        $role = self::statusRole((string) ($job['fulfillment_status'] ?? ''));
+        if ($role === OrderFulfillmentSettings::ROLE_CLOSE || $role === OrderFulfillmentSettings::ROLE_CANCEL) {
+            throw new InvalidArgumentException('An diesem Auftrag kann keine Bemerkung mehr geschrieben werden.');
+        }
+
+        $text = trim($text);
+        if ($text === '') {
+            throw new InvalidArgumentException('Bitte eine Bemerkung eingeben.');
+        }
+        if (mb_strlen($text) > 1000) {
+            throw new InvalidArgumentException('Die Bemerkung ist zu lang.');
+        }
+        if (!OrderJobRepository::eventsReady() || !OrderJobRepository::eventContactColumnReady()) {
+            throw new RuntimeException('Historie ist noch nicht angelegt.');
+        }
+
+        $eventId = OrderJobRepository::insertEvent([
+            'job_id' => $jobId,
+            'kind' => 'note',
+            'from_value' => '',
+            'to_value' => '',
+            'note' => $text,
+            'created_by' => 0,
+            'created_by_contact_id' => $contactId,
+        ]);
+
+        foreach (self::historyForJob($jobId) as $row) {
+            if ((int) ($row['id'] ?? 0) === $eventId) {
+                return $row;
+            }
+        }
+
+        throw new RuntimeException('Bemerkung nach dem Speichern nicht lesbar.');
+    }
+
+    /**
+     * Person der Historie: zuerst der Mitarbeiter-Kontakt, sonst der CRM-Benutzer.
+     *
+     * @param array<string, mixed> $event
+     */
+    public static function historyActor(array $event): string
+    {
+        $contact = trim((string) ($event['contact_display_name'] ?? ''));
+        if ($contact === '') {
+            $contact = trim((string) ($event['contact_company_name'] ?? ''));
+        }
+        if ($contact === '') {
+            $contact = trim(
+                trim((string) ($event['contact_first_name'] ?? ''))
+                . ' '
+                . trim((string) ($event['contact_last_name'] ?? ''))
+            );
+        }
+        if ($contact !== '') {
+            return $contact;
+        }
+
+        $actor = trim((string) ($event['actor_display_name'] ?? ''));
+        if ($actor === '') {
+            $actor = trim((string) ($event['actor_username'] ?? ''));
+        }
+
+        return $actor;
+    }
+
+    private static function hasOpenStaffAssignment(int $jobId, int $contactId): bool
+    {
+        try {
+            $stmt = Database::pdo()->prepare(
+                'SELECT id FROM dg_order_job_assignees
+                 WHERE job_id = :job
+                   AND contact_id = :contact
+                   AND released_at IS NULL
+                 LIMIT 1'
+            );
+            $stmt->execute([
+                'job' => $jobId,
+                'contact' => $contactId,
+            ]);
+
+            return (int) $stmt->fetchColumn() > 0;
+        } catch (Throwable) {
+            return false;
+        }
     }
 
     /**
