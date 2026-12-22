@@ -23,7 +23,7 @@ final class VoucherDocumentPrintService
             'voucher-document',
             $context,
             (string) $context['pageTitle'],
-            ['document_styles' => true]
+            ['document_styles' => true, 'html_lang' => (string) ($context['documentLocale'] ?? 'de')]
         );
     }
 
@@ -44,7 +44,7 @@ final class VoucherDocumentPrintService
             'voucher-document',
             $context,
             (string) $context['pageTitle'],
-            ['document_styles' => true, 'hide_print_button' => true]
+            ['document_styles' => true, 'hide_print_button' => true, 'html_lang' => (string) ($context['documentLocale'] ?? 'de')]
         );
     }
 
@@ -66,11 +66,9 @@ final class VoucherDocumentPrintService
 
     public static function defaultEmailSubject(array $voucher): string
     {
+        $locale = DocumentLocale::ofVoucher($voucher);
         $kind = (string) ($voucher['document_kind'] ?? '');
-        $label = VoucherDocumentKind::label($kind);
-        if ($label === '') {
-            $label = 'Beleg';
-        }
+        $label = DocumentLocale::kindLabel($locale, $kind, (string) ($voucher['voucher_type'] ?? ''));
         $number = trim((string) ($voucher['invoice_number'] ?? ''));
         $company = CompanySettings::displayName();
         $prefix = $company !== '' ? $company . ' — ' : '';
@@ -80,27 +78,41 @@ final class VoucherDocumentPrintService
 
     public static function defaultEmailIntro(array $voucher): string
     {
+        $locale = DocumentLocale::ofVoucher($voucher);
         $kind = (string) ($voucher['document_kind'] ?? '');
-        $label = VoucherDocumentKind::label($kind);
-        if ($label === '') {
-            $label = 'Ihr Beleg';
+        $label = DocumentLocale::kindLabel($locale, $kind, (string) ($voucher['voucher_type'] ?? ''));
+        if (VoucherDocumentKind::sanitize($kind) === '' && VoucherRepository::normalizeVoucherType((string) ($voucher['voucher_type'] ?? '')) !== 'credit') {
+            $label = DocumentLocale::text($locale, 'crm.documents.kind.your_document', 'Ihr Beleg');
         }
 
-        $base = 'Guten Tag,' . "\n\n"
-            . 'anbei erhalten Sie ' . $label
-            . (trim((string) ($voucher['invoice_number'] ?? '')) !== ''
-                ? ' (Nr. ' . trim((string) $voucher['invoice_number']) . ')'
-                : '')
-            . '.' . "\n\n";
+        $number = trim((string) ($voucher['invoice_number'] ?? ''));
+        $numberPart = $number !== ''
+            ? DocumentLocale::tf($locale, 'crm.documents.mail_number', ['number' => $number], ' (Nr. ' . $number . ')')
+            : '';
+        $base = DocumentLocale::text($locale, 'crm.documents.mail_hello', 'Guten Tag,') . "\n\n"
+            . DocumentLocale::tf(
+                $locale,
+                'crm.documents.mail_enclosed',
+                ['label' => $label, 'number' => $numberPart],
+                'anbei erhalten Sie ' . $label . $numberPart . '.'
+            ) . "\n\n";
 
         if (VoucherDocumentKind::sanitize($kind) === VoucherDocumentKind::OFFER) {
-            $base .= 'Wenn Sie das Angebot annehmen möchten, antworten Sie bitte einfach auf diese E-Mail '
-                . '(Antwort bewirkt die Auftragsbestätigung).' . "\n\n";
+            $base .= DocumentLocale::text(
+                $locale,
+                'crm.documents.mail_offer_accept',
+                'Wenn Sie das Angebot annehmen möchten, antworten Sie bitte einfach auf diese E-Mail '
+                . '(Antwort bewirkt die Auftragsbestätigung).'
+            ) . "\n\n";
         }
 
         return $base
-            . 'Bei Rückfragen stehen wir Ihnen gerne zur Verfügung.' . "\n\n"
-            . 'Mit freundlichen Grüßen';
+            . DocumentLocale::text(
+                $locale,
+                'crm.documents.mail_questions',
+                'Bei Rückfragen stehen wir Ihnen gerne zur Verfügung.'
+            ) . "\n\n"
+            . DocumentLocale::text($locale, 'crm.documents.mail_regards', 'Mit freundlichen Grüßen');
     }
 
     /**
@@ -112,11 +124,10 @@ final class VoucherDocumentPrintService
     {
         $voucherId = (int) ($voucher['id'] ?? 0);
         $kind = (string) ($voucher['document_kind'] ?? '');
-        $kindLabel = VoucherDocumentKind::label($kind);
+        $documentLocale = DocumentLocale::ofVoucher($voucher);
+        $kindLabel = DocumentLocale::kindLabel($documentLocale, $kind, (string) ($voucher['voucher_type'] ?? ''));
         if ($kindLabel === '') {
-            // Einnahmen-Kette hat document_kind; Kundengutschrift o. Ä. nur voucher_type.
-            $typeLabel = VoucherRepository::typeLabel((string) ($voucher['voucher_type'] ?? ''));
-            $kindLabel = $typeLabel !== '' ? $typeLabel : 'Beleg';
+            $kindLabel = DocumentLocale::text($documentLocale, 'crm.documents.kind.document', 'Beleg');
         }
 
         $number = trim((string) ($voucher['invoice_number'] ?? ''));
@@ -149,7 +160,7 @@ final class VoucherDocumentPrintService
         }
         // Mehrzweck-Gutschein-Verkauf als Positionen mit Gültigkeit/Steuer-/Barhinweis
         if ($voucherId > 0 && class_exists('GiftVoucherService') && MenuRegistry::isGutscheinEnabled()) {
-            $giftSaleItems = GiftVoucherService::printSaleItemsForVoucher($voucherId);
+            $giftSaleItems = GiftVoucherService::printSaleItemsForVoucher($voucherId, $documentLocale);
             if ($giftSaleItems !== []) {
                 $items = array_merge($items, $giftSaleItems);
             }
@@ -167,10 +178,10 @@ final class VoucherDocumentPrintService
         $footerText = trim((string) ($voucher['document_footer_text'] ?? ''));
         if (VoucherDocumentKind::usesPositionTexts($kind, (string) ($voucher['voucher_type'] ?? 'income'))) {
             if ($introText === '') {
-                $introText = DocumentPresentationSettings::defaultIntro($kind);
+                $introText = self::localizeFactoryIntro(DocumentPresentationSettings::defaultIntro($kind), $kind, $documentLocale);
             }
             if ($footerText === '') {
-                $footerText = DocumentPresentationSettings::defaultFooter($kind);
+                $footerText = self::localizeFactoryFooter(DocumentPresentationSettings::defaultFooter($kind), $kind, $documentLocale);
             }
         }
         $footerText = self::applyDocumentPlaceholders($footerText, $validUntil);
@@ -186,8 +197,11 @@ final class VoucherDocumentPrintService
 
         $kleinunternehmerHint = '';
         if ($books && $customerFacing) {
-            $kleinunternehmerHint = CompanyExtendedSettings::kleinunternehmerHintForDate(
-                (string) ($voucher['voucher_date'] ?? '')
+            $kleinunternehmerHint = DocumentLocale::factoryText(
+                $documentLocale,
+                CompanyExtendedSettings::kleinunternehmerHintForDate((string) ($voucher['voucher_date'] ?? '')),
+                'Gemäß § 19 Abs. 1 UStG wird keine Umsatzsteuer berechnet und ausgewiesen (Kleinunternehmerregelung).',
+                'crm.documents.clause.small_business_19.text'
             );
         }
         $photovoltaikHint = '';
@@ -197,7 +211,12 @@ final class VoucherDocumentPrintService
             && $kleinunternehmerHint === ''
             && self::hasPhotovoltaikZeroTaxLine($items, $voucher)
         ) {
-            $photovoltaikHint = CompanyExtendedSettings::photovoltaikHint();
+            $photovoltaikHint = DocumentLocale::factoryText(
+                $documentLocale,
+                CompanyExtendedSettings::photovoltaikHint(),
+                'Umsatzsteuersatz 0 % nach § 12 Abs. 3 UStG für die Lieferung und Installation der Photovoltaikanlage.',
+                'crm.documents.clause.photovoltaic_12_3.text'
+            );
         }
 
         $depositBlock = null;
@@ -210,11 +229,12 @@ final class VoucherDocumentPrintService
                 VoucherDocumentKind::ORDER_CONFIRMATION,
             ], true)
         ) {
-            $depositBlock = self::formatDepositBlock($depositCfg, $voucher);
+            $depositBlock = self::formatDepositBlock($depositCfg, $voucher, $documentLocale);
         }
 
         return [
             'voucher' => $voucher,
+            'documentLocale' => $documentLocale,
             'kind' => $kind,
             'kindLabel' => $kindLabel,
             'items' => $items,
@@ -225,22 +245,25 @@ final class VoucherDocumentPrintService
             'showChain' => $showChain,
             'customerFacing' => $customerFacing,
             'pageTitle' => $pageTitle,
-            'companyBlock' => self::companyBlock(),
-            'customerBlock' => self::customerBlock($voucher, $contact),
+            'companyBlock' => self::companyBlock($documentLocale),
+            'customerBlock' => self::customerBlock($voucher, $contact, $documentLocale),
             'legalNotice' => $legalNotice,
             'footerNotice' => $footerNotice,
             'primaryBank' => self::primaryBankAccount(),
             'documentStatusLabel' => $customerFacing
                 ? ''
                 : VoucherDocumentStatus::label((string) ($voucher['document_status'] ?? '')),
-            'legalClauseBlocks' => VoucherDocumentLegalClause::blocksForKeys(
-                VoucherDocumentLegalClause::sanitizeSelection($voucher['document_legal_clauses'] ?? [])
+            'legalClauseBlocks' => self::localizeLegalClauses(
+                VoucherDocumentLegalClause::blocksForKeys(
+                    VoucherDocumentLegalClause::sanitizeSelection($voucher['document_legal_clauses'] ?? [])
+                ),
+                $documentLocale
             ),
-            'paymentTermsText' => self::paymentTermsText($voucher),
+            'paymentTermsText' => self::paymentTermsText($voucher, $documentLocale),
             'logoUrl' => AppearanceSettings::logoUrl(),
             'logoAlt' => AppearanceSettings::logoAlt(),
             'logoShapeClass' => AppearanceSettings::logoShapeClass(),
-            'mandatoryLines' => self::mandatoryLines(),
+            'mandatoryLines' => self::mandatoryLines($documentLocale),
             'totalsBreakdown' => self::totalsBreakdown($items, $voucher),
             'giftRedemptions' => GiftVoucherRepository::redemptionsForVoucher((int) ($voucher['id'] ?? 0)),
             'introTextResolved' => $introText,
@@ -250,7 +273,7 @@ final class VoucherDocumentPrintService
             'kleinunternehmerHint' => $kleinunternehmerHint,
             'photovoltaikHint' => $photovoltaikHint,
             'depositBlock' => $depositBlock,
-            'provenanceBlock' => self::provenanceBlock($voucher, $kind, $customerFacing),
+            'provenanceBlock' => self::provenanceBlock($voucher, $kind, $customerFacing, $documentLocale),
             'signatureBlock' => self::signatureBlock($voucher, $kind, $customerFacing),
             'tseBlock' => self::tseBlock($voucherId),
         ];
@@ -335,8 +358,9 @@ final class VoucherDocumentPrintService
      * @param array<string, mixed> $voucher
      * @return array{lines: list<string>, link_url: string, link_label: string}|null
      */
-    public static function provenanceBlock(array $voucher, string $kind, bool $customerFacing): ?array
+    public static function provenanceBlock(array $voucher, string $kind, bool $customerFacing, string $locale = 'de'): ?array
     {
+        $locale = DocumentLocale::normalize($locale) ?? DocumentLocale::DEFAULT;
         $kind = VoucherDocumentKind::sanitize($kind);
         $lines = [];
         $linkUrl = '';
@@ -362,16 +386,21 @@ final class VoucherDocumentPrintService
         if ($acceptance !== null) {
             $when = (string) ($acceptance['at_label'] ?? '');
             $how = (string) ($acceptance['channel_label'] ?? 'E-Mail');
+            if ($how === 'E-Mail') {
+                $how = DocumentLocale::text($locale, 'crm.documents.provenance.mail', 'E-Mail');
+            } elseif ($how === 'manuelle Erfassung') {
+                $how = DocumentLocale::text($locale, 'crm.documents.provenance.manual', 'manuelle Erfassung');
+            }
             $who = (string) ($acceptance['by_label'] ?? '');
-            $line = 'Angebot angenommen';
+            $line = DocumentLocale::text($locale, 'crm.documents.provenance.accepted', 'Angebot angenommen');
             if ($when !== '') {
-                $line .= ' am ' . $when;
+                $line .= DocumentLocale::tf($locale, 'crm.documents.provenance.accepted_on', ['when' => $when], ' am ' . $when);
             }
             if ($how !== '') {
-                $line .= ' per ' . $how;
+                $line .= DocumentLocale::tf($locale, 'crm.documents.provenance.accepted_via', ['how' => $how], ' per ' . $how);
             }
             if ($who !== '') {
-                $line .= ' von ' . $who;
+                $line .= DocumentLocale::tf($locale, 'crm.documents.provenance.accepted_by', ['who' => $who], ' von ' . $who);
             }
             $lines[] = $line . '.';
             $linkUrl = (string) ($acceptance['link_url'] ?? '');
@@ -382,15 +411,15 @@ final class VoucherDocumentPrintService
             VoucherDocumentKind::OFFER,
         ], true)) {
             $line = match ($kind) {
-                VoucherDocumentKind::ORDER_CONFIRMATION => 'Auftragsbestätigung manuell erstellt',
-                VoucherDocumentKind::WORK_ORDER => 'Auftrag erstellt',
-                default => 'Angebot erstellt',
+                VoucherDocumentKind::ORDER_CONFIRMATION => DocumentLocale::text($locale, 'crm.documents.provenance.confirmation_created', 'Auftragsbestätigung manuell erstellt'),
+                VoucherDocumentKind::WORK_ORDER => DocumentLocale::text($locale, 'crm.documents.provenance.order_created', 'Auftrag erstellt'),
+                default => DocumentLocale::text($locale, 'crm.documents.provenance.offer_created', 'Angebot erstellt'),
             };
             if ($createdAtLabel !== '') {
-                $line .= ' am ' . $createdAtLabel;
+                $line .= DocumentLocale::tf($locale, 'crm.documents.provenance.created_on', ['when' => $createdAtLabel], ' am ' . $createdAtLabel);
             }
             if ($createdByName !== '') {
-                $line .= ' von ' . $createdByName;
+                $line .= DocumentLocale::tf($locale, 'crm.documents.provenance.created_by', ['who' => $createdByName], ' von ' . $createdByName);
             }
             $lines[] = $line . '.';
         }
@@ -606,8 +635,9 @@ final class VoucherDocumentPrintService
      * @param array<string, mixed> $voucher
      * @return array{label: string, amount_label: string, text: string}|null
      */
-    public static function formatDepositBlock(array $cfg, array $voucher): ?array
+    public static function formatDepositBlock(array $cfg, array $voucher, string $locale = 'de'): ?array
     {
+        $locale = DocumentLocale::normalize($locale) ?? DocumentLocale::DEFAULT;
         $computed = DocumentPresentationSettings::depositAmountForVoucher($voucher);
         if ($computed === null) {
             return null;
@@ -615,7 +645,7 @@ final class VoucherDocumentPrintService
 
         $mode = (string) ($computed['mode'] ?? DocumentPresentationSettings::DEPOSIT_NONE);
         $amount = (float) ($computed['amount'] ?? 0);
-        $hint = (string) ($computed['hint'] ?? '');
+        $hint = self::localizeDepositHint((string) ($computed['hint'] ?? ''), $locale);
         $amountLabel = '';
 
         if ($mode === DocumentPresentationSettings::DEPOSIT_PERCENT) {
@@ -626,24 +656,39 @@ final class VoucherDocumentPrintService
             $amountLabel = number_format($amount, 2, ',', '.') . ' €';
         } elseif ($mode === DocumentPresentationSettings::DEPOSIT_MATERIAL) {
             $amountLabel = $amount > 0
-                ? number_format($amount, 2, ',', '.') . ' € (Material / EK)'
-                : ($hint !== '' ? $hint : 'Materialkosten nicht berechenbar');
-            if ($amount > 0 && $hint !== '' && str_contains($hint, 'ohne Einkaufspreis')) {
-                $amountLabel .= ' — Hinweis: ' . $hint;
+                ? DocumentLocale::tf(
+                    $locale,
+                    'crm.documents.deposit_material_amount',
+                    ['amount' => number_format($amount, 2, ',', '.')],
+                    number_format($amount, 2, ',', '.') . ' € (Material / EK)'
+                )
+                : ($hint !== '' ? $hint : DocumentLocale::text($locale, 'crm.documents.deposit_material_unknown', 'Materialkosten nicht berechenbar'));
+            if ($amount > 0 && $hint !== '' && (str_contains($hint, 'ohne Einkaufspreis') || str_contains($hint, 'without purchase price'))) {
+                $amountLabel .= ' — ' . DocumentLocale::tf($locale, 'crm.documents.deposit_hint', ['hint' => $hint], 'Hinweis: ' . $hint);
             }
         }
 
+        $label = (string) ($computed['label'] ?? 'Anzahlung');
+        $label = DocumentLocale::factoryText($locale, $label, 'Anzahlung / Abschlag', 'crm.documents.deposit_label');
+        $label = DocumentLocale::factoryText($locale, $label, 'Anzahlung', 'crm.documents.deposit_fallback');
+        $text = DocumentLocale::factoryText(
+            $locale,
+            (string) ($cfg['text'] ?? ''),
+            'Nach Auftragsbestätigung ist eine Anzahlung fällig. Der Restbetrag wird nach Leistungserbringung berechnet.',
+            'crm.documents.deposit_text'
+        );
+
         return [
-            'label' => (string) ($computed['label'] ?? 'Anzahlung'),
+            'label' => $label,
             'amount_label' => $amountLabel,
-            'text' => (string) ($cfg['text'] ?? ''),
+            'text' => $text,
         ];
     }
 
     /**
      * @param array<string, mixed> $voucher
      */
-    public static function paymentTermsText(array $voucher): string
+    public static function paymentTermsText(array $voucher, string $locale = 'de'): string
     {
         $tiers = PaymentTermsService::sanitizeTiers($voucher['payment_term_tiers'] ?? []);
         if ($tiers === []) {
@@ -655,14 +700,15 @@ final class VoucherDocumentPrintService
             $dueDate = PaymentTermsService::dueDateFromTiers($voucherDate, $tiers);
         }
 
-        return PaymentTermsService::composeText($tiers, $voucherDate, $dueDate);
+        return PaymentTermsService::composeText($tiers, $voucherDate, $dueDate, $locale);
     }
 
     /**
      * @return array{name: string, lines: list<string>}
      */
-    public static function companyBlock(): array
+    public static function companyBlock(string $locale = 'de'): array
     {
+        $locale = DocumentLocale::normalize($locale) ?? DocumentLocale::DEFAULT;
         $basic = CompanySettings::config();
         $extended = CompanyExtendedSettings::config();
         $name = trim((string) ($extended['legal_name'] ?? ''));
@@ -684,22 +730,22 @@ final class VoucherDocumentPrintService
             $lines[] = trim($postal . ' ' . $city);
         }
         if (trim((string) ($basic['phone'] ?? '')) !== '') {
-            $lines[] = 'Tel. ' . trim((string) $basic['phone']);
+            $lines[] = DocumentLocale::text($locale, 'crm.documents.tel', 'Tel.') . ' ' . trim((string) $basic['phone']);
         }
         if (trim((string) ($basic['email'] ?? '')) !== '') {
             $lines[] = trim((string) $basic['email']);
         }
         $vat = trim((string) ($extended['tax_numbers']['ust'] ?? $basic['vat_id'] ?? ''));
         if ($vat !== '') {
-            $lines[] = 'USt-IdNr. ' . $vat;
+            $lines[] = DocumentLocale::text($locale, 'crm.documents.vat_id', 'USt-IdNr.') . ' ' . $vat;
         }
         $est = trim((string) ($extended['tax_numbers']['est'] ?? $basic['tax_number'] ?? ''));
         if ($est !== '') {
-            $lines[] = 'Steuernummer ' . $est;
+            $lines[] = DocumentLocale::text($locale, 'crm.documents.tax_number', 'Steuernummer') . ' ' . $est;
         }
         $wId = trim((string) ($extended['tax_numbers']['wirtschafts_id'] ?? ''));
         if ($wId !== '') {
-            $lines[] = 'Wirtschafts-ID ' . $wId;
+            $lines[] = DocumentLocale::text($locale, 'crm.documents.business_id', 'Wirtschafts-ID') . ' ' . $wId;
         }
         $tradeCourt = trim((string) ($extended['trade_register']['court'] ?? ''));
         $tradeNumber = trim((string) ($extended['trade_register']['number'] ?? ''));
@@ -716,31 +762,32 @@ final class VoucherDocumentPrintService
      *
      * @return list<string>
      */
-    public static function mandatoryLines(): array
+    public static function mandatoryLines(string $locale = 'de'): array
     {
+        $locale = DocumentLocale::normalize($locale) ?? DocumentLocale::DEFAULT;
         $extended = CompanyExtendedSettings::config();
         $basic = CompanySettings::config();
         $lines = [];
 
         $owner = self::primaryOwnerName($extended);
         if ($owner !== '') {
-            $lines[] = 'Geschäftsführung / Inhaber: ' . $owner;
+            $lines[] = DocumentLocale::text($locale, 'crm.documents.management', 'Geschäftsführung / Inhaber:') . ' ' . $owner;
         }
 
         $est = trim((string) ($extended['tax_numbers']['est'] ?? $basic['tax_number'] ?? ''));
         if ($est !== '') {
-            $lines[] = 'Steuernummer: ' . $est;
+            $lines[] = DocumentLocale::text($locale, 'crm.documents.tax_number_colon', 'Steuernummer:') . ' ' . $est;
         }
 
         $ust = trim((string) ($extended['tax_numbers']['ust'] ?? $basic['vat_id'] ?? ''));
         if ($ust !== '') {
-            $lines[] = 'USt-IdNr.: ' . $ust;
+            $lines[] = DocumentLocale::text($locale, 'crm.documents.vat_id_colon', 'USt-IdNr.:') . ' ' . $ust;
         }
 
         $court = trim((string) ($extended['trade_register']['court'] ?? ''));
         $number = trim((string) ($extended['trade_register']['number'] ?? ''));
         if ($court !== '' || $number !== '') {
-            $lines[] = 'Handelsregister: ' . trim($court . ' ' . $number);
+            $lines[] = DocumentLocale::text($locale, 'crm.documents.trade_register', 'Handelsregister:') . ' ' . trim($court . ' ' . $number);
         }
 
         return $lines;
@@ -768,8 +815,9 @@ final class VoucherDocumentPrintService
     /**
      * @param array<string, mixed> $voucher
      */
-    public static function customerBlock(array $voucher, ?Contact $contact): array
+    public static function customerBlock(array $voucher, ?Contact $contact, string $locale = 'de'): array
     {
+        $locale = DocumentLocale::normalize($locale) ?? DocumentLocale::DEFAULT;
         $name = trim((string) ($voucher['supplier_name'] ?? ''));
         if ($name === '' && $contact !== null) {
             $name = trim($contact->companyName);
@@ -788,7 +836,7 @@ final class VoucherDocumentPrintService
                 $lines[] = $cityLine;
             }
             if ($contact->vatId !== '') {
-                $lines[] = 'USt-IdNr. ' . $contact->vatId;
+                $lines[] = DocumentLocale::text($locale, 'crm.documents.vat_id', 'USt-IdNr.') . ' ' . $contact->vatId;
             }
         }
 
@@ -884,14 +932,102 @@ final class VoucherDocumentPrintService
 
     public static function attachmentFilename(array $voucher): string
     {
-        $kindLabel = VoucherDocumentKind::label((string) ($voucher['document_kind'] ?? ''));
+        $locale = DocumentLocale::ofVoucher($voucher);
+        $kindLabel = DocumentLocale::kindLabel(
+            $locale,
+            (string) ($voucher['document_kind'] ?? ''),
+            (string) ($voucher['voucher_type'] ?? '')
+        );
         if ($kindLabel === '') {
-            $typeLabel = VoucherRepository::typeLabel((string) ($voucher['voucher_type'] ?? ''));
-            $kindLabel = $typeLabel !== '' ? $typeLabel : 'Beleg';
+            $kindLabel = DocumentLocale::text($locale, 'crm.documents.kind.document', 'Beleg');
         }
         $number = trim((string) ($voucher['invoice_number'] ?? ''));
         $base = $kindLabel . ($number !== '' ? '_' . preg_replace('/[^A-Za-z0-9._-]+/', '_', $number) : '');
 
         return $base . '.pdf';
+    }
+
+    private static function localizeFactoryIntro(string $text, string $kind, string $locale): string
+    {
+        $kind = VoucherDocumentKind::sanitize($kind);
+        $factory = VoucherDocumentKind::defaultPositionIntroText($kind !== '' ? $kind : VoucherDocumentKind::INVOICE);
+        $keyKind = $kind !== '' ? $kind : VoucherDocumentKind::INVOICE;
+
+        return DocumentLocale::factoryText($locale, $text, $factory, 'crm.documents.intro.' . $keyKind);
+    }
+
+    private static function localizeFactoryFooter(string $text, string $kind, string $locale): string
+    {
+        $kind = VoucherDocumentKind::sanitize($kind);
+        $factory = VoucherDocumentKind::defaultPositionFooterText($kind);
+        if ($factory === '') {
+            return $text;
+        }
+
+        return DocumentLocale::factoryText($locale, $text, $factory, 'crm.documents.footer.' . $kind);
+    }
+
+    /**
+     * @param list<array{key: string, label: string, text: string}> $blocks
+     * @return list<array{key: string, label: string, text: string}>
+     */
+    private static function localizeLegalClauses(array $blocks, string $locale): array
+    {
+        $catalog = VoucherDocumentLegalClause::catalog();
+        foreach ($blocks as $i => $block) {
+            $key = (string) ($block['key'] ?? '');
+            if ($key === '' || !isset($catalog[$key])) {
+                continue;
+            }
+            $blocks[$i]['label'] = DocumentLocale::factoryText(
+                $locale,
+                (string) ($block['label'] ?? ''),
+                (string) ($catalog[$key]['label'] ?? ''),
+                'crm.documents.clause.' . $key . '.label'
+            );
+            $blocks[$i]['text'] = DocumentLocale::factoryText(
+                $locale,
+                (string) ($block['text'] ?? ''),
+                (string) ($catalog[$key]['text'] ?? ''),
+                'crm.documents.clause.' . $key . '.text'
+            );
+        }
+
+        return $blocks;
+    }
+
+    private static function localizeDepositHint(string $hint, string $locale): string
+    {
+        if ($hint === '') {
+            return '';
+        }
+        if (preg_match('/^(.+) % vom Auftrag$/u', $hint, $m) === 1) {
+            return DocumentLocale::tf($locale, 'crm.documents.deposit_of_order', ['percent' => $m[1]], $hint);
+        }
+        if ($hint === 'fester Betrag') {
+            return DocumentLocale::text($locale, 'crm.documents.deposit_fixed', $hint);
+        }
+        if ($hint === 'Materialkosten nicht berechenbar (keine EK-Preise)') {
+            return DocumentLocale::text($locale, 'crm.documents.deposit_material_unknown_full', $hint);
+        }
+        if ($hint === 'Anzahlung 0 €') {
+            return DocumentLocale::text($locale, 'crm.documents.deposit_zero', $hint);
+        }
+        if (str_starts_with($hint, 'Material / EK')) {
+            $localized = DocumentLocale::text($locale, 'crm.documents.deposit_material', 'Material / EK');
+            $rest = substr($hint, strlen('Material / EK'));
+            if (preg_match('/^ — (\d+) Position\(en\) ohne Einkaufspreis$/u', $rest, $m) === 1) {
+                $rest = ' — ' . DocumentLocale::tf(
+                    $locale,
+                    'crm.documents.deposit_material_missing',
+                    ['count' => $m[1]],
+                    $m[1] . ' Position(en) ohne Einkaufspreis'
+                );
+            }
+
+            return $localized . $rest;
+        }
+
+        return $hint;
     }
 }

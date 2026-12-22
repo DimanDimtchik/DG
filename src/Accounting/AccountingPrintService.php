@@ -6,7 +6,7 @@ final class AccountingPrintService
 {
     /**
      * @param array<string, mixed> $data
-     * @param array{for_email?: bool, hide_print_button?: bool, document_styles?: bool} $wrapOptions
+     * @param array{for_email?: bool, hide_print_button?: bool, document_styles?: bool, html_lang?: string} $wrapOptions
      */
     public static function render(string $template, array $data, string $title, array $wrapOptions = []): string
     {
@@ -43,10 +43,11 @@ final class AccountingPrintService
     }
 
     /**
-     * @param array{for_email?: bool, hide_print_button?: bool, document_styles?: bool} $options
+     * @param array{for_email?: bool, hide_print_button?: bool, document_styles?: bool, html_lang?: string} $options
      */
     private static function wrapDocument(string $title, string $company, string $body, array $options = []): string
     {
+        $htmlLang = DocumentLocale::normalize(isset($options['html_lang']) ? (string) $options['html_lang'] : null) ?? 'de';
         $escapedTitle = htmlspecialchars($title, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
         $escapedCompany = '<span translate="no">' . htmlspecialchars($company, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</span>';
         $date = '<span translate="no">' . htmlspecialchars(date('d.m.Y H:i'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</span>';
@@ -274,7 +275,7 @@ JS;
 
             return <<<HTML
 <!DOCTYPE html>
-<html lang="de">
+<html lang="{$htmlLang}">
 <head>
 <meta charset="utf-8">
 <title>{$escapedTitle}</title>

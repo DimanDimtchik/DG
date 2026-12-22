@@ -90,7 +90,7 @@ ok(str_contains($settings, 'document_locale_save'), 'Belegdarstellung speichert 
 ok(str_contains($settings, 'dg-form-actions'), 'Speichern der Dokumentsprache sitzt in den Formularaktionen');
 ok(str_contains($index, 'DocumentLocale::freezeOnIssue'), 'Druck schreibt die Dokumentsprache fest');
 ok(str_contains($index, "DocumentLocale::saveInstance"), 'Instanzstandard wird gespeichert');
-ok(!str_contains($print, 'DocumentLocale::'), 'Belegdruck bleibt in ML7 deutsch');
+ok(str_contains($print, 'formatDateDeLabel($date)'), 'Belegdatum bleibt TT.MM.JJJJ');
 ok(str_contains($js, 'data-document-locale'), 'Kontaktwahl übernimmt die Dokumentsprache');
 ok(str_contains($js, "data-manual"), 'eigene Wahl am Beleg bleibt beim Kontaktwechsel');
 ok(str_contains($js, 'syncDocumentLocaleField'), 'Wechsel der Belegart zeigt die Dokumentsprache');

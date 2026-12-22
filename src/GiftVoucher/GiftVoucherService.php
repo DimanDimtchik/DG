@@ -431,7 +431,7 @@ final class GiftVoucherService
      *
      * @return list<array<string, mixed>>
      */
-    public static function printSaleItemsForVoucher(int $voucherId): array
+    public static function printSaleItemsForVoucher(int $voucherId, string $locale = 'de'): array
     {
         $out = [];
         foreach (self::linesForVoucher($voucherId) as $line) {
@@ -460,7 +460,7 @@ final class GiftVoucherService
                 }
             }
             if ($title === '' || !str_contains($title, 'UStG')) {
-                $title = GiftVoucherLegal::invoiceLineDescription($baseTitle, $code, $validUntil);
+                $title = GiftVoucherLegal::invoiceLineDescription($baseTitle, $code, $validUntil, $locale);
             }
             $out[] = [
                 'article_id' => '',
