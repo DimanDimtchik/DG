@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md).  
 > **Nicht** diese Serie: DATEV/EXTF · ELSTER-XML · Mobile-App · Cloud-Übersetzer · freie Notizen und Mailtexte automatisch übersetzen.
 
-Stand: **2026-12-22** — **ML0 ✅** · **ML1 ✅** · **ML2 ✅** · **ML3 ✅** · **ML4 ✅** · **ML5 ✅** (`lang` und `translate="no"`). **ML6 ✅** übrige Masken und Skripte auf Kataloge. **ML7 ✅** Dokumentsprache an Instanz, Kontakt und Beleg. **ML8 ✅** Kundenbeleg, PDF und Begleitmail in der Dokumentsprache. Nächste Session: ML9. Datumshelfer DF2 und Serie DF0–DF7 stehen.
+Stand: **2026-12-22** — **ML0–ML9 ✅** Closeout. Serie **ML0–ML9 ✅**. Smoke Mensch auf Dev nach dem Hochladen, Liste in diesem Plan. Datumshelfer DF2 und Serie DF0–DF7 stehen.
 
 ---
 
@@ -66,7 +66,7 @@ Sichtbar geschützt, auch in anderer Sprache: Name, Betrag, IBAN, Belegnummer, S
 | ML6 | [x] 2026-12-22 Übrige CRM-Masken und Skripte |
 | ML7 | [x] 2026-12-22 Dokumentsprache: Instanz, Kontakt, Beleg |
 | ML8 | [x] 2026-12-22 Kundenbeleg, PDF und Begleitmail in Dokumentsprache |
-| ML9 | [ ] Guard + Akademie-Hinweis + Closeout |
+| ML9 | [x] 2026-12-22 Guard + Akademie-Hinweis + Closeout |
 
 Token: 🟢 Docs · 🟡 PHP/UI · 🔴 Beleg/PDF/Mail
 
@@ -504,6 +504,14 @@ Druck, PDF und Begleitmail folgen der gespeicherten Dokumentsprache. Selftest: `
 | Freitext | Einleitung, Nachsatz, Positionsbezeichnung und Kontaktnotiz bleiben, wie gespeichert. Nur der unveränderte Standardvor- und -nachsatz folgt der Dokumentsprache. |
 | Intern | UStVA, SuSa, BWA, Kassenbuch, Journal, DATEV und ELSTER bleiben deutsch (E8). Die interne Belegkette auf der Druckvorschau bleibt deutsch. |
 
+## ML9 · Guard und Closeout (2026-12-22)
+
+`php bin/mehrsprachigkeit-ml9-selftest.php` prüft die Kataloge, die Übersetzung, den Kundenbeleg und den Akademie-Hinweis. Sichtbar erscheint der Katalogschlüssel nicht. Fehlt Englisch, bleibt der deutsche Text. Belegdatum, Lieferdatum und Datumshelfer bleiben `TT.MM.JJJJ`, auch wenn Oberfläche oder Dokumentsprache Englisch sind. `04/03/2026` und `03/04/2026` bleiben abgelehnt. DF7 bleibt der FiBu-Guard gegen Roh- und US-Anzeige.
+
+Akademie: [`akademie/VIDEO-REGELN.md`](akademie/VIDEO-REGELN.md) und [`akademie/locales/README.md`](akademie/locales/README.md) verlangen den Screenshot je Oberflächensprache. Bestehende deutsche Clips bleiben, bis sie neu aufgenommen werden. Videoinhalt selbst gehört nicht in diese Serie.
+
+Kein Ausrollen in dieser ID, außer der Mensch das Ausrollen gesondert verlangt. Smoke Mensch bleibt die Liste unten; Abnahme nach dem Hochladen auf Dev `ganz-om.de`.
+
 ## Abnahme (Mensch)
 
 1. Widget stellt die Oberfläche auf Englisch. Menü und Speichern-Button sind englisch. Fehlende Texte bleiben deutsch.
@@ -514,3 +522,16 @@ Druck, PDF und Begleitmail folgen der gespeicherten Dokumentsprache. Selftest: `
 6. Bereits ausgegebene Rechnung behält ihre Sprache beim erneuten Druck.
 7. UStVA, DATEV und ELSTER bleiben deutsch bzw. maschinell.
 8. Kein Übersetzungsdienst und kein Poedit Pro im Betrieb nötig.
+
+## Smoke Mensch (nach ML9, Dev)
+
+Dev ist `ganz-om.de`. Die Abnahme macht der Mensch nach dem Hochladen. Offline-Selftests ersetzen diese Stichprobe nicht.
+
+1. Widget stellt die Oberfläche auf Englisch. Menü und Speichern sind englisch. Kein Katalogschlüssel ist sichtbar.
+2. Zweiter Benutzer derselben Instanz behält Deutsch.
+3. Datum in Liste und Beleg bleibt `03.04.2026`.
+4. Name, Betrag und Belegnummer bleiben, auch wenn der Browser die Seite übersetzt.
+5. Kontakt mit Dokumentsprache Englisch: neue Rechnung und Begleitmail englisch, Datum weiter `TT.MM.JJJJ`.
+6. Bereits ausgegebene Rechnung behält ihre Sprache beim erneuten Druck.
+7. UStVA, DATEV und ELSTER bleiben deutsch bzw. maschinell.
+8. Akademie: ein neuer Clip in einer Oberflächensprache braucht den Screenshot derselben Sprache.

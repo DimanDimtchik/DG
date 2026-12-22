@@ -3,7 +3,7 @@
 > **Verbindlich für alle Video-Clips** der CRM-Akademie (Erklärvideos, Modul-Einführungen, Kurzüberblicke).  
 > **Texte / Sprachen:** [`locales/README.md`](locales/README.md) · **Technik:** [`bin/academy-build-dashboard-video.sh`](../bin/academy-build-dashboard-video.sh)
 
-Stand: 2026-09-15
+Stand: 2026-12-22
 
 ---
 
@@ -135,18 +135,20 @@ Abweichungen nur mit dokumentierter Begründung (z. B. barrierefreie Alternati
 
 ---
 
-## 5. Mehrsprachigkeit — jetzt vorbereiten, später ausbauen
+## 5. Mehrsprachigkeit — Screenshot je Oberflächensprache
 
-**Noch keine Pflicht** — aber von Anfang an so arbeiten, dass Übersetzung später leicht wird:
+Die CRM-Oberfläche ist Deutsch und Englisch. Schulungsbilder folgen der Oberflächensprache des Clips.
 
-| Heute | Später (mit CRM-i18n) |
-|-------|------------------------|
-| Texte in `docs/akademie/locales/de/{video-slug}.json` | Kopie nach `locales/en/`, … und übersetzen |
+| Regel | Wirkung |
+|-------|---------|
+| Texte in `docs/akademie/locales/{sprache}/{video-slug}.json` | Gesprochener Text und Untertitel je Sprache |
 | Segment-Keys = **CRM-Modul-Slug** (sprachneutral) | Gleiche Slugs wie CRM-Menü |
 | Deutsch: `video.mp4` + `video.vtt` | Weitere Sprachen: `video.en.mp4`, `video.en.vtt` |
-| Screenshot deutsch (CRM-Oberfläche DE) | Pro UI-Sprache **neuer Screenshot**, wenn CRM übersetzt ist |
+| **Screenshot je Oberflächensprache** | Deutscher Clip zeigt die deutsche Oberfläche. Englischer Clip zeigt Menü, Kacheln und Buttons auf Englisch. Ein deutsches Bild unter englischer Stimme nur mit Begründung. |
 
-**Trennung:** Gesprochene Sprache ≠ Bildsprache möglich (z. B. englische Stimme über deutschem UI) — nur bewusst so dokumentieren. Ideal: Stimme und UI stimmen überein.
+Datum im Bild bleibt `TT.MM.JJJJ`, auch wenn die Oberfläche Englisch ist. Name, Betrag und Belegnummer bleiben unverändert.
+
+**Trennung:** Gesprochene Sprache und Bildsprache stimmen überein. Eine Abweichung nur bewusst dokumentieren.
 
 Details: [`locales/README.md`](locales/README.md)
 
@@ -179,6 +181,8 @@ Zusammenfassung der Regeln, die über Navigation, Bild und Sprache hinausgehen:
 - [ ] Video startet am **Dashboard** (oder dokumentierte Ausnahme)
 - [ ] Navigation zum Thema **sichtbar**
 - [ ] **Echte CRM-Screenshots** (Sidebar, Logo, Icons erkennbar)
+- [ ] **Screenshot je Oberflächensprache** — Menü und Buttons in der Sprache des Clips
+- [ ] Datum im Bild bleibt `TT.MM.JJJJ`
 - [ ] Keine Textfolien ohne UI
 - [ ] Aufnahme ohne Cookie-Banner / Störmeldungen
 - [ ] Keine personenbezogenen Live-Daten im Bild

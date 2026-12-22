@@ -1,6 +1,6 @@
-# Akademie — Texte & Sprachen (Vorbereitung Mehrsprachigkeit)
+# Akademie — Texte & Sprachen
 
-Stand: 2026-09-15 · **Noch keine CRM-UI-Übersetzung** — diese Struktur bereitet Videos und spätere CRM-i18n vor.
+Stand: 2026-12-22 · CRM-Oberfläche Deutsch und Englisch. Schulungsbild folgt der Oberflächensprache.
 
 > Regeln: [`../VIDEO-REGELN.md`](../VIDEO-REGELN.md)
 
@@ -11,11 +11,11 @@ Stand: 2026-09-15 · **Noch keine CRM-UI-Übersetzung** — diese Struktur berei
 | Schicht | Sprache | Ort |
 |---------|---------|-----|
 | **Gesprochener Text + Untertitel** | pro Sprache | `docs/akademie/locales/{locale}/{video-slug}.json` |
-| **Bild / Screenshot** | CRM-Oberflächensprache des Nutzers | neu aufnehmen, wenn CRM übersetzt ist |
+| **Bild / Screenshot** | CRM-Oberflächensprache des Clips | Screenshot je Oberflächensprache |
 | **Video-Datei** | pro Sprache | `storage/media/training/…/{video-slug}.{locale}.mp4` |
 | **Untertitel-Datei** | pro Sprache | `{video-slug}.{locale}.vtt` |
 
-**Wichtig:** Audio kann früher mehrsprachig werden als die CRM-Oberfläche. Sobald das CRM mehrsprachig ist, Screenshots **pro Sprache** neu erfassen (Kacheltexte, Menüs).
+**Wichtig:** Screenshot je Oberflächensprache. Ein englischer Clip zeigt Menü, Kacheln und Buttons auf Englisch. Datum im Bild bleibt `TT.MM.JJJJ`.
 
 ---
 
@@ -56,19 +56,18 @@ Später in der DB: Modul pro Sprache oder `locale`-Feld — **noch nicht impleme
 
 1. Szenario: `docs/akademie/szenario-{thema}.md` (Deutsch zuerst)
 2. Text: `docs/akademie/locales/de/{video-slug}.json`
-3. Screenshot vom CRM (Sprache der UI beachten)
+3. Screenshot vom CRM in der Oberflächensprache des Clips
 4. Render: `python3 bin/academy-generate-dashboard-video.py --locale de` (bzw. modulspezifisches Skript)
 5. Übersetzung später: JSON kopieren → `locales/en/` → übersetzen → gleiches Bild oder neuer Screenshot → erneut rendern
 
 ---
 
-## Anbindung CRM-Übersetzung (später)
+## Anbindung CRM-Übersetzung
 
-Wenn CRM-UI mehrsprachig wird:
+Die CRM-Oberfläche ist übersetzt. Für neue und neu aufzunehmende Clips gilt:
 
 - Dieselben **Modul-Slugs** in Akademie-JSON und CRM-Menü verwenden.
 - Keine deutschen Labels als Schlüssel in Code oder JSON.
-- Optional später: Texte aus CRM-Übersetzungstabelle exportieren — JSON-Struktur bleibt gleich.
 - FiBu-Datum bleibt `TT.MM.JJJJ`, auch bei anderer Oberflächen- oder Dokumentsprache. Siehe [`../../DATUMSANZEIGE-REST-PLAN.md`](../../DATUMSANZEIGE-REST-PLAN.md) und [`../../MEHRSPRACHIGKEIT-REST-PLAN.md`](../../MEHRSPRACHIGKEIT-REST-PLAN.md).
 - Katalogpflege mit freiem Poedit; Browser-Übersetzung nur als Lesehilfe, geschützte Werte bleiben unübersetzt.
-- Sobald die CRM-Oberfläche übersetzt ist, Screenshots je Sprache neu aufnehmen.
+- **Screenshot je Oberflächensprache.** Bestehende deutsche Clips bleiben, bis sie neu aufgenommen werden. Ein neuer englischer Clip braucht das englische CRM-Bild.
