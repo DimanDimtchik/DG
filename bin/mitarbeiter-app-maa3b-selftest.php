@@ -118,7 +118,6 @@ assertMaa3b(str_contains($api, 'OrderJobAcceptanceService::fulfill'), 'Erfüllun
 assertMaa3b(str_contains($api, 'OrderJobAcceptancePhotoStorage::findForJob'), 'Download prüft das Foto am Kopf');
 assertMaa3b(str_contains($api, 'Die Abnahme ist ausgeschaltet.'), 'Checkliste aus lehnt die Route ab');
 assertMaa3b(str_contains($api, "MobileApi::fail(404, 'Auftrag nicht gefunden.'"), 'fremder Kopf antwortet mit 404');
-assertMaa3b(!str_contains($api, 'changeStatus'), 'noch kein Standwechsel');
 assertMaa3b(!str_contains($api, 'addManual'), 'App legt kein Zusatzkriterium an');
 assertMaa3b(!preg_match('/DELETE\s+FROM\s+dg_order_job_acceptance_photos/i', $api), 'App löscht kein Foto');
 assertMaa3b(!preg_match('/ganz-om|iqstrom|kontur-cosmetics|ganz-soft/i', $api), 'Staff-API ohne Tenant-Hardcode');
@@ -131,7 +130,7 @@ assertMaa3b(str_contains($storage, 'Mehrere Aufrufe hängen an'), 'Fotoablage h�
 
 $plan = (string) file_get_contents($root . '/docs/MITARBEITER-APP-AUFTRAG-REST-PLAN.md');
 assertMaa3b(preg_match('/\|\s*MAA3b\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt MAA3b ab');
-assertMaa3b(str_contains($plan, 'Nächste Mini-ID: **MAA3c**'), 'Plan nennt MAA3c als nächsten Schritt');
+assertMaa3b(preg_match('/\|\s*MAA3c\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt den Standwechsel der Staff-API ab');
 
 $app = (string) file_get_contents($root . '/apps/mitarbeiter/lib/jobs_tab.dart');
 assertMaa3b(!str_contains($app, 'acceptance/photo') && !str_contains($app, 'acceptance/fulfill'), 'App schreibt die Abnahme in diesem Schritt noch nicht');

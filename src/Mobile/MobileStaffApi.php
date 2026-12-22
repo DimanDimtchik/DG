@@ -367,6 +367,27 @@ final class MobileStaffApi
             }
         }
 
+        // MAA3c — Standwechsel am eigenen offenen Kopf. Derselbe Dienst wie die CRM-Akte.
+        if (
+            $head === 'jobs'
+            && $sub !== ''
+            && $jobPath === 'status'
+            && ctype_digit($sub)
+            && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST'
+        ) {
+            try {
+                $body = MobileApi::jsonBody();
+                $toStatus = (string) ($body['status'] ?? $body['fulfillment_status'] ?? '');
+                $saved = self::changeStaffJobStatus($contactId, (int) $sub, $toStatus);
+                if ($saved === null) {
+                    MobileApi::fail(404, 'Auftrag nicht gefunden.', 'not_found');
+                }
+                MobileApi::ok($saved);
+            } catch (InvalidArgumentException $e) {
+                MobileApi::fail(400, $e->getMessage(), 'bad_request');
+            }
+        }
+
         // MAA3a — Bemerkung nur am eigenen offenen Kopf. Nur anhängen.
         if (
             $head === 'jobs'
@@ -1020,6 +1041,45 @@ final class MobileStaffApi
             'original_name' => (string) ($row['original_name'] ?? ''),
             'created_at' => (string) ($row['created_at'] ?? ''),
         ];
+    }
+
+    /**
+     * Standwechsel am eigenen offenen Kopf. Abschluss und Abbruch bleiben im Büro.
+     * Offene Pflicht sperrt wie in der CRM-Akte. Kein Belegstatus, keine Buchung.
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function changeStaffJobStatus(int $contactId, int $jobId, string $toStatus): ?array
+    {
+        if ($contactId < 1 || $jobId < 1 || !Database::isConfigured()) {
+            return null;
+        }
+        if (!OrderFulfillmentSettings::isEnabled()) {
+            return null;
+        }
+        if (!self::hasOpenAssignment($contactId, $jobId)) {
+            return null;
+        }
+
+        $job = OrderJobRepository::findById($jobId);
+        if ($job === null || (int) ($job['id'] ?? 0) < 1) {
+            return null;
+        }
+        if (self::staffJobIsClosed($job)) {
+            throw new InvalidArgumentException('An diesem Auftrag kann der Stand nicht mehr geändert werden.');
+        }
+
+        $toStatus = OrderJobService::normalizeStatusFilter($toStatus);
+        if ($toStatus === '') {
+            throw new InvalidArgumentException('Bitte einen gültigen Stand wählen.');
+        }
+        if (OrderJobService::isCloseOrCancelStatus($toStatus)) {
+            throw new InvalidArgumentException('Abschluss und Abbruch bleiben im Büro.');
+        }
+
+        OrderJobService::changeStatus($jobId, $toStatus, null, $contactId);
+
+        return self::jobFilePayload($contactId, $jobId);
     }
 
     /**
