@@ -5,7 +5,7 @@
 > Auftrag: [`AUFTRAGSBEARBEITUNG-REST-PLAN.md`](AUFTRAGSBEARBEITUNG-REST-PLAN.md) · Mobile: [`MOBILE-APPS-PLAN.md`](MOBILE-APPS-PLAN.md) · bisherige App: [`MOBILE-MA-FLUTTER-REST-PLAN.md`](MOBILE-MA-FLUTTER-REST-PLAN.md) · CRM-Sprache: [`MEHRSPRACHIGKEIT-REST-PLAN.md`](MEHRSPRACHIGKEIT-REST-PLAN.md).  
 > **Nicht** diese Serie: CRM-Oberfläche neu übersetzen · Dokumentsprache · DATEV/ELSTER · stilles Buchen · Lagerabgang · AfA · GPS · Store-Upload · Kundenlogin in der Mitarbeiter-App · zweites Auftragsprodukt.
 
-Stand: **2026-12-22** — **MAA0 ✅** Plan · **MAA1a ✅** Schema `194_order_job_assignees.sql`. Nächste Mini-ID: **MAA1b**. Letzte Migration auf diesem Stand: `194_order_job_assignees.sql`. Die bauende Mini-ID nimmt die dann nächste freie Nummer.
+Stand: **2026-12-22** — **MAA0 ✅** Plan · **MAA1a ✅** Schema · **MAA1b ✅** Zuweisung in der CRM-Akte. Nächste Mini-ID: **MAA1c**. Letzte Migration auf diesem Stand: `194_order_job_assignees.sql`. Die bauende Mini-ID nimmt die dann nächste freie Nummer.
 
 ---
 
@@ -119,7 +119,7 @@ MAA4 darf parallel zu den Auftragswellen laufen, weil der Stamm das Team-Inventa
 |----|--------|-------|----------|
 | MAA0 | [x] 2026-12-22 Plan + Verweis `TODOS.md` | 🟢 | — |
 | MAA1a | [x] 2026-12-22 Schema Zuweisung Kontakt am Kopf | 🟡 | `bin/mitarbeiter-app-maa1a-selftest.php` |
-| MAA1b | [ ] CRM-Akte weist Kontakte zu und löst die Zuweisung | 🟡 | `bin/mitarbeiter-app-maa1b-selftest.php` |
+| MAA1b | [x] 2026-12-22 CRM-Akte weist Kontakte zu und löst die Zuweisung | 🟡 | `bin/mitarbeiter-app-maa1b-selftest.php` |
 | MAA1c | [ ] Staff-API Liste der eigenen Aufträge | 🟡 | `bin/mitarbeiter-app-maa1c-selftest.php` |
 | MAA2a | [ ] Staff-API Akte ohne Beträge | 🟡 | `bin/mitarbeiter-app-maa2a-selftest.php` |
 | MAA2b | [ ] App Liste und Akte | 🟡 | `bin/mitarbeiter-app-maa2b-selftest.php` |
@@ -232,6 +232,7 @@ Chat-Prompt:
 - Lösen setzt `released_at`. Die Zeile bleibt.
 - Katalog: sichtbare Texte der Akte über den bestehenden Auftragskatalog, Deutsch und Englisch.
 - Noch keine App.
+- Erledigt. Dienst `OrderJobAssigneeService`. Lösen setzt `released_at`. Die Historie zeigt Zuweisen und Lösen.
 
 ### MAA1c — Liste der eigenen Aufträge
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Akte der Auftragsbearbeitung. Standwechsel, Historie, Einsatz, Stunden, Material, Einsatzmittel, Abnahme, Meilensteine, Arbeitsplatz, Rezeptur-Snapshot, Linienstatus, Kundenstand und Umsatz. Kein Belegformular. Abwesenheit am Einsatztag ist ein Hinweis.
+ * Akte der Auftragsbearbeitung. Zuweisung, Standwechsel, Historie, Einsatz, Stunden, Material, Einsatzmittel, Abnahme, Meilensteine, Arbeitsplatz, Rezeptur-Snapshot, Linienstatus, Kundenstand und Umsatz. Kein Belegformular. Abwesenheit am Einsatztag ist ein Hinweis.
  *
  * @var array<string, mixed>|null $orderJobFile
  * @var bool $orderJobCanOpenVoucher
@@ -13,6 +13,7 @@
 $file = is_array($orderJobFile ?? null) ? $orderJobFile : [];
 $chain = is_array($file['chain'] ?? null) ? $file['chain'] : [];
 $history = is_array($file['history'] ?? null) ? $file['history'] : [];
+$history = OrderJobAssigneeService::presentHistory($history);
 $nextStatuses = is_array($file['next_statuses'] ?? null) ? $file['next_statuses'] : [];
 $jobIdForStatus = (int) ($file['id'] ?? 0);
 $statusKeyForNext = trim((string) ($file['fulfillment_status'] ?? ''));
@@ -51,6 +52,10 @@ $orderJobMaterialMovements = $showMaterial ? OrderJobMaterialService::recentMove
 $showDispatch = $file !== [] && $jobId > 0 && OrderJobDispatchService::moduleOn();
 $orderJobDispatchRows = $showDispatch ? OrderJobDispatchService::listForJob($jobId) : [];
 $orderJobCanOpenCalendar = $orderJobUser instanceof User && MenuRegistry::canAccess($orderJobUser, 'terminkalender');
+$orderJobAssigneeReady = $file !== [] && $jobId > 0 && OrderJobAssigneeService::tableReady();
+$orderJobAssigneeRows = $orderJobAssigneeReady ? OrderJobAssigneeService::listForJob($jobId) : [];
+$orderJobAssigneeOptions = $orderJobAssigneeReady ? OrderJobAssigneeService::staffOptions($jobId) : [];
+$orderJobAssigneeStaffCount = $orderJobAssigneeReady ? OrderJobAssigneeService::staffContactCount() : 0;
 $showEquipment = $file !== [] && $jobId > 0 && OrderJobEquipmentService::moduleOn();
 $orderJobEquipmentRows = $showEquipment ? OrderJobEquipmentService::listForJob($jobId) : [];
 $orderJobEquipmentOptions = $showEquipment ? OrderJobEquipmentService::assetOptions() : [];
@@ -189,6 +194,90 @@ $fmtDateTime = static function (string $iso): string {
           <dt><?= OrderUiText::e('Verantwortlich') ?></dt>
           <dd><?= View::escape($owner !== '' ? $owner : '—') ?></dd>
         </dl>
+      </section>
+
+      <section class="dg-panel">
+        <h2 class="dg-subsection-title"><?= OrderUiText::e('Zugewiesen') ?></h2>
+        <p class="dg-field-hint"><?= OrderUiText::e('Der Verantwortliche im Büro bleibt. Mehrere Mitarbeiter können demselben Auftrag zugewiesen sein.') ?></p>
+        <?php if (!$orderJobAssigneeReady) : ?>
+          <p class="dg-field-hint"><?= OrderUiText::e('Die Zuweisung am Auftrag ist noch nicht eingerichtet.') ?></p>
+        <?php else : ?>
+          <?php
+            $assigneeJobId = $jobId;
+            CrmDataTable::make(
+                [
+                    [
+                        'key' => 'label',
+                        'label' => OrderUiText::shown('Zugewiesener Mitarbeiter'),
+                        'cell' => static function (array $row): string {
+                            $label = trim((string) ($row['label'] ?? ''));
+
+                            return View::escape($label !== '' ? $label : '—');
+                        },
+                    ],
+                    [
+                        'key' => 'assigned_at',
+                        'label' => OrderUiText::shown('Beginn'),
+                        'cell' => static function (array $row) use ($fmtDateTime): string {
+                            return View::escape($fmtDateTime((string) ($row['assigned_at'] ?? '')));
+                        },
+                    ],
+                    [
+                        'key' => 'released_at',
+                        'label' => OrderUiText::shown('Ende'),
+                        'cell' => static function (array $row) use ($fmtDateTime): string {
+                            $end = trim((string) ($row['released_at'] ?? ''));
+
+                            return View::escape($end !== '' ? $fmtDateTime($end) : OrderUiText::shown('Zugewiesen'));
+                        },
+                    ],
+                ],
+                $orderJobAssigneeRows,
+                null,
+                OrderUiText::shown('Noch kein Mitarbeiter an diesem Auftrag.'),
+                false,
+                static function (array $row) use ($assigneeJobId): string {
+                    if (empty($row['open'])) {
+                        return '<span class="dg-muted">' . OrderUiText::e('Gelöst') . '</span>';
+                    }
+
+                    return '<form class="dg-form" method="post" action="/app?page=auftrag&amp;id=' . $assigneeJobId . '">'
+                        . '<input type="hidden" name="_csrf" value="' . View::escape(Csrf::token()) . '">'
+                        . '<input type="hidden" name="id" value="' . $assigneeJobId . '">'
+                        . '<input type="hidden" name="assignment_id" value="' . (int) ($row['id'] ?? 0) . '">'
+                        . '<input type="hidden" name="order_job_assignee_release" value="1">'
+                        . '<button type="submit" class="dg-button dg-button--small">' . OrderUiText::e('Lösen') . '</button>'
+                        . '</form>';
+                }
+            )->render();
+          ?>
+          <?php if ($orderJobAssigneeStaffCount < 1) : ?>
+            <p class="dg-field-hint"><?= OrderUiText::e('Kein Mitarbeiter gefunden. Zuweisen geht erst, wenn ein Kontakt die Rolle Mitarbeiter hat.') ?></p>
+          <?php elseif ($orderJobAssigneeOptions === []) : ?>
+            <p class="dg-field-hint"><?= OrderUiText::e('Jeder Mitarbeiter mit dieser Rolle ist diesem Auftrag schon zugewiesen.') ?></p>
+          <?php else : ?>
+            <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>">
+              <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+              <input type="hidden" name="id" value="<?= $jobId ?>">
+              <input type="hidden" name="order_job_assignee_save" value="1">
+              <div class="dg-form-grid">
+                <label class="dg-field dg-field--wide">
+                  <span><?= OrderUiText::e('Mitarbeiter zuweisen') ?></span>
+                  <select name="contact_id" required>
+                    <option value=""><?= OrderUiText::e('Bitte wählen') ?></option>
+                    <?php foreach ($orderJobAssigneeOptions as $option) : ?>
+                      <option value="<?= (int) ($option['id'] ?? 0) ?>"><?= View::escape((string) ($option['label'] ?? '')) ?></option>
+                    <?php endforeach; ?>
+                  </select>
+                </label>
+              </div>
+              <p class="dg-field-hint"><?= OrderUiText::e('Das Ende bleibt leer, solange der Mitarbeiter zugewiesen ist. Lösen setzt das Ende. Die Zeile bleibt lesbar.') ?></p>
+              <div class="dg-form-actions">
+                <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Zuweisen') ?></button>
+              </div>
+            </form>
+          <?php endif; ?>
+        <?php endif; ?>
       </section>
 
       <?php if ($showSchedule) : ?>
@@ -554,7 +643,7 @@ $fmtDateTime = static function (string $iso): string {
 
       <section class="dg-panel">
         <h2 class="dg-subsection-title"><?= OrderUiText::e('Historie') ?></h2>
-        <p class="dg-field-hint"><?= OrderUiText::e('Jeder Standwechsel bleibt mit Person und Zeitpunkt lesbar.') ?></p>
+        <p class="dg-field-hint"><?= OrderUiText::e('Jeder Standwechsel und jede Zuweisung bleibt mit Person und Zeitpunkt lesbar.') ?></p>
         <?php
           CrmDataTable::make(
               [

@@ -20636,6 +20636,11 @@ msgctxt "crm.orders.bitte_einen_gueltigen_stand_waehlen"
 msgid "Bitte einen gültigen Stand wählen."
 msgstr "Bitte einen gültigen Stand wählen."
 
+#. crm.orders.bitte_einen_mitarbeiter_waehlen
+msgctxt "crm.orders.bitte_einen_mitarbeiter_waehlen"
+msgid "Bitte einen Mitarbeiter wählen."
+msgstr "Bitte einen Mitarbeiter wählen."
+
 #. crm.orders.bitte_kontakt_betrag_und_konto_ergaenzen
 msgctxt "crm.orders.bitte_kontakt_betrag_und_konto_ergaenzen"
 msgid "bitte Kontakt, Betrag und Konto ergänzen."
@@ -20690,6 +20695,11 @@ msgstr "Das Ablaufdatum darf nicht in der Vergangenheit liegen."
 msgctxt "crm.orders.das_ende_bleibt_leer_solange_das_mittel_zugeordn"
 msgid "Das Ende bleibt leer, solange das Mittel zugeordnet ist. Freigeben setzt das Ende. Die Zeile bleibt lesbar."
 msgstr "Das Ende bleibt leer, solange das Mittel zugeordnet ist. Freigeben setzt das Ende. Die Zeile bleibt lesbar."
+
+#. crm.orders.das_ende_bleibt_leer_solange_der_mitarbeiter_zug
+msgctxt "crm.orders.das_ende_bleibt_leer_solange_der_mitarbeiter_zug"
+msgid "Das Ende bleibt leer, solange der Mitarbeiter zugewiesen ist. Lösen setzt das Ende. Die Zeile bleibt lesbar."
+msgstr "Das Ende bleibt leer, solange der Mitarbeiter zugewiesen ist. Lösen setzt das Ende. Die Zeile bleibt lesbar."
 
 #. crm.orders.das_ende_darf_nicht_vor_dem_beginn_liegen
 msgctxt "crm.orders.das_ende_darf_nicht_vor_dem_beginn_liegen"
@@ -20825,6 +20835,11 @@ msgstr "Der Stand hat sich inzwischen geändert."
 msgctxt "crm.orders.der_stand_ist_unveraendert"
 msgid "Der Stand ist unverändert."
 msgstr "Der Stand ist unverändert."
+
+#. crm.orders.der_verantwortliche_im_buero_bleibt_mehrere_mit
+msgctxt "crm.orders.der_verantwortliche_im_buero_bleibt_mehrere_mit"
+msgid "Der Verantwortliche im Büro bleibt. Mehrere Mitarbeiter können demselben Auftrag zugewiesen sein."
+msgstr "Der Verantwortliche im Büro bleibt. Mehrere Mitarbeiter können demselben Auftrag zugewiesen sein."
 
 #. crm.orders.der_zeitplan_ist_ausgeschaltet
 msgctxt "crm.orders.der_zeitplan_ist_ausgeschaltet"
@@ -20976,10 +20991,25 @@ msgctxt "crm.orders.diese_abhaengigkeit_wuerde_einen_kreis_ergeben"
 msgid "Diese Abhängigkeit würde einen Kreis ergeben."
 msgstr "Diese Abhängigkeit würde einen Kreis ergeben."
 
+#. crm.orders.diese_zuweisung_ist_schon_geloest
+msgctxt "crm.orders.diese_zuweisung_ist_schon_geloest"
+msgid "Diese Zuweisung ist schon gelöst."
+msgstr "Diese Zuweisung ist schon gelöst."
+
+#. crm.orders.dieser_kontakt_hat_nicht_die_rolle_mitarbeiter
+msgctxt "crm.orders.dieser_kontakt_hat_nicht_die_rolle_mitarbeiter"
+msgid "Dieser Kontakt hat nicht die Rolle Mitarbeiter."
+msgstr "Dieser Kontakt hat nicht die Rolle Mitarbeiter."
+
 #. crm.orders.dieser_link_ist_ungueltig_oder_nicht_mehr_guelti
 msgctxt "crm.orders.dieser_link_ist_ungueltig_oder_nicht_mehr_guelti"
 msgid "Dieser Link ist ungültig oder nicht mehr gültig."
 msgstr "Dieser Link ist ungültig oder nicht mehr gültig."
+
+#. crm.orders.dieser_mitarbeiter_ist_diesem_auftrag_schon_zug
+msgctxt "crm.orders.dieser_mitarbeiter_ist_diesem_auftrag_schon_zug"
+msgid "Dieser Mitarbeiter ist diesem Auftrag schon zugewiesen."
+msgstr "Dieser Mitarbeiter ist diesem Auftrag schon zugewiesen."
 
 #. crm.orders.dieser_standwechsel_ist_nicht_erlaubt
 msgctxt "crm.orders.dieser_standwechsel_ist_nicht_erlaubt"
@@ -21371,6 +21401,11 @@ msgctxt "crm.orders.gebucht"
 msgid "Gebucht"
 msgstr "Gebucht"
 
+#. crm.orders.geloest
+msgctxt "crm.orders.geloest"
+msgid "Gelöst"
+msgstr "Gelöst"
+
 #. crm.orders.geplant
 msgctxt "crm.orders.geplant"
 msgid "Geplant"
@@ -21436,10 +21471,20 @@ msgctxt "crm.orders.in_dieser_ansicht"
 msgid "in dieser Ansicht"
 msgstr "in dieser Ansicht"
 
+#. crm.orders.jeder_mitarbeiter_mit_dieser_rolle_ist_diesem
+msgctxt "crm.orders.jeder_mitarbeiter_mit_dieser_rolle_ist_diesem"
+msgid "Jeder Mitarbeiter mit dieser Rolle ist diesem Auftrag schon zugewiesen."
+msgstr "Jeder Mitarbeiter mit dieser Rolle ist diesem Auftrag schon zugewiesen."
+
 #. crm.orders.jeder_standwechsel_bleibt_mit_person_und_zeitpun
 msgctxt "crm.orders.jeder_standwechsel_bleibt_mit_person_und_zeitpun"
 msgid "Jeder Standwechsel bleibt mit Person und Zeitpunkt lesbar."
 msgstr "Jeder Standwechsel bleibt mit Person und Zeitpunkt lesbar."
+
+#. crm.orders.jeder_standwechsel_und_jede_zuweisung_bleibt
+msgctxt "crm.orders.jeder_standwechsel_und_jede_zuweisung_bleibt"
+msgid "Jeder Standwechsel und jede Zuweisung bleibt mit Person und Zeitpunkt lesbar."
+msgstr "Jeder Standwechsel und jede Zuweisung bleibt mit Person und Zeitpunkt lesbar."
 
 #. crm.orders.jpeg_png_oder_webp_hoechstens_25_mb_fruehere_fot
 msgctxt "crm.orders.jpeg_png_oder_webp_hoechstens_25_mb_fruehere_fot"
@@ -21480,6 +21525,11 @@ msgstr "Kein Foto"
 msgctxt "crm.orders.kein_material_zugeordnet"
 msgid "Kein Material zugeordnet."
 msgstr "Kein Material zugeordnet."
+
+#. crm.orders.kein_mitarbeiter_gefunden_zuweisen_geht_erst
+msgctxt "crm.orders.kein_mitarbeiter_gefunden_zuweisen_geht_erst"
+msgid "Kein Mitarbeiter gefunden. Zuweisen geht erst, wenn ein Kontakt die Rolle Mitarbeiter hat."
+msgstr "Kein Mitarbeiter gefunden. Zuweisen geht erst, wenn ein Kontakt die Rolle Mitarbeiter hat."
 
 #. crm.orders.kein_mittel_im_team_inventar_gefunden_einsatzmit
 msgctxt "crm.orders.kein_mittel_im_team_inventar_gefunden_einsatzmit"
@@ -21846,6 +21896,16 @@ msgctxt "crm.orders.mitarbeiter"
 msgid "Mitarbeiter #"
 msgstr "Mitarbeiter #"
 
+#. crm.orders.mitarbeiter_zugewiesen
+msgctxt "crm.orders.mitarbeiter_zugewiesen"
+msgid "Mitarbeiter zugewiesen."
+msgstr "Mitarbeiter zugewiesen."
+
+#. crm.orders.mitarbeiter_zuweisen
+msgctxt "crm.orders.mitarbeiter_zuweisen"
+msgid "Mitarbeiter zuweisen"
+msgstr "Mitarbeiter zuweisen"
+
 #. crm.orders.mittel
 msgctxt "crm.orders.mittel"
 msgid "Mittel"
@@ -21981,6 +22041,11 @@ msgctxt "crm.orders.noch_kein_meilenstein_an_diesem_auftrag"
 msgid "Noch kein Meilenstein an diesem Auftrag."
 msgstr "Noch kein Meilenstein an diesem Auftrag."
 
+#. crm.orders.noch_kein_mitarbeiter_an_diesem_auftrag
+msgctxt "crm.orders.noch_kein_mitarbeiter_an_diesem_auftrag"
+msgid "Noch kein Mitarbeiter an diesem Auftrag."
+msgstr "Noch kein Mitarbeiter an diesem Auftrag."
+
 #. crm.orders.noch_kein_schluessel_an_diesem_auftrag
 msgctxt "crm.orders.noch_kein_schluessel_an_diesem_auftrag"
 msgid "Noch kein Schlüssel an diesem Auftrag."
@@ -22020,6 +22085,11 @@ msgstr "Noch keine Belegung zu diesem Auftrag."
 msgctxt "crm.orders.noch_keine_stunden_an_diesem_auftrag"
 msgid "Noch keine Stunden an diesem Auftrag."
 msgstr "Noch keine Stunden an diesem Auftrag."
+
+#. crm.orders.nur_der_verantwortliche_darf_am_eigenen_auftrag
+msgctxt "crm.orders.nur_der_verantwortliche_darf_am_eigenen_auftrag"
+msgid "Am eigenen Auftrag darf nur der Verantwortliche zuweisen."
+msgstr "Am eigenen Auftrag darf nur der Verantwortliche zuweisen."
 
 #. crm.orders.nur_handlungsbedarf
 msgctxt "crm.orders.nur_handlungsbedarf"
@@ -22546,6 +22616,16 @@ msgctxt "crm.orders.zugeordnet"
 msgid "zugeordnet"
 msgstr "zugeordnet"
 
+#. crm.orders.zugewiesen
+msgctxt "crm.orders.zugewiesen"
+msgid "Zugewiesen"
+msgstr "Zugewiesen"
+
+#. crm.orders.zugewiesener_mitarbeiter
+msgctxt "crm.orders.zugewiesener_mitarbeiter"
+msgid "Zugewiesener Mitarbeiter"
+msgstr "Zugewiesener Mitarbeiter"
+
 #. crm.orders.zur_liste
 msgctxt "crm.orders.zur_liste"
 msgid "Zur Liste"
@@ -22585,6 +22665,36 @@ msgstr "Zusatzkriterium nach dem Speichern nicht lesbar."
 msgctxt "crm.orders.zusatzkriterium_speichern"
 msgid "Zusatzkriterium speichern"
 msgstr "Zusatzkriterium speichern"
+
+#. crm.orders.zuweisen
+msgctxt "crm.orders.zuweisen"
+msgid "Zuweisen"
+msgstr "Zuweisen"
+
+#. crm.orders.zuweisung
+msgctxt "crm.orders.zuweisung"
+msgid "Zuweisung"
+msgstr "Zuweisung"
+
+#. crm.orders.zuweisung_am_auftrag_ist_noch_nicht_eingerichtet
+msgctxt "crm.orders.zuweisung_am_auftrag_ist_noch_nicht_eingerichtet"
+msgid "Die Zuweisung am Auftrag ist noch nicht eingerichtet."
+msgstr "Die Zuweisung am Auftrag ist noch nicht eingerichtet."
+
+#. crm.orders.zuweisung_geloest
+msgctxt "crm.orders.zuweisung_geloest"
+msgid "Zuweisung gelöst."
+msgstr "Zuweisung gelöst."
+
+#. crm.orders.zuweisung_nach_dem_speichern_nicht_lesbar
+msgctxt "crm.orders.zuweisung_nach_dem_speichern_nicht_lesbar"
+msgid "Zuweisung nach dem Speichern nicht lesbar."
+msgstr "Zuweisung nach dem Speichern nicht lesbar."
+
+#. crm.orders.zuweisung_nicht_gefunden
+msgctxt "crm.orders.zuweisung_nicht_gefunden"
+msgid "Zuweisung nicht gefunden."
+msgstr "Zuweisung nicht gefunden."
 
 #. crm.password.ascii
 msgctxt "crm.password.ascii"
