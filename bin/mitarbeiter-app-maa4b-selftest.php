@@ -123,7 +123,7 @@ foreach ([
 }
 
 $api = (string) file_get_contents($root . '/src/Mobile/MobileStaffApi.php');
-assertMaa4b(!str_contains($api, '/inventory'), 'Staff-API hat noch kein Inventar');
+assertMaa4b(str_contains($api, "\$head === 'inventory'"), 'Staff-API liest das eigene Inventar');
 
 require $root . '/src/autoload.php';
 

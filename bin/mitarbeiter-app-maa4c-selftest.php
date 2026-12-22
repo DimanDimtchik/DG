@@ -70,7 +70,7 @@ function assertMaa4c(bool $ok, string $msg): void
 
 $plan = (string) file_get_contents($root . '/docs/MITARBEITER-APP-AUFTRAG-REST-PLAN.md');
 assertMaa4c(preg_match('/\|\s*MAA4c\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt MAA4c ab');
-assertMaa4c(str_contains($plan, 'Nächste Mini-ID: **MAA5a**'), 'Plan nennt MAA5a als nächsten Schritt');
+assertMaa4c(preg_match('/\|\s*MAA5a\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt das Inventar der Staff-API ab');
 
 $servicePath = $root . '/src/Hr/TeamAssetLocationService.php';
 assertMaa4c(is_file($servicePath), 'Lesedienst für den Fundort ist vorhanden');
@@ -91,8 +91,8 @@ $autoload = (string) file_get_contents($root . '/src/autoload.php');
 assertMaa4c(str_contains($autoload, 'TeamAssetLocationService'), 'Autoload kennt den Lesedienst');
 
 $api = (string) file_get_contents($root . '/src/Mobile/MobileStaffApi.php');
-assertMaa4c(!str_contains($api, '/inventory'), 'Staff-API hat noch kein Inventar');
-assertMaa4c(!str_contains($api, 'TeamAssetLocationService'), 'Staff-API nutzt den Fundhinweis noch nicht');
+assertMaa4c(str_contains($api, "\$head === 'inventory'"), 'Staff-API liest das eigene Inventar');
+assertMaa4c(str_contains($api, 'TeamAssetLocationService::hintForEquipment'), 'Staff-API nutzt den Fundhinweis');
 
 $appDir = $root . '/apps/mitarbeiter/lib';
 $appHit = false;
