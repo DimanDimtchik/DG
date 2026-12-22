@@ -101,7 +101,11 @@ bool apiIsSlotUnavailable(Object? source) {
 bool apiIsSessionExpired(Object? source) {
   if (apiCodeOf(source) == 'unauthorized') return true;
   final msg = (source is Map ? '${source['error'] ?? ''}' : '').toLowerCase();
-  return msg.contains('token ungültig') || msg.contains('token abgelaufen');
+  return msg.contains('token ungültig') ||
+      msg.contains('token abgelaufen') ||
+      msg.contains('token is invalid') ||
+      msg.contains('token has expired') ||
+      msg.contains('token is invalid or expired');
 }
 
 /// Rate-Limit (429 / rate_limited) — Auth oder API.

@@ -73,12 +73,18 @@ class ApiClient {
     return uri.replace(queryParameters: q);
   }
 
+  Map<String, String> get _languageHeader => {
+        'X-App-Language': AppCopy.language,
+      };
+
   Map<String, String> get _headers => {
         'Content-Type': 'application/json',
+        ..._languageHeader,
         if (token != null) 'Authorization': 'Bearer $token',
       };
 
   Map<String, String> get _authHeadersOnly => {
+        ..._languageHeader,
         if (token != null) 'Authorization': 'Bearer $token',
       };
 
@@ -251,6 +257,7 @@ class ApiClient {
           _u('/api/mobile/auth/refresh'),
           headers: {
             'Content-Type': 'application/json',
+            'X-App-Language': AppCopy.language,
             'Authorization': 'Bearer $t',
           },
           body: '{}',
@@ -377,6 +384,7 @@ class ApiClient {
   }) async {
     Future<(int, List<int>)> send() async {
       final req = http.MultipartRequest('POST', _u(path));
+      req.headers['X-App-Language'] = AppCopy.language;
       if (token != null) {
         req.headers['Authorization'] = 'Bearer $token';
       }
