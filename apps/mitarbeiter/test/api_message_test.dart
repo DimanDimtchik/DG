@@ -2,7 +2,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:dg_mitarbeiter/api_message.dart';
 import 'package:dg_mitarbeiter/api_base_url.dart';
 
+import 'catalog_harness.dart';
+
 void main() {
+  setUpAll(() async {
+    await bindTestCatalog();
+  });
+
   group('api_message', () {
     test('apiIsOk', () {
       expect(apiIsOk({'ok': true, 'data': {}}), isTrue);

@@ -1,17 +1,24 @@
 import 'package:dg_mitarbeiter/api_client.dart';
+import 'package:dg_mitarbeiter/app_locale.dart';
 import 'package:dg_mitarbeiter/clock_tab.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'catalog_harness.dart';
+
+late AppLocaleController _locale;
+
 void main() {
+  setUpAll(() async {
+    _locale = await bindTestCatalog();
+  });
+
   testWidgets('Stempel-Tab: Pull-to-refresh und Fehlerbanner bei Lade-Fehler', (tester) async {
     // Unerreichbare Basis-URL → menschlicher API-/Netzfehler, kein Crash.
     final client = ApiClient('http://127.0.0.1:1');
 
     await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(body: ClockTab(client: client)),
-      ),
+      catalogApp(ClockTab(client: client), locale: _locale),
     );
 
     expect(find.byType(RefreshIndicator), findsOneWidget);

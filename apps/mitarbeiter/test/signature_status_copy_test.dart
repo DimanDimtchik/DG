@@ -1,7 +1,13 @@
 import 'package:dg_mitarbeiter/profile_tab.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'catalog_harness.dart';
+
 void main() {
+  setUpAll(() async {
+    await bindTestCatalog();
+  });
+
   test('CTA wechselt nach aktiver Unterschrift', () {
     expect(signatureCtaLabel(hasActive: false), 'Unterschrift aufnehmen');
     expect(signatureCtaLabel(hasActive: true), 'Unterschrift ändern');

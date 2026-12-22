@@ -4,7 +4,13 @@ import 'package:dg_mitarbeiter/api_client.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 
+import 'catalog_harness.dart';
+
 void main() {
+  setUpAll(() async {
+    await bindTestCatalog();
+  });
+
   test('Offline/Timeout → fester CRM-Text ohne Exception-Dump', () {
     expect(
       ApiClient.humanMessage(cause: TimeoutException('x')),

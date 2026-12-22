@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'api_client.dart';
+import 'app_locale.dart';
 import 'language_choice.dart';
 import 'push_device.dart';
 import 'shell_page.dart';
@@ -65,7 +66,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Anmelden')),
+      appBar: AppBar(title: Text(appText(context, 'login.title'))),
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
@@ -73,19 +74,19 @@ class _LoginPageState extends State<LoginPage> {
           const SizedBox(height: 16),
           TextField(
             controller: _id,
-            decoration: const InputDecoration(
-              labelText: 'Kennung / E-Mail / Nachname / Nr.',
+            decoration: InputDecoration(
+              labelText: appText(context, 'login.identifier'),
             ),
           ),
           TextField(
             controller: _pin,
-            decoration: const InputDecoration(labelText: 'PIN'),
+            decoration: InputDecoration(labelText: appText(context, 'login.pin')),
             obscureText: true,
             keyboardType: TextInputType.number,
           ),
           if (_error != null) Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
           const SizedBox(height: 16),
-          FilledButton(onPressed: _busy ? null : _login, child: Text(_busy ? '…' : 'Anmelden')),
+          FilledButton(onPressed: _busy ? null : _login, child: Text(_busy ? '…' : appText(context, 'login.submit'))),
         ],
       ),
     );

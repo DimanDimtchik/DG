@@ -55,6 +55,15 @@ class AppCatalog {
   final Map<String, String> _de;
   final Map<String, String> _en;
 
+  /// Setzt Platzhalter `{name}` im Katalogtext.
+  String fill(String key, String language, Map<String, String> vars) {
+    var out = text(key, language);
+    vars.forEach((name, value) {
+      out = out.replaceAll('{$name}', value);
+    });
+    return out;
+  }
+
   /// Liest einen Katalogtext. Fehlt Englisch, erscheint der deutsche Text.
   /// Fehlt auch Deutsch, bleibt die Ausgabe leer. Der Schlüssel erscheint nicht.
   String text(String key, String language) {
@@ -118,7 +127,9 @@ class AppLocaleController extends ChangeNotifier {
   })  : catalog = catalog ?? AppCatalog(de: const {}, en: const {}),
         _language = normalizeAppLanguage(language).isEmpty
             ? appLanguageDe
-            : normalizeAppLanguage(language);
+            : normalizeAppLanguage(language) {
+    AppCopy.bind(this);
+  }
 
   AppCatalog catalog;
   String _language;
@@ -128,6 +139,9 @@ class AppLocaleController extends ChangeNotifier {
   Locale get locale => localeForAppLanguage(_language);
 
   String t(String key) => catalog.text(key, _language);
+
+  String fill(String key, Map<String, String> vars) =>
+      catalog.fill(key, _language, vars);
 
   Future<void> load({AssetBundle? bundle, Locale? device}) async {
     try {
@@ -140,6 +154,7 @@ class AppLocaleController extends ChangeNotifier {
     final deviceLocale =
         device ?? WidgetsBinding.instance.platformDispatcher.locale;
     _language = resolveAppLanguage(saved: saved, device: deviceLocale);
+    AppCopy.bind(this);
     notifyListeners();
   }
 
@@ -151,8 +166,41 @@ class AppLocaleController extends ChangeNotifier {
     _language = next;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(appLanguagePrefKey, next);
+    AppCopy.bind(this);
     notifyListeners();
   }
+}
+
+/// Aktiver Katalog für Texte ohne BuildContext.
+class AppCopy {
+  static AppLocaleController? _controller;
+
+  static void bind(AppLocaleController controller) {
+    _controller = controller;
+  }
+
+  static String get language => _controller?.language ?? appLanguageDe;
+
+  static String t(String key) => _controller?.t(key) ?? '';
+
+  static String fill(String key, Map<String, String> vars) =>
+      _controller?.fill(key, vars) ?? '';
+}
+
+String appText(BuildContext context, String key) {
+  final scope = AppLocaleScope.maybeOf(context);
+  if (scope != null) {
+    return scope.t(key);
+  }
+  return AppCopy.t(key);
+}
+
+String appFill(BuildContext context, String key, Map<String, String> vars) {
+  final scope = AppLocaleScope.maybeOf(context);
+  if (scope != null) {
+    return scope.fill(key, vars);
+  }
+  return AppCopy.fill(key, vars);
 }
 
 class AppLocaleScope extends InheritedNotifier<AppLocaleController> {
@@ -164,7 +212,7 @@ class AppLocaleScope extends InheritedNotifier<AppLocaleController> {
 
   static AppLocaleController of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppLocaleScope>();
-    assert(scope != null, 'AppLocaleScope fehlt');
+    assert(scope != null, 'AppLocaleScope missing');
     return scope!.notifier!;
   }
 

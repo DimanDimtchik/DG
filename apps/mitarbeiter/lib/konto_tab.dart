@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'api_client.dart';
+import 'app_locale.dart';
 import 'format_de.dart';
 
 class KontoTab extends StatefulWidget {
@@ -30,7 +31,7 @@ class _KontoTabState extends State<KontoTab> {
           _error = null;
         });
       } else {
-        setState(() => _error = res['error']?.toString() ?? 'Konto nicht ladbar');
+        setState(() => _error = res['error']?.toString() ?? AppCopy.t('account.load_failed'));
       }
     } catch (e) {
       if (!mounted) return;
@@ -53,14 +54,20 @@ class _KontoTabState extends State<KontoTab> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Text('Saldo: ${_data!['balance_display']} h', style: Theme.of(context).textTheme.headlineSmall),
+        Text(
+          appFill(context, 'account.balance', {'value': '${_data!['balance_display']}'}),
+          style: Theme.of(context).textTheme.headlineSmall,
+        ),
         const SizedBox(height: 12),
         ...lots.map((l) {
           final m = l as Map;
           return ListTile(
             title: Text('${m['remaining_display']} h'),
             subtitle: Text(
-              'Ang. ${formatDeDate(m['accrued_date'])} · bis ${formatDeDate(m['expires_at'])}',
+              appFill(context, 'account.lot', {
+                'from': formatDeDate(m['accrued_date']),
+                'until': formatDeDate(m['expires_at']),
+              }),
             ),
           );
         }),

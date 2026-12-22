@@ -1,8 +1,12 @@
 import 'package:dg_mitarbeiter/api_client.dart';
+import 'package:dg_mitarbeiter/app_locale.dart';
 import 'package:dg_mitarbeiter/inventory_tab.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'catalog_harness.dart';
+
+late AppLocaleController _locale;
 
 class _InventoryClient extends ApiClient {
   _InventoryClient(this.responses) : super('http://127.0.0.1:1');
@@ -51,19 +55,14 @@ Map<String, dynamic> _inventoryBody({
 }
 
 Widget _app(Widget child) {
-  return MaterialApp(
-    locale: const Locale('de', 'DE'),
-    supportedLocales: const [Locale('de', 'DE')],
-    localizationsDelegates: const [
-      GlobalMaterialLocalizations.delegate,
-      GlobalWidgetsLocalizations.delegate,
-      GlobalCupertinoLocalizations.delegate,
-    ],
-    home: Scaffold(body: child),
-  );
+  return catalogApp(child, locale: _locale);
 }
 
 void main() {
+  setUpAll(() async {
+    _locale = await bindTestCatalog();
+  });
+
   testWidgets('Leeres Inventar zeigt einen kurzen Satz', (tester) async {
     final client = _InventoryClient({
       '/api/mobile/staff/inventory': _inventoryBody(),

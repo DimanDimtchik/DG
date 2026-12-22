@@ -1,12 +1,21 @@
 import 'package:dg_mitarbeiter/api_client.dart';
+import 'package:dg_mitarbeiter/app_locale.dart';
 import 'package:dg_mitarbeiter/shell_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'catalog_harness.dart';
+
+late AppLocaleController _locale;
+
 /// MF5b: NavigationBar-Labels nach Shell-Pump (ohne Live-Login).
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUpAll(() async {
+    _locale = await bindTestCatalog();
+  });
 
   testWidgets('NavigationBar zeigt alle Tab-Labels', (tester) async {
     SharedPreferences.setMockInitialValues({});
@@ -17,9 +26,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
-      MaterialApp(
-        home: ShellPage(client: client),
-      ),
+      catalogApp(ShellPage(client: client), locale: _locale, scaffold: false),
     );
     await tester.pump();
 

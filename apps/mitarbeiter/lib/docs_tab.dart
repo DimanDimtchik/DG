@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 
 import 'api_client.dart';
+import 'app_locale.dart';
 import 'format_de.dart';
 
 /// Ob lokale Dateien nach Download geöffnet werden können (Desktop).
@@ -72,7 +73,7 @@ class _DocsTabState extends State<DocsTab> {
           _loadError = null;
         } else {
           _slots = [];
-          _loadError = res['error']?.toString() ?? 'Akte nicht ladbar.';
+          _loadError = res['error']?.toString() ?? AppCopy.t('docs.load_failed');
         }
       });
     } catch (e) {
@@ -107,7 +108,7 @@ class _DocsTabState extends State<DocsTab> {
       final path = file.path;
       if (path == null || path.isEmpty) {
         if (!mounted) return;
-        setState(() => _actionError = 'Die ausgewählte Datei konnte nicht gelesen werden.');
+        setState(() => _actionError = AppCopy.t('absence.file_unreadable'));
         return;
       }
       setState(() => _busyType = type);
@@ -127,11 +128,11 @@ class _DocsTabState extends State<DocsTab> {
           _actionError = null;
         });
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('$label hochgeladen.')),
+          SnackBar(content: Text(AppCopy.fill('docs.uploaded', {'label': label}))),
         );
       } else {
         setState(() {
-          _actionError = res['error']?.toString() ?? 'Upload fehlgeschlagen.';
+          _actionError = res['error']?.toString() ?? AppCopy.t('docs.upload_failed');
         });
       }
     } catch (e) {
@@ -152,13 +153,12 @@ class _DocsTabState extends State<DocsTab> {
   Future<void> _download(Map doc) async {
     final type = doc['type']?.toString() ?? '';
     if (type.isEmpty) {
-      setState(() => _actionError = 'Dokumenttyp fehlt — Download nicht möglich.');
+      setState(() => _actionError = AppCopy.t('docs.type_missing'));
       return;
     }
     if (kIsWeb) {
       setState(() {
-        _actionError =
-            'Download und Öffnen sind in der Browser-Version nicht verfügbar. Bitte die App oder das CRM nutzen.';
+        _actionError = AppCopy.t('docs.web_blocked');
       });
       return;
     }
@@ -175,7 +175,7 @@ class _DocsTabState extends State<DocsTab> {
     try {
       final bin = await widget.client.getBinary('/api/mobile/staff/documents/download', q);
       if (bin.bytes.isEmpty) {
-        throw ApiException('Die Datei ist leer oder konnte nicht geladen werden.');
+        throw ApiException(AppCopy.t('docs.empty_file'));
       }
       final name = (bin.filename?.trim().isNotEmpty == true)
           ? bin.filename!
@@ -189,8 +189,7 @@ class _DocsTabState extends State<DocsTab> {
 
       if (!docsCanOpenDownloadedFile()) {
         setState(() {
-          _actionError =
-              'Datei geladen, aber Öffnen/Teilen ist auf diesem Gerät in der App nicht möglich. Bitte im CRM öffnen.';
+          _actionError = AppCopy.t('docs.open_unsupported_device');
         });
         return;
       }
@@ -204,22 +203,21 @@ class _DocsTabState extends State<DocsTab> {
           await Process.start('xdg-open', [out.path]);
         } else {
           setState(() {
-            _actionError = 'Öffnen wird auf diesem System nicht unterstützt.';
+            _actionError = AppCopy.t('docs.open_unsupported');
           });
           return;
         }
       } catch (_) {
         if (!mounted) return;
         setState(() {
-          _actionError =
-              'Datei wurde gespeichert, ließ sich aber nicht automatisch öffnen. Bitte im CRM erneut versuchen.';
+          _actionError = AppCopy.t('docs.open_failed');
         });
         return;
       }
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Geöffnet: $safeName')),
+        SnackBar(content: Text(AppCopy.fill('docs.opened', {'name': safeName}))),
       );
     } catch (e) {
       if (!mounted) return;
@@ -258,12 +256,12 @@ class _DocsTabState extends State<DocsTab> {
               TextButton(
                 onPressed: onRetry,
                 child: Text(
-                  'Erneut',
+                  appText(context, 'common.retry'),
                   style: TextStyle(color: theme.colorScheme.onErrorContainer),
                 ),
               ),
             IconButton(
-              tooltip: 'Schließen',
+              tooltip: appText(context, 'common.close'),
               onPressed: onDismiss,
               icon: Icon(Icons.close, color: theme.colorScheme.onErrorContainer),
             ),
@@ -320,7 +318,7 @@ class _DocsTabState extends State<DocsTab> {
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
           child: Text(
-            'Personalakte — Dokumente ansehen und fehlende Dateien anhängen (PDF/JPG/PNG/WEBP).',
+            appText(context, 'docs.intro'),
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -330,7 +328,7 @@ class _DocsTabState extends State<DocsTab> {
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
             child: Text(
-              'Hinweis: Automatisches Öffnen von Dateien ist auf diesem Gerät nicht verfügbar.',
+              appText(context, 'docs.open_hint'),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -340,7 +338,7 @@ class _DocsTabState extends State<DocsTab> {
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
             child: Text(
-              'Hinweis: Im Browser ist Download/Öffnen eingeschränkt — bitte die App nutzen.',
+              appText(context, 'docs.web_hint'),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -355,13 +353,13 @@ class _DocsTabState extends State<DocsTab> {
                   Icon(Icons.folder_open_outlined, size: 40, color: theme.colorScheme.onSurfaceVariant),
                   const SizedBox(height: 10),
                   Text(
-                    'Noch keine Dokumente in der Akte.',
+                    appText(context, 'docs.none'),
                     textAlign: TextAlign.center,
                     style: theme.textTheme.titleMedium,
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Sobald Dokumenttypen verfügbar sind, können Sie Dateien hier anhängen.',
+                    appText(context, 'docs.none_hint'),
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
@@ -375,7 +373,7 @@ class _DocsTabState extends State<DocsTab> {
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
             child: Text(
-              'Noch keine Dateien hinterlegt. Sie können fehlende Dokumente unten anhängen.',
+              appText(context, 'docs.no_files'),
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -411,7 +409,10 @@ class _DocsTabState extends State<DocsTab> {
                         TextButton.icon(
                           onPressed: () => _upload(type, label),
                           icon: Icon(multi ? Icons.note_add_outlined : Icons.upload_file),
-                          label: Text(files.isEmpty ? 'Anhängen' : (multi ? 'Weitere' : 'Ersetzen')),
+                          label: Text(appText(
+                            context,
+                            files.isEmpty ? 'docs.attach' : (multi ? 'docs.more' : 'docs.replace'),
+                          )),
                         ),
                     ],
                   ),
@@ -419,7 +420,7 @@ class _DocsTabState extends State<DocsTab> {
                     Padding(
                       padding: const EdgeInsets.only(bottom: 4, top: 2),
                       child: Text(
-                        'Noch kein Dokument hinterlegt.',
+                        appText(context, 'docs.slot_empty'),
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
@@ -438,10 +439,10 @@ class _DocsTabState extends State<DocsTab> {
                               ? Icons.image_outlined
                               : Icons.picture_as_pdf_outlined,
                         ),
-                        title: Text('${doc['name'] ?? 'Datei'}'),
+                        title: Text('${doc['name'] ?? appText(context, 'docs.file')}'),
                         subtitle: uploaded.isEmpty
                             ? null
-                            : Text('Hochgeladen: ${formatDeDateTime(uploaded)}'),
+                            : Text(appFill(context, 'docs.uploaded_at', {'when': formatDeDateTime(uploaded)})),
                         trailing: downloading
                             ? const SizedBox(
                                 width: 22,
@@ -449,7 +450,7 @@ class _DocsTabState extends State<DocsTab> {
                                 child: CircularProgressIndicator(strokeWidth: 2),
                               )
                             : IconButton(
-                                tooltip: canOpen ? 'Öffnen' : 'Laden',
+                                tooltip: appText(context, canOpen ? 'docs.open' : 'docs.download'),
                                 onPressed: () => _download(doc),
                                 icon: Icon(canOpen ? Icons.open_in_new : Icons.download_outlined),
                               ),

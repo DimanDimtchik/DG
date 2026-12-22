@@ -8,6 +8,7 @@ import 'package:flutter/rendering.dart';
 
 import 'api_client.dart';
 import 'api_message.dart';
+import 'app_locale.dart';
 import 'format_de.dart';
 
 /// ES6b: Minimal-UI Unterschrift aufnehmen + speichern (source=app).
@@ -48,7 +49,7 @@ class _SignaturePageState extends State<SignaturePage> {
       if (!mounted) return;
       if (!apiIsOk(res)) {
         setState(() {
-          _error = apiUserMessage(res, fallback: 'Unterschrift nicht ladbar.');
+          _error = apiUserMessage(res, fallback: AppCopy.t('signature.load_failed'));
           _busy = false;
         });
         return;
@@ -65,7 +66,7 @@ class _SignaturePageState extends State<SignaturePage> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = apiUserMessage(e, fallback: 'Unterschrift nicht ladbar.');
+        _error = apiUserMessage(e, fallback: AppCopy.t('signature.load_failed'));
         _busy = false;
       });
     }
@@ -80,7 +81,7 @@ class _SignaturePageState extends State<SignaturePage> {
 
   Future<void> _savePad() async {
     if (!_dirty) {
-      setState(() => _error = 'Bitte zuerst unterschreiben.');
+      setState(() => _error = AppCopy.t('signature.need_draw'));
       return;
     }
     setState(() {
@@ -91,7 +92,7 @@ class _SignaturePageState extends State<SignaturePage> {
     try {
       final png = await _padToPng();
       if (png == null || png.isEmpty) {
-        throw Exception('Zeichnung konnte nicht gelesen werden.');
+        throw Exception(AppCopy.t('signature.draw_unreadable'));
       }
       final res = await widget.client.post('/api/mobile/staff/signature', {
         'png_base64': base64Encode(png),
@@ -99,7 +100,7 @@ class _SignaturePageState extends State<SignaturePage> {
       if (!mounted) return;
       if (!apiIsOk(res)) {
         setState(() {
-          _error = apiUserMessage(res, fallback: 'Speichern fehlgeschlagen.');
+          _error = apiUserMessage(res, fallback: AppCopy.t('signature.save_failed'));
           _busy = false;
         });
         return;
@@ -110,7 +111,7 @@ class _SignaturePageState extends State<SignaturePage> {
             ? Map<String, dynamic>.from(data['active'] as Map)
             : null;
         _hasCrmUser = data['has_crm_user'] != false;
-        _info = data['message']?.toString() ?? 'Aktive Unterschrift gespeichert.';
+        _info = data['message']?.toString() ?? AppCopy.t('signature.saved');
         _busy = false;
         _savedOk = _active != null;
       });
@@ -118,7 +119,7 @@ class _SignaturePageState extends State<SignaturePage> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = apiUserMessage(e, fallback: 'Speichern fehlgeschlagen.');
+        _error = apiUserMessage(e, fallback: AppCopy.t('signature.save_failed'));
         _busy = false;
       });
     }
@@ -143,7 +144,7 @@ class _SignaturePageState extends State<SignaturePage> {
       final file = picked.files.first;
       final path = file.path;
       if (path == null || path.isEmpty) {
-        throw Exception('Dateipfad fehlt.');
+        throw Exception(AppCopy.t('signature.path_missing'));
       }
       final res = await widget.client.postMultipart(
         '/api/mobile/staff/signature',
@@ -155,7 +156,7 @@ class _SignaturePageState extends State<SignaturePage> {
       if (!mounted) return;
       if (!apiIsOk(res)) {
         setState(() {
-          _error = apiUserMessage(res, fallback: 'Upload fehlgeschlagen.');
+          _error = apiUserMessage(res, fallback: AppCopy.t('signature.upload_failed'));
           _busy = false;
         });
         return;
@@ -166,7 +167,7 @@ class _SignaturePageState extends State<SignaturePage> {
             ? Map<String, dynamic>.from(data['active'] as Map)
             : null;
         _hasCrmUser = data['has_crm_user'] != false;
-        _info = data['message']?.toString() ?? 'Aktive Unterschrift gespeichert.';
+        _info = data['message']?.toString() ?? AppCopy.t('signature.saved');
         _busy = false;
         _savedOk = _active != null;
       });
@@ -174,7 +175,7 @@ class _SignaturePageState extends State<SignaturePage> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = apiUserMessage(e, fallback: 'Upload fehlgeschlagen.');
+        _error = apiUserMessage(e, fallback: AppCopy.t('signature.upload_failed'));
         _busy = false;
       });
     }
@@ -200,24 +201,22 @@ class _SignaturePageState extends State<SignaturePage> {
         Navigator.of(context).pop(_savedOk);
       },
       child: Scaffold(
-      appBar: AppBar(title: const Text('Unterschrift')),
+      appBar: AppBar(title: Text(appText(context, 'signature.title'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
         children: [
           Text(
-            'Zweck: Unterschriftsbild für Briefe und E-Mails im CRM. '
-            'Einfache elektronische Unterschrift — keine Schriftform und keine qualifizierte Signatur (QES). '
-            'Vorherige Versionen bleiben in der Historie und werden hier nicht gelöscht.',
+            appText(context, 'signature.purpose'),
             style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 12),
           if (!_hasCrmUser)
             Card(
               color: theme.colorScheme.errorContainer,
-              child: const Padding(
-                padding: EdgeInsets.all(14),
+              child: Padding(
+                padding: const EdgeInsets.all(14),
                 child: Text(
-                  'Kein CRM-Benutzer mit Ihrem Kontakt verknüpft. Bitte Personal/HR melden.',
+                  appText(context, 'signature.no_user_detail'),
                 ),
               ),
             ),
@@ -234,7 +233,7 @@ class _SignaturePageState extends State<SignaturePage> {
                         const Icon(Icons.check_circle_outline, color: Color(0xFF15803D)),
                         const SizedBox(width: 8),
                         Text(
-                          'Aktive Unterschrift',
+                          appText(context, 'signature.active_title'),
                           style: theme.textTheme.titleMedium?.copyWith(
                             color: const Color(0xFF15803D),
                             fontWeight: FontWeight.w700,
@@ -243,8 +242,8 @@ class _SignaturePageState extends State<SignaturePage> {
                       ],
                     ),
                     const SizedBox(height: 6),
-                    Text('Quelle: ${_active!['source'] ?? '—'}'),
-                    if (since.isNotEmpty) Text('Seit: $since'),
+                    Text(appFill(context, 'profile.source', {'source': '${_active!['source'] ?? '—'}'})),
+                    if (since.isNotEmpty) Text(appFill(context, 'signature.since', {'since': since})),
                   ],
                 ),
               ),
@@ -255,13 +254,13 @@ class _SignaturePageState extends State<SignaturePage> {
               child: Padding(
                 padding: const EdgeInsets.all(14),
                 child: Text(
-                  'Noch keine aktive Unterschrift hinterlegt.',
+                  appText(context, 'signature.none_stored'),
                   style: theme.textTheme.bodyMedium,
                 ),
               ),
             ),
           const SizedBox(height: 8),
-          Text('Neu zeichnen', style: theme.textTheme.titleMedium),
+          Text(appText(context, 'signature.draw'), style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
           DecoratedBox(
             decoration: BoxDecoration(
@@ -308,16 +307,16 @@ class _SignaturePageState extends State<SignaturePage> {
             children: [
               OutlinedButton(
                 onPressed: _busy || !_hasCrmUser ? null : _clearPad,
-                child: const Text('Leeren'),
+                child: Text(appText(context, 'signature.clear')),
               ),
               FilledButton(
                 onPressed: _busy || !_hasCrmUser ? null : _savePad,
-                child: const Text('Zeichnung speichern'),
+                child: Text(appText(context, 'signature.save_draw')),
               ),
               OutlinedButton.icon(
                 onPressed: _busy || !_hasCrmUser ? null : _pickUpload,
                 icon: const Icon(Icons.upload_file),
-                label: const Text('PNG/WebP laden'),
+                label: Text(appText(context, 'signature.upload')),
               ),
             ],
           ),

@@ -6,6 +6,7 @@ import 'package:http_parser/http_parser.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'app_locale.dart';
 import 'format_de.dart';
 
 /// Prefs-Keys für Auth-Session (keine Secrets außer dem Bearer-Token).
@@ -63,7 +64,7 @@ class ApiClient {
   static const Duration requestTimeout = Duration(seconds: 20);
 
   /// Einheitlicher Offline-/Timeout-Text (MF2c) — nie Stacktrace in der UI.
-  static const String offlineMessage = 'Keine Verbindung zur CRM-Adresse.';
+  static String get offlineMessage => AppCopy.t('api.offline_crm');
 
   Uri _u(String path, [Map<String, String>? q]) {
     final base = Uri.parse(baseUrl);
@@ -143,25 +144,25 @@ class ApiClient {
     if (fromBody != null && fromBody.isNotEmpty) return fromBody;
 
     if (statusCode == 401) {
-      return 'Sitzung abgelaufen. Bitte erneut anmelden.';
+      return AppCopy.t('api.unauthorized');
     }
     if (statusCode == 403) {
-      return 'Keine Berechtigung für diese Aktion.';
+      return AppCopy.t('api.forbidden');
     }
     if (statusCode == 404) {
-      return 'Die angeforderte Funktion wurde nicht gefunden.';
+      return AppCopy.t('api.http_not_found');
     }
     if (statusCode == 405) {
-      return 'Diese Aktion ist so nicht erlaubt.';
+      return AppCopy.t('api.http_method');
     }
     if (statusCode == 503) {
-      return 'Der Dienst ist vorübergehend nicht erreichbar.';
+      return AppCopy.t('api.http_unavailable');
     }
     if (statusCode != null && statusCode >= 500) {
-      return 'Am Server ist ein Fehler aufgetreten. Bitte später erneut versuchen.';
+      return AppCopy.t('api.http_server');
     }
     if (statusCode != null && statusCode >= 400) {
-      return 'Die Anfrage wurde abgelehnt ($statusCode).';
+      return AppCopy.fill('api.http_rejected', {'status': '$statusCode'});
     }
 
     if (isOfflineCause(cause)) return offlineMessage;
@@ -169,18 +170,18 @@ class ApiClient {
     if (cause != null) {
       final raw = cause.toString().replaceFirst('Invalid argument(s): ', '').trim();
       if (raw.isEmpty || raw.startsWith('FormatException')) {
-        return 'Unerwartete Antwort vom Server.';
+        return AppCopy.t('api.bad_response');
       }
       // Keine Exception-/Error-Klassenstrings in der UI (Stacktrace-Schutz).
       if (raw.contains('Exception') ||
           raw.contains('Error:') ||
           raw.contains('\n') ||
           raw.contains('#')) {
-        return 'Die Anfrage ist fehlgeschlagen. Bitte erneut versuchen.';
+        return AppCopy.t('api.request_failed');
       }
       return raw;
     }
-    return 'Unerwartete Antwort vom Server.';
+    return AppCopy.t('api.bad_response');
   }
 
   /// Einheitliche UI-Meldung aus catch (ApiException oder Transport).
