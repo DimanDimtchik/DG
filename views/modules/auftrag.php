@@ -643,7 +643,7 @@ $fmtDateTime = static function (string $iso): string {
 
       <section class="dg-panel">
         <h2 class="dg-subsection-title"><?= OrderUiText::e('Historie') ?></h2>
-        <p class="dg-field-hint"><?= OrderUiText::e('Jeder Standwechsel und jede Zuweisung bleibt mit Person und Zeitpunkt lesbar.') ?></p>
+        <p class="dg-field-hint"><?= OrderUiText::e('Jeder Standwechsel, jede Zuweisung und jede Bemerkung bleibt mit Person und Zeitpunkt lesbar.') ?></p>
         <?php
           CrmDataTable::make(
               [
@@ -679,6 +679,18 @@ $fmtDateTime = static function (string $iso): string {
                           $to = trim((string) ($row['to_label'] ?? ''));
 
                           return View::escape($to !== '' ? OrderUiText::shown($to) : '—');
+                      },
+                  ],
+                  [
+                      'key' => 'note',
+                      'label' => OrderUiText::shown('Bemerkung'),
+                      'cell' => static function (array $row): string {
+                          if ((string) ($row['kind'] ?? '') !== 'note') {
+                              return View::escape('—');
+                          }
+                          $note = trim((string) ($row['note'] ?? ''));
+
+                          return View::escape($note !== '' ? $note : '—');
                       },
                   ],
               ],

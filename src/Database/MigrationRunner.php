@@ -519,6 +519,7 @@ final class MigrationRunner
                 && self::columnExists($pdo, 'dg_order_job_assignees', 'released_at')
                 && self::columnExists($pdo, 'dg_order_job_assignees', 'created_by')
                 && self::columnExists($pdo, 'dg_order_job_assignees', 'open_assignment'),
+            '195_order_job_event_contact.sql' => self::columnExists($pdo, 'dg_order_job_events', 'created_by_contact_id'),
             default => false,
         };
     }
@@ -714,6 +715,7 @@ final class MigrationRunner
             '190_article_standard_import.sql' => true,
             '191_order_job_schedule.sql' => true,
             '194_order_job_assignees.sql' => true,
+            '195_order_job_event_contact.sql' => true,
         ];
     }
 

@@ -47,6 +47,24 @@ final class OrderJobRepository
     }
 
     /**
+     * Kontakt als Person eines Ereignisses. Fehlt die Spalte, bleibt die bisherige Lesart.
+     * SELECT-Probe, damit der SQLite-Selftest ohne SHOW COLUMNS auskommt.
+     */
+    public static function eventContactColumnReady(): bool
+    {
+        if (!self::eventsReady()) {
+            return false;
+        }
+        try {
+            Database::pdo()->query('SELECT created_by_contact_id FROM dg_order_job_events LIMIT 0');
+
+            return true;
+        } catch (Throwable) {
+            return false;
+        }
+    }
+
+    /**
      * @return array<string, mixed>|null
      */
     public static function findById(int $id): ?array
@@ -249,21 +267,46 @@ final class OrderJobRepository
         }
 
         $createdBy = (int) ($row['created_by'] ?? 0);
-        $stmt = Database::pdo()->prepare(
-            'INSERT INTO dg_order_job_events (
-                job_id, kind, from_value, to_value, note, created_by
-            ) VALUES (
-                :job_id, :kind, :from_value, :to_value, :note, :created_by
-            )'
-        );
-        $stmt->execute([
-            'job_id' => $jobId,
-            'kind' => trim((string) ($row['kind'] ?? '')),
-            'from_value' => trim((string) ($row['from_value'] ?? '')),
-            'to_value' => trim((string) ($row['to_value'] ?? '')),
-            'note' => trim((string) ($row['note'] ?? '')),
-            'created_by' => $createdBy > 0 ? $createdBy : null,
-        ]);
+        $contactId = (int) ($row['created_by_contact_id'] ?? 0);
+        $withContact = self::eventContactColumnReady();
+        if ($contactId > 0 && !$withContact) {
+            throw new RuntimeException('Die Person der Bemerkung ist noch nicht angelegt.');
+        }
+
+        if ($withContact) {
+            $stmt = Database::pdo()->prepare(
+                'INSERT INTO dg_order_job_events (
+                    job_id, kind, from_value, to_value, note, created_by, created_by_contact_id
+                ) VALUES (
+                    :job_id, :kind, :from_value, :to_value, :note, :created_by, :created_by_contact_id
+                )'
+            );
+            $stmt->execute([
+                'job_id' => $jobId,
+                'kind' => trim((string) ($row['kind'] ?? '')),
+                'from_value' => trim((string) ($row['from_value'] ?? '')),
+                'to_value' => trim((string) ($row['to_value'] ?? '')),
+                'note' => trim((string) ($row['note'] ?? '')),
+                'created_by' => $createdBy > 0 ? $createdBy : null,
+                'created_by_contact_id' => $contactId > 0 ? $contactId : null,
+            ]);
+        } else {
+            $stmt = Database::pdo()->prepare(
+                'INSERT INTO dg_order_job_events (
+                    job_id, kind, from_value, to_value, note, created_by
+                ) VALUES (
+                    :job_id, :kind, :from_value, :to_value, :note, :created_by
+                )'
+            );
+            $stmt->execute([
+                'job_id' => $jobId,
+                'kind' => trim((string) ($row['kind'] ?? '')),
+                'from_value' => trim((string) ($row['from_value'] ?? '')),
+                'to_value' => trim((string) ($row['to_value'] ?? '')),
+                'note' => trim((string) ($row['note'] ?? '')),
+                'created_by' => $createdBy > 0 ? $createdBy : null,
+            ]);
+        }
 
         return (int) Database::pdo()->lastInsertId();
     }
@@ -280,6 +323,18 @@ final class OrderJobRepository
             return [];
         }
 
+        $withContact = self::eventContactColumnReady();
+        $contactSelect = $withContact
+            ? ',
+                e.created_by_contact_id,
+                c.display_name AS contact_display_name,
+                c.company_name AS contact_company_name,
+                c.first_name AS contact_first_name,
+                c.last_name AS contact_last_name'
+            : '';
+        $contactJoin = $withContact
+            ? ' LEFT JOIN dg_contacts c ON c.id = e.created_by_contact_id'
+            : '';
         $stmt = Database::pdo()->prepare(
             'SELECT
                 e.id,
@@ -291,9 +346,11 @@ final class OrderJobRepository
                 e.created_at,
                 e.created_by,
                 u.display_name AS actor_display_name,
-                u.username AS actor_username
+                u.username AS actor_username'
+            . $contactSelect . '
              FROM dg_order_job_events e
-             LEFT JOIN dg_users u ON u.id = e.created_by
+             LEFT JOIN dg_users u ON u.id = e.created_by'
+            . $contactJoin . '
              WHERE e.job_id = :job_id
              ORDER BY e.created_at ASC, e.id ASC'
         );
@@ -313,8 +370,13 @@ final class OrderJobRepository
                 'note' => (string) ($row['note'] ?? ''),
                 'created_at' => (string) ($row['created_at'] ?? ''),
                 'created_by' => (int) ($row['created_by'] ?? 0),
+                'created_by_contact_id' => (int) ($row['created_by_contact_id'] ?? 0),
                 'actor_display_name' => (string) ($row['actor_display_name'] ?? ''),
                 'actor_username' => (string) ($row['actor_username'] ?? ''),
+                'contact_display_name' => (string) ($row['contact_display_name'] ?? ''),
+                'contact_company_name' => (string) ($row['contact_company_name'] ?? ''),
+                'contact_first_name' => (string) ($row['contact_first_name'] ?? ''),
+                'contact_last_name' => (string) ($row['contact_last_name'] ?? ''),
             ];
         }
 
