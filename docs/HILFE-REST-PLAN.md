@@ -2,11 +2,12 @@
 
 > **Eine Chat-Session = eine Mini-ID.** Mensch prüft PR und merged. Agent merged **nicht**.
 > Ziel: Im Menü neben Einstellungen steht **Hilfe**. Die Hauptseite hat ein Suchfeld und die Liste aller Einträge. Die Detailansicht zeigt die Einzelheiten eines Feldes.
+> Daneben steht in diesem Plan der Git-Umbau: Hauptstrang `master`, Ast `dev`, kurzer Branch von `dev`, Live-Code und Dev-Code getrennt.
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.
 > Videos bleiben die Akademie-Clips nach [`akademie/VIDEO-REGELN.md`](akademie/VIDEO-REGELN.md).
-> **Nicht** diese Serie: Vorankündigung nach dem Login · Branch `dev` · zweiter Code-Ordner · phpDocumentor · neue Suche mit eigenem Dienst · ComfyUI · jedes bestehende Feld auf einmal · Hilfe für Kundenkonten.
+> **Nicht** diese Serie: Vorankündigung nach dem Login · phpDocumentor · neue Suche mit eigenem Dienst · ComfyUI · jedes bestehende Feld auf einmal · Hilfe für Kundenkonten.
 
-Stand: **2026-12-23** — **KH0 ✅** Plan. Als Nächstes **KH1**. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Diese Serie braucht keine Migration.
+Stand: **2026-12-23** — **KH0 ✅** Plan. Als Nächstes **KH1**. Git-Umbau steht in diesem Plan, Welle danach. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Die Hilfe-Seiten brauchen keine Migration.
 
 ---
 
@@ -17,7 +18,7 @@ Stand: **2026-12-23** — **KH0 ✅** Plan. Als Nächstes **KH1**. Letzte Migrat
 | **Eine ID** | Ein Chat baut nur die Mini-ID aus dem Prompt. |
 | **Ganzen Plan lesen** | Ziel, Regeln, Entscheidungen, eigene ID. Andere IDs nicht bauen. |
 | **Nur genannte Dateien** | Öffnen und ändern nur die Dateien der Mini-ID. |
-| **Benannter Selftest** | Jede Code-ID nennt `php bin/hilfe-<id>-selftest.php`. UI zusätzlich den Guard. |
+| **Benannter Selftest** | Jede Hilfe-Code-ID nennt `php bin/hilfe-<id>-selftest.php`. UI zusätzlich den Guard. Git-IDs nennen die Prüfung in der Tabelle. |
 | **Kein Vorgriff** | Keine Seite, kein Feld und kein Video einer späteren ID. |
 | **Katalog als Datei** | Einträge liegen unter `locales/{sprache}/help/`. Keine Tabelle, kein Suchserver. |
 | **Vorhandene Videos** | Die Detailansicht verlinkt Akademie-Module. Kein zweiter Player. |
@@ -59,6 +60,8 @@ Fehlt eine Prüfung im Code, steht das so in der Doku. Die Doku erfindet keine R
 | Akademie | Kurse und Feldvideos, unter anderem die Kontaktfelder. |
 | Umsatzsteueridentifikationsnummer | Kontaktmaske: Textfeld `vat_id`. Firma: eigener Wert in den Einstellungen. `CompanySettings` kürzt Leerzeichen. Eine Formatprüfung gibt es an diesen Stellen nicht. |
 | Letzte Anmeldung | Für diese Serie ohne Belang. |
+| Git | Nur Branch `master`. Feature-Branch geht per Pull Request nach `master`. |
+| Code auf dem Server | Ein Baum `/var/www/dg-crm/shared/`. Alle Instanzen, auch Dev `ganz-om.de`, lesen denselben Stand. |
 
 `docs/` wird beim Shared-Core-Upload nicht mitkopiert. `locales/` schon. Der Katalog gehört deshalb nach `locales/`.
 
@@ -67,8 +70,8 @@ Fehlt eine Prüfung im Code, steht das so in der Doku. Die Doku erfindet keine R
 ## Regeln
 
 1. Nur die eine Mini-ID aus dem Prompt ausführen.
-2. Reihenfolge **KH1 → KH2 → …**. Nicht springen.
-3. Gleicher Code für alle Instanzen. Kein Firmenname und kein Personenname im Katalog.
+2. Reihenfolge **KH1 → KH2 → … → KH6**, danach **KG1 → KG2 → … → KG5**. Nicht springen.
+3. Gleicher Produktcode für alle Instanzen. Nach dem Git-Umbau unterscheidet sich nur der freigegebene Stand. Kein Firmenname und kein Personenname im Katalog.
 4. Sichtbare Texte über `UiLocale`, Deutsch und Englisch. Kein Plan-Code in der Oberfläche.
 5. UI nur Katalog-Klassen. Suchfeld in `.dg-form` und `.dg-field`. Liste als `.dg-table`. Aktion als `.dg-button`.
 6. **Hilfe** sehen alle CRM-Benutzer, auch wenn sie Einstellungen nicht öffnen dürfen. Kundenkonten sehen die Seite nicht.
@@ -88,6 +91,11 @@ Fehlt eine Prüfung im Code, steht das so in der Doku. Die Doku erfindet keine R
 | E6 | Ein Video erscheint nur, wenn das Akademie-Modul auf dieser Instanz eine Datei hat. Sonst steht der Clip-Name ohne toten Link. |
 | E7 | **KH4** schreibt nur zwei Einträge: Umsatzsteueridentifikationsnummer am Kontakt und an der Firma. Weitere Felder kommen in eigenen späteren IDs, sobald diese Serie die Seiten trägt. |
 | E8 | Ein späteres neues oder geändertes Feld bekommt seinen Eintrag in derselben Arbeit. Diese Serie holt den Altbestand nicht in einem Zug nach. |
+| E9 | Hauptstrang ist `master`. Daneben läuft `dev`. Jede neue Idee oder jeder Plan bekommt einen kurzen Branch von `dev`. |
+| E10 | Nach Implementierung und Test geht der Branch nach `dev`. Wenn `ganz-om.de` auf diesem `dev`-Stand stabil läuft, geht `dev` nach `master`. Danach wird `master` zurück nach `dev` übernommen. |
+| E11 | Alle Instanzen außer der Dev-Instanz lesen `master`. Nur `ganz-om.de` liest `dev`. Live-Code bleibt `/var/www/dg-crm/shared/`. Dev-Code liegt in `/var/www/dg-crm/dev/`. Die Instanz-Hülle `instances/ganz-om.de` bleibt Datenbank, Config und Speicher. |
+| E12 | Bevor ein Branch nach `dev` geht, hat jedes neue oder geänderte Feld seinen Hilfe-Eintrag. Das veröffentlichte Video kommt von der fertigen Maske auf dem Dev-Stand. |
+| E13 | Bis **KG4** den Server umstellt, gelten die heutigen Regeln: testen auf Dev, Merge nach `master`, Upload nach `shared/`. Die Hilfe-IDs **KH1–KH6** laufen in dieser Übergangszeit. |
 
 ### Eintrag, Mindestfelder
 
@@ -117,9 +125,34 @@ KH4 schreibt den Zweck ausführlich. Beim Kontakt nennt der Eintrag die Kontaktm
 
 ---
 
+## Git-Umbau
+
+Heute gibt es nur `master`. Ein Upload zum Testen auf `ganz-om.de` ändert denselben Code, den die anderen Instanzen lesen. Der Umbau trennt den freigegebenen Stand vom Dev-Stand.
+
+```text
+kurzer Branch  →  dev  →  master
+                     ↑        │
+                     └────────┘  nach dem Live-Gang master zurück nach dev
+```
+
+| ID | Aufgabe | Dateien | Prüfung | Status |
+|----|---------|---------|---------|--------|
+| KG1 | Regeln: `master`, `dev`, kurzer Branch von `dev`, Rückführung nach dem Live-Gang | `AGENTS.md`, `docs/TODOS.md`, `docs/HILFE-REST-PLAN.md` | Regeln nennen den neuen Ablauf. Noch kein Server-Schnitt. | [ ] |
+| KG2 | Branch `dev` von `master` anlegen und nach `origin` schieben | kein Produktcode | `origin/dev` zeigt auf denselben Stand wie `master` beim Anlegen | [ ] |
+| KG3 | Upload trennen: `shared/` bleibt `master`, Dev-Baum wird `dev` | `bin/*-shared-core.sh`, `bin/*-shared-core.bat`, `docs/CLOUD-AGENT-ACCESS.md` | Skript schreibt `master` nur nach `shared/`. Dev-Upload schreibt nur nach `/var/www/dg-crm/dev/`. | [ ] |
+| KG4 | Dev-Instanz liest den Dev-Baum. Live-Instanzen lesen weiter `shared/` | Server: nginx, `DG_SHARED_ROOT`, Cron von `ganz-om.de`. Ops-Notiz in `docs/CLOUD-AGENT-ACCESS.md` | `ganz-om.de` liefert den `dev`-Stand. Eine Live-Instanz liefert weiter `master`. | [ ] |
+| KG5 | Closeout: `dev` nach `master`, danach `master` zurück nach `dev`. Plan und `TODOS.md` abhaken | `docs/HILFE-REST-PLAN.md`, `docs/TODOS.md` | Beide Branches stehen. Plan nennt den Umbau erledigt. | [ ] |
+
+**Chat-Prompt Git:** `Nur Mini-ID KG1 laut docs/HILFE-REST-PLAN.md. Keine anderen Dateien außer den genannten.`
+
+KG1 ändert die Arbeitsregeln. KG2 legt nur den Branch an. KG3 ändert die Upload-Skripte. KG4 stellt den Server um und braucht die Freigabe für diesen einen Host. KG5 schließt den Umbau, wenn `dev` einmal stabil nach `master` gegangen ist.
+
+Eine Migration darf zuerst nur die Dev-Datenbank ändern. Gleicher Produktcode bleibt die Regel. Der Unterschied ist der Git-Stand, kein Sondercode pro Domain.
+
+---
+
 ## Später, eigene Serie
 
 - Vorankündigung nach dem Login, auch für Benutzer, die mehrere Updates verpasst haben.
 - Feldhilfe direkt an der Maske.
 - Weitere Bereiche, ein Bereich pro Mini-ID.
-- Branch `dev` und getrennter Dev-Code, erst nach eigener Entscheidung.
