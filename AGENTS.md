@@ -47,7 +47,7 @@ kurzer Branch von dev  →  dev  →  master
 | **Live-Code** | `/var/www/dg-crm/shared/` liest `master`. |
 | **Dev-Code** | `/var/www/dg-crm/dev/` liest `dev`. Die Instanz-Hülle `instances/ganz-om.de` bleibt Datenbank, Config und Speicher. |
 | **Gleicher Code** | Kein Sondercode pro Domain. Der Unterschied ist der Git-Stand. |
-| **Nach KG4** | `ganz-om.de` liest `/var/www/dg-crm/dev/`. Live-Instanzen lesen `/var/www/dg-crm/shared/`. **KG5** schließt den Umbau, wenn `dev` einmal stabil nach `master` gegangen ist. |
+| **Nach dem Umbau** | `ganz-om.de` liest `/var/www/dg-crm/dev/`. Live-Instanzen lesen `/var/www/dg-crm/shared/`. Der Git-Umbau ist abgeschlossen. |
 
 ### Server und Instanzen
 

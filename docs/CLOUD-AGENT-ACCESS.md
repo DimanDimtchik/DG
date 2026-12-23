@@ -109,7 +109,7 @@ Fingerprint Private Key (Kontrolle): `SHA256:NdD/16ZECAYrAseVb1EruVevqRag0jTOv9N
 | `DG_ALLINKL_*` | `w0217246` | dg.ganz-om.de, ganz-soft.de, kontur-cosmetics.de | `bin/cloud-agent-ssh-setup.sh` |
 | `IQ_ALLINKL_*` | `w01f1176` | ma.iqstrom.com, iqstrom.com, iq-strom.de, cloud.iqstrom.com, **office.iqstrom.com** | `bin/cloud-agent-iq-ssh-setup.sh` |
 
-**Live CRM (Instanzen auf GEX):** Code-Upload nur Shared Core — `bash bin/cloud-agent-hetzner-ssh-setup.sh` → `bash bin/*-shared-core.sh` schreibt `master` nur nach `/var/www/dg-crm/shared/` (`Hetzner_*` / `Hetrzner_Host`). Dev-Upload: `bash bin/*-shared-core.sh --dev` schreibt `dev` nur nach `/var/www/dg-crm/dev/`. Seit **KG4** liest `ganz-om.de` den Dev-Baum. Live-Instanzen lesen weiter `shared/`. Details §1b · Plan `SHARED-CORE-REST-PLAN.md` · Git-Umbau `HILFE-REST-PLAN.md` KG4.
+**Live CRM (Instanzen auf GEX):** Code-Upload nur Shared Core — `bash bin/cloud-agent-hetzner-ssh-setup.sh` → `bash bin/*-shared-core.sh` schreibt `master` nur nach `/var/www/dg-crm/shared/` (`Hetzner_*` / `Hetrzner_Host`). Dev-Upload: `bash bin/*-shared-core.sh --dev` schreibt `dev` nur nach `/var/www/dg-crm/dev/`. Seit **KG4** liest `ganz-om.de` den Dev-Baum. Live-Instanzen lesen weiter `shared/`. Der Git-Umbau ist mit **KG5** abgeschlossen. Details §1b · Plan `SHARED-CORE-REST-PLAN.md` · Git-Umbau `HILFE-REST-PLAN.md`.
 **All-Inkl `DG_ALLINKL_*`:** nur noch Restpfade (Shop/KlarWin/Orphan), **nicht** Live-CRM-Code.
 **IQ-Strom** (CRM `office.iqstrom.com`, Telefonbuch, ma…): `IQ_ALLINKL_*` — nicht verwechseln.
 IQ-CRM-Sync: `bash bin/sync-crm-to-iqstrom.sh` (nach beiden SSH-Setups; eigener Weg).

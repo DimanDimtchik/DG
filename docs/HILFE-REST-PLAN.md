@@ -147,7 +147,7 @@ kurzer Branch  →  dev  →  master
 
 **Chat-Prompt Git:** `Nur Mini-ID KG1 laut docs/HILFE-REST-PLAN.md. Keine anderen Dateien außer den genannten.`
 
-KG1 ändert die Arbeitsregeln. KG2 legt nur den Branch an. KG3 ändert die Upload-Skripte. KG4 stellt den Server um und braucht die Freigabe für diesen einen Host. KG5 schließt den Umbau, wenn `dev` einmal stabil nach `master` gegangen ist.
+KG1 ändert die Arbeitsregeln. KG2 legt nur den Branch an. KG3 ändert die Upload-Skripte. KG4 stellt den Server um und braucht die Freigabe für diesen einen Host. KG5 schließt den Umbau: Plan und `TODOS.md` haken die Serie ab.
 
 **KG1 2026-12-23:** `AGENTS.md` und `docs/TODOS.md` nennen den Ablauf `master`, `dev`, kurzer Branch von `dev` und die Rückführung nach dem Live-Gang. Bis **KG4** bleibt der Server unverändert: ein Baum `shared/`, Merge nach `master`.
 
@@ -157,7 +157,7 @@ KG1 ändert die Arbeitsregeln. KG2 legt nur den Branch an. KG3 ändert die Uploa
 
 **KG4 2026-12-23:** `ganz-om.de` liest `/var/www/dg-crm/dev/`. nginx, `DG_SHARED_ROOT` und der Instanz-Stub zeigen auf den Dev-Baum. Für diese Instanz gibt es keinen eigenen System-Cron. `dg.ganz-om.de` und `ganz-soft.de` lesen weiter `/var/www/dg-crm/shared/`. Vor dem Schnitt lag `origin/dev` noch auf dem KG1-Stand; der Branch wurde auf den damaligen `master` (`c7e10a30`) vorgespult, damit Dev nach dem Schnitt denselben Produktstand behält.
 
-**KG5 2026-12-23:** Beide Branches stehen. `origin/dev` lag vollständig in `master`; `dev` nach `master` war damit schon erfüllt. Danach wurde `origin/dev` auf `master` (`795558f9`, KG4) vorgespult. `ganz-om.de` antwortet mit `/login` 200 und liest den Dev-Baum. `dg.ganz-om.de`, `ganz-soft.de` und `kontur-cosmetics.de` antworten mit `/login` 200 und lesen weiter `/var/www/dg-crm/shared/`. Der Git-Umbau ist erledigt. Ab hier geht der kurze Branch nach `dev`. Wenn `ganz-om.de` auf diesem Stand stabil läuft, geht `dev` nach `master`, danach `master` zurück nach `dev`.
+**KG5 2026-12-23:** Plan und `TODOS.md` haken den Umbau ab. Der Closeout liegt auf `origin/dev` (`86f616d9`, PR #349). `origin/master` steht auf `795558f9` (KG4), bis der stabile Dev-Stand nach `master` geht. Danach wird `master` zurück nach `dev` übernommen. `ganz-om.de` antwortet mit `/login` 200 und liest den Dev-Baum. `dg.ganz-om.de`, `ganz-soft.de` und `kontur-cosmetics.de` antworten mit `/login` 200 und lesen weiter `/var/www/dg-crm/shared/`. Der Git-Umbau ist erledigt. Ab hier geht der kurze Branch nach `dev`.
 
 Eine Migration darf zuerst nur die Dev-Datenbank ändern. Gleicher Produktcode bleibt die Regel. Der Unterschied ist der Git-Stand, kein Sondercode pro Domain.
 
