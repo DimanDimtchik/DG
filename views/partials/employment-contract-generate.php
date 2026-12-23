@@ -64,7 +64,8 @@ $contractTypeCatalog = [
   <input type="hidden" name="id" value="<?= $contactId ?>">
   <input type="hidden" name="contact_generate_employment_contract" value="1">
   <div class="dg-form-grid">
-    <label class="dg-field">
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= View::escape(UiLocale::text('crm.contacts.contract.type', 'Vertragsart')) ?></span>
       <select name="contract_type">
         <?php foreach ($contractTypeLabels as $typeKey => $typeLabel) : ?>
@@ -72,22 +73,75 @@ $contractTypeCatalog = [
         <?php endforeach; ?>
       </select>
     </label>
+      <?php
+        $helpFieldPage = 'kontakte';
+        $helpFieldTab = '';
+        $helpFieldName = 'contract_type';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
   </div>
-  <label class="dg-field dg-field--checkbox dg-field--wide">
+  <div class="dg-form-section dg-field--wide">
+    <label class="dg-field dg-field--checkbox dg-field--wide">
     <span><input type="checkbox" name="annex_training" value="1" checked> <?= View::escape(UiLocale::text('crm.contacts.contract.annex_training', 'Anlage Kurzschulung')) ?></span>
   </label>
-  <label class="dg-field dg-field--checkbox dg-field--wide">
+    <?php
+      $helpFieldPage = 'kontakte';
+      $helpFieldTab = '';
+      $helpFieldName = 'annex_training';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+    ?>
+  </div>
+  <div class="dg-form-section dg-field--wide">
+    <label class="dg-field dg-field--checkbox dg-field--wide">
     <span><input type="checkbox" name="annex_pension" value="1"<?= $isMinijobGuess ? ' checked' : '' ?>> <?= View::escape(UiLocale::text('crm.contacts.contract.annex_pension', 'Anlage Rentenversicherungsbefreiung (Minijob)')) ?></span>
   </label>
-  <label class="dg-field dg-field--checkbox dg-field--wide">
+    <?php
+      $helpFieldPage = 'kontakte';
+      $helpFieldTab = '';
+      $helpFieldName = 'annex_pension';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+    ?>
+  </div>
+  <div class="dg-form-section dg-field--wide">
+    <label class="dg-field dg-field--checkbox dg-field--wide">
     <span><input type="checkbox" name="annex_ifsg" value="1"<?= $hasIfsgDuty ? ' checked' : '' ?>> <?= View::escape(UiLocale::text('crm.contacts.contract.annex_ifsg', 'Anlage Infektionsschutz / Lebensmittelkontakt')) ?></span>
   </label>
-  <label class="dg-field dg-field--checkbox dg-field--wide">
+    <?php
+      $helpFieldPage = 'kontakte';
+      $helpFieldTab = '';
+      $helpFieldName = 'annex_ifsg';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+    ?>
+  </div>
+  <div class="dg-form-section dg-field--wide">
+    <label class="dg-field dg-field--checkbox dg-field--wide">
     <span><input type="checkbox" name="annex_video" value="1"<?= $hasTrainingVideo ? ' checked' : '' ?>> <?= View::escape(UiLocale::text('crm.contacts.contract.annex_video', 'Schulungsvideo-Link in Kurzschulung aufnehmen')) ?></span>
   </label>
-  <label class="dg-field dg-field--checkbox dg-field--wide">
+    <?php
+      $helpFieldPage = 'kontakte';
+      $helpFieldTab = '';
+      $helpFieldName = 'annex_video';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+    ?>
+  </div>
+  <div class="dg-form-section dg-field--wide">
+    <label class="dg-field dg-field--checkbox dg-field--wide">
     <span><input type="checkbox" name="force" value="1"> <?= View::escape(UiLocale::text('crm.contacts.contract.force', 'Trotzdem erzeugen (auch bei fehlenden Pflichtfeldern)')) ?></span>
   </label>
+    <?php
+      $helpFieldPage = 'kontakte';
+      $helpFieldTab = '';
+      $helpFieldName = 'force';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+    ?>
+  </div>
   <div class="dg-form-actions">
     <button type="submit" class="dg-button dg-button--primary"><?= View::escape(UiLocale::text('crm.contacts.contract.submit', 'Vertrag als PDF erzeugen')) ?></button>
   </div>

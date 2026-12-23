@@ -52,7 +52,8 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
               <td><?= $cust !== null ? View::escape((string) ($cust['alt'] ?? '')) : '—' ?></td>
               <td>
                 <?php if ($cust !== null) : ?>
-                  <label class="dg-field">
+                  <div class="dg-form-section">
+                    <label class="dg-field">
                     <span class="dg-visually-hidden"><?= View::escape(UiLocale::tf('crm.contacts.import.new_customer_row', ['row' => (string) $rowNum], 'Neue Kundennummer Zeile ' . $rowNum)) ?></span>
                     <input
                       type="text"
@@ -62,6 +63,14 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
                       autocomplete="off"
                     >
                   </label>
+                    <?php
+                      $helpFieldPage = 'kontakte';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'remap_row[][customer_neu]';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
+                  </div>
                 <?php else : ?>
                   —
                 <?php endif; ?>
@@ -69,7 +78,8 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
               <td><?= $supp !== null ? View::escape((string) ($supp['alt'] ?? '')) : '—' ?></td>
               <td>
                 <?php if ($supp !== null) : ?>
-                  <label class="dg-field">
+                  <div class="dg-form-section">
+                    <label class="dg-field">
                     <span class="dg-visually-hidden"><?= View::escape(UiLocale::tf('crm.contacts.import.new_supplier_row', ['row' => (string) $rowNum], 'Neue Lieferantennummer Zeile ' . $rowNum)) ?></span>
                     <input
                       type="text"
@@ -79,16 +89,33 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
                       autocomplete="off"
                     >
                   </label>
+                    <?php
+                      $helpFieldPage = 'kontakte';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'remap_row[][supplier_neu]';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
+                  </div>
                 <?php else : ?>
                   —
                 <?php endif; ?>
               </td>
               <td class="dg-table__actions">
                 <div class="dg-table__actions-group">
-                  <label class="dg-field dg-field--checkbox">
+                  <div class="dg-form-section">
+                    <label class="dg-field dg-field--checkbox">
                     <input type="checkbox" name="remap_row[<?= $rowNum ?>][accept]" value="1" checked>
                     <span><?= View::escape(UiLocale::text('crm.contacts.import.yes', 'Ja')) ?></span>
                   </label>
+                    <?php
+                      $helpFieldPage = 'kontakte';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'remap_row[][accept]';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
+                  </div>
                 </div>
               </td>
             </tr>

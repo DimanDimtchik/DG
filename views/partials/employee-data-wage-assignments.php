@@ -83,34 +83,85 @@ $wageFallback = UiLocale::text('crm.contacts.wage_type', 'Lohnart');
                       <?php endforeach; ?>
                     <?php endif; ?>
                   </select>
+                  <?php
+                    $helpFieldPage = 'kontakte';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'payroll_wage_assignments[][wage_type_id]';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
                 </td>
                 <td>
                   <input type="text" name="payroll_wage_assignments[<?= (int) $ai ?>][amount]"
                          value="<?= View::escape($aAmount) ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.wage_amount_ph', 'z. B. 2.500,00')) ?>"<?= $roAssign ?>>
+                  <?php
+                    $helpFieldPage = 'kontakte';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'payroll_wage_assignments[][amount]';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
                 </td>
                 <td>
                   <input type="date" name="payroll_wage_assignments[<?= (int) $ai ?>][valid_from]"
                          value="<?= View::escape($aFrom) ?>"<?= $roAssign ?>>
+                  <?php
+                    $helpFieldPage = 'kontakte';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'payroll_wage_assignments[][valid_from]';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
                 </td>
                 <td>
                   <input type="date" name="payroll_wage_assignments[<?= (int) $ai ?>][valid_to]"
                          value="<?= View::escape($aTo) ?>"<?= $roAssign ?>>
+                  <?php
+                    $helpFieldPage = 'kontakte';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'payroll_wage_assignments[][valid_to]';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
                 </td>
                 <td>
                   <input type="number" name="payroll_wage_assignments[<?= (int) $ai ?>][priority]"
                          value="<?= $aPrio ?>" step="1" style="width:4.5rem"<?= $roAssign ?>>
+                  <?php
+                    $helpFieldPage = 'kontakte';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'payroll_wage_assignments[][priority]';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
                 </td>
                 <td>
                   <input type="text" name="payroll_wage_assignments[<?= (int) $ai ?>][notes]"
                          value="<?= View::escape($aNotes) ?>" maxlength="500"<?= $roAssign ?>>
+                  <?php
+                    $helpFieldPage = 'kontakte';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'payroll_wage_assignments[][notes]';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
                 </td>
                 <?php if ($canEditPayroll) : ?>
                   <td>
                     <?php if ($aId > 0 || $aWageId > 0) : ?>
-                      <label class="dg-field dg-field--checkbox">
+                      <div class="dg-form-section">
+                        <label class="dg-field dg-field--checkbox">
                         <input type="checkbox" name="payroll_wage_assignments[<?= (int) $ai ?>][delete]" value="1"<?= $aDelete ? ' checked' : '' ?>>
                         <?= View::escape(UiLocale::text('crm.contacts.card.remove', 'Entfernen')) ?>
                       </label>
+                        <?php
+                          $helpFieldPage = 'kontakte';
+                          $helpFieldTab = '';
+                          $helpFieldName = 'payroll_wage_assignments[][delete]';
+                          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                          require DG_ROOT . '/views/partials/help-field.php';
+                        ?>
+                      </div>
                     <?php endif; ?>
                   </td>
                 <?php endif; ?>

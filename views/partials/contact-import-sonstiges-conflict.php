@@ -33,7 +33,8 @@ $formId = 'dg-contact-import-sonstiges-conflict';
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
     <input type="hidden" name="contact_import_sonstiges_conflict_resolve" value="1">
     <div class="dg-btn-row dg-mb-3">
-      <label class="dg-field">
+      <div class="dg-form-section">
+        <label class="dg-field">
         <span class="dg-label"><?= View::escape(UiLocale::text('crm.contacts.import.conflict_action', 'Aktion für markierte Zeilen')) ?></span>
         <select name="conflict_bulk_action" required>
           <option value=""><?= View::escape(UiLocale::text('crm.contacts.choose', '— bitte wählen —')) ?></option>
@@ -41,13 +42,22 @@ $formId = 'dg-contact-import-sonstiges-conflict';
           <option value="skip"><?= View::escape(UiLocale::text('crm.contacts.import.conflict_skip', 'Nicht importieren')) ?></option>
         </select>
       </label>
+        <?php
+          $helpFieldPage = 'kontakte';
+          $helpFieldTab = '';
+          $helpFieldName = 'conflict_bulk_action';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
     <div class="dg-table-wrap">
       <table class="dg-table dg-table--compact">
         <thead>
           <tr>
             <th>
-              <label class="dg-field dg-field--checkbox">
+              <div class="dg-form-section">
+                <label class="dg-field dg-field--checkbox">
                 <input
                   type="checkbox"
                   checked
@@ -56,6 +66,14 @@ $formId = 'dg-contact-import-sonstiges-conflict';
                 >
                 <span class="dg-visually-hidden"><?= View::escape(UiLocale::text('crm.contacts.filter_all', 'Alle')) ?></span>
               </label>
+                <?php
+                  $helpFieldPage = 'kontakte';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'Alle Zeilen markieren';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </div>
             </th>
             <th><?= View::escape(UiLocale::text('crm.contacts.import.row', 'Zeile')) ?></th>
             <th><?= View::escape(UiLocale::text('crm.contacts.import.name', 'Name')) ?></th>
@@ -82,7 +100,8 @@ $formId = 'dg-contact-import-sonstiges-conflict';
             ?>
             <tr>
               <td>
-                <label class="dg-field dg-field--checkbox">
+                <div class="dg-form-section">
+                  <label class="dg-field dg-field--checkbox">
                   <input
                     type="checkbox"
                     name="conflict_sel[<?= $rowNum ?>][<?= View::escape($kind) ?>]"
@@ -92,6 +111,14 @@ $formId = 'dg-contact-import-sonstiges-conflict';
                   >
                   <span class="dg-visually-hidden"><?= View::escape(UiLocale::tf('crm.contacts.import.mark_row', ['row' => (string) $rowNum], 'Zeile ' . $rowNum . ' markieren')) ?></span>
                 </label>
+                  <?php
+                    $helpFieldPage = 'kontakte';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'conflict_sel[][]';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </div>
               </td>
               <td><?= $rowNum ?></td>
               <td><?= View::escape((string) ($conflict['display_name'] ?? '')) ?></td>
@@ -106,7 +133,8 @@ $formId = 'dg-contact-import-sonstiges-conflict';
                 <?php endif; ?>
               </td>
               <td>
-                <label class="dg-field">
+                <div class="dg-form-section">
+                  <label class="dg-field">
                   <span class="dg-visually-hidden"><?= View::escape(UiLocale::tf('crm.contacts.import.new_number_row', ['row' => (string) $rowNum], 'Neue Nummer Zeile ' . $rowNum)) ?></span>
                   <input
                     type="text"
@@ -117,6 +145,14 @@ $formId = 'dg-contact-import-sonstiges-conflict';
                     placeholder="<?= View::escape(UiLocale::text('crm.contacts.import.free_suggestion', 'freier Vorschlag')) ?>"
                   >
                 </label>
+                  <?php
+                    $helpFieldPage = 'kontakte';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'conflict[][][number]';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </div>
               </td>
             </tr>
           <?php endforeach; ?>

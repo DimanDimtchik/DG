@@ -260,16 +260,34 @@ if ($employeeRenderMode === 'personal') {
           <?php $renderSectionFields('disability', $disabilityFields); ?>
           <div class="dg-form-grid">
             <?php foreach (EmployeeData::disabilityDocumentTypes() as $docType => $docLabel) : ?>
-              <label class="dg-field dg-field--wide">
+              <div class="dg-form-section dg-field--wide">
+                <label class="dg-field dg-field--wide">
                 <span><?= View::escape(UiLocale::text('crm.contacts.employee.doc.' . $docType, (string) $docLabel) . UiLocale::text('crm.contacts.employee.upload_suffix', ' (Upload)')) ?></span>
                 <input type="file" name="employee_files[<?= View::escape($docType) ?>]" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/*">
               </label>
+                <?php
+                  $helpFieldPage = 'kontakte';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'employee_files[]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </div>
             <?php endforeach; ?>
-            <label class="dg-field dg-field--wide">
+            <div class="dg-form-section dg-field--wide">
+              <label class="dg-field dg-field--wide">
               <span><?= View::escape(UiLocale::text('crm.contacts.employee.medical', 'Ärztliche Atteste (Upload)')) ?></span>
               <p class="dg-lead"><?= View::escape(UiLocale::text('crm.contacts.employee.medical_lead', 'Chronische Krankheiten, Arbeitsunfall, Arbeitsunfähigkeit u. Ä. — mehrere Dateien möglich.')) ?></p>
               <input type="file" name="employee_files[medical_certificates][]" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/*">
             </label>
+              <?php
+                $helpFieldPage = 'kontakte';
+                $helpFieldTab = '';
+                $helpFieldName = 'employee_files[medical_certificates][]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
           </div>
         </div>
       </details>
@@ -367,16 +385,34 @@ if ($employeeRenderMode === 'personal') {
       <p class="dg-lead"><?= View::escape(UiLocale::text('crm.contacts.employee.docs_hint', 'PDF, JPG, PNG oder WEBP — max. 10 MB pro Datei.')) ?></p>
       <div class="dg-form-grid">
         <?php foreach (EmployeeData::documentTypes() as $docType => $docLabel) : ?>
-          <label class="dg-field dg-field--wide">
+          <div class="dg-form-section dg-field--wide">
+            <label class="dg-field dg-field--wide">
             <span><?= View::escape(UiLocale::text('crm.contacts.employee.doc.' . $docType, (string) $docLabel)) ?></span>
             <input type="file" name="employee_files[<?= View::escape($docType) ?>]" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/*">
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'employee_files[]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         <?php endforeach; ?>
-        <label class="dg-field dg-field--wide">
+        <div class="dg-form-section dg-field--wide">
+          <label class="dg-field dg-field--wide">
           <span><?= View::escape(UiLocale::text('crm.contacts.employee.payslip_upload', 'Externe Lohn-PDFs / payroll_slip (Upload)')) ?></span>
           <p class="dg-lead"><?= View::escape(UiLocale::text('crm.contacts.employee.payslip_lead', 'Vom Steuerberater/Lohnbüro erhaltene PDF ablegen (Monat im Dateinamen empfohlen). Parallel erzeugt das CRM eigene Final-PDFs nach Sperre des Monatslaufs — siehe Lohnkonto und Kontaktansicht „CRM-Abrechnungen“. Mehrere Dateien möglich; fremde Uploads werden nicht automatisch gelöscht.')) ?> <a href="/app?page=lohn-lohnkonto"><?= View::escape(UiLocale::text('crm.contacts.employee.payroll_account', 'Lohnkonto')) ?></a></p>
           <input type="file" name="employee_files[payroll_slip][]" multiple accept=".pdf,application/pdf">
         </label>
+          <?php
+            $helpFieldPage = 'kontakte';
+            $helpFieldTab = '';
+            $helpFieldName = 'employee_files[payroll_slip][]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
       </div>
     </div>
   </details>

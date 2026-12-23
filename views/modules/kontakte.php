@@ -107,7 +107,8 @@ if (ContactFileImportService::isAllowed($user)) {
           <?= View::escape(UiLocale::text('crm.contacts.import_file_lead', 'Dieselbe Engine wie bei der Installation. Quellsystem wählen (z. B. ShiftBase), Datei hochladen.')) ?>
           <a href="/app?page=kontakte&amp;action=import-csv-template"><?= View::escape(UiLocale::text('crm.contacts.import_template', 'Beispiel-Vorlage herunterladen')) ?></a>
         </p>
-        <label class="dg-field">
+        <div class="dg-form-section">
+          <label class="dg-field">
           <span><?= View::escape(UiLocale::text('crm.contacts.import_source', 'Quellsystem')) ?></span>
           <select name="import_source" required>
             <?php foreach ($contactImportSources as $srcKey => $srcMeta) : ?>
@@ -117,12 +118,30 @@ if (ContactFileImportService::isAllowed($user)) {
             <?php endforeach; ?>
           </select>
         </label>
-        <label class="dg-field">
+          <?php
+            $helpFieldPage = 'kontakte';
+            $helpFieldTab = '';
+            $helpFieldName = 'import_source';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
+        <div class="dg-form-section">
+          <label class="dg-field">
           <span><?= View::escape(UiLocale::text('crm.contacts.import_file', 'Datei')) ?></span>
           <input type="file" name="contact_import_file" accept="<?= View::escape($tabularAccept) ?>" required>
         </label>
+          <?php
+            $helpFieldPage = 'kontakte';
+            $helpFieldTab = '';
+            $helpFieldName = 'contact_import_file';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
         <p class="dg-field-hint"><?= View::escape(UiLocale::text('crm.contacts.import_file_hint', 'Excel (.xlsx) oder CSV. Am Handy: Dateien/Downloads wählen — nicht die Galerie. Wenn die Datei grau ist: erneut versuchen nach dem Update oder Dateiname auf .csv prüfen.')) ?></p>
-        <label class="dg-field">
+        <div class="dg-form-section">
+          <label class="dg-field">
           <span><?= View::escape(UiLocale::text('crm.contacts.import_role', 'Standard-Rolle / Modus')) ?></span>
           <select name="default_role" id="dg-contact-import-default-role" required>
             <option value="" selected disabled><?= View::escape(UiLocale::text('crm.contacts.choose', '— bitte wählen —')) ?></option>
@@ -132,6 +151,14 @@ if (ContactFileImportService::isAllowed($user)) {
             <option value="sonstiges"><?= View::escape(UiLocale::text('crm.contacts.role_other', 'Sonstiges (Kunde + Lieferant, mit Prüflisten)')) ?></option>
           </select>
         </label>
+          <?php
+            $helpFieldPage = 'kontakte';
+            $helpFieldTab = '';
+            $helpFieldName = 'default_role';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
         <p class="dg-field-hint" id="dg-contact-import-mode-hint"
            data-hint-other="<?= View::escape(UiLocale::text('crm.contacts.import_mode_other', 'Sonstiges: ein Kontakt für Kunde und Lieferant. Nummern prüfen, Konflikte und Mitarbeiter-Verdacht in Listen — noch nicht gespeichert.')) ?>"
            data-hint-employee="<?= View::escape(UiLocale::text('crm.contacts.import_mode_employee', 'Mitarbeiter: Speichert sofort. Für gemischte Kunden/Lieferanten aus Lexware bitte Sonstiges wählen.')) ?>"
@@ -139,7 +166,8 @@ if (ContactFileImportService::isAllowed($user)) {
            data-hint-immediate="<?= View::escape(UiLocale::text('crm.contacts.import_mode_immediate', 'Speichert sofort in der gewählten Rolle. Prüflisten gibt es nur im Modus Sonstiges.')) ?>">
           <?= View::escape(UiLocale::text('crm.contacts.import_mode_hint', 'Für Lexware-Adressen mit Kunden- und Lieferantennummer: Sonstiges wählen — sonst werden alle Zeilen sofort als die gewählte Rolle gespeichert, ohne Korrekturlisten.')) ?>
         </p>
-        <label class="dg-field">
+        <div class="dg-form-section">
+          <label class="dg-field">
           <span><?= View::escape(UiLocale::text('crm.contacts.import_duplicate', 'Bei bestehendem Kontakt (E-Mail / Login / KdNr / LiefNr)')) ?></span>
           <select name="on_duplicate">
             <option value="skip"><?= View::escape(UiLocale::text('crm.contacts.import_dup_skip', 'Überspringen (keine Doppelgänger)')) ?></option>
@@ -147,16 +175,43 @@ if (ContactFileImportService::isAllowed($user)) {
             <option value="update_all"><?= View::escape(UiLocale::text('crm.contacts.import_dup_all', 'Aktualisieren — Felder überschreiben')) ?></option>
           </select>
         </label>
-        <label class="dg-field dg-field--checkbox">
+          <?php
+            $helpFieldPage = 'kontakte';
+            $helpFieldTab = '';
+            $helpFieldName = 'on_duplicate';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
+        <div class="dg-form-section">
+          <label class="dg-field dg-field--checkbox">
           <input type="checkbox" name="force_role" id="dg-contact-import-force-role" value="1">
           <span><?= View::escape(UiLocale::text('crm.contacts.import_force_role', 'Rolle aus Auswahl für alle Zeilen erzwingen (Spalte Rolle ignorieren)')) ?></span>
         </label>
-        <label class="dg-field dg-field--checkbox">
+          <?php
+            $helpFieldPage = 'kontakte';
+            $helpFieldTab = '';
+            $helpFieldName = 'force_role';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
+        <div class="dg-form-section">
+          <label class="dg-field dg-field--checkbox">
           <input type="checkbox" name="create_calendar" value="1">
           <span><?= View::escape(UiLocale::text('crm.contacts.import_calendar', 'Mitarbeiter zusätzlich als Kalender-Ressource anlegen')) ?></span>
         </label>
+          <?php
+            $helpFieldPage = 'kontakte';
+            $helpFieldTab = '';
+            $helpFieldName = 'create_calendar';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
         <?php if ($contactImportAreas !== []) : ?>
-          <label class="dg-field">
+          <div class="dg-form-section">
+            <label class="dg-field">
             <span><?= View::escape(UiLocale::text('crm.contacts.import_calendar_area', 'Kalender-Bereich (bei Kalender-Anlage)')) ?></span>
             <select name="calendar_area_id">
               <?php foreach ($contactImportAreas as $area) : ?>
@@ -164,6 +219,14 @@ if (ContactFileImportService::isAllowed($user)) {
               <?php endforeach; ?>
             </select>
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'calendar_area_id';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         <?php endif; ?>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--primary"><?= View::escape(UiLocale::text('crm.contacts.import_submit', 'Datei importieren')) ?></button>
@@ -206,18 +269,45 @@ if (ContactImportService::isImportAllowed($user)) {
       <form method="post" action="/app?page=kontakte" enctype="multipart/form-data" class="dg-form dg-contact-import__form">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <input type="hidden" name="contact_org_import" value="1">
-        <label class="dg-field">
+        <div class="dg-form-section">
+          <label class="dg-field">
           <span><?= View::escape(UiLocale::text('crm.contacts.import_org_file', 'Export-Datei')) ?></span>
           <input type="file" name="contact_export_file" accept="application/json,.json" required>
         </label>
-        <label class="dg-field dg-field--checkbox">
+          <?php
+            $helpFieldPage = 'kontakte';
+            $helpFieldTab = '';
+            $helpFieldName = 'contact_export_file';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
+        <div class="dg-form-section">
+          <label class="dg-field dg-field--checkbox">
           <input type="checkbox" name="overwrite_fields" value="1">
           <span><?= View::escape(UiLocale::text('crm.contacts.import_org_overwrite', 'Bestehende Felder überschreiben (sonst nur leere Felder füllen)')) ?></span>
         </label>
-        <label class="dg-field dg-field--checkbox">
+          <?php
+            $helpFieldPage = 'kontakte';
+            $helpFieldTab = '';
+            $helpFieldName = 'overwrite_fields';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
+        <div class="dg-form-section">
+          <label class="dg-field dg-field--checkbox">
           <input type="checkbox" name="confirm_warnings" value="1">
           <span><?= View::escape(UiLocale::text('crm.contacts.import_org_warnings', 'Warnungen bestätigen (Selbst-Import, Flag aus, Paket > 90 Tage)')) ?></span>
         </label>
+          <?php
+            $helpFieldPage = 'kontakte';
+            $helpFieldTab = '';
+            $helpFieldName = 'confirm_warnings';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--primary"><?= View::escape(UiLocale::text('crm.contacts.import_org_submit', 'Import starten')) ?></button>
         </div>
@@ -366,6 +456,13 @@ $preamble = static function () use (
       value="<?= View::escape($search) ?>"
       placeholder="<?= View::escape(UiLocale::text('crm.contacts.search_placeholder', 'Name, Firma, E-Mail, Kunden-/Lieferantennummer, Bemerkung/IP …')) ?>"
     >
+    <?php
+      $helpFieldPage = 'kontakte';
+      $helpFieldTab = '';
+      $helpFieldName = 's';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+    ?>
     <button class="dg-button dg-button--primary" type="submit"><?= View::escape(UiLocale::text('crm.action.search', 'Suchen')) ?></button>
     <?php if ($search !== '' || $roleFilter !== '') : ?>
       <a class="dg-button" href="<?= View::escape($baseUrl) ?>"><?= View::escape(UiLocale::text('crm.contacts.search_reset', 'Zurücksetzen')) ?></a>

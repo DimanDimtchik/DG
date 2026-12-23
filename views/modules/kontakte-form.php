@@ -68,8 +68,18 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
       <summary><?= View::escape(UiLocale::text('crm.contacts.section.master', 'Stamm')) ?></summary>
       <div class="dg-form-accordion__body">
         <div class="dg-form-grid">
-          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.login_required', 'Benutzername *')) ?></span><input name="login" value="<?= View::escape($form['login']) ?>" required translate="no"></label>
-          <label class="dg-field">
+          <div class="dg-form-section">
+            <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.login_required', 'Benutzername *')) ?></span><input name="login" value="<?= View::escape($form['login']) ?>" required translate="no"></label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'login';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+            <label class="dg-field">
             <span><?= View::escape(UiLocale::text('crm.contacts.field.salutation', 'Anrede')) ?></span>
             <select name="salutation" id="contact_salutation" data-salutation-select>
               <?php
@@ -86,11 +96,56 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
               <?php endforeach; ?>
             </select>
           </label>
-          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.first_name', 'Vorname')) ?></span><input name="first_name" value="<?= View::escape($form['first_name']) ?>" translate="no"></label>
-          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.last_name', 'Nachname')) ?></span><input name="last_name" value="<?= View::escape($form['last_name']) ?>" translate="no"></label>
-          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.display_name', 'Anzeigename')) ?></span><input name="display_name" value="<?= View::escape($form['display_name']) ?>" translate="no"></label>
-          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.company', 'Firmenname')) ?></span><input name="company_name" value="<?= View::escape($form['company_name']) ?>" translate="no"></label>
-          <label class="dg-field dg-field--wide">
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'salutation';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+            <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.first_name', 'Vorname')) ?></span><input name="first_name" value="<?= View::escape($form['first_name']) ?>" translate="no"></label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'first_name';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+            <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.last_name', 'Nachname')) ?></span><input name="last_name" value="<?= View::escape($form['last_name']) ?>" translate="no"></label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'last_name';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+            <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.display_name', 'Anzeigename')) ?></span><input name="display_name" value="<?= View::escape($form['display_name']) ?>" translate="no"></label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'display_name';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+            <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.company', 'Firmenname')) ?></span><input name="company_name" value="<?= View::escape($form['company_name']) ?>" translate="no"></label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'company_name';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section dg-field--wide">
+            <label class="dg-field dg-field--wide">
             <span><?= View::escape(UiLocale::text('crm.contacts.col_role', 'Rolle')) ?></span>
             <select name="contact_role" id="contact_role" required data-role-select>
               <?php foreach ($allowedContactRoles as $val => $lbl) : ?>
@@ -99,6 +154,14 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
             </select>
             <span class="dg-field-hint"><?= View::escape(UiLocale::text('crm.contacts.role_hint', 'Mitarbeiterdaten (Krankenkasse, SV-Nummer, Dokumente …) erscheinen nur bei Rolle Mitarbeiter oder Administrator.')) ?></span>
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'contact_role';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         </div>
         <?php
           View::partial('partials/employee-data-form', [
@@ -166,7 +229,8 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
       <div class="dg-form-accordion__body">
         <p class="dg-lead"><?= View::escape(UiLocale::text('crm.contacts.person_lead', 'Optional: Person mit einer Firmen-Kontakt verknüpfen, bei der diese Person tätig ist.')) ?></p>
         <div class="dg-form-grid">
-          <label class="dg-field dg-field--wide">
+          <div class="dg-form-section dg-field--wide">
+            <label class="dg-field dg-field--wide">
             <span><?= View::escape(UiLocale::text('crm.contacts.field.company_from_contacts', 'Firma aus Kontakten')) ?></span>
             <select name="employer_company_id" data-employer-company>
               <option value="0"><?= View::escape(UiLocale::text('crm.contacts.no_link', '— keine Verknüpfung —')) ?></option>
@@ -178,22 +242,66 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
               <?php endforeach; ?>
             </select>
           </label>
-          <label class="dg-field dg-field--wide">
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'employer_company_id';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section dg-field--wide">
+            <label class="dg-field dg-field--wide">
             <span><?= View::escape(UiLocale::text('crm.contacts.field.responsibility', 'Zuständigkeitsbereich')) ?></span>
             <input name="employer_responsibility" value="<?= View::escape((string) ($employerForm['employer_responsibility'] ?? '')) ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.responsibility', 'z. B. Steuerberatung, Lohnbuchhaltung')) ?>">
           </label>
-          <label class="dg-field">
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'employer_responsibility';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+            <label class="dg-field">
             <span><?= View::escape(UiLocale::text('crm.contacts.field.work_email', 'E-Mail (dienstlich)')) ?></span>
             <input type="email" name="employer_work_email" value="<?= View::escape((string) ($employerForm['employer_work_email'] ?? '')) ?>">
           </label>
-          <label class="dg-field">
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'employer_work_email';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+            <label class="dg-field">
             <span><?= View::escape(UiLocale::text('crm.contacts.field.work_phone', 'Telefon (dienstlich)')) ?></span>
             <input name="employer_work_phone" value="<?= View::escape((string) ($employerForm['employer_work_phone'] ?? '')) ?>">
           </label>
-          <label class="dg-field dg-field--wide">
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'employer_work_phone';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section dg-field--wide">
+            <label class="dg-field dg-field--wide">
             <span><?= View::escape(UiLocale::text('crm.contacts.field.availability', 'Erreichbarkeit / Öffnungszeiten')) ?></span>
             <input name="employer_availability" value="<?= View::escape((string) ($employerForm['employer_availability'] ?? '')) ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.availability', 'z. B. Mo–Fr 8–16 Uhr')) ?>">
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'employer_availability';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         </div>
       </div>
     </details>
@@ -202,15 +310,61 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
       <summary><?= View::escape(UiLocale::text('crm.contacts.section.customer', 'Kunde / Lieferant')) ?></summary>
       <div class="dg-form-accordion__body">
         <div class="dg-form-grid" data-customer-section>
-          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.col_customer_no', 'Kundennummer')) ?></span><input name="customer_number" value="<?= View::escape($form['customer_number']) ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.number_internal', 'intern, Nummernkreis')) ?>"></label>
-          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.import.supplier_number', 'Lieferantennummer')) ?></span><input name="supplier_number" value="<?= View::escape($form['supplier_number']) ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.number_internal', 'intern, Nummernkreis')) ?>"></label>
-          <label class="dg-field dg-field--wide" data-supplier-customer-number>
+          <div class="dg-form-section">
+            <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.col_customer_no', 'Kundennummer')) ?></span><input name="customer_number" value="<?= View::escape($form['customer_number']) ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.number_internal', 'intern, Nummernkreis')) ?>"></label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'customer_number';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+            <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.import.supplier_number', 'Lieferantennummer')) ?></span><input name="supplier_number" value="<?= View::escape($form['supplier_number']) ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.number_internal', 'intern, Nummernkreis')) ?>"></label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'supplier_number';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section dg-field--wide">
+            <label class="dg-field dg-field--wide" data-supplier-customer-number>
             <span><?= View::escape(UiLocale::text('crm.contacts.field.supplier_customer_no', 'Kundennummer beim Lieferanten')) ?></span>
             <input name="supplier_customer_number" value="<?= View::escape($form['supplier_customer_number'] ?? '') ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.supplier_customer_no', 'Ihre Kontonummer beim Lieferanten (z. B. von Rechnungen)')) ?>">
           </label>
-          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.tax_number', 'Steuernummer')) ?></span><input name="tax_number" value="<?= View::escape($form['tax_number']) ?>" translate="no"></label>
-          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.vat_id', 'USt-IdNr.')) ?></span><input name="vat_id" value="<?= View::escape($form['vat_id']) ?>" translate="no"></label>
-          <label class="dg-field">
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'supplier_customer_number';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+            <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.tax_number', 'Steuernummer')) ?></span><input name="tax_number" value="<?= View::escape($form['tax_number']) ?>" translate="no"></label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'tax_number';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+            <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.vat_id', 'USt-IdNr.')) ?></span><input name="vat_id" value="<?= View::escape($form['vat_id']) ?>" translate="no"></label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'vat_id';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+            <label class="dg-field">
             <span><?= View::escape(UiLocale::text('crm.contacts.field.document_locale', 'Dokumentsprache')) ?></span>
             <select name="document_locale">
               <option value=""<?= ($form['document_locale'] ?? '') === '' ? ' selected' : '' ?>><?= View::escape(UiLocale::text('crm.contacts.document_locale.instance', 'Instanzstandard')) ?></option>
@@ -220,8 +374,34 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
             </select>
             <small class="dg-field-hint"><?= View::escape(UiLocale::text('crm.contacts.document_locale.hint', 'Vorgabe für neue Belege dieses Kontakts. Ohne Wahl gilt der Instanzstandard.')) ?></small>
           </label>
-          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.register', 'Handelsregister')) ?></span><input name="commercial_register" value="<?= View::escape($form['commercial_register'] ?? '') ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.register', 'z. B. Amtsgericht Stuttgart HRA 590261')) ?>"></label>
-          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.weee', 'WEEE-Registrierungsnr.')) ?></span><input name="weee_registration" value="<?= View::escape($form['weee_registration'] ?? '') ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.weee', 'z. B. DE 69804700')) ?>"></label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'document_locale';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+            <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.register', 'Handelsregister')) ?></span><input name="commercial_register" value="<?= View::escape($form['commercial_register'] ?? '') ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.register', 'z. B. Amtsgericht Stuttgart HRA 590261')) ?>"></label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'commercial_register';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+            <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.weee', 'WEEE-Registrierungsnr.')) ?></span><input name="weee_registration" value="<?= View::escape($form['weee_registration'] ?? '') ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.weee', 'z. B. DE 69804700')) ?>"></label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'weee_registration';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         </div>
       </div>
     </details>
@@ -230,7 +410,8 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
       <summary><?= View::escape(UiLocale::text('crm.contacts.section.communication', 'Kommunikation')) ?></summary>
       <div class="dg-form-accordion__body">
         <div class="dg-form-grid">
-          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.col_email', 'E-Mail')) ?></span><input type="email" name="email" data-email-assist="1" autocomplete="email" value="<?= View::escape($form['email']) ?>" placeholder="name@firma.de">
+          <div class="dg-form-section">
+            <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.col_email', 'E-Mail')) ?></span><input type="email" name="email" data-email-assist="1" autocomplete="email" value="<?= View::escape($form['email']) ?>" placeholder="name@firma.de">
             <?php if (trim((string) ($form['email_existence_status'] ?? '')) !== '' && ($form['email_existence_status'] ?? '') !== 'unknown') : ?>
               <small class="dg-field-hint">
                 <?= View::escape(UiLocale::text('crm.contacts.email_dns', 'DNS-Prüfung:')) ?> <?= View::escape((string) $form['email_existence_status']) ?>
@@ -245,15 +426,68 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
               <small class="dg-field-hint"><?= View::escape(UiLocale::text('crm.contacts.email_dns_hint', 'Bei Kunden wird die Domain per DNS (MX/A) geprüft und das Ergebnis gespeichert (erneut nach 90 Tagen oder bei E-Mail-Änderung).')) ?></small>
             <?php endif; ?>
           </label>
-          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.email2', 'E-Mail 2')) ?></span><input type="email" name="email_2" data-email-assist="1" autocomplete="email" value="<?= View::escape($form['email_2']) ?>" placeholder="name@firma.de"></label>
-          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.phone1', 'Telefon 1')) ?></span><input type="tel" name="phone_1" data-phone-assist="1" autocomplete="tel" inputmode="tel" value="<?= View::escape($form['phone_1']) ?>" placeholder="0171 1234567"></label>
-          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.phone2', 'Telefon 2')) ?></span><input type="tel" name="phone_2" data-phone-assist="1" autocomplete="tel" inputmode="tel" value="<?= View::escape($form['phone_2']) ?>" placeholder="+49 30 123456"></label>
-          <label class="dg-field dg-field--wide"><span><?= View::escape(UiLocale::text('crm.contacts.field.website', 'Website')) ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="website" value="<?= View::escape($form['website']) ?>" placeholder="ganz-om.de"></label>
-          <label class="dg-field dg-field--wide">
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'email';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+            <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.email2', 'E-Mail 2')) ?></span><input type="email" name="email_2" data-email-assist="1" autocomplete="email" value="<?= View::escape($form['email_2']) ?>" placeholder="name@firma.de"></label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'email_2';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+            <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.phone1', 'Telefon 1')) ?></span><input type="tel" name="phone_1" data-phone-assist="1" autocomplete="tel" inputmode="tel" value="<?= View::escape($form['phone_1']) ?>" placeholder="0171 1234567"></label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'phone_1';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+            <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.phone2', 'Telefon 2')) ?></span><input type="tel" name="phone_2" data-phone-assist="1" autocomplete="tel" inputmode="tel" value="<?= View::escape($form['phone_2']) ?>" placeholder="+49 30 123456"></label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'phone_2';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section dg-field--wide">
+            <label class="dg-field dg-field--wide"><span><?= View::escape(UiLocale::text('crm.contacts.field.website', 'Website')) ?></span><input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="website" value="<?= View::escape($form['website']) ?>" placeholder="ganz-om.de"></label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'website';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section dg-field--wide">
+            <label class="dg-field dg-field--wide">
             <span><?= View::escape(UiLocale::text('crm.contacts.field.note', 'Bemerkung (intern)')) ?></span>
             <textarea name="contact_note" rows="3" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.note', 'z. B. Geräte-IP: 192.168.1.42 (OpenStage, Drucker …)')) ?>"><?= View::escape($form['contact_note'] ?? '') ?></textarea>
             <small class="dg-field-hint"><?= View::escape(UiLocale::text('crm.contacts.note_hint', 'Nur im CRM — wird nicht an LDAP/OpenStage übertragen. Suche findet Einträge auch anhand der Bemerkung.')) ?></small>
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'contact_note';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
           <?php if (!$isEdit) : ?>
             <?php
               $mailAddressConfig = MailAddressSettings::config();
@@ -261,13 +495,22 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
               $autoMailDefault = $autoMailEnabled && CrmRole::hasEmployeeProfile($selectedRole);
               $kasConfiguredForForm = KasSettings::isConfigured();
             ?>
-            <label class="dg-field dg-field--checkbox dg-field--wide" data-auto-mailbox-row>
+            <div class="dg-form-section dg-field--wide">
+              <label class="dg-field dg-field--checkbox dg-field--wide" data-auto-mailbox-row>
               <span>
                 <input type="checkbox" name="auto_create_mailbox" value="1" id="contact_auto_create_mailbox" data-auto-enabled="<?= $autoMailEnabled ? '1' : '0' ?>"<?= $autoMailDefault ? ' checked' : '' ?>>
                 <?= View::escape(UiLocale::text('crm.contacts.mailbox_auto', 'E-Mail-Adresse / privates Postfach automatisch anlegen')) ?>
               </span>
               <small class="dg-field-hint"><?= View::escape(UiLocale::text('crm.contacts.mailbox_auto_hint', 'Nur für Rolle Mitarbeiter oder Administrator. Formel unter Einstellungen → E-Mail. Geprüft werden E-Mail, E-Mail 2 und E-Mail (dienstlich) beim Arbeitgeber. Weicht eine Adresse ab oder ist bereits vergeben, wird keine neue Adresse angelegt.')) ?><?php if (!$kasConfiguredForForm) : ?> <?= View::escape(UiLocale::text('crm.contacts.mailbox_kas_missing', 'Hinweis: KAS-API (config/kas.local.php) ist nicht konfiguriert — ohne KAS wird kein Postfach bei All-Inkl erzeugt.')) ?><?php endif; ?></small>
             </label>
+              <?php
+                $helpFieldPage = 'kontakte';
+                $helpFieldTab = '';
+                $helpFieldName = 'auto_create_mailbox';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
           <?php endif; ?>
         </div>
       </div>
@@ -278,11 +521,20 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
         <summary><?= View::escape(UiLocale::text('crm.contacts.section.multifirm', 'Multifirma')) ?></summary>
         <div class="dg-form-accordion__body">
           <div class="dg-form-grid">
-            <label class="dg-field dg-field--wide">
+            <div class="dg-form-section dg-field--wide">
+              <label class="dg-field dg-field--wide">
               <span><?= View::escape(UiLocale::text('crm.contacts.field.origin', 'Herkunft Firma (Multi-Firma)')) ?></span>
               <input name="origin_firm_note" maxlength="191" value="<?= View::escape($form['origin_firm_note'] ?? '') ?>" placeholder="<?= View::escape(UiLocale::text('crm.contacts.placeholder.origin', 'z. B. übernommen aus Vorgänger GmbH')) ?>">
               <small class="dg-field-hint"><?= View::escape(UiLocale::text('crm.contacts.origin_hint', 'Nur Hinweis — kein automatischer Sync zwischen Instanzen.')) ?></small>
             </label>
+              <?php
+                $helpFieldPage = 'kontakte';
+                $helpFieldTab = '';
+                $helpFieldName = 'origin_firm_note';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
           </div>
         </div>
       </details>
@@ -292,11 +544,56 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
       <summary><?= View::escape(UiLocale::text('crm.contacts.section.address', 'Adresse')) ?></summary>
       <div class="dg-form-accordion__body">
         <div class="dg-form-grid">
-          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.street', 'Straße')) ?></span><input name="address1_street" value="<?= View::escape($form['address1_street']) ?>"></label>
-          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.extra', 'Zusatz')) ?></span><input name="address1_extra" value="<?= View::escape($form['address1_extra']) ?>"></label>
-          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.city', 'Ort')) ?></span><input name="address1_city" value="<?= View::escape($form['address1_city']) ?>"></label>
-          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.postal', 'PLZ')) ?></span><input name="address1_postal" value="<?= View::escape($form['address1_postal']) ?>"></label>
-          <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.country', 'Land')) ?></span><input name="address1_country" value="<?= View::escape($form['address1_country']) ?>" maxlength="2"></label>
+          <div class="dg-form-section">
+            <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.street', 'Straße')) ?></span><input name="address1_street" value="<?= View::escape($form['address1_street']) ?>"></label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'address1_street';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+            <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.extra', 'Zusatz')) ?></span><input name="address1_extra" value="<?= View::escape($form['address1_extra']) ?>"></label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'address1_extra';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+            <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.city', 'Ort')) ?></span><input name="address1_city" value="<?= View::escape($form['address1_city']) ?>"></label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'address1_city';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+            <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.postal', 'PLZ')) ?></span><input name="address1_postal" value="<?= View::escape($form['address1_postal']) ?>"></label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'address1_postal';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+            <label class="dg-field"><span><?= View::escape(UiLocale::text('crm.contacts.field.country', 'Land')) ?></span><input name="address1_country" value="<?= View::escape($form['address1_country']) ?>" maxlength="2"></label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'address1_country';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         </div>
       </div>
     </details>
@@ -356,10 +653,19 @@ $payrollWageTypeOptions = $payrollWageTypeOptions ?? [];
         <p class="dg-lead"><?= View::escape(UiLocale::text('crm.contacts.social_lead', 'Profile in sozialen Netzwerken (Website steht unter Kommunikation).')) ?></p>
         <div class="dg-form-grid">
           <?php foreach ($socialFields as $fieldKey => $fieldLabel) : ?>
-            <label class="dg-field dg-field--wide">
+            <div class="dg-form-section dg-field--wide">
+              <label class="dg-field dg-field--wide">
               <span><?= View::escape($fieldLabel) ?></span>
               <input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="<?= View::escape($fieldKey) ?>" value="<?= View::escape($form[$fieldKey] ?? '') ?>" placeholder="https://">
             </label>
+              <?php
+                $helpFieldPage = 'kontakte';
+                $helpFieldTab = '';
+                $helpFieldName = $fieldKey;
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
           <?php endforeach; ?>
         </div>
       </div>
