@@ -76,6 +76,64 @@ final class HelpCatalog
         return $hits;
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
+    public static function find(string $id, ?string $locale = null): ?array
+    {
+        $id = trim($id);
+        if ($id === '' || str_contains($id, '/') || str_contains($id, '\\') || str_contains($id, '..')) {
+            return null;
+        }
+
+        foreach (self::all($locale) as $entry) {
+            if ((string) ($entry['id'] ?? '') === $id) {
+                return $entry;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Seiten-Slug aus dem Pflegeort, nur interne CRM-Adresse.
+     */
+    public static function carePageSlug(string $href): string
+    {
+        $href = trim($href);
+        if ($href === '' || !str_starts_with($href, '/app')) {
+            return '';
+        }
+
+        $query = parse_url($href, PHP_URL_QUERY);
+        if (!is_string($query) || $query === '') {
+            return '';
+        }
+
+        $params = [];
+        parse_str($query, $params);
+        $page = trim((string) ($params['page'] ?? ''));
+        if ($page === '' || preg_match('/^[a-z0-9][a-z0-9_-]*$/', $page) !== 1) {
+            return '';
+        }
+
+        return $page;
+    }
+
+    public static function careHrefAllowed(string $href, ?User $user): bool
+    {
+        if (!$user instanceof User) {
+            return false;
+        }
+
+        $slug = self::carePageSlug($href);
+        if ($slug === '') {
+            return false;
+        }
+
+        return class_exists('MenuRegistry') && MenuRegistry::canAccess($user, $slug);
+    }
+
     private static function normalizeLocale(?string $locale): string
     {
         if (class_exists('UiLocale')) {
