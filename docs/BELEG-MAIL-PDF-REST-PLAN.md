@@ -4,7 +4,7 @@
 > Ziel: Rechnungsmail, Lieferschein-PDF und Terminmail auf Dev so, dass Logo, Positionen, Zahlung und Kalenderdatei beim Empfänger ankommen.  
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md). Keine Plan-Codes in Endnutzer-Texten.
 
-Stand: **2026-12-22** — **RM0 ✅** Plan · **RM1 ✅** Logo · **RM2 ✅** Tabelle · **RM3 ✅** PDF · **RM4 ✅** Bank/GiroCode. Als Nächstes **RM5**. Befund aus den Dev-Mails vom 21.12.2026 (Rechnung 12, Lieferschein 2, Terminbestätigung, Neue Buchung).
+Stand: **2026-12-23** — **RM0 ✅** Plan · **RM1 ✅** Logo · **RM2 ✅** Tabelle · **RM3 ✅** PDF · **RM4 ✅** Bank/GiroCode · **RM5 ✅** Termindatei. Als Nächstes **RM6**. Befund aus den Dev-Mails vom 21.12.2026 (Rechnung 12, Lieferschein 2, Terminbestätigung, Neue Buchung).
 
 ---
 
@@ -29,7 +29,7 @@ Stand: **2026-12-22** — **RM0 ✅** Plan · **RM1 ✅** Logo · **RM2 ✅** Ta
 5. Kein Tenant-Hardcode. Firmendaten nur aus der Instanz.
 6. Agent: Commit + PR, **nicht** mergen.
 
-**Chat-Prompt:** `Nur Mini-ID RM5 laut docs/BELEG-MAIL-PDF-REST-PLAN.md. Keine anderen Dateien außer den genannten. Am Ende Selftest nennen.`
+**Chat-Prompt:** `Nur Mini-ID RM6 laut docs/BELEG-MAIL-PDF-REST-PLAN.md. Keine anderen Dateien außer den genannten. Am Ende Selftest nennen.`
 
 ---
 
@@ -44,7 +44,7 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 | RM2 | Positionen und Summen in der Belegmail als Tabelle | [x] |
 | RM3 | PDF für Dompdf: Logo, Spalten, Beträge, ohne Leerseiten | [x] |
 | RM4 | Zahlungsblock und GiroCode auf der Rechnung | [x] |
-| RM5 | `.ics` an Terminbestätigung, Absage und interne Buchungsmail | [ ] |
+| RM5 | `.ics` an Terminbestätigung, Absage und interne Buchungsmail | [x] |
 | RM6 | Selftests und erneuter Versand auf Dev | [ ] |
 
 ### RM1 — Logo
@@ -85,6 +85,7 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 - `.ics` an Terminbestätigung, Absage und interne Buchungsmail.
 - Inhalt: Datum, Uhrzeit, Titel, Ort falls vorhanden, bei Absage Status abgesagt.
 - Fertig, wenn die Mail eine Termindatei enthält, die den Termin öffnet.
+- Selftest: `php bin/beleg-mail-pdf-rm5-selftest.php`
 
 ### RM6 — Abnahme auf Dev
 

@@ -107,6 +107,7 @@ spl_autoload_register(static function (string $class): void {
         'BookingRepository' => '/src/Booking/BookingRepository.php',
         'BookingCode' => '/src/Booking/BookingCode.php',
         'BookingEmailNotifier' => '/src/Booking/BookingEmailNotifier.php',
+        'BookingCalendarIcs' => '/src/Booking/BookingCalendarIcs.php',
         'Asset' => '/src/Asset.php',
         'View' => '/src/View/View.php',
         'DateDisplay' => '/src/Ui/DateDisplay.php',
