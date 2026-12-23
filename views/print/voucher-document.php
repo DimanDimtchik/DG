@@ -434,7 +434,8 @@ $mailBankQrTd = !empty($forEmail)
         <?php if ($qrSrc !== '' || $qrSvg !== '') : ?>
           <td class="vd-bank__qr"<?= $mailBankQrTd ?>>
             <?php if ($qrSrc !== '') : ?>
-              <img src="<?= View::escape($qrSrc) ?>" width="120" height="120" alt="GiroCode"<?= !empty($forEmail) ? ' style="display:block;width:120px;height:120px;"' : '' ?>>
+              <?php $qrPx = !empty($forPdf) ? 90 : 120; ?>
+              <img src="<?= View::escape($qrSrc) ?>" width="<?= (int) $qrPx ?>" height="<?= (int) $qrPx ?>" alt="GiroCode"<?= !empty($forEmail) ? ' style="display:block;width:120px;height:120px;"' : '' ?>>
             <?php else : ?>
               <?= $qrSvg ?>
             <?php endif; ?>
@@ -458,7 +459,7 @@ $mailBankQrTd = !empty($forEmail)
 $paymentTermsText = trim((string) ($paymentTermsText ?? ''));
 ?>
 <?php if ($paymentTermsText !== '') : ?>
-  <div class="vd-payment-terms"<?= !empty($forEmail) ? ' style="margin-top:12px;font-size:12px;"' : ' style="margin-top:4mm;font-size:12px;"' ?>>
+  <div class="vd-payment-terms"<?= !empty($forEmail) ? ' style="margin-top:12px;font-size:12px;"' : (!empty($forPdf) ? ' style="margin-top:3mm;font-size:9pt;"' : ' style="margin-top:4mm;font-size:12px;"') ?>>
     <?= nl2br(View::escape($paymentTermsText)) ?>
   </div>
 <?php endif; ?>

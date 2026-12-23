@@ -365,7 +365,7 @@ HTML;
   /* html-margin 0 setzt in Dompdf den @page-Rand auf 0. Nur body zurücksetzen. */
   body.vd-document { margin: 0; padding: 0; font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10pt; color: #1c2330; background: #fff; }
   h2 { font-size: 12pt; margin: 6mm 0 2mm; }
-  table { width: 100%; border-collapse: collapse; margin-bottom: 5mm; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 3mm; }
   th, td { border-bottom: 1px solid #dfe3ea; padding: 2mm 1.5mm; text-align: left; }
   th { font-size: 8.5pt; text-transform: uppercase; color: #5c6678; }
   .num { text-align: right; white-space: nowrap; }
@@ -374,33 +374,33 @@ HTML;
   .vd-head { display: table; width: 100%; margin-bottom: 2mm; min-height: 18mm; }
   .vd-head__brand { display: table-cell; text-align: right; vertical-align: top; }
   .vd-head__company { font-weight: 700; font-size: 11pt; color: #1c2330; }
-  .vd-address-row { display: table; width: 100%; margin: 0 0 8mm; }
+  .vd-address-row { display: table; width: 100%; margin: 0 0 6mm; }
   .vd-window { display: table-cell; vertical-align: top; width: 55%; min-height: 40mm; padding: 2mm 0 0 2mm; }
   .vd-absender { font-size: 7.5pt; color: #5c6678; margin: 0 0 2.5mm; text-decoration: underline; line-height: 1.25; }
   .vd-empfaenger { font-size: 10pt; line-height: 1.35; color: #1c2330; }
   .vd-head__side { display: table-cell; vertical-align: top; width: 45%; text-align: right; font-size: 8pt; color: #5c6678; line-height: 1.35; padding-left: 6mm; }
   .vd-doc-title { font-size: 18pt; font-weight: 700; margin: 0 0 2mm; color: #1c2330; }
   .vd-doc-meta { margin: 0 0 6mm; color: #5c6678; font-size: 9pt; }
-  .vd-intro { margin: 4mm 0 5mm; font-size: 10pt; line-height: 1.45; color: #1c2330; }
-  .vd-document-footer { margin-top: 5mm; font-size: 9.5pt; line-height: 1.45; color: #1c2330; }
-  .vd-payment-terms { margin-top: 4mm; padding: 2.5mm 3mm; background: #fafbfc; border: 1px solid #e5e8ee; font-size: 9pt; line-height: 1.4; color: #1c2330; }
+  .vd-intro { margin: 3mm 0 4mm; font-size: 10pt; line-height: 1.45; color: #1c2330; }
+  .vd-document-footer { margin-top: 4mm; font-size: 9.5pt; line-height: 1.45; color: #1c2330; }
+  .vd-payment-terms { margin-top: 3mm; padding: 2mm 3mm; background: #fafbfc; border: 1px solid #e5e8ee; font-size: 9pt; line-height: 1.4; color: #1c2330; }
   .vd-legal-clauses { margin-top: 4mm; }
   .vd-legal-clause { margin: 0 0 3mm; padding: 2mm 3mm; background: #f8f9fb; border-left: 3px solid #b8942f; font-size: 9pt; line-height: 1.4; color: #1c2330; }
-  .vd-bank { margin-top: 5mm; font-size: 9pt; page-break-inside: avoid; }
-  .vd-bank__layout { width: auto; margin: 2mm 0 0; border-collapse: collapse; }
+  .vd-bank { margin-top: 3mm; font-size: 9pt; page-break-inside: avoid; }
+  .vd-bank__layout { width: auto; margin: 1.5mm 0 0; border-collapse: collapse; }
   .vd-bank__layout td { border: none; padding: 0; vertical-align: top; text-align: left; }
-  .vd-bank__qr { padding-left: 5mm; width: 32mm; }
-  .vd-bank__qr img, .vd-bank__qr svg { width: 28mm; height: 28mm; }
+  .vd-bank__qr { padding-left: 5mm; width: 28mm; }
+  .vd-bank__qr img, .vd-bank__qr svg { width: 24mm; height: 24mm; }
   .vd-bank__hint { margin: 1mm 0 0; font-size: 8pt; color: #5c6678; }
   .vd-logo { margin: 0 0 4mm auto; max-width: 55mm; text-align: right; }
   .vd-logo__img { max-width: 55mm; height: auto; max-height: 22mm; }
   .vd-logo--wide .vd-logo__img { max-height: 16mm; }
   .vd-logo--square .vd-logo__img { max-height: 22mm; }
-  .vd-mandatory { margin-top: 6mm; font-size: 8pt; color: #5c6678; border-top: 1px solid #dfe3ea; padding-top: 2mm; }
+  .vd-mandatory { margin-top: 3mm; font-size: 8pt; color: #5c6678; border-top: 1px solid #dfe3ea; padding-top: 1.5mm; page-break-inside: avoid; }
   .vd-positions { width: 100%; table-layout: fixed; }
   .vd-positions th:first-child, .vd-positions td:first-child { width: 38%; }
   .vd-positions .num { width: 15.5%; }
-  .vd-totals { width: 62%; margin-left: auto; margin-top: 4mm; }
+  .vd-totals { width: 62%; margin-left: auto; margin-top: 3mm; }
   .vd-totals td { border-bottom: 1px solid #dfe3ea; padding: 1.5mm 1.5mm; }
   .vd-totals td.num { width: 32%; }
   .vd-totals .total td { border-top: 2px solid #b8942f; border-bottom: none; font-weight: 700; font-size: 11pt; }

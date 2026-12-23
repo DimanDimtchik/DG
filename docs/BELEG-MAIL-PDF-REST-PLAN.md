@@ -4,7 +4,7 @@
 > Ziel: Rechnungsmail, Lieferschein-PDF und Terminmail auf Dev so, dass Logo, Positionen, Zahlung und Kalenderdatei beim Empfänger ankommen.  
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md). Keine Plan-Codes in Endnutzer-Texten.
 
-Stand: **2026-12-23** — **RM0 ✅** Plan · **RM1 ✅** Logo · **RM2 ✅** Tabelle · **RM3 ✅** PDF · **RM4 ✅** Bank/GiroCode · **RM5 ✅** Termindatei. Als Nächstes **RM6**. Befund aus den Dev-Mails vom 21.12.2026 (Rechnung 12, Lieferschein 2, Terminbestätigung, Neue Buchung).
+Stand: **2026-12-23** — **RM0 ✅** Plan · **RM1 ✅** Logo · **RM2 ✅** Tabelle · **RM3 ✅** PDF · **RM4 ✅** Bank/GiroCode · **RM5 ✅** Termindatei · **RM6 ✅** Dev-Versand. Serie RM0–RM6 abgeschlossen. Befund aus den Dev-Mails vom 21.12.2026 (Rechnung 12, Lieferschein 2, Terminbestätigung, Neue Buchung).
 
 ---
 
@@ -45,7 +45,7 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 | RM3 | PDF für Dompdf: Logo, Spalten, Beträge, ohne Leerseiten | [x] |
 | RM4 | Zahlungsblock und GiroCode auf der Rechnung | [x] |
 | RM5 | `.ics` an Terminbestätigung, Absage und interne Buchungsmail | [x] |
-| RM6 | Selftests und erneuter Versand auf Dev | [ ] |
+| RM6 | Selftests und erneuter Versand auf Dev | [x] |
 
 ### RM1 — Logo
 
@@ -97,3 +97,6 @@ Nach dem Hochladen erneut senden: Rechnung, Lieferschein, Buchung.
 4. Ohne IBAN: Rechnung ohne Zahlungsblock und ohne QR.
 
 Selftests der Serie RM1–RM5 müssen grün sein. Die Browser-Abnahme macht der Mensch oder der Agent erst in diesem Schritt.
+Selftest: `php bin/beleg-mail-pdf-rm6-selftest.php`
+
+**RM6 Dev 2026-12-23:** Shared Core hochgeladen. Auf der Dev-Instanz fehlte die IBAN; Testgiro `DE89 3704 0044 0532 0130 00`, Kontoinhaber aus dem Firmennamen, Bank Commerzbank, BIC `COBADEFFXXX` eingetragen. Erneut gesendet: Rechnung 12 ohne IBAN und mit IBAN, Lieferschein 2, Terminbestätigung und interne Buchungsmail, dazu eine Testbuchung mit Bestätigung und Absage. GiroCode in Mail und PDF scanbar. Kurze Rechnung mit Zahlungsblock blieb nach dem PDF-Satz eine Seite.
