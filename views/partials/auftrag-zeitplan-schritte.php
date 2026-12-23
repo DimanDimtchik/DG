@@ -45,6 +45,13 @@ $colCount = count($columns);
           <option value="woche"<?= $scale === 'woche' ? ' selected' : '' ?>><?= OrderUiText::e('Woche') ?></option>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'auftrag';
+      $helpFieldTab = '';
+      $helpFieldName = 'massstab';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
     </div>
     <div class="dg-form-actions">
       <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Anzeigen') ?></button>
@@ -220,14 +227,35 @@ $colCount = count($columns);
           <span><?= OrderUiText::e('Bezeichnung') ?></span>
           <input type="text" name="step_title" maxlength="191" required value="<?= View::escape((string) ($edit['title'] ?? '')) ?>">
         </label>
+        <?php
+        $helpFieldPage = 'auftrag';
+        $helpFieldTab = '';
+        $helpFieldName = 'step_title';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= OrderUiText::e('Beginn') ?></span>
           <input type="date" name="step_start_date" value="<?= View::escape((string) ($edit['start_date'] ?? '')) ?>">
         </label>
+        <?php
+        $helpFieldPage = 'auftrag';
+        $helpFieldTab = '';
+        $helpFieldName = 'step_start_date';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= OrderUiText::e('Ende') ?></span>
           <input type="date" name="step_end_date" value="<?= View::escape((string) ($edit['end_date'] ?? '')) ?>">
         </label>
+        <?php
+        $helpFieldPage = 'auftrag';
+        $helpFieldTab = '';
+        $helpFieldName = 'step_end_date';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
       <p class="dg-field-hint"><?= OrderUiText::e('Leere Felder bleiben leer. Das Ende darf nicht vor dem Beginn liegen.') ?></p>
       <div class="dg-form-actions">
@@ -246,14 +274,35 @@ $colCount = count($columns);
         <span><?= OrderUiText::e('Bezeichnung') ?></span>
         <input type="text" name="step_title" maxlength="191" required>
       </label>
+      <?php
+      $helpFieldPage = 'auftrag';
+      $helpFieldTab = '';
+      $helpFieldName = 'step_title';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= OrderUiText::e('Beginn') ?></span>
         <input type="date" name="step_start_date">
       </label>
+      <?php
+      $helpFieldPage = 'auftrag';
+      $helpFieldTab = '';
+      $helpFieldName = 'step_start_date';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= OrderUiText::e('Ende') ?></span>
         <input type="date" name="step_end_date">
       </label>
+      <?php
+      $helpFieldPage = 'auftrag';
+      $helpFieldTab = '';
+      $helpFieldName = 'step_end_date';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
     </div>
     <p class="dg-field-hint"><?= OrderUiText::e('Der Schritt bleibt am Auftrag und ändert keinen Beleg.') ?></p>
     <div class="dg-form-actions">
@@ -339,6 +388,13 @@ $colCount = count($columns);
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'auftrag';
+        $helpFieldTab = '';
+        $helpFieldName = 'predecessor_step_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= OrderUiText::e('Nachfolger') ?></span>
           <select name="successor_step_id" required>
@@ -348,6 +404,13 @@ $colCount = count($columns);
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'auftrag';
+        $helpFieldTab = '';
+        $helpFieldName = 'successor_step_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
       <p class="dg-field-hint"><?= OrderUiText::e('Die Abhängigkeit gilt nur zwischen Schritten dieses Auftrags.') ?></p>
       <div class="dg-form-actions">

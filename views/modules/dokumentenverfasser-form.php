@@ -86,10 +86,24 @@ $disabled = $readOnly ? ' disabled' : '';
             <span><?= CommunicationUiText::e('Listentitel (optional)') ?></span>
             <input name="title" maxlength="191" value="<?= View::escape((string) ($form['title'] ?? '')) ?>" placeholder="<?= CommunicationUiText::e('Leer = Betreff') ?>">
           </label>
+          <?php
+          $helpFieldPage = 'dokumentenverfasser-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'title';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= CommunicationUiText::e('Betreff') ?></span>
             <input name="subject" maxlength="500" value="<?= View::escape((string) ($form['subject'] ?? '')) ?>" required spellcheck="true" lang="de">
           </label>
+          <?php
+          $helpFieldPage = 'dokumentenverfasser-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'subject';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </fieldset>
 
         <fieldset class="dg-fieldset" id="dg-writer-recipient-fieldset"<?= $disabled ?>>
@@ -108,6 +122,13 @@ $disabled = $readOnly ? ' disabled' : '';
               <span class="dg-field-hint"><?= CommunicationUiText::e('Auswahl füllt die Adresse und verknüpft den Kontakt. Manuelle Adresse bleibt möglich.') ?></span>
               <div id="dg-writer-contact-results" class="dg-voucher-contact-results" hidden></div>
             </label>
+            <?php
+            $helpFieldPage = 'dokumentenverfasser-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'dg-writer-contact-search';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <p class="dg-btn-row dg-mt-2 dg-mb-3" id="dg-writer-contact-actions">
               <button type="button" class="dg-button dg-button--small" id="dg-writer-contact-open"
                 data-has-contact="<?= ($linkedContact instanceof Contact || (int) ($form['contact_id'] ?? 0) > 0) ? '1' : '0' ?>"
@@ -126,6 +147,13 @@ $disabled = $readOnly ? ' disabled' : '';
             <span><?= CommunicationUiText::e('Zeilen (eine pro Zeile)') ?></span>
             <textarea name="recipient_lines" id="dg-writer-recipient-lines" rows="5" spellcheck="true" lang="de"<?= $disabled ?>><?= View::escape($recipientText) ?></textarea>
           </label>
+          <?php
+          $helpFieldPage = 'dokumentenverfasser-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'recipient_lines';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </fieldset>
 
         <fieldset class="dg-fieldset"<?= $disabled ?>>
@@ -137,6 +165,13 @@ $disabled = $readOnly ? ' disabled' : '';
                 <span><?= View::escape((string) ($field['label'] ?? $key)) ?></span>
                 <input name="info[<?= View::escape($key) ?>]" maxlength="200" value="<?= View::escape((string) ($info[$key] ?? '')) ?>">
               </label>
+              <?php
+              $helpFieldPage = 'dokumentenverfasser-form';
+              $helpFieldTab = '';
+              $helpFieldName = 'info[]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
             <?php endforeach; ?>
           </div>
         </fieldset>
@@ -157,6 +192,27 @@ $disabled = $readOnly ? ' disabled' : '';
               </select>
               <input name="greeting" id="dg-writer-greeting" maxlength="255" value="<?= View::escape((string) ($form['greeting'] ?? '')) ?>" spellcheck="true" lang="de"<?= $disabled ?>>
             </label>
+            <?php
+            $helpFieldPage = 'dokumentenverfasser-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'dg-writer-greeting-presets';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+            <?php
+            $helpFieldPage = 'dokumentenverfasser-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'greeting';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+            <?php
+            $helpFieldPage = 'dokumentenverfasser-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'dg-writer-greeting-presets';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field dg-field--wide">
               <span><?= CommunicationUiText::e('Grußformel') ?></span>
               <select class="dg-select" data-dg-phrase-fill="dg-writer-closing"<?= $disabled ?>>
@@ -168,11 +224,39 @@ $disabled = $readOnly ? ' disabled' : '';
               <textarea name="closing" id="dg-writer-closing" rows="3" maxlength="255" spellcheck="true" lang="de"<?= $disabled ?>><?= View::escape((string) ($form['closing'] ?? '')) ?></textarea>
               <span class="dg-field-hint"><?= CommunicationUiText::e('Standard aus Briefpapier-Einstellungen · Mehrzeilig möglich') ?></span>
             </label>
+            <?php
+            $helpFieldPage = 'dokumentenverfasser-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'dg-select';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+            <?php
+            $helpFieldPage = 'dokumentenverfasser-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'closing';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+            <?php
+            $helpFieldPage = 'dokumentenverfasser-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'dg-select';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field">
               <span><?= CommunicationUiText::e('Unterschrift / Name') ?></span>
               <input name="signature" maxlength="255" value="<?= View::escape((string) ($form['signature'] ?? '')) ?>" placeholder="<?= CommunicationUiText::e('Leer = Firmenname') ?>">
               <span class="dg-field-hint"><?= CommunicationUiText::e('Textzeile unter dem Brief. Das Bild kommt nur aus Ihrer aktiven Unterschrift am eigenen Kontakt — keine Auswahl fremder Signaturen, kein QES.') ?></span>
             </label>
+            <?php
+            $helpFieldPage = 'dokumentenverfasser-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'signature';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           </div>
         </fieldset>
 
@@ -189,6 +273,13 @@ $disabled = $readOnly ? ' disabled' : '';
           <div id="dg-writer-paragraphs-sync" hidden>
             <?php foreach ($paragraphs as $text) : ?>
               <textarea name="paragraphs[]"><?= View::escape($text) ?></textarea>
+              <?php
+              $helpFieldPage = 'dokumentenverfasser-form';
+              $helpFieldTab = '';
+              $helpFieldName = 'paragraphs[]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
             <?php endforeach; ?>
           </div>
           <?php if (!$readOnly) : ?>
@@ -212,6 +303,13 @@ $disabled = $readOnly ? ' disabled' : '';
                     <option value="'Courier New', Courier, monospace">Courier New</option>
                   </select>
                 </label>
+                <?php
+                $helpFieldPage = 'dokumentenverfasser-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'dg-writer-font-family';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
                 <label class="dg-writer-toolbar__select dg-writer-toolbar__select--size" title="<?= CommunicationUiText::e('Schriftgröße') ?>">
                   <span class="dg-visually-hidden"><?= CommunicationUiText::e('Schriftgröße') ?></span>
                   <select id="dg-writer-font-size" aria-label="<?= CommunicationUiText::e('Schriftgröße') ?>">
@@ -221,14 +319,35 @@ $disabled = $readOnly ? ' disabled' : '';
                     <?php endforeach; ?>
                   </select>
                 </label>
+                <?php
+                $helpFieldPage = 'dokumentenverfasser-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'dg-writer-font-size';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
                 <label class="dg-writer-toolbar__color" title="<?= CommunicationUiText::e('Textfarbe') ?>">
                   <span class="dg-writer-toolbar__color-label" aria-hidden="true">A</span>
                   <input type="color" id="dg-writer-text-color" value="#1a1a1a" aria-label="<?= CommunicationUiText::e('Textfarbe') ?>">
                 </label>
+                <?php
+                $helpFieldPage = 'dokumentenverfasser-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'dg-writer-text-color';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
                 <label class="dg-writer-toolbar__color dg-writer-toolbar__color--mark" title="<?= CommunicationUiText::e('Hervorhebung') ?>">
                   <span class="dg-writer-toolbar__color-label" aria-hidden="true">▮</span>
                   <input type="color" id="dg-writer-highlight-color" value="#fff59d" aria-label="<?= CommunicationUiText::e('Hervorhebung') ?>">
                 </label>
+                <?php
+                $helpFieldPage = 'dokumentenverfasser-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'dg-writer-highlight-color';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
               </div>
               <div class="dg-writer-toolbar__group">
                 <button type="button" class="dg-writer-toolbar__btn" id="dg-writer-cmd-align-left" title="<?= CommunicationUiText::e('Linksbündig') ?>" aria-label="<?= CommunicationUiText::e('Linksbündig') ?>"><span class="dg-writer-ico dg-writer-ico--align-left" aria-hidden="true"></span></button>
@@ -269,6 +388,13 @@ $disabled = $readOnly ? ' disabled' : '';
                   <option value="48px">XXL</option>
                 </select>
               </label>
+              <?php
+              $helpFieldPage = 'dokumentenverfasser-form';
+              $helpFieldTab = '';
+              $helpFieldName = 'dg-writer-sel-size';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
               <label class="dg-writer-selection-bar__field" id="dg-writer-sel-width-wrap" hidden>
                 <span><?= CommunicationUiText::e('Breite') ?></span>
                 <select id="dg-writer-sel-width" aria-label="<?= CommunicationUiText::e('Bildbreite') ?>">
@@ -281,10 +407,24 @@ $disabled = $readOnly ? ' disabled' : '';
                   <option value="100%"><?= CommunicationUiText::e('Volle Breite') ?></option>
                 </select>
               </label>
+              <?php
+              $helpFieldPage = 'dokumentenverfasser-form';
+              $helpFieldTab = '';
+              $helpFieldName = 'dg-writer-sel-width';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
               <label class="dg-writer-selection-bar__field dg-writer-selection-bar__color" id="dg-writer-sel-color-wrap" hidden title="<?= CommunicationUiText::e('Farbe') ?>">
                 <span><?= CommunicationUiText::e('Farbe') ?></span>
                 <input type="color" id="dg-writer-sel-color" value="#1a1a1a" aria-label="<?= CommunicationUiText::e('Farbe') ?>">
               </label>
+              <?php
+              $helpFieldPage = 'dokumentenverfasser-form';
+              $helpFieldTab = '';
+              $helpFieldName = 'dg-writer-sel-color';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
               <div class="dg-writer-selection-bar__align" id="dg-writer-sel-align-wrap" hidden>
                 <button type="button" class="dg-writer-toolbar__btn" data-sel-align="left" title="<?= CommunicationUiText::e('Linksbündig') ?>" aria-label="<?= CommunicationUiText::e('Linksbündig') ?>"><span class="dg-writer-ico dg-writer-ico--align-left" aria-hidden="true"></span></button>
                 <button type="button" class="dg-writer-toolbar__btn" data-sel-align="center" title="<?= CommunicationUiText::e('Zentriert') ?>" aria-label="<?= CommunicationUiText::e('Zentriert') ?>"><span class="dg-writer-ico dg-writer-ico--align-center" aria-hidden="true"></span></button>
@@ -390,6 +530,13 @@ $disabled = $readOnly ? ' disabled' : '';
                   <span><?= CommunicationUiText::e('Kontakt-ID oder E-Mail') ?></span>
                   <input type="text" name="contact_ref" required placeholder="123 oder name@firma.de">
                 </label>
+                <?php
+                $helpFieldPage = 'dokumentenverfasser-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'contact_ref';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
                 <p class="dg-field-hint"><?= CommunicationUiText::e('Ist das Anschriftenfeld leer, werden Name und Adresse des Kontakts übernommen (nur Entwurf).') ?></p>
                 <div class="dg-form-actions">
                   <button type="submit" name="writer_link_contact" value="1" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Kontakt verknüpfen') ?></button>
@@ -424,6 +571,13 @@ $disabled = $readOnly ? ' disabled' : '';
                     <span><?= CommunicationUiText::e('Beleg-ID oder Belegnummer') ?></span>
                     <input type="text" name="voucher_ref" required placeholder="<?= CommunicationUiText::e('z. B. 42 oder RE-2026-001') ?>">
                   </label>
+                  <?php
+                  $helpFieldPage = 'dokumentenverfasser-form';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'voucher_ref';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
                   <div class="dg-form-actions">
                     <button type="submit" name="writer_link_voucher" value="1" class="dg-button"><?= CommunicationUiText::e('Beleg verknüpfen') ?></button>
                   </div>

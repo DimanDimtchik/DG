@@ -79,6 +79,13 @@ $hoursDefault = SupportAccessService::DEFAULT_HOURS;
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'support-freigabe';
+        $helpFieldTab = '';
+        $helpFieldName = 'duration_hours';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
 
         <label class="dg-field dg-field--checkbox">
           <span>
@@ -86,6 +93,13 @@ $hoursDefault = SupportAccessService::DEFAULT_HOURS;
             <?= KdvUiText::e('Bildschirm-Zuschauen erlauben (Support sieht Bildschirm + Maus, steuert nicht)') ?>
           </span>
         </label>
+        <?php
+        $helpFieldPage = 'support-freigabe';
+        $helpFieldTab = '';
+        $helpFieldName = 'screen_share';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
 
         <div class="dg-flash dg-flash--warning">
           <?= KdvUiText::e('Mit der Freigabe erlauben Sie Ganz Soft den Zugang zu diesem CRM für die gewählte Dauer. Sensible Daten können eingesehen werden. Beenden Sie die Freigabe, sobald der Support fertig ist.') ?>

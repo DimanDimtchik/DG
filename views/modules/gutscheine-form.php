@@ -82,6 +82,13 @@ $occasionLabels = FlyerService::occasionLabels();
           <span><?= AccountingUiText::e('Betrag (€) *') ?></span>
           <input type="text" name="amount" inputmode="decimal" required placeholder="50,00"<?= !$dbConnected ? ' disabled' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'amount';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <?php $autoValidUntil = GiftVoucherLegal::defaultValidUntil(); ?>
         <label class="dg-field">
           <span><?= AccountingUiText::e('Gültig bis') ?></span>
@@ -92,6 +99,13 @@ $occasionLabels = FlyerService::occasionLabels();
           <span><?= AccountingUiText::e('Titel') ?></span>
           <input type="text" name="title" maxlength="255" placeholder="<?= AccountingUiText::e('Geschenk-Gutschein') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'title';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--wide">
           <span><?= AccountingUiText::e('Flyer-Vorlage') ?></span>
           <select name="flyer_template_id"<?= !$dbConnected || $templates === [] ? ' disabled' : '' ?>>
@@ -110,10 +124,24 @@ $occasionLabels = FlyerService::occasionLabels();
           </select>
           <span class="dg-field-hint"><?= AccountingUiText::e('Formular-Flyer (nicht der Terminkalender-QR). Beim Druck erscheint die neu vergebene Gutscheinnummer.') ?> <a href="/app?page=gutscheine-flyer-vorlagen"><?= AccountingUiText::e('Vorlagen bearbeiten') ?></a></span>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'flyer_template_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--wide">
           <span><?= AccountingUiText::e('Notiz') ?></span>
           <textarea name="notes" rows="2"<?= !$dbConnected ? ' disabled' : '' ?>></textarea>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'notes';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
       <p class="dg-field-hint"><?= AccountingUiText::e('Typ: Geschenkverkauf (Manuell). Für Entschuldigungen bitte aus der Reklamation ausstellen.') ?></p>
       <div class="dg-form-actions">

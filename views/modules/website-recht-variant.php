@@ -40,12 +40,26 @@ $readOnly = !($canEdit ?? false);
         </select>
         <small class="dg-field-hint"><?= WebsiteUiText::e('Online = öffentlich sichtbar · Entwurf/Offline = Tab ausgeblendet (Vorschau mit Login).') ?></small>
       </label>
+      <?php
+      $helpFieldPage = 'website-recht';
+      $helpFieldTab = '';
+      $helpFieldName = 'status';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
     </div>
 
     <label class="dg-field dg-field--wide">
       <span><?= WebsiteUiText::e('Inhalt (HTML)') ?></span>
       <textarea name="html" rows="24" style="font-family:monospace"<?= $readOnly ? ' readonly' : '' ?>><?= View::escape($legalHtml) ?></textarea>
     </label>
+    <?php
+    $helpFieldPage = 'website-recht';
+    $helpFieldTab = '';
+    $helpFieldName = 'html';
+    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+    require DG_ROOT . '/views/partials/help-field.php';
+    ?>
 
     <p class="dg-form-actions">
       <?php if (!$readOnly) : ?>

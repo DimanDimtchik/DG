@@ -50,6 +50,13 @@ if ($voucherLabel === '' && $voucherIdVal > 0) {
         <span><?= WarehouseUiText::e('Betreff *') ?></span>
         <input type="text" name="subject" required maxlength="255" value="<?= View::escape((string) ($form['subject'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'reklamation-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'subject';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= WarehouseUiText::e('Status') ?></span>
         <select name="status"<?= $readOnly ? ' disabled' : '' ?>>
@@ -58,6 +65,13 @@ if ($voucherLabel === '' && $voucherIdVal > 0) {
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'reklamation-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'status';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= WarehouseUiText::e('Schuld') ?></span>
         <select name="fault"<?= $readOnly ? ' disabled' : '' ?>>
@@ -66,6 +80,13 @@ if ($voucherLabel === '' && $voucherIdVal > 0) {
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'reklamation-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'fault';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
     </div>
 
     <h2 class="dg-subsection-title"><?= WarehouseUiText::e('Kunde & Beleg') ?></h2>
@@ -84,6 +105,13 @@ if ($voucherLabel === '' && $voucherIdVal > 0) {
             autocomplete="off"
             <?= $readOnly ? ' disabled' : '' ?>
           >
+          <?php
+          $helpFieldPage = 'reklamation-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'dg-complaint-contact-search';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <?php if (!$readOnly) : ?>
             <button type="button" class="dg-button" id="dg-complaint-contact-clear"<?= $contactIdVal < 1 ? ' hidden' : '' ?>><?= WarehouseUiText::e('Löschen') ?></button>
           <?php endif; ?>
@@ -101,6 +129,13 @@ if ($voucherLabel === '' && $voucherIdVal > 0) {
             <option value=""><?= $contactIdVal > 0 ? WarehouseUiText::e('— Beleg wählen —') : WarehouseUiText::e('Zuerst Kunde wählen …') ?></option>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'reklamation-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'dg-complaint-voucher-recent';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <div class="dg-btn-row dg-mt-2">
           <input
             type="search"
@@ -111,6 +146,13 @@ if ($voucherLabel === '' && $voucherIdVal > 0) {
             autocomplete="off"
             <?= $readOnly ? ' disabled' : '' ?>
           >
+          <?php
+          $helpFieldPage = 'reklamation-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'dg-complaint-voucher-search';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <?php if (!$readOnly) : ?>
             <button type="button" class="dg-button" id="dg-complaint-voucher-clear"<?= $voucherIdVal < 1 ? ' hidden' : '' ?>><?= WarehouseUiText::e('Löschen') ?></button>
           <?php endif; ?>
@@ -129,10 +171,24 @@ if ($voucherLabel === '' && $voucherIdVal > 0) {
         <input type="number" name="article_id" min="0" value="<?= View::escape((string) ($form['article_id'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>>
         <small class="dg-field-hint"><?= WarehouseUiText::e('Beim Speichern werden Garantie/Gewährleistung aus dem Artikel übernommen.') ?></small>
       </label>
+      <?php
+      $helpFieldPage = 'reklamation-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'article_id';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= WarehouseUiText::e('Artikel / Leistung') ?></span>
         <input type="text" name="article_title" value="<?= View::escape((string) ($form['article_title'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'reklamation-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'article_title';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
     </div>
 
     <?php if ($id > 0 && ((string) ($form['warranty_kind'] ?? 'none') !== 'none' || trim((string) ($form['warranty_text'] ?? '')) !== '')) : ?>
@@ -156,18 +212,46 @@ if ($voucherLabel === '' && $voucherIdVal > 0) {
         <span><?= WarehouseUiText::e('1. Annahme') ?></span>
         <textarea name="intake_text" rows="3"<?= $readOnly ? ' readonly' : '' ?>><?= View::escape((string) ($form['intake_text'] ?? '')) ?></textarea>
       </label>
+      <?php
+      $helpFieldPage = 'reklamation-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'intake_text';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field dg-field--wide">
         <span><?= WarehouseUiText::e('2. Beurteilung') ?></span>
         <textarea name="assessment_text" rows="3"<?= $readOnly ? ' readonly' : '' ?>><?= View::escape((string) ($form['assessment_text'] ?? '')) ?></textarea>
       </label>
+      <?php
+      $helpFieldPage = 'reklamation-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'assessment_text';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field dg-field--wide">
         <span><?= WarehouseUiText::e('3. Stellungnahme') ?></span>
         <textarea name="statement_text" rows="3"<?= $readOnly ? ' readonly' : '' ?>><?= View::escape((string) ($form['statement_text'] ?? '')) ?></textarea>
       </label>
+      <?php
+      $helpFieldPage = 'reklamation-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'statement_text';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field dg-field--wide">
         <span><?= WarehouseUiText::e('4. Maßnahmen') ?></span>
         <textarea name="measures_text" rows="3"<?= $readOnly ? ' readonly' : '' ?>><?= View::escape((string) ($form['measures_text'] ?? '')) ?></textarea>
       </label>
+      <?php
+      $helpFieldPage = 'reklamation-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'measures_text';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
     </div>
 
     <h2 class="dg-subsection-title"><?= WarehouseUiText::e('Dateien') ?></h2>
@@ -197,6 +281,13 @@ if ($voucherLabel === '' && $voucherIdVal > 0) {
         <input type="file" name="complaint_files[]" accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,application/pdf,image/*" multiple>
         <span class="dg-field-hint"><?= WarehouseUiText::e('PDF oder Bilder, max. 10 Dateien à 10 MB. Speichern lädt die Dateien mit hoch') ?><?= $id < 1 ? WarehouseUiText::e('(auch bei neuer Reklamation)') : View::escape('') ?>.</span>
       </label>
+      <?php
+      $helpFieldPage = 'reklamation-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'complaint_files[]';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
     <?php endif; ?>
 
     <?php if (!$readOnly) : ?>
@@ -221,6 +312,13 @@ if ($voucherLabel === '' && $voucherIdVal > 0) {
             <span><?= WarehouseUiText::e('Betrag (€)') ?></span>
             <input type="text" name="apology_amount" inputmode="decimal" required placeholder="25,00">
           </label>
+          <?php
+          $helpFieldPage = 'reklamation-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'apology_amount';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <button type="submit" name="complaint_apology" value="1" class="dg-button dg-button--primary"><?= WarehouseUiText::e('Als Garantieleistung ausstellen') ?></button>
         </form>
       <?php endif; ?>

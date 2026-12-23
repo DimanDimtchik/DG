@@ -72,10 +72,24 @@ CrmAppScreen::make(
             <span><?= OrderUiText::e('Von') ?></span>
             <input type="date" name="von" value="<?= View::escape($from) ?>">
           </label>
+          <?php
+          $helpFieldPage = 'auftraege-zeitplan';
+          $helpFieldTab = '';
+          $helpFieldName = 'von';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= OrderUiText::e('Bis') ?></span>
             <input type="date" name="bis" value="<?= View::escape($to) ?>">
           </label>
+          <?php
+          $helpFieldPage = 'auftraege-zeitplan';
+          $helpFieldTab = '';
+          $helpFieldName = 'bis';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= OrderUiText::e('Maßstab') ?></span>
             <select name="massstab">
@@ -83,6 +97,13 @@ CrmAppScreen::make(
               <option value="woche"<?= $scale === 'woche' ? ' selected' : '' ?>><?= OrderUiText::e('Woche') ?></option>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'auftraege-zeitplan';
+          $helpFieldTab = '';
+          $helpFieldName = 'massstab';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= OrderUiText::e('Stand') ?></span>
             <select name="status">
@@ -92,6 +113,13 @@ CrmAppScreen::make(
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'auftraege-zeitplan';
+          $helpFieldTab = '';
+          $helpFieldName = 'status';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <?php if (!$ownLocked) : ?>
           <label class="dg-field">
             <span><?= OrderUiText::e('Verantwortlich') ?></span>
@@ -103,6 +131,13 @@ CrmAppScreen::make(
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'auftraege-zeitplan';
+          $helpFieldTab = '';
+          $helpFieldName = 'verantwortlich';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <?php endif; ?>
           <label class="dg-field dg-field--checkbox">
             <span>
@@ -115,6 +150,13 @@ CrmAppScreen::make(
               <?= OrderUiText::e('Überfällig') ?>
             </span>
           </label>
+          <?php
+          $helpFieldPage = 'auftraege-zeitplan';
+          $helpFieldTab = '';
+          $helpFieldName = 'ueberfaellig';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <?php if ($ownLocked) : ?>
           <p class="dg-field-hint"><?= OrderUiText::e('Es werden nur eigene Aufträge angezeigt.') ?></p>

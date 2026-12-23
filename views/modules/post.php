@@ -124,10 +124,24 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
         <span><?= CommunicationUiText::e('Suche (Betreff, Adresse, Vorschau)') ?></span>
         <input type="search" name="q" value="<?= View::escape($postSearchQuery) ?>" placeholder="<?= CommunicationUiText::e('z. B. Rechnung, kunde@…') ?>">
       </label>
+      <?php
+      $helpFieldPage = 'post';
+      $helpFieldTab = '';
+      $helpFieldName = 'q';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= CommunicationUiText::e('Kontakt-ID') ?></span>
         <input type="number" name="contact" min="1" value="<?= $postSearchContactId > 0 ? (int) $postSearchContactId : '' ?>" placeholder="<?= CommunicationUiText::e('optional') ?>">
       </label>
+      <?php
+      $helpFieldPage = 'post';
+      $helpFieldTab = '';
+      $helpFieldName = 'contact';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <div class="dg-form-actions dg-mt-0 dg-mb-0">
         <button type="submit" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Suchen') ?></button>
         <?php if ($postSearchMode) : ?>
@@ -208,17 +222,45 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'post';
+        $helpFieldTab = '';
+        $helpFieldName = 'mailbox_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <div class="dg-field dg-field--wide">
           <span><?= CommunicationUiText::e('An (Kontakt oder manuell)') ?></span>
           <input type="search" id="dg-post-contact-search" placeholder="<?= CommunicationUiText::e('Kontakt suchen…') ?>" autocomplete="off">
+          <?php
+          $helpFieldPage = 'post';
+          $helpFieldTab = '';
+          $helpFieldName = 'dg-post-contact-search';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <div id="dg-post-contact-results" class="dg-voucher-contact-results" hidden></div>
           <input type="text" name="to" id="dg-post-to" required value="<?= View::escape($postComposeForm['to']) ?>" placeholder="<?= CommunicationUiText::e('empfaenger@example.de') ?>" autocomplete="email">
+          <?php
+          $helpFieldPage = 'post';
+          $helpFieldTab = '';
+          $helpFieldName = 'to';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <span class="dg-field-hint"><?= CommunicationUiText::e('Kontakt wählen setzt die E-Mail; manuell bleibt möglich (Komma/Semikolon für mehrere).') ?></span>
         </div>
         <label class="dg-field dg-field--wide">
           <span><?= CommunicationUiText::e('Betreff') ?></span>
           <input type="text" name="subject" required value="<?= View::escape($postComposeForm['subject']) ?>">
         </label>
+        <?php
+        $helpFieldPage = 'post';
+        $helpFieldTab = '';
+        $helpFieldName = 'subject';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <div class="dg-field dg-field--wide dg-post-compose-phrases">
           <span><?= CommunicationUiText::e('Textbausteine') ?></span>
           <div class="dg-post-compose-phrases__row">
@@ -230,6 +272,13 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
                 <?php endforeach; ?>
               </select>
             </label>
+            <?php
+            $helpFieldPage = 'post';
+            $helpFieldTab = '';
+            $helpFieldName = 'dg-post-greeting';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field">
               <span><?= CommunicationUiText::e('Schlussabsatz') ?></span>
               <select id="dg-post-closing">
@@ -238,6 +287,13 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
                 <?php endforeach; ?>
               </select>
             </label>
+            <?php
+            $helpFieldPage = 'post';
+            $helpFieldTab = '';
+            $helpFieldName = 'dg-post-closing';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field">
               <span><?= CommunicationUiText::e('Grußformel') ?></span>
               <select id="dg-post-signature">
@@ -246,6 +302,13 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
                 <?php endforeach; ?>
               </select>
             </label>
+            <?php
+            $helpFieldPage = 'post';
+            $helpFieldTab = '';
+            $helpFieldName = 'dg-post-signature';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           </div>
           <dialog id="dg-post-closing-custom-dialog" class="dg-post-closing-dialog">
             <form method="dialog" class="dg-form">
@@ -254,6 +317,13 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
                 <span><?= CommunicationUiText::e('Ihr Text') ?></span>
                 <textarea id="dg-post-closing-custom" rows="5" placeholder="Eigenen Schlussabsatz eingeben…"></textarea>
               </label>
+              <?php
+              $helpFieldPage = 'post';
+              $helpFieldTab = '';
+              $helpFieldName = 'dg-post-closing-custom';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
               <div class="dg-form-actions">
                 <button type="submit" value="ok" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Übernehmen') ?></button>
                 <button type="submit" value="cancel" class="dg-button"><?= CommunicationUiText::e('Abbrechen') ?></button>
@@ -266,6 +336,13 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
           <span><?= CommunicationUiText::e('Nachricht') ?></span>
           <textarea name="body" id="dg-post-body" rows="14" required><?= View::escape($postDefaultBody) ?></textarea>
         </label>
+        <?php
+        $helpFieldPage = 'post';
+        $helpFieldTab = '';
+        $helpFieldName = 'body';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <div class="dg-field dg-field--wide">
           <span><?= CommunicationUiText::e('CRM-Belege anhängen') ?></span>
           <label class="dg-field dg-mt-0 dg-mb-0">
@@ -274,10 +351,24 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
               <option value=""><?= CommunicationUiText::e('Zuerst Kontakt wählen…') ?></option>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'post';
+          $helpFieldTab = '';
+          $helpFieldName = 'dg-post-voucher-recent';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field dg-mt-3">
             <span class="dg-field-hint"><?= CommunicationUiText::e('Ältere / andere Belege suchen') ?></span>
             <input type="search" id="dg-post-voucher-search" placeholder="<?= CommunicationUiText::e('Nummer, Name, Stichwort…') ?>" autocomplete="off">
           </label>
+          <?php
+          $helpFieldPage = 'post';
+          $helpFieldTab = '';
+          $helpFieldName = 'dg-post-voucher-search';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <div id="dg-post-voucher-results" class="dg-voucher-contact-results" hidden></div>
           <ul id="dg-post-voucher-chips" class="dg-post-attach-chips"></ul>
           <span class="dg-field-hint"><?= CommunicationUiText::e('Anhang als PDF; bei Rechnungen zusätzlich XRechnung-XML (eRechnung). Zusätzlich Dateien vom PC möglich.') ?></span>
@@ -286,6 +377,13 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
           <span><?= CommunicationUiText::e('Dateien vom PC') ?></span>
           <input type="file" name="attachments[]" id="dg-post-files" multiple>
         </label>
+        <?php
+        $helpFieldPage = 'post';
+        $helpFieldTab = '';
+        $helpFieldName = 'attachments[]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
       <div class="dg-form-actions">
         <button type="submit" name="post_send" value="1" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Senden') ?></button>
@@ -444,6 +542,13 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
                   autocomplete="off"
                   value=""
                 >
+                <?php
+                $helpFieldPage = 'post';
+                $helpFieldTab = '';
+                $helpFieldName = 'dg-post-link-contact-search';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
                 <div id="dg-post-link-contact-results" class="dg-voucher-contact-results" hidden></div>
                 <span class="dg-field-hint"><?= CommunicationUiText::e('Tippen und Treffer anklicken — oder ID/E-Mail direkt eingeben und verknüpfen.') ?></span>
               </div>
@@ -465,10 +570,24 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
                     <span><?= CommunicationUiText::e('Name') ?></span>
                     <input type="text" name="new_contact_name" value="<?= View::escape($partyName) ?>" autocomplete="name">
                   </label>
+                  <?php
+                  $helpFieldPage = 'post';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'new_contact_name';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
                   <label class="dg-field">
                     <span><?= CommunicationUiText::e('E-Mail') ?></span>
                     <input type="email" name="new_contact_email" value="<?= View::escape($partyEmail) ?>" autocomplete="email">
                   </label>
+                  <?php
+                  $helpFieldPage = 'post';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'new_contact_email';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
                 </div>
                 <p class="dg-field-hint"><?= CommunicationUiText::e('Legt einen Kunden-Kontakt an und verknüpft ihn. Weitere Angaben später unter Kontakte.') ?></p>
                 <div class="dg-form-actions">
@@ -505,6 +624,13 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
                   <span><?= CommunicationUiText::e('Beleg-ID oder Belegnummer') ?></span>
                   <input type="text" name="voucher_ref" required placeholder="<?= CommunicationUiText::e('z. B. 42 oder RE-2026-001') ?>">
                 </label>
+                <?php
+                $helpFieldPage = 'post';
+                $helpFieldTab = '';
+                $helpFieldName = 'voucher_ref';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
                 <div class="dg-form-actions">
                   <button type="submit" name="post_link_voucher" value="1" class="dg-button"><?= CommunicationUiText::e('Beleg verknüpfen') ?></button>
                 </div>
@@ -533,6 +659,13 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'post';
+          $helpFieldTab = '';
+          $helpFieldName = 'mailbox';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </form>
         <nav class="dg-post-folders__list">
           <?php foreach ($postFolders as $folderRow) : ?>

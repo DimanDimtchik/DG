@@ -46,15 +46,43 @@ $pageLead = $isEdit
         <label class="dg-label"><?= KdvUiText::e('Firmenname *') ?>
           <input class="dg-input" type="text" name="company_name" value="<?= View::escape($c['company_name'] ?? '') ?>" required>
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'company_name';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('Domain') ?>
           <input class="dg-input" type="text" name="domain" placeholder="<?= KdvUiText::e('kunde.de oder leer lassen') ?>" value="<?= View::escape($c['domain'] ?? '') ?>">
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'domain';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('Datenbank-Name') ?>
           <input class="dg-input" type="text" name="db_name" value="<?= View::escape($c['db_name'] ?? '') ?>">
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'db_name';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('KAS-Login') ?>
           <input class="dg-input" type="text" name="kas_login" placeholder="w0123456" value="<?= View::escape($c['kas_login'] ?? '') ?>">
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'kas_login';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
       <p class="dg-field-hint dg-mt-2">
         <?= KdvUiText::e('Ohne eigene Domain leer lassen — CRM erhält automatisch') ?>
@@ -86,9 +114,23 @@ $pageLead = $isEdit
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'org_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('Neue Organisation anlegen') ?>
           <input class="dg-input" type="text" name="org_name_new" placeholder="<?= KdvUiText::e('z. B. Holding Muster GmbH') ?>" value="">
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'org_name_new';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('Beziehung') ?>
           <select class="dg-input" name="firm_relation">
             <?php foreach (KdvCustomerRepository::FIRM_RELATIONS as $key => $label) : ?>
@@ -96,6 +138,13 @@ $pageLead = $isEdit
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'firm_relation';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('Verknüpfte Firma') ?>
           <select class="dg-input" name="related_customer_id">
             <option value="0"><?= KdvUiText::e('— keine —') ?></option>
@@ -112,6 +161,13 @@ $pageLead = $isEdit
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'related_customer_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('Slot-Status') ?>
           <select class="dg-input" name="firm_slot_status">
             <?php foreach (KdvCustomerRepository::FIRM_SLOT_STATUSES as $key => $label) : ?>
@@ -119,12 +175,33 @@ $pageLead = $isEdit
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'firm_slot_status';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('Gültig ab') ?>
           <input class="dg-input" type="date" name="effective_from" value="<?= View::escape((string) ($c['effective_from'] ?? '')) ?>">
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'effective_from';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('Gültig bis') ?>
           <input class="dg-input" type="date" name="effective_to" value="<?= View::escape((string) ($c['effective_to'] ?? '')) ?>">
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'effective_to';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <?php if (KdvCustomerRepository::gewinnermittlungColumnsReady()) : ?>
           <label class="dg-label"><?= KdvUiText::e('Gewinnermittlung') ?>
             <select class="dg-input" name="gewinnermittlung">
@@ -133,12 +210,33 @@ $pageLead = $isEdit
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'kdv-kunden';
+          $helpFieldTab = '';
+          $helpFieldName = 'gewinnermittlung';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-label"><?= KdvUiText::e('Rechtsform') ?>
             <input class="dg-input" type="text" name="company_type" value="<?= View::escape((string) ($c['company_type'] ?? '')) ?>" placeholder="<?= KdvUiText::e('GmbH, Einzelunternehmen, …') ?>">
           </label>
+          <?php
+          $helpFieldPage = 'kdv-kunden';
+          $helpFieldTab = '';
+          $helpFieldName = 'company_type';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-label"><?= KdvUiText::e('Steuernummer-Hinweis') ?>
             <input class="dg-input" type="text" name="tax_number_note" value="<?= View::escape((string) ($c['tax_number_note'] ?? '')) ?>">
           </label>
+          <?php
+          $helpFieldPage = 'kdv-kunden';
+          $helpFieldTab = '';
+          $helpFieldName = 'tax_number_note';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         <?php endif; ?>
       </div>
       <?php if ($isEdit && (($c['firm_slot_status'] ?? 'active') === 'active')) : ?>
@@ -149,6 +247,13 @@ $pageLead = $isEdit
           <input type="checkbox" name="mf_make_archive_slot" value="1">
           <span><?= View::escape(KdvUiText::message('Als Archiv-Slot setzen (Umfirmierung Vorgänger): Slot „Archiv“, Preis 0 €, Gültig bis +' . (int) MultiFirmaPricingService::ARCHIVE_DEFAULT_MONTHS . ' Monate falls leer. Beziehung → Vorgänger.')) ?></span>
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'mf_make_archive_slot';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <?php endif; ?>
       <?php if ($orgSiblings !== []) : ?>
         <p class="dg-field-hint dg-mt-3"><strong><?= KdvUiText::e('Weitere Firmen dieser Organisation:') ?></strong></p>
@@ -196,6 +301,13 @@ $pageLead = $isEdit
               placeholder="<?= KdvUiText::e('Name, Firma oder E-Mail …') ?>"
               autocomplete="off"
             >
+            <?php
+            $helpFieldPage = 'kdv-kunden';
+            $helpFieldTab = '';
+            $helpFieldName = 'dg-kdv-contact-search';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <button type="button" class="dg-button" id="dg-kdv-contact-clear"<?= $kdvCrmContactId < 1 ? ' hidden' : '' ?>><?= KdvUiText::e('Löschen') ?></button>
             <?php if ($kdvCrmContactId > 0) : ?>
               <a class="dg-button" id="dg-kdv-contact-open" href="/app?page=kontakte&amp;id=<?= $kdvCrmContactId ?>"><?= KdvUiText::e('Öffnen') ?></a>
@@ -213,12 +325,33 @@ $pageLead = $isEdit
         <label class="dg-label"><?= KdvUiText::e('Name') ?>
           <input class="dg-input" type="text" name="contact_name" value="<?= View::escape($c['contact_name'] ?? '') ?>">
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'contact_name';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('E-Mail') ?>
           <input class="dg-input" type="email" name="contact_email" value="<?= View::escape($c['contact_email'] ?? '') ?>">
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'contact_email';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('Telefon') ?>
           <input class="dg-input" type="tel" name="contact_phone" value="<?= View::escape($c['contact_phone'] ?? '') ?>">
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'contact_phone';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
 
       <h3 class="dg-subsection-title"><?= KdvUiText::e('Vertrag') ?></h3>
@@ -244,6 +377,13 @@ $pageLead = $isEdit
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'status';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('Tarif') ?>
           <select class="dg-input" name="tariff" id="dg-kdv-tariff">
             <?php foreach (KdvCustomerRepository::TARIFFS as $key => $label): ?>
@@ -251,26 +391,68 @@ $pageLead = $isEdit
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'tariff';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('Monatspreis (€)') ?>
           <input class="dg-input" type="number" step="0.01" min="0" name="monthly_price" id="dg-kdv-monthly-price" value="<?= number_format((float) ($c['monthly_price'] ?? 0), 2, '.', '') ?>">
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'monthly_price';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('Abrechnungszyklus') ?>
           <select class="dg-input" name="billing_cycle">
             <option value="monatlich" <?= ($c['billing_cycle'] ?? 'monatlich') === 'monatlich' ? 'selected' : '' ?>><?= KdvUiText::e('Monatlich') ?></option>
             <option value="jaehrlich" <?= ($c['billing_cycle'] ?? '') === 'jaehrlich' ? 'selected' : '' ?>><?= KdvUiText::e('Jährlich') ?></option>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'billing_cycle';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('Vertragsbeginn') ?>
           <input class="dg-input" type="date" name="contract_start" value="<?= View::escape($c['contract_start'] ?? '') ?>">
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'contract_start';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('Vertragsende') ?>
           <input class="dg-input" type="date" name="contract_end" value="<?= View::escape($c['contract_end'] ?? '') ?>">
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'contract_end';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
       <label class="dg-field dg-field--checkbox dg-mt-3">
         <input type="checkbox" name="mf_apply_price" value="1"<?= !$isEdit || (float) ($c['monthly_price'] ?? 0) <= 0 ? ' checked' : '' ?>>
         <span><?= KdvUiText::e('Beim Speichern') ?> <strong><?= KdvUiText::e('Preisvorschlag übernehmen') ?></strong> <?= KdvUiText::e('(Listenpreis bzw. −20 % Zusatzfirma / 0 € Archiv).') ?></span>
       </label>
+      <?php
+      $helpFieldPage = 'kdv-kunden';
+      $helpFieldTab = '';
+      $helpFieldName = 'mf_apply_price';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <h3 class="dg-subsection-title"><?= KdvUiText::e('Shop-Konto-Passwort') ?></h3>
       <p class="dg-field-hint"><?= View::escape(PasswordPolicy::hint()) ?> <?= $hasShopPw ? KdvUiText::shown('Es ist bereits ein Passwort gesetzt – leer lassen zum Behalten.') : KdvUiText::shown('Noch kein Shop-Login gesetzt.') ?></p>
@@ -278,14 +460,35 @@ $pageLead = $isEdit
         <label class="dg-label"><?= KdvUiText::e('Neues Passwort') ?>
           <input class="dg-input" type="password" name="shop_password" autocomplete="new-password">
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'shop_password';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('Passwort wiederholen') ?>
           <input class="dg-input" type="password" name="shop_password_confirm" autocomplete="new-password">
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'shop_password_confirm';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
 
       <h3 class="dg-subsection-title"><?= KdvUiText::e('Notizen') ?></h3>
       <div class="dg-field">
         <textarea class="dg-input" name="notes" rows="4"><?= View::escape($c['notes'] ?? '') ?></textarea>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'notes';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
     </div>
 
@@ -566,9 +769,23 @@ $pageLead = $isEdit
         <label class="dg-label"><?= KdvUiText::e('E-Mail') ?>
           <input class="dg-input" type="text" readonly value="<?= View::escape((string) ($c['mailbox_email'] ?? '')) ?>">
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'dg-input';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('Passwort') ?>
           <input class="dg-input" type="text" readonly value="<?= View::escape((string) ($c['mailbox_password'] ?? '')) ?>">
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'dg-input';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
       <?php if (!empty($c['mailbox_created_at'])): ?>
         <p class="dg-field-hint"><?= KdvUiText::e('Angelegt:') ?> <?= View::escape(View::formatDateTimeLabel((string) $c['mailbox_created_at'])) ?></p>
@@ -688,13 +905,34 @@ $pageLead = $isEdit
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'block_reason';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('Interne Notiz (optional)') ?>
           <input class="dg-input" type="text" name="block_note" value="<?= View::escape($licBlockNote) ?>">
         </label>
+        <?php
+        $helpFieldPage = 'kdv-kunden';
+        $helpFieldTab = '';
+        $helpFieldName = 'block_note';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
       <label class="dg-field dg-field--checkbox dg-mt-2 dg-mb-2">
         <input type="checkbox" name="skip_license_suspend" value="1"> <?= KdvUiText::e('Nur Akte sperren, Lizenz am Server nicht ändern') ?>
       </label>
+      <?php
+      $helpFieldPage = 'kdv-kunden';
+      $helpFieldTab = '';
+      $helpFieldName = 'skip_license_suspend';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <div class="dg-form-actions">
         <button class="dg-button dg-button--danger" type="submit" onclick="return confirm(<?= KdvUiText::confirmJs('SaaS-Kunde wirklich sperren?') ?>)"><?= KdvUiText::e('Sperren') ?></button>
       </div>
@@ -707,6 +945,13 @@ $pageLead = $isEdit
       <label class="dg-field dg-field--checkbox dg-mt-2 dg-mb-2">
         <input type="checkbox" name="skip_license_activate" value="1"> <?= KdvUiText::e('Nur Akte entsperren, Lizenz am Server nicht ändern') ?>
       </label>
+      <?php
+      $helpFieldPage = 'kdv-kunden';
+      $helpFieldTab = '';
+      $helpFieldName = 'skip_license_activate';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <div class="dg-form-actions">
         <button class="dg-button dg-button--primary" type="submit"><?= KdvUiText::e('Entsperren') ?></button>
       </div>
@@ -719,6 +964,13 @@ $pageLead = $isEdit
       <label class="dg-label"><?= KdvUiText::e('Gültig bis (optional)') ?>
         <input class="dg-input" type="date" name="valid_to">
       </label>
+      <?php
+      $helpFieldPage = 'kdv-kunden';
+      $helpFieldTab = '';
+      $helpFieldName = 'valid_to';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <div class="dg-form-actions">
         <button class="dg-button" type="submit" onclick="return confirm(<?= KdvUiText::confirmJs('Neuen Lizenzschlüssel am Server anlegen und zuweisen?') ?>)"><?= KdvUiText::e('Neuen Key erzeugen') ?></button>
       </div>
@@ -731,6 +983,13 @@ $pageLead = $isEdit
       <label class="dg-label"><?= KdvUiText::e('Bestehenden Key zuweisen') ?>
         <input class="dg-input" type="text" name="license_key" placeholder="GS-XXXX-XXXX-XXXX-XXXX" value="<?= View::escape((string) ($c['license_key'] ?? '')) ?>">
       </label>
+      <?php
+      $helpFieldPage = 'kdv-kunden';
+      $helpFieldTab = '';
+      $helpFieldName = 'license_key';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <div class="dg-form-actions">
         <button class="dg-button" type="submit"><?= KdvUiText::e('Key zuweisen') ?></button>
       </div>

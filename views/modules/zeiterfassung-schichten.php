@@ -44,6 +44,13 @@ $weekEnd = $dates !== [] ? $dates[count($dates) - 1] : $monday;
         <span class="dg-field-label"><?= HrUiText::e('Woche (beliebiges Datum)') ?></span>
         <input type="date" name="week" value="<?= View::escape($monday) ?>" required>
       </label>
+      <?php
+      $helpFieldPage = 'zeiterfassung-schichten';
+      $helpFieldTab = '';
+      $helpFieldName = 'week';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <button type="submit" class="dg-button"><?= HrUiText::e('Anzeigen') ?></button>
       <a class="dg-button" href="/app?page=zeiterfassung-schichten&amp;week=<?= View::escape($prev) ?>">←</a>
       <a class="dg-button" href="/app?page=zeiterfassung-schichten&amp;week=<?= View::escape($next) ?>">→</a>
@@ -95,6 +102,13 @@ $weekEnd = $dates !== [] ? $dates[count($dates) - 1] : $monday;
                           </option>
                         <?php endforeach; ?>
                       </select>
+                      <?php
+                      $helpFieldPage = 'zeiterfassung-schichten';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'assignments[][]';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                      ?>
                     </td>
                   <?php endforeach; ?>
                 </tr>

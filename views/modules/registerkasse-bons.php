@@ -90,6 +90,13 @@ $statusLabels = [
           </select>
           <small class="dg-field-hint"><?= CashRegisterUiText::e('Nur Kassen mit offener Sitzung.') ?></small>
         </label>
+        <?php
+        $helpFieldPage = 'registerkasse-bons';
+        $helpFieldTab = '';
+        $helpFieldName = 'register_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= CashRegisterUiText::e('Aus Beleg / Auftrag (optional)') ?></span>
           <input type="number" name="voucher_id" min="1" step="1" inputmode="numeric"
@@ -97,6 +104,13 @@ $statusLabels = [
                  value="">
           <small class="dg-field-hint"><?= CashRegisterUiText::e('Wenn gesetzt: Positionen aus dem Ausgangsbeleg übernehmen (gleiche Kassen-Pipeline).') ?></small>
         </label>
+        <?php
+        $helpFieldPage = 'registerkasse-bons';
+        $helpFieldTab = '';
+        $helpFieldName = 'voucher_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
       <div class="dg-form-actions">
         <button type="submit" class="dg-button dg-button--primary"><?= CashRegisterUiText::e('Bon starten') ?></button>
@@ -129,6 +143,13 @@ $statusLabels = [
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-bons';
+      $helpFieldTab = '';
+      $helpFieldName = 'register_id';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
     </div>
     <div class="dg-form-actions">
       <button type="submit" class="dg-button"><?= CashRegisterUiText::e('Filtern') ?></button>

@@ -63,6 +63,13 @@ $bookingArticleOptions = $bookingArticleOptions ?? [];
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'terminkalender';
+      $helpFieldTab = '';
+      $helpFieldName = 'article_id';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field" id="dg-booking-employee-field">
         <span>Mitarbeiter</span>
         <select name="employee_id" id="dg-booking-employee">
@@ -70,10 +77,24 @@ $bookingArticleOptions = $bookingArticleOptions ?? [];
         </select>
         <small class="dg-field-hint" id="dg-booking-employee-hint">Bei Leistungen mit Bereich: optional einen Mitarbeiter wählen.</small>
       </label>
+      <?php
+      $helpFieldPage = 'terminkalender';
+      $helpFieldTab = '';
+      $helpFieldName = 'employee_id';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span>Datum *</span>
         <input type="date" name="slot_date" id="dg-booking-slot-date" value="<?= View::escape($slotDate) ?>" required>
       </label>
+      <?php
+      $helpFieldPage = 'terminkalender';
+      $helpFieldTab = '';
+      $helpFieldName = 'slot_date';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span>Uhrzeit *</span>
         <select name="slot_time" id="dg-booking-slot-time" required>
@@ -84,6 +105,13 @@ $bookingArticleOptions = $bookingArticleOptions ?? [];
         </select>
         <small class="dg-field-hint" id="dg-booking-slot-hint">Zeitraster: <?= (int) BookingSlotService::slotStepMinutes() ?> Minuten</small>
       </label>
+      <?php
+      $helpFieldPage = 'terminkalender';
+      $helpFieldTab = '';
+      $helpFieldName = 'slot_time';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span>Status</span>
         <select name="status" id="dg-booking-status">
@@ -92,6 +120,13 @@ $bookingArticleOptions = $bookingArticleOptions ?? [];
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'terminkalender';
+      $helpFieldTab = '';
+      $helpFieldName = 'status';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field dg-field--wide">
         <span>Kunde *</span>
         <input
@@ -106,9 +141,37 @@ $bookingArticleOptions = $bookingArticleOptions ?? [];
         <small class="dg-field-hint" id="dg-booking-customer-hint">Tippen Sie einen Buchstaben — Vorschläge aus Ihren Kontakten erscheinen darunter.</small>
         <div id="dg-booking-customer-results" class="dg-voucher-contact-results" hidden></div>
       </label>
+      <?php
+      $helpFieldPage = 'terminkalender';
+      $helpFieldTab = '';
+      $helpFieldName = 'customer_name';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field"><span>E-Mail</span><input type="email" name="customer_email" id="dg-booking-customer-email" value="<?= View::escape($form['customer_email']) ?>"></label>
+      <?php
+      $helpFieldPage = 'terminkalender';
+      $helpFieldTab = '';
+      $helpFieldName = 'customer_email';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field"><span>Telefon</span><input name="customer_phone" id="dg-booking-customer-phone" value="<?= View::escape($form['customer_phone']) ?>"></label>
+      <?php
+      $helpFieldPage = 'terminkalender';
+      $helpFieldTab = '';
+      $helpFieldName = 'customer_phone';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field dg-field--wide"><span>Notizen</span><textarea name="admin_notes" rows="3"><?= View::escape($form['admin_notes']) ?></textarea></label>
+      <?php
+      $helpFieldPage = 'terminkalender';
+      $helpFieldTab = '';
+      $helpFieldName = 'admin_notes';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
     </div>
 
     <div class="dg-form-actions">

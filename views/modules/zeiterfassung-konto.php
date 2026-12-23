@@ -48,6 +48,13 @@ $staffOptions = is_array($timeKontoStaffOptions ?? null) ? $timeKontoStaffOption
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'zeiterfassung-konto';
+      $helpFieldTab = '';
+      $helpFieldName = 'contact_id';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <button type="submit" class="dg-button"><?= HrUiText::e('Anzeigen') ?></button>
     </form>
   </section>
@@ -79,19 +86,47 @@ $staffOptions = is_array($timeKontoStaffOptions ?? null) ? $timeKontoStaffOption
               <span class="dg-field-label"><?= HrUiText::e('Datum') ?></span>
               <input type="date" name="work_date" value="<?= View::escape(date('Y-m-d')) ?>" required>
             </label>
+            <?php
+            $helpFieldPage = 'zeiterfassung-konto';
+            $helpFieldTab = '';
+            $helpFieldName = 'work_date';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field">
               <span class="dg-field-label"><?= HrUiText::e('Delta Minuten (+/−)') ?></span>
               <input type="number" name="delta_minutes" required step="1" min="-960" max="960" placeholder="<?= HrUiText::e('z. B. 15 oder -30') ?>">
             </label>
+            <?php
+            $helpFieldPage = 'zeiterfassung-konto';
+            $helpFieldTab = '';
+            $helpFieldName = 'delta_minutes';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field dg-field--wide">
               <span class="dg-field-label"><?= HrUiText::e('Begründung') ?></span>
               <input type="text" name="reason" required maxlength="500" minlength="5" placeholder="<?= HrUiText::e('z. B. vergessen auszustempeln, Nachweis …') ?>">
             </label>
+            <?php
+            $helpFieldPage = 'zeiterfassung-konto';
+            $helpFieldTab = '';
+            $helpFieldName = 'reason';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field dg-field--wide">
               <span class="dg-field-label"><?= HrUiText::e('Nachweis (Bilder / PDF, max. 5 × 10 MB)') ?></span>
               <input type="file" name="evidence[]" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" multiple>
               <span class="dg-field-hint"><?= HrUiText::e('JPG/PNG/WebP oder PDF — z. B. WhatsApp-Screenshot oder gespeicherte E-Mail.') ?></span>
             </label>
+            <?php
+            $helpFieldPage = 'zeiterfassung-konto';
+            $helpFieldTab = '';
+            $helpFieldName = 'evidence[]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           </div>
           <p class="dg-toolbar dg-mt-3">
             <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Korrektur buchen') ?></button>
@@ -111,10 +146,24 @@ $staffOptions = is_array($timeKontoStaffOptions ?? null) ? $timeKontoStaffOption
               <span class="dg-field-label"><?= HrUiText::e('Minuten abbauen') ?></span>
               <input type="number" name="minutes" required min="1" max="6000" step="1">
             </label>
+            <?php
+            $helpFieldPage = 'zeiterfassung-konto';
+            $helpFieldTab = '';
+            $helpFieldName = 'minutes';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field dg-field--wide">
               <span class="dg-field-label"><?= HrUiText::e('Begründung') ?></span>
               <input type="text" name="reason" required maxlength="500" minlength="5">
             </label>
+            <?php
+            $helpFieldPage = 'zeiterfassung-konto';
+            $helpFieldTab = '';
+            $helpFieldName = 'reason';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           </div>
           <p class="dg-toolbar dg-mt-3">
             <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Abbau buchen') ?></button>

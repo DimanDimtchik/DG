@@ -54,6 +54,13 @@ $disabled = !$canEdit || !$dbConnected;
                placeholder="1234012345678">
         <small class="dg-field-hint"><?= CashRegisterUiText::e('Vereinheitlichtes Bundesschema zur elektronischen Übermittlung.') ?></small>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-meldung';
+      $helpFieldTab = '';
+      $helpFieldName = 'tax_number';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Bundesfinanzamt-Nr. (4 Ziffern)') ?></span>
         <input type="text" name="tax_office_number" maxlength="4" inputmode="numeric"
@@ -62,12 +69,26 @@ $disabled = !$canEdit || !$dbConnected;
                placeholder="1234">
         <small class="dg-field-hint"><?= CashRegisterUiText::e('Leer = erste 4 Stellen der Steuernummer.') ?></small>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-meldung';
+      $helpFieldTab = '';
+      $helpFieldName = 'tax_office_number';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Notiz') ?></span>
         <input type="text" name="notes" maxlength="500"
                value="<?= View::escape((string) ($taxpayer['notes'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-meldung';
+      $helpFieldTab = '';
+      $helpFieldName = 'notes';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <div class="dg-field dg-field--actions">
         <button type="submit" class="dg-button dg-button--primary"<?= $disabled ? ' disabled' : '' ?>><?= CashRegisterUiText::e('Steuerdaten speichern') ?></button>
       </div>
@@ -89,6 +110,13 @@ $disabled = !$canEdit || !$dbConnected;
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-meldung';
+      $helpFieldTab = '';
+      $helpFieldName = 'location_id';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <div class="dg-field dg-field--actions">
         <button type="submit" class="dg-button"><?= CashRegisterUiText::e('Anzeigen') ?></button>
       </div>

@@ -231,15 +231,36 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
         <span><?= WarehouseUiText::e('Artikel') ?></span>
         <input type="text" id="dg-stock-adjust-article-label" readonly>
       </label>
+      <?php
+      $helpFieldPage = 'lager';
+      $helpFieldTab = '';
+      $helpFieldName = 'dg-stock-adjust-article-label';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= WarehouseUiText::e('Menge (+ Zugang / − Abgang) *') ?></span>
         <input type="text" name="quantity_delta" inputmode="decimal" placeholder="<?= WarehouseUiText::e('z. B. -2 oder 5,5') ?>" required>
         <small class="dg-field-hint"><?= WarehouseUiText::e('Negative Zahl = Abgang, positive = Zugang.') ?></small>
       </label>
+      <?php
+      $helpFieldPage = 'lager';
+      $helpFieldTab = '';
+      $helpFieldName = 'quantity_delta';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field dg-field--wide">
         <span><?= WarehouseUiText::e('Grund *') ?></span>
         <input type="text" name="adjust_note" maxlength="500" placeholder="<?= WarehouseUiText::e('z. B. Schwund, Retoure ohne Beleg') ?>" required>
       </label>
+      <?php
+      $helpFieldPage = 'lager';
+      $helpFieldTab = '';
+      $helpFieldName = 'adjust_note';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <div class="dg-field dg-field--actions">
         <button type="submit" class="dg-button dg-button--primary"><?= WarehouseUiText::e('Buchen') ?></button>
       </div>
@@ -259,6 +280,13 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
           <span><?= WarehouseUiText::e('Strichcode scannen') ?></span>
           <input type="text" data-scan-input inputmode="numeric" autofocus placeholder="<?= WarehouseUiText::e('Scanner oder Eingabe + Enter') ?>">
         </label>
+        <?php
+        $helpFieldPage = 'lager';
+        $helpFieldTab = '';
+        $helpFieldName = 'Scanner oder Eingabe + Enter';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <div class="dg-field dg-field--wide">
           <div data-scan-message class="dg-scan-result" hidden></div>
         </div>
@@ -280,6 +308,13 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
           <span><?= WarehouseUiText::e('Notiz') ?></span>
           <input type="text" name="note" maxlength="500" placeholder="<?= WarehouseUiText::e('Optional') ?>">
         </label>
+        <?php
+        $helpFieldPage = 'lager';
+        $helpFieldTab = '';
+        $helpFieldName = 'note';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--primary"><?= WarehouseUiText::e('Wareneingang buchen') ?></button>
         </div>
@@ -299,6 +334,13 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
           <span><?= WarehouseUiText::e('Strichcode scannen') ?></span>
           <input type="text" data-scan-input inputmode="numeric" placeholder="<?= WarehouseUiText::e('Artikel, Karton oder Palette') ?>">
         </label>
+        <?php
+        $helpFieldPage = 'lager';
+        $helpFieldTab = '';
+        $helpFieldName = 'Artikel, Karton oder Palette';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <div class="dg-field dg-field--wide">
           <div data-scan-message class="dg-scan-result" hidden></div>
         </div>
@@ -318,10 +360,24 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'lager';
+          $helpFieldTab = '';
+          $helpFieldName = 'voucher_id';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field dg-field--wide">
             <span><?= WarehouseUiText::e('Notiz') ?></span>
             <input type="text" name="note" maxlength="500" placeholder="<?= WarehouseUiText::e('Optional') ?>">
           </label>
+          <?php
+          $helpFieldPage = 'lager';
+          $helpFieldTab = '';
+          $helpFieldName = 'note';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <div class="dg-table-wrap" id="dg-issue-lines">
           <table class="dg-table dg-table--compact">
@@ -350,6 +406,13 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
           <button type="button" class="dg-button dg-camera-scan-btn" data-camera-scan-trigger><?= WarehouseUiText::e('Kamera') ?></button>
         </div>
       </label>
+      <?php
+      $helpFieldPage = 'lager';
+      $helpFieldTab = '';
+      $helpFieldName = 'Platz, Regal, Halle, Karton oder Artikel';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
     </form>
 
     <form class="dg-form-grid dg-form-grid--compact dg-audit-manual" id="dg-place-audit-manual-form" autocomplete="off">
@@ -362,6 +425,13 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'lager';
+      $helpFieldTab = '';
+      $helpFieldName = 'dg-audit-level';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field" data-audit-field="location">
         <span><?= WarehouseUiText::e('Lagerort') ?></span>
         <select id="dg-audit-location" data-audit-location>
@@ -371,6 +441,13 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'lager';
+      $helpFieldTab = '';
+      $helpFieldName = 'dg-audit-location';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field" data-audit-field="hall">
         <span><?= WarehouseUiText::e('Halle') ?></span>
         <select id="dg-audit-hall" data-audit-hall>
@@ -380,6 +457,13 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'lager';
+      $helpFieldTab = '';
+      $helpFieldName = 'dg-audit-hall';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field" data-audit-field="shelf">
         <span><?= WarehouseUiText::e('Regal') ?></span>
         <select id="dg-audit-shelf" data-audit-shelf>
@@ -389,6 +473,13 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'lager';
+      $helpFieldTab = '';
+      $helpFieldName = 'dg-audit-shelf';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field" data-audit-field="place">
         <span><?= WarehouseUiText::e('Stellplatz') ?></span>
         <select id="dg-audit-place" data-audit-place>
@@ -398,6 +489,13 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'lager';
+      $helpFieldTab = '';
+      $helpFieldName = 'dg-audit-place';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <div class="dg-field dg-field--wide dg-audit-manual__actions">
         <button type="submit" class="dg-button dg-button--primary"><?= WarehouseUiText::e('Prüfen') ?></button>
       </div>
@@ -435,6 +533,13 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'lager';
+          $helpFieldTab = '';
+          $helpFieldName = 'article_id';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Vorschlag anzeigen') ?></button>
@@ -574,10 +679,24 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
           <span><?= WarehouseUiText::e('Stichtag *') ?></span>
           <input type="date" name="inventory_date" value="<?= View::escape(date('Y-m-d')) ?>" required>
         </label>
+        <?php
+        $helpFieldPage = 'lager';
+        $helpFieldTab = '';
+        $helpFieldName = 'inventory_date';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--wide">
           <span><?= WarehouseUiText::e('Notiz') ?></span>
           <input type="text" name="inventory_note" maxlength="500" placeholder="<?= WarehouseUiText::e('Optional') ?>">
         </label>
+        <?php
+        $helpFieldPage = 'lager';
+        $helpFieldTab = '';
+        $helpFieldName = 'inventory_note';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <div class="dg-field dg-field--actions dg-field--wide">
           <button type="submit" class="dg-button dg-button--primary"><?= WarehouseUiText::e('Inventur starten') ?></button>
         </div>
@@ -641,6 +760,13 @@ $fmtQty = static fn (float $v): string => rtrim(rtrim(number_format($v, 3, ',', 
                     <input type="text" name="counted[<?= $lineId > 0 ? $lineId : $lineAid ?>]"
                       value="<?= $counted != 0.0 ? View::escape($fmtQty($counted)) : '' ?>"
                       inputmode="decimal" class="dg-input--compact" placeholder="0">
+                      <?php
+                      $helpFieldPage = 'lager';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'counted[]';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                      ?>
                   </td>
                   <td><?= View::escape($fmtQty($diff)) ?></td>
                 </tr>

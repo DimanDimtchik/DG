@@ -40,6 +40,13 @@ $accept = InstallImportSourcePresets::tabularAcceptAttribute();
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'zeiterfassung-stundenimport';
+      $helpFieldTab = '';
+      $helpFieldName = 'import_source';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <p class="dg-muted" id="dg-hours-import-hint">
         <?= View::escape((string) ($sources['shiftbase']['hint'] ?? '')) ?>
       </p>
@@ -48,6 +55,13 @@ $accept = InstallImportSourcePresets::tabularAcceptAttribute();
         <span><?= HrUiText::e('Datei') ?></span>
         <input type="file" name="time_hours_file" accept="<?= View::escape($accept) ?>" required>
       </label>
+      <?php
+      $helpFieldPage = 'zeiterfassung-stundenimport';
+      $helpFieldTab = '';
+      $helpFieldName = 'time_hours_file';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label>
         <span><?= HrUiText::e('Wenn für den Tag schon Stempelzeiten existieren') ?></span>
@@ -56,6 +70,13 @@ $accept = InstallImportSourcePresets::tabularAcceptAttribute();
           <option value="replace"><?= HrUiText::e('Ersetzen (Tag komplett neu aus der Datei)') ?></option>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'zeiterfassung-stundenimport';
+      $helpFieldTab = '';
+      $helpFieldName = 'on_conflict';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <p class="dg-muted">
         Zuordnung über E-Mail, Login/Personalnummer oder exakten Anzeigenamen — nur Mitarbeiter-Kontakte.

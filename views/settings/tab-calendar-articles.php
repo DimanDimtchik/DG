@@ -287,6 +287,13 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                         <span class="dg-visually-hidden"><?= WarehouseUiText::e('Bestellmenge') ?></span>
                         <input type="text" name="suggested_qty" inputmode="decimal" value="<?= View::escape($qtyDisplay) ?>" style="width:5.5rem" title="<?= View::escape($orderTitle) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
                       </label>
+                      <?php
+                      $helpFieldPage = 'artikel-leistungen';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'suggested_qty';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                      ?>
                       <button type="submit" name="purchase_list_ordered" value="1" class="dg-button dg-button--small" title="<?= View::escape($orderTitle) ?>"<?= !$dbConnected ? ' disabled' : '' ?><?= $ru !== '' ? ' data-order-url="' . View::escape($ru) . '" onclick="var u=this.getAttribute(\'data-order-url\'); if(u){window.open(u,\'_blank\',\'noopener\');}"' : '' ?>><?= WarehouseUiText::e('Bestellen') ?></button>
                       <?php if ($amazonCanOrder) : ?>
                         <button type="submit" name="purchase_list_amazon_order" value="1" class="dg-button dg-button--small dg-button--secondary" title="<?= WarehouseUiText::e('Über Amazon Business Ordering API bestellen (ASIN der bevorzugten Einkaufsquelle)') ?>"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Bei Amazon Business bestellen') ?></button>
@@ -353,14 +360,35 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'artikel-leistungen';
+        $helpFieldTab = '';
+        $helpFieldName = 'manual_order_article_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= WarehouseUiText::e('Bestellmenge') ?></span>
           <input type="text" name="manual_order_qty" inputmode="decimal" required placeholder="<?= WarehouseUiText::e('z. B. 120') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'artikel-leistungen';
+        $helpFieldTab = '';
+        $helpFieldName = 'manual_order_qty';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--wide">
           <span><?= WarehouseUiText::e('Notiz (optional)') ?></span>
           <input type="text" name="manual_order_note" maxlength="500" placeholder="<?= WarehouseUiText::e('z. B. Jahresvorrat Sonderangebot') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'artikel-leistungen';
+        $helpFieldTab = '';
+        $helpFieldName = 'manual_order_note';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <div class="dg-field dg-field--actions">
           <button type="submit" name="purchase_list_manual_order" value="1" class="dg-button dg-button--primary"<?= !$dbConnected || $purchaseOrderArticleOptions === [] ? ' disabled' : '' ?>><?= WarehouseUiText::e('Als nachbestellt speichern') ?></button>
         </div>
@@ -425,6 +453,13 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                         <input type="text" name="suggested_qty" inputmode="decimal" value="<?= View::escape($qtyDisplay) ?>" style="width:5.5rem"<?= !$dbConnected ? ' disabled' : '' ?>>
                         <span class="dg-muted"><?= View::escape((string) ($pli['unit'] ?? '')) ?></span>
                       </label>
+                      <?php
+                      $helpFieldPage = 'artikel-leistungen';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'suggested_qty';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                      ?>
                       <button type="submit" name="purchase_list_qty" value="1" class="dg-button dg-button--small"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Speichern') ?></button>
                     </form>
                   </td>
@@ -552,6 +587,13 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
           value="<?= View::escape($catalogSearchQuery) ?>"
           placeholder="<?= WarehouseUiText::e('Nummer, Bezeichnung, GTIN oder Merkmal') ?>"
         >
+        <?php
+        $helpFieldPage = 'artikel-leistungen';
+        $helpFieldTab = '';
+        $helpFieldName = 'q';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <?php foreach ($catalogFilterValues as $filterPropertyId => $filterValue) : ?>
           <?php $filterText = trim((string) $filterValue); ?>
           <?php if ($filterText !== '') : ?>
@@ -619,6 +661,13 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                   <input type="text" name="<?= View::escape($filterName) ?>" value="<?= View::escape($filterCurrent) ?>">
                 <?php endif; ?>
               </label>
+              <?php
+              $helpFieldPage = 'artikel-leistungen';
+              $helpFieldTab = '';
+              $helpFieldName = 'pf[]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
             <?php endforeach; ?>
           </div>
           <div class="dg-form-actions">
@@ -827,18 +876,46 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'artikel-leistungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'catalog_kind';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= WarehouseUiText::e('Artikelnummer *') ?></span>
         <input type="text" name="article_number" id="dg_article_number" value="<?= View::escape($suggestedNumber) ?>" required<?= !$dbConnected ? ' disabled' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'artikel-leistungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'article_number';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= WarehouseUiText::e('EAN / Strichcode (GTIN)') ?></span>
         <input type="text" name="gtin" id="dg_article_gtin" inputmode="numeric"<?= !$dbConnected ? ' disabled' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'artikel-leistungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'gtin';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field dg-field--wide">
         <span><?= WarehouseUiText::e('Bezeichnung *') ?></span>
         <input type="text" name="title" id="dg_article_title" required<?= !$dbConnected ? ' disabled' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'artikel-leistungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'title';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= WarehouseUiText::e('Einheit *') ?></span>
         <select name="unit" id="dg_article_unit" required<?= !$dbConnected ? ' disabled' : '' ?>>
@@ -848,6 +925,13 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
         </select>
         <small class="dg-field-hint"><?= WarehouseUiText::e('Liste unter') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('einheiten')) ?>"><?= WarehouseUiText::e('Einstellungen → Einheiten') ?></a>.</small>
       </label>
+      <?php
+      $helpFieldPage = 'artikel-leistungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'unit';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= WarehouseUiText::e('Steuer *') ?></span>
         <select name="tax_type" id="dg_article_tax_type" required<?= !$dbConnected ? ' disabled' : '' ?>>
@@ -856,10 +940,24 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'artikel-leistungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'tax_type';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= WarehouseUiText::e('Preis (brutto) *') ?></span>
         <input type="text" name="price_gross" id="dg_article_price" inputmode="decimal" placeholder="0,00" required<?= !$dbConnected ? ' disabled' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'artikel-leistungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'price_gross';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span id="dg_article_work_label"><?= WarehouseUiText::e('Arbeitszeit') ?><?= $suggestedKind === CalendarArticleCatalog::KIND_SERVICE ? ' *' : '' ?></span>
         <select name="work_minutes" id="dg_article_work_minutes"<?= $suggestedKind === CalendarArticleCatalog::KIND_SERVICE ? ' required' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
@@ -870,10 +968,24 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
           <option value="__custom__"><?= WarehouseUiText::e('— Eigene Dauer —') ?></option>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'artikel-leistungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'work_minutes';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field" id="dg_article_custom_minutes_wrap" hidden>
         <span><?= WarehouseUiText::e('Eigene Dauer (Minuten)') ?></span>
         <input type="number" name="custom_work_minutes" id="dg_article_custom_minutes" min="1" max="1440" step="1"<?= !$dbConnected ? ' disabled' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'artikel-leistungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'custom_work_minutes';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span id="dg_article_area_label"><?= WarehouseUiText::e('Bereich') ?><?= $staffMode && $suggestedKind === CalendarArticleCatalog::KIND_SERVICE ? ' *' : '' ?></span>
         <select name="area_id" id="dg_article_area"<?= $staffMode && $suggestedKind === CalendarArticleCatalog::KIND_SERVICE ? ' required' : '' ?><?= $staffMode ? ' data-staff-required="1"' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
@@ -884,18 +996,46 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'artikel-leistungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'area_id';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= WarehouseUiText::e('Reihenfolge') ?></span>
         <input type="number" name="sort_order" id="dg_article_sort" min="0" value="0"<?= !$dbConnected ? ' disabled' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'artikel-leistungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'sort_order';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field dg-field--wide">
         <span><?= WarehouseUiText::e('Beschreibung') ?></span>
         <textarea name="description" id="dg_article_description" rows="2"<?= !$dbConnected ? ' disabled' : '' ?>></textarea>
       </label>
+      <?php
+      $helpFieldPage = 'artikel-leistungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'description';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field dg-field--wide">
         <span><?= WarehouseUiText::e('Interne Notiz') ?></span>
         <textarea name="note" id="dg_article_note" rows="2"<?= !$dbConnected ? ' disabled' : '' ?>></textarea>
       </label>
+      <?php
+      $helpFieldPage = 'artikel-leistungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'note';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= WarehouseUiText::e('Garantie / Gewährleistung') ?></span>
         <select name="warranty_kind" id="dg_article_warranty_kind"<?= !$dbConnected ? ' disabled' : '' ?>>
@@ -905,14 +1045,35 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
         </select>
         <small class="dg-field-hint"><?= View::escape(WarehouseUiText::shown(ArticleWarranty::hint())) ?></small>
       </label>
+      <?php
+      $helpFieldPage = 'artikel-leistungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'warranty_kind';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= WarehouseUiText::e('Dauer (Monate)') ?></span>
         <input type="number" name="warranty_months" id="dg_article_warranty_months" min="0" max="1200" value="0"<?= !$dbConnected ? ' disabled' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'artikel-leistungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'warranty_months';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field dg-field--wide">
         <span><?= WarehouseUiText::e('Garantie-/Gewährleistungsbeschreibung') ?></span>
         <textarea name="warranty_text" id="dg_article_warranty_text" rows="2" placeholder="<?= WarehouseUiText::e('Was und wie lange gilt — für Reklamation sofort sichtbar') ?>"<?= !$dbConnected ? ' disabled' : '' ?>></textarea>
       </label>
+      <?php
+      $helpFieldPage = 'artikel-leistungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'warranty_text';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <div class="dg-field dg-field--wide" id="dg_article_kennung_fields">
         <fieldset class="dg-fieldset">
           <legend><?= WarehouseUiText::e('Klassifikation') ?></legend>
@@ -930,51 +1091,128 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                 <option value="eigen"><?= WarehouseUiText::e('Eigene Klassifikation') ?></option>
               </select>
             </label>
+            <?php
+            $helpFieldPage = 'artikel-leistungen';
+            $helpFieldTab = '';
+            $helpFieldName = 'class_system';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field">
               <span><?= WarehouseUiText::e('Klassifikationscode') ?></span>
               <input type="text" name="class_code" id="dg_article_class_code" maxlength="64"<?= !$dbConnected ? ' disabled' : '' ?>>
             </label>
+            <?php
+            $helpFieldPage = 'artikel-leistungen';
+            $helpFieldTab = '';
+            $helpFieldName = 'class_code';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field dg-field--wide">
               <span><?= WarehouseUiText::e('Klassifikationsbezeichnung') ?></span>
               <input type="text" name="class_label" id="dg_article_class_label" maxlength="191"<?= !$dbConnected ? ' disabled' : '' ?>>
             </label>
+            <?php
+            $helpFieldPage = 'artikel-leistungen';
+            $helpFieldTab = '';
+            $helpFieldName = 'class_label';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field">
               <span><?= WarehouseUiText::e('Zolltarifnummer') ?></span>
               <input type="text" name="hs_code" id="dg_article_hs_code" maxlength="16"<?= !$dbConnected ? ' disabled' : '' ?>>
             </label>
+            <?php
+            $helpFieldPage = 'artikel-leistungen';
+            $helpFieldTab = '';
+            $helpFieldName = 'hs_code';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field">
               <span><?= WarehouseUiText::e('Ursprungsland') ?></span>
               <input type="text" name="origin_country" id="dg_article_origin_country" maxlength="2" placeholder="<?= WarehouseUiText::e('z. B. DE') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
               <small class="dg-field-hint"><?= WarehouseUiText::e('Zwei Buchstaben, leer erlaubt.') ?></small>
             </label>
+            <?php
+            $helpFieldPage = 'artikel-leistungen';
+            $helpFieldTab = '';
+            $helpFieldName = 'origin_country';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field">
               <span><?= WarehouseUiText::e('Herstellernummer') ?></span>
               <input type="text" name="manufacturer_sku" id="dg_article_manufacturer_sku" maxlength="64"<?= !$dbConnected ? ' disabled' : '' ?>>
             </label>
+            <?php
+            $helpFieldPage = 'artikel-leistungen';
+            $helpFieldTab = '';
+            $helpFieldName = 'manufacturer_sku';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           </div>
         </fieldset>
       </div>
       <label class="dg-field dg-field--checkbox">
         <span><input type="checkbox" name="is_active" id="dg_article_active" value="1" checked<?= !$dbConnected ? ' disabled' : '' ?>> <?= WarehouseUiText::e('Eintrag ist aktiv') ?></span>
       </label>
+      <?php
+      $helpFieldPage = 'artikel-leistungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'is_active';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field dg-field--checkbox">
         <span><input type="checkbox" name="price_list_online" id="dg_article_price_list_online" value="1" checked<?= !$dbConnected ? ' disabled' : '' ?>> <?= WarehouseUiText::e('Preisliste Online') ?></span>
         <small class="dg-field-hint"><?= WarehouseUiText::e('Wenn nicht gesetzt, erscheint der Eintrag nicht in der Preisliste auf der Website.') ?></small>
       </label>
+      <?php
+      $helpFieldPage = 'artikel-leistungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'price_list_online';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <div class="dg-field dg-field--wide" id="dg_article_stock_fields" hidden>
         <fieldset class="dg-fieldset">
           <legend><?= WarehouseUiText::e('Lager (nur Artikel)') ?></legend>
           <label class="dg-field dg-field--checkbox">
             <span><input type="checkbox" name="track_stock" id="dg_article_track_stock" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> <?= WarehouseUiText::e('Lager führen') ?></span>
           </label>
+          <?php
+          $helpFieldPage = 'artikel-leistungen';
+          $helpFieldTab = '';
+          $helpFieldName = 'track_stock';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field" id="dg_article_initial_stock_wrap">
             <span><?= WarehouseUiText::e('Anfangsbestand (nur neu)') ?></span>
             <input type="text" name="initial_stock" id="dg_article_initial_stock" inputmode="decimal" placeholder="0"<?= !$dbConnected ? ' disabled' : '' ?>>
           </label>
+          <?php
+          $helpFieldPage = 'artikel-leistungen';
+          $helpFieldTab = '';
+          $helpFieldName = 'initial_stock';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('Mindestbestand') ?></span>
             <input type="text" name="min_stock" id="dg_article_min_stock" inputmode="decimal" placeholder="0"<?= !$dbConnected ? ' disabled' : '' ?>>
           </label>
+          <?php
+          $helpFieldPage = 'artikel-leistungen';
+          $helpFieldTab = '';
+          $helpFieldName = 'min_stock';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <p class="dg-field-hint dg-field--wide" id="dg_article_stock_availability" hidden>
             <?= WarehouseUiText::e('Bestand / Reserviert / In Auslieferung / Nachbestellt / Verfügbar erscheinen nach dem Speichern in der Liste. Angebot & AB reservieren ab Status') ?> <strong><?= WarehouseUiText::e('Versendet') ?></strong> <?= WarehouseUiText::e('oder') ?> <strong><?= WarehouseUiText::e('Angenommen') ?></strong> <?= WarehouseUiText::e('(ohne Bestand abzubuchen). „Bestellen“ auf der Einkaufsliste markiert Nachbestellt (unterwegs), bis die Ware mit „Erledigt“ bzw. Wareneingang ankommt.') ?>
           </p>
@@ -988,24 +1226,52 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'artikel-leistungen';
+          $helpFieldTab = '';
+          $helpFieldName = 'stock_location_id';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('Halle') ?></span>
             <select name="stock_hall_id" id="dg_article_stock_hall"<?= !$dbConnected ? ' disabled' : '' ?>>
               <option value=""><?= WarehouseUiText::e('— optional —') ?></option>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'artikel-leistungen';
+          $helpFieldTab = '';
+          $helpFieldName = 'stock_hall_id';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('Regal / Stellplätze') ?></span>
             <select name="stock_shelf_id" id="dg_article_stock_shelf"<?= !$dbConnected ? ' disabled' : '' ?>>
               <option value=""><?= WarehouseUiText::e('— optional —') ?></option>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'artikel-leistungen';
+          $helpFieldTab = '';
+          $helpFieldName = 'stock_shelf_id';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('Platz') ?></span>
             <select name="stock_place_id" id="dg_article_stock_place"<?= !$dbConnected ? ' disabled' : '' ?>>
               <option value=""><?= WarehouseUiText::e('— optional —') ?></option>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'artikel-leistungen';
+          $helpFieldTab = '';
+          $helpFieldName = 'stock_place_id';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('Platz-Modus') ?></span>
             <select name="stock_place_mode" id="dg_article_stock_place_mode"<?= !$dbConnected ? ' disabled' : '' ?>>
@@ -1013,6 +1279,13 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
               <option value="fixed"><?= WarehouseUiText::e('fest (Ein-/Ausgang nur hier)') ?></option>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'artikel-leistungen';
+          $helpFieldTab = '';
+          $helpFieldName = 'stock_place_mode';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <p class="dg-field dg-field--wide dg-field-hint" id="dg_article_stock_position_preview" hidden>
             <?= WarehouseUiText::e('Positionscode:') ?> <strong id="dg_article_stock_position_code">—</strong>
           </p>
@@ -1021,12 +1294,33 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
             <label class="dg-field dg-field--checkbox">
               <span><input type="checkbox" name="track_lot" id="dg_article_track_lot" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> <?= WarehouseUiText::e('Charge führen') ?></span>
             </label>
+            <?php
+            $helpFieldPage = 'artikel-leistungen';
+            $helpFieldTab = '';
+            $helpFieldName = 'track_lot';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field dg-field--checkbox">
               <span><input type="checkbox" name="track_serial" id="dg_article_track_serial" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> <?= WarehouseUiText::e('Seriennummer führen') ?></span>
             </label>
+            <?php
+            $helpFieldPage = 'artikel-leistungen';
+            $helpFieldTab = '';
+            $helpFieldName = 'track_serial';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field dg-field--checkbox">
               <span><input type="checkbox" name="track_expiry" id="dg_article_track_expiry" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> <?= WarehouseUiText::e('Mindesthaltbarkeit (MHD) beachten') ?></span>
             </label>
+            <?php
+            $helpFieldPage = 'artikel-leistungen';
+            $helpFieldTab = '';
+            $helpFieldName = 'track_expiry';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <p class="dg-field-hint dg-field--wide"><?= View::escape(StockLotService::flagsHint()) ?></p>
           </div>
           <div id="dg_article_stock_lots_wrap" class="dg-field dg-field--wide" hidden>
@@ -1058,6 +1352,13 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
             <span><input type="checkbox" name="is_fixed_asset" id="dg_article_is_fixed_asset" value="1"<?= !$dbConnected ? ' disabled' : '' ?>> <?= WarehouseUiText::e('Als Anlagevermögen führen') ?></span>
             <small class="dg-field-hint"><?= View::escape($fixedAssetRoleHint) ?></small>
           </label>
+          <?php
+          $helpFieldPage = 'artikel-leistungen';
+          $helpFieldTab = '';
+          $helpFieldName = 'is_fixed_asset';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('AfA-Typ (Vorschlag)') ?></span>
             <select name="fixed_asset_afa_preset" id="dg_article_afa_preset"<?= !$dbConnected ? ' disabled' : '' ?>>
@@ -1070,11 +1371,25 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'artikel-leistungen';
+          $helpFieldTab = '';
+          $helpFieldName = 'fixed_asset_afa_preset';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('Nutzungsdauer (Jahre)') ?></span>
             <input type="number" name="fixed_asset_useful_life_years" id="dg_article_useful_life" min="1" max="100" placeholder="<?= WarehouseUiText::e('optional') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
             <small class="dg-field-hint"><?= WarehouseUiText::e('Leer = Vorschlag aus AfA-Typ. Noch keine Abschreibungsbuchung — nur Stammdaten für späteres Anlagenbuch.') ?></small>
           </label>
+          <?php
+          $helpFieldPage = 'artikel-leistungen';
+          $helpFieldTab = '';
+          $helpFieldName = 'fixed_asset_useful_life_years';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </fieldset>
       </div>
 
@@ -1091,10 +1406,24 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'artikel-leistungen';
+          $helpFieldTab = '';
+          $helpFieldName = 'variant_parent_id';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('Varianten-Bezeichnung') ?></span>
             <input type="text" name="variant_label" id="dg_article_variant_label" maxlength="80" placeholder="<?= WarehouseUiText::e('z. B. Größe M / blau') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
           </label>
+          <?php
+          $helpFieldPage = 'artikel-leistungen';
+          $helpFieldTab = '';
+          $helpFieldName = 'variant_label';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <script type="application/json" id="dg-variant-parent-options"><?= $variantParentOptionsJson ?></script>
         </fieldset>
       </div>
@@ -1272,6 +1601,13 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                       >
                     </label>
                   <?php endif; ?>
+                  <?php
+                  $helpFieldPage = 'artikel-leistungen';
+                  $helpFieldTab = '';
+                  $helpFieldName = $propType === 'multi_select' ? 'property_values[][]' : 'property_values[]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
                 <?php endforeach; ?>
               </div>
             </fieldset>
@@ -1304,6 +1640,13 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
             <span><?= WarehouseUiText::e('Datei *') ?></span>
             <input type="file" name="import_file" accept=".csv,.txt,.xlsx,.xls,.xml,.json,.pdf,text/csv,application/json,application/xml,text/xml,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required<?= !$dbConnected ? ' disabled' : '' ?>>
           </label>
+          <?php
+          $helpFieldPage = 'artikel-leistungen';
+          $helpFieldTab = '';
+          $helpFieldName = 'import_file';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <?php if ($staffMode && $calendarAreas !== []) : ?>
             <label class="dg-field">
               <span><?= WarehouseUiText::e('Standard-Bereich (optional)') ?></span>
@@ -1316,6 +1659,13 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
               </select>
               <small class="dg-field-hint"><?= WarehouseUiText::e('Wird gesetzt, wenn in der Datei kein Bereich enthalten ist.') ?></small>
             </label>
+            <?php
+            $helpFieldPage = 'artikel-leistungen';
+            $helpFieldTab = '';
+            $helpFieldName = 'import_area_id';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           <?php endif; ?>
         </div>
         <div class="dg-form-actions">
@@ -1344,6 +1694,13 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
             <span><?= WarehouseUiText::e('Datei *') ?></span>
             <input type="file" name="standard_import_file" accept=".csv,.json,text/csv,application/json" required<?= !$dbConnected ? ' disabled' : '' ?>>
           </label>
+          <?php
+          $helpFieldPage = 'artikel-leistungen';
+          $helpFieldTab = '';
+          $helpFieldName = 'standard_import_file';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <div class="dg-form-actions">
           <button type="submit" name="articles_standard_import" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Datei einlesen') ?></button>
@@ -1399,6 +1756,13 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                               <span><?= WarehouseUiText::e('Übernehmen') ?></span>
                             </span>
                           </label>
+                          <?php
+                          $helpFieldPage = 'artikel-leistungen';
+                          $helpFieldTab = '';
+                          $helpFieldName = 'standard_import_apply[]';
+                          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                          require DG_ROOT . '/views/partials/help-field.php';
+                          ?>
                         <?php elseif ($previewStatus === 'conflict') : ?>
                           <label class="dg-field">
                             <span><?= WarehouseUiText::e('Wahl') ?></span>
@@ -1408,6 +1772,13 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
                               <option value="keep"><?= WarehouseUiText::e('Behalten') ?></option>
                             </select>
                           </label>
+                          <?php
+                          $helpFieldPage = 'artikel-leistungen';
+                          $helpFieldTab = '';
+                          $helpFieldName = 'standard_import_conflict[]';
+                          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                          require DG_ROOT . '/views/partials/help-field.php';
+                          ?>
                         <?php else : ?>
                           —
                         <?php endif; ?>
@@ -1434,6 +1805,13 @@ $variantParentOptionsJson = json_encode($variantParentOptions, $jsonEmbedFlags);
               <span><?= WarehouseUiText::e('Übernahme bestätigen') ?></span>
             </span>
           </label>
+          <?php
+          $helpFieldPage = 'artikel-leistungen';
+          $helpFieldTab = '';
+          $helpFieldName = 'standard_import_confirm';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <div class="dg-form-actions dg-form-actions--split">
             <button type="submit" name="articles_standard_apply" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Markierte Zeilen übernehmen') ?></button>
             <button type="submit" name="articles_standard_close" value="1" class="dg-button"<?= !$dbConnected ? ' disabled' : '' ?>><?= WarehouseUiText::e('Lauf abschließen') ?></button>

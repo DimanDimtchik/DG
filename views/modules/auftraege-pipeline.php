@@ -99,6 +99,13 @@ CrmAppScreen::make(
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'auftraege-pipeline';
+          $helpFieldTab = '';
+          $helpFieldName = 'stand';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field dg-field--checkbox">
             <span>
               <input
@@ -110,6 +117,13 @@ CrmAppScreen::make(
               <?= OrderUiText::e('Nachfassen') ?>
             </span>
           </label>
+          <?php
+          $helpFieldPage = 'auftraege-pipeline';
+          $helpFieldTab = '';
+          $helpFieldName = 'nachfassen';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <p class="dg-field-hint"><?= OrderUiText::e('Nachfassen zeigt versendete Angebote, die noch nicht angenommen sind.') ?></p>
         <div class="dg-form-actions">

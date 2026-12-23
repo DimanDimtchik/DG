@@ -143,23 +143,58 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
             <span class="dg-field-label"><?= HrUiText::e('Von') ?></span>
             <input type="date" name="date_from" required>
           </label>
+          <?php
+          $helpFieldPage = 'zeiterfassung-abwesenheit';
+          $helpFieldTab = '';
+          $helpFieldName = 'date_from';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span class="dg-field-label"><?= HrUiText::e('Bis') ?></span>
             <input type="date" name="date_to" required>
           </label>
+          <?php
+          $helpFieldPage = 'zeiterfassung-abwesenheit';
+          $helpFieldTab = '';
+          $helpFieldName = 'date_to';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <label class="dg-field">
           <span class="dg-field-label"><?= HrUiText::e('Grund') ?></span>
           <textarea name="reason" rows="2" required maxlength="500" placeholder="<?= HrUiText::e('z. B. Erkrankung') ?>"></textarea>
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung-abwesenheit';
+        $helpFieldTab = '';
+        $helpFieldName = 'reason';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span class="dg-field-label"><?= HrUiText::e('Nachweis (optional) — Foto/Scan/PDF') ?></span>
           <input type="file" name="evidence[]" accept=".jpg,.jpeg,.png,.webp,.pdf,image/*,application/pdf" multiple>
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung-abwesenheit';
+        $helpFieldTab = '';
+        $helpFieldName = 'evidence[]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span class="dg-field-label"><?= HrUiText::e('Attest-Hinweis (optional)') ?></span>
           <input type="text" name="document_ref" maxlength="255" placeholder="<?= HrUiText::e('z. B. medical_certificates:0 oder Aktennotiz') ?>">
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung-abwesenheit';
+        $helpFieldTab = '';
+        $helpFieldName = 'document_ref';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <p class="dg-field-hint">
           Status zunächst „beantragt“ — HR bestätigt. JPG/PNG/WebP/PDF, max. 5 Dateien à 10&nbsp;MB.
         </p>
@@ -167,6 +202,13 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
           <input type="checkbox" name="acknowledge" value="1" required class="dg-mt-1">
           <span><?= View::escape(TimeAbsenceService::requestAcknowledgeText('sick') ?? '') ?></span>
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung-abwesenheit';
+        $helpFieldTab = '';
+        $helpFieldName = 'acknowledge';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Krankmeldung senden') ?></button>
       </form>
     </section>
@@ -271,6 +313,13 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung-abwesenheit';
+        $helpFieldTab = '';
+        $helpFieldName = 'contact_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span class="dg-field-label"><?= HrUiText::e('Typ') ?></span>
           <select name="type" id="abs-hr-type" required>
@@ -282,33 +331,82 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
             <option value="other"><?= HrUiText::e('Sonstiges') ?></option>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung-abwesenheit';
+        $helpFieldTab = '';
+        $helpFieldName = 'type';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <div class="dg-form-row">
           <label class="dg-field">
             <span class="dg-field-label"><?= HrUiText::e('Von') ?></span>
             <input type="date" name="date_from" required>
           </label>
+          <?php
+          $helpFieldPage = 'zeiterfassung-abwesenheit';
+          $helpFieldTab = '';
+          $helpFieldName = 'date_from';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span class="dg-field-label"><?= HrUiText::e('Bis') ?></span>
             <input type="date" name="date_to" required>
           </label>
+          <?php
+          $helpFieldPage = 'zeiterfassung-abwesenheit';
+          $helpFieldTab = '';
+          $helpFieldName = 'date_to';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <label class="dg-field dg-field--checkbox" id="abs-hr-halfday-wrap">
           <span class="dg-field-label">
             <input type="checkbox" name="half_day" value="1"> <?= HrUiText::e('Halber Tag (nur Urlaub, gleiches Von/Bis)') ?>
           </span>
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung-abwesenheit';
+        $helpFieldTab = '';
+        $helpFieldName = 'half_day';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span class="dg-field-label"><?= HrUiText::e('Grund') ?></span>
           <textarea name="reason" rows="2" required maxlength="500"></textarea>
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung-abwesenheit';
+        $helpFieldTab = '';
+        $helpFieldName = 'reason';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field" id="abs-hr-evidence-wrap">
           <span class="dg-field-label"><?= HrUiText::e('Nachweis (optional) — Foto/Scan/PDF') ?></span>
           <input type="file" name="evidence[]" accept=".jpg,.jpeg,.png,.webp,.pdf,image/*,application/pdf" multiple>
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung-abwesenheit';
+        $helpFieldTab = '';
+        $helpFieldName = 'evidence[]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field" id="abs-hr-doc-wrap">
           <span class="dg-field-label"><?= HrUiText::e('Attest-Ref (optional, Textnotiz)') ?></span>
           <input type="text" name="document_ref" maxlength="255" placeholder="<?= HrUiText::e('Kontaktakte medical_certificates:Index oder Notiz') ?>">
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung-abwesenheit';
+        $helpFieldTab = '';
+        $helpFieldName = 'document_ref';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <p class="dg-field-hint"><?= HrUiText::e('Wird sofort als genehmigt gespeichert (HR-Erfassung). Nachweis-Upload bei Krankheit und Sonderurlaub. Überstundenabbau schreibt Soll-Stunden vom Zeitkonto ab und gutschreibt sie als Ist.') ?></p>
         <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Erfassen') ?></button>
       </form>
@@ -407,6 +505,13 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
                       <input type="hidden" name="absence_action" value="reject">
                       <input type="hidden" name="absence_id" value="<?= $rowId ?>">
                       <input type="text" name="reason" required maxlength="500" placeholder="<?= HrUiText::e('Ablehnungsgrund') ?>">
+                      <?php
+                      $helpFieldPage = 'zeiterfassung-abwesenheit';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'reason';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                      ?>
                       <button type="submit" class="dg-button dg-button--small"><?= HrUiText::e('Ablehnen') ?></button>
                     </form>
                   </td>
@@ -442,6 +547,13 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
           <span class="dg-field-label"><?= HrUiText::e('Monat') ?></span>
           <input type="month" name="month" value="<?= View::escape($ym) ?>">
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung-abwesenheit';
+        $helpFieldTab = '';
+        $helpFieldName = 'month';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span class="dg-field-label"><?= HrUiText::e('Mitarbeiter') ?></span>
           <select name="hr_contact">
@@ -453,6 +565,13 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung-abwesenheit';
+        $helpFieldTab = '';
+        $helpFieldName = 'hr_contact';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span class="dg-field-label"><?= HrUiText::e('Typ') ?></span>
           <select name="hr_type">
@@ -464,6 +583,13 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung-abwesenheit';
+        $helpFieldTab = '';
+        $helpFieldName = 'hr_type';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span class="dg-field-label"><?= HrUiText::e('Status') ?></span>
           <select name="hr_status">
@@ -475,6 +601,13 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung-abwesenheit';
+        $helpFieldTab = '';
+        $helpFieldName = 'hr_status';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <button type="submit" class="dg-button"><?= HrUiText::e('Filtern') ?></button>
       </form>
 
@@ -493,10 +626,24 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
               <span class="dg-field-label"><?= HrUiText::e('Von') ?></span>
               <input type="date" name="date_from" required value="<?= View::escape((string) ($hrEdit['date_from'] ?? '')) ?>">
             </label>
+            <?php
+            $helpFieldPage = 'zeiterfassung-abwesenheit';
+            $helpFieldTab = '';
+            $helpFieldName = 'date_from';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field">
               <span class="dg-field-label"><?= HrUiText::e('Bis') ?></span>
               <input type="date" name="date_to" required value="<?= View::escape((string) ($hrEdit['date_to'] ?? '')) ?>">
             </label>
+            <?php
+            $helpFieldPage = 'zeiterfassung-abwesenheit';
+            $helpFieldTab = '';
+            $helpFieldName = 'date_to';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field">
               <span class="dg-field-label"><?= HrUiText::e('Typ') ?></span>
               <select name="type" required>
@@ -507,6 +654,13 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
                 <?php endforeach; ?>
               </select>
             </label>
+            <?php
+            $helpFieldPage = 'zeiterfassung-abwesenheit';
+            $helpFieldTab = '';
+            $helpFieldName = 'type';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field">
               <span class="dg-field-label"><?= HrUiText::e('Status') ?></span>
               <select name="status" required>
@@ -517,11 +671,25 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
                 <?php endforeach; ?>
               </select>
             </label>
+            <?php
+            $helpFieldPage = 'zeiterfassung-abwesenheit';
+            $helpFieldTab = '';
+            $helpFieldName = 'status';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           </div>
           <label class="dg-field">
             <span class="dg-field-label"><?= HrUiText::e('Begründung') ?></span>
             <textarea name="reason" rows="2" required maxlength="500"><?= View::escape((string) ($hrEdit['reason'] ?? '')) ?></textarea>
           </label>
+          <?php
+          $helpFieldPage = 'zeiterfassung-abwesenheit';
+          $helpFieldTab = '';
+          $helpFieldName = 'reason';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <div class="dg-form-actions">
             <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Speichern') ?></button>
             <a class="dg-button" href="/app?page=zeiterfassung-abwesenheit&amp;month=<?= View::escape(rawurlencode($ym)) ?>&amp;hr_contact=<?= $hrFilterContact ?>&amp;hr_type=<?= View::escape(rawurlencode($hrFilterType)) ?>&amp;hr_status=<?= View::escape(rawurlencode($hrFilterStatus)) ?>#hr-abwesenheiten"><?= HrUiText::e('Abbrechen') ?></a>
@@ -602,6 +770,13 @@ $renderAtts = static function (int $absenceId) use ($attMap): void {
           <span class="dg-field-label"><?= HrUiText::e('Monat') ?></span>
           <input type="month" name="month" value="<?= View::escape($ym) ?>">
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung-abwesenheit';
+        $helpFieldTab = '';
+        $helpFieldName = 'month';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <button type="submit" class="dg-button"><?= HrUiText::e('Anzeigen') ?></button>
         <a class="dg-button" href="/app?page=zeiterfassung-abwesenheit&amp;month=<?= View::escape($prev) ?>">←</a>
         <a class="dg-button" href="/app?page=zeiterfassung-abwesenheit&amp;month=<?= View::escape($next) ?>">→</a>

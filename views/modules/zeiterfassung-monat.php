@@ -50,6 +50,13 @@ if ($contactId > 0) {
         <span class="dg-field-label"><?= HrUiText::e('Monat') ?></span>
         <input type="month" name="month" value="<?= View::escape($yearMonth) ?>" required>
       </label>
+      <?php
+      $helpFieldPage = 'zeiterfassung-monat';
+      $helpFieldTab = '';
+      $helpFieldName = 'month';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <?php if ($canTeam && $staffOptions !== []) : ?>
         <label class="dg-field">
           <span class="dg-field-label"><?= HrUiText::e('Mitarbeiter') ?></span>
@@ -61,6 +68,13 @@ if ($contactId > 0) {
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung-monat';
+        $helpFieldTab = '';
+        $helpFieldName = 'contact_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <?php endif; ?>
       <button type="submit" class="dg-button"><?= HrUiText::e('Anzeigen') ?></button>
       <a class="dg-button" href="/app?page=zeiterfassung-monat&amp;month=<?= View::escape($prev) ?><?= $contactId > 0 ? '&amp;contact_id=' . $contactId : '' ?>">←</a>

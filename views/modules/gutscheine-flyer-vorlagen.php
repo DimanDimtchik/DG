@@ -74,6 +74,13 @@ if ($socialSlotCount === 0 && $offerWebsite && $companyWebsiteUrl !== '') {
           <span><?= AccountingUiText::e('Titel *') ?></span>
           <input type="text" name="title" required maxlength="191" value="<?= View::escape((string) ($form['title'] ?? '')) ?>"<?= !$canEdit ? ' disabled' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-flyer-vorlagen';
+        $helpFieldTab = '';
+        $helpFieldName = 'title';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= AccountingUiText::e('Anlass') ?></span>
           <select name="occasion"<?= !$canEdit ? ' disabled' : '' ?>>
@@ -82,14 +89,35 @@ if ($socialSlotCount === 0 && $offerWebsite && $companyWebsiteUrl !== '') {
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-flyer-vorlagen';
+        $helpFieldTab = '';
+        $helpFieldName = 'occasion';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= AccountingUiText::e('Sortierung') ?></span>
           <input type="number" name="sort_order" value="<?= (int) ($form['sort_order'] ?? 0) ?>"<?= !$canEdit ? ' disabled' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-flyer-vorlagen';
+        $helpFieldTab = '';
+        $helpFieldName = 'sort_order';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--checkbox dg-field--check">
           <input type="checkbox" name="is_active" value="1"<?= !empty($form['is_active']) || $mode === 'new' ? ' checked' : '' ?><?= !$canEdit ? ' disabled' : '' ?>>
           <span><?= AccountingUiText::e('Aktiv (auswählbar beim Ausstellen)') ?></span>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-flyer-vorlagen';
+        $helpFieldTab = '';
+        $helpFieldName = 'is_active';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
 
       <h2 class="dg-section-title"><?= AccountingUiText::e('Layout') ?></h2>
@@ -102,6 +130,13 @@ if ($socialSlotCount === 0 && $offerWebsite && $companyWebsiteUrl !== '') {
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-flyer-vorlagen';
+        $helpFieldTab = '';
+        $helpFieldName = 'layout[format]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= AccountingUiText::e('Hintergrund') ?></span>
           <select name="layout[bg_mode]" id="dg-flyer-bg-mode"<?= !$canEdit ? ' disabled' : '' ?>>
@@ -109,22 +144,57 @@ if ($socialSlotCount === 0 && $offerWebsite && $companyWebsiteUrl !== '') {
             <option value="image"<?= (($layout['bg']['mode'] ?? '') === 'image') ? ' selected' : '' ?>><?= AccountingUiText::e('Bild (Mediathek)') ?></option>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-flyer-vorlagen';
+        $helpFieldTab = '';
+        $helpFieldName = 'layout[bg_mode]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field" id="dg-flyer-bg-color-wrap">
           <span><?= AccountingUiText::e('Hintergrundfarbe') ?></span>
           <input type="color" name="layout[bg_color]" value="<?= View::escape((string) ($layout['bg']['color'] ?? '#ffffff')) ?>"<?= !$canEdit ? ' disabled' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-flyer-vorlagen';
+        $helpFieldTab = '';
+        $helpFieldName = 'layout[bg_color]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= AccountingUiText::e('Deckkraft Hintergrundbild') ?></span>
           <input type="number" name="layout[bg_opacity]" min="0.2" max="1" step="0.05" value="<?= View::escape((string) ($layout['bg']['opacity'] ?? '1')) ?>"<?= !$canEdit ? ' disabled' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-flyer-vorlagen';
+        $helpFieldTab = '';
+        $helpFieldName = 'layout[bg_opacity]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= AccountingUiText::e('Textfarbe') ?></span>
           <input type="color" name="layout[text_color]" value="<?= View::escape((string) ($layout['text_color'] ?? '#1a1a1a')) ?>"<?= !$canEdit ? ' disabled' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-flyer-vorlagen';
+        $helpFieldTab = '';
+        $helpFieldName = 'layout[text_color]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= AccountingUiText::e('Akzentfarbe') ?></span>
           <input type="color" name="layout[accent_color]" value="<?= View::escape((string) ($layout['accent_color'] ?? '#2f5d50')) ?>"<?= !$canEdit ? ' disabled' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-flyer-vorlagen';
+        $helpFieldTab = '';
+        $helpFieldName = 'layout[accent_color]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
 
       <div class="dg-field dg-field--wide" id="dg-flyer-bg-media-wrap">
@@ -153,10 +223,24 @@ if ($socialSlotCount === 0 && $offerWebsite && $companyWebsiteUrl !== '') {
           <input type="checkbox" name="layout[show_logo]" value="1"<?= !empty($layout['show_logo']) ? ' checked' : '' ?><?= !$canEdit ? ' disabled' : '' ?>>
           <span><?= AccountingUiText::e('Firmenlogo anzeigen') ?></span>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-flyer-vorlagen';
+        $helpFieldTab = '';
+        $helpFieldName = 'layout[show_logo]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--checkbox dg-field--check">
           <input type="checkbox" name="layout[contrast_banner]" value="1"<?= !empty($layout['contrast_banner']) ? ' checked' : '' ?><?= !$canEdit ? ' disabled' : '' ?>>
           <span><?= AccountingUiText::e('Kontrast-Banner hinter Überschrift (bei dunklem Bild)') ?></span>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-flyer-vorlagen';
+        $helpFieldTab = '';
+        $helpFieldName = 'layout[contrast_banner]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
 
       <div class="dg-form-grid">
@@ -164,10 +248,24 @@ if ($socialSlotCount === 0 && $offerWebsite && $companyWebsiteUrl !== '') {
           <span><?= AccountingUiText::e('Überschrift') ?></span>
           <input type="text" name="layout[headline]" maxlength="255" value="<?= View::escape((string) ($layout['headline'] ?? '')) ?>"<?= !$canEdit ? ' disabled' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-flyer-vorlagen';
+        $helpFieldTab = '';
+        $helpFieldName = 'layout[headline]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--wide">
           <span><?= AccountingUiText::e('Unterzeile') ?></span>
           <input type="text" name="layout[subtitle]" maxlength="255" value="<?= View::escape((string) ($layout['subtitle'] ?? '')) ?>"<?= !$canEdit ? ' disabled' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-flyer-vorlagen';
+        $helpFieldTab = '';
+        $helpFieldName = 'layout[subtitle]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
 
       <div class="dg-field dg-field--wide">
@@ -198,6 +296,13 @@ if ($socialSlotCount === 0 && $offerWebsite && $companyWebsiteUrl !== '') {
           <input type="checkbox" name="layout[qr_booking]" value="1"<?= !empty($layout['qr']['booking']) ? ' checked' : '' ?><?= !$canEdit ? ' disabled' : '' ?>>
           <span><?= AccountingUiText::e('Termin-QR (öffentliche Booking-URL)') ?></span>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-flyer-vorlagen';
+        $helpFieldTab = '';
+        $helpFieldName = 'layout[qr_booking]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
 
         <?php if ($companySocials !== []) : ?>
           <?php if ($companyWebsiteUrl !== '') : ?>
@@ -205,6 +310,13 @@ if ($socialSlotCount === 0 && $offerWebsite && $companyWebsiteUrl !== '') {
               <input type="checkbox" name="layout[offer_website]" id="dg-flyer-offer-website" value="1"<?= $offerWebsite ? ' checked' : '' ?><?= !$canEdit ? ' disabled' : '' ?>>
               <span><?= AccountingUiText::e('Eigene Website in der Auswahl anbieten') ?></span>
             </label>
+            <?php
+            $helpFieldPage = 'gutscheine-flyer-vorlagen';
+            $helpFieldTab = '';
+            $helpFieldName = 'layout[offer_website]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           <?php endif; ?>
           <div class="dg-form-grid" id="dg-flyer-social-slots">
             <?php for ($si = 0; $si < $socialSlotCount; $si++) :
@@ -230,6 +342,13 @@ if ($socialSlotCount === 0 && $offerWebsite && $companyWebsiteUrl !== '') {
                   <?php endif; ?>
                 </select>
               </label>
+              <?php
+              $helpFieldPage = 'gutscheine-flyer-vorlagen';
+              $helpFieldTab = '';
+              $helpFieldName = 'layout[social_keys][]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
             <?php endfor; ?>
           </div>
           <p class="dg-field-hint"><?= AccountingUiText::e('Pro ausgefülltem Profil in den Firmeneinstellungen ein Auswahlfeld. Leere Felder erzeugen keinen QR.') ?></p>
@@ -238,6 +357,13 @@ if ($socialSlotCount === 0 && $offerWebsite && $companyWebsiteUrl !== '') {
             <input type="checkbox" name="layout[offer_website]" value="1"<?= $offerWebsite ? ' checked' : '' ?><?= !$canEdit ? ' disabled' : '' ?>>
             <span><?= AccountingUiText::e('Social-QR mit eigener Website') ?></span>
           </label>
+          <?php
+          $helpFieldPage = 'gutscheine-flyer-vorlagen';
+          $helpFieldTab = '';
+          $helpFieldName = 'layout[offer_website]';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <p class="dg-field-hint"><?= AccountingUiText::e('Keine Social-Media-Links in den Firmeneinstellungen — Website nur auf ausdrücklichen Wunsch.') ?></p>
         <?php else : ?>
           <p class="dg-field-hint"><?= AccountingUiText::e('Keine Social-Media-Links und keine Website in den Firmeneinstellungen. Bitte unter Einstellungen → Benachrichtigungen (E-Mail-Layout) bzw. Firma pflegen.') ?></p>
@@ -250,14 +376,35 @@ if ($socialSlotCount === 0 && $offerWebsite && $companyWebsiteUrl !== '') {
           <input type="checkbox" name="layout[handwriting_enabled]" value="1"<?= !empty($layout['handwriting']['enabled']) ? ' checked' : '' ?><?= !$canEdit ? ' disabled' : '' ?>>
           <span><?= AccountingUiText::e('Handschrift-Zone (leer zum Beschreiben)') ?></span>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-flyer-vorlagen';
+        $helpFieldTab = '';
+        $helpFieldName = 'layout[handwriting_enabled]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= AccountingUiText::e('Label Handschrift-Zone') ?></span>
           <input type="text" name="layout[handwriting_label]" maxlength="120" value="<?= View::escape((string) ($layout['handwriting']['label'] ?? 'Persönliche Grüße')) ?>"<?= !$canEdit ? ' disabled' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-flyer-vorlagen';
+        $helpFieldTab = '';
+        $helpFieldName = 'layout[handwriting_label]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--wide">
           <span><?= AccountingUiText::e('Fußzeile (Einlösen-Hinweis)') ?></span>
           <input type="text" name="layout[footer]" maxlength="500" value="<?= View::escape((string) ($layout['footer'] ?? '')) ?>"<?= !$canEdit ? ' disabled' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'gutscheine-flyer-vorlagen';
+        $helpFieldTab = '';
+        $helpFieldName = 'layout[footer]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
 
       <?php if ($canEdit) : ?>

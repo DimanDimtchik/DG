@@ -124,6 +124,13 @@ $resultEngine = (string) ($result['engine'] ?? '');
         <input type="checkbox" name="gex_dry_run" value="1">
         <span><?= KdvUiText::e('Nur planen (kein Anlegen auf dem Server)') ?></span>
       </label>
+      <?php
+      $helpFieldPage = 'kdv-provision';
+      $helpFieldTab = '';
+      $helpFieldName = 'gex_dry_run';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <div class="dg-form-actions">
         <button class="dg-button dg-button--primary" type="submit"
                 onclick="return confirm(<?= KdvUiText::confirmJs('GEX-Hülle für ' . ($previewHost !== '' ? $previewHost : '') . ' bereitstellen / Adresse zuweisen?') ?>)">
@@ -151,6 +158,13 @@ $resultEngine = (string) ($result['engine'] ?? '');
         <input type="checkbox" name="gex_dry_run" value="1">
         <span><?= KdvUiText::e('Nur planen (kein Anlegen auf dem Server)') ?></span>
       </label>
+      <?php
+      $helpFieldPage = 'kdv-provision';
+      $helpFieldTab = '';
+      $helpFieldName = 'gex_dry_run';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <div class="dg-form-actions">
         <button class="dg-button dg-button--primary" type="submit"
                 onclick="return confirm(<?= KdvUiText::confirmJs('GEX-Hülle für ' . (string) ($c['domain'] ?? '') . ' bereitstellen?') ?>)">
@@ -170,13 +184,34 @@ $resultEngine = (string) ($result['engine'] ?? '');
         <label class="dg-label"><?= KdvUiText::e('KAS-Login *') ?>
           <input class="dg-input" type="text" name="kas_login" value="<?= View::escape($c['kas_login'] ?? '') ?>" required>
         </label>
+        <?php
+        $helpFieldPage = 'kdv-provision';
+        $helpFieldTab = '';
+        $helpFieldName = 'kas_login';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('KAS-Passwort *') ?>
           <input class="dg-input" type="password" name="kas_pass" required>
         </label>
+        <?php
+        $helpFieldPage = 'kdv-provision';
+        $helpFieldTab = '';
+        $helpFieldName = 'kas_pass';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--checkbox dg-field--wide">
           <input type="checkbox" name="confirm_dns" value="1">
           <span><?= KdvUiText::e('DNS-Warnung bestätigen (falls Domain bereits Records hat)') ?></span>
         </label>
+        <?php
+        $helpFieldPage = 'kdv-provision';
+        $helpFieldTab = '';
+        $helpFieldName = 'confirm_dns';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
 
       <div class="dg-form-actions">

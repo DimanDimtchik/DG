@@ -33,16 +33,37 @@ $text = (string) ($form['text'] ?? '#1d2327');
           <input type="color" name="primary" id="dg-website-color-primary" value="<?= View::escape($primary) ?>"<?= $readOnly ? ' disabled' : '' ?>>
           <small class="dg-field-hint"><?= WebsiteUiText::e('Buttons, Links und Kopfzeile') ?></small>
         </label>
+        <?php
+        $helpFieldPage = 'website-design';
+        $helpFieldTab = '';
+        $helpFieldName = 'primary';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= WebsiteUiText::e('Hintergrund') ?></span>
           <input type="color" name="background" id="dg-website-color-background" value="<?= View::escape($background) ?>"<?= $readOnly ? ' disabled' : '' ?>>
           <small class="dg-field-hint"><?= WebsiteUiText::e('Seitenfläche hinter dem Text') ?></small>
         </label>
+        <?php
+        $helpFieldPage = 'website-design';
+        $helpFieldTab = '';
+        $helpFieldName = 'background';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= WebsiteUiText::e('Text') ?></span>
           <input type="color" name="text" id="dg-website-color-text" value="<?= View::escape($text) ?>"<?= $readOnly ? ' disabled' : '' ?>>
           <small class="dg-field-hint"><?= WebsiteUiText::e('Überschriften und Fließtext') ?></small>
         </label>
+        <?php
+        $helpFieldPage = 'website-design';
+        $helpFieldTab = '';
+        $helpFieldName = 'text';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
 
       <?php if (!$readOnly) : ?>

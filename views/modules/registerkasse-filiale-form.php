@@ -49,6 +49,13 @@ $csrf = Csrf::token();
           <small class="dg-field-hint"><?= CashRegisterUiText::e('Kürzel bleibt nach dem Anlegen fest.') ?></small>
         <?php endif; ?>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-filiale-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'code';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Name *') ?></span>
@@ -57,6 +64,13 @@ $csrf = Csrf::token();
                <?= $disabled ? ' disabled' : '' ?>
                placeholder="<?= CashRegisterUiText::e('Hauptfiliale') ?>">
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-filiale-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'name';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field dg-field--full">
         <span><?= CashRegisterUiText::e('Straße und Nr.') ?></span>
@@ -64,6 +78,13 @@ $csrf = Csrf::token();
                value="<?= View::escape((string) ($form['street'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-filiale-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'street';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('PLZ') ?></span>
@@ -71,6 +92,13 @@ $csrf = Csrf::token();
                value="<?= View::escape((string) ($form['zip'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-filiale-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'zip';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Ort') ?></span>
@@ -78,6 +106,13 @@ $csrf = Csrf::token();
                value="<?= View::escape((string) ($form['city'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-filiale-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'city';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Land') ?></span>
@@ -86,11 +121,25 @@ $csrf = Csrf::token();
                <?= $disabled ? ' disabled' : '' ?>
                placeholder="DE">
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-filiale-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'country';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field dg-field--full">
         <span><?= CashRegisterUiText::e('Notiz') ?></span>
         <textarea name="notes" rows="3" maxlength="500" <?= $disabled ? ' disabled' : '' ?>><?= View::escape((string) ($form['notes'] ?? '')) ?></textarea>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-filiale-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'notes';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field dg-field--checkbox">
         <input type="checkbox" name="is_active" value="1"
@@ -98,6 +147,13 @@ $csrf = Csrf::token();
                <?= $disabled ? ' disabled' : '' ?>>
         <span><?= CashRegisterUiText::e('Aktiv (für neue Kassen nutzbar)') ?></span>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-filiale-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'is_active';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
     </div>
 
     <?php if ($canEdit && $dbConnected) : ?>

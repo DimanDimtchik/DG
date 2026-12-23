@@ -108,6 +108,13 @@ $clientSerial = trim((string) ($form['client_serial_number'] ?? ''));
           <option value="fiskaly"<?= ((string) ($form['provider'] ?? '') === 'fiskaly') ? ' selected' : '' ?>><?= CashRegisterUiText::e('fiskaly SIGN DE') ?></option>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-tse-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'provider';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Umgebung *') ?></span>
@@ -117,6 +124,13 @@ $clientSerial = trim((string) ($form['client_serial_number'] ?? ''));
         </select>
         <small class="dg-field-hint"><?= CashRegisterUiText::e('Verbindungsprüfung nur bei „test“.') ?></small>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-tse-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'environment';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field dg-field--full">
         <span><?= CashRegisterUiText::e('TSE-ID (TSS)') ?></span>
@@ -126,6 +140,13 @@ $clientSerial = trim((string) ($form['client_serial_number'] ?? ''));
                placeholder="<?= CashRegisterUiText::e('UUID der TSS') ?>">
         <small class="dg-field-hint"><?= CashRegisterUiText::e('Eine TSS pro Filiale — gleiche ID für alle Kassen am Standort.') ?></small>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-tse-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'tss_id';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field dg-field--full">
         <span><?= CashRegisterUiText::e('Kassen-Client-ID') ?></span>
@@ -135,11 +156,25 @@ $clientSerial = trim((string) ($form['client_serial_number'] ?? ''));
                placeholder="<?= CashRegisterUiText::e('UUID des Clients') ?>">
         <small class="dg-field-hint"><?= CashRegisterUiText::e('Ein Client pro Kasse.') ?></small>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-tse-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'client_id';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field dg-field--full">
         <span><?= CashRegisterUiText::e('Notiz') ?></span>
         <textarea name="notes" rows="2" maxlength="500" <?= $disabled ? ' disabled' : '' ?>><?= View::escape((string) ($form['notes'] ?? '')) ?></textarea>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-tse-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'notes';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field dg-field--checkbox">
         <input type="checkbox" name="is_active" value="1"
@@ -147,6 +182,13 @@ $clientSerial = trim((string) ($form['client_serial_number'] ?? ''));
                <?= $disabled ? ' disabled' : '' ?>>
         <span><?= CashRegisterUiText::e('Zuordnung aktiv') ?></span>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-tse-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'is_active';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
     </div>
 
     <p class="dg-field-hint">

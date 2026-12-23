@@ -73,6 +73,13 @@ $formAction = WebsiteImportStagingService::pageHref();
                       <input type="checkbox" data-check-all="website_import_ids">
                       <span class="dg-sr-only"><?= KdvUiText::e('Alle wählen') ?></span>
                     </label>
+                    <?php
+                    $helpFieldPage = 'website-import-freigabe';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'Alle wählen';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
                   <?php endif; ?>
                 </th>
                 <th scope="col"><?= KdvUiText::e('Titel') ?></th>
@@ -99,6 +106,13 @@ $formAction = WebsiteImportStagingService::pageHref();
                         <input type="checkbox" name="website_import_ids[]" value="<?= View::escape($pid) ?>" data-check-group="website_import_ids">
                         <span class="dg-sr-only"><?= KdvUiText::e('Auswählen') ?></span>
                       </label>
+                      <?php
+                      $helpFieldPage = 'website-import-freigabe';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'website_import_ids[]';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                      ?>
                     <?php endif; ?>
                   </td>
                   <td>
@@ -107,6 +121,13 @@ $formAction = WebsiteImportStagingService::pageHref();
                         <span class="dg-sr-only"><?= KdvUiText::e('Titel') ?></span>
                         <input type="text" name="titles[<?= View::escape($pid) ?>]" value="<?= View::escape($title) ?>" required>
                       </label>
+                      <?php
+                      $helpFieldPage = 'website-import-freigabe';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'titles[]';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                      ?>
                     <?php else : ?>
                       <?= View::escape($title) ?>
                     <?php endif; ?>
@@ -117,6 +138,13 @@ $formAction = WebsiteImportStagingService::pageHref();
                         <span class="dg-sr-only"><?= KdvUiText::e('Slug') ?></span>
                         <input class="dg-input--mid" type="text" name="slugs[<?= View::escape($pid) ?>]" value="<?= View::escape($slug) ?>" required>
                       </label>
+                      <?php
+                      $helpFieldPage = 'website-import-freigabe';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'slugs[]';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                      ?>
                     <?php else : ?>
                       <code><?= View::escape($slug) ?></code>
                     <?php endif; ?>

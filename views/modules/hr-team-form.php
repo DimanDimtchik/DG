@@ -97,14 +97,35 @@ if ($custodyReady) {
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'hr-team-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'department_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= HrUiText::e('Name *') ?></span>
           <input type="text" name="name" value="<?= View::escape((string) ($form['name'] ?? '')) ?>" required<?= $readOnly ? ' readonly' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'hr-team-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'name';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= HrUiText::e('Reihenfolge') ?></span>
           <input type="number" name="sort_order" value="<?= View::escape((string) ($form['sort_order'] ?? '0')) ?>"<?= $readOnly ? ' readonly' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'hr-team-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'sort_order';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= HrUiText::e('Status') ?></span>
           <select name="is_active"<?= $readOnly ? ' disabled' : '' ?>>
@@ -115,10 +136,24 @@ if ($custodyReady) {
             <input type="hidden" name="is_active" value="<?= View::escape((string) ($form['is_active'] ?? '1')) ?>">
           <?php endif; ?>
         </label>
+        <?php
+        $helpFieldPage = 'hr-team-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'is_active';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--wide">
           <span><?= HrUiText::e('Beschreibung') ?></span>
           <textarea name="description" rows="2"<?= $readOnly ? ' readonly' : '' ?>><?= View::escape((string) ($form['description'] ?? '')) ?></textarea>
         </label>
+        <?php
+        $helpFieldPage = 'hr-team-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'description';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
     </section>
 
@@ -144,12 +179,26 @@ if ($custodyReady) {
                       <option value="<?= (int) $cid ?>"<?= (int) ($member['contact_id'] ?? 0) === (int) $cid ? ' selected' : '' ?>><?= View::escape($label) ?></option>
                     <?php endforeach; ?>
                   </select>
+                  <?php
+                  $helpFieldPage = 'hr-team-form';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'members[][contact_id]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
                 </td>
                 <td>
                   <select name="members[<?= (int) $mi ?>][member_role]"<?= $readOnly ? ' disabled' : '' ?>>
                     <option value="member"<?= (string) ($member['member_role'] ?? '') !== 'lead' ? ' selected' : '' ?>><?= HrUiText::e('Mitglied') ?></option>
                     <option value="lead"<?= (string) ($member['member_role'] ?? '') === 'lead' ? ' selected' : '' ?>><?= HrUiText::e('Teamleitung') ?></option>
                   </select>
+                  <?php
+                  $helpFieldPage = 'hr-team-form';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'members[][member_role]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
                 </td>
                 <?php if (!$readOnly) : ?>
                   <td><button type="button" class="dg-button dg-button--small dg-button--danger" data-remove-row><?= HrUiText::e('Entfernen') ?></button></td>
@@ -212,11 +261,39 @@ if ($custodyReady) {
                       <option value="<?= View::escape($kind) ?>"<?= (string) ($asset['kind'] ?? '') === $kind ? ' selected' : '' ?>><?= HrUiText::e($kindLabel) ?></option>
                     <?php endforeach; ?>
                   </select>
+                  <?php
+                  $helpFieldPage = 'hr-team-form';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'assets[][kind]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
                 </td>
-                <td><input type="text" name="assets[<?= (int) $ai ?>][name]" value="<?= View::escape((string) ($asset['name'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>></td>
-                <td><input type="text" name="assets[<?= (int) $ai ?>][inventory_no]" value="<?= View::escape((string) ($asset['inventory_no'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>></td>
+                <td><input type="text" name="assets[<?= (int) $ai ?>][name]" value="<?= View::escape((string) ($asset['name'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>>
+                <?php
+                $helpFieldPage = 'hr-team-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'assets[][name]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?></td>
+                <td><input type="text" name="assets[<?= (int) $ai ?>][inventory_no]" value="<?= View::escape((string) ($asset['inventory_no'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>>
+                <?php
+                $helpFieldPage = 'hr-team-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'assets[][inventory_no]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?></td>
                 <?php if ($custodyReady) : ?>
-                  <td><input type="text" name="assets[<?= (int) $ai ?>][license_plate]" value="<?= View::escape((string) ($asset['license_plate'] ?? '')) ?>" maxlength="32"<?= $readOnly ? ' readonly' : '' ?>></td>
+                  <td><input type="text" name="assets[<?= (int) $ai ?>][license_plate]" value="<?= View::escape((string) ($asset['license_plate'] ?? '')) ?>" maxlength="32"<?= $readOnly ? ' readonly' : '' ?>>
+                  <?php
+                  $helpFieldPage = 'hr-team-form';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'assets[][license_plate]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?></td>
                 <?php endif; ?>
                 <td>
                   <select name="assets[<?= (int) $ai ?>][parent_temp]"<?= $readOnly ? ' disabled' : '' ?>>
@@ -228,6 +305,13 @@ if ($custodyReady) {
                       <option value="<?= View::escape($vTemp) ?>"<?= (string) ($asset['parent_temp'] ?? '') === $vTemp ? ' selected' : '' ?>><?= View::escape($vName) ?></option>
                     <?php endforeach; ?>
                   </select>
+                  <?php
+                  $helpFieldPage = 'hr-team-form';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'assets[][parent_temp]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
                 </td>
                 <?php if ($custodyReady) : ?>
                   <td>
@@ -237,6 +321,13 @@ if ($custodyReady) {
                         <option value="<?= (int) $cid ?>"<?= (int) ($asset['holder_contact_id'] ?? 0) === (int) $cid ? ' selected' : '' ?>><?= View::escape($label) ?></option>
                       <?php endforeach; ?>
                     </select>
+                    <?php
+                    $helpFieldPage = 'hr-team-form';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'assets[][holder_contact_id]';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
                   </td>
                   <td>
                     <select name="assets[<?= (int) $ai ?>][location_kind]"<?= $readOnly ? ' disabled' : '' ?>>
@@ -244,6 +335,13 @@ if ($custodyReady) {
                         <option value="<?= View::escape($locKind) ?>"<?= $locationKind === $locKind ? ' selected' : '' ?>><?= HrUiText::e($locLabel) ?></option>
                       <?php endforeach; ?>
                     </select>
+                    <?php
+                    $helpFieldPage = 'hr-team-form';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'assets[][location_kind]';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
                   </td>
                   <td>
                     <select name="assets[<?= (int) $ai ?>][stock_place_id]"<?= $readOnly ? ' disabled' : '' ?>>
@@ -252,6 +350,13 @@ if ($custodyReady) {
                         <option value="<?= (int) ($placeOption['id'] ?? 0) ?>"<?= (int) ($asset['stock_place_id'] ?? 0) === (int) ($placeOption['id'] ?? 0) ? ' selected' : '' ?>><?= View::escape((string) ($placeOption['label'] ?? '')) ?></option>
                       <?php endforeach; ?>
                     </select>
+                    <?php
+                    $helpFieldPage = 'hr-team-form';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'assets[][stock_place_id]';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
                   </td>
                   <td>
                     <select name="assets[<?= (int) $ai ?>][location_vehicle_ref]"<?= $readOnly ? ' disabled' : '' ?>>
@@ -266,9 +371,23 @@ if ($custodyReady) {
                         <option value="id:<?= (int) ($vehicleOption['id'] ?? 0) ?>"<?= $locationVehicleRef === 'id:' . (int) ($vehicleOption['id'] ?? 0) ? ' selected' : '' ?>><?= View::escape((string) ($vehicleOption['label'] ?? '')) ?></option>
                       <?php endforeach; ?>
                     </select>
+                    <?php
+                    $helpFieldPage = 'hr-team-form';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'assets[][location_vehicle_ref]';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
                   </td>
                 <?php endif; ?>
-                <td><input type="text" name="assets[<?= (int) $ai ?>][notes]" value="<?= View::escape((string) ($asset['notes'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>></td>
+                <td><input type="text" name="assets[<?= (int) $ai ?>][notes]" value="<?= View::escape((string) ($asset['notes'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>>
+                <?php
+                $helpFieldPage = 'hr-team-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'assets[][notes]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?></td>
                 <?php if (!$readOnly) : ?>
                   <td><button type="button" class="dg-button dg-button--small dg-button--danger" data-remove-row><?= HrUiText::e('Entfernen') ?></button></td>
                 <?php endif; ?>

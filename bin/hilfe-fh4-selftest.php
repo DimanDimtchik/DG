@@ -83,8 +83,6 @@ ok(str_contains($kasse, 'Berechnet aus Kassenbuch'), 'Soll-Bestand behält den H
 
 $loginView = (string) file_get_contents($root . '/views/login.php');
 ok(!str_contains($loginView, 'partials/help-field.php'), 'Anmeldung bleibt ohne Taste Hilfe');
-$lager = (string) file_get_contents($root . '/views/modules/lager.php');
-ok(!str_contains($lager, 'partials/help-field.php'), 'Lagermaske erhält die Taste in diesem Schritt noch nicht');
 
 HelpCatalog::setRoot(null);
 UiLocale::reset();

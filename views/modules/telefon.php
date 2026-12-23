@@ -44,6 +44,13 @@ $ctiOn = CtiSettings::isEnabled();
               <span><?= CommunicationUiText::e('Nummer wählen') ?></span>
               <input type="tel" name="dial" id="dg-telefon-number" value="<?= View::escape($telefonDial) ?>" placeholder="+49 …" autocomplete="tel">
             </label>
+            <?php
+            $helpFieldPage = 'telefon';
+            $helpFieldTab = '';
+            $helpFieldName = 'dial';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           </div>
           <div class="dg-form-actions">
             <button type="button" class="dg-button dg-button--primary" id="dg-telefon-call-btn"<?= $ctiOn ? '' : ' disabled' ?>><?= CommunicationUiText::e('Anrufen') ?></button>
@@ -130,6 +137,13 @@ $ctiOn = CtiSettings::isEnabled();
               <label class="dg-field dg-field--checkbox">
                 <span><input type="checkbox" name="enabled" value="1"<?= !empty($ctiConfig['enabled']) ? ' checked' : '' ?>> <?= CommunicationUiText::e('CTI aktiv') ?></span>
               </label>
+              <?php
+              $helpFieldPage = 'telefon';
+              $helpFieldTab = '';
+              $helpFieldName = 'enabled';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
               <label class="dg-field">
                 <span><?= CommunicationUiText::e('Anbieter') ?></span>
                 <select name="provider">
@@ -137,6 +151,13 @@ $ctiOn = CtiSettings::isEnabled();
                   <option value="none"<?= ($ctiConfig['provider'] ?? '') === 'none' ? ' selected' : '' ?>><?= CommunicationUiText::e('Kein / aus') ?></option>
                 </select>
               </label>
+              <?php
+              $helpFieldPage = 'telefon';
+              $helpFieldTab = '';
+              $helpFieldName = 'provider';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
               <label class="dg-field">
                 <span><?= CommunicationUiText::e('Wahl-Schema (Softphone)') ?></span>
                 <select name="dial_scheme">
@@ -144,14 +165,49 @@ $ctiOn = CtiSettings::isEnabled();
                   <option value="tel"<?= ($ctiConfig['dial_scheme'] ?? '') === 'tel' ? ' selected' : '' ?>><?= CommunicationUiText::e('tel:') ?></option>
                 </select>
               </label>
+              <?php
+              $helpFieldPage = 'telefon';
+              $helpFieldTab = '';
+              $helpFieldName = 'dial_scheme';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
               <label class="dg-field">
                 <span><?= CommunicationUiText::e('Fritz-Host (für Bridge)') ?></span>
                 <input type="text" name="fritz_host" value="<?= View::escape((string) ($ctiConfig['fritz_host'] ?? 'fritz.box')) ?>">
               </label>
+              <?php
+              $helpFieldPage = 'telefon';
+              $helpFieldTab = '';
+              $helpFieldName = 'fritz_host';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
               <label class="dg-field dg-field--checkbox dg-field--wide">
                 <span><?= CommunicationUiText::e('Bridge-Token') ?></span>
                 <input type="text" name="bridge_token" value="<?= View::escape((string) ($ctiConfig['bridge_token'] ?? '')) ?>" readonly>
-                <span class="dg-field-hint"><label><input type="checkbox" name="bridge_token_rotate" value="1"> <?= CommunicationUiText::e('neues Token erzeugen') ?></label></span>
+                <span class="dg-field-hint"><label><input type="checkbox" name="bridge_token_rotate" value="1"> <?= CommunicationUiText::e('neues Token erzeugen') ?></label>
+                <?php
+                $helpFieldPage = 'telefon';
+                $helpFieldTab = '';
+                $helpFieldName = 'bridge_token';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+                <?php
+                $helpFieldPage = 'telefon';
+                $helpFieldTab = '';
+                $helpFieldName = 'bridge_token_rotate';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+                <?php
+                $helpFieldPage = 'telefon';
+                $helpFieldTab = '';
+                $helpFieldName = 'bridge_token';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?></span>
               </label>
             </div>
             <div class="dg-form-actions">

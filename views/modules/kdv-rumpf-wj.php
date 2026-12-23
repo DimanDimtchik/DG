@@ -34,6 +34,13 @@ $opts = $kdvOrgOptions ?? [];
         <?php endforeach; ?>
       </select>
     </label>
+    <?php
+    $helpFieldPage = 'kdv-rumpf-wj';
+    $helpFieldTab = '';
+    $helpFieldName = 'org_id';
+    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+    require DG_ROOT . '/views/partials/help-field.php';
+    ?>
   </form>
 
   <?php if ($orgId < 1) : ?>
@@ -55,6 +62,13 @@ $opts = $kdvOrgOptions ?? [];
             <input type="checkbox" name="share_contacts" value="1"<?= !empty($org['share_contacts']) ? ' checked' : '' ?>>
             <span><?= KdvUiText::e('Shared Contacts für diese Org markieren') ?></span>
           </label>
+          <?php
+          $helpFieldPage = 'kdv-rumpf-wj';
+          $helpFieldTab = '';
+          $helpFieldName = 'share_contacts';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <button type="submit" class="dg-button" name="mf_share_contacts_save" value="1"><?= KdvUiText::e('Speichern') ?></button>
         </form>
       <?php endif; ?>

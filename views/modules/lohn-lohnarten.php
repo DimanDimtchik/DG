@@ -50,11 +50,25 @@ $isSystem = $edit !== null && (int) ($edit['is_system'] ?? 0) === 1;
               <small class="dg-field-hint"><?= HrUiText::e('System-Code nicht änderbar.') ?></small>
             <?php endif; ?>
           </label>
+          <?php
+          $helpFieldPage = 'lohn-lohnarten';
+          $helpFieldTab = '';
+          $helpFieldName = 'code';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= HrUiText::e('Bezeichnung') ?></span>
             <input type="text" name="label" maxlength="120" required
                    value="<?= View::escape((string) ($edit['label'] ?? '')) ?>">
           </label>
+          <?php
+          $helpFieldPage = 'lohn-lohnarten';
+          $helpFieldTab = '';
+          $helpFieldName = 'label';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= HrUiText::e('Kategorie') ?></span>
             <select name="category">
@@ -63,6 +77,13 @@ $isSystem = $edit !== null && (int) ($edit['is_system'] ?? 0) === 1;
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'lohn-lohnarten';
+          $helpFieldTab = '';
+          $helpFieldName = 'category';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= HrUiText::e('Einheit') ?></span>
             <select name="unit">
@@ -71,6 +92,13 @@ $isSystem = $edit !== null && (int) ($edit['is_system'] ?? 0) === 1;
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'lohn-lohnarten';
+          $helpFieldTab = '';
+          $helpFieldName = 'unit';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= HrUiText::e('Richtung') ?></span>
             <select name="direction">
@@ -78,26 +106,110 @@ $isSystem = $edit !== null && (int) ($edit['is_system'] ?? 0) === 1;
               <option value="deduction"<?= (($edit['direction'] ?? '') === 'deduction') ? ' selected' : '' ?>><?= HrUiText::e('Abzug') ?></option>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'lohn-lohnarten';
+          $helpFieldTab = '';
+          $helpFieldName = 'direction';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= HrUiText::e('Sortierung') ?></span>
             <input type="number" name="sort_order" value="<?= (int) ($edit['sort_order'] ?? 100) ?>">
           </label>
+          <?php
+          $helpFieldPage = 'lohn-lohnarten';
+          $helpFieldTab = '';
+          $helpFieldName = 'sort_order';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <label class="dg-field dg-field--checkbox"><span><input type="checkbox" name="taxable" value="1"<?= ($edit === null || !empty($edit['taxable'])) ? ' checked' : '' ?>> <?= HrUiText::e('Steuerpflichtig (LSt)') ?></span></label>
+        <?php
+        $helpFieldPage = 'lohn-lohnarten';
+        $helpFieldTab = '';
+        $helpFieldName = 'taxable';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--checkbox"><span><input type="checkbox" name="subject_to_sv" value="1"<?= ($edit === null || !empty($edit['subject_to_sv'])) ? ' checked' : '' ?>> <?= HrUiText::e('SV-pflichtig') ?></span></label>
+        <?php
+        $helpFieldPage = 'lohn-lohnarten';
+        $helpFieldTab = '';
+        $helpFieldName = 'subject_to_sv';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--checkbox"><span><input type="checkbox" name="flat_tax_possible" value="1"<?= !empty($edit['flat_tax_possible']) ? ' checked' : '' ?>> <?= HrUiText::e('Pauschalversteuerung möglich') ?></span></label>
+        <?php
+        $helpFieldPage = 'lohn-lohnarten';
+        $helpFieldTab = '';
+        $helpFieldName = 'flat_tax_possible';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--checkbox"><span><input type="checkbox" name="increases_net" value="1"<?= ($edit === null || !isset($edit['increases_net']) || !empty($edit['increases_net'])) ? ' checked' : '' ?>> <?= HrUiText::e('Erhöht Netto') ?></span></label>
+        <?php
+        $helpFieldPage = 'lohn-lohnarten';
+        $helpFieldTab = '';
+        $helpFieldName = 'increases_net';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--checkbox"><span><input type="checkbox" name="is_active" value="1"<?= ($edit === null || !empty($edit['is_active'])) ? ' checked' : '' ?>> <?= HrUiText::e('Aktiv') ?></span></label>
+        <?php
+        $helpFieldPage = 'lohn-lohnarten';
+        $helpFieldTab = '';
+        $helpFieldName = 'is_active';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <div class="dg-form-grid">
           <label class="dg-field"><span><?= HrUiText::e('SKR03 Aufwand (Hint)') ?></span><input type="text" name="skr03_expense_hint" maxlength="16" value="<?= View::escape((string) ($edit['skr03_expense_hint'] ?? '')) ?>"></label>
+          <?php
+          $helpFieldPage = 'lohn-lohnarten';
+          $helpFieldTab = '';
+          $helpFieldName = 'skr03_expense_hint';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field"><span><?= HrUiText::e('SKR04 Aufwand (Hint)') ?></span><input type="text" name="skr04_expense_hint" maxlength="16" value="<?= View::escape((string) ($edit['skr04_expense_hint'] ?? '')) ?>"></label>
+          <?php
+          $helpFieldPage = 'lohn-lohnarten';
+          $helpFieldTab = '';
+          $helpFieldName = 'skr04_expense_hint';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field"><span><?= HrUiText::e('SKR03 Verbindlichkeit') ?></span><input type="text" name="skr03_liability_hint" maxlength="16" value="<?= View::escape((string) ($edit['skr03_liability_hint'] ?? '')) ?>"></label>
+          <?php
+          $helpFieldPage = 'lohn-lohnarten';
+          $helpFieldTab = '';
+          $helpFieldName = 'skr03_liability_hint';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field"><span><?= HrUiText::e('SKR04 Verbindlichkeit') ?></span><input type="text" name="skr04_liability_hint" maxlength="16" value="<?= View::escape((string) ($edit['skr04_liability_hint'] ?? '')) ?>"></label>
+          <?php
+          $helpFieldPage = 'lohn-lohnarten';
+          $helpFieldTab = '';
+          $helpFieldName = 'skr04_liability_hint';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <label class="dg-field dg-field--wide">
           <span><?= HrUiText::e('Notiz') ?></span>
           <textarea name="notes" rows="2"><?= View::escape((string) ($edit['notes'] ?? '')) ?></textarea>
         </label>
+        <?php
+        $helpFieldPage = 'lohn-lohnarten';
+        $helpFieldTab = '';
+        $helpFieldName = 'notes';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--primary"><?= $editId > 0 ? HrUiText::e('Speichern') : HrUiText::e('Anlegen') ?></button>
           <?php if ($editId > 0) : ?>

@@ -57,6 +57,13 @@ $complete = CashErsClientRepository::isCoreComplete($form);
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-meldung-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'ers_type';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Hersteller') ?></span>
@@ -64,6 +71,13 @@ $complete = CashErsClientRepository::isCoreComplete($form);
                value="<?= View::escape((string) ($form['manufacturer'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-meldung-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'manufacturer';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Modell') ?></span>
@@ -71,6 +85,13 @@ $complete = CashErsClientRepository::isCoreComplete($form);
                value="<?= View::escape((string) ($form['model'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-meldung-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'model';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Seriennummer (Aufzeichnungssystem)') ?></span>
@@ -78,6 +99,13 @@ $complete = CashErsClientRepository::isCoreComplete($form);
                value="<?= View::escape((string) ($form['serial_number'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-meldung-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'serial_number';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Software') ?></span>
@@ -85,6 +113,13 @@ $complete = CashErsClientRepository::isCoreComplete($form);
                value="<?= View::escape((string) ($form['software'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-meldung-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'software';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Software-Version') ?></span>
@@ -92,6 +127,13 @@ $complete = CashErsClientRepository::isCoreComplete($form);
                value="<?= View::escape((string) ($form['software_version'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-meldung-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'software_version';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Anschaffung') ?></span>
@@ -119,6 +161,13 @@ $complete = CashErsClientRepository::isCoreComplete($form);
                value="<?= View::escape((string) ($form['decommissioning_reason'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-meldung-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'decommissioning_reason';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Bemerkung (Meldung)') ?></span>
@@ -126,6 +175,13 @@ $complete = CashErsClientRepository::isCoreComplete($form);
                value="<?= View::escape((string) ($form['remarks'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-meldung-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'remarks';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Interne Notiz') ?></span>
@@ -133,6 +189,13 @@ $complete = CashErsClientRepository::isCoreComplete($form);
                value="<?= View::escape((string) ($form['notes'] ?? '')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-meldung-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'notes';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
     </div>
 
     <div class="dg-form-actions">

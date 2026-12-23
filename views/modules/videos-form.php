@@ -157,10 +157,24 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
             <span><?= CommunicationUiText::e('Titel *') ?></span>
             <input type="text" name="title" required maxlength="100" value="<?= View::escape((string) ($_POST['title'] ?? $defaultTitle)) ?>">
           </label>
+          <?php
+          $helpFieldPage = 'videos-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'title';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field dg-field--wide">
             <span><?= CommunicationUiText::e('Beschreibung') ?></span>
             <textarea name="description" rows="5"><?= View::escape((string) ($_POST['description'] ?? '')) ?></textarea>
           </label>
+          <?php
+          $helpFieldPage = 'videos-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'description';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= CommunicationUiText::e('Sichtbarkeit') ?></span>
             <select name="privacy">
@@ -169,15 +183,36 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'videos-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'privacy';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= CommunicationUiText::e('Geplant (optional, nur privat)') ?></span>
             <input type="datetime-local" name="publishAt" value="<?= View::escape((string) ($_POST['publishAt'] ?? '')) ?>">
             <span class="dg-field-hint"><?= CommunicationUiText::e('YouTube: nur vor Erstveröffentlichung, Video bleibt bis dahin privat.') ?></span>
           </label>
+          <?php
+          $helpFieldPage = 'videos-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'publishAt';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field dg-field--wide">
             <span><?= CommunicationUiText::e('Tags (Komma-getrennt, optional)') ?></span>
             <input type="text" name="tags" value="<?= View::escape((string) ($_POST['tags'] ?? '')) ?>">
           </label>
+          <?php
+          $helpFieldPage = 'videos-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'tags';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Auf YouTube veröffentlichen') ?></button>
@@ -199,10 +234,24 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
             <span><?= CommunicationUiText::e('Titel') ?></span>
             <input type="text" name="title" maxlength="100" value="<?= View::escape((string) ($latestYoutubePost['title'] ?? PublishJobRepository::payload($publishedYoutubeJob)['title'] ?? '')) ?>">
           </label>
+          <?php
+          $helpFieldPage = 'videos-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'title';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field dg-field--wide">
             <span><?= CommunicationUiText::e('Beschreibung') ?></span>
             <textarea name="description" rows="4"><?= View::escape((string) ($latestYoutubePost['description'] ?? PublishJobRepository::payload($publishedYoutubeJob)['description'] ?? '')) ?></textarea>
           </label>
+          <?php
+          $helpFieldPage = 'videos-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'description';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= CommunicationUiText::e('Sichtbarkeit') ?></span>
             <?php $curPrivacy = (string) ($latestYoutubePost['privacy'] ?? PublishJobRepository::payload($publishedYoutubeJob)['privacy'] ?? 'private'); ?>
@@ -212,6 +261,13 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'videos-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'privacy';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Auf YouTube speichern') ?></button>
@@ -245,15 +301,36 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
             <span><?= CommunicationUiText::e('Videotitel *') ?></span>
             <input type="text" name="li_title" required maxlength="200" value="<?= View::escape((string) ($_POST['li_title'] ?? $defaultTitle)) ?>">
           </label>
+          <?php
+          $helpFieldPage = 'videos-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'li_title';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field dg-field--wide">
             <span><?= CommunicationUiText::e('Beitragstext') ?></span>
             <textarea name="li_commentary" rows="5"><?= View::escape((string) ($_POST['li_commentary'] ?? '')) ?></textarea>
           </label>
+          <?php
+          $helpFieldPage = 'videos-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'li_commentary';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= CommunicationUiText::e('Geplant (optional)') ?></span>
             <input type="datetime-local" name="scheduled_at" value="<?= View::escape((string) ($_POST['scheduled_at'] ?? '')) ?>">
             <span class="dg-field-hint"><?= CommunicationUiText::e('CRM startet Upload/Post zum Termin.') ?></span>
           </label>
+          <?php
+          $helpFieldPage = 'videos-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'scheduled_at';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Auf LinkedIn veröffentlichen') ?></button>
@@ -282,22 +359,50 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
             <span><?= CommunicationUiText::e('Interner Titel') ?></span>
             <input type="text" name="ig_title" maxlength="200" value="<?= View::escape((string) ($_POST['ig_title'] ?? $defaultTitle)) ?>">
           </label>
+          <?php
+          $helpFieldPage = 'videos-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'ig_title';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field dg-field--wide">
             <span><?= CommunicationUiText::e('Caption') ?></span>
             <textarea name="ig_caption" rows="5" maxlength="2200"><?= View::escape((string) ($_POST['ig_caption'] ?? '')) ?></textarea>
             <span class="dg-field-hint"><?= CommunicationUiText::e('Max. ca. 2200 Zeichen. Nach dem Posten nicht mehr editierbar.') ?></span>
           </label>
+          <?php
+          $helpFieldPage = 'videos-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'ig_caption';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field dg-field--checkbox">
             <span class="dg-checkbox">
               <input type="checkbox" name="ig_share_to_feed" value="1"<?= !isset($_POST['ig_share_to_feed']) || !empty($_POST['ig_share_to_feed']) ? ' checked' : '' ?>>
               <span><?= CommunicationUiText::e('Auch im Feed zeigen') ?></span>
             </span>
           </label>
+          <?php
+          $helpFieldPage = 'videos-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'ig_share_to_feed';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= CommunicationUiText::e('Geplant (optional)') ?></span>
             <input type="datetime-local" name="ig_scheduled_at" value="<?= View::escape((string) ($_POST['ig_scheduled_at'] ?? '')) ?>">
             <span class="dg-field-hint"><?= CommunicationUiText::e('CRM startet Container/Publish zum Termin.') ?></span>
           </label>
+          <?php
+          $helpFieldPage = 'videos-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'ig_scheduled_at';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Als Reel veröffentlichen') ?></button>
@@ -345,6 +450,13 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
             <textarea name="tt_caption" rows="4" maxlength="2200"><?= View::escape((string) ($_POST['tt_caption'] ?? $defaultTitle)) ?></textarea>
             <span class="dg-field-hint"><?= CommunicationUiText::e('Max. 2200 Zeichen (UTF-16). Bei Inbox oft in der App nachbearbeitet.') ?></span>
           </label>
+          <?php
+          $helpFieldPage = 'videos-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'tt_caption';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <input type="hidden" name="tt_title" value="<?= View::escape((string) ($_POST['tt_title'] ?? $defaultTitle)) ?>">
           <?php if ($ttIsDirect) : ?>
             <label class="dg-field">
@@ -363,48 +475,104 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
               </select>
               <span class="dg-field-hint"><?= CommunicationUiText::e('Nur Stufen, die TikTok für dieses Konto erlaubt.') ?></span>
             </label>
+            <?php
+            $helpFieldPage = 'videos-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'tt_privacy_level';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field dg-field--checkbox">
               <span class="dg-checkbox">
                 <input type="checkbox" name="tt_brand_content" value="1"<?= !empty($_POST['tt_brand_content']) ? ' checked' : '' ?>>
                 <span><?= CommunicationUiText::e('Bezahlte Partnerschaft (Drittanbieter)') ?></span>
               </span>
             </label>
+            <?php
+            $helpFieldPage = 'videos-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'tt_brand_content';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field dg-field--checkbox">
               <span class="dg-checkbox">
                 <input type="checkbox" name="tt_brand_organic" value="1"<?= !empty($_POST['tt_brand_organic']) ? ' checked' : '' ?>>
                 <span><?= CommunicationUiText::e('Eigenes Business bewerben') ?></span>
               </span>
             </label>
+            <?php
+            $helpFieldPage = 'videos-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'tt_brand_organic';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field dg-field--checkbox">
               <span class="dg-checkbox">
                 <input type="checkbox" name="tt_is_aigc" value="1"<?= !empty($_POST['tt_is_aigc']) ? ' checked' : '' ?>>
                 <span><?= CommunicationUiText::e('KI-generierter Inhalt') ?></span>
               </span>
             </label>
+            <?php
+            $helpFieldPage = 'videos-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'tt_is_aigc';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field dg-field--checkbox">
               <span class="dg-checkbox">
                 <input type="checkbox" name="tt_disable_comment" value="1"<?= !empty($_POST['tt_disable_comment']) ? ' checked' : '' ?>>
                 <span><?= CommunicationUiText::e('Kommentare aus') ?></span>
               </span>
             </label>
+            <?php
+            $helpFieldPage = 'videos-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'tt_disable_comment';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field dg-field--checkbox">
               <span class="dg-checkbox">
                 <input type="checkbox" name="tt_disable_duet" value="1"<?= !empty($_POST['tt_disable_duet']) ? ' checked' : '' ?>>
                 <span><?= CommunicationUiText::e('Duet aus') ?></span>
               </span>
             </label>
+            <?php
+            $helpFieldPage = 'videos-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'tt_disable_duet';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field dg-field--checkbox">
               <span class="dg-checkbox">
                 <input type="checkbox" name="tt_disable_stitch" value="1"<?= !empty($_POST['tt_disable_stitch']) ? ' checked' : '' ?>>
                 <span><?= CommunicationUiText::e('Stitch aus') ?></span>
               </span>
             </label>
+            <?php
+            $helpFieldPage = 'videos-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'tt_disable_stitch';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           <?php endif; ?>
           <label class="dg-field">
             <span><?= CommunicationUiText::e('Geplant (optional)') ?></span>
             <input type="datetime-local" name="tt_scheduled_at" value="<?= View::escape((string) ($_POST['tt_scheduled_at'] ?? '')) ?>">
             <span class="dg-field-hint"><?= CommunicationUiText::e('CRM startet Upload zum Termin (TikTok plant nicht).') ?></span>
           </label>
+          <?php
+          $helpFieldPage = 'videos-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'tt_scheduled_at';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--primary">
@@ -545,6 +713,13 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
               <span><?= CommunicationUiText::e('Antwort als Instagram-Konto') ?></span>
               <textarea name="comment_text" rows="3" required></textarea>
             </label>
+            <?php
+            $helpFieldPage = 'videos-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'comment_text';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           </div>
           <div class="dg-form-actions">
             <button type="submit" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Kommentar senden') ?></button>
@@ -616,6 +791,13 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
             <span><?= CommunicationUiText::e('Beitragstext') ?></span>
             <textarea name="commentary" rows="4"><?= View::escape((string) ($latestLinkedinPost['description'] ?? PublishJobRepository::payload($publishedLinkedinJob)['commentary'] ?? '')) ?></textarea>
           </label>
+          <?php
+          $helpFieldPage = 'videos-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'commentary';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Auf LinkedIn speichern') ?></button>
@@ -675,6 +857,13 @@ $defaultTitle = pathinfo((string) ($asset['original_name'] ?? 'Video'), PATHINFO
               <span><?= CommunicationUiText::e('Antwort als Unternehmensseite') ?></span>
               <textarea name="comment_text" rows="3" required></textarea>
             </label>
+            <?php
+            $helpFieldPage = 'videos-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'comment_text';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           </div>
           <div class="dg-form-actions">
             <button type="submit" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Kommentar senden') ?></button>

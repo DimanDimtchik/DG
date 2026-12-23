@@ -79,10 +79,24 @@ $steps = [
           <span><?= WarehouseUiText::e('Name der Maschine') ?></span>
           <input name="name" required maxlength="191" value="<?= View::escape((string) ($form['name'] ?? '')) ?>" placeholder="<?= WarehouseUiText::e('z. B. Rührwerk in der Backstube') ?>" <?= $readOnly ? 'readonly' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'rezeptur-maschine-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'name';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= WarehouseUiText::e('Notiz (optional)') ?></span>
           <textarea name="notes" rows="2" maxlength="1000" <?= $readOnly ? 'readonly' : '' ?>><?= View::escape((string) ($form['notes'] ?? '')) ?></textarea>
         </label>
+        <?php
+        $helpFieldPage = 'rezeptur-maschine-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'notes';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
 
       <div class="dg-wc-wizard-panel" data-wizard-step="2" <?= $readOnly ? '' : 'hidden' ?>>
@@ -92,10 +106,24 @@ $steps = [
           <span><?= WarehouseUiText::e('Kaufpreis (€)') ?></span>
           <input name="purchase_price" inputmode="decimal" value="<?= View::escape((string) ($form['purchase_price'] ?? '0')) ?>" data-wc-input <?= $readOnly ? 'readonly' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'rezeptur-maschine-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'purchase_price';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= WarehouseUiText::e('Geplante Laufzeit insgesamt (Stunden)') ?></span>
           <input name="life_hours" id="dg-wc-life-hours" inputmode="decimal" value="<?= View::escape((string) ($form['life_hours'] ?? '10000')) ?>" data-wc-input <?= $readOnly ? 'readonly' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'rezeptur-maschine-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'life_hours';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <?php if (!$readOnly) : ?>
           <div class="dg-card dg-mt-2 dg-mb-3" style="padding:12px;background:color-mix(in srgb, var(--dg-primary, #336) 6%, #fff);">
             <p class="dg-field-hint dg-mt-0 dg-mb-2"><?= WarehouseUiText::e('Hilfe: lieber in Jahren denken?') ?></p>
@@ -103,10 +131,24 @@ $steps = [
               <span><?= WarehouseUiText::e('Nutzungsdauer in Jahren') ?></span>
               <input type="number" min="0.5" step="0.5" id="dg-wc-life-years" value="5" inputmode="decimal">
             </label>
+            <?php
+            $helpFieldPage = 'rezeptur-maschine-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'dg-wc-life-years';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field">
               <span><?= WarehouseUiText::e('Stunden pro Jahr (Betrieb)') ?></span>
               <input type="number" min="1" step="1" id="dg-wc-hours-per-year" value="2000" inputmode="decimal">
             </label>
+            <?php
+            $helpFieldPage = 'rezeptur-maschine-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'dg-wc-hours-per-year';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <button type="button" class="dg-button" id="dg-wc-apply-years"><?= WarehouseUiText::e('Stunden aus Jahren übernehmen') ?></button>
             <p class="dg-field-hint dg-mt-2"><?= WarehouseUiText::e('Beispiel: 5 Jahre × 2.000 h = 10.000 Stunden.') ?></p>
           </div>
@@ -120,6 +162,13 @@ $steps = [
           <span><?= WarehouseUiText::e('Leistung in Watt') ?></span>
           <input type="number" min="0" step="1" id="dg-wc-watt" value="<?= View::escape($wattDisplay) ?>" inputmode="decimal" <?= $readOnly ? 'readonly' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'rezeptur-maschine-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'dg-wc-watt';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <input type="hidden" name="kw" id="dg-wc-kw" value="<?= View::escape((string) ($form['kw'] ?? '0')) ?>" data-wc-input>
         <p class="dg-field-hint" id="dg-wc-kw-hint">= <?= View::escape((string) ($form['kw'] ?? '0')) ?> <?= WarehouseUiText::e('kW') ?></p>
       </div>
@@ -131,15 +180,36 @@ $steps = [
           <span><?= WarehouseUiText::e('Stellfläche (Quadratmeter)') ?></span>
           <input name="space_m2" inputmode="decimal" value="<?= View::escape((string) ($form['space_m2'] ?? '0')) ?>" data-wc-input <?= $readOnly ? 'readonly' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'rezeptur-maschine-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'space_m2';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= WarehouseUiText::e('Wie viele Personen bedienen die Maschine?') ?></span>
           <input name="operators" inputmode="decimal" value="<?= View::escape((string) ($form['operators'] ?? '1')) ?>" data-wc-input <?= $readOnly ? 'readonly' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'rezeptur-maschine-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'operators';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--checkbox dg-field--inline">
           <span>
             <input type="checkbox" name="is_active" value="1"<?= !empty($form['is_active']) ? ' checked' : '' ?> <?= $readOnly ? 'disabled' : '' ?>> <?= WarehouseUiText::e('In der Auswahl aktiv (für Rezepte nutzbar)') ?>
           </span>
         </label>
+        <?php
+        $helpFieldPage = 'rezeptur-maschine-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'is_active';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
 
       <div class="dg-wc-wizard-panel" data-wizard-step="5" <?= $readOnly ? '' : 'hidden' ?>>
@@ -201,6 +271,13 @@ $steps = [
           <span><?= WarehouseUiText::e('Fehlercode suchen') ?></span>
           <input type="text" name="knowledge_error" value="<?= View::escape($knowledgeErrorFilter) ?>" placeholder="<?= WarehouseUiText::e('z. B. ERR_HYDRAULIK_404') ?>">
         </label>
+        <?php
+        $helpFieldPage = 'rezeptur-maschine-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'knowledge_error';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--small"><?= WarehouseUiText::e('Suchen') ?></button>
           <?php if ($knowledgeErrorFilter !== '') : ?>
@@ -272,6 +349,13 @@ $steps = [
             <span><?= WarehouseUiText::e('Titel') ?></span>
             <input type="text" name="title" required maxlength="191" placeholder="<?= WarehouseUiText::e('z. B. Hydraulik-Druckabfall') ?>">
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-maschine-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'title';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('Art') ?></span>
             <select name="content_type" id="dg-knowledge-content-type" required>
@@ -280,23 +364,58 @@ $steps = [
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-maschine-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'content_type';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field dg-field--wide" data-knowledge-field="path">
             <span><?= WarehouseUiText::e('PDF-Pfad oder URL') ?></span>
             <input type="text" name="storage_path" maxlength="500" placeholder="<?= WarehouseUiText::e('storage/… oder https://…') ?>">
             <span class="dg-field-hint"><?= WarehouseUiText::e('Handbuch: Pfad muss mit') ?> <code><?= WarehouseUiText::e('storage/') ?></code> <?= WarehouseUiText::e('beginnen.') ?></span>
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-maschine-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'storage_path';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field" data-knowledge-field="academy">
             <span><?= WarehouseUiText::e('Akademie-Modul-ID') ?></span>
             <input type="number" name="academy_module_id" min="1" step="1" placeholder="<?= WarehouseUiText::e('ID') ?>">
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-maschine-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'academy_module_id';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('Videolänge (Sekunden, optional)') ?></span>
             <input type="number" name="video_duration_seconds" min="0" step="1" placeholder="<?= WarehouseUiText::e('z. B. 180') ?>">
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-maschine-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'video_duration_seconds';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field dg-field--wide">
             <span><?= WarehouseUiText::e('Fehlercodes (Komma getrennt)') ?></span>
             <input type="text" name="error_codes" placeholder="<?= WarehouseUiText::e('ERR_HYDRAULIK_404, E42') ?>">
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-maschine-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'error_codes';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <div class="dg-form-actions">
             <button type="submit" class="dg-button dg-button--primary" name="machine_knowledge_save" value="1"><?= WarehouseUiText::e('Wissen speichern') ?></button>
           </div>

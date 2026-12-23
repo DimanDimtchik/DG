@@ -64,6 +64,13 @@ $backHref = '/app?page=registerkasse-kassen' . ($backLocation > 0 ? '&location_i
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-kasse-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'location_id';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Kassen-ID *') ?></span>
@@ -77,6 +84,13 @@ $backHref = '/app?page=registerkasse-kassen' . ($backLocation > 0 ? '&location_i
           <small class="dg-field-hint"><?= CashRegisterUiText::e('Eindeutig in der Instanz; später auch TSE-Client-Serial.') ?></small>
         <?php endif; ?>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-kasse-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'code';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Name *') ?></span>
@@ -85,6 +99,13 @@ $backHref = '/app?page=registerkasse-kassen' . ($backLocation > 0 ? '&location_i
                <?= $disabled ? ' disabled' : '' ?>
                placeholder="<?= CashRegisterUiText::e('Ladenkasse 1') ?>">
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-kasse-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'name';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Typ') ?></span>
@@ -97,6 +118,13 @@ $backHref = '/app?page=registerkasse-kassen' . ($backLocation > 0 ? '&location_i
         </select>
         <small class="dg-field-hint"><?= CashRegisterUiText::e('Mobile Kasse = eigener Nummernkreis und eigene TSE-Zuordnung, nicht an einen Ladentisch gebunden.') ?></small>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-kasse-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'register_type';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Nächste Bonnummer *') ?></span>
@@ -104,6 +132,13 @@ $backHref = '/app?page=registerkasse-kassen' . ($backLocation > 0 ? '&location_i
                value="<?= View::escape((string) ($form['next_receipt_number'] ?? '1')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-kasse-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'next_receipt_number';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Bonnummer-Präfix') ?></span>
@@ -112,11 +147,25 @@ $backHref = '/app?page=registerkasse-kassen' . ($backLocation > 0 ? '&location_i
                <?= $disabled ? ' disabled' : '' ?>
                placeholder="optional">
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-kasse-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'receipt_number_prefix';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field dg-field--full">
         <span><?= CashRegisterUiText::e('Notiz') ?></span>
         <textarea name="notes" rows="3" maxlength="500" <?= $disabled ? ' disabled' : '' ?>><?= View::escape((string) ($form['notes'] ?? '')) ?></textarea>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-kasse-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'notes';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field dg-field--checkbox">
         <input type="checkbox" name="is_active" value="1"
@@ -124,6 +173,13 @@ $backHref = '/app?page=registerkasse-kassen' . ($backLocation > 0 ? '&location_i
                <?= $disabled ? ' disabled' : '' ?>>
         <span><?= CashRegisterUiText::e('Aktiv') ?></span>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-kasse-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'is_active';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
     </div>
 
     <?php if ($canEdit && $dbConnected && $locations !== []) : ?>

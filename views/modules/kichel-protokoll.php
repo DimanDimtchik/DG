@@ -190,18 +190,46 @@ $buildProtokollUrl = static function (array $extra = []) use ($kichelQualityFilt
           <div class="dg-field">
             <label for="kichel-title"><?= KichelUiText::e('Titel') ?></label>
             <input id="kichel-title" type="text" name="title" maxlength="120" value="<?= View::escape($draft['title']) ?>">
+            <?php
+            $helpFieldPage = 'kichel-protokoll';
+            $helpFieldTab = '';
+            $helpFieldName = 'title';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           </div>
           <div class="dg-field">
             <label for="kichel-keywords"><?= KichelUiText::e('Stichworte (Komma)') ?></label>
             <input id="kichel-keywords" type="text" name="keywords" maxlength="500" value="<?= View::escape($kwText) ?>">
+            <?php
+            $helpFieldPage = 'kichel-protokoll';
+            $helpFieldTab = '';
+            $helpFieldName = 'keywords';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           </div>
           <div class="dg-field">
             <label for="kichel-href"><?= KichelUiText::e('Link im CRM (optional)') ?></label>
             <input id="kichel-href" type="text" name="href" maxlength="500" value="<?= View::escape($draft['href']) ?>" placeholder="/app?page=…">
+            <?php
+            $helpFieldPage = 'kichel-protokoll';
+            $helpFieldTab = '';
+            $helpFieldName = 'href';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           </div>
           <div class="dg-field">
             <label for="kichel-answer"><?= KichelUiText::e('Antworttext') ?></label>
             <textarea id="kichel-answer" name="answer" rows="5" maxlength="65000"><?= View::escape($draft['answer']) ?></textarea>
+            <?php
+            $helpFieldPage = 'kichel-protokoll';
+            $helpFieldTab = '';
+            $helpFieldName = 'answer';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           </div>
         </div>
         <div class="dg-form-actions">

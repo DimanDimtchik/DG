@@ -70,18 +70,46 @@ $plannedPreview = ($calc !== null)
         <span><?= WarehouseUiText::e('Titel') ?></span>
         <input name="title" required maxlength="191" value="<?= View::escape((string) ($form['title'] ?? '')) ?>">
       </label>
+      <?php
+      $helpFieldPage = 'rezeptur-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'title';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= WarehouseUiText::e('Zielmenge') ?></span>
         <input name="target_qty" inputmode="decimal" value="<?= View::escape((string) ($form['target_qty'] ?? '1')) ?>">
       </label>
+      <?php
+      $helpFieldPage = 'rezeptur-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'target_qty';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= WarehouseUiText::e('Zusatzzeit ohne Maschine (Min.)') ?></span>
         <input name="labor_minutes" inputmode="decimal" value="<?= View::escape((string) ($form['labor_minutes'] ?? '0')) ?>">
       </label>
+      <?php
+      $helpFieldPage = 'rezeptur-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'labor_minutes';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= WarehouseUiText::e('Wunsch-Marge (%)') ?></span>
         <input name="margin_pct" inputmode="decimal" value="<?= View::escape((string) ($form['margin_pct'] ?? '0')) ?>">
       </label>
+      <?php
+      $helpFieldPage = 'rezeptur-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'margin_pct';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= WarehouseUiText::e('Status') ?></span>
         <select name="status">
@@ -90,14 +118,35 @@ $plannedPreview = ($calc !== null)
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'rezeptur-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'status';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= WarehouseUiText::e('Version') ?></span>
         <input name="version" type="number" min="1" step="1" value="<?= (int) ($form['version'] ?? 1) ?>">
       </label>
+      <?php
+      $helpFieldPage = 'rezeptur-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'version';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= WarehouseUiText::e('Notizen') ?></span>
         <textarea name="notes" rows="3" maxlength="1000"><?= View::escape((string) ($form['notes'] ?? '')) ?></textarea>
       </label>
+      <?php
+      $helpFieldPage = 'rezeptur-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'notes';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
     </fieldset>
 
     <fieldset class="dg-fieldset" <?= $readOnly ? 'disabled' : '' ?>>
@@ -119,7 +168,14 @@ $plannedPreview = ($calc !== null)
           <tbody>
             <?php foreach ($bom as $i => $line) : ?>
               <tr class="dg-recipe-bom-row">
-                <td><input name="bom[<?= (int) $i ?>][material_label]" value="<?= View::escape((string) ($line['material_label'] ?? '')) ?>" placeholder="<?= WarehouseUiText::e('Grundstoff') ?>"></td>
+                <td><input name="bom[<?= (int) $i ?>][material_label]" value="<?= View::escape((string) ($line['material_label'] ?? '')) ?>" placeholder="<?= WarehouseUiText::e('Grundstoff') ?>">
+                <?php
+                $helpFieldPage = 'rezeptur-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'bom[][material_label]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?></td>
                 <td>
                   <select name="bom[<?= (int) $i ?>][article_id]">
                     <option value="0"><?= WarehouseUiText::e('— keiner —') ?></option>
@@ -127,11 +183,46 @@ $plannedPreview = ($calc !== null)
                       <option value="<?= (int) $art['id'] ?>"<?= ((int) ($line['article_id'] ?? 0) === (int) $art['id']) ? ' selected' : '' ?>><?= View::escape((string) $art['title']) ?></option>
                     <?php endforeach; ?>
                   </select>
+                  <?php
+                  $helpFieldPage = 'rezeptur-form';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'bom[][article_id]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
                 </td>
-                <td><input name="bom[<?= (int) $i ?>][qty]" inputmode="decimal" value="<?= View::escape((string) ($line['qty'] ?? '1')) ?>"></td>
-                <td><input name="bom[<?= (int) $i ?>][scrap_pct]" inputmode="decimal" value="<?= View::escape((string) ($line['scrap_pct'] ?? '0')) ?>"></td>
-                <td><input name="bom[<?= (int) $i ?>][unit]" value="<?= View::escape((string) ($line['unit'] ?? 'Stk')) ?>" maxlength="32"></td>
-                <td><input name="bom[<?= (int) $i ?>][unit_cost]" inputmode="decimal" value="<?= View::escape((string) ($line['unit_cost'] ?? '')) ?>" placeholder="<?= WarehouseUiText::e('auto') ?>"></td>
+                <td><input name="bom[<?= (int) $i ?>][qty]" inputmode="decimal" value="<?= View::escape((string) ($line['qty'] ?? '1')) ?>">
+                <?php
+                $helpFieldPage = 'rezeptur-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'bom[][qty]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?></td>
+                <td><input name="bom[<?= (int) $i ?>][scrap_pct]" inputmode="decimal" value="<?= View::escape((string) ($line['scrap_pct'] ?? '0')) ?>">
+                <?php
+                $helpFieldPage = 'rezeptur-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'bom[][scrap_pct]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?></td>
+                <td><input name="bom[<?= (int) $i ?>][unit]" value="<?= View::escape((string) ($line['unit'] ?? 'Stk')) ?>" maxlength="32">
+                <?php
+                $helpFieldPage = 'rezeptur-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'bom[][unit]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?></td>
+                <td><input name="bom[<?= (int) $i ?>][unit_cost]" inputmode="decimal" value="<?= View::escape((string) ($line['unit_cost'] ?? '')) ?>" placeholder="<?= WarehouseUiText::e('auto') ?>">
+                <?php
+                $helpFieldPage = 'rezeptur-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'bom[][unit_cost]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?></td>
                 <td><?php if (!$readOnly) : ?><button type="button" class="dg-button dg-button--danger" data-bom-remove>×</button><?php endif; ?></td>
               </tr>
             <?php endforeach; ?>
@@ -154,6 +245,13 @@ $plannedPreview = ($calc !== null)
             <span><?= WarehouseUiText::e('Material') ?></span>
             <input name="material_label" maxlength="191" placeholder="<?= WarehouseUiText::e('z. B. Etikett') ?>">
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'material_label';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('Artikel') ?></span>
             <select name="article_id">
@@ -163,6 +261,13 @@ $plannedPreview = ($calc !== null)
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'article_id';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('Rolle') ?></span>
             <select name="role">
@@ -171,18 +276,46 @@ $plannedPreview = ($calc !== null)
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'role';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('Menge je Einheit') ?></span>
             <input name="qty_per_output_unit" inputmode="decimal" value="1">
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'qty_per_output_unit';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('Einheit') ?></span>
             <input name="unit" maxlength="50" value="Stk">
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'unit';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('EK/Einh.') ?></span>
             <input name="cost_per_unit" inputmode="decimal" value="0">
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'cost_per_unit';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <button type="submit" class="dg-button" name="recipe_auxiliary_save" value="1"><?= WarehouseUiText::e('Zusatzmaterial speichern') ?></button>
         </div>
       <?php endif; ?>
@@ -240,7 +373,14 @@ $plannedPreview = ($calc !== null)
           <tbody>
             <?php foreach ($routing as $i => $step) : ?>
               <tr class="dg-recipe-routing-row">
-                <td><input name="routing[<?= (int) $i ?>][label]" value="<?= View::escape((string) ($step['label'] ?? '')) ?>" placeholder="<?= WarehouseUiText::e('z. B. Mischen') ?>"></td>
+                <td><input name="routing[<?= (int) $i ?>][label]" value="<?= View::escape((string) ($step['label'] ?? '')) ?>" placeholder="<?= WarehouseUiText::e('z. B. Mischen') ?>">
+                <?php
+                $helpFieldPage = 'rezeptur-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'routing[][label]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?></td>
                 <td>
                   <select name="routing[<?= (int) $i ?>][work_center_id]">
                     <option value="0"><?= WarehouseUiText::e('— wählen —') ?></option>
@@ -248,9 +388,30 @@ $plannedPreview = ($calc !== null)
                       <option value="<?= (int) $wc['id'] ?>"<?= ((int) ($step['work_center_id'] ?? 0) === (int) $wc['id']) ? ' selected' : '' ?>><?= View::escape((string) $wc['name']) ?></option>
                     <?php endforeach; ?>
                   </select>
+                  <?php
+                  $helpFieldPage = 'rezeptur-form';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'routing[][work_center_id]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
                 </td>
-                <td><input name="routing[<?= (int) $i ?>][setup_min]" inputmode="decimal" value="<?= View::escape((string) ($step['setup_min'] ?? '0')) ?>"></td>
-                <td><input name="routing[<?= (int) $i ?>][run_min]" inputmode="decimal" value="<?= View::escape((string) ($step['run_min'] ?? '0')) ?>"></td>
+                <td><input name="routing[<?= (int) $i ?>][setup_min]" inputmode="decimal" value="<?= View::escape((string) ($step['setup_min'] ?? '0')) ?>">
+                <?php
+                $helpFieldPage = 'rezeptur-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'routing[][setup_min]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?></td>
+                <td><input name="routing[<?= (int) $i ?>][run_min]" inputmode="decimal" value="<?= View::escape((string) ($step['run_min'] ?? '0')) ?>">
+                <?php
+                $helpFieldPage = 'rezeptur-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'routing[][run_min]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?></td>
                 <td><?php if (!$readOnly) : ?><button type="button" class="dg-button dg-button--danger" data-routing-remove>×</button><?php endif; ?></td>
               </tr>
             <?php endforeach; ?>
@@ -366,14 +527,35 @@ $plannedPreview = ($calc !== null)
             <span><?= WarehouseUiText::e('Strompreis:') ?> <strong data-whatif-label="elec"><?= View::escape(number_format($baseElec, 2, ',', '.')) ?></strong> <?= WarehouseUiText::e('€/kWh') ?></span>
             <input type="range" min="0.05" max="1.00" step="0.01" value="<?= View::escape((string) round($baseElec, 2)) ?>" data-whatif="elec">
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-form';
+          $helpFieldTab = '';
+          $helpFieldName = '€/kWh';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('Charge:') ?> <strong data-whatif-label="charge">1,00</strong><?= WarehouseUiText::e('× (Menge & Laufzeit)') ?></span>
             <input type="range" min="0.25" max="4" step="0.05" value="1" data-whatif="charge">
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-form';
+          $helpFieldTab = '';
+          $helpFieldName = '× (Menge & Laufzeit)';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('Rüstzeit:') ?> <strong data-whatif-label="setup">1,00</strong>×</span>
             <input type="range" min="0.25" max="4" step="0.05" value="1" data-whatif="setup">
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'Rüstzeit:';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <div class="dg-toolbar dg-mt-2">
             <button type="button" class="dg-button" data-whatif-reset><?= WarehouseUiText::e('Zurücksetzen') ?></button>
             <button type="button" class="dg-button dg-button--primary" data-whatif-apply><?= WarehouseUiText::e('Übernehmen') ?></button>
@@ -398,22 +580,57 @@ $plannedPreview = ($calc !== null)
             <span><?= WarehouseUiText::e('Ist Menge') ?></span>
             <input name="actual_qty" inputmode="decimal" value="<?= View::escape((string) $plannedPreview['planned_qty']) ?>">
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'actual_qty';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('Ist Rüstzeit (Min.)') ?></span>
             <input name="actual_setup_min" inputmode="decimal" value="<?= View::escape((string) $plannedPreview['planned_setup_min']) ?>">
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'actual_setup_min';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('Ist Laufzeit (Min.)') ?></span>
             <input name="actual_run_min" inputmode="decimal" value="<?= View::escape((string) $plannedPreview['planned_run_min']) ?>">
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'actual_run_min';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('Ist Selbstkosten (€, optional)') ?></span>
             <input name="actual_self_cost" inputmode="decimal" placeholder="<?= WarehouseUiText::e('leer = ohne') ?>">
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'actual_self_cost';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('Notiz') ?></span>
             <textarea name="actual_note" rows="2" maxlength="1000"></textarea>
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'actual_note';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <div class="dg-form-actions">
             <button type="submit" class="dg-button dg-button--primary" name="recipe_run_snapshot" value="1"><?= WarehouseUiText::e('Produktionsdurchlauf protokollieren') ?></button>
           </div>
@@ -533,18 +750,53 @@ $plannedPreview = ($calc !== null)
                       <label class="dg-field"><span><?= WarehouseUiText::e('Ist Menge') ?></span>
                         <input name="actual_qty" inputmode="decimal" value="<?= View::escape((string) ($act['actual_qty'] ?? '')) ?>">
                       </label>
+                      <?php
+                      $helpFieldPage = 'rezeptur-form';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'actual_qty';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                      ?>
                       <label class="dg-field"><span><?= WarehouseUiText::e('Ist Rüst (Min.)') ?></span>
                         <input name="actual_setup_min" inputmode="decimal" value="<?= View::escape((string) ($act['actual_setup_min'] ?? '')) ?>">
                       </label>
+                      <?php
+                      $helpFieldPage = 'rezeptur-form';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'actual_setup_min';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                      ?>
                       <label class="dg-field"><span><?= WarehouseUiText::e('Ist Lauf (Min.)') ?></span>
                         <input name="actual_run_min" inputmode="decimal" value="<?= View::escape((string) ($act['actual_run_min'] ?? '')) ?>">
                       </label>
+                      <?php
+                      $helpFieldPage = 'rezeptur-form';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'actual_run_min';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                      ?>
                       <label class="dg-field"><span><?= WarehouseUiText::e('Ist SK (€)') ?></span>
                         <input name="actual_self_cost" inputmode="decimal" value="<?= View::escape($act['actual_self_cost'] !== null && $act['actual_self_cost'] !== '' ? (string) $act['actual_self_cost'] : '') ?>">
                       </label>
+                      <?php
+                      $helpFieldPage = 'rezeptur-form';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'actual_self_cost';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                      ?>
                       <label class="dg-field"><span><?= WarehouseUiText::e('Notiz') ?></span>
                         <textarea name="note" rows="2" maxlength="1000"><?= View::escape((string) ($act['note'] ?? '')) ?></textarea>
                       </label>
+                      <?php
+                      $helpFieldPage = 'rezeptur-form';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'note';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                      ?>
                       <div class="dg-form-actions">
                         <button type="submit" class="dg-button" name="recipe_actual_update" value="1"><?= WarehouseUiText::e('Ist speichern') ?></button>
                       </div>
@@ -620,12 +872,54 @@ $plannedPreview = ($calc !== null)
     });
     var tr = document.createElement('tr');
     tr.innerHTML =
-      '<td><input name="bom[' + index + '][material_label]" placeholder="Grundstoff"></td>' +
-      '<td><select name="bom[' + index + '][article_id]">' + opts + '</select></td>' +
-      '<td><input name="bom[' + index + '][qty]" value="1" inputmode="decimal"></td>' +
-      '<td><input name="bom[' + index + '][scrap_pct]" value="0" inputmode="decimal"></td>' +
-      '<td><input name="bom[' + index + '][unit]" value="Stk" maxlength="32"></td>' +
-      '<td><input name="bom[' + index + '][unit_cost]" inputmode="decimal" placeholder="auto"></td>' +
+      '<td><input name="bom[' + index + '][material_label]" placeholder="Grundstoff">
+      <?php
+      $helpFieldPage = 'rezeptur-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'bom[][material_label]';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?></td>' +
+      '<td><select name="bom[' + index + '][article_id]">' + opts + '</select>
+      <?php
+      $helpFieldPage = 'rezeptur-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'bom[][article_id]';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?></td>' +
+      '<td><input name="bom[' + index + '][qty]" value="1" inputmode="decimal">
+      <?php
+      $helpFieldPage = 'rezeptur-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'bom[][qty]';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?></td>' +
+      '<td><input name="bom[' + index + '][scrap_pct]" value="0" inputmode="decimal">
+      <?php
+      $helpFieldPage = 'rezeptur-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'bom[][scrap_pct]';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?></td>' +
+      '<td><input name="bom[' + index + '][unit]" value="Stk" maxlength="32">
+      <?php
+      $helpFieldPage = 'rezeptur-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'bom[][unit]';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?></td>' +
+      '<td><input name="bom[' + index + '][unit_cost]" inputmode="decimal" placeholder="auto">
+      <?php
+      $helpFieldPage = 'rezeptur-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'bom[][unit_cost]';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?></td>' +
       '<td><button type="button" class="dg-button dg-button--danger" data-bom-remove>×</button></td>';
     return tr;
   });
@@ -637,10 +931,38 @@ $plannedPreview = ($calc !== null)
     });
     var tr = document.createElement('tr');
     tr.innerHTML =
-      '<td><input name="routing[' + index + '][label]" placeholder="Schritt"></td>' +
-      '<td><select name="routing[' + index + '][work_center_id]">' + opts + '</select></td>' +
-      '<td><input name="routing[' + index + '][setup_min]" value="0" inputmode="decimal"></td>' +
-      '<td><input name="routing[' + index + '][run_min]" value="0" inputmode="decimal"></td>' +
+      '<td><input name="routing[' + index + '][label]" placeholder="Schritt">
+      <?php
+      $helpFieldPage = 'rezeptur-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'routing[][label]';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?></td>' +
+      '<td><select name="routing[' + index + '][work_center_id]">' + opts + '</select>
+      <?php
+      $helpFieldPage = 'rezeptur-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'routing[][work_center_id]';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?></td>' +
+      '<td><input name="routing[' + index + '][setup_min]" value="0" inputmode="decimal">
+      <?php
+      $helpFieldPage = 'rezeptur-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'routing[][setup_min]';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?></td>' +
+      '<td><input name="routing[' + index + '][run_min]" value="0" inputmode="decimal">
+      <?php
+      $helpFieldPage = 'rezeptur-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'routing[][run_min]';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?></td>' +
       '<td><button type="button" class="dg-button dg-button--danger" data-routing-remove>×</button></td>';
     return tr;
   });

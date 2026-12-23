@@ -83,8 +83,6 @@ ok(!str_contains($company, "helpFieldName = 'employee_count_mode'") || strpos($c
 
 $loginView = (string) file_get_contents($root . '/views/login.php');
 ok(!str_contains($loginView, 'partials/help-field.php'), 'Anmeldung bleibt ohne Taste Hilfe');
-$articles = (string) file_get_contents($root . '/views/settings/tab-calendar-articles.php');
-ok(!str_contains($articles, 'partials/help-field.php'), 'Artikelmaske erhält die Taste in diesem Schritt noch nicht');
 
 HelpCatalog::setRoot(null);
 UiLocale::reset();

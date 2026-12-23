@@ -63,6 +63,13 @@ $hm = static function (string $t): string {
           <span><?= HrUiText::e('Woche (beliebiges Datum)') ?></span>
           <input type="date" name="week" value="<?= View::escape($monday) ?>" required>
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung-arbeitsplan';
+        $helpFieldTab = '';
+        $helpFieldName = 'week';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <?php if ($canPick && $options !== []) : ?>
           <label class="dg-field">
             <span><?= HrUiText::e('Mitarbeiter') ?></span>
@@ -74,6 +81,13 @@ $hm = static function (string $t): string {
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'zeiterfassung-arbeitsplan';
+          $helpFieldTab = '';
+          $helpFieldName = 'employee_id';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         <?php endif; ?>
         <div class="dg-field dg-field--actions">
           <button type="submit" class="dg-button"><?= HrUiText::e('Anzeigen') ?></button>
@@ -124,6 +138,13 @@ $hm = static function (string $t): string {
                       step="900"
                     >
                   </label>
+                  <?php
+                  $helpFieldPage = 'zeiterfassung-arbeitsplan';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'days[][][start_time]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
                   <label class="dg-field">
                     <span>Bis <?= ((int) $wi) + 1 ?></span>
                     <input
@@ -133,6 +154,13 @@ $hm = static function (string $t): string {
                       step="900"
                     >
                   </label>
+                  <?php
+                  $helpFieldPage = 'zeiterfassung-arbeitsplan';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'days[][][end_time]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
                 <?php endforeach; ?>
               </div>
             </div>
