@@ -341,14 +341,27 @@ $belegeFocus = (string) ($belegeFocus ?? '');
             ]);
         }
 
+        $hilfeItem = MenuRegistry::hilfeItem($user);
+        $systemItems = [];
+        if (is_array($hilfeItem)) {
+            $systemItems[] = [
+                'slug' => 'hilfe',
+                'label' => (string) $hilfeItem['label'],
+                'icon' => (string) $hilfeItem['icon'],
+                'href' => '/app?page=hilfe',
+                'is_active' => $currentPage === 'hilfe',
+            ];
+        }
         if (!empty($settingsItem)) {
-            $systemItems = [[
+            $systemItems[] = [
                 'slug' => 'einstellungen',
                 'label' => (string) $settingsItem['label'],
                 'icon' => 'settings',
                 'href' => '/app?page=einstellungen',
                 'is_active' => $currentPage === 'einstellungen' && $settingsTab !== 'lohn',
-            ]];
+            ];
+        }
+        if ($systemItems !== []) {
             View::render('partials/sidebar-section', [
                 'sectionId' => 'system',
                 'sectionLabel' => 'System',

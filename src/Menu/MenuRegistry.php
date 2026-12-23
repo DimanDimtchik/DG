@@ -1135,6 +1135,16 @@ final class MenuRegistry
         return ['slug' => 'einstellungen', 'label' => 'Einstellungen', 'icon' => 'settings'];
     }
 
+    /** @return array{slug: string, label: string, icon: string}|null Hilfe-Menüpunkt oder null. */
+    public static function hilfeItem(User $user): ?array
+    {
+        if (!RoleResolver::isStaff($user) || RoleResolver::isCustomer($user)) {
+            return null;
+        }
+
+        return ['slug' => 'hilfe', 'label' => 'Hilfe', 'icon' => 'document'];
+    }
+
     /**
      * Prüft Zugriff auf eine CRM-Seite anhand des Slugs.
      */
@@ -1146,6 +1156,10 @@ final class MenuRegistry
 
         if ($slug === 'dashboard') {
             return DepartmentAccess::canAccessModule($user, 'dashboard');
+        }
+
+        if ($slug === 'hilfe') {
+            return RoleResolver::isStaff($user);
         }
 
         if ($slug === ImportFreigabeHub::PAGE_SLUG || $slug === 'import-freigabe') {
