@@ -165,5 +165,4 @@ Eine Migration darf zuerst nur die Dev-Datenbank ändern. Gleicher Produktcode b
 
 ## Später, eigene Serie
 
-- Vorankündigung nach dem Login, auch für Benutzer, die mehrere Updates verpasst haben.
-- Feldhilfe direkt an der Maske.
+Vorankündigung nach dem Login und Feldhilfe direkt an der Maske stehen in [`VORANKUENDIGUNG-FELDHILFE-REST-PLAN.md`](VORANKUENDIGUNG-FELDHILFE-REST-PLAN.md). **HV0 ✅** Plan. Als Nächstes **VA1**.
