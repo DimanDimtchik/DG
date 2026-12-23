@@ -33,12 +33,22 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
   <section class="dg-form-section">
     <h2 class="dg-subsection-title"><?= SettingsUiText::e('Schalter') ?></h2>
     <div class="dg-form-grid">
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--checkbox dg-field--wide">
         <span class="dg-checkbox">
           <input type="checkbox" name="instagram_publish_enabled" value="1"<?= !empty($form['enabled']) ? ' checked' : '' ?>>
           <span><?= SettingsUiText::e('Instagram-Publish aktivieren') ?></span>
         </span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'instagram-publish';
+        $helpFieldName = 'instagram_publish_enabled';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Login-Pfad') ?></span>
         <select name="instagram_publish_login_path">
@@ -46,53 +56,124 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
           <option value="instagram"<?= ($form['login_path'] ?? '') === 'instagram' ? ' selected' : '' ?>><?= SettingsUiText::e('Instagram Login') ?></option>
         </select>
         <span class="dg-field-hint"><?= SettingsUiText::e('Facebook-Pfad braucht verknüpfte Page; besser für späteres Löschen.') ?></span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'instagram-publish';
+        $helpFieldName = 'instagram_publish_login_path';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Access-Stufe') ?></span>
         <select name="instagram_publish_access_level">
           <option value="standard"<?= ($form['access_level'] ?? '') === 'standard' ? ' selected' : '' ?>><?= SettingsUiText::e('Standard (App-Rollen / eigene Tests)') ?></option>
           <option value="advanced"<?= ($form['access_level'] ?? '') === 'advanced' ? ' selected' : '' ?>><?= SettingsUiText::e('Advanced Access (fremde Tenants)') ?></option>
         </select>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'instagram-publish';
+        $helpFieldName = 'instagram_publish_access_level';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('Notiz zu Verification / Review (intern)') ?></span>
         <textarea name="instagram_publish_app_review_note" rows="3"><?= View::escape((string) ($form['app_review_note'] ?? '')) ?></textarea>
         <span class="dg-field-hint"><?= SettingsUiText::e('z. B. BV-Status, Advanced-Antrag, Screencast — nicht öffentlich.') ?></span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'instagram-publish';
+        $helpFieldName = 'instagram_publish_app_review_note';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
   </section>
 
   <section class="dg-form-section">
     <h2 class="dg-subsection-title"><?= SettingsUiText::e('Konto (optional pinnen)') ?></h2>
     <div class="dg-form-grid">
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Facebook Page-ID') ?></span>
         <input type="text" name="instagram_publish_facebook_page_id" value="<?= View::escape((string) ($form['facebook_page_id'] ?? '')) ?>" maxlength="32" inputmode="numeric" autocomplete="off">
         <span class="dg-field-hint"><?= SettingsUiText::e('Nur Facebook-Login-Pfad. Leer = erste Page mit IG Professional.') ?></span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'instagram-publish';
+        $helpFieldName = 'instagram_publish_facebook_page_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Instagram User-ID') ?></span>
         <input type="text" name="instagram_publish_ig_user_id" value="<?= View::escape((string) ($form['ig_user_id'] ?? '')) ?>" maxlength="32" inputmode="numeric" autocomplete="off">
         <span class="dg-field-hint"><?= SettingsUiText::e('Optional — Connect prüft Übereinstimmung.') ?></span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'instagram-publish';
+        $helpFieldName = 'instagram_publish_ig_user_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
   </section>
 
   <section class="dg-form-section">
     <h2 class="dg-subsection-title"><?= SettingsUiText::e('Meta App') ?></h2>
     <div class="dg-form-grid">
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('App-ID') ?></span>
         <input type="text" name="instagram_publish_app_id" value="<?= View::escape((string) ($form['app_id'] ?? '')) ?>" autocomplete="off">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'instagram-publish';
+        $helpFieldName = 'instagram_publish_app_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span>App-Secret<?= !empty($form['app_secret_set']) ? ' (gesetzt — leer lassen zum Behalten)' : '' ?></span>
         <input type="password" name="instagram_publish_app_secret" value="" autocomplete="new-password">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'instagram-publish';
+        $helpFieldName = 'instagram_publish_app_secret';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('Redirect-URI (in Meta App eintragen)') ?></span>
         <input type="text" readonly value="<?= View::escape((string) ($form['redirect_uri'] ?? '')) ?>">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'instagram-publish';
+        $helpFieldName = 'Redirect-URI (in Meta App eintragen)';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
       <p class="dg-muted dg-field--wide">
         Scopes: <?= View::escape((string) ($form['scopes'] ?? '')) ?>
         · Graph: <?= View::escape((string) ($form['graph_version'] ?? '')) ?>

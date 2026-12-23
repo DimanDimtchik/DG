@@ -35,7 +35,8 @@ $roleOptions = CrmRole::options();
 
   <fieldset class="dg-fieldset dg-form-grid"<?= !$dbConnected ? ' disabled' : '' ?>>
     <legend><?= SettingsUiText::e('Betriebsmodus (CRM-Anmeldung)') ?></legend>
-    <label class="dg-field dg-field--wide">
+    <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
       <span><?= SettingsUiText::e('Anmeldemodus') ?></span>
       <select name="ldap_mode">
         <option value="local"<?= $mode === LdapSettings::MODE_LOCAL ? ' selected' : '' ?>>
@@ -55,18 +56,36 @@ $roleOptions = CrmRole::options();
           das betrifft nur historische Login-Optionen, nicht das Telefonbuch.
         <?php endif; ?>
       </small>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'ldap';
+      $helpFieldName = 'ldap_mode';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
-    <label class="dg-field">
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Neue LDAP-Benutzer anlegen (JIT)') ?></span>
       <select name="ldap_jit_provision">
         <option value="1"<?= !empty($cfg['jit_provision']) ? ' selected' : '' ?>><?= SettingsUiText::e('Ja — bei erstem Login') ?></option>
         <option value="0"<?= empty($cfg['jit_provision']) ? ' selected' : '' ?>><?= SettingsUiText::e('Nein — nur bestehende CRM-Konten') ?></option>
       </select>
       <small class="dg-field-hint"><?= SettingsUiText::e('Nur relevant, wenn Anmelde-LDAP aktiv wäre — Produkt: aus.') ?></small>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'ldap';
+      $helpFieldName = 'ldap_jit_provision';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
-    <label class="dg-field">
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Standard-Rolle (JIT / ohne Gruppen-Mapping)') ?></span>
       <select name="ldap_default_role">
         <?php foreach ($roleOptions as $slug => $label) : ?>
@@ -75,7 +94,15 @@ $roleOptions = CrmRole::options();
           </option>
         <?php endforeach; ?>
       </select>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'ldap';
+      $helpFieldName = 'ldap_default_role';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
   </fieldset>
 
   <section class="dg-panel">

@@ -12,18 +12,36 @@ $fontOptions = AppearanceSettings::fontOptions();
 
   <h3 class="dg-subsection-title"><?= SettingsUiText::e('CRM-Oberfläche') ?></h3>
   <div class="dg-form-grid">
-    <label class="dg-field dg-field--wide">
+    <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
       <span><?= SettingsUiText::e('Schriftart') ?></span>
       <select name="ui_font" data-font-select="ui">
         <?php foreach ($fontOptions as $value => $label) : ?>
           <option value="<?= View::escape($value) ?>"<?= ($appearanceConfig['ui_font'] ?? '') === $value ? ' selected' : '' ?>><?= View::escape($label) ?></option>
         <?php endforeach; ?>
       </select>
-    </label>
-    <label class="dg-field dg-field--wide" data-font-custom="ui"<?= ($appearanceConfig['ui_font'] ?? '') === 'custom' ? '' : ' hidden' ?>>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'schriften';
+      $helpFieldName = 'ui_font';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
+    <div class="dg-form-section dg-field--wide" data-font-custom="ui"<?= ($appearanceConfig['ui_font'] ?? '') === 'custom' ? '' : ' hidden' ?>>
+<label class="dg-field dg-field--wide">
       <span><?= SettingsUiText::e('Eigene Schrift (CSS font-family)') ?></span>
       <input type="text" name="custom_ui_font" value="<?= View::escape($appearanceConfig['custom_ui_font'] ?? '') ?>" placeholder='<?= SettingsUiText::e('"IBM Plex Sans", system-ui, sans-serif') ?>'>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'schriften';
+      $helpFieldName = 'custom_ui_font';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
   </div>
 
   <div class="dg-font-preview dg-font-preview--ui">
@@ -33,22 +51,49 @@ $fontOptions = AppearanceSettings::fontOptions();
 
   <h3 class="dg-subsection-title"><?= SettingsUiText::e('E-Mails (HTML)') ?></h3>
   <div class="dg-form-grid">
-    <label class="dg-field dg-field--wide">
+    <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
       <span><?= SettingsUiText::e('Schriftart') ?></span>
       <select name="email_font" data-font-select="email">
         <?php foreach ($fontOptions as $value => $label) : ?>
           <option value="<?= View::escape($value) ?>"<?= ($appearanceConfig['email_font'] ?? '') === $value ? ' selected' : '' ?>><?= View::escape($label) ?></option>
         <?php endforeach; ?>
       </select>
-    </label>
-    <label class="dg-field" data-font-custom="email"<?= ($appearanceConfig['email_font'] ?? '') === 'custom' ? '' : ' hidden' ?>>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'schriften';
+      $helpFieldName = 'email_font';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
+    <div class="dg-form-section" data-font-custom="email"<?= ($appearanceConfig['email_font'] ?? '') === 'custom' ? '' : ' hidden' ?>>
+<label class="dg-field">
       <span><?= SettingsUiText::e('Eigene Schrift (CSS font-family)') ?></span>
       <input type="text" name="custom_email_font" value="<?= View::escape($appearanceConfig['custom_email_font'] ?? '') ?>">
-    </label>
-    <label class="dg-field">
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'schriften';
+      $helpFieldName = 'custom_email_font';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Schriftgröße (px)') ?></span>
       <input type="number" name="email_font_size" value="<?= (int) ($appearanceConfig['email_font_size'] ?? 16) ?>" min="12" max="24">
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'schriften';
+      $helpFieldName = 'email_font_size';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
   </div>
 
   <div class="dg-font-preview dg-font-preview--email">

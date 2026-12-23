@@ -33,12 +33,22 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
   <section class="dg-form-section">
     <h2 class="dg-subsection-title"><?= SettingsUiText::e('Schalter') ?></h2>
     <div class="dg-form-grid">
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--checkbox dg-field--wide">
         <span class="dg-checkbox">
           <input type="checkbox" name="linkedin_publish_enabled" value="1"<?= !empty($form['enabled']) ? ' checked' : '' ?>>
           <span><?= SettingsUiText::e('LinkedIn-Video-Publish aktivieren') ?></span>
         </span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'linkedin-publish';
+        $helpFieldName = 'linkedin_publish_enabled';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Review-Stufe') ?></span>
         <select name="linkedin_publish_review_tier">
@@ -46,42 +56,95 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
           <option value="development"<?= ($form['review_tier'] ?? '') === 'development' ? ' selected' : '' ?>><?= SettingsUiText::e('Development Tier') ?></option>
           <option value="standard"<?= ($form['review_tier'] ?? '') === 'standard' ? ' selected' : '' ?>><?= SettingsUiText::e('Standard Tier') ?></option>
         </select>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'linkedin-publish';
+        $helpFieldName = 'linkedin_publish_review_tier';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('Notiz zur App-Freigabe (intern)') ?></span>
         <textarea name="linkedin_publish_app_review_note" rows="3"><?= View::escape((string) ($form['app_review_note'] ?? '')) ?></textarea>
         <span class="dg-field-hint"><?= SettingsUiText::e('z. B. Antragsdatum, Screencast-Status — nicht öffentlich.') ?></span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'linkedin-publish';
+        $helpFieldName = 'linkedin_publish_app_review_note';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
   </section>
 
   <section class="dg-form-section">
     <h2 class="dg-subsection-title"><?= SettingsUiText::e('Unternehmensseite') ?></h2>
     <div class="dg-form-grid">
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Organization ID') ?></span>
         <input type="text" name="linkedin_publish_organization_id" value="<?= View::escape((string) ($form['organization_id'] ?? '')) ?>" maxlength="32" inputmode="numeric" autocomplete="off">
         <?php $orgUrn = trim((string) ($form['organization_urn'] ?? '')); ?>
         <span class="dg-field-hint">Numerische ID. URN: <?= View::escape($orgUrn !== '' ? $orgUrn : '—') ?></span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'linkedin-publish';
+        $helpFieldName = 'linkedin_publish_organization_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
   </section>
 
   <section class="dg-form-section">
     <h2 class="dg-subsection-title"><?= SettingsUiText::e('OAuth-Client (Web)') ?></h2>
     <div class="dg-form-grid">
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('Client-ID') ?></span>
         <input type="text" name="linkedin_publish_client_id" value="<?= View::escape((string) ($form['client_id'] ?? '')) ?>" autocomplete="off">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'linkedin-publish';
+        $helpFieldName = 'linkedin_publish_client_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span>Client-Secret<?= !empty($form['client_secret_set']) ? ' (gesetzt — leer lassen zum Behalten)' : '' ?></span>
         <input type="password" name="linkedin_publish_client_secret" value="" autocomplete="new-password">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'linkedin-publish';
+        $helpFieldName = 'linkedin_publish_client_secret';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('Redirect-URI (in LinkedIn App eintragen)') ?></span>
         <input type="text" readonly value="<?= View::escape((string) ($form['redirect_uri'] ?? '')) ?>">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'linkedin-publish';
+        $helpFieldName = 'Redirect-URI (in LinkedIn App eintragen)';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
       <p class="dg-muted dg-field--wide">
         Scopes: <?= View::escape((string) ($form['scopes'] ?? '')) ?>
         · API-Version (später): <?= View::escape((string) ($form['api_version'] ?? '')) ?>

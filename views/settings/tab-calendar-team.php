@@ -74,11 +74,21 @@ $csrf = Csrf::token();
     <form id="dg-calendar-area-form" class="dg-form">
       <input type="hidden" name="area_id" id="dg_area_id" value="">
       <div class="dg-form-grid">
-        <label class="dg-field">
+        <div class="dg-form-section">
+      <label class="dg-field">
           <span><?= SettingsUiText::e('Bezeichnung *') ?></span>
           <input type="text" name="name" id="dg_area_name" required>
-        </label>
-        <label class="dg-field">
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'kalender-team';
+          $helpFieldName = 'name';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
+        <div class="dg-form-section">
+      <label class="dg-field">
           <span><?= SettingsUiText::e('Abteilung (CRM)') ?></span>
           <select name="department_id" id="dg_area_department">
             <option value=""><?= SettingsUiText::e('— Keine Zuordnung —') ?></option>
@@ -87,14 +97,40 @@ $csrf = Csrf::token();
             <?php endforeach; ?>
           </select>
           <small class="dg-field-hint"><?= SettingsUiText::e('Optional: Buchbare Mitarbeiter im Bereich werden auf diese Abteilung gefiltert.') ?></small>
-        </label>
-        <label class="dg-field">
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'kalender-team';
+          $helpFieldName = 'department_id';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
+        <div class="dg-form-section">
+      <label class="dg-field">
           <span><?= SettingsUiText::e('Reihenfolge') ?></span>
           <input type="number" name="sort_order" id="dg_area_sort" min="0" value="0">
-        </label>
-        <label class="dg-field dg-field--checkbox">
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'kalender-team';
+          $helpFieldName = 'sort_order';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
+        <div class="dg-form-section">
+      <label class="dg-field dg-field--checkbox">
           <span><input type="checkbox" name="is_active" id="dg_area_active" value="1" checked> <?= SettingsUiText::e('Bereich ist aktiv') ?></span>
-        </label>
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'kalender-team';
+          $helpFieldName = 'is_active';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
       </div>
       <div class="dg-form-actions">
         <button type="submit" class="dg-button dg-button--primary" id="dg-area-submit"><?= SettingsUiText::e('Bereich speichern') ?></button>
@@ -296,7 +332,8 @@ $csrf = Csrf::token();
       <form id="dg-calendar-employee-form" class="dg-form">
         <input type="hidden" name="employee_id" id="dg_employee_id" value="">
         <div class="dg-form-grid">
-          <label class="dg-field">
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= SettingsUiText::e('Kontakt (Mitarbeiter) *') ?></span>
             <select name="contact_id" id="dg_employee_contact" required>
               <option value=""><?= SettingsUiText::e('— Kontakt wählen —') ?></option>
@@ -305,11 +342,28 @@ $csrf = Csrf::token();
               <?php endforeach; ?>
             </select>
             <small class="dg-field-hint"><?= SettingsUiText::e('Pflicht. Eigenmitarbeiter aus Kontakte — Name wird übernommen, wenn leer.') ?></small>
-          </label>
-          <label class="dg-field dg-field--wide">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'kalender-team';
+            $helpFieldName = 'contact_id';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
             <span><?= SettingsUiText::e('Anzeigename (Kalender)') ?></span>
             <input type="text" name="name" id="dg_employee_name" placeholder="<?= SettingsUiText::e('leer = Kontaktname') ?>">
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'kalender-team';
+            $helpFieldName = 'name';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
           <label class="dg-field dg-field--checkbox dg-field--wide">
             <span><?= SettingsUiText::e('Bereiche *') ?></span>
             <div class="dg-cal-area-checkboxes">
@@ -324,13 +378,30 @@ $csrf = Csrf::token();
                   <?= View::escape((string) $area['name']) ?><?= empty($area['is_active']) ? ' (inaktiv)' : '' ?>
                 </label>
               <?php endforeach; ?>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'kalender-team';
+  $helpFieldName = 'area_ids[]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
             </div>
           </label>
-          <label class="dg-field">
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= SettingsUiText::e('Reihenfolge') ?></span>
             <input type="number" name="sort_order" id="dg_employee_sort" min="0" value="0">
-          </label>
-          <label class="dg-field">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'kalender-team';
+            $helpFieldName = 'sort_order';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= SettingsUiText::e('CRM-Benutzer') ?></span>
             <select name="user_id" id="dg_employee_user">
               <option value="0"><?= SettingsUiText::e('— Kein Benutzer —') ?></option>
@@ -339,8 +410,17 @@ $csrf = Csrf::token();
               <?php endforeach; ?>
             </select>
             <span class="dg-field-hint"><?= SettingsUiText::e('Nur Admin und als Mitarbeiter markierte CRM-Benutzer, die noch keinem Kalender-Mitarbeiter zugeordnet sind.') ?></span>
-          </label>
-          <label class="dg-field">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'kalender-team';
+            $helpFieldName = 'user_id';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= SettingsUiText::e('Vorgesetzter') ?></span>
             <select name="supervisor_id" id="dg_employee_supervisor">
               <option value="0"><?= SettingsUiText::e('— Kein Vorgesetzter —') ?></option>
@@ -348,10 +428,27 @@ $csrf = Csrf::token();
                 <option value="<?= (int) $supervisorOption['id'] ?>"><?= View::escape((string) $supervisorOption['name']) ?></option>
               <?php endforeach; ?>
             </select>
-          </label>
-          <label class="dg-field dg-field--checkbox">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'kalender-team';
+            $helpFieldName = 'supervisor_id';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+      <label class="dg-field dg-field--checkbox">
             <span><input type="checkbox" name="is_active" id="dg_employee_active" value="1" checked> <?= SettingsUiText::e('Mitarbeiter ist aktiv') ?></span>
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'kalender-team';
+            $helpFieldName = 'is_active';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         </div>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--primary" id="dg-employee-submit"><?= SettingsUiText::e('Mitarbeiter speichern') ?></button>
@@ -419,7 +516,8 @@ $csrf = Csrf::token();
         <h4 class="dg-subsection-title"><?= SettingsUiText::e('Abwesenheit hinzufügen') ?></h4>
         <form id="dg-calendar-absence-form" class="dg-form">
           <div class="dg-form-grid">
-            <label class="dg-field">
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Mitarbeiter *') ?></span>
               <select name="employee_id" required>
                 <option value=""><?= SettingsUiText::e('— Bitte wählen —') ?></option>
@@ -427,27 +525,71 @@ $csrf = Csrf::token();
                   <option value="<?= (int) $employee['id'] ?>"><?= View::escape((string) $employee['name']) ?></option>
                 <?php endforeach; ?>
               </select>
-            </label>
-            <label class="dg-field">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'kalender-team';
+              $helpFieldName = 'employee_id';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Art') ?></span>
               <select name="absence_type">
                 <option value="vacation"><?= SettingsUiText::e('Urlaub') ?></option>
                 <option value="sick"><?= SettingsUiText::e('Krank') ?></option>
                 <option value="other"><?= SettingsUiText::e('Sonstiges') ?></option>
               </select>
-            </label>
-            <label class="dg-field">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'kalender-team';
+              $helpFieldName = 'absence_type';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Von *') ?></span>
               <input type="date" name="start_date" required>
-            </label>
-            <label class="dg-field">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'kalender-team';
+              $helpFieldName = 'start_date';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Bis *') ?></span>
               <input type="date" name="end_date" required>
-            </label>
-            <label class="dg-field dg-field--wide">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'kalender-team';
+              $helpFieldName = 'end_date';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
               <span><?= SettingsUiText::e('Notiz') ?></span>
               <input type="text" name="note" maxlength="255">
-            </label>
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'kalender-team';
+              $helpFieldName = 'note';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
           </div>
           <div class="dg-form-actions">
             <button type="submit" class="dg-button dg-button--primary"><?= SettingsUiText::e('Abwesenheit hinzufügen') ?></button>

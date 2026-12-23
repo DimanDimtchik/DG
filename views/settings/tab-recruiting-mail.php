@@ -32,12 +32,22 @@ $mailReady = !empty($form['mail_ready']);
   <section class="dg-form-section">
     <h2 class="dg-subsection-title"><?= SettingsUiText::e('HR / Personalstelle') ?></h2>
     <div class="dg-form-grid">
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--checkbox dg-field--wide">
         <span>
           <input type="checkbox" name="recruiting_send_hr_on_apply" value="1"<?= !empty($form['send_hr_on_apply']) ? ' checked' : '' ?>>
           <?= SettingsUiText::e('Bei neuer Bewerbung über die Website die Personalstelle benachrichtigen') ?>
         </span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'recruiting-mail';
+        $helpFieldName = 'recruiting_send_hr_on_apply';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('Empfänger (leer = Firmen-E-Mail)') ?></span>
         <input type="email" name="recruiting_notify_hr_email" value="<?= View::escape((string) ($form['notify_hr_email'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('personal@beispiel.de') ?>" autocomplete="off">
@@ -46,25 +56,51 @@ $mailReady = !empty($form['mail_ready']);
         <?php else : ?>
           <span class="dg-field-hint"><?= SettingsUiText::e('Noch keine Firmen-E-Mail unter Grundlagen → Firmendaten hinterlegt.') ?></span>
         <?php endif; ?>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'recruiting-mail';
+        $helpFieldName = 'recruiting_notify_hr_email';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
   </section>
 
   <section class="dg-form-section">
     <h2 class="dg-subsection-title"><?= SettingsUiText::e('Bewerber') ?></h2>
     <div class="dg-form-grid">
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--checkbox dg-field--wide">
         <span>
           <input type="checkbox" name="recruiting_send_applicant_confirmation" value="1"<?= !empty($form['send_applicant_confirmation']) ? ' checked' : '' ?>>
           <?= SettingsUiText::e('Eingangsbestätigung nach Bewerbung über die Website') ?>
         </span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'recruiting-mail';
+        $helpFieldName = 'recruiting_send_applicant_confirmation';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--checkbox dg-field--wide">
         <span>
           <input type="checkbox" name="recruiting_send_applicant_status" value="1"<?= !empty($form['send_applicant_status']) ? ' checked' : '' ?>>
           <?= SettingsUiText::e('Bei Statuswechsel Gespräch, Angebot, Zusage oder Absage informieren') ?>
         </span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'recruiting-mail';
+        $helpFieldName = 'recruiting_send_applicant_status';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
     <p class="dg-muted">
       <?= SettingsUiText::e('Interne Schritte wie „In Prüfung“ und „Zurückgezogen“ lösen keine Bewerber-Mail aus.

@@ -64,11 +64,21 @@ $slotStep = CalendarWorkingHoursRepository::slotStepMinutes();
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
 
     <div class="dg-form-grid">
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Ab Datum *') ?></span>
         <input type="date" name="start_date" value="<?= View::escape($defaultDate) ?>" required<?= !$dbConnected ? ' disabled' : '' ?>>
         <small class="dg-field-hint">Gilt für alle Termine ab diesem Datum (z. B. <?= View::escape(substr($defaultDate, 0, 4)) ?>-01-01 für das ganze Jahr).</small>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'arbeitszeiten';
+        $helpFieldName = 'start_date';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Startzeit *') ?></span>
         <select name="start_time" required<?= !$dbConnected ? ' disabled' : '' ?>>
@@ -76,7 +86,16 @@ $slotStep = CalendarWorkingHoursRepository::slotStepMinutes();
             <option value="<?= View::escape($time) ?>"<?= $time === '09:00' ? ' selected' : '' ?>><?= View::escape($time) ?></option>
           <?php endforeach; ?>
         </select>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'arbeitszeiten';
+        $helpFieldName = 'start_time';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Endzeit *') ?></span>
         <select name="end_time" required<?= !$dbConnected ? ' disabled' : '' ?>>
@@ -84,7 +103,15 @@ $slotStep = CalendarWorkingHoursRepository::slotStepMinutes();
             <option value="<?= View::escape($time) ?>"<?= $time === '17:00' ? ' selected' : '' ?>><?= View::escape($time) ?></option>
           <?php endforeach; ?>
         </select>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'arbeitszeiten';
+        $helpFieldName = 'end_time';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
 
     <fieldset class="dg-form-section dg-field dg-field--wide dg-working-hours-weekdays">
@@ -96,6 +123,13 @@ $slotStep = CalendarWorkingHoursRepository::slotStepMinutes();
             <?= View::escape($label) ?>
           </label>
         <?php endforeach; ?>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'arbeitszeiten';
+  $helpFieldName = 'weekdays[]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
       </div>
       <small class="dg-field-hint"><?= SettingsUiText::e('Nur an angehakten Tagen werden Termine angeboten.') ?></small>
     </fieldset>

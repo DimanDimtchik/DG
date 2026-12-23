@@ -23,33 +23,78 @@ $category = (string) ($template['category'] ?? NotificationTemplateSettings::CAT
     <input type="hidden" name="<?= View::escape($prefix) ?>[event_slug]" value="<?= View::escape((string) ($template['event_slug'] ?? '')) ?>">
     <div class="dg-form-grid">
       <?php if ($showCategorySelect && !$builtin) : ?>
-        <label class="dg-field dg-field--wide">
+        <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
           <span><?= SettingsUiText::e('Bereich') ?></span>
           <select name="<?= View::escape($prefix) ?>[category]" data-tpl-category-select data-email-field="category"<?= $disabled ? ' disabled' : '' ?>>
             <?php foreach (NotificationTemplateSettings::categories() as $categoryKey => $categoryLabel) : ?>
               <option value="<?= View::escape($categoryKey) ?>"<?= $category === $categoryKey ? ' selected' : '' ?>><?= View::escape($categoryLabel) ?></option>
             <?php endforeach; ?>
           </select>
-        </label>
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'benachrichtigungen';
+          $helpFieldName = 'notification_templates[][category]';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
       <?php else : ?>
         <input type="hidden" name="<?= View::escape($prefix) ?>[category]" value="<?= View::escape($category) ?>" data-tpl-category>
       <?php endif; ?>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('Bezeichnung der Vorlage *') ?></span>
         <input type="text" name="<?= View::escape($prefix) ?>[name]" value="<?= View::escape((string) ($template['name'] ?? '')) ?>" data-email-field="name" data-tpl-name<?= $disabled ? ' disabled' : '' ?><?= $builtin ? ' readonly' : '' ?>>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'benachrichtigungen';
+        $helpFieldName = 'notification_templates[][name]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('Betreff') ?></span>
         <input type="text" name="<?= View::escape($prefix) ?>[subject]" value="<?= View::escape((string) ($template['subject'] ?? '')) ?>" data-email-field="subject" data-template-key="<?= View::escape($id) ?>"<?= $disabled ? ' disabled' : '' ?>>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'benachrichtigungen';
+        $helpFieldName = 'notification_templates[][subject]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('Überschrift in der E-Mail') ?></span>
         <input type="text" name="<?= View::escape($prefix) ?>[title]" value="<?= View::escape((string) ($template['title'] ?? '')) ?>" data-email-field="title"<?= $disabled ? ' disabled' : '' ?>>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'benachrichtigungen';
+        $helpFieldName = 'notification_templates[][title]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('Einleitungstext') ?></span>
         <textarea name="<?= View::escape($prefix) ?>[intro]" rows="3" data-email-field="intro"<?= $disabled ? ' disabled' : '' ?>><?= View::escape((string) ($template['intro'] ?? '')) ?></textarea>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'benachrichtigungen';
+        $helpFieldName = 'notification_templates[][intro]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
     <p class="dg-form-actions dg-form-actions--split">
       <button type="button" class="dg-button dg-button--small dg-email-preview-btn" data-template-key="<?= View::escape($id) ?>" data-event-slug="<?= View::escape((string) ($template['event_slug'] ?? '')) ?>"<?= $disabled ? ' disabled' : '' ?>><?= SettingsUiText::e('Vorschau aktualisieren') ?></button>

@@ -31,42 +31,87 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
   <section class="dg-form-section">
     <h2 class="dg-subsection-title"><?= SettingsUiText::e('Schalter') ?></h2>
     <div class="dg-form-grid">
+      <div class="dg-form-section">
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="linkedin_enabled" value="1"<?= !empty($form['enabled']) ? ' checked' : '' ?>>
           <?= SettingsUiText::e('LinkedIn-Export aktivieren') ?>
         </span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'linkedin-recruiting';
+        $helpFieldName = 'linkedin_enabled';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--checkbox dg-field--wide">
         <span>
           <input type="checkbox" name="linkedin_app_review_approved" value="1"<?= !empty($form['app_review_approved']) ? ' checked' : '' ?>>
           <?= SettingsUiText::e('App-Review / Partner-Freigabe liegt vor (ohne Haken kein API-Publish)') ?>
         </span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'linkedin-recruiting';
+        $helpFieldName = 'linkedin_app_review_approved';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="linkedin_auto_publish_queued" value="1"<?= !empty($form['auto_publish_queued']) ? ' checked' : '' ?>>
           <?= SettingsUiText::e('Vorgemerkte Stellen beim Speichern automatisch an LinkedIn senden') ?>
         </span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'linkedin-recruiting';
+        $helpFieldName = 'linkedin_auto_publish_queued';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Anzeigentyp') ?></span>
         <select name="linkedin_listing_type">
           <option value="BASIC"<?= ($form['listing_type'] ?? '') === 'BASIC' ? ' selected' : '' ?>><?= SettingsUiText::e('BASIC (aggregiert)') ?></option>
           <option value="PREMIUM"<?= ($form['listing_type'] ?? '') === 'PREMIUM' ? ' selected' : '' ?>><?= SettingsUiText::e('PREMIUM (nur mit Slot-Freigabe)') ?></option>
         </select>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'linkedin-recruiting';
+        $helpFieldName = 'linkedin_listing_type';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
   </section>
 
   <section class="dg-form-section">
     <h2 class="dg-subsection-title"><?= SettingsUiText::e('Firmenseite') ?></h2>
     <div class="dg-form-grid">
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('LinkedIn Company ID *') ?></span>
         <input type="text" name="linkedin_company_id" value="<?= View::escape((string) ($form['company_id'] ?? '')) ?>" maxlength="32" inputmode="numeric">
         <span class="dg-field-hint">Numerische ID der Unternehmensseite. URN: <?= View::escape((string) ($form['company_urn'] ?? '—')) ?></span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'linkedin-recruiting';
+        $helpFieldName = 'linkedin_company_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
   </section>
 
@@ -74,14 +119,32 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
     <h2 class="dg-subsection-title"><?= SettingsUiText::e('OAuth2 (Client Credentials)') ?></h2>
     <p class="dg-muted"><?= SettingsUiText::e('Client ID/Secret der freigegebenen LinkedIn-App. Token wird bei Bedarf geholt und kurz zwischengespeichert.') ?></p>
     <div class="dg-form-grid">
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Client ID') ?></span>
         <input type="text" name="linkedin_client_id" value="<?= View::escape((string) ($form['client_id'] ?? '')) ?>" maxlength="255" autocomplete="off">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'linkedin-recruiting';
+        $helpFieldName = 'linkedin_client_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span>Client Secret<?= !empty($form['client_secret_set']) ? ' (gesetzt — leer lassen zum Behalten)' : '' ?></span>
         <input type="password" name="linkedin_client_secret" value="" maxlength="255" autocomplete="new-password">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'linkedin-recruiting';
+        $helpFieldName = 'linkedin_client_secret';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
       <div class="dg-field">
         <span><?= SettingsUiText::e('Token-Cache') ?></span>
         <p class="dg-muted"><?= !empty($form['token_cached']) ? 'gültig' : 'leer / abgelaufen' ?></p>

@@ -41,12 +41,22 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
   <section class="dg-form-section">
     <h2 class="dg-subsection-title"><?= SettingsUiText::e('Schalter') ?></h2>
     <div class="dg-form-grid">
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--checkbox dg-field--wide">
         <span>
           <input type="checkbox" name="tiktok_publish_enabled" value="1"<?= !empty($form['enabled']) ? ' checked' : '' ?>>
           <?= SettingsUiText::e('TikTok-Publish aktivieren') ?>
         </span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'tiktok-publish';
+        $helpFieldName = 'tiktok_publish_enabled';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Posting-Modus') ?></span>
         <select name="tiktok_publish_posting_mode">
@@ -54,37 +64,90 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
           <option value="direct"<?= ($form['posting_mode'] ?? '') === 'direct' ? ' selected' : '' ?>><?= SettingsUiText::e('Direct Post (nur nach Audit)') ?></option>
         </select>
         <span class="dg-field-hint">Wirksam: <?= View::escape((string) ($form['effective_mode'] ?? 'inbox')) ?></span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'tiktok-publish';
+        $helpFieldName = 'tiktok_publish_posting_mode';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="tiktok_publish_audit_ok" value="1"<?= !empty($form['audit_ok']) ? ' checked' : '' ?>>
           <?= SettingsUiText::e('Client-Audit bestanden') ?>
         </span>
         <span class="dg-field-hint"><?= SettingsUiText::e('Nur setzen, wenn TikTok Direct Post freigegeben hat.') ?></span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'tiktok-publish';
+        $helpFieldName = 'tiktok_publish_audit_ok';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('Notiz zu App / Audit (intern)') ?></span>
         <textarea name="tiktok_publish_app_review_note" rows="3"><?= View::escape((string) ($form['app_review_note'] ?? '')) ?></textarea>
         <span class="dg-field-hint"><?= SettingsUiText::e('z. B. TT4D-App-Status, Audit-Termin — nicht öffentlich.') ?></span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'tiktok-publish';
+        $helpFieldName = 'tiktok_publish_app_review_note';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
   </section>
 
   <section class="dg-form-section">
     <h2 class="dg-subsection-title"><?= SettingsUiText::e('TikTok for Developers App') ?></h2>
     <div class="dg-form-grid">
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('Client Key') ?></span>
         <input type="text" name="tiktok_publish_client_key" value="<?= View::escape((string) ($form['client_key'] ?? '')) ?>" autocomplete="off">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'tiktok-publish';
+        $helpFieldName = 'tiktok_publish_client_key';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span>Client Secret<?= !empty($form['client_secret_set']) ? ' (gesetzt — leer lassen zum Behalten)' : '' ?></span>
         <input type="password" name="tiktok_publish_client_secret" value="" autocomplete="new-password">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'tiktok-publish';
+        $helpFieldName = 'tiktok_publish_client_secret';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('Redirect-URI (in TT4D App eintragen)') ?></span>
         <input type="text" readonly value="<?= View::escape((string) ($form['redirect_uri'] ?? '')) ?>">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'tiktok-publish';
+        $helpFieldName = 'Redirect-URI (in TT4D App eintragen)';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
       <p class="dg-muted dg-field--wide">
         Scopes: <?= View::escape((string) ($form['scopes'] ?? '')) ?>
       </p>

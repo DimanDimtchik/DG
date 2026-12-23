@@ -68,11 +68,20 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
 
 
-  <label class="dg-field dg-field--checkbox dg-field--wide">
+  <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--checkbox dg-field--wide">
 
     <span><input type="checkbox" name="enabled" value="1"<?= !empty($mailConfig['enabled']) ? ' checked' : '' ?>> <?= SettingsUiText::e('E-Mail-Versand aktiviert') ?></span>
 
-  </label>
+    </label>
+    <?php
+    $helpFieldPage = 'einstellungen';
+    $helpFieldTab = 'email';
+    $helpFieldName = 'enabled';
+    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+    require DG_ROOT . '/views/partials/help-field.php';
+    ?>
+  </div>
 
 
 
@@ -102,23 +111,42 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
   <div class="dg-form-grid">
 
-    <label class="dg-field">
+    <div class="dg-form-section">
+      <label class="dg-field">
 
       <span><?= SettingsUiText::e('SMTP-Host *') ?></span>
 
       <input type="text" name="smtp_host" value="<?= View::escape((string) $mailConfig['smtp_host']) ?>" placeholder="z. B. w0217246.kasserver.com" required autocomplete="off" autocapitalize="off">
 
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'email';
+      $helpFieldName = 'smtp_host';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
-    <label class="dg-field">
+    <div class="dg-form-section">
+      <label class="dg-field">
 
       <span><?= SettingsUiText::e('Port') ?></span>
 
       <input type="number" name="smtp_port" value="<?= (int) $mailConfig['smtp_port'] ?>" min="1" max="65535" autocomplete="off">
 
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'email';
+      $helpFieldName = 'smtp_port';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
-    <label class="dg-field">
+    <div class="dg-form-section">
+      <label class="dg-field">
 
       <span><?= SettingsUiText::e('Verschlüsselung') ?></span>
 
@@ -132,9 +160,18 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
       </select>
 
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'email';
+      $helpFieldName = 'smtp_encryption';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
-    <label class="dg-field">
+    <div class="dg-form-section">
+      <label class="dg-field">
 
       <span><?= SettingsUiText::e('SMTP-Benutzer (Mailbox) *') ?></span>
 
@@ -158,7 +195,7 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
 
       <small class="dg-field-hint"><?= SettingsUiText::e('Chrome, Kaspersky und andere Passwortmanager können Login und Passwort hier vorschlagen.') ?></small>
 
-    </label>
+      </label>
 
     <label class="dg-field dg-field--wide">
 
@@ -259,6 +296,14 @@ $hasStoredPass = ($mailConfig['smtp_password'] ?? '') !== '';
       <small class="dg-field-hint">Bitte bewusst eintragen — Passwortmanager füllen hier oft eine andere Adresse (z.&nbsp;B. info@ganz-om.de) vor.</small>
 
     </label>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'email';
+  $helpFieldName = 'mail_test_to';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
+</div>
 
   </div>
 
@@ -387,19 +432,47 @@ $kasConfigured = KasSettings::isConfigured();
   <form class="dg-form" method="post" action="<?= View::escape(SettingsRegistry::tabUrl('email')) ?>" id="dg-mail-address-form">
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
 
-    <label class="dg-field dg-field--checkbox dg-field--wide">
+    <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--checkbox dg-field--wide">
       <span><input type="checkbox" name="mail_address_enabled" value="1"<?= !empty($mailAddressConfig['enabled']) ? ' checked' : '' ?>> <?= SettingsUiText::e('Automatische Postfach-Anlage aktiviert') ?></span>
-    </label>
-    <label class="dg-field dg-field--checkbox dg-field--wide">
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'email';
+      $helpFieldName = 'mail_address_enabled';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
+    <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--checkbox dg-field--wide">
       <span><input type="checkbox" name="auto_on_contact_create" value="1"<?= !empty($mailAddressConfig['auto_on_contact_create']) ? ' checked' : '' ?>> <?= SettingsUiText::e('Standard-Checkbox im Kontaktformular (Mitarbeiter/Admin)') ?></span>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'email';
+      $helpFieldName = 'auto_on_contact_create';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
     <div class="dg-form-grid">
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('Domain') ?></span>
         <input type="text" name="mail_domain" value="<?= View::escape((string) ($mailAddressConfig['domain'] ?? '')) ?>" placeholder="<?= View::escape((string) ($mailAddressConfig['effective_domain'] ?? 'firma.de')) ?>">
         <small class="dg-field-hint"><?= SettingsUiText::e('Leer = Domain aus Firmen-E-Mail') ?></small>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'email';
+        $helpFieldName = 'mail_domain';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Formel-Vorlage') ?></span>
         <select name="mail_preset" id="dg-mail-preset" data-mail-preset>
@@ -408,15 +481,41 @@ $kasConfigured = KasSettings::isConfigured();
           <?php endforeach; ?>
           <option value="custom"<?= ($mailAddressConfig['preset'] ?? '') === 'custom' ? ' selected' : '' ?>><?= SettingsUiText::e('Eigene Formel') ?></option>
         </select>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'email';
+        $helpFieldName = 'mail_preset';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Trennzeichen {TRENNER}') ?></span>
         <input type="text" name="mail_separator" id="dg-mail-separator" maxlength="3" value="<?= View::escape((string) ($mailAddressConfig['separator'] ?? '.')) ?>">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'email';
+        $helpFieldName = 'mail_separator';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('Lokaler Teil (Platzhalter)') ?></span>
         <input type="text" name="local_pattern" id="dg-mail-local-pattern" value="<?= View::escape((string) ($mailAddressConfig['local_pattern'] ?? '')) ?>">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'email';
+        $helpFieldName = 'local_pattern';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
 
     <div class="dg-mail-address-tokens">

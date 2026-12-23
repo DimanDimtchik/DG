@@ -30,13 +30,22 @@ $statusOptions = LegalProductSettings::statusOptions();
 
   <fieldset class="dg-fieldset dg-form-grid"<?= !$dbConnected ? ' disabled' : '' ?>>
     <legend><?= SettingsUiText::e('Mehrprodukt-Rechtstexte') ?></legend>
-    <label class="dg-field dg-field--checkbox dg-field--wide">
+    <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--checkbox dg-field--wide">
       <span>
         <input type="checkbox" name="legal_multi_product" value="1"<?= !empty($cfg['multi_product_enabled']) ? ' checked' : '' ?>>
         <?= SettingsUiText::e('Mehrprodukt-Modus aktivieren (Tabs je Produkt/Gruppe)') ?>
       </span>
       <small class="dg-field-hint"><?= SettingsUiText::e('Kann jederzeit nachträglich aktiviert werden — Tab „Allgemein“ bleibt erhalten.') ?></small>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'agb';
+      $helpFieldName = 'legal_multi_product';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
   </fieldset>
 
   <section class="dg-panel">
@@ -45,14 +54,32 @@ $statusOptions = LegalProductSettings::statusOptions();
     <div id="dg-legal-product-groups">
       <?php foreach ($groups as $i => $group) : ?>
         <div class="dg-form-grid dg-legal-product-row dg-mb-3">
-          <label class="dg-field">
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= SettingsUiText::e('Schlüssel') ?></span>
             <input name="legal_product_key[]" value="<?= View::escape((string) ($group['key'] ?? '')) ?>" placeholder="klarwin">
-          </label>
-          <label class="dg-field">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'agb';
+            $helpFieldName = 'legal_product_key[]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= SettingsUiText::e('Bezeichnung (Tab)') ?></span>
             <input name="legal_product_label[]" value="<?= View::escape((string) ($group['label'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('KlarWin') ?>">
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'agb';
+            $helpFieldName = 'legal_product_label[]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         </div>
       <?php endforeach; ?>
     </div>
@@ -107,14 +134,32 @@ $statusOptions = LegalProductSettings::statusOptions();
 
 <template id="dg-legal-product-row-template">
   <div class="dg-form-grid dg-legal-product-row dg-mb-3">
-    <label class="dg-field">
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Schlüssel') ?></span>
       <input name="legal_product_key[]" value="" placeholder="produkt-key">
-    </label>
-    <label class="dg-field">
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'agb';
+      $helpFieldName = 'legal_product_key[]';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Bezeichnung (Tab)') ?></span>
       <input name="legal_product_label[]" value="" placeholder="<?= SettingsUiText::e('Produktname') ?>">
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'agb';
+      $helpFieldName = 'legal_product_label[]';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
   </div>
 </template>
 <script>

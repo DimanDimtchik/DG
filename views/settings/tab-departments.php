@@ -96,37 +96,82 @@ $departmentModuleLabels = DepartmentAccess::MODULE_LABELS;
 
         <div class="dg-dept-accordion__panel" data-dept-panel hidden>
         <div class="dg-form-grid">
-          <label class="dg-field dg-field--wide">
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
             <span><?= SettingsUiText::e('Name *') ?></span>
             <input type="text" name="departments[<?= (int) $di ?>][name]" value="<?= View::escape((string) $dept['name']) ?>" placeholder="<?= SettingsUiText::e('z. B. Verwaltung') ?>">
-          </label>
-          <label class="dg-field dg-field--wide">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'abteilungen';
+            $helpFieldName = 'departments[][name]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
             <span><?= SettingsUiText::e('Beschreibung') ?></span>
             <textarea name="departments[<?= (int) $di ?>][description]" rows="2" placeholder="<?= SettingsUiText::e('Optional') ?>"><?= View::escape((string) $dept['description']) ?></textarea>
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'abteilungen';
+            $helpFieldName = 'departments[][description]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         </div>
 
         <div class="dg-form-grid dg-dept-flags">
-          <label class="dg-field dg-field--checkbox dg-field--wide">
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--checkbox dg-field--wide">
             <span>
               <input type="checkbox" name="departments[<?= (int) $di ?>][is_hr]" value="1" data-dept-is-hr<?= $isHr ? ' checked' : '' ?>>
               <?= SettingsUiText::e('HR-Rechte (alle Kontakte inkl. Mitarbeiter & Admin)') ?>
             </span>
-          </label>
-          <label class="dg-field dg-field--checkbox dg-field--wide dg-dept-delete-flag" data-dept-delete-flag<?= $isHr ? '' : ' hidden' ?>>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'abteilungen';
+            $helpFieldName = 'departments[][is_hr]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section dg-field--wide" data-dept-delete-flag<?= $isHr ? '' : ' hidden' ?>>
+<label class="dg-field dg-field--checkbox dg-field--wide dg-dept-delete-flag">
             <span>
               <input type="checkbox" name="departments[<?= (int) $di ?>][allow_contact_delete]" value="1"<?= !empty($dept['allow_contact_delete']) ? ' checked' : '' ?>>
               <?= SettingsUiText::e('Kunden/Lieferanten löschen erlauben (optional)') ?>
             </span>
             <small class="dg-field-hint"><?= SettingsUiText::e('Gilt für Mitglieder dieser Abteilung mit HR-Rechten. Bearbeiten ist immer erlaubt; CRM-Administratoren dürfen immer löschen.') ?></small>
-          </label>
-          <label class="dg-field dg-field--checkbox dg-field--wide">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'abteilungen';
+            $helpFieldName = 'departments[][allow_contact_delete]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--checkbox dg-field--wide">
             <span>
               <input type="checkbox" name="departments[<?= (int) $di ?>][allow_article_catalog]" value="1" data-dept-allow-catalog<?= $allowCatalog ? ' checked' : '' ?>>
               <?= SettingsUiText::e('Artikel- und Leistungspflege erlauben') ?>
             </span>
             <small class="dg-field-hint"><?= SettingsUiText::e('Zeigt Mitgliedern dieser Abteilung den Menüpunkt „Artikel & Leistungen“ in der Sidebar.') ?></small>
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'abteilungen';
+            $helpFieldName = 'departments[][allow_article_catalog]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         </div>
 
         <h4 class="dg-subsection-title"><?= SettingsUiText::e('Sidebar-Zugriff') ?></h4>
@@ -160,6 +205,13 @@ $departmentModuleLabels = DepartmentAccess::MODULE_LABELS;
               <?php endforeach; ?>
             </tbody>
           </table>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'abteilungen';
+  $helpFieldName = 'departments[][modules][]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
         </div>
 
         <?php View::render('settings/partials/department-email-notification', [
@@ -176,7 +228,8 @@ $departmentModuleLabels = DepartmentAccess::MODULE_LABELS;
           <?php foreach ($members as $mi => $member) : ?>
             <?php $selectedContactId = (int) ($member['contact_id'] ?? 0); ?>
             <div class="dg-dept-member-row" data-dept-member>
-              <label class="dg-field">
+              <div class="dg-form-section">
+      <label class="dg-field">
                 <span class="dg-sr-only"><?= SettingsUiText::e('Mitarbeiter') ?></span>
                 <select name="departments[<?= (int) $di ?>][members][<?= (int) $mi ?>][contact_id]" data-member-contact>
                   <option value="0"><?= SettingsUiText::e('— Kontakt wählen —') ?></option>
@@ -186,14 +239,31 @@ $departmentModuleLabels = DepartmentAccess::MODULE_LABELS;
                     </option>
                   <?php endforeach; ?>
                 </select>
-              </label>
-              <label class="dg-field">
+                </label>
+                <?php
+                $helpFieldPage = 'einstellungen';
+                $helpFieldTab = 'abteilungen';
+                $helpFieldName = 'departments[][members][][contact_id]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </div>
+              <div class="dg-form-section">
+      <label class="dg-field">
                 <span class="dg-sr-only"><?= SettingsUiText::e('Rolle') ?></span>
                 <select name="departments[<?= (int) $di ?>][members][<?= (int) $mi ?>][role]" data-member-role>
                   <option value="member"<?= ($member['role'] ?? 'member') === 'member' ? ' selected' : '' ?>><?= SettingsUiText::e('Abteilungsmitglied') ?></option>
                   <option value="leader"<?= ($member['role'] ?? '') === 'leader' ? ' selected' : '' ?>><?= SettingsUiText::e('Abteilungsleiter') ?></option>
                 </select>
-              </label>
+                </label>
+                <?php
+                $helpFieldPage = 'einstellungen';
+                $helpFieldTab = 'abteilungen';
+                $helpFieldName = 'departments[][members][][role]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </div>
               <button type="button" class="dg-button dg-button--small" data-member-remove><?= SettingsUiText::e('Entfernen') ?></button>
             </div>
           <?php endforeach; ?>

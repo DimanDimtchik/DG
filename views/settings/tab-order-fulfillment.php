@@ -46,12 +46,21 @@ foreach ($statusCatalog as $statusRow) {
       Eingeschaltet folgt der Kern dem Schalter: Liste, Akte, Bearbeitungsstand, Frist und Historie.') ?>
     </p>
 
-    <label class="dg-field dg-field--checkbox">
+    <div class="dg-form-section">
+      <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="enabled" value="1"<?= !empty($settings['enabled']) ? ' checked' : '' ?>>
         <?= SettingsUiText::e('Auftragsbearbeitung einschalten') ?>
       </span>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'auftragsbearbeitung';
+      $helpFieldName = 'enabled';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
   </section>
 
   <section class="dg-form-section">
@@ -77,6 +86,13 @@ foreach ($statusCatalog as $statusRow) {
         <p class="dg-field-hint"><?= View::escape($hints[$key]) ?></p>
       <?php endif; ?>
     <?php endforeach; ?>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'auftragsbearbeitung';
+  $helpFieldName = 'modules[]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
   </section>
 
   <section class="dg-form-section">
@@ -86,7 +102,8 @@ foreach ($statusCatalog as $statusRow) {
       Leer oder 0 bedeutet: Personalkosten nicht erfasst.
       Einzelgehälter aus der Lohnabrechnung gehören nicht hierher.') ?>
     </p>
-    <label class="dg-field">
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Kalkulationssatz je Stunde') ?></span>
       <input
         type="text"
@@ -97,7 +114,15 @@ foreach ($statusCatalog as $statusRow) {
         placeholder="leer"
         autocomplete="off"
       >
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'auftragsbearbeitung';
+      $helpFieldName = 'labor_rate';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
   </section>
 
   <section class="dg-form-section">
@@ -136,7 +161,8 @@ foreach ($statusCatalog as $statusRow) {
             ?>
             <tr>
               <td>
-                <label class="dg-field">
+                <div class="dg-form-section">
+      <label class="dg-field">
                   <span class="dg-sr-only"><?= SettingsUiText::e('Bezeichnung') ?></span>
                   <input
                     type="text"
@@ -144,13 +170,22 @@ foreach ($statusCatalog as $statusRow) {
                     value="<?= View::escape($statusLabel) ?>"
                     maxlength="80"
                   >
-                </label>
+                  </label>
+                  <?php
+                  $helpFieldPage = 'einstellungen';
+                  $helpFieldTab = 'auftragsbearbeitung';
+                  $helpFieldName = 'status_label[]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </div>
                 <?php if ($statusHidden) : ?>
                   <p class="dg-field-hint"><?= SettingsUiText::e('Ausgeblendet') ?></p>
                 <?php endif; ?>
               </td>
               <td>
-                <label class="dg-field">
+                <div class="dg-form-section">
+      <label class="dg-field">
                   <span class="dg-sr-only"><?= SettingsUiText::e('Reihenfolge') ?></span>
                   <input
                     type="number"
@@ -159,7 +194,15 @@ foreach ($statusCatalog as $statusRow) {
                     min="1"
                     max="99"
                   >
-                </label>
+                  </label>
+                  <?php
+                  $helpFieldPage = 'einstellungen';
+                  $helpFieldTab = 'auftragsbearbeitung';
+                  $helpFieldName = 'status_sort[]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </div>
               </td>
               <td>
                 <label class="dg-field dg-field--checkbox">
@@ -184,18 +227,41 @@ foreach ($statusCatalog as $statusRow) {
                     Sichtbar
                   </span>
                 </label>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'auftragsbearbeitung';
+  $helpFieldName = 'status_board[]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'auftragsbearbeitung';
+  $helpFieldName = 'board_columns[]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
               </td>
               <td>
                 <?php if ($statusStart) : ?>
                   <?= View::escape($roleLabels[$statusRole] ?? $statusRole) ?>
                 <?php else : ?>
-                  <label class="dg-field">
+                  <div class="dg-form-section">
+      <label class="dg-field">
                     <span class="dg-sr-only"><?= SettingsUiText::e('Rolle') ?></span>
                     <select name="status_role[<?= View::escape($statusKey) ?>]">
                       <option value="<?= View::escape(OrderFulfillmentSettings::ROLE_OPEN) ?>"<?= $statusRole === OrderFulfillmentSettings::ROLE_OPEN ? ' selected' : '' ?>><?= SettingsUiText::e('Offen') ?></option>
                       <option value="<?= View::escape(OrderFulfillmentSettings::ROLE_CLOSABLE) ?>"<?= $statusRole === OrderFulfillmentSettings::ROLE_CLOSABLE ? ' selected' : '' ?>><?= SettingsUiText::e('Abschlussfähig') ?></option>
                     </select>
-                  </label>
+                    </label>
+                    <?php
+                    $helpFieldPage = 'einstellungen';
+                    $helpFieldTab = 'auftragsbearbeitung';
+                    $helpFieldName = 'status_role[]';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
+                  </div>
                 <?php endif; ?>
               </td>
               <td class="dg-table__actions">
@@ -214,6 +280,13 @@ foreach ($statusCatalog as $statusRow) {
                         <?= SettingsUiText::e('Ausblenden') ?>
                       </span>
                     </label>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'auftragsbearbeitung';
+  $helpFieldName = 'status_hidden[]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
                   <?php else : ?>
                     <label class="dg-field dg-field--checkbox">
                       <span>
@@ -230,32 +303,75 @@ foreach ($statusCatalog as $statusRow) {
               </td>
             </tr>
           <?php endforeach; ?>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'auftragsbearbeitung';
+  $helpFieldName = 'status_remove[]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
         </tbody>
       </table>
     </div>
 
     <div class="dg-form-grid">
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Eigener Stand') ?></span>
         <input type="text" name="status_new_label" value="" maxlength="80" placeholder="<?= SettingsUiText::e('Bezeichnung') ?>">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'auftragsbearbeitung';
+        $helpFieldName = 'status_new_label';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Reihenfolge') ?></span>
         <input type="number" name="status_new_sort" value="" min="1" max="99">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'auftragsbearbeitung';
+        $helpFieldName = 'status_new_sort';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Rolle') ?></span>
         <select name="status_new_role">
           <option value="<?= View::escape(OrderFulfillmentSettings::ROLE_OPEN) ?>"><?= SettingsUiText::e('Offen') ?></option>
           <option value="<?= View::escape(OrderFulfillmentSettings::ROLE_CLOSABLE) ?>"><?= SettingsUiText::e('Abschlussfähig') ?></option>
         </select>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'auftragsbearbeitung';
+        $helpFieldName = 'status_new_role';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="status_new_board" value="1" checked>
           <?= SettingsUiText::e('Auf dem Board sichtbar') ?>
         </span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'auftragsbearbeitung';
+        $helpFieldName = 'status_new_board';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
     <p class="dg-field-hint"><?= SettingsUiText::e('Leer lassen, wenn kein neuer Stand angelegt werden soll. Der Schlüssel bleibt nach dem Speichern fest.') ?></p>
   </section>
@@ -306,7 +422,8 @@ foreach ($statusCatalog as $statusRow) {
                   <input type="hidden" name="acceptance_status[<?= (int) $acceptanceIndex ?>]" value="<?= View::escape($acceptanceStatus) ?>">
                 </td>
                 <td>
-                  <label class="dg-field">
+                  <div class="dg-form-section">
+      <label class="dg-field">
                     <span class="dg-sr-only"><?= SettingsUiText::e('Bezeichnung') ?></span>
                     <input
                       type="text"
@@ -314,10 +431,19 @@ foreach ($statusCatalog as $statusRow) {
                       value="<?= View::escape($acceptanceLabel) ?>"
                       maxlength="120"
                     >
-                  </label>
+                    </label>
+                    <?php
+                    $helpFieldPage = 'einstellungen';
+                    $helpFieldTab = 'auftragsbearbeitung';
+                    $helpFieldName = 'acceptance_label[]';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
+                  </div>
                 </td>
                 <td>
-                  <label class="dg-field">
+                  <div class="dg-form-section">
+      <label class="dg-field">
                     <span class="dg-sr-only"><?= SettingsUiText::e('Reihenfolge') ?></span>
                     <input
                       type="number"
@@ -326,7 +452,15 @@ foreach ($statusCatalog as $statusRow) {
                       min="1"
                       max="99"
                     >
-                  </label>
+                    </label>
+                    <?php
+                    $helpFieldPage = 'einstellungen';
+                    $helpFieldTab = 'auftragsbearbeitung';
+                    $helpFieldName = 'acceptance_sort[]';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
+                  </div>
                 </td>
                 <td class="dg-table__actions">
                   <div class="dg-table__actions-group">
@@ -344,12 +478,20 @@ foreach ($statusCatalog as $statusRow) {
                 </td>
               </tr>
             <?php endforeach; ?>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'auftragsbearbeitung';
+  $helpFieldName = 'acceptance_remove[]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
           </tbody>
         </table>
       </div>
     <?php endif; ?>
 
     <div class="dg-form-grid">
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Stand') ?></span>
         <select name="acceptance_new_status">
@@ -364,15 +506,41 @@ foreach ($statusCatalog as $statusRow) {
             <option value="<?= View::escape($newStatusKey) ?>"><?= View::escape($newStatusLabel) ?></option>
           <?php endforeach; ?>
         </select>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'auftragsbearbeitung';
+        $helpFieldName = 'acceptance_new_status';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Pflichtkriterium') ?></span>
         <input type="text" name="acceptance_new_label" value="" maxlength="120" placeholder="<?= SettingsUiText::e('Bezeichnung') ?>">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'auftragsbearbeitung';
+        $helpFieldName = 'acceptance_new_label';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Reihenfolge') ?></span>
         <input type="number" name="acceptance_new_sort" value="" min="1" max="99">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'auftragsbearbeitung';
+        $helpFieldName = 'acceptance_new_sort';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
     <p class="dg-field-hint"><?= SettingsUiText::e('Leer lassen, wenn kein neues Pflichtkriterium angelegt werden soll.') ?></p>
   </section>
