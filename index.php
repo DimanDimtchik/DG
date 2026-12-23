@@ -1368,6 +1368,29 @@ switch ($path) {
                     header('Location: ' . InstallAuthGate::NOTICE_PAGE, true, 302);
                     exit;
                 }
+                $noticeSupport = class_exists('SupportSession') && SupportSession::isActive();
+                if (
+                    !$noticeSupport
+                    && InstallAuthGate::noticeAudience($user)
+                    && $user->id > 0
+                    && !RoleResolver::isCustomer($user)
+                ) {
+                    $noticeIds = [];
+                    foreach ($noticeEntries as $noticeEntry) {
+                        $noticeId = trim((string) ($noticeEntry['id'] ?? ''));
+                        if ($noticeId !== '') {
+                            $noticeIds[] = $noticeId;
+                        }
+                    }
+                    $noticeAcked = NoticeAckStore::ack($user->id, $noticeIds);
+                    if ($noticeAcked !== []) {
+                        AuditLog::record(
+                            'notice_ack',
+                            $user->id,
+                            json_encode(['ids' => $noticeAcked], JSON_UNESCAPED_UNICODE)
+                        );
+                    }
+                }
                 AuthService::markNoticeLeft();
                 $noticeTarget = InstallAuthGate::safeNoticeReturn(AuthService::noticeTarget(), $user);
                 header('Location: ' . $noticeTarget, true, 302);
@@ -12657,6 +12680,7 @@ switch ($path) {
                 $noticeVisible[] = $noticeEntry;
             }
             $noticeEntries = $noticeVisible;
+            $noticeSavesAck = !(class_exists('SupportSession') && SupportSession::isActive());
             $contentTemplate = 'modules/vorankuendigung';
             $title = UiLocale::text('crm.notice.title', 'Vorankündigung');
             $currentPage = 'vorankuendigung';
