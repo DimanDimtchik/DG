@@ -15,5 +15,10 @@
     ],
     "pflegeort_text": "Kontakte",
     "pflegeort_href": "\/app?page=kontakte",
-    "videos": []
+    "videos": [
+        {
+            "slug": "kontakte-felder-bank",
+            "titel": "Kontakte — Felder: Bankverbindung"
+        }
+    ]
 }

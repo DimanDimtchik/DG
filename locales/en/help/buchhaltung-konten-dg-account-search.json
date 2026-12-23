@@ -12,5 +12,10 @@
     ],
     "pflegeort_text": "Konten",
     "pflegeort_href": "\/app?page=buchhaltung-konten",
-    "videos": []
+    "videos": [
+        {
+            "slug": "konten-ueberblick",
+            "titel": "Accounts — overview"
+        }
+    ]
 }

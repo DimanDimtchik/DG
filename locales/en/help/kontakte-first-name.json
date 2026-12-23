@@ -17,5 +17,10 @@
     ],
     "pflegeort_text": "Kontakte",
     "pflegeort_href": "\/app?page=kontakte",
-    "videos": []
+    "videos": [
+        {
+            "slug": "kontakte-felder-stamm",
+            "titel": "Contacts — fields: master data"
+        }
+    ]
 }

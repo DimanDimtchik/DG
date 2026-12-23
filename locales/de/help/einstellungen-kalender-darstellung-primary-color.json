@@ -14,5 +14,10 @@
     ],
     "pflegeort_text": "Einstellungen, Kalender Design",
     "pflegeort_href": "\/app?page=einstellungen&tab=kalender-darstellung",
-    "videos": []
+    "videos": [
+        {
+            "slug": "einstellungen-kalender-design",
+            "titel": "Einstellungen — Kalender Design"
+        }
+    ]
 }

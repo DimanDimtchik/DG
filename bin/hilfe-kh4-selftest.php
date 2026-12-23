@@ -41,7 +41,7 @@ foreach ($fields as $field) {
         ok(trim((string) ($data['label'] ?? '')) !== '', $id . ' hat ein Label');
         ok(trim((string) ($data['validierung'] ?? '')) !== '', $id . ' nennt die Prüfung der Maske');
         ok(trim((string) ($data['zweck'] ?? '')) !== '', $id . ' nennt den Zweck');
-        ok(($data['videos'] ?? null) === [], $id . ' hat in diesem Schritt noch kein Video');
+        ok(isset($data['videos']) && is_array($data['videos']), $id . ' hat eine Videoliste');
         $blob = json_encode($data, JSON_UNESCAPED_UNICODE);
         ok(is_string($blob) && !preg_match('/ganz-om|kontur-cosmetics|iqstrom|ganz-soft/i', $blob), $id . ' nennt keine Instanzfirma');
         ok(is_string($blob) && !preg_match('/\bKH[0-9]/', $blob), $id . ' zeigt keinen Plan-Code');
