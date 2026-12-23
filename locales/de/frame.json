@@ -129,6 +129,8 @@
     "crm.menu.hr-teams": "Team",
     "crm.menu.hr-vertragsvorlagen": "Vertragsvorlagen",
     "crm.menu.hilfe": "Hilfe",
+    "crm.notice.lead": "Diese Meldungen sind noch ungelesen.",
+    "crm.notice.title": "Vorankündigung",
     "crm.menu.import-freigabe": "Import-Freigabe",
     "crm.menu.kdv-dashboard": "Übersicht",
     "crm.menu.kdv-kunden": "SaaS-Kunden",

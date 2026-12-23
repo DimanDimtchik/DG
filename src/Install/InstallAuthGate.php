@@ -9,6 +9,7 @@ declare(strict_types=1);
 final class InstallAuthGate
 {
     public const CONTINUE_PATH = '/install.php';
+    public const NOTICE_PAGE = '/app?page=vorankuendigung';
 
     /**
      * Session-Name wie Login/App::boot.
@@ -120,7 +121,116 @@ final class InstallAuthGate
             return self::CONTINUE_PATH;
         }
 
-        return RoleResolver::homePath($user);
+        $home = RoleResolver::homePath($user);
+        if (!self::shouldInterruptForNotice($user)) {
+            return $home;
+        }
+
+        AuthService::rememberNoticeTarget($home);
+
+        return self::NOTICE_PAGE;
+    }
+
+    /**
+     * Mitarbeiter und Support sehen ungelesene Meldungen. Kundenkonten nicht.
+     * Die offene Einrichtung bleibt vor der Vorankündigung.
+     */
+    public static function shouldInterruptForNotice(User $user): bool
+    {
+        if (self::shouldContinueInstall($user)) {
+            return false;
+        }
+
+        return self::noticeEntries($user) !== [];
+    }
+
+    public static function noticeAudience(User $user): bool
+    {
+        if (RoleResolver::isCustomer($user)) {
+            return false;
+        }
+
+        if (class_exists('SupportSession') && SupportSession::isActive()) {
+            return true;
+        }
+
+        return RoleResolver::isStaff($user);
+    }
+
+    /**
+     * @return list<array{id: string, datum: string, titel: string, text: string, ziel_text: string, ziel_href: string}>
+     */
+    public static function noticeEntries(User $user): array
+    {
+        if (!self::noticeAudience($user)) {
+            return [];
+        }
+
+        try {
+            if (class_exists('SupportSession') && SupportSession::isActive()) {
+                return class_exists('NoticeCatalog') ? NoticeCatalog::all() : [];
+            }
+            if (!class_exists('NoticeAckStore') || $user->id < 1) {
+                return [];
+            }
+
+            return NoticeAckStore::unreadForUser($user->id);
+        } catch (Throwable) {
+            return [];
+        }
+    }
+
+    public static function noticeHrefAllowed(string $href, User $user): bool
+    {
+        $href = trim($href);
+        if ($href === '' || !str_starts_with($href, '/') || str_starts_with($href, '//') || str_contains($href, '\\')) {
+            return false;
+        }
+        if ($href === '/app') {
+            return RoleResolver::isStaff($user);
+        }
+        if (!class_exists('HelpCatalog')) {
+            return false;
+        }
+
+        return HelpCatalog::careHrefAllowed($href, $user);
+    }
+
+    public static function safeNoticeReturn(?string $target, User $user): string
+    {
+        $fallback = RoleResolver::homePath($user);
+        $target = trim((string) $target);
+        if ($target === '' || !str_starts_with($target, '/') || str_starts_with($target, '//')) {
+            return $fallback;
+        }
+        if (str_contains($target, '\\') || str_contains($target, "\n") || str_contains($target, "\r")) {
+            return $fallback;
+        }
+
+        $path = parse_url($target, PHP_URL_PATH);
+        if ($path !== '/app' && $path !== self::CONTINUE_PATH) {
+            return $fallback;
+        }
+        if (str_contains($target, 'page=vorankuendigung')) {
+            return $fallback;
+        }
+
+        return $target;
+    }
+
+    public static function currentAppTarget(): string
+    {
+        $uri = (string) ($_SERVER['REQUEST_URI'] ?? '/app');
+        $path = parse_url($uri, PHP_URL_PATH);
+        $query = parse_url($uri, PHP_URL_QUERY);
+        if (!is_string($path) || $path === '') {
+            return '/app';
+        }
+        if ($path !== '/app' && $path !== self::CONTINUE_PATH) {
+            return '/app';
+        }
+
+        return is_string($query) && $query !== '' ? $path . '?' . $query : $path;
     }
 
     /**

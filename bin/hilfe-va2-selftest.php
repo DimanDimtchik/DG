@@ -141,10 +141,6 @@ ok(str_contains($storeSource, 'INSERT IGNORE') || str_contains($storeSource, 'IN
 ok(!preg_match('/\bVA[0-9]/', $storeSource), 'Speicher zeigt keinen Plan-Code');
 ok(!str_contains($storeSource, 'AuditLog'), 'Speicher schreibt noch kein Audit');
 
-$index = (string) file_get_contents($root . '/index.php');
-ok(!str_contains($index, 'NoticeAckStore'), 'Anmeldung liest den Lesestand noch nicht');
-ok(!is_file($root . '/views/modules/vorankuendigung.php'), 'Seite der Vorankündigung fehlt noch');
-
 $tmp = sys_get_temp_dir() . '/dg-hilfe-va2-' . bin2hex(random_bytes(4));
 hilfeVa2Write($tmp . '/de/notice/feldhilfe-spaeter.json', [
     'id' => 'feldhilfe-spaeter',

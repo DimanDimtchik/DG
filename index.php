@@ -698,7 +698,7 @@ switch ($path) {
                 }
                 $newUser = UserRepository::register($form['username'], $form['email'], $form['display_name'], $password);
                 AuthService::loginUser($newUser);
-                header('Location: ' . RoleResolver::homePath($newUser), true, 302);
+                header('Location: ' . InstallAuthGate::postAuthRedirect($newUser), true, 302);
                 exit;
             } catch (Throwable $e) {
                 $error = $e->getMessage();
@@ -762,7 +762,7 @@ switch ($path) {
                     exit;
                 }
                 $_SESSION['firm_switched_notice'] = 1;
-                header('Location: ' . RoleResolver::homePath($sso['user']), true, 302);
+                header('Location: ' . InstallAuthGate::postAuthRedirect($sso['user']), true, 302);
                 exit;
             }
             Flash::set('error', (string) ($sso['message'] ?? 'Firmenwechsel abgelaufen oder ungültig.'));
@@ -1356,7 +1356,34 @@ switch ($path) {
             exit;
         }
 
-        if (!RoleResolver::canAccessArea($user, $page, $area)) {
+        $noticeEntries = InstallAuthGate::noticeEntries($user);
+        if ($page === 'vorankuendigung') {
+            if (!InstallAuthGate::noticeAudience($user) || $noticeEntries === []) {
+                header('Location: ' . RoleResolver::homePath($user), true, 302);
+                exit;
+            }
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['notice_weiter'])) {
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', UiLocale::text('crm.login.error.csrf', 'Sitzung abgelaufen. Bitte erneut versuchen.'));
+                    header('Location: ' . InstallAuthGate::NOTICE_PAGE, true, 302);
+                    exit;
+                }
+                AuthService::markNoticeLeft();
+                $noticeTarget = InstallAuthGate::safeNoticeReturn(AuthService::noticeTarget(), $user);
+                header('Location: ' . $noticeTarget, true, 302);
+                exit;
+            }
+        } elseif ($noticeEntries !== [] && !AuthService::noticeLeft()) {
+            if (AuthService::noticeTarget() === '') {
+                AuthService::rememberNoticeTarget(
+                    InstallAuthGate::safeNoticeReturn(InstallAuthGate::currentAppTarget(), $user)
+                );
+            }
+            header('Location: ' . InstallAuthGate::NOTICE_PAGE, true, 302);
+            exit;
+        }
+
+        if ($page !== 'vorankuendigung' && !RoleResolver::canAccessArea($user, $page, $area)) {
             header('Location: ' . RoleResolver::homePath($user), true, 302);
             exit;
         }
@@ -12619,6 +12646,20 @@ switch ($path) {
         ) {
             header('Location: /app', true, 302);
             exit;
+        } elseif ($page === 'vorankuendigung') {
+            $noticeVisible = [];
+            foreach ($noticeEntries as $noticeEntry) {
+                $noticeHref = trim((string) ($noticeEntry['ziel_href'] ?? ''));
+                $noticeZielText = trim((string) ($noticeEntry['ziel_text'] ?? ''));
+                $noticeEntry['ziel_sichtbar'] = $noticeHref !== ''
+                    && $noticeZielText !== ''
+                    && InstallAuthGate::noticeHrefAllowed($noticeHref, $user);
+                $noticeVisible[] = $noticeEntry;
+            }
+            $noticeEntries = $noticeVisible;
+            $contentTemplate = 'modules/vorankuendigung';
+            $title = UiLocale::text('crm.notice.title', 'Vorankündigung');
+            $currentPage = 'vorankuendigung';
         } elseif ($page === 'hilfe') {
             if (!MenuRegistry::canAccess($user, 'hilfe')) {
                 header('Location: /app', true, 302);
