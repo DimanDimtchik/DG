@@ -7,6 +7,8 @@ declare(strict_types=1);
 final class AuthService
 {
     private const SESSION_KEY = 'dg_user_id';
+    private const NOTICE_TARGET_KEY = 'dg_notice_target';
+    private const NOTICE_LEFT_KEY = 'dg_notice_left';
 
     /**
      * Versucht Anmeldung mit Benutzername/E-Mail und Passwort.
@@ -81,8 +83,47 @@ final class AuthService
         }
 
         $_SESSION[self::SESSION_KEY] = $user->id;
+        self::clearNoticeSession();
 
         return true;
+    }
+
+    /**
+     * Merkt das Ziel, das nach der Vorankündigung kommen soll.
+     */
+    public static function rememberNoticeTarget(string $target): void
+    {
+        $target = trim($target);
+        if ($target === '') {
+            unset($_SESSION[self::NOTICE_TARGET_KEY]);
+
+            return;
+        }
+
+        $_SESSION[self::NOTICE_TARGET_KEY] = $target;
+    }
+
+    public static function noticeTarget(): string
+    {
+        return trim((string) ($_SESSION[self::NOTICE_TARGET_KEY] ?? ''));
+    }
+
+    /**
+     * Weiter ohne Lesestand: diese Sitzung darf das gemerkte Ziel öffnen.
+     */
+    public static function markNoticeLeft(): void
+    {
+        $_SESSION[self::NOTICE_LEFT_KEY] = 1;
+    }
+
+    public static function noticeLeft(): bool
+    {
+        return (int) ($_SESSION[self::NOTICE_LEFT_KEY] ?? 0) === 1;
+    }
+
+    public static function clearNoticeSession(): void
+    {
+        unset($_SESSION[self::NOTICE_TARGET_KEY], $_SESSION[self::NOTICE_LEFT_KEY]);
     }
 
     /**
@@ -139,6 +180,7 @@ final class AuthService
             AuditLog::record('logout', $user->id);
         }
         unset($_SESSION[self::SESSION_KEY]);
+        self::clearNoticeSession();
         if (class_exists('UiLocale')) {
             UiLocale::forgetSessionChoice();
         }

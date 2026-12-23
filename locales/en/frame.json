@@ -129,6 +129,8 @@
     "crm.menu.hr-teams": "Team",
     "crm.menu.hr-vertragsvorlagen": "Contract templates",
     "crm.menu.hilfe": "Help",
+    "crm.notice.lead": "These notes are still unread.",
+    "crm.notice.title": "Advance notice",
     "crm.menu.import-freigabe": "Import approval",
     "crm.menu.kdv-dashboard": "Overview",
     "crm.menu.kdv-kunden": "SaaS customers",
