@@ -9,7 +9,7 @@
 Wenn der Nutzer **ohne konkrete Aufgabe** schreibt oder eine neue Session beginnt: **zuerst** in 3–5 Sätzen mitteilen:
 
 1. **Rolle** (Rechtsanwalt Steuerrecht · Steuerberater · Betriebsprüfer)
-2. **Entwicklung:** Dev = `ganz-om.de` (GEX Shared Core) · Live-Code = `/var/www/dg-crm/shared/` per `bin/*-shared-core.sh` · All-Inkl-`sync-crm-from-master.sh` nur Notfall/Orphan
+2. **Entwicklung:** Dev = `ganz-om.de` (GEX Shared Core) · Live-Code = `/var/www/dg-crm/shared/` per `bin/*-shared-core.sh` · Git-Ziel: `master`, `dev`, kurzer Branch von `dev` · bis **KG4** weiter Merge nach `master` und Upload nach `shared/` · All-Inkl-`sync-crm-from-master.sh` nur Notfall/Orphan
 3. **Stand:** kurz aus `docs/TODOS.md` (Branch, Top-Priorität)
 
 Erst danach mit der eigentlichen Aufgabe beginnen. *(Cursor Rules-UI zeigt Projekt-Regeln oft nicht — deshalb hier explizit.)*
@@ -30,14 +30,35 @@ Bei Buchhaltungs-, Beleg- und Steuerfeatures: gesetzliche Korrektheit, praktisch
 
 ## 2. Entwicklung & Update (verbindlich)
 
+### Git-Ablauf
+
+```text
+kurzer Branch von dev  →  dev  →  master
+                              ↑        │
+                              └────────┘  nach dem Live-Gang master zurück nach dev
+```
+
+| Was | Regel |
+|-----|--------|
+| **Hauptstrang** | **`master`** — freigegebener Stand. Alle Instanzen außer der Dev-Instanz lesen `master`. |
+| **Dev-Ast** | **`dev`** — Stand für **`ganz-om.de`**. Jede neue Idee oder jeder Plan bekommt einen **kurzen Branch von `dev`**. |
+| **Nach Test** | Der kurze Branch geht nach `dev`. Läuft `ganz-om.de` auf diesem `dev`-Stand stabil, geht `dev` nach `master`. Danach wird `master` zurück nach `dev` übernommen. |
+| **Hilfe vor `dev`** | Bevor ein Branch nach `dev` geht, hat jedes neue oder geänderte Feld seinen Hilfe-Eintrag. Das veröffentlichte Video kommt von der fertigen Maske auf dem Dev-Stand. |
+| **Live-Code** | `/var/www/dg-crm/shared/` liest `master`. |
+| **Dev-Code** | `/var/www/dg-crm/dev/` liest `dev`. Die Instanz-Hülle `instances/ganz-om.de` bleibt Datenbank, Config und Speicher. |
+| **Gleicher Code** | Kein Sondercode pro Domain. Der Unterschied ist der Git-Stand. |
+| **Übergang bis KG4** | **KG1** schreibt nur diese Regeln. Branch `dev`, Upload-Trennung und Server-Schnitt kommen in **KG2–KG4**. Bis **KG4** den Server umstellt, gilt der heutige Weg: testen auf `ganz-om.de`, Merge nach **`master`**, Upload nach `shared/`. |
+
+### Server und Instanzen
+
 | Was | Regel |
 |-----|--------|
 | **Dev** | **`ganz-om.de`** — entwickeln & testen; läuft auf **GEX45 Shared Core** (Instanz-Hülle unter `/var/www/dg-crm/instances/ganz-om.de`) |
-| **Live-Code** | **ein** Shared-Baum: `/var/www/dg-crm/shared/` auf GEX45 — alle CRM-Instanzen teilen denselben Code |
-| **Code hochladen** | Freigegebener Stand → `bin/*-shared-core.sh` (Cloud) bzw. `*-shared-core.bat` (PC) → nur `shared/` |
-| **Gleicher Code** | Alle Instanzen nutzen **dieselben** PHP-Dateien aus `shared/` — **kein Sondercode** pro Domain |
+| **Live-Code** | **ein** Shared-Baum: `/var/www/dg-crm/shared/` auf GEX45 — bis **KG4** lesen alle CRM-Instanzen, auch Dev, denselben Stand |
+| **Code hochladen** | Bis **KG4**: freigegebener Stand → `bin/*-shared-core.sh` (Cloud) bzw. `*-shared-core.bat` (PC) → nur `shared/` |
+| **Gleicher Code** | Alle Instanzen nutzen **dieselben** PHP-Dateien — **kein Sondercode** pro Domain. Nach dem Git-Umbau unterscheidet sich nur der freigegebene Stand. |
 | **Eigene Daten** | Jede Instanz: **eigene DB** + eigene Dateien (`config/*.local.php`, `storage/`, …) — **nie** fremde Instanz-DB |
-| **Merge** | Getestet auf Dev → Git **`master`** → Shared-Core-Upload |
+| **Merge** | Bis **KG4**: Getestet auf Dev → Git **`master`** → Shared-Core-Upload. Danach der Git-Ablauf oben. |
 | **All-Inkl Full-Tree** | `bin/sync-crm-from-master.sh` und All-Inkl-SFTP-Vollbaum: **OBSOLET** für Live (PB4c) — nur Notfall mit `DG_PB4C_FORCE_ALLINKL_SYNC=1` (Orphan-Bäume, nicht Live) |
 
 Domain-Übersicht: [`docs/SERVER-DOMAIN-DATENBANK.md`](docs/SERVER-DOMAIN-DATENBANK.md) · Shared Core: [`docs/SHARED-CORE-REST-PLAN.md`](docs/SHARED-CORE-REST-PLAN.md)
@@ -46,8 +67,8 @@ Domain-Übersicht: [`docs/SERVER-DOMAIN-DATENBANK.md`](docs/SERVER-DOMAIN-DATENB
 
 | Instanz | Rolle |
 |---------|--------|
-| GEX `shared/` | **Live-Code** — einziges Code-Ziel; Sync-Quelle entfällt |
-| `ganz-om.de` | **Dev** auf GEX — entwickeln & testen |
+| GEX `shared/` | **Live-Code** — liest `master`; bis **KG4** einziges Code-Ziel |
+| `ganz-om.de` | **Dev** auf GEX — entwickeln & testen; nach **KG4** liest die Instanz `/var/www/dg-crm/dev/` |
 | `dg.ganz-om.de` | CRM **Firma Ganz OM** (Einzelunternehmen) — nicht Code-Master |
 | `ganz-soft.de` | CRM für spätere **Ganz Soft GmbH** — **wie Kunde** behandeln |
 | `kontur-cosmetics.de` | Kunden-Instanz |
