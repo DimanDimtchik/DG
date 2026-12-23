@@ -18,6 +18,7 @@ spl_autoload_register(static function (string $class): void {
         'HelpCatalog' => '/src/Help/HelpCatalog.php',
         'HelpFieldScanner' => '/src/Help/HelpFieldScanner.php',
         'NoticeCatalog' => '/src/Help/NoticeCatalog.php',
+        'NoticeAckStore' => '/src/Help/NoticeAckStore.php',
         'ListPagination' => '/src/Ui/ListPagination.php',
         'TableSort' => '/src/Ui/TableSort.php',
         'CrmAppSection' => '/src/Ui/CrmAppSection.php',
