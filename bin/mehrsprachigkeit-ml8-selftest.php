@@ -166,7 +166,7 @@ ok(str_contains($introDe, 'Guten Tag,'), 'deutsche Begleitmail bleibt deutsch');
 
 $htmlEn = AccountingPrintService::renderBody('voucher-document', ml8_context('en'));
 ok(str_contains($htmlEn, 'Invoice'), 'englischer Druck zeigt Invoice');
-ok(str_contains($htmlEn, 'Date'), 'englischer Druck zeigt Date');
+ok(str_contains($htmlEn, 'Invoice date'), 'englischer Druck zeigt Invoice date');
 ok(str_contains($htmlEn, '03.04.2026'), 'Belegdatum bleibt 03.04.2026');
 ok(str_contains($htmlEn, 'Line items'), 'Positionen heißen Line items');
 ok(str_contains($htmlEn, 'Total'), 'Gesamtbetrag heißt Total');
@@ -181,7 +181,7 @@ ok(!str_contains($htmlEn, 'crm.documents.'), 'kein Katalogschlüssel im Druck');
 
 $htmlDe = AccountingPrintService::renderBody('voucher-document', ml8_context('de'));
 ok(str_contains($htmlDe, 'Rechnung'), 'deutscher Druck zeigt Rechnung');
-ok(str_contains($htmlDe, 'Datum'), 'deutscher Druck zeigt Datum');
+ok(str_contains($htmlDe, 'Rechnungsdatum'), 'deutscher Druck zeigt Rechnungsdatum');
 ok(str_contains($htmlDe, '03.04.2026'), 'deutscher Druck behält das Datum');
 
 $shell = AccountingPrintService::render(
